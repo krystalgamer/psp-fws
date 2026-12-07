@@ -1197,9 +1197,66 @@ void func_0001CCAC(s32 **arg0) {
     ::PSJS_Free((void*) (arg0));
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001CCC8);
+extern "C" void _ZN13PSJSValueImpl6DecRefEv(s32);
+extern "C" void _ZN10PSJSObjectdlEPv(void *);
+extern s32 D_000430C8;
 
-INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001CDC4);
+extern "C" void func_0001CCC8(void *arg0) {
+    s32 temp_a0 = M2C_FIELD(arg0, s32 *, 0x44);
+    M2C_FIELD(arg0, void **, 0) = &D_000430C8;
+    if (temp_a0 != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(temp_a0);
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x40) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x40));
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x3C) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x3C));
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x38) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x38));
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x34) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x34));
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x30) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x30));
+    }
+    M2C_FIELD(arg0, void **, 0) = (u8 *) &PRX_ZERO + 8;
+    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x14));
+    }
+    func_000096A4((s32) ((u8 *) arg0 + 8));
+}
+
+extern "C" void func_0001CDC4(void *arg0) {
+    s32 temp_a0 = M2C_FIELD(arg0, s32 *, 0x44);
+    M2C_FIELD(arg0, void **, 0) = &D_000430C8;
+    if (temp_a0 != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(temp_a0);
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x40) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x40));
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x3C) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x3C));
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x38) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x38));
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x34) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x34));
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x30) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x30));
+    }
+    M2C_FIELD(arg0, void **, 0) = (u8 *) &PRX_ZERO + 8;
+    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x14));
+    }
+    func_000096A4((s32) ((u8 *) arg0 + 8));
+    _ZN10PSJSObjectdlEPv(arg0);
+}
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000153F8", D_00042F90);
 

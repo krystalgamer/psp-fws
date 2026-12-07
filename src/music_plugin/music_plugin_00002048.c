@@ -553,7 +553,30 @@ extern "C" void func_00006764(void) {
     func_0001322C(&D_00061DCC);
 }
 
+#if FW_VERSION == 100
+extern s32 D_00061E00;
+extern s32 D_0005BD48;
+extern s32 D_0005BE3C;
+extern s32 D_0005BE58;
+extern "C" void sceVshCommonGui_ADB52779(s32);
+extern "C" void func_0000B3CC(void);
+
+extern "C" void func_0000680C(void *arg0, void *arg1) {
+    if (!((M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80)) {
+        ((paf::View *) D_00061E00)->PlaySound((char const *) &D_0005BD48);
+        paf::PhWidget *parent = (paf::PhWidget *) M2C_FIELD(arg0, s32 *, 0x1D0);
+        paf::PhWidget *w = (paf::PhWidget *) parent->FindChild((char const *) &D_0005BE3C, 0);
+        if (w != NULL && ((M2C_FIELD(w, u32 *, 0x10) >> 4) & 1)) {
+            sceVshCommonGui_ADB52779(0);
+            ((paf::PhWidget *) parent->FindChild((char const *) &D_0005BE58, 0))->SetFocus(0, false);
+        } else {
+            func_0000B3CC();
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000680C);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000068D4);
 
