@@ -1271,7 +1271,18 @@ void func_00002600(s32 arg0, void *arg1) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void func_00002638(s32 a, void *ev) {
+    static const char fn[] = "OnContextMenu";
+    if (((u32) M2C_FIELD(ev, u32 *, 8) >> 8) & 0x80) return;
+    Unk1C2CO *d = (Unk1C2CO *) D_00022EE0;
+    sce_paf_private_printf("%s\n", fn);
+    d->unk1C->v28()->PlaySound("snd_cancel");
+    func_0000273C((s32) d);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002638);
+#endif
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021B5C);
 
