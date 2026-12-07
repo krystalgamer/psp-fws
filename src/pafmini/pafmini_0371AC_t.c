@@ -1,3 +1,5 @@
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -168,7 +170,47 @@ extern "C" void func_00012FDC(S_00012FDC *t) {
     }
 }
 
+#if FW_VERSION == 100
+struct V_000131F8;
+extern "C" void func_000131F8(V_000131F8 *a, int n);
+
+struct Vec_1301C {
+    void **data;
+    s32 size;
+    s32 cap;
+};
+
+extern "C" void func_0001301C(Vec_1301C *self, s32 new_size) {
+    if (new_size < self->size) {
+        s32 cap = self->cap;
+        while (new_size < self->size) {
+            self->size--;
+            if (self->size < cap - 20) {
+                cap -= 10;
+            }
+        }
+        if (self->cap != cap) {
+            func_000131F8((V_000131F8 *) self, cap);
+        }
+    } else if (self->size < new_size) {
+        s32 cap = self->cap;
+        while (cap < new_size) {
+            cap += 10;
+        }
+        if (self->cap != cap) {
+            func_000131F8((V_000131F8 *) self, cap);
+        }
+        void *val;
+        for (s32 i = self->size; i < new_size; i++) {
+            void **p = &self->data[i];
+            if (p != 0) *p = val;
+        }
+        self->size = new_size;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0371AC_t", func_0001301C);
+#endif
 
 struct V_310C { void **d; int n; int cap; };
 struct It_310C { void **p; It_310C(void **q) : p(q) {} It_310C(const It_310C &o) : p(o.p) {}

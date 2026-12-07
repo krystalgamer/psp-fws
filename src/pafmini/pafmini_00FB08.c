@@ -2562,7 +2562,57 @@ extern "C" void func_000212DC(V212 *v) {
     if (m < v->cap - 0x14) ((void(*)(void *,int))func_000218DC)(v, v->cap - 0xA);
 }
 
+#if FW_VERSION == 100
+struct Val_21358 {
+    PSJSValueImpl *impl;
+    static void *operator new(u32 sz, void *p) { return (void *) func_00032DF8((s32) sz, (s32) p); }
+    Val_21358() : impl(0) {}
+    Val_21358(const Val_21358 &o) : impl(o.impl) {
+        if (impl != 0) (*(s32 *)impl)++;
+    }
+    ~Val_21358() {
+        if (impl != 0) impl->DecRef();
+    }
+};
+
+struct Vec_21358 {
+    Val_21358 *data;
+    s32 size;
+    s32 cap;
+};
+
+extern "C" void func_00021358(u8 *self_, s32 new_size) {
+    Vec_21358 *self = (Vec_21358 *) self_;
+    if (new_size < self->size) {
+        s32 cap = self->cap;
+        while (new_size < self->size) {
+            self->data[self->size - 1].~Val_21358();
+            self->size--;
+            if (self->size < cap - 20) {
+                cap -= 10;
+            }
+        }
+        if (self->cap != cap) {
+            func_000218DC((s32) self, cap);
+        }
+    } else if (self->size < new_size) {
+        s32 cap = self->cap;
+        while (cap < new_size) {
+            cap += 10;
+        }
+        if (self->cap != cap) {
+            func_000218DC((s32) self, cap);
+        }
+        Val_21358 val;
+        for (s32 i = self->size; i < new_size; i++) {
+            new (&self->data[i]) Val_21358(val);
+        }
+        self->size = new_size;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00021358);
+#endif
 
 void func_000214B0(void *arg0) {
     s32 temp_v0;

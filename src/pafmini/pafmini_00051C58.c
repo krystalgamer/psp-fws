@@ -914,7 +914,50 @@ void paf::PhWidget::UpdateCameras() {
     }
 }
 
+#if FW_VERSION == 100
+struct VecIter_5597C {
+    void **p;
+    VecIter_5597C() {}
+    VecIter_5597C(void **p_) : p(p_) {}
+    VecIter_5597C(const VecIter_5597C &o) : p(o.p) {}
+    ~VecIter_5597C() {}
+    s32 operator-(const VecIter_5597C &o) const { return p - o.p; }
+};
+
+struct Vec_5597C {
+    void **data;
+    s32 size;
+    s32 cap;
+    VecIter_5597C begin() { return VecIter_5597C(data); }
+};
+
+extern "C" VecIter_5597C func_0005597C(Vec_5597C *self, VecIter_5597C pos, void *const &val) {
+    s32 idx;
+    if (self->size == 0) {
+        idx = 0;
+    } else {
+        VecIter_5597C b = self->begin();
+        VecIter_5597C tmp;
+        idx = pos - b;
+    }
+    if (self->cap < self->size + 1) {
+        func_00040A80((s32) self, self->cap + 10);
+    }
+    if (self->size > 0) {
+        void **p = self->data + self->size;
+        if (p != 0) *p = self->data[self->size - 1];
+        for (s32 i = self->size - 1; i > idx; i--) self->data[i] = self->data[i - 1];
+        self->data[idx] = val;
+    } else {
+        void **p = self->data;
+        if (p != 0) *p = val;
+    }
+    self->size++;
+    return VecIter_5597C(self->data + idx);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005597C);
+#endif
 
 s32 func_00055A8C(Class_000D8898 *arg0) {
     return arg0->unk1D4;
@@ -2906,7 +2949,44 @@ void func_0007610C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
+#if FW_VERSION == 100
+struct Vec_7611C {
+    void **data;
+    s32 size;
+    s32 cap;
+};
+
+extern "C" void func_0007611C(Vec_7611C *self, s32 new_size) {
+    if (new_size < self->size) {
+        s32 cap = self->cap;
+        while (new_size < self->size) {
+            self->size--;
+            if (self->size < cap - 20) {
+                cap -= 10;
+            }
+        }
+        if (self->cap != cap) {
+            func_00076214((s32) self, cap);
+        }
+    } else if (self->size < new_size) {
+        s32 cap = self->cap;
+        while (cap < new_size) {
+            cap += 10;
+        }
+        if (self->cap != cap) {
+            func_00076214((s32) self, cap);
+        }
+        void *val;
+        for (s32 i = self->size; i < new_size; i++) {
+            void **p = &self->data[i];
+            if (p != 0) *p = val;
+        }
+        self->size = new_size;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0007611C);
+#endif
 
 struct V_00076214 { void **d; int n; int cap; };
 extern "C" void gr_00076214(V_00076214 *, int) __asm__("func_00076214");

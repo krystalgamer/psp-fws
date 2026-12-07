@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 */
 #include "common.h"
 #include "paf_decls.h"
 
@@ -97,7 +99,47 @@ void func_000435C8(s32 *p) { void *q = (void *)p[0]; if (q) { for (s32 i = p[1] 
 INCLUDE_ASM("nonmatchings/paf_043468", func_000435C8);
 #endif
 
+#if FW_VERSION == 100
+struct V_000437E4;
+extern "C" void func_000437E4(V_000437E4 *a, int n);
+
+struct Vec_43608 {
+    void **data;
+    s32 size;
+    s32 cap;
+};
+
+extern "C" void func_00043608(Vec_43608 *self, s32 new_size) {
+    if (new_size < self->size) {
+        s32 cap = self->cap;
+        while (new_size < self->size) {
+            self->size--;
+            if (self->size < cap - 20) {
+                cap -= 10;
+            }
+        }
+        if (self->cap != cap) {
+            func_000437E4((V_000437E4 *) self, cap);
+        }
+    } else if (self->size < new_size) {
+        s32 cap = self->cap;
+        while (cap < new_size) {
+            cap += 10;
+        }
+        if (self->cap != cap) {
+            func_000437E4((V_000437E4 *) self, cap);
+        }
+        void *val;
+        for (s32 i = self->size; i < new_size; i++) {
+            void **p = &self->data[i];
+            if (p != 0) *p = val;
+        }
+        self->size = new_size;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_043468", func_00043608);
+#endif
 
 #if FW_VERSION == 100
 struct V_36F8 { void **d; int n; int cap; };
