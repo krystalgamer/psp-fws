@@ -54,6 +54,7 @@ char func_000006C4(char c);
 s32 func_000006F0(s32 c);
 M2C_UNK *func_00000704(void);
 char *func_0000090C(const char *s, char c) LIBSYM_strrchr;
+int func_000009F0(const char *s1, const char *s2, int n);
 s32 func_00000954(const char *s) LIBSYM_strlen;
 u8 *func_00000B4C(u8 *arg0, u8 *arg1) LIBSYM_strcpy;
 char *func_00000BD0(const char *s, char c) LIBSYM_strchr;
