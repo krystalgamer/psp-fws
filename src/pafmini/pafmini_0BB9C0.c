@@ -472,7 +472,23 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", Heap_QueryInfo);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000ED940);
 #endif
 
+#if FW_VERSION == 100
+s32 func_000BD488(s32 arg0, s32 arg1, s32 arg2) {
+    s32 r = 0;
+    if (__builtin_expect(arg0 != 0, 1)) {
+        D_0011390C = sceKernelSuspendDispatchThread();
+        D_000E6040 = arg0;
+        r = func_000BD65C(arg1, arg2);
+        D_000E6040 = 0;
+        D_000E6048 = 0;
+        D_000E6044 = 0;
+        sceKernelResumeDispatchThread(D_0011390C);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BD488);
+#endif
 
 #if FW_VERSION == 100
 s32 Heap_CheckMemoryBounds(void) {

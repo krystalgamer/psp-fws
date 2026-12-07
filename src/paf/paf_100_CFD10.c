@@ -195,7 +195,25 @@ s32 func_000D0574(struct Unk_func_000D0574_0 *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x184) == 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000D0648);
+extern "C" s32 func_000D5494(void *, void *);
+
+struct Tab_D0648 {
+    u32 count;
+    u32 pad;
+    u8 **chunks;
+};
+
+extern "C" void func_000D0648(s32 arg0) {
+    u8 *self = (u8 *)arg0;
+    if (D_001397E4 != 0) {
+        func_000D5494(D_001397E4, self);
+    }
+    s32 i = 0;
+    Tab_D0648 *t = (Tab_D0648 *)(self + 0x16C);
+    for (; (u32)i < *(u32 *)(self + 0x16C); i++) {
+        func_0007B020((char *)t->chunks[i >> 3] + (i & 7) * 0x70, 0);
+    }
+}
 
 void func_00076EC4(struct PafDequeOwner *p) {
     PafDequeRef *d = &p->dq;
@@ -229,7 +247,16 @@ extern "C" void func_000D0CD4(char *self) {
 
 INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000D0D3C);
 
-INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000775A8);
+extern "C" s32 func_0007A654(void *entry, void *p, float f);
+
+extern "C" s32 func_000775A8(u8 *self) {
+    s32 idx = *(s32 *)(self + 0x15C);
+    if ((u32)idx >= *(u32 *)(self + 0x144)) {
+        return 0;
+    }
+    *(u32 *)(self + 0x184) &= ~0x20;
+    return func_0007A654(*(u8 **)(*(u8 **)(self + 0x174) + (idx >> 3) * 4) + (idx & 7) * 0x70, self + 0x158, *(float *)(self + 0x168));
+}
 
 void func_00077620(s32 *arg0) {
     arg0[0] = 0;

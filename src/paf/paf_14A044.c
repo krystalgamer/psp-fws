@@ -490,7 +490,23 @@ INCLUDE_ASM("nonmatchings/paf_14A044", Heap_QueryInfo);
 INCLUDE_ASM("nonmatchings/paf_14A044", func_001083F0);
 #endif
 
+#if FW_VERSION == 100
+s32 func_0014BB0C(s32 arg0, s32 arg1, s32 arg2) {
+    s32 r = 0;
+    if (__builtin_expect(arg0 != 0, 1)) {
+        D_0013F6FC = sceKernelSuspendDispatchThread();
+        D_001ABD00 = arg0;
+        r = func_0014BCE0(arg1, arg2);
+        D_001ABD00 = 0;
+        D_001ABD08 = 0;
+        D_001ABD04 = 0;
+        sceKernelResumeDispatchThread(D_0013F6FC);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014BB0C);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_14A044", Heap_CheckMemoryBounds);
