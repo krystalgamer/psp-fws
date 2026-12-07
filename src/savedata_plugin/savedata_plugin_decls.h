@@ -176,9 +176,14 @@ public:
 };
 }
 namespace paf {
-class PhXmList {
+class PhXmList : public PhWidget {
 public:
+    static const char *WidgetType();
+    int SetItemType(int, int);
+    int SetItemNum(int);
     void SetOtherItemAlpha(float, float, float);
+    void BlinkEnd(float);
+    void ShowItems(float, float);
 };
 }
 extern "C++" {
