@@ -3812,7 +3812,41 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004D94);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+extern const float D_0001FDD0;
+extern "C" void func_00003390(void *pg, void *o);
+extern "C" void func_0000372C(paf::PhWidget *w, paf::PhTimer *t, int id, void *o);
+extern "C" void func_000085C4(void *o) {
+    void **v;
+    void *r;
+    u8 *x;
+    s32 idx;
+    paf::PhWidget *pg;
+    if (o == 0) return;
+    idx = M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x330) != 0 ? M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x33C) : -1;
+    if (idx < 0) return;
+    r = func_0000FC80(M2C_FIELD(o, Class_00020098Ex **, 0x20), idx);
+    if (r == 0) return;
+    x = M2C_FIELD(r, u8 **, 0x1C);
+    if (x == 0) return;
+    func_00002988(o, (M2C_FIELD(x, s32 *, 0x10) ^ 3) != 0);
+    v = M2C_FIELD(o, void ***, 0x1C);
+    pg = ((paf::View *) (M2C_FIELD(*v, void *(**)(void **), 0x24)(v)))->PageRoot(D_0001FD5C);
+    if (pg != 0) {
+        if (M2C_FIELD(x, s32 *, 0x10) == 3) {
+            func_00003390(pg, o);
+        } else {
+            pg->KillTimerCB(0xCA);
+            float t = D_0001FDD0;
+            pg->SetInterval(0xCA, t, func_0000372C, o);
+        }
+    }
+    func_00008434((s32) o);
+}
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001FDD0);
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000085C4);
+#endif
 
 void func_00004DD8(s32 arg0) {
     func_00008434(arg0);
