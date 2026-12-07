@@ -425,8 +425,35 @@ extern "C" u32 func_000BE248(u8 *buf, s32 pos, u32 n) {
     return ret;
 }
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE2C0);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE334);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE3A8);
+extern "C" s32 func_000BE2C0(u8);
+
+extern "C" void func_000BE334(u8 flag, u8 *out, u32 val) {
+    u32 tmp = val;
+    u8 *b = (u8 *) &tmp;
+    if (func_000BE2C0(flag)) {
+        out[3] = b[3];
+        out[2] = b[2];
+        out[1] = b[1];
+        out[0] = b[0];
+    } else {
+        out[3] = tmp >> 24;
+        out[2] = tmp >> 16;
+        out[1] = tmp >> 8;
+        out[0] = b[0];
+    }
+}
+
+extern "C" void func_000BE3A8(u8 flag, u8 *out, u16 val) {
+    u16 tmp = val;
+    u8 *b = (u8 *) &tmp;
+    if (func_000BE2C0(flag)) {
+        out[1] = b[1];
+        out[0] = b[0];
+    } else {
+        out[0] = b[0];
+        out[1] = val >> 8;
+    }
+}
 void func_00117618(struct Unk_func_00117618_0 *arg0, s32 arg1) {
     arg0->pad0[0] = (u8) arg1;
 }

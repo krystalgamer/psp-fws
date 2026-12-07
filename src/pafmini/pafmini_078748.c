@@ -2947,9 +2947,41 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3794);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A380C);
 
+#if FW_VERSION == 100
+extern "C" s32 func_000A380C(u8);
+
+extern "C" void func_000A3880(u8 flag, u8 *out, u32 val) {
+    u32 tmp = val;
+    u8 *b = (u8 *) &tmp;
+    if (func_000A380C(flag)) {
+        out[3] = b[3];
+        out[2] = b[2];
+        out[1] = b[1];
+        out[0] = b[0];
+    } else {
+        out[3] = tmp >> 24;
+        out[2] = tmp >> 16;
+        out[1] = tmp >> 8;
+        out[0] = b[0];
+    }
+}
+
+extern "C" void func_000A38F4(u8 flag, u8 *out, u16 val) {
+    u16 tmp = val;
+    u8 *b = (u8 *) &tmp;
+    if (func_000A380C(flag)) {
+        out[1] = b[1];
+        out[0] = b[0];
+    } else {
+        out[0] = b[0];
+        out[1] = val >> 8;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3880);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A38F4);
+#endif
 #endif
 
 #if FW_VERSION == 282
