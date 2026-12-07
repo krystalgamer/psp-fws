@@ -108,6 +108,8 @@ segments:
       - [0x2B408, c, msvideo_plugin_037A18]
       - [0x2B8A0, c, msvideo_plugin_038660]
       - [0x2B928, c, msvideo_plugin_0386E8]
+      - [0x2B9BC, c, msvideo_plugin_03877C]
+      - [0x2BA60, c, msvideo_plugin_038820]
       - [0x2BA94, c, msvideo_plugin_0002BA14]
       - [0x2BAE0, c, msvideo_plugin_038890]
       - [0x2BB60, c, msvideo_plugin_02BAE0]
