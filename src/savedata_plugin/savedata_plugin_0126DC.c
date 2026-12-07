@@ -133,7 +133,14 @@ void *func_00012CB4(Class_000227B8Ex *o, s32 idx)
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00012D18);
+extern "C" void *func_00012D18(Class_000227B8Ex *o) {
+    VList::iterator it = o->list.begin();
+    void *w = M2C_FIELD(M2C_FIELD(o, void **, 0x38), void **, 0x38);
+    s32 idx = M2C_FIELD(w, s32 *, 0x330) != 0 ? M2C_FIELD(w, s32 *, 0x33C) : -1;
+    s32 n = idx - ((Class_00022578 *) *it)->unk10;
+    it.advance(n);
+    return *it;
+}
 
 s32 func_00010994(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x10);

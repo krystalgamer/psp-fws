@@ -773,7 +773,14 @@ void *func_0000FC80(Class_00020098Ex *o, s32 idx)
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000FCE4);
+extern "C" void *func_0000FCE4(Class_00020098Ex *o) {
+    VList::iterator it = o->list.begin();
+    void *w = M2C_FIELD(M2C_FIELD(o, void **, 0x38), void **, 0x38);
+    s32 idx = M2C_FIELD(w, s32 *, 0x330) != 0 ? M2C_FIELD(w, s32 *, 0x33C) : -1;
+    s32 n = idx - ((SdJobView *) *it)->unk10;
+    it.advance(n);
+    return *it;
+}
 
 s32 func_0000FD48(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x10);

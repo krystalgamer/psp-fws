@@ -256,11 +256,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008E98);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007C24);
 
-extern "C" s32 func_00012D18(s32);
+extern "C" void *func_00012D18(void *);
 extern "C" s32 func_00007E9C(void *arg0, s32 arg1) {
     if (arg0 == NULL) return -1;
     if (Job_isCanceled(arg1) != 0) return -1;
-    s32 t = func_00012D18(M2C_FIELD(arg0, s32 *, 0x20));
+    void *t = func_00012D18(M2C_FIELD(arg0, void **, 0x20));
     if (t == 0) return -1;
     if (Job_isCanceled(arg1) != 0) return -1;
     s32 u = M2C_FIELD(t, s32 *, 0x1C);
