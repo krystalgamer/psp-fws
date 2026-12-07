@@ -936,7 +936,28 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000015E0);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001964);
 #endif
 
+#if FW_VERSION == 100
+extern const float D_000208A4;
+extern "C" void func_00000DC0(void *list, float f);
+extern "C" void func_00001B90(paf::PhWidget *w) {
+    struct Unk_D_00022EE0 *o = D_00022EE0;
+    paf::PhXmList *l = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
+    void *t = M2C_FIELD(o, void **, 0x20);
+    M2C_FIELD(o, paf::PhXmList **, 0x38) = l;
+    func_000102C4(t, (s32) D_00022EE0, M2C_FIELD(l, s32 *, 0x334));
+    M2C_FIELD(o, paf::PhXmList **, 0x38)->SetItemType(7, 0xFFFF);
+    M2C_FIELD(o, paf::PhXmList **, 0x38)->SetItemNum(0);
+    paf::PhXmList *y = M2C_FIELD(o, paf::PhXmList **, 0x38);
+    y->vfunc54(1, 0.0f);
+    y->KillTimerCB(0x1000003);
+    paf::PhXmList *z = M2C_FIELD(o, paf::PhXmList **, 0x38);
+    z->ShowFade(D_000208A4, 1, 0);
+    func_00000DC0(M2C_FIELD(o, void **, 0x38), 0.0f);
+}
+INCLUDE_RODATA("nonmatchings/savedata_plugin", D_000208A4);
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001B90);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001C50);
 
@@ -983,7 +1004,29 @@ void func_00001E90(s32 arg0, void *arg1) {
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001E04);
 #endif
 
+#if FW_VERSION == 100
+extern const float D_000208A8;
+extern const float D_000208AC;
+extern const float D_000208B0;
+extern char D_00021A90[], D_00021AA4[], D_00021AB4[];
+extern "C" void func_00001F70(s32 arg0, void *arg1) {
+    struct Unk_D_00022EE0 *o;
+    void **c;
+    if ((M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) return;
+    o = D_00022EE0;
+    if (M2C_FIELD(M2C_FIELD(o, u8 **, 0x24), u8 *, 4) == 0) return;
+    if (func_00009FAC(M2C_FIELD(o, void **, 0x28)) == 0) return;
+    func_000022C8(8);
+    M2C_FIELD(o, paf::PhWidget **, 0x38)->SetAnim(0x1000001, D_000208B0, 0.0f, 4, vec4(D_000208A8, 0.0f, 0.0f, D_000208AC));
+    c = M2C_FIELD(o, void ***, 0x1C);
+    func_000111A4(c, (s32) M2C_FIELD(*c, void *(**)(void **), 0x24)(c), (s32) D_00021A90, (s32) D_00021AA4, 0, (s32) D_00021AB4, 0);
+}
+INCLUDE_RODATA("nonmatchings/savedata_plugin", D_000208A8);
+INCLUDE_RODATA("nonmatchings/savedata_plugin", D_000208AC);
+INCLUDE_RODATA("nonmatchings/savedata_plugin", D_000208B0);
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001F70);
+#endif
 
 #if FW_VERSION == 103
 void func_00001DE4(s32 arg0, void *arg1) {
