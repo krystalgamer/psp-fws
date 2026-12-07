@@ -77,6 +77,7 @@ segments:
       - [0x51D0C, c, music_plugin_0004F644]
       - [0x53D9C, c, music_plugin_0516C8]
       - [0x57E84, c, music_plugin_055128]
+      - [0x589EC, c, music_plugin_00055C18]
       - [0x58B38, c, music_plugin_055D64]
       - [0x5AB2C, c, music_plugin_057F2C]
       - [0x5ABFC, c, music_plugin_crtend]

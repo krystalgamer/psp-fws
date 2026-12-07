@@ -321,6 +321,7 @@ segments:
       - [0x54BD0, c, music_plugin_00054B50]
       - [0x54EC4, c, music_plugin_00054E44]
       - [0x551A8, c, music_plugin_055128]
+      - [0x55C98, c, music_plugin_00055C18]
       - [0x55DE4, c, music_plugin_055D64]
       - [0x55FDC, c, music_plugin_00055F5C]
       - [0x561A8, c, music_plugin_00056128]

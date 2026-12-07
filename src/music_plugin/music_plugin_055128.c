@@ -1,5 +1,6 @@
 /* lang: c++ */
 /* cflags: -O2 -fno-reorder-blocks */
+/* linkonce: after music_plugin_00055C18 */
 #include "common.h"
 #include "music_plugin_decls.h"
 
@@ -27,8 +28,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00055150);
 INCLUDE_ASM("nonmatchings/music_plugin_055128", func_0005526C);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_055128", D_00060EF0);
-
-
+#endif
 
 #if FW_VERSION == 100
 extern const char D_00060F80[0x38] = "T_MagicGateA   \0T_SDMI         \0T_SDMI_PD      ";
@@ -40,19 +40,16 @@ extern "C" s32 func_000553B4(s32 arg0, s32 arg1) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/music_plugin_055128", func_000553B4);
 #endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_055128", func_000553B4);
 #endif
 
 #if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/music_plugin_055128", D_00060FB8);
 
-
-
 INCLUDE_RODATA("nonmatchings/music_plugin_055128", D_00061028);
-
-
 
 INCLUDE_RODATA("nonmatchings/music_plugin_055128", D_00063DB0);
 
@@ -80,6 +77,7 @@ void func_0005546C(s32 *arg0) {
 
 extern "C" void func_00057D84(char *);
 extern "C" void func_000554B4(char *arg0);
+
 void func_000554B4(char *arg0) {
     func_00057D84(arg0);
     *(char **)arg0 = (char *)&D_00061028;
@@ -90,6 +88,7 @@ void func_000554B4(char *arg0) {
 }
 
 extern "C" void func_00055508(char *arg0);
+
 void func_00055508(char *arg0) {
     func_00057D84(arg0);
     *(char **)arg0 = (char *)&D_00061028;
@@ -135,6 +134,7 @@ void func_000557FC(void *arg0) {
 
 extern "C" char D_00060FB8[];
 extern "C" void func_0005580C(char *arg0);
+
 void func_0005580C(char *arg0) {
     func_00057D04((s32 *)arg0);
     *(char **)arg0 = D_00060FB8;
@@ -145,6 +145,7 @@ void func_0005580C(char *arg0) {
 }
 
 extern "C" void func_0005585C(char *arg0);
+
 void func_0005585C(char *arg0) {
     func_00057D04((s32 *)arg0);
     *(char **)arg0 = D_00060FB8;
@@ -187,6 +188,4 @@ s32 func_00055B1C(void) {
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00055B24);
-
-INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00055C18);
 #endif
