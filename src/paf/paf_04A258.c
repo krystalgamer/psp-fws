@@ -337,7 +337,27 @@ void func_00044394(Class_0016AAE0 *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+struct ImageDecoder_443C4 {
+    s32 unk0;
+    paf::Image *img;
+};
+extern "C" s32 func_0003A690(ImageDecoder_443C4 *, void *, void *, void *, s32, s32, s32);
+extern "C" s32 func_000443C4(ImageDecoder_443C4 *self, s32 a, s32 b, s32 c, bool unload) {
+    s32 r = 0;
+    if (self->img->Load(unload) != 0) {
+        u8 *img = (u8 *) self->img;
+        s32 ret = func_0003A690(self, img + 0x2C, img + 4, img + 0x18, c, a, b);
+        if (unload) {
+            self->img->UnLoad();
+        }
+        r = ret;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_000443C4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003A690);
 
@@ -1383,7 +1403,25 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0004CAB4);
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004CB9C);
 
+#if FW_VERSION == 100
+struct Decoder_4CCB0 {
+    virtual void unk0();
+    virtual s32 Setup(s32, s32, s32, s32, s32);
+    virtual void unk2();
+    virtual void Destroy();
+};
+extern "C" Decoder_4CCB0 *func_0003DDD0(s32, s32, s32);
+extern "C" s32 func_0004CCB0(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
+    Decoder_4CCB0 *dec = func_0003DDD0(a, b, c);
+    if (dec != 0 && dec->Setup(a, b, d, e, f) == 0) {
+        dec->Destroy();
+        dec = 0;
+    }
+    return (s32) dec;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004CCB0);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00048BA8);

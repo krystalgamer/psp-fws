@@ -3500,6 +3500,9 @@ public:
     s32 Mirror();
     s32 SetCancelFunc(bool (*)(void*), void*);
     int UnLoad();
+#if FW_VERSION == 100
+    int Load(bool);
+#endif
     int SetExtent(paf::ImageExtent const&, paf::OpResizeType);
     s32 Rotation90(int);
     static void OpenGIM(void*, unsigned int);

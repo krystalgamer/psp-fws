@@ -55,8 +55,6 @@ extern "C" s32 func_000BA36C(struct Obj_BA36C *o) {
     return r;
 }
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA3D0);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA67C);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA72C);
 struct ObjBA8C0 {
     char pad0[0xC];
     s32 f0C;
@@ -67,6 +65,44 @@ struct ParBA8C0 { s32 kind; u16 w4; u16 w6; u16 w8; u16 wA; u16 wC; u16 wE; };
 struct SizeBA7DC { u16 w; u16 h; };
 extern "C" s32 func_000BC530(ObjBA8C0 *, u32, s32);
 extern "C" s32 func_000BC96C(ObjBA8C0 *, u32, ParBA8C0 *);
+#if FW_VERSION == 100
+struct InfoBA67C { s32 w[15]; };
+
+extern "C" s32 func_000BA67C(ObjBA8C0 *o, u16 id, InfoBA67C *out) {
+    s32 ret;
+    if (o == 0) {
+        return 0x80460003;
+    }
+    if (out == 0) {
+        return 0x80460003;
+    }
+    ret = func_000BC530(o, id, 0);
+    if (ret != 0) {
+        return ret;
+    }
+    *out = *(InfoBA67C *) ((u8 *) o + 0x10);
+    return 0;
+}
+
+extern "C" s32 func_000BA72C(ObjBA8C0 *o, u16 id, InfoBA67C *out) {
+    s32 ret;
+    if (o == 0) {
+        return 0x80460003;
+    }
+    if (out == 0) {
+        return 0x80460003;
+    }
+    ret = func_000BC96C(o, id, (ParBA8C0 *) out);
+    if (ret != 0) {
+        return ret;
+    }
+    *out = *(InfoBA67C *) ((u8 *) o + 0x10);
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA67C);
+INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA72C);
+#endif
 
 extern "C" s32 func_000BA7DC(ObjBA8C0 *o, u16 id, SizeBA7DC *out) {
     s32 ret;

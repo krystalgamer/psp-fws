@@ -930,6 +930,9 @@ public:
     s32 Resize(paf::ImageExtent const&, paf::OpResizeType);
     s32 SetCancelFunc(bool (*)(void*), void*);
     int UnLoad();
+#if FW_VERSION == 100
+    int Load(bool);
+#endif
     static void OpenGIM(void*, unsigned int);
     int SetExtent(paf::ImageExtent const&, paf::OpResizeType);
     paf::ImageExtent GetOriginalExtent() const;
