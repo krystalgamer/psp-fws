@@ -3232,7 +3232,11 @@ M2C_UNK func_00011FAC(void *);
 s32 func_00011FF4(const char *path, u32 size);
 void func_00012000(void *arr, const void *e);
 void func_000120A4(struct Unk_func_000120A4_0 *arg0);
+#if FW_VERSION == 100
+void func_000120E8(s32, s32);
+#else
 s32 func_000120E8(s32, s32);
+#endif
 void func_000121E0(void);
 void func_000121E8(void);
 void func_000121F0(void *, s32);

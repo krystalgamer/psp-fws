@@ -2891,7 +2891,11 @@ void func_0000DDAC(struct Unk_func_0000DDAC_0 *arg0);
 void func_0000DDBC(s32 arg0);
 void func_0000DE50(void *arr, const void *e);
 void func_0000DEF4(struct Unk_func_0000DEF4_0 *arg0);
+#if FW_VERSION == 100
+void func_0000DF38(s32, s32);
+#else
 s32 func_0000DF38(s32, s32);
+#endif
 #if FW_VERSION == 100
 void func_0000E180(paf::PhWidget *, void *, u8);
 #else
