@@ -123,7 +123,46 @@ extern "C" void func_0001AFE4(void *dst, void *src) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001ADB4", func_0001B074);
+struct VecIter_1B074 {
+    void **p;
+    VecIter_1B074() {}
+    VecIter_1B074(void **p_) : p(p_) {}
+    VecIter_1B074(const VecIter_1B074 &o) : p(o.p) {}
+    ~VecIter_1B074() {}
+    s32 operator-(const VecIter_1B074 &o) const { return p - o.p; }
+};
+
+struct Vec_1B074 {
+    void **data;
+    s32 size;
+    s32 cap;
+    VecIter_1B074 begin() { return VecIter_1B074(data); }
+};
+
+extern "C" VecIter_1B074 func_0001B074(Vec_1B074 *self, VecIter_1B074 pos, void *const &val) {
+    s32 idx;
+    if (self->size == 0) {
+        idx = 0;
+    } else {
+        VecIter_1B074 b = self->begin();
+        VecIter_1B074 tmp;
+        idx = pos - b;
+    }
+    if (self->cap < self->size + 1) {
+        func_0001B324(self, self->cap + 10);
+    }
+    if (self->size > 0) {
+        void **p = self->data + self->size;
+        if (p != 0) *p = self->data[self->size - 1];
+        for (s32 i = self->size - 1; i > idx; i--) self->data[i] = self->data[i - 1];
+        self->data[idx] = val;
+    } else {
+        void **p = self->data;
+        if (p != 0) *p = val;
+    }
+    self->size++;
+    return VecIter_1B074(self->data + idx);
+}
 
 extern "C" void func_0001B184(void *dst, void *src) {
     typedef void *T;
@@ -141,7 +180,30 @@ extern "C" void func_0001B184(void *dst, void *src) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001ADB4", func_0001B214);
+extern "C" VecIter_1B074 func_0001B214(Vec_1B074 *self, VecIter_1B074 pos, void *const &val) {
+    s32 idx;
+    if (self->size == 0) {
+        idx = 0;
+    } else {
+        VecIter_1B074 b = self->begin();
+        VecIter_1B074 tmp;
+        idx = pos - b;
+    }
+    if (self->cap < self->size + 1) {
+        func_0001B3E4(self, self->cap + 10);
+    }
+    if (self->size > 0) {
+        void **p = self->data + self->size;
+        if (p != 0) *p = self->data[self->size - 1];
+        for (s32 i = self->size - 1; i > idx; i--) self->data[i] = self->data[i - 1];
+        self->data[idx] = val;
+    } else {
+        void **p = self->data;
+        if (p != 0) *p = val;
+    }
+    self->size++;
+    return VecIter_1B074(self->data + idx);
+}
 
 extern "C" void func_0001B324(void *arg, s32 n) {
     PushArr *a = (PushArr *) arg;
