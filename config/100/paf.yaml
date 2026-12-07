@@ -90,6 +90,8 @@ segments:
       - [0x38B18, c, paf_00038A98]
       - [0x38BD0, c, paf_100_49E60]
       - [0x38C28, c, paf_100_49EB8]
+      - [0x38E78, c, paf_038DF8]
+      - [0x38EC8, c, paf_038E48]
       - [0x38FC8, c, paf_04A258]
       - [0x3E05C, c, paf_03DFDC]
       - [0x3E14C, c, paf_03E0CC]
