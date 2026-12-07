@@ -21,7 +21,52 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001ACD8);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001AE34);
 
+#if FW_VERSION == 100
+struct Sub15F8C {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual void v44(); virtual void v45();
+    virtual s32 vB8(s32, s32);
+};
+struct Obj15F8C {
+    u8 pad0[0x30];
+    Sub15F8C *unk30;
+    u8 pad34[0x2C];
+    paf::PhWidget *unk60;
+    s32 unk64;
+    s32 unk68;
+    paf::PhWidget *unk6C;
+    u8 unk70;
+};
+static inline void setVis15F8C(paf::PhWidget *w, bool v) {
+    M2C_FIELD(w, bool *, 0x1FE) = v;
+    M2C_FIELD(w, bool *, 0x1FF) = v;
+    w->UpdateCameras();
+}
+extern "C" void func_00015F8C(Obj15F8C *arg0) {
+    if (arg0->unk60 != 0) {
+        setVis15F8C(arg0->unk60, true);
+    }
+    if (arg0->unk6C != 0) {
+        setVis15F8C(arg0->unk6C, false);
+    }
+    if (arg0->unk30 != 0) {
+        arg0->unk30->vB8(0, 0);
+    }
+    arg0->unk70 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_00015F8C);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_00016020);
 

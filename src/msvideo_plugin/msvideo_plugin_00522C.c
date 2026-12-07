@@ -4535,7 +4535,26 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000107A0);
 #if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010814);
 
+#if FW_VERSION == 100
+struct Obj108D0 : paf::PhHandler {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void SetColor(const vec4 &);
+};
+extern "C" void func_000108D0(Obj108D0 *arg0, s32 arg1, paf::PhHandler *arg2) {
+    arg0->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.5f));
+    arg0->KillTimerCB(0x1000002);
+    if (arg2 != 0) {
+        arg2->KillTimerCB(0x1000009);
+        arg2->KillTimerCB(0x100000A);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000108D0);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010964);
 
