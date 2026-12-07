@@ -2183,7 +2183,40 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021DD0);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00004158);
 
+#if FW_VERSION == 100
+extern "C" s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
+extern "C" void func_00004670(paf::PhWidget *w, void *o, s32 x);
+extern "C" void func_0000459C(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o) {
+    void *c;
+    void *l;
+    s32 idx;
+    const char *key;
+    if (M2C_FIELD(o, u8 *, 0x51) != 0) {
+        w->KillTimerCB(0xC8);
+        return;
+    }
+    l = M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x58);
+    idx = -1;
+    if (M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x33C);
+    }
+    if (func_0000CA04(l, idx) == 0) {
+        w->KillTimerCB(0xC8);
+        return;
+    }
+    key = (const char *) func_0000FB1C((SuKeyTable *) M2C_FIELD(o, void **, 0x30), 3);
+    c = w->FindChild(key, 0);
+    if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) return;
+    if (sce_paf_private_strncmp((const char *) func_0001351C(M2C_FIELD(o, s32 *, 0x1C)), D_00020A4C, 0xE) != 0) {
+        w->KillTimerCB(0xC8);
+        return;
+    }
+    func_00004670(w, o, 0);
+    w->KillTimerCB(0xC8);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000459C);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
