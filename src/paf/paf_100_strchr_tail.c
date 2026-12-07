@@ -33,7 +33,18 @@ extern "C" int strcmp_d(const char *a, const char *b) {
     return a[0] - b[-1];
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", sce_paf_private_strcasecmp);
+extern "C" int sce_paf_private_strcasecmp(const char *a, const char *b) {
+    int na = a == 0;
+    int nb = b == 0;
+    if (na | nb) {
+        if (a == b) return 0;
+        return -na | 1;
+    }
+    while (sce_paf_private_tolower(*a) == sce_paf_private_tolower(*b++)) {
+        if (*a++ == 0) return 0;
+    }
+    return sce_paf_private_tolower(a[0]) - sce_paf_private_tolower(b[-1]);
+}
 
 extern "C" char *sce_paf_private_strcpy(char *d, const char *s);
 
@@ -134,7 +145,18 @@ extern "C" int sce_paf_private_strncmp(const char *a, const char *b, int n) {
     return n < 0 ? 0 : a[0] - b[-1];
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", func_0010BCF8);
+extern "C" int func_0010BCF8(const char *a, const char *b, int n) {
+    int na = a == 0;
+    int nb = b == 0;
+    if (na | nb) {
+        if (a == b) return 0;
+        return -na | 1;
+    }
+    while (--n >= 0 && sce_paf_private_tolower(*a) == sce_paf_private_tolower(*b++)) {
+        if (*a++ == 0) return 0;
+    }
+    return n < 0 ? 0 : sce_paf_private_tolower(a[0]) - sce_paf_private_tolower(b[-1]);
+}
 
 extern "C" char *strncpy_d(char *d, const char *s, int n) __asm__("sce_paf_private_strncpy");
 
