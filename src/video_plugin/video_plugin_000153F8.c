@@ -1386,11 +1386,64 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001CF9C);
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001D028);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void _ZN14Class_00044158D1Ev(void *);
+extern "C" void _ZN14Class_00043FF0D2Ev(void *);
+struct VirtDel43250 { virtual ~VirtDel43250(); };
+struct Obj43250 {
+    void *vt0;
+    u8 pad4[0x34];
+    void *vt38;
+    void *vt3C;
+    u8 m40[0x138];
+    u8 m178[0x88];
+    u8 m200[0x9C];
+    u8 m29C[0x174];
+    u8 m410[0x140];
+    u8 m550[0x214];
+    VirtDel43250 *unk764;
+    VirtDel43250 *unk768;
+    u8 m76C[8];
+};
+
+static inline __attribute__((always_inline)) void dtor43250_body(Obj43250 *a0) {
+    char *vt = (char *)&D_00043250;
+    a0->vt0 = vt;
+    a0->vt38 = vt + 0x15C;
+    a0->vt3C = vt + 0x2A8;
+    if (a0->unk764 != 0) delete a0->unk764;
+    if (a0->unk768 != 0) delete a0->unk768;
+    _ZN14Class_00044158D1Ev(a0->m76C);
+    _ZN14Class_00043A60D1Ev((s32)a0->m550);
+    _ZN14Class_00044EB8D1Ev((s32)a0->m410);
+    _ZN14Class_00043B00D1Ev((s32)a0->m29C);
+    _ZN14Class_00044F70D1Ev((s32)a0->m200);
+    _ZN14Class_00043B98D1Ev((s32)a0->m178);
+    _ZN14Class_00044FE8D1Ev((s32)a0->m40);
+    _ZN14Class_00043FF0D2Ev(&a0->vt3C);
+    a0->vt38 = &D_00043510;
+    _ZN14Class_00043FD0D2Ev((M2C_UNK **)a0);
+}
+
+extern "C" s32 _ZN14Class_00043250D2Ev(s32 a0_) {
+    dtor43250_body((Obj43250 *)a0_);
+}
+
+extern "C" s32 _ZN14Class_00043250D1Ev(s32 a0_) {
+    dtor43250_body((Obj43250 *)a0_);
+}
+
+extern "C" s32 _ZN14Class_00043250D0Ev(s32 a0_) {
+    dtor43250_body((Obj43250 *)a0_);
+    operator delete((void *)a0_);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", _ZN14Class_00043250D2Ev);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", _ZN14Class_00043250D1Ev);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", _ZN14Class_00043250D0Ev);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001D344);
 

@@ -418,9 +418,102 @@ Class_00063900::~Class_00063900() {
     D_0007E540 = 0;
 }
 
+#if FW_VERSION == 100
+extern char D_00063930[];
+extern char D_00063B68[];
+
+struct Obj19444 {
+    void *vt0;
+    u8 pad4[0x1C];
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C;
+    s32 unk40;
+    s32 unk44;
+    s32 unk48;
+    s32 unk4C;
+    s32 unk50;
+    s32 unk54;
+    s32 unk58;
+    s32 unk5C;
+    s32 unk60;
+    s32 unk64;
+    s32 unk68;
+    s32 unk6C;
+    u8 unk70;
+    u8 pad71[7];
+    u8 unk78;
+    u8 pad79[3];
+    s32 unk7C;
+};
+
+extern "C" void func_00019398(s32 a0_, s32 a1, s32 a2) {
+    Obj19444 *a0 = (Obj19444 *)a0_;
+    _ZN14Class_00062640C2Eiiii(a0_, a1, (s32)D_00063930, 1, 3);
+    a0->vt0 = D_00063B68;
+    a0->unk20 = a2;
+    a0->unk24 = 0;
+    a0->unk28 = 0;
+    a0->unk2C = 0;
+    a0->unk30 = 0;
+    a0->unk34 = 0;
+    a0->unk38 = 0;
+    a0->unk3C = 0;
+    a0->unk40 = 0;
+    a0->unk44 = 0;
+    a0->unk48 = 0;
+    a0->unk4C = 0;
+    a0->unk50 = 0;
+    a0->unk54 = 0;
+    a0->unk58 = 0;
+    a0->unk5C = 0;
+    a0->unk60 = 0;
+    a0->unk64 = 0;
+    a0->unk68 = 0;
+    a0->unk6C = 0;
+    a0->unk70 = 0;
+    a0->unk78 = 0;
+    a0->unk7C = 0;
+}
+
+void func_00019444(s32 a0_, s32 a1, s32 a2) {
+    Obj19444 *a0 = (Obj19444 *)a0_;
+    _ZN14Class_00062640C2Eiiii(a0_, a1, (s32)D_00063930, 1, 3);
+    a0->vt0 = D_00063B68;
+    a0->unk20 = a2;
+    a0->unk24 = 0;
+    a0->unk28 = 0;
+    a0->unk2C = 0;
+    a0->unk30 = 0;
+    a0->unk34 = 0;
+    a0->unk38 = 0;
+    a0->unk3C = 0;
+    a0->unk40 = 0;
+    a0->unk44 = 0;
+    a0->unk48 = 0;
+    a0->unk4C = 0;
+    a0->unk50 = 0;
+    a0->unk54 = 0;
+    a0->unk58 = 0;
+    a0->unk5C = 0;
+    a0->unk60 = 0;
+    a0->unk64 = 0;
+    a0->unk68 = 0;
+    a0->unk6C = 0;
+    a0->unk70 = 0;
+    a0->unk78 = 0;
+    a0->unk7C = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00019398);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00019444);
+#endif
 
 Class_00062138_2::~Class_00062138_2() {
     D_0007E584 = 0;
