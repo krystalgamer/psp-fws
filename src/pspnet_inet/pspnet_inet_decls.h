@@ -3288,4 +3288,8 @@ s32 udp_output(struct mbuf *m, ...);
 s32 udp_sysctl(s32 *name, u32 namelen, void *oldp, u32 *oldlenp, void *newp, u32 newlen);
 s32 udp_usrreq(struct socket *so, s32 req, struct mbuf *m, struct mbuf *nam, struct mbuf *control);
 
+#if FW_VERSION == 100
+extern s32 D_0002E484[3];
+#endif
+
 #endif
