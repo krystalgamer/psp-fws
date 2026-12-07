@@ -1480,10 +1480,47 @@ extern "C" void func_00003934(paf::PhWidget *w) {
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003934);
 #endif
 
-#if FW_VERSION != 271
+#if FW_VERSION == 100
+extern "C" void func_000039E4(s32 a, s32 b) {
+    void *d = D_00022EE0;
+    s32 m;
+    func_000139B8(d, a, d);
+    func_00001E10(0);
+    m = M2C_FIELD(M2C_FIELD(d, void **, 0x1C), s32 *, 0x30);
+    switch (m) {
+    case 0:
+        func_0000625C(a, b, d);
+        break;
+    case 1:
+        func_00009CC8(a, b, d);
+        break;
+    }
+}
+#elif FW_VERSION != 271
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000039E4);
+#endif
 
+#if FW_VERSION != 271
+#if FW_VERSION == 100
+extern "C" void func_00003A80(s32 a, void *ev) {
+    void *d;
+    s32 m;
+    if (((u32) M2C_FIELD(ev, u32 *, 8) >> 8) & 0x80) return;
+    func_00010104(3, 0);
+    d = D_00022EE0;
+    m = M2C_FIELD(M2C_FIELD(d, void **, 0x1C), s32 *, 0x30);
+    switch (m) {
+    case 0:
+        func_000062B8(a, ev, d);
+        break;
+    case 1:
+        func_00008804(a, ev, d);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003A80);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
