@@ -680,7 +680,26 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000B00);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_0002197C);
 
+#if FW_VERSION == 100
+extern "C" void func_00001258(void *a, s32 b);
+extern "C" void func_00004670(paf::PhWidget *w, void *o, s32 x);
+extern "C" void func_00000BE4(paf::PhWidget *w) {
+    void *d = D_00022EE0;
+    s32 t = M2C_FIELD(d, s32 *, 0x30);
+    func_0000FA70(t, 0, (s32) &D_0002197C);
+    func_0000FA70(M2C_FIELD(d, s32 *, 0x30), 2, (s32) "savedata_title_text");
+    func_0000FA70(M2C_FIELD(d, s32 *, 0x30), 3, (s32) "detail_text");
+    func_0000FA70(M2C_FIELD(d, s32 *, 0x30), 4, (s32) "detail_sub_text");
+    if (M2C_FIELD(M2C_FIELD(d, void **, 0x28), u8 *, 4) != 0) {
+        if (func_00009FAC(M2C_FIELD(d, void **, 0x28)) == 0) {
+            func_00004670(w, d, 1);
+            func_00001258(d, 0x80102101);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000BE4);
+#endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000BC4);
@@ -1791,7 +1810,29 @@ void func_00004598(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void func_00004DE4(void);
+extern "C" void func_000036F8(void);
+extern "C" void func_000032B0(void *self, void *x, void *y, s32 z) {
+    void *p;
+    func_0000F298((Class_00022578 *) self, z, 1);
+    if (x != 0) {
+        if (y != 0) {
+            if (func_0000CA78(self) == 0) {
+                M2C_FIELD(self, void **, 0x18) = y;
+                M2C_FIELD(self, void **, 4) = x;
+                func_0000C9A4(self, 2);
+                p = M2C_FIELD(x, void **, 0x18);
+                M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_00004DE4, self, -1, -1, (M2C_UNK *) func_000036F8);
+                func_0000E500(p, M2C_FIELD(self, s32 *, 0xC));
+                func_0000E554(M2C_FIELD(x, void **, 0x18), M2C_FIELD(self, s32 *, 0xC), 2);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000032B0);
+#endif
 #endif
 
 #if FW_VERSION >= 282
@@ -1937,7 +1978,30 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021DD0);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void func_00004DE4(void);
+extern "C" void func_000036F8(void);
+extern "C" s32 func_00003A40(void *self) {
+    void *p;
+    s32 t = M2C_FIELD(self, s32 *, 0x14);
+    if (t == -1) {
+        if (M2C_FIELD(self, s32 *, 8) != 1) return 0;
+    }
+    if (t != -1) {
+        M2C_FIELD(self, s32 *, 0x10) = t;
+        M2C_FIELD(self, s32 *, 0x14) = -1;
+    }
+    M2C_FIELD(self, void **, 0x18) = func_0000A958(M2C_FIELD(M2C_FIELD(self, void **, 4), SuTable10 **, 0x28), M2C_FIELD(self, s32 *, 0x10));
+    func_0000C9A4(self, 2);
+    p = M2C_FIELD(M2C_FIELD(self, void **, 4), void **, 0x18);
+    M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_00004DE4, self, -1, -1, (M2C_UNK *) func_000036F8);
+    func_0000E500(p, M2C_FIELD(self, s32 *, 0xC));
+    func_0000E554(M2C_FIELD(M2C_FIELD(self, void **, 4), void **, 0x18), M2C_FIELD(self, s32 *, 0xC), 3);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003A40);
+#endif
 #endif
 
 #if FW_VERSION == 102
