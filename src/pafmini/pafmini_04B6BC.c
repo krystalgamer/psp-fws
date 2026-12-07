@@ -558,11 +558,11 @@ extern "C" void func_000672A0(S_000672A0 *t) {
 
 struct E_06E0 { float a[3]; };
 struct V_06E0 { E_06E0 *d; int n; int cap; };
-extern "C" void gr_06E0(V_06E0 *, int) __asm__("func_0006762C");
+extern "C" void func_0006762C(V_06E0 *, int);
 extern "C" void func_000506E0(V_06E0 *v, E_06E0 *x);
 
 extern "C" void func_000506E0(V_06E0 *v, E_06E0 *x) {
-    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_06E0(v, v->cap + 10);
+    if (__builtin_expect(v->cap < v->n + 1, 1)) func_0006762C(v, v->cap + 10);
     E_06E0 *p = v->d + v->n;
     if (p) *p = *x;
     v->n = v->n + 1;
@@ -615,7 +615,31 @@ extern "C" void func_0006751C(V_751C *v, E_751C *x) {
 
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_00067590_v100);
 
-INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0006762C);
+extern "C" void func_0006762C(V_06E0 *a, int n) {
+    typedef E_06E0 T;
+    if (a->d == 0) {
+        a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &a->d[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    {
+        T *old = a->d;
+        sce_paf_private_free2(old);
+    }
+    a->d = nd;
+    a->cap = n;
+}
 
 struct V_00050844 { void **d; int n; int cap; };
 

@@ -77,19 +77,47 @@ extern "C" void func_0004459C(char **self) {
     sce_paf_private_free2(head);
 }
 
-struct H_4604 { int a, b, c; };
-struct E_4604 { int a, b, c; unsigned char d; };
+struct E_4604 {
+    int a, b, c;
+    bool d;
+    E_4604() {}
+};
 struct V_4604 { E_4604 *d; int n; int cap; };
-extern "C" void gr_4604(V_4604 *, int) __asm__("func_000448F4");
+extern "C" void func_000448F4(V_4604 *, int);
 
 extern "C" void func_00044604(V_4604 *v, E_4604 *x) {
-    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_4604(v, v->cap + 10);
+    if (__builtin_expect(v->cap < v->n + 1, 1)) func_000448F4(v, v->cap + 10);
     E_4604 *p = v->d + v->n;
-    if (p) { *(H_4604 *)p = *(H_4604 *)x; p->d = x->d; }
+    if (p) *p = *x;
     v->n = v->n + 1;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_00044698);
+struct It_44698 {
+    E_4604 *p;
+    It_44698(E_4604 *q) : p(q) {}
+    It_44698(const It_44698 &o) : p(o.p) {}
+    int operator-(const It_44698 &o) const { return p - o.p; }
+    It_44698 operator+(int n) const { return It_44698(p + n); }
+};
+
+extern "C" It_44698 func_00044698(V_4604 *a, const It_44698 &first, const It_44698 &last) {
+    typedef E_4604 T;
+    It_44698 b(a->d);
+    int l = last - b;
+    int f = first - b;
+    int n = l - f;
+    for (int i = l; i < a->n; i++) {
+        a->d[f + (i - l)] = a->d[i];
+    }
+    for (int i = a->n - n; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    a->n -= n;
+    if (a->n < a->cap - 20) {
+        func_000448F4(a, a->cap - 10);
+    }
+    return It_44698(a->d) + f;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_000447A0);
 
@@ -109,7 +137,32 @@ extern "C" void ***func_00044880(void ***arg0, void *arg1, void **arg2) {
     return arg0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_000448F4);
+extern "C" void func_000448F4(V_4604 *a, int n) {
+    typedef E_4604 T;
+    if (a->d == 0) {
+        a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &a->d[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    {
+        T *old = a->d;
+        sce_paf_private_free2(old);
+    }
+    a->d = nd;
+    a->cap = n;
+}
+
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_5BC24", D_000D7690);
 

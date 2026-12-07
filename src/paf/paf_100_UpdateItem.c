@@ -824,7 +824,7 @@ INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FDA60);
 
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FDB34);
 
-struct StyleObj { virtual void v0(); virtual void v1(); virtual void v2(); virtual int SetBool(int, bool); virtual int SetInt(int, int); virtual int SetFloat(int, float); };
+struct StyleObj { virtual void v0(); virtual void v1(); virtual void v2(); virtual int SetBool(int, bool); virtual int SetInt(int, int); virtual int SetFloat(int, float); virtual int SetVec4(int, vec4 const &); };
 struct StyleHost { char pad[8]; char r[0x14]; s32 w; char pad2[4]; StyleObj *o; };
 extern "C" int func_000FDD50(StyleHost *);
 extern "C" void func_000CE728(s32, s32, u8);
@@ -883,11 +883,45 @@ extern "C" int func_000FE530(StyleHost *self, int id, bool v) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FE5F0);
+extern "C" int func_000FE5F0(StyleHost *self, int id, int v) {
+    if (id == 25) (*(void (***)(void *, int)) self)[0x24](self, v);
+    if (id < 12)
+        return ((paf::PhSRender *) self->r)->SetStyle(id, v);
+    if (id < 25) {
+        self->o->SetInt(id, v);
+        s32 w = self->w;
+        if (w != 0) ((void (*)(s32, s32, int)) func_000CE7E4)(w, id, v);
+        return 0;
+    }
+    if (func_000FDD50(self) >= 0) ((void (*)(s32, s32, int)) func_000CE7E4)(self->w, id, v);
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FE6C4);
+extern "C" int func_000FE6C4(StyleHost *self, int id, float v) {
+    if (id < 12)
+        return ((paf::PhSRender *) self->r)->SetStyle(id, v);
+    if (id < 25) {
+        self->o->SetFloat(id, v);
+        s32 w = self->w;
+        if (w != 0) ((void (*)(s32, s32, float)) func_000CE8C4)(w, id, v);
+        return 0;
+    }
+    if (func_000FDD50(self) >= 0) ((void (*)(s32, s32, float)) func_000CE8C4)(self->w, id, v);
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FE780);
+extern "C" int func_000FE780(StyleHost *self, int id, vec4 const *v) {
+    if (id < 12)
+        return ((paf::PhSRender *) self->r)->SetStyle(id, *v);
+    if (id < 25) {
+        self->o->SetVec4(id, *v);
+        s32 w = self->w;
+        if (w != 0) ((void (*)(s32, s32, vec4 const *)) func_000CE9D0)(w, id, v);
+        return 0;
+    }
+    if (func_000FDD50(self) >= 0) ((void (*)(s32, s32, vec4 const *)) func_000CE9D0)(self->w, id, v);
+    return 0;
+}
 
 struct VT_7441C { void *pad[7]; int (*f)(void *, int, int); };
 struct Q_7441C { VT_7441C *vt; };
