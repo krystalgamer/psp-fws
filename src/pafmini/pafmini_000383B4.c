@@ -51,19 +51,4 @@ void func_00019278(struct Unk_func_00019278_0 *arg0) {
     arg0->unk4A = 0;
     arg0->unk4C = 0;
 }
-
-INCLUDE_ASM("nonmatchings/pafmini_000383B4", func_000192D8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000383B4", func_00019330);
-
-INCLUDE_ASM("nonmatchings/pafmini_000383B4", func_000193E0);
-
-INCLUDE_ASM("nonmatchings/pafmini_000383B4", func_000194EC);
-
-INCLUDE_ASM("nonmatchings/pafmini_000383B4", func_00019580);
-
-INCLUDE_ASM("nonmatchings/pafmini_000383B4", func_000195D0);
-
-Class_000D1E30::Class_000D1E30() {
-}
 #endif
