@@ -27,6 +27,18 @@ public:
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
+class PhEvent {
+public:
+    PhEvent();
+    virtual ~PhEvent() {}
+    u32 type;
+    u32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+};
 class PhSRender {
 public:
     int SetStyle(int id, int value);
@@ -2939,7 +2951,11 @@ s32 func_000082A4(s32 arg0);
 s32 func_000082C4(void *arg0, s32 arg1);
 s32 func_000084B0(s32, s32);
 s32 func_00008754(void *arg0, s32 arg1);
+#if FW_VERSION == 100
+s32 func_00008974(s32 a, s32 b, s32 c);
+#else
 void func_00008974(s32 a, s32 b, s32 c);
+#endif
 #if FW_VERSION == 100
 s32 func_00008A68(void *arg0, u32 arg1);
 #endif
@@ -3055,7 +3071,11 @@ void func_0000C7B0(void *arg0, void *job);
 M2C_UNK func_0000BCEC(s32, M2C_UNK);
 s32 func_0000BCF0(s32, s32);
 s32 func_0000BD50(void *o, s32 job);
+#if FW_VERSION == 100
+void func_0000BDD0(s32 arg0, void *arg1, s32 arg2, s32 arg3);
+#else
 void func_0000BDD0(void);
+#endif
 s32 func_0000BE0C(s32, s32, s32);
 void func_0000BE34(s32 arg0, s32 arg1);
 void func_0000BE88(void);

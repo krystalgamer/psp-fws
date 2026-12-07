@@ -3979,7 +3979,33 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00008CAC);
 Class_0001FE08::~Class_0001FE08() {
 }
 
+#if FW_VERSION == 100
+s32 func_00008D54(s32 a0, s32 a1, s32 a2) {
+    u8 *arg0 = (u8 *)a0;
+    paf::PhWidget *arg1 = (paf::PhWidget *)a1;
+    void *arg2 = (void *)a2;
+    if (arg2 != NULL && arg1 != NULL) {
+        paf::PhEvent ev;
+        if (arg0[0x1D] & 1) {
+            ev.type = (ev.type & 0xFFFF0000) | 0x401;
+            s32 r = M2C_FIELD(arg2, s32 (**)(void), 0x5C)();
+            ev.unkC = r;
+            ev.unk10 = r;
+            func_00008FC8(arg1, &ev, arg0);
+        }
+        if (arg0[0x1D] & 2) {
+            ev.type = (ev.type & 0xFFFF0000) | 0x400;
+            s32 r = M2C_FIELD(arg2, s32 (**)(void), 0x58)();
+            ev.unkC = r;
+            ev.unk10 = r;
+            func_00008FC8(arg1, &ev, arg0);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00008D54);
+#endif
 #endif
 
 #if FW_VERSION < 103
@@ -4458,7 +4484,29 @@ s32 func_00009ECC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return __builtin_allegrex_min(func_000147F4(arg0, arg1, arg2, arg3), 0);
 }
 
+#if FW_VERSION == 100
+struct SaveDirEntry {
+    char name[0x34];
+};
+s32 func_00009EF0(s32 a, s32 b, const char *name) {
+    SaveDirEntry *arr = (SaveDirEntry *)a;
+    u32 i;
+    for (i = 0; i < (u32)b; i++) {
+        if (sce_paf_private_strcmp(arr[i].name, name) == 0) {
+            i++;
+            break;
+        }
+    }
+    for (; i < (u32)b; i++) {
+        sce_paf_private_memcpy(&arr[i - 1], &arr[i], 0x20);
+    }
+    b--;
+    arr[b].name[0] = '\0';
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00009EF0);
+#endif
 
 VStr &VStr::operator=(const VStr &o) {
     if (this->buf != &PRX_ZERO) {
