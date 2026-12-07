@@ -182,6 +182,7 @@ public:
     int SetItemType(int, int);
     int SetItemNum(int);
     void SetOtherItemAlpha(float, float, float);
+    void BlinkStart(float);
     void BlinkEnd(float);
     void ShowItems(float, float);
 };
@@ -2516,7 +2517,11 @@ void func_000022C8(s32 arg0);
 M2C_UNK func_0000231C(void *, M2C_UNK);
 void func_000025D8(s32 arg0);
 void func_00002600(s32 arg0, void *arg1);
+#if FW_VERSION == 100
+void func_0000273C(void *);
+#else
 s32 func_0000273C(s32);
+#endif
 void func_0000283C(void *, s32);
 void func_000028C8(paf::PhWidget *w);
 void func_00002BD8(s32 arg0);

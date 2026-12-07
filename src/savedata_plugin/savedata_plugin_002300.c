@@ -1,0 +1,517 @@
+/* cflags: -O2 -ffunction-sections -fno-merge-constants */
+/* lang: c++ */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#include "common.h"
+#include "savedata_plugin_decls.h"
+
+namespace paf {
+Str_000020C4 FormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *a2, const wchar_t *a3, const wchar_t *a4,
+                          const wchar_t *a5, const wchar_t *a6, const wchar_t *a7, const wchar_t *a8, const wchar_t *a9);
+}
+
+#if FW_VERSION == 100
+/* the module's instance of the paf smart pointer for paf::Surface (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const SurfaceRCPtr &o);
+#endif
+
+/* the module's instance of the paf smart pointer for Mp_00005BC4 (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<Mp_00005BC4>::AddRef();
+template <> paf::MiconRCPtr<Mp_00005BC4>::MiconRCPtr(Mp_00005BC4 *p);
+
+/* the module's instance of the paf smart pointer for Mp_00005B94 (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<Mp_00005B94>::AddRef();
+template <> paf::MiconRCPtr<Mp_00005B94>::MiconRCPtr(Mp_00005B94 *p);
+
+#if FW_VERSION == 100
+extern "C" void func_0000283C(void *arg0, s32 arg1) {
+    void **temp_a0 = M2C_FIELD(arg0, void ***, 0x1C);
+    if (((paf::View *) (M2C_FIELD(*temp_a0, void *(**)(void **), 0x24)(temp_a0)))->PageRoot(D_00021B5C) == 0) return;
+    if (((arg1 == 0x80101003) | (arg1 == 0x80101001)) == 0) return;
+    func_0000273C(arg0);
+}
+
+void func_000028C8(paf::PhWidget *w) {
+    paf::PhMenuList *list = (w != NULL && w->vIsInherit(paf::PhMenuList::WidgetType())) ? (paf::PhMenuList *) w : NULL;
+
+    if (list != NULL) {
+        list->SetSelected(0);
+    }
+}
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_000023EC);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002554);
+
+void func_00002BD8(s32 arg0) {
+    func_000139B8(D_00022EE0, arg0, D_00022EE0);
+}
+
+void func_00002C00(s32 arg0, void *arg1) {
+    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+
+    } else {
+        func_00002D74((s32) D_00022EE0);
+    }
+}
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002C38);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002D74);
+
+extern const char D_000209C0[12];
+
+extern "C" void func_00002EB0(void *arg0, s32 arg1) {
+    void **temp_a0;
+    if (arg0 == NULL) return;
+    temp_a0 = M2C_FIELD(arg0, void ***, 0x1C);
+    if (((paf::View *) (M2C_FIELD(*temp_a0, void *(**)(void **), 0x24)(temp_a0)))->PageRoot(D_000209C0) == 0) return;
+    if (arg1 == 0x80101001) { func_00002D74((s32) arg0); return; }
+    if (arg1 == 0x80101003) { func_00002D74((s32) arg0); return; }
+}
+
+extern const char D_000209C0[12] = "page_info";
+
+extern "C" void func_00003934(paf::PhWidget *w) {
+    paf::PhInfoList *l = (w != NULL && w->vIsInherit(paf::PhInfoList::WidgetType())) ? (paf::PhInfoList *) w : NULL;
+    if (l != NULL) {
+        l->vfunc54(1, 0.0f);
+        l->KillTimerCB(0x1000003);
+    }
+}
+
+extern "C" void func_000039E4(s32 a, s32 b) {
+    void *d = D_00022EE0;
+    s32 m;
+    func_000139B8(d, a, d);
+    func_00001E10(0);
+    m = M2C_FIELD(M2C_FIELD(d, void **, 0x1C), s32 *, 0x30);
+    switch (m) {
+    case 0:
+        func_0000625C(a, b, d);
+        break;
+    case 1:
+        func_00009CC8(a, b, d);
+        break;
+    }
+}
+
+extern "C" void func_00003A80(s32 a, void *ev) {
+    void *d;
+    s32 m;
+    if (((u32) M2C_FIELD(ev, u32 *, 8) >> 8) & 0x80) return;
+    func_00010104(3, 0);
+    d = D_00022EE0;
+    m = M2C_FIELD(M2C_FIELD(d, void **, 0x1C), s32 *, 0x30);
+    switch (m) {
+    case 0:
+        func_000062B8(a, ev, d);
+        break;
+    case 1:
+        func_00008804(a, ev, d);
+        break;
+    }
+}
+
+extern "C" void func_0000882C(s32, s32, void *);
+extern "C" void func_000062DC(s32, s32, void *);
+
+extern "C" void func_00003B70(s32 arg0, s32 arg1) {
+    func_00010104(3, 1);
+    switch (M2C_FIELD(M2C_FIELD(D_00022EE0, void **, 0x1C), s32 *, 0x30)) {
+    case 1:
+        func_0000882C(arg0, arg1, D_00022EE0);
+        break;
+    case 0:
+        func_000062DC(arg0, arg1, D_00022EE0);
+        break;
+    }
+}
+
+extern const char D_000209CC[16];
+extern "C" s32 func_000063BC(void *a, void *b, s32 c);
+
+extern "C" s32 func_00003C08(void *arg0, s32 arg1) {
+    void **temp_a0;
+    void *page;
+    if (arg0 == NULL) return 0;
+    temp_a0 = M2C_FIELD(arg0, void ***, 0x1C);
+    page = ((paf::View *) (M2C_FIELD(*temp_a0, void *(**)(void **), 0x24)(temp_a0)))->PageRoot(D_000209CC);
+    if (page == 0) return 0;
+    switch (M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), s32 *, 0x30)) {
+    case 0:
+        return func_000063BC(page, arg0, arg1);
+    case 1:
+        return func_00009F20((s32) page, arg0, arg1);
+    default:
+        return 0;
+    }
+}
+
+extern const char D_000209CC[16] = "page_operate";
+
+Class_00021DA8::Class_00021DA8(s32 owner) : Class_00022578(owner), tex(0), unk24(0), unk28(0) {
+    Init();
+}
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002DB8);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002EA8);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002F98);
+
+void func_00004048(struct Unk_func_00004048_0 *arg0) {
+    arg0->unk18 = 0;
+    arg0->unk1C = 0;
+    func_00005A64(arg0->pad20, 0);
+    func_00005ADC(&arg0->pad20[4], 0);
+    func_00005B38(&arg0->pad20[8], 0);
+    arg0->unk2C = 0;
+    arg0->unk30 = 0;
+    func_000040D0(arg0);
+}
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_000040D0);
+
+s32 func_00003214(void *arg0) {
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (M2C_FIELD(arg0, s32 *, 0x24) != 0) {
+        var_v1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), u8 *, 0x2C) == 0;
+    }
+    return var_v1;
+}
+
+void func_00003234(void *arg0, s32 arg1) {
+    s32 temp_v0;
+
+    temp_v0 = ((s32) operator new((unsigned int) (0x60)));
+    sceVshCommonGui_35D57A35(temp_v0, arg1, 0, 0);
+    M2C_FIELD(arg0, s32 *, 0x1C) = temp_v0;
+}
+
+void func_0000328C(Class_00022578 *arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD(arg0, s32 *, 0x18) = arg1;
+    func_0000F298(arg0, arg2, 1);
+}
+
+extern "C" void func_00004DE4(void);
+extern "C" void func_000036F8(void);
+
+extern "C" void func_000032B0(void *self, void *x, void *y, s32 z) {
+    void *p;
+    func_0000F298((Class_00022578 *) self, z, 1);
+    if (x != 0) {
+        if (y != 0) {
+            if (func_0000CA78(self) == 0) {
+                M2C_FIELD(self, void **, 0x18) = y;
+                M2C_FIELD(self, void **, 4) = x;
+                func_0000C9A4(self, 2);
+                p = M2C_FIELD(x, void **, 0x18);
+                M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_00004DE4, self, -1, -1, (M2C_UNK *) func_000036F8);
+                func_0000E500(p, M2C_FIELD(self, s32 *, 0xC));
+                func_0000E554(M2C_FIELD(x, void **, 0x18), M2C_FIELD(self, s32 *, 0xC), 2);
+            }
+        }
+    }
+}
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00004DE4);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_000036F8);
+
+extern "C" void func_00004DE4(void);
+extern "C" void func_000036F8(void);
+
+extern "C" s32 func_00003A40(void *self) {
+    void *p;
+    s32 t = M2C_FIELD(self, s32 *, 0x14);
+    if (t == -1) {
+        if (M2C_FIELD(self, s32 *, 8) != 1) return 0;
+    }
+    if (t != -1) {
+        M2C_FIELD(self, s32 *, 0x10) = t;
+        M2C_FIELD(self, s32 *, 0x14) = -1;
+    }
+    M2C_FIELD(self, void **, 0x18) = func_0000A958(M2C_FIELD(M2C_FIELD(self, void **, 4), SuTable10 **, 0x28), M2C_FIELD(self, s32 *, 0x10));
+    func_0000C9A4(self, 2);
+    p = M2C_FIELD(M2C_FIELD(self, void **, 4), void **, 0x18);
+    M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_00004DE4, self, -1, -1, (M2C_UNK *) func_000036F8);
+    func_0000E500(p, M2C_FIELD(self, s32 *, 0xC));
+    func_0000E554(M2C_FIELD(M2C_FIELD(self, void **, 4), void **, 0x18), M2C_FIELD(self, s32 *, 0xC), 3);
+    return 1;
+}
+
+template <> paf::MiconRCPtr<Mp_00005B94>::MiconRCPtr(Mp_00005B94 *p) : ptr(p) {
+    AddRef();
+}
+
+template <> paf::MiconRCPtr<Mp_00005BC4>::MiconRCPtr(Mp_00005BC4 *p) : ptr(p) {
+    AddRef();
+}
+
+extern "C" M2C_UNK func_00005A64(void *a0, M2C_UNK a1) {
+    paf::SurfaceRCPtr<paf::Surface> *self = (paf::SurfaceRCPtr<paf::Surface> *)a0;
+    paf::Surface *p = (paf::Surface *)a1;
+    if (self->ptr != p) {
+        if (self->ptr != 0 && --self->ptr->refCount <= 0) {
+            delete self->ptr;
+        }
+        self->ptr = p;
+        self->AddRef();
+    }
+    return self;
+}
+
+extern "C" M2C_UNK func_00005ADC(void *a0, M2C_UNK a1) {
+    paf::MiconRCPtr<Mp_00005B94> *self = (paf::MiconRCPtr<Mp_00005B94> *)a0;
+    Mp_00005B94 *p = (Mp_00005B94 *)a1;
+    if (self->ptr != p) {
+        if (self->ptr != 0) {
+            self->ptr->Release();
+        }
+        self->ptr = p;
+        self->AddRef();
+    }
+    return self;
+}
+
+extern "C" M2C_UNK func_00005B38(void *a0, M2C_UNK a1) {
+    paf::MiconRCPtr<Mp_00005BC4> *self = (paf::MiconRCPtr<Mp_00005BC4> *)a0;
+    Mp_00005BC4 *p = (Mp_00005BC4 *)a1;
+    if (self->ptr != p) {
+        if (self->ptr != 0) {
+            self->ptr->Release();
+        }
+        self->ptr = p;
+        self->AddRef();
+    }
+    return self;
+}
+
+template <> void paf::MiconRCPtr<Mp_00005B94>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->AddRef();
+    }
+}
+
+template <> void paf::MiconRCPtr<Mp_00005BC4>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->AddRef();
+    }
+}
+
+Class_00020A08::~Class_00020A08() {
+    s32 temp_v1;
+
+    temp_v1 = M2C_FIELD(this, s32 *, 8);
+    if (temp_v1 == 0) {
+
+    } else {
+        Heap_Free(M2C_FIELD(this, s32 *, 0xC), 0, temp_v1);
+    }
+}
+
+Class_00021DC0::~Class_00021DC0() {
+    s32 temp_v1;
+
+    temp_v1 = M2C_FIELD(this, s32 *, 8);
+    if (temp_v1 == 0) {
+
+    } else {
+        Heap_Free(M2C_FIELD(this, s32 *, 0xC), 0, temp_v1);
+    }
+}
+
+void func_00003E58(s32 **arg0) {
+    *arg0 = &D_00021DD0;
+}
+
+void func_00003E68(M2C_UNK **arg0) {
+    *arg0 = &D_00021DD0;
+    operator delete((void *) (arg0));
+}
+
+Class_00021E38::Class_00021E38(s32 arg1) : Class_000226A0(arg1) {
+}
+
+Class_00021E38::~Class_00021E38() {
+}
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00003F78);
+
+extern "C" void func_00004158(paf::PhWidget *w, void *o);
+
+extern "C" void func_000040B0(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o) {
+    void *p;
+    Class_000227B8Ex *l;
+    s32 idx;
+    if (o == 0) return;
+    if (M2C_FIELD(o, u8 *, 0x51) != 0) {
+        w->KillTimerCB(0xD3);
+        return;
+    }
+    l = (Class_000227B8Ex *) M2C_FIELD(o, void **, 0x20);
+    idx = -1;
+    if (M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x33C);
+    }
+    p = func_00012CB4(l, idx);
+    if (p == 0) {
+        w->KillTimerCB(0xD3);
+        return;
+    }
+    if (func_0000CA3C(p) != 0) {
+        w->KillTimerCB(0xD3);
+        func_00004158(w, o);
+    }
+}
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00021DA8);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00021DC0);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A08);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00021DD0);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00004158);
+
+extern "C" s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
+extern "C" void func_00004670(paf::PhWidget *w, void *o, s32 x);
+
+extern "C" void func_0000459C(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o) {
+    void *c;
+    void *l;
+    s32 idx;
+    const char *key;
+    if (M2C_FIELD(o, u8 *, 0x51) != 0) {
+        w->KillTimerCB(0xC8);
+        return;
+    }
+    l = M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x58);
+    idx = -1;
+    if (M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x33C);
+    }
+    if (func_0000CA04(l, idx) == 0) {
+        w->KillTimerCB(0xC8);
+        return;
+    }
+    key = (const char *) func_0000FB1C((SuKeyTable *) M2C_FIELD(o, void **, 0x30), 3);
+    c = w->FindChild(key, 0);
+    if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) return;
+    if (sce_paf_private_strncmp((const char *) func_0001351C(M2C_FIELD(o, s32 *, 0x1C)), D_00020A4C, 0xE) != 0) {
+        w->KillTimerCB(0xC8);
+        return;
+    }
+    func_00004670(w, o, 0);
+    w->KillTimerCB(0xC8);
+}
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A40);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A4C);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A5C);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A64);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A70);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A84);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A98);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020AB0);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00021DF0);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020AC4);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020AC8);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020ACC);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00004670);
+
+void func_00004950(void *arg0) {
+    sceVshCommonGui_FA1DE461(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), void **, 0x58), s32 *, 0x1C), (M2C_UNK *) &func_00004980, arg0);
+}
+
+void func_00004980(void *arg0) {
+    void **o = M2C_FIELD(arg0, void ***, 0x1C);
+    s32 page = (s32) ((paf::View *) (M2C_FIELD(*o, void *(**)(void **), 0x24)(o)))->PageRoot(D_00020A4C);
+
+    if (page != 0) {
+        func_000049E4((void *) page, arg0, 1);
+    }
+}
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_000049E4);
+
+void func_00004C98(paf::PhWidget *w, void *arg) {
+    if (w == NULL || arg == NULL) {
+        return;
+    }
+    w->SetInterval(0xD4, 16.0f, func_00004CE0, arg);
+}
+
+extern const float D_00020AE8;
+extern "C" void sceVshCommonGui_1BCCB74A(void *gui, float time, float delay);
+
+extern "C" void func_00004CE0(paf::PhWidget *w, paf::PhTimer *t, int id, void *o) {
+    if (o == 0) {
+        w->KillTimerCB(0xD4);
+        return;
+    }
+    if (__builtin_expect(func_0000CA3C(M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x58)) == 0, 1)) return;
+    if (func_00003214(M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x58)) == 0) {
+        w->KillTimerCB(0xD4);
+        return;
+    }
+    void *g = M2C_FIELD(o, void *volatile *, 0x20);
+    void *h = M2C_FIELD(g, void **, 0x58);
+    g = M2C_FIELD(h, void **, 0x1C);
+    sceVshCommonGui_1BCCB74A(g, D_00020AE8, 0.0f);
+    w->KillTimerCB(0xD4);
+}
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020AE8);
+
+void func_00004D70(paf::PhWidget *w, void *arg) {
+    if (w == NULL || arg == NULL) {
+        return;
+    }
+    w->SetInterval(0xD2, 16.0f, func_00004DB8, arg);
+}
+
+extern "C" void func_00004E58(paf::PhWidget *w, void *o);
+
+extern "C" void func_00004DB8(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o) {
+    void *p;
+    Class_000227B8Ex *l;
+    s32 idx;
+    if (o == 0) {
+        w->KillTimerCB(0xD2);
+        return;
+    }
+    l = (Class_000227B8Ex *) M2C_FIELD(o, void **, 0x20);
+    idx = -1;
+    if (M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x33C);
+    }
+    p = func_00012CB4(l, idx);
+    if (p == 0) {
+        w->KillTimerCB(0xD2);
+        return;
+    }
+    if (func_0000CA3C(p) == 0) return;
+    w->KillTimerCB(0xD2);
+    func_00004E58(w, o);
+}
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00004E58);
+#endif
