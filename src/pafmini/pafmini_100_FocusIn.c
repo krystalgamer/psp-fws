@@ -1278,11 +1278,30 @@ extern "C" s32 func_00074B60(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00074B68);
-
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00074BEC);
-
 extern char D_000D9BF8[];
+extern "C" void func_0000A7CC(s32 *, s32);
+extern "C" void func_00074F60(s32 *, s32);
+extern "C" void func_00074F80(s32 *, s32);
+struct SR_74B68 {
+    const void *vt; s32 a; s32 b; s32 c; s32 d;
+    SR_74B68() : vt(&D_000D1930), a(1), b(1), c(0x1110140), d(0) {}
+};
+struct APb_74B68 {
+    const void *vt; paf::PhWidget *owner; SR_74B68 sr;
+    APb_74B68(void *o) : owner((paf::PhWidget *)o) {}
+};
+struct AP_74B68 : APb_74B68 {
+    s32 pad[(0x44 - 0x1C) / 4]; s32 x44; s32 x48; s32 x4C;
+    AP_74B68(void *o) : APb_74B68(o) {
+        vt = D_000D9BF8;
+        func_0000A7CC(&x44, 0);
+        func_00074F60(&x48, 0);
+        func_00074F80(&x4C, 0);
+    }
+};
+extern "C" void func_00074B68(AP_74B68 *self, void *o) { new (self) AP_74B68(o); }
+extern "C" void func_00074BEC(s32 self, s32 o) { new ((void *)self) AP_74B68((void *)o); }
+
 struct RC_74C70 { virtual ~RC_74C70(); int refCount; };
 
 extern "C" void func_00074C70(char *self) {
