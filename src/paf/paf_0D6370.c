@@ -209,6 +209,29 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget15ReorderChildrenEPKS0_S2
 
 #if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget13UpdateDestroyEv);
+#elif FW_VERSION == 100
+struct PhW_Del {
+    virtual void v0();
+    virtual void v1();
+    virtual ~PhW_Del();
+};
+
+extern "C" s32 func_0007DD34(s32 self) {
+    PhW_RC *w = (PhW_RC *) self;
+    ChildIt_RC it = w->children.begin();
+    while (it != w->children.end()) {
+        if (func_0007DD34((s32) *it) == 0) {
+            it++;
+            continue;
+        }
+        it = w->children.begin();
+    }
+    if (w->destroyed != 0) {
+        delete (PhW_Del *) self;
+        return 1;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_0007DD34);
 #endif

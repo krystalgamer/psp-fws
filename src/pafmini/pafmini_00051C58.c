@@ -150,7 +150,32 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00052A78);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget15ReorderChildrenEPKS0_S2_i);
 
+#if FW_VERSION == 100
+struct PhW_Del {
+    virtual void v0();
+    virtual void v1();
+    virtual ~PhW_Del();
+};
+
+extern "C" s32 func_00069C78(s32 self) {
+    PhW_RC *w = (PhW_RC *) self;
+    ChildIt_RC it = w->children.begin();
+    while (it != w->children.end()) {
+        if (func_00069C78((s32) *it) == 0) {
+            it++;
+            continue;
+        }
+        it = w->children.begin();
+    }
+    if (w->destroyed != 0) {
+        delete (PhW_Del *) self;
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00069C78);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00052F88);
 
