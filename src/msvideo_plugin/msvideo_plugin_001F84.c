@@ -541,7 +541,37 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00004694);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00003C18);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+struct V3CB8 {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42();
+    virtual s32 v43();
+    virtual s32 v44();
+};
+extern "C" void func_00003D44(void *);
+extern "C" void func_00003CB8(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 0x38) == 1 && M2C_FIELD(arg0, u8 *, 0x4D) != 0) {
+        M2C_FIELD(arg0, s32 *, 0x44) = 6;
+        func_00003AB0((s32)arg0);
+        return;
+    }
+    V3CB8 *o = M2C_FIELD(arg0, V3CB8 **, 8);
+    if (__builtin_expect(o != 0, 0)) {
+        o->v43();
+        func_00003D44(arg0);
+        M2C_FIELD(arg0, V3CB8 **, 8)->v44();
+    }
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00003CB8);
 #endif
 

@@ -21,7 +21,26 @@ void func_0000522C(s32 a) {
     ((void (*)(s32, s32))func_00004C04)(a, *(s32 *)(a + 0x38));
 }
 
+#if FW_VERSION == 100
+extern "C" void func_00003F70(void *);
+extern "C" void func_00005304(void *);
+extern "C" void func_00005264(void *arg0) {
+    s32 st = M2C_FIELD(arg0, s32 *, 0x38);
+    if (st == 2) {
+        func_00005420((s32)arg0);
+    } else if (__builtin_expect(st == 0, 1) && func_00003E90(arg0) != 0) {
+        func_00003F70(arg0);
+    }
+    func_0000522C((s32)arg0);
+    func_00005304(arg0);
+    void *p = M2C_FIELD(arg0, void **, 0x14);
+    if (__builtin_expect(p != 0, 0)) {
+        func_0001CDA0((s32)p, -1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005264);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005304);
 #endif
@@ -31,7 +50,28 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000538C);
 #endif
 
 #if FW_VERSION < 300
+#if FW_VERSION == 100
+extern "C" void func_00003F70(void *);
+extern "C" void func_00005420(s32 a0) {
+    void *arg0 = (void *)a0;
+    if (M2C_FIELD(arg0, s32 *, 0x38) == 0) {
+        if (__builtin_expect(func_00003E90(arg0) == 0, 0)) return;
+        if (func_00003E90(arg0) != 0) {
+            func_00003F70(arg0);
+            goto done;
+        }
+    }
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    ((void (*)(void *, s32))func_00004C04)(arg0, 0);
+done:
+    void *p = M2C_FIELD(arg0, void **, 0x14);
+    if (__builtin_expect(p != 0, 0)) {
+        func_0001CDA0((s32)p, -1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005420);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1266,7 +1306,24 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00007988);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00007A00);
 
+#if FW_VERSION == 100
+extern "C" s32 PAF_Resource_GetPageNodeByID(s32, s32, s32 *);
+extern "C" s32 PAF_Resource_DOMGetNodeChildByID(s32, s32, s32, s32 *);
+extern "C" s32 func_00007ABC(void *arg0, s32 arg1) {
+    s32 sp0;
+    s32 sp4 = 0;
+    void *p = M2C_FIELD(arg0, void **, 0x1D0);
+    if (__builtin_expect((arg1 != 0) && (p != 0), 0)) {
+        PAF_Resource_GetPageNodeByID(arg1, M2C_FIELD(p, s32 *, 4), &sp0);
+        if (sp0 != 0) {
+            PAF_Resource_DOMGetNodeChildByID(arg1, sp0, M2C_FIELD(arg0, s32 *, 4), &sp4);
+        }
+    }
+    return sp4;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00007ABC);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -3482,7 +3539,29 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0001C890);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0001C924);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+struct Rc2888_E7B0 {
+    virtual ~Rc2888_E7B0();
+    s32 refCount;
+};
+struct Ptr2888_E7B0 {
+    Rc2888_E7B0 *ptr;
+};
+extern "C" s32 func_0000E7B0(s32 a0, s32 a1) {
+    Ptr2888_E7B0 *self = (Ptr2888_E7B0 *)a0;
+    Rc2888_E7B0 *p = (Rc2888_E7B0 *)a1;
+    if (self->ptr != p) {
+        if (self->ptr != 0) {
+            if (--self->ptr->refCount <= 0) {
+                delete self->ptr;
+            }
+        }
+        self->ptr = p;
+        ((paf::SurfaceRCPtr<Rc_00002888> *)self)->AddRef();
+    }
+    return a0;
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000E7B0);
 #endif
 
