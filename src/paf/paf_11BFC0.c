@@ -400,7 +400,24 @@ void func_0011D4E8(s32 arg0) {
     func_0000C934(arg0 + (0x70 + LAYOUT_282_M16), 0);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0011D508(char *obj) {
+    PafSemaLock lock(&D_0013BA30);
+    if (*(u8 *)(obj + 0x24) == 0) {
+        return 0x65;
+    }
+    if (D_0013BA1C == obj) {
+        LinkNode_BA20 *old = D_0013BA20.b;
+        D_0013BA28.a = &D_0013BA20;
+        D_0013BA20.b = &D_0013BA28;
+        D_0013BA28.b = old;
+        old->a = &D_0013BA28;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011D508);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011D5AC);
 #endif

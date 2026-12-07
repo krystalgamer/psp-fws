@@ -661,7 +661,24 @@ void func_0008EE64(s32 arg0) {
     func_0000ACD8(arg0 + (0x70 + LAYOUT_282_M16), 0);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0008EE84(char *obj) {
+    PafSemaLock lock(&D_0010FC40);
+    if (*(u8 *)(obj + 0x24) == 0) {
+        return 0x65;
+    }
+    if (D_0010FC2C == obj) {
+        LinkNode_FC30 *old = D_0010FC30.b;
+        D_0010FC38.a = &D_0010FC30;
+        D_0010FC30.b = &D_0010FC38;
+        D_0010FC38.b = old;
+        old->a = &D_0010FC38;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008EE84);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008EF28);
 

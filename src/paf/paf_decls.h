@@ -6730,6 +6730,12 @@ extern void *D_00139804;
 extern u8 D_0013BA10;
 #endif
 extern s32 D_0013BA34;
+#ifdef __cplusplus
+struct LinkNode_BA20 { LinkNode_BA20 *a; LinkNode_BA20 *b; };
+extern LinkNode_BA20 D_0013BA20;
+extern LinkNode_BA20 D_0013BA28;
+extern s32 D_0013BA30;
+#endif
 extern s32 D_0013BAB8;
 extern s32 D_0013BABC;
 extern M2C_UNK D_0013BAEC;

@@ -3482,6 +3482,9 @@ public:
 namespace paf {
 class Image {
 public:
+#if FW_VERSION == 100
+    ~Image();
+#endif
     static void Open(void*, unsigned int, void*, paf::ImageFormat);
     static Image *Open(const char*, void*, ImageFormat, unsigned int, unsigned int);
     s32 Convert32();
@@ -5168,6 +5171,12 @@ extern void *D_0010FA70;
 extern u8 D_0010FC20;
 #endif
 extern s32 D_0010FC44;
+#ifdef __cplusplus
+struct LinkNode_FC30 { LinkNode_FC30 *a; LinkNode_FC30 *b; };
+extern LinkNode_FC30 D_0010FC30;
+extern LinkNode_FC30 D_0010FC38;
+extern s32 D_0010FC40;
+#endif
 extern s32 D_0010FCC8;
 extern s32 D_0010FCCC;
 extern M2C_UNK D_0010FCFC;
