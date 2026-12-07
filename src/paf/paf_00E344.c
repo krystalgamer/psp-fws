@@ -459,7 +459,25 @@ extern "C" void func_0000FAD4(s32 tree_, s32 z_) {
 
 INCLUDE_ASM("nonmatchings/paf_00E344", func_0000FC2C);
 
+#if FW_VERSION == 100
+extern "C" void *func_0000FE24(void *x_) {
+    RbNode_FAD4 *x = (RbNode_FAD4 *) x_;
+    if (x->right != 0) {
+        RbNode_FAD4 *r = x->right;
+        while (r->left != 0) {
+            r = r->left;
+        }
+        return r;
+    }
+    RbNode_FAD4 *y = x;
+    while (y->parent != 0 && y->parent->left != y) {
+        y = y->parent;
+    }
+    return y->parent;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00E344", func_0000FE24);
+#endif
 
 #if FW_VERSION == 100
 struct RbNode_FE94 {

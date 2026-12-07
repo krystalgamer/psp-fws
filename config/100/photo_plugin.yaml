@@ -65,6 +65,8 @@ segments:
       - [0x11DE8, c, photo_plugin_01359C]
       - [0x16B34, c, photo_plugin_016AB4]
       - [0x16E34, c, photo_plugin_016DB4]
+      - [0x17918, c, photo_plugin_02CD24]
+      - [0x17988, c, photo_plugin_02CD94]
       - [0x17DE4, c, photo_plugin_02BC40]
       - [0x1AA14, c, photo_plugin_01A994]
       - [0x1B5BC, c, photo_plugin_01B53C]

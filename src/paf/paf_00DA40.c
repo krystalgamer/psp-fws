@@ -5,7 +5,27 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_00DA40", func_0000DA40);
+struct RbNode_DA40 {
+    RbNode_DA40 *parent;
+    RbNode_DA40 *left;
+    RbNode_DA40 *right;
+};
+
+extern "C" void *func_0000DA40(void *x_) {
+    RbNode_DA40 *x = (RbNode_DA40 *) x_;
+    if (x->right != 0) {
+        RbNode_DA40 *r = x->right;
+        while (r->left != 0) {
+            r = r->left;
+        }
+        return r;
+    }
+    RbNode_DA40 *y = x;
+    while (y->parent != 0 && y->parent->left != y) {
+        y = y->parent;
+    }
+    return y->parent;
+}
 
 #if FW_VERSION == 100
 struct RbNode_DAB0 {

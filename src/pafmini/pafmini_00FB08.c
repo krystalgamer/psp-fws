@@ -3906,7 +3906,25 @@ extern "C" void func_0002BEAC_v100(s32 *tree_, s32 z_) {
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0002C034);
 
+#if FW_VERSION == 100
+extern "C" void *func_0002C208(void *x_) {
+    RbNode_2BEAC *x = (RbNode_2BEAC *) x_;
+    if (x->right != 0) {
+        RbNode_2BEAC *r = x->right;
+        while (r->left != 0) {
+            r = r->left;
+        }
+        return r;
+    }
+    RbNode_2BEAC *y = x;
+    while (y->parent != 0 && y->parent->left != y) {
+        y = y->parent;
+    }
+    return y->parent;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0002C208);
+#endif
 
 struct RbNode_2C278 {
     RbNode_2C278 *parent;
