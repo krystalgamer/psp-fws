@@ -842,7 +842,30 @@ extern "C" void pT_515D4(PT *t, int mode, float a, float b) {
     t->f14 = f;
 }
 
+#if FW_VERSION == 100
+extern "C" float func_000517FC(char *p, float u, s32 sel);
+
+struct O_51794 {
+    u8 pad0[8];
+    float a;
+    float b;
+    float c;
+    u8 pad14[0xC];
+    u8 mode;
+};
+
+extern "C" float func_00051794(O_51794 *p, s32 mode) {
+    if (mode == p->mode) {
+        return p->c;
+    }
+    if (mode == 4) {
+        return 0.0f;
+    }
+    return func_000517FC((char *) p, p->b * p->a, mode);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_00051794);
+#endif
 
 extern "C" void func_000517D8(void *o, s32 f);
 
@@ -856,25 +879,19 @@ extern "C" float func_00051AA8(void *, float, float);
 extern "C" float func_00051AE8(void *, float, float);
 extern "C" float func_00051B20(void *, float, float);
 extern "C" float func_00051B94(char *, float, float);
-extern "C" void func_000517FC(char *p, s32 sel) {
-    float u;
+extern "C" float func_000517FC(char *p, float u, s32 sel) {
     switch (sel) {
     case 1:
-        func_00051AA8(p, u, ((float *) p)[1]);
-        break;
+        return func_00051AA8(p, u, ((float *) p)[1]);
     default:
     case 0:
-        func_00051A70(p, u, ((float *) p)[1]);
-        break;
+        return func_00051A70(p, u, ((float *) p)[1]);
     case 2:
-        func_00051AE8(p, u, ((float *) p)[1]);
-        break;
+        return func_00051AE8(p, u, ((float *) p)[1]);
     case 3:
-        func_00051B20(p, u, ((float *) p)[1]);
-        break;
+        return func_00051B20(p, u, ((float *) p)[1]);
     case 4:
-        func_00051B94(p, u, ((float *) p)[1]);
-        break;
+        return func_00051B94(p, u, ((float *) p)[1]);
     }
 }
 
