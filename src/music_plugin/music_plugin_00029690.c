@@ -51,16 +51,4 @@ u8 func_00029CD0(void) {
 u8 func_00029CDC(void) {
     return D_00062BF8;
 }
-
-INCLUDE_ASM("nonmatchings/music_plugin_00029690", func_00029CE8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00029690", func_00029D90);
-
-s32 func_00029ED4(s32 arg0) {
-    return 0;
-}
-
-s32 func_00029EDC(void) {
-    return 0;
-}
 #endif
