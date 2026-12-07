@@ -33,7 +33,18 @@ extern "C" float func_0010A634(float x) {
 
 INCLUDE_ASM("nonmatchings/paf_100_math", func_0014DD34);
 
-INCLUDE_ASM("nonmatchings/paf_100_math", func_0014DD80);
+extern "C" const Kf D_00135FF4 = {1.0f};
+extern "C" const Kf D_00135FF8 = {2.718281746f};
+
+extern "C" float func_0014DD34(float x);
+extern "C" float func_0014DD80(float x) {
+    if (x < 0.0f) return D_00135FF4.v / func_0014DD80(-x);
+    if (x < D_00135FF4.v) return func_0014DD34(x);
+    int n = (int)x;
+    float r = D_00135FF4.v;
+    for (int i = 0; i < n; i++) r *= D_00135FF8.v;
+    return r * func_0014DD34(x - (float)n);
+}
 
 extern "C" const Kf D_00135FFC = {1.0f};
 
