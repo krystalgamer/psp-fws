@@ -177,7 +177,34 @@ extern "C" s32 func_00069C78(s32 self) {
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00069C78);
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_00052F88
+extern "C" void func_00052F88(void *self_) {
+    paf::PhHandler *self = (paf::PhHandler *) self_;
+    void *sub = *(void **) ((u8 *) self + 0x1E8);
+    if (sub == 0) {
+        return;
+    }
+    if ((*(u32 *) ((u8 *) self + 0x10) >> 12) & 1) {
+        if ((*(s32 (***)(void *)) sub)[0x88 / 4](sub) != 0) {
+            *(u32 *) ((u8 *) self + 0x10) &= ~0x1000;
+            paf::PhEvent ev(0x105, 0x100000, 0, 0, 0, 0, 0);
+            self->DoCallBack(0x2000C, &ev);
+            return;
+        }
+    }
+    if (((*(u32 *) ((u8 *) self + 0x10) >> 12) & 1) == 0) {
+        void *sub2 = *(void **) ((u8 *) self + 0x1E8);
+        if ((*(s32 (***)(void *)) sub2)[0x88 / 4](sub2) == 0) {
+            *(u32 *) ((u8 *) self + 0x10) |= 0x1000;
+            paf::PhEvent ev(0x106, 0x100000, 0, 0, 0, 0, 0);
+            self->DoCallBack(0x2000D, &ev);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00052F88);
+#endif
 
 #if FW_VERSION == 100
 int paf::PhWidget::UpdateState() {
