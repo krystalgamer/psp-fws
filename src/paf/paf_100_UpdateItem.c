@@ -1199,7 +1199,15 @@ void hEC50(void **arg0) {
     arg0[2] = a;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FECAC);
+extern "C" void func_000FECAC(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0019BC18;
+    if (M2C_FIELD(arg0, u8 *, 0x20) != 0) {
+        func_000CE0A8(M2C_FIELD(arg0, s32 *, 0x1C));
+    }
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00199C78;
+    M2C_FIELD(arg0, M2C_UNK **, 8) = &D_0016EE58;
+    ::operator delete(arg0);
+}
 
 extern "C" void func_000FEE04(char *p, s32 a, u8 b);
 void func_000FEE04(char *p, s32 a, u8 b) { func_000CE728(*(s32 *)(p + 0x1C), a, b); }
