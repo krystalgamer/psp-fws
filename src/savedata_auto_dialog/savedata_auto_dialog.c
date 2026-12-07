@@ -2992,7 +2992,27 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_00020AE8);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+extern const float D_0001FB60;
+struct SdXm6360 { u8 pad0[0x20]; void *unk20; u8 pad24[0x14]; paf::PhXmList *unk38; };
+extern "C" void func_00006360(paf::PhWidget *w) {
+    SdXm6360 *o = (SdXm6360 *) D_00020A20;
+    paf::PhXmList *l = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
+    void *t = o->unk20;
+    o->unk38 = l;
+    func_0000F76C(t, M2C_FIELD(l, s32 *, 0x334));
+    o->unk38->SetItemType(7, 0xFFFF);
+    o->unk38->SetItemNum(0);
+    paf::PhXmList *y = o->unk38;
+    y->vfunc54(1, 0.0f);
+    y->KillTimerCB(0x1000003);
+    paf::PhXmList *z = o->unk38;
+    z->ShowFade(D_0001FB60, 1, 0);
+}
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001FB60);
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00006360);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000642C);
 #endif
@@ -3702,12 +3722,6 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000809C);
 #endif
 
 #if FW_VERSION == 100
-namespace paf {
-class PhXmList : public PhWidget {
-public:
-    void SetOtherItemAlpha(float, float, float);
-};
-}
 struct Sd817C { u8 pad[0x14]; void *unk14; u8 pad18[8]; u8 *unk20; u8 pad24[4]; u8 *unk28; u8 *unk2C; u8 pad30[8]; XmL2738 *unk38; u8 pad3C[0x1C]; s32 unk58; };
 extern const float D_0001FD54;
 extern const float D_0001FD58;

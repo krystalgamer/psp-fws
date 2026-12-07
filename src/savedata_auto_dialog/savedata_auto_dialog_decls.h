@@ -148,6 +148,18 @@ struct Vec20 {
 
 #ifdef __cplusplus
 namespace paf {
+class PhXmList : public PhWidget {
+public:
+    static const char *WidgetType();
+    int SetItemType(int, int);
+    int SetItemNum(int);
+    void SetOtherItemAlpha(float, float, float);
+};
+}
+#endif
+
+#ifdef __cplusplus
+namespace paf {
 class PhHandler {
 public:
     int KillTimerCB(int);
