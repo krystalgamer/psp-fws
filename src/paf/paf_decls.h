@@ -9259,7 +9259,7 @@ void func_000D4864(void);
 void func_000D4884(struct Unk_func_000D4884_0 *arg0, struct Unk_func_000D4884_1 *arg1);
 s32 func_000D4930(void);
 s32 func_000D49D0(struct Unk_func_000D3D14_0 *arg0, s32 arg1);
-M2C_UNK func_000D49F0(M2C_UNK, M2C_UNK);
+void func_000D49F0(s32, s32);
 s32 func_000D4A48(void);
 void func_000D4B20(void);
 void func_000D4B40(void);
