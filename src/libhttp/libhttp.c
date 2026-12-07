@@ -3486,7 +3486,32 @@ INCLUDE_ASM("nonmatchings/libhttp", func_000083B0);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_000088E8(const char *alg, const char *user, const char *realm, const char *pass, const char *nonce, const char *cnonce, char *out) {
+    u8 ctx[0x60];
+    u8 digest[16];
+
+    sceKernelUtilsMd5BlockInit(ctx);
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)user, func_0000BE38(user));
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)realm, func_0000BE38(realm));
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)pass, func_0000BE38(pass));
+    sceKernelUtilsMd5BlockResult(ctx, digest);
+    if (func_0000BC98(alg, D_0001746C) == 0) {
+        sceKernelUtilsMd5BlockInit(ctx);
+        sceKernelUtilsMd5BlockUpdate(ctx, digest, 16);
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)nonce, func_0000BE38(nonce));
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)cnonce, func_0000BE38(cnonce));
+        sceKernelUtilsMd5BlockResult(ctx, digest);
+    }
+    func_00008EBC(digest, out);
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", func_000088E8);
+#endif
 
 INCLUDE_ASM("nonmatchings/libhttp", func_00008A80);
 #endif
@@ -4203,7 +4228,35 @@ INCLUDE_ASM("nonmatchings/libhttp", func_0000A094);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+int func_0000A67C(void *ssl, void **cert_out, void **key_out) {
+    int count;
+    void *issuer;
+    int i;
+    int found = 0;
+
+    *cert_out = NULL;
+    *key_out = NULL;
+    count = SSL_get_client_CA_list_count(ssl);
+    issuer = SSLCERT_get_issuer_name(D_0000E0B0);
+    for (i = 0; i < count; i++) {
+        void *ca = SSL_get_client_CA_list_item(ssl, i);
+        if (SSLCERT_NAME_cmp(ca, issuer) == 0) {
+            found = 1;
+            break;
+        }
+    }
+    if (found == 1) {
+        void *cert = D_0000E0B0;
+        void *key = D_0000E0B4;
+        *cert_out = cert;
+        *key_out = key;
+    }
+    return found;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", func_0000A67C);
+#endif
 #endif
 
 #if FW_VERSION >= 282
