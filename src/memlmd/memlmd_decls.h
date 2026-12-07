@@ -16,7 +16,11 @@ typedef struct {
 extern s32 D_00002B44;
 extern SceMemlmd D_0000305C;
 
+#if FW_VERSION == 100
+s32 func_0000006C(u8 *buf, u32 size, u32 *newsize, s32 poll);
+#else
 s32 func_0000006C(s32, s32, s32, s32);
+#endif
 s32 func_00000134(s32, s32, s32, s32);
 void func_00001218(s32 mask, s32 on);
 s32 func_00001270(void);
@@ -35,7 +39,12 @@ s32 sceKernelReleaseIntrHandler(s32);
 s32 sceKernelSignalSema(SceUID id, s32 signal);
 s32 sceKernelUnregisterSysEventHandler(void *);
 s32 sceKernelWaitSema(SceUID id, s32 signal, u32 *timeout);
+#if FW_VERSION == 100
+void sceUtilsGetLoadModuleABLength(u8 *buf, u32 size, u32 *newsize);
+void sceUtilsGetLoadModuleABLengthByPolling(u8 *buf, u32 size, u32 *newsize);
+#else
 void sceUtilsGetLoadModuleABLength(s32 arg0, s32 arg1, s32 arg2);
 void sceUtilsGetLoadModuleABLengthByPolling(s32 arg0, s32 arg1, s32 arg2);
+#endif
 
 #endif
