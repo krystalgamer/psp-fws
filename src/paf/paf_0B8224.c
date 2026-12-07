@@ -387,7 +387,63 @@ s32 InputDevice_PspHprm_Get(void) {
     return D_001A52DC;
 }
 
+#if FW_VERSION == 100
+struct Ss_B95A0;
+extern "C" const u16 *sce_paf_private_wcschr(const u16 *, s32);
+extern "C" s32 sce_paf_private_wcslen(const u16 *);
+extern "C" Ss_B95A0 *func_000B95A0(Ss_B95A0 *t, u16 *s, u32 n);
+extern "C" Ss_B95A0 *func_000B966C(Ss_B95A0 *t, u32 n, u16 c);
+
+struct FmtWAlloc_B95A0 {
+    ~FmtWAlloc_B95A0() {}
+};
+
+struct FmtWStr_B95A0 {
+    u16 *data;
+    s32 len;
+    FmtWStr_B95A0(const FmtWAlloc_B95A0 & = FmtWAlloc_B95A0()) : data((u16 *) &D_001ABCF4), len(0) {}
+    FmtWStr_B95A0(const FmtWStr_B95A0 &o) : data(o.data), len(o.len) {}
+    ~FmtWStr_B95A0() {}
+};
+
+extern "C" FmtWStr_B95A0 _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(
+    const u16 *fmt,
+    const u16 *a1, const u16 *a2, const u16 *a3,
+    const u16 *a4, const u16 *a5, const u16 *a6,
+    const u16 *a7, const u16 *a8, const u16 *a9)
+{
+    FmtWStr_B95A0 out;
+    const u16 *args[9] = { a1, a2, a3, a4, a5, a6, a7, a8, a9 };
+    for (;;) {
+        const u16 *p = sce_paf_private_wcschr(fmt, '%');
+        if (p == 0) {
+            func_000B95A0((Ss_B95A0 *) &out, (u16 *) fmt, sce_paf_private_wcslen(fmt));
+            return out;
+        }
+        func_000B95A0((Ss_B95A0 *) &out, (u16 *) fmt, p - fmt);
+        u16 ch = p[1];
+        if (ch == '%') {
+            func_000B966C((Ss_B95A0 *) &out, 1, '%');
+        } else if (ch >= '1' && ch <= '9') {
+            const u16 *s = args[ch - '1'];
+            func_000B95A0((Ss_B95A0 *) &out, (u16 *) s, sce_paf_private_wcslen(s));
+        } else if ((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z')) {
+            const u16 *(*cb)(u16) = (const u16 *(*)(u16)) D_001A5300;
+            if (__builtin_expect(cb != 0, 0)) {
+                const u16 *s = cb(ch);
+                func_000B95A0((Ss_B95A0 *) &out, (u16 *) s, sce_paf_private_wcslen(s));
+            }
+        } else if (ch == 0) {
+            return out;
+        } else {
+            sce_paf_private_printf("unsupported format character - %c\n", ch);
+        }
+        fmt = p + 2;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B8224", _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_);
+#endif
 
 void paf::SetFormatStringCallback(wchar_t const *(*arg0)(wchar_t)) {
     D_001A5300 = (s32) arg0;
