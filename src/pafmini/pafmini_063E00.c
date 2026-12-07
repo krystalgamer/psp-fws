@@ -268,9 +268,37 @@ INCLUDE_ASM("nonmatchings/pafmini_063E00", func_000659E8);
 
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00065A54);
 
+#if FW_VERSION == 100
+struct S_000505AC { void *p; s32 n; };
+extern "C" void func_000505AC(S_000505AC *t);
+struct S_00067390 { void *p; s32 n; };
+extern "C" void func_00067390(S_00067390 *t);
+
+static inline void Slot_4EB9C_Free(u8 *p) {
+    if (__builtin_expect(p != 0, 0)) {
+        func_000505AC((S_000505AC *)(p + 0x44));
+        func_0004D5E8(p + 0x24);
+        func_0004D5E8(p + 4);
+        ::operator delete(p);
+    }
+}
+
+extern "C" void func_0004EB9C(u8 *self) {
+    Slot_4EB9C_Free(*(u8 **)(self + 0x14));
+    Slot_4EB9C_Free(*(u8 **)(self + 0x18));
+    func_00067390((S_00067390 *)(self + 0x28));
+}
+
+extern "C" void func_0004EC48(u8 *self) {
+    Slot_4EB9C_Free(*(u8 **)(self + 0x14));
+    Slot_4EB9C_Free(*(u8 **)(self + 0x18));
+    func_00067390((S_00067390 *)(self + 0x28));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_0004EB9C);
 
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_0004EC48);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00065BF0);
 
@@ -421,9 +449,6 @@ void func_0005059C(struct Unk_func_0005059C_0 *arg0) {
     arg0->unk8 = 0;
 }
 
-struct S_000505AC { void *p; s32 n; };
-extern "C" void func_000505AC(S_000505AC *t);
-
 extern "C" void func_000505AC(S_000505AC *t) {
     void *p = t->p;
     if (p) {
@@ -463,9 +488,6 @@ void func_00067380(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
-
-struct S_00067390 { void *p; s32 n; };
-extern "C" void func_00067390(S_00067390 *t);
 
 extern "C" void func_00067390(S_00067390 *t) {
     void *p = t->p;

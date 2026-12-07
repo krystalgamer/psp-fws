@@ -154,7 +154,24 @@ extern "C" s32 func_000B7AE4(void) {
 INCLUDE_ASM("nonmatchings/paf_100_66D54", func_000B7AE4);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_000B7C18(s32 i) {
+    u8 *e;
+again:
+    e = (u8 *)((void *(*)(void *))func_000B81D4)(xB7Ca(D_001A523C + i * 8, 0));
+    if (e == 0) {
+        return;
+    }
+    if (*(u32 *)(e + 0x18) != 4) {
+        return;
+    }
+    (*(void (**)(s32, s32, void *, s32))(e + 0x14))(2, *(s32 *)(e + 4), e, *(s32 *)(e + 0x10));
+    xB7Cf(func_000B8224(D_001A523C + i * 8, 0));
+    goto again;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_66D54", func_000B7C18);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_000B7CAC(void) {

@@ -256,9 +256,35 @@ INCLUDE_ASM("nonmatchings/paf_077EBC", func_00079AA4);
 
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_00079B10);
 
+#if FW_VERSION == 100
+extern "C" void func_000D4CEC(PafPtrArray *a);
+extern "C" void func_0007B44C(s32 *p);
+
+static inline void Slot_D32DC_Free(u8 *p) {
+    if (__builtin_expect(p != 0, 0)) {
+        func_000D4CEC((PafPtrArray *)(p + 0x44));
+        func_000D1D28((s32)(p + 0x24));
+        func_000D1D28((s32)(p + 4));
+        ::operator delete(p);
+    }
+}
+
+extern "C" void func_000D32DC(u8 *self) {
+    Slot_D32DC_Free(*(u8 **)(self + 0x14));
+    Slot_D32DC_Free(*(u8 **)(self + 0x18));
+    func_0007B44C((s32 *)(self + 0x28));
+}
+
+extern "C" void func_000D3388(u8 *self) {
+    Slot_D32DC_Free(*(u8 **)(self + 0x14));
+    Slot_D32DC_Free(*(u8 **)(self + 0x18));
+    func_0007B44C((s32 *)(self + 0x28));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_000D32DC);
 
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_000D3388);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_00079CAC);
 

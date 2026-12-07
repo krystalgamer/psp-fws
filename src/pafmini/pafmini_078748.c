@@ -3681,11 +3681,21 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A8A24);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A4810);
+extern const char D_00108008[];
+struct ThreadOpt_A4810 { s32 size; s32 mpid; };
+extern "C" s32 sceKernelCreateThread(const char *, s32 (*)(s32, void ***), s32, s32, s32, ThreadOpt_A4810 *);
+
+Class_000DAFE8::Class_000DAFE8(s32 priority, s32 stackSize, const char *name) {
+    if (name == 0) {
+        name = D_00108008;
+    }
+    ThreadOpt_A4810 opt;
+    opt.size = 8;
+    opt.mpid = func_0000FCF0()[1];
+    unk4 = sceKernelCreateThread(name, func_0008A2E8, priority, stackSize, 8, &opt);
+}
 
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00108008);
-
-INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A48A8);
 
 Class_000DAFE8::~Class_000DAFE8() {
     sceKernelDeleteThread(this->unk4);

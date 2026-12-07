@@ -144,7 +144,24 @@ extern "C" s32 func_000333D8(void) {
 INCLUDE_ASM("nonmatchings/pafmini_100_52D18", func_000333D8);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0003350C(s32 i) {
+    u8 *e;
+again:
+    e = (u8 *)((void *(*)(void *))func_00033AC8)(x335a(D_000E15C4 + i * 8, 0));
+    if (e == 0) {
+        return;
+    }
+    if (*(u32 *)(e + 0x18) != 4) {
+        return;
+    }
+    (*(void (**)(s32, s32, void *, s32))(e + 0x14))(2, *(s32 *)(e + 4), e, *(s32 *)(e + 0x10));
+    x335f(func_00033B18(D_000E15C4 + i * 8, 0));
+    goto again;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_52D18", func_0003350C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_000335A0(void) {
