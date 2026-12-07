@@ -113,9 +113,15 @@ s32 func_0008A898(void *arg0) {
     return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), void **, 0x1C), s32 *, (0x144 + LAYOUT_150_P4));
 }
 
+#if FW_VERSION == 100
+void func_0008A8A8(void *arg0, s32 idx, s32 a) {
+    func_000CEE18((struct PafDequeOwner *)M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), s32 *, (0x1C + LAYOUT_280_P4)), idx, a);
+}
+#else
 void func_0008A8A8(void *arg0) {
     func_000CEE18(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), s32 *, (0x1C + LAYOUT_280_P4)));
 }
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 280

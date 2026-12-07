@@ -8770,7 +8770,11 @@ M2C_UNK func_0008A69C(s32);
 void func_0008A838(s32 **arg0);
 void func_0008A860(s32 **arg0);
 s32 func_0008A898(void *arg0);
+#if FW_VERSION == 100
+void func_0008A8A8(void *arg0, s32 idx, s32 a);
+#else
 void func_0008A8A8(void *arg0);
+#endif
 #if FW_VERSION == 100
 float func_0008A8E8(void *arg0);
 #endif
@@ -9216,7 +9220,14 @@ s32 func_000CEC8C(s32);
 M2C_UNK func_000CECE4(s32);
 s32 func_000CECF8(s32, s32, s32, s32, s32);
 s32 func_000CED9C(s32, s32, s32, s32);
+#if FW_VERSION == 100
+s32 func_000CEE18(struct PafDequeOwner *p, s32 idx, s32 a);
+void func_000D1098(struct PafDequeRef *d, s32 count, struct PafDequeOwner *p);
+void func_00076EC4(struct PafDequeOwner *p);
+void func_0007B020(char *elem, s32 arg1);
+#else
 M2C_UNK func_000CEE18(s32);
+#endif
 s32 func_000CEEAC(s32, s32, s32);
 void func_000CEF34(s16 arg0, s16 arg1, s32 arg2, s32 arg3);
 s32 func_000CEF6C(s32, s32, s32, s32, s32);
