@@ -2136,7 +2136,43 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1DB0);
 #endif
 
 #if FW_VERSION < 270
+#if FW_VERSION == 100
+extern "C" int func_00088710(char *self, paf::SurfaceRCPtr<paf::Surface> const *tex, int id) {
+    int r = 0;
+    char *p;
+    int i;
+    switch (id & 0xFFFF) {
+    case 7:
+        p = self + 0x390;
+        i = 3;
+        do {
+            void *child = *(void **) p;
+            r |= (*(int (**)(void *, void const *, int)) (*(char **) child + 0xA8))(child, tex, 3);
+            p += 4;
+            i--;
+        } while (i >= 0);
+        return r;
+    case 6:
+        p = self + 0x390;
+        i = 3;
+        do {
+            void *child = *(void **) p;
+            r |= (*(int (**)(void *, void const *, int)) (*(char **) child + 0xA8))(child, tex, 2);
+            p += 4;
+            i--;
+        } while (i >= 0);
+        return r;
+    case 8: {
+        void *child = *(void **) (self + 0x388);
+        return (*(int (**)(void *, void const *, int)) (*(char **) child + 0xA8))(child, tex, 0);
+    }
+    default:
+        return ((paf::PhWidget *) self)->paf::PhWidget::SetTexture(*tex, id);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00088710);
+#endif
 
 void func_00088810(void *arg0) {
     s32 var_a1;
