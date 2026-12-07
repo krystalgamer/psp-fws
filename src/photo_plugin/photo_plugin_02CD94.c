@@ -73,7 +73,86 @@ PhIntMapNode *func_0002CEC0(PhIntMap *m, const s32 *key) {
     return NULL;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02CD94", func_0002CF10);
+struct RbPair_2CF10 {
+    s32 key;
+    s32 val;
+};
+
+struct RbLess_2CF10 {
+    ~RbLess_2CF10() {}
+    inline int operator()(s32 a, s32 b) const { return a < b; }
+};
+
+struct RbNode_2CF10 {
+    RbNode_2CF10 *parent;
+    RbNode_2CF10 *left;
+    RbNode_2CF10 *right;
+    RbPair_2CF10 kv;
+    s8 red;
+};
+
+struct RbTree_2CF10 {
+    RbNode_2CF10 *root;
+    s32 count;
+};
+
+struct RbTree100;
+struct RbTreeNode100;
+extern "C" void func_0002D07C(RbTree100 *, RbTreeNode100 *);
+
+extern "C" PhIntMapNode *func_0002CF10(PhIntMap *tree_, const void *kv_, bool *inserted) {
+    RbTree_2CF10 *tree = (RbTree_2CF10 *) tree_;
+    const RbPair_2CF10 &kv = *(const RbPair_2CF10 *) kv_;
+    RbNode_2CF10 *parent = 0;
+    s32 dir = 0;
+    RbNode_2CF10 *n = tree->root;
+    RbLess_2CF10 less;
+
+    while (n != 0) {
+        parent = n;
+        if (n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red) {
+            func_0002D07C((RbTree100 *) tree, (RbTreeNode100 *) n);
+        }
+        if (less(kv.key, n->kv.key)) {
+            n = n->left;
+            dir = -1;
+        } else if (less(n->kv.key, kv.key)) {
+            n = n->right;
+            dir = 1;
+        } else {
+            n->kv = kv;
+            if (inserted != 0) {
+                *inserted = false;
+            }
+            return (PhIntMapNode *) n;
+        }
+    }
+    n = (RbNode_2CF10 *) sce_paf_private_malloc2(sizeof(RbNode_2CF10));
+    if (n != 0) {
+        s32 k = kv.key;
+        s32 a = kv.val;
+        s8 r = 1;
+        n->red = r;
+        n->kv.key = k;
+        n->kv.val = a;
+        n->parent = parent;
+        n->left = 0;
+        n->right = 0;
+    }
+    if (dir == 0) {
+        tree->root = n;
+    } else if (dir < 0) {
+        parent->left = n;
+    } else {
+        parent->right = n;
+    }
+    tree->count++;
+    func_0002D07C((RbTree100 *) tree, (RbTreeNode100 *) n);
+    if (inserted != 0) {
+        *inserted = true;
+    }
+    return (PhIntMapNode *) n;
+}
 
 struct RbTreeNode100 {
     RbTreeNode100 *parent;

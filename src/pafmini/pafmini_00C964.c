@@ -112,7 +112,78 @@ extern "C" void func_0000C964(void *tree_, void *z_) {
     tree->count--;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00C964", func_0000CAB4);
+struct RbPair_CAB4 {
+    u32 key;
+    PSJSValue val;
+};
+
+struct RbLess_CAB4 {
+    ~RbLess_CAB4() {}
+    inline int operator()(u32 a, u32 b) const { return a < b; }
+};
+
+struct RbNode_CAB4 {
+    RbNode_CAB4 *parent;
+    RbNode_CAB4 *left;
+    RbNode_CAB4 *right;
+    RbPair_CAB4 kv;
+    s8 red;
+    RbNode_CAB4(RbNode_CAB4 *p, const RbPair_CAB4 &v) : parent(p), left(0), right(0), kv(v), red(1) {}
+};
+
+struct RbTree_CAB4 {
+    RbNode_CAB4 *root;
+    s32 count;
+};
+
+extern "C" void *func_0002767C(u32);
+extern "C" void func_0000D5B0(void *, void *);
+
+extern "C" void *func_0000CAB4(void *tree_, const void *kv_, bool *inserted) {
+    RbTree_CAB4 *tree = (RbTree_CAB4 *) tree_;
+    const RbPair_CAB4 &kv = *(const RbPair_CAB4 *) kv_;
+    RbNode_CAB4 *parent = 0;
+    s32 dir = 0;
+    RbNode_CAB4 *n = tree->root;
+    RbLess_CAB4 less;
+
+    while (n != 0) {
+        parent = n;
+        if (n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red) {
+            func_0000D5B0(tree, n);
+        }
+        if (less(kv.key, n->kv.key)) {
+            n = n->left;
+            dir = -1;
+        } else if (less(n->kv.key, kv.key)) {
+            n = n->right;
+            dir = 1;
+        } else {
+            n->kv = kv;
+            if (inserted != 0) {
+                *inserted = false;
+            }
+            return n;
+        }
+    }
+    n = (RbNode_CAB4 *) func_0002767C(sizeof(RbNode_CAB4));
+    if (n != 0) {
+        new (n) RbNode_CAB4(parent, kv);
+    }
+    if (dir == 0) {
+        tree->root = n;
+    } else if (dir < 0) {
+        parent->left = n;
+    } else {
+        parent->right = n;
+    }
+    tree->count++;
+    func_0000D5B0(tree, n);
+    if (inserted != 0) {
+        *inserted = true;
+    }
+    return n;
+}
 
 extern "C" void func_0000CC38(void *tree_, void *z_) {
     RbTree_00CC38 *tree = (RbTree_00CC38 *) tree_;

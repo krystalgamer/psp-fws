@@ -214,7 +214,104 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00032248);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+struct RbKey_2C718 {
+    psjsname_impl *impl;
+    RbKey_2C718(const RbKey_2C718 &o) : impl(o.impl) {
+        if (impl != 0) {
+            (*(s32 *) impl)++;
+        }
+    }
+    RbKey_2C718 &operator=(const RbKey_2C718 &o) {
+        if (impl != o.impl) {
+            if (impl != 0) {
+                impl->DecRef();
+            }
+            impl = o.impl;
+            if (impl != 0) {
+                (*(s32 *) impl)++;
+            }
+        }
+        return *this;
+    }
+};
+
+struct RbPair_2C718 {
+    RbKey_2C718 key;
+    PSJSValue val;
+};
+
+struct RbLess_2C718 {
+    ~RbLess_2C718() {}
+    inline bool operator()(const RbKey_2C718 &a, const RbKey_2C718 &b) const {
+        return (s32) a.impl < (s32) b.impl;
+    }
+};
+
+struct RbNode_2C718 {
+    RbNode_2C718 *parent;
+    RbNode_2C718 *left;
+    RbNode_2C718 *right;
+    RbPair_2C718 kv;
+    s8 red;
+    RbNode_2C718(RbNode_2C718 *p, const RbPair_2C718 &v) : parent(p), left(0), right(0), kv(v), red(1) {}
+};
+
+struct RbTree_2C718 {
+    RbNode_2C718 *root;
+    s32 count;
+};
+
+extern "C" void func_0002CB40(void *, void *);
+
+extern "C" void *func_0002C718(void *tree_, void *kv_, bool *inserted) {
+    RbTree_2C718 *tree = (RbTree_2C718 *) tree_;
+    const RbPair_2C718 &kv = *(const RbPair_2C718 *) kv_;
+    RbNode_2C718 *parent = 0;
+    s32 dir = 0;
+    RbNode_2C718 *n = tree->root;
+    RbLess_2C718 less;
+
+    while (n != 0) {
+        parent = n;
+        if (n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red) {
+            func_0002CB40(tree, n);
+        }
+        if (less(kv.key, n->kv.key)) {
+            n = n->left;
+            dir = -1;
+        } else if (less(n->kv.key, kv.key)) {
+            n = n->right;
+            dir = 1;
+        } else {
+            n->kv = kv;
+            if (inserted != 0) {
+                *inserted = false;
+            }
+            return n;
+        }
+    }
+    n = (RbNode_2C718 *) func_00027D60(sizeof(RbNode_2C718));
+    if (n != 0) {
+        new (n) RbNode_2C718(parent, kv);
+    }
+    if (dir == 0) {
+        tree->root = n;
+    } else if (dir < 0) {
+        parent->left = n;
+    } else {
+        parent->right = n;
+    }
+    tree->count++;
+    func_0002CB40(tree, n);
+    if (inserted != 0) {
+        *inserted = true;
+    }
+    return n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002C718);
+#endif
 #endif
 
 #if FW_VERSION < 260

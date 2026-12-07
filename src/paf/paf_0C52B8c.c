@@ -385,7 +385,88 @@ extern "C" void func_0006DFAC(void *tree_, void *z_) {
     tree->count--;
 }
 
+#if FW_VERSION == 100
+struct RbPair_6E0FC {
+    u32 key;
+    s32 val;
+};
+
+struct RbLess_6E0FC {
+    ~RbLess_6E0FC() {}
+    inline int operator()(u32 a, u32 b) const { return a < b; }
+};
+
+struct RbNode_6E0FC {
+    RbNode_6E0FC *parent;
+    RbNode_6E0FC *left;
+    RbNode_6E0FC *right;
+    RbPair_6E0FC kv;
+    s8 red;
+};
+
+struct RbTree_6E0FC {
+    RbNode_6E0FC *root;
+    s32 count;
+};
+
+extern "C" void func_0006E4BC(void *, void *);
+
+extern "C" void *func_0006E0FC(void *tree_, void *kv_, bool *inserted) {
+    RbTree_6E0FC *tree = (RbTree_6E0FC *) tree_;
+    const RbPair_6E0FC &kv = *(const RbPair_6E0FC *) kv_;
+    RbNode_6E0FC *parent = 0;
+    s32 dir = 0;
+    RbNode_6E0FC *n = tree->root;
+    RbLess_6E0FC less;
+
+    while (n != 0) {
+        parent = n;
+        if (n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red) {
+            func_0006E4BC(tree, n);
+        }
+        if (less(kv.key, n->kv.key)) {
+            n = n->left;
+            dir = -1;
+        } else if (less(n->kv.key, kv.key)) {
+            n = n->right;
+            dir = 1;
+        } else {
+            n->kv = kv;
+            if (inserted != 0) {
+                *inserted = false;
+            }
+            return n;
+        }
+    }
+    n = (RbNode_6E0FC *) sce_paf_private_malloc2(sizeof(RbNode_6E0FC));
+    if (n != 0) {
+        u32 k = kv.key;
+        s32 a = kv.val;
+        s8 r = 1;
+        n->red = r;
+        n->kv.key = k;
+        n->kv.val = a;
+        n->parent = parent;
+        n->left = 0;
+        n->right = 0;
+    }
+    if (dir == 0) {
+        tree->root = n;
+    } else if (dir < 0) {
+        parent->left = n;
+    } else {
+        parent->right = n;
+    }
+    tree->count++;
+    func_0006E4BC(tree, n);
+    if (inserted != 0) {
+        *inserted = true;
+    }
+    return n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8c", func_0006E0FC);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void *func_0006E268(void *x_) {

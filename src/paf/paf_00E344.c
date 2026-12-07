@@ -457,7 +457,105 @@ extern "C" void func_0000FAD4(s32 tree_, s32 z_) {
     tree->count--;
 }
 
+#if FW_VERSION == 100
+struct Str_FC2C {
+    char *buf;
+    s32 len;
+    s32 cap;
+    Str_FC2C() : buf((char *)&D_001ABCF0), len(0) {}
+    Str_FC2C(const Str_FC2C &o) : buf((char *)&D_001ABCF0), len(0) {
+        func_00002AE4((s32) this, (s32) &o);
+    }
+    Str_FC2C &operator=(const Str_FC2C &o) {
+        func_00002AE4((s32) this, (s32) &o);
+        return *this;
+    }
+};
+
+struct RbPair_FC2C {
+    Str_FC2C key;
+    s32 val;
+};
+
+struct RbLess_FC2C {
+    ~RbLess_FC2C() {}
+    inline bool operator()(const Str_FC2C &a, const Str_FC2C &b) const {
+        s32 lt = 0;
+        if (a.buf[0] < b.buf[0] || sce_paf_private_strcmp(a.buf, b.buf) < 0) {
+            lt = 1;
+        }
+        return lt;
+    }
+};
+
+struct RbNode_FC2C {
+    RbNode_FC2C *parent;
+    RbNode_FC2C *left;
+    RbNode_FC2C *right;
+    RbPair_FC2C kv;
+    s8 red;
+    RbNode_FC2C(RbNode_FC2C *p, const RbPair_FC2C &v) : parent(p), left(0), right(0), kv(v), red(1) {}
+};
+
+struct RbTree_FC2C {
+    RbNode_FC2C *root;
+    s32 count;
+};
+
+extern "C" void func_00010078(void *, void *);
+
+static inline bool BothRed_FC2C(const RbNode_FC2C *n) {
+    return n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red;
+}
+
+extern "C" void *func_0000FC2C(void *tree_, void *kv_, bool *inserted) {
+    RbTree_FC2C *tree = (RbTree_FC2C *) tree_;
+    const RbPair_FC2C &kv = *(const RbPair_FC2C *) kv_;
+    RbNode_FC2C *parent = 0;
+    s32 dir = 0;
+    RbNode_FC2C *n = tree->root;
+    RbLess_FC2C less;
+
+    while (n != 0) {
+        parent = n;
+        if (BothRed_FC2C(n)) {
+            func_00010078(tree, n);
+        }
+        if (less(kv.key, n->kv.key)) {
+            n = n->left;
+            dir = -1;
+        } else if (less(n->kv.key, kv.key)) {
+            n = n->right;
+            dir = 1;
+        } else {
+            n->kv = kv;
+            if (inserted != 0) {
+                *inserted = false;
+            }
+            return n;
+        }
+    }
+    n = (RbNode_FC2C *) sce_paf_private_malloc2(sizeof(RbNode_FC2C));
+    if (n != 0) {
+        new (n) RbNode_FC2C(parent, kv);
+    }
+    if (dir == 0) {
+        tree->root = n;
+    } else if (dir < 0) {
+        parent->left = n;
+    } else {
+        parent->right = n;
+    }
+    tree->count++;
+    func_00010078(tree, n);
+    if (inserted != 0) {
+        *inserted = true;
+    }
+    return n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00E344", func_0000FC2C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void *func_0000FE24(void *x_) {
