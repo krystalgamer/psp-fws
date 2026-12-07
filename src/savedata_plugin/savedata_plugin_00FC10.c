@@ -107,7 +107,7 @@ void func_0000E0B4(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
             return;
         }
     }
-    func_0000E180((s32) w, o, 1);
+    func_0000E180(w, o, 1);
     w->KillTimerCB(0xC9);
 }
 
@@ -141,7 +141,43 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_0002119C);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000211BC);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000E180);
+extern const float D_000211C0;
+extern const float D_000211C4;
+extern const float D_000211C8;
+extern const float D_000211CC;
+
+extern "C" void func_0000E180(paf::PhWidget *w, void *o, u8 flag) {
+    vec4 v;
+    void *r;
+    void *c;
+    if (__builtin_expect(M2C_FIELD(w, s32 *, 0x1CC) == 0, 0)) return;
+    if (flag == 1) {
+        v.x = D_000211C0; v.y = D_000211C0; v.z = D_000211C0; v.w = D_000211C0;
+    } else {
+        v.x = D_000211C0; v.y = D_000211C0; v.z = D_000211C0; v.w = 0.0f;
+    }
+    r = (void *) func_0000FB1C(M2C_FIELD(o, SuKeyTable **, 0x30), 5);
+    if (r != 0 && (c = w->FindChild((const char *) r, 0)) != 0) {
+        { float t = D_000211C4; ((paf::PhWidget *) c)->SetAnim(0x1000002, t, 0.0f, 0, v); }
+    }
+    r = (void *) func_0000FB1C(M2C_FIELD(o, SuKeyTable **, 0x30), 7);
+    if (r != 0 && (c = w->FindChild((const char *) r, 0)) != 0) {
+        { float t = D_000211C4; ((paf::PhWidget *) c)->SetAnim(0x1000002, t, 0.0f, 0, v); }
+    }
+    r = (void *) func_0000FB1C(M2C_FIELD(o, SuKeyTable **, 0x30), 6);
+    if (r != 0 && (c = w->FindChild((const char *) r, 0)) != 0) {
+        { float t = D_000211C4; ((paf::PhWidget *) c)->SetAnim(0x1000002, t, 0.0f, 0, v); }
+    }
+}
+
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000211C0);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000211C4);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000211C8);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000211CC);
 
 void func_00010268(const paf::DateTime *t, s32 unused, VWStr *out) {
     paf::DateTime dt;
@@ -270,8 +306,6 @@ void Arr_00011180::Clear() {
     }
 }
 
-struct Ent16 { long id; VStr s; };
-struct EntArr { Ent16 *data; s32 count; s32 capacity; };
 extern "C" void func_00011554(EntArr *, s32);
 
 extern "C" void func_00011274(EntArr *a, Ent16 *e) {

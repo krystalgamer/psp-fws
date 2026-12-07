@@ -331,7 +331,7 @@ void func_000081E4(void *arg0, s32 arg1) {
         if (temp_v0 == 0) {
 
         } else {
-            func_0000E180(temp_v0, (s32) arg0, 0);
+            func_0000E180((paf::PhWidget *) temp_v0, arg0, 0);
             temp_a0_2 = M2C_FIELD(arg0, void ***, 0x1C);
             M2C_FIELD(*temp_a0_2, M2C_UNK (**)(void **), 0x1C)(temp_a0_2);
             temp_s0 = M2C_FIELD(arg0, void ***, 0x1C);
@@ -466,8 +466,8 @@ void func_00009CC8(s32 arg0, s32 arg1, void *arg2) {
     static const char str1[] = "ope_title_name";
     static const char str2[] = "ope_size";
     static const char str3[] = "ope_makedate";
-    func_0000FA70(M2C_FIELD(arg2, s32 *, 0x30), 5, (s32) str1);
-    func_0000FA70(M2C_FIELD(arg2, s32 *, 0x30), 6, (s32) str2);
-    func_0000FA70(M2C_FIELD(arg2, s32 *, 0x30), 7, (s32) str3);
+    func_0000FA70(M2C_FIELD(arg2, void **, 0x30), 5, str1);
+    func_0000FA70(M2C_FIELD(arg2, void **, 0x30), 6, str2);
+    func_0000FA70(M2C_FIELD(arg2, void **, 0x30), 7, str3);
 }
 #endif
