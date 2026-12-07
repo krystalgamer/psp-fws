@@ -479,7 +479,62 @@ end:
     return ret;
 }
 
+#if FW_VERSION == 100
+int sceHttpGetProxy(int id, int *activate_flag, int *mode, char *proxy_host, SceSize len, unsigned short *proxy_port) {
+    SceHttpTmpl *tmpl = NULL;
+    SceHttpConn *conn = NULL;
+    int ret = 0x80431001;
+
+    if (D_0000DCCC.inited != 1)
+        goto end;
+    {
+        if (activate_flag == NULL || mode == NULL || proxy_host == NULL || proxy_port == NULL) {
+            ret = 0x804311FE;
+            goto end;
+        }
+        ret = HttpWhichId(id);
+        if (ret < 0)
+            goto end;
+        if (ret == 0) {
+            ret = GetHttpTmpl(id, &tmpl);
+            if (ret < 0)
+                goto end;
+        } else if (ret == 0x1000000) {
+            ret = GetHttpConnection(id, &conn);
+            if (ret < 0)
+                goto end;
+            tmpl = &conn->tmpl;
+        } else {
+            ret = 0x80431100;
+            goto end;
+        }
+        if (tmpl->proxy_status == 1)
+            *activate_flag = 1;
+        else
+            *activate_flag = 0;
+        if (tmpl->use_netcnf == 1)
+            *mode = 0;
+        else
+            *mode = 1;
+        if (tmpl->proxy_status == 0)
+            return 0;
+        if (len < func_0000BE38(tmpl->proxy_host) + 1) {
+            ret = 0x80431104;
+            goto end;
+        }
+        func_0000C0DC(proxy_host, tmpl->proxy_host);
+        *proxy_port = tmpl->proxy_port;
+    }
+end:
+    if (conn != NULL)
+        conn->reference_counter--;
+    else
+        tmpl->reference_counter--;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpGetProxy);
+#endif
 
 int GetProxyInfoFromSystem(SceHttpTmpl *tmpl) {
     union SceNetApctlInfo info;
@@ -3276,7 +3331,31 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00001E9C);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/libhttp", func_00007918);
 
+#if FW_VERSION == 100
+SceSize func_00007C90(const u8 *str, SceSize len, const u8 **out_val, SceSize *out_len) {
+    SceSize i = 0;
+
+    *out_val = NULL;
+    *out_len = 0;
+    while (i <= len && str[i] != '=')
+        i++;
+    i++;
+    if (i > len)
+        return i;
+    if (i < len && str[i] == '"')
+        i++;
+    if (i > len)
+        return i;
+    *out_val = str + i;
+    while (i < len && str[i] != '"' && str[i] != ',' && str[i] != '\n') {
+        (*out_len)++;
+        i++;
+    }
+    return i + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", func_00007C90);
+#endif
 #endif
 
 #if FW_VERSION < 151
