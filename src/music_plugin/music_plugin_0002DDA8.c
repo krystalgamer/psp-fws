@@ -471,10 +471,39 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0002DDA8", D_0005E11C);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0002DDA8", D_0005E134);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002F08C);
+extern s32 D_00062EC0;
+extern s32 D_00062EC4[17];
+extern u8 D_00062F08[17];
+extern M2C_UNK D_0005E14C;
+extern char D_0005E164[];
+extern "C" s32 func_0002F08C(void) {
+    s32 r = 0;
+    func_000208E8(D_00061834, -1);
+    if (D_00062EC0 == 0) {
+        s32 i;
+        s32 p;
+        r = func_0002A5E4(&D_00062EC0, 0x20400, &D_0005E14C, 0x4E);
+        if (r == 0) {
+            p = (D_00062EC0 + 0x3F) & -0x40;
+            for (i = 0; i < 16; i++) {
+                D_00062EC4[i] = p;
+                D_00062F08[i] = 0;
+                p += 0x2040;
+            }
+            D_00062EC4[16] = 0;
+            D_00062F08[16] = 0;
+            D_00062F1C = 0;
+        } else {
+            D_00062EC0 = 0;
+            func_00024D58(&D_0005E14C, 0x5A, "ms_au_alloc_pcmmem", D_0005E164);
+            r = 0x9624;
+        }
+    }
+    func_0002088C(D_00061834);
+    return r;
+}
 
 extern s32 D_00062EC0;
-extern M2C_UNK D_0005E14C;
 s32 f_2F19C(void) __asm__("func_0002F19C");
 s32 f_2F19C(void) {
     func_000208E8(D_00061834, -1);
@@ -496,9 +525,37 @@ s32 func_0002F210(void) {
     return temp_s1;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002F25C);
+extern s32 D_00061834;
+extern s32 D_00061838;
+extern s32 D_00062F1C;
+extern "C" s32 func_0002F25C(void) {
+    s32 i;
+    func_000208E8(D_00061838, -1);
+    func_000208E8(D_00061834, -1);
+    for (i = 0; i < 16; i++) {
+        if (D_00062F08[i] == 0) break;
+    }
+    if (i < 16) {
+        D_00062F08[i] = 1;
+        D_00062F1C++;
+    }
+    func_0002088C(D_00061834);
+    return D_00062EC4[i];
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002F30C);
+extern "C" void func_0002F30C(s32 arg0) {
+    s32 i;
+    func_000208E8(D_00061834, -1);
+    for (i = 0; i < 16; i++) {
+        if (D_00062EC4[i] == arg0) break;
+    }
+    if (i < 16) {
+        D_00062F1C--;
+        D_00062F08[i] = 0;
+    }
+    func_0002088C(D_00061834);
+    func_0002088C(D_00061838);
+}
 
 s32 func_0002F3AC(s32 arg0) {
     return 0;
@@ -510,7 +567,22 @@ void func_0002F3B4(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002F3D4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002F47C);
+extern "C" s32 func_0002E698(void *, s32, void (*)(s32));
+extern "C" s32 func_0002F47C(s32 arg0, s32 arg1) {
+    s32 sz = 0x1000;
+    s32 i;
+    if (func_00024D50(arg0) == 0) sz = 0x2000;
+    for (i = 0; i < arg1; i++) {
+        void *p = (void *)func_0002F25C();
+        if (p == 0) break;
+        sce_paf_private_memset(p, 0, sz);
+        if (func_0002E698(p, sz, func_0002F30C) != 0) {
+            func_0002F30C((s32)p);
+            break;
+        }
+    }
+    return 0;
+}
 
 s32 func_0002F530(void) {
     func_0002F074();

@@ -101,7 +101,4 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0002A56C", D_0005DD50);
 INCLUDE_RODATA("nonmatchings/music_plugin_0002A56C", D_0005DD64);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0002A56C", D_0005DD78);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002A56C", func_0002A5E4);
-
 #endif
