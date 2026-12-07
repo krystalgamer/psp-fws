@@ -1537,7 +1537,11 @@ public:
     virtual int IsClass(unsigned short const*) const;           /* func_0002DCE0 in 1.00 (name guessed) */
     virtual int IsSubClass(unsigned short const*) const;
     PAF_VSLOT(10);                                              /* func_0002DD08 in 1.00 */
+#if FW_VERSION == 100
+    virtual PSJSValue ToPrimitive(ToPrimitiveHint) const;
+#else
     virtual int ToPrimitive(ToPrimitiveHint) const;
+#endif
     virtual int GetAttr(psjsname const&, PSJSValue*) const;
     virtual void SetAttr(psjsname const&, PSJSValue const&);
     virtual int DelAttr(psjsname const&);
@@ -9558,7 +9562,11 @@ s32 func_000EBF5C(s32 arg0, s32 arg1);
 s32 func_000EBF88(void);
 void func_000EBFBC(void);
 s32 func_000EC0C0(s32, s32);
+#if FW_VERSION == 100
+void func_000EC160(s16 arg0);
+#else
 s32 func_000EC160(s32, s32, s32);
+#endif
 s32 func_000EC270(void);
 void func_000EC3B8(s16 arg0);
 void func_000EC4D8(void);
@@ -9643,7 +9651,7 @@ s32 func_000F0320(void *arg0);
 void func_000F0420(s16 arg0, u16 arg1, s16 arg2, void *arg3);
 void func_000F04E8(s16 arg0, s16 arg1, s16 arg2);
 void func_000F0588(s16 arg0, s16 arg1, s16 arg2);
-void func_000F0628(void);
+s32 func_000F0628(void);
 s32 func_000F0920(struct Unk_func_000E4F0C_0 *arg0, struct Unk_func_000E4F0C_1 *arg1);
 s16 func_000F0B44(void);
 s32 func_000F0D8C(void);
