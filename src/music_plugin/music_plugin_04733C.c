@@ -11,7 +11,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_04733C", _ZN14Class_0005FD60C1Ev);
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", _ZN14Class_0005FD60C2ERK4VStr);
 
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", _ZN14Class_0005FD60C1ERK4VStr);
-#elif FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004733C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_000473C0);
@@ -66,77 +68,25 @@ s32 func_000476D8(s32 arg0, s32 arg1) {
     }
     return -1;
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004771C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00047784);
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_000477E0);
-#endif
 
-#if FW_VERSION == 100
-s32 func_000477E0(s32 arg0, s32 *arg1, s32 *arg2) {
-    s32 temp_v0;
-    s32 var_v1;
-
-    temp_v0 = func_00047C28(arg0);
-    *arg2 = func_000476D8(arg0, temp_v0);
-    var_v1 = 0;
-    if (temp_v0 >= 0) {
-        var_v1 = 1;
-        *arg1 = M2C_FIELD(arg0, s32 *, 0x804C);
-    }
-    return var_v1;
-}
-
-s32 func_00047858(s32 arg0, f32 *arg1, s32 *arg2) {
-    s32 temp_v0;
-    s32 var_v0;
-
-    temp_v0 = func_00047C28(arg0);
-    *arg2 = func_000476D8(arg0, temp_v0);
-    var_v0 = 0;
-    if (temp_v0 >= 0) {
-        var_v0 = 1;
-        *arg1 = M2C_FIELD(arg0, f32 *, 0x8060);
-    }
-    return var_v0;
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00047858);
-#endif
 
-#if FW_VERSION < 201
 void func_000478CC(s32 arg0, s32 arg1, s32 arg2) {
     func_00047A00(arg0, 0, arg1, arg2);
 }
-#endif
 
-#if FW_VERSION == 100
-void func_000478F0(void *arg0, s32 arg1, s32 arg2) {
-    func_00047A00((s32) arg0, M2C_FIELD(arg0, s32 *, 0x8068) + 1, arg1, arg2);
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_000478F0);
-#endif
 
-#if FW_VERSION == 100
-void func_00047928(void *arg0, s32 arg1, s32 arg2) {
-    func_00047A00((s32) arg0, M2C_FIELD(arg0, s32 *, 0x8068) - 1, arg1, arg2);
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00047928);
-#endif
 
-#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00047960);
 
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00047A00);
@@ -144,7 +94,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00047A00);
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00047B98);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_04733C", D_0005FCC0);
-
 
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00047C28);
 
@@ -157,23 +106,15 @@ INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004BB1C);
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004BCB8);
 #endif
 
-#if FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004839C);
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004839C);
+
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004AB6C);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00048568);
-#endif
-
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004870C);
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004870C);
+
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_000487A8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004882C);
@@ -416,20 +357,15 @@ INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004A9E0);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_04733C", D_0005FD60);
 
-
 INCLUDE_RODATA("nonmatchings/music_plugin_04733C", D_0005FD70);
 
-
 INCLUDE_RODATA("nonmatchings/music_plugin_04733C", D_0005FDD0);
-
 
 INCLUDE_RODATA("nonmatchings/music_plugin_04733C", D_0005FDE0);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_04733C", D_0005FDF0);
 
-
 INCLUDE_RODATA("nonmatchings/music_plugin_04733C", D_0005FE00);
-
 
 INCLUDE_RODATA("nonmatchings/music_plugin_04733C", D_0005FE08);
 
@@ -689,9 +625,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_04733C", D_0006032C);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_04733C", D_00060530);
 
-
 INCLUDE_RODATA("nonmatchings/music_plugin_04733C", D_00060540);
-
 
 INCLUDE_RODATA("nonmatchings/music_plugin_04733C", D_00060548);
 
@@ -705,9 +639,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_04733C", D_00060568);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_04733C", D_00060578);
 
-
 INCLUDE_RODATA("nonmatchings/music_plugin_04733C", D_00060588);
-
 
 s32 func_0004AD0C(s32 arg0) {
     s32 var_v1;
