@@ -8884,7 +8884,7 @@ extern char D_000D9C98[];
 extern char D_000D9D38[];
 #endif
 #if (FW_VERSION == 100)
-s32 func_0004B570(void *);
+s32 func_0004B570(void *, u32);
 #endif
 #if (FW_VERSION == 100)
 u32 func_0004B644(void *, u32);
