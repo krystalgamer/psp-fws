@@ -4,6 +4,8 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
+struct Kf { float v; };
+
 extern "C" const float D_001A1980;
 
 extern "C" float sce_paf_private_sqrtf(float x) {
@@ -15,15 +17,54 @@ INCLUDE_RODATA("nonmatchings/paf_100_math", D_001A1980);
 
 INCLUDE_ASM("nonmatchings/paf_100_math", func_0010A5A4);
 
-INCLUDE_ASM("nonmatchings/paf_100_math", func_0010A634);
+extern "C" const Kf D_00135FEC = {1.0f};
+
+extern "C" float func_0010A634(float x) {
+    float t = (float)(int)x;
+    float r;
+    if (x >= 0.0f) {
+        if (x - t > 0.0f) r = t + D_00135FEC.v;
+        else r = t;
+    } else {
+        r = t;
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_math", func_0014DD34);
 
 INCLUDE_ASM("nonmatchings/paf_100_math", func_0014DD80);
 
-INCLUDE_ASM("nonmatchings/paf_100_math", sce_paf_private_floorf);
+extern "C" const Kf D_00135FFC = {1.0f};
 
-INCLUDE_ASM("nonmatchings/paf_100_math", func_0014DE90);
+extern "C" float sce_paf_private_floorf(float x) {
+    float t = (float)(int)x;
+    float r;
+    if (x >= 0.0f) {
+        r = t;
+    } else {
+        if (x - t < 0.0f) r = t - D_00135FFC.v;
+        else r = t;
+    }
+    return r;
+}
+
+extern "C" const Kf D_00136000 = {0.5f};
+extern "C" const Kf D_00136004 = {1.0f};
+extern "C" const Kf D_00136008 = {-0.5f};
+
+extern "C" float func_0014DE90(float x) {
+    float t = (float)(int)x;
+    float r;
+    if (x >= 0.0f) {
+        if (x - t >= D_00136000.v) r = t + D_00136004.v;
+        else r = t;
+    } else {
+        if (x - t <= D_00136008.v) r = t - D_00136004.v;
+        else r = t;
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_math", sce_paf_private_powf);
 

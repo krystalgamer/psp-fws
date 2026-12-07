@@ -8308,7 +8308,7 @@ s32 sce_paf_private_feof(struct Unk_scePaf_680513D9_0 *arg0);
 s32 sce_paf_private_ferror(struct Unk_scePaf_0B4C0DB6_0 *arg0);
 s32 sce_paf_private_fflush(void);
 #ifdef __cplusplus
-M2C_UNK sce_paf_private_floorf(...);
+float sce_paf_private_floorf(float);
 #endif
 M2C_UNK sce_paf_private_fopen(s32);
 #ifdef __cplusplus
