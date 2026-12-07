@@ -4096,7 +4096,37 @@ extern "C" void *func_0002A488(void *table_, const void *kv_, bool *inserted) {
     return n;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0002A644);
+extern "C" void func_0002A644(void *table_, s32 new_count) {
+    HashTable_2A298 *table = (HashTable_2A298 *) table_;
+    if (table->buckets == 0) {
+        table->bucket_count = new_count;
+        table->buckets = (HashNode_2A298 **) func_0002767C(new_count * sizeof(HashNode_2A298 *));
+        sce_paf_private_memset(table->buckets, 0, table->bucket_count * sizeof(HashNode_2A298 *));
+        return;
+    }
+    HashNode_2A298 **nb = (HashNode_2A298 **) func_0002767C(new_count * sizeof(HashNode_2A298 *));
+    sce_paf_private_memset(nb, 0, new_count * sizeof(HashNode_2A298 *));
+    for (s32 i = 0; i < (s32) table->bucket_count; i++) {
+        HashNode_2A298 *n = table->buckets[i];
+        while (n != 0) {
+            HashNode_2A298 *next = n->next;
+            u32 idx = n->hash % (u32) new_count;
+            n->prev = 0;
+            n->next = nb[idx];
+            if (nb[idx] != 0) {
+                nb[idx]->prev = n;
+            }
+            nb[idx] = n;
+            n = next;
+        }
+    }
+    {
+        HashNode_2A298 **old = table->buckets;
+        PSJSHeap::private_free(old);
+    }
+    table->buckets = nb;
+    table->bucket_count = new_count;
+}
 
 Class_000FEE50::Class_000FEE50(PSJSContext const &c, int x, u8 b) : PSJSObject(c) {
     unk20 = b;

@@ -3173,9 +3173,15 @@ public:
     virtual ~PhTimer() {}
     virtual void vf08();
     virtual void vf0C();
+#ifdef PAF_PHTIMER_FIELDS
+    float unk4, unk8, unkC, unk10, unk14, unk18;
+    s32 unk1C;
+    s32 unk20;
+#else
     u8 unk4[0x1C - 4];
     s32 unk1C;
     u8 unk20[0x30 - 0x20];
+#endif
 };
 }
 /* scoped dispatch-thread suspension (inline ctor/dtor): the saved state stays on the stack */

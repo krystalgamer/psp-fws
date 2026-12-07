@@ -1,6 +1,7 @@
 /* cflags: -O2 -fno-exceptions -fno-rtti -fpermissive -fno-merge-constants */
 /* lang: c++ */
 #define PAF_PHEVENT_ARRAY_PARAMS
+#define PAF_PHTIMER_FIELDS
 #include "common.h"
 #include "paf_decls.h"
 
@@ -119,7 +120,32 @@ extern "C" It_C8D98 func_000C8D98(Vec16_C8D04 *a, const It_C8D98 &first, const I
     return It_C8D98(a->data) + f;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000C8EA0);
+struct Elem48_C8EA0 {
+    s32 a;
+    paf::PhTimer sub;
+    void *b;
+    void *c;
+};
+struct Node48_C8EA0 {
+    Node48_C8EA0 *prev;
+    Node48_C8EA0 *next;
+};
+struct List48_C8EA0 {
+    Node48_C8EA0 *head;
+    s32 count;
+};
+extern "C" void func_000C8EA0(List48_C8EA0 *l, const Elem48_C8EA0 *x) {
+    Node48_C8EA0 *n = (Node48_C8EA0 *) sce_paf_private_malloc2(0x38);
+    Elem48_C8EA0 *p = (Elem48_C8EA0 *) ((char *) n + 8);
+    if (p != 0) {
+        new (p) Elem48_C8EA0(*x);
+    }
+    n->prev = l->head->prev;
+    n->next = l->head;
+    l->head->prev->next = n;
+    l->head->prev = n;
+    l->count++;
+}
 
 extern M2C_UNK D_00199AF8;
 

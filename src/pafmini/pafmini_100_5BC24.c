@@ -2,6 +2,7 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #define PAF_PHEVENT_ARRAY_PARAMS
+#define PAF_PHTIMER_FIELDS
 #include "common.h"
 #include "pafmini_decls.h"
 
@@ -120,7 +121,32 @@ extern "C" It_44698 func_00044698(V_4604 *a, const It_44698 &first, const It_446
     return It_44698(a->d) + f;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_000447A0);
+struct Elem48_447A0 {
+    s32 a;
+    paf::PhTimer sub;
+    void *b;
+    void *c;
+};
+struct Node48_447A0 {
+    Node48_447A0 *prev;
+    Node48_447A0 *next;
+};
+struct List48_447A0 {
+    Node48_447A0 *head;
+    s32 count;
+};
+extern "C" void func_000447A0(List48_447A0 *l, const Elem48_447A0 *x) {
+    Node48_447A0 *n = (Node48_447A0 *) sce_paf_private_malloc2(0x38);
+    Elem48_447A0 *p = (Elem48_447A0 *) ((char *) n + 8);
+    if (p != 0) {
+        new (p) Elem48_447A0(*x);
+    }
+    n->prev = l->head->prev;
+    n->next = l->head;
+    l->head->prev->next = n;
+    l->head->prev = n;
+    l->count++;
+}
 
 extern M2C_UNK D_000D7F58;
 

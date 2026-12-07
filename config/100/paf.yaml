@@ -74,7 +74,7 @@ segments:
       - [0x216B0, c, paf_0274C4]
       - [0x2AAC0, c, paf_02CFF4]
       - [0x2AB3C, c, paf_02D1D8]
-      - [0x2ADA8, c, paf_02D288]
+      - [0x2AEC0, c, paf_02D288]
       - [0x2B098, c, paf_02B018]
       - [0x2B178, c, paf_02B0F8]
       - [0x2B670, c, paf_02B5F0]

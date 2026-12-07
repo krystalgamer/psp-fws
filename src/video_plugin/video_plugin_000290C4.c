@@ -558,7 +558,51 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043C3C);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043C60);
 
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043D00);
+
+struct Node_2A66C {
+    void *v;
+    Node_2A66C *next;
+};
+struct List_2A66C {
+    void *vptr;
+    s32 count;
+    Node_2A66C *head;
+};
+extern const char D_00043D00[];
+
+extern "C" M2C_UNK func_0002A66C(s32 **self_, s32 i) {
+    List_2A66C *self = (List_2A66C *) self_;
+    if (i < 0 || i >= self->count) {
+        func_0002C76C((M2C_UNK *) D_00043D00, (M2C_UNK *) &D_00043C3C, 0x53, (M2C_UNK *) &D_00043C60);
+        return 0;
+    }
+    Node_2A66C *n = self->head;
+    Node_2A66C *c = n->next;
+    Node_2A66C *p = n;
+    void *v;
+    if (i == 0) {
+        v = n->v;
+        delete n;
+        self->head = c;
+    } else {
+        i--;
+        while (i > 0) {
+            i--;
+            p = c;
+            c = c->next;
+        }
+        v = c->v;
+        p->next = c->next;
+        delete c;
+    }
+    self->count--;
+    return (M2C_UNK) v;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002A66C);
+#endif
 
 extern "C" s32 func_0002A73C(PsLL *l, s32 v) {
     PsLN *m = (PsLN *)operator new(8);
