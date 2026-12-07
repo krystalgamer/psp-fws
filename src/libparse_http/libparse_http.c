@@ -88,7 +88,29 @@ INCLUDE_ASM("nonmatchings/libparse_http", func_000004DC);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+static inline int http_toupper_inline(char c) {
+    return (((const u8 *)&D_00000C41)[(s32)c] & 2) ? (c - 0x20) : c;
+}
+
+int strncmp_uc(const char *s, const char *t, SceSize n) {
+    SceSize i;
+    int diff = 0;
+
+    for (i = 0; i < n; i++, s++, t++) {
+        char a = *s;
+        char b = *t;
+        diff = http_toupper_inline(a) - http_toupper_inline(b);
+        if (diff != 0)
+            return diff;
+        if (a == 0)
+            return 0;
+    }
+    return diff;
+}
+#else
 INCLUDE_ASM("nonmatchings/libparse_http", strncmp_uc);
+#endif
 #endif
 
 #if FW_VERSION < 201
