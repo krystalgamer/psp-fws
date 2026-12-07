@@ -1216,9 +1216,15 @@ void func_000A1F00(void *arg0, s32 arg1, bool arg2) {
     func_00069234((char *) arg0 + 0x20, arg1, arg2);
 }
 
+#if FW_VERSION == 100
+extern "C" void func_000A1F20(s32 arg0, s32 arg1, s32 arg2) {
+    func_000C2580(arg0 + 0x20, arg1, arg2);
+}
+#else
 void func_000A1F20(s32 arg0) {
     func_000C2580(arg0 + 0x20);
 }
+#endif
 
 void func_000A1F3C(s32 arg0, s32 arg1, float arg2) {
     func_00069280(arg0 + 0x20, arg1);

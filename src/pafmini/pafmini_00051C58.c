@@ -2026,7 +2026,27 @@ s32 func_0007136C(void *arg0, s32 arg1, s32 arg2) {
     return var_v0;
 }
 
+#if FW_VERSION == 100
+struct Obj58228 : public paf::PhWidget {
+    u8 pad[0x331 - sizeof(paf::PhWidget)];
+    bool flag331;
+    u8 pad332[2];
+    float val334;
+};
+
+extern "C" s32 func_00058228(Obj58228 *self, s32 id, float val) {
+    if (id == 0x30) {
+        if (val > 0.0f) {
+            self->val334 = val;
+            self->flag331 = true;
+        }
+        return 0;
+    }
+    return self->paf::PhWidget::SetStyle(id, val);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00058228);
+#endif
 
 #if FW_VERSION == 100
 /* PhList overrides of the widget style setters: apply to one item, one item

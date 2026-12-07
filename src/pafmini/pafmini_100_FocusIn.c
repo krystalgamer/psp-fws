@@ -1213,9 +1213,15 @@ void func_0008B570(void *arg0, s32 arg1, bool arg2) {
     func_000551B8((char *) arg0 + 0x20, arg1, arg2);
 }
 
+#if FW_VERSION == 100
+extern "C" void func_0008B590(s32 arg0, s32 arg1, s32 arg2) {
+    func_0003DE84(arg0 + 0x20, arg1, arg2);
+}
+#else
 void func_0008B590(s32 arg0) {
     func_0003DE84(arg0 + 0x20);
 }
+#endif
 
 extern "C" void c_0008B5AC(void *) __asm__("func_00055204");
 extern "C" void func_0008B5AC_s92(char *p) __asm__("func_0008B5AC");
