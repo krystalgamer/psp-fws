@@ -15,11 +15,6 @@ void func_0004B880(struct Unk_func_0004B880_0 *arg0, s32 arg1) {
     func_0004B8A0((s32) arg0, M2C_FIELD(arg0, s32 *, 0x158), arg1);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004B8A0);
-
-INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004B99C);
-
-#if FW_VERSION == 100
 struct WStr_4B9F0 {
     u16 *data;
     u32 len;
@@ -47,6 +42,43 @@ extern "C" void func_00063D0C(void *, u32, u32);
 extern "C" Ss_4CE60 *func_0004CE60(Ss_4CE60 *t, s32 pos, const u16 *s, s32 n);
 extern "C" void func_00062BC4(void *, u32, u32, s32);
 
+extern "C" s32 func_0004B8A0(s32 arg0, s32 arg1, s32 arg2) {
+    PhSText_4B9F0 *self = (PhSText_4B9F0 *) arg0;
+    u32 pos = (u32) arg1;
+    const WStr_4B9F0 &str = *(const WStr_4B9F0 *) arg2;
+    if (self->flags & 0x20) {
+        return -2;
+    }
+    SemaLock_4B9F0 lock(&self->sema);
+    WStr_4B9F0 *ws = &self->str;
+    if (pos > ws->len) {
+        return -1;
+    }
+    if (str.len != 0) {
+        if (pos <= self->cursor) {
+            self->cursor += str.len;
+            func_0004C5FC((s32) self);
+        }
+        u32 n = str.len;
+        func_0004CE60((Ss_4CE60 *) ws, pos, str.data, n);
+        func_00062BC4(self, pos, pos + str.len, str.len);
+    }
+    return 0;
+}
+
+extern "C" s32 func_0004B99C(s32 arg0, s32 arg1) {
+    PhSText_4B9F0 *self = (PhSText_4B9F0 *) arg0;
+    if (arg1 > 0) {
+        return func_0004B9F0(arg0, self->cursor, arg1);
+    }
+    arg1 = -arg1;
+    if ((u32) arg1 < self->cursor) {
+        return func_0004B9F0(arg0, self->cursor - arg1, arg1);
+    }
+    return func_0004B9F0(arg0, 0, self->cursor);
+}
+
+#if FW_VERSION == 100
 extern "C" s32 func_0004B9F0(s32 arg0, s32 arg1, s32 arg2) {
     PhSText_4B9F0 *self = (PhSText_4B9F0 *) arg0;
     u32 pos = (u32) arg1;
