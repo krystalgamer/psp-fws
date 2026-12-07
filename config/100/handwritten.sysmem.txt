@@ -1,4 +1,6 @@
 # 1.00 sysmem (uOFW sysmem/intr.S, start.S); C attempts failed (kern2 report)
+func_00006C70  # context save: sw $26/$27, cfc1, 32x swc1, 32x mfc0/cfc0, bal func_000089F4, jr $25
+func_00006E8C  # context restore: lw $26/$27, ctc1, 32x lwc1, 32x mtc0/ctc0, bal func_00008CDC
 func_000089F4  # context save/restore: 32x ctc0, $24 as frame pointer, bal
 func_00008CDC  # frameless loader of $8-$15 from $24 (helper of the context code)
 sceSuspendForKernel_67B59042  # loads a0 and `j` into the middle of another function
