@@ -40,9 +40,19 @@ void func_000C5434(s32 arg0) {
     Heap_Alloc(D_001A5B80, 0, arg0);
 }
 
+#if FW_VERSION == 100
+extern "C" void func_000C545C(s32 arg0, s32 arg1) {
+    Heap_Free(D_001A5B80, 0, arg1);
+}
+
+extern "C" void func_000C5484(s32 arg0) {
+    Heap_Free(D_001A5B80, 0, arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C545C);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C5484);
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_0C52B8", D_00199188);
 
