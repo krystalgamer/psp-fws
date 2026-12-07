@@ -659,7 +659,12 @@ void func_000488EC(float arg0) {
     func_000515A4(arg0);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_00048908);
+extern "C" void func_00048908(u32 type, u32 a, u32 b, u32 c, u32 d) {
+    char buf[sizeof(paf::PhEvent)];
+    paf::PhEvent *ev = new (buf) paf::PhEvent(type, 0x100000, 0, 0, 0, 0, 0);
+    ev->unk8 = (a & 0xF) << 20 | (b & 0xF) << 16 | (c & 0xFF) << 8 | (d & 0xFF);
+    func_0003EDF4(ev);
+}
 
 extern "C" void func_000489A4(u32 type, s32 a, s32 b, s32 c) {
     char buf[sizeof(paf::PhEvent)];

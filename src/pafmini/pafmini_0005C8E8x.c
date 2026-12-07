@@ -1,6 +1,9 @@
 /* lang: c++ */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#if FW_VERSION == 100
+#define PAF_PHEVENT_INLINE_DTOR 1
+#endif
 #include "common.h"
 #include "pafmini_decls.h"
 
@@ -208,7 +211,17 @@ int paf::PhList::GetShowState(int v) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", func_00078D54);
 
-INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", func_0005F498);
+extern "C" s32 func_0005F498(char *self, s32 idx) {
+    if (*(u8 *) (self + 0x330) == 0) return -1;
+    if (idx < 0) return -1;
+    if (idx >= *(s32 *) (self + 0x338)) return -1;
+    if (idx >= *(s32 *) (self + 0x344) && *(s32 *) (self + 0x348) >= idx) {
+        paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+        ev.unkC = idx;
+        ((paf::PhHandler *) self)->DoCallBack(0x80001, &ev);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", _ZN3paf6PhList12PushBackItemEi);
 
