@@ -3237,6 +3237,16 @@ struct PhListGroup {
     s32 unk8;
     s32 unkC;
 };
+/* paf deque of 0x70-byte elements: 8 per block, block pointer table at +8 */
+struct PafDequeRef {
+    unsigned count;
+    unsigned unk4;
+    char **blocks;
+};
+struct PafDequeOwner {
+    char pad[0x16C];
+    PafDequeRef dq;
+};
 class vec4;
 class psjsvector;
 class psjsstring_impl;
@@ -9625,7 +9635,11 @@ extern u8 D_001360D6[];
 extern u8 D_0013610C[];
 extern u8 D_001360F4[];
 extern u8 D_0013ABBC[];
+#ifdef __cplusplus
+extern "C" PSJSValueImpl *func_0001B190(PSJSContext const &, int, psjsstring const &);
+#else
 extern void func_0001B190(void);
+#endif
 extern void sceGuEnable(void);
 extern void func_0005558C(void);
 extern void func_0008EC24(void);
