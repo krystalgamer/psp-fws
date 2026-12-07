@@ -6078,7 +6078,30 @@ s32 func_0005CAA0(struct Unk_func_0005CAA0_0 *arg0, s32 arg1) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct BitReader5CAB0 {
+    u8 *ptr;
+    u8 bitPos;
+};
+extern "C" u32 func_0005CAB0(BitReader5CAB0 *r, u8 nbits) {
+    u32 val = 0;
+    while (nbits != 0) {
+        u8 rem = 8 - r->bitPos;
+        u8 take = (nbits < rem) ? nbits : rem;
+        u8 b = (u8)(*r->ptr << r->bitPos) >> (8 - take);
+        val = (val << take) + b;
+        nbits -= take;
+        r->bitPos += take;
+        if (r->bitPos == 8) {
+            r->ptr++;
+            r->bitPos = 0;
+        }
+    }
+    return val;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005CAB0);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 280
