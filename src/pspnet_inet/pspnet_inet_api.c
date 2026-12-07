@@ -718,7 +718,78 @@ void func_00007E78(struct SceNetInetWaiter *w, struct SceNetInetPollfd *fds, s32
     poll_waiter(w, fds, n, 1);
 }
 
+#if FW_VERSION == 100
+s32 _sce_pspnet_ioctl_wait(s32 s, u32 com, void *data) {
+    u8 stkbuf[128];
+    struct SceNetInetWaiter *w;
+    struct socket *so;
+    u32 size;
+    void *memp;
+    void *datap;
+    s32 error;
+
+    w = _sce_pspnet_thread_enter();
+    if (w == NULL) {
+        return -1;
+    }
+    so = getsock(s);
+    if (so == NULL) {
+        error = 9;
+        goto leave;
+    }
+    size = (com >> 16) & 0x1FFF;
+    so->so_selnext = w->sockets;
+    memp = NULL;
+    datap = stkbuf;
+    so->so_waiter = w;
+    w->sockets = so;
+    if (size > 128) {
+        memp = sceNetMallocInternal(size);
+        if (memp == NULL) {
+            error = 12;
+            goto unlink;
+        }
+        datap = memp;
+    }
+    if (com & 0x80000000) {
+        if (size != 0) {
+            func_0002C9B8(data, datap, size);
+        } else {
+            *(void **)datap = data;
+        }
+    } else if ((com & 0x40000000) && size != 0) {
+        memset(datap, 0, size);
+    } else if (com & 0x20000000) {
+        *(void **)datap = data;
+    }
+    error = func_000044C8(so, com, datap);
+    if (error == 0 && (com & 0x40000000) && size != 0) {
+        func_0002C9B8(datap, data, size);
+    }
+    if (memp != NULL) {
+        sceNetFreeInternal(memp);
+    }
+unlink:
+    {
+        struct socket *p = w->sockets;
+        so->so_waiter = NULL;
+        if (p == so) {
+            w->sockets = p->so_selnext;
+        } else {
+            while (p != NULL && p->so_selnext != so) {
+                p = p->so_selnext;
+            }
+            if (p != NULL) {
+                p->so_selnext = so->so_selnext;
+            }
+        }
+    }
+leave:
+    return _sce_pspnet_thread_leave(w, error);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", _sce_pspnet_ioctl_wait);
+#endif
 
 #if FW_VERSION < 201
 s32 sceNetInet_lib_B3FF98EB(s32 *name, u32 namelen, void *oldp, u32 *oldlenp, void *newp, u32 newlen) {
