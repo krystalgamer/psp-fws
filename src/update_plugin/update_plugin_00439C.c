@@ -291,9 +291,18 @@ void VStrArray::Reserve(s32 n) {
     capacity = n;
 }
 
+#if FW_VERSION == 100
+UpdApp::UpdApp() : unk20(100.0f), unk30(0.0f, 0.0f, 0.0f, 1.0f) {
+    s32 unused[4];
+    unk44 = 0;
+    unk48 = 0;
+    unk6C = false;
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00003AB4);
 
 INCLUDE_ASM("nonmatchings/update_plugin_00439C", _ZN6UpdAppC1Ev);
+#endif
 
 UpdApp *func_00005364(void) {
     UpdApp *app = D_00005AD0;
