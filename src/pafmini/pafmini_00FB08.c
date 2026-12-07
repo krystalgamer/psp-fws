@@ -595,11 +595,36 @@ INCLUDE_RODATA("nonmatchings/pafmini_00FB08", D_000FDE10);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00FB08", D_000FDE40);
 
-INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00011BE8);
-
 #if FW_VERSION == 100
 struct LkPageActivate { s32 state; LkPageActivate(s32 s) { state = s; } ~LkPageActivate() { sceKernelResumeDispatchThread(state); } };
 
+extern "C" s32 func_00011BE8(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
+    PSJSValueImpl *impl = self->impl;
+    s32 o;
+    if (impl != 0 && impl->type == 9) {
+        o = (s32) impl->obj;
+    } else {
+        o = 0;
+    }
+    {
+        s32 t0 = sceKernelSuspendDispatchThread();
+        s32 k = *(s32 *) (o + 0x24);
+        LkPageActivate lock(t0);
+        s32 *r = (s32 *) func_0000ED54(k);
+        if (*r != 0) {
+            _ZN3paf4View9PageCloseEPv(*(s32 *) (o + 0x1C), *(s32 *) (o + 0x24));
+            s32 *v = *(s32 **) (o + 0x1C);
+            v[0xF4 / 4] -= *(s32 *) (o + 0x28);
+        }
+    }
+    *ret = *self;
+    return 1;
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00011BE8);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_00011C90(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
     PSJSValueImpl *impl = self->impl;
     s32 o;
