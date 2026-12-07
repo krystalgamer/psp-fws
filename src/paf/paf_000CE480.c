@@ -394,7 +394,22 @@ void func_000D14EC(N88 **p) {
 
 INCLUDE_ASM("nonmatchings/paf_000CE480", func_000D1544);
 
-INCLUDE_ASM("nonmatchings/paf_000CE480", func_000D15A0);
+struct Ss_4CE60 { u16 *d; s32 n; };
+extern "C" Ss_4CE60 *func_000D15A0(Ss_4CE60 *t, s32 pos, const u16 *s, s32 n);
+
+extern "C" Ss_4CE60 *func_000D15A0(Ss_4CE60 *t, s32 pos, const u16 *s, s32 n) {
+    u32 off = pos << 1;
+    u16 *buf = (u16 *)sce_paf_private_malloc2((t->n + n + 1) << 1);
+    s32 len = t->n + n;
+    sce_paf_private_memcpy(buf, t->d, off);
+    sce_paf_private_memcpy((char *)buf + off, s, n << 1);
+    sce_paf_private_memcpy((char *)(((pos + n) << 1) + (s32)buf), (char *)t->d + off, (t->n - pos) << 1);
+    *(u16 *)(((t->n + n) << 1) + (s32)buf) = 0;
+    if (t->d != (u16 *)&D_001ABCF4) sce_paf_private_free2(t->d);
+    t->d = buf;
+    t->n = len;
+    return t;
+}
 
 INCLUDE_ASM("nonmatchings/paf_000CE480", func_00077DC8);
 
