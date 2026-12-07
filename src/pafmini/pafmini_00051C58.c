@@ -52,7 +52,56 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000523E0);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000524CC);
 
+#if FW_VERSION == 100
+struct ChildIt_RC {
+    paf::PhWidget **p;
+    ChildIt_RC() {}
+    ChildIt_RC(paf::PhWidget **x) : p(x) {}
+    ChildIt_RC(const ChildIt_RC &o) : p(o.p) {}
+    ChildIt_RC operator+(int n) const { ChildIt_RC t(*this); t.p += n; return ChildIt_RC(t); }
+    ChildIt_RC operator++(int) { ChildIt_RC t(*this); p++; return t; }
+    bool operator!=(const ChildIt_RC &o) const { return p != o.p; }
+    paf::PhWidget *operator*() const { return *p; }
+};
+struct ChildVec_RC;
+extern "C" ChildIt_RC func_00040920(ChildVec_RC *, ChildIt_RC, ChildIt_RC);
+struct ChildVec_RC {
+    paf::PhWidget **data;
+    s32 count;
+    void erase(const ChildIt_RC &pos) { func_00040920(this, pos, pos + 1); }
+    s32 size() const { return count; }
+    ChildIt_RC begin() const { return ChildIt_RC(data); }
+    ChildIt_RC end() const { return ChildIt_RC(data + count); }
+};
+struct PhW_RC {
+    u8 pad[0x1D8];
+    ChildVec_RC children;
+    u8 pad1E0[0x1C];
+    u8 destroyed;
+};
+
+extern "C" void func_00043CC0(paf::PhWidget *);
+extern "C" void func_0003F634(paf::PhWidget *, s32);
+extern "C" void func_00043A40(paf::PhWidget *);
+extern "C" s32 func_00054334(paf::PhWidget *);
+extern "C" void func_0004028C(paf::PhWidget *);
+
+void paf::PhWidget::DestroyWidget() {
+    PhW_RC *w = (PhW_RC *) this;
+    if (w->destroyed == 0) {
+        for (ChildIt_RC it = w->children.begin(); it != w->children.end(); it++) {
+            (*it)->DestroyWidget();
+        }
+        paf::PhEvent ev(0x104, 0x100000, 0, 0, 0, 0, 0);
+        ((paf::PhHandler *) this)->DoCallBack(0x2000B, &ev);
+        func_00043CC0(this);
+        func_0003F634(this, 0);
+        w->destroyed = 1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget13DestroyWidgetEv);
+#endif
 
 void func_00069474(char *p, s32 v) {
     s32 *o = *(s32 **)(p + 0x1E8);
@@ -68,23 +117,6 @@ int paf::PhWidget::GetChild(int i) const {
 }
 
 #if FW_VERSION == 100
-struct ChildIt_RC {
-    paf::PhWidget **p;
-    ChildIt_RC() {}
-    ChildIt_RC(paf::PhWidget **x) : p(x) {}
-    ChildIt_RC(const ChildIt_RC &o) : p(o.p) {}
-    ChildIt_RC operator+(int n) const { ChildIt_RC t(*this); t.p += n; return ChildIt_RC(t); }
-};
-struct ChildVec_RC;
-extern "C" ChildIt_RC func_00040920(ChildVec_RC *, ChildIt_RC, ChildIt_RC);
-struct ChildVec_RC {
-    paf::PhWidget **data;
-    s32 count;
-    void erase(const ChildIt_RC &pos) { func_00040920(this, pos, pos + 1); }
-    s32 size() const { return count; }
-};
-struct PhW_RC { char pad[0x1D8]; ChildVec_RC children; };
-
 int paf::PhWidget::RemoveChild(int idx) {
     PhW_RC *w = (PhW_RC *) this;
     if (idx < w->children.size()) {
@@ -122,7 +154,21 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00069C78);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00052F88);
 
+#if FW_VERSION == 100
+int paf::PhWidget::UpdateState() {
+    func_00043A40(this);
+    func_00052F88(this);
+    func_00054334(this);
+    PhW_RC *w = (PhW_RC *) this;
+    for (ChildIt_RC it = w->children.begin(); it != w->children.end(); it++) {
+        paf::PhWidget *c = *it;
+        M2C_FIELD(*(void **) c, void (**)(void *), 0x5C)(c);
+    }
+    func_0004028C(this);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget11UpdateStateEv);
+#endif
 
 void paf::PhWidget::DrawThis() {
     if (*((u8 *) this + 0x1FE) != 0) {
@@ -207,7 +253,6 @@ void paf::PhWidget::SetPos_ontimer(vec4 const &pos, paf::PhWidget *rel) {
     func_00054270((s32) this, 1);
 }
 
-extern "C" void func_00054334(paf::PhWidget *w);
 struct PafMat4 { vec4 r0, r1, r2, r3; };
 extern "C" vec4 func_0008B54C(const PafMat4 &m, const float *v, float w);
 struct PafOne { float v; };
