@@ -342,18 +342,15 @@ extern "C" u16 *func_00151CC0(u16 *d, u16 c, int n) {
     return d;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_wcschr_tail", func_0010E33C);
+struct Obj_16B154 {
+    Obj_16B154();
+    ~Obj_16B154();
+};
 
-void func_0010E344(s32 arg0) {
-
+Obj_16B154::Obj_16B154() {
 }
 
-void func_0010E34C(void) {
-
-}
-
-void func_0010E354(s32 arg0) {
-
+Obj_16B154::~Obj_16B154() {
 }
 
 void func_0010E35C(s32 arg0) {
@@ -364,11 +361,5 @@ s32 func_0010E364(void) {
     return -1;
 }
 
-extern char D_0016B154[];
-extern "C" void func_0010E36C(s32 initialize_p, s32 priority) {
-    if (priority == 0xFFFF && initialize_p == 1)
-        func_0010E344((s32)D_0016B154);
-    if (priority == 0xFFFF && initialize_p == 0)
-        func_0010E354((s32)D_0016B154);
-}
+Obj_16B154 D_0016B154;
 #endif
