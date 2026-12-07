@@ -715,9 +715,80 @@ INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00072AC4);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00072BDC);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00072D18);
+struct StyleHost;
+extern "C" int func_00073930(StyleHost *);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00072E2C);
+typedef s32 (*PhSVf0)(void *);
+typedef s32 (*PhSVfF)(void *, s32, float);
+typedef s32 (*PhSVfV)(void *, s32, vec4 const *);
+
+extern "C" s32 func_00072D18(u8 *self, s32 id, float v) {
+    s32 var_s2;
+    s32 var_v0;
+    s32 var_v1;
+    void *o;
+    void *o2;
+
+    if (id >= 0xC) {
+        if (id < 0x19) {
+            o = *(void **) (self + 0x24);
+            var_s2 = (*(PhSVf0 **) o)[5](o);
+            var_s2 |= ((s32 (*)(s32, s32, float)) func_00055204)((s32) self + 0x30, id, v);
+            var_s2 |= ((s32 (*)(s32, s32, float)) func_00055204)((s32) self + 0xF0, id, v);
+            o2 = *(void **) (self + 0x20);
+            if (__builtin_expect(o2 != 0, 0)) {
+                var_s2 |= (*(PhSVfF **) o2)[5](o2, id, v);
+            }
+            if (__builtin_expect(*(s32 *) (self + 0x1C) != 0, 0)) {
+                var_s2 |= ((s32 (*)(s32, s32, float)) func_0004A184)(*(s32 *) (self + 0x1C), id, v);
+            }
+            var_v0 = var_s2;
+        } else {
+            var_v1 = -1;
+            if (func_00073930((StyleHost *) self) >= 0) {
+                var_v1 = ((s32 (*)(s32, s32, float)) func_0004A184)(*(s32 *) (self + 0x1C), id, v);
+            }
+            var_v0 = var_v1;
+        }
+    } else {
+        var_v0 = ((paf::PhSRender *) (self + 8))->SetStyle(id, v);
+    }
+    return var_v0;
+}
+
+extern "C" s32 func_00072E2C(u8 *self, s32 id, vec4 const *v) {
+    s32 var_s2;
+    s32 var_v0;
+    s32 var_v1;
+    void *o;
+    void *o2;
+
+    if (id >= 0xC) {
+        if (id < 0x19) {
+            o = *(void **) (self + 0x24);
+            var_s2 = (*(PhSVf0 **) o)[6](o);
+            var_s2 |= ((paf::PhSPrim *) (self + 0x30))->SetStyle(id, *v);
+            var_s2 |= ((paf::PhSPrim *) (self + 0xF0))->SetStyle(id, *v);
+            o2 = *(void **) (self + 0x20);
+            if (__builtin_expect(o2 != 0, 0)) {
+                var_s2 |= (*(PhSVfV **) o2)[6](o2, id, v);
+            }
+            if (__builtin_expect(*(s32 *) (self + 0x1C) != 0, 0)) {
+                var_s2 |= ((s32 (*)(s32, s32, vec4 const *)) func_0004A290)(*(s32 *) (self + 0x1C), id, v);
+            }
+            var_v0 = var_s2;
+        } else {
+            var_v1 = -1;
+            if (func_00073930((StyleHost *) self) >= 0) {
+                var_v1 = ((s32 (*)(s32, s32, vec4 const *)) func_0004A290)(*(s32 *) (self + 0x1C), id, v);
+            }
+            var_v0 = var_v1;
+        }
+    } else {
+        var_v0 = ((paf::PhSRender *) (self + 8))->SetStyle(id, *v);
+    }
+    return var_v0;
+}
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_FocusIn", D_000D99B0);
 

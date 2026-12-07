@@ -630,7 +630,35 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_0001B83C);
 
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001B870);
 
+#if FW_VERSION == 100
+extern "C" void func_00022748(void *);
+extern "C" void func_000277C8(void *, void *);
+
+extern "C" void func_0001BACC(u8 *arg0, s32 arg1) {
+    u8 *used = arg0 + 0x84;
+    void **slot = (void **) (*(u8 **) (arg0 + 0x74) + arg1 * 4);
+    u8 *e;
+    void *t;
+
+    if (*(u32 *) (used + 4) < 5) {
+        e = (u8 *) *slot;
+        t = 0;
+        if (e != 0 && *(s32 *) e == 1) {
+            if (*(s32 *) (e + 4) == 9) {
+                t = *(void **) (e + 8);
+            }
+        } else if (e != 0) {
+            goto out;
+        }
+        func_00022748(t);
+        func_000277C8(used, slot);
+    }
+out:
+    func_000278D0(arg0 + 0x74, arg1);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001BACC);
+#endif
 
 #if FW_VERSION != 100 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001B1CC);
