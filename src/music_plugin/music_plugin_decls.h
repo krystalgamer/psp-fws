@@ -5922,6 +5922,7 @@ void func_00036114(s32 **arg0);
 void func_0003613C(s32 **arg0);
 s32 func_000362A4(void);
 s32 func_00036324(s32);
+s32 func_0003696C(u32 arg0, s32 arg1);
 void func_0003634C(s32 **arg0);
 void func_00036374(s32 **arg0);
 s32 func_00036494(s32, s32);

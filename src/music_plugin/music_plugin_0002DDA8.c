@@ -701,11 +701,42 @@ extern "C" void func_00030D10(void) {
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_00030D10);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00030DE4(s32 arg0) {
+    switch (arg0) {
+    case 0x80020190:
+        return 0xA1FAFFD;
+    case 0x800201A9:
+        return 0xA1FAFFA;
+    default:
+        return (arg0 & 0xFFF) | 0xA1FA000;
+    case 0x80020191:
+    case 0x80020192:
+    case 0x80020193:
+    case 0x80020194:
+    case 0x80020195:
+    case 0x80020197:
+    case 0x80020198:
+    case 0x80020199:
+    case 0x8002019A:
+    case 0x800201A4:
+    case 0x800201A8:
+    case 0x800201AD:
+    case 0x800201AE:
+    case 0x800201AF:
+    case 0x800201B0:
+    case 0x800201B1:
+    case 0x800201BD:
+        return 0xA1FAFFB;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_00030DE4);
 
 s32 func_00030E44(void) {
     return 0x0A1FAFFB;
 }
+#endif
 
 Class_0005E500_2::Class_0005E500_2() {
     unk5C = 0;

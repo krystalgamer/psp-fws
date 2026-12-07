@@ -148,7 +148,29 @@ INCLUDE_RODATA("nonmatchings/music_plugin_000363AC", D_0005E7C8);
 INCLUDE_RODATA("nonmatchings/music_plugin_000363AC", D_0005E7F8);
 
 
+#if FW_VERSION == 100
+s32 func_0003696C(u32 arg0, s32 arg1) {
+    s32 r = 4;
+    switch (arg0) {
+    case 3: case 4: case 5: case 9: case 10: case 11: case 12: case 14: case 15: case 16: case 17: case 20: case 21:
+        if (arg1 >= 2) {
+            r = 1;
+        } else {
+            r = (arg1 < 1) << 1;
+        }
+        break;
+    case 0: case 1: case 2: case 6:
+        r = 4;
+        break;
+    case 7: case 8: case 13: case 18: case 19: case 22: case 23:
+        r = 3;
+        break;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003696C);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_000369C0);
 
