@@ -1,0 +1,235 @@
+/* lang: c++ */
+#include "common.h"
+#include "pafmini_decls.h"
+
+#if FW_VERSION == 100
+s32 func_000AE7C0(void *arg0, s16 arg1) {
+    s32 temp_a0;
+
+    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    func_000972A8(temp_a0, 0x109, 0x111, (s32) arg1, temp_a0 + 0x3C4);
+    return 0;
+}
+
+s32 func_000AE7F4(void) {
+    return 0;
+}
+
+s32 func_0009665C(struct Unk_func_0009665C_0 *arg0) {
+    s32 temp_a0;
+
+    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    func_000972A8(temp_a0, 0x109, 0x104, 0, temp_a0 + 0x3C4);
+    return M2C_FIELD(M2C_FIELD(arg0, s32 *, 0xDB4), s16 *, 0x3A) != 7;
+}
+
+s32 func_000966A4(struct Unk_func_000966A4_0 *arg0) {
+    s32 temp_a0;
+
+    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    func_000972A8(temp_a0, 0x109, 0x109, 0, temp_a0 + 0x3C4);
+    return M2C_FIELD(M2C_FIELD(arg0, s32 *, 0xDB4), s16 *, 0x3A) != 1;
+}
+
+s32 func_000966EC(struct Unk_func_000966EC_0 *arg0) {
+    s32 temp_a0;
+
+    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    func_000972A8(temp_a0, 0x109, 0x106, 0, temp_a0 + 0x3C4);
+    return 0;
+}
+
+s32 func_0009671C(struct Unk_func_0009671C_0 *arg0) {
+    s32 temp_a0;
+
+    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    func_000972A8(temp_a0, 0x109, 0x107, 0, temp_a0 + 0x3C4);
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_100_AE7C0", func_0009674C);
+
+struct I_96834 { char pad0[0x18]; s16 len; char pad1[2]; void *buf; };
+struct O_96834 { char pad[0xDB4]; I_96834 *p; };
+
+extern "C" s32 func_00096834(void *p, char *dst, s32 max) {
+    O_96834 *t = (O_96834 *)p;
+    I_96834 *i = t->p;
+    s32 n = __builtin_allegrex_min(max - 1, i->len);
+    sce_paf_private_memcpy(dst, i->buf, n);
+    dst[n] = 0;
+    return 0;
+}
+
+s32 func_00096888(void) {
+    return 0;
+}
+
+s32 func_00096890(void) {
+    return 0;
+}
+
+s32 func_00096898(void) {
+    return 0;
+}
+
+s32 func_000968A0(void) {
+    return 0;
+}
+
+s32 func_000968B0(struct Unk_func_000968B0_0 *arg0) {
+    s32 temp_a0;
+
+    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    func_000972A8(temp_a0, 0x109, 0x100, 0, temp_a0 + 0x3C4);
+    return 0;
+}
+
+s32 func_000968E0(struct Unk_func_000968E0_0 *arg0) {
+    s32 temp_a0;
+
+    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    func_000972A8(temp_a0, 0x109, 0x101, 0, temp_a0 + 0x3C4);
+    return 0;
+}
+
+s32 func_00096910(struct Unk_func_00096910_0 *arg0) {
+    s32 temp_a0;
+
+    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    func_000972A8(temp_a0, 0x109, 0x10B, 0, temp_a0 + 0x3C4);
+    return 0;
+}
+
+s32 func_00096940(struct Unk_func_00096940_0 *arg0) {
+    s32 temp_a0;
+
+    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    func_000972A8(temp_a0, 0x109, 0x10C, 0, temp_a0 + 0x3C4);
+    return 0;
+}
+
+s32 func_00096970(struct Unk_func_00096970_0 *arg0) {
+    s32 temp_a0;
+
+    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    func_000972A8(temp_a0, 0x109, 0x104, 0, temp_a0 + 0x3C4);
+    return 0;
+}
+
+s32 func_000969A0(struct Unk_func_000969A0_0 *arg0) {
+    s32 temp_a0;
+
+    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    func_000972A8(temp_a0, 0x109, 0x105, 0, temp_a0 + 0x3C4);
+    return 0;
+}
+
+extern "C" s32 func_000AEB68(char *arg0, s32 arg1, s8 *arg2, s32 *arg3) {
+    char *s = *(char **)(arg0 + 0xDB4);
+    *arg3 = 0;
+    *arg2 = 0;
+    *(s8 **)(s + 0x2C) = arg2;
+    if (func_000972A8((s32)s, 0x109, 0x10D, arg1, (s32)(*(s8 **)(arg0 + 0xDB4) + 0x3C4)) == 0 && *(s8 **)(s + 0x2C) != 0) {
+        *arg3 = *(s16 *)(s + 0x28);
+    }
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_100_AE7C0", func_000AEBE0);
+
+INCLUDE_ASM("nonmatchings/pafmini_100_AE7C0", func_00096C4C);
+
+struct S96_00096E18 { char p0[0x1C]; char *base; };
+struct O96_00096E18 { char p[0xDB4]; S96_00096E18 *s; };
+extern "C" int func_00096E18(O96_00096E18 *o, int *pa, int *pb);
+
+extern "C" int func_00096E18(O96_00096E18 *o, int *pa, int *pb) {
+    S96_00096E18 *s = o->s;
+    int h = *(short *)((char *)s + 0x32);
+    int w = *(short *)((char *)s + 0x30);
+    if (h > 0) h = func_000939B8(s->base + w, h);
+    if (w > 0) w = func_000939B8(s->base, w);
+    if (pa) *pa = w;
+    if (pb) *pb = h;
+    return 0;
+}
+
+INCLUDE_RODATA("nonmatchings/pafmini_100_AE7C0", D_000DB1EC);
+
+INCLUDE_ASM("nonmatchings/pafmini_100_AE7C0", func_000AEFEC);
+
+s32 func_000AF230(void *) {
+    func_00098334();
+    func_000AF50C(&D_000DB1EC, &D_0010FCFC, 0x3C00U);
+    return 0;
+}
+
+struct S972 { s16 a, b, c, d; s16 e; u8 pad[0x30]; u16 f; };
+s32 fn_972A8(S972 *arg0, s16 a, s16 b, s16 c, u16 *out) __asm__("func_000972A8");
+
+s32 fn_972A8(S972 *arg0, s16 a, s16 b, s16 c, u16 *out) {
+    arg0->a = a;
+    arg0->b = b;
+    arg0->c = c;
+    func_00098308((s32)arg0);
+    if (out != NULL) {
+        *out = arg0->f;
+    }
+    return arg0->e;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_100_AE7C0", func_000972F8);
+
+INCLUDE_RODATA("nonmatchings/pafmini_100_AE7C0", D_001083A4);
+
+s32 func_00097348(s32 arg0) {
+    bool b = D_000E2220->unkE0(D_000E2220, arg0) != 0;
+    return -(s32) b;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_100_AE7C0", func_00097380);
+
+s32 func_00097418(s32 arg0, s32 arg1, s32 arg2) {
+    s32 temp_s4;
+
+    temp_s4 = D_000E2220->unkEC(D_000E2220, arg0);
+    D_000E2220->unkE4(D_000E2220, arg0, arg1, arg2, 1);
+    return D_000E2220->unkEC(D_000E2220, arg0) - temp_s4;
+}
+
+s32 func_000974AC(void *arg0, void *arg1, u32 arg2) {
+    s32 temp_v0;
+    s32 var_s2;
+    s32 var_v1;
+
+    var_s2 = 0;
+    temp_v0 = sceIoOpen(arg0, 1, 0);
+    if (temp_v0 >= 0) {
+        var_s2 = sceIoRead((u32) temp_v0, arg1, arg2);
+        sceIoClose(temp_v0);
+    }
+    var_v1 = 0;
+    if (var_s2 < (s32) arg2) {
+        sce_paf_private_memset(arg1, 0, arg2);
+        var_v1 = -1;
+    }
+    return var_v1;
+}
+
+extern "C" int sceKernelPowerLock(int);
+extern "C" int sceKernelPowerUnlock(int);
+
+s32 func_000AF50C(void *arg0, void *arg1, u32 arg2) {
+    sceKernelPowerLock(0);
+    s32 fd = sceIoOpen(arg0, 0x602, 0x180);
+    s32 n = 0;
+    if (fd >= 0) {
+        n = sceIoWrite(fd, arg1, arg2);
+        sceIoClose(fd);
+    }
+    sceKernelPowerUnlock(0);
+    bool b = n < (s32) arg2;
+    return -(s32) b;
+}
+#endif
