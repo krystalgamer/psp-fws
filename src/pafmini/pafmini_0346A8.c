@@ -1021,7 +1021,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005558C);
 extern "C" s32 func_000556C4(char *self, void **o, float *v);
 
 extern "C" s32 func_000556C4(char *self, void **o, float *v) {
-    ((void(*)(void))func_0005558C)();
+    func_0005558C();
     if (*o) {
         if (((s32(*)(void *,float,float,float,float))func_0008EC24)(*o, v[0], v[1], v[2], v[3]) == 0) {
             ((void(*)(s32))sceGuEnable)(9);
@@ -1049,7 +1049,7 @@ extern "C" int func_0003D330(int a, void **p) {
         ((void(*)(int))sceGuEnable)(9);
         return 1;
     }
-    ((void(*)(int))sceGuDisable)(9);
+    sceGuDisable(9);
     return 0;
 }
 #endif

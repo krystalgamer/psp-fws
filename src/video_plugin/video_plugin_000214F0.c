@@ -6032,7 +6032,7 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000214F0", D_000440B8);
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002C234);
 #endif
 #if FW_VERSION == 103
-s32 func_0002C310(s32 *a) { s32 r = 0; s32 o = a[1]; if (o) { ((void (*)(s32))func_0002D828)(o); a[1] = 0; r = 1; } return r; }
+s32 func_0002C310(s32 *a) { s32 r = 0; s32 o = a[1]; if (o) { func_0002D828(o); a[1] = 0; r = 1; } return r; }
 #endif
 #if FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002C310);

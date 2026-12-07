@@ -11109,7 +11109,7 @@ extern u8 D_001759D4[];
 extern u8 D_001781CC[];
 extern u8 D_00174BE0[];
 extern void func_000DBB18(struct PafPtrArray *);
-extern void func_000DBF58(void);
+extern void func_000DBF58(void *, s32);
 extern void func_000C3C00(void);
 extern void func_000EF260(struct PafPtrArray *);
 extern void sceAtracReleaseAtracID(void);

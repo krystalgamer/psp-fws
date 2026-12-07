@@ -2918,7 +2918,7 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001EE9C);
 
 #if FW_VERSION == 100
 extern "C" void func_0001F1E0(void);
-extern "C" void func_0001F1E0(void) { ((int(*)(int,int,void *))sceKernelWaitSema)(*D_0010F1B8, 1, 0); }
+extern "C" void func_0001F1E0(void) { sceKernelWaitSema(*D_0010F1B8, 1, 0); }
 #endif
 
 #if FW_VERSION == 150

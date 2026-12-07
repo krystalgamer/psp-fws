@@ -318,7 +318,7 @@ extern "C" void func_000CB92C(char *p, float a, float b) {
     q[1] = b;
     *(u8 *)(p + 0x70) = 0;
     *(s32 *)(q + 2) = 0;
-    ((void(*)(char *))func_000C9B0C)(p);
+    func_000C9B0C(p);
 }
 
 void scePaf_09AC6844(void *arg0, float fparg0) {
