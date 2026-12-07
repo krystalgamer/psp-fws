@@ -189,7 +189,7 @@ void func_000D0364_v100(void) {
                 ch = p[i];
                 i++;
             }
-            ((void(*)(s32,s32))func_000CFFD8)(ch, fl);
+            func_000CFFD8(ch, fl);
         } while ((s16)(k = k + 1) < D_0013627E);
         D_00138090 = sv;
         D_00136115 = 0, func_000DFA40();
