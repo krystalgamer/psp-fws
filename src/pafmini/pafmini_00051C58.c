@@ -1,3 +1,5 @@
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -1527,7 +1529,21 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf7PhClock13SetDateFormatEi);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", scePaf_C6CF9352);
 
+#if FW_VERSION == 100
+extern "C" s32 _ZN3paf7PhClock13SetDateFormatEi(void *, s32);
+extern "C" s32 scePaf_C6CF9352(void *, s32);
+extern "C" s32 func_0006FFE8(void *c, s32 a, s32 b) {
+    if (_ZN3paf7PhClock13SetDateFormatEi(c, a) < 0) {
+        return -1;
+    }
+    if (scePaf_C6CF9352(c, b) < 0) {
+        return -1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006FFE8);
+#endif
 
 s32 func_0007003C(void *arg0, s32 *arg1, s32 *arg2) {
     *arg1 = M2C_FIELD(arg0, s32 *, 0x354);

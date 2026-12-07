@@ -228,9 +228,32 @@ void func_00064084(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
+#if FW_VERSION == 100
+struct FreeArr_64094 {
+    void **data;
+    u32 count;
+};
+
+extern "C" void func_00064094(void *arg0) {
+    FreeArr_64094 *s = (FreeArr_64094 *) arg0;
+    for (u32 i = 0; i < s->count; i++) {
+        ((void (*)(void *)) sce_paf_private_free)(s->data[i]);
+    }
+    ((void (*)(void *)) sce_paf_private_free)(s->data);
+}
+
+extern "C" void func_00064100(void *arg0) {
+    FreeArr_64094 *s = (FreeArr_64094 *) arg0;
+    for (u32 i = 0; i < s->count; i++) {
+        ((void (*)(void *)) sce_paf_private_free)(s->data[i]);
+    }
+    ((void (*)(void *)) sce_paf_private_free)(s->data);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_00064094);
 
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_00064100);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0006416C);
 
