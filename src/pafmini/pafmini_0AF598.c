@@ -2232,7 +2232,7 @@ s32 func_000BB1A8(void) {
             func_000AF7DC((s32)((u8*)&D_00137FAC), 2);
             if (func_000BB814(0x100) == 1) func_000AF91C((s32)D_000DB3C4, (s32)((u8*)&D_00137FA8));
             else func_000AF91C((s32)Q1A_3B8, (s32)((u8*)&D_00137FA8));
-            r = ((s32(*)(void))func_000BAF0C)(); goto done;
+            r = func_000BAF0C(); goto done;
         case 3:
             r = -1; goto done;
         default:
@@ -2860,7 +2860,7 @@ s32 func_000BE7C8(s16 a) {
     if (func_000BF99C(1, (void *)(D_001358E6 * 36 + (s32)Q7C_B64), a) == 0) return 0;
     if (D_00135944 != 0 && D_00135958 == D_001358E6 && D_00135956 == a) {
         func_000AF91C((s32)D_0013595A, (s32)((u8*)&D_00137FA8));
-        if (((s32(*)(void))func_000BAF0C)() == 1) {
+        if (func_000BAF0C() == 1) {
             func_000AF5F4((s32)((u8*)&D_00137FD4), (s32)Q7C_924);
             func_000AF91C((s32)D_00134918, (s32)D_001358F0);
             (*(s16*)&D_00138012) = Q7C_90C;

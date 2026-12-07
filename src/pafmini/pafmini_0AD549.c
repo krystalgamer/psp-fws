@@ -153,13 +153,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0AD549", func_000CFFD8);
 
 void func_000D02BC_v100(void) {
     D_00136115 = 1;
-    ((void(*)(s16,s32))func_000CFFD8)((*(Q88S **)&D_001362B8)->h4, 0);
+    func_000CFFD8((*(Q88S **)&D_001362B8)->h4, 0);
     D_00136115 = 0, func_000DFA40();
 }
 
 void func_000D0310_v100(void) {
     D_00136115 = 1;
-    ((void(*)(s16,s32))func_000CFFD8)((*(Q88S **)&D_001362B8)->h4, 1);
+    func_000CFFD8((*(Q88S **)&D_001362B8)->h4, 1);
     D_00136115 = 0, func_000DFA40();
 }
 
