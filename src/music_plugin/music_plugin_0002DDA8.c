@@ -362,7 +362,29 @@ s32 func_0002E9F0(s32 arg0) {
     return 4;
 }
 
+#if FW_VERSION == 100
+extern M2C_UNK D_0005E11C;
+extern "C" s32 sceAudiocodecGetEDRAM(void *, s32);
+extern "C" s32 func_0002A5E4(void *, s32, void *, s32);
+extern "C" s32 func_0002EA10(s32 *arg0, s32 arg1, s32 arg2) {
+    s32 r;
+    arg0[0x6C / 4] = 0;
+    if (sceAudiocodecGetEDRAM(arg0, arg1) == 0) {
+        arg0[0x70 / 4] = 1;
+        r = 0;
+    } else {
+        arg0[0x70 / 4] = 0;
+        r = func_0002A5E4(arg0 + 0x6C / 4, arg2, &D_0005E11C, 0x71);
+        if (r != 0) {
+            arg0[0x6C / 4] = 0;
+            r = 0x9624;
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002EA10);
+#endif
 
 extern "C" s32 sceAudiocodecReleaseEDRAM(void *);
 M2C_UNK func_0002A6A8(s32, M2C_UNK *, M2C_UNK);     /* extern */

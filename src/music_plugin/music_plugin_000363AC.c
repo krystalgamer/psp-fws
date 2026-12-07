@@ -1663,8 +1663,8 @@ void func_000413A0(s32 arg0) {
     _ZN14Class_0005F880D0Ev(arg0 - 4);
 }
 
-void func_000413BC(s32 arg0, s32 arg1) {
-    func_00040804(arg0 - 4, arg1);
+void func_000413BC(s32 arg0, s32 *arg1, s32 *arg2) {
+    func_00040804(arg0 - 4, arg1, arg2);
 }
 
 void func_000413D8(s32 arg0, s32 arg1, s32 arg2) {
