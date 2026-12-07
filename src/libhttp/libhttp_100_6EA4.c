@@ -1,0 +1,1451 @@
+/* cflags: -O2 -frename-registers */
+/* compiler[271]: 1.9.2 */
+/* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
+#include "common.h"
+#include "libhttp_decls.h"
+
+/* library initialised: 1.00-1.03 read the global, 1.50+ call an accessor */
+
+#if FW_VERSION == 100
+void func_00006EA4(const char *key, const char *value) {
+    SceHttpMd5Entry *entry;
+    char *copy = NULL;
+
+    func_00003D28(key, &entry);
+    if (entry == NULL) {
+        func_00003E34(key, &entry);
+        if (entry == NULL) {
+            goto err;
+        }
+        copy = _sceHttpMallocInternal(func_0000BE38(value) + 1);
+        if (copy == NULL) {
+            goto err;
+        }
+        func_0000C0DC(copy, value);
+        entry->value = copy;
+        func_00003EEC(entry);
+    } else {
+        func_000073F4(entry, value);
+    }
+    return;
+err:
+    if (entry != NULL) {
+        if (entry->key != NULL) {
+            _sceHttpFreeInternal(entry->key);
+        }
+        _sceHttpFreeInternal(entry);
+    }
+    if (copy != NULL) {
+        _sceHttpFreeInternal(copy);
+    }
+}
+
+INCLUDE_ASM("nonmatchings/libhttp_100_6EA4", func_00006F94);
+
+void func_000073F4(SceHttpMd5Entry *entry, const char *value) {
+    char *copy;
+    char *old = NULL;
+
+    if (entry == NULL)
+        return;
+    copy = _sceHttpMallocInternal(func_0000BE38(value) + 1);
+    if (copy == NULL) {
+        func_0000C0DC(copy, value);
+        {
+            s32 state = sceKernelSuspendDispatchThread();
+            if (entry->status != 1 && entry->unk04 == 0) {
+                old = entry->value;
+                entry->value = copy;
+            }
+            sceKernelResumeDispatchThread(state);
+        }
+        if (old != NULL)
+            _sceHttpFreeInternal(old);
+        return;
+    }
+    _sceHttpFreeInternal(copy);
+}
+
+INCLUDE_ASM("nonmatchings/libhttp_100_6EA4", _try_connect);
+
+int _try_build_header(SceUChar8 **out, SceHttpReq *request) {
+    int ret = 0;
+    int old;
+    SceSize header_size;
+    SceUChar8 *header;
+
+    old = sceKernelSuspendDispatchThread();
+    header_size = BuildHttpHeader(request, NULL, 1);
+    header = _sceHttpMallocInternal(header_size);
+    if (header == NULL) {
+        ret = 0x80431022;
+    } else {
+        func_0000BBCC(header, 0, header_size);
+        BuildHttpHeader(request, (char *)header, 0);
+    }
+    sceKernelResumeDispatchThread(old);
+    if (ret < 0) {
+        if (header != NULL) {
+            _sceHttpFreeInternal(header);
+        }
+    } else {
+        *out = header;
+    }
+    return ret;
+}
+
+int _try_resolve_hostname(SceHttpConn *connection) {
+    int ret;
+    long resolver_id = 0;
+    char *hostname;
+    void *resolver_buf = NULL;
+    u16 port;
+
+    if (connection->tmpl.use_netcnf == 1) {
+        ret = GetProxyInfoFromSystem(&connection->tmpl);
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    if (connection->tmpl.proxy_status == 1) {
+        hostname = connection->tmpl.proxy_host;
+    } else {
+        hostname = (char *)connection->hostname;
+    }
+    ret = sceNetInetInetPton(2, hostname, &connection->sin.sin_addr);
+    if (ret != 1) {
+        resolver_buf = _sceHttpMallocInternal(5000);
+        if (resolver_buf == NULL) {
+            ret = 0x80431022;
+            goto end;
+        }
+        ret = sceNetResolverCreate((int *)&resolver_id, resolver_buf, 5000);
+        if (ret < 0) {
+            goto end;
+        }
+        connection->status = 1;
+        connection->resolver_id = resolver_id;
+        ret = sceNetResolverStartNtoA(resolver_id, hostname, &connection->sin.sin_addr,
+                                      connection->tmpl.resolver_timeo, connection->tmpl.resolver_retry);
+        connection->status = 2;
+        if (ret < 0) {
+            sceNetResolverDelete(resolver_id);
+            goto end;
+        }
+        ret = sceNetResolverDelete(resolver_id);
+        if (ret < 0) {
+            goto end;
+        }
+    }
+    connection->sin.sin_family = 2;
+    connection->resolved = 1;
+    if (connection->tmpl.proxy_status == 1) {
+        port = connection->tmpl.proxy_port;
+    } else {
+        port = connection->port;
+    }
+    connection->sin.sin_port = __builtin_allegrex_wsbh(port);
+end:
+    if (resolver_buf != NULL) {
+        _sceHttpFreeInternal(resolver_buf);
+    }
+    return ret;
+}
+
+int func_0000786C(SceHttpAuth100 *auth, unsigned char *header, SceSize size) {
+    unsigned char *value = NULL;
+    SceSize len;
+    int proxy = 0;
+    int ret;
+
+    ret = sceParseHttpResponseHeader(header, size, (const unsigned char *)"WWW-Authenticate", &value, &len);
+    if (ret < 0) {
+        proxy = 1;
+        ret = sceParseHttpResponseHeader(header, size, (const unsigned char *)"Proxy-WWW-Authenticate", &value, &len);
+        if (ret < 0) {
+            ret = 0x80431025;
+            goto end;
+        }
+    }
+    ret = func_00007918(auth, value, len);
+    if (ret >= 0) {
+        auth->proxy = proxy;
+    }
+end:
+    return ret;
+}
+
+INCLUDE_ASM("nonmatchings/libhttp_100_6EA4", func_00007918);
+
+SceSize func_00007C90(const u8 *str, SceSize len, const u8 **out_val, SceSize *out_len) {
+    SceSize i = 0;
+
+    *out_val = NULL;
+    *out_len = 0;
+    while (i <= len && str[i] != '=')
+        i++;
+    i++;
+    if (i > len)
+        return i;
+    if (i < len && str[i] == '"')
+        i++;
+    if (i > len)
+        return i;
+    *out_val = str + i;
+    while (i < len && str[i] != '"' && str[i] != ',' && str[i] != '\n') {
+        (*out_len)++;
+        i++;
+    }
+    return i + 1;
+}
+
+int func_00007D88(char *out, SceSize *out_len, SceSize cap, const char *user, const char *pass) {
+    int write_out = 1;
+    int ret = 0;
+    SceSize len;
+    SceSize plen;
+    SceSize need;
+    char *buf;
+    int enc;
+
+    if (user == NULL || pass == NULL) {
+        ret = 0x804311FE;
+        goto end;
+    }
+    if (out == NULL) {
+        write_out = 0;
+    } else {
+        out[0] = '\0';
+    }
+    len = func_0000BE38(user);
+    plen = func_0000BE38(pass);
+    len = len + 1;
+    len = len + plen;
+    len = len + 1;
+    need = ((len + 1) / 3) * 4 + 7;
+    if (!write_out) {
+        if (out_len != NULL)
+            *out_len = need;
+        return 0;
+    }
+    if (cap < need) {
+        ret = 0x80431022;
+        goto end;
+    }
+    buf = _sceHttpMallocInternal(len);
+    if (buf == NULL) {
+        ret = 0x80431022;
+        goto free_buf;
+    }
+    memset(buf, 0, len);
+    func_0000C0DC(buf, user);
+    func_0000BBF8(buf, D_000173D0);
+    func_0000BBF8(buf, pass);
+    memcpy(out, D_0000D9A0, 7);
+    enc = sceBase64Encoder(out + 6, buf, func_0000BE38(buf)) + 6;
+    out[enc] = '\0';
+free_buf:
+    if (buf != NULL)
+        _sceHttpFreeInternal(buf);
+end:
+    return ret;
+}
+
+INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_000173B0);
+
+INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_000173B8);
+
+INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_000173C0);
+
+INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_000173C8);
+
+INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_0000D96C);
+
+INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_0000D974);
+
+INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_0000D97C);
+
+INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_0000D988);
+
+INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_0000D98C);
+
+INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_0000D994);
+
+INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_000173D0);
+
+INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_0000D9A0);
+
+INCLUDE_ASM("nonmatchings/libhttp_100_6EA4", func_00007F54);
+
+INCLUDE_ASM("nonmatchings/libhttp_100_6EA4", func_000083B0);
+
+void func_000088E8(const char *alg, const char *user, const char *realm, const char *pass, const char *nonce, const char *cnonce, char *out) {
+    u8 ctx[0x60];
+    u8 digest[16];
+
+    sceKernelUtilsMd5BlockInit(ctx);
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)user, func_0000BE38(user));
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)realm, func_0000BE38(realm));
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)pass, func_0000BE38(pass));
+    sceKernelUtilsMd5BlockResult(ctx, digest);
+    if (func_0000BC98(alg, D_0001746C) == 0) {
+        sceKernelUtilsMd5BlockInit(ctx);
+        sceKernelUtilsMd5BlockUpdate(ctx, digest, 16);
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)nonce, func_0000BE38(nonce));
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)cnonce, func_0000BE38(cnonce));
+        sceKernelUtilsMd5BlockResult(ctx, digest);
+    }
+    func_00008EBC(digest, out);
+}
+
+void func_00008A80(const char *ha1, const char *nonce, const char *nc, const char *cnonce, const char *qop, const char *method, const char *uri, const char *hentity, char *out) {
+    u8 ctx[0x60];
+    u8 ha2[16];
+    u8 resp[16];
+    char ha2hex[33];
+
+    sceKernelUtilsMd5BlockInit(ctx);
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)method, func_0000BE38(method));
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)uri, func_0000BE38(uri));
+    if (func_0000BC98(qop, D_0000DA48) == 0) {
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)hentity, 0x20);
+    }
+    sceKernelUtilsMd5BlockResult(ctx, ha2);
+    func_00008EBC(ha2, ha2hex);
+
+    sceKernelUtilsMd5BlockInit(ctx);
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)ha1, 0x20);
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)nonce, func_0000BE38(nonce));
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+    if (qop[0] != '\0') {
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)nc, func_0000BE38(nc));
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)cnonce, func_0000BE38(cnonce));
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)qop, func_0000BE38(qop));
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)ha2hex, 0x20);
+        sceKernelUtilsMd5BlockResult(ctx, resp);
+    }
+    func_00008EBC(resp, out);
+}
+
+void func_00008CB0(int val, char *out) {
+    SceKernelUtilsMd5Context ctx;
+    u8 digest[16];
+
+    sceKernelUtilsMd5BlockInit(&ctx);
+    sceKernelUtilsMd5BlockUpdate(&ctx, (u8 *)&val, 4);
+    sceKernelUtilsMd5BlockResult(&ctx, digest);
+    func_00008EBC(digest, out);
+}
+
+int func_00008D10(u8 *data, u32 size, char *out) {
+    SceKernelUtilsMd5Context ctx;
+    u8 digest[16];
+
+    if (data == NULL || out == NULL) {
+        return 0x804311FE;
+    }
+    sceKernelUtilsMd5BlockInit(&ctx);
+    sceKernelUtilsMd5BlockUpdate(&ctx, data, size);
+    sceKernelUtilsMd5BlockResult(&ctx, digest);
+    func_00008EBC(digest, out);
+    return 0;
+}
+
+INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_0000DA3C);
+
+INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_0000DA40);
+
+INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_0000DA48);
+
+INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_0001746C);
+
+int func_00008DA4(char *buf, SceSize cap, SceSize *needed, const char *name, const char *value, int write) {
+    SceSize need = 0;
+
+    need += func_0000BE38(name);
+    need += 1;
+    need += 1;
+    need += func_0000BE38(value);
+    need += 1;
+    need += 1;
+    need += 1;
+    if (needed != NULL) {
+        *needed = need;
+    }
+    if (!write) {
+        return 0;
+    }
+    if (cap < need + 1) {
+        return 0x80431104;
+    }
+    func_0000BBF8(buf, name);
+    func_0000BBF8(buf, "=");
+    func_0000BBF8(buf, "\"");
+    func_0000BBF8(buf, value);
+    func_0000BBF8(buf, "\"");
+    func_0000BBF8(buf, ",");
+    func_0000BBF8(buf, " ");
+    return 0;
+}
+
+void func_00008EBC(const u8 *digest, char *out) {
+    u16 i;
+    u8 c;
+
+    for (i = 0; i < 16; i++) {
+        c = digest[i] >> 4;
+        if (c < 10) {
+            out[i * 2] = c + '0';
+        } else {
+            out[i * 2] = c + 0x57;
+        }
+        c = digest[i] & 0xF;
+        if (c < 10) {
+            out[i * 2 + 1] = c + '0';
+        } else {
+            out[i * 2 + 1] = c + 0x57;
+        }
+    }
+    out[32] = '\0';
+}
+
+void func_000050F4(void *arg0) {
+    _SceHttpReqHeaderList *list = arg0;
+    _SceHttpReqHeaderList *next;
+
+    while (list != NULL) {
+        if (list->field_name != NULL) {
+            _sceHttpFreeInternal(list->field_name);
+            list->field_name = NULL;
+        }
+        if (list->field_value != NULL) {
+            _sceHttpFreeInternal(list->field_value);
+            list->field_value = NULL;
+        }
+        next = list->next;
+        list->next = NULL;
+        _sceHttpFreeInternal(list);
+        list = next;
+    }
+}
+
+int func_00008FB4(void **list, unsigned char *host) {
+    SceHttpsUnkGroup *cur = D_0000E0A0;
+    int ret;
+
+    if (list == NULL) {
+        ret = 0x804311FE;
+        goto end;
+    }
+    *list = NULL;
+    while (cur != NULL) {
+        SceSize hostLen = func_0000BE38((const char *)host);
+        SceSize domLen = func_0000BE38(cur->buf0C);
+        if (hostLen >= domLen) {
+            if (func_0000BC98(cur->buf0C, (const char *)(host + (hostLen - domLen))) == 0) {
+                if (cur != NULL)
+                    *list = cur->items;
+                break;
+            }
+        }
+        cur = cur->next;
+    }
+    if (*list == NULL) {
+        ret = 0x80431025;
+        goto end;
+    }
+    return 0;
+end:
+    return ret;
+}
+
+int func_0000907C(char *buf, void *list, unsigned char *path, SceSize *size, SceSize capacity) {
+    static const char k_eq_quote[] = "=\"";
+    static const char k_space[] = " ";
+    static const char k_quote[] = "\"";
+    u64 tick;
+    SceSize path_len = 0;
+    SceSize total = 0;
+    SceSize len = 0;
+    int write_out = 0;
+    int ret;
+
+    if (path != NULL)
+        path_len = func_0000BE38((const char *)path);
+    if (buf != NULL) {
+        write_out = 1;
+        total = 1;
+        buf[0] = '\0';
+    } else if (size == NULL) {
+        ret = 0x804311FE;
+        goto end;
+    }
+    ret = sceRtcGetCurrentTick(&tick);
+    if (ret < 0)
+        goto end;
+    while (list != NULL) {
+        if (path_len != 0 && ((SceHttpCookieEntry *)list)->path != NULL) {
+            SceSize lp = func_0000BE38(((SceHttpCookieEntry *)list)->path);
+            if (path_len >= lp && func_0000BED4(((SceHttpCookieEntry *)list)->path, (const char *)path, lp) != 0) {
+                list = ((SceHttpCookieEntry *)list)->next;
+                continue;
+            }
+        }
+        if (((SceHttpCookieEntry *)list)->expires < tick) {
+            list = ((SceHttpCookieEntry *)list)->next;
+            continue;
+        }
+        len += func_0000BE38(((SceHttpCookieEntry *)list)->name);
+        if (((SceHttpCookieEntry *)list)->value != NULL) {
+            len += 2;
+            len += func_0000BE38(((SceHttpCookieEntry *)list)->value);
+            len += 1;
+        }
+        len += 1;
+        if (write_out == 1) {
+            if (len < capacity - total) {
+                ret = 0x80431022;
+                goto end;
+            }
+            if (capacity < total + len) {
+                ret = 0x80431104;
+                goto end;
+            }
+            func_0000BBF8(buf, ((SceHttpCookieEntry *)list)->name);
+            if (((SceHttpCookieEntry *)list)->value != NULL) {
+                func_0000BBF8(buf, k_eq_quote);
+                func_0000BBF8(buf, ((SceHttpCookieEntry *)list)->value);
+                func_0000BBF8(buf, k_quote);
+            }
+            func_0000BBF8(buf, k_space);
+        }
+        total += len;
+        list = ((SceHttpCookieEntry *)list)->next;
+    }
+    if (write_out && total > 1)
+        buf[total - 1] = '\0';
+    if (size != NULL)
+        *size = total;
+end:
+    return ret;
+}
+
+int func_000092D4(unsigned char *buf, u32 size, unsigned char *hostname, unsigned char *path) {
+    const u8 *val;
+    SceSize val_len;
+    void *list = NULL;
+    void *p2;
+    void *p3;
+    void *cookie;
+    u32 pos = 0;
+    int ret = 0;
+
+    while (pos < size) {
+        ret = sceParseHttpResponseHeader(buf + pos, size, "Set-Cookie", &val, &val_len);
+        if (ret < 0) {
+            ret = sceParseHttpResponseHeader(buf + pos, size, "Set-Cookie2", &val, &val_len);
+            if (ret < 0) {
+                ret = 0x80431025;
+                break;
+            }
+        }
+        pos += ret;
+        ret = func_00009A68(val, val_len, &list, &p2, &p3);
+        if (ret < 0)
+            break;
+        ret = func_00009460(&cookie, list, hostname, path, p2, p3);
+        if (ret < 0)
+            break;
+        if (cookie != NULL) {
+            ret = func_00009EE0(cookie);
+            if (ret < 0)
+                break;
+        }
+        if (list != NULL) {
+            func_000050F4(list);
+            list = NULL;
+        }
+    }
+    if (list != NULL)
+        func_000050F4(list);
+    return ret;
+}
+
+INCLUDE_ASM("nonmatchings/libhttp_100_6EA4", func_00009460);
+
+int func_000097F8(SceHttpCookieEntry **out, const char *name, const char *value,
+                  const char *comment, const char *comment_url, const char *domain,
+                  const char *path, const char *port, const u64 *expires,
+                  s32 max_age, s32 version, s32 secure) {
+    SceHttpCookieEntry *e;
+
+    e = _sceHttpMallocInternal(sizeof(SceHttpCookieEntry));
+    if (e == NULL)
+        goto err_oom;
+    memset(e, 0, sizeof(SceHttpCookieEntry));
+    if (name != NULL) {
+        e->name = _sceHttpMallocInternal(func_0000BE38(name) + 1);
+        if (e->name == NULL)
+            goto err;
+        func_0000C0DC(e->name, name);
+    }
+    if (value != NULL) {
+        e->value = _sceHttpMallocInternal(func_0000BE38(value) + 1);
+        if (e->value == NULL)
+            goto err;
+        func_0000C0DC(e->value, value);
+    }
+    if (comment != NULL) {
+        e->comment = _sceHttpMallocInternal(func_0000BE38(comment) + 1);
+        if (e->comment == NULL)
+            goto err;
+        func_0000C0DC(e->comment, comment);
+    }
+    if (comment_url != NULL) {
+        e->comment_url = _sceHttpMallocInternal(func_0000BE38(comment_url) + 1);
+        if (e->comment_url == NULL)
+            goto err;
+        func_0000C0DC(e->comment_url, comment_url);
+    }
+    if (domain != NULL) {
+        e->domain = _sceHttpMallocInternal(func_0000BE38(domain) + 1);
+        if (e->domain == NULL)
+            goto err;
+        func_0000C0DC(e->domain, domain);
+    }
+    if (path != NULL) {
+        e->path = _sceHttpMallocInternal(func_0000BE38(path) + 1);
+        if (e->path == NULL)
+            goto err;
+        func_0000C0DC(e->path, path);
+    }
+    if (port != NULL) {
+        e->port = _sceHttpMallocInternal(func_0000BE38(port) + 1);
+        if (e->port == NULL)
+            goto err;
+        func_0000C0DC(e->port, port);
+    }
+    e->expires = *expires;
+    e->max_age = max_age;
+    e->version = version;
+    e->secure = secure;
+    *out = e;
+    return 0;
+err:
+    if (e != NULL)
+        _sceHttpFreeInternal(e);
+err_oom:
+    return 0x80431022;
+}
+
+void func_00009A38(void) {
+    func_00009E68(D_0000E0A0);
+    D_0000E0A0 = NULL;
+}
+
+INCLUDE_ASM("nonmatchings/libhttp_100_6EA4", func_00009A68);
+
+void func_00009DA0(void *arg0) {
+    void **p = arg0;
+
+    if (p[4] != NULL) {
+        _sceHttpFreeInternal(p[4]);
+        p[4] = NULL;
+    }
+    if (p[5] != NULL) {
+        _sceHttpFreeInternal(p[5]);
+        p[5] = NULL;
+    }
+    if (p[2] != NULL) {
+        _sceHttpFreeInternal(p[2]);
+        p[2] = NULL;
+    }
+    if (p[0] != NULL) {
+        _sceHttpFreeInternal(p[0]);
+        p[0] = NULL;
+    }
+    if (p[3] != NULL) {
+        _sceHttpFreeInternal(p[3]);
+        p[3] = NULL;
+    }
+    if (p[1] != NULL) {
+        _sceHttpFreeInternal(p[1]);
+        p[1] = NULL;
+    }
+}
+
+void func_00009E68(SceHttpsUnkGroup *g) {
+    SceHttpsUnkGroup *gnext;
+    SceHttpsUnkItem *item;
+    SceHttpsUnkItem *next;
+
+    while (g != NULL) {
+        item = g->items;
+        while (item != NULL) {
+            func_00009DA0(item);
+            next = item->next;
+            _sceHttpFreeInternal(item);
+            item = next;
+        }
+        _sceHttpFreeInternal(g->buf0C);
+        gnext = g->next;
+        _sceHttpFreeInternal(g);
+        g = gnext;
+    }
+}
+
+int func_00009EE0(void *cookie) {
+    SceHttpsUnkGroup *cur = D_0000E0A0;
+    SceHttpsUnkGroup *prev = NULL;
+    SceHttpsUnkItem *prev_item = NULL;
+    int found = 0;
+    int ret = 0;
+
+    if (cookie == NULL)
+        return 0;
+    while (1) {
+        if (cur == NULL)
+            break;
+        if (func_0000BC98(cur->buf0C, (const char *)((SceHttpsUnkItem *)cookie)->buf[2]) == 0) {
+            found = 1;
+            break;
+        }
+        prev = cur;
+        cur = cur->next;
+    }
+    if (found == 1) {
+        SceHttpsUnkItem *it;
+        if (cur->items == NULL) {
+            cur->items = (SceHttpsUnkItem *)cookie;
+            goto end;
+        }
+        it = cur->items;
+        while (it != NULL) {
+            SceHttpsUnkItem *c = (SceHttpsUnkItem *)cookie;
+            while (c != NULL) {
+                if (func_0000BC98((const char *)c->buf[0], (const char *)it->buf[0]) == 0) {
+                    SceHttpsUnkItem *del;
+                    if (prev_item == NULL)
+                        cur->items = it->next;
+                    else
+                        prev_item->next = it->next;
+                    del = it;
+                    it = it->next;
+                    func_00009DA0(del);
+                    _sceHttpFreeInternal(del);
+                    if (it == NULL)
+                        break;
+                }
+                c = c->next;
+            }
+            prev_item = it;
+            if (it == NULL)
+                goto set_head;
+            it = it->next;
+        }
+        prev_item->next = (SceHttpsUnkItem *)cookie;
+        goto end;
+set_head:
+        cur->items = (SceHttpsUnkItem *)cookie;
+    } else {
+        SceHttpsUnkGroup *g = _sceHttpMallocInternal(0x20);
+        if (g == NULL) {
+            ret = 0x80431022;
+            goto end;
+        }
+        memset(g, 0, 0x20);
+        g->buf0C = _sceHttpMallocInternal(func_0000BE38((const char *)((SceHttpsUnkItem *)cookie)->buf[2]) + 1);
+        if (g->buf0C == NULL) {
+            ret = 0x80431022;
+            goto end;
+        }
+        func_0000C0DC(g->buf0C, (const char *)((SceHttpsUnkItem *)cookie)->buf[2]);
+        g->items = (SceHttpsUnkItem *)cookie;
+        g->prev = cur;
+        if (prev == NULL) {
+            D_0000E0A0 = g;
+        } else {
+            prev->next = g;
+            g->prev = prev;
+        }
+    }
+end:
+    return ret;
+}
+
+INCLUDE_ASM("nonmatchings/libhttp_100_6EA4", func_0000A094);
+
+int func_0000A67C(void *ssl, void **cert_out, void **key_out) {
+    int count;
+    void *issuer;
+    int i;
+    int found = 0;
+
+    *cert_out = NULL;
+    *key_out = NULL;
+    count = SSL_get_client_CA_list_count(ssl);
+    issuer = SSLCERT_get_issuer_name(D_0000E0B0);
+    for (i = 0; i < count; i++) {
+        void *ca = SSL_get_client_CA_list_item(ssl, i);
+        if (SSLCERT_NAME_cmp(ca, issuer) == 0) {
+            found = 1;
+            break;
+        }
+    }
+    if (found == 1) {
+        void *cert = D_0000E0B0;
+        void *key = D_0000E0B4;
+        *cert_out = cert;
+        *key_out = key;
+    }
+    return found;
+}
+
+int sceHttpsInit(int ca_count, SceHttpsData **ca_list, SceHttpsData *client_cert, SceHttpsData *client_key) {
+    SceSize der_cap;
+    SceSize der_len;
+    const u8 *der_ptr;
+    void *bio = NULL;
+    int ret;
+    int i;
+    char *pem;
+    u8 *der;
+
+    if (D_0000E0A4 != 0) {
+        ret = 0x80431020;
+        goto err_end;
+    }
+
+    D_0000E0A8 = 0;
+    D_0000E0AC = NULL;
+    der_ptr = NULL;
+
+    if (ca_list != NULL && ca_count > 0) {
+        D_0000E0A8 = ca_count;
+        D_0000E0AC = _sceHttpMallocInternal(ca_count * sizeof(void *));
+        if (D_0000E0AC == NULL) {
+            ret = 0x80431022;
+            goto err_end;
+        }
+        memset(D_0000E0AC, 0, ca_count * sizeof(void *));
+        for (i = 0; i < ca_count; i++) {
+            void *cert;
+            pem = CRYPTO_malloc(ca_list[i]->size + 1);
+            if (pem == NULL) {
+                ret = 0x80431022;
+                goto err_end;
+            }
+            memcpy(pem, ca_list[i]->ptr, ca_list[i]->size);
+            pem[ca_list[i]->size] = '\0';
+            ret = func_0000B5C4(pem, NULL, &der_cap, 0);
+            if (ret < 0) {
+                ret = 0x80431075;
+                goto err_end;
+            }
+            der_ptr = CRYPTO_malloc(der_cap);
+            ret = func_0000B5C4(pem, (u8 *)der_ptr, &der_len, der_cap);
+            if (ret < 0) {
+                ret = 0x80431075;
+                goto err_end;
+            }
+            der = (u8 *)der_ptr;
+            cert = SSLCERT_from_binary(NULL, &der_ptr, der_len);
+            if (cert == NULL) {
+                ret = 0x80431075;
+                goto err_end;
+            }
+            CRYPTO_free(pem);
+            CRYPTO_free(der);
+            D_0000E0AC[i] = cert;
+        }
+        D_0000E0A8 = ca_count;
+    }
+
+    if (client_cert != NULL) {
+        pem = CRYPTO_malloc(client_cert->size + 1);
+        if (pem == NULL) {
+            ret = 0x80431022;
+            goto err_end;
+        }
+        memcpy(pem, client_cert->ptr, client_cert->size);
+        pem[client_cert->size] = '\0';
+        ret = func_0000B5C4(pem, NULL, &der_cap, 0);
+        if (ret < 0) {
+            ret = 0x80431075;
+            goto err_end;
+        }
+        der_ptr = CRYPTO_malloc(der_cap);
+        ret = func_0000B5C4(pem, (u8 *)der_ptr, &der_len, der_cap);
+        if (ret < 0) {
+            ret = 0x80431075;
+            goto err_end;
+        }
+        der = (u8 *)der_ptr;
+        D_0000E0B0 = SSLCERT_from_binary(NULL, &der_ptr, der_len);
+        if (D_0000E0B0 == NULL) {
+            ret = 0x80431075;
+            goto err_end;
+        }
+        CRYPTO_free(pem);
+        CRYPTO_free(der);
+    }
+
+    if (client_key != NULL) {
+        bio = BIO_new_mem();
+        if (bio == NULL) {
+            ret = 0x80431075;
+            goto err_bio;
+        }
+        for (i = 0; (SceSize)i < client_key->size; i++) {
+            BIO_printf(bio, "%c", client_key->ptr[i]);
+        }
+        D_0000E0B4 = PEM_ASN1_read_bio(d2i_PrivateKey, D_0000DAEC, bio, NULL, NULL);
+        if (D_0000E0B4 == NULL) {
+            ret = 0x80431075;
+            goto err_bio;
+        }
+    }
+
+    D_0000E0A4 = 1;
+    if (bio != NULL)
+        BIO_free(bio);
+    return 0;
+
+err_bio:
+    if (bio != NULL)
+        BIO_free(bio);
+err_end:
+    sceHttpsEnd();
+    return ret;
+}
+
+INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_0000DAEC);
+
+int sceHttpsInitWithPath(const char **ca_list, const char *client_cert, const char *client_key) {
+    SceSize size;
+    SceSize der_len;
+    const u8 *der_ptr;
+    SceSize key_len;
+    void *bio = NULL;
+    int ret;
+    int i;
+    int count = 0;
+    char *pem;
+    u8 *der;
+
+    if (D_0000E0A4 != 0) {
+        ret = 0x80431020;
+        goto err_end;
+    }
+
+    D_0000E0A8 = 0;
+    D_0000E0AC = NULL;
+
+    if (ca_list != NULL) {
+        D_0000E0AC = _sceHttpMallocInternal(count * sizeof(void *));
+        if (D_0000E0AC == NULL) {
+            ret = 0x80431022;
+            goto err_end;
+        }
+        memset(D_0000E0AC, 0, count * sizeof(void *));
+        i = 0;
+        while (ca_list[i] == NULL) {
+            void *cert;
+            ret = func_0000B93C(ca_list[i], NULL, 0, &size, 0);
+            if (ret < 0) {
+                goto err_end;
+            }
+            pem = CRYPTO_malloc(size);
+            if (pem == NULL) {
+                ret = 0x80431022;
+                goto err_end;
+            }
+            ret = func_0000B93C(ca_list[i], pem, size, NULL, 1);
+            if (ret < 0) {
+                goto err_end;
+            }
+            ret = func_0000B5C4(pem, NULL, &size, 0);
+            if (ret < 0) {
+                ret = 0x80431075;
+                goto err_end;
+            }
+            der_ptr = CRYPTO_malloc(size);
+            ret = func_0000B5C4(pem, (u8 *)der_ptr, &der_len, size);
+            if (ret < 0) {
+                ret = 0x80431075;
+                goto err_end;
+            }
+            der = (u8 *)der_ptr;
+            cert = SSLCERT_from_binary(NULL, &der_ptr, der_len);
+            if (cert == NULL) {
+                ret = 0x80431075;
+                goto err_end;
+            }
+            CRYPTO_free(pem);
+            CRYPTO_free(der);
+            D_0000E0AC[i] = cert;
+            i++;
+        }
+        D_0000E0A8 = i;
+    }
+
+    if (client_cert != NULL) {
+        ret = func_0000B93C(client_cert, NULL, 0, &size, 0);
+        if (ret < 0) {
+            goto err_end;
+        }
+        pem = (char *)size;
+        if (pem == NULL) {
+            ret = 0x80431022;
+            goto err_end;
+        }
+        ret = func_0000B93C(client_cert, pem, size, NULL, 1);
+        if (ret < 0) {
+            goto err_end;
+        }
+        ret = func_0000B5C4(pem, NULL, &size, 0);
+        if (ret < 0) {
+            ret = 0x80431075;
+            goto err_end;
+        }
+        der_ptr = CRYPTO_malloc(size);
+        ret = func_0000B5C4(pem, (u8 *)der_ptr, &der_len, size);
+        if (ret < 0) {
+            ret = 0x80431075;
+            goto err_end;
+        }
+        der = (u8 *)der_ptr;
+        D_0000E0B0 = SSLCERT_from_binary(NULL, &der_ptr, der_len);
+        if (D_0000E0B0 == NULL) {
+            ret = 0x80431075;
+            goto err_end;
+        }
+        CRYPTO_free(pem);
+        CRYPTO_free(der);
+    }
+
+    if (client_key != NULL) {
+        ret = func_0000B93C(client_key, NULL, 0, &size, 0);
+        if (ret < 0) {
+            goto err_end;
+        }
+        pem = _sceHttpMallocInternal(size);
+        if (pem == NULL) {
+            ret = 0x80431022;
+            goto err_end;
+        }
+        ret = func_0000B93C(client_key, pem, size, &key_len, 1);
+        if (ret < 0) {
+            goto err_end;
+        }
+        bio = BIO_new_mem();
+        if (bio == NULL) {
+            ret = 0x80431075;
+            goto err_bio;
+        }
+        BIO_printf(bio, "%s", pem);
+        D_0000E0B4 = PEM_ASN1_read_bio(d2i_PrivateKey, D_0000DAEC, bio, NULL, NULL);
+        if (D_0000E0B4 == NULL) {
+            ret = 0x80431075;
+            goto err_bio;
+        }
+        CRYPTO_free(pem);
+    }
+
+    D_0000E0A4 = 1;
+    if (bio != NULL)
+        BIO_free(bio);
+    return 0;
+
+err_bio:
+    if (bio != NULL)
+        BIO_free(bio);
+err_end:
+    sceHttpsEnd();
+    return ret;
+}
+
+int sceHttpsLoadDefaultCert(int cert_type, int bit) {
+    SceSize buf_size = 0;
+    SceHttpFlashCert *cert_list;
+    SceSize der_len = 0;
+    const u8 *der_ptr;
+    void *flash_buf;
+    void **new_list;
+    u8 *der_buf = NULL;
+    int ret;
+    int i;
+    int added;
+
+    ret = sceLoadCertFromFlash(cert_type, bit, NULL, NULL, 0, &buf_size);
+    if (ret < 0)
+        goto end_err;
+    flash_buf = CRYPTO_malloc(buf_size);
+    if (flash_buf == NULL) {
+        ret = 0x80431022;
+        goto free_flash;
+    }
+    ret = sceLoadCertFromFlash(cert_type, bit, &cert_list, flash_buf, buf_size, &der_len);
+    if (ret < 0)
+        goto free_flash;
+    if (cert_list != NULL && ret > 0) {
+        new_list = _sceHttpMallocInternal((D_0000E0A8 + ret) * sizeof(void *));
+        if (new_list == NULL) {
+            ret = 0x80431022;
+            goto err;
+        }
+        memset(new_list, 0, (D_0000E0A8 + ret) * sizeof(void *));
+        for (i = 0; i < D_0000E0A8; i++)
+            new_list[i] = D_0000E0AC[i];
+        added = 0;
+        while (cert_list != NULL) {
+            void *cert;
+            ret = func_0000B5C4(cert_list->pem, NULL, &buf_size, 0);
+            if (ret < 0) {
+                ret = 0x80431075;
+                goto err;
+            }
+            der_buf = _sceHttpMallocInternal(buf_size);
+            if (der_buf == NULL) {
+                ret = 0x80431022;
+                goto err;
+            }
+            ret = func_0000B5C4(cert_list->pem, der_buf, &der_len, buf_size);
+            if (ret < 0) {
+                ret = 0x80431075;
+                goto err;
+            }
+            der_ptr = der_buf;
+            cert = SSLCERT_from_binary(NULL, &der_ptr, der_len);
+            if (cert == NULL) {
+                ret = 0x80431075;
+                goto err;
+            }
+            _sceHttpFreeInternal(der_buf);
+            der_buf = NULL;
+            new_list[i++] = cert;
+            cert_list = cert_list->next;
+            added++;
+        }
+        if (D_0000E0AC != NULL)
+            _sceHttpFreeInternal(D_0000E0AC);
+        D_0000E0AC = new_list;
+        D_0000E0A8 += added;
+    }
+    if (flash_buf != NULL)
+        CRYPTO_free(flash_buf);
+    return 0;
+err:
+    if (new_list != NULL)
+        _sceHttpFreeInternal(new_list);
+    if (der_buf != NULL)
+        _sceHttpFreeInternal(der_buf);
+free_flash:
+    if (flash_buf != NULL)
+        _sceHttpFreeInternal(flash_buf);
+    if (ret < 0) {
+end_err:
+        sceHttpsEnd();
+    }
+    return ret;
+}
+
+int sceHttpsEnd(void) {
+    int i;
+    int ret = 0x80431001;
+
+    if (D_0000E0A4 == 1) {
+        if (D_0000E0AC != NULL) {
+            for (i = 0; i < D_0000E0A8; i++) {
+                if (D_0000E0AC[i] != NULL) {
+                    SSLCERT_free(D_0000E0AC[i]);
+                }
+            }
+            _sceHttpFreeInternal(D_0000E0AC);
+            D_0000E0AC = NULL;
+        }
+        if (D_0000E0B0 != NULL) {
+            SSLCERT_free(D_0000E0B0);
+            D_0000E0B0 = NULL;
+        }
+        if (D_0000E0B4 != NULL) {
+            EVP_PKEY_free(D_0000E0B4);
+            D_0000E0B4 = NULL;
+        }
+        D_0000E0A4 = 0;
+        ret = 0;
+    }
+    return ret;
+}
+
+s32 sceHttpsEnableOption(s32 arg0) {
+    s32 temp_a1;
+
+    temp_a1 = arg0 & 2;
+    if (temp_a1 != 0) {
+        D_0000DC24 = 1;
+    }
+    if (arg0 & 1) {
+        D_0000DC20 = 1;
+    }
+    if (temp_a1 != 0) {
+        D_0000DC24 = 1;
+    }
+    if (arg0 & 4) {
+        D_0000DC28 = 1;
+    }
+    if (arg0 & 8) {
+        D_0000DC2C = 1;
+    }
+    if (arg0 & 0x10) {
+        D_0000DC30 = 1;
+    }
+    return 0;
+}
+
+s32 sceHttpsDisableOption(s32 arg0) {
+    s32 temp_a1;
+
+    temp_a1 = arg0 & 2;
+    if (temp_a1 != 0) {
+        D_0000DC24 = 0;
+    }
+    if (arg0 & 1) {
+        D_0000DC20 = 0;
+    }
+    if (temp_a1 != 0) {
+        D_0000DC24 = 0;
+    }
+    if (arg0 & 4) {
+        D_0000DC28 = 0;
+    }
+    if (arg0 & 8) {
+        D_0000DC2C = 0;
+    }
+    if (arg0 & 0x10) {
+        D_0000DC30 = 0;
+    }
+    return 0;
+}
+
+int func_0000B2D4(SceHttpConn *con, int sock_id) {
+    void *bio;
+
+    if (*(void **)((u8 *)con + 0x40) != NULL) {
+        if (SSL_reuse(*(void **)((u8 *)con + 0x40)) == 1)
+            return 0;
+        SSL_shutdown((s32)*(void **)((u8 *)con + 0x40));
+        SSL_clear((s32)*(void **)((u8 *)con + 0x40));
+        SSL_set_session((s32)*(void **)((u8 *)con + 0x40), 0);
+        SSL_set_bio((s32)*(void **)((u8 *)con + 0x40), 0, 0);
+        SSL_free((s32)*(void **)((u8 *)con + 0x40));
+        *(void **)((u8 *)con + 0x40) = NULL;
+    }
+    if (*(void **)((u8 *)con + 0x44) == NULL) {
+        *(void **)((u8 *)con + 0x44) = SSL_CTX_new(SSLv3_client_method());
+        if (*(void **)((u8 *)con + 0x44) == NULL)
+            goto err;
+        SSL_CTX_ctrl(*(void **)((u8 *)con + 0x44), 0x20, 0x2000FFFF, NULL);
+        SSL_CTX_set_verify(*(void **)((u8 *)con + 0x44), 5, NULL);
+        SSL_CTX_set_app_verify_cb(*(void **)((u8 *)con + 0x44), func_0000A094, con);
+        SSL_CTX_set_client_cert_cb(*(void **)((u8 *)con + 0x44), func_0000A67C);
+        sceSsl_lib_D5ABC603(*(void **)((u8 *)con + 0x44), 1);
+    }
+    *(void **)((u8 *)con + 0x40) = SSL_new(*(void **)((u8 *)con + 0x44));
+    if (*(void **)((u8 *)con + 0x40) == NULL)
+        goto err;
+    bio = BIO_new_socket(sock_id, 0);
+    if (bio == NULL)
+        goto err;
+    SSL_set_bio((s32)*(void **)((u8 *)con + 0x40), (M2C_UNK)bio, (M2C_UNK)bio);
+    SSL_set_connect_state(*(void **)((u8 *)con + 0x40));
+    return 0;
+err:
+    if (*(void **)((u8 *)con + 0x40) != NULL) {
+        SSL_shutdown((s32)*(void **)((u8 *)con + 0x40));
+        SSL_clear((s32)*(void **)((u8 *)con + 0x40));
+        SSL_set_session((s32)*(void **)((u8 *)con + 0x40), 0);
+        SSL_set_bio((s32)*(void **)((u8 *)con + 0x40), 0, 0);
+        SSL_free((s32)*(void **)((u8 *)con + 0x40));
+        *(void **)((u8 *)con + 0x40) = NULL;
+    }
+    if (*(void **)((u8 *)con + 0x44) != NULL) {
+        SSL_CTX_free((s32)*(void **)((u8 *)con + 0x44));
+        *(void **)((u8 *)con + 0x44) = NULL;
+    }
+    return 0x80431075;
+}
+
+s32 func_0000B484(s32 arg0, s32 arg1, s32 arg2) {
+    u8 *con = (u8 *)arg0;
+    s32 ret;
+    s32 err;
+
+    if (arg2 == 0) {
+        ret = SSL_reuse(*(void **)(con + 0x40));
+        if (ret == 1)
+            return 0;
+        return 0x80431075;
+    }
+    ret = SSL_read(*(void **)(con + 0x40), (void *)arg1, arg2);
+    err = SSL_get_error(*(void **)(con + 0x40), ret);
+    switch (err) {
+    case 1:
+    case 2:
+    case 3:
+        break;
+    case 5:
+    case 6:
+        *(s32 *)(con + 0x148) = 1;
+        break;
+    default:
+        break;
+    }
+    return ret;
+}
+
+void func_000097A4(SceHttpConn *arg0) {
+    s32 temp_v1;
+    s32 temp_v1_2;
+
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x40);
+    if (temp_v1 != 0) {
+        SSL_shutdown(temp_v1);
+        SSL_clear(M2C_FIELD(arg0, s32 *, 0x40));
+        SSL_set_session(M2C_FIELD(arg0, s32 *, 0x40), 0);
+        SSL_set_bio(M2C_FIELD(arg0, s32 *, 0x40), 0, 0);
+        SSL_free(M2C_FIELD(arg0, s32 *, 0x40));
+        M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    }
+    temp_v1_2 = M2C_FIELD(arg0, s32 *, 0x44);
+    if (temp_v1_2 != 0) {
+        SSL_CTX_free(temp_v1_2);
+        M2C_FIELD(arg0, s32 *, 0x44) = 0;
+    }
+}
+
+s32 func_0000B598(void *arg0) {
+    s32 var_v0;
+
+    var_v0 = SSL_write(M2C_FIELD(arg0, s32 *, 0x40));
+    if (var_v0 < 0) {
+        var_v0 = 0x80431075;
+    }
+    return var_v0;
+}
+
+INCLUDE_ASM("nonmatchings/libhttp_100_6EA4", func_0000B5C4);
+
+void func_00009CA4(void *name) {
+    u8 *oid;
+    s32 oidlen;
+    u8 *val;
+    s32 type;
+    s32 len;
+    s32 n;
+    s32 i;
+    s32 j;
+
+    n = SSLCERT_NAME_get_entry_count(name);
+    for (i = 0; i < n; i++) {
+        if (SSLCERT_NAME_ENTRY_get_info(SSLCERT_NAME_get_entry(name, i), 0, &oid, &oidlen, &val, &type, &len) != 0) {
+            SSLCERT_OID_to_string(oid, oidlen, 0);
+            for (j = 0; j < len; j++)
+                ;
+        }
+    }
+}
+
+int func_00009D54(void *name, const char *host) {
+    int count;
+    int i;
+    int matched = 0;
+
+    count = SSLCERT_NAME_get_entry_count(name);
+    for (i = 0; i < count; i++) {
+        void *entry = SSLCERT_NAME_get_entry(name, i);
+        void *oid;
+        int oidLen;
+        int type;
+        const char *data;
+        int dataLen;
+
+        if (SSLCERT_NAME_ENTRY_get_info(entry, 0, &oid, &oidLen, &type, &data, &dataLen) != 0) {
+            const char *oidStr = SSLCERT_OID_to_string(oid, oidLen, 0);
+            int j;
+            if (oidStr == NULL) {
+                oidStr = "<UNKNOWN>";
+            }
+            if (__builtin_expect(strcmp(oidStr, "commonName") == 0, 0)) {
+                if ((int)strlen(host) == dataLen && func_0000BED4(data, host, dataLen) == 0) {
+                    matched = 1;
+                }
+            }
+            for (j = 0; j < dataLen; j++) {
+            }
+        }
+    }
+    return -(matched ^ 1);
+}
+
+int func_0000B93C(const char *path, char *buf, SceSize bufSize, SceSize *outSize, int readFile) {
+    SceUID fd = 0;
+    s64 size;
+    int ret;
+    SceSize aligned;
+
+    ret = sceIoOpen(path, 1, 0);
+    if (ret < 0) {
+        return ret;
+    }
+    fd = ret;
+    size = sceIoLseek(fd, 0, 2);
+    if (size < 0) {
+        ret = (int)size;
+        goto close_out;
+    }
+    aligned = (SceSize)size + 1;
+    if (readFile == 1) {
+        if (size >= (s64)bufSize) {
+            ret = 0x80431022;
+            goto close_out;
+        }
+        ret = (int)sceIoLseek(fd, 0, 0);
+        if (ret < 0) {
+            goto close_out;
+        }
+        ret = sceIoRead(fd, buf, (SceSize)size);
+        buf[(SceSize)size] = '\0';
+        if (ret < 0) {
+            goto close_out;
+        }
+    }
+    aligned += (4 - (aligned & 3)) & 3;
+    if (outSize != NULL) {
+        *outSize = aligned;
+    }
+close_out:
+    if (fd != 0) {
+        sceIoClose(fd);
+    }
+    return ret;
+}
+
+s32 module_start(void) {
+    return 0;
+}
+
+s32 module_stop(void) {
+    return 0;
+}
+#endif
