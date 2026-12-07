@@ -111,17 +111,4 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00026998", D_0005DA64);
 INCLUDE_RODATA("nonmatchings/music_plugin_00026998", D_0005DA70);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00026998", func_000282CC);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00026998", func_00028434);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00026998", func_00028484);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00026998", func_000285F8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00026998", func_00028654);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00026998", func_00028814);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00026998", func_000288E4);
-
 #endif

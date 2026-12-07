@@ -4472,7 +4472,14 @@ extern s32 D_00062BDC;
 extern s32 D_00062BE0;
 extern s32 D_00062BE4;
 extern s32 D_00062BE8;
-extern M2C_UNK D_00062BF4;
+typedef struct MusicStreamState {
+    u8 unk0[0x15C];
+    union {
+        u16 h;
+        u8 b[2];
+    } flags;
+} MusicStreamState;
+extern MusicStreamState D_00062BF4;
 extern u8 D_00062BF8;
 extern s32 D_00062D10;
 extern u8 D_00062D20;
@@ -5656,7 +5663,7 @@ u8 func_00027814(u8 arg0);
 s32 func_0002782C(s32 arg0, s32 arg1);
 s32 func_00027B58(s32 arg0);
 s32 func_000283DC(s32, s32, s32, s32, s32, s32, s32);
-M2C_UNK func_000288E4(M2C_UNK, M2C_UNK *);
+M2C_UNK func_000288E4(M2C_UNK, MusicStreamState *);
 s32 func_00028D34(s32);
 #if FW_VERSION == 100
 void func_00029198(void *arg0, void *arg1);
