@@ -245,7 +245,16 @@ void paf::PhXmList::SetInfoImageAlpha(float alpha, float a, float b) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00070BE0);
+extern "C" void func_00070BE0(paf::PhXmList *self, vec4 const &v, float x, float y) {
+    PafListIter<paf::PhXmItem *> it;
+    int i;
+
+    it.node = self->items->next;
+    for (i = 0; i < self->itemCount; i++) {
+        func_0006B478(*it, v, x, y);
+        it++;
+    }
+}
 
 void paf::PhXmList::SetOtherLabelAlpha(float alpha, float a, float b) {
     PafListIter<paf::PhXmItem *> it;
@@ -935,7 +944,41 @@ INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00073500);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_000735EC);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00073640);
+extern "C" void func_0003DDCC(void *, void *);
+
+class StyleW {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual int SetI(int, int);
+    virtual void vf5();
+    virtual int SetV(int, vec4 const *);
+    char pad[8];
+    bool flag;
+};
+
+extern "C" s32 func_00073640(u8 *self) {
+    s32 r = 0;
+    StyleW *o;
+
+    if (*(StyleW **) (self + 0x20) == 0) {
+        o = (StyleW *) operator new(0x3C0);
+        func_0003DDCC(o, self + 8);
+        *(StyleW **) (self + 0x20) = o;
+        r = -1;
+        if (o != 0) {
+            o->SetV(0x12, (vec4 const *) (*(u8 **) (self + 0x24) + 0x30));
+            (*(StyleW **) (self + 0x20))->SetI(0xE, *(s32 *) (*(u8 **) (self + 0x24) + 0x60));
+            (*(StyleW **) (self + 0x20))->flag = 0;
+            (*(StyleW **) (self + 0x20))->SetI(0xF, 0x20);
+            (*(StyleW **) (self + 0x20))->SetI(0x19, 1);
+            r = 1;
+        }
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00073714);
 
