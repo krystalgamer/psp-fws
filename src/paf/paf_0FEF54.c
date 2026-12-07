@@ -69,11 +69,84 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF070);
 
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF148);
 
+#if FW_VERSION == 100
+extern "C" extern u8 D_0019BD60[];
+
+struct Ref_FF220 {
+    void (**vt)(void *);
+    s32 refcnt;
+    void Release() {
+        if (--refcnt <= 0) {
+            vt[1](this);
+        }
+    }
+};
+
+struct Obj_FF220 {
+    void *vt0;
+    s32 pad4;
+    void *vt8;
+    u8 padC[0x10];
+    Unk_func_00100A88_0 *f1C;
+    Unk_func_001017B4_0 *f20;
+    u8 pad24[0x20];
+    Ref_FF220 *f44;
+    paf::MiconPointee *f48;
+    paf::MiconPointee *f4C;
+};
+
+extern "C" void func_000FF220(Obj_FF220 *self) {
+    Unk_func_00100A88_0 *x = self->f1C;
+    self->vt0 = D_0019BD60;
+    func_00100A88(x);
+    func_001017B4(self->f20);
+    if (self->f4C != 0)
+        self->f4C->Release();
+    if (self->f48 != 0)
+        self->f48->Release();
+    if (self->f44 != 0)
+        self->f44->Release();
+    self->vt0 = &D_00199C78;
+    self->vt8 = &D_0016EE58;
+}
+
+extern "C" void func_000FF2E4(Obj_FF220 *self) {
+    Unk_func_00100A88_0 *x = self->f1C;
+    self->vt0 = D_0019BD60;
+    func_00100A88(x);
+    func_001017B4(self->f20);
+    if (self->f4C != 0)
+        self->f4C->Release();
+    if (self->f48 != 0)
+        self->f48->Release();
+    if (self->f44 != 0)
+        self->f44->Release();
+    self->vt0 = &D_00199C78;
+    self->vt8 = &D_0016EE58;
+}
+
+extern "C" void func_000FF3A8(Obj_FF220 *self) {
+    Unk_func_00100A88_0 *x = self->f1C;
+    self->vt0 = D_0019BD60;
+    func_00100A88(x);
+    func_001017B4(self->f20);
+    if (self->f4C != 0)
+        self->f4C->Release();
+    if (self->f48 != 0)
+        self->f48->Release();
+    if (self->f44 != 0)
+        self->f44->Release();
+    self->vt0 = &D_00199C78;
+    self->vt8 = &D_0016EE58;
+    ::operator delete(self);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF220);
 
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF2E4);
 
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF3A8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF474);
 
