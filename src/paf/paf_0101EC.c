@@ -1202,7 +1202,34 @@ INCLUDE_ASM("nonmatchings/paf_0101EC", func_000158A8);
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_0001590C);
 
+#if FW_VERSION == 100
+extern "C" void func_00015AAC(char *p, int *n) {
+    int *k = ((int **) p)[8];
+    if (__builtin_expect(n[0] == k[0x144 / 4], 0)) {
+        ((PSJSValue *) (p + 0x28))->operator=((PSJSValueImpl *) PSJSValueImpl::NewFromPool(*((PSJSContext const **) p)[6]));
+        s32 t0 = sceKernelSuspendDispatchThread();
+        s32 kk = *(s32 *) (p + 0x1C);
+        LkPageActivate lock(t0);
+        paf::PhHandler *w = (paf::PhHandler *) *(s32 *) func_0003F340(kk);
+        if (w != 0) {
+            w->SetCallBack(0x80001, 0, 0);
+        }
+    } else if (__builtin_expect(n[0] == k[0x168 / 4], 1)) {
+        ((PSJSValue *) (p + 0x2C))->operator=((PSJSValueImpl *) PSJSValueImpl::NewFromPool(*((PSJSContext const **) p)[6]));
+        s32 t0 = sceKernelSuspendDispatchThread();
+        s32 kk = *(s32 *) (p + 0x1C);
+        LkPageActivate lock(t0);
+        paf::PhHandler *w = (paf::PhHandler *) *(s32 *) func_0003F340(kk);
+        if (w != 0) {
+            w->SetCallBack(0x80003, 0, 0);
+        }
+    } else {
+        func_00015538(p, n);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00015AAC);
+#endif
 
 void func_00015B98(struct Unk_func_00015B98_0 *arg0, struct Unk_func_00015B98_1 *arg1, s32 arg2) {
     if (((u32) arg1->unk8 >> 8) & 0x80) {

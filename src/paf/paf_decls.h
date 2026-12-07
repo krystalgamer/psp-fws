@@ -11302,13 +11302,14 @@ extern u8 D_001759D4[];
 extern u8 D_001781CC[];
 extern u8 D_00174BE0[];
 extern void func_000DBB18(struct PafPtrArray *);
-extern void func_000DBF58(void *, s32);
+extern void func_000DBF58(void *, void *);
 extern void func_000C3C00(void);
 extern void func_000EF260(struct PafPtrArray *);
 extern void sceAtracReleaseAtracID(void);
 extern void func_00153164(void);
 extern void func_00152E8C(void);
 s32 _ZN3paf8PhWidget8SetStyleEiib(u8 *self, s32 id, s32 v, u8 b);
+s32 _ZN3paf8PhWidget10SetTextureERKNS_12SurfaceRCPtrINS_7SurfaceEEEi(u8 *self, s32 *tex, s32 id);
 
 extern char D_00199230[];
 extern u8 D_0017657C[];
