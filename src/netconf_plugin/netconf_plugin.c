@@ -4618,7 +4618,39 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004490);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00003A2C);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+struct BssIdNode {
+    BssIdNode *next;
+    s32 id;
+};
+
+s32 func_00001DC0(void) {
+    BssIdNode list[20];
+    s32 size;
+    s32 r;
+
+    func_00001E6C();
+    size = sizeof(list);
+    r = sceNetApctlGetBSSDescIDList((s32) &size, 0);
+    if (r == 0 && size > 0) {
+        r = sceNetApctlGetBSSDescIDList((s32) &size, (s32) list);
+        if (r == 0) {
+            BssIdNode *p = list;
+            while (D_000204C4 < 20) {
+                ((s32 *) &D_00020474)[D_000204C4] = p->id;
+                D_000204C4++;
+                p = p->next;
+                if (p == NULL) {
+                    break;
+                }
+            }
+        }
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001DC0);
 #endif
 

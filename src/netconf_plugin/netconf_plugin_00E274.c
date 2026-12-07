@@ -12,7 +12,24 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPt
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/netconf_plugin_00E274", func_0000E274);
+s32 func_0000E274(const char *s, s32 max) {
+    s32 n = 0;
+    u32 t1 = max--;
+    if (t1 != 0) {
+        for (;;) {
+            char c = *s++;
+            if (c == 0) {
+                break;
+            }
+            n++;
+            u32 t2 = max--;
+            if (t2 == 0) {
+                break;
+            }
+        }
+    }
+    return n;
+}
 
 void func_0000E2A8(s32 v, u16 *out, s32 size) {
     char buf[16];
