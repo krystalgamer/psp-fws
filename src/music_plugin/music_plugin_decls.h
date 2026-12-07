@@ -6860,6 +6860,7 @@ void *sce_paf_private_malloc2(unsigned int size);
 s32 sce_paf_private_memcmp(s32, s32, s32);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(void *, M2C_UNK, M2C_UNK);
+void *sce_paf_private_memmove(void *, const void *, u32);
 s32 sce_paf_private_strcasecmp(s32, s32);
 s32 sce_paf_private_strlen(s32);
 M2C_UNK sce_paf_private_strncpy(s32, s32, s32);

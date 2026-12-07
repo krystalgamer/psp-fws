@@ -7,7 +7,21 @@
 extern "C" s32 func_00023778(s32, s8 *);
 extern "C" s32 func_000248FC(s32);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0236D4", func_000236D4);
+extern "C" s32 func_000236D4(u8 *arg0) {
+    sce_paf_private_memset(arg0, 0, 0x4000);
+    sce_paf_private_memset(arg0, 0, 0x320);
+    sce_paf_private_memset(arg0 + 0x3A0, 0, 0x3C60);
+    sce_paf_private_memmove(arg0, "HD-0", 4);
+    sce_paf_private_memmove(arg0 + 0x3FF0, "HD-0", 4);
+    *(u16 *)(arg0 + 6) = 0x23;
+    *(u16 *)(arg0 + 0x3FF6) = 0x23;
+    *(s32 *)(arg0 + 0xC) = 0;
+    *(s32 *)(arg0 + 0x3FFC) = 0;
+    arg0[0x20] = 0;
+    arg0[0x120] = 0;
+    *(u16 *)(arg0 + 0x16) = 0x100;
+    return 0;
+}
 
 extern "C" s32 func_000249E4(void *, s32);
 
