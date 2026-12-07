@@ -599,7 +599,37 @@ void func_00000924(struct Unk_func_00000924_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+struct SdIface960 {
+    u8 pad[0x64];
+    s32 (*fn)(void);
+};
+
+struct SdSub960 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual SdIface960 *v12();
+};
+
+struct SdObj960 {
+    u8 pad[0x1C];
+    SdSub960 *sub;
+};
+
+s32 func_00000960(void *arg0) {
+    SdSub960 *sub = ((SdObj960 *) arg0)->sub;
+    if (__builtin_expect(sub != 0, 0)) {
+        SdIface960 *iface = sub->v12();
+        if (iface != 0) {
+            return iface->fn();
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000960);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000860);
