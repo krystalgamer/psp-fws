@@ -8,14 +8,14 @@
 #if FW_VERSION == 282 || FW_VERSION == 300 || FW_VERSION == 301 || FW_VERSION == 302 || FW_VERSION == 303 || FW_VERSION == 310 || FW_VERSION == 311 || FW_VERSION == 330 || FW_VERSION == 340 || FW_VERSION == 350 || FW_VERSION == 351 || FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/savedata_utility_0068E4", _ZN5VWStr6AssignEPKt);
 #else
-void VWStr::Assign(const u16 *s) {
+VWStr &VWStr::Assign(const u16 *s) {
     s32 n;
 
     n = 0;
     if (s != NULL) {
         n = sce_paf_private_wcslen((s32) s);
     }
-    Assign(s, n);
+    return Assign(s, n);
 }
 #endif
 

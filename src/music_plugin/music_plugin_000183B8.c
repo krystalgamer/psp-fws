@@ -89,7 +89,7 @@ void func_00018710(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
-s32 func_0001871C(void) {
-    return func_00018CB4();
+void func_0001871C(void *arg0) {
+    func_00018CB4(arg0);
 }
 #endif

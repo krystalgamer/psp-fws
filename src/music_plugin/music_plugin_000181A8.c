@@ -58,7 +58,7 @@ void func_00018274(s32 arg0) {
 }
 
 void func_00018290(s32 arg0) {
-    func_0001871C();
+    func_0001871C((void *) arg0);
 }
 
 extern "C" MusicListIter *func_000182AC(MusicListIter *ret, MusicList *list, MusicListIter *first, MusicListIter *last) {

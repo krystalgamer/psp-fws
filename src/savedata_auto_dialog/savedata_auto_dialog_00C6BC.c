@@ -16,9 +16,6 @@ template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef();
 template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000C6BC);
-
-#if FW_VERSION == 100
 struct WStr3AAC {
     char *buf;
     s32 len;
@@ -35,7 +32,8 @@ struct WgtC82C {
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
     virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v24(); virtual void v25(); virtual void v26();
+    virtual s32 v6C(u32, bool);
     virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
     virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
@@ -43,13 +41,37 @@ struct WgtC82C {
     virtual s32 vB0(const WStr3AAC &, u32);
 };
 struct SubC82C {
-    u8 pad0[0x38];
+    u8 pad0[0x30];
+    SuKeyTable *unk30;
+    s32 unk34;
     WgtC82C *unk38;
 };
 struct ObjC82C {
     s32 unk0;
     SubC82C *unk4;
 };
+void func_0000C6BC(s32 a0, s32 a1) {
+    ObjC82C *arg0 = (ObjC82C *)a0;
+    paf::PhWidget *arg1 = (paf::PhWidget *)a1;
+    if (__builtin_expect(arg1 == 0, 0)) return;
+    const char *n;
+    WgtC82C *w;
+    n = (const char *)func_0000C5D0(arg0->unk4->unk30, 5);
+    if (n != 0) {
+        w = (WgtC82C *)arg1->FindChild(n, 0);
+        if (w != 0) w->vB0(WStr3AAC(0), 0);
+    }
+    n = (const char *)func_0000C5D0(arg0->unk4->unk30, 7);
+    if (n != 0) {
+        w = (WgtC82C *)arg1->FindChild(n, 0);
+        if (w != 0) w->vB0(WStr3AAC(0), 0);
+    }
+    n = (const char *)func_0000C5D0(arg0->unk4->unk30, 6);
+    if (n != 0) {
+        w = (WgtC82C *)arg1->FindChild(n, 0);
+        if (w != 0) w->vB0(WStr3AAC(0), 0);
+    }
+}
 extern "C" s32 func_0000C904(s32, s32);
 s32 func_0000C82C(s32 a0, s32 a1, s32 arg2) {
     ObjC82C *arg0 = (ObjC82C *)a0;
@@ -63,9 +85,6 @@ s32 func_0000C82C(s32 a0, s32 a1, s32 arg2) {
     }
     return func_0000C904(a0, a1);
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000C82C);
-#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000C904);
 
@@ -284,9 +303,48 @@ void func_0000DC6C(s32 arg0, void **arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000DE84);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000E0B4);
+extern const char D_0001FF7C[];
+extern const char D_0001FF94[];
+struct VwE0B4 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8();
+    virtual M2C_UNK *v24();
+};
+struct ObjE0B4 {
+    u8 pad0[0x1C];
+    VwE0B4 *unk1C;
+    u8 pad20[0x18];
+    WgtC82C *unk38;
+    u8 pad3C[0x14];
+    u8 unk50;
+};
+struct ParamE0B4 {
+    u8 pad0[0x10];
+    s32 unk10;
+    u8 pad14[0xA1C];
+    u8 unkA30;
+};
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000E180);
+extern "C" s32 func_0000E0B4(ObjE0B4 *arg0, ParamE0B4 *arg1, s32 arg2) {
+    if (arg1->unk10 != 2) return 0;
+    arg0->unk38->v6C((arg2 << 16) | 0x30, true);
+    WgtC82C *w = arg0->unk38;
+    const u16 *t = (const u16 *)scePaf_BB3CBD19(arg0->unk1C->v24(), (s32)D_0001FF7C, -1);
+    w->vB0(WStr3AAC(t), (arg2 << 16) | 4);
+    return 1;
+}
+
+extern "C" s32 func_0000E180(ObjE0B4 *arg0, ParamE0B4 *arg1, s32 arg2) {
+    if (arg0->unk50 != 0 && arg1->unkA30 != 0 && arg0->unk50 < arg1->unkA30) {
+        arg0->unk38->v6C((arg2 << 16) | 0x30, true);
+        WgtC82C *w = arg0->unk38;
+        const u16 *t = (const u16 *)scePaf_BB3CBD19(arg0->unk1C->v24(), (s32)D_0001FF94, -1);
+        w->vB0(WStr3AAC(t), (arg2 << 16) | 4);
+        return 1;
+    }
+    return 0;
+}
 
 Arr_0000E254::Arr_0000E254(const VAlloc &) : data(NULL), count(0), capacity(0) {
 }

@@ -11,8 +11,6 @@ template <> void paf::SurfaceRCPtr<Rc_00011718>::AddRef();
 template <> paf::SurfaceRCPtr<Rc_00011718>::SurfaceRCPtr(Rc_00011718 *p);
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000FC10);
-
 struct WStr20C4 {
     char *buf;
     s32 len;
@@ -29,7 +27,8 @@ struct WgtFD8C {
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
     virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v24(); virtual void v25(); virtual void v26();
+    virtual s32 v6C(u32, bool);
     virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
     virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
@@ -37,13 +36,35 @@ struct WgtFD8C {
     virtual s32 vB0(const WStr20C4 &, u32);
 };
 struct SubFD8C {
-    u8 pad0[0x38];
+    u8 pad0[0x30];
+    SuKeyTable *unk30;
+    s32 unk34;
     WgtFD8C *unk38;
 };
 struct ObjFD8C {
     s32 unk0;
     SubFD8C *unk4;
 };
+extern "C" void func_0000FC10(ObjFD8C *arg0, paf::PhWidget *arg1) {
+    if (arg1 == 0) return;
+    const char *n;
+    WgtFD8C *w;
+    n = (const char *)func_0000FB1C(arg0->unk4->unk30, 5);
+    if (n != 0) {
+        w = (WgtFD8C *)arg1->FindChild(n, 0);
+        if (w != 0) w->vB0(WStr20C4(0), 0);
+    }
+    n = (const char *)func_0000FB1C(arg0->unk4->unk30, 7);
+    if (n != 0) {
+        w = (WgtFD8C *)arg1->FindChild(n, 0);
+        if (w != 0) w->vB0(WStr20C4(0), 0);
+    }
+    n = (const char *)func_0000FB1C(arg0->unk4->unk30, 6);
+    if (n != 0) {
+        w = (WgtFD8C *)arg1->FindChild(n, 0);
+        if (w != 0) w->vB0(WStr20C4(0), 0);
+    }
+}
 extern "C" s32 func_0000FE74(s32, s32);
 s32 func_0000FD8C(s32 a0, s32 a1, s32 arg2) {
     ObjFD8C *arg0 = (ObjFD8C *)a0;
@@ -311,9 +332,48 @@ void func_0000E8B8(s32 arg0, void **arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000EAD0);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_00010C74);
+extern const char D_00021184[];
+extern const char D_0002119C[];
+struct Vw10C74 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8();
+    virtual M2C_UNK *v24();
+};
+struct Obj10C74 {
+    u8 pad0[0x1C];
+    Vw10C74 *unk1C;
+    u8 pad20[0x18];
+    WgtFD8C *unk38;
+    u8 pad3C[0x14];
+    u8 unk50;
+};
+struct Param10C74 {
+    u8 pad0[0x10];
+    s32 unk10;
+    u8 pad14[0xA1C];
+    u8 unkA30;
+};
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000EDCC);
+extern "C" s32 func_00010C74(Obj10C74 *arg0, Param10C74 *arg1, s32 arg2) {
+    if (arg1->unk10 != 2) return 0;
+    arg0->unk38->v6C((arg2 << 16) | 0x30, true);
+    WgtFD8C *w = arg0->unk38;
+    const u16 *t = (const u16 *)scePaf_BB3CBD19(arg0->unk1C->v24(), (s32)D_00021184, -1);
+    w->vB0(WStr20C4(t), (arg2 << 16) | 4);
+    return 1;
+}
+
+extern "C" s32 func_0000EDCC(Obj10C74 *arg0, Param10C74 *arg1, s32 arg2) {
+    if (arg0->unk50 != 0 && arg1->unkA30 != 0 && arg0->unk50 < arg1->unkA30) {
+        arg0->unk38->v6C((arg2 << 16) | 0x30, true);
+        WgtFD8C *w = arg0->unk38;
+        const u16 *t = (const u16 *)scePaf_BB3CBD19(arg0->unk1C->v24(), (s32)D_0002119C, -1);
+        w->vB0(WStr20C4(t), (arg2 << 16) | 4);
+        return 1;
+    }
+    return 0;
+}
 
 Arr_00011180::Arr_00011180(const VAlloc &) : data(NULL), count(0), capacity(0) {
 }
