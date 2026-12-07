@@ -300,14 +300,79 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_00017A58);
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+struct LkPageActivate { s32 state; LkPageActivate(s32 s) { state = s; } ~LkPageActivate() { sceKernelResumeDispatchThread(state); } };
+
+extern "C" s32 func_00017B24(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
+    PSJSValueImpl *impl = self->impl;
+    s32 o;
+    if (impl != 0 && impl->type == 9) {
+        o = (s32) impl->obj;
+    } else {
+        o = 0;
+    }
+    {
+        s32 t0 = sceKernelSuspendDispatchThread();
+        s32 k = *(s32 *) (o + 0x1C);
+        LkPageActivate lock(t0);
+        s32 *r = (s32 *) func_0003F340(k);
+        paf::PhWidget *w = (paf::PhWidget *) *r;
+        if (w != 0) {
+            w->SetFocus(0, 0);
+        }
+    }
+    *ret = *self;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_016744", func_00017B24);
+#endif
 #endif
 
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_016744", func_00018328);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000183FC(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
+    float v[4];
+    v[0] = 0.0f;
+    v[1] = 0.0f;
+    v[2] = 1.0f;
+    v[3] = 1.0f;
+    if (argc > 0) {
+        v[0] = ((PSJSValue const *) (argv))->ToFloat();
+        if (argc >= 2) {
+            v[1] = ((PSJSValue const *) (argv + 1))->ToFloat();
+            if (argc >= 3) {
+                v[2] = ((PSJSValue const *) (argv + 2))->ToFloat();
+                if (argc >= 4) {
+                    v[3] = ((PSJSValue const *) (argv + 3))->ToFloat();
+                }
+            }
+        }
+    }
+    PSJSValueImpl *impl = self->impl;
+    s32 o = 0;
+    if (impl != 0 && impl->type == 9) {
+        o = (s32) impl->obj;
+    }
+    {
+        s32 t0 = sceKernelSuspendDispatchThread();
+        s32 k = *(s32 *) (o + 0x1C);
+        LkPageActivate lock(t0);
+        s32 *r = (s32 *) func_0003F340(k);
+        paf::PhWidget *w = (paf::PhWidget *) *r;
+        if (w != 0) {
+            w->vfunc74(0x17, *(vec4 const *) v);
+        }
+    }
+    *ret = *self;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_016744", func_000183FC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_016744", func_00018510);
 

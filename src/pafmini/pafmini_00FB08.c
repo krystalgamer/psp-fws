@@ -1503,9 +1503,72 @@ INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_000171E4);
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00017314);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00017440(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
+    PSJSValueImpl *impl = self->impl;
+    s32 o;
+    if (impl != 0 && impl->type == 9) {
+        o = (s32) impl->obj;
+    } else {
+        o = 0;
+    }
+    {
+        s32 t0 = sceKernelSuspendDispatchThread();
+        s32 k = *(s32 *) (o + 0x1C);
+        LkPageActivate lock(t0);
+        s32 *r = (s32 *) func_0000ED54(k);
+        paf::PhWidget *w = (paf::PhWidget *) *r;
+        if (w != 0) {
+            w->SetFocus(0, 0);
+        }
+    }
+    *ret = *self;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00017440);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000174E0(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
+    float v[4];
+    v[0] = 0.0f;
+    v[1] = 0.0f;
+    v[2] = 1.0f;
+    v[3] = 1.0f;
+    if (argc > 0) {
+        v[0] = ((PSJSValue const *) (argv))->ToFloat();
+        if (argc >= 2) {
+            v[1] = ((PSJSValue const *) (argv + 1))->ToFloat();
+            if (argc >= 3) {
+                v[2] = ((PSJSValue const *) (argv + 2))->ToFloat();
+                if (argc >= 4) {
+                    v[3] = ((PSJSValue const *) (argv + 3))->ToFloat();
+                }
+            }
+        }
+    }
+    PSJSValueImpl *impl = self->impl;
+    s32 o = 0;
+    if (impl != 0 && impl->type == 9) {
+        o = (s32) impl->obj;
+    }
+    {
+        s32 t0 = sceKernelSuspendDispatchThread();
+        s32 k = *(s32 *) (o + 0x1C);
+        LkPageActivate lock(t0);
+        s32 *r = (s32 *) func_0000ED54(k);
+        paf::PhWidget *w = (paf::PhWidget *) *r;
+        if (w != 0) {
+            w->vfunc74(0x17, *(vec4 const *) v);
+        }
+    }
+    *ret = *self;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_000174E0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_000175F0);
 
@@ -2759,7 +2822,18 @@ extern "C" int func_000223D4(char *p, int *n, void *out) {
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0002243C);
+extern "C" void func_0002243C(char *p, int *n, PSJSValue const *v) {
+    char *ctx = ((char **) p)[6];
+    if (__builtin_expect(n[0] == (*(int **) ctx)[0xB4 / 4], 1)) {
+        s32 i = v->ToInt32();
+        u8 *arr = (u8 *) p + 0x1C;
+        if (i >= 0 && i != *(s32 *) (arr + 4)) {
+            func_00021358(arr, i);
+        }
+    } else {
+        ((PSJSObject *) p)->PSJSObject::SetAttr(*(psjsname const *) n, *v);
+    }
+}
 
 extern "C" void func_000224AC(int *p, int *n);
 
