@@ -362,7 +362,19 @@ void func_00050144(struct Unk_func_00050144_0 *arg0, struct Unk_func_00050144_1 
 
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00066EB8);
 
+#if FW_VERSION == 100
+extern "C" void func_00066F64(char *self, s32 which) {
+    PafSemaLock lock((s32 *)(*(char **)self + 0x18C));
+    u8 **slot = (u8 **)(self + 0x14);
+    if (which != 0) {
+        slot = (u8 **)(self + 0x18);
+    }
+    Slot_4EB9C_Free(*slot);
+    *slot = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00066F64);
+#endif
 
 s32 func_00050290(struct Unk_func_0004F5D4_0 *arg0, s32 arg1) {
     s32 var_v1;
