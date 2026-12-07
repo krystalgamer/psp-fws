@@ -10959,7 +10959,11 @@ void sce_paf_private_free2(void *, ...);
 M2C_UNK sce_paf_private_fseek(s32, M2C_UNK, M2C_UNK);
 s32 sce_paf_private_ftell(s32);
 #ifdef __cplusplus
+#if FW_VERSION == 100
+s32 sce_paf_private_fwrite(void *, s32, s32, void *);
+#else
 M2C_UNK sce_paf_private_fwrite(...);
+#endif
 #endif
 M2C_UNK sce_paf_private_getheaparea1(void *, s32 *);
 M2C_UNK sce_paf_private_getheaparea2(void *, s32 *);

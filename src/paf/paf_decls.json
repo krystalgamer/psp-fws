@@ -3293,7 +3293,7 @@
   "sce_paf_private_free2": "void sce_paf_private_free2(void *, ...);",
   "sce_paf_private_fseek": "M2C_UNK sce_paf_private_fseek(s32, M2C_UNK, M2C_UNK);",
   "sce_paf_private_ftell": "s32 sce_paf_private_ftell(s32);",
-  "sce_paf_private_fwrite": "#ifdef __cplusplus\nM2C_UNK sce_paf_private_fwrite(...);\n#endif",
+  "sce_paf_private_fwrite": "#ifdef __cplusplus\n#if FW_VERSION == 100\ns32 sce_paf_private_fwrite(void *, s32, s32, void *);\n#else\nM2C_UNK sce_paf_private_fwrite(...);\n#endif\n#endif",
   "sce_paf_private_getheaparea1": "M2C_UNK sce_paf_private_getheaparea1(void *, s32 *);",
   "sce_paf_private_getheaparea2": "M2C_UNK sce_paf_private_getheaparea2(void *, s32 *);",
   "sce_paf_private_longjmp": "M2C_UNK sce_paf_private_longjmp(void *, s32);",
