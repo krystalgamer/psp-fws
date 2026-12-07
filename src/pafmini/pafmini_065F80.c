@@ -1,6 +1,9 @@
 /* lang: c++ */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#if FW_VERSION == 100
+#define PAF_PHEVENT_INLINE_DTOR 1
+#endif
 #include "common.h"
 #include "pafmini_decls.h"
 
@@ -802,7 +805,25 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068A1C);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068B64);
 
+#if FW_VERSION == 100
+extern "C" void func_00068CE0(u8 *self) {
+    if (*(s32 *) (self + 0x348) != *(s32 *) (self + 0x344)) {
+        {
+            paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+            if (*(s32 *) (self + 0x348) != -1) {
+                ev.unkC = *(s32 *) (self + 0x348);
+                ((paf::PhHandler *) self)->DoCallBack(0x80006, &ev);
+            }
+            ev.unkC = *(s32 *) (self + 0x344);
+            ((paf::PhHandler *) self)->DoCallBack(0x80005, &ev);
+        }
+        *(s32 *) (self + 0x348) = *(s32 *) (self + 0x344);
+    }
+    ((paf::PhWidget *) self)->UpdateState();
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068CE0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068DC4);
 

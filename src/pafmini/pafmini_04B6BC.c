@@ -112,9 +112,18 @@ extern "C" void func_0004CDAC_s92(H_0004CDAC *t) {
     sce_paf_private_free2(h);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004CE04);
-
 struct Ss_4CE60 { u16 *d; s32 n; };
+extern "C" Ss_4CE60 *func_0000A928(Ss_4CE60 *t, const u16 *s, s32 n);
+extern "C" Ss_4CE60 *func_0004CE04(Ss_4CE60 *t, Ss_4CE60 *s, s32 start, s32 len) {
+    s32 unused[4];
+    if (len == -1) len = s->n - start;
+    u16 *p = s->d + start;
+    t->d = (u16 *) &D_000E6034;
+    t->n = 0;
+    func_0000A928(t, p, len);
+    return t;
+}
+
 extern "C" Ss_4CE60 *func_0004CE60(Ss_4CE60 *t, s32 pos, const u16 *s, s32 n);
 
 extern "C" Ss_4CE60 *func_0004CE60(Ss_4CE60 *t, s32 pos, const u16 *s, s32 n) {

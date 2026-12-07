@@ -211,9 +211,18 @@ void func_000D14EC(N88 **p) {
     hfree2(h);
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_CEE18", func_000D1544);
-
 struct Ss_4CE60 { u16 *d; s32 n; };
+extern "C" Ss_4CE60 *func_0000C4F0(Ss_4CE60 *t, const u16 *s, s32 n);
+extern "C" Ss_4CE60 *func_000D1544(Ss_4CE60 *t, Ss_4CE60 *s, s32 start, s32 len) {
+    s32 unused[4];
+    if (len == -1) len = s->n - start;
+    u16 *p = s->d + start;
+    t->d = (u16 *) &D_001ABCF4;
+    t->n = 0;
+    func_0000C4F0(t, p, len);
+    return t;
+}
+
 extern "C" Ss_4CE60 *func_000D15A0(Ss_4CE60 *t, s32 pos, const u16 *s, s32 n);
 
 extern "C" Ss_4CE60 *func_000D15A0(Ss_4CE60 *t, s32 pos, const u16 *s, s32 n) {

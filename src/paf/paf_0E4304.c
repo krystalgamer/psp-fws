@@ -1,6 +1,9 @@
 /* lang: c++ */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#if FW_VERSION == 100
+#define PAF_PHEVENT_INLINE_DTOR 1
+#endif
 #include "common.h"
 #include "paf_decls.h"
 
@@ -616,7 +619,21 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E6D80);
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E6E18);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000E700C(char *self, s32 idx) {
+    if (*(u8 *) (self + 0x330) == 0) return -1;
+    if (idx < 0) return -1;
+    if (idx >= *(s32 *) (self + 0x338)) return -1;
+    if (idx >= *(s32 *) (self + 0x344) && *(s32 *) (self + 0x348) >= idx) {
+        paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+        ev.unkC = idx;
+        ((paf::PhHandler *) self)->DoCallBack(0x80001, &ev);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E700C);
+#endif
 
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf6PhList10SetItemNumEi);

@@ -2422,7 +2422,23 @@ INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107FE0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009ED0C);
+struct Obj_9ED0C {
+    void *arg;
+    char pad[0xC];
+    void (*cb)(void *, void *);
+    char pad2[0x30];
+    void *cbdata;
+};
+
+s32 func_0009ED0C(s32 self) {
+    Obj_9ED0C *o = (Obj_9ED0C *) self;
+    if (o == 0) return 0x80460002;
+    func_000A07F0(o);
+    if (o->cbdata != 0) {
+        o->cb(o->arg, o->cbdata);
+    }
+    return func_000A0854((s32 *) o);
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009ED68);
 

@@ -670,9 +670,15 @@ void func_000CD02C(void) {
     func_000D5CE4();
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000CD048);
-
 extern "C" void func_000C34F0(void *);
+
+extern "C" void func_000CD048(u32 type, u32 a, u32 b, u32 c, u32 d) {
+    char buf[sizeof(paf::PhEvent)];
+    paf::PhEvent *ev = new (buf) paf::PhEvent(type, 0x100000, 0, 0, 0, 0, 0);
+    ev->unk8 = (a & 0xF) << 20 | (b & 0xF) << 16 | (c & 0xFF) << 8 | (d & 0xFF);
+    func_000C34F0(ev);
+}
+
 extern "C" void func_000CD0E4(u32 a, s32 b, s32 c, s32 d);
 
 void func_000CD0E4(u32 a, s32 b, s32 c, s32 d) {
@@ -850,7 +856,18 @@ void func_000CE03C(void *arg0) {
     _ZdlPv(arg0);
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000CE0A8);
+extern "C" s32 func_000D5494(void *, void *);
+
+void func_000CE0A8(void *self) {
+    u8 *o = (u8 *) self;
+    if (o) {
+        *(bool *) (o + 0x188) = true;
+        void *g = D_001397E4;
+        if (g == 0 || func_000D5494(g, o)) {
+            (*(void (***)(void *)) o)[1](o);
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_00074AF8);
 #endif
