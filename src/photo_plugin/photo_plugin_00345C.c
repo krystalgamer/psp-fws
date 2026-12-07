@@ -84,7 +84,25 @@ VStrN func_0000394C(const VStr *s, s32 pos, s32 n) {
     return VStrN(s->buf + pos, n);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_0000372C);
+s32 func_0000372C(const VStr *str, const char *s, u32 pos, u32 n)
+{
+    if (n == 0 && pos <= (u32) str->len) {
+        return pos;
+    }
+    u32 rem = str->len - pos;
+    if ((pos < (u32) str->len) & (rem >= n)) {
+        const char *p = str->buf + pos;
+        const char *q;
+        while (rem != 0 && (q = sce_paf_private_strchr(p, s[0])) != 0) {
+            if (sce_paf_private_strncmp(q, s, n) == 0) {
+                return q - str->buf;
+            }
+            rem = rem + (p - q) - 1;
+            p = q + 1;
+        }
+    }
+    return -1;
+}
 
 template <> void paf::SurfaceRCPtr<Rc_00003814>::AddRef() {
     if (this->ptr != 0) {
