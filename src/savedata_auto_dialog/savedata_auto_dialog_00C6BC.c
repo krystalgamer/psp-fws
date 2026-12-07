@@ -86,7 +86,31 @@ s32 func_0000C82C(s32 a0, s32 a1, s32 arg2) {
     return func_0000C904(a0, a1);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0000C904(s32 a0, s32 a1) {
+    ObjC82C *arg0 = (ObjC82C *)a0;
+    paf::PhWidget *arg1 = (paf::PhWidget *)a1;
+    const char *n;
+    WgtC82C *w;
+    n = (const char *)func_0000C5D0(arg0->unk4->unk30, 2);
+    if (n != 0) {
+        w = (WgtC82C *)arg1->FindChild(n, 0);
+        if (w != 0) w->vB0(WStr3AAC(0), 0);
+    }
+    n = (const char *)func_0000C5D0(arg0->unk4->unk30, 3);
+    if (n != 0) {
+        w = (WgtC82C *)arg1->FindChild(n, 0);
+        if (w != 0) w->vB0(WStr3AAC(0), 0);
+    }
+    n = (const char *)func_0000C5D0(arg0->unk4->unk30, 4);
+    if (n != 0) {
+        w = (WgtC82C *)arg1->FindChild(n, 0);
+        if (w != 0) w->vB0(WStr3AAC(0), 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000C904);
+#endif
 
 void func_0000CA7C(s32) {
     void *sp0;
