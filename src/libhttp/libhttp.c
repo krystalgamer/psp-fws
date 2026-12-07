@@ -4819,7 +4819,88 @@ void func_00009E68(SceHttpsUnkGroup *g) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+int func_00009EE0(void *cookie) {
+    SceHttpsUnkGroup *cur = D_0000E0A0;
+    SceHttpsUnkGroup *prev = NULL;
+    SceHttpsUnkItem *prev_item = NULL;
+    int found = 0;
+    int ret = 0;
+
+    if (cookie == NULL)
+        return 0;
+    while (1) {
+        if (cur == NULL)
+            break;
+        if (func_0000BC98(cur->buf0C, (const char *)((SceHttpsUnkItem *)cookie)->buf[2]) == 0) {
+            found = 1;
+            break;
+        }
+        prev = cur;
+        cur = cur->next;
+    }
+    if (found == 1) {
+        SceHttpsUnkItem *it;
+        if (cur->items == NULL) {
+            cur->items = (SceHttpsUnkItem *)cookie;
+            goto end;
+        }
+        it = cur->items;
+        while (it != NULL) {
+            SceHttpsUnkItem *c = (SceHttpsUnkItem *)cookie;
+            while (c != NULL) {
+                if (func_0000BC98((const char *)c->buf[0], (const char *)it->buf[0]) == 0) {
+                    SceHttpsUnkItem *del;
+                    if (prev_item == NULL)
+                        cur->items = it->next;
+                    else
+                        prev_item->next = it->next;
+                    del = it;
+                    it = it->next;
+                    func_00009DA0(del);
+                    _sceHttpFreeInternal(del);
+                    if (it == NULL)
+                        break;
+                }
+                c = c->next;
+            }
+            prev_item = it;
+            if (it == NULL)
+                goto set_head;
+            it = it->next;
+        }
+        prev_item->next = (SceHttpsUnkItem *)cookie;
+        goto end;
+set_head:
+        cur->items = (SceHttpsUnkItem *)cookie;
+    } else {
+        SceHttpsUnkGroup *g = _sceHttpMallocInternal(0x20);
+        if (g == NULL) {
+            ret = 0x80431022;
+            goto end;
+        }
+        memset(g, 0, 0x20);
+        g->buf0C = _sceHttpMallocInternal(func_0000BE38((const char *)((SceHttpsUnkItem *)cookie)->buf[2]) + 1);
+        if (g->buf0C == NULL) {
+            ret = 0x80431022;
+            goto end;
+        }
+        func_0000C0DC(g->buf0C, (const char *)((SceHttpsUnkItem *)cookie)->buf[2]);
+        g->items = (SceHttpsUnkItem *)cookie;
+        g->prev = cur;
+        if (prev == NULL) {
+            D_0000E0A0 = g;
+        } else {
+            prev->next = g;
+            g->prev = prev;
+        }
+    }
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", func_00009EE0);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

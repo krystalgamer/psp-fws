@@ -608,7 +608,7 @@ typedef struct SceHttpsUnkItem {
 } SceHttpsUnkItem;
 typedef struct SceHttpsUnkGroup {
     struct SceHttpsUnkGroup *next; /* 0x00 */
-    s32 unk04;
+    struct SceHttpsUnkGroup *prev; /* 0x04 */
     SceHttpsUnkItem *items; /* 0x08 */
     char *buf0C;            /* 0x0C domain */
 } SceHttpsUnkGroup;
