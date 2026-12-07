@@ -136,7 +136,7 @@ INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0018EC2C);
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0018EC50);
 #endif
 
-#if FW_VERSION < 200
+#if FW_VERSION < 200 && FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F610);
 #endif
 
@@ -178,7 +178,113 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN14Class_0019B2A8D1Ev);
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN14Class_0019B2A8D0Ev);
 
+#if FW_VERSION == 100
+extern "C" s32 func_000F0684(u8 *self, u8 *ev) {
+    ((paf::PhHandler *) self)->HandleKeycodeEvent((paf::PhEvent *) ev);
+    if (*(u16 *) (ev + 4) == 0x11) {
+        u32 k = *(u32 *) (ev + 8);
+        switch (k & 0xFF) {
+        case 1:
+            if (*(s32 *) (self + 0x1EC) != 5) {
+                *(u8 *) (self + 0x334) = 1;
+                break;
+            }
+            if (*(s32 *) (self + 0x344) < *(s32 *) (self + 0x340)) {
+                ((paf::PhHandler *) self)->DoCallBack(0x80009, (paf::PhEvent *) ev);
+                ((paf::PhSpin *) self)->ChangeSelected(*(s32 *) (self + 0x344) + 1, -1);
+                break;
+            }
+            if (*(u8 *) (self + 0x330) == 0) {
+                break;
+            }
+            ((paf::PhHandler *) self)->DoCallBack(0x80009, (paf::PhEvent *) ev);
+            ((paf::PhSpin *) self)->ChangeSelected(*(s32 *) (self + 0x338), -1);
+            break;
+        case 2:
+            if (*(s32 *) (self + 0x1EC) != 5) {
+                *(u8 *) (self + 0x334) = 1;
+                break;
+            }
+            if (*(s32 *) (self + 0x344) > *(s32 *) (self + 0x338)) {
+                ((paf::PhHandler *) self)->DoCallBack(0x80009, (paf::PhEvent *) ev);
+                ((paf::PhSpin *) self)->ChangeSelected(*(s32 *) (self + 0x344) - 1, 1);
+                break;
+            }
+            if (*(u8 *) (self + 0x330) == 0) {
+                break;
+            }
+            ((paf::PhHandler *) self)->DoCallBack(0x80009, (paf::PhEvent *) ev);
+            ((paf::PhSpin *) self)->ChangeSelected(*(s32 *) (self + 0x340), 1);
+            break;
+        case 3:
+        case 4:
+            if (*(s32 *) (self + 0x1EC) == 5) {
+                *(u8 *) (self + 0x334) = 1;
+            }
+            break;
+        case 26:
+            if ((k >> 8) & 0x80) {
+                break;
+            }
+            ((paf::PhHandler *) self)->DoCallBack(0x80007, (paf::PhEvent *) ev);
+            if (*(s32 *) (self + 0x1EC) == 5) {
+                *(s32 *) (ev + 0xC) = *(s32 *) (self + 0x344);
+                ((paf::PhHandler *) self)->DoCallBack(0x80002, (paf::PhEvent *) ev);
+                if (*(u8 *) (self + 0x331) != 0) {
+                    (*(void (***)(u8 *, s32)) self)[0x64 / 4](self, 6);
+                }
+            } else if (*(s32 *) (self + 0x1EC) == 6) {
+                *(s32 *) (ev + 0xC) = *(s32 *) (self + 0x344);
+                ((paf::PhHandler *) self)->DoCallBack(0x80001, (paf::PhEvent *) ev);
+                if (*(u8 *) (self + 0x331) != 0) {
+                    (*(void (***)(u8 *, s32)) self)[0x64 / 4](self, 5);
+                }
+            }
+            break;
+        case 27:
+            if ((k >> 8) & 0x80) {
+                break;
+            }
+            ((paf::PhHandler *) self)->DoCallBack(0x80008, (paf::PhEvent *) ev);
+            if (*(s32 *) (self + 0x1EC) == 5) {
+                *(s32 *) (ev + 0xC) = *(s32 *) (self + 0x344);
+                ((paf::PhHandler *) self)->DoCallBack(0x80003, (paf::PhEvent *) ev);
+                if (*(u8 *) (self + 0x331) != 0) {
+                    (*(void (***)(u8 *, s32)) self)[0x64 / 4](self, 6);
+                }
+            }
+            break;
+        case 0:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+        case 14:
+        case 15:
+        case 16:
+        case 17:
+        case 18:
+        case 19:
+        case 20:
+        case 21:
+        case 22:
+        case 23:
+        case 24:
+        case 25:
+        default:
+            break;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0684);
+#endif
 
 s32 func_000F0920(struct Unk_func_000E4F0C_0 *arg0, struct Unk_func_000E4F0C_1 *arg1) {
     if (((u32) (arg1->unk8 - 1) >= 4U) || (arg0->unk331 == 0) || (arg0->unk1EC != 5)) {
@@ -444,8 +550,49 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00095068);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F710);
-
+struct FlagComp { s32 f0; unsigned long f4; };
+extern "C" s32 _ZN3paf8PhWidget10SetTextureERKNS_12SurfaceRCPtrINS_7SurfaceEEEi(u8 *, s32 *, s32);
+extern "C" s32 func_000F13B0(u8 *self, s32 *v, s32 id) {
+    switch ((u16) id) {
+    case 2:
+        { FlagComp *c = (FlagComp *) (self + 0x370); c->f4 |= 0x8000; }
+        func_0000C8BC((s32) (self + 0x3D4), *v);
+        { FlagComp *c = (FlagComp *) (self + 0x4F0); c->f4 |= 0x8000; }
+        func_0000C8BC((s32) (self + 0x554), *v);
+        return 0;
+    case 0:
+    case 1:
+    default:
+        return _ZN3paf8PhWidget10SetTextureERKNS_12SurfaceRCPtrINS_7SurfaceEEEi(self, v, id);
+    case 3:
+        { FlagComp *c = (FlagComp *) (self + 0x430); c->f4 |= 0x8000; }
+        func_0000C8BC((s32) (self + 0x494), *v);
+        { FlagComp *c = (FlagComp *) (self + 0x5B0); c->f4 |= 0x8000; }
+        func_0000C8BC((s32) (self + 0x614), *v);
+        return 0;
+    case 4:
+        { FlagComp *c = (FlagComp *) (self + 0x370); c->f4 |= 0x8000; }
+        func_0000C8BC((s32) (self + 0x3D4), *v);
+        return 0;
+    case 5:
+        { FlagComp *c = (FlagComp *) (self + 0x430); c->f4 |= 0x8000; }
+        func_0000C8BC((s32) (self + 0x494), *v);
+        return 0;
+    case 6:
+        { FlagComp *c = (FlagComp *) (self + 0x4F0); c->f4 |= 0x8000; }
+        func_0000C8BC((s32) (self + 0x554), *v);
+        return 0;
+    case 7:
+        { FlagComp *c = (FlagComp *) (self + 0x5B0); c->f4 |= 0x8000; }
+        func_0000C8BC((s32) (self + 0x614), *v);
+        return 0;
+    case 8: {
+        void *o = *(void **) (self + 0x670);
+        return (*(s32 (***)(void *, s32 *, s32)) o)[0xA8 / 4](o, v, 0);
+    }
+    }
+}
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F734);
 
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F738);
@@ -468,7 +615,7 @@ INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F758);
 
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F75C);
 #endif
-
+#else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F13B0);
 
 #if FW_VERSION < 200
@@ -483,6 +630,7 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00095190);
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000951A4);
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000951B8);
+#endif
 #endif
 
 #if FW_VERSION == 100
