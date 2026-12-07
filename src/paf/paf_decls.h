@@ -9748,7 +9748,11 @@ s32 func_000F4EDC(s32 arg0, s32 arg1);
 void func_000F4EE8(s32 arg0, s32 arg1);
 s32 func_000F4F08(void);
 void func_000F514C(s32 arg0, s16 arg1);
+#if FW_VERSION == 100
+u8 *func_000F5190(u8 *, u8, u8);
+#else
 M2C_UNK func_000F5190(s32, u8, M2C_UNK);
+#endif
 s32 func_000F5210(s16 arg0);
 s16 func_000F5290(u16 arg0);
 s32 func_000F52F0(s16 arg0, u8 arg1, u8 arg2);
