@@ -8,7 +8,28 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003B4CC);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" s32 func_0003B51C(void *self, void *out) {
+    u8 *a = (u8 *) self;
+    u8 *o = (u8 *) out;
+    u8 *p;
+    if (*(s32 *) (a + 0x10) != 0x76696465) return 4;
+    *(s32 *) o = *(s32 *) (a + 4);
+    *(s32 *) (o + 4) = 0;
+    *(s32 *) (o + 8) = *(s32 *) (a + 0x14);
+    p = *(u8 **) (a + 0x20);
+    *(s32 *) (o + 0xC) = *(s32 *) (p + 4);
+    *(u16 *) (o + 0x18) = *(u16 *) (p + 0x10);
+    *(s32 *) (o + 0x10) = *(s32 *) (p + 0x14);
+    *(u16 *) (o + 0x1A) = *(u16 *) (p + 0x12);
+    *(s32 *) (o + 0x14) = *(s32 *) (p + 0x18);
+    func_0003A288((s32) (o + 0x1C), (s32) (p + 0x22), 0x20);
+    *(u16 *) (o + 0x3C) = *(u16 *) (p + 0x42);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003B51C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0003B51C(void *, void *);
@@ -698,7 +719,7 @@ void func_0003F614(struct Unk_func_0003F614_0 *arg0, s32 arg1) {
 
 #if FW_VERSION < 280
 #if FW_VERSION == 100
-extern "C" void func_00040068(void *, u32, s32 *);
+extern "C" s32 func_00040068(void *, u32, s32 *);
 struct O3F74C { s32 f0; u8 pad4[6]; u8 bA; u8 bB; u32 nC; s32 w10; s32 w14; };
 extern "C" void func_0003F74C(s32 *a0, s32 a1) {
     O3F74C *o = (O3F74C *)a0;
@@ -1019,7 +1040,17 @@ s32 *func_00040020(void *a, u32 n) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00040020);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00040068(void *self, u32 a1, s32 *out) {
+    if (func_0005CFDC(*(s32 *) ((u8 *) self + 0x1C), a1, 0, (s32) out) != 0) return 0x5001;
+    func_0005CFDC(*(s32 *) ((u8 *) self + 0x1C), a1, 1, (s32) (out + 1));
+    func_0005CFDC(*(s32 *) ((u8 *) self + 0x1C), a1, 2, (s32) (out + 2));
+    func_0005CFDC(*(s32 *) ((u8 *) self + 0x1C), a1, 3, (s32) (out + 3));
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00040068);
+#endif
 
 #if FW_VERSION == 100
 struct LNode_400FC {

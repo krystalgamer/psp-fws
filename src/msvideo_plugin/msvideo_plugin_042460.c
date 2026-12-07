@@ -851,7 +851,21 @@ extern "C" s32 func_0004AF50(s32 self, u32 idx, s32 a2, s32 a3) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004AF50);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0004B068(...);
+struct O4AFE0 { u8 pad[0x34]; u32 f34; };
+
+extern "C" s32 func_0004AFE0(s32 self, u32 idx, s32 a2, s32 a3) {
+    O4AFE0 *o = *(O4AFE0 **) (self + 0x108);
+    s32 sp0;
+    if (o == 0) return 7;
+    if (idx < o->f34) return 0x2009;
+    if (func_0004BE54(self, idx, a3) != 0) return 0x2009;
+    return func_0004B068(self, idx, a2, &sp0);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004AFE0);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004B068);
 #endif
