@@ -22,11 +22,4 @@ void func_0003DD94(void *arg0, s32 arg1, s32 arg2) {
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003DA10", func_0003DDC0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003DA10", func_0003DE7C);
-
-Class_0005F758::Class_0005F758() {
-    this->unk80 = 0;
-    this->unk58 = 3;
-}
 #endif
