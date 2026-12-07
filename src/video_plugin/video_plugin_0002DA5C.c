@@ -908,7 +908,25 @@ extern "C" void func_00032CB0(void *arg0, s32 arg1, void *arg2) {
     }
 }
 
+#if FW_VERSION == 100
+extern s32 D_00045998;
+extern "C" void func_00033C20(void *, s32, s32);
+struct Obj32D44 {
+    virtual s32 v0(s32);
+    u8 pad4[0x344];
+    s32 unk348;
+};
+extern "C" void func_00032D44(Obj32D44 *arg0, s32 arg1, paf::PhHandler *arg2) {
+    Obj32D44 *o = (arg0 != 0 && arg0->v0(D_00045998) != 0) ? arg0 : 0;
+    if (__builtin_expect((arg2 != 0) && (o != 0), 0)) {
+        func_00033C20(arg2, o->unk348, 0);
+        arg2->KillTimerCB(0x1000009);
+        arg2->KillTimerCB(0x100000A);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00032D44);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00032DE0);
 

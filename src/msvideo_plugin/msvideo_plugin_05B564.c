@@ -6070,7 +6070,33 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0006D10C);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" s32 func_0005CA10(u8 *arg0, u32 arg1, u8 *arg2, u32 *arg3, u8 *arg4) {
+    if (arg1 < 2) {
+        return 0x2003;
+    }
+    *arg3 = 0;
+    *arg4 = 0;
+    *arg2 = *arg0++;
+    arg1--;
+    (*arg4)++;
+    while (arg1 != 0) {
+        u8 b = *arg0++;
+        arg1--;
+        *arg3 = (*arg3 << 7) + (b & 0x7F);
+        (*arg4)++;
+        if ((b >> 7) == 0) {
+            return 0;
+        }
+        if (*arg4 == 5) {
+            return 0x2003;
+        }
+    }
+    return 0x2003;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005CA10);
+#endif
 
 s32 func_0005CAA0(struct Unk_func_0005CAA0_0 *arg0, s32 arg1) {
     arg0->unk0 = arg1;

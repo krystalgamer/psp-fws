@@ -1302,7 +1302,45 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B6CC);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+struct VAlloc7988 { ~VAlloc7988() {} };
+struct WStr6A14 {
+    char *buf;
+    s32 len;
+    s32 unk8;
+    WStr6A14(const u16 *t, const VAlloc7988 &a = VAlloc7988()) : buf(&PRX_ZERO), len(0) {
+        ((VWStr *)this)->Assign(t);
+    }
+    ~WStr6A14() { ((Str_00006A14 *)this)->~Str_00006A14(); }
+};
+struct Obj7988 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual s32 vB0(const WStr6A14 &, u32);
+};
+struct Param7988 {
+    s32 unk0, unk4, unk8, unkC;
+};
+extern "C" const u16 *func_00007A00(void *, s32);
+extern "C" void func_00007988(Obj7988 *arg0, Param7988 *arg1) {
+    s32 idx = arg1->unkC;
+    const u16 *t = func_00007A00(arg0, idx);
+    if (t != 0) {
+        arg0->vB0(WStr6A14(t), (idx << 16) | 0xC8);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00007988);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00007A00);
 
@@ -2821,7 +2859,48 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000BA60);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+namespace paf {
+class PhXmList : public PhWidget {
+public:
+    void Redraw(int);
+    void AnimIconPlay(int, float);
+    void AnimIconStop(int);
+    void SetLabelAlpha(float, float, float);
+    void SetOtherItemAlpha(float, float, float);
+    void FocusIn(float);
+    void ItemScale(int, vec4 const &, float, float);
+    u8 pad[0x330 - sizeof(PhWidget)];
+    s32 unk330;
+    u8 pad2[8];
+    s32 unk33C;
+    s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
+};
+}
+extern "C" void func_0000BD10(void *, f32);
+struct ObjBB50 {
+    u8 pad0[0x28];
+    paf::PhXmList *unk28;
+    s32 unk2C;
+    s32 unk30;
+    u8 unk34;
+};
+extern "C" void func_0000BB50(ObjBB50 *arg0, u8 arg1) {
+    arg0->unk34 = arg1;
+    if (arg0->unk28 != 0) {
+        arg0->unk28->Redraw(arg0->unk30);
+        if (arg1 != 0) {
+            arg0->unk28->AnimIconPlay(arg0->unk30, 0.5f);
+        } else {
+            arg0->unk28->AnimIconStop(arg0->unk30);
+            arg0->unk30 = -1;
+        }
+    }
+    func_0000BD10(arg0, 0.0f);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000BB50);
+#endif
 #endif
 
 #if FW_VERSION < 260
@@ -3137,7 +3216,27 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D504);
 #if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D59C);
 
+#if FW_VERSION == 100
+extern "C" void func_0000BE28(void *, f32);
+struct ObjD698 {
+    u8 pad0[0x28];
+    paf::PhXmList *unk28;
+    u8 pad2C[9];
+    u8 unk35;
+};
+M2C_UNK func_0000D698(s32 a0) {
+    ObjD698 *arg0 = (ObjD698 *)a0;
+    arg0->unk35 = 0;
+    func_0000BE28(arg0, 200.0f);
+    if (arg0->unk28 != 0) {
+        arg0->unk28->SetLabelAlpha(1.0f, 200.0f, 0.0f);
+        arg0->unk28->SetOtherItemAlpha(1.0f, 1.0f, 0.0f);
+        arg0->unk28->FocusIn(0.0f);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D698);
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -3179,17 +3278,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D7B8);
 #endif
 
 #if FW_VERSION == 100
-namespace paf {
-class PhXmList : public PhWidget {
-public:
-    void ItemScale(int, vec4 const &, float, float);
-    u8 pad[0x330 - sizeof(PhWidget)];
-    s32 unk330;
-    u8 pad2[8];
-    s32 unk33C;
-    s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
-};
-}
 struct O0D820 { u8 p[0x28]; paf::PhXmList *w28; };
 
 extern "C" void func_0000D820(O0D820 *o, float f) {
@@ -4168,7 +4256,34 @@ extern "C" s32 func_0000D79C(paf::PhWidget *self, paf::PhEvent *ev) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D79C);
 #endif
 
+#if FW_VERSION == 100
+struct ObjD8B0 : paf::PhHandler {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void SetColor(const vec4 &);
+    u8 pad[0x334 - sizeof(paf::PhHandler) - 3];
+    u8 unk334;
+};
+void func_0000D8B0(s32 a0, s32 a1) {
+    ObjD8B0 *arg0 = (ObjD8B0 *)a0;
+    u8 arg1 = (u8)a1;
+    if (arg0->unk334 == arg1) {
+        return;
+    }
+    arg0->unk334 = arg1;
+    if (arg1 != 0) {
+        arg0->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    } else {
+        arg0->SetColor(vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    }
+    arg0->KillTimerCB(0x1000002);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D8B0);
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -4420,7 +4535,26 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000107A0);
 #if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010814);
 
+#if FW_VERSION == 100
+struct Obj108D0 : paf::PhHandler {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void SetColor(const vec4 &);
+};
+extern "C" void func_000108D0(Obj108D0 *arg0, s32 arg1, paf::PhHandler *arg2) {
+    arg0->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.5f));
+    arg0->KillTimerCB(0x1000002);
+    if (arg2 != 0) {
+        arg2->KillTimerCB(0x1000009);
+        arg2->KillTimerCB(0x100000A);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000108D0);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010964);
 

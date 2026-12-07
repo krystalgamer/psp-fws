@@ -537,7 +537,62 @@ void func_0000E770(void *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+struct Core0E84C {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42();
+    virtual s32 vAC();
+    virtual s32 vB0();
+    virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48();
+    virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52();
+    virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56();
+    virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60();
+    virtual void v61();
+    virtual s32 vF8(s32 *);
+    virtual s32 vFC(s32 *);
+    virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67();
+    virtual void v68();
+    virtual s32 v114(s32, s32 *);
+};
+struct Obj0E84C {
+    s32 unk0;
+    s32 unk4;
+    Core0E84C *unk8;
+};
+s32 func_0000E84C(s32 a0) {
+    Obj0E84C *arg0 = (Obj0E84C *)a0;
+    s32 st[2];
+    if (arg0->unk8 != 0) {
+        if (arg0->unk8->vF8(st) == 0) {
+            if (st[0] == 0) {
+                switch (st[1]) {
+                case -3: return 3;
+                case 1: return 5;
+                case 2: return 0;
+                case 3: return 4;
+                default: return -1;
+                }
+            } else if (st[0] == 1) {
+                return 2;
+            } else if (st[0] == 2) {
+                return 1;
+            }
+        }
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000E84C);
+#endif
 
 s32 func_0000E8E8(s32 arg0) {
     s32 o = *(s32 *) (arg0 + 8);
@@ -616,7 +671,22 @@ extern "C" void func_0000EB0C(s32 a0) {
 
 extern "C" void func_0000EB68(u8 *a) { a[0x20] = 0; }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0000EB70(Obj0E84C *arg0) {
+    s32 a;
+    s32 b = 0;
+    if (arg0->unk8 != 0) {
+        arg0->unk8->vAC();
+        if (arg0->unk8->vFC(&a) == 0) {
+            arg0->unk8->v114(a, &b);
+        }
+        arg0->unk8->vB0();
+    }
+    return b;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000EB70);
+#endif
 
 s32 func_0000EC0C(s32 arg0) {
     s32 o = *(s32 *) (arg0 + 0x8);
