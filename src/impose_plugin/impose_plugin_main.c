@@ -329,7 +329,25 @@ void func_000003BC(void) {
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_000003BC);
 #endif
 
+#if FW_VERSION == 100
+void func_000006B8(void) {
+    s32 a = vshImposeGetParam(0x10);
+    s32 b = vshImposeGetParam(0x8);
+    paf::PhWidget *w = D_000014CC->FindWidget(D_000013C0);
+
+    if (a != 0 && b == 0) {
+        w->unk1FE = 1;
+        w->unk1FF = 1;
+        w->UpdateCameras();
+    } else {
+        w->unk1FE = 0;
+        w->unk1FF = 0;
+        w->UpdateCameras();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_000006B8);
+#endif
 
 #if FW_VERSION < 350
 // symbol: func_0000073C
