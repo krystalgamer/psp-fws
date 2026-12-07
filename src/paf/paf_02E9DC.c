@@ -425,9 +425,39 @@ INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00170570);
 
 INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_001705A0);
 
+#if FW_VERSION == 100
+extern "C" int func_0002FF30(const PSJSContext &ctx, const PSJSValue &self, int, int, int, PSJSValue &out) {
+    if (!self.IsClass((const unsigned short *) &D_001705A0)) {
+        out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, "String.prototype.toString()");
+        return 0;
+    }
+    PSJSObject *o = self.GetObject();
+    PSJSObject *p = (o && o->IsSubClass((const unsigned short *) &D_001705A0)) ? o : 0;
+    PSJSValue r;
+    ((void (*)(PSJSValue *, PSJSObject *, int)) func_0002FC94)(&r, p, 1);
+    out = r;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002FF30);
+#endif
 
+#if FW_VERSION == 100
+extern "C" int func_0003002C(const PSJSContext &ctx, const PSJSValue &self, int, int, int, PSJSValue &out) {
+    if (!self.IsClass((const unsigned short *) &D_001705A0)) {
+        out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, "String.prototype.valueOf()");
+        return 0;
+    }
+    PSJSObject *o = self.GetObject();
+    PSJSObject *p = (o && o->IsSubClass((const unsigned short *) &D_001705A0)) ? o : 0;
+    PSJSValue r;
+    ((void (*)(PSJSValue *, PSJSObject *, int)) func_0002FC94)(&r, p, 0);
+    out = r;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0003002C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00030128);
 
@@ -1325,27 +1355,21 @@ INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_0011448C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void x30728(int *) __asm__("func_00030728");
-
-extern "C" void x30728(int *v) {
-    int t = v[1];
-    if (t == 8) {
-        int *s = (int *) v[2];
+void func_00030728(PSJSValueImpl *v) {
+    switch (v->type) {
+    case 8: {
+        psjsstring *s = v->str;
         if (s) {
-            register int *im __asm__("$4") = (int *) s[0]; /* stand-in */
-            if (im) ((psjsstring_impl *)(im))->DecRef();
+            s->~psjsstring();
             func_00031D4C((void *) s);
         }
-    } else if (t == 9) {
-        register int *o __asm__("$4") = (int *) v[2]; /* stand-in */
-        if (o) {
-            int c = o[1] - 1;
-            o[1] = c;
-            if (c <= 0) {
-                register int *vt __asm__("$3") = (int *) o[0]; /* stand-in */
-                ((void (*)(void *)) vt[1])(o);
-            }
+        break;
+    }
+    case 9:
+        if (v->obj) {
+            v->obj->DecRef();
         }
+        break;
     }
 }
 #endif

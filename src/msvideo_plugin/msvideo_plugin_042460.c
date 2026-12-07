@@ -539,7 +539,21 @@ void func_00046B58(struct Unk_func_00046B58_0 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" s32 func_00046C0C(u8 *dst, u32 n, s32 *p) {
+    if (n == 0) {
+        *dst = 0;
+        return 1;
+    }
+    func_00059210((s32) dst, n, p);
+    if (dst[n - 1] == 0) return 1;
+    func_0003A288((s32) dst, (s32) (dst + 1), n - 1);
+    dst[n - 1] = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00046C0C);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00046C88);
 
@@ -816,13 +830,56 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004A290);
 #if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004A75C);
 
+#if FW_VERSION == 100
+extern "C" s32 func_0004AC04(...);
+struct O4AB74 { u8 pad[0x3C]; u32 f3C; };
+
+extern "C" s32 func_0004AB74(s32 self, u32 idx, s32 a2, s32 a3) {
+    O4AB74 *o = *(O4AB74 **) (self + 0x108);
+    s32 sp0, sp4;
+    s32 r;
+    if (o == 0) return 7;
+    if (idx < o->f3C) return 0x2009;
+    r = func_0004BD80(self, idx, a3);
+    if (r != 0) return r;
+    return func_0004AC04(self, idx, a2, &sp0, &sp4);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004AB74);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004AC04);
 
+#if FW_VERSION == 100
+extern "C" s32 func_0004AF50(s32 self, u32 idx, s32 a2, s32 a3) {
+    O4AB74 *o = *(O4AB74 **) (self + 0x108);
+    s32 sp0, sp4;
+    s32 r;
+    if (o == 0) return 7;
+    if (idx < o->f3C) return 0x2009;
+    r = func_0004BD80(self, idx, a3);
+    if (r != 0) return r;
+    return func_0004AC04(self, idx, &sp0, a2, &sp4);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004AF50);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0004B068(...);
+struct O4AFE0 { u8 pad[0x34]; u32 f34; };
+
+extern "C" s32 func_0004AFE0(s32 self, u32 idx, s32 a2, s32 a3) {
+    O4AFE0 *o = *(O4AFE0 **) (self + 0x108);
+    s32 sp0;
+    if (o == 0) return 7;
+    if (idx < o->f34) return 0x2009;
+    if (func_0004BE54(self, idx, a3) != 0) return 0x2009;
+    return func_0004B068(self, idx, a2, &sp0);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004AFE0);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004B068);
 #endif

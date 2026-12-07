@@ -67,7 +67,43 @@ int paf::PhWidget::GetChild(int i) const {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct ChildIt_RC {
+    paf::PhWidget **p;
+    ChildIt_RC() {}
+    ChildIt_RC(paf::PhWidget **x) : p(x) {}
+    ChildIt_RC(const ChildIt_RC &o) : p(o.p) {}
+    ChildIt_RC operator+(int n) const { ChildIt_RC t(*this); t.p += n; return ChildIt_RC(t); }
+};
+struct ChildVec_RC;
+extern "C" ChildIt_RC func_00040920(ChildVec_RC *, ChildIt_RC, ChildIt_RC);
+struct ChildVec_RC {
+    paf::PhWidget **data;
+    s32 count;
+    void erase(const ChildIt_RC &pos) { func_00040920(this, pos, pos + 1); }
+    s32 size() const { return count; }
+};
+struct PhW_RC { char pad[0x1D8]; ChildVec_RC children; };
+
+int paf::PhWidget::RemoveChild(int idx) {
+    PhW_RC *w = (PhW_RC *) this;
+    if (idx < w->children.size()) {
+        ChildIt_RC it;
+        ChildIt_RC pos;
+        {
+            ChildIt_RC t(w->children.data + idx);
+            it = t;
+            pos = it;
+        }
+        w->children.erase(pos);
+        UpdateCameras();
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget11RemoveChildEi);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget11RemoveChildEPKS0_);
 

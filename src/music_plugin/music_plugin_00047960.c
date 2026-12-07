@@ -26,5 +26,17 @@ INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004839C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_00048568);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004870C);
+extern "C" s32 func_0004870C(s32 self, s32 *out) {
+    *out = 0;
+    if (M2C_VFIELD(self, s32, 0x8040) == (s32)0xF0000000) {
+        if (func_000562D0((void *)(self + 4)) == 0) {
+            func_000475A0(self);
+            *out = func_00047C28(self);
+            func_000475BC(self);
+        } else {
+            *out = func_00047C28(self);
+        }
+    }
+    return M2C_VFIELD(self, s32, 0x8058);
+}
 #endif

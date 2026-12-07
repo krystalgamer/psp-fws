@@ -1363,6 +1363,7 @@ public:
 class psjsstring;
 extern "C" {
 void func_00034394(psjsstring *, int);
+void func_00031D4C(void *arg0);
 void func_0002CB34(s32 arg0, s32 *arg1, s32 arg2);
 extern const u16 D_00138984[];
 extern unsigned short D_00170848[];
@@ -1377,6 +1378,7 @@ public:
     unsigned short const *c_str() const { return impl != 0 ? impl->str : D_00170848; }
     ~psjsstring() { if (impl) impl->DecRef(); }
     psjsstring_impl *impl;
+    static void operator delete(void *p) { func_00031D4C(p); }
 };
 class psjsname {
 public:
@@ -1465,7 +1467,7 @@ public:
     PSJSValueImpl *impl;
     static void *operator new[](unsigned int);
     static void operator delete[](void *);
-    int Assign(PSJSContext const&, PSJSValueImpl*);
+    void Assign(PSJSContext const&, PSJSValueImpl*);
     int IsClass(unsigned short const*) const;
 #if FW_VERSION == 100
     int SetAttr(psjsname const&, PSJSValue const&);
@@ -1486,6 +1488,10 @@ public:
     PSJSValue() {}
     PSJSValue(PSJSValueImpl *p) : impl(p) { if (p) p->refCount++; }
     PSJSValue(PSJSValue const &o) : impl(o.impl) { if (impl) impl->refCount++; }
+    PSJSObject *GetObject() const {
+        if (impl && impl->type == 9) return impl->obj;
+        return 0;
+    }
 };
 extern "C" void func_0002E9C0(void *, void *);
 /* name -> value tree (nodes: parent, left, right, psjsname, PSJSValueImpl); name guessed */
@@ -1549,6 +1555,7 @@ public:
     virtual void SetAttr(int, PSJSValue const&);
     virtual void DelAttr(int);
     static void operator delete(void *);
+    void DecRef() { if (--unk4 <= 0) delete this; }
     s32 unk4;
     PSJSAttrMap attrs;           /* 0x08 */
     PSJSValue proto;             /* 0x14 */
@@ -8332,8 +8339,13 @@ void func_0004AED4(M2C_UNK **arg0);
 void func_0004AF04(M2C_UNK **arg0);
 void func_0004AF2C(M2C_UNK **arg0);
 void func_0004AF54(M2C_UNK **arg0);
+#if FW_VERSION == 100
+void func_0004B550(void *arg0, const void *arg1, long arg2);
+void func_0004B580(void *arg0, const void *arg1, long arg2);
+#else
 void func_0004B550(M2C_UNK **arg0);
 void func_0004B580(M2C_UNK **arg0);
+#endif
 void func_0004B5B0(M2C_UNK **arg0);
 void func_0004B5D8(M2C_UNK **arg0);
 void func_0004B600(M2C_UNK **arg0);
