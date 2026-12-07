@@ -3447,7 +3447,39 @@ extern "C" void func_000216B4(s32 vv, s32 cap) {
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000216B4);
 #endif
 
+#if FW_VERSION == 100
+struct E_217CC { void *k; PSJSValueImpl *v; };
+struct V_000217CC { E_217CC *d; int n; int cap; };
+extern "C" void func_000217CC(s32 vv, s32 cap) {
+    V_000217CC *v = (V_000217CC *)vv;
+    if (!v->d) {
+        v->d = (E_217CC *)func_0002767C(cap << 3);
+        v->cap = cap;
+        return;
+    }
+    E_217CC *nd = (E_217CC *)func_0002767C(cap << 3);
+    int i = 0; while (i < v->n) {
+        E_217CC *p = nd + i;
+        E_217CC *s = v->d + i;
+        i++;
+        if (p) {
+            p->k = s->k;
+            p->v = s->v;
+            if (p->v) p->v->refCount = p->v->refCount + 1;
+        }
+    }
+    for (int j = 0; j < v->n; j++) {
+        E_217CC *q = v->d + j;
+        if (q->v) q->v->DecRef();
+    }
+    E_217CC *o = v->d;
+    PSJSHeap::private_free(o);
+    v->d = nd;
+    v->cap = cap;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000217CC);
+#endif
 
 #if FW_VERSION == 100
 struct V_000218DC { PSJSValueImpl **d; int n; int cap; };

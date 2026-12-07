@@ -8084,7 +8084,7 @@ void func_00027B10(s32, s32);
 void func_00027C28(s32, s32);
 void func_00027C3C(s32 arg0);
 void func_00027CB8(s32 arg0);
-s32 func_00027D40(s32, s32);
+void func_00027D40(s32, s32);
 #if FW_VERSION == 100
 s32 func_00027D60(s32);
 #endif
