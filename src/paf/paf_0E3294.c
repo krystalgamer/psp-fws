@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 */
 #include "common.h"
 #include "paf_decls.h"
 
@@ -173,7 +175,42 @@ void func_0008A1C8(void *arg0) {
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_0008A730);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION == 100
+struct Vec_8A1D8 {
+    void **data;
+    s32 size;
+    s32 cap;
+};
+
+extern "C" void func_0008A1D8(Vec_8A1D8 *self, s32 new_size) {
+    if (new_size < self->size) {
+        s32 cap = self->cap;
+        while (new_size < self->size) {
+            self->size--;
+            if (self->size < cap - 20) {
+                cap -= 10;
+            }
+        }
+        if (self->cap != cap) {
+            func_0008A2D0((s32) self, cap);
+        }
+    } else if (self->size < new_size) {
+        s32 cap = self->cap;
+        while (cap < new_size) {
+            cap += 10;
+        }
+        if (self->cap != cap) {
+            func_0008A2D0((s32) self, cap);
+        }
+        void *val;
+        for (s32 i = self->size; i < new_size; i++) {
+            void **p = &self->data[i];
+            if (p != 0) *p = val;
+        }
+        self->size = new_size;
+    }
+}
+#elif FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_0008A1D8);
 #endif
 

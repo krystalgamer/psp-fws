@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -ffunction-sections */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -127,7 +129,57 @@ extern "C" void func_00027854(void *vv) {
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027854);
 #endif
 
+#if FW_VERSION == 100
+struct Val_278D0 {
+    PSJSValueImpl *impl;
+    static void *operator new(u32 sz, void *p) { return (void *) func_000334DC((s32) sz, (s32) p); }
+    Val_278D0() : impl(0) {}
+    Val_278D0(const Val_278D0 &o) : impl(o.impl) {
+        if (impl != 0) (*(s32 *)impl)++;
+    }
+    ~Val_278D0() {
+        if (impl != 0) impl->DecRef();
+    }
+};
+
+struct Vec_278D0 {
+    Val_278D0 *data;
+    s32 size;
+    s32 cap;
+};
+
+extern "C" M2C_UNK func_000278D0(void *self_, s32 new_size) {
+    Vec_278D0 *self = (Vec_278D0 *) self_;
+    if (new_size < self->size) {
+        s32 cap = self->cap;
+        while (new_size < self->size) {
+            self->data[self->size - 1].~Val_278D0();
+            self->size--;
+            if (self->size < cap - 20) {
+                cap -= 10;
+            }
+        }
+        if (self->cap != cap) {
+            func_00027E50((s32) self, cap);
+        }
+    } else if (self->size < new_size) {
+        s32 cap = self->cap;
+        while (cap < new_size) {
+            cap += 10;
+        }
+        if (self->cap != cap) {
+            func_00027E50((s32) self, cap);
+        }
+        Val_278D0 val;
+        for (s32 i = self->size; i < new_size; i++) {
+            new (&self->data[i]) Val_278D0(val);
+        }
+        self->size = new_size;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000278D0);
+#endif
 
 void func_00027A24(struct Unk_func_00027A24_0 *arg0) {
     s32 temp_v0;

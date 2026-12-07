@@ -1,12 +1,20 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 */
 /* cflags: -O1 */
 #include "common.h"
 #include "pafmini_decls.h"
 
 void func_0006598C(struct Unk_func_0006598C_0 *arg0) {
+#if FW_VERSION == 100
+    arg0->unk0 = 0;
+    arg0->unk4 = 0;
+    arg0->unk8 = 0;
+#else
     arg0->unk8 = 0;
     arg0->unk0 = 0;
     arg0->unk4 = 0;
+#endif
 }
 
 #if FW_VERSION == 100
@@ -25,9 +33,15 @@ INCLUDE_ASM("nonmatchings/pafmini_06598C", func_0006599C);
 #endif
 
 void func_000659DC(struct Unk_func_000659DC_0 *arg0) {
+#if FW_VERSION == 100
+    arg0->unk0 = 0;
+    arg0->unk4 = 0;
+    arg0->unk8 = 0;
+#else
     arg0->unk8 = 0;
     arg0->unk0 = 0;
     arg0->unk4 = 0;
+#endif
 }
 
 #if FW_VERSION == 100
@@ -51,7 +65,86 @@ INCLUDE_ASM("nonmatchings/pafmini_06598C", func_0007ECC4);
 INCLUDE_ASM("nonmatchings/pafmini_06598C", func_0007EDAC);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION == 100
+extern "C" void func_00065D04(s32, s32);
+extern "C" void func_00065DC8(s32, s32);
+
+struct U8_7D810 {
+    u8 v;
+    U8_7D810() {}
+    ~U8_7D810() {}
+};
+
+struct Vec_7D810 {
+    U8_7D810 *data;
+    s32 size;
+    s32 cap;
+};
+
+extern "C" void func_0007D810(Vec_7D810 *self, s32 new_size) {
+    if (new_size < self->size) {
+        s32 cap = self->cap;
+        while (new_size < self->size) {
+            self->size--;
+            if (self->size < cap - 20) {
+                cap -= 10;
+            }
+        }
+        if (self->cap != cap) {
+            func_00065D04((s32) self, cap);
+        }
+    } else if (self->size < new_size) {
+        s32 cap = self->cap;
+        while (cap < new_size) {
+            cap += 10;
+        }
+        if (self->cap != cap) {
+            func_00065D04((s32) self, cap);
+        }
+        U8_7D810 val;
+        for (s32 i = self->size; i < new_size; i++) {
+            U8_7D810 *p = &self->data[i];
+            if (p != 0) *p = val;
+        }
+        self->size = new_size;
+    }
+}
+
+struct Vec_7D900 {
+    float *data;
+    s32 size;
+    s32 cap;
+};
+
+extern "C" void func_0007D900(Vec_7D900 *self, s32 new_size) {
+    if (new_size < self->size) {
+        s32 cap = self->cap;
+        while (new_size < self->size) {
+            self->size--;
+            if (self->size < cap - 20) {
+                cap -= 10;
+            }
+        }
+        if (self->cap != cap) {
+            func_00065DC8((s32) self, cap);
+        }
+    } else if (self->size < new_size) {
+        s32 cap = self->cap;
+        while (cap < new_size) {
+            cap += 10;
+        }
+        if (self->cap != cap) {
+            func_00065DC8((s32) self, cap);
+        }
+        float val;
+        for (s32 i = self->size; i < new_size; i++) {
+            float *p = &self->data[i];
+            if (p != 0) *p = val;
+        }
+        self->size = new_size;
+    }
+}
+#elif FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/pafmini_06598C", func_0007D810);
 
 INCLUDE_ASM("nonmatchings/pafmini_06598C", func_0007D900);

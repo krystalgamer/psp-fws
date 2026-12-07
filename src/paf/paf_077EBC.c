@@ -1,3 +1,4 @@
+/* compiler[100]: 1.5.1 */
 /* cflags[100]: -O2 -fno-exceptions -fno-rtti -fpermissive -fno-merge-constants */
 /* lang: c++ */
 #include "common.h"
@@ -449,7 +450,47 @@ extern "C" void func_0007B48C(s32 *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+struct V_000D4F84;
+extern "C" void func_000D4F84(V_000D4F84 *a, int n);
+
+struct Vec_7B4E0 {
+    void **data;
+    s32 size;
+    s32 cap;
+};
+
+extern "C" void func_0007B4E0(Vec_7B4E0 *self, s32 new_size) {
+    if (new_size < self->size) {
+        s32 cap = self->cap;
+        while (new_size < self->size) {
+            self->size--;
+            if (self->size < cap - 20) {
+                cap -= 10;
+            }
+        }
+        if (self->cap != cap) {
+            func_000D4F84((V_000D4F84 *) self, cap);
+        }
+    } else if (self->size < new_size) {
+        s32 cap = self->cap;
+        while (cap < new_size) {
+            cap += 10;
+        }
+        if (self->cap != cap) {
+            func_000D4F84((V_000D4F84 *) self, cap);
+        }
+        void *val;
+        for (s32 i = self->size; i < new_size; i++) {
+            void **p = &self->data[i];
+            if (p != 0) *p = val;
+        }
+        self->size = new_size;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_0007B4E0);
+#endif
 
 struct V7B5D8 { void **d; int n; int cap; };
 extern "C" void hgr7B5D8(V7B5D8 *, int) __asm__("func_000D4F84");

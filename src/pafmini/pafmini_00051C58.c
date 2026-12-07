@@ -2913,7 +2913,44 @@ void func_0007610C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
+#if FW_VERSION == 100
+struct Vec_7611C {
+    void **data;
+    s32 size;
+    s32 cap;
+};
+
+extern "C" void func_0007611C(Vec_7611C *self, s32 new_size) {
+    if (new_size < self->size) {
+        s32 cap = self->cap;
+        while (new_size < self->size) {
+            self->size--;
+            if (self->size < cap - 20) {
+                cap -= 10;
+            }
+        }
+        if (self->cap != cap) {
+            func_00076214((s32) self, cap);
+        }
+    } else if (self->size < new_size) {
+        s32 cap = self->cap;
+        while (cap < new_size) {
+            cap += 10;
+        }
+        if (self->cap != cap) {
+            func_00076214((s32) self, cap);
+        }
+        void *val;
+        for (s32 i = self->size; i < new_size; i++) {
+            void **p = &self->data[i];
+            if (p != 0) *p = val;
+        }
+        self->size = new_size;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0007611C);
+#endif
 
 struct V_00076214 { void **d; int n; int cap; };
 extern "C" void gr_00076214(V_00076214 *, int) __asm__("func_00076214");
