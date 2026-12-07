@@ -186,9 +186,37 @@ void paf::SetFormatStringCallback(wchar_t const *(*arg0)(wchar_t)) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", scePaf_8D3B3587);
 
+#if FW_VERSION == 100
+struct Ss_34EA4 { u16 *d; s32 n; };
+
+extern "C" Ss_34EA4 *func_00034EA4(Ss_34EA4 *t, u16 *s, u32 n) {
+    u16 *buf = (u16 *)sce_paf_private_malloc2((t->n + n + 1) << 1);
+    s32 newlen = t->n + n;
+    sce_paf_private_memcpy(buf, t->d, t->n << 1);
+    sce_paf_private_memcpy(buf + t->n, s, n << 1);
+    buf[t->n + n] = 0;
+    if (t->d != (u16 *)&D_000E6034) sce_paf_private_free2(t->d);
+    t->d = buf;
+    t->n = newlen;
+    return t;
+}
+
+extern "C" Ss_34EA4 *func_00034F70(Ss_34EA4 *t, u32 n, u16 c) {
+    u16 *buf = (u16 *)sce_paf_private_malloc2((t->n + n + 1) << 1);
+    s32 newlen = t->n + n;
+    sce_paf_private_memcpy(buf, t->d, t->n << 1);
+    for (u32 i = 0; i < n; i++) buf[t->n + i] = c;
+    buf[t->n + n] = 0;
+    if (t->d != (u16 *)&D_000E6034) sce_paf_private_free2(t->d);
+    t->d = buf;
+    t->n = newlen;
+    return t;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00034EA4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00034F70);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003504C);
 
