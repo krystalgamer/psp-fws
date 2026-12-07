@@ -7,7 +7,27 @@
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00005358);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00005464);
+extern char D_00020A64[];
+extern "C" void func_000054FC(paf::PhWidget *w, void *o, u8 flag);
+extern "C" void func_00005464(paf::PhWidget *w, s32 a, s32 b, void *o) {
+    void *c;
+    if (o == 0) {
+        w->KillTimerCB(0xD2);
+        return;
+    }
+    if (M2C_FIELD(o, u8 *, 0x51) != 0) {
+        w->KillTimerCB(0xD2);
+        return;
+    }
+    c = w->FindChild(D_00020A64, 0);
+    if (c == 0) {
+        w->KillTimerCB(0xD2);
+        return;
+    }
+    if ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1) return;
+    func_000054FC(w, o, 1);
+    w->KillTimerCB(0xD2);
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000054FC);
 

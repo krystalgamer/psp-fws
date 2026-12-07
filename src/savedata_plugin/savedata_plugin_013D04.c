@@ -220,5 +220,4 @@ s32 func_00012E90(void *self, u8 *buf) {
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00012F9C);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00014FB0);
 #endif

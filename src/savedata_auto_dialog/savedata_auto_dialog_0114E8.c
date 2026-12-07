@@ -228,5 +228,4 @@ s32 func_00012928(void *self, u8 *buf) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00012A34);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00009278);
 #endif

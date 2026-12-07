@@ -603,17 +603,31 @@ VStr &VStr::Assign(const char *s) {
     return Assign(s, n);
 }
 
+#if FW_VERSION == 100
+VStr &VStr::Assign(const char *s, s32 n) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (char *) sce_paf_private_malloc2(n + 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000890);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00000940(void) {
 
 }
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000894);
 #endif
 
 #if FW_VERSION >= 282
@@ -666,7 +680,26 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000B00);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_0002197C);
 
+#if FW_VERSION == 100
+extern "C" void func_00001258(void *a, s32 b);
+extern "C" void func_00004670(paf::PhWidget *w, void *o, s32 x);
+extern "C" void func_00000BE4(paf::PhWidget *w) {
+    void *d = D_00022EE0;
+    s32 t = M2C_FIELD(d, s32 *, 0x30);
+    func_0000FA70(t, 0, (s32) &D_0002197C);
+    func_0000FA70(M2C_FIELD(d, s32 *, 0x30), 2, (s32) "savedata_title_text");
+    func_0000FA70(M2C_FIELD(d, s32 *, 0x30), 3, (s32) "detail_text");
+    func_0000FA70(M2C_FIELD(d, s32 *, 0x30), 4, (s32) "detail_sub_text");
+    if (M2C_FIELD(M2C_FIELD(d, void **, 0x28), u8 *, 4) != 0) {
+        if (func_00009FAC(M2C_FIELD(d, void **, 0x28)) == 0) {
+            func_00004670(w, d, 1);
+            func_00001258(d, 0x80102101);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000BE4);
+#endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000BC4);
@@ -1480,10 +1513,47 @@ extern "C" void func_00003934(paf::PhWidget *w) {
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003934);
 #endif
 
-#if FW_VERSION != 271
+#if FW_VERSION == 100
+extern "C" void func_000039E4(s32 a, s32 b) {
+    void *d = D_00022EE0;
+    s32 m;
+    func_000139B8(d, a, d);
+    func_00001E10(0);
+    m = M2C_FIELD(M2C_FIELD(d, void **, 0x1C), s32 *, 0x30);
+    switch (m) {
+    case 0:
+        func_0000625C(a, b, d);
+        break;
+    case 1:
+        func_00009CC8(a, b, d);
+        break;
+    }
+}
+#elif FW_VERSION != 271
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000039E4);
+#endif
 
+#if FW_VERSION != 271
+#if FW_VERSION == 100
+extern "C" void func_00003A80(s32 a, void *ev) {
+    void *d;
+    s32 m;
+    if (((u32) M2C_FIELD(ev, u32 *, 8) >> 8) & 0x80) return;
+    func_00010104(3, 0);
+    d = D_00022EE0;
+    m = M2C_FIELD(M2C_FIELD(d, void **, 0x1C), s32 *, 0x30);
+    switch (m) {
+    case 0:
+        func_000062B8(a, ev, d);
+        break;
+    case 1:
+        func_00008804(a, ev, d);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003A80);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1549,7 +1619,29 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003B70);
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021D0C);
 #endif
 
+#if FW_VERSION == 100
+extern const char D_000209CC[16];
+extern "C" s32 func_000063BC(void *a, void *b, s32 c);
+extern "C" s32 func_00003C08(void *arg0, s32 arg1) {
+    void **temp_a0;
+    void *page;
+    if (arg0 == NULL) return 0;
+    temp_a0 = M2C_FIELD(arg0, void ***, 0x1C);
+    page = ((paf::View *) (M2C_FIELD(*temp_a0, void *(**)(void **), 0x24)(temp_a0)))->PageRoot(D_000209CC);
+    if (page == 0) return 0;
+    switch (M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), s32 *, 0x30)) {
+    case 0:
+        return func_000063BC(page, arg0, arg1);
+    case 1:
+        return func_00009F20((s32) page, arg0, arg1);
+    default:
+        return 0;
+    }
+}
+extern const char D_000209CC[16] = "page_operate";
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003C08);
+#endif
 
 #if FW_VERSION == 100
 Class_00021DA8::Class_00021DA8(s32 owner) : Class_00022578(owner), tex(0), unk24(0), unk28(0) {
@@ -1718,7 +1810,29 @@ void func_00004598(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void func_00004DE4(void);
+extern "C" void func_000036F8(void);
+extern "C" void func_000032B0(void *self, void *x, void *y, s32 z) {
+    void *p;
+    func_0000F298((Class_00022578 *) self, z, 1);
+    if (x != 0) {
+        if (y != 0) {
+            if (func_0000CA78(self) == 0) {
+                M2C_FIELD(self, void **, 0x18) = y;
+                M2C_FIELD(self, void **, 4) = x;
+                func_0000C9A4(self, 2);
+                p = M2C_FIELD(x, void **, 0x18);
+                M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_00004DE4, self, -1, -1, (M2C_UNK *) func_000036F8);
+                func_0000E500(p, M2C_FIELD(self, s32 *, 0xC));
+                func_0000E554(M2C_FIELD(x, void **, 0x18), M2C_FIELD(self, s32 *, 0xC), 2);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000032B0);
+#endif
 #endif
 
 #if FW_VERSION >= 282
@@ -1864,7 +1978,30 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021DD0);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void func_00004DE4(void);
+extern "C" void func_000036F8(void);
+extern "C" s32 func_00003A40(void *self) {
+    void *p;
+    s32 t = M2C_FIELD(self, s32 *, 0x14);
+    if (t == -1) {
+        if (M2C_FIELD(self, s32 *, 8) != 1) return 0;
+    }
+    if (t != -1) {
+        M2C_FIELD(self, s32 *, 0x10) = t;
+        M2C_FIELD(self, s32 *, 0x14) = -1;
+    }
+    M2C_FIELD(self, void **, 0x18) = func_0000A958(M2C_FIELD(M2C_FIELD(self, void **, 4), SuTable10 **, 0x28), M2C_FIELD(self, s32 *, 0x10));
+    func_0000C9A4(self, 2);
+    p = M2C_FIELD(M2C_FIELD(self, void **, 4), void **, 0x18);
+    M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_00004DE4, self, -1, -1, (M2C_UNK *) func_000036F8);
+    func_0000E500(p, M2C_FIELD(self, s32 *, 0xC));
+    func_0000E554(M2C_FIELD(M2C_FIELD(self, void **, 4), void **, 0x18), M2C_FIELD(self, s32 *, 0xC), 3);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003A40);
+#endif
 #endif
 
 #if FW_VERSION == 102
@@ -2049,7 +2186,35 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003F78);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void func_00004158(paf::PhWidget *w, void *o);
+extern "C" void func_000040B0(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o) {
+    void *p;
+    Class_000227B8Ex *l;
+    s32 idx;
+    if (o == 0) return;
+    if (M2C_FIELD(o, u8 *, 0x51) != 0) {
+        w->KillTimerCB(0xD3);
+        return;
+    }
+    l = (Class_000227B8Ex *) M2C_FIELD(o, void **, 0x20);
+    idx = -1;
+    if (M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x33C);
+    }
+    p = func_00012CB4(l, idx);
+    if (p == 0) {
+        w->KillTimerCB(0xD3);
+        return;
+    }
+    if (func_0000CA3C(p) != 0) {
+        w->KillTimerCB(0xD3);
+        func_00004158(w, o);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000040B0);
+#endif
 #endif
 
 #if FW_VERSION >= 282
@@ -2082,7 +2247,40 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021DD0);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00004158);
 
+#if FW_VERSION == 100
+extern "C" s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
+extern "C" void func_00004670(paf::PhWidget *w, void *o, s32 x);
+extern "C" void func_0000459C(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o) {
+    void *c;
+    void *l;
+    s32 idx;
+    const char *key;
+    if (M2C_FIELD(o, u8 *, 0x51) != 0) {
+        w->KillTimerCB(0xC8);
+        return;
+    }
+    l = M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x58);
+    idx = -1;
+    if (M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x33C);
+    }
+    if (func_0000CA04(l, idx) == 0) {
+        w->KillTimerCB(0xC8);
+        return;
+    }
+    key = (const char *) func_0000FB1C((SuKeyTable *) M2C_FIELD(o, void **, 0x30), 3);
+    c = w->FindChild(key, 0);
+    if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) return;
+    if (sce_paf_private_strncmp((const char *) func_0001351C(M2C_FIELD(o, s32 *, 0x1C)), D_00020A4C, 0xE) != 0) {
+        w->KillTimerCB(0xC8);
+        return;
+    }
+    func_00004670(w, o, 0);
+    w->KillTimerCB(0xC8);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000459C);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
@@ -2219,7 +2417,33 @@ void func_00004D70(paf::PhWidget *w, void *arg) {
     w->SetInterval(0xD2, 16.0f, func_00004DB8, arg);
 }
 
+#if FW_VERSION == 100
+extern "C" void func_00004E58(paf::PhWidget *w, void *o);
+extern "C" void func_00004DB8(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o) {
+    void *p;
+    Class_000227B8Ex *l;
+    s32 idx;
+    if (o == 0) {
+        w->KillTimerCB(0xD2);
+        return;
+    }
+    l = (Class_000227B8Ex *) M2C_FIELD(o, void **, 0x20);
+    idx = -1;
+    if (M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x33C);
+    }
+    p = func_00012CB4(l, idx);
+    if (p == 0) {
+        w->KillTimerCB(0xD2);
+        return;
+    }
+    if (func_0000CA3C(p) == 0) return;
+    w->KillTimerCB(0xD2);
+    func_00004E58(w, o);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00004DB8);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00004E58);
 #endif

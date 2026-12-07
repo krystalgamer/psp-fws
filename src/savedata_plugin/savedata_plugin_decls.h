@@ -2894,7 +2894,7 @@ s32 func_0000F518(s32 job);
 void func_0000F54C(void *arg0);
 void func_0000F644(void *arg0);
 s32 func_0000F758(void *arg0);
-void func_0000F7A0(void *arg0, s32 arg1);
+s32 func_0000F7A0(void *arg0, s32 arg1);
 s32 func_0000F7C0(const char *src, s32 flag, u16 *dst, u32 max);
 void func_0000F844(void *arg0, s32 arg1);
 void func_0000F86C(s32 arg0, s32 arg1, s32 arg2);
