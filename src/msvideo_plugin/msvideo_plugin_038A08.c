@@ -15,34 +15,4 @@ s32 func_00038A08(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return r;
 }
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_038A08", func_00038A70);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_038A08", func_0002BD00);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_038A08", func_0002BF44);
-
-s32 func_0002C154(s32 *arg0) {
-    s32 var_v1;
-
-    var_v1 = 4;
-    if (arg0 != NULL) {
-        if (*arg0 != 0) {
-            var_v1 = func_0002D26C((s32) arg0);
-        }
-    }
-    return var_v1;
-}
-
-s32 func_0002C18C(s32 *arg0) {
-    s32 var_v1;
-
-    var_v1 = 4;
-    if (arg0 != NULL) {
-        if (*arg0 != 0) {
-            var_v1 = func_0003A404((s32) arg0);
-        }
-    }
-    return var_v1;
-}
 #endif
