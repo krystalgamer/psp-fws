@@ -245,7 +245,16 @@ void paf::PhXmList::SetInfoImageAlpha(float alpha, float a, float b) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00070BE0);
+extern "C" void func_00070BE0(paf::PhXmList *self, vec4 const &v, float x, float y) {
+    PafListIter<paf::PhXmItem *> it;
+    int i;
+
+    it.node = self->items->next;
+    for (i = 0; i < self->itemCount; i++) {
+        func_0006B478(*it, v, x, y);
+        it++;
+    }
+}
 
 void paf::PhXmList::SetOtherLabelAlpha(float alpha, float a, float b) {
     PafListIter<paf::PhXmItem *> it;
