@@ -953,9 +953,64 @@ INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_000728CC);
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_000729C4);
 #endif
 
+#if FW_VERSION == 100
+struct StyleHost;
+extern "C" int func_00073930(StyleHost *);
+struct Obj_72AC4 {
+    void **vt;
+    u8 pad04[4];
+    u8 unk08[0x14];
+    void *unk1C;
+    void *unk20;
+    void *unk24;
+    u8 pad28[8];
+    u8 unk30[0xC0];
+    u8 unkF0[0xC0];
+};
+static inline s32 set_txt_72AC4(Obj_72AC4 *self, s32 style, bool val) {
+    if (func_00073930((StyleHost *) self) < 0) return -1;
+    return ((s32 (*)(void *, s32, bool)) func_00049FE8)(self->unk1C, style, val);
+}
+extern "C" s32 func_00072AC4(Obj_72AC4 *self, s32 style, bool val) {
+    if (style < 0xC) {
+        return ((s32 (*)(void *, s32, bool)) _ZN3paf9PhSRender8SetStyleEib)(self->unk08, style, val);
+    }
+    if (style < 0x19) {
+        s32 r = ((s32 (*)(void *, s32, bool)) (*(void ***) self->unk24)[0xC / 4])(self->unk24, style, val);
+        r |= func_000551B8((s32) self->unk30, style, val);
+        r |= func_000551B8((s32) self->unkF0, style, val);
+        if (self->unk20 != 0) r |= ((s32 (*)(void *, s32, bool)) (*(void ***) self->unk20)[0xC / 4])(self->unk20, style, val);
+        if (self->unk1C != 0) r |= ((s32 (*)(void *, s32, bool)) func_00049FE8)(self->unk1C, style, val);
+        return r;
+    }
+    return set_txt_72AC4(self, style, val);
+}
+static inline s32 set_txt_72BDC(Obj_72AC4 *self, s32 style, s32 val) {
+    if (func_00073930((StyleHost *) self) < 0) return -1;
+    return ((s32 (*)(void *, s32, s32)) func_0004A0A4)(self->unk1C, style, val);
+}
+extern "C" s32 func_00072BDC(Obj_72AC4 *self, s32 style, s32 val) {
+    if (style == 0x19) {
+        ((void (*)(void *, s32)) self->vt[0x90 / 4])(self, val);
+    }
+    if (style < 0xC) {
+        return ((s32 (*)(void *, s32, s32)) _ZN3paf9PhSRender8SetStyleEii)(self->unk08, style, val);
+    }
+    if (style < 0x19) {
+        s32 r = ((s32 (*)(void *, s32, s32)) (*(void ***) self->unk24)[0x10 / 4])(self->unk24, style, val);
+        r |= ((s32 (*)(void *, s32, s32)) func_000550F4)(self->unk30, style, val);
+        r |= ((s32 (*)(void *, s32, s32)) func_000550F4)(self->unkF0, style, val);
+        if (self->unk20 != 0) r |= ((s32 (*)(void *, s32, s32)) (*(void ***) self->unk20)[0x10 / 4])(self->unk20, style, val);
+        if (self->unk1C != 0) r |= ((s32 (*)(void *, s32, s32)) func_0004A0A4)(self->unk1C, style, val);
+        return r;
+    }
+    return set_txt_72BDC(self, style, val);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00072AC4);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00072BDC);
+#endif
 
 struct StyleHost;
 extern "C" int func_00073930(StyleHost *);
@@ -1289,7 +1344,34 @@ extern "C" s32 func_000738B8(StyleHost *self, s32 *p) {
     return r;
 }
 
+#if FW_VERSION == 100
+extern "C" void *func_0006075C(void *, void *, s32);
+struct Obj_73930 {
+    void *vt;
+    u8 pad04[4];
+    u8 unk08[0x14];
+    void *unk1C;
+    void *unk20;
+    void *unk24;
+};
+extern "C" int func_00073930(StyleHost *self_h) {
+    Obj_73930 *self = (Obj_73930 *) self_h;
+    if (self->unk1C != 0) return 0;
+    void *p = ::operator new(0x190);
+    func_0006075C(p, self->unk08, 0);
+    self->unk1C = p;
+    if (p == 0) return -1;
+    ((s32 (*)(void *, s32, void *)) func_0004A290)(p, 0x12, (u8 *) self->unk24 + 0x30);
+    ((s32 (*)(void *, s32, s32)) func_0004A0A4)(self->unk1C, 0xE, *(s32 *) ((u8 *) self->unk24 + 0x60));
+    vec4 v(0.0f, -1.0f, 0.0f, 1.0f);
+    ((s32 (*)(void *, s32, vec4 *)) func_0004A290)(self->unk1C, 0x10, &v);
+    ((s32 (*)(void *, s32, float)) func_0004A184)(self->unk1C, 0x1B, 7.605f);
+    *(u8 *) ((u8 *) self->unk1C + 0xC) = 1;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00073930);
+#endif
 
 struct VDE34 { char p[0x18]; void (*f)(void *, int, void *); };
 struct WDE34 { char p[0x18]; int (*f)(void *, int, void *); };
@@ -2791,7 +2873,32 @@ extern "C" void func_0008E568(void *s) {
     else if (fl & 0x100) *(float *) (self + 0xE78) = -sz.z * D_000D9EC8.v;
 }
 
+#if FW_VERSION == 100
+extern const float D_00106FFC;
+extern const float D_000D9ECC;
+struct Obj_77CFC {
+    u8 pad0[0x20];
+    u8 unk20[0x780];
+    u8 unk7A0[0x6C0];
+    float unkE60;
+    float unkE64;
+};
+static inline void set_v4_77CFC(vec4 &v, float x, float y, float z, float w) {
+    v.x = x; v.y = y; v.z = z; v.w = w;
+}
+extern "C" s32 func_00077CFC(s32 self_i) {
+    Obj_77CFC *self = (Obj_77CFC *) self_i;
+    vec4 sz;
+    ((s32 (*)(void *, s32, vec4 *)) func_00055480)(self->unk20, 0x12, &sz);
+    vec4 v;
+    set_v4_77CFC(v, 0.0f, sz.y * ((D_00106FFC - self->unkE60) - self->unkE64 * D_00106FFC), 0.0f, D_000D9ECC);
+    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->unk7A0, 0x10, &v);
+    set_v4_77CFC(v, sz.x, sz.y * self->unkE64, sz.z, D_000D9ECC);
+    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->unk7A0, 0x12, &v);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00077CFC);
+#endif
 
 #if FW_VERSION == 100
 struct Base_77DD0 {

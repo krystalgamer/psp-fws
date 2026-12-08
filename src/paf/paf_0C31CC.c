@@ -215,7 +215,37 @@ void paf::PhApplication::SetRootSurfaceClearPolicy(int cxxp1) {
 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C33A0);
 
+#if FW_VERSION == 100
+extern char D_001A5408[];
+extern "C" s32 func_000CD388(void *, void *);
+struct EvBase_C34F0 {
+    void *vt;
+    EvBase_C34F0() : vt(&D_0016EE68) {}
+    EvBase_C34F0(const EvBase_C34F0 &) : vt(&D_0016EE68) {}
+    ~EvBase_C34F0() { vt = &D_0016EE68; }
+};
+struct Ev_C34F0 : EvBase_C34F0 {
+    u32 unk04;
+    u32 unk08;
+    s32 params[4];
+    s32 unk1C;
+};
+extern "C" s32 func_000C34F0(void *ev_v) {
+    Ev_C34F0 *ev = (Ev_C34F0 *) ev_v;
+    if (ev == 0) return -1;
+    if (!func_000CD388(D_001A5408, ev)) return -1;
+    if ((ev->unk04 & 0xFFFF) == 0x11) {
+        Ev_C34F0 tmp(*ev);
+        if (((tmp.unk08 & 0xFF) - 1) < 4) {
+            tmp.unk04 = (tmp.unk04 & 0xFFFF0000) | 0x83;
+            if (!func_000CD388(D_001A5408, &tmp)) return -1;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C34F0);
+#endif
 
 #if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/paf_0C31CC", _ZN3paf13PhApplication11CancelEventEPKNS_7PhEventEj);

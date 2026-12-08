@@ -954,9 +954,65 @@ INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FCCEC);
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FCDE4);
 #endif
 
+#if FW_VERSION == 100
+struct StyleHost;
+extern "C" int func_000FDD50(StyleHost *);
+extern "C" void func_000CE728(int, int, unsigned char);
+struct Obj_FCEE4 {
+    void **vt;
+    u8 pad04[4];
+    u8 unk08[0x14];
+    void *unk1C;
+    void *unk20;
+    void *unk24;
+    u8 pad28[8];
+    u8 unk30[0xC0];
+    u8 unkF0[0xC0];
+};
+static inline s32 set_txt_FCEE4(Obj_FCEE4 *self, s32 style, bool val) {
+    if (func_000FDD50((StyleHost *) self) < 0) return -1;
+    return ((s32 (*)(void *, s32, bool)) func_000CE728)(self->unk1C, style, val);
+}
+extern "C" s32 func_000FCEE4(Obj_FCEE4 *self, s32 style, bool val) {
+    if (style < 0xC) {
+        return ((s32 (*)(void *, s32, bool)) _ZN3paf9PhSRender8SetStyleEib)(self->unk08, style, val);
+    }
+    if (style < 0x19) {
+        s32 r = ((s32 (*)(void *, s32, bool)) (*(void ***) self->unk24)[0xC / 4])(self->unk24, style, val);
+        r |= ((s32 (*)(void *, s32, bool)) func_00069234)(self->unk30, style, val);
+        r |= ((s32 (*)(void *, s32, bool)) func_00069234)(self->unkF0, style, val);
+        if (self->unk20 != 0) r |= ((s32 (*)(void *, s32, bool)) (*(void ***) self->unk20)[0xC / 4])(self->unk20, style, val);
+        if (self->unk1C != 0) r |= ((s32 (*)(void *, s32, bool)) func_000CE728)(self->unk1C, style, val);
+        return r;
+    }
+    return set_txt_FCEE4(self, style, val);
+}
+static inline s32 set_txt_FCFFC(Obj_FCEE4 *self, s32 style, s32 val) {
+    if (func_000FDD50((StyleHost *) self) < 0) return -1;
+    return ((s32 (*)(void *, s32, s32)) func_000CE7E4)(self->unk1C, style, val);
+}
+extern "C" s32 func_000FCFFC(Obj_FCEE4 *self, s32 style, s32 val) {
+    if (style == 0x19) {
+        ((void (*)(void *, s32)) self->vt[0x90 / 4])(self, val);
+    }
+    if (style < 0xC) {
+        return ((s32 (*)(void *, s32, s32)) _ZN3paf9PhSRender8SetStyleEii)(self->unk08, style, val);
+    }
+    if (style < 0x19) {
+        s32 r = ((s32 (*)(void *, s32, s32)) (*(void ***) self->unk24)[0x10 / 4])(self->unk24, style, val);
+        r |= ((s32 (*)(void *, s32, s32)) func_00069170)(self->unk30, style, val);
+        r |= ((s32 (*)(void *, s32, s32)) func_00069170)(self->unkF0, style, val);
+        if (self->unk20 != 0) r |= ((s32 (*)(void *, s32, s32)) (*(void ***) self->unk20)[0x10 / 4])(self->unk20, style, val);
+        if (self->unk1C != 0) r |= ((s32 (*)(void *, s32, s32)) func_000CE7E4)(self->unk1C, style, val);
+        return r;
+    }
+    return set_txt_FCFFC(self, style, val);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FCEE4);
 
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FCFFC);
+#endif
 
 struct StyleHost;
 extern "C" int func_000FDD50(StyleHost *);
@@ -1307,7 +1363,34 @@ extern "C" s32 func_000FDCD8(StyleHost *self, s32 *p) {
     return r;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_00074818(void *, void *, s32);
+struct Obj_FDD50 {
+    void *vt;
+    u8 pad04[4];
+    u8 unk08[0x14];
+    void *unk1C;
+    void *unk20;
+    void *unk24;
+};
+extern "C" int func_000FDD50(StyleHost *self_h) {
+    Obj_FDD50 *self = (Obj_FDD50 *) self_h;
+    if (self->unk1C != 0) return 0;
+    void *p = ::operator new(0x190);
+    func_00074818(p, self->unk08, 0);
+    self->unk1C = p;
+    if (p == 0) return -1;
+    ((s32 (*)(void *, s32, void *)) func_000CE9D0)(p, 0x12, (u8 *) self->unk24 + 0x30);
+    ((s32 (*)(void *, s32, s32)) func_000CE7E4)(self->unk1C, 0xE, *(s32 *) ((u8 *) self->unk24 + 0x60));
+    vec4 v(0.0f, -1.0f, 0.0f, 1.0f);
+    ((s32 (*)(void *, s32, vec4 *)) func_000CE9D0)(self->unk1C, 0x10, &v);
+    ((s32 (*)(void *, s32, float)) func_000CE8C4)(self->unk1C, 0x1B, 7.605f);
+    *(u8 *) ((u8 *) self->unk1C + 0xC) = 1;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FDD50);
+#endif
 
 struct VDE34 { char p[0x18]; void (*f)(void *, int, void *); };
 struct WDE34 { char p[0x18]; int (*f)(void *, int, void *); };
