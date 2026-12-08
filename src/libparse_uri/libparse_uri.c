@@ -115,7 +115,64 @@ char *func_000001A0(const unsigned char *src, char *dst, unsigned int n)
 }
 #endif
 
+#if FW_VERSION == 100
+int sceUriUnescape(unsigned char *out, SceSize *require, SceSize prepare, const unsigned char *in)
+{
+    int ret = 0;
+    SceSize total = 0;
+    SceBool output = 1;
+
+    if (in == NULL) {
+        ret = 0x804331FE;
+        goto end;
+    }
+    if (out == NULL) {
+        output = 0;
+        if (require == NULL) {
+            ret = 0x804331FE;
+            goto end;
+        }
+    }
+    ret = uri_decoded_len(in);
+    if (ret < 0) {
+        ret = 0x80433060;
+        goto end;
+    }
+    for (; *in != 0;) {
+        total += 1;
+        if ((prepare < total) & (output == 1)) {
+            ret = 0x80433022;
+            goto end;
+        }
+        if (*in == '%') {
+            if (output == 1) {
+                *out++ = (func_0000175C(in[1]) << 4) + func_0000175C(in[2]);
+            }
+            in += 3;
+        } else {
+            if (output == 1) {
+                *out++ = *in;
+            }
+            in += 1;
+        }
+    }
+    total += 1;
+    if ((prepare < total) & (output == 1)) {
+        ret = 0x80433022;
+        goto end;
+    }
+    if (output == 1) {
+        *out = '\0';
+    }
+    if (require != NULL) {
+        *require = total;
+    }
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libparse_uri", sceUriUnescape);
+#endif
 
 INCLUDE_ASM("nonmatchings/libparse_uri", sceUriParse);
 
@@ -319,7 +376,49 @@ int uri_decoded_len(const unsigned char *s)
 
 INCLUDE_ASM("nonmatchings/libparse_uri", _userinfo_parse);
 
+#if FW_VERSION == 100
+int _scheme_parse(unsigned char *scheme, const unsigned char *uri, SceSize *require, SceSize prepare, SceBool output)
+{
+    SceSize len;
+    SceSize idx = 0;
+
+    if (uri == NULL)
+        return 0x80433060;
+    len = strlen((const char *)uri);
+    for (;;) {
+        if (_is_scheme_char(uri[idx]) != 1)
+            break;
+        if (idx == len)
+            break;
+        idx++;
+    }
+    if ((((const u8 *)&D_00002A19)[uri[0]] & 4) != 0 || uri[idx] != ':') {
+        if (require != NULL) {
+            *require = 1;
+        }
+        if (output == 1) {
+            if (prepare < 2) {
+                return 0x80433022;
+            }
+            scheme[0] = '\0';
+        }
+        return 0;
+    } else {
+        SceSize req = idx + 1;
+        *require = req;
+        if (output == 1) {
+            if (prepare < req) {
+                return 0x80433022;
+            }
+            func_000018A0(scheme, (void *)uri, idx);
+            scheme[idx] = '\0';
+        }
+        return req;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/libparse_uri", _scheme_parse);
+#endif
 
 static __inline int is_host_char_inl(const SceUChar8 c)
 {
@@ -384,7 +483,50 @@ INCLUDE_ASM("nonmatchings/libparse_uri", func_00001398);
 INCLUDE_RODATA("nonmatchings/libparse_uri", D_000027B4);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_00001310(const unsigned char *scheme, SceUShort16 *port)
+{
+    char buf[128];
+    int len;
+    int i;
+    SceUShort16 p;
+
+    if (scheme == NULL) {
+        *port = 0;
+        return;
+    }
+    len = strlen((const char *)scheme);
+    if (len >= 128) {
+        *port = 0;
+        return;
+    }
+    for (i = 0; i < len; i++) {
+        u8 c = scheme[i];
+        buf[i] = c - ((((const u8 *)&D_00002A19)[c] & 2) ? 0x20 : 0);
+    }
+    buf[i] = '\0';
+    if (func_00001F64(buf, "HTTPS", 5) == 0) {
+        p = 443;
+    } else if (func_00001F64(buf, "HTTP", 4) == 0) {
+        p = 80;
+    } else if (func_00001F64(buf, "FTP", 3) == 0) {
+        p = 21;
+    } else if (func_00001F64(buf, "SVN+SSH", 7) == 0) {
+        p = 22;
+    } else if (func_00001F64(buf, "IMAP", 4) == 0) {
+        p = 143;
+    } else if (func_00001F64(buf, "GOPHER", 6) == 0) {
+        p = 70;
+    } else if (func_00001F64(buf, "RTSP", 4) == 0) {
+        p = 554;
+    } else if (func_00001F64(buf, "SSH", 3) == 0) {
+        p = 22;
+    } else {
+        p = 0;
+    }
+    *port = p;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libparse_uri", func_00001310);
 #endif
 
