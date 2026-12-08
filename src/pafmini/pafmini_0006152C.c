@@ -265,11 +265,132 @@ INCLUDE_RODATA("nonmatchings/pafmini_0006152C", D_00105BFC);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0006152C", D_00105C00);
 
-INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_0007AD30);
+struct PhMenuItemSlot {
+    struct PhMenuItemWidget **items;
+    u32 count;
+    u32 pad8;
+    u32 padC;
+    struct PhMenuItemWidget *&operator[](u32 i) { return items[i]; }
+};
 
-INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_00062364);
+struct PhMenuSlotVec {
+    PhMenuItemSlot *data;
+    PhMenuItemSlot &operator[](s32 i) { return data[i]; }
+};
 
-INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_0007AF10);
+struct PhMenuItemWidget {
+    void **vtable;
+    u8 pad4[0xC];
+    u32 flags;
+    u8 pad14[0x1D8];
+    s32 unk1EC;
+};
+
+struct PhMenuList100 {
+    u8 pad0[0x10];
+    u32 flags;
+    u8 pad14[0x30C];
+    float unk320;
+    u8 pad324[0xC];
+    u8 unk330;
+    u8 unk331;
+    u8 pad332[2];
+    float unk334;
+    s32 unk338;
+    s32 unk33C;
+    s32 unk340;
+    s32 unk344;
+    s32 unk348;
+    u8 pad34C[0x36C];
+    PhMenuSlotVec unk6B8;
+    u8 pad6BC[0xC];
+    bool unk6C8;
+    u8 pad6C9[7];
+    s32 unk6D0;
+    float unk6D4;
+    u8 pad6D8[8];
+    float unk6E0;
+    float unk6E4;
+    float unk6E8;
+    float unk6EC;
+    float unk6F0;
+    float unk6F4;
+    u8 pad6F8[4];
+    paf::PhWidget *unk6FC;
+};
+
+extern "C" {
+void func_00077374(PhMenuList100 *self, paf::PhEvent *ev);
+void func_000774F4(PhMenuList100 *self, s32 a1, u8 a2);
+void func_000776C8(PhMenuList100 *self);
+vec4 func_0007BBD4(PhMenuList100 *self);
+s32 func_00078D54(PhMenuList100 *self, s32 a1, s32 a2, s32 a3);
+void func_000796DC(PhMenuList100 *self, s32 a1, s32 a2);
+void func_0007BACC(PhMenuList100 *self, s32 idx, vec4 col);
+s32 _ZN3paf9PhHandler9IsTimerCBEi(void *self, s32 id);
+}
+
+extern "C" void func_0007AD30(PhMenuList100 *self, paf::PhEvent *ev) {
+    vec4 col;
+    col.x = 1.0f;
+    col.y = 1.0f;
+    col.z = 1.0f;
+    col.w = 0.0f;
+    self->unk6FC->SetAnim(0x1000002, 100.0f, 0.0f, 0, col);
+    if (self->unk330 != 0 && self->unk331 != 0) {
+        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE((s32)self, 0x80008, (s32)ev);
+        col.x = 0.9f;
+        col.y = 0.9f;
+        col.z = 0.9f;
+        col.w = 1.0f;
+        func_0007BACC(self, self->unk6D0, col);
+    }
+    func_00077374(self, ev);
+}
+
+extern "C" void func_00062364(PhMenuList100 *self, s32 a1, u8 a2) {
+    paf::PhWidget *w = self->unk6FC;
+    vec4 col;
+    col.x = 1.0f;
+    col.y = 1.0f;
+    col.z = 1.0f;
+    col.w = 0.0f;
+    w->vfunc50(col);
+    w->KillTimerCB(0x1000002);
+    col.x = 1.0f;
+    col.y = 1.0f;
+    col.z = 1.0f;
+    col.w = 1.0f;
+    self->unk6FC->SetAnim(0x1000002, 600.0f, 0.0f, 0x400, col);
+    if (self->unk330 != 0) {
+        col.x = 1.0f;
+        col.y = 1.0f;
+        col.z = 1.0f;
+        col.w = 1.0f;
+        func_0007BACC(self, self->unk6D0, col);
+    }
+    func_000774F4(self, a1, a2);
+}
+
+extern "C" void func_0007AF10(PhMenuList100 *self) {
+    func_000776C8(self);
+    if (self->unk6C8 != 0) {
+        if (!_ZN3paf9PhHandler9IsTimerCBEi(self, 0x100000C)) {
+            vec4 sz = func_0007BBD4(self);
+            if (sz.x != 0.0f) {
+                self->unk6E0 = sz.x;
+                self->unk6EC = sz.y;
+                vec4 v;
+                v.x = sz.x + 40.0f;
+                v.y = sz.y;
+                v.z = 0.0f;
+                v.w = 1.0f;
+                self->unk6FC->vfunc74(0x12, v);
+                self->unk6C8 = 0;
+            }
+        }
+    }
+}
 
 extern "C" s32 func_00077930(s32, s32, s32);
 
@@ -373,9 +494,46 @@ s32 func_00062A90(struct Unk_func_00062968_0 *arg0, s32 arg1, s32 arg2) {
     return M2C_FIELD(*temp_v0, s32 (**)(void **, s32, s32), 0xB0)(temp_v0, arg1, 0);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_0007B2BC);
+extern "C" void func_0007B2BC(PhMenuList100 *self, const vec4 &sz) {
+    ((paf::PhWidget *)self)->SetSize_ontimer(sz);
+    float x = sz.x;
+    if (x != 0.0f) {
+        self->unk6E8 = x;
+        self->unk6E4 = x;
+        self->unk6E0 = x;
+        float y = sz.y;
+        self->unk6F4 = y;
+        self->unk6F0 = y;
+        self->unk6EC = y;
+        vec4 v;
+        v.x = x + 40.0f;
+        v.y = y;
+        v.z = 0.0f;
+        v.w = 1.0f;
+        self->unk6FC->vfunc74(0x12, v);
+        self->unk6C8 = 0;
+    }
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_0007B364);
+extern "C" s32 func_0007B364(PhMenuList100 *self, s32 a1, s32 a2, s32 a3) {
+    s32 r = func_00078D54(self, a1, a2, a3);
+    if (r != 0) {
+        return r;
+    }
+    paf::PhWidget *w = self->unk6FC;
+    self->unk6C8 = 1;
+    self->unk6D0 = a3;
+    float y = -self->unk334 * (float)a3;
+    self->unk6D4 = y;
+    vec4 pos;
+    pos.x = 0.0f;
+    pos.y = y;
+    pos.z = 0.0f;
+    pos.w = 1.0f;
+    w->SetPos_ontimer(pos, NULL);
+    w->KillTimerCB(0x1000001);
+    return 0;
+}
 
 extern "C" s32 func_0007B410(char *p, s32 v) {
     s32 r = func_0005F498(p, v);
@@ -404,11 +562,62 @@ INCLUDE_ASM("nonmatchings/pafmini_0006152C", _ZN3paf10PhMenuList11SetSelectedEi)
 
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_0007B6E8);
 
-INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_0007BA0C);
+extern "C" void func_0007BA0C(PhMenuList100 *self, s32 from, s32 to) {
+    func_000796DC(self, from, to);
+    if (((self->flags >> 4) & 1) == 0) {
+        return;
+    }
+    for (s32 i = from; i <= to; i++) {
+        if (i >= 0 && i < self->unk338 && i == self->unk6D0) {
+            vec4 col;
+            col.x = 1.0f;
+            col.y = 1.0f;
+            col.z = 1.0f;
+            col.w = 1.0f;
+            func_0007BACC(self, i, col);
+        }
+    }
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_0007BACC);
+static inline vec4 mk_vec4(float x, float y, float z, float w) {
+    vec4 v;
+    v.x = x;
+    v.y = y;
+    v.z = z;
+    v.w = w;
+    return v;
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_0007BBD4);
+extern "C" void func_0007BACC(PhMenuList100 *self, s32 idx, vec4 col) {
+    if (idx < self->unk344 || idx > self->unk348) {
+        return;
+    }
+    s32 slot = idx % (self->unk33C + 1);
+    for (u32 i = 0; i < self->unk6B8[slot].count; i++) {
+        PhMenuItemWidget *w = self->unk6B8[slot][i];
+        if (w->unk1EC == 2) {
+            func_000767EC(w, 0, (s32)&col);
+        }
+    }
+}
+
+extern "C" vec4 func_0007BBD4(PhMenuList100 *self) {
+    vec4 res = mk_vec4(0.0f, 0.0f, 0.0f, 1.0f);
+    s32 sel = self->unk6D0;
+    if (sel < self->unk344 || sel > self->unk348) {
+        return res;
+    }
+    s32 slot = sel % (self->unk33C + 1);
+    PhMenuItemWidget *w = self->unk6B8[slot][0];
+    if (((w->flags >> 12) & 1) == 0) {
+        ((paf::PhWidget *)w)->vfunc94(0x12, res.x);
+    }
+    float f = self->unk320;
+    if (f != 0.0f) {
+        res.x = f;
+    }
+    return res;
+}
 
 #if FW_VERSION == 100
 struct W_63994 { void **vt; };
