@@ -281,6 +281,220 @@ INCLUDE_RODATA("nonmatchings/paf_016744", D_0016F570);
 
 INCLUDE_RODATA("nonmatchings/paf_016744", D_0016F588);
 
+#if FW_VERSION == 100
+struct PSJSWidgetLock {
+    s32 state;
+    PSJSWidgetLock() { state = sceKernelSuspendDispatchThread(); }
+    ~PSJSWidgetLock() { sceKernelResumeDispatchThread(state); }
+};
+struct PSJSWidgetObj {
+    u8 pad00[0x1C];
+    void *f1C;
+};
+struct PSJSWidgetValImpl {
+    s32 refcnt;
+    s32 type;
+    PSJSWidgetObj *ptr;
+};
+extern "C" float _ZNK9PSJSValue7ToFloatEv(const void *);
+extern "C" void _ZN9PSJSValueaSEP13PSJSValueImpl(void *, void *);
+extern "C" void *_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext(void *);
+extern "C" void *_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(void *, float);
+extern "C" void *_Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue(void *, s32, void *);
+extern "C" void _ZN3paf8PhWidget14SetPos_ontimerERK4vec4PS0_(paf::PhWidget *, const vec4 &, vec4 *);
+extern "C" void func_000D8738(paf::PhWidget *, const vec4 &, const vec4 &, s32);
+extern "C" void _ZN3paf8PhWidget14SetRot_ontimerERK4vec4PS0_i(paf::PhWidget *, const vec4 &, vec4 *, s32);
+struct PSJSWidgetVal {
+    PSJSWidgetValImpl *p;
+    PSJSWidgetVal(PSJSWidgetValImpl *x) : p(x) { if (p) p->refcnt++; }
+    ~PSJSWidgetVal() { if (p) ((void (*)(void *))_ZN13PSJSValueImpl6DecRefEv)(p); }
+    float ToFloat() const { return _ZNK9PSJSValue7ToFloatEv(this); }
+    PSJSWidgetObj *ToObj() const {
+        if (p != 0 && p->type == 9) return p->ptr;
+        return 0;
+    }
+};
+struct PSJSWidgetVec4 {
+    float x, y, z, w;
+    PSJSWidgetVec4() {}
+    PSJSWidgetVec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+};
+struct PSJSWidgetVt {
+    void **vt;
+    u8 pad04[0x20C];
+    vec4 col;
+    const vec4 &GetColor() const { return col; }
+};
+extern "C" PSJSWidgetVec4 _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(paf::PhWidget *, paf::PhWidget *, const PSJSWidgetVec4 &);
+extern "C" PSJSWidgetVec4 _ZN3paf8PhWidget6GetRotEPS0_RK4vec4i(paf::PhWidget *, paf::PhWidget *, const PSJSWidgetVec4 &, s32);
+
+extern "C" s32 func_00017AA4(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSWidgetVal *argv, void *ret_v) {
+    float x = 0.0f, y = 0.0f, z = 0.0f;
+    if (argc > 0) {
+        x = argv[0].ToFloat();
+        if (argc > 1) {
+            y = argv[1].ToFloat();
+            if (argc > 2) {
+                z = argv[2].ToFloat();
+            }
+        }
+    }
+    PSJSWidgetObj *obj = self_v->ToObj();
+    {
+        PSJSWidgetLock lock;
+        paf::PhWidget *w = *(paf::PhWidget **)func_0003F340(obj->f1C);
+        if (w != 0) {
+            vec4 v;
+            v.x = x; v.y = y; v.z = z; v.w = 1.0f;
+            _ZN3paf8PhWidget14SetPos_ontimerERK4vec4PS0_(w, v, 0);
+            ((void (*)(void *, s32))_ZN3paf9PhHandler11KillTimerCBEi)(w, 0x1000001);
+        }
+    }
+    ((void (*)(void *, void *))_ZN9PSJSValueaSERKS_)(ret_v, self_v);
+    return 1;
+}
+
+extern "C" s32 func_00017BD4(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSWidgetVal *argv, void *ret_v) {
+    vec4 v1, v2;
+    v1.x = 0.0f; v1.y = 0.0f; v1.z = 0.0f; v1.w = 0.0f;
+    v2.x = 0.0f; v2.y = 0.0f; v2.z = 0.0f; v2.w = 0.0f;
+    if (argc > 0) {
+        v1.x = argv[0].ToFloat();
+        if (argc > 1) {
+            v1.y = argv[1].ToFloat();
+            if (argc > 2) {
+                v1.z = argv[2].ToFloat();
+                if (argc > 3) {
+                    v2.x = argv[3].ToFloat();
+                    if (argc > 4) {
+                        v2.y = argv[4].ToFloat();
+                        if (argc > 5) {
+                            v2.z = argv[5].ToFloat();
+                        }
+                    }
+                }
+            }
+        }
+    }
+    PSJSWidgetObj *obj = self_v->ToObj();
+    {
+        PSJSWidgetLock lock;
+        paf::PhWidget *w = *(paf::PhWidget **)func_0003F340(obj->f1C);
+        if (w != 0) {
+            func_000D8738(w, v1, v2, 0);
+        }
+    }
+    ((void (*)(void *, void *))_ZN9PSJSValueaSERKS_)(ret_v, self_v);
+    return 1;
+}
+
+extern "C" s32 func_00017D14(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSWidgetVal *argv, void *ret_v) {
+    float x = 0.0f, y = 0.0f, z = 0.0f;
+    if (argc > 0) {
+        x = argv[0].ToFloat();
+        if (argc > 1) {
+            y = argv[1].ToFloat();
+            if (argc > 2) {
+                z = argv[2].ToFloat();
+            }
+        }
+    }
+    PSJSWidgetObj *obj = self_v->ToObj();
+    {
+        PSJSWidgetLock lock;
+        PSJSWidgetVt *w = *(PSJSWidgetVt **)func_0003F340(obj->f1C);
+        if (w != 0) {
+            vec4 v;
+            v.x = x; v.y = y; v.z = z; v.w = 1.0f;
+            ((void (*)(PSJSWidgetVt *, const vec4 &))w->vt[0x58 / 4])(w, v);
+            ((void (*)(void *, s32))_ZN3paf9PhHandler11KillTimerCBEi)(w, 0x1000004);
+        }
+    }
+    ((void (*)(void *, void *))_ZN9PSJSValueaSERKS_)(ret_v, self_v);
+    return 1;
+}
+
+extern "C" s32 func_00017E48(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSWidgetVal *argv, void *ret_v) {
+    float x = 0.0f, y = 0.0f, z = 0.0f;
+    if (argc > 0) {
+        x = argv[0].ToFloat();
+        if (argc > 1) {
+            y = argv[1].ToFloat();
+            if (argc > 2) {
+                z = argv[2].ToFloat();
+            }
+        }
+    }
+    PSJSWidgetObj *obj = self_v->ToObj();
+    {
+        PSJSWidgetLock lock;
+        paf::PhWidget *w = *(paf::PhWidget **)func_0003F340(obj->f1C);
+        if (w != 0) {
+            vec4 v;
+            v.x = x; v.y = y; v.z = z; v.w = 1.0f;
+            ((void (*)(paf::PhWidget *, const vec4 &))_ZN3paf8PhWidget16SetScale_ontimerERK4vec4)(w, v);
+            ((void (*)(void *, s32))_ZN3paf9PhHandler11KillTimerCBEi)(w, 0x1000005);
+        }
+    }
+    ((void (*)(void *, void *))_ZN9PSJSValueaSERKS_)(ret_v, self_v);
+    return 1;
+}
+
+extern "C" s32 func_00017F74(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSWidgetVal *argv, void *ret_v) {
+    float r = 1.0f, g = 1.0f, b = 1.0f, a = 1.0f;
+    if (argc > 0) {
+        r = argv[0].ToFloat();
+        if (argc > 1) {
+            g = argv[1].ToFloat();
+            if (argc > 2) {
+                b = argv[2].ToFloat();
+                if (argc > 3) {
+                    a = argv[3].ToFloat();
+                }
+            }
+        }
+    }
+    PSJSWidgetObj *obj = self_v->ToObj();
+    {
+        PSJSWidgetLock lock;
+        PSJSWidgetVt *w = *(PSJSWidgetVt **)func_0003F340(obj->f1C);
+        if (w != 0) {
+            vec4 v;
+            v.x = r; v.y = g; v.z = b; v.w = a;
+            ((void (*)(PSJSWidgetVt *, const vec4 &))w->vt[0x50 / 4])(w, v);
+            ((void (*)(void *, s32))_ZN3paf9PhHandler11KillTimerCBEi)(w, 0x1000002);
+        }
+    }
+    ((void (*)(void *, void *))_ZN9PSJSValueaSERKS_)(ret_v, self_v);
+    return 1;
+}
+
+extern "C" s32 func_000180C4(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSWidgetVal *argv, void *ret_v) {
+    float x = 0.0f, y = 0.0f, z = 0.0f;
+    if (argc > 0) {
+        x = argv[0].ToFloat();
+        if (argc > 1) {
+            y = argv[1].ToFloat();
+            if (argc > 2) {
+                z = argv[2].ToFloat();
+            }
+        }
+    }
+    PSJSWidgetObj *obj = self_v->ToObj();
+    {
+        PSJSWidgetLock lock;
+        paf::PhWidget *w = *(paf::PhWidget **)func_0003F340(obj->f1C);
+        if (w != 0) {
+            vec4 v;
+            v.x = x; v.y = y; v.z = z; v.w = 1.0f;
+            _ZN3paf8PhWidget14SetRot_ontimerERK4vec4PS0_i(w, v, 0, 0);
+            ((void (*)(void *, s32))_ZN3paf9PhHandler11KillTimerCBEi)(w, 0x1000006);
+        }
+    }
+    ((void (*)(void *, void *))_ZN9PSJSValueaSERKS_)(ret_v, self_v);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_016744", func_00017AA4);
 
 INCLUDE_ASM("nonmatchings/paf_016744", func_00017BD4);
@@ -292,6 +506,7 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_00017E48);
 INCLUDE_ASM("nonmatchings/paf_016744", func_00017F74);
 
 INCLUDE_ASM("nonmatchings/paf_016744", func_000180C4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_016744", func_000181F8);
 
@@ -374,7 +589,35 @@ extern "C" s32 func_000183FC(PSJSContext const *ctx, PSJSValue *self, int ct, in
 INCLUDE_ASM("nonmatchings/paf_016744", func_000183FC);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00018510(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSWidgetVal *argv, void *ret_v) {
+    PSJSWidgetObj *obj = self_v->ToObj();
+    PSJSWidgetVec4 pos;
+    paf::PhWidget *w;
+    {
+        PSJSWidgetLock lock;
+        w = *(paf::PhWidget **)func_0003F340(obj->f1C);
+        if (w != 0) {
+            pos = _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(w, 0, PSJSWidgetVec4(0.0f, 0.0f, 0.0f, 1.0f));
+        }
+    }
+    if (w != 0) {
+        PSJSWidgetVal arr[3] = {
+            PSJSWidgetVal((PSJSWidgetValImpl *)_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(ctx, pos.x)),
+            PSJSWidgetVal((PSJSWidgetValImpl *)_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(ctx, pos.y)),
+            PSJSWidgetVal((PSJSWidgetValImpl *)_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(ctx, pos.z))
+        };
+        void *a = _Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue(ctx, 3, arr);
+        _ZN9PSJSValueaSEP13PSJSValueImpl(ret_v, a);
+    } else {
+        void *u = _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext(ctx);
+        _ZN9PSJSValueaSEP13PSJSValueImpl(ret_v, u);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_016744", func_00018510);
+#endif
 
 #if FW_VERSION == 100
 struct Lk_186B4 {
@@ -449,9 +692,65 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_000186B4);
 INCLUDE_ASM("nonmatchings/paf_016744", func_00018830);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000189AC(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSWidgetVal *argv, void *ret_v) {
+    PSJSWidgetObj *obj = self_v->ToObj();
+    vec4 col;
+    PSJSWidgetVt *w;
+    {
+        PSJSWidgetLock lock;
+        w = *(PSJSWidgetVt **)func_0003F340(obj->f1C);
+        if (w != 0) {
+            const vec4 &c = w->GetColor();
+            col = c;
+        }
+    }
+    if (w != 0) {
+        PSJSWidgetVal arr[4] = {
+            PSJSWidgetVal((PSJSWidgetValImpl *)_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(ctx, col.x)),
+            PSJSWidgetVal((PSJSWidgetValImpl *)_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(ctx, col.y)),
+            PSJSWidgetVal((PSJSWidgetValImpl *)_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(ctx, col.z)),
+            PSJSWidgetVal((PSJSWidgetValImpl *)_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(ctx, col.w))
+        };
+        void *a = _Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue(ctx, 4, arr);
+        _ZN9PSJSValueaSEP13PSJSValueImpl(ret_v, a);
+    } else {
+        void *u = _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext(ctx);
+        _ZN9PSJSValueaSEP13PSJSValueImpl(ret_v, u);
+    }
+    return 1;
+}
+
+extern "C" s32 func_00018B4C(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSWidgetVal *argv, void *ret_v) {
+    PSJSWidgetObj *obj = self_v->ToObj();
+    PSJSWidgetVec4 rot;
+    paf::PhWidget *w;
+    {
+        PSJSWidgetLock lock;
+        w = *(paf::PhWidget **)func_0003F340(obj->f1C);
+        if (w != 0) {
+            rot = _ZN3paf8PhWidget6GetRotEPS0_RK4vec4i(w, 0, PSJSWidgetVec4(0.0f, 0.0f, 0.0f, 1.0f), 0);
+        }
+    }
+    if (w != 0) {
+        PSJSWidgetVal arr[3] = {
+            PSJSWidgetVal((PSJSWidgetValImpl *)_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(ctx, rot.x)),
+            PSJSWidgetVal((PSJSWidgetValImpl *)_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(ctx, rot.y)),
+            PSJSWidgetVal((PSJSWidgetValImpl *)_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(ctx, rot.z))
+        };
+        void *a = _Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue(ctx, 3, arr);
+        _ZN9PSJSValueaSEP13PSJSValueImpl(ret_v, a);
+    } else {
+        void *u = _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext(ctx);
+        _ZN9PSJSValueaSEP13PSJSValueImpl(ret_v, u);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_016744", func_000189AC);
 
 INCLUDE_ASM("nonmatchings/paf_016744", func_00018B4C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00018CF4(const PSJSContext &ctx, const PSJSValue &self, s32 arg2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
@@ -577,7 +876,40 @@ extern "C" s32 func_00018FDC(PSJSContext const *ctx, PSJSValue *self, int ct, in
 INCLUDE_ASM("nonmatchings/paf_016744", func_00018FDC);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00019130(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSWidgetVal *argv, void *ret_v) {
+    float r = 1.0f, g = 1.0f, b = 1.0f, a = 1.0f, t = 0.0f;
+    if (argc > 0) {
+        r = argv[0].ToFloat();
+        if (argc > 1) {
+            g = argv[1].ToFloat();
+            if (argc > 2) {
+                b = argv[2].ToFloat();
+                if (argc > 3) {
+                    a = argv[3].ToFloat();
+                    if (argc > 4) {
+                        t = argv[4].ToFloat();
+                    }
+                }
+            }
+        }
+    }
+    PSJSWidgetObj *obj = self_v->ToObj();
+    {
+        PSJSWidgetLock lock;
+        paf::PhWidget *w = *(paf::PhWidget **)func_0003F340(obj->f1C);
+        if (w != 0) {
+            vec4 v;
+            v.x = r; v.y = g; v.z = b; v.w = a;
+            w->SetAnim(0x1000002, t, 0.0f, 0, v);
+        }
+    }
+    ((void (*)(void *, void *))_ZN9PSJSValueaSERKS_)(ret_v, self_v);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_016744", func_00019130);
+#endif
 
 #if FW_VERSION == 100
 struct Lk192A0 { s32 state; Lk192A0(s32 s) { state = s; } ~Lk192A0() { sceKernelResumeDispatchThread(state); } };
