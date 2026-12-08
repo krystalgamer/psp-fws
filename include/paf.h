@@ -45,16 +45,19 @@ vec4 operator+(vec4 const &, vec4 const &);
 namespace paf {
 
 class SurfaceCLUT;
+class SurfacePool;
 template <class T> class SurfaceRCPtr;
 
 /* reference-counted surface (texture image): refCount at +4, virtual dtor */
 class Surface {
 public:
+    Surface(SurfacePool *, int, int, ImageMode, ImageOrder, bool, int);
     virtual ~Surface();
 
     s32 refCount;
     int Lock(int);
     int Unlock();
+    int Copy(int, const void *, ImageOrder, int);
     enum PageMode {};
     s32 GetActivePage(paf::Surface::PageMode) const;
     static int GetPageSize(int, int, ImageMode, ImageOrder);

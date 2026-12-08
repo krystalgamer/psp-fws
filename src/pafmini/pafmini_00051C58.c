@@ -1949,7 +1949,17 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006F568);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf7PhClock7SetTimeERKNS0_10datetime_tE);
 
+#if FW_VERSION == 100
+s32 paf::PhClock::GetTime(paf::PhClock::datetime_t &out) {
+    if (*(s32 *) ((u8 *) this + 0x330) == 0) {
+        return -1;
+    }
+    out = *(paf::PhClock::datetime_t *) ((u8 *) this + 0x37C);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf7PhClock7GetTimeERNS0_10datetime_tE);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006F70C);
 

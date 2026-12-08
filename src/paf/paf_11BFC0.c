@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -ffunction-sections */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -213,7 +215,66 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C354C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN14Class_001318A0D2Ev);
+extern "C" {
+void func_000C46C8(void *);
+void func_0011EE50(char *, int);
+extern s32 D_0013BA30;
+extern void *D_0013BA14;
+extern void *D_0013BA18;
+}
+struct SemaLock_SurfDtor {
+    s32 *sema;
+    SemaLock_SurfDtor(s32 *s) : sema(s) { sceKernelWaitSema(*s, 1, 0); }
+    ~SemaLock_SurfDtor() { sceKernelSignalSema(*sema, 1); }
+};
+struct Node_SurfDtor {
+    Node_SurfDtor *next;
+    Node_SurfDtor *prev;
+    inline void Unlink() {
+        next->prev = prev;
+        prev->next = next;
+    }
+};
+struct RCBase_SurfDtor {
+    virtual ~RCBase_SurfDtor();
+    s32 refCount;
+};
+struct RCPtr_SurfDtor {
+    RCBase_SurfDtor *ptr;
+    ~RCPtr_SurfDtor() {
+        if (ptr != 0 && --ptr->refCount <= 0) delete ptr;
+    }
+};
+class SurfBase_SurfDtor {
+public:
+    virtual ~SurfBase_SurfDtor() {}
+    virtual void key_anchor();
+};
+class Surface_Dtor : public SurfBase_SurfDtor {
+public:
+    u8 pad0[0x10 - 4];
+    Node_SurfDtor node;
+    u8 pad1[0x58 - 0x18];
+    void *buf;
+    u8 pad2[0x6C - 0x5C];
+    RCPtr_SurfDtor f6C;
+    RCPtr_SurfDtor f70;
+    void *pool;
+    virtual ~Surface_Dtor();
+    virtual void key_anchor();
+};
+Surface_Dtor::~Surface_Dtor() {
+    SemaLock_SurfDtor lk(&D_0013BA30);
+    func_000C46C8(this);
+    if (pool != 0) {
+        if (__builtin_expect(buf != 0, 0)) {
+            func_0011EE50((char *) pool, (int) buf);
+        }
+    }
+    if (D_0013BA14 == this) D_0013BA14 = 0;
+    if (D_0013BA18 == this) D_0013BA18 = 0;
+    node.Unlink();
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 270
@@ -226,16 +287,8 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C5FD4);
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C6118);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN14Class_001318A0D1Ev);
-#endif
-
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C37C4);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN14Class_001318A0D0Ev);
 #endif
 
 #if FW_VERSION == 150

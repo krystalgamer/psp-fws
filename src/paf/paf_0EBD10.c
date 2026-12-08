@@ -115,9 +115,54 @@ s32 paf::PhNumSpin::WidgetType() {
     return D_001A4808;
 }
 
+#if FW_VERSION == 100
+struct SRender_NumSpin {
+    void *vt;
+    s32 f4, f8, fC, f10;
+    SRender_NumSpin() : vt(&D_0016EE58), f4(1), f8(1), fC(0x1110140), f10(0) {}
+};
+struct Alloc_NS1 { Alloc_NS1() {} ~Alloc_NS1() {} };
+struct Alloc_NS2 { Alloc_NS2() {} ~Alloc_NS2() {} };
+struct Alloc_NS3 { Alloc_NS3() {} ~Alloc_NS3() {} };
+struct Sub_NS_6B4 {
+    u8 pad[0x10];
+    Sub_NS_6B4(const Alloc_NS1 &a = Alloc_NS1());
+};
+struct Sub_NS_6C4 {
+    u8 pad[0x10];
+    Sub_NS_6C4(const Alloc_NS2 &a = Alloc_NS2());
+};
+struct Sub_NS_6E4 {
+    u8 pad[0x10];
+    Sub_NS_6E4(const Alloc_NS3 &a = Alloc_NS3());
+};
+class PhNumSpin_Base {
+public:
+    u8 pad[0x674 - 4];
+    PhNumSpin_Base(void *p, void *a);
+    virtual void key_anchor();
+};
+class PhNumSpin_Ctor : public PhNumSpin_Base {
+public:
+    bool f674;
+    bool f675;
+    u8 f676;
+    u8 f677;
+    SRender_NumSpin sr;
+    u8 pad2[0x28];
+    Sub_NS_6B4 f6B4;
+    Sub_NS_6C4 f6C4;
+    Sub_NS_6C4 f6D4;
+    Sub_NS_6E4 f6E4[2];
+    PhNumSpin_Ctor(void *p, void *a);
+    virtual void key_anchor();
+};
+PhNumSpin_Ctor::PhNumSpin_Ctor(void *p, void *a) : PhNumSpin_Base(p, a), f674(0), f675(0), f676(2), sr() {}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000EBFA0);
 
 INCLUDE_ASM("nonmatchings/paf_0EBD10", _ZN3paf9PhNumSpinC1EPNS_8PhWidgetEPNS_8PhAppearE);
+#endif
 
 #if FW_VERSION == 100
 extern "C" {

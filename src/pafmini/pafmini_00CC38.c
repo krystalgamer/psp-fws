@@ -91,6 +91,58 @@ void func_0000D2D0(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000D288);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+s32 sceKernelLoadModule(const char *, s32, void *);
+extern s32 D_0010F1A0;
+extern char D_000D19F4[];
+}
+struct Comp_D438 { Comp_D438() {} ~Comp_D438() {} };
+struct Alloc_D438 { Alloc_D438() {} ~Alloc_D438() {} };
+struct VStr_D438 {
+    void *buf;
+    s32 len;
+    s32 cap;
+    VStr_D438(const char *s) : buf(&D_000E6030), len(0) { func_00002464((s32) this, (s32) s); }
+};
+struct Map_D438 {
+    u8 pad[0xC];
+    Map_D438(const Comp_D438 &c = Comp_D438(), const Alloc_D438 &a = Alloc_D438()) { (void) c; ((void (*)(void *, void *)) func_0000A75C)(this, (void *) &a); }
+};
+struct SceKernelLMOption_D438 {
+    u32 size;
+    s32 mpidtext;
+    s32 mpiddata;
+    u32 flags;
+    u8 position;
+    u8 access;
+    u8 creserved[2];
+};
+struct ModuleImpl_Ctor {
+    VStr_D438 name;
+    s32 modid;
+    Map_D438 map;
+    s32 refCount;
+    ModuleImpl_Ctor(const char *path);
+};
+ModuleImpl_Ctor::ModuleImpl_Ctor(const char *path) : name(path), modid(0), map(), refCount(1) {
+    SceKernelLMOption_D438 opt;
+    opt.size = sizeof(opt);
+    opt.mpidtext = func_0000FCF0()[0];
+    opt.mpiddata = func_0000FCF0()[0];
+    opt.position = 0;
+    opt.access = 1;
+    s32 (*loader)(const char *, s32, void *) = *(s32 (**)(const char *, s32, void *)) &D_0010F1A0;
+    if (loader == 0) {
+        loader = sceKernelLoadModule;
+    }
+    modid = loader(path, 0, &opt);
+    if (modid < 0) {
+        sce_paf_private_printf(D_000D19F4, path, modid);
+        modid = 0;
+    }
+}
+#else
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000E8B4);
 #endif
@@ -100,6 +152,7 @@ INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000D2EC);
 #endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000D438);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000EFAC);

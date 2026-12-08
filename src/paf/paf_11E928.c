@@ -429,7 +429,13 @@ void func_000C5508(void) {
 }
 #endif
 
-#if FW_VERSION < 270 || FW_VERSION == 282
+#if FW_VERSION == 100
+struct Hd;
+extern "C" {
+void func_0011F07C(Hd *, s32 *);
+extern char D_0019D3A4[];
+}
+#elif FW_VERSION < 270 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11E928", func_0011E950);
 
 INCLUDE_ASM("nonmatchings/paf_11E928", _ZN3paf11SurfacePoolC1EPviPKc);
@@ -451,14 +457,35 @@ struct SemaLock_11E928 {
 class SurfacePool_Dtor {
 public:
     void *f4;
-    s32 f8;
+    void *f8;
     s32 fC;
     void *f10;
     s32 f14;
     s32 f18;
+    SurfacePool_Dtor(void *buf, s32 sz, const char *n);
     virtual ~SurfacePool_Dtor();
     virtual void key_anchor();
 };
+SurfacePool_Dtor::SurfacePool_Dtor(void *buf, s32 sz, const char *n) {
+    u32 aligned = ((u32) buf + 0xF) & ~0xF;
+    s32 rem = sz - (aligned - (u32) buf);
+    fC = rem & ~0xF;
+    f8 = (void *) aligned;
+    f14 = 0;
+    f18 = sceKernelCreateSema((void *) D_0019D3A4, 0x100, 1, 1, 0);
+    f4 = (void *) Heap_Create(0, fC, (s32) f8);
+    if (n != 0) {
+        f10 = sce_paf_private_malloc(sce_paf_private_strlen(n) + 1);
+        if (f10 != 0) {
+            sce_paf_private_strcpy((char *) f10, n);
+        }
+    } else {
+        f10 = 0;
+    }
+    SemaLock_11E928 lk(&D_001A7DA4);
+    s32 self = (s32) this;
+    func_0011F07C((Hd *) D_001A7D98, &self);
+}
 SurfacePool_Dtor::~SurfacePool_Dtor() {
     func_000C2F38(this);
     func_0011E6FC(this);

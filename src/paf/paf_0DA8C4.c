@@ -888,7 +888,17 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DCDD8);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf7PhClock7SetTimeERKNS0_10datetime_tE);
 
+#if FW_VERSION == 100
+int paf::PhClock::GetTime(paf::PhClock::datetime_t &out) {
+    if (*(s32 *) ((u8 *) this + 0x330) == 0) {
+        return -1;
+    }
+    out = *(paf::PhClock::datetime_t *) ((u8 *) this + 0x37C);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf7PhClock7GetTimeERNS0_10datetime_tE);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00085868);
