@@ -268,7 +268,53 @@ s32 func_00000AF4(char **file_arg, const char *key, char *out1, char *out2) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern void func_000036F4(void);
+extern char D_00017430[];
+extern char D_00017028[];
+
+typedef struct {
+    const char *path;
+    u32 unk4;
+    u32 size;
+    u32 unkC;
+} RebootFileInfo;
+
+s32 func_00000D40(u32 *arg0, char *arg1, char *arg2, char *arg3) {
+    RebootFileInfo info;
+    s32 ret;
+
+    func_00003AC8(func_000036F4);
+    if (arg1 != NULL) {
+        info.path = "/kd/pspcnf_tbl.txt";
+        if (func_00000768(&info) >= 0 && info.size != 0) {
+            char *p = D_00017028;
+            info.path = arg1;
+            D_00017430[0] = 0;
+            D_00017028[0] = 0;
+            if (func_00000AF4((void *)&info, arg1, D_00017430, p) >= 0) {
+                arg2 = D_00017430;
+                arg0[0x38 / 4] = (u32)p;
+                goto load;
+            }
+        }
+    }
+    if (arg2 == NULL) {
+        arg2 = "/kd/pspbtcnf_game.txt";
+    }
+    arg0[0x38 / 4] = (u32)arg3;
+load:
+    info.path = arg2;
+    ret = func_00000768(&info);
+    if (ret < 0) {
+        return ret;
+    }
+    func_00000784(arg0, (void *)&info);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti", func_00000D40);
+#endif
 
 INCLUDE_ASM("nonmatchings/rebooti", func_00000E4C);
 
