@@ -469,11 +469,55 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A5880);
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001026B4);
 #endif
 
+#if FW_VERSION == 100
+struct RefObj_10279C {
+    virtual ~RefObj_10279C();
+    s32 refCount;
+};
+struct RCPtr_10279C {
+    RefObj_10279C *ptr;
+    inline ~RCPtr_10279C() {
+        if (ptr != 0 && --ptr->refCount <= 0) {
+            delete ptr;
+        }
+    }
+};
+class SRender_10279C {
+public:
+    u8 pad[0x10];
+    virtual ~SRender_10279C() {}
+    virtual void key_anchor();
+};
+class PhAppBase_10279C {
+public:
+    u8 pad4[4];
+    SRender_10279C sr;
+    virtual ~PhAppBase_10279C() {}
+    virtual void key_anchor();
+};
+class PhApp_10279C_D : public PhAppBase_10279C {
+public:
+    void *f1C;
+    u8 pad20[8];
+    RCPtr_10279C arr1[32];
+    RCPtr_10279C arr2[32];
+    void *bufs[32];
+    virtual ~PhApp_10279C_D();
+    virtual void key_anchor();
+};
+PhApp_10279C_D::~PhApp_10279C_D() {
+    ((void (*)(void *)) func_00152108)(f1C);
+    for (s32 i = 0; i < 32; i++) {
+        sce_paf_private_free(bufs[i]);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_0010279C);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001028B0);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001029C4);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00102AE0(s32 a, s32 b, s32 c) {
@@ -1244,11 +1288,68 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104E84);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001050C0);
 
+#if FW_VERSION == 100
+extern "C" extern M2C_UNK D_0016EE58;
+struct RefObj_1052FC {
+    virtual ~RefObj_1052FC();
+    s32 refCount;
+};
+struct RCPtr_1052FC {
+    RefObj_1052FC *ptr;
+    inline ~RCPtr_1052FC() {
+        if (ptr != 0 && --ptr->refCount <= 0) {
+            delete ptr;
+        }
+    }
+};
+struct SPrimBase_1052FC {
+    virtual ~SPrimBase_1052FC() {}
+    virtual void key_anchor();
+};
+struct PhSPrim_1052FC : public SPrimBase_1052FC {
+    u8 pad4[0x60];
+    RCPtr_1052FC tex;
+    u8 pad68[0x58];
+    virtual ~PhSPrim_1052FC() {}
+    virtual void key_anchor();
+};
+class SRender_1052FC {
+public:
+    u8 pad[0x14];
+    virtual ~SRender_1052FC() {}
+    virtual void key_anchor();
+};
+class PhAppBase_1052FC {
+public:
+    u8 pad4[4];
+    SRender_1052FC sr;
+    virtual ~PhAppBase_1052FC() {}
+    virtual void key_anchor();
+};
+class PhApp_1052FC_D : public PhAppBase_1052FC {
+public:
+    PhSPrim_1052FC prim0;
+    u8 padE0[0x300];
+    PhSPrim_1052FC prim1;
+    u8 pad4A0[0x300];
+    PhSPrim_1052FC prim2;
+    u8 pad860[0x300];
+    PhSPrim_1052FC prim3;
+    PhSPrim_1052FC prim4;
+    PhSPrim_1052FC prim5;
+    PhSPrim_1052FC prim6;
+    virtual ~PhApp_1052FC_D();
+    virtual void key_anchor();
+};
+PhApp_1052FC_D::~PhApp_1052FC_D() {
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001052FC);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_0010553C);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_0010577C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_000A901C(void *);

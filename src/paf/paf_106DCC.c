@@ -1393,12 +1393,64 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B9830);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B5A48);
-#endif
-
+struct RefObj_B5A48 {
+    virtual ~RefObj_B5A48();
+    s32 refCount;
+};
+struct RCPtr_B5A48 {
+    RefObj_B5A48 *ptr;
+    inline ~RCPtr_B5A48() {
+        if (ptr != 0 && --ptr->refCount <= 0) {
+            delete ptr;
+        }
+    }
+};
+struct SPrimBase_B5A48 {
+    virtual ~SPrimBase_B5A48() {}
+    virtual void key_anchor();
+};
+struct PhSPrim_B5A48 : public SPrimBase_B5A48 {
+    u8 pad4[0x60];
+    RCPtr_B5A48 tex;
+    u8 pad68[0x58];
+    virtual ~PhSPrim_B5A48() {}
+    virtual void key_anchor();
+};
+class SRender_B5A48 {
+public:
+    u8 pad[0x14];
+    virtual ~SRender_B5A48() {}
+    virtual void key_anchor();
+};
+class PhAppBase_B5A48 {
+public:
+    u8 pad4[4];
+    SRender_B5A48 sr;
+    virtual ~PhAppBase_B5A48() {}
+    virtual void key_anchor();
+};
+class PhApp_B5A48_D : public PhAppBase_B5A48 {
+public:
+    PhSPrim_B5A48 prim0;
+    void *fE0;
+    u8 padE4[0xC];
+    PhSPrim_B5A48 prim1;
+    SRender_B5A48 sr2;
+    u8 pad1C8[8];
+    PhSPrim_B5A48 prim2;
+    PhSPrim_B5A48 prim3;
+    PhSPrim_B5A48 prim4;
+    virtual ~PhApp_B5A48_D();
+    virtual void key_anchor();
+};
+PhApp_B5A48_D::~PhApp_B5A48_D() {
+    func_000CE0A8((s32) fE0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00113820);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_001139F0);
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_106DCC", D_0019CC88);
 

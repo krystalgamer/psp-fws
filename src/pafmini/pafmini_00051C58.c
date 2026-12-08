@@ -3240,7 +3240,55 @@ s32 func_0005C62C(void) {
     return D_000E1234;
 }
 
+#if FW_VERSION == 100
+extern "C" {
+extern char D_00106B70[];
+void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *, void *);
+}
+struct SRender_5C638 {
+    void *vt;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    inline SRender_5C638() {
+        vt = &D_000D1930;
+        f4 = 1;
+        f8 = 1;
+        fC = 0x01110140;
+        f10 = 0;
+    }
+};
+struct App_5C638 {
+    void *vt;
+    void *owner;
+    SRender_5C638 sr;
+    u8 sprim[0xC0];
+    inline App_5C638(void *w) : owner(w) {
+        vt = D_00106B70;
+        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(sprim, &sr);
+    }
+};
+struct W_5C638 {
+    void *vt;
+    u8 pad[0x10];
+    u32 f14;
+};
+extern "C" void func_0005C638(W_5C638 *self, paf::PhWidget *parent, paf::PhAppear *appear) {
+    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, appear ? appear : (paf::PhAppear *) new App_5C638(self));
+    self->vt = &D_000D8678;
+    self->f14 |= 0x100;
+}
+
+extern "C" void func_000763DC(W_5C638 *self, paf::PhWidget *parent, paf::PhAppear *appear) {
+    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, appear ? appear : (paf::PhAppear *) new App_5C638(self));
+    self->vt = &D_000D8678;
+    self->f14 |= 0x100;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005C638);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000763DC);
+#endif
 #endif
