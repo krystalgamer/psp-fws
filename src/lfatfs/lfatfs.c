@@ -6964,7 +6964,67 @@ INCLUDE_ASM("nonmatchings/lfatfs", SegmentInit);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 100
+s32 Initialize(LFlashDev *dev) {
+    sceNandLock(0);
+    sceNandReadStatus();
+    sceNandUnlock();
+
+    sceNandLock(0);
+    dev->pageSize = sceNandGetPageSize();
+    sceNandUnlock();
+
+    switch (dev->pageSize) {
+    case 0x200:
+        dev->pageShift = 9;
+        break;
+    case 0x400:
+        dev->pageShift = 10;
+        break;
+    case 0x800:
+        dev->pageShift = 11;
+        break;
+    case 0x1000:
+        dev->pageShift = 12;
+        break;
+    case 0x2000:
+        dev->pageShift = 13;
+        break;
+    case 0x4000:
+        dev->pageShift = 14;
+        break;
+    case 0x8000:
+        dev->pageShift = 15;
+        break;
+    case 0x10000:
+        dev->pageShift = 16;
+        break;
+    default:
+        lflashAssert(0, D_0000C56C, "Initialize", 0x883);
+        break;
+    }
+
+    sceNandLock(0);
+    dev->pagesPerBlock = sceNandGetPagesPerBlock();
+    dev->totalBlocks = sceNandGetTotalBlocks();
+    sceNandUnlock();
+
+    if (dev->totalBlocks == 0x1000) {
+        dev->totalBlocks = 0xF80;
+    } else {
+        dev->totalBlocks -= 0x40;
+    }
+    dev->nSegments = dev->totalBlocks / 0x1F0;
+    dev->totalLogicalBlocks = dev->nSegments * 0x1E0;
+    dev->blockSize = dev->pageSize * dev->pagesPerBlock;
+    dev->totalPages = dev->totalBlocks * dev->pagesPerBlock;
+    dev->totalLogicalPages = dev->totalLogicalBlocks * dev->pagesPerBlock;
+    dev->unk1B4 = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", Initialize);
+#endif
 #endif
 
 #if FW_VERSION < 250
@@ -7304,7 +7364,76 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000E414);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 100
+extern const char D_0000D14C[];
+extern const char D_0000D27C[];
+
+static inline u16 LpnToLbn(LFlashDev *dev, u32 lpn) {
+    if (lpn < dev->totalPages) {
+        return lpn / dev->pagesPerBlock;
+    }
+    Kprintf(D_0000D14C, D_0000D27C, lpn, dev->pagesPerBlock);
+    return 0xFFFF;
+}
+
+static inline u16 LpnToPbn(LFlashDev *dev, u32 lpn) {
+    u16 lbn = LpnToLbn(dev, lpn);
+    if (lbn == 0xFFFF) {
+        Kprintf("lflash.c:%s:INVALID_LBN, page=0x%08x\n", "LpnToPbn", lpn);
+        return 0xFFFF;
+    }
+    return LbnToPbn(dev, lbn);
+}
+
+s32 ReadLogicalPage(LFlashDev *dev, u32 lpn, u8 *buf) {
+    u8 spare[0x10];
+    u32 pageOff;
+    u16 pbn;
+    u32 ppn;
+    s32 ret;
+    s32 stack;
+
+    stack = sceKernelCheckThreadKernelStack();
+    if (stack < 0) {
+        Kprintf(D_0000CD6C, "ReadLogicalPage", stack, stack);
+        for (;;) {
+        }
+    }
+    pageOff = lpn % dev->pagesPerBlock;
+    pbn = LpnToPbn(dev, lpn);
+    if (pbn == 0xFFFF) {
+        ppn = 0x80270001;
+    } else {
+        ppn = pbn * dev->pagesPerBlock + pageOff;
+    }
+    sceNandLock(0);
+    ret = sceNandReadPagesRawExtra(ppn + (dev->pagesPerBlock << 6), buf, spare, 1);
+    sceNandUnlock();
+    switch (ret) {
+    case 0:
+        return 0;
+    case (s32)0x80230003: {
+        s32 lbn = func_00007F58(spare);
+        if (lbn != 0xFFFF) {
+            Kprintf("lflash.c:%s:SCE_NAND_ERROR_READ_ECCFAILED: lpn 0x%04x, lbn 0x%04x\n", "ReadLogicalPage", lpn, lbn);
+        }
+        return 0x80230003;
+    }
+    case (s32)0x80230009: {
+        s32 lbn = func_00007F58(spare);
+        if (lbn != 0xFFFF) {
+            Kprintf("lflash.c:%s:SCE_NAND_ERROR_READEXTRA_ECCFAILED: lpn 0x%04x, lbn 0x%04x\n", "ReadLogicalPage", lpn, lbn);
+        }
+        return 0x80230009;
+    }
+    default:
+        Kprintf("lflash.c:%s:ReadPhysicalPageDataAndExtra failed 0x%x, lpn 0x%x\n", "ReadLogicalPage", ret, lpn);
+        return ret;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", ReadLogicalPage);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -7453,17 +7582,6 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_0000BD64);
 #endif
 
 #if FW_VERSION == 100
-extern const char D_0000D14C[];
-extern const char D_0000D27C[];
-
-static inline u16 LpnToLbn(LFlashDev *dev, u32 lpn) {
-    if (lpn < dev->totalPages) {
-        return lpn / dev->pagesPerBlock;
-    }
-    Kprintf(D_0000D14C, D_0000D27C, lpn, dev->pagesPerBlock);
-    return 0xFFFF;
-}
-
 s32 WriteLogicalPageWithCache(LFlashDev *dev, u32 lpn, u8 *buf) {
     s32 ret = 0;
     u16 lbn = LpnToLbn(dev, lpn);

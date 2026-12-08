@@ -116,9 +116,11 @@ struct LFlashDev {
     u32 pageSize; /* 0x18C */
     s32 pageShift; /* 0x190 */
     u32 pagesPerBlock; /* 0x194 */
-    u8 pad198[0xC];
+    u32 totalBlocks; /* 0x198 */
+    u32 totalLogicalBlocks; /* 0x19C */
+    u32 blockSize; /* 0x1A0 */
     u32 totalPages; /* 0x1A4 */
-    u32 unk1A8;
+    u32 totalLogicalPages; /* 0x1A8 */
     u32 nSegments; /* 0x1AC */
     LFlashSegment *segments; /* 0x1B0 */
     s32 unk1B4; /* 0x1B4 */
