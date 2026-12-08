@@ -6691,7 +6691,44 @@ s32 func_0000A7B4(const char *s, s32 *unit, s32 *part, s32 *single) {
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+s32 df_read(SceIoIob *iob, u8 *buf, u32 len) {
+    LFlashDev *dev = &D_0000EED0;
+    u32 page;
+    s32 ret;
+    s32 nPages;
+
+    ret = func_0000B720(iob, &page);
+    if (ret < 0) {
+        Kprintf("lflash.c:%s:read_lpn failed: 0x%08x\n", "df_read", ret);
+        return ret;
+    }
+    if (len & (dev->pageSize - 1)) {
+        Kprintf("lflash.c:%s:nbyte:%d, (dev->nBlockSize - 1):0x%x\n", "df_read", len, *(u32 *)((u8 *)dev + 0x1A0) - 1);
+        return 0x80010016;
+    }
+    nPages = len / dev->pageSize;
+    ret = sceKernelWaitSema(dev->semaId, 1, NULL);
+    if (ret < 0) {
+        return ret;
+    }
+    func_00008C9C(dev);
+    while (nPages > 0) {
+        ReadLogicalPage(dev, page, buf);
+        page++;
+        buf += dev->pageSize;
+        nPages--;
+    }
+    ret = sceKernelSignalSema(dev->semaId, 1);
+    if (ret < 0) {
+        return ret;
+    }
+    iob->i_fpos += len;
+    return len;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", df_read);
+#endif
 
 INCLUDE_ASM("nonmatchings/lfatfs", df_write);
 
