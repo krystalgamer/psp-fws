@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -fno-merge-constants */
 #include "common.h"
 #include "paf_decls.h"
 
@@ -257,7 +259,21 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_0011E5A4);
 #if FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5890);
 
+#if FW_VERSION == 100
+extern "C" void sceKernelDcacheWritebackAll(void);
+extern "C" int sceDmacMemcpy(void *, void *, int);
+extern "C" void func_000C5B34(void *self, void *dst, void *src, int n) {
+    if ((((u32) dst & 0xF) == 0) && (((u32) src & 0xF) == 0) && ((n & 0xF) == 0)) {
+        sceKernelDcacheWritebackAll();
+        sceDmacMemcpy(dst, src, n);
+    } else {
+        sce_paf_private_memcpy(dst, src, n);
+        sce_paf_private_printf("Surface::Copy: 0x%p alignment mismatch: dst:0x%p src:0x%p n:%d\n", self, dst, src, n);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5B34);
+#endif
 #endif
 
 #if FW_VERSION < 282
