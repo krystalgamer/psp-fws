@@ -1208,7 +1208,72 @@ INCLUDE_ASM("nonmatchings/threadman", func_000014BC);
 INCLUDE_ASM("nonmatchings/threadman", func_0000114C);
 #endif
 
+#if FW_VERSION == 100
+s32 sceKernelReferThreadEventHandlerStatus(SceUID uid, SceKernelThreadEventHandlerInfo *info) {
+    SceKernelThreadEventHandlerInfo *tmp;
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *tmpUid;
+    SceThreadCbObj *ev;
+    u32 size;
+    s32 ret;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+    s32 intr = sceKernelCpuSuspendIntr();
+
+    size = k1IsUserMode() && (s32)((u32)info | ((u32)info + sizeof(SceKernelThreadEventHandlerInfo))) < 0;
+    if (size) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelGetUIDcontrolBlockWithType(uid, g_threadmanInfo.uidThreadEventHandlerType, &tmpUid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201A0;
+    }
+    cb = tmpUid;
+    ret = 0x800200D1;
+    if (k1IsUserMode() && !(cb->attr & 1)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return ret;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x2D, ra, 2, uid, info);
+    }
+    cb = tmpUid;
+    ev = UID_CB_TO_DATA(cb, g_threadmanInfo.uidThreadEventHandlerType, SceThreadCbObj);
+    tmp = (SceKernelThreadEventHandlerInfo *)&g_threadmanInfo.tmpInfo;
+    memset(tmp, 0, sizeof(SceKernelThreadEventHandlerInfo));
+    tmp->size = sizeof(SceKernelThreadEventHandlerInfo);
+    if (cb->name != NULL) {
+        strncpy(tmp->name, cb->name, 31);
+    }
+    switch ((s32)ev->thread) {
+        case -1:
+        case -8:
+        case -16:
+            tmp->threadId = (SceUID)ev->thread;
+            break;
+        default:
+            tmp->threadId = ev->thread->uid;
+            break;
+    }
+    tmp->mask = ev->notifyArg;
+    tmp->handler = (s32 (*)(s32, SceUID, void *))ev->unk20;
+    tmp->common = ev->callback;
+    size = info->size;
+    if (((SceKernelThreadEventHandlerInfo *)&g_threadmanInfo.tmpInfo)->size < size) {
+        size = ((SceKernelThreadEventHandlerInfo *)&g_threadmanInfo.tmpInfo)->size;
+    }
+    memcpy(info, &g_threadmanInfo.tmpInfo, size);
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman", sceKernelReferThreadEventHandlerStatus);
+#endif
 
 #if FW_VERSION == 100
 SceUID sceKernelCreateCallback(const char *name, void *func, void *arg) {
@@ -1858,7 +1923,62 @@ void func_0000233C(SceThread *thread) {
 INCLUDE_ASM("nonmatchings/threadman", func_0000233C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 sceKernelReferCallbackStatus(SceUID cbid, SceKernelCallbackInfo *info) {
+    SceKernelCallbackInfo *tmp;
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *uid;
+    SceThreadCbObj *cbObj;
+    u32 size;
+    s32 ret;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+    s32 intr = sceKernelCpuSuspendIntr();
+
+    size = k1IsUserMode() && (s32)((u32)info | ((u32)info + sizeof(SceKernelCallbackInfo))) < 0;
+    if (size) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelGetUIDcontrolBlockWithType(cbid, g_threadmanInfo.uidCallbackType, &uid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201A1;
+    }
+    cb = uid;
+    ret = 0x800200D1;
+    if (k1IsUserMode() && !(cb->attr & 1)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return ret;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x88, ra, 2, cbid, info);
+    }
+    cb = uid;
+    cbObj = UID_CB_TO_DATA(cb, g_threadmanInfo.uidCallbackType, SceThreadCbObj);
+    tmp = &g_threadmanInfo.tmpInfo.callback;
+    memset(tmp, 0, sizeof(SceKernelCallbackInfo));
+    tmp->size = sizeof(SceKernelCallbackInfo);
+    if (cb->name != NULL) {
+        strncpy(tmp->name, cb->name, 31);
+    }
+    tmp->threadId = cbObj->thread->uid;
+    tmp->callback = (s32 (*)(s32, s32, void *))cbObj->callback;
+    tmp->common = cbObj->common;
+    tmp->notifyCount = cbObj->notifyCount;
+    tmp->notifyArg = cbObj->notifyArg;
+    size = info->size;
+    if (tmp->size < size) {
+        size = tmp->size;
+    }
+    memcpy(info, tmp, size);
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/threadman", sceKernelReferCallbackStatus);
 #endif
 

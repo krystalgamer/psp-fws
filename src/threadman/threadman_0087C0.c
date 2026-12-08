@@ -455,7 +455,62 @@ s32 sceKernelTryAllocateFpl(SceUID fplid, void **data) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelFreeFpl);
+s32 sceKernelFreeFpl(SceUID uid, void *data) {
+    SceSysmemUidCB *cb;
+    void *tmpUid;
+    SceFpl *fpl;
+    SceWaitQ *wq;
+    s32 block;
+    s32 intr;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (k1IsUserMode() && (s32)data < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (sceKernelGetUIDcontrolBlockWithType(uid, g_threadmanInfo.uidFplType, (SceSysmemUidCB **)&tmpUid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x8002019D;
+    }
+    cb = tmpUid;
+    if (k1IsUserMode() && !(cb->attr & 2)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    fpl = UID_CB_TO_DATA(cb, g_threadmanInfo.uidFplType, SceFpl);
+    wq = UID_CB_TO_DATA(cb, g_threadmanInfo.uidWaitQType, SceWaitQ);
+    if (data == NULL || (u8 *)data < fpl->pool || (u8 *)data > fpl->pool + fpl->blockStride * fpl->numBlocks) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201B6;
+    }
+    block = ((u8 *)data - fpl->pool) / fpl->blockStride;
+    if ((u8 *)data != fpl->pool + fpl->blockStride * block) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201B6;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x66, ra, 2, uid, data);
+    }
+    if (wq->numWaitThreads > 0) {
+        *(void **)&wq->waitQueue.next->waitArg0 = data;
+        wakeFirstWaitThread(tmpUid, 0, 0, intr);
+    } else {
+        func_0000A818(fpl, block);
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
 
 s32 sceKernelCancelFpl(SceUID fplid, s32 *numWaitThreads) {
     SceSysmemUidCB *cb;
@@ -1286,7 +1341,66 @@ s32 sceKernelCancelVTimerHandler(SceUID vtid) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelReferVTimerStatus);
+s32 sceKernelReferVTimerStatus(SceUID uid, SceKernelVTimerInfo *info) {
+    SceKernelVTimerInfo *tmp;
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *tmpUid;
+    SceVTimer *vt;
+    u32 size;
+    s32 ret;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+    s32 intr = sceKernelCpuSuspendIntr();
+
+    size = k1IsUserMode() && (s32)((u32)info | ((u32)info + sizeof(SceKernelVTimerInfo))) < 0;
+    if (size) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelGetUIDcontrolBlockWithType(uid, g_threadmanInfo.uidVTimerType, &tmpUid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201BE;
+    }
+    cb = tmpUid;
+    ret = 0x800200D1;
+    if (k1IsUserMode() && !(cb->attr & 1)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return ret;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x81, ra, 2, uid, info);
+    }
+    cb = tmpUid;
+    vt = UID_CB_TO_DATA(cb, g_threadmanInfo.uidVTimerType, SceVTimer);
+    tmp = (SceKernelVTimerInfo *)&g_threadmanInfo.tmpInfo;
+    memset(tmp, 0, sizeof(SceKernelVTimerInfo));
+    tmp->size = sizeof(SceKernelVTimerInfo);
+    if (cb->name != NULL) {
+        strncpy(tmp->name, cb->name, 31);
+    }
+    tmp->active = vt->active;
+    if (vt->active != 0) {
+        tmp->base = vt->base;
+        u64ToSysClock(&tmp->current, func_0000B634() - sysClockToU64(&vt->base));
+    } else {
+        u64ToSysClock(&((SceKernelVTimerInfo *)&g_threadmanInfo.tmpInfo)->base, 0);
+        tmp->current = vt->base;
+    }
+    tmp->schedule = vt->schedule;
+    tmp->handler = vt->handler;
+    tmp->common = vt->common;
+    size = info->size;
+    if (((SceKernelVTimerInfo *)&g_threadmanInfo.tmpInfo)->size < size) {
+        size = ((SceKernelVTimerInfo *)&g_threadmanInfo.tmpInfo)->size;
+    }
+    memcpy(info, &g_threadmanInfo.tmpInfo, size);
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
 
 s32 func_0000DDDC(void *arg0) {
     sceKernelCallUIDObjCommonFunction();
@@ -1720,7 +1834,66 @@ void func_0000F880(SceThread *thread) {
 
 INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelCreateThread);
 
-INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelDeleteThread);
+s32 sceKernelDeleteThread(SceUID thid) {
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *uid;
+    SceThread *thread;
+    s32 intr;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (g_threadmanInfo.currentThread->unk44 != 0) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (thid == 0) {
+        setK1(oldK1);
+        return 0x800201A4;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (sceKernelGetUIDcontrolBlockWithType(thid, g_threadmanInfo.uidThreadType, &uid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020198;
+    }
+    cb = uid;
+    if (k1IsUserMode() && !(cb->attr & 0x10)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    thread = UID_CB_TO_DATA(cb, g_threadmanInfo.uidThreadType, SceThread);
+    if (thread == g_threadmanInfo.idleThread || thread == g_threadmanInfo.cleanerThread) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020198;
+    }
+    if (thread->status != 0x10 && thread->status != 0x20) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201A4;
+    }
+    if (thread->unk44 != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x11, ra, 1, thid);
+    }
+    func_00001220(8, thread, intr);
+    thread->status = 0;
+    thread->next->prev = thread->prev;
+    thread->prev->next = thread->next;
+    threadmanAssert(sceKernelDeleteUID(thread->uid) == 0, D_000150BC, "sceKernelDeleteThread", 0x420);
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
 
 void func_00010CFC(u32 *ctx) {
     s32 i;
@@ -2320,7 +2493,75 @@ s32 sceKernelGetThreadKernelStackFreeSize(SceUID thid)
 
 INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelReferThreadStatus);
 
-INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelReferThreadRunStatus);
+s32 sceKernelReferThreadRunStatus(SceUID thid, SceKernelThreadRunStatus *status) {
+    SceKernelThreadRunStatus *tmp;
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *uid;
+    SceThread *thread;
+    s32 st;
+    u32 size;
+    s32 ret;
+    s32 intr;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    size = k1IsUserMode() && (s32)((u32)status | ((u32)status + sizeof(SceKernelThreadRunStatus))) < 0;
+    if (size) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (thid == 0) {
+        thid = g_threadmanInfo.currentThread->uid;
+    }
+    if (sceKernelGetUIDcontrolBlockWithType(thid, g_threadmanInfo.uidThreadType, &uid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020198;
+    }
+    cb = uid;
+    ret = 0x800200D1;
+    if (k1IsUserMode() && !(cb->attr & 1)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return ret;
+    }
+    thread = UID_CB_TO_DATA(cb, g_threadmanInfo.uidThreadType, SceThread);
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x23, ra, 2, thid, status);
+    }
+    tmp = &g_threadmanInfo.tmpInfo.threadRunStatus;
+    memset(tmp, 0, sizeof(SceKernelThreadRunStatus));
+    tmp->size = sizeof(SceKernelThreadRunStatus);
+    st = thread->status;
+    tmp->status = st;
+    tmp->currentPriority = thread->currentPriority;
+    if (st == THREAD_WAITING || st == THREAD_WAITING_SUSPEND) {
+        tmp->waitType = thread->waitType;
+        if (thread->waitObj != NULL) {
+            tmp->waitId = thread->waitObj->uid;
+        } else {
+            tmp->waitId = 0;
+        }
+    }
+    tmp->wakeupCount = thread->wakeupCount;
+    func_000126C4(thread, &tmp->runClocks);
+    tmp->intrPreemptCount = thread->intrPreemptCount;
+    tmp->threadPreemptCount = thread->threadPreemptCount;
+    tmp->releaseCount = thread->releaseCount;
+    size = status->size;
+    if ((&g_threadmanInfo.tmpInfo.threadRunStatus)->size < size) {
+        size = (&g_threadmanInfo.tmpInfo.threadRunStatus)->size;
+    }
+    memcpy(status, tmp, size);
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/threadman_0087C0", func_00012F3C);
 

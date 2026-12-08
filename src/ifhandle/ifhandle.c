@@ -984,7 +984,43 @@ int sceNetGetMallocStatInternal(int *stat)
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetGetMallocStatInternal);
 #endif
 
+#if FW_VERSION == 100
+static inline void *netMallocInner(u32 size) {
+    struct {
+        int size;
+        char name[32];
+        int attr;
+        int poolSize;
+        int freeSize;
+        int numWaitThreads;
+    } info;
+    void *ptr;
+
+    if (sceKernelTryAllocateVpl(D_00003B28, size, &ptr) < 0) {
+        return NULL;
+    }
+    info.size = sizeof(info);
+    if (sceKernelReferVplStatus(D_00003B28, &info) == 0) {
+        int used = info.poolSize - info.freeSize;
+        if (D_00003B2C < used) {
+            D_00003B2C = used;
+        }
+    }
+    return ptr;
+}
+
+void *sceNetMallocInternal(u32 size) {
+    void *ret;
+    unsigned int oldk1;
+
+    K1_SAVE(oldk1);
+    ret = netMallocInner(size);
+    K1_RESTORE(oldk1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMallocInternal);
+#endif
 
 #if FW_VERSION < 201
 void sceNetFreeInternal(void *p)
