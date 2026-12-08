@@ -2969,9 +2969,42 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A0198);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A02F0);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000A39D4(float, float);
+extern float D_00107FEC;
+extern float D_00107FF0;
+struct Obj_373B0 { u8 pad[0x38]; float f38; float f3C; };
+
+extern "C" float func_000373B0(Obj_373B0 *self, s32 *err, float val) {
+    *err = 0;
+    if (self == 0) {
+        *err = (s32) 0x80460002;
+        return 0.0f;
+    }
+    if (func_000A39D4(self->f38, 0.0f) != 0) {
+        *err = (s32) 0x8046000E;
+        return 0.0f;
+    }
+    return val * D_00107FEC / self->f38;
+}
+
+extern "C" float func_0003743C(Obj_373B0 *self, s32 *err, float val) {
+    *err = 0;
+    if (self == 0) {
+        *err = (s32) 0x80460002;
+        return 0.0f;
+    }
+    if (func_000A39D4(self->f3C, 0.0f) != 0) {
+        *err = (s32) 0x8046000E;
+        return 0.0f;
+    }
+    return val * D_00107FF0 / self->f3C;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000373B0);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0003743C);
+#endif
 #endif
 
 #if FW_VERSION == 100

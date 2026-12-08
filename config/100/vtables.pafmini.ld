@@ -152,3 +152,5 @@ _ZTV12Surface_Dtor = 0x001081C0;
 _ZN14Class_001081C8D2Ev = _ZN12Surface_DtorD2Ev;
 _ZN14Class_001081C8D1Ev = _ZN12Surface_DtorD1Ev;
 _ZN14Class_001081C8D0Ev = _ZN12Surface_DtorD0Ev;
+func_0000E8B4 = _ZN15ModuleImpl_CtorC2EPKc;
+func_0000D438 = _ZN15ModuleImpl_CtorC1EPKc;

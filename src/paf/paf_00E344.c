@@ -208,9 +208,62 @@ void func_0000F23C(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     func_0000ED28(arg3);
 }
 
+#if FW_VERSION == 100
+extern "C" {
+s32 sceKernelLoadModule(const char *, s32, void *);
+extern s32 D_00138F30;
+extern char D_0016EF1C[];
+}
+struct Comp_EF98 { Comp_EF98() {} ~Comp_EF98() {} };
+struct Alloc_EF98 { Alloc_EF98() {} ~Alloc_EF98() {} };
+struct VStr_EF98 {
+    void *buf;
+    s32 len;
+    s32 cap;
+    VStr_EF98(const char *s) : buf(&D_001ABCF0), len(0) { func_0000202C((s32) this, (s32) s); }
+};
+struct Map_EF98 {
+    u8 pad[0xC];
+    Map_EF98(const Comp_EF98 &c = Comp_EF98(), const Alloc_EF98 &a = Alloc_EF98()) { (void) c; ((void (*)(void *, void *)) func_0000C2D4)(this, (void *) &a); }
+};
+struct SceKernelLMOption_EF98 {
+    u32 size;
+    s32 mpidtext;
+    s32 mpiddata;
+    u32 flags;
+    u8 position;
+    u8 access;
+    u8 creserved[2];
+};
+struct ModuleImpl_Ctor {
+    VStr_EF98 name;
+    s32 modid;
+    Map_EF98 map;
+    s32 refCount;
+    ModuleImpl_Ctor(const char *path);
+};
+ModuleImpl_Ctor::ModuleImpl_Ctor(const char *path) : name(path), modid(0), map(), refCount(1) {
+    SceKernelLMOption_EF98 opt;
+    opt.size = sizeof(opt);
+    opt.mpidtext = ((s32 *(*)(void)) func_000103D4)()[0];
+    opt.mpiddata = ((s32 *(*)(void)) func_000103D4)()[0];
+    opt.position = 0;
+    opt.access = 1;
+    s32 (*loader)(const char *, s32, void *) = *(s32 (**)(const char *, s32, void *)) &D_00138F30;
+    if (loader == 0) {
+        loader = sceKernelLoadModule;
+    }
+    modid = loader(path, 0, &opt);
+    if (modid < 0) {
+        sce_paf_private_printf(D_0016EF1C, path, modid);
+        modid = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00E344", func_0000EF98);
 
 INCLUDE_ASM("nonmatchings/paf_00E344", func_0000F3A4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_00E344", func_0000F150);
 
