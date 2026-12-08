@@ -543,7 +543,68 @@ void sceMgrGenerateMACWithKseCBC(s32 arg0, s32 arg1, M2C_UNK *arg2, s32 arg3) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 func_0000341C(u64 *dst, u64 *src, u32 *iv, u32 size, s32 keyReg, u32 *key, s32 op) {
+    s32 ret;
+    const u16 *tbl;
+
+    if (op >= 3) {
+        return 0x80501000;
+    }
+    if (size & 7) {
+        return 0x80501002;
+    }
+    if (size == 0) {
+        return 0;
+    }
+    ret = sceMgrLock();
+    if (ret < 0) {
+        return ret;
+    }
+    if (keyReg >= 0) {
+        ret = func_00000424(keyReg, -1, -1);
+        if (ret < 0) {
+            goto unlock;
+        }
+        if (iv != NULL) {
+            func_000002C8(iv);
+            tbl = D_0000AEFC;
+        } else {
+            tbl = D_0000AEF8;
+        }
+    } else {
+        if (keyReg != -2) {
+            if (key == NULL) {
+                ret = 0x80501000;
+                goto unlock;
+            }
+            func_000002A4(key);
+        }
+        if (iv != NULL) {
+            func_000002C8(iv);
+            tbl = D_0000AEF4;
+            if (keyReg == -2) {
+                tbl = D_0000AF04;
+            }
+        } else {
+            tbl = D_0000AEF0;
+            if (keyReg == -2) {
+                tbl = D_0000AF00;
+            }
+        }
+    }
+    if (op == 2) {
+        ret = func_000031C8((u32 *)dst, src, size >> 3, tbl[0]);
+    } else {
+        ret = func_0000310C(dst, src, size >> 3, tbl[op]);
+    }
+unlock:
+    sceMgrUnLock();
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mgr_seed", func_0000341C);
+#endif
 
 INCLUDE_ASM("nonmatchings/mgr_seed", sceMgrGenerateMAC1d);
 
