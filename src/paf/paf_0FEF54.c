@@ -397,7 +397,52 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A72FC);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" void sceMpegFreeAvcEsBuf(void *, void *);
+extern "C" void sceMpegUnRegistStream(void *, void *);
+extern "C" void sceMpegDelete(void *);
+extern "C" void sceMpegRingbufferDestruct(void *);
+extern "C" void _ZN3paf12MiconPointee7ReleaseEv(void *);
+struct Obj_A3AC8 {
+    u8 pad00[8];
+    void *mpeg;
+    void *ring;
+    void *strm10;
+    void *strm14;
+    u8 pad18[0x30];
+    void *unk48;
+    void *unk4C;
+    void *esBuf;
+    void *unk54;
+    u8 pad58[0xC];
+    void *unk64;
+    void *unk68;
+    void *unk6C;
+    u8 pad70[0x20];
+    void *unk90;
+};
+extern "C" void func_000A3AC8(Obj_A3AC8 *self) {
+    func_0015A5E4((s32) self->unk6C);
+    func_00101C14((Unk_func_00101BC4_0 *) self->unk64);
+    func_001020E4((Unk_func_00102094_0 *) self->unk68);
+    if (self->mpeg != 0) {
+        if (self->esBuf != 0) sceMpegFreeAvcEsBuf(self->mpeg, self->esBuf);
+        if (self->unk54 != 0) sce_paf_private_free(self->unk54);
+        if (self->strm10 != 0) sceMpegUnRegistStream(self->mpeg, self->strm10);
+        if (self->strm14 != 0) sceMpegUnRegistStream(self->mpeg, self->strm14);
+        sceMpegDelete(self->mpeg);
+    }
+    sce_paf_private_free(self->mpeg);
+    sce_paf_private_free(self->unk48);
+    if (self->ring != 0) sceMpegRingbufferDestruct(self->ring);
+    sce_paf_private_free(self->ring);
+    sce_paf_private_free(self->unk4C);
+    *(bool *) &D_001A5C84 = false;
+    if (self->unk90 != 0) _ZN3paf12MiconPointee7ReleaseEv(self->unk90);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A3AC8);
+#endif
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100918);
@@ -605,7 +650,38 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100DB0);
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100EE0);
 #endif
 
+#if FW_VERSION == 100
+struct Obj_101370 {
+    u8 pad[0x98];
+    u8 *buf98;
+    s32 unk9C;
+    s32 unkA0;
+    s32 unkA4;
+    s32 unkA8;
+    s32 unkAC;
+};
+extern "C" s32 func_00101370(u8 *dst, s32 n, Obj_101370 *self) {
+    s32 pos = self->unkA0;
+    s32 copied = 0;
+    for (s32 i = 0; i < n; i++) {
+        if (pos == self->unkAC) {
+            if (self->unkA8 < pos) pos = self->unkA8;
+        }
+        if (pos >= self->unk9C) {
+            if (self->unkA4 == 0) break;
+            pos = 0;
+        }
+        sce_paf_private_memcpy(dst, self->buf98 + (pos << 11), 0x800);
+        dst += 0x800;
+        copied++;
+        pos++;
+    }
+    self->unkA0 = pos;
+    return copied;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00101370);
+#endif
 
 #if FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A4700);
