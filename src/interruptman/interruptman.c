@@ -989,7 +989,44 @@ s32 sceKernelIsSubInterruptOccurred(u32 intrNum, s32 subIntrNum) {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 QueryIntrHandlerInfo(s32 intr_code, s32 sub_intr_code, PspIntrHandlerOptionParam *data) {
+    s32 intr;
+    Interrupt *handler;
+
+    if ((u32)intr_code >= 67) {
+        return 0x80020065;
+    }
+    if (data->size != sizeof(PspIntrHandlerOptionParam)) {
+        return 0x8002006B;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    handler = &g_intrInfo.intr[intr_code];
+    if (handler->numSubIntrs != 0) {
+        if (sub_intr_code >= 0 && sub_intr_code < (s32)handler->numSubIntrs) {
+            handler = handler->subIntrs[sub_intr_code];
+        } else if (sub_intr_code != -1) {
+            sceKernelCpuResumeIntr(intr);
+            return 0x80020065;
+        }
+    }
+    data->common = (u32)handler->arg;
+    data->entry = *(void **)&handler->handler;
+    data->gp = handler->gp;
+    data->intr_code = intr_code;
+    data->intr_level = handler->level;
+    data->enabled = IntrIsEnabled(intr_code);
+    data->sub_count = handler->numSubIntrs;
+    data->calls = handler->unkC;
+    data->total_clock = *(u64 *)&handler->unk20;
+    data->min_clock = *(u64 *)&handler->unk10;
+    data->max_clock = *(u64 *)&handler->unk18;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/interruptman", QueryIntrHandlerInfo);
+#endif
 #endif
 
 #if FW_VERSION >= 282
