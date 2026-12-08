@@ -4791,7 +4791,32 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00008794);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 100
+s32 EraseAndFreeBlock(LFlashDev *dev, LFlashSegment *seg, u32 pbn) {
+    s32 ret;
+    s32 ok = (pbn >= seg->firstPbn && pbn < seg->maxPbn);
+
+    if (!ok) {
+        Kprintf("lflash.c:%s:pbn %d[0x%x] is not valid [0x%x 0x%x]\n",
+                "EraseAndFreeBlock", pbn, pbn, seg->firstPbn, seg->maxPbn);
+        lflashAssert(0, D_0000C56C, "EraseAndFreeBlock", 0x6F2);
+        return 0x80270001;
+    }
+    sceNandLock(1);
+    {
+        u32 ppb = dev->pagesPerBlock;
+        ret = sceNandEraseBlock(pbn * ppb + (ppb << 6));
+    }
+    sceNandUnlock();
+    if (ret < 0) {
+        return ret;
+    }
+    SegmentAddFreeBlock(seg, pbn);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", EraseAndFreeBlock);
+#endif
 
 #if FW_VERSION == 100
 s32 CreateLPTable(LFlashDev *dev) {
