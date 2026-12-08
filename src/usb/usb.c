@@ -43,7 +43,36 @@ INCLUDE_ASM("nonmatchings/usb", sceUsbWaitState);
 INCLUDE_ASM("nonmatchings/usb", sceUsbRestart);
 #endif
 
+#if FW_VERSION == 100
+void func_000005E4(void *dst, const void *src, s32 size)
+{
+    if ((((u32)dst | (u32)src) & 3) == 0) {
+        s32 rem = size & 3;
+        if (rem == 0) {
+            memcpy(dst, src, size);
+            return;
+        }
+        {
+            s32 aligned = size - rem;
+            memcpy(dst, src, aligned);
+            dst = (u8 *)dst + aligned;
+            src = (const u8 *)src + aligned;
+            size = rem;
+        }
+    }
+    {
+        u8 *dp = (u8 *)dst;
+        const u8 *sp = (const u8 *)src;
+        s32 n = size;
+        while (n > 0) {
+            *dp++ = *sp++;
+            n--;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/usb", func_000005E4);
+#endif
 
 #if FW_VERSION < 282
 void func_00000688(void) {

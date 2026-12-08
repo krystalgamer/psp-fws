@@ -1653,7 +1653,20 @@ INCLUDE_ASM("nonmatchings/registry", func_000030C0);
 INCLUDE_ASM("nonmatchings/registry", func_0000319C);
 #endif
 
+#if FW_VERSION == 100
+void func_00003340(SceRegIregHeader *hdr, s32 block)
+{
+    s32 byteIdx = block / 8;
+    s8 *bitmap = (s8 *)hdr + hdr->headerSize;
+    s8 val = bitmap[byteIdx];
+
+    val &= ~(1 << (block % 8));
+    bitmap[byteIdx] = val;
+    hdr->unk14++;
+}
+#else
 INCLUDE_ASM("nonmatchings/registry", func_00003340);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/registry", func_000035B4);
