@@ -399,7 +399,52 @@ void func_000D4884(struct Unk_func_000D4884_0 *arg0, struct Unk_func_000D4884_1 
     M2C_FIELD(arg0, s32 *, 0x5C) = (s32) arg1->unkC;
 }
 
+#if FW_VERSION == 100
+struct SemaLock_7AF74 {
+    s32 *sema;
+    SemaLock_7AF74(s32 *s) : sema(s) { sceKernelWaitSema(*s, 1, 0); }
+    ~SemaLock_7AF74() { sceKernelSignalSema(*sema, 1); }
+};
+struct SubD1_7AF74 {
+    u8 pad[0x20];
+    ~SubD1_7AF74() { func_000D1D28((int) this); }
+};
+struct SubD4_7AF74 {
+    u8 pad[0x10];
+    ~SubD4_7AF74() { func_000D4CEC((PafPtrArray *) this); }
+};
+struct Item_7AF74 {
+    s32 f0;
+    SubD1_7AF74 f4;
+    SubD1_7AF74 f24;
+    SubD4_7AF74 f44;
+};
+struct Owner_7AF74 {
+    u8 pad[0x18C];
+    s32 sema;
+};
+enum State_7AF74 { STATE_7AF74_5 = 5 };
+struct Obj_7AF74 {
+    Owner_7AF74 *owner;
+    State_7AF74 state;
+    u8 pad[0xC];
+    Item_7AF74 *f14;
+    Item_7AF74 *f18;
+};
+extern "C" void func_0007AF74(Obj_7AF74 *self) {
+    SemaLock_7AF74 lk(&self->owner->sema);
+    if (self->f18 != 0) {
+        if (self->f14 != self->f18) {
+            delete self->f14;
+        }
+        self->f14 = self->f18;
+        self->f18 = 0;
+    }
+    self->state = STATE_7AF74_5;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_0007AF74);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_0007B020(char *self, s32 which) {

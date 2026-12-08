@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -601,11 +603,75 @@ INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN3paf7SurfaceC1EPNS_11SurfacePool
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A8A98);
 
+#if FW_VERSION == 100
+extern "C" {
+s32 sceKernelWaitSema(s32, s32, void *);
+s32 sceKernelSignalSema(s32, s32);
+void func_000907CC(char *, int);
+extern s32 D_0010FC40;
+extern void *D_0010FC24;
+extern void *D_0010FC28;
+}
+struct SemaLock_SurfDtor {
+    s32 *sema;
+    SemaLock_SurfDtor(s32 *s) : sema(s) { sceKernelWaitSema(*s, 1, 0); }
+    ~SemaLock_SurfDtor() { sceKernelSignalSema(*sema, 1); }
+};
+struct Node_SurfDtor {
+    Node_SurfDtor *next;
+    Node_SurfDtor *prev;
+    inline void Unlink() {
+        next->prev = prev;
+        prev->next = next;
+    }
+};
+struct RCBase_SurfDtor {
+    virtual ~RCBase_SurfDtor();
+    s32 refCount;
+};
+struct RCPtr_SurfDtor {
+    RCBase_SurfDtor *ptr;
+    ~RCPtr_SurfDtor() {
+        if (ptr != 0 && --ptr->refCount <= 0) delete ptr;
+    }
+};
+class SurfBase_SurfDtor {
+public:
+    virtual ~SurfBase_SurfDtor() {}
+    virtual void key_anchor();
+};
+class Surface_Dtor : public SurfBase_SurfDtor {
+public:
+    u8 pad0[0x10 - 4];
+    Node_SurfDtor node;
+    u8 pad1[0x58 - 0x18];
+    void *buf;
+    u8 pad2[0x6C - 0x5C];
+    RCPtr_SurfDtor f6C;
+    RCPtr_SurfDtor f70;
+    void *pool;
+    virtual ~Surface_Dtor();
+    virtual void key_anchor();
+};
+Surface_Dtor::~Surface_Dtor() {
+    SemaLock_SurfDtor lk(&D_0010FC40);
+    ((void (*)(void *)) func_000A9C14)(this);
+    if (pool != 0) {
+        if (__builtin_expect(buf != 0, 0)) {
+            func_000907CC((char *) pool, (int) buf);
+        }
+    }
+    if (D_0010FC24 == this) D_0010FC24 = 0;
+    if (D_0010FC28 == this) D_0010FC28 = 0;
+    node.Unlink();
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN14Class_001081C8D2Ev);
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN14Class_001081C8D1Ev);
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN14Class_001081C8D0Ev);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_0008A790", D_000DB0D8);
 

@@ -417,7 +417,57 @@ void func_00050144(struct Unk_func_00050144_0 *arg0, struct Unk_func_00050144_1 
     M2C_FIELD(arg0, s32 *, 0x5C) = (s32) arg1->unkC;
 }
 
+#if FW_VERSION == 100
+extern "C" {
+s32 sceKernelWaitSema(s32, s32, void *);
+s32 sceKernelSignalSema(s32, s32);
+void func_0004D5E8(void *);
+}
+struct SemaLock_66EB8 {
+    s32 *sema;
+    SemaLock_66EB8(s32 *s) : sema(s) { sceKernelWaitSema(*s, 1, 0); }
+    ~SemaLock_66EB8() { sceKernelSignalSema(*sema, 1); }
+};
+struct Sub4D_66EB8 {
+    u8 pad[0x20];
+    ~Sub4D_66EB8() { func_0004D5E8(this); }
+};
+struct Sub50_66EB8 {
+    u8 pad[0x10];
+    ~Sub50_66EB8() { func_000505AC((S_000505AC *) this); }
+};
+struct Item_66EB8 {
+    s32 f0;
+    Sub4D_66EB8 f4;
+    Sub4D_66EB8 f24;
+    Sub50_66EB8 f44;
+};
+struct Owner_66EB8 {
+    u8 pad[0x18C];
+    s32 sema;
+};
+enum State_66EB8 { STATE_66EB8_5 = 5 };
+struct Obj_66EB8 {
+    Owner_66EB8 *owner;
+    State_66EB8 state;
+    u8 pad[0xC];
+    Item_66EB8 *f14;
+    Item_66EB8 *f18;
+};
+extern "C" void func_00066EB8(Obj_66EB8 *self) {
+    SemaLock_66EB8 lk(&self->owner->sema);
+    if (self->f18 != 0) {
+        if (self->f14 != self->f18) {
+            delete self->f14;
+        }
+        self->f14 = self->f18;
+        self->f18 = 0;
+    }
+    self->state = STATE_66EB8_5;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00066EB8);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_00066F64(char *self, s32 which) {
