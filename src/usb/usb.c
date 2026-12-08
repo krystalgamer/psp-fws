@@ -1353,7 +1353,61 @@ INCLUDE_ASM("nonmatchings/usb", func_000037C4);
 
 INCLUDE_ASM("nonmatchings/usb", func_00003A10);
 
+#if FW_VERSION == 100
+s32 func_00003C34(s32 ep) {
+    UsbbdHwEp *hw = &g_usbbdHw.eps[ep];
+    s32 intr;
+
+    if (g_usbbd.actState != 0x200 || g_usbbd.cableState != 0x20 || g_usbbd.connState == 4)
+        return 0x80243007;
+    if (!((g_usbbdHw.unk21E >> ep) & 1)) {
+        hw->flags |= 0x80;
+        if (ep == 0) {
+            g_usbbdHw.eps[9].flags |= 0x80;
+        }
+        intr = sceKernelCpuSuspendIntr();
+        if (sceUsbbdReqCancel(hw->rec->head) >= 0) {
+            func_00003E5C();
+            if (hw->rec->address != 0x80) {
+                UsbbdHwUnk14 *fifo = &g_usbbdHw.unk168[ep];
+                hw->flags &= ~0x10;
+                fifo->unkC = 0;
+                fifo->unk8 = 0;
+            }
+            if (*(volatile u32 *)0xBD800408 & 0x8000) {
+                if (hw->rec->address != 0x80) {
+                    hw->flags &= ~0x80;
+                    *((volatile u32 *)0xBD800200 + (ep << 3)) |= 1;
+                }
+                if (ep == 0) {
+                    hw = &g_usbbdHw.eps[9];
+                }
+                if (hw->rec->address != 0) {
+                    hw->flags &= ~0x80;
+                    *((volatile u32 *)0xBD800000 + (ep << 3)) |= 2;
+                    *((volatile u32 *)0xBD800000 + (ep << 3)) |= 1;
+                }
+                if (hw->rec->head != NULL) {
+                    if (hw->rec->head->returnCode == 2) {
+                        func_00004100(ep);
+                    } else {
+                        func_00003EB8(ep);
+                    }
+                }
+            } else {
+                g_usbbdHw.unk21E |= 1 << ep;
+                if (g_usbbdHw.unk168[ep].unk10 != NULL) {
+                    func_000048A4(hw, 1);
+                }
+            }
+        }
+        sceKernelCpuResumeIntr(intr);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/usb", func_00003C34);
+#endif
 
 void func_00003E5C(void) {
     s32 i;
