@@ -518,6 +518,55 @@ out:
 	func_00003AC8(locked);
 }
 
+#if FW_VERSION == 100
+const unsigned char D_0000459C[4] = { 0x88, 0xC8, 0x00, 0x00 };
+const unsigned char D_000045A0[4] = { 0x00, 0x01, 0x00, 0x00 };
+
+void func_00001FE8(AuthCtx *ctx, Peer *peer)
+{
+	int locked;
+	struct mbuf *m;
+	char hdr[0x20];
+
+	locked = func_00003FBC();
+	if (peer != NULL) {
+		if (sceMemab_driver_E6D3ACE2(&peer->sa, NULL, 0, hdr, 0) < 0)
+			goto out;
+		m = func_0000268C(ctx, 7, hdr);
+		if (m != NULL)
+			send_pkt(ctx, m, peer->sa.mac.data);
+		func_00003E5C(ctx, peer, 0);
+		func_00003BB0(ctx, peer);
+	}
+out:
+	func_00003AC8(locked);
+}
+
+void func_00002520(AuthCtx *ctx)
+{
+	int locked;
+	struct mbuf *m;
+	char hdr[0x20];
+	Peer *peer;
+
+	locked = func_00003FBC();
+	if (sceMemab_driver_F1D2B9B0(NULL, 0, hdr, 0) < 0)
+		goto out;
+	m = func_0000268C(ctx, 7, hdr);
+	if (m != NULL) {
+		m->m_flags |= 0x100;
+		send_pkt(ctx, m, D_00003F80);
+	}
+	while ((peer = ctx->first) != NULL) {
+		func_00003E5C(ctx, peer, 0);
+		func_00003BB0(ctx, peer);
+	}
+out:
+	func_00003AC8(locked);
+}
+
+INCLUDE_ASM("nonmatchings/n25d", func_0000268C);
+#else
 INCLUDE_ASM("nonmatchings/n25d", func_00001FE8);
 
 INCLUDE_ASM("nonmatchings/n25d", func_00002520);
@@ -527,6 +576,7 @@ INCLUDE_ASM("nonmatchings/n25d", func_0000268C);
 INCLUDE_RODATA("nonmatchings/n25d", D_0000459C);
 
 INCLUDE_RODATA("nonmatchings/n25d", D_000045A0);
+#endif
 
 INCLUDE_RODATA("nonmatchings/n25d", D_00003F80);
 
