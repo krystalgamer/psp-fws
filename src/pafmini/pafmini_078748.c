@@ -3877,7 +3877,117 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3A0C);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct RegParam_A3AEC {
+    s32 regtype;
+    char name[0x100];
+    s32 namelen;
+    s32 unk108;
+    s32 unk10C;
+};
+extern "C" {
+extern const char D_00107E10[];
+extern const char D_00107E64[];
+extern const char D_00107E70[];
+extern const char D_00107E7C[];
+extern const char D_00107E94[];
+extern const char D_00107EA0[];
+}
+extern "C" s32 func_000A3AEC(void *out0, u32 maxSize, u32 *out1, u32 *out2) {
+    RegParam_A3AEC param;
+    char cat1[0x101];
+    char key1[0x101];
+    char cat2[0x101];
+    char key2[0x101];
+    u32 hReg;
+    u32 hCat;
+    u32 hKey1;
+    u32 type1;
+    u32 size1;
+    u32 hKey2;
+    u32 type2;
+    u32 size2;
+
+    sce_paf_private_memset(&param, 0, sizeof(param));
+    param.regtype = 1;
+    sce_paf_private_strcpy(param.name, D_00107E10);
+    param.namelen = 0;
+    param.unk108 = 0;
+    param.unk10C = 0;
+    if (((s32 (*)(void *, s32, u32 *)) sceRegOpenRegistry)(&param, 2, &hReg) != 0) {
+        return 0;
+    }
+
+    sce_paf_private_memset(cat1, 0, sizeof(cat1));
+    sce_paf_private_strcpy(cat1, D_00107E64);
+    if (((s32 (*)(u32, char *, s32, u32 *)) sceRegOpenCategory)(hReg, cat1, 2, &hCat) != 0) {
+        ((s32 (*)(u32)) sceRegCloseRegistry)(hReg);
+        return 0;
+    }
+
+    sce_paf_private_memset(key1, 0, sizeof(key1));
+    sce_paf_private_strcpy(key1, D_00107E70);
+    if (((s32 (*)(u32, char *, u32 *, u32 *, u32 *)) sceRegGetKeyInfo)(hCat, key1, &hKey1, &type1, &size1) != 0) {
+        ((s32 (*)(u32)) sceRegCloseCategory)(hCat);
+        ((s32 (*)(u32)) sceRegCloseRegistry)(hReg);
+        return 0;
+    }
+    if (maxSize < size1) {
+        ((s32 (*)(u32)) sceRegCloseCategory)(hCat);
+        ((s32 (*)(u32)) sceRegCloseRegistry)(hReg);
+        return 0;
+    }
+    if (((s32 (*)(u32, u32, void *, u32)) sceRegGetKeyValue)(hCat, hKey1, out0, size1) != 0) {
+        ((s32 (*)(u32)) sceRegCloseCategory)(hCat);
+        ((s32 (*)(u32)) sceRegCloseRegistry)(hReg);
+        return 0;
+    }
+    ((s32 (*)(u32)) sceRegCloseCategory)(hCat);
+
+    sce_paf_private_memset(cat2, 0, sizeof(cat2));
+    sce_paf_private_strcpy(cat2, D_00107E7C);
+    if (((s32 (*)(u32, char *, s32, u32 *)) sceRegOpenCategory)(hReg, cat2, 2, &hCat) != 0) {
+        goto close_reg;
+    }
+
+    sce_paf_private_memset(key2, 0, sizeof(key2));
+    sce_paf_private_strcpy(key2, D_00107E94);
+    if (((s32 (*)(u32, char *, u32 *, u32 *, u32 *)) sceRegGetKeyInfo)(hCat, key2, &hKey2, &type2, &size2) != 0) {
+        goto close_cat;
+    }
+    if (maxSize < size2) {
+        goto close_cat;
+    }
+    if (((s32 (*)(u32, u32, void *, u32)) sceRegGetKeyValue)(hCat, hKey2, out1, size2) != 0) {
+        *out1 = 0;
+        goto close_cat;
+    }
+    *out1 >>= 6;
+
+    sce_paf_private_memset(key2, 0, sizeof(key2));
+    sce_paf_private_strcpy(key2, D_00107EA0);
+    if (((s32 (*)(u32, char *, u32 *, u32 *, u32 *)) sceRegGetKeyInfo)(hCat, key2, &hKey2, &type2, &size2) != 0) {
+        *out1 = 0;
+        goto close_cat;
+    }
+    if (maxSize < size2) {
+        goto close_cat;
+    }
+    if (((s32 (*)(u32, u32, void *, u32)) sceRegGetKeyValue)(hCat, hKey2, out2, size2) == 0) {
+        *out2 >>= 6;
+        ((s32 (*)(u32)) sceRegCloseRegistry)(hReg);
+        return 1;
+    }
+    *out2 = 0;
+close_cat:
+    ((s32 (*)(u32)) sceRegCloseCategory)(hCat);
+close_reg:
+    ((s32 (*)(u32)) sceRegCloseRegistry)(hReg);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3AEC);
+#endif
 
 #if FW_VERSION == 100
 struct RegParam_A3D74 {
