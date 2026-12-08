@@ -330,8 +330,39 @@ INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_00131634);
 INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_00131640);
 INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_0013165C);
 INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_00131668);
+#if FW_VERSION == 100
+extern "C" s32 func_000BE488(float, float);
+struct Obj_BBAAC { u8 pad[0x38]; float f38; float f3C; };
+
+extern "C" float func_000BBAAC(Obj_BBAAC *self, s32 *err, float val) {
+    *err = 0;
+    if (self == 0) {
+        *err = (s32) 0x80460002;
+        return 0.0f;
+    }
+    if (func_000BE488(self->f38, 0.0f) != 0) {
+        *err = (s32) 0x8046000E;
+        return 0.0f;
+    }
+    return val * 72.0f / self->f38;
+}
+
+extern "C" float func_000BBB38(Obj_BBAAC *self, s32 *err, float val) {
+    *err = 0;
+    if (self == 0) {
+        *err = (s32) 0x80460002;
+        return 0.0f;
+    }
+    if (func_000BE488(self->f3C, 0.0f) != 0) {
+        *err = (s32) 0x8046000E;
+        return 0.0f;
+    }
+    return val * 72.0f / self->f3C;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BBAAC);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BBB38);
+#endif
 extern "C" float func_000BBBC4(char *p, s32 *err, float f);
 extern "C" float func_000BBBC4(char *p, s32 *err, float f) {
     *err = 0;
