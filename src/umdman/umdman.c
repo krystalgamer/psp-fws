@@ -51,9 +51,30 @@ INCLUDE_RODATA("nonmatchings/umdman", D_0000F570);
 INCLUDE_ASM("nonmatchings/umdman", func_000003B0);
 #endif
 
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/umdman", func_000001C8);
+#if FW_VERSION == 100
+void func_000001C8(void) {
+    s32 i;
 
+    D_0000E950 = 1;
+    for (i = 0; i < 2; i++) {
+        D_0000E9C0[i].ataDrive = NULL;
+        *(s32 *)&D_0000E9C0[i].pad4[0] = -1;
+        *(s32 *)&D_0000E9C0[i].pad4[8] = -1;
+        *(s32 *)&D_0000E9C0[i].pad4[0x10] = -1;
+        *(s32 *)&D_0000E9C0[i].pad4[0xC] = -1;
+        D_0000E9C0[i].semaId = -1;
+        D_0000E9C0[i].cmd = (SceAtaCmd *)-1;
+        D_0000E9C0[i].unk20 = 0;
+        *(s32 *)&D_0000E9C0[i].pad24[0] = 0;
+        memset(D_0000E9C0[i].sense, 0, 0x18);
+    }
+    sceUmdMan_driver_43255AD6(0x80211014);
+}
+#elif FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/umdman", func_000001C8);
+#endif
+
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", func_00000270);
 #endif
 
