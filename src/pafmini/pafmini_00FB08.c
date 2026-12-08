@@ -540,7 +540,53 @@ s32 *func_000112A0(void) {
     return &D_000FDB4C;
 }
 
+#if FW_VERSION == 100
+struct Lk_112AC {
+    s32 s;
+    Lk_112AC(s32 s_) : s(s_) {}
+    ~Lk_112AC() { sceKernelResumeDispatchThread(s); }
+};
+
+struct Obj_112AC : PSJSObject {
+    void *f1C;
+    s32 f20;
+    s32 node;
+};
+
+extern "C" s32 func_0002F130(int, int);
+extern "C" PSJSValue func_000090C0(void *, s32);
+extern "C" PSJSValue func_00009268(void *, s32);
+extern u16 D_000FEDB4[];
+
+extern "C" s32 func_000112AC(Obj_112AC *self, const psjsname &name, PSJSValue *out) {
+    s32 cur = 0;
+    if (self->node != 0) {
+        PAF_Resource_DOMGetNodeFirstChild(self->node, (int) &cur);
+        while (cur != 0) {
+            const char *id = PAF_Resource_DOMGetNodeID(self->f20, cur);
+            u16 *nm = *(void **) &name ? *(u16 **) (*(char **) &name + 8) : D_000FEDB4;
+            if (func_0002F130((int) id, (int) nm) == 0) {
+                break;
+            }
+            PAF_Resource_DOMGetNodeNext(cur, &cur);
+        }
+    }
+    if (cur != 0) {
+        if (out != NULL) {
+            s32 s = sceKernelSuspendDispatchThread();
+            Lk_112AC lk(s);
+            *out = func_000090C0(self->f1C, cur);
+        }
+        return 1;
+    }
+    if (out != NULL) {
+        *out = PSJSValueImpl::NewFromPool(*self->context);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_000112AC);
+#endif
 
 void func_000113E8(void) {
 
@@ -598,7 +644,36 @@ s32 *func_00011654(void) {
     return &D_000FDB78;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00011660(Obj_112AC *self, const psjsname &name, PSJSValue *out) {
+    s32 cur = 0;
+    if (self->node != 0) {
+        PAF_Resource_DOMGetNodeFirstChild(self->node, (int) &cur);
+        while (cur != 0) {
+            const char *id = PAF_Resource_DOMGetNodeID(self->f20, cur);
+            u16 *nm = *(void **) &name ? *(u16 **) (*(char **) &name + 8) : D_000FEDB4;
+            if (func_0002F130((int) id, (int) nm) == 0) {
+                break;
+            }
+            PAF_Resource_DOMGetNodeNext(cur, &cur);
+        }
+    }
+    if (cur != 0) {
+        if (out != NULL) {
+            s32 s = sceKernelSuspendDispatchThread();
+            Lk_112AC lk(s);
+            *out = func_00009268(self->f1C, cur);
+        }
+        return 1;
+    }
+    if (out != NULL) {
+        *out = PSJSValueImpl::NewFromPool(*self->context);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00011660);
+#endif
 
 void func_0001179C(void) {
 

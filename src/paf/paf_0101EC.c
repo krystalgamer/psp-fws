@@ -562,7 +562,53 @@ M2C_UNK *func_00011FF0(void) {
     return &D_0016EFF4;
 }
 
+#if FW_VERSION == 100
+struct Lk_11FFC {
+    s32 s;
+    Lk_11FFC(s32 s_) : s(s_) {}
+    ~Lk_11FFC() { sceKernelResumeDispatchThread(s); }
+};
+
+struct Obj_11FFC : PSJSObject {
+    void *f1C;
+    s32 f20;
+    s32 node;
+};
+
+extern "C" s32 func_00031EA8(int, int);
+extern "C" PSJSValue func_000097F8(void *, s32);
+extern "C" PSJSValue func_0000999C(void *, s32);
+extern u16 D_001702B4[];
+
+extern "C" s32 func_00011FFC(Obj_11FFC *self, const psjsname &name, PSJSValue *out) {
+    s32 cur = 0;
+    if (self->node != 0) {
+        PAF_Resource_DOMGetNodeFirstChild(self->node, (int) &cur);
+        while (cur != 0) {
+            const char *id = PAF_Resource_DOMGetNodeID(self->f20, cur);
+            u16 *nm = *(void **) &name ? *(u16 **) (*(char **) &name + 8) : D_001702B4;
+            if (func_00031EA8((int) id, (int) nm) == 0) {
+                break;
+            }
+            PAF_Resource_DOMGetNodeNext(cur, &cur);
+        }
+    }
+    if (cur != 0) {
+        if (out != NULL) {
+            s32 s = sceKernelSuspendDispatchThread();
+            Lk_11FFC lk(s);
+            *out = func_000097F8(self->f1C, cur);
+        }
+        return 1;
+    }
+    if (out != NULL) {
+        *out = PSJSValueImpl::NewFromPool(*self->context);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00011FFC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00012138);
 
@@ -618,7 +664,36 @@ M2C_UNK *func_000123A4(void) {
     return &D_0016F020;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_000123B0(Obj_11FFC *self, const psjsname &name, PSJSValue *out) {
+    s32 cur = 0;
+    if (self->node != 0) {
+        PAF_Resource_DOMGetNodeFirstChild(self->node, (int) &cur);
+        while (cur != 0) {
+            const char *id = PAF_Resource_DOMGetNodeID(self->f20, cur);
+            u16 *nm = *(void **) &name ? *(u16 **) (*(char **) &name + 8) : D_001702B4;
+            if (func_00031EA8((int) id, (int) nm) == 0) {
+                break;
+            }
+            PAF_Resource_DOMGetNodeNext(cur, &cur);
+        }
+    }
+    if (cur != 0) {
+        if (out != NULL) {
+            s32 s = sceKernelSuspendDispatchThread();
+            Lk_11FFC lk(s);
+            *out = func_0000999C(self->f1C, cur);
+        }
+        return 1;
+    }
+    if (out != NULL) {
+        *out = PSJSValueImpl::NewFromPool(*self->context);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_000123B0);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_000124EC);
 
