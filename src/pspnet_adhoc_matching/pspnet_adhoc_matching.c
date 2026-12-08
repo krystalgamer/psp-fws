@@ -2054,7 +2054,71 @@ s32 _sce_pspnet_adhoc_matching_pool_maxalloc(void) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+typedef struct AmCtx2858 {
+    struct AmCtx2858 *next;
+    s32 id;
+    u8 pad8[0xC];
+    u16 port;
+} AmCtx2858;
+
+static inline void *_pmp_alloc_ctx(u32 size)
+{
+    s32 info[13];
+    void *p;
+
+    if (sceKernelTryAllocateVpl(D_00003DB0, size, &p) < 0)
+        return NULL;
+    info[0] = sizeof(info);
+    if (sceKernelReferVplStatus(D_00003DB0, info) == 0) {
+        s32 used = info[10] - info[11];
+
+        if (D_00003404 < used)
+            D_00003404 = used;
+    }
+    return p;
+}
+
+s32 func_00002858(u16 port)
+{
+    AmCtx2858 *ctx;
+    s32 id;
+    s32 cand;
+
+    for (ctx = (AmCtx2858 *)D_00003DC8; ctx != NULL; ctx = ctx->next) {
+        if (ctx->port == port)
+            break;
+    }
+    if (ctx != NULL)
+        return 0x80410814;
+
+    cand = (D_0000340C == 15) ? 1 : (D_0000340C + 1);
+    while (cand != D_0000340C) {
+        for (ctx = (AmCtx2858 *)D_00003DC8; ctx != NULL; ctx = ctx->next) {
+            if (ctx->id == cand)
+                break;
+        }
+        if (ctx == NULL) {
+            D_0000340C = cand;
+            id = cand;
+            goto got_id;
+        }
+        cand = (cand == 15) ? 1 : (cand + 1);
+    }
+    id = 0x80410808;
+got_id:
+    if (id < 0)
+        return id;
+    ctx = (AmCtx2858 *)_pmp_alloc_ctx(0x70);
+    if (ctx == NULL)
+        return 0x80410809;
+    func_00002F0C(ctx, 0, 0x70);
+    ctx->id = id;
+    *(s32 *)&ctx->next = D_00003DC8;
+    D_00003DC8 = (s32)ctx;
+    return id;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002858);
 #else
 void func_00003178(void *arg0) {
