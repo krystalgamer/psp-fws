@@ -842,7 +842,37 @@ s32 func_000C4E70(struct Unk_func_000C4E70_0 *arg0) {
     return arg0->unk1B8;
 }
 
+#if FW_VERSION == 100
+struct V_501C;
+struct It_501C;
+extern "C" It_501C func_000C501C(V_501C *, const It_501C &, const It_501C &);
+struct VecC4E78 {
+    void **data;
+    s32 sz;
+    s32 size() const { return sz; }
+    IterC3B90<void *> begin() { return IterC3B90<void *>(data); }
+    IterC3B90<void *> erase(IterC3B90<void *> pos) {
+        return ((IterC3B90<void *> (*)(VecC4E78 *, IterC3B90<void *>, IterC3B90<void *>))func_000C501C)(this, pos, pos + 1);
+    }
+};
+struct ObjC4E78 {
+    u8 pad[0x1B0];
+    void *f1B0;
+    VecC4E78 vec;
+};
+extern "C" s32 func_000C4E78(ObjC4E78 *a0, s32 a1);
+extern "C" s32 func_000C4E78(ObjC4E78 *a0, s32 a1) {
+    if (a1 < a0->vec.size()) {
+        IterC3B90<void *> it = a0->vec.begin() + a1;
+        if (*it.p == a0->f1B0) a0->f1B0 = 0;
+        a0->vec.erase(it);
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4E78);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4F04);
 

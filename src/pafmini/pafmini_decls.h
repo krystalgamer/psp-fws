@@ -8979,7 +8979,7 @@ s32 func_0004B570(void *, u32);
 u32 func_0004B644(void *, u32);
 #endif
 #if (FW_VERSION == 100)
-int func_0004B6BC(void *);
+u32 func_0004B6BC(void *, u32);
 #endif
 #if (FW_VERSION == 100)
 int func_0004C148(void *);

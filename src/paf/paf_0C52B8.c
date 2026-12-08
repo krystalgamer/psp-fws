@@ -25,7 +25,19 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C52E0);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf7PhEventC1Ejjjiiii);
 #endif
 
+#if FW_VERSION == 100
+struct EvC5350 { u32 f0; u32 f4; u32 f8; };
+extern "C" s32 func_000C5350(EvC5350 *a0, EvC5350 *a1, u32 a2, u32 a3);
+extern "C" s32 func_000C5350(EvC5350 *a0, EvC5350 *a1, u32 a2, u32 a3) {
+    if ((a2 & 7) == 0) return 0;
+    if ((a2 & 1) && (a0->f4 & 0xFFFF) != (a1->f4 & 0xFFFF)) return 0;
+    if ((a2 & 2) && (a0->f4 & 0xFFFF0000) != (a1->f4 & 0xFFFF0000)) return 0;
+    if ((a2 & 4) && (a0->f8 & a3) != (a1->f8 & a3)) return 0;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C5350);
+#endif
 
 void func_000C53CC(s32 arg0, s32 arg1) {
     if (Heap_Alloc(D_001A5B80, 0, arg1) != 0) {

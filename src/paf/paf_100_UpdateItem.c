@@ -637,7 +637,22 @@ s32 func_000FC758(char *p, s32 x, s32 k) {
     return func_000FDA0C(p);
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FC870);
+struct PrimFC870 { void **vt; u8 pad[8]; u8 fC; u8 pad2[0xB0]; };
+struct SubFC870 { u8 pad[0x30]; u8 f30[0x30]; s32 f60; };
+struct ObjFC870 { u8 pad[8]; u8 f8[0x18]; PrimFC870 *f20; SubFC870 *f24; };
+extern "C" void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *, void *);
+extern "C" s32 func_000FC870(ObjFC870 *a0);
+extern "C" s32 func_000FC870(ObjFC870 *a0) {
+    if (a0->f20 != 0) return 0;
+    PrimFC870 *p = (PrimFC870 *)::operator new(0xC0);
+    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(p, a0->f8);
+    a0->f20 = p;
+    if (p == 0) return -1;
+    ((void (*)(PrimFC870 *, s32, void *))p->vt[0x18 / 4])(p, 0x12, a0->f24->f30);
+    ((void (*)(PrimFC870 *, s32, s32))a0->f20->vt[0x10 / 4])(a0->f20, 0xE, a0->f24->f60);
+    a0->f20->fC = 0;
+    return 1;
+}
 
 void func_000FC918(s32 arg0, M2C_UNK arg1) {
     ((paf::PhSPrim *) (arg0 + 0x30))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
@@ -949,11 +964,49 @@ void func_000FD6A8(void *arg0, s32 arg1) {
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x24), s8 *, 0xC) = 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FD720);
+extern char D_0019BB70;
+struct VObjFD720 { void **vt; };
+struct SubFD720 { void *vt; };
+struct ObjFD720 {
+    void *vt;
+    s32 f4;
+    SubFD720 f8;
+    s32 fC, f10, f14, f18;
+    void *f1C;
+    VObjFD720 *f20;
+    VObjFD720 *f24;
+};
 
-INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FD7C8);
+extern "C" void func_000FD720(ObjFD720 *a0);
+extern "C" void func_000FD720(ObjFD720 *a0) {
+    a0->vt = &D_0019BB70;
+    if (a0->f24) ((void (*)(void *))a0->f24->vt[1])(a0->f24);
+    if (a0->f20) ((void (*)(void *))a0->f20->vt[1])(a0->f20);
+    if (a0->f1C) ((void (*)(void *))func_000CE0A8)(a0->f1C);
+    a0->vt = &D_00199C78;
+    a0->f8.vt = &D_0016EE58;
+}
 
-INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FD870);
+extern "C" void func_000FD7C8(ObjFD720 *a0);
+extern "C" void func_000FD7C8(ObjFD720 *a0) {
+    a0->vt = &D_0019BB70;
+    if (a0->f24) ((void (*)(void *))a0->f24->vt[1])(a0->f24);
+    if (a0->f20) ((void (*)(void *))a0->f20->vt[1])(a0->f20);
+    if (a0->f1C) ((void (*)(void *))func_000CE0A8)(a0->f1C);
+    a0->vt = &D_00199C78;
+    a0->f8.vt = &D_0016EE58;
+}
+
+extern "C" void func_000FD870(ObjFD720 *a0);
+extern "C" void func_000FD870(ObjFD720 *a0) {
+    a0->vt = &D_0019BB70;
+    if (a0->f24) ((void (*)(void *))a0->f24->vt[1])(a0->f24);
+    if (a0->f20) ((void (*)(void *))a0->f20->vt[1])(a0->f20);
+    if (a0->f1C) ((void (*)(void *))func_000CE0A8)(a0->f1C);
+    a0->vt = &D_00199C78;
+    a0->f8.vt = &D_0016EE58;
+    ::operator delete(a0);
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FD920);
 

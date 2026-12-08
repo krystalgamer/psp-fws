@@ -330,7 +330,26 @@ extern "C" void func_000463E4(s32 arg, s32 unused, char *obj) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_0004648C);
+struct W4648C { void **vt; };
+struct Obj4648C {
+    u8 pad0[0x94]; W4648C *f94;
+    u8 pad98[0x20]; W4648C **fB8; s32 fBC;
+    u8 padC0[0x30]; bool fF0;
+};
+extern "C" void func_0004648C(W4648C *a0, s32 a1, Obj4648C *a2);
+extern "C" void func_0004648C(W4648C *a0, s32 a1, Obj4648C *a2) {
+    if (!a2->fF0) return;
+    s32 idx = ((s32 (*)(Obj4648C *, W4648C *))func_00045198)(a2, a0);
+    if (idx < a2->fBC - 1) {
+        u32 next = idx + 1;
+        W4648C **arr = a2->fB8;
+        W4648C *w = *(W4648C **)((char *)arr + (next << 2));
+        if (((s32 (*)(W4648C *, s32, s32))w->vt[0xB8 / 4])(w, 0, 0)) {
+            a2->f94 = *(W4648C **)((char *)a2->fB8 + (next << 2));
+            if (D_000E1F30 != 0) ((void (*)(s32))D_000E1F30)(0);
+        }
+    }
+}
 
 void func_00046540(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     s32 temp_v0;
@@ -343,7 +362,39 @@ void func_00046540(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_00046578);
+struct Node46578 { Node46578 *prev; Node46578 *next; void *val; };
+struct ListIter46578 {
+    Node46578 *n;
+    ListIter46578() : n(0) {}
+    ListIter46578(Node46578 *x) : n(x) {}
+    ListIter46578(const ListIter46578 &o) : n(o.n) {}
+    ~ListIter46578() {}
+    ListIter46578 operator++(int) { ListIter46578 t(*this); n = n->next; return t; }
+    bool operator!=(const ListIter46578 &o) const { return n != o.n; }
+    void *operator*() const { return n->val; }
+};
+struct List46578 {
+    Node46578 *head;
+    ListIter46578 begin() { return ListIter46578(head->next); }
+    ListIter46578 end() { return ListIter46578(head); }
+};
+extern char D_000E1F1C[];
+struct Obj46578 { u8 pad[0x80]; paf::PhWidget *f80; };
+extern "C" void func_00046578(void *a0, void *a1, Obj46578 *a2);
+extern "C" void func_00046578(void *a0, void *a1, Obj46578 *a2) {
+    a2->f80->SetTimeout(0, 0.0f, 0, 0);
+    ListIter46578 it;
+    for (it = ((List46578 *)D_000E1F1C)->begin(); it != ((List46578 *)D_000E1F1C)->end(); it++) {
+        if (*it == a2) {
+            ((ListIter46578 (*)(List46578 *, ListIter46578))func_00048060)((List46578 *)D_000E1F1C, it);
+            if (a2 != 0) {
+                ((void (*)(void *))func_00045110)(a2);
+                ::operator delete(a2);
+            }
+            break;
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_00046694);
 

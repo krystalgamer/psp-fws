@@ -7,7 +7,33 @@
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+struct Obj4B6BC {
+    u8 pad0[0x38]; s32 f38;
+    u8 pad3C[0x108]; u32 f144;
+    u8 pad148[0x10]; s32 f158; u32 f15C;
+    u8 pad160[0x24]; u32 f184;
+};
+extern s32 D_0010FA54;
+extern "C" u32 func_0004B6BC(void *a0_, u32 a1) {
+    Obj4B6BC *a0 = (Obj4B6BC *)a0_;
+    u32 cur = a0->f15C;
+    u32 max = a0->f144;
+    if (cur + a1 >= max) {
+        a1 = max ? (max - cur - 1) : 0;
+        a0->f158 = a0->f38;
+        func_0004C5FC((s32)a0);
+    }
+    if (a1 != 0) {
+        a0->f15C += a1;
+        D_0010FA54 = 0;
+        a0->f184 |= 0x8020;
+    }
+    return a1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004B6BC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004B744);
 
