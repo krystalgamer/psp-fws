@@ -6394,7 +6394,11 @@ s32 func_0003330C(void *arg0);
 s32 func_000333F8(u8 *p, u8 **out);
 s32 func_00033440(u8 *p, u8 **out);
 s32 func_00033488(void *arg0);
+#if FW_VERSION == 100
+u8 *func_000334B8(s32);
+#else
 s32 func_000334B8(s32);
+#endif
 s32 func_00033500(char *p, u32 *out);
 s32 func_00033554(char *p, u32 *out);
 s32 func_000337A4(void);
@@ -7722,7 +7726,11 @@ void func_000A91E4(void *arg0);
 void func_000A9A24(void);
 void func_000A9B48(void *arg0);
 void func_000A9B98(void);
+#if FW_VERSION == 100
+void func_000A9C14(void *);
+#else
 void func_000A9C14(void);
+#endif
 void func_000A9C20(void);
 s32 func_000AA1A8(void);
 void func_000AA1C0(void);

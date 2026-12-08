@@ -38,7 +38,22 @@ extern "C" int func_000BA070(void *a, void *b, int *out) {
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA09C);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA18C);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA260);
+#if FW_VERSION == 100
+extern "C" s32 func_000BAF70(void *, s32, s32, void *, void *, s32, u32 *);
+extern "C" s32 func_000BA300(void *a0, void *a1, void *a2, u32 *err) {
+    if (a1 == 0) {
+        *err = 0x80460003;
+        return 0;
+    }
+    if (a2 == 0) {
+        *err = 0x80460003;
+        return 0;
+    }
+    return func_000BAF70(a0, 0, 0, a1, a2, 4, err);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA300);
+#endif
 extern "C" void func_000BB0D0(struct Own_BA36C *);
 
 extern "C" s32 func_000BA36C(struct Obj_BA36C *o) {
@@ -470,7 +485,31 @@ u8 *func_000BB35C(u8 *self, s32 idx, s32 *out) {
     return *(u8 **)(self + 0x44) + idx * 0xA8 + 0x60;
 }
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BB3E0);
+#if FW_VERSION == 100
+struct Cb44C8;
+struct S_BB818 { u8 pad[0x40]; u32 f40; s32 f44; Cb44C8 *f48; s32 f4C; s32 f50; s32 f54; u8 f58[0x188]; };
+extern "C" s32 func_000BF0B4(Cb44C8 *, u32, s32, s32);
+extern "C" u32 func_000BEF7C(Cb44C8 *, u32, s32, void *, u32, u32, s32 *);
+extern "C" void func_000BB8B8(void *);
+extern "C" s32 func_000BB818(S_BB818 *self) {
+    u8 buf[0x188];
+    s32 err;
+    if (func_000BF0B4(self->f48, self->f40, self->f50, 0) != 0) {
+        return (s32) 0x80460008;
+    }
+    if (!func_000BEF7C(self->f48, self->f40, self->f50, buf, 0x188, 1, &err)) {
+        return (s32) 0x80460007;
+    }
+    if (err != 0) {
+        return (s32) 0x80460007;
+    }
+    func_000BB8B8(buf);
+    sce_paf_private_memcpy(self->f58, buf, 0x188);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BB818);
+#endif
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BB8B8);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BBD04);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BBF04);

@@ -1,3 +1,5 @@
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -25,7 +27,15 @@ s32 func_00033488(void *arg0) {
     return ((M2C_FIELD(arg0, u8 *, 0xF) << 0x18) | ((M2C_FIELD(arg0, u8 *, 0xE) << 0x10) | ((M2C_FIELD(arg0, u8 *, 0xD) << 8) | M2C_FIELD(arg0, u8 *, 0xC)))) != 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_000333F8", func_000334B8);
+struct Hdr334B8 { u8 pad[0x30]; u8 b0, b1, b2, b3; };
+struct S334B8 { u8 pad[0xC]; u8 *base; };
+u8 *func_000334B8(s32 arg0) {
+    u8 *base = ((S334B8 *) arg0)->base;
+    Hdr334B8 *h = (Hdr334B8 *) (base + 0x10);
+    u32 off = (((u32) h->b3 << 24) | (((u32) h->b2 << 16) | (((u32) h->b1 << 8) | (u32) h->b0)));
+    if (off != 0) return base + off;
+    return 0;
+}
 
 s32 func_00033500(char *p, u32 *out) {
     s32 r = -0x72;

@@ -591,7 +591,28 @@ void func_0008E040(s32 arg0, s32 arg1) {
     D_000E20C8 = 1;
 }
 
+#if FW_VERSION == 100
+struct SemaLk_A8484 {
+    s32 *s;
+    SemaLk_A8484(s32 *p) : s(p) { sceKernelWaitSema(*s, 1, 0); }
+    ~SemaLk_A8484() { sceKernelSignalSema(*s, 1); }
+};
+struct Surf_A8484 { u8 pad[0x58]; void *f58; u8 pad5C[0x18]; void *pool; };
+extern s32 D_0010FC40;
+extern "C" void func_000A8484(void *pool) {
+    SemaLk_A8484 lk(&D_0010FC40);
+    for (LinkNode_FC30 *n = D_0010FC30.b; n != &D_0010FC30; n = n->b) {
+        if (n == &D_0010FC38) continue;
+        Surf_A8484 *s = n ? (Surf_A8484 *) ((u8 *) n - 0x10) : 0;
+        if (s->pool == pool) {
+            s->f58 = 0;
+            s->pool = 0;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A8484);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008E13C);
 
@@ -704,9 +725,43 @@ s32 func_0008ED14(void) {
     return 0x67;
 }
 
+#if FW_VERSION == 100
+struct S_0008ED1C { u8 pad[0x24]; u8 f24; u8 pad2[0x3B]; void *f60; s32 f64; s32 f68; s32 *f6C; };
+extern "C" s32 func_000AA814(s32 *);
+extern "C" s32 func_000AA8A8(s32 *);
+extern "C" s32 func_0008ED1C(S_0008ED1C *self) {
+    if (!self->f24) return 0x67;
+    if (!self->f60) return 0x64;
+    s32 r = func_000AA814((s32 *) self);
+    if (r == 0) {
+        D_0010FC28 = self;
+        if (self->f6C != 0) {
+            r = func_000AA8A8(self->f6C);
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008ED1C);
+#endif
 
+#if FW_VERSION == 100
+struct Clut_8ED90 { u8 pad[0x24]; u8 f24; };
+struct S_8ED90 { u8 pad[0x6C]; Clut_8ED90 *f6C; };
+extern "C" s32 func_0008ED90(S_8ED90 *self, Clut_8ED90 **clut) {
+    if (*clut != 0) {
+        if (!(*clut)->f24) return 0x65;
+        if (D_0010FC28 == self) {
+            s32 r = func_000AA8A8((s32 *) *clut);
+            if (r != 0) return r;
+        }
+    }
+    func_0000AC60((s32) &self->f6C, (s32) *clut);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008ED90);
+#endif
 
 void func_000A91E4(void *arg0) {
     func_0000AC60((s32) ((char *) arg0 + 0x6C), 0);
@@ -795,7 +850,27 @@ s32 func_0008F824(struct Unk_func_0008F824_0 *arg0) {
     return var_v0 != 0;
 }
 
+#if FW_VERSION == 100
+extern "C" u8 *func_000AA6B8(u32);
+extern "C" void func_000AB580(void *, void *, s32);
+struct SemaLk_A9C14 {
+    s32 *s;
+    SemaLk_A9C14(s32 *p) : s(p) { sceKernelWaitSema(*s, 1, 0); }
+    ~SemaLk_A9C14() { sceKernelSignalSema(*s, 1); }
+};
+struct S_A9C14 { u8 pad[0x40]; s32 f40; s32 f44; s32 f48; u8 pad2[0x14]; void *f60; };
+void func_000A9C14(void *self_) {
+    S_A9C14 *self = (S_A9C14 *) self_;
+    if (self->f60 != 0) {
+        SemaLk_A9C14 lk((s32 *) func_000AA6B8((u32) self->f60));
+        func_000AB580(&D_000E20E8, self->f60, self->f40 * self->f48);
+        self->f60 = 0;
+        *(bool *) &D_000E20C8 = true;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A9C14);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A9CA4);
 
@@ -868,7 +943,29 @@ int paf::SurfaceCLUT::Copy(void *src) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct SemaLk_90078 {
+    s32 *s;
+    SemaLk_90078(s32 *p) : s(p) { sceKernelWaitSema(*s, 1, 0); }
+    ~SemaLk_90078() { sceKernelSignalSema(*s, 1); }
+};
+struct Node_90078 { s32 pad; Node_90078 *next; };
+struct Surf_90078 { u8 pad[0x10]; Node_90078 node; s32 pad18; void *pool; s32 f20; };
+extern s32 D_0010FC54;
+extern Node_90078 D_0010FC4C;
+extern "C" void func_00090078(void *pool) {
+    SemaLk_90078 lk(&D_0010FC54);
+    for (Node_90078 *n = D_0010FC4C.next; n != &D_0010FC4C; n = n->next) {
+        Surf_90078 *s = n ? (Surf_90078 *) ((u8 *) n - 0x10) : 0;
+        if (s->pool == pool) {
+            s->f20 = 0;
+            s->pool = 0;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_00090078);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_00090100);
 
@@ -1055,7 +1152,19 @@ INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB40C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB580);
 
+#if FW_VERSION == 100
+s32 func_000AB680(s32 mode) {
+    switch (mode) {
+    case 0: case 1: case 2: case 6: case 100: return 4;
+    case 3: case 7: return 5;
+    case 4: return 2;
+    case 5: return 3;
+    default: return 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB680);
+#endif
 
 s32 paf::SurfaceBase::PixelsToBytes(int cxxp1) const {
     struct Unk_scePaf_08DD2D50_0 *arg0 = (struct Unk_scePaf_08DD2D50_0 *) this;
@@ -1178,7 +1287,29 @@ extern "C" void func_000907CC(char *self, s32 arg) {
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000907CC);
 #endif
 
+#if FW_VERSION == 100
+struct Pool_ABCB0 { u8 pad[0x10]; const char *name; };
+struct Node_ABCB0 { Node_ABCB0 *prev; Node_ABCB0 *next; Pool_ABCB0 *val; };
+struct __attribute__((aligned(16))) It_ABCB0 {
+    Node_ABCB0 *n;
+    It_ABCB0(Node_ABCB0 *x = 0) : n(x) {}
+    Pool_ABCB0 *operator*() const { return n->val; }
+    It_ABCB0 operator++(int) { It_ABCB0 t = *this; n = n->next; return t; }
+    bool operator!=(const It_ABCB0 &o) const { return n != o.n; }
+};
+extern "C" Pool_ABCB0 *func_000ABCB0(const char *name) {
+    It_ABCB0 it;
+    Node_ABCB0 *head = *(Node_ABCB0 **) &D_000E20D8;
+    for (it = It_ABCB0(head->next); it != It_ABCB0(*(Node_ABCB0 **) &D_000E20D8); it++) {
+        if ((*it)->name != 0 && sce_paf_private_strcmp((*it)->name, name) == 0) {
+            return *it;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000ABCB0);
+#endif
 
 #if FW_VERSION == 100
 struct H_00090B6C;
