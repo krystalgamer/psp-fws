@@ -226,7 +226,28 @@ extern "C" s32 func_000256E4(const PSJSContext &ctx, s32 a1, s32 a2, s32 argc, c
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_000256E4);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000257A4(const PSJSContext &ctx, s32 a1, s32 a2, s32 argc, const PSJSValue *argv, PSJSValue &ret) {
+    if (argc > 0) {
+        PSJSValue num = func_00032134(argv[0], ctx);
+        PSJSValueImpl *p = *(PSJSValueImpl **)&num;
+        if (p != NULL && *(s32 *)((u8 *)p + 4) == 5) {
+            ret = PSJSValueImpl::NewFromPool(ctx, false);
+        } else if (p != NULL && *(s32 *)((u8 *)p + 4) == 6) {
+            ret = PSJSValueImpl::NewFromPool(ctx, false);
+        } else if (p != NULL && *(s32 *)((u8 *)p + 4) == 7) {
+            ret = PSJSValueImpl::NewFromPool(ctx, false);
+        } else {
+            ret = PSJSValueImpl::NewFromPool(ctx, true);
+        }
+        return 1;
+    }
+    ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)5, "isFinite()");
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_000257A4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_00025874);
 
