@@ -455,7 +455,62 @@ s32 sceKernelTryAllocateFpl(SceUID fplid, void **data) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelFreeFpl);
+s32 sceKernelFreeFpl(SceUID uid, void *data) {
+    SceSysmemUidCB *cb;
+    void *tmpUid;
+    SceFpl *fpl;
+    SceWaitQ *wq;
+    s32 block;
+    s32 intr;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (k1IsUserMode() && (s32)data < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (sceKernelGetUIDcontrolBlockWithType(uid, g_threadmanInfo.uidFplType, (SceSysmemUidCB **)&tmpUid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x8002019D;
+    }
+    cb = tmpUid;
+    if (k1IsUserMode() && !(cb->attr & 2)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    fpl = UID_CB_TO_DATA(cb, g_threadmanInfo.uidFplType, SceFpl);
+    wq = UID_CB_TO_DATA(cb, g_threadmanInfo.uidWaitQType, SceWaitQ);
+    if (data == NULL || (u8 *)data < fpl->pool || (u8 *)data > fpl->pool + fpl->blockStride * fpl->numBlocks) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201B6;
+    }
+    block = ((u8 *)data - fpl->pool) / fpl->blockStride;
+    if ((u8 *)data != fpl->pool + fpl->blockStride * block) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201B6;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x66, ra, 2, uid, data);
+    }
+    if (wq->numWaitThreads > 0) {
+        *(void **)&wq->waitQueue.next->waitArg0 = data;
+        wakeFirstWaitThread(tmpUid, 0, 0, intr);
+    } else {
+        func_0000A818(fpl, block);
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
 
 s32 sceKernelCancelFpl(SceUID fplid, s32 *numWaitThreads) {
     SceSysmemUidCB *cb;
