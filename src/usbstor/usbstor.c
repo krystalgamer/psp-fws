@@ -402,7 +402,60 @@ INCLUDE_RODATA("nonmatchings/usbstor", D_0000296C);
 
 INCLUDE_RODATA("nonmatchings/usbstor", D_00002990);
 
+#if FW_VERSION == 100
+typedef struct {
+    u8 pad0[0x10];
+    s32 (*stop)(void);
+} UsbStorStopHandler;
+
+typedef struct {
+    u32 unk0;
+    u32 unk4;
+    u32 unk8;
+    UsbStorStopHandler *handlers[8];
+    s32 numHandlers;
+    u8 pad30[0x28];
+    SceUID fplId;
+    SceUID thid;
+    SceUID evfId;
+} UsbStorStopCtrl;
+
+#define g_usbStor (*(UsbStorStopCtrl *)&D_000029F0)
+
+s32 func_00001614(void) {
+    s32 i;
+
+    if (g_usbStor.unk0 & 1) {
+        Kprintf("%serror - device is now running\n", &D_00002724);
+        return 0x80243106;
+    }
+    sceKernelSetEventFlag(g_usbStor.evfId, 0x1000);
+    if (sceKernelWaitEventFlag(g_usbStor.evfId, 0x2000, 0x20, NULL, NULL) < 0) {
+        Kprintf("%serror - failed to wait terminate event\n", &D_00002724);
+    }
+    for (i = g_usbStor.numHandlers - 1; i >= 0; i--) {
+        if (g_usbStor.handlers[i]->stop != NULL) {
+            if (g_usbStor.handlers[i]->stop() < 0) {
+                Kprintf("%serror - cannot stop handler#%d\n", &D_00002724, i + 1);
+            }
+        }
+    }
+    if (sceKernelTerminateDeleteThread(g_usbStor.thid) < 0) {
+        Kprintf("%serror - cannot terminate thread\n", &D_00002724);
+    }
+    if (sceKernelDeleteEventFlag(g_usbStor.evfId) < 0) {
+        Kprintf("%serror - cannot delete event flag\n", &D_00002724);
+    }
+    if (sceKernelDeleteFpl(g_usbStor.fplId) < 0) {
+        Kprintf("%serror - cannot delete fpl\n", &D_00002724);
+    }
+    g_usbStor.unk4 &= ~0x1000;
+    return 0;
+}
+#undef g_usbStor
+#else
 INCLUDE_ASM("nonmatchings/usbstor", func_00001614);
+#endif
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/usbstor", sceUsbstorGetSubClass);
