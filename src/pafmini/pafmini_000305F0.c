@@ -664,7 +664,41 @@ extern "C" s32 dNX(u8 *p, s32 *out) {
 
 INCLUDE_ASM("nonmatchings/pafmini_000305F0", PAF_Resource_DOMGetNodeChildByID);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00033488(void *arg0);
+extern "C" int PAF_Resource_DOMGetNodeChildByPos(int unused, int node_i, int pos_i, s32 *out) {
+    u8 *node = (u8 *)node_i;
+    u32 pos = (u32)pos_i;
+    s32 ret;
+    if (func_00033488(node) == 0) {
+        ret = -0x67;
+        goto err;
+    }
+    if ((u32)func_0003330C(node) < pos) {
+        ret = -0x6A;
+        goto err;
+    }
+    {
+        u32 b01 = (node[0xD] << 8) | node[0xC];
+        u32 b2 = (node[0xE] << 16) | b01;
+        u32 off = (node[0xF] << 24) | b2;
+        u8 *cur = node + off;
+        for (u32 i = 0; i < pos; i++) {
+            u32 s01 = (cur[0x15] << 8) | cur[0x14];
+            u32 s2 = (cur[0x16] << 16) | s01;
+            u32 step = (cur[0x17] << 24) | s2;
+            cur += step;
+        }
+        *out = (s32)cur;
+        return 0;
+    }
+err:
+    *out = 0;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000305F0", PAF_Resource_DOMGetNodeChildByPos);
+#endif
 
 s32 func_0003330C(void *arg0) {
     return (M2C_FIELD(arg0, u8 *, 0x13) << 0x18) | ((M2C_FIELD(arg0, u8 *, 0x12) << 0x10) | ((M2C_FIELD(arg0, u8 *, 0x11) << 8) | M2C_FIELD(arg0, u8 *, 0x10)));

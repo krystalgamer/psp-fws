@@ -893,7 +893,15 @@ INCLUDE_RODATA("nonmatchings/paf_14A044", D_0019520C);
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00109B3C);
 #endif
 
-#if FW_VERSION < 200
+#if FW_VERSION == 100
+extern "C" void func_00109CB4(void) {
+    MInfo_1083F0 mi;
+    func_00109B3C(&mi);
+    sce_paf_private_printf("max system bytes = %10lu\n", mi.f14);
+    sce_paf_private_printf("system bytes     = %10lu\n", mi.f0 + mi.f10);
+    sce_paf_private_printf("in use bytes     = %10lu\n", mi.f1C + mi.f10);
+}
+#elif FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00109CB4);
 #endif
 

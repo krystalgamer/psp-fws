@@ -858,7 +858,15 @@ INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000DBE4C);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000EF08C);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void func_000EF204(void) {
+    MInfo_ED940 mi;
+    func_000EF08C(&mi);
+    sce_paf_private_printf("max system bytes = %10lu\n", mi.f14);
+    sce_paf_private_printf("system bytes     = %10lu\n", mi.f0 + mi.f10);
+    sce_paf_private_printf("in use bytes     = %10lu\n", mi.f1C + mi.f10);
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000EF204);
 #endif
 
