@@ -1,6 +1,6 @@
 /* lang: c++ */
 /* compiler[100]: 1.5.1 */
-/* cflags[100]: -O2 -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -339,7 +339,42 @@ INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_00131834);
 INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_00131874);
 #endif
 
+#if FW_VERSION == 100
+struct Surf11D1FC {
+    u8 pad0[0x48];
+    s32 unk48;
+    s32 unk4C;
+    s32 unk50;
+};
+extern "C" void *D_0013BA14;
+extern "C" void *D_0013BA18;
+extern "C" s32 func_0011D2A8(void *, float, float, float, float);
+struct S_0011D3A0;
+extern "C" s32 func_0011D3A0(struct S_0011D3A0 *);
+extern "C" s32 func_0011D1FC(Surf11D1FC *self, s32 mode, s32 val) {
+    if (val >= 0 && val < self->unk48) {
+        switch (mode) {
+        case 0:
+            self->unk4C = val;
+            if (self == D_0013BA14) {
+                func_0011D2A8(self, 0.0f, 0.0f, 1.0f, 1.0f);
+            }
+            break;
+        case 1:
+            self->unk50 = val;
+            if (self == D_0013BA18) {
+                func_0011D3A0((struct S_0011D3A0 *) self);
+            }
+            break;
+        }
+        return 0;
+    }
+    return 0x66;
+}
+extern const u32 k_pad_131884[3] = { 0, 0, 0 };
+#else
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011D1FC);
+#endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZNK3paf7Surface13GetActivePageENS0_8PageModeE);
@@ -663,7 +698,28 @@ void func_000C45FC(void *arg0) {
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011DE30);
 #endif
 
-#if FW_VERSION < 270 || FW_VERSION == 282
+#if FW_VERSION == 100
+struct Surf11DE74 {
+    u8 pad0[0x40];
+    s32 stride;
+    u8 pad44[0x14];
+    u8 *buf58;
+    u32 pad5C;
+    u8 *buf60;
+};
+extern "C" int func_0011DE74(void *arg0, int y) {
+    Surf11DE74 *self = (Surf11DE74 *) arg0;
+    u8 *buf;
+    if (self->buf58 != 0) {
+        buf = self->buf58;
+    } else if (self->buf60 != 0) {
+        buf = self->buf60;
+    } else {
+        return 0;
+    }
+    return (int) (buf + self->stride * y);
+}
+#elif FW_VERSION < 270 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011DE74);
 #endif
 

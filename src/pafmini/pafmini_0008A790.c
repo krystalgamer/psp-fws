@@ -702,7 +702,39 @@ INCLUDE_RODATA("nonmatchings/pafmini_0008A790", D_0010815C);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0008A790", D_0010819C);
 
+#if FW_VERSION == 100
+struct Surf8EB78 {
+    u8 pad0[0x48];
+    s32 unk48;
+    s32 unk4C;
+    s32 unk50;
+};
+struct S_0008ED1C;
+extern "C" s32 func_0008ED1C(struct S_0008ED1C *);
+extern "C" s32 func_0008EB78(Surf8EB78 *self, s32 mode, s32 val) {
+    if (val >= 0 && val < self->unk48) {
+        switch (mode) {
+        case 0:
+            self->unk4C = val;
+            if (self == D_0010FC24) {
+                func_0008EC24(self, 0.0f, 0.0f, 1.0f, 1.0f);
+            }
+            break;
+        case 1:
+            self->unk50 = val;
+            if (self == D_0010FC28) {
+                func_0008ED1C((struct S_0008ED1C *) self);
+            }
+            break;
+        }
+        return 0;
+    }
+    return 0x66;
+}
+extern const u32 k_pad_1081AC[3] = { 0, 0, 0 };
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008EB78);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_0008A790", D_001081B8);
 
@@ -922,7 +954,30 @@ void func_000A9B48(void *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+struct Surf8F7F0 {
+    u8 pad0[0x40];
+    s32 stride;
+    u8 pad44[0x14];
+    u8 *buf58;
+    u32 pad5C;
+    u8 *buf60;
+};
+extern "C" int func_0008F7F0(void *arg0, int y) {
+    Surf8F7F0 *self = (Surf8F7F0 *) arg0;
+    u8 *buf;
+    if (self->buf58 != 0) {
+        buf = self->buf58;
+    } else if (self->buf60 != 0) {
+        buf = self->buf60;
+    } else {
+        return 0;
+    }
+    return (int) (buf + self->stride * y);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008F7F0);
+#endif
 
 s32 func_0008F824(struct Unk_func_0008F824_0 *arg0) {
     s32 var_v0;
@@ -1210,7 +1265,20 @@ INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AAB18);
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AADDC);
 
+#if FW_VERSION == 100
+extern "C" void sceKernelDcacheWritebackAll(void);
+extern "C" void func_000AB080(void *self, void *dst, void *src, int n) {
+    if ((((u32) dst & 0xF) == 0) && (((u32) src & 0xF) == 0) && ((n & 0xF) == 0)) {
+        sceKernelDcacheWritebackAll();
+        sceDmacMemcpy(dst, src, n);
+    } else {
+        sce_paf_private_memcpy(dst, src, n);
+        sce_paf_private_printf("Surface::Copy: 0x%p alignment mismatch: dst:0x%p src:0x%p n:%d\n", self, dst, src, n);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB080);
+#endif
 
 s32 func_000AB130(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x40) * (3 - M2C_FIELD(arg0, s32 *, 0x20));
