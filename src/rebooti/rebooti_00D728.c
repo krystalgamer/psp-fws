@@ -267,7 +267,35 @@ s32 func_0000F7E4(SceIoIob *iob, u32 *page)
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_0000F890(SceIoIob *iob, u8 *buf, u32 len) {
+    LFlashDev *dev = &D_0001B9B8;
+    u32 page;
+    s32 ret;
+    s32 nPages;
+    u32 written = 0;
+
+    ret = func_0000F7E4(iob, &page);
+    if (ret < 0) {
+        return ret;
+    }
+    nPages = len / dev->pageSize;
+    while (nPages > 0) {
+        ret = func_0000FD20(dev, page, buf);
+        if (ret < 0) {
+            Kprintf("lflash.c:%s:WriteLogicalPage failed 0x%08x\n", "df_write", ret);
+        }
+        buf += dev->pageSize;
+        written += dev->pageSize;
+        page++;
+        nPages--;
+    }
+    iob->i_fpos += len;
+    return written;
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti_00D728", func_0000F890);
+#endif
 
 INCLUDE_RODATA("nonmatchings/rebooti_00D728", D_00014C70);
 
