@@ -344,7 +344,28 @@ extern "C" void func_00011590(void *arg0, M2C_UNK (*arg1)(s32, s32, s32, s32)) {
     }
 }
 
+#if FW_VERSION == 100
+struct SP00011708;
+extern "C" void func_00011708(SP00011708 *dst, const SP00011708 *src);
+extern "C" void func_000119CC(s32 *t);
+extern "C" s32 func_00011744(void *);
+extern "C" s32 func_000BF220(void *);
+
+extern "C" void func_0001162C(PSJSExecThread *self) {
+    u8 item[0x20];
+    do {
+        self->mtx.Lock();
+        while (self->q.Size() == 0) {
+            func_000BF220(&self->cond1);
+        }
+        func_00011708((SP00011708 *) item, (const SP00011708 *) (*(char **) self->q.f0 + 8));
+        func_000119CC((s32 *) &self->q);
+        self->mtx.Unlock();
+    } while (func_00011744(item) == 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_0001162C);
+#endif
 
 struct SP000116CC { int a, b, c, d; unsigned char e, f; };
 extern "C" void func_000116CC(SP000116CC *dst, const SP000116CC *src);
@@ -541,7 +562,53 @@ M2C_UNK *func_00011FF0(void) {
     return &D_0016EFF4;
 }
 
+#if FW_VERSION == 100
+struct Lk_11FFC {
+    s32 s;
+    Lk_11FFC(s32 s_) : s(s_) {}
+    ~Lk_11FFC() { sceKernelResumeDispatchThread(s); }
+};
+
+struct Obj_11FFC : PSJSObject {
+    void *f1C;
+    s32 f20;
+    s32 node;
+};
+
+extern "C" s32 func_00031EA8(int, int);
+extern "C" PSJSValue func_000097F8(void *, s32);
+extern "C" PSJSValue func_0000999C(void *, s32);
+extern u16 D_001702B4[];
+
+extern "C" s32 func_00011FFC(Obj_11FFC *self, const psjsname &name, PSJSValue *out) {
+    s32 cur = 0;
+    if (self->node != 0) {
+        PAF_Resource_DOMGetNodeFirstChild(self->node, (int) &cur);
+        while (cur != 0) {
+            const char *id = PAF_Resource_DOMGetNodeID(self->f20, cur);
+            u16 *nm = *(void **) &name ? *(u16 **) (*(char **) &name + 8) : D_001702B4;
+            if (func_00031EA8((int) id, (int) nm) == 0) {
+                break;
+            }
+            PAF_Resource_DOMGetNodeNext(cur, &cur);
+        }
+    }
+    if (cur != 0) {
+        if (out != NULL) {
+            s32 s = sceKernelSuspendDispatchThread();
+            Lk_11FFC lk(s);
+            *out = func_000097F8(self->f1C, cur);
+        }
+        return 1;
+    }
+    if (out != NULL) {
+        *out = PSJSValueImpl::NewFromPool(*self->context);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00011FFC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00012138);
 
@@ -597,7 +664,36 @@ M2C_UNK *func_000123A4(void) {
     return &D_0016F020;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_000123B0(Obj_11FFC *self, const psjsname &name, PSJSValue *out) {
+    s32 cur = 0;
+    if (self->node != 0) {
+        PAF_Resource_DOMGetNodeFirstChild(self->node, (int) &cur);
+        while (cur != 0) {
+            const char *id = PAF_Resource_DOMGetNodeID(self->f20, cur);
+            u16 *nm = *(void **) &name ? *(u16 **) (*(char **) &name + 8) : D_001702B4;
+            if (func_00031EA8((int) id, (int) nm) == 0) {
+                break;
+            }
+            PAF_Resource_DOMGetNodeNext(cur, &cur);
+        }
+    }
+    if (cur != 0) {
+        if (out != NULL) {
+            s32 s = sceKernelSuspendDispatchThread();
+            Lk_11FFC lk(s);
+            *out = func_0000999C(self->f1C, cur);
+        }
+        return 1;
+    }
+    if (out != NULL) {
+        *out = PSJSValueImpl::NewFromPool(*self->context);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_000123B0);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_000124EC);
 
@@ -1123,7 +1219,58 @@ INCLUDE_ASM("nonmatchings/paf_0101EC", func_00013E1C);
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00013F60);
 
+#if FW_VERSION == 100
+struct Node_14048 {
+    Node_14048 *prev;
+    Node_14048 *next;
+    PSJSValue val;
+};
+
+struct It_14048 {
+    Node_14048 *p;
+    It_14048(Node_14048 *p_ = 0) : p(p_) {}
+    bool operator!=(const It_14048 &o) const { return p != o.p; }
+    It_14048 &operator++() { p = p->next; return *this; }
+} __attribute__((aligned(16)));
+
+struct List_14048 {
+    Node_14048 *head;
+    It_14048 begin() { return It_14048(head->next); }
+    It_14048 end() { return It_14048(head); }
+};
+
+struct Mgr_14048 : PSJSObject {
+    char *f1C;
+    List_14048 list;
+    u8 pad24[8];
+    bool active;
+};
+
+struct A13C38;
+extern "C" int func_00014A78(A13C38 *, float);
+extern "C" void func_00014AD0(char *, int, int, bool);
+extern "C" void func_00013F60(void *, void *, void *, bool);
+
+extern "C" void func_00014048(void *self_, float dt) {
+    Mgr_14048 *self = (Mgr_14048 *) self_;
+    if (!self->active) {
+        return;
+    }
+    for (It_14048 it = self->list.begin(); it != self->list.end(); ++it) {
+        PSJSObject *o = it.p->val.GetObject();
+        switch (func_00014A78((A13C38 *) o, dt)) {
+        case 1:
+            ((PSJSExec *) (self->f1C + 0xF0))->RegistExec((void (*)(void *, void *, void *, bool)) func_00014AD0, o, 0, 0, false);
+            break;
+        case 2:
+            ((PSJSExec *) (self->f1C + 0xF0))->RegistExec(func_00013F60, o, self->f1C, 0, false);
+            break;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00014048);
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_0101EC", D_0016F064);
 

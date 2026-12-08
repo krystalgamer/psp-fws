@@ -947,7 +947,42 @@ INCLUDE_ASM("nonmatchings/paf_016744", _ZNK11PSJSContext10FindGlobalEPKc);
 
 INCLUDE_ASM("nonmatchings/paf_016744", _ZN11PSJSContext17RegistMethodToObjER9PSJSValuePK12PSJSAPIEntry);
 #else
+#if FW_VERSION == 100
+struct Entry_1B4DC {
+    const char *name;
+    PSJSValueImpl *val;
+};
+
+struct It_1B4DC {
+    Entry_1B4DC *p;
+    It_1B4DC(Entry_1B4DC *p_ = 0) : p(p_) {}
+    It_1B4DC operator++(int) { It_1B4DC old = *this; p++; return old; }
+    bool operator!=(const It_1B4DC &o) const { return p != o.p; }
+} __attribute__((aligned(16)));
+
+struct Vec_1B4DC {
+    Entry_1B4DC *data;
+    s32 count;
+    It_1B4DC begin() { return It_1B4DC(data); }
+    It_1B4DC end() { return It_1B4DC(data + count); }
+};
+
+extern "C" PSJSValue func_0001B4DC(const PSJSContext &ctx, const char *name) {
+    char *impl = *(char **) &ctx;
+    if (impl != NULL) {
+        Vec_1B4DC *vec = (Vec_1B4DC *) (impl + 0x34);
+        It_1B4DC it;
+        for (it = vec->begin(); it != vec->end(); it++) {
+            if (sce_paf_private_strcmp(it.p->name, name) == 0) {
+                return PSJSValue(it.p->val);
+            }
+        }
+    }
+    return PSJSValue(PSJSValueImpl::NewFromPool(ctx));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001B4DC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_016744", scePaf_DBD69B7B);
 #endif

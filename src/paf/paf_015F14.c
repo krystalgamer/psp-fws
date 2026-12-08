@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 */
 /* cflags: -Os */
 #include "common.h"
 #include "paf_decls.h"
@@ -55,7 +56,42 @@ INCLUDE_ASM("nonmatchings/paf_015F14", func_00016008);
 
 INCLUDE_ASM("nonmatchings/paf_015F14", func_000161B0);
 
+#if FW_VERSION == 100
+struct Lk_16360 {
+    s32 s;
+    Lk_16360(s32 s_) : s(s_) {}
+    ~Lk_16360() { sceKernelResumeDispatchThread(s); }
+};
+
+struct Obj_16360 : PSJSObject {
+    s32 key;
+    char *f20;
+    s32 f24;
+    PSJSValue f28;
+};
+
+extern "C" void func_00015538(char *, int *);
+
+extern "C" void func_00016360(Obj_16360 *self, const psjsname &name) {
+    if (__builtin_expect(*(void **) &name == *(void **) (self->f20 + 0x148), 1)) {
+        s32 s = sceKernelSuspendDispatchThread();
+        Lk_16360 lk(s);
+        paf::PhWidget *w = *(paf::PhWidget **) func_0003F340(self->key);
+        if (w != NULL) {
+            {
+                paf::SurfaceRCPtr<paf::Surface> tex((paf::Surface *) 0);
+                void (*fn)(void *, paf::SurfaceRCPtr<paf::Surface> *, s32) = *(void (**)(void *, paf::SurfaceRCPtr<paf::Surface> *, s32)) (*(char **) w + 0xA8);
+                fn(w, &tex, 0);
+            }
+            self->f28 = PSJSValueImpl::NewFromPool(*self->context);
+        }
+    } else {
+        func_00015538((char *) self, (int *) &name);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_015F14", func_00016360);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_015F14", func_000164D4);

@@ -1,8 +1,20 @@
 /* lang: c++ */
+/* cflags[100]: -O2 */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "paf_decls.h"
 
+#if FW_VERSION == 100
+void func_0002E200(struct Unk_func_0002E200_0 *arg0) {
+    s32 p;
+    ((void (*)(void *)) func_00013BF8)((u8 *) arg0 + 8);
+    p = arg0->unk14;
+    if (p != 0) {
+        ((PSJSValueImpl *) ((void *) p))->PSJSValueImpl::DecRef();
+    }
+    arg0->unk14 = 0;
+}
+#else
 void func_0002E200(struct Unk_func_0002E200_0 *arg0) {
     s32 temp_v0;
 
@@ -15,12 +27,34 @@ void func_0002E200(struct Unk_func_0002E200_0 *arg0) {
         arg0->unk14 = 0;
     }
 }
+#endif
 
 void func_0002E248(s32 arg0) {
     func_00013BF8(arg0 + 8);
 }
 
+#if FW_VERSION == 100
+extern "C" PSJSValue func_00031F70(const PSJSValue &, const PSJSContext &);
+
+static inline bool psjs_is_type(const PSJSValue &v, s32 t) { return v.impl != NULL && v.impl->type == t; }
+
+extern "C" s32 func_0002E264(const PSJSContext &ctx, void *arg1, s32 arg2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
+    if (argc > 0 && argv[0].impl != NULL) {
+        if (psjs_is_type(argv[0], 9)) {
+            *ret = argv[0];
+            return 1;
+        }
+        if (psjs_is_type(argv[0], 8) || psjs_is_type(argv[0], 2) || psjs_is_type(argv[0], 3) || psjs_is_type(argv[0], 4) || psjs_is_type(argv[0], 5) || psjs_is_type(argv[0], 6) || psjs_is_type(argv[0], 7)) {
+            *ret = func_00031F70(argv[0], ctx);
+            return 1;
+        }
+    }
+    *ret = PSJS_BuildValueImpl_Object(ctx);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E200", func_0002E264);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_02E200", func_0002E344);
