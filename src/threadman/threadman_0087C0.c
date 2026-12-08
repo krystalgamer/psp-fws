@@ -1834,7 +1834,66 @@ void func_0000F880(SceThread *thread) {
 
 INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelCreateThread);
 
-INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelDeleteThread);
+s32 sceKernelDeleteThread(SceUID thid) {
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *uid;
+    SceThread *thread;
+    s32 intr;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (g_threadmanInfo.currentThread->unk44 != 0) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (thid == 0) {
+        setK1(oldK1);
+        return 0x800201A4;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (sceKernelGetUIDcontrolBlockWithType(thid, g_threadmanInfo.uidThreadType, &uid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020198;
+    }
+    cb = uid;
+    if (k1IsUserMode() && !(cb->attr & 0x10)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    thread = UID_CB_TO_DATA(cb, g_threadmanInfo.uidThreadType, SceThread);
+    if (thread == g_threadmanInfo.idleThread || thread == g_threadmanInfo.cleanerThread) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020198;
+    }
+    if (thread->status != 0x10 && thread->status != 0x20) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201A4;
+    }
+    if (thread->unk44 != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x11, ra, 1, thid);
+    }
+    func_00001220(8, thread, intr);
+    thread->status = 0;
+    thread->next->prev = thread->prev;
+    thread->prev->next = thread->next;
+    threadmanAssert(sceKernelDeleteUID(thread->uid) == 0, D_000150BC, "sceKernelDeleteThread", 0x420);
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
 
 void func_00010CFC(u32 *ctx) {
     s32 i;
