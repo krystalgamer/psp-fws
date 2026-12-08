@@ -3112,7 +3112,22 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E23F8);
 #endif
 
 #if FW_VERSION < 270
+#if FW_VERSION == 100
+extern "C" void func_00088CB4(void *a0, paf::PhEvent *ev, paf::PhHandler *self) {
+    if (func_000E2B10((Unk_func_000E2B10_0 *)self) != 0) return;
+    paf::PhWidget *w = *(paf::PhWidget **)((char *)self + 0x388);
+    w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    w->KillTimerCB(0x1000002);
+    (*(paf::PhWidget **)((char *)self + 0x388))->SetAnim(0x1000002, 600.0f, 0.0f, 0x400, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    paf::PhWidget *w2 = *(paf::PhWidget **)((char *)self + 0x388);
+    *((u8 *)w2 + 0x1FE) = 1;
+    *((u8 *)w2 + 0x1FF) = 1;
+    w2->UpdateCameras();
+    self->DoCallBack(0x20001, ev);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00088CB4);
+#endif
 
 #if FW_VERSION == 100
 struct W_88DAC {

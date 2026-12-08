@@ -3913,7 +3913,22 @@ void func_0005C260(s32 arg0, s32 arg1, s32 arg2) {
     ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80007, (paf::PhEvent*) (arg1));
 }
 
+#if FW_VERSION == 100
+extern "C" void func_00074BF8(void *a0, paf::PhEvent *ev, paf::PhHandler *self) {
+    if (func_0005BF74((Unk_func_0005BF74_0 *)self) != 0) return;
+    paf::PhWidget *w = *(paf::PhWidget **)((char *)self + 0x388);
+    w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    w->KillTimerCB(0x1000002);
+    (*(paf::PhWidget **)((char *)self + 0x388))->SetAnim(0x1000002, 600.0f, 0.0f, 0x400, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    paf::PhWidget *w2 = *(paf::PhWidget **)((char *)self + 0x388);
+    *((u8 *)w2 + 0x1FE) = 1;
+    *((u8 *)w2 + 0x1FF) = 1;
+    w2->UpdateCameras();
+    self->DoCallBack(0x20001, ev);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00074BF8);
+#endif
 
 #if FW_VERSION == 100
 struct W_74CF0 {
