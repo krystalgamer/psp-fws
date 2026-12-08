@@ -19,7 +19,11 @@ typedef struct {
     u32 unk0;
     u32 driveStat;  /* 0x4 */
     u32 unk8;
+#if FW_VERSION == 100
+    volatile u32 unkC;       /* 0xC: PIO data pointer */
+#else
     u32 unkC;       /* 0xC: PIO data pointer */
+#endif
 } SceAtaCmdState;
 
 /* ata.prx drive descriptor (see src/ata decls) */
@@ -650,6 +654,16 @@ typedef struct {
     u8 unk3;
     u8 pad4[12];
 } SceUmdEventCmd;
+
+typedef struct {
+    u64 lba;
+    u16 sectors;
+    u8 unkA;
+    u8 unkB;
+    u8 unkC;
+    u8 unkD;
+    u8 unkE;
+} SceUmdRead10Param;
 
 typedef struct {
     u16 unk0;
