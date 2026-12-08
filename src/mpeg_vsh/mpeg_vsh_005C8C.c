@@ -681,7 +681,32 @@ s32 func_00007BB8(s32 arg0) {
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+extern u8 D_00007D80[];
+extern u32 D_00007D44;
+extern u32 D_00007E00[10];
+
+s32 func_00005FC8(void)
+{
+    D_00007D40 = &D_00007D80;
+    memset(&D_00007D80, 0, 0x54);
+    D_00007E00[0] = 0;
+    D_00007D44 = (u32)D_00007E00;
+    D_00007E00[1] = 0;
+    D_00007E00[2] = 0;
+    D_00007E00[3] = 0;
+    D_00007E00[4] = 0;
+    D_00007E00[5] = 0;
+    D_00007E00[6] = 0;
+    D_00007E00[7] = 0;
+    D_00007E00[8] = 0;
+    D_00007E00[9] = 0;
+    *(u32 *)((u8 *)D_00007D40 + 0x10) = (u32)D_00007E00;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh_005C8C", func_00005FC8);
+#endif
 
 void func_00006048(void) {
 

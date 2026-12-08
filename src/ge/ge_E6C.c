@@ -78,7 +78,30 @@ s32 _sceGeEdramSuspend(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 _sceGeEdramResume(void)
+{
+    u32 saveAddr;
+    u32 src;
+    u32 dst;
+    s32 clk;
+    u32 size;
+
+    *(volatile u32 *)0xBD500070 = 1;
+    saveAddr = sceKernelGetAWeDramSaveAddr();
+    src = __builtin_allegrex_ins(0x80000000, saveAddr, 0, 29);
+    dst = __builtin_allegrex_ins(0x80000000, 0x04000000, 0, 29);
+    clk = sceSysregAwRegABusClockEnable();
+    size = (*(volatile u32 *)0xBD400008 & 0xFFFF) << 10;
+    if (clk == 0)
+        sceSysregAwRegABusClockDisable();
+    memcpy((void *)dst, (void *)src, size);
+    sceKernelDcacheWritebackAll();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/ge_E6C", _sceGeEdramResume);
+#endif
 
 INCLUDE_ASM("nonmatchings/ge_E6C", sceGeEdramInit);
 
