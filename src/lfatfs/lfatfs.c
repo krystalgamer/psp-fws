@@ -346,7 +346,33 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000CD2C);
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000CD34);
 #endif
 
+#if FW_VERSION == 100
+s32 module_start(SceSize args, void *argp) {
+    LfatfsInitCfg cfg = D_0000CD34;
+    s32 ret;
+
+    ret = func_00008958();
+    if (ret < 0) {
+        Kprintf("lfatfs.c:%s:register failed\n", "sceLfatfsEntry");
+        return ret;
+    }
+    ret = func_00000604(2, &cfg);
+    if (ret < 0) {
+        Kprintf("fatfs failed\n");
+        return ret;
+    }
+    if (args == 0) {
+        D_0000D360 = sceKernelCreateThread("SceLfatfsAssign", assign_thread, 0x64, 0x1000, 0, NULL);
+        if (D_0000D360 < 0) {
+            return D_0000D360;
+        }
+        sceKernelStartThread(D_0000D360, 0, NULL);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", module_start);
+#endif
 
 #if FW_VERSION >= 300 && FW_VERSION < 310
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000CF8C);
@@ -366,7 +392,25 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000CEA0);
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000CEAC);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 250)
+#if FW_VERSION == 100
+void assign_thread(void) {
+    s32 ret;
+
+    ret = sceIoAssign(D_0000CD94, "lflash0:0,0", "flashfat0:", 1, NULL, 0);
+    if (ret < 0) {
+        D_0000D360 = -1;
+        sceKernelExitDeleteThread(ret);
+    }
+    ret = sceIoAssign(D_0000CDB4, D_0000CDBC, D_0000CDC8, 0, NULL, 0);
+    if (ret < 0) {
+        Kprintf(D_0000CE20, D_0000CE50, ret, D_0000CDB4, D_0000CDBC, D_0000CDC8);
+        D_0000D360 = -1;
+        sceKernelExitDeleteThread(ret);
+    }
+    D_0000D360 = -1;
+    sceKernelExitDeleteThread(0);
+}
+#elif FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/lfatfs", assign_thread);
 #endif
 
