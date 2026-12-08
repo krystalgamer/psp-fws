@@ -1270,7 +1270,37 @@ s32 func_0000FBC4(void *dev, char *mac, u16 arg2)
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000FBC4);
 #endif
 
+#if FW_VERSION == 100
+typedef struct __attribute__((packed)) {
+    u16 cmd;
+    u16 len;
+    u16 seq;
+    u16 res;
+    u8 body[0x53];
+    u16 p5B;
+    u8 p5D[10];
+} WlanCmdHdr2C;
+
+s32 func_0000CFD0(void *dev, void *arg1, u32 arg2)
+{
+    void *ctx = M2C_FIELD(M2C_FIELD(dev, void **, 0x7C), void **, 0x40);
+    WlanCmdHdr2C *hdr = (WlanCmdHdr2C *)((u8 *)ctx + 4);
+
+    sceKernelWaitSema(M2C_FIELD(ctx, s32 *, 0), 1, NULL);
+    memset(hdr, 0, 0x67);
+    hdr->cmd = 0x2C;
+    hdr->len = 0x67;
+    hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
+    hdr->p5B = arg2;
+    __builtin_memset(hdr->p5D, 0, 10);
+    func_0000F2DC(hdr->body, arg1);
+    func_0000B194(hdr, 0x68);
+    func_0000C488(dev, hdr, 0x68);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000CFD0);
+#endif
 
 #if FW_VERSION == 100
 typedef struct __attribute__((packed)) {
@@ -2326,7 +2356,29 @@ s32 func_00010720(SceWlanMac *mac, s32 unused, void *data, u32 len) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_000152B4(void *arg0, u32 flag)
+{
+    u8 *dev = arg0;
+    u32 *priv = *(u32 **)(dev + 0x7C);
+
+    if (flag == 1 && !(priv[0x1E] & 1)) {
+        priv[0x1E] |= 1;
+        sceKernelSetEventFlag(*(s32 *)(dev + 0x10), 8);
+    } else if (~flag == 1 && (priv[0x1E] & 1)) {
+        priv[0x1E] &= ~1;
+    }
+    if (flag == 2 && !(priv[0x1E] & 2)) {
+        priv[0x1E] |= 2;
+        sceKernelSetEventFlag(*(s32 *)(dev + 0x10), 8);
+    } else if (~flag == 2 && (priv[0x1E] & 2)) {
+        priv[0x1E] &= ~2;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_000152B4);
+#endif
 
 #if FW_VERSION == 100
 typedef struct {
