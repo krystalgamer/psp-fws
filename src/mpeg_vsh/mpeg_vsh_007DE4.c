@@ -192,7 +192,28 @@ void func_00006420(void) {
 
 }
 
+#if FW_VERSION == 100
+extern char D_00009CB8[][2];
+
+s32 func_00006428(s32 *outSize, s32 mode)
+{
+    s32 idx;
+    s32 ret;
+
+    func_000079D8(D_00007F08);
+    idx = (mode == 3);
+    ((s32 *)D_00007E40)[12] = 1;
+    __builtin_memcpy((u8 *)D_00007E40 + 0x28, D_00009CB8[idx], 2);
+    __builtin_memcpy((u8 *)D_00007E40 + 0x2C, (u8 *)&D_00007BC4 + idx * 4, 4);
+    ((s32 *)D_00007E40)[5] = 1;
+    ret = sceAudiocodecCheckNeedMem(D_00007E40, 0x1000);
+    *outSize = ((s32 *)D_00007E40)[4];
+    func_00007A68(D_00007F08);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh_007DE4", func_00006428);
+#endif
 
 s32 func_00006508(void) {
     return M2C_FIELD(D_00007E40, s32 *, 0xC);
