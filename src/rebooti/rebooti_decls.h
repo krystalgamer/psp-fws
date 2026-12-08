@@ -216,7 +216,11 @@ struct LFlashDev {
     u32 pageSize; /* 0x18C */
     s32 pageShift; /* 0x190 */
     u32 pagesPerBlock; /* 0x194 */
-    u8 pad198[0x14];
+    u32 totalBlocks; /* 0x198 */
+    u32 totalLogicalBlocks; /* 0x19C */
+    u32 blockSize; /* 0x1A0 */
+    u32 totalPages; /* 0x1A4 */
+    u32 totalLogicalPages; /* 0x1A8 */
     u32 nSegments; /* 0x1AC */
     LFlashSegment *segments; /* 0x1B0 */
     s32 unk1B4; /* 0x1B4 */
@@ -583,7 +587,7 @@ void func_00008238(s32 arg0, M2C_UNK arg1);
 void func_00008274(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 func_000082C0(s32 a0, s32 a1, s32 a2, s32 a3);
 s32 func_000083A0(void);
-s32 func_000083CC(void);
+s32 func_000083CC(SceIoIob *iob);
 s32 func_000083F8(void);
 s32 func_00008A98(UFatUnit *unit, u32 cluster);
 s32 func_00009284(s32, s32, s32);
