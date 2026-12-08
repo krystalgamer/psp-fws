@@ -64,7 +64,27 @@ extern "C" s32 func_0003FC88(s32 res, const u8 *node, s32 *outPtr, u32 *outLen) 
     return r;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0003FD14(s32 res, s32 *out) {
+    s32 tbl, child;
+    s32 r = PAF_Resource_DOMGetNodeTable(res, 0x800, &tbl);
+    if (__builtin_expect(r == 0, 0)) {
+        r = PAF_Resource_DOMGetNodeFirstChild(tbl, (s32) &child);
+        if (__builtin_expect(r == 0, 1)) {
+            *out = child;
+            return 0;
+        }
+        r = -0x67;
+        goto L_err;
+    }
+    r = -0x66;
+L_err:
+    *out = 0;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_0003FD14);
+#endif
 
 s32 PAF_Resource_GetPageNodeByID(s32 res, s32 name, s32 out) {
     s32 table;
@@ -293,7 +313,27 @@ extern "C" s32 func_00035DEC(void *arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct Obj35E4C { void *unk0; s32 unk4; void *unk8; Obj35E4C *unkC; };
+extern "C" s32 func_00035E4C(Obj35E4C *a0, Obj35E4C **out) {
+    s32 r = ((s32 (*)(Obj35E4C *)) func_00041960)(a0);
+    if (r != 0) goto L_err;
+    {
+        Obj35E4C *p = (Obj35E4C *) sce_paf_private_malloc(0x10);
+        p->unkC = a0;
+        p->unk0 = 0;
+        p->unk8 = 0;
+        p->unk4 = -1;
+        *out = p;
+        return 0;
+    }
+L_err:
+    *out = 0;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00035E4C);
+#endif
 
 void sce_paf_private_free(void *) __asm__("sce_paf_private_free");
 extern "C" s32 func_00035EB8(void *p);
