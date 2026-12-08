@@ -561,7 +561,60 @@ s32 sceNetInetSetsockopt(s32 s, s32 level, s32 name, const void *val, u32 valsiz
 }
 #endif
 
+#if FW_VERSION == 100
+s32 sceNetInetGetsockopt(s32 s, s32 level, s32 name, void *val, u32 *avalsize) {
+    struct SceNetInetWaiter *w;
+    struct socket *so;
+    struct mbuf *m = NULL;
+    u32 valsize;
+    s32 error;
+
+    INET_THREAD_ENTER(w, error, 0xFD0);
+    if (w == NULL) {
+        return -1;
+    }
+    so = getsock(s);
+    if (so == NULL) {
+        error = 9; /* EBADF */
+    } else {
+        SO_WAITER_ATTACH(w, so);
+        if (val) {
+            valsize = *avalsize;
+        } else {
+            valsize = 0;
+        }
+        error = func_00003D28(so, level, name, &m);
+        if (error == 0) {
+            if (val && valsize && m != NULL) {
+                u32 copied = 0;
+                while (m != NULL && copied < valsize) {
+                    struct mbuf *n;
+                    u32 len = valsize - copied;
+                    if (m->m_len < len) {
+                        len = m->m_len;
+                    }
+                    func_0002C9B8(mtod(m, u8 *), val, len);
+                    copied += len;
+                    val = (u8 *)val + len;
+                    n = m;
+                    MFREE(n, m);
+                }
+                if (error == 0) {
+                    *avalsize = copied;
+                }
+            }
+        }
+        if (m != NULL) {
+            sceNetMFree(m);
+        }
+        SO_WAITER_DETACH(w, so);
+    }
+    error = _sce_pspnet_thread_leave(w, error);
+    return error;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetGetsockopt);
+#endif
 
 #if FW_VERSION == 100
 s32 sceNetInetGetsockname(s32 s, struct sockaddr *asa, u32 *alen) {

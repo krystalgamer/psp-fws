@@ -2584,7 +2584,74 @@ s32 func_000253FC(struct ifnet *ifp, u32 cmd, void *data) {
     return error;
 }
 
+#if FW_VERSION == 100
+void func_00025638(struct sppp *sp, u16 proto, u8 type, u8 ident, u16 len, void *data) {
+    struct ifnet *ifp = (struct ifnet *)sp;
+    struct mbuf *m;
+    char *p;
+    u32 hlen;
+    u16 nproto;
+    u16 nlen;
+
+    hlen = (sp->pp_flags & 0x20) ? 2 : 4;
+    if (len > 0xCC - hlen) {
+        len = 0xCC - hlen;
+    }
+    m = (struct mbuf *)sceNetMallocInternal(0x100);
+    if (m == NULL) {
+        return;
+    }
+    *(u32 *)((u8 *)m + 0x1C) = 0;
+    *(u32 *)((u8 *)m + 0x14) = 0;
+    m->m_len = hlen + len + 4;
+    m->m_pkthdr.len = hlen + len + 4;
+    m->m_type = 1;
+    m->m_flags = 2;
+    m->m_next = NULL;
+    m->m_nextpkt = NULL;
+    m->m_data = (u8 *)m + 0x30;
+
+    p = mtod(m, char *);
+    nproto = htons(proto);
+    if (sp->pp_flags & 0x20) {
+        memcpy(p, &nproto, 2);
+        p += 2;
+    } else {
+        p[0] = 0xFF;
+        p[1] = 0x03;
+        memcpy(p + 2, &nproto, 2);
+        p += 4;
+    }
+    p[0] = type;
+    p[1] = ident;
+    nlen = htons(len + 4);
+    memcpy(p + 2, &nlen, 2);
+    p += 4;
+    if (len != 0) {
+        func_0002C9B8(data, p, len);
+    }
+    if (sp->pp_cpq.ifq_len >= sp->pp_cpq.ifq_maxlen) {
+        sp->pp_fastq.ifq_drops++;
+        sceNetMFreem(m);
+        ifp->if_data.ifi_oerrors++;
+        return;
+    }
+    m->m_nextpkt = NULL;
+    if (sp->pp_cpq.ifq_tail == NULL) {
+        sp->pp_cpq.ifq_head = m;
+    } else {
+        sp->pp_cpq.ifq_tail->m_nextpkt = m;
+    }
+    sp->pp_cpq.ifq_tail = m;
+    sp->pp_cpq.ifq_len++;
+    if ((ifp->if_flags & 0x400) == 0) {
+        (*ifp->if_start)(ifp);
+    }
+    ifp->if_data.ifi_obytes += (u32)(m->m_pkthdr.len + sp->pp_framebytes);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00025638);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pspnet_inet_tcp_subr", D_0002BB0C);
 
