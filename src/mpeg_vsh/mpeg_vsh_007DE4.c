@@ -110,7 +110,37 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh_007DE4", func_00008820);
 INCLUDE_ASM("nonmatchings/mpeg_vsh_007DE4", func_000088AC);
 #endif
 
+#if FW_VERSION == 100
+int func_00008958(AudioCtx *ctx, int edram, unsigned int size, AudioParam2 *p2, AudioParam4 *p4) {
+    int ret;
+
+    func_000079D8(D_00007F08);
+    ctx->edram = edram;
+    ctx->unk30 = 1;
+    ctx->unk34[1] = 1;
+    ctx->p28 = *p2;
+    ctx->p2C = *p4;
+    ctx->unk14 = 1;
+    ret = sceAudiocodecCheckNeedMem(ctx, 0x1000);
+    if (ret != 0) {
+        func_00007A68(D_00007F08);
+        return ret;
+    }
+    if (__builtin_expect(size >= (unsigned int)ctx->neededMem, 0)) {
+        ret = sceAudiocodecInit(ctx, 0x1000);
+        if (ret != 0) {
+            func_00007A68(D_00007F08);
+            return ret;
+        }
+        func_00007A68(D_00007F08);
+        return 0;
+    }
+    func_00007A68(D_00007F08);
+    return 0x807F0001;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh_007DE4", func_00008958);
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_00007FC0(void) {
