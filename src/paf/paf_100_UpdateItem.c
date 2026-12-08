@@ -911,9 +911,48 @@ extern "C" s32 func_000FCCB4(void *arg0) {
     return var_v1;
 }
 
+#if FW_VERSION == 100
+extern u8 D_0019BA68[];
+extern char D_001990E8[];
+struct ObjFD720;
+extern "C" void func_000FD720(ObjFD720 *);
+struct RcObj_FCDE4 { virtual ~RcObj_FCDE4(); s32 ref; };
+struct RcPtr_FCDE4 {
+    RcObj_FCDE4 *p;
+    ~RcPtr_FCDE4() { if (p != 0 && --p->ref <= 0) delete p; }
+};
+struct SubBase_FCDE4 {
+    void *vt;
+    ~SubBase_FCDE4() { vt = &D_00199128; }
+};
+struct SubPrim_FCDE4 : SubBase_FCDE4 {
+    u8 pad04[0x60];
+    RcPtr_FCDE4 rc;
+    u8 pad68[0x58];
+    ~SubPrim_FCDE4() { vt = D_001990E8; }
+};
+struct Base_FCDE4 {
+    void *vt;
+    u8 pad04[0x2C];
+    ~Base_FCDE4() { func_000FD720((ObjFD720 *) this); }
+};
+struct Obj_FCDE4 : Base_FCDE4 {
+    SubPrim_FCDE4 p30;
+    SubPrim_FCDE4 pF0;
+    ~Obj_FCDE4() { vt = D_0019BA68; }
+};
+extern "C" void func_000FCCEC(Obj_FCDE4 *self) {
+    self->~Obj_FCDE4();
+}
+extern "C" void func_000FCDE4(Obj_FCDE4 *self) {
+    self->~Obj_FCDE4();
+    ::operator delete(self);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FCCEC);
 
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FCDE4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FCEE4);
 

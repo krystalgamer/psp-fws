@@ -910,9 +910,48 @@ extern "C" int func_00072894(A_00072894 *t) {
     return r;
 }
 
+#if FW_VERSION == 100
+extern u8 D_000D99B0[];
+extern char D_000D7548[];
+struct Obj73300;
+extern "C" void func_00073300(Obj73300 *);
+struct RcObj_729C4 { virtual ~RcObj_729C4(); s32 ref; };
+struct RcPtr_729C4 {
+    RcObj_729C4 *p;
+    ~RcPtr_729C4() { if (p != 0 && --p->ref <= 0) delete p; }
+};
+struct SubBase_729C4 {
+    void *vt;
+    ~SubBase_729C4() { vt = &D_000D7588; }
+};
+struct SubPrim_729C4 : SubBase_729C4 {
+    u8 pad04[0x60];
+    RcPtr_729C4 rc;
+    u8 pad68[0x58];
+    ~SubPrim_729C4() { vt = D_000D7548; }
+};
+struct Base_729C4 {
+    void *vt;
+    u8 pad04[0x2C];
+    ~Base_729C4() { func_00073300((Obj73300 *) this); }
+};
+struct Obj_729C4 : Base_729C4 {
+    SubPrim_729C4 p30;
+    SubPrim_729C4 pF0;
+    ~Obj_729C4() { vt = D_000D99B0; }
+};
+extern "C" void func_000728CC(Obj_729C4 *self) {
+    self->~Obj_729C4();
+}
+extern "C" void func_000729C4(Obj_729C4 *self) {
+    self->~Obj_729C4();
+    ::operator delete(self);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_000728CC);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_000729C4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00072AC4);
 
