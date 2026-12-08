@@ -112,7 +112,53 @@ static inline void isofsAssert(s32 ok, const char *file, const char *func, s32 l
     }
 }
 
+#if FW_VERSION == 100
+s32 func_00000000(void) {
+    IsofsMgr *mgr = isofsGetMgr();
+    s32 i;
+    s32 ret = 0;
+
+    sceKernelWaitSema(mgr->semaId, 1, NULL);
+    g_isofsUnits = sceKernelAllocHeapMemory(mgr->heapId, mgr->maxUnits * sizeof(IsofsUnit));
+    if (g_isofsUnits == NULL) {
+        ret = 0x8001000C;
+        goto done;
+    }
+    for (i = 0; i < mgr->maxUnits; i++) {
+        g_isofsUnits[i].fdwCount = i;
+        g_isofsUnits[i].pathTableSize = 0;
+        g_isofsUnits[i].rootDirLbn = 0;
+        g_isofsUnits[i].rootDirSize = 0;
+        g_isofsUnits[i].unkNextLbn = 0;
+        g_isofsUnits[i].lastLbn = 0;
+        g_isofsUnits[i].unkLbnTillEnd = 0;
+        g_isofsUnits[i].pathTableLbn = 0;
+        g_isofsUnits[i].totalSectors = 0;
+        g_isofsUnits[i].unkCurrentLbn = 0;
+        *(u32 *)&g_isofsUnits[i].blkDev = 0;
+        g_isofsUnits[i].unk44 = 0;
+        g_isofsUnits[i].heapId = mgr->heapId;
+        g_isofsUnits[i].unk46 = -1;
+        g_isofsUnits[i].unitNum = -1;
+        g_isofsUnits[i].mountFlags = 0;
+        g_isofsUnits[i].unk4A = 1;
+        g_isofsUnits[i].pathTableEntryCount = 0;
+        g_isofsUnits[i].mountState = 0;
+        g_isofsUnits[i].fdw = NULL;
+        g_isofsUnits[i].paths = NULL;
+        g_isofsUnits[i].pathTable = NULL;
+        ret = sceIsofsLbInit(&g_isofsUnits[i], mgr->fdwCount, mgr->maxFiles / mgr->fdwCount);
+        if (ret != 0) {
+            break;
+        }
+    }
+done:
+    sceKernelSignalSema(mgr->semaId, 1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/isofs", func_00000000);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_RODATA("nonmatchings/isofs", D_00005EA0);
