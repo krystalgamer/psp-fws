@@ -58,7 +58,48 @@ end:
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", sceNetAdhocDownloadCreateClient);
+s32 sceNetAdhocDownloadCreateClient(s32 arg0, s32 arg1)
+{
+    char nick[0x80];
+    s32 ret;
+
+    if (D_000023C0 == 0)
+        return 0x80410C01;
+    if (D_000023C4 != NULL)
+        return 0x80410C04;
+    ret = sceUtilityGetSystemParamString(1, nick, sizeof(nick));
+    if (ret < 0)
+        return ret;
+    D_000023D0.state = 0;
+    D_000023D0.unk4 = 0x83;
+    D_000023D0.buf = NULL;
+    D_000023D0.unkC = 0;
+    D_000023D0.unk10 = 0;
+    D_000023D0.matchingId = 0;
+    D_000023D0.unk18 = 0;
+    D_000023D0.sock = 0;
+    D_000023D0.unk20 = 0;
+    *(u32 *)&D_000023D0.unk24 = 0;
+    D_000023C4 = &D_000023D0;
+    D_000023D0.buf = func_00002150(0x83);
+    if (D_000023C4->buf == NULL) {
+        D_000023C4 = NULL;
+        return 0x80410C06;
+    }
+    func_00001CC8_v100(1, nick, sizeof(nick), D_000023C4->buf);
+    D_000023C4->unk24 = 0;
+    D_000023C4->unkC = arg0;
+    D_000023C4->unk20 = 0;
+    D_000023C4->unk10 = arg1;
+    ret = sceNetAdhocMatchingCreate(2, 2, 0x8001, 0x800, 1000000, 30000000, 10, 1000000, func_00001950);
+    if (ret < 0) {
+        func_000021C4(D_000023C4->buf);
+        D_000023C4 = NULL;
+        return ret;
+    }
+    D_000023C4->matchingId = ret;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", sceNetAdhocDownloadGetServerList);
 
@@ -94,7 +135,69 @@ s32 sceNetAdhocDownloadRequestSession(u8 *mac)
     return (D_000023C4->state == 3) ? 0 : 0x80410C09;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", sceNetAdhocDownloadRecv);
+s32 sceNetAdhocDownloadRecv(void *buf, s32 bufsize, void *cbArg, s32 (*cb)(void *arg, u32 totalSize, void *buf, s32 chunkSize))
+{
+    u8 mac[6];
+    u16 peerPort;
+    u32 totalSize;
+    s32 len;
+    s32 chunkSize;
+    s32 sock;
+    s32 ret;
+    u32 received;
+
+    if (D_000023C0 == 0)
+        return 0x80410C01;
+    if (D_000023C4 == NULL)
+        return 0x80410C05;
+    if (D_000023C4->state != 3)
+        return 0x80410C07;
+    ret = sceNetGetLocalEtherAddr(mac);
+    if (ret < 0)
+        return ret;
+    sock = sceNetAdhocPtpListen(mac, 0x8001, 0x2000, 200000, 50, 1, 0);
+    if (sock < 0) {
+        goto err;
+    }
+    D_000023C4->sock = sock;
+retry_accept:
+    ret = sceNetAdhocPtpAccept(sock, mac, &peerPort, 0, 0);
+    if (ret < 0)
+        goto err;
+    if (func_00001DD4(mac, &D_000023C4->unk20, 6) != 0 || peerPort != 0x8001) {
+        sceNetAdhocPtpClose(ret, 0);
+        goto retry_accept;
+    }
+    D_000023C4->sock = 0;
+    sceNetAdhocPtpClose(sock, 0);
+    sock = ret;
+    D_000023C4->sock = ret;
+    len = 4;
+    ret = sceNetAdhocPtpRecv(sock, &totalSize, &len, 0, 0);
+    if (ret < 0)
+        goto err;
+    totalSize = __builtin_allegrex_wsbw(totalSize);
+    received = 0;
+    while (received < totalSize) {
+        chunkSize = bufsize;
+        ret = sceNetAdhocPtpRecv(sock, buf, &chunkSize, 0, 0);
+        if (ret < 0)
+            goto err;
+        if (cb(cbArg, totalSize, buf, chunkSize) < 0) {
+            ret = 0x80410C0C;
+            goto err;
+        }
+        received += chunkSize;
+    }
+err:
+    D_000023C4->state = 4;
+    if (ret == (s32)0x80410708)
+        ret = 0x80410C0A;
+    D_000023C4->sock = 0;
+    if (sock > 0)
+        sceNetAdhocPtpClose(sock, 0);
+    return ret;
+}
 
 typedef struct DlBuf {
     struct DlBuf *next;
@@ -127,7 +230,108 @@ s32 sceNetAdhocDownloadStopClient(void)
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", func_00001950);
+typedef struct SceDlServer1950 {
+    struct SceDlServer1950 *next;
+    s32 optlen;
+    void *opt;
+    u8 mac[6];
+    char nick[0x80];
+    u8 pad92[2];
+    s32 dataLen;
+    void *data;
+    void *extra;
+} SceDlServer1950;
+
+typedef struct DlNode {
+    struct DlNode *next;
+} DlNode;
+
+void func_00001D24(DlNode *n);
+void func_00001D68(DlNode *n);
+
+void func_00001950(s32 id, s32 event, u8 *mac, s32 optlen, void *opt)
+{
+    SceDlServer1950 *srv;
+    s32 intr;
+
+    if (D_000023C4->matchingId != id)
+        return;
+    switch (event) {
+    case 0:
+    case 2:
+    case 3:
+    case 5:
+    case 7:
+    case 8:
+    default:
+        break;
+    case 1:
+        if (D_000023C4->state != 1)
+            return;
+        sceKernelWaitSema(D_000023C8, 1, NULL);
+        srv = (SceDlServer1950 *)func_00001CC8(mac);
+        if (srv != NULL) {
+            if (srv->optlen == optlen && __builtin_expect(func_00001DD4(srv->opt, opt, optlen) == 0, 1)) {
+                sceKernelSignalSema(D_000023C8, 1);
+                break;
+            }
+            func_00001D68((DlNode *)srv);
+            func_000021C4(srv->opt);
+        } else {
+            srv = (SceDlServer1950 *)func_00002150(0xA0);
+            if (srv == NULL) {
+                sceKernelSignalSema(D_000023C8, 1);
+                break;
+            }
+        }
+        func_00001E48(srv, 0, 0xA0);
+        if (func_0000158C(srv, mac, optlen, opt) < 0) {
+            func_000021C4(srv);
+        } else {
+            func_00001D24((DlNode *)srv);
+            ((void (*)(s32, u8 *, char *, s32, void *, void *))D_000023C4->unkC)(
+                D_000023C4->unk10, mac, srv->nick, srv->dataLen, srv->data, srv->extra);
+        }
+        sceKernelSignalSema(D_000023C8, 1);
+        break;
+    case 4:
+        intr = sceKernelCpuSuspendIntr();
+        if (D_000023C4->state == 2 && func_00001DD4(&D_000023C4->unk20, mac, 6) == 0) {
+            D_000023C4->state = 4;
+            sceKernelSetEventFlag(D_000023C4->unk18, 1);
+        }
+        sceKernelCpuResumeIntr(intr);
+        break;
+    case 6:
+        intr = sceKernelCpuSuspendIntr();
+        if (D_000023C4->state == 2) {
+            D_000023C4->state = 3;
+            sceKernelSetEventFlag(D_000023C4->unk18, 1);
+        }
+        sceKernelCpuResumeIntr(intr);
+        break;
+    case 10:
+        if (D_000023C4->state != 1)
+            return;
+        sceKernelWaitSema(D_000023C8, 1, NULL);
+        srv = (SceDlServer1950 *)func_00001CC8(mac);
+        if (srv != NULL) {
+            func_00001D68((DlNode *)srv);
+            func_000021C4(srv->opt);
+            func_000021C4(srv);
+        }
+        sceKernelSignalSema(D_000023C8, 1);
+        break;
+    case 9:
+        intr = sceKernelCpuSuspendIntr();
+        if (D_000023C4->state == 2) {
+            D_000023C4->state = 4;
+            sceKernelSetEventFlag(D_000023C4->unk18, 1);
+        }
+        sceKernelCpuResumeIntr(intr);
+        break;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", func_0000158C);
 
@@ -141,10 +345,6 @@ void *func_00001CC8(const u8 *mac)
     }
     return node;
 }
-
-typedef struct DlNode {
-    struct DlNode *next;
-} DlNode;
 
 void func_00001D24(DlNode *n) {
     DlNode *p;

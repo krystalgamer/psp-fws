@@ -312,7 +312,55 @@ again:
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfDequeue);
 #endif
 
+#if FW_VERSION == 100
+void sceNetIfEnqueue(SceNetIfHandle *h, struct mbuf *m)
+{
+	unsigned char *eh;
+	unsigned short etype;
+	int intr;
+
+	if (h == 0)
+		return;
+	if (func_00001478() > 0)
+		goto drop;
+	m->m_pkthdr.rcvif = h->ifp;
+	eh = (unsigned char *)m->m_data;
+	etype = __builtin_allegrex_wsbh((eh[13] << 8) | eh[12]);
+	if (eh[0] & 1) {
+		if (memcmp(D_00003B20, eh, 6) == 0)
+			m->m_flags |= 0x100;
+		else
+			m->m_flags |= 0x200;
+	}
+	if (etype == 0x88C8) {
+		unsigned short sub;
+		if (m->m_pkthdr.len < 0x10)
+			goto drop;
+		sceNetMCopydata(m, 0xE, 2, (char *)&sub);
+		switch (__builtin_allegrex_wsbh(sub) & 0xFFFF) {
+		case 1:
+			if (D_00003504 <= 0 || ((int (*)(struct mbuf *))D_00003510)(m) < 0)
+				goto drop;
+			return;
+		case 2:
+			if (m->m_pkthdr.len < 0x30 || D_00003504 <= 0 || ((int (*)(struct mbuf *))D_00003508)(m) < 0)
+				goto drop;
+			break;
+		default:
+			goto drop;
+		}
+	}
+	intr = sceKernelCpuSuspendIntr();
+	IF_ENQUEUE(&D_00003534, m);
+	sceKernelCpuResumeIntr(intr);
+	sceKernelSetEventFlag(D_000034F0, 4);
+	return;
+drop:
+	sceNetMFreem(m);
+}
+#else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfEnqueue);
+#endif
 
 #if FW_VERSION < 201
 int sceNetIfhandleInit(int evf)
