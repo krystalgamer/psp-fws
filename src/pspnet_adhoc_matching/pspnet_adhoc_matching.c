@@ -975,7 +975,86 @@ void func_00002794(struct Unk_func_00002794_0 *arg0, s32 *arg1) {
 }
 #endif
 
+#if FW_VERSION == 100
+typedef struct AmCtxIn {
+    u8 pad0[0xC];
+    s32 mode;
+    s32 maxPeers;
+    u16 port;
+    u16 pad16;
+    s32 rxBuflen;
+    u8 *rxBuf;
+    u8 pad20[0x14];
+    s32 pdpId;
+    s32 unk38;
+    u32 mbxId;
+} AmCtxIn;
+
+typedef struct AmPeerIn {
+    u8 pad0[0x18];
+    s32 pktLen;
+    void *pktBuf;
+    u8 pad20[0x8];
+    u8 msgHdr[8];
+    s32 msgType;
+    struct AmPeerIn *msgPeer;
+    u32 flags;
+} AmPeerIn;
+
+s32 func_000027FC(u32 arglen, void *argp)
+{
+    AmCtxIn *ctx = *(AmCtxIn **)argp;
+    u8 srcMac[16];
+    u16 srcPort;
+    u16 bodyLen;
+    s32 recvLen;
+
+    for (;;) {
+        recvLen = ctx->rxBuflen;
+        if (sceNetAdhocPdpRecv(ctx->pdpId, srcMac, &srcPort, ctx->rxBuf, &recvLen, 0, 0) < 0)
+            return 0;
+        if (func_00002E98(&D_00003410, srcMac, 6) == 0)
+            continue;
+        if (srcPort != ctx->port)
+            continue;
+        if (ctx->rxBuf[0] != 1)
+            continue;
+        __builtin_memcpy(&bodyLen, ctx->rxBuf + 2, 2);
+        {
+            s32 wireLen = (__builtin_allegrex_wsbh(bodyLen) & 0xFFFF) + 4;
+            s32 lock;
+            AmPeerIn *peer;
+
+            if (recvLen < wireLen)
+                continue;
+            lock = _sce_pspnet_pmp_lock();
+            peer = (AmPeerIn *)func_00003560(ctx, srcMac);
+            if (peer == NULL) {
+                u8 cmd = ctx->rxBuf[1];
+                if ((cmd == 2 && (ctx->mode == 1 || ctx->mode == 3)) ||
+                    (cmd == 1 && (ctx->mode == 2 || ctx->mode == 3))) {
+                    peer = (AmPeerIn *)func_00002A74(ctx, srcMac);
+                }
+            }
+            if (peer != NULL && (peer->flags & 1) == 0) {
+                void *buf = (void *)func_00003104(wireLen);
+                if (buf != NULL) {
+                    memcpy(buf, ctx->rxBuf, wireLen);
+                    peer->pktLen = wireLen;
+                    peer->flags |= 1;
+                    peer->msgType = 1;
+                    peer->pktBuf = buf;
+                    peer->msgPeer = peer;
+                    sceKernelSendMbx(ctx->mbxId, peer->msgHdr);
+                }
+            }
+            _sce_pspnet_pmp_unlock(lock);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_000027FC);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void func_000020AC(void *arg0, void *arg1) {
