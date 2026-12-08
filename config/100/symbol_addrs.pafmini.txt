@@ -182,6 +182,7 @@ PAF_Resource_GetWString = 0x000338A4; // type:func
 PAF_Resource_GetPageNodeByID = 0x0003409C; // type:func
 PAF_Resource_ResolveRefString = 0x000343C8; // type:func
 PAF_Resource_ResolveRefWString = 0x00034820; // type:func
+_ZN3paf5ImageD2Ev = 0x0003675C; // type:func
 _ZN3paf5ImageD1Ev = 0x0003682C; // type:func
 _ZN3paf5Image4OpenEPKcPvNS_11ImageFormatEjj = 0x000368FC; // type:func
 _ZN3paf5Image4OpenEPvjS1_NS_11ImageFormatE = 0x000369A4; // type:func

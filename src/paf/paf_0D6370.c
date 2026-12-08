@@ -96,11 +96,71 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE);
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidgetC1EPS0_PNS_8PhAppearE);
 
+#if FW_VERSION == 100
+extern "C" void func_000C4F04(void *, void *);
+extern s32 D_00139808;
+struct PhW_Dtor_Base {
+    virtual ~PhW_Dtor_Base();
+    u8 pad[0x1C8];
+};
+struct PhW_Dtor_Child {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44();
+    virtual void RemoveChild(void *);
+};
+struct PhW_Dtor_Appear {
+    virtual ~PhW_Dtor_Appear();
+};
+struct PhW_Dtor_ChildIt {
+    PhW_Dtor_Child **p;
+    PhW_Dtor_ChildIt(PhW_Dtor_Child **p_) : p(p_) {}
+    PhW_Dtor_ChildIt(const PhW_Dtor_ChildIt &o) : p(o.p) {}
+    PhW_Dtor_Child *operator*() const { return *p; }
+};
+struct PhW_Dtor_ChildV {
+    PhW_Dtor_Child **head;
+    u32 count;
+    ~PhW_Dtor_ChildV();
+    bool empty() const { return count == 0; }
+    PhW_Dtor_ChildIt begin() { return PhW_Dtor_ChildIt(head); }
+};
+struct PhWidget_Dtor : PhW_Dtor_Base {
+    PhW_Dtor_Child *parent;
+    void *unk1D0;
+    void *unk1D4;
+    PhW_Dtor_ChildV children;
+    u8 pad1E0[8];
+    PhW_Dtor_Appear *appear;
+    virtual ~PhWidget_Dtor();
+};
+PhWidget_Dtor::~PhWidget_Dtor() {
+    while (!children.empty()) {
+        PhW_Dtor_Child *c = *children.begin();
+        if (c != NULL) {
+            c->vC();
+        }
+    }
+    if (parent != NULL) {
+        parent->RemoveChild(this);
+    }
+    if (unk1D4 != NULL) {
+        func_000C4F04(unk1D4, this);
+    }
+    if (appear != NULL) {
+        delete appear;
+    }
+    D_00139808--;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidgetD2Ev);
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D6B20);
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D6C0C);
+#endif
 
 #if FW_VERSION == 100
 struct ChildIt_RC {
@@ -480,7 +540,33 @@ void paf::PhWidget::SetSize_ontimer(vec4 const &size) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" vec4 func_0011B9B4(const vec4 &);
+extern "C" vec4 func_0011B8A0(const vec4 &);
+struct PhW_Rot {
+    u8 pad0[0x1CC];
+    paf::PhWidget *parent;
+    u8 pad1D0[0x240 - 0x1D0];
+    vec4 rot;
+};
+void paf::PhWidget::SetRot_ontimer(const vec4 &rot, paf::PhWidget *base, int mode) {
+    PhW_Rot *w = (PhW_Rot *)this;
+    if (base != NULL) {
+        switch (mode) {
+        case 0: w->rot = func_0011B9B4(base->GetRot(w->parent, rot, 0)); break;
+        case 1: w->rot = func_0011B8A0(base->GetRot(w->parent, rot, 1)); break;
+        }
+    } else {
+        switch (mode) {
+        case 0: w->rot = func_0011B9B4(rot); break;
+        case 1: w->rot = func_0011B8A0(rot); break;
+        }
+    }
+    func_000D89B0((void *)this, 1);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget14SetRot_ontimerERK4vec4PS0_i);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D8138);
 

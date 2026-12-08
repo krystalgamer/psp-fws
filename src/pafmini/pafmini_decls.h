@@ -3496,6 +3496,27 @@ public:
 };
 }
 namespace paf {
+#if FW_VERSION == 100
+struct ImgStreamObj {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8(void *);
+    virtual void vC();
+    virtual void v10();
+};
+struct ImgMember14 {
+    u8 data[0x14];
+    ~ImgMember14();
+};
+struct ImgOpVector {
+    void **data;
+    u32 count;
+    u32 cap;
+    ~ImgOpVector();
+    u32 size() const { return count; }
+    void *&operator[](u32 i) { return data[i]; }
+};
+#endif
 class Image {
 public:
 #if FW_VERSION == 100
@@ -3527,13 +3548,23 @@ public:
     s32 Rotation90(int);
     static void OpenGIM(void*, unsigned int);
     paf::ImageExtent GetOriginalExtent() const;
+#if FW_VERSION == 100
+    ImgStreamObj *stream;
+    ImgMember14 unk4;
+    ImgMember14 unk18;
+#else
     u8 unk0[0x2C];
+#endif
     paf::ImageExtent extent;
     paf::ImageExtent originalExtent;
     paf::ImageRect rect;
     u8 unk4C[0x5C - 0x4C];
     paf::OpResizeType resizeType;
     s32 format;
+#if FW_VERSION == 100
+    u8 unk64[0x90 - 0x64];
+    ImgOpVector ops;
+#endif
 };
 }
 namespace paf {

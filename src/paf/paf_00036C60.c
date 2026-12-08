@@ -83,9 +83,18 @@ extern "C" void func_000423DC(int *t, int x) {
     t[0x29] = 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_00036C60", func_00042458);
-
-INCLUDE_ASM("nonmatchings/paf_00036C60", _ZN3paf5ImageD1Ev);
+extern "C" void func_00042EE4(void *);
+paf::Image::~Image() {
+    for (u32 i = 0; i < ops.size(); i++) {
+        func_00042EE4(ops[i]);
+    }
+    if (stream != NULL) {
+        stream->v8(this);
+        if (stream != NULL) {
+            stream->v10();
+        }
+    }
+}
 
 paf::Image *paf::Image::Open(const char *path, void *buf, paf::ImageFormat fmt, unsigned w, unsigned h) {
     void *tmp[8];
