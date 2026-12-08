@@ -1564,7 +1564,26 @@ s32 sceMpegQueryAtracEsSize(void *_p0, void *_p1, void *_p2)
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegQueryAtracEsSize);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+s32 sceMpeg_988E9E12(s32 count, s32 src_arg, s32 dst_arg) {
+    s32 i;
+    for (i = 0; i < count; i++) {
+        u8 *s = (u8 *)(i * 4 + src_arg);
+        u8 *d = (u8 *)(i * 4 + dst_arg);
+        s32 y = s[0] - D_00007D00[9];
+        s32 u, v;
+        if (y < 0)
+            y = 0;
+        u = s[1] - (D_00007D00[10] << 7);
+        v = s[2] - (D_00007D00[10] << 7);
+        d[0] = (D_00007D00[0] * y + D_00007D00[1] * u + D_00007D00[2] * v) / 128;
+        d[1] = (D_00007D00[3] * y + D_00007D00[4] * u + D_00007D00[5] * v) / 128;
+        d[2] = (D_00007D00[6] * y + D_00007D00[7] * u + D_00007D00[8] * v) / 128;
+        d[3] = s[3];
+    }
+    return 0;
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpeg_988E9E12);
 #endif
 
