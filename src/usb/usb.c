@@ -1624,9 +1624,69 @@ void func_00003DA0(s32 epNum)
 INCLUDE_ASM("nonmatchings/usb", func_00003DA0);
 #endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/usb", func_00004100);
+#if FW_VERSION == 100
+typedef struct {
+    u32 ctrl;
+    u32 pad[7];
+} UdcEpReg;
 
+typedef struct {
+    UsbbdEpRec *rec;
+    u32 maxPacketSize;
+    u32 b0 : 1;
+    u32 b1 : 2;
+    u32 b3 : 1;
+    u32 b4 : 1;
+    u32 b5 : 1;
+    u32 b6 : 1;
+    u32 b7 : 1;
+    u32 b8 : 2;
+    u32 b10 : 1;
+    u32 rest : 21;
+    u32 unkC;
+    u32 *unk10;
+    u32 *unk14;
+    s32 unk18;
+    u32 unk1C;
+    u32 unk20;
+} UsbbdHwEpBf;
+
+void func_00004100(s32 ep) {
+    UsbbdHwEpBf *e = (UsbbdHwEpBf *)&g_usbbdHw.eps[ep];
+
+    if (e->b5) {
+        return;
+    }
+    if (e->b6 || e->b7) {
+        func_00003F5C(ep);
+        return;
+    }
+    if (e->b10) {
+        return;
+    }
+    if (e->b4) {
+        if (func_00004258(ep) == 0) {
+            return;
+        }
+    }
+    if (func_000044AC(e) < 0) {
+        return;
+    }
+    if (e->b0) {
+        return;
+    }
+    e->b3 = 1;
+    if (g_usbbdHw.unk21E == 0 && g_usbbdHw.unk220 == 0) {
+        volatile UdcEpReg *regs = (volatile UdcEpReg *)0xBD800200;
+        regs[ep].ctrl |= 0x100;
+    }
+    e->b0 = 1;
+}
+#elif FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/usb", func_00004100);
+#endif
+
+#if FW_VERSION < 282
 void func_00003F5C(s32 n) {
     UsbbdHwEp *ep = &g_usbbdHw.eps[n];
 
