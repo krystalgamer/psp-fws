@@ -164,6 +164,7 @@ _ZN12Sub_Scene550C1ERK14Alloc_Scene550 = func_000672F4;
 func_00066A38 = _ZN12PhScene_CtorC2EPvS0_;
 _ZN3paf7PhSceneC1EPNS_8PhWidgetEPNS_8PhAppearE = _ZN12PhScene_CtorC1EPvS0_;
 __extendsfdf2 = func_000BEE80;
+__ledf2 = func_000CE81C;
 __muldf3 = func_000CE4A4;
 __subdf3 = func_000CE3C8;
 __truncdfsf2 = func_000BEEE0;

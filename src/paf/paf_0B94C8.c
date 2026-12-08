@@ -25,7 +25,29 @@ s32 func_000B97C0(s32 self) {
     }
     return func_000BB308((s32 *) o);
 }
+#if FW_VERSION == 100
+struct ObjB981C {
+    u8 pad[0x38];
+    float f38;
+    float f3C;
+};
+extern "C" s32 func_000B981C(ObjB981C *self, float f0, float f1) {
+    if (self == 0) {
+        return 0x80460002;
+    }
+    if ((double) f0 <= 0.0) {
+        return 0x80460003;
+    }
+    if ((double) f1 <= 0.0) {
+        return 0x80460003;
+    }
+    self->f38 = f0;
+    self->f3C = f1;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B981C);
+#endif
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B98DC);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B993C);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_0011744C);

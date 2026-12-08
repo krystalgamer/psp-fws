@@ -2833,7 +2833,29 @@ s32 func_0009ED0C(s32 self) {
     return func_000A0854((s32 *) o);
 }
 
+#if FW_VERSION == 100
+struct Obj9ED68 {
+    u8 pad[0x38];
+    float f38;
+    float f3C;
+};
+extern "C" s32 func_0009ED68(Obj9ED68 *self, float f0, float f1) {
+    if (self == 0) {
+        return 0x80460002;
+    }
+    if ((double) f0 <= 0.0) {
+        return 0x80460003;
+    }
+    if ((double) f1 <= 0.0) {
+        return 0x80460003;
+    }
+    self->f38 = f0;
+    self->f3C = f1;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009ED68);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009EE28);
 
