@@ -904,7 +904,68 @@ s32 func_000057CC(s32 err) {
     return (err < 0) ? err : 0;
 }
 
+#if FW_VERSION == 100
+s32 func_00005834(s32 err) {
+    s32 ret;
+
+    switch (err) {
+    case 0:
+        ret = 0;
+        break;
+    case (s32)0x80020321:
+        ret = 0x80505001;
+        break;
+    case (s32)0x80020323:
+        ret = 0x80501001;
+        break;
+    case (s32)0x80020328:
+        ret = 0x80505002;
+        break;
+    case (s32)0x80220087:
+        ret = 0x80504002;
+        break;
+    case (s32)0x80220088:
+        ret = 0x80504002;
+        break;
+    case (s32)0x80220089:
+        ret = 0x80504002;
+        break;
+    case (s32)0x8022008A:
+        ret = 0x80504002;
+        break;
+    case (s32)0x8022008B:
+        ret = 0x80504001;
+        break;
+    case (s32)0x8022008C:
+        ret = 0x80505003;
+        break;
+    case (s32)0x80220182:
+        ret = 0x80505004;
+        break;
+    case (s32)0x80220184:
+        ret = 0x80502002;
+        break;
+    case (s32)0x80220185:
+        ret = 0x80505006;
+        break;
+    case (s32)0x80220186:
+        ret = 0x80505007;
+        break;
+    case (s32)0x80220187:
+        ret = 0x80504003;
+        break;
+    default:
+        ret = (err < 0) ? err : 0;
+        break;
+    }
+    if (ret == (s32)0x80505002 && func_000045DC() != 0) {
+        ret = 0x80505001;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00005834);
+#endif
 
 s32 func_000059BC(s32 err) {
     switch (err) {
@@ -1590,7 +1651,62 @@ s32 func_0000684C(s32 fd) {
     return sceIoIoctl(fd, 0x0211D019, &arg, 4, NULL, 0);
 }
 
+#if FW_VERSION == 100
+s32 func_00006884(s32 fd, s32 flags) {
+    s32 tmp;
+    s32 state;
+    s32 ret;
+
+    if (fd < 0) {
+        return 0x80505001;
+    }
+    ret = func_000060B4(fd, &tmp);
+    if (ret < 0) {
+        goto check_err;
+    }
+    if (g_mgrMsCtrl.info.status & 0x10) {
+        if (flags & 2) {
+            return 0x80505009;
+        }
+    } else {
+        if (flags & 4) {
+            return 0x80505009;
+        }
+    }
+    if (g_mgrMsCtrl.info.status & 4) {
+        return 0x80505004;
+    }
+    if (flags & 1) {
+        return 0;
+    }
+    ret = sceIoIoctl(fd, 0x02125008, NULL, 0, &state, 4);
+    if (ret >= 0) {
+        goto check_state;
+    }
+    ret = func_00005834(ret);
+check_err:
+    if (ret != (s32)0x80505002) {
+        return ret;
+    }
+    goto fixup;
+check_state:
+    if (state != 0) {
+        ret = 0;
+    } else {
+        ret = (g_mgrMsCtrl.info.status & 0x20) ? (s32)0x80505006 : (s32)0x80505007;
+    }
+    return ret;
+fixup:
+    g_mgrMsCtrl.info.status = (g_mgrMsCtrl.info.status | 2) & ~8;
+    if (func_000045DC() != 0) {
+        g_mgrMsCtrl.info.status &= ~1;
+        ret = 0x80505001;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00006884);
+#endif
 
 #if FW_VERSION < 152
 s32 func_00005194(s32 arg0, s32 arg1) {
