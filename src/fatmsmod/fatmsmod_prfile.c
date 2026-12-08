@@ -3552,8 +3552,38 @@ void func_0001F448(s32 arg0, s32 arg1, s8 arg2) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_000117FC(char *dst, const char *entry) {
+    s32 i;
+    s32 spaceStart = -1;
+
+    for (i = 0; i < 11; i++) {
+        if (entry[i] != ' ') {
+            if (i == 8 && !(entry[11] & 8)) {
+                *dst++ = '.';
+                spaceStart = -1;
+            } else if (spaceStart != -1) {
+                for (; spaceStart < i; spaceStart++) {
+                    if (spaceStart == 8 && !(entry[11] & 8)) {
+                        *dst++ = '.';
+                    }
+                    *dst++ = entry[spaceStart];
+                }
+                spaceStart = -1;
+            }
+            *dst++ = entry[i];
+        } else {
+            if (spaceStart == -1 || i == 8) {
+                spaceStart = i;
+            }
+        }
+    }
+    *dst = '\0';
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000117FC);
+#endif
+#if FW_VERSION < 282
 
 s32 func_000118E4(const char *s)
 {
