@@ -413,6 +413,17 @@ extern char D_0000CBE4[]; /* "lfatfs.c:%s:numThreads %d\n" */
 extern char D_0000CD6C[];
 extern char D_0000CD94[];
 extern char D_0000CDB4[];
+#if FW_VERSION == 100
+typedef struct {
+    u32 w[4];
+} LfatfsInitCfg;
+extern const LfatfsInitCfg D_0000CD34;
+extern char D_0000CDBC[];
+extern char D_0000CDC8[];
+extern char D_0000CE20[];
+extern char D_0000CE50[];
+void assign_thread(void);
+#endif
 extern char D_0000CF5C[];
 extern char D_0000CF6C[];
 extern char D_0000CF84[];

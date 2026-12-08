@@ -19,7 +19,11 @@ typedef struct {
     u32 unk0;
     u32 driveStat;  /* 0x4 */
     u32 unk8;
+#if FW_VERSION == 100
+    volatile u32 unkC;       /* 0xC: PIO data pointer */
+#else
     u32 unkC;       /* 0xC: PIO data pointer */
+#endif
 } SceAtaCmdState;
 
 /* ata.prx drive descriptor (see src/ata decls) */
@@ -639,12 +643,39 @@ s32 func_0000BA3C(void);
 void func_0000BA48(s32 arg0);
 void func_0000BBC8(void);
 #if FW_VERSION == 100
+extern s32 D_0000D880;
 extern s32 D_0000EA40;
 extern s32 D_0000EA50;
-s32 func_00001D04(void);
+s32 func_00001D04(u32, s32);
+
+typedef struct {
+    u16 len;
+    u8 unk2;
+    u8 unk3;
+    u8 pad4[12];
+} SceUmdEventCmd;
+
+typedef struct {
+    u64 lba;
+    u16 sectors;
+    u8 unkA;
+    u8 unkB;
+    u8 unkC;
+    u8 unkD;
+    u8 unkE;
+} SceUmdRead10Param;
+
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    u8 unk4;
+    u8 unk5;
+    u8 unk6;
+    u8 pad7[9];
+} SceUmdMkiParam;
 s32 func_00001E70(s32);
 s32 sceUmdManGetDiscInfo(void *);
-s32 sceUmdManInsertEjectMedia(void);
+s32 sceUmdManInsertEjectMedia(s32);
 s32 sceUmdManRandTranslationReply(SceUmdDrive *drive, s32 a1, void *a2);
 #endif
 void func_0000BCE8(s32 arg0);
@@ -847,14 +878,14 @@ s32 sceUmdManGpioIntrStart(void);
 void sceUmdManGpioIntrStop(void);
 void sceUmdManIsDvdDrive(void);
 void sceUmdManIsUmdDrive(void);
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 sceUmdManLPNAssertWakeup(void);
 #else
 void sceUmdManLPNAssertWakeup(void);
 #endif
 s32 sceUmdManLPNCreateCmd(s32 cmd, SceUmdDrive *drive, void *param);
 u32 *sceUmdManLPNGetVersion(void);
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 sceUmdManLPNNegateWakeup(void);
 #else
 void sceUmdManLPNNegateWakeup(void);
