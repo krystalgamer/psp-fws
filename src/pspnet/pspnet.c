@@ -2385,7 +2385,40 @@ void _sce_pspnet_microtime(struct timeval *tv) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 _sce_pspnet_uiomove(void *buf, s32 n, struct uio *uio) {
+    struct iovec *iov;
+    u32 cnt;
+    u8 *cp = (u8 *)buf;
+
+    while (n > 0 && uio->uio_resid != 0) {
+        iov = uio->uio_iov;
+        cnt = iov->iov_len;
+        if (cnt == 0) {
+            uio->uio_iov++;
+            uio->uio_iovcnt--;
+            continue;
+        }
+        if (cnt > (u32)n) {
+            cnt = n;
+        }
+        if (uio->uio_rw == UIO_READ) {
+            sceNetBcopy(cp, iov->iov_base, cnt);
+        } else {
+            sceNetBcopy(iov->iov_base, cp, cnt);
+        }
+        iov->iov_base = (u8 *)iov->iov_base + cnt;
+        iov->iov_len -= cnt;
+        uio->uio_offset += cnt;
+        uio->uio_resid -= cnt;
+        cp += cnt;
+        n -= cnt;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet", _sce_pspnet_uiomove);
+#endif
 
 void *_sce_pspnet_hashinit(s32 elements, u32 *hashmask) {
     s32 hashsize;
