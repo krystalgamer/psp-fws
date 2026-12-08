@@ -3556,8 +3556,116 @@ end:
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 201
+#if FW_VERSION == 100
+s32 sceUmdExecRead10Cmd(SceUmdDrive *drive, SceUmdRead10Param *param, void *a2, s32 a3, void *a4, void *a5, s32 a6) {
+    SceUmdSpkParam spk;
+    volatile SceAtaCmdState state;
+    s32 stat;
+    u32 reply;
+    s32 dipsw;
+    s32 ret;
+    u32 bytes;
+    u32 xferBytes;
+
+    if (drive == NULL || drive->ataDrive == NULL || param == NULL)
+        return 0x80010016;
+    while (sceUmdManSyncState() != 0)
+        ;
+    ret = sceUmdManProbeRemainIcache(drive);
+    if (ret != 0)
+        return ret;
+    dipsw = sceKernelDipswAll();
+    if ((dipsw & 0x10000) != 0) {
+        ret = func_00002750();
+        if (ret < 0)
+            goto release;
+    }
+    func_00007C30_v100(drive->ataDrive->driveId, &stat);
+    ret = func_00007CA8_v100(drive->ataDrive->driveId, stat);
+    if (ret != 0)
+        goto end;
+    ret = func_00005358(0x28, drive);
+    if (ret != 0)
+        goto end;
+    {
+        s32 st = stat;
+        volatile SceAtaCmdState *s = &state;
+        SceAtaDrive *ata = drive->ataDrive;
+        ret = 0x80010016;
+        if (__builtin_expect(ata == NULL || s == NULL, 1))
+            goto end;
+        ata->cmdState = (SceAtaCmdState *)s;
+        s->unkC = (u32)a2;
+        ata->cmdState->driveStat = st;
+        s->unk0 = 0x28;
+    }
+    ret = sceAtaExecPacketCmd(drive->ataDrive, 0, 0x2000, 0, 0, 0x28, param);
+    if (ret != 0) {
+        sceUmdManSPKStopCmd();
+        goto end;
+    }
+    bytes = param->sectors << 11;
+    func_000053F0(10, &spk, a2, a3, a4, a5, a6);
+    {
+        SceAtaDrive *ata2 = drive->ataDrive;
+        if (ata2->unk8 == 0xB0) {
+            xferBytes = bytes + (param->sectors << 4);
+        } else if (ata2->unk8 == 0xC0) {
+            xferBytes = bytes;
+        } else {
+            ret = 0x80211005;
+            goto end;
+        }
+        ret = sceAtaCheckXferReady(ata2->driveId, 2, 8);
+    }
+    if (ret != 0) {
+        sceUmdManSPKStopCmd();
+        goto end;
+    }
+    if (sceAtaGetIntrFlag() == 1) {
+        ret = 0x80211018;
+        goto end;
+    }
+    sceAta_driver_F61EAFC0();
+    sceAta_driver_E3E1EED7(1);
+    func_00007C3C(1);
+    ret = sceUmdManSPKSetupCmd(10, xferBytes, &spk);
+    if (ret != 0)
+        goto end;
+    ret = sceUmdManSPKStartCmd(10);
+    if (ret != 0) {
+        sceUmdManSPKStopCmd();
+        goto end;
+    }
+    ret = sceUmdManSPKEndCmd(10, &reply, a6);
+    if (ret != 0) {
+        sceUmdManSPKStopCmd();
+        if (ret == (s32)0x8021100F && (*(volatile u8 *)0xBD700001 & 0xF0) == 0xF0) {
+            sceAtaDoSoftResetBit();
+            ret = 0x802110D0;
+        }
+        goto end;
+    }
+    ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, bytes);
+    if (ret != 0) {
+        if (ret == (s32)0x8021100F) {
+            sceUmdManSPKStopCmd();
+        }
+    }
+end:
+    if ((dipsw & 0x10000) != 0)
+        func_0000279C();
+release:
+    sceUmdMan_driver_815AA6D3(drive);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", sceUmdExecRead10Cmd);
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION >= 201
 
 #if FW_VERSION == 100
 s32 sceUmdExecReadMKICmd(SceUmdDrive *drive, void *param, s32 sectors, void *buf) {
