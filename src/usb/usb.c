@@ -503,7 +503,81 @@ s32 func_00001AD0(void) {
 INCLUDE_ASM("nonmatchings/usb", func_00001AD0);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00001B54(void) {
+    SceUsbdDriver *drv = g_usbbd.drivers;
+    s32 recip = g_usbbd.setup.bmRequestType & 0x1F;
+    s32 ret = -1;
+
+    switch (recip) {
+    case 1: {
+        s32 iface = g_usbbd.setup.wIndex & 0xFF;
+        while (drv != NULL) {
+            if (iface < drv->interface->unk4 + drv->interface->numInterfaces) {
+                if (drv->processRequest != NULL) {
+                    ret = drv->processRequest(recip, iface - drv->interface->unk4, &g_usbbd.setup);
+                }
+                drv = drv->link;
+                while (drv != NULL) {
+                    if (drv->processRequest != NULL) {
+                        drv->processRequest(recip, -1, &g_usbbd.setup);
+                    }
+                    drv = drv->link;
+                }
+                break;
+            }
+            if (drv->processRequest != NULL) {
+                drv->processRequest(recip, -1, &g_usbbd.setup);
+            }
+            drv = drv->link;
+        }
+        break;
+    }
+    case 2: {
+        s32 ep = g_usbbd.setup.wIndex & 0xF;
+        while (drv != NULL) {
+            SceUsbdEndpoint *eps = drv->endpoints;
+            s32 i;
+            for (i = 0; i < drv->numEndpoints; i++) {
+                if (eps[i].busEndpointNumber == ep) {
+                    if (drv->processRequest != NULL) {
+                        ret = drv->processRequest(recip, eps[i].endpointNumber, &g_usbbd.setup);
+                    }
+                    drv = drv->link;
+                    while (drv != NULL) {
+                        if (drv->processRequest != NULL) {
+                            drv->processRequest(recip, -1, &g_usbbd.setup);
+                        }
+                        drv = drv->link;
+                    }
+                    goto done;
+                }
+            }
+            if (drv->processRequest != NULL) {
+                drv->processRequest(recip, -1, &g_usbbd.setup);
+            }
+            drv = drv->link;
+        }
+        break;
+    }
+    case 0:
+    default:
+        while (drv != NULL) {
+            if (drv->processRequest != NULL) {
+                s32 r = drv->processRequest(recip, 0, &g_usbbd.setup);
+                if (r >= 0)
+                    ret = r;
+            }
+            drv = drv->link;
+        }
+        break;
+    }
+done:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/usb", func_00001B54);
+#endif
 
 #if FW_VERSION < 282
 void func_00001D94(void) {
@@ -1353,7 +1427,61 @@ INCLUDE_ASM("nonmatchings/usb", func_000037C4);
 
 INCLUDE_ASM("nonmatchings/usb", func_00003A10);
 
+#if FW_VERSION == 100
+s32 func_00003C34(s32 ep) {
+    UsbbdHwEp *hw = &g_usbbdHw.eps[ep];
+    s32 intr;
+
+    if (g_usbbd.actState != 0x200 || g_usbbd.cableState != 0x20 || g_usbbd.connState == 4)
+        return 0x80243007;
+    if (!((g_usbbdHw.unk21E >> ep) & 1)) {
+        hw->flags |= 0x80;
+        if (ep == 0) {
+            g_usbbdHw.eps[9].flags |= 0x80;
+        }
+        intr = sceKernelCpuSuspendIntr();
+        if (sceUsbbdReqCancel(hw->rec->head) >= 0) {
+            func_00003E5C();
+            if (hw->rec->address != 0x80) {
+                UsbbdHwUnk14 *fifo = &g_usbbdHw.unk168[ep];
+                hw->flags &= ~0x10;
+                fifo->unkC = 0;
+                fifo->unk8 = 0;
+            }
+            if (*(volatile u32 *)0xBD800408 & 0x8000) {
+                if (hw->rec->address != 0x80) {
+                    hw->flags &= ~0x80;
+                    *((volatile u32 *)0xBD800200 + (ep << 3)) |= 1;
+                }
+                if (ep == 0) {
+                    hw = &g_usbbdHw.eps[9];
+                }
+                if (hw->rec->address != 0) {
+                    hw->flags &= ~0x80;
+                    *((volatile u32 *)0xBD800000 + (ep << 3)) |= 2;
+                    *((volatile u32 *)0xBD800000 + (ep << 3)) |= 1;
+                }
+                if (hw->rec->head != NULL) {
+                    if (hw->rec->head->returnCode == 2) {
+                        func_00004100(ep);
+                    } else {
+                        func_00003EB8(ep);
+                    }
+                }
+            } else {
+                g_usbbdHw.unk21E |= 1 << ep;
+                if (g_usbbdHw.unk168[ep].unk10 != NULL) {
+                    func_000048A4(hw, 1);
+                }
+            }
+        }
+        sceKernelCpuResumeIntr(intr);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/usb", func_00003C34);
+#endif
 
 void func_00003E5C(void) {
     s32 i;
