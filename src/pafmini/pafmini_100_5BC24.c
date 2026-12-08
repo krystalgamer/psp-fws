@@ -445,7 +445,46 @@ extern "C" void func_00046578(void *a0, void *a1, Obj46578 *a2) {
 
 INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_00046694);
 
+#if FW_VERSION == 100
+struct RcObj_46888 {
+    virtual ~RcObj_46888();
+    s32 ref;
+};
+struct RcPtr_46888 {
+    RcObj_46888 *p;
+    RcPtr_46888(RcObj_46888 *x) { func_0000A7CC((s32 *) this, (s32) x); }
+    RcPtr_46888(RcPtr_46888 const &o) { ((void (*)(void *, const void *)) func_0000A8D8)(this, &o); }
+    ~RcPtr_46888() {
+        if (p != 0 && --p->ref <= 0) {
+            delete p;
+        }
+    }
+};
+struct WStr_46888 {
+    void *vt;
+    s32 unk04;
+    s32 unk08;
+    WStr_46888() : vt(&D_000E6034), unk04(0) {}
+    ~WStr_46888() { ((void (*)(void *)) func_0000A8F8)(this); }
+};
+struct Entry_46888 {
+    WStr_46888 s;
+    RcPtr_46888 tex;
+    s32 pad[4];
+    Entry_46888() : tex(0) {}
+};
+extern "C" void func_00046694(void *, s32, void *);
+
+extern "C" s32 func_00046888(void *self, void *a1) {
+    Entry_46888 e;
+    if (D_000E1100 != 0 && ((s32 (*)(void *, Entry_46888 *)) D_000E1100)(a1, &e) != 0) {
+        return ((s32 (*)(void *, WStr_46888 *, RcPtr_46888)) func_00046694)(self, &e.s, e.tex);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_00046888);
+#endif
 
 #if FW_VERSION == 100
 extern const char D_000D7700[];
@@ -482,9 +521,53 @@ extern "C" s32 func_000469D4(Obj_469D4 *self, void *tex) {
 INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_000469D4);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00046BF0(Obj_469D4 *self);
+
+extern "C" s32 func_00046AC8(void *self, void *a1) {
+    RcPtr_46888 tex(0);
+    if (D_000E1F28 != 0) {
+        if (((s32 (*)(void *, RcPtr_46888 *)) D_000E1F28)(a1, &tex) != 0) {
+            return ((s32 (*)(void *, RcPtr_46888)) func_000469D4)(self, tex);
+        }
+        return 0;
+    }
+    return func_00046BF0((Obj_469D4 *) self);
+}
+
+static inline void set_v50_46BF0(void *w, vec4 const &v) {
+    ((s32 (*)(void *, vec4 const &)) (*(void ***) w)[0x50 / 4])(w, v);
+    ((paf::PhHandler *) w)->KillTimerCB(0x1000002);
+}
+static inline void set_v54_46BF0(void *w, s32 a, float f) {
+    ((s32 (*)(void *, s32, float)) (*(void ***) w)[0x54 / 4])(w, a, f);
+    ((paf::PhHandler *) w)->KillTimerCB(0x1000003);
+}
+static inline void set_v58_46BF0(void *w, vec4 const &v) {
+    ((s32 (*)(void *, vec4 const &)) (*(void ***) w)[0x58 / 4])(w, v);
+    ((paf::PhHandler *) w)->KillTimerCB(0x1000004);
+}
+extern "C" s32 func_00046BF0(Obj_469D4 *self) {
+    Vec_469D4 *v = &self->vecC8;
+    if (self->unk80 == 0 || v->size >= 2) return 0;
+    void *q = ::operator new(0x330);
+    _ZN3paf7PhPlaneC1EPNS_8PhWidgetEPNS_8PhAppearE(q, self->unk80, 0);
+    void *p = q;
+    if (p == 0) return 0;
+    set_v50_46BF0(p, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    set_v54_46BF0(p, 1, 0.0f);
+    set_v58_46BF0(p, vec4(1.0f, 1.0f, 0.0f, 1.0f));
+    char buf[0x20];
+    sce_paf_private_sprintf(buf, D_000D7700, v->size);
+    func_00002464((s32) ((u8 *) p + 4), (s32) buf);
+    func_0004813C((V_813C *) v, (E_813C *) &p);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_00046AC8);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_00046BF0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_00046D58);
 
