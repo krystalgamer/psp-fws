@@ -1,3 +1,5 @@
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -fno-exceptions -fno-rtti -fpermissive -fno-merge-constants */
 /* cflags: -O2 -fno-exceptions -fno-rtti -fpermissive -fno-merge-constants */
 /* lang: c++ */
 #include "common.h"
@@ -6,7 +8,29 @@
 #if FW_VERSION == 100
 extern void *D_001397E4;
 
-INCLUDE_ASM("nonmatchings/paf_100_CDBF8", func_000CDBF8);
+struct Chunk70_CDBF8 { u8 data[0x70]; };
+struct Deque16C_CDBF8 {
+    u32 unk0;
+    u32 unk4;
+    Chunk70_CDBF8 **chunks;
+};
+struct PhText100_CDBF8 {
+    u8 pad0[0x144];
+    u32 count;
+    u8 pad148[0x24];
+    Deque16C_CDBF8 deq;
+    u8 pad178[0xC];
+    u32 flags184;
+};
+
+extern "C" void func_000CDBF8(void *arg0, s32 a1) {
+    PhText100_CDBF8 *self = (PhText100_CDBF8 *) arg0;
+    for (u32 i = 0; i < self->count; i++) {
+        Deque16C_CDBF8 *deq = &self->deq;
+        func_000D49D0((Unk_func_000D3D14_0 *)&deq->chunks[(s32) i >> 3][i & 7], a1);
+    }
+    self->flags184 |= 0x8001;
+}
 
 INCLUDE_RODATA("nonmatchings/paf_100_CDBF8", D_00199370);
 

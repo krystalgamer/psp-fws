@@ -1,3 +1,5 @@
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -8,7 +10,29 @@ extern "C" s32 func_0003EFA4();
 extern "C" void func_0003F408(void);
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_100_494B8", func_000494B8);
+struct Chunk70_494B8 { u8 data[0x70]; };
+struct Deque16C_494B8 {
+    u32 unk0;
+    u32 unk4;
+    Chunk70_494B8 **chunks;
+};
+struct PhText100_494B8 {
+    u8 pad0[0x144];
+    u32 count;
+    u8 pad148[0x24];
+    Deque16C_494B8 deq;
+    u8 pad178[0xC];
+    u32 flags184;
+};
+
+extern "C" void func_000494B8(void *arg0, s32 a1) {
+    PhText100_494B8 *self = (PhText100_494B8 *) arg0;
+    for (u32 i = 0; i < self->count; i++) {
+        Deque16C_494B8 *deq = &self->deq;
+        ((s32 (*)(void *, s32)) func_00050290)(&deq->chunks[(s32) i >> 3][i & 7], a1);
+    }
+    self->flags184 |= 0x8001;
+}
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_494B8", D_000D77D0);
 

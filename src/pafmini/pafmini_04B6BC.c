@@ -206,7 +206,35 @@ void func_00062E08(struct PafDequeOwner *p) {
     }
 }
 
+#if FW_VERSION == 100
+struct Chunk70_4C098 { u8 data[0x70]; };
+struct Deque16C_4C098 {
+    u32 unk0;
+    u32 unk4;
+    Chunk70_4C098 **chunks;
+};
+struct PhText100_4C098 {
+    u8 pad0[0x144];
+    s32 count;
+    u8 pad148[0x24];
+    Deque16C_4C098 deq;
+    u8 pad178[0xC];
+    u32 flags184;
+};
+
+extern "C" void func_0004C098(PhText100_4C098 *self, u32 a1, u32 a2) {
+    s32 i = self->count;
+    while (i-- > 0) {
+        Deque16C_4C098 *deq = &self->deq;
+        if (((s32 (*)(void *, u32, u32)) func_0004F5D4)(&deq->chunks[i >> 3][i & 7], a1, a2) != 0) {
+            break;
+        }
+    }
+    self->flags184 |= 0x8001;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004C098);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004C148);
 
