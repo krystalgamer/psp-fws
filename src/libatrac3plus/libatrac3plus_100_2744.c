@@ -470,5 +470,37 @@ void func_00003478(AtracInfo *info, unsigned int pos, AtracBufInfo *out)
 	}
 }
 
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_000035A4);
+void func_000035A4(AtracInfo *info, unsigned int pos, unsigned int len1, unsigned int len2)
+{
+	unsigned int start = func_00002044((s32)info, pos);
+	unsigned int end = func_000020B4((s32)info, info->unk1C);
+	if (info->state == 5 && end < start) {
+		info->unk38 = 2;
+	} else {
+		info->unk38 = 1;
+	}
+	switch (info->state) {
+	case 2:
+		info->unk3C += len1;
+		if (info->unk2C + info->unk3C >= info->unk30) {
+			info->state = 1;
+		}
+		break;
+	case 3:
+	case 4:
+		info->unk3C = len1;
+		break;
+	case 5:
+		if (len1 != 0) {
+			info->unk3C = len1;
+		} else {
+			info->unk3C = len2;
+		}
+		break;
+	}
+	if (info->state != 1 && info->state != 2) {
+		info->unk48 = 0;
+		info->unk54 = 0;
+	}
+}
 #endif
