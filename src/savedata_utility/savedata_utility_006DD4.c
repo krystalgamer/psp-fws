@@ -1305,7 +1305,64 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000075A0);
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000BF1C);
 #endif
 
+#if FW_VERSION == 100
+struct SuC0F8Vtable {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual s32 vC();
+};
+struct SuC0F8Item {
+    u8 pad0[0x10];
+    s32 unk10;
+    u8 pad14[8];
+    void *unk1C;
+};
+struct SuC0F8Obj {
+    virtual void v0();
+    virtual void v4();
+    virtual s32 v8();
+    u8 pad4[8];
+    VList list;
+    u8 pad14[0x24];
+    void *unk38;
+    u8 pad3C[0x14];
+    void *unk50;
+};
+s32 func_0000C0F8(void *arg0, M2C_UNK arg1, s32 arg2) {
+    SuC0F8Obj *self = (SuC0F8Obj *)arg0;
+    self->v8();
+    VList::iterator it = self->list.end();
+    VList::iterator end = self->list.end();
+    VList::iterator beg = self->list.begin();
+    if (end != beg) {
+        VList::iterator next = beg;
+        ++next;
+        self->list.splice(self->list.end(), self->list, beg, next, 1);
+    }
+    it = self->list.end();
+    it.node = it.node->prev;
+    func_00013458(it.node->value, (s32)arg1, 1);
+    func_00015834((s32)((SuC0F8Item *)it.node->value)->unk1C);
+    void *p1c = ((SuC0F8Item *)it.node->value)->unk1C;
+    const char *s = (const char *)func_000098BC((SuTable10 *)arg2, (s32)arg1);
+    ((VStr *)((u8 *)p1c + 4))->Assign(s);
+    func_0000B978(it.node->value, 4);
+    s32 r = ((SuC0F8Vtable *)((SuC0F8Item *)it.node->value)->unk1C)->vC();
+    if (r < 0) {
+        func_0000B978(it.node->value, 0x10);
+    } else {
+        func_0000C7B0(self->unk38, it.node->value);
+        func_0000B978(it.node->value, 8);
+    }
+    SuC0F8Item *item = (SuC0F8Item *)it.node->value;
+    void *w50 = self->unk50;
+    func_0000BBD4(w50, self->unk38, M2C_FIELD(item->unk1C, void **, 4), item->unk10);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C0F8);
+#endif
 
 #if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C26C);

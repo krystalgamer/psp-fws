@@ -2809,7 +2809,65 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004CF8);
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004D74);
 
+#if FW_VERSION == 100
+extern "C" void func_00005438(void *, void *);
+struct Sd4EB0Vtable {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual s32 vC();
+};
+struct Sd4EB0Item {
+    u8 pad0[0x10];
+    s32 unk10;
+    u8 pad14[8];
+    void *unk1C;
+};
+struct Sd4EB0Obj {
+    virtual void v0();
+    virtual void v4();
+    virtual s32 v8();
+    u8 pad4[8];
+    VList list;
+    u8 pad14[0x24];
+    void *unk38;
+    u8 pad3C[0x14];
+    void *unk50;
+};
+s32 func_00004EB0(void *arg0, M2C_UNK arg1, s32 arg2) {
+    Sd4EB0Obj *self = (Sd4EB0Obj *)arg0;
+    self->v8();
+    VList::iterator it = self->list.end();
+    VList::iterator end = self->list.end();
+    VList::iterator beg = self->list.begin();
+    if (end != beg) {
+        VList::iterator next = beg;
+        ++next;
+        self->list.splice(self->list.end(), self->list, beg, next, 1);
+    }
+    it = self->list.end();
+    it.node = it.node->prev;
+    func_0000BD60(it.node->value, (s32)arg1, 1);
+    func_0000E7E0((s32)((Sd4EB0Item *)it.node->value)->unk1C);
+    void *p1c = ((Sd4EB0Item *)it.node->value)->unk1C;
+    const char *s = (const char *)func_00009C9C((SuTable10 *)arg2, (s32)arg1);
+    ((VStr *)((u8 *)p1c + 4))->Assign(s);
+    func_0000BD58(it.node->value, 4);
+    s32 r = ((Sd4EB0Vtable *)((Sd4EB0Item *)it.node->value)->unk1C)->vC();
+    if (r < 0) {
+        func_0000BD58(it.node->value, 0x10);
+    } else {
+        func_00005438(self->unk38, it.node->value);
+        func_0000BD58(it.node->value, 8);
+    }
+    Sd4EB0Item *item = (Sd4EB0Item *)it.node->value;
+    void *w50 = self->unk50;
+    func_0000BFB4(w50, self->unk38, M2C_FIELD(item->unk1C, void **, 4), item->unk10);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004EB0);
+#endif
 
 #if FW_VERSION == 100
 extern const char D_0001F9B0[];
