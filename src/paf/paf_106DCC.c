@@ -2242,7 +2242,14 @@ extern "C" s32 func_00116678(s32 a_, s32 count) {
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116678);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" s32 func_000B8AE0(s32 a0) {
+    if (a0 == 0) {
+        return 0;
+    }
+    return a0;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B8AE0);
 #else
 s32 func_001167F4(s32 arg0) {
