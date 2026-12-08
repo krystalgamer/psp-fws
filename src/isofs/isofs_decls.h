@@ -188,6 +188,17 @@ struct IsofsFile {
 };
 typedef char chk_IsofsFile[(sizeof(IsofsFile) == 0x80) ? 1 : -1];
 
+typedef struct {
+    u32 unk0;
+    u32 unk4;
+    u32 lbn; /* 0x8 */
+    u32 numSectors; /* 0xC */
+    u32 totalSize; /* 0x10 */
+    u32 midSize; /* 0x14 */
+    u32 headSize; /* 0x18 */
+    u32 tailSize; /* 0x1C */
+} IsofsReadPlan;
+
 /* global manager (1.00: 0x30) */
 typedef struct {
     s32 maxUnits0; /* 0x0, setup arg 0 */
