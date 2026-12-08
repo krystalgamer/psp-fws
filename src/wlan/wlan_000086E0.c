@@ -714,7 +714,38 @@ INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000CBA4);
 
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000A6E0);
 
+#if FW_VERSION == 100
+s32 func_0000A898(u8 *dev, void *src, u32 len)
+{
+    u32 aligned;
+    void *buf;
+
+    if (len == 0)
+        return -1;
+    if ((*(u32 *)(dev + 8) & 0x10) == 0) {
+        if (len & 7) {
+            aligned = len >> 3;
+            aligned++;
+            aligned <<= 3;
+        } else {
+            aligned = len;
+        }
+        buf = *(void **)(dev + 0xC4);
+        memset(buf, 0, aligned);
+        memcpy(buf, src, len);
+        if (*(u32 *)(dev + 8) & 8) {
+            func_00007060(dev, 0, buf, aligned);
+            func_000091C4(dev + 0xC, *(void **)(dev + 0xA8), len);
+            func_00008690(dev);
+        } else {
+            func_00008FBC(dev + 0xC, buf, len);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000A898);
+#endif
 #endif
 
 #if FW_VERSION < 150
@@ -913,7 +944,55 @@ s32 func_0000E2CC(SceWlanMac *m, u8 *f) {
     return 0;
 }
 
+#if FW_VERSION == 100
+typedef struct __attribute__((packed)) {
+    u16 cmd;
+    u16 len;
+    u16 seq;
+    u16 res;
+    u16 p1;
+    u16 p2;
+} WlanCmdHdr21;
+
+s32 func_0000E378(u8 *dev, s32 mode, u32 arg2)
+{
+    u8 *priv = *(u8 **)(dev + 0x7C);
+    WlanCmdHdr21 *hdr = (WlanCmdHdr21 *)((u8 *)*(void **)(priv + 0x40) + 4);
+    s32 ret = 0;
+    s32 r;
+
+    memset(hdr, 0, 0xC);
+    hdr->cmd = 0x21;
+    hdr->len = 0xC;
+    hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
+    switch (mode) {
+    case 1:
+        hdr->p1 = 0x30;
+        *(s32 *)(priv + 0x30) = 2;
+        *(s32 *)(dev + 0x168) = 0;
+        break;
+    case 2:
+        hdr->p1 = 0x31;
+        *(s32 *)(priv + 0x30) = 0;
+        *(s32 *)(dev + 0x168) = 0;
+        break;
+    case 3:
+        hdr->p1 = 0x34;
+        *(s32 *)(priv + 0x30) = 1;
+        ret = 1;
+        break;
+    }
+    sceKernelClearEventFlag(*(s32 *)(priv + 0x38), ~0x600);
+    hdr->p2 = (arg2 == 1);
+    func_0000B194(hdr, 0xC);
+    r = func_0000C488(dev, hdr, 0xC);
+    if (r < 0)
+        ret = r;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000E378);
+#endif
 
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000E4EC);
 
