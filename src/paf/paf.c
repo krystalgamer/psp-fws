@@ -2590,7 +2590,36 @@ extern "C" void func_0000BDD4(paf::View *v, s32 page) {
 INCLUDE_ASM("nonmatchings/paf", func_0000BDD4);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0000C524(s32, s32);
+struct Str_SetEv {
+    void *vt;
+    s32 unk04;
+    u8 pad[0x18];
+    Str_SetEv(const char *s) : vt(&D_001ABCF0), unk04(0) { func_0000202C((s32) this, (s32) s); }
+    ~Str_SetEv() { ((void (*)(void *)) func_00001DB4)(this); }
+};
+struct Entry_SetEv {
+    const char *name;
+    void *fn;
+    s32 unk08;
+};
+struct View_SetEv {
+    u8 pad[0x28];
+    const Entry_SetEv *entries;
+    u8 map2C[4];
+};
+void paf::View::SetEventHandler(paf::EventFunctionEntry const *entries) {
+    View_SetEv *self = (View_SetEv *) this;
+    self->entries = (const Entry_SetEv *) entries;
+    for (s32 i = 0; self->entries[i].name != 0; i++) {
+        Str_SetEv s(self->entries[i].name);
+        *(s32 *) func_0000C524((s32) self->map2C, (s32) &s) = i;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View15SetEventHandlerEPKNS_18EventFunctionEntryE);
+#endif
 
 #if FW_VERSION < 200
 void *paf::View::GetInterface(int id) const {

@@ -2,9 +2,63 @@
 #include "common.h"
 #include "paf_decls.h"
 
+#if FW_VERSION == 100
+extern const char D_00171A9C[];
+extern "C" s32 func_00037D88(s32);
+struct Obj_58100 {
+    u8 unk00;
+    u8 unk01;
+    u8 pad02[2];
+    void (*fn04)(s32, s32, s32);
+    void (*fn08)(s32, s32, s32);
+    void *unk0C;
+    void *fp;
+    s32 unk14;
+    s32 unk18;
+    u8 pad1C[0x3C];
+    s32 unk58;
+};
+extern "C" void func_00058100(Obj_58100 *self, const char *path, s32 offset, s32 size) {
+    self->fn04 = func_00058478;
+    self->fn08 = func_0005849C;
+    self->unk58 = 0;
+    self->unk00 = 0;
+    self->unk01 = 0;
+    self->fp = (void *) sce_paf_private_fopen(path, D_00171A9C);
+    if (self->fp == 0) {
+        func_00037D88(5);
+        self->unk00 = 1;
+    }
+    if (offset != 0 && self->unk00 == 0) {
+        sce_paf_private_fseek((s32) self->fp, offset, 0);
+    }
+    self->unk18 = size;
+    self->unk14 = offset;
+    self->unk0C = self->fp;
+}
+extern "C" void func_000581E0(Obj_58100 *self, const char *path, s32 offset, s32 size) {
+    self->fn04 = func_00058478;
+    self->fn08 = func_0005849C;
+    self->unk58 = 0;
+    self->unk00 = 0;
+    self->unk01 = 0;
+    self->fp = (void *) sce_paf_private_fopen(path, D_00171A9C);
+    if (self->fp == 0) {
+        func_00037D88(5);
+        self->unk00 = 1;
+    }
+    if (offset != 0 && self->unk00 == 0) {
+        sce_paf_private_fseek((s32) self->fp, offset, 0);
+    }
+    self->unk18 = size;
+    self->unk14 = offset;
+    self->unk0C = self->fp;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_058100", func_00058100);
 
 INCLUDE_ASM("nonmatchings/paf_058100", func_000581E0);
+#endif
 
 #if FW_VERSION < 200
 #if FW_VERSION == 100
