@@ -297,7 +297,38 @@ s32 sceSysconSuspend(void) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 300)
+#if FW_VERSION == 100
+s32 sceSysconResume(s32 *arg0)
+{
+    volatile u32 *spi;
+
+    sceSysregSpiClkSelect(0, 1);
+    sceSysregSpiClkEnable(0);
+    sceSysregSpiIoEnable(0);
+    spi = (volatile u32 *)0xBE580000;
+    spi[0] = 0xCF;
+    spi[1] = 4;
+    spi[5] = 0;
+    spi[9] = 0;
+    sceGpioSetPortMode(3, 0);
+    sceGpioSetPortMode(4, 1);
+    sceGpioSetIntrMode(4, 3);
+    D_00004600.unk28 = sceKernelGetSystemTimeLow();
+    D_00004600.unk3C = 0;
+    D_00004600.unk3D = __builtin_allegrex_ext(arg0[8], 21, 1);
+    D_00004600.unk3E = __builtin_allegrex_ext(arg0[6], 1, 1);
+    D_00004600.unk3F = 1;
+    D_00004600.unk40 = 1;
+    D_00004600.unk41 = 1;
+    D_00004600.unk42 = 1;
+    D_00004600.unk43 = __builtin_allegrex_ext(arg0[6], 2, 1);
+    D_00004600.unk38 = __builtin_allegrex_ext(arg0[8], 15, 1);
+    D_00004600.unk39 = __builtin_allegrex_ext(~arg0[8], 14, 1);
+    D_00004600.unk3A = __builtin_allegrex_ext(~arg0[8], 13, 1);
+    D_00004600.unk3B = __builtin_allegrex_ext(arg0[8], 20, 1);
+    return 0;
+}
+#elif FW_VERSION >= 150 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/syscon", sceSysconResume);
 #endif
 

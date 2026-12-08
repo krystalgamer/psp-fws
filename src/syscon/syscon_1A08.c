@@ -1,4 +1,5 @@
 /* cflags: -O2 -frename-registers -mulsw */
+/* cflags[100]: -O2 -frename-registers -mulsw -fno-math-errno */
 /* compiler[271]: 1.9.2 */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 #include "common.h"
@@ -652,7 +653,21 @@ INCLUDE_ASM("nonmatchings/syscon_1A08", sceSysconCtrlTachyonVoltage);
 INCLUDE_ASM("nonmatchings/syscon_1A08", func_00002CF4);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 271)
+#if FW_VERSION == 100
+s32 sceSyscon_driver_9C4E3CA9(float *out)
+{
+    s32 val;
+    s32 ret;
+
+    ret = sceSysconGetTachyonTemp(&val);
+    if (ret < 0)
+        return ret;
+    if ((u32)val < 0x3326)
+        return 0x80250010;
+    *out = __builtin_sqrtf((1.8639f - (float)val * 3.818426194e-5f) / 3.88e-6f + 2196200.0f) + (-1481.96f) + 6.0f;
+    return 0;
+}
+#elif FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/syscon_1A08", sceSyscon_driver_9C4E3CA9);
 #endif
 
