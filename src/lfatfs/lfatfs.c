@@ -4092,7 +4092,52 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_0000464C);
 
 INCLUDE_ASM("nonmatchings/lfatfs", ufat_mount);
 
+#if FW_VERSION == 100
+extern s32 D_0000D604;
+extern UFatUnit *D_0000D608;
+extern UFatBuf *D_0000D618;
+
+s32 ufat_umount(SceIoIob *iob) {
+    u32 oldK1 = shiftK1Noreorder();
+    s32 unitNum;
+    UFatUnit *unit;
+    UFatBuf *buf;
+
+    if (k1IsUserMode()) {
+        Kprintf("lfatfs.c:%s:returns SCE_ERROR_ERRNO_EACCESS\n", "ufat_umount");
+        setK1(oldK1);
+        return 0x8001000D;
+    }
+    unitNum = iob->i_unit;
+    if (unitNum < 0 || unitNum >= D_0000D604) {
+        Kprintf("lfatfs.c:%s:EMFILE: illegal unit %d\n", "ufat_umount", unitNum);
+        setK1(oldK1);
+        return 0x80010018;
+    }
+    unit = &D_0000D608[unitNum];
+    if (!(unit->flags & 1)) {
+        Kprintf("lfatfs.c:%s:SCE_KERNEL_ERROR_NODEV\n", "ufat_umount");
+        setK1(oldK1);
+        return 0x80010013;
+    }
+    if (unit->nodeCount > 0) {
+        Kprintf("lfatfs.c:%s:EMFILE\n", "ufat_umount");
+        setK1(oldK1);
+        return 0x80010018;
+    }
+    sceIoClose(unit->fd);
+    for (buf = D_0000D618; buf != NULL; buf = *(UFatBuf **)buf) {
+        if (*(UFatUnit **)((u8 *)buf + 8) == unit) {
+            *(s32 *)((u8 *)buf + 0x10) = -1;
+        }
+    }
+    unit->flags &= ~1;
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", ufat_umount);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
