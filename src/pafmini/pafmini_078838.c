@@ -1,6 +1,6 @@
 /* lang: c++ */
 /* compiler[100]: 1.5.1 */
-/* cflags[100]: -O2 -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #if FW_VERSION == 100
@@ -89,13 +89,217 @@ extern "C" s32 func_0005F498(char *self, s32 idx) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_0007EFAC(void *, float);
+extern "C" void func_0007F070(void *, float);
+extern "C" void func_00060BA0(void *);
+extern "C" void func_00079EC8(void *);
+
+struct PhListVtbl_792BC {
+    void *pad[0xD0 / 4];
+    void (*vD0)(void *, s32, s32);
+};
+
+struct PhListLayout_792BC {
+    PhListVtbl_792BC *vptr;
+    u8 pad4[0x330 - 0x4];
+    u8 unk330;
+    u8 pad331[7];
+    s32 itemNum;
+    s32 maxShow;
+    s32 showNum;
+    s32 unk344;
+    s32 unk348;
+    u8 pad34C[0x6B4 - 0x34C];
+    paf::PhWidget *scroll;
+};
+
+int paf::PhList::PushBackItem(int count) {
+    PhListLayout_792BC *self = (PhListLayout_792BC *)this;
+    s32 oldNum = self->itemNum;
+    s32 idx = self->unk348;
+    if (self->unk330 == 0) {
+        return -1;
+    }
+    if (count <= 0) {
+        return -1;
+    }
+    self->itemNum = oldNum + count;
+    if (self->scroll != 0) {
+        func_0007EFAC(self->scroll, (float)(self->itemNum - 1));
+        if (self->maxShow < self->itemNum) {
+            paf::PhWidget *sc = self->scroll;
+            *(u8 *)((char *)sc + 0x1FE) = 1;
+            *(u8 *)((char *)sc + 0x1FF) = 1;
+            sc->UpdateCameras();
+        }
+    }
+    if (self->maxShow != self->showNum) {
+        if (self->itemNum < self->maxShow) {
+            self->showNum = self->itemNum;
+            idx = self->itemNum - 1;
+        } else {
+            self->showNum = self->maxShow;
+        }
+        if (self->scroll != 0) {
+            func_0007F070(self->scroll, (float)(self->showNum - 1));
+        }
+        func_00060BA0(this);
+    }
+    func_00079EC8(this);
+    self->vptr->vD0(this, oldNum, idx);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078838", _ZN3paf6PhList12PushBackItemEi);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_0006129C(s32 *);
+extern "C" void func_000612F0(void *);
+
+struct PhListRow_793D4 {
+    paf::PhWidget **data;
+    u32 count;
+    u32 cap;
+    u32 unkC;
+    paf::PhWidget *&operator[](u32 j) { return data[j]; }
+};
+
+struct PhListVec_793D4 {
+    PhListRow_793D4 *data;
+    u32 count;
+    u32 cap;
+    u32 unkC;
+    PhListRow_793D4 &operator[](u32 i) { return data[i]; }
+};
+
+struct PhListVtbl_793D4 {
+    void *pad[0xC8 / 4];
+    int (*vC8)(void *, int, int, int, int);
+};
+
+struct PhListLayout_793D4 {
+    PhListVtbl_793D4 *vptr;
+    u8 pad4[0x330 - 0x4];
+    u8 unk330;
+    u8 pad331[0x33C - 0x331];
+    s32 unk33C;
+    u8 pad340[0x34C - 0x340];
+    s32 unk34C;
+    s32 unk350;
+    u8 pad354[0x6B0 - 0x354];
+    void *unk6B0;
+    void *unk6B4;
+    PhListVec_793D4 rows;
+};
+
+int paf::PhList::SetItemNum(int num) {
+    PhListLayout_793D4 *self = (PhListLayout_793D4 *)this;
+    if (self->unk330 == 0) {
+        return -1;
+    }
+    if (num <= 0) {
+        return -1;
+    }
+    PhListVec_793D4 *rows = &self->rows;
+    for (u32 i = 0; i < rows->count; i++) {
+        for (u32 j = 0; j < self->rows[i].count; j++) {
+            self->rows[i][j]->DestroyWidget();
+        }
+        func_0006129C((s32 *)&self->rows[i]);
+    }
+    func_000612F0(rows);
+    func_00069C78((int)self->unk6B0);
+    self->unk330 = 0;
+    return self->vptr->vC8(this, num, self->unk33C, self->unk34C, self->unk350);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078838", _ZN3paf6PhList10SetItemNumEi);
+#endif
 
+#if FW_VERSION == 100
+struct PhListLayout_794FC {
+    void *vptr;
+    u8 pad4[0x330 - 0x4];
+    u8 unk330;
+    u8 pad331[7];
+    s32 itemNum;
+    s32 maxShow;
+    s32 showNum;
+    s32 unk344;
+    s32 unk348;
+    s32 topIdx;
+    s32 unk350;
+    float scrollPos;
+    u8 pad358[0x6B4 - 0x358];
+    void *scroll;
+};
+
+extern "C" s32 func_000794FC(PhListLayout_794FC *self, s32 idx) {
+    if (self->unk330 == 0) {
+        return -1;
+    }
+    if (idx < 0 || self->itemNum - self->showNum < idx) {
+        return -1;
+    }
+    self->topIdx = idx;
+    _ZN3paf9PhHandler11KillTimerCBEi((int)self, 0x100000A);
+    self->scrollPos = (float)idx;
+    func_00060BA0(self);
+    func_00079EC8(self);
+    if (self->scroll != 0) {
+        func_0007F134((int)self->scroll, self->scrollPos);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078838", func_000794FC);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_000610A4(char *, float *);
+extern "C" void func_000679A4(void *, float, float, int);
+
+struct PhListLayout_600A4 {
+    void *vptr;
+    u8 pad4[0x330 - 0x4];
+    u8 unk330;
+    u8 pad331[7];
+    s32 itemNum;
+    s32 maxShow;
+    s32 showNum;
+    s32 unk344;
+    s32 unk348;
+    s32 topIdx;
+    s32 unk350;
+    float scrollPos;
+    float animStart;
+    float animEnd;
+    u8 pad360[0x6B4 - 0x360];
+    void *scroll;
+};
+
+extern "C" s32 func_000600A4(PhListLayout_600A4 *self, s32 idx) {
+    if (self->unk330 == 0) {
+        return -1;
+    }
+    if (idx < 0 || self->itemNum - self->showNum < idx) {
+        return -1;
+    }
+    self->topIdx = idx;
+    self->animStart = self->scrollPos;
+    self->animEnd = (float)idx;
+    ((void (*)(void *, int, int, void *, int, float, float))scePaf_DDA68BE8)(self, 0x100000A, 0, (void *)func_000610A4, 0, 200.0f, 0.0f);
+    func_00079EC8(self);
+    if (self->scroll != 0) {
+        func_000679A4(self->scroll, self->animEnd, 200.0f, 0);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078838", func_000600A4);
+#endif
 
 void paf::PhList::Redraw() {
     struct Unk_scePaf_44EB8C62_0 *arg0 = (struct Unk_scePaf_44EB8C62_0 *) this;
@@ -114,17 +318,300 @@ void paf::PhList::Redraw() {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void _ZN3paf7PhEventC1Ejjjiiii(void *, u32, u32, u32, int, int, int, int);
+
+struct PhListRow_796DC {
+    paf::PhWidget **data;
+    u32 count;
+    u32 cap;
+    u32 unkC;
+    paf::PhWidget *&operator[](u32 j) { return data[j]; }
+};
+
+struct PhListVec_796DC {
+    PhListRow_796DC *data;
+    u32 count;
+    u32 cap;
+    u32 unkC;
+    PhListRow_796DC &operator[](u32 i) { return data[i]; }
+};
+
+struct PhListLayout_796DC {
+    void *vptr;
+    u8 pad4[0x334 - 0x4];
+    float rowH;
+    s32 itemNum;
+    s32 maxShow;
+    u8 pad340[0x6B8 - 0x340];
+    PhListVec_796DC rows;
+};
+
+struct EvBox_796DC {
+    void *vptr;
+    u32 f4;
+    u32 f8;
+    s32 fC;
+    u32 f10, f14, f18, f1C;
+    EvBox_796DC(u32 a, u32 b, u32 c, int d, int e, int f, int g) {
+        _ZN3paf7PhEventC1Ejjjiiii(this, a, b, c, d, e, f, g);
+    }
+    ~EvBox_796DC() {
+        vptr = &D_000D1940;
+    }
+};
+
+extern "C" void func_000796DC(PhListLayout_796DC *self, s32 from, s32 to) {
+    for (s32 i = from; i <= to; i++) {
+        if (i < 0 || i >= self->itemNum) {
+            continue;
+        }
+        s32 row = i % (self->maxShow + 1);
+        float y = -self->rowH * (float)i;
+        EvBox_796DC ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+        for (u32 j = 0; j < self->rows[row].count; j++) {
+            paf::PhWidget *w = self->rows[row][j];
+            vec4 pos;
+            pos.x = 0.0f;
+            pos.y = y;
+            pos.z = 0.0f;
+            pos.w = 1.0f;
+            w->SetPos_ontimer(pos, 0);
+            _ZN3paf9PhHandler11KillTimerCBEi((int)w, 0x1000001);
+            paf::PhWidget *w2 = self->rows[row][j];
+            *(u8 *)((char *)w2 + 0x1FE) = 1;
+            *(u8 *)((char *)w2 + 0x1FF) = 1;
+            w2->UpdateCameras();
+        }
+        ev.fC = i;
+        ((paf::PhHandler *)self)->DoCallBack(0x80001, (paf::PhEvent *)&ev);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078838", func_000796DC);
+#endif
 
+#if FW_VERSION == 100
+extern u32 D_000D87F4;
+
+struct PhLabelVtbl_798A0 {
+    void *pad[0x74 / 4];
+    void (*v74)(void *, int, const vec4 &);
+    void *pad78[(0xB0 - 0x78) / 4];
+    void (*vB0)(void *, void *, int);
+};
+
+struct PhLabel_798A0 {
+    PhLabelVtbl_798A0 *vptr;
+};
+
+struct PhListRow_798A0 {
+    PhLabel_798A0 **data;
+    u32 count;
+    u32 cap;
+    u32 unkC;
+    PhLabel_798A0 *&operator[](u32 j) { return data[j]; }
+};
+
+struct PhListVec_798A0 {
+    PhListRow_798A0 *data;
+    u32 count;
+    u32 cap;
+    u32 unkC;
+    PhListRow_798A0 &operator[](u32 i) { return data[i]; }
+};
+
+struct PhListLayout_798A0 {
+    void *vptr;
+    u8 pad4[0x334 - 0x4];
+    float rowH;
+    s32 itemNum;
+    s32 maxShow;
+    u8 pad340[0x6B8 - 0x340];
+    PhListVec_798A0 rows;
+};
+
+struct WStr_798A0 {
+    void *vptr;
+    u32 f4;
+    u32 pad[6];
+    WStr_798A0(void *s) {
+        vptr = &D_000E6034;
+        f4 = 0;
+        func_000340C4((int)this, (int)s);
+    }
+    ~WStr_798A0() {
+        ((void (*)(void *))func_0000A8F8)(this);
+    }
+};
+
+extern "C" void func_000798A0(PhListLayout_798A0 *self, s32 from, s32 to) {
+    for (s32 i = from; i <= to; i++) {
+        if (i < 0 || i >= self->itemNum) {
+            continue;
+        }
+        s32 row = i % (self->maxShow + 1);
+        EvBox_796DC ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+        for (u32 j = 0; j < self->rows[row].count; j++) {
+            PhLabel_798A0 *w = self->rows[row][j];
+            *(u8 *)((char *)w + 0x1FE) = 0;
+            *(u8 *)((char *)w + 0x1FF) = 0;
+            ((paf::PhWidget *)w)->UpdateCameras();
+            vec4 col;
+            col.x = 0.0f;
+            col.y = 0.0f;
+            col.z = 0.0f;
+            col.w = 1.0f;
+            PhLabel_798A0 *w2 = self->rows[row][j];
+            w2->vptr->v74(w2, 0x12, col);
+            PhLabel_798A0 *w3 = self->rows[row][j];
+            {
+                WStr_798A0 empty(&D_000D87F4);
+                w3->vptr->vB0(w3, &empty, 0);
+            }
+            _ZN3paf11PhLabelText14ReleaseSurfaceEv((Unk_scePaf_6E1B5B50_0 *)self->rows[row][j]);
+        }
+        ev.fC = i;
+        ((paf::PhHandler *)self)->DoCallBack(0x80002, (paf::PhEvent *)&ev);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078838", func_000798A0);
+#endif
 
+#if FW_VERSION == 100
+struct PhItemVtbl_607D4 {
+    void *pad[0x70 / 4];
+    void (*v70)(void *, int, float);
+};
+
+struct PhItem_607D4 {
+    PhItemVtbl_607D4 *vptr;
+};
+
+struct PhListRow_607D4 {
+    PhItem_607D4 **data;
+    u32 count;
+    u32 cap;
+    u32 unkC;
+    PhItem_607D4 *&operator[](u32 j) { return data[j]; }
+};
+
+struct PhListVec_607D4 {
+    PhListRow_607D4 *data;
+    u32 count;
+    u32 cap;
+    u32 unkC;
+    PhListRow_607D4 &operator[](u32 i) { return data[i]; }
+};
+
+struct PhListLayout_607D4 {
+    void *vptr;
+    u8 pad4[0x338 - 0x4];
+    s32 itemNum;
+    s32 maxShow;
+    u8 pad340[0x6B8 - 0x340];
+    PhListVec_607D4 rows;
+};
+
+extern "C" void func_000607D4(PhListLayout_607D4 *self, s32 idx, float f) {
+    if (idx < 0 || idx >= self->itemNum) {
+        return;
+    }
+    s32 row = idx % (self->maxShow + 1);
+    for (u32 j = 0; j < self->rows[row].count; j++) {
+        PhItem_607D4 *it = self->rows[row][j];
+        it->vptr->v70(it, 0x14, f);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078838", func_000607D4);
+#endif
 
+#if FW_VERSION == 100
+struct PhListLayout_60BA0 {
+    void *vptr;
+    u8 pad4[0x334 - 0x4];
+    float rowH;
+    s32 itemNum;
+    s32 maxShow;
+    s32 showNum;
+    u8 pad344[0x354 - 0x344];
+    float scrollPos;
+    u8 pad358[0x360 - 0x358];
+    u32 flags;
+    u8 pad364[0x6B0 - 0x364];
+    paf::PhWidget *unk6B0;
+};
+
+extern "C" void func_00060BA0(void *arg0) {
+    PhListLayout_60BA0 *self = (PhListLayout_60BA0 *)arg0;
+    u32 flags = self->flags;
+    float y;
+    if (flags & 0x20) {
+        y = self->rowH * (self->scrollPos + (float)self->maxShow - 1.0f);
+    } else if (flags & 0x10) {
+        y = self->rowH * self->scrollPos;
+    } else {
+        y = self->rowH * (self->scrollPos + (float)(self->maxShow - 1) * 0.5f);
+    }
+    paf::PhWidget *w = self->unk6B0;
+    vec4 pos;
+    pos.x = 0.0f;
+    pos.y = y;
+    pos.z = 0.0f;
+    pos.w = 1.0f;
+    w->SetPos_ontimer(pos, 0);
+    _ZN3paf9PhHandler11KillTimerCBEi((int)w, 0x1000001);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078838", func_00060BA0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078838", func_00060D24);
 
+#if FW_VERSION == 100
+struct PhListLayout_79EC8 {
+    void *vptr;
+    u8 pad4[0x338 - 0x4];
+    s32 itemNum;
+    s32 maxShow;
+    s32 showNum;
+    s32 unk344;
+    s32 unk348;
+    s32 topIdx;
+    u8 pad350[0x3B0 - 0x350];
+    u8 arrow0[0xC0];
+    u8 arrow1[0xC0];
+    u8 arrow2[0xC0];
+    u8 arrow3[0xC0];
+    u8 pad6B0[4];
+    void *scroll;
+};
+
+extern "C" void func_00079EC8(void *arg0) {
+    PhListLayout_79EC8 *self = (PhListLayout_79EC8 *)arg0;
+    if (self->scroll != 0) {
+        return;
+    }
+    if (self->topIdx > 0) {
+        func_000551B8((int)self->arrow0, 0xD, 1);
+        func_000551B8((int)self->arrow1, 0xD, 1);
+    } else {
+        func_000551B8((int)self->arrow0, 0xD, 0);
+        func_000551B8((int)self->arrow1, 0xD, 0);
+    }
+    if (self->topIdx < self->itemNum - self->maxShow) {
+        func_000551B8((int)self->arrow2, 0xD, 1);
+        func_000551B8((int)self->arrow3, 0xD, 1);
+    } else {
+        func_000551B8((int)self->arrow2, 0xD, 0);
+        func_000551B8((int)self->arrow3, 0xD, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078838", func_00079EC8);
+#endif
 
 extern const float D_000D8884;
 

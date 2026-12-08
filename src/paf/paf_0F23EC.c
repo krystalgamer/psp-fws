@@ -189,7 +189,32 @@ void paf::PhText::SetPrivateSurfacePool(paf::SurfacePool* cxxp1) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_00093514(int, float);
+extern "C" void func_00093450(int, float);
+
+void paf::PhText::SetVScroll(paf::PhScroll *scroll) {
+    *(paf::PhScroll **)((char *)this + 0x330) = scroll;
+    if (scroll == 0) {
+        return;
+    }
+    float step = ((float (*)(int))func_00106ABC)(*(int *)((char *)this + 0x1E8));
+    ((s32 (*)(int, float))func_000935D8)((int)scroll, step);
+    if (*(u8 *)((char *)this + 0x334) == 0) {
+        u32 total = ((u32 (*)(int))func_00106B34)(*(int *)((char *)this + 0x1E8));
+        if (*(u8 *)((char *)this + 0x335) == 0) {
+            float vis = ((float (*)(void *))func_00106C98)(*(void **)((char *)this + 0x1E8));
+            if ((float)total < vis) {
+                vis = (float)total;
+            }
+            func_00093514(*(int *)((char *)this + 0x330), vis);
+        }
+        func_00093450(*(int *)((char *)this + 0x330), (float)total);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F23EC", _ZN3paf6PhText10SetVScrollEPNS_8PhScrollE);
+#endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0F23EC", func_000F0848);

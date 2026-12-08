@@ -1,6 +1,6 @@
 /* lang: c++ */
 /* compiler[100]: 1.5.1 */
-/* cflags[100]: -O2 */
+/* cflags[100]: -O2 -fno-merge-constants */
 #include "common.h"
 #include "paf_decls.h"
 
@@ -161,7 +161,43 @@ INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E3E90);
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E4064);
 #endif
 
+#if FW_VERSION == 100
+struct Vtbl_E40D0 {
+    void *pad[0x74 / 4];
+    void (*v74)(void *, int, const vec4 *);
+};
+
+struct Sub_E40D0 {
+    Vtbl_E40D0 *vptr;
+};
+
+struct Host_E40D0 {
+    u8 pad0[0x350];
+    u32 flags;
+    u8 pad354[0x670 - 0x354];
+    Sub_E40D0 *sub;
+};
+
+extern "C" void func_000E40D0(Host_E40D0 *self) {
+    float x = 0.0f;
+    u32 f = self->flags;
+    if (f & 1) {
+        x = -17.0f;
+    } else if (f & 2) {
+        x = 17.0f;
+    }
+    vec4 v;
+    v.x = x;
+    v.y = 0.0f;
+    v.z = 0.0f;
+    v.w = 1.0f;
+    Sub_E40D0 *s = self->sub;
+    s->vptr->v74(s, 0x10, &v);
+}
+extern const u32 D_0012E8C4_pad[3] = {0, 0, 0};
+#else
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E40D0);
+#endif
 
 #if FW_VERSION < 270
 void func_0008A1C8(void *arg0) {

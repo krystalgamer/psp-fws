@@ -557,7 +557,32 @@ void func_000CC2D8(struct Unk_func_000CC2D8_0 *arg0, M2C_UNK *arg1) {
     arg0->unkEC = &D_001A4628;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_000C990C(void *, float *, float *);
+extern const double D_00199360;
+
+struct MsgBoxLayout_72FA8 {
+    float unk0;
+    float unk4;
+    u8 pad8[0x24 - 0x8];
+    float unk24;
+    u8 pad28[0xE8 - 0x28];
+    float unkE8;
+    struct Sub { u8 pad[0x1C]; float unk1C; } *unkEC;
+};
+
+void paf::MessageBox::GetSpaceInfo(paf::MessageBox::SpaceInfo *info) {
+    float w, h;
+    func_000C990C(this, &w, &h);
+    MsgBoxLayout_72FA8 *self = (MsgBoxLayout_72FA8 *)this;
+    float *out = (float *)info;
+    out[0] = self->unk0;
+    out[1] = (float)((double)(self->unkE8 - self->unk24) * D_00199360 - (double)self->unkEC->unk1C - (double)h - (double)self->unk4);
+    out[2] = self->unkE8;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_6FCA0", _ZN3paf10MessageBox12GetSpaceInfoEPNS0_9SpaceInfoE);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_100_6FCA0", scePaf_FA05BF7B);
 

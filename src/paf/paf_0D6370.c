@@ -194,7 +194,25 @@ int paf::PhWidget::RemoveChild(int idx) {
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget11RemoveChildEi);
 #endif
 
+#if FW_VERSION == 100
+static inline ChildIt_RC erase_val_RC(ChildVec_RC *v, ChildIt_RC pos) {
+    return func_000C501C(v, pos, pos + 1);
+}
+
+int paf::PhWidget::RemoveChild(const paf::PhWidget *child) {
+    PhW_RC *w = (PhW_RC *) this;
+    for (ChildIt_RC it = w->children.begin(); it != w->children.end(); it++) {
+        if (*it == child) {
+            erase_val_RC(&w->children, it);
+            UpdateCameras();
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget11RemoveChildEPKS0_);
+#endif
 
 void paf::PhWidget::RegistChild(paf::PhWidget *child) {
     func_000C5108((u8 *) this + 0x1D8, &child);
@@ -296,7 +314,19 @@ void paf::PhWidget::DrawThis() {
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget8DrawThisEv);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0006FCA0(paf::PhWidget *);
+
+extern "C" void func_000D78D4(paf::PhWidget *self) {
+    func_0006FCA0(self);
+    PhW_RC *w = (PhW_RC *)self;
+    for (ChildIt_RC it = w->children.begin(); it != w->children.end(); it++) {
+        func_000D78D4(*it);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D78D4);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000800B4);
@@ -448,7 +478,54 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget14SetRot_ontimerERK4vec4P
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D8138);
 
+#if FW_VERSION == 100
+extern "C" void func_00118A84(vec4 *, void *);
+extern "C" void func_0011B438(vec4 *, vec4 *, void *);
+extern "C" void func_0011BC8C(void *, void *);
+extern "C" void func_0011BB28(void *, void *);
+
+static inline vec4 qmul_7E88C(const vec4 &a, const vec4 &b) {
+    vec4 r;
+    func_0011B438(&r, (vec4 *)&a, (void *)&b);
+    return r;
+}
+
+vec4 paf::PhWidget::GetRot(paf::PhWidget *ref, const vec4 &v, int mode) {
+    vec4 res;
+    if (ref != 0) {
+        func_000D8A74(this);
+        func_000D8A74(ref);
+        vec4 qref;
+        func_00118A84(&qref, (char *)ref + 0x250);
+        qref.w = -qref.w;
+        switch (mode) {
+        case 1: {
+            vec4 q = qmul_7E88C(qref, *(vec4 *)((char *)this + 0x250));
+            func_0011BB28(&res, &q);
+            return res;
+        }
+        case 0:
+        default: {
+            vec4 q = qmul_7E88C(qref, *(vec4 *)((char *)this + 0x250));
+            func_0011BC8C(&res, &q);
+            return res;
+        }
+        }
+    } else {
+        switch (mode) {
+        case 1:
+            func_0011BB28(&res, (char *)this + 0x240);
+            return res;
+        case 0:
+        default:
+            func_0011BC8C(&res, (char *)this + 0x240);
+            return res;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget6GetRotEPS0_RK4vec4i);
+#endif
 
 #if FW_VERSION == 100
 struct ObjD82A0 { u8 pad[0x240]; vec4 f240; u8 f250[0x40]; };
