@@ -239,7 +239,70 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_0000024C_v152);
 INCLUDE_ASM("nonmatchings/dialogmain", func_0000024C_v150);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_0000024C(void) {
+    DmRegDir reg;
+    s32 dateFmt;
+    s32 timeFmt;
+    s32 ret;
+
+    sceVshCommonUtil_2ACAD845(&reg, "/CONFIG/DATE");
+    dateFmt = 0;
+    timeFmt = 0;
+    ret = sceVshCommonUtil_63FFE887(&reg, "date_format", &dateFmt);
+    if (ret != 0) {
+        sce_paf_private_printf("registry_access returned %d\n", ret);
+    }
+    ret = sceVshCommonUtil_63FFE887(&reg, "time_format", &timeFmt);
+    if (ret != 0) {
+        sce_paf_private_printf("registry_access returned %d\n", ret);
+    }
+    vsh::SetDateTimeDisplayType(dateFmt, timeFmt);
+    sceVshCommonUtil_98E57F6D(&reg);
+
+    paf::Framework::InitParam param;
+    param.unk0 = 1;
+    param.unk18 = 0;
+    param.unk14 = D_00008904->fontThread;
+    param.unk1C = 0;
+    param.unk34 = 5;
+    param.unk38 = 5;
+    param.unk40 = D_00008904->accessThread;
+
+    switch (D_00008900) {
+        case 2:
+            param.unk8 = 0x40000;
+            param.unkC = 0x10000;
+            break;
+        case 1:
+            param.unk8 = 0xA0000;
+            param.unkC = 0x40000;
+            break;
+        case 3:
+            param.unk8 = 0x40000;
+            param.unkC = 0x20000;
+            break;
+        case 4:
+            param.unk8 = 0x59C00;
+            param.unkC = 0x40000;
+            break;
+        case 5:
+            param.unk8 = 0x40000;
+            param.unkC = 0x40000;
+            break;
+        case 6:
+            param.unk8 = 0x57800;
+            param.unkC = 0x20000;
+            break;
+    }
+
+    param.unk10 = 1;
+    D_000080C0 = new paf::Framework(param);
+    scePaf_78219D10((void *)sceUtilityDialogLoadModule);
+    InputDevice_PspPad_SetKeyAssign(D_00008904->buttonSwap != 0);
+    InputDevice_PspPad_SetDigitalHandler(func_0000010C);
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_0000024C);
 #endif
 

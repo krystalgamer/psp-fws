@@ -488,7 +488,78 @@ s32 func_00005838(s32 n) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct BmpHeader {
+    u16 bfType;
+    u32 bfSize;
+    u16 bfReserved1;
+    u16 bfReserved2;
+    u32 bfOffBits;
+    u32 biSize;
+    s32 biWidth;
+    s32 biHeight;
+    u16 biPlanes;
+    u16 biBitCount;
+    u32 biCompression;
+    u32 biSizeImage;
+    s32 biXPelsPerMeter;
+    s32 biYPelsPerMeter;
+    u32 biClrUsed;
+    u32 biClrImportant;
+} __attribute__((packed));
+
+s32 func_00005874(s32 path, s32 width, s32 height, s32 pixels) {
+    void *fp = sce_paf_private_fopen((const char *) path, "wb");
+    if (fp == 0) {
+        return -1;
+    }
+    s32 pad = func_00005838(width);
+    s32 img_size = (width * 3 + pad) * height;
+
+    BmpHeader hdr;
+    hdr.bfType = 0x4D42;
+    hdr.bfSize = img_size + 0x36;
+    hdr.bfReserved1 = 0;
+    hdr.bfReserved2 = 0;
+    hdr.bfOffBits = 0x36;
+    hdr.biSize = 0x28;
+    hdr.biWidth = width;
+    hdr.biHeight = height;
+    hdr.biPlanes = 1;
+    hdr.biBitCount = 24;
+    hdr.biCompression = 0;
+    hdr.biSizeImage = img_size;
+    hdr.biXPelsPerMeter = 0;
+    hdr.biYPelsPerMeter = 0;
+    hdr.biClrUsed = 0;
+    hdr.biClrImportant = 0;
+
+    sce_paf_private_fwrite(&hdr, 0x36, 1, fp);
+
+    u8 *buf = new u8[img_size];
+    const u8 *src = (const u8 *) pixels;
+    u8 *dst = buf;
+    for (s32 y = height - 1; y >= 0; y--) {
+        for (s32 x = 0; x < width; x++) {
+            const u8 *p = &src[(y * width + x) * 4];
+            dst[x * 3 + 0] = p[2];
+            dst[x * 3 + 1] = p[1];
+            dst[x * 3 + 2] = p[0];
+        }
+        for (s32 p = 0; p < pad; p++) {
+            dst[width * 3 + p] = 0;
+        }
+        dst += width * 3 + pad;
+    }
+
+    sce_paf_private_fwrite(buf, (width * 3 + pad) * height, 1, fp);
+    delete[] buf;
+    sce_paf_private_fclose(fp);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00005874);
+#endif
 
 void func_000069E0(s32 arg0, paf::Image *img) {
     paf::ImageExtent sz;

@@ -309,9 +309,62 @@ DmMode func_000020AC(const DmMode *m, void (*cb)(s32, s32), s32 arg) {
 
 INCLUDE_ASM("nonmatchings/dialogmain_001BE8", func_00002170);
 
+#if FW_VERSION == 100
+s32 func_000024B0(DmJob *job) {
+    if (job->unk0) {
+        job->a = (s32) paf::Image::Open(D_00008A54, 0, (paf::ImageFormat) 0, 0, 0);
+    }
+    paf::Image *img = (paf::Image *) job->a;
+    if (img == 0) {
+        sce_paf_private_printf(D_00007374);
+        return (s32) 0x80108101;
+    }
+    paf::ImageExtent sz;
+    paf::ImageExtent ext = img->GetSize();
+    sz = ext;
+    if ((float) sz.w / 480.0f > (float) sz.h / 272.0f) {
+        if (sz.w >= 480) {
+            s32 h = sz.h * 480 / sz.w;
+            ext.w = 480;
+            ext.h = h;
+            img->SetExtent(ext, (paf::OpResizeType) 0);
+        } else {
+            ext.w = sz.w;
+            ext.h = sz.h;
+            img->SetExtent(ext, (paf::OpResizeType) 0);
+        }
+    } else {
+        if (sz.h >= 272) {
+            s32 w = sz.w * 272 / sz.h;
+            ext.h = 272;
+            ext.w = w;
+            img->SetExtent(ext, (paf::OpResizeType) 0);
+        } else {
+            ext.w = sz.w;
+            ext.h = sz.h;
+            img->SetExtent(ext, (paf::OpResizeType) 0);
+        }
+    }
+    paf::ImageBuffer buf = img->ToBuffer(true);
+    if (!job->unk0) {
+        func_000069E0((s32) D_00008A54, img);
+    }
+    if (job->unk1) {
+        DmRegDir reg;
+        sceVshCommonUtil_2ACAD845(&reg, D_00007394);
+        s32 ret = sceVshCommonUtil_28B6AD3B(&reg, D_000073A8, 1);
+        if (ret != 0) {
+            sce_paf_private_printf(D_000073B4, ret);
+        }
+        sceVshCommonUtil_98E57F6D(&reg);
+    }
+    return 0;
+}
+#else
 INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00007974);
 
 INCLUDE_ASM("nonmatchings/dialogmain_001BE8", func_000024B0);
+#endif
 
 INCLUDE_ASM("nonmatchings/dialogmain_001BE8", func_000026A4);
 
@@ -831,7 +884,53 @@ void func_000049BC(void) {
 
 }
 
+#if FW_VERSION == 100
+void func_000049C4(paf::View *view) {
+    D_00008940_v100 = view;
+    view->SetEventHandler(D_00008998_v100);
+    view->SetInterface(1, D_00007FBC);
+    D_0000894C = (int) DmViewGetArg(view, D_000090D8);
+    paf::SetFormatStringCallback((const wchar_t *(*)(wchar_t)) func_00004BFC);
+    if (D_0000894C == 0) {
+        paf::View::InitParam param;
+        func_000011EC(&param.name, D_000078C4);
+        func_000011EC(&param.module, D_000090E4);
+        param.unk18 = (void (*)(void)) func_00004F48;
+        param.unk1C = (s32) func_00004604;
+        param.unk20 = func_00004650;
+        func_000011EC(&param.rco, D_000078E8);
+        param.unk34 = 0xFD;
+        param.unk3C = *(void **) ((u8 *) D_00008940_v100 + 0x1B4);
+        param.unk4C = 0xC;
+        paf::View::Load(param, 0);
+    } else {
+        paf::PhAppear::ShadowRender()->SetStyle(6, 3);
+    }
+    {
+        paf::View::InitParam param;
+        func_000011EC(&param.name, D_000090F4);
+        func_000011EC(&param.module, D_000090E4);
+        param.unk18 = (void (*)(void)) func_00004658;
+        param.unk1C = (s32) func_00004680;
+        param.unk20 = func_000049BC;
+        func_000011EC(&param.rco, D_00009108);
+        param.unk34 = 2;
+        param.unk3C = *(void **) ((u8 *) D_00008940_v100 + 0x1B4);
+        if (D_0000894C == 0) {
+            param.unk4C = 0xC;
+        } else {
+            param.unk4C = 4;
+        }
+        paf::View::Load(param, 0);
+    }
+    D_00008950.mode = (int) DmViewGetArg(view, D_00009134);
+    func_0000230C();
+    D_00008950.sub = 0;
+    D_00008964 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/dialogmain_001BE8", func_000049C4);
+#endif
 
 void func_00004C64(void) {
 
