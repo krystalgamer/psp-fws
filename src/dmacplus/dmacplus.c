@@ -409,7 +409,35 @@ s32 sceDmacplusLcdcGetFormat(s32 *arg0, s32 *arg1, s32 *arg2) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 sceDmacplusLcdcEnable(void) {
+    s32 prev = (*(SceDmacplusLcdcState *)&D_00002F40).enabled;
+    s32 intr;
+    u32 base;
+
+    if (prev != 0 && (*(SceDmacplusLcdcState *)&D_00002F40).suspended == 0) {
+        return prev;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    base = (*(SceDmacplusLcdcState *)&D_00002F40).baseAddr;
+    (*(SceDmacplusLcdcState *)&D_00002F40).enabled = 1;
+    (*(SceDmacplusLcdcState *)&D_00002F40).suspended = 0;
+    if (base == 0) {
+        *(volatile u32 *)0xBC800100 = __builtin_allegrex_ext((u32)D_00002F80, 0, 29);
+        *(volatile u32 *)0xBC80010C = 0;
+    } else if (__builtin_allegrex_ext(base, 14, 15) == 4 && ((0x35 >> __builtin_allegrex_ext(base, 29, 3)) & 1)) {
+        *(volatile u32 *)0xBC800100 = __builtin_allegrex_ext(base, 0, 29);
+        *(volatile u32 *)0xBC80010C = 0;
+    } else {
+        *(volatile u32 *)0xBC80010C = (*(SceDmacplusLcdcState *)&D_00002F40).bufferWidth;
+    }
+    *(volatile u32 *)0xBC800110 |= 1;
+    sceKernelCpuResumeIntrWithSync(intr);
+    return prev;
+}
+#else
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusLcdcEnable);
+#endif
 
 s32 sceDmacplusLcdcEnd(void) {
     s32 temp_s0;
