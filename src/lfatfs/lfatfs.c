@@ -7453,7 +7453,48 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_0000BD64);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/lfatfs", WriteLogicalPageWithCache);
+extern const char D_0000D14C[];
+extern const char D_0000D27C[];
+
+static inline u16 LpnToLbn(LFlashDev *dev, u32 lpn) {
+    if (lpn < dev->totalPages) {
+        return lpn / dev->pagesPerBlock;
+    }
+    Kprintf(D_0000D14C, D_0000D27C, lpn, dev->pagesPerBlock);
+    return 0xFFFF;
+}
+
+s32 WriteLogicalPageWithCache(LFlashDev *dev, u32 lpn, u8 *buf) {
+    s32 ret = 0;
+    u16 lbn = LpnToLbn(dev, lpn);
+
+    if (lbn == 0xFFFF) {
+        Kprintf("lflash.c:%s:LpnToLbn failed\n", "WriteLogicalPageWithCache");
+        return 0x80270001;
+    }
+    if (dev->cacheLbn != lbn) {
+        u16 pbn;
+        func_00008C9C(dev);
+        pbn = LbnToPbn(dev, lbn);
+        if (pbn == 0xFFFF) {
+            Kprintf("lflash.c:%s:LbnToPbn failed: lbn=0x%08x\n", "WriteLogicalPageWithCache", lbn);
+            return 0x80270001;
+        }
+        ret = ReadPhysicalBlock(dev, pbn);
+        if (ret < 0) {
+            Kprintf("lflash.c:%s:ReadPhysicalBlock failed: 0x%08x\n", "WriteLogicalPageWithCache", ret);
+        } else {
+            dev->cacheLbn = lbn;
+            dev->cachePbn = pbn;
+        }
+        if (ret < 0) {
+            Kprintf("lflash.c:%s:Cannot update write cache\n", "WriteLogicalPageWithCache");
+            return ret;
+        }
+    }
+    LFlashBlockBufferWritePage(dev, lpn % dev->pagesPerBlock, buf);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 151

@@ -116,7 +116,9 @@ struct LFlashDev {
     u32 pageSize; /* 0x18C */
     s32 pageShift; /* 0x190 */
     u32 pagesPerBlock; /* 0x194 */
-    u8 pad198[0x14];
+    u8 pad198[0xC];
+    u32 totalPages; /* 0x1A4 */
+    u32 unk1A8;
     u32 nSegments; /* 0x1AC */
     LFlashSegment *segments; /* 0x1B0 */
     s32 unk1B4; /* 0x1B4 */
@@ -125,6 +127,8 @@ struct LFlashDev {
     u8 pad1C0[0xC];
     SceUID heapId; /* 0x1CC (1.00: D_0000D984) */
     SceUID semaId; /* 0x1D0 */
+    u16 cacheLbn; /* 0x1D4 */
+    u16 cachePbn; /* 0x1D6 */
 };
 
 typedef struct LFlashPart LFlashPart;
