@@ -21,7 +21,25 @@ s32 func_0003F8BC(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_0003F8E0);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00034250(void *a0, void *a1, u16 *out_type, u8 **out_ptr, u32 *out_size) {
+    u8 *buf = 0;
+    s32 r = func_0004051C((s32 *)a0, (s32)a1, 0x1000, 0, (s32)&buf);
+    if (r == 0) {
+        u16 t = (buf[1] << 8) | buf[0];
+        *out_ptr = buf + 8;
+        *out_type = t;
+        *out_size = (buf[7] << 24) | ((buf[6] << 16) | ((buf[5] << 8) | buf[4]));
+        return 0;
+    }
+    *out_type = 0;
+    *out_ptr = 0;
+    *out_size = 0;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00034250);
+#endif
 
 s32 func_0003FA44(s32 *arg0, s32 name, s32 *out) {
     return func_0004051C(arg0, (s32) name, 0x600, (s32) out, 0);
@@ -297,7 +315,43 @@ INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_0003594C);
 
 INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00035B2C);
 
+#if FW_VERSION == 100
+struct H_35D24 { u32 f00, f04, f08; void *f0C; };
+extern "C" s32 func_00035F3C(void *, u32, u32, void **, u32 *, u32 *, u32 *);
+extern "C" s32 func_00035D24(void *a0, u32 a1, u32 a2, void **out_h, u32 *out_sz) {
+    s32 err = -999;
+    void *v0;
+    u32 v4, v8, vC;
+    if (a1 >= 2) goto fail;
+    if (a2 >= 2) goto fail;
+    {
+        s32 r = func_00035F3C(a0, a1, a2, &v0, &v4, &v8, &vC);
+        if (r != 0) {
+            err = r;
+            goto fail;
+        }
+        r = ((s32 (*)(void *))func_00041960)(v0);
+        if (r != 0) {
+            err = r;
+            goto fail;
+        }
+        H_35D24 *h = (H_35D24 *) sce_paf_private_malloc(0x10);
+        h->f00 = a1;
+        h->f04 = v8;
+        h->f08 = vC;
+        h->f0C = v0;
+        *out_sz = v4;
+        *out_h = h;
+        return 0;
+    }
+fail:
+    *out_h = 0;
+    *out_sz = 0;
+    return err;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00035D24);
+#endif
 
 extern "C" s32 func_00035DEC(void *arg0) {
     void *p = M2C_FIELD(arg0, void **, 0xC);
