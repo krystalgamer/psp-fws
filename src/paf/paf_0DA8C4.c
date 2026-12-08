@@ -912,7 +912,35 @@ extern "C" s32 func_000DCDD8(u8 *self, s32 a, s32 b) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DCDD8);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00083920(void *);
+
+struct PhClockLayout_83720 {
+    u8 pad0[0x330];
+    s32 unk330;
+    u8 pad334[0x35C - 0x334];
+    s32 unk35C;
+    u8 pad360[0x37C - 0x360];
+    paf::PhClock::datetime_t dt;
+};
+
+s32 paf::PhClock::SetTime(const paf::PhClock::datetime_t &dt) {
+    PhClockLayout_83720 *self = (PhClockLayout_83720 *)this;
+    s32 ret = -1;
+    if (self->unk330 != 0 && self->unk35C == 0) {
+        if (self->dt.year == dt.year && self->dt.month == dt.month && self->dt.day == dt.day &&
+            self->dt.hour == dt.hour && self->dt.min == dt.min && self->dt.sec == dt.sec) {
+            ret = 0;
+        } else {
+            self->dt = dt;
+            ret = func_00083920(this);
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf7PhClock7SetTimeERKNS0_10datetime_tE);
+#endif
 
 #if FW_VERSION == 100
 int paf::PhClock::GetTime(paf::PhClock::datetime_t &out) {

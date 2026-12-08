@@ -2361,7 +2361,31 @@ extern "C" void func_00040148(char *t) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040148);
 #endif
 
+#if FW_VERSION == 100
+struct IgnoreTimer_58378 {
+    virtual ~IgnoreTimer_58378();
+};
+
+int paf::PhDispatcher::SetEventIgnore(int mask, float time, bool flag) {
+    IgnoreTimer_58378 *t = *(IgnoreTimer_58378 **)((char *)this + 0x1C8);
+    if (__builtin_expect(t != 0, 0)) {
+        delete t;
+        *(IgnoreTimer_58378 **)((char *)this + 0x1C8) = 0;
+    }
+    if (time > 0.0f) {
+        void **nt = (void **)::operator new(0x24);
+        nt[0] = &D_000D7F58;
+        nt[7] = 0;
+        ((void (*)(void *, s32, float, float))func_000515D4)(nt, 0, time, 0.0f);
+        *(void **)((char *)this + 0x1C8) = nt;
+    }
+    int old = *(int *)((char *)this + 0x1C4);
+    *(u32 *)((char *)this + 0x1C4) = flag ? (mask | 0x10000) : mask;
+    return old;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf12PhDispatcher14SetEventIgnoreEifb);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D75B0);
 
@@ -2399,7 +2423,45 @@ extern "C" s32 func_0004028C(s32 a0) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004028C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void *func_00040514(void *, s32, s32, s32);
+extern "C" void func_000403DC(void *, void *);
+
+struct FocusObj_584C8 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual s32 v4(paf::PhEvent *);
+};
+
+int paf::PhDispatcher::EventExec(paf::PhEvent *ev) {
+    if (ev == 0) {
+        return -1;
+    }
+    FocusObj_584C8 *f = *(FocusObj_584C8 **)((char *)this + 0x1B0);
+    if (f == 0) {
+        void *n = func_00040514(this, 0, 0, 0);
+        func_000403DC(this, n);
+        f = *(FocusObj_584C8 **)((char *)this + 0x1B0);
+    }
+    u16 evType = *(u16 *)((char *)ev + 4);
+    u32 mask = *(u32 *)((char *)this + 0x1C4);
+    bool ignored = ((evType & mask) & 0xFFF0) != 0;
+    s32 res = 0;
+    if (f != 0 && ((*(u32 *)((char *)this + 0x10) >> 4) & 1) == 0) {
+        if (!ignored || !(mask & 0x10000)) {
+            res = f->v4(ev);
+        }
+    }
+    if (!ignored) {
+        res = ((s32 (*)(void *, paf::PhEvent *))func_00042E4C)(this, ev);
+    }
+    return res;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf12PhDispatcher9EventExecEPNS_7PhEventE);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000403DC);
 

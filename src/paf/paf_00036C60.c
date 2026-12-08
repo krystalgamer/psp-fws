@@ -126,7 +126,62 @@ void paf::Image::OpenGIM(void* cxxp1, unsigned int cxxp2) {
 
 INCLUDE_ASM("nonmatchings/paf_00036C60", func_00042800);
 
+#if FW_VERSION == 100
+struct ImgDecoder_Load {
+    virtual void v0();
+    virtual int v1(void *, void *, void *, bool, void *, void *);
+};
+
+struct ImgBuf_Load {
+    u32 unk0;
+    u32 unk4;
+    s32 w;
+    s32 h;
+    u8 unk10;
+    u8 unk11;
+    u8 unk12;
+    u8 unk13;
+};
+
+struct ImgAttr_Load {
+    paf::ImageExtent extent;
+    paf::ImageExtent origExtent;
+    paf::ImageRect clip;
+    paf::ImageRect subRect;
+};
+
+int paf::Image::Load(bool flag) {
+    ImgDecoder_Load *dec = *(ImgDecoder_Load **)this;
+    if (dec == 0) {
+        return 0;
+    }
+    ImgAttr_Load *attr = (ImgAttr_Load *)((char *)this + 0x2C);
+    ImageRect r1 = attr->clip;
+    if (r1.w <= 0 || r1.h <= 0) {
+        return 0;
+    }
+    ImageRect r2 = attr->subRect;
+    if (r2.w <= 0 || r2.h <= 0) {
+        return 0;
+    }
+    ImgBuf_Load *b1 = (ImgBuf_Load *)((char *)this + 0x4);
+    if (b1->w * b1->h == 0) {
+        ImgBuf_Load *b2 = (ImgBuf_Load *)((char *)this + 0x18);
+        if (b2->w * b2->h == 0) {
+            return 0;
+        }
+    }
+    if (b1->unk11) {
+        ImgBuf_Load *b2 = (ImgBuf_Load *)((char *)this + 0x18);
+        if (b2->unk11) {
+            return dec->v1(b1, b2, attr, flag, *(void **)((char *)this + 0xA0), *(void **)((char *)this + 0xA4));
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00036C60", _ZN3paf5Image4LoadEb);
+#endif
 
 s32 func_0003738C(void) {
     return 1;

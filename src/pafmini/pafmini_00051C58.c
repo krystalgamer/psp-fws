@@ -1973,7 +1973,35 @@ extern "C" s32 func_0006F568(u8 *self, s32 a, s32 b) {
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006F568);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0006F864(void *);
+
+struct PhClockLayout_6F614 {
+    u8 pad0[0x330];
+    s32 unk330;
+    u8 pad334[0x35C - 0x334];
+    s32 unk35C;
+    u8 pad360[0x37C - 0x360];
+    paf::PhClock::datetime_t dt;
+};
+
+s32 paf::PhClock::SetTime(const paf::PhClock::datetime_t &dt) {
+    PhClockLayout_6F614 *self = (PhClockLayout_6F614 *)this;
+    s32 ret = -1;
+    if (self->unk330 != 0 && self->unk35C == 0) {
+        if (self->dt.year == dt.year && self->dt.month == dt.month && self->dt.day == dt.day &&
+            self->dt.hour == dt.hour && self->dt.min == dt.min && self->dt.sec == dt.sec) {
+            ret = 0;
+        } else {
+            self->dt = dt;
+            ret = func_0006F864(this);
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf7PhClock7SetTimeERKNS0_10datetime_tE);
+#endif
 
 #if FW_VERSION == 100
 s32 paf::PhClock::GetTime(paf::PhClock::datetime_t &out) {

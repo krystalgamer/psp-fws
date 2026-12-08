@@ -3558,17 +3558,27 @@ public:
 namespace paf {
 class PhClock {
 public:
+#if FW_VERSION == 100
+    struct datetime_t { u16 year; u8 month, day, hour, min, sec, pad; };
+    s32 WidgetType();
+    s32 GetTime(datetime_t &);
+    s32 SetTime(datetime_t const &);
+#else
     struct datetime_t { s16 year, month, day, hour; };
     s32 WidgetType();
-#if FW_VERSION == 100
-    s32 GetTime(datetime_t &);
-#else
     void GetTime(datetime_t &);
-#endif
     void SetTime(datetime_t const &);
+#endif
     void SetFormat(int, int);
     void SetShadowRender(paf::PhSRender*);
 };
+#if FW_VERSION == 100
+class PhDispatcher {
+public:
+    int SetEventIgnore(int, float, bool);
+    int EventExec(PhEvent *);
+};
+#endif
 }
 namespace paf {
 class PhHandler {

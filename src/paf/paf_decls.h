@@ -993,10 +993,24 @@ public:
 namespace paf {
 class PhClock {
 public:
+#if FW_VERSION == 100
+    struct datetime_t { u16 year; u8 month, day, hour, min, sec, pad; };
+    s32 WidgetType();
+    int GetTime(paf::PhClock::datetime_t&);
+    s32 SetTime(paf::PhClock::datetime_t const&);
+#else
     s32 WidgetType();
     struct datetime_t { s16 unk0; s16 unk2; s16 unk4; s16 unk6; };
     int GetTime(paf::PhClock::datetime_t&);
+#endif
 };
+#if FW_VERSION == 100
+class PhDispatcher {
+public:
+    int SetEventIgnore(int, float, bool);
+    int EventExec(PhEvent *);
+};
+#endif
 }
 namespace paf {
 class PhHandler {
