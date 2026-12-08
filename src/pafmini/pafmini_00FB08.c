@@ -6157,7 +6157,31 @@ s32 *func_0002B0BC(void) {
     return &D_000FEE80;
 }
 
+#if FW_VERSION == 100
+extern s32 D_000FEE90;
+PSJSValue PSJSObject::ToPrimitive(ToPrimitiveHint hint) const {
+    const PSJSContext &ctx = *context;
+    if (hint == 1) {
+        u16 *cls = ((u16 *(*)(const PSJSObject *))(*(void ***)this)[4])(this);
+        static const u16 close_str[] = { ']', 0 };
+        s32 len = func_0002F038((u16 *)&D_000FEE90) + func_0002F038(cls) + func_0002F038((u16 *)close_str);
+        u16 *buf = (u16 *)PSJS_Malloc((len + 1) * 2);
+        if (buf != 0) {
+            func_0002F05C(buf, (u16 *)&D_000FEE90);
+            func_0002F084(buf, cls);
+            func_0002F084(buf, (u16 *)close_str);
+        }
+        PSJSValue ret(PSJSValueImpl::NewFromPool(ctx, psjsstring(buf)));
+        if (buf != 0) {
+            PSJS_Free(buf);
+        }
+        return ret;
+    }
+    return PSJSValue(PSJSValueImpl::NewFromPool(ctx, (PSJSObject *)this));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", _ZNK10PSJSObject11ToPrimitiveE15ToPrimitiveHint);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_00FB08", D_000FEEA8);
 

@@ -2,7 +2,32 @@
 #include "common.h"
 #include "paf_decls.h"
 
+#if FW_VERSION == 100
+extern s32 D_001703C0;
+extern "C" u16 *func_00031DFC(u16 *, u16 *);
+PSJSValue PSJSObject::ToPrimitive(ToPrimitiveHint hint) const {
+    const PSJSContext &ctx = *context;
+    if (hint == 1) {
+        u16 *cls = ((u16 *(*)(const PSJSObject *))(*(void ***)this)[4])(this);
+        static const u16 close_str[] = { ']', 0 };
+        s32 len = func_00031DB0((u16 *)&D_001703C0) + func_00031DB0(cls) + func_00031DB0((u16 *)close_str);
+        u16 *buf = (u16 *)PSJS_Malloc((len + 1) * 2);
+        if (buf != 0) {
+            func_00031DD4(buf, (u16 *)&D_001703C0);
+            func_00031DFC(buf, cls);
+            func_00031DFC(buf, (u16 *)close_str);
+        }
+        PSJSValue ret(PSJSValueImpl::NewFromPool(ctx, psjsstring(buf)));
+        if (buf != 0) {
+            PSJS_Free(buf);
+        }
+        return ret;
+    }
+    return PSJSValue(PSJSValueImpl::NewFromPool(ctx, (PSJSObject *)this));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02DD14", _ZNK10PSJSObject11ToPrimitiveE15ToPrimitiveHint);
+#endif
 
 #if FW_VERSION < 260
 int PSJSObject::GetAttr(psjsname const &name, PSJSValue *out) const {
