@@ -829,7 +829,27 @@ s32 func_0008F824(struct Unk_func_0008F824_0 *arg0) {
     return var_v0 != 0;
 }
 
+#if FW_VERSION == 100
+extern "C" u8 *func_000AA6B8(u32);
+extern "C" void func_000AB580(void *, void *, s32);
+struct SemaLk_A9C14 {
+    s32 *s;
+    SemaLk_A9C14(s32 *p) : s(p) { sceKernelWaitSema(*s, 1, 0); }
+    ~SemaLk_A9C14() { sceKernelSignalSema(*s, 1); }
+};
+struct S_A9C14 { u8 pad[0x40]; s32 f40; s32 f44; s32 f48; u8 pad2[0x14]; void *f60; };
+void func_000A9C14(void *self_) {
+    S_A9C14 *self = (S_A9C14 *) self_;
+    if (self->f60 != 0) {
+        SemaLk_A9C14 lk((s32 *) func_000AA6B8((u32) self->f60));
+        func_000AB580(&D_000E20E8, self->f60, self->f40 * self->f48);
+        self->f60 = 0;
+        *(bool *) &D_000E20C8 = true;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A9C14);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A9CA4);
 
@@ -1246,7 +1266,29 @@ extern "C" void func_000907CC(char *self, s32 arg) {
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000907CC);
 #endif
 
+#if FW_VERSION == 100
+struct Pool_ABCB0 { u8 pad[0x10]; const char *name; };
+struct Node_ABCB0 { Node_ABCB0 *prev; Node_ABCB0 *next; Pool_ABCB0 *val; };
+struct __attribute__((aligned(16))) It_ABCB0 {
+    Node_ABCB0 *n;
+    It_ABCB0(Node_ABCB0 *x = 0) : n(x) {}
+    Pool_ABCB0 *operator*() const { return n->val; }
+    It_ABCB0 operator++(int) { It_ABCB0 t = *this; n = n->next; return t; }
+    bool operator!=(const It_ABCB0 &o) const { return n != o.n; }
+};
+extern "C" Pool_ABCB0 *func_000ABCB0(const char *name) {
+    It_ABCB0 it;
+    Node_ABCB0 *head = *(Node_ABCB0 **) &D_000E20D8;
+    for (it = It_ABCB0(head->next); it != It_ABCB0(*(Node_ABCB0 **) &D_000E20D8); it++) {
+        if ((*it)->name != 0 && sce_paf_private_strcmp((*it)->name, name) == 0) {
+            return *it;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000ABCB0);
+#endif
 
 #if FW_VERSION == 100
 struct H_00090B6C;

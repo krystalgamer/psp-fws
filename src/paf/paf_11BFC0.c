@@ -574,7 +574,26 @@ s32 func_0011DEA8(struct Unk_func_0011DEA8_0 *arg0) {
     return var_v0 != 0;
 }
 
+#if FW_VERSION == 100
+extern "C" u8 *func_000C516C(u32);
+struct SemaLk_C46C8 {
+    s32 *s;
+    SemaLk_C46C8(s32 *p) : s(p) { sceKernelWaitSema(*s, 1, 0); }
+    ~SemaLk_C46C8() { sceKernelSignalSema(*s, 1); }
+};
+struct S_C46C8 { u8 pad[0x40]; s32 f40; s32 f44; s32 f48; u8 pad2[0x14]; void *f60; };
+extern "C" void func_000C46C8(void *self_) {
+    S_C46C8 *self = (S_C46C8 *) self_;
+    if (self->f60 != 0) {
+        SemaLk_C46C8 lk((s32 *) func_000C516C((u32) self->f60));
+        func_000C6034((s32) &D_001A7DA8, (s32) self->f60, self->f40 * self->f48);
+        self->f60 = 0;
+        *(bool *) &D_001A7D88 = true;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C46C8);
+#endif
 #endif
 
 #if FW_VERSION == 282

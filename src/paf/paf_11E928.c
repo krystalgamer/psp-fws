@@ -562,7 +562,29 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_000CAD3C);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+struct Pool_C6764 { u8 pad[0x10]; const char *name; };
+struct Node_C6764 { Node_C6764 *prev; Node_C6764 *next; Pool_C6764 *val; };
+struct __attribute__((aligned(16))) It_C6764 {
+    Node_C6764 *n;
+    It_C6764(Node_C6764 *x = 0) : n(x) {}
+    Pool_C6764 *operator*() const { return n->val; }
+    It_C6764 operator++(int) { It_C6764 t = *this; n = n->next; return t; }
+    bool operator!=(const It_C6764 &o) const { return n != o.n; }
+};
+extern "C" Pool_C6764 *func_000C6764(const char *name) {
+    It_C6764 it;
+    Node_C6764 *head = *(Node_C6764 **) &D_001A7D98;
+    for (it = It_C6764(head->next); it != It_C6764(*(Node_C6764 **) &D_001A7D98); it++) {
+        if ((*it)->name != 0 && sce_paf_private_strcmp((*it)->name, name) == 0) {
+            return *it;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C6764);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 270

@@ -7726,7 +7726,11 @@ void func_000A91E4(void *arg0);
 void func_000A9A24(void);
 void func_000A9B48(void *arg0);
 void func_000A9B98(void);
+#if FW_VERSION == 100
+void func_000A9C14(void *);
+#else
 void func_000A9C14(void);
+#endif
 void func_000A9C20(void);
 s32 func_000AA1A8(void);
 void func_000AA1C0(void);
