@@ -7196,7 +7196,7 @@ void ***func_00071E74(void ***arg0, struct Unk_func_00071E74_1 *arg1, void **arg
 void ***func_00071EDC(void ***arg0, struct Unk_func_00071EDC_1 *arg1, void **arg2);
 s32 func_00071FA8(void *arg0, s32 *arg1, s32 *arg2);
 s32 func_00072338(char *p, s32 x, s32 k);
-s32 func_000735EC(s32);
+s32 func_000735EC(void *, void *, s32);
 void func_00073210(void *arg0, s32 arg1);
 void func_00073288(void *arg0, s32 arg1);
 s32 func_00073714(s32, s32);

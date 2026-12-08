@@ -779,7 +779,7 @@ s32 func_00072338(char *p, s32 x, s32 k) {
     case 3: func_0000AC60(x, *(s32 *)(p + 0x94)); return 1;
     case 4: func_0000AC60(x, *(s32 *)(p + 0x154)); return 1;
     }
-    return func_000735EC((s32)p);
+    return func_000735EC(p, (void *) x, k);
 }
 
 struct Prim72450 { void **vt; u8 pad[8]; u8 fC; u8 pad2[0xB0]; };
@@ -1212,7 +1212,25 @@ extern "C" void func_00073450(Obj73300 *a0) {
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00073500);
 
+#if FW_VERSION == 100
+struct Sub_735EC { u8 pad[0x64]; s32 unk64; };
+struct Obj_735EC { u8 pad[0x20]; Sub_735EC *unk20; Sub_735EC *unk24; };
+extern "C" s32 func_000735EC(void *self_v, void *out, s32 idx) {
+    Obj_735EC *self = (Obj_735EC *) self_v;
+    if (idx == 0) goto def;
+    if (idx == 2) {
+        Sub_735EC *p = self->unk20;
+        if (p != 0) func_0000AC60((s32) out, p->unk64);
+        else func_0000AC60((s32) out, 0);
+        return 1;
+    }
+def:
+    func_0000AC60((s32) out, self->unk24->unk64);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_000735EC);
+#endif
 
 extern "C" void func_0003DDCC(void *, void *);
 

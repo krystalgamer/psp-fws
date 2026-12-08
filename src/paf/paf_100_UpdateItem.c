@@ -770,7 +770,7 @@ INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FC69C);
 #endif
 
 void q_C8BC(s32, s32) __asm__("func_0000C8BC");
-extern "C" s32 func_000FDA0C(void *);
+extern "C" s32 func_000FDA0C(void *, void *, s32);
 extern "C" s32 func_000FC758(char *p, s32 x, s32 k);
 
 s32 func_000FC758(char *p, s32 x, s32 k) {
@@ -778,7 +778,7 @@ s32 func_000FC758(char *p, s32 x, s32 k) {
     case 3: q_C8BC(x, *(s32 *)(p + 0x94)); return 1;
     case 4: q_C8BC(x, *(s32 *)(p + 0x154)); return 1;
     }
-    return func_000FDA0C(p);
+    return func_000FDA0C(p, (void *) x, k);
 }
 
 struct PrimFC870 { void **vt; u8 pad[8]; u8 fC; u8 pad2[0xB0]; };
@@ -1228,7 +1228,25 @@ extern "C" void func_000FD870(ObjFD720 *a0) {
 
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FD920);
 
+#if FW_VERSION == 100
+struct Sub_FDA0C { u8 pad[0x64]; s32 unk64; };
+struct Obj_FDA0C { u8 pad[0x20]; Sub_FDA0C *unk20; Sub_FDA0C *unk24; };
+extern "C" s32 func_000FDA0C(void *self_v, void *out, s32 idx) {
+    Obj_FDA0C *self = (Obj_FDA0C *) self_v;
+    if (idx == 0) goto def;
+    if (idx == 2) {
+        Sub_FDA0C *p = self->unk20;
+        if (p != 0) func_0000C8BC((s32) out, p->unk64);
+        else func_0000C8BC((s32) out, 0);
+        return 1;
+    }
+def:
+    func_0000C8BC((s32) out, self->unk24->unk64);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FDA0C);
+#endif
 
 extern "C" void func_000C24C8(void *, void *);
 
