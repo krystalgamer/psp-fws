@@ -105,7 +105,60 @@ out:
 INCLUDE_ASM("nonmatchings/usb", sceUsbDeactivate);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 sceUsbWaitState(u32 state, s32 waitMode, void *timeout) {
+    u32 oldK1;
+    s32 ret;
+
+    if (g_usbbd.started == 0) {
+        Kprintf(D_00009608);
+        return (s32)0x80243007;
+    }
+    oldK1 = shiftK1Noreorder();
+    if (sceKernelIsIntrContext()) {
+        Kprintf(D_00009664);
+        setK1(oldK1);
+        return (s32)0x80020064;
+    }
+    if (k1IsUserMode() && (s32)((u32)timeout | ((u32)timeout + 4)) < 0) {
+        setK1(oldK1);
+        return (s32)0x800200D3;
+    }
+    if (waitMode == 0) {
+        u32 s = state;
+        s32 i, j;
+        for (i = 0; i < 4; i++) {
+            s32 cnt = 0;
+            for (j = 0; j < 4; j++) {
+                cnt += s & 1;
+                s >>= 1;
+            }
+            if (cnt >= 2) {
+                Kprintf("usbbd ERROR : sceUsbWaitState() : Impossible combination state=0x%04x, waitmode=AND\n", state);
+                return (s32)0x80243002;
+            }
+        }
+        if ((state & 0x100) && (state & 6)) {
+            Kprintf("usbbd ERROR : sceUsbWaitState() : Impossible combination state=0x%04x, waitmode=AND\n", state);
+            return (s32)0x80243002;
+        }
+    }
+    ret = sceKernelWaitEventFlag(g_usbbd.eventFlag, state, waitMode, NULL, timeout);
+    if (ret < 0) {
+        if (ret == (s32)0x800201A8) {
+            ret = (s32)0x80243008;
+        } else if (ret == (s32)0x800201A9) {
+            ret = (s32)0x80243009;
+        } else {
+            Kprintf("usbbd ERROR : sceUsbWaitState() : error at waiting event 0x%08x\n", ret);
+        }
+        setK1(oldK1);
+        return ret;
+    }
+    setK1(oldK1);
+    return g_usbbd.actState | g_usbbd.cableState | g_usbbd.connState;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/usb", sceUsbWaitState);
 #endif
 
