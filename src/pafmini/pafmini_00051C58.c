@@ -2274,7 +2274,56 @@ s32 paf::PhClock::GetTime(paf::PhClock::datetime_t &out) {
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf7PhClock7GetTimeERNS0_10datetime_tE);
 #endif
 
+#if FW_VERSION == 100
+struct Obj_6F70C {
+    u8 pad0[0x330];
+    s32 unk330;
+    u8 pad334[0x28];
+    s32 unk35C;
+    u8 pad360[0x1C];
+    u16 unk37C;
+    u8 unk37E;
+    u8 unk37F;
+    u8 unk380;
+    u8 unk381;
+    u8 unk382;
+};
+extern "C" s32 func_0006F70C(Obj_6F70C *self, u32 field, s32 val) {
+    if (self->unk330 == 0) return -1;
+    if (self->unk35C != 0) return -1;
+    switch (field) {
+    case 0:
+        if (self->unk37C == val) return 0;
+        self->unk37C = val;
+        break;
+    case 1:
+        if (self->unk37E == val) return 0;
+        self->unk37E = val;
+        break;
+    case 2:
+        if (self->unk37F == val) return 0;
+        self->unk37F = val;
+        break;
+    case 3:
+        if (self->unk380 == val) return 0;
+        self->unk380 = val;
+        break;
+    case 4:
+        if (self->unk381 == val) return 0;
+        self->unk381 = val;
+        break;
+    case 5:
+        if (self->unk382 == val) return 0;
+        self->unk382 = val;
+        break;
+    default:
+        return -1;
+    }
+    return func_0006F864(self);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006F70C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0006F7E0(u8 *arg0, s32 arg1, s32 *arg2) {
