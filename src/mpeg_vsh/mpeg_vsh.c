@@ -682,7 +682,45 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00001168);
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00001E8C);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 271)
+#if FW_VERSION == 100
+s32 sceMpegQueryStreamOffset(void *arg0, void *arg1, void *arg2) {
+    u8 *ctx = *(u8 **)arg0;
+    u8 *buf = (u8 *)arg1;
+    u32 *offset = (u32 *)arg2;
+    s32 ret;
+    u32 off;
+
+    if (func_00006884((const char *)ctx, (const char *)&D_00009B98) == 0) {
+        if (memcmp(buf, "PSMF", 4) != 0) {
+            ret = 0x806101FE;
+            goto err;
+        }
+        ret = func_00002040(buf);
+        *(s32 *)(ctx + 0xC) = ret;
+        if (ret < 0) {
+            ret = 0x80610002;
+            goto err;
+        }
+        off = func_00009568((s32)(buf + 8));
+        *offset = off;
+        if ((off & 0x7FF) == 0) {
+            if (off != 0) {
+                ret = 0;
+                goto done;
+            }
+        }
+        ret = 0x806101FE;
+        goto err;
+    }
+    ret = 0x806101FE;
+err:
+    *offset = 0;
+done:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegQueryStreamOffset);
 #endif
 
