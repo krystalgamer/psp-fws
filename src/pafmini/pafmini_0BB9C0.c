@@ -445,7 +445,31 @@ s32 sce_paf_private_check_leak2(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_000BD590(u32, u32 *, s32);
+extern "C" void *func_000BDB9C(u32);
+
+extern "C" s32 Heap_Create(s32 unused, s32 size, s32 opt) {
+    if (__builtin_expect((u32) size >= 0x400, 1)) {
+        D_0011390C = sceKernelSuspendDispatchThread();
+        u32 alloc_sz;
+        s32 heap = func_000BD590((u32) size & ~0x3FF, &alloc_sz, opt);
+        if (__builtin_expect(heap != 0, 1)) {
+            D_000E6040 = heap;
+            void *p = func_000BDB9C(alloc_sz);
+            ((void (*)(void *)) func_000BE040)(p);
+            D_000E6040 = 0;
+            D_000E6048 = 0;
+            D_000E6044 = 0;
+        }
+        sceKernelResumeDispatchThread(D_0011390C);
+        return heap;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", Heap_Create);
+#endif
 
 s32 Heap_Destroy(void *p) {
     if (p) func_000BD654(p);
