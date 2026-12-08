@@ -7637,7 +7637,58 @@ s32 WriteLogicalPageWithCache(LFlashDev *dev, u32 lpn, u8 *buf) {
 #endif
 
 #if FW_VERSION < 151
+#if FW_VERSION == 100
+const char *func_0000B448(const char *s, s32 *out) {
+    s32 base = 10;
+    s32 neg = 0;
+    s32 val;
+    const char *p = s;
+
+    *out = 0;
+    while (*p == '-' || *p == '+') {
+        if (*p == '-') {
+            neg ^= 1;
+        }
+        p++;
+    }
+    if (*p == '0') {
+        if (p[1] != 0) {
+            base = 8;
+            p++;
+            if (*p == 'x') {
+                base = 16;
+                p++;
+            }
+        }
+    }
+    if (*p == 0) {
+        return p;
+    }
+    val = 0;
+    while (*p != 0) {
+        s32 d;
+        if (*p >= '0' && *p <= '9') {
+            d = *p - '0';
+        } else if (*p >= 'a' && *p <= 'f') {
+            d = *p - 'a' + 10;
+        } else {
+            break;
+        }
+        if (d >= base) {
+            break;
+        }
+        val = val * base + d;
+        p++;
+    }
+    if (neg) {
+        val = -val;
+    }
+    *out = val;
+    return p;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000B448);
+#endif
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 310
