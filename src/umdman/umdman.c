@@ -742,7 +742,50 @@ INCLUDE_ASM("nonmatchings/umdman", module_start);
 INCLUDE_ASM("nonmatchings/umdman", func_000012D4);
 #endif
 
+#if FW_VERSION == 100
+s32 func_000016C8(s32 arg0, SceUmdDrive *drive) {
+    u16 buf[2];
+    void *data;
+    const char *ver;
+    s32 dipsw;
+    SceUID alarm;
+    s32 ret;
+
+    data = func_0000B634();
+    ver = (const char *)sceUmdManLPNGetVersion();
+    dipsw = sceKernelDipswAll();
+    if (drive == NULL) {
+        return 0x80010016;
+    }
+    if ((dipsw & 0x10000) == 0) {
+        goto check_ver;
+    }
+    return 0;
+check_ver:
+    if (strncmp(ver, "1.090", 5) != 0) {
+        return 0;
+    }
+    buf[1] = 0x100;
+    buf[0] = 0;
+    alarm = sceUmdManSetAlarm(30000000);
+    for (;;) {
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            ret = 0x8001006E;
+            break;
+        }
+        ret = sceUmdExecAdjustDataCmd(arg0, drive, buf, data);
+        if (ret == 0) {
+            break;
+        }
+        sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+        sceKernelDelayThread(1000);
+    }
+    sceUmdManCancelAlarm(alarm);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman", func_000016C8);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_00001748);
@@ -1498,7 +1541,44 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000452C);
 
 INCLUDE_ASM("nonmatchings/umdman", func_00004720);
 
+#if FW_VERSION == 100
+s32 func_00004890(s32 driveNo) {
+    SceUmdDrive *drive;
+    SceUID alarm;
+    s32 ret;
+
+    if (func_00001968() == 0) {
+        sceAtaClearDriveStat(0, 0x10);
+        sceAtaSetDriveStat(0, 0x40);
+        drive = sceUmdManStart(driveNo);
+        sceAtaScanDevice(drive->ataDrive);
+        sceAtaSelectDevice(*(s8 *)drive->ataDrive);
+        sceAta_driver_C144826E(sceUmdManRandTranslationReply);
+        sceAtaClearDriveStat(0, 0x40);
+        sceAtaSetDriveStat(0, 0x10);
+        func_000019DC(1);
+    }
+    drive = sceUmdManGetUmdDrive(driveNo);
+    alarm = sceUmdManSetAlarm(60000000);
+    for (;;) {
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            s32 intr = sceKernelCpuSuspendIntr();
+            D_0000EB10 = 0x8001006E;
+            sceKernelCpuResumeIntr(intr);
+            ret = 0xC021A004;
+            break;
+        }
+        ret = func_000012D4(drive);
+        if (ret == 0) {
+            break;
+        }
+    }
+    sceUmdManCancelAlarm(alarm);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman", func_00004890);
+#endif
 
 s32 sceUmdManRandTranslationReply(SceUmdDrive *drive, s32 a1, void *a2)
 {
@@ -7138,7 +7218,37 @@ INCLUDE_ASM("nonmatchings/umdman", func_000066A8);
 #endif
 
 #if FW_VERSION < 150 || FW_VERSION == 151
+#if FW_VERSION == 100
+s32 func_00008F0C(s32 *p) {
+    u32 a0, s0, a1, s1, a2, s2, a3, s3;
+
+    func_00005CBC(p[0], p[6], p[1], p[7], p[2], p[8], p[3], p[9], p[4], p[10], p[5], p[11]);
+    a0 = p[12];
+    s0 = p[16];
+    a1 = p[13];
+    s1 = p[17];
+    a2 = p[14];
+    s2 = p[18];
+    a3 = p[15];
+    s3 = p[19];
+    __asm__ volatile("sync");
+    *(volatile unsigned long *)0xBDF00040 = __builtin_allegrex_ext(a0, 0, 29);
+    *(volatile unsigned long *)0xBDF00044 = s0;
+    __asm__ volatile("sync");
+    *(volatile unsigned long *)0xBDF00048 = __builtin_allegrex_ext(a1, 0, 29);
+    *(volatile unsigned long *)0xBDF0004C = s1;
+    __asm__ volatile("sync");
+    *(volatile unsigned long *)0xBDF00050 = __builtin_allegrex_ext(a2, 0, 29);
+    *(volatile unsigned long *)0xBDF00054 = s2;
+    __asm__ volatile("sync");
+    *(volatile unsigned long *)0xBDF00058 = __builtin_allegrex_ext(a3, 0, 29);
+    *(volatile unsigned long *)0xBDF0005C = s3;
+    __asm__ volatile("sync");
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman", func_00008F0C);
+#endif
 
 s32 func_00009018(u32 a0, SceUmdSpkParam *param) {
     u32 addr0 = (u32)param->addr[0];
