@@ -419,6 +419,10 @@ public:
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
+class SurfaceBase {
+public:
+    int PixelsToBytes(int) const;
+};
 struct ImageBuffer {
     void *pixels;
     s32 unk4;
@@ -431,8 +435,17 @@ struct ImageExtent {
 };
 enum ImageFormat {};
 enum OpResizeType {};
+struct ImageAttr {
+    ImageExtent size;  /* +0x00 */
+    u8 pad[0x30];
+    ImageMode mode;    /* +0x38 */
+    ImageOrder order;  /* +0x3C */
+    u8 pad2[0x8];
+    u16 align;         /* +0x48 */
+};
 class Image {
 public:
+    ~Image();
     u8 unk0[0x2C];
     ImageExtent size; /* 0x2C */
     static Image *Open(const char *path, void *buf, ImageFormat fmt, unsigned int a, unsigned int b);
