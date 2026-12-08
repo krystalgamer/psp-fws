@@ -469,7 +469,57 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00000F14);
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 271)
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcDecode);
+#endif
 
+#if FW_VERSION == 100
+s32 sceMpegAvcDecodeStop(void *_mp, s32 width, void *_bufs, void *_num)
+{
+	SceMpeg *mp = (SceMpeg *)_mp;
+	void **bufs = (void **)_bufs;
+	int *num = (int *)_num;
+	MpegSys *sys;
+	VideoInfo *info;
+	Buf694 *buf694;
+	CscAvcParam param;
+	int ret;
+	int i;
+
+	ret = func_00001FC8(mp);
+	if (ret != 0) {
+		return ret;
+	}
+	sys = mp->sys;
+	buf694 = sys->buf694;
+	info = sys->info;
+	ret = func_00006178(sys->video);
+	if (ret != 0) {
+		return ret;
+	}
+	*num = info->unk20;
+	if (sys->mode != 3) {
+		for (i = 0; i < *num; i++) {
+			void *dst = bufs[i];
+			param.width = (unsigned int)info->unkC >> 4;
+			param.height = (unsigned int)info->unk8 >> 4;
+			param.unk8 = 0;
+			param.unkC = 0;
+			param.buf[0] = (void *)buf694->bufs.p[0];
+			param.buf[2] = (void *)buf694->bufs.p[2];
+			param.buf[4] = (void *)buf694->bufs.p[4];
+			param.buf[6] = (void *)buf694->bufs.p[6];
+			param.buf[1] = (void *)buf694->bufs.p[1];
+			param.buf[3] = (void *)buf694->bufs.p[3];
+			param.buf[5] = (void *)buf694->bufs.p[5];
+			param.buf[7] = (void *)buf694->bufs.p[7];
+			ret = sceMpegBaseCscAvc(dst, 0, width, &param);
+			if (ret != 0) {
+				return ret;
+			}
+		}
+	}
+	return ret;
+}
+#elif FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcDecodeStop);
 #endif
 
