@@ -6732,7 +6732,41 @@ INCLUDE_ASM("nonmatchings/lfatfs", df_read);
 
 INCLUDE_ASM("nonmatchings/lfatfs", df_write);
 
+#if FW_VERSION == 100
+s64 df_lseek(SceIoIob *iob, s64 ofs, s32 whence) {
+    LFlashDev *dev = &D_0000EED0;
+    s32 ret;
+
+    ret = sceKernelWaitSema(dev->semaId, 1, NULL);
+    if (ret < 0) {
+        return ret;
+    }
+    switch (whence) {
+        case 0:
+            iob->i_fpos = ofs;
+            break;
+        case 1:
+            iob->i_fpos += ofs;
+            break;
+        case 2:
+            Kprintf(D_0000D874, D_0000C56C, "df_lseek", 0xDBE);
+            sceKernelAssert(0, 0);
+            break;
+        default:
+            Kprintf("lflash.c:%s:whence:INVALID Value\n", "df_lseek");
+            Kprintf(D_0000D874, D_0000C56C, "df_lseek", 0xDC2);
+            sceKernelAssert(0, 0);
+            break;
+    }
+    ret = sceKernelSignalSema(dev->semaId, 1);
+    if (ret < 0) {
+        return ret;
+    }
+    return ofs;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", df_lseek);
+#endif
 #endif
 
 #if FW_VERSION < 152
