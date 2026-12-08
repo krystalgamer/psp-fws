@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -1162,15 +1164,66 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList8ScrollUpEfPNS_7PhEve
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList10ScrollDownEfPNS_7PhEventE);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0006E3F0(paf::PhXmList *self, float t) {
+    vec4 v(0.0f, (float)self->unk33C * *(float *)((u8 *)self + 0x340), 0.0f, 1.0f);
+    (*(paf::PhWidget **)((u8 *)self + 0x354))->SetAnim(0x1000001, t, 0.0f, 4, v);
+    v.y = -v.y;
+    PafListIter<paf::PhXmItem *> it(self->items->next);
+    PafListAdvance(it.node, self->focusIndex);
+    (*it)->SetAnim(0x1000001, t, 0.0f, 4, v);
+    it++;
+    v.y -= *(float *)((u8 *)self + 0x350) + *(float *)((u8 *)self + 0x340);
+    (*it)->SetAnim(0x1000001, t, 0.0f, 4, v);
+}
+
+extern "C" void func_0006E520(paf::PhXmList *self, float t) {
+    vec4 v(0.0f, (float)self->unk33C * *(float *)((u8 *)self + 0x340), 0.0f, 1.0f);
+    (*(paf::PhWidget **)((u8 *)self + 0x354))->SetAnim(0x1000001, t, 0.0f, 4, v);
+    PafListIter<paf::PhXmItem *> it(self->items->next);
+    PafListAdvance(it.node, self->focusIndex);
+    v.y = -v.y;
+    (*it)->SetAnim(0x1000001, t, 0.0f, 4, v);
+    it--;
+    v.y += self->unk34C + *(float *)((u8 *)self + 0x340);
+    (*it)->SetAnim(0x1000001, t, 0.0f, 4, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006E3F0);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006E520);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006E650);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006E7C8);
 
+#if FW_VERSION == 100
+extern "C" void func_00071794(paf::PhXmList *, s32);
+struct Vec3_6E8BC {
+    float x, y, z;
+};
+extern "C" void func_0006E8BC(paf::PhXmList *self) {
+    Vec3_6E8BC pos;
+    float f340 = *(float *)((u8 *)self + 0x340);
+    pos.x = 0.0f;
+    pos.y = f340 - (float)(self->unk33C - self->unk344 + 1) * f340;
+    pos.z = 0.0f;
+    if (self->unk33C != 0) {
+        pos.y += self->unk34C;
+    }
+    PafListIter<paf::PhXmItem *> it(self->items);
+    it--;
+    paf::PhXmItem *item = *it;
+    item->SetPos_ontimer(vec4(pos.x, pos.y, pos.z, 1.0f), 0);
+    ((paf::PhHandler *)item)->KillTimerCB(0x1000001);
+    scePaf_F577BC82((s32)*it);
+    func_0006AF3C((void ***)*it, 0.0f, 0.0f);
+    func_00071794(self, self->itemCount - 1);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006E8BC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006E9B4);
 
