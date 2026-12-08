@@ -520,7 +520,34 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A6B0);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" const Kf D_000FF624 = {1.0f};
+extern "C" const Kf D_000FF628 = {7.0f};
+extern "C" const Kf D_000FF62C = {-12.0f};
+extern "C" const Kf D_000FF630 = {5.333333492f};
+extern "C" const Kf D_000FF634 = {6.0f};
+extern "C" const Kf D_000FF638 = {2.0f};
+extern "C" const Kf D_000FF63C = {-2.333333254f};
+extern "C" const Kf D_000FF640 = {12.0f};
+extern "C" const Kf D_000FF644 = {-20.0f};
+extern "C" const Kf D_000FF648 = {10.66666698f};
+
+extern "C" float func_0003A720(float x) {
+    float x2 = x * x;
+    if (x < 0.0f) x = -x;
+    if (x < D_000FF624.v) {
+        x = (x * x2) * D_000FF628.v + x2 * D_000FF62C.v + D_000FF630.v;
+        return x / D_000FF634.v;
+    }
+    if (x < D_000FF638.v) {
+        x = (x * x2) * D_000FF63C.v + x2 * D_000FF640.v + x * D_000FF644.v + D_000FF648.v;
+        return x / D_000FF634.v;
+    }
+    return 0.0f;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A720);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -576,7 +603,7 @@ extern "C" int func_0003B378(char *a0) {
     case 3: f = D_000FF660; p = func_0003A5D4; break;
     case 4: f = D_000FF658; p = func_0003A4EC; break;
     case 5: f = D_000FF664; p = h3F5; break;
-    case 6: f = D_000FF660; p = func_0003A720; break;
+    case 6: f = D_000FF660; p = ((void(*)(void))func_0003A720); break;
     default: return 0;
     }
     register void (*fn)(void) __asm__("$10") = p; /* stand-in */

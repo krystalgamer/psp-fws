@@ -8974,7 +8974,11 @@ int func_0003A7E0(void *, float);
 float func_0003A56C(float);
 #endif
 #if (FW_VERSION == 100)
+#if FW_VERSION == 100
+float func_0003A720(float);
+#else
 void func_0003A720(void);
+#endif
 #endif
 #if (FW_VERSION == 100)
 extern const float D_000FF658;
