@@ -58,7 +58,48 @@ end:
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", sceNetAdhocDownloadCreateClient);
+s32 sceNetAdhocDownloadCreateClient(s32 arg0, s32 arg1)
+{
+    char nick[0x80];
+    s32 ret;
+
+    if (D_000023C0 == 0)
+        return 0x80410C01;
+    if (D_000023C4 != NULL)
+        return 0x80410C04;
+    ret = sceUtilityGetSystemParamString(1, nick, sizeof(nick));
+    if (ret < 0)
+        return ret;
+    D_000023D0.state = 0;
+    D_000023D0.unk4 = 0x83;
+    D_000023D0.buf = NULL;
+    D_000023D0.unkC = 0;
+    D_000023D0.unk10 = 0;
+    D_000023D0.matchingId = 0;
+    D_000023D0.unk18 = 0;
+    D_000023D0.sock = 0;
+    D_000023D0.unk20 = 0;
+    *(u32 *)&D_000023D0.unk24 = 0;
+    D_000023C4 = &D_000023D0;
+    D_000023D0.buf = func_00002150(0x83);
+    if (D_000023C4->buf == NULL) {
+        D_000023C4 = NULL;
+        return 0x80410C06;
+    }
+    func_00001CC8_v100(1, nick, sizeof(nick), D_000023C4->buf);
+    D_000023C4->unk24 = 0;
+    D_000023C4->unkC = arg0;
+    D_000023C4->unk20 = 0;
+    D_000023C4->unk10 = arg1;
+    ret = sceNetAdhocMatchingCreate(2, 2, 0x8001, 0x800, 1000000, 30000000, 10, 1000000, func_00001950);
+    if (ret < 0) {
+        func_000021C4(D_000023C4->buf);
+        D_000023C4 = NULL;
+        return ret;
+    }
+    D_000023C4->matchingId = ret;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", sceNetAdhocDownloadGetServerList);
 
