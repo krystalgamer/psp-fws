@@ -628,9 +628,90 @@ INCLUDE_ASM("nonmatchings/mgr_seed", func_00003BA8);
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00003B90);
 #endif
 
+#if FW_VERSION == 100
+s32 sceMgrDecryptEKB(s32 arg0, u8 *ekb, s32 size) {
+    MgrId16 key;
+    u32 depth;
+    u32 count;
+    MgrId16 *id;
+    s32 ret;
+    MgrEkbBuf *buf = &D_00009D00;
+
+    id = (MgrId16 *)func_000013E8();
+    if (id == NULL) {
+        return 0x80501001;
+    }
+    ret = func_00002498(arg0, ekb);
+    if (ret == 0) {
+        return 0;
+    }
+    ret = sceMgrLock();
+    if (ret < 0) {
+        return ret;
+    }
+    depth = 0x3F;
+    ret = func_00001868((s32)buf->data, (s32)&depth, (s32)&count, (s32)&id->w[2], ekb, size);
+    if (ret >= 0) {
+        u8 *d = (u8 *)&depth;
+        u8 *c = (u8 *)&count;
+        buf->w[0] = (d[0] << 24) | (d[1] << 16) | (d[2] << 8) | d[3];
+        buf->w[1] = (c[0] << 24) | (c[1] << 16) | (c[2] << 8) | c[3];
+        buf->w[2] = ((u32 *)ekb)[0];
+        buf->w[3] = ((u32 *)ekb)[1];
+        key = *(MgrId16 *)(ekb + 8);
+        ret = func_00003BFC(arg0, id, (u8 *)buf, &key, (u32 *)(ekb + 0x18));
+    }
+    sceMgrUnLock();
+    return ret;
+}
+
+s32 sceMgr_driver_B434A376(void *out, u32 outSize, u8 *ekb, s32 size) {
+    u32 depth;
+    u32 count;
+    MgrId16 *id;
+    s32 ret;
+    MgrEkbBuf *buf = &D_00009D00;
+
+    id = (MgrId16 *)func_000013E8();
+    if (id == NULL) {
+        return 0x80501001;
+    }
+    ret = sceMgrLock();
+    if (ret < 0) {
+        return ret;
+    }
+    depth = 0x3F;
+    ret = func_00001868((s32)buf->data, (s32)&depth, (s32)&count, (s32)&id->w[2], ekb, size);
+    if (ret >= 0) {
+        u8 *d = (u8 *)&depth;
+        u8 *c = (u8 *)&count;
+        u32 n;
+        u32 total;
+        u8 *tail;
+        buf->w[0] = (d[0] << 24) | (d[1] << 16) | (d[2] << 8) | d[3];
+        buf->w[1] = (c[0] << 24) | (c[1] << 16) | (c[2] << 8) | c[3];
+        n = depth << 4;
+        total = n + 0x28;
+        buf->w[2] = ((u32 *)ekb)[0];
+        buf->w[3] = ((u32 *)ekb)[1];
+        tail = buf->data + n;
+        *(u32 *)tail = ((u32 *)ekb)[2];
+        *(u32 *)(tail + 0x10) = ((u32 *)ekb)[6];
+        *(u32 *)(tail + 0x14) = ((u32 *)ekb)[7];
+        if (total < outSize) {
+            outSize = total;
+        }
+        memcpy(out, buf, outSize);
+        ret = total;
+    }
+    sceMgrUnLock();
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mgr_seed", sceMgrDecryptEKB);
 
 INCLUDE_ASM("nonmatchings/mgr_seed", sceMgr_driver_B434A376);
+#endif
 
 #if FW_VERSION < 250
 s32 sceMgrDecryptLocalEKB(s32 arg0, u8 *ekb) {
