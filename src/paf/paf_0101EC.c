@@ -344,7 +344,28 @@ extern "C" void func_00011590(void *arg0, M2C_UNK (*arg1)(s32, s32, s32, s32)) {
     }
 }
 
+#if FW_VERSION == 100
+struct SP00011708;
+extern "C" void func_00011708(SP00011708 *dst, const SP00011708 *src);
+extern "C" void func_000119CC(s32 *t);
+extern "C" s32 func_00011744(void *);
+extern "C" s32 func_000BF220(void *);
+
+extern "C" void func_0001162C(PSJSExecThread *self) {
+    u8 item[0x20];
+    do {
+        self->mtx.Lock();
+        while (self->q.Size() == 0) {
+            func_000BF220(&self->cond1);
+        }
+        func_00011708((SP00011708 *) item, (const SP00011708 *) (*(char **) self->q.f0 + 8));
+        func_000119CC((s32 *) &self->q);
+        self->mtx.Unlock();
+    } while (func_00011744(item) == 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_0001162C);
+#endif
 
 struct SP000116CC { int a, b, c, d; unsigned char e, f; };
 extern "C" void func_000116CC(SP000116CC *dst, const SP000116CC *src);
