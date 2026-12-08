@@ -6394,7 +6394,11 @@ s32 func_0003330C(void *arg0);
 s32 func_000333F8(u8 *p, u8 **out);
 s32 func_00033440(u8 *p, u8 **out);
 s32 func_00033488(void *arg0);
+#if FW_VERSION == 100
+u8 *func_000334B8(s32);
+#else
 s32 func_000334B8(s32);
+#endif
 s32 func_00033500(char *p, u32 *out);
 s32 func_00033554(char *p, u32 *out);
 s32 func_000337A4(void);

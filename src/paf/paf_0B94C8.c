@@ -38,7 +38,22 @@ extern "C" int func_000BA070(void *a, void *b, int *out) {
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA09C);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA18C);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA260);
+#if FW_VERSION == 100
+extern "C" s32 func_000BAF70(void *, s32, s32, void *, void *, s32, u32 *);
+extern "C" s32 func_000BA300(void *a0, void *a1, void *a2, u32 *err) {
+    if (a1 == 0) {
+        *err = 0x80460003;
+        return 0;
+    }
+    if (a2 == 0) {
+        *err = 0x80460003;
+        return 0;
+    }
+    return func_000BAF70(a0, 0, 0, a1, a2, 4, err);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA300);
+#endif
 extern "C" void func_000BB0D0(struct Own_BA36C *);
 
 extern "C" s32 func_000BA36C(struct Obj_BA36C *o) {

@@ -704,7 +704,25 @@ s32 func_0008ED14(void) {
     return 0x67;
 }
 
+#if FW_VERSION == 100
+struct S_0008ED1C { u8 pad[0x24]; u8 f24; u8 pad2[0x3B]; void *f60; s32 f64; s32 f68; s32 *f6C; };
+extern "C" s32 func_000AA814(s32 *);
+extern "C" s32 func_000AA8A8(s32 *);
+extern "C" s32 func_0008ED1C(S_0008ED1C *self) {
+    if (!self->f24) return 0x67;
+    if (!self->f60) return 0x64;
+    s32 r = func_000AA814((s32 *) self);
+    if (r == 0) {
+        D_0010FC28 = self;
+        if (self->f6C != 0) {
+            r = func_000AA8A8(self->f6C);
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008ED1C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008ED90);
 
@@ -1055,7 +1073,19 @@ INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB40C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB580);
 
+#if FW_VERSION == 100
+s32 func_000AB680(s32 mode) {
+    switch (mode) {
+    case 0: case 1: case 2: case 6: case 100: return 4;
+    case 3: case 7: return 5;
+    case 4: return 2;
+    case 5: return 3;
+    default: return 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB680);
+#endif
 
 s32 paf::SurfaceBase::PixelsToBytes(int cxxp1) const {
     struct Unk_scePaf_08DD2D50_0 *arg0 = (struct Unk_scePaf_08DD2D50_0 *) this;

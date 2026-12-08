@@ -374,7 +374,19 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_000C6034);
 #endif
 
 #if FW_VERSION < 270
+#if FW_VERSION == 100
+s32 func_000C6134(s32 mode) {
+    switch (mode) {
+    case 0: case 1: case 2: case 6: case 100: return 4;
+    case 3: case 7: return 5;
+    case 4: return 2;
+    case 5: return 3;
+    default: return 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C6134);
+#endif
 
 s32 paf::SurfaceBase::PixelsToBytes(int cxxp1) const {
     struct Unk_scePaf_08DD2D50_0 *arg0 = (struct Unk_scePaf_08DD2D50_0 *) this;

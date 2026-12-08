@@ -417,7 +417,26 @@ s32 func_0011D398(void) {
     return 0x67;
 }
 
+#if FW_VERSION == 100
+struct S_0011D3A0 { u8 pad[0x24]; u8 f24; u8 pad2[0x3B]; void *f60; s32 f64; s32 f68; s32 *f6C; };
+extern void *D_0013BA18;
+extern "C" s32 func_000C52C8(s32 *);
+extern "C" s32 func_000C535C(s32 *);
+extern "C" s32 func_0011D3A0(S_0011D3A0 *self) {
+    if (!self->f24) return 0x67;
+    if (!self->f60) return 0x64;
+    s32 r = func_000C52C8((s32 *) self);
+    if (r == 0) {
+        D_0013BA18 = self;
+        if (self->f6C != 0) {
+            r = func_000C535C(self->f6C);
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011D3A0);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011D414);
 #endif
