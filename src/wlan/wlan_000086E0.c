@@ -1025,7 +1025,37 @@ s32 func_0000C5E4(void *arg0) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern const char D_00013604[6];
+extern const u16 D_0001907C[4];
+
+typedef struct __attribute__((packed)) {
+    u16 cmd;
+    u16 len;
+    u16 seq;
+    u16 res;
+    u8 pad[8];
+    char mac[6];
+} WlanCmdHdr03;
+
+s32 func_0000F39C(void *dev)
+{
+    void *ctx = M2C_FIELD(M2C_FIELD(dev, void **, 0x7C), void **, 0x40);
+    WlanCmdHdr03 *hdr = (WlanCmdHdr03 *)((u8 *)ctx + 4);
+    char mac[6];
+
+    __builtin_memcpy(mac, D_00013604, 6);
+    sceKernelWaitSema(M2C_FIELD(M2C_FIELD(M2C_FIELD(dev, void **, 0x7C), void **, 0x40), s32 *, 0), 1, NULL);
+    memset(hdr, 0, 0x2C);
+    hdr->cmd = 3;
+    hdr->len = 0x2C;
+    hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
+    __builtin_memcpy(hdr->mac, mac, 6);
+    func_0000B194(hdr, 0x2C);
+    func_0000C488(dev, hdr, 0x2C);
+    return 0;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000F39C);
 #endif
 
@@ -1034,6 +1064,140 @@ INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000F4B8);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+typedef struct __attribute__((packed)) {
+    u16 cmd;
+    u16 len;
+    u16 seq;
+    u16 res;
+    u16 p1;
+    u16 p2;
+} WlanCmdHdr1E;
+
+typedef struct __attribute__((packed)) {
+    u16 cmd;
+    u16 len;
+    u16 seq;
+    u16 res;
+    char mac[6];
+    u16 p1;
+    u16 p2;
+    u16 p3;
+    u32 p4;
+} WlanCmdHdr12;
+
+typedef struct __attribute__((packed)) {
+    u16 cmd;
+    u16 len;
+    u16 seq;
+    u16 res;
+    char mac[6];
+    u16 p1;
+} WlanCmdHdrMac16;
+
+typedef struct __attribute__((packed)) {
+    u16 cmd;
+    u16 len;
+    u16 seq;
+    u16 res;
+    u16 p1;
+    u16 p2;
+    u32 p3;
+} WlanCmdHdrReg;
+
+typedef struct __attribute__((packed)) {
+    u16 cmd;
+    u16 len;
+    u16 seq;
+    u16 res;
+    u16 p1;
+    u16 p2;
+    u16 p3;
+    u8 data[0x80];
+} WlanCmdHdrMem;
+
+s32 func_0000F5A8(void *dev, u16 *arg1)
+{
+    void *ctx = M2C_FIELD(M2C_FIELD(dev, void **, 0x7C), void **, 0x40);
+    WlanCmdHdr1E *hdr = (WlanCmdHdr1E *)((u8 *)ctx + 4);
+
+    sceKernelWaitSema(M2C_FIELD(ctx, s32 *, 0), 1, NULL);
+    memset(hdr, 0, 0xC);
+    hdr->cmd = 0x1E;
+    hdr->len = 0xC;
+    hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
+    hdr->p1 = (arg1[0] != 0);
+    if (hdr->p1 == 0)
+        hdr->p2 = 0;
+    else
+        hdr->p2 = D_00018FEC[arg1[2]];
+    func_0000B194(hdr, 0xC);
+    func_0000C488(dev, hdr, 0xC);
+    return 0;
+}
+
+s32 func_0000F6C8(void *dev, s32 arg1, u32 arg2)
+{
+    void *ctx = M2C_FIELD(M2C_FIELD(dev, void **, 0x7C), void **, 0x40);
+    WlanCmdHdr1E *hdr = (WlanCmdHdr1E *)((u8 *)ctx + 4);
+    u16 tbl[4];
+    s32 val;
+
+    __builtin_memcpy(tbl, D_0001907C, 8);
+    sceKernelWaitSema(M2C_FIELD(ctx, s32 *, 0), 1, NULL);
+    memset(hdr, 0, 0xC);
+    hdr->cmd = 0x20;
+    hdr->len = 0xC;
+    hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
+    if (arg1 < 4)
+        val = tbl[arg1];
+    else
+        val = 4;
+    hdr->p1 = val;
+    if ((hdr->p1 & 3) != 0)
+        hdr->p2 = arg2;
+    func_0000B194(hdr, 0xC);
+    func_0000C488(dev, hdr, 0xC);
+    return 0;
+}
+
+s32 func_0000F81C(void *dev, u32 arg1, char *mac, u16 arg3, u16 arg4, u16 arg5)
+{
+    void *ctx = M2C_FIELD(M2C_FIELD(dev, void **, 0x7C), void **, 0x40);
+    WlanCmdHdr12 *hdr = (WlanCmdHdr12 *)((u8 *)ctx + 4);
+
+    sceKernelWaitSema(M2C_FIELD(ctx, s32 *, 0), 1, NULL);
+    memset(hdr, 0, 0x18);
+    hdr->cmd = 0x12;
+    hdr->len = 0x18;
+    hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
+    __builtin_memcpy(hdr->mac, mac, 6);
+    hdr->p1 = arg3;
+    hdr->p3 = arg4;
+    hdr->p2 = arg5;
+    hdr->p4 = arg1;
+    func_0000B194(hdr, 0x18);
+    func_0000C488(dev, hdr, 0x18);
+    return 0;
+}
+
+s32 func_0000F984(void *dev, char *mac, u16 arg2)
+{
+    void *ctx = M2C_FIELD(M2C_FIELD(dev, void **, 0x7C), void **, 0x40);
+    WlanCmdHdrMac16 *hdr = (WlanCmdHdrMac16 *)((u8 *)ctx + 4);
+
+    sceKernelWaitSema(M2C_FIELD(ctx, s32 *, 0), 1, NULL);
+    memset(hdr, 0, 0x10);
+    hdr->cmd = 0x26;
+    hdr->len = 0x10;
+    hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
+    __builtin_memcpy(hdr->mac, mac, 6);
+    hdr->p1 = arg2;
+    func_0000B194(hdr, 0x10);
+    func_0000C488(dev, hdr, 0x10);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000F5A8);
 
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000F6C8);
@@ -1041,6 +1205,7 @@ INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000F6C8);
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000F81C);
 
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000F984);
+#endif
 
 s32 func_0000CD60(void) {
     return 0;
@@ -1048,7 +1213,26 @@ s32 func_0000CD60(void) {
 
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000FA98);
 
+#if FW_VERSION == 100
+s32 func_0000FBC4(void *dev, char *mac, u16 arg2)
+{
+    void *ctx = M2C_FIELD(M2C_FIELD(dev, void **, 0x7C), void **, 0x40);
+    WlanCmdHdrMac16 *hdr = (WlanCmdHdrMac16 *)((u8 *)ctx + 4);
+
+    sceKernelWaitSema(M2C_FIELD(ctx, s32 *, 0), 1, NULL);
+    memset(hdr, 0, 0x10);
+    hdr->cmd = 0x24;
+    hdr->len = 0x10;
+    hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
+    __builtin_memcpy(hdr->mac, mac, 6);
+    hdr->p1 = arg2;
+    func_0000B194(hdr, 0x10);
+    func_0000C488(dev, hdr, 0x10);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000FBC4);
+#endif
 
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000CFD0);
 
@@ -1075,9 +1259,101 @@ s32 func_0000FF9C(void *dev)
     func_0000C488(dev, hdr, 8);
     return 0;
 }
+
+s32 func_00010068(void *dev, u32 arg1, u32 arg2, u32 arg3)
+{
+    void *ctx = M2C_FIELD(M2C_FIELD(dev, void **, 0x7C), void **, 0x40);
+    WlanCmdHdrReg *hdr = (WlanCmdHdrReg *)((u8 *)ctx + 4);
+
+    if (arg2 > 0xFFFF)
+        return -1;
+    sceKernelWaitSema(M2C_FIELD(ctx, s32 *, 0), 1, NULL);
+    hdr->cmd = 0x19;
+    hdr->len = 0x10;
+    hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
+    hdr->p2 = arg2;
+    if (arg1 == 1) {
+        hdr->p1 = arg1;
+        hdr->p3 = arg3;
+    } else {
+        hdr->p1 = 0;
+        hdr->p3 = 0;
+    }
+    func_0000B194(hdr, 0x10);
+    func_0000C488(dev, hdr, 0x10);
+    return 0;
+}
+
+s32 func_000101BC(void *dev, u32 arg1, u32 arg2, u32 arg3)
+{
+    void *ctx = M2C_FIELD(M2C_FIELD(dev, void **, 0x7C), void **, 0x40);
+    WlanCmdHdrReg *hdr = (WlanCmdHdrReg *)((u8 *)ctx + 4);
+
+    if (arg2 > 0xFFFF)
+        return -1;
+    sceKernelWaitSema(M2C_FIELD(ctx, s32 *, 0), 1, NULL);
+    hdr->cmd = 0x1A;
+    hdr->len = 0x10;
+    hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
+    hdr->p2 = arg2;
+    if (arg1 == 1) {
+        hdr->p1 = arg1;
+        hdr->p3 = arg3;
+    } else {
+        hdr->p1 = 0;
+        hdr->p3 = 0;
+    }
+    func_0000B194(hdr, 0x10);
+    func_0000C488(dev, hdr, 0x10);
+    return 0;
+}
+
+s32 func_00010310(void *dev, u32 arg1, u32 arg2, u32 arg3)
+{
+    void *ctx = M2C_FIELD(M2C_FIELD(dev, void **, 0x7C), void **, 0x40);
+    WlanCmdHdrReg *hdr = (WlanCmdHdrReg *)((u8 *)ctx + 4);
+
+    if (arg2 > 0xFFFF)
+        return -1;
+    sceKernelWaitSema(M2C_FIELD(ctx, s32 *, 0), 1, NULL);
+    hdr->cmd = 0x1B;
+    hdr->len = 0x10;
+    hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
+    hdr->p2 = arg2;
+    if (arg1 == 1) {
+        hdr->p1 = arg1;
+        hdr->p3 = arg3;
+    } else {
+        hdr->p1 = 0;
+        hdr->p3 = 0;
+    }
+    func_0000B194(hdr, 0x10);
+    func_0000C488(dev, hdr, 0x10);
+    return 0;
+}
+
+s32 func_00010464(void *dev, u32 arg1, u32 arg2, u32 arg3, void *arg4)
+{
+    void *ctx = M2C_FIELD(M2C_FIELD(dev, void **, 0x7C), void **, 0x40);
+    WlanCmdHdrMem *hdr = (WlanCmdHdrMem *)((u8 *)ctx + 4);
+
+    if (arg3 > 0x80)
+        return -2;
+    sceKernelWaitSema(M2C_FIELD(ctx, s32 *, 0), 1, NULL);
+    memset(hdr, 0, 0x8E);
+    hdr->cmd = 0x16;
+    hdr->len = 0x8E;
+    hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
+    hdr->p1 = arg1;
+    hdr->p2 = arg2;
+    hdr->p3 = arg3;
+    memcpy(hdr->data, arg4, arg3);
+    func_0000B194(hdr, 0x90);
+    func_0000C488(dev, hdr, 0x90);
+    return 0;
+}
 #else
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000FF9C);
-#endif
 
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_00010068);
 
@@ -1086,6 +1362,7 @@ INCLUDE_ASM("nonmatchings/wlan_000086E0", func_000101BC);
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_00010310);
 
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_00010464);
+#endif
 #endif
 
 #if FW_VERSION == 152
