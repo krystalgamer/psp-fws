@@ -994,7 +994,45 @@ s32 func_0000E378(u8 *dev, s32 mode, u32 arg2)
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000E378);
 #endif
 
+#if FW_VERSION == 100
+typedef struct __attribute__((packed)) {
+    u16 cmd;
+    u16 len;
+    u16 seq;
+    u16 res;
+    u16 val;
+} WlanRespE4EC;
+
+s32 func_0000E4EC(SceWlanMac *dev, WlanRespE4EC *resp)
+{
+    SceWlanMlmeSync *priv = dev->sync;
+    SceWlanMlmeMsg *msg = (SceWlanMlmeMsg *)func_0000840C(dev->sc, 0xC4);
+
+    memset(msg, 0, 0xC4);
+    msg->cmd = 0xC;
+    if (resp->res == 0) {
+        msg->status = 0;
+        switch (resp->val) {
+        case 0x30:
+            msg->arg16 = 1;
+            priv->flags |= 2;
+            break;
+        case 0x31:
+            msg->arg16 = 2;
+            priv->flags &= ~2;
+            break;
+        case 0x34:
+            msg->arg16 = 3;
+            priv->unk30 = 1;
+            break;
+        }
+    }
+    sceKernelSendMbx(dev->mbx, msg);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000E4EC);
+#endif
 
 INCLUDE_RODATA("nonmatchings/wlan_000086E0", D_00018FEC);
 
