@@ -1,3 +1,5 @@
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -frename-registers */
 /* cflags: -O2 -frename-registers -fno-if-conversion */
 /* lang: c++ */
 #include "common.h"
@@ -12,5 +14,16 @@ extern "C" s32 func_001687AC(s32 p) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/paf_1687AC", func_001687E0);
+extern "C" s32 func_001687E0(const char *p) {
+    if (memcmp(p + 4, "0012", 4) == 0) {
+        return 0;
+    }
+    if (memcmp(p + 4, "0013", 4) == 0) {
+        return 1;
+    }
+    if (memcmp(p + 4, "0014", 4) == 0) {
+        return 2;
+    }
+    return 0x80615004;
+}
 #endif

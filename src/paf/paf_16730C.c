@@ -59,11 +59,87 @@ INCLUDE_ASM("nonmatchings/paf_16730C", func_001679DC);
 #endif
 
 #if FW_VERSION != 152
+#if FW_VERSION == 100
+struct PsmfState {
+    s32 flags;
+    s32 a;
+    s32 b;
+    s32 c;
+};
+extern "C" s32 func_00168B34(PsmfState *, s32);
+
+extern "C" s32 func_00167BB4(PsmfState *arg0, s32 arg1) {
+    s32 r = 0x80615001;
+    if ((arg0->flags & 8) != 0) {
+        switch (arg0->flags >> 4) {
+        case 0:
+        case 1:
+        case 2:
+            r = ((s32 (*)(PsmfState *, s32)) func_0016962C)(arg0, arg1);
+            break;
+        default:
+            r = 0x80615004;
+            break;
+        }
+        if (r == 0) {
+            arg0->flags = ((arg0->flags >> 2) << 2) | 4;
+            arg0->a = arg1;
+        } else {
+            arg0->flags = (arg0->flags >> 3) << 3;
+        }
+    }
+    return r;
+}
+
+extern "C" s32 func_00167C54(PsmfState *arg0, s32 arg1) {
+    s32 r = 0x80615001;
+    if ((arg0->flags & 0xC) == 0xC) {
+        switch (arg0->flags >> 4) {
+        case 0:
+        case 1:
+        case 2:
+            r = ((s32 (*)(PsmfState *, s32)) func_001696B0)(arg0, arg1);
+            break;
+        default:
+            r = 0x80615004;
+            break;
+        }
+        if (r == 0) {
+            arg0->flags = ((arg0->flags >> 1) << 1) | 2;
+            arg0->b = arg1;
+        } else {
+            arg0->flags = (arg0->flags >> 2) << 2;
+        }
+    }
+    return r;
+}
+
+extern "C" s32 func_00167CFC(PsmfState *arg0, s32 arg1) {
+    s32 r = 0x80615001;
+    if ((arg0->flags & 0xE) == 0xE) {
+        r = 0x80615004;
+        if ((u32) (arg0->flags >> 4) < 3) {
+            r = func_00168B34(arg0, arg1);
+        }
+        s32 v = arg0->flags;
+        s32 ok = v | 1;
+        s32 bad = (v >> 1) << 1;
+        if (r == 0) {
+            arg0->flags = ok;
+            arg0->c = arg1;
+        } else {
+            arg0->flags = bad;
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00167BB4);
 
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00167C54);
 
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00167CFC);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00167DA0(s32 *arg0, s32 *arg1) {
