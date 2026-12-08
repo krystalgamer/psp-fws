@@ -173,7 +173,16 @@ INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000EC398);
 
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ECA00);
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" s32 func_00090F74(char *a0, s32 a1, bool a2);
+extern "C" s32 func_00090F74(char *a0, s32 a1, bool a2) {
+    if (a1 == 0x32) {
+        a0[0x675] = a2;
+        return 0;
+    }
+    return ((s32 (*)(char *, s32, bool))func_000F0E3C)(a0, a1, a2);
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_00090F74);
 #else
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ECAD0);

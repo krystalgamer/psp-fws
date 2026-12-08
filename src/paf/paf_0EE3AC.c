@@ -284,9 +284,63 @@ s32 func_000EEFFC(struct Unk_func_000EEFFC_0 *arg0) {
     return arg0->unk554;
 }
 
+#if FW_VERSION == 100
+template<class T> struct IterEF {
+    T *p;
+    IterEF() {}
+    IterEF(T *x) : p(x) {}
+    IterEF(const IterEF &o) : p(o.p) {}
+    ~IterEF() {}
+    IterEF &operator+=(s32 n) { p += n; return *this; }
+    IterEF operator+(s32 n) const { IterEF t(*this); return t += n; }
+    IterEF operator++(int) { IterEF t(*this); p++; return t; }
+    bool operator!=(const IterEF &o) const { return p != o.p; }
+    T &operator*() const { return *p; }
+};
+struct V_F2A0;
+struct It_F2A0;
+extern "C" It_F2A0 func_000EF2A0(V_F2A0 *, const It_F2A0 &, const It_F2A0 &);
+struct VecEF {
+    void **data;
+    s32 sz;
+    s32 size() const { return sz; }
+    IterEF<void *> begin() { return IterEF<void *>(data); }
+    IterEF<void *> end() { return IterEF<void *>(data + sz); }
+    IterEF<void *> erase(IterEF<void *> pos) {
+        return ((IterEF<void *> (*)(VecEF *, IterEF<void *>, IterEF<void *>))func_000EF2A0)(this, pos, pos + 1);
+    }
+};
+struct ObjEF {
+    u8 pad[0x550];
+    VecEF vec;
+};
+extern "C" s32 func_000EF004(ObjEF *a0, s32 a1);
+extern "C" s32 func_000EF004(ObjEF *a0, s32 a1) {
+    if (a1 < a0->vec.size()) {
+        if (a1 >= 0) {
+            IterEF<void *> it = a0->vec.begin() + a1;
+            a0->vec.erase(it);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+extern "C" s32 func_000EF07C(ObjEF *a0, void *a1);
+extern "C" s32 func_000EF07C(ObjEF *a0, void *a1) {
+    for (IterEF<void *> it = a0->vec.begin(); it != a0->vec.end(); it++) {
+        if (*it == a1) {
+            a0->vec.erase(it);
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF004);
 
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF07C);
+#endif
 
 #if FW_VERSION == 100
 void ef38c_(void *, void *) __asm__("func_000EF38C");
@@ -296,7 +350,35 @@ void func_000EF118(u8 *p, s32 a) { ef38c_(p + 0x550, &a); }
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF118);
 #endif
 
+#if FW_VERSION == 100
+struct ItemEF13C {
+    u8 pad[0x480];
+    bool f480;
+};
+struct IterEF13C {
+    ItemEF13C **p;
+    IterEF13C(ItemEF13C **x) : p(x) {}
+    IterEF13C(const IterEF13C &o) : p(o.p) {}
+    IterEF13C operator++(int) { IterEF13C t(p); p++; return t; }
+    bool operator!=(const IterEF13C &o) const { return p != o.p; }
+    ItemEF13C *operator*() const { return *p; }
+} __attribute__((aligned(16)));
+struct ObjEF13C {
+    u8 pad[0x550];
+    ItemEF13C **f550;
+    s32 f554;
+    IterEF13C begin() { return IterEF13C(f550); }
+    IterEF13C end() { return IterEF13C(f550 + f554); }
+};
+extern "C" void func_000EF13C(s32 a0_) {
+    ObjEF13C *a0 = (ObjEF13C *)a0_;
+    for (IterEF13C it = a0->begin(); it != a0->end(); it++) {
+        (*it)->f480 = true;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF13C);
+#endif
 
 #if FW_VERSION < 250
 #if FW_VERSION == 100
@@ -311,7 +393,26 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_00092E9C);
 #endif
 #endif
 
+#if FW_VERSION == 100
+struct EvEF18C { u32 f0; u16 f4; u16 f6; u8 f8; };
+extern "C" s32 func_000EF18C(void *a0, EvEF18C *a1);
+extern "C" s32 func_000EF18C(void *a0, EvEF18C *a1) {
+    ((void (*)(void *, void *))_ZN3paf9PhHandler18HandleKeycodeEventEPNS_7PhEventE)(a0, a1);
+    if (a1->f4 == 0x11) {
+        switch (a1->f8) {
+        case 0x1B:
+            ((void (*)(void *, s32, void *))_ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE)(a0, 0x80001, a1);
+            break;
+        case 0x1C:
+            ((void (*)(void *, s32, void *))_ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE)(a0, 0x80002, a1);
+            break;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF18C);
+#endif
 
 #if FW_VERSION < 250
 s32 func_000EF208(s32 arg0, s32 arg1) {

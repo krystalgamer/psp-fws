@@ -9748,7 +9748,7 @@ void func_000EEDD0(struct Unk_vt_func_000EEDD0_arg0 **arg0);
 s32 func_000EEFFC(struct Unk_func_000EEFFC_0 *arg0);
 void func_000EEFFC_v150(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000EF01C(s32, s32, s32);
-M2C_UNK func_000EF13C(s32);
+void func_000EF13C(s32);
 s32 func_000EF208(s32 arg0, s32 arg1);
 void func_000EF250(struct Unk_func_000EF250_0 *arg0);
 s32 func_000EF4C0(s32 arg0, s32 arg1);
@@ -9784,7 +9784,11 @@ s32 func_000F0DCC(void);
 s32 func_000F0DD4(void);
 s32 func_000F0DDC(void);
 s32 func_000F0DE4(void);
+#if FW_VERSION == 100 && defined(__cplusplus)
+s32 func_000F0E3C(s32, s32, bool);
+#else
 s32 func_000F0E3C(s32, s32, s32);
+#endif
 #ifdef __cplusplus
 M2C_UNK func_000F0E94(...);
 #endif

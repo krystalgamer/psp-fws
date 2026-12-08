@@ -816,7 +816,37 @@ void func_000CD1F8(char *p, char *q) {
 
 INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000CD248);
 
-INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000CD2B0);
+template<class T> struct IterCD {
+    T *p;
+    IterCD() {}
+    IterCD(T *x) : p(x) {}
+    IterCD(const IterCD &o) : p(o.p) {}
+    ~IterCD() {}
+    IterCD &operator+=(s32 n) { p += n; return *this; }
+    IterCD operator+(s32 n) const { IterCD t(*this); return t += n; }
+};
+struct EntCD { u8 d[0x20]; };
+struct Vec_CD56C;
+struct VecIter_CD56C;
+extern "C" VecIter_CD56C func_000CD56C(Vec_CD56C *, const VecIter_CD56C &, const VecIter_CD56C &);
+extern "C" s32 func_000CD248(void *, void *, s32);
+struct VecCD {
+    EntCD *data;
+    s32 sz;
+    s32 size() const { return sz; }
+    IterCD<EntCD> begin() { return IterCD<EntCD>(data); }
+    IterCD<EntCD> erase(IterCD<EntCD> pos) {
+        return ((IterCD<EntCD> (*)(VecCD *, IterCD<EntCD>, IterCD<EntCD>))func_000CD56C)(this, pos, pos + 1);
+    }
+};
+struct ObjCD { s32 f0; VecCD vec; };
+
+extern "C" s32 func_000CD2B0(void *a0_, void *a1) {
+    ObjCD *a0 = (ObjCD *)a0_;
+    if (!func_000CD248(a0, a1, 0)) return 0;
+    a0->vec.erase(a0->vec.begin());
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_00073E44);
 
@@ -831,7 +861,16 @@ extern "C" s32 func_000CD388(s32 a, s32 b) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000CD3B8);
+extern "C" s32 func_000CD3B8(ObjCD *a0, s32 a1);
+extern "C" s32 func_000CD3B8(ObjCD *a0, s32 a1) {
+    if (a1 < a0->vec.size()) {
+        if (a1 >= 0) {
+            a0->vec.erase(a0->vec.begin() + a1);
+            return 1;
+        }
+    }
+    return 0;
+}
 
 void func_000CD528(struct Unk_func_000CD528_0 *arg0) {
     arg0->unk0 = 0;

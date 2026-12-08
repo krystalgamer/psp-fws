@@ -788,7 +788,37 @@ extern "C" void func_00048AB8(int *r, void *a) { int t[2]; r[0] = (int)((char*)&
 
 INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_00048B08);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_00048B70);
+template<class T> struct Iter48 {
+    T *p;
+    Iter48() {}
+    Iter48(T *x) : p(x) {}
+    Iter48(const Iter48 &o) : p(o.p) {}
+    ~Iter48() {}
+    Iter48 &operator+=(s32 n) { p += n; return *this; }
+    Iter48 operator+(s32 n) const { Iter48 t(*this); return t += n; }
+};
+struct Ent48 { u8 d[0x20]; };
+struct Vec_48E2C;
+struct VecIter_48E2C;
+extern "C" VecIter_48E2C func_00048E2C(Vec_48E2C *, const VecIter_48E2C &, const VecIter_48E2C &);
+extern "C" s32 func_00048B08(void *, void *, s32);
+struct Vec48 {
+    Ent48 *data;
+    s32 sz;
+    s32 size() const { return sz; }
+    Iter48<Ent48> begin() { return Iter48<Ent48>(data); }
+    Iter48<Ent48> erase(Iter48<Ent48> pos) {
+        return ((Iter48<Ent48> (*)(Vec48 *, Iter48<Ent48>, Iter48<Ent48>))func_00048E2C)(this, pos, pos + 1);
+    }
+};
+struct Obj48 { s32 f0; Vec48 vec; };
+
+extern "C" s32 func_00048B70(void *a0_, void *a1) {
+    Obj48 *a0 = (Obj48 *)a0_;
+    if (!func_00048B08(a0, a1, 0)) return 0;
+    a0->vec.erase(a0->vec.begin());
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_0005FD88);
 
@@ -803,7 +833,16 @@ extern "C" s32 func_00048C48(s32 a, s32 b) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_00048C78);
+extern "C" s32 func_00048C78(Obj48 *a0, s32 a1);
+extern "C" s32 func_00048C78(Obj48 *a0, s32 a1) {
+    if (a1 < a0->vec.size()) {
+        if (a1 >= 0) {
+            a0->vec.erase(a0->vec.begin() + a1);
+            return 1;
+        }
+    }
+    return 0;
+}
 
 void func_00048DE8(struct Unk_func_00048DE8_0 *arg0) {
     arg0->unk0 = 0;

@@ -294,7 +294,38 @@ s32 func_000C3B84(s32 arg0) {
     return D_001A53E0;
 }
 
+#if FW_VERSION == 100
+template<class T> struct IterC3B90 {
+    T *p;
+    IterC3B90() {}
+    IterC3B90(T *x) : p(x) {}
+    IterC3B90(const IterC3B90 &o) : p(o.p) {}
+    ~IterC3B90() {}
+    IterC3B90 &operator+=(s32 n) { p += n; return *this; }
+    IterC3B90 operator+(s32 n) const { IterC3B90 t(*this); return t += n; }
+};
+struct V_4258;
+struct It_4258;
+extern "C" It_4258 func_000C4258(V_4258 *, const It_4258 &, const It_4258 &);
+struct VecC3B90 {
+    int *data;
+    s32 size;
+    IterC3B90<int> begin() { return IterC3B90<int>(data); }
+    IterC3B90<int> erase(IterC3B90<int> pos) {
+        return ((IterC3B90<int> (*)(VecC3B90 *, IterC3B90<int>, IterC3B90<int>))func_000C4258)(this, pos, pos + 1);
+    }
+};
+extern "C" s32 func_000C3B90(s32 a0);
+extern "C" s32 func_000C3B90(s32 a0) {
+    VecC3B90 *v = (VecC3B90 *)D_001A53DC;
+    if (a0 >= v->size) return 0;
+    IterC3B90<int> it = v->begin() + a0;
+    v->erase(it);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3B90);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3C00);
 

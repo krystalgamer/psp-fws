@@ -380,7 +380,22 @@ s32 func_000F0DB8(struct Unk_func_000F0DB8_0 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 282
+#if FW_VERSION == 100
+extern "C" s32 func_000F0E3C(s32 a0_, s32 a1, bool a2) {
+    char *a0 = (char *)a0_;
+    switch (a1) {
+    case 0x30:
+        a0[0x330] = a2;
+        ((void (*)(void *))func_000F1B14)(a0);
+        return 0;
+    case 0x31:
+        a0[0x331] = a2;
+        return 0;
+    default:
+        return _ZN3paf8PhWidget8SetStyleEib((s32)a0, a1, a2);
+    }
+}
+#elif FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0E3C);
 #endif
 
@@ -752,7 +767,31 @@ s32 paf::PhSpin::SetAnimTime(float cxxp1) {
 }
 #endif
 
+#if FW_VERSION == 100
+struct ObjF1840 {
+    u8 pad[0x330];
+    bool f330, f331, f332;
+    u8 pad333;
+    s32 f334;
+    s32 f338, f33C, f340, f344, f348;
+};
+extern "C" s32 func_000F1840(ObjF1840 *a0, s32 a1, s32 a2, bool a3);
+extern "C" s32 func_000F1840(ObjF1840 *a0, s32 a1, s32 a2, bool a3) {
+    if (a0->f332) return -1;
+    if (a1 < 0 || a2 < a1) return -1;
+    a0->f332 = true;
+    a0->f330 = a3;
+    a0->f338 = a1;
+    a0->f33C = a2;
+    a0->f340 = a2;
+    a0->f344 = a1;
+    a0->f348 = -1;
+    ((void (*)(void *))func_000F1B14)(a0);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F1840);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000EAB3C);

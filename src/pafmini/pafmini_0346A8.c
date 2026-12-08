@@ -1853,7 +1853,38 @@ s32 func_0003F488(void) {
     return D_000E1768;
 }
 
+#if FW_VERSION == 100
+template<class T> struct Iter3F494 {
+    T *p;
+    Iter3F494() {}
+    Iter3F494(T *x) : p(x) {}
+    Iter3F494(const Iter3F494 &o) : p(o.p) {}
+    ~Iter3F494() {}
+    Iter3F494 &operator+=(s32 n) { p += n; return *this; }
+    Iter3F494 operator+(s32 n) const { Iter3F494 t(*this); return t += n; }
+};
+struct V_FB5C;
+struct It_FB5C;
+extern "C" It_FB5C func_0003FB5C(V_FB5C *, const It_FB5C &, const It_FB5C &);
+struct Vec3F494 {
+    int *data;
+    s32 size;
+    Iter3F494<int> begin() { return Iter3F494<int>(data); }
+    Iter3F494<int> erase(Iter3F494<int> pos) {
+        return ((Iter3F494<int> (*)(Vec3F494 *, Iter3F494<int>, Iter3F494<int>))func_0003FB5C)(this, pos, pos + 1);
+    }
+};
+extern "C" s32 func_0003F494(s32 a0);
+extern "C" s32 func_0003F494(s32 a0) {
+    Vec3F494 *v = (Vec3F494 *)&D_000E1764;
+    if (a0 >= v->size) return 0;
+    Iter3F494<int> it = v->begin() + a0;
+    v->erase(it);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003F494);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003F504);
 
