@@ -9964,7 +9964,11 @@ s32 func_000F5420(u8 arg0);
 s32 func_000F548C(u8 arg0);
 s32 func_000F54E4(s16 arg0);
 s32 func_000F5548(u16 arg0);
+#if FW_VERSION == 100
+void func_000F55E0(void *, float, float);
+#else
 void func_000F55E0(void *);
+#endif
 s32 func_000F562C(u16 arg0);
 s32 func_000F56C8(u8 arg0);
 void func_000F5748(s32 arg0, s32 arg1);

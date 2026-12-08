@@ -821,9 +821,26 @@ int paf::PhXmItem::LabelScrollSet(vec4 const &v, float a, float b) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmItem14LabelScrollSetERK4vec4ff);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_000F54B0(paf::PhXmItem *self, bool flag, float a, float b) {
+    self->SetAnim(0x100001F, a + a / 3.0f, b + a / 6.0f, 0, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    self->SetAnim(0x1000021, a, b, 0, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    if (flag) {
+        self->SetAnim(0x1000017, a + a / 6.0f, b, 0, vec4(-137.0f, 0.0f, 0.0f, 1.0f));
+    }
+}
+
+extern "C" void func_000F55E0(void *self_, float a, float b) {
+    paf::PhXmItem *self = (paf::PhXmItem *)self_;
+    self->SetAnim(0x100001F, a, b, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    self->SetAnim(0x1000021, a, b + a / 6.0f, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    self->SetAnim(0x1000017, a * 0.5f, b, 4, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F54B0);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F55E0);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmItem11PlayerStartEffRK4vec4);
@@ -935,7 +952,23 @@ void sv000F59E4(char *o, float x, float y, float z) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F59E4);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_000F5A30(void *self_, vec4 const &v, float a, float b, int flag) {
+    paf::PhXmItem *self = (paf::PhXmItem *)self_;
+    vec4 base;
+    if ((u8)flag) {
+        base = self->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    } else {
+        base.x = 0.0f;
+        base.y = 0.0f;
+        base.z = 0.0f;
+        base.w = 0.0f;
+    }
+    self->SetAnim(0x1000017, a, b, 4, v - base);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F5A30);
+#endif
 
 #if FW_VERSION < 200 || FW_VERSION >= 250
 int paf::PhXmItem::IconSize(vec4 const &v, float a, float b) {
