@@ -9093,7 +9093,38 @@ s32 func_00008A3C(SceUmdDrive *drive, u32 *param)
 INCLUDE_ASM("nonmatchings/umdman", func_0000896C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_0000B1C0(s32 cmd, SceUmdDrive *drive, void *param) {
+    u8 *p = (u8 *)param;
+
+    if (drive == NULL || drive->cmd == NULL || drive->cmd->buf == NULL || p == NULL) {
+        return 0x80010016;
+    }
+    drive->cmd->buf[0] = cmd;
+    if (cmd == 0xF6) {
+        drive->cmd->buf[1] = p[6];
+        drive->cmd->buf[2] = p[3];
+        drive->cmd->buf[3] = (*(u32 *)&p[0]) >> 16;
+        drive->cmd->buf[4] = (*(u32 *)&p[0]) >> 8;
+        drive->cmd->buf[5] = p[0];
+    } else if (cmd == 0xF7 || cmd == 0xF8) {
+        drive->cmd->buf[1] = (*(u16 *)&p[0]) >> 8;
+        drive->cmd->buf[2] = p[0];
+        drive->cmd->buf[3] = 0;
+        drive->cmd->buf[4] = 0;
+        drive->cmd->buf[5] = 0;
+    } else {
+        return 0x8021101D;
+    }
+    drive->cmd->buf[6] = 0;
+    drive->cmd->buf[7] = 0;
+    drive->cmd->buf[8] = 0;
+    drive->cmd->buf[9] = 0;
+    drive->cmd->buf[10] = 0;
+    drive->cmd->buf[11] = 0;
+    return 0;
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", func_0000B1C0);
 #endif
 
