@@ -438,7 +438,23 @@ extern "C" s32 func_0011D3A0(S_0011D3A0 *self) {
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011D3A0);
 #endif
 
+#if FW_VERSION == 100
+struct Clut_11D414 { u8 pad[0x24]; u8 f24; };
+struct S_11D414 { u8 pad[0x6C]; Clut_11D414 *f6C; };
+extern "C" s32 func_0011D414(S_11D414 *self, Clut_11D414 **clut) {
+    if (*clut != 0) {
+        if (!(*clut)->f24) return 0x65;
+        if (D_0013BA18 == self) {
+            s32 r = func_000C535C((s32 *) *clut);
+            if (r != 0) return r;
+        }
+    }
+    func_0000C8BC((s32) &self->f6C, (s32) *clut);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011D414);
+#endif
 #endif
 
 #if FW_VERSION < 270
@@ -701,7 +717,29 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf11SurfaceCLUT4CopyEPv);
 #endif
 
 #if FW_VERSION < 270 || FW_VERSION == 282
+#if FW_VERSION == 100
+struct SemaLk_11E6FC {
+    s32 *s;
+    SemaLk_11E6FC(s32 *p) : s(p) { sceKernelWaitSema(*s, 1, 0); }
+    ~SemaLk_11E6FC() { sceKernelSignalSema(*s, 1); }
+};
+struct Node_11E6FC { s32 pad; Node_11E6FC *next; };
+struct Surf_11E6FC { u8 pad[0x10]; Node_11E6FC node; s32 pad18; void *pool; s32 f20; };
+extern s32 D_0013BA44;
+extern Node_11E6FC D_0013BA3C;
+extern "C" void func_0011E6FC(void *pool) {
+    SemaLk_11E6FC lk(&D_0013BA44);
+    for (Node_11E6FC *n = D_0013BA3C.next; n != &D_0013BA3C; n = n->next) {
+        Surf_11E6FC *s = n ? (Surf_11E6FC *) ((u8 *) n - 0x10) : 0;
+        if (s->pool == pool) {
+            s->f20 = 0;
+            s->pool = 0;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011E6FC);
+#endif
 #endif
 
 #if FW_VERSION == 282

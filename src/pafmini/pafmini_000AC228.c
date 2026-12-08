@@ -209,7 +209,22 @@ s32 func_000AD390(struct Unk_func_000935E4_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+struct S_F93D4E1F { u8 pad[0x78]; struct Unk_func_00095D98_0 *f78; s32 f7C; void (*f80)(s32, S_F93D4E1F *); u8 pad2[0x24]; void *fA8; };
+extern "C" s32 scePaf_F93D4E1F(S_F93D4E1F *self) {
+    if (self->fA8 != 0) {
+        sceCccSetCTable(0, 0);
+        sceCccSetTable(0, 0);
+    }
+    if (self->f78 != 0) {
+        func_00095D98(self->f78);
+    }
+    self->f80(0, self);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", scePaf_F93D4E1F);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B1894);
