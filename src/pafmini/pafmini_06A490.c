@@ -1064,7 +1064,46 @@ s32 paf::PhXmList::SetItemNum(int cxxp1) {
     return var_v0;
 }
 
+#if FW_VERSION == 100
+extern "C" const char D_000D9744[];
+extern "C" void func_00071D74(void *, void *);
+extern "C" void func_0006FB54(void *, float);
+extern "C" void _ZN3paf8PhXmItemC1EPNS_8PhWidgetEPNS_8PhAppearE(void *, void *, void *);
+
+struct PafListHead_6C834 {
+    PafListNode<paf::PhXmItem *> *node;
+    s32 count;
+};
+
+extern "C" s32 func_0006C834(paf::PhXmList *self, s32 a1, s32 a2) {
+    *(s32 *)((u8 *)self + 0x338) = a1;
+    *(s32 *)((u8 *)self + 0x344) = a1;
+    *(s32 *)((u8 *)self + 0x348) = a2;
+    self->itemCount = a1 + a2 + 1;
+    PafListHead_6C834 *lst = (PafListHead_6C834 *)((u8 *)self + 0x390);
+    for (s32 i = lst->count; i < self->itemCount; i++) {
+        void *item = (void *) _Znwj(0x340);
+        _ZN3paf8PhXmItemC1EPNS_8PhWidgetEPNS_8PhAppearE(item, *(void **)((u8 *)self + 0x354), 0);
+        void *tmp = item;
+        func_00071D74(lst, &tmp);
+    }
+    PafListIter<paf::PhXmItem *> it(self->items->next);
+    char buf[0x40];
+    for (s32 i = 0; i < self->itemCount; i++) {
+        sce_paf_private_sprintf(buf, D_000D9744, i);
+        func_00002464((s32)((u8 *)(*it) + 4), (s32)buf);
+        paf::PhXmItem *item = *it;
+        ((s32 (*)(void *, s32, void *))(*(void ***)item)[0x74 / 4])(item, 0x38, (u8 *)self + 0x370);
+        item = *it;
+        ((s32 (*)(void *, s32, s32))(*(void ***)item)[0x6C / 4])(item, 0x39, *(s32 *)((u8 *)self + 0x35C));
+        it++;
+    }
+    func_0006FB54(self, 0.0f);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C834);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList11SetItemTypeEii);
 
