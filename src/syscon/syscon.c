@@ -185,7 +185,55 @@ INCLUDE_ASM("nonmatchings/syscon", sceSysconCmdExecAsync);
 INCLUDE_ASM("nonmatchings/syscon", sceSysconCmdCancel);
 #endif
 
+#if FW_VERSION == 100
+s32 sceSysconCmdSync(SceSysconPacket *packet, s32 noWait) {
+    s32 intr;
+    s32 sema;
+
+    if (noWait == 0) {
+        if (sceKernelIsIntrContext())
+            return (s32)0x80000030;
+        intr = sceKernelCpuSuspendIntr();
+        if (intr == 0) {
+            sceKernelCpuResumeIntr(0);
+            return (s32)0x80000031;
+        }
+        if (packet->status & 0x80000) {
+            sceKernelCpuResumeIntr(intr);
+        } else {
+            sema = sceKernelCreateSema("SceSysconSync", 1, 0, 1, NULL);
+            if (sema < 0) {
+                sceKernelCpuResumeIntr(intr);
+                return sema;
+            }
+            packet->semaId = sema;
+            sceKernelCpuResumeIntr(intr);
+            sceKernelWaitSema(sema, 1, NULL);
+            sceKernelDeleteSema(sema);
+        }
+    } else if (noWait == 1) {
+        if (packet == NULL) {
+            if (D_00004600.queue[0][0] != NULL ||
+                D_00004600.queue[0][1] != NULL ||
+                D_00004600.queue[0][2] != NULL ||
+                D_00004600.queue[0][3] != NULL)
+                return 1;
+            return 0;
+        }
+        if (!(packet->status & 0x80000))
+            return 1;
+    } else {
+        return (s32)0x80000107;
+    }
+    if (packet->status & 0xB00000)
+        return (s32)0x80250002;
+    if ((packet->rx[2] & 0x80) && packet->rx[2] != 0x82)
+        return (s32)(0x80250000 | packet->rx[2]);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/syscon", sceSysconCmdSync);
+#endif
 
 s32 func_00001444(s32 *ptr, s32 cmd) {
     SceSysconPacket packet;

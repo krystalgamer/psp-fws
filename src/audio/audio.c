@@ -827,7 +827,78 @@ s32 audioSRCOutputDmaCb(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/audio", audioSRCOutputDmaCb);
 #endif
 
+#if FW_VERSION == 100
+s32 sceAudioSRCChReserve(s32 sampleCount, s32 freq, s32 channels) {
+    s32 intr;
+    u32 hwFreq;
+
+    if (channels != 4 && channels != 2)
+        return (s32)0x80000104;
+    if (channels == 4)
+        return (s32)0x80000003;
+    if ((u32)((sampleCount * channels) / 2 - 0x10) >= 0x1000)
+        return (s32)0x80000104;
+    if (freq == 0 || g_audio.freq == freq) {
+        freq = g_audio.freq;
+        hwFreq = 0;
+    } else {
+        if (g_audio.freq != 44100)
+            return (s32)0x80000021;
+        switch (freq) {
+        case 48000:
+            hwFreq = 256;
+            break;
+        case 32000:
+            hwFreq = 64;
+            break;
+        case 24000:
+            hwFreq = 32;
+            break;
+        case 22050:
+            hwFreq = 16;
+            break;
+        case 16000:
+            hwFreq = 8;
+            break;
+        case 12000:
+            hwFreq = 4;
+            break;
+        case 11025:
+            hwFreq = 2;
+            break;
+        case 8000:
+            hwFreq = 1;
+            break;
+        default:
+            return (s32)0x8026000A;
+        }
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (g_audio.srcChFreq != 0) {
+        sceKernelCpuResumeIntr(intr);
+        return (s32)0x80000021;
+    }
+    g_audio.srcChSampleCnt = sampleCount;
+    g_audio.srcChFreq = freq;
+    g_audio.numChans = channels * 2;
+    sceKernelCpuResumeIntr(intr);
+    while (HW(0xBE00000C) & 2)
+        ;
+    if (hwFreq != 0) {
+        HW(0xBE000040) = 4;
+        HW(0xBE000044) = hwFreq;
+        HW(0xBE00002C) = 2;
+        while (HW(0xBE000040) & 2)
+            ;
+    } else {
+        HW(0xBE000040) = 1;
+        HW(0xBE00002C) = 2;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/audio", sceAudioSRCChReserve);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00001CFC(s32 vol, void *buf) {
