@@ -15,7 +15,7 @@ typedef struct {
 } pspTime;
 
 typedef struct {
-    s32 tv_sec;
+    long tv_sec;
     s32 tv_usec;
 } SceKernelTimeval;
 
