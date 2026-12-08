@@ -1247,7 +1247,57 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000BEC0);
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C4A4);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+struct Su75A0Item {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual s32 vC();
+};
+struct Su75A0Obj {
+    u8 pad0[0xC];
+    VList list;
+    u8 pad14[0x24];
+    void *unk38;
+};
+void func_000075A0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    if (arg == NULL) {
+        w->KillTimerCB(0x70);
+        return;
+    }
+    if (func_0000ABD8(M2C_FIELD(M2C_FIELD(arg, void **, 0x38), void **, 0x18)) != 0) {
+        goto kill;
+    }
+    {
+        Su75A0Obj *o = (Su75A0Obj *)arg;
+        void *o38 = o->unk38;
+        if (M2C_FIELD(o38, u8 *, 0x51) != 0) {
+            return;
+        }
+        s32 cnt = 0;
+        VList::iterator it = o->list.begin();
+        if (func_000008C0(o38) != 5) {
+            while (it != o->list.end()) {
+                if (((Su75A0Item *)it.node->value)->vC() != 0) {
+                    cnt++;
+                }
+                it++;
+            }
+        } else {
+            for (it = o->list.begin(); it != o->list.end(); it++) {
+                if (((Su75A0Item *)it.node->value)->vC() != 0) {
+                    cnt++;
+                }
+            }
+        }
+        if (cnt != 0) {
+            return;
+        }
+    }
+kill:
+    w->KillTimerCB(0x70);
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000075A0);
 #endif
 
