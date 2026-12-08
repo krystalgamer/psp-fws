@@ -318,7 +318,61 @@ s32 sceMgrGenerateICV(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return var_s5;
 }
 
+#if FW_VERSION == 100
+s32 func_00002F84(u32 *mac, void *src, u32 *iv, u32 size, s32 keyReg) {
+    s32 ret;
+
+    if (size & 7) {
+        return 0x80501002;
+    }
+    if (size == 0) {
+        return 0;
+    }
+    ret = func_00000424(keyReg, -1, -1);
+    if (ret < 0) {
+        goto end;
+    }
+    if (iv != NULL) {
+        func_000002C8(iv);
+    } else {
+        func_000002C8((u32 *)&D_0000AEE0);
+    }
+    size -= 8;
+    func_000002EC(src);
+    src = (u8 *)src + 8;
+    while (size != 0) {
+        func_0000027C(0x1300);
+        func_000002EC(src);
+        ret = func_0000064C();
+        size -= 8;
+        src = (u8 *)src + 8;
+        if (ret < 0) {
+            goto end;
+        }
+    }
+    ret = func_000006CC(0x1300);
+    if (ret < 0) {
+        goto end;
+    }
+    ret = func_000006CC(0x1301);
+    if (ret < 0) {
+        goto end;
+    }
+    if (mac != NULL) {
+        ret = func_000006CC(0x1310);
+        if (ret < 0) {
+            goto end;
+        }
+        func_00000310(mac);
+        return ret;
+    }
+    ret = func_000006CC(0x1311);
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00002F84);
+#endif
 
 INCLUDE_ASM("nonmatchings/mgr_seed", func_0000310C);
 
