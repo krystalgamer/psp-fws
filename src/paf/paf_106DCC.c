@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
 /* cflags[100]: -O2 -fno-merge-constants */
 #include "common.h"
 #include "paf_decls.h"
@@ -1230,11 +1231,94 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010FFC8);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00110650);
 
+#if FW_VERSION == 100
+struct V24_110CD8 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual int v24(s32, s32, float);
+    virtual int v28(s32, s32, const vec4 &);
+};
+struct W_AnimApp {
+    u8 pad[0x1E8];
+    V24_110CD8 *app;
+};
+struct A1_AnimT {
+    u8 pad[0x10];
+    float t;
+};
+struct A3_110D3C {
+    u8 pad[0x20];
+    vec4 v20;
+    vec4 v30;
+};
+struct A3_110DE0 {
+    u8 pad[0x760];
+    vec4 v760;
+    vec4 v770;
+};
+struct A3_115A00 {
+    u8 pad[0x280];
+    vec4 v280;
+    vec4 v290;
+    vec4 v2A0;
+    vec4 v2B0;
+};
+vec4 operator*(const vec4 &, float);
+vec4 operator+(const vec4 &, const vec4 &);
+extern "C" const float D_0019C5AC;
+extern "C" void func_00110CD8(void *a0, void *a1, s32 a2, vec4 *a3) {
+    float f0 = a3->x;
+    float f1 = M2C_FIELD(a1, float *, 0x10);
+    float v;
+    if (f0 > f1) {
+        v = f0;
+    } else {
+        float k = D_0019C5AC;
+        a3->x = k;
+        a3->y = k;
+        a3->z = k;
+        a3->w = k;
+        v = f1;
+    }
+    M2C_FIELD(a0, V24_110CD8 **, 0x1E8)->v24(7, 0x14, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00110CD8);
+#endif
 
+#if FW_VERSION == 100
+extern "C" const float D_0019C5B0;
+extern "C" const float D_0019C5B4;
+extern "C" void func_00110D3C(W_AnimApp *a0, A1_AnimT *a1, s32 a2, A3_110D3C *a3) {
+    float t = a1->t;
+    const vec4 &b = a3->v30;
+    V24_110CD8 *app = a0->app;
+    vec4 v = a3->v20 * (D_0019C5B0 - t) + b * t;
+    app->v24(7, 0x14, v.x);
+}
+
+extern "C" void func_00110DE0(W_AnimApp *a0, A1_AnimT *a1, s32 a2, A3_110DE0 *a3) {
+    float t = a1->t;
+    float s = D_0019C5B4 - t;
+    const vec4 &va = a3->v760;
+    const vec4 &vb = a3->v770;
+    V24_110CD8 *app1 = a0->app;
+    app1->v28(8, 0x13, va * s + vb * t);
+    V24_110CD8 *app2 = a0->app;
+    app2->v28(9, 0x13, va * s + vb * t);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00110D3C);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00110DE0);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B7210);
@@ -1845,11 +1929,66 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011519C);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_001155CC);
 
+#if FW_VERSION == 100
+extern "C" const float D_0019CCC8;
+extern "C" const float D_0019CCCC;
+extern "C" const float D_0019CCD0;
+extern "C" void func_00115A00(W_AnimApp *a0, A1_AnimT *a1, s32 a2, A3_115A00 *a3) {
+    float t = a1->t;
+    float s = D_0019CCC8 - t;
+    const vec4 &va = a3->v280;
+    const vec4 &vb = a3->v290;
+    V24_110CD8 *app1 = a0->app;
+    app1->v24(0x1C, 0x14, (va * s + vb * t).w);
+    V24_110CD8 *app2 = a0->app;
+    app2->v24(0x1D, 0x14, (va * s + vb * t).w);
+}
+
+extern "C" void func_00115B18(W_AnimApp *a0, A1_AnimT *a1, s32 a2, A3_115A00 *a3) {
+    float t = a1->t;
+    const vec4 &b = a3->v2B0;
+    vec4 v = a3->v2A0 * (D_0019CCCC - t) + b * t;
+    a0->app->v28(0x1C, 0x10, v);
+    float d = D_0019CCD0;
+    v.x += d;
+    v.y -= d;
+    a0->app->v28(0x1D, 0x10, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00115A00);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00115B18);
+#endif
 
+#if FW_VERSION == 100
+struct A3_115BF8 {
+    u8 pad[0x2C0];
+    vec4 v2C0;
+    vec4 v2D0;
+    u8 pad2E0[0x40];
+    vec4 v320;
+    vec4 v330;
+};
+extern "C" const float D_0019CCD4;
+extern "C" void func_00115BF8(W_AnimApp *a0, A1_AnimT *a1, s32 a2, A3_115BF8 *a3) {
+    float t = a1->t;
+    float s = D_0019CCD4 - t;
+    const vec4 *va = &a3->v2C0;
+    const vec4 *vb = &a3->v2D0;
+    V24_110CD8 *app1 = a0->app;
+    app1->v24(0x19, 0x14, (*va * s + *vb * t).w);
+    V24_110CD8 *app2 = a0->app;
+    app2->v24(0x1E, 0x14, (*va * s + *vb * t).w);
+    V24_110CD8 *app3 = a0->app;
+    app3->v24(0x1F, 0x14, (*va * s + *vb * t).w);
+    va = &a3->v320;
+    vb = &a3->v330;
+    V24_110CD8 *app4 = a0->app;
+    app4->v24(0x1A, 0x14, (*va * s + *vb * t).w);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00115BF8);
+#endif
 
 #if FW_VERSION == 100
 struct B_5DC4 { char pad[0x360]; vec4 c0, c1; };
@@ -1962,9 +2101,146 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011643C);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_001164E0);
 
+#if FW_VERSION == 100
+struct PhPrimV8 {
+    virtual void v0();
+    virtual void v4();
+    virtual void Render(const paf::PhWidget *, const vec4 &);
+};
+struct PhApp116584 {
+    void *vtbl;
+    paf::PhWidget *widget;     /* 0x004 */
+    u8 pad008[0x18];
+    paf::PhSPrim prim020;      /* 0x020 */
+    u8 pad020[0xC0 - sizeof(paf::PhSPrim)];
+    PhPrimV8 *primE0;          /* 0x0E0 */
+    u8 pad0E4[0x0C];
+    paf::PhSPrim prim0F0;      /* 0x0F0 */
+    u8 pad0F0[0xE0 - sizeof(paf::PhSPrim)];
+    paf::PhSPrim prim1D0;      /* 0x1D0 */
+    u8 pad1D0[0xC0 - sizeof(paf::PhSPrim)];
+    paf::PhSPrim prim290;      /* 0x290 */
+    u8 pad290[0xC0 - sizeof(paf::PhSPrim)];
+    paf::PhSPrim prim350;      /* 0x350 */
+    u8 pad350[0x800 - sizeof(paf::PhSPrim)];
+    u8 flagB50;                /* 0xB50 */
+    u8 padB51[0x0F];
+    vec4 colB60;               /* 0xB60 */
+    vec4 colB70;               /* 0xB70 */
+    vec4 colB80;               /* 0xB80 */
+};
+extern "C" vec4 &func_00118C7C(vec4 &, const vec4 &);
+extern "C" void func_00116584(PhApp116584 *self) {
+    paf::PhWidget *w = self->widget;
+    if (w == 0) {
+        return;
+    }
+    vec4 col = *(vec4 *) ((u8 *) w + 0x210);
+    col.w *= *(float *) ((u8 *) w + 0x208);
+    func_00118C7C(col, self->flagB50 ? self->colB60 : self->colB70);
+    self->prim290.Render(self->widget, col);
+    self->prim1D0.Render(self->widget, col);
+    self->prim350.Render(self->widget, col);
+    self->prim020.Render(self->widget, col);
+    self->prim0F0.Render(self->widget, col);
+    func_00118C7C(col, self->colB80);
+    if (self->primE0 != 0) {
+        self->primE0->Render(self->widget, col);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116584);
+#endif
 
+#if FW_VERSION == 100
+struct Alloc116678 {
+    void *(*alloc)(s32);
+    void (*free)(void *);
+    void *(*realloc)(void *, s32);
+};
+struct Obj116678 {
+    Obj116678 *self;
+    void *fn04;
+    void *fn08;
+    void *fn0C;
+    void *fn10;
+    void *fn14;
+    void *fn18;
+    void *fn1C;
+    void *fn20;
+    void *fn24;
+    void *fn28;
+    void *fn2C;
+    void *fn30;
+    Alloc116678 alloc;
+    s32 unk40;
+    s32 count;
+    s32 locked;
+    void *entries;
+};
+struct S_886C0; struct N_886C0; struct N_88790; struct N_88860; struct N_88930;
+struct S_117084; struct N_117084; struct N_117100; struct N_11717C; struct N_1171F8;
+extern "C" {
+void func_0011689C(s32 *);
+s32 func_000B8E04(s32 *);
+s32 func_000B8E4C(s32 *);
+void func_00116BF4();
+s32 func_00116D44(S_886C0 *, N_886C0 *, s32, s32);
+s32 func_00116E14(S_886C0 *, N_88790 *, s32, s32);
+s32 func_00116EE4(S_886C0 *, N_88860 *, s32, s32);
+s32 func_00116FB4(S_886C0 *, N_88930 *, s32, s32);
+s32 func_00117084(S_117084 *, N_117084 *, s32);
+s32 func_00117100(S_117084 *, N_117100 *, s32);
+s32 func_0011717C(S_117084 *, N_11717C *, s32);
+s32 func_001171F8(S_117084 *, N_1171F8 *, s32);
+}
+extern "C" s32 func_00116678(s32 a_, s32 count) {
+    Alloc116678 *a = (Alloc116678 *) a_;
+    if (a == 0) {
+        return 0;
+    }
+    if (a->alloc == 0) {
+        return 0;
+    }
+    if (a->free == 0) {
+        return 0;
+    }
+    if (a->realloc == 0) {
+        return 0;
+    }
+    Obj116678 *o = (Obj116678 *) a->alloc(0x50);
+    if (__builtin_expect(o == 0, 0)) {
+        return 0;
+    }
+    o->locked = 1;
+    o->alloc = *a;
+    o->count = count;
+    o->unk40 = 0;
+    o->entries = o->alloc.alloc(count * 0x34);
+    if (__builtin_expect(o->entries == 0, 0)) {
+        o->alloc.free(o);
+        return 0;
+    }
+    func_0011689C((s32 *) o);
+    o->fn04 = (void *) func_000B8E04;
+    o->fn08 = (void *) func_000B8E4C;
+    o->fn0C = (void *) func_00116BF4;
+    o->fn10 = (void *) func_00116CE8;
+    o->fn14 = (void *) func_00116D44;
+    o->fn18 = (void *) func_00116E14;
+    o->fn1C = (void *) func_00116EE4;
+    o->fn20 = (void *) func_00116FB4;
+    o->fn24 = (void *) func_00117084;
+    o->fn28 = (void *) func_00117100;
+    o->fn2C = (void *) func_0011717C;
+    o->fn30 = (void *) func_001171F8;
+    o->self = o;
+    o->locked = 0;
+    return (s32) o;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116678);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B8AE0);

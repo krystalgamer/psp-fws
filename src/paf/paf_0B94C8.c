@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 */
 /* cst[100]: unmerged */
 #include "common.h"
 #include "paf_decls.h"
@@ -23,9 +25,73 @@ s32 func_000B97C0(s32 self) {
     }
     return func_000BB308((s32 *) o);
 }
+#if FW_VERSION == 100
+struct ObjB981C {
+    u8 pad[0x38];
+    float f38;
+    float f3C;
+};
+extern "C" s32 func_000B981C(ObjB981C *self, float f0, float f1) {
+    if (self == 0) {
+        return 0x80460002;
+    }
+    if ((double) f0 <= 0.0) {
+        return 0x80460003;
+    }
+    if ((double) f1 <= 0.0) {
+        return 0x80460003;
+    }
+    self->f38 = f0;
+    self->f3C = f1;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B981C);
+#endif
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B98DC);
+#if FW_VERSION == 100
+struct ItemA8_BE8A4 {
+    u32 w[0xA8 / 4];
+};
+extern "C" {
+s32 func_000B98DC(u8 *, s32 *);
+s32 func_000BE828(void *);
+s32 func_000BE8A4(void *, s32, ItemA8_BE8A4 *);
+}
+extern "C" s32 func_000B993C(u8 *self, u8 *out, s32 maxCount) {
+    if (__builtin_expect(self == 0, 0)) {
+        return 0x80460002;
+    }
+    if (__builtin_expect(out == 0, 0)) {
+        return 0x80460003;
+    }
+    s32 err;
+    s32 cnt = func_000B98DC(self, &err);
+    if (__builtin_expect(err != 0, 0)) {
+        return err;
+    }
+    if (cnt < maxCount) {
+        maxCount = cnt;
+    }
+    void *reg;
+    if (__builtin_expect(func_000BE828(&reg) != 0, 0)) {
+        return 0x8046000D;
+    }
+    for (s32 i = 0; i < maxCount; i++) {
+        if (func_000BE8A4(reg, i, (ItemA8_BE8A4 *) out) != 0) {
+            func_00117D98((s32) reg);
+            return 0x8046000D;
+        }
+        out += 0xA8;
+    }
+    if (func_00117D98((s32) reg) != 0) {
+        return 0x8046000D;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B993C);
+#endif
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_0011744C);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B9A44);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B9D98);
@@ -550,7 +616,27 @@ INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BD800);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BDA14);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BDB34);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BDE34);
+#if FW_VERSION == 100
+struct S_BE0F4_In {
+    u32 u0;
+    u32 u4;
+    s32 s[8];
+};
+extern "C" void func_000BE0F4(float *dst, const S_BE0F4_In *src) {
+    dst[0] = (float) src->u0 * 0.015625f;
+    dst[1] = (float) src->u4 * 0.015625f;
+    dst[2] = (float) src->s[0] * 0.015625f;
+    dst[3] = (float) src->s[1] * 0.015625f;
+    dst[4] = (float) src->s[2] * 0.015625f;
+    dst[5] = (float) src->s[3] * 0.015625f;
+    dst[6] = (float) src->s[4] * 0.015625f;
+    dst[7] = (float) src->s[5] * 0.015625f;
+    dst[8] = (float) src->s[6] * 0.015625f;
+    dst[9] = (float) src->s[7] * 0.015625f;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE0F4);
+#endif
 extern "C" u32 func_000BE248(u8 *buf, s32 pos, u32 n);
 extern "C" s32 func_000BE1EC(u8 *buf, s32 pos, s32 n) {
     if (n == 0) {
@@ -634,10 +720,142 @@ extern "C" s32 func_000BE488(float a, float b) {
     if (a < b) r = a / b; else r = b / a;
     return r > 0.999f;
 }
+#if FW_VERSION == 100
+struct S_BE4C0 {
+    float f[5];
+    u16 h[6];
+    u8 b20[0x40];
+    u8 b60;
+};
+extern "C" u32 func_000BE4C0(const S_BE4C0 *p) {
+    u32 mask = 0;
+    if (p == 0) {
+        return 0;
+    }
+    if (p->f[0] > 0.0f) mask |= 0x1;
+    if (p->f[1] > 0.0f) mask |= 0x2;
+    if (p->f[2] > 0.0f) mask |= 0x4;
+    if (p->f[3] > 0.0f) mask |= 0x8;
+    if (p->f[4] > 0.0f) mask |= 0x10;
+    if (p->h[0] != 0) mask |= 0x20;
+    if (p->h[1] != 0) mask |= 0x40;
+    if (p->h[2] != 0) mask |= 0x80;
+    if (p->h[3] != 0) mask |= 0x100;
+    if (p->h[4] != 0) mask |= 0x200;
+    if (p->h[5] != 0) mask |= 0x400;
+    if (p->b20[0] != 0) mask |= 0x800;
+    if (p->b60 != 0) mask |= 0x1000;
+    return mask;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE4C0);
+#endif
+
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE5A0);
+
+#if FW_VERSION == 100
+struct RegParam_BE828 {
+    s32 regtype;
+    char name[0x100];
+    s32 namelen;
+    s32 unk108;
+    s32 unk10C;
+};
+extern "C" const char D_001314E8[];
+extern "C" s32 func_000BE828(void *out) {
+    RegParam_BE828 param;
+    sce_paf_private_memset(&param, 0, sizeof(param));
+    param.regtype = 1;
+    sce_paf_private_strcpy(param.name, D_001314E8);
+    param.namelen = 0;
+    param.unk108 = 0;
+    param.unk10C = 0;
+    return (((s32 (*)(void *, s32, void *)) sceRegOpenRegistry)(&param, 2, out) != 0) ? (s32) 0x8046000D : 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE828);
+#endif
+#if FW_VERSION == 100
+struct RegEntryC_BE8A4 {
+    s32 kind;
+    const char *name;
+    void *dst;
+};
+extern "C" {
+extern const char D_00131640[];
+extern RegEntryC_BE8A4 D_00138BF0[15];
+extern ItemA8_BE8A4 D_0013B918;
+}
+extern "C" s32 func_000BE8A4(void *reg, s32 idx, ItemA8_BE8A4 *out) {
+    char catName[0x101];
+    char keyName[0x101];
+    u32 hCat;
+    u32 hKey;
+    u32 type;
+    u32 size;
+    u32 val0;
+    u32 val2;
+    u32 val3;
+
+    sce_paf_private_memset(catName, 0, sizeof(catName));
+    sce_paf_private_sprintf(catName, D_00131640, idx);
+    if (((s32 (*)(void *, char *, s32, u32 *)) sceRegOpenCategory)(reg, catName, 2, &hCat) != 0) {
+        ((s32 (*)(void *)) sceRegCloseRegistry)(reg);
+        return 0x8046000D;
+    }
+    for (s32 i = 0; i < 15; i++) {
+        sce_paf_private_memset(keyName, 0, sizeof(keyName));
+        sce_paf_private_strcpy(keyName, D_00138BF0[i].name);
+        s32 r = ((s32 (*)(u32, char *, u32 *, u32 *, u32 *)) sceRegGetKeyInfo)(hCat, keyName, &hKey, &type, &size);
+        if (r != 0) {
+            ((s32 (*)(u32)) sceRegCloseCategory)(hCat);
+            return 0x8046000D;
+        }
+        switch (D_00138BF0[i].kind) {
+        case 0:
+            if (size >= 5) {
+                ((s32 (*)(u32)) sceRegCloseCategory)(hCat);
+                return 0x8046000D;
+            }
+            r = ((s32 (*)(u32, u32, void *, u32)) sceRegGetKeyValue)(hCat, hKey, &val0, size);
+            *(float *) D_00138BF0[i].dst = (float) val0 * 0.015625f;
+            break;
+        case 1:
+            if (size >= 0x41) {
+                ((s32 (*)(u32)) sceRegCloseCategory)(hCat);
+                return 0x8046000D;
+            }
+            r = ((s32 (*)(u32, u32, void *, u32)) sceRegGetKeyValue)(hCat, hKey, D_00138BF0[i].dst, size);
+            break;
+        case 2:
+            if (size >= 5) {
+                ((s32 (*)(u32)) sceRegCloseCategory)(hCat);
+                return 0x8046000D;
+            }
+            r = ((s32 (*)(u32, u32, void *, u32)) sceRegGetKeyValue)(hCat, hKey, &val2, size);
+            *(float *) D_00138BF0[i].dst = (float) val2 * 0.015625f;
+            break;
+        case 3:
+            if (size >= 5) {
+                ((s32 (*)(u32)) sceRegCloseCategory)(hCat);
+                return 0x8046000D;
+            }
+            r = ((s32 (*)(u32, u32, void *, u32)) sceRegGetKeyValue)(hCat, hKey, &val3, size);
+            *(u16 *) D_00138BF0[i].dst = (u16) val3;
+            break;
+        }
+        if (r != 0) {
+            ((s32 (*)(u32)) sceRegCloseCategory)(hCat);
+            return 0x8046000D;
+        }
+    }
+    *out = D_0013B918;
+    ((s32 (*)(u32)) sceRegCloseCategory)(hCat);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE8A4);
+#endif
 s32 func_00117D98(s32 arg0) {
     sceRegCloseRegistry();
     return 0;
