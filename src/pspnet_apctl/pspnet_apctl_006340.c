@@ -742,7 +742,30 @@ s32 func_00006F34(s8 *opt, SceNetDhcpLease *l)
     return 0;
 }
 
+#if FW_VERSION == 100
+s8 *func_00006FC8(void *pkt, s32 len, s8 tag)
+{
+    u32 overload = 0;
+    s8 *ret;
+
+    ret = (s8 *)func_00007244(pkt, (void *)len, tag, 0, &overload);
+    if (ret != NULL)
+        return ret;
+    if (overload & 1) {
+        ret = (s8 *)func_00007244(pkt, (void *)len, tag, 1, NULL);
+        if (ret != NULL)
+            return ret;
+    }
+    if (overload & 2) {
+        ret = (s8 *)func_00007244(pkt, (void *)len, tag, 2, NULL);
+        if (ret != NULL)
+            return ret;
+    }
+    return NULL;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006FC8);
+#endif
 
 void func_0000708C(const u8 *src, u8 *dst, s32 n) {
     s32 i;

@@ -1753,8 +1753,29 @@ void regInitIndexEntry(SceRegIndexEntry *e) {
 INCLUDE_ASM("nonmatchings/registry", func_00003318);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION == 100
+s32 func_000034E4(SceRegIndexEntry *cat)
+{
+    SceRegCatData *data = (SceRegCatData *)cat->opened->buf;
+    s32 i;
+    s32 found = 0;
+
+    for (i = 0; i < data->numKeys; i++) {
+        SceRegKeyEntry *key = (SceRegKeyEntry *)((u8 *)data + 0x20) + i;
+        if (key->type == 1) {
+            found = 1;
+            break;
+        }
+    }
+    if (found)
+        return 0x80082724;
+    return 0;
+}
+#elif FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/registry", func_000034E4);
+#endif
+
+#if FW_VERSION < 152
 
 void func_00003594(s32 hive, SceRegIndexEntry *cat, SceRegIregHeader *hdr)
 {
