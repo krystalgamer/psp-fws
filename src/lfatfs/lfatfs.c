@@ -5331,7 +5331,35 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000DBE8);
 INCLUDE_ASM("nonmatchings/lfatfs", func_00008E24);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 df_open(SceIoIob *iob, char *file, s32 flags, SceMode mode) {
+    LFlashDev *dev = &D_0000EED0;
+    void *buf;
+    s32 ret;
+    s32 res;
+
+    buf = sceKernelAllocHeapMemory(dev->heapId, 0x1000);
+    if (buf == NULL) {
+        Kprintf(D_0000D874, D_0000C56C, D_0000D8C0, 0x1CA);
+        sceKernelAssert(0, 0);
+        Kprintf("lflash.c:%s:Mallocfailed: 0x%08x\n", "df_open", 0);
+        return 0x8001000C;
+    }
+    ret = sceKernelWaitSema(dev->semaId, 1, NULL);
+    if (ret < 0) {
+        Kprintf("lflash.c:%s:sceKernelWaitSema, failed 0x%08x\n", "df_open", ret);
+        return ret;
+    }
+    res = df_open_locked(iob, file, flags, mode, buf);
+    ret = sceKernelSignalSema(dev->semaId, 1);
+    if (ret < 0) {
+        Kprintf("lflash.c:%s:sceKernelSignalSema, failed 0x%08x\n", "df_open", ret);
+        return ret;
+    }
+    sceKernelFreeHeapMemory(dev->heapId, buf);
+    return res;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", df_open);
 #endif
 
