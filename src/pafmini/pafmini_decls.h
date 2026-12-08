@@ -5541,7 +5541,9 @@ void _ZN3paf7PhClock15SetShadowRenderEPNS_9PhSRenderE(void);
 void _ZN3paf7PhClock7GetTimeERNS0_10datetime_tE(void);
 void _ZN3paf7PhClock7SetTimeERKNS0_10datetime_tE(void);
 void _ZN3paf7PhClock9SetFormatEii(void);
+#if FW_VERSION != 100
 void _ZN3paf7PhClockC1EPNS_8PhWidgetE(void);
+#endif
 void _ZN3paf7PhMicon8SetMovieERKNS_10MiconRCPtrINS_13MovieResourceEEE(struct Unk_scePaf_95708BC0_0 *arg0);
 void _ZN3paf7PhMicon8SetMusicERKNS_10MiconRCPtrINS_13MusicResourceEEE(struct Unk_scePaf_C85155C9_0 *arg0);
 void _ZN3paf7PhMiconC1EPNS_8PhWidgetEPNS_8PhAppearE(struct Unk_func_0006158C_0 *arg0, s32 arg1, s32 arg2);
