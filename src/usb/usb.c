@@ -158,7 +158,9 @@ s32 sceUsbWaitState(u32 state, s32 waitMode, void *timeout) {
     setK1(oldK1);
     return g_usbbd.actState | g_usbbd.cableState | g_usbbd.connState;
 }
-#elif FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/usb", sceUsbWaitState);
 #endif
 
@@ -1386,7 +1388,9 @@ void func_00003DA0(s32 epNum)
         }
     }
 }
-#elif FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usb", func_00003DA0);
 #endif
 
@@ -1908,11 +1912,15 @@ s32 func_0000732C(void) {
     func_00007440();
     return -1;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usb", func_00007354);
 
 INCLUDE_ASM("nonmatchings/usb", func_00007440);
-#else
+#endif
+
+#if FW_VERSION >= 282
 s32 func_00007344(void) {
     sceSysregUsbAcquireIntr(8);
     func_00007414();
@@ -1954,7 +1962,7 @@ s32 func_000071F0(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION >= 102 && FW_VERSION < 300
 INCLUDE_RODATA("nonmatchings/usb", D_0000A3E4);
 #endif
 
@@ -2019,20 +2027,6 @@ s32 func_0000751C(void) {
     s32 temp_v0;
 
     temp_v0 = sceKernelRegisterSysEventHandler(&D_0000AA2C);
-    if (temp_v0 >= 0) {
-
-    } else {
-        Kprintf("usbbd ERROR : cannot register system event handler : 0x%08x\n", temp_v0);
-    }
-    return temp_v0;
-}
-#endif
-
-#if FW_VERSION == 100
-s32 func_0000751C(void) {
-    s32 temp_v0;
-
-    temp_v0 = sceKernelRegisterSysEventHandler(&D_0000AA3C);
     if (temp_v0 >= 0) {
 
     } else {
@@ -2112,21 +2106,7 @@ s32 func_0000756C(void) {
 }
 #endif
 
-#if FW_VERSION == 100
-s32 func_0000756C(void) {
-    s32 temp_v0;
-
-    temp_v0 = sceKernelUnregisterSysEventHandler(&D_0000AA3C);
-    if (temp_v0 >= 0) {
-
-    } else {
-        Kprintf("usbbd ERROR : cannot unregister system event handler : 0x%08x\n", temp_v0);
-    }
-    return temp_v0;
-}
-#endif
-
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 s32 func_000075BC(s32 arg0) {
     switch (arg0) {                                 /* irregular */
     case 0x1000E:
@@ -2136,39 +2116,6 @@ s32 func_000075BC(s32 arg0) {
         func_0000760C();
         break;
     }
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 100
-s32 func_0000760C(void)
-{
-    SceUsbdDriver *drv;
-    s32 i;
-
-    if (g_usbbd.unkE4 == 0x20)
-        return 0;
-    if (g_usbbd.actState == 0x200 && g_usbbd.cableState == 0x20)
-        func_00005914();
-    if (g_usbbd.connState == 2) {
-        for (drv = g_usbbd.drivers; drv != NULL; drv = drv->link) {
-            if (drv->detach != NULL)
-                drv->detach();
-        }
-        for (i = 0; i < g_usbbd.numEndpoints; i++)
-            func_000026E8(i);
-        g_usbbd.connState = 1;
-    }
-    if (g_usbbd.unkFC != NULL)
-        g_usbbd.speed = 2;
-    sceKernelDisableIntr(0x3B);
-    sceKernelDisableIntr(0x3A);
-    sceSysregUsbIoDisable();
-    sceSysregUsbBusClockDisable();
-    sceSysregUsbClkDisable(1);
-    g_usbbd.unkE4 = 0x20;
-    g_usbbd.cableState = 0x10;
-    func_00000688();
     return 0;
 }
 #endif
@@ -2254,7 +2201,7 @@ s32 func_00007554(s32 arg0) {
 INCLUDE_ASM("nonmatchings/usb", func_000075A4);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_000076B4(void) {
     if (g_usbbd.unkE4 != 0x10) {
         sceSysregUsbAcquireIntr(sceSysregUsbQueryIntr());
@@ -2313,7 +2260,7 @@ s32 func_000076B4(void) {
 INCLUDE_ASM("nonmatchings/usb", func_000076B4);
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION >= 102 && FW_VERSION < 300
 INCLUDE_RODATA("nonmatchings/usb", D_0000A46C);
 
 INCLUDE_RODATA("nonmatchings/usb", D_0000A48C);
@@ -2321,7 +2268,9 @@ INCLUDE_RODATA("nonmatchings/usb", D_0000A48C);
 INCLUDE_RODATA("nonmatchings/usb", D_0000A4C0);
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/usb", sceUsbStart);
+#endif
 
 #if FW_VERSION == 271
 INCLUDE_RODATA("nonmatchings/usb", D_0000A2B8);
@@ -2333,13 +2282,13 @@ INCLUDE_RODATA("nonmatchings/usb", D_0000A2E4);
 INCLUDE_RODATA("nonmatchings/usb", D_0000A2D4);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 102 && FW_VERSION < 271
 INCLUDE_RODATA("nonmatchings/usb", D_0000A024);
 
 INCLUDE_RODATA("nonmatchings/usb", D_0000A050);
 #endif
 
-#if FW_VERSION < 271 || FW_VERSION == 282
+#if (FW_VERSION >= 102 && FW_VERSION < 271) || FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/usb", D_0000A500);
 #endif
 
@@ -2349,27 +2298,29 @@ INCLUDE_RODATA("nonmatchings/usb", D_0000A528);
 INCLUDE_RODATA("nonmatchings/usb", D_0000A54C);
 #endif
 
-#if FW_VERSION < 250 || FW_VERSION == 282
+#if (FW_VERSION >= 102 && FW_VERSION < 250) || FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/usb", D_0000A578);
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION >= 102 && FW_VERSION < 300
 INCLUDE_RODATA("nonmatchings/usb", D_0000A5A4);
 
 INCLUDE_RODATA("nonmatchings/usb", D_0000A5D4);
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/usb", sceUsbStop);
 
 INCLUDE_ASM("nonmatchings/usb", sceUsbGetDrvList);
+#endif
 
-#if FW_VERSION < 300
+#if FW_VERSION >= 102 && FW_VERSION < 300
 INCLUDE_RODATA("nonmatchings/usb", D_0000A690);
 
 INCLUDE_RODATA("nonmatchings/usb", D_0000A6B0);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 102 && FW_VERSION < 271
 s32 sceUsbGetDrvState(const char *name) {
     u32 timeout = 1000000;
     u32 oldK1;
@@ -2413,10 +2364,13 @@ s32 sceUsbGetDrvState(const char *name) {
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/usb", sceUsbGetDrvState);
 #endif
 
+#if FW_VERSION >= 102
 SceUsbdDriver *func_00008244(SceUsbdDriver *list, const char *name) {
     while (list != NULL) {
         if (strncmp(name, list->name, strlen(list->name)) == 0) {
@@ -2438,8 +2392,9 @@ SceUsbdDriver *func_000082A4(SceUsbdDriver *list, SceUsbdDriver **prev, const ch
     }
     return list;
 }
+#endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 void *func_00008334(void *arg0, void *arg1) {
     void *temp_a0;
     void *temp_a2;
@@ -2464,7 +2419,9 @@ void *func_00008334(void *arg0, void *arg1) {
     M2C_FIELD(arg1, s32 *, 0x40) = 0;
     return var_v0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 282
 void *func_00008318(struct Unk_func_00008318_0 *arg0, struct Unk_func_00008318_1 *arg1) {
     struct Unk_func_00008318_temp_a0 *temp_a0;
     void *temp_a2;
@@ -2491,7 +2448,7 @@ void *func_00008318(struct Unk_func_00008318_0 *arg0, struct Unk_func_00008318_1
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 s32 sceUsbbdRegister(SceUsbdDriver *drv) {
     u32 timeout = 1000000;
     s32 ret;
@@ -2540,11 +2497,13 @@ end:
     sceKernelSignalSema(g_usbbd.sema, 1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/usb", sceUsbbdRegister);
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION >= 102 && FW_VERSION < 300
 INCLUDE_RODATA("nonmatchings/usb", D_0000A7C8);
 
 INCLUDE_RODATA("nonmatchings/usb", D_0000A7FC);
@@ -2554,7 +2513,7 @@ INCLUDE_RODATA("nonmatchings/usb", D_0000A82C);
 INCLUDE_RODATA("nonmatchings/usb", D_0000A86C);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 102 && FW_VERSION < 271
 s32 sceUsbbdUnregister(SceUsbdDriver *drv) {
     u32 timeout = 1000000;
     SceUsbdDriver *prev;
@@ -2638,18 +2597,22 @@ INCLUDE_ASM("nonmatchings/usb", sceUsbbdUnregister);
 INCLUDE_ASM("nonmatchings/usb", func_0000800C);
 
 INCLUDE_ASM("nonmatchings/usb", func_00008234);
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/usb", func_00008634);
 
 INCLUDE_ASM("nonmatchings/usb", func_000088B0);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 s32 func_00008A24(void) {
     g_usbbdRegistered = 0;
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 282
 s32 func_00008A30(void) {
     D_0000B440 = 0;
     return 0;
@@ -2706,7 +2669,7 @@ s32 func_00008318_v300(void) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 s32 func_00008A40(void) {
     s32 ret = 0;
     if (g_usbbdRegistered != NULL) {

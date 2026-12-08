@@ -1,0 +1,381 @@
+/* cflags: -O2 -fno-cse-follow-jumps -frename-registers */
+/* compiler[271]: 1.9.2 */
+/* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
+#include "common.h"
+#include "k1.h"
+#include "usb_decls.h"
+
+#if FW_VERSION == 100
+void func_00007354(void) {
+    SceUsbdDriver *drv;
+    s32 i;
+
+    if (g_usbbd.connState == 4)
+        return;
+    if (g_usbbd.connState == 2) {
+        g_usbbd.connState = 4;
+        for (drv = g_usbbd.drivers; drv != NULL; drv = drv->link) {
+            if (drv->detach != NULL)
+                drv->detach();
+        }
+    } else {
+        g_usbbd.connState = 4;
+    }
+    func_00000688();
+    g_usbbdHw.unk21C = 0;
+    g_usbbdHw.unk21E = 0;
+    g_usbbdHw.unk220 = 0;
+    for (i = 0; i < g_usbbd.numEndpoints; i++) {
+        g_usbbdHw.eps[i].flags = 0;
+        g_usbbdHw.eps[i].unkC = 0;
+        func_000026E8(i);
+    }
+}
+
+void func_00007440(void) {
+    SceUsbdDriver *drv;
+    s32 i;
+
+    if (g_usbbd.connState != 4)
+        return;
+    if ((*(volatile u32 *)0xBD800408 & 0xF) != 0) {
+        g_usbbd.connState = 2;
+        for (drv = g_usbbd.drivers; drv != NULL; drv = drv->link) {
+            if (drv->attach != NULL)
+                drv->attach(g_usbbd.speed);
+        }
+    } else {
+        g_usbbd.connState = 1;
+    }
+    func_00000688();
+    for (i = 0; i < g_usbbd.numEndpoints; i++) {
+        func_00003A10(i);
+    }
+}
+
+INCLUDE_RODATA("nonmatchings/usb_100_7354", D_0000A3E4);
+
+s32 func_0000751C(void) {
+    s32 temp_v0;
+
+    temp_v0 = sceKernelRegisterSysEventHandler(&D_0000AA3C);
+    if (temp_v0 >= 0) {
+
+    } else {
+        Kprintf("usbbd ERROR : cannot register system event handler : 0x%08x\n", temp_v0);
+    }
+    return temp_v0;
+}
+
+s32 func_0000756C(void) {
+    s32 temp_v0;
+
+    temp_v0 = sceKernelUnregisterSysEventHandler(&D_0000AA3C);
+    if (temp_v0 >= 0) {
+
+    } else {
+        Kprintf("usbbd ERROR : cannot unregister system event handler : 0x%08x\n", temp_v0);
+    }
+    return temp_v0;
+}
+
+s32 func_000075BC(s32 arg0) {
+    switch (arg0) {                                 /* irregular */
+    case 0x1000E:
+        func_000076B4();
+        break;
+    case 0x400E:
+        func_0000760C();
+        break;
+    }
+    return 0;
+}
+
+s32 func_0000760C(void)
+{
+    SceUsbdDriver *drv;
+    s32 i;
+
+    if (g_usbbd.unkE4 == 0x20)
+        return 0;
+    if (g_usbbd.actState == 0x200 && g_usbbd.cableState == 0x20)
+        func_00005914();
+    if (g_usbbd.connState == 2) {
+        for (drv = g_usbbd.drivers; drv != NULL; drv = drv->link) {
+            if (drv->detach != NULL)
+                drv->detach();
+        }
+        for (i = 0; i < g_usbbd.numEndpoints; i++)
+            func_000026E8(i);
+        g_usbbd.connState = 1;
+    }
+    if (g_usbbd.unkFC != NULL)
+        g_usbbd.speed = 2;
+    sceKernelDisableIntr(0x3B);
+    sceKernelDisableIntr(0x3A);
+    sceSysregUsbIoDisable();
+    sceSysregUsbBusClockDisable();
+    sceSysregUsbClkDisable(1);
+    g_usbbd.unkE4 = 0x20;
+    g_usbbd.cableState = 0x10;
+    func_00000688();
+    return 0;
+}
+
+s32 func_000076B4(void) {
+    if (g_usbbd.unkE4 != 0x10) {
+        sceSysregUsbAcquireIntr(sceSysregUsbQueryIntr());
+        __asm__ __volatile__("sync");
+        sceSysregUsbIoEnable();
+        g_usbbd.unkE4 = 0x10;
+        if (sceSysregUsbGetConnectStatus() != 0) {
+            g_usbbd.cableState = 0x20;
+        }
+        func_00000688();
+        sceKernelEnableIntr(0x3A);
+        sceKernelEnableIntr(0x3B);
+        if (g_usbbd.actState == 0x200) {
+#if FW_VERSION == 100
+            sceSysregUsbClkEnable(1);
+#else
+            sceSysregUsbClkEnable(9);
+#endif
+            sceSysregUsbBusClockEnable();
+            if (g_usbbd.cableState == 0x20) {
+                func_00005B1C();
+            }
+        }
+    }
+    return 0;
+}
+
+INCLUDE_RODATA("nonmatchings/usb_100_7354", D_0000A46C);
+
+INCLUDE_RODATA("nonmatchings/usb_100_7354", D_0000A48C);
+
+INCLUDE_RODATA("nonmatchings/usb_100_7354", D_0000A4C0);
+
+INCLUDE_ASM("nonmatchings/usb_100_7354", sceUsbStart);
+
+INCLUDE_RODATA("nonmatchings/usb_100_7354", D_0000A024);
+
+INCLUDE_RODATA("nonmatchings/usb_100_7354", D_0000A050);
+
+INCLUDE_RODATA("nonmatchings/usb_100_7354", D_0000A500);
+
+INCLUDE_RODATA("nonmatchings/usb_100_7354", D_0000A578);
+
+INCLUDE_RODATA("nonmatchings/usb_100_7354", D_0000A5A4);
+
+INCLUDE_RODATA("nonmatchings/usb_100_7354", D_0000A5D4);
+
+INCLUDE_ASM("nonmatchings/usb_100_7354", sceUsbStop);
+
+INCLUDE_ASM("nonmatchings/usb_100_7354", sceUsbGetDrvList);
+
+INCLUDE_RODATA("nonmatchings/usb_100_7354", D_0000A690);
+
+INCLUDE_RODATA("nonmatchings/usb_100_7354", D_0000A6B0);
+
+s32 sceUsbGetDrvState(const char *name) {
+    u32 timeout = 1000000;
+    u32 oldK1;
+    s32 len;
+    s32 ret;
+
+    if (name == NULL) {
+        Kprintf(D_0000A5D4);
+        return 0x80000103;
+    }
+    oldK1 = shiftK1Noreorder();
+    if (sceKernelIsIntrContext() != 0) {
+        Kprintf(D_0000A46C);
+        setK1(oldK1);
+        return 0x80000030;
+    }
+    len = strlen(name);
+    ret = k1IsUserMode() && (s32)(((u32)name | len) | ((u32)name + len)) < 0;
+    if (ret) {
+        Kprintf(D_0000A690);
+        setK1(oldK1);
+        return 0x80000103;
+    }
+    ret = sceKernelWaitSema(g_usbbd.sema, 1, &timeout);
+    if (ret < 0) {
+        Kprintf(D_0000A5A4, ret);
+        setK1(oldK1);
+        return ret;
+    }
+    if (strncmp(name, D_0000A4C0, 12) == 0) {
+        ret = (g_usbbd.started == 1) ? 1 : 2;
+    } else if (func_00008244(g_usbbd.drivers, name) != NULL) {
+        ret = 1;
+    } else if (func_00008244(g_usbbdRegistered, name) != NULL) {
+        ret = 2;
+    } else {
+        Kprintf("usbbd ERROR : cannot find specified driver : %s\n", name);
+        ret = 0x80243005;
+    }
+    sceKernelSignalSema(g_usbbd.sema, 1);
+    setK1(oldK1);
+    return ret;
+}
+
+SceUsbdDriver *func_00008244(SceUsbdDriver *list, const char *name) {
+    while (list != NULL) {
+        if (strncmp(name, list->name, strlen(list->name)) == 0) {
+            return list;
+        }
+        list = list->link;
+    }
+    return list;
+}
+
+SceUsbdDriver *func_000082A4(SceUsbdDriver *list, SceUsbdDriver **prev, const char *name) {
+    *prev = NULL;
+    while (list != NULL) {
+        if (strncmp(name, list->name, strlen(list->name)) == 0) {
+            return list;
+        }
+        *prev = list;
+        list = list->link;
+    }
+    return list;
+}
+
+void *func_00008334(void *arg0, void *arg1) {
+    void *temp_a0;
+    void *temp_a2;
+    void *var_v0;
+    void *var_v1;
+
+    var_v0 = arg0;
+    if (arg0 != NULL) {
+        var_v1 = M2C_FIELD(arg0, void **, 0x40);
+        if (var_v1 == NULL) {
+            M2C_FIELD(arg0, void **, 0x40) = arg1;
+        } else {
+            do {
+                temp_a2 = M2C_FIELD(var_v1, void **, 0x40);
+                temp_a0 = var_v1;
+                var_v1 = temp_a2;
+            } while (temp_a2 != NULL);
+            M2C_FIELD(temp_a0, void **, 0x40) = arg1;
+            var_v0 = temp_a0;
+        }
+    }
+    M2C_FIELD(arg1, s32 *, 0x40) = 0;
+    return var_v0;
+}
+
+s32 sceUsbbdRegister(SceUsbdDriver *drv) {
+    u32 timeout = 1000000;
+    s32 ret;
+
+    if (drv == NULL) {
+        Kprintf(D_0000A86C);
+        return 0x80243002;
+    }
+    if (drv->name == NULL) {
+        Kprintf("usbbd ERROR : need driver name\n");
+        return 0x80243002;
+    }
+    if (drv->start == NULL || drv->stop == NULL) {
+        Kprintf("usbbd ERROR : need start/stop entry\n");
+        return 0x80243002;
+    }
+    if (drv->interface->expectNumber >= 0) {
+        if (drv->interface->expectNumber + drv->interface->numInterfaces >= 9) {
+            Kprintf("usbbd ERROR : interface number is over limitation\n");
+            Kprintf(D_0000A7FC, drv->interface->expectNumber, drv->interface->numInterfaces, 8);
+            return 0x80243002;
+        }
+    } else if (drv->interface->numInterfaces >= 9) {
+        Kprintf(D_0000A82C, drv->interface->numInterfaces, 8);
+        return 0x80243002;
+    }
+    ret = sceKernelWaitSema(g_usbbd.sema, 1, &timeout);
+    if (ret < 0) {
+        Kprintf(D_0000A7C8, ret);
+        return ret;
+    }
+    if (func_00008244(g_usbbd.drivers, drv->name) != NULL) {
+        goto dup;
+    }
+    if (func_00008244(g_usbbdRegistered, drv->name) != NULL) {
+dup:
+        Kprintf("usbbd ERROR : already registered %s\n", drv->name);
+        ret = 0x80243001;
+        goto end;
+    }
+    if (func_00008334(g_usbbdRegistered, drv) == NULL) {
+        g_usbbdRegistered = drv;
+    }
+    ret = 0;
+end:
+    sceKernelSignalSema(g_usbbd.sema, 1);
+    return ret;
+}
+
+INCLUDE_RODATA("nonmatchings/usb_100_7354", D_0000A7C8);
+
+INCLUDE_RODATA("nonmatchings/usb_100_7354", D_0000A7FC);
+
+INCLUDE_RODATA("nonmatchings/usb_100_7354", D_0000A82C);
+
+INCLUDE_RODATA("nonmatchings/usb_100_7354", D_0000A86C);
+
+s32 sceUsbbdUnregister(SceUsbdDriver *drv) {
+    u32 timeout = 1000000;
+    SceUsbdDriver *prev;
+    SceUsbdDriver *d;
+    s32 ret;
+
+    if (drv == NULL) {
+        Kprintf(D_0000A86C);
+        return 0x80243002;
+    }
+    ret = sceKernelWaitSema(g_usbbd.sema, 1, &timeout);
+    if (ret < 0) {
+        Kprintf(D_0000A7C8, ret);
+        return ret;
+    }
+    d = func_000082A4(g_usbbdRegistered, &prev, drv->name);
+    if (d == NULL) {
+        if (func_00008244(g_usbbd.drivers, drv->name) != NULL) {
+            Kprintf("usbbd ERROR : driver is in progress\n");
+            ret = 0x80243006;
+        } else {
+            Kprintf(D_0000A024);
+            ret = 0x80243005;
+        }
+    } else {
+        if (prev != NULL) {
+            prev->link = d->link;
+        } else {
+            g_usbbdRegistered = d->link;
+        }
+        ret = 0;
+    }
+    sceKernelSignalSema(g_usbbd.sema, 1);
+    return ret;
+}
+
+INCLUDE_ASM("nonmatchings/usb_100_7354", func_00008634);
+
+INCLUDE_ASM("nonmatchings/usb_100_7354", func_000088B0);
+
+s32 func_00008A24(void) {
+    g_usbbdRegistered = 0;
+    return 0;
+}
+
+s32 func_00008A40(void) {
+    s32 ret = 0;
+    if (g_usbbdRegistered != NULL) {
+        Kprintf("usbbd ERROR : registered protocol driver exist\n");
+        ret = -1;
+    }
+    return ret;
+}
+#endif

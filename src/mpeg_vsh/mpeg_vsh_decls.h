@@ -120,7 +120,11 @@ struct Unk_func_000090DC_0 {
 };
 
 extern M2C_UNK D_00007C61;
+#if FW_VERSION == 100
+extern u16 D_00007D00[11];
+#else
 extern M2C_UNK D_00007D00;
+#endif
 extern s32 D_00007D40;
 extern void *D_00007E40;
 extern u8 D_00007E80[0x6C];
