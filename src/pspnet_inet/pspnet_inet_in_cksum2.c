@@ -796,7 +796,64 @@ void func_00014588(void) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00014668);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern s32 D_0002E7AC;
+extern s32 D_0002E7B4;
+extern s32 D_0002E7B8;
+extern s32 ip_mtudisc_timeout;
+extern s32 D_0002E7C4;
+extern s32 D_0002EBC0;
+extern s32 D_0002EBC4;
+extern u32 D_0002F540;
+
+void ip_init(void) {
+    struct protosw *pr;
+    s32 i;
+
+    func_00012CDC();
+    D_0002E5EC = 0xC000;
+    D_0002E5F0 = 0xFFFF;
+    D_0002E5F8 = 0x3FF;
+    D_0002E5F4 = 0x258;
+    D_0002EBC0 = 0;
+    D_0002E7AC = 1;
+    D_0002E7B4 = 1;
+    D_0002EBC4 = 0;
+    D_0002E7B8 = 1;
+    ip_mtudisc = 1;
+    D_0002E7B0 = 0x40;
+    D_0002C208 = 0xC8;
+    ip_mtudisc_timeout = 0x258;
+    D_0002C57C = 0;
+    ip_nhops = 0;
+    memset(&D_0002FF98, 0, sizeof(D_0002FF98));
+    D_0002D944 = 0;
+    D_0002E7C4 = 0x32;
+    ip_mtudisc_timeout_q = NULL;
+    memset(&ipintrq, 0, sizeof(ipintrq));
+    memset(&D_0002D960, 0, sizeof(D_0002D960));
+    memset(&ip_srcrt, 0, sizeof(ip_srcrt));
+    func_00014588();
+
+    pr = pffindproto(2, 0xFF, 3);
+    for (i = 0; i < 0x100; i++) {
+        ip_protox[i] = pr - inetsw;
+    }
+    for (pr = D_0002C1A8.dom_protosw; pr < D_0002C1A8.dom_protoswNPROTOSW; pr++) {
+        if (pr->pr_domain->dom_family == 2 && pr->pr_protocol != 0 && pr->pr_protocol != 0xFF) {
+            ip_protox[pr->pr_protocol] = pr - inetsw;
+        }
+    }
+    D_0002DA48.lh_first = NULL;
+    ip_id_seq = sceNetGetSystemClockSec();
+    ipintrq.ifq_maxlen = D_0002E7C4;
+    TAILQ_INIT(&in_ifaddrhead);
+    in_ifaddrhashtbl = (struct in_ifaddr **)_sce_pspnet_hashinit(0x1FD, &D_0002F540);
+    if (ip_mtudisc != 0) {
+        ip_mtudisc_timeout_q = (struct rttimer_queue *)func_0000D188(ip_mtudisc_timeout);
+    }
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", ip_init);
 #endif
 

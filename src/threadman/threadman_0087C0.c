@@ -2480,7 +2480,18 @@ s32 sceKernelGetThreadmanIdType(SceUID uid_)
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelReferThreadProfiler);
+void *sceKernelReferThreadProfiler(void) {
+    u32 base = 0x40000000;
+    u32 addr = 0xBC400000;
+
+    if (sceKernelIsIntrContext() != 0 || __builtin_expect(g_threadmanInfo.profilerMode != 1, 0)) {
+        return NULL;
+    }
+    if (g_threadmanInfo.currentThread->profiler != NULL) {
+        return (void *)__builtin_allegrex_ins(base, addr, 0, 29);
+    }
+    return NULL;
+}
 
 void *sceKernelReferGlobalProfiler(void) {
     void *p;
