@@ -5961,7 +5961,53 @@ void func_000089C8(void) {
 }
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+s32 df_close(SceIoIob *iob) {
+    LFlashDev *dev = &D_0000EED0;
+    LFlashPart *part;
+    s32 ret;
+
+    if (iob == NULL) {
+        ret = LFlashUmount(dev);
+        if (ret < 0) {
+            Kprintf(D_0000DCE0, "df_close", ret);
+            return ret;
+        }
+        return 0;
+    }
+    part = iob->i_private;
+    ret = sceKernelWaitSema(dev->semaId, 1, NULL);
+    if (ret < 0) {
+        Kprintf("lflash.c:%s:sceKernelWaitSema failed\n", "df_close", ret);
+        return ret;
+    }
+    if (part == NULL) {
+        Kprintf("lflash.c:%s:part is NULL\n", "df_close");
+        return 0x80010013;
+    }
+    if (part->unk0 == 0 || !(dev->state & 1)) {
+        Kprintf("lflash.c:%s:SCE_LFLASH_ERROR_NODEV\n", "df_close");
+        return 0x80010013;
+    }
+    if (--*(s32 *)((u8 *)dev + 0x188) <= 0) {
+        dev->state &= ~0x1B;
+        ret = LFlashUmount(dev);
+        if (ret < 0) {
+            Kprintf(D_0000DCE0, "df_close", ret);
+            return ret;
+        }
+    }
+    ret = sceKernelSignalSema(dev->semaId, 1);
+    if (ret < 0) {
+        return ret;
+    }
+    if (dev->unk1B4 != 0) {
+        dev->unk1B4--;
+    }
+    func_00008C9C(dev);
+    return 0;
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/lfatfs", df_close);
 #endif
 
