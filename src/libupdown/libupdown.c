@@ -294,7 +294,52 @@ s32 func_00000D70(const char *url)
 INCLUDE_ASM("nonmatchings/libupdown", func_00000D70);
 #endif
 
+#if FW_VERSION == 100
+extern s32 D_000030A0;
+extern volatile s32 D_000030A8;
+extern volatile s32 D_000030AC;
+extern volatile s32 D_000030B0;
+extern volatile s32 D_000030B4;
+extern volatile s32 D_000030B8;
+extern void *D_000030C4;
+
+void func_00000DF4(void)
+{
+    if (D_000030B8 != 0) {
+        sceHttpAbortRequest(D_000030B8);
+        sceHttpDeleteRequest(D_000030B8);
+        D_000030B8 = 0;
+    }
+    if (D_000030B4 != 0) {
+        sceHttpDeleteConnection(D_000030B4);
+        D_000030B4 = 0;
+    }
+    if (D_000030B0 != 0) {
+        sceHttpAbortRequest(D_000030B0);
+        sceHttpDeleteRequest(D_000030B0);
+        D_000030B0 = 0;
+    }
+    if (D_000030AC != 0) {
+        sceHttpDeleteConnection(D_000030AC);
+        D_000030AC = 0;
+    }
+    if (D_000030A0 != 0) {
+        sceHttpDeleteTemplate(D_000030A0);
+        D_000030A0 = 0;
+    }
+    D_000030A8 = 0;
+    if (D_000030C4 != NULL) {
+        func_000001EC(D_000030C4);
+        D_000030C4 = NULL;
+    }
+    if (D_000030D0 != 0) {
+        func_000021D0((s32)D_000030D0);
+        D_000030D0 = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_00000DF4);
+#endif
 
 INCLUDE_ASM("nonmatchings/libupdown", func_00000F24);
 
