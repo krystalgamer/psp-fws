@@ -638,6 +638,15 @@ void func_0000BA08(s32 arg0);
 s32 func_0000BA3C(void);
 void func_0000BA48(s32 arg0);
 void func_0000BBC8(void);
+#if FW_VERSION == 100
+extern s32 D_0000EA40;
+extern s32 D_0000EA50;
+s32 func_00001D04(void);
+s32 func_00001E70(s32);
+s32 sceUmdManGetDiscInfo(void *);
+s32 sceUmdManInsertEjectMedia(void);
+s32 sceUmdManRandTranslationReply(SceUmdDrive *drive, s32 a1, void *a2);
+#endif
 void func_0000BCE8(s32 arg0);
 s32 func_0000BCF4(void);
 s32 func_0000BF5C(void);
