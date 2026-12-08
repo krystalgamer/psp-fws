@@ -985,7 +985,54 @@ INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_00013E88);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000C594);
 
+#if FW_VERSION == 100
+s32 func_0000C66C(LFlashDev *dev) {
+    LFlashSegment *seg;
+    LFlashSegment *segs;
+    u32 size;
+    u32 i;
+    s32 ret;
+
+    if (dev->nSegments == 0) {
+        Kprintf(D_00013E68, D_00013E88, "CreateLPTable", 0x77B);
+        for (;;)
+            ;
+    }
+    size = dev->nSegments * sizeof(LFlashSegment);
+    dev->segments = (LFlashSegment *)D_0002EB1C;
+    if (dev->segments == NULL) {
+        return 0x80270001;
+    }
+    memset(dev->segments, 0, size);
+    seg = dev->segments;
+    for (i = 0; i < dev->nSegments; i++) {
+        ret = func_0000D97C(dev, i, seg);
+        if (ret == (s32)0x80270001) {
+            goto err;
+        }
+        if (ret != 0) {
+            Kprintf("lflash.c:%s:SegmentCreateLpt failed\n", "CreateLPTable");
+            goto err;
+        }
+        seg++;
+    }
+    return 0;
+
+err:
+    segs = dev->segments;
+    for (i = 0, seg = segs; i < dev->nSegments; i++, seg++) {
+        if (seg->lpTable != NULL) {
+            seg->lpTable = NULL;
+        }
+    }
+    if (segs != NULL) {
+        dev->segments = NULL;
+    }
+    return 0x80270001;
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000C66C);
+#endif
 
 s32 func_0000C7A4(LFlashDev *dev) {
     LFlashSegment *seg = dev->segments;
