@@ -206,7 +206,46 @@ INCLUDE_ASM("nonmatchings/umdman", func_000003B8);
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManActivate);
 #endif
 
+#if FW_VERSION == 100
+static inline s32 createUmdSync(SceUmdDrive *drive) {
+    s32 id;
+
+    id = sceKernelCreateSema("SceUmdMan", 0, 1, 1, NULL);
+    if (id < 0)
+        return id;
+    drive->semaId = id;
+    id = sceKernelCreateEventFlag("SceUmdMan", 0, 0xFFFF, NULL);
+    if (id < 0) {
+        sceKernelDeleteSema(*(SceUID *)((u8 *)drive->ataDrive + 0x10));
+        return id;
+    }
+    *(SceUID *)&drive->cmd = id;
+    return 0;
+}
+
+SceUmdDrive *sceUmdManStart(s32 driveNo) {
+    SceUmdDrive *drive;
+    SceAtaDrive *ata;
+
+    sceAta_driver_4222D6F3();
+    drive = sceUmdManGetUmdDrive(driveNo);
+    if (drive == NULL)
+        return NULL;
+    ata = sceAtaStart(driveNo);
+    drive->ataDrive = ata;
+    if (ata == NULL)
+        return NULL;
+    *(u8 *)ata = driveNo;
+    drive->ataDrive->unk8 |= sceUmdManGetDriveMode();
+    if (createUmdSync(drive) != 0)
+        return NULL;
+    if (sceAtaSetupAtaBlock(drive->ataDrive) != 0)
+        return NULL;
+    return drive;
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManStart);
+#endif
 
 #if FW_VERSION == 100
 void sceUmdManStop(s32 mode) {
