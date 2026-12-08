@@ -2261,9 +2261,61 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_000206C4);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003390);
+#endif
 
+#if FW_VERSION == 100
+struct SdAuto372C_38 {
+    u8 pad[0x330]; s32 unk330; u8 pad2[8]; s32 unk33C;
+    inline s32 GetFocus() { return unk330 != 0 ? unk33C : -1; }
+};
+struct SdAuto372C_Item { u8 pad[0x10]; s32 unk10; };
+struct SdAuto372C_20 { u8 pad[0x50]; SdAuto372C_Item *unk50; };
+struct SdAuto372C {
+    u8 pad0[0x20];
+    SdAuto372C_20 *unk20;
+    u8 pad24[0x14];
+    SdAuto372C_38 *unk38;
+    u8 pad3C[0x15];
+    u8 unk51;
+};
+extern "C" void func_00003390(void *, void *);
+extern "C" void func_0000372C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    SdAuto372C *o = (SdAuto372C *) arg;
+    if (o == 0) {
+        return;
+    }
+    if (o->unk51 != 0) {
+        w->KillTimerCB(0xCA);
+        return;
+    }
+    void *c = o->unk20;
+    SdAuto372C_Item *item = (SdAuto372C_Item *) func_0000FC80(c, o->unk38->GetFocus());
+    if (item == 0) {
+        w->KillTimerCB(0xCA);
+        return;
+    }
+    s32 id1 = item->unk10;
+    if (id1 == o->unk38->GetFocus()) {
+        SdAuto372C_Item *item2 = o->unk20->unk50;
+        if (item2 == 0) {
+            w->KillTimerCB(0xCA);
+            return;
+        }
+        s32 id2 = item2->unk10;
+        if (id2 != o->unk38->GetFocus()) {
+            return;
+        }
+        if (func_0000BDF0(item2) != 0 && func_0000BDF0(item) != 0) {
+            func_00003390(w, o);
+            w->KillTimerCB(0xCA);
+        }
+    }
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000372C);
+#endif
 
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003820);
 #endif
 
@@ -2678,7 +2730,33 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004D74);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004EB0);
 
+#if FW_VERSION == 100
+extern const char D_0001F9B0[];
+extern "C" s32 func_0000CC48(void *, void *, s32, s32);
+struct SdAuto501C_1C { void **vt; paf::View *v24() { return ((paf::View *(*)(SdAuto501C_1C *)) vt[0x24/4])(this); } };
+struct SdAuto501C_20 { u8 pad[0x60]; u8 *unk60; s32 unk64; };
+struct SdAuto501C { u8 pad[0x1C]; SdAuto501C_1C *unk1C; SdAuto501C_20 *unk20; };
+struct SdAuto501C_5 { u8 pad[0x24]; paf::SurfaceRCPtr<Rc_00003B4C> tex; };
+struct SdAuto501C_6 { s32 unk0; s32 unk4; s32 unk8; };
+extern "C" s32 func_0000501C(SdAuto501C *o, SdAuto501C_5 *dst, SdAuto501C_6 *info) {
+    if (o == 0) return 0;
+    paf::View *v = o->unk1C->v24();
+    if (info != 0 && info->unk0 != 0 && info->unk4 != 0) {
+        if (func_0000CC48(o, &dst->tex, info->unk0, info->unk8) != 0) {
+            return 1;
+        }
+    }
+    if (o->unk20->unk60 != 0) {
+        delete[] o->unk20->unk60;
+        o->unk20->unk60 = 0;
+    }
+    o->unk20->unk64 = 0;
+    dst->tex = (Rc_00003B4C *) v->GetTexture(D_0001F9B0).ptr;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000501C);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00005148(void *o, u8 flag) {
@@ -2704,7 +2782,6 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00005148);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0000501C(void *, void *, s32);
 extern "C" void func_00008ADC(s32, s32);
 extern "C" s32 func_00005208(void *a0) {
     void *q = M2C_FIELD(a0, void **, 0x38);
@@ -2970,7 +3047,44 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000069F0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000060A0);
+struct SdAuto60A0 {
+    u8 pad0[0x14];
+    void *unk14;
+    void *unk18;
+    u8 pad1C[0x35];
+    u8 unk51;
+    u8 pad52[6];
+    s32 unk58;
+};
+extern "C" void func_000060A0(s32 err, SdAuto60A0 *o, s32 job, s32 res) {
+    void *j = o->unk18;
+    func_0000B084(j, job, 3);
+    if (o->unk51 != 0) return;
+    if (err != 0) return;
+    if (res < 0) {
+        if (res == (s32) 0x80101001) {
+            o->unk58 = 1;
+            void *m = o->unk14;
+            func_0000A570(m, (s32) func_00001F34(0x80101001), (s32) func_00001EC8);
+            return;
+        }
+        o->unk58 = 7;
+        void *m = o->unk14;
+        func_0000A570(m, (s32) func_00001F34(res), (s32) func_00001EC8);
+        return;
+    }
+    s32 r = func_000068B4(o, 0, res);
+    if (r < 0) {
+        o->unk58 = 7;
+        void *m = o->unk14;
+        func_0000A570(m, (s32) func_00001F34(r), (s32) func_00001EC8);
+        return;
+    }
+    s32 m = func_00001870(o);
+    if (m == 2 || m == 3) {
+        o->unk58 = 4;
+    }
+}
 #endif
 
 #if FW_VERSION < 150

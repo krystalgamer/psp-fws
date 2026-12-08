@@ -2722,7 +2722,11 @@ s32 func_00000D58(struct Unk_func_00000D58_0 *arg0);
 s32 func_00000D74(void *arg0);
 void func_00000D7C(void);
 s32 func_00000E3C(void *arg0, s32 arg1);
+#if FW_VERSION == 100
+void func_00000EA4(s32, void *, s32, s32);
+#else
 void func_00000EA4(void);
+#endif
 void func_00000EA8(void);
 s32 func_00000F90(void *, s32);
 M2C_UNK func_00001040(s32, s32);

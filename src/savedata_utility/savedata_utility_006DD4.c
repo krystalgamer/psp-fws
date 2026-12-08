@@ -214,7 +214,54 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_00020540);
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000A2C4);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
+#if FW_VERSION == 100
+struct SuA720_38 {
+    u8 pad[0x330]; s32 unk330; u8 pad2[8]; s32 unk33C;
+    inline s32 GetFocus() { return unk330 != 0 ? unk33C : -1; }
+};
+struct SuA720_Item { u8 pad[0x10]; s32 unk10; };
+struct SuA720_20 { u8 pad[0x50]; SuA720_Item *unk50; };
+struct SuA720 {
+    u8 pad0[0x20];
+    SuA720_20 *unk20;
+    u8 pad24[0x14];
+    SuA720_38 *unk38;
+    u8 pad3C[0x15];
+    u8 unk51;
+};
+void func_0000A720(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    SuA720 *o = (SuA720 *) arg;
+    if (o == 0) {
+        return;
+    }
+    if (o->unk51 != 0) {
+        w->KillTimerCB(0xCA);
+        return;
+    }
+    Class_00025348 *c = (Class_00025348 *) o->unk20;
+    SuA720_Item *item = (SuA720_Item *) func_00016C7C(c, o->unk38->GetFocus());
+    if (item == 0) {
+        w->KillTimerCB(0xCA);
+        return;
+    }
+    s32 id1 = item->unk10;
+    if (id1 == o->unk38->GetFocus()) {
+        SuA720_Item *item2 = o->unk20->unk50;
+        if (item2 == 0) {
+            w->KillTimerCB(0xCA);
+            return;
+        }
+        s32 id2 = item2->unk10;
+        if (id2 != o->unk38->GetFocus()) {
+            return;
+        }
+        if (func_0000BA10(item2) != 0 && func_0000BA10(item) != 0) {
+            func_00004E20(w, o);
+            w->KillTimerCB(0xCA);
+        }
+    }
+}
+#elif FW_VERSION < 150 || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000A720);
 #endif
 
@@ -1171,7 +1218,31 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C0F8);
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C26C);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+extern const char D_0001F928[];
+extern "C" s32 func_0000C868(void *, void *, s32, s32);
+struct Su7848_1C { void **vt; paf::View *v24() { return ((paf::View *(*)(Su7848_1C *)) vt[0x24/4])(this); } };
+struct Su7848_20 { u8 pad[0x60]; u8 *unk60; s32 unk64; };
+struct Su7848 { u8 pad[0x1C]; Su7848_1C *unk1C; Su7848_20 *unk20; };
+struct Su7848_5 { u8 pad[0x24]; paf::SurfaceRCPtr<paf::Surface> tex; };
+struct Su7848_6 { s32 unk0; s32 unk4; s32 unk8; };
+extern "C" s32 func_00007848(Su7848 *o, Su7848_5 *dst, Su7848_6 *info) {
+    if (o == 0) return 0;
+    paf::View *v = o->unk1C->v24();
+    if (info != 0 && info->unk0 != 0 && info->unk4 != 0) {
+        if (func_0000C868(o, &dst->tex, info->unk0, info->unk8) != 0) {
+            return 1;
+        }
+    }
+    if (o->unk20->unk60 != 0) {
+        delete[] o->unk20->unk60;
+        o->unk20->unk60 = 0;
+    }
+    o->unk20->unk64 = 0;
+    dst->tex = v->GetTexture(D_0001F928).ptr;
+    return 0;
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007848);
 #endif
 
@@ -1207,7 +1278,6 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C9EC);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00007848(void *, void *, s32);
 extern "C" void func_000086FC(s32, s32);
 
 extern "C" s32 func_00007A34(void *a0) {

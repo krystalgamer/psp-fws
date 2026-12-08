@@ -246,6 +246,9 @@ template <class T> class MiconRCPtr {
 public:
     MiconRCPtr(T *p = 0);
     void AddRef();
+#if FW_VERSION == 100
+    ~MiconRCPtr() { if (ptr) ptr->Release(); }
+#endif
 
     T *ptr;
 };

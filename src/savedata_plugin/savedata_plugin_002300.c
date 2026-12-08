@@ -155,11 +155,29 @@ Class_00021DA8::Class_00021DA8(s32 owner) : Class_00022578(owner), tex(0), unk24
     Init();
 }
 
+#if FW_VERSION == 100
+extern "C" void sceVshCommonGui_57F57F40(void *);
+Class_00021DA8::~Class_00021DA8() {
+    void *p = *(void **)&pad18[4];
+    if (p != 0) goto L_del;
+L_cont:
+    func_00005A64(&tex, 0);
+    func_00005ADC(&unk24, 0);
+    func_00005B38(&unk28, 0);
+    return;
+L_del:
+    sceVshCommonGui_57F57F40(p);
+    operator delete(p);
+    *(void **)&pad18[4] = 0;
+    goto L_cont;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002DB8);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002EA8);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002F98);
+#endif
 
 void func_00004048(struct Unk_func_00004048_0 *arg0) {
     arg0->unk18 = 0;

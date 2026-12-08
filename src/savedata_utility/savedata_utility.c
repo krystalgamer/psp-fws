@@ -750,7 +750,45 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00000F80);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_utility", func_00000EA4);
+struct Su0EA4 {
+    u8 pad0[0x14];
+    void *unk14;
+    void *unk18;
+    u8 pad1C[0x35];
+    u8 unk51;
+    u8 pad52[6];
+    s32 unk58;
+};
+extern "C" void func_00000EA4(s32 err, void *arg1, s32 job, s32 res) {
+    Su0EA4 *o = (Su0EA4 *) arg1;
+    void *j = o->unk18;
+    func_00012714(j, job, 3);
+    if (o->unk51 != 0) return;
+    if (err != 0) return;
+    if (res < 0) {
+        if (res == (s32) 0x80101001) {
+            o->unk58 = 1;
+            void *m = o->unk14;
+            func_0000A190(m, func_00001A98(0x80101001), (void *) func_00001438);
+            return;
+        }
+        o->unk58 = 7;
+        void *m = o->unk14;
+        func_0000A190(m, func_00001A98(res), (void *) func_00001438);
+        return;
+    }
+    s32 r = func_000020E0(o, 0, res);
+    if (r < 0) {
+        o->unk58 = 7;
+        void *m = o->unk14;
+        func_0000A190(m, func_00001A98(r), (void *) func_00001438);
+        return;
+    }
+    s32 m = func_000008C0(o);
+    if (m == 2 || m == 3) {
+        o->unk58 = 4;
+    }
+}
 #endif
 
 #if FW_VERSION == 100
