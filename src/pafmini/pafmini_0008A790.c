@@ -1430,7 +1430,14 @@ extern "C" void func_00090BA8(H_00090BA8 *t) {
     sce_paf_private_free2(h);
 }
 
+#if FW_VERSION == 100
+void sceCccSetTable(s32 a, s32 b) {
+    D_000E211C = a;
+    D_000E2120 = b;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", sceCccSetTable);
+#endif
 
 void scePaf_8D3EAEA3(s32 arg0) {
     D_000E211C = arg0;

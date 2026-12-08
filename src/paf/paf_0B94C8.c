@@ -745,4 +745,23 @@ void func_0011802C(struct Unk_func_0011802C_0 *arg0) {
     void *sp0;
     sceKernelCancelEventFlag(arg0->unk4, 0U, &sp0);
 }
+#if FW_VERSION == 100
+struct ThreadOpt_BF2C4 {
+    s32 size;
+    s32 mpid;
+};
+extern const char D_001316E0[];
+extern "C" s32 sceKernelCreateThread(const char *, void *, s32, s32, u32, void *);
+extern "C" void func_000BF2C4(void **self, s32 priority, s32 stackSize, const char *name) {
+    self[0] = (void *) &D_0019D238;
+    if (name == 0) {
+        name = D_001316E0;
+    }
+    ThreadOpt_BF2C4 opt;
+    opt.size = 8;
+    opt.mpid = ((s32 *(*)(void)) func_000103D4)()[1];
+    self[1] = (void *) sceKernelCreateThread(name, (void *) func_0011896C, priority, stackSize, 8, &opt);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BF2C4);
+#endif

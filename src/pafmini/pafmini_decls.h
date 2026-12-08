@@ -8420,7 +8420,11 @@ u32 sceCccIsValidUCS4(s32 arg0);
 M2C_UNK sceCccSetCTable(...);
 #endif
 #ifdef __cplusplus
+#if FW_VERSION == 100
+void sceCccSetTable(s32 a, s32 b);
+#else
 M2C_UNK sceCccSetTable(...);
+#endif
 #endif
 s32 sceCccStrlenSJIS(const u8 *str);
 s32 sceCccStrlenUTF16(const u16 *str);

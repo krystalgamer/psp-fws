@@ -924,6 +924,7 @@ public:
 namespace paf {
 class Image {
 public:
+    ~Image();
     static void Open(void*, unsigned int, void*, paf::ImageFormat);
     static Image *Open(const char*, void*, ImageFormat, unsigned int, unsigned int);
     s32 Convert32();
