@@ -2817,7 +2817,11 @@ void func_0000391C(M2C_UNK **arg0, s32 arg1);
 void func_000039A8(s32);
 void func_00003AA0(void *arg0);
 void func_00003B24(void *g, u32 a);
+#if FW_VERSION == 100
+void func_00003C60(s32);
+#else
 s32 func_00003C60(s32);
+#endif
 void func_00003EEC(s32 arg0);
 void func_00003F08(s32 arg0);
 void func_00003F24(s32 a0, void *arg1);

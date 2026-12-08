@@ -2880,7 +2880,61 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_0000808C);
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00003B24);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+extern "C" void func_00004040(s32 arg0, void *arg1, s32 arg2, s32 arg3);
+extern M2C_UNK D_0001F5EC;
+struct ScopedVWStr {
+    VWStr s;
+    s32 pad[6];
+    ~ScopedVWStr() { ((Str_000015CC *)this)->~Str_000015CC(); }
+};
+struct ViewHost {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual paf::View *GetView();
+};
+void func_00003C60(s32 arg0) {
+    if (M2C_FIELD((void *)arg0, s32 *, 0x58) >= 3) {
+        goto run;
+    }
+    return;
+run:
+    switch (func_000008C0((void *)arg0)) {
+    case 5: {
+        void *w18 = M2C_FIELD((void *)arg0, void **, 0x18);
+        s32 job = Job_Start(0, (M2C_UNK *)&func_00003FF8, (void *)arg0, -1, -1, (M2C_UNK *)&func_00004040);
+        func_000126C0(w18, job);
+        func_00012714(M2C_FIELD((void *)arg0, void **, 0x18), job, 2);
+        return;
+    }
+    case 6:
+    case 7: {
+        void *root = M2C_FIELD((void *)arg0, ViewHost **, 0x1C)->GetView()->PageRoot(D_0001F5DC);
+        if (root != NULL) {
+            void **v1c = M2C_FIELD((void *)arg0, void ***, 0x1C);
+            s32 txt = scePaf_BB3CBD19(M2C_FIELD(*v1c, s32 (**)(void **), 0x24)(v1c), &D_0001F5EC, -1);
+            struct { VWStr s; s32 pad[6]; } sp;
+            sp.s.buf = (u16 *)&PRX_ZERO;
+            sp.s.len = 0;
+            sp.s.Assign((const u16 *)txt);
+            func_0000C784(M2C_FIELD((void *)arg0, s32 *, 0x2C), M2C_FIELD(root, s32 *, 0x1D0), (s32)&sp, 0, (s32)&func_00003F24, 2, 1, arg0);
+            ((Str_000015CC *)&sp)->~Str_000015CC();
+        }
+        return;
+    }
+    default:
+        func_00002DA8(arg0);
+        return;
+    }
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00003C60);
 #endif
 
@@ -3113,7 +3167,52 @@ s32 func_00003FF8(void *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00003FF8);
 #endif
 
+#if FW_VERSION == 100
+extern const u16 D_0001F604[];
+extern M2C_UNK D_0001F608;
+extern M2C_UNK D_00024784;
+extern "C" void func_00004040(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+    Su0EA4 *o = (Su0EA4 *)arg1;
+    void *j = o->unk18;
+    func_00012714(j, arg2, 3);
+    if (o->unk51 != 0) {
+        return;
+    }
+    if (arg0 != 0) {
+        return;
+    }
+    struct { VWStr s; s32 pad[6]; } sp;
+    void *root;
+    sp.s.buf = (u16 *)&PRX_ZERO;
+    sp.s.len = 0;
+    sp.s.Assign(D_0001F604);
+    if (arg3 == 1) {
+        paf::View *view = M2C_FIELD(arg1, ViewHost **, 0x1C)->GetView();
+        s32 txt = scePaf_BB3CBD19((s32)view, &D_00024784, -1);
+        sp.s.Assign((const u16 *)txt);
+    } else if (arg3 == 2) {
+        if (func_000008C0(arg1) == 5) {
+            func_00002DA8((s32)arg1);
+            goto cleanup;
+        }
+        paf::View *view = M2C_FIELD(arg1, ViewHost **, 0x1C)->GetView();
+        s32 txt = scePaf_BB3CBD19((s32)view, &D_0001F608, -1);
+        sp.s.Assign((const u16 *)txt);
+    }
+    root = M2C_FIELD(arg1, ViewHost **, 0x1C)->GetView()->PageRoot(D_0001F5DC);
+    if (root != NULL) {
+        goto show_dlg;
+    }
+cleanup:
+    ((Str_000015CC *)&sp)->~Str_000015CC();
+    return;
+show_dlg:
+    func_0000C784(M2C_FIELD(arg1, s32 *, 0x2C), M2C_FIELD(root, s32 *, 0x1D0), (s32)&sp, 0, (s32)&func_000041B8, 2, 0, (s32)arg1);
+    goto cleanup;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00004040);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250

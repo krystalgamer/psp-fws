@@ -210,7 +210,30 @@ void func_00007798(s32 arg0, void *arg1) {
     }
 }
 
+#if FW_VERSION == 100
+extern M2C_UNK D_00022254;
+void func_000077F8(void *arg0) {
+    if (arg0 != NULL) {
+        func_00010104(3, 1);
+        func_000065FC(0xF);
+        void **v1c = M2C_FIELD(arg0, void ***, 0x1C);
+        paf::View *view = (paf::View *)M2C_FIELD(*v1c, void *(**)(void **), 0x24)(v1c);
+        void *root = view->PageRoot((const char *)&D_000221AC);
+        s32 w = M2C_FIELD(root, s32 *, 0x1D0);
+        s32 d2c = M2C_FIELD(arg0, s32 *, 0x2C);
+        v1c = M2C_FIELD(arg0, void ***, 0x1C);
+        s32 txt = scePaf_BB3CBD19(M2C_FIELD(*v1c, s32 (**)(void **), 0x24)(v1c), &D_00022254, -1);
+        struct { VWStr s; s32 pad[6]; } sp;
+        sp.s.buf = (u16 *)&PRX_ZERO;
+        sp.s.len = 0;
+        sp.s.Assign((const u16 *)txt);
+        func_0000D7B0(d2c, w, (s32)&sp, 0, (s32)&func_00007900, 2, 1, (s32)arg0);
+        ((Str_000020C4 *)&sp)->~Str_000020C4();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000077F8);
+#endif
 
 void func_00008C2C(void *arg0, void *arg1) {
     func_000081E4(arg1, 0);

@@ -2352,7 +2352,11 @@ extern M2C_UNK func_00001F34;
 extern s32 func_00004A40;
 extern M2C_UNK func_00004AC4;
 extern s32 func_000051A0;
+#if FW_VERSION == 100
+void func_000077F8(void *arg0);
+#else
 extern M2C_UNK func_000077F8;
+#endif
 extern M2C_UNK func_00007C24;
 extern M2C_UNK func_00008F6C;
 extern s32 func_0000C728;
