@@ -675,7 +675,7 @@ typedef struct {
 } SceUmdMkiParam;
 s32 func_00001E70(s32);
 s32 sceUmdManGetDiscInfo(void *);
-s32 sceUmdManInsertEjectMedia(void);
+s32 sceUmdManInsertEjectMedia(s32);
 s32 sceUmdManRandTranslationReply(SceUmdDrive *drive, s32 a1, void *a2);
 #endif
 void func_0000BCE8(s32 arg0);
