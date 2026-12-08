@@ -390,7 +390,56 @@ INCLUDE_ASM("nonmatchings/paf", func_000013D4);
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+struct DispatchLock_0F2C {
+    s32 state;
+    DispatchLock_0F2C() : state(sceKernelSuspendDispatchThread()) {}
+    ~DispatchLock_0F2C() { sceKernelResumeDispatchThread(state); }
+};
+struct Iter_0F2C {
+    void **p;
+    Iter_0F2C(void **q) : p(q) {}
+    Iter_0F2C(const Iter_0F2C &o) : p(o.p) {}
+    Iter_0F2C operator++(int) { Iter_0F2C t(*this); p++; return t; }
+    Iter_0F2C &operator+=(s32 n) { p += n; return *this; }
+    Iter_0F2C operator+(s32 n) const { Iter_0F2C t(*this); return t += n; }
+    bool operator!=(const Iter_0F2C &o) const { return p != o.p; }
+    void *operator*() const { return *p; }
+};
+struct Vec_0F2C;
+struct V_1E84;
+struct It_1E84;
+extern "C" It_1E84 func_00001E84(V_1E84 *, const It_1E84 &, const It_1E84 &);
+struct Vec_0F2C {
+    void **data;
+    s32 size;
+    Iter_0F2C begin() { return Iter_0F2C(data); }
+    Iter_0F2C end() { return Iter_0F2C(data + size); }
+    Iter_0F2C erase(Iter_0F2C it) { return ((Iter_0F2C (*)(Vec_0F2C *, Iter_0F2C, Iter_0F2C)) func_00001E84)(this, it, it + 1); }
+};
+struct JobArg_0F2C { void *a; void *b; };
+extern "C" void InputDevice_PspPad_Lock(void);
+extern "C" void func_0000B738(s32 *);
+extern "C" void Job_Start(s32, void *, void *, s32, s32, void *);
+extern "C" void func_00000F2C(Unk_D_001A4E1C *self_u, void *view, void (*cb)(const char *)) {
+    Vec_0F2C *self = (Vec_0F2C *) self_u;
+    DispatchLock_0F2C lock;
+    InputDevice_PspPad_Lock();
+    func_0000B738((s32 *) view);
+    for (Iter_0F2C it = self->begin(); it != self->end(); it++) {
+        if (view == *it) {
+            self->erase(it);
+            break;
+        }
+    }
+    JobArg_0F2C *arg = (JobArg_0F2C *) ::operator new(8);
+    arg->a = view;
+    arg->b = (void *) cb;
+    Job_Start(0, (void *) func_00000DF4, arg, -1, -1, (void *) func_00000E94);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00000F2C);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -424,7 +473,43 @@ INCLUDE_ASM("nonmatchings/paf", func_000014F8);
 
 INCLUDE_ASM("nonmatchings/paf", func_00001614);
 
+#if FW_VERSION == 100
+struct Entry_184C { s32 f0, f4, f8, fC; };
+struct Iter_184C {
+    Entry_184C *p;
+    Iter_184C(Entry_184C *q) : p(q) {}
+    Iter_184C(const Iter_184C &o) : p(o.p) {}
+    Iter_184C operator++(int) { Iter_184C t(*this); p++; return t; }
+    Iter_184C &operator+=(s32 n) { p += n; return *this; }
+    Iter_184C operator+(s32 n) const { Iter_184C t(*this); return t += n; }
+    bool operator!=(const Iter_184C &o) const { return p != o.p; }
+    Entry_184C *operator->() const { return p; }
+};
+struct Vec_184C;
+struct V_21F8;
+struct It_24B8;
+extern "C" It_24B8 func_000024B8(V_21F8 *, const It_24B8 &, const It_24B8 &);
+struct Vec_184C {
+    Entry_184C *data;
+    s32 size;
+    Iter_184C begin() { return Iter_184C(data); }
+    Iter_184C end() { return Iter_184C(data + size); }
+    Iter_184C erase(Iter_184C it) { return ((Iter_184C (*)(Vec_184C *, Iter_184C, Iter_184C)) func_000024B8)(this, it, it + 1); }
+};
+struct Obj_184C { u8 pad[0x10]; Vec_184C vec; };
+extern "C" void func_0000184C(Unk_D_001A4E1C *self_u, paf::PhWidget *key_w) {
+    Obj_184C *self = (Obj_184C *) self_u;
+    s32 key = (s32) key_w;
+    for (Iter_184C it = self->vec.begin(); it != self->vec.end(); it++) {
+        if (it->f4 == key) {
+            self->vec.erase(it);
+            break;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000184C);
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/paf", D_00167980);
