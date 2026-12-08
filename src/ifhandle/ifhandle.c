@@ -1266,7 +1266,86 @@ void sceNetMCopydata(struct mbuf *m, int off, int len, char *cp)
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMCopydata);
 #endif
 
+#if FW_VERSION == 100
+void sceNetMAdj(struct mbuf *mp, int req_len)
+{
+	int len = req_len;
+	struct mbuf *m;
+	int count;
+	u32 oldK1;
+
+	oldK1 = shiftK1Noreorder();
+	if (mp == NULL) {
+		setK1(oldK1);
+		return;
+	}
+	if (k1IsUserMode() && (s32)mp < 0) {
+		setK1(oldK1);
+		return;
+	}
+	if ((m = mp) == NULL) {
+		setK1(oldK1);
+		return;
+	}
+	if (len >= 0) {
+		while (m != NULL && len > 0) {
+			if (m->m_len <= len) {
+				len -= m->m_len;
+				m->m_len = 0;
+				m = m->m_next;
+			} else {
+				m->m_len -= len;
+				m->m_data += len;
+				len = 0;
+			}
+		}
+		m = mp;
+		if (mp->m_flags & M_PKTHDR) {
+			m->m_pkthdr.len -= (req_len - len);
+		}
+	} else {
+		len = -len;
+		count = 0;
+		for (;;) {
+			count += m->m_len;
+			if (m->m_next == NULL) {
+				break;
+			}
+			m = m->m_next;
+		}
+		if (m->m_len >= len) {
+			m->m_len -= len;
+			if (mp->m_flags & M_PKTHDR) {
+				mp->m_pkthdr.len -= len;
+			}
+			setK1(oldK1);
+			return;
+		}
+		count -= len;
+		if (count < 0) {
+			count = 0;
+		}
+		m = mp;
+		if (mp->m_flags & M_PKTHDR) {
+			mp->m_pkthdr.len = count;
+		}
+		for (; m != NULL; m = m->m_next) {
+			if (m->m_len >= count) {
+				m->m_len = count;
+				break;
+			}
+			count -= m->m_len;
+		}
+		while (m->m_next != NULL) {
+			m = m->m_next;
+			m->m_len = 0;
+		}
+	}
+	setK1(oldK1);
+}
+#else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMAdj);
+#endif
 
 #if FW_VERSION < 152
 struct mbuf *sceNetMPullup(struct mbuf *n, int len)
