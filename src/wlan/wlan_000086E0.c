@@ -541,7 +541,40 @@ s32 func_00009810(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_00009818(SceWlanMac *mac)
+{
+    SceWlanChipOps *ops = &D_0001379C;
+    s32 i;
+    s32 ret = 0;
+
+    for (i = 0; i < 1; i++) {
+        if (ops[i].id[0] != mac->chip.id[0])
+            continue;
+        if (ops[i].id[1] != mac->chip.id[1])
+            continue;
+        if (ops[i].id[2] != mac->chip.id[2])
+            continue;
+        mac->sync = (SceWlanMlmeSync *)ops[i].init(mac);
+        *(void **)&mac->modeStop = (void *)ops[i].stop;
+        *(void **)&mac->reset = (void *)ops[i].reset;
+        *(void **)&mac->op88 = (void *)ops[i].fn[0];
+        *(void **)&mac->unk8C[0] = (void *)ops[i].fn[1];
+        *(void **)&mac->unk8C[1] = (void *)ops[i].fn[2];
+        *(void **)&mac->regWrite = (void *)ops[i].regWrite;
+        *(void **)&mac->gpSend = (void *)ops[i].gpSend;
+        *(void **)&mac->gpRecv = (void *)ops[i].gpRecv;
+        *(void **)&mac->gameStop = (void *)ops[i].gameStop;
+        *(void **)&mac->prevEstablish = (void *)ops[i].prevEstablish;
+        break;
+    }
+    if (i != 0)
+        ret = -1;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_00009818);
+#endif
 
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_00009900);
 
