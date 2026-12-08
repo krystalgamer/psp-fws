@@ -45,7 +45,56 @@ INCLUDE_ASM("nonmatchings/paf_16730C", func_0015ECFC);
 #endif
 
 #if FW_VERSION < 152
+#if FW_VERSION == 100
+struct PsmfState {
+    s32 flags;
+    s32 a;
+    s32 b;
+    s32 c;
+    char *buf;
+    char *unk14;
+};
+extern "C" s32 func_001687AC(char *);
+extern "C" s32 func_001687E0(char *);
+extern "C" s32 func_00167BB4(PsmfState *, s32);
+extern "C" s32 func_00167C54(PsmfState *, s32);
+extern "C" s32 func_00167CFC(PsmfState *, s32);
+
+extern "C" s32 func_00120A50(PsmfState *s, char *buf) {
+    s->flags = 0;
+    s->buf = buf;
+    s32 r = func_001687AC(buf);
+    if (r != 0) {
+        goto fail;
+    }
+    r = func_001687E0(s->buf);
+    if (r < 0) {
+        goto fail;
+    }
+    s->unk14 = buf + 0x50;
+    s->flags = (r << 4) | 8;
+    if (func_00167BB4(s, 0) != 0) {
+        r = 0x80615501;
+        goto fail;
+    }
+    if (func_00167C54(s, 0) != 0) {
+        r = 0x80615501;
+        goto fail;
+    }
+    if (func_00167CFC(s, 0) != 0) {
+        r = 0x80615501;
+        goto fail;
+    }
+    r = 0;
+    if (0) {
+fail:
+        s->flags = 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00120A50);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00120B18);
 #endif
@@ -60,12 +109,6 @@ INCLUDE_ASM("nonmatchings/paf_16730C", func_001679DC);
 
 #if FW_VERSION != 152
 #if FW_VERSION == 100
-struct PsmfState {
-    s32 flags;
-    s32 a;
-    s32 b;
-    s32 c;
-};
 extern "C" s32 func_00168B34(PsmfState *, s32);
 
 extern "C" s32 func_00167BB4(PsmfState *arg0, s32 arg1) {
