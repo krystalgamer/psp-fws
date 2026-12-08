@@ -182,7 +182,25 @@ s32 func_000C6C38(u32 arg0) {
     return cmp_tmp == 0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_000C6C48(s32 c_i) {
+    u16 c = (u16) c_i;
+    u32 hi = (c >> 8) & 0x7F;
+    u32 lo = c & 0x7F;
+    u32 b15 = c >> 15;
+    if (hi < 0x21 || hi > 0x7E || lo < 0x21 || lo > 0x7E) {
+        return 0;
+    }
+    if (b15 != 0) {
+        if (hi == 0x22 || hi == 0x26 || hi == 0x27 || (hi >= 0x29 && hi <= 0x2B) || (hi >= 0x30 && hi <= 0x6D)) {
+            return 0;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_12038C", func_000C6C48);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 270

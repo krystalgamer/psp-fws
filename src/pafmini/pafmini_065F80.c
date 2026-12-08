@@ -1560,7 +1560,22 @@ int paf::PhSpin::SetMaxSelected(int n) {
     return r;
 }
 
+#if FW_VERSION == 100
+int paf::PhSpin::SetSelected(int val) {
+    paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+    if (*((u8 *) this + 0x332) == 0 || val < *(s32 *) ((u8 *) this + 0x338) || val > *(s32 *) ((u8 *) this + 0x340)) {
+        return -1;
+    }
+    *(s32 *) ((u8 *) this + 0x344) = val;
+    *((u8 *) this + 0x333) = 0;
+    ((void (*)(void *)) func_00069BB8)(this);
+    *(s32 *) ((u8 *) &ev + 0xC) = *(s32 *) ((u8 *) this + 0x344);
+    ((paf::PhHandler *) this)->DoCallBack(0x80004, &ev);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhSpin11SetSelectedEi);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhSpin14ChangeSelectedEii);
 

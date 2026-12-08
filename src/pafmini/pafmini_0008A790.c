@@ -813,7 +813,39 @@ int paf::Surface::Lock() {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct SurfUnlock {
+    u8 pad0[0x2C];
+    u8 unk2C;
+    u8 pad2D[0x13];
+    s32 unk40;
+    s32 unk44;
+    s32 unk48;
+    u8 pad4C[8];
+    u8 unk54;
+    u8 pad55[3];
+    void *unk58;
+    s32 pad5C;
+    void *unk60;
+};
+extern "C" u8 *func_000AA6B8(u32);
+extern "C" void func_000AB080(void *, void *, void *, s32);
+int paf::Surface::Unlock() {
+    SurfUnlock *s = (SurfUnlock *) this;
+    PafSemaLock lock(&D_0010FC44);
+
+    if (s->unk54 != 0) {
+        s->unk2C = 1;
+        s->unk54 = 0;
+        PafSemaLock lock2((s32 *) func_000AA6B8((u32) s->unk60));
+        if (s->unk60 != 0 && s->unk58 != 0) {
+            func_000AB080(s, s->unk60, s->unk58, s->unk40 * s->unk48);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN3paf7Surface6UnlockEv);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN3paf7Surface4CopyEiPKv10ImageOrderi);
 
@@ -872,7 +904,30 @@ void func_000A9C14(void *self_) {
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A9C14);
 #endif
 
+#if FW_VERSION == 100
+struct SurfA9CA4 {
+    u8 pad0[0x10];
+    LinkNode_FC30 node;
+    u8 pad18[0x10];
+    s32 unk28;
+};
+extern "C" void func_000A9CA4(s32 thresh, LinkNode_FC30 *p) {
+    if (p == 0) {
+        p = D_0010FC30.b;
+    }
+    while (p != &D_0010FC30) {
+        if (p != &D_0010FC38) {
+            SurfA9CA4 *s = p ? (SurfA9CA4 *) ((u8 *) p - 0x10) : 0;
+            if (s->unk28 >= thresh) {
+                func_000A9C14(p ? (SurfA9CA4 *) ((u8 *) p - 0x10) : 0);
+            }
+        }
+        p = p->b;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A9CA4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008F974);
 
@@ -1525,5 +1580,22 @@ s32 func_000AC184(u32 arg0) {
     return cmp_tmp == 0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_000AC194(u16 c) {
+    u32 hi = (c >> 8) & 0x7F;
+    u32 lo = c & 0x7F;
+    u32 b15 = c >> 15;
+    if (hi < 0x21 || hi > 0x7E || lo < 0x21 || lo > 0x7E) {
+        return 0;
+    }
+    if (b15 != 0) {
+        if (hi == 0x22 || hi == 0x26 || hi == 0x27 || (hi >= 0x29 && hi <= 0x2B) || (hi >= 0x30 && hi <= 0x6D)) {
+            return 0;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AC194);
+#endif
 #endif
