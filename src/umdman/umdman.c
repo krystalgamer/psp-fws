@@ -8058,7 +8058,28 @@ s32 func_00007DC0(void) {
 }
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 201
+#if FW_VERSION == 100
+s32 func_00007DC0(s32 arg0) {
+    sceSysregAtaBusClockEnable();
+    func_000058D8();
+    func_00006CE0();
+    func_000058D8();
+    sceUmdManSPKInitConfiguration();
+    sceKernelEnableIntr(6);
+    sceKernelEnableSubIntr(6, 1);
+    sceKernelEnableSubIntr(6, 2);
+    sceKernelEnableSubIntr(6, 3);
+    sceKernelEnableSubIntr(6, 4);
+    sceKernelEnableSubIntr(6, 5);
+    sceKernelEnableSubIntr(6, 6);
+    sceKernelEnableSubIntr(6, 7);
+    func_00007CF4(arg0);
+    func_00005DCC(1, 1, 1, 1, 1, 1, 1, 1, 1, 1);
+    sceUmdManSPKAuthentication();
+    D_0000EC40 = 0;
+    return 0;
+}
+#elif FW_VERSION < 150 || FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", func_00007DC0);
 #endif
 
