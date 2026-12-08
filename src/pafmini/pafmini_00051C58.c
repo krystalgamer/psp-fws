@@ -1703,7 +1703,36 @@ void func_00056D1C(void *arg0, float *arg1, float *arg2, float *arg3) {
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056D38);
 
+#if FW_VERSION == 100
+struct Mat4_56EE8 { float m[16]; };
+struct Cam_56EE8 {
+    u8 pad00[0x330];
+    float f330;
+    float f334;
+    float f338;
+    float f33C;
+    float f340;
+    float f344;
+    s32 i348;
+    u8 pad34C[0x84];
+    Mat4_56EE8 mat3D0;
+};
+extern "C" Mat4_56EE8 func_0008C880(float, float, float, float);
+extern "C" float func_000EFAF4(float);
+extern const float D_000D82AC;
+extern "C" void func_00056EE8(s32 self_i) {
+    Cam_56EE8 *self = (Cam_56EE8 *)self_i;
+    float h = self->f334;
+    float f = (h * 0.5f) / self->f338;
+    self->f33C = f;
+    self->mat3D0 = func_0008C880(f, self->f330 / h, self->f340, self->f344);
+    float a = -func_000EFAF4((self->f330 * 128.0f) / ((self->f33C * 128.0f) + (self->f33C * 128.0f)));
+    float b = func_000EFAF4(2.0f);
+    self->i348 = (s32)((a / b) * D_000D82AC);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056EE8);
+#endif
 
 struct Ndq_00057484 { Ndq_00057484 *prev; Ndq_00057484 *next; };
 struct Lsq_00057484 { Ndq_00057484 *head; int n; };

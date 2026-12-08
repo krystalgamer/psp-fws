@@ -387,7 +387,36 @@ void func_000DB45C(void *arg0, float *arg1, float *arg2, float *arg3) {
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB478);
 
+#if FW_VERSION == 100
+struct Mat4_DB628 { float m[16]; };
+struct Cam_DB628 {
+    u8 pad00[0x330];
+    float f330;
+    float f334;
+    float f338;
+    float f33C;
+    float f340;
+    float f344;
+    s32 i348;
+    u8 pad34C[0x84];
+    Mat4_DB628 mat3D0;
+};
+extern "C" Mat4_DB628 func_0011AF04(float, float, float, float);
+extern "C" float func_0010A5A4(float);
+extern const float D_00199E4C;
+extern "C" void func_000DB628(s32 self_i) {
+    Cam_DB628 *self = (Cam_DB628 *)self_i;
+    float h = self->f334;
+    float f = (h * 0.5f) / self->f338;
+    self->f33C = f;
+    self->mat3D0 = func_0011AF04(f, self->f330 / h, self->f340, self->f344);
+    float a = -func_0010A5A4((self->f330 * 128.0f) / ((self->f33C * 128.0f) + (self->f33C * 128.0f)));
+    float b = func_0010A5A4(2.0f);
+    self->i348 = (s32)((a / b) * D_00199E4C);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB628);
+#endif
 
 #if FW_VERSION == 100
 struct DL;

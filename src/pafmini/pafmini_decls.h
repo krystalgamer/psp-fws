@@ -6856,7 +6856,7 @@ s32 func_00056520(void);
 void func_00056D1C(void *arg0, float *arg1, float *arg2, float *arg3);
 #endif
 #if FW_VERSION == 100
-s32 func_00056EE8(s32);
+void func_00056EE8(s32);
 #endif
 M2C_UNK *func_00056F9C(void);
 s32 *func_00056FA8(void);

@@ -9519,7 +9519,7 @@ s32 func_000DAC60(void);
 void func_000DB45C(void *arg0, float *arg1, float *arg2, float *arg3);
 #endif
 #if FW_VERSION == 100
-s32 func_000DB628(s32);
+void func_000DB628(s32);
 #endif
 s32 func_000DB944(s32 arg0);
 s32 func_000DB98C(u8 *arg0, s32 arg1);
