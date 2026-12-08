@@ -183,6 +183,10 @@ s32 sceKernelSetEventFlag(s32, u32);
 #if FW_VERSION == 103
 s32 sceKernelSignalSema(s32, s32);
 #endif
+#if FW_VERSION == 100
+u32 strlen(const char *);
+void *memcpy(void *, const void *, u32);
+#endif
 s32 sceUmdAssertLeptonWakeup(void);
 void sceUmdClearDriveStatus(s32 state);
 s32 sceUmdDisableUMDDetectIntr(void);
