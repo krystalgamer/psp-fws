@@ -1151,7 +1151,27 @@ s32 sceRtcFormatRFC3339LocalTime(char *pszDateTime, const u64 *pUtc) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 getTimeOfDayHandler(SceKernelTimeval *tv, SceKernelTimezone *tz)
+{
+    pspTime dt;
+    u64 tick;
+
+    sceRtcGetCurrentTick(&tick);
+    sceRtcSetTick(&dt, &tick);
+    if (tv != NULL) {
+        tv->tv_sec = dt.hour * 3600 + dt.minutes * 60 + dt.seconds;
+        tv->tv_usec = dt.microseconds;
+    }
+    if (tz != NULL) {
+        tz->tz_minuteswest = 0;
+        tz->tz_dsttime = 0;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rtc", getTimeOfDayHandler);
+#endif
 
 #if FW_VERSION < 282
 s32 registerFunctions(void) {

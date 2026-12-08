@@ -1077,7 +1077,26 @@ SceUmd9660File *func_00002910(SceIoIob *iob) {
     return NULL;
 }
 
+#if FW_VERSION == 100
+s32 func_00002974(SceUmd9660Drive *drive, void *buf, SceSize size, SceUmdLbnParam *param)
+{
+    u32 addr = (u32)buf;
+    s32 ok;
+
+    if (size == 0)
+        return 0x8001B003;
+    ok = 0;
+    if (__builtin_allegrex_ext(addr, 27, 2) == 1 && ((0x35 >> __builtin_allegrex_ext(addr, 29, 3)) & 1))
+        ok = 1;
+    if (ok != 1)
+        return 0x8001B001;
+    if ((addr & 3) != 0)
+        return 0x8001000E;
+    return func_000029FC(drive, buf, size, 1, param);
+}
+#else
 INCLUDE_ASM("nonmatchings/umd9660", func_00002974);
+#endif
 #endif
 
 #if FW_VERSION < 282

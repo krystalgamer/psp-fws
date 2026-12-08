@@ -570,7 +570,34 @@ s32 func_0000BD90(SceWlanBus *bus, u32 cmd, s32 len, void *out) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_0000BE8C(s32 dev, s32 reg, s32 val, s32 len)
+{
+    u32 buf[4];
+    u8 cmd[2];
+    s32 i = 0;
+
+    if ((u32)reg >= 0x100)
+        return -1;
+    cmd[0] = reg;
+    buf[0] = val;
+    cmd[1] = len;
+    for (; i < 5; i++) {
+        if (func_00009468(dev, 0, 0, &cmd[0], &cmd[1]) == 0)
+            break;
+    }
+    if (i == 5)
+        return -3;
+    for (i = 0; i < 5; i++) {
+        if (func_00007C78(dev, buf, len) == 0)
+            break;
+        sceKernelDelayThread(1000);
+    }
+    return (i == 5) ? -3 : 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000BE8C);
+#endif
 
 s32 func_00009CB0(void *p, u8 a, u32 b, u32 c) {
     u8 buf[8];
