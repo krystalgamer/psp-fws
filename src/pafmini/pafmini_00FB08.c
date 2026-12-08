@@ -2519,7 +2519,32 @@ void func_0001AC14(s32 **arg0) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void func_00019468(void *, void *, void *);
+struct Impl_1AC68 { s32 ref; };
+struct Obj_1AC68 { Impl_1AC68 *impl; };
+extern "C" void func_0001AC68(Obj_1AC68 *self, void *arg1) {
+    Impl_1AC68 *old = self->impl;
+    if (old != 0) {
+        if (--old->ref <= 0) {
+            ((void (*)(void *))func_0001A17C)(old);
+            ::operator delete(old);
+        }
+    }
+    if (((s32 (*)(void *))func_0001A7B0)(arg1) != 0) {
+        Impl_1AC68 *p = (Impl_1AC68 *)::operator new(0x118);
+        func_00019468(p, self, arg1);
+        self->impl = p;
+    } else {
+        self->impl = 0;
+    }
+    if (self->impl != 0) {
+        self->impl->ref++;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0001AC68);
+#endif
 
 struct GEntry { char const *name; PSJSValue v; };
 

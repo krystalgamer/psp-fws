@@ -284,7 +284,30 @@ extern "C" s32 func_000627A0(s32 arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct Obj_62840 {
+    u8 pad[0x6D0];
+    s32 unk6D0;
+    float unk6D4;
+    u8 pad6D8[0x6FC - 0x6D8];
+    paf::PhWidget *w6FC;
+};
+extern "C" s32 func_00062840(Obj_62840 *self, s32 arg1, float val) {
+    ((void (*)(void *, s32, float))func_0005D980)(self, arg1, val);
+    if (arg1 == 0x30 && val > 0.0f) {
+        float y = -val * (float)self->unk6D0;
+        self->unk6D4 = y;
+        vec4 pos;
+        pos.x = 0.0f; pos.y = y; pos.z = 0.0f; pos.w = 1.0f;
+        paf::PhWidget *w = self->w6FC;
+        w->SetPos_ontimer(pos, 0);
+        ((paf::PhHandler *)w)->KillTimerCB(0x1000001);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_00062840);
+#endif
 
 void func_00062914(struct Unk_func_00062968_0 *arg0, s32 arg1, s32 arg2, u8 arg3) {
     void **temp_v0;

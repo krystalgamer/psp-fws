@@ -913,7 +913,32 @@ void func_0001B2F8(s32 **arg0) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void func_0001A3E4(void *, void *, void *);
+struct Impl_1B34C { s32 ref; };
+struct Obj_1B34C { Impl_1B34C *impl; };
+extern "C" void func_0001B34C(Obj_1B34C *self, void *arg1) {
+    Impl_1B34C *old = self->impl;
+    if (old != 0) {
+        if (--old->ref <= 0) {
+            ((void (*)(void *))func_0001B198)(old);
+            ::operator delete(old);
+        }
+    }
+    if (((s32 (*)(void *))func_0001B83C)(arg1) != 0) {
+        Impl_1B34C *p = (Impl_1B34C *)::operator new(0x118);
+        func_0001A3E4(p, self, arg1);
+        self->impl = p;
+    } else {
+        self->impl = 0;
+    }
+    if (self->impl != 0) {
+        self->impl->ref++;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001B34C);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/paf_016744", _ZN11PSJSContext4LoadEPK8PSJSFile);
 #endif

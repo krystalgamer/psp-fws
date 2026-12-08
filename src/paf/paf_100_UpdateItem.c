@@ -378,7 +378,38 @@ s32 paf::PhXmList::GetExtendedItemPtr(int i) {
     return *(s32 *) ((u8 *) it->value + 0x33C);
 }
 
+#if FW_VERSION == 100
+extern "C" void scePaf_515EE222(void *, s32, s32, s32, s32, s32, s32);
+struct Node_98A6 {
+    Node_98A6 *prev;
+    Node_98A6 *next;
+    void *val;
+};
+struct It_98A6 {
+    Node_98A6 *node;
+    u8 pad[0xC];
+    It_98A6() {}
+    It_98A6(Node_98A6 *n) : node(n) {}
+    It_98A6(const It_98A6 &o) : node(o.node) {}
+    It_98A6 operator++(int) { It_98A6 t(*this); node = node->next; return t; }
+    void *operator*() const { return node->val; }
+};
+struct Obj_98A6 {
+    u8 pad[0x334];
+    s32 count;
+    u8 pad338[0x390 - 0x338];
+    Node_98A6 *head;
+};
+extern "C" void scePaf_98A6C193(Obj_98A6 *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    It_98A6 it(self->head->next);
+    for (s32 i = 0; i < self->count; i++) {
+        scePaf_515EE222(*it, a1, a2, a3, a4, a5, a6);
+        it++;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", scePaf_98A6C193);
+#endif
 
 void paf::PhXmList::AnimIconPlay(int i, float t) {
     PafListNode<paf::PhXmItem *> *it;

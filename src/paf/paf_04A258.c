@@ -978,7 +978,27 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_00048150);
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+extern "C" s32 func_0003D2A0(s32, s32, s32, s32, void *, s32, s32, s32, s32, s32, s32);
+struct Str_3D6B8 {
+    void *a; void *b; u8 pad[8];
+    Str_3D6B8(const void *src) : a(&D_001ABCF0), b(0) { ((void (*)(void *, const void *))func_00002AE4)(this, src); }
+    ~Str_3D6B8() { ((void (*)(void *))func_00001DB4)(this); }
+};
+struct Obj_3D6B8 {
+    s32 unk0;
+    u8 str4[0xC];
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+};
+extern "C" s32 func_0003D6B8(Obj_3D6B8 *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    Str_3D6B8 s(self->str4);
+    return func_0003D2A0(a1, a2, a3, self->unk18, &s, self->unk10, self->unk14, 0, 0, a5, a6);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D6B8);
+#endif
 
 Class_001270BC::Class_001270BC(s32 arg1, s32 arg2) {
     this->unk4 = arg1;

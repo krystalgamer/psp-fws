@@ -885,7 +885,27 @@ s32 func_0003CB68(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003CBBC);
 
+#if FW_VERSION == 100
+extern "C" s32 func_0003CBBC(s32, s32, s32, s32, void *, s32, s32, s32, s32, s32, s32);
+struct Str_3CFD4 {
+    void *a; void *b; u8 pad[8];
+    Str_3CFD4(const void *src) : a(&D_000E6030), b(0) { ((void (*)(void *, const void *))func_00002F1C)(this, src); }
+    ~Str_3CFD4() { ((void (*)(void *))func_000021EC)(this); }
+};
+struct Obj_3CFD4 {
+    s32 unk0;
+    u8 str4[0xC];
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+};
+extern "C" s32 func_0003CFD4(Obj_3CFD4 *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    Str_3CFD4 s(self->str4);
+    return func_0003CBBC(a1, a2, a3, self->unk18, &s, self->unk10, self->unk14, 0, 0, a5, a6);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003CFD4);
+#endif
 
 Class_000FF7CC::Class_000FF7CC(s32 arg1, s32 arg2) {
     this->unk4 = arg1;
