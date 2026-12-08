@@ -868,7 +868,50 @@ int func_000022B4(AuList2 *l, int start, int count, SceMpegAuInfo *dst, int *out
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_000022B4);
 #endif
 
+#if FW_VERSION == 100
+typedef struct MpegNode {
+    struct MpegNode *next;
+    struct MpegNode *prev;
+} MpegNode;
+
+typedef struct MpegList {
+    MpegNode *tail;
+    MpegNode *head;
+    s32 unk8;
+    s32 count;
+} MpegList;
+
+s32 func_0000237C(MpegList *list, s32 n, s32 *outCount)
+{
+    MpegNode *p;
+    s32 cnt;
+    s32 i;
+
+    *outCount = 0;
+    if (list->head == (MpegNode *)-1)
+        return 0x806101FE;
+    p = list->head;
+    cnt = list->count;
+    if (cnt > n)
+        cnt = n;
+    for (i = 0; i < cnt; i++) {
+        MpegNode *next = p->next;
+        p->prev = (MpegNode *)-1;
+        p->next = (MpegNode *)-1;
+        p = next;
+        list->count--;
+    }
+    *outCount = cnt;
+    list->head = p;
+    if (list->count == 0) {
+        list->tail = (MpegNode *)-1;
+        list->head = (MpegNode *)-1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_0000237C);
+#endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00002350);
