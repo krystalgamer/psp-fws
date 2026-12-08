@@ -385,7 +385,74 @@ INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_00045560);
 extern "C" s32 func_0005D0C4(char *p);
 extern "C" s32 func_0005D0C4(char *p) { return (u32) (s32)(((paf::PhText *)(*(void **)(p + 0x8C)))->GetLineCount()) < 2; }
 
+#if FW_VERSION == 100
+struct Cfg_5D0E4 {
+    u8 pad0[0x20];
+    float unk20;
+    float unk24;
+    u8 pad28[0x3C];
+    float unk64;
+    float unk68;
+};
+struct Vec_5D0E4 {
+    paf::PhWidget **data;
+    s32 size;
+};
+struct Obj_5D0E4 {
+    u8 pad0[0x24];
+    float unk24;
+    u8 pad28[0x58];
+    paf::PhWidget *unk80;
+    u8 pad84[4];
+    paf::PhWidget *unk88;
+    paf::PhWidget *unk8C;
+    u8 pad90[0x28];
+    Vec_5D0E4 vecB8;
+    u8 padC0[8];
+    Vec_5D0E4 vecC8;
+    u8 padD0[0x14];
+    void (*cbE4)(void *);
+    u8 padE8[4];
+    Cfg_5D0E4 *unkEC;
+    u8 padF0[4];
+    void *unkF4;
+};
+static inline void anim_rot_5D0E4(paf::PhWidget *p, float x, float t, float d) {
+    p->SetAnim(0x1000003, t, d, 3, vec4(x, d, d, 1.0f));
+}
+extern "C" void func_00045560(void *);
+extern "C" void func_00045D94(void *, int, int, char *);
+extern "C" void func_0005D0E4(paf::PhWidget *w, paf::PhTimer *t, int id, void *self_v) {
+    Obj_5D0E4 *self = (Obj_5D0E4 *) self_v;
+    if ((*(u32 *) ((u8 *) self->unk8C + 0x10) >> 12) & 1) return;
+    s32 i;
+    for (i = 0; i < self->vecB8.size; i++) {
+        if ((*(u32 *) ((u8 *) self->vecB8.data[i] + 0x10) >> 12) & 1) return;
+    }
+    func_00045560(self);
+    if (self->cbE4 != 0) self->cbE4(self->unkF4);
+    self->unk88->ShowFade(self->unkEC->unk64, true, 0);
+    self->unk80->SetTimeout(1, self->unkEC->unk64, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00045D94, self);
+    Vec_5D0E4 *v = &self->vecC8;
+    for (i = 0; i < v->size; i++) {
+        vec4 pos;
+        float y = 0.0f;
+        paf::PhWidget *p = *(paf::PhWidget **) ((u8 *) self->vecC8.data + (i << 2));
+        p->SetPos(vec4(y, y, y, 1.0f));
+        anim_rot_5D0E4(*(paf::PhWidget **) ((u8 *) self->vecC8.data + (i << 2)), self->unkEC->unk68, self->unkEC->unk64, y);
+        if (i == 0) {
+            y = self->unk24 * 0.5f - self->unkEC->unk20;
+        } else {
+            y = self->unkEC->unk24 - self->unk24 * 0.5f;
+        }
+        pos.x = 0.0f; pos.y = y; pos.z = 0.0f;
+        (*(paf::PhWidget **) ((u8 *) self->vecC8.data + (i << 2)))->SetAnim(0x1000001, self->unkEC->unk64, 0.0f, 3, pos);
+    }
+    w->KillTimerCB(0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_0005D0E4);
+#endif
 
 struct T_x45D94; struct W_x45D94;
 extern "C" void cb45D94x(W_x45D94 *, T_x45D94 *, int, void *) __asm__("func_00045E0C");
