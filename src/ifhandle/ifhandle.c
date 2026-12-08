@@ -1470,7 +1470,75 @@ extpacket:
 INCLUDE_ASM("nonmatchings/ifhandle", func_00001E90);
 #endif
 
+#if FW_VERSION == 100
+static inline unsigned int ifh_umin(unsigned int a, unsigned int b)
+{
+	return a < b ? a : b;
+}
+
+void sceNetMCopyback(struct mbuf *m0, int off, int len, const void *cp)
+{
+	int mlen;
+	struct mbuf *m = m0, *n;
+	int totlen = 0;
+	u32 oldK1;
+
+	oldK1 = shiftK1Noreorder();
+	if (m0 == NULL) {
+		setK1(oldK1);
+		return;
+	}
+	if (k1IsUserMode() && (s32)m0 < 0) {
+		setK1(oldK1);
+		return;
+	}
+	if (m0 == NULL) {
+		setK1(oldK1);
+		return;
+	}
+	while (off > (mlen = m->m_len)) {
+		off -= mlen;
+		totlen += mlen;
+		if (m->m_next == NULL) {
+			n = sceNetMGetclr(M_DONTWAIT, m->m_type);
+			if (n == NULL) {
+				goto out;
+			}
+			n->m_len = ifh_umin(MLEN, len + off);
+			m->m_next = n;
+		}
+		m = m->m_next;
+	}
+	while (len > 0) {
+		mlen = ifh_umin(m->m_len - off, len);
+		memcpy(m->m_data + off, cp, mlen);
+		cp = (const char *)cp + mlen;
+		len -= mlen;
+		mlen += off;
+		off = 0;
+		totlen += mlen;
+		if (len == 0) {
+			break;
+		}
+		if (m->m_next == NULL) {
+			n = m_get(M_DONTWAIT, m->m_type);
+			if (n == NULL) {
+				break;
+			}
+			n->m_len = ifh_umin(MLEN, len);
+			m->m_next = n;
+		}
+		m = m->m_next;
+	}
+out:
+	if ((m0->m_flags & M_PKTHDR) && m0->m_pkthdr.len < totlen) {
+		m0->m_pkthdr.len = totlen;
+	}
+	setK1(oldK1);
+}
+#else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMCopyback);
+#endif
 
 #if FW_VERSION >= 351
 INCLUDE_ASM("nonmatchings/ifhandle", func_000023BC);
