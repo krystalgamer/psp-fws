@@ -1167,25 +1167,56 @@ INCLUDE_ASM("nonmatchings/paf_0101EC", func_00014158);
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00014378);
 
-INCLUDE_ASM("nonmatchings/paf_0101EC", func_00013D58);
-
-INCLUDE_ASM("nonmatchings/paf_0101EC", func_00014624);
-
 #if FW_VERSION == 100
+struct PSJSValueInit_13D58 : PSJSValue {
+    PSJSValueInit_13D58() { impl = 0; }
+};
+
+struct CtxWrap_13D58 {
+    u8 pad0[0xE8];
+    PSJSContext ctx;
+    u8 padE8[0x12C - 0xE8 - sizeof(PSJSContext)];
+    PSJSValue proto;
+};
+
 class PSJSArray : public PSJSObject {
 public:
-    u8 pad1C[8];
+    float f1C;
+    s32 f20;
     PSJSValue f24;
     PSJSValue f28;
     s32 f2C;
     PSJSValue *elems;
+    s32 f34;
+    PSJSArray(const CtxWrap_13D58 &w, const PSJSValue *a, const PSJSValue *b, s32 n, PSJSValue *arr, float f);
     virtual ~PSJSArray();
 };
+
+extern "C" PSJSValueImpl *func_00030598(const PSJSContext *, PSJSValueImpl *);
+
+PSJSArray::PSJSArray(const CtxWrap_13D58 &w, const PSJSValue *a, const PSJSValue *b, s32 n, PSJSValue *arr, float f)
+    : PSJSObject(w.ctx), f1C(f), f20(0),
+      f24(func_00030598(&w.ctx, a->impl)),
+      f28(func_00030598(&w.ctx, b->impl)),
+      f2C(n), elems(0), f34(0) {
+    proto = w.proto;
+    if (n != 0) {
+        elems = new PSJSValueInit_13D58[n];
+        for (s32 i = 0; i < f2C; i++) {
+            PSJSValue *p = arr + i;
+            elems[i].Assign(w.ctx, p->impl);
+        }
+    }
+}
 
 PSJSArray::~PSJSArray() {
     delete[] elems;
 }
 #else
+INCLUDE_ASM("nonmatchings/paf_0101EC", func_00013D58);
+
+INCLUDE_ASM("nonmatchings/paf_0101EC", func_00014624);
+
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00014038);
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_0001486C);

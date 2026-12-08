@@ -376,15 +376,114 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_000183FC);
 
 INCLUDE_ASM("nonmatchings/paf_016744", func_00018510);
 
+#if FW_VERSION == 100
+struct Lk_186B4 {
+    s32 s;
+    Lk_186B4(s32 s_) : s(s_) {}
+    ~Lk_186B4() { sceKernelResumeDispatchThread(s); }
+};
+
+struct W_186B4 {
+    u8 pad0[0x230];
+    vec4 v230;
+    u8 pad240[0x320 - 0x240];
+    vec4 v320;
+    const vec4 &Get230() const { return v230; }
+    const vec4 &Get320() const { return v320; }
+};
+
+extern "C" s32 func_000186B4(const PSJSContext &ctx, const PSJSValue &self, s32 arg2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
+    PSJSObject *obj = self.GetObject();
+    vec4 v;
+    W_186B4 *w;
+    {
+        s32 s = sceKernelSuspendDispatchThread();
+        s32 key = *(s32 *) ((char *) obj + 0x1C);
+        Lk_186B4 lk(s);
+        w = *(W_186B4 **) func_0003F340(key);
+        if (w != NULL) {
+            v = w->Get320();
+        }
+    }
+    if (w != NULL) {
+        PSJSValue arr[3] = {
+            PSJSValue(PSJSValueImpl::NewFromPool(ctx, v.x)),
+            PSJSValue(PSJSValueImpl::NewFromPool(ctx, v.y)),
+            PSJSValue(PSJSValueImpl::NewFromPool(ctx, v.z)),
+        };
+        *ret = PSJS_BuildValueImpl_Array(ctx, 3, arr);
+    } else {
+        *ret = PSJSValueImpl::NewFromPool(ctx);
+    }
+    return 1;
+}
+
+extern "C" s32 func_00018830(const PSJSContext &ctx, const PSJSValue &self, s32 arg2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
+    PSJSObject *obj = self.GetObject();
+    vec4 v;
+    W_186B4 *w;
+    {
+        s32 s = sceKernelSuspendDispatchThread();
+        s32 key = *(s32 *) ((char *) obj + 0x1C);
+        Lk_186B4 lk(s);
+        w = *(W_186B4 **) func_0003F340(key);
+        if (w != NULL) {
+            v = w->Get230();
+        }
+    }
+    if (w != NULL) {
+        PSJSValue arr[3] = {
+            PSJSValue(PSJSValueImpl::NewFromPool(ctx, v.x)),
+            PSJSValue(PSJSValueImpl::NewFromPool(ctx, v.y)),
+            PSJSValue(PSJSValueImpl::NewFromPool(ctx, v.z)),
+        };
+        *ret = PSJS_BuildValueImpl_Array(ctx, 3, arr);
+    } else {
+        *ret = PSJSValueImpl::NewFromPool(ctx);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_016744", func_000186B4);
 
 INCLUDE_ASM("nonmatchings/paf_016744", func_00018830);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_016744", func_000189AC);
 
 INCLUDE_ASM("nonmatchings/paf_016744", func_00018B4C);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00018CF4(const PSJSContext &ctx, const PSJSValue &self, s32 arg2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
+    PSJSObject *obj = self.GetObject();
+    vec4 v;
+    paf::PhWidget *w;
+    {
+        s32 s = sceKernelSuspendDispatchThread();
+        s32 key = *(s32 *) ((char *) obj + 0x1C);
+        Lk_186B4 lk(s);
+        w = *(paf::PhWidget **) func_0003F340(key);
+        if (w != NULL) {
+            void (*fn)(void *, s32, vec4 *) = *(void (**)(void *, s32, vec4 *)) (*(char **) w + 0x94);
+            fn(w, 0x17, &v);
+        }
+    }
+    if (w != NULL) {
+        PSJSValue arr[4] = {
+            PSJSValue(PSJSValueImpl::NewFromPool(ctx, v.x)),
+            PSJSValue(PSJSValueImpl::NewFromPool(ctx, v.y)),
+            PSJSValue(PSJSValueImpl::NewFromPool(ctx, v.z)),
+            PSJSValue(PSJSValueImpl::NewFromPool(ctx, v.w)),
+        };
+        *ret = PSJS_BuildValueImpl_Array(ctx, 4, arr);
+    } else {
+        *ret = PSJSValueImpl::NewFromPool(ctx);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_016744", func_00018CF4);
+#endif
 
 #if FW_VERSION == 100
 struct Lk18E88 { s32 state; Lk18E88(s32 s) { state = s; } ~Lk18E88() { sceKernelResumeDispatchThread(state); } };
