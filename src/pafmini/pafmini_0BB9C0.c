@@ -777,7 +777,14 @@ s8 sce_paf_private_tolower(s8 arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern const s8 D_000E14D0[];
+s32 sce_paf_private_look_ctype_table(s32 c) {
+    return D_000E14D0[c + 1];
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_look_ctype_table);
+#endif
 
 #if FW_VERSION == 100
 s32 *func_000EF43C(void) {

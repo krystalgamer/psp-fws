@@ -1,4 +1,5 @@
 /* cflags: -Os */
+/* cflags[100]: -O2 */
 /* lang: c++ */
 #include "common.h"
 #include "paf_decls.h"
@@ -185,7 +186,30 @@ extern "C" s32 func_00042C04(char *arg0, P42C04 *arg1) {
     return r;
 }
 
+#if FW_VERSION == 100
+struct O12808;
+extern "C" void func_000423DC(int *, int);
+extern "C" void func_00042DF4(O12808 *, s32);
+extern "C" int func_00042C70(void *self, void *decoder) {
+    paf::Image *img = (paf::Image *) operator new(0xA8);
+    func_000423DC((int *) img, *(int *) ((char *) self + 8));
+    if (img == 0) {
+        return 0;
+    }
+    *(void **) img = decoder;
+    if (func_000441D0((Unk_func_000441D0_0 *) decoder, self, (s32) img + 4, (s32) img + 0x18, (s32) img + 0x2C) == 0) {
+        goto fail;
+    }
+    func_00042DF4((O12808 *) self, (s32) img);
+    return (int) img;
+fail:
+    img->~Image();
+    operator delete(img);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00036C60", func_00042C70);
+#endif
 
 s32 paf::Image::Convert32() {
     s32 arg0 = (s32) this;

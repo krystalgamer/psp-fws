@@ -8420,7 +8420,11 @@ u32 sceCccIsValidUCS4(s32 arg0);
 M2C_UNK sceCccSetCTable(...);
 #endif
 #ifdef __cplusplus
+#if FW_VERSION == 100
+void sceCccSetTable(s32 a, s32 b);
+#else
 M2C_UNK sceCccSetTable(...);
+#endif
 #endif
 s32 sceCccStrlenSJIS(const u8 *str);
 s32 sceCccStrlenUTF16(const u16 *str);
@@ -9773,7 +9777,11 @@ extern void func_0001B190(void);
 #endif
 extern void sceGuEnable(void);
 extern void func_0005558C(void);
+#if FW_VERSION == 100
+extern s32 func_0008EC24(void *, float, float, float, float);
+#else
 extern void func_0008EC24(void);
+#endif
 extern void func_0003E294(void *, void *, void *);
 extern void func_000D666C(s32);
 extern s32 func_000D6090(void);

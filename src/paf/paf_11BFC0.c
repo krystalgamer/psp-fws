@@ -431,9 +431,31 @@ s32 paf::Surface::GetActivePage(paf::Surface::PageMode mode) const {
 }
 #endif
 
-#if FW_VERSION < 270 || FW_VERSION == 282
+#if FW_VERSION == 100
+extern void *D_0013BA14;
+extern "C" s32 func_000C5184(void *, float, float, float, float);
+extern "C" void func_0011DFF8(void *);
+extern "C" s32 func_0011D2A8(void *self_, float f12, float f13, float f14, float f15) {
+    u8 *self = (u8 *) self_;
+    if (*(void **) (self + 0x58) == 0 && *(void **) (self + 0x60) == 0) {
+        return 0x66;
+    }
+    if (self[0x2C] != 0) {
+        func_000C5508();
+        self[0x2C] = 0;
+    }
+    s32 r = func_000C5184(self, f12, f13, f14, f15);
+    if (r == 0) {
+        D_0013BA14 = self;
+        func_0011DFF8(self);
+    }
+    return r;
+}
+#elif FW_VERSION < 270 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011D2A8);
+#endif
 
+#if FW_VERSION < 270 || FW_VERSION == 282
 s32 func_0011D398(void) {
     return 0x67;
 }
@@ -547,9 +569,41 @@ int paf::Surface::Lock() {
 INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf7Surface4LockEi);
 #endif
 
-#if FW_VERSION < 270 || FW_VERSION == 282
-INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf7Surface6UnlockEv);
+#if FW_VERSION == 100
+struct SurfUnlock {
+    u8 pad0[0x2C];
+    u8 unk2C;
+    u8 pad2D[0x13];
+    s32 unk40;
+    s32 unk44;
+    s32 unk48;
+    u8 pad4C[8];
+    u8 unk54;
+    u8 pad55[3];
+    void *unk58;
+    s32 pad5C;
+    void *unk60;
+};
+extern "C" u8 *func_000C516C(u32);
+extern "C" void func_000C5B34(void *, void *, void *, s32);
+int paf::Surface::Unlock() {
+    SurfUnlock *s = (SurfUnlock *) this;
+    PafSemaLock lock(&D_0013BA34);
 
+    if (s->unk54 != 0) {
+        s->unk2C = 1;
+        s->unk54 = 0;
+        PafSemaLock lock2((s32 *) func_000C516C((u32) s->unk60));
+        if (s->unk60 != 0 && s->unk58 != 0) {
+            func_000C5B34(s, s->unk60, s->unk58, s->unk40 * s->unk48);
+        }
+    }
+}
+#elif FW_VERSION < 270 || FW_VERSION == 282
+INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf7Surface6UnlockEv);
+#endif
+
+#if FW_VERSION < 270 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf7Surface4CopyEiPKv10ImageOrderi);
 
 INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf7Surface4CopyEiRKNS_12SurfaceRCPtrIS0_EEi);
@@ -635,7 +689,30 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C7008);
 #endif
 
 #if FW_VERSION < 151
+#if FW_VERSION == 100
+struct SurfC4758 {
+    u8 pad0[0x10];
+    LinkNode_BA20 node;
+    u8 pad18[0x10];
+    s32 unk28;
+};
+extern "C" void func_000C4758(s32 thresh, LinkNode_BA20 *p) {
+    if (p == 0) {
+        p = D_0013BA20.b;
+    }
+    while (p != &D_0013BA20) {
+        if (p != &D_0013BA28) {
+            SurfC4758 *s = p ? (SurfC4758 *) ((u8 *) p - 0x10) : 0;
+            if (s->unk28 >= thresh) {
+                func_000C46C8(p ? (SurfC4758 *) ((u8 *) p - 0x10) : 0);
+            }
+        }
+        p = p->b;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C4758);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -644,7 +721,32 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011DF04);
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011DF60);
 #endif
 
-#if FW_VERSION < 270 || FW_VERSION == 282
+#if FW_VERSION == 100
+struct Surf11DFF8 {
+    u8 pad0[0x10];
+    LinkNode_BA20 node;
+    u8 pad18[0x50];
+    s32 unk68;
+};
+extern "C" void func_0011DFF8(void *self_) {
+    Surf11DFF8 *self = (Surf11DFF8 *) self_;
+    PafSemaLock lk(&D_0013BA30);
+    LinkNode_BA20 *node = &self->node;
+    self->node.a->b = node->b;
+    node->b->a = self->node.a;
+    for (LinkNode_BA20 *p = D_0013BA20.b; p != &D_0013BA20; p = p->b) {
+        if (p == &D_0013BA28 || self->unk68 >= (p ? (Surf11DFF8 *) ((u8 *) p - 0x10) : 0)->unk68) {
+            LinkNode_BA20 *prev = p->a;
+            self->node.a = prev;
+            node->b = prev->b;
+            LinkNode_BA20 *old = prev->b;
+            prev->b = node;
+            old->a = node;
+            return;
+        }
+    }
+}
+#elif FW_VERSION < 270 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011DFF8);
 #endif
 

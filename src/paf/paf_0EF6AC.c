@@ -363,7 +363,28 @@ s32 func_000F0920(struct Unk_func_000E4F0C_0 *arg0, struct Unk_func_000E4F0C_1 *
     return 0;
 }
 
+#if FW_VERSION == 100
+extern const float D_0012F74C;
+extern const float D_0012F750;
+extern "C" s32 func_000F0978(void *arg0, paf::PhEvent *ev) {
+    u8 *self = (u8 *) arg0;
+    if (self[0x334] != 0) {
+        ((paf::PhHandler *) self)->DoCallBack(0x80009, ev);
+    }
+    if (self[0x331] == 0) {
+        ((s32 (*)(void *, s32)) (*(void ***) self)[0x64 / 4])(self, 6);
+    }
+    vec4 v;
+    v.x = D_0012F74C;
+    v.y = D_0012F74C;
+    v.z = D_0012F74C;
+    v.w = 0.0f;
+    (*(paf::PhWidget **) (self + 0x670))->SetAnim(0x1000002, D_0012F750, 0.0f, 0, v);
+    return ((paf::PhHandler *) self)->paf::PhHandler::HandleFocusOutEvent(ev);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0978);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0AC0);
 
@@ -791,9 +812,40 @@ int paf::PhSpin::SetMaxSelected(int n) {
     return r;
 }
 
+#if FW_VERSION == 100
+int paf::PhSpin::SetSelected(int val) {
+    paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+    if (*((u8 *) this + 0x332) == 0 || val < *(s32 *) ((u8 *) this + 0x338) || val > *(s32 *) ((u8 *) this + 0x340)) {
+        return -1;
+    }
+    *(s32 *) ((u8 *) this + 0x344) = val;
+    *((u8 *) this + 0x333) = 0;
+    ((void (*)(void *)) func_000F1B14)(this);
+    *(s32 *) ((u8 *) &ev + 0xC) = *(s32 *) ((u8 *) this + 0x344);
+    ((paf::PhHandler *) this)->DoCallBack(0x80004, &ev);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf6PhSpin11SetSelectedEi);
+#endif
 
+#if FW_VERSION == 100
+int paf::PhSpin::ChangeSelected(int val, int dir) {
+    paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+    if (*((u8 *) this + 0x332) == 0 || val < *(s32 *) ((u8 *) this + 0x338) || val > *(s32 *) ((u8 *) this + 0x340) || dir < -1 || dir > 1) {
+        return -1;
+    }
+    *((u8 *) this + 0x333) = 1;
+    *(s32 *) ((u8 *) this + 0x344) = val;
+    *((s8 *) this + 0x34C) = dir;
+    ((void (*)(void *)) func_000F1B14)(this);
+    *(s32 *) ((u8 *) &ev + 0xC) = *(s32 *) ((u8 *) this + 0x344);
+    ((paf::PhHandler *) this)->DoCallBack(0x80004, &ev);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf6PhSpin14ChangeSelectedEii);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf6PhSpin11SetAnimTimeEf);
@@ -890,7 +942,27 @@ INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0019B2A8);
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F860);
 #endif
 
+#if FW_VERSION == 100
+void func_000F1B14(void *arg0, int unused) {
+    u8 *self = (u8 *) arg0;
+    if (self[0x330] != 0 || *(s32 *) (self + 0x344) < *(s32 *) (self + 0x340)) {
+        func_00069234((s32) (self + 0x370), 0xD, 1);
+        func_00069234((s32) (self + 0x430), 0xD, 1);
+    } else {
+        func_00069234((s32) (self + 0x370), 0xD, 0);
+        func_00069234((s32) (self + 0x430), 0xD, 0);
+    }
+    if (self[0x330] != 0 || *(s32 *) (self + 0x344) > *(s32 *) (self + 0x338)) {
+        func_00069234((s32) (self + 0x4F0), 0xD, 1);
+        func_00069234((s32) (self + 0x5B0), 0xD, 1);
+    } else {
+        func_00069234((s32) (self + 0x4F0), 0xD, 0);
+        func_00069234((s32) (self + 0x5B0), 0xD, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F1B14);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000EAE60);

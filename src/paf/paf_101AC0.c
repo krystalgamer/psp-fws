@@ -181,7 +181,44 @@ void func_000A50F0(Q50F0 *p, s32 cnt, s32 a2) {
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A50F0);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_00101F40(Q50F0 *p, s32 cnt, s32 a2);
+void func_00101F40(Q50F0 *p, s32 cnt, s32 a2) {
+    Q50F0 *arg;
+    s32 s;
+    p->f4 = a2;
+    p->f18 = cnt;
+    p->f24 = 0x8000;
+    p->b0 = 0;
+    p->f8 = 0;
+    p->fC = 0;
+    p->f10 = 0;
+    p->f14 = 0;
+    p->f1C = 0;
+    p->f20 = 0;
+    s = sceKernelCreateSema((void *)D_0019BD1C, 0, 3, 0xFF, 0);
+    p->fC = s;
+    if (s > 0) {
+        s = sceKernelCreateSema((void *)D_0019BD2C, 0, 0, 0xFF, 0);
+        p->f10 = s;
+        if (s > 0) {
+            s32 m = (s32)sce_paf_private_memalign((M2C_UNK)0x40, p->f18 << 2);
+            p->f14 = m;
+            if (m != 0) {
+                s = sceKernelCreateThread(D_0019BD3C, (void *)func_00102298, 0x1D, 0x2000, 0, 0);
+                p->f8 = s;
+                if (s > 0) {
+                    p->b0 = 1;
+                    arg = p;
+                    sceKernelStartThread(s, 4, &arg);
+                }
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00101F40);
+#endif
 
 void func_000A52F8(struct Unk_func_00102094_0 *arg0) {
     s32 temp_v0;

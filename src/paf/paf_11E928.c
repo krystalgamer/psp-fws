@@ -370,7 +370,60 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_0011FECC);
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5EC0);
 
+#if FW_VERSION == 100
+struct FreeNodeC6034 {
+    u32 pad0;
+    FreeNodeC6034 *prev;
+    FreeNodeC6034 *next;
+    u32 size;
+};
+struct AllocC6034 {
+    u32 align;
+    u32 pad4;
+    FreeNodeC6034 head;
+    s32 sema;
+};
+struct SemaLockC6034 {
+    s32 *s;
+    SemaLockC6034(s32 *p) : s(p) { sceKernelWaitSema(*p, 1, 0); }
+    ~SemaLockC6034() { sceKernelSignalSema(*s, 1); }
+};
+extern "C" s32 func_000C6034(s32 self_, s32 blk_, s32 sz_) {
+    AllocC6034 *self = (AllocC6034 *) self_;
+    FreeNodeC6034 *blk = (FreeNodeC6034 *) blk_;
+    u32 sz = (u32) sz_;
+    SemaLockC6034 lk(&self->sema);
+    if (sz != 0) {
+        u32 al = self->align;
+        sz = (sz + al - 1) & -al;
+        FreeNodeC6034 *p = self->head.next;
+        while (p != &self->head) {
+            if (blk < p) break;
+            p = p->next;
+        }
+        blk->next = p;
+        blk->prev = p->prev;
+        FreeNodeC6034 *prev = p->prev;
+        p->prev = blk;
+        blk->size = sz;
+        prev->next = blk;
+        FreeNodeC6034 *cur = blk->prev;
+        for (s32 i = 1; i >= 0; i--) {
+            FreeNodeC6034 *nxt = cur->next;
+            if ((u8 *) cur + cur->size == (u8 *) nxt) {
+                cur->size += nxt->size;
+                FreeNodeC6034 *nn = nxt->next;
+                cur->next = nn;
+                nn->prev = cur;
+            } else {
+                cur = nxt;
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C6034);
+#endif
 #endif
 
 #if FW_VERSION < 270
