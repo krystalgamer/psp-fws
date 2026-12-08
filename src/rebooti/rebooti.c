@@ -89,13 +89,184 @@ u32 func_00000684(char **pp) {
     return v;
 }
 
-void func_00000768(s32 arg0) {
-    func_0000004C(arg0);
+s32 func_00000768(void *arg0) {
+    return func_0000004C((s32)arg0);
 }
 
-INCLUDE_ASM("nonmatchings/rebooti", func_00000784);
+typedef struct {
+    void *path;
+    void *buf;
+    u32 size;
+} SceRebootBtcnfEntry;
 
-INCLUDE_ASM("nonmatchings/rebooti", func_00000AF4);
+typedef struct {
+    void *path;   /* 0x00 */
+    void *buf;    /* 0x04 */
+    u32 size;     /* 0x08 */
+    u32 unkC;     /* 0x0C */
+    u32 flags;    /* 0x10 */
+    void *unk14;  /* 0x14 */
+    u32 unk18;    /* 0x18 */
+    u32 unk1C;    /* 0x1C */
+} SceRebootMod100;
+
+typedef struct {
+    u32 unk0[3];
+    s32 num_modules;             /* 0x0C */
+    SceRebootMod100 *modules;    /* 0x10 */
+    u32 unk14;                   /* 0x14 */
+    s32 unk18;                   /* 0x18 */
+} SceRebootBoot100;
+
+extern u32 D_00015258;
+extern char D_00017128[];
+extern char D_000172A4[];
+extern SceRebootBtcnfEntry D_00017424;
+u32 func_00003AD8(void *buf, u32 size);
+
+s32 func_00000784(void *ctx_arg, char **file_arg) {
+    SceRebootBoot100 *param = (SceRebootBoot100 *)ctx_arg;
+    SceRebootBtcnfEntry *info = (SceRebootBtcnfEntry *)file_arg;
+    u32 next_addr = 0;
+    char *p;
+    char *end;
+    SceRebootMod100 *mod;
+
+    p = (char *)info->buf;
+    info->size = func_00003AD8(p, info->size);
+    end = p + info->size;
+    while (p < end) {
+        while (p < end && *p >= 0x20)
+            p++;
+        while (p < end && *p < 0x20)
+            p++;
+    }
+
+    p = (char *)info->buf;
+    param->num_modules = 0;
+    mod = param->modules;
+    while (p < end) {
+        if (*p == '@') {
+            p++;
+        } else if (*p == '!') {
+            p++;
+            if (*p == 'd') {
+                p++;
+                D_00015258 = func_00000684(&p);
+            }
+        } else if (*p != '#') {
+            s32 pct;
+            D_00017128[0] = '\0';
+            pct = 0;
+            for (;;) {
+                if (*p == '%') {
+                    p++;
+                    pct++;
+                    continue;
+                }
+                break;
+            }
+            p += func_00000554(D_00017128, p, 0x100);
+            if (pct == 2 && param->unk18 == 2) {
+                mod->path = D_00017128;
+                mod->buf = (u32 *)next_addr;
+                mod->size = 0;
+                mod->flags |= 2;
+                param->num_modules++;
+                mod++;
+            } else {
+                D_00017424.path = D_00017128;
+                D_00017424.size = 0;
+                if (func_00000768(&D_00017424) == 0) {
+                    mod->path = D_00017424.path;
+                    mod->size = D_00017424.size;
+                    mod->flags = 0;
+                    next_addr = (u32)D_00017424.buf + mod->size * 4;
+                    next_addr = ((next_addr + 0x3F) >> 6) << 6;
+                    mod->buf = D_00017424.buf;
+                    mod->unk14 = 0;
+                    mod->unk18 = 0;
+                    mod->unk1C = 0;
+                    switch (pct) {
+                    case 0:
+                        mod->flags = 0;
+                        break;
+                    case 2:
+                        mod->flags = 2;
+                        /* fallthrough */
+                    case 1:
+                        mod->flags |= 1;
+                        break;
+                    default:
+                        mod->flags = 0;
+                        break;
+                    }
+                    param->num_modules++;
+                    mod++;
+                }
+            }
+        }
+        while (p < end && *p >= 0x20)
+            p++;
+        while (p < end && *p < 0x20)
+            p++;
+    }
+    return 0;
+}
+
+s32 func_00000AF4(char **file_arg, const char *key, char *out1, char *out2) {
+    SceRebootBtcnfEntry *info = (SceRebootBtcnfEntry *)file_arg;
+    s32 found1 = 0;
+    s32 found2 = 0;
+    char *p;
+    char *end;
+
+    p = (char *)info->buf;
+    info->size = func_00003AD8(p, info->size);
+    end = p + info->size;
+    while (p < end) {
+        while (p < end && *p >= 0x20)
+            p++;
+        while (p < end && *p < 0x20)
+            p++;
+    }
+
+    p = (char *)info->buf;
+    while (p < end) {
+        if (*p != '#') {
+            s32 pct = 0;
+            for (;;) {
+                if (*p == '%') {
+                    p++;
+                    pct++;
+                    continue;
+                }
+                break;
+            }
+            p += func_00000554(D_000172A4, p, 0x100);
+            if (strcmp(D_000172A4, key) == 0) {
+                if (pct != 0) {
+                    if (found2 == 0) {
+                        p += func_00000554(out2, p, 0x100);
+                        found2 = 1;
+                    }
+                } else {
+                    if (found1 == 0) {
+                        p += func_00000554(out1, p, 0x100);
+                        found1 = 1;
+                    }
+                }
+                if (found1 && found2)
+                    break;
+            }
+        }
+        while (p < end && *p >= 0x20)
+            p++;
+        while (p < end && *p < 0x20)
+            p++;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/rebooti", func_00000D40);
 

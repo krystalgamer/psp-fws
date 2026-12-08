@@ -559,7 +559,7 @@ s32 df_rename(void *iob, const char *oldname);
 s32 df_rmdir(void *iob, char *name);
 s32 func_00000000(s32);
 s32 func_00000554(char *dst, const char *src, s32 len);
-void func_00000768(s32 arg0);
+s32 func_00000768(void *arg0);
 void *func_000012BC(const void *s, s32 c, s32 n);
 s32 func_000012F4(const char *s);
 s32 func_00001AE0(void);

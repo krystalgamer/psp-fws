@@ -8221,7 +8221,44 @@ s32 func_00008374(void *p, s32 n, s32 a, s32 b) {
     return 0;
 }
 
+#if FW_VERSION == 100
+typedef struct {
+    void *p0;
+    void *p1;
+    void *p2;
+    void *p3;
+    s32 count;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+} UmdManBuf8410;
+
+s32 func_00008410(s32 n, void *buf)
+{
+    UmdManBuf8410 *out = (UmdManBuf8410 *)buf;
+    u8 *base;
+
+    if (n == 4) {
+        base = (u8 *)func_00009980();
+        out->count = 8;
+    } else if (n == 5) {
+        base = (u8 *)func_0000998C();
+        out->count = 16;
+    } else {
+        return 0x8021101D;
+    }
+    out->p0 = base;
+    out->p1 = base + 4;
+    out->p2 = base + 8;
+    out->unk14 = 0;
+    out->unk18 = 0;
+    out->p3 = base + 12;
+    out->unk1C = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman", func_00008410);
+#endif
 #endif
 
 #if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 151

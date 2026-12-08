@@ -994,7 +994,45 @@ s32 func_0000E378(u8 *dev, s32 mode, u32 arg2)
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000E378);
 #endif
 
+#if FW_VERSION == 100
+typedef struct __attribute__((packed)) {
+    u16 cmd;
+    u16 len;
+    u16 seq;
+    u16 res;
+    u16 val;
+} WlanRespE4EC;
+
+s32 func_0000E4EC(SceWlanMac *dev, WlanRespE4EC *resp)
+{
+    SceWlanMlmeSync *priv = dev->sync;
+    SceWlanMlmeMsg *msg = (SceWlanMlmeMsg *)func_0000840C(dev->sc, 0xC4);
+
+    memset(msg, 0, 0xC4);
+    msg->cmd = 0xC;
+    if (resp->res == 0) {
+        msg->status = 0;
+        switch (resp->val) {
+        case 0x30:
+            msg->arg16 = 1;
+            priv->flags |= 2;
+            break;
+        case 0x31:
+            msg->arg16 = 2;
+            priv->flags &= ~2;
+            break;
+        case 0x34:
+            msg->arg16 = 3;
+            priv->unk30 = 1;
+            break;
+        }
+    }
+    sceKernelSendMbx(dev->mbx, msg);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000E4EC);
+#endif
 
 INCLUDE_RODATA("nonmatchings/wlan_000086E0", D_00018FEC);
 
@@ -1367,7 +1405,43 @@ s32 func_0000CD60(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+typedef struct {
+    s8 b[6];
+} WlanMac6;
+
+typedef struct __attribute__((packed)) {
+    u16 cmd;
+    u16 len;
+    u16 seq;
+    u16 res;
+    WlanMac6 mac;
+    u8 flag;
+    u16 val;
+} WlanCmdHdr11;
+
+s32 func_0000FA98(u8 *dev, WlanMac6 *mac, s32 arg2, u16 arg3)
+{
+    u8 *priv = *(u8 **)(dev + 0x7C);
+    s32 *ctx = *(s32 **)(priv + 0x40);
+    WlanCmdHdr11 *hdr = (WlanCmdHdr11 *)((u8 *)ctx + 4);
+    u16 n = 0x11;
+
+    sceKernelWaitSema(*ctx, 1, NULL);
+    memset(hdr, 0, n);
+    hdr->cmd = n;
+    hdr->len = n;
+    hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
+    hdr->mac = *mac;
+    hdr->flag = (arg2 == 1);
+    hdr->val = arg3;
+    func_0000B194(hdr, 0x14);
+    func_0000C488(dev, hdr, 0x14);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000FA98);
+#endif
 
 #if FW_VERSION == 100
 s32 func_0000FBC4(void *dev, char *mac, u16 arg2)

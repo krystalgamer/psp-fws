@@ -961,7 +961,23 @@ s32 func_0000C4D4(struct Unk_func_0000D694_0 *arg0) {
     return (arg0->unk2 << 8) | arg0->unk3;
 }
 
+#if FW_VERSION == 100
+u16 func_0000C4E8(LFlashDev *dev, u32 lbn) {
+    u32 segno = lbn / 480;
+    LFlashSegment *seg;
+
+    if (segno >= dev->nSegments) {
+        Kprintf("lflash.c:%s:lbn=%d[0x%x], [segno=%d >= max=%d]\n", "LbnToPbn", lbn, lbn, segno, dev->nSegments);
+        Kprintf(D_00013E68, D_00013E88, "LbnToPbn", 0x654);
+        for (;;)
+            ;
+    }
+    seg = &dev->segments[segno];
+    return seg->lpTable[lbn - seg->firstLbn];
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000C4E8);
+#endif
 
 INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_00013E68);
 
