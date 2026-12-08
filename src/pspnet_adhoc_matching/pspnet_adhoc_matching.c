@@ -660,7 +660,9 @@ typedef struct AmCtxEv {
     s32 maxPeers;
     u8 pad14[0xC];
     u32 helloDelay;
-    u8 pad24[0xC];
+    u32 pingDelay;
+    s32 initCount;
+    u32 msgDelay;
     void (*handler)(s32, s32, u8 *, s32, void *);
     u8 pad34[8];
     s32 mbxId;
@@ -670,9 +672,10 @@ typedef struct AmPeerEv {
     void *next;
     s32 state;
     u8 mac[8];
-    u8 pad10[8];
+    u32 peerHelloDelay;
+    u32 peerPingDelay;
     s32 rxLen;
-    void *rxBuf;
+    u8 *rxBuf;
     s32 optLen;
     void *optBuf;
     u8 pad28[0x2C];
@@ -750,7 +753,240 @@ s32 func_00000DBC(u32 arglen, void *argp)
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00001030);
+s32 func_0000184C(u8 *ctx, u8 *peer, s32 type, s32 len, void *data);
+void func_00002528(void *ctx, void *m, s32 state);
+s32 func_000025B4(void *ctx, void *data, s32 len);
+void func_00002A6C(void *ctx, void *peer);
+void func_00002D1C(void *ctx, void *e);
+s32 func_00002D28(u8 *node);
+s32 func_00003674(u8 *ctx, s32 min);
+
+#define AM_CALL_CB_OPT(ctx, ev, peer, hdrlen) do { \
+    s32 _optlen = (peer)->rxLen - (hdrlen); \
+    void *_opt = (peer)->rxBuf + (hdrlen); \
+    if ((ctx)->handler != NULL) { \
+        if (_optlen > 0) \
+            (ctx)->handler((ctx)->id, (ev), (peer)->mac, _optlen, _opt); \
+        else \
+            (ctx)->handler((ctx)->id, (ev), (peer)->mac, 0, NULL); \
+    } \
+} while (0)
+
+#define AM_CALL_CB(ctx, ev, peer) do { \
+    if ((ctx)->handler != NULL) \
+        (ctx)->handler((ctx)->id, (ev), (peer)->mac, 0, NULL); \
+} while (0)
+
+void func_00001030(AmCtxEv *ctx, AmPeerEv *peer)
+{
+    u8 pktType = peer->rxBuf[1];
+    s32 active;
+
+    switch (ctx->mode) {
+    case 1:
+        if (pktType == 1 || pktType == 6)
+            return;
+        break;
+    case 2:
+        if (pktType == 2 || pktType == 7)
+            return;
+        break;
+    case 3:
+        if (pktType == (func_00002D28((u8 *)peer) ? 6 : 7))
+            return;
+        break;
+    }
+
+    active = func_00003674((u8 *)ctx, 3);
+    switch (pktType) {
+    case 1:
+        if (peer->rxLen - 4 >= 8 && peer->state == 1) {
+            memcpy(&peer->peerHelloDelay, peer->rxBuf + 4, 4);
+            peer->peerHelloDelay = __builtin_allegrex_wsbw(peer->peerHelloDelay);
+            memcpy(&peer->peerPingDelay, peer->rxBuf + 8, 4);
+            peer->peerPingDelay = __builtin_allegrex_wsbw(peer->peerPingDelay);
+            if (active + 1 < ctx->maxPeers) {
+                AM_CALL_CB_OPT(ctx, 1, peer, 12);
+            }
+        }
+        break;
+    case 2:
+        switch (peer->state) {
+        case 1:
+            if (active + 1 < ctx->maxPeers) {
+                func_00002528(ctx, peer, 2);
+                AM_CALL_CB_OPT(ctx, 2, peer, 4);
+            } else {
+                func_0000184C((u8 *)ctx, (u8 *)peer, 5, 0, NULL);
+            }
+            break;
+        case 2:
+            if (active + 1 >= ctx->maxPeers) {
+                func_00002528(ctx, peer, 1);
+                _sce_pspnet_pmp_stoptimer(peer);
+                func_0000184C((u8 *)ctx, (u8 *)peer, 5, 0, NULL);
+                AM_CALL_CB(ctx, 5, peer);
+            }
+            break;
+        case 3:
+            func_0000184C((u8 *)ctx, (u8 *)peer, 3, peer->optLen, peer->optBuf);
+            func_000020AC(ctx, peer);
+            break;
+        case 4:
+            func_00002528(ctx, peer, 3);
+            func_0000184C((u8 *)ctx, (u8 *)peer, 3, peer->optLen, peer->optBuf);
+            func_000020AC(ctx, peer);
+            AM_CALL_CB_OPT(ctx, 6, peer, 4);
+            break;
+        case 5:
+            func_00002528(ctx, peer, 1);
+            _sce_pspnet_pmp_stoptimer(peer);
+            func_0000184C((u8 *)ctx, (u8 *)peer, 5, 0, NULL);
+            AM_CALL_CB(ctx, 9, peer);
+            break;
+        }
+        break;
+    case 3:
+        switch (peer->state) {
+        case 1:
+            func_0000184C((u8 *)ctx, (u8 *)peer, 5, 0, NULL);
+            break;
+        case 2:
+            func_00002528(ctx, peer, 1);
+            _sce_pspnet_pmp_stoptimer(peer);
+            func_0000184C((u8 *)ctx, (u8 *)peer, 5, 0, NULL);
+            AM_CALL_CB(ctx, 9, peer);
+            break;
+        case 3:
+            func_00002528(ctx, peer, 5);
+            func_0000184C((u8 *)ctx, (u8 *)peer, 4, 0, NULL);
+            func_00002A6C(ctx, peer);
+            peer->pingRetry = ctx->initCount;
+            AM_CALL_CB(ctx, 7, peer);
+            break;
+        case 4:
+            func_00002528(ctx, peer, 5);
+            func_0000184C((u8 *)ctx, (u8 *)peer, 4, 0, NULL);
+            func_00002A6C(ctx, peer);
+            peer->pingRetry = ctx->initCount;
+            AM_CALL_CB_OPT(ctx, 6, peer, 4);
+            AM_CALL_CB(ctx, 7, peer);
+            break;
+        case 5:
+            func_0000184C((u8 *)ctx, (u8 *)peer, 4, 0, NULL);
+            break;
+        }
+        break;
+    case 4:
+        switch (peer->state) {
+        case 1:
+            func_0000184C((u8 *)ctx, (u8 *)peer, 5, 0, NULL);
+            break;
+        case 2:
+        case 4:
+            func_00002528(ctx, peer, 1);
+            _sce_pspnet_pmp_stoptimer(peer);
+            func_0000184C((u8 *)ctx, (u8 *)peer, 5, 0, NULL);
+            AM_CALL_CB(ctx, 9, peer);
+            break;
+        case 3:
+            func_00002528(ctx, peer, 5);
+            func_00002A6C(ctx, peer);
+            peer->pingRetry = ctx->initCount;
+            AM_CALL_CB(ctx, 7, peer);
+            break;
+        case 5:
+            break;
+        }
+        break;
+    case 5:
+        switch (peer->state) {
+        case 1:
+            break;
+        case 2:
+        case 3:
+            func_00002528(ctx, peer, 1);
+            _sce_pspnet_pmp_stoptimer(peer);
+            AM_CALL_CB(ctx, 5, peer);
+            break;
+        case 4:
+            func_00002528(ctx, peer, 1);
+            _sce_pspnet_pmp_stoptimer(peer);
+            AM_CALL_CB(ctx, 4, peer);
+            break;
+        case 5:
+            func_00002528(ctx, peer, 1);
+            _sce_pspnet_pmp_stoptimer(peer);
+            AM_CALL_CB(ctx, 3, peer);
+            break;
+        }
+        break;
+    case 6:
+        switch (peer->state) {
+        case 1:
+            func_0000184C((u8 *)ctx, (u8 *)peer, 5, 0, NULL);
+            break;
+        case 2:
+        case 4:
+            func_00002528(ctx, peer, 1);
+            _sce_pspnet_pmp_stoptimer(peer);
+            func_0000184C((u8 *)ctx, (u8 *)peer, 5, 0, NULL);
+            AM_CALL_CB(ctx, 9, peer);
+            break;
+        case 3:
+            func_00002528(ctx, peer, 5);
+            func_0000184C((u8 *)ctx, (u8 *)peer, 7, 0, NULL);
+            func_00002A6C(ctx, peer);
+            peer->pingRetry = ctx->initCount;
+            if (ctx->mode == 2)
+                func_000025B4(ctx, peer->rxBuf, peer->rxLen);
+            AM_CALL_CB(ctx, 7, peer);
+            break;
+        case 5:
+            func_0000184C((u8 *)ctx, (u8 *)peer, 7, 0, NULL);
+            peer->pingRetry = ctx->initCount;
+            if (ctx->mode == 2)
+                func_000025B4(ctx, peer->rxBuf, peer->rxLen);
+            break;
+        }
+        break;
+    case 7:
+        switch (peer->state) {
+        case 1:
+            func_0000184C((u8 *)ctx, (u8 *)peer, 5, 0, NULL);
+            break;
+        case 2:
+        case 3:
+        case 4:
+            func_00002528(ctx, peer, 1);
+            _sce_pspnet_pmp_stoptimer(peer);
+            func_0000184C((u8 *)ctx, (u8 *)peer, 5, 0, NULL);
+            AM_CALL_CB(ctx, 9, peer);
+            break;
+        case 5:
+            peer->pingRetry = ctx->initCount;
+            break;
+        }
+        break;
+    case 8:
+        switch (peer->state) {
+        case 1:
+            break;
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+            func_00002528(ctx, peer, 1);
+            _sce_pspnet_pmp_stoptimer(peer);
+            break;
+        }
+        AM_CALL_CB(ctx, 10, peer);
+        func_00002D1C(ctx, peer);
+        break;
+    }
+}
+#undef AM_CALL_CB_OPT
+#undef AM_CALL_CB
 #elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00000DBC);
 
