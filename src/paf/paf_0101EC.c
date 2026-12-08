@@ -202,7 +202,11 @@ s32 PSJSExec::Suspend(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, voi
     var_v1 = 0;
     temp_v0 = *arg0;
     if (temp_v0 != 0) {
+#if FW_VERSION == 100
+        var_v1 = func_000112F0(temp_v0, cxxp1, cxxp2, cxxp3, cxxp4);
+#else
         var_v1 = func_000112F0(temp_v0);
+#endif
     }
     return var_v1;
 }
@@ -320,9 +324,86 @@ INCLUDE_ASM("nonmatchings/paf_0101EC", func_00011014);
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00011178);
 
+#if FW_VERSION == 100
+extern "C" void func_000114CC(void);
+extern "C" void func_00011590(void *, M2C_UNK (*)(s32, s32, s32, s32));
+struct L10C00;
+extern "C" void func_00011940(L10C00 *, void *);
+extern "C" void func_000BF280(void *);
+struct Item_112F0 {
+    void *fn;
+    void *obj;
+    void *a1;
+    s32 unk0C;
+    u8 b10;
+    u8 b11;
+};
+struct Q_112F0 { void *d; s32 size; u8 pad[0xC]; };
+struct Obj_112F0 {
+    u8 pad00[8];
+    Q_112F0 q08;
+    s32 state1C;
+    void *f20;
+    void *f24;
+    void *f28;
+    s32 sem2C;
+    u8 ev30[8];
+    u8 ev38[4];
+};
+extern "C" int func_000112F0(s32 self_i, void (*a1)(void *, void *, void *, bool), void *a2, void *a3, void *a4) {
+    Obj_112F0 *self = (Obj_112F0 *) self_i;
+    s32 ret = 0;
+    sceKernelWaitSema(self->sem2C, 1, 0);
+    if (self->state1C == 0) {
+        self->f20 = a2;
+        self->f24 = a3;
+        self->f28 = a4;
+        self->state1C = 1;
+        Item_112F0 item;
+        item.fn = (void *) func_000114CC;
+        item.obj = self;
+        item.a1 = (void *) a1;
+        item.unk0C = 0;
+        item.b10 = 1;
+        item.b11 = 1;
+        Q_112F0 *q = &self->q08;
+        func_00011940((L10C00 *) q, &item);
+        if (q->size == 1) {
+            func_000BF280(self->ev30);
+        }
+        ret = 1;
+    }
+    sceKernelSignalSema(self->sem2C, 1);
+    return ret;
+}
+extern "C" int func_000113EC(s32 self_i, void (*a1)(void *, void *, void *, bool), void *a2, void *a3, void *a4) {
+    Obj_112F0 *self = (Obj_112F0 *) self_i;
+    s32 ret = 0;
+    sceKernelWaitSema(self->sem2C, 1, 0);
+    if (self->state1C == 2) {
+        self->f20 = a2;
+        self->f24 = a3;
+        self->f28 = a4;
+        self->state1C = 1;
+        Item_112F0 item;
+        item.fn = (void *) func_00011590;
+        item.obj = self;
+        item.unk0C = 0;
+        item.a1 = (void *) a1;
+        item.b10 = 1;
+        item.b11 = 1;
+        func_00011940((L10C00 *) &self->q08, &item);
+        func_000BF280(self->ev38);
+        ret = 1;
+    }
+    sceKernelSignalSema(self->sem2C, 1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_000112F0);
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_000113EC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_000114CC);
 

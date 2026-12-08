@@ -313,9 +313,86 @@ INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_000103DC);
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_000104F8);
 
+#if FW_VERSION == 100
+extern "C" void func_00010838(void);
+extern "C" void func_000108FC(void *, M2C_UNK (*)(s32, s32, s32, s32));
+struct L10C00;
+extern "C" void func_00010C00(L10C00 *, void *);
+extern "C" void func_000A47CC(void *);
+struct Item_10664 {
+    void *fn;
+    void *obj;
+    void *a1;
+    s32 unk0C;
+    u8 b10;
+    u8 b11;
+};
+struct Q_10664 { void *d; s32 size; u8 pad[0xC]; };
+struct Obj_10664 {
+    u8 pad00[8];
+    Q_10664 q08;
+    s32 state1C;
+    void *f20;
+    void *f24;
+    void *f28;
+    s32 sem2C;
+    u8 ev30[8];
+    u8 ev38[4];
+};
+extern "C" int func_00010664(int self_i, void (*a1)(void *, void *, void *, bool), void *a2, void *a3, void *a4) {
+    Obj_10664 *self = (Obj_10664 *) self_i;
+    s32 ret = 0;
+    sceKernelWaitSema(self->sem2C, 1, 0);
+    if (self->state1C == 0) {
+        self->f20 = a2;
+        self->f24 = a3;
+        self->f28 = a4;
+        self->state1C = 1;
+        Item_10664 item;
+        item.fn = (void *) func_00010838;
+        item.obj = self;
+        item.a1 = (void *) a1;
+        item.unk0C = 0;
+        item.b10 = 1;
+        item.b11 = 1;
+        Q_10664 *q = &self->q08;
+        func_00010C00((L10C00 *) q, &item);
+        if (q->size == 1) {
+            func_000A47CC(self->ev30);
+        }
+        ret = 1;
+    }
+    sceKernelSignalSema(self->sem2C, 1);
+    return ret;
+}
+extern "C" int func_0001075C(int self_i, void (*a1)(void *, void *, void *, bool), void *a2, void *a3, void *a4) {
+    Obj_10664 *self = (Obj_10664 *) self_i;
+    s32 ret = 0;
+    sceKernelWaitSema(self->sem2C, 1, 0);
+    if (self->state1C == 2) {
+        self->f20 = a2;
+        self->f24 = a3;
+        self->f28 = a4;
+        self->state1C = 1;
+        Item_10664 item;
+        item.fn = (void *) func_000108FC;
+        item.obj = self;
+        item.unk0C = 0;
+        item.a1 = (void *) a1;
+        item.b10 = 1;
+        item.b11 = 1;
+        func_00010C00((L10C00 *) &self->q08, &item);
+        func_000A47CC(self->ev38);
+        ret = 1;
+    }
+    sceKernelSignalSema(self->sem2C, 1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00010664);
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0001075C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00010838);
 

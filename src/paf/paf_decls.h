@@ -8046,7 +8046,13 @@ int func_00011014(void *, void (*)(void*, void*, void*, bool), void *, void *, v
 #ifdef __cplusplus
 int func_00011178(void *, void (*)(void*, void*, void*, bool), void *, void *, void *, int);
 #endif
+#if FW_VERSION == 100
+#ifdef __cplusplus
+int func_000112F0(s32, void (*)(void*, void*, void*, bool), void *, void *, void *);
+#endif
+#else
 s32 func_000112F0(s32);
+#endif
 #ifdef __cplusplus
 int func_000113EC(s32, void (*)(void*, void*, void*, bool), void *, void *, void *);
 #endif
