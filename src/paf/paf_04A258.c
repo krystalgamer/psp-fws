@@ -473,11 +473,27 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003AC1C);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+struct Kf { float v; };
+extern "C" const Kf D_00126EE8 = {0.5f};
+extern "C" const Kf D_00126EEC = {0.75f};
+extern "C" const Kf D_00126EF0 = {1.5f};
+
+extern "C" float func_0003AC50(float x) {
+    if (x < 0.0f) x = -x;
+    if (x < D_00126EE8.v) return D_00126EEC.v - x * x;
+    if (x < D_00126EF0.v) {
+        x -= D_00126EF0.v;
+        return x * x * D_00126EE8.v;
+    }
+    return 0.0f;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003AC50);
+#endif
 #endif
 
 #if FW_VERSION == 100
-struct Kf { float v; };
 extern "C" const Kf D_00126EF4 = {1.0f};
 extern const u32 D_00126EF8[1] = {0x3F000000};
 extern "C" const Kf D_00126EFC = {0.6666667f};
@@ -586,7 +602,6 @@ INCLUDE_RODATA("nonmatchings/paf_04A258", D_00126F60);
 
 #if FW_VERSION == 100
 extern "C" int func_0003AEC4(void *, float);
-extern "C" void func_0003AC50(void);
 extern "C" void h3F5(void) __asm__("func_0003AD94");
 extern "C" void func_0003AE04(void);
 extern const float D_00126F48;
@@ -601,7 +616,7 @@ int func_0003BA5C(char *a0) {
     float f;
     switch (*(u32 *) (self + 0x10)) {
     case 1: f = D_00126F48; p = ((void(*)(void))func_0003AC1C); break;
-    case 2: f = D_00126F4C; p = func_0003AC50; break;
+    case 2: f = D_00126F4C; p = ((void(*)(void))func_0003AC50); break;
     case 3: f = D_00126F50; p = ((void(*)(void))func_0003ACB8); break;
     case 4: f = D_00126F48; p = ((void(*)(void))func_0003ABD0); break;
     case 5: f = D_00126F54; p = h3F5; break;

@@ -437,11 +437,27 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A538);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+struct Kf { float v; };
+extern "C" const Kf D_000FF5F8 = {0.5f};
+extern "C" const Kf D_000FF5FC = {0.75f};
+extern "C" const Kf D_000FF600 = {1.5f};
+
+extern "C" float func_0003A56C(float x) {
+    if (x < 0.0f) x = -x;
+    if (x < D_000FF5F8.v) return D_000FF5FC.v - x * x;
+    if (x < D_000FF600.v) {
+        x -= D_000FF600.v;
+        return x * x * D_000FF5F8.v;
+    }
+    return 0.0f;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A56C);
+#endif
 #endif
 
 #if FW_VERSION == 100
-struct Kf { float v; };
 extern "C" const Kf D_000FF604 = {1.0f};
 extern const u32 D_000FF608[1] = {0x3F000000};
 extern "C" const Kf D_000FF60C = {0.6666667f};
@@ -556,7 +572,7 @@ extern "C" int func_0003B378(char *a0) {
     float f;
     switch (*(u32 *) (self + 0x10)) {
     case 1: f = D_000FF658; p = func_0003A538; break;
-    case 2: f = D_000FF65C; p = func_0003A56C; break;
+    case 2: f = D_000FF65C; p = ((void(*)(void))func_0003A56C); break;
     case 3: f = D_000FF660; p = func_0003A5D4; break;
     case 4: f = D_000FF658; p = func_0003A4EC; break;
     case 5: f = D_000FF664; p = h3F5; break;
