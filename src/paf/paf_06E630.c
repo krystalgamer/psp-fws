@@ -483,7 +483,34 @@ void paf::PhHandler::SetDeleteCB(void (*cxxp1)(paf::PhWidget*, paf::PhEvent*, vo
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x100000, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (arg1), (void*) (arg2));
 }
 
+#if FW_VERSION == 100
+struct CbC83C0 { s32 f0; void (*fn)(void *, paf::PhEvent *, void *); void *arg; s32 fC; };
+struct IterC83C0 {
+    CbC83C0 *p;
+    IterC83C0(CbC83C0 *x) : p(x) {}
+    IterC83C0(const IterC83C0 &o) : p(o.p) {}
+    ~IterC83C0() {}
+    IterC83C0 operator++(int) { IterC83C0 t(*this); p++; return t; }
+    bool operator!=(const IterC83C0 &o) const { return p != o.p; }
+    CbC83C0 *operator->() const { return p; }
+};
+struct ObjC83C0 { u8 pad[0x180]; CbC83C0 *data; s32 sz; };
+extern "C" s32 func_000C83C0(ObjC83C0 *a0);
+extern "C" s32 func_000C83C0(ObjC83C0 *a0) {
+    IterC83C0 it(a0->data);
+    IterC83C0 end(a0->data + a0->sz);
+    char evbuf[sizeof(paf::PhEvent)];
+    paf::PhEvent *ev = new (evbuf) paf::PhEvent(0x104, 0x100000, 0, 0, 0, 0, 0);
+    for (; it != end; it++) {
+        if (it->fn != 0) {
+            it->fn(a0, ev, it->arg);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_06E630", func_000C83C0);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_06E630", func_000C84B4);
 

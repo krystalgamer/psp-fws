@@ -755,7 +755,53 @@ s32 func_0007B9F8(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_000D527C);
 
+#if FW_VERSION == 100
+struct NodeD53C8 { NodeD53C8 *prev; NodeD53C8 *next; void *val; };
+struct ListIterD53C8 {
+    NodeD53C8 *n;
+    ListIterD53C8() : n(0) {}
+    ListIterD53C8(NodeD53C8 *x) : n(x) {}
+    ListIterD53C8(const ListIterD53C8 &o) : n(o.n) {}
+    ~ListIterD53C8() {}
+    ListIterD53C8 operator++(int) { ListIterD53C8 t(*this); n = n->next; return t; }
+    bool operator!=(const ListIterD53C8 &o) const { return n != o.n; }
+    void *operator*() const { return n->val; }
+};
+struct ListD53C8 {
+    NodeD53C8 *head;
+    ListIterD53C8 begin() { return ListIterD53C8(head->next); }
+    ListIterD53C8 end() { return ListIterD53C8(head); }
+};
+struct SemaLkD53C8 {
+    s32 *s;
+    SemaLkD53C8(s32 *x) : s(x) { sceKernelWaitSema(*s, 1, 0); }
+    ~SemaLkD53C8() { sceKernelSignalSema(*s, 1); }
+};
+struct ObjD53C8 {
+    u8 pad0[8]; ListD53C8 list;
+    u8 padC[8]; u8 f14[0xC];
+    void *f20; s32 sema; u8 f28[0x10];
+};
+struct Hd;
+extern "C" void func_000D5720(PafList<int> *, int *);
+extern "C" void func_000D56A0(Hd *, s32 *);
+extern "C" void func_000BF280(void *);
+extern "C" s32 func_000D53C8(ObjD53C8 *a0, void *a1);
+extern "C" s32 func_000D53C8(ObjD53C8 *a0, void *a1) {
+    SemaLkD53C8 lk(&a0->sema);
+    ListIterD53C8 it;
+    ((void (*)(void *, void **))func_000D5720)(a0->f14, &a1);
+    if (a0->f20 == a1) a0->f20 = 0;
+    for (it = a0->list.begin(); it != a0->list.end(); it++) {
+        if (*it == a1) return 1;
+    }
+    ((void (*)(void *, void **))func_000D56A0)(&a0->list, &a1);
+    func_000BF280(a0->f28);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_000D53C8);
+#endif
 
 struct Obj_000D5494 {
     char pad0[8];

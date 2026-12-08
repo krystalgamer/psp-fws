@@ -450,7 +450,29 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D8138);
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget6GetRotEPS0_RK4vec4i);
 
+#if FW_VERSION == 100
+struct ObjD82A0 { u8 pad[0x240]; vec4 f240; u8 f250[0x40]; };
+extern "C" void func_00118A84(vec4 *, void *);
+extern "C" void func_0011B438(vec4 *, vec4 *, void *);
+extern "C" vec4 *func_000D82A0(vec4 *out, ObjD82A0 *a0, ObjD82A0 *a1);
+extern "C" vec4 *func_000D82A0(vec4 *out, ObjD82A0 *a0, ObjD82A0 *a1) {
+    if (a1 == 0) {
+        *out = a0->f240;
+        return out;
+    }
+    ((void (*)(void *))func_000D8A74)(a0);
+    ((void (*)(void *))func_000D8A74)(a1);
+    vec4 q0;
+    vec4 q1;
+    func_00118A84(&q0, a1->f250);
+    q0.w = -q0.w;
+    func_0011B438(&q1, &q0, a0->f250);
+    ((void (*)(vec4 *, vec4 *))func_0011B410)(out, &q1);
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D82A0);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_0007EA04);
 
@@ -578,7 +600,21 @@ int paf::PhWidget::ReleaseFocus(bool force) {
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget12ReleaseFocusEb);
 #endif
 
+#if FW_VERSION == 100
+struct WD90A4 { void **vt; };
+extern "C" void *func_000D90A4(void *a0_, s32 a1, s32 a2) {
+    WD90A4 *a0 = (WD90A4 *)a0_;
+    void *p = ((void *(*)(WD90A4 *))a0->vt[0x40 / 4])(a0);
+    if (p == 0) return 0;
+    WD90A4 *w = ((WD90A4 *(*)(void *, WD90A4 *, s32, s32))func_000C4C10)(p, a0, a1, a2);
+    if (w != 0 && ((s32 (*)(WD90A4 *, s32, s32))w->vt[0xB8 / 4])(w, 0, 0)) {
+        return w;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D90A4);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_000D913C(paf::PhWidget *w, float *p, int unused, vec4 *v) {

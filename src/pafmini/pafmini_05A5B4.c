@@ -485,7 +485,34 @@ void paf::PhHandler::SetDeleteCB(void (*cxxp1)(paf::PhWidget*, paf::PhEvent*, vo
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x100000, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (arg1), (void*) (arg2));
 }
 
+#if FW_VERSION == 100
+struct Cb43CC0 { s32 f0; void (*fn)(void *, paf::PhEvent *, void *); void *arg; s32 fC; };
+struct Iter43CC0 {
+    Cb43CC0 *p;
+    Iter43CC0(Cb43CC0 *x) : p(x) {}
+    Iter43CC0(const Iter43CC0 &o) : p(o.p) {}
+    ~Iter43CC0() {}
+    Iter43CC0 operator++(int) { Iter43CC0 t(*this); p++; return t; }
+    bool operator!=(const Iter43CC0 &o) const { return p != o.p; }
+    Cb43CC0 *operator->() const { return p; }
+};
+struct Obj43CC0 { u8 pad[0x180]; Cb43CC0 *data; s32 sz; };
+extern "C" s32 func_00043CC0(Obj43CC0 *a0);
+extern "C" s32 func_00043CC0(Obj43CC0 *a0) {
+    Iter43CC0 it(a0->data);
+    Iter43CC0 end(a0->data + a0->sz);
+    char evbuf[sizeof(paf::PhEvent)];
+    paf::PhEvent *ev = new (evbuf) paf::PhEvent(0x104, 0x100000, 0, 0, 0, 0, 0);
+    for (; it != end; it++) {
+        if (it->fn != 0) {
+            it->fn(a0, ev, it->arg);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_05A5B4", func_00043CC0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_05A5B4", func_00043DB4);
 

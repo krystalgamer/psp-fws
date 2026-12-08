@@ -6712,7 +6712,11 @@ void func_00052638(s32 arg0, s32 arg1, s32 arg2);
 void func_00052658(s32 arg0, s32 arg1);
 void func_00052F88(void *);
 s32 func_00054270(s32, s32);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void *func_00054964(void *, s32, s32);
+#else
 M2C_UNK func_00054964(void *, M2C_UNK, u8);
+#endif
 s32 func_000550F4(s32, s32);
 s32 func_000551B8(s32, s32, s32);
 #if FW_VERSION == 100
