@@ -1378,7 +1378,42 @@ M2C_UNK *func_00013E10(void) {
     return &D_0016F2F0;
 }
 
+#if FW_VERSION == 100
+struct Lock_13E1C {
+    s32 s;
+    Lock_13E1C() { s = sceKernelSuspendDispatchThread(); }
+    ~Lock_13E1C() { sceKernelResumeDispatchThread(s); }
+};
+struct Impl_13E1C { s32 ref; };
+struct Val_13E1C {
+    Impl_13E1C *p;
+    Val_13E1C(Impl_13E1C *x) : p(x) { if (p) p->ref++; }
+    ~Val_13E1C() { if (p) ((void (*)(Impl_13E1C *))_ZN13PSJSValueImpl6DecRefEv)(p); }
+};
+struct Sub_13E1C { u8 pad00[0xE8]; s32 ctx; };
+struct Mgr_13E1C { u8 pad00[0x1C]; Sub_13E1C *sub; s32 list20; };
+extern const float D_00137278;
+struct L13D30;
+struct V13D30;
+extern "C" void *func_00014624(void *, Sub_13E1C *, void *, float, void *, void *, void *);
+extern "C" void func_00014B70(L13D30 *, V13D30 **);
+extern "C" void *_ZN10PSJSObjectnwEj(u32);
+extern "C" Impl_13E1C *_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextP10PSJSObject(void *, void *);
+extern "C" Val_13E1C func_00013E1C(Mgr_13E1C *self, void *a1, void *a2, s32 a3, void *a4, void *a5) {
+    void *obj = _ZN10PSJSObjectnwEj(0x38);
+    func_00014624(obj, self->sub, a1, (float)a3 / D_00137278, a2, a4, a5);
+    void *ctx = &self->sub->ctx;
+    Impl_13E1C *impl = _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextP10PSJSObject(ctx, obj);
+    {
+        Lock_13E1C lk;
+        Val_13E1C tmp(_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextP10PSJSObject(ctx, obj));
+        func_00014B70((L13D30 *)&self->list20, (V13D30 **)&tmp);
+    }
+    return Val_13E1C(impl);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00013E1C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00013F60);
 
@@ -1475,7 +1510,51 @@ INCLUDE_RODATA("nonmatchings/paf_0101EC", D_0016F2F0);
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00014158);
 
+#if FW_VERSION == 100
+struct Lock_14378 {
+    s32 s;
+    Lock_14378() { s = sceKernelSuspendDispatchThread(); }
+    ~Lock_14378() { sceKernelResumeDispatchThread(s); }
+};
+struct Timer_14378 { u8 pad00[0x34]; s32 cancelled; };
+struct Impl_14378 { s32 ref; s32 type; void *ptr; };
+struct Val_14378 {
+    Impl_14378 *p;
+    void *ToObj() const {
+        if (p != 0 && p->type == 9) return p->ptr;
+        return 0;
+    }
+};
+struct List_14378 {
+    PafListNode<Val_14378> *head;
+    PafListIter<Val_14378> begin() { return PafListIter<Val_14378>(head->next); }
+    PafListIter<Val_14378> end() { return PafListIter<Val_14378>(head); }
+};
+struct Mgr_14378 { u8 pad00[0x20]; List_14378 list; };
+extern "C" s32 _ZNK9PSJSValue7IsClassEPKt(Val_14378 *, const void *);
+extern "C" s32 func_00014378(void *ctx, Val_14378 *self_v, s32 a2, s32 argc, Val_14378 *argv, void *ret_v) {
+    Mgr_14378 *mgr = (Mgr_14378 *)self_v->ToObj();
+    if (argc > 0 && _ZNK9PSJSValue7IsClassEPKt(&argv[0], &D_0016F328) != 0) {
+        Timer_14378 *t = (Timer_14378 *)argv[0].ToObj();
+        Lock_14378 lk;
+        PafListIter<Val_14378> it;
+        for (it = mgr->list.begin(); it != mgr->list.end(); it.node = it.node->next) {
+            if ((*it).ToObj() == t) {
+                if (t->cancelled == 0) {
+                    t->cancelled = 1;
+                }
+                break;
+            }
+        }
+        return 1;
+    }
+    void *err = _Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc(ctx, 5, "Timer.clearInterval()");
+    _ZN9PSJSValueaSEP13PSJSValueImpl(ret_v, err);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00014378);
+#endif
 
 #if FW_VERSION == 100
 struct PSJSValueInit_13D58 : PSJSValue {

@@ -1381,7 +1381,41 @@ s32 *func_00012FE4(void) {
     return &D_000FDE40;
 }
 
+#if FW_VERSION == 100
+struct Lock_12FF0 {
+    s32 s;
+    Lock_12FF0() { s = sceKernelSuspendDispatchThread(); }
+    ~Lock_12FF0() { sceKernelResumeDispatchThread(s); }
+};
+struct Impl_12FF0 { s32 ref; };
+struct Val_12FF0 {
+    Impl_12FF0 *p;
+    Val_12FF0(Impl_12FF0 *x) : p(x) { if (p) p->ref++; }
+    ~Val_12FF0() { if (p) ((void (*)(Impl_12FF0 *))_ZN13PSJSValueImpl6DecRefEv)(p); }
+};
+struct Sub_12FF0 { u8 pad00[0xE8]; s32 ctx; };
+struct Mgr_12FF0 { u8 pad00[0x1C]; Sub_12FF0 *sub; s32 list20; };
+extern const float D_0010D748;
+struct L13D30;
+struct V13D30;
+extern "C" void *func_000137E4(void *, Sub_12FF0 *, void *, float, void *, void *, void *);
+extern "C" void func_00013D30(L13D30 *, V13D30 **);
+extern "C" void *_ZN10PSJSObjectnwEj(u32);
+extern "C" Val_12FF0 func_00012FF0(Mgr_12FF0 *self, void *a1, void *a2, s32 a3, void *a4, void *a5) {
+    void *obj = _ZN10PSJSObjectnwEj(0x38);
+    func_000137E4(obj, self->sub, a1, (float)a3 / D_0010D748, a2, a4, a5);
+    void *ctx = &self->sub->ctx;
+    Impl_12FF0 *impl = ((Impl_12FF0 *(*)(void *, void *))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextP10PSJSObject)(ctx, obj);
+    {
+        Lock_12FF0 lk;
+        Val_12FF0 tmp(((Impl_12FF0 *(*)(void *, void *))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextP10PSJSObject)(ctx, obj));
+        func_00013D30((L13D30 *)&self->list20, (V13D30 **)&tmp);
+    }
+    return Val_12FF0(impl);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00012FF0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0001312C);
 
@@ -1440,7 +1474,50 @@ INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00013208);
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00013318);
 
+#if FW_VERSION == 100
+struct Lock_13538 {
+    s32 s;
+    Lock_13538() { s = sceKernelSuspendDispatchThread(); }
+    ~Lock_13538() { sceKernelResumeDispatchThread(s); }
+};
+struct Timer_13538 { u8 pad00[0x34]; s32 cancelled; };
+struct Impl_13538 { s32 ref; s32 type; void *ptr; };
+struct Val_13538 {
+    Impl_13538 *p;
+    void *ToObj() const {
+        if (p != 0 && p->type == 9) return p->ptr;
+        return 0;
+    }
+};
+struct List_13538 {
+    PafListNode<Val_13538> *head;
+    PafListIter<Val_13538> begin() { return PafListIter<Val_13538>(head->next); }
+    PafListIter<Val_13538> end() { return PafListIter<Val_13538>(head); }
+};
+struct Mgr_13538 { u8 pad00[0x20]; List_13538 list; };
+extern "C" s32 func_00013538(void *ctx, Val_13538 *self_v, s32 a2, s32 argc, Val_13538 *argv, void *ret_v) {
+    Mgr_13538 *mgr = (Mgr_13538 *)self_v->ToObj();
+    if (argc > 0 && ((s32 (*)(Val_13538 *, const void *))_ZNK9PSJSValue7IsClassEPKt)(&argv[0], &D_000FDE78) != 0) {
+        Timer_13538 *t = (Timer_13538 *)argv[0].ToObj();
+        Lock_13538 lk;
+        PafListIter<Val_13538> it;
+        for (it = mgr->list.begin(); it != mgr->list.end(); it.node = it.node->next) {
+            if ((*it).ToObj() == t) {
+                if (t->cancelled == 0) {
+                    t->cancelled = 1;
+                }
+                break;
+            }
+        }
+        return 1;
+    }
+    void *err = ((void *(*)(void *, s32, const char *))_Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc)(ctx, 5, "Timer.clearInterval()");
+    ((void (*)(void *, void *))_ZN9PSJSValueaSEP13PSJSValueImpl)(ret_v, err);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00013538);
+#endif
 
 #if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00013674);
@@ -4341,7 +4418,45 @@ extern "C" void f228(char *self, PSJSValue const *v) {
  func_00021250(self + 0x1C, &t);
 }
 
+#if FW_VERSION == 100
+struct ValImpl_22940 {
+    s32 refcnt;
+    s32 type;
+    float f08;
+};
+struct Val_22940 {
+    ValImpl_22940 *p;
+};
+extern "C" s32 func_00022940(void *ctx, void *self_v, s32 a2, s32 argc, Val_22940 *argv, void *ret_v) {
+    if (argc == 1 && argv[0].p != 0) {
+        s32 t = argv[0].p->type;
+        if (t == 3) goto is_num;
+        if (t == 4) {
+        is_num:
+            s32 n = ((s32 (*)(Val_22940 *))_ZNK9PSJSValue7ToInt32Ev)(&argv[0]);
+            if (n < 0 || (argv[0].p != 0 && argv[0].p->type == 4 && argv[0].p->f08 != (float)n)) {
+                goto range_err;
+            }
+            void *arr = ((void *(*)(void *, s32, Val_22940 *))_Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue)(ctx, n, 0);
+            ((void (*)(void *, void *))_ZN9PSJSValueaSEP13PSJSValueImpl)(ret_v, arr);
+            return 1;
+        }
+        if (t == 5) goto range_err;
+        if (t == 6) goto range_err;
+        if (t == 7) {
+        range_err:
+            void *err = ((void *(*)(void *, s32, const char *))_Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc)(ctx, 2, "Array()");
+            ((void (*)(void *, void *))_ZN9PSJSValueaSEP13PSJSValueImpl)(ret_v, err);
+            return 0;
+        }
+    }
+    void *arr = ((void *(*)(void *, s32, Val_22940 *))_Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue)(ctx, argc, argv);
+    ((void (*)(void *, void *))_ZN9PSJSValueaSEP13PSJSValueImpl)(ret_v, arr);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00022940);
+#endif
 
 extern "C" PSJSValue func_00022650(PSJSObject *, int);
 
@@ -5010,6 +5125,146 @@ INCLUDE_RODATA("nonmatchings/pafmini_00FB08", D_000FED48);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00FB08", D_000FED4C);
 
+#if FW_VERSION == 100
+struct PSJSMathImpl {
+    s32 ref;
+    s32 type;
+    union { s32 i; float f; u32 u; };
+};
+struct PSJSMathVal {
+    PSJSMathImpl *p;
+    PSJSMathVal() : p(0) {}
+    ~PSJSMathVal() { if (p) ((void (*)(PSJSMathImpl *))_ZN13PSJSValueImpl6DecRefEv)(p); }
+    void operator=(const PSJSValue &o) { ((void (*)(PSJSMathVal *, const PSJSValue &))_ZN9PSJSValueaSERKS_)(this, o); }
+    void operator=(s32 x) { ((void (*)(PSJSMathVal *, s32))_ZN9PSJSValueaSEP13PSJSValueImpl)(this, x); }
+    void operator=(void *x) { ((void (*)(PSJSMathVal *, void *))_ZN9PSJSValueaSEP13PSJSValueImpl)(this, x); }
+    float ToFloat() const { return ((float (*)(const PSJSMathVal *))_ZNK9PSJSValue7ToFloatEv)(this); }
+    bool IsNum() const {
+        if (p == 0) return false;
+        if (p->type == 3) return true;
+        if (p->type == 4) return true;
+        return false;
+    }
+};
+extern "C" float sce_paf_private_acosf(float);
+extern "C" float func_000BEF58(float);
+extern "C" float func_000BF0D0(float);
+extern "C" float func_000EFB84(float);
+extern "C" float sce_paf_private_floorf(float);
+extern "C" float func_000EFAF4(float);
+
+extern "C" s32 func_00027BD0(const PSJSContext &ctx, void *self_v, s32 a2, s32 argc, PSJSValue *argv, PSJSMathVal *ret_v) {
+    PSJSMathVal v;
+    if (argc > 0) {
+        v = func_00031A50(argv[0], ctx);
+    } else {
+        v = func_0002FC50((s32 *)&ctx, 5);
+    }
+    if (v.p != 0) {
+        s32 t = v.p->type;
+        if (t == 4) {
+            float f = v.p->f;
+            if (f < 0.0f) {
+                f = -f;
+            } else {
+                union { float fv; u32 uv; } u;
+                u.fv = f;
+                if (u.uv == 0x80000000U) f = -f;
+            }
+            *ret_v = ((void *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, f);
+            return 1;
+        }
+        if (t == 3) {
+            s32 n = v.p->i;
+            if (n < 0) n = -n;
+            *ret_v = ((void *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, n);
+            return 1;
+        }
+        if (t == 5) {
+            *ret_v = func_0002FC50((s32 *)&ctx, 5);
+            return 1;
+        }
+    }
+    *ret_v = func_0002FC50((s32 *)&ctx, 6);
+    return 1;
+}
+
+extern "C" s32 func_00027D24(const PSJSContext &ctx, void *self_v, s32 a2, s32 argc, PSJSValue *argv, PSJSMathVal *ret_v) {
+    PSJSMathVal v;
+    if (argc > 0) {
+        v = func_00031A50(argv[0], ctx);
+    } else {
+        v = func_0002FC50((s32 *)&ctx, 5);
+    }
+    if (v.IsNum()) {
+        float f = v.ToFloat();
+        if (f < 1.0f && f >= -1.0f) {
+            *ret_v = ((void *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, sce_paf_private_acosf(f));
+        } else if (f == 1.0f) {
+            *ret_v = ((void *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 0);
+        } else {
+            *ret_v = func_0002FC50((s32 *)&ctx, 5);
+        }
+    } else {
+        *ret_v = func_0002FC50((s32 *)&ctx, 5);
+    }
+    return 1;
+}
+
+extern "C" s32 func_00027E84(const PSJSContext &ctx, void *self_v, s32 a2, s32 argc, PSJSValue *argv, PSJSMathVal *ret_v) {
+    PSJSMathVal v;
+    if (argc > 0) {
+        v = func_00031A50(argv[0], ctx);
+    } else {
+        v = func_0002FC50((s32 *)&ctx, 5);
+    }
+    if (v.IsNum()) {
+        float f = v.ToFloat();
+        if (f == 0.0f) {
+            *ret_v = ((void *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, f);
+        } else if (f <= 1.0f && f >= -1.0f) {
+            *ret_v = ((void *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, func_000BEF58(f));
+        } else {
+            *ret_v = func_0002FC50((s32 *)&ctx, 5);
+        }
+    } else {
+        *ret_v = func_0002FC50((s32 *)&ctx, 5);
+    }
+    return 1;
+}
+
+extern "C" s32 func_00027FDC(const PSJSContext &ctx, void *self_v, s32 a2, s32 argc, PSJSValue *argv, PSJSMathVal *ret_v) {
+    PSJSMathVal v;
+    if (argc > 0) {
+        v = func_00031A50(argv[0], ctx);
+    } else {
+        v = func_0002FC50((s32 *)&ctx, 5);
+    }
+    if (v.p != 0) {
+        s32 t = v.p->type;
+        if (t == 3) goto do_num;
+        if (t == 4) {
+        do_num:
+            float f = v.ToFloat();
+            if (f != 0.0f) {
+                f = func_000BF0D0(f);
+            }
+            *ret_v = ((void *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, f);
+            return 1;
+        }
+        if (t == 6) {
+            *ret_v = ((void *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, 1.570796013f);
+            return 1;
+        }
+        if (t == 7) {
+            *ret_v = ((void *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, -1.570796013f);
+            return 1;
+        }
+    }
+    *ret_v = func_0002FC50((s32 *)&ctx, 5);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00027BD0);
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00027D24);
@@ -5017,10 +5272,43 @@ INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00027D24);
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00027E84);
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00027FDC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0002812C);
 
+#if FW_VERSION == 100
+extern "C" s32 func_000285E8(const PSJSContext &ctx, void *self_v, s32 a2, s32 argc, PSJSValue *argv, PSJSMathVal *ret_v) {
+    PSJSMathVal v;
+    if (argc > 0) {
+        v = func_00031A50(argv[0], ctx);
+    } else {
+        v = func_0002FC50((s32 *)&ctx, 5);
+    }
+    if (v.p != 0 && v.p->type == 4) {
+        float f = v.p->f;
+        if (f < 0.0f && f > -1.0f) {
+            f = -0.0f;
+        } else if (f != 0.0f) {
+            f = func_000EFB84(f);
+        }
+        *ret_v = ((void *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, f);
+    } else if (v.p != 0) {
+        s32 t = v.p->type;
+        if (t == 3) {
+            *ret_v = ((void *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, v.p->i);
+        } else if (t == 5) {
+            *ret_v = func_0002FC50((s32 *)&ctx, 5);
+        } else if (t == 6) {
+            *ret_v = func_0002FC50((s32 *)&ctx, 6);
+        } else if (t == 7) {
+            *ret_v = func_0002FC50((s32 *)&ctx, 7);
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_000285E8);
+#endif
 
 #if FW_VERSION == 100
 extern "C" PSJSValue func_00031A50(const PSJSValue &, const PSJSContext &);
@@ -5085,9 +5373,78 @@ INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0002878C);
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_000288C8);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00028A20(const PSJSContext &ctx, void *self_v, s32 a2, s32 argc, PSJSValue *argv, PSJSMathVal *ret_v) {
+    PSJSMathVal v;
+    if (argc > 0) {
+        v = func_00031A50(argv[0], ctx);
+    } else {
+        v = func_0002FC50((s32 *)&ctx, 5);
+    }
+    if (v.p != 0 && v.p->type == 3) {
+        *ret_v = ((void *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, v.p->i);
+    } else if (v.p != 0) {
+        s32 t = v.p->type;
+        if (t == 4) {
+            float f = v.p->f;
+            if (f > 0.0f && f < 1.0f) {
+                f = 0.0f;
+            } else if (f != 0.0f) {
+                f = sce_paf_private_floorf(f);
+            }
+            *ret_v = ((void *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, f);
+        } else if (t == 5) {
+            *ret_v = func_0002FC50((s32 *)&ctx, 5);
+        } else if (t == 6) {
+            *ret_v = func_0002FC50((s32 *)&ctx, 6);
+        } else if (t == 7) {
+            *ret_v = func_0002FC50((s32 *)&ctx, 7);
+        }
+    }
+    return 1;
+}
+
+extern "C" s32 func_00028BC4(const PSJSContext &ctx, void *self_v, s32 a2, s32 argc, PSJSValue *argv, PSJSMathVal *ret_v) {
+    PSJSMathVal v;
+    if (argc > 0) {
+        v = func_00031A50(argv[0], ctx);
+    } else {
+        v = func_0002FC50((s32 *)&ctx, 5);
+    }
+    if (v.p != 0) {
+        s32 t = v.p->type;
+        if (t == 3) goto do_num;
+        if (t == 4) {
+        do_num:
+            float f = v.ToFloat();
+            if (f < 0.0f) {
+                *ret_v = func_0002FC50((s32 *)&ctx, 5);
+                return 1;
+            }
+            if (f == 0.0f) {
+                *ret_v = func_0002FC50((s32 *)&ctx, 7);
+                return 1;
+            }
+            if (f == 1.0f) {
+                *ret_v = ((void *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 0);
+                return 1;
+            }
+            *ret_v = ((void *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, func_000EFAF4(f));
+            return 1;
+        }
+        if (t == 6) {
+            *ret_v = func_0002FC50((s32 *)&ctx, 6);
+            return 1;
+        }
+    }
+    *ret_v = func_0002FC50((s32 *)&ctx, 5);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00028A20);
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00028BC4);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00028D38(const PSJSContext &ctx, void *arg1, s32 arg2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
