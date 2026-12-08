@@ -230,7 +230,108 @@ s32 sceNetAdhocDownloadStopClient(void)
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", func_00001950);
+typedef struct SceDlServer1950 {
+    struct SceDlServer1950 *next;
+    s32 optlen;
+    void *opt;
+    u8 mac[6];
+    char nick[0x80];
+    u8 pad92[2];
+    s32 dataLen;
+    void *data;
+    void *extra;
+} SceDlServer1950;
+
+typedef struct DlNode {
+    struct DlNode *next;
+} DlNode;
+
+void func_00001D24(DlNode *n);
+void func_00001D68(DlNode *n);
+
+void func_00001950(s32 id, s32 event, u8 *mac, s32 optlen, void *opt)
+{
+    SceDlServer1950 *srv;
+    s32 intr;
+
+    if (D_000023C4->matchingId != id)
+        return;
+    switch (event) {
+    case 0:
+    case 2:
+    case 3:
+    case 5:
+    case 7:
+    case 8:
+    default:
+        break;
+    case 1:
+        if (D_000023C4->state != 1)
+            return;
+        sceKernelWaitSema(D_000023C8, 1, NULL);
+        srv = (SceDlServer1950 *)func_00001CC8(mac);
+        if (srv != NULL) {
+            if (srv->optlen == optlen && __builtin_expect(func_00001DD4(srv->opt, opt, optlen) == 0, 1)) {
+                sceKernelSignalSema(D_000023C8, 1);
+                break;
+            }
+            func_00001D68((DlNode *)srv);
+            func_000021C4(srv->opt);
+        } else {
+            srv = (SceDlServer1950 *)func_00002150(0xA0);
+            if (srv == NULL) {
+                sceKernelSignalSema(D_000023C8, 1);
+                break;
+            }
+        }
+        func_00001E48(srv, 0, 0xA0);
+        if (func_0000158C(srv, mac, optlen, opt) < 0) {
+            func_000021C4(srv);
+        } else {
+            func_00001D24((DlNode *)srv);
+            ((void (*)(s32, u8 *, char *, s32, void *, void *))D_000023C4->unkC)(
+                D_000023C4->unk10, mac, srv->nick, srv->dataLen, srv->data, srv->extra);
+        }
+        sceKernelSignalSema(D_000023C8, 1);
+        break;
+    case 4:
+        intr = sceKernelCpuSuspendIntr();
+        if (D_000023C4->state == 2 && func_00001DD4(&D_000023C4->unk20, mac, 6) == 0) {
+            D_000023C4->state = 4;
+            sceKernelSetEventFlag(D_000023C4->unk18, 1);
+        }
+        sceKernelCpuResumeIntr(intr);
+        break;
+    case 6:
+        intr = sceKernelCpuSuspendIntr();
+        if (D_000023C4->state == 2) {
+            D_000023C4->state = 3;
+            sceKernelSetEventFlag(D_000023C4->unk18, 1);
+        }
+        sceKernelCpuResumeIntr(intr);
+        break;
+    case 10:
+        if (D_000023C4->state != 1)
+            return;
+        sceKernelWaitSema(D_000023C8, 1, NULL);
+        srv = (SceDlServer1950 *)func_00001CC8(mac);
+        if (srv != NULL) {
+            func_00001D68((DlNode *)srv);
+            func_000021C4(srv->opt);
+            func_000021C4(srv);
+        }
+        sceKernelSignalSema(D_000023C8, 1);
+        break;
+    case 9:
+        intr = sceKernelCpuSuspendIntr();
+        if (D_000023C4->state == 2) {
+            D_000023C4->state = 4;
+            sceKernelSetEventFlag(D_000023C4->unk18, 1);
+        }
+        sceKernelCpuResumeIntr(intr);
+        break;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", func_0000158C);
 
@@ -244,10 +345,6 @@ void *func_00001CC8(const u8 *mac)
     }
     return node;
 }
-
-typedef struct DlNode {
-    struct DlNode *next;
-} DlNode;
 
 void func_00001D24(DlNode *n) {
     DlNode *p;
