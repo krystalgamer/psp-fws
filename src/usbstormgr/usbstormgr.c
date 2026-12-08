@@ -233,7 +233,70 @@ s32 func_00000538(s32 a, u8 *p, s32 c)
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00000538);
 #endif
 
+#if FW_VERSION == 100
+extern u8 D_00004AE2;
+
+typedef struct {
+    u8 pad0[0x3C];
+    s32 unk3C;
+    u8 pad40[0x18];
+    u32 unk58;
+    u8 pad5C[0x8];
+    u32 unk64;
+} UsbStorState;
+
+s32 func_000005A0(s32 arg0, u8 *cmd, s32 senseArg) {
+    UsbStorState *st = (UsbStorState *)&D_00004B00;
+    u8 *sense = (u8 *)senseArg;
+    u32 tmp;
+    s32 ret;
+    u8 stackBuf[0x10];
+
+    {
+        u32 lo = cmd[0xA] & 0x3F;
+        tmp = (cmd[0] << 8) | lo;
+    }
+    st->unk3C = 0;
+    sceKernelPowerLock(0);
+    if (arg0 != 0) {
+        sense[1] = 5;
+        sense[2] = 0x25;
+        sense[3] = 0;
+        ret = -1;
+    } else if (st->unk58 & 8) {
+        ret = -3;
+    } else {
+        D_00004AE2 = 1;
+        switch (cmd[0]) {
+        case 0xA4:
+            ret = func_0000085C(cmd, sense);
+            break;
+        case 0xA3:
+            ret = func_00000968(cmd, sense);
+            break;
+        case 0xAD:
+            ret = func_00000A78(cmd, sense);
+            break;
+        case 0xBF:
+            ret = func_00000C30(cmd, sense);
+            break;
+        case 0xFA:
+            func_00000764(cmd, stackBuf);
+            ret = -3;
+            break;
+        default:
+            ret = -3;
+            break;
+        }
+    }
+    sceKernelPowerUnlock(0);
+    ((UsbStorState *)&D_00004B00)->unk64 = tmp;
+    D_00005130[2] &= ~1;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstormgr", func_000005A0);
+#endif
 
 #if FW_VERSION < 201
 s32 func_00000730(u32 ev)

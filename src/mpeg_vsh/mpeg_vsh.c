@@ -1969,9 +1969,59 @@ s32 func_0000572C(void) {
 }
 #endif
 
-#if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegNextAvcRpAu);
+#if FW_VERSION == 100
+s32 sceMpegNextAvcRpAu(void *arg0, void *arg1) {
+    SceMpeg *mp = arg0;
+    MpegStream *stream = arg1;
+    MpegSys *sys = mp->sys;
+    s32 ret;
+    AuList2 *avc;
+    SceMpegAuInfo info;
+    s32 count;
+    s32 i;
+    s32 n;
+    u32 val;
 
+    ret = func_00001FC8((s32 *)mp);
+    if (ret != 0)
+        return ret;
+    if (stream->pair == (StreamEntry *)-1)
+        return 0x806101FE;
+    func_000079D8(sys->sema);
+    avc = func_00001310(stream->id, mp->sys, 1);
+    if (avc == (AuList2 *)-1) {
+        func_00007A68(sys->sema);
+        return 0x806101FE;
+    }
+    func_000022B4((AuList2 *)stream->pair, 0, 1, &info, &count);
+    if (count != 1) {
+        ret = 0x80618004;
+        val = 0xFFFF0000;
+    } else {
+        val = (u32)info.unk[7];
+    }
+    n = avc->num;
+    for (i = 0; i < n; i++) {
+        u32 cur;
+        func_000022B4(avc, 0, 1, &info, &count);
+        cur = (u32)info.unk[7];
+        if (cur > val) {
+            if (cur >= val + 0x800)
+                ret = 0x80618007;
+            break;
+        }
+        func_0000237C((MpegList *)avc, 1, &count);
+    }
+    stream->unk10 = 0x7FFF;
+    stream->unk2C = 0;
+    func_00007A68(sys->sema);
+    return ret;
+}
+#elif FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegNextAvcRpAu);
+#endif
+
+#if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpeg_B27711A8);
 #endif
 

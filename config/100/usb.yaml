@@ -55,6 +55,7 @@ segments:
     subsegments:
       - [0x80, c, usb]
       - [0x73D4, c, usb_100_7354]
+      - [0x759C, c, usb_100_751C]
       - { start: 0x8AF0, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x8C80, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
       - { start: 0x8C84, type: rodata, name: lib_ent, linker_section: .lib.ent }
@@ -67,6 +68,7 @@ segments:
       - { start: 0x8FB8, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x9080, .rodata, usb]
       - [0x9F88, .rodata, usb_100_7354]
+      - [0xA010, .rodata, usb_100_751C]
       - { start: 0xA8EC, type: prxpad, order: .rodata }
   - name: usb_seg1
     type: code
