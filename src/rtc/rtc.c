@@ -634,7 +634,42 @@ INCLUDE_ASM("nonmatchings/rtc", sceRtcGetTime_t);
 
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetTick);
 
+#if FW_VERSION == 100
+s32 sceRtcGetTick(const pspTime *date, u64 *tick) {
+    u32 oldK1 = shiftK1();
+    s32 leap;
+    s32 i;
+    u64 val;
+
+    if ((k1IsUserMode() && IS_USER_ADDR(date) == 0) || (k1IsUserMode() && IS_USER_ADDR(tick) == 0)) {
+        setK1(oldK1);
+        return (s32)0x80000023;
+    }
+    if (date->year == 0 || date->year > 9999) {
+        setK1(oldK1);
+        return (s32)0x800001FE;
+    }
+    {
+        s32 year = date->year;
+        val = (s64)(s32)(year * 365 + (year + 3) / 4 - (year + 99) / 100 + (year + 399) / 400 - 366);
+        leap = sceRtcIsLeapYear(year);
+    }
+    for (i = 0; i < date->month - 1; i++) {
+        val += g_daysInMonth[leap][i];
+    }
+    val += date->day - 1;
+    val = val * 24 + date->hour;
+    val = val * 60 + date->minutes;
+    val = val * 60 + date->seconds;
+    val = val * 1000000 + date->microseconds;
+    if (tick != NULL)
+        *tick = val;
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rtc", sceRtcGetTick);
+#endif
 
 #if FW_VERSION < 270
 s32 sceRtcTickAddMonths(u64 *destTick, const u64 *srcTick, s32 numMonths) {
