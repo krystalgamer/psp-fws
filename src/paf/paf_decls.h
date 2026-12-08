@@ -9535,7 +9535,11 @@ s32 func_000DD7D4(s32);
 void func_000DD9C8(struct Unk_func_000DD9C8_0 *arg0);
 void func_000DDAF0(s32 arg0);
 #ifdef __cplusplus
+#if FW_VERSION == 100
+s32 func_000DDB1C(int);
+#else
 M2C_UNK func_000DDB1C(...);
+#endif
 #endif
 void func_000DDB64(s16 arg0);
 s32 func_000DDBA8(void);

@@ -2565,7 +2565,53 @@ void func_00070260(s32 arg0) {
     ((paf::PhWidget *) (arg0))->paf::PhWidget::UpdateState();
 }
 
+#if FW_VERSION == 100
+struct Obj_7028C {
+    u8 pad0[0x330];
+    s32 flag330;
+    u8 pad334[0x24];
+    s32 mode358;
+    s32 f35C;
+    s32 dirty360;
+    u8 pad364[0x18];
+    u16 year37C;
+    u8 month37E;
+    u8 day37F;
+    u8 hour380;
+    u8 min381;
+    u8 sec382;
+    u8 pad383[0x59];
+    paf::PhSpin *spins[6];
+    paf::PhSpin *ampm3F4;
+};
+extern "C" s32 func_0007028C(int self_) {
+    Obj_7028C *self = (Obj_7028C *)self_;
+    if (self->dirty360 == 0) return 0;
+    if (self->flag330 == 0) return -1;
+    if (self->f35C != 0) return -1;
+    self->spins[0]->SetSelected(self->year37C);
+    self->spins[1]->SetSelected(self->month37E);
+    self->spins[2]->SetSelected(self->day37F);
+    u8 h0 = self->hour380;
+    s32 hour = h0;
+    if (self->mode358 == 2) {
+        hour = hour % 12;
+        if (hour == 0) hour = 12;
+        if ((u32)h0 / 12 != 0) {
+            self->ampm3F4->SetSelected(0);
+        } else {
+            self->ampm3F4->SetSelected(1);
+        }
+    }
+    self->spins[3]->SetSelected(hour);
+    self->spins[4]->SetSelected(self->min381);
+    self->spins[5]->SetSelected(self->sec382);
+    self->dirty360 = 0;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0007028C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000703AC);
 
@@ -3328,7 +3374,58 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00059600);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005976C);
 
+#if FW_VERSION == 100
+extern "C" void func_0005AB94(void *);
+struct Row_59AB4 {
+    paf::PhWidget **data;
+    u32 count;
+    s32 pad8, padC;
+    Row_59AB4(Row_59AB4 &o) { func_0005AC54(this, &o); }
+    ~Row_59AB4() { func_0005AB94(this); }
+    paf::PhWidget **begin() { return data; }
+    paf::PhWidget *&operator[](u32 j) { return *(begin() + j); }
+};
+struct Rows_59AB4 {
+    Row_59AB4 *data;
+    u32 count;
+    s32 pad8, padC;
+    u32 size() const { return count; }
+    Row_59AB4 &back() { return data[size() - 1]; }
+    void pop_back() { func_0005ACE4((Unk_func_0005ACE4_0 *)this); }
+};
+struct Item_59AB4 { u32 idx; s32 b, c; };
+struct Items_59AB4 {
+    Item_59AB4 *data;
+    u32 count;
+    s32 pad8, padC;
+    u32 size() const { return count; }
+    Item_59AB4 &back() { return data[size() - 1]; }
+    void pop_back() { func_0005AD50((Unk_func_0005AD50_0 *)this); }
+};
+struct Obj_59AB4 {
+    u8 pad0[0x360];
+    Items_59AB4 items;
+    Rows_59AB4 rows;
+};
+extern "C" void func_00059AB4(void *self_, int count) {
+    Obj_59AB4 *self = (Obj_59AB4 *)self_;
+    for (s32 i = 0; i < count; i++) {
+        Row_59AB4 row = self->rows.back();
+        for (s32 j = 0; j < 2; j++) {
+            row[j]->DestroyWidget();
+        }
+        self->rows.pop_back();
+    }
+    func_00069C78((s32)self);
+    while (self->items.size() != 0) {
+        Item_59AB4 item = self->items.back();
+        if (item.idx < self->rows.size()) break;
+        self->items.pop_back();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00059AB4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00072B0C);
 
