@@ -1217,7 +1217,54 @@ INCLUDE_RODATA("nonmatchings/ifhandle", D_00003470);
 INCLUDE_RODATA("nonmatchings/ifhandle", D_0000347C);
 #endif
 
+#if FW_VERSION == 100
+extern char D_00003470[];
+extern char D_0000347C[];
+
+void sceNetMCopydata(struct mbuf *m, int off, int len, char *cp)
+{
+	u32 oldK1 = shiftK1Noreorder();
+	u32 count;
+
+	if (m == 0) {
+		setK1(oldK1);
+		return;
+	}
+	if (k1IsUserMode() && (s32)m < 0) {
+		setK1(oldK1);
+		return;
+	}
+	if (off < 0 || len < 0) {
+		Kprintf(D_00003470, D_0000347C, "sceNetMCopydata");
+		for (;;) {}
+	}
+	while (off > 0) {
+		if (m == 0) {
+			Kprintf(D_00003470, D_0000347C, "sceNetMCopydata");
+			for (;;) {}
+		}
+		if (off < m->m_len)
+			break;
+		off -= m->m_len;
+		m = m->m_next;
+	}
+	while (len > 0) {
+		if (m == 0) {
+			Kprintf(D_00003470, D_0000347C, "sceNetMCopydata");
+			for (;;) {}
+		}
+		count = ((u32)(m->m_len - off) < (u32)len) ? (u32)(m->m_len - off) : (u32)len;
+		memcpy(cp, m->m_data + off, count);
+		len -= count;
+		cp += count;
+		off = 0;
+		m = m->m_next;
+	}
+	setK1(oldK1);
+}
+#else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMCopydata);
+#endif
 
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMAdj);
 
