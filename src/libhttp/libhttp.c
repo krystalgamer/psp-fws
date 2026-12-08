@@ -3532,7 +3532,43 @@ fail:
     return ret;
 }
 
+#if FW_VERSION == 100
+int DeleteHttpHeader(_SceHttpReqHeaderList **header_list, const SceUChar8 *name) {
+    _SceHttpReqHeaderList *cur;
+    int ret = 0;
+    int found = 0;
+    _SceHttpReqHeaderList *prev = NULL;
+
+    if (header_list == NULL || name == NULL) {
+        ret = 0x804311FE;
+        goto end;
+    }
+    cur = *header_list;
+    while (cur != NULL) {
+        if (func_0000BD18((const char *)cur->field_name, (const char *)name) == 0) {
+            if (prev != NULL) {
+                prev->next = cur->next;
+            } else {
+                *header_list = cur->next;
+            }
+            _sceHttpFreeInternal(cur->field_name);
+            _sceHttpFreeInternal(cur->field_value);
+            _sceHttpFreeInternal(cur);
+            found = 1;
+            break;
+        }
+        prev = cur;
+        cur = cur->next;
+    }
+    if (found == 0) {
+        ret = 0x80431025;
+    }
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", DeleteHttpHeader);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

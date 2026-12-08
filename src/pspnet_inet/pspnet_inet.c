@@ -199,7 +199,58 @@ INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigGetRouteInfo);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigAddArp);
 
+#if FW_VERSION == 100
+#ifndef RT_ROUNDUP
+#define RT_ROUNDUP(a) ((a) > 0 ? (1 + (((a) - 1) | (sizeof(long) - 1))) : sizeof(long))
+#endif
+
+s32 func_00001624(s32 sock, void *msg, s32 type, void *dst, void *gw, void *mask, void *ll, s32 seq);
+
+s32 sceNetConfigDelArp(s32 arg0, s32 arg1) {
+    struct {
+        struct rt_msghdr rtm;
+        u8 space[512];
+    } msg;
+    struct sockaddr_in sin;
+    u8 *ip = (u8 *)arg1;
+    s32 sock;
+    s32 ret;
+    struct sockaddr_in *sin2;
+    struct sockaddr *sdl;
+
+    sock = sceNetInetSocket(0x11, 3, 0);
+    if (sock < 0) {
+        return 0x80410280;
+    }
+    memset(&sin, 0, sizeof(sin));
+    sin.sin_len = 0x10;
+    sin.sin_family = 2;
+    sin.sin_addr.s_addr = (ip[3] << 24) | ((ip[2] << 16) | ((ip[1] << 8) | ip[0]));
+
+    ret = func_00001624(sock, &msg, 4, &sin, NULL, NULL, NULL, ++D_0002EB44);
+    if (ret < 0) {
+        goto end;
+    }
+    sin2 = (struct sockaddr_in *)msg.space;
+    sdl = (struct sockaddr *)((u8 *)sin2 + RT_ROUNDUP(sin2->sin_len));
+    if (sin2->sin_addr.s_addr == sin.sin_addr.s_addr) {
+        if (sdl->sa_family != 0x12 || (msg.rtm.rtm_flags & 0x402) != 0x400 || ((u8 *)sdl)[4] != 6) {
+            ret = 0x80410284;
+            goto end;
+        }
+    }
+    if (sdl->sa_family != 0x12) {
+        ret = 0x80410284;
+        goto end;
+    }
+    ret = func_00001624(sock, &msg, 2, NULL, NULL, NULL, NULL, ++D_0002EB44);
+end:
+    sceNetInetClose(sock);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigDelArp);
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigFlushArp);
 
@@ -923,9 +974,220 @@ void sorflush(struct socket *so) {
 }
 #endif
 
+#if FW_VERSION == 100
+struct linger {
+    s32 l_onoff;
+    s32 l_linger;
+};
+
+s32 func_00003A00(struct socket *so, s32 level, s32 optname, struct mbuf *m0) {
+    s32 error = 0;
+    struct mbuf *m = m0;
+
+    if (level != 0xFFFF) {
+        if (so->so_proto && so->so_proto->pr_ctloutput) {
+            return (*so->so_proto->pr_ctloutput)(1, so, level, optname, &m0);
+        }
+        error = 0x6D;
+    } else {
+        switch (optname) {
+        case 0x0080:
+            if (m == NULL || m->m_len != sizeof(struct linger)) {
+                error = 0x16;
+                goto bad;
+            }
+            so->so_linger = mtod(m, struct linger *)->l_linger;
+            /* fall thru... */
+
+        case 0x0004:
+        case 0x0008:
+        case 0x0010:
+        case 0x0020:
+        case 0x0040:
+        case 0x0100:
+        case 0x0200:
+        case 0x0400:
+        case 0x0001:
+            if (m == NULL || m->m_len < sizeof(s32)) {
+                error = 0x16;
+                goto bad;
+            }
+            if (*mtod(m, s32 *)) {
+                so->so_options |= optname;
+            } else {
+                so->so_options &= ~optname;
+            }
+            break;
+
+        case 0x1001:
+        case 0x1002:
+        case 0x1003:
+        case 0x1004: {
+            s32 val;
+
+            if (m == NULL || m->m_len < sizeof(s32)) {
+                error = 0x16;
+                goto bad;
+            }
+            val = *mtod(m, s32 *);
+            if (val < 1) {
+                error = 0x16;
+                goto bad;
+            }
+            switch (optname) {
+            case 0x1001:
+            case 0x1002:
+                if (sbreserve(optname == 0x1001 ? &so->so_snd : &so->so_rcv, (u32)val) == 0) {
+                    error = 0x69;
+                    goto bad;
+                }
+                break;
+
+            case 0x1003:
+                so->so_snd.sb_lowat = ((u32)val > so->so_snd.sb_hiwat) ? so->so_snd.sb_hiwat : (u32)val;
+                break;
+
+            case 0x1004:
+                so->so_rcv.sb_lowat = ((u32)val > so->so_rcv.sb_hiwat) ? so->so_rcv.sb_hiwat : (u32)val;
+                break;
+            }
+            break;
+        }
+
+        case 0x1005:
+        case 0x1006: {
+            u32 val;
+
+            if (m == NULL || m->m_len < sizeof(u32)) {
+                error = 0x16;
+                goto bad;
+            }
+            val = *mtod(m, u32 *);
+            switch (optname) {
+            case 0x1005:
+                so->so_snd.sb_timeo = val / 10000;
+                break;
+
+            case 0x1006:
+                so->so_rcv.sb_timeo = val / 10000;
+                break;
+            }
+            break;
+        }
+
+        case 0x1009:
+            if (m == NULL || m->m_len < sizeof(s32)) {
+                error = 0x16;
+                goto bad;
+            }
+            if (*mtod(m, s32 *)) {
+                so->so_state |= 0x0080;
+            } else {
+                so->so_state &= ~0x0080;
+            }
+            break;
+
+        default:
+            error = 0x6D;
+            break;
+        }
+        if (error == 0 && so->so_proto && so->so_proto->pr_ctloutput) {
+            (*so->so_proto->pr_ctloutput)(1, so, level, optname, &m0);
+            m = NULL;
+        }
+    }
+bad:
+    if (m) {
+        sceNetMFree(m);
+    }
+    return error;
+}
+
+s32 func_00003D28(struct socket *so, s32 level, s32 optname, struct mbuf **mp) {
+    struct mbuf *m;
+
+    if (level != 0xFFFF) {
+        if (so->so_proto && so->so_proto->pr_ctloutput) {
+            return (*so->so_proto->pr_ctloutput)(0, so, level, optname, mp);
+        } else {
+            return 0x6D;
+        }
+    } else {
+        m = sceNetMGet(0, 4);
+        if (m == NULL) {
+            return 0x69;
+        }
+        m->m_len = sizeof(s32);
+
+        switch (optname) {
+        case 0x0080:
+            m->m_len = sizeof(struct linger);
+            mtod(m, struct linger *)->l_onoff = so->so_options & 0x0080;
+            mtod(m, struct linger *)->l_linger = so->so_linger;
+            break;
+
+        case 0x0004:
+        case 0x0008:
+        case 0x0010:
+        case 0x0020:
+        case 0x0040:
+        case 0x0100:
+        case 0x0200:
+        case 0x0400:
+        case 0x0001:
+            *mtod(m, s32 *) = so->so_options & optname;
+            break;
+
+        case 0x1008:
+            *mtod(m, s32 *) = so->so_type;
+            break;
+
+        case 0x1007:
+            *mtod(m, s32 *) = so->so_error;
+            so->so_error = 0;
+            break;
+
+        case 0x1001:
+            *mtod(m, s32 *) = so->so_snd.sb_hiwat;
+            break;
+
+        case 0x1002:
+            *mtod(m, s32 *) = so->so_rcv.sb_hiwat;
+            break;
+
+        case 0x1003:
+            *mtod(m, s32 *) = so->so_snd.sb_lowat;
+            break;
+
+        case 0x1004:
+            *mtod(m, s32 *) = so->so_rcv.sb_lowat;
+            break;
+
+        case 0x1005:
+            *mtod(m, s32 *) = so->so_snd.sb_timeo;
+            break;
+
+        case 0x1006:
+            *mtod(m, s32 *) = so->so_rcv.sb_timeo;
+            break;
+
+        case 0x1009:
+            *mtod(m, s32 *) = so->so_state & 0x0080;
+            break;
+
+        default:
+            sceNetMFree(m);
+            return 0x6D;
+        }
+        *mp = m;
+        return 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet", func_00003A00);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet", func_00003D28);
+#endif
 
 s32 soo_poll(struct socket *so, s32 events, void *p) {
     s32 revents = 0;

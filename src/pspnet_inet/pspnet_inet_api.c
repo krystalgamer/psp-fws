@@ -356,7 +356,136 @@ out:
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetRecvmsg);
 #endif
 
+#if FW_VERSION == 100
+enum uio_rw {
+    UIO_READ = 0,
+    UIO_WRITE = 1,
+};
+
+enum uio_seg {
+    UIO_USERSPACE = 0,
+    UIO_SYSSPACE = 1,
+};
+
+struct uio {
+    struct iovec *uio_iov;
+    s32 uio_iovcnt;
+    enum uio_seg uio_segflg;
+    s32 uio_resid;
+    enum uio_rw uio_rw;
+    s32 uio_pad[3];
+};
+
+s32 func_00006AB0(struct SceNetInetWaiter *w, s32 s, struct msghdr *mp, u32 *namelenp, s32 *retsize) {
+    struct uio auio;
+    struct mbuf *from = NULL;
+    struct mbuf *control = NULL;
+    struct socket *so;
+    struct iovec *iov;
+    s32 i;
+    s32 len;
+    s32 error;
+
+    so = getsock(s);
+    if (so == NULL) {
+        return 9;
+    }
+    so->so_selnext = w->sockets;
+    so->so_waiter = w;
+    w->sockets = so;
+
+    auio.uio_iov = mp->msg_iov;
+    auio.uio_iovcnt = mp->msg_iovlen;
+    auio.uio_rw = UIO_READ;
+    auio.uio_segflg = UIO_USERSPACE;
+    auio.uio_resid = 0;
+    iov = mp->msg_iov;
+    for (i = 0; i < mp->msg_iovlen; i++, iov++) {
+        auio.uio_resid += iov->iov_len;
+        if ((s32)iov->iov_len < 0 || auio.uio_resid < 0) {
+            error = 0x16;
+            goto unlink;
+        }
+    }
+    len = auio.uio_resid;
+    error = (*so->so_receive)(so, &from, &auio, NULL, mp->msg_control ? &control : NULL, &mp->msg_flags);
+    if (error != 0) {
+        if (auio.uio_resid != len && (error == 4 || error == 11)) {
+            error = 0;
+        }
+    }
+    if (error == 0) {
+        *retsize = len - auio.uio_resid;
+        if (mp->msg_name != NULL) {
+            len = mp->msg_namelen;
+            if (len <= 0 || from == NULL) {
+                len = 0;
+            } else {
+                if (len > from->m_len) {
+                    len = from->m_len;
+                }
+                func_0002C9B8(from->m_data, mp->msg_name, len);
+            }
+            mp->msg_namelen = len;
+            if (namelenp != NULL) {
+                *(u8 *)namelenp = len;
+            }
+        }
+        if (mp->msg_control != NULL) {
+            len = mp->msg_controllen;
+            if (len <= 0 || control == NULL) {
+                len = 0;
+            } else {
+                struct mbuf *m = control;
+                u8 *rp = (u8 *)mp->msg_control;
+
+                do {
+                    i = m->m_len;
+                    if (len < i) {
+                        mp->msg_flags |= 0x20;
+                        i = len;
+                    }
+                    func_0002C9B8(m->m_data, rp, i);
+                    if (m->m_next != NULL) {
+                        i = (i + 3) & ~3;
+                    }
+                    rp += i;
+                    len -= i;
+                    if (len <= 0) {
+                        break;
+                    }
+                } while ((m = m->m_next) != NULL);
+                len = rp - (u8 *)mp->msg_control;
+            }
+            mp->msg_controllen = len;
+        }
+    }
+    if (from != NULL) {
+        sceNetMFreem(from);
+    }
+    if (control != NULL) {
+        sceNetMFreem(control);
+    }
+unlink:
+    {
+        struct socket *p = w->sockets;
+        so->so_waiter = NULL;
+        if (p == so) {
+            w->sockets = p->so_selnext;
+        } else {
+            while (p != NULL && p->so_selnext != so) {
+                p = p->so_selnext;
+            }
+            if (p != NULL) {
+                p->so_selnext = so->so_selnext;
+            }
+        }
+    }
+    return error;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00006AB0);
+#endif
 
 #if FW_VERSION < 201
 s32 sceNetInetSetsockopt(s32 s, s32 level, s32 name, const void *val, u32 valsize) {
@@ -718,7 +847,78 @@ void func_00007E78(struct SceNetInetWaiter *w, struct SceNetInetPollfd *fds, s32
     poll_waiter(w, fds, n, 1);
 }
 
+#if FW_VERSION == 100
+s32 _sce_pspnet_ioctl_wait(s32 s, u32 com, void *data) {
+    u8 stkbuf[128];
+    struct SceNetInetWaiter *w;
+    struct socket *so;
+    u32 size;
+    void *memp;
+    void *datap;
+    s32 error;
+
+    w = _sce_pspnet_thread_enter();
+    if (w == NULL) {
+        return -1;
+    }
+    so = getsock(s);
+    if (so == NULL) {
+        error = 9;
+        goto leave;
+    }
+    size = (com >> 16) & 0x1FFF;
+    so->so_selnext = w->sockets;
+    memp = NULL;
+    datap = stkbuf;
+    so->so_waiter = w;
+    w->sockets = so;
+    if (size > 128) {
+        memp = sceNetMallocInternal(size);
+        if (memp == NULL) {
+            error = 12;
+            goto unlink;
+        }
+        datap = memp;
+    }
+    if (com & 0x80000000) {
+        if (size != 0) {
+            func_0002C9B8(data, datap, size);
+        } else {
+            *(void **)datap = data;
+        }
+    } else if ((com & 0x40000000) && size != 0) {
+        memset(datap, 0, size);
+    } else if (com & 0x20000000) {
+        *(void **)datap = data;
+    }
+    error = func_000044C8(so, com, datap);
+    if (error == 0 && (com & 0x40000000) && size != 0) {
+        func_0002C9B8(datap, data, size);
+    }
+    if (memp != NULL) {
+        sceNetFreeInternal(memp);
+    }
+unlink:
+    {
+        struct socket *p = w->sockets;
+        so->so_waiter = NULL;
+        if (p == so) {
+            w->sockets = p->so_selnext;
+        } else {
+            while (p != NULL && p->so_selnext != so) {
+                p = p->so_selnext;
+            }
+            if (p != NULL) {
+                p->so_selnext = so->so_selnext;
+            }
+        }
+    }
+leave:
+    return _sce_pspnet_thread_leave(w, error);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", _sce_pspnet_ioctl_wait);
+#endif
 
 #if FW_VERSION < 201
 s32 sceNetInet_lib_B3FF98EB(s32 *name, u32 namelen, void *oldp, u32 *oldlenp, void *newp, u32 newlen) {
