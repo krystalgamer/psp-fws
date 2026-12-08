@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 */
 /* cst[100]: unmerged */
 #include "common.h"
 #include "paf_decls.h"
@@ -550,7 +552,27 @@ INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BD800);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BDA14);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BDB34);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BDE34);
+#if FW_VERSION == 100
+struct S_BE0F4_In {
+    u32 u0;
+    u32 u4;
+    s32 s[8];
+};
+extern "C" void func_000BE0F4(float *dst, const S_BE0F4_In *src) {
+    dst[0] = (float) src->u0 * 0.015625f;
+    dst[1] = (float) src->u4 * 0.015625f;
+    dst[2] = (float) src->s[0] * 0.015625f;
+    dst[3] = (float) src->s[1] * 0.015625f;
+    dst[4] = (float) src->s[2] * 0.015625f;
+    dst[5] = (float) src->s[3] * 0.015625f;
+    dst[6] = (float) src->s[4] * 0.015625f;
+    dst[7] = (float) src->s[5] * 0.015625f;
+    dst[8] = (float) src->s[6] * 0.015625f;
+    dst[9] = (float) src->s[7] * 0.015625f;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE0F4);
+#endif
 extern "C" u32 func_000BE248(u8 *buf, s32 pos, u32 n);
 extern "C" s32 func_000BE1EC(u8 *buf, s32 pos, s32 n) {
     if (n == 0) {
@@ -634,9 +656,61 @@ extern "C" s32 func_000BE488(float a, float b) {
     if (a < b) r = a / b; else r = b / a;
     return r > 0.999f;
 }
+#if FW_VERSION == 100
+struct S_BE4C0 {
+    float f[5];
+    u16 h[6];
+    u8 b20[0x40];
+    u8 b60;
+};
+extern "C" u32 func_000BE4C0(const S_BE4C0 *p) {
+    u32 mask = 0;
+    if (p == 0) {
+        return 0;
+    }
+    if (p->f[0] > 0.0f) mask |= 0x1;
+    if (p->f[1] > 0.0f) mask |= 0x2;
+    if (p->f[2] > 0.0f) mask |= 0x4;
+    if (p->f[3] > 0.0f) mask |= 0x8;
+    if (p->f[4] > 0.0f) mask |= 0x10;
+    if (p->h[0] != 0) mask |= 0x20;
+    if (p->h[1] != 0) mask |= 0x40;
+    if (p->h[2] != 0) mask |= 0x80;
+    if (p->h[3] != 0) mask |= 0x100;
+    if (p->h[4] != 0) mask |= 0x200;
+    if (p->h[5] != 0) mask |= 0x400;
+    if (p->b20[0] != 0) mask |= 0x800;
+    if (p->b60 != 0) mask |= 0x1000;
+    return mask;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE4C0);
+#endif
+
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE5A0);
+
+#if FW_VERSION == 100
+struct RegParam_BE828 {
+    s32 regtype;
+    char name[0x100];
+    s32 namelen;
+    s32 unk108;
+    s32 unk10C;
+};
+extern "C" const char D_001314E8[];
+extern "C" s32 func_000BE828(void *out) {
+    RegParam_BE828 param;
+    sce_paf_private_memset(&param, 0, sizeof(param));
+    param.regtype = 1;
+    sce_paf_private_strcpy(param.name, D_001314E8);
+    param.namelen = 0;
+    param.unk108 = 0;
+    param.unk10C = 0;
+    return (((s32 (*)(void *, s32, void *)) sceRegOpenRegistry)(&param, 2, out) != 0) ? (s32) 0x8046000D : 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE828);
+#endif
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE8A4);
 s32 func_00117D98(s32 arg0) {
     sceRegCloseRegistry();

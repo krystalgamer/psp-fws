@@ -1925,7 +1925,35 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008737C);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00087494);
 #endif
 
+#if FW_VERSION == 100
+struct A3_87574 {
+    u8 pad[0x2C0];
+    vec4 v2C0;
+    vec4 v2D0;
+    u8 pad2E0[0x40];
+    vec4 v320;
+    vec4 v330;
+};
+extern "C" const float D_000DAA84;
+extern "C" void func_00087574(W_AnimApp *a0, A1_AnimT *a1, s32 a2, A3_87574 *a3) {
+    float t = a1->t;
+    float s = D_000DAA84 - t;
+    const vec4 *va = &a3->v2C0;
+    const vec4 *vb = &a3->v2D0;
+    V24_82654 *app1 = a0->app;
+    app1->v24(0x19, 0x14, (*va * s + *vb * t).w);
+    V24_82654 *app2 = a0->app;
+    app2->v24(0x1E, 0x14, (*va * s + *vb * t).w);
+    V24_82654 *app3 = a0->app;
+    app3->v24(0x1F, 0x14, (*va * s + *vb * t).w);
+    va = &a3->v320;
+    vb = &a3->v330;
+    V24_82654 *app4 = a0->app;
+    app4->v24(0x1A, 0x14, (*va * s + *vb * t).w);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00087574);
+#endif
 
 #if FW_VERSION == 100
 struct B_7740 { char pad[0x360]; vec4 c0, c1; };
@@ -3541,7 +3569,28 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3080);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3380);
 
+#if FW_VERSION == 100
+struct S_A3640_In {
+    u32 u0;
+    u32 u4;
+    s32 s[8];
+};
+extern "C" const float D_00107FFC;
+extern "C" void func_000A3640(float *dst, const S_A3640_In *src) {
+    dst[0] = (float) src->u0 * D_00107FFC;
+    dst[1] = (float) src->u4 * D_00107FFC;
+    dst[2] = (float) src->s[0] * D_00107FFC;
+    dst[3] = (float) src->s[1] * D_00107FFC;
+    dst[4] = (float) src->s[2] * D_00107FFC;
+    dst[5] = (float) src->s[3] * D_00107FFC;
+    dst[6] = (float) src->s[4] * D_00107FFC;
+    dst[7] = (float) src->s[5] * D_00107FFC;
+    dst[8] = (float) src->s[6] * D_00107FFC;
+    dst[9] = (float) src->s[7] * D_00107FFC;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3640);
+#endif
 
 #if FW_VERSION == 100
 extern "C" u32 func_000A3794(u8 *buf, s32 pos, u32 n);
@@ -3732,13 +3781,63 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A5BFC);
 #endif
 
 #if FW_VERSION < 151
+#if FW_VERSION == 100
+struct S_A3A0C {
+    float f[5];
+    u16 h[6];
+    u8 b20[0x40];
+    u8 b60;
+};
+extern "C" u32 func_000A3A0C(const S_A3A0C *p) {
+    u32 mask = 0;
+    if (p == 0) {
+        return 0;
+    }
+    if (p->f[0] > 0.0f) mask |= 0x1;
+    if (p->f[1] > 0.0f) mask |= 0x2;
+    if (p->f[2] > 0.0f) mask |= 0x4;
+    if (p->f[3] > 0.0f) mask |= 0x8;
+    if (p->f[4] > 0.0f) mask |= 0x10;
+    if (p->h[0] != 0) mask |= 0x20;
+    if (p->h[1] != 0) mask |= 0x40;
+    if (p->h[2] != 0) mask |= 0x80;
+    if (p->h[3] != 0) mask |= 0x100;
+    if (p->h[4] != 0) mask |= 0x200;
+    if (p->h[5] != 0) mask |= 0x400;
+    if (p->b20[0] != 0) mask |= 0x800;
+    if (p->b60 != 0) mask |= 0x1000;
+    return mask;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3A0C);
+#endif
 #endif
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3AEC);
 
+#if FW_VERSION == 100
+struct RegParam_A3D74 {
+    s32 regtype;
+    char name[0x100];
+    s32 namelen;
+    s32 unk108;
+    s32 unk10C;
+};
+extern "C" const char D_00107E10[];
+extern "C" s32 func_000A3D74(void *out) {
+    RegParam_A3D74 param;
+    sce_paf_private_memset(&param, 0, sizeof(param));
+    param.regtype = 1;
+    sce_paf_private_strcpy(param.name, D_00107E10);
+    param.namelen = 0;
+    param.unk108 = 0;
+    param.unk10C = 0;
+    return (((s32 (*)(void *, s32, void *)) sceRegOpenRegistry)(&param, 2, out) != 0) ? (s32) 0x8046000D : 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3D74);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3DF0);
 #endif

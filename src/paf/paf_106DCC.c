@@ -1960,7 +1960,35 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00115A00);
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00115B18);
 #endif
 
+#if FW_VERSION == 100
+struct A3_115BF8 {
+    u8 pad[0x2C0];
+    vec4 v2C0;
+    vec4 v2D0;
+    u8 pad2E0[0x40];
+    vec4 v320;
+    vec4 v330;
+};
+extern "C" const float D_0019CCD4;
+extern "C" void func_00115BF8(W_AnimApp *a0, A1_AnimT *a1, s32 a2, A3_115BF8 *a3) {
+    float t = a1->t;
+    float s = D_0019CCD4 - t;
+    const vec4 *va = &a3->v2C0;
+    const vec4 *vb = &a3->v2D0;
+    V24_110CD8 *app1 = a0->app;
+    app1->v24(0x19, 0x14, (*va * s + *vb * t).w);
+    V24_110CD8 *app2 = a0->app;
+    app2->v24(0x1E, 0x14, (*va * s + *vb * t).w);
+    V24_110CD8 *app3 = a0->app;
+    app3->v24(0x1F, 0x14, (*va * s + *vb * t).w);
+    va = &a3->v320;
+    vb = &a3->v330;
+    V24_110CD8 *app4 = a0->app;
+    app4->v24(0x1A, 0x14, (*va * s + *vb * t).w);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00115BF8);
+#endif
 
 #if FW_VERSION == 100
 struct B_5DC4 { char pad[0x360]; vec4 c0, c1; };
