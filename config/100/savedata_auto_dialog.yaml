@@ -55,6 +55,9 @@ segments:
     subsegments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, savedata_auto_dialog]
+      - [0x4DF4, c, savedata_auto_dialog_100_4D74]
+      - [0x5C10, c, savedata_auto_dialog_100_5B90]
+      - [0x5CD0, c, savedata_auto_dialog_100_5C50]
       - [0xB41C, c, savedata_auto_dialog_00B39C]
       - [0xC008, c, savedata_auto_dialog_00BF88]
       - [0xC034, c, savedata_auto_dialog_00BFB4]
@@ -90,15 +93,17 @@ segments:
       - { start: 0x1F1F8, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x1F41C, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x1F5DC, type: rodata, name: ctors, linker_section: .ctors }
-      - { start: 0x1F5E0, type: .rodata, name: savedata_auto_dialog, linker_section: .ctors }
+      - { start: 0x1F5E0, type: .rodata, name: savedata_auto_dialog_100_5C50, linker_section: .ctors }
       - { start: 0x1F5E4, type: rodata, name: ctors_end, linker_section: .ctors }
       - { start: 0x1F5E8, type: rodata, name: dtors, linker_section: .dtors }
-      - { start: 0x1F5EC, type: .rodata, name: savedata_auto_dialog, linker_section: .dtors }
+      - { start: 0x1F5EC, type: .rodata, name: savedata_auto_dialog_100_5C50, linker_section: .dtors }
       - { start: 0x1F5F0, type: rodata, name: dtors_end, linker_section: .dtors }
       - { start: 0x1F5F4, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x1F5F8, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0x1F62C, type: prxpad, order: .rodata }
       - [0x1F630, .rodata, savedata_auto_dialog]
+      - [0x1FA28, .rodata, savedata_auto_dialog_100_4D74]
+      - [0x1FA60, .rodata, savedata_auto_dialog_100_5C50]
       - [0x1FEE4, .rodata, savedata_auto_dialog_00BFB4]
       - [0x1FF10, .rodata, savedata_auto_dialog_00C6BC]
       - [0x20118, .rodata, savedata_auto_dialog_0103E0]
@@ -117,7 +122,7 @@ segments:
     subsegments:
       - [0x20910, data, savedata_auto_dialog_data]
       - { start: 0x20A54, type: bss, vram: 0x209E0, name: bss_209E0 }
-      - { start: 0x20A54, type: .bss, vram: 0x20A28, name: savedata_auto_dialog }
+      - { start: 0x20A54, type: .bss, vram: 0x20A28, name: savedata_auto_dialog_100_5C50 }
       - { start: 0x20A54, type: bss, vram: 0x20A2C, name: bss_20A2C }
   - [0x20A54, bin, elf_trailer]
   - [0x2A8CC]

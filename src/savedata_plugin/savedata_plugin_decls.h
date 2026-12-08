@@ -2891,7 +2891,11 @@ void func_0000D9C8(void *arg0, paf::PhWidget *w, s32 a2, s32 a3);
 #else
 s32 func_0000D9C8(s32, s32, s32, s32);
 #endif
+#if FW_VERSION == 100
+void func_0000DA2C(void *self, paf::PhWidget *w, s32 a3);
+#else
 M2C_UNK func_0000DA2C(s32);
+#endif
 void func_0000DC24(s32 arg0, s32 arg1, s32 *arg2);
 void func_0000DD2C(s32 arg0, void *arg1);
 void func_0000DDAC(struct Unk_func_0000DDAC_0 *arg0);

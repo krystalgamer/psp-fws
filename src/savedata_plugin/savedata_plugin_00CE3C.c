@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -1168,7 +1169,21 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022508);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022518);
 
 
+#if FW_VERSION == 100
+void func_0000DA2C(void *self, paf::PhWidget *w, s32 a3) {
+    SuElem20 e;
+    void *arr;
+    func_0000D9B0(&e, (s32) w);
+    arr = (u8 *) self + 0x24;
+    e.unk4 = M2C_FIELD(arr, s32 *, 4) + 0x12C;
+    e.unk10 = a3;
+    func_0000DE50(arr, &e);
+    w->SetInterval(e.unk4, 16.0f, func_0000DB00, M2C_FIELD(self, void **, 0x38));
+}
+extern const u32 D_0002102C[3] = {0, 0, 0};
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DA2C);
+#endif
 
 #if FW_VERSION == 271
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_000224F0);

@@ -117,7 +117,7 @@ void func_000139B8(void *arg0, M2C_UNK arg1, void *arg2) {
     if (temp_v0 == 0) {
 
     } else {
-        func_0000DA2C(temp_v0);
+        ((void (*)(s32)) func_0000DA2C)(temp_v0);
     }
     if (M2C_FIELD(arg0, s32 *, 0x18) == 0) {
 
