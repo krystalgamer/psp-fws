@@ -7792,7 +7792,56 @@ void func_00005F0C(u32 *out) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 sceUmdManSPKSetupCmd(s32 cmd, s32 a1, void *param) {
+    s32 ret = 0;
+
+    if (sceAtaGetIntrFlag() == 1 && cmd == 10) {
+        return (s32)0x80211006;
+    }
+    switch (cmd) {
+    case 1:
+        ret = func_00008F0C(param);
+        break;
+    case 2:
+    case 3:
+    case 6:
+    case 7:
+    case 11:
+    case 12:
+        break;
+    case 4:
+    case 5:
+        ret = func_000091F8(param);
+        break;
+    case 8:
+        ret = func_00009138(a1, param);
+        break;
+    case 9:
+        if (&D_00012D00 == NULL) {
+            return (s32)0xC021A006;
+        }
+        if (&D_0001AD8C == NULL) {
+            return (s32)0x80211020;
+        }
+        ret = func_000092A4(&D_00012D00, &D_0001AD8C, param);
+        if (ret != 0) {
+            return ret;
+        }
+        ret = func_00006250(param);
+        break;
+    case 10:
+        ret = func_00009018(a1, param);
+        break;
+    default:
+        func_00009968();
+        func_00009970(param);
+        func_00009978(a1, param);
+        break;
+    }
+    return ret;
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManSPKSetupCmd);
 #endif
 
@@ -8344,6 +8393,15 @@ s32 func_00009968(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_00009970(void *param) {
+    return 0;
+}
+
+s32 func_00009978(s32 a1, void *param) {
+    return 0;
+}
+#else
 s32 func_00009970(void) {
     return 0;
 }
@@ -8351,6 +8409,7 @@ s32 func_00009970(void) {
 s32 func_00009978(void) {
     return 0;
 }
+#endif
 
 M2C_UNK *func_00009980(void) {
     return &D_0000EC20;
