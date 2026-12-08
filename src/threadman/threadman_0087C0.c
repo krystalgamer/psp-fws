@@ -1058,7 +1058,42 @@ s32 func_0000BDC8(u32 *clock, void *handler, void *arg) {
     return cb->uid;
 }
 
+#if FW_VERSION == 100
+s32 func_0000BEBC(SceUID uid, s32 remaining_i) {
+    SceSysmemUidCB *cb;
+    SceTimer *timer;
+    SceKernelSysClock tmp;
+
+    if (sceKernelGetUIDcontrolBlockWithType(uid, g_threadmanInfo.uidDelayType, &cb) != 0) {
+        return -1;
+    }
+    timer = UID_CB_TO_DATA(cb, g_threadmanInfo.uidTimerType, SceTimer);
+    if (remaining_i == 0)
+        goto unlink;
+    {
+        u64 now = func_0000B634();
+        s64 diff = (s64)(((u64)timer->time.hi << 32) + timer->time.low) - (s64)now;
+        if (diff < 0) {
+            diff = 0;
+        }
+        u64ToSysClock(&tmp, diff);
+        sceKernelSysClock2USec(&tmp, NULL, (u32 *)remaining_i);
+    }
+unlink:
+    {
+        SceTimer *next = timer->next;
+        next->prev = timer->prev;
+        timer->prev->next = next;
+        timer->prev = timer;
+        timer->next = timer;
+    }
+    func_0000C048(cb);
+    timerUpdate();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman_0087C0", func_0000BEBC);
+#endif
 
 SceSysmemUidCB *func_0000BFC0(void) {
     SceSysmemUidCB *uid;
