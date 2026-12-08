@@ -1,3 +1,4 @@
+/* cflags[100]: -O2 -fno-merge-constants */
 /* lang: c++ */
 #include "common.h"
 #include "paf_decls.h"
@@ -641,7 +642,32 @@ INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000EB2C4);
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000EB3C4);
 #endif
 
+#if FW_VERSION == 100
+struct W_EB508 { void **vt; };
+struct Obj_EB508 {
+    u8 pad[0x360];
+    s32 flags;
+    u8 pad364[0x6FC - 0x364];
+    W_EB508 *w6FC;
+};
+struct V4_EB508 {
+    float x, y, z, w;
+    V4_EB508(float _x, float _y, float _z, float _w) : x(_x), y(_y), z(_z), w(_w) {}
+};
+void func_000EB508(s32 p) {
+    Obj_EB508 *self = (Obj_EB508 *)p;
+    float z = 0.0f;
+    V4_EB508 v(z, 6.0f, z, 1.0f);
+    if (self->flags & 1) {
+        v.x = z - 20.0f;
+    } else if (self->flags & 2) {
+        v.x = 20.0f;
+    }
+    ((void (*)(W_EB508 *, s32, const V4_EB508 &))self->w6FC->vt[0x74 / 4])(self->w6FC, 0x10, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000EB508);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_00092C78);

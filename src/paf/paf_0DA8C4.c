@@ -1896,7 +1896,44 @@ int paf::PhInfoList::SetItemNum(int n) {
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf10PhInfoList10SetItemNumEi);
 #else
+#if FW_VERSION == 100
+extern "C" void func_000E0E78(char *);
+struct Obj_86428 {
+    u8 pad[0x324];
+    float page;
+    u8 pad328[8];
+    u8 enabled;
+    u8 pad331;
+    u8 unk332;
+    u8 pad333[5];
+    float maxVal;
+    float cur;
+    float target;
+    u8 pad344[0x35C - 0x344];
+    void *unk35C;
+};
+extern "C" s32 func_00086428(Obj_86428 *self, float val) {
+    if (!self->enabled) return -1;
+    if (val < 0.0f) {
+        val = 0.0f;
+    } else {
+        float lim = self->maxVal - self->page;
+        if (lim < val) val = lim;
+    }
+    ((paf::PhHandler *)self)->KillTimerCB(0x1000009);
+    self->unk332 = 0;
+    self->cur = val;
+    self->target = val;
+    ((void (*)(void *))func_00086FB8)(self);
+    ((void (*)(void *))func_000E0E78)(self);
+    if (self->unk35C != 0) {
+        ((void (*)(void *, float))func_000935D8)(self->unk35C, val);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00086428);
+#endif
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DFEEC);
@@ -2771,7 +2808,33 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E23F8);
 #if FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00088CB4);
 
+#if FW_VERSION == 100
+struct W_88DAC {
+    void **vt;
+    u8 pad[0x1FA];
+    u8 b1FE;
+    u8 b1FF;
+};
+struct Obj_88DAC {
+    u8 pad[0x388];
+    W_88DAC *w388;
+};
+extern "C" void func_00088DAC(void *a0, paf::PhEvent *ev, Obj_88DAC *obj) {
+    if (((s32 (*)(void *))func_000E2B10)(obj) == 0) {
+        W_88DAC *w = obj->w388;
+        w->b1FE = 0;
+        w->b1FF = 0;
+        ((paf::PhWidget *)w)->UpdateCameras();
+        vec4 v;
+        v.x = 1.0f; v.y = 1.0f; v.z = 1.0f; v.w = 0.0f;
+        W_88DAC *w2 = obj->w388;
+        ((void (*)(W_88DAC *, s32, float, s32, const vec4 &, float))w2->vt[0xC4 / 4])(w2, 0x1000002, 100.0f, 0, v, v.w);
+        ((paf::PhHandler *)obj)->DoCallBack(0x20002, ev);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00088DAC);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -2843,7 +2906,29 @@ void func_000E3164(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #if FW_VERSION < 270
+#if FW_VERSION == 100
+struct V4_890E8 {
+    float x, y, z, w;
+    inline void set(float _x, float _y, float _z, float _w) { x = _x; y = _y; z = _z; w = _w; }
+};
+extern "C" {
+extern V4_890E8 D_00139860;
+extern V4_890E8 D_00139870;
+extern V4_890E8 D_00139880;
+extern V4_890E8 D_00139890;
+extern const float D_0019A2A0;
+}
+void func_000890E8(s32 a0, s32 a1) {
+    if (a1 == 0xFFFF && a0 == 1) {
+        D_00139860.set(243.3600159f, 20.28000069f, 0.0f, 0.0f);
+        D_00139870.set(101.4000015f, 6.0f, 0.0f, 1.0f);
+        D_00139880.set(D_0019A2A0, 20.28000069f, 0.0f, 0.0f);
+        D_00139890.set(0.0f, 6.0f, 0.0f, 1.0f);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000890E8);
+#endif
 
 void func_00089198(void) {
     func_000890E8(1, 0xFFFF);

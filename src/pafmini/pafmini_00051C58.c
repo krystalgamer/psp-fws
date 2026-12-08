@@ -501,7 +501,47 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget6LookAtEPS0_RK4vec4
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00053FF8);
 
+#if FW_VERSION == 100
+struct ChIt_54270 {
+    void **p;
+    u8 pad[0xC];
+    ChIt_54270() {}
+    ChIt_54270(void **x) : p(x) {}
+    ChIt_54270(const ChIt_54270 &o) : p(o.p) {}
+    ChIt_54270 operator++(int) { ChIt_54270 t(*this); p++; return t; }
+    bool operator!=(const ChIt_54270 &o) const { return p != o.p; }
+    void *operator*() const { return *p; }
+};
+struct ChVec_54270 {
+    void **data;
+    s32 count;
+    ChIt_54270 begin() const { return ChIt_54270(data); }
+    ChIt_54270 end() const { return ChIt_54270(data + count); }
+};
+struct W_54270 {
+    u8 pad[0x1D8];
+    ChVec_54270 children;
+    u8 pad1E0[0x204 - 0x1E0];
+    s32 flags;
+};
+void func_00054270(void *p, s32 flag) {
+    W_54270 *self = (W_54270 *)p;
+    if (flag & self->flags) return;
+    if (flag == 1) {
+        self->flags |= 1;
+        func_00054270(self, 2);
+    } else if (flag == 2) {
+        self->flags |= 2;
+        ChIt_54270 it = self->children.begin();
+        while (it != self->children.end()) {
+            func_00054270(*it, 2);
+            it++;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00054270);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00054334);
 
@@ -2796,7 +2836,43 @@ int paf::PhInfoList::SetItemNum(int n) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct Obj_7236C {
+    u8 pad[0x324];
+    float page;
+    u8 pad328[8];
+    u8 enabled;
+    u8 pad331;
+    u8 unk332;
+    u8 pad333[5];
+    float maxVal;
+    float cur;
+    float target;
+    u8 pad344[0x35C - 0x344];
+    void *unk35C;
+};
+s32 func_0007236C(Obj_7236C *self, float val) {
+    if (!self->enabled) return -1;
+    if (val < 0.0f) {
+        val = 0.0f;
+    } else {
+        float lim = self->maxVal - self->page;
+        if (lim < val) val = lim;
+    }
+    ((paf::PhHandler *)self)->KillTimerCB(0x1000009);
+    self->unk332 = 0;
+    self->cur = val;
+    self->target = val;
+    ((void (*)(void *))func_00072EFC)(self);
+    ((void (*)(void *))func_0005A2DC)(self);
+    if (self->unk35C != 0) {
+        ((void (*)(void *, float))func_0007F134)(self->unk35C, val);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0007236C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00059350);
 
@@ -3447,7 +3523,33 @@ void func_0005C260(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00074BF8);
 
+#if FW_VERSION == 100
+struct W_74CF0 {
+    void **vt;
+    u8 pad[0x1FA];
+    u8 b1FE;
+    u8 b1FF;
+};
+struct Obj_74CF0 {
+    u8 pad[0x388];
+    W_74CF0 *w388;
+};
+extern "C" void func_00074CF0(void *a0, paf::PhEvent *ev, Obj_74CF0 *obj) {
+    if (((s32 (*)(void *))func_0005BF74)(obj) == 0) {
+        W_74CF0 *w = obj->w388;
+        w->b1FE = 0;
+        w->b1FF = 0;
+        ((paf::PhWidget *)w)->UpdateCameras();
+        vec4 v;
+        v.x = 1.0f; v.y = 1.0f; v.z = 1.0f; v.w = 0.0f;
+        W_74CF0 *w2 = obj->w388;
+        ((void (*)(W_74CF0 *, s32, float, s32, const vec4 &, float))w2->vt[0xC4 / 4])(w2, 0x1000002, 100.0f, 0, v, v.w);
+        ((paf::PhHandler *)obj)->DoCallBack(0x20002, ev);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00074CF0);
+#endif
 
 void func_0005C33C(s32 arg0, s32 arg1, s32 arg2) {
     ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x20003, (paf::PhEvent*) (arg1));
@@ -3503,7 +3605,29 @@ void func_0005C5C8(s32 arg0, s32 arg1, s32 arg2) {
     ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80008, (paf::PhEvent*) (arg1));
 }
 
+#if FW_VERSION == 100
+struct V4_7502C {
+    float x, y, z, w;
+    inline void set(float _x, float _y, float _z, float _w) { x = _x; y = _y; z = _z; w = _w; }
+};
+extern "C" {
+extern V4_7502C D_0010FAD0;
+extern V4_7502C D_0010FAE0;
+extern V4_7502C D_0010FAF0;
+extern V4_7502C D_0010FB00;
+extern const float D_001054F4;
+}
+void func_0007502C(s32 a0, s32 a1) {
+    if (a1 == 0xFFFF && a0 == 1) {
+        D_0010FAD0.set(243.3600159f, 20.28000069f, 0.0f, 0.0f);
+        D_0010FAE0.set(101.4000015f, 6.0f, 0.0f, 1.0f);
+        D_0010FAF0.set(D_001054F4, 20.28000069f, 0.0f, 0.0f);
+        D_0010FB00.set(0.0f, 6.0f, 0.0f, 1.0f);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0007502C);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_001054F4);
 

@@ -1,3 +1,5 @@
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -fno-merge-constants */
 /* lang: c++ */
 /* cflags: -O2 -fno-merge-constants */
 #include "common.h"
@@ -409,7 +411,11 @@ void paf::PhWidget::SetPos_ontimer(vec4 const &pos, paf::PhWidget *rel) {
     } else {
         *(vec4 *) ((u8 *) this + 0x220) = pos;
     }
+#if FW_VERSION == 100
+    func_000D89B0((void *) this, 1);
+#else
     func_000D89B0((s32) this, 1);
+#endif
 }
 
 #if FW_VERSION == 100
@@ -461,7 +467,7 @@ void paf::PhWidget::SetScale_ontimer(vec4 const& cxxp1) {
     arg0->unk234 = (s32) arg1->unk4;
     arg0->unk238 = (s32) arg1->unk8;
     arg0->unk23C = (s32) arg1->unkC;
-    func_000D89B0((s32) arg0, 1);
+    func_000D89B0((void *) arg0, 1);
 }
 
 void paf::PhWidget::SetSize_ontimer(vec4 const &size) {
@@ -573,7 +579,7 @@ void paf::PhWidget::LookAt(paf::PhWidget *target, vec4 const &offset, paf::PhWid
     vec4 r = func_00118E14(func_00118D84(u, fn));
     vec4 uu = func_00118D84(fn, r);
     *(vec4 *) ((u8 *) this + 0x240) = func_0011B674(LookMat(r, uu, fn, vec4(0.0f, 0.0f, 0.0f, 1.0f)));
-    func_000D89B0((s32) this, 1);
+    func_000D89B0((void *) this, 1);
     KillTimerCB(0x1000006);
 }
 #else
@@ -582,7 +588,47 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget6LookAtEPS0_RK4vec4S1_S4_
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D8738);
 
+#if FW_VERSION == 100
+struct ChIt_D89B0 {
+    void **p;
+    u8 pad[0xC];
+    ChIt_D89B0() {}
+    ChIt_D89B0(void **x) : p(x) {}
+    ChIt_D89B0(const ChIt_D89B0 &o) : p(o.p) {}
+    ChIt_D89B0 operator++(int) { ChIt_D89B0 t(*this); p++; return t; }
+    bool operator!=(const ChIt_D89B0 &o) const { return p != o.p; }
+    void *operator*() const { return *p; }
+};
+struct ChVec_D89B0 {
+    void **data;
+    s32 count;
+    ChIt_D89B0 begin() const { return ChIt_D89B0(data); }
+    ChIt_D89B0 end() const { return ChIt_D89B0(data + count); }
+};
+struct W_D89B0 {
+    u8 pad[0x1D8];
+    ChVec_D89B0 children;
+    u8 pad1E0[0x204 - 0x1E0];
+    s32 flags;
+};
+void func_000D89B0(void *p, s32 flag) {
+    W_D89B0 *self = (W_D89B0 *)p;
+    if (flag & self->flags) return;
+    if (flag == 1) {
+        self->flags |= 1;
+        func_000D89B0(self, 2);
+    } else if (flag == 2) {
+        self->flags |= 2;
+        ChIt_D89B0 it = self->children.begin();
+        while (it != self->children.end()) {
+            func_000D89B0(*it, 2);
+            it++;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D89B0);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D8A74);
 

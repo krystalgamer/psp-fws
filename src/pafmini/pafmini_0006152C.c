@@ -1,3 +1,4 @@
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -386,7 +387,32 @@ INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_0007BACC);
 
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_0007BBD4);
 
+#if FW_VERSION == 100
+struct W_63994 { void **vt; };
+struct Obj_63994 {
+    u8 pad[0x360];
+    s32 flags;
+    u8 pad364[0x6FC - 0x364];
+    W_63994 *w6FC;
+};
+struct V4_63994 {
+    float x, y, z, w;
+    V4_63994(float _x, float _y, float _z, float _w) : x(_x), y(_y), z(_z), w(_w) {}
+};
+void func_00063994(void *p) {
+    Obj_63994 *self = (Obj_63994 *)p;
+    float z = 0.0f;
+    V4_63994 v(z, 6.0f, z, 1.0f);
+    if (self->flags & 1) {
+        v.x = z - 20.0f;
+    } else if (self->flags & 2) {
+        v.x = 20.0f;
+    }
+    ((void (*)(W_63994 *, s32, const V4_63994 &))self->w6FC->vt[0x74 / 4])(self->w6FC, 0x10, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_00063994);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_0007BD40);
 
