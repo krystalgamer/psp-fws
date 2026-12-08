@@ -1636,7 +1636,52 @@ INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_000D8258);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_000D8264);
 
+#if FW_VERSION == 100
+extern "C" s32 func_0003EC3C(void *);
+extern "C" void func_0008ED1C(void *);
+extern "C" void func_000F6ED4(s32, s32, s32, s32);
+extern "C" void sceGuOffset(s32, s32);
+extern "C" void sceGuViewport(s32, s32, s32, s32);
+extern "C" void sceGuDepthRange(s32, s32);
+extern "C" void sceGuClearDepth(s32);
+extern "C" void sceGuClearStencil(s32);
+extern "C" void sceGuClearColor(u32);
+extern "C" void sceGuClear(s32);
+struct Surf_56764 { void **vt; };
+struct Obj_56764 {
+    u8 pad0[0x10];
+    float r, g, b, a;
+    s32 pad20;
+    s32 x, y, w, h;
+    Surf_56764 *surf;
+    u32 flags38;
+};
+extern "C" s32 func_00056764(Obj_56764 *self) {
+    if (self->surf == 0) return 0;
+    if (func_0003EC3C(&self->surf) != 0) {
+        func_0008ED1C(self->surf);
+        ((void (*)(Surf_56764 *))self->surf->vt[2])(self->surf);
+        sceGuOffset(self->x + 0x710, self->y + 0x778);
+        sceGuViewport(0x800, 0x800, self->w, self->h);
+        sceGuDepthRange(0xC350, 0x2710);
+        func_000F6ED4(self->x, self->y, self->w, self->h);
+        ((void (*)(s32))sceGuEnable)(2);
+    }
+    sceGuClearDepth(0);
+    sceGuClearStencil(0);
+    u32 col = (s32)(self->r * 255.0f);
+    col |= ((s32)(self->g * 255.0f) << 8);
+    col |= ((s32)(self->b * 255.0f) << 16);
+    col |= ((s32)(self->a * 255.0f) << 24);
+    sceGuClearColor(col);
+    if (self->flags38 & 4) {
+        sceGuClear(7);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056764);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006D5D4);
 
@@ -2387,7 +2432,50 @@ INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_0010522C);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_00105230);
 
+#if FW_VERSION == 100
+extern "C" s32 func_0006F998(void *, s32, s32);
+struct Obj_6F864 {
+    u8 pad0[0x360];
+    s32 dirty360;
+    u8 pad364[0x18];
+    u16 year37C;
+    u8 month37E;
+    u8 day37F;
+    u8 hour380;
+    u8 min381;
+    u8 sec382;
+};
+extern "C" s32 func_0006F864(void *self_) {
+    Obj_6F864 *self = (Obj_6F864 *)self_;
+    s32 ret = 1;
+    if (self->year37C < 2000) {
+        self->year37C = 2000;
+        ret = 2;
+    } else if (self->year37C >= 2100) {
+        self->year37C = 2000;
+        ret = 2;
+    }
+    if (self->month37E >= 13) {
+        self->month37E = 12;
+        ret = 2;
+    } else if (self->month37E == 0) {
+        self->month37E = 1;
+        ret = 2;
+    }
+    s32 max_day = func_0006F998(self, self->year37C, self->month37E);
+    if (self->day37F > max_day) {
+        self->day37F = max_day;
+        ret = 2;
+    }
+    if (self->hour380 >= 24) { self->hour380 = 23; ret = 2; }
+    if (self->min381 >= 60) { self->min381 = 59; ret = 2; }
+    if (self->sec382 >= 60) { self->sec382 = 59; ret = 2; }
+    self->dirty360 = 1;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006F864);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0006F998(void *a0, s32 year, s32 month);
@@ -2565,7 +2653,53 @@ void func_00070260(s32 arg0) {
     ((paf::PhWidget *) (arg0))->paf::PhWidget::UpdateState();
 }
 
+#if FW_VERSION == 100
+struct Obj_7028C {
+    u8 pad0[0x330];
+    s32 flag330;
+    u8 pad334[0x24];
+    s32 mode358;
+    s32 f35C;
+    s32 dirty360;
+    u8 pad364[0x18];
+    u16 year37C;
+    u8 month37E;
+    u8 day37F;
+    u8 hour380;
+    u8 min381;
+    u8 sec382;
+    u8 pad383[0x59];
+    paf::PhSpin *spins[6];
+    paf::PhSpin *ampm3F4;
+};
+extern "C" s32 func_0007028C(int self_) {
+    Obj_7028C *self = (Obj_7028C *)self_;
+    if (self->dirty360 == 0) return 0;
+    if (self->flag330 == 0) return -1;
+    if (self->f35C != 0) return -1;
+    self->spins[0]->SetSelected(self->year37C);
+    self->spins[1]->SetSelected(self->month37E);
+    self->spins[2]->SetSelected(self->day37F);
+    u8 h0 = self->hour380;
+    s32 hour = h0;
+    if (self->mode358 == 2) {
+        hour = hour % 12;
+        if (hour == 0) hour = 12;
+        if ((u32)h0 / 12 != 0) {
+            self->ampm3F4->SetSelected(0);
+        } else {
+            self->ampm3F4->SetSelected(1);
+        }
+    }
+    self->spins[3]->SetSelected(hour);
+    self->spins[4]->SetSelected(self->min381);
+    self->spins[5]->SetSelected(self->sec382);
+    self->dirty360 = 0;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0007028C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000703AC);
 
@@ -2932,7 +3066,43 @@ Class_000D8450::~Class_000D8450() {
     func_00073454((s32) ((u8 *) (u8 *) this + 0x360));
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00059350(void *, float);
+struct Ev_57C30 {
+    s32 f0;
+    u16 type4;
+    u16 pad6;
+    u32 key8;
+};
+struct Obj_57C30 : public paf::PhHandler {
+    u8 pad_o[0x324 - sizeof(paf::PhHandler)];
+    float f324;
+    u8 pad328[0x10];
+    float f338;
+    float f33C;
+    float f340;
+};
+extern "C" s32 func_00057C30(Obj_57C30 *self, Ev_57C30 *ev) {
+    self->paf::PhHandler::HandleKeycodeEvent((paf::PhEvent *)ev);
+    if (ev->type4 == 0x11) {
+        u32 key = ev->key8;
+        switch (key & 0xFF) {
+        case 1:
+            if (self->f340 > 0.0f) func_00059350(self, self->f340 - 12.0f);
+            break;
+        case 2:
+            if (self->f340 < self->f338 - self->f324) func_00059350(self, self->f340 + 12.0f);
+            break;
+        case 0x1B:
+            if (((key >> 8) & 0x80) == 0) self->DoCallBack(0x80001, (paf::PhEvent *)ev);
+            break;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00057C30);
+#endif
 
 extern "C" void func_00057D80(char *t, s32 ***c);
 
@@ -3246,13 +3416,104 @@ s32 func_0007236C(Obj_7236C *self, float val) {
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0007236C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0005A5EC(char *self, char *p);
+extern "C" void func_000679A4(void *, float, float, s32);
+struct Obj_59350 {
+    u8 pad0[0x324];
+    float f324;
+    u8 pad328[8];
+    u8 flag330;
+    u8 pad331;
+    u8 flag332;
+    u8 pad333;
+    s32 pad334;
+    float f338;
+    float f33C;
+    float f340;
+    float f344;
+    float f348;
+    u8 pad34C[0x10];
+    void *bar35C;
+};
+extern "C" s32 func_00059350(void *self_, float y) {
+    Obj_59350 *self = (Obj_59350 *)self_;
+    if (self->flag330 == 0) return -1;
+    if (y < 6.0f) {
+        y = 0.0f;
+    } else if (self->f338 - self->f324 - 6.0f < y) {
+        y = self->f338 - self->f324;
+    }
+    self->f348 = y;
+    self->f340 = y;
+    self->flag332 = 1;
+    self->f344 = self->f33C;
+    scePaf_DDA68BE8(self, 0x1000009, 200.0f, 0.0f, 0, (void *)func_0005A5EC, 0);
+    if (self->bar35C != 0) {
+        func_000679A4(self->bar35C, y, 200.0f, 0);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00059350);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00059600);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005976C);
 
+#if FW_VERSION == 100
+extern "C" void func_0005AB94(void *);
+struct Row_59AB4 {
+    paf::PhWidget **data;
+    u32 count;
+    s32 pad8, padC;
+    Row_59AB4(Row_59AB4 &o) { func_0005AC54(this, &o); }
+    ~Row_59AB4() { func_0005AB94(this); }
+    paf::PhWidget **begin() { return data; }
+    paf::PhWidget *&operator[](u32 j) { return *(begin() + j); }
+};
+struct Rows_59AB4 {
+    Row_59AB4 *data;
+    u32 count;
+    s32 pad8, padC;
+    u32 size() const { return count; }
+    Row_59AB4 &back() { return data[size() - 1]; }
+    void pop_back() { func_0005ACE4((Unk_func_0005ACE4_0 *)this); }
+};
+struct Item_59AB4 { u32 idx; s32 b, c; };
+struct Items_59AB4 {
+    Item_59AB4 *data;
+    u32 count;
+    s32 pad8, padC;
+    u32 size() const { return count; }
+    Item_59AB4 &back() { return data[size() - 1]; }
+    void pop_back() { func_0005AD50((Unk_func_0005AD50_0 *)this); }
+};
+struct Obj_59AB4 {
+    u8 pad0[0x360];
+    Items_59AB4 items;
+    Rows_59AB4 rows;
+};
+extern "C" void func_00059AB4(void *self_, int count) {
+    Obj_59AB4 *self = (Obj_59AB4 *)self_;
+    for (s32 i = 0; i < count; i++) {
+        Row_59AB4 row = self->rows.back();
+        for (s32 j = 0; j < 2; j++) {
+            row[j]->DestroyWidget();
+        }
+        self->rows.pop_back();
+    }
+    func_00069C78((s32)self);
+    while (self->items.size() != 0) {
+        Item_59AB4 item = self->items.back();
+        if (item.idx < self->rows.size()) break;
+        self->items.pop_back();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00059AB4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00072B0C);
 
@@ -3913,7 +4174,22 @@ void func_0005C260(s32 arg0, s32 arg1, s32 arg2) {
     ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80007, (paf::PhEvent*) (arg1));
 }
 
+#if FW_VERSION == 100
+extern "C" void func_00074BF8(void *a0, paf::PhEvent *ev, paf::PhHandler *self) {
+    if (func_0005BF74((Unk_func_0005BF74_0 *)self) != 0) return;
+    paf::PhWidget *w = *(paf::PhWidget **)((char *)self + 0x388);
+    w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    w->KillTimerCB(0x1000002);
+    (*(paf::PhWidget **)((char *)self + 0x388))->SetAnim(0x1000002, 600.0f, 0.0f, 0x400, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    paf::PhWidget *w2 = *(paf::PhWidget **)((char *)self + 0x388);
+    *((u8 *)w2 + 0x1FE) = 1;
+    *((u8 *)w2 + 0x1FF) = 1;
+    w2->UpdateCameras();
+    self->DoCallBack(0x20001, ev);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00074BF8);
+#endif
 
 #if FW_VERSION == 100
 struct W_74CF0 {
