@@ -150,7 +150,44 @@ void func_0000F0FC(s32 arg0) {
     } while (var_a1 < 0xC);
 }
 
+#if FW_VERSION == 100
+s32 func_0000F120(LFlashDev *dev) {
+    s32 ret;
+    s32 i;
+
+    if (dev->unk1B4 != 0) {
+        dev->unk1B4++;
+        return 0;
+    }
+    ret = func_0000C8B0(dev);
+    if (ret < 0) {
+        Kprintf("lflash.c:%s:LFlashMount failed\n", "BootSequence");
+        return ret;
+    }
+    D_000165EC = 0;
+    D_0001BD10[0].next = NULL;
+    for (i = 1; i < 0x1000; i++) {
+        D_0001BD10[i].next = &D_0001BD10[i - 1];
+    }
+    D_000165EC = 0xFFF;
+    D_000165E8 = &D_0001BD10[0xFFF];
+    func_0000D5B4();
+    ret = func_0000C66C(dev);
+    if (ret != 0) {
+        Kprintf("lflash.c:%s:fail generate LPTable, result=%d\n", "BootSequence", ret);
+        return ret;
+    }
+    ret = func_0000C7A4(dev);
+    if (ret != 0) {
+        Kprintf("lflash.c:%s:fail LogicalAddressConfirm, result=%d\n", "BootSequence", ret);
+        return ret;
+    }
+    dev->unk1B4++;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti_00D728", func_0000F120);
+#endif
 
 s32 func_0000F23C(LFlashSegment *seg, u32 idx) {
     u16 i;
