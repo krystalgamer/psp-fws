@@ -349,7 +349,30 @@ extern "C" int func_0002E75C(PSJSContext *ctx, PSJSValue *self, int, int, int, P
     return 1;
 }
 
+#if FW_VERSION == 100
+extern "C" u16 func_00031300(PSJSValue *);
+extern "C" void func_0002EE30(psjsstring *, const u16 *, s32);
+extern "C" s32 func_0002E8A0(const PSJSContext &ctx, s32 a1, s32 a2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
+    u16 *buf = (u16 *) PSJS_Malloc(argc * 2 + 2);
+    if (buf != 0) {
+        for (s32 i = 0; i < argc; i++) {
+            buf[i] = func_00031300(&argv[i]);
+        }
+        buf[argc] = 0;
+    }
+    {
+        psjsstring s;
+        func_0002EE30(&s, buf, argc);
+        *ret = PSJSValueImpl::NewFromPool(ctx, s);
+    }
+    if (buf != 0) {
+        PSJS_Free(buf);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002E8A0);
+#endif
 
 extern M2C_UNK D_000FF168;
 

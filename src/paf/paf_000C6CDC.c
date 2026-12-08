@@ -121,7 +121,37 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", sceCccEncodeUTF16);
 
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", sceCccDecodeUTF8);
 
+#if FW_VERSION == 100
+extern "C" void func_000C6F80(u8 **str, u32 c) {
+    u8 *p;
+    u32 ok = ((s32 (*)(u32)) func_000C6CDC)(c);
+    p = *str;
+    if (ok == 0) {
+        c = D_0013BAB8;
+    }
+    if (c < 0x80) {
+        *p++ = c;
+    } else {
+        u32 limit = 0x800;
+        s32 n = 1;
+        while (c >= limit) {
+            limit <<= 5;
+            n++;
+        }
+        p += n + 1;
+        u8 mask = (1 << (7 - n)) - 1;
+        u8 *q = p;
+        while (n-- != 0) {
+            *--q = (c & 0x3F) | 0x80;
+            c >>= 6;
+        }
+        q[-1] = (~mask) | (c & (mask >> 1));
+    }
+    *str = p;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C6F80);
+#endif
 #endif
 
 #if FW_VERSION >= 200
