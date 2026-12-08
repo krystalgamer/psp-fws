@@ -74,7 +74,23 @@ void func_000001C8(void) {
 INCLUDE_ASM("nonmatchings/umdman", func_000001C8);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_00000270(void) {
+    if (sceKernelDipswAll() & 0x10000) {
+        sceUmd_F6AC1DBA(func_00001E70, NULL);
+        sceUmdRegisterActivateDVDCallBack(func_000027F4, NULL);
+    } else {
+        sceUmdRegisterGetUMDInfoCallBack(sceUmdManGetDiscInfo, &D_0000EA40);
+    }
+    sceAta_driver_638EEA14(func_0000222C);
+    sceUmdRegisterGetUMDPowerOnOffCallBack(sceUmdManGetPower, NULL);
+    sceUmdRegisterPowerOnOffUMDCallBack(sceUmdManPowerOnOff, NULL);
+    D_0000E960 = sceUmdRegisterInsertEjectUMDCallBack(sceUmdManInsertEjectMedia, NULL);
+    D_0000E980 = sceUmdRegisterSuspendResumeUMDCallBack(func_00001D04, &D_0000EA50, 0x10000);
+    D_0000E970 = sceUmdRegisterSuspendResumeUMDCallBack(func_00001D04, &D_0000EA50, 0x20000);
+    return 0;
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", func_00000270);
 #endif
 
@@ -9077,7 +9093,28 @@ INCLUDE_ASM("nonmatchings/umdman", func_00009840);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/umdman", func_0000BAE8);
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000BC1C);
+s32 func_0000BC1C(SceUmdDrive *drive, void *arg1, u32 expected) {
+    u8 cmd[0x10];
+    u8 resp[0x10];
+
+    if (drive == NULL || arg1 == NULL) {
+        return 0x80010016;
+    }
+    while (sceUmdExecStartStopUnitCmd(drive, arg1) != 0) {
+        sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+        sceKernelDelayThread(1000);
+    }
+    cmd[3] = 1;
+    *(u16 *)&cmd[0] = 8;
+    cmd[2] = 4;
+    for (;;) {
+        if (sceUmdExecGetEventStatusCmd(drive, cmd, resp) == 0 && (resp[4] & 0xF) == 1 && resp[5] == expected) {
+            return 0;
+        }
+        sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+        sceKernelDelayThread(1000);
+    }
+}
 #endif
 
 #if FW_VERSION >= 201
