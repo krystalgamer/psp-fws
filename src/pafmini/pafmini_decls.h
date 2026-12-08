@@ -3566,6 +3566,7 @@ public:
     s32 WidgetType();
     s32 GetTime(datetime_t &);
     s32 SetTime(datetime_t const &);
+    int SetDateFormat(int);
 #else
     struct datetime_t { s16 year, month, day, hour; };
     s32 WidgetType();

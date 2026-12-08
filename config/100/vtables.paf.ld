@@ -168,3 +168,7 @@ _ZN17PhWidget_SceneBasC2EPvS0_ = _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE;
 _ZN12Sub_Scene550C1ERK14Alloc_Scene550 = func_000EF250;
 func_000EE994 = _ZN12PhScene_CtorC2EPvS0_;
 _ZN3paf7PhSceneC1EPNS_8PhWidgetEPNS_8PhAppearE = _ZN12PhScene_CtorC1EPvS0_;
+__extendsfdf2 = func_0014D504;
+__muldf3 = func_0016B52C;
+__subdf3 = func_0016B450;
+__truncdfsf2 = func_0014D564;

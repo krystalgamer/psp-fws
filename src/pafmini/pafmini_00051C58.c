@@ -137,7 +137,25 @@ int paf::PhWidget::RemoveChild(int idx) {
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget11RemoveChildEi);
 #endif
 
+#if FW_VERSION == 100
+static inline ChildIt_RC erase_val_RC(ChildVec_RC *v, ChildIt_RC pos) {
+    return func_00040920(v, pos, pos + 1);
+}
+
+int paf::PhWidget::RemoveChild(const paf::PhWidget *child) {
+    PhW_RC *w = (PhW_RC *) this;
+    for (ChildIt_RC it = w->children.begin(); it != w->children.end(); it++) {
+        if (*it == child) {
+            erase_val_RC(&w->children, it);
+            UpdateCameras();
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget11RemoveChildEPKS0_);
+#endif
 
 void paf::PhWidget::RegistChild(paf::PhWidget *child) {
     func_00040A0C((u8 *) this + 0x1D8, &child);
@@ -367,7 +385,54 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget14SetRot_ontimerERK
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000539F8);
 
+#if FW_VERSION == 100
+extern "C" void func_0008A400(vec4 *, void *);
+extern "C" void func_0008CDB4(vec4 *, vec4 *, void *);
+extern "C" void func_0008D608(void *, void *);
+extern "C" void func_0008D4A4(void *, void *);
+
+static inline vec4 qmul_6A7A0(const vec4 &a, const vec4 &b) {
+    vec4 r;
+    func_0008CDB4(&r, (vec4 *)&a, (void *)&b);
+    return r;
+}
+
+vec4 paf::PhWidget::GetRot(paf::PhWidget *ref, const vec4 &v, int mode) {
+    vec4 res;
+    if (ref != 0) {
+        func_00054334(this);
+        func_00054334(ref);
+        vec4 qref;
+        func_0008A400(&qref, (char *)ref + 0x250);
+        qref.w = -qref.w;
+        switch (mode) {
+        case 1: {
+            vec4 q = qmul_6A7A0(qref, *(vec4 *)((char *)this + 0x250));
+            func_0008D4A4(&res, &q);
+            return res;
+        }
+        case 0:
+        default: {
+            vec4 q = qmul_6A7A0(qref, *(vec4 *)((char *)this + 0x250));
+            func_0008D608(&res, &q);
+            return res;
+        }
+        }
+    } else {
+        switch (mode) {
+        case 1:
+            func_0008D4A4(&res, (char *)this + 0x240);
+            return res;
+        case 0:
+        default:
+            func_0008D608(&res, (char *)this + 0x240);
+            return res;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget6GetRotEPS0_RK4vec4i);
+#endif
 
 #if FW_VERSION == 100
 struct Obj53B60 { u8 pad[0x240]; vec4 f240; u8 f250[0x40]; };

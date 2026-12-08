@@ -186,6 +186,9 @@ public:
     int GetStyle(int, int, vec4&);
     void SetPos_ontimer(vec4 const&, paf::PhWidget*);
     void SetRot_ontimer(vec4 const&, paf::PhWidget*, int);
+#if FW_VERSION == 100
+    vec4 GetRot(paf::PhWidget*, vec4 const&, int);
+#endif
     int ReorderChildren(const PhWidget *child, const PhWidget *before, int a);
     vec4 GetPos(paf::PhWidget*, vec4 const&);
     int ShowFade(float, bool, int);
@@ -196,7 +199,11 @@ public:
     void StartAnim(bool);
     int HideFade(float, bool, int);
     int RemoveChild(int);
+#if FW_VERSION == 100
+    int RemoveChild(const PhWidget*);
+#else
     void RemoveChild(const PhWidget*);
+#endif
     int SetTimeout(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
     int SetInterval(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
 #if FW_VERSION == 100   /* derived classes declare their members after 0x330 */
@@ -320,7 +327,11 @@ public:
     struct SpaceInfo {
         u8 unk0[0x10];              /* size not verified (<= 0x10: common_gui 1.00) */
     };
+#if FW_VERSION == 100
+    void GetSpaceInfo(SpaceInfo *info);
+#else
     int GetSpaceInfo(SpaceInfo *info);
+#endif
     enum SoundType { };
     enum ButtonType { };
     struct ButtonInfo;
