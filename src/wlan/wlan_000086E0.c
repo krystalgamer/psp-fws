@@ -1052,7 +1052,32 @@ INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000FBC4);
 
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000CFD0);
 
+#if FW_VERSION == 100
+typedef struct __attribute__((packed)) {
+    u16 cmd;
+    u16 len;
+    u16 seq;
+    u16 res;
+    u16 param;
+} WlanCmdHdr;
+
+s32 func_0000FF9C(void *dev)
+{
+    void *ctx = M2C_FIELD(M2C_FIELD(dev, void **, 0x7C), void **, 0x40);
+    WlanCmdHdr *hdr = (WlanCmdHdr *)((u8 *)ctx + 4);
+
+    sceKernelWaitSema(M2C_FIELD(ctx, s32 *, 0), 1, NULL);
+    memset(hdr, 0, 8);
+    hdr->cmd = 0x40;
+    hdr->len = 8;
+    hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
+    func_0000B194(hdr, 8);
+    func_0000C488(dev, hdr, 8);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000FF9C);
+#endif
 
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_00010068);
 
@@ -1072,14 +1097,6 @@ INCLUDE_ASM("nonmatchings/wlan_000086E0", func_000105B0);
 #endif
 
 #if FW_VERSION == 100
-typedef struct __attribute__((packed)) {
-    u16 cmd;
-    u16 len;
-    u16 seq;
-    u16 res;
-    u16 param;
-} WlanCmdHdr;
-
 typedef struct __attribute__((packed)) {
     u16 cmd;
     u16 len;
@@ -1143,9 +1160,25 @@ s32 func_00010A20(void *dev, u32 arg1)
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_00010A20);
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/wlan_000086E0", func_00010B08);
+#if FW_VERSION == 100
+s32 func_00010B08(void *dev)
+{
+    void *ctx = M2C_FIELD(M2C_FIELD(dev, void **, 0x7C), void **, 0x40);
+    WlanCmdHdr *hdr = (WlanCmdHdr *)((u8 *)ctx + 4);
 
+    memset(hdr, 0, 8);
+    hdr->cmd = 0x49;
+    hdr->len = 8;
+    hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
+    func_0000B194(hdr, 8);
+    func_0000C488(dev, hdr, 8);
+    return 0;
+}
+#elif FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/wlan_000086E0", func_00010B08);
+#endif
+
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_00010BC4);
 #endif
 
