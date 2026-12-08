@@ -2934,7 +2934,27 @@ s32 func_0001F23C(void) {
     return 1;
 }
 
+#if FW_VERSION == 100
+extern "C" PSJSValue func_00031A50(const PSJSValue &, const PSJSContext &);
+static inline bool is_nan_val(const PSJSValue &v) {
+    PSJSValueImpl *p = *(PSJSValueImpl *const *)&v;
+    return p != NULL && *(s32 *)((u8 *)p + 4) == 5;
+}
+extern "C" s32 func_0001F244(const PSJSContext &ctx, s32 a1, s32 a2, s32 argc, const PSJSValue *argv, PSJSValue &ret) {
+    if (argc > 0) {
+        if (is_nan_val(func_00031A50(argv[0], ctx))) {
+            ret = PSJSValueImpl::NewFromPool(ctx, true);
+        } else {
+            ret = PSJSValueImpl::NewFromPool(ctx, false);
+        }
+        return 1;
+    }
+    ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)5, "isNaN()");
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0001F244);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0001F304);
 
@@ -5039,7 +5059,28 @@ Class_000FEE50::Class_000FEE50(PSJSContext const &c, int x, u8 b) : PSJSObject(c
     proto = *(PSJSValue *)(*(char **)&c + 0xD8);
 }
 
+#if FW_VERSION == 100
+struct PSJSNativeObj {
+    u8 pad0[0x1C];
+    s32 (*fn)(const PSJSContext &, s32, s32, s32, s32, PSJSValue &);
+};
+extern "C" s32 func_0002A834(PSJSNativeObj *self, const PSJSContext &ctx, s32 a2, s32 a3, s32 a4, s32 a5, PSJSValue &ret) {
+    if (self->fn != NULL) {
+        u8 *impl = *(u8 *const *)&ctx;
+        s32 depth = *(s32 *)(impl + 0xA4) + 1;
+        *(s32 *)(impl + 0xA4) = depth;
+        if (depth <= 0x80) {
+            s32 r = self->fn(ctx, a2, a3, a4, a5, ret);
+            --(*(s32 *)(*(u8 *const *)&ctx + 0xA4));
+            return r;
+        }
+        ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)0, "function call nesting reached to limit.");
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0002A834);
+#endif
 
 s32 func_0002A8E0(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FEDB8;

@@ -1,3 +1,5 @@
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -fno-merge-constants */
 /* lang: c++ */
 #include "common.h"
 #include "paf_decls.h"
@@ -202,7 +204,27 @@ INCLUDE_ASM("nonmatchings/paf_01C97C", func_00025514);
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_000255E8);
 #endif
 
+#if FW_VERSION == 100
+extern "C" PSJSValue func_00032134(const PSJSValue &, const PSJSContext &);
+static inline bool is_nan_val(const PSJSValue &v) {
+    PSJSValueImpl *p = *(PSJSValueImpl *const *)&v;
+    return p != NULL && *(s32 *)((u8 *)p + 4) == 5;
+}
+extern "C" s32 func_000256E4(const PSJSContext &ctx, s32 a1, s32 a2, s32 argc, const PSJSValue *argv, PSJSValue &ret) {
+    if (argc > 0) {
+        if (is_nan_val(func_00032134(argv[0], ctx))) {
+            ret = PSJSValueImpl::NewFromPool(ctx, true);
+        } else {
+            ret = PSJSValueImpl::NewFromPool(ctx, false);
+        }
+        return 1;
+    }
+    ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)5, "isNaN()");
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_000256E4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_000257A4);
 

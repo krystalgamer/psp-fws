@@ -662,10 +662,57 @@ extern "C" s32 dNX(u8 *p, s32 *out) {
     return -0x68;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_000305F0", PAF_Resource_DOMGetNodeChildByID);
-
 #if FW_VERSION == 100
 extern "C" s32 func_00033488(void *arg0);
+extern "C" s32 func_00035268(s32 res, const char *id, u8 *strtab, u8 **out, s32 nodeType);
+
+extern "C" int PAF_Resource_DOMGetNodeChildByID(s32 res, s32 node_i, char const *id, s32 *out) {
+    u8 *node = (u8 *)node_i;
+    u8 *cur;
+    s32 ret;
+    if (func_00033488(node) == 0) {
+        ret = -0x67;
+        goto err;
+    }
+    {
+        u8 *strtab = func_000334B8(res);
+        s32 ntype = PAF_Resource_DOMGetNodeType((struct Unk_scePaf_D6CD39AF_0 *)node);
+        if (func_00035268(res, id, strtab, &cur, ntype) == 0) {
+            goto found;
+        }
+        u32 b01 = (node[0xD] << 8) | node[0xC];
+        u32 b2 = (node[0xE] << 16) | b01;
+        u32 off = (node[0xF] << 24) | b2;
+        cur = node + off;
+        for (;;) {
+            u32 n01 = (cur[5] << 8) | cur[4];
+            u32 n2 = (cur[6] << 16) | n01;
+            u32 noff = (cur[7] << 24) | n2;
+            if (sce_paf_private_strcmp(id, (const char *)(strtab + noff)) == 0) {
+                goto found;
+            }
+            u32 s01 = (cur[0x15] << 8) | cur[0x14];
+            u32 s2 = (cur[0x16] << 16) | s01;
+            u32 step = (cur[0x17] << 24) | s2;
+            if (step == 0) {
+                ret = -0x69;
+                goto err;
+            }
+            cur += step;
+        }
+    }
+err:
+    *out = 0;
+    return ret;
+found:
+    *out = (s32)cur;
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_000305F0", PAF_Resource_DOMGetNodeChildByID);
+#endif
+
+#if FW_VERSION == 100
 extern "C" int PAF_Resource_DOMGetNodeChildByPos(int unused, int node_i, int pos_i, s32 *out) {
     u8 *node = (u8 *)node_i;
     u32 pos = (u32)pos_i;

@@ -1,3 +1,5 @@
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -fno-merge-constants */
 /* lang: c++ */
 /* cflags: -Os */
 #include "common.h"
@@ -12,7 +14,28 @@ INCLUDE_RODATA("nonmatchings/paf_02D288", D_001702B4);
 
 INCLUDE_RODATA("nonmatchings/paf_02D288", D_001702B8);
 
+#if FW_VERSION == 100
+struct PSJSNativeObj {
+    u8 pad0[0x1C];
+    s32 (*fn)(const PSJSContext &, s32, s32, s32, s32, PSJSValue &);
+};
+extern "C" s32 func_0002D478(PSJSNativeObj *self, const PSJSContext &ctx, s32 a2, s32 a3, s32 a4, s32 a5, PSJSValue &ret) {
+    if (self->fn != NULL) {
+        u8 *impl = *(u8 *const *)&ctx;
+        s32 depth = *(s32 *)(impl + 0xA4) + 1;
+        *(s32 *)(impl + 0xA4) = depth;
+        if (depth <= 0x80) {
+            s32 r = self->fn(ctx, a2, a3, a4, a5, ret);
+            --(*(s32 *)(*(u8 *const *)&ctx + 0xA4));
+            return r;
+        }
+        ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)0, "function call nesting reached to limit.");
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02D288", func_0002D478);
+#endif
 
 s32 func_0002D524(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_001702B8;
