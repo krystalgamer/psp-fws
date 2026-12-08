@@ -3266,7 +3266,77 @@ void ptpSocketDestroy(SceNetAdhocDesc *d) {
     adhocDescFree(d);
 }
 
+#if FW_VERSION == 100
+s32 ptpConnectWait(SceNetAdhocDesc *d, u32 timeout, s32 nonblock) {
+    SceNetAdhocPtpPcb *pcb = (SceNetAdhocPtpPcb *)d->pcb;
+    u64 start = 0;
+    s32 err;
+
+    while (1) {
+        s32 flags = d->flags;
+        u32 rem;
+
+        if (flags & 0x4000) {
+            return 0;
+        }
+        if (flags & 0x8000) {
+            return 0x80410718;
+        }
+        if (flags & 0x80) {
+            return 0x80410708;
+        }
+        if ((flags & 0x2000) == 0) {
+            return 0x8040070D;
+        }
+        if (nonblock & 1) {
+            return 0x80410709;
+        }
+        if (timeout != 0) {
+            u64 now;
+            if (start == 0) {
+                start = sceNetGetSystemClockUsec();
+            }
+            now = sceNetGetSystemClockUsec();
+            if (now - start >= (u64)timeout) {
+                return 0x80410715;
+            }
+            rem = timeout - (u32)(now - start);
+        } else {
+            rem = 0;
+        }
+        pcb->rcv.flags |= 1;
+        err = _sce_pspnet_tsleep_usec(&pcb->rcv, rem);
+        if (d->flags & 0x80) {
+            err = 5;
+        }
+        if (d->flags & 1) {
+            err = 0x20;
+        }
+        if (err != 0) {
+            switch (err) {
+            case 11:
+                err = 0x80410715;
+                break;
+            case 4:
+                err = 0x80410719;
+                break;
+            case 5:
+                err = 0x80410708;
+                break;
+            case 0x20:
+                err = 0x80410707;
+                break;
+            default:
+                err = 0x80410002;
+                break;
+            }
+            return err;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", ptpConnectWait);
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", ptpAcceptWait);
 #endif
