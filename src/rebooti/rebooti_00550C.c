@@ -847,7 +847,74 @@ s32 func_0000BA18(SceIoIob *iob, s32 cmd, void *arg) {
     return ret;
 }
 
+#if FW_VERSION == 100
+static inline void fat_put_le16(u8 *p, u16 v) {
+    p[1] = v >> 8;
+    p[0] = v;
+}
+
+static inline void fat_put_le32(u8 *p, u32 v) {
+    p[1] = v >> 8;
+    p[2] = v >> 16;
+    p[0] = v;
+    p[3] = v >> 24;
+}
+
+s32 func_0000BB44(UFatUnit *unit, s32 cluster, u32 val) {
+    u8 buf[16];
+    s32 off;
+    s32 size;
+    s32 ret;
+    s32 sector;
+
+    switch ((s32)unit->fatMask) {
+    case 0xFFF:
+        ret = func_000089A4(unit, unit->fatStart, cluster + (cluster >> 1), buf, 2);
+        if (ret < 0)
+            return ret;
+        if ((cluster & 1) == 0) {
+            buf[1] = (buf[1] & 0xF0) | (((s32)val >> 8) & 0xF);
+            buf[0] = val;
+        } else {
+            buf[1] = (s32)val >> 4;
+            buf[0] = (buf[0] & 0xF) | (val << 4);
+        }
+        off = cluster + (cluster >> 1);
+        size = 2;
+        break;
+    case 0xFFFF:
+        fat_put_le16(buf, val);
+        off = cluster << 1;
+        size = 2;
+        break;
+    case 0xFFFFFFF:
+        fat_put_le32(buf, val);
+        off = cluster << 2;
+        size = 4;
+        break;
+    default:
+        return -1;
+    }
+
+    if (unit->flags & 8) {
+        sector = unit->fatStart + unit->sectorsPerFat * (unit->numFats - 1);
+        while (sector >= unit->fatStart) {
+            ret = func_0000C2C0(unit, sector, off, buf, size);
+            if (ret < 0)
+                return ret;
+            sector -= unit->sectorsPerFat;
+        }
+    } else {
+        sector = unit->fatStart + unit->sectorsPerFat * unit->activeFat;
+        ret = func_0000C2C0(unit, sector, off, buf, size);
+        if (ret < 0)
+            return ret;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000BB44);
+#endif
 
 s32 func_0000BD20(UFatNode *node, s32 grow) {
     UFatUnit *unit = node->unit;
