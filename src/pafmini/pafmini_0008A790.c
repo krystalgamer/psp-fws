@@ -591,7 +591,28 @@ void func_0008E040(s32 arg0, s32 arg1) {
     D_000E20C8 = 1;
 }
 
+#if FW_VERSION == 100
+struct SemaLk_A8484 {
+    s32 *s;
+    SemaLk_A8484(s32 *p) : s(p) { sceKernelWaitSema(*s, 1, 0); }
+    ~SemaLk_A8484() { sceKernelSignalSema(*s, 1); }
+};
+struct Surf_A8484 { u8 pad[0x58]; void *f58; u8 pad5C[0x18]; void *pool; };
+extern s32 D_0010FC40;
+extern "C" void func_000A8484(void *pool) {
+    SemaLk_A8484 lk(&D_0010FC40);
+    for (LinkNode_FC30 *n = D_0010FC30.b; n != &D_0010FC30; n = n->b) {
+        if (n == &D_0010FC38) continue;
+        Surf_A8484 *s = n ? (Surf_A8484 *) ((u8 *) n - 0x10) : 0;
+        if (s->pool == pool) {
+            s->f58 = 0;
+            s->pool = 0;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A8484);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008E13C);
 

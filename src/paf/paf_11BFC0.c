@@ -181,7 +181,28 @@ void func_0011C6C4(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 270
+#if FW_VERSION == 100
+struct SemaLk_C2F38 {
+    s32 *s;
+    SemaLk_C2F38(s32 *p) : s(p) { sceKernelWaitSema(*s, 1, 0); }
+    ~SemaLk_C2F38() { sceKernelSignalSema(*s, 1); }
+};
+struct Surf_C2F38 { u8 pad[0x58]; void *f58; u8 pad5C[0x18]; void *pool; };
+extern s32 D_0013BA30;
+extern "C" void func_000C2F38(void *pool) {
+    SemaLk_C2F38 lk(&D_0013BA30);
+    for (LinkNode_BA20 *n = D_0013BA20.b; n != &D_0013BA20; n = n->b) {
+        if (n == &D_0013BA28) continue;
+        Surf_C2F38 *s = n ? (Surf_C2F38 *) ((u8 *) n - 0x10) : 0;
+        if (s->pool == pool) {
+            s->f58 = 0;
+            s->pool = 0;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C2F38);
+#endif
 #endif
 
 #if FW_VERSION == 282
