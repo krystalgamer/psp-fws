@@ -1242,9 +1242,32 @@ void func_00003E5C(void) {
 
 INCLUDE_ASM("nonmatchings/usb", func_00003EB8);
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/usb", func_00003DA0);
+#if FW_VERSION == 100
+void func_00003DA0(s32 epNum)
+{
+    UsbbdHwEp *ep;
 
+    if (epNum == 0)
+        ep = &g_usbbdHw.eps[9];
+    else
+        ep = &g_usbbdHw.eps[epNum];
+    if (ep->flags & 1) {
+        ep->flags &= ~1;
+        *(volatile u32 *)0xBD800418 |= (1 << epNum);
+        if (epNum == 0)
+            g_usbbdHw.unk220 = 0;
+        if (ep->rec->type == 1) {
+            g_usbbdHw.unk222 &= ~(1 << epNum);
+            if (g_usbbdHw.unk222 == 0)
+                *(volatile u32 *)0xBD800410 |= 0x20;
+        }
+    }
+}
+#elif FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/usb", func_00003DA0);
+#endif
+
+#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usb", func_00004100);
 
 void func_00003F5C(s32 n) {

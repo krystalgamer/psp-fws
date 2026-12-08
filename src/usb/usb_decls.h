@@ -335,7 +335,7 @@ s32 func_000072A0(void);
 s32 func_0000732C(void);
 s32 func_00007344(void);
 s32 func_00007414(void);
-s32 func_00007440(void);
+void func_00007440(void);
 s32 func_000074B4(void);
 s32 func_00007504(void);
 s32 func_0000751C(void);
