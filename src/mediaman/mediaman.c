@@ -649,7 +649,21 @@ s32 sceUmdGetDriveStatus(void) {
     return D_00002AF0;
 }
 
-INCLUDE_ASM("nonmatchings/mediaman", func_00001378);
+s32 func_00001378(void) {
+    s32 i;
+    s32 ret = 0;
+
+    for (i = 0; i < D_00002980.suspendCount; i++) {
+        if ((D_00002980.slot[1][i] & 0x10) && (D_00002980.slot[1][i] & 0x10000)) {
+            u32 oldGp = pspSetGpMem(D_00002980.slot[3][i]);
+            ret = ((s32 (*)(s32, void *))D_00002980.slotFunc[1][i])(0x10000, &D_00002980.slotArg[1][i]);
+            pspSetGp(oldGp);
+            if (ret > 0)
+                return ret;
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -663,7 +677,21 @@ INCLUDE_ASM("nonmatchings/mediaman", func_000015CC);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/mediaman", func_00001454);
+s32 func_00001454(void) {
+    s32 i;
+    s32 ret = 0;
+
+    for (i = 0; i < D_00002980.suspendCount; i++) {
+        if ((D_00002980.slot[1][i] & 0x10) && (D_00002980.slot[1][i] & 0x20000)) {
+            u32 oldGp = pspSetGpMem(D_00002980.slot[3][i]);
+            ret = ((s32 (*)(s32, void *))D_00002980.slotFunc[1][i])(0x20000, &D_00002980.slotArg[1][i]);
+            pspSetGp(oldGp);
+            if (ret < 0)
+                return ret;
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150
