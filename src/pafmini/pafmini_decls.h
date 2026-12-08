@@ -9064,7 +9064,7 @@ void func_00057268(s32);
 void func_0003F07C(s32);
 #endif
 #if (FW_VERSION == 100)
-void func_0003EDF4(void *);
+s32 func_0003EDF4(void *);
 #endif
 #if (FW_VERSION == 100)
 extern void *D_0010FA50;
