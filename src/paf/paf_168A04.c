@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -frename-registers */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "paf_decls.h"
@@ -100,7 +102,19 @@ INCLUDE_ASM("nonmatchings/paf_168A04", func_001215BC);
 
 INCLUDE_ASM("nonmatchings/paf_168A04", func_00121674);
 
+#if FW_VERSION == 100
+extern "C" s32 func_0012172C(s32 a0, s32 a1) {
+    if ((u32) (a0 - 0xE0) < 0x10) {
+        return 0;
+    }
+    if (a0 == 0xBD && (u32) a1 < 0x10) {
+        return 1;
+    }
+    return 0x80000100;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_168A04", func_0012172C);
+#endif
 
 #if FW_VERSION == 100
 
