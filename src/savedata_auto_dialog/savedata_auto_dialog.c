@@ -2315,7 +2315,45 @@ extern "C" void func_0000372C(paf::PhWidget *w, paf::PhTimer *t, int id, void *a
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000372C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+extern "C" void func_00003820(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
+    if (o != 0) {
+        if (M2C_FIELD(o, u8 *, 0x51) == 0) {
+            Class_00020098Ex *l = M2C_FIELD(o, Class_00020098Ex **, 0x20);
+            s32 idx = -1;
+            void *item;
+            void *c;
+            s32 r;
+            void *ent;
+            if (M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x330) != 0) {
+                idx = M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x33C);
+            }
+            item = func_0000FC80(l, idx);
+            ent = M2C_FIELD(item, void **, 0x1C);
+            r = func_0000C5D0(M2C_FIELD(o, SuKeyTable **, 0x30), 5);
+            if (__builtin_expect(r != 0, 1)) {
+                c = w->FindChild((const char *) r, 0);
+                if ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1) {
+                    return;
+                }
+            }
+            if (M2C_FIELD(ent, s32 *, 0x10) != 3) {
+                r = func_0000C5D0(M2C_FIELD(o, SuKeyTable **, 0x30), 7);
+                if (__builtin_expect(r != 0, 1)) {
+                    c = w->FindChild((const char *) r, 0);
+                    if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) {
+                        return;
+                    }
+                }
+            }
+            func_00003924((s32) w, (s32) o, 1);
+            w->KillTimerCB(0xC9);
+        } else {
+            w->KillTimerCB(0xC9);
+        }
+    }
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003820);
 #endif
 
@@ -2856,7 +2894,43 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000055E0);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000056A8);
 
+#if FW_VERSION == 100
+static inline void ListPushFront5854(VList *l, void *p) {
+    func_00005CE8(l, &p);
+}
+static inline void ListPushBack5854(VList *l, void *p) {
+    func_00005D68(l, &p);
+}
+
+extern "C" s32 func_00005854(Class_00020098Ex *o, s32 pos) {
+    VList *l = &o->list;
+    if (l->count < o->unk3C) {
+        Class_0001F5F8_2 *a = new Class_0001F5F8_2();
+        if (a == 0) {
+            return 0;
+        }
+        Class_000200B8_2 *p = new Class_0001FA18(o->owner, (s32) func_00002888);
+        if (p == 0) {
+            return 0;
+        }
+        func_0000BD60(p, pos, 1);
+        func_0000EF10(p, (s32) a);
+        s32 idx = -1;
+        if (M2C_FIELD(M2C_FIELD(o->owner, void **, 0x38), s32 *, 0x330) != 0) {
+            idx = M2C_FIELD(M2C_FIELD(o->owner, void **, 0x38), s32 *, 0x33C);
+        }
+        if (pos < idx) {
+            ListPushFront5854(l, p);
+        } else {
+            ListPushBack5854(l, p);
+        }
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00005854);
+#endif
 
 #if FW_VERSION == 100
 struct SuWidgetV : paf::PhWidget { void KillTimerV(int id) __asm__("_ZN3paf9PhHandler11KillTimerCBEi"); };
@@ -2888,7 +2962,37 @@ void func_000059E4(void *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void func_00005A50(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    void *s = M2C_FIELD(arg, void **, 0x38);
+    if (M2C_FIELD(s, u8 *, 0x51) != 0) {
+        return;
+    }
+    s32 idx;
+    if (func_0000AFB8(M2C_FIELD(s, void **, 0x18)) != 0) {
+        return;
+    }
+    idx = -1;
+    void *l = M2C_FIELD(s, void **, 0x38);
+    if (M2C_FIELD(l, s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(l, s32 *, 0x33C);
+    }
+    SuEntry34 *e = func_00009C9C(M2C_FIELD(s, SuTable10 **, 0x28), idx);
+    func_0000BFB4(M2C_FIELD(arg, void **, 0x50), s, e, idx);
+    float f = D_0001F9AC;
+    w->SetInterval(0x65, f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000C378, M2C_FIELD(arg, void **, 0x50));
+    paf::View *v = ((paf::View *(*)(void *)) (*(void ***) M2C_FIELD(s, void **, 0x1C))[9])(M2C_FIELD(s, void **, 0x1C));
+    paf::PhWidget *pg = (paf::PhWidget *) v->PageRoot((char const *) &D_0001F9E0);
+    if (pg != 0) {
+        pg->KillTimerCB(0xDC);
+        pg->SetInterval(0xDC, f, func_00002A08, s);
+        pg->KillTimerCB(0xCC);
+        pg->SetInterval(0xCC, f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000D718, s);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00005A50);
+#endif
 #endif
 
 #if FW_VERSION == 103

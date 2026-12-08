@@ -3204,7 +3204,11 @@ s32 func_00016FFC(s32, s32, s32, s32);
 void func_0001716C(void *arg0);
 void func_0001717C(void *arg0, s32 arg1);
 s32 func_000171DC(s32, s32, s32, s32);
+#if FW_VERSION == 100
+s32 func_00017FD4(s32, void *, s32);
+#else
 s32 func_00017FD4(s32, s32, s32);
+#endif
 s32 func_0001849C(s32, s32, s32);
 M2C_UNK func_0001851C(s32, M2C_UNK, M2C_UNK);
 s32 func_000185F8(SfFile *f, SfEntryRef *e, void *out);
@@ -3377,7 +3381,12 @@ extern "C" void func_0000E0B4(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
 
 extern const char D_000229D0[];
 extern const char D_000229DC[];
+extern const char D_000229F0[];
+extern const char D_00022A08[];
+extern const char D_00022A18[];
 extern const char *const D_00021C54[];
+extern "C" s32 func_000180FC(const char *path, s32 buf, s32 size);
+extern "C" void func_0000DB00(paf::PhWidget *, paf::PhTimer *, int, void *);
 extern "C" s32 func_00016840(const char *name, s32 *b, s32 slot);
 
 extern "C" s32 func_00009B3C(void *o);

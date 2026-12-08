@@ -248,7 +248,40 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_0001FB5C);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_0001FB7C);
 
+#if FW_VERSION == 100
+extern const float D_0001FB80;
+extern const float D_0001FB84;
+
+extern "C" void func_0000D154(s32 page, void *o, u8 flag) {
+    paf::PhWidget *w = (paf::PhWidget *) page;
+    vec4 v;
+    void *r;
+    void *c;
+    if (__builtin_expect(M2C_FIELD(w, s32 *, 0x1CC) == 0, 0)) return;
+    if (flag == 1) {
+        v.x = D_0001FB80; v.y = D_0001FB80; v.z = D_0001FB80; v.w = D_0001FB80;
+    } else {
+        v.x = D_0001FB80; v.y = D_0001FB80; v.z = D_0001FB80; v.w = 0.0f;
+    }
+    r = (void *) func_00013CDC(M2C_FIELD(o, SuKeyTable **, 0x30), 5);
+    if (r != 0 && (c = w->FindChild((const char *) r, 0)) != 0) {
+        { float t = D_0001FB84; ((paf::PhWidget *) c)->SetAnim(0x1000002, t, 0.0f, 0, v); }
+    }
+    r = (void *) func_00013CDC(M2C_FIELD(o, SuKeyTable **, 0x30), 7);
+    if (r != 0 && (c = w->FindChild((const char *) r, 0)) != 0) {
+        { float t = D_0001FB84; ((paf::PhWidget *) c)->SetAnim(0x1000002, t, 0.0f, 0, v); }
+    }
+    r = (void *) func_00013CDC(M2C_FIELD(o, SuKeyTable **, 0x30), 6);
+    if (r != 0 && (c = w->FindChild((const char *) r, 0)) != 0) {
+        { float t = D_0001FB84; ((paf::PhWidget *) c)->SetAnim(0x1000002, t, 0.0f, 0, v); }
+    }
+}
+extern const float D_0001FB80 = 1.0f;
+extern const float D_0001FB84 = 200.0f;
+extern const u32 D_0001FB88[2] = {0, 0};
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000D154);
+#endif
 
 void func_00014428(const paf::DateTime *t, s32 unused, VWStr *out) {
     paf::DateTime dt;

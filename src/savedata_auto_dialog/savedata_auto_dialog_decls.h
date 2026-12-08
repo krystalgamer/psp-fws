@@ -1916,7 +1916,11 @@ s32 func_00005958(struct Unk_func_00005958_0 *arg0);
 s32 func_00005970(s32, s32);
 void func_000059E4(void *arg0);
 void func_00005A0C(s32 arg0);
+#if FW_VERSION == 100
+void func_00005A50(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#else
 s32 func_00005A50(s32, s32, s32, s32);
+#endif
 s32 func_00005B84(s32 arg0);
 void func_00005C50(s32 *arg0, s32 *arg1);
 void func_00005CE8(VList *l, void *const *v);
@@ -2196,7 +2200,11 @@ s32 func_0000CC04(s32 arg0);
 void func_0000CC40(void *arg0);
 M2C_UNK *func_0000CD0C(s32 arg0);
 M2C_UNK *func_0000CD48(s32 arg0);
+#if FW_VERSION == 100
+void func_0000D534(s32 page, void *arg0, u8 a2);
+#else
 void func_0000D534(s32 page, void *arg0, s32 a2);
+#endif
 void func_0000D694(const paf::DateTime *t, s32 unused, VWStr *out);
 void func_0000DA54(s32 arg0, void **arg1, s32 arg2);
 void func_0000DC6C(s32 arg0, void **arg1, s32 arg2);
@@ -2215,7 +2223,11 @@ s32 func_0000E870(void *o);
 void func_0000E900(void *arg0);
 s32 func_0000E95C(void *o);
 void func_0000E9F8(void *arg0);
+#if FW_VERSION == 100
+void func_0000EA3C(void *arg0, void *buf);
+#else
 s32 func_0000EA3C(s32, s32);
+#endif
 s32 func_0000EB0C(void *arg0);
 s32 func_0000EB74(const char *src, s32 flag, u16 *dst, u32 max);
 s32 func_0000EBB4(s32, s32);
@@ -2711,7 +2723,13 @@ extern "C" void func_0000D468(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
 
 extern const char D_0001AF84[];
 extern const char D_0001AF90[];
+extern const char D_0001AFA4[];
+extern const char D_0001AFBC[];
+extern const char D_0001AFCC[];
 extern const char *const D_000209AC[];
+extern f32 D_0001F9AC;
+extern "C" s32 func_0000C3C4(const char *path, s32 buf, s32 size);
+extern "C" void func_0000D718(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 extern "C" s32 func_000162D8(const char *name, s32 *b, s32 slot);
 
 extern "C" void func_00002E08(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);

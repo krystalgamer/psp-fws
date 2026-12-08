@@ -178,11 +178,69 @@ s32 func_00016578(void) {
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_015374", D_000229A0);
 
+#if FW_VERSION == 100
+extern const char D_00021760[0x14] = "libsavedata_rw.c";
+
+s32 func_00017FD4(s32 dir, void *req, s32 idx) {
+    char path[0x100];
+    s32 ret;
+
+    if (dir == 0) {
+        sce_paf_private___assert(D_00021760, 0x313, D_000229F0, D_00022A18);
+    }
+    if (req == 0) {
+        sce_paf_private___assert(D_00021760, 0x314, D_000229F0, D_00022A08);
+        return 0x80084002;
+    }
+    if (M2C_FIELD(req, s32 *, 0) == 0 || M2C_FIELD(req, s32 *, 4) == 0) {
+        return 0x8008400D;
+    }
+    if (__builtin_expect((u32) idx >= 4, 0)) {
+        return 0x80084009;
+    }
+    sce_paf_private_sprintf(path, D_000229D0, D_000229DC, (const char *) dir, D_00021C54[idx]);
+    ret = func_000180FC(path, M2C_FIELD(req, s32 *, 0), M2C_FIELD(req, s32 *, 4));
+    if (ret > 0) {
+        M2C_FIELD(req, s32 *, 8) = ret;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_00017FD4);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_000166D8);
 
+#if FW_VERSION == 100
+s32 func_000180FC(const char *path, s32 buf, s32 size) {
+    s32 sz;
+    s32 r;
+    s32 fd;
+    r = func_000143D4(path, &sz);
+    if (r < 0) {
+        return r;
+    }
+    if (sz == 0) {
+        return 0x80082009;
+    }
+    if (__builtin_expect((u32) size < (u32) sz, 1)) {
+        return 0x8008400D;
+    }
+    fd = sceIoOpen((void *) path, 1, 0x124);
+    if (fd < 0) {
+        return fd;
+    }
+    r = sceIoRead(fd, (void *) buf, sz);
+    if (r < 0) {
+        sceIoClose(fd);
+        return r;
+    }
+    sceIoClose(fd);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_000180FC);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00016840(const char *name, s32 *b, s32 slot) {

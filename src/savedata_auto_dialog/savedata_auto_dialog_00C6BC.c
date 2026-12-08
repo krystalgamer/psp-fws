@@ -236,7 +236,35 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_0001FF94);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_0001FFB4);
 
+#if FW_VERSION == 100
+extern "C" void func_0000D534(s32 page, void *o, u8 flag) {
+    paf::PhWidget *w = (paf::PhWidget *) page;
+    vec4 v;
+    void *r;
+    void *c;
+    if (__builtin_expect(M2C_FIELD(w, s32 *, 0x1CC) == 0, 0)) return;
+    if (flag == 1) {
+        v.x = 1.0f; v.y = 1.0f; v.z = 1.0f; v.w = 1.0f;
+    } else {
+        v.x = 1.0f; v.y = 1.0f; v.z = 1.0f; v.w = 0.0f;
+    }
+    r = (void *) func_0000C5D0(M2C_FIELD(o, SuKeyTable **, 0x30), 5);
+    if (r != 0 && (c = w->FindChild((const char *) r, 0)) != 0) {
+        { float t = 200.0f; ((paf::PhWidget *) c)->SetAnim(0x1000002, t, 0.0f, 0, v); }
+    }
+    r = (void *) func_0000C5D0(M2C_FIELD(o, SuKeyTable **, 0x30), 7);
+    if (r != 0 && (c = w->FindChild((const char *) r, 0)) != 0) {
+        { float t = 200.0f; ((paf::PhWidget *) c)->SetAnim(0x1000002, t, 0.0f, 0, v); }
+    }
+    r = (void *) func_0000C5D0(M2C_FIELD(o, SuKeyTable **, 0x30), 6);
+    if (r != 0 && (c = w->FindChild((const char *) r, 0)) != 0) {
+        { float t = 200.0f; ((paf::PhWidget *) c)->SetAnim(0x1000002, t, 0.0f, 0, v); }
+    }
+}
+extern const u32 D_0001FFC0[2] = {0, 0};
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000D534);
+#endif
 
 void func_0000D694(const paf::DateTime *t, s32 unused, VWStr *out) {
     paf::DateTime dt;
@@ -643,7 +671,23 @@ void func_0000E9F8(void *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void func_0000EA3C(void *arg0, void *buf) {
+    u8 *self = (u8 *) arg0;
+    char *b = (char *) buf;
+    if ((M2C_FIELD(self, s32 *, 0x114) = func_0000EB74(b, sce_paf_private_strlen((s32) b), (u16 *) (self + 0x14), 0x80)) <= 0) {
+        M2C_FIELD(self, u16 *, 0x14) = 0;
+    }
+    if ((M2C_FIELD(self, s32 *, 0x918) = func_0000EB74(b + 0x100, sce_paf_private_strlen((s32) (b + 0x100)), (u16 *) (self + 0x118), 0x400)) <= 0) {
+        M2C_FIELD(self, u16 *, 0x118) = 0;
+    }
+    if ((M2C_FIELD(self, s32 *, 0xA1C) = func_0000EB74(b + 0x80, sce_paf_private_strlen((s32) (b + 0x80)), (u16 *) (self + 0x91C), 0x80)) <= 0) {
+        M2C_FIELD(self, u16 *, 0x91C) = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000EA3C);
+#endif
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_0001FFC8);
 
