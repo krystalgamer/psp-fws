@@ -531,7 +531,35 @@ end:
 INCLUDE_ASM("nonmatchings/libupdown", sceUpdateDownloadEnd);
 #endif
 
+#if FW_VERSION == 100
+s32 sceUpdateDownloadConnectServer(void *a0, void *a1)
+{
+    s32 ret;
+
+    if (D_00003AC0 != 1) {
+        ret = 0x805F0002;
+        goto err;
+    }
+    if (a0 == NULL || a1 == NULL) {
+        ret = 0x805F000B;
+        goto err;
+    }
+    ret = func_00000F24(a1);
+    if (ret < 0)
+        goto err;
+    ret = func_000011D8(a0, a1);
+    if (ret >= 0)
+        return 0;
+err:
+    if ((u32)(ret - 0x805F0007) < 2) {
+        if (func_000018A0() == 1)
+            ret = 0x805F0006;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", sceUpdateDownloadConnectServer);
+#endif
 
 #if FW_VERSION < 201
 s32 sceUpdateDownloadReadData(void *buf, u32 size, s32 *read)
