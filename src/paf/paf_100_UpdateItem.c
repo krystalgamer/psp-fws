@@ -1,3 +1,5 @@
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -463,9 +465,29 @@ void paf::PhXmList::AnimIconStop(int i) {
     func_00099794(it->value);
 }
 
+#if FW_VERSION == 100
+extern "C" vec4 func_000FB8C8(paf::PhXmList *self, s32 idx) {
+    if (idx < 0 || idx > self->unk330 - 1) {
+        return vec4(0.0f, 0.0f, 0.0f, 0.0f);
+    }
+    PafListIter<paf::PhXmItem *> it(self->items->next);
+    PafListAdvance(it.node, self->ItemIndex(idx));
+    return ((vec4 (*)(void *)) func_000F60AC)(*it);
+}
+
+extern "C" vec4 func_0009EC18(paf::PhXmList *self, s32 idx) {
+    if (idx < 0 || idx > self->unk330 - 1) {
+        return vec4(0.0f, 0.0f, 0.0f, 0.0f);
+    }
+    PafListIter<paf::PhXmItem *> it(self->items->next);
+    PafListAdvance(it.node, self->ItemIndex(idx));
+    return ((vec4 (*)(void *)) func_000F60FC)(*it);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FB8C8);
 
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_0009EC18);
+#endif
 
 void paf::PhXmList::ProgressLineSet(int i, float a, float b, float c) {
     PafListNode<paf::PhXmItem *> *it;
