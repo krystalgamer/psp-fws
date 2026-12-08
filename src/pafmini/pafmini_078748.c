@@ -2859,7 +2859,48 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009ED68);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009EE28);
 
+#if FW_VERSION == 100
+struct ItemA8_DF0 {
+    u32 w[0xA8 / 4];
+};
+extern "C" {
+s32 func_000A3D74(void *);
+s32 func_000A3DF0(void *, s32, ItemA8_DF0 *);
+}
+extern "C" s32 func_0009EE88(u8 *self, u8 *out, s32 maxCount) {
+    if (__builtin_expect(self == 0, 0)) {
+        return 0x80460002;
+    }
+    if (__builtin_expect(out == 0, 0)) {
+        return 0x80460003;
+    }
+    s32 err;
+    s32 cnt = func_0009EE28(self, &err);
+    if (__builtin_expect(err != 0, 0)) {
+        return err;
+    }
+    if (cnt < maxCount) {
+        maxCount = cnt;
+    }
+    void *reg;
+    if (__builtin_expect(func_000A3D74(&reg) != 0, 0)) {
+        return 0x8046000D;
+    }
+    for (s32 i = 0; i < maxCount; i++) {
+        if (func_000A3DF0(reg, i, (ItemA8_DF0 *) out) != 0) {
+            ((s32 (*)(void *)) func_00089714)(reg);
+            return 0x8046000D;
+        }
+        out += 0xA8;
+    }
+    if (((s32 (*)(void *)) func_00089714)(reg) != 0) {
+        return 0x8046000D;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009EE88);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -3861,7 +3902,88 @@ extern "C" s32 func_000A3D74(void *out) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3D74);
 #endif
 
+#if FW_VERSION == 100
+struct RegEntryC {
+    s32 kind;
+    const char *name;
+    void *dst;
+};
+extern "C" {
+extern const char D_00107F68[];
+extern const float D_00108004;
+extern RegEntryC D_0010EFBC[15];
+extern ItemA8_DF0 D_0010FB28;
+}
+extern "C" s32 func_000A3DF0(void *reg, s32 idx, ItemA8_DF0 *out) {
+    char catName[0x101];
+    char keyName[0x101];
+    u32 hCat;
+    u32 hKey;
+    u32 type;
+    u32 size;
+    u32 val0;
+    u32 val2;
+    u32 val3;
+
+    sce_paf_private_memset(catName, 0, sizeof(catName));
+    sce_paf_private_sprintf(catName, D_00107F68, idx);
+    if (((s32 (*)(void *, char *, s32, u32 *)) sceRegOpenCategory)(reg, catName, 2, &hCat) != 0) {
+        ((s32 (*)(void *)) sceRegCloseRegistry)(reg);
+        return 0x8046000D;
+    }
+    for (s32 i = 0; i < 15; i++) {
+        sce_paf_private_memset(keyName, 0, sizeof(keyName));
+        sce_paf_private_strcpy(keyName, D_0010EFBC[i].name);
+        s32 r = ((s32 (*)(u32, char *, u32 *, u32 *, u32 *)) sceRegGetKeyInfo)(hCat, keyName, &hKey, &type, &size);
+        if (r != 0) {
+            ((s32 (*)(u32)) sceRegCloseCategory)(hCat);
+            return 0x8046000D;
+        }
+        switch (D_0010EFBC[i].kind) {
+        case 0:
+            if (size >= 5) {
+                ((s32 (*)(u32)) sceRegCloseCategory)(hCat);
+                return 0x8046000D;
+            }
+            r = ((s32 (*)(u32, u32, void *, u32)) sceRegGetKeyValue)(hCat, hKey, &val0, size);
+            *(float *) D_0010EFBC[i].dst = (float) val0 * D_00108004;
+            break;
+        case 1:
+            if (size >= 0x41) {
+                ((s32 (*)(u32)) sceRegCloseCategory)(hCat);
+                return 0x8046000D;
+            }
+            r = ((s32 (*)(u32, u32, void *, u32)) sceRegGetKeyValue)(hCat, hKey, D_0010EFBC[i].dst, size);
+            break;
+        case 2:
+            if (size >= 5) {
+                ((s32 (*)(u32)) sceRegCloseCategory)(hCat);
+                return 0x8046000D;
+            }
+            r = ((s32 (*)(u32, u32, void *, u32)) sceRegGetKeyValue)(hCat, hKey, &val2, size);
+            *(float *) D_0010EFBC[i].dst = (float) val2 * D_00108004;
+            break;
+        case 3:
+            if (size >= 5) {
+                ((s32 (*)(u32)) sceRegCloseCategory)(hCat);
+                return 0x8046000D;
+            }
+            r = ((s32 (*)(u32, u32, void *, u32)) sceRegGetKeyValue)(hCat, hKey, &val3, size);
+            *(u16 *) D_0010EFBC[i].dst = (u16) val3;
+            break;
+        }
+        if (r != 0) {
+            ((s32 (*)(u32)) sceRegCloseCategory)(hCat);
+            return 0x8046000D;
+        }
+    }
+    *out = D_0010FB28;
+    ((s32 (*)(u32)) sceRegCloseCategory)(hCat);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3DF0);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

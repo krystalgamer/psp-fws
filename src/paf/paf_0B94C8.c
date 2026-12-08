@@ -49,7 +49,49 @@ extern "C" s32 func_000B981C(ObjB981C *self, float f0, float f1) {
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B981C);
 #endif
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B98DC);
+#if FW_VERSION == 100
+struct ItemA8_BE8A4 {
+    u32 w[0xA8 / 4];
+};
+extern "C" {
+s32 func_000B98DC(u8 *, s32 *);
+s32 func_000BE828(void *);
+s32 func_000BE8A4(void *, s32, ItemA8_BE8A4 *);
+}
+extern "C" s32 func_000B993C(u8 *self, u8 *out, s32 maxCount) {
+    if (__builtin_expect(self == 0, 0)) {
+        return 0x80460002;
+    }
+    if (__builtin_expect(out == 0, 0)) {
+        return 0x80460003;
+    }
+    s32 err;
+    s32 cnt = func_000B98DC(self, &err);
+    if (__builtin_expect(err != 0, 0)) {
+        return err;
+    }
+    if (cnt < maxCount) {
+        maxCount = cnt;
+    }
+    void *reg;
+    if (__builtin_expect(func_000BE828(&reg) != 0, 0)) {
+        return 0x8046000D;
+    }
+    for (s32 i = 0; i < maxCount; i++) {
+        if (func_000BE8A4(reg, i, (ItemA8_BE8A4 *) out) != 0) {
+            func_00117D98((s32) reg);
+            return 0x8046000D;
+        }
+        out += 0xA8;
+    }
+    if (func_00117D98((s32) reg) != 0) {
+        return 0x8046000D;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B993C);
+#endif
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_0011744C);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B9A44);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B9D98);
@@ -733,7 +775,87 @@ extern "C" s32 func_000BE828(void *out) {
 #else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE828);
 #endif
+#if FW_VERSION == 100
+struct RegEntryC_BE8A4 {
+    s32 kind;
+    const char *name;
+    void *dst;
+};
+extern "C" {
+extern const char D_00131640[];
+extern RegEntryC_BE8A4 D_00138BF0[15];
+extern ItemA8_BE8A4 D_0013B918;
+}
+extern "C" s32 func_000BE8A4(void *reg, s32 idx, ItemA8_BE8A4 *out) {
+    char catName[0x101];
+    char keyName[0x101];
+    u32 hCat;
+    u32 hKey;
+    u32 type;
+    u32 size;
+    u32 val0;
+    u32 val2;
+    u32 val3;
+
+    sce_paf_private_memset(catName, 0, sizeof(catName));
+    sce_paf_private_sprintf(catName, D_00131640, idx);
+    if (((s32 (*)(void *, char *, s32, u32 *)) sceRegOpenCategory)(reg, catName, 2, &hCat) != 0) {
+        ((s32 (*)(void *)) sceRegCloseRegistry)(reg);
+        return 0x8046000D;
+    }
+    for (s32 i = 0; i < 15; i++) {
+        sce_paf_private_memset(keyName, 0, sizeof(keyName));
+        sce_paf_private_strcpy(keyName, D_00138BF0[i].name);
+        s32 r = ((s32 (*)(u32, char *, u32 *, u32 *, u32 *)) sceRegGetKeyInfo)(hCat, keyName, &hKey, &type, &size);
+        if (r != 0) {
+            ((s32 (*)(u32)) sceRegCloseCategory)(hCat);
+            return 0x8046000D;
+        }
+        switch (D_00138BF0[i].kind) {
+        case 0:
+            if (size >= 5) {
+                ((s32 (*)(u32)) sceRegCloseCategory)(hCat);
+                return 0x8046000D;
+            }
+            r = ((s32 (*)(u32, u32, void *, u32)) sceRegGetKeyValue)(hCat, hKey, &val0, size);
+            *(float *) D_00138BF0[i].dst = (float) val0 * 0.015625f;
+            break;
+        case 1:
+            if (size >= 0x41) {
+                ((s32 (*)(u32)) sceRegCloseCategory)(hCat);
+                return 0x8046000D;
+            }
+            r = ((s32 (*)(u32, u32, void *, u32)) sceRegGetKeyValue)(hCat, hKey, D_00138BF0[i].dst, size);
+            break;
+        case 2:
+            if (size >= 5) {
+                ((s32 (*)(u32)) sceRegCloseCategory)(hCat);
+                return 0x8046000D;
+            }
+            r = ((s32 (*)(u32, u32, void *, u32)) sceRegGetKeyValue)(hCat, hKey, &val2, size);
+            *(float *) D_00138BF0[i].dst = (float) val2 * 0.015625f;
+            break;
+        case 3:
+            if (size >= 5) {
+                ((s32 (*)(u32)) sceRegCloseCategory)(hCat);
+                return 0x8046000D;
+            }
+            r = ((s32 (*)(u32, u32, void *, u32)) sceRegGetKeyValue)(hCat, hKey, &val3, size);
+            *(u16 *) D_00138BF0[i].dst = (u16) val3;
+            break;
+        }
+        if (r != 0) {
+            ((s32 (*)(u32)) sceRegCloseCategory)(hCat);
+            return 0x8046000D;
+        }
+    }
+    *out = D_0013B918;
+    ((s32 (*)(u32)) sceRegCloseCategory)(hCat);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE8A4);
+#endif
 s32 func_00117D98(s32 arg0) {
     sceRegCloseRegistry();
     return 0;
