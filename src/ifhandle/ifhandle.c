@@ -1694,7 +1694,41 @@ struct mbuf *sceNetMDup(struct mbuf *m, int off, int len, int wait)
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMDup);
 #endif
 
+#if FW_VERSION == 100
+void sceNetMCat(struct mbuf *m, struct mbuf *n)
+{
+	u32 oldK1 = shiftK1Noreorder();
+
+	if (m == NULL) {
+		setK1(oldK1);
+		return;
+	}
+	if (!k1ok(m)) {
+		goto end;
+	}
+	if (n != NULL && k1IsUserMode() && (s32)n < 0) {
+		setK1(oldK1);
+		return;
+	}
+	while (m->m_next != NULL) {
+		m = m->m_next;
+	}
+	for (; n != NULL; n = sceNetMFree(n)) {
+		if ((m->m_flags & M_EXT) ||
+		    m->m_data + m->m_len + n->m_len >= &m->m_dat[MLEN]) {
+			m->m_next = n;
+			setK1(oldK1);
+			return;
+		}
+		memcpy(m->m_data + m->m_len, n->m_data, n->m_len);
+		m->m_len += n->m_len;
+	}
+end:
+	setK1(oldK1);
+}
+#else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMCat);
+#endif
 
 #if FW_VERSION < 201
 int sceNetIfhandle_driver_5FB31C72(int *a, int *b, int *c, int *d)
