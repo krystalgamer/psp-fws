@@ -7097,7 +7097,11 @@ s32 func_0006AAE8(void);
 s32 func_0006AED4(void* arg0, void* arg1);
 void func_0006AF84(void);
 void func_0006AF8C(void);
+#if FW_VERSION == 100
+void func_0006B1C0(void *, float, float);
+#else
 void func_0006B1C0(void *);
+#endif
 #ifdef __cplusplus
 void func_0006B418(void *, vec4 const &, float, float);
 #endif

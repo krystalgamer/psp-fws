@@ -151,7 +151,7 @@ void paf::PhXmList::CloseOff(int i, float a, float b) {
     }
     it = items->next;
     PafListAdvance(it, idx);
-    func_000F55E0(it->value);
+    func_000F55E0(it->value, a, b);
     unk3B0 = 0;
     func_000F9F74(this, 200.0f);
 }
