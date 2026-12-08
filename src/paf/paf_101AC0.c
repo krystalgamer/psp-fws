@@ -1715,7 +1715,32 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106250);
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106260);
 #endif
 
+#if FW_VERSION == 100
+extern const float D_001306D4;
+extern const float D_0019C11C;
+struct Obj_106380 {
+    u8 pad0[0x20];
+    u8 unk20[0x780];
+    u8 unk7A0[0x6C0];
+    float unkE60;
+    float unkE64;
+};
+static inline void set_v4_106380(vec4 &v, float x, float y, float z, float w) {
+    v.x = x; v.y = y; v.z = z; v.w = w;
+}
+extern "C" s32 func_00106380(s32 self_i) {
+    Obj_106380 *self = (Obj_106380 *) self_i;
+    vec4 sz;
+    ((s32 (*)(void *, s32, vec4 *)) func_000694FC)(self->unk20, 0x12, &sz);
+    vec4 v;
+    set_v4_106380(v, 0.0f, sz.y * ((D_001306D4 - self->unkE60) - self->unkE64 * D_001306D4), 0.0f, D_0019C11C);
+    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->unk7A0, 0x10, &v);
+    set_v4_106380(v, sz.x, sz.y * self->unkE64, sz.z, D_0019C11C);
+    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->unk7A0, 0x12, &v);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106380);
+#endif
 
 #if FW_VERSION == 100
 struct Base_106454 {
