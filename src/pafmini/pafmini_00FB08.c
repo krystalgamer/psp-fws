@@ -314,7 +314,23 @@ INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_000103DC);
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_000104F8);
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+struct Obj_10838 {
+    u8 pad0[0x18];
+    bool flag18;
+    u8 pad19[3];
+    s32 state;
+    s32 f20;
+    s32 f24;
+    s32 f28;
+    s32 sema;
+    u8 pad30[8];
+    s32 f38;
+};
+extern "C" void func_00010838(Obj_10838 *self, void (*cb)(s32, s32, s32, bool));
+#else
 extern "C" void func_00010838(void);
+#endif
 extern "C" void func_000108FC(void *, M2C_UNK (*)(s32, s32, s32, s32));
 struct L10C00;
 extern "C" void func_00010C00(L10C00 *, void *);
@@ -394,7 +410,25 @@ INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00010664);
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0001075C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_00010838(Obj_10838 *self, void (*cb)(s32, s32, s32, bool)) {
+    sceKernelWaitSema(self->sema, 1, 0);
+    self->state = 2;
+    s32 a = self->f20;
+    s32 c = self->f24;
+    s32 d = self->f28;
+    bool b = self->flag18;
+    sceKernelSignalSema(self->sema, 1);
+    if (cb != 0) {
+        cb(a, c, d, !b);
+    }
+    sceKernelWaitSema(self->sema, 1, 0);
+    func_000A476C(&self->f38);
+    sceKernelSignalSema(self->sema, 1);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00010838);
+#endif
 
 extern "C" void func_000108FC(void *arg0, M2C_UNK (*arg1)(s32, s32, s32, s32)) {
     register s32 a __asm__("$18");
