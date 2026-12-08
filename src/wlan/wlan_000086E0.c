@@ -1059,7 +1059,43 @@ s32 func_0000F39C(void *dev)
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000F39C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+typedef struct __attribute__((packed)) {
+    u16 cmd;
+    u16 len;
+    u16 seq;
+    u16 res;
+    u16 param;
+} WlanCmdHdr05;
+
+s32 func_0000F4B8(void *dev, u32 mode)
+{
+    void *ctx = M2C_FIELD(M2C_FIELD(dev, void **, 0x7C), void **, 0x40);
+    WlanCmdHdr05 *hdr = (WlanCmdHdr05 *)((u8 *)ctx + 4);
+
+    sceKernelWaitSema(M2C_FIELD(ctx, s32 *, 0), 1, NULL);
+    hdr->cmd = 5;
+    hdr->len = 0x2C;
+    hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
+    switch (mode) {
+    case 0:
+        hdr->param = 1;
+        break;
+    case 1:
+        hdr->param = 2;
+        break;
+    case 2:
+        hdr->param = 2;
+        break;
+    default:
+        hdr->param = 2;
+        break;
+    }
+    func_0000B194(hdr, 0x2C);
+    func_0000C488(dev, hdr, 0x2C);
+    return 0;
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000F4B8);
 #endif
 
@@ -1369,7 +1405,43 @@ INCLUDE_ASM("nonmatchings/wlan_000086E0", func_00010464);
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000DA38);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION == 100
+extern const u8 D_00019090[50];
+
+typedef struct __attribute__((packed)) {
+    u16 p1;
+    char data[8];
+} WlanTblEntry;
+
+typedef struct __attribute__((packed)) {
+    u16 cmd;
+    u16 len;
+    u16 seq;
+    u16 res;
+    u16 p1;
+    u16 pad;
+    char data[8];
+} WlanCmdHdr22;
+
+s32 func_000105B0(void *dev, s32 idx)
+{
+    void *ctx = M2C_FIELD(M2C_FIELD(dev, void **, 0x7C), void **, 0x40);
+    WlanCmdHdr22 *hdr = (WlanCmdHdr22 *)((u8 *)ctx + 4);
+    WlanTblEntry tbl[5];
+
+    __builtin_memcpy(tbl, D_00019090, sizeof(tbl));
+    sceKernelWaitSema(M2C_FIELD(M2C_FIELD(M2C_FIELD(dev, void **, 0x7C), void **, 0x40), s32 *, 0), 1, NULL);
+    memset(hdr, 0, 0x14);
+    hdr->cmd = 0x22;
+    hdr->len = 0x14;
+    hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
+    hdr->p1 = tbl[idx].p1;
+    __builtin_memcpy(hdr->data, tbl[idx].data, 8);
+    func_0000B194(hdr, 0x14);
+    func_0000C488(dev, hdr, 0x14);
+    return 0;
+}
+#elif FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_000105B0);
 #endif
 
@@ -1943,7 +2015,95 @@ s32 func_000126AC(SceWlanMac *m, u8 *f) {
 
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000ED5C);
 
+#if FW_VERSION == 100
+typedef struct __attribute__((packed)) {
+    char mac[6];        /* 0x00 */
+    u8 ssid[0x20];      /* 0x06 */
+    u8 mode;            /* 0x26 */
+    u16 beacon;         /* 0x27 */
+    u8 unk29;           /* 0x29 */
+    u8 pad2A[0x10];     /* 0x2A */
+    u8 unk3A;           /* 0x3A */
+    u8 unk3B;           /* 0x3B */
+    u8 ch;              /* 0x3C */
+    u8 pad3D[4];        /* 0x3D */
+    u8 unk41;           /* 0x41 */
+    u8 unk42;           /* 0x42 */
+    u16 atim;           /* 0x43 */
+    u8 pad45[4];        /* 0x45 */
+    struct {
+        u8 b0 : 1;
+        u8 b1 : 1;
+        u8 b2 : 1;
+        u8 b3 : 1;
+        u8 b4 : 1;
+        u8 b5 : 1;
+        u8 b6 : 2;
+    } cap;              /* 0x49 */
+    u8 pad4A;           /* 0x4A */
+    u8 rates[8];        /* 0x4B */
+} WlanF2DCDst;
+
+typedef struct {
+    u8 pad0[4];         /* 0x00 */
+    char mac[6];        /* 0x04 */
+    u8 padA[2];         /* 0x0A */
+    u8 ssid[0x20];      /* 0x0C */
+    u8 pad2C[4];        /* 0x2C */
+    struct {
+        u16 b0 : 1;
+        u16 b1 : 1;
+        u16 b2 : 1;
+        u16 b3 : 1;
+        u16 b4 : 1;
+        u16 b5 : 1;
+    } cap;              /* 0x30 */
+    u8 unk32;           /* 0x32 */
+    u8 pad33;           /* 0x33 */
+    u8 pad34[8];        /* 0x34 */
+    u16 beacon;         /* 0x3C */
+    u8 pad3E[2];        /* 0x3E */
+    u16 atim;           /* 0x40 */
+    u8 pad42[0xA];      /* 0x42 */
+    u32 freq;           /* 0x4C */
+    u8 pad50[0xC];      /* 0x50 */
+    u32 mode;           /* 0x5C */
+    struct {
+        u8 flag;
+        u8 rate;
+    } rates[8];         /* 0x60 */
+} WlanF2DCSrc;
+
+void func_0000F2DC(WlanF2DCDst *dst, WlanF2DCSrc *src)
+{
+    s32 i;
+
+    __builtin_memcpy(dst->mac, src->mac, 6);
+    __builtin_memcpy(dst->ssid, src->ssid, 0x20);
+    dst->mode = (src->mode == 0) ? 2 : 1;
+    dst->beacon = src->beacon;
+    dst->unk29 = src->unk32;
+    dst->unk3A = 3;
+    dst->unk3B = 1;
+    dst->ch = func_00003B78(src->freq);
+    dst->unk41 = 6;
+    dst->unk42 = 2;
+    dst->atim = src->atim;
+    dst->cap.b0 = src->cap.b0;
+    dst->cap.b1 = src->cap.b1;
+    dst->cap.b5 = src->cap.b5;
+    dst->cap.b2 = src->cap.b2;
+    dst->cap.b3 = src->cap.b3;
+    dst->cap.b4 = src->cap.b4;
+    for (i = 0; i < 8; i++) {
+        if (src->rates[i].rate == 0)
+            break;
+        dst->rates[i] = ((src->rates[i].flag == 0) ? 0x80 : 0) | src->rates[i].rate;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000F2DC);
+#endif
 
 s32 func_00013620(SceWlanMac *mac, void *buf, u32 size) {
     u16 n;
@@ -2168,7 +2328,73 @@ s32 func_00010720(SceWlanMac *mac, s32 unused, void *data, u32 len) {
 
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_000152B4);
 
+#if FW_VERSION == 100
+typedef struct {
+    u8 pad0[0x7C];
+    u8 *priv;
+    u8 pad80[0x40];
+    u8 *unkC0;
+    u8 padC4[0x2C];
+    s32 unkF0;
+    u8 padF4[0x56];
+    u16 unk14A;
+    s32 unk14C;
+    u32 unk150;
+    s32 unk154;
+    s32 unk158;
+    s32 unk15C;
+    u8 arr160[4];
+} WlanDev10A58;
+
+extern u8 D_0002A0C2;
+void func_00010FE8(void *dev);
+
+void func_00010A58(void *arg0)
+{
+    WlanDev10A58 *dev = arg0;
+    u8 *priv = dev->priv;
+    s32 idx;
+    u32 val;
+    u8 *msg;
+
+    if (*(s32 *)(priv + 0x6C) == 0) {
+        if (*(u32 *)(priv + 0x4C) >= 0x19) {
+            if (dev->unkF0 != 0) {
+                if (dev->unk14A != 0 || dev->unk15C == 1)
+                    idx = dev->unk154 - 1;
+                else
+                    idx = dev->unk14C;
+                val = dev->arr160[idx];
+                if (val != dev->unk150) {
+                    dev->unk150 = val;
+                    msg = (u8 *)func_0000840C(dev->unkC0, 0x1C);
+                    if (msg != NULL) {
+                        *(u32 *)(msg + 8) = 0x8000000C;
+                        if (sceKernelSendMbx(*(s32 *)(dev->unkC0 + 0x26C), msg) != 0)
+                            func_000067B8(dev->unkC0, msg);
+                    }
+                }
+            }
+            sceKernelWaitSema(*(s32 *)(priv + 0x3C), 1, NULL);
+            func_00010FE8(dev);
+            if ((u8)(D_0002A0C2 % 6) == 0) {
+                msg = (u8 *)func_0000840C(dev->unkC0, 0x1C);
+                if (msg != NULL) {
+                    *(u32 *)(msg + 8) = 0x80000002;
+                    if (sceKernelSendMbx(*(s32 *)(dev->unkC0 + 0x26C), msg) != 0)
+                        func_000067B8(dev->unkC0, msg);
+                }
+            }
+            D_0002A0C2 = (D_0002A0C2 == 0xFF) ? 0 : (D_0002A0C2 + 1);
+            func_00013620((SceWlanMac *)dev, *(void **)(priv + 0x54), *(u32 *)(priv + 0x4C));
+            sceKernelSignalSema(*(s32 *)(priv + 0x3C), 1);
+        }
+        *(s32 *)(priv + 0x6C) = 1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_00010A58);
+#endif
 
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_00010C1C);
 #endif
