@@ -1187,7 +1187,39 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00081944);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00081FCC);
 
+#if FW_VERSION == 100
+struct V24_82654 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual int v24(s32, s32, float);
+};
+extern "C" const float D_000DA35C;
+extern "C" void func_00082654(void *a0, void *a1, s32 a2, vec4 *a3) {
+    float f0 = a3->x;
+    float f1 = M2C_FIELD(a1, float *, 0x10);
+    float v;
+    if (f0 > f1) {
+        v = f0;
+    } else {
+        float k = D_000DA35C;
+        a3->x = k;
+        a3->y = k;
+        a3->z = k;
+        a3->w = k;
+        v = f1;
+    }
+    M2C_FIELD(a0, V24_82654 **, 0x1E8)->v24(7, 0x14, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00082654);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000826B8);
 
