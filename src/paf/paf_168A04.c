@@ -98,9 +98,47 @@ INCLUDE_ASM("nonmatchings/paf_168A04", func_00167B78);
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+extern "C" s32 func_0012176C(char *p, s32 n, u32 lim);
+
+extern "C" s32 func_001215BC(void *arg0, s32 idx, s32 *out) {
+    s32 r = 0;
+    if (((u32 (*)(void *)) func_0016B084)((u8 *) M2C_FIELD(arg0, void **, 0x20) + 8) != 0) {
+        if (idx >= (s32) ((u32 (*)(void *)) func_0016B084)((u8 *) M2C_FIELD(arg0, void **, 0x20) + 8)) {
+            r = 0x80615100;
+        } else {
+            u8 *e = (u8 *) M2C_FIELD(arg0, void **, 0x24) + idx * 10;
+            out[1] = ((u32 (*)(void *)) func_0016B084)(e + 6) << 11;
+            out[0] = ((u32 (*)(void *)) func_0016B084)(e + 2);
+        }
+    } else {
+        r = 0x80615025;
+    }
+    return r;
+}
+
+extern "C" s32 func_00121674(void *arg0, u32 lim, s32 *out) {
+    s32 r = 0;
+    if (((u32 (*)(void *)) func_0016B084)((u8 *) M2C_FIELD(arg0, void **, 0x20) + 8) != 0) {
+        s32 cnt = ((u32 (*)(void *)) func_0016B084)((u8 *) M2C_FIELD(arg0, void **, 0x20) + 8);
+        s32 idx = func_0012176C(M2C_FIELD(arg0, char **, 0x24), cnt, lim);
+        if (idx < 0) {
+            r = idx;
+        } else {
+            u8 *e = (u8 *) (idx * 10);
+            out[1] = ((u32 (*)(void *)) func_0016B084)(e + 6) << 11;
+            out[0] = ((u32 (*)(void *)) func_0016B084)(e + 2);
+        }
+    } else {
+        r = 0x80615025;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_168A04", func_001215BC);
 
 INCLUDE_ASM("nonmatchings/paf_168A04", func_00121674);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0012172C(s32 a0, s32 a1) {
