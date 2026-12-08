@@ -872,7 +872,37 @@ INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN3paf7Surface6UnlockEv);
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN3paf7Surface4CopyEiPKv10ImageOrderi);
 
+#if FW_VERSION == 100
+struct SurfCopy {
+    u8 pad0[8];
+    s32 unk8;
+    u8 padC[0xC];
+    s32 unk18;
+    s32 unk1C;
+    ImageOrder unk20;
+    u8 pad24[0x20];
+    s32 unk44;
+    s32 unk48;
+};
+int paf::Surface::Copy(int page, const paf::SurfaceRCPtr<paf::Surface> &src, int srcPage) {
+    SurfCopy *self = (SurfCopy *) this;
+    if (srcPage < 0 || src.ptr == 0 || srcPage >= ((SurfCopy *) src.ptr)->unk48) {
+        return 0x66;
+    }
+    if (((SurfCopy *) src.ptr)->unk8 != self->unk8 ||
+        ((SurfCopy *) src.ptr)->unk18 != self->unk18 ||
+        ((SurfCopy *) src.ptr)->unk1C != self->unk1C) {
+        return 0x67;
+    }
+    void *row = (void *) func_0008F7F0(src.ptr, srcPage);
+    if (row == 0) {
+        return 0x64;
+    }
+    return Copy(page, row, ((SurfCopy *) src.ptr)->unk20, ((SurfCopy *) src.ptr)->unk44);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN3paf7Surface4CopyEiRKNS_12SurfaceRCPtrIS0_EEi);
+#endif
 
 void func_000A9B48(void *arg0) {
     s32 temp_a1;

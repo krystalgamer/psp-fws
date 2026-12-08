@@ -45,7 +45,45 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000935D8);
 #endif
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_000EFB48(void *, void *);
+struct PhScrollEF900 {
+    u8 pad0[0x1E8];
+    void *unk1E8;
+    u8 pad1EC[0x144];
+    float unk330;
+    float unk334;
+    float unk338;
+    float unk33C;
+    float unk340;
+    float unk344;
+    float unk348;
+};
+extern "C" s32 func_000EF900(PhScrollEF900 *self, s32 a1, float val, float duration) {
+    if (duration < 0.0f) {
+        return -1;
+    }
+    if (val < 0.0f) {
+        val = 0.0f;
+    } else {
+        float maxVal = self->unk334 - self->unk338;
+        if (maxVal < val) {
+            val = maxVal;
+        }
+    }
+    if (duration == 0.0f) {
+        duration = self->unk348;
+    }
+    self->unk340 = val;
+    self->unk344 = val;
+    self->unk33C = self->unk330;
+    scePaf_DDA68BE8(self, 0x1000009, duration, 0.0f, a1, (void *) func_000EFB48, 0);
+    func_000EFA00(self);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000EF900);
+#endif
 
 #if FW_VERSION < 280
 s32 func_000EF9C0(void *arg0, float fparg0) {
