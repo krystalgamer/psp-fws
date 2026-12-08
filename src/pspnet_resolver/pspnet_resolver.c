@@ -298,7 +298,53 @@ s32 sceNetResolverDelete(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_000003FC(void *buf, u32 buflen, s32 *rid)
+{
+    struct _sce_pspnet_resolver_ctx_list *ctx;
+    s32 intr;
+    s32 new_rid;
+    s32 cand;
+    s32 ret = 0;
+
+    ctx = (struct _sce_pspnet_resolver_ctx_list *)sceNetMallocInternal(sizeof(*ctx));
+    if (ctx == NULL)
+        return 0x80410407;
+
+    __builtin_memset(ctx, 0, sizeof(*ctx));
+    intr = sceKernelCpuSuspendIntr();
+    cand = (D_00002344 == 0x20) ? 1 : D_00002344 + 1;
+    while (cand != D_00002344) {
+        struct _sce_pspnet_resolver_ctx_list *e;
+        for (e = *(struct _sce_pspnet_resolver_ctx_list **)&D_00001F78; e != NULL; e = e->next) {
+            if (e->rid == cand)
+                break;
+        }
+        if (e == NULL) {
+            D_00002344 = cand;
+            new_rid = cand;
+            goto got_rid;
+        }
+        cand = (cand == 0x20) ? 1 : cand + 1;
+    }
+    new_rid = 0x80410406;
+got_rid:
+    if (new_rid >= 0) {
+        ctx->buflen = buflen;
+        ctx->next = *(struct _sce_pspnet_resolver_ctx_list **)&D_00001F78;
+        ctx->rid = new_rid;
+        ctx->buf = buf;
+        *(struct _sce_pspnet_resolver_ctx_list **)&D_00001F78 = ctx;
+        *rid = new_rid;
+    } else {
+        ret = new_rid;
+    }
+    sceKernelCpuResumeIntr(intr);
+    if (ret < 0)
+        sceNetFreeInternal(ctx);
+    return ret;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_resolver", func_000003FC);
 #endif
 
@@ -701,7 +747,54 @@ INCLUDE_ASM("nonmatchings/pspnet_resolver", func_0000157C);
 INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001720);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+int parse_dns_header(const char **top_ptr, const char *border, u_int16_t id, u_int16_t *qdcount, u_int16_t *ancount, int *tryagain)
+{
+    struct _sce_pspnet_resolver_dns_header hdr;
+    const char *p = *top_ptr;
+    const char *next = p + sizeof(hdr);
+    int ret = 0;
+
+    if (border < next) {
+        ret = 0x8041040D;
+        goto end;
+    }
+    __builtin_memcpy(&hdr, p, sizeof(hdr));
+
+    if (hdr.id != id) {
+        *tryagain = 1;
+        ret = 0x80410410;
+        goto end;
+    }
+    if (hdr.qr != 1 || hdr.opcode != 0) {
+        ret = 0x8041040D;
+        goto end;
+    }
+    if ((u16)__builtin_allegrex_wsbh(hdr.qdcount) != 1) {
+        ret = 0x8041040D;
+        goto end;
+    }
+    if (hdr.tc != 0) {
+        ret = 0x8041040B;
+        goto end;
+    }
+    if (hdr.rcode != 0) {
+        switch (hdr.rcode) {
+        case 1: ret = 0x80410412; goto end;
+        case 2: *tryagain = 1; ret = 0x80410413; goto end;
+        case 3: ret = 0x80410414; goto end;
+        case 4: ret = 0x80410415; goto end;
+        case 5: ret = 0x80410416; goto end;
+        default: ret = 0x8041040D; goto end;
+        }
+    }
+    *qdcount = 1;
+    *ancount = __builtin_allegrex_wsbh(hdr.ancount);
+end:
+    *top_ptr = next;
+    return ret;
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/pspnet_resolver", parse_dns_header);
 #endif
 
@@ -741,7 +834,79 @@ end:
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+int func_000019A4(const char **top_ptr, const char *border, const char *buf_top, const char *buf_border, const char *qname, const char *qname_border, int *match_out);
+
+int func_00001470(struct _sce_pspnet_resolver_ctx_list *entry, const char **top_ptr, const char *border, const char *buf_top, const char *qname, const char *qname_border, void *out_addr, char *out_name, size_t out_len, u_int16_t ancount)
+{
+    const char *p = *top_ptr;
+    const char *next_p = p;
+    int match = 0;
+    int i;
+    int ret = 0;
+    u_int16_t tmp16;
+
+    for (i = 0; i < ancount; i++) {
+        u_int16_t rtype, rclass, rdlen;
+        const char *rdata;
+
+        ret = func_000019A4(&p, border, buf_top, border, qname, qname_border, &match);
+        if (ret < 0)
+            goto end;
+        next_p = p + 10;
+        if (border < next_p) {
+            ret = 0x8041040D;
+            goto end;
+        }
+        __builtin_memcpy(&tmp16, p, 2);
+        p += 2;
+        rtype = __builtin_allegrex_wsbh(tmp16);
+        __builtin_memcpy(&tmp16, p, 2);
+        p += 6;
+        rclass = __builtin_allegrex_wsbh(tmp16);
+        __builtin_memcpy(&tmp16, p, 2);
+        p += 2;
+        rdlen = __builtin_allegrex_wsbh(tmp16);
+        rdata = next_p;
+        next_p += rdlen;
+        if (border < next_p) {
+            ret = 0x8041040D;
+            goto end;
+        }
+        if (match == 0 || rclass != 1) {
+            p = next_p;
+            continue;
+        }
+        if (rtype == 5) {
+            char *cname_border = (char *)entry->buf + entry->buflen;
+            ret = get_domain_name(rdata, border, (char *)border, &cname_border, buf_top, border);
+            if (ret < 0)
+                goto end;
+            qname = border;
+            qname_border = cname_border;
+        } else if (rtype == 1) {
+            if (rdlen != 4) {
+                ret = 0x8041040D;
+                goto end;
+            }
+            __builtin_memcpy(out_addr, rdata, 4);
+            break;
+        } else if (rtype == 12) {
+            char *name_border = out_name + out_len;
+            ret = get_domain_name(rdata, border, out_name, &name_border, buf_top, border);
+            if (ret < 0)
+                goto end;
+            break;
+        }
+        p = next_p;
+    }
+    if (match == 0)
+        ret = 0x80410411;
+end:
+    *top_ptr = next_p;
+    return ret;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001470);
 #endif
 
