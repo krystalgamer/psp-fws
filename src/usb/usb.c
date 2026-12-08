@@ -503,7 +503,81 @@ s32 func_00001AD0(void) {
 INCLUDE_ASM("nonmatchings/usb", func_00001AD0);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00001B54(void) {
+    SceUsbdDriver *drv = g_usbbd.drivers;
+    s32 recip = g_usbbd.setup.bmRequestType & 0x1F;
+    s32 ret = -1;
+
+    switch (recip) {
+    case 1: {
+        s32 iface = g_usbbd.setup.wIndex & 0xFF;
+        while (drv != NULL) {
+            if (iface < drv->interface->unk4 + drv->interface->numInterfaces) {
+                if (drv->processRequest != NULL) {
+                    ret = drv->processRequest(recip, iface - drv->interface->unk4, &g_usbbd.setup);
+                }
+                drv = drv->link;
+                while (drv != NULL) {
+                    if (drv->processRequest != NULL) {
+                        drv->processRequest(recip, -1, &g_usbbd.setup);
+                    }
+                    drv = drv->link;
+                }
+                break;
+            }
+            if (drv->processRequest != NULL) {
+                drv->processRequest(recip, -1, &g_usbbd.setup);
+            }
+            drv = drv->link;
+        }
+        break;
+    }
+    case 2: {
+        s32 ep = g_usbbd.setup.wIndex & 0xF;
+        while (drv != NULL) {
+            SceUsbdEndpoint *eps = drv->endpoints;
+            s32 i;
+            for (i = 0; i < drv->numEndpoints; i++) {
+                if (eps[i].busEndpointNumber == ep) {
+                    if (drv->processRequest != NULL) {
+                        ret = drv->processRequest(recip, eps[i].endpointNumber, &g_usbbd.setup);
+                    }
+                    drv = drv->link;
+                    while (drv != NULL) {
+                        if (drv->processRequest != NULL) {
+                            drv->processRequest(recip, -1, &g_usbbd.setup);
+                        }
+                        drv = drv->link;
+                    }
+                    goto done;
+                }
+            }
+            if (drv->processRequest != NULL) {
+                drv->processRequest(recip, -1, &g_usbbd.setup);
+            }
+            drv = drv->link;
+        }
+        break;
+    }
+    case 0:
+    default:
+        while (drv != NULL) {
+            if (drv->processRequest != NULL) {
+                s32 r = drv->processRequest(recip, 0, &g_usbbd.setup);
+                if (r >= 0)
+                    ret = r;
+            }
+            drv = drv->link;
+        }
+        break;
+    }
+done:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/usb", func_00001B54);
+#endif
 
 #if FW_VERSION < 282
 void func_00001D94(void) {
