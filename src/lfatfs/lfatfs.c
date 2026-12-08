@@ -6756,7 +6756,41 @@ s32 IsBadBlock(LFlashDev *dev, s32 block) {
     return ret;
 }
 
+#if FW_VERSION == 100
+s32 ReadPhysicalBlock(LFlashDev *dev, u32 pbn) {
+    u32 ppn = pbn * dev->pagesPerBlock;
+    s32 ret;
+
+    sceNandLock(0);
+    ret = sceNandReadBlockWithRetry(ppn + (dev->pagesPerBlock << 6), dev->blockBuf, dev->spareBuf);
+    sceNandUnlock();
+    if (ret < 0) {
+        switch (ret) {
+        case (s32)0x80230003: {
+            s32 lbn = func_00007F58(dev->spareBuf);
+            if (lbn != 0xFFFF) {
+                Kprintf("lflash.c:%s:SCE_NAND_ERROR_READ_ECCFAILED: pbn 0x%04x, lbn 0x%04x\n", "ReadPhysicalBlock", pbn, lbn);
+            }
+            return 0x80230003;
+        }
+        case (s32)0x80230009: {
+            s32 lbn = func_00007F58(dev->spareBuf);
+            if (lbn != 0xFFFF) {
+                Kprintf("lflash.c:%s:SCE_NAND_ERROR_READEXTRA_ECCFAILED: pbn 0x%04x, lbn 0x%04x\n", "ReadPhysicalBlock", pbn, lbn);
+            }
+            return 0x80230009;
+        }
+        default:
+            Kprintf("lflash.c:%s:sceNandReadPage failed 0x%x, pbn 0x%x\n", "ReadPhysicalBlock", ret, pbn);
+            lflashAssert(0, D_0000C56C, "ReadPhysicalBlock", 0x353);
+            return ret;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", ReadPhysicalBlock);
+#endif
 #endif
 
 #if FW_VERSION == 201
