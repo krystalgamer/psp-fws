@@ -199,7 +199,58 @@ INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigGetRouteInfo);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigAddArp);
 
+#if FW_VERSION == 100
+#ifndef RT_ROUNDUP
+#define RT_ROUNDUP(a) ((a) > 0 ? (1 + (((a) - 1) | (sizeof(long) - 1))) : sizeof(long))
+#endif
+
+s32 func_00001624(s32 sock, void *msg, s32 type, void *dst, void *gw, void *mask, void *ll, s32 seq);
+
+s32 sceNetConfigDelArp(s32 arg0, s32 arg1) {
+    struct {
+        struct rt_msghdr rtm;
+        u8 space[512];
+    } msg;
+    struct sockaddr_in sin;
+    u8 *ip = (u8 *)arg1;
+    s32 sock;
+    s32 ret;
+    struct sockaddr_in *sin2;
+    struct sockaddr *sdl;
+
+    sock = sceNetInetSocket(0x11, 3, 0);
+    if (sock < 0) {
+        return 0x80410280;
+    }
+    memset(&sin, 0, sizeof(sin));
+    sin.sin_len = 0x10;
+    sin.sin_family = 2;
+    sin.sin_addr.s_addr = (ip[3] << 24) | ((ip[2] << 16) | ((ip[1] << 8) | ip[0]));
+
+    ret = func_00001624(sock, &msg, 4, &sin, NULL, NULL, NULL, ++D_0002EB44);
+    if (ret < 0) {
+        goto end;
+    }
+    sin2 = (struct sockaddr_in *)msg.space;
+    sdl = (struct sockaddr *)((u8 *)sin2 + RT_ROUNDUP(sin2->sin_len));
+    if (sin2->sin_addr.s_addr == sin.sin_addr.s_addr) {
+        if (sdl->sa_family != 0x12 || (msg.rtm.rtm_flags & 0x402) != 0x400 || ((u8 *)sdl)[4] != 6) {
+            ret = 0x80410284;
+            goto end;
+        }
+    }
+    if (sdl->sa_family != 0x12) {
+        ret = 0x80410284;
+        goto end;
+    }
+    ret = func_00001624(sock, &msg, 2, NULL, NULL, NULL, NULL, ++D_0002EB44);
+end:
+    sceNetInetClose(sock);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigDelArp);
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigFlushArp);
 
