@@ -95,11 +95,102 @@ end:
 INCLUDE_ASM("nonmatchings/libatrac3plus", sceAtracSetHalfwayBuffer);
 #endif
 
+#if FW_VERSION == 100
+s32 sceAtracSetDataAndGetID(void *buf, u32 bufSize)
+{
+	WaveFmt fmt;
+	unsigned int a = 0;
+	unsigned int c;
+	unsigned int d;
+	int e = 0;
+	int f = -1;
+	int g = -1;
+	int type;
+	int id;
+	int ret;
+
+	type = func_00001748((unsigned char *)buf, bufSize, &fmt, &a, &c, &d, &e, &f, &g);
+	if (type == -1 || type == 1) {
+		return 0x80630006;
+	}
+	if (type == 3) {
+		id = sceAtracGetAtracID(0x1001);
+	} else {
+		id = sceAtracGetAtracID(0x1000);
+	}
+	if (id < 0) {
+		return id;
+	}
+	ret = func_000024A0(&D_000039A0[id].info, &fmt, (unsigned char *)buf, a, bufSize, bufSize, c, d, e, f, g);
+	if (ret < 0) {
+		goto fail;
+	}
+	ret = func_00000D30(&D_000039A0[id], &fmt);
+	if (ret < 0) {
+		goto fail;
+	}
+	return id;
+fail:
+	if ((unsigned int)id < 4 && D_000039A0[id].inUse != 0) {
+		int intr = sceKernelCpuSuspendIntr();
+		D_000039A0[id].inUse = 0;
+		sceKernelCpuResumeIntr(intr);
+	}
+	return ret;
+}
+
+s32 sceAtracSetHalfwayBufferAndGetID(void *buf, u32 readSize, u32 bufSize)
+{
+	WaveFmt fmt;
+	unsigned int a = 0;
+	unsigned int c;
+	unsigned int d;
+	int e = 0;
+	int f = -1;
+	int g = -1;
+	int type;
+	int id;
+	int ret;
+
+	if (bufSize < readSize) {
+		return 0x80630013;
+	}
+	type = func_00001748((unsigned char *)buf, readSize, &fmt, &a, &c, &d, &e, &f, &g);
+	if (type == -1 || type == 1) {
+		return 0x80630006;
+	}
+	if (type == 3) {
+		id = sceAtracGetAtracID(0x1001);
+	} else {
+		id = sceAtracGetAtracID(0x1000);
+	}
+	if (id < 0) {
+		return id;
+	}
+	ret = func_000024A0(&D_000039A0[id].info, &fmt, (unsigned char *)buf, a, readSize, bufSize, c, d, e, f, g);
+	if (ret < 0) {
+		goto fail;
+	}
+	ret = func_00000D30(&D_000039A0[id], &fmt);
+	if (ret < 0) {
+		goto fail;
+	}
+	return id;
+fail:
+	if ((unsigned int)id < 4 && D_000039A0[id].inUse != 0) {
+		int intr = sceKernelCpuSuspendIntr();
+		D_000039A0[id].inUse = 0;
+		sceKernelCpuResumeIntr(intr);
+	}
+	return ret;
+}
+#else
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", sceAtracSetDataAndGetID);
 #endif
 
 INCLUDE_ASM("nonmatchings/libatrac3plus", sceAtracSetHalfwayBufferAndGetID);
+#endif
 
 #if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", sceAtracSetMOutHalfwayBuffer);

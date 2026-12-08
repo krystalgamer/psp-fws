@@ -1027,6 +1027,40 @@ s32 func_00002450(s32 unk0, s32 gain, s32 unk2) {
     setK1(oldK1);
     return 0;
 }
+#elif FW_VERSION == 100
+s32 audioInputThread(SceSize args, void *argp) {
+    while (sceKernelWaitEventFlag(g_audio.evFlagId[2], 1, 0x21, NULL, NULL) >= 0) {
+        u32 *dma = (u32 *)g_audio.dmaPtr[2];
+        u32 idx = (dma[9] < ((u32)&g_audio.buf512[0x100] - 0x80000000)) ? 1 : 0;
+        u16 *src = (u16 *)__builtin_allegrex_ins(0xA0000000, (u32)(g_audio.buf512 + idx * 0x100), 0, 29);
+        u32 step = g_audio.inputHwFreq;
+        u16 *dst = (u16 *)g_audio.inputBuf;
+        u32 i;
+
+        for (i = 1; i < 0x80; i += step) {
+            *dst++ = src[i];
+        }
+        g_audio.inputBuf = dst;
+        g_audio.inputCurSampleCnt -= 0x80 / step;
+        if (g_audio.inputCurSampleCnt == 0) {
+            if (g_audio.inputIsWaiting == 0) {
+                sceCodecInputDisable();
+                continue;
+            }
+            sceKernelSetEventFlag(g_audio.evFlagId[2], 2);
+        }
+        {
+            u32 *p0 = (u32 *)__builtin_allegrex_ins(0xA0000000, (u32)&g_audio.dmaLink[9 + idx * 2].next, 0, 29);
+            u32 *p1 = (u32 *)__builtin_allegrex_ins(0xA0000000, (u32)&g_audio.dmaLink[8 + idx * 2].next, 0, 29);
+            u32 v = __builtin_allegrex_ext((u32)&g_audio.dmaLink[9 + idx * 2], 0, 29);
+            *p0 = 0;
+            *p1 = v;
+            sceKernelDmaOpConcatenate(dma, (void *)__builtin_allegrex_ext((u32)&g_audio.dmaLink[8 + idx * 2], 0, 29));
+        }
+    }
+    sceKernelExitThread(0);
+    return 0;
+}
 #else
 INCLUDE_ASM("nonmatchings/audio", audioInputThread);
 #endif
