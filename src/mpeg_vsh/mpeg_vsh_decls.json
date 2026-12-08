@@ -130,7 +130,7 @@
   "func_00006178": "s32 func_00006178(s32 arg0);",
   "func_0000617C": "s32 func_0000617C(s32, s32, s32);",
   "func_000061CC": "s32 func_000061CC(s32 arg0);",
-  "func_00006234": "s32 func_00006234(s32);",
+  "func_00006234": "void func_00006234(u8 *p);",
   "func_0000639C": "s32 func_0000639C(void);",
   "func_00006420": "void func_00006420(void);",
   "func_00006484": "void func_00006484(s32 arg0, s32 arg1, s32 arg2, s32 arg3);",
