@@ -313,7 +313,26 @@ extern "C" void func_0004E470(s32 **self, s32 a, s32 b) {
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_0004E470);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000648F8(void *, void *, s32, s32, s32, s32, s32, s32);
+extern "C" void func_0004D604(void *);
+extern "C" s32 func_0004E50C(void *self, s32 a1, s32 a2, s32 a3, s32 a4) {
+    void *o = M2C_FIELD(self, void **, 0);
+    u8 *info = M2C_FIELD(o, u8 **, 0) + 0x40;
+    if (func_000648F8((u8 *)self + 4, o, a1, a2, a3, a4, 0, 0) == 0) {
+        return 0;
+    }
+    if (__builtin_expect(info[0xA0] != 0, 1)) {
+        s32 x20 = M2C_FIELD(info, s32 *, 0x20);
+        s32 x24 = M2C_FIELD(info, s32 *, 0x24);
+        return func_000648F8((u8 *)self + 0x24, M2C_FIELD(self, void **, 0), a1, a2, a3, a4, x20, x24);
+    }
+    func_0004D604((u8 *)self + 0x24);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_0004E50C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00065504);
 
