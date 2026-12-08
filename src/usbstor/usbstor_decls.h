@@ -48,7 +48,7 @@ extern u8 D_00002BCC[];
 extern u8 D_00002BD8[];
 extern s32 D_00002BF0;
 
-M2C_UNK Kprintf(M2C_UNK *, M2C_UNK *);
+s32 Kprintf(const char *, ...);
 void func_00001A40(void);
 void func_00001BB0(void);
 void func_00001BE4(void);

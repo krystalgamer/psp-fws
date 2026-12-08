@@ -138,7 +138,55 @@ end:
 	return ret;
 }
 
-INCLUDE_ASM("nonmatchings/n25d", sceNetAdhocAuth_driver_6CE209A3);
+int sceNetAdhocAuth_driver_6CE209A3(void)
+{
+	int ret = 0;
+	unsigned int oldk1;
+	int s;
+	Peer *p;
+
+	K1_SAVE(oldk1);
+	if (D_00003FF0 <= 0) {
+		ret = 0x80410681;
+		goto end;
+	}
+	if (D_00004614 == 0) {
+		ret = 0x80410682;
+		goto end;
+	}
+	if (D_00004614->unk0 != 1)
+		goto end;
+	s = sceKernelCpuSuspendIntr();
+	if (D_00004614->alarm > 0) {
+		sceKernelCancelAlarm(D_00004614->alarm);
+		D_00004614->alarm = 0;
+	}
+	sceKernelCpuResumeIntr(s);
+	for (p = D_00004614->first; p; p = p->next) {
+		if (p->state != 4)
+			continue;
+		{
+			int s1 = sceKernelCpuSuspendIntr();
+			if (M2C_FIELD(p, int *, 0x2E8) > 0) {
+				sceKernelCancelAlarm(M2C_FIELD(p, int *, 0x2E8));
+				M2C_FIELD(p, int *, 0x2E8) = 0;
+			}
+			sceKernelCpuResumeIntr(s1);
+		}
+		{
+			int s2 = sceKernelCpuSuspendIntr();
+			if (M2C_FIELD(p, int *, 0x2E4) > 0) {
+				sceKernelCancelAlarm(M2C_FIELD(p, int *, 0x2E4));
+				M2C_FIELD(p, int *, 0x2E4) = 0;
+			}
+			sceKernelCpuResumeIntr(s2);
+		}
+	}
+	func_000039D4((int *)D_00004614, 2);
+end:
+	K1_RESTORE(oldk1);
+	return ret;
+}
 
 int sceNetAdhocAuth_driver_2AD8C677(void)
 {
@@ -518,6 +566,83 @@ out:
 	func_00003AC8(locked);
 }
 
+#if FW_VERSION == 100
+const unsigned char D_0000459C[4] = { 0x88, 0xC8, 0x00, 0x00 };
+const unsigned char D_000045A0[4] = { 0x00, 0x01, 0x00, 0x00 };
+
+void func_00001FE8(AuthCtx *ctx, Peer *peer)
+{
+	int locked;
+	struct mbuf *m;
+	char hdr[0x20];
+
+	locked = func_00003FBC();
+	if (peer != NULL) {
+		if (sceMemab_driver_E6D3ACE2(&peer->sa, NULL, 0, hdr, 0) < 0)
+			goto out;
+		m = func_0000268C(ctx, 7, hdr);
+		if (m != NULL)
+			send_pkt(ctx, m, peer->sa.mac.data);
+		func_00003E5C(ctx, peer, 0);
+		func_00003BB0(ctx, peer);
+	}
+out:
+	func_00003AC8(locked);
+}
+
+void func_00002520(AuthCtx *ctx)
+{
+	int locked;
+	struct mbuf *m;
+	char hdr[0x20];
+	Peer *peer;
+
+	locked = func_00003FBC();
+	if (sceMemab_driver_F1D2B9B0(NULL, 0, hdr, 0) < 0)
+		goto out;
+	m = func_0000268C(ctx, 7, hdr);
+	if (m != NULL) {
+		m->m_flags |= 0x100;
+		send_pkt(ctx, m, D_00003F80);
+	}
+	while ((peer = ctx->first) != NULL) {
+		func_00003E5C(ctx, peer, 0);
+		func_00003BB0(ctx, peer);
+	}
+out:
+	func_00003AC8(locked);
+}
+
+struct mbuf *func_0000268C(AuthCtx *ctx, unsigned char type, const void *data)
+{
+	struct mbuf *m;
+	unsigned short len;
+	char *p;
+
+	len = D_000045AC[type];
+	MGETHDR(m, M_DONTWAIT, MT_DATA);
+	if (m == NULL)
+		return NULL;
+	if (len + 0x14 > MHLEN) {
+		MCLGET(m, M_DONTWAIT);
+		if ((m->m_flags & M_EXT) == 0) {
+			sceNetMFree(m);
+			return NULL;
+		}
+	}
+	m->m_len = len + 0x14;
+	if (data != NULL)
+		memcpy(m->m_data + 0x14, data, len);
+	p = m->m_data;
+	p[0x10] = 1;
+	p[0x11] = type;
+	len = htons(len);
+	memcpy(p + 0x12, &len, 2);
+	m->m_pkthdr.rcvif = NULL;
+	m->m_pkthdr.len = m->m_len;
+	return m;
+}
+#else
 INCLUDE_ASM("nonmatchings/n25d", func_00001FE8);
 
 INCLUDE_ASM("nonmatchings/n25d", func_00002520);
@@ -527,6 +652,7 @@ INCLUDE_ASM("nonmatchings/n25d", func_0000268C);
 INCLUDE_RODATA("nonmatchings/n25d", D_0000459C);
 
 INCLUDE_RODATA("nonmatchings/n25d", D_000045A0);
+#endif
 
 INCLUDE_RODATA("nonmatchings/n25d", D_00003F80);
 
