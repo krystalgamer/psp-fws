@@ -577,7 +577,34 @@ out:
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+static inline int res_tolower(s8 c)
+{
+    if (((const u8 *)&D_000022B1)[c] & 1)
+        return (s8)(c + 0x20);
+    return c;
+}
+
+int _sce_pspnet_resolver_strncasecmp(const char *s1, const char *s2, size_t len)
+{
+    int diff = 0;
+    size_t i;
+
+    for (i = 0; i < len; i++) {
+        u8 c1 = *s1;
+        if (res_tolower((s8)c1) != res_tolower(*s2++)) {
+            diff = 1;
+            break;
+        }
+        if (c1 == 0)
+            return 0;
+        s1++;
+    }
+    if (diff > 0)
+        return (u8)res_tolower(*s1) - (u8)res_tolower(s2[-1]);
+    return 0;
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/pspnet_resolver", _sce_pspnet_resolver_strncasecmp);
 #endif
 
@@ -679,7 +706,72 @@ INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00000E34);
 INCLUDE_ASM("nonmatchings/pspnet_resolver", func_0000104C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+static __inline__ __attribute__((always_inline)) int create_dns_header_inline(enum _sce_pspnet_resolver_flag flag, char **top_ptr, char *border, u_int16_t *id_out)
+{
+    struct _sce_pspnet_resolver_dns_header hdr;
+    char *p = *top_ptr;
+    char *next = p + sizeof(hdr);
+    int intr;
+    int ret = 0;
+
+    if (border < next) {
+        ret = 0x8041040C;
+        goto end;
+    }
+
+    __builtin_memset(&hdr, 0, sizeof(hdr));
+    intr = sceKernelCpuSuspendIntr();
+    hdr.id = D_00001F7C++;
+    *id_out = hdr.id;
+    sceKernelCpuResumeIntr(intr);
+
+    hdr.qr = 0;
+    hdr.opcode = 0;
+    hdr.aa = 0;
+    hdr.tc = 0;
+    hdr.rd = 1;
+    hdr.ra = 0;
+    hdr.qdcount = __builtin_allegrex_wsbh(1);
+    __builtin_memcpy(p, &hdr, sizeof(hdr));
+    *top_ptr = next;
+end:
+    return ret;
+}
+
+int create_query_message(enum _sce_pspnet_resolver_flag flag, const char *hostname, char *buf, size_t *buflen, u_int16_t *id)
+{
+    char *p = buf;
+    char *border = buf + *buflen;
+    int ret;
+    u_int16_t val;
+
+    ret = create_dns_header_inline(flag, &p, border, id);
+    if (ret < 0)
+        goto end;
+    ret = set_domain_name(&p, border, hostname);
+    if (ret < 0)
+        goto end;
+    if (border < p + 4) {
+        ret = 0x8041040C;
+        goto end;
+    }
+
+    if (flag == _SCE_PSPNET_RESOLVER_NTOA)
+        val = __builtin_allegrex_wsbh(1);
+    else if (flag == _SCE_PSPNET_RESOLVER_ATON)
+        val = __builtin_allegrex_wsbh(12);
+
+    __builtin_memcpy(p, &val, 2);
+    p += 2;
+    val = __builtin_allegrex_wsbh(1);
+    __builtin_memcpy(p, &val, 2);
+    p += 2;
+    *buflen = (size_t)(p - buf);
+end:
+    return ret;
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/pspnet_resolver", create_query_message);
 #endif
 
