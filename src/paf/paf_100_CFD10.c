@@ -278,7 +278,55 @@ INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000D0888);
 
 INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000D0A50);
 
+#if FW_VERSION == 100
+struct SemaLock_D0C18 {
+    u32 *sema;
+    SemaLock_D0C18(u32 *s) : sema(s) { sceKernelWaitSema(*sema, 1, 0); }
+    ~SemaLock_D0C18() { sceKernelSignalSema(*sema, 1); }
+};
+struct ListNode_D0C18 {
+    ListNode_D0C18 *prev;
+    ListNode_D0C18 *next;
+    void *val;
+};
+struct ListIter_D0C18 {
+    ListNode_D0C18 *node;
+    ListIter_D0C18(ListNode_D0C18 *n) : node(n) {}
+    ListIter_D0C18(const ListIter_D0C18 &o) : node(o.node) {}
+    ~ListIter_D0C18() {}
+    bool operator!=(const ListIter_D0C18 &o) const { return node != o.node; }
+    ListIter_D0C18 operator++(int) { ListIter_D0C18 t = *this; node = node->next; return t; }
+    void *operator*() const { return node->val; }
+};
+struct ListHead_D0C18 {
+    ListNode_D0C18 *node;
+    s32 count;
+};
+struct PhText_D0C18 {
+    u8 pad0[0x38];
+    u32 unk38;
+    u8 pad3C[0x178 - 0x3C];
+    ListHead_D0C18 list178;
+    u8 pad180[0xC];
+    u32 sema18C;
+};
+extern "C" void func_000D1910(void *);
+
+extern "C" M2C_UNK func_000D0C18(s32 arg0) {
+    PhText_D0C18 *self = (PhText_D0C18 *) arg0;
+    ListHead_D0C18 *lst = &self->list178;
+    SemaLock_D0C18 lock(&self->sema18C);
+    if (lst->count != 0) {
+        for (ListIter_D0C18 it(self->list178.node->next); it != ListIter_D0C18(self->list178.node); it++) {
+            sce_paf_private_free(*it);
+        }
+        func_000D1910(lst);
+        func_000D07D8((PhText100_D07D8 *) self, 0, self->unk38);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000D0C18);
+#endif
 
 extern "C" float y4C594a(float) __asm__("sce_paf_private_floorf");
 
@@ -295,7 +343,49 @@ extern "C" void func_000D0CD4(char *self) {
     }
 }
 
+#if FW_VERSION == 100
+struct Line70_D0D3C {
+    u8 pad0[0x1C];
+    u32 start;
+    u32 end;
+    u8 pad24[0x70 - 0x24];
+};
+struct PhText_D0D3C {
+    u8 pad0[0x144];
+    u32 count;
+    u8 pad148[0x10];
+    u32 curPos;
+    u32 curLine;
+    u8 pad160[8];
+    u32 unk168;
+    u8 pad16C[8];
+    Line70_D0D3C **chunks;
+    u8 pad178[0xC];
+    u32 flags184;
+};
+extern "C" void func_000D3E2C(void *, u32, void *);
+
+extern "C" s32 func_000D0D3C(s32 arg0) {
+    PhText_D0D3C *self = (PhText_D0D3C *) arg0;
+    if ((self->flags184 & 0x20) == 0) {
+        u32 n = self->count;
+        self->curLine = (n != 0) ? (n - 1) : 0;
+        for (u32 i = 0; i < n; i++) {
+            u32 curPos = self->curPos;
+            Line70_D0D3C *line = &self->chunks[(s32) i >> 3][i & 7];
+            if (curPos >= line->start && curPos < line->end) {
+                self->curLine = i;
+                break;
+            }
+        }
+        if (self->curLine < n) {
+            func_000D3E2C(&self->chunks[(s32) self->curLine >> 3][self->curLine & 7], self->curPos, &self->unk168);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000D0D3C);
+#endif
 
 extern "C" s32 func_0007A654(void *entry, void *p, float f);
 
