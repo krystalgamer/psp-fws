@@ -530,7 +530,33 @@ extern "C" s32 func_00071794(u8 *self, s32 n) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct Itq_00071FC4;
+struct Lsq_00071FC4;
+extern "C" Itq_00071FC4 *func_00071FC4(Itq_00071FC4 *r, Lsq_00071FC4 *l, Itq_00071FC4 *pos, int *x);
+
+extern "C" s32 func_00071810(paf::PhXmList *self, s32 from, s32 to) {
+    if (from < 0) {
+        return -1;
+    }
+    if (to < 0) {
+        return -1;
+    }
+    if (from == to) {
+        return 0;
+    }
+    PafListIter<paf::PhXmItem *> it1(0), it2(0);
+    it2 = PafListIter<paf::PhXmItem *>(self->items->next);
+    it1 = it2;
+    PafListAdvance(it1.node, from);
+    PafListAdvance(it2.node, to);
+    ((PafListIter<paf::PhXmItem *> (*)(void *, PafListIter<paf::PhXmItem *>, paf::PhXmItem * const &)) func_00071FC4)(&self->items, it2, *it1);
+    ((PafListIter<paf::PhXmItem *> (*)(void *, PafListIter<paf::PhXmItem *>)) func_00071EDC)(&self->items, it1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00071810);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_000718F0);
 

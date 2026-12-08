@@ -530,7 +530,33 @@ extern "C" s32 func_000FBBB4(u8 *self, s32 n) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct It134;
+struct Ls134b;
+extern "C" It134 *func_000FC3E4(It134 *out, Ls134b *l, It134 *pos, int *x);
+
+extern "C" s32 func_000FBC30(paf::PhXmList *self, s32 from, s32 to) {
+    if (from < 0) {
+        return -1;
+    }
+    if (to < 0) {
+        return -1;
+    }
+    if (from == to) {
+        return 0;
+    }
+    PafListIter<paf::PhXmItem *> it1(0), it2(0);
+    it2 = PafListIter<paf::PhXmItem *>(self->items->next);
+    it1 = it2;
+    PafListAdvance(it1.node, from);
+    PafListAdvance(it2.node, to);
+    ((PafListIter<paf::PhXmItem *> (*)(void *, PafListIter<paf::PhXmItem *>, paf::PhXmItem * const &)) func_000FC3E4)(&self->items, it2, *it1);
+    ((PafListIter<paf::PhXmItem *> (*)(void *, PafListIter<paf::PhXmItem *>)) func_000FC2FC)(&self->items, it1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FBC30);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FBD10);
 
