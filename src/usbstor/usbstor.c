@@ -398,7 +398,53 @@ INCLUDE_ASM("nonmatchings/usbstor", func_00000EB8);
 
 #if FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/usbstor", func_000008E4);
+#endif
 
+#if FW_VERSION == 100
+typedef struct {
+    u8 valid;
+    u8 key;
+    u8 asc;
+    u8 ascq;
+    u8 info[4];
+} UsbStorSense;
+
+typedef struct {
+    u8 pad0[0x150];
+    u32 pad150;
+    UsbStorSense sense[4];
+} UsbStorSenseState;
+
+s32 func_00000EDC(s32 lun, u8 *cdb) {
+    u8 buf[0x12];
+    u8 cdbLen = cdb[4];
+    u32 allocLen;
+    s32 ret;
+
+    __builtin_memset(buf, 0, sizeof(buf));
+    if (((UsbStorSenseState *)&D_000029F0)->sense[lun].valid != 0) {
+        buf[0] = 0x71;
+    } else {
+        buf[0] = 0x70;
+    }
+    buf[7] = 0xA;
+    buf[2] = ((UsbStorSenseState *)&D_000029F0)->sense[lun].key;
+    buf[0xC] = ((UsbStorSenseState *)&D_000029F0)->sense[lun].asc;
+    buf[0xD] = ((UsbStorSenseState *)&D_000029F0)->sense[lun].ascq;
+    __builtin_memcpy(&buf[0xF], ((UsbStorSenseState *)&D_000029F0)->sense[lun].info, 3);
+    if (cdbLen < 0x12) {
+        allocLen = cdbLen;
+    } else {
+        allocLen = 0x12;
+    }
+    ret = sceUsbstorSendData(buf, allocLen, 1000000);
+    if (ret < 0) {
+        return -1;
+    }
+    __builtin_memset(D_00002B44[lun], 0, 8);
+    return 0;
+}
+#elif FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/usbstor", func_00000EDC);
 #endif
 

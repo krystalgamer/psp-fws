@@ -44,6 +44,7 @@ extern u8 *D_00002A70; /* SCSI inquiry data */
 extern s32 D_00002AB0;
 extern s32 D_00002AD8;
 extern s32 D_00002AE0;
+extern u8 D_00002B44[][8];
 extern u8 D_00002BCC[];
 extern u8 D_00002BD8[];
 extern s32 D_00002BF0;
