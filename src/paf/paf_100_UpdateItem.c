@@ -623,7 +623,44 @@ INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FC474);
 
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", _ZN3paf17PhAppearBtnShadowC1EPKNS_8PhWidgetE);
 
+#if FW_VERSION == 100
+struct Spr_FC69C {
+    s32 f0;
+    u32 flags;
+    s32 f8;
+    u8 fC;
+    u8 pad[0x57];
+    void *tex;
+    inline void SetTex(void **t) {
+        flags |= 0x8000;
+        func_0000C8BC((s32) &tex, (s32) *t);
+    }
+};
+struct O_FC69C {
+    u8 p0[0x30];
+    Spr_FC69C s30;
+    u8 p1[0xC0 - sizeof(Spr_FC69C)];
+    Spr_FC69C sF0;
+};
+extern "C" s32 func_000FD920(void *, void **, s32);
+extern "C" s32 func_000FC69C(O_FC69C *self, void **tex, s32 idx) {
+    switch (idx) {
+        case 3:
+            self->s30.SetTex(tex);
+            if (*tex == 0) self->s30.fC = 0; else self->s30.fC = 1;
+        case 4:
+            self->sF0.SetTex(tex);
+            if (*tex == 0) self->sF0.fC = 0; else self->sF0.fC = 1;
+            break;
+        default:
+            func_000FD920(self, tex, idx);
+            break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FC69C);
+#endif
 
 void q_C8BC(s32, s32) __asm__("func_0000C8BC");
 extern "C" s32 func_000FDA0C(void *);

@@ -487,7 +487,11 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItem12AnimIconMoveERK4vec
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00082E04);
+extern "C" void func_00082E04(void *a0) {
+    paf::PhWidget *self = (paf::PhWidget *) a0;
+    self->SetAnim(0x1000018, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    self->SetAnim(0x100001B, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+}
 #endif
 
 #if FW_VERSION < 282

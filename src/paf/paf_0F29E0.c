@@ -968,7 +968,11 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F5BB0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00099794);
+extern "C" void func_00099794(void *a0) {
+    paf::PhWidget *self = (paf::PhWidget *) a0;
+    self->SetAnim(0x1000018, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    self->SetAnim(0x100001B, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+}
 #endif
 
 #if FW_VERSION < 280

@@ -628,7 +628,44 @@ INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00072054);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", _ZN3paf17PhAppearBtnShadowC1EPKNS_8PhWidgetE);
 
+#if FW_VERSION == 100
+struct Spr_7227C {
+    s32 f0;
+    u32 flags;
+    s32 f8;
+    u8 fC;
+    u8 pad[0x57];
+    void *tex;
+    inline void SetTex(void **t) {
+        flags |= 0x8000;
+        func_0000AC60((s32) &tex, (s32) *t);
+    }
+};
+struct O_7227C {
+    u8 p0[0x30];
+    Spr_7227C s30;
+    u8 p1[0xC0 - sizeof(Spr_7227C)];
+    Spr_7227C sF0;
+};
+extern "C" s32 func_00073500(void *, void **, s32);
+extern "C" s32 func_0007227C(O_7227C *self, void **tex, s32 idx) {
+    switch (idx) {
+        case 3:
+            self->s30.SetTex(tex);
+            if (*tex == 0) self->s30.fC = 0; else self->s30.fC = 1;
+        case 4:
+            self->sF0.SetTex(tex);
+            if (*tex == 0) self->sF0.fC = 0; else self->sF0.fC = 1;
+            break;
+        default:
+            func_00073500(self, tex, idx);
+            break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_0007227C);
+#endif
 
 s32 func_00072338(char *p, s32 x, s32 k) {
     switch (k) {

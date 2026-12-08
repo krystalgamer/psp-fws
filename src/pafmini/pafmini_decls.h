@@ -8533,7 +8533,7 @@ s32 scePaf_D1EE972C(struct Unk_scePaf_D1EE972C_0 *arg0, s32 arg1, s32 arg2, s32 
 #ifdef __cplusplus
 s32 scePaf_DB230BE1(void *);
 #endif
-void scePaf_DDA68BE8(void *, int, float, float, int, void *, void *);
+int scePaf_DDA68BE8(void *, int, float, float, int, void *, void *);
 void scePaf_F577BC82(s32 arg0);
 void scePaf_F89014B3(struct Unk_scePaf_F89014B3_0 *arg0, s32 arg1);
 void sceRegCloseCategory(void);
