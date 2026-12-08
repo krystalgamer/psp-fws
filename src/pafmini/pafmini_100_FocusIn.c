@@ -108,7 +108,35 @@ void paf::PhXmList::SelectOut(float cxxp1) {
     ((paf::PhXmList *) (arg0))->paf::PhXmList::FocusIn((float) (arg1));
 }
 
+#if FW_VERSION == 100
+extern "C" {
+void func_0006B090(void *, bool, float);
+void func_0006FB54(void *, float);
+}
+struct Obj_703E0 {
+    u8 pad[0x334];
+    s32 count334;
+    s32 unk338;
+    s32 unk33C;
+    u8 pad340[0x390 - 0x340];
+    PafListNode<paf::PhXmItem *> *head;
+    u8 pad394[0x3B0 - 0x394];
+    float unk3B0;
+};
+extern "C" void func_000703E0(Obj_703E0 *self, s32 arg1, bool arg2, float f) {
+    if (self->count334 == 0) return;
+    s32 idx = arg1 - (self->unk33C - self->unk338);
+    if (idx < 0 || idx >= self->count334) idx = -1;
+    if (idx < 0) return;
+    PafListNode<paf::PhXmItem *> *it = self->head->next;
+    PafListAdvance(it, idx);
+    func_0006B090(it->value, arg2, f);
+    self->unk3B0 = arg2 ? 15.0f : 0.0f;
+    func_0006FB54(self, f * 0.5f);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_000703E0);
+#endif
 
 void paf::PhXmList::CloseOff(int i, float a, float b) {
     PafListNode<paf::PhXmItem *> *it;
@@ -729,7 +757,42 @@ void func_000724F8(s32 arg0, M2C_UNK arg1) {
     func_00073A14(arg0, arg1);
 }
 
+#if FW_VERSION == 100
+struct Sub_72550 { void **vt; };
+struct W_72550 {
+    u8 pad[0x208];
+    float alpha;
+    u8 pad20C[4];
+    vec4 color;
+};
+struct Obj_72550 {
+    void *vt;
+    W_72550 *w;
+    u8 pad8[0x1C - 8];
+    Sub_72550 *p1C;
+    Sub_72550 *p20;
+    Sub_72550 *p24;
+    u8 pad28[8];
+    u8 p30[0xC0];
+    u8 pF0[0xC0];
+};
+extern "C" void func_00072550(Obj_72550 *self) {
+    if (self->w == 0) return;
+    vec4 c = self->w->color;
+    c.w *= self->w->alpha;
+    ((paf::PhSPrim *)&self->p30)->Render((const paf::PhWidget *)self->w, c);
+    ((paf::PhSPrim *)&self->pF0)->Render((const paf::PhWidget *)self->w, c);
+    if (__builtin_expect(self->p20 != 0, 0)) {
+        ((void (*)(Sub_72550 *, W_72550 *, const vec4 &))self->p20->vt[2])(self->p20, self->w, c);
+    }
+    ((void (*)(Sub_72550 *, W_72550 *, const vec4 &))self->p24->vt[2])(self->p24, self->w, c);
+    if (self->p1C != 0) {
+        ((void (*)(Sub_72550 *, W_72550 *, const vec4 &))self->p1C->vt[2])(self->p1C, self->w, c);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00072550);
+#endif
 
 extern "C" s32 func_00073CF4(s32, s32, s32, s32);
 extern "C" s32 func_00074018(s32, s32, s32);
@@ -2445,7 +2508,42 @@ INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_000777B8);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00077914);
 
+#if FW_VERSION == 100
+struct W_77ABC {
+    u8 pad[0x208];
+    float alpha;
+    u8 pad20C[4];
+    vec4 color;
+};
+struct Obj_77ABC {
+    void *vt;
+    W_77ABC *w;
+    u8 pad8[0x20 - 8];
+    u8 p20[0x3C0];
+    u8 p3E0[0x3C0];
+    u8 p7A0[0x3C0];
+    u8 pB60[0xC0];
+    u8 pC20[0xC0];
+    u8 pCE0[0xC0];
+    u8 pDA0[0xD0];
+    u8 posE70[0x10];
+};
+extern "C" void func_00077ABC(Obj_77ABC *self) {
+    if (self->w == 0) return;
+    vec4 c = self->w->color;
+    c.w *= self->w->alpha;
+    ((void (*)(void *))sceGumTranslate)(&self->posE70);
+    func_0003E294(&self->p3E0, self->w, &c);
+    func_0003E294(&self->p20, self->w, &c);
+    func_0003E294(&self->p7A0, self->w, &c);
+    ((paf::PhSPrim *)&self->pC20)->Render((const paf::PhWidget *)self->w, c);
+    ((paf::PhSPrim *)&self->pB60)->Render((const paf::PhWidget *)self->w, c);
+    ((paf::PhSPrim *)&self->pDA0)->Render((const paf::PhWidget *)self->w, c);
+    ((paf::PhSPrim *)&self->pCE0)->Render((const paf::PhWidget *)self->w, c);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00077ABC);
+#endif
 
 void func_00077B8C(void *arg0, float fparg0) {
     M2C_FIELD(arg0, float *, 0xE60) = fparg0;

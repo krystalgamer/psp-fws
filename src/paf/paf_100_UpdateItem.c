@@ -108,7 +108,35 @@ void paf::PhXmList::SelectOut(float cxxp1) {
     ((paf::PhXmList *) (arg0))->paf::PhXmList::FocusIn((float) (arg1));
 }
 
+#if FW_VERSION == 100
+extern "C" {
+void func_000F54B0(void *, bool, float);
+void func_000F9F74(void *, float);
+}
+struct Obj_FA800 {
+    u8 pad[0x334];
+    s32 count334;
+    s32 unk338;
+    s32 unk33C;
+    u8 pad340[0x390 - 0x340];
+    PafListNode<paf::PhXmItem *> *head;
+    u8 pad394[0x3B0 - 0x394];
+    float unk3B0;
+};
+extern "C" void func_000FA800(Obj_FA800 *self, s32 arg1, bool arg2, float f) {
+    if (self->count334 == 0) return;
+    s32 idx = arg1 - (self->unk33C - self->unk338);
+    if (idx < 0 || idx >= self->count334) idx = -1;
+    if (idx < 0) return;
+    PafListNode<paf::PhXmItem *> *it = self->head->next;
+    PafListAdvance(it, idx);
+    func_000F54B0(it->value, arg2, f);
+    self->unk3B0 = arg2 ? 15.0f : 0.0f;
+    func_000F9F74(self, f * 0.5f);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FA800);
+#endif
 
 void paf::PhXmList::CloseOff(int i, float a, float b) {
     PafListNode<paf::PhXmItem *> *it;
@@ -728,7 +756,42 @@ void func_000FC918(s32 arg0, M2C_UNK arg1) {
     func_000FDE34(arg0, arg1);
 }
 
+#if FW_VERSION == 100
+struct Sub_FC970 { void **vt; };
+struct W_FC970 {
+    u8 pad[0x208];
+    float alpha;
+    u8 pad20C[4];
+    vec4 color;
+};
+struct Obj_FC970 {
+    void *vt;
+    W_FC970 *w;
+    u8 pad8[0x1C - 8];
+    Sub_FC970 *p1C;
+    Sub_FC970 *p20;
+    Sub_FC970 *p24;
+    u8 pad28[8];
+    u8 p30[0xC0];
+    u8 pF0[0xC0];
+};
+extern "C" void func_000FC970(Obj_FC970 *self) {
+    if (self->w == 0) return;
+    vec4 c = self->w->color;
+    c.w *= self->w->alpha;
+    ((paf::PhSPrim *)&self->p30)->Render((const paf::PhWidget *)self->w, c);
+    ((paf::PhSPrim *)&self->pF0)->Render((const paf::PhWidget *)self->w, c);
+    if (__builtin_expect(self->p20 != 0, 0)) {
+        ((void (*)(Sub_FC970 *, W_FC970 *, const vec4 &))self->p20->vt[2])(self->p20, self->w, c);
+    }
+    ((void (*)(Sub_FC970 *, W_FC970 *, const vec4 &))self->p24->vt[2])(self->p24, self->w, c);
+    if (self->p1C != 0) {
+        ((void (*)(Sub_FC970 *, W_FC970 *, const vec4 &))self->p1C->vt[2])(self->p1C, self->w, c);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FC970);
+#endif
 
 extern "C" s32 func_000FE114(s32, s32, s32, s32);
 extern "C" void func_000FCA50(s32 arg0, s32 k, s32 id, u8 v) {

@@ -1539,7 +1539,42 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00105E3C);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00105F98);
 
+#if FW_VERSION == 100
+struct W_106140 {
+    u8 pad[0x208];
+    float alpha;
+    u8 pad20C[4];
+    vec4 color;
+};
+struct Obj_106140 {
+    void *vt;
+    W_106140 *w;
+    u8 pad8[0x20 - 8];
+    u8 p20[0x3C0];
+    u8 p3E0[0x3C0];
+    u8 p7A0[0x3C0];
+    u8 pB60[0xC0];
+    u8 pC20[0xC0];
+    u8 pCE0[0xC0];
+    u8 pDA0[0xD0];
+    u8 posE70[0x10];
+};
+extern "C" void func_00106140(Obj_106140 *self) {
+    if (self->w == 0) return;
+    vec4 c = self->w->color;
+    c.w *= self->w->alpha;
+    ((void (*)(void *))sceGumTranslate)(&self->posE70);
+    ((void (*)(void *, void *, void *))func_000C2990)(&self->p3E0, self->w, &c);
+    ((void (*)(void *, void *, void *))func_000C2990)(&self->p20, self->w, &c);
+    ((void (*)(void *, void *, void *))func_000C2990)(&self->p7A0, self->w, &c);
+    ((paf::PhSPrim *)&self->pC20)->Render((const paf::PhWidget *)self->w, c);
+    ((paf::PhSPrim *)&self->pB60)->Render((const paf::PhWidget *)self->w, c);
+    ((paf::PhSPrim *)&self->pDA0)->Render((const paf::PhWidget *)self->w, c);
+    ((paf::PhSPrim *)&self->pCE0)->Render((const paf::PhWidget *)self->w, c);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106140);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106210);
