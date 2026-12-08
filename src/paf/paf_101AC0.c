@@ -1109,7 +1109,43 @@ extern "C" void func_001048B8(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001048B8);
 #endif
 
+#if FW_VERSION == 100
+struct Spr_1049D8 {
+    s32 f0;
+    u32 flags;
+    u8 pad[0x5C];
+    void *tex;
+    inline void SetTex(void **t) {
+        flags |= 0x8000;
+        func_0000C8BC((s32) &tex, (s32) *t);
+    }
+};
+struct O_1049D8 {
+    u8 p0[0x20];
+    Spr_1049D8 s20;
+    u8 p1[0x3C0 - sizeof(Spr_1049D8)];
+    Spr_1049D8 s3E0;
+    u8 p2[0x3C0 - sizeof(Spr_1049D8)];
+    Spr_1049D8 s7A0;
+};
+extern "C" s32 func_001049D8(O_1049D8 *self, void **tex, s32 idx) {
+    switch (idx) {
+        case 1:
+            self->s20.SetTex(tex);
+            return 0;
+        case 2:
+            self->s3E0.SetTex(tex);
+            return 0;
+        case 3:
+            self->s7A0.SetTex(tex);
+            return 0;
+        default:
+            return -1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001049D8);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_000A7A94(void *);

@@ -2093,7 +2093,43 @@ extern "C" int func_0008CD9C(char *o, int sel, int s, int v) {
     return ((paf::PhSPrim *)(o))->SetStyle(s, *(vec4 const *)(v));
 }
 
+#if FW_VERSION == 100
+struct Spr_8CE0C {
+    s32 f0;
+    u32 flags;
+    u8 pad[0x5C];
+    void *tex;
+    inline void SetTex(void **t) {
+        flags |= 0x8000;
+        func_0000AC60((s32) &tex, (s32) *t);
+    }
+};
+struct O_8CE0C {
+    u8 p0[0x20];
+    Spr_8CE0C s20;
+    u8 p1[0x3C0 - sizeof(Spr_8CE0C)];
+    Spr_8CE0C s3E0;
+    u8 p2[0x3C0 - sizeof(Spr_8CE0C)];
+    Spr_8CE0C s7A0;
+};
+extern "C" s32 func_0008CE0C(O_8CE0C *self, void **tex, s32 idx) {
+    switch (idx) {
+        case 1:
+            self->s20.SetTex(tex);
+            return 0;
+        case 2:
+            self->s3E0.SetTex(tex);
+            return 0;
+        case 3:
+            self->s7A0.SetTex(tex);
+            return 0;
+        default:
+            return -1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_0008CE0C);
+#endif
 
 extern "C" void func_0008CFE0(char *);
 

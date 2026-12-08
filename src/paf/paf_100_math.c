@@ -1,4 +1,4 @@
-/* cflags: -O2 -fno-math-errno */
+/* cflags: -O2 -fno-math-errno -fno-merge-constants */
 /* lang: c++ */
 #include "common.h"
 #include "paf_decls.h"
@@ -31,7 +31,17 @@ extern "C" float func_0010A634(float x) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_math", func_0014DD34);
+extern "C" float func_0014DD34(float x) {
+    float sum = x + 1.0f;
+    float p = x;
+    float f = 1.0f;
+    for (s32 i = 2; i < 15; i++) {
+        p *= x;
+        f *= (float) i;
+        sum += (1.0f / f) * p;
+    }
+    return sum;
+}
 
 extern "C" const Kf D_00135FF4 = {1.0f};
 extern "C" const Kf D_00135FF8 = {2.718281746f};

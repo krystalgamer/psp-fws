@@ -681,7 +681,22 @@ void func_00109A14(s32 a) {
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00109A14);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION == 100
+struct MState_109A6C {
+    s32 f0;
+    s32 f4;
+    u8 pad[0x358];
+    u32 pageSize;
+};
+void func_00109A6C(u32 sz) {
+    MState_109A6C *g = (MState_109A6C *) D_001ABD00;
+    if (g->f4 == 0) {
+        func_0014C808((s32) g);
+    }
+    u32 ps = g->pageSize;
+    func_0014CB80(ps, (sz + ps - 1) & -ps);
+}
+#elif FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00109A6C);
 #endif
 

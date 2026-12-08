@@ -650,7 +650,24 @@ void func_000EEF64(s32 a) {
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000EEF64);
 #endif
 
+#if FW_VERSION == 100
+struct MState_EEFBC {
+    s32 f0;
+    s32 f4;
+    u8 pad[0x358];
+    u32 pageSize;
+};
+void func_000EEFBC(u32 sz) {
+    MState_EEFBC *g = (MState_EEFBC *) D_000E6040;
+    if (g->f4 == 0) {
+        func_000BE184((s32) g);
+    }
+    u32 ps = g->pageSize;
+    func_000BE4FC(ps, (sz + ps - 1) & -ps);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000EEFBC);
+#endif
 #endif
 
 s32 func_000BEA5C(void) {

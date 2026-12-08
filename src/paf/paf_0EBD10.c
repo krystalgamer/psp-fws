@@ -208,7 +208,27 @@ INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ED018);
 
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ED100);
 
-#if FW_VERSION < 200
+#if FW_VERSION == 100
+extern "C" vec4 _Z6clamp4RK4vec4ff(const vec4 &, float, float);
+struct PhNumSpin_9156C {
+    u8 p0[0x210];
+    vec4 f210;
+    u8 p1[0x112];
+    u8 f332;
+    u8 p2[0x359];
+    s32 f68C[10];
+};
+struct Kf_0EBD10 { float v; };
+extern "C" const Kf_0EBD10 D_0012F144 = {1.0f};
+extern "C" void func_0009156C(PhNumSpin_9156C *self, const vec4 &col) {
+    self->f210 = _Z6clamp4RK4vec4ff(col, 0.0f, D_0012F144.v);
+    if (self->f332 != 0) {
+        for (s32 i = 0; i < 10; i++) {
+            func_000CEE18(self->f68C[i], 0, (s32) &col);
+        }
+    }
+}
+#elif FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_0009156C);
 #endif
 

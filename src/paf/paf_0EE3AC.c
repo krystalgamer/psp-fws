@@ -1,5 +1,6 @@
 /* lang: c++ */
 /* cflags: -O2 -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "paf_decls.h"
@@ -554,7 +555,43 @@ INCLUDE_RODATA("nonmatchings/paf_0EE3AC", D_0019AF58);
 
 INCLUDE_RODATA("nonmatchings/paf_0EE3AC", D_0019B028);
 
+#if FW_VERSION == 100
+extern "C" void func_001050C0(void *, void *);
+struct App_EF504 {
+    u8 pad[0xE80];
+    App_EF504(void *w) { func_001050C0(this, w); }
+};
+struct W_EF504 {
+    void *vt;
+    u8 pad[0x10];
+    u32 f14;
+    u8 pad2[0x318];
+    s32 f330;
+    float f334;
+    float f338;
+    s32 f33C;
+    s32 f340;
+    s32 f344;
+    float f348;
+};
+extern "C" void func_000EF504(W_EF504 *self, paf::PhWidget *parent, paf::PhAppear *appear) {
+    if (appear == 0) {
+        appear = (paf::PhAppear *) new App_EF504(self);
+    }
+    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, appear);
+    self->vt = &D_0019B058;
+    self->f14 |= 0x100;
+    self->f334 = 100.0f;
+    self->f338 = 100.0f;
+    self->f348 = 250.0f;
+    self->f33C = 0;
+    self->f340 = 0;
+    self->f344 = 0;
+    self->f330 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF504);
+#endif
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", _ZN3paf8PhScrollC1EPNS_8PhWidgetEPNS_8PhAppearE);
@@ -565,7 +602,25 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000E88B0);
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+extern "C" void func_0009331C(W_EF504 *self, paf::PhWidget *parent, paf::PhAppear *appear) {
+    if (appear == 0) {
+        appear = (paf::PhAppear *) new App_EF504(self);
+    }
+    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, appear);
+    self->vt = &D_0019B058;
+    self->f14 |= 0x100;
+    self->f334 = 100.0f;
+    self->f338 = 100.0f;
+    self->f348 = 250.0f;
+    self->f33C = 0;
+    self->f340 = 0;
+    self->f344 = 0;
+    self->f330 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_0009331C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void hWD2_000933C8(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
