@@ -17,7 +17,75 @@ INCLUDE_RODATA("nonmatchings/reboot_00E924", D_0001631C);
 
 INCLUDE_ASM("nonmatchings/reboot_00E924", func_0000EE88);
 
-INCLUDE_ASM("nonmatchings/reboot_00E924", func_0000F0FC);
+s32 func_00011944(void);
+
+s32 func_0000F0FC(LFlashDev *dev) {
+    s32 ret;
+
+    ret = func_00011944();
+    if (ret < 0) {
+        Kprintf("lflash.c:%s:sceNandInit failed: %d\n", "Initialize", ret);
+        Kprintf(D_00015B34, D_00015B54, "Initialize", 0x82D);
+        for (;;) {
+        }
+    }
+    func_00011A80(0);
+    sceNandReadStatus();
+    func_00011AB0();
+
+    func_00011A80(0);
+    dev->pageSize = func_00012BE0();
+    func_00011AB0();
+
+    switch (dev->pageSize) {
+    case 0x200:
+        dev->pageShift = 9;
+        break;
+    case 0x400:
+        dev->pageShift = 10;
+        break;
+    case 0x800:
+        dev->pageShift = 11;
+        break;
+    case 0x1000:
+        dev->pageShift = 12;
+        break;
+    case 0x2000:
+        dev->pageShift = 13;
+        break;
+    case 0x4000:
+        dev->pageShift = 14;
+        break;
+    case 0x8000:
+        dev->pageShift = 15;
+        break;
+    case 0x10000:
+        dev->pageShift = 16;
+        break;
+    default:
+        Kprintf(D_00015B34, D_00015B54, "Initialize", 0x883);
+        for (;;) {
+        }
+    }
+
+    func_00011A80(0);
+    dev->pagesPerBlock = func_00012BEC();
+    dev->totalBlocks = func_00012BF8();
+    func_00011AB0();
+
+    if (dev->totalBlocks == 0x1000) {
+        dev->totalBlocks = 0xF80;
+    } else {
+        dev->totalBlocks -= 0x40;
+    }
+    dev->nSegments = dev->totalBlocks / 0x1F0;
+    dev->totalLogicalBlocks = dev->nSegments * 0x1E0;
+    dev->blockSize = dev->pageSize * dev->pagesPerBlock;
+    dev->totalPages = dev->totalBlocks * dev->pagesPerBlock;
+    dev->totalLogicalPages = dev->totalLogicalBlocks * dev->pagesPerBlock;
+    dev->unk1B4 = 0;
+    return 0;
+}
 
 s32 func_0000F2F0(LFlashDev *dev) {
     u32 i;
@@ -202,7 +270,67 @@ INCLUDE_ASM("nonmatchings/reboot_00E924", func_0000FEC8);
 
 INCLUDE_RODATA("nonmatchings/reboot_00E924", D_00016674);
 
-INCLUDE_ASM("nonmatchings/reboot_00E924", func_0000FFF8);
+extern const char D_00016674[];
+extern const char D_000167A4[];
+u16 func_0000D6A8(LFlashDev *dev, u32 lbn);
+s32 func_0000E668(LFlashDev *dev, u32 pbn);
+
+static inline u16 LpnToLbn(LFlashDev *dev, u32 lpn) {
+    if (lpn < dev->totalPages) {
+        return lpn / dev->pagesPerBlock;
+    }
+    Kprintf(D_00016674, D_000167A4, lpn, dev->pagesPerBlock);
+    return 0xFFFF;
+}
+
+static inline u16 LpnToPbn(LFlashDev *dev, u32 lpn) {
+    u16 lbn = LpnToLbn(dev, lpn);
+    if (lbn == 0xFFFF) {
+        Kprintf("lflash.c:%s:INVALID_LBN, page=0x%08x\n", "LpnToPbn", lpn);
+        return 0xFFFF;
+    }
+    return func_0000D6A8(dev, lbn);
+}
+
+s32 func_0000FFF8(LFlashDev *dev, u32 lpn, u8 *buf) {
+    u8 spare[0x10];
+    u32 pageOff;
+    u16 pbn;
+    u32 ppn;
+    s32 ret;
+
+    pageOff = lpn % dev->pagesPerBlock;
+    pbn = LpnToPbn(dev, lpn);
+    if (pbn == 0xFFFF) {
+        ppn = 0x80270001;
+    } else {
+        ppn = pbn * dev->pagesPerBlock + pageOff;
+    }
+    func_00011A80(0);
+    ret = sceNandReadPagesRawExtra(ppn + (dev->pagesPerBlock << 6), buf, spare, 1);
+    func_00011AB0();
+    switch (ret) {
+    case 0:
+        return 0;
+    case (s32)0x80230003: {
+        s32 lbn = func_0000D694((struct Unk_func_0000D694_0 *)spare);
+        if (lbn != 0xFFFF) {
+            Kprintf("lflash.c:%s:SCE_NAND_ERROR_READ_ECCFAILED: lpn 0x%04x, lbn 0x%04x\n", "ReadLogicalPage", lpn, lbn);
+        }
+        return 0x80230003;
+    }
+    case (s32)0x80230009: {
+        s32 lbn = func_0000D694((struct Unk_func_0000D694_0 *)spare);
+        if (lbn != 0xFFFF) {
+            Kprintf("lflash.c:%s:SCE_NAND_ERROR_READEXTRA_ECCFAILED: lpn 0x%04x, lbn 0x%04x\n", "ReadLogicalPage", lpn, lbn);
+        }
+        return 0x80230009;
+    }
+    default:
+        Kprintf("lflash.c:%s:ReadPhysicalPageDataAndExtra failed 0x%x, lpn 0x%x\n", "ReadLogicalPage", ret, lpn);
+        return ret;
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/reboot_00E924", D_000167A4);
 
@@ -491,9 +619,86 @@ s32 func_00010EC8(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/reboot_00E924", func_0000FAC4);
+s32 func_0000FAC4(LFlashDev *dev, u32 lpn, u8 *buf) {
+    s32 ret = 0;
+    u16 lbn = LpnToLbn(dev, lpn);
 
-INCLUDE_ASM("nonmatchings/reboot_00E924", func_0000FC60_v100);
+    if (lbn == 0xFFFF) {
+        Kprintf("lflash.c:%s:LpnToLbn failed\n", "WriteLogicalPageWithCache");
+        return 0x80270001;
+    }
+    if (dev->unk1D0 != lbn) {
+        u16 pbn;
+        func_0000E924(dev);
+        pbn = func_0000D6A8(dev, lbn);
+        if (pbn == 0xFFFF) {
+            Kprintf("lflash.c:%s:LbnToPbn failed: lbn=0x%08x\n", "WriteLogicalPageWithCache", lbn);
+            return 0x80270001;
+        }
+        ret = func_0000E668(dev, pbn);
+        if (ret < 0) {
+            Kprintf("lflash.c:%s:ReadPhysicalBlock failed: 0x%08x\n", "WriteLogicalPageWithCache", ret);
+        } else {
+            dev->unk1D0 = lbn;
+            dev->unk1D2 = pbn;
+        }
+        if (ret < 0) {
+            Kprintf("lflash.c:%s:Cannot update write cache\n", "WriteLogicalPageWithCache");
+            return ret;
+        }
+    }
+    func_0000D9E0(dev, lpn % dev->pagesPerBlock, buf);
+    return ret;
+}
+
+const char *func_0000FC60_v100(const char *s, s32 *out) {
+    s32 base = 10;
+    s32 neg = 0;
+    s32 val;
+    const char *p = s;
+
+    *out = 0;
+    while (*p == '-' || *p == '+') {
+        if (*p == '-') {
+            neg ^= 1;
+        }
+        p++;
+    }
+    if (*p == '0') {
+        if (p[1] != 0) {
+            base = 8;
+            p++;
+            if (*p == 'x') {
+                base = 16;
+                p++;
+            }
+        }
+    }
+    if (*p == 0) {
+        return p;
+    }
+    val = 0;
+    while (*p != 0) {
+        s32 d;
+        if (*p >= '0' && *p <= '9') {
+            d = *p - '0';
+        } else if (*p >= 'a' && *p <= 'f') {
+            d = *p - 'a' + 10;
+        } else {
+            break;
+        }
+        if (d >= base) {
+            break;
+        }
+        val = val * base + d;
+        p++;
+    }
+    if (neg) {
+        val = -val;
+    }
+    *out = val;
+    return p;
+}
 
 INCLUDE_ASM("nonmatchings/reboot_00E924", func_000112F8);
 

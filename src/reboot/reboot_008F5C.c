@@ -2,6 +2,7 @@
 /* compiler[150]: 1.6.1 */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
+#include "k1.h"
 #include "reboot_decls.h"
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00006538);
@@ -418,7 +419,53 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00008368);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00008444);
 
+#if FW_VERSION == 100
+extern s32 D_0001733C;
+extern UFatUnit *D_00017340;
+extern void *D_00017350;
+s32 func_0000E178(void);
+
+s32 func_00008D1C(SceIoIob *iob) {
+    u32 oldK1 = shiftK1Noreorder();
+    s32 unitNum;
+    UFatUnit *unit;
+    void *buf;
+
+    if (k1IsUserMode()) {
+        Kprintf("lfatfs.c:%s:returns SCE_ERROR_ERRNO_EACCESS\n", "ufat_umount");
+        setK1(oldK1);
+        return 0x8001000D;
+    }
+    unitNum = iob->i_unit;
+    if (unitNum < 0 || unitNum >= D_0001733C) {
+        Kprintf("lfatfs.c:%s:EMFILE: illegal unit %d\n", "ufat_umount", unitNum);
+        setK1(oldK1);
+        return 0x80010018;
+    }
+    unit = &D_00017340[unitNum];
+    if (!(unit->flags & 1)) {
+        Kprintf("lfatfs.c:%s:SCE_KERNEL_ERROR_NODEV\n", "ufat_umount");
+        setK1(oldK1);
+        return 0x80010013;
+    }
+    if (unit->nodeCount > 0) {
+        Kprintf("lfatfs.c:%s:EMFILE\n", "ufat_umount");
+        setK1(oldK1);
+        return 0x80010018;
+    }
+    func_0000E178();
+    for (buf = D_00017350; buf != NULL; buf = *(void **)buf) {
+        if (*(UFatUnit **)((u8 *)buf + 8) == unit) {
+            *(s32 *)((u8 *)buf + 0x10) = -1;
+        }
+    }
+    unit->flags &= ~1;
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00008D1C);
+#endif
 
 s32 func_00008E68(void) {
     return 0;
@@ -577,10 +624,10 @@ s32 func_000093BC(void) {
     return temp_s0;
 }
 
-s32 func_000093E8(void) {
+s32 func_000093E8(SceIoIob *iob) {
     s32 temp_s0;
 
-    temp_s0 = func_00008D1C();
+    temp_s0 = func_00008D1C(iob);
     func_0000E028();
     return temp_s0;
 }
@@ -1648,7 +1695,42 @@ INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00015FA4);
 
 INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00015FB8);
 
+#if FW_VERSION == 100
+s32 func_0000E668(LFlashDev *dev, u32 pbn) {
+    u32 ppn = pbn * dev->pagesPerBlock;
+    s32 ret;
+
+    func_00011A80(0);
+    ret = sceNandReadBlockWithRetry(ppn + (dev->pagesPerBlock << 6), dev->blockBuf, dev->unk1BC);
+    func_00011AB0();
+    if (ret < 0) {
+        switch (ret) {
+        case (s32)0x80230003: {
+            s32 lbn = func_0000D694(dev->unk1BC);
+            if (lbn != 0xFFFF) {
+                Kprintf("lflash.c:%s:SCE_NAND_ERROR_READ_ECCFAILED: pbn 0x%04x, lbn 0x%04x\n", "ReadPhysicalBlock", pbn, lbn);
+            }
+            return 0x80230003;
+        }
+        case (s32)0x80230009: {
+            s32 lbn = func_0000D694(dev->unk1BC);
+            if (lbn != 0xFFFF) {
+                Kprintf("lflash.c:%s:SCE_NAND_ERROR_READEXTRA_ECCFAILED: pbn 0x%04x, lbn 0x%04x\n", "ReadPhysicalBlock", pbn, lbn);
+            }
+            return 0x80230009;
+        }
+        default:
+            Kprintf("lflash.c:%s:sceNandReadPage failed 0x%x, pbn 0x%x\n", "ReadPhysicalBlock", ret, pbn);
+            Kprintf(D_00015B34, D_00015B54, "ReadPhysicalBlock", 0x353);
+            for (;;) {
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000E668);
+#endif
 
 s32 func_0000E7B0(void) {
     s32 i = 0;
