@@ -154,7 +154,12 @@ int func_000033A0(AtracInfo *info, unsigned int pos, unsigned int x, unsigned in
 int func_00001748(unsigned char *buf, unsigned int size, WaveFmt *fmt, unsigned int *a, unsigned int *c, unsigned int *d, int *e, int *f, int *g);
 int func_00001E24(Guid *a, Guid *b);
 unsigned int func_00001DFC(const unsigned char *buf, unsigned int *pos, unsigned int size);
+#if FW_VERSION == 100
+extern BitrateEnt D_00003924[10];
+unsigned int func_00001E8C(const unsigned char *buf, unsigned int *pos, unsigned int size);
+#else
 unsigned short func_00001E8C(const unsigned char *buf, unsigned int *pos, unsigned int size);
+#endif
 extern Guid D_00003834;
 extern Guid D_00003844;
 int func_000024A0(AtracInfo *info, WaveFmt *fmt, unsigned char *buf, unsigned int a, unsigned int bufSize, unsigned int b, unsigned int c, unsigned int d, int e, int f, int g);

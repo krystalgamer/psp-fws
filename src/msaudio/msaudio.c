@@ -552,7 +552,31 @@ s32 sceMSAudioGetMediaType(void) {
 
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioCheckICV);
 
+#if FW_VERSION == 100
+s32 sceMSAudioCheckICVn(u32 a0, s32 a1, u32 *a2) {
+    s32 ret;
+
+    if (D_00003080.state < 2) {
+        ret = (s32)0x80508004;
+        goto done;
+    }
+    if (!((D_00003080.flags >> 2) & 1)) {
+        ret = (s32)0x80508011;
+        goto done;
+    }
+    if (a0 >= 0x10 || a2 == NULL || a2[0] == 0 || a2[1] == 0) {
+        ret = (s32)0x8050800D;
+        goto done;
+    }
+    ret = (s32)0x80508007;
+done:
+    if (ret == (s32)0x80508007 || ret == (s32)0x80508008)
+        D_00003080.state = 1;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioCheckICVn);
+#endif
 
 #if FW_VERSION < 152
 s32 sceMSAudioDeauth(void)
