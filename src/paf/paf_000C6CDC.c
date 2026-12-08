@@ -575,7 +575,21 @@ void func_000C852C(u8 *s, u16 *d) {
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C852C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void scePaf_D6CDB3BB(const u8 *src, u16 *dst, s32 maxLen) {
+    if (src == 0 || dst == 0 || maxLen == 0) return;
+    while (src[0] != 0 || ((const s8 *) src)[1] != 0) {
+        if (--maxLen <= 0) break;
+        u32 lo = src[0];
+        u32 hi = src[1];
+        *dst++ = (hi << 8) | lo;
+        src += 2;
+    }
+    *dst = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", scePaf_D6CDB3BB);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00121E94);
 
