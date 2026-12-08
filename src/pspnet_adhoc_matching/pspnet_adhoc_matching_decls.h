@@ -258,6 +258,7 @@ s32 func_00002858(u16 port);
 s32 func_00003104(u32 size);
 void func_00003388();
 s32 sceNetAdhocPdpRecv(s32 id, u8 *mac, u16 *port, void *buf, s32 *len, u32 timeout, s32 flag);
+s32 sceKernelReceiveMbx(s32 id, void **msg, void *timeout);
 #endif
 
 #endif

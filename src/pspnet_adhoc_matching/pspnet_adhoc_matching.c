@@ -651,7 +651,107 @@ void func_00000D58(void *arg0, s32 *arg1) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+typedef struct AmCtxEv {
+    u8 pad0[4];
+    s32 id;
+    s32 running;
+    s32 mode;
+    s32 maxPeers;
+    u8 pad14[0xC];
+    u32 helloDelay;
+    u8 pad24[0xC];
+    void (*handler)(s32, s32, u8 *, s32, void *);
+    u8 pad34[8];
+    s32 mbxId;
+} AmCtxEv;
+
+typedef struct AmPeerEv {
+    void *next;
+    s32 state;
+    u8 mac[8];
+    u8 pad10[8];
+    s32 rxLen;
+    void *rxBuf;
+    s32 optLen;
+    void *optBuf;
+    u8 pad28[0x2C];
+    s32 pingRetry;
+} AmPeerEv;
+
+typedef struct AmMbxMsg {
+    u8 hdr[8];
+    s32 msgType;
+    AmPeerEv *peer;
+    u32 flags;
+} AmMbxMsg;
+
+s32 func_00000DBC(u32 arglen, void *argp)
+{
+    AmCtxEv *ctx = *(AmCtxEv **)argp;
+    void *rawMsg;
+
+    while (sceKernelReceiveMbx(ctx->mbxId, &rawMsg, NULL) >= 0) {
+        AmMbxMsg *msg = (AmMbxMsg *)rawMsg;
+        s32 lock = _sce_pspnet_pmp_lock();
+        s32 msgType = msg->msgType;
+        AmPeerEv *peer = msg->peer;
+        s32 intr = sceKernelCpuSuspendIntr();
+        msg->flags &= ~1;
+        sceKernelCpuResumeIntr(intr);
+
+        switch (msgType) {
+        case 1:
+            func_00001030(ctx, peer);
+            if (peer->rxBuf != NULL) {
+                func_00002824(peer->rxBuf);
+                peer->rxBuf = NULL;
+            } else {
+                peer->rxBuf = NULL;
+            }
+            peer->rxLen = 0;
+            break;
+        case 2:
+            if (peer->state == 4) {
+                func_0000184C(ctx, peer, 2, peer->optLen, peer->optBuf);
+                func_000020AC(ctx, peer);
+            }
+            if (peer->state == 3) {
+                func_0000184C(ctx, peer, 3, peer->optLen, peer->optBuf);
+                func_000020AC(ctx, peer);
+            }
+            break;
+        case 3:
+            if (peer->state == 5) {
+                peer->pingRetry--;
+                if (peer->pingRetry > 0) {
+                    if (ctx->mode == 1 || (ctx->mode == 3 && func_00002D28(peer) != 0)) {
+                        func_00001C24(ctx, peer);
+                    }
+                    func_00002A6C(ctx, peer);
+                } else {
+                    func_00002528(ctx, peer, 1);
+                    func_0000184C(ctx, peer, 5, 0, NULL);
+                    if (ctx->handler != NULL) {
+                        ctx->handler(ctx->id, 8, peer->mac, 0, NULL);
+                    }
+                }
+            }
+            break;
+        case 4:
+            if (func_00003674(ctx, 3) + 1 < ctx->maxPeers) {
+                func_00001AAC(ctx);
+            }
+            func_000021A8(ctx, ctx->helloDelay);
+            break;
+        }
+        _sce_pspnet_pmp_unlock(lock);
+    }
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00001030);
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00000DBC);
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00001030);
