@@ -261,7 +261,7 @@ typedef struct SceVTimer {
     SceKernelSysClock base; /* 0x04: system time when started */
     SceKernelSysClock schedule; /* 0x0C: handler time, relative to base */
     u32 unk14; /* 0x14: user-mode handler */
-    void *handler; /* 0x18 */
+    u32 (*handler)(SceUID, SceKernelSysClock *, SceKernelSysClock *, void *); /* 0x18 */
     void *common; /* 0x1C */
     u32 gp; /* 0x20 */
 } SceVTimer;
@@ -353,11 +353,31 @@ typedef struct {
     SceSize size;
     char name[32];
     SceUID threadId;
-    void *callback;
+    s32 (*callback)(s32, s32, void *);
     void *common;
     s32 notifyCount;
     s32 notifyArg;
 } SceKernelCallbackInfo;
+
+typedef struct {
+    SceSize size;
+    char name[32];
+    SceUID threadId;
+    unsigned long mask;
+    s32 (*handler)(s32, SceUID, void *);
+    void *common;
+} SceKernelThreadEventHandlerInfo;
+
+typedef struct {
+    SceSize size;
+    char name[32];
+    s32 active;
+    SceKernelSysClock base;
+    SceKernelSysClock current;
+    SceKernelSysClock schedule;
+    u32 (*handler)(SceUID, SceKernelSysClock *, SceKernelSysClock *, void *);
+    void *common;
+} SceKernelVTimerInfo;
 
 typedef struct {
     SceSize size;
