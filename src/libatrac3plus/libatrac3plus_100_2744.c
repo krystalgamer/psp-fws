@@ -387,7 +387,47 @@ void func_000031E4(AtracInfo *info, AtracBufInfo *out)
 	out->unk1C = end + 1;
 }
 
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00003238);
+void func_00003238(AtracInfo *info, unsigned int sample, AtracBufInfo *out)
+{
+	switch (info->state) {
+	case 0:
+	case 1:
+	default:
+		func_000031B4(info, out);
+		func_000031CC(info, out);
+		break;
+	case 2: {
+		unsigned int pos = info->unk2C + info->unk3C;
+		unsigned int frames = sample / func_000022A4(info);
+		unsigned int end = info->unk2C + (frames + 1) * info->sampleSize;
+		unsigned int rem = info->unk30 - pos;
+		out->unkC = pos;
+		out->buf = info->unk40 + pos;
+		out->unk4 = rem;
+		if (end >= pos) {
+			out->unk8 = end - pos;
+		} else {
+			out->unk8 = 0;
+		}
+		func_000031CC(info, out);
+		break;
+	}
+	case 3:
+	case 4: {
+		unsigned int start;
+		out->buf = info->unk40;
+		start = func_00002044((s32)info, sample);
+		out->unkC = start;
+		out->unk4 = func_000022E4(info->unk44, info->unk30 - start);
+		out->unk8 = (func_000020FC(info, sample) + 1) * info->sampleSize;
+		func_000031CC(info, out);
+		break;
+	}
+	case 5:
+		func_00003478(info, sample, out);
+		break;
+	}
+}
 
 int func_000033A0(AtracInfo *info, unsigned int pos, unsigned int x, unsigned int y)
 {
