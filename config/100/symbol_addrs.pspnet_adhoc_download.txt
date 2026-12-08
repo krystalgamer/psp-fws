@@ -22,6 +22,7 @@ sceNetAdhocDownloadDeleteClient = 0x00001A4C; // type:func
 sceNetAdhocDownloadTermClient = 0x00001AB4; // type:func
 module_start = 0x00001D18; // type:func
 module_stop = 0x00001D20; // type:func
+memcpy = 0x00001E14; // type:func
 sceKernelCpuSuspendIntr = 0x00001F00; // type:func
 sceKernelCpuResumeIntr = 0x00001F08; // type:func
 sceKernelDelayThread = 0x00001F10; // type:func
