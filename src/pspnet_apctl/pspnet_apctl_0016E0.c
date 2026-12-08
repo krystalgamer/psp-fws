@@ -3246,7 +3246,64 @@ u32 func_00004270(SceNetInAddrPacked *addr) {
     return __builtin_allegrex_wsbw(0xFFFFFF00);
 }
 
+#if FW_VERSION == 100
+s32 func_000042D0(SceNetDhcpCtx *dc)
+{
+    SceNetInAddrPacked dns1;
+    SceNetInAddrPacked dns2;
+    SceNetInAddrPacked route;
+    s32 ret;
+
+    dns1.s_addr = 0;
+    dns2.s_addr = 0;
+    route.s_addr = 0;
+
+    if (dc->param != NULL && dc->param->manualDns != 0) {
+        sceNetInetInetAton(dc->param->primaryDns, &dns1);
+        if (dns1.s_addr != 0) {
+            sceNetInetInetAton(dc->param->secondaryDns, &dns2);
+            if (dns2.s_addr == 0) {
+                if (dc->lease->dns[0] != 0)
+                    dns2.s_addr = dc->lease->dns[0];
+            }
+        }
+    } else {
+        if (dc->lease->dns[0] != 0)
+            dns1.s_addr = dc->lease->dns[0];
+        else
+            dns1.s_addr = 0;
+        if (dc->lease->dns[1] != 0) {
+            if (dns1.s_addr == 0)
+                dns1.s_addr = dc->lease->dns[1];
+            else
+                dns2.s_addr = dc->lease->dns[1];
+        } else {
+            dns2.s_addr = 0;
+        }
+    }
+    if (dc->lease->router != 0)
+        route.s_addr = dc->lease->router;
+
+    if (dc->curDns1 == dns1.s_addr && dc->curDns2 == dns2.s_addr && dc->curRoute == route.s_addr)
+        return 0;
+
+    if (route.s_addr != 0) {
+        ret = sceNetConfigSetDefaultRoute(&route);
+        if (ret < 0)
+            return ret;
+    }
+    ret = sceNetConfigSetDNS(&dns1, &dns2);
+    if (ret < 0)
+        return ret;
+
+    dc->curDns1 = dns1.s_addr;
+    dc->curDns2 = dns2.s_addr;
+    dc->curRoute = route.s_addr;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_000042D0);
+#endif
 #endif
 
 #if FW_VERSION < 282
