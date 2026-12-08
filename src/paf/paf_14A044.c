@@ -690,7 +690,32 @@ s32 Heap_CheckMemoryBounds(void) {
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014BBD0);
 
+#if FW_VERSION == 100
+struct HeapSlot_14BC14 {
+    s8 used;
+    u8 pad[0x37B];
+};
+extern HeapSlot_14BC14 D_0013F70C[16];
+extern "C" s32 func_0014BC14(u32 a0, u32 *a1, s32 a2) {
+    HeapSlot_14BC14 *found = 0;
+    for (s32 i = 0; i < 16; i++) {
+        if (D_0013F70C[i].used == 0) {
+            found = &D_0013F70C[i];
+            sce_paf_private_memset(found, 0, sizeof(HeapSlot_14BC14));
+            found->used = 1;
+            break;
+        }
+    }
+    if (found == 0)
+        return 0;
+    *(void **)&D_001ABD08 = (void *)a2;
+    *(u32 *)&D_001ABD04 = a0;
+    *a1 = ((a0 - 0x10) & ~7U) - 4;
+    return (s32)found;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014BC14);
+#endif
 
 extern "C" void func_0014BCD8(s8 *arg0) {
     *arg0 = 0;

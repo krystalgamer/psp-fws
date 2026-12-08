@@ -664,7 +664,32 @@ s32 Heap_CheckMemoryBounds(void) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BD54C);
 
+#if FW_VERSION == 100
+struct HeapSlot_BD590 {
+    s8 used;
+    u8 pad[0x37B];
+};
+extern HeapSlot_BD590 D_0011391C[16];
+extern "C" s32 func_000BD590(u32 a0, u32 *a1, s32 a2) {
+    HeapSlot_BD590 *found = 0;
+    for (s32 i = 0; i < 16; i++) {
+        if (D_0011391C[i].used == 0) {
+            found = &D_0011391C[i];
+            sce_paf_private_memset(found, 0, sizeof(HeapSlot_BD590));
+            found->used = 1;
+            break;
+        }
+    }
+    if (found == 0)
+        return 0;
+    *(void **)&D_000E6048 = (void *)a2;
+    *(u32 *)&D_000E6044 = a0;
+    *a1 = ((a0 - 0x10) & ~7U) - 4;
+    return (s32)found;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BD590);
+#endif
 
 void func_000BD654(s8 *arg0) {
     *arg0 = 0;
