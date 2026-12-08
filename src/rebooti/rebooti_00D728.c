@@ -56,7 +56,36 @@ INCLUDE_ASM("nonmatchings/rebooti_00D728", func_0000E190);
 
 INCLUDE_ASM("nonmatchings/rebooti_00D728", df_open_locked);
 
+#if FW_VERSION == 100
+s32 func_0000E748(SceIoIob *iob, u8 *buf, u32 len) {
+    LFlashDev *dev = &D_0001B9B8;
+    u32 page;
+    s32 ret;
+    s32 nPages;
+
+    ret = func_0000F7E4(iob, &page);
+    if (ret < 0) {
+        Kprintf("lflash.c:%s:read_lpn failed: 0x%08x\n", "df_read", ret);
+        return ret;
+    }
+    if (len & (dev->pageSize - 1)) {
+        Kprintf("lflash.c:%s:nbyte:%d, (dev->nBlockSize - 1):0x%x\n", "df_read", len, *(u32 *)((u8 *)dev + 0x1A0) - 1);
+        return 0x80010016;
+    }
+    nPages = len / dev->pageSize;
+    func_0000D728(dev);
+    while (nPages > 0) {
+        func_0000EDA8(dev, page, buf);
+        page++;
+        buf += dev->pageSize;
+        nPages--;
+    }
+    iob->i_fpos += len;
+    return len;
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti_00D728", func_0000E748);
+#endif
 
 s64 func_0000E880(void *iob, SceOff off, s32 whence) {
     SceIoIob *io = iob;
@@ -150,7 +179,44 @@ void func_0000F0FC(s32 arg0) {
     } while (var_a1 < 0xC);
 }
 
+#if FW_VERSION == 100
+s32 func_0000F120(LFlashDev *dev) {
+    s32 ret;
+    s32 i;
+
+    if (dev->unk1B4 != 0) {
+        dev->unk1B4++;
+        return 0;
+    }
+    ret = func_0000C8B0(dev);
+    if (ret < 0) {
+        Kprintf("lflash.c:%s:LFlashMount failed\n", "BootSequence");
+        return ret;
+    }
+    D_000165EC = 0;
+    D_0001BD10[0].next = NULL;
+    for (i = 1; i < 0x1000; i++) {
+        D_0001BD10[i].next = &D_0001BD10[i - 1];
+    }
+    D_000165EC = 0xFFF;
+    D_000165E8 = &D_0001BD10[0xFFF];
+    func_0000D5B4();
+    ret = func_0000C66C(dev);
+    if (ret != 0) {
+        Kprintf("lflash.c:%s:fail generate LPTable, result=%d\n", "BootSequence", ret);
+        return ret;
+    }
+    ret = func_0000C7A4(dev);
+    if (ret != 0) {
+        Kprintf("lflash.c:%s:fail LogicalAddressConfirm, result=%d\n", "BootSequence", ret);
+        return ret;
+    }
+    dev->unk1B4++;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti_00D728", func_0000F120);
+#endif
 
 s32 func_0000F23C(LFlashSegment *seg, u32 idx) {
     u16 i;
@@ -230,7 +296,35 @@ s32 func_0000F7E4(SceIoIob *iob, u32 *page)
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_0000F890(SceIoIob *iob, u8 *buf, u32 len) {
+    LFlashDev *dev = &D_0001B9B8;
+    u32 page;
+    s32 ret;
+    s32 nPages;
+    u32 written = 0;
+
+    ret = func_0000F7E4(iob, &page);
+    if (ret < 0) {
+        return ret;
+    }
+    nPages = len / dev->pageSize;
+    while (nPages > 0) {
+        ret = func_0000FD20(dev, page, buf);
+        if (ret < 0) {
+            Kprintf("lflash.c:%s:WriteLogicalPage failed 0x%08x\n", "df_write", ret);
+        }
+        buf += dev->pageSize;
+        written += dev->pageSize;
+        page++;
+        nPages--;
+    }
+    iob->i_fpos += len;
+    return written;
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti_00D728", func_0000F890);
+#endif
 
 INCLUDE_RODATA("nonmatchings/rebooti_00D728", D_00014C70);
 
