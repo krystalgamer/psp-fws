@@ -361,6 +361,35 @@ INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00065BF0);
 
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00065F6C);
 
+#if FW_VERSION == 100
+struct TextCtx100 {
+    u8 pad0[0x54];
+    float scale;
+};
+
+struct TextAdvVec100 {
+    s32 *data;
+    u32 count;
+    u32 cap;
+    u32 size() const { return count; }
+    s32 &operator[](u32 i) { return data[i]; }
+};
+
+struct TextLine100 {
+    TextCtx100 *ctx;
+    s32 state;
+    float posX;
+    u8 padC[0x10];
+    u32 start;
+    u32 end;
+    s32 baseX;
+    TextAdvVec100 advances;
+    u8 pad34[8];
+    u32 selStart;
+    u32 selEnd;
+};
+#endif
+
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_0006623C);
 
 extern "C" s32 func_0004F574(u32 *t, u32 x, s32 unused, u32 y);
@@ -384,7 +413,28 @@ s32 func_0004F5D4(struct Unk_func_0004F5D4_0 *arg0, u32 arg1, u32 arg2) {
     return var_v1 < arg1;
 }
 
+#if FW_VERSION == 100
+extern "C" bool func_000663D0(TextLine100 *self, u32 start, u32 end, float *outX, float *outW) {
+    if (self->selStart < end && start < self->selEnd) {
+        float scale = self->ctx->scale;
+        if (start < self->selStart) {
+            start = self->selStart;
+        }
+        if (end > self->selEnd) {
+            end = self->selEnd;
+        }
+        s32 base = self->baseX;
+        float x0 = (float)(base + self->advances[start - self->start]) * (1.0f / 64.0f) * scale;
+        float x1 = (float)(base + self->advances[end - self->start]) * (1.0f / 64.0f) * scale;
+        *outX = x0;
+        *outW = x1 - x0;
+        return true;
+    }
+    return false;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_000663D0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_0004F6EC);
 
@@ -406,9 +456,47 @@ void func_0004FF24(struct Unk_func_0004FF24_0 *arg0, s32 arg1, s32 arg2, s32 arg
     }
 }
 
+#if FW_VERSION == 100
+struct TextRender100 {
+    u8 pad0[0x60];
+    float alpha60;
+};
+
+struct TextStyle100 {
+    u8 pad0[0x80];
+    vec4 col80;
+    vec4 col90;
+};
+
+extern "C" {
+extern u8 D_00104B1C[];
+extern u8 D_00104B7C[];
+}
+
+extern "C" void func_0004FFCC(TextRender100 *self, s32 a1, const TextStyle100 *style, float alpha) {
+    vec4 c = style->col80;
+    c.w *= self->alpha60 * alpha;
+    s32 rgba = (s32)(c.x * 255.0f);
+    rgba |= (s32)(c.y * 255.0f) << 8;
+    rgba |= (s32)(c.z * 255.0f) << 16;
+    rgba |= (s32)(c.w * 255.0f) << 24;
+    func_0004FF24((struct Unk_func_0004FF24_0 *)self, a1, rgba, 0, 4, 4, (s32)D_00104B1C);
+}
+
+extern "C" void func_00050088(TextRender100 *self, s32 a1, const TextStyle100 *style, float alpha) {
+    vec4 c = style->col90;
+    c.w *= self->alpha60 * alpha;
+    s32 rgba = (s32)(c.x * 255.0f);
+    rgba |= (s32)(c.y * 255.0f) << 8;
+    rgba |= (s32)(c.z * 255.0f) << 16;
+    rgba |= (s32)(c.w * 255.0f) << 24;
+    func_0004FF24((struct Unk_func_0004FF24_0 *)self, a1, rgba, 1, 1, 2, (s32)D_00104B7C);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_0004FFCC);
 
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00050088);
+#endif
 
 void func_00050144(struct Unk_func_00050144_0 *arg0, struct Unk_func_00050144_1 *arg1) {
     M2C_FIELD(arg0, s32 *, 0x50) = (s32) arg1->unk0;
@@ -1006,7 +1094,32 @@ INCLUDE_RODATA("nonmatchings/pafmini_063E00", D_000D7E5C);
 
 INCLUDE_RODATA("nonmatchings/pafmini_063E00", D_000D7E70);
 
+#if FW_VERSION == 100
+struct TextFont100 {
+    u8 pad0[0x14];
+    float scale;
+};
+
+extern "C" s32 func_00068010(TextFont100 *self, const float *kern, u16 c1, u16 c2) {
+    float scale = self->scale;
+    if (kern != NULL && scale > 0.0f) {
+        bool b1 = (c1 & 0xFF00) == 0;
+        bool b2 = (c2 & 0xFF00) == 0;
+        float val;
+        if (b1) {
+            val = b2 ? kern[0] : kern[1];
+        } else {
+            val = b2 ? kern[2] : kern[3];
+        }
+        if (val != 0.0f) {
+            return (s32)((val / scale) * 64.0f);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00068010);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_000512A8);
 

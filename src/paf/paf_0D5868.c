@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 -fno-merge-constants */
 #include "common.h"
 #include "paf_decls.h"
 
@@ -103,7 +104,30 @@ INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A10);
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000CEFE4);
 #endif
 
-#if FW_VERSION < 200
+#if FW_VERSION == 100
+struct TextFont100 {
+    u8 pad0[0x14];
+    float scale;
+};
+
+extern "C" s32 func_0007C0CC(TextFont100 *self, const float *kern, u16 c1, u16 c2) {
+    float scale = self->scale;
+    if (kern != NULL && scale > 0.0f) {
+        bool b1 = (c1 & 0xFF00) == 0;
+        bool b2 = (c2 & 0xFF00) == 0;
+        float val;
+        if (b1) {
+            val = b2 ? kern[0] : kern[1];
+        } else {
+            val = b2 ? kern[2] : kern[3];
+        }
+        if (val != 0.0f) {
+            return (s32)((val / scale) * 64.0f);
+        }
+    }
+    return 0;
+}
+#elif FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_0007C0CC);
 #endif
 
