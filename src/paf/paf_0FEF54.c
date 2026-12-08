@@ -445,7 +445,30 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A3AC8);
 #endif
 #endif
 
+#if FW_VERSION == 100
+extern "C" M2C_UNK func_00100918(void *self_v) {
+    Obj_A3AC8 *self = (Obj_A3AC8 *) self_v;
+    func_0015A5E4((s32) self->unk6C);
+    func_00101C14((Unk_func_00101BC4_0 *) self->unk64);
+    func_001020E4((Unk_func_00102094_0 *) self->unk68);
+    if (self->mpeg != 0) {
+        if (self->esBuf != 0) sceMpegFreeAvcEsBuf(self->mpeg, self->esBuf);
+        if (self->unk54 != 0) sce_paf_private_free(self->unk54);
+        if (self->strm10 != 0) sceMpegUnRegistStream(self->mpeg, self->strm10);
+        if (self->strm14 != 0) sceMpegUnRegistStream(self->mpeg, self->strm14);
+        sceMpegDelete(self->mpeg);
+    }
+    sce_paf_private_free(self->mpeg);
+    sce_paf_private_free(self->unk48);
+    if (self->ring != 0) sceMpegRingbufferDestruct(self->ring);
+    sce_paf_private_free(self->ring);
+    sce_paf_private_free(self->unk4C);
+    *(bool *) &D_001A5C84 = false;
+    if (self->unk90 != 0) _ZN3paf12MiconPointee7ReleaseEv(self->unk90);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100918);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 sceKernelStartThread(s32, s32, void *);
@@ -684,10 +707,92 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00101370);
 #endif
 
 #if FW_VERSION < 270
+#if FW_VERSION == 100
+extern const char D_0019BCEC[];
+extern u8 D_001A5C85;
+extern "C" s32 func_00102510(void *, void *);
+extern "C" s32 sceAtracSetDataAndGetID(void *, s32);
+extern "C" void func_00101F40(void *, s32, s32);
+extern "C" void func_0010189C(void);
+extern "C" s32 sceKernelCreateThread(const char *, void *, s32, s32, u32, void *);
+struct Buf_A4700 { u8 pad[8]; void *data; s32 padC; s32 size; };
+struct Obj_A4700 {
+    bool unk00;
+    s32 thid;
+    s32 atracId;
+    void *buf0C;
+    void *buf10;
+    bool unk14;
+    void *unk18;
+    s32 unk1C;
+};
+extern "C" void func_000A4700(Obj_A4700 *self, Buf_A4700 **a1, u32 flags) {
+    func_00102494(&self->unk1C, 0);
+    self->unk00 = false;
+    self->thid = 0;
+    self->atracId = 0;
+    self->buf0C = 0;
+    self->buf10 = 0;
+    self->unk14 = false;
+    self->unk18 = 0;
+    func_00102510(&self->unk1C, *a1);
+    self->atracId = sceAtracSetDataAndGetID((*a1)->data, (*a1)->size);
+    if (self->atracId < 0) return;
+    sceAtracSetLoopNum(self->atracId, -1);
+    self->buf0C = (void *) sce_paf_private_memalign(0x40, 0x4000);
+    if (self->buf0C == 0) return;
+    self->buf10 = (void *) sce_paf_private_memalign(0x40, 0x4000);
+    if (self->buf10 == 0) return;
+    if ((flags & 0x20) != 0) {
+        void *q = ::operator new(0x28);
+        func_00101F40(q, 0x2000, 1);
+        self->unk18 = q;
+        if (q == 0) return;
+    }
+    self->thid = sceKernelCreateThread(D_0019BCEC, (void *) func_0010189C, 0x1E, 0x4000, 0, 0);
+    if (self->thid > 0) {
+        self->unk00 = true;
+        D_001A5C85 = 1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A4700);
 #endif
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_00101578(Obj_A4700 *self, Buf_A4700 **a1, u32 flags) {
+    func_00102494(&self->unk1C, 0);
+    self->unk00 = false;
+    self->thid = 0;
+    self->atracId = 0;
+    self->buf0C = 0;
+    self->buf10 = 0;
+    self->unk14 = false;
+    self->unk18 = 0;
+    func_00102510(&self->unk1C, *a1);
+    self->atracId = sceAtracSetDataAndGetID((*a1)->data, (*a1)->size);
+    if (self->atracId < 0) return;
+    sceAtracSetLoopNum(self->atracId, -1);
+    self->buf0C = (void *) sce_paf_private_memalign(0x40, 0x4000);
+    if (self->buf0C == 0) return;
+    self->buf10 = (void *) sce_paf_private_memalign(0x40, 0x4000);
+    if (self->buf10 == 0) return;
+    if ((flags & 0x20) != 0) {
+        void *q = ::operator new(0x28);
+        func_00101F40(q, 0x2000, 1);
+        self->unk18 = q;
+        if (q == 0) return;
+    }
+    self->thid = sceKernelCreateThread(D_0019BCEC, (void *) func_0010189C, 0x1E, 0x4000, 0, 0);
+    if (self->thid > 0) {
+        self->unk00 = true;
+        D_001A5C85 = 1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00101578);
+#endif
 
 #if FW_VERSION == 100
 extern u8 D_001A5C85;
