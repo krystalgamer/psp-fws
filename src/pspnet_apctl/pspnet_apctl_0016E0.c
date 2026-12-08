@@ -586,7 +586,44 @@ done:
 }
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION == 100
+s32 func_0000161C(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event) {
+    s32 ret;
+
+    switch ((u32)ctx->conf.ipType) {
+    case 0:
+        ret = func_00001940(ctx);
+        break;
+    case 1:
+        ret = func_00001C54(ctx);
+        break;
+    case 2:
+        ret = func_00001A68(ctx);
+        break;
+    default:
+        ret = 0x80410A84;
+        break;
+    }
+    if (ret < 0) {
+        func_00000B24(ctx);
+        *state = 0;
+        if (ret == (s32)0x80410A83) {
+            *event = 5;
+        } else {
+            *event = 6;
+            ctx->error = ret;
+        }
+    } else {
+        *state = 4;
+        *event = 4;
+    }
+    if (*state == 0) {
+        func_00000A30(ctx, *event, ctx->error);
+        ctx->idle = 1;
+    }
+    return 0;
+}
+#elif FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_0000161C);
 #endif
 
