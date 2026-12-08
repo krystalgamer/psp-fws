@@ -14,7 +14,11 @@ void paf::PhModel::SetTextureImage(paf::SurfaceRCPtr<paf::Surface> const& cxxp1,
 
 void paf::PhModel::GetTextureImage(paf::SurfaceRCPtr<paf::Surface>& cxxp1, int cxxp2) const {
     struct Unk_scePaf_FCABD0E7_0 *arg0 = (struct Unk_scePaf_FCABD0E7_0 *) this;
+#if FW_VERSION == 100
+    func_00102CFC((void *) arg0->unk1E8, (void *) &cxxp1, (u32) cxxp2);
+#else
     func_00102CFC(arg0->unk1E8);
+#endif
 }
 
 void paf::PhModel::SetTexturePalette(paf::SurfaceRCPtr<paf::Surface> const& cxxp1, int cxxp2, float cxxp3) {
@@ -24,7 +28,11 @@ void paf::PhModel::SetTexturePalette(paf::SurfaceRCPtr<paf::Surface> const& cxxp
 
 void paf::PhModel::GetTexturePalette(paf::SurfaceRCPtr<paf::Surface>& cxxp1, int cxxp2) const {
     struct Unk_scePaf_EE10AEF1_0 *arg0 = (struct Unk_scePaf_EE10AEF1_0 *) this;
+#if FW_VERSION == 100
+    func_00102FCC((void *) arg0->unk1E8, (void *) &cxxp1, (u32) cxxp2);
+#else
     func_00102FCC(arg0->unk1E8);
+#endif
 }
 
 void paf::PhModel::SetModel(void* cxxp1, int cxxp2) {
