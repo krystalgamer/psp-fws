@@ -556,8 +556,16 @@ s32 func_00009138(u32 a0, SceUmdSpkParam *param);
 s32 func_000091F8(SceUmdSpkParam *param);
 M2C_UNK *func_0000995C(void);
 s32 func_00009968(void);
+#if FW_VERSION == 100
+s32 func_00008F0C(s32 *p);
+s32 func_000092A4(void *a0, void *a1, void *a2);
+s32 func_00006250(s32 *p);
+s32 func_00009970(void *param);
+s32 func_00009978(s32 a1, void *param);
+#else
 s32 func_00009970(void);
 s32 func_00009978(void);
+#endif
 M2C_UNK *func_00009980(void);
 M2C_UNK *func_0000998C(void);
 void func_00009B70(u32 mask);

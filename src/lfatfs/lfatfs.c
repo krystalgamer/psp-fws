@@ -4270,7 +4270,44 @@ INCLUDE_ASM("nonmatchings/lfatfs", create_file);
 INCLUDE_ASM("nonmatchings/lfatfs", func_00007AF8);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_00007274(UFatNode *node, s32 cluster) {
+    u8 buf[0x20];
+    UFatUnit *unit = node->unit;
+    u8 *tm;
+    u32 size;
+    u16 date;
+    u16 time;
+    s32 ret;
+
+    ret = func_000033EC(unit, *(s32 *)&node->pad44[0], *(s32 *)&node->pad44[4], buf, 0x20);
+    if (ret < 0) {
+        return ret;
+    }
+    size = node->size;
+    buf[0x1C] = size;
+    buf[0x1D] = size >> 8;
+    buf[0x1E] = size >> 16;
+    buf[0x1F] = size >> 24;
+    tm = func_000065DC();
+    date = (((((tm[7] << 8) | tm[6]) - 1980) << 9) | ((tm[5] << 5) & 0x1E0) | (tm[4] & 0x1F));
+    buf[0x18] = date;
+    buf[0x19] = date >> 8;
+    time = ((tm[3] << 11) | ((tm[2] << 5) & 0x7F0) | ((tm[1] >> 1) & 0x1F));
+    buf[0x16] = time;
+    buf[0x17] = time >> 8;
+    if (cluster >= 0) {
+        u16 lo = cluster & 0xFFFF;
+        u16 hi = (u32)cluster >> 16;
+        buf[0x1A] = lo;
+        buf[0x1B] = lo >> 8;
+        buf[0x14] = hi;
+        buf[0x15] = hi >> 8;
+    }
+    ret = func_00005BE4(unit, *(s32 *)&node->pad44[0], *(s32 *)&node->pad44[4], buf, 0x20);
+    return (ret < 0) ? ret : 0;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00007274);
 #endif
 

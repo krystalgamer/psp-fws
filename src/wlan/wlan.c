@@ -8,7 +8,42 @@
 #include "k1.h"
 #include "wlan_decls.h"
 
+#if FW_VERSION == 100
+SceWlanQEnt *func_00000000(SceWlanSoftc *sc, u32 owner) {
+    SceWlanQEnt *start = sc->poolNext;
+    SceWlanQEnt *ret = NULL;
+    SceWlanQEnt *p;
+
+    sceKernelWaitSema(sc->poolSema, 1, NULL);
+    if (start->inUse == 0) {
+        ret = start;
+        start->inUse = owner;
+        p = start->link;
+    } else {
+        for (p = start->link; p != start; p = p->link) {
+            if (p->inUse == 0) {
+                ret = p;
+                p->inUse = owner;
+                break;
+            }
+        }
+        if (p == start) {
+            goto out;
+        }
+    }
+    for (; p != start; p = p->link) {
+        if (p->inUse == 0) {
+            sc->poolNext = p;
+            break;
+        }
+    }
+out:
+    sceKernelSignalSema(sc->poolSema, 1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan", func_00000000);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/wlan", D_00018B44);
