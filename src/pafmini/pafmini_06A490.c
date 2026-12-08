@@ -745,7 +745,11 @@ void func_0006BE14(struct Unk_func_0006BE14_0 *arg0, s32 arg1) {
     if (temp_v0 == 0) {
 
     } else {
+#if FW_VERSION == 100
+        func_000814CC((void *) temp_v0, arg1);
+#else
         func_000814CC(temp_v0);
+#endif
     }
 }
 

@@ -1177,7 +1177,54 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009B04C);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00081478);
 #endif
 
+#if FW_VERSION == 100
+struct Sub_814CC {
+    u8 pad[0xC];
+    u8 unk0C;
+};
+
+struct Obj_814CC {
+    u8 pad[0x280];
+    Sub_814CC *unk280;
+    Sub_814CC *unk284;
+    Sub_814CC *unk288;
+};
+
+extern "C" void func_000814CC(void *self_v, int which) {
+    Obj_814CC *self = (Obj_814CC *) self_v;
+    switch (which) {
+    case 4:
+        if (self->unk280 != 0) {
+            func_0004BF08((s32) self->unk280);
+            self->unk280->unk0C = 0;
+        }
+        break;
+    case 5:
+        if (self->unk284 != 0) {
+            func_0004BF08((s32) self->unk284);
+            self->unk284->unk0C = 0;
+        }
+        break;
+    case 0x18:
+        if (self->unk280 != 0) {
+            func_0004BF08((s32) self->unk280);
+            self->unk280->unk0C = 0;
+        }
+        if (self->unk284 != 0) {
+            func_0004BF08((s32) self->unk284);
+            self->unk284->unk0C = 0;
+        }
+    case 6:
+        if (self->unk288 != 0) {
+            func_0004BF08((s32) self->unk288);
+            self->unk288->unk0C = 0;
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000814CC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000815B0);
 

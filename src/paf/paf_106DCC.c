@@ -1221,7 +1221,54 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B5D0C);
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010FAFC);
 #endif
 
+#if FW_VERSION == 100
+struct Sub_10FB50 {
+    u8 pad[0xC];
+    u8 unk0C;
+};
+
+struct Obj_10FB50 {
+    u8 pad[0x280];
+    Sub_10FB50 *unk280;
+    Sub_10FB50 *unk284;
+    Sub_10FB50 *unk288;
+};
+
+extern "C" void func_0010FB50(void *self_v, int which) {
+    Obj_10FB50 *self = (Obj_10FB50 *) self_v;
+    switch (which) {
+    case 4:
+        if (self->unk280 != 0) {
+            func_000D0648((s32) self->unk280);
+            self->unk280->unk0C = 0;
+        }
+        break;
+    case 5:
+        if (self->unk284 != 0) {
+            func_000D0648((s32) self->unk284);
+            self->unk284->unk0C = 0;
+        }
+        break;
+    case 0x18:
+        if (self->unk280 != 0) {
+            func_000D0648((s32) self->unk280);
+            self->unk280->unk0C = 0;
+        }
+        if (self->unk284 != 0) {
+            func_000D0648((s32) self->unk284);
+            self->unk284->unk0C = 0;
+        }
+    case 6:
+        if (self->unk288 != 0) {
+            func_000D0648((s32) self->unk288);
+            self->unk288->unk0C = 0;
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010FB50);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010FC34);
 

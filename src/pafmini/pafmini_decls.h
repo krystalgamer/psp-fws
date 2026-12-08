@@ -7382,7 +7382,11 @@ void func_000813F0(struct Unk_func_000813F0_0 *arg0, struct Unk_func_000813F0_1 
 void func_00081414(void *arg0, s32 arg1);
 #endif
 s32 func_00081478(s32);
+#if FW_VERSION == 100
+void func_000814CC(void *self, int which);
+#else
 M2C_UNK func_000814CC(s32);
+#endif
 #if FW_VERSION == 100
 void func_00082BE8(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #endif

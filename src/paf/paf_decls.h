@@ -10370,7 +10370,11 @@ void func_0010FA74(struct Unk_func_0010FA74_0 *arg0, struct Unk_func_0010FA74_1 
 void func_0010FA98(void *arg0, s32 arg1);
 #endif
 s32 func_0010FAFC(s32);
+#if FW_VERSION == 100
+void func_0010FB50(void *self, int which);
+#else
 M2C_UNK func_0010FB50(s32);
+#endif
 void func_0011126C(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #if FW_VERSION == 100
 void func_0011140C(void *arg0, void *arg1, s32 arg2, void *arg3);

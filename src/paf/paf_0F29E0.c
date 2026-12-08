@@ -1204,7 +1204,11 @@ void func_000F6234(struct Unk_func_000F6234_0 *arg0, s32 arg1) {
     if (temp_v0 == 0) {
 
     } else {
+#if FW_VERSION == 100
+        func_0010FB50((void *) temp_v0, arg1);
+#else
         func_0010FB50(temp_v0);
+#endif
     }
 }
 
