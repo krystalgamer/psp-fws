@@ -235,9 +235,68 @@ void func_0004D3C4(struct Unk_func_0004D3C4_0 *arg0, s32 arg1) {
     arg0->unk8 = 0;
 }
 
+#if FW_VERSION == 100
+extern "C" void *sce_paf_private_calloc(u32, u32);
+struct Elem_4D3D4 {
+    s32 ptr;
+    float f4, f8, fC;
+};
+struct Vec3_4D3D4 { float x, y, z; };
+struct Obj_4D3D4 {
+    s32 unk00;
+    u32 count;
+    Elem_4D3D4 *arr;
+    Vec3_4D3D4 unk0C;
+    float unk18;
+    float unk1C;
+};
+extern "C" void func_0004D3D4(Obj_4D3D4 *self, const Obj_4D3D4 *other) {
+    u32 n = other->count;
+    self->unk00 = other->unk00;
+    self->count = n;
+    self->arr = (Elem_4D3D4 *) sce_paf_private_calloc(n, 0x10);
+    self->unk0C = other->unk0C;
+    self->unk18 = other->unk18;
+    self->unk1C = other->unk1C;
+    if (self->arr != 0) {
+        for (u32 i = 0; i < self->count; i++) {
+            Elem_4D3D4 *dst = &self->arr[i];
+            Elem_4D3D4 *src = &other->arr[i];
+            func_0000AC60((s32) &dst->ptr, src->ptr);
+            dst->f4 = src->f4;
+            dst->f8 = src->f8;
+            dst->fC = src->fC;
+        }
+    } else {
+        self->count = 0;
+    }
+}
+extern "C" void func_0004D4D0(Obj_4D3D4 *self, const Obj_4D3D4 *other) {
+    u32 n = other->count;
+    self->unk00 = other->unk00;
+    self->count = n;
+    self->arr = (Elem_4D3D4 *) sce_paf_private_calloc(n, 0x10);
+    self->unk0C = other->unk0C;
+    self->unk18 = other->unk18;
+    self->unk1C = other->unk1C;
+    if (self->arr != 0) {
+        for (u32 i = 0; i < self->count; i++) {
+            Elem_4D3D4 *dst = &self->arr[i];
+            Elem_4D3D4 *src = &other->arr[i];
+            func_0000AC60((s32) &dst->ptr, src->ptr);
+            dst->f4 = src->f4;
+            dst->f8 = src->f8;
+            dst->fC = src->fC;
+        }
+    } else {
+        self->count = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_0004D3D4);
 
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_0004D4D0);
+#endif
 
 void func_000645FC(void *arg0) {
     func_0004D604(arg0);
