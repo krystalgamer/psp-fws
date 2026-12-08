@@ -106,7 +106,34 @@ s32 scePowerUnregitserCallback(s32 slot) {
 INCLUDE_ASM("nonmatchings/power", scePowerUnregitserCallback);
 #endif
 
+#if FW_VERSION == 100
+void _scePowerNotifyCallback(s32 clear, s32 set, s32 oneOff)
+{
+    s32 intr = sceKernelCpuSuspendIntr();
+    u32 state = g_Power.curPowerStateForCallbackArg;
+    s32 i;
+
+    state &= ~clear;
+    state |= set;
+    g_Power.curPowerStateForCallbackArg = state;
+    for (i = 0; i < 32; i++) {
+        SceUID cbid = g_Power.powerCallbackCBs[i].cbid;
+        if (cbid >= 0) {
+            s32 arg = state | g_Power.powerCallbackCBs[i].delayedCallbacksAccumulatedOneOffArg | oneOff;
+            s32 cnt = sceKernelGetCallbackCount(cbid);
+            if (cnt == 0) {
+                g_Power.powerCallbackCBs[i].delayedCallbacksAccumulatedOneOffArg = oneOff;
+            } else if (cnt > 0) {
+                g_Power.powerCallbackCBs[i].delayedCallbacksAccumulatedOneOffArg |= oneOff;
+            }
+            sceKernelNotifyCallback(cbid, arg);
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+}
+#else
 INCLUDE_ASM("nonmatchings/power", _scePowerNotifyCallback);
+#endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/power", func_00000994);
