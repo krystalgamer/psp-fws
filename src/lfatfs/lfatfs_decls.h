@@ -121,7 +121,8 @@ struct LFlashDev {
     LFlashSegment *segments; /* 0x1B0 */
     s32 unk1B4; /* 0x1B4 */
     u8 *blockBuf; /* 0x1B8 */
-    u8 pad1BC[0x10];
+    void *spareBuf; /* 0x1BC */
+    u8 pad1C0[0xC];
     SceUID heapId; /* 0x1CC (1.00: D_0000D984) */
     SceUID semaId; /* 0x1D0 */
 };
