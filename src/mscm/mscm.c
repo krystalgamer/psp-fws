@@ -2577,7 +2577,35 @@ s32 sceMScmTPCExSetCmdHelper(SceMScmHC *hc, u8 cmd, s8 *arg, s32 timeout) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 sceMScmTPCGetInt(SceMScmHC *hc, u8 *intr, s32 mode, s32 timeout) {
+    u32 pattern = 4;
+    s32 ret;
+
+    ret = sceMScmWaitHCIntr(hc, &pattern, timeout);
+    if (ret < 0 && !(hc->reg->status & 0x2000)) {
+        return ret;
+    }
+    if ((hc->reg->sys & 0x4000) || mode == 1) {
+        ret = sceMScmTPCGetIntHelper(hc, intr, timeout);
+    } else {
+        s32 st = hc->hc->lastStatus;
+        *intr = (st & 1) | ((st & 0xE) << 4);
+    }
+    if (ret != 0)
+        return ret;
+    {
+        u8 val = *intr;
+        if (val & 0x41)
+            return (val & 1) ? 0x8022008B : 0x8022008C;
+        if (val & 0xA0)
+            return 0;
+        return (s32)0x80220080;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/mscm", sceMScmTPCGetInt);
+#endif
 
 #if FW_VERSION < 250
 s32 sceMScmTPCGetIntHelper(SceMScmHC *hc, u8 *intr, s32 timeout) {
