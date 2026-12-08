@@ -1020,7 +1020,57 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000859C0);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+struct Obj_837C8 {
+    u8 pad0[0x330];
+    s32 unk330;
+    u8 pad334[0x28];
+    s32 unk35C;
+    u8 pad360[0x1C];
+    u16 unk37C;
+    u8 unk37E;
+    u8 unk37F;
+    u8 unk380;
+    u8 unk381;
+    u8 unk382;
+};
+extern "C" s32 func_00083920(void *);
+extern "C" s32 func_000837C8(Obj_837C8 *self, u32 field, s32 val) {
+    if (self->unk330 == 0) return -1;
+    if (self->unk35C != 0) return -1;
+    switch (field) {
+    case 0:
+        if (self->unk37C == val) return 0;
+        self->unk37C = val;
+        break;
+    case 1:
+        if (self->unk37E == val) return 0;
+        self->unk37E = val;
+        break;
+    case 2:
+        if (self->unk37F == val) return 0;
+        self->unk37F = val;
+        break;
+    case 3:
+        if (self->unk380 == val) return 0;
+        self->unk380 = val;
+        break;
+    case 4:
+        if (self->unk381 == val) return 0;
+        self->unk381 = val;
+        break;
+    case 5:
+        if (self->unk382 == val) return 0;
+        self->unk382 = val;
+        break;
+    default:
+        return -1;
+    }
+    return func_00083920(self);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000837C8);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0008389C(u8 *arg0, s32 arg1, s32 *arg2) {
