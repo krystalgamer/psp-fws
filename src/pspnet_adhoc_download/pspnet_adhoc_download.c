@@ -136,8 +136,61 @@ INCLUDE_RODATA("nonmatchings/pspnet_adhoc_download", D_00003B14);
 INCLUDE_RODATA("nonmatchings/pspnet_adhoc_download", D_00003B20);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 150
+#if FW_VERSION == 100
+s32 sceNetAdhocDownloadReplySession(u8 *mac, s32 accept)
+{
+    u32 bits;
+    s32 ret;
+
+    if (D_00002390 == 0)
+        return 0x80410C01;
+    if (D_00002394 == NULL)
+        return 0x80410C05;
+    if (D_00002394->state != 2)
+        return 0x80410C07;
+
+    switch (accept) {
+    case 1:
+        ret = sceKernelCreateEventFlag("SceNetAdhocDownloadReplySession", 0, 0, NULL);
+        if (ret < 0)
+            break;
+        D_00002394->unk18 = ret;
+        D_00002394->state = 3;
+        ret = sceNetAdhocMatchingSelectTarget(D_00002394->matchingId, mac, 0, NULL);
+        if (ret < 0) {
+            if (ret == (s32)0x8041080D)
+                ret = 0x80410C08;
+            D_00002394->state = 5;
+            sceKernelDeleteEventFlag(D_00002394->unk18);
+            break;
+        }
+        sceKernelWaitEventFlag(D_00002394->unk18, 3, 0x11, &bits, NULL);
+        sceKernelDeleteEventFlag(D_00002394->unk18);
+        if (bits & 2) {
+            ret = 0x80410C0A;
+            break;
+        }
+        if (D_00002394->state != 4)
+            ret = 0x80410C08;
+        break;
+    case 0:
+        ret = sceNetAdhocMatchingCancelTarget(D_00002394->matchingId, mac);
+        __builtin_memset(&D_00002394->unk20, 0, 6);
+        D_00002394->state = 1;
+        break;
+    default:
+        ret = 0x80410C03;
+        break;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadReplySession);
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION >= 150
 
 #if FW_VERSION == 100
 s32 sceNetAdhocDownloadSend(s32 totalSize, void *cbArg, s32 (*cb)(void *arg, void **buf, s32 *size))
