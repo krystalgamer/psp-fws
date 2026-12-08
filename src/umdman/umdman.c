@@ -51,9 +51,30 @@ INCLUDE_RODATA("nonmatchings/umdman", D_0000F570);
 INCLUDE_ASM("nonmatchings/umdman", func_000003B0);
 #endif
 
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/umdman", func_000001C8);
+#if FW_VERSION == 100
+void func_000001C8(void) {
+    s32 i;
 
+    D_0000E950 = 1;
+    for (i = 0; i < 2; i++) {
+        D_0000E9C0[i].ataDrive = NULL;
+        *(s32 *)&D_0000E9C0[i].pad4[0] = -1;
+        *(s32 *)&D_0000E9C0[i].pad4[8] = -1;
+        *(s32 *)&D_0000E9C0[i].pad4[0x10] = -1;
+        *(s32 *)&D_0000E9C0[i].pad4[0xC] = -1;
+        D_0000E9C0[i].semaId = -1;
+        D_0000E9C0[i].cmd = (SceAtaCmd *)-1;
+        D_0000E9C0[i].unk20 = 0;
+        *(s32 *)&D_0000E9C0[i].pad24[0] = 0;
+        memset(D_0000E9C0[i].sense, 0, 0x18);
+    }
+    sceUmdMan_driver_43255AD6(0x80211014);
+}
+#elif FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/umdman", func_000001C8);
+#endif
+
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", func_00000270);
 #endif
 
@@ -6793,9 +6814,63 @@ u32 func_00005BD0(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_00005BE8(s32 arg0) {
+    u32 val;
+
+    if (arg0 < 0) {
+        return 0x80211005;
+    }
+    __asm__ volatile("sync");
+    val = *(volatile u32 *)0xBDF00018;
+    if (!(val & 0x10)) {
+        if (arg0 == 0xB0) {
+            return 0;
+        }
+        return 0x80211005;
+    }
+    sceKernelWaitSema(D_00012C10, 1, NULL);
+    if (val & 0x100) {
+        if (arg0 == 0xB0) {
+            *(volatile u32 *)0xBDF00018 = *(volatile u32 *)0xBDF00018;
+        }
+    } else {
+        if (arg0 != 0xB0) {
+            *(volatile u32 *)0xBDF00018 |= 1;
+        }
+    }
+    sceKernelSignalSema(D_00012C10, 1);
+    __asm__ volatile("sync");
+    return 0;
+}
+
+s32 func_00005CBC(s32 a0, s32 s0, s32 a1, s32 s1, s32 a2, s32 s2, s32 a3, s32 s3, s32 a4, s32 s4, s32 a5, s32 s5) {
+    __asm__ volatile("sync");
+    *(volatile unsigned long *)0xBDF00060 = __builtin_allegrex_ext(a0, 0, 29);
+    *(volatile unsigned long *)0xBDF00064 = s0;
+    __asm__ volatile("sync");
+    *(volatile unsigned long *)0xBDF00068 = __builtin_allegrex_ext(a1, 0, 29);
+    *(volatile unsigned long *)0xBDF0006C = s1;
+    __asm__ volatile("sync");
+    *(volatile unsigned long *)0xBDF00070 = __builtin_allegrex_ext(a2, 0, 29);
+    *(volatile unsigned long *)0xBDF00074 = s2;
+    __asm__ volatile("sync");
+    *(volatile unsigned long *)0xBDF00078 = __builtin_allegrex_ext(a3, 0, 29);
+    *(volatile unsigned long *)0xBDF0007C = s3;
+    __asm__ volatile("sync");
+    *(volatile unsigned long *)0xBDF00080 = __builtin_allegrex_ext(a4, 0, 29);
+    *(volatile unsigned long *)0xBDF00084 = s4;
+    __asm__ volatile("sync");
+    *(volatile unsigned long *)0xBDF00088 = __builtin_allegrex_ext(a5, 0, 29);
+    *(volatile unsigned long *)0xBDF0008C = s5;
+    __asm__ volatile("sync");
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman", func_00005BE8);
 
 INCLUDE_ASM("nonmatchings/umdman", func_00005CBC);
+#endif
 
 INCLUDE_ASM("nonmatchings/umdman", func_00005DCC);
 

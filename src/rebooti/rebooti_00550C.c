@@ -983,7 +983,33 @@ INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_00013E68);
 
 INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_00013E88);
 
+#if FW_VERSION == 100
+s32 func_0000C594(LFlashDev *dev, LFlashSegment *seg, u32 pbn) {
+    s32 ret;
+    s32 ok = (pbn >= seg->firstPbn && pbn < seg->maxPbn);
+
+    if (!ok) {
+        Kprintf("lflash.c:%s:pbn %d[0x%x] is not valid [0x%x 0x%x]\n",
+                "EraseAndFreeBlock", pbn, pbn, seg->firstPbn, seg->maxPbn);
+        Kprintf(D_00013E68, D_00013E88, "EraseAndFreeBlock", 0x6F2);
+        for (;;)
+            ;
+    }
+    func_000107AC(1);
+    {
+        u32 ppb = dev->pagesPerBlock;
+        ret = func_00010488(pbn * ppb + (ppb << 6));
+    }
+    func_000107E4();
+    if (ret < 0) {
+        return ret;
+    }
+    func_0000D634(seg, pbn);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000C594);
+#endif
 
 #if FW_VERSION == 100
 s32 func_0000C66C(LFlashDev *dev) {

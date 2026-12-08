@@ -160,7 +160,45 @@ s32 func_0000FE18(LFlashSegment *seg, u32 lbn, u32 pbn) {
     return 0;
 }
 
+#if FW_VERSION == 100
+u16 func_0000FEC8(LFlashSegment *seg) {
+    LFlashFreeBlock *blk;
+    u16 pbn;
+
+    if (seg->nFree == 0) {
+        Kprintf("lflash.c:%s:No free block. segno %d\n", "SegmentGetFreeBlock", seg->segno);
+        Kprintf(D_00015B34, D_00015B54, "SegmentGetFreeBlock", 0x440);
+        for (;;)
+            ;
+    }
+    blk = seg->freeHead;
+    pbn = blk->pbn;
+    if (blk == NULL) {
+        Kprintf(D_00015B34, D_00015B54, "SegmentGetFreeBlock", 0x446);
+        for (;;)
+            ;
+    }
+    if (blk->next != NULL) {
+        blk->next->prev = NULL;
+    }
+    seg->freeHead = seg->freeHead->next;
+    seg->nFree--;
+    if (seg->nFree == 0) {
+        seg->freeHead = NULL;
+        seg->freeTail = NULL;
+    }
+    if (blk >= D_0001DBE8 && blk < &D_0001DBE8[0x1000]) {
+        blk->next = D_000184B8;
+        D_000184BC++;
+        D_000184B8 = blk;
+    } else {
+        Kprintf(D_00015D9C, D_00015DBC);
+    }
+    return pbn;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_00E924", func_0000FEC8);
+#endif
 
 INCLUDE_RODATA("nonmatchings/reboot_00E924", D_00016674);
 
