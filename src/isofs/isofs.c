@@ -2070,9 +2070,56 @@ s32 func_000026E4(SceIoIob *iob, IsofsUnit *unit, SceSize size, void *buf) {
 INCLUDE_ASM("nonmatchings/isofs", func_000026E4);
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION == 100
+s32 func_000027C0(IsofsFile *file, u32 size, IsofsReadPlan *plan) {
+    if (file == NULL || plan == NULL || size == 0) {
+        return 0x80010016;
+    }
+    if (size <= 0x800) {
+        u32 lbn = file->lbn;
+        plan->lbn = lbn;
+        plan->numSectors = 1;
+        plan->headSize = 0;
+        plan->midSize = 0;
+        plan->tailSize = size;
+        plan->totalSize = size;
+    } else if (size - 0x801 < 0x800) {
+        u32 lbn = file->lbn;
+        plan->lbn = lbn;
+        plan->numSectors = 2;
+        plan->midSize = 0x800;
+        plan->tailSize = size - 0x800;
+        plan->headSize = 0;
+        plan->totalSize = size;
+    } else if (size >= 0x1001) {
+        u32 rem = size & 0x7FF;
+        if (rem == 0) {
+            u32 lbn = file->lbn;
+            plan->lbn = lbn;
+            plan->numSectors = size >> 11;
+            plan->headSize = 0;
+            plan->midSize = size;
+            plan->tailSize = 0;
+            plan->totalSize = size;
+        } else {
+            u32 lbn = file->lbn;
+            plan->lbn = lbn;
+            plan->numSectors = (size >> 11) + 1;
+            plan->midSize = size - rem;
+            plan->tailSize = rem;
+            plan->headSize = 0;
+            plan->totalSize = size;
+        }
+    } else {
+        return 0x80010016;
+    }
+    return 0;
+}
+#elif FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/isofs", func_000027C0);
+#endif
 
+#if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/isofs", func_000028B4);
 #endif
 
