@@ -613,7 +613,35 @@ out:
 	func_00003AC8(locked);
 }
 
-INCLUDE_ASM("nonmatchings/n25d", func_0000268C);
+struct mbuf *func_0000268C(AuthCtx *ctx, unsigned char type, const void *data)
+{
+	struct mbuf *m;
+	unsigned short len;
+	char *p;
+
+	len = D_000045AC[type];
+	MGETHDR(m, M_DONTWAIT, MT_DATA);
+	if (m == NULL)
+		return NULL;
+	if (len + 0x14 > MHLEN) {
+		MCLGET(m, M_DONTWAIT);
+		if ((m->m_flags & M_EXT) == 0) {
+			sceNetMFree(m);
+			return NULL;
+		}
+	}
+	m->m_len = len + 0x14;
+	if (data != NULL)
+		memcpy(m->m_data + 0x14, data, len);
+	p = m->m_data;
+	p[0x10] = 1;
+	p[0x11] = type;
+	len = htons(len);
+	memcpy(p + 0x12, &len, 2);
+	m->m_pkthdr.rcvif = NULL;
+	m->m_pkthdr.len = m->m_len;
+	return m;
+}
 #else
 INCLUDE_ASM("nonmatchings/n25d", func_00001FE8);
 
