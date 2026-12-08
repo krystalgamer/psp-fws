@@ -188,7 +188,28 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00092B34);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00092C04);
 
+#if FW_VERSION == 100
+extern "C" void *sce_paf_private_bsearch(const void *, const void *, u32, u32, void *);
+extern "C" s32 func_00092C04(const void *, const void *);
+struct CccEntry {
+    u16 start;
+    u16 end;
+    u16 offset;
+};
+extern "C" s32 func_00092C4C(u32 num, const CccEntry *table, const u16 *map, u16 code) {
+    CccEntry key;
+    key.end = code;
+    key.start = code;
+    key.offset = 0;
+    const CccEntry *e = (const CccEntry *) sce_paf_private_bsearch(&key, table, num, sizeof(CccEntry), (void *) func_00092C04);
+    if (e != 0 && code >= e->start && code <= e->end) {
+        return map[e->offset + code - e->start];
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00092C4C);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AC988);
