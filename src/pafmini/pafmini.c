@@ -1314,7 +1314,56 @@ int paf::Framework::End(int t) {
 INCLUDE_ASM("nonmatchings/pafmini", func_000014E4);
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+struct DispatchLock_102C {
+    s32 state;
+    DispatchLock_102C() : state(sceKernelSuspendDispatchThread()) {}
+    ~DispatchLock_102C() { sceKernelResumeDispatchThread(state); }
+};
+struct Iter_102C {
+    void **p;
+    Iter_102C(void **q) : p(q) {}
+    Iter_102C(const Iter_102C &o) : p(o.p) {}
+    Iter_102C operator++(int) { Iter_102C t(*this); p++; return t; }
+    Iter_102C &operator+=(s32 n) { p += n; return *this; }
+    Iter_102C operator+(s32 n) const { Iter_102C t(*this); return t += n; }
+    bool operator!=(const Iter_102C &o) const { return p != o.p; }
+    void *operator*() const { return *p; }
+};
+struct Vec_102C;
+struct V_22BC;
+struct It_22BC;
+extern "C" It_22BC func_000022BC(V_22BC *, const It_22BC &, const It_22BC &);
+struct Vec_102C {
+    void **data;
+    s32 size;
+    Iter_102C begin() { return Iter_102C(data); }
+    Iter_102C end() { return Iter_102C(data + size); }
+    Iter_102C erase(Iter_102C it) { return ((Iter_102C (*)(Vec_102C *, Iter_102C, Iter_102C)) func_000022BC)(this, it, it + 1); }
+};
+struct JobArg_102C { void *a; void *b; };
+extern "C" void InputDevice_PspPad_Lock(void);
+extern "C" void func_0000B054(s32 *);
+extern "C" void Job_Start(s32, void *, void *, s32, s32, void *);
+extern "C" void func_0000102C(Unk_D_000E15A8 *self_u, void *view, void (*cb)(const char *)) {
+    Vec_102C *self = (Vec_102C *) self_u;
+    DispatchLock_102C lock;
+    InputDevice_PspPad_Lock();
+    func_0000B054((s32 *) view);
+    for (Iter_102C it = self->begin(); it != self->end(); it++) {
+        if (view == *it) {
+            self->erase(it);
+            break;
+        }
+    }
+    JobArg_102C *arg = (JobArg_102C *) ::operator new(8);
+    arg->a = view;
+    arg->b = (void *) cb;
+    Job_Start(0, (void *) func_0000122C, arg, -1, -1, (void *) func_000012CC);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000102C);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_000015AC);
 
@@ -1338,7 +1387,43 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00001930);
 
 INCLUDE_ASM("nonmatchings/pafmini", func_00001A4C);
 
+#if FW_VERSION == 100
+struct Entry_1C84 { s32 f0, f4, f8, fC; };
+struct Iter_1C84 {
+    Entry_1C84 *p;
+    Iter_1C84(Entry_1C84 *q) : p(q) {}
+    Iter_1C84(const Iter_1C84 &o) : p(o.p) {}
+    Iter_1C84 operator++(int) { Iter_1C84 t(*this); p++; return t; }
+    Iter_1C84 &operator+=(s32 n) { p += n; return *this; }
+    Iter_1C84 operator+(s32 n) const { Iter_1C84 t(*this); return t += n; }
+    bool operator!=(const Iter_1C84 &o) const { return p != o.p; }
+    Entry_1C84 *operator->() const { return p; }
+};
+struct Vec_1C84;
+struct V_2630;
+struct It_28F0;
+extern "C" It_28F0 func_000028F0(V_2630 *, const It_28F0 &, const It_28F0 &);
+struct Vec_1C84 {
+    Entry_1C84 *data;
+    s32 size;
+    Iter_1C84 begin() { return Iter_1C84(data); }
+    Iter_1C84 end() { return Iter_1C84(data + size); }
+    Iter_1C84 erase(Iter_1C84 it) { return ((Iter_1C84 (*)(Vec_1C84 *, Iter_1C84, Iter_1C84)) func_000028F0)(this, it, it + 1); }
+};
+struct Obj_1C84 { u8 pad[0x10]; Vec_1C84 vec; };
+extern "C" void func_00001C84(Unk_D_000E15A8 *self_u, paf::PhWidget *key_w) {
+    Obj_1C84 *self = (Obj_1C84 *) self_u;
+    s32 key = (s32) key_w;
+    for (Iter_1C84 it = self->vec.begin(); it != self->vec.end(); it++) {
+        if (it->f4 == key) {
+            self->vec.erase(it);
+            break;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_00001C84);
+#endif
 
 #if FW_VERSION == 250
 INCLUDE_RODATA("nonmatchings/pafmini", D_000CFB40);
