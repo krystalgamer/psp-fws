@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
 /* cflags[100]: -O2 -fno-merge-constants */
 #include "common.h"
 #include "paf_decls.h"
@@ -112,7 +113,35 @@ s32 func_00101CCC(struct Unk_func_00101CCC_0 *arg0) {
     return var_v0;
 }
 
+#if FW_VERSION == 100
+struct RingBuf101 {
+    u8 active;
+    u8 pad1[3];
+    u32 sema4;
+    u32 sema8;
+    u8 *buf;
+    s32 stride;
+    u8 pad14[8];
+    u32 idx1C;
+    u32 idx20;
+};
+extern "C" s32 sceKernelPollSema(u32, s32);
+
+extern "C" u8 *func_00101CE8(RingBuf101 *self) {
+    if (self == 0) {
+        return 0;
+    }
+    if (__builtin_expect(self->active == 0, 0)) {
+        return 0;
+    }
+    if (sceKernelWaitSema(self->sema4, 1, 0) < 0) {
+        return 0;
+    }
+    return self->buf + self->stride * (self->idx20 & 3);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00101CE8);
+#endif
 
 void func_00101D50(struct Unk_func_00101D50_0 *arg0) {
     if ((arg0 == NULL) || (arg0->unk0 == 0)) {
@@ -123,7 +152,22 @@ void func_00101D50(struct Unk_func_00101D50_0 *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" u8 *func_00101D94(RingBuf101 *self) {
+    if (self == 0) {
+        return 0;
+    }
+    if (__builtin_expect(self->active == 0, 0)) {
+        return 0;
+    }
+    if (sceKernelPollSema(self->sema8, 1) != 0) {
+        return 0;
+    }
+    return self->buf + self->stride * (self->idx1C & 3);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00101D94);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_00101DF8(s32 *p);
@@ -306,7 +350,33 @@ s32 func_001021B0(struct Unk_func_001021B0_0 *arg0) {
     return var_v0;
 }
 
+#if FW_VERSION == 100
+struct RingBuf102 {
+    u8 active;
+    u8 pad1[0xB];
+    u32 semaC;
+    u32 pad10;
+    u8 *buf;
+    s32 stride;
+    u32 pad1C;
+    u32 idx20;
+};
+
+extern "C" u8 *func_001021CC(RingBuf102 *self) {
+    if (self == 0) {
+        return 0;
+    }
+    if (__builtin_expect(self->active == 0, 0)) {
+        return 0;
+    }
+    if (sceKernelWaitSema(self->semaC, 1, 0) < 0) {
+        return 0;
+    }
+    return self->buf + self->stride * (self->idx20 & 3);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001021CC);
+#endif
 
 void func_00102234(struct Unk_func_00102234_0 *arg0) {
     if ((arg0 == NULL) || (arg0->unk0 == 0)) {

@@ -1,3 +1,5 @@
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -463,9 +465,29 @@ void paf::PhXmList::AnimIconStop(int i) {
     func_00099794(it->value);
 }
 
+#if FW_VERSION == 100
+extern "C" vec4 func_000FB8C8(paf::PhXmList *self, s32 idx) {
+    if (idx < 0 || idx > self->unk330 - 1) {
+        return vec4(0.0f, 0.0f, 0.0f, 0.0f);
+    }
+    PafListIter<paf::PhXmItem *> it(self->items->next);
+    PafListAdvance(it.node, self->ItemIndex(idx));
+    return ((vec4 (*)(void *)) func_000F60AC)(*it);
+}
+
+extern "C" vec4 func_0009EC18(paf::PhXmList *self, s32 idx) {
+    if (idx < 0 || idx > self->unk330 - 1) {
+        return vec4(0.0f, 0.0f, 0.0f, 0.0f);
+    }
+    PafListIter<paf::PhXmItem *> it(self->items->next);
+    PafListAdvance(it.node, self->ItemIndex(idx));
+    return ((vec4 (*)(void *)) func_000F60FC)(*it);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FB8C8);
 
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_0009EC18);
+#endif
 
 void paf::PhXmList::ProgressLineSet(int i, float a, float b, float c) {
     PafListNode<paf::PhXmItem *> *it;
@@ -508,7 +530,33 @@ extern "C" s32 func_000FBBB4(u8 *self, s32 n) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct It134;
+struct Ls134b;
+extern "C" It134 *func_000FC3E4(It134 *out, Ls134b *l, It134 *pos, int *x);
+
+extern "C" s32 func_000FBC30(paf::PhXmList *self, s32 from, s32 to) {
+    if (from < 0) {
+        return -1;
+    }
+    if (to < 0) {
+        return -1;
+    }
+    if (from == to) {
+        return 0;
+    }
+    PafListIter<paf::PhXmItem *> it1(0), it2(0);
+    it2 = PafListIter<paf::PhXmItem *>(self->items->next);
+    it1 = it2;
+    PafListAdvance(it1.node, from);
+    PafListAdvance(it2.node, to);
+    ((PafListIter<paf::PhXmItem *> (*)(void *, PafListIter<paf::PhXmItem *>, paf::PhXmItem * const &)) func_000FC3E4)(&self->items, it2, *it1);
+    ((PafListIter<paf::PhXmItem *> (*)(void *, PafListIter<paf::PhXmItem *>)) func_000FC2FC)(&self->items, it1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FBC30);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FBD10);
 

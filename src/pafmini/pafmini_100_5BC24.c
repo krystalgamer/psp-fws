@@ -1,3 +1,5 @@
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -515,7 +517,42 @@ INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_0005EB74);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_00047880);
 
+#if FW_VERSION == 100
+struct RC5ED00 {
+    struct Impl {
+        void **vptr;
+        s32 ref;
+    } *ptr;
+    RC5ED00(void *p) { func_0000A7CC((s32 *) this, (s32) p); }
+    ~RC5ED00() {
+        if (ptr != 0) {
+            if (--ptr->ref <= 0) {
+                ((void (*)(void *))(ptr->vptr[1]))(ptr);
+            }
+        }
+    }
+};
+extern "C" void *func_00047880(void *, void *, s32);
+extern "C" void func_00046694(void *, s32, void *);
+extern "C" void func_00047290(void *);
+struct H_0004824C;
+extern "C" void func_0004824C(struct H_0004824C *, s32 *);
+
+extern "C" void *func_0005ED00(void *a0, void *a1, s32 a2) {
+    void *obj = func_00047880(a0, a1, 0);
+    if (obj != 0) {
+        {
+            RC5ED00 surf(0);
+            func_00046694(obj, a2, &surf);
+        }
+        func_00047290(obj);
+        func_0004824C((struct H_0004824C *) &D_000E1F1C, (s32 *) &obj);
+    }
+    return obj;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_0005ED00);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", scePaf_F1546D14);
 

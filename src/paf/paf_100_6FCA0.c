@@ -1,3 +1,5 @@
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -fno-exceptions -fno-rtti -fpermissive -fno-merge-constants */
 /* cflags: -O2 -fno-exceptions -fno-rtti -fpermissive -fno-merge-constants */
 /* lang: c++ */
 #define PAF_PHEVENT_ARRAY_PARAMS
@@ -529,7 +531,42 @@ INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_00072BF0);
 
 INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000CBF80);
 
+#if FW_VERSION == 100
+struct RC72D7C {
+    struct Impl {
+        void **vptr;
+        s32 ref;
+    } *ptr;
+    RC72D7C(void *p) { func_0000C344((s32 *) this, (s32) p); }
+    ~RC72D7C() {
+        if (ptr != 0) {
+            if (--ptr->ref <= 0) {
+                ((void (*)(void *))(ptr->vptr[1]))(ptr);
+            }
+        }
+    }
+};
+extern "C" void *func_000CBF80(void *, void *, s32);
+extern "C" void func_000CAD94(void *, s32, void *);
+extern "C" void func_000CB990(void *);
+struct Hd;
+extern "C" void func_000CC94C(struct Hd *, s32 *);
+
+extern "C" void *func_00072D7C(void *a0, void *a1, s32 a2) {
+    void *obj = func_000CBF80(a0, a1, 0);
+    if (obj != 0) {
+        {
+            RC72D7C surf(0);
+            func_000CAD94(obj, a2, &surf);
+        }
+        func_000CB990(obj);
+        func_000CC94C((struct Hd *) &D_001A5B94, (s32 *) &obj);
+    }
+    return obj;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_00072D7C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_100_6FCA0", scePaf_F1546D14);
 

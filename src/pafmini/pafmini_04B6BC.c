@@ -206,13 +206,89 @@ void func_00062E08(struct PafDequeOwner *p) {
     }
 }
 
+#if FW_VERSION == 100
+struct Chunk70_4C098 { u8 data[0x70]; };
+struct Deque16C_4C098 {
+    u32 unk0;
+    u32 unk4;
+    Chunk70_4C098 **chunks;
+};
+struct PhText100_4C098 {
+    u8 pad0[0x144];
+    s32 count;
+    u8 pad148[0x24];
+    Deque16C_4C098 deq;
+    u8 pad178[0xC];
+    u32 flags184;
+};
+
+extern "C" void func_0004C098(PhText100_4C098 *self, u32 a1, u32 a2) {
+    s32 i = self->count;
+    while (i-- > 0) {
+        Deque16C_4C098 *deq = &self->deq;
+        if (((s32 (*)(void *, u32, u32)) func_0004F5D4)(&deq->chunks[i >> 3][i & 7], a1, a2) != 0) {
+            break;
+        }
+    }
+    self->flags184 |= 0x8001;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004C098);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004C148);
 
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004C310);
 
+#if FW_VERSION == 100
+struct SemaLock_4C4D8 {
+    u32 *sema;
+    SemaLock_4C4D8(u32 *s) : sema(s) { sceKernelWaitSema(*sema, 1, 0); }
+    ~SemaLock_4C4D8() { sceKernelSignalSema(*sema, 1); }
+};
+struct ListNode_4C4D8 {
+    ListNode_4C4D8 *prev;
+    ListNode_4C4D8 *next;
+    void *val;
+};
+struct ListIter_4C4D8 {
+    ListNode_4C4D8 *node;
+    ListIter_4C4D8(ListNode_4C4D8 *n) : node(n) {}
+    ListIter_4C4D8(const ListIter_4C4D8 &o) : node(o.node) {}
+    ~ListIter_4C4D8() {}
+    bool operator!=(const ListIter_4C4D8 &o) const { return node != o.node; }
+    ListIter_4C4D8 operator++(int) { ListIter_4C4D8 t = *this; node = node->next; return t; }
+    void *operator*() const { return node->val; }
+};
+struct ListHead_4C4D8 {
+    ListNode_4C4D8 *node;
+    s32 count;
+};
+struct PhText_4C4D8 {
+    u8 pad0[0x38];
+    u32 unk38;
+    u8 pad3C[0x178 - 0x3C];
+    ListHead_4C4D8 list178;
+    u8 pad180[0xC];
+    u32 sema18C;
+};
+extern "C" void func_0004D1D0(void *);
+
+extern "C" M2C_UNK func_0004C4D8(s32 arg0) {
+    PhText_4C4D8 *self = (PhText_4C4D8 *) arg0;
+    ListHead_4C4D8 *lst = &self->list178;
+    SemaLock_4C4D8 lock(&self->sema18C);
+    if (lst->count != 0) {
+        for (ListIter_4C4D8 it(self->list178.node->next); it != ListIter_4C4D8(self->list178.node); it++) {
+            ((void (*)(void *)) sce_paf_private_free)(*it);
+        }
+        func_0004D1D0(lst);
+        func_0004C098((PhText100_4C098 *) self, 0, self->unk38);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004C4D8);
+#endif
 
 extern "C" float x4C594a(float) __asm__("sce_paf_private_floorf");
 
@@ -229,7 +305,49 @@ extern "C" void func_0004C594(char *self) {
     }
 }
 
+#if FW_VERSION == 100
+struct Line70_4C5FC {
+    u8 pad0[0x1C];
+    u32 start;
+    u32 end;
+    u8 pad24[0x70 - 0x24];
+};
+struct PhText_4C5FC {
+    u8 pad0[0x144];
+    u32 count;
+    u8 pad148[0x10];
+    u32 curPos;
+    u32 curLine;
+    u8 pad160[8];
+    u32 unk168;
+    u8 pad16C[8];
+    Line70_4C5FC **chunks;
+    u8 pad178[0xC];
+    u32 flags184;
+};
+extern "C" void func_0004F6EC(void *, u32, void *);
+
+extern "C" s32 func_0004C5FC(s32 arg0) {
+    PhText_4C5FC *self = (PhText_4C5FC *) arg0;
+    if ((self->flags184 & 0x20) == 0) {
+        u32 n = self->count;
+        self->curLine = (n != 0) ? (n - 1) : 0;
+        for (u32 i = 0; i < n; i++) {
+            u32 curPos = self->curPos;
+            Line70_4C5FC *line = &self->chunks[(s32) i >> 3][i & 7];
+            if (curPos >= line->start && curPos < line->end) {
+                self->curLine = i;
+                break;
+            }
+        }
+        if (self->curLine < n) {
+            func_0004F6EC(&self->chunks[(s32) self->curLine >> 3][self->curLine & 7], self->curPos, &self->unk168);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004C5FC);
+#endif
 
 extern "C" s32 func_000634EC(u8 *self) {
     s32 idx = *(s32 *)(self + 0x15C);

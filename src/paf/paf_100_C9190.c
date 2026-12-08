@@ -1,9 +1,56 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 */
 #include "common.h"
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_100_C9190", func_000C9190);
+struct AtokState_C9190 {
+    u16 f0, f2, f4, f6, f8;
+    u16 padA;
+    u8 *ptrC;
+    u8 pad10[0xC];
+    u8 *ptr1C;
+    u32 pad20;
+    u8 *ptr24;
+    u16 f28;
+    u16 pad2A;
+    u32 f2C;
+    u16 f30, f32, f34, f36, f38, f3A, f3C, f3E, f40, f42;
+};
+extern "C" s32 func_000F5BC8(s32, s32, void *);
+extern "C" void func_000F5E38(void *);
+
+extern "C" s32 func_000C9190(u8 *self) {
+    u8 buf[0x70];
+    AtokState_C9190 *st = *(AtokState_C9190 **)(self + 0xDB4);
+    st->f2C = 0;
+    st->f0 = 0;
+    st->f2 = 0;
+    st->f4 = 0;
+    st->f6 = 0;
+    st->f8 = 0;
+    st->f28 = 0;
+    st->f30 = 0;
+    st->f32 = 0;
+    st->f34 = 0;
+    st->f36 = 0;
+    st->f38 = 0;
+    st->f3A = 0;
+    st->f3C = 0;
+    st->f3E = 0;
+    st->f40 = 0;
+    st->f42 = 0;
+    *st->ptr1C = 0;
+    *st->ptrC = 0;
+    *st->ptr24 = 0;
+    func_0012592C((s32) st, 0x108, 0, 0, (s32) (*(u8 **)(self + 0xDB4) + 0x3C4));
+    func_0012592C((s32) st, 0x1A, 0, 0, (s32) (*(u8 **)(self + 0xDB4) + 0x3C4));
+    if (func_000F5BC8(0, 1, buf) > 0) {
+        func_000F5E38(buf);
+    }
+    return 0;
+}
 
 s32 func_000C9274(void *arg0, s16 arg1) {
     s32 temp_a0;
