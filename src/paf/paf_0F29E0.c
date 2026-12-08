@@ -726,13 +726,26 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmItemC1EPNS_8PhWidgetEPNS_8PhA
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_0009BDD0);
+#elif FW_VERSION == 100
+class PhXmItem_Dtor : public paf::PhWidget {
+public:
+    paf::SurfaceRCPtr<paf::Surface> s330;
+    paf::SurfaceRCPtr<paf::Surface> s334;
+    paf::SurfaceRCPtr<paf::Surface> s338;
+    virtual ~PhXmItem_Dtor();
+    virtual void key_anchor();
+};
+PhXmItem_Dtor::~PhXmItem_Dtor() {
+}
 #else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00098A60);
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F5144);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F5218);
+#endif
 
 s32 func_000F52F4(void* arg0, void* arg1) {
     ((paf::PhHandler *) (arg0))->paf::PhHandler::HandleKeycodeEvent((paf::PhEvent*) (arg1));

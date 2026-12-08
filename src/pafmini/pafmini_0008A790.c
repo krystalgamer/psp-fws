@@ -743,11 +743,56 @@ INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A9FDC);
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei);
 
+#if FW_VERSION == 100
+extern "C" {
+s32 sceKernelWaitSema(s32, s32, void *);
+s32 sceKernelSignalSema(s32, s32);
+s32 sceKernelDeleteSema(s32);
+extern s32 D_0010FC54;
+void func_000907CC(char *, int);
+}
+struct SemaLock_8A790 {
+    s32 *sema;
+    SemaLock_8A790(s32 *s) : sema(s) { sceKernelWaitSema(*s, 1, 0); }
+    ~SemaLock_8A790() { sceKernelSignalSema(*sema, 1); }
+};
+struct ClutNode_8A790 {
+    ClutNode_8A790 *next;
+    ClutNode_8A790 *prev;
+    inline void Unlink() {
+        next->prev = prev;
+        prev->next = next;
+    }
+};
+class SurfaceBase_Dtor {
+public:
+    virtual ~SurfaceBase_Dtor() {}
+    virtual void key_anchor();
+};
+class SurfaceCLUT_Dtor : public SurfaceBase_Dtor {
+public:
+    u8 pad[0x10 - sizeof(SurfaceBase_Dtor)];
+    ClutNode_8A790 node;
+    s32 f18;
+    void *pool;
+    void *buf;
+    virtual ~SurfaceCLUT_Dtor();
+    virtual void key_anchor();
+};
+SurfaceCLUT_Dtor::~SurfaceCLUT_Dtor() {
+    SemaLock_8A790 lk(&D_0010FC54);
+    if (pool != 0 && buf != 0) {
+        func_000907CC((char *) pool, (int) buf);
+    }
+    node.Unlink();
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AA224);
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AA2C8);
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AA36C);
+#endif
 
 int paf::SurfaceCLUT::Copy(void *src) {
     if (data == 0) {
@@ -965,11 +1010,49 @@ INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000902CC);
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN3paf11SurfacePoolC1EPviPKc);
 
+#if FW_VERSION == 100
+extern "C" {
+void func_000A8484(void *);
+void func_00090078(void *);
+void func_00090A78(PafList<int> *, int *);
+extern s32 D_000E20E4;
+extern s32 D_000E20D8[];
+}
+class SurfacePool_Dtor {
+public:
+    void *f4;
+    s32 f8;
+    s32 fC;
+    void *f10;
+    s32 f14;
+    s32 f18;
+    virtual ~SurfacePool_Dtor();
+    virtual void key_anchor();
+};
+SurfacePool_Dtor::~SurfacePool_Dtor() {
+    func_000A8484(this);
+    func_00090078(this);
+    if (f4 != 0) {
+        Heap_Destroy(f4);
+        f4 = 0;
+    }
+    if (f10 != 0) {
+        sce_paf_private_free(f10);
+    }
+    {
+        SemaLock_8A790 lk(&D_000E20E4);
+        int self = (int) this;
+        func_00090A78((PafList<int> *) D_000E20D8, &self);
+    }
+    sceKernelDeleteSema(f18);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB954);
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000ABA0C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000ABAC4);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void *func_000ED7AC(s32, s32, s32, s32);

@@ -412,11 +412,56 @@ INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_00064044);
 
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", _ZN3paf9PhNumSpinC1EPNS_8PhWidgetEPNS_8PhAppearE);
 
+#if FW_VERSION == 100
+extern "C" {
+void func_0006599C(void *);
+void func_000659EC(void *);
+}
+struct M_6420C_678 {
+    void *vt;
+    u8 pad[0x38];
+    ~M_6420C_678() { vt = &D_000D1930; }
+};
+struct M_6420C_6B4 {
+    u8 pad[0x10];
+    ~M_6420C_6B4() { func_0006599C(this); }
+};
+struct M_6420C_6C4 {
+    u8 pad[0x10];
+    ~M_6420C_6C4() { func_000659EC(this); }
+};
+struct M_6420C_6E4 {
+    u8 pad[0x10];
+    ~M_6420C_6E4() { func_0005AB94(this); }
+};
+class PhNumSpin_Dtor : public Class_000D93A0 {
+public:
+    u8 pad[0x674 - sizeof(Class_000D93A0)];
+    u8 f674;
+    u8 pad675[3];
+    M_6420C_678 m678;
+    M_6420C_6B4 m6B4;
+    M_6420C_6C4 m6C4;
+    M_6420C_6C4 m6D4;
+    M_6420C_6E4 m6E4[2];
+    virtual ~PhNumSpin_Dtor();
+    virtual void key_anchor();
+};
+PhNumSpin_Dtor::~PhNumSpin_Dtor() {
+    if (f674 != 0) {
+        void **arr = (void **) ((u8 *) this + 0x68C);
+        for (s32 i = 0; i < 10; i++) {
+            func_00049968(arr[i]);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_0006420C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_000642C4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_0006437C);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_0006152C", D_000D8BE8);
 
