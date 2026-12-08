@@ -39,7 +39,7 @@ typedef struct {
     s32 enabled;
     s32 suspended;
     s32 unk8;
-    u32 baseAddr;
+    void *baseAddr;
     u32 width;
     u32 bufferWidth;
     s32 pixelFormat;
