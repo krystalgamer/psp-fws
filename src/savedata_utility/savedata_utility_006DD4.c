@@ -1128,7 +1128,50 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007638);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007320);
+extern "C" void func_000166A4(void *, s32);
+struct Su7320Del {
+    virtual ~Su7320Del();
+};
+struct Su7320Obj {
+    u8 pad0[0x38];
+    void *unk38;
+    u8 pad3C[0x14];
+    Su7320Del *unk50;
+    s32 unk54;
+    Su7320Del *unk58;
+    Su7320Del *unk5C;
+    u8 *unk60;
+    s32 unk64;
+};
+void func_00007320(s32 arg0, s32 arg1) {
+    Su7320Obj *self = (Su7320Obj *)arg0;
+    if (self->unk50 != NULL) {
+        delete self->unk50;
+        self->unk50 = NULL;
+    }
+    if (self->unk58 != NULL) {
+        delete self->unk58;
+        self->unk58 = NULL;
+    }
+    if (self->unk5C != NULL) {
+        delete self->unk5C;
+        self->unk5C = NULL;
+    }
+    if (self->unk60 != NULL) {
+        delete[] self->unk60;
+        self->unk60 = NULL;
+    }
+    self->unk64 = 0;
+    func_000166A4(self, arg1);
+    self->unk50 = (Su7320Del *)new Class_00024FE8((s32)self->unk38);
+    if (func_000008C0(self->unk38) == 5) {
+        self->unk58 = (Su7320Del *)new Class_0001FC80((s32)self->unk38, 0);
+        func_0000EB30(self->unk58, (s32)new Class_0001F908());
+        self->unk5C = (Su7320Del *)new Class_0001FC80((s32)self->unk38, 0);
+        func_0000EB30(self->unk5C, (s32)new Class_0001F908());
+    }
+    self->unk54 = -1;
+}
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_0001F8FC);
 #endif
@@ -1309,7 +1352,66 @@ extern "C" s32 func_00007A34(void *a0) {
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007A34);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+struct Su7B20Vtable {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual s32 vC();
+};
+struct Su7B20Item {
+    u8 pad0[0x10];
+    s32 unk10;
+    u8 pad14[8];
+    void *unk1C;
+};
+struct Su7B20Obj {
+    u8 pad0[0x38];
+    void *unk38;
+    u8 pad3C[0x14];
+    void *unk50;
+};
+s32 func_00007B20(void *arg0, s32 arg1) {
+    Su7B20Obj *self = (Su7B20Obj *)arg0;
+    void *o = self->unk38;
+    void *xm = M2C_FIELD(o, void **, 0x38);
+    void *w20 = M2C_FIELD(o, void **, 0x20);
+    s32 idx = -1;
+    if (M2C_FIELD(xm, s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(xm, s32 *, 0x33C);
+    }
+    Su7B20Item *item = (Su7B20Item *)func_00016C7C((Class_00025348 *)w20, idx);
+    if (item == NULL) {
+        return -1;
+    }
+    func_00015834((s32)item->unk1C);
+    void *p1c = item->unk1C;
+    const char *s = (const char *)func_000098BC((SuTable10 *)M2C_FIELD(o, void **, 0x28), item->unk10);
+    ((VStr *)((u8 *)p1c + 4))->Assign(s);
+    if (Job_isCanceled(arg1) != 0) {
+        return 0;
+    }
+    func_0000B978(item, 4);
+    s32 r = ((Su7B20Vtable *)item->unk1C)->vC();
+    if (r < 0) {
+        func_0000B978(item, 0x10);
+    } else {
+        if (Job_isCanceled(arg1) != 0) {
+            return 0;
+        }
+        func_0000C7B0(self->unk38, item);
+        func_0000B978(item, 8);
+        if (Job_isCanceled(arg1) != 0) {
+            return 0;
+        }
+    }
+    void *p1c2 = item->unk1C;
+    s32 id = item->unk10;
+    void *w50 = self->unk50;
+    func_0000BCA8((s32)w50, (s32)self->unk38, M2C_FIELD(p1c2, void **, 4), id);
+    return r;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007B20);
 #endif
 

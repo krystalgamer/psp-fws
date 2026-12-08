@@ -2705,7 +2705,50 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00005434);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004AF4);
+extern "C" void func_0000F6C0(void *, s32);
+struct Sd4AF4Del {
+    virtual ~Sd4AF4Del();
+};
+struct Sd4AF4Obj {
+    u8 pad0[0x38];
+    void *unk38;
+    u8 pad3C[0x14];
+    Sd4AF4Del *unk50;
+    s32 unk54;
+    Sd4AF4Del *unk58;
+    Sd4AF4Del *unk5C;
+    u8 *unk60;
+    s32 unk64;
+};
+void func_00004AF4(s32 arg0, s32 arg1) {
+    Sd4AF4Obj *self = (Sd4AF4Obj *)arg0;
+    if (self->unk50 != NULL) {
+        delete self->unk50;
+        self->unk50 = NULL;
+    }
+    if (self->unk58 != NULL) {
+        delete self->unk58;
+        self->unk58 = NULL;
+    }
+    if (self->unk5C != NULL) {
+        delete self->unk5C;
+        self->unk5C = NULL;
+    }
+    if (self->unk60 != NULL) {
+        delete[] self->unk60;
+        self->unk60 = NULL;
+    }
+    self->unk64 = 0;
+    func_0000F6C0(self, arg1);
+    self->unk50 = (Sd4AF4Del *)new Class_0001FDE0((s32)self->unk38);
+    if (func_00001870(self->unk38) == 5) {
+        self->unk58 = (Sd4AF4Del *)new Class_000200B8_2((s32)self->unk38, 0);
+        func_0000EF10(self->unk58, (s32)new Class_0001F5F8_2());
+        self->unk5C = (Sd4AF4Del *)new Class_000200B8_2((s32)self->unk38, 0);
+        func_0000EF10(self->unk5C, (s32)new Class_0001F5F8_2());
+    }
+    self->unk54 = -1;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -2820,7 +2863,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00005148);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00008ADC(s32, s32);
+extern "C" s32 func_00008ADC(s32, s32);
 extern "C" s32 func_00005208(void *a0) {
     void *q = M2C_FIELD(a0, void **, 0x38);
     s32 idx = -1;
@@ -2848,7 +2891,69 @@ extern "C" s32 func_00005208(void *a0) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00005208);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_00005438(void *, void *);
+struct Sd52F4Vtable {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual s32 vC();
+};
+struct Sd52F4Item {
+    u8 pad0[0x10];
+    s32 unk10;
+    u8 pad14[8];
+    void *unk1C;
+};
+struct Sd52F4Obj {
+    u8 pad0[0x38];
+    void *unk38;
+    u8 pad3C[0x14];
+    void *unk50;
+};
+extern "C" s32 func_000052F4(void *arg0, s32 arg1) {
+    Sd52F4Obj *self = (Sd52F4Obj *)arg0;
+    void *o = self->unk38;
+    void *xm = M2C_FIELD(o, void **, 0x38);
+    void *w20 = M2C_FIELD(o, void **, 0x20);
+    s32 idx = -1;
+    if (M2C_FIELD(xm, s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(xm, s32 *, 0x33C);
+    }
+    Sd52F4Item *item = (Sd52F4Item *)func_0000FC80((Class_00020098Ex *)w20, idx);
+    if (item == NULL) {
+        return -1;
+    }
+    func_0000E7E0((s32)item->unk1C);
+    void *p1c = item->unk1C;
+    const char *s = (const char *)func_00009C9C((SuTable10 *)M2C_FIELD(o, void **, 0x28), item->unk10);
+    ((VStr *)((u8 *)p1c + 4))->Assign(s);
+    if (Job_isCanceled(arg1) != 0) {
+        return 0;
+    }
+    func_0000BD58(item, 4);
+    s32 r = ((Sd52F4Vtable *)item->unk1C)->vC();
+    if (r < 0) {
+        func_0000BD58(item, 0x10);
+    } else {
+        if (Job_isCanceled(arg1) != 0) {
+            return 0;
+        }
+        func_00005438(self->unk38, item);
+        func_0000BD58(item, 8);
+        if (Job_isCanceled(arg1) != 0) {
+            return 0;
+        }
+    }
+    void *p1c2 = item->unk1C;
+    s32 id = item->unk10;
+    void *w50 = self->unk50;
+    func_0000C088((s32)w50, (s32)self->unk38, M2C_FIELD(p1c2, void **, 4), id);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000052F4);
+#endif
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001F9A8);
 
@@ -3792,7 +3897,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000072E4);
 #if FW_VERSION < 150
 #if FW_VERSION == 100
 extern const float D_0001FC2C;
-extern "C" s32 func_000074A4(s32);
+extern "C" void func_000074A4(s32 arg0, void *arg1, s32 arg2, s32 arg3);
 s32 func_00007308(void *self, s32 a, s32 b) {
     Sd2738 *o = (Sd2738 *) self;
     s32 n = func_000092F0(o->unk28);
@@ -3847,7 +3952,62 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00007E30);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000074A4);
+struct Sd74A4Host {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual paf::View *GetView();
+};
+struct Sd74A4W20 {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10(void *);
+};
+struct Sd74A4 {
+    u8 pad0[0x18];
+    void *unk18;
+    Sd74A4Host *unk1C;
+    Sd74A4W20 *unk20;
+    u8 pad24[0x2D];
+    u8 unk51;
+    u8 pad52[6];
+    s32 unk58;
+};
+extern "C" void func_000074A4(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+    Sd74A4 *o = (Sd74A4 *)arg1;
+    void *root;
+    void *j = o->unk18;
+    func_0000B084(j, arg2, 3);
+    if (o->unk51 != 0) {
+        return;
+    }
+    if (arg0 != 0) {
+        return;
+    }
+    if (arg3 < 0) {
+        o->unk58 = 7;
+    } else {
+        func_0000CAE4(3, 1);
+        root = o->unk1C->GetView()->PageRoot((const char *)&D_0001ACB8);
+        if (root != NULL) {
+            goto has_root;
+        }
+    }
+    o->unk58 = 4;
+    return;
+has_root:
+    o->unk20->v10(root);
+    func_000059E4(o->unk20);
+    o->unk58 = 4;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -4328,7 +4488,83 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000098B0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00008ADC);
+extern "C" s32 func_0001232C(void *, u32, s32);
+struct Sd8ADC54 {
+    u8 pad0[0x7C];
+    u32 unk7C;
+};
+struct Sd8ADCInfo {
+    u8 pad0[0xC];
+    u32 unkC;
+    u8 pad10[8];
+    u32 unk18;
+    u8 pad1C[4];
+    s32 unk20;
+    u8 pad24[5];
+    u8 unk29;
+};
+struct Sd8ADCSub {
+    u8 pad0[0x24];
+    Sd8ADCInfo *unk24;
+    u8 pad28[0x2C];
+    Sd8ADC54 *unk54;
+};
+struct Sd8ADC {
+    u8 pad0[4];
+    Sd8ADCSub *unk4;
+    u8 pad8[0x10];
+    u32 unk18;
+};
+extern "C" s32 func_00008ADC(s32 arg0, s32 arg1) {
+    Sd8ADC *self = (Sd8ADC *)arg0;
+    Sd8ADCSub *sub = self->unk4;
+    if (sub == NULL) {
+        func_0000BD58(self, 0x10);
+        return -1;
+    }
+    func_0000BD58(self, 4);
+    Sd8ADCInfo *info = sub->unk24;
+    s32 err;
+    if (info->unk29 != 0) {
+        switch (info->unk20) {
+        case 0:
+            err = 0x80101081;
+            goto fail_calc;
+        case 1:
+            err = func_00008E80(info);
+            if (err < 0) {
+                info = sub->unk24;
+                goto fail_calc;
+            }
+            break;
+        case 2:
+            err = 0x80101088;
+            goto fail_calc;
+        }
+    }
+    {
+        void *p54 = sub->unk54;
+        Sd8ADCInfo *i2 = self->unk4->unk24;
+        err = func_0001232C(p54, i2->unk18 * i2->unkC, 1);
+        if (err < 0) {
+            self->unk18 = 0;
+            func_0000BD58(self, 0x10);
+            return err;
+        }
+        self->unk18 = err;
+        func_0000BD58(self, 8);
+        return 0;
+    }
+fail_calc:
+    {
+        u32 blk = info->unk18 * info->unkC;
+        u32 a = (func_00012FC0() + blk - 1) / blk;
+        u32 b = (sub->unk54->unk7C + blk - 1) / blk;
+        self->unk18 = (a + b) * blk;
+        func_0000BD58(self, 0x10);
+        return err;
+    }
+}
 
 Class_0001FE08::Class_0001FE08(s32 arg1, bool arg2, bool arg3) {
     unk8 = arg1;

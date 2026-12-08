@@ -2943,7 +2943,11 @@ s32 func_00007758(s32);
 void func_000078B8(struct Unk_func_00000B08_0 *arg0, s32 arg1);
 s32 func_00007A34(void *);
 s32 func_00007A68(s32);
+#if FW_VERSION == 100
+s32 func_00007B20(void *arg0, s32 arg1);
+#else
 void func_00007B20(void);
+#endif
 void func_00007C50(M2C_UNK **arg0);
 void func_00007C78(M2C_UNK **arg0);
 void func_00007CA0(M2C_UNK **arg0);

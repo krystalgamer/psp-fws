@@ -2556,7 +2556,62 @@ void func_00002F68(void) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_utility", func_00002CD0);
+struct Su2CD0Host {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual paf::View *GetView();
+};
+struct Su2CD0W20 {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10(void *);
+};
+struct Su2CD0 {
+    u8 pad0[0x18];
+    void *unk18;
+    Su2CD0Host *unk1C;
+    Su2CD0W20 *unk20;
+    u8 pad24[0x2D];
+    u8 unk51;
+    u8 pad52[6];
+    s32 unk58;
+};
+void func_00002CD0(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+    Su2CD0 *o = (Su2CD0 *)arg1;
+    void *root;
+    void *j = o->unk18;
+    func_00012714(j, arg2, 3);
+    if (o->unk51 != 0) {
+        return;
+    }
+    if (arg0 != 0) {
+        return;
+    }
+    if (arg3 < 0) {
+        o->unk58 = 7;
+    } else {
+        func_000142C4(3, 1);
+        root = o->unk1C->GetView()->PageRoot((const char *)&D_00024494);
+        if (root != NULL) {
+            goto has_root;
+        }
+    }
+    o->unk58 = 4;
+    return;
+has_root:
+    o->unk20->v10(root);
+    func_00008210(o->unk20);
+    o->unk58 = 4;
+}
 #endif
 
 #if FW_VERSION < 250 || FW_VERSION >= 282

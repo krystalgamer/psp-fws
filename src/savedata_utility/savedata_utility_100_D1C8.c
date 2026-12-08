@@ -58,7 +58,86 @@ Class_00024FE8::Class_00024FE8(s32 owner) : Class_00025148(owner) {
 Class_00024FE8::~Class_00024FE8() {
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_000116A8(void *, u32, s32);
+struct Su86FC54 {
+    u8 pad0[0x7C];
+    u32 unk7C;
+};
+struct Su86FCInfo {
+    u8 pad0[0xC];
+    u32 unkC;
+    u8 pad10[8];
+    u32 unk18;
+    u8 pad1C[4];
+    s32 unk20;
+    u8 pad24[5];
+    u8 unk29;
+};
+struct Su86FCSub {
+    u8 pad0[0x24];
+    Su86FCInfo *unk24;
+    u8 pad28[0x2C];
+    Su86FC54 *unk54;
+};
+struct Su86FC {
+    u8 pad0[4];
+    Su86FCSub *unk4;
+    u8 pad8[0x10];
+    u32 unk18;
+};
+extern "C" s32 func_000086FC(Su86FC *self) {
+    Su86FCSub *sub = self->unk4;
+    if (sub == NULL) {
+        func_0000B978(self, 0x10);
+        return -1;
+    }
+    func_0000B978(self, 4);
+    Su86FCInfo *info = sub->unk24;
+    s32 err;
+    if (info->unk29 != 0) {
+        switch (info->unk20) {
+        case 0:
+            err = 0x80101081;
+            goto fail_calc;
+        case 1:
+            err = func_00008AA0(info);
+            if (err < 0) {
+                info = sub->unk24;
+                goto fail_calc;
+            }
+            break;
+        case 2:
+            err = 0x80101088;
+            goto fail_calc;
+        }
+    }
+    {
+        void *p54 = sub->unk54;
+        Su86FCInfo *i2 = self->unk4->unk24;
+        err = func_000116A8(p54, i2->unk18 * i2->unkC, 1);
+        if (err < 0) {
+            self->unk18 = 0;
+            func_0000B978(self, 0x10);
+            return err;
+        }
+        self->unk18 = err;
+        func_0000B978(self, 8);
+        return 0;
+    }
+fail_calc:
+    {
+        u32 blk = info->unk18 * info->unkC;
+        u32 a = (func_0001233C() + blk - 1) / blk;
+        u32 b = (sub->unk54->unk7C + blk - 1) / blk;
+        self->unk18 = (a + b) * blk;
+        func_0000B978(self, 0x10);
+        return err;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_000086FC);
+#endif
 
 Class_000250F0::Class_000250F0(s32 arg1, bool arg2, bool arg3) {
     unk8 = arg1;

@@ -2744,7 +2744,11 @@ extern "C" s32 func_0000F198(void *o);
 
 extern "C" void func_000055E0(s32 a, void *self, s32 job, s32 flag);
 extern "C" s32 func_00005208(void *a0);
+#if FW_VERSION == 100
+extern "C" s32 func_000052F4(void *arg0, s32 arg1);
+#else
 extern "C" void func_000052F4(void);
+#endif
 extern "C" s32 func_00005148(void *o, u8 flag);
 
 extern "C" s32 func_00002888(void *self, void *job);
