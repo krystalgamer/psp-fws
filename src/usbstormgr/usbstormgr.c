@@ -793,7 +793,31 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00001E48);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/usbstormgr", func_00001F6C);
+s32 func_00001F6C(s32 idx, s32 arg1) {
+    s32 ret;
+    u8 *base;
+
+    ret = func_00000468(arg1);
+    if (ret >= 0) {
+        ret = func_000003C8(arg1);
+        if (ret >= 0) {
+            base = (u8 *)&D_00004B00;
+            memset(*(u8 **)(base + 0x48) + idx * 0x20, 0, 0x20);
+            if (idx == 0)
+                **(u32 **)(base + 0x48) = *(u32 *)(*(u8 **)(base + 0x4C) + 0xFFC);
+            ret = sceMgrMSInvalidateICV(*(s32 *)(base + 0x34));
+            if (ret < 0)
+                return func_00000000(ret, arg1);
+            ret = sceMgrMSWriteSeqPage(*(s32 *)(base + 0x34), *(void **)(base + 0x4C));
+            if (ret < 0)
+                return func_00000000(ret, arg1);
+            ret = sceMgrMSWritePoolPage(*(s32 *)(base + 0x34), *(void **)(base + 0x48));
+            if (ret < 0)
+                return func_00000000(ret, arg1);
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 152
