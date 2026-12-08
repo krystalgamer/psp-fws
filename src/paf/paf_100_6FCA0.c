@@ -341,7 +341,26 @@ extern "C" void func_000CAAE4(s32 arg, s32 unused, char *obj) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000CAB8C);
+struct WCAB8C { void **vt; };
+struct ObjCAB8C {
+    u8 pad0[0x94]; WCAB8C *f94;
+    u8 pad98[0x20]; WCAB8C **fB8; s32 fBC;
+    u8 padC0[0x30]; bool fF0;
+};
+extern "C" void func_000CAB8C(WCAB8C *a0, s32 a1, ObjCAB8C *a2);
+extern "C" void func_000CAB8C(WCAB8C *a0, s32 a1, ObjCAB8C *a2) {
+    if (!a2->fF0) return;
+    s32 idx = ((s32 (*)(ObjCAB8C *, WCAB8C *))func_000C9898)(a2, a0);
+    if (idx < a2->fBC - 1) {
+        u32 next = idx + 1;
+        WCAB8C **arr = a2->fB8;
+        WCAB8C *w = *(WCAB8C **)((char *)arr + (next << 2));
+        if (((s32 (*)(WCAB8C *, s32, s32))w->vt[0xB8 / 4])(w, 0, 0)) {
+            a2->f94 = *(WCAB8C **)((char *)a2->fB8 + (next << 2));
+            if (D_001A5BA8 != 0) ((void (*)(s32))D_001A5BA8)(0);
+        }
+    }
+}
 
 extern "C" void func_000CAC40(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     s32 temp_v0;
@@ -354,7 +373,39 @@ extern "C" void func_000CAC40(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000CAC78);
+struct NodeCAC78 { NodeCAC78 *prev; NodeCAC78 *next; void *val; };
+struct ListIterCAC78 {
+    NodeCAC78 *n;
+    ListIterCAC78() : n(0) {}
+    ListIterCAC78(NodeCAC78 *x) : n(x) {}
+    ListIterCAC78(const ListIterCAC78 &o) : n(o.n) {}
+    ~ListIterCAC78() {}
+    ListIterCAC78 operator++(int) { ListIterCAC78 t(*this); n = n->next; return t; }
+    bool operator!=(const ListIterCAC78 &o) const { return n != o.n; }
+    void *operator*() const { return n->val; }
+};
+struct ListCAC78 {
+    NodeCAC78 *head;
+    ListIterCAC78 begin() { return ListIterCAC78(head->next); }
+    ListIterCAC78 end() { return ListIterCAC78(head); }
+};
+extern char D_001A5B94[];
+struct ObjCAC78 { u8 pad[0x80]; paf::PhWidget *f80; };
+extern "C" void func_000CAC78(void *a0, void *a1, ObjCAC78 *a2);
+extern "C" void func_000CAC78(void *a0, void *a1, ObjCAC78 *a2) {
+    a2->f80->SetTimeout(0, 0.0f, 0, 0);
+    ListIterCAC78 it;
+    for (it = ((ListCAC78 *)D_001A5B94)->begin(); it != ((ListCAC78 *)D_001A5B94)->end(); it++) {
+        if (*it == a2) {
+            ((ListIterCAC78 (*)(ListCAC78 *, ListIterCAC78))func_000CC760)((ListCAC78 *)D_001A5B94, it);
+            if (a2 != 0) {
+                ((void (*)(void *))func_000C9810)(a2);
+                ::operator delete(a2);
+            }
+            break;
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000CAD94);
 

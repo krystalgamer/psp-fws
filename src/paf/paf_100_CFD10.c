@@ -49,7 +49,29 @@ u32 func_000CFD84(void *arg0, u32 arg1) {
     return var_s0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000CFDFC);
+struct ObjCFDFC {
+    u8 pad0[0x38]; s32 f38;
+    u8 pad3C[0x108]; u32 f144;
+    u8 pad148[0x10]; s32 f158; u32 f15C;
+    u8 pad160[0x24]; u32 f184;
+};
+extern s32 D_001397E8;
+extern "C" u32 func_000CFDFC(ObjCFDFC *a0, u32 a1);
+extern "C" u32 func_000CFDFC(ObjCFDFC *a0, u32 a1) {
+    u32 cur = a0->f15C;
+    u32 max = a0->f144;
+    if (cur + a1 >= max) {
+        a1 = max ? (max - cur - 1) : 0;
+        a0->f158 = a0->f38;
+        func_000D0D3C((s32)a0);
+    }
+    if (a1 != 0) {
+        a0->f15C += a1;
+        D_001397E8 = 0;
+        a0->f184 |= 0x8020;
+    }
+    return a1;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000CFE84);
 

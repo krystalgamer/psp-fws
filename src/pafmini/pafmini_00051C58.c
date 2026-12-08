@@ -369,7 +369,29 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000539F8);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget6GetRotEPS0_RK4vec4i);
 
+#if FW_VERSION == 100
+struct Obj53B60 { u8 pad[0x240]; vec4 f240; u8 f250[0x40]; };
+extern "C" void func_0008A400(vec4 *, void *);
+extern "C" void func_0008CDB4(vec4 *, vec4 *, void *);
+extern "C" vec4 *func_00053B60(vec4 *out, Obj53B60 *a0, Obj53B60 *a1);
+extern "C" vec4 *func_00053B60(vec4 *out, Obj53B60 *a0, Obj53B60 *a1) {
+    if (a1 == 0) {
+        *out = a0->f240;
+        return out;
+    }
+    ((void (*)(void *))func_00054334)(a0);
+    ((void (*)(void *))func_00054334)(a1);
+    vec4 q0;
+    vec4 q1;
+    func_0008A400(&q0, a1->f250);
+    q0.w = -q0.w;
+    func_0008CDB4(&q1, &q0, a0->f250);
+    ((void (*)(vec4 *, vec4 *))func_0008CD8C)(out, &q1);
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00053B60);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006A948);
 
@@ -489,7 +511,21 @@ int paf::PhWidget::ReleaseFocus(bool force) {
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget12ReleaseFocusEb);
 #endif
 
+#if FW_VERSION == 100
+struct W54964 { void **vt; };
+extern "C" void *func_00054964(void *a0_, s32 a1, s32 a2) {
+    W54964 *a0 = (W54964 *)a0_;
+    void *p = ((void *(*)(W54964 *))a0->vt[0x40 / 4])(a0);
+    if (p == 0) return 0;
+    W54964 *w = ((W54964 *(*)(void *, W54964 *, s32, s32))func_00040514)(p, a0, a1, a2);
+    if (w != 0 && ((s32 (*)(W54964 *, s32, s32))w->vt[0xB8 / 4])(w, 0, 0)) {
+        return w;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00054964);
+#endif
 
 extern "C" void func_000549FC(paf::PhWidget *w, float *p, int unused, vec4 *v) {
     vec4 *v1 = v + 1;
@@ -1776,7 +1812,36 @@ INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_001051B8);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", scePaf_16033F84);
 
+#if FW_VERSION == 100
+struct W6F4B8 { void **vt; };
+struct Obj6F4B8 {
+    u8 pad0[0x330]; s32 f330;
+    u8 pad1[0x2C]; s32 f360;
+    u8 f364[0xC];
+    u8 f370[0x84];
+    W6F4B8 *f3F4;
+};
+extern "C" s32 func_0006F4B8(Obj6F4B8 *a0, void *a1, s32 a2);
+extern "C" s32 func_0006F4B8(Obj6F4B8 *a0, void *a1, s32 a2) {
+    if (a0->f330 == 0) return -1;
+    switch (a2) {
+    case 0x10:
+        ((void (*)(void *, void *))func_000481B0)(a0->f370, a1);
+        ((void (*)(W6F4B8 *, void *, s32))a0->f3F4->vt[0xB0 / 4])(a0->f3F4, a0->f370, 0x10009);
+        break;
+    case 0x11:
+        ((void (*)(void *, void *))func_000481B0)(a0->f364, a1);
+        ((void (*)(W6F4B8 *, void *, s32))a0->f3F4->vt[0xB0 / 4])(a0->f3F4, a0->f364, 0x9);
+        break;
+    default:
+        return 0;
+    }
+    a0->f360 = 1;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006F4B8);
+#endif
 
 #if FW_VERSION == 100
 typedef s32 (*PhXmVf)(void *, s32, s32);
@@ -1842,7 +1907,23 @@ INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_00105230);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006F864);
 
+#if FW_VERSION == 100
+extern "C" s32 func_0006F998(void *a0, s32 year, s32 month);
+extern "C" s32 func_0006F998(void *a0, s32 year, s32 month) {
+    s32 days = 31;
+    if (month == 2) {
+        if (year % 400 == 0) days = 29;
+        else if (year % 100 == 0) days = 28;
+        else if (year % 4 == 0) days = 29;
+        else days = 28;
+    } else if (month == 4 || month == 6 || month == 9 || month == 11) {
+        days = 30;
+    }
+    return days;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006F998);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf7PhClock13SetDateFormatEi);
 

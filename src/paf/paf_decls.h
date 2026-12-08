@@ -9400,7 +9400,11 @@ void func_000D8CCC(s16 arg0, s16 arg1, s16 arg2);
 void func_000D8D08(s16 arg0, s16 arg1, s16 arg2);
 void func_000D8D44(s16 arg0, s16 arg1, s16 arg2);
 s32 func_000D8D88(s32, s32, s32, s32);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void *func_000D90A4(void *, s32, s32);
+#else
 M2C_UNK func_000D90A4(void *, M2C_UNK, u8);
+#endif
 #ifdef __cplusplus
 void func_000D9498(...);
 #endif

@@ -2396,7 +2396,37 @@ s32 func_00040774(struct Unk_func_00040774_0 *arg0) {
     return arg0->unk1B8;
 }
 
+#if FW_VERSION == 100
+struct V_0920;
+struct It_0920;
+extern "C" It_0920 func_00040920(V_0920 *, const It_0920 &, const It_0920 &);
+struct Vec4077C {
+    void **data;
+    s32 sz;
+    s32 size() const { return sz; }
+    Iter3F494<void *> begin() { return Iter3F494<void *>(data); }
+    Iter3F494<void *> erase(Iter3F494<void *> pos) {
+        return ((Iter3F494<void *> (*)(Vec4077C *, Iter3F494<void *>, Iter3F494<void *>))func_00040920)(this, pos, pos + 1);
+    }
+};
+struct Obj4077C {
+    u8 pad[0x1B0];
+    void *f1B0;
+    Vec4077C vec;
+};
+extern "C" s32 func_0004077C(Obj4077C *a0, s32 a1);
+extern "C" s32 func_0004077C(Obj4077C *a0, s32 a1) {
+    if (a1 < a0->vec.size()) {
+        Iter3F494<void *> it = a0->vec.begin() + a1;
+        if (*it.p == a0->f1B0) a0->f1B0 = 0;
+        a0->vec.erase(it);
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004077C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040808);
 
@@ -2549,7 +2579,19 @@ paf::PhEvent::PhEvent(u32 arg1, u32 arg2, u32 arg3, s32 arg4, s32 arg5, s32 arg6
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhEventC1Ejjjiiii);
 #endif
 
+#if FW_VERSION == 100
+struct Ev40C54 { u32 f0; u32 f4; u32 f8; };
+extern "C" s32 func_00040C54(Ev40C54 *a0, Ev40C54 *a1, u32 a2, u32 a3);
+extern "C" s32 func_00040C54(Ev40C54 *a0, Ev40C54 *a1, u32 a2, u32 a3) {
+    if ((a2 & 7) == 0) return 0;
+    if ((a2 & 1) && (a0->f4 & 0xFFFF) != (a1->f4 & 0xFFFF)) return 0;
+    if ((a2 & 2) && (a0->f4 & 0xFFFF0000) != (a1->f4 & 0xFFFF0000)) return 0;
+    if ((a2 & 4) && (a0->f8 & a3) != (a1->f8 & a3)) return 0;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040C54);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040CD0);

@@ -747,7 +747,36 @@ INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_00199F40);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", scePaf_16033F84);
 
+#if FW_VERSION == 100
+struct WDCD28 { void **vt; };
+struct ObjDCD28 {
+    u8 pad0[0x330]; s32 f330;
+    u8 pad1[0x2C]; s32 f360;
+    u8 f364[0xC];
+    u8 f370[0x84];
+    WDCD28 *f3F4;
+};
+extern "C" s32 func_000DCD28(ObjDCD28 *a0, void *a1, s32 a2);
+extern "C" s32 func_000DCD28(ObjDCD28 *a0, void *a1, s32 a2) {
+    if (a0->f330 == 0) return -1;
+    switch (a2) {
+    case 0x10:
+        ((void (*)(void *, void *))func_000CC8B0)(a0->f370, a1);
+        ((void (*)(WDCD28 *, void *, s32))a0->f3F4->vt[0xB0 / 4])(a0->f3F4, a0->f370, 0x10009);
+        break;
+    case 0x11:
+        ((void (*)(void *, void *))func_000CC8B0)(a0->f364, a1);
+        ((void (*)(WDCD28 *, void *, s32))a0->f3F4->vt[0xB0 / 4])(a0->f3F4, a0->f364, 0x9);
+        break;
+    default:
+        return 0;
+    }
+    a0->f360 = 1;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DCD28);
+#endif
 
 #if FW_VERSION == 100
 typedef s32 (*PhXmVf)(void *, s32, s32);
@@ -821,7 +850,23 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DD050);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DD0D4);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000DD220(void *a0, s32 year, s32 month);
+extern "C" s32 func_000DD220(void *a0, s32 year, s32 month) {
+    s32 days = 31;
+    if (month == 2) {
+        if (year % 400 == 0) days = 29;
+        else if (year % 100 == 0) days = 28;
+        else if (year % 4 == 0) days = 29;
+        else days = 28;
+    } else if (month == 4 || month == 6 || month == 9 || month == 11) {
+        days = 30;
+    }
+    return days;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DD220);
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_00199F84);
 

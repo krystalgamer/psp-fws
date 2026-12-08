@@ -638,7 +638,22 @@ s32 func_00072338(char *p, s32 x, s32 k) {
     return func_000735EC((s32)p);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00072450);
+struct Prim72450 { void **vt; u8 pad[8]; u8 fC; u8 pad2[0xB0]; };
+struct Sub72450 { u8 pad[0x30]; u8 f30[0x30]; s32 f60; };
+struct Obj72450 { u8 pad[8]; u8 f8[0x18]; Prim72450 *f20; Sub72450 *f24; };
+extern "C" void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *, void *);
+extern "C" s32 func_00072450(Obj72450 *a0);
+extern "C" s32 func_00072450(Obj72450 *a0) {
+    if (a0->f20 != 0) return 0;
+    Prim72450 *p = (Prim72450 *)::operator new(0xC0);
+    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(p, a0->f8);
+    a0->f20 = p;
+    if (p == 0) return -1;
+    ((void (*)(Prim72450 *, s32, void *))p->vt[0x18 / 4])(p, 0x12, a0->f24->f30);
+    ((void (*)(Prim72450 *, s32, s32))a0->f20->vt[0x10 / 4])(a0->f20, 0xE, a0->f24->f60);
+    a0->f20->fC = 0;
+    return 1;
+}
 
 void func_000724F8(s32 arg0, M2C_UNK arg1) {
     ((paf::PhSPrim *) (arg0 + 0x30))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
@@ -934,11 +949,48 @@ void func_00073288(void *arg0, s32 arg1) {
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x24), s8 *, 0xC) = 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00073300);
+struct VObj73300 { void **vt; };
+struct Sub73300 { void *vt; };
+struct Obj73300 {
+    void *vt;
+    s32 f4;
+    Sub73300 f8;
+    s32 fC, f10, f14, f18;
+    void *f1C;
+    VObj73300 *f20;
+    VObj73300 *f24;
+};
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_000733A8);
+extern "C" void func_00073300(Obj73300 *a0);
+extern "C" void func_00073300(Obj73300 *a0) {
+    a0->vt = &D_000D9AB8;
+    if (a0->f24) ((void (*)(void *))a0->f24->vt[1])(a0->f24);
+    if (a0->f20) ((void (*)(void *))a0->f20->vt[1])(a0->f20);
+    if (a0->f1C) ((void (*)(void *))func_00049968)(a0->f1C);
+    a0->vt = &D_000D80D8;
+    a0->f8.vt = &D_000D1930;
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00073450);
+extern "C" void func_000733A8(Obj73300 *a0);
+extern "C" void func_000733A8(Obj73300 *a0) {
+    a0->vt = &D_000D9AB8;
+    if (a0->f24) ((void (*)(void *))a0->f24->vt[1])(a0->f24);
+    if (a0->f20) ((void (*)(void *))a0->f20->vt[1])(a0->f20);
+    if (a0->f1C) ((void (*)(void *))func_00049968)(a0->f1C);
+    a0->vt = &D_000D80D8;
+    a0->f8.vt = &D_000D1930;
+}
+
+extern "C" void func_00073450(Obj73300 *a0);
+extern "C" void func_00073450(Obj73300 *a0) {
+    a0->vt = &D_000D9AB8;
+    if (a0->f24) ((void (*)(void *))a0->f24->vt[1])(a0->f24);
+    if (a0->f20) ((void (*)(void *))a0->f20->vt[1])(a0->f20);
+    if (a0->f1C) ((void (*)(void *))func_00049968)(a0->f1C);
+    a0->vt = &D_000D80D8;
+    a0->f8.vt = &D_000D1930;
+    ::operator delete(a0);
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00073500);
 
