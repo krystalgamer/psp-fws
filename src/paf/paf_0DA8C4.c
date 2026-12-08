@@ -2120,7 +2120,27 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E11EC);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E12EC);
 #endif
 
+#if FW_VERSION == 100
+struct V4_E14 {
+    float x, y, z, w;
+    inline void set(float _x, float _y, float _z, float _w) { x = _x; y = _y; z = _z; w = _w; }
+};
+extern "C" {
+extern V4_E14 D_00139820[2];
+extern V4_E14 D_00139840[2];
+}
+void func_000E1458(s32 a0, s32 a1) {
+    if (a1 == 0xFFFF && a0 == 1) {
+        D_00139820[0].set(-5.0f, 0.0f, 0.0f, 1.0f);
+        D_00139820[1].set(5.0f, 0.0f, 0.0f, 1.0f);
+        D_00139840[0].set(0.0f, 0.0f, 0.0f, 1.0f);
+        D_00139840[1].set(310.0f, 0.0f, 0.0f, 1.0f);
+    }
+}
+extern const u32 D_0012E688[2] = {0, 0};
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1458);
+#endif
 
 void func_000E14F0(void) {
     func_000E1458(1, 0xFFFF);

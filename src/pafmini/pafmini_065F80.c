@@ -1599,7 +1599,25 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0006956C);
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000695E8);
 #endif
 
+#if FW_VERSION == 100
+struct W69648 { void **vtbl; };
+struct Obj69648 {
+    u8 pad[0x354];
+    float f354;
+    u8 pad358[0x318];
+    W69648 *f670;
+};
+extern "C" void func_00069648(Obj69648 *a0, const vec4 &a1) {
+    ((paf::PhWidget *)a0)->SetSize_ontimer(a1);
+    if (a1.x != 0.0f) {
+        a0->f354 = a1.x;
+        vec4 sz = a1 + vec4(40.0f, 0.0f, 0.0f, 1.0f);
+        ((void (*)(void *, s32, const vec4 &))a0->f670->vtbl[0x74 / 4])(a0->f670, 0x12, sz);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00069648);
+#endif
 
 int paf::PhSpin::SetMaxSelected(int n) {
     int r = -1;

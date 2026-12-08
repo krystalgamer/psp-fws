@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -frename-registers */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "paf_decls.h"
@@ -76,7 +78,17 @@ INCLUDE_ASM("nonmatchings/paf_16990C", func_00121B48);
 #endif
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00169970(void *arg0) {
+    s32 r = 0x80615025;
+    if (func_0016B084((u8 *) M2C_FIELD(arg0, void **, 0x20) + 8) != 0) {
+        r = 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_16990C", func_00169970);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_16990C", func_00160540);

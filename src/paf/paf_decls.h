@@ -9567,7 +9567,11 @@ s32 func_000E126C(s32);
 #endif
 void func_000E13F0(void);
 void func_000E143C(void);
+#if FW_VERSION == 100
+void func_000E1458(s32, s32);
+#else
 M2C_UNK func_000E1458(M2C_UNK, M2C_UNK);
+#endif
 #if FW_VERSION == 100
 s32 func_000E1498(void);
 #endif

@@ -1,5 +1,6 @@
 /* lang: c++ */
 /* cflags: -O2 -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #if FW_VERSION == 100
 #define PAF_PHEVENT_INLINE_DTOR 1
@@ -830,7 +831,25 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000EA774);
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F1544);
 #endif
 
+#if FW_VERSION == 100
+struct WF15A4 { void **vtbl; };
+struct ObjF15A4 {
+    u8 pad[0x354];
+    float f354;
+    u8 pad358[0x318];
+    WF15A4 *f670;
+};
+extern "C" void func_000F15A4(ObjF15A4 *a0, const vec4 &a1) {
+    ((paf::PhWidget *)a0)->SetSize_ontimer(a1);
+    if (a1.x != 0.0f) {
+        a0->f354 = a1.x;
+        vec4 sz = a1 + vec4(40.0f, 0.0f, 0.0f, 1.0f);
+        ((void (*)(void *, s32, const vec4 &))a0->f670->vtbl[0x74 / 4])(a0->f670, 0x12, sz);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F15A4);
+#endif
 
 int paf::PhSpin::SetMaxSelected(int n) {
     int r = -1;
