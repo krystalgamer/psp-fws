@@ -1153,7 +1153,58 @@ INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00012FF0);
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0001312C);
 
+#if FW_VERSION == 100
+struct Node_13208 {
+    Node_13208 *prev;
+    Node_13208 *next;
+    PSJSValue val;
+};
+
+struct It_13208 {
+    Node_13208 *p;
+    It_13208(Node_13208 *p_ = 0) : p(p_) {}
+    bool operator!=(const It_13208 &o) const { return p != o.p; }
+    It_13208 &operator++() { p = p->next; return *this; }
+} __attribute__((aligned(16)));
+
+struct List_13208 {
+    Node_13208 *head;
+    It_13208 begin() { return It_13208(head->next); }
+    It_13208 end() { return It_13208(head); }
+};
+
+struct Mgr_13208 : PSJSObject {
+    char *f1C;
+    List_13208 list;
+    u8 pad24[8];
+    bool active;
+};
+
+struct A13C38;
+extern "C" int func_00013C38(A13C38 *, float);
+extern "C" void func_00013C90(char *, int, int, bool);
+extern "C" void func_0001312C(void *, void *, void *, bool);
+
+extern "C" void func_00013208(void *self_, float dt) {
+    Mgr_13208 *self = (Mgr_13208 *) self_;
+    if (!self->active) {
+        return;
+    }
+    for (It_13208 it = self->list.begin(); it != self->list.end(); ++it) {
+        PSJSObject *o = it.p->val.GetObject();
+        switch (func_00013C38((A13C38 *) o, dt)) {
+        case 1:
+            ((PSJSExec *) (self->f1C + 0xF0))->RegistExec((void (*)(void *, void *, void *, bool)) func_00013C90, o, 0, 0, false);
+            break;
+        case 2:
+            ((PSJSExec *) (self->f1C + 0xF0))->RegistExec(func_0001312C, o, self->f1C, 0, false);
+            break;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00013208);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00013318);
 
@@ -1647,7 +1698,40 @@ INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00015198);
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0001533C);
 
+#if FW_VERSION == 100
+struct Lk_154E0 {
+    s32 s;
+    Lk_154E0(s32 s_) : s(s_) {}
+    ~Lk_154E0() { sceKernelResumeDispatchThread(s); }
+};
+
+struct Obj_154E0 : PSJSObject {
+    s32 key;
+    char *f20;
+    s32 f24;
+    PSJSValue f28;
+};
+
+extern "C" void func_000154E0(Obj_154E0 *self, const psjsname &name) {
+    if (__builtin_expect(*(void **) &name == *(void **) (self->f20 + 0x148), 1)) {
+        s32 s = sceKernelSuspendDispatchThread();
+        Lk_154E0 lk(s);
+        paf::PhWidget *w = *(paf::PhWidget **) func_0000ED54(self->key);
+        if (w != NULL) {
+            {
+                paf::SurfaceRCPtr<paf::Surface> tex((paf::Surface *) 0);
+                void (*fn)(void *, paf::SurfaceRCPtr<paf::Surface> *, s32) = *(void (**)(void *, paf::SurfaceRCPtr<paf::Surface> *, s32)) (*(char **) w + 0xA8);
+                fn(w, &tex, 0);
+            }
+            self->f28 = PSJSValueImpl::NewFromPool(*self->context);
+        }
+    } else {
+        func_00014700((char *) self, (int *) &name);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_000154E0);
+#endif
 
 Class_000FE128::Class_000FE128(char *c, int d) : Class_000FE208(c, d), unk28((PSJSValueImpl *)0), unk2C((PSJSValueImpl *)0), unk30((PSJSValueImpl *)0), unk34((PSJSValueImpl *)0), unk38((PSJSValueImpl *)0), unk3C((PSJSValueImpl *)0), unk40((PSJSValueImpl *)0), unk44((PSJSValueImpl *)0) {
     proto = *(PSJSValue *)(c + 0x104);
@@ -2658,7 +2742,41 @@ s32 *func_0001B6FC(void) {
     return &D_000FE970;
 }
 
+#if FW_VERSION == 100
+struct Vec_1B708 {
+    s32 *data;
+    s32 count;
+    s32 &back() { return *(data + count - 1); }
+};
+
+extern "C" void func_00021250(void *, void *);
+extern "C" void func_000214B0(void *);
+
+extern "C" s32 func_0001B708(const PSJSContext &ctx, s32 *pc, s32 *depth, s32 *sp_base, s32 catch_pc, void *err) {
+    char *impl = *(char **) &ctx;
+    Vec_1B708 *stack = (Vec_1B708 *) (impl + 0x44);
+    s32 diff = stack->count - *sp_base;
+    while (diff > 0) {
+        func_000212DC((V212 *) stack);
+        diff--;
+    }
+    func_00021250(stack, err);
+    if (catch_pc >= 0 && *pc < catch_pc) {
+        *pc = catch_pc;
+        return 1;
+    }
+    if (*depth > 0) {
+        Vec_1B708 *cs = (Vec_1B708 *) (*(char **) &ctx + 0x54);
+        *pc = cs->back();
+        (*depth)--;
+        func_000214B0(cs);
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0001B708);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0001B804);
 

@@ -2,7 +2,41 @@
 #include "common.h"
 #include "paf_decls.h"
 
+#if FW_VERSION == 100
+struct Vec_1C97C {
+    s32 *data;
+    s32 count;
+    s32 &back() { return *(data + count - 1); }
+};
+
+extern "C" void func_000277C8(void *, void *);
+extern "C" void func_00027854(void *);
+
+extern "C" s32 func_0001C97C(const PSJSContext &ctx, s32 *pc, s32 *depth, s32 *sp_base, s32 catch_pc, void *err) {
+    char *impl = *(char **) &ctx;
+    Vec_1C97C *stack = (Vec_1C97C *) (impl + 0x44);
+    s32 diff = stack->count - *sp_base;
+    while (diff > 0) {
+        func_00027854(stack);
+        diff--;
+    }
+    func_000277C8(stack, err);
+    if (catch_pc >= 0 && *pc < catch_pc) {
+        *pc = catch_pc;
+        return 1;
+    }
+    if (*depth > 0) {
+        Vec_1C97C *cs = (Vec_1C97C *) (*(char **) &ctx + 0x54);
+        *pc = cs->back();
+        (*depth)--;
+        func_00027A24((struct Unk_func_00027A24_0 *) cs);
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_0001C97C);
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_01C97C", D_0016F7AC);
 

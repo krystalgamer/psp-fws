@@ -1144,7 +1144,58 @@ INCLUDE_ASM("nonmatchings/paf_0101EC", func_00013E1C);
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00013F60);
 
+#if FW_VERSION == 100
+struct Node_14048 {
+    Node_14048 *prev;
+    Node_14048 *next;
+    PSJSValue val;
+};
+
+struct It_14048 {
+    Node_14048 *p;
+    It_14048(Node_14048 *p_ = 0) : p(p_) {}
+    bool operator!=(const It_14048 &o) const { return p != o.p; }
+    It_14048 &operator++() { p = p->next; return *this; }
+} __attribute__((aligned(16)));
+
+struct List_14048 {
+    Node_14048 *head;
+    It_14048 begin() { return It_14048(head->next); }
+    It_14048 end() { return It_14048(head); }
+};
+
+struct Mgr_14048 : PSJSObject {
+    char *f1C;
+    List_14048 list;
+    u8 pad24[8];
+    bool active;
+};
+
+struct A13C38;
+extern "C" int func_00014A78(A13C38 *, float);
+extern "C" void func_00014AD0(char *, int, int, bool);
+extern "C" void func_00013F60(void *, void *, void *, bool);
+
+extern "C" void func_00014048(void *self_, float dt) {
+    Mgr_14048 *self = (Mgr_14048 *) self_;
+    if (!self->active) {
+        return;
+    }
+    for (It_14048 it = self->list.begin(); it != self->list.end(); ++it) {
+        PSJSObject *o = it.p->val.GetObject();
+        switch (func_00014A78((A13C38 *) o, dt)) {
+        case 1:
+            ((PSJSExec *) (self->f1C + 0xF0))->RegistExec((void (*)(void *, void *, void *, bool)) func_00014AD0, o, 0, 0, false);
+            break;
+        case 2:
+            ((PSJSExec *) (self->f1C + 0xF0))->RegistExec(func_00013F60, o, self->f1C, 0, false);
+            break;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00014048);
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_0101EC", D_0016F064);
 
