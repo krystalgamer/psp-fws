@@ -139,7 +139,74 @@ INCLUDE_RODATA("nonmatchings/pspnet_adhoc_download", D_00003B20);
 #if FW_VERSION == 100 || FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadReplySession);
 
+#if FW_VERSION == 100
+s32 sceNetAdhocDownloadSend(s32 totalSize, void *cbArg, s32 (*cb)(void *arg, void **buf, s32 *size))
+{
+    u8 localMac[6];
+    u32 netSize;
+    s32 sendSize;
+    void *chunkBuf;
+    s32 chunkSize;
+    s32 retry = 20;
+    s32 sock;
+    s32 ret;
+    s32 remain;
+
+    if (D_00002390 == 0)
+        return 0x80410C01;
+    if (D_00002394 == NULL)
+        return 0x80410C05;
+    if (D_00002394->state != 4)
+        return 0x80410C07;
+    ret = sceNetGetLocalEtherAddr(localMac);
+    if (ret < 0)
+        return ret;
+retry_open:
+    sock = sceNetAdhocPtpOpen(localMac, 0x8001, (u8 *)&D_00002394->unk20, 0x8001, 0x2000, 200000, 50, 0);
+    if (sock < 0) {
+        ret = sock;
+        goto err;
+    }
+    D_00002394->sock = sock;
+    ret = sceNetAdhocPtpConnect(sock, 0, 0);
+    if (ret < 0) {
+        if (ret == (s32)0x80410718 && retry-- > 0) {
+            sceNetAdhocPtpClose(sock, 0);
+            sceKernelDelayThread(500000);
+            goto retry_open;
+        }
+        goto err;
+    }
+    netSize = __builtin_allegrex_wsbw(totalSize);
+    sendSize = 4;
+    ret = sceNetAdhocPtpSend(sock, &netSize, &sendSize, 0, 0);
+    if (ret < 0)
+        goto err;
+    remain = totalSize;
+    while (remain > 0) {
+        if (cb(cbArg, &chunkBuf, &chunkSize) < 0) {
+            ret = 0x80410C0B;
+            goto err;
+        }
+        sendSize = chunkSize;
+        ret = sceNetAdhocPtpSend(sock, chunkBuf, &sendSize, 0, 0);
+        if (ret < 0)
+            goto err;
+        remain -= chunkSize;
+    }
+    ret = sceNetAdhocPtpFlush(sock, 0, 0);
+err:
+    D_00002394->state = 5;
+    if (ret == (s32)0x80410708)
+        ret = 0x80410C0A;
+    D_00002394->sock = 0;
+    if (sock > 0)
+        sceNetAdhocPtpClose(sock, 0);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadSend);
+#endif
 #endif
 
 #if FW_VERSION >= 250

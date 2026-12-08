@@ -56,6 +56,16 @@ void func_00000590(s32 id, s32 event, u8 *mac, s32 optlen, void *opt);
 void func_00001950(void);
 s32 sceUtilityGetSystemParamString(s32 id, char *str, s32 len);
 s32 sceNetAdhocMatchingCreate(s32 mode, s32 maxpeers, u16 port, s32 bufsize, u32 hellodelay, u32 pingdelay, s32 initcount, u32 msgdelay, void *callback);
+s32 sceNetGetLocalEtherAddr(u8 *mac);
+s32 sceNetAdhocPtpOpen(u8 *srcmac, u16 srcport, u8 *dstmac, u16 dstport, u32 bufsize, u32 rexmt_int, s32 rexmt_cnt, s32 flag);
+s32 sceNetAdhocPtpConnect(s32 id, u32 timeout, s32 flag);
+s32 sceNetAdhocPtpListen(u8 *srcmac, u16 srcport, u32 bufsize, u32 rexmt_int, s32 rexmt_cnt, s32 queue, s32 flag);
+s32 sceNetAdhocPtpAccept(s32 id, u8 *addr, u16 *port, u32 timeout, s32 flag);
+s32 sceNetAdhocPtpSend(s32 id, void *data, s32 *datasize, u32 timeout, s32 flag);
+s32 sceNetAdhocPtpRecv(s32 id, void *data, s32 *datasize, u32 timeout, s32 flag);
+s32 sceNetAdhocPtpFlush(s32 id, u32 timeout, s32 flag);
+s32 sceNetAdhocPtpClose(s32 id, s32 flag);
+s32 sceKernelDelayThread(u32 usec);
 #endif
 extern s32 D_000023FC;
 extern s32 D_00002904;

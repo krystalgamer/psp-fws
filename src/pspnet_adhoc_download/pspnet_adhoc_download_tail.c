@@ -135,7 +135,69 @@ s32 sceNetAdhocDownloadRequestSession(u8 *mac)
     return (D_000023C4->state == 3) ? 0 : 0x80410C09;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", sceNetAdhocDownloadRecv);
+s32 sceNetAdhocDownloadRecv(void *buf, s32 bufsize, void *cbArg, s32 (*cb)(void *arg, u32 totalSize, void *buf, s32 chunkSize))
+{
+    u8 mac[6];
+    u16 peerPort;
+    u32 totalSize;
+    s32 len;
+    s32 chunkSize;
+    s32 sock;
+    s32 ret;
+    u32 received;
+
+    if (D_000023C0 == 0)
+        return 0x80410C01;
+    if (D_000023C4 == NULL)
+        return 0x80410C05;
+    if (D_000023C4->state != 3)
+        return 0x80410C07;
+    ret = sceNetGetLocalEtherAddr(mac);
+    if (ret < 0)
+        return ret;
+    sock = sceNetAdhocPtpListen(mac, 0x8001, 0x2000, 200000, 50, 1, 0);
+    if (sock < 0) {
+        goto err;
+    }
+    D_000023C4->sock = sock;
+retry_accept:
+    ret = sceNetAdhocPtpAccept(sock, mac, &peerPort, 0, 0);
+    if (ret < 0)
+        goto err;
+    if (func_00001DD4(mac, &D_000023C4->unk20, 6) != 0 || peerPort != 0x8001) {
+        sceNetAdhocPtpClose(ret, 0);
+        goto retry_accept;
+    }
+    D_000023C4->sock = 0;
+    sceNetAdhocPtpClose(sock, 0);
+    sock = ret;
+    D_000023C4->sock = ret;
+    len = 4;
+    ret = sceNetAdhocPtpRecv(sock, &totalSize, &len, 0, 0);
+    if (ret < 0)
+        goto err;
+    totalSize = __builtin_allegrex_wsbw(totalSize);
+    received = 0;
+    while (received < totalSize) {
+        chunkSize = bufsize;
+        ret = sceNetAdhocPtpRecv(sock, buf, &chunkSize, 0, 0);
+        if (ret < 0)
+            goto err;
+        if (cb(cbArg, totalSize, buf, chunkSize) < 0) {
+            ret = 0x80410C0C;
+            goto err;
+        }
+        received += chunkSize;
+    }
+err:
+    D_000023C4->state = 4;
+    if (ret == (s32)0x80410708)
+        ret = 0x80410C0A;
+    D_000023C4->sock = 0;
+    if (sock > 0)
+        sceNetAdhocPtpClose(sock, 0);
+    return ret;
+}
 
 typedef struct DlBuf {
     struct DlBuf *next;
