@@ -10855,7 +10855,11 @@ s32 func_0014B198(void);
 void func_0014B1A4(s32 arg0, s32 arg1);
 s32 func_0014B244(void);
 void func_0014B538(s32 arg0, s32 arg1);
+#if FW_VERSION == 100
+void func_0014B9FC(s32);
+#else
 s32 func_0014B9FC(s32);
+#endif
 s32 func_0014BB0C(s32, s32, s32);
 #if FW_VERSION == 100
 s32 func_0014BCE0(s32, s32);
@@ -11404,7 +11408,11 @@ s32 func_0014CE08(s32, s32 *, s32, s32);
 s32 func_000C6C48(s32);
 s32 func_000D0888(s32);
 s32 func_000D0A50(s32);
+#if FW_VERSION == 100
+s32 func_001083F0(s32, s32 *);
+#else
 void func_001083F0(s32, s32 *);
+#endif
 extern const char D_001A17D0[];
 s32 func_00106CFC(s32, s32, s32);
 extern s32 (*D_001D7790)(char *);

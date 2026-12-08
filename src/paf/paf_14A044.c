@@ -470,22 +470,146 @@ s32 Heap_Destroy(void *p) {
 INCLUDE_ASM("nonmatchings/paf_14A044", Heap_Destroy);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void *func_0014C220(u32);
+s32 Heap_Alloc(s32 heap, s32 flags, s32 size) {
+    void *p;
+    if (heap != 0) {
+        D_0013F6FC = sceKernelSuspendDispatchThread();
+        D_001ABD00 = heap;
+        p = func_0014C220((u32)size);
+        D_001ABD00 = 0;
+        D_001ABD08 = 0;
+        D_001ABD04 = 0;
+        if ((((u32)flags >> 1) & 1) & (p != NULL)) {
+            sce_paf_private_memset(p, 0, (u32)size);
+        }
+        ((void (*)(s32))sceKernelResumeDispatchThread)(D_0013F6FC);
+    } else {
+        p = sce_paf_private_malloc((u32)size);
+        if ((((u32)flags >> 1) & 1) & (p != NULL)) {
+            sce_paf_private_memset(p, 0, (u32)size);
+        }
+    }
+    return (s32)p;
+}
+
+extern "C" void *func_001092E8(void *, u32);
+extern "C" void *func_0014B760(int heap, int flags, int oldp, int size) {
+    if (heap != 0) {
+        D_0013F6FC = sceKernelSuspendDispatchThread();
+        D_001ABD00 = heap;
+        void *p = func_001092E8((void *)oldp, (u32)size);
+        D_001ABD00 = 0;
+        D_001ABD08 = 0;
+        D_001ABD04 = 0;
+        if ((((u32)flags >> 1) & 1) & (p != NULL)) {
+            sce_paf_private_memset(p, 0, (u32)size);
+        }
+        ((void (*)(s32))sceKernelResumeDispatchThread)(D_0013F6FC);
+        return p;
+    } else {
+        void *p = (void *)func_00107960(oldp, size);
+        if ((((u32)flags >> 1) & 1) & (p != NULL)) {
+            sce_paf_private_memset(p, 0, (u32)size);
+        }
+        return p;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_14A044", Heap_Alloc);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014B760);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_0014C6C4();
+void Heap_Free(s32 heap, s32 unused, s32 ptr) {
+    if (heap != 0) {
+        D_0013F6FC = sceKernelSuspendDispatchThread();
+        D_001ABD00 = heap;
+        ((void (*)(void *))func_0014C6C4)((void *)ptr);
+        D_001ABD00 = 0;
+        D_001ABD08 = 0;
+        D_001ABD04 = 0;
+        ((void (*)(s32))sceKernelResumeDispatchThread)(D_0013F6FC);
+    } else {
+        sce_paf_private_free((void *)ptr);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_14A044", Heap_Free);
+#endif
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_14A044", Heap_MemAlign);
+#elif FW_VERSION == 100
+extern "C" void func_0014CB80(s32, s32);
+extern "C" void *func_0010825C(int heap, int flags, int align, int size) {
+    if (heap != 0) {
+        D_0013F6FC = sceKernelSuspendDispatchThread();
+        D_001ABD00 = heap;
+        void *p = ((void *(*)(u32, u32))func_0014CB80)((u32)align, (u32)size);
+        D_001ABD00 = 0;
+        D_001ABD08 = 0;
+        D_001ABD04 = 0;
+        if ((((u32)flags >> 1) & 1) & (p != NULL)) {
+            sce_paf_private_memset(p, 0, (u32)size);
+        }
+        ((void (*)(s32))sceKernelResumeDispatchThread)(D_0013F6FC);
+        return p;
+    } else {
+        void *p = (void *)sce_paf_private_memalign(align, size);
+        if ((((u32)flags >> 1) & 1) & (p != NULL)) {
+            sce_paf_private_memset(p, 0, (u32)size);
+        }
+        return p;
+    }
+}
 #else
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0010825C);
 #endif
 
+#if FW_VERSION == 100
+void func_0014B9FC(s32 heap) {
+    if (heap != 0) {
+        D_0013F6FC = sceKernelSuspendDispatchThread();
+        D_001ABD00 = heap;
+        func_0014D0E0(0);
+        D_001ABD00 = 0;
+        D_001ABD08 = 0;
+        D_001ABD04 = 0;
+        ((void (*)(s32))sceKernelResumeDispatchThread)(D_0013F6FC);
+    } else {
+        sce_paf_private_mtrim();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014B9FC);
+#endif
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_14A044", Heap_QueryInfo);
+#elif FW_VERSION == 100
+struct MInfo_1083F0 {
+    s32 f0, f4, f8, fC, f10, f14, f18, f1C, f20, f24, f28, f2C;
+};
+extern "C" void func_00109B3C(MInfo_1083F0 *);
+s32 func_001083F0(s32 heap, s32 *out) {
+    MInfo_1083F0 info;
+    if (__builtin_expect(heap != 0, 1)) {
+        D_0013F6FC = sceKernelSuspendDispatchThread();
+        D_001ABD00 = heap;
+        func_00109B3C(&info);
+        D_001ABD00 = 0;
+        D_001ABD08 = 0;
+        D_001ABD04 = 0;
+        ((void (*)(s32))sceKernelResumeDispatchThread)(D_0013F6FC);
+    }
+    out[0] = info.f20;
+    out[1] = info.f4 + info.f8;
+    return 1;
+}
 #else
 INCLUDE_ASM("nonmatchings/paf_14A044", func_001083F0);
 #endif
