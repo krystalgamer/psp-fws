@@ -174,7 +174,22 @@ void func_0000906C(void **arr, s32 lo, s32 hi, GameSortCmp cmp)
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_0000906C);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_0000911C(void **arr, s32 lo, s32 hi, GameSortCmp cmp)
+{
+    s32 i = lo + 1;
+    while (i <= hi && cmp(arr[lo], arr[i]) == 0) {
+        i++;
+    }
+    if (i > hi) {
+        return -1;
+    }
+    if (cmp(arr[lo], arr[i]) >= 0) {
+        return lo;
+    }
+    return i;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_0000911C);
 #endif
 
