@@ -1828,7 +1828,45 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000026FC);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000023D8);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION == 100
+s32 func_000028B0(SceUID *evfId) {
+    u32 event;
+    u32 unk4;
+    u32 pat;
+    s32 ret;
+
+    for (;;) {
+        ret = sceNetConfigGetIfEvent(D_00006138, &event, &unk4);
+        if (ret == (s32)0x80410184)
+            goto wait;
+        if (ret < 0)
+            goto out;
+        if (event == 8) {
+            ret = 0;
+            goto out;
+        }
+    }
+wait:
+    for (;;) {
+        ret = sceKernelWaitEventFlag(*evfId, 8, 0x11, &pat, NULL);
+        if (ret < 0)
+            goto out;
+        for (;;) {
+            ret = sceNetConfigGetIfEvent(D_00006138, &event, &unk4);
+            if (ret == (s32)0x80410184)
+                break;
+            if (ret < 0)
+                goto out;
+            if (event == 8) {
+                ret = 0;
+                goto out;
+            }
+        }
+    }
+out:
+    return ret;
+}
+#elif FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000028B0);
 #endif
 
