@@ -218,7 +218,42 @@ s32 func_00002D84(s32 arg0) {
     return var_s2;
 }
 
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002E3C);
+s32 func_00002E3C(s32 _info)
+{
+	AtracInfo *info = (AtracInfo *)_info;
+	unsigned int ret = 0;
+
+	if (info->sampleSize != 0) {
+		unsigned int loopEnd = func_000020B4((s32)info, info->unk1C);
+		unsigned int totalEnd = info->unk28 + info->unk3C;
+
+		if (loopEnd + 1 < totalEnd) {
+			unsigned int extra = totalEnd - loopEnd - 1;
+			unsigned int pre = func_000020FC(info, info->unk18);
+			unsigned int loopStart = func_00002044((s32)info, info->unk18);
+			unsigned int loopLen = loopEnd - loopStart + 1;
+			unsigned int q = extra / loopLen;
+			unsigned int r = extra % loopLen;
+			unsigned int ss = info->sampleSize;
+			unsigned int firstPart = loopEnd - info->unk28 + 1;
+
+			ret = firstPart / ss + q * (loopLen / ss - pre);
+			if (r > pre * ss) {
+				ret += r / ss - pre;
+			}
+		} else {
+			ret = info->unk3C / info->sampleSize;
+		}
+	}
+	if (info->unk20 != 0) {
+		if (ret > (unsigned int)info->unk20) {
+			ret -= info->unk20;
+		} else {
+			ret = 0;
+		}
+	}
+	return ret;
+}
 
 unsigned int func_00002F7C(unsigned int a, unsigned int b, unsigned int c, unsigned int d)
 {
