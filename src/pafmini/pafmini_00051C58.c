@@ -3090,7 +3090,27 @@ extern "C" void func_0007334C(void *a0, float *a1, void *a2, s32 *a3) {
     ((void(*)(void *,s32,V7334C *))func_000767EC)(a0, a3[1], &v);
 }
 
+#if FW_VERSION == 100
+struct V4_5A8 {
+    float x, y, z, w;
+    inline void set(float _x, float _y, float _z, float _w) { x = _x; y = _y; z = _z; w = _w; }
+};
+extern "C" {
+extern V4_5A8 D_0010FA90[2];
+extern V4_5A8 D_0010FAB0[2];
+}
+void func_0005A8BC(s32 a0, s32 a1) {
+    if (a1 == 0xFFFF && a0 == 1) {
+        D_0010FA90[0].set(-5.0f, 0.0f, 0.0f, 1.0f);
+        D_0010FA90[1].set(5.0f, 0.0f, 0.0f, 1.0f);
+        D_0010FAB0[0].set(0.0f, 0.0f, 0.0f, 1.0f);
+        D_0010FAB0[1].set(310.0f, 0.0f, 0.0f, 1.0f);
+    }
+}
+extern const u32 D_001053C8[2] = {0, 0};
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005A8BC);
+#endif
 
 void func_0005A954(void) {
     func_0005A8BC(1, 0xFFFF);
