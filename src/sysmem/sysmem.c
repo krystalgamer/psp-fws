@@ -238,7 +238,52 @@ INCLUDE_RODATA("nonmatchings/sysmem", D_0000AB60);
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000AB68);
 #endif
 
-#if FW_VERSION < 150 || (FW_VERSION >= 201 && FW_VERSION < 350)
+#if FW_VERSION == 100
+SceUID sceKernelCreateHeap(s32 mpid, u32 size, u32 flag, const char *name) {
+    SceSysmemUidCB *uid;
+    SceSysmemHeapBlock *block = NULL;
+    s32 intr;
+    SceSysmemMemoryPartition *part;
+    SceSysmemHeap *heap;
+    s32 ret;
+    s32 res;
+
+    intr = suspendIntr();
+    part = MpidToCB(mpid);
+    if (part == NULL) {
+        resumeIntr(intr);
+        return 0x800200D6;
+    }
+    ret = sceKernelCreateUID(g_HeapType, name, (k1IsUserMode() != 0) ? 0xFF : 0, &uid);
+    if (ret != 0) {
+        resumeIntr(intr);
+        return ret;
+    }
+    heapAssert(uid != NULL, D_0000AB60, "sceKernelCreateHeap", 0x8C);
+    size = ((size + 7) >> 3) << 3;
+    heap = (SceSysmemHeap *)((u8 *)uid + (g_HeapType->size << 2));
+    {
+        u32 realSize;
+        if ((flag & 1) != 0) {
+            realSize = size;
+        } else {
+            realSize = 0;
+        }
+        heap->size = realSize | ((flag >> 1) & 1);
+    }
+    heap->partId = mpid;
+    res = _CreateHeap(part, size, flag, &block);
+    if (res != 0) {
+        Kprintf("heap.c:%s:Cannot allocate memory for mpid 0x%08x [%s], size 0x%x\n", "sceKernelCreateHeap", mpid, name, size);
+        sceKernelDeleteUID(uid->uid);
+        resumeIntr(intr);
+        return res;
+    }
+    heap->firstBlock = block;
+    resumeIntr(intr);
+    return uid->uid;
+}
+#elif FW_VERSION < 150 || (FW_VERSION >= 201 && FW_VERSION < 350)
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelCreateHeap);
 #endif
 
