@@ -1189,7 +1189,6 @@ s32 func_00002F24(void *buf, SceUmdLbnParam *param)
 {
     u32 mode = 0;
     u32 first;
-    s32 full;
 
     if (param == NULL || buf == NULL)
         return 0x80010016;
@@ -1200,16 +1199,58 @@ s32 func_00002F24(void *buf, SceUmdLbnParam *param)
         mode |= 2;
     if (param->byteSizeLast != 0)
         mode |= 4;
-    full = mode == 7;
-    if ((mode == 3 || full) && first != 0 && (first < 4 || (first & 3) != 0))
-        return func_00003120(param, buf);
-    return func_00002FCC(param, buf);
+    if ((mode == 3 || mode == 7) && first != 0 && (first < 4 || (first & 3) != 0))
+        return func_00003120(param, buf, mode);
+    return func_00002FCC(param, buf, mode);
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+extern u8 D_00007300[];
+extern u8 D_00007B00[];
+extern u8 D_00008300[];
+s32 func_00002FCC(SceUmdLbnParam *param, void *buf, s32 mode) {
+    u8 *dst = (u8 *)buf;
+    if (param == NULL || dst == NULL || mode >= 8) {
+        return 0x80010016;
+    }
+    switch (mode) {
+    case 0:
+        break;
+    case 1:
+        memcpy(dst, D_00007B00 + param->byteSizeFirst, param->size);
+        break;
+    case 2:
+        sceKernelDcacheWritebackRange(dst, param->size);
+        break;
+    case 3:
+        memcpy(dst, D_00008300 - param->byteSizeFirst, param->byteSizeFirst);
+        break;
+    case 4:
+        memcpy(dst, D_00007300, param->size);
+        break;
+    case 5:
+        memcpy(dst, D_00008300 - param->byteSizeFirst, param->byteSizeFirst);
+        memcpy(dst + param->byteSizeFirst, D_00007300, param->byteSizeLast);
+        sceKernelDcacheWritebackRange(dst, param->size);
+        break;
+    case 6:
+        memcpy(dst + param->byteSizeMiddle, D_00007300, param->byteSizeLast);
+        break;
+    case 7: {
+        u32 off = 0x800 - param->byteSizeFirst;
+        memcpy(dst, D_00007B00 + off, param->byteSizeFirst);
+        memcpy(dst + (param->byteSizeFirst + param->byteSizeMiddle), D_00007300, param->byteSizeLast);
+        break;
+    }
+    }
+    return 0;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/umd9660", func_00002FCC);
+#endif
 
+#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/umd9660", func_00003120);
 #else
 INCLUDE_ASM("nonmatchings/umd9660", func_000026F4);
