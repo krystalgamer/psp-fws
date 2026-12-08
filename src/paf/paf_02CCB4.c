@@ -333,7 +333,30 @@ extern "C" int func_000314BC(PSJSContext *ctx, PSJSValue *self, int, int, int, P
     return 1;
 }
 
+#if FW_VERSION == 100
+extern "C" u16 func_00034170(PSJSValue *);
+extern "C" void func_00031C1C(psjsstring *, const u16 *, s32);
+extern "C" s32 func_00031600(const PSJSContext &ctx, s32 a1, s32 a2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
+    u16 *buf = (u16 *) PSJS_Malloc(argc * 2 + 2);
+    if (buf != 0) {
+        for (s32 i = 0; i < argc; i++) {
+            buf[i] = func_00034170(&argv[i]);
+        }
+        buf[argc] = 0;
+    }
+    {
+        psjsstring s;
+        func_00031C1C(&s, buf, argc);
+        *ret = PSJSValueImpl::NewFromPool(ctx, s);
+    }
+    if (buf != 0) {
+        PSJS_Free(buf);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02CCB4", func_00031600);
+#endif
 
 extern M2C_UNK D_00170818;
 
@@ -487,7 +510,34 @@ extern "C" void func_00031C1C(psjsstring *t, unsigned short const *s, s32 n) {
     }
 }
 
+#if FW_VERSION == 100
+struct WStr2F5B8 {
+    s32 unk00;
+    s32 len;
+    const u16 *buf;
+};
+extern "C" s32 func_0002F5B8(WStr2F5B8 **pa, WStr2F5B8 **pb) {
+    WStr2F5B8 *a = *pa;
+    WStr2F5B8 *b = *pb;
+    const u16 *p1 = a->buf;
+    const u16 *p2 = b->buf;
+    const u16 *e1 = p1 + a->len;
+    const u16 *e2 = p2 + b->len;
+    s32 diff = *p1 - *p2;
+    while (diff == 0) {
+        if ((p1 != e1) & (p2 != e2)) {
+            p1++;
+            p2++;
+            diff = *p1 - *p2;
+        } else {
+            break;
+        }
+    }
+    return diff;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02CCB4", func_0002F5B8);
+#endif
 
 void *func_00031CC0(u32 arg0) {
     return (void *) ::PSJS_Malloc((unsigned int) (arg0));
@@ -852,9 +902,63 @@ int PSJSValueImpl::DecRef() {
     }
 }
 
+#if FW_VERSION == 100
+struct PSJSItem30828 {
+    s32 refCount;
+    s32 type;
+    void *obj;
+    s32 unkC;
+    s32 unk10;
+    ~PSJSItem30828() { func_00030728((PSJSValueImpl *) this); }
+};
+struct PSJSBlock30828 {
+    PSJSBlock30828 *next;
+    PSJSItem30828 items[100];
+    static void operator delete(void *p) { func_00036018((s32) p); }
+};
+struct PSJSPool30828 {
+    PSJSBlock30828 *head;
+    void *freeList;
+};
+extern "C" void func_00030828(PSJSPool30828 *self) {
+    for (PSJSBlock30828 *b = self->head; b != 0; b = b->next) {
+        PSJSItem30828 *v = b->items;
+        for (s32 i = 0; i < 100; i++, v++) {
+            if (v->type == 9 && v->obj != 0) {
+                v->refCount++;
+                func_0002E200((struct Unk_func_0002E200_0 *) v->obj);
+                ((PSJSValueImpl *) v)->DecRef();
+            }
+        }
+    }
+    while (self->head != 0) {
+        PSJSBlock30828 *b = self->head;
+        self->head = b->next;
+        delete b;
+    }
+}
+extern "C" void func_000330B8(PSJSPool30828 *self) {
+    for (PSJSBlock30828 *b = self->head; b != 0; b = b->next) {
+        PSJSItem30828 *v = b->items;
+        for (s32 i = 0; i < 100; i++, v++) {
+            if (v->type == 9 && v->obj != 0) {
+                v->refCount++;
+                func_0002E200((struct Unk_func_0002E200_0 *) v->obj);
+                ((PSJSValueImpl *) v)->DecRef();
+            }
+        }
+    }
+    while (self->head != 0) {
+        PSJSBlock30828 *b = self->head;
+        self->head = b->next;
+        delete b;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02CCB4", func_00030828);
 
 INCLUDE_ASM("nonmatchings/paf_02CCB4", func_000330B8);
+#endif
 
 #if FW_VERSION == 100
 struct N_30474;
@@ -881,7 +985,54 @@ extern "C" s32 func_000331AC(s32 pool) {
 INCLUDE_ASM("nonmatchings/paf_02CCB4", func_000331AC);
 #endif
 
+#if FW_VERSION == 100
+struct PSJSObj30A94 {
+    virtual ~PSJSObj30A94();
+    s32 refCount;
+    inline void DecRef() {
+        if (--refCount <= 0) {
+            delete this;
+        }
+    }
+};
+struct PSJSVal30A94 {
+    s32 unk00;
+    s32 type;
+    void *ptr;
+    s32 unk0C;
+    PSJSVal30A94 *next;
+};
+struct PSJSPool30A94 {
+    s32 unk00;
+    PSJSVal30A94 *freeList;
+};
+void func_00030A94(s32 poolArg, PSJSValueImpl *valArg) {
+    PSJSPool30A94 *pool = (PSJSPool30A94 *) poolArg;
+    PSJSVal30A94 *val = (PSJSVal30A94 *) valArg;
+    switch (val->type) {
+    case 8: {
+        psjsstring *s = (psjsstring *) val->ptr;
+        if (s != 0) {
+            s->~psjsstring();
+            func_00031D4C((void *) s);
+        }
+        break;
+    }
+    case 9: {
+        PSJSObj30A94 *o = (PSJSObj30A94 *) val->ptr;
+        if (o != 0) {
+            o->DecRef();
+        }
+        break;
+    }
+    }
+    val->type = 0;
+    val->next = pool->freeList;
+    pool->freeList = val;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02CCB4", func_00030A94);
+#endif
 
 struct N_30474 { int a; int b; int c; int d; N_30474 *next; };
 struct P_30474 { int tag; N_30474 n[100]; };

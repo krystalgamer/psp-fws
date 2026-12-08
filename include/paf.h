@@ -58,6 +58,7 @@ public:
     int Lock(int);
     int Unlock();
     int Copy(int, const void *, ImageOrder, int);
+    int Copy(int, const SurfaceRCPtr<Surface> &, int);
     enum PageMode {};
     s32 GetActivePage(paf::Surface::PageMode) const;
     static int GetPageSize(int, int, ImageMode, ImageOrder);
