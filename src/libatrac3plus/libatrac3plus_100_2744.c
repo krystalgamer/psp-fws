@@ -218,7 +218,42 @@ s32 func_00002D84(s32 arg0) {
     return var_s2;
 }
 
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002E3C);
+s32 func_00002E3C(s32 _info)
+{
+	AtracInfo *info = (AtracInfo *)_info;
+	unsigned int ret = 0;
+
+	if (info->sampleSize != 0) {
+		unsigned int loopEnd = func_000020B4((s32)info, info->unk1C);
+		unsigned int totalEnd = info->unk28 + info->unk3C;
+
+		if (loopEnd + 1 < totalEnd) {
+			unsigned int extra = totalEnd - loopEnd - 1;
+			unsigned int pre = func_000020FC(info, info->unk18);
+			unsigned int loopStart = func_00002044((s32)info, info->unk18);
+			unsigned int loopLen = loopEnd - loopStart + 1;
+			unsigned int q = extra / loopLen;
+			unsigned int r = extra % loopLen;
+			unsigned int ss = info->sampleSize;
+			unsigned int firstPart = loopEnd - info->unk28 + 1;
+
+			ret = firstPart / ss + q * (loopLen / ss - pre);
+			if (r > pre * ss) {
+				ret += r / ss - pre;
+			}
+		} else {
+			ret = info->unk3C / info->sampleSize;
+		}
+	}
+	if (info->unk20 != 0) {
+		if (ret > (unsigned int)info->unk20) {
+			ret -= info->unk20;
+		} else {
+			ret = 0;
+		}
+	}
+	return ret;
+}
 
 unsigned int func_00002F7C(unsigned int a, unsigned int b, unsigned int c, unsigned int d)
 {
@@ -352,7 +387,47 @@ void func_000031E4(AtracInfo *info, AtracBufInfo *out)
 	out->unk1C = end + 1;
 }
 
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00003238);
+void func_00003238(AtracInfo *info, unsigned int sample, AtracBufInfo *out)
+{
+	switch (info->state) {
+	case 0:
+	case 1:
+	default:
+		func_000031B4(info, out);
+		func_000031CC(info, out);
+		break;
+	case 2: {
+		unsigned int pos = info->unk2C + info->unk3C;
+		unsigned int frames = sample / func_000022A4(info);
+		unsigned int end = info->unk2C + (frames + 1) * info->sampleSize;
+		unsigned int rem = info->unk30 - pos;
+		out->unkC = pos;
+		out->buf = info->unk40 + pos;
+		out->unk4 = rem;
+		if (end >= pos) {
+			out->unk8 = end - pos;
+		} else {
+			out->unk8 = 0;
+		}
+		func_000031CC(info, out);
+		break;
+	}
+	case 3:
+	case 4: {
+		unsigned int start;
+		out->buf = info->unk40;
+		start = func_00002044((s32)info, sample);
+		out->unkC = start;
+		out->unk4 = func_000022E4(info->unk44, info->unk30 - start);
+		out->unk8 = (func_000020FC(info, sample) + 1) * info->sampleSize;
+		func_000031CC(info, out);
+		break;
+	}
+	case 5:
+		func_00003478(info, sample, out);
+		break;
+	}
+}
 
 int func_000033A0(AtracInfo *info, unsigned int pos, unsigned int x, unsigned int y)
 {
@@ -395,5 +470,37 @@ void func_00003478(AtracInfo *info, unsigned int pos, AtracBufInfo *out)
 	}
 }
 
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_000035A4);
+void func_000035A4(AtracInfo *info, unsigned int pos, unsigned int len1, unsigned int len2)
+{
+	unsigned int start = func_00002044((s32)info, pos);
+	unsigned int end = func_000020B4((s32)info, info->unk1C);
+	if (info->state == 5 && end < start) {
+		info->unk38 = 2;
+	} else {
+		info->unk38 = 1;
+	}
+	switch (info->state) {
+	case 2:
+		info->unk3C += len1;
+		if (info->unk2C + info->unk3C >= info->unk30) {
+			info->state = 1;
+		}
+		break;
+	case 3:
+	case 4:
+		info->unk3C = len1;
+		break;
+	case 5:
+		if (len1 != 0) {
+			info->unk3C = len1;
+		} else {
+			info->unk3C = len2;
+		}
+		break;
+	}
+	if (info->state != 1 && info->state != 2) {
+		info->unk48 = 0;
+		info->unk54 = 0;
+	}
+}
 #endif
