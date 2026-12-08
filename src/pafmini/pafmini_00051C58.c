@@ -2459,11 +2459,89 @@ s32 func_000705E0(void *arg0) {
     return var_v1;
 }
 
+#if FW_VERSION == 100
+struct W_705F8 {
+    void **vt;
+};
+struct Obj_705F8 {
+    u8 pad0[0x330];
+    s32 unk330;
+    s32 unk334;
+    s32 unk338[8];
+    s32 unk358;
+    u8 pad35C[0x80];
+    W_705F8 *unk3DC[6];
+    W_705F8 *unk3F4;
+};
+
+extern "C" s32 func_000705F8(s32 self_v, s32 dir) {
+    Obj_705F8 *self = (Obj_705F8 *) self_v;
+    if (self->unk330 == 0) return -1;
+    if (dir > 0) {
+        if (self->unk334 < 6) {
+            if (self->unk334 == 5 && self->unk358 == 1) return self->unk334;
+            self->unk334++;
+            if (self->unk334 == 6) {
+                ((void (*)(W_705F8 *, s32, s32)) self->unk3F4->vt[0xB8 / 4])(self->unk3F4, 0, 0);
+            } else {
+                W_705F8 *w = self->unk3DC[self->unk338[self->unk334]];
+                ((void (*)(W_705F8 *, s32, s32)) w->vt[0xB8 / 4])(w, 0, 0);
+            }
+        }
+    } else {
+        if (self->unk334 > 0) {
+            self->unk334--;
+            W_705F8 *w = self->unk3DC[self->unk338[self->unk334]];
+            ((void (*)(W_705F8 *, s32, s32)) w->vt[0xB8 / 4])(w, 0, 0);
+        }
+    }
+    return self->unk334;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000705F8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000706E4);
 
+#if FW_VERSION == 100
+struct Spin_708DC {
+    u8 pad[0x344];
+    s32 unk344;
+};
+struct Obj_708DC {
+    u8 pad0[0x330];
+    s32 unk330;
+    s32 unk334;
+    s32 unk338[8];
+    s32 unk358;
+    s32 unk35C;
+    u8 pad360[0x7C];
+    Spin_708DC *unk3DC;
+    Spin_708DC *unk3E0;
+    paf::PhSpin *unk3E4;
+    paf::PhSpin *unk3E8;
+};
+
+extern "C" s32 func_000708DC(s32 self_v, s32 arg1) {
+    Obj_708DC *self = (Obj_708DC *) self_v;
+    if (self->unk330 == 0) return -1;
+    if (self->unk35C == 0) return 0;
+    if ((u32) self->unk338[self->unk334] < 2) {
+        s32 m = func_0006F998(self, self->unk3DC->unk344, self->unk3E0->unk344);
+        self->unk3E4->SetMaxSelected(m);
+    }
+    if (self->unk358 == 2 && self->unk338[self->unk334] == 3) {
+        if (arg1 == 0) {
+            self->unk3E8->ChangeSelected(0xC, 1);
+        } else if (arg1 == 0xD) {
+            self->unk3E8->ChangeSelected(1, -1);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000708DC);
+#endif
 
 void func_000709CC(s32 arg0, s32 arg1, s32 arg2) {
     func_000706E4(arg2, 1);

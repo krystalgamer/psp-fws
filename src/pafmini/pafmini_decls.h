@@ -7141,7 +7141,11 @@ void func_00070260(s32 arg0);
 s32 func_0007028C(s32);
 s32 func_00070328(void *arg0, s32 *arg1, s32 *arg2);
 s32 func_000705E0(void *arg0);
+#if FW_VERSION == 100
+s32 func_000705F8(s32 arg0, s32 arg1);
+#else
 void func_000705F8(s32 arg0, s32 arg1);
+#endif
 void func_000706E4(void *, s32);
 void func_000707BC(void *, float, float, float);
 #if FW_VERSION == 100
