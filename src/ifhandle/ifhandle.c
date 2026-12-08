@@ -1115,7 +1115,50 @@ struct mbuf *sceNetMFree(struct mbuf *m)
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMFree);
 #endif
 
+#if FW_VERSION == 100
+void sceNetMFreem(struct mbuf *m)
+{
+	struct mbuf *n;
+	u32 oldK1 = shiftK1Noreorder();
+
+	if (m == 0) {
+		setK1(oldK1);
+		return;
+	}
+	if (k1IsUserMode() && (s32)m < 0) {
+		setK1(oldK1);
+		return;
+	}
+	if (m == 0) {
+		setK1(oldK1);
+		return;
+	}
+	do {
+		if ((m->m_flags & M_PKTHDR) && m->m_pkthdr.aux) {
+			sceNetMFreem(m->m_pkthdr.aux);
+			m->m_pkthdr.aux = 0;
+		}
+		if (m->m_flags & M_EXT) {
+			if (m->m_ext.ext_nextref != m) {
+				m->m_ext.ext_nextref->m_ext.ext_prevref = m->m_ext.ext_prevref;
+				m->m_ext.ext_prevref->m_ext.ext_nextref = m->m_ext.ext_nextref;
+			} else if (m->m_flags & M_CLUSTER)
+				sceNetFreeInternal(m->m_ext.ext_buf);
+			else if (m->m_ext.ext_free)
+				(*m->m_ext.ext_free)(m->m_ext.ext_buf, m->m_ext.ext_size, m->m_ext.ext_arg);
+			else
+				sceNetFreeInternal(m->m_ext.ext_buf);
+			m->m_flags &= ~(M_EXT | M_CLUSTER);
+			m->m_ext.ext_size = 0;
+		}
+		n = m->m_next;
+		sceNetFreeInternal(m);
+	} while ((m = n) != 0);
+	setK1(oldK1);
+}
+#else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMFreem);
+#endif
 
 #if FW_VERSION < 201
 struct mbuf *sceNetMPrepend(struct mbuf *m, int len, int how)
