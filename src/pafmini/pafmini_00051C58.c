@@ -251,7 +251,19 @@ void paf::PhWidget::DrawThis() {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0005BC24(paf::PhWidget *);
+
+extern "C" void func_00053194(paf::PhWidget *self) {
+    func_0005BC24(self);
+    PhW_RC *w = (PhW_RC *)self;
+    for (ChildIt_RC it = w->children.begin(); it != w->children.end(); it++) {
+        func_00053194(*it);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00053194);
+#endif
 
 void paf::PhWidget::PauseAnim(bool recurse) {
 #if FW_VERSION == 100
@@ -2716,11 +2728,80 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00072B0C);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00072D04);
 
+#if FW_VERSION == 100
+struct Layout_72EFC {
+    u8 pad0[0x324];
+    float f324;
+    u8 pad328[0x33C - 0x328];
+    float f33C;
+    u8 pad340[0x354 - 0x340];
+    u32 flags;
+    paf::PhWidget *w358;
+};
+
+extern "C" void func_00072EFC(char *arg0) {
+    Layout_72EFC *self = (Layout_72EFC *)arg0;
+    u32 flags = self->flags;
+    float y;
+    if (flags & 0x20) {
+        y = self->f33C + self->f324;
+    } else if (flags & 0x10) {
+        y = self->f33C;
+    } else {
+        y = self->f33C + self->f324 * 0.5f;
+    }
+    paf::PhWidget *w = self->w358;
+    vec4 pos;
+    pos.x = 0.0f;
+    pos.y = y;
+    pos.z = 0.0f;
+    pos.w = 1.0f;
+    w->SetPos_ontimer(pos, 0);
+    _ZN3paf9PhHandler11KillTimerCBEi((int)w, 0x1000001);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00072EFC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005A2DC);
 
+#if FW_VERSION == 100
+extern "C" void func_0007EFAC(void *, float);
+extern "C" void func_0007F070(void *, float);
+
+struct ScrollHost_5A55C {
+    u8 pad0[0x324];
+    float f324;
+    u8 pad328[0x338 - 0x328];
+    float f338;
+    u32 unk33C;
+    float f340;
+    u8 pad344[0x35C - 0x344];
+    paf::PhWidget *scroll;
+};
+
+extern "C" void func_0005A55C(ScrollHost_5A55C *self) {
+    if (self->scroll == 0) {
+        return;
+    }
+    if (self->f324 < self->f338) {
+        func_0007EFAC(self->scroll, self->f338);
+        func_0007F070(self->scroll, self->f324);
+        func_0007F134((int)self->scroll, self->f340);
+        paf::PhWidget *sc = self->scroll;
+        *(u8 *)((char *)sc + 0x1FE) = 1;
+        *(u8 *)((char *)sc + 0x1FF) = 1;
+        sc->UpdateCameras();
+    } else {
+        paf::PhWidget *sc = self->scroll;
+        *(u8 *)((char *)sc + 0x1FE) = 0;
+        *(u8 *)((char *)sc + 0x1FF) = 0;
+        sc->UpdateCameras();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005A55C);
+#endif
 
 extern const u32 D_001053AC[1] = {0x3F800000};
 extern "C" void func_0005A5EC(char *self, char *p);
@@ -3429,7 +3510,43 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00075D84);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00075E44);
 
+#if FW_VERSION == 100
+struct Vtbl_76094 {
+    void *pad[0x74 / 4];
+    void (*v74)(void *, int, const vec4 *);
+};
+
+struct Sub_76094 {
+    Vtbl_76094 *vptr;
+};
+
+struct Host_76094 {
+    u8 pad0[0x350];
+    u32 flags;
+    u8 pad354[0x670 - 0x354];
+    Sub_76094 *sub;
+};
+
+extern "C" void func_00076094(Host_76094 *self) {
+    float x = 0.0f;
+    u32 f = self->flags;
+    if (f & 1) {
+        x = -17.0f;
+    } else if (f & 2) {
+        x = 17.0f;
+    }
+    vec4 v;
+    v.x = x;
+    v.y = 0.0f;
+    v.z = 0.0f;
+    v.w = 1.0f;
+    Sub_76094 *s = self->sub;
+    s->vptr->v74(s, 0x10, &v);
+}
+extern const u32 D_00105604_pad[3] = {0, 0, 0};
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00076094);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_00105610);
 

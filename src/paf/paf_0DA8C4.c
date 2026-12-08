@@ -1852,7 +1852,40 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00086BC8);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00086DC0);
 
+#if FW_VERSION == 100
+struct Layout_86FB8 {
+    u8 pad0[0x324];
+    float f324;
+    u8 pad328[0x33C - 0x328];
+    float f33C;
+    u8 pad340[0x354 - 0x340];
+    u32 flags;
+    paf::PhWidget *w358;
+};
+
+extern "C" void func_00086FB8(char *arg0) {
+    Layout_86FB8 *self = (Layout_86FB8 *)arg0;
+    u32 flags = self->flags;
+    float y;
+    if (flags & 0x20) {
+        y = self->f33C + self->f324;
+    } else if (flags & 0x10) {
+        y = self->f33C;
+    } else {
+        y = self->f33C + self->f324 * 0.5f;
+    }
+    paf::PhWidget *w = self->w358;
+    vec4 pos;
+    pos.x = 0.0f;
+    pos.y = y;
+    pos.z = 0.0f;
+    pos.w = 1.0f;
+    w->SetPos_ontimer(pos, 0);
+    _ZN3paf9PhHandler11KillTimerCBEi((int)w, 0x1000001);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00086FB8);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -1867,7 +1900,43 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E0D9C);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E0E78);
 
+#if FW_VERSION == 100
+extern "C" void func_00093450(void *, float);
+extern "C" void func_00093514(void *, float);
+
+struct ScrollHost_E10F8 {
+    u8 pad0[0x324];
+    float f324;
+    u8 pad328[0x338 - 0x328];
+    float f338;
+    u32 unk33C;
+    float f340;
+    u8 pad344[0x35C - 0x344];
+    paf::PhWidget *scroll;
+};
+
+extern "C" void func_000E10F8(ScrollHost_E10F8 *self) {
+    if (self->scroll == 0) {
+        return;
+    }
+    if (self->f324 < self->f338) {
+        func_00093450(self->scroll, self->f338);
+        func_00093514(self->scroll, self->f324);
+        ((s32 (*)(int, float))func_000935D8)((int)self->scroll, self->f340);
+        paf::PhWidget *sc = self->scroll;
+        *(u8 *)((char *)sc + 0x1FE) = 1;
+        *(u8 *)((char *)sc + 0x1FF) = 1;
+        sc->UpdateCameras();
+    } else {
+        paf::PhWidget *sc = self->scroll;
+        *(u8 *)((char *)sc + 0x1FE) = 0;
+        *(u8 *)((char *)sc + 0x1FF) = 0;
+        sc->UpdateCameras();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E10F8);
+#endif
 
 #if FW_VERSION == 100
 extern const u32 D_0012E66C[1] = {0x3F800000};

@@ -314,7 +314,19 @@ void paf::PhWidget::DrawThis() {
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget8DrawThisEv);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0006FCA0(paf::PhWidget *);
+
+extern "C" void func_000D78D4(paf::PhWidget *self) {
+    func_0006FCA0(self);
+    PhW_RC *w = (PhW_RC *)self;
+    for (ChildIt_RC it = w->children.begin(); it != w->children.end(); it++) {
+        func_000D78D4(*it);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D78D4);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000800B4);
