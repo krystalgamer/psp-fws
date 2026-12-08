@@ -54,7 +54,79 @@ M2C_UNK *func_00015FFC(void) {
 
 INCLUDE_ASM("nonmatchings/paf_015F14", func_00016008);
 
+#if FW_VERSION == 100
+struct Lock_161B0 {
+    s32 s;
+    Lock_161B0() { s = sceKernelSuspendDispatchThread(); }
+    ~Lock_161B0() { sceKernelResumeDispatchThread(s); }
+};
+struct RcObj_161B0 {
+    void (**vt)(RcObj_161B0 *);
+    s32 ref;
+};
+struct RcPtr_161B0 {
+    RcObj_161B0 *p;
+    RcPtr_161B0(void *x) { ((void (*)(RcPtr_161B0 *, void *))func_0000C344)(this, x); }
+    ~RcPtr_161B0() {
+        if (p != 0 && --p->ref <= 0) {
+            p->vt[1](p);
+        }
+    }
+};
+struct TexObj_161B0 {
+    void **vt;
+    u8 pad04[0x18];
+    void *f1C;
+};
+struct ValImpl_161B0 { s32 ref; s32 type; TexObj_161B0 *ptr; };
+struct Val_161B0 {
+    ValImpl_161B0 *p;
+    TexObj_161B0 *ToObj() const {
+        if (p != 0 && p->type == 9) return p->ptr;
+        return 0;
+    }
+};
+struct SymTbl_161B0 { u8 pad00[0x148]; void *sym148; };
+struct Self_161B0 {
+    u8 pad00[0x18];
+    void *ctx18;
+    void *f1C;
+    SymTbl_161B0 *tbl20;
+    u8 pad24[4];
+    Val_161B0 val28;
+};
+struct W_161B0 { void **vt; };
+extern "C" void func_000153A8(Self_161B0 *, void **, Val_161B0 *);
+extern "C" void *_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext(void *);
+extern "C" void _ZN9PSJSValueaSEP13PSJSValueImpl(Val_161B0 *, void *);
+extern "C" void func_000161B0(Self_161B0 *self, void **name, Val_161B0 *val) {
+    if (__builtin_expect(*name == self->tbl20->sym148, 1)) {
+        Lock_161B0 lk;
+        W_161B0 *w = *(W_161B0 **)func_0003F340(self->f1C);
+        if (w != 0) {
+            TexObj_161B0 *obj = val->ToObj();
+            if (obj != 0 && ((s32 (*)(TexObj_161B0 *, const void *))obj->vt[2])(obj, &D_0016F010) != 0) {
+                {
+                    RcPtr_161B0 tex(obj->f1C);
+                    ((void (*)(W_161B0 *, RcPtr_161B0 &, s32))w->vt[0xA8 / 4])(w, tex, 0);
+                }
+                ((void (*)(Val_161B0 *, void *, ValImpl_161B0 *))_ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl)(&self->val28, self->ctx18, val->p);
+            } else {
+                {
+                    RcPtr_161B0 tex(0);
+                    ((void (*)(W_161B0 *, RcPtr_161B0 &, s32))w->vt[0xA8 / 4])(w, tex, 0);
+                }
+                void *u = _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext(self->ctx18);
+                _ZN9PSJSValueaSEP13PSJSValueImpl(&self->val28, u);
+            }
+        }
+    } else {
+        func_000153A8(self, name, val);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_015F14", func_000161B0);
+#endif
 
 #if FW_VERSION == 100
 struct Lk_16360 {

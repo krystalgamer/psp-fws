@@ -2469,7 +2469,48 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002C304);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" float func_0014DE90(float);
+extern "C" s32 func_00029D6C(const PSJSContext &ctx, void *self_v, s32 a2, s32 argc, PSJSValue *argv, PSJSMathVal *ret_v) {
+    PSJSMathVal v;
+    if (argc > 0) {
+        v = func_00032134(argv[0], ctx);
+    } else {
+        v = func_00030334((s32 *)&ctx, 5);
+    }
+    if (v.p != 0) {
+        s32 t = v.p->type;
+        if (t == 3) {
+            *ret_v = ((void *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, v.p->i);
+            return 1;
+        }
+        if (t == 4) {
+            float f = v.p->f;
+            if (f > 0.0f && f < 0.5f) {
+                f = 0.0f;
+            } else if (f < 0.0f && f >= -0.5f) {
+                f = -0.0f;
+            } else if (f != 0.0f) {
+                f = func_0014DE90(f);
+            }
+            *ret_v = _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(ctx, f);
+            return 1;
+        }
+        if (t == 6) {
+            *ret_v = func_00030334((s32 *)&ctx, 6);
+            return 1;
+        }
+        if (t == 7) {
+            *ret_v = func_00030334((s32 *)&ctx, 7);
+            return 1;
+        }
+    }
+    *ret_v = func_00030334((s32 *)&ctx, 5);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00029D6C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00029F28(const PSJSContext &ctx, void *arg1, s32 arg2, s32 argc, PSJSValue *argv, PSJSValue *ret) {

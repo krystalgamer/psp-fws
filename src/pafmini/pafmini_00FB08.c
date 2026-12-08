@@ -2005,7 +2005,77 @@ M2C_UNK *func_0001518C(void) {
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00015198);
 
+#if FW_VERSION == 100
+struct Lock_1533C {
+    s32 s;
+    Lock_1533C() { s = sceKernelSuspendDispatchThread(); }
+    ~Lock_1533C() { sceKernelResumeDispatchThread(s); }
+};
+struct RcObj_1533C {
+    void (**vt)(RcObj_1533C *);
+    s32 ref;
+};
+struct RcPtr_1533C {
+    RcObj_1533C *p;
+    RcPtr_1533C(void *x) { ((void (*)(RcPtr_1533C *, void *))func_0000A7CC)(this, x); }
+    ~RcPtr_1533C() {
+        if (p != 0 && --p->ref <= 0) {
+            p->vt[1](p);
+        }
+    }
+};
+struct TexObj_1533C {
+    void **vt;
+    u8 pad04[0x18];
+    void *f1C;
+};
+struct ValImpl_1533C { s32 ref; s32 type; TexObj_1533C *ptr; };
+struct Val_1533C {
+    ValImpl_1533C *p;
+    TexObj_1533C *ToObj() const {
+        if (p != 0 && p->type == 9) return p->ptr;
+        return 0;
+    }
+};
+struct SymTbl_1533C { u8 pad00[0x148]; void *sym148; };
+struct Self_1533C {
+    u8 pad00[0x18];
+    void *ctx18;
+    void *f1C;
+    SymTbl_1533C *tbl20;
+    u8 pad24[4];
+    Val_1533C val28;
+};
+struct W_1533C { void **vt; };
+extern "C" void func_00014560(Self_1533C *, void **, Val_1533C *);
+extern "C" void func_0001533C(Self_1533C *self, void **name, Val_1533C *val) {
+    if (__builtin_expect(*name == self->tbl20->sym148, 1)) {
+        Lock_1533C lk;
+        W_1533C *w = *(W_1533C **)func_0000ED54(self->f1C);
+        if (w != 0) {
+            TexObj_1533C *obj = val->ToObj();
+            if (obj != 0 && ((s32 (*)(TexObj_1533C *, const void *))obj->vt[2])(obj, &D_000FDB68) != 0) {
+                {
+                    RcPtr_1533C tex(obj->f1C);
+                    ((void (*)(W_1533C *, RcPtr_1533C &, s32))w->vt[0xA8 / 4])(w, tex, 0);
+                }
+                ((void (*)(Val_1533C *, void *, ValImpl_1533C *))_ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl)(&self->val28, self->ctx18, val->p);
+            } else {
+                {
+                    RcPtr_1533C tex(0);
+                    ((void (*)(W_1533C *, RcPtr_1533C &, s32))w->vt[0xA8 / 4])(w, tex, 0);
+                }
+                void *u = ((void *(*)(void *))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext)(self->ctx18);
+                ((void (*)(Val_1533C *, void *))_ZN9PSJSValueaSEP13PSJSValueImpl)(&self->val28, u);
+            }
+        }
+    } else {
+        func_00014560(self, name, val);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0001533C);
+#endif
 
 #if FW_VERSION == 100
 struct Lk_154E0 {
@@ -5539,7 +5609,48 @@ extern "C" s32 func_0002963C_v100(PSJSContext const *c, s32 a, s32 b, s32 d, s32
     return 1;
 }
 
+#if FW_VERSION == 100
+extern "C" float func_000BF80C(float);
+extern "C" s32 func_00029688(const PSJSContext &ctx, void *self_v, s32 a2, s32 argc, PSJSValue *argv, PSJSMathVal *ret_v) {
+    PSJSMathVal v;
+    if (argc > 0) {
+        v = func_00031A50(argv[0], ctx);
+    } else {
+        v = func_0002FC50((s32 *)&ctx, 5);
+    }
+    if (v.p != 0) {
+        s32 t = v.p->type;
+        if (t == 3) {
+            *ret_v = ((void *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, v.p->i);
+            return 1;
+        }
+        if (t == 4) {
+            float f = v.p->f;
+            if (f > 0.0f && f < 0.5f) {
+                f = 0.0f;
+            } else if (f < 0.0f && f >= -0.5f) {
+                f = -0.0f;
+            } else if (f != 0.0f) {
+                f = func_000BF80C(f);
+            }
+            *ret_v = ((void *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, f);
+            return 1;
+        }
+        if (t == 6) {
+            *ret_v = func_0002FC50((s32 *)&ctx, 6);
+            return 1;
+        }
+        if (t == 7) {
+            *ret_v = func_0002FC50((s32 *)&ctx, 7);
+            return 1;
+        }
+    }
+    *ret_v = func_0002FC50((s32 *)&ctx, 5);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00029688);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_00FB08", D_000FEDB4);
 
