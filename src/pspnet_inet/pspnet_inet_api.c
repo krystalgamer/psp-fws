@@ -252,7 +252,98 @@ out:
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSendmsg);
 #endif
 
+#if FW_VERSION == 100
+enum uio_rw {
+    UIO_READ = 0,
+    UIO_WRITE = 1,
+};
+
+enum uio_seg {
+    UIO_USERSPACE = 0,
+    UIO_SYSSPACE = 1,
+};
+
+struct uio {
+    struct iovec *uio_iov;
+    s32 uio_iovcnt;
+    enum uio_seg uio_segflg;
+    s32 uio_resid;
+    enum uio_rw uio_rw;
+    s32 uio_pad[3];
+};
+
+s32 func_00006568(struct SceNetInetWaiter *w, s32 s, struct msghdr *mp, s32 flags, s32 *retsize) {
+    struct uio auio;
+    struct mbuf *to;
+    struct mbuf *control;
+    struct socket *so;
+    struct iovec *iov;
+    s32 i;
+    s32 len;
+    s32 error;
+
+    so = getsock(s);
+    if (so == NULL) {
+        return 9;
+    }
+    so->so_selnext = w->sockets;
+    so->so_waiter = w;
+    w->sockets = so;
+
+    auio.uio_iov = mp->msg_iov;
+    auio.uio_iovcnt = mp->msg_iovlen;
+    auio.uio_segflg = UIO_USERSPACE;
+    auio.uio_rw = UIO_WRITE;
+    auio.uio_resid = 0;
+    iov = mp->msg_iov;
+    for (i = 0; i < mp->msg_iovlen; i++, iov++) {
+        auio.uio_resid += iov->iov_len;
+        if ((s32)iov->iov_len < 0 || auio.uio_resid < 0) {
+            error = 0x16;
+            goto unlink;
+        }
+    }
+    if (mp->msg_name != NULL) {
+        error = sockargs(&to, mp->msg_name, mp->msg_namelen, 3);
+        if (error != 0) {
+            goto unlink;
+        }
+    } else {
+        to = NULL;
+    }
+    if (mp->msg_control != NULL) {
+        if (mp->msg_controllen < sizeof(struct cmsghdr)) {
+            error = 0x16;
+            goto bad;
+        }
+        error = sockargs(&control, mp->msg_control, mp->msg_controllen, 6);
+        if (error != 0) {
+            goto bad;
+        }
+    } else {
+        control = NULL;
+    }
+    len = auio.uio_resid;
+    error = (*so->so_send)(so, to, &auio, NULL, control, flags);
+    if (error != 0) {
+        if (auio.uio_resid != len && (error == 4 || error == 11)) {
+            error = 0;
+        }
+    }
+    if (error == 0) {
+        *retsize = len - auio.uio_resid;
+    }
+bad:
+    if (to != NULL) {
+        sceNetMFreem(to);
+    }
+unlink:
+    SO_WAITER_DETACH(w, so);
+    return error;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00006568);
+#endif
 
 #if FW_VERSION >= 201
 s32 sceNetInetRecv(s32 s, void *buf, u32 len, s32 flags) {
@@ -357,25 +448,6 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetRecvmsg);
 #endif
 
 #if FW_VERSION == 100
-enum uio_rw {
-    UIO_READ = 0,
-    UIO_WRITE = 1,
-};
-
-enum uio_seg {
-    UIO_USERSPACE = 0,
-    UIO_SYSSPACE = 1,
-};
-
-struct uio {
-    struct iovec *uio_iov;
-    s32 uio_iovcnt;
-    enum uio_seg uio_segflg;
-    s32 uio_resid;
-    enum uio_rw uio_rw;
-    s32 uio_pad[3];
-};
-
 s32 func_00006AB0(struct SceNetInetWaiter *w, s32 s, struct msghdr *mp, u32 *namelenp, s32 *retsize) {
     struct uio auio;
     struct mbuf *from = NULL;
