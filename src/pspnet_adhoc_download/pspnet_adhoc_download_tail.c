@@ -333,7 +333,29 @@ void func_00001950(s32 id, s32 event, u8 *mac, s32 optlen, void *opt)
     }
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", func_0000158C);
+s32 func_0000158C(void *arg0, u8 *mac, s32 optlen, void *opt)
+{
+    SceDlServer1950 *srv = (SceDlServer1950 *)arg0;
+    s32 len;
+    void *p;
+
+    srv->opt = (void *)func_00002150(optlen);
+    if (srv->opt == NULL)
+        return -1;
+    srv->optlen = optlen;
+    func_00001E14(srv->opt, opt, optlen);
+    __builtin_memcpy(srv->mac, mac, 6);
+    p = func_00001B1C(1, srv->opt, srv->optlen, &len);
+    if (p != NULL)
+        __builtin_memcpy(srv->nick, p, 0x80);
+    srv->data = func_00001B1C(2, srv->opt, srv->optlen, &len);
+    if (srv->data != NULL)
+        srv->dataLen = len;
+    else
+        srv->dataLen = 0;
+    srv->extra = func_00001B1C(3, srv->opt, srv->optlen, &len);
+    return 0;
+}
 
 void *func_00001CC8(const u8 *mac)
 {
