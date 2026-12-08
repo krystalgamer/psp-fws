@@ -885,7 +885,62 @@ INCLUDE_RODATA("nonmatchings/paf_0101EC", D_0016F020);
 
 INCLUDE_RODATA("nonmatchings/paf_0101EC", D_0016F034);
 
+#if FW_VERSION == 100
+struct DispatchLock_12820 {
+    s32 state;
+    DispatchLock_12820() { state = sceKernelSuspendDispatchThread(); }
+    ~DispatchLock_12820() { sceKernelResumeDispatchThread(state); }
+};
+struct View_12820 {
+    u8 pad00[0xF4];
+    s32 count;
+};
+struct Page_12820 {
+    u8 pad00[0x1C];
+    View_12820 *view;
+    s32 pad20;
+    void *page;
+    s32 wcount;
+};
+struct ValImpl_12820 {
+    s32 refcnt;
+    s32 type;
+    Page_12820 *ptr;
+};
+struct Val_12820 {
+    ValImpl_12820 *p;
+};
+extern "C" void *_Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc(void *, s32, const char *);
+extern "C" void _ZN9PSJSValueaSEP13PSJSValueImpl(void *, void *);
+extern "C" s32 func_00012A94(s32);
+extern "C" s32 func_00012820(void *ctx, Val_12820 *self_v, s32 a2, s32 a3, s32 a4, void *ret_v) {
+    ValImpl_12820 *impl = self_v->p;
+    Page_12820 *pg = (impl != 0 && impl->type == 9) ? impl->ptr : 0;
+    {
+        DispatchLock_12820 lock;
+        if (*func_0003F340(pg->page) == 0) {
+            s32 wc = pg->wcount;
+            if (wc == 0) {
+                pg->wcount = 2;
+                pg->wcount += func_00012A94((s32)pg->page);
+                wc = pg->wcount;
+            }
+            pg->view->count += wc;
+            if (pg->view->count > 0x110) {
+                pg->view->count -= wc;
+                void *err = ((void *(*)(void *, s32, const char *))_Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc)(ctx, 0, "number of widgets reached to limit.");
+                ((void (*)(void *, void *))_ZN9PSJSValueaSEP13PSJSValueImpl)(ret_v, err);
+                return 0;
+            }
+            _ZN3paf4View8PageOpenEPvii((s32)pg->view, (s32)pg->page, 0, 0);
+        }
+    }
+    ((void (*)(void *, void *))_ZN9PSJSValueaSERKS_)(ret_v, self_v);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00012820);
+#endif
 
 #if FW_VERSION == 100
 struct LkPageActivate { s32 state; LkPageActivate(s32 s) { state = s; } ~LkPageActivate() { sceKernelResumeDispatchThread(state); } };

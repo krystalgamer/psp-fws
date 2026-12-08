@@ -1009,7 +1009,40 @@ extern "C" PSJSValue func_0001B4DC(const PSJSContext &ctx, const char *name) {
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001B4DC);
 #endif
 
+#if FW_VERSION == 100
+struct PSJSValueImpl_DBD69B7B {
+    s32 refcnt;
+};
+extern "C" void _ZN13psjsname_impl6DecRefEv(void *);
+extern "C" void _ZN9PSJSValue7SetAttrERK8psjsnameRKS_(void *, const void *, const void *);
+extern "C" PSJSValueImpl_DBD69B7B *func_0001BBB4(const void *, void *, u8);
+struct Val_DBD69B7B {
+    PSJSValueImpl_DBD69B7B *p;
+    Val_DBD69B7B(PSJSValueImpl_DBD69B7B *x) : p(x) { if (p) p->refcnt++; }
+    ~Val_DBD69B7B() { if (p) ((void (*)(PSJSValueImpl_DBD69B7B *))_ZN13PSJSValueImpl6DecRefEv)(p); }
+};
+struct Name_DBD69B7B {
+    void *p;
+    Name_DBD69B7B(const void *ctx, const u16 *s, s32 len) { ((void (*)(void *, const void *, const u16 *, s32))_ZN8psjsnameC1ERK11PSJSContextPKti)(this, ctx, s, len); }
+    ~Name_DBD69B7B() { if (p) ((void (*)(void *))_ZN13psjsname_impl6DecRefEv)(p); }
+};
+struct Entry_DBD69B7B {
+    const u16 *name;
+    s32 len;
+    void *fn;
+    u8 b0C;
+    u8 pad[3];
+};
+extern "C" void scePaf_DBD69B7B(const void *ctx, void *obj, const Entry_DBD69B7B *tbl) {
+    for (s32 i = 0; tbl[i].name != 0 && tbl[i].fn != 0; i++) {
+        Val_DBD69B7B val(func_0001BBB4(ctx, tbl[i].fn, tbl[i].b0C));
+        Name_DBD69B7B nm(ctx, tbl[i].name, tbl[i].len);
+        ((void (*)(void *, const void *, const void *))_ZN9PSJSValue7SetAttrERK8psjsnameRKS_)(obj, &nm, &val);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_016744", scePaf_DBD69B7B);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282

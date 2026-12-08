@@ -850,7 +850,60 @@ int PSJSPage::IsOpen() const {
     return *func_0000ED54(*(s32 *) ((u8 *) this + 0x24)) != 0;
 }
 
+#if FW_VERSION == 100
+struct DispatchLock_11AC8 {
+    s32 state;
+    DispatchLock_11AC8() { state = sceKernelSuspendDispatchThread(); }
+    ~DispatchLock_11AC8() { sceKernelResumeDispatchThread(state); }
+};
+struct View_11AC8 {
+    u8 pad00[0xF4];
+    s32 count;
+};
+struct Page_11AC8 {
+    u8 pad00[0x1C];
+    View_11AC8 *view;
+    s32 pad20;
+    void *page;
+    s32 wcount;
+};
+struct ValImpl_11AC8 {
+    s32 refcnt;
+    s32 type;
+    Page_11AC8 *ptr;
+};
+struct Val_11AC8 {
+    ValImpl_11AC8 *p;
+};
+extern "C" s32 func_00011D10(s32);
+extern "C" s32 func_00011AC8(void *ctx, Val_11AC8 *self_v, s32 a2, s32 a3, s32 a4, void *ret_v) {
+    ValImpl_11AC8 *impl = self_v->p;
+    Page_11AC8 *pg = (impl != 0 && impl->type == 9) ? impl->ptr : 0;
+    {
+        DispatchLock_11AC8 lock;
+        if (*func_0000ED54(pg->page) == 0) {
+            s32 wc = pg->wcount;
+            if (wc == 0) {
+                pg->wcount = 2;
+                pg->wcount += func_00011D10((s32)pg->page);
+                wc = pg->wcount;
+            }
+            pg->view->count += wc;
+            if (pg->view->count > 0x110) {
+                pg->view->count -= wc;
+                void *err = ((void *(*)(void *, s32, const char *))_Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc)(ctx, 0, "number of widgets reached to limit.");
+                ((void (*)(void *, void *))_ZN9PSJSValueaSEP13PSJSValueImpl)(ret_v, err);
+                return 0;
+            }
+            _ZN3paf4View8PageOpenEPvii((s32)pg->view, (s32)pg->page, 0, 0);
+        }
+    }
+    ((void (*)(void *, void *))_ZN9PSJSValueaSERKS_)(ret_v, self_v);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00011AC8);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_00FB08", D_000FDBBC);
 
@@ -2706,7 +2759,38 @@ extern "C" PSJSValue func_0001ADF8(const PSJSContext &ctx, const char *name) {
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0001ADF8);
 #endif
 
+#if FW_VERSION == 100
+struct PSJSValueImpl_DBD69B7B {
+    s32 refcnt;
+};
+extern "C" void func_0001B4D0(PSJSContext const &ctx, int x, u8 f);
+struct Val_DBD69B7B {
+    PSJSValueImpl_DBD69B7B *p;
+    Val_DBD69B7B(PSJSValueImpl_DBD69B7B *x) : p(x) { if (p) p->refcnt++; }
+    ~Val_DBD69B7B() { if (p) ((void (*)(PSJSValueImpl_DBD69B7B *))_ZN13PSJSValueImpl6DecRefEv)(p); }
+};
+struct Name_DBD69B7B {
+    void *p;
+    Name_DBD69B7B(const void *ctx, const u16 *s, s32 len) { ((void (*)(void *, const void *, const u16 *, s32))_ZN8psjsnameC1ERK11PSJSContextPKti)(this, ctx, s, len); }
+    ~Name_DBD69B7B() { if (p) ((void (*)(void *))_ZN13psjsname_impl6DecRefEv)(p); }
+};
+struct Entry_DBD69B7B {
+    const u16 *name;
+    s32 len;
+    void *fn;
+    u8 b0C;
+    u8 pad[3];
+};
+extern "C" void scePaf_DBD69B7B(const void *ctx, void *obj, const Entry_DBD69B7B *tbl) {
+    for (s32 i = 0; tbl[i].name != 0 && tbl[i].fn != 0; i++) {
+        Val_DBD69B7B val(((PSJSValueImpl_DBD69B7B *(*)(const void *, void *, u8))func_0001B4D0)(ctx, tbl[i].fn, tbl[i].b0C));
+        Name_DBD69B7B nm(ctx, tbl[i].name, tbl[i].len);
+        ((void (*)(void *, const void *, const void *))_ZN9PSJSValue7SetAttrERK8psjsnameRKS_)(obj, &nm, &val);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", scePaf_DBD69B7B);
+#endif
 
 void *PSJSContext::GetUserData() const {
     void *r = 0;
