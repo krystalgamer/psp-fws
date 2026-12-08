@@ -1,5 +1,6 @@
 /* lang: c++ */
 /* cflags: -O1 */
+/* cflags[100]: -O2 */
 #include "common.h"
 #include "pafmini_decls.h"
 
@@ -10,14 +11,39 @@ s32 func_00019014(struct Unk_func_00019014_0 *arg0) {
     if (arg0->unk11 != 0) {
         var_a1 = 1;
         if ((arg0->unk8 * arg0->unkC) != 0) {
+#if FW_VERSION == 100
+            arg0->unk10 = 0;
+            arg0->unk11 = 0U;
+#else
             arg0->unk11 = 0U;
             arg0->unk10 = 0;
+#endif
         }
     }
     return var_a1;
 }
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" s32 func_000195D0(s32, s32);
+extern "C" void func_00018C78(s32, s32, s32);
+struct Extent_381E0 { s32 w, h; };
+struct Point_381E0 { s32 x, y; Point_381E0(s32 a, s32 b) : x(a), y(b) {} };
+struct Obj_381E0 {
+    s32 f0, f4;
+    Extent_381E0 extent;
+    Extent_381E0 GetExtent() const { return extent; }
+};
+extern "C" s32 func_000381E0(Obj_381E0 *self, s32 src) {
+    for (s32 y = 0; y < self->GetExtent().w; y++) {
+        s32 row = func_000195D0(src, y);
+        for (s32 x = 0; x < self->GetExtent().h; x++) {
+            Point_381E0 pt(y, x);
+            func_00018C78((s32)self, (s32)&pt, row);
+        }
+    }
+    return 1;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_019014", func_000381E0);
 #else
 INCLUDE_ASM("nonmatchings/pafmini_019014", func_00019048);
