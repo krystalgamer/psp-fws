@@ -299,7 +299,52 @@ INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_00199DF8);
 
 INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_00199E04);
 
+#if FW_VERSION == 100
+extern "C" s32 func_000C3338(void *);
+extern "C" void func_0011D3A0(void *);
+extern "C" void func_0011C074(s32, s32);
+extern "C" void func_0011BECC(s32, s32, s32, s32);
+extern "C" void func_0011BF60(s32, s32);
+extern "C" void func_0011CCB0(s32, s32, s32, s32);
+extern "C" void sceGuClearDepth(s32);
+extern "C" void sceGuClearStencil(s32);
+extern "C" void sceGuClearColor(u32);
+extern "C" void sceGuClear(s32);
+struct Surf_DAEA4 { void **vt; };
+struct Obj_DAEA4 {
+    u8 pad0[0x10];
+    float r, g, b, a;
+    s32 pad20;
+    s32 x, y, w, h;
+    Surf_DAEA4 *surf;
+    u32 flags38;
+};
+extern "C" s32 func_000DAEA4(Obj_DAEA4 *self) {
+    if (self->surf == 0) return 0;
+    if (func_000C3338(&self->surf) != 0) {
+        func_0011D3A0(self->surf);
+        ((void (*)(Surf_DAEA4 *))self->surf->vt[2])(self->surf);
+        func_0011C074(self->x + 0x710, self->y + 0x778);
+        func_0011BECC(0x800, 0x800, self->w, self->h);
+        func_0011BF60(0xC350, 0x2710);
+        func_0011CCB0(self->x, self->y, self->w, self->h);
+        ((void (*)(s32))sceGuEnable)(2);
+    }
+    sceGuClearDepth(0);
+    sceGuClearStencil(0);
+    u32 col = (s32)(self->r * 255.0f);
+    col |= ((s32)(self->g * 255.0f) << 8);
+    col |= ((s32)(self->b * 255.0f) << 16);
+    col |= ((s32)(self->a * 255.0f) << 24);
+    sceGuClearColor(col);
+    if (self->flags38 & 4) {
+        sceGuClear(7);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DAEA4);
+#endif
 
 #if FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00081690);
@@ -1124,7 +1169,50 @@ extern "C" s32 func_0008389C(u8 *arg0, s32 arg1, s32 *arg2) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_0008389C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000DD220(void *, s32, s32);
+struct Obj_83920 {
+    u8 pad0[0x360];
+    s32 dirty360;
+    u8 pad364[0x18];
+    u16 year37C;
+    u8 month37E;
+    u8 day37F;
+    u8 hour380;
+    u8 min381;
+    u8 sec382;
+};
+extern "C" s32 func_00083920(void *self_) {
+    Obj_83920 *self = (Obj_83920 *)self_;
+    s32 ret = 1;
+    if (self->year37C < 2000) {
+        self->year37C = 2000;
+        ret = 2;
+    } else if (self->year37C >= 2100) {
+        self->year37C = 2000;
+        ret = 2;
+    }
+    if (self->month37E >= 13) {
+        self->month37E = 12;
+        ret = 2;
+    } else if (self->month37E == 0) {
+        self->month37E = 1;
+        ret = 2;
+    }
+    s32 max_day = func_000DD220(self, self->year37C, self->month37E);
+    if (self->day37F > max_day) {
+        self->day37F = max_day;
+        ret = 2;
+    }
+    if (self->hour380 >= 24) { self->hour380 = 23; ret = 2; }
+    if (self->min381 >= 60) { self->min381 = 59; ret = 2; }
+    if (self->sec382 >= 60) { self->sec382 = 59; ret = 2; }
+    self->dirty360 = 1;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00083920);
+#endif
 #endif
 
 #if FW_VERSION == 282

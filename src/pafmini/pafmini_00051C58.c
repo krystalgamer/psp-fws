@@ -1636,7 +1636,52 @@ INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_000D8258);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_000D8264);
 
+#if FW_VERSION == 100
+extern "C" s32 func_0003EC3C(void *);
+extern "C" void func_0008ED1C(void *);
+extern "C" void func_000F6ED4(s32, s32, s32, s32);
+extern "C" void sceGuOffset(s32, s32);
+extern "C" void sceGuViewport(s32, s32, s32, s32);
+extern "C" void sceGuDepthRange(s32, s32);
+extern "C" void sceGuClearDepth(s32);
+extern "C" void sceGuClearStencil(s32);
+extern "C" void sceGuClearColor(u32);
+extern "C" void sceGuClear(s32);
+struct Surf_56764 { void **vt; };
+struct Obj_56764 {
+    u8 pad0[0x10];
+    float r, g, b, a;
+    s32 pad20;
+    s32 x, y, w, h;
+    Surf_56764 *surf;
+    u32 flags38;
+};
+extern "C" s32 func_00056764(Obj_56764 *self) {
+    if (self->surf == 0) return 0;
+    if (func_0003EC3C(&self->surf) != 0) {
+        func_0008ED1C(self->surf);
+        ((void (*)(Surf_56764 *))self->surf->vt[2])(self->surf);
+        sceGuOffset(self->x + 0x710, self->y + 0x778);
+        sceGuViewport(0x800, 0x800, self->w, self->h);
+        sceGuDepthRange(0xC350, 0x2710);
+        func_000F6ED4(self->x, self->y, self->w, self->h);
+        ((void (*)(s32))sceGuEnable)(2);
+    }
+    sceGuClearDepth(0);
+    sceGuClearStencil(0);
+    u32 col = (s32)(self->r * 255.0f);
+    col |= ((s32)(self->g * 255.0f) << 8);
+    col |= ((s32)(self->b * 255.0f) << 16);
+    col |= ((s32)(self->a * 255.0f) << 24);
+    sceGuClearColor(col);
+    if (self->flags38 & 4) {
+        sceGuClear(7);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056764);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006D5D4);
 
@@ -2387,7 +2432,50 @@ INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_0010522C);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_00105230);
 
+#if FW_VERSION == 100
+extern "C" s32 func_0006F998(void *, s32, s32);
+struct Obj_6F864 {
+    u8 pad0[0x360];
+    s32 dirty360;
+    u8 pad364[0x18];
+    u16 year37C;
+    u8 month37E;
+    u8 day37F;
+    u8 hour380;
+    u8 min381;
+    u8 sec382;
+};
+extern "C" s32 func_0006F864(void *self_) {
+    Obj_6F864 *self = (Obj_6F864 *)self_;
+    s32 ret = 1;
+    if (self->year37C < 2000) {
+        self->year37C = 2000;
+        ret = 2;
+    } else if (self->year37C >= 2100) {
+        self->year37C = 2000;
+        ret = 2;
+    }
+    if (self->month37E >= 13) {
+        self->month37E = 12;
+        ret = 2;
+    } else if (self->month37E == 0) {
+        self->month37E = 1;
+        ret = 2;
+    }
+    s32 max_day = func_0006F998(self, self->year37C, self->month37E);
+    if (self->day37F > max_day) {
+        self->day37F = max_day;
+        ret = 2;
+    }
+    if (self->hour380 >= 24) { self->hour380 = 23; ret = 2; }
+    if (self->min381 >= 60) { self->min381 = 59; ret = 2; }
+    if (self->sec382 >= 60) { self->sec382 = 59; ret = 2; }
+    self->dirty360 = 1;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006F864);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0006F998(void *a0, s32 year, s32 month);
