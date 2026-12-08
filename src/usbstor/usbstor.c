@@ -94,9 +94,57 @@ INCLUDE_RODATA("nonmatchings/usbstor", D_00002598);
 INCLUDE_RODATA("nonmatchings/usbstor", D_000025C8);
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/usbstor", sceUsbstorSendData);
+#if FW_VERSION == 100
+s32 sceUsbstorSendData(void *buf, u32 size, u32 timeout)
+{
+    UsbStorReq *req = &((UsbStorCtx *)&D_000029F0)->sendReq;
+    UsbStorCtx *ctx = (UsbStorCtx *)&D_000029F0;
+    u8 *cbw = (u8 *)ctx->unk14C;
+    u32 xferred = ctx->unk68;
+    u32 dataLen = *(u32 *)(cbw + 8);
+    u32 remain = dataLen - xferred;
+    u32 sent = 0;
 
+    if (buf == NULL)
+        return 0x80243103;
+    ctx->unk64 = 2;
+    ctx->unk68 = xferred + size;
+    if ((s8)cbw[0xC] >= 0)
+        return 0x80243107;
+    if (xferred >= dataLen || size == 0)
+        return 0;
+    if (remain < size)
+        size = remain;
+    if ((size & (*(u32 *)((u8 *)ctx + 0x54) - 1)) == 0 && req->size == 0) {
+        req->size = size;
+        req->data = buf;
+        sent = func_00001758(timeout);
+    } else {
+        req->data = D_00002A64;
+        while (size != 0) {
+            u32 avail = 0x200 - (u32)req->size;
+            u32 chunk = (avail < size) ? avail : size;
+            memcpy((u8 *)req->data + (u32)req->size, buf, chunk);
+            size -= chunk;
+            sent += chunk;
+            req->size += chunk;
+            buf = (u8 *)buf + chunk;
+            if ((u32)req->size < 0x200)
+                break;
+            {
+                s32 ret = func_00001758(timeout);
+                if (ret < 0)
+                    return ret;
+            }
+        }
+    }
+    return sent;
+}
+#elif FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/usbstor", sceUsbstorSendData);
+#endif
+
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/usbstor", sceUsbstorRecvData);
 #endif
 
@@ -394,11 +442,78 @@ s32 module_stop(void) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_00001758(u32 timeout)
+{
+    UsbStorReq *req = &((UsbStorCtx *)&D_000029F0)->sendReq;
+    UsbStorCtx *ctx;
+    u32 bits;
+    s32 ret;
+
+    if (req->retcode > 0)
+        return 0x80243102;
+    ctx = (UsbStorCtx *)&D_000029F0;
+    if (ctx->flags & 2)
+        return 0x80243109;
+    sceKernelDcacheWritebackRange(req->data, ((req->size - 1) | 0x3F) + 1);
+    ret = sceUsbbdReqSend(req);
+    if (ret < 0)
+        return ret;
+    ret = sceKernelWaitEventFlag(ctx->evf, 0x500, 0x21, &bits, &timeout);
+    req->size = 0;
+    if ((bits & 0x400) || req->retcode < 0)
+        goto err;
+    if (ret != 0) {
+        if (ret == (s32)0x800201A8) {
+            func_00002208(1);
+            ctx->errFlags |= 1;
+            return 0x80243108;
+        }
+err:
+        ctx->errFlags |= 2;
+        return 0x80243109;
+    }
+    return req->recvsize;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usbstor", func_00001758);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00001908(u32 timeout)
+{
+    UsbStorReq *req = &((UsbStorCtx *)&D_000029F0)->recvReq;
+    UsbStorCtx *ctx;
+    u32 bits;
+    s32 ret;
+
+    if (req->retcode > 0)
+        return 0x80243102;
+    ctx = (UsbStorCtx *)&D_000029F0;
+    if (ctx->flags & 2)
+        return 0x80243109;
+    sceKernelDcacheInvalidateRange(req->data, ((req->size - 1) | 0x3F) + 1);
+    ret = sceUsbbdReqRecv(req);
+    if (ret < 0)
+        return ret;
+    ret = sceKernelWaitEventFlag(ctx->evf, 0xA00, 0x21, &bits, &timeout);
+    if ((bits & 0x800) || req->retcode < 0)
+        goto err;
+    if (ret != 0) {
+        if (ret == (s32)0x800201A8) {
+            func_00002208(2);
+            ctx->errFlags |= 1;
+            return 0x80243108;
+        }
+err:
+        ctx->errFlags |= 2;
+        return 0x80243109;
+    }
+    return req->recvsize;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstor", func_00001908);
+#endif
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/usbstor", func_00001A0C);
