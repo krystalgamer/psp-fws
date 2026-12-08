@@ -6488,7 +6488,48 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000E1DC);
 INCLUDE_ASM("nonmatchings/lfatfs", func_00009BF4);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 100
+s32 LFlashUmount(LFlashDev *dev) {
+    u32 i;
+    LFlashSegment *seg;
+
+    func_00008C9C(dev);
+    if (dev->unk1B4 != 0) {
+        dev->unk1B4--;
+        if (dev->unk1B4 != 0) {
+            Kprintf("lflash.c:%s:skip Umount operation %d\n", "LFlashUmount", dev->unk1B4);
+            return 0;
+        }
+    }
+    for (seg = dev->segments, i = 0; i < dev->nSegments; i++, seg++) {
+        if (seg->lpTable != NULL) {
+            sceKernelFreeHeapMemory(D_0000EED0.heapId, seg->lpTable);
+            seg->lpTable = NULL;
+        }
+    }
+    if (*(void **)((u8 *)dev + 0x1C4) != NULL) {
+        sceKernelFreeHeapMemory(D_0000D984, *(void **)((u8 *)dev + 0x1C4));
+        *(void **)((u8 *)dev + 0x1C4) = NULL;
+    }
+    if (*(void **)((u8 *)dev + 0x1C0) != NULL) {
+        sceKernelFreeHeapMemory(D_0000D984, *(void **)((u8 *)dev + 0x1C0));
+        *(void **)((u8 *)dev + 0x1C0) = NULL;
+    }
+    if (*(void **)((u8 *)dev + 0x1BC) != NULL) {
+        sceKernelFreeHeapMemory(D_0000D984, *(void **)((u8 *)dev + 0x1BC));
+        *(void **)((u8 *)dev + 0x1BC) = NULL;
+    }
+    if (dev->blockBuf != NULL) {
+        sceKernelFreeHeapMemory(D_0000D984, dev->blockBuf);
+        dev->blockBuf = NULL;
+    }
+    if (dev->segments != NULL) {
+        sceKernelFreeHeapMemory(D_0000D984, dev->segments);
+        dev->segments = NULL;
+    }
+    return 0;
+}
+#elif FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/lfatfs", LFlashUmount);
 #endif
 
