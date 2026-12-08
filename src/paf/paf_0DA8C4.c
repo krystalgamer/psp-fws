@@ -1864,7 +1864,43 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DE73C);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DE780);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000DFEEC(void *, float);
+struct Ev_DE7CC {
+    s32 f0;
+    u16 type4;
+    u16 pad6;
+    u32 key8;
+};
+struct Obj_DE7CC : public paf::PhHandler {
+    u8 pad_o[0x324 - sizeof(paf::PhHandler)];
+    float f324;
+    u8 pad328[0x10];
+    float f338;
+    float f33C;
+    float f340;
+};
+extern "C" s32 func_000DE7CC(Obj_DE7CC *self, Ev_DE7CC *ev) {
+    self->paf::PhHandler::HandleKeycodeEvent((paf::PhEvent *)ev);
+    if (ev->type4 == 0x11) {
+        u32 key = ev->key8;
+        switch (key & 0xFF) {
+        case 1:
+            if (self->f340 > 0.0f) func_000DFEEC(self, self->f340 - 12.0f);
+            break;
+        case 2:
+            if (self->f340 < self->f338 - self->f324) func_000DFEEC(self, self->f340 + 12.0f);
+            break;
+        case 0x1B:
+            if (((key >> 8) & 0x80) == 0) self->DoCallBack(0x80001, (paf::PhEvent *)ev);
+            break;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DE7CC);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_000DE91C(char *t, s32 ***c);
@@ -2222,7 +2258,47 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00086428);
 #endif
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_000E1188(char *self, char *p);
+extern "C" void func_000EF900(void *, float, float, s32);
+struct Obj_DFEEC {
+    u8 pad0[0x324];
+    float f324;
+    u8 pad328[8];
+    u8 flag330;
+    u8 pad331;
+    u8 flag332;
+    u8 pad333;
+    s32 pad334;
+    float f338;
+    float f33C;
+    float f340;
+    float f344;
+    float f348;
+    u8 pad34C[0x10];
+    void *bar35C;
+};
+extern "C" s32 func_000DFEEC(void *self_, float y) {
+    Obj_DFEEC *self = (Obj_DFEEC *)self_;
+    if (self->flag330 == 0) return -1;
+    if (y < 6.0f) {
+        y = 0.0f;
+    } else if (self->f338 - self->f324 - 6.0f < y) {
+        y = self->f338 - self->f324;
+    }
+    self->f348 = y;
+    self->f340 = y;
+    self->flag332 = 1;
+    self->f344 = self->f33C;
+    scePaf_DDA68BE8(self, 0x1000009, 200.0f, 0.0f, 0, (void *)func_000E1188, 0);
+    if (self->bar35C != 0) {
+        func_000EF900(self->bar35C, y, 200.0f, 0);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DFEEC);
+#endif
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf10PhInfoList15SetShadowRenderEPNS_9PhSRenderE);

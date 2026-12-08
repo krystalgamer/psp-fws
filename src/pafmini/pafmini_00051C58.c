@@ -2932,7 +2932,43 @@ Class_000D8450::~Class_000D8450() {
     func_00073454((s32) ((u8 *) (u8 *) this + 0x360));
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00059350(void *, float);
+struct Ev_57C30 {
+    s32 f0;
+    u16 type4;
+    u16 pad6;
+    u32 key8;
+};
+struct Obj_57C30 : public paf::PhHandler {
+    u8 pad_o[0x324 - sizeof(paf::PhHandler)];
+    float f324;
+    u8 pad328[0x10];
+    float f338;
+    float f33C;
+    float f340;
+};
+extern "C" s32 func_00057C30(Obj_57C30 *self, Ev_57C30 *ev) {
+    self->paf::PhHandler::HandleKeycodeEvent((paf::PhEvent *)ev);
+    if (ev->type4 == 0x11) {
+        u32 key = ev->key8;
+        switch (key & 0xFF) {
+        case 1:
+            if (self->f340 > 0.0f) func_00059350(self, self->f340 - 12.0f);
+            break;
+        case 2:
+            if (self->f340 < self->f338 - self->f324) func_00059350(self, self->f340 + 12.0f);
+            break;
+        case 0x1B:
+            if (((key >> 8) & 0x80) == 0) self->DoCallBack(0x80001, (paf::PhEvent *)ev);
+            break;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00057C30);
+#endif
 
 extern "C" void func_00057D80(char *t, s32 ***c);
 
@@ -3246,7 +3282,47 @@ s32 func_0007236C(Obj_7236C *self, float val) {
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0007236C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0005A5EC(char *self, char *p);
+extern "C" void func_000679A4(void *, float, float, s32);
+struct Obj_59350 {
+    u8 pad0[0x324];
+    float f324;
+    u8 pad328[8];
+    u8 flag330;
+    u8 pad331;
+    u8 flag332;
+    u8 pad333;
+    s32 pad334;
+    float f338;
+    float f33C;
+    float f340;
+    float f344;
+    float f348;
+    u8 pad34C[0x10];
+    void *bar35C;
+};
+extern "C" s32 func_00059350(void *self_, float y) {
+    Obj_59350 *self = (Obj_59350 *)self_;
+    if (self->flag330 == 0) return -1;
+    if (y < 6.0f) {
+        y = 0.0f;
+    } else if (self->f338 - self->f324 - 6.0f < y) {
+        y = self->f338 - self->f324;
+    }
+    self->f348 = y;
+    self->f340 = y;
+    self->flag332 = 1;
+    self->f344 = self->f33C;
+    scePaf_DDA68BE8(self, 0x1000009, 200.0f, 0.0f, 0, (void *)func_0005A5EC, 0);
+    if (self->bar35C != 0) {
+        func_000679A4(self->bar35C, y, 200.0f, 0);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00059350);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00059600);
 
