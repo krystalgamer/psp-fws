@@ -298,7 +298,30 @@ s32 func_00019E2C(s32 arg0) {
     return D_0004E4DC;
 }
 
+#if FW_VERSION == 100
+struct MsvObj19E38 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    u32 flags;
+};
+struct MsvEv19E38 {
+    u8 pad0[0x1C];
+    s32 unk1C;
+};
+extern "C" void func_00019E38(paf::PhWidget *, paf::PhTimer *timer, int id, void *) {
+    if (((MsvEv19E38 *) timer)->unk1C != 2) return;
+    if (D_0004E4DC == 0) return;
+    if (id == 0x300000A) {
+        ((MsvObj19E38 *) D_0004E4DC)->flags |= 2;
+        ((MsvObj19E38 *) D_0004E4DC)->v6();
+    } else if (id == 0x300000B) {
+        ((MsvObj19E38 *) D_0004E4DC)->flags |= 8;
+        ((MsvObj19E38 *) D_0004E4DC)->v7();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00019E38);
+#endif
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00063EB0);
 
