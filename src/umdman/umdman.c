@@ -1199,7 +1199,45 @@ INCLUDE_ASM("nonmatchings/umdman", func_000028D0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/umdman", func_00002294);
+s32 func_00002294(void) {
+    SceUmdDrive *drive;
+    SceUID evf;
+    s32 ret;
+
+    if (func_00001968() == 0) {
+        sceAtaClearDriveStat(0, 0x10);
+        sceAtaSetDriveStat(0, 0x40);
+        drive = sceUmdManStart(0);
+        sceAtaScanDevice(drive->ataDrive);
+        sceAtaSelectDevice(*(s8 *)drive->ataDrive);
+        sceAta_driver_C144826E(sceUmdManRandTranslationReply);
+    }
+    drive = sceUmdManGetUmdDrive(0);
+    if (drive == NULL) {
+        return 0x80010016;
+    }
+    evf = sceUmd_0F7E578A();
+    sceKernelSetEventFlag(evf, 0x100000);
+    for (;;) {
+        sceUmdManSPKStopCmd();
+        if (sceKernelPollSema(drive->semaId, 1) == 0) {
+            break;
+        }
+        sceKernelDelayThread(1000);
+    }
+    sceKernelClearEventFlag(evf, ~0x100000);
+    sceKernelSignalSema(drive->semaId, 1);
+    func_000016C8(0xFC, drive);
+    sceUmdManPowerOnOff(0, 0);
+    sceUmdDisableUMDDetectIntr();
+    do {
+        ret = sceKernelPollSema(drive->semaId, 1);
+        if (ret != 0) {
+            sceKernelDelayThread(1000);
+        }
+    } while (ret != 0);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/umdman", func_000023D0);
 #endif
@@ -9459,7 +9497,42 @@ INCLUDE_ASM("nonmatchings/umdman", func_00009814);
 INCLUDE_ASM("nonmatchings/umdman", func_00009A68);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 151
+#if FW_VERSION == 100
+s32 sceUmdMan_driver_F4AFF62D(SceUmdDrive *drive, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+    SceUmdModCmd cmd;
+    u8 buf[0x20];
+    s32 ret;
+
+    if (drive == NULL) {
+        return 0x80010016;
+    }
+    cmd.flags = 8;
+    cmd.page = 0x1A;
+    if (drive->ataDrive->unk8 == 0xB0) {
+        cmd.len = 0x1C;
+    } else {
+        cmd.len = 0x14;
+    }
+    while (sceUmdExecModSenseCmd(drive, &cmd, buf) != 0)
+        ;
+    ret = func_00009FF4(drive->ataDrive->unk8, a1, a2, a3, a4, buf);
+    if (ret != 0) {
+        return ret;
+    }
+    cmd.flags = (a5 & 1) | 0x10;
+    if (drive->ataDrive->unk8 == 0xB0) {
+        cmd.len = 0x1C;
+    } else {
+        cmd.len = 0x14;
+    }
+    for (;;) {
+        if (sceUmdExecModSelectCmd(drive, &cmd, buf) == 0) {
+            return 0;
+        }
+        sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+    }
+}
+#elif FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/umdman", sceUmdMan_driver_F4AFF62D);
 #endif
 
