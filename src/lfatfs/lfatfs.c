@@ -5220,7 +5220,28 @@ INCLUDE_ASM("nonmatchings/lfatfs", LFlashBlockBufferWritePage);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 100
+static inline void *lflashAlloc(u32 size) {
+    void *p = sceKernelAllocHeapMemory(D_0000EED0.heapId, size);
+    if (p == NULL) {
+        lflashAssert(0, D_0000C56C, D_0000D8C0, 0x1CA);
+    }
+    return p;
+}
+
+s32 test_open(LFlashDev *dev) {
+    dev->cacheLbn = 0xFFFF;
+    dev->cachePbn = 0xFFFF;
+    dev->segments = lflashAlloc(dev->nSegments * sizeof(LFlashSegment));
+    dev->blockBuf = lflashAlloc(dev->blockSize);
+    dev->spareBuf = lflashAlloc(dev->pagesPerBlock * 12);
+    dev->pageBuf = lflashAlloc(dev->pageSize);
+    dev->pageSpareBuf = lflashAlloc(12);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", test_open);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
