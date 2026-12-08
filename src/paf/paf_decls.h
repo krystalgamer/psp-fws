@@ -10204,13 +10204,25 @@ M2C_UNK func_0010259C(...);
 s32 func_001025B0(void *arg0);
 s32 func_00102650(void *arg0);
 s32 func_001026B4(s32, s32);
+#if FW_VERSION == 100
+void func_00102B34(void *arg0, void *arg1, u32 arg2);
+#else
 void func_00102B34(s32 arg0);
+#endif
 M2C_UNK func_00102B50(s32);
+#if FW_VERSION == 100
+s32 func_00102CFC(void *self, void *a1, u32 idx);
+#else
 M2C_UNK func_00102CFC(s32);
+#endif
 s32 func_00102D34(void *arg0);
 M2C_UNK func_00102D38(s32);
 s32 func_00102E2C(void *arg0);
+#if FW_VERSION == 100
+s32 func_00102FCC(void *self, void *a1, u32 idx);
+#else
 M2C_UNK func_00102FCC(s32);
+#endif
 M2C_UNK func_00103008(s32);
 s32 func_0010308C(s32 arg0);
 void func_0010308C_v152(void *arg0, s32 arg1, s32 arg2, s32 arg3);

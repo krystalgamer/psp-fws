@@ -470,7 +470,42 @@ void func_00047288(struct Unk_func_00047288_0 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_00047290);
 
+#if FW_VERSION == 100
+struct Cfg_473D0 {
+    u8 pad[0x64];
+    float unk64;
+};
+struct Vec_473D0 {
+    paf::PhWidget **data;
+    s32 size;
+};
+struct Obj_473D0 {
+    u8 pad0[0x80];
+    s32 unk80;
+    paf::PhWidget *unk84;
+    paf::PhWidget *unk88;
+    u8 pad8C[0x3C];
+    Vec_473D0 vecC8;
+    u8 padD0[0x1C];
+    Cfg_473D0 *unkEC;
+};
+extern "C" void func_000473D0(void *self_v) {
+    Obj_473D0 *self = (Obj_473D0 *) self_v;
+    if (self->unk80 == 0) return;
+    if (self->unk84 != 0) {
+        self->unk84->HideFade(self->unkEC->unk64, true, 0);
+    }
+    if (self->unk88 != 0) {
+        self->unk88->HideFade(self->unkEC->unk64, true, 0);
+    }
+    Vec_473D0 *v = &self->vecC8;
+    for (s32 i = 0; i < v->size; i++) {
+        (*(paf::PhWidget **) ((u8 *) self->vecC8.data + (i << 2)))->HideFade(self->unkEC->unk64, true, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_000473D0);
+#endif
 
 int paf::MessageBox::HideDelete() {
     s32 p = *(s32 *) ((u8 *) this + 0x90);
@@ -862,7 +897,31 @@ extern "C" void func_000487AC_s92() {
 extern "C" void func_000487D0(float x);
 extern "C" void func_000487D0(float x) { ((void(*)(void))func_0004874C)(); func_00048754(x); func_000487AC(x); }
 
+#if FW_VERSION == 100
+struct Dtor_48804 { virtual ~Dtor_48804(); };
+extern void *D_000E1F38;
+extern Dtor_48804 *D_000E1F3C;
+extern void *D_000E1F40;
+extern "C" s32 func_000493D4(void);
+
+extern "C" void func_00048804(void) {
+    ((void (*)(s32)) func_0003EAF8)(D_000E1F34);
+    delete (Dtor_48804 *) D_000E1F34;
+    D_000E1F34 = 0;
+    if (D_000E1F38 != 0) {
+        sce_paf_private_free(D_000E1F38);
+    }
+    func_000493D4();
+    delete D_000E1F3C;
+    D_000E1F3C = 0;
+    if (D_000E1F40 != 0) {
+        sce_paf_private_free(D_000E1F40);
+        D_000E1F40 = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_00048804);
+#endif
 
 void func_0005FAC4(void) {
     func_00051570();

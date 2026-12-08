@@ -636,19 +636,43 @@ extern "C" s32 func_00102AE0(s32 a, s32 b, s32 c) {
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102AE0);
 #endif
 
+#if FW_VERSION == 100
+void func_00102B34(void *arg0, void *arg1, u32 arg2) {
+    func_00102CFC(arg0, arg1, arg2);
+}
+#else
 void func_00102B34(s32 arg0) {
     func_00102CFC(arg0);
 }
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102B50);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00102CFC(void *self, void *a1, u32 idx) {
+    if (idx < 0x20) {
+        func_0000C8BC((s32) a1, *(s32 *) ((u8 *) self + (idx << 2) + 0x28));
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102CFC);
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_101AC0", D_0019BD60);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102D38);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00102FCC(void *self, void *a1, u32 idx) {
+    if (idx < 0x20) {
+        func_0000C8BC((s32) a1, *(s32 *) ((u8 *) self + (idx << 2) + 0xA8));
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102FCC);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0015215C(s32, s32);

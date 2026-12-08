@@ -483,7 +483,42 @@ void func_000CB988(struct Unk_func_000CB988_0 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000CB990);
 
+#if FW_VERSION == 100
+struct Cfg_CBAD0 {
+    u8 pad[0x64];
+    float unk64;
+};
+struct Vec_CBAD0 {
+    paf::PhWidget **data;
+    s32 size;
+};
+struct Obj_CBAD0 {
+    u8 pad0[0x80];
+    s32 unk80;
+    paf::PhWidget *unk84;
+    paf::PhWidget *unk88;
+    u8 pad8C[0x3C];
+    Vec_CBAD0 vecC8;
+    u8 padD0[0x1C];
+    Cfg_CBAD0 *unkEC;
+};
+extern "C" void func_000CBAD0(void *self_v) {
+    Obj_CBAD0 *self = (Obj_CBAD0 *) self_v;
+    if (self->unk80 == 0) return;
+    if (self->unk84 != 0) {
+        self->unk84->HideFade(self->unkEC->unk64, true, 0);
+    }
+    if (self->unk88 != 0) {
+        self->unk88->HideFade(self->unkEC->unk64, true, 0);
+    }
+    Vec_CBAD0 *v = &self->vecC8;
+    for (s32 i = 0; i < v->size; i++) {
+        (*(paf::PhWidget **) ((u8 *) self->vecC8.data + (i << 2)))->HideFade(self->unkEC->unk64, true, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000CBAD0);
+#endif
 
 int paf::MessageBox::HideDelete() {
     s32 p = *(s32 *) ((u8 *) this + 0x90);
@@ -871,7 +906,31 @@ void func_000CCEEC(float) __asm__("func_000CCEEC");
 extern "C" void func_000CCF10(float f);
 void func_000CCF10(float f) { func_000CCE8C(f); func_000CCE94(f); func_000CCEEC(f); }
 
+#if FW_VERSION == 100
+struct Dtor_CCF44 { virtual ~Dtor_CCF44(); };
+extern void *D_001A5BB0;
+extern Dtor_CCF44 *D_001A5BB4;
+extern void *D_001A5BB8;
+extern "C" s32 func_000CDB14(void);
+
+extern "C" void func_000CCF44(void) {
+    ((void (*)(s32)) func_000C31F4)(D_001A5BAC);
+    delete (Dtor_CCF44 *) D_001A5BAC;
+    D_001A5BAC = 0;
+    if (D_001A5BB0 != 0) {
+        sce_paf_private_free(D_001A5BB0);
+    }
+    func_000CDB14();
+    delete D_001A5BB4;
+    D_001A5BB4 = 0;
+    if (D_001A5BB8 != 0) {
+        sce_paf_private_free(D_001A5BB8);
+        D_001A5BB8 = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000CCF44);
+#endif
 
 extern "C" void func_000D5CB0();
 extern "C" void func_00073B80(void);
