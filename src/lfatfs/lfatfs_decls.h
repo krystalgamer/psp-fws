@@ -730,4 +730,10 @@ char *strrchr(const char *s, s32 c);
 s32 test_close(void);
 s32 ufat_dopen(s32, s32);
 
+#if FW_VERSION == 100
+s32 func_000033EC(UFatUnit *unit, s32 a1, s32 a2, void *buf, s32 size);
+u8 *func_000065DC(void);
+s32 func_00005BE4(UFatUnit *unit, s32 a1, s32 a2, void *buf, s32 size);
+#endif
+
 #endif
