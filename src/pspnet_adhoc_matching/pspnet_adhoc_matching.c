@@ -37,7 +37,87 @@ int sceNetAdhocMatchingInit(u32 poolsize)
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingInit);
 #endif
 
+#if FW_VERSION == 100
+typedef struct AmCtxCreate {
+    u8 pad0[0xC];
+    s32 mode;
+    s32 maxPeers;
+    u16 port;
+    u16 pad16;
+    s32 bufSize;
+    void *rxBuf;
+    u32 helloDelay;
+    u32 pingDelay;
+    s32 initCount;
+    u32 msgDelay;
+    void (*callback)(s32, s32, u8 *, s32, void *);
+    u8 pad34[0x38];
+    void *peers;
+} AmCtxCreate;
+
+s32 sceNetAdhocMatchingCreate(s32 mode, s32 maxpeers, u16 port, s32 bufsize, u32 hellodelay, u32 pingdelay, s32 initcount, u32 msgdelay, void (*callback)(s32, s32, u8 *, s32, void *))
+{
+    s32 lock;
+    s32 ret;
+    s32 id;
+    AmCtxCreate *ctx;
+
+    if (D_00003400 == 0)
+        return 0x80410813;
+    lock = _sce_pspnet_pmp_lock();
+    if ((u32)(mode - 1) >= 3) {
+        ret = 0x80410801;
+        goto unlock;
+    }
+    if ((u32)(maxpeers - 2) >= 15) {
+        ret = 0x80410803;
+        goto unlock;
+    }
+    if (bufsize < maxpeers * 6 + 4) {
+        ret = 0x80410804;
+        goto unlock;
+    }
+    if ((mode == 1 || mode == 3) && (hellodelay == 0 || pingdelay == 0)) {
+        ret = 0x80410806;
+        goto unlock;
+    }
+    if (initcount < 0 || msgdelay == 0) {
+        ret = 0x80410806;
+        goto unlock;
+    }
+    id = func_00002858(port);
+    if (id < 0) {
+        ret = id;
+        goto unlock;
+    }
+    ctx = (AmCtxCreate *)_sce_pspnet_pmp_get_ctx(id);
+    ctx->mode = mode;
+    if (mode == 1)
+        ctx->maxPeers = maxpeers;
+    else
+        ctx->maxPeers = 2;
+    ctx->port = port;
+    ctx->bufSize = bufsize;
+    ctx->rxBuf = (void *)func_00003104(bufsize);
+    if (ctx->rxBuf == NULL) {
+        func_00003388(ctx);
+        ret = 0x80410809;
+        goto unlock;
+    }
+    ctx->pingDelay = pingdelay;
+    ctx->initCount = initcount;
+    ctx->msgDelay = msgdelay;
+    ctx->callback = callback;
+    ctx->peers = NULL;
+    ctx->helloDelay = hellodelay;
+    ret = id;
+unlock:
+    _sce_pspnet_pmp_unlock(lock);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingCreate);
+#endif
 
 #if FW_VERSION < 150
 typedef struct AmCtx {

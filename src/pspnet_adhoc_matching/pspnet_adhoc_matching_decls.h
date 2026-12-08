@@ -252,4 +252,10 @@ s32 sceNetAdhocSetSocketAlert(s32, s32);
 s32 sceNetFreeThreadinfo(u32);
 M2C_UNK sceNetMemset(void *, M2C_UNK, M2C_UNK);
 
+#if FW_VERSION == 100
+s32 func_00002858(u16 port);
+s32 func_00003104(u32 size);
+void func_00003388();
+#endif
+
 #endif
