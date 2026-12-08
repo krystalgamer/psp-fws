@@ -260,7 +260,51 @@ INCLUDE_RODATA("nonmatchings/usbstor", D_000024E0);
 INCLUDE_RODATA("nonmatchings/usbstor", D_00002510);
 #endif
 
+#if FW_VERSION == 100
+s32 sceUsbstor_internal_2CAFEFF1(UsbStorHandler *handler) {
+    u32 maxLun = 0;
+    s32 i;
+
+    if (ST->unk4 & 0x1000) {
+        return 0x80243106;
+    }
+    if (handler == NULL) {
+        return 0x80243103;
+    }
+    if (ST->numHandlers == 0) {
+        return 0x80243103;
+    }
+    for (i = 0; i < ST->numHandlers; i++) {
+        if (ST->handlers[i] == handler) {
+            s32 j;
+            for (j = i; j < ST->numHandlers - 1; j++) {
+                ST->handlers[j] = ST->handlers[j + 1];
+                if (ST->handlers[j]->lun != 0xFF) {
+                    u8 m = maxLun;
+                    if (m < ST->handlers[j]->lun) {
+                        m = ST->handlers[j]->lun;
+                    }
+                    maxLun = m;
+                }
+            }
+            ST->maxLun = maxLun;
+            ST->numHandlers--;
+            return 0;
+        }
+        if (ST->handlers[i]->lun != 0xFF) {
+            u8 m = maxLun;
+            if (m < ST->handlers[i]->lun) {
+                m = ST->handlers[i]->lun;
+            }
+            maxLun = m;
+        }
+    }
+    Kprintf("%serror - cannot find handler 0x%p\n", &D_00002724, handler);
+    return 0x80243105;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstor", sceUsbstor_internal_2CAFEFF1);
+#endif
 
 #if FW_VERSION < 152
 s32 sceUsbstorGetString(s32 id, u8 *buf, u32 size)
