@@ -1747,7 +1747,63 @@ extern "C" void func_00057048(char *a, char *b, void *c) {
     x57048b(c, &u);
 }
 
+#if FW_VERSION == 100
+struct Node_570B0 {
+    Node_570B0 *prev;
+    Node_570B0 *next;
+    u8 val[4];
+};
+struct Iter_570B0 {
+    Node_570B0 *node;
+    Iter_570B0(Node_570B0 *n) : node(n) {}
+    Iter_570B0(Iter_570B0 const &o) : node(o.node) {}
+};
+struct Obj_570B0 {
+    u8 pad0[0x460];
+    Node_570B0 *list_head;
+    s32 list_cnt;
+    s32 pad468;
+    Node_570B0 *unk46C;
+    u8 unk470[4];
+};
+
+struct Lsq_0005758C;
+struct It_7618;
+struct Ls_7618;
+extern "C" void func_0005758C(Lsq_0005758C *l, void *x);
+extern "C" It_7618 *func_00057618(It_7618 *out, Ls_7618 *l, It_7618 *pos, void *x);
+
+extern "C" void func_000570B0(char *self_v, s32 w_v, char *q) {
+    Obj_570B0 *self = (Obj_570B0 *) self_v;
+    paf::PhWidget *w = (paf::PhWidget *) w_v;
+    s32 t = *(s32 *) ((u8 *) w + 0x1F0);
+    if (t != 0) {
+        if (t == 3) {
+            func_0005758C((Lsq_0005758C *) &self->list_head, self->unk470);
+            q = (char *) self->list_head->prev->val;
+        } else if (t == 4) {
+            Iter_570B0 it = ((Iter_570B0 (*)(void *, Iter_570B0 const &, void *)) func_00057618)(&self->list_head, Iter_570B0(self->unk46C), self->unk470);
+            q = (char *) it.node->val;
+        }
+    }
+    if (*((u8 *) w + 0x1FE) != 0 && *((u8 *) w + 0x1FD) != 0) {
+        func_00057048((char *) self, (char *) w, q);
+    }
+    if (*((u8 *) w + 0x1FF) != 0) {
+        s32 n = *(s32 *) ((u8 *) w + 0x1DC);
+        if (n == 0) goto out;
+        for (s32 i = 0; i < n; i++) {
+            func_000570B0((char *) self, (s32) w->GetChild(i), q);
+        }
+    }
+    if (*((u8 *) w + 0x1FE) != 0 && *((u8 *) w + 0x1FD) == 0) {
+        func_00057048((char *) self, (char *) w, q);
+    }
+out:;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000570B0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000571F4);
 
@@ -2501,7 +2557,81 @@ extern "C" s32 func_000705F8(s32 self_v, s32 dir) {
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000705F8);
 #endif
 
+#if FW_VERSION == 100
+struct W_706E4 {
+    void **vt;
+    u8 pad[0x340];
+    s32 unk344;
+};
+struct Obj_706E4 {
+    u8 pad0[0x330];
+    s32 unk330;
+    void *unk334;
+    s32 unk338[8];
+    s32 unk358;
+    s32 unk35C;
+    u8 pad360[0x1C];
+    u16 unk37C;
+    u8 unk37E;
+    u8 unk37F;
+    u8 unk380;
+    u8 unk381;
+    u8 unk382;
+    u8 pad383[0x45];
+    W_706E4 *unk3C8;
+    u8 pad3CC[0x10];
+    W_706E4 *unk3DC[6];
+    W_706E4 *unk3F4;
+};
+
+extern "C" s32 func_000706E4(void *self_v, s32 mode) {
+    Obj_706E4 *self = (Obj_706E4 *) self_v;
+    if (self->unk330 == 0) return -1;
+    paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+    switch (mode) {
+    case 1: {
+        if (self->unk35C != 0) return -1;
+        self->unk35C = 1;
+        ((paf::PhHandler *) self)->DoCallBack(0x80000, &ev);
+        self->unk334 = 0;
+        W_706E4 *w = self->unk3DC[self->unk338[(s32) self->unk334]];
+        return ((s32 (*)(W_706E4 *, s32, s32)) w->vt[0xB8 / 4])(w, 0, 0);
+    }
+    case 0: {
+        if (self->unk35C == 0) return -1;
+        self->unk35C = 0;
+        { s32 t = self->unk3DC[0]->unk344; self->unk37C = t; }
+        { s32 t = self->unk3DC[1]->unk344; self->unk37E = t; }
+        { s32 t = self->unk3DC[2]->unk344; self->unk37F = t; }
+        { s32 t = self->unk3DC[3]->unk344; self->unk380 = t; }
+        { s32 t = self->unk3DC[4]->unk344; self->unk381 = t; }
+        { s32 t = self->unk3DC[5]->unk344; self->unk382 = t; }
+        if (self->unk358 == 2) {
+            if (self->unk380 == 12) self->unk380 = 0;
+            if (self->unk3F4->unk344 == 0) self->unk380 += 12;
+        }
+        ((paf::PhHandler *) self)->DoCallBack(0x80001, &ev);
+        break;
+    }
+    case -1: {
+        if (self->unk35C == 0) return -1;
+        self->unk35C = 0;
+        ((paf::PhHandler *) self)->DoCallBack(0x80002, &ev);
+        break;
+    }
+    default:
+        return -1;
+    }
+    W_706E4 *w = self->unk3DC[self->unk338[(s32) self->unk334]];
+    ((void (*)(W_706E4 *, s32)) w->vt[0xBC / 4])(w, 1);
+    if (self->unk3C8 != 0) {
+        return ((s32 (*)(W_706E4 *, s32, s32)) self->unk3C8->vt[0xB8 / 4])(self->unk3C8, 0, 0);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000706E4);
+#endif
 
 #if FW_VERSION == 100
 struct Spin_708DC {
