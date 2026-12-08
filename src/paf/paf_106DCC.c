@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 -fno-merge-constants */
 #include "common.h"
 #include "paf_decls.h"
 
@@ -173,7 +174,37 @@ INCLUDE_RODATA("nonmatchings/paf_106DCC", D_00190814);
 INCLUDE_RODATA("nonmatchings/paf_106DCC", D_00190818);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_001096C4(void *, s32);
+extern "C" void func_0010A514(void *, s32);
+extern "C" void func_00109DAC(void *self) {
+    func_001096C4(self, 0x10002);
+    M2C_FIELD(self, s32 *, 0x1538) = 10;
+    func_0010A514(self, M2C_FIELD(self, s32 *, 0x1548) | M2C_FIELD(self, s32 *, 0x154C));
+    void *w = M2C_FIELD(self, void **, 0x280);
+    if (__builtin_expect(w != 0, 0)) {
+        ((void (*)(void *, s32, s32))func_000CE7E4)(w, 0x22, 0);
+        vec4 v;
+        v.x = 395.0f;
+        v.y = 0.0f;
+        v.z = 0.0f;
+        v.w = 1.0f;
+        ((void (*)(void *, s32, const vec4 *))func_000CE9D0)(M2C_FIELD(self, void **, 0x280), 0x12, &v);
+    }
+    void *w2 = M2C_FIELD(self, void **, 0x284);
+    if (__builtin_expect(w2 != 0, 0)) {
+        ((void (*)(void *, s32, s32))func_000CE7E4)(w2, 0x22, 0);
+        vec4 v;
+        v.x = 251.0f;
+        v.y = 0.0f;
+        v.z = 0.0f;
+        v.w = 1.0f;
+        ((void (*)(void *, s32, const vec4 *))func_000CE9D0)(M2C_FIELD(self, void **, 0x284), 0x12, &v);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00109DAC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00109E9C);
 

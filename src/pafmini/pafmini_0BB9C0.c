@@ -572,23 +572,32 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BD378);
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", Heap_QueryInfo);
 #elif FW_VERSION == 100
-struct MInfo_ED940 {
-    s32 f0, f4, f8, fC, f10, f14, f18, f1C, f20, f24, f28, f2C;
+struct MallInfo40 {
+    s32 arena;
+    s32 ordblks;
+    s32 smblks;
+    s32 hblks;
+    s32 hblkhd;
+    s32 usmblks;
+    s32 fsmblks;
+    s32 uordblks;
+    s32 fordblks;
+    s32 keepcost;
 };
-extern "C" void func_000EF08C(MInfo_ED940 *);
+extern "C" MallInfo40 func_000EF08C(void);
 s32 func_000ED940(int heap, int *out) {
-    MInfo_ED940 info;
+    MallInfo40 info;
     if (__builtin_expect(heap != 0, 1)) {
         D_0011390C = sceKernelSuspendDispatchThread();
         D_000E6040 = heap;
-        func_000EF08C(&info);
+        ((void (*)(MallInfo40 *))func_000EF08C)(&info);
         D_000E6040 = 0;
         D_000E6048 = 0;
         D_000E6044 = 0;
         ((void (*)(s32))sceKernelResumeDispatchThread)(D_0011390C);
     }
-    out[0] = info.f20;
-    out[1] = info.f4 + info.f8;
+    out[0] = info.fordblks;
+    out[1] = info.ordblks + info.smblks;
     return 1;
 }
 #else
@@ -854,17 +863,68 @@ INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000DF5AC);
 INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000DBE4C);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+struct DlmChunk {
+    u32 prev_size;
+    u32 size;
+    DlmChunk *fd;
+    DlmChunk *bk;
+};
+struct DlmState {
+    u32 max_fast;
+    u32 pad4;
+    DlmChunk *fastbins[10];
+    DlmChunk *top;
+    DlmChunk *last_remainder;
+    DlmChunk *bins[256];
+};
+extern "C" MallInfo40 func_000EF08C(void) {
+    DlmState *av = (DlmState *)D_000E6040;
+    if (av->top == 0) {
+        func_000BE184((s32)av);
+    }
+    DlmChunk *top = av->top;
+    u32 avail = top->size & ~3U;
+    u32 nblocks = 1;
+    u32 nfastblocks = 0;
+    u32 fastavail = 0;
+    for (u32 i = 0; i < 10; i++) {
+        for (DlmChunk *p = av->fastbins[i]; p != 0; p = p->fd) {
+            nfastblocks++;
+            fastavail += p->size & ~3U;
+        }
+    }
+    avail += fastavail;
+    for (s32 i = 1; i < 96; i++) {
+        DlmChunk *b = (DlmChunk *)((u8 *)av + 0x30 + i * 8);
+        for (DlmChunk *p = b->bk; p != b; p = p->bk) {
+            nblocks++;
+            avail += p->size & ~3U;
+        }
+    }
+    struct { MallInfo40 mi; } w;
+    w.mi.ordblks = nblocks;
+    w.mi.smblks = nfastblocks;
+    w.mi.fordblks = avail;
+    w.mi.uordblks = M2C_FIELD(av, u32 *, 0x36C) - avail;
+    w.mi.arena = M2C_FIELD(av, u32 *, 0x36C);
+    w.mi.hblks = M2C_FIELD(av, u32 *, 0x354);
+    w.mi.hblkhd = M2C_FIELD(av, u32 *, 0x368);
+    w.mi.fsmblks = fastavail;
+    w.mi.keepcost = top->size & ~3U;
+    w.mi.usmblks = M2C_FIELD(av, u32 *, 0x378);
+    return w.mi;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000EF08C);
 #endif
 
 #if FW_VERSION == 100
 extern "C" void func_000EF204(void) {
-    MInfo_ED940 mi;
-    func_000EF08C(&mi);
-    sce_paf_private_printf("max system bytes = %10lu\n", mi.f14);
-    sce_paf_private_printf("system bytes     = %10lu\n", mi.f0 + mi.f10);
-    sce_paf_private_printf("in use bytes     = %10lu\n", mi.f1C + mi.f10);
+    MallInfo40 mi = func_000EF08C();
+    sce_paf_private_printf("max system bytes = %10lu\n", mi.usmblks);
+    sce_paf_private_printf("system bytes     = %10lu\n", mi.arena + mi.hblkhd);
+    sce_paf_private_printf("in use bytes     = %10lu\n", mi.uordblks + mi.hblkhd);
 }
 #elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000EF204);

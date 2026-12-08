@@ -160,7 +160,37 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007B040);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007B4FC);
 
+#if FW_VERSION == 100
+extern "C" void func_0007B040(void *, s32);
+extern "C" void func_0007BE90(void *, s32);
+extern "C" void func_0007B728(void *self) {
+    func_0007B040(self, 0x10002);
+    M2C_FIELD(self, s32 *, 0x1538) = 10;
+    func_0007BE90(self, M2C_FIELD(self, s32 *, 0x1548) | M2C_FIELD(self, s32 *, 0x154C));
+    void *w = M2C_FIELD(self, void **, 0x280);
+    if (__builtin_expect(w != 0, 0)) {
+        ((void (*)(void *, s32, s32))func_0004A0A4)(w, 0x22, 0);
+        vec4 v;
+        v.x = 395.0f;
+        v.y = 0.0f;
+        v.z = 0.0f;
+        v.w = 1.0f;
+        ((void (*)(void *, s32, const vec4 *))func_0004A290)(M2C_FIELD(self, void **, 0x280), 0x12, &v);
+    }
+    void *w2 = M2C_FIELD(self, void **, 0x284);
+    if (__builtin_expect(w2 != 0, 0)) {
+        ((void (*)(void *, s32, s32))func_0004A0A4)(w2, 0x22, 0);
+        vec4 v;
+        v.x = 251.0f;
+        v.y = 0.0f;
+        v.z = 0.0f;
+        v.w = 1.0f;
+        ((void (*)(void *, s32, const vec4 *))func_0004A290)(M2C_FIELD(self, void **, 0x284), 0x12, &v);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007B728);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007B818);
 
