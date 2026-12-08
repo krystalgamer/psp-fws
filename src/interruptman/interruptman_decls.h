@@ -120,7 +120,27 @@ void IntrEnableLevels(s32 intrNum);
 s32 IntrIsEnabled(s32 intrNum);
 void IntrUpdateMask(void);
 void *QueryInterruptManCB(void);
+#if FW_VERSION == 100
+typedef struct PspIntrHandlerOptionParam {
+    s32 size;       /* 0x00 */
+    void *entry;    /* 0x04 */
+    u32 common;     /* 0x08 */
+    u32 gp;         /* 0x0C */
+    u16 intr_code;  /* 0x10 */
+    u16 sub_count;  /* 0x12 */
+    u16 intr_level; /* 0x14 */
+    u16 enabled;    /* 0x16 */
+    u32 calls;      /* 0x18 */
+    u32 field_1C;   /* 0x1C */
+    u64 total_clock; /* 0x20 */
+    u64 min_clock;   /* 0x28 */
+    u64 max_clock;   /* 0x30 */
+} PspIntrHandlerOptionParam;
+
+s32 QueryIntrHandlerInfo(s32 intr_code, s32 sub_intr_code, PspIntrHandlerOptionParam *data);
+#else
 s32 QueryIntrHandlerInfo(void);
+#endif
 void RegisterContextHooks(s32 arg0, s32 arg1);
 void RegisterSubIntrruptMonitor(s32 arg0, s32 arg1);
 void ReleaseContextHooks(void);
