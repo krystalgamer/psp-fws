@@ -1311,11 +1311,99 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006F34C);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006F560);
 
+#if FW_VERSION == 100
+extern "C" s32 func_0006F710(paf::PhXmList *self, u32 a1, s32 a2, s32 a3) {
+    s32 ret = 0;
+    s32 style = a1 & 0xFFFF;
+    if (style < 0x19) {
+        PafListIter<paf::PhXmItem *> it(self->items->next);
+        u32 hi = a1 >> 16;
+        if (hi == 0xFFFF) {
+            for (s32 i = 0; i < self->itemCount; i++) {
+                paf::PhXmItem *item = *(it++);
+                ret |= ((s32 (*)(void *, s32, s32, s32))(*(void ***)item)[0x7C / 4])(item, style, a2, a3);
+            }
+        } else {
+            s32 idx = self->ItemIndex(hi);
+            if (idx >= 0) {
+                PafListAdvance(it.node, idx);
+                paf::PhXmItem *item = *it;
+                ret = ((s32 (*)(void *, s32, s32, s32))(*(void ***)item)[0x7C / 4])(item, style, a2, a3);
+            } else {
+                ret = -1;
+            }
+        }
+    } else {
+        void *app = *(void **)((u8 *)self + 0x1E8);
+        ret = ((s32 (*)(void *, s32, s32, s32))(*(void ***)app)[0x40 / 4])(app, style, a2, a3);
+    }
+    return ret;
+}
+
+extern "C" s32 func_0006F874(paf::PhXmList *self, u32 a1, s32 a2, float a3) {
+    s32 ret = 0;
+    s32 style = a1 & 0xFFFF;
+    if (style < 0x19) {
+        PafListIter<paf::PhXmItem *> it(self->items->next);
+        u32 hi = a1 >> 16;
+        if (hi == 0xFFFF) {
+            for (s32 i = 0; i < self->itemCount; i++) {
+                paf::PhXmItem *item = *(it++);
+                ret |= ((s32 (*)(void *, s32, s32, float))(*(void ***)item)[0x80 / 4])(item, style, a2, a3);
+            }
+        } else {
+            s32 idx = self->ItemIndex(hi);
+            if (idx >= 0) {
+                PafListAdvance(it.node, idx);
+                paf::PhXmItem *item = *it;
+                ret = ((s32 (*)(void *, s32, s32, float))(*(void ***)item)[0x80 / 4])(item, style, a2, a3);
+            } else {
+                ret = -1;
+            }
+        }
+    } else if (style == 0x1A) {
+        void *app = *(void **)((u8 *)self + 0x1E8);
+        if (app != 0) {
+            ((void (*)(void *, s32, s32, float))(*(void ***)app)[0x44 / 4])(app, 0x1A, a2, a3);
+        }
+    }
+    return ret;
+}
+
+extern "C" s32 func_0006F9F0(paf::PhXmList *self, u32 a1, s32 a2, s32 a3) {
+    s32 ret = 0;
+    s32 style = a1 & 0xFFFF;
+    if (style < 0x19) {
+        PafListIter<paf::PhXmItem *> it(self->items->next);
+        u32 hi = a1 >> 16;
+        if (hi == 0xFFFF) {
+            for (s32 i = 0; i < self->itemCount; i++) {
+                paf::PhXmItem *item = *(it++);
+                ret |= ((s32 (*)(void *, s32, s32, s32))(*(void ***)item)[0x84 / 4])(item, style, a2, a3);
+            }
+        } else {
+            s32 idx = self->ItemIndex(hi);
+            if (idx >= 0) {
+                PafListAdvance(it.node, idx);
+                paf::PhXmItem *item = *it;
+                ret = ((s32 (*)(void *, s32, s32, s32))(*(void ***)item)[0x84 / 4])(item, style, a2, a3);
+            } else {
+                ret = -1;
+            }
+        }
+    } else {
+        void *app = *(void **)((u8 *)self + 0x1E8);
+        ret = ((s32 (*)(void *, s32, s32, s32))(*(void ***)app)[0x48 / 4])(app, style, a2, a3);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006F710);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006F874);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006F9F0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006FB54);
 
