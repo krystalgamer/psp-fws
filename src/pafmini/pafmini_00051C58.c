@@ -1344,9 +1344,35 @@ s32 func_00056520(void) {
     return D_000E1228;
 }
 
+#if FW_VERSION == 100
+struct Vec4_5652C {
+    float x, y, z, w;
+    Vec4_5652C(float a = 0.0f) { x = a; y = a; z = a; w = a; }
+};
+struct Sub_A7CC_S {
+    s32 f0;
+    Sub_A7CC_S(s32 a = 0);
+};
+class PhScreen_5652C {
+public:
+    virtual ~PhScreen_5652C();
+    u8 pad[0xC];
+    Vec4_5652C vec;
+    bool f20;
+    s32 f24, f28, f2C, f30;
+    Sub_A7CC_S f34;
+    s32 f38;
+    PhScreen_5652C();
+};
+PhScreen_5652C::PhScreen_5652C()
+    : vec(0.0f), f20(true), f24(0), f28(0), f2C(480), f30(272), f34(0), f38(2) {
+    func_0000AC60((s32) &f34, *(s32 *) func_00056FA8());
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005652C);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000565C0);
+#endif
 
 extern int D_000D82C0;
 extern "C" void func_00056654(int *r);

@@ -200,9 +200,35 @@ s32 func_000DAC60(void) {
     return D_001A47B8;
 }
 
+#if FW_VERSION == 100
+struct Vec4_5652C {
+    float x, y, z, w;
+    Vec4_5652C(float a = 0.0f) { x = a; y = a; z = a; w = a; }
+};
+struct Sub_A7CC_S {
+    s32 f0;
+    Sub_A7CC_S(s32 a = 0);
+};
+class PhScreen_5652C {
+public:
+    virtual ~PhScreen_5652C();
+    u8 pad[0xC];
+    Vec4_5652C vec;
+    bool f20;
+    s32 f24, f28, f2C, f30;
+    Sub_A7CC_S f34;
+    s32 f38;
+    PhScreen_5652C();
+};
+PhScreen_5652C::PhScreen_5652C()
+    : vec(0.0f), f20(true), f24(0), f28(0), f2C(480), f30(272), f34(0), f38(2) {
+    func_0000C8BC((s32) &f34, *((s32 *(*)(void)) func_0006B024)());
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DAC6C);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DAD00);
+#endif
 
 #if FW_VERSION == 100
 extern char vDAD94[] __asm__("D_00199E60");

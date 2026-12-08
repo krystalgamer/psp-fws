@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
 /* cflags: -O2 -ffunction-sections */
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -189,9 +190,82 @@ INCLUDE_RODATA("nonmatchings/paf_0EE3AC", D_0019AF20);
 
 INCLUDE_RODATA("nonmatchings/paf_0EE3AC", D_0019AF2C);
 
+#if FW_VERSION == 100
+extern "C" void func_000C3C88(void *);
+struct Vec4_Scene {
+    float x, y, z, w;
+    Vec4_Scene() {}
+    Vec4_Scene(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+    void Set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+};
+struct PhWidget_SceneBas {
+    virtual ~PhWidget_SceneBas();
+    u8 pad4[0x10];
+    u32 flags;
+    u8 pad18[0x1B4];
+    s32 unk1CC;
+    void *unk1D0;
+    u8 pad1D4[0x15C];
+    PhWidget_SceneBas(void *p, void *a);
+};
+struct Alloc_Scene550 {
+    u8 pad[4];
+    Alloc_Scene550() {}
+};
+struct Sub_Scene550 {
+    u8 pad[0x10];
+    Sub_Scene550(const Alloc_Scene550 &a = Alloc_Scene550());
+};
+struct SceneLight_T {
+    bool enabled;
+    u8 pad[3];
+    s32 type;
+    u8 pad8[8];
+    Vec4_Scene c10;
+    Vec4_Scene c20;
+    Vec4_Scene c30;
+    Vec4_Scene c40;
+    Vec4_Scene c50;
+    Vec4_Scene c60;
+    Vec4_Scene c70;
+};
+class PhScene_Ctor : public PhWidget_SceneBas {
+public:
+    s32 unk330;
+    s32 unk334;
+    u8 pad338[8];
+    Vec4_Scene ambient;
+    SceneLight_T lights[4];
+    Sub_Scene550 sub550;
+    PhScene_Ctor(void *p, void *a);
+};
+PhScene_Ctor::PhScene_Ctor(void *p, void *a)
+    : PhWidget_SceneBas((void *) D_001A53FC, 0), unk330(1), unk334(0), sub550() {
+    unk1D0 = this;
+    if (unk1CC != 0) {
+        ((void (*)(void *)) func_000C3C88)(this);
+    }
+    ambient = Vec4_Scene(0.25f, 0.25f, 0.25f, 1.0f);
+    lights[0].enabled = true;
+    lights[0].type = 0;
+    lights[0].c10.Set(1.0f, 1.0f, 1.0f, 1.0f);
+    lights[0].c20.Set(0.0f, 0.0f, 0.0f, 0.0f);
+    lights[0].c30.Set(0.0f, 0.0f, 0.0f, 0.0f);
+    lights[0].c40 = Vec4_Scene(0.0f, 1.0f, 0.0f, 1.0f);
+    lights[0].c50.Set(0.0f, 0.0f, 0.0f, 0.0f);
+    lights[0].c60.Set(0.0f, 0.0f, 0.0f, 0.0f);
+    lights[0].c70.Set(0.0f, 0.0f, 0.0f, 0.0f);
+    for (s32 i = 1; i < 4; i++) {
+        lights[i].enabled = false;
+        lights[i].type = 0;
+    }
+    flags |= 0x590;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EE994);
 
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", _ZN3paf7PhSceneC1EPNS_8PhWidgetEPNS_8PhAppearE);
+#endif
 
 #if FW_VERSION == 100
 extern char D_0019AF58[];
