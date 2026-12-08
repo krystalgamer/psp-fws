@@ -1291,7 +1291,42 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList12ReleaseLabelEii);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006ED54);
 
+#if FW_VERSION == 100
+extern "C" s32 func_0006EE30(paf::PhXmList *self, u32 a1, bool a2) {
+    s32 ret = 0;
+    s32 style = a1 & 0xFFFF;
+    if (style == 0x44) {
+        *((u8 *)self + 0x3A8) = a2;
+    } else if (style == 0x45) {
+        self->unk3A9 = a2;
+    } else if (style < 0x2F) {
+        ret = self->paf::PhWidget::SetStyle(style, style);
+    } else if (style < 0x3D) {
+        PafListIter<paf::PhXmItem *> it(self->items->next);
+        u32 hi = a1 >> 16;
+        if (hi == 0xFFFF) {
+            for (s32 i = 0; i < self->itemCount; i++) {
+                paf::PhXmItem *item = *(it++);
+                ret |= ((s32 (*)(void *, s32, bool))(*(void ***)item)[0x68 / 4])(item, style, a2);
+            }
+        } else {
+            s32 idx = self->ItemIndex(hi);
+            if (idx >= 0) {
+                PafListAdvance(it.node, idx);
+                paf::PhXmItem *item = *it;
+                ret = ((s32 (*)(void *, s32, bool))(*(void ***)item)[0x68 / 4])(item, style, a2);
+            } else {
+                ret = -1;
+            }
+        }
+    } else {
+        ret = -1;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006EE30);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006EFA8);
 
