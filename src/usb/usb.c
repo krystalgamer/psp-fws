@@ -730,7 +730,66 @@ s32 sceUsbbdReqRecv(SceUsbdDeviceReq *req) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 sceUsbbdReqCancel(SceUsbdDeviceReq *req) {
+    SceUsbdEndpoint *ep;
+    s32 epNum;
+    UsbbdEpRec *rec;
+    s32 intr;
+    SceUsbdDeviceReq *head;
+    SceUsbdDeviceReq *cur;
+    SceUsbdDeviceReq *prev;
+
+    if (req == NULL) {
+        return 0;
+    }
+    ep = req->endpoint;
+    if (ep == NULL) {
+        Kprintf(D_00009A20);
+        return 0x80243002;
+    }
+    epNum = ep->busEndpointNumber;
+    rec = &g_usbbd.eps[epNum];
+    intr = sceKernelCpuSuspendIntr();
+    cur = rec->head;
+    head = cur;
+    prev = cur;
+    while (cur != NULL) {
+        if (cur == req) {
+            break;
+        }
+        prev = cur;
+        cur = cur->next;
+    }
+    if (cur == NULL) {
+        sceKernelCpuResumeIntr(intr);
+        return 0;
+    }
+    if (head == cur) {
+        if (g_usbbd.actState == 0x200 && g_usbbd.cableState == 0x20 && g_usbbd.connState != 4) {
+            if (func_00004280(epNum, -1) != 0) {
+                sceKernelCpuResumeIntr(intr);
+                return 0x80243006;
+            }
+            func_00002808(rec, -1);
+        } else if (head != NULL) {
+            func_00002808(rec, -1);
+        }
+    } else {
+        cur->returnCode = -1;
+        prev->next = cur->next;
+        cur->endpoint->transmittedBytes += cur->transmittedBytes;
+        cur->next = NULL;
+        if (cur->onComplete != NULL) {
+            cur->onComplete(cur);
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/usb", sceUsbbdReqCancel);
+#endif
 
 #if FW_VERSION < 282
 s32 func_000026E8(s32 n) {
