@@ -196,11 +196,56 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000EFBEC);
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000EFF0C);
 
+#if FW_VERSION == 100
+extern "C" extern M2C_UNK D_0016EE58;
+struct RefObj_19B2A8 {
+    virtual ~RefObj_19B2A8();
+    s32 refCount;
+};
+struct RCPtr_19B2A8 {
+    RefObj_19B2A8 *ptr;
+    inline ~RCPtr_19B2A8() {
+        if (ptr != 0 && --ptr->refCount <= 0) {
+            delete ptr;
+        }
+    }
+};
+struct SPrimBase_19B2A8 {
+    virtual ~SPrimBase_19B2A8() {}
+    virtual void key_anchor();
+};
+struct PhSPrim_19B2A8 : public SPrimBase_19B2A8 {
+    u8 pad4[0x60];
+    RCPtr_19B2A8 tex;
+    u8 pad68[0x58];
+    virtual ~PhSPrim_19B2A8() {}
+    virtual void key_anchor();
+};
+struct SRender_19B2A8 {
+    void *vt;
+    u8 pad[0x10];
+    inline ~SRender_19B2A8() { vt = &D_0016EE58; }
+};
+class Class_0019B2A8_Dtor : public paf::PhWidget {
+public:
+    u8 pad[0x35C - sizeof(paf::PhWidget)];
+    SRender_19B2A8 sr;
+    PhSPrim_19B2A8 prim0;
+    PhSPrim_19B2A8 prim1;
+    PhSPrim_19B2A8 prim2;
+    PhSPrim_19B2A8 prim3;
+    virtual ~Class_0019B2A8_Dtor();
+    virtual void key_anchor();
+};
+Class_0019B2A8_Dtor::~Class_0019B2A8_Dtor() {
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN14Class_0019B2A8D2Ev);
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN14Class_0019B2A8D1Ev);
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN14Class_0019B2A8D0Ev);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_000F0684(u8 *self, u8 *ev) {
