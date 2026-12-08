@@ -3087,8 +3087,63 @@ extern "C" void func_000060A0(s32 err, SdAuto60A0 *o, s32 job, s32 res) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+struct SdInner_618C {
+    u8 pad[4];
+    u8 unk04;
+    u8 pad2[0x17];
+    u8 unk1C;
+};
+
+struct SdObj_618C {
+    u8 pad[0x14];
+    void *unk14;
+    u8 pad2[0xC];
+    SdInner_618C *unk24;
+};
+
+extern "C" s32 func_0000618C(void *arg0, s32 mode) {
+    SdObj_618C *self = (SdObj_618C *) arg0;
+    SdInner_618C *p = self->unk24;
+    s32 r;
+
+    if (!p->unk04) {
+        r = 0x80101001;
+    } else {
+        switch ((u32) mode) {
+        case 3:
+        case 5:
+        case 6:
+        case 7: {
+            u8 f = p->unk1C;
+            if ((f >> 2) & 1) {
+                r = 0x80101008;
+                break;
+            }
+            if ((f & 1) == 0) {
+                if ((f >> 1) & 1) {
+                    r = 0x80101009;
+                    break;
+                }
+            }
+        }
+        case 2:
+        case 4:
+            r = 0;
+            break;
+        default:
+            func_0000A570(self->unk14, 0x80103008, (s32) func_00001EC8);
+            r = 0;
+            break;
+        }
+    }
+    return r;
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000618C);
+#endif
+
+#if FW_VERSION < 150
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001FAB4);
 
