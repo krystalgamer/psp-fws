@@ -614,7 +614,32 @@ void sceSysconBatteryGetChargeTime(s32 arg0) {
     func_000038C4(0x72, arg0);
 }
 
+#if FW_VERSION == 100
+s32 func_000038C4(s32 cmd, void *ptr) {
+    SceSysconPacket pkt;
+    s32 ret;
+
+    pkt.tx[0] = cmd;
+    pkt.tx[1] = 2;
+    ret = sceSysconCmdExec(&pkt, 0);
+    if (ret < 0)
+        return ret;
+    if (pkt.rx[1] == 4) {
+        *(s32 *)ptr = (s8)pkt.rx[3];
+    } else if (pkt.rx[1] == 5) {
+        *(s32 *)ptr = (s16)(pkt.rx[3] | (pkt.rx[4] << 8));
+    } else if (pkt.rx[1] == 6) {
+        *(s32 *)ptr = ((s32)((pkt.rx[5] << 24) | (pkt.rx[4] << 16)) >> 8) | pkt.rx[3];
+    } else if (pkt.rx[1] == 7) {
+        *(s32 *)ptr = (pkt.rx[6] << 24) | (pkt.rx[5] << 16) | (pkt.rx[4] << 8) | pkt.rx[3];
+    } else {
+        return 0x80250001;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/syscon_1A08", func_000038C4);
+#endif
 #endif
 
 #if FW_VERSION < 201
