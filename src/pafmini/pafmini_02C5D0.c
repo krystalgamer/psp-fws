@@ -616,9 +616,37 @@ u16 *func_0002F084(u16 *d, u16 *s) {
     return r;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0002F0CC(const u16 *a, const u16 *b) {
+    s32 diff = *a - *b;
+    while (diff == 0) {
+        if (*a == 0 || *b == 0) {
+            break;
+        }
+        a++;
+        b++;
+        diff = *a - *b;
+    }
+    return diff;
+}
+
+extern "C" s32 func_0002F130(const char *a, const u16 *b) {
+    s32 diff = (u8) *a - *b;
+    while (diff == 0) {
+        if (*a == 0 || *b == 0) {
+            break;
+        }
+        a++;
+        b++;
+        diff = (u8) *a - *b;
+    }
+    return diff;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002F0CC);
 
 INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002F130);
+#endif
 
 extern "C" float func_0002F194(void) {
     return (float) sce_paf_private_rand() / 32767.0f;

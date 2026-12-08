@@ -609,9 +609,37 @@ u16 *func_00031DFC(u16 *d, u16 *s) {
     return r;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00031E44(const u16 *a, const u16 *b) {
+    s32 diff = *a - *b;
+    while (diff == 0) {
+        if (*a == 0 || *b == 0) {
+            break;
+        }
+        a++;
+        b++;
+        diff = *a - *b;
+    }
+    return diff;
+}
+
+extern "C" s32 func_00031EA8(const char *a, const u16 *b) {
+    s32 diff = (u8) *a - *b;
+    while (diff == 0) {
+        if (*a == 0 || *b == 0) {
+            break;
+        }
+        a++;
+        b++;
+        diff = (u8) *a - *b;
+    }
+    return diff;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02CCB4", func_00031E44);
 
 INCLUDE_ASM("nonmatchings/paf_02CCB4", func_00031EA8);
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_001705E8);
 
