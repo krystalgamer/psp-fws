@@ -304,6 +304,7 @@ void sceNetAdhocctlRequestSuspend(void);
 s32 sceNetAdhocctlTerm(void);
 M2C_UNK sceNetConfigDownInterface(M2C_UNK *);
 M2C_UNK sceNetConfigSetIfEventFlag(M2C_UNK *, M2C_UNK, M2C_UNK);
+u64 sceNetGetSystemClockUsec(void);
 M2C_UNK sceNetMemset(s32, M2C_UNK, M2C_UNK);
 s32 scePowerRequestSuspend(void);
 M2C_UNK sceWlanDevDetach();

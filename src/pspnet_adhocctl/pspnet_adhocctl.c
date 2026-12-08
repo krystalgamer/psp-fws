@@ -2221,7 +2221,44 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00004A10);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000052A8);
 #endif
 
+#if FW_VERSION == 100
+static inline s32 calc_rem_timeout(u32 limit, u64 start, u32 *out)
+{
+    if (limit == 0) {
+        *out = 0;
+        return 0;
+    }
+    {
+        u64 now = sceNetGetSystemClockUsec();
+        if (now - start >= (u64)limit)
+            return 0x80410B05;
+        *out = limit - (u32)(now - start);
+        return 0;
+    }
+}
+
+s32 func_00005640(void *ctx, u64 start, s32 sock, u8 *buf, s32 len)
+{
+    u32 timeout;
+    s32 recvLen;
+    s32 ret = 0;
+
+    while (len > 0) {
+        ret = calc_rem_timeout(M2C_FIELD(ctx, u32 *, 0xB4), start, &timeout);
+        if (ret < 0)
+            break;
+        recvLen = len;
+        ret = sceNetAdhocPtpRecv(sock, buf, &recvLen, timeout, 0);
+        if (ret < 0)
+            break;
+        len -= recvLen;
+        buf += recvLen;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00005640);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00004EC0);

@@ -119,7 +119,40 @@ INCLUDE_RODATA("nonmatchings/libupdown", D_00002ADC);
 INCLUDE_RODATA("nonmatchings/libupdown", D_00002B00);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_000002A0(const char *line, u32 len, u8 dest)
+{
+    char head[16];
+    char target[16];
+    char hex[16];
+    s32 ret = 0;
+    u32 v;
+
+    if (len < 8)
+        return 0;
+    if ((u8)line[0] == '#')
+        return 0;
+    v = dest >> 4;
+    if (v < 10)
+        hex[0] = v + '0';
+    else
+        hex[0] = v + 'a' - 10;
+    v = dest & 0xF;
+    if (v < 10)
+        hex[1] = v + '0';
+    else
+        hex[1] = v + 'a' - 10;
+    hex[2] = '\0';
+    __builtin_memcpy(target, "Dest=", 6);
+    func_00002660_v100(target, hex);
+    func_00002660_v100(target, ";");
+    __builtin_memcpy(head, line, 8);
+    head[8] = '\0';
+    if (func_00002780(head, target) == 0)
+        ret = 1;
+    return ret;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libupdown", func_000002A0);
 #else
 INCLUDE_ASM("nonmatchings/libupdown", func_000002E8);
@@ -388,7 +421,32 @@ INCLUDE_ASM("nonmatchings/libupdown", func_00001DA4);
 INCLUDE_ASM("nonmatchings/libupdown", func_00001E30);
 #endif
 
+#if FW_VERSION == 100
+s32 *func_00001F84(u32 n)
+{
+    u32 i;
+    s32 *tbl;
+
+    if (n >= 11)
+        return NULL;
+    tbl = &D_00003A98;
+    for (i = 0; i < n; i++)
+        tbl[i] = i;
+    for (i = 1; i < n; i++) {
+        u32 step, idx, a, b;
+        func_000026F0(&D_000030D4);
+        step = 0xFFFFFFFFU / (n - i + 1) + 1;
+        idx = D_000030D4.state[D_000030D4.idx] / step;
+        a = tbl[n - i];
+        b = tbl[idx];
+        tbl[idx] = a;
+        tbl[n - i] = b;
+    }
+    return tbl;
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_00001F84);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/libupdown", func_000020A0);
