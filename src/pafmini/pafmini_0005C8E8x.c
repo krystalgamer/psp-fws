@@ -28,9 +28,54 @@ s32 func_0005C920(void) {
     return D_000E1238;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_0006075C(void *, void *, s32);
+
+struct SRender_LabelText {
+    void *vt;
+    s32 f4, f8, fC, f10;
+    SRender_LabelText() : vt(&D_000D1930), f4(1), f8(1), fC(0x1110140), f10(0) {}
+};
+class AppearBase_LabelText {
+public:
+    void *owner;
+    SRender_LabelText sr;
+    AppearBase_LabelText(void *w) : owner(w), sr() {}
+    virtual void key_anchor();
+};
+class AppearText_LabelText : public AppearBase_LabelText {
+public:
+    void *stext;
+    u8 f20;
+    AppearText_LabelText(void *w) : AppearBase_LabelText(w) {
+        void *m = ::operator new(0x190);
+        func_0006075C(m, &sr, 0);
+        stext = m;
+        f20 = 1;
+    }
+    virtual void key_anchor();
+};
+class PhWidget_LabelText {
+public:
+    u8 pad[0x10];
+    u32 flags;
+    PhWidget_LabelText(void *p, void *a);
+    virtual void key_anchor();
+};
+class PhLabelText_Ctor : public PhWidget_LabelText {
+public:
+    PhLabelText_Ctor(void *p, void *a);
+    virtual void key_anchor();
+};
+PhLabelText_Ctor::PhLabelText_Ctor(void *p, void *a)
+    : PhWidget_LabelText(p, a ? a : new AppearText_LabelText(this)) {
+    flags |= 0x100;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", func_0007656C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE);
+#endif
 
 Class_001057D8::~Class_001057D8() {
 }

@@ -3560,7 +3560,11 @@ class PhClock {
 public:
     struct datetime_t { s16 year, month, day, hour; };
     s32 WidgetType();
+#if FW_VERSION == 100
+    s32 GetTime(datetime_t &);
+#else
     void GetTime(datetime_t &);
+#endif
     void SetTime(datetime_t const &);
     void SetFormat(int, int);
     void SetShadowRender(paf::PhSRender*);
