@@ -1470,7 +1470,62 @@ INCLUDE_ASM("nonmatchings/usb", func_00004258);
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usb", func_00004280);
 
+#if FW_VERSION == 100
+s32 func_000044AC(UsbbdHwEp *hw) {
+    UsbbdEpRec *rec = hw->rec;
+    SceUsbdEndpoint *ep = rec->endpoint;
+    UsbbdDmaDesc *desc = (UsbbdDmaDesc *)(&hw->unk10)[hw->unk18];
+    s32 epNum = ep->busEndpointNumber;
+    SceUsbdDeviceReq *req = rec->head;
+    u32 maxPkt = rec->maxPacketSize;
+    u32 flags;
+
+    if (epNum == 0) {
+        flags = hw->flags;
+        if ((flags >> 2) & 1) {
+            hw->flags = flags | 0x400;
+            desc->bs = 0;
+            desc->rxsts = 0;
+            desc->length = 0;
+            desc->last = 1;
+            desc->buf = __builtin_allegrex_ext(g_usbbdHw.unk168[0].unk0, 0, 29);
+            (void)*(volatile u32 *)&desc->buf;
+            *(volatile u32 *)0xBD800214 = __builtin_allegrex_ext((u32)desc, 0, 29);
+            return 0;
+        }
+    } else {
+        flags = hw->flags;
+    }
+    if ((flags >> 10) & 1)
+        return -1;
+    if (req == NULL) {
+        hw->flags = flags & ~8;
+        *((volatile u32 *)0xBD800200 + (epNum << 3)) |= 0x80;
+        return -1;
+    }
+    {
+        u32 rem = req->size - req->transmittedBytes;
+        u32 buf = req->physicalAddr + req->transmittedBytes;
+        if (rem > maxPkt)
+            rem = maxPkt;
+        if (rem != 0 || req->isControlRequest == 1) {
+            desc->bs = 0;
+            desc->rxsts = 0;
+            desc->length = 0;
+            desc->buf = buf;
+            desc->last = 1;
+            (void)*(volatile u32 *)&desc->buf;
+            *((volatile u32 *)0xBD800214 + (epNum << 3)) = __builtin_allegrex_ext((u32)desc, 0, 29);
+            hw->flags |= 0x400;
+        } else {
+            Kprintf("usbbd ERROR : usbbd_bi.c:%s: this error cannot be exist!!!!\n", "KickDMAReceive");
+        }
+        return rem;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/usb", func_000044AC);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/usb", func_00004510);
 
@@ -1620,7 +1675,47 @@ u32 func_00005084(void *arg) {
 INCLUDE_ASM("nonmatchings/usb", func_00005084);
 #endif
 
+#if FW_VERSION == 100
+extern const char D_00009FE8[];
+
+s32 func_0000526C(s32 ep) {
+    u32 sts = *((volatile u32 *)0xBD800004 + (ep << 3));
+    u32 base = sts & ~0x6C0;
+    UsbbdHwEp *hw = (ep == 0) ? &g_usbbdHw.eps[9] : &g_usbbdHw.eps[ep];
+
+    if ((sts & 0x6C0) == 0)
+        goto done;
+    if (sts & 0x200) {
+        SceUsbdDeviceReq *req = hw->rec->head;
+        *((volatile u32 *)0xBD800004 + (ep << 3)) = base | 0x200;
+        Kprintf(D_00009FE8, ep, req->data, req->size, req->transmittedBytes);
+    }
+    if (sts & 0x80) {
+        *((volatile u32 *)0xBD800004 + (ep << 3)) = base | 0x80;
+        Kprintf("usbbd ERROR : EP%d IN : BS is not Host Ready\n", ep);
+    }
+    if (sts & 0x400) {
+        *((volatile u32 *)0xBD800004 + (ep << 3)) = base | 0x400;
+        func_00006414(hw);
+        sts = 0;
+        *((volatile u32 *)0xBD800004 + (ep << 3)) = base | 0x40;
+    }
+    if (sts & 0x40) {
+        if (hw->rec->type != 1) {
+            func_000062BC(hw);
+        }
+        *((volatile u32 *)0xBD800004 + (ep << 3)) = base | 0x40;
+    }
+done:
+    if ((s32)hw->unk20 > 0) {
+        sceKernelCancelAlarm(hw->unk20);
+        hw->unk20 = 0;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/usb", func_0000526C);
+#endif
 
 INCLUDE_ASM("nonmatchings/usb", func_00005400);
 
