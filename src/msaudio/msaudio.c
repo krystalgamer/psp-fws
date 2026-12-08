@@ -920,7 +920,31 @@ s32 sceMSAudioFormatICV(void)
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioFormatICV);
 #endif
 
+#if FW_VERSION == 100
+extern u8 D_000041B8[];
+
+s32 sceMSAudioGetICVInfo(u32 *out) {
+    MsaudioState *st = &D_00003080;
+    u8 *base;
+    u8 *p;
+
+    if (st->state < 2) {
+        return 0x80508004;
+    }
+    if (out == NULL) {
+        return 0x8050800D;
+    }
+    if ((st->flags >> 2) & 1) {
+        return 0x80508007;
+    }
+    base = D_000041B8;
+    p = base + 4;
+    *out = p[3] + (p[2] << 8) + (p[1] << 16) + (base[4] << 24);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioGetICVInfo);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioGetICVEKBVersion);
