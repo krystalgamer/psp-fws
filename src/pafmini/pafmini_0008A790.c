@@ -1255,7 +1255,55 @@ INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_00091848);
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB40C);
 
+#if FW_VERSION == 100
+struct FreeNodeAB580 {
+    u32 pad0;
+    FreeNodeAB580 *prev;
+    FreeNodeAB580 *next;
+    u32 size;
+};
+struct AllocAB580 {
+    u32 align;
+    u32 pad4;
+    FreeNodeAB580 head;
+    s32 sema;
+};
+extern "C" void func_000AB580(void *self_, void *blk_, s32 sz_) {
+    AllocAB580 *self = (AllocAB580 *) self_;
+    FreeNodeAB580 *blk = (FreeNodeAB580 *) blk_;
+    u32 sz = (u32) sz_;
+    PafSemaLock lk(&self->sema);
+    if (sz != 0) {
+        u32 al = self->align;
+        sz = (sz + al - 1) & -al;
+        FreeNodeAB580 *p = self->head.next;
+        while (p != &self->head) {
+            if (blk < p) break;
+            p = p->next;
+        }
+        blk->next = p;
+        blk->prev = p->prev;
+        FreeNodeAB580 *prev = p->prev;
+        p->prev = blk;
+        blk->size = sz;
+        prev->next = blk;
+        FreeNodeAB580 *cur = blk->prev;
+        for (s32 i = 1; i >= 0; i--) {
+            FreeNodeAB580 *nxt = cur->next;
+            if ((u8 *) cur + cur->size == (u8 *) nxt) {
+                cur->size += nxt->size;
+                FreeNodeAB580 *nn = nxt->next;
+                cur->next = nn;
+                nn->prev = cur;
+            } else {
+                cur = nxt;
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB580);
+#endif
 
 #if FW_VERSION == 100
 s32 func_000AB680(s32 mode) {

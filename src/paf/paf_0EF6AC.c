@@ -829,7 +829,23 @@ int paf::PhSpin::SetSelected(int val) {
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf6PhSpin11SetSelectedEi);
 #endif
 
+#if FW_VERSION == 100
+int paf::PhSpin::ChangeSelected(int val, int dir) {
+    paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+    if (*((u8 *) this + 0x332) == 0 || val < *(s32 *) ((u8 *) this + 0x338) || val > *(s32 *) ((u8 *) this + 0x340) || dir < -1 || dir > 1) {
+        return -1;
+    }
+    *((u8 *) this + 0x333) = 1;
+    *(s32 *) ((u8 *) this + 0x344) = val;
+    *((s8 *) this + 0x34C) = dir;
+    ((void (*)(void *)) func_000F1B14)(this);
+    *(s32 *) ((u8 *) &ev + 0xC) = *(s32 *) ((u8 *) this + 0x344);
+    ((paf::PhHandler *) this)->DoCallBack(0x80004, &ev);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf6PhSpin14ChangeSelectedEii);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf6PhSpin11SetAnimTimeEf);
