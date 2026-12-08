@@ -315,7 +315,43 @@ INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00035268);
 
 INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00035448);
 
+#if FW_VERSION == 100
+struct H_35640 { u32 f00, f04, f08; void *f0C; };
+extern "C" s32 func_00035858(void *, u32, u32, void **, u32 *, u32 *, u32 *);
+extern "C" s32 func_00035640(void *a0, u32 a1, u32 a2, void **out_h, u32 *out_sz) {
+    s32 err = -999;
+    void *v0;
+    u32 v4, v8, vC;
+    if (a1 >= 2) goto fail;
+    if (a2 >= 2) goto fail;
+    {
+        s32 r = func_00035858(a0, a1, a2, &v0, &v4, &v8, &vC);
+        if (r != 0) {
+            err = r;
+            goto fail;
+        }
+        r = ((s32 (*)(void *))func_00011374)(v0);
+        if (r != 0) {
+            err = r;
+            goto fail;
+        }
+        H_35640 *h = (H_35640 *) sce_paf_private_malloc(0x10);
+        h->f00 = a1;
+        h->f04 = v8;
+        h->f08 = vC;
+        h->f0C = v0;
+        *out_sz = v4;
+        *out_h = h;
+        return 0;
+    }
+fail:
+    *out_h = 0;
+    *out_sz = 0;
+    return err;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00035640);
+#endif
 
 extern "C" s32 func_00035708(void *arg0) {
     void *p = M2C_FIELD(arg0, void **, 0xC);
