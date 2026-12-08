@@ -1389,9 +1389,64 @@ s32 func_00006300(s32 arg0) {
     return (buf[0] << 8) | buf[1];
 }
 
+#if FW_VERSION == 100
+s32 func_00006340(s32 fd, u8 *buf, s32 size, s32 count, u8 *tmp) {
+    s32 ret;
+    s32 rem = size;
+
+    while (count-- > 0) {
+        if (rem >= 0x200) {
+            ret = func_00006134(fd, 2, buf, 0x200);
+            if (ret < 0) {
+                return ret;
+            }
+        } else {
+            ret = func_00006134(fd, 2, tmp, 0x200);
+            if (ret < 0) {
+                return ret;
+            }
+            if (rem > 0) {
+                memcpy(buf, tmp, rem);
+            }
+        }
+        rem -= 0x200;
+        buf += 0x200;
+    }
+    return 0;
+}
+
+s32 func_00006408(s32 fd, u8 *buf, s32 size, s32 count, u8 *tmp) {
+    s32 ret;
+    s32 rem = size;
+
+    while (count-- > 0) {
+        if (rem >= 0x200) {
+            ret = func_00006134(fd, 0xD, buf, 0x200);
+            if (ret < 0) {
+                return ret;
+            }
+        } else {
+            if (rem > 0) {
+                memcpy(tmp, buf, rem);
+                memset(tmp + rem, 0, 0x200 - rem);
+            } else {
+                memset(tmp, 0, 0x200);
+            }
+            ret = func_00006134(fd, 0xD, tmp, 0x200);
+            if (ret < 0) {
+                return ret;
+            }
+        }
+        rem -= 0x200;
+        buf += 0x200;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00006340);
 
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00006408);
+#endif
 
 s32 func_000064EC(s32 arg0, s32 arg1) {
     s32 ret = sceMScmWriteMSReg(arg0, 0x11, 6, arg1, 1, -1);
