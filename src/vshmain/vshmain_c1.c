@@ -898,7 +898,30 @@ s32 func_00013780(void) {
     return M2C_FIELD(D_0003089C, s32 *, (0x48 + LAYOUT_150_P12));
 }
 
+#if FW_VERSION == 100
+void func_00008AD0(s32 idx, s32 mode, float f) {
+    s32 item = 0;
+    if (mode != 0) {
+        if (mode != 1) {
+            return;
+        }
+        paf::PhXmBar *bar = D_0003089C->xmbar;
+        if (idx >= 0 && idx < bar->numColumns) {
+            item = (*(paf::PhXmBar **) ((u8 *) bar->columns + (idx << 2)))->unk330;
+        } else {
+            item = -1;
+        }
+        item--;
+    }
+    if (f == D_00029C94) {
+        D_0003089C->xmbar->AnimIconStop(idx, item);
+    } else {
+        D_0003089C->xmbar->AnimIconPlay(idx, item, f);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_00008AD0);
+#endif
 
 vec4 func_00014154(s32 kind) {
     vec4 pos(0.0f, 0.0f, 0.0f, D_00029C98);
