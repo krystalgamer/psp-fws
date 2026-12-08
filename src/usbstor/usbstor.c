@@ -10,7 +10,63 @@
 #include "usbstor_decls.h"
 #include "usbstor_hand.h"
 
+#if FW_VERSION == 100
+typedef struct {
+    u8 lun;
+    u8 pad[7];
+    void (*cb)(s32, s32);
+} UsbStorHandler;
+
+typedef struct {
+    u32 flags;          /* 0x00 */
+    u32 unk4;           /* 0x04 */
+    s32 unk8;           /* 0x08 */
+    UsbStorHandler *handlers[8]; /* 0x0C */
+    s32 numHandlers;    /* 0x2C */
+    u8 pad30[0x20];
+    u32 maxLun;         /* 0x50 */
+    u8 pad54[0xC];
+    s32 evf;            /* 0x60 */
+    u8 pad64[0xC];
+    u8 *unk70;          /* 0x70 */
+    u8 pad74[0x10];
+    s32 unk84;          /* 0x84 */
+    void *unk88;        /* 0x88 */
+} UsbStorState;
+
+#define ST ((UsbStorState *)&D_000029F0)
+
+s32 func_00000000(s32 arg0, s32 arg1, u16 *req)
+{
+    u16 code;
+    s32 i;
+
+    if (arg1 < 0)
+        return 0x8024310B;
+    code = *req;
+    if (code == 0xFF21) {
+        ST->flags |= 2;
+        for (i = 0; i < ST->numHandlers; i++) {
+            if (ST->handlers[i]->cb != NULL)
+                ST->handlers[i]->cb(4, ST->unk8);
+        }
+        sceUsbbdReqCancelAll(&D_00002BCC[0]);
+        sceUsbbdReqCancelAll(&D_00002BCC[0xC]);
+        sceUsbbdClearFIFO(&D_00002BCC[0]);
+        sceUsbbdClearFIFO(&D_00002BCC[0xC]);
+        sceKernelSetEventFlag(ST->evf, 8);
+        return 0;
+    } else if (code == 0xFEA1) {
+        *ST->unk70 = (u8)ST->maxLun;
+        sceKernelDcacheWritebackRange(ST->unk88, 0x40);
+        sceUsbbdReqSend(&ST->unk84);
+        return 0;
+    }
+    return 0x8024310B;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstor", func_00000000);
+#endif
 
 #if FW_VERSION < 201
 void func_00000134(s32 speed)
