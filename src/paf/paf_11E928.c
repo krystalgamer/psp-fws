@@ -435,7 +435,48 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_0011E950);
 INCLUDE_ASM("nonmatchings/paf_11E928", _ZN3paf11SurfacePoolC1EPviPKc);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION == 100
+extern "C" {
+void func_000C2F38(void *);
+void func_0011E6FC(void *);
+void func_0011F0FC(PafList<int> *, int *);
+extern s32 D_001A7DA4;
+extern char D_001A7D98[];
+}
+struct SemaLock_11E928 {
+    s32 *sema;
+    SemaLock_11E928(s32 *s) : sema(s) { sceKernelWaitSema(*s, 1, 0); }
+    ~SemaLock_11E928() { sceKernelSignalSema(*sema, 1); }
+};
+class SurfacePool_Dtor {
+public:
+    void *f4;
+    s32 f8;
+    s32 fC;
+    void *f10;
+    s32 f14;
+    s32 f18;
+    virtual ~SurfacePool_Dtor();
+    virtual void key_anchor();
+};
+SurfacePool_Dtor::~SurfacePool_Dtor() {
+    func_000C2F38(this);
+    func_0011E6FC(this);
+    if (f4 != 0) {
+        Heap_Destroy(f4);
+        f4 = 0;
+    }
+    if (f10 != 0) {
+        sce_paf_private_free(f10);
+    }
+    {
+        SemaLock_11E928 lk(&D_001A7DA4);
+        int self = (int) this;
+        func_0011F0FC((PafList<int> *) D_001A7D98, &self);
+    }
+    sceKernelDeleteSema(f18);
+}
+#elif FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C6408);
 
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C64C0);

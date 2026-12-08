@@ -20,9 +20,57 @@ s32 paf::PhPlane::WidgetType() {
     return D_001A480C;
 }
 
+#if FW_VERSION == 100
+extern "C" {
+void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *, void *);
+extern void *D_0019BEE8[];
+}
+struct SRender_EDF20 {
+    void *vt;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    inline SRender_EDF20() {
+        vt = &D_0016EE58;
+        f4 = 1;
+        f8 = 1;
+        fC = 0x01110140;
+        f10 = 0;
+    }
+};
+struct App_EDF20 {
+    void *vt;
+    void *owner;
+    SRender_EDF20 sr;
+    u8 sprim[0xC0];
+    inline App_EDF20(void *w) : owner(w) {
+        vt = D_0019BEE8;
+        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(sprim, &sr);
+    }
+};
+struct W_EDF20 {
+    void *vt;
+    u8 pad[0x10];
+    u32 f14;
+};
+extern "C" void func_000EDF20(W_EDF20 *self, paf::PhWidget *parent, paf::PhAppear *appear) {
+    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, appear ? appear : (paf::PhAppear *) new App_EDF20(self));
+    self->vt = &D_0019AD38;
+    self->f14 |= 0x100;
+}
+
+extern "C" void _ZN3paf7PhPlaneC1EPNS_8PhWidgetEPNS_8PhAppearE(W_EDF20 *self, paf::PhWidget *parent, paf::PhAppear *appear) {
+    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, appear ? appear : (paf::PhAppear *) new App_EDF20(self));
+    self->vt = &D_0019AD38;
+    self->f14 |= 0x100;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EDEDC", func_000EDF20);
 
 INCLUDE_ASM("nonmatchings/paf_0EDEDC", _ZN3paf7PhPlaneC1EPNS_8PhWidgetEPNS_8PhAppearE);
+#endif
 
 #if FW_VERSION < 200
 #if FW_VERSION == 100

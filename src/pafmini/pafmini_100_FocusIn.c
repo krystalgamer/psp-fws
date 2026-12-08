@@ -628,7 +628,44 @@ INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00072054);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", _ZN3paf17PhAppearBtnShadowC1EPKNS_8PhWidgetE);
 
+#if FW_VERSION == 100
+struct Spr_7227C {
+    s32 f0;
+    u32 flags;
+    s32 f8;
+    u8 fC;
+    u8 pad[0x57];
+    void *tex;
+    inline void SetTex(void **t) {
+        flags |= 0x8000;
+        func_0000AC60((s32) &tex, (s32) *t);
+    }
+};
+struct O_7227C {
+    u8 p0[0x30];
+    Spr_7227C s30;
+    u8 p1[0xC0 - sizeof(Spr_7227C)];
+    Spr_7227C sF0;
+};
+extern "C" s32 func_00073500(void *, void **, s32);
+extern "C" s32 func_0007227C(O_7227C *self, void **tex, s32 idx) {
+    switch (idx) {
+        case 3:
+            self->s30.SetTex(tex);
+            if (*tex == 0) self->s30.fC = 0; else self->s30.fC = 1;
+        case 4:
+            self->sF0.SetTex(tex);
+            if (*tex == 0) self->sF0.fC = 0; else self->sF0.fC = 1;
+            break;
+        default:
+            func_00073500(self, tex, idx);
+            break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_0007227C);
+#endif
 
 s32 func_00072338(char *p, s32 x, s32 k) {
     switch (k) {
@@ -2093,7 +2130,43 @@ extern "C" int func_0008CD9C(char *o, int sel, int s, int v) {
     return ((paf::PhSPrim *)(o))->SetStyle(s, *(vec4 const *)(v));
 }
 
+#if FW_VERSION == 100
+struct Spr_8CE0C {
+    s32 f0;
+    u32 flags;
+    u8 pad[0x5C];
+    void *tex;
+    inline void SetTex(void **t) {
+        flags |= 0x8000;
+        func_0000AC60((s32) &tex, (s32) *t);
+    }
+};
+struct O_8CE0C {
+    u8 p0[0x20];
+    Spr_8CE0C s20;
+    u8 p1[0x3C0 - sizeof(Spr_8CE0C)];
+    Spr_8CE0C s3E0;
+    u8 p2[0x3C0 - sizeof(Spr_8CE0C)];
+    Spr_8CE0C s7A0;
+};
+extern "C" s32 func_0008CE0C(O_8CE0C *self, void **tex, s32 idx) {
+    switch (idx) {
+        case 1:
+            self->s20.SetTex(tex);
+            return 0;
+        case 2:
+            self->s3E0.SetTex(tex);
+            return 0;
+        case 3:
+            self->s7A0.SetTex(tex);
+            return 0;
+        default:
+            return -1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_0008CE0C);
+#endif
 
 extern "C" void func_0008CFE0(char *);
 

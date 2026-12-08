@@ -692,7 +692,26 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000ADC08);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000939B8);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00093A74(u8 *s) {
+    while (*s != 0) {
+        u8 c = *s;
+        if ((u8) (c + 0x7F) < 0x1F || (u8) (c + 0x20) < 0x10) {
+            s++;
+            if (*s == 0) {
+                *s = 0;
+                return 1;
+            }
+            s++;
+        } else {
+            s++;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00093A74);
+#endif
 
 s32 func_00093AD4(s32 arg0) {
     return (u32) ((arg0 + 0x7F) & 0xFF) < 0x6FU;

@@ -119,11 +119,56 @@ INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000EBFA0);
 
 INCLUDE_ASM("nonmatchings/paf_0EBD10", _ZN3paf9PhNumSpinC1EPNS_8PhWidgetEPNS_8PhAppearE);
 
+#if FW_VERSION == 100
+extern "C" {
+void func_000ED8F8(void *);
+void func_000ED948(void *);
+}
+struct M_EC168_678 {
+    void *vt;
+    u8 pad[0x38];
+    ~M_EC168_678() { vt = &D_0016EE58; }
+};
+struct M_EC168_6B4 {
+    u8 pad[0x10];
+    ~M_EC168_6B4() { func_000ED8F8(this); }
+};
+struct M_EC168_6C4 {
+    u8 pad[0x10];
+    ~M_EC168_6C4() { func_000ED948(this); }
+};
+struct M_EC168_6E4 {
+    u8 pad[0x10];
+    ~M_EC168_6E4() { func_000E1730((PafPtrArray *) this); }
+};
+class PhNumSpin_Dtor : public Class_0019B2A8 {
+public:
+    u8 pad[0x674 - sizeof(Class_0019B2A8)];
+    u8 f674;
+    u8 pad675[3];
+    M_EC168_678 m678;
+    M_EC168_6B4 m6B4;
+    M_EC168_6C4 m6C4;
+    M_EC168_6C4 m6D4;
+    M_EC168_6E4 m6E4[2];
+    virtual ~PhNumSpin_Dtor();
+    virtual void key_anchor();
+};
+PhNumSpin_Dtor::~PhNumSpin_Dtor() {
+    if (f674 != 0) {
+        void **arr = (void **) ((u8 *) this + 0x68C);
+        for (s32 i = 0; i < 10; i++) {
+            func_000CE0A8(arr[i]);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000EC168);
 
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000EC220);
 
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000EC2D8);
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_0EBD10", D_0019AA10);
 
@@ -208,7 +253,27 @@ INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ED018);
 
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ED100);
 
-#if FW_VERSION < 200
+#if FW_VERSION == 100
+extern "C" vec4 _Z6clamp4RK4vec4ff(const vec4 &, float, float);
+struct PhNumSpin_9156C {
+    u8 p0[0x210];
+    vec4 f210;
+    u8 p1[0x112];
+    u8 f332;
+    u8 p2[0x359];
+    s32 f68C[10];
+};
+struct Kf_0EBD10 { float v; };
+extern "C" const Kf_0EBD10 D_0012F144 = {1.0f};
+extern "C" void func_0009156C(PhNumSpin_9156C *self, const vec4 &col) {
+    self->f210 = _Z6clamp4RK4vec4ff(col, 0.0f, D_0012F144.v);
+    if (self->f332 != 0) {
+        for (s32 i = 0; i < 10; i++) {
+            func_000CEE18(self->f68C[i], 0, (s32) &col);
+        }
+    }
+}
+#elif FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_0009156C);
 #endif
 

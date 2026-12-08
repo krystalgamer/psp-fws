@@ -557,11 +557,45 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C4CD8);
-
-INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C4D7C);
-
-INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C4E20);
+extern "C" {
+extern s32 D_0013BA44;
+void func_0011EE50(char *, int);
+}
+struct SemaLock_11BFC0 {
+    s32 *sema;
+    SemaLock_11BFC0(s32 *s) : sema(s) { sceKernelWaitSema(*s, 1, 0); }
+    ~SemaLock_11BFC0() { sceKernelSignalSema(*sema, 1); }
+};
+struct ClutNode_11BFC0 {
+    ClutNode_11BFC0 *next;
+    ClutNode_11BFC0 *prev;
+    inline void Unlink() {
+        next->prev = prev;
+        prev->next = next;
+    }
+};
+class SurfaceBase_Dtor {
+public:
+    virtual ~SurfaceBase_Dtor() {}
+    virtual void key_anchor();
+};
+class SurfaceCLUT_Dtor : public SurfaceBase_Dtor {
+public:
+    u8 pad[0x10 - sizeof(SurfaceBase_Dtor)];
+    ClutNode_11BFC0 node;
+    s32 f18;
+    void *pool;
+    void *buf;
+    virtual ~SurfaceCLUT_Dtor();
+    virtual void key_anchor();
+};
+SurfaceCLUT_Dtor::~SurfaceCLUT_Dtor() {
+    SemaLock_11BFC0 lk(&D_0013BA44);
+    if (pool != 0 && buf != 0) {
+        func_0011EE50((char *) pool, (int) buf);
+    }
+    node.Unlink();
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 270

@@ -514,5 +514,21 @@ INCLUDE_ASM("nonmatchings/paf_06E630", func_000C83C0);
 
 INCLUDE_ASM("nonmatchings/paf_06E630", func_000C84B4);
 
+#if FW_VERSION == 100
+struct Anim_DDA68BE8 {
+    s32 vt;
+    u8 pad[0x18];
+    s32 f1C;
+    u8 pad2[0x10];
+};
+extern "C" int scePaf_DDA68BE8(void *a0, int a1, float f12, float f13, int a2, void *a3, void *a4) {
+    Anim_DDA68BE8 anim;
+    anim.vt = (s32) &D_00199AF8;
+    anim.f1C = 0;
+    ((void (*)(void *, int, float, float)) func_000D5D14)(&anim, a2, f12, f13);
+    return ((int (*)(void *, int, void *, void *, void *)) func_000C84B4)(a0, a1, &anim, a3, a4);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_06E630", scePaf_DDA68BE8);
+#endif
 #endif

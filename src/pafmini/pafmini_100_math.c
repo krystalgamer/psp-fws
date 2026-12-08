@@ -1,4 +1,4 @@
-/* cflags: -O2 -fno-math-errno */
+/* cflags: -O2 -fno-math-errno -fno-merge-constants */
 /* lang: c++ */
 #include "common.h"
 #include "pafmini_decls.h"
@@ -31,7 +31,17 @@ extern "C" float func_000EFB84(float x) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_math", func_000BF6B0);
+extern "C" float func_000BF6B0(float x) {
+    float sum = x + 1.0f;
+    float p = x;
+    float f = 1.0f;
+    for (s32 i = 2; i < 15; i++) {
+        p *= x;
+        f *= (float) i;
+        sum += (1.0f / f) * p;
+    }
+    return sum;
+}
 
 extern "C" const Kf D_0010C8F4 = {1.0f};
 extern "C" const Kf D_0010C8F8 = {2.718281746f};

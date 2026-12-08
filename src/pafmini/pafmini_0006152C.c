@@ -412,11 +412,56 @@ INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_00064044);
 
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", _ZN3paf9PhNumSpinC1EPNS_8PhWidgetEPNS_8PhAppearE);
 
+#if FW_VERSION == 100
+extern "C" {
+void func_0006599C(void *);
+void func_000659EC(void *);
+}
+struct M_6420C_678 {
+    void *vt;
+    u8 pad[0x38];
+    ~M_6420C_678() { vt = &D_000D1930; }
+};
+struct M_6420C_6B4 {
+    u8 pad[0x10];
+    ~M_6420C_6B4() { func_0006599C(this); }
+};
+struct M_6420C_6C4 {
+    u8 pad[0x10];
+    ~M_6420C_6C4() { func_000659EC(this); }
+};
+struct M_6420C_6E4 {
+    u8 pad[0x10];
+    ~M_6420C_6E4() { func_0005AB94(this); }
+};
+class PhNumSpin_Dtor : public Class_000D93A0 {
+public:
+    u8 pad[0x674 - sizeof(Class_000D93A0)];
+    u8 f674;
+    u8 pad675[3];
+    M_6420C_678 m678;
+    M_6420C_6B4 m6B4;
+    M_6420C_6C4 m6C4;
+    M_6420C_6C4 m6D4;
+    M_6420C_6E4 m6E4[2];
+    virtual ~PhNumSpin_Dtor();
+    virtual void key_anchor();
+};
+PhNumSpin_Dtor::~PhNumSpin_Dtor() {
+    if (f674 != 0) {
+        void **arr = (void **) ((u8 *) this + 0x68C);
+        for (s32 i = 0; i < 10; i++) {
+            func_00049968(arr[i]);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_0006420C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_000642C4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_0006437C);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_0006152C", D_000D8BE8);
 
@@ -473,7 +518,29 @@ INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_000650BC);
 
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_000651A4);
 
+#if FW_VERSION == 100
+extern "C" vec4 _Z6clamp4RK4vec4ff(const vec4 &, float, float);
+struct PhNumSpin_7D0C8 {
+    u8 p0[0x210];
+    vec4 f210;
+    u8 p1[0x112];
+    u8 f332;
+    u8 p2[0x359];
+    struct PafDequeOwner *f68C[10];
+};
+struct Kf_6152C { float v; };
+extern "C" const Kf_6152C D_00105DA8 = {1.0f};
+extern "C" void func_0007D0C8(PhNumSpin_7D0C8 *self, const vec4 &col) {
+    self->f210 = _Z6clamp4RK4vec4ff(col, 0.0f, D_00105DA8.v);
+    if (self->f332 != 0) {
+        for (s32 i = 0; i < 10; i++) {
+            func_0004A6D8(self->f68C[i], 0, (s32) &col);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_0007D0C8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", _ZN3paf9PhNumSpin6CreateEiibiPPNS_7PhSTextEPKi);
 
@@ -494,5 +561,38 @@ int paf::PhNumSpin::SetDigitMaxTbl(int const *tbl) {
     return r;
 }
 
+#if FW_VERSION == 100
+struct PhNumSpinV_65908 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(s32, const vec4 &);
+};
+struct PhNumSpin_65908 {
+    u8 p0[0x350];
+    u32 f350;
+    float f354;
+    u8 p1[0x318];
+    PhNumSpinV_65908 *f670;
+};
+struct Kf4_6152C { float v[4]; };
+extern "C" const Kf_6152C D_00105DBC = {0.5f};
+extern "C" const Kf4_6152C D_00105DC0 = {{1.0f, 0.0f, 0.0f, 0.0f}};
+extern "C" void func_00065908(PhNumSpin_65908 *self) {
+    float x = 0.0f;
+    if (self->f350 & 1) {
+        x = self->f354 * D_00105DBC.v;
+    } else if (self->f350 & 2) {
+        x = -self->f354 * D_00105DBC.v;
+    }
+    vec4 v(x, 0.0f, 0.0f, D_00105DC0.v[0]);
+    self->f670->v29(0x10, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_00065908);
+#endif
 #endif

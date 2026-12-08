@@ -2369,7 +2369,35 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D75C0);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D75C8);
 
+#if FW_VERSION == 100
+struct Sub_4028C {
+    virtual ~Sub_4028C();
+    u8 pad[0x18];
+    s32 f1C;
+    inline bool IsDone() const { return f1C == 2; }
+};
+struct O_4028C {
+    u8 pad[0x1C4];
+    s32 f1C4;
+    Sub_4028C *f1C8;
+};
+struct Kf4_4028C { float v[4]; };
+extern "C" const Kf4_4028C D_00104480 = {{1.0f, 0.0f, 0.0f, 0.0f}};
+extern "C" s32 func_0004028C(s32 a0) {
+    O_4028C *self = (O_4028C *) a0;
+    if (self->f1C8 != 0) {
+        ((void (*)(void *, float)) func_00051894)(self->f1C8, D_00104480.v[0]);
+        if (self->f1C8->IsDone()) {
+            self->f1C4 = 0;
+            delete self->f1C8;
+            self->f1C8 = 0;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004028C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf12PhDispatcher9EventExecEPNS_7PhEventE);
 
