@@ -737,7 +737,38 @@ s32 sceRtcGetDayOfWeek(s32 arg0, s32 arg1, s32 arg2) {
     return (((var_a4 + ((s32) (var_a4 + ((u32) (var_a4 >> 0x1F) >> 0x1E)) >> 2)) - (var_a4 / 100)) + (var_a4 / 400) + (((var_a3 * 0xD) + 8) / 5) + arg2) % 7;
 }
 
+#if FW_VERSION == 100
+s32 sceRtcSetDosTime(pspTime *t, u32 dosTime) {
+    u32 oldK1 = shiftK1Noreorder();
+    u16 date;
+    u16 time;
+    u16 sec, min, hr, day, mon, yr;
+
+    if (k1IsUserMode() && (s32)t < 0) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    date = dosTime >> 16;
+    time = dosTime & 0xFFFF;
+    sec = (time << 1) & 0x3E;
+    min = __builtin_allegrex_ext(time, 5, 6);
+    hr = time >> 11;
+    day = date & 0x1F;
+    mon = __builtin_allegrex_ext(date, 5, 4);
+    yr = (date >> 9) + 1980;
+    t->year = yr;
+    t->seconds = sec;
+    t->minutes = min;
+    t->hour = hr;
+    t->day = day;
+    t->month = mon;
+    t->microseconds = 0;
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetDosTime);
+#endif
 
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetWin32FileTime);
 
