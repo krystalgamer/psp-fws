@@ -3483,6 +3483,9 @@ public:
     int Begin(int);
     int End(int);
     void SetLocale(Locale);
+#if FW_VERSION == 100
+    int Run(int);
+#endif
 };
 }
 namespace paf {
@@ -3638,6 +3641,10 @@ public:
     void Redraw();
     int SetItemNum(int);
     int GetShowState(int);
+#if FW_VERSION == 100
+    int PushBackItem(int);
+    int SetShowState(int, int);
+#endif
 };
 }
 namespace paf {
