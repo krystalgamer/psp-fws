@@ -371,7 +371,29 @@ int func_000033A0(AtracInfo *info, unsigned int pos, unsigned int x, unsigned in
 	return 0;
 }
 
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00003478);
+void func_00003478(AtracInfo *info, unsigned int pos, AtracBufInfo *out)
+{
+	unsigned int a = func_00002044(info, pos);
+	unsigned int b = func_000020B4(info, info->unk1C);
+
+	if (a < b) {
+		out->unkC = a;
+		out->buf = info->unk40;
+		out->unk4 = func_000022E4(info->unk44, (b - a) + 1);
+		out->unk8 = func_000022E4(out->unk4, (func_000020FC(info, pos) + 1) * info->sampleSize);
+		if (info->unk38 == 1) {
+			func_000031CC(info, out);
+		} else {
+			func_000031E4(info, out);
+		}
+	} else {
+		func_000031B4(info, out);
+		out->unk1C = a;
+		out->unk10 = info->unk4C;
+		out->unk14 = func_000022E4(info->unk44, info->unk30 - a);
+		out->unk18 = (func_000020FC(info, pos) + 1) * info->sampleSize;
+	}
+}
 
 INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_000035A4);
 #endif

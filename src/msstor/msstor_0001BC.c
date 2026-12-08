@@ -103,7 +103,36 @@ s32 func_000006DC(SceMSstorDev *dev, s32 cmd, u32 addr, u16 count, s32 timeout) 
     return func_00000784(dev, timeout, &regs[1]);
 }
 
+#if FW_VERSION == 100
+s32 func_00000784(SceMSstorDev *dev, s32 timeout, u8 *intr) {
+    u8 val;
+    s32 ret;
+
+    ret = func_000019C8(dev, timeout, 0);
+    if (ret != 0) {
+        return ret;
+    }
+    if (dev->parallel == 0) {
+        ret = func_00001794(dev, &val);
+        if (ret != 0) {
+            return ret;
+        }
+    } else {
+        u16 st = sceMScmHCLastStatus(dev->hc);
+        val = (st & 1) | ((st & 0xE) << 4);
+    }
+    *intr = val;
+    if (val & 0x41) {
+        return (val & 1) ? -5 : -6;
+    }
+    if (val & 0xA0) {
+        return 0;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000784);
+#endif
 
 #if FW_VERSION < 201
 s32 func_0000083C(SceMSstorDev *dev, s32 addr, s32 size, u8 *buf) {

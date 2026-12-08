@@ -1245,14 +1245,16 @@ int func_00002390(AtracInfo *info, unsigned char *buf, unsigned int bufSize, uns
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002390);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION == 100 || FW_VERSION == 102
 int func_000024A0(AtracInfo *info, WaveFmt *fmt, unsigned char *buf, unsigned int a, unsigned int bufSize, unsigned int b, unsigned int c, unsigned int d, int e, int f, int g)
 {
 	int ret;
 
 	func_000025D4(info, e, fmt);
+#if FW_VERSION != 100
 	if (info->sampleSize == 0)
 		return 0x80630008;
+#endif
 	func_00002628(info, c, d, e, f, g);
 	func_00002714(info, (unsigned int)buf, bufSize, b, d, a);
 	if ((ret = func_00002744(info)) != 0)
@@ -1261,7 +1263,7 @@ int func_000024A0(AtracInfo *info, WaveFmt *fmt, unsigned char *buf, unsigned in
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 250)
+#if FW_VERSION >= 103 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_000024A0);
 #endif
 

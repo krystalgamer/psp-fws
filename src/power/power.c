@@ -1461,7 +1461,45 @@ INCLUDE_ASM("nonmatchings/power", func_000032EC);
 INCLUDE_ASM("nonmatchings/power", scePowerSetClockFrequency);
 #endif
 
+#if FW_VERSION == 100
+s32 scePowerSetGeEdramRefreshMode(s32 mode) {
+    s32 intr;
+    s32 a3 = 6;
+    s32 a1 = 1;
+    s32 a2 = 8;
+    s32 ret;
+
+    intr = sceKernelCpuSuspendIntr();
+    if (mode == 0) {
+        s32 freq = D_0000B35C;
+        if (freq >= 75) {
+            a1 = (freq * 8000 - 75) / 1024;
+            a2 = 1;
+        } else if (freq >= 50) {
+            a3 = 3;
+            a2 = 2;
+            a1 = (freq * 8000 - 75) / 512;
+        } else if (freq >= 25) {
+            a3 = 2;
+            a2 = 3;
+            a1 = (freq * 8000 - 75) / 342;
+        } else {
+            a3 = 1;
+            a2 = 6;
+            a1 = (freq * 8000 - 75) / 171;
+        }
+    }
+    ret = sceGeEdramSetRefreshParam(mode, a1, a2, a3);
+    sceKernelCpuResumeIntr(intr);
+    if (ret < 0) {
+        return ret;
+    }
+    D_0000B3A4 = mode;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/power", scePowerSetGeEdramRefreshMode);
+#endif
 
 s32 scePowerGetGeEdramRefreshMode(void) {
     return D_0000B3A4;
