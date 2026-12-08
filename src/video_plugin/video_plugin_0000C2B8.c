@@ -1370,7 +1370,30 @@ s32 func_00010DB8(s32 arg0) {
     return D_00045A98;
 }
 
+#if FW_VERSION == 100
+struct VpObj10DC4 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    u32 flags;
+};
+struct VpEv10DC4 {
+    u8 pad0[0x1C];
+    s32 unk1C;
+};
+extern "C" void func_00010DC4(paf::PhWidget *, paf::PhTimer *timer, int id, void *) {
+    if (((VpEv10DC4 *) timer)->unk1C != 2) return;
+    if (D_00045A98 == 0) return;
+    if (id == 0x3000008) {
+        ((VpObj10DC4 *) D_00045A98)->flags |= 2;
+        ((VpObj10DC4 *) D_00045A98)->v6();
+    } else if (id == 0x3000009) {
+        ((VpObj10DC4 *) D_00045A98)->flags |= 8;
+        ((VpObj10DC4 *) D_00045A98)->v7();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010DC4);
+#endif
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041F08);
 

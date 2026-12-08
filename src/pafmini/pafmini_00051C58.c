@@ -1713,9 +1713,90 @@ s32 paf::PhClock::WidgetType() {
     return D_000E122C;
 }
 
+#if FW_VERSION == 100
+struct VAlloc_6E704 { ~VAlloc_6E704() {} };
+struct VStr_6E704 {
+    void *buf;
+    s32 len;
+    s32 cap;
+    inline VStr_6E704(const VAlloc_6E704 &a = VAlloc_6E704()) : buf(&D_000E6034), len(0) {}
+};
+struct SRender_6E704 {
+    void *vt;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    inline SRender_6E704() {
+        f4 = 1;
+        f8 = 1;
+        fC = 0x01110140;
+        f10 = 0;
+        vt = &D_000D1930;
+    }
+};
+struct Clock_6E704 {
+    void *vt;
+    u8 pad4[0x10];
+    u32 f14;
+    u8 pad18[0x318];
+    s32 f330;
+    s32 f334;
+    s32 arr[7];
+    s32 f354;
+    s32 f358;
+    s32 f35C;
+    s32 f360;
+    VStr_6E704 f364;
+    VStr_6E704 f370;
+    u8 pad37C[8];
+    SRender_6E704 sr;
+    u8 pad398[0x30];
+    s32 f3C8;
+};
+extern "C" extern char D_00105268[];
+extern "C" void func_0006E704(Clock_6E704 *self, paf::PhWidget *parent) {
+    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, 0);
+    self->vt = D_00105268;
+    self->f330 = 0;
+    self->f334 = 0;
+    self->f354 = -1;
+    self->f358 = -1;
+    self->f35C = 1;
+    self->f360 = 1;
+    new (&self->f364) VStr_6E704();
+    new (&self->f370) VStr_6E704();
+    new (&self->sr) SRender_6E704();
+    self->f14 |= 0x590;
+    self->f3C8 = 0;
+    for (s32 i = 0; i < 7; i++) {
+        self->arr[i] = i;
+    }
+}
+
+extern "C" void _ZN3paf7PhClockC1EPNS_8PhWidgetE(Clock_6E704 *self, paf::PhWidget *parent) {
+    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, 0);
+    self->vt = D_00105268;
+    self->f330 = 0;
+    self->f334 = 0;
+    self->f354 = -1;
+    self->f358 = -1;
+    self->f35C = 1;
+    self->f360 = 1;
+    new (&self->f364) VStr_6E704();
+    new (&self->f370) VStr_6E704();
+    new (&self->sr) SRender_6E704();
+    self->f14 |= 0x590;
+    self->f3C8 = 0;
+    for (s32 i = 0; i < 7; i++) {
+        self->arr[i] = i;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006E704);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf7PhClockC1EPNS_8PhWidgetE);
+#endif
 
 #if FW_VERSION == 100
 extern char D_00105268[];
@@ -2128,9 +2209,88 @@ INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_000D83C0);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_000D83C4);
 
+#if FW_VERSION == 100
+struct Alloc_70D2C_1 { ~Alloc_70D2C_1() {} };
+struct Alloc_70D2C_2 { ~Alloc_70D2C_2() {} };
+struct W_70D2C {
+    void *vt;
+    u8 pad4[0x10];
+    u32 f14;
+    u8 pad18[0x318];
+    u8 f330;
+    u8 f331;
+    u8 f332;
+    u8 pad333;
+    float f334;
+    s32 f338;
+    s32 f33C;
+    s32 f340;
+    s32 f344;
+    s32 f348;
+    s32 f34C;
+    s32 f350;
+    s32 f354;
+    void *f358;
+    s32 f35C;
+    u8 f360[0x10];
+    u8 f370[0x10];
+};
+extern "C" void func_000579BC(W_70D2C *self, paf::PhWidget *parent, paf::PhAppear *appear) {
+    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, appear);
+    self->vt = &D_000D8450;
+    self->f330 = 0;
+    self->f331 = 0;
+    self->f332 = 0;
+    self->f334 = 20.0f;
+    self->f338 = 0;
+    self->f33C = 0;
+    self->f340 = 0;
+    self->f344 = 0;
+    self->f348 = 0;
+    self->f34C = 0;
+    self->f350 = 0;
+    self->f354 = 0;
+    void *w = operator new(0x330);
+    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC1EPS0_PNS_8PhAppearE)(w, (paf::PhWidget *) self, 0);
+    self->f358 = w;
+    self->f35C = 0;
+    Alloc_70D2C_1 a1;
+    ((void (*)(void *, void *)) func_0005A974)(self->f360, &a1);
+    Alloc_70D2C_2 a2;
+    ((void (*)(void *, void *)) func_00073494)(self->f370, &a2);
+    self->f14 |= 0x590;
+}
+
+extern "C" void func_00070D2C(W_70D2C *self, paf::PhWidget *parent, paf::PhAppear *appear) {
+    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, appear);
+    self->vt = &D_000D8450;
+    self->f330 = 0;
+    self->f331 = 0;
+    self->f332 = 0;
+    self->f334 = 20.0f;
+    self->f338 = 0;
+    self->f33C = 0;
+    self->f340 = 0;
+    self->f344 = 0;
+    self->f348 = 0;
+    self->f34C = 0;
+    self->f350 = 0;
+    self->f354 = 0;
+    void *w = operator new(0x330);
+    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC1EPS0_PNS_8PhAppearE)(w, (paf::PhWidget *) self, 0);
+    self->f358 = w;
+    self->f35C = 0;
+    Alloc_70D2C_1 a1;
+    ((void (*)(void *, void *)) func_0005A974)(self->f360, &a1);
+    Alloc_70D2C_2 a2;
+    ((void (*)(void *, void *)) func_00073494)(self->f370, &a2);
+    self->f14 |= 0x590;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000579BC);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00070D2C);
+#endif
 
 Class_000D8450::~Class_000D8450() {
     func_0005A984((s32) ((u8 *) (u8 *) this + 0x370));
@@ -2732,9 +2892,56 @@ s32 paf::PhIPAddr::WidgetType() {
     return D_000E1230;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00073CE8(void *);
+struct SRender_5AFB0 {
+    void *vt;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    inline SRender_5AFB0() {
+        f4 = 1;
+        f8 = 1;
+        fC = 0x01110140;
+        f10 = 0;
+        vt = &D_000D1930;
+    }
+};
+struct Obj_5AFB0 {
+    void *vt;
+    u8 pad4[0x10];
+    u32 f14;
+    u8 pad18[0x318];
+    s32 f330;
+    s32 f334;
+    u8 pad338[0x10];
+    SRender_5AFB0 sr;
+};
+extern "C" void func_0005AFB0(Obj_5AFB0 *self, paf::PhWidget *parent) {
+    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, 0);
+    self->vt = D_00105508;
+    self->f330 = 1;
+    self->f334 = 0;
+    new (&self->sr) SRender_5AFB0();
+    self->f14 |= 0x590;
+    func_00073CE8(self);
+}
+
+extern "C" void func_0005B034(Obj_5AFB0 *self, paf::PhWidget *parent) {
+    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, 0);
+    self->vt = D_00105508;
+    self->f330 = 1;
+    self->f334 = 0;
+    new (&self->sr) SRender_5AFB0();
+    self->f14 |= 0x590;
+    func_00073CE8(self);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005AFB0);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005B034);
+#endif
 
 extern "C" void x5B0B8d(void *) __asm__("_ZN3paf8PhWidgetD2Ev");
 extern "C" void func_0005B0B8(char *self);
@@ -3193,7 +3400,55 @@ s32 func_0005C62C(void) {
     return D_000E1234;
 }
 
+#if FW_VERSION == 100
+extern "C" {
+extern char D_00106B70[];
+void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *, void *);
+}
+struct SRender_5C638 {
+    void *vt;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    inline SRender_5C638() {
+        vt = &D_000D1930;
+        f4 = 1;
+        f8 = 1;
+        fC = 0x01110140;
+        f10 = 0;
+    }
+};
+struct App_5C638 {
+    void *vt;
+    void *owner;
+    SRender_5C638 sr;
+    u8 sprim[0xC0];
+    inline App_5C638(void *w) : owner(w) {
+        vt = D_00106B70;
+        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(sprim, &sr);
+    }
+};
+struct W_5C638 {
+    void *vt;
+    u8 pad[0x10];
+    u32 f14;
+};
+extern "C" void func_0005C638(W_5C638 *self, paf::PhWidget *parent, paf::PhAppear *appear) {
+    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, appear ? appear : (paf::PhAppear *) new App_5C638(self));
+    self->vt = &D_000D8678;
+    self->f14 |= 0x100;
+}
+
+extern "C" void func_000763DC(W_5C638 *self, paf::PhWidget *parent, paf::PhAppear *appear) {
+    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, appear ? appear : (paf::PhAppear *) new App_5C638(self));
+    self->vt = &D_000D8678;
+    self->f14 |= 0x100;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005C638);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000763DC);
+#endif
 #endif

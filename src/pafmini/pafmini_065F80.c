@@ -937,21 +937,59 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067C90);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067FB0);
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+struct RefObj_D93A0 {
+    virtual ~RefObj_D93A0();
+    s32 refCount;
+};
+struct RCPtr_D93A0 {
+    RefObj_D93A0 *ptr;
+    inline ~RCPtr_D93A0() {
+        if (ptr != 0 && --ptr->refCount <= 0) {
+            delete ptr;
+        }
+    }
+};
+struct SPrimBase_D93A0 {
+    virtual ~SPrimBase_D93A0() {}
+    virtual void key_anchor();
+};
+struct PhSPrim_D93A0 : public SPrimBase_D93A0 {
+    u8 pad4[0x60];
+    RCPtr_D93A0 tex;
+    u8 pad68[0x58];
+    virtual ~PhSPrim_D93A0() {}
+    virtual void key_anchor();
+};
+struct SRender_D93A0 {
+    void *vt;
+    u8 pad[0x10];
+    inline ~SRender_D93A0() { vt = &D_000D1930; }
+};
+class Class_000D93A0_Dtor : public paf::PhWidget {
+public:
+    u8 pad[0x35C - sizeof(paf::PhWidget)];
+    SRender_D93A0 sr;
+    PhSPrim_D93A0 prim0;
+    PhSPrim_D93A0 prim1;
+    PhSPrim_D93A0 prim2;
+    PhSPrim_D93A0 prim3;
+    virtual ~Class_000D93A0_Dtor();
+    virtual void key_anchor();
+};
+Class_000D93A0_Dtor::~Class_000D93A0_Dtor() {
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN14Class_000D93A0D2Ev);
-#else
-INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000682D0);
-#endif
 
-#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN14Class_000D93A0D1Ev);
-#else
-INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068440);
-#endif
 
-#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN14Class_000D93A0D0Ev);
 #else
+INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000682D0);
+
+INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068440);
+
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000685B0);
 #endif
 

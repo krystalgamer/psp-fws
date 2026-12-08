@@ -2234,11 +2234,67 @@ INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00076800);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00076A3C);
 
+#if FW_VERSION == 100
+struct RefObj_76C78 {
+    virtual ~RefObj_76C78();
+    s32 refCount;
+};
+struct RCPtr_76C78 {
+    RefObj_76C78 *ptr;
+    inline ~RCPtr_76C78() {
+        if (ptr != 0 && --ptr->refCount <= 0) {
+            delete ptr;
+        }
+    }
+};
+struct SPrimBase_76C78 {
+    virtual ~SPrimBase_76C78() {}
+    virtual void key_anchor();
+};
+struct PhSPrim_76C78 : public SPrimBase_76C78 {
+    u8 pad4[0x60];
+    RCPtr_76C78 tex;
+    u8 pad68[0x58];
+    virtual ~PhSPrim_76C78() {}
+    virtual void key_anchor();
+};
+class SRender_76C78 {
+public:
+    u8 pad[0x14];
+    virtual ~SRender_76C78() {}
+    virtual void key_anchor();
+};
+class PhAppBase_76C78 {
+public:
+    u8 pad4[4];
+    SRender_76C78 sr;
+    virtual ~PhAppBase_76C78() {}
+    virtual void key_anchor();
+};
+class PhApp_76C78_D : public PhAppBase_76C78 {
+public:
+    PhSPrim_76C78 prim0;
+    u8 padE0[0x300];
+    PhSPrim_76C78 prim1;
+    u8 pad4A0[0x300];
+    PhSPrim_76C78 prim2;
+    u8 pad860[0x300];
+    PhSPrim_76C78 prim3;
+    PhSPrim_76C78 prim4;
+    PhSPrim_76C78 prim5;
+    PhSPrim_76C78 prim6;
+    virtual ~PhApp_76C78_D();
+    virtual void key_anchor();
+};
+PhApp_76C78_D::~PhApp_76C78_D() {
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00076C78);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00076EB8);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_000770F8);
+#endif
 
 struct V_00077340 { void **vt; char pad[0xE68 - 4]; s32 x; };
 extern "C" void c_00077340(V_00077340 *) __asm__("func_0008E568");

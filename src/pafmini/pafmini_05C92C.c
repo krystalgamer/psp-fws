@@ -16,11 +16,53 @@ INCLUDE_ASM("nonmatchings/pafmini_05C92C", func_0005C92C);
 
 INCLUDE_ASM("nonmatchings/pafmini_05C92C", func_0005CBB4);
 
-INCLUDE_ASM("nonmatchings/pafmini_05C92C", _ZN14Class_000D8898D2Ev);
-
-INCLUDE_ASM("nonmatchings/pafmini_05C92C", _ZN14Class_000D8898D1Ev);
-
-INCLUDE_ASM("nonmatchings/pafmini_05C92C", _ZN14Class_000D8898D0Ev);
+struct RefObj_D8898 {
+    virtual ~RefObj_D8898();
+    s32 refCount;
+};
+struct RCPtr_D8898 {
+    RefObj_D8898 *ptr;
+    inline ~RCPtr_D8898() {
+        if (ptr != 0 && --ptr->refCount <= 0) {
+            delete ptr;
+        }
+    }
+};
+struct SPrimBase_D8898 {
+    virtual ~SPrimBase_D8898() {}
+    virtual void key_anchor();
+};
+struct PhSPrim_D8898 : public SPrimBase_D8898 {
+    u8 pad4[0x60];
+    RCPtr_D8898 tex;
+    u8 pad68[0x58];
+    virtual ~PhSPrim_D8898() {}
+    virtual void key_anchor();
+};
+struct SRender_D8898 {
+    void *vt;
+    u8 pad[0x1C];
+    inline ~SRender_D8898() { vt = &D_000D1930; }
+};
+struct M_D8898_6B8 {
+    u8 pad[0x10];
+    inline ~M_D8898_6B8() { func_0005A984((int) this); }
+};
+class Class_000D8898_Dtor : public paf::PhWidget {
+public:
+    u8 pad[0x390 - sizeof(paf::PhWidget)];
+    SRender_D8898 sr;
+    PhSPrim_D8898 prim0;
+    PhSPrim_D8898 prim1;
+    PhSPrim_D8898 prim2;
+    PhSPrim_D8898 prim3;
+    u8 pad6B0[8];
+    M_D8898_6B8 m6B8;
+    virtual ~Class_000D8898_Dtor();
+    virtual void key_anchor();
+};
+Class_000D8898_Dtor::~Class_000D8898_Dtor() {
+}
 
 extern "C" void func_000600A4(u8 *, s32);
 
