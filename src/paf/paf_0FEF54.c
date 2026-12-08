@@ -260,7 +260,26 @@ void func_000FFB04(s32 self) {
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFB04);
 #endif
 
+#if FW_VERSION == 100
+struct Obj_FFB44 {
+    u8 pad[0x1C];
+    void *unk1C;
+    void *unk20;
+    u8 unk24;
+};
+
+extern "C" s32 func_000FFB44(s32 arg0) {
+    Obj_FFB44 *self = (Obj_FFB44 *) arg0;
+    void *p = self->unk1C;
+    self->unk24 = 0;
+    func_00100A88(p);
+    self->unk1C = 0;
+    func_001017B4(self->unk20);
+    self->unk20 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFB44);
+#endif
 
 #if FW_VERSION < 260
 void func_000FFB80(s32 *p, s32 v) __asm__("func_000FFB80");
