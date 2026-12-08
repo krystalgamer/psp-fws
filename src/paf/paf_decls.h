@@ -11369,7 +11369,11 @@ extern void func_0001C3F8(void);
 extern void func_00052978(char *, const char **, s32);
 extern void sceGuEnable(void);
 extern void func_00069608(void);
+#if FW_VERSION == 100
+extern s32 func_0011D2A8(void *, float, float, float, float);
+#else
 extern void func_0011D2A8(void);
+#endif
 extern u8 D_00139800[];
 extern u8 D_00178014[];
 extern u8 D_00178012[];

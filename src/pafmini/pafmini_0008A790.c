@@ -719,7 +719,30 @@ s32 paf::Surface::GetActivePage(paf::Surface::PageMode mode) const {
     return *(s32 *) ((u8 *) this + 0x4C);
 }
 
+#if FW_VERSION == 100
+extern void *D_0010FC24;
+extern "C" void func_000AAA54(void);
+extern "C" s32 func_000AA6D0(void *, float, float, float, float);
+extern "C" void func_0008F974(void *);
+extern "C" s32 func_0008EC24(void *self_, float f12, float f13, float f14, float f15) {
+    u8 *self = (u8 *) self_;
+    if (*(void **) (self + 0x58) == 0 && *(void **) (self + 0x60) == 0) {
+        return 0x66;
+    }
+    if (self[0x2C] != 0) {
+        func_000AAA54();
+        self[0x2C] = 0;
+    }
+    s32 r = func_000AA6D0(self, f12, f13, f14, f15);
+    if (r == 0) {
+        D_0010FC24 = self;
+        func_0008F974(self);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008EC24);
+#endif
 
 s32 func_0008ED14(void) {
     return 0x67;
@@ -929,7 +952,34 @@ extern "C" void func_000A9CA4(s32 thresh, LinkNode_FC30 *p) {
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A9CA4);
 #endif
 
+#if FW_VERSION == 100
+struct Surf8F974 {
+    u8 pad0[0x10];
+    LinkNode_FC30 node;
+    u8 pad18[0x50];
+    s32 unk68;
+};
+extern "C" void func_0008F974(void *self_) {
+    Surf8F974 *self = (Surf8F974 *) self_;
+    PafSemaLock lk(&D_0010FC40);
+    LinkNode_FC30 *node = &self->node;
+    self->node.a->b = node->b;
+    node->b->a = self->node.a;
+    for (LinkNode_FC30 *p = D_0010FC30.b; p != &D_0010FC30; p = p->b) {
+        if (p == &D_0010FC38 || self->unk68 >= (p ? (Surf8F974 *) ((u8 *) p - 0x10) : 0)->unk68) {
+            LinkNode_FC30 *prev = p->a;
+            self->node.a = prev;
+            node->b = prev->b;
+            LinkNode_FC30 *old = prev->b;
+            prev->b = node;
+            old->a = node;
+            return;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008F974);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A9E24);
 
