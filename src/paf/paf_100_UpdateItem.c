@@ -841,8 +841,8 @@ extern "C" void func_000FC970(Obj_FC970 *self) {
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FC970);
 #endif
 
-extern "C" s32 func_000FE114(s32, s32, s32, s32);
-extern "C" void func_000FCA50(s32 arg0, s32 k, s32 id, u8 v) {
+extern "C" s32 func_000FE114(s32, s32, s32, bool);
+extern "C" void func_000FCA50(s32 arg0, s32 k, s32 id, bool v) {
     switch (k) {
     case 3:
         ((s32 (*)(s32, s32, s32)) func_00069234)(arg0 + 0x30, id, v);
@@ -854,7 +854,7 @@ extern "C" void func_000FCA50(s32 arg0, s32 k, s32 id, u8 v) {
     }
 }
 
-extern "C" s32 func_000FE20C(s32, s32, s32);
+extern "C" s32 func_000FE20C(s32, s32, s32, s32);
 
 extern "C" s32 func_000FCAE4(s32 arg0, s32 k, s32 id, s32 v) {
     switch (k) {
@@ -863,7 +863,7 @@ extern "C" s32 func_000FCAE4(s32 arg0, s32 k, s32 id, s32 v) {
     case 4:
         return ((s32 (*)(s32, s32, s32)) func_00069170)(arg0 + 0xF0, id, v);
     default:
-        return func_000FE20C(arg0, k, id);
+        return func_000FE20C(arg0, k, id, v);
     }
 }
 
@@ -880,7 +880,7 @@ extern "C" void func_000FCB74(s32 arg0, s32 k, s32 id, float v) {
     }
 }
 
-extern "C" s32 func_000FE438(s32, s32, s32);
+extern "C" s32 func_000FE438(s32, s32, s32, vec4 const *);
 extern "C" s32 func_000FCBFC(s32 arg0, s32 k, s32 id, vec4 const *v) {
     switch (k) {
     case 3:
@@ -888,7 +888,7 @@ extern "C" s32 func_000FCBFC(s32 arg0, s32 k, s32 id, vec4 const *v) {
     case 4:
         return ((paf::PhSPrim *) (arg0 + 0xF0))->SetStyle(id, *v);
     default:
-        return func_000FE438(arg0, k, id);
+        return func_000FE438(arg0, k, id, v);
     }
 }
 
@@ -1268,6 +1268,122 @@ void fde34_DE34(ADE34 *a, void *v) {
 
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FDEC8);
 
+#if FW_VERSION == 100
+struct StyleTargetHost {
+    void **vt;
+    u8 pad[0x18];
+    s32 w;
+    StyleTargetHost *p20;
+    StyleTargetHost *r;
+    s32 BaseSetStyleBool(s32 target, s32 id, bool v) {
+        if (__builtin_expect(target == 0, 0)) {
+            return ((s32 (*)(StyleTargetHost *, s32, bool)) vt[3])(this, id, v);
+        }
+        return -1;
+    }
+    s32 BaseSetStyleInt(s32 target, s32 id, s32 v) {
+        if (__builtin_expect(target == 0, 0)) {
+            return ((s32 (*)(StyleTargetHost *, s32, s32)) vt[4])(this, id, v);
+        }
+        return -1;
+    }
+    s32 BaseSetStyleFloat(s32 target, s32 id, float v) {
+        if (__builtin_expect(target == 0, 0)) {
+            return ((s32 (*)(StyleTargetHost *, s32, float)) vt[5])(this, id, v);
+        }
+        return -1;
+    }
+    s32 BaseSetStyleVec4(s32 target, s32 id, vec4 const *v) {
+        if (__builtin_expect(target == 0, 0)) {
+            return ((s32 (*)(StyleTargetHost *, s32, vec4 const *)) vt[6])(this, id, v);
+        }
+        return -1;
+    }
+};
+
+extern "C" s32 func_000FE114(s32 self_v, s32 target, s32 id, bool v) {
+    StyleTargetHost *self = (StyleTargetHost *) self_v;
+    switch (target) {
+    case 0:
+        if (id != 0x19) {
+            return ((s32 (*)(StyleTargetHost *, s32, bool)) self->r->vt[3])(self->r, id, v);
+        }
+        break;
+    case 1:
+        if (func_000FDD50((StyleHost *) self) < 0) return -1;
+        return ((s32 (*)(s32, s32, bool)) func_000CE728)(self->w, id, v);
+    case 2:
+        if (((s32 (*)(StyleTargetHost *)) self->vt[0x94 / 4])(self) < 0) return -1;
+        return ((s32 (*)(StyleTargetHost *, s32, bool)) self->p20->vt[3])(self->p20, id, v);
+    default:
+        break;
+    }
+    return self->BaseSetStyleBool(target, id, v);
+}
+
+extern "C" s32 func_000FE20C(s32 self_v, s32 target, s32 id, s32 v) {
+    StyleTargetHost *self = (StyleTargetHost *) self_v;
+    if (target == 0 && id == 0x19) {
+        ((void (*)(StyleTargetHost *, s32)) self->vt[0x90 / 4])(self, v);
+    }
+    switch (target) {
+    case 0:
+        if (id != 0x19) {
+            return ((s32 (*)(StyleTargetHost *, s32, s32)) self->r->vt[4])(self->r, id, v);
+        }
+        break;
+    case 1:
+        if (func_000FDD50((StyleHost *) self) < 0) return -1;
+        return ((s32 (*)(s32, s32, s32)) func_000CE7E4)(self->w, id, v);
+    case 2:
+        if (((s32 (*)(StyleTargetHost *)) self->vt[0x94 / 4])(self) < 0) return -1;
+        return ((s32 (*)(StyleTargetHost *, s32, s32)) self->p20->vt[4])(self->p20, id, v);
+    default:
+        break;
+    }
+    return self->BaseSetStyleInt(target, id, v);
+}
+
+extern "C" s32 func_000FE33C(s32 self_v, s32 target, s32 id, float v) {
+    StyleTargetHost *self = (StyleTargetHost *) self_v;
+    switch (target) {
+    case 0:
+        if (id != 0x19) {
+            return ((s32 (*)(StyleTargetHost *, s32, float)) self->r->vt[5])(self->r, id, v);
+        }
+        break;
+    case 1:
+        if (func_000FDD50((StyleHost *) self) < 0) return -1;
+        return ((s32 (*)(s32, s32, float)) func_000CE8C4)(self->w, id, v);
+    case 2:
+        if (((s32 (*)(StyleTargetHost *)) self->vt[0x94 / 4])(self) < 0) return -1;
+        return ((s32 (*)(StyleTargetHost *, s32, float)) self->p20->vt[5])(self->p20, id, v);
+    default:
+        break;
+    }
+    return self->BaseSetStyleFloat(target, id, v);
+}
+
+extern "C" s32 func_000FE438(s32 self_v, s32 target, s32 id, vec4 const *v) {
+    StyleTargetHost *self = (StyleTargetHost *) self_v;
+    switch (target) {
+    case 0:
+        if (id != 0x19) {
+            return ((s32 (*)(StyleTargetHost *, s32, vec4 const *)) self->r->vt[6])(self->r, id, v);
+        }
+        break;
+    case 1:
+        if (func_000FDD50((StyleHost *) self) < 0) return -1;
+        return ((s32 (*)(s32, s32, vec4 const *)) func_000CE9D0)(self->w, id, v);
+    case 2:
+        if (((s32 (*)(StyleTargetHost *)) self->vt[0x94 / 4])(self) < 0) return -1;
+        return ((s32 (*)(StyleTargetHost *, s32, vec4 const *)) self->p20->vt[6])(self->p20, id, v);
+    default:
+        break;
+    }
+    return self->BaseSetStyleVec4(target, id, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FE114);
 
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FE20C);
@@ -1275,6 +1391,7 @@ INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FE20C);
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FE33C);
 
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FE438);
+#endif
 
 extern "C" int func_000FE530(StyleHost *self, int id, bool v) {
     if (id < 12)
