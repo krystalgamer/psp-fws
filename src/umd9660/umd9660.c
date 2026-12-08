@@ -1596,7 +1596,40 @@ end:
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION == 100
+s32 func_0000397C(SceUmd9660Drive *drive, u32 *out) {
+    struct {
+        u16 a;
+        u16 b;
+        u16 len;
+        u8 mode;
+    } cmd;
+    u8 buf[0x10];
+    SceUmdDrive *umd;
+
+    if (drive == NULL || out == NULL) {
+        return 0x80010016;
+    }
+    if (sceKernelDipswAll() & 0x10000) {
+        return 0;
+    }
+    cmd.mode = 2;
+    cmd.len = 0xA;
+    umd = drive->umdDrive;
+    cmd.a = 0;
+    cmd.b = 0;
+    for (;;) {
+        if (sceUmdExecReportCacheCmd(umd, &cmd, buf) == 0) {
+            break;
+        }
+        sceUmdExecReqSenseCmd(umd, umd->sense, 0x12);
+    }
+    out[0] = (buf[4] << 8) | buf[5];
+    out[1] = (buf[6] << 8) | buf[7];
+    out[2] = (buf[8] << 8) | buf[9];
+    return 0;
+}
+#elif FW_VERSION < 103
 INCLUDE_ASM("nonmatchings/umd9660", func_0000397C);
 #endif
 
