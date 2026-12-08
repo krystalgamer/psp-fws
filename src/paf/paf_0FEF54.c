@@ -517,7 +517,81 @@ void func_00100A88(struct Unk_func_00100A88_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+struct CropRect_100AF4 {
+    float u, v, su, sv;
+};
+
+extern "C" void sceGimPictureSetImagePixels(s32, s32, s32, void *);
+extern "C" void sceGuTexOffset(float, float);
+extern "C" void sceGuTexScale(float, float);
+extern "C" void func_00101DF8(void *);
+extern "C" void *func_00101D94(void *);
+extern "C" CropRect_100AF4 D_00138B78;
+
+struct VidObj_100AF4 {
+    bool active;
+    u8 pad01[0x63];
+    void *f64;
+    s32 f68;
+    s32 f6C;
+    void *f70;
+    s32 f74;
+    s32 f78;
+    s32 f7C;
+    s32 f80;
+    s32 f84;
+    s32 f88;
+};
+
+extern "C" void *func_00100AF4(VidObj_100AF4 *self, s32 step) {
+    if (self == 0 || !self->active) {
+        return 0;
+    }
+    void *cur = self->f70;
+    self->f78 -= step;
+    if (self->f78 <= 0) {
+        if (cur != 0) {
+            func_00101DF8(self->f64);
+        }
+        void *next = func_00101D94(self->f64);
+        if (next != 0 && self->f64 != 0) {
+            self->f70 = next;
+            sceGimPictureSetImagePixels(self->f6C, 0, 0, next);
+        }
+        s32 rem = self->f78;
+        self->f78 = rem + 2;
+        if (self->f7C == 3) {
+            if (self->f80 > 0) {
+                self->f88 -= self->f80;
+                if (self->f88 <= 0) {
+                    self->f78 = rem + 3;
+                    self->f88 += self->f84;
+                }
+            } else {
+                self->f88 += self->f80;
+                if (self->f88 <= 0) {
+                    self->f78 = rem + 1;
+                    self->f88 += self->f84;
+                }
+            }
+        }
+    }
+    self->f74 += step;
+    if (cur != 0) {
+        sceGimPictureActivate(self->f6C);
+        CropRect_100AF4 *crop = (CropRect_100AF4 *)sceGimPictureGetImageCrop(self->f6C);
+        if (crop == 0) {
+            crop = &D_00138B78;
+        }
+        sceGuTexOffset(crop->u, crop->v);
+        sceGuTexScale(crop->su, crop->sv);
+    }
+    return cur;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100AF4);
+#endif
 
 #if FW_VERSION < 282
 u8 func_00100C44(struct Unk_func_00100C44_0 *arg0, s32 arg1) {
@@ -713,7 +787,7 @@ extern u8 D_001A5C85;
 extern "C" s32 func_00102510(void *, void *);
 extern "C" s32 sceAtracSetDataAndGetID(void *, s32);
 extern "C" void func_00101F40(void *, s32, s32);
-extern "C" void func_0010189C(void);
+extern "C" s32 func_0010189C(s32, void *);
 extern "C" s32 sceKernelCreateThread(const char *, void *, s32, s32, u32, void *);
 struct Buf_A4700 { u8 pad[8]; void *data; s32 padC; s32 size; };
 struct Obj_A4700 {
@@ -896,7 +970,61 @@ void func_0010187C(struct Unk_func_0010187C_0 *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" s32 sceAtracDecodeData(s32, u8 *, u32 *, s32 *, s32 *);
+extern "C" void sceKernelExitDeleteThread(s32);
+extern "C" u8 *func_001021CC(void *);
+
+struct AtracObj_10189C {
+    bool running;
+    u8 pad01[7];
+    s32 id08;
+    u8 *buf0C;
+    u8 *tmp10;
+    bool decoded14;
+    u8 pad15[3];
+    Unk_func_00102234_0 *ring18;
+};
+
+extern "C" s32 func_0010189C(s32 argsize, void *argp) {
+    AtracObj_10189C *self = *(AtracObj_10189C **)argp;
+    u32 samples = 0;
+    s32 end = (self->ring18 == 0);
+    s32 remain = 0;
+    u32 acc = 0;
+    while (self->running) {
+        if (end != 0) {
+            sceKernelDelayThread(1000);
+        } else {
+            sceAtracDecodeData(self->id08, self->buf0C, &samples, &end, &remain);
+            self->decoded14 = true;
+            samples *= 4;
+            u8 *src = self->buf0C;
+            while (acc + samples >= 0x2000) {
+                u32 chunk = 0x2000 - acc;
+                u8 *dst = func_001021CC(self->ring18);
+                if (dst == 0) {
+                    break;
+                }
+                sce_paf_private_memcpy(dst, self->tmp10, acc);
+                sce_paf_private_memcpy(dst + acc, src, chunk);
+                func_00102234(self->ring18);
+                src += chunk;
+                acc = 0;
+                samples -= chunk;
+            }
+            sce_paf_private_memcpy(self->tmp10 + acc, src, samples);
+            acc += samples;
+        }
+    }
+    func_00101718(self);
+    _ZdlPv(self);
+    sceKernelExitDeleteThread(0);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_0010189C);
+#endif
 
 #if FW_VERSION < 260
 void func_000A4CC0(struct Unk_func_00101AC0_0 *arg0, s32 arg1, s32 arg2) {
