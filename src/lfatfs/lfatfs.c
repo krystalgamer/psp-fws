@@ -4793,7 +4793,57 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00008794);
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/lfatfs", EraseAndFreeBlock);
 
+#if FW_VERSION == 100
+s32 CreateLPTable(LFlashDev *dev) {
+    LFlashSegment *seg;
+    LFlashSegment *segs;
+    void *p;
+    u32 size;
+    u32 i;
+    s32 ret;
+
+    lflashAssert(dev->nSegments != 0, D_0000C56C, "CreateLPTable", 0x77B);
+    size = dev->nSegments * sizeof(LFlashSegment);
+    p = sceKernelAllocHeapMemory(D_0000EED0.heapId, size);
+    if (p == NULL) {
+        lflashAssert(0, D_0000C56C, D_0000D8C0, 0x1CA);
+    }
+    dev->segments = p;
+    if (dev->segments == NULL) {
+        return 0x80270001;
+    }
+    memset(dev->segments, 0, size);
+    seg = dev->segments;
+    for (i = 0; i < dev->nSegments; i++) {
+        ret = SegmentCreateLpt(dev, i, seg);
+        if (ret == (s32)0x80270001) {
+            goto err;
+        }
+        if (ret != 0) {
+            Kprintf("lflash.c:%s:SegmentCreateLpt failed\n", "CreateLPTable");
+            goto err;
+        }
+        seg++;
+    }
+    return 0;
+
+err:
+    segs = dev->segments;
+    for (i = 0, seg = segs; i < dev->nSegments; i++, seg++) {
+        if (seg->lpTable != NULL) {
+            sceKernelFreeHeapMemory(D_0000EED0.heapId, seg->lpTable);
+            seg->lpTable = NULL;
+        }
+    }
+    if (dev->segments != NULL) {
+        sceKernelFreeHeapMemory(D_0000EED0.heapId, dev->segments);
+        dev->segments = NULL;
+    }
+    return 0x80270001;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", CreateLPTable);
+#endif
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 310
