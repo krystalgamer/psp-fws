@@ -739,7 +739,34 @@ M2C_UNK *func_000126BC(void) {
     return &D_0016F034;
 }
 
+#if FW_VERSION == 100
+struct Lock126C8 {
+    long id;
+    Lock126C8() { id = sceKernelSuspendDispatchThread(); }
+    ~Lock126C8() { sceKernelResumeDispatchThread(id); }
+};
+struct Obj126C8 {
+    u8 pad0[0x1C];
+    void *f1C;
+    s32 f20;
+    s32 f24;
+};
+extern "C" PSJSValue func_000095AC(void *, s32);
+extern "C" s32 func_000126C8(PSJSObject *arg0, const psjsname &name, PSJSValue *out) {
+    Obj126C8 *self = (Obj126C8 *)arg0;
+    void *ctx = self->f1C;
+    if (__builtin_expect(*(const s32 *)&name != M2C_FIELD(ctx, s32 *, 0x184), 0)) {
+        return arg0->PSJSObject::GetAttr(name, out);
+    }
+    if (out != 0) {
+        Lock126C8 lk;
+        *out = func_000095AC(self->f1C, self->f24);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_000126C8);
+#endif
 
 extern "C" void func_00012784(PSJSObject *self, psjsname const *n, PSJSValue const *v) {
     if (__builtin_expect(*(s32 *)n != *(s32 *)(*(char **)((char *)self + 0x1C) + 0x184), 0)) {

@@ -726,7 +726,34 @@ s32 *func_0001195C(void) {
     return &D_000FDB8C;
 }
 
+#if FW_VERSION == 100
+struct Lock11968 {
+    long id;
+    Lock11968() { id = sceKernelSuspendDispatchThread(); }
+    ~Lock11968() { sceKernelResumeDispatchThread(id); }
+};
+struct Obj11968 {
+    u8 pad0[0x1C];
+    void *f1C;
+    s32 f20;
+    s32 f24;
+};
+extern "C" PSJSValue func_00008E78(void *, s32);
+extern "C" s32 func_00011968(PSJSObject *arg0, const psjsname &name, PSJSValue *out) {
+    Obj11968 *self = (Obj11968 *)arg0;
+    void *ctx = self->f1C;
+    if (__builtin_expect(*(const s32 *)&name != M2C_FIELD(ctx, s32 *, 0x184), 0)) {
+        return arg0->PSJSObject::GetAttr(name, out);
+    }
+    if (out != 0) {
+        Lock11968 lk;
+        *out = func_00008E78(self->f1C, self->f24);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00011968);
+#endif
 
 extern "C" void func_00011A14(int *p, int *n, void *v);
 
