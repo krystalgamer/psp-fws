@@ -200,7 +200,29 @@ s32 sceUsbstorSendData(void *buf, u32 size, u32 timeout)
 INCLUDE_ASM("nonmatchings/usbstor", sceUsbstorSendData);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 sceUsbstorRecvData(void *buf, u32 size, u32 timeout)
+{
+    UsbStorReq *req = &((UsbStorCtx *)&D_000029F0)->recvReq;
+    UsbStorCtx *ctx = (UsbStorCtx *)&D_000029F0;
+    u8 *cbw = (u8 *)ctx->unk14C;
+    u32 xferred = ctx->unk68;
+    u32 dataLen = *(u32 *)(cbw + 8);
+    u32 remain = dataLen - xferred;
+
+    if (buf == NULL)
+        return 0x80243103;
+    ctx->unk64 = 1;
+    ctx->unk68 = xferred + size;
+    if ((s8)cbw[0xC] < 0)
+        return 0x80243107;
+    if (xferred >= dataLen || size == 0)
+        return 0;
+    req->size = (remain < size) ? remain : size;
+    req->data = buf;
+    return func_00001908(timeout);
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/usbstor", sceUsbstorRecvData);
 #endif
 
