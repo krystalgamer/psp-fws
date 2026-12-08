@@ -126,7 +126,21 @@ s8 sceSysconGetWlanLedCtrl(void) {
     return (s8) D_00004600.unk44;
 }
 
+#if FW_VERSION == 100
+s32 func_00001CA0(s32 cb, s32 arg, s32 idx) {
+    u32 gp;
+    s32 intr = sceKernelCpuSuspendIntr();
+
+    D_00004600.cbs.cb[idx].func = (void *)cb;
+    __asm__ volatile("move %0, $gp" : "=r"(gp));
+    D_00004600.cbs.cb[idx].gp = gp;
+    D_00004600.cbs.cb[idx].arg = (void *)arg;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/syscon_13D0", func_00001CA0);
+#endif
 
 INCLUDE_ASM("nonmatchings/syscon_13D0", func_00001D14);
 
