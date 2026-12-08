@@ -1243,7 +1243,35 @@ struct V24_110CD8 {
     virtual void v1C();
     virtual void v20();
     virtual int v24(s32, s32, float);
+    virtual int v28(s32, s32, const vec4 &);
 };
+struct W_AnimApp {
+    u8 pad[0x1E8];
+    V24_110CD8 *app;
+};
+struct A1_AnimT {
+    u8 pad[0x10];
+    float t;
+};
+struct A3_110D3C {
+    u8 pad[0x20];
+    vec4 v20;
+    vec4 v30;
+};
+struct A3_110DE0 {
+    u8 pad[0x760];
+    vec4 v760;
+    vec4 v770;
+};
+struct A3_115A00 {
+    u8 pad[0x280];
+    vec4 v280;
+    vec4 v290;
+    vec4 v2A0;
+    vec4 v2B0;
+};
+vec4 operator*(const vec4 &, float);
+vec4 operator+(const vec4 &, const vec4 &);
 extern "C" const float D_0019C5AC;
 extern "C" void func_00110CD8(void *a0, void *a1, s32 a2, vec4 *a3) {
     float f0 = a3->x;
@@ -1265,9 +1293,32 @@ extern "C" void func_00110CD8(void *a0, void *a1, s32 a2, vec4 *a3) {
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00110CD8);
 #endif
 
+#if FW_VERSION == 100
+extern "C" const float D_0019C5B0;
+extern "C" const float D_0019C5B4;
+extern "C" void func_00110D3C(W_AnimApp *a0, A1_AnimT *a1, s32 a2, A3_110D3C *a3) {
+    float t = a1->t;
+    const vec4 &b = a3->v30;
+    V24_110CD8 *app = a0->app;
+    vec4 v = a3->v20 * (D_0019C5B0 - t) + b * t;
+    app->v24(7, 0x14, v.x);
+}
+
+extern "C" void func_00110DE0(W_AnimApp *a0, A1_AnimT *a1, s32 a2, A3_110DE0 *a3) {
+    float t = a1->t;
+    float s = D_0019C5B4 - t;
+    const vec4 &va = a3->v760;
+    const vec4 &vb = a3->v770;
+    V24_110CD8 *app1 = a0->app;
+    app1->v28(8, 0x13, va * s + vb * t);
+    V24_110CD8 *app2 = a0->app;
+    app2->v28(9, 0x13, va * s + vb * t);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00110D3C);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00110DE0);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B7210);
@@ -1878,9 +1929,36 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011519C);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_001155CC);
 
+#if FW_VERSION == 100
+extern "C" const float D_0019CCC8;
+extern "C" const float D_0019CCCC;
+extern "C" const float D_0019CCD0;
+extern "C" void func_00115A00(W_AnimApp *a0, A1_AnimT *a1, s32 a2, A3_115A00 *a3) {
+    float t = a1->t;
+    float s = D_0019CCC8 - t;
+    const vec4 &va = a3->v280;
+    const vec4 &vb = a3->v290;
+    V24_110CD8 *app1 = a0->app;
+    app1->v24(0x1C, 0x14, (va * s + vb * t).w);
+    V24_110CD8 *app2 = a0->app;
+    app2->v24(0x1D, 0x14, (va * s + vb * t).w);
+}
+
+extern "C" void func_00115B18(W_AnimApp *a0, A1_AnimT *a1, s32 a2, A3_115A00 *a3) {
+    float t = a1->t;
+    const vec4 &b = a3->v2B0;
+    vec4 v = a3->v2A0 * (D_0019CCCC - t) + b * t;
+    a0->app->v28(0x1C, 0x10, v);
+    float d = D_0019CCD0;
+    v.x += d;
+    v.y -= d;
+    a0->app->v28(0x1D, 0x10, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00115A00);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00115B18);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00115BF8);
 
