@@ -229,10 +229,13 @@ struct Unk_func_00008318_temp_a0 {
 };
 
 extern s32 D_000094F0;
+extern char D_00009520[];
 extern char D_00009550[];
 extern s32 D_00009554;
 extern char D_00009584[];
+extern char D_000095B4[];
 extern char D_00009608[];
+extern char D_00009664[];
 extern char D_00009A20[];
 extern char D_00009A3C[];
 extern char D_00009A6C[];

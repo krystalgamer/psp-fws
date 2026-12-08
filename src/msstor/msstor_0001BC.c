@@ -400,7 +400,36 @@ s32 func_00001474(SceMSstorDev *dev) {
     return func_000006DC(dev, 0x11, 0, 0, 1000);
 }
 
+#if FW_VERSION == 100
+s32 func_0000149C(SceMSstorDev *dev) {
+    s32 i;
+    s32 ret;
+    u8 buf[16];
+
+    for (i = 0; i < 1000; i++) {
+        ret = func_000019C8(dev, 10, 2);
+        if (ret != 0)
+            return ret;
+        ret = func_00001794(dev, buf);
+        if (ret != 0)
+            return ret;
+        if ((s8)buf[0] < 0) {
+            ret = func_00001794(dev, buf);
+            if (ret != 0)
+                return ret;
+            if (buf[0] & 0x40) {
+                if (!(buf[0] & 1))
+                    return -1;
+                dev->writable = 0;
+            }
+            return 0;
+        }
+    }
+    return -4;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_0000149C);
+#endif
 
 s32 func_00001558(struct Unk_func_00001558_0 *arg0) {
     return arg0->unk4E60;

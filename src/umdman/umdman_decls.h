@@ -955,4 +955,10 @@ M2C_UNK sceUmdRegisterReplaceCallBack(void (*)(s32));
 s32 sceUmd_0F7E578A();
 s32 sceUmd_3CE40626(void);
 
+#if FW_VERSION == 100
+void func_000053F0(s32 cmd, SceUmdSpkParam *spk, void *a2, s32 a3, void *a4, void *a5, s32 a6);
+s32 sceAtaCheckXferReady(s32 driveId, s32 a1, s32 a2);
+void sceAta_driver_F61EAFC0(void);
+#endif
+
 #endif

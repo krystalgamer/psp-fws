@@ -898,11 +898,61 @@ int func_00001E24(Guid *a, Guid *b)
 }
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+unsigned int func_00001E8C(const unsigned char *buf, unsigned int *pos, unsigned int size)
+{
+	unsigned int p = *pos;
+	unsigned int v = 0;
+	int i;
+
+	if (p + 4 <= size) {
+		v = buf[p];
+		v |= buf[p + 1] << 8;
+		v |= buf[p + 2] << 16;
+		v |= buf[p + 3] << 24;
+		*pos = p + 4;
+	} else {
+		for (i = 0; i < 4; i++) {
+			unsigned char c;
+			if (p + i + 1 <= size)
+				c = buf[p + i];
+			else
+				c = 0;
+			v |= c << (i * 8);
+		}
+		*pos = p + size;
+	}
+	return v;
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00001E8C);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION == 100
+unsigned short func_00001F20(const unsigned char *buf, unsigned int *pos, unsigned int size)
+{
+	unsigned int p = *pos;
+	unsigned int v = 0;
+	int i;
+
+	if (p + 2 <= size) {
+		v = buf[p];
+		v |= buf[p + 1] << 8;
+		*pos = p + 2;
+	} else {
+		for (i = 0; i < 2; i++) {
+			unsigned char c;
+			if (p + i + 1 <= size)
+				c = buf[p + i];
+			else
+				c = 0;
+			v |= c << (i * 8);
+		}
+		*pos = p + size;
+	}
+	return v;
+}
+#elif FW_VERSION == 102
 unsigned short func_00001F20(const unsigned char *buf, unsigned int *pos, unsigned int size)
 {
 	unsigned int p = *pos;
@@ -928,7 +978,7 @@ unsigned short func_00001F20(const unsigned char *buf, unsigned int *pos, unsign
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 250)
+#if FW_VERSION >= 103 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00001F20);
 #endif
 
@@ -1699,7 +1749,28 @@ unsigned int func_00002FE0(unsigned int a, unsigned int b, unsigned int start, u
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002FE0);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+s32 func_0000302C(s32 arg0)
+{
+	AtracInfo *info = (AtracInfo *)arg0;
+	s32 ret = 0;
+	switch (info->state) {
+	case 3:
+		ret = func_000030A8(info);
+		break;
+	case 4:
+		ret = func_000030D0(info);
+		break;
+	case 5:
+		if (info->unkC > info->unk1C)
+			ret = func_000030A8(info);
+		else
+			ret = func_000030D0(info);
+		break;
+	}
+	return ret;
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_0000302C);
 #endif
 

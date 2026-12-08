@@ -65,7 +65,55 @@ INCLUDE_ASM("nonmatchings/rtc", sceRtcSynchronize);
 
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetCurrentTick);
 
+#if FW_VERSION == 100
+s32 sceRtcSetCurrentSecureTick(const u64 *tick) {
+    u32 oldK1;
+    u64 sysTime, curClock;
+    s32 intr, ret;
+    u8 buf[8];
+
+    if (tick == NULL)
+        return (s32)0x80000103;
+    oldK1 = shiftK1();
+    if (k1IsUserMode() && (s32)tick < 0) {
+        setK1(oldK1);
+        return (s32)0x80000023;
+    }
+    sceKernelPowerLock(0);
+    sysTime = sceKernelGetSystemTimeWide();
+    curClock = (sysTime - g_rtc.sysTimeAtSync) + g_rtc.clockUs;
+    intr = sceKernelCpuSuspendIntr();
+    g_rtc.secureBaseTick = *tick - curClock;
+    g_rtc.secureTickValid = 1;
+    g_rtc.secureTickOffset = *tick - sysTime;
+    sceKernelCpuResumeIntr(intr);
+    ret = sceSysconReadScratchPad(0x18, buf, 8);
+    if (ret < 0) {
+        sceKernelPowerUnlock(0);
+        setK1(oldK1);
+        return ret;
+    }
+    {
+        u64 val = g_rtc.secureBaseTick;
+        buf[0] = (u8)(val >> 19);
+        buf[1] = (u8)(val >> 27);
+        buf[2] = (u8)(val >> 35);
+        buf[3] = (u8)(val >> 43);
+        buf[4] = (u8)(val >> 51);
+    }
+    ret = sceSysconWriteScratchPad(0x18, buf, 8);
+    if (ret < 0) {
+        sceKernelPowerUnlock(0);
+        setK1(oldK1);
+        return ret;
+    }
+    sceKernelPowerUnlock(0);
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetCurrentSecureTick);
+#endif
 
 #if FW_VERSION < 270
 s32 sceRtcSetAlarmTick(const u64 *tick) {
@@ -586,7 +634,42 @@ INCLUDE_ASM("nonmatchings/rtc", sceRtcGetTime_t);
 
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetTick);
 
+#if FW_VERSION == 100
+s32 sceRtcGetTick(const pspTime *date, u64 *tick) {
+    u32 oldK1 = shiftK1();
+    s32 leap;
+    s32 i;
+    u64 val;
+
+    if ((k1IsUserMode() && IS_USER_ADDR(date) == 0) || (k1IsUserMode() && IS_USER_ADDR(tick) == 0)) {
+        setK1(oldK1);
+        return (s32)0x80000023;
+    }
+    if (date->year == 0 || date->year > 9999) {
+        setK1(oldK1);
+        return (s32)0x800001FE;
+    }
+    {
+        s32 year = date->year;
+        val = (s64)(s32)(year * 365 + (year + 3) / 4 - (year + 99) / 100 + (year + 399) / 400 - 366);
+        leap = sceRtcIsLeapYear(year);
+    }
+    for (i = 0; i < date->month - 1; i++) {
+        val += g_daysInMonth[leap][i];
+    }
+    val += date->day - 1;
+    val = val * 24 + date->hour;
+    val = val * 60 + date->minutes;
+    val = val * 60 + date->seconds;
+    val = val * 1000000 + date->microseconds;
+    if (tick != NULL)
+        *tick = val;
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rtc", sceRtcGetTick);
+#endif
 
 #if FW_VERSION < 270
 s32 sceRtcTickAddMonths(u64 *destTick, const u64 *srcTick, s32 numMonths) {

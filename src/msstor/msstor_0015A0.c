@@ -578,7 +578,31 @@ bad:
     return (dev->unk8 != -1) - 1;
 }
 
+#if FW_VERSION == 100
+s32 func_00003BD4(SceMSstorDev *dev, s32 a1, s32 a2, s32 a3) {
+    s32 ret;
+    u8 st[16];
+
+    if (a2 < 0)
+        return -1;
+    ret = func_000008F0(dev, a1, a2, 0x40, 0, 0);
+    if (ret != 0)
+        return ret;
+    ret = func_000008B8(dev, 0xAA, 5);
+    if (ret != 0) {
+        if (ret != -6)
+            return ret;
+        ret = func_0000083C(dev, 3, 1, st);
+        if (ret != 0)
+            return ret;
+        if (st[0] & 5)
+            return (st[0] & 1) ? -9 : -8;
+    }
+    return func_0000083C(dev, 0x16, 4, a3);
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00003BD4);
+#endif
 
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00003CA4);
 
