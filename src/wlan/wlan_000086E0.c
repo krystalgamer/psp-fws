@@ -850,7 +850,48 @@ s32 func_0000E088(SceWlanMac *m, u8 *f) {
     return 0;
 }
 
+#if FW_VERSION == 100
+typedef struct __attribute__((packed)) {
+    u16 cmd;
+    u16 len;
+    u16 seq;
+    u16 res;
+    u16 p1;
+    u8 p2;
+    u8 p3;
+} WlanCmdHdr1C;
+
+s32 func_0000E180(void *dev, u32 arg1, u32 arg2, u32 arg3)
+{
+    void *ctx = M2C_FIELD(M2C_FIELD(dev, void **, 0x7C), void **, 0x40);
+    WlanCmdHdr1C *hdr = (WlanCmdHdr1C *)((u8 *)ctx + 4);
+
+    memset(hdr, 0, 0xC);
+    hdr->cmd = 0x1C;
+    hdr->len = 0xC;
+    hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
+    if (arg1 == 0) {
+        hdr->p1 = 1;
+        if (arg2 == 1)
+            hdr->p2 |= 2;
+        else if (arg2 == 2)
+            ;
+        else if (arg2 == 0)
+            hdr->p2 |= 4;
+        if (arg3 == 1)
+            hdr->p2 |= 1;
+        else
+            hdr->p2 &= ~1;
+    } else {
+        hdr->p1 = 0;
+    }
+    func_0000B194(hdr, 0xC);
+    func_0000C488(dev, hdr, 0xC);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000E180);
+#endif
 
 s32 func_0000E2CC(SceWlanMac *m, u8 *f) {
     SceWlanMlmeMsg *msg = func_0000840C(m->sc, sizeof(SceWlanMlmeMsg));
