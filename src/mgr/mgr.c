@@ -583,7 +583,40 @@ s32 func_00000EE8(s32 id, void *mac) {
 
 INCLUDE_ASM("nonmatchings/mgr", func_00000FE8);
 
+#if FW_VERSION == 100
+s32 func_00001308(void) {
+    s32 ret;
+
+    g_mgrLeafSize = sceIdStorageGetLeafSize();
+    ret = func_00000FE8();
+    if (ret < 0) {
+        return ret;
+    }
+    ret = func_00000DBC(0, (u8 *)&D_0000B6C8, 0x10);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = func_00000DBC(0xC, (u8 *)&D_0000B6C8 + 0x10, 0x8);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = func_00000DBC(0x28, (u8 *)&D_0000B6C8 + 0x18, 0x8);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = func_00000DBC(0x40, (u8 *)&D_0000B6C8 + 0x20, 0x10);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = func_00000DBC(0x48, (u8 *)&D_0000B6C8 + 0x30, 0x10);
+    if (ret < 0) {
+        return ret;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/mgr", func_00001308);
+#endif
 
 #if FW_VERSION < 340
 s32 *func_000013C8(void) {

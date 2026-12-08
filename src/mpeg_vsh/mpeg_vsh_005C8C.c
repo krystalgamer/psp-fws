@@ -751,7 +751,7 @@ void func_000060D0(s32 arg0, s32 arg1) {
         var_s0 = temp_a1;
         do {
             var_s0 -= 1;
-            func_00006234(var_s1);
+            func_00006234((u8 *)var_s1);
             var_s1 += 0x10;
         } while (var_s0 != 0);
     }
@@ -832,7 +832,27 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh_005C8C", func_00007D88);
 INCLUDE_ASM("nonmatchings/mpeg_vsh_005C8C", func_00007E14);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+void func_00006234(u8 *p) {
+    u8 a0 = p[0], a15 = p[15];
+    u8 a1 = p[1], a14 = p[14];
+    u8 a2 = p[2], a13 = p[13];
+    u8 a3 = p[3], a12 = p[12];
+    u8 a4 = p[4], a11 = p[11];
+    u8 a5 = p[5], a10 = p[10];
+    u8 a6 = p[6], a9 = p[9];
+    u8 a7 = p[7], a8 = p[8];
+
+    p[0] = a15; p[15] = a0;
+    p[1] = a14; p[14] = a1;
+    p[2] = a13; p[13] = a2;
+    p[3] = a12; p[12] = a3;
+    p[4] = a11; p[11] = a4;
+    p[5] = a10; p[10] = a5;
+    p[6] = a9;  p[9] = a6;
+    p[7] = a8;  p[8] = a7;
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/mpeg_vsh_005C8C", func_00006234);
 #endif
 
