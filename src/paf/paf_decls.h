@@ -998,6 +998,7 @@ public:
     s32 WidgetType();
     int GetTime(paf::PhClock::datetime_t&);
     s32 SetTime(paf::PhClock::datetime_t const&);
+    int SetDateFormat(int);
 #else
     s32 WidgetType();
     struct datetime_t { s16 unk0; s16 unk2; s16 unk4; s16 unk6; };
@@ -1604,7 +1605,11 @@ public:
 #endif
     virtual int GetAttr(psjsname const&, PSJSValue*) const;
     virtual void SetAttr(psjsname const&, PSJSValue const&);
+#if FW_VERSION == 100
+    virtual void DelAttr(psjsname const&);
+#else
     virtual int DelAttr(psjsname const&);
+#endif
     virtual int GetAttr(int, PSJSValue*) const;
     virtual void SetAttr(int, PSJSValue const&);
     virtual void DelAttr(int);

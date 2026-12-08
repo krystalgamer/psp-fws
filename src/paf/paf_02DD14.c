@@ -37,7 +37,11 @@ INCLUDE_ASM("nonmatchings/paf_02DD14", _ZN10PSJSObject7SetAttrERK8psjsnameRK9PSJ
 INCLUDE_ASM("nonmatchings/paf_02DD14", _ZN10PSJSObject7DelAttrERK8psjsname);
 #endif
 
-#if FW_VERSION < 200
+#if FW_VERSION == 100
+void PSJSObject::DelAttr(psjsname const &name) {
+    func_0002EAC8(&attrs, name);
+}
+#elif FW_VERSION < 200
 int PSJSObject::DelAttr(psjsname const &name) {
     return func_0002EAC8(&attrs, name);
 }
@@ -70,4 +74,15 @@ void PSJSObject::SetAttr(int i, PSJSValue const &val) {
 INCLUDE_ASM("nonmatchings/paf_02DD14", _ZN10PSJSObject7SetAttrEiRK9PSJSValue);
 #endif
 
+#if FW_VERSION == 100
+void PSJSObject::DelAttr(int i) {
+    psjsstring s(i);
+    psjsname n;
+    unsigned short const *str = s.c_str();
+    func_0002CB34((s32) &n, (s32 *) context, (s32) str);
+
+    DelAttr(n);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02DD14", _ZN10PSJSObject7DelAttrEi);
+#endif

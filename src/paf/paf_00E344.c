@@ -290,9 +290,61 @@ extern "C" s32 func_0000F670(char *self, s32 arg, s32 unused, s32 flag) {
 INCLUDE_ASM("nonmatchings/paf_00E344", func_0000F670);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+extern M2C_UNK D_001A4E20;
+extern s32 D_001A4E2C;
+void *func_0000F3A4(void *, const char *);
+s32 func_0000F8E8(s32, s32);
+}
+struct ModStr_E344 {
+    void *a;
+    void *b;
+    u8 pad[0x18];
+    ModStr_E344(const char *s) : a(&D_001ABCF0), b(0) { ((void *(*)(void *, const char *))func_0000202C)(this, s); }
+    ~ModStr_E344() { ((void (*)(void *))func_00001DB4)(this); }
+};
+struct ModNode_E344 {
+    u8 pad[0x18];
+    struct Impl {
+        u8 pad[0x1C];
+        s32 ref;
+    } *impl;
+};
+struct ModIt_E344 {
+    ModNode_E344 *node;
+    u8 pad[0xC];
+};
+paf::Module::Module(const char *name, const char *arg2, int arg3) {
+    sceKernelWaitSema(D_001A4E2C, 1, 0);
+    ModIt_E344 it;
+    {
+        ModStr_E344 s(name);
+        ((void (*)(void *, void *, void *))func_0000FCC0)(&it, &D_001A4E20, &s);
+    }
+    ModIt_E344 end;
+    end.node = 0;
+    if (it.node != end.node) {
+        *(void **)this = it.node->impl;
+        (*(s32 *)((char *)it.node->impl + 0x1C))++;
+        sceKernelSignalSema(D_001A4E2C, 1);
+        return;
+    }
+    void *impl = ::operator new(0x20);
+    func_0000F3A4(impl, name);
+    *(void **)this = impl;
+    {
+        ModStr_E344 s(name);
+        *((void **(*)(void *, void *))func_0000F8E8)(&D_001A4E20, &s) = *(void **)this;
+    }
+    sceKernelSignalSema(D_001A4E2C, 1);
+    ((void (*)(void *, void *, const char *, s32))func_0000F670)(*(void **)this, this, arg2, arg3);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00E344", func_0000F310);
 
 INCLUDE_ASM("nonmatchings/paf_00E344", _ZN3paf6ModuleC1EPKcS2_i);
+#endif
 
 extern M2C_UNK D_001A4E20;
 extern s32 D_001A4E2C;

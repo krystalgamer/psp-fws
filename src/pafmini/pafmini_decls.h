@@ -3379,10 +3379,17 @@ public:
 #endif
     virtual int GetAttr(psjsname const&, PSJSValue*) const;
     virtual void SetAttr(psjsname const&, PSJSValue const&);
+#if FW_VERSION == 100
+    virtual void DelAttr(psjsname const&);
+    virtual int GetAttr(int, PSJSValue*) const;
+    virtual void SetAttr(int, PSJSValue const&);
+    virtual void DelAttr(int);
+#else
     virtual int DelAttr(psjsname const&);
     virtual int GetAttr(int, PSJSValue*) const;
     virtual void SetAttr(int, PSJSValue const&);
     virtual int DelAttr(int);
+#endif
     static void operator delete(void *);
     void DecRef() { if (--unk4 <= 0) delete this; }
     s32 unk4;
@@ -3492,7 +3499,17 @@ namespace paf {
 class Image {
 public:
 #if FW_VERSION == 100
+    struct ImageBuffer {
+        u32 ptr;
+        u32 size;
+        ImageBuffer() : ptr(0), size(0) {}
+        ImageBuffer(u32 p, u32 s) : ptr(p), size(s) {}
+    };
     ~Image();
+    ImageBuffer ToBuffer(bool);
+    ImageBuffer ToCLUTBuffer(bool);
+    int SetClip(const paf::ImageRect &);
+    int SetSubRect(const paf::ImageRect &);
 #endif
     static void Open(void*, unsigned int, void*, paf::ImageFormat);
     static Image *Open(const char*, void*, ImageFormat, unsigned int, unsigned int);

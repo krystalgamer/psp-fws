@@ -1060,14 +1060,92 @@ INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_0011BE64);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf7PhClock13SetDateFormatEi);
+struct PhClockLayout_SDF {
+    u8 pad0[0x330];
+    s32 unk330;
+    s32 unk334;
+    s32 order0;
+    s32 order1;
+    s32 order2;
+    u8 pad344[0x354 - 0x344];
+    s32 dateFormat;
+    s32 unk358;
+    s32 unk35C;
+    s32 unk360;
+    u8 pad364[0x3CC - 0x364];
+    paf::PhWidget *sep0;
+    paf::PhWidget *sep1;
+    u8 pad3D4[0x3DC - 0x3D4];
+    paf::PhWidget *widgets[3];
+};
+
+static inline void setPosNow_SDF(paf::PhWidget *w, const vec4 &p) {
+    w->SetPos_ontimer(p, 0);
+    _ZN3paf9PhHandler11KillTimerCBEi((int)w, 0x1000001);
+}
+
+struct W3_SDF {
+    float v[3];
+};
+extern "C" const W3_SDF D_00199F84;
+
+int paf::PhClock::SetDateFormat(int fmt) {
+    PhClockLayout_SDF *self = (PhClockLayout_SDF *)this;
+    if (self->unk330 == 0) {
+        return -1;
+    }
+    if (self->dateFormat == fmt) {
+        return -1;
+    }
+    W3_SDF widths = D_00199F84;
+    self->dateFormat = fmt;
+    switch (fmt) {
+    case 0x10:
+        self->order0 = 0;
+        self->order1 = 1;
+        self->order2 = 2;
+        break;
+    case 0x40:
+        self->order0 = 1;
+        self->order1 = 2;
+        self->order2 = 0;
+        break;
+    case 0x20:
+        self->order0 = 2;
+        self->order1 = 1;
+        self->order2 = 0;
+        break;
+    default:
+        return -1;
+    }
+    vec4 pos;
+    pos.x = (widths.v[self->order0] * 0.5f + -5.0f) * 11.0f;
+    pos.y = 11.0f;
+    pos.z = 0.0f;
+    pos.w = 1.0f;
+    setPosNow_SDF(self->widgets[self->order0], pos);
+
+    pos.x += (widths.v[self->order0] + 0.5f) * 11.0f * 0.5f;
+    setPosNow_SDF(self->sep0, pos);
+
+    pos.x += (widths.v[self->order1] + 0.5f) * 11.0f * 0.5f;
+    setPosNow_SDF(self->widgets[self->order1], pos);
+
+    pos.x += (widths.v[self->order1] + 0.5f) * 11.0f * 0.5f;
+    setPosNow_SDF(self->sep1, pos);
+
+    pos.x += (widths.v[self->order2] + 0.5f) * 11.0f * 0.5f;
+    setPosNow_SDF(self->widgets[self->order2], pos);
+
+    self->unk360 = 1;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", scePaf_C6CF9352);
 
-extern "C" s32 _ZN3paf7PhClock13SetDateFormatEi(void *, s32);
 extern "C" s32 scePaf_C6CF9352(void *, s32);
 extern "C" s32 func_000840A4(void *c, s32 a, s32 b) {
-    if (_ZN3paf7PhClock13SetDateFormatEi(c, a) < 0) {
+    if (((paf::PhClock *)c)->SetDateFormat(a) < 0) {
         return -1;
     }
     if (scePaf_C6CF9352(c, b) < 0) {

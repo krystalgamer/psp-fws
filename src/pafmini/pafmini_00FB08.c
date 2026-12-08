@@ -5126,9 +5126,15 @@ void PSJSObject::SetAttr(psjsname const &name, PSJSValue const &val) {
     *slot = PSJSValue(func_0002FEB4(context, val.impl));
 }
 
+#if FW_VERSION == 100
+void PSJSObject::DelAttr(psjsname const &name) {
+    func_0002BD94(&attrs, name);
+}
+#else
 int PSJSObject::DelAttr(psjsname const &name) {
     return func_0002BD94(&attrs, name);
 }
+#endif
 
 int PSJSObject::GetAttr(int i, PSJSValue *out) const {
     psjsstring s(i);
@@ -5146,7 +5152,18 @@ void PSJSObject::SetAttr(int i, PSJSValue const &val) {
     SetAttr(n, val);
 }
 
+#if FW_VERSION == 100
+void PSJSObject::DelAttr(int i) {
+    psjsstring s(i);
+    psjsname n;
+    unsigned short const *str = s.c_str();
+    func_00029E58((s32) &n, (s32 *) context, (s32) str);
+
+    DelAttr(n);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", _ZN10PSJSObject7DelAttrEi);
+#endif
 
 extern "C" void func_0002B598(s32 *a0);
 
