@@ -665,7 +665,77 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00000F98);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00000B74);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+int func_00000AD0(struct adhocctl_ctx *p)
+{
+    struct scan_req req;
+    int unk;
+    int i = 0;
+    int ret;
+    int r;
+
+    if (p->state != 0) {
+        return 0x80410B02;
+    }
+    p->state = 2;
+    for (;;) {
+        i++;
+        ret = sceWlanDevAttach();
+        if (ret == 0 || ret == 0x80410D0F) {
+            break;
+        }
+        if (ret < 0 && ret != 0x80410D0E) {
+            goto fail;
+        }
+        if (i >= p->unk20) {
+            ret = 0x80410B05;
+            goto fail;
+        }
+        sceKernelDelayThread(1000000);
+    }
+    ret = sceNetConfigUpInterface((const char *)&D_0000610C);
+    if (ret < 0) {
+        goto detach;
+    }
+    ret = sceNetConfigSetIfEventFlag((const char *)&D_0000610C, p->evf, 8);
+    if (ret < 0) {
+        goto down;
+    }
+    ret = sceWlanGetSwitchState();
+    if (ret == 0) {
+        ret = 0x80410B03;
+        goto down;
+    }
+    func_00004A64(&req, 0, sizeof(req));
+    func_00004A64(p->scan, 0, sizeof(p->scan));
+    req.type = 2;
+    req.channels[0] = 11;
+    req.channels[1] = 6;
+    req.channels[2] = 1;
+    for (i = 3; i < 14; i++) {
+        req.channels[i] = 0;
+    }
+    p->unk14 = sizeof(p->scan);
+    req.unk3C = 1;
+    req.unk40 = 0;
+    req.unk44 = 6;
+    req.unk48 = 100;
+    unk = 0;
+    ret = sceNetConfig80211ScanRequest((const char *)&D_0000610C, &req, &p->unk14, p->scan, &unk);
+    r = func_00003978(p);
+    if (((r >> 16) & 0xFFF) == 0x41) {
+        ret = r;
+    }
+down:
+    sceNetConfigSetIfEventFlag((const char *)&D_0000610C, 0, 0);
+    sceNetConfigDownInterface((const char *)&D_0000610C);
+detach:
+    sceWlanDevDetach();
+fail:
+    p->state = 0;
+    return ret;
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00000AD0);
 #endif
 
