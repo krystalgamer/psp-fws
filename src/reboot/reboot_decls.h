@@ -549,7 +549,7 @@ M2C_UNK D_00015DE4();
 s32 Kprintf(const char *fmt, ...);
 s32 UFatChdir(s32 arg0, s32 arg1);
 s32 UFatRename(s32 arg0, s32 arg1, s32 arg2);
-void bcmp(const void *a, const void *b, s32 n);
+s32 bcmp(const void *a, const void *b, s32 n);
 void bcopy(const void *src, void *dst, u32 n);
 void bzero(void *s, u32 n);
 s32 df_chdir(void *iob, char *name);

@@ -1184,7 +1184,116 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000A654);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000A7F4);
 
+#if FW_VERSION == 100
+s32 func_0000ABCC(s32 a0, s32 a1) {
+    SceIoIob *iob = (SceIoIob *)a0;
+    const char *path = (const char *)a1;
+    u8 ent[0x20];
+    u32 tmp[2];
+    UFatNode *node = NULL;
+    UFatUnit *unit;
+    const char *p;
+    s32 ret;
+
+    ret = iob2unit_v100(iob, &unit);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = func_00009D98(&node, unit, path, 0);
+    if (ret < 0) {
+        return ret;
+    }
+    if (!(node->dirent.attr & 0x10)) {
+        ret = 0x80010014;
+        goto detach;
+    }
+    p = strrchr(path, '/');
+    if (p != NULL) {
+        p++;
+    } else {
+        p = strrchr(path, ':');
+        if (p != NULL) {
+            p++;
+        } else {
+            p = path;
+        }
+    }
+    if (strcmp(".", p) == 0 || strcmp("..", p) == 0) {
+        ret = 0x80010016;
+        goto detach;
+    }
+next:
+    ret = func_000079E4((s32)node, (s32)ent, 0x20, 1);
+    if (ret < 0) {
+        goto detach;
+    }
+    if ((u32)ret >= 0x20) {
+        if (ent[0] == 0xE5) {
+            goto next;
+        }
+        if (ent[0] != 0) {
+            if (ent[0xB] & 8) {
+                goto next;
+            }
+            ret = 0x8001005A;
+            if (!(ent[0xB] & 0x10)) {
+                goto detach;
+            }
+            if (bcmp(".          ", ent, 11) == 0) {
+                goto next;
+            }
+            if (bcmp("..         ", ent, 11) == 0) {
+                goto next;
+            }
+            goto detach;
+        }
+    }
+    ret = func_0000CA14(node);
+    if (ret < 0) {
+        goto detach;
+    }
+    ret = func_00009BC8(unit, node->startCluster);
+    if (ret < 0) {
+        goto detach;
+    }
+    ret = 0;
+detach:
+    if (node != NULL) {
+        void *owner = node->unit;
+        void *next = node->next;
+        void **prev = (void **)node->prev;
+        void **prev2;
+        ((UFatUnit *)owner)->nodeCount--;
+        if (next != NULL) {
+            ((void ***)next)[1] = prev;
+        } else {
+            D_00017348 = prev;
+        }
+        prev2 = (void **)node->prev;
+        if (prev2 != NULL) {
+            *prev2 = next;
+        } else {
+            D_00017344 = next;
+        }
+        *(void **)node = D_0001734C;
+        D_0001734C = node;
+    }
+    {
+        s32 r = func_000099D0(unit);
+        if (r < 0) {
+            return r;
+        }
+    }
+    if (unit->fsInfoSector != 0) {
+        tmp[0] = unit->freeCount;
+        tmp[1] = unit->nextFree;
+        func_00009638(unit, (unit->fsInfoSector << unit->sectorShift) + 0x1E8, tmp, 8);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000ABCC);
+#endif
 
 #if FW_VERSION == 100
 extern s32 D_0001733C;
