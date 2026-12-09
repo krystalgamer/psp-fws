@@ -296,9 +296,232 @@ end:
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0AD549", func_000D0694);
+s16 func_000D0694(s16 mode, u8 c1, u8 c2, s16 attr) {
+    s16 ret;
+    s16 cls;
+    s16 flag;
+    flag = attr & 8;
+    ret = -1;
+    switch (c1) {
+    case 0xB6: case 0xB7: case 0xB8: case 0xB9: case 0xBA:
+    case 0xBB: case 0xBC: case 0xBD: case 0xBE: case 0xBF:
+    case 0xC0: case 0xC1: case 0xC2: case 0xC3: case 0xC4:
+        if (c2 == 0xDE && (mode == 0x64 || mode == 0x67)) {
+            ret = 0;
+        } else if (c1 == 0xC2 && c2 != 0xDE && (mode == 0x65 || mode == 0x67)) {
+            ret = 3;
+        } else if (mode == 0x64 || mode == 0x67) {
+            ret = 1;
+        } else if (mode == 0x66) {
+            ret = flag ? 5 : 6;
+        }
+        break;
+    case 0xCA: case 0xCB: case 0xCC: case 0xCD: case 0xCE:
+        if (mode == 0x64 || mode == 0x67) {
+            if (c2 == 0xDE) {
+                ret = 2;
+            } else if (c2 == 0xDF) {
+                ret = 0;
+            } else {
+                ret = 1;
+            }
+        } else if (mode == 0x66) {
+            ret = flag ? 5 : 6;
+        }
+        break;
+    case 0xB1: case 0xB2: case 0xB3: case 0xB4: case 0xB5:
+    case 0xD4: case 0xD5: case 0xD6:
+        if (mode == 0x65 || mode == 0x67) {
+            ret = 3;
+        } else if (mode == 0x66) {
+            ret = flag ? 5 : 6;
+        }
+        break;
+    case 0xA7: case 0xA8: case 0xA9: case 0xAA: case 0xAB:
+    case 0xAC: case 0xAD: case 0xAE:
+        if (mode == 0x65 || mode == 0x67) {
+            ret = 4;
+        } else if (mode == 0x66) {
+            ret = flag ? 5 : 6;
+        }
+        break;
+    case 0xAF:
+        if (mode == 0x67) {
+            ret = 1;
+        } else if (mode == 0x65) {
+            ret = 4;
+        } else if (mode == 0x66) {
+            ret = flag ? 5 : 6;
+        }
+        break;
+    default:
+        cls = func_000E0474(c1);
+        if ((cls & 0xC) && !(cls & 0x20)) {
+            if (mode == 0x66) {
+                ret = flag ? 5 : 6;
+            }
+        } else if (cls & 0x21) {
+            if (mode == 0x66) {
+                ret = flag ? 5 : 6;
+            }
+        } else if (cls == 2) {
+            if (mode == 0x65) {
+                ret = 4;
+            } else if (mode == 0x66) {
+                ret = flag ? 5 : 6;
+            } else if (mode == 0x67) {
+                ret = 4;
+            }
+        } else if (cls == 0x42) {
+            if (mode == 0x65) {
+                ret = 3;
+            } else if (mode == 0x66) {
+                ret = flag ? 5 : 6;
+            } else if (mode == 0x67) {
+                ret = 3;
+            }
+        }
+        break;
+    }
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0AD549", func_000D0BE4);
+extern s16 D_00137C4C[];
+extern s16 D_00137C4E[];
+extern u8 D_00137BF0[];
+extern u8 D_00137BF1[];
+extern u16 D_0013808A;
+extern u8 D_000DEBD0[];
+extern u8 D_0010BD09[];
+struct S_D0B { u8 pad[10]; u16 val; };
+struct S_D0B_CTX { u8 pad[4]; u16 f4; u8 pad2[2]; s16 f8; };
+void func_000D0BE4(void) {
+    u8 c2;
+    u8 c1;
+    s16 changed;
+    s16 i;
+    s16 cls;
+    u8 out[16];
+    s16 flag;
+    s16 mode;
+    u16 saved8A;
+    u16 attr;
+    u16 saved86;
+    u16 tmp_attr;
+    changed = 0;
+    *(u16 *)out = 0;
+    if ((*(s16 *)&D_001360BA) != *(s16 *)&D_00137E22 &&
+        !(((struct S_D0B *)(D_00137C4C + (*(s16 *)&D_001360BA)))->val & 0x80)) {
+        c1 = D_00137BF0[(*(s16 *)&D_001360BA)];
+        attr = ((struct S_D0B *)(D_00137C4C + (*(s16 *)&D_001360BA)))->val;
+        if ((*(s16 *)&D_001360BA) < *(s16 *)&D_00137E22 - 1) {
+            c2 = D_00137BF1[(*(s16 *)&D_001360BA)];
+        } else {
+            c2 = 0;
+        }
+        flag = attr & 8;
+        mode = (*(struct S_D0B_CTX **)&D_001362B8)->f4;
+        saved8A = D_0013808A;
+        if (mode >= 0x64 && mode <= 0x67) {
+            mode = func_000D0694(mode, c1, c2, attr);
+        }
+        switch (mode) {
+        case -1:
+            return;
+        case 0:
+            if (func_000DA8CC(c1, c2) != 0) {
+                changed = 1;
+                out[1] = c1;
+            }
+            break;
+        case 1:
+            changed = func_000D04F8(0xDE, c1, c2, out);
+            break;
+        case 2:
+            changed = func_000D04F8(0xDF, c1, c2, out);
+            break;
+        case 3:
+            cls = func_000E0474(c1);
+            if (cls == 0x42) {
+                changed = 1;
+                out[1] = c1 + 0x20;
+            } else if (cls == 1) {
+                for (i = 0; i < 9; i++) {
+                    if (D_0010BD09[i * 2] == c1) {
+                        out[1] = D_000DEBD0[i * 2];
+                        changed = 1;
+                        break;
+                    }
+                }
+            } else if (flag == 0 && c1 == 0xC2 && c2 == 0xDE) {
+                changed = 1;
+                out[1] = 0xAF;
+            }
+            break;
+        case 4:
+            cls = func_000E0474(c1);
+            if (cls == 2) {
+                changed = 1;
+                out[1] = c1 - 0x20;
+            } else if (cls == 1) {
+                for (i = 0; i < 9; i++) {
+                    if (D_000DEBD0[i * 2] == c1) {
+                        out[1] = D_0010BD09[i * 2];
+                        changed = 1;
+                        break;
+                    }
+                }
+            }
+            break;
+        case 5:
+        case 6:
+            cls = func_000E0474(c1);
+            if (cls & 0xE) {
+                if (mode == 5) {
+                    ((struct S_D0B *)(D_00137C4C + (*(s16 *)&D_001360BA)))->val &= ~8;
+                } else {
+                    ((struct S_D0B *)(D_00137C4C + (*(s16 *)&D_001360BA)))->val |= 8;
+                }
+            } else if ((cls & 1) && (attr & 2)) {
+                tmp_attr = attr;
+                if (mode == 5) {
+                    tmp_attr &= ~8;
+                } else {
+                    tmp_attr |= 8;
+                }
+                ((struct S_D0B *)(D_00137C4C + (*(s16 *)&D_001360BA)))->val = tmp_attr;
+                if (func_000DA8CC(c1, c2) != 0) {
+                    ((struct S_D0B *)(D_00137C4E + (*(s16 *)&D_001360BA)))->val = tmp_attr;
+                }
+            }
+            L_brk:
+            break;
+        default:
+            (*(struct S_D0B_CTX **)&D_001362B8)->f8 = -1;
+            return;
+        }
+        if (changed != 0) {
+            D_0013808A = attr;
+            saved86 = D_00138086;
+            D_00138086 = 0;
+            func_000B3690();
+            if (out[0] != 0) {
+                D_001360CC = out[0];
+                D_00136115 = 1;
+                func_000CDF84();
+                D_00136115 = 0;
+            }
+            D_001360CC = out[1];
+            func_000CDF84();
+            ((void (*)(void))func_000CFC04)();
+            D_0013808A = saved8A;
+            D_00138086 = saved86;
+            func_000DFA40();
+        } else {
+            func_000DFA40();
+        }
+    }
+}
 
 void func_000D11CC_v100(void) {
     s16 old;
