@@ -555,7 +555,23 @@ INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011BB28);
 
 INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011BC8C);
 
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011BDF0);
+struct V4_11BDF0 {
+    float x, y, z, w;
+    void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+};
+struct M4_11BDF0 {
+    V4_11BDF0 r[4];
+};
+extern "C" M2C_UNK func_0011BDF0(s32 a0, s32 a1) {
+    if (a1 == 0xFFFF && a0 == 1) {
+        ((M4_11BDF0 *)&D_001A7D10)->r[0].set(1.0f, 0.0f, 0.0f, 0.0f);
+        ((M4_11BDF0 *)&D_001A7D10)->r[1].set(0.0f, 1.0f, 0.0f, 0.0f);
+        ((M4_11BDF0 *)&D_001A7D10)->r[2].set(0.0f, 0.0f, 1.0f, 0.0f);
+        ((M4_11BDF0 *)&D_001A7D10)->r[3].set(0.0f, 0.0f, 0.0f, 1.0f);
+        ((V4_11BDF0 *)&D_001A7D50)->set(0.0f, 0.0f, 0.0f, 1.0f);
+    }
+}
+extern const u32 k_vthdr_1317D0[2] = { 0, 0 };
 
 void func_0011BE84(void) {
     func_0011BDF0(1, 0xFFFF);

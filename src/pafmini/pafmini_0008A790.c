@@ -516,7 +516,23 @@ INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008D4A4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008D608);
 
-INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008D76C);
+struct V4_8D76C {
+    float x, y, z, w;
+    void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+};
+struct M4_8D76C {
+    V4_8D76C r[4];
+};
+extern "C" M2C_UNK func_0008D76C(s32 a0, s32 a1) {
+    if (a1 == 0xFFFF && a0 == 1) {
+        ((M4_8D76C *)&D_000E2050)->r[0].set(1.0f, 0.0f, 0.0f, 0.0f);
+        ((M4_8D76C *)&D_000E2050)->r[1].set(0.0f, 1.0f, 0.0f, 0.0f);
+        ((M4_8D76C *)&D_000E2050)->r[2].set(0.0f, 0.0f, 1.0f, 0.0f);
+        ((M4_8D76C *)&D_000E2050)->r[3].set(0.0f, 0.0f, 0.0f, 1.0f);
+        ((V4_8D76C *)&D_000E2090)->set(0.0f, 0.0f, 0.0f, 1.0f);
+    }
+}
+extern const u32 k_vthdr_1080F8[2] = { 0, 0 };
 
 void func_0008D800(void) {
     func_0008D76C(1, 0xFFFF);

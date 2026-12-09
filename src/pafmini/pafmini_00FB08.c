@@ -3300,7 +3300,54 @@ extern "C" s32 func_0001835C(PSJSContext const *ctx, PSJSValue *self, int ct, in
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_000184AC);
+struct Obj_184AC : PSJSObject {
+    s32 f1C;
+};
+struct Lock_184AC {
+    s32 saved;
+    Lock_184AC(s32 s) : saved(s) {}
+    ~Lock_184AC() { sceKernelResumeDispatchThread(saved); }
+};
+extern "C" int func_000184AC(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+    float f0 = 0.0f;
+    float f1 = 0.0f;
+    float f2 = 1.0f;
+    float f3 = 1.0f;
+    float f4 = 0.0f;
+    if (argc >= 1) {
+        f0 = argv[0].ToFloat();
+        if (argc >= 2) {
+            f1 = argv[1].ToFloat();
+            if (argc >= 3) {
+                f2 = argv[2].ToFloat();
+                if (argc >= 4) {
+                    f3 = argv[3].ToFloat();
+                    if (argc >= 5) {
+                        f4 = argv[4].ToFloat();
+                    }
+                }
+            }
+        }
+    }
+    Obj_184AC *o = (Obj_184AC *)self.GetObject();
+    {
+        s32 t0 = sceKernelSuspendDispatchThread();
+        s32 k = o->f1C;
+        Lock_184AC lk(t0);
+        paf::PhWidget *w = *(paf::PhWidget **)func_0000ED54(k);
+        if (w != 0) {
+            vec4 v;
+            v.x = f0;
+            v.y = f1;
+            v.z = f2;
+            v.w = f3;
+            w->SetAnim(0x1000008, f4, 0.0f, 0, v);
+        }
+    }
+    ret = self;
+    return 1;
+}
+extern const u32 k_vthdr_FE120[2] = { 0, 0 };
 
 INCLUDE_RODATA("nonmatchings/pafmini_00FB08", D_000FE128);
 
