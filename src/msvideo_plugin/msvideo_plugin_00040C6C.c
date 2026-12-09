@@ -9,7 +9,45 @@ void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+struct Dirent_40C6C {
+    u32 attr;
+    u8 pad04[0x54];
+    char name[0x100];
+    void *priv;
+    u8 pad15C[4];
+};
+struct Obj_40C6C {
+    s32 f00;
+    const char *path;
+    s32 f08;
+    s32 f0C;
+    u32 bits[32];
+};
+extern "C" s32 sceIoDopen(const char *);
+extern "C" s32 sceIoDread(s32, Dirent_40C6C *);
+extern "C" s32 sceIoDclose(s32);
+
+extern "C" void func_00040C6C(Obj_40C6C *self) {
+    s32 dfd = sceIoDopen(self->path);
+    if (dfd < 0) return;
+    Dirent_40C6C dir;
+    u8 extra[0x110];
+    dir.priv = extra;
+    while (sceIoDread(dfd, &dir) > 0) {
+        if (dir.attr & 0x1000) {
+            s32 n = func_00040D1C((s32)self, (s32)dir.name);
+            if (n != 0) {
+                u32 idx = n - 100;
+                self->bits[idx >> 5] |= (1 << (idx & 0x1F));
+            }
+        }
+    }
+    sceIoDclose(dfd);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00040C6C", func_00040C6C);
+#endif
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00040C6C", D_00049058);
 
