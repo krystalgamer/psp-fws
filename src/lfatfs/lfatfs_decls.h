@@ -174,9 +174,13 @@ struct UFatNode {
 };
 
 typedef struct UFatBuf UFatBuf;
-/* sector buffer cache entry (buf_lookup), size unknown */
+/* sector buffer cache entry (buf_lookup), 0x18 bytes */
 struct UFatBuf {
-    u8 pad0[0x14];
+    struct UFatBuf *next; /* 0x0 */
+    struct UFatBuf *prev; /* 0x4 */
+    UFatUnit *unit; /* 0x8 */
+    s32 flags; /* 0xC */
+    s32 sector; /* 0x10 */
     u8 *data; /* 0x14 */
 };
 
@@ -533,7 +537,11 @@ s32 df_remove(SceIoIob *iob, char *name);
 s32 df_rename(SceIoIob *iob, const char *oldname);
 s32 df_rmdir(SceIoIob *iob, char *name);
 s32 disk_read(UFatUnit *unit, void *buf, s32 sector, s32 count);
+#if FW_VERSION == 100
+s32 func_00000000(u8 *ent, UFatUnit *unit, const char *path, s32 startClus, s32 *parentClus, s32 *dirOff, s32 *lfnOff);
+#else
 s32 func_00000000(s32 arg0);
+#endif
 s32 func_00000000_v310(s32 arg0);
 s32 func_00000000_v311(s32 arg0);
 s32 func_00000000_v330(s32 arg0);
