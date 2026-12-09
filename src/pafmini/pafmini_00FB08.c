@@ -4759,7 +4759,74 @@ extern "C" void func_000225F8(S225F8 *o, s32 i) {
     }
 }
 
+#if FW_VERSION == 100
+struct Vec_22650 {
+    PSJSValue *data;
+    s32 size;
+    PSJSValue &operator[](s32 i) { return data[i]; }
+};
+
+struct ArrObj_22650 {
+    u8 pad[0x18];
+    const PSJSContext *ctx;
+    Vec_22650 vec;
+};
+
+struct Sep_22650 {
+    s16 c[2];
+};
+
+extern "C" Sep_22650 D_000FE774;
+
+static inline s32 str_len_22650(const psjsstring &s) {
+    return s.impl ? *(s32 *)((char *)s.impl + 4) : 0;
+}
+
+static inline const u16 *str_cstr_22650(const psjsstring &s) {
+    const u16 *p = D_000FF198;
+    if (s.impl != 0) p = *(const u16 **)((char *)s.impl + 8);
+    return p;
+}
+
+extern "C" PSJSValue func_00022650(PSJSObject *self_, int) {
+    ArrObj_22650 *self = (ArrObj_22650 *)self_;
+    PSJSValue ret;
+    ret.impl = 0;
+    s32 len = self->vec.size;
+    const PSJSContext *ctx = self->ctx;
+    if (len <= 0) {
+        ret = PSJSValueImpl::NewFromPool(*ctx, psjsstring((const u16 *)0));
+        return ret;
+    }
+    Sep_22650 sep = D_000FE774;
+    s32 total = 0;
+    for (s32 i = 0; i < len; i++) {
+        total += str_len_22650(self->vec[i].ToString());
+    }
+    total += func_0002F038((u16 *)sep.c) * (len - 1);
+    total += 1;
+    u16 *buf = (u16 *)PSJS_Malloc(total * 2);
+    if (buf != 0) {
+        buf[0] = 0;
+        for (s32 i = 0; i < len; i++) {
+            if (i != 0) {
+                func_0002F084(buf, (u16 *)sep.c);
+            }
+            PSJSValue v(self->vec[i]);
+            if (v.impl != 0 && v.impl->type != 0 && v.impl->type != 1) {
+                func_0002F084(buf, (u16 *)str_cstr_22650(v.ToString()));
+            }
+        }
+    }
+    ret = PSJSValueImpl::NewFromPool(*ctx, psjsstring(buf));
+    if (buf != 0) {
+        PSJS_Free(buf);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00022650);
+#endif
 
 extern "C" void f228(char *self, PSJSValue const *v) __asm__("func_000228CC");
 
@@ -5042,7 +5109,79 @@ extern "C" int func_00023BD4(const PSJSContext &ctx, const PSJSValue &self, int,
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00023BD4);
 #endif
 
+#if FW_VERSION == 100
+extern "C" PSJSValue func_00031BC4(const PSJSValue *, const PSJSContext &);
+extern "C" int func_00023F24(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+    PSJSObject *obj = 0;
+    ArrObj_22C60 *arr = 0;
+    s32 len = 0;
+    if (self.IsClass((const unsigned short *)&D_000FE768)) {
+        arr = (ArrObj_22C60 *)self.GetObject();
+        len = arr->vec.size;
+    } else if (self.impl != 0 && self.impl->type == 9) {
+        obj = self.impl->obj;
+        PSJSValue lv;
+        lv.impl = 0;
+        obj->GetAttr(*(const psjsname *)(*(const char **)&ctx + 0xB4), &lv);
+        len = (s32)lv.ToUint32();
+    }
+    PSJSValue startVal = func_00031BC4(&argv[0], ctx);
+    s32 start = 0;
+    if (startVal.impl != 0) {
+        if (startVal.impl->type == 3) {
+            start = startVal.impl->i;
+            if (start < 0) {
+                start += len;
+                if (start < 0) start = 0;
+            } else if (start > len) {
+                start = len;
+            }
+        } else if (startVal.impl->type == 6) {
+            start = len;
+        }
+    }
+    s32 end = len;
+    if (argc >= 2) {
+        PSJSValue endVal = func_00031BC4(&argv[1], ctx);
+        if (endVal.impl != 0) {
+            if (endVal.impl->type == 3) {
+                end = endVal.impl->i;
+                if (end < 0) {
+                    end += len;
+                    if (end < 0) end = 0;
+                } else if (end > len) {
+                    end = len;
+                }
+            } else {
+                end = (endVal.impl->type == 7) ? 0 : len;
+            }
+        }
+    }
+    s32 count = end - start;
+    if (count < 0) count = 0;
+    Class_000FE880 *out = new Class_000FE880(ctx);
+    ret = PSJSValueImpl::NewFromPool(ctx, (PSJSObject *)out);
+    if (out != 0) {
+        if (arr != 0) {
+            for (s32 i = 0; i < count; i++, start++) {
+                PSJSValue v(CopyVal_Arr(ctx, arr->vec[start]));
+                func_00021250((u8 *)&((ArrObj_22C60 *)out)->vec, (int)&v);
+            }
+        } else if (obj != 0) {
+            PSJSValue tmp;
+            tmp.impl = 0;
+            for (s32 i = 0; i < count; i++, start++) {
+                obj->GetAttr(start, &tmp);
+                PSJSValue v(CopyVal_Arr(ctx, tmp));
+                func_00021250((u8 *)&((ArrObj_22C60 *)out)->vec, (int)&v);
+            }
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00023F24);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_000242CC);
 
