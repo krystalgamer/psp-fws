@@ -1188,7 +1188,75 @@ s32 func_0000AEF0(UFatUnit *unit, s32 cluster) {
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000AF7C);
 
+#if FW_VERSION == 100
+static inline void fat_date_to_psp(ScePspDateTime *dt, u32 date, u32 time, u32 tenth) {
+    if (date == 0) {
+        dt->microsecond = 0;
+        dt->second = 0;
+        dt->minute = 0;
+        dt->hour = 0;
+        dt->day = 1;
+        dt->month = 1;
+        dt->year = 1980;
+    } else {
+        s32 year = (date >> 9) + 1980;
+        s32 month = (s32)(date & 0x1E0) >> 5;
+        s32 day = date & 0x1F;
+        s32 hour = time >> 11;
+        s32 minute = (s32)(time & 0x7F0) >> 5;
+        s32 second = (time & 0x1F) << 1;
+        dt->microsecond = (tenth < 100) ? (tenth * 10000) : 0;
+        dt->second = ((u32)second < 60) ? second : 0;
+        dt->minute = ((u32)minute < 60) ? minute : 0;
+        dt->hour = ((u32)hour < 24) ? hour : 0;
+        dt->day = ((u32)(day - 1) < 31) ? day : 1;
+        dt->month = ((u32)(month - 1) < 12) ? month : 1;
+        dt->year = ((u32)(year - 1980) < 128) ? year : 1;
+    }
+}
+
+void func_0000B08C(UFatUnit *unit, const u8 *de, SceIoStat *stat) {
+    bzero(stat, 0x58);
+    if (de[0xB] & 0x10) {
+        stat->st_mode = 0x11FF;
+    } else {
+        stat->st_mode = 0x21B6;
+    }
+    if (de[0xB] & 1) {
+        stat->st_mode &= ~0x92;
+    }
+    stat->st_attr = de[0xB];
+    if (de[0xB] & 0x10) {
+        u32 c = (((de[0x15] << 8) | de[0x14]) << 16) | ((de[0x1B] << 8) | de[0x1A]);
+        u32 clus;
+        s32 cnt;
+        if (c == 0) {
+            clus = *(u32 *)&unit->pad54[0];
+        } else {
+            clus = c;
+        }
+        cnt = 0;
+        if (clus == 0) {
+            cnt = (unit->rootEntries << 5) / unit->clusterSize;
+        } else {
+            while ((clus | ~unit->fatMask) < 0xFFFFFFF6U) {
+                clus = func_00006324(unit, clus);
+                cnt++;
+            }
+        }
+        stat->st_size = (s32)(cnt * unit->clusterSize);
+    } else {
+        const u8 *p = de + 0x1C;
+        u32 sz = (p[3] << 24) | (p[2] << 16) | (p[1] << 8) | p[0];
+        stat->st_size = sz;
+    }
+    fat_date_to_psp(&stat->st_ctime, (de[0x11] << 8) | de[0x10], (de[0xF] << 8) | de[0xE], de[0xD]);
+    fat_date_to_psp(&stat->st_atime, (de[0x13] << 8) | de[0x12], 0, 0);
+    fat_date_to_psp(&stat->st_mtime, (de[0x19] << 8) | de[0x18], (de[0x17] << 8) | de[0x16], 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000B08C);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00008B28(UFatNode *node, s32 isDir);
