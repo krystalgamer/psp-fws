@@ -247,7 +247,31 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001A998", D_00063BC8);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001A998", D_00063BF8);
 
+#if FW_VERSION == 100
+extern "C" void _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
+struct Obj_1BBE8 {
+    u8 pad[0x14];
+    paf::PhWidget *w14;
+    u8 pad18[0xC];
+    paf::PhWidget *w24;
+};
+extern "C" void func_0001BBE8(Obj_1BBE8 *self) {
+    {
+        Str_00006A14 tmp;
+        _ZN3vsh31SetButtonNavigationString_EnterEPKw(&tmp, _ZN3vsh15GetString_EnterE6Locale(-1));
+    }
+    {
+        Str_00006A14 tmp;
+        _ZN3vsh30SetButtonNavigationString_BackEPKw(&tmp, vsh::GetString_Back((Locale)-1));
+    }
+    if (self->w14 != 0) {
+        self->w24 = self->w14->FindChild("msvideo_model_msgbox_plane", 0);
+    }
+}
+extern const u32 k_vthdr_47EE8[2] = { 0, 0 };
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001BBE8);
+#endif
 
 extern "C" void func_0001BC68(s32 a0, s32 *a1) {
     if (__builtin_expect(a0 == 0, 1)) {

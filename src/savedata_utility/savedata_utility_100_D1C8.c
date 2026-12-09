@@ -243,7 +243,83 @@ s32 func_00008B84(void *arg0) {
     return r;
 }
 
+#if FW_VERSION == 100
+struct Evt_8BE8 {
+    u32 f0;
+    u16 f4;
+    u16 f6;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+};
+struct Sub_8BE8 {
+    u8 pad0[0x14];
+    void *f14;
+    u8 pad18[0x39];
+    bool b51;
+};
+struct Ctx_8BE8 {
+    s32 f0;
+    bool b4;
+    u8 pad5[3];
+    Sub_8BE8 *f8;
+    long fC;
+    SuDevCount f10;
+    s32 f14;
+    long f18;
+    u8 b1C;
+    u8 b1D;
+};
+
+void func_00008BE8(paf::PhWidget *, paf::PhEvent *arg1, void *arg2) {
+    Evt_8BE8 *evt = (Evt_8BE8 *)arg1;
+    Ctx_8BE8 *ctx = (Ctx_8BE8 *)arg2;
+    u16 type = evt->f4;
+    if (ctx == 0) return;
+    if (type != 0x401) return;
+    if ((ctx->b1D & 1) == 0) return;
+    switch (evt->fC) {
+        case 0:
+            ctx->f8->b51 = true;
+            if (evt->f10 == 2) {
+                ctx->b4 = false;
+                func_0000A1BC(ctx->f8->f14, 0x80101003);
+            } else {
+                func_0000A1BC(ctx->f8->f14, 0x80101001);
+            }
+            break;
+        case 1:
+            break;
+        case 2: {
+            ctx->b4 = true;
+            if (func_00013A90(&ctx->fC, &ctx->f18, &ctx->f10, &ctx->f14) < 0) return;
+            ctx->b1C = 0;
+            s32 r = func_00018EE8();
+            if (r == 1) {
+                ctx->b1C |= 1;
+            } else if (r < 0) {
+                return;
+            }
+            r = func_00018FC4();
+            if (r == 1) {
+                ctx->b1C |= 2;
+            } else if (r < 0) {
+                return;
+            }
+            r = func_00018F68();
+            if (r == 1) {
+                ctx->b1C |= 4;
+            } else if (r < 0) {
+                return;
+            }
+            func_0000A1BC(ctx->f8->f14, 0x80101004);
+            break;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_00008BE8);
+#endif
 
 Class_000250E0::Class_000250E0() {
     Init();

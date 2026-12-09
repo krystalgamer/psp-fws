@@ -769,9 +769,53 @@ INCLUDE_RODATA("nonmatchings/paf_100_UpdateItem", D_0019B960);
 
 INCLUDE_RODATA("nonmatchings/paf_100_UpdateItem", D_0019B970);
 
+#if FW_VERSION == 100
+namespace paf {
+struct PhSRender;
+struct V4_BS {
+    float x, y, z, w;
+    void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+};
+struct PhSPrimImpl {
+    void *vt;
+    u32 flags;
+    s32 f8;
+    bool fC;
+    u8 pad[0x13];
+    V4_BS pos;
+    u8 pad2[0x90];
+    PhSPrimImpl(PhSRender &r);
+    void SetPos(float ax, float ay, float az, float aw) {
+        flags |= 0x10000;
+        pos.set(ax, ay, az, aw);
+    }
+};
+struct PhAppearBase {
+    u8 pad[0x2C];
+    PhAppearBase(const PhWidget *w);
+    virtual ~PhAppearBase();
+};
+class PhAppearBtnShadow : public PhAppearBase {
+    PhSPrimImpl s30;
+    PhSPrimImpl sF0;
+public:
+    PhAppearBtnShadow(const PhWidget *w);
+    virtual ~PhAppearBtnShadow();
+};
+PhAppearBtnShadow::PhAppearBtnShadow(const PhWidget *w)
+    : PhAppearBase(w), s30(*(PhSRender *)&D_001A53C8), sF0(*(PhSRender *)&D_001A53C8) {
+    s30.fC = false;
+    sF0.fC = false;
+    s30.SetPos(3.0f, -3.0f, 0.0f, 1.0f);
+    sF0.SetPos(0.0f, -0.0f, 0.0f, 1.0f);
+}
+}
+extern const u32 k_vthdr_12FF00[2] = { 0, 0 };
+#else
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FC474);
 
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", _ZN3paf17PhAppearBtnShadowC1EPKNS_8PhWidgetE);
+#endif
 
 #if FW_VERSION == 100
 struct Spr_FC69C {
