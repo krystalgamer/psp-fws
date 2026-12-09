@@ -4642,13 +4642,88 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0001100C);
 #if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000110C8);
 
+#if FW_VERSION == 100
+struct Item_11254 {
+    u8 pad0[0x340];
+    u8 f340;
+};
+struct Obj_11254 : public paf::PhHandler {
+    u8 pad[0x410 - sizeof(paf::PhHandler)];
+    Item_11254 *items[14];
+};
+extern "C" void func_00011254(O107A0 *self_, int idx_, E107A0 *) {
+    Obj_11254 *self = (Obj_11254 *)self_;
+    u32 idx = (u32)idx_;
+    if (idx >= 14) return;
+    Item_11254 *item = self->items[idx];
+    if (item == 0) return;
+    if (item->f340 == 0) return;
+    item->f340 = 0;
+    if (idx == 6) {
+        self->KillTimerCB(0x1000009);
+    } else if (idx == 5) {
+        self->KillTimerCB(0x100000A);
+    }
+    paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+    ev.unk8 = idx;
+    self->DoCallBack(0x80003, &ev);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00011254);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00011324);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000113E0);
 
+#if FW_VERSION == 100
+struct Range_114B8 { s32 lo; s32 hi; };
+extern Range_114B8 D_00062788[3];
+struct Widget_114B8 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
+    virtual void vB0(); virtual void vB4();
+    virtual s32 vB8(s32, s32);
+};
+struct Obj_114B8 {
+    u8 pad0[0x410];
+    paf::PhWidget *items[14];
+    u32 pad448;
+    s32 f44C;
+    u32 pad450[2];
+    float f458;
+    s32 f45C;
+};
+extern "C" void func_000114B8(s32 self_, s32 idx_) {
+    Obj_114B8 *self = (Obj_114B8 *)self_;
+    u32 idx = (u32)idx_;
+    if (idx >= 14) return;
+    self->f44C = idx;
+    paf::PhWidget *w = self->items[idx];
+    if (__builtin_expect(w != 0, 0)) {
+        ((Widget_114B8 *)w)->vB8(0, 0);
+        for (u32 i = 0; i < 3; i++) {
+            if ((s32)idx >= D_00062788[i].lo && (s32)idx <= D_00062788[i].hi) {
+                self->f45C = i;
+                break;
+            }
+        }
+        vec4 pos = self->items[idx]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        self->f458 = pos.x;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000114B8);
+#endif
 #endif
 
 #if FW_VERSION == 100

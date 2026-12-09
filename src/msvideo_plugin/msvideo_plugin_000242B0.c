@@ -11,7 +11,44 @@ void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000242B0", func_000242B0);
+struct Msg_242B0 { void *w[4]; };
+struct Ev_242B0 {
+    u32 f0;
+    s32 id;
+    void Clear(s32 pat) { func_00025324(id, pat); }
+    void Wait(s32 pat, s32 mode, u32 *out) { func_0002534C(id, pat, mode, out); }
+};
+struct Q_242B0 {
+    u32 f0;
+    s32 head;
+    Ev_242B0 ev;
+    Msg_242B0 *buf;
+    s32 tail;
+    s32 cap;
+    u8 mtx[4];
+};
+extern "C" s32 func_000242B0(Q_242B0 *self, Msg_242B0 *out) {
+    s32 got = 0;
+    Ev_242B0 *ev = &self->ev;
+    while (!got) {
+        func_000250D4((s32)self->mtx);
+        ev->Clear(-4);
+        s32 h = self->head;
+        if (h != self->tail) {
+            s32 next = h + 1;
+            self->head = next;
+            *out = self->buf[h];
+            got = 1;
+            if (next >= self->cap) self->head = 0;
+        }
+        func_000250F0((s32)self->mtx);
+        if (!got) {
+            u32 dummy = 0;
+            ev->Wait(3, 0x11, &dummy);
+        }
+    }
+    return got;
+}
 
 struct Item2B610 { s32 a, b, c, d; };
 struct Q2B610 { u8 p0[4]; s32 head; u8 p8[4]; s32 w0C; Item2B610 *buf; s32 tail; s32 cap; CMutex mtx; };

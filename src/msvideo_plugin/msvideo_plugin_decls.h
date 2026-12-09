@@ -5799,7 +5799,11 @@ s32 func_0001091C(void **arg0, s32 arg1);
 s32 func_00010980(void **arg0, s32 arg1);
 s32 func_0001121C(s32);
 s32 func_0001139C(s32);
+#if FW_VERSION == 100
+void func_000114B8(s32, s32);
+#else
 M2C_UNK func_000114B8(s32, s32);
+#endif
 s32 func_0001155C(s32, s32);
 void func_00011594(s32 a, s32 b);
 void func_00011630(void);

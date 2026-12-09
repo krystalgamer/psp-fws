@@ -300,7 +300,40 @@ extern "C" s32 func_00025708(s32 arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_00025708);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 sceKernelGetThreadId(void);
+struct Mtx_257A0 { s32 sema; s32 evf; s32 owner; };
+extern "C" Mtx_257A0 *func_000254FC(s32, void *);
+extern "C" s32 func_000257A0(s32 id) {
+    u32 tmp;
+    u32 out;
+    s32 ret = 0;
+    Mtx_257A0 *m = func_000254FC(id, &tmp);
+    if (m == 0) return -5;
+    while (ret == 0) {
+        s32 r = sceKernelWaitSema(m->sema, 1, 0);
+        if (r == 0) {
+            if (m->owner == -1) {
+                m->owner = sceKernelGetThreadId();
+                sceKernelClearEventFlag(m->evf, ~1U);
+                sceKernelSignalSema(m->sema, 1);
+                return ret;
+            }
+            sceKernelSignalSema(m->sema, 1);
+            if (sceKernelWaitEventFlag(m->evf, 1, 0, &out, 0) != 0) {
+                ret = -5;
+                break;
+            }
+        } else {
+            sce_paf_private_printf((M2C_UNK *)"Error in sceKernelWaitSema 0x%08x\n", r);
+            ret = -5;
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_000257A0);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 sceKernelGetThreadId(void);

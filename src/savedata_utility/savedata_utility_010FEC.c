@@ -176,7 +176,71 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00009FF4);
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011C58);
 #endif
 
+#if FW_VERSION == 100
+struct StrTmp_11CB0 {
+    const char *buf;
+    s32 len;
+    u8 pad8[8];
+    StrTmp_11CB0(const VAlloc & = VAlloc()) : buf(&PRX_ZERO), len(0) {}
+    ~StrTmp_11CB0() { ((Str_000015CC *)this)->~Str_000015CC(); }
+};
+struct Ent_11CB0 {
+    void *widget;
+    u32 f04;
+    void *f08;
+    u32 f0C, f10;
+};
+struct Vec20_11CB0 {
+    Ent_11CB0 *data;
+    s32 count;
+    Ent_11CB0 &operator[](s32 i) { return data[i]; }
+    Ent_11CB0 &back() { return (*this)[count - 1]; }
+};
+struct St_11CB0 {
+    virtual void v00(s32, void *, void *);
+    virtual void v04(void *, s32 *);
+    u8 pad4[0x1D];
+    bool flag21;
+    u8 pad22[2];
+    Vec20_11CB0 arr;
+};
+struct V1C_11CB0 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20();
+    virtual s32 v24();
+};
+struct Ctx_11CB0 {
+    u8 pad0[0x14];
+    St_11CB0 *st;
+    u32 f18;
+    V1C_11CB0 *f1C;
+    u8 pad20[0xC];
+    void *f2C;
+};
+
+void func_00011CB0(paf::PhWidget *w_, paf::PhTimer *, int, void *ctx_) {
+    u8 *w = (u8 *)w_;
+    Ctx_11CB0 *ctx = (Ctx_11CB0 *)ctx_;
+    St_11CB0 *st = ctx->st;
+    Ent_11CB0 &e = st->arr.back();
+    if (w != e.widget) return;
+    if (st->flag21) return;
+    StrTmp_11CB0 str;
+    if (ctx != 0 && e.f08 != 0) {
+        V1C_11CB0 *v1c = ctx->f1C;
+        s32 val = 2;
+        st->flag21 = true;
+        s32 id = v1c->v24();
+        st->v00(id, e.f08, &str);
+        st->v04(e.f08, &val);
+        func_000142C4(2, 1);
+        func_0000C784((s32)ctx->f2C, *(s32 *)(w + 0x1D0), (s32)&str, 2, (s32)func_00011EDC, val, 0, (s32)ctx);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011CB0);
+#endif
 
 #if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011DD4);

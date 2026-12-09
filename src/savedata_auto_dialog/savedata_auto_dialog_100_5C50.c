@@ -1824,7 +1824,67 @@ void func_0000A3D4(void *arg0, s32 arg1)
     M2C_FIELD(arg0, u8 *, 0x20) = 0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_0000A434);
+struct StrTmp_A434 {
+    const char *buf;
+    s32 len;
+    u8 pad8[8];
+    StrTmp_A434(const VAlloc & = VAlloc()) : buf(&PRX_ZERO), len(0) {}
+    ~StrTmp_A434() { ((Str_00003AAC *)this)->~Str_00003AAC(); }
+};
+struct Ent_A434 {
+    void *widget;
+    u32 f04;
+    void *f08;
+    u32 f0C, f10;
+};
+struct Vec20_A434 {
+    Ent_A434 *data;
+    s32 count;
+    Ent_A434 &operator[](s32 i) { return data[i]; }
+    Ent_A434 &back() { return (*this)[count - 1]; }
+};
+struct St_A434 {
+    virtual void v00(s32, void *, void *);
+    virtual void v04(void *, s32 *);
+    u8 pad4[0x1D];
+    bool flag21;
+    u8 pad22[2];
+    Vec20_A434 arr;
+};
+struct V1C_A434 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20();
+    virtual s32 v24();
+};
+struct Ctx_A434 {
+    u8 pad0[0x14];
+    St_A434 *st;
+    u32 f18;
+    V1C_A434 *f1C;
+    u8 pad20[0xC];
+    void *f2C;
+};
+
+extern "C" void func_0000A434(paf::PhWidget *w_, paf::PhTimer *, int, void *ctx_) {
+    u8 *w = (u8 *)w_;
+    Ctx_A434 *ctx = (Ctx_A434 *)ctx_;
+    St_A434 *st = ctx->st;
+    Ent_A434 &e = st->arr.back();
+    if (w != e.widget) return;
+    if (st->flag21) return;
+    StrTmp_A434 str;
+    if (ctx != 0 && e.f08 != 0) {
+        V1C_A434 *v1c = ctx->f1C;
+        s32 val = 2;
+        st->flag21 = true;
+        s32 id = v1c->v24();
+        st->v00(id, e.f08, &str);
+        st->v04(e.f08, &val);
+        func_0000CAE4(2, 1);
+        func_0000CB64((s32)ctx->f2C, *(s32 *)(w + 0x1D0), (s32)&str, 2, (s32)func_0000A5F0, val, 0, (s32)ctx);
+    }
+}
 
 void func_0000A564(s32 arg0, s32 arg1, s32 *arg2) {
     *arg2 = 2;
