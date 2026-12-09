@@ -1,6 +1,6 @@
 /* cflags: -O2 */
 /* lang: c++ */
-/* compiler[100]: 1.3.1 */
+/* compiler[100]: 1.5.1 */
 #include "common.h"
 #include "pafmini_decls.h"
 
@@ -288,7 +288,58 @@ extern "C" char *sce_paf_private_strtok_r(char *s1, const char *s2, char **lasts
     return t;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C0A40", sce_paf_private_strtol);
+extern "C" s32 func_000C08A8(char);
+
+extern "C" s32 sce_paf_private_strtol(s32 s_i, s32 endptr_i, s32 base) {
+    const char *s = (const char *)s_i;
+    char **endptr = (char **)endptr_i;
+    s32 acc = 0;
+    s32 sign = 1;
+    if (s == 0) return 0;
+    while (sce_paf_private_look_ctype_table(*s) & 8) {
+        s++;
+    }
+    while (*s == '-') {
+        sign = -sign;
+        s++;
+    }
+    if (base < 2 || base > 36) {
+        base = 0;
+    }
+    if (base == 0) {
+        base = 10;
+    }
+    if (*s == '0') {
+        s++;
+        switch (*s) {
+            case 'x':
+            case 'X':
+                base = 16;
+                s++;
+                break;
+            case 'b':
+            case 'B':
+                base = 2;
+                s++;
+                break;
+        }
+    } else if (sce_paf_private_toupper(*s) == 'O') {
+        base = 8;
+        s++;
+    }
+    while (1) {
+        s32 d = func_000C08A8(*s++);
+        if (d >= base) break;
+        s32 q = 0x7FFFFFFF / base;
+        acc *= base;
+        acc += d;
+    }
+    s--;
+    if (endptr != 0) {
+        *endptr = (char *)s;
+    }
+    return acc * sign;
+}
 
 extern "C" char *func_000F1778(char *s, s32 *out) {
     char *e;
@@ -296,7 +347,48 @@ extern "C" char *func_000F1778(char *s, s32 *out) {
     return e;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C0A40", func_000F17AC);
+extern "C" u32 func_000F17AC(const char *s, char **endptr, u32 base) {
+    u32 acc = 0;
+    if (s == 0) return 0;
+    while (sce_paf_private_look_ctype_table(*s) & 8) {
+        s++;
+    }
+    if (base < 2 || base > 36) {
+        base = 0;
+    }
+    if (base == 0) {
+        base = 10;
+    }
+    if (*s == '0') {
+        s++;
+        switch (*s) {
+            case 'x':
+            case 'X':
+                base = 16;
+                s++;
+                break;
+            case 'b':
+            case 'B':
+                base = 2;
+                s++;
+                break;
+        }
+    } else if (sce_paf_private_toupper(*s) == 'O') {
+        base = 8;
+        s++;
+    }
+    while (1) {
+        u32 d = func_000C08A8(*s++);
+        if (d >= base) break;
+        acc *= base;
+        acc += d;
+    }
+    s--;
+    if (endptr != 0) {
+        *endptr = (char *)s;
+    }
+    return acc;
+}
 
 extern "C" u16 func_000C154C(u16 c) {
     if (c < 0x80) {
