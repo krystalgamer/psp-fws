@@ -551,7 +551,82 @@ M2C_UNK sceMSAudioEnd(void)
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioEnd);
 #endif
 
+#if FW_VERSION == 100
+s32 sceMSAudioAuth(u32 *out) {
+    s32 ret;
+    u8 *buf;
+
+    if (D_00003080.state == 0) {
+        ret = (s32)0x8050800F;
+        goto end;
+    }
+    if (out == NULL) {
+        ret = (s32)0x8050800D;
+        goto end;
+    }
+    func_00001A58();
+    ret = sceMgrInitSeed(&D_00003080);
+    if (ret < 0) {
+        ret = func_00000000(ret);
+        goto end;
+    }
+    D_00003080.slots[0].id = sceMgrMSAuth(&D_00003080);
+    if (D_00003080.slots[0].id < 0) {
+        ret = func_00000000(D_00003080.slots[0].id);
+        goto end;
+    }
+    ret = sceMgrMSGetMediaType(D_00003080.slots[0].id);
+    if (ret < 0) {
+        ret = func_00000000(ret);
+        goto end;
+    }
+    D_00003080.flags = ret;
+    if ((ret >> 2) & 1) {
+        ret = (s32)0x80508007;
+        goto end;
+    }
+    buf = D_000041B8;
+    ret = sceMgrMSReadPoolPage(D_00003080.slots[0].id, buf, 0);
+    if (ret < 0) {
+        if ((ret != (s32)0x80504003 && ret != (s32)0x80505003) && ret != (s32)0x80505008) {
+            ret = func_00000000(ret);
+            goto end;
+        }
+        ret = sceMgrMSReadPoolPage(D_00003080.slots[0].id, D_000041B8, 1);
+        if (ret < 0) {
+            if (__builtin_expect((ret != (s32)0x80504003 && ret != (s32)0x80505003) && ret != (s32)0x80505008, 0)) {
+                ret = func_00000000(ret);
+                goto end;
+            }
+            {
+                u8 *q = D_000041B8;
+                *out = 0;
+                memcpy(q + 4, out, 4);
+                D_000041B8[0] = 0;
+                q[1] = 0;
+                q[2] = 0;
+                q[3] = 0;
+                goto done_pool;
+            }
+        }
+    }
+    {
+        u8 *p = buf + 4;
+        *out = p[3] + (p[2] << 8) + (p[1] << 16) + (p[0] << 24);
+    }
+done_pool:
+    if ((D_00003080.flags >> 2) & 1) {
+        ret = (s32)0x80508007;
+        goto end;
+    }
+    D_00003080.state = 2;
+    ret = D_00003080.flags;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioAuth);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 340
 s32 sceMSAudioGetMediaType(void) {
@@ -780,7 +855,71 @@ s32 sceMSAudioEndFringe(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 sceMSAudioDecryptTrack(s32 slot, void *a1, void *a2, s32 len, void *a4, void *a5, void *a6) {
+    u8 mediaId[16];
+    s32 ret;
+    s32 keyreg = -1;
+    s32 locked = 0;
+
+    if (D_00003080.state < 3) {
+        ret = (s32)0x80508005;
+        goto cleanup;
+    }
+    if ((slot < 0) | (a1 == NULL) || (a2 == NULL) | (len <= 0) || (a5 == NULL) | (a4 == NULL)) {
+        ret = (s32)0x8050800D;
+        goto cleanup;
+    }
+    ret = func_000003A4(&D_00003080.slots[0].unk0);
+    if (ret < 0) {
+        goto cleanup;
+    }
+    locked = 1;
+    keyreg = sceMgrAllocKeyReg(2);
+    if (keyreg < 0) {
+        ret = func_00000000(keyreg);
+        goto cleanup;
+    }
+    sceKernelPowerLock(0);
+    ret = sceMgrMSGetMediaID(D_00003080.slots[0].id, mediaId);
+    if (ret < 0) {
+        sceKernelPowerUnlock(0);
+        ret = func_00000000(ret);
+        goto cleanup;
+    }
+    ret = sceMgrGenerateKb(keyreg, a5, a6, D_00003080.slots[slot].keyreg);
+    if (ret < 0) {
+        sceKernelPowerUnlock(0);
+        ret = func_00000000(ret);
+        goto cleanup;
+    }
+    ret = sceMgrDecryptWithKbCBC(a1, a2, a4, len, keyreg);
+    if (ret < 0) {
+        sceKernelPowerUnlock(0);
+        ret = func_00000000(ret);
+        goto cleanup;
+    }
+    sceKernelPowerUnlock(0);
+cleanup:
+    if (keyreg > 0) {
+        s32 r = sceMgrFreeKeyReg(keyreg);
+        if (r < 0) {
+            if (ret >= 0) {
+                ret = func_00000000(r);
+            }
+        }
+    }
+    if (locked > 0) {
+        func_00000424(&D_00003090);
+    }
+    if (ret >= 0) {
+        ret = len;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioDecryptTrack);
+#endif
 
 #if FW_VERSION == 100
 s32 sceMSAudioInvalidateICV(void)

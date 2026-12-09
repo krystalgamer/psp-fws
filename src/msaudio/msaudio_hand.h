@@ -21,6 +21,16 @@ typedef struct {
 } MsaudioState;
 
 extern MsaudioState D_00003080;
+extern s32 D_00003090;
+extern u8 D_000041B8[];
+s32 sceKernelPowerLock(s32);
+s32 sceKernelPowerUnlock(s32);
 s32 sceMgrGetInitialEKB(void *a, void *b);
+s32 sceMgrInitSeed(void *state);
+s32 sceMgrMSAuth(void *state);
 s32 sceMgrMSDeauth(s32 id);
+s32 sceMgrMSGetMediaID(s32 id, void *buf);
+s32 sceMgrMSGetMediaType(s32 id);
+s32 sceMgrMSReadPoolPage(s32 id, void *buf, s32 page);
+s32 sceMgrDecryptWithKbCBC(void *a0, void *a1, void *a2, s32 a3, s32 keyreg);
 #endif
