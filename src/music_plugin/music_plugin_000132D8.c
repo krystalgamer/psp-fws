@@ -670,9 +670,75 @@ s32 func_000155C8(void) {
     return Job_isCanceled() != 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000155E8);
+extern s32 D_0005CE78;
+extern "C" void _ZN3paf11SurfacePoolC1EPviPKc(void *, void *, s32, const char *);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015720);
+struct VAlloc155E8 { u8 pad[0x10]; };
+
+struct Obj155E8 {
+    u8 list0[0xC];
+    u8 listC[0xC];
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    void *vt24;
+    u8 pad28[0x800];
+    s32 unk828;
+    void *pool1;
+    void *pool2;
+    s32 unk834;
+    s32 unk838;
+    s32 unk83C;
+    s32 unk840;
+    s32 unk844;
+    s32 pool1_sz;
+    s32 pool2_sz;
+    s32 unk850;
+};
+
+static inline __attribute__((always_inline)) void init_155E8(Obj155E8 *self, s32 a1, s32 a2, s32 a3, s32 a4) {
+    VAlloc155E8 al0;
+    ((void (*)(void *, const void *))func_000181E0)(self->list0, &al0);
+    VAlloc155E8 al1;
+    ((void (*)(void *, const void *))func_00018274)(self->listC, &al1);
+    self->vt24 = &D_0005CE78;
+    self->unk18 = a4;
+    self->unk1C = a2;
+    self->unk20 = a3;
+    self->unk828 = a1;
+    self->unk83C = 0x40;
+    self->unk840 = 0x1E0;
+    self->unk844 = 0x110;
+    self->unk850 = 0x280;
+    self->unk834 = 0;
+    self->unk838 = 0;
+    void *p1 = (void *)func_0001456C();
+    if (__builtin_expect(p1 != 0, 1)) {
+        void *pool = operator new(0x1C);
+        _ZN3paf11SurfacePoolC1EPviPKc(pool, p1, 0x300000, 0);
+        self->pool1 = pool;
+        self->pool1_sz = 0x300000;
+    } else {
+        self->pool1_sz = 0;
+    }
+    void *p2 = (void *)func_00014588();
+    if (__builtin_expect(p2 != 0, 1)) {
+        void *pool = operator new(0x1C);
+        _ZN3paf11SurfacePoolC1EPviPKc(pool, p2, 0x219000, 0);
+        self->pool2 = pool;
+        self->pool2_sz = 0x219000;
+    } else {
+        self->pool2_sz = 0;
+    }
+}
+
+extern "C" void func_000155E8(Obj155E8 *self, s32 a1, s32 a2, s32 a3, s32 a4) {
+    init_155E8(self, a1, a2, a3, a4);
+}
+
+extern "C" void func_00015720(Obj155E8 *self, s32 a1, s32 a2, s32 a3, s32 a4) {
+    init_155E8(self, a1, a2, a3, a4);
+}
 
 struct RbIt34 {
     s32 n;
