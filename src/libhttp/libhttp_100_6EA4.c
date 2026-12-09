@@ -66,7 +66,74 @@ void func_000073F4(SceHttpMd5Entry *entry, const char *value) {
     _sceHttpFreeInternal(copy);
 }
 
+#if FW_VERSION == 100
+int _try_connect(SceHttpConn *con) {
+    s32 sock;
+    s32 ret = 0;
+    s32 nbio;
+
+    if (con->status == 2) {
+        if (con->resolved != 1) {
+            ret = _try_resolve_hostname(con);
+            if (ret < 0) {
+                con->status = 0;
+                goto fail_sock;
+            }
+        }
+        sock = sceNetInetSocket(2, 1, 0);
+        if (sock < 0) {
+            goto net_err;
+        }
+        con->status = 2;
+        con->sock_id = sock;
+        ret = sceNetInetSetsockopt(sock, 0xFFFF, 0x1006, &con->tmpl.receive_timeo, 4);
+        if (ret < 0) {
+            goto net_err;
+        }
+        ret = sceNetInetSetsockopt(sock, 0xFFFF, 0x1005, &con->tmpl.send_timeo, 4);
+        if (ret < 0) {
+            goto net_err;
+        }
+        nbio = 1;
+        ret = sceNetInetSetsockopt(sock, 0xFFFF, 0x1009, &nbio, 4);
+        if (ret < 0) {
+            goto net_err;
+        }
+        ret = ConnectNonblock(sock, &con->sin, con->tmpl.connect_timeo);
+        if (ret == (s32)0x80431068) {
+            goto fail_sock;
+        }
+        if (ret < 0) {
+            goto net_err;
+        }
+        nbio = 0;
+        ret = sceNetInetSetsockopt(sock, 0xFFFF, 0x1009, &nbio, 4);
+        if (ret < 0) {
+        net_err:
+            con->network_errno = sceNetInetGetErrno();
+            ret = 0x80431063;
+            goto fail_status;
+        }
+        if (con->protocol == 1) {
+            ret = func_0000B2D4(con, sock);
+            if (ret < 0) {
+                ret = 0x80431075;
+                goto fail_status;
+            }
+        }
+        con->status = 4;
+    }
+out:
+    return ret;
+fail_status:
+    con->status = 0;
+fail_sock:
+    con->sock_id = 0;
+    goto out;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp_100_6EA4", _try_connect);
+#endif
 
 int _try_build_header(SceUChar8 **out, SceHttpReq *request) {
     int ret = 0;
