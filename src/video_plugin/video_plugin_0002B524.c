@@ -24,7 +24,44 @@ s32 * func_0002B02C_a(...) __asm__("func_0002B02C");
 void *** func_00025F44_a(...) __asm__("func_00025F44");
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002B524);
+struct Msg_2B524 { void *w[4]; };
+struct Ev_2B524 {
+    u32 f0;
+    s32 id;
+    void Clear(s32 pat) { func_0002CA3C(id, pat); }
+    void Wait(s32 pat, s32 mode, u32 *out) { func_0002CA68(id, pat, mode, out); }
+};
+struct Q_2B524 {
+    u32 f0;
+    s32 head;
+    Ev_2B524 ev;
+    Msg_2B524 *buf;
+    s32 tail;
+    s32 cap;
+    u8 mtx[4];
+};
+extern "C" s32 func_0002B524(Q_2B524 *self, Msg_2B524 *out) {
+    s32 got = 0;
+    Ev_2B524 *ev = &self->ev;
+    while (!got) {
+        func_0002C600((s32)self->mtx);
+        ev->Clear(-4);
+        s32 h = self->head;
+        if (h != self->tail) {
+            s32 next = h + 1;
+            self->head = next;
+            *out = self->buf[h];
+            got = 1;
+            if (next >= self->cap) self->head = 0;
+        }
+        func_0002C61C((s32)self->mtx);
+        if (!got) {
+            u32 dummy = 0;
+            ev->Wait(3, 0x11, &dummy);
+        }
+    }
+    return got;
+}
 
 struct Item2B610 { s32 a, b, c, d; };
 struct Q2B610 { u8 p0[4]; s32 head; u8 p8[4]; s32 w0C; Item2B610 *buf; s32 tail; s32 cap; CMutex mtx; };
