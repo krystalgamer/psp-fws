@@ -960,7 +960,86 @@ s32 func_0000A408(void *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+struct DirEnt_A440 {
+    char name[0x20];
+    u8 info[0x10];
+    const char *origName;
+};
+struct Obj_A440 {
+    u8 pad0[5];
+    bool b5;
+    u8 pad6[2];
+    s32 f8;
+    DirEnt_A440 *fC;
+    DirEnt_A440 *f10;
+    bool *f14;
+};
+extern "C" s32 sce_paf_private_strncmp(const char *, const char *, s32);
+
+extern "C" s32 func_0000A440(s32 arg0, void *arg1, s32 arg2) {
+    Obj_A440 *self = (Obj_A440 *)arg0;
+    const char *dir = (const char *)arg1;
+    const char (*names)[0x14] = (const char (*)[0x14])arg2;
+    s32 count = 0;
+    s32 i;
+    for (i = 0; i < 0x400; i++) {
+        if (names[i][0] == 0) break;
+        count++;
+    }
+    DirEnt_A440 *dirBuf = new DirEnt_A440[0x800];
+    if (dirBuf == 0) return -0x64;
+    s32 r = func_00014900((u8 *)dirBuf, 0x800, 0);
+    if (r < 0) {
+        delete[] dirBuf;
+        return -1;
+    }
+    s32 nDir = r;
+    self->fC = new DirEnt_A440[count];
+    if (self->fC == 0) {
+        delete[] dirBuf;
+        return -0x64;
+    }
+    self->f14 = new bool[count];
+    if (self->f14 == 0) {
+        delete[] dirBuf;
+        if (self->fC != 0) delete[] self->fC;
+        self->fC = 0;
+        return -0x64;
+    }
+    for (i = 0; i < count; i++) {
+        char full[0x20];
+        r = func_00014D5C((s32)dir, (s32)names[i], (s32)full, 0x20);
+        if (r < 0) {
+            if (dirBuf != 0) delete[] dirBuf;
+            return r;
+        }
+        s32 j;
+        for (j = 0; j < nDir; j++) {
+            if (dirBuf[j].name[0] == full[0]) {
+                if (sce_paf_private_strncmp(dirBuf[j].name, full, sce_paf_private_strlen((s32)full)) == 0) {
+                    break;
+                }
+            }
+        }
+        if (j == nDir) {
+            self->f14[i] = false;
+            sce_paf_private_memset(self->fC[i].info, 0, 0x10);
+            self->fC[i].origName = names[i];
+            sce_paf_private_memcpy(&self->fC[i], full, 0x20);
+        } else {
+            self->f14[i] = true;
+            sce_paf_private_memcpy(&self->fC[i], &dirBuf[j], sizeof(DirEnt_A440));
+            self->fC[i].origName = names[i];
+        }
+    }
+    if (dirBuf != 0) delete[] dirBuf;
+    self->f8 = count;
+    self->f10 = self->fC;
+    self->b5 = true;
+    return count;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A440);
 #endif
 
