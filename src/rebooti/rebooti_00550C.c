@@ -1700,7 +1700,90 @@ s32 func_0000B4C0(UFatNode *node, const u8 *buf, s32 len, s32 isDir) {
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000B4C0);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00006324(UFatUnit *unit, s32 cluster);
+s32 func_0000BE00(UFatNode *node, s32 dirCluster, const void *name, s32 attr);
+
+static inline UFatNode *node_alloc_inline(UFatUnit *unit, s32 dirCluster) {
+    UFatNode *node = D_0001547C;
+    if (node == NULL) {
+        return NULL;
+    }
+    D_0001547C = node->next;
+    bzero(node, sizeof(UFatNode));
+    node->unit = unit;
+    unit->nodeCount++;
+    node->prev = (UFatNode *)D_00015478;
+    node->curCluster = dirCluster;
+    node->startCluster = dirCluster;
+    if (D_00015478 != NULL) {
+        ((UFatNode *)D_00015478)->next = node;
+    } else {
+        D_00015474 = node;
+    }
+    D_00015478 = (void **)node;
+    ((void ***)node)[0] = NULL;
+    return node;
+}
+
+s32 func_0000B634(UFatUnit *unit, s32 dirCluster, const void *name, s32 *outCluster, s32 *outOff, s32 attr) {
+    UFatNode *node;
+    s32 ret;
+
+    node = node_alloc_inline(unit, dirCluster);
+    if (node == NULL) {
+        Kprintf("lfatfs.c:%s:Cannot allocate node for directory.\n", "add_direntry");
+        return 0x80010018;
+    }
+    if (node->startCluster != 0) {
+        u32 clus = node->startCluster;
+        s32 cnt = 0;
+        while ((clus | ~unit->fatMask) < (u32)-10) {
+            clus = func_00006324(unit, clus);
+            cnt++;
+        }
+        node->size = cnt * unit->clusterSize;
+    } else {
+        node->size = unit->rootEntries << 5;
+    }
+    ret = func_0000BE00(node, dirCluster, name, attr);
+    if (ret >= 0) {
+        node->pos -= 0x20;
+        if (dirCluster != 0) {
+            node->clusterOff -= 0x20;
+        }
+        if (outCluster != NULL) {
+            *outCluster = (dirCluster != 0) ? node->curCluster : 0;
+        }
+        if (outOff != NULL) {
+            *outOff = (dirCluster == 0) ? node->pos : node->clusterOff;
+        }
+    }
+    if (node != NULL) {
+        void *owner = node->unit;
+        void *next = *(void **)node;
+        void **prev = ((void ***)node)[1];
+        void **prev2;
+        ((UFatUnit *)owner)->nodeCount--;
+        if (next != NULL) {
+            ((void ***)next)[1] = prev;
+        } else {
+            D_00015478 = prev;
+        }
+        prev2 = ((void ***)node)[1];
+        if (prev2 != NULL) {
+            *prev2 = next;
+        } else {
+            D_00015474 = next;
+        }
+        *(void **)node = D_0001547C;
+        D_0001547C = node;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000B634);
+#endif
 
 #if FW_VERSION == 100
 static inline s32 ufat_lfn_checksum(const u8 *p) {
