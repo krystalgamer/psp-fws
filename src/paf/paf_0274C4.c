@@ -1002,7 +1002,68 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00023AEC);
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00023D2C);
 
+#if FW_VERSION == 100
+struct Vec_23FD0 {
+    PSJSValue *data;
+    s32 size;
+};
+
+struct ArrObj_23FD0 {
+    u8 pad[0x1C];
+    Vec_23FD0 vec;
+};
+
+extern "C" PSJSValueImpl *func_00030598(const PSJSContext *, PSJSValueImpl *);
+extern "C" int func_00023FD0(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+    if (self.IsClass((const unsigned short *)&D_00170F78)) {
+        ArrObj_23FD0 *arr = (ArrObj_23FD0 *)((self.impl != 0 && self.impl->type == 9) ? self.impl->obj : 0);
+        s32 len = arr->vec.size;
+        s32 half = len >> 1;
+        PSJSValue tmp;
+        tmp.impl = 0;
+        s32 hi = len - 1;
+        for (s32 lo = 0; lo < half; lo++, hi--) {
+            tmp = arr->vec.data[lo];
+            arr->vec.data[lo] = arr->vec.data[hi];
+            arr->vec.data[hi] = tmp;
+        }
+    } else if (self.impl != 0 && self.impl->type == 9) {
+        PSJSObject *obj = self.impl->obj;
+        PSJSValue lv;
+        lv.impl = 0;
+        obj->GetAttr(*(const psjsname *)(*(const char **)&ctx + 0xB4), &lv);
+        u32 len = lv.ToUint32();
+        u32 half = len / 2;
+        u32 hi = len - 1;
+        PSJSValue vLo;
+        vLo.impl = 0;
+        PSJSValue vHi;
+        vHi.impl = 0;
+        for (s32 lo = 0; lo < (s32)half; lo++, hi--) {
+            int hasLo = obj->GetAttr((int)lo, &vLo);
+            int hasHi = obj->GetAttr((int)hi, &vHi);
+            if (hasLo) {
+                if (hasHi) {
+                    vHi = PSJSValue(func_00030598(&ctx, vHi.impl));
+                }
+                obj->SetAttr((int)hi, vLo);
+                if (hasHi) {
+                    obj->SetAttr((int)lo, vHi);
+                } else {
+                    obj->DelAttr((int)lo);
+                }
+            } else if (hasHi) {
+                obj->SetAttr((int)lo, vHi);
+                obj->DelAttr((int)hi);
+            }
+        }
+    }
+    ret = self;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00023FD0);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000242B8);
 

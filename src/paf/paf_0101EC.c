@@ -1670,7 +1670,28 @@ INCLUDE_RODATA("nonmatchings/paf_0101EC", D_0016F2C0);
 
 INCLUDE_RODATA("nonmatchings/paf_0101EC", D_0016F2F0);
 
+#if FW_VERSION == 100
+extern "C" int func_00014158(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+    Mgr_13E1C *mgr = (Mgr_13E1C *)((self.impl != 0 && self.impl->type == 9) ? self.impl->obj : 0);
+    if (argc >= 2 && argv[0].impl != 0 && argv[0].impl->type == 9) {
+        if (argv[0].IsClass(PSJS_ClassType_ScriptFunc()) || argv[0].IsClass(PSJS_ClassType_NativeFunc())) {
+            PSJSValue tmp(PSJSValueImpl::NewFromPool(ctx));
+            ret = ((PSJSValue (*)(Mgr_13E1C *, void *, void *, s32, void *, void *))func_00013E1C)(mgr, &argv[0], &tmp, argv[1].ToInt32(), (void *)(argc - 2), &argv[2]);
+            return 1;
+        }
+        if (argc >= 3 && argv[1].impl != 0 && argv[1].impl->type == 9) {
+            if (argv[1].IsClass(PSJS_ClassType_ScriptFunc()) || argv[1].IsClass(PSJS_ClassType_NativeFunc())) {
+                ret = ((PSJSValue (*)(Mgr_13E1C *, void *, void *, s32, void *, void *))func_00013E1C)(mgr, &argv[1], &argv[0], argv[2].ToInt32(), (void *)(argc - 3), &argv[3]);
+                return 1;
+            }
+        }
+    }
+    ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)5, "Timer.setInterval()");
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00014158);
+#endif
 
 #if FW_VERSION == 100
 struct Lock_14378 {
