@@ -419,7 +419,73 @@ s32 func_000031EC(SceMSstorDev *dev, s32 *blk, s32 seg) {
     return -13;
 }
 
+#if FW_VERSION == 100
+s32 func_000032A4(SceMSstorDev *dev) {
+    u8 extra[16];
+    u16 segEnd;
+    u16 logBlk;
+    s32 seg;
+    s32 nSegs;
+    u16 *l2p;
+    s32 minFree;
+
+    nSegs = (u32)((((u8 *)dev)[0x4404] << 8) | ((u8 *)dev)[0x4405]) >> 9;
+    l2p = dev->l2p;
+    segEnd = 0x1EE;
+    logBlk = 0;
+    seg = 0;
+    while (seg < nSegs) {
+        u16 *freeBlk = dev->freeBlk[seg];
+        u16 *freePtr = (u16 *)(*(u8 **)((u8 *)dev + 0x4E78) + (seg << 10));
+        s32 freeCnt = dev->freeCount[seg];
+
+        while (logBlk < segEnd) {
+            if (l2p[logBlk] == 0xFFFF) {
+                minFree = (nSegs - 1 == seg);
+                extra[1] = 0xFF;
+                extra[2] = logBlk >> 8;
+                extra[3] = logBlk;
+                while (freeCnt > minFree) {
+                    u16 phys;
+                    s32 ret;
+                    extra[0] = 0xFF;
+                    freeCnt--;
+                    phys = *freePtr;
+                    dev->freeCount[seg] = freeCnt;
+                    ret = func_0000413C(dev, phys, 0, extra);
+                    freePtr++;
+                    if (ret != 0) {
+                        if (ret != -10) {
+                            return ret;
+                        }
+                        continue;
+                    }
+                    l2p[logBlk] = phys;
+                    break;
+                }
+                if (l2p[logBlk] == 0xFFFF) {
+                    dev->writable = 0;
+                }
+            }
+            logBlk++;
+        }
+        segEnd += 0x1F0;
+        func_0000432C((u8 *)freeBlk, (u8 *)freePtr, freeCnt << 1);
+        seg++;
+    }
+    for (seg = 0; seg < nSegs - 1; seg++) {
+        if (dev->freeCount[seg] == 0) {
+            dev->writable = 0;
+        }
+    }
+    if (dev->freeCount[seg] == 1) {
+        dev->writable = 0;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_000032A4);
+#endif
 
 s32 func_000034CC(void *arg0, s32 arg1, s32 *arg2) {
     s32 temp_a1;
