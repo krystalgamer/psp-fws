@@ -696,7 +696,85 @@ void func_00000690(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+static inline u32 read_u32_unaligned(void *p) {
+    u32 val;
+    __asm__ volatile("lwr %0, 0(%1)\n\tlwl %0, 3(%1)" : "=&r"(val) : "r"(p) : "memory");
+    return val;
+}
+
+static inline void write_u32_unaligned(void *p, u32 val) {
+    __asm__ volatile("swr %0, 0(%1)\n\tswl %0, 3(%1)" : : "r"(val), "r"(p) : "memory");
+}
+
+void func_000006AC(u32 a0, u32 exportAddr, s32 unlink) {
+    u32 *relocs = (u32 *)a0;
+    u32 base = a0 & 0xF0000000U;
+    s32 i;
+    s32 step;
+    void *addr;
+
+    for (i = 0; relocs[i] != 0; i += step) {
+        u32 entry = relocs[i];
+        addr = (void *)(((entry & 0x03FFFFFFU) << 2) | base);
+        {
+            s32 type = (s32)(entry >> 26);
+            step = 1;
+
+            if (type == 5) {
+                u32 hi = read_u32_unaligned(addr) << 16;
+                s32 j = i + 1;
+                s32 lo;
+                u32 val;
+
+                while (relocs[j] != 0 && (s32)(relocs[j] >> 26) == 5) {
+                    addr = (void *)(((relocs[j] & 0x03FFFFFFU) << 2) | base);
+                    read_u32_unaligned(addr);
+                    j++;
+                    step++;
+                }
+                lo = (s16)read_u32_unaligned((void *)(((relocs[j] & 0x03FFFFFFU) << 2) | base));
+                val = hi + lo;
+                if (unlink != 0) {
+                    val -= exportAddr;
+                } else {
+                    val += exportAddr;
+                }
+                val = (((val >> 15) + 1) >> 1) & 0xFFFF;
+                for (j = 0; j < step; j++) {
+                    u32 w;
+                    addr = (void *)(((relocs[i + j] & 0x03FFFFFFU) << 2) | base);
+                    w = read_u32_unaligned(addr);
+                    w = (w & 0xFFFF0000U) | val;
+                    write_u32_unaligned(addr, w);
+                }
+            } else if (type < 6) {
+                if (type == 2) {
+                    u32 w = read_u32_unaligned(addr);
+                    if (unlink != 0) {
+                        w -= exportAddr;
+                    } else {
+                        w += exportAddr;
+                    }
+                    write_u32_unaligned(addr, w);
+                }
+            } else if (type == 6) {
+                u32 w = read_u32_unaligned(addr);
+                s32 lo = (s16)w;
+                if (unlink != 0) {
+                    lo -= exportAddr;
+                } else {
+                    lo += exportAddr;
+                }
+                w = (w & 0xFFFF0000U) | (lo & 0xFFFF);
+                write_u32_unaligned(addr, w);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/loadcore", func_000006AC);
+#endif
 
 s32 func_000008D0(s32 arg0, s32 arg1, s32 arg2)
 {
