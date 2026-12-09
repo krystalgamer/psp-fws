@@ -137,7 +137,80 @@ void func_00013A3C(paf::PhWidget *w, paf::PhEvent *e, void *o)
     }
 }
 
+#if FW_VERSION == 100
+struct C11840_1C {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual u8 *v9();
+};
+struct C11840 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual s32 v3();
+    Str_00011150 f04;
+    s32 f10;
+    s32 f14;
+    Class_00022550 *f18;
+    Class_00022738 *f1C;
+    s32 f20;
+    s32 f24;
+    Class_000224F8 *f28;
+    s32 f2C;
+    Class_000226B8 *f30;
+    s32 f34;
+    s32 f38;
+    void *cb[4];
+    void *f4C;
+    u8 f50;
+};
+extern const char D_00021330[];
+extern "C" void func_0001130C(Str_00011150 *, const char *);
+extern "C" void func_00013428(void *, s32, s32);
+extern "C" void func_00011A84(void *);
+extern "C" s32 func_00011AD4(s32, s32);
+extern "C" s32 vshRegSysconfGetParentalLockLevel(s32 *);
+
+extern "C" s32 func_00011840(void *self_p, s32 arg1) {
+    C11840 *self = (C11840 *)self_p;
+    func_0001130C(&self->f04, D_00021330);
+    self->f38 = 0;
+    self->f20 = 0;
+    self->f2C = 0;
+    self->f1C = new Class_00022738(8);
+    if (self->f1C == 0) return 0;
+    func_00013428(self->f1C, arg1, 0);
+    self->f18 = new Class_00022550((s32)self);
+    if (self->f18 == 0) return 0;
+    self->f30 = new Class_000226B8();
+    if (self->f30 == 0) return 0;
+    self->f28 = new Class_000224F8();
+    if (self->f28 == 0) return 0;
+    sce_paf_private_memset(self->cb, 0, 0x10);
+    self->cb[0] = (void *)func_0000C844;
+    self->cb[1] = (void *)func_0000C860;
+    self->cb[2] = (void *)func_0000C87C;
+    self->cb[3] = (void *)sce_paf_private_printf;
+    func_00011A84(self->cb);
+    if (func_00011AD4(5, 0x800) < 0) return 0;
+    if (self->v3() == 0) return 0;
+    u8 *p = ((C11840_1C *)self->f1C)->v9();
+    self->f4C = *(void **)(p + 0x1B4);
+    s32 level = 0;
+    vshRegSysconfGetParentalLockLevel(&level);
+    self->f50 = (u8)level;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0111EC", func_00011840);
+#endif
 
 s32 func_00013C5C(void *arg0) {
     return 1;
