@@ -3414,7 +3414,55 @@ s32 func_00013A4C(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcId, void *ap
     return cb->uid;
 }
 
-INCLUDE_ASM("nonmatchings/threadman_0087C0", func_00013AC4);
+s32 func_00013AC4(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcid, void *args)
+{
+    s32 intr = sceKernelCpuSuspendIntr();
+    SceThread *th = UID_CB_TO_DATA(cb, type, SceThread);
+    s32 ret;
+    s32 memInfo;
+    SceUID blockId;
+
+    if (th->status != 0) {
+        ret = func_000109C4(cb, 1, intr);
+        if (ret != 0) {
+            sceKernelCpuResumeIntr(intr);
+            return ret;
+        }
+    }
+    func_000123E0(th);
+    if (th->stack != NULL) {
+        if (th->attr & 0x200000) {
+            memset((s32)th->stack, 0, th->stackSize);
+        }
+        sceKernelQueryMemoryInfo((s32)th->stack, &memInfo, &blockId);
+        sceKernelFreePartitionMemory(blockId);
+    }
+    if ((s32)th->attr < 0) {
+        if (th->kStack != NULL) {
+            if (th->attr & 0x200000) {
+                memset((s32)th->kStack, 0, th->kStackSize);
+            }
+            sceKernelQueryMemoryInfo((s32)th->kStack, &memInfo, &blockId);
+            sceKernelFreePartitionMemory(blockId);
+        }
+        if (th->profiler != NULL) {
+            sceKernelFreeHeapMemory(g_threadmanInfo.heapId, th->profiler);
+        }
+    }
+    if (th->context != NULL) {
+        sceKernelFreeHeapMemory(g_threadmanInfo.heapId, th->context);
+    }
+    if (th->vfpuContext != NULL) {
+        if (g_threadmanInfo.vfpuContext == th->vfpuContext) {
+            g_threadmanInfo.vfpuContext = NULL;
+        }
+        func_00000C98();
+        sceKernelFreeHeapMemory(g_threadmanInfo.heapId, th->vfpuContext);
+    }
+    sceKernelCpuResumeIntr(intr);
+    sceKernelCallUIDObjCommonFunction(cb, type, funcid, args);
+    return 0;
+}
 
 /* "WaitQ" again: one literal per original object (thsema.c, ...), merged within this file */
 const char D_0001536C[] = "WaitQ";
