@@ -1,9 +1,34 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
 #include "common.h"
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_100_66D54", func_00066D54);
+extern "C" s32 func_000B7554(s32 path, s32 *out);
+extern "C" s32 sce_paf_private_fclose(s32);
+
+extern "C" s32 func_00066D54(const char *path, void *buf, s32 size, s32 flags) {
+    if (path == 0 || buf == 0) {
+        return 0;
+    }
+    s32 sz;
+    if (flags & 1) {
+        if (func_000B7554((s32)path, &sz) == 1) {
+            return 0;
+        }
+    }
+    void *fp = ((void *(*)(const char *, const char *))sce_paf_private_fopen)(path, "w");
+    if (fp == 0) {
+        return 0;
+    }
+    sz = sce_paf_private_fwrite(buf, size, 1, fp);
+    if (sz != 1) {
+        sce_paf_private_fclose((s32)fp);
+        return 0;
+    }
+    sce_paf_private_fclose((s32)fp);
+    return 1;
+}
 
 #if FW_VERSION == 100
 extern char D_00198728[];
@@ -32,9 +57,51 @@ extern "C" s32 func_000B7554(s32 path, s32 *out) {
 INCLUDE_ASM("nonmatchings/paf_100_66D54", func_000B7554);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_100_66D54", func_00066EC8);
+extern "C" s32 func_00066EC8(const char *path, s32 offset, void *buf, s32 size, s32 *outRead) {
+    if (path == 0 || buf == 0 || outRead == 0) {
+        return 0;
+    }
+    void *fp = ((void *(*)(const char *, const char *))sce_paf_private_fopen)(path, D_00198728);
+    if (fp == 0) {
+        return 0;
+    }
+    if (offset != 0) {
+        if (sce_paf_private_fseek((s32)fp, offset, 0) != 0) {
+            sce_paf_private_fclose((s32)fp);
+            return 0;
+        }
+    }
+    *outRead = sce_paf_private_fread(buf, 1, size, fp);
+    if (__builtin_expect(func_0010B420((s32)fp) == 0, 0)) {
+        sce_paf_private_fclose((s32)fp);
+        return 1;
+    }
+    sce_paf_private_fclose((s32)fp);
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/paf_100_66D54", File_AllocLoad);
+extern "C" void *File_AllocLoad(const char *path, s32 a1, s32 heap, s32 *outSize, s32 align) {
+    if (path == 0 || outSize == 0) {
+        return 0;
+    }
+    if (func_000B7554((s32)path, outSize) == 0) {
+        return 0;
+    }
+    void *buf = (void *)Heap_Alloc(heap, align, *outSize);
+    if (buf == 0) {
+        return 0;
+    }
+    s32 readSize;
+    if (func_00066EC8(path, a1, buf, *outSize, &readSize) == 0) {
+        Heap_Free(heap, align, (s32)buf);
+        return 0;
+    }
+    if (readSize != *outSize) {
+        Heap_Free(heap, align, (s32)buf);
+        return 0;
+    }
+    return buf;
+}
 
 s32 func_000B77C4(s32 arg0) {
     s32 var_a1;
@@ -68,7 +135,67 @@ extern "C" s32 func_000B77EC(s32 argc, T_B77EC **argv) {
 INCLUDE_ASM("nonmatchings/paf_100_66D54", func_000B77EC);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_100_66D54", func_000B7878);
+extern char *D_001A523C;
+extern char D_0019872C[];
+extern "C" s32 func_000B7EBC(s32);
+extern "C" s32 sceKernelCreateThread(const char *, void *, s32, s32, s32, void *);
+extern "C" s32 sceKernelStartThread(s32, s32, void *);
+extern "C" s32 sceKernelTerminateDeleteThread(s32);
+
+struct JobEntry_B7878 {
+    s32 f00;
+    s32 f04;
+    s32 prio;
+    s32 stackSize;
+    s32 f10;
+    s32 f14;
+    s32 started;
+    s32 thid;
+};
+
+struct ThOpt_B7878 {
+    s32 size;
+    s32 attr;
+};
+
+extern "C" s32 func_000B7878(s32 queueIdx) {
+    s32 ret = 1;
+    if (func_000B7EBC(queueIdx) > 0) {
+        void *node = func_000B81E8((M2C_UNK **)(D_001A523C + queueIdx * 8), 0);
+        JobEntry_B7878 *job = (JobEntry_B7878 *)func_000B81D4((Unk_func_000B81D4_0 *)node);
+        sceKernelWaitSema(D_001A5238, 1, 0);
+        if (job->started == 0) {
+            s32 prio;
+            if (job->prio < 0) {
+                prio = ((s32 *(*)(void))func_000103D4)()[3];
+            } else {
+                prio = ((s32 *(*)(void))func_000103D4)()[3] + job->prio;
+            }
+            s32 stackSize;
+            if (job->stackSize < 0) {
+                stackSize = ((s32 *(*)(void))func_000103D4)()[2];
+            } else {
+                stackSize = job->stackSize;
+            }
+            ThOpt_B7878 opt;
+            opt.size = 8;
+            opt.attr = ((s32 *(*)(void))func_000103D4)()[1];
+            job->thid = sceKernelCreateThread(D_0019872C, (void *)func_000B77EC, prio, stackSize, 8, &opt);
+            if (job->thid <= 0) {
+                ret = 0;
+            } else {
+                if (sceKernelStartThread(job->thid, 4, &job) != 0) {
+                    sceKernelTerminateDeleteThread(job->thid);
+                    ret = 0;
+                } else {
+                    job->started = 1;
+                }
+            }
+        }
+        sceKernelSignalSema(D_001A5238, 1);
+    }
+    return ret;
+}
 
 #if FW_VERSION == 100
 extern char *D_001A523C;
