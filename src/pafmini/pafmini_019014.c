@@ -49,7 +49,29 @@ INCLUDE_ASM("nonmatchings/pafmini_019014", func_000381E0);
 INCLUDE_ASM("nonmatchings/pafmini_019014", func_00019048);
 #endif
 
+#if FW_VERSION == 100
+struct Obj_19128 {
+    u8 pad[8];
+    s32 f08;
+    s32 f0C;
+};
+struct Img_19128 {
+    u8 pad[0x4C];
+    s32 f4C;
+    s32 f50;
+};
+extern "C" s32 func_000192D8(s32);
+extern "C" s32 func_00018CF4(Obj_19128 *, s32, s32);
+extern "C" s32 func_00019128(Obj_19128 *self, Img_19128 *img) {
+    s32 stride = (func_000192D8(img->f50) / 8) * img->f4C;
+    for (s32 i = 0; i < self->f08 * self->f0C; i++) {
+        func_00018CF4(self, i, stride);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_019014", func_00019128);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_019014", func_000191D0);

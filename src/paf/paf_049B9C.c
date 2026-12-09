@@ -53,7 +53,27 @@ INCLUDE_ASM("nonmatchings/paf_049B9C", func_000388C4);
 INCLUDE_ASM("nonmatchings/paf_049B9C", func_00049BD0);
 #endif
 
-#if FW_VERSION != 270
+#if FW_VERSION == 100
+struct Obj_49CB0 {
+    u8 pad[8];
+    s32 f08;
+    s32 f0C;
+};
+struct Img_49CB0 {
+    u8 pad[0x4C];
+    s32 f4C;
+    s32 f50;
+};
+extern "C" s32 func_00049E60(s32);
+extern "C" s32 func_0004987C(Obj_49CB0 *, s32, s32);
+extern "C" s32 func_00049CB0(Obj_49CB0 *self, Img_49CB0 *img) {
+    s32 stride = (func_00049E60(img->f50) / 8) * img->f4C;
+    for (s32 i = 0; i < self->f08 * self->f0C; i++) {
+        func_0004987C(self, i, stride);
+    }
+    return 1;
+}
+#elif FW_VERSION != 270
 INCLUDE_ASM("nonmatchings/paf_049B9C", func_00049CB0);
 #endif
 
