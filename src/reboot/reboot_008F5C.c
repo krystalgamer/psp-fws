@@ -242,7 +242,99 @@ s32 func_00007978(const u8 *a, const char *b) {
     return 1;
 }
 
+#if FW_VERSION == 100
+s32 func_00009C58(UFatNode *node, s32 isDir);
+s32 func_0000983C(UFatUnit *unit, s32 clus, s32 ofs, void *buf, s32 size);
+
+s32 func_000079E4(s32 a0, s32 a1, s32 len, s32 isDir) {
+    UFatNode *node = (UFatNode *)a0;
+    u8 *buf = (u8 *)a1;
+    UFatUnit *unit = node->unit;
+    s32 total = 0;
+    s32 n;
+    s32 ret;
+    s32 avail;
+
+    n = len;
+    while (len > 0) {
+        avail = node->size;
+        if (isDir != 0 && node->startCluster == *(u32 *)&unit->pad54[0]) {
+            avail += 0x40;
+        }
+        avail -= node->pos;
+        if (avail < len) {
+            n = avail;
+            if (avail <= 0) {
+                break;
+            }
+        }
+        if (isDir != 0 && node->startCluster == *(u32 *)&unit->pad54[0]) {
+            if (n != 0x20) {
+                return 0x80010005;
+            }
+            if ((u32)node->pos < 0x40) {
+                u32 clus;
+                u32 rootSize;
+                u8 *p;
+                bzero(buf, 0x20);
+                memset(buf, ' ', 11);
+                buf[0xB] = 0x10;
+                clus = node->startCluster;
+                p = buf + 0x1C;
+                if (clus != 0) {
+                    s32 cnt = 0;
+                    while ((clus | ~unit->fatMask) < 0xFFFFFFF6U) {
+                        clus = func_00007350(unit, clus);
+                        cnt++;
+                    }
+                    rootSize = cnt * unit->clusterSize;
+                } else {
+                    rootSize = unit->rootEntries << 5;
+                }
+                node->size = rootSize;
+                p[0] = rootSize;
+                p[1] = rootSize >> 8;
+                p[2] = rootSize >> 16;
+                p[3] = rootSize >> 24;
+                buf[0] = '.';
+                if (node->pos > 0) {
+                    buf[1] = '.';
+                }
+                node->pos += n;
+                return n;
+            }
+        }
+        if (isDir != 0 && node->startCluster == 0) {
+            ret = func_0000983C(unit, 0, node->pos, buf, n);
+            if (ret < 0) {
+                return ret;
+            }
+        } else {
+            ret = func_00009C58(node, isDir);
+            if (ret < 0) {
+                return ret;
+            }
+            avail = unit->clusterSize - node->clusterOff;
+            if (n > avail) {
+                n = avail;
+            }
+            ret = func_0000983C(unit, node->curCluster, node->clusterOff, buf, n);
+            if (ret < 0) {
+                return ret;
+            }
+            node->clusterOff += n;
+        }
+        node->pos += n;
+        buf += n;
+        len -= n;
+        total += n;
+        n = len;
+    }
+    return total;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_000079E4);
+#endif
 
 #if FW_VERSION == 100
 void func_00007C3C(UFatUnit *u, u8 *buf) {
