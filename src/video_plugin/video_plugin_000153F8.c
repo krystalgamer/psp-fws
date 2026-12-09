@@ -203,7 +203,35 @@ void func_000165A0(s32 arg0) {
     func_000165BC(arg0);
 }
 
+#if FW_VERSION == 100
+struct Wgt_165BC {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29();
+    virtual s32 SetStyle(s32, s32, bool);
+    virtual s32 SetStyle(s32, s32, s32);
+    virtual void v32();
+    virtual s32 SetStyle(s32, s32, const vec4&);
+};
+extern "C" const float D_000427A8;
+s32 func_000165BC(s32 arg0) {
+    Wgt_165BC *w = (Wgt_165BC *)arg0;
+    if (__builtin_expect(w != 0, 1)) {
+        w->SetStyle(2, 0xF, 0xFF);
+        float one = D_000427A8;
+        w->SetStyle(0xA, 0x25, vec4(one, one, one, one));
+        w->SetStyle(0xA, 0x26, vec4(one, one, one, one));
+        w->SetStyle(0xA, 0x2B, false);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000165BC);
+#endif
 
 void func_00016680(s32 arg0, void *arg1, M2C_UNK arg2) {
     if ((((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) || (D_00045B40 == 0)) {
@@ -1013,9 +1041,83 @@ void func_00019F6C(void *a0, void *a1, void *a2, u8 a3) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00019FF4);
 
+#if FW_VERSION == 100
+enum E40_1A100 { E40_1A100_1 = 1, E40_1A100_2 = 2 };
+struct Src_1A100 {
+    s32 f0;
+    s32 f4;
+    char name[0x18];
+    s32 f20;
+    bool b24;
+    u8 pad25[3];
+    s32 f28;
+    s32 f2C;
+};
+struct Dst_1A100 {
+    s32 f0;
+    s32 f4;
+    u16 name[0x1A];
+    long f3C;
+    E40_1A100 f40;
+    s32 f44;
+};
+
+extern "C" void func_0001A100(Dst_1A100 *dst, const Src_1A100 *src) {
+    dst->f0 = src->f0;
+    dst->f4 = src->f4;
+    s32 i = 0;
+    for (; i < 0x18; i++) {
+        u8 c = (u8)src->name[i];
+        if (c == 0) break;
+        dst->name[i] = (s8)c;
+    }
+    dst->name[i] = 0;
+    dst->f3C = ((src->f20 << 8) & 0xFF00) | (u8)src->b24;
+    dst->f40 = E40_1A100_1;
+    if (src->f28 != 0) dst->f40 = E40_1A100_2;
+    s32 k = src->f2C;
+    dst->f44 = 0;
+    switch (k) {
+        case -3: dst->f44 = -3; break;
+        case -2: dst->f44 = -2; break;
+        case -1: dst->f44 = -1; break;
+        case 0: break;
+        case 1: dst->f44 = 1; break;
+        case 2: dst->f44 = 2; break;
+        case 3: dst->f44 = 3; break;
+    }
+}
+
+extern "C" void func_0001A1F4(Dst_1A100 *dst, const Src_1A100 *src) {
+    dst->f0 = src->f0;
+    dst->f4 = src->f4;
+    s32 i = 0;
+    for (; i < 0x18; i++) {
+        u8 c = (u8)src->name[i];
+        if (c == 0) break;
+        dst->name[i] = (s8)c;
+    }
+    dst->name[i] = 0;
+    dst->f3C = ((src->f20 << 8) & 0xFF00) | (u8)src->b24;
+    dst->f40 = E40_1A100_1;
+    if (src->f28 != 0) dst->f40 = E40_1A100_2;
+    s32 k = src->f2C;
+    dst->f44 = 0;
+    switch (k) {
+        case -3: dst->f44 = -3; break;
+        case -2: dst->f44 = -2; break;
+        case -1: dst->f44 = -1; break;
+        case 0: break;
+        case 1: dst->f44 = 1; break;
+        case 2: dst->f44 = 2; break;
+        case 3: dst->f44 = 3; break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001A100);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001A1F4);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001A2E8);
 
@@ -1034,9 +1136,80 @@ extern "C" void func_0001A52C(s32 *p, PSJSContext const &ctx, N1A52C *n, PSJSVal
     obj->SetAttr(nm, v);
 }
 
+#if FW_VERSION == 100
+struct Src_1A5B0 {
+    s32 f0;
+    s32 f4;
+    char name[0x18];
+    s32 f20;
+    s32 f24;
+    s32 f28;
+};
+struct Dst_1A5B0 {
+    long f0;
+    s32 f4;
+    s32 f8;
+    u16 name[0x1A];
+    E40_1A100 f40;
+    s32 f44;
+};
+
+extern "C" void func_0001A5B0(Dst_1A5B0 *dst, const Src_1A5B0 *src) {
+    dst->f4 = src->f0;
+    dst->f8 = src->f4;
+    s32 i = 0;
+    for (; i < 0x18; i++) {
+        u8 c = (u8)src->name[i];
+        if (c == 0) break;
+        dst->name[i] = (s8)c;
+    }
+    dst->name[i] = 0;
+    dst->f0 = src->f20;
+    dst->f40 = E40_1A100_1;
+    if (src->f24 != 0) dst->f40 = E40_1A100_2;
+    s32 k = src->f28;
+    dst->f44 = 0;
+    switch (k) {
+        case -3: dst->f44 = -3; break;
+        case -2: dst->f44 = -2; break;
+        case -1: dst->f44 = -1; break;
+        case 0: break;
+        case 1: dst->f44 = 1; break;
+        case 2: dst->f44 = 2; break;
+        case 3: dst->f44 = 3; break;
+    }
+}
+
+extern "C" void func_0001A690(Dst_1A5B0 *dst, const Src_1A5B0 *src) {
+    dst->f4 = src->f0;
+    dst->f8 = src->f4;
+    s32 i = 0;
+    for (; i < 0x18; i++) {
+        u8 c = (u8)src->name[i];
+        if (c == 0) break;
+        dst->name[i] = (s8)c;
+    }
+    dst->name[i] = 0;
+    dst->f0 = src->f20;
+    dst->f40 = E40_1A100_1;
+    if (src->f24 != 0) dst->f40 = E40_1A100_2;
+    s32 k = src->f28;
+    dst->f44 = 0;
+    switch (k) {
+        case -3: dst->f44 = -3; break;
+        case -2: dst->f44 = -2; break;
+        case -1: dst->f44 = -1; break;
+        case 0: break;
+        case 1: dst->f44 = 1; break;
+        case 2: dst->f44 = 2; break;
+        case 3: dst->f44 = 3; break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001A5B0);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001A690);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001A770);
 

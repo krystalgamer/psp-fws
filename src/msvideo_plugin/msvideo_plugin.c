@@ -1039,7 +1039,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000F10);
 #endif
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_00000E5C(s32 arg0) {
+    func_00000FA8(arg0);
+}
+#elif FW_VERSION < 201
 void func_00000E5C(void) {
     func_00000FA8();
 }
@@ -1247,7 +1251,31 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin", D_0009E938);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin", D_0009E968);
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION == 100
+struct Wgt_0FA8 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29();
+    virtual s32 SetStyle(s32, s32, bool);
+    virtual s32 SetStyle(s32, s32, s32);
+    virtual void v32();
+    virtual s32 SetStyle(s32, s32, const vec4&);
+};
+void func_00000FA8(s32 arg0) {
+    Wgt_0FA8 *w = (Wgt_0FA8 *)arg0;
+    if (__builtin_expect(w != 0, 1)) {
+        w->SetStyle(2, 0xF, 0xFF);
+        w->SetStyle(0xA, 0x25, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        w->SetStyle(0xA, 0x26, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        w->SetStyle(0xA, 0x2B, false);
+    }
+}
+#elif FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000FA8);
 #endif
 
