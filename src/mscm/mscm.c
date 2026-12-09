@@ -1959,7 +1959,48 @@ s32 sceMScmTPCWriteShortData(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 sceMScmReadDataPIO(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout) {
+    u32 word;
+    u32 start;
+    s32 i;
+    s32 blocks;
+    s32 ret;
+
+    blocks = size / 8;
+    blocks += (size & 7) != 0;
+    while (blocks-- != 0) {
+        timeout = func_000029F8(hc, timeout);
+        start = func_00004870();
+        while (!(hc->reg->status & 0x4000)) {
+            if (func_0000488C(start, timeout) != 0) {
+                if (!(hc->reg->status & 0x4000)) {
+                    ret = 0x80220087;
+                    goto err;
+                }
+                break;
+            }
+            if (hc->reg->status & 0x100) {
+                ret = 0x80220089;
+                goto err;
+            }
+        }
+        for (i = 1; i >= 0; i--) {
+            word = hc->reg->data;
+            if (size > 0) {
+                memcpy(buf, &word, size < 4 ? size : 4);
+                buf += 4;
+                size -= 4;
+            }
+        }
+    }
+    return 0;
+err:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mscm", sceMScmReadDataPIO);
+#endif
 
 #if FW_VERSION < 282
 s32 sceMScmWriteDataPIO(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout) {
