@@ -931,7 +931,38 @@ s32 func_00010E20(s32 mode, void *user, void *spare) {
 
 INCLUDE_ASM("nonmatchings/rebooti_00D728", func_00010F6C);
 
+#if FW_VERSION == 100
+static inline s32 writeBlockInline(u32 ppn, void *user, void *spare) {
+    s32 ret = sceNandEraseBlockWithRetry(ppn);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = sceNandWritePages(ppn, user, spare, D_00016CF4.pagesPerBlock);
+    if (ret < 0) {
+        return ret;
+    }
+    return 0;
+}
+
+s32 func_00011034(u32 ppn, void *user, void *spare) {
+    s32 i;
+    s32 ret;
+
+    for (i = 0; i < 4; i++) {
+        ret = writeBlockInline(ppn, user, spare);
+        if (ret < 0) {
+            return ret;
+        }
+        ret = func_0001116C(ppn, user, spare);
+        if (ret >= 0) {
+            return 0;
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti_00D728", func_00011034);
+#endif
 
 s32 sceNandReadBlockWithRetry(u32 ppn, void *user, void *spare) {
     s32 i;

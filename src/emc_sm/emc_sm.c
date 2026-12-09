@@ -523,7 +523,38 @@ INCLUDE_ASM("nonmatchings/emc_sm", nandWaitReady);
 
 INCLUDE_ASM("nonmatchings/emc_sm", sceNandDetectChip);
 
+#if FW_VERSION == 100
+static inline s32 writeBlockInline(u32 ppn, void *user, void *spare) {
+    s32 ret = sceNandEraseBlockWithRetry(ppn);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = sceNandWritePages(ppn, user, spare, g_nandInfo.pagesPerBlock);
+    if (ret < 0) {
+        return ret;
+    }
+    return 0;
+}
+
+s32 sceNandWriteBlockWithVerify(u32 ppn, void *user, void *spare) {
+    s32 i;
+    s32 ret;
+
+    for (i = 0; i < 4; i++) {
+        ret = writeBlockInline(ppn, user, spare);
+        if (ret < 0) {
+            return ret;
+        }
+        ret = sceNandVerifyBlockWithRetry(ppn, user, spare);
+        if (ret >= 0) {
+            return 0;
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/emc_sm", sceNandWriteBlockWithVerify);
+#endif
 
 s32 sceNandReadBlockWithRetry(u32 ppn, void *user, void *spare) {
     s32 i;
