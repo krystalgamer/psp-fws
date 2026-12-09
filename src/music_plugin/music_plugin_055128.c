@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 */
 /* cflags: -O2 -fno-reorder-blocks */
 /* linkonce: after music_plugin_00055C18 */
 #include "common.h"
@@ -126,7 +127,50 @@ s32 func_00055700(void) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" s32 sceAudiocodecDecode(void *buf, s32 codec);
+
+struct AudioBuf_55708 {
+    s32 data;
+    s32 f04;
+    s32 f08;
+    float f0C;
+    float f10;
+    s32 f14;
+    s32 f18;
+    s32 f1C;
+};
+
+struct Decoder_55708 {
+    u8 pad[0x44];
+    s32 *codecBuf;
+};
+
+extern "C" s32 func_00055708(Decoder_55708 *self, AudioBuf_55708 *inBuf, AudioBuf_55708 *outBuf) {
+    if (inBuf == 0 || outBuf == 0) return 0xF1;
+    if (inBuf->data == 0 || outBuf->data == 0) return 0xF1;
+    self->codecBuf[6] = inBuf->data;
+    self->codecBuf[8] = outBuf->data;
+    if (sceAudiocodecDecode(self->codecBuf, 0x1001) < 0) {
+        outBuf->f08 = 0;
+        outBuf->f0C = inBuf->f0C;
+        outBuf->f10 = inBuf->f10;
+        outBuf->f14 = inBuf->f14;
+        outBuf->f1C = 3;
+        outBuf->f18 = 0xFF;
+        return 0x61;
+    }
+    outBuf->f08 = self->codecBuf[9];
+    outBuf->f0C = inBuf->f0C;
+    outBuf->f10 = inBuf->f10;
+    outBuf->f14 = inBuf->f14;
+    outBuf->f18 = inBuf->f18;
+    outBuf->f1C = inBuf->f1C;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00055708);
+#endif
 
 void func_000557FC(void *arg0) {
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x44), s32 *, 0x28) = 4;
@@ -211,5 +255,30 @@ s32 func_00055B1C(void) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" s32 func_00055B24(Decoder_55708 *self, AudioBuf_55708 *inBuf, AudioBuf_55708 *outBuf) {
+    if (inBuf == 0 || outBuf == 0) return 0xF1;
+    if (inBuf->data == 0 || outBuf->data == 0) return 0xF1;
+    self->codecBuf[6] = inBuf->data;
+    self->codecBuf[8] = outBuf->data;
+    if (sceAudiocodecDecode(self->codecBuf, 0x1000) < 0) {
+        outBuf->f08 = 0;
+        outBuf->f0C = inBuf->f0C;
+        outBuf->f10 = inBuf->f10;
+        outBuf->f14 = inBuf->f14;
+        outBuf->f1C = 3;
+        outBuf->f18 = 0xFF;
+        return 0x61;
+    }
+    outBuf->f08 = self->codecBuf[9];
+    outBuf->f0C = inBuf->f0C;
+    outBuf->f10 = inBuf->f10;
+    outBuf->f14 = inBuf->f14;
+    outBuf->f18 = inBuf->f18;
+    outBuf->f1C = inBuf->f1C;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00055B24);
+#endif
 #endif

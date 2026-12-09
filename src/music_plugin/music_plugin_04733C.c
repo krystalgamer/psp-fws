@@ -52,9 +52,15 @@ Class_0005FD60::~Class_0005FD60() {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_000475A0(s32 arg0) {
+    return func_0005620C(arg0 + 4);
+}
+#else
 void func_000475A0(s32 arg0) {
     func_0005620C(arg0 + 4);
 }
+#endif
 
 void func_000475BC(s32 arg0) {
     func_0005629C(arg0 + 4);

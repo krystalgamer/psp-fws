@@ -274,7 +274,34 @@ s32 func_00046AAC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x50);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00046AB4(char *arg0) {
+    func_0002DC5C((volatile s32 *)(arg0 + 0x14));
+    if (*(s32 *)(arg0 + 0x54) >= 0) {
+        func_0002DC98((s32)(arg0 + 0x14));
+        return *(s32 *)(arg0 + 0x54);
+    }
+    if (*(s32 *)(arg0 + 0x68) == 0) {
+        func_0002DC98((s32)(arg0 + 0x14));
+        return -1;
+    }
+    if (func_000475A0(*(s32 *)(arg0 + 0x68)) < 0) {
+        func_0002DC98((s32)(arg0 + 0x14));
+        return -1;
+    }
+    s32 tmp = -1;
+    if (func_000477E0(*(s32 *)(arg0 + 0x68), (s32 *)(arg0 + 0x54), &tmp) == 0) {
+        func_000475BC(*(s32 *)(arg0 + 0x6C));
+        func_0002DC98((s32)(arg0 + 0x14));
+        return -1;
+    }
+    func_000475BC(*(s32 *)(arg0 + 0x6C));
+    func_0002DC98((s32)(arg0 + 0x14));
+    return *(s32 *)(arg0 + 0x54);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00046AB4);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00046B68(char *arg0) {
