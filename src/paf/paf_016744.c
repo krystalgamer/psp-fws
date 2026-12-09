@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
 /* cflags: -O2 -ffunction-sections */
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -508,7 +509,47 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_00017F74);
 INCLUDE_ASM("nonmatchings/paf_016744", func_000180C4);
 #endif
 
+#if FW_VERSION == 100
+struct Lk_181F8 {
+    s32 s;
+    Lk_181F8(s32 x) : s(x) {}
+    ~Lk_181F8() { sceKernelResumeDispatchThread(s); }
+};
+struct Obj_181F8 {
+    u8 pad00[0x1C];
+    s32 f1C;
+};
+static inline Obj_181F8 *cast_181F8(PSJSObject *o) {
+    if (__builtin_expect(o->IsSubClass((const u16 *)&D_0016F3E8) != 0, 1)) return (Obj_181F8 *)o;
+    return 0;
+}
+extern "C" int func_000181F8(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+    if (argc > 0) {
+        Obj_181F8 *o1 = (Obj_181F8 *)self.GetObject();
+        PSJSObject *raw = argv[0].GetObject();
+        if (raw != 0) {
+            Obj_181F8 *o2 = cast_181F8(raw);
+            if (o2 != 0) {
+                s32 t0 = sceKernelSuspendDispatchThread();
+                s32 k = o1->f1C;
+                Lk_181F8 lk(t0);
+                paf::PhWidget *w1 = *(paf::PhWidget **)func_0003F340(k);
+                paf::PhWidget *w2 = *(paf::PhWidget **)func_0003F340(o2->f1C);
+                if ((w1 != 0) & (w2 != 0)) {
+                    vec4 z1, z2;
+                    z1.x = 0.0f; z1.y = 0.0f; z1.z = 0.0f; z1.w = 0.0f;
+                    z2.x = 0.0f; z2.y = 0.0f; z2.z = 0.0f; z2.w = 0.0f;
+                    w1->LookAt(w2, z1, 0, z2);
+                }
+            }
+        }
+    }
+    ret = self;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_016744", func_000181F8);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_016744", func_00017A58);
@@ -1054,7 +1095,7 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_0001B198);
 
 #if FW_VERSION == 100
 extern "C" s32 func_0001B83C(u32 *p);
-s32 func_0001B83C(u32 *p) { return p[0] == 0x584D5356 && p[1] <= 0x1FFFF; }
+s32 func_0001B83C(u32 *p) { int r = 0; if (p[0] == 0x584D5356) { int x = p[1] > 0x1FFFF; r = !x; } return r; }
 #else
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001B83C);
 #endif

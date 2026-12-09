@@ -1897,7 +1897,62 @@ extern "C" s32 func_000158A8(Obj_158A8 *self, const psjsname &name, PSJSValue *o
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_000158A8);
 #endif
 
+#if FW_VERSION == 100
+struct Lock_1590C {
+    s32 s;
+    Lock_1590C() { s = sceKernelSuspendDispatchThread(); }
+    ~Lock_1590C() { sceKernelResumeDispatchThread(s); }
+};
+struct CtxTbl_1590C {
+    u8 pad00[0x144];
+    s32 sym144;
+    u8 pad148[0x20];
+    s32 sym168;
+};
+struct Obj_1590C {
+    u8 pad00[0x18];
+    const PSJSContext *ctx;
+    s32 f1C;
+    CtxTbl_1590C *tbl20;
+    u8 pad24[4];
+    PSJSValue cb28;
+    PSJSValue cb2C;
+};
+struct Self_161B0;
+struct Val_161B0;
+extern "C" void func_000153A8(Self_161B0 *, void **, Val_161B0 *);
+extern "C" void func_0001590C(Obj_1590C *self, const psjsname &name, const PSJSValue &val) {
+    CtxTbl_1590C *t = self->tbl20;
+    s32 k = *(const s32 *)&name;
+    if (k == t->sym144) {
+        self->cb28.Assign(*self->ctx, val.impl);
+        Lock_1590C lk;
+        paf::PhWidget *w = *(paf::PhWidget **)func_0003F340(self->f1C);
+        if (w != 0) {
+            if (val.IsClass(PSJS_ClassType_ScriptFunc()) || val.IsClass(PSJS_ClassType_NativeFunc())) {
+                w->SetCallBack(0x80001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00015B98, self->tbl20);
+            } else {
+                w->SetCallBack(0x80001, 0, 0);
+            }
+        }
+    } else if (__builtin_expect(k == t->sym168, 1)) {
+        self->cb2C.Assign(*self->ctx, val.impl);
+        Lock_1590C lk;
+        paf::PhWidget *w = *(paf::PhWidget **)func_0003F340(self->f1C);
+        if (w != 0) {
+            if (val.IsClass(PSJS_ClassType_ScriptFunc()) || val.IsClass(PSJS_ClassType_NativeFunc())) {
+                w->SetCallBack(0x80003, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00015BE4, self->tbl20);
+            } else {
+                w->SetCallBack(0x80003, 0, 0);
+            }
+        }
+    } else {
+        func_000153A8((Self_161B0 *)self, (void **)&name, (Val_161B0 *)&val);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_0001590C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_00015AAC(char *p, int *n) {
