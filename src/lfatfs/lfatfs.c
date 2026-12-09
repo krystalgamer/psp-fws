@@ -4186,7 +4186,72 @@ s32 func_00004754(UFatUnit *unit) {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_00005EC4(UFatUnit *unit);
+s32 func_00007274(UFatNode *node, s32 newClus);
+s32 func_00005DC0(UFatUnit *unit);
+
+s32 func_0000372C_v100(s32 a0, s32 a1, s32 len) {
+    SceIoIob *iob = (SceIoIob *)a0;
+    const u8 *buf = (const u8 *)a1;
+    UFatNode *node = iob->i_private;
+    UFatUnit *unit = node->unit;
+    s32 newClus = 0;
+    s32 written;
+    s32 r;
+
+    if (len <= 0) {
+        return 0;
+    }
+    if (node->dirent.attr & 1) {
+        return 0x80010001;
+    }
+    if (node->startCluster == 0) {
+        r = func_00005EC4(unit);
+        if (r < 0) {
+            return r;
+        }
+        node->startCluster = r;
+        newClus = r;
+        node->curCluster = r;
+    }
+    r = func_00006718(node, buf, len, 0);
+    if (r < 0) {
+        return r;
+    }
+    written = r;
+    if (node->size < node->pos) {
+        node->size = node->pos;
+    }
+    if (unit->flags & 0x10) {
+        r = func_00005DC0(unit);
+        if (r < 0) {
+            return r;
+        }
+        if (unit->fsInfoSector != 0) {
+            u32 tmp[2];
+            tmp[0] = unit->freeCount;
+            tmp[1] = unit->nextFree;
+            func_000031E8(unit, (unit->fsInfoSector << unit->sectorShift) + 0x1E8, tmp, 8);
+        }
+        r = func_00007274(node, newClus != 0 ? newClus : -1);
+        if (r < 0) {
+            return r;
+        }
+    } else {
+        if (newClus != 0) {
+            r = func_00007274(node, newClus);
+            if (r < 0) {
+                return r;
+            }
+        }
+        node->dirty = 1;
+    }
+    return written;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000372C_v100);
+#endif
 #endif
 
 #if FW_VERSION == 100

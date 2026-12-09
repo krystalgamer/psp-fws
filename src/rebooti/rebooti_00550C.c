@@ -914,7 +914,73 @@ INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00008FB0);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000917C);
 
+#if FW_VERSION == 100
+s32 func_0000AE38(UFatUnit *unit);
+s32 func_0000917C(UFatNode *node, s32 newClus);
+s32 func_000088A0(UFatUnit *unit);
+s32 func_0000B4C0(UFatNode *node, const u8 *buf, s32 len, s32 isDir);
+
+s32 func_00009284(s32 a0, s32 a1, s32 len) {
+    SceIoIob *iob = (SceIoIob *)a0;
+    const u8 *buf = (const u8 *)a1;
+    UFatNode *node = iob->i_private;
+    UFatUnit *unit = node->unit;
+    s32 newClus = 0;
+    s32 written;
+    s32 r;
+
+    if (len <= 0) {
+        return 0;
+    }
+    if (node->dirent.attr & 1) {
+        return 0x80010001;
+    }
+    if (node->startCluster == 0) {
+        r = func_0000AE38(unit);
+        if (r < 0) {
+            return r;
+        }
+        node->startCluster = r;
+        newClus = r;
+        node->curCluster = r;
+    }
+    r = func_0000B4C0(node, buf, len, 0);
+    if (r < 0) {
+        return r;
+    }
+    written = r;
+    if (node->size < node->pos) {
+        node->size = node->pos;
+    }
+    if (unit->flags & 0x10) {
+        r = func_000088A0(unit);
+        if (r < 0) {
+            return r;
+        }
+        if (unit->fsInfoSector != 0) {
+            u32 tmp[2];
+            tmp[0] = unit->freeCount;
+            tmp[1] = unit->nextFree;
+            func_000084F8(unit, (unit->fsInfoSector << unit->sectorShift) + 0x1E8, tmp, 8);
+        }
+        r = func_0000917C(node, newClus != 0 ? newClus : -1);
+        if (r < 0) {
+            return r;
+        }
+    } else {
+        if (newClus != 0) {
+            r = func_0000917C(node, newClus);
+            if (r < 0) {
+                return r;
+            }
+        }
+        node->dirty = 1;
+    }
+    return written;
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00009284);
+#endif
 
 s32 func_00009400(SceIoIob *iob, s32 cmd, s32 a2, s32 a3, void *arg, u32 outlen) {
     if (cmd == 0x55465404) {
