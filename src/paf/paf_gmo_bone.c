@@ -330,7 +330,68 @@ void *func_00110E08( SceGmoBone *bone )
 INCLUDE_ASM("nonmatchings/paf_gmo_bone", func_00110E08);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_gmo_bone", func_00154718);
+extern float D_00138DF0[];
+void func_0015432C( SceGmoBone *bone, int type, int idx, const float *val, int cnt, float weight );
+
+void func_00154718( SceGmoBone *bone )
+{
+ unsigned int flags = bone->m_anim_flags ;
+ int modified = flags & ANIM_MODIFIED ;
+ int incomplete = modified & ~( flags >> 16 ) ;
+ int clear = ANIM_COMPLETE ;
+
+ if ( incomplete != 0 ) {
+  SceGmoBone *initial = bone->m_initial ;
+  if ( incomplete & 0x02 ) {
+   float w = 1.0f - bone->m_anim_weights[ 0 ] ;
+   func_0015432C( bone, 0x47, 0, (const float *)&( initial->m_local_matrix ), 16, w ) ;
+   if ( w > 0.99f ) clear |= 0x02 ;
+  }
+  if ( incomplete & 0x04 ) {
+   float w = 1.0f - bone->m_anim_weights[ 1 ] ;
+   func_0015432C( bone, 0x48, 0, (const float *)&( initial->m_translate ), 3, w ) ;
+   if ( w > 0.99f ) clear |= 0x04 ;
+  }
+  if ( incomplete & 0x08 ) {
+   float w = 1.0f - bone->m_anim_weights[ 2 ] ;
+   func_0015432C( bone, 0x4B, 0, (const float *)&( initial->m_rotate ), 4, w ) ;
+   if ( w > 0.99f ) clear |= 0x08 ;
+  }
+  if ( incomplete & 0x10 ) {
+   float w = 1.0f - bone->m_anim_weights[ 3 ] ;
+   func_0015432C( bone, 0x4C, 0, (const float *)&( initial->m_scale ), 3, w ) ;
+   if ( w > 0.99f ) clear |= 0x10 ;
+  }
+  if ( incomplete & 0x20 ) {
+   float w = 1.0f - bone->m_anim_weights[ 3 ] ;
+   func_0015432C( bone, 0x4D, 0, (const float *)&( initial->m_scale ), 3, w ) ;
+   if ( w > 0.99f ) clear |= 0x20 ;
+  }
+  if ( incomplete & 0x40 ) {
+   float w = 1.0f - bone->m_anim_weights[ 4 ] ;
+   const float *weights = initial->m_morph_weights ;
+   int n_weights = initial->m_n_morph_weights ;
+   if ( n_weights == 0 ) {
+    weights = D_00138DF0 ;
+    n_weights = 8 ;
+   }
+   func_0015432C( bone, 0x43, 0, weights, n_weights, w ) ;
+   if ( w > 0.99f ) clear |= 0x40 ;
+  }
+  if ( incomplete & 0x80 ) {
+   bone->m_visibility = initial->m_visibility ;
+   clear |= 0x80 ;
+  }
+ }
+ bone->m_anim_flags &= ~clear ;
+ if ( modified != 0 ) {
+  bone->m_anim_weights[ 0 ] = 0.0f ;
+  bone->m_anim_weights[ 1 ] = 0.0f ;
+  bone->m_anim_weights[ 2 ] = 0.0f ;
+  bone->m_anim_weights[ 3 ] = 0.0f ;
+  bone->m_anim_weights[ 4 ] = 0.0f ;
+ }
+}
 
 void func_001549BC( SceGmoBone *bone )
 {
