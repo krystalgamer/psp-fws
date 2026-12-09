@@ -1156,7 +1156,57 @@ s32 func_0000F860(void) {
     return 1;
 }
 
+#if FW_VERSION == 100
+struct Obj_F868 {
+    virtual void v00();
+    virtual void v04();
+    virtual s32 v08(s32);
+    s32 f04;
+    s32 f08;
+    VList list;
+    u8 pad14[0x28];
+    s32 f3C;
+};
+
+static inline s32 list_size_F868(VList *l) { return l->count; }
+static inline VList::iterator &list_dec_F868(VList::iterator &it) {
+    it.node = it.node->prev;
+    return it;
+}
+
+static inline void list_splice1_F868(VList *l, VList::iterator pos, VList &x, VList::iterator first) {
+    if (pos != first) {
+        VList::iterator next = first;
+        ++next;
+        l->splice(pos, x, first, next, 1);
+    }
+}
+
+extern "C" s32 func_0000F868(Obj_F868 *self, s32 pos) {
+    if (self->f3C == 0) {
+        return 0;
+    }
+    if (list_size_F868(&self->list) < self->f3C) {
+        return self->v08(pos);
+    }
+    VList::iterator it(0);
+    if (pos >= self->f08) {
+        it = self->list.end();
+        list_splice1_F868(&self->list, it, self->list, self->list.begin());
+        it = self->list.end();
+        list_dec_F868(it);
+    } else {
+        it = self->list.end();
+        list_splice1_F868(&self->list, self->list.begin(), self->list, list_dec_F868(it));
+        it = self->list.begin();
+    }
+    func_0000BD60(*it, pos, 1);
+    self->f08 = pos;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000F868);
+#endif
 
 void func_0000F9C0(Class_00020098Ex *o)
 {
