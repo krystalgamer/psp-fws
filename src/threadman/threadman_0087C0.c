@@ -2629,7 +2629,70 @@ s32 sceKernelRotateThreadReadyQueue(s32 priority) {
 INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelRotateThreadReadyQueue);
 #endif
 
-INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelReleaseWaitThread);
+s32 sceKernelReleaseWaitThread(SceUID thid)
+{
+    SceSysmemUidCB *uid;
+    SceSysmemUidCB *cb;
+    SceThread *th;
+    s32 isIntr;
+    s32 intr;
+    s32 res;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (thid == 0) {
+        setK1(oldK1);
+        return 0x80020197;
+    }
+    isIntr = sceKernelIsIntrContext();
+    intr = sceKernelCpuSuspendIntr();
+    if (sceKernelGetUIDcontrolBlockWithType(thid, g_threadmanInfo.uidThreadType, &uid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020198;
+    }
+    cb = uid;
+    res = k1IsUserMode() && !(cb->attr & 2);
+    if (res) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    th = UID_CB_TO_DATA(cb, g_threadmanInfo.uidThreadType, SceThread);
+    if (!isIntr && th == g_threadmanInfo.currentThread) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020197;
+    }
+    if (th->status != 4 && th->status != 12) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201A6;
+    }
+    res = th->waitObj != NULL && k1IsUserMode() && !(th->waitObj->attr & 2);
+    if (res) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x1C, ra, 1, thid);
+    }
+    res = func_00000268(th);
+    th->waitRet = 0x800201AA;
+    if (th->waitObj != NULL) {
+        res += func_00000524(th->waitObj);
+    }
+    if (res != 0) {
+        g_threadmanInfo.nextThread = NULL;
+        if (!isIntr) {
+            func_000007F4(0, intr);
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
 
 SceUID sceKernelGetThreadId(void) {
     SceThread *thread = g_threadmanInfo.currentThread;
