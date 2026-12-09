@@ -425,7 +425,59 @@ INCLUDE_ASM("nonmatchings/usbstorboot", module_stop);
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00000CE8);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+s32 func_00000CC8(u8 *cdb, u8 *sense) {
+    u32 mode = cdb[0xA];
+    u32 len = ((u32)cdb[7] << 8) | cdb[8];
+    u8 *buf = (u8 *)D_00001F20.unk18[1];
+    s32 ret;
+
+    if ((mode != 1 && mode != 2) || (mode == 1 && len != 0x20) || (mode == 2 && len != 0x20)) {
+        sense[1] = 5;
+        sense[2] = 0x24;
+        sense[3] = 0;
+        return -1;
+    }
+    if (sceUsbstorRecvData(buf, len, 1000000) < 0) {
+        return -1;
+    }
+    if (mode == 1) {
+        __builtin_memcpy(D_00001F20.unk44 + 0x40, buf, 0x20);
+        ret = func_00000000();
+        if (ret == 0) {
+            ret = sceSemawm_4C268535(D_00001F20.unk44, D_00001F20.unk44 + 0x40, D_00001F20.unk44 + 0x60);
+            if (ret == 0) {
+                __builtin_memcpy((void *)D_00001F20.unk18[0], D_00001F20.unk44 + 0x60, 0x20);
+                D_00001F20.flags |= 2;
+            }
+        }
+    } else if (mode != 2) {
+    err_80:
+        sense[1] = 9;
+        sense[2] = 0x80;
+        sense[3] = 0;
+        return -1;
+    } else {
+        if (__builtin_expect(!(D_00001F20.flags & 2), 1)) {
+            sense[1] = 9;
+            sense[2] = 0x80;
+            sense[3] = 0;
+            return -1;
+        }
+        __builtin_memcpy(D_00001F20.unk44 + 0x80, buf, 0x20);
+        ret = sceSemawm_5B6C204D(D_00001F20.unk44, D_00001F20.unk44 + 0x80, D_00001F20.unk44 + 0xA0);
+        if (ret == 0) {
+            __builtin_memcpy((void *)D_00001F20.unk18[0], D_00001F20.unk44 + 0xA0, 0x20);
+            D_00001F20.flags |= 4;
+        }
+    }
+    if (ret < 0) {
+        goto err_80;
+    }
+    D_00001F20.status = 0;
+    return 0;
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00000CC8);
 #endif
 
