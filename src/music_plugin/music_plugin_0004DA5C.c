@@ -4,8 +4,8 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-void func_0004DA5C(s32 arg0) {
-    func_0004CF60(arg0 + 0x14);
+s32 func_0004DA5C(s32 arg0) {
+    return func_0004CF60(arg0 + 0x14);
 }
 
 void func_0004DA78(s32 arg0) {
