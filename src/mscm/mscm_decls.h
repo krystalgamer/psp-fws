@@ -66,8 +66,29 @@ typedef struct {
     volatile u32 unk40;     /* 0x40 */
 } SceMScmHCReg;
 
+typedef struct {
+    u32 src;
+    u32 dst;
+    u32 next;
+    u32 attr;
+} SceMScmDmaLLI;
+
+typedef struct {
+    SceUID evf;
+    s32 idx;
+} SceMScmDmaCbArg;
+
+typedef struct SceMScmHC SceMScmHC;
+
+/* HC descriptor header passed by callers */
+typedef struct SceMScmHCDesc {
+    SceMScmHCReg *reg;      /* 0x00 */
+    s32 index;              /* 0x04: slot / HC number */
+    SceMScmHC *hc;          /* 0x08: points to full HC state */
+} SceMScmHCDesc;
+
 /* host controller state; drivers get a pointer to it as their HC descriptor */
-typedef struct SceMScmHC {
+struct SceMScmHC {
     SceMScmHCReg *reg;      /* 0x00 */
     s32 index;              /* 0x04: slot / HC number */
     struct SceMScmHC *hc;   /* 0x08: points to itself */
@@ -83,9 +104,9 @@ typedef struct SceMScmHC {
     s32 writeSize;          /* 0x2C */
     SceUID evf;             /* 0x30: "SceMScmAl" */
     SceUID dmaEvf;          /* 0x34 */
-    u8 unk38[0x258 - 0x38];
+    SceMScmDmaLLI lli[2][17]; /* 0x38 */
     SceUID dmaOp[2];        /* 0x258: DMA ops (read/write) */
-    u8 unk260[0x270 - 0x260];
+    SceMScmDmaCbArg dmaCbArg[2]; /* 0x260 */
     u32 dmaWaitBits;        /* 0x270 */
     s32 dmaRetry;           /* 0x274 */
     u32 dmaTimeout;         /* 0x278: 0 = wait forever */
@@ -103,7 +124,7 @@ typedef struct SceMScmHC {
     s32 writeSize;
     SceUID evf;             /* 0x2C */
 #endif
-} SceMScmHC;
+};
 #if FW_VERSION < 150
 typedef char chk_SceMScmHC[(sizeof(SceMScmHC) == 0x27C) ? 1 : -1];
 #elif FW_VERSION < 250
@@ -171,6 +192,7 @@ static inline void hcAnd16(volatile u16 *p, u16 v) {
     sceKernelCpuResumeIntr(intr);
 }
 
+extern char D_000068A4[]; /* "SceMScmDma" */
 extern char D_00006950[]; /* "mscm_ioman.c" */
 extern u8 D_000069A0[]; /* SceSysEventHandler */
 extern u8 D_000069E0[]; /* sceLedSetMode blink parameters */
@@ -353,6 +375,11 @@ M2C_UNK sceSysregMsifIoEnable(s32);
 s32 sceSysregMsifResetDisable(s32);
 s32 sceSysregMsifResetEnable(s32);
 #if FW_VERSION == 100
+SceUID sceKernelDmaOpAlloc(void);
+s32 sceKernelDmaOpAssign(SceUID op, s32 a1, s32 a2, s32 a3, s32 a4);
+s32 sceKernelDmaOpSetupLink(SceUID op, u32 cfg, u32 lli);
+s32 sceKernelDmaOpSetCallback(SceUID op, void *cb, void *arg);
+s32 sceKernelDmaOpEnQueue(SceUID op);
 u32 strlen(const char *s);
 #endif
 

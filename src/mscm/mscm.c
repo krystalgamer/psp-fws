@@ -2277,7 +2277,164 @@ s32 func_00003020(u32 addr, u32 size, s32 wb) {
 INCLUDE_ASM("nonmatchings/mscm", func_00003624);
 #endif
 
+#if FW_VERSION == 100
+static inline u32 mscmToDmaAddr(void *p) {
+    u32 a = (u32)p;
+    return __builtin_allegrex_ins((((a >> 31) ^ 1) << 30), a, 0, 29);
+}
+
+static inline u32 mscmToPhys(u32 a) {
+    return __builtin_allegrex_ext(a, 0, 29);
+}
+
+s32 sceMScmStartReadDataDMA(SceMScmHCDesc *hc, void *buf0, s32 size0, void *buf1, s32 size1, u32 flags, s32 burst, u32 timeout) {
+    u32 dst[2];
+    u32 src[2];
+    s32 count[2];
+    s32 ret;
+    SceMScmHC *h;
+    s32 unit;
+    s32 i;
+    s32 j;
+    s32 k;
+
+    ret = 0;
+    h = hc->hc;
+    h->dmaRetry = ((size0 < size1) ? size1 : size0) / 512;
+    h->dmaTimeout = timeout;
+    unit = hc->index;
+
+    if ((flags & 1) && ((buf1 == NULL) | (buf0 != NULL))) {
+        ret = 0x80220081;
+        goto end;
+    }
+    if ((buf0 != NULL) & (size0 > 0x43BC0)) {
+        ret = 0x80220081;
+        goto end;
+    }
+    if ((buf1 != NULL) & (size1 > 0x43BC0)) {
+        ret = 0x80220081;
+        goto end;
+    }
+
+    count[0] = size0 / 4;
+    count[1] = size1 / 4;
+
+    if (buf0 != NULL) {
+        dst[0] = mscmToDmaAddr(buf0);
+        func_00003020((u32)buf0, size0, 1);
+    } else {
+        dst[0] = 0;
+    }
+
+    if (buf1 != NULL) {
+        dst[1] = mscmToDmaAddr(buf1);
+        func_00003020((u32)buf1, size1, 1);
+    } else {
+        dst[1] = 0;
+    }
+
+    if (flags & 1) {
+        src[0] = 0;
+        src[1] = mscmToPhys((u32)&hc->reg->data);
+    } else if (buf1 != NULL) {
+        src[0] = mscmToPhys((u32)hc->reg + 0x24);
+        src[1] = mscmToPhys((u32)hc->reg + 0x28);
+    } else {
+        if (flags & 4) {
+            src[0] = mscmToPhys((u32)hc->reg + 0x28);
+        } else {
+            src[0] = mscmToPhys((u32)hc->reg + 0x24);
+        }
+        src[1] = 0;
+    }
+
+    h->dmaEvf = sceKernelCreateEventFlag(D_000068A4, 1, 0, NULL);
+    if (h->dmaEvf <= 0) {
+        ret = 0x80220082;
+        goto end;
+    }
+
+    h->dmaWaitBits = 0;
+    for (i = 0; i < 2; i++) {
+        if (dst[i] != 0) {
+            h->dmaOp[i] = sceKernelDmaOpAlloc();
+            if (h->dmaOp[i] == 0) {
+                ret = 0x80220082;
+                goto end;
+            }
+            h->dmaWaitBits |= 1 << i;
+        } else {
+            h->dmaOp[i] = 0;
+        }
+        h->dmaCbArg[i].evf = h->dmaEvf;
+        h->dmaCbArg[i].idx = i;
+    }
+
+    for (i = 0; i < 2; i++) {
+        if (h->dmaOp[i] != 0) {
+            u32 attr;
+            u32 cfg;
+
+            sceKernelDmaOpAssign(h->dmaOp[i], -1, -1, 0, 0);
+            attr = 0x08480000;
+            if ((((flags & 2) == 0) | (buf1 == NULL) || i != 1) &&
+                (((flags & 2) == 0) | (buf1 != NULL) || i != 0 || (flags & 4) == 0)) {
+                burst = 1;
+            }
+            switch (burst) {
+                case 16:
+                    attr |= 0x1B000;
+                    break;
+                case 8:
+                    attr |= 0x12000;
+                    break;
+                case 4:
+                    attr = 0x08489000;
+                    break;
+                case 1:
+                default:
+                    break;
+            }
+            cfg = ((i + unit * 3) << 1) | 0x0100D001;
+            memset(h->lli[i], 0, sizeof(h->lli[i]));
+            for (j = 0, k = 0; j < count[i]; j += 0xFF0, k++) {
+                s32 rem;
+                u32 d = dst[i] + j * 4;
+                h->lli[i][k].src = src[i];
+                h->lli[i][k].dst = d;
+                rem = count[i] - j;
+                if (rem > 0xFF0) {
+                    h->lli[i][k].attr = attr | 0xFF0;
+                    h->lli[i][k].next = mscmToPhys((u32)&h->lli[i][k + 1]);
+                } else {
+                    if (rem == 0xFF0) {
+                        h->lli[i][k].attr = attr | 0x80000FF0;
+                        h->lli[i][k].next = 0;
+                    } else {
+                        h->lli[i][k].attr = attr | rem | 0x80000000;
+                        h->lli[i][k].next = 0;
+                    }
+                }
+                sceKernelDcacheWritebackInvalidateRange(&h->lli[i][k], sizeof(SceMScmDmaLLI));
+            }
+            sceKernelDmaOpSetupLink(h->dmaOp[i], cfg, mscmToPhys((u32)h->lli[i]));
+            ret = sceKernelDmaOpSetCallback(h->dmaOp[i], func_00002FF0, &h->dmaCbArg[i]);
+        }
+    }
+
+    for (i = 0; i < 2; i++) {
+        if (h->dmaOp[i] != 0) {
+            ret = sceKernelDmaOpEnQueue(h->dmaOp[i]);
+        }
+    }
+
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mscm", sceMScmStartReadDataDMA);
+#endif
 
 #if FW_VERSION < 250
 s32 sceMScmWaitAndEndDMA(SceMScmHC *hc, u32 mode, s32 nowait) {
@@ -2332,7 +2489,156 @@ again:
 INCLUDE_ASM("nonmatchings/mscm", sceMScmWaitAndEndDMA);
 #endif
 
+#if FW_VERSION == 100
+s32 sceMScmStartWriteDataDMA(SceMScmHCDesc *hc, void *buf0, s32 size0, void *buf1, s32 size1, u32 flags, s32 burst, u32 timeout) {
+    u32 dst[2];
+    u32 src[2];
+    s32 count[2];
+    s32 ret;
+    SceMScmHC *h;
+    s32 unit;
+    s32 i;
+    s32 j;
+    s32 k;
+
+    ret = 0;
+    h = hc->hc;
+    h->dmaRetry = ((size0 < size1) ? size1 : size0) / 512;
+    h->dmaTimeout = timeout;
+    unit = hc->index;
+
+    if ((flags & 1) && ((buf1 == NULL) | (buf0 != NULL))) {
+        ret = 0x80220081;
+        goto end;
+    }
+    if ((buf0 != NULL) & (size0 > 0x43BC0)) {
+        ret = 0x80220081;
+        goto end;
+    }
+    if ((buf1 != NULL) & (size1 > 0x43BC0)) {
+        ret = 0x80220081;
+        goto end;
+    }
+
+    count[0] = size0 / 4;
+    count[1] = size1 / 4;
+
+    if (buf0 != NULL) {
+        src[0] = mscmToDmaAddr(buf0);
+        func_00003020((u32)buf0, size0, 1);
+    } else {
+        src[0] = 0;
+    }
+
+    if (buf1 != NULL) {
+        src[1] = mscmToDmaAddr(buf1);
+        func_00003020((u32)buf1, size1, 1);
+    } else {
+        src[1] = 0;
+    }
+
+    if (flags & 1) {
+        dst[0] = 0;
+        dst[1] = mscmToPhys((u32)&hc->reg->data);
+    } else if (buf1 != NULL) {
+        dst[0] = mscmToPhys((u32)hc->reg + 0x24);
+        dst[1] = mscmToPhys((u32)hc->reg + 0x28);
+    } else {
+        if (flags & 4) {
+            dst[0] = mscmToPhys((u32)hc->reg + 0x28);
+        } else {
+            dst[0] = mscmToPhys((u32)hc->reg + 0x24);
+        }
+        dst[1] = 0;
+    }
+
+    h->dmaEvf = sceKernelCreateEventFlag(D_000068A4, 1, 0, NULL);
+    if (h->dmaEvf <= 0) {
+        ret = 0x80220082;
+        goto end;
+    }
+
+    h->dmaWaitBits = 0;
+    for (i = 0; i < 2; i++) {
+        if (src[i] != 0) {
+            h->dmaOp[i] = sceKernelDmaOpAlloc();
+            if (h->dmaOp[i] == 0) {
+                ret = 0x80220082;
+                goto end;
+            }
+            h->dmaWaitBits |= 1 << i;
+        } else {
+            h->dmaOp[i] = 0;
+        }
+        h->dmaCbArg[i].evf = h->dmaEvf;
+        h->dmaCbArg[i].idx = i;
+    }
+
+    for (i = 0; i < 2; i++) {
+        if (h->dmaOp[i] != 0) {
+            u32 attr;
+            u32 cfg;
+
+            sceKernelDmaOpAssign(h->dmaOp[i], -1, -1, 0, 0);
+            attr = 0x04480000;
+            if ((((flags & 2) == 0) | (buf1 == NULL) || i != 1) &&
+                (((flags & 2) == 0) | (buf1 != NULL) || i != 0 || (flags & 4) == 0)) {
+                burst = 1;
+            }
+            switch (burst) {
+                case 16:
+                    attr |= 0x1B000;
+                    break;
+                case 8:
+                    attr |= 0x12000;
+                    break;
+                case 4:
+                    attr = 0x04489000;
+                    break;
+                case 1:
+                default:
+                    break;
+            }
+            cfg = ((i + unit * 3) << 6) | 0x0100C801;
+            memset(h->lli[i], 0, sizeof(h->lli[i]));
+            for (j = 0, k = 0; j < count[i]; j += 0xFF0, k++) {
+                s32 rem;
+                u32 s = src[i] + j * 4;
+                u32 d = dst[i];
+                h->lli[i][k].src = s;
+                h->lli[i][k].dst = d;
+                rem = count[i] - j;
+                if (rem > 0xFF0) {
+                    h->lli[i][k].attr = attr | 0xFF0;
+                    h->lli[i][k].next = mscmToPhys((u32)&h->lli[i][k + 1]);
+                } else {
+                    if (rem == 0xFF0) {
+                        h->lli[i][k].attr = attr | 0x80000FF0;
+                        h->lli[i][k].next = 0;
+                    } else {
+                        h->lli[i][k].attr = attr | rem | 0x80000000;
+                        h->lli[i][k].next = 0;
+                    }
+                }
+                sceKernelDcacheWritebackInvalidateRange(&h->lli[i][k], sizeof(SceMScmDmaLLI));
+            }
+            sceKernelDmaOpSetupLink(h->dmaOp[i], cfg, mscmToPhys((u32)h->lli[i]));
+            ret = sceKernelDmaOpSetCallback(h->dmaOp[i], func_00002FF0, &h->dmaCbArg[i]);
+        }
+    }
+
+    for (i = 0; i < 2; i++) {
+        if (h->dmaOp[i] != 0) {
+            ret = sceKernelDmaOpEnQueue(h->dmaOp[i]);
+        }
+    }
+
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mscm", sceMScmStartWriteDataDMA);
+#endif
 
 #if FW_VERSION < 250
 s32 sceMScmSetHCTransferMode(SceMScmHC *hc, s32 a, s32 b, s32 c) {

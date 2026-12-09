@@ -921,7 +921,51 @@ wait2:
 INCLUDE_ASM("nonmatchings/rebooti_00D728", func_00010488);
 #endif
 
+#if FW_VERSION == 100
+s32 func_0001056C(u32 ppn, void *buf, s32 len) {
+    u8 *p = (u8 *)buf;
+    s32 i;
+    s32 cmd;
+
+    if ((u32)len >= 0x21) {
+        return 0x80000104;
+    }
+    if ((u32)((ppn & 0x1F) + len) >= 0x21) {
+        return 0x80230008;
+    }
+    if (p == NULL) {
+        return 0x80000103;
+    }
+    i = 0;
+    cmd = 0x50;
+    for (; i < len; i++, ppn++) {
+        s32 j;
+    wait_rdy:
+        {
+            s32 d = 999;
+            if (!(*(volatile u32 *)0xBD101004 & 1)) {
+            d1:
+                if (--d >= 0)
+                    goto d1;
+                goto wait_rdy;
+            }
+        }
+        *(volatile u32 *)0xBD101008 = cmd;
+        *(volatile u32 *)0xBD10100C = ppn << 10;
+        for (j = 3; j >= 0; j--, p += 4) {
+            u32 w = *(volatile u32 *)0xBD101300;
+            p[0] = w;
+            p[1] = w >> 8;
+            p[2] = w >> 16;
+            p[3] = w >> 24;
+        }
+    }
+    *(volatile u32 *)0xBD101014 = 1;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti_00D728", func_0001056C);
+#endif
 
 s32 func_0001064C(void)
 {
