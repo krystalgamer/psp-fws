@@ -894,7 +894,7 @@ typedef struct VmBarItem {
     u8 unk19;
 } VmBarItem;
 
-typedef void (*VmJobDoneFunc)(s32 result, s32 b, s32 c, void *arg);
+typedef void (*VmJobDoneFunc)(s32 result, s32 b, s32 c, s32 err);
 
 typedef s32 (*VmJobFunc)(s32 a, s32 job);
 
@@ -1417,6 +1417,7 @@ class PhAppearXmItem {
 public:
     static void SetDefaultLabelColor(const vec4 &c);
 };
+void SetFormatStringCallback(const wchar_t *(*cb)(wchar_t));
 }
 }
 #endif
@@ -1441,10 +1442,37 @@ struct ImageSize {
     s32 width;
     s32 height;
 };
+struct ImageExtent {
+    ImageExtent() {}
+    ImageExtent(s32 w_, s32 h_) : w(w_), h(h_) {}
+    s32 w;
+    s32 h;
+};
+enum ImageFormat {};
+enum OpResizeType {};
+struct ImageAttr {
+    ImageExtent size;  /* +0x00 */
+    u8 pad[0x30];
+    ImageMode mode;    /* +0x38 */
+    ImageOrder order;  /* +0x3C */
+    u8 pad2[0x8];
+    u16 align;         /* +0x48 */
+};
+class SurfaceBase {
+public:
+    int PixelsToBytes(int) const;
+};
+class PhCamera : public PhWidget {
+public:
+    void SetVirtualScreen(float, float, float);
+};
 class Image {
 public:
+    ~Image();
     u8 unk0[0x2C];
     ImageSize size;         /* 0x2C */
+    static Image *Open(const char *path, void *buf, ImageFormat fmt, unsigned int a, unsigned int b);
+    int SetExtent(const ImageExtent &ext, OpResizeType type);
     ImageBuffer ToBuffer(bool);
     ImageSize GetSize() const { return size; }
 };
@@ -2611,7 +2639,7 @@ s32 func_00010CE8(s32 a, s32 job);
 void func_00010D9C(s32 *arg0, s32 arg1);
 s32 func_00010DEC(void);
 s32 func_00010DF4(void);
-void func_00010EDC(s32 result, s32 b, s32 c, void *arg);
+void func_00010EDC(s32 result, s32 b, s32 c, s32 err);
 void func_00010F10(s32 *arg0, s32 arg1);
 void func_00011194(void **arg0);
 void func_000111F4(void);
@@ -2649,7 +2677,11 @@ s32 func_00012EEC(s32, s32);
 void func_00013080(u32 id);
 void func_00013170(s32 id);
 void func_000131F4(void);
-void func_000131FC(void);
+#ifdef __cplusplus
+void func_000131FC(paf::View *view);
+#else
+void func_000131FC(void *view);
+#endif
 void func_0001349C(void);
 s32 func_000134A4(s32, s32);
 void func_0001354C(void);
