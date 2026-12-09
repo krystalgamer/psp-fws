@@ -811,15 +811,96 @@ INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_0007CAD0);
 
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_00064BBC);
 
+#if FW_VERSION == 100
+struct PhNumSpin_64D3C {
+    u8 pad0[0x68C];
+    s32 arr[10];
+};
+extern "C" s32 func_00069010(void *, u32, s32, bool);
+extern "C" s32 func_00069124(void *, u32, s32, s32);
+extern "C" s32 func_00069340(void *, u32, s32, const vec4 &);
+extern "C" s32 func_000695A0(void *, s32, u32);
+
+extern "C" s32 func_00064D3C(PhNumSpin_64D3C *self, u32 key, s32 prop, bool val) {
+    s32 idx = (s32)(key >> 16);
+    u16 cmd = (u16)(key & 0xFFFF);
+    s32 r = 0;
+    if (idx < 0 || idx >= 10) return func_00069010(self, key, prop, val);
+    switch (cmd) {
+        case 9:
+            return ((s32 (*)(s32, s32, bool))func_00049FE8)(self->arr[idx], prop, val);
+        case 10:
+            for (s32 i = 0; i < 10; i++) {
+                r |= ((s32 (*)(s32, s32, bool))func_00049FE8)(self->arr[i], prop, val);
+            }
+            return r;
+    }
+    return func_00069010(self, key, prop, val);
+}
+
+extern "C" s32 func_00064E20(PhNumSpin_64D3C *self, u32 key, s32 prop, s32 val) {
+    s32 idx = (s32)(key >> 16);
+    u16 cmd = (u16)(key & 0xFFFF);
+    s32 r = 0;
+    if (idx < 0 || idx >= 10) return func_00069124(self, key, prop, val);
+    switch (cmd) {
+        case 9:
+            return ((s32 (*)(s32, s32, s32))func_0004A0A4)(self->arr[idx], prop, val);
+        case 10:
+            for (s32 i = 0; i < 10; i++) {
+                r |= ((s32 (*)(s32, s32, s32))func_0004A0A4)(self->arr[i], prop, val);
+            }
+            return r;
+    }
+    return func_00069124(self, key, prop, val);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_00064D3C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_00064E20);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_00064F08);
 
+#if FW_VERSION == 100
+extern "C" s32 func_000650BC(PhNumSpin_64D3C *self, u32 key, s32 prop, const vec4 &val) {
+    s32 idx = (s32)(key >> 16);
+    u16 cmd = (u16)(key & 0xFFFF);
+    s32 r = 0;
+    if (idx < 0 || idx >= 10) return func_00069340(self, key, prop, val);
+    switch (cmd) {
+        case 9:
+            return ((s32 (*)(s32, s32, const vec4 &))func_0004A290)(self->arr[idx], prop, val);
+        case 10:
+            for (s32 i = 0; i < 10; i++) {
+                r |= ((s32 (*)(s32, s32, const vec4 &))func_0004A290)(self->arr[i], prop, val);
+            }
+            return r;
+    }
+    return func_00069340(self, key, prop, val);
+}
+
+extern "C" s32 func_000651A4(PhNumSpin_64D3C *self, s32 prop, u32 key) {
+    s32 idx = (s32)(key >> 16);
+    u16 cmd = (u16)(key & 0xFFFF);
+    s32 r = 0;
+    if (idx < 0 || idx >= 10) return func_000695A0(self, prop, key);
+    switch (cmd) {
+        case 9:
+            return ((s32 (*)(s32, s32))func_0004A5A4)(self->arr[idx], prop);
+        case 10:
+            for (s32 i = 0; i < 10; i++) {
+                r |= ((s32 (*)(s32, s32))func_0004A5A4)(self->arr[i], prop);
+            }
+            return r;
+    }
+    return func_000695A0(self, prop, key);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_000650BC);
 
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_000651A4);
+#endif
 
 #if FW_VERSION == 100
 extern "C" vec4 _Z6clamp4RK4vec4ff(const vec4 &, float, float);
