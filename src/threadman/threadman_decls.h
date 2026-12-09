@@ -399,12 +399,14 @@ typedef struct {
     u32 releaseCount; /* 0x28 */
 } SceKernelThreadRunStatus;
 
+typedef s32 (*SceKernelThreadEntry)(SceSize args, void *argp);
+
 typedef struct {
     SceSize size;
     char name[32]; /* 0x04 */
     u32 attr; /* 0x24 */
     s32 status; /* 0x28 */
-    void *entry; /* 0x2C */
+    SceKernelThreadEntry entry; /* 0x2C */
     void *stack; /* 0x30 */
     s32 stackSize; /* 0x34 */
     void *gpReg; /* 0x38 */
@@ -419,6 +421,34 @@ typedef struct {
     u32 threadPreemptCount; /* 0x60 */
     u32 releaseCount; /* 0x64 */
 } SceKernelThreadInfo;
+
+typedef struct {
+    SceSize size;
+    char name[32]; /* 0x04 */
+    u32 attr; /* 0x24 */
+    s32 status; /* 0x28 */
+    void *entry; /* 0x2C */
+    void *stack; /* 0x30 */
+    s32 stackSize; /* 0x34 */
+    void *kStack; /* 0x38 */
+    s32 kStackSize; /* 0x3C */
+    void *gpReg; /* 0x40 */
+    s32 argSize; /* 0x44 */
+    void *argp; /* 0x48 */
+    s32 initPriority; /* 0x4C */
+    s32 currentPriority; /* 0x50 */
+    s32 waitType; /* 0x54 */
+    SceUID waitId; /* 0x58 */
+    s32 wakeupCount; /* 0x5C */
+    SceKernelSysClock runClocks; /* 0x60 */
+    u32 intrPreemptCount; /* 0x68 */
+    u32 threadPreemptCount; /* 0x6C */
+    u32 releaseCount; /* 0x70 */
+    void *context; /* 0x74 */
+    void *vfpuContext; /* 0x78 */
+    void *syscallRa; /* 0x7C */
+    void *profiler; /* 0x80 */
+} SceKernelThreadKInfo;
 
 typedef struct {
     SceSize size;
@@ -516,7 +546,7 @@ typedef struct SceThread {
     void *kStack; /* 0x7C */
     s32 kStackSize; /* 0x80 */
     u8 unk84[0x88 - 0x84];
-    void *gpReg; /* 0x88 */
+    u32 gpReg; /* 0x88 */
     u32 unk8C; /* 0x8C: initial $k0 */
     void *ktls[16]; /* 0x90: kernel TLS blocks */
     u32 attr; /* 0xD0 */

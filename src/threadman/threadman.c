@@ -3498,7 +3498,99 @@ s32 sceKernelDeleteEventFlag(SceUID evid) {
 INCLUDE_ASM("nonmatchings/threadman", sceKernelDeleteEventFlag);
 #endif
 
+#if FW_VERSION == 100
+s32 sceKernelSetEventFlag(SceUID evid, u32 bits)
+{
+    SceSysmemUidCB *uid;
+    SceSysmemUidCB *cb;
+    SceWaitQ *wq;
+    SceEventFlag *evf;
+    SceThread *th;
+    SceThread *next;
+    SceThread *lastWoken = NULL;
+    s32 isIntr;
+    s32 intr;
+    s32 woken;
+    s32 ret;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    intr = sceKernelCpuSuspendIntr();
+    isIntr = sceKernelIsIntrContext();
+    if (sceKernelGetUIDcontrolBlockWithType(evid, g_threadmanInfo.uidEventFlagType, &uid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x8002019A;
+    }
+    cb = uid;
+    ret = k1IsUserMode() && !(cb->attr & 2);
+    if (ret) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    evf = UID_CB_TO_DATA(cb, g_threadmanInfo.uidEventFlagType, SceEventFlag);
+    wq = UID_CB_TO_DATA(cb, g_threadmanInfo.uidWaitQType, SceWaitQ);
+    if (bits == 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x40, ra, 2, evid, bits);
+    }
+    evf->currentPattern |= bits;
+    woken = 0;
+    next = wq->waitQueue.next;
+    while (next != (SceThread *)&wq->waitQueue && evf->currentPattern != 0) {
+        u32 waitMode;
+        s32 matched;
+
+        th = next;
+        next = next->next;
+        waitMode = th->waitArg1;
+        bits = th->waitArg0;
+        if (waitMode & 1) {
+            matched = evf->currentPattern & bits;
+        } else {
+            matched = (evf->currentPattern & bits) == bits;
+        }
+        if (matched) {
+            if (th->waitArg2 != 0) {
+                *(u32 *)th->waitArg2 = evf->currentPattern;
+            }
+            if (th->waitArg1 & 0x10) {
+                evf->currentPattern = 0;
+            }
+            if (th->waitArg1 & 0x20) {
+                evf->currentPattern &= ~bits;
+            }
+            if (func_00000268(th) > 0) {
+                lastWoken = th;
+                woken++;
+            }
+        }
+    }
+    if (!isIntr) {
+        if (woken == 1) {
+            func_0000F0E4(lastWoken, lastWoken->currentPriority);
+            func_0000F13C(lastWoken, intr);
+        } else if (woken > 0) {
+            g_threadmanInfo.nextThread = NULL;
+            func_000007F4(0, intr);
+        }
+    } else {
+        if (woken > 0) {
+            g_threadmanInfo.nextThread = NULL;
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman", sceKernelSetEventFlag);
+#endif
 
 #if FW_VERSION < 270
 s32 sceKernelClearEventFlag(SceUID evid, u32 bits) {
