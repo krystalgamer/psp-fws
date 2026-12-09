@@ -710,17 +710,40 @@ s32 func_0000A424(s32 arg0) {
 
     var_v0 = D_00045A74;
     if (var_v0 == 0) {
+#if FW_VERSION == 100
+        temp_v0 = (s32) new Class_00041910(arg0);
+#else
         temp_v0 = ((s32) operator new((unsigned int) (0x110)));
         func_0000A584(temp_v0, arg0);
+#endif
         D_00045A74 = temp_v0;
         var_v0 = temp_v0;
     }
     return var_v0;
 }
 
+#if FW_VERSION == 100
+inline RcPtr_paf::RcPtr_paf() {
+    func_00004D64((s32)this, 0);
+}
+
+extern const char D_00041670[];
+
+Class_00041910::Class_00041910(s32 arg1)
+    : Class_00042AE0(arg1, (s32)D_00041670, 0, 0),
+      f20(0), f24(0), f28(0), f50(0),
+      f70(0), f74(0), f78(0), f7C(0), f80(0), f84(0), f88(0) {
+    fFC = -1;
+    for (s32 i = 0; i < 14; i++) {
+        func_00004FD4((s32)&m8C[i], 0);
+        func_00004FD4((s32)&mC4[i], 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000A488);
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000A584);
+#endif
 
 Class_00041910::~Class_00041910() {
     D_00045A74 = 0;

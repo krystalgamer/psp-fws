@@ -349,6 +349,9 @@ public:
 class RcPtr_paf {
 public:
     Rc_paf *p;
+#if FW_VERSION == 100
+    RcPtr_paf();
+#endif
     ~RcPtr_paf() {
         if (p) {
             if (--p->ref <= 0) delete p;
@@ -360,9 +363,16 @@ public:
 class Class_00041910 : public Class_00042AE0 {
 public:
 #if FW_VERSION == 100
-    u8 pad20[0x8C - 0x20];
+    u32 f20, f24, f28;
+    u8 pad2C[0x24];
+    u32 f50;
+    u8 pad54[0x1C];
+    u32 f70, f74, f78, f7C, f80, f84, f88;
     RcPtr_paf m8C[14];
     RcPtr_paf mC4[14];
+    s32 fFC;
+    u8 pad100[0x10];
+    Class_00041910(s32 arg1);
 #endif
     virtual ~Class_00041910();
 };
