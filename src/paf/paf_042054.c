@@ -1,23 +1,89 @@
 /* lang: c++ */
 /* cflags: -Os */
+/* cflags[100]: -O2 */
 #include "common.h"
 #include "paf_decls.h"
 
 s32 func_00042054(s32 arg0) {
-    if (arg0 != 0) {
+    if (__builtin_expect(arg0 != 0, 1)) {
         sce_paf_private_free((void *) arg0);
     }
     return 0;
 }
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" s64 sceIoLseek(s32, s64, s32);
+
+struct Res_36A40 {
+    s32 type;
+    s32 fd;
+    s32 f08;
+    u8 *hdr;
+};
+
+static inline u32 mk4_36A40(u8 b0, u8 b1, u8 b2, u8 b3) {
+    return (b3 << 24) | ((b2 << 16) | ((b1 << 8) | b0));
+}
+
+extern "C" s32 func_00036A40(Res_36A40 *self, s32 kind, void **outBuf, u32 *outSize) {
+    s32 err;
+    if (self->type != 1) {
+        err = -120;
+        goto fail;
+    }
+    if (self->fd == -1) {
+        err = -119;
+        goto fail;
+    }
+    {
+        const u8 *base = self->hdr + 0x10;
+        u32 ofs, size;
+        switch (kind) {
+            case 0x400:
+                ofs = mk4_36A40(base[0x70], base[0x71], base[0x72], base[0x73]);
+                size = mk4_36A40(base[0x74], base[0x75], base[0x76], base[0x77]);
+                break;
+            case 0x600:
+                ofs = mk4_36A40(base[0x78], base[0x79], base[0x7A], base[0x7B]);
+                size = mk4_36A40(base[0x7C], base[0x7D], base[0x7E], base[0x7F]);
+                break;
+            case 0x500:
+                ofs = mk4_36A40(base[0x80], base[0x81], base[0x82], base[0x83]);
+                size = mk4_36A40(base[0x84], base[0x85], base[0x86], base[0x87]);
+                break;
+            default:
+                err = -101;
+                goto fail;
+        }
+        if (ofs == 0xFFFFFFFF) {
+            err = -102;
+            goto fail;
+        }
+        void *buf = (void *)sce_paf_private_malloc(size);
+        if (buf == 0) {
+            err = -3;
+            goto fail;
+        }
+        sceIoLseek(self->fd, (s64)(s32)ofs, 0);
+        sceIoRead(self->fd, buf, size);
+        sceIoLseek(self->fd, 0, 0);
+        *outBuf = buf;
+        *outSize = size;
+        return 0;
+    }
+fail:
+    *outBuf = 0;
+    *outSize = 0;
+    return err;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_042054", func_00036A40);
 #else
 INCLUDE_ASM("nonmatchings/paf_042054", func_00042078);
 #endif
 
 s32 func_00042208(s32 arg0) {
-    if (arg0 != 0) {
+    if (__builtin_expect(arg0 != 0, 1)) {
         sce_paf_private_free((void *) arg0);
     }
     return 0;
