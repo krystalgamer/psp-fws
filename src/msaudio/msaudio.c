@@ -1240,4 +1240,43 @@ s32 func_0000637C(s32 a0, u8 *page, u32 *out, s32 a3, s32 kicv, s32 rnd)
 INCLUDE_RODATA("nonmatchings/msaudio", D_00003050);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00006414(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+    s32 ret = func_00005D30(a0, a1, a3);
+
+    if (ret == 1) {
+        if (a4 < 0 || a5 == 0) {
+            ret = 0x80503003;
+        } else {
+            ret = func_00005F4C(a0, a1, a2, a3, a4);
+        }
+    }
+    if ((u32)ret >= 6) {
+        goto done;
+    }
+    switch (ret) {
+    case 0:
+        ret = 0;
+        break;
+    case 1:
+        break;
+    case 2:
+    case 4:
+        ret = func_000061E4(a0, a1, a2, a3, a4, a5);
+        if (ret == (s32)0x80505006 || ret == (s32)0x80505007) {
+            ret = 1;
+        }
+        break;
+    case 5:
+        ret = func_00005780(a0, a1, a2, a3);
+        break;
+    case 3:
+        ret = 0x80503003;
+        break;
+    }
+done:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", func_00006414);
+#endif
