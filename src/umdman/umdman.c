@@ -2225,7 +2225,85 @@ s32 func_00004BB4(s32 cmd, SceUmdDrive *drive, void *param) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_00004C0C(s32 cmd, SceUmdDrive *drive, void *param) {
+    s32 ret;
+
+    switch (cmd) {
+    case 0x03:
+        ret = func_000025A0(drive, *(u32 *)param);
+        if (ret != 0) {
+            return ret;
+        }
+        return 0;
+    case 0x12:
+        ret = func_00002654(drive, param);
+        if (ret != 0) {
+            return ret;
+        }
+        return 0;
+    case 0x23:
+        ret = func_000024E4(drive, *(u32 *)param);
+        if (ret != 0) {
+            return ret;
+        }
+        return 0;
+    case 0x25:
+        ret = func_00002D00(cmd, drive);
+        if (ret != 0) {
+            return ret;
+        }
+        return 0;
+    case 0x28:
+    case 0xAD:
+        ret = func_000054FC(cmd, drive, param);
+        if (ret != 0) {
+            return ret;
+        }
+        return 0;
+    case 0x46:
+        ret = func_00002724(drive, param);
+        if (ret != 0) {
+            return ret;
+        }
+        return 0;
+    case 0x4A:
+        ret = func_00002800(drive, param);
+        if (ret != 0) {
+            return ret;
+        }
+        return 0;
+    case 0x5A:
+        ret = func_000029AC(drive, param);
+        if (ret != 0) {
+            return ret;
+        }
+        return 0;
+    case 0xBD:
+        ret = func_0000242C(drive, *(u32 *)param);
+        if (ret != 0) {
+            return ret;
+        }
+        return 0;
+    case 0xF0:
+    case 0xF2:
+    case 0xF4:
+    case 0xF5:
+    case 0xF9:
+    case 0xFA:
+    case 0xFC:
+        ret = sceUmdManLPNCreateCmd(cmd, drive, param);
+        if (ret != 0) {
+            return ret;
+        }
+        return 0;
+    default:
+        return 0x8021101D;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman", func_00004C0C);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
