@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 */
 /* cflags: -O2 -fno-reorder-blocks */
 #include "common.h"
 #include "music_plugin_decls.h"
@@ -54,7 +55,37 @@ INCLUDE_RODATA("nonmatchings/music_plugin_04DA94", D_00060948);
 
 INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004DAB0);
 
+#if FW_VERSION == 100
+extern "C" s32 func_0004E628(s32, s32);
+extern "C" s32 func_0004BD18(s32, s32, s32);
+struct Obj_4DD94 {
+    u8 pad0[0x14];
+    u8 f14[0x40A0];
+    u8 f40B4[0xD8];
+    s32 f418C;
+};
+extern "C" s32 func_0004DD94(int self_, int out_, int err_) {
+    Obj_4DD94 *self = (Obj_4DD94 *)self_;
+    u16 *out = (u16 *)out_;
+    s32 *err = (s32 *)err_;
+    if (!func_0004CFF8((void *)self->f14)) {
+        *err = 0x1005;
+        return 0;
+    }
+    if (self->f418C < 0) {
+        if (!func_0004E628((s32)self, (s32)err)) return 0;
+    }
+    if (!func_0004BD18((s32)self->f40B4, self->f418C, (s32)err)) {
+        if (*err == 0x1008) *err = 0x1006;
+        return 0;
+    }
+    *out = ((u16 (*)(s32))func_00041B00)(((s32 (*)(void *))func_0004BD10)(self->f40B4));
+    *err = 0x1000;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004DD94);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004DE70);
 
