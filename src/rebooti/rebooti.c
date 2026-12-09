@@ -10,7 +10,57 @@ s32 FlashInitialize(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+typedef struct {
+    const char *path;
+    u32 buf;
+    s32 size;
+} BootLoadFile;
+
+extern s32 D_00015250;
+extern u32 D_00014F10;
+s32 func_00006078(const char *path);
+s32 func_00006230(void);
+
+s32 func_0000004C(s32 a0) {
+    BootLoadFile *info = (BootLoadFile *)a0;
+    s32 ret;
+    s32 total = 0;
+    s32 chunk = 0x8000;
+    s32 n;
+
+    if (D_00015250 == 0) {
+        D_00015250 = 1;
+        ret = FlashInitialize();
+        if (ret < 0) {
+            Kprintf("flash.c:%s:flash initialize failed: 0x%08x\n", "sceKernelBootLoadFileFlash", ret);
+            return ret;
+        }
+    }
+    ret = func_00006078(info->path);
+    if (ret < 0) {
+        Kprintf("flash.c:%s:sceBootLfatOpen failed 0x%08x [%s]\n", "sceKernelBootLoadFileFlash", ret, info->path);
+        info->size = 0;
+        return ret;
+    }
+    D_00014F10 = ((D_00014F10 + 0x3F) >> 6) << 6;
+    info->buf = D_00014F10;
+    do {
+        n = func_00006290(D_00014F10, chunk);
+        total += n;
+        D_00014F10 += n;
+    } while (n >= chunk);
+    info->size = total;
+    ret = func_00006230();
+    if (ret < 0) {
+        Kprintf("flash.c:%s:sceBootLfatClose failed 0x%08x\n", "sceKernelBootLoadFileFlash", ret);
+        return ret;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti", func_0000004C);
+#endif
 
 INCLUDE_ASM("nonmatchings/rebooti", sceKernelReboot);
 
