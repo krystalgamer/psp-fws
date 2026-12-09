@@ -233,7 +233,7 @@ s32 func_000000AC(s32 slot);
 s32 func_000001E4(SceMScmHC *hc);
 void func_00000930(s32 arg0);
 s32 func_00000C1C(SceMScmHC *hc);
-s32 func_0000123C(s32 slot, SceMScmMediaId *pkey, s32 *pidx, SceMScmCLDMInfo **out);
+s32 func_0000123C(s32 slot, SceMScmMediaId key, s32 *pidx, SceMScmCLDMInfo **out);
 s32 func_0000179C(SceSize args, void *argp);
 s32 func_00001804(s32 slot, s32 n, SceMScmCLDMInfo **out);
 s32 func_000018B8(s32 slot);

@@ -694,7 +694,50 @@ INCLUDE_ASM("nonmatchings/mscm", sceMScmUnRegisterCLDM);
 #if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/mscm", func_000015C8);
 #else
+#if FW_VERSION == 100
+s32 func_0000123C(s32 slot, SceMScmMediaId key, s32 *pidx, SceMScmCLDMInfo **out) {
+    SceMScmMediaId id;
+    SceMScmCLDMInfo *info;
+    s32 count;
+    s32 idx;
+    s32 found;
+    s32 j;
+    s32 ret;
+
+    if (slot != 0) {
+        return 0x80220081;
+    }
+    found = 0;
+    count = sceMScmGetRegisteredCLDMCount(0);
+    idx = *pidx;
+    while (idx < count && !found) {
+        ret = _sceMScmGetCLDMHelper(slot, idx, &info);
+        if (ret < 0) {
+            return ret;
+        }
+        for (j = 0; j < info->nIds && !found; j++) {
+            id = ((SceMScmMediaId *)info->unk10)[j];
+            if ((id.a == -1 || key.a == id.a) &&
+                (id.c == -1 || key.c == id.c) &&
+                (id.b == -1 || key.b == id.b)) {
+                found = 1;
+                break;
+            }
+        }
+        idx++;
+    }
+    if (found) {
+        if (out != NULL) {
+            *out = info;
+        }
+        *pidx = idx;
+        return 0;
+    }
+    return 0x80220084;
+}
+#else
 INCLUDE_ASM("nonmatchings/mscm", func_0000123C);
+#endif
 
 s32 sceMScmGetRegisteredCLDMCount(s32 slot) {
     s32 count;
