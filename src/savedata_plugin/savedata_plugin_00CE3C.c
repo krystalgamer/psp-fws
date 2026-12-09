@@ -1436,7 +1436,71 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B090);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DAA8);
 #endif
 
+#if FW_VERSION == 100
+struct StrTmp_DB00 {
+    const char *buf;
+    s32 len;
+    u8 pad8[8];
+    StrTmp_DB00(const VAlloc & = VAlloc()) : buf(&PRX_ZERO), len(0) {}
+    ~StrTmp_DB00() { ((Str_000020C4 *)this)->~Str_000020C4(); }
+};
+struct Ent_DB00 {
+    void *widget;
+    u32 f04;
+    void *f08;
+    u32 f0C, f10;
+};
+struct Vec20_DB00 {
+    Ent_DB00 *data;
+    s32 count;
+    Ent_DB00 &operator[](s32 i) { return data[i]; }
+    Ent_DB00 &back() { return (*this)[count - 1]; }
+};
+struct St_DB00 {
+    virtual void v00(s32, void *, void *);
+    virtual void v04(void *, s32 *);
+    u8 pad4[0x1D];
+    bool flag21;
+    u8 pad22[2];
+    Vec20_DB00 arr;
+};
+struct V1C_DB00 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20();
+    virtual s32 v24();
+};
+struct Ctx_DB00 {
+    u8 pad0[0x14];
+    St_DB00 *st;
+    u32 f18;
+    V1C_DB00 *f1C;
+    u8 pad20[0xC];
+    void *f2C;
+};
+
+void func_0000DB00(paf::PhWidget *w_, paf::PhTimer *, int, void *ctx_) {
+    u8 *w = (u8 *)w_;
+    Ctx_DB00 *ctx = (Ctx_DB00 *)ctx_;
+    St_DB00 *st = ctx->st;
+    Ent_DB00 &e = st->arr.back();
+    if (w != e.widget) return;
+    if (st->flag21) return;
+    StrTmp_DB00 str;
+    if (ctx != 0 && e.f08 != 0) {
+        V1C_DB00 *v1c = ctx->f1C;
+        s32 val = 2;
+        st->flag21 = true;
+        s32 id = v1c->v24();
+        st->v00(id, e.f08, &str);
+        st->v04(e.f08, &val);
+        func_00010104(2, 1);
+        func_0000D7B0((s32)ctx->f2C, *(s32 *)(w + 0x1D0), (s32)&str, 2, (s32)func_0000DD2C, val, 0, (s32)ctx);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DB00);
+#endif
 
 #if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DC24);
