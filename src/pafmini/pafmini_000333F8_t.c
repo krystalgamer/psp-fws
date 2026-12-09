@@ -432,7 +432,65 @@ s32 func_0001137C(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
     return r;
 }
 
+#if FW_VERSION == 100
+extern "C" s64 sceIoLseek(s32, s64, s32);
+struct Res_11418 {
+    s32 type;
+    s32 fd;
+    s32 f08;
+    u8 *hdr;
+};
+static inline u16 mk2_11418(u8 b0, u8 b1) {
+    return (b1 << 8) | b0;
+}
+extern "C" s32 func_00011418(s32 *arg0, s32 node, s32 a2, s32 a3, s32 a4, s32 a5) {
+    Res_11418 *self = (Res_11418 *)arg0;
+    void **outHandle = (void **)a2;
+    u16 *outType = (u16 *)a3;
+    void **outBuf = (void **)a4;
+    u32 *outSize = (u32 *)a5;
+    s32 err;
+    if (self->type != 1) {
+        err = -120;
+        goto fail;
+    }
+    if (self->fd == -1) {
+        err = -119;
+        goto fail;
+    }
+    {
+        const u8 *data = (const u8 *)PAF_Resource_DOMGetNodeData(node);
+        if (data == 0) {
+            err = -105;
+            goto fail;
+        }
+        const u8 *base = self->hdr + 0x10;
+        u32 ofs = mk4(base[0x70], base[0x71], base[0x72], base[0x73]) + mk4(data[8], data[9], data[10], data[11]);
+        void *buf = (void *)sce_paf_private_malloc(mk4(data[4], data[5], data[6], data[7]));
+        if (buf == 0) {
+            err = -3;
+            goto fail;
+        }
+        sceIoLseek(self->fd, (s64)(s32)ofs, 0);
+        sceIoRead(self->fd, buf, mk4(data[4], data[5], data[6], data[7]));
+        sceIoLseek(self->fd, 0, 0);
+        *outType = mk2_11418(data[0], data[1]);
+        u32 sz = mk4(data[4], data[5], data[6], data[7]);
+        *outHandle = buf;
+        *outSize = sz;
+        *outBuf = buf;
+        return 0;
+    }
+fail:
+    *outHandle = 0;
+    *outType = 0;
+    *outBuf = 0;
+    *outSize = 0;
+    return err;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00011418);
+#endif
 
 extern "C" s32 func_00035D7C(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7);
 
@@ -448,7 +506,61 @@ extern "C" s32 func_00035D7C(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, 
     return r;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00035E38(s32 *arg0, s32 node, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+    Res_11418 *self = (Res_11418 *)arg0;
+    void **outHandle = (void **)a2;
+    u16 *outType = (u16 *)a3;
+    void **outBuf = (void **)a4;
+    u32 *outSize = (u32 *)a5;
+    void **outClut = (void **)a6;
+    u32 *outClutSize = (u32 *)a7;
+    s32 err;
+    if (self->type != 1) {
+        err = -120;
+        goto fail;
+    }
+    if (self->fd == -1) {
+        err = -119;
+        goto fail;
+    }
+    {
+        const u8 *data = (const u8 *)PAF_Resource_DOMGetNodeData(node);
+        if (data == 0) {
+            err = -105;
+            goto fail;
+        }
+        const u8 *base = self->hdr + 0x10;
+        u32 ofs = mk4(base[0x78], base[0x79], base[0x7A], base[0x7B]) + mk4(data[8], data[9], data[10], data[11]);
+        void *buf = (void *)sce_paf_private_malloc(mk4(data[4], data[5], data[6], data[7]));
+        if (buf == 0) {
+            err = -3;
+            goto fail;
+        }
+        sceIoLseek(self->fd, (s64)(s32)ofs, 0);
+        sceIoRead(self->fd, buf, mk4(data[4], data[5], data[6], data[7]));
+        sceIoLseek(self->fd, 0, 0);
+        *outHandle = buf;
+        u16 t = mk2_11418(data[0], data[1]);
+        *outBuf = buf;
+        *outType = t;
+        *outSize = mk4(data[12], data[13], data[14], data[15]);
+        *outClut = (u8 *)buf + mk4(data[12], data[13], data[14], data[15]);
+        *outClutSize = mk4(data[20], data[21], data[22], data[23]);
+        return 0;
+    }
+fail:
+    *outHandle = 0;
+    *outSize = 0;
+    *outBuf = 0;
+    *outType = 0;
+    *outClut = 0;
+    *outClutSize = 0;
+    return err;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00035E38);
+#endif
 
 extern "C" s32 func_000360A8(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5);
 
@@ -464,7 +576,55 @@ extern "C" s32 func_000360A8(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) 
     return r;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00036144(s32 *arg0, s32 node, s32 a2, s32 a3, s32 a4, s32 a5) {
+    Res_11418 *self = (Res_11418 *)arg0;
+    void **outHandle = (void **)a2;
+    u16 *outType = (u16 *)a3;
+    void **outBuf = (void **)a4;
+    u32 *outSize = (u32 *)a5;
+    s32 err;
+    if (self->type != 1) {
+        err = -120;
+        goto fail;
+    }
+    if (self->fd == -1) {
+        err = -119;
+        goto fail;
+    }
+    {
+        const u8 *data = (const u8 *)PAF_Resource_DOMGetNodeData(node);
+        if (data == 0) {
+            err = -105;
+            goto fail;
+        }
+        const u8 *base = self->hdr + 0x10;
+        u32 ofs = mk4(base[0x80], base[0x81], base[0x82], base[0x83]) + mk4(data[8], data[9], data[10], data[11]);
+        void *buf = (void *)sce_paf_private_malloc(mk4(data[4], data[5], data[6], data[7]));
+        if (buf == 0) {
+            err = -3;
+            goto fail;
+        }
+        sceIoLseek(self->fd, (s64)(s32)ofs, 0);
+        sceIoRead(self->fd, buf, mk4(data[4], data[5], data[6], data[7]));
+        sceIoLseek(self->fd, 0, 0);
+        *outType = mk2_11418(data[0], data[1]);
+        u32 sz = mk4(data[4], data[5], data[6], data[7]);
+        *outHandle = buf;
+        *outSize = sz;
+        *outBuf = buf;
+        return 0;
+    }
+fail:
+    *outHandle = 0;
+    *outType = 0;
+    *outBuf = 0;
+    *outSize = 0;
+    return err;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00036144);
+#endif
 
 extern "C" s32 func_00011A68_s92(void *p) __asm__("func_00011A68");
 
@@ -473,7 +633,64 @@ extern "C" s32 func_00011A68_s92(void *p) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0003635C(int arg0, int kind, void *arg2, void *arg3) {
+    Res_11418 *self = (Res_11418 *)arg0;
+    void **outBuf = (void **)arg2;
+    u32 *outSize = (u32 *)arg3;
+    s32 err;
+    if (self->type != 1) {
+        err = -120;
+        goto fail;
+    }
+    if (self->fd == -1) {
+        err = -119;
+        goto fail;
+    }
+    {
+        const u8 *base = self->hdr + 0x10;
+        u32 ofs, size;
+        switch (kind) {
+            case 0x400:
+                ofs = mk4(base[0x70], base[0x71], base[0x72], base[0x73]);
+                size = mk4(base[0x74], base[0x75], base[0x76], base[0x77]);
+                break;
+            case 0x600:
+                ofs = mk4(base[0x78], base[0x79], base[0x7A], base[0x7B]);
+                size = mk4(base[0x7C], base[0x7D], base[0x7E], base[0x7F]);
+                break;
+            case 0x500:
+                ofs = mk4(base[0x80], base[0x81], base[0x82], base[0x83]);
+                size = mk4(base[0x84], base[0x85], base[0x86], base[0x87]);
+                break;
+            default:
+                err = -101;
+                goto fail;
+        }
+        if (ofs == 0xFFFFFFFF) {
+            err = -102;
+            goto fail;
+        }
+        void *buf = (void *)sce_paf_private_malloc(size);
+        if (buf == 0) {
+            err = -3;
+            goto fail;
+        }
+        sceIoLseek(self->fd, (s64)(s32)ofs, 0);
+        sceIoRead(self->fd, buf, size);
+        sceIoLseek(self->fd, 0, 0);
+        *outBuf = buf;
+        *outSize = size;
+        return 0;
+    }
+fail:
+    *outBuf = 0;
+    *outSize = 0;
+    return err;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_0003635C);
+#endif
 
 extern "C" s32 func_00011C1C_s92(void *p) __asm__("func_00011C1C");
 

@@ -435,7 +435,61 @@ extern "C" s32 func_00041968(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) 
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00041A04);
+extern "C" s64 sceIoLseek(s32, s64, s32);
+struct Res_41A04 {
+    s32 type;
+    s32 fd;
+    s32 f08;
+    u8 *hdr;
+};
+static inline u16 mk2_41A04(u8 b0, u8 b1) {
+    return (b1 << 8) | b0;
+}
+extern "C" s32 func_00041A04(s32 *arg0, s32 node, s32 a2, s32 a3, s32 a4, s32 a5) {
+    Res_41A04 *self = (Res_41A04 *)arg0;
+    void **outHandle = (void **)a2;
+    u16 *outType = (u16 *)a3;
+    void **outBuf = (void **)a4;
+    u32 *outSize = (u32 *)a5;
+    s32 err;
+    if (self->type != 1) {
+        err = -120;
+        goto fail;
+    }
+    if (self->fd == -1) {
+        err = -119;
+        goto fail;
+    }
+    {
+        const u8 *data = (const u8 *)PAF_Resource_DOMGetNodeData(node);
+        if (data == 0) {
+            err = -105;
+            goto fail;
+        }
+        const u8 *base = self->hdr + 0x10;
+        u32 ofs = mk4(base[0x70], base[0x71], base[0x72], base[0x73]) + mk4(data[8], data[9], data[10], data[11]);
+        void *buf = (void *)sce_paf_private_malloc(mk4(data[4], data[5], data[6], data[7]));
+        if (buf == 0) {
+            err = -3;
+            goto fail;
+        }
+        sceIoLseek(self->fd, (s64)(s32)ofs, 0);
+        sceIoRead(self->fd, buf, mk4(data[4], data[5], data[6], data[7]));
+        sceIoLseek(self->fd, 0, 0);
+        *outType = mk2_41A04(data[0], data[1]);
+        u32 sz = mk4(data[4], data[5], data[6], data[7]);
+        *outHandle = buf;
+        *outSize = sz;
+        *outBuf = buf;
+        return 0;
+    }
+fail:
+    *outHandle = 0;
+    *outType = 0;
+    *outBuf = 0;
+    *outSize = 0;
+    return err;
+}
 
 extern "C" s32 func_0003651C(s32 *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 func_00036460(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7);
@@ -452,7 +506,57 @@ extern "C" s32 func_00036460(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, 
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_0003651C);
+extern "C" s32 func_0003651C(s32 *arg0, s32 node, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+    Res_41A04 *self = (Res_41A04 *)arg0;
+    void **outHandle = (void **)a2;
+    u16 *outType = (u16 *)a3;
+    void **outBuf = (void **)a4;
+    u32 *outSize = (u32 *)a5;
+    void **outClut = (void **)a6;
+    u32 *outClutSize = (u32 *)a7;
+    s32 err;
+    if (self->type != 1) {
+        err = -120;
+        goto fail;
+    }
+    if (self->fd == -1) {
+        err = -119;
+        goto fail;
+    }
+    {
+        const u8 *data = (const u8 *)PAF_Resource_DOMGetNodeData(node);
+        if (data == 0) {
+            err = -105;
+            goto fail;
+        }
+        const u8 *base = self->hdr + 0x10;
+        u32 ofs = mk4(base[0x78], base[0x79], base[0x7A], base[0x7B]) + mk4(data[8], data[9], data[10], data[11]);
+        void *buf = (void *)sce_paf_private_malloc(mk4(data[4], data[5], data[6], data[7]));
+        if (buf == 0) {
+            err = -3;
+            goto fail;
+        }
+        sceIoLseek(self->fd, (s64)(s32)ofs, 0);
+        sceIoRead(self->fd, buf, mk4(data[4], data[5], data[6], data[7]));
+        sceIoLseek(self->fd, 0, 0);
+        *outHandle = buf;
+        u16 t = mk2_41A04(data[0], data[1]);
+        *outBuf = buf;
+        *outType = t;
+        *outSize = mk4(data[12], data[13], data[14], data[15]);
+        *outClut = (u8 *)buf + mk4(data[12], data[13], data[14], data[15]);
+        *outClutSize = mk4(data[20], data[21], data[22], data[23]);
+        return 0;
+    }
+fail:
+    *outHandle = 0;
+    *outSize = 0;
+    *outBuf = 0;
+    *outType = 0;
+    *outClut = 0;
+    *outClutSize = 0;
+    return err;
+}
 
 extern "C" s32 func_00036828(s32 *, s32, s32, s32, s32, s32);
 extern "C" s32 func_0003678C(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5);
@@ -469,5 +573,49 @@ extern "C" s32 func_0003678C(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) 
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00036828);
+extern "C" s32 func_00036828(s32 *arg0, s32 node, s32 a2, s32 a3, s32 a4, s32 a5) {
+    Res_41A04 *self = (Res_41A04 *)arg0;
+    void **outHandle = (void **)a2;
+    u16 *outType = (u16 *)a3;
+    void **outBuf = (void **)a4;
+    u32 *outSize = (u32 *)a5;
+    s32 err;
+    if (self->type != 1) {
+        err = -120;
+        goto fail;
+    }
+    if (self->fd == -1) {
+        err = -119;
+        goto fail;
+    }
+    {
+        const u8 *data = (const u8 *)PAF_Resource_DOMGetNodeData(node);
+        if (data == 0) {
+            err = -105;
+            goto fail;
+        }
+        const u8 *base = self->hdr + 0x10;
+        u32 ofs = mk4(base[0x80], base[0x81], base[0x82], base[0x83]) + mk4(data[8], data[9], data[10], data[11]);
+        void *buf = (void *)sce_paf_private_malloc(mk4(data[4], data[5], data[6], data[7]));
+        if (buf == 0) {
+            err = -3;
+            goto fail;
+        }
+        sceIoLseek(self->fd, (s64)(s32)ofs, 0);
+        sceIoRead(self->fd, buf, mk4(data[4], data[5], data[6], data[7]));
+        sceIoLseek(self->fd, 0, 0);
+        *outType = mk2_41A04(data[0], data[1]);
+        u32 sz = mk4(data[4], data[5], data[6], data[7]);
+        *outHandle = buf;
+        *outSize = sz;
+        *outBuf = buf;
+        return 0;
+    }
+fail:
+    *outHandle = 0;
+    *outType = 0;
+    *outBuf = 0;
+    *outSize = 0;
+    return err;
+}
 #endif

@@ -8837,7 +8837,7 @@ void func_000118A0(void *, char *, s32, s32);
 void func_00011A68(void);
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
-void func_0003635C(int, int, void *, void *);
+s32 func_0003635C(int, int, void *, void *);
 #endif
 #if (FW_VERSION < 282) && (FW_VERSION == 100)
 void func_0000C964(void *, void *);
