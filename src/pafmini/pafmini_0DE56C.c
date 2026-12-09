@@ -1,4 +1,4 @@
-/* cflags: -O0 */
+/* cflags: -O0 -g */
 #include "common.h"
 #include "pafmini_decls.h"
 
@@ -31,7 +31,28 @@ s32 func_000DE56C(u8 *a, u8 *b, s16 c, s16 d) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0DE56C", func_000DE69C);
+s16 func_000DE69C(u8 *a0, s16 a1, u8 a2, u8 *a3, s16 a4, u8 *a5) {
+    s16 ret;
+    *a5 = 0;
+    ret = 0;
+    if (a2 & 0xE0) {
+        if (a2 & 0x80) {
+            s16 flag = (a2 & 0x40) != 0;
+            if ((a2 & 0x20) && a4 == 0) {
+                ret = func_000B0380(flag, (s32)a0, a1, (s32)a5);
+            } else {
+                ret = func_000B0380(flag, (s32)a3, a4, (s32)a5);
+            }
+        } else if ((a2 & 0x20) && a4 == 0) {
+            func_000AF820(a1, (s32)a0, (s32)a5);
+            ret = a1;
+        }
+    } else {
+        func_000AF820(a4, (s32)a3, (s32)a5);
+        ret = a4;
+    }
+    return ret;
+}
 
 extern void func_000DE7E0();
 
