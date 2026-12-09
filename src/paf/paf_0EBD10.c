@@ -296,15 +296,97 @@ INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000EC980);
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ECC4C);
 #endif
 
+#if FW_VERSION == 100
+struct PhNumSpin_ECC98 {
+    u8 pad0[0x68C];
+    s32 arr[10];
+};
+extern "C" s32 func_000F0F6C(void *, u32, s32, bool);
+extern "C" s32 func_000F1080(void *, u32, s32, s32);
+extern "C" s32 func_000F129C(void *, u32, s32, const vec4 &);
+extern "C" s32 func_000F14FC(void *, s32, u32);
+extern "C" s32 func_000CE728(s32, s32, bool);
+
+extern "C" s32 func_000ECC98(PhNumSpin_ECC98 *self, u32 key, s32 prop, bool val) {
+    s32 idx = (s32)(key >> 16);
+    u16 cmd = (u16)(key & 0xFFFF);
+    s32 r = 0;
+    if (idx < 0 || idx >= 10) return func_000F0F6C(self, key, prop, val);
+    switch (cmd) {
+        case 9:
+            return ((s32 (*)(s32, s32, bool))func_000CE728)(self->arr[idx], prop, val);
+        case 10:
+            for (s32 i = 0; i < 10; i++) {
+                r |= ((s32 (*)(s32, s32, bool))func_000CE728)(self->arr[i], prop, val);
+            }
+            return r;
+    }
+    return func_000F0F6C(self, key, prop, val);
+}
+
+extern "C" s32 func_000ECD7C(PhNumSpin_ECC98 *self, u32 key, s32 prop, s32 val) {
+    s32 idx = (s32)(key >> 16);
+    u16 cmd = (u16)(key & 0xFFFF);
+    s32 r = 0;
+    if (idx < 0 || idx >= 10) return func_000F1080(self, key, prop, val);
+    switch (cmd) {
+        case 9:
+            return ((s32 (*)(s32, s32, s32))func_000CE7E4)(self->arr[idx], prop, val);
+        case 10:
+            for (s32 i = 0; i < 10; i++) {
+                r |= ((s32 (*)(s32, s32, s32))func_000CE7E4)(self->arr[i], prop, val);
+            }
+            return r;
+    }
+    return func_000F1080(self, key, prop, val);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ECC98);
 
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ECD7C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ECE64);
 
+#if FW_VERSION == 100
+extern "C" s32 func_000ED018(PhNumSpin_ECC98 *self, u32 key, s32 prop, const vec4 &val) {
+    s32 idx = (s32)(key >> 16);
+    u16 cmd = (u16)(key & 0xFFFF);
+    s32 r = 0;
+    if (idx < 0 || idx >= 10) return func_000F129C(self, key, prop, val);
+    switch (cmd) {
+        case 9:
+            return ((s32 (*)(s32, s32, const vec4 &))func_000CE9D0)(self->arr[idx], prop, val);
+        case 10:
+            for (s32 i = 0; i < 10; i++) {
+                r |= ((s32 (*)(s32, s32, const vec4 &))func_000CE9D0)(self->arr[i], prop, val);
+            }
+            return r;
+    }
+    return func_000F129C(self, key, prop, val);
+}
+
+extern "C" s32 func_000ED100(PhNumSpin_ECC98 *self, s32 prop, u32 key) {
+    s32 idx = (s32)(key >> 16);
+    u16 cmd = (u16)(key & 0xFFFF);
+    s32 r = 0;
+    if (idx < 0 || idx >= 10) return func_000F14FC(self, prop, key);
+    switch (cmd) {
+        case 9:
+            return ((s32 (*)(s32, s32))func_000CECE4)(self->arr[idx], prop);
+        case 10:
+            for (s32 i = 0; i < 10; i++) {
+                r |= ((s32 (*)(s32, s32))func_000CECE4)(self->arr[i], prop);
+            }
+            return r;
+    }
+    return func_000F14FC(self, prop, key);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ED018);
 
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ED100);
+#endif
 
 #if FW_VERSION == 100
 extern "C" vec4 _Z6clamp4RK4vec4ff(const vec4 &, float, float);
