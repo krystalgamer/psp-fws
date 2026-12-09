@@ -1119,7 +1119,77 @@ end:
 
 INCLUDE_ASM("nonmatchings/msaudio", func_00005780);
 
+#if FW_VERSION == 100
+s32 func_00005A98(s32 a0, s32 a1, u8 *buf, s32 a3, s32 a4) {
+    u64 kc;
+    u64 iv;
+    s32 k1, k2;
+    s32 ret;
+
+    k1 = sceMgrAllocKeyReg(1);
+    if (k1 < 0) {
+        ret = k1;
+        goto free_k1;
+    }
+    k2 = sceMgrAllocKeyReg(2);
+    if (k2 < 0) {
+        ret = k2;
+        goto free_k2;
+    }
+    ((u32 *)&iv)[0] = 0;
+    ((u32 *)&iv)[1] = 0;
+    if (a4 != 0) {
+        ret = sceMgrRandom(buf, a3);
+        if (ret < 0) {
+            goto free_k2;
+        }
+    }
+    if (sceMgr_driver_016A843B(a0, &kc, buf) < 0) {
+        ret = k1;
+        goto free_k2;
+    }
+    sceKernelPowerLock(0);
+    ret = sceMgrDecryptKcWithKse(k1, &kc);
+    if (ret < 0) {
+        goto unlock;
+    }
+    ret = sceMgrGenerateKb(k2, &iv, &iv, k1);
+    if (ret < 0) {
+        goto unlock;
+    }
+    ret = sceMgrGenerateMACWithKbCBC(a1, buf + 0x20, &iv, 0xFE0, k2);
+    if (ret >= 0) {
+        goto ok;
+    }
+unlock:
+    sceKernelPowerUnlock(0);
+    goto free_k2;
+ok:
+    sceKernelPowerUnlock(0);
+    ret = 0;
+free_k2:
+    if (k2 >= 0) {
+        s32 r = sceMgrFreeKeyReg(k2);
+        if (r < 0) {
+            if (ret >= 0) {
+                ret = r;
+            }
+        }
+    }
+free_k1:
+    if (k1 >= 0) {
+        s32 r = sceMgrFreeKeyReg(k1);
+        if (r < 0) {
+            if (ret >= 0) {
+                ret = r;
+            }
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", func_00005A98);
+#endif
 
 s32 func_00005C18(s32 a0, u8 *a1, u8 *a2, s32 a3, s32 a4, s32 a5)
 {
