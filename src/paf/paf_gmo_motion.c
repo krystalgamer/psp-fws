@@ -1,5 +1,7 @@
 /* compiler[100]: 1.6.1 */
-/* cflags[100]: -O2 -fno-merge-constants */
+/* cflags[100]: -O2 */
+/* cst[100]: unmerged */
+/* cst4[100]: first */
 /* SDK gmo_motion.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_motion.c */
 #include "common.h"
 
@@ -320,7 +322,99 @@ SceGmoChunk *func_00158BDC( SceGmoMotion *motion, int index )
  return motion->m_fcurves[ index ] ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_gmo_motion", func_00158C0C);
+int func_00158C0C( SceGmoChunk *chunk, float frame, float *output )
+{
+ SceGmoFCurveHeader *fcurve = (SceGmoFCurveHeader *)( ( (short)chunk->type < 0 ) ? ( (char *)chunk + 8 ) : ( (char *)chunk + chunk->args_offs ) ) ;
+ int format = fcurve->format ;
+ int n_dims = fcurve->n_dims ;
+ int n_keys = fcurve->n_keys ;
+ int stride = Elements[ format ] ;
+ int key_size = stride * n_dims + 1 ;
+ const float *keys = (const float *)( fcurve + 1 ) ;
+
+ int k0 = 0 ;
+ int k1 = n_keys - 1 ;
+ while ( k1 - k0 > 1 ) {
+  int k = ( k1 + k0 ) / 2 ;
+  if ( frame < keys[ key_size * k ] ) {
+   k1 = k ;
+  } else {
+   k0 = k ;
+  }
+ }
+ const float *p0 = keys + key_size * k0 ;
+ const float *p1 = keys + key_size * k1 ;
+ float f0 = *p0 ++ ;
+ float f1 = *p1 ++ ;
+ float t = f1 - f0 ;
+ if ( t != 0.0f ) t = ( frame - f0 ) / t ;
+ if ( t <= 0.0f ) {
+  format = SCEGMO_FCURVE_CONSTANT ;
+ } else if ( t >= 1.0f ) {
+  format = SCEGMO_FCURVE_CONSTANT ;
+  p0 = p1 ;
+ }
+ switch ( format ) {
+ case SCEGMO_FCURVE_CONSTANT : {
+  int i ;
+  for ( i = 0 ; i < n_dims ; i ++ ) {
+   *output ++ = *p0 ;
+   p0 += stride ;
+  }
+  break ;
+ }
+ case SCEGMO_FCURVE_LINEAR : {
+  int i ;
+  for ( i = 0 ; i < n_dims ; i ++ ) {
+   float v0 = *p0 ++ ;
+   float v1 = *p1 ++ ;
+   *output ++ = ( v1 - v0 ) * t + v0 ;
+  }
+  break ;
+ }
+ case SCEGMO_FCURVE_HERMITE : {
+  float s = 1.0f - t ;
+  float t2 = t * t ;
+  float s2 = s * s ;
+  float h3 = t2 * t ;
+  float h2 = t2 * s * 3.0f ;
+  float h1 = s2 * t * 3.0f ;
+  h3 += h2 ;
+  float h0 = s2 * s + h1 ;
+  int i ;
+  for ( i = 0 ; i < n_dims ; i ++ ) {
+   *output ++ = p0[ 0 ] * h0 + p0[ 2 ] * h1 + p1[ 1 ] * h2 + p1[ 0 ] * h3 ;
+   p0 += 3 ;
+   p1 += 3 ;
+  }
+  break ;
+ }
+ case SCEGMO_FCURVE_CUBIC : {
+  int i ;
+  for ( i = 0 ; i < n_dims ; i ++ ) {
+   float t = func_00158F78( f0, f0 + p0[ 3 ], f1 + p1[ 1 ], f1, frame ) ;
+   float s = 1.0f - t ;
+   float t2 = t * t ;
+   float s2 = s * s ;
+   float h0 = s2 * s ;
+   float h1 = s2 * t * 3.0f ;
+   float h2 = t2 * s * 3.0f ;
+   float h3 = t2 * t ;
+   h0 += h1 ;
+   h3 += h2 ;
+   *output ++ = p0[ 0 ] * h0 + p0[ 4 ] * h1 + p1[ 2 ] * h2 + p1[ 0 ] * h3 ;
+   p0 += 5 ;
+   p1 += 5 ;
+  }
+  break ;
+ }
+ case SCEGMO_FCURVE_SPHERICAL : {
+  func_001591AC( (quat *)output, (const quat *)p0, (const quat *)p1, t ) ;
+  break ;
+ }
+ }
+ return n_dims ;
+}
 
 float func_00158F78( float f0, float f1, float f2, float f3, float f )
 {
@@ -392,5 +486,4 @@ quat *func_001591AC( quat *dst, const quat *src1, const quat *src2, float rate )
  return dst ;
 }
 
-INCLUDE_RODATA("nonmatchings/paf_gmo_motion", D_0013672C);
 #endif
