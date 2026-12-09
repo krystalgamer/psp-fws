@@ -221,7 +221,23 @@ s32 func_0001B948(s32 dir, void *req, s32 idx) {
 INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_0001B948);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+extern const char D_000255C8[];
+s32 func_0001BA70(const char *path, s32 buf, s32 size);
+s32 func_000154EC(const char *a0, s32 a1, s32 a2) {
+    if (__builtin_expect(a0 == 0 || a1 == 0, 0) || a2 == 0) {
+        return 0x8008400D;
+    }
+    if (sce_paf_private_memcmp(D_000255C8, a0, sce_paf_private_strlen(D_000255C8)) != 0) {
+        return 0x8008400D;
+    }
+    return func_0001BA70(a0, a1, a2);
+}
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_000154EC);
+#endif
 
 s32 func_0001BA70(const char *path, s32 buf, s32 size) {
     s32 sz;

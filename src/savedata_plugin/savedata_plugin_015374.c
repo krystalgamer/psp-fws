@@ -209,7 +209,23 @@ s32 func_00017FD4(s32 dir, void *req, s32 idx) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_00017FD4);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+extern const char D_00022A38[];
+s32 func_000180FC(const char *path, s32 buf, s32 size);
+s32 func_000166D8(const char *a0, s32 a1, s32 a2) {
+    if (__builtin_expect(a0 == 0 || a1 == 0, 0) || a2 == 0) {
+        return 0x8008400D;
+    }
+    if (sce_paf_private_memcmp(D_00022A38, a0, sce_paf_private_strlen(D_00022A38)) != 0) {
+        return 0x8008400D;
+    }
+    return func_000180FC(a0, a1, a2);
+}
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_000166D8);
+#endif
 
 #if FW_VERSION == 100
 s32 func_000180FC(const char *path, s32 buf, s32 size) {

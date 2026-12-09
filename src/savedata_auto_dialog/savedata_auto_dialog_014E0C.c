@@ -219,7 +219,23 @@ s32 func_00016060(s32 dir, void *req, s32 idx) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00016060);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+extern const char D_0001AFEC[];
+s32 func_0000C3C4(const char *path, s32 buf, s32 size);
+s32 func_00016170(const char *a0, s32 a1, s32 a2) {
+    if (__builtin_expect(a0 == 0 || a1 == 0, 0) || a2 == 0) {
+        return 0x8008400D;
+    }
+    if (sce_paf_private_memcmp(D_0001AFEC, a0, sce_paf_private_strlen(D_0001AFEC)) != 0) {
+        return 0x8008400D;
+    }
+    return func_0000C3C4(a0, a1, a2);
+}
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00016170);
+#endif
 
 #if FW_VERSION == 100
 s32 func_0000C3C4(const char *path, s32 buf, s32 size) {
