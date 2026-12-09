@@ -10,7 +10,93 @@
 #define IS_USER_ADDR(p) (((u32)(p) >> 31) ^ 1)
 #define K1_BAD_ADDR(p) ((-k1IsUserMode() & (u32)(p)) >> 31)
 
+#if FW_VERSION == 100
+static inline s32 is_vram_addr(u32 addr) {
+    if (__builtin_allegrex_ext(addr, 23, 6) == 8) {
+        if ((0x35 >> __builtin_allegrex_ext(addr, 29, 3)) & 1) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+s32 module_reboot_before(void) {
+    s32 intr;
+    s32 hold;
+    s32 keep;
+    s32 i;
+    s32 size;
+    u32 addr;
+
+    intr = sceKernelCpuSuspendIntr();
+    hold = g_display.holdMode;
+    keep = hold;
+    if (g_display.curModeIdx != 0) {
+        keep = 0;
+        hold = 0;
+    } else if (g_display.fb[2].curTopaddr != sceDmacplusLcdcGetBaseAddr()) {
+        hold = 0;
+    } else if (!is_vram_addr((u32)g_display.fb[2].curTopaddr)) {
+        keep = 0;
+        hold = 0;
+    }
+
+    if (!hold) {
+        for (i = 0; i < 4; i++) {
+            sceDisplay_driver_63E22A26(i, 0, 0, 3, 1);
+        }
+        sceKernelCpuResumeIntr(intr);
+        sceDisplayWaitVblankStart();
+        intr = sceKernelCpuSuspendIntr();
+        sceDmacplusLcdcSetBaseAddr(0);
+        func_0000092C(0, 0x1E0, 0x110, 0, 3);
+        if (g_display.sm1Ops != NULL) {
+            g_display.sm1Ops->unk24(3);
+        }
+    }
+
+    if (keep == 0) {
+        addr = (u32)sceGeEdramGetAddr();
+        size = sceGeEdramGetSize();
+    } else {
+        addr = (u32)sceGeEdramGetAddr() + sceGeEdramGetSize() - 0x20000;
+        size = 0x20000;
+    }
+
+    for (i = 0; i < size; i += 0x40) {
+        u32 p = addr + i;
+        __asm__ volatile(
+            "cache 0x18, 0(%0)\n\t"
+            "sw $0, 0x0(%0)\n\t"
+            "sw $0, 0x4(%0)\n\t"
+            "sw $0, 0x8(%0)\n\t"
+            "sw $0, 0xc(%0)\n\t"
+            "sw $0, 0x10(%0)\n\t"
+            "sw $0, 0x14(%0)\n\t"
+            "sw $0, 0x18(%0)\n\t"
+            "sw $0, 0x1c(%0)\n\t"
+            "sw $0, 0x20(%0)\n\t"
+            "sw $0, 0x24(%0)\n\t"
+            "sw $0, 0x28(%0)\n\t"
+            "sw $0, 0x2c(%0)\n\t"
+            "sw $0, 0x30(%0)\n\t"
+            "sw $0, 0x34(%0)\n\t"
+            "sw $0, 0x38(%0)\n\t"
+            "sw $0, 0x3c(%0)"
+            :: "r"(p));
+    }
+
+    sceKernelDcacheWritebackAll();
+    if (!hold) {
+        sceDmacplusLcdcSetBaseAddr((void *)addr);
+    }
+    sceKernelCpuResumeIntr(intr);
+    sceDisplayEnd();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/display", module_reboot_before);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/display", D_00003A68);
