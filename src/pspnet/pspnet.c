@@ -3600,7 +3600,37 @@ s32 ifconf(u32 cmd, void *data) {
 INCLUDE_ASM("nonmatchings/pspnet", func_00005AD4);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void ifinit(void) {
+    struct ifnet *ifp;
+    s32 s;
+
+    D_0000B0B0 = 0;
+    if (D_0000B3AC > 0) {
+        D_0000B378();
+    }
+    TAILQ_INIT(&D_0000BE54);
+    __builtin_memset(D_0000BB44, 0, sizeof(D_0000BB44));
+    __builtin_memset(D_0000BB24, 0, sizeof(D_0000BB24));
+    D_0000B0B8 = D_0000BB44;
+    D_0000B3B8 = D_0000BB24;
+    if (D_0000B0AC > 0) {
+        D_0000B0A4();
+    }
+    _sce_pspnet_callout_init(&D_0000BE5C);
+    s = _sce_pspnet_spllock();
+    for (ifp = TAILQ_FIRST(&D_0000BE54); ifp != NULL; ifp = TAILQ_NEXT(ifp, if_list)) {
+        if (ifp->if_timer == 0 || --ifp->if_timer) {
+            continue;
+        }
+        if (ifp->if_watchdog) {
+            (*ifp->if_watchdog)(ifp);
+        }
+    }
+    _sce_pspnet_splunlock(s);
+    _sce_pspnet_callout_reset(&D_0000BE5C, 100, if_slowtimo, NULL);
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet", ifinit);
 #endif
 
