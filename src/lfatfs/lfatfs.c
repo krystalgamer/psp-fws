@@ -3512,7 +3512,62 @@ s32 func_000031DC(void) {
 INCLUDE_ASM("nonmatchings/lfatfs", func_000031E8);
 #endif
 
+#if FW_VERSION == 100
+s32 func_000033EC(UFatUnit *unit, s32 clus, s32 ofs, void *buf, s32 size) {
+    s32 sec;
+    s32 ret;
+
+    if (clus != 0) {
+        if (ofs + size > unit->clusterSize) {
+            return 0x80010016;
+        }
+        sec = (clus - 2) * unit->sectorsPerCluster + unit->dataStart;
+        if (buf != NULL && (s32)unit->devSectorSize == unit->bytesPerSector && size >= unit->clusterSize && ((u32)buf & 3) == 0) {
+            s32 n;
+            s32 rem = ofs & (unit->devSectorSize - 1);
+            n = unit->devSectorSize - rem;
+            if (n > size) {
+                n = size;
+            }
+            if (rem > 0 && n > 0) {
+                ret = buf_read(unit, (sec << unit->sectorShift) + ofs, buf, n);
+                if (ret <= 0) {
+                    return ret;
+                }
+                sec++;
+                ofs += ret;
+                buf = (u8 *)buf + ret;
+                size -= ret;
+            }
+            n = size >> unit->devShift;
+            if (n > 0) {
+                s32 bytes;
+                ret = disk_read(unit, buf, sec, n);
+                if (ret < 0) {
+                    return ret;
+                }
+                sec += n;
+                bytes = n << unit->devShift;
+                ofs += bytes;
+                buf = (u8 *)buf + bytes;
+                size -= bytes;
+            }
+            if (size <= 0) {
+                return 0;
+            }
+        }
+    } else {
+        ofs -= 0x40;
+        sec = unit->rootDirStart;
+        if (ofs < 0) {
+            return 0x80010016;
+        }
+    }
+    return buf_read(unit, (sec << unit->sectorShift) + ofs, buf, size);
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", func_000033EC);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/lfatfs", func_00005DC0);
@@ -4175,11 +4230,139 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00006600_v201);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/lfatfs", buf_lookup);
 
-INCLUDE_ASM("nonmatchings/lfatfs", func_000031E8);
+s32 func_000031E8(UFatUnit *unit, s32 offset, const void *buf, s32 size) {
+    UFatBuf *b;
+    s32 shift;
+    s32 sec;
+    s32 ofs;
+    s32 n;
+    s32 ret;
+
+    shift = 9 - unit->devShift;
+    if (shift >= 0) {
+        ofs = offset & 0x1FF;
+        sec = offset >> 9;
+        while (size > 0) {
+            n = size;
+            if (0x200 - ofs < size) {
+                n = 0x200 - ofs;
+            }
+            ret = buf_lookup(&b, unit, sec, (ofs > 0) | (n < 0x200));
+            if (ret < 0) {
+                return ret;
+            }
+            if (buf != NULL) {
+                bcopy(buf, b->data + ofs, n);
+                buf = (const u8 *)buf + n;
+            } else {
+                bzero(b->data + ofs, n);
+            }
+            ret = func_00003DB8(unit, b->data, sec << shift, 1 << shift);
+            size -= n;
+            ofs = 0;
+            sec++;
+            if (ret < 0) {
+                return ret;
+            }
+        }
+    } else {
+        sec = offset >> unit->devShift;
+        shift = -shift;
+        ofs = offset & (unit->devSectorSize - 1);
+        while (size > 0) {
+            n = size;
+            if ((s32)unit->devSectorSize - ofs < size) {
+                n = unit->devSectorSize - ofs;
+            }
+            ret = buf_lookup(&b, unit, sec << shift, (ofs > 0 || n < (s32)unit->devSectorSize));
+            if (ret < 0) {
+                return ret;
+            }
+            if (buf != NULL) {
+                bcopy(buf, b->data + ofs, n);
+                buf = (const u8 *)buf + n;
+            } else {
+                bzero(b->data + ofs, n);
+            }
+            ret = func_00003DB8(unit, b->data, sec, 1);
+            ofs = 0;
+            if (ret < 0) {
+                return ret;
+            }
+            size -= n;
+            sec++;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_00005BE4(UFatUnit *unit, s32 clus, s32 ofs, void *buf, s32 size) {
+    s32 sec;
+    s32 ret;
+
+    if (clus != 0) {
+        if (ofs + size > unit->clusterSize) {
+            return 0x80010016;
+        }
+        sec = (clus - 2) * unit->sectorsPerCluster + unit->dataStart;
+        if (buf != NULL && (s32)unit->devSectorSize == unit->bytesPerSector && size >= unit->clusterSize && ((u32)buf & 3) == 0) {
+            s32 n;
+            s32 rem = ofs & (unit->devSectorSize - 1);
+            n = unit->devSectorSize - rem;
+            if (n > size) {
+                n = size;
+            }
+            if (rem > 0 && n > 0) {
+                ret = func_000031E8(unit, (sec << unit->sectorShift) + ofs, buf, n);
+                if (ret <= 0) {
+                    return ret;
+                }
+                sec++;
+                ofs += ret;
+                buf = (u8 *)buf + ret;
+                size -= ret;
+            }
+            n = size >> unit->devShift;
+            if (n > 0) {
+                UFatBuf *b;
+                s32 bytes;
+                for (b = D_0000D618; b != NULL; b = *(UFatBuf **)b) {
+                    if (*(UFatUnit **)((u8 *)b + 8) == unit) {
+                        s32 bsec = *(s32 *)((u8 *)b + 0x10);
+                        if (bsec >= sec && bsec < sec + n) {
+                            *(s32 *)((u8 *)b + 0x10) = -1;
+                        }
+                    }
+                }
+                ret = func_00003DB8(unit, buf, sec, n);
+                if (ret < 0) {
+                    return ret;
+                }
+                sec += n;
+                bytes = n << unit->devShift;
+                ofs += bytes;
+                buf = (u8 *)buf + bytes;
+                size -= bytes;
+            }
+            if (size <= 0) {
+                return 0;
+            }
+        }
+    } else {
+        ofs -= 0x40;
+        sec = unit->rootDirStart;
+        if (ofs < 0) {
+            return 0x80010016;
+        }
+    }
+    return func_000031E8(unit, (sec << unit->sectorShift) + ofs, buf, size);
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", func_00005BE4);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -6682,7 +6865,66 @@ INCLUDE_ASM("nonmatchings/lfatfs", df_open_locked);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+extern char D_0000CB54[];
+extern char D_0000D798[];
+typedef struct {
+    void *init, *exit, *open, *close, *read, *write, *lseek, *ioctl;
+    void *remove, *mkdir, *rmdir, *dopen, *dclose, *dread, *getstat, *chstat;
+    void *rename, *chdir, *mount, *umount, *devctl, *unk21;
+} FatDrvFuncs;
+typedef struct {
+    char *name;
+    u32 dev_type;
+    u32 unk2;
+    char *name2;
+    FatDrvFuncs *funcs;
+} FatIoDrv;
+extern FatDrvFuncs D_0000D740;
+s32 df_init(SceIoDeviceEntry *de);
+s32 df_read(SceIoIob *iob, u8 *buf, u32 len);
+s32 df_write();
+s64 df_lseek(SceIoIob *iob, s64 ofs, s32 whence);
+s32 func_0000AF3C(s32 a0, s32 a1, s32 cmd);
+
+s32 func_000097A8(void) {
+    FatIoDrv *drv = (FatIoDrv *)&D_0000D72C;
+    FatDrvFuncs *f = &D_0000D740;
+
+    bzero(drv, sizeof(FatIoDrv));
+    bzero(D_0000D798, 0x20);
+    __builtin_memcpy(D_0000D798, D_0000CB54, 7);
+    drv->name = D_0000D798;
+    drv->dev_type = 4;
+    drv->unk2 = 0x200;
+    drv->funcs = f;
+    f->init = df_init;
+    f->exit = func_0000A7AC;
+    f->open = df_open;
+    f->close = df_close;
+    f->read = df_read;
+    f->write = df_write;
+    f->lseek = df_lseek;
+    f->ioctl = func_0000AC4C;
+    f->remove = df_remove;
+    f->mkdir = df_mkdir;
+    f->rmdir = df_rmdir;
+    f->dopen = df_dopen;
+    f->dclose = df_dclose;
+    f->dread = df_dread;
+    f->getstat = df_getstat;
+    f->chstat = df_chstat;
+    f->rename = df_rename;
+    f->chdir = df_chdir;
+    f->mount = func_0000AF24;
+    f->umount = func_0000AF30;
+    f->devctl = func_0000AF3C;
+    f->unk21 = func_0000AF98;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", func_000097A8);
+#endif
 #endif
 
 #if FW_VERSION < 151

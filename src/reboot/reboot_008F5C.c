@@ -1,5 +1,6 @@
 /* compiler[151]: 1.6.1 */
 /* compiler[150]: 1.6.1 */
+/* cflags[100]: -O2 -frename-registers -fno-builtin */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "k1.h"
@@ -673,9 +674,137 @@ s32 buf_read(UFatUnit *unit, s32 offset, u8 *buf, s32 size) {
 INCLUDE_ASM("nonmatchings/reboot_008F5C", buf_read);
 #endif
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00009638);
+#if FW_VERSION == 100
+s32 func_0000BA58(UFatBuf **out, UFatUnit *unit, s32 sector, s32 readFlag);
+s32 func_0000B96C(UFatUnit *unit, const void *buf, s32 sector, s32 count);
 
+s32 func_00009638(UFatUnit *unit, s32 offset, const void *buf, s32 size) {
+    UFatBuf *b;
+    s32 shift;
+    s32 sec;
+    s32 ofs;
+    s32 n;
+    s32 ret;
+
+    shift = 9 - unit->devShift;
+    if (shift >= 0) {
+        ofs = offset & 0x1FF;
+        sec = offset >> 9;
+        while (size > 0) {
+            n = size;
+            if (0x200 - ofs < size) {
+                n = 0x200 - ofs;
+            }
+            ret = func_0000BA58(&b, unit, sec, (ofs > 0) | (n < 0x200));
+            if (ret < 0) {
+                return ret;
+            }
+            if (buf != NULL) {
+                bcopy(buf, b->data + ofs, n);
+                buf = (const u8 *)buf + n;
+            } else {
+                bzero(b->data + ofs, n);
+            }
+            ret = func_0000B96C(unit, b->data, sec << shift, 1 << shift);
+            size -= n;
+            ofs = 0;
+            sec++;
+            if (ret < 0) {
+                return ret;
+            }
+        }
+    } else {
+        sec = offset >> unit->devShift;
+        shift = -shift;
+        ofs = offset & (unit->devSectorSize - 1);
+        while (size > 0) {
+            n = size;
+            if ((s32)unit->devSectorSize - ofs < size) {
+                n = unit->devSectorSize - ofs;
+            }
+            ret = func_0000BA58(&b, unit, sec << shift, (ofs > 0 || n < (s32)unit->devSectorSize));
+            if (ret < 0) {
+                return ret;
+            }
+            if (buf != NULL) {
+                bcopy(buf, b->data + ofs, n);
+                buf = (const u8 *)buf + n;
+            } else {
+                bzero(b->data + ofs, n);
+            }
+            ret = func_0000B96C(unit, b->data, sec, 1);
+            ofs = 0;
+            if (ret < 0) {
+                return ret;
+            }
+            size -= n;
+            sec++;
+        }
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00009638);
+#endif
+
+#if FW_VERSION == 100
+s32 func_0000B874(UFatUnit *unit, void *buf, s32 sector, s32 count);
+
+s32 func_0000983C(UFatUnit *unit, s32 clus, s32 ofs, void *buf, s32 size) {
+    s32 sec;
+    s32 ret;
+
+    if (clus != 0) {
+        if (ofs + size > unit->clusterSize) {
+            return 0x80010016;
+        }
+        sec = (clus - 2) * unit->sectorsPerCluster + unit->dataStart;
+        if (buf != NULL && (s32)unit->devSectorSize == unit->bytesPerSector && size >= unit->clusterSize && ((u32)buf & 3) == 0) {
+            s32 n;
+            s32 rem = ofs & (unit->devSectorSize - 1);
+            n = unit->devSectorSize - rem;
+            if (n > size) {
+                n = size;
+            }
+            if (rem > 0 && n > 0) {
+                ret = buf_read(unit, (sec << unit->sectorShift) + ofs, buf, n);
+                if (ret <= 0) {
+                    return ret;
+                }
+                sec++;
+                ofs += ret;
+                buf = (u8 *)buf + ret;
+                size -= ret;
+            }
+            n = size >> unit->devShift;
+            if (n > 0) {
+                s32 bytes;
+                ret = func_0000B874(unit, buf, sec, n);
+                if (ret < 0) {
+                    return ret;
+                }
+                sec += n;
+                bytes = n << unit->devShift;
+                ofs += bytes;
+                buf = (u8 *)buf + bytes;
+                size -= bytes;
+            }
+            if (size <= 0) {
+                return 0;
+            }
+        }
+    } else {
+        ofs -= 0x40;
+        sec = unit->rootDirStart;
+        if (ofs < 0) {
+            return 0x80010016;
+        }
+    }
+    return buf_read(unit, (sec << unit->sectorShift) + ofs, buf, size);
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000983C);
+#endif
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_000099D0);
 
@@ -828,7 +957,74 @@ s32 func_0000B96C(UFatUnit *unit, const void *buf, s32 sector, s32 count) {
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000BA58);
 
+#if FW_VERSION == 100
+s32 func_00009638(UFatUnit *unit, s32 offset, const void *buf, s32 size);
+s32 func_0000B96C(UFatUnit *unit, const void *buf, s32 sector, s32 count);
+
+s32 func_0000BDB0(UFatUnit *unit, s32 clus, s32 ofs, void *buf, s32 size) {
+    s32 sec;
+    s32 ret;
+
+    if (clus != 0) {
+        if (ofs + size > unit->clusterSize) {
+            return 0x80010016;
+        }
+        sec = (clus - 2) * unit->sectorsPerCluster + unit->dataStart;
+        if (buf != NULL && (s32)unit->devSectorSize == unit->bytesPerSector && size >= unit->clusterSize && ((u32)buf & 3) == 0) {
+            s32 n;
+            s32 rem = ofs & (unit->devSectorSize - 1);
+            n = unit->devSectorSize - rem;
+            if (n > size) {
+                n = size;
+            }
+            if (rem > 0 && n > 0) {
+                ret = func_00009638(unit, (sec << unit->sectorShift) + ofs, buf, n);
+                if (ret <= 0) {
+                    return ret;
+                }
+                sec++;
+                ofs += ret;
+                buf = (u8 *)buf + ret;
+                size -= ret;
+            }
+            n = size >> unit->devShift;
+            if (n > 0) {
+                UFatBuf *b;
+                s32 bytes;
+                for (b = D_00017350; b != NULL; b = *(UFatBuf **)b) {
+                    if (*(UFatUnit **)((u8 *)b + 8) == unit) {
+                        s32 bsec = *(s32 *)((u8 *)b + 0x10);
+                        if (bsec >= sec && bsec < sec + n) {
+                            *(s32 *)((u8 *)b + 0x10) = -1;
+                        }
+                    }
+                }
+                ret = func_0000B96C(unit, buf, sec, n);
+                if (ret < 0) {
+                    return ret;
+                }
+                sec += n;
+                bytes = n << unit->devShift;
+                ofs += bytes;
+                buf = (u8 *)buf + bytes;
+                size -= bytes;
+            }
+            if (size <= 0) {
+                return 0;
+            }
+        }
+    } else {
+        ofs -= 0x40;
+        sec = unit->rootDirStart;
+        if (ofs < 0) {
+            return 0x80010016;
+        }
+    }
+    return func_00009638(unit, (sec << unit->sectorShift) + ofs, buf, size);
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000BDB0);
+#endif
 
 s32 func_0000BF8C(UFatUnit *unit, s32 sector) {
     s32 ret;
