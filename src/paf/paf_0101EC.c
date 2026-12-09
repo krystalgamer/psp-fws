@@ -320,9 +320,108 @@ INCLUDE_ASM("nonmatchings/paf_0101EC", func_00010D5C);
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00010EB4);
 #endif
 
+#if FW_VERSION == 100
+struct L10C00;
+extern "C" void func_00011940(L10C00 *, void *);
+extern "C" void func_000BF280(void *);
+struct Item_11014 {
+    void (*fn)(void*, void*, void*, bool);
+    void *a2, *a3, *a4;
+    bool b10, b11;
+    Item_11014(void (*f)(void*, void*, void*, bool), void *p2, void *p3, void *p4, bool x, bool y)
+        : fn(f), a2(p2), a3(p3), a4(p4), b10(x), b11(y) {}
+};
+struct Node_11014 {
+    Node_11014 *prev;
+    Node_11014 *next;
+    Item_11014 item;
+};
+struct Iter_11014 {
+    Node_11014 *node;
+    Iter_11014(Node_11014 *n) : node(n) {}
+    Iter_11014(const Iter_11014 &o) : node(o.node) {}
+    bool operator!=(const Iter_11014 &o) const { return node != o.node; }
+    Iter_11014 &operator++() { node = node->next; return *this; }
+    Item_11014 &operator*() { return node->item; }
+};
+struct List_11014 {
+    Node_11014 *head;
+    s32 count;
+    s32 pad;
+    Iter_11014 begin() { return Iter_11014(head->next); }
+    Iter_11014 end() { return Iter_11014(head); }
+    void push_front(const Item_11014 &it) { func_00011940((L10C00 *)this, (void *)&it); }
+    void push_back(const Item_11014 &it) { func_00011818((L10B74 *)this, (void *)&it); }
+    s32 size() const { return count; }
+};
+struct Obj_11014 {
+    u8 pad00[8];
+    List_11014 list08;
+    s32 cnt14;
+    bool b18;
+    u8 pad19[3];
+    s32 f1C;
+    u8 pad20[0xC];
+    s32 sema2C;
+    s32 cond30;
+    s32 pad34;
+    s32 cond38;
+};
+extern "C" int func_00011014(void *self_, void (*a1)(void*, void*, void*, bool), void *a2, void *a3, void *a4, bool b1, bool b2) {
+    Obj_11014 *self = (Obj_11014 *)self_;
+    s32 ret = -1;
+    sceKernelWaitSema(self->sema2C, 1, 0);
+    if (!self->b18) {
+        Item_11014 item(a1, a2, a3, a4, true, b2);
+        if (b1) {
+            self->list08.push_front(item);
+        } else {
+            self->list08.push_back(item);
+        }
+        ret = ++self->cnt14;
+        if (self->list08.size() == 1) {
+            func_000BF280(&self->cond30);
+        }
+    }
+    sceKernelSignalSema(self->sema2C, 1);
+    return ret;
+}
+
+extern "C" int func_00011178(void *self_, void (*a1)(void*, void*, void*, bool), void *a2, void *a3, void *a4, bool b1) {
+    Obj_11014 *self = (Obj_11014 *)self_;
+    s32 ret = -1;
+    sceKernelWaitSema(self->sema2C, 1, 0);
+    bool wasOff = !self->b18;
+    self->b18 = true;
+    if (self->f1C != 0) {
+        self->f1C = 0;
+        func_000BF280(&self->cond38);
+    }
+    if (wasOff) {
+        if (b1) {
+            for (Iter_11014 it = self->list08.begin(); it != self->list08.end(); ++it) {
+                if (!(*it).b11) {
+                    (*it).b10 = false;
+                }
+            }
+        }
+        if (a1 != 0) {
+            Item_11014 item(a1, a2, a3, a4, true, true);
+            self->list08.push_back(item);
+        }
+        Item_11014 item(0, 0, 0, 0, true, true);
+        self->list08.push_back(item);
+        ret = self->cnt14;
+        func_000BF280(&self->cond30);
+    }
+    sceKernelSignalSema(self->sema2C, 1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00011014);
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00011178);
+#endif
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
