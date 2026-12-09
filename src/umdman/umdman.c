@@ -1424,7 +1424,53 @@ s32 func_00001D04(u32 a0, s32 a1) {
 INCLUDE_ASM("nonmatchings/umdman", func_00001D04);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00001E70(s32 arg) {
+    SceUmdEventCmd cmd;
+    u8 resp[0x20];
+    SceUmdDrive *drive;
+    s32 ret;
+
+    sceKernelWaitSema(D_0000EB50, 1, NULL);
+    if (func_00001968() == 0) {
+        sceAtaClearDriveStat(0, 0x10);
+        sceAtaSetDriveStat(0, 0x40);
+        drive = sceUmdManStart(0);
+        if (drive == NULL) {
+            sceKernelSignalSema(D_0000EB50, 1);
+            return 0;
+        }
+        sceAtaDoSoftResetBit();
+        sceAtaScanDevice(drive->ataDrive);
+        sceAtaSelectDevice(*(s8 *)drive->ataDrive);
+        sceAta_driver_C144826E(sceUmdManRandTranslationReply);
+        sceAtaClearDriveStat(0, 0x40);
+        sceAtaSetDriveStat(0, 0x10);
+        func_000019DC(1);
+    }
+    drive = sceUmdManGetUmdDrive(0);
+    if (drive == NULL) {
+        sceKernelSignalSema(D_0000EB50, 1);
+        return 0;
+    }
+    *(s8 *)drive->ataDrive = 0;
+    cmd.unk3 = 1;
+    cmd.len = 8;
+    cmd.unk2 = 0x10;
+    for (;;) {
+        ret = sceUmdExecGetEventStatusCmd(drive, (u16 *)&cmd, resp);
+        if (ret == 0) {
+            break;
+        }
+        sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+    }
+    ret = (resp[5] >> 1) & 1;
+    sceKernelSignalSema(D_0000EB50, 1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman", func_00001E70);
+#endif
 #endif
 
 #if FW_VERSION == 102

@@ -725,7 +725,40 @@ s32 func_00001E24(void) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+SceOff umd9660_set_lseek(SceUmd9660File *file, SceOff ofs, s32 whence) {
+    SceOff base;
+    SceOff pos;
+
+    umd9660Assert(file != NULL, D_00005AFC, "umd9660_set_lseek", 0x17E);
+    if (file == NULL) {
+        return 0x80010016;
+    }
+    switch (whence) {
+    case 0:
+        base = 0;
+        pos = ofs;
+        break;
+    case 1:
+        base = file->pos;
+        pos = base + ofs;
+        break;
+    case 2:
+        base = file->numSectors;
+        pos = base + ofs;
+        break;
+    default:
+        return 0x80010016;
+    }
+    if (((base + ofs) > (SceOff)file->numSectors) | (pos < 0)) {
+        return 0x8001B003;
+    }
+    file->pos = pos;
+    return pos;
+}
+#else
 INCLUDE_ASM("nonmatchings/umd9660", umd9660_set_lseek);
+#endif
 #endif
 
 #if FW_VERSION >= 282
@@ -1554,7 +1587,60 @@ INCLUDE_ASM("nonmatchings/umd9660", func_00003D78);
 #endif
 
 #if FW_VERSION < 103
+#if FW_VERSION == 100
+s32 func_00003690(void *drive, u8 *buf, void *cmdArg) {
+    struct {
+        u8 unk0;
+        u8 unk1;
+        u16 unk2;
+        u16 unk4;
+    } *cmd = cmdArg;
+    s32 ret;
+
+    if (drive == NULL || cmd == NULL) {
+        return 0x80010016;
+    }
+    memset(buf, 0, 0x3F);
+    cmd->unk0 = 8;
+    cmd->unk4 = 0x1C;
+    cmd->unk1 = 0x1A;
+    for (;;) {
+        ret = sceUmdExecModSenseCmd(drive, cmd, buf);
+        if (ret == 0) {
+            break;
+        }
+        if (ret == (s32)0x80211017) {
+            sceAtaDoSoftResetBit();
+        }
+        if (sceUmdExecReqSenseCmd(drive, (u8 *)drive + 0x28, 0x12) == (s32)0x80211017) {
+            sceAtaDoSoftResetBit();
+        }
+        sceKernelDelayThread(1000);
+    }
+    buf[0xF] = 6;
+    buf[0x17] = 4;
+    buf[0x1B] = 4;
+    cmd->unk0 = 0x11;
+    cmd->unk4 = 0x1C;
+    cmd->unk1 = 0;
+    for (;;) {
+        ret = sceUmdExecModSelectCmd(drive, cmd, buf);
+        if (ret == 0) {
+            break;
+        }
+        if (ret == (s32)0x80211017) {
+            sceAtaDoSoftResetBit();
+        }
+        if (sceUmdExecReqSenseCmd(drive, (u8 *)drive + 0x28, 0x12) == (s32)0x80211017) {
+            sceAtaDoSoftResetBit();
+        }
+        sceKernelDelayThread(1000);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/umd9660", func_00003690);
+#endif
 
 s32 func_00003818(SceUmd9660Drive *drive, SceUmd9660PrefetchArg *arg) {
     SceUmdDrive *umd;

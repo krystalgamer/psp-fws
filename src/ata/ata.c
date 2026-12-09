@@ -279,7 +279,80 @@ INCLUDE_RODATA("nonmatchings/ata", D_00004488);
 INCLUDE_RODATA("nonmatchings/ata", D_000044B8);
 #endif
 
+#if FW_VERSION == 100
+s32 sceAtaWaitBusBusy1(void) {
+    s32 i = 0;
+    u8 status;
+
+    do {
+        status = *(volatile u8 *)0xBD70000E;
+        if ((s8)status >= 0) {
+            return 0;
+        }
+        if (status & 1) {
+            return 0x8021100F;
+        }
+        if (sceAtaIsNormalDriveStat(0) == 0) {
+            if (func_00001134(0) == 0) {
+                return 0x80211009;
+            }
+        } else {
+            if (sceAtaGetIntrFlag() == 1) {
+                return 0x80211009;
+            }
+            if (sceAtaGetIntrFlag() == 4) {
+                sceAtaSetIntrFlag(0);
+                return 0x80211009;
+            }
+        }
+        switch (i / 15) {
+        case 0:
+        case 1:
+            sceKernelDelayThread(10);
+            break;
+        case 2:
+            sceKernelDelayThread(50);
+            break;
+        case 3:
+        case 5:
+            sceKernelDelayThread(10000);
+            break;
+        case 4:
+            sceKernelDelayThread(30000);
+            break;
+        case 6:
+            sceKernelDelayThread(20000);
+            break;
+        case 7:
+            sceKernelDelayThread(50000);
+            break;
+        case 8:
+            sceKernelDelayThread(80000);
+            break;
+        case 9:
+        case 10:
+            sceKernelDelayThread(100000);
+            break;
+        case 11:
+            sceKernelDelayThread(200000);
+            break;
+        case 12:
+            sceKernelDelayThread(500000);
+            break;
+        case 13:
+            sceKernelDelayThread(800000);
+            break;
+        default:
+            sceKernelDelayThread(100000);
+            break;
+        }
+        i++;
+    } while (i < 200);
+    return 0x8001006E;
+}
+#else
 INCLUDE_ASM("nonmatchings/ata", sceAtaWaitBusBusy1);
+#endif
 
 INCLUDE_ASM("nonmatchings/ata", sceAtaWaitBusBusy2);
 
