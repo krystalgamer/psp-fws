@@ -2484,7 +2484,23 @@ INCLUDE_RODATA("nonmatchings/paf_0274C4", D_0016FFC0);
 #if FW_VERSION == 100
 #endif
 
+#if FW_VERSION == 100
+extern "C" u16 D_0016FFF4[], D_00170000[], D_00170008[], D_00170014[], D_00170024[], D_0017002C[], D_0017003C[];
+extern "C" const float D_00170230, D_00170234, D_00170238, D_0017023C, D_00170240, D_00170244, D_00170248, D_0017024C;
+extern "C" void func_0002A344(const PSJSContext &ctx, PSJSValue &obj) {
+    static const u16 kE[] = { 'E', 0 };
+    obj.SetAttr(psjsname(ctx, kE, 1), PSJSValue(PSJSValueImpl::NewFromPool(ctx, D_00170230)));
+    obj.SetAttr(psjsname(ctx, D_0016FFF4, 4), PSJSValue(PSJSValueImpl::NewFromPool(ctx, D_00170234)));
+    obj.SetAttr(psjsname(ctx, D_00170000, 3), PSJSValue(PSJSValueImpl::NewFromPool(ctx, D_00170238)));
+    obj.SetAttr(psjsname(ctx, D_00170008, 5), PSJSValue(PSJSValueImpl::NewFromPool(ctx, D_0017023C)));
+    obj.SetAttr(psjsname(ctx, D_00170014, 6), PSJSValue(PSJSValueImpl::NewFromPool(ctx, D_00170240)));
+    obj.SetAttr(psjsname(ctx, D_00170024, 2), PSJSValue(PSJSValueImpl::NewFromPool(ctx, D_00170244)));
+    obj.SetAttr(psjsname(ctx, D_0017002C, 7), PSJSValue(PSJSValueImpl::NewFromPool(ctx, D_00170248)));
+    obj.SetAttr(psjsname(ctx, D_0017003C, 5), PSJSValue(PSJSValueImpl::NewFromPool(ctx, D_0017024C)));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002A344);
+#endif
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100
