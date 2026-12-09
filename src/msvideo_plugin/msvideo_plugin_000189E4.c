@@ -718,15 +718,121 @@ Arr_000208C0::~Arr_000208C0() {
     }
 }
 
+#if FW_VERSION == 100
+extern char D_00048360[];
+extern "C" void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *, void *);
+extern "C" void _ZN3paf7SurfaceC1Eii9ImageMode10ImageOrderbiPvi(void *, s32, s32, s32, s32, bool, s32, void *, s32);
+struct Obj1B7A4;
+extern "C" s32 func_0001B7A4(Obj1B7A4 *);
+extern "C" void sceMpegBaseCscInit(s32);
+
+struct Render1AD68 {
+    void *vt;
+    long unk4;
+    long unk8;
+    long unkC;
+    long unk10;
+};
+
+struct Obj1AD68 {
+    void *vt0;
+    s32 unk4;
+    Render1AD68 render;
+    u8 pad1C[0x24];
+    u8 prim[6][0xC0];
+    s32 unk4C0;
+    s32 unk4C4;
+    s32 unk4C8;
+    s32 rc4CC;
+    s32 rc4D0;
+    u8 unk4D4;
+    u8 pad4D5[3];
+    s32 rc4D8;
+};
+
+static inline __attribute__((always_inline)) void init_1AD68(Obj1AD68 *self, s32 arg1) {
+    self->unk4 = arg1;
+    Render1AD68 *r = &self->render;
+    r->vt = &D_00062A70;
+    r->unkC = 0x1110140;
+    r->unk4 = 1;
+    r->unk8 = 1;
+    r->unk10 = 0;
+    self->vt0 = &D_00048360;
+    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim[0], r);
+    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim[1], r);
+    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim[2], r);
+    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim[3], r);
+    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim[4], r);
+    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim[5], r);
+    self->unk4C0 = 0;
+    self->unk4C4 = 0;
+    self->unk4C8 = 0;
+    func_00002868(&self->rc4CC, 0);
+    func_00002868(&self->rc4D0, 0);
+    self->unk4D4 = 0;
+    func_00002868(&self->rc4D8, 0);
+    func_0001B7A4((Obj1B7A4 *)self);
+    void *surf = operator new(0x78);
+    _ZN3paf7SurfaceC1Eii9ImageMode10ImageOrderbiPvi(surf, 0x200, 0xF0, 3, 1, false, 1, 0, 0);
+    func_0000E7B0((s32)&self->rc4CC, (s32)surf);
+    sceMpegBaseCscInit(0x200);
+}
+
+extern "C" void func_0001AD68(Obj1AD68 *self, s32 arg1) {
+    init_1AD68(self, arg1);
+}
+
+extern "C" void func_0001AEA4(Obj1AD68 *self, s32 arg1) {
+    init_1AD68(self, arg1);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001AD68);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001AEA4);
+#endif
 
+#if FW_VERSION == 100
+struct Rc48360 {
+    void (**vt)(Rc48360 *);
+    s32 cnt;
+};
+
+static inline void release_rc48360(Rc48360 *r) {
+    if (r) {
+        if (--r->cnt <= 0) r->vt[1](r);
+    }
+}
+
+static inline void destroy_prim48360(u8 *self, s32 off) {
+    void **b = (void **)(self + off);
+    Rc48360 *r = *(Rc48360 **)(self + off + 0x64);
+    *b = (char *)&PRX_ZERO + 8;
+    release_rc48360(r);
+    *b = &D_000641B0;
+}
+
+Class_00048360::~Class_00048360() {
+    u8 *self = (u8 *)this;
+    release_rc48360(*(Rc48360 **)(self + 0x4D8));
+    release_rc48360(*(Rc48360 **)(self + 0x4D0));
+    release_rc48360(*(Rc48360 **)(self + 0x4CC));
+    destroy_prim48360(self, 0x400);
+    destroy_prim48360(self, 0x340);
+    destroy_prim48360(self, 0x280);
+    destroy_prim48360(self, 0x1C0);
+    destroy_prim48360(self, 0x100);
+    destroy_prim48360(self, 0x40);
+    *(void **)self = &D_00064118;
+    *(void **)(self + 8) = &D_00062A70;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", _ZN14Class_00048360D2Ev);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", _ZN14Class_00048360D1Ev);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", _ZN14Class_00048360D0Ev);
+#endif
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00048218);
 

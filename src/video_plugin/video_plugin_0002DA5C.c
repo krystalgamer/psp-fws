@@ -516,15 +516,163 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_000445F8);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002F3C8);
 
+#if FW_VERSION == 100
+extern char D_000446E8[];
+extern "C" void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *, void *);
+extern "C" void func_00030040(void *);
+
+struct Vec4_2F654 {
+    f32 x, y, z, w;
+};
+struct Render2F654 {
+    void *vt;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+};
+
+struct Obj2F654 {
+    void *vt0;
+    void *unk4;
+    Render2F654 render;
+    u8 pad1C[4];
+    Vec4_2F654 col;
+    u8 prim0[0xC0];
+    s32 rcF0;
+    u8 padF4[0xC];
+    u8 prim[4][0xC0];
+    s32 unk400;
+    s32 unk404;
+    s32 unk408;
+    s32 unk40C;
+    u8 unk410;
+    u8 unk411;
+    u8 unk412;
+    u8 unk413;
+    u8 unk414;
+    u8 pad415[3];
+    s32 unk418;
+    s32 unk41C;
+    s32 rc420;
+    s32 rc424;
+    u8 unk428;
+    u8 pad429[0x107];
+    s32 unk530;
+    u8 pad534[0x30];
+    s32 unk564;
+    s32 unk568;
+    s32 unk56C;
+    s32 unk570;
+    s32 unk574;
+    s32 unk578;
+    s32 unk57C;
+    s32 unk580;
+    s32 unk584;
+    s32 unk588;
+};
+
+static inline __attribute__((always_inline)) void init_2F654(Obj2F654 *self, void *arg1) {
+    self->unk4 = arg1;
+    Render2F654 *r = &self->render;
+    r->vt = &D_00044830;
+    r->unkC = 0x1110140;
+    r->unk4 = 1;
+    r->unk8 = 1;
+    r->unk10 = 0;
+    Vec4_2F654 *c = &self->col;
+    c->x = 1.0f;
+    c->y = 1.0f;
+    c->z = 1.0f;
+    c->w = 1.0f;
+    self->vt0 = &D_000446E8;
+    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim0, r);
+    func_00004D64(&self->rcF0, 0);
+    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim[0], r);
+    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim[1], r);
+    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim[2], r);
+    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim[3], r);
+    self->unk400 = 0;
+    self->unk404 = 0;
+    self->unk408 = 0;
+    self->unk40C = -1;
+    self->unk410 = 0;
+    self->unk411 = 0;
+    self->unk412 = 0;
+    self->unk413 = 0;
+    self->unk414 = 1;
+    self->unk418 = 0;
+    self->unk41C = 0;
+    func_00004D64(&self->rc420, 0);
+    func_00004D64(&self->rc424, 0);
+    self->unk428 = 0;
+    self->unk530 = 0;
+    self->unk564 = 0;
+    self->unk568 = 0;
+    self->unk56C = 0;
+    self->unk570 = 0;
+    self->unk574 = 0;
+    self->unk578 = 0;
+    self->unk57C = 0;
+    self->unk580 = 0;
+    self->unk584 = 0;
+    self->unk588 = 0;
+    func_00030040(self);
+}
+
+extern "C" void func_0002F654(Obj2F654 *self, void *arg1) {
+    init_2F654(self, arg1);
+}
+
+extern "C" void func_0002F7A4(Obj2F654 *self, void *arg1) {
+    init_2F654(self, arg1);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002F654);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002F7A4);
+#endif
 
+#if FW_VERSION == 100
+struct Rc446E8 {
+    void (**vt)(Rc446E8 *);
+    s32 cnt;
+};
+
+static inline void release_rc446E8(Rc446E8 *r) {
+    if (r) {
+        if (--r->cnt <= 0) r->vt[1](r);
+    }
+}
+
+static inline void destroy_prim446E8(u8 *self, s32 off) {
+    void **b = (void **)(self + off);
+    Rc446E8 *r = *(Rc446E8 **)(self + off + 0x64);
+    *b = (char *)&PRX_ZERO + 8;
+    release_rc446E8(r);
+    *b = &D_00044818;
+}
+
+Class_000446E8::~Class_000446E8() {
+    u8 *self = (u8 *)this;
+    release_rc446E8(*(Rc446E8 **)(self + 0x424));
+    release_rc446E8(*(Rc446E8 **)(self + 0x420));
+    destroy_prim446E8(self, 0x340);
+    destroy_prim446E8(self, 0x280);
+    destroy_prim446E8(self, 0x1C0);
+    destroy_prim446E8(self, 0x100);
+    release_rc446E8(*(Rc446E8 **)(self + 0xF0));
+    destroy_prim446E8(self, 0x30);
+    *(void **)self = &D_00044780;
+    *(void **)(self + 8) = &D_00044830;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", _ZN14Class_000446E8D2Ev);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", _ZN14Class_000446E8D1Ev);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", _ZN14Class_000446E8D0Ev);
+#endif
 
 extern "C" s32 SurfaceLock_2FFE0(s32) __asm__("_ZN3paf7Surface4LockEv");
 extern "C" void SurfaceUnlock_2FFE0(s32) __asm__("_ZN3paf7Surface6UnlockEv");

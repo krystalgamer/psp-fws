@@ -858,9 +858,68 @@ void func_000188E8(void) {
     func_0001883C(0, 0xFFFF);
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00018908);
+extern s32 D_000430C8;
+extern "C" void _ZN10PSJSObjectC2ERK11PSJSContext(void *, void *);
+extern "C" void _ZN9PSJSValueaSERKS_(void *, void *);
+extern "C" void *_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext(void *);
+extern "C" void _ZN9PSJSValueaSEP13PSJSValueImpl(void *, void *);
 
-INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00018A64);
+struct PSJSVal18908 {
+    void *p;
+    void assign(void *v) { _ZN9PSJSValueaSEP13PSJSValueImpl(this, v); }
+};
+
+struct Obj18908 {
+    void *vt0;
+    u8 pad4[0x10];
+    s32 val14;
+    s32 unk18;
+    u8 *unk1C;
+    s32 unk20;
+    u8 *unk24;
+    s32 unk28;
+    s32 unk2C;
+    PSJSVal18908 v30;
+    PSJSVal18908 v34;
+    PSJSVal18908 v38;
+    PSJSVal18908 v3C;
+    PSJSVal18908 v40;
+    PSJSVal18908 v44;
+    s32 unk48;
+};
+
+static inline __attribute__((always_inline)) void init_18908(Obj18908 *self, u8 *a1, s32 a2, u8 *a3, s32 a4, s32 a5) {
+    void *ctx = a1 + 0xE8;
+    _ZN10PSJSObjectC2ERK11PSJSContext(self, ctx);
+    self->vt0 = &D_000430C8;
+    self->unk1C = a1;
+    self->unk20 = a2;
+    self->unk24 = a3;
+    self->unk28 = a4;
+    self->unk2C = a5;
+    self->v30.p = 0;
+    self->v34.p = 0;
+    self->v38.p = 0;
+    self->v3C.p = 0;
+    self->v40.p = 0;
+    self->v44.p = 0;
+    self->unk48 = -1;
+    _ZN9PSJSValueaSERKS_(&self->val14, a3 + 0xC);
+    self->v30.assign(_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext(ctx));
+    self->v34.assign(_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext(ctx));
+    self->v38.assign(_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext(ctx));
+    self->v3C.assign(_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext(ctx));
+    self->v40.assign(_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext(ctx));
+    self->v44.assign(_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext(ctx));
+}
+
+extern "C" void func_00018908(Obj18908 *self, u8 *a1, s32 a2, u8 *a3, s32 a4, s32 a5) {
+    init_18908(self, a1, a2, a3, a4, a5);
+}
+
+extern "C" void func_00018A64(Obj18908 *self, u8 *a1, s32 a2, u8 *a3, s32 a4, s32 a5) {
+    init_18908(self, a1, a2, a3, a4, a5);
+}
 
 s32 func_00018BC0(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_00042D2C;
