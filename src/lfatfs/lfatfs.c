@@ -5181,7 +5181,90 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00006718);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/lfatfs", node_attach);
 
+#if FW_VERSION == 100
+s32 func_00000FF8(UFatUnit *unit, s32 cluster);
+s32 func_00007884(UFatNode *node, s32 dirCluster, const void *name, s32 attr);
+
+static inline UFatNode *node_alloc_inline(UFatUnit *unit, s32 dirCluster) {
+    UFatNode *node = D_0000D614;
+    if (node == NULL) {
+        return NULL;
+    }
+    D_0000D614 = node->next;
+    bzero(node, sizeof(UFatNode));
+    node->unit = unit;
+    unit->nodeCount++;
+    node->prev = (UFatNode *)D_0000D610;
+    node->curCluster = dirCluster;
+    node->startCluster = dirCluster;
+    if (D_0000D610 != NULL) {
+        ((UFatNode *)D_0000D610)->next = node;
+    } else {
+        D_0000D60C = node;
+    }
+    D_0000D610 = (void **)node;
+    ((void ***)node)[0] = NULL;
+    return node;
+}
+
+s32 add_direntry(UFatUnit *unit, s32 dirCluster, const void *name, s32 *outCluster, s32 *outOff, s32 attr) {
+    UFatNode *node;
+    s32 ret;
+
+    node = node_alloc_inline(unit, dirCluster);
+    if (node == NULL) {
+        Kprintf("lfatfs.c:%s:Cannot allocate node for directory.\n", "add_direntry");
+        return 0x80010018;
+    }
+    if (node->startCluster != 0) {
+        u32 clus = node->startCluster;
+        s32 cnt = 0;
+        while ((clus | ~unit->fatMask) < (u32)-10) {
+            clus = func_00000FF8(unit, clus);
+            cnt++;
+        }
+        node->size = cnt * unit->clusterSize;
+    } else {
+        node->size = unit->rootEntries << 5;
+    }
+    ret = func_00007884(node, dirCluster, name, attr);
+    if (ret >= 0) {
+        node->pos -= 0x20;
+        if (dirCluster != 0) {
+            node->clusterOff -= 0x20;
+        }
+        if (outCluster != NULL) {
+            *outCluster = (dirCluster != 0) ? node->curCluster : 0;
+        }
+        if (outOff != NULL) {
+            *outOff = (dirCluster == 0) ? node->pos : node->clusterOff;
+        }
+    }
+    if (node != NULL) {
+        void *owner = node->unit;
+        void *next = *(void **)node;
+        void **prev = ((void ***)node)[1];
+        void **prev2;
+        ((UFatUnit *)owner)->nodeCount--;
+        if (next != NULL) {
+            ((void ***)next)[1] = prev;
+        } else {
+            D_0000D610 = prev;
+        }
+        prev2 = ((void ***)node)[1];
+        if (prev2 != NULL) {
+            *prev2 = next;
+        } else {
+            D_0000D60C = next;
+        }
+        *(void **)node = D_0000D614;
+        D_0000D614 = node;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", add_direntry);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282

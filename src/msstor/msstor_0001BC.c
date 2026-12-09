@@ -262,7 +262,101 @@ s32 func_00000978(SceMSstorDev *dev, s32 addr, s32 size, u8 *buf) {
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000978);
 #endif
 
+#if FW_VERSION == 100
+typedef struct {
+    u32 addr;
+    u32 size;
+    u8 id;
+    u8 pad[3];
+} MsProAttrEntry;
+
+s32 func_00000A84(SceMSstorDev *dev) {
+    u8 *buf = (u8 *)dev + 0x4660;
+    u32 page1;
+    u32 page2;
+    u8 count;
+    s32 i;
+    s32 j;
+    s32 ret;
+
+    ret = func_00007928(dev, 0, 1, buf);
+    if (ret != 0) {
+        return ret;
+    }
+    page2 = 0;
+    page1 = 0;
+    if (!(buf[0] == 0xA5 && buf[1] == 0xC3)) {
+        return -1;
+    }
+    count = buf[4];
+    if (count == 0 || count > 12) {
+        return -1;
+    }
+    dev->unk4E80 = 0;
+    for (j = 0; j < 4; j++) {
+        D_0000988C[j].enabled = 0;
+    }
+    {
+        MsProAttrEntry *ent = (MsProAttrEntry *)(buf + 0x10);
+        for (i = 0; i < count; i++, ent++) {
+            ent->addr = __builtin_allegrex_wsbw(ent->addr);
+            ent->size = __builtin_allegrex_wsbw(ent->size);
+            for (j = 0; j < 4; j++) {
+                if (ent->id == (u8)D_0000988C[j].unk0) {
+                    if (ent->size != D_0000988C[j].unk8) {
+                        return -1;
+                    }
+                    if (ent->addr < 0x1A0) {
+                        return -1;
+                    }
+                    if (ent->addr + ent->size > 0x8000) {
+                        return -1;
+                    }
+                    dev->unk4E80 |= 1 << j;
+                    D_0000988C[j].enabled = 1;
+                    D_0000988C[j].unkC = ent->addr;
+                }
+            }
+        }
+    }
+    for (j = 0; j < 4; j++) {
+        u32 startPage;
+        u32 endPage;
+
+        if (D_0000988C[j].enabled == 0) {
+            continue;
+        }
+        startPage = D_0000988C[j].unkC >> 9;
+        endPage = (D_0000988C[j].unkC + D_0000988C[j].unk8 - 1) >> 9;
+        if ((s32)(endPage - startPage) >= 2) {
+            D_0000988C[j].enabled = 0;
+            continue;
+        }
+        if (page1 != startPage) {
+            ret = func_00007928(dev, startPage, 1, buf);
+            if (ret != 0) {
+                return ret;
+            }
+            page1 = startPage;
+            if (startPage == endPage) {
+                page2 = startPage;
+            }
+        }
+        if (page2 != endPage) {
+            ret = func_00007928(dev, endPage, 1, buf + 0x200);
+            if (ret != 0) {
+                return ret;
+            }
+            page2 = endPage;
+        }
+        memcpy(&dev->boot[D_0000988C[j].bootOff], buf + (D_0000988C[j].unkC - (page1 << 9)), D_0000988C[j].unk8);
+        dev->unk4E80 |= 1 << j;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000A84);
+#endif
 
 s32 func_00000D20(SceMSstorDev *dev) {
     u8 *b = &dev->boot[D_0000988C[0].bootOff];
