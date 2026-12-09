@@ -4529,6 +4529,112 @@ extern "C" s32 func_000756E4(void **arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct Vec_75778 {
+    void **data;
+    u32 count;
+    u32 size() const { return count; }
+    void *&operator[](u32 i) { return data[i]; }
+};
+struct Obj_75778 {
+    u8 pad[0x678];
+    Vec_75778 vec;
+};
+extern "C" s32 func_00069010(void *, u32, s32, bool);
+extern "C" s32 func_00069124(void *, u32, s32, s32);
+extern "C" s32 func_00069238(void *, u32, s32, float);
+extern "C" s32 func_00069340(void *, u32, s32, const vec4 &);
+extern "C" s32 func_00069454(void *, void *, u32, s32);
+extern "C" s32 func_000695A0(void *, void *, u32, s32);
+
+extern "C" s32 func_00075778(Obj_75778 *self, u32 key, s32 prop, bool val) {
+    s32 idx = (s32)(key >> 16);
+    u16 cmd = (u16)(key & 0xFFFF);
+    s32 r = 0;
+    if (idx < 0 || idx >= (s32)self->vec.size()) return func_00069010(self, key, prop, val);
+    switch (cmd) {
+        case 9: return ((s32 (*)(void *, s32, bool))(*(void ***)self->vec[idx])[0x68 / 4])(self->vec[idx], prop, val);
+        case 10:
+            for (u32 i = 0; i < self->vec.size(); i++)
+                r |= ((s32 (*)(void *, s32, bool))(*(void ***)self->vec[i])[0x68 / 4])(self->vec[i], prop, val);
+            return r;
+    }
+    return func_00069010(self, key, prop, val);
+}
+
+extern "C" s32 func_00075880(Obj_75778 *self, u32 key, s32 prop, s32 val) {
+    s32 idx = (s32)(key >> 16);
+    u16 cmd = (u16)(key & 0xFFFF);
+    s32 r = 0;
+    if (idx < 0 || idx >= (s32)self->vec.size()) return func_00069124(self, key, prop, val);
+    switch (cmd) {
+        case 9: return ((s32 (*)(void *, s32, s32))(*(void ***)self->vec[idx])[0x6C / 4])(self->vec[idx], prop, val);
+        case 10:
+            for (u32 i = 0; i < self->vec.size(); i++)
+                r |= ((s32 (*)(void *, s32, s32))(*(void ***)self->vec[i])[0x6C / 4])(self->vec[i], prop, val);
+            return r;
+    }
+    return func_00069124(self, key, prop, val);
+}
+
+extern "C" s32 func_00075988(Obj_75778 *self, u32 key, s32 prop, float val) {
+    s32 idx = (s32)(key >> 16);
+    u16 cmd = (u16)(key & 0xFFFF);
+    s32 r = 0;
+    if (idx < 0 || idx >= (s32)self->vec.size()) return func_00069238(self, key, prop, val);
+    switch (cmd) {
+        case 9: return ((s32 (*)(void *, s32, float))(*(void ***)self->vec[idx])[0x70 / 4])(self->vec[idx], prop, val);
+        case 10:
+            for (u32 i = 0; i < self->vec.size(); i++)
+                r |= ((s32 (*)(void *, s32, float))(*(void ***)self->vec[i])[0x70 / 4])(self->vec[i], prop, val);
+            return r;
+    }
+    return func_00069238(self, key, prop, val);
+}
+
+extern "C" s32 func_00075A8C(Obj_75778 *self, u32 key, s32 prop, const vec4 &val) {
+    s32 idx = (s32)(key >> 16);
+    u16 cmd = (u16)(key & 0xFFFF);
+    s32 r = 0;
+    if (idx < 0 || idx >= (s32)self->vec.size()) return func_00069340(self, key, prop, val);
+    switch (cmd) {
+        case 9: return ((s32 (*)(void *, s32, const vec4 &))(*(void ***)self->vec[idx])[0x74 / 4])(self->vec[idx], prop, val);
+        case 10:
+            for (u32 i = 0; i < self->vec.size(); i++)
+                r |= ((s32 (*)(void *, s32, const vec4 &))(*(void ***)self->vec[i])[0x74 / 4])(self->vec[i], prop, val);
+            return r;
+    }
+    return func_00069340(self, key, prop, val);
+}
+
+extern "C" s32 func_00075B94(Obj_75778 *self, paf::SurfaceRCPtr<paf::Surface> &tex, u32 key, s32 a3) {
+    s32 idx = (s32)(key >> 16);
+    u16 cmd = (u16)(key & 0xFFFF);
+    s32 r = 0;
+    if (idx < 0 || idx >= (s32)self->vec.size()) return func_00069454(self, &tex, key, a3);
+    if (cmd == 9) return ((s32 (*)(void *, paf::SurfaceRCPtr<paf::Surface> &, s32))(*(void ***)self->vec[idx])[0xA8 / 4])(self->vec[idx], tex, 0);
+    if (cmd == 10) {
+        for (u32 i = 0; i < self->vec.size(); i++)
+            r |= ((s32 (*)(void *, paf::SurfaceRCPtr<paf::Surface> &, s32))(*(void ***)self->vec[i])[0xA8 / 4])(self->vec[i], tex, 0);
+        return r;
+    }
+    return func_00069454(self, &tex, key, a3);
+}
+
+extern "C" s32 func_00075C8C(Obj_75778 *self, paf::SurfaceRCPtr<paf::Surface> &tex, u32 key, s32 a3) {
+    s32 idx = (s32)(key >> 16);
+    u16 cmd = (u16)(key & 0xFFFF);
+    s32 r = 0;
+    if (idx < 0 || idx >= (s32)self->vec.size()) return func_000695A0(self, &tex, key, a3);
+    if (cmd == 9) return ((s32 (*)(void *, paf::SurfaceRCPtr<paf::Surface> &, s32))(*(void ***)self->vec[idx])[0xB0 / 4])(self->vec[idx], tex, 0);
+    if (cmd == 10) {
+        for (u32 i = 0; i < self->vec.size(); i++)
+            r |= ((s32 (*)(void *, paf::SurfaceRCPtr<paf::Surface> &, s32))(*(void ***)self->vec[i])[0xB0 / 4])(self->vec[i], tex, 0);
+        return r;
+    }
+    return func_000695A0(self, &tex, key, a3);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00075778);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00075880);
@@ -4540,6 +4646,7 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00075A8C);
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00075B94);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00075C8C);
+#endif
 
 #if FW_VERSION == 100
 struct Vec_75D84 {
