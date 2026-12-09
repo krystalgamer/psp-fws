@@ -8961,7 +8961,11 @@ s32 func_00035E38(s32 *, s32, s32, s32, s32, s32, s32, s32);
 s32 func_00036144(s32 *, s32, s32, s32, s32, s32);
 #endif
 #if (FW_VERSION == 100)
+#if FW_VERSION == 100
+s32 func_000EC45C(u8 *, s32, u8 *, u32 *);
+#else
 s32 func_000EC45C(s32, s32, s32, s32);
+#endif
 #endif
 #if (FW_VERSION == 100)
 void func_0001A5DC(void *, s32, s32, s32, s32, s32);

@@ -702,7 +702,7 @@ extern "C" s32 func_00011C1C_s92(void *p) {
 extern const char D_000FF4C8[0x20] = "sceGzipDecompress returns 0x%x\n";
 
 extern "C" s32 func_00011C40(s32 a, s32 b, s32 c) {
-    s32 r = func_000EC45C(a, b, c, 0);
+    s32 r = func_000EC45C((u8 *)a, b, (u8 *)c, 0);
     if (r < 0) sce_paf_private_printf(D_000FF4C8, r);
     return r;
 }

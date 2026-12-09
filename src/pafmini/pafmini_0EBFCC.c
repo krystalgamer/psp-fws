@@ -1,3 +1,5 @@
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -mext */
 /* cflags: -O2 -mext */
 #include "common.h"
 #include "pafmini_decls.h"
@@ -10,7 +12,7 @@ s32 func_000EBFCC(u32 *dst, s32 a1, s32 width, s32 rows, s32 pitch, s32 lines) {
     u8 *p;
     u8 *end;
     s32 k;
-    r = func_000EC45C((s32)buf, size, a1, 0);
+    r = func_000EC45C(buf, size, (u8 *)a1, 0);
     if (r >= 0) if (r == size) {
         pitch = (pitch - ((width + 7) & ~7)) / 2;
         lines = lines * ((width + 3) / 4 + 1) + 1;
@@ -42,5 +44,32 @@ INCLUDE_ASM("nonmatchings/pafmini_0EBFCC", func_000EC124);
 
 INCLUDE_ASM("nonmatchings/pafmini_0EBFCC", func_000EC304);
 
-INCLUDE_ASM("nonmatchings/pafmini_0EBFCC", func_000EC45C);
+s32 func_000EC578(u8 *, u8 *, u8 *, u32 *, u8 **);
+s32 func_000EC670(u8 *, s32, u8 *, u8 **);
+s32 func_000EC45C(u8 *dst, s32 dstSize, u8 *src, u32 *outCrc) {
+    u8 cmf;
+    u8 flg;
+    u8 *data;
+    u8 *end;
+    u32 crc;
+    s32 r = func_000EC578(src, &cmf, &flg, 0, &data);
+    if (r < 0) {
+        return 0x80000108;
+    }
+    if ((cmf & 0xF) != 8) {
+        return 0x80000004;
+    }
+    if (flg & 0x20) {
+        return 0x80000004;
+    }
+    r = func_000EC670(dst, dstSize, data, &end);
+    if (r < 0) {
+        return r;
+    }
+    sce_paf_private_memcpy(&crc, end, 4);
+    if (outCrc != 0) {
+        *outCrc = crc;
+    }
+    return r;
+}
 #endif
