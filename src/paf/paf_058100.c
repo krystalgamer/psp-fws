@@ -179,7 +179,62 @@ extern "C" s32 func_000586C0(char *p) {
 INCLUDE_ASM("nonmatchings/paf_058100", func_000586C0);
 
 #endif
+#if FW_VERSION == 100
+struct Ch_58760 {
+    u32 mask;
+    u32 shift;
+    u32 bits;
+    u32 scale;
+};
+struct BmpInfo_58760 {
+    u8 pad00[0x14];
+    s32 dataOffs;
+    u8 pad18[0x0E];
+    u16 offLo;
+    u16 offHi;
+    u16 pad2A;
+    u32 biSize;
+    s32 biWidth;
+    s32 biHeight;
+    u16 biPlanes;
+    u16 biBitCount;
+    u32 biCompression;
+    u8 pad40[0x1C];
+    Ch_58760 r, g, b;
+};
+extern "C" u32 func_00058B08(void *);
+extern "C" s32 func_000589D4(s32, u32);
+
+extern "C" s32 func_00058760(BmpInfo_58760 *self) {
+    if (self->biCompression != 3) {
+        return 0;
+    }
+    if (self->biBitCount != 16 && self->biBitCount != 32) {
+        return 0;
+    }
+    self->r.mask = func_00058B08(self);
+    self->g.mask = func_00058B08(self);
+    self->b.mask = func_00058B08(self);
+    self->r.shift = func_00058998((s32)self, self->r.mask);
+    self->g.shift = func_00058998((s32)self, self->g.mask);
+    self->b.shift = func_00058998((s32)self, self->b.mask);
+    self->r.bits = func_000589D4((s32)self, self->r.mask);
+    self->g.bits = func_000589D4((s32)self, self->g.mask);
+    self->b.bits = func_000589D4((s32)self, self->b.mask);
+    self->r.scale = func_00058A38((s32)self, self->r.bits);
+    self->g.scale = func_00058A38((s32)self, self->g.bits);
+    self->b.scale = func_00058A38((s32)self, self->b.bits);
+    u32 off = (self->offHi << 16) | self->offLo;
+    if (off != 0) {
+        func_00058B90((s32)self, self, off + self->dataOffs, 0);
+    } else {
+        func_00058B90((s32)self, self, self->biSize + self->dataOffs + 0xE, 0);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_058100", func_00058760);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_058100", func_000588B4);
 

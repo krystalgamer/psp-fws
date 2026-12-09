@@ -166,7 +166,18 @@ extern "C" void func_000D5CB0(float x) {
     D_001A47A4 = (*(const float*)D_00199A28) / x;
 }
 #else
+#if FW_VERSION == 100
+extern float D_001A47A0, D_001A47A4, D_001A47A8;
+
+extern "C" void func_000D5CB0(float ms) {
+    float sec = ms * 0.001f;
+    D_001A47A8 = sec;
+    D_001A47A0 = sec;
+    D_001A47A4 = 1.0f / sec;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5CB0);
+#endif
 #endif
 #endif
 
