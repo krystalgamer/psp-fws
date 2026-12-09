@@ -350,7 +350,116 @@ s32 func_000026A8(SceMSstorDev *dev) {
     return func_000008B8(dev, 0xC3, 1);
 }
 
+#if FW_VERSION == 100
+s32 func_000047C8(SceMSstorDev *dev, void *buf);
+s32 func_000048D4(SceMSstorDev *dev, void *buf);
+
+s32 func_000026C8(SceMSstorDev *dev, s32 srcBlock, s32 dstBlock, s32 startPage, s32 endPage) {
+    u8 extra[16];
+    u8 status;
+    s32 page;
+    u32 errMask;
+    s32 ret;
+    u8 *pageBuf;
+
+    if (srcBlock == dstBlock) {
+        return 0;
+    }
+    if (startPage < 0) {
+        return -1;
+    }
+    if (endPage < startPage) {
+        return -1;
+    }
+    if (!dev->writable) {
+        return -13;
+    }
+    if (dev->wpSwitch != 0) {
+        return -12;
+    }
+    pageBuf = (u8 *)dev + 0x4660;
+    errMask = 0;
+    page = startPage;
+    do {
+        s32 r;
+        ret = func_000008F0(dev, srcBlock, page, 0x20, NULL, 0);
+        if (ret != 0) {
+            return ret;
+        }
+        r = func_000008B8(dev, 0xAA, 5);
+        ret = func_0000083C(dev, 0x16, 4, extra);
+        if (ret != 0) {
+            return ret;
+        }
+        if (r != 0) {
+            if (r != -6) {
+                return r;
+            }
+            ret = func_0000083C(dev, 3, 1, &status);
+            if (ret != 0) {
+                return ret;
+            }
+            if (status & 0x15) {
+                extra[0] &= 0x9F;
+                errMask |= 1 << page;
+            }
+            ret = func_000047C8(dev, pageBuf);
+            if (ret != 0) {
+                return ret;
+            }
+            ret = func_000048D4(dev, pageBuf);
+            if (ret != 0) {
+                return ret;
+            }
+        }
+        if ((extra[0] & 0x60) != 0x60) {
+            if ((extra[0] & 0x60) != 0) {
+                errMask |= 1 << page;
+            }
+            extra[0] &= 0x9F;
+        }
+        extra[0] |= 0x90;
+        ret = func_000008F0(dev, dstBlock, page, 0x20, extra, 1);
+        if (ret != 0) {
+            return ret;
+        }
+        ret = func_000008B8(dev, 0x55, 10);
+        if (ret != 0) {
+            if (ret != -6) {
+                if (ret != -5) {
+                    return ret;
+                }
+                ret = func_000026A8(dev);
+                if (ret != 0) {
+                    return ret;
+                }
+                return -5;
+            }
+            extra[0] = 0x7F;
+            ret = func_0000366C(dev, dstBlock, 0, extra);
+            if (ret != 0) {
+                return ret;
+            }
+            return -10;
+        }
+    } while (page++ < endPage);
+    if (errMask == 0) {
+        return 0;
+    }
+    extra[0] = 0xBF;
+    for (page = startPage; page <= endPage; page++) {
+        if (errMask & (1 << page)) {
+            ret = func_0000366C(dev, srcBlock, page, extra);
+            if (ret != 0) {
+                return ret;
+            }
+        }
+    }
+    return -7;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_000026C8);
+#endif
 
 s32 func_0000299C(SceMSstorDev *dev, s32 block, void *arg2) {
     s32 ret;
