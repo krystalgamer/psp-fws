@@ -353,11 +353,93 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C1A2C);
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrimC2ERNS_9PhSRenderE);
+INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrimC1ERNS_9PhSRenderE);
+#elif FW_VERSION == 100
+extern M2C_UNK D_001990E8;
+
+struct SurfPtr_69924 {
+    struct Impl {
+        virtual ~Impl();
+        s32 ref;
+    };
+    Impl *p;
+    SurfPtr_69924(s32 x) { func_0000C344((s32 *)this, x); }
+    ~SurfPtr_69924() {
+        if (p != 0) {
+            if (--p->ref <= 0) {
+                delete p;
+            }
+        }
+    }
+};
+
+struct Vec4_69924 {
+    float x, y, z, w;
+    inline void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+};
+
+struct PhSPrim_69924 {
+    void *vt;
+    s32 f04;
+    void *render;
+    bool f0C;
+    u8 pad0D[3];
+    float f10;
+    u8 pad14[0xC];
+    Vec4_69924 f20;
+    Vec4_69924 f30;
+    Vec4_69924 f40;
+    Vec4_69924 f50;
+    s32 f60;
+    SurfPtr_69924 f64;
+    s32 f68;
+    u8 pad6C[0x44];
+    s32 fB0;
+};
+
+extern "C" void func_00069820(void *a0, void *r) {
+    PhSPrim_69924 *self = (PhSPrim_69924 *)a0;
+    self->f04 = -1;
+    self->render = r;
+    self->vt = &D_001990E8;
+    self->f0C = true;
+    self->f10 = 1.0f;
+    self->f20.set(0.0f, 0.0f, 0.0f, 1.0f);
+    self->f30.set(1.0f, 1.0f, 1.0f, 1.0f);
+    self->f40.set(1.0f, 1.0f, 1.0f, 1.0f);
+    self->f50.set(0.0f, 0.0f, 1.0f, 1.0f);
+    func_0000C344((s32 *)&self->f64, 0);
+    self->f68 = 0;
+    self->fB0 = 0;
+    {
+        SurfPtr_69924 tmp(0);
+        func_000C1CA0((struct Unk_func_000C1CA0_0 *)self, (s32 *)&tmp, 0);
+    }
+}
+
+extern "C" void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *a0, void *r) {
+    PhSPrim_69924 *self = (PhSPrim_69924 *)a0;
+    self->f04 = -1;
+    self->render = r;
+    self->vt = &D_001990E8;
+    self->f0C = true;
+    self->f10 = 1.0f;
+    self->f20.set(0.0f, 0.0f, 0.0f, 1.0f);
+    self->f30.set(1.0f, 1.0f, 1.0f, 1.0f);
+    self->f40.set(1.0f, 1.0f, 1.0f, 1.0f);
+    self->f50.set(0.0f, 0.0f, 1.0f, 1.0f);
+    func_0000C344((s32 *)&self->f64, 0);
+    self->f68 = 0;
+    self->fB0 = 0;
+    {
+        SurfPtr_69924 tmp(0);
+        func_000C1CA0((struct Unk_func_000C1CA0_0 *)self, (s32 *)&tmp, 0);
+    }
+}
 #else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_00069820);
-#endif
-
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrimC1ERNS_9PhSRenderE);
+#endif
 
 void func_000C1CA0(struct Unk_func_000C1CA0_0 *arg0, s32 *arg1, s32 arg2) {
     func_0000C8BC((u8 *)arg0 + 0x64, *arg1);
@@ -421,12 +503,11 @@ struct R000C2410 { float a, b, c, d[3], pad[2]; };
 struct O000C2410 { const void *vt; char pad0[0x64]; s32 n68; char pad1[0x50]; R000C2410 r[3][8]; };
 struct Kf { float v; };
 extern "C" const Kf D_0012D640 = {1.0f};
-extern "C" void func_00069820(void *);
 extern "C" void func_000C2B64(void *);
 extern char D_001990A8[];
-extern "C" void func_000C2410(O000C2410 *o);
-extern "C" void func_000C2410(O000C2410 *o) {
-    func_00069820(o);
+extern "C" void func_000C2410(O000C2410 *o, void *r);
+extern "C" void func_000C2410(O000C2410 *o, void *r) {
+    func_00069820(o, r);
     o->vt = D_001990A8;
     o->n68 = 3;
     for (s32 i = 0; i < 8; i++) {
@@ -457,12 +538,11 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2410);
 struct R000C24C8 { float a, b, c, d[3], pad[2]; };
 struct O000C24C8 { const void *vt; char pad0[0x64]; s32 n68; char pad1[0x50]; R000C24C8 r[3][8]; };
 extern "C" const Kf D_0012D644 = {1.0f};
-extern "C" void func_00069820(void *);
 extern "C" void func_000C2B64(void *);
 extern char D_001990A8[];
-extern "C" void func_000C24C8(O000C24C8 *o);
-extern "C" void func_000C24C8(O000C24C8 *o) {
-    func_00069820(o);
+extern "C" void func_000C24C8(O000C24C8 *o, void *r);
+extern "C" void func_000C24C8(O000C24C8 *o, void *r) {
+    func_00069820(o, r);
     o->vt = D_001990A8;
     o->n68 = 3;
     for (s32 i = 0; i < 8; i++) {

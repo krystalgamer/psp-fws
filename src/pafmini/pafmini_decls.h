@@ -9029,7 +9029,7 @@ extern s32 D_000E1668;
 extern s32 D_000E166C[6];
 #endif
 #if (FW_VERSION == 100)
-void func_000557A4(void *);
+void func_000557A4(void *, void *);
 #endif
 #if (FW_VERSION == 100)
 void func_0003E468(void *);
