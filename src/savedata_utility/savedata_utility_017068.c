@@ -133,7 +133,47 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00011AEC);
 #endif
 
 #if FW_VERSION < 152
+#if FW_VERSION == 100
+struct CStr_FE58 {
+    const char *p;
+    bool operator==(const CStr_FE58 &o) const {
+        return *p == *o.p && sce_paf_private_strcmp(p, o.p) == 0;
+    }
+    bool IsEq(const CStr_FE58 &o) const {
+        return *this == o;
+    }
+};
+struct Entry_FE58 {
+    CStr_FE58 s;
+    u32 pad[2];
+};
+struct Obj_FE58 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual s32 v1C();
+    u8 pad04[0x1C];
+    Entry_FE58 *items;
+    s32 count;
+};
+
+extern "C" s32 func_0000FE58(Obj_FE58 *self, const CStr_FE58 &name) {
+    s32 n = self->count;
+    for (s32 i = 0; i < n; i++) {
+        if (self->items[i].s.IsEq(name)) {
+            return 1;
+        }
+        self->v1C();
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0000FE58);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250

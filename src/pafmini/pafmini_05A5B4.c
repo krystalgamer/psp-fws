@@ -1,8 +1,11 @@
+/* compiler[100]: 1.5.1 */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#define func_00043008 _decl_func_00043008
 #include "pafmini_decls.h"
+#undef func_00043008
 
 extern "C" s32 func_0003EFA4();
 extern "C" void func_0003F408(void);
@@ -279,7 +282,23 @@ int paf::PhHandler::HandleFocusEvent(paf::PhEvent *e) {
     return -1;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_05A5B4", func_00043008);
+struct PhEvent_43008 {
+    void *vtbl;
+    u32 flags;
+    u8 type;
+};
+
+extern "C" s32 func_00043008(paf::PhHandler *self, PhEvent_43008 *ev) {
+    switch ((u32)ev->type) {
+        case 1: self->DoCallBack(0x20003, (paf::PhEvent *)ev); break;
+        case 2: self->DoCallBack(0x20004, (paf::PhEvent *)ev); break;
+        case 3: self->DoCallBack(0x20005, (paf::PhEvent *)ev); break;
+        case 4: self->DoCallBack(0x20006, (paf::PhEvent *)ev); break;
+        default: self->DoCallBack(0x20007, (paf::PhEvent *)ev); break;
+    }
+    ev->flags = (ev->flags & 0xFFF0FFFF) | 0x20000;
+    return 1;
+}
 
 extern "C" s32 func_0003F634(paf::PhWidget *a, u8 f);
 
@@ -302,7 +321,40 @@ int paf::PhHandler::HandleFocusOutEvent(paf::PhEvent *e) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_05A5B4", func_0004316C);
+struct PhEvent_4316C {
+    void *vtbl;
+    u32 flags;
+    u32 pad[6];
+    ~PhEvent_4316C() { vtbl = &D_000D1940; }
+};
+struct PhHandler_4316C : paf::PhHandler {
+    virtual int vIsInherit(const char *) const;
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual int v14(PhEvent_4316C *);
+};
+extern "C" void _ZN3paf7PhEventC1Ejjjiiii(PhEvent_4316C *, u32, u32, u32, s32, s32, s32, s32);
+
+extern "C" s32 func_0004316C(PhHandler_4316C *self, PhEvent_4316C *ev) {
+    PhHandler_4316C *cur = (PhHandler_4316C *)D_000E1788;
+    ev->flags = (ev->flags & 0xFFF0FFFF) | 0x20000;
+    if (self == cur && (*(u32 *)((char *)self + 0x10) & 0x10)) {
+        return 0;
+    }
+    if (cur != 0) {
+        PhEvent_4316C e;
+        _ZN3paf7PhEventC1Ejjjiiii(&e, 0x82, 0x100000, 0, 0, 0, 0, 0);
+        if (cur->v14(&e) < 0) return -1;
+    }
+    if (self->vIsInherit((const char *)paf::PhWidget::WidgetType())) {
+        func_0003F624((s32)self);
+    }
+    *(u32 *)((char *)self + 0x10) |= 0x10;
+    self->DoCallBack(0x20001, (paf::PhEvent *)ev);
+    return 1;
+}
 
 int paf::PhHandler::HandleKeycodeEvent(paf::PhEvent *e) {
     switch (e->type & 0xFFFF) {
@@ -559,7 +611,43 @@ extern "C" s32 func_00043CC0(Obj43CC0 *a0) {
 INCLUDE_ASM("nonmatchings/pafmini_05A5B4", func_00043CC0);
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_05A5B4", func_00043DB4);
+struct TimerVal_43DB4 {
+    void *vtbl;
+    float f0, f1, f2, f3, f4, f5;
+    s32 i0, i1;
+    TimerVal_43DB4() {}
+    ~TimerVal_43DB4() { vtbl = &D_000D7F58; }
+};
+struct TimerEntry_43DB4 {
+    s32 id;
+    TimerVal_43DB4 val;
+    void *cb;
+    void *arg;
+};
+extern "C" void func_000447A0(void *, TimerEntry_43DB4 *);
+
+extern "C" int func_00043DB4(void *arg0, int id, paf::PhTimer *v, void *cb, void *arg) {
+    paf::PhHandler *self = (paf::PhHandler *)arg0;
+    if (*(u16 *)((char *)self + 0x12) & 1) return -1;
+    if (id == 0x1000007) id = 0x1000006;
+    self->KillTimerCB(id);
+    TimerEntry_43DB4 entry;
+    entry.id = id;
+    entry.cb = cb;
+    entry.arg = arg;
+    const TimerVal_43DB4 &src = *(const TimerVal_43DB4 *)v;
+    entry.val.f0 = src.f0;
+    entry.val.f1 = src.f1;
+    entry.val.f2 = src.f2;
+    entry.val.f3 = src.f3;
+    entry.val.f4 = src.f4;
+    entry.val.f5 = src.f5;
+    entry.val.i0 = src.i0;
+    entry.val.i1 = src.i1;
+    entry.val.vtbl = &D_000D7F58;
+    func_000447A0((char *)self + 0x1A0, &entry);
+    return 0;
+}
 
 #if FW_VERSION == 100
 struct Anim_DDA68BE8 {
