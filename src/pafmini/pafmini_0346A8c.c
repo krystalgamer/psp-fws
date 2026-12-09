@@ -119,11 +119,80 @@ extern "C" void dB2(s32 *p) {
     func_00041A98(p[0]);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_000413B4);
+struct FontFn_413B4 {
+    s32 (*fn)(void *, u16, void *);
+    s32 (*fn2)(void *, u16, void *);
+};
+extern FontFn_413B4 D_000D7650[];
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_000414B0);
+struct FontSlot_413B4 {
+    void *h;
+    u32 pad;
+    s32 ref;
+};
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_00041604);
+struct GlyphInfo_414B0 {
+    u32 f00;
+    u32 f04;
+    u32 f08;
+    u8 pad0C[0x24];
+    u32 f30;
+    u8 pad34[0xC];
+};
+
+extern "C" s32 func_000413B4(void **self, s32 idx, u16 ch, void *arg3) {
+    if (idx >= 2) return 0;
+    PafSemaLock lock(&D_000E1ED0);
+    void **slot = ((ch & 0xFF00) == 0) ? (void **) self[0] : (void **) self[1];
+    if (slot != 0) {
+        void *h = *slot;
+        if (h != 0 && ch >= 0x20) {
+            return D_000D7650[idx].fn(h, ch, arg3) == 0;
+        }
+    }
+    return 0;
+}
+
+extern "C" s32 func_000414B0(void **self, s32 idx, u16 ch, u32 *out0, u32 *out1, u32 *out2) {
+    if (idx >= 2) return 0;
+    PafSemaLock lock(&D_000E1ED0);
+    void **slot = ((ch & 0xFF00) == 0) ? (void **) self[0] : (void **) self[1];
+    if (slot != 0) {
+        void *h = *slot;
+        if (h != 0 && ch >= 0x20) {
+            GlyphInfo_414B0 info;
+            if (D_000D7650[idx].fn(h, ch, &info) == 0) {
+                if (out0 != 0) *out0 = info.f08 << 6;
+                if (out1 != 0) {
+                    if (info.f00 != 0) *out1 = (info.f00 + info.f08) << 6;
+                    else *out1 = info.f30;
+                }
+                if (out2 != 0) *out2 = info.f30;
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+extern "C" s32 func_00041604(FontSlot_413B4 **self, s32 idx, u16 ch, void *arg3) {
+    if (idx >= 2) return 0;
+    s32 ret = 0;
+    sceKernelWaitSema(D_000E1ED0, 1, 0);
+    FontSlot_413B4 *slot = ((ch & 0xFF00) == 0) ? self[0] : self[1];
+    if (slot != 0) {
+        slot->ref++;
+        sceKernelSignalSema(*(u32 *)&D_000E1ED0, 1);
+        void *h = slot->h;
+        if (h != 0 && ch >= 0x20) {
+            ret = D_000D7650[idx].fn2(h, ch, arg3) == 0;
+        }
+        sceKernelWaitSema(D_000E1ED0, 1, 0);
+        func_00041A98((s32) slot);
+    }
+    sceKernelSignalSema(*(u32 *)&D_000E1ED0, 1);
+    return ret;
+}
 
 void func_0004175C(void *arg0, float fparg0) {
     M2C_FIELD(arg0, float *, 0x10) = fparg0;
