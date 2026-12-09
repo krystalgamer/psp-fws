@@ -3512,7 +3512,62 @@ s32 func_000031DC(void) {
 INCLUDE_ASM("nonmatchings/lfatfs", func_000031E8);
 #endif
 
+#if FW_VERSION == 100
+s32 func_000033EC(UFatUnit *unit, s32 clus, s32 ofs, void *buf, s32 size) {
+    s32 sec;
+    s32 ret;
+
+    if (clus != 0) {
+        if (ofs + size > unit->clusterSize) {
+            return 0x80010016;
+        }
+        sec = (clus - 2) * unit->sectorsPerCluster + unit->dataStart;
+        if (buf != NULL && (s32)unit->devSectorSize == unit->bytesPerSector && size >= unit->clusterSize && ((u32)buf & 3) == 0) {
+            s32 n;
+            s32 rem = ofs & (unit->devSectorSize - 1);
+            n = unit->devSectorSize - rem;
+            if (n > size) {
+                n = size;
+            }
+            if (rem > 0 && n > 0) {
+                ret = buf_read(unit, (sec << unit->sectorShift) + ofs, buf, n);
+                if (ret <= 0) {
+                    return ret;
+                }
+                sec++;
+                ofs += ret;
+                buf = (u8 *)buf + ret;
+                size -= ret;
+            }
+            n = size >> unit->devShift;
+            if (n > 0) {
+                s32 bytes;
+                ret = disk_read(unit, buf, sec, n);
+                if (ret < 0) {
+                    return ret;
+                }
+                sec += n;
+                bytes = n << unit->devShift;
+                ofs += bytes;
+                buf = (u8 *)buf + bytes;
+                size -= bytes;
+            }
+            if (size <= 0) {
+                return 0;
+            }
+        }
+    } else {
+        ofs -= 0x40;
+        sec = unit->rootDirStart;
+        if (ofs < 0) {
+            return 0x80010016;
+        }
+    }
+    return buf_read(unit, (sec << unit->sectorShift) + ofs, buf, size);
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", func_000033EC);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/lfatfs", func_00005DC0);

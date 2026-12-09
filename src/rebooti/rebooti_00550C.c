@@ -640,7 +640,64 @@ s32 buf_read(UFatUnit *unit, s32 offset, u8 *buf, s32 size) {
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_000084F8);
 
+#if FW_VERSION == 100
+s32 func_0000A6B0(UFatUnit *unit, void *buf, s32 sector, s32 count);
+
+s32 func_0000870C(UFatUnit *unit, s32 clus, s32 ofs, void *buf, s32 size) {
+    s32 sec;
+    s32 ret;
+
+    if (clus != 0) {
+        if (ofs + size > unit->clusterSize) {
+            return 0x80010016;
+        }
+        sec = (clus - 2) * unit->sectorsPerCluster + unit->dataStart;
+        if (buf != NULL && (s32)unit->devSectorSize == unit->bytesPerSector && size >= unit->clusterSize && ((u32)buf & 3) == 0) {
+            s32 n;
+            s32 rem = ofs & (unit->devSectorSize - 1);
+            n = unit->devSectorSize - rem;
+            if (n > size) {
+                n = size;
+            }
+            if (rem > 0 && n > 0) {
+                ret = buf_read(unit, (sec << unit->sectorShift) + ofs, buf, n);
+                if (ret <= 0) {
+                    return ret;
+                }
+                sec++;
+                ofs += ret;
+                buf = (u8 *)buf + ret;
+                size -= ret;
+            }
+            n = size >> unit->devShift;
+            if (n > 0) {
+                s32 bytes;
+                ret = func_0000A6B0(unit, buf, sec, n);
+                if (ret < 0) {
+                    return ret;
+                }
+                sec += n;
+                bytes = n << unit->devShift;
+                ofs += bytes;
+                buf = (u8 *)buf + bytes;
+                size -= bytes;
+            }
+            if (size <= 0) {
+                return 0;
+            }
+        }
+    } else {
+        ofs -= 0x40;
+        sec = unit->rootDirStart;
+        if (ofs < 0) {
+            return 0x80010016;
+        }
+    }
+    return buf_read(unit, (sec << unit->sectorShift) + ofs, buf, size);
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000870C);
+#endif
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_000088A0);
 
