@@ -960,13 +960,86 @@ extern "C" void func_0003349C(paf::PhHandler *arg0, paf::PhEvent *arg1, u32 arg2
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00033558);
 
+#if FW_VERSION == 100
+struct Item_33764 {
+    u8 pad0[0x340];
+    u8 f340;
+};
+struct Obj_33764 : public paf::PhHandler {
+    u8 pad[0x460 - sizeof(paf::PhHandler)];
+    Item_33764 *items[19];
+};
+extern "C" void func_00033764(Q32 *self_, s32 idx_, P32 *) {
+    Obj_33764 *self = (Obj_33764 *)self_;
+    u32 idx = (u32)idx_;
+    if (idx >= 19) return;
+    Item_33764 *item = self->items[idx];
+    if (item == 0) return;
+    if (item->f340 == 0) return;
+    item->f340 = 0;
+    if (idx == 11) {
+        self->KillTimerCB(0x1000009);
+    } else if (idx == 10) {
+        self->KillTimerCB(0x100000A);
+    }
+    paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+    ev.unk8 = idx;
+    self->DoCallBack(0x80003, &ev);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00033764);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00033834);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000338EC);
 
+#if FW_VERSION == 100
+struct Range_339C4 { s32 lo; s32 hi; };
+extern Range_339C4 D_00044848[3];
+struct Widget_339C4 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
+    virtual void vB0(); virtual void vB4();
+    virtual s32 vB8(s32, s32);
+};
+struct Obj_339C4 {
+    u8 pad0[0x460];
+    paf::PhWidget *items[19];
+    u32 pad4AC;
+    s32 f4B0;
+    u8 pad4B4[0x58];
+    float f50C;
+    s32 f510;
+};
+extern "C" void func_000339C4(Obj_339C4 *self, u32 idx) {
+    if (idx >= 19) return;
+    self->f4B0 = idx;
+    paf::PhWidget *w = self->items[idx];
+    if (__builtin_expect(w != 0, 0)) {
+        ((Widget_339C4 *)w)->vB8(0, 0);
+        for (u32 i = 0; i < 3; i++) {
+            if ((s32)idx >= D_00044848[i].lo && (s32)idx <= D_00044848[i].hi) {
+                self->f510 = i;
+                break;
+            }
+        }
+        vec4 pos = self->items[idx]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        self->f50C = pos.x;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000339C4);
+#endif
 
 void func_00033AA0(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
     M2C_FIELD(arg0, s32 *, 0x4C0) = (s32) M2C_FIELD(arg1, s32 *, 0);
