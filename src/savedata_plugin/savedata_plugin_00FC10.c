@@ -498,7 +498,26 @@ void func_0000E8B8(s32 arg0, void **arg1, s32 arg2) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" char D_00021160[];
+extern "C" char D_00021168[];
+extern "C" char D_00021170[];
+
+extern "C" void func_0000EAD0(paf::View *view, paf::PhWidget *widget, s32 idx, paf::SurfaceRCPtr<paf::Surface> &tex) {
+    if (tex.ptr == 0) {
+        func_00005A64(&tex, view->GetTexture(D_00021170).ptr);
+    }
+    widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
+    widget->SetStyle(idx << 16, 0x19, 3);
+    widget->SetTexture(tex, idx << 16);
+    widget->SetStyle((idx << 16) | 7, 0x19, 3);
+    widget->SetTexture(view->GetTexture(D_00021160), (idx << 16) | 7);
+    widget->SetStyle((idx << 16) | 0xE, 0x19, 3);
+    widget->SetTexture(view->GetTexture(D_00021168), (idx << 16) | 0xE);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000EAD0);
+#endif
 
 extern const char D_00021184[];
 extern const char D_0002119C[];

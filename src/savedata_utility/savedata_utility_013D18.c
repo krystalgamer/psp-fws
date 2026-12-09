@@ -470,7 +470,27 @@ void func_0000D88C(paf::View *view, paf::PhWidget *widget, s32 idx) {
     widget->SetTexture(view->GetTexture(D_0001FB0C), (idx << 16) | 0xE);
 }
 
+#if FW_VERSION == 100
+extern "C" char D_0001FB20[];
+extern "C" char D_0001FB28[];
+extern "C" char D_0001FB30[];
+
+void func_0000DAA4(paf::View *view, paf::PhWidget *widget, s32 idx, void *p) {
+    paf::SurfaceRCPtr<paf::Surface> &tex = *(paf::SurfaceRCPtr<paf::Surface> *)p;
+    if (tex.ptr == 0) {
+        tex = view->GetTexture(D_0001FB30).ptr;
+    }
+    widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
+    widget->SetStyle(idx << 16, 0x19, 3);
+    widget->SetTexture(tex, idx << 16);
+    widget->SetStyle((idx << 16) | 7, 0x19, 3);
+    widget->SetTexture(view->GetTexture(D_0001FB20), (idx << 16) | 7);
+    widget->SetStyle((idx << 16) | 0xE, 0x19, 3);
+    widget->SetTexture(view->GetTexture(D_0001FB28), (idx << 16) | 0xE);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000DAA4);
+#endif
 
 #if FW_VERSION == 100
 extern const char D_0001FB44[];

@@ -501,7 +501,26 @@ void func_0000DC6C(s32 arg0, void **arg1, s32 arg2) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" char D_0001FF58[];
+extern "C" char D_0001FF60[];
+extern "C" char D_0001FF68[];
+
+extern "C" void func_0000DE84(paf::View *view, paf::PhWidget *widget, s32 idx, paf::SurfaceRCPtr<Rc_00003B4C> &tex) {
+    if (tex.ptr == 0) {
+        tex = (Rc_00003B4C *)view->GetTexture(D_0001FF68).ptr;
+    }
+    widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
+    widget->SetStyle(idx << 16, 0x19, 3);
+    widget->SetTexture(*(paf::SurfaceRCPtr<paf::Surface> *)&tex, idx << 16);
+    widget->SetStyle((idx << 16) | 7, 0x19, 3);
+    widget->SetTexture(view->GetTexture(D_0001FF58), (idx << 16) | 7);
+    widget->SetStyle((idx << 16) | 0xE, 0x19, 3);
+    widget->SetTexture(view->GetTexture(D_0001FF60), (idx << 16) | 0xE);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000DE84);
+#endif
 
 extern const char D_0001FF7C[];
 extern const char D_0001FF94[];
