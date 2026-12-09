@@ -3316,7 +3316,72 @@ INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0001A17C);
 extern "C" int func_0001A7B0(unsigned *p);
 extern "C" int func_0001A7B0(unsigned *p) { int r = 0; if (p[0] == 0x584D5356) { int x = p[1] > 0x1FFFF; r = !x; } return r; }
 
+#if FW_VERSION == 100
+struct FrameVec_1A7E4 {
+    PSJSValue *data;
+    s32 size;
+};
+
+struct CtxImpl_1A7E4 {
+    u8 pad00[0x74];
+    FrameVec_1A7E4 locals;
+    u8 pad7C[8];
+    FrameVec_1A7E4 pool;
+};
+
+struct ScriptFunc_1A7E4 {
+    u8 pad00[0x20];
+    u8 nArgs;
+    u8 pad21;
+    u16 nLocals;
+};
+
+struct V212;
+struct PSJSArgs;
+extern "C" void func_000212DC(V212 *);
+extern "C" void func_00022110(PSJSArgs *, s32, PSJSValue *, PSJSValue *);
+extern "C" void func_00021C38(void *, const PSJSContext &, int, PSJSValue *, const PSJSValue &);
+
+extern "C" s32 func_0001A7E4(CtxImpl_1A7E4 *self, const PSJSContext &ctx, int argc, PSJSValue *argv, const PSJSValue &callee, ScriptFunc_1A7E4 *sf) {
+    FrameVec_1A7E4 *locals = &self->locals;
+    FrameVec_1A7E4 *pool = &self->pool;
+    s32 base = locals->size;
+    PSJSObject *argsObj;
+    if (pool->size != 0) {
+        PSJSValue *top = &pool->data[pool->size - 1];
+        argsObj = top->GetObject();
+        func_00022110((PSJSArgs *)argsObj, argc, argv, (PSJSValue *)&callee);
+        func_00021250((u8 *)locals, (void *)top);
+        func_000212DC((V212 *)pool);
+    } else {
+        PSJSObject *p = (PSJSObject *)PSJSObject::operator new(0x30);
+        func_00021C38(p, ctx, argc, argv, callee);
+        argsObj = p;
+        PSJSValue v(PSJSValueImpl::NewFromPool(ctx, p));
+        func_00021250((u8 *)locals, (void *)&v);
+    }
+    int nArgs = sf->nArgs;
+    int nLocals = sf->nLocals;
+    for (int i = 0; i < nArgs; i++) {
+        if (i < argc) {
+            PSJSValue v;
+            v.impl = 0;
+            argsObj->GetAttr(i, &v);
+            func_00021250((u8 *)locals, (void *)&v);
+        } else {
+            PSJSValue v(PSJSValueImpl::NewFromPool(ctx));
+            func_00021250((u8 *)locals, (void *)&v);
+        }
+    }
+    for (int i = nArgs + 1; i < nLocals; i++) {
+        PSJSValue v(PSJSValueImpl::NewFromPool(ctx));
+        func_00021250((u8 *)locals, (void *)&v);
+    }
+    return base;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0001A7E4);
+#endif
 
 struct S22064;
 extern "C" void func_00022064(S22064 *);
@@ -7069,7 +7134,36 @@ extern "C" void func_0002A9D8(int *p, int *n) {
     if (__builtin_expect(n[0] != ((int **)p[6])[0][0xB4 / 4], 0)) ((PSJSObject *)(p))->PSJSObject::DelAttr(*(psjsname const *)(n));
 }
 
+#if FW_VERSION == 100
+extern "C" PSJSValue func_0003188C(const PSJSValue &, const PSJSContext &);
+extern "C" int func_0002AA14(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+    PSJSObject *o = self.GetObject();
+    PSJSNativeObj *nf = (o && o->IsSubClass((const unsigned short *)&D_000FEDB8)) ? (PSJSNativeObj *)o : 0;
+    if (nf != 0) {
+        int n = 0;
+        PSJSValue *args = 0;
+        PSJSValue thisVal;
+        thisVal.impl = 0;
+        int mode;
+        if (argc > 0 && argv[0].impl != 0 && argv[0].impl->type != 1 && argv[0].impl->type != 0) {
+            thisVal = func_0003188C(argv[0], ctx);
+            mode = 2;
+        } else {
+            thisVal = PSJSValueImpl::NewFromPool(ctx);
+            mode = 1;
+        }
+        if (argc >= 2) {
+            n = argc - 1;
+            args = &argv[1];
+        }
+        return func_0002A834(nf, ctx, (int)&thisVal, mode, n, (int)args, ret);
+    }
+    ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)5, "Function.prototype.call()");
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0002AA14);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0002ABC4);
 
@@ -7266,7 +7360,63 @@ extern "C" int func_0002B774(void *c, int **v, int a2, int a3, int a4, void *out
     return 1;
 }
 
+#if FW_VERSION == 100
+extern "C" int func_000305F0(const PSJSValue *, int *, float *);
+extern "C" int func_0002EED4(psjsstring *, psjsstring *);
+
+extern "C" int func_0002B814(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+    int found = 0;
+    if (argc > 0) {
+        PSJSObject *obj = self.GetObject();
+        PSJSValue *protoPtr = &obj->proto;
+        PSJSValue savedProto(*protoPtr);
+        *protoPtr = (PSJSValueImpl *)0;
+        PSJSValue key(argv[0]);
+        if (key.impl != 0 && key.impl->type == 3 && key.impl->i >= 0) {
+            found = obj->GetAttr(key.impl->i, 0);
+        } else if (key.impl != 0 && key.impl->type == 4 && (float)key.ToInt32() == key.impl->f) {
+            int idx = (int)key.impl->f;
+            if (idx >= 0) {
+                found = obj->GetAttr(idx, 0);
+            } else {
+                psjsstring s;
+                func_00031524(&s, idx);
+                psjsname nm;
+                func_00029E58((int)&nm, (s32 *)&ctx, (int)str_cstr_22650(s));
+                found = obj->GetAttr(nm, 0);
+            }
+        } else if (key.impl != 0 && key.impl->type == 8) {
+            int iv;
+            float fv;
+            if (func_000305F0(&key, &iv, &fv) == 3 && iv >= 0) {
+                psjsstring s;
+                func_00031524(&s, iv);
+                if (func_0002EED4(key.impl->str, &s) == 0) {
+                    found = obj->GetAttr(iv, 0);
+                } else {
+                    psjsname nm;
+                    func_00029E58((int)&nm, (s32 *)&ctx, (int)str_cstr_22650(*key.impl->str));
+                    found = obj->GetAttr(nm, 0);
+                }
+            } else {
+                psjsname nm;
+                func_00029E58((int)&nm, (s32 *)&ctx, (int)str_cstr_22650(*key.impl->str));
+                found = obj->GetAttr(nm, 0);
+            }
+        } else {
+            psjsstring s = key.ToString();
+            psjsname nm;
+            func_00029E58((int)&nm, (s32 *)&ctx, (int)str_cstr_22650(s));
+            found = obj->GetAttr(nm, 0);
+        }
+        *protoPtr = savedProto;
+    }
+    ret = ((PSJSValueImpl *(*)(const PSJSContext &, int))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextb)(ctx, found);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0002B814);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0002BB3C(const PSJSContext &ctx, const PSJSValue &self, s32 arg2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
