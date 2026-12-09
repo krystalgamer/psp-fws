@@ -1738,7 +1738,37 @@ void _sce_pspnet_callout_reset(struct callout *c, u32 ticks, void (*func)(void *
     }
 }
 
+#if FW_VERSION == 100
+s32 callout_thread(SceSize args, void *argp) {
+    s32 spl;
+loop:
+    sceKernelWaitSema(D_0000A86C, 1, NULL);
+    spl = _sce_pspnet_spllock();
+    for (;;) {
+        s32 intr = sceKernelCpuSuspendIntr();
+        struct callout *c = D_0000AF4C.tqh_first;
+        void (*fn)(void *);
+        void *arg;
+        if (c == NULL) {
+            sceKernelCpuResumeIntr(intr);
+            break;
+        }
+        TAILQ_REMOVE(&D_0000AF4C, c, c_qlink);
+        c->c_flags &= ~CALLOUT_PENDING;
+        c->c_qlink.tqe_prev = NULL;
+        arg = c->c_arg;
+        fn = c->c_func;
+        c->c_func = NULL;
+        c->c_qlink.tqe_next = NULL;
+        sceKernelCpuResumeIntr(intr);
+        fn(arg);
+    }
+    _sce_pspnet_splunlock(spl);
+    goto loop;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet", callout_thread);
+#endif
 
 u32 callout_alarm(void *common) {
     struct callout *c = common;
