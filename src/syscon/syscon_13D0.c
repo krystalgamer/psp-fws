@@ -142,7 +142,43 @@ s32 func_00001CA0(s32 cb, s32 arg, s32 idx) {
 INCLUDE_ASM("nonmatchings/syscon_13D0", func_00001CA0);
 #endif
 
+#if FW_VERSION == 100
+s32 sceGpioPortRead(void);
+void sceGpioPortClear(u32 mask);
+void sceGpioPortSet(u32 mask);
+
+s32 func_00001D14(SceSysconPacket *pkt) {
+    volatile SceSysconSpiHw *spi = SYSCON_SPI;
+
+    if (D_00004600.unk24 != 0) {
+        ((s32 (**)(SceSysconPacket *))D_00004600.unk24)[1](pkt);
+    }
+    sceGpioPortRead();
+    sceGpioPortClear(8);
+    while (spi->unkC & 4) {
+        (void)spi->unk8;
+    }
+    (void)spi->unkC;
+    spi->unk20 = 3;
+    if (pkt->status & 0x40000) {
+        spi->unk8 = (pkt->tx[0] << 8) | 2;
+        spi->unk8 = ((pkt->tx[0] + 2) << 8) ^ 0xFFFF;
+    } else {
+        s32 len = pkt->tx[1] + 1;
+        s32 i;
+        for (i = 0; i < len; i += 2) {
+            (void)spi->unkC;
+            spi->unk8 = (pkt->tx[i] << 8) | pkt->tx[i + 1];
+        }
+    }
+    spi->unk4 = 6;
+    sceGpioPortSet(8);
+    pkt->status |= 0x20000;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/syscon_13D0", func_00001D14);
+#endif
 
 INCLUDE_ASM("nonmatchings/syscon_13D0", func_00001E60);
 

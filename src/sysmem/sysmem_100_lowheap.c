@@ -10,7 +10,26 @@
    shared pseudos, so the strings end up in callee-saved registers loaded in the prologue. */
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/sysmem_100_lowheap", func_000049E0);
+void func_000049E0(SceSysmemLowheap *lh, u32 size) {
+    u32 nblocks, cnt;
+    SceSysmemLowheapBlock *first, *end;
+
+    if (lh == NULL || size < 0x29) {
+        return;
+    }
+    nblocks = (size - sizeof(SceSysmemLowheap)) / sizeof(SceSysmemLowheapBlock);
+    cnt = nblocks - 1;
+    first = (SceSysmemLowheapBlock *)(lh + 1);
+    end = first + nblocks - 1;
+    lh->addr = (u32)lh - 1;
+    lh->size = size;
+    lh->firstBlock = first;
+    lh->busyBlocks = 0;
+    first->next = end;
+    first->count = cnt;
+    end->next = first;
+    end->count = 0;
+}
 
 INCLUDE_ASM("nonmatchings/sysmem_100_lowheap", func_0000405C);
 
