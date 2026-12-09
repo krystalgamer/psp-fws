@@ -1,4 +1,6 @@
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -119,7 +121,27 @@ extern "C" void func_0002C8E8(int *p, int *n) {
     if (__builtin_expect(n[0] != ((int **)p[6])[0][0xB4 / 4], 0)) ((PSJSObject *)(p))->PSJSObject::DelAttr(*(psjsname const *)(n));
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002C924);
+extern "C" PSJSValue func_0003188C(const PSJSValue *, const PSJSContext &);
+extern "C" int func_0002C924(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+    int n = 0;
+    PSJSValue *args = 0;
+    int res = 1;
+    PSJSValue thisVal;
+    thisVal.impl = 0;
+    if (argc > 0 && argv[0].impl != 0 && argv[0].impl->type != 1 && argv[0].impl->type != 0) {
+        thisVal = func_0003188C(&argv[0], ctx);
+    } else {
+        thisVal = PSJSValueImpl::NewFromPool(ctx);
+    }
+    if (argc >= 2) {
+        n = argc - 1;
+        args = &argv[1];
+    }
+    if (((int (*)(const PSJSContext &, const PSJSValue &, PSJSValue &, int, PSJSValue *, PSJSValue *))_Z21PSJS_InternalExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_)(ctx, self, thisVal, n, args, &ret) != 0) {
+        res = 0;
+    }
+    return res;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002CA68);
 
@@ -193,7 +215,26 @@ extern "C" void func_0002D008(int *p, int *n) {
     if (__builtin_expect(n[0] != ((int **)p[6])[0][0xB4 / 4], 0)) ((PSJSObject *)(p))->PSJSObject::DelAttr(*(psjsname const *)(n));
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002D044);
+extern "C" int func_0002D044(const PSJSContext &ctx, const PSJSValue &self, int isCall, int argc, PSJSValue *argv, PSJSValue &ret) {
+    if (!isCall) {
+        if (argc > 0) {
+            Class_000FF168 *obj = new Class_000FF168(ctx, (s32 **)&argv[0].ToString());
+            ret = PSJSValueImpl::NewFromPool(ctx, obj);
+        } else {
+            Class_000FF168 *obj = new Class_000FF168(ctx, (s32 **)&psjsstring((const u16 *)0));
+            ret = PSJSValueImpl::NewFromPool(ctx, obj);
+        }
+    } else {
+        if (argc > 0) {
+            psjsstring s = argv[0].ToString();
+            ret = PSJSValueImpl::NewFromPool(ctx, s);
+        } else {
+            psjsstring s((const u16 *)0);
+            ret = PSJSValueImpl::NewFromPool(ctx, s);
+        }
+    }
+    return 1;
+}
 
 extern "C" int func_0002D19C(const PSJSContext &ctx, const PSJSValue &self, int, int, int, PSJSValue &out) {
     if (!self.IsClass((const unsigned short *) &D_000FEFE0)) {
@@ -255,19 +296,274 @@ INCLUDE_RODATA("nonmatchings/pafmini_02C5D0", D_000FF198);
 
 INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002D394);
 
-INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002D548);
+struct WStr2EED4;
+extern "C" PSJSValue func_00031BC4(const PSJSValue *, const PSJSContext &);
+extern "C" PSJSValue func_00031A50(const PSJSValue *, const PSJSContext &);
+extern "C" psjsstring func_00031610(int);
+extern "C" s32 func_0002EED4(WStr2EED4 **, WStr2EED4 **);
 
-INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002D6C8);
+static inline int psjsstring_len(const psjsstring &s) {
+    return s.impl ? s.impl->unk4 : 0;
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002D8B4);
+static inline void psjsstring_assign(psjsstring &dst, const psjsstring &src) {
+    if (dst.impl != src.impl) {
+        if (dst.impl) dst.impl->DecRef();
+        dst.impl = src.impl;
+        if (dst.impl) dst.impl->refCount++;
+    }
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002DB0C);
+extern "C" int func_0002D548(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+    psjsstring s = self.ToString();
+    const u16 *buf = s.c_str();
+    PSJSValue pos((PSJSValueImpl *)0);
+    if (argc > 0) {
+        pos = func_00031BC4(&argv[0], ctx);
+    } else {
+        pos = PSJSValueImpl::NewFromPool(ctx, 0);
+    }
+    if (pos.impl != 0 && pos.impl->type == 3) {
+        int idx = pos.impl->i;
+        if (idx >= 0 && idx < psjsstring_len(s)) {
+            ret = PSJSValueImpl::NewFromPool(ctx, (int)buf[idx]);
+            return 1;
+        }
+    }
+    ret = (PSJSValueImpl *)func_0002FC50((s32 *)&ctx, 5);
+    return 1;
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002DD84);
+extern "C" int func_0002D6C8(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+    psjsstring s = self.ToString();
+    const u16 *src = s.c_str();
+    int len = func_0002F038((u16 *)src);
+    for (int i = 0; i < argc; i++) {
+        len += psjsstring_len(argv[i].ToString());
+    }
+    len++;
+    u16 *buf = (u16 *)PSJS_Malloc(len * 2);
+    if (buf != 0) {
+        func_0002F05C(buf, src);
+        for (int i = 0; i < argc; i++) {
+            psjsstring a = argv[i].ToString();
+            func_0002F084(buf, a.c_str());
+        }
+    }
+    {
+        psjsstring out(buf);
+        ret = PSJSValueImpl::NewFromPool(ctx, out);
+    }
+    if (buf != 0) {
+        PSJS_Free(buf);
+    }
+    return 1;
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002DEC0);
+extern "C" int func_0002D8B4(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+    psjsstring s = self.ToString();
+    const u16 *str = s.c_str();
+    psjsstring search((const u16 *)0);
+    if (argc > 0) {
+        psjsstring tmp = argv[0].ToString();
+        psjsstring_assign(search, tmp);
+    } else {
+        psjsstring tmp = func_00031610(0);
+        psjsstring_assign(search, tmp);
+    }
+    const u16 *sstr = search.c_str();
+    int len = func_0002F038((u16 *)str);
+    int pos = 0;
+    if (argc >= 2) {
+        PSJSValue v = func_00031BC4(&argv[1], ctx);
+        if (v.impl != 0) {
+            if (v.impl->type == 3) {
+                pos = v.impl->i;
+                if (pos < 0) pos = 0;
+                else if (pos > len) pos = len;
+            } else if (v.impl->type == 6) {
+                pos = len;
+            }
+        }
+    }
+    int slen = func_0002F038((u16 *)sstr);
+    int maxPos = len - slen;
+    for (; pos <= maxPos; pos++) {
+        int j;
+        for (j = 0; j < slen; j++) {
+            if (str[pos + j] != sstr[j]) break;
+        }
+        if (j == slen) {
+            ret = PSJSValueImpl::NewFromPool(ctx, pos);
+            return 1;
+        }
+    }
+    ret = PSJSValueImpl::NewFromPool(ctx, -1);
+    return 1;
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002E130);
+extern "C" int func_0002DB0C(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+    psjsstring s = self.ToString();
+    const u16 *str = s.c_str();
+    psjsstring search((const u16 *)0);
+    if (argc > 0) {
+        psjsstring tmp = argv[0].ToString();
+        psjsstring_assign(search, tmp);
+    } else {
+        psjsstring tmp = func_00031610(0);
+        psjsstring_assign(search, tmp);
+    }
+    const u16 *sstr = search.c_str();
+    int len = func_0002F038((u16 *)str);
+    int pos = len;
+    if (argc >= 2) {
+        PSJSValue v = func_00031A50(&argv[1], ctx);
+        if (v.impl != 0 && v.impl->type == 3) goto do_num;
+        if (v.impl != 0 && v.impl->type == 4) {
+        do_num:
+            pos = v.ToInt32();
+            if (pos < 0) pos = 0;
+            else if (pos > len) pos = len;
+        } else if (v.impl != 0 && v.impl->type == 7) {
+            pos = 0;
+        }
+    }
+    int slen = func_0002F038((u16 *)sstr);
+    int maxPos = len - slen;
+    if (pos > maxPos) pos = maxPos;
+    for (; pos >= 0; pos--) {
+        int j;
+        for (j = 0; j < slen; j++) {
+            if (str[pos + j] != sstr[j]) break;
+        }
+        if (j == slen) {
+            ret = PSJSValueImpl::NewFromPool(ctx, pos);
+            return 1;
+        }
+    }
+    ret = PSJSValueImpl::NewFromPool(ctx, -1);
+    return 1;
+}
+
+extern "C" int func_0002DD84(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+    psjsstring s1 = self.ToString();
+    psjsstring s2((const u16 *)0);
+    if (argc > 0) {
+        psjsstring tmp = argv[0].ToString();
+        psjsstring_assign(s2, tmp);
+    }
+    int cmp = func_0002EED4((WStr2EED4 **)&s1, (WStr2EED4 **)&s2);
+    if (cmp > 0) cmp = 1;
+    else if (cmp < 0) cmp = -1;
+    ret = PSJSValueImpl::NewFromPool(ctx, cmp);
+    return 1;
+}
+
+extern "C" int func_0002DEC0(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+    psjsstring s = self.ToString();
+    const u16 *str = s.c_str();
+    int len = func_0002F038((u16 *)str);
+    int start = 0;
+    if (argc > 0) {
+        PSJSValue v = func_00031BC4(&argv[0], ctx);
+        if (v.impl != 0) {
+            if (v.impl->type == 3) {
+                start = v.impl->i;
+                if (start < 0) {
+                    start += len;
+                    if (start < 0) start = 0;
+                } else if (start > len) {
+                    start = len;
+                }
+            } else if (v.impl->type == 6) {
+                start = len;
+            }
+        }
+    }
+    int end = len;
+    if (argc >= 2 && argv[1].impl != 0 && argv[1].impl->type != 0) {
+        PSJSValue v = func_00031BC4(&argv[1], ctx);
+        if (v.impl != 0) {
+            if (v.impl->type == 3) {
+                end = v.impl->i;
+                if (end < 0) {
+                    end += len;
+                    if (end < 0) end = 0;
+                } else if (end > len) {
+                    end = len;
+                }
+            } else {
+                end = (v.impl->type == 7) ? 0 : len;
+            }
+        }
+    }
+    int span = end - start;
+    if (span < 0) span = 0;
+    u16 *buf = (u16 *)PSJS_Malloc(span * 2 + 2);
+    if (buf != 0) {
+        for (int i = 0; i < span; i++) {
+            buf[i] = str[start + i];
+        }
+        buf[span] = 0;
+    }
+    {
+        psjsstring out(buf);
+        ret = PSJSValueImpl::NewFromPool(ctx, out);
+    }
+    if (buf != 0) PSJS_Free(buf);
+    return 1;
+}
+
+extern "C" int func_0002E130(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+    psjsstring s = self.ToString();
+    const u16 *str = s.c_str();
+    int len = func_0002F038((u16 *)str);
+    int start = 0;
+    if (argc > 0) {
+        PSJSValue v = func_00031BC4(&argv[0], ctx);
+        if (v.impl != 0) {
+            if (v.impl->type == 3) {
+                start = v.impl->i;
+                if (start < 0) start = 0;
+                if (start > len) start = len;
+            } else if (v.impl->type == 6) {
+                start = len;
+            }
+        }
+    }
+    int end = len;
+    if (argc >= 2 && argv[1].impl != 0 && argv[1].impl->type != 0) {
+        PSJSValue v = func_00031BC4(&argv[1], ctx);
+        if (v.impl != 0) {
+            if (v.impl->type == 3) {
+                end = v.impl->i;
+                if (end < 0) end = 0;
+                if (end > len) end = len;
+            } else {
+                end = (v.impl->type == 7) ? 0 : len;
+            }
+        }
+    }
+    if (end < start) {
+        int t = end;
+        end = start;
+        start = t;
+    }
+    int span = end - start;
+    u16 *buf = (u16 *)PSJS_Malloc(span * 2 + 2);
+    if (buf != 0) {
+        for (int i = 0; i < span; i++) {
+            buf[i] = str[start + i];
+        }
+        buf[span] = 0;
+    }
+    {
+        psjsstring out(buf);
+        ret = PSJSValueImpl::NewFromPool(ctx, out);
+    }
+    if (buf != 0) PSJS_Free(buf);
+    return 1;
+}
 
 extern "C" int func_0002E390(PSJSContext *ctx, PSJSValue *self, int, int, int, PSJSValue *ret) {
     psjsstring s = self->ToString();
