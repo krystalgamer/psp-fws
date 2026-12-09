@@ -877,9 +877,42 @@ void func_0001C6D8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0xC) = sce_paf_private_memalign(0x10, 0xB400);
 }
 
+#if FW_VERSION == 100
+extern "C" void _ZN3paf12MiconPointee7ReleaseEv(void *);
+struct MiconPtr_1C788 {
+    void *p;
+    ~MiconPtr_1C788() { if (p) _ZN3paf12MiconPointee7ReleaseEv(p); }
+};
+struct Obj_1C788 {
+    s32 f0;
+    void *f4;
+    void *f8;
+    void *fC;
+    s32 f10;
+    s32 f14;
+    paf::SurfaceRCPtr<paf::Surface> s18;
+    paf::SurfaceRCPtr<paf::Surface> s1C;
+    paf::SurfaceRCPtr<paf::Surface> s20;
+    MiconPtr_1C788 m24;
+    MiconPtr_1C788 m28;
+    __attribute__((always_inline)) ~Obj_1C788() {
+        func_0001CA20((s32)this);
+        if (f4) sce_paf_private_free(f4);
+        if (f8) sce_paf_private_free(f8);
+        if (fC) sce_paf_private_free(fC);
+    }
+};
+extern "C" void func_0001C788(Obj_1C788 *self) {
+    self->~Obj_1C788();
+}
+M2C_UNK func_0001C8D4(s32 arg0) {
+    ((Obj_1C788 *)arg0)->~Obj_1C788();
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0001C788);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0001C8D4);
+#endif
 
 void VmMainC0::Reset() {
     s32 i;
