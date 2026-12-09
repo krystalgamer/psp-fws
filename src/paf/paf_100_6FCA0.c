@@ -1648,7 +1648,39 @@ extern "C" s32 func_000CD2B0(void *a0_, void *a1) {
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_00073E44);
+struct VecIter_CD56C {
+    paf::PhEvent *p;
+    VecIter_CD56C() {}
+    VecIter_CD56C(paf::PhEvent *q) : p(q) {}
+    VecIter_CD56C(const VecIter_CD56C &o) : p(o.p) {}
+    ~VecIter_CD56C() {}
+    s32 operator-(const VecIter_CD56C &o) const { return p - o.p; }
+    VecIter_CD56C operator+(s32 n) const { return VecIter_CD56C(p + n); }
+    VecIter_CD56C add(s32 n) const { VecIter_CD56C t = *this; t.p += n; return VecIter_CD56C(t); }
+};
+struct Vec_CD56C {
+    paf::PhEvent *d;
+    s32 n;
+    s32 cap;
+    s32 size() const { return n; }
+    paf::PhEvent &operator[](int i) { return d[i]; }
+    VecIter_CD56C begin() const { return VecIter_CD56C(d); }
+};
+extern "C" VecIter_CD56C func_000CD6C0(Vec_CD56C *v, const VecIter_CD56C &pos, const paf::PhEvent &val);
+static inline VecIter_CD56C insert_73E44(Vec_CD56C *v, VecIter_CD56C pos, const paf::PhEvent &val) {
+    return func_000CD6C0(v, pos, val);
+}
+struct Obj_73E44 {
+    s32 f0;
+    Vec_CD56C vec;
+};
+extern "C" bool func_00073E44(Obj_73E44 *self, const paf::PhEvent *val, s32 idx) {
+    if (val == 0 || idx < 0 || idx >= self->vec.size()) {
+        return false;
+    }
+    insert_73E44(&self->vec, self->vec.begin().add(idx), *val);
+    return true;
+}
 
 extern "C" void func_000CD8B8(s32, s32);
 
@@ -1685,23 +1717,6 @@ void func_000CD538(struct Unk_func_000CD538_0 *arg0, s32 arg1) {
         func_000CD96C((s32) arg0, arg1);
     }
 }
-
-struct VecIter_CD56C {
-    paf::PhEvent *p;
-    VecIter_CD56C() {}
-    VecIter_CD56C(paf::PhEvent *q) : p(q) {}
-    VecIter_CD56C(const VecIter_CD56C &o) : p(o.p) {}
-    ~VecIter_CD56C() {}
-    s32 operator-(const VecIter_CD56C &o) const { return p - o.p; }
-    VecIter_CD56C operator+(s32 n) const { return VecIter_CD56C(p + n); }
-};
-struct Vec_CD56C {
-    paf::PhEvent *d;
-    s32 n;
-    s32 cap;
-    paf::PhEvent &operator[](int i) { return d[i]; }
-    VecIter_CD56C begin() const { return VecIter_CD56C(d); }
-};
 
 extern "C" VecIter_CD56C func_000CD56C(Vec_CD56C *a, const VecIter_CD56C &first, const VecIter_CD56C &last) {
     typedef paf::PhEvent T;
