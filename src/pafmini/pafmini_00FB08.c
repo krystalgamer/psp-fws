@@ -1916,7 +1916,64 @@ extern "C" s32 func_00014A58(Obj_14A58 *self, const psjsname &name, PSJSValue *o
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00014A58);
 #endif
 
+#if FW_VERSION == 100
+struct Lock_14ABC {
+    s32 s;
+    Lock_14ABC() { s = sceKernelSuspendDispatchThread(); }
+    ~Lock_14ABC() { sceKernelResumeDispatchThread(s); }
+};
+struct CtxTbl_14ABC {
+    u8 pad00[0x144];
+    s32 sym144;
+    u8 pad148[0x20];
+    s32 sym168;
+};
+struct Obj_14ABC {
+    u8 pad00[0x18];
+    const PSJSContext *ctx;
+    s32 f1C;
+    CtxTbl_14ABC *tbl20;
+    u8 pad24[4];
+    PSJSValue cb28;
+    PSJSValue cb2C;
+};
+struct Self_1533C;
+struct Val_1533C;
+extern "C" void func_00014560(Self_1533C *, void **, Val_1533C *);
+extern "C" void func_00014D28(int *, int *, char *);
+extern "C" void func_00014D74(int *, int *, char *);
+extern "C" void func_00014ABC(Obj_14ABC *self, const psjsname &name, const PSJSValue &val) {
+    CtxTbl_14ABC *t = self->tbl20;
+    s32 k = *(const s32 *)&name;
+    if (k == t->sym144) {
+        self->cb28.Assign(*self->ctx, val.impl);
+        Lock_14ABC lk;
+        paf::PhWidget *w = *(paf::PhWidget **)func_0000ED54(self->f1C);
+        if (w != 0) {
+            if (val.IsClass(PSJS_ClassType_ScriptFunc()) || val.IsClass(PSJS_ClassType_NativeFunc())) {
+                w->SetCallBack(0x80001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00014D28, self->tbl20);
+            } else {
+                w->SetCallBack(0x80001, 0, 0);
+            }
+        }
+    } else if (__builtin_expect(k == t->sym168, 1)) {
+        self->cb2C.Assign(*self->ctx, val.impl);
+        Lock_14ABC lk;
+        paf::PhWidget *w = *(paf::PhWidget **)func_0000ED54(self->f1C);
+        if (w != 0) {
+            if (val.IsClass(PSJS_ClassType_ScriptFunc()) || val.IsClass(PSJS_ClassType_NativeFunc())) {
+                w->SetCallBack(0x80003, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00014D74, self->tbl20);
+            } else {
+                w->SetCallBack(0x80003, 0, 0);
+            }
+        }
+    } else {
+        func_00014560((Self_1533C *)self, (void **)&name, (Val_1533C *)&val);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00014ABC);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_00014C50(char *p, int *n) {
@@ -2556,7 +2613,47 @@ INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00017098);
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_000171E4);
 #endif
 
+#if FW_VERSION == 100
+struct Lk_17314 {
+    s32 s;
+    Lk_17314(s32 x) : s(x) {}
+    ~Lk_17314() { sceKernelResumeDispatchThread(s); }
+};
+struct Obj_17314 {
+    u8 pad00[0x1C];
+    s32 f1C;
+};
+static inline Obj_17314 *cast_17314(PSJSObject *o) {
+    if (__builtin_expect(o->IsSubClass((const u16 *)&D_000FDF38) != 0, 1)) return (Obj_17314 *)o;
+    return 0;
+}
+extern "C" int func_00017314(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+    if (argc > 0) {
+        Obj_17314 *o1 = (Obj_17314 *)self.GetObject();
+        PSJSObject *raw = argv[0].GetObject();
+        if (raw != 0) {
+            Obj_17314 *o2 = cast_17314(raw);
+            if (o2 != 0) {
+                s32 t0 = sceKernelSuspendDispatchThread();
+                s32 k = o1->f1C;
+                Lk_17314 lk(t0);
+                paf::PhWidget *w1 = *(paf::PhWidget **)func_0000ED54(k);
+                paf::PhWidget *w2 = *(paf::PhWidget **)func_0000ED54(o2->f1C);
+                if ((w1 != 0) & (w2 != 0)) {
+                    vec4 z1, z2;
+                    z1.x = 0.0f; z1.y = 0.0f; z1.z = 0.0f; z1.w = 0.0f;
+                    z2.x = 0.0f; z2.y = 0.0f; z2.z = 0.0f; z2.w = 0.0f;
+                    w1->LookAt(w2, z1, 0, z2);
+                }
+            }
+        }
+    }
+    ret = self;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00017314);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00017440(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
