@@ -6,20 +6,60 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_100_49EB8", func_00049EB8);
-
-INCLUDE_ASM("nonmatchings/paf_100_49EB8", func_00049F68);
-
 struct Dim2_4A074 {
     s32 w;
     s32 h;
+    Dim2_4A074() {}
+    Dim2_4A074(s32 w_, s32 h_) : w(w_), h(h_) {}
+    Dim2_4A074 &operator+=(const Dim2_4A074 &o) { w += o.w; h += o.h; return *this; }
+    Dim2_4A074 &operator/=(const s32 &d) { w /= d; h /= d; return *this; }
 };
+struct Rect_49F68 {
+    Dim2_4A074 pos;
+    Dim2_4A074 size;
+};
+struct Obj_49EB8 {
+    Dim2_4A074 ext;
+    u8 pad08[8];
+    Rect_49F68 rect;
+    u8 pad20[0x20];
+    s32 mode;
+};
+extern "C" Dim2_4A074 func_00049EB8(Obj_49EB8 *self, s32 level) {
+    if (self->mode == 1) {
+        Dim2_4A074 sz = self->ext;
+        for (s32 i = 0; i < level; i++) {
+            s32 two = 2;
+            sz += Dim2_4A074(1, 1);
+            sz /= two;
+        }
+        return sz;
+    }
+    return self->ext;
+}
+
+extern "C" Rect_49F68 func_00049F68(Obj_49EB8 *self, s32 level) {
+    if (self->mode == 1) {
+        Rect_49F68 r = self->rect;
+        for (s32 i = 0; i < level; i++) {
+            s32 two = 2;
+            Dim2_4A074 o1(1, 1);
+            r.pos += o1;
+            r.pos /= two;
+            Dim2_4A074 o2(1, 1);
+            r.size += o2;
+            r.size /= two;
+        }
+        return r;
+    }
+    return self->rect;
+}
+
 extern "C" s32 func_00049E60(s32);
-extern "C" Dim2_4A074 func_00049EB8(void *, s32);
 
 extern "C" s32 func_0004A074(u8 *self, s32 a1) {
     s32 bpp = func_00049E60(*(s32 *)(self + 0x38));
-    Dim2_4A074 d = func_00049EB8(self, a1);
+    Dim2_4A074 d = func_00049EB8((Obj_49EB8 *)self, a1);
     s32 bytes = (bpp * d.w + 7) / 8;
     s32 align = *(u16 *)(self + 0x48);
     return ((bytes + align - 1) / align) * align;
