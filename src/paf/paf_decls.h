@@ -8237,7 +8237,11 @@ void func_0002CD54(u32 arg0);
 void func_0002CD70(void* arg0);
 s32 func_0002CD8C(s32 arg0, s32 arg1);
 s32 func_0002CD94(s32 arg0, s32 arg1);
+#if FW_VERSION == 100
+void func_0002CD9C(s32, s32, M2C_UNK, s32);
+#else
 M2C_UNK func_0002CD9C(s32, s32, M2C_UNK, s32);
+#endif
 s32 *func_0002CE98(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_0002CED0(s32 arg0, s32 *arg1);
 s32 func_0002CF30(M2C_UNK, M2C_UNK);

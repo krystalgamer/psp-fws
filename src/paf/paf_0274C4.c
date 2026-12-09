@@ -3430,7 +3430,57 @@ s32 func_0002CD94(s32 arg0, s32 arg1) {
     return arg1;
 }
 
+#if FW_VERSION == 100
+struct psjsname_impl_2CD9C {
+    s32 refcount;
+    s32 len;
+    u16 *str;
+    void *table;
+};
+struct Node_2CD9C {
+    u8 pad[0x0C];
+    psjsname_impl_2CD9C *val;
+};
+struct Iter_2CD9C {
+    Node_2CD9C *node;
+    s32 pad[3];
+    ~Iter_2CD9C() { node = 0; }
+};
+extern "C" void func_0002C93C(psjsname_impl_2CD9C *, s32, const u16 *, s32);
+extern "C" s32 func_0002CF00(s32, s32 *);
+void func_0002CD9C(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3) {
+    psjsname_impl_2CD9C **self = (psjsname_impl_2CD9C **)arg0;
+    const u16 *str = (const u16 *)arg2;
+    if (str == 0 || *str == 0) {
+        *self = 0;
+        return;
+    }
+    Node_2CD9C *it[4];
+    it[0] = ((Iter_2CD9C (*)(s32, const u16 **))func_0002CE98)(arg1, &str).node;
+    if (it[0] != 0) {
+        psjsname_impl_2CD9C *impl = it[0]->val;
+        *self = impl;
+        impl->refcount++;
+        return;
+    }
+    psjsname_impl_2CD9C *impl = ((psjsname_impl_2CD9C *(*)(s32))func_0002CCAC)(0x10);
+    func_0002C93C(impl, arg1, str, arg3);
+    *self = impl;
+    if (impl != 0) {
+        impl->refcount++;
+        u16 *key = impl->str;
+        if (key != 0) {
+            u16 *k = key;
+            *(psjsname_impl_2CD9C **)func_0002CF00(arg1, (s32 *)&k) = *self;
+        } else {
+            ((psjsname_impl *)impl)->DecRef();
+            *self = 0;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002CD9C);
+#endif
 
 s32 *func_0002CE98(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     *arg0 = func_0002CF30(arg1, arg2);

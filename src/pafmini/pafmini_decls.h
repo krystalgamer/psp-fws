@@ -6389,7 +6389,11 @@ void func_0002A078(s32 arg0);
 void func_0002A094(s32 arg0);
 s32 func_0002A0B0(s32 arg0, s32 arg1);
 s32 func_0002A0B8(s32 arg0, s32 arg1);
+#if FW_VERSION == 100
+void func_0002A0C0(s32, s32, s32, s32);
+#else
 s32 func_0002A0C0(s32, s32, s32, s32);
+#endif
 void *func_0002A298(void *, const char *);
 s32 func_0002A8E0(s32 arg0, s32 arg1);
 s32 func_0002A8F4(s32 arg0, s32 arg1);
