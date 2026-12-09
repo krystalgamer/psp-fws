@@ -4,7 +4,8 @@
 /* libpng 1.2.6 (August 15, 2004), pngread.c; see lib/pngconf.h for the build configuration. */
 #include "include_asm.h"
 #include "lib/names_100.h"
-#define PAFMINI_SONY_INSERT \
-    INCLUDE_ASM("nonmatchings/pafmini_100_pngread", func_00042134); \
-    INCLUDE_ASM("nonmatchings/pafmini_100_pngread", sce_png_read);
+#define PNG_SONY_READ_FN func_00042134
+#define PNG_SONY_DEC2 func_000EBFCC
+#define PNG_SONY_DEC4 func_000EC304
+#define PNG_SONY_DEC4_FAST func_000EC124
 #include "lib/pngread.c"

@@ -550,6 +550,65 @@ png_start_read_image(png_structp png_ptr)
 #define PNG_SONY_STR_LABEL "D_000FFE90"
 #endif
 extern const char png_str_000FFE90[] __asm__(PNG_SONY_STR_LABEL);
+#ifdef PNG_SONY_READ_FN
+extern int PNG_SONY_DEC2(void *, void *, int, int, int, int);
+extern int PNG_SONY_DEC4(void *, void *, int, int, int, int);
+extern int PNG_SONY_DEC4_FAST(void *, void *, int, int, int);
+
+int PNG_SONY_READ_FN(png_structp png_ptr, void *dst, int w, int h, int stride)
+{
+   png_byte chunk_length[4];
+   while (png_ptr->idat_size == 0)
+   {
+      png_crc_finish(png_ptr, 0);
+      png_read_data(png_ptr, chunk_length, 4);
+      png_ptr->idat_size = png_get_uint_31(png_ptr, chunk_length);
+      png_reset_crc(png_ptr);
+      png_crc_read(png_ptr, png_ptr->chunk_name, 4);
+      if (png_memcmp(png_ptr->chunk_name, png_IDAT, 4))
+         png_error(png_ptr, png_str_000FFE90);
+   }
+   png_byte buf[png_ptr->idat_size];
+   int ret;
+   png_crc_read(png_ptr, buf, png_ptr->idat_size);
+   if (png_ptr->bit_depth == 4)
+   {
+      ret = PNG_SONY_DEC4(dst, buf, w, h, stride, 0);
+   }
+   else if (png_ptr->bit_depth == 2)
+   {
+      ret = PNG_SONY_DEC2(dst, buf, w, h, stride, 0);
+   }
+   else
+   {
+      ret = -1;
+   }
+   return ret;
+}
+
+int sce_png_read(png_structp png_ptr, void *dst, int w, int h, int stride)
+{
+   png_byte chunk_length[4];
+   while (png_ptr->idat_size == 0)
+   {
+      png_crc_finish(png_ptr, 0);
+      png_read_data(png_ptr, chunk_length, 4);
+      png_ptr->idat_size = png_get_uint_31(png_ptr, chunk_length);
+      png_reset_crc(png_ptr);
+      png_crc_read(png_ptr, png_ptr->chunk_name, 4);
+      if (png_memcmp(png_ptr->chunk_name, png_IDAT, 4))
+         png_error(png_ptr, png_str_000FFE90);
+   }
+   png_byte buf[png_ptr->idat_size];
+   int ret = -1;
+   png_crc_read(png_ptr, buf, png_ptr->idat_size);
+   if (png_ptr->bit_depth == 4)
+   {
+      ret = PNG_SONY_DEC4_FAST(dst, buf, w, h, stride);
+   }
+   return ret;
+}
+#endif
 #ifdef PAFMINI_SONY_INSERT
 PAFMINI_SONY_INSERT
 #endif
