@@ -108,7 +108,91 @@ _Bool func_0015D428( SceGimPicture *picture, const void *buf, int size, int inde
  return 1 ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_load_tm2", func_00119458);
+void func_00119458( void *dst, const void *src, int width, int height, int type )
+{
+    unsigned char *d = (unsigned char *)dst;
+    const unsigned char *s = (const unsigned char *)src;
+    switch ( type ) {
+        case 0:
+            break;
+        case 1: {
+            int pitch = ( width * 2 + 15 ) & ~15;
+            int x, y;
+            for ( y = 0; y < height; y++ ) {
+                unsigned char *dp = d;
+                for ( x = 0; x < width; x++ ) {
+                    dp[0] = s[0];
+                    dp[1] = s[1];
+                    dp += 2;
+                    s += 2;
+                }
+                d += pitch;
+            }
+            break;
+        }
+        case 2: {
+            int pitch = ( width * 4 + 15 ) & ~15;
+            int x, y;
+            for ( y = 0; y < height; y++ ) {
+                unsigned char *dp = d;
+                for ( x = 0; x < width; x++ ) {
+                    dp[0] = s[0];
+                    dp[1] = s[1];
+                    dp[2] = s[2];
+                    dp[3] = 255;
+                    dp += 4;
+                    s += 3;
+                }
+                d += pitch;
+            }
+            break;
+        }
+        case 3: {
+            int pitch = ( width * 4 + 15 ) & ~15;
+            int x, y;
+            for ( y = 0; y < height; y++ ) {
+                unsigned char *dp = d;
+                for ( x = 0; x < width; x++ ) {
+                    int a = ( s[3] * 255 ) / 128;
+                    if ( a > 255 ) a = 255;
+                    dp[0] = s[0];
+                    dp[1] = s[1];
+                    dp[2] = s[2];
+                    dp[3] = a;
+                    dp += 4;
+                    s += 4;
+                }
+                d += pitch;
+            }
+            break;
+        }
+        case 4: {
+            int pitch, x, y;
+            width = ( width + 1 ) / 2;
+            pitch = ( width + 15 ) & ~15;
+            for ( y = 0; y < height; y++ ) {
+                unsigned char *dp = d;
+                for ( x = 0; x < width; x++ ) {
+                    *dp++ = *s++;
+                }
+                d += pitch;
+            }
+            break;
+        }
+        case 5: {
+            int pitch = ( width + 15 ) & ~15;
+            int x, y;
+            for ( y = 0; y < height; y++ ) {
+                unsigned char *dp = d;
+                for ( x = 0; x < width; x++ ) {
+                    *dp++ = *s++;
+                }
+                d += pitch;
+            }
+            break;
+        }
+    }
+}
 
 void func_0015D88C( void *clut, int format, int width )
 {
