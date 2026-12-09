@@ -9904,7 +9904,11 @@ extern void func_0003E294(void *, void *, void *);
 extern void func_000D666C(s32);
 extern s32 func_000D6090(void);
 extern s16 func_000D65B0(s32);
+#if FW_VERSION == 100
+extern void func_000CFFD8(s16, s16);
+#else
 extern void func_000CFFD8(s32, s32);
+#endif
 extern s16 func_000D6518(s32);
 extern void func_000D4A24(s32);
 extern s32 func_000DAA94(u16);
