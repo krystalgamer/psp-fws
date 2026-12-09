@@ -56,7 +56,27 @@ s32 func_0000140C(SceMSstorDev *dev, s32 size, u8 *buf) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msstor_0015A0", func_000047C8);
+s32 func_000047C8(SceMSstorDev *dev, void *buf) {
+    s32 retry = 3;
+    s32 ret;
+
+    do {
+        ret = func_000077C4(sceMScmSendTPC(dev->hc, 2, 0x200, -1));
+        if (ret != 0) {
+            break;
+        }
+        ret = func_000077C4(sceMScmReadDataPIO(dev->hc, buf, 0x200, 1000000));
+        if (ret != 0) {
+            if (ret == -3) {
+                continue;
+            }
+            break;
+        }
+        ret = func_000019C8(dev, 1, 1);
+        break;
+    } while (retry-- != 0);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201
