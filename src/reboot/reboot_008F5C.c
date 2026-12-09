@@ -1429,7 +1429,52 @@ ret0:
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000AFCC);
 #endif
 
+#if FW_VERSION == 100
+s32 func_0000B148(s32 a0, s32 a1, s32 a2) {
+    SceIoIob *iob = (SceIoIob *)a0;
+    const char *path = (const char *)a1;
+    SceIoStat *stat = (SceIoStat *)a2;
+    UFatUnit *unit = NULL;
+    UFatNode *node;
+    s32 ret;
+
+    if (stat == NULL) {
+        return 0x80010016;
+    }
+    ret = iob2unit_dopen(iob, &unit);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = func_00009D98(&node, unit, path, 0);
+    if (ret < 0) {
+        return ret;
+    }
+    func_0000C244(unit, (const u8 *)&node->dirent, stat);
+    if (node != NULL) {
+        void *owner = node->unit;
+        void *next = node->next;
+        void **prev = (void **)node->prev;
+        void **prev2;
+        ((UFatUnit *)owner)->nodeCount--;
+        if (next != NULL) {
+            ((void ***)next)[1] = prev;
+        } else {
+            D_00017348 = prev;
+        }
+        prev2 = (void **)node->prev;
+        if (prev2 != NULL) {
+            *prev2 = next;
+        } else {
+            D_00017344 = next;
+        }
+        *(void **)node = D_0001734C;
+        D_0001734C = node;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000B148);
+#endif
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000B284);
 

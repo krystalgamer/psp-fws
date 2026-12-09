@@ -4653,7 +4653,52 @@ ret0:
 INCLUDE_ASM("nonmatchings/lfatfs", func_00004398);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00004510(s32 a0, s32 a1, s32 a2) {
+    SceIoIob *iob = (SceIoIob *)a0;
+    const char *path = (const char *)a1;
+    SceIoStat *stat = (SceIoStat *)a2;
+    UFatUnit *unit = NULL;
+    UFatNode *node;
+    s32 ret;
+
+    if (stat == NULL) {
+        return 0x80010016;
+    }
+    ret = iob2unit_dopen(iob, &unit);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = node_attach(&node, unit, path, 0);
+    if (ret < 0) {
+        return ret;
+    }
+    func_000061A8(unit, (const u8 *)&node->dirent, stat);
+    if (node != NULL) {
+        void *owner = node->unit;
+        void *next = node->next;
+        void **prev = (void **)node->prev;
+        void **prev2;
+        ((UFatUnit *)owner)->nodeCount--;
+        if (next != NULL) {
+            ((void ***)next)[1] = prev;
+        } else {
+            D_0000D610 = prev;
+        }
+        prev2 = (void **)node->prev;
+        if (prev2 != NULL) {
+            *prev2 = next;
+        } else {
+            D_0000D60C = next;
+        }
+        *(void **)node = D_0000D614;
+        D_0000D614 = node;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", func_00004510);
+#endif
 
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000464C);
 
