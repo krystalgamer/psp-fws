@@ -2073,7 +2073,49 @@ s32 func_00005768(s32 fd, s32 arg1, s32 arg2, s32 arg3) {
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00006F90);
 #endif
 
+#if FW_VERSION == 100
+s32 sceMgrMSMount(void) {
+    s32 *info = (s32 *)&g_mgrMsCtrl.info;
+    s32 ret;
+    s32 fd;
+
+    ret = func_00006030();
+    if (ret < 0) {
+        return ret;
+    }
+    fd = g_mgrMsCtrl.fd;
+    ret = func_00006884(fd, 1);
+    if (ret >= 0 && (*info & 8)) {
+        ret = fd;
+    } else {
+        s32 newFd;
+        *info = 0;
+        func_00005B88();
+        ret = func_00004358((MgrMsInfo *)info);
+        newFd = ret;
+        if (ret < 0) {
+            goto fail;
+        }
+        if (*info & 0x10) {
+            ret = func_0000A070(ret, (u64 *)((u8 *)info + 0x3C));
+            if (ret < 0) {
+                goto fail;
+            }
+            *info |= 8;
+        }
+        g_mgrMsCtrl.fd = newFd;
+        ret = newFd;
+    }
+    if (ret < 0) {
+fail:
+        func_00005B88();
+    }
+    func_0000608C();
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mgr_seed", sceMgrMSMount);
+#endif
 
 INCLUDE_ASM("nonmatchings/mgr_seed", sceMgrMSAuth);
 
