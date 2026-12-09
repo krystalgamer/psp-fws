@@ -863,7 +863,58 @@ INCLUDE_ASM("nonmatchings/usbstor", func_00001EFC);
 INCLUDE_ASM("nonmatchings/usbstor", func_00001E4C);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION == 100
+typedef struct { u8 d[0x14]; } UsbDevDesc20;
+typedef struct { u32 w0; u16 maxPkt; u16 w1; u32 w2[2]; } UsbEp16;
+typedef struct { UsbEp16 ep[3]; } UsbEndpDesc48b;
+typedef struct { u32 w[3]; UsbEndpDesc48b *ptr; u32 w2[8]; } UsbEndpDesc48;
+typedef struct { UsbEndpDesc48 *ptr; u32 w[2]; } UsbInterfDesc12;
+typedef struct { u32 w[3]; UsbInterfDesc12 *ptr; u32 w2[2]; } UsbConfDesc24;
+typedef struct {
+    UsbConfDesc24 *conf;
+    UsbInterfDesc12 *interf;
+    UsbEndpDesc48 *endp;
+    UsbEndpDesc48b *ep;
+} UsbDescSet;
+
+extern const UsbDevDesc20 D_00002860;
+extern const UsbConfDesc24 D_00002874;
+extern const UsbInterfDesc12 D_0000288C;
+extern const UsbEndpDesc48 D_00002898;
+extern const UsbEndpDesc48b D_000028C8;
+
+void *func_00001E5C(s32 speed, u8 *devDesc, UsbDescSet *set, u8 *buf) {
+    u8 *p = buf;
+    set->conf = (UsbConfDesc24 *)p;
+    p += sizeof(UsbConfDesc24);
+    set->interf = (UsbInterfDesc12 *)p;
+    p += sizeof(UsbInterfDesc12);
+    set->endp = (UsbEndpDesc48 *)p;
+    p += sizeof(UsbEndpDesc48);
+    set->ep = (UsbEndpDesc48b *)p;
+    p += sizeof(UsbEndpDesc48b);
+
+    __builtin_memcpy(devDesc, &D_00002860, sizeof(UsbDevDesc20));
+    __builtin_memcpy(set->conf, &D_00002874, sizeof(UsbConfDesc24));
+    __builtin_memcpy(set->interf, &D_0000288C, sizeof(UsbInterfDesc12));
+    __builtin_memcpy(set->endp, &D_00002898, sizeof(UsbEndpDesc48));
+    __builtin_memcpy(set->ep, &D_000028C8, sizeof(UsbEndpDesc48b));
+
+    set->conf->ptr = set->interf;
+    set->interf->ptr = set->endp;
+    set->endp->ptr = set->ep;
+    if (speed == 2) {
+        set->ep->ep[0].maxPkt = 0x200;
+        set->ep->ep[1].maxPkt = 0x200;
+        devDesc[7] = 0x40;
+    } else {
+        set->ep->ep[0].maxPkt = 0x40;
+        set->ep->ep[1].maxPkt = 0x40;
+        devDesc[7] = 0x40;
+    }
+    return p;
+}
+#elif FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/usbstor", func_00001E5C);
 #endif
 
