@@ -28,7 +28,7 @@ enum uio_rw { UIO_READ, UIO_WRITE };
 struct uio {
     struct iovec *uio_iov;  /* 0x00 */
     s32 uio_iovcnt;         /* 0x04 */
-    s32 uio_offset;         /* 0x08 */
+    long uio_offset;        /* 0x08 */
     s32 uio_resid;          /* 0x0C */
     enum uio_rw uio_rw;     /* 0x10 */
 };
