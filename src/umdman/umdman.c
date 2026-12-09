@@ -2225,7 +2225,85 @@ s32 func_00004BB4(s32 cmd, SceUmdDrive *drive, void *param) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_00004C0C(s32 cmd, SceUmdDrive *drive, void *param) {
+    s32 ret;
+
+    switch (cmd) {
+    case 0x03:
+        ret = func_000025A0(drive, *(u32 *)param);
+        if (ret != 0) {
+            return ret;
+        }
+        return 0;
+    case 0x12:
+        ret = func_00002654(drive, param);
+        if (ret != 0) {
+            return ret;
+        }
+        return 0;
+    case 0x23:
+        ret = func_000024E4(drive, *(u32 *)param);
+        if (ret != 0) {
+            return ret;
+        }
+        return 0;
+    case 0x25:
+        ret = func_00002D00(cmd, drive);
+        if (ret != 0) {
+            return ret;
+        }
+        return 0;
+    case 0x28:
+    case 0xAD:
+        ret = func_000054FC(cmd, drive, param);
+        if (ret != 0) {
+            return ret;
+        }
+        return 0;
+    case 0x46:
+        ret = func_00002724(drive, param);
+        if (ret != 0) {
+            return ret;
+        }
+        return 0;
+    case 0x4A:
+        ret = func_00002800(drive, param);
+        if (ret != 0) {
+            return ret;
+        }
+        return 0;
+    case 0x5A:
+        ret = func_000029AC(drive, param);
+        if (ret != 0) {
+            return ret;
+        }
+        return 0;
+    case 0xBD:
+        ret = func_0000242C(drive, *(u32 *)param);
+        if (ret != 0) {
+            return ret;
+        }
+        return 0;
+    case 0xF0:
+    case 0xF2:
+    case 0xF4:
+    case 0xF5:
+    case 0xF9:
+    case 0xFA:
+    case 0xFC:
+        ret = sceUmdManLPNCreateCmd(cmd, drive, param);
+        if (ret != 0) {
+            return ret;
+        }
+        return 0;
+    default:
+        return 0x8021101D;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman", func_00004C0C);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
@@ -10434,7 +10512,80 @@ INCLUDE_ASM("nonmatchings/umdman", func_000090B8);
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION >= 151
+#if FW_VERSION == 100
+s32 sceUmdManGetPowerStat(s32 id) {
+    SceUmdEventCmd cmd;
+    u8 buf[0x10];
+    SceUmdDrive *drive;
+    u8 stat;
+
+    if ((u32)id >= 2) {
+        return 0x80010013;
+    }
+    drive = sceUmdManGetUmdDrive(id);
+    cmd.unk3 = 1;
+    cmd.unk2 = 4;
+    cmd.len = 8;
+    for (;;) {
+        if (sceUmdExecGetEventStatusCmd(drive, (u16 *)&cmd, buf) == 0) {
+            break;
+        }
+        sceKernelDelayThread(30);
+        sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+    }
+    stat = buf[5];
+    if (sceKernelDipswAll() & 0x10000) {
+        switch (stat) {
+        case 1:
+            *(u32 *)&drive->pad4[0] = 1;
+            break;
+        case 2:
+            *(u32 *)&drive->pad4[0] = 8;
+            break;
+        case 3:
+            *(u32 *)&drive->pad4[0] = 0x40;
+            break;
+        case 4:
+            *(u32 *)&drive->pad4[0] = 0x100;
+            break;
+        default:
+            return 0x80010016;
+        }
+    } else {
+        switch (stat) {
+        case 1:
+            *(u32 *)&drive->pad4[0] = 1;
+            break;
+        case 2:
+        case 6:
+            *(u32 *)&drive->pad4[0] = 8;
+            break;
+        case 3:
+        case 9:
+        case 10:
+            *(u32 *)&drive->pad4[0] = 0x40;
+            break;
+        case 4:
+            *(u32 *)&drive->pad4[0] = 0x100;
+            break;
+        case 5:
+            *(u32 *)&drive->pad4[0] = 2;
+            break;
+        case 7:
+            *(u32 *)&drive->pad4[0] = 0x10;
+            break;
+        case 8:
+            *(u32 *)&drive->pad4[0] = 0x20;
+            break;
+        default:
+            return 0x80010016;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManGetPowerStat);
+#endif
 
 #if FW_VERSION == 100
 s32 sceUmdManChangePowerMode(SceUmdDrive *drive, s32 mode) {
