@@ -1853,7 +1853,61 @@ INCLUDE_RODATA("nonmatchings/paf_0274C4", D_0016FEB8);
 
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_0016FEDC);
 
+#if FW_VERSION == 100
+struct IntObj_29B34 {
+    u8 pad[0x1C];
+    s32 val;
+};
+
+extern "C" int func_00029B34(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+    if (!self.IsClass((const unsigned short *)&D_0016FE80)) {
+        ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)5, "Int.prototype.toString()");
+        return 0;
+    }
+    int radix = 10;
+    if (argc > 0) {
+        radix = argv[0].ToInt32();
+        if (radix < 2 || radix > 36) {
+            radix = 10;
+        }
+    }
+    IntObj_29B34 *obj = (IntObj_29B34 *)self.GetObject();
+    s32 v = obj->val;
+    int neg = 0;
+    if (v < 0) {
+        v = -v;
+        neg = 1;
+    }
+    u16 buf[34];
+    int pos = 33;
+    buf[pos] = 0;
+    if (v == 0) {
+        pos--;
+        buf[pos] = '0';
+    } else {
+        do {
+            pos--;
+            int d = v % radix;
+            v /= radix;
+            if (d < 10) {
+                buf[pos] = d + '0';
+            } else {
+                buf[pos] = d + ('a' - 10);
+            }
+            if (v == 0) break;
+        } while (pos > 0);
+    }
+    if (neg) {
+        pos--;
+        buf[pos] = '-';
+    }
+    psjsstring s(&buf[pos]);
+    ret = PSJSValueImpl::NewFromPool(ctx, s);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00029B34);
+#endif
 
 #if FW_VERSION == 100
 extern "C" PSJSValue func_000294FC(PSJSObject *, int);
