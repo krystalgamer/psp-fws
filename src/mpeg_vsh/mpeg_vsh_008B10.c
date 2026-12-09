@@ -621,8 +621,66 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006E74);
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006F48);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION == 100
+u32 func_00007118(const char *s, const char **endptr, u32 base) {
+    u32 acc = 0;
+    char c;
+    u32 d;
+
+    if (s == NULL) {
+        return 0;
+    }
+    while (func_00007398(*s) & 8) {
+        s++;
+    }
+    if (base - 2 >= 35) {
+        base = 0;
+    }
+    if (base == 0) {
+        base = 10;
+    }
+    if (*s == '0') {
+        s++;
+        switch (*s) {
+            case 'X':
+            case 'x':
+                s++;
+                base = 16;
+                break;
+            case 'B':
+            case 'b':
+                s++;
+                base = 2;
+                break;
+        }
+    } else if (func_00007340(*s) == 'O') {
+        s++;
+        base = 8;
+    }
+    for (;;) {
+        c = *s++;
+        if (func_00007398(c) & 4) {
+            d = c - '0';
+        } else if (func_00007398(c) & 3) {
+            d = func_0000736C(c) - 'W';
+        } else {
+            d = 9999999;
+        }
+        if (d >= base) {
+            break;
+        }
+        acc *= base;
+        acc += d;
+    }
+    if (endptr != NULL) {
+        *endptr = s - 1;
+    }
+    return acc;
+}
+#elif FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00007118);
+#endif
+#if FW_VERSION < 152
 
 char *func_000072A0(char *arg0, const char *arg1) {
     u8 *var_a1;
