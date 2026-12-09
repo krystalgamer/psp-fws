@@ -1153,7 +1153,27 @@ s32 func_0003D8D4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+struct Str_3D928 {
+    void *buf;
+    s32 len;
+    s32 pad[4];
+    Str_3D928() : buf(&D_001ABCF0), len(0) {}
+    ~Str_3D928() { ((void (*)(void *))func_00001DB4)(this); }
+};
+struct Obj_3D928 {
+    s32 unk0;
+    char *unk4;
+    s32 unk8;
+    char *unkC;
+};
+extern "C" s32 func_0003D928(Obj_3D928 *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    Str_3D928 tmp;
+    return func_0003D2A0(a1, a2, a3, (s32)self->unkC, &tmp, 0, 0, (s32)self->unk4, self->unk8, a5, a6);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D928);
+#endif
 
 Class_001270A0::Class_001270A0(s32 arg1, s32 arg2) {
     this->unk4 = arg1;
