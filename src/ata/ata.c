@@ -354,7 +354,101 @@ s32 sceAtaWaitBusBusy1(void) {
 INCLUDE_ASM("nonmatchings/ata", sceAtaWaitBusBusy1);
 #endif
 
+#if FW_VERSION == 100
+static inline s32 callAtaCb(void) {
+    SceAtaCallBack *cb = &D_000046A8;
+    s32 r;
+    u32 gp;
+
+    if (D_000046A8.func != NULL) {
+        gp = pspSetGp(cb->gp);
+        r = D_000046A8.func();
+        pspSetGp(gp);
+        if (r != 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+s32 sceAtaWaitBusBusy2(void) {
+    s32 i = 0;
+    u8 status;
+
+    do {
+        status = ATA_STATUS;
+        if ((s8)status >= 0) {
+            return 0;
+        }
+        if (status & 1) {
+            return 0x8021100F;
+        }
+        if (sceAtaIsNormalDriveStat(0) == 0) {
+            if (sceAtaGetIntrFlag() != 2 && sceAtaGetIntrFlag() != 0x10 && sceAtaGetIntrFlag() != 0x20) {
+                if (!callAtaCb()) {
+                    return 0x80210003;
+                }
+            }
+            if (func_00001134(0) == 0) {
+                return 0x80211009;
+            }
+        } else {
+            if (sceAtaGetIntrFlag() == 1) {
+                return 0x80211009;
+            }
+            if (sceAtaGetIntrFlag() == 4) {
+                sceAtaSetIntrFlag(0);
+                return 0x80211009;
+            }
+        }
+        switch (i / 16) {
+        case 0:
+        case 1:
+            sceKernelDelayThread(10);
+            break;
+        case 2:
+            sceKernelDelayThread(50);
+            break;
+        case 3:
+        case 5:
+            sceKernelDelayThread(10000);
+            break;
+        case 4:
+            sceKernelDelayThread(30000);
+            break;
+        case 6:
+            sceKernelDelayThread(20000);
+            break;
+        case 7:
+            sceKernelDelayThread(50000);
+            break;
+        case 8:
+            sceKernelDelayThread(80000);
+            break;
+        case 9:
+        case 10:
+            sceKernelDelayThread(100000);
+            break;
+        case 11:
+            sceKernelDelayThread(200000);
+            break;
+        case 12:
+            sceKernelDelayThread(500000);
+            break;
+        case 13:
+            sceKernelDelayThread(800000);
+            break;
+        default:
+            sceKernelDelayThread(100000);
+            break;
+        }
+        i++;
+    } while (i < 200);
+    return ATA_ETIMEDOUT;
+}
+#else
 INCLUDE_ASM("nonmatchings/ata", sceAtaWaitBusBusy2);
+#endif
 
 INCLUDE_ASM("nonmatchings/ata", sceAtaSelectDevice);
 
