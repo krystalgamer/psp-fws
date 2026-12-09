@@ -2706,7 +2706,40 @@ extern "C" s32 func_0007009C(char *o, bool b) {
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0007009C);
 #endif
 
+#if FW_VERSION == 100
+vec4 clamp4(const vec4 &, float, float);
+struct Child_700F4 {
+    void **vt;
+    inline void setColor(const vec4 &v) {
+        ((void (*)(void *, const vec4 &))vt[0x50 / 4])(this, v);
+    }
+};
+struct Obj_700F4 {
+    u8 pad00[0x210];
+    vec4 v210;
+    u8 pad220[0x110];
+    s32 f330;
+    u8 pad334[0x98];
+    Child_700F4 *a3CC[4];
+    Child_700F4 *a3DC[6];
+    Child_700F4 *w3F4;
+};
+extern "C" void func_000700F4(Obj_700F4 *self, const vec4 &v) {
+    self->v210 = clamp4(v, 0.0f, 1.0f);
+    if (self->f330 != 0) {
+        for (int i = 0; i < 4; i++) {
+            self->a3CC[i]->setColor(v);
+        }
+        for (int i = 0; i < 6; i++) {
+            self->a3DC[i]->setColor(v);
+        }
+        self->w3F4->setColor(v);
+    }
+}
+extern const u32 k_vthdr_105260[2] = { 0, 0 };
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000700F4);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_00105268);
 
