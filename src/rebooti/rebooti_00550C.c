@@ -1186,7 +1186,30 @@ s32 func_0000AEF0(UFatUnit *unit, s32 cluster) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern u8 D_000150B8[256];
+
+void func_0000AF7C(const u8 *sfn, u8 *dst) {
+    u32 ch = sfn[0];
+    s32 i;
+
+    if (ch != 0 && ch != 0xE5) {
+        *dst++ = D_000150B8[(ch == 5) ? 0xE5 : ch];
+        for (i = 1; sfn[i] != ' ' && i < 8; i++) {
+            *dst++ = D_000150B8[sfn[i]];
+        }
+        if (sfn[8] != ' ') {
+            *dst++ = '.';
+            for (i = 0; sfn[i + 8] != ' ' && i < 3; i++) {
+                *dst++ = D_000150B8[sfn[i + 8]];
+            }
+        }
+    }
+    *dst = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000AF7C);
+#endif
 
 #if FW_VERSION == 100
 static inline void fat_date_to_psp(ScePspDateTime *dt, u32 date, u32 time, u32 tenth) {

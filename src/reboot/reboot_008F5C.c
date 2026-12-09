@@ -1246,7 +1246,26 @@ s32 func_0000C0B4(UFatUnit *unit, s32 cluster) {
 }
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000AD20);
+extern u8 D_00014B38[256];
+
+void func_0000AD20(const u8 *sfn, u8 *dst) {
+    u32 ch = sfn[0];
+    s32 i;
+
+    if (ch != 0 && ch != 0xE5) {
+        *dst++ = D_00014B38[(ch == 5) ? 0xE5 : ch];
+        for (i = 1; sfn[i] != ' ' && i < 8; i++) {
+            *dst++ = D_00014B38[sfn[i]];
+        }
+        if (sfn[8] != ' ') {
+            *dst++ = '.';
+            for (i = 0; sfn[i + 8] != ' ' && i < 3; i++) {
+                *dst++ = D_00014B38[sfn[i + 8]];
+            }
+        }
+    }
+    *dst = 0;
+}
 #else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000C140);
 #endif
