@@ -1173,6 +1173,61 @@ s32 func_0000371C(void) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/atacmd", func_000046C0);
+#elif FW_VERSION == 100
+s32 sceAta_driver_BE07B3A7(u8 *sense) {
+    u8 key = sense[2] & 0xF;
+    u8 asc = sense[0xC];
+    u8 ascq = sense[0xD];
+
+    if (key == 6) {
+        if (asc == 0x28 || asc == 0x29) {
+            return 0x80211024;
+        }
+        if (asc == 0x2A) {
+            return 0x80211025;
+        }
+        if (asc == 0x5E) {
+            return 0x80211026;
+        }
+        return 0x80211006;
+    } else if (key == 5) {
+        if (asc == 0x21 && ascq == 0) {
+            return 0x80210002;
+        }
+    } else if (key == 2) {
+        if (asc == 4) {
+            return 0x80210001;
+        }
+        if (asc == 0x3A) {
+            if (ascq == 2) {
+                return 0x802110A0;
+            }
+            return 0x802110A1;
+        }
+    } else if (key == 4) {
+        if (asc == 0x3E) {
+            return 0xC0210005;
+        }
+    } else if (key == 9) {
+        if (asc == 5) {
+            return 0x80210001;
+        }
+        if (asc == 6 || ascq == 0) {
+            return 0x802110B2;
+        }
+        if (asc == 7) {
+            if (ascq == 3) {
+                return 0x80210002;
+            }
+            if (ascq == 0 || ascq == 2 || ascq == 4) {
+                return 0xC0210004;
+            }
+        }
+    } else if (key == 0) {
+        return 0;
+    }
+    return 0x80211006;
+}
 #else
 INCLUDE_ASM("nonmatchings/atacmd", sceAta_driver_BE07B3A7);
 #endif

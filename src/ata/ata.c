@@ -207,7 +207,50 @@ INCLUDE_ASM("nonmatchings/ata", func_0000025C);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/ata", func_00000280);
+s32 func_00000280(void) {
+    s32 i, j;
+    s32 ret;
+
+    for (i = 0; i < 2; i++) {
+        D_00004200[i].driveId = -1;
+        D_00004200[i].protocol = -1;
+        D_00004200[i].semaId = -1;
+        D_00004200[i].evfId = -1;
+        D_00004200[i].byteLimit = -1;
+        D_00004200[i].cmd = NULL;
+        D_00004200[i].unk20 = NULL;
+        D_00004200[i].unk8 = 0;
+        D_00004200[i].driveStat = 0;
+        D_00004200[i].state = 0;
+        ret = sceKernelCreateSema("SceAtaDevice", 0, 1, 1, NULL);
+        if (ret < 0) {
+            for (j = 0; j < 2; j++) {
+                if (D_00004200[j].semaId >= 0) {
+                    sceKernelDeleteSema(D_00004200[j].semaId);
+                }
+                if (D_00004200[j].evfId >= 0) {
+                    sceKernelDeleteEventFlag(D_00004200[j].evfId);
+                }
+            }
+            return ret;
+        }
+        D_00004200[i].semaId = ret;
+        ret = sceKernelCreateEventFlag("SceAtaDevice", 0x200, 0xFFFF, NULL);
+        if (ret < 0) {
+            for (j = 0; j < 2; j++) {
+                if (D_00004200[j].semaId >= 0) {
+                    sceKernelDeleteSema(D_00004200[j].semaId);
+                }
+                if (D_00004200[j].evfId >= 0) {
+                    sceKernelDeleteEventFlag(D_00004200[j].evfId);
+                }
+            }
+            return ret;
+        }
+        D_00004200[i].evfId = ret;
+    }
+    return 0;
+}
 
 SceAtaDrive *sceAtaGetAtaDrive(u32 id) {
     if (id < 2) {
