@@ -4408,7 +4408,116 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000D244);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_00003F94(s32 a0, s32 a1) {
+    SceIoIob *iob = (SceIoIob *)a0;
+    const char *path = (const char *)a1;
+    u8 ent[0x20];
+    u32 tmp[2];
+    UFatNode *node = NULL;
+    UFatUnit *unit;
+    const char *p;
+    s32 ret;
+
+    ret = iob2unit_v100(iob, &unit);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = node_attach(&node, unit, path, 0);
+    if (ret < 0) {
+        return ret;
+    }
+    if (!(node->dirent.attr & 0x10)) {
+        ret = 0x80010014;
+        goto detach;
+    }
+    p = strrchr(path, '/');
+    if (p != NULL) {
+        p++;
+    } else {
+        p = strrchr(path, ':');
+        if (p != NULL) {
+            p++;
+        } else {
+            p = path;
+        }
+    }
+    if (strcmp(".", p) == 0 || strcmp("..", p) == 0) {
+        ret = 0x80010016;
+        goto detach;
+    }
+next:
+    ret = func_0000168C((s32)node, (s32)ent, 0x20, 1);
+    if (ret < 0) {
+        goto detach;
+    }
+    if ((u32)ret >= 0x20) {
+        if (ent[0] == 0xE5) {
+            goto next;
+        }
+        if (ent[0] != 0) {
+            if (ent[0xB] & 8) {
+                goto next;
+            }
+            ret = 0x8001005A;
+            if (!(ent[0xB] & 0x10)) {
+                goto detach;
+            }
+            if (bcmp(".          ", ent, 11) == 0) {
+                goto next;
+            }
+            if (bcmp("..         ", ent, 11) == 0) {
+                goto next;
+            }
+            goto detach;
+        }
+    }
+    ret = func_00006DFC(node);
+    if (ret < 0) {
+        goto detach;
+    }
+    ret = func_00006008(unit, node->startCluster);
+    if (ret < 0) {
+        goto detach;
+    }
+    ret = 0;
+detach:
+    if (node != NULL) {
+        void *owner = node->unit;
+        void *next = node->next;
+        void **prev = (void **)node->prev;
+        void **prev2;
+        ((UFatUnit *)owner)->nodeCount--;
+        if (next != NULL) {
+            ((void ***)next)[1] = prev;
+        } else {
+            D_0000D610 = prev;
+        }
+        prev2 = (void **)node->prev;
+        if (prev2 != NULL) {
+            *prev2 = next;
+        } else {
+            D_0000D60C = next;
+        }
+        *(void **)node = D_0000D614;
+        D_0000D614 = node;
+    }
+    {
+        s32 r = func_00005DC0(unit);
+        if (r < 0) {
+            return r;
+        }
+    }
+    if (unit->fsInfoSector != 0) {
+        tmp[0] = unit->freeCount;
+        tmp[1] = unit->nextFree;
+        func_000031E8(unit, (unit->fsInfoSector << unit->sectorShift) + 0x1E8, tmp, 8);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", func_00003F94);
+#endif
 
 #if FW_VERSION == 100
 extern s32 D_0000D604;
@@ -7167,7 +7276,92 @@ s32 SegmentAddFreeBlock(LFlashSegment *seg, s32 pbn) {
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+s32 SegmentGetFreeBlock(LFlashSegment *seg);
+s32 SegmentSetLPEntry(LFlashSegment *seg, u32 lbn, u32 pbn);
+
+static inline s32 WritePhysicalPageExtraOnly(LFlashDev *dev, u32 page, void *extra) {
+    s32 ret;
+
+    sceNandLock(1);
+    ret = sceNandWritePagesRawExtra(page + (dev->pagesPerBlock << 6), NULL, extra, 1);
+    sceNandUnlock();
+    if (ret < 0) {
+        Kprintf("lflash.c:%s:sceNand|Write!|Page failed 0x%x\n", "WritePhysicalPageExtraOnly", ret);
+        return ret;
+    }
+    return 0;
+}
+
+static inline s32 WritePhysicalBlock(LFlashDev *dev, u32 ppn) {
+    s32 ret;
+
+    sceNandLock(1);
+    ret = sceNandWriteBlockWithVerify(ppn + (dev->pagesPerBlock << 6), dev->blockBuf, dev->spareBuf);
+    sceNandUnlock();
+    if (ret > 0) {
+        ret = 0;
+    }
+    return ret;
+}
+
+s32 func_00008C9C(s32 a0) {
+    LFlashDev *dev = (LFlashDev *)a0;
+    u8 extra[0x10];
+    LFlashSegment *seg;
+    u32 segIdx;
+    u32 newPbn;
+    s32 ret;
+
+    if (dev->cacheLbn != 0xFFFF) {
+        u16 oldPbn = dev->cachePbn;
+        s32 res;
+        func_00009F94(extra);
+        extra[0xA] &= ~0x10;
+        res = WritePhysicalPageExtraOnly(dev, oldPbn * dev->pagesPerBlock, extra);
+        if (res < 0) {
+            Kprintf("lflash.c:%s:WritePhysicalPageExtraOnly failed 0x%08x\n", "UpdatingPhysicalBlock", res);
+        }
+        segIdx = dev->cachePbn / 496;
+        seg = (segIdx < dev->nSegments) ? &dev->segments[segIdx] : NULL;
+        for (;;) {
+            u16 lbn;
+            u32 ppn;
+            u8 *sp;
+
+            newPbn = SegmentGetFreeBlock(seg);
+            if (newPbn == 0xFFFF) {
+                return 0x80270001;
+            }
+            sceNandLock(1);
+            ret = sceNandEraseBlock(newPbn * dev->pagesPerBlock + (dev->pagesPerBlock << 6));
+            sceNandUnlock();
+            if (ret < 0) {
+                continue;
+            }
+            lbn = dev->cacheLbn;
+            ppn = newPbn * dev->pagesPerBlock;
+            ((u8 *)dev->spareBuf)[0xA] |= 0x80;
+            ((u8 *)dev->spareBuf)[0xA] |= 0x60;
+            ((u8 *)dev->spareBuf)[0xA] |= 0x10;
+            ((u8 *)dev->spareBuf)[0xB] = 0xFF;
+            sp = dev->spareBuf;
+            sp[2] = lbn >> 8;
+            sp[3] = lbn;
+            if (WritePhysicalBlock(dev, ppn) >= 0) {
+                break;
+            }
+        }
+        SegmentSetLPEntry(seg, dev->cacheLbn, newPbn);
+        EraseAndFreeBlock(dev, seg, dev->cachePbn);
+    }
+    dev->cacheLbn = 0xFFFF;
+    dev->cachePbn = 0xFFFF;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", func_00008C9C);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
