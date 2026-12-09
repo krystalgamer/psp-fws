@@ -1,9 +1,12 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
 /* cflags: -O2 -ffunction-sections */
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#define func_0004A5A4 _decl_func_0004A5A4
 #include "pafmini_decls.h"
+#undef func_0004A5A4
 
 #if FW_VERSION == 100
 extern "C" int g_49D40(unsigned char *p, int k, unsigned char *out) __asm__("func_00049D40");
@@ -207,5 +210,39 @@ extern "C" s32 dI7(char *p) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_0004A5A4);
+extern "C" s32 sce_paf_private_wcscmp(const u16 *, const u16 *);
+
+struct WStr_4A5A4 {
+    u16 *p;
+    bool operator==(const WStr_4A5A4 &o) const {
+        return *p == *o.p && sce_paf_private_wcscmp(p, o.p) == 0;
+    }
+    bool operator!=(const WStr_4A5A4 &o) const {
+        return !(*this == o);
+    }
+};
+
+struct Obj_4A5A4 {
+    u8 pad0[0x34];
+    WStr_4A5A4 str;
+    u8 pad38[0x120];
+    s32 f158;
+    u8 pad15C[0x28];
+    u32 flags;
+    u8 pad188[0x4];
+    s32 sema;
+};
+
+extern "C" s32 func_0004A5A4(Obj_4A5A4 *self, WStr_4A5A4 *str) {
+    sceKernelWaitSema(self->sema, 1, 0);
+    if (self->str != *str) {
+        ((void (*)(WStr_4A5A4 *, WStr_4A5A4 *))func_000481B0)(&self->str, str);
+        self->f158 = 0;
+        self->flags &= ~0x20;
+        func_000494B8(self, 0);
+    }
+    sceKernelSignalSema(self->sema, 1);
+    ((void (*)(Obj_4A5A4 *))func_0004C4D8)(self);
+    return 0;
+}
 #endif

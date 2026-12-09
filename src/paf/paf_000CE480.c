@@ -1,7 +1,10 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
 /* cflags[100]: -O2 -fno-exceptions -fno-rtti -fpermissive -fno-merge-constants */
 #include "common.h"
+#define func_000CECE4 _decl_func_000CECE4
 #include "paf_decls.h"
+#undef func_000CECE4
 
 struct N88 { N88 *a; N88 *b; };
 struct Nd { Nd *a; Nd *b; s32 v; };
@@ -205,5 +208,39 @@ s32 hCEC8C(char *o) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_000CE480", func_000CECE4);
+extern "C" s32 sce_paf_private_wcscmp(const u16 *, const u16 *);
+
+struct WStr_CECE4 {
+    u16 *p;
+    bool operator==(const WStr_CECE4 &o) const {
+        return *p == *o.p && sce_paf_private_wcscmp(p, o.p) == 0;
+    }
+    bool operator!=(const WStr_CECE4 &o) const {
+        return !(*this == o);
+    }
+};
+
+struct Obj_CECE4 {
+    u8 pad0[0x34];
+    WStr_CECE4 str;
+    u8 pad38[0x120];
+    s32 f158;
+    u8 pad15C[0x28];
+    u32 flags;
+    u8 pad188[0x4];
+    s32 sema;
+};
+
+extern "C" s32 func_000CECE4(Obj_CECE4 *self, WStr_CECE4 *str) {
+    sceKernelWaitSema(self->sema, 1, 0);
+    if (self->str != *str) {
+        ((void (*)(WStr_CECE4 *, WStr_CECE4 *))func_000CC8B0)(&self->str, str);
+        self->f158 = 0;
+        self->flags &= ~0x20;
+        ((void (*)(Obj_CECE4 *, s32))func_000CDBF8)(self, 0);
+    }
+    sceKernelSignalSema(self->sema, 1);
+    ((void (*)(Obj_CECE4 *))func_000D0C18)(self);
+    return 0;
+}
 #endif
