@@ -2,9 +2,80 @@
 #include "common.h"
 #include "pafmini_decls.h"
 
+#if FW_VERSION == 100
+struct Slot_18 {
+    void *ptr;
+    s32 size;
+    Slot_18() : ptr(0), size(0) {}
+};
+
+struct Pt_18 {
+    s32 x;
+    s32 y;
+    Pt_18(s32 x_ = 0, s32 y_ = 0) : x(x_), y(y_) {}
+    bool operator==(const Pt_18 &o) const { return x == o.x && y == o.y; }
+};
+
+struct Buf_18 {
+    Slot_18 *slots;
+    void *heap;
+    Pt_18 sz;
+    bool allocated;
+    bool cleared;
+};
+
+extern "C" s32 func_00018D50(Unk_func_00018D50_0 *, s32);
+extern "C" s32 func_00018DF0(Buf_18 *);
+extern "C" s32 func_00018F1C(Buf_18 *);
+
+extern "C" Buf_18 *func_000189B4(Buf_18 *self, Buf_18 *other) {
+    if (self == other) return self;
+    func_00018F1C(self);
+    if (self->slots != 0) {
+        delete[] self->slots;
+    }
+    self->slots = new Slot_18[other->sz.x * other->sz.y];
+    self->sz = other->sz;
+    self->heap = other->heap;
+    self->cleared = true;
+    for (s32 i = 0; i < other->sz.x * other->sz.y; i++) {
+        Slot_18 *dst = (Slot_18 *)func_00018D50((Unk_func_00018D50_0 *)self, i);
+        Slot_18 *src = (Slot_18 *)func_00018D50((Unk_func_00018D50_0 *)other, i);
+        dst->ptr = 0;
+        dst->size = src->size;
+    }
+    if (!other->cleared) {
+        func_00018DF0(self);
+        for (s32 i = 0; i < other->sz.x * other->sz.y; i++) {
+            Slot_18 *dst = (Slot_18 *)func_00018D50((Unk_func_00018D50_0 *)self, i);
+            Slot_18 *src = (Slot_18 *)func_00018D50((Unk_func_00018D50_0 *)other, i);
+            sce_paf_private_memcpy(dst->ptr, src->ptr, src->size);
+        }
+    }
+    return self;
+}
+
+extern "C" s32 func_00018B5C(Buf_18 *self, s32 w, s32 h) {
+    if (self->slots != 0 || (w == 0 && h != 0) || (w != 0 && h == 0)) return 0;
+    self->sz.x = w;
+    self->sz.y = h;
+    self->cleared = true;
+    self->allocated = false;
+    Pt_18 zero(0, 0);
+    if (self->sz == zero) return 1;
+    self->slots = new Slot_18[self->sz.x * self->sz.y];
+    for (s32 i = 0; i < self->sz.x * self->sz.y; i++) {
+        Slot_18 *s = (Slot_18 *)func_00018D50((Unk_func_00018D50_0 *)self, i);
+        s->size = 0;
+        s->ptr = 0;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0189B4", func_000189B4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0189B4", func_00018B5C);
+#endif
 
 #if FW_VERSION == 100
 struct P18D84 { s32 x; s32 y; };
@@ -77,6 +148,55 @@ extern "C" s32 func_00018D84(char *arg0, P18D84 *arg1) {
 INCLUDE_ASM("nonmatchings/pafmini_0189B4", func_00018D84);
 
 #endif
+#if FW_VERSION == 100
+extern "C" s32 func_00018DF0(Buf_18 *self) {
+    if (!self->cleared) return 0;
+    if (self->sz.x * self->sz.y == 0) return 1;
+    s32 i;
+    for (i = 0; i < self->sz.x * self->sz.y; i++) {
+        Slot_18 *s = (Slot_18 *)func_00018D50((Unk_func_00018D50_0 *)self, i);
+        void *p = Heap_Alloc(self->heap, 0, s->size);
+        s->ptr = p;
+        if (p == 0) break;
+    }
+    if (i != self->sz.x * self->sz.y) {
+        for (s32 j = 0; j < i; j++) {
+            Slot_18 *s = (Slot_18 *)func_00018D50((Unk_func_00018D50_0 *)self, j);
+            Heap_Free(self->heap, 0, s->ptr);
+            s->ptr = 0;
+        }
+        self->cleared = true;
+        self->allocated = false;
+        return 0;
+    }
+    self->allocated = true;
+    self->cleared = false;
+    return 1;
+}
+
+extern "C" s32 func_00018F1C(Buf_18 *self) {
+    if (self->cleared) return 1;
+    s32 i;
+    if (self->allocated) {
+        for (i = 0; i < self->sz.x * self->sz.y; i++) {
+            Slot_18 *s = (Slot_18 *)func_00018D50((Unk_func_00018D50_0 *)self, i);
+            Heap_Free(self->heap, 0, s->ptr);
+            s->size = 0;
+            s->ptr = 0;
+        }
+    } else {
+        for (i = 0; i < self->sz.x * self->sz.y; i++) {
+            Slot_18 *s = (Slot_18 *)func_00018D50((Unk_func_00018D50_0 *)self, i);
+            s->size = 0;
+            s->ptr = 0;
+        }
+    }
+    self->cleared = true;
+    self->allocated = false;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0189B4", func_00018DF0);
 
 INCLUDE_ASM("nonmatchings/pafmini_0189B4", func_00018F1C);
+#endif
