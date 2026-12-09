@@ -367,7 +367,88 @@ kill:
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000D338);
 #endif
 
+#if FW_VERSION == 100
+struct WStr_D48C {
+    u16 *buf;
+    s32 len;
+    s32 unk8;
+    WStr_D48C(const VAlloc &a = VAlloc()) : buf((u16 *)&PRX_ZERO), len(0) {}
+    WStr_D48C(const u16 *t, const VAlloc &a = VAlloc()) : buf((u16 *)&PRX_ZERO), len(0) {
+        ((VWStr *)this)->Assign(t);
+    }
+    WStr_D48C(const WStr_D48C &o) : buf((u16 *)&PRX_ZERO), len(0) {
+        *(VWStr *)this = *(const VWStr *)&o;
+    }
+    ~WStr_D48C() { ((Str_000015CC *)this)->~Str_000015CC(); }
+    WStr_D48C &operator+=(const WStr_D48C &o) {
+        return *(WStr_D48C *)&((VWStr *)this)->Append(o.buf, o.len);
+    }
+};
+static inline WStr_D48C operator+(const u16 *lhs, const WStr_D48C &rhs) {
+    WStr_D48C t(lhs);
+    return t += rhs;
+}
+struct VObj_D48C {
+    void **vt;
+    inline s32 v24() { return ((s32 (*)(void *))vt[0x24 / 4])(this); }
+};
+struct XmList_D48C {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual s32 setText(const WStr_D48C &, s32);
+    u8 pad[0x32C];
+    s32 f330;
+    u8 pad2[8];
+    s32 f33C;
+    inline s32 getIdx() const { return f330 ? f33C : -1; }
+};
+struct Ctx_D48C {
+    u8 pad0[0x1C];
+    VObj_D48C *f1C;
+    Class_00025348 *f20;
+    u8 pad24[4];
+    void *f28;
+    u8 pad2C[0xC];
+    XmList_D48C *f38;
+    u8 pad3C[0x14];
+    u8 b50;
+};
+extern "C" void _ZN3vsh20FormatFileSizeStringEPwij(u16 *, s32, u32);
+extern "C" M2C_UNK D_0001FA84[];
+extern "C" u16 D_0001FAA4[];
+
+extern "C" void func_0000D48C(s32, s32 arg1, s32 size) {
+    Ctx_D48C *ctx = (Ctx_D48C *)arg1;
+    Class_00025348 *mgr = ctx->f20;
+    s32 idx = ctx->f38->getIdx();
+    Elem_D338 *e = (Elem_D338 *)func_00016C7C(mgr, idx);
+    Data_D338 *d = e->f1C;
+    if (d->f10 != 1) return;
+    if (ctx->b50 != 0 && d->bA30 != 0 && ctx->b50 < d->bA30) return;
+    s32 v = ctx->f1C->v24();
+    WStr_D48C str;
+    s32 info = func_00008F18(ctx->f28, e->f10);
+    s32 lbl = scePaf_BB3CBD19(v, D_0001FA84, -1);
+    func_00014428((const paf::DateTime *)info, lbl, (VWStr *)&str);
+    if (size != 0) {
+        u16 buf[0x100];
+        _ZN3vsh20FormatFileSizeStringEPwij(buf, 0x100, size);
+        str += (D_0001FAA4 + WStr_D48C(buf));
+    }
+    ctx->f38->setText(str, (e->f10 << 16) | 5);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000D48C);
+#endif
 
 void func_0000D674(paf::View *view, paf::PhWidget *widget, s32 idx) {
     widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
@@ -389,7 +470,27 @@ void func_0000D88C(paf::View *view, paf::PhWidget *widget, s32 idx) {
     widget->SetTexture(view->GetTexture(D_0001FB0C), (idx << 16) | 0xE);
 }
 
+#if FW_VERSION == 100
+extern "C" char D_0001FB20[];
+extern "C" char D_0001FB28[];
+extern "C" char D_0001FB30[];
+
+void func_0000DAA4(paf::View *view, paf::PhWidget *widget, s32 idx, void *p) {
+    paf::SurfaceRCPtr<paf::Surface> &tex = *(paf::SurfaceRCPtr<paf::Surface> *)p;
+    if (tex.ptr == 0) {
+        tex = view->GetTexture(D_0001FB30).ptr;
+    }
+    widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
+    widget->SetStyle(idx << 16, 0x19, 3);
+    widget->SetTexture(tex, idx << 16);
+    widget->SetStyle((idx << 16) | 7, 0x19, 3);
+    widget->SetTexture(view->GetTexture(D_0001FB20), (idx << 16) | 7);
+    widget->SetStyle((idx << 16) | 0xE, 0x19, 3);
+    widget->SetTexture(view->GetTexture(D_0001FB28), (idx << 16) | 0xE);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000DAA4);
+#endif
 
 #if FW_VERSION == 100
 extern const char D_0001FB44[];
