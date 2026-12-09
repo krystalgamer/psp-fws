@@ -19,7 +19,50 @@ s32 func_00168A04(struct Unk_func_00168A04_0 *arg0) {
 INCLUDE_ASM("nonmatchings/paf_168A04", func_00168A28);
 #endif
 
+#if FW_VERSION == 100
+struct MpegPsmf {
+    s32 status;
+    u32 unk04;
+    u32 unk08;
+    s32 curStream;
+    u8 *base;
+    u32 unk14;
+    u32 unk18;
+    u8 *epMap;
+    u8 *curEntry;
+    u8 *curData;
+};
+
+extern "C" s32 func_00168B34(void *, s32);
+
+extern "C" s32 func_00168A88(MpegPsmf *self, s32 a1, s32 a2) {
+    s32 ret = 0;
+    s32 idx;
+
+    if ((self->status & 0xE) != 0xE) {
+        ret = 0x80615001;
+        goto end;
+    }
+    if ((u32)(self->status >> 4) >= 3U) {
+        ret = 0x80615004;
+    } else {
+        idx = func_00168BAC(self, a1, a2);
+        if (idx >= 0) {
+            ret = func_00168B34(self, idx);
+        }
+    }
+    if (ret == 0) {
+        self->status |= 1;
+        self->curStream = idx;
+    } else {
+        self->status = (self->status >> 1) << 1;
+    }
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_168A04", func_00168A88);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_168A04", func_00168B34);
 
