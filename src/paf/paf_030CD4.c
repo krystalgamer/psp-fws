@@ -8,11 +8,76 @@
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/paf_030CD4", func_00033468);
 
+#if FW_VERSION == 100
+struct PSJSObjV_33A88 {
+    void **vtable;
+    u8 pad04[0x14];
+    const PSJSContext *ctx;
+};
+
+extern "C" int _Z21PSJS_InternalExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_(const PSJSContext &, const PSJSValue &, PSJSValue &, int, PSJSValue *, PSJSValue *);
+
+extern "C" PSJSValue func_00033A88(const PSJSValue *self) {
+    const PSJSContext *ctx = ((PSJSObjV_33A88 *)self->impl->obj)->ctx;
+    PSJSValue fn;
+    fn.impl = 0;
+    if (self->GetAttr(*ctx, *(const psjsname *)(*(const char **)ctx + 0xC8), &fn)) {
+        PSJSValue res;
+        res.impl = 0;
+        PSJSValue thisVal(*self);
+        if (_Z21PSJS_InternalExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_(*ctx, fn, thisVal, 0, 0, &res) == 0) {
+            if (res.impl->type != 9 || res.impl->obj != self->impl->obj) {
+                return res;
+            }
+        }
+    }
+    if (self->GetAttr(*ctx, *(const psjsname *)(*(const char **)ctx + 0xCC), &fn)) {
+        PSJSValue res;
+        res.impl = 0;
+        PSJSValue thisVal(*self);
+        if (_Z21PSJS_InternalExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_(*ctx, fn, thisVal, 0, 0, &res) == 0) {
+            if (res.impl->type != 9 || res.impl->obj != self->impl->obj) {
+                return res;
+            }
+        }
+    }
+    return ((PSJSValue (*)(PSJSObject *, int))((PSJSObjV_33A88 *)self->impl->obj)->vtable[5])(self->impl->obj, 1);
+}
+
+extern "C" PSJSValue func_00033CF8(const PSJSValue *self) {
+    const PSJSContext *ctx = ((PSJSObjV_33A88 *)self->impl->obj)->ctx;
+    PSJSValue ret;
+    ret.impl = 0;
+    PSJSValue fn;
+    fn.impl = 0;
+    if (self->GetAttr(*ctx, *(const psjsname *)(*(const char **)ctx + 0xCC), &fn)) {
+        PSJSValue thisVal(*self);
+        if (_Z21PSJS_InternalExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_(*ctx, fn, thisVal, 0, 0, &ret) == 0) {
+            if (ret.impl->type != 9 || ret.impl->obj != self->impl->obj) {
+                return ret;
+            }
+        }
+    }
+    if (self->GetAttr(*ctx, *(const psjsname *)(*(const char **)ctx + 0xC8), &fn)) {
+        PSJSValue thisVal(*self);
+        if (_Z21PSJS_InternalExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_(*ctx, fn, thisVal, 0, 0, &ret) == 0) {
+            if (ret.impl->type != 9 || ret.impl->obj != self->impl->obj) {
+                return ret;
+            }
+        }
+    }
+    ret = ((PSJSValue (*)(PSJSObject *, int))((PSJSObjV_33A88 *)self->impl->obj)->vtable[5])(self->impl->obj, 0);
+    if (ret.impl->type == 9 && ret.impl->obj == self->impl->obj) {
+        ret = ((PSJSValue (*)(PSJSObject *, int))((PSJSObjV_33A88 *)ret.impl->obj)->vtable[5])(ret.impl->obj, 1);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_030CD4", func_00033A88);
 
 INCLUDE_ASM("nonmatchings/paf_030CD4", func_00033CF8);
+#endif
 
-extern "C" void func_00033CF8(PSJSValue *, const PSJSValue *);
 extern "C" int func_00033468(const PSJSValue *, int *, float *);
 
 int PSJSValue::ToInt32() const {
@@ -31,8 +96,7 @@ int PSJSValue::ToInt32() const {
         return 0;
     }
     case 9: {
-        PSJSValue t;
-        func_00033CF8(&t, this);
+        PSJSValue t = func_00033CF8(this);
         int r = t.ToInt32();
         return r;
     }
@@ -56,8 +120,7 @@ unsigned int PSJSValue::ToUint32() const {
         return 0;
     }
     case 9: {
-        PSJSValue t;
-        func_00033CF8(&t, this);
+        PSJSValue t = func_00033CF8(this);
         unsigned r = t.ToUint32();
         return r;
     }
@@ -81,8 +144,7 @@ extern "C" unsigned short func_00034170(const PSJSValue *self) {
         return 0;
     }
     case 9: {
-        PSJSValue t;
-        func_00033CF8(&t, self);
+        PSJSValue t = func_00033CF8(self);
         unsigned short r = func_00034170(&t);
         return r;
     }
@@ -106,8 +168,7 @@ float PSJSValue::ToFloat() const {
         return 0.0f;
     }
     case 9: {
-        PSJSValue t;
-        func_00033CF8(&t, this);
+        PSJSValue t = func_00033CF8(this);
         float r = t.ToFloat();
         return r;
     }
@@ -196,7 +257,6 @@ INCLUDE_RODATA("nonmatchings/paf_030CD4", D_00170C1C);
 
 extern const unsigned short D_00170C10[];
 extern const unsigned short D_00170C1C[];
-extern "C" void func_00033A88(PSJSValue *, const PSJSValue *);
 psjsstring func_00031C84_s(float) __asm__("func_00031C84");
 psjsstring func_00031CF4_s(unsigned) __asm__("func_00031CF4");
 
@@ -210,8 +270,7 @@ psjsstring PSJSValue::ToString() const {
         case 4: return func_00031C84_s(v->f);
         case 8: return psjsstring(*v->str);
         case 9: {
-            PSJSValue p;
-            func_00033A88(&p, this);
+            PSJSValue p = func_00033A88(this);
             return p.ToString();
         }
         default: t = *(PSJSValueType *)&v->type; break;
@@ -330,8 +389,7 @@ extern "C" PSJSValue func_00032134(const PSJSValue *self, const PSJSContext &ctx
             break;
         }
         case 9: {
-            PSJSValue tmp;
-            func_00033CF8(&tmp, self);
+            PSJSValue tmp = func_00033CF8(self);
             return func_00032134(&tmp, ctx);
         }
         default:
@@ -383,8 +441,7 @@ extern "C" PSJSValue func_00034D44(const PSJSValue *self, const PSJSContext &ctx
             break;
         }
         case 9: {
-            PSJSValue tmp;
-            func_00033CF8(&tmp, self);
+            PSJSValue tmp = func_00033CF8(self);
             return func_00034D44(&tmp, ctx);
         }
         default:
@@ -398,7 +455,15 @@ extern "C" PSJSValue func_00034D44(const PSJSValue *self, const PSJSContext &ctx
 
 
 
+#if FW_VERSION == 100
+extern "C" void func_00032428(PSJSValue *self, const PSJSValue &proto) {
+    if (self->impl != 0 && self->impl->type == 9) {
+        self->impl->obj->proto = proto;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_030CD4", func_00032428);
+#endif
 
 int PSJSValue::IsClass(unsigned short const *cls) const {
     PSJSValueImpl *v = impl;
