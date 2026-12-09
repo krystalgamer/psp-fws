@@ -826,7 +826,127 @@ void func_0000432C(u8 *dst, const u8 *src, s32 n) {
     }
 }
 
+#if FW_VERSION == 100
+s32 func_000047C8(SceMSstorDev *dev, void *buf);
+s32 func_000048D4(SceMSstorDev *dev, void *buf);
+
+s32 func_00004360(SceMSstorDev *dev, s32 srcBlock, s32 dstBlock, s32 startPage, s32 endPage, u8 *extra) {
+    u8 rdExtra[16];
+    u8 wrExtra[16];
+    u8 status;
+    s32 page;
+    u32 errMask;
+    s32 ret;
+    u8 *pageBuf;
+
+    if (srcBlock == dstBlock) {
+        return 0;
+    }
+    if (startPage < 0) {
+        return -1;
+    }
+    if (endPage < startPage) {
+        return -1;
+    }
+    wrExtra[0] = 0xF8;
+    pageBuf = (u8 *)dev + 0x4660;
+    wrExtra[1] = 0xFF;
+    wrExtra[2] = extra[2];
+    wrExtra[3] = extra[3];
+    errMask = 0;
+    page = startPage;
+    do {
+        s32 ok = 3;
+        s32 r;
+        ret = func_000008F0(dev, srcBlock, page, 0x20, NULL, 0);
+        if (ret != 0) {
+            return ret;
+        }
+        r = func_000008B8(dev, 0xAA, 5);
+        ret = func_0000083C(dev, 0x16, 4, rdExtra);
+        if (ret != 0) {
+            return ret;
+        }
+        if (r != 0) {
+            if (r != -6) {
+                return r;
+            }
+            ret = func_0000083C(dev, 3, 1, &status);
+            if (ret != 0) {
+                return ret;
+            }
+            if (status & 0x15) {
+                errMask |= 1 << page;
+                ok = 0;
+            }
+            ret = func_000047C8(dev, pageBuf);
+            if (ret != 0) {
+                return ret;
+            }
+            ret = func_000048D4(dev, pageBuf);
+            if (ret != 0) {
+                return ret;
+            }
+        }
+        if ((rdExtra[0] & 0x60) != 0x60) {
+            if ((rdExtra[0] & 0x60) != 0) {
+                errMask |= 1 << page;
+            }
+            ok = 0;
+        }
+        if (ok != 0) {
+            wrExtra[0] |= 0x60;
+        } else {
+            wrExtra[0] &= 0x9F;
+        }
+        if ((rdExtra[1] & 0x30) != 0x30) {
+            ret = func_000026A8(dev);
+            if (ret != 0) {
+                return ret;
+            }
+            return -1;
+        }
+        ret = func_000008F0(dev, dstBlock, page, 0x20, wrExtra, 1);
+        if (ret != 0) {
+            return ret;
+        }
+        ret = func_000008B8(dev, 0x55, 10);
+        if (ret != 0) {
+            if (ret != -6) {
+                if (ret != -5) {
+                    return ret;
+                }
+                ret = func_000026A8(dev);
+                if (ret != 0) {
+                    return ret;
+                }
+                return -5;
+            }
+            wrExtra[0] = 0x7F;
+            ret = func_0000366C(dev, dstBlock, 0, wrExtra);
+            if (ret != 0) {
+                return ret;
+            }
+            return -10;
+        }
+    } while (page++ < endPage);
+    if (errMask == 0) {
+        return 0;
+    }
+    rdExtra[0] = 0xBF;
+    for (page = startPage; page <= endPage; page++) {
+        if (errMask & (1 << page)) {
+            ret = func_0000366C(dev, srcBlock, page, rdExtra);
+            if (ret != 0) {
+                return ret;
+            }
+        }
+    }
+    return -7;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00004360);
+#endif
 
 s32 func_00004664(SceMSstorDev *dev) {
     SceUID fpl;
