@@ -5224,8 +5224,6 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00006718);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/lfatfs", node_attach);
-
 #if FW_VERSION == 100
 s32 func_00000FF8(UFatUnit *unit, s32 cluster);
 s32 func_00007884(UFatNode *node, s32 dirCluster, const void *name, s32 attr);
@@ -5251,6 +5249,101 @@ static inline UFatNode *node_alloc_inline(UFatUnit *unit, s32 dirCluster) {
     ((void ***)node)[0] = NULL;
     return node;
 }
+
+static inline u32 dir_size_inline(UFatUnit *unit, u32 startClus) {
+    if (startClus != 0) {
+        u32 clus = startClus;
+        s32 count = 0;
+        while ((clus | ~unit->fatMask) < 0xFFFFFFF6U) {
+            clus = func_00000FF8(unit, clus);
+            count++;
+        }
+        return count * unit->clusterSize;
+    } else {
+        return unit->rootEntries << 5;
+    }
+}
+
+static inline s32 get_start_cluster_inline(UFatUnit *unit, const u8 *ent) {
+    s32 clus = (((ent[0x15] << 8) | ent[0x14]) << 16) | ((ent[0x1B] << 8) | ent[0x1A]);
+    if (clus == 0) {
+        return *(s32 *)&unit->pad54[0];
+    }
+    return clus;
+}
+
+s32 node_attach(UFatNode **out, UFatUnit *unit, const char *path, s32 a3) {
+    s32 *outParentCluster = (s32 *)a3;
+    u8 ent[0x20];
+    s32 parentClus = 0;
+    s32 dirOff = 0;
+    s32 lfnOff = 0;
+    s32 isRoot = 0;
+    s32 startClus;
+    s32 ret;
+    UFatNode *node;
+
+    if (strcmp("/", path) != 0) {
+        if (*path++ != '/') {
+            Kprintf("lfatfs.c:%s:pathname failed [%s]\n", "node_attach", path);
+            return 0x80010016;
+        }
+    skip_slash:
+        if (*path == '/') {
+            path++;
+            goto skip_slash;
+        }
+        ret = func_00000000(ent, unit, path, *(s32 *)&unit->pad54[0], &parentClus, &dirOff, &lfnOff);
+        if (ret < 0) {
+            if (outParentCluster != NULL) {
+                *outParentCluster = parentClus;
+            }
+            return ret;
+        }
+        startClus = get_start_cluster_inline(unit, ent);
+    } else {
+        startClus = *(s32 *)&unit->pad54[0];
+        isRoot = 1;
+    }
+    node = node_alloc_inline(unit, startClus);
+    if (node == NULL) {
+        Kprintf("lfatfs.c:%s:Can't allocate node.\n", "node_attach");
+        return 0x80010018;
+    }
+    if (outParentCluster != NULL) {
+        *outParentCluster = parentClus;
+    }
+    *(s32 *)&node->pad44[0] = parentClus;
+    *(s32 *)&node->pad44[4] = dirOff;
+    *(s32 *)&node->pad44[8] = lfnOff;
+    if (!isRoot) {
+        bcopy(ent, &node->dirent, 0x20);
+        if (ent[0xB] & 0x10) {
+            node->size = dir_size_inline(unit, node->startCluster);
+        } else {
+            node->size = (ent[0x1F] << 24) | (ent[0x1E] << 16) | (ent[0x1D] << 8) | ent[0x1C];
+        }
+    } else {
+        u32 sz;
+        u8 *p;
+        memset(&node->dirent, 0x20, 11);
+        node->dirent.attr = 0x10;
+        p = (u8 *)&node->dirent.fileSize;
+        sz = dir_size_inline(unit, node->startCluster);
+        node->size = sz;
+        p[0] = sz;
+        p[1] = sz >> 8;
+        p[2] = sz >> 16;
+        p[3] = sz >> 24;
+    }
+    *out = node;
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/lfatfs", node_attach);
+#endif
+
+#if FW_VERSION == 100
 
 s32 add_direntry(UFatUnit *unit, s32 dirCluster, const void *name, s32 *outCluster, s32 *outOff, s32 attr) {
     UFatNode *node;

@@ -533,7 +533,11 @@ s32 df_remove(SceIoIob *iob, char *name);
 s32 df_rename(SceIoIob *iob, const char *oldname);
 s32 df_rmdir(SceIoIob *iob, char *name);
 s32 disk_read(UFatUnit *unit, void *buf, s32 sector, s32 count);
+#if FW_VERSION == 100
+s32 func_00000000(u8 *ent, UFatUnit *unit, const char *path, s32 startClus, s32 *parentClus, s32 *dirOff, s32 *lfnOff);
+#else
 s32 func_00000000(s32 arg0);
+#endif
 s32 func_00000000_v310(s32 arg0);
 s32 func_00000000_v311(s32 arg0);
 s32 func_00000000_v330(s32 arg0);
