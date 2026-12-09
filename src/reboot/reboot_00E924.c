@@ -892,7 +892,50 @@ INCLUDE_ASM("nonmatchings/reboot_00E924", func_000113DC);
 
 INCLUDE_ASM("nonmatchings/reboot_00E924", func_000115B8);
 
+#if FW_VERSION == 100
+s32 func_00011788(u32 ppn) {
+    u32 status;
+    s32 ret;
+
+wait1:
+    {
+        s32 d = 999;
+        if (!(*(volatile u32 *)0xBD101004 & 1)) {
+        d1:
+            if (__builtin_expect(--d >= 0, 1))
+                goto d1;
+            goto wait1;
+        }
+    }
+    *(volatile u32 *)0xBD101008 = 0x60;
+    *(volatile u32 *)0xBD10100C = ppn << 10;
+    *(volatile u32 *)0xBD101038 &= ~1;
+    *(volatile u32 *)0xBD101008 = 0xD0;
+wait2:
+    {
+        s32 d = 999;
+        if (!(*(volatile u32 *)0xBD101004 & 1)) {
+        d2:
+            if (__builtin_expect(--d >= 0, 1))
+                goto d2;
+            goto wait2;
+        }
+    }
+    *(volatile u32 *)0xBD101008 = 0x70;
+    ret = 0;
+    status = *(volatile u32 *)0xBD101300;
+    *(volatile u32 *)0xBD101014 = 1;
+    status &= 0xFF;
+    if ((s8)status >= 0) {
+        ret = 0x80230007;
+    } else if (status & 1) {
+        ret = 0x80230004;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_00E924", func_00011788);
+#endif
 
 INCLUDE_ASM("nonmatchings/reboot_00E924", func_00011864);
 
