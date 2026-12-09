@@ -1,4 +1,4 @@
-/* cflags[100]: -O2 -frename-registers */
+/* cflags[100]: -O2 -frename-registers -fno-builtin */
 #include "common.h"
 #include "k1.h"
 #include "rebooti_decls.h"
@@ -638,7 +638,78 @@ s32 buf_read(UFatUnit *unit, s32 offset, u8 *buf, s32 size) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_0000A894(UFatBuf **out, UFatUnit *unit, s32 sector, s32 readFlag);
+s32 func_0000A7A8(UFatUnit *unit, const void *buf, s32 sector, s32 count);
+
+s32 func_000084F8(UFatUnit *unit, s32 offset, const void *buf, s32 size) {
+    UFatBuf *b;
+    s32 shift;
+    s32 sec;
+    s32 ofs;
+    s32 n;
+    s32 ret;
+
+    shift = 9 - unit->devShift;
+    if (shift >= 0) {
+        ofs = offset & 0x1FF;
+        sec = offset >> 9;
+        while (size > 0) {
+            n = size;
+            if (0x200 - ofs < size) {
+                n = 0x200 - ofs;
+            }
+            ret = func_0000A894(&b, unit, sec, (ofs > 0) | (n < 0x200));
+            if (ret < 0) {
+                return ret;
+            }
+            if (buf != NULL) {
+                bcopy(buf, b->data + ofs, n);
+                buf = (const u8 *)buf + n;
+            } else {
+                bzero(b->data + ofs, n);
+            }
+            ret = func_0000A7A8(unit, b->data, sec << shift, 1 << shift);
+            size -= n;
+            ofs = 0;
+            sec++;
+            if (ret < 0) {
+                return ret;
+            }
+        }
+    } else {
+        sec = offset >> unit->devShift;
+        shift = -shift;
+        ofs = offset & (unit->devSectorSize - 1);
+        while (size > 0) {
+            n = size;
+            if ((s32)unit->devSectorSize - ofs < size) {
+                n = unit->devSectorSize - ofs;
+            }
+            ret = func_0000A894(&b, unit, sec << shift, (ofs > 0 || n < (s32)unit->devSectorSize));
+            if (ret < 0) {
+                return ret;
+            }
+            if (buf != NULL) {
+                bcopy(buf, b->data + ofs, n);
+                buf = (const u8 *)buf + n;
+            } else {
+                bzero(b->data + ofs, n);
+            }
+            ret = func_0000A7A8(unit, b->data, sec, 1);
+            ofs = 0;
+            if (ret < 0) {
+                return ret;
+            }
+            size -= n;
+            sec++;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_000084F8);
+#endif
 
 #if FW_VERSION == 100
 s32 func_0000A6B0(UFatUnit *unit, void *buf, s32 sector, s32 count);
