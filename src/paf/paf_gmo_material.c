@@ -391,7 +391,53 @@ SceGmoLayer *func_00157444( SceGmoLayer *layer, int flags )
  return layer2 ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_gmo_material", func_00157550);
+void func_001576E8( SceGmoLayer *layer );
+void func_001578AC( SceGmoLayer *layer, int type );
+void func_001578E0( SceGmoLayer *layer, const rect *crop );
+SceGmoLayer *func_00157444( SceGmoLayer *layer, int flags );
+void func_00159918( void *texture, SceGmoModel *model );
+void func_00159B90( const rect *crop );
+void func_00159A00( int mask, int bits );
+unsigned int func_00157DE4( const vec4 *v, unsigned int src );
+
+_Bool func_00157550( SceGmoLayer *layer, SceGmoChunk *chunk )
+{
+ if ( layer == 0 ) return 0 ;
+ if ( chunk == 0 ) return 0 ;
+ func_001576E8( layer ) ;
+
+ {
+  SceGmoChunk *end = SCEGMO_CHUNK_NEXT( chunk ) ;
+  chunk = SCEGMO_CHUNK_CHILD( chunk ) ;
+  while ( chunk < end ) {
+   void *args = SCEGMO_CHUNK_ARGS( chunk ) ;
+   int type = SCEGMO_CHUNK_TYPE( chunk ) ;
+   switch ( type ) {
+   case SCEGMO_SET_TEXTURE :
+    layer->m_texture = *(int *)args ;
+    break ;
+   case SCEGMO_MAP_TYPE :
+    func_001578AC( layer, *(int *)args ) ;
+    break ;
+   case SCEGMO_BLEND_FUNC : {
+    int *p = (int *)args ;
+    layer->m_blend_func[ 0 ] = p[ 0 ] ;
+    layer->m_blend_func[ 1 ] = Factors[ p[ 1 ] ] ;
+    layer->m_blend_func[ 2 ] = Factors[ p[ 2 ] ] ;
+    layer->m_blend_func[ 3 ] = ( p[ 1 ] == 0 ) ? 0 : 0xffffffff ;
+    layer->m_blend_func[ 4 ] = ( p[ 2 ] == 0 ) ? 0 : 0xffffffff ;
+    break ;
+   }
+   case SCEGMO_TEX_CROP :
+    func_001578E0( layer, (const rect *)args ) ;
+    break ;
+   }
+   chunk = SCEGMO_CHUNK_NEXT( chunk ) ;
+  }
+ }
+ layer->m_initial = func_00157444( layer, 0x200 ) ;
+ return ( layer->m_initial != 0 ) ;
+}
 
 void func_001576E8( SceGmoLayer *layer )
 {
@@ -401,7 +447,35 @@ void func_001576E8( SceGmoLayer *layer )
  layer->m_initial = 0 ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_gmo_material", func_00157718);
+int func_00157718( SceGmoLayer *layer, SceGmoModel *model, SceGmoMaterial *material, int enable )
+{
+ if ( layer == 0 ) return 0 ;
+ if ( material == 0 ) return 0 ;
+ {
+  unsigned int ambient = material->m_colors[ layer->m_ambient ] ;
+  if ( ( ambient & 0xff000000 ) == 0 ) return 0 ;
+  func_00159918( func_00153134( model, layer->m_texture ), model ) ;
+  func_00159B90( ( layer->m_flags & LAYER_HAS_TEX_CROP ) ? &( layer->m_tex_crop ) : 0 ) ;
+  func_00159A00( layer->m_enable_mask | material->m_enable_mask,
+                 layer->m_enable_bits | ( ~layer->m_enable_mask & material->m_enable_bits ) ) ;
+  if ( enable != 0 ) {
+   const vec4 *v = (const vec4 *)enable ;
+   sceGuMaterial( 2, func_00157DE4( v, material->m_colors[ layer->m_diffuse ] ) ) ;
+   sceGuMaterial( 4, func_00157DE4( v, material->m_colors[ layer->m_specular ] ) ) ;
+   sceGuMaterial( 1, func_00157DE4( v, ambient ) ) ;
+  } else {
+   sceGuMaterial( 2, material->m_colors[ layer->m_diffuse ] ) ;
+   sceGuMaterial( 4, material->m_colors[ layer->m_specular ] ) ;
+   sceGuMaterial( 1, ambient ) ;
+  }
+  sceGuSpecular( material->m_shininess ) ;
+  {
+   int *blend = layer->m_blend_func ;
+   sceGuBlendFunc( blend[ 0 ], blend[ 1 ], blend[ 2 ], blend[ 3 ], blend[ 4 ] ) ;
+  }
+  return layer->m_map_type ;
+ }
+}
 
 void func_001578AC( SceGmoLayer *layer, int type )
 {
@@ -552,5 +626,24 @@ float *func_00157D40( float *dst, const float *src1, const float *src2, int coun
 INCLUDE_ASM("nonmatchings/paf_gmo_material", func_00157D40);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_gmo_material", func_00157DE4);
+extern const float D_001A1FE0 ;
+
+unsigned int func_00157DE4( const vec4 *v, unsigned int src )
+{
+ int r = (int)( (float)( src & 0xff ) * v[1].x + v[0].x * D_001A1FE0 ) ;
+ int g = (int)( (float)( ( src >> 8 ) & 0xff ) * v[1].y + v[0].y * D_001A1FE0 ) ;
+ int b = (int)( (float)( ( src >> 16 ) & 0xff ) * v[1].z + v[0].z * D_001A1FE0 ) ;
+ int a = (int)( (float)( ( src >> 24 ) & 0xff ) * v[1].w + v[0].w * D_001A1FE0 ) ;
+ if ( ( r | g | b | a ) & ~0xff ) {
+  if ( r < 0 ) r = 0 ;
+  if ( g < 0 ) g = 0 ;
+  if ( b < 0 ) b = 0 ;
+  if ( a < 0 ) a = 0 ;
+  if ( r > 255 ) r = 255 ;
+  if ( g > 255 ) g = 255 ;
+  if ( b > 255 ) b = 255 ;
+  if ( a > 255 ) a = 255 ;
+ }
+ return ( a << 24 ) | ( b << 16 ) | ( g << 8 ) | r ;
+}
 #endif
