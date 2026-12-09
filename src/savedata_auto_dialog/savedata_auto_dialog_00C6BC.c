@@ -350,7 +350,88 @@ kill:
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000D718);
 #endif
 
+#if FW_VERSION == 100
+struct WStr_D86C {
+    u16 *buf;
+    s32 len;
+    s32 unk8;
+    WStr_D86C(const VAlloc &a = VAlloc()) : buf((u16 *)&PRX_ZERO), len(0) {}
+    WStr_D86C(const u16 *t, const VAlloc &a = VAlloc()) : buf((u16 *)&PRX_ZERO), len(0) {
+        ((VWStr *)this)->Assign(t);
+    }
+    WStr_D86C(const WStr_D86C &o) : buf((u16 *)&PRX_ZERO), len(0) {
+        *(VWStr *)this = *(const VWStr *)&o;
+    }
+    ~WStr_D86C() { ((Str_00003AAC *)this)->~Str_00003AAC(); }
+    WStr_D86C &operator+=(const WStr_D86C &o) {
+        return *(WStr_D86C *)&((VWStr *)this)->Append(o.buf, o.len);
+    }
+};
+static inline WStr_D86C operator+(const u16 *lhs, const WStr_D86C &rhs) {
+    WStr_D86C t(lhs);
+    return t += rhs;
+}
+struct VObj_D86C {
+    void **vt;
+    inline s32 v24() { return ((s32 (*)(void *))vt[0x24 / 4])(this); }
+};
+struct XmList_D86C {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual s32 setText(const WStr_D86C &, s32);
+    u8 pad[0x32C];
+    s32 f330;
+    u8 pad2[8];
+    s32 f33C;
+    inline s32 getIdx() const { return f330 ? f33C : -1; }
+};
+struct Ctx_D86C {
+    u8 pad0[0x1C];
+    VObj_D86C *f1C;
+    Class_00020098Ex *f20;
+    u8 pad24[4];
+    void *f28;
+    u8 pad2C[0xC];
+    XmList_D86C *f38;
+    u8 pad3C[0x14];
+    u8 b50;
+};
+extern "C" void _ZN3vsh20FormatFileSizeStringEPwij(u16 *, s32, u32);
+extern "C" M2C_UNK D_0001AD3C[];
+extern "C" u16 D_0001FEDC[];
+
+extern "C" void func_0000D86C(s32, s32 arg1, s32 size) {
+    Ctx_D86C *ctx = (Ctx_D86C *)arg1;
+    Class_00020098Ex *mgr = ctx->f20;
+    s32 idx = ctx->f38->getIdx();
+    Elem_D718 *e = (Elem_D718 *)func_0000FC80(mgr, idx);
+    Data_D718 *d = e->f1C;
+    if (d->f10 != 1) return;
+    if (ctx->b50 != 0 && d->bA30 != 0 && ctx->b50 < d->bA30) return;
+    s32 v = ctx->f1C->v24();
+    WStr_D86C str;
+    s32 info = func_000092F8(ctx->f28, e->f10);
+    s32 lbl = scePaf_BB3CBD19(v, D_0001AD3C, -1);
+    func_0000D694((const paf::DateTime *)info, lbl, (VWStr *)&str);
+    if (size != 0) {
+        u16 buf[0x100];
+        _ZN3vsh20FormatFileSizeStringEPwij(buf, 0x100, size);
+        str += (D_0001FEDC + WStr_D86C(buf));
+    }
+    ctx->f38->setText(str, (e->f10 << 16) | 5);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000D86C);
+#endif
 
 void func_0000DA54(s32 arg0, void **arg1, s32 arg2) {
     void *sp0;
