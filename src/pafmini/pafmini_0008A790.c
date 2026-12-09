@@ -431,7 +431,20 @@ s32 func_0008CD8C(s32 arg0) {
     return arg0;
 }
 
+#if FW_VERSION == 100
+extern "C" vec4 func_0008CDB4(const vec4 &a, const vec4 &b) {
+    float ax = a.x, ay = a.y, az = a.z, aw = a.w;
+    float bx = b.x, by = b.y, bz = b.z, bw = b.w;
+    return vec4(
+        aw * bx + bw * ax + ay * bz - az * by,
+        aw * by + bw * ay + az * bx - ax * bz,
+        aw * bz + bw * az + ax * by - ay * bx,
+        aw * bw - ax * bx - ay * by - az * bz
+    );
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008CDB4);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void *func_0008CE5C(void *out_, const void *a_, float t, const void *b_) {

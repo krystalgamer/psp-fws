@@ -473,7 +473,20 @@ s32 func_0011B410(s32 arg0) {
     return arg0;
 }
 
+#if FW_VERSION == 100
+extern "C" vec4 func_0011B438(const vec4 &a, const vec4 &b) {
+    float ax = a.x, ay = a.y, az = a.z, aw = a.w;
+    float bx = b.x, by = b.y, bz = b.z, bw = b.w;
+    return vec4(
+        aw * bx + bw * ax + ay * bz - az * by,
+        aw * by + bw * ay + az * bx - ax * bz,
+        aw * bz + bw * az + ax * by - ay * bx,
+        aw * bw - ax * bx - ay * by - az * bz
+    );
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011B438);
+#endif
 
 #if FW_VERSION == 100
 extern "C" vec4 *func_0011B4E0(vec4 *out, const vec4 *a, float t, const vec4 *b) {
