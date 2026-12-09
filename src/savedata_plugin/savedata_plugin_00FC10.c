@@ -278,7 +278,74 @@ void func_00010268(const paf::DateTime *t, s32 unused, VWStr *out) {
     out->Assign(buf);
 }
 
+#if FW_VERSION == 100
+struct XmList_E364 {
+    u8 pad[0x330];
+    s32 f330;
+    u8 pad2[8];
+    s32 f33C;
+    inline s32 getIdx() const { return f330 ? f33C : -1; }
+};
+struct Data_E364 {
+    u8 pad0[0x10];
+    s32 f10;
+    u8 pad14[0xA1C];
+    u8 bA30;
+};
+struct Elem_E364 {
+    u8 pad0[0x10];
+    s32 f10;
+    u8 pad14[4];
+    s32 f18;
+    Data_E364 *f1C;
+};
+struct Mgr_E364 {
+    u8 pad[0x50];
+    Elem_E364 *f50;
+};
+struct Ctx_E364 {
+    u8 pad0[0x18];
+    void *f18;
+    u8 pad1C[4];
+    Class_000227B8Ex *f20;
+    u8 pad24[0x14];
+    XmList_E364 *f38;
+    u8 pad3C[0x14];
+    u8 b50;
+    u8 b51;
+};
+
+extern "C" void func_0000E4B8(s32, s32, s32);
+extern "C" void func_0000E364(paf::PhWidget *w, paf::PhTimer *, int, void *arg3) {
+    Ctx_E364 *ctx = (Ctx_E364 *)arg3;
+    Class_000227B8Ex *mgr = ctx->f20;
+    s32 idx = ctx->f38->getIdx();
+    Elem_E364 *e = (Elem_E364 *)func_00012CB4(mgr, idx);
+    if (e == 0) return;
+    Data_E364 *d = e->f1C;
+    if (d == 0) return;
+    if (func_0000BC04(ctx->f18) != 0) goto kill;
+    if (ctx->b51 != 0) goto kill;
+    {
+        s32 cur = ((Mgr_E364 *)ctx->f20)->f50->f10;
+        if (cur != ctx->f38->getIdx()) goto kill;
+    }
+    if (func_0000CA3C(((Mgr_E364 *)ctx->f20)->f50) == 0) return;
+    if (func_0000CA3C(e) == 0) return;
+    if (d->f10 != 1) goto kill;
+    if (ctx->b50 != 0 && d->bA30 != 0 && ctx->b50 < d->bA30) goto kill;
+    {
+        s32 cur2 = ((Mgr_E364 *)ctx->f20)->f50->f10;
+        if (cur2 == ctx->f38->getIdx() && w != 0) {
+            func_0000E4B8((s32)w, (s32)ctx, ((Mgr_E364 *)ctx->f20)->f50->f18);
+        }
+    }
+kill:
+    w->KillTimerCB(0xCC);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000E364);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000E4B8);
 
