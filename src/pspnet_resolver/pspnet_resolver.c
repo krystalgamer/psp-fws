@@ -1010,7 +1010,89 @@ INCLUDE_ASM("nonmatchings/pspnet_resolver", func_000016D4);
 INCLUDE_ASM("nonmatchings/pspnet_resolver", get_domain_name);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+int func_000019A4(const char **ptr_io, const char *end, const char *pkt_start, const char *pkt_limit, const char *qname, const char *qname_end, int *match_out) {
+    const char *ptr = *ptr_io;
+    const char *next = ptr;
+    const char *next_ptr = NULL;
+    s32 total_read = 0;
+    s32 ret = 0;
+
+    *match_out = 1;
+loop:
+    {
+        u8 len;
+        next = ptr + 1;
+        if (end < next) {
+            ret = 0x8041040D;
+            goto out;
+        }
+        __builtin_memcpy(&len, ptr, 1);
+        switch (len & 0xC0) {
+        case 0x10:
+        case 0x01:
+            ret = 0x8041040D;
+            goto out;
+        case 0xC0:
+            if (end < ptr + 2) {
+                ret = 0x8041040D;
+                goto out;
+            }
+            {
+                u16 off = ((ptr[0] & ~0xC0) << 8) + ptr[1];
+                total_read += 2;
+                if ((u32)total_read >= (u32)(pkt_limit - pkt_start)) {
+                    ret = 0x8041040D;
+                    goto out;
+                }
+                if (next_ptr == NULL) {
+                    next_ptr = ptr + 2;
+                }
+                ptr = pkt_start + off;
+                goto loop;
+            }
+        }
+        ptr = next;
+        if (len == 0) {
+            if (qname[-1] != '\0') {
+                *match_out = 0;
+            }
+            if (next_ptr == NULL) {
+                next_ptr = next;
+            }
+            goto out;
+        }
+        total_read++;
+        next = ptr + len;
+        if (end < next) {
+            ret = 0x8041040D;
+            goto out;
+        }
+        if (*match_out == 1) {
+            const char *qnext = qname + len + 1;
+            if (qname_end < qnext) {
+                *match_out = 0;
+            } else if (_sce_pspnet_resolver_strncasecmp(qname, ptr, len) != 0) {
+                *match_out = 0;
+            } else if (qname[len] == '.' || qname[len] == '\0') {
+                qname = qnext;
+            } else {
+                *match_out = 0;
+            }
+        }
+        total_read += next - ptr;
+        ptr = next;
+        goto loop;
+    }
+out:
+    if (next_ptr != NULL) {
+        *ptr_io = next_ptr;
+    } else {
+        *ptr_io = next;
+    }
+    return ret;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_resolver", func_000019A4);
 #endif
 
