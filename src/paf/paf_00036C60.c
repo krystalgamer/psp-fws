@@ -289,7 +289,36 @@ s32 paf::Image::Convert32() {
     return var_v0;
 }
 
+#if FW_VERSION == 100
+struct Sz_42D64 {
+    s32 w, h;
+    Sz_42D64() {}
+    Sz_42D64(s32 a, s32 b) : w(a), h(b) {}
+    bool operator==(const Sz_42D64 &o) const { return w == o.w && h == o.h; }
+};
+struct Rect_42D64 {
+    s32 x, y, w, h;
+    Sz_42D64 GetSize() const { return Sz_42D64(w, h); }
+};
+struct Obj_42D64 {
+    s32 f0;
+    Rect_42D64 r4;
+    s32 f14;
+    Rect_42D64 r18;
+    u8 pad28[0x64 - 0x28];
+    s32 f64;
+};
+
+extern "C" s32 func_00042D64(const Obj_42D64 *self) {
+    if (self->f64 >= 4) {
+        s32 one = 1;
+        if (!(self->r18.GetSize() == self->r4.GetSize()) && !(self->r18.GetSize() == Sz_42D64(one, one))) return 0;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00036C60", func_00042D64);
+#endif
 
 extern "C" void func_00043608(void *, s32);
 struct V12808 { s32 *data; s32 n; };
