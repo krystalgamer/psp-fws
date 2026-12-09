@@ -439,7 +439,7 @@ segments:
       - [0x136094, .rodata, paf_100_libc2]
       - [0x1360B0, .rodata, paf_100_wcschr_tail]
       - [0x136504, .rodata, paf_gmo_callback]
-      - [0x136580, .rodata, paf_gmo_model]
+      - [0x136510, .rodata, paf_gmo_model]
       - [0x136584, .rodata, paf_gmo_model_os2]
       - [0x1365D4, .rodata, paf_gmo_bone]
       - [0x136638, .rodata, paf_gmo_part]
