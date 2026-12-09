@@ -1087,11 +1087,118 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_0001946C);
 
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001A3E4);
 
+#if FW_VERSION == 100
+struct CtxImpl_1A22C {
+    u8 pad00[0x04];
+    u8 f04[0x04];
+    u8 f08[0x0C];
+    u8 f14[0x10];
+    u8 f24[0x10];
+    u8 f34[0x10];
+    PSJSValueArray f44;
+    u8 pad50[0x04];
+    u8 f54[0x10];
+    u8 f64[0x10];
+    PSJSValueArray f74;
+    u8 pad80[0x04];
+    PSJSValueArray f84;
+    u8 pad90[0x04];
+    PSJSValueArray f94;
+    u8 padA0[0x10];
+    psjsname nB0, nB4, nB8, nBC, nC0, nC4, nC8, nCC;
+    PSJSValue vD0, vD4, vD8, vDC, vE0, vE4, vE8, vEC, vF0, vF4, vF8, vFC, v100, v104, v108;
+    u8 pad10C[0x04];
+    psjsstring s110;
+};
+
+extern "C" void func_00027740(void *);
+extern "C" void func_0002744C(void *);
+extern "C" void func_00027334(void *);
+extern "C" void func_000272B0(void *);
+extern "C" void func_000330B8(void *);
+
+static inline void clear_obj_1a22c(const PSJSValue &v) {
+    PSJSObject *o = v.GetObject();
+    if (o != 0) ((void (*)(PSJSObject *))func_0002E200)(o);
+}
+
+#define DTOR_BODY_1A22C(self) do { \
+    clear_obj_1a22c((self)->vD0); \
+    clear_obj_1a22c((self)->vD8); \
+    clear_obj_1a22c((self)->vD4); \
+    clear_obj_1a22c((self)->vEC); \
+    clear_obj_1a22c((self)->vE4); \
+    clear_obj_1a22c((self)->vE8); \
+    clear_obj_1a22c((self)->vDC); \
+    clear_obj_1a22c((self)->vE0); \
+    clear_obj_1a22c((self)->vF0); \
+    clear_obj_1a22c((self)->vF4); \
+    clear_obj_1a22c((self)->vF8); \
+    clear_obj_1a22c((self)->vFC); \
+    clear_obj_1a22c((self)->v100); \
+    clear_obj_1a22c((self)->v104); \
+    clear_obj_1a22c((self)->v108); \
+    PSJSValueArray *a44 = &(self)->f44; \
+    PSJSValueArray *a74 = &(self)->f74; \
+    PSJSValueArray *a84 = &(self)->f84; \
+    PSJSValueArray *a94 = &(self)->f94; \
+    ((void (*)(void *))func_00027740)(a44); \
+    ((void (*)(void *))func_00027740)(a74); \
+    ((void (*)(void *))func_00027740)(a84); \
+    ((void (*)(void *))func_00027740)(a94); \
+    (self)->s110.~psjsstring(); \
+    (self)->v108.~PSJSValue(); \
+    (self)->v104.~PSJSValue(); \
+    (self)->v100.~PSJSValue(); \
+    (self)->vFC.~PSJSValue(); \
+    (self)->vF8.~PSJSValue(); \
+    (self)->vF4.~PSJSValue(); \
+    (self)->vF0.~PSJSValue(); \
+    (self)->vEC.~PSJSValue(); \
+    (self)->vE8.~PSJSValue(); \
+    (self)->vE4.~PSJSValue(); \
+    (self)->vE0.~PSJSValue(); \
+    (self)->vDC.~PSJSValue(); \
+    (self)->vD8.~PSJSValue(); \
+    (self)->vD4.~PSJSValue(); \
+    (self)->vD0.~PSJSValue(); \
+    (self)->nCC.~psjsname(); \
+    (self)->nC8.~psjsname(); \
+    (self)->nC4.~psjsname(); \
+    (self)->nC0.~psjsname(); \
+    (self)->nBC.~psjsname(); \
+    (self)->nB8.~psjsname(); \
+    (self)->nB4.~psjsname(); \
+    (self)->nB0.~psjsname(); \
+    a94->~PSJSValueArray(); \
+    a84->~PSJSValueArray(); \
+    a74->~PSJSValueArray(); \
+    ((void (*)(void *))func_000274A8)((self)->f64); \
+    ((void (*)(void *))func_0002744C)((self)->f54); \
+    a44->~PSJSValueArray(); \
+    ((void (*)(void *))func_000273B8)((self)->f34); \
+    ((void (*)(void *))func_00027334)((self)->f24); \
+    ((void (*)(void *))func_000272B0)((self)->f14); \
+    ((void (*)(void *))func_000330B8)((self)->f08); \
+    ((void (*)(void *))func_00027CB8)((self)->f04); \
+} while (0)
+
+extern "C" void func_0001A22C(CtxImpl_1A22C *self) {
+    DTOR_BODY_1A22C(self);
+}
+
+extern "C" M2C_UNK func_0001B198(s32 *self_) {
+    CtxImpl_1A22C *self = (CtxImpl_1A22C *)self_;
+    DTOR_BODY_1A22C(self);
+}
+#undef DTOR_BODY_1A22C
+#else
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001A22C);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001B198);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0001B83C(u32 *p);
