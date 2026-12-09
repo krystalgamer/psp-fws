@@ -17,9 +17,82 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001AB14);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001AC04);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001ACD8);
+extern char D_00063988[];
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001AE34);
+struct W1ACD8 {
+    void (**vt)(void *, void *);
+};
+
+struct Arg1ACD8 {
+    s32 unk0;
+    s32 name;
+    s32 c_str() const { return name; }
+};
+
+struct Obj1ACD8 {
+    u8 pad0[0x34];
+    W1ACD8 *w34;
+    W1ACD8 *w38;
+    W1ACD8 *w3C;
+    W1ACD8 *w40;
+    W1ACD8 *w44;
+};
+
+M2C_UNK func_0001ACD8(s32 a0, s32 a1, s32 a2, s32 a3) {
+    Obj1ACD8 *self = (Obj1ACD8 *)a0;
+    Arg1ACD8 *arg1 = (Arg1ACD8 *)a1;
+    if (sce_paf_private_strcmp(arg1->c_str(), (s32)D_00063988) == 0) {
+        W1ACD8 *w;
+        if (__builtin_expect((w = self->w34) != 0, 0)) {
+            w->vt[0x14](w, &D_0004DF90);
+            _ZN3paf9PhHandler11KillTimerCBEi((void **)w, 0x1000002);
+        }
+        if (__builtin_expect((w = self->w38) != 0, 0)) {
+            w->vt[0x14](w, &D_0004DF90);
+            _ZN3paf9PhHandler11KillTimerCBEi((void **)w, 0x1000002);
+        }
+        if (__builtin_expect((w = self->w3C) != 0, 0)) {
+            w->vt[0x14](w, &D_0004DF90);
+            _ZN3paf9PhHandler11KillTimerCBEi((void **)w, 0x1000002);
+        }
+        if (__builtin_expect((w = self->w40) != 0, 0)) {
+            w->vt[0x14](w, &D_0004DF90);
+            _ZN3paf9PhHandler11KillTimerCBEi((void **)w, 0x1000002);
+        }
+        if (__builtin_expect((w = self->w44) != 0, 0)) {
+            w->vt[0x14](w, &D_0004DF90);
+            _ZN3paf9PhHandler11KillTimerCBEi((void **)w, 0x1000002);
+        }
+    }
+}
+
+M2C_UNK func_0001AE34(s32 a0, s32 a1, M2C_UNK a2, M2C_UNK a3) {
+    Obj1ACD8 *self = (Obj1ACD8 *)a0;
+    Arg1ACD8 *arg1 = (Arg1ACD8 *)a1;
+    if (sce_paf_private_strcmp(arg1->c_str(), (s32)D_00063988) == 0) {
+        W1ACD8 *w;
+        if (__builtin_expect((w = self->w34) != 0, 0)) {
+            w->vt[0x14](w, &D_0004DFA0);
+            _ZN3paf9PhHandler11KillTimerCBEi((void **)w, 0x1000002);
+        }
+        if (__builtin_expect((w = self->w38) != 0, 0)) {
+            w->vt[0x14](w, &D_0004DFA0);
+            _ZN3paf9PhHandler11KillTimerCBEi((void **)w, 0x1000002);
+        }
+        if (__builtin_expect((w = self->w3C) != 0, 0)) {
+            w->vt[0x14](w, &D_0004DFA0);
+            _ZN3paf9PhHandler11KillTimerCBEi((void **)w, 0x1000002);
+        }
+        if (__builtin_expect((w = self->w40) != 0, 0)) {
+            w->vt[0x14](w, &D_0004DFA0);
+            _ZN3paf9PhHandler11KillTimerCBEi((void **)w, 0x1000002);
+        }
+        if (__builtin_expect((w = self->w44) != 0, 0)) {
+            w->vt[0x14](w, &D_0004DFA0);
+            _ZN3paf9PhHandler11KillTimerCBEi((void **)w, 0x1000002);
+        }
+    }
+}
 
 #if FW_VERSION == 100
 struct Sub15F8C {
