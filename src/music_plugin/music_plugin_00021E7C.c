@@ -27,7 +27,32 @@ extern "C" s32 func_00021E7C(u8 arg0, u8 arg1) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00021E7C", func_00021F3C);
+extern "C" s32 func_00021F3C(u8 arg0, u8 *arg1) {
+    u8 *q;
+    s32 ret;
+    s32 flag;
+    func_000208E8(D_00061830, -1);
+    q = D_000620D0[arg0];
+    if (q[0] == 0xFF) {
+        *arg1 = 0xFF;
+        ret = 2;
+        flag = 2;
+    } else {
+        *arg1 = q[0];
+        q[0] = ((Ent21E7C *)D_000620A8)[*arg1].unk4;
+        if (q[0] == 0xFF) {
+            q[1] = 0xFF;
+            flag = 2;
+        } else {
+            flag = 0;
+        }
+        ((Ent21E7C *)D_000620A8)[*arg1].unk4 = 0xFE;
+        ret = 0;
+    }
+    func_00022188(0, arg0, flag);
+    func_0002088C(D_00061830);
+    return ret;
+}
 
 extern u8 D_000620D0[][2];
 
