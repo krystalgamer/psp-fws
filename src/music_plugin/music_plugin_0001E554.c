@@ -57,5 +57,25 @@ void func_0001E680(void) {
 INCLUDE_RODATA("nonmatchings/music_plugin_0001E554", D_0005D138);
 
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E554", func_0001E6FC);
+extern "C" s32 sceKernelCreateThread(void *, void *, s32, s32, u32, void *);
+
+extern "C" s32 func_0001E6FC(void) {
+    s32 ret = 0;
+    D_00062088 = sceKernelCreateMbx((void *)"SCE_VWM_MAILBOX", 0x100, 0);
+    if (D_00062088 <= 0) goto fail;
+    D_0006208C = sceKernelCreateThread((void *)"SCE_VWM_MAIN_THREAD", (void *)func_0001E610, 0x3F, 0x4000, 0x200000, 0);
+    if (D_0006208C <= 0) goto cleanup;
+    if (sceKernelStartThread(D_0006208C, 0, 0) != 0) goto cleanup;
+    D_00062090 = sceKernelCreateEventFlag((void *)"FLG_VWM_CB_CTRL", 0x200, 0, 0);
+    if (D_00062090 <= 0) goto cleanup;
+    func_000204EC(D_00062090, 1);
+    D_00062094 = 1;
+    goto done;
+cleanup:
+    func_0001E680();
+fail:
+    ret = 0x500C;
+done:
+    return ret;
+}
 #endif

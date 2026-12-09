@@ -1,4 +1,5 @@
 /* cflags: -O2 -fno-reorder-blocks */
+/* cflags[100]: -O2 */
 /* lang: c++ */
 /* linkonce: after music_plugin_00054E44 */
 #include "common.h"
@@ -61,5 +62,34 @@ void func_00054D84(void) {
 
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_00054D8C);
+extern "C" s32 sceAudiocodecCheckNeedMem(u32 *, s32);
+extern "C" s32 sceAudiocodecGetEDRAM(u32 *, s32);
+extern "C" s32 sceAudiocodecInit(u32 *, s32);
+
+struct Obj_54D8C {
+    u8 pad0[0x44];
+    u32 *buf;
+    u8 pad1[0x4132 - 0x48];
+    u8 used_edram;
+};
+
+extern "C" s32 func_00054D8C(Obj_54D8C *self) {
+    s32 r;
+    if (self->buf == 0) return 4;
+    r = sceAudiocodecCheckNeedMem(self->buf, 0x1002);
+    if (r < 0) return 0x61;
+    if (self->buf[4] >= 0x4040) return 4;
+    r = sceAudiocodecGetEDRAM(self->buf, 0x1002);
+    if (r == 0) {
+        self->used_edram = 1;
+    } else if (r == (s32)0x807F0003) {
+        self->used_edram = 0;
+        self->buf[3] = ((u32)self + 0x132) & ~0x3F;
+    } else {
+        return -1;
+    }
+    r = sceAudiocodecInit(self->buf, 0x1002);
+    if (r < 0) return -1;
+    return 0;
+}
 #endif
