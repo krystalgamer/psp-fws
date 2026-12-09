@@ -4322,7 +4322,74 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000D244);
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00003F94);
 
+#if FW_VERSION == 100
+extern s32 D_0000D604;
+extern UFatUnit *D_0000D608;
+extern char D_0000D218[];
+extern char D_0000D244[];
+s32 node_attach(UFatNode **out, UFatUnit *unit, const char *path, s32 flags);
+
+static inline s32 iob2unit_dopen(SceIoIob *iob, UFatUnit **out) {
+    s32 unitNum = iob->i_unit;
+    UFatUnit *unit;
+
+    if (unitNum < 0 || unitNum >= D_0000D604) {
+        Kprintf(D_0000D218, D_0000D244, unitNum);
+        return 0x80010018;
+    }
+    unit = &D_0000D608[unitNum];
+    if (!(unit->flags & 1)) {
+        return 0x80020321;
+    }
+    *out = unit;
+    return 0;
+}
+
+s32 ufat_dopen(s32 a0, s32 a1) {
+    SceIoIob *iob = (SceIoIob *)a0;
+    const char *path = (const char *)a1;
+    UFatUnit *unit;
+    UFatNode *node;
+    s32 ret;
+
+    ret = iob2unit_dopen(iob, &unit);
+    if (ret < 0) {
+        Kprintf("lfatfs.c:%s:iob2unit failed\n", "ufat_dopen");
+        return ret;
+    }
+    ret = node_attach(&node, unit, path, 0);
+    if (ret < 0) {
+        return ret;
+    }
+    if (node->dirent.attr & 0x10) {
+        iob->i_private = node;
+        return 0;
+    }
+    if (node != NULL) {
+        void *owner = node->unit;
+        void *next = node->next;
+        void **prev = (void **)node->prev;
+        void **prev2;
+        ((UFatUnit *)owner)->nodeCount--;
+        if (next != NULL) {
+            ((void ***)next)[1] = prev;
+        } else {
+            D_0000D610 = prev;
+        }
+        prev2 = (void **)node->prev;
+        if (prev2 != NULL) {
+            *prev2 = next;
+        } else {
+            D_0000D60C = next;
+        }
+        *(void **)node = D_0000D614;
+        D_0000D614 = node;
+    }
+    return 0x80010014;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", ufat_dopen);
+#endif
 
 #if FW_VERSION == 100
 void func_00006098(const u8 *sfn, u8 *dst);
