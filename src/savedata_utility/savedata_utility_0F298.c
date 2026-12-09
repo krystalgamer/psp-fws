@@ -93,7 +93,57 @@ s32 func_0000F480(void) {
     return 1;
 }
 
+#if FW_VERSION == 100
+struct Obj_16830 {
+    virtual void v00();
+    virtual void v04();
+    virtual s32 v08(s32);
+    s32 f04;
+    s32 f08;
+    VList list;
+    u8 pad14[0x28];
+    s32 f3C;
+};
+
+static inline s32 list_size_16830(VList *l) { return l->count; }
+static inline VList::iterator &list_dec_16830(VList::iterator &it) {
+    it.node = it.node->prev;
+    return it;
+}
+
+static inline void list_splice1_16830(VList *l, VList::iterator pos, VList &x, VList::iterator first) {
+    if (pos != first) {
+        VList::iterator next = first;
+        ++next;
+        l->splice(pos, x, first, next, 1);
+    }
+}
+
+extern "C" s32 func_00016830(Obj_16830 *self, s32 pos) {
+    if (self->f3C == 0) {
+        return 0;
+    }
+    if (list_size_16830(&self->list) < self->f3C) {
+        return self->v08(pos);
+    }
+    VList::iterator it(0);
+    if (pos >= self->f08) {
+        it = self->list.end();
+        list_splice1_16830(&self->list, it, self->list, self->list.begin());
+        it = self->list.end();
+        list_dec_16830(it);
+    } else {
+        it = self->list.end();
+        list_splice1_16830(&self->list, self->list.begin(), self->list, list_dec_16830(it));
+        it = self->list.begin();
+    }
+    func_00013458(*it, pos, 1);
+    self->f08 = pos;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016830);
+#endif
 #endif
 
 #if FW_VERSION == 100
