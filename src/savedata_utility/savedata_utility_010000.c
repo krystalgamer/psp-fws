@@ -145,7 +145,77 @@ void func_000173B0(paf::PhWidget *w, paf::PhEvent *e, void *o)
     }
 }
 
+#if FW_VERSION == 100
+struct C10654_1C {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual u8 *v9();
+};
+struct C10654 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual s32 v3();
+    VStr f04;
+    s32 f10;
+    s32 f14;
+    Class_00025138 *f18;
+    Class_0001FC98 *f1C;
+    s32 f20;
+    s32 f24;
+    Class_000250E0 *f28;
+    s32 f2C;
+    Class_000252A0 *f30;
+    s32 f34;
+    s32 f38;
+    void *cb[4];
+    void *f4C;
+    u8 f50;
+};
+extern const char D_0001FCF0[];
+extern "C" s32 func_000108E8(s32, s32);
+extern "C" s32 vshRegSysconfGetParentalLockLevel(s32 *);
+
+extern "C" s32 func_00010654(void *self_p, s32 arg1, s32 arg2) {
+    C10654 *self = (C10654 *)self_p;
+    self->f04.Assign(D_0001FCF0);
+    self->f38 = 0;
+    self->f20 = 0;
+    self->f2C = 0;
+    self->f1C = new Class_0001FC98(8);
+    if (self->f1C == 0) return 0;
+    func_0000FDD4((s32)self->f1C, arg1, 0);
+    self->f18 = new Class_00025138((s32)self);
+    if (self->f18 == 0) return 0;
+    self->f30 = new Class_000252A0();
+    if (self->f30 == 0) return 0;
+    self->f28 = new Class_000250E0();
+    if (self->f28 == 0) return 0;
+    sce_paf_private_memset(self->cb, 0, 0x10);
+    self->cb[0] = (void *)func_0000B818;
+    self->cb[1] = (void *)func_0000B834;
+    self->cb[2] = (void *)func_0000B850;
+    self->cb[3] = (void *)sce_paf_private_printf;
+    func_00010898((s32)self->cb);
+    if (func_000108E8(5, 0x800) < 0) return 0;
+    if (self->v3() == 0) return 0;
+    u8 *p = ((C10654_1C *)self->f1C)->v9();
+    self->f4C = *(void **)(p + 0x1B4);
+    s32 level = 0;
+    vshRegSysconfGetParentalLockLevel(&level);
+    self->f50 = (u8)level;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_00010654);
+#endif
 
 s32 func_000175D0(void *arg0) {
     return 1;

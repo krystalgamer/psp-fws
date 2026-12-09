@@ -1238,6 +1238,9 @@ public:
     virtual ~Class_000252A0();
 
     Arr_00015310 unk4;
+#if FW_VERSION == 100
+    s32 unk10;
+#endif
 };
 #endif
 

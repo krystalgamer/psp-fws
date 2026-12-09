@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 */
 /* cflags: -Os */
 #include "common.h"
 #include "paf_decls.h"
@@ -9,13 +10,47 @@ s32 func_0010682C(struct Unk_func_0010682C_0 *arg0) {
 
     var_v1 = -1;
     temp_v0 = arg0->unk1C;
+#if FW_VERSION == 100
+    if (__builtin_expect(temp_v0 != 0, 1)) {
+#else
     if (temp_v0 != 0) {
+#endif
         var_v1 = func_000CEC8C(temp_v0);
     }
     return var_v1;
 }
 
+#if FW_VERSION == 100
+struct Vec4_106860 {
+    float x, y, z, w;
+};
+struct W_106860 {
+    u8 pad[0x208];
+    float alpha;
+    u32 pad2;
+    Vec4_106860 color;
+};
+struct Cb_106860 {
+    virtual void v0();
+    virtual void v1();
+    virtual s32 v2(W_106860 *, const Vec4_106860 &);
+};
+struct S_106860 {
+    u32 pad0;
+    W_106860 *w;
+    u32 pad8[5];
+    Cb_106860 *cb;
+};
+extern "C" void func_00106860(S_106860 *self) {
+    if (self->w != 0 && __builtin_expect(self->cb != 0, 0)) {
+        Vec4_106860 c = self->w->color;
+        c.w *= self->w->alpha;
+        self->cb->v2(self->w, c);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_10682C", func_00106860);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_10682C", func_001068D8);

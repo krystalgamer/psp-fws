@@ -1636,6 +1636,9 @@ public:
     virtual ~Class_000226B8();
 
     Arr_00011180 unk4;
+#if FW_VERSION == 100
+    s32 unk10;
+#endif
 };
 #endif
 

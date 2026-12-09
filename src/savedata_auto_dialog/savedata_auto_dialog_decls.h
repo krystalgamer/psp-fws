@@ -893,6 +893,9 @@ public:
     virtual ~Class_0001FFD8();
 
     Arr_0000E254 unk4;
+#if FW_VERSION == 100
+    s32 unk10;
+#endif
 };
 #endif
 
@@ -2311,7 +2314,11 @@ int func_0001151C(s32 arg0);
 void func_0001151C(s32 arg0);
 #endif
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+s32 func_0001156C(s32 a, s32 b);
+#else
 void func_0001156C(s32 a, s32 b);
+#endif
 #endif
 s32 func_00011710(void);
 s32 func_000117A0(void);
