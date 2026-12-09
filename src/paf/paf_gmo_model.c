@@ -228,8 +228,90 @@ _Bool func_00152608( SceGmoModel *model, const void *buf, int size, int index )
  return func_001526A8( model, chunk ) ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_gmo_model", func_001526A8);
+_Bool func_001526A8( SceGmoModel *model, SceGmoChunk *chunk )
+{
+ if ( model == 0 ) return 0 ;
+ if ( chunk == 0 ) return 0 ;
 
-INCLUDE_RODATA("nonmatchings/paf_gmo_model", D_001A1E80);
+ func_00152A7C( model ) ;
+
+ int n_bones = func_00159454( chunk, SCEGMO_BONE ) ;
+ int n_parts = func_00159454( chunk, SCEGMO_PART ) ;
+ int n_materials = func_00159454( chunk, SCEGMO_MATERIAL ) ;
+ int n_textures = func_00159454( chunk, SCEGMO_TEXTURE ) ;
+ int n_motions = func_00159454( chunk, SCEGMO_MOTION ) ;
+ if ( !func_0015952C( (void **)&( model->m_bones ), n_bones * sizeof( void * ) )
+   || !func_0015952C( (void **)&( model->m_parts ), n_parts * sizeof( void * ) )
+   || !func_0015952C( (void **)&( model->m_materials ), n_materials * sizeof( void * ) )
+   || !func_0015952C( (void **)&( model->m_textures ), n_textures * sizeof( void * ) )
+   || !func_0015952C( (void **)&( model->m_motions ), n_motions * sizeof( void * ) ) ) {
+  return 0 ;
+ }
+
+ SceGmoChunk *end = SCEGMO_CHUNK_NEXT( chunk ) ;
+ for ( chunk = SCEGMO_CHUNK_CHILD( chunk ) ; chunk < end ; chunk = SCEGMO_CHUNK_NEXT( chunk ) ) {
+  switch ( SCEGMO_CHUNK_TYPE( chunk ) ) {
+      case SCEGMO_BONE : {
+   SceGmoBone *bone = func_001535F8( chunk ) ;
+   if ( bone == 0 ) return 0 ;
+   model->m_bones[ model->m_n_bones ++ ] = bone ;
+   break ;
+      }
+      case SCEGMO_PART : {
+   SceGmoPart *part = func_001556A4( chunk ) ;
+   if ( part == 0 ) return 0 ;
+   model->m_parts[ model->m_n_parts ++ ] = part ;
+   break ;
+      }
+      case SCEGMO_MATERIAL : {
+   SceGmoMaterial *material = func_001563B8( chunk ) ;
+   if ( material == 0 ) return 0 ;
+   model->m_materials[ model->m_n_materials ++ ] = material ;
+   break ;
+      }
+      case SCEGMO_TEXTURE : {
+   SceGmoTexture *texture = func_00157F90( chunk ) ;
+   if ( texture == 0 ) return 0 ;
+   model->m_textures[ model->m_n_textures ++ ] = texture ;
+   break ;
+      }
+      case SCEGMO_MOTION : {
+   SceGmoMotion *motion = func_00158404( chunk ) ;
+   if ( motion == 0 ) return 0 ;
+   model->m_motions[ model->m_n_motions ++ ] = motion ;
+   break ;
+      }
+      case SCEGMO_BOUNDING_BOX : {
+   SceGmoBoundingBox *cmd = (SceGmoBoundingBox *)SCEGMO_CHUNK_ARGS( chunk ) ;
+   model->m_flags |= SCEGMO_MODEL_HAS_BOUNDING_BOX ;
+   model->m_bounding_box[ 0 ] = cmd->lower ;
+   model->m_bounding_box[ 1 ] = cmd->upper ;
+   break ;
+      }
+      case SCEGMO_VERTEX_OFFSET : {
+   SceGmoVertexOffset *cmd = (SceGmoVertexOffset *)SCEGMO_CHUNK_ARGS( chunk ) ;
+   switch ( cmd->format ) {
+       case ( 3 << 7 ) :
+    model->m_flags |= SCEGMO_MODEL_HAS_VERTEX_OFFSET ;
+    model->m_vertex_offset = g_identity ;
+    model->m_vertex_offset.w.x = cmd->offset[ 0 ] ;
+    model->m_vertex_offset.w.y = cmd->offset[ 1 ] ;
+    model->m_vertex_offset.w.z = cmd->offset[ 2 ] ;
+    model->m_vertex_offset.x.x = cmd->offset[ 3 ] ;
+    model->m_vertex_offset.y.y = cmd->offset[ 4 ] ;
+    model->m_vertex_offset.z.z = cmd->offset[ 5 ] ;
+    break ;
+       case ( 3 << 0 ) :
+    model->m_flags |= SCEGMO_MODEL_HAS_TEXCOORD_OFFSET ;
+    model->m_texcoord_offset = *(rect *)( cmd->offset ) ;
+    break ;
+   }
+   break ;
+      }
+  }
+ }
+ sceKernelDcacheWritebackAll();
+ return 1 ;
+}
 
 #endif
