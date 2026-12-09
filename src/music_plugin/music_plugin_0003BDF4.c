@@ -52,7 +52,43 @@ extern "C" void *func_0003BFA4(u8 *arg0, s32 arg1) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003BDF4", func_0003C010);
+struct Box24_3C010 {
+    u32 d[6];
+    Box24_3C010(s64 v) { func_00031E7C(this, v); }
+};
+struct Box28_3C010 {
+    u32 d[7];
+    Box28_3C010(const char *s, s32 n, s32 t) { ctor_5E548(this, (s32)s, n, t); }
+};
+struct Obj_3C010 {
+    u8 pad[0x98];
+    s32 sec;
+};
+
+extern "C" void *func_0003C010(Obj_3C010 *self, s32 mode) {
+    if (self->sec < 0) return 0;
+    void *r;
+    switch (mode) {
+        case 1:
+            r = new Box24_3C010(self->sec);
+            break;
+        case 2: {
+            char buf[0x80];
+            s32 sec = self->sec;
+            s32 h = sec / 3600;
+            s32 rem = sec % 3600;
+            s32 m = rem / 60;
+            s32 s = rem % 60;
+            sce_paf_private_sprintf(buf, "%02d:%02d:%02d", h, m, s);
+            r = new Box28_3C010(buf, sce_paf_private_strlen((s32)buf), 3);
+            break;
+        }
+        default:
+            r = 0;
+            break;
+    }
+    return r;
+}
 
 extern "C" void *func_0003C128(u8 *arg0, s32 arg1) {
     void *r = 0;

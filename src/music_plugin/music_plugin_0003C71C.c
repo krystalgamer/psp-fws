@@ -1,4 +1,5 @@
 /* cflags: -O2 -ffunction-sections */
+/* data-align: 16 */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
