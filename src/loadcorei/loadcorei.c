@@ -503,7 +503,55 @@ void sceKernelRegisterLibraryForUser(s32 arg0) {
     func_000014F8(arg0, 1);
 }
 
+#if FW_VERSION == 100
+s32 func_00001888(SceResidentLibrary *lib, SceResidentLibrary **prevNext) {
+    SceStubLibrary *stubs;
+
+    if (lib->stubs != NULL) {
+        SceStubLibrary **pp = &lib->stubs;
+        SceStubLibrary *cur;
+        while (*pp != NULL) {
+            cur = *pp;
+            if (cur->attribute & 8) {
+                SceStubLibrary *next = cur->next;
+                cur->next = g_loadCore.unLinkedStubLibs;
+                g_loadCore.unLinkedStubLibs = *pp;
+                func_000012EC(*pp);
+                *pp = next;
+            } else {
+                pp = &cur->next;
+            }
+        }
+        if (lib->stubs != NULL) {
+            Kprintf("loadcore.c:%s:SCE_KERNEL_ERROR_LIBRARY_INUSE\n", "ReleaseLibEntCB");
+            return 0x8002013E;
+        }
+    }
+    stubs = lib->stubs;
+    *prevNext = lib->next;
+    lib->stubs = NULL;
+    lib->next = NULL;
+    if (lib->attribute & 0x4000) {
+        func_00000570((void *)((u32)lib->unk1C - g_loadCore.unk8));
+    }
+    func_00000098(lib);
+    while (stubs != NULL) {
+        SceStubLibrary *next = stubs->next;
+        if (func_000013AC(stubs) != 0) {
+            func_00000CC0(stubs);
+            stubs->status = (stubs->status & ~2) | 4;
+            stubs->next = g_loadCore.unLinkedStubLibs->next;
+            g_loadCore.unLinkedStubLibs->next = stubs;
+        }
+        stubs = next;
+    }
+    sceKernelIcacheClearAll();
+    sceKernelDcacheWBinvAll();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadcorei", func_00001888);
+#endif
 
 SceResidentLibrary *func_00001A00(void *ent) {
     SceResidentLibrary *prev = (SceResidentLibrary *)&g_loadCore;
