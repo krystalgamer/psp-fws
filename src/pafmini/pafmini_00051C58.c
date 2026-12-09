@@ -4508,7 +4508,32 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00075B94);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00075C8C);
 
+#if FW_VERSION == 100
+struct Vec_75D84 {
+    void **data;
+    u32 count;
+    u32 size() const { return count; }
+    void *&operator[](u32 i) { return data[i]; }
+};
+struct Obj_75D84 {
+    u8 pad00[0x210];
+    vec4 v210;
+    u8 pad220[0x112];
+    u8 b332;
+    u8 pad333[0x345];
+    Vec_75D84 vec;
+};
+extern "C" void func_00075D84(Obj_75D84 *self, const vec4 &v) {
+    self->v210 = clamp4(v, 0.0f, 1.0f);
+    if (self->b332 != 0) {
+        for (u32 i = 0; i < self->vec.size(); i++) {
+            ((s32 (*)(void *, s32, const vec4 *))func_000767EC)(self->vec[i], 0, &v);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00075D84);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00075E44);
 

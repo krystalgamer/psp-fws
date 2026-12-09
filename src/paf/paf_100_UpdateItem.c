@@ -558,7 +558,50 @@ extern "C" s32 func_000FBC30(paf::PhXmList *self, s32 from, s32 to) {
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FBC30);
 #endif
 
+#if FW_VERSION == 100
+struct Node_FBD10 {
+    Node_FBD10 *prev;
+    Node_FBD10 *next;
+    s32 val;
+};
+struct Iter_FBD10 {
+    Node_FBD10 *node;
+    Iter_FBD10() : node(0) {}
+    Iter_FBD10(Node_FBD10 *n) : node(n) {}
+    Iter_FBD10(const Iter_FBD10 &o) : node(o.node) {}
+    Iter_FBD10 &operator++() { node = node->next; return *this; }
+};
+struct List_FBD10 {
+    Node_FBD10 *head;
+    Iter_FBD10 begin() { return Iter_FBD10(head->next); }
+};
+struct Obj_FBD10 {
+    u8 pad00[0x390];
+    List_FBD10 list;
+};
+static inline void adv_FBD10(Iter_FBD10 &it, s32 n) {
+    while (n > 0) {
+        ++it;
+        n--;
+    }
+}
+extern "C" s32 func_000FBD10(Obj_FBD10 *self, s32 a1, s32 a2) {
+    if (a1 < 0) return -1;
+    if (a2 < 0) return -1;
+    Iter_FBD10 it1;
+    Iter_FBD10 it2;
+    it1 = it2 = self->list.begin();
+    adv_FBD10(it1, a1);
+    adv_FBD10(it2, a2);
+    ((Iter_FBD10 (*)(List_FBD10 *, Iter_FBD10, s32 *))func_000FC3E4)(&self->list, it2, &it1.node->val);
+    ((Iter_FBD10 (*)(List_FBD10 *, Iter_FBD10, s32 *))func_000FC3E4)(&self->list, it1, &it2.node->val);
+    ((Iter_FBD10 (*)(List_FBD10 *, Iter_FBD10))func_000FC2FC)(&self->list, it1);
+    ((Iter_FBD10 (*)(List_FBD10 *, Iter_FBD10))func_000FC2FC)(&self->list, it2);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FBD10);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FBE1C);
 

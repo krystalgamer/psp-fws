@@ -132,7 +132,33 @@ INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E3408);
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+struct Vec_89E40 {
+    void **data;
+    u32 count;
+    u32 size() const { return count; }
+    void *&operator[](u32 i) { return data[i]; }
+};
+struct Obj_89E40 {
+    u8 pad00[0x210];
+    vec4 v210;
+    u8 pad220[0x112];
+    u8 b332;
+    u8 pad333[0x345];
+    Vec_89E40 vec;
+};
+vec4 clamp4(const vec4 &, float, float);
+extern "C" void func_00089E40(Obj_89E40 *self, const vec4 &v) {
+    self->v210 = clamp4(v, 0.0f, 1.0f);
+    if (self->b332 != 0) {
+        for (u32 i = 0; i < self->vec.size(); i++) {
+            ((s32 (*)(void *, s32, const vec4 *))func_0008A8A8)(self->vec[i], 0, &v);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_00089E40);
+#endif
 #endif
 
 #if FW_VERSION < 270
