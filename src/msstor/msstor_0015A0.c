@@ -658,7 +658,105 @@ void func_00003EA8(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 func_00004360(SceMSstorDev *dev, s32 srcBlock, s32 dstBlock, s32 startPage, s32 endPage, u8 *extra);
+
+s32 func_00003EC8(SceMSstorDev *dev, u16 logBlock, s32 startPage, s32 endPage, u8 *buf) {
+    u8 extra[16];
+    s32 oldPhys;
+    s32 newPhys;
+    s32 bad = 0;
+    s32 seg;
+    s32 lastPage;
+    u8 *writeBuf;
+    s32 ret;
+    s32 r;
+
+    ret = func_000034CC(dev, logBlock, &oldPhys);
+    if (ret != 0) {
+        return ret;
+    }
+    lastPage = (((((u8 *)dev)[0x4402] << 8) | ((u8 *)dev)[0x4403]) << 1) - 1;
+    extra[0] = 0xEF;
+    ret = func_0000366C(dev, oldPhys, 0, extra);
+    if (ret != 0) {
+        return ret;
+    }
+    seg = 0;
+    {
+        s32 tmp = logBlock - 0x1ED;
+        while (tmp > 0) {
+            tmp -= 0x1F0;
+            seg++;
+        }
+    }
+    extra[0] = 0xFF;
+    extra[1] = 0xFF;
+    extra[2] = logBlock >> 8;
+    extra[3] = logBlock;
+    while ((r = func_000031EC(dev, &newPhys, seg)) == 0) {
+        if (startPage > 0) {
+            ret = func_00004360(dev, oldPhys, newPhys, 0, startPage - 1, extra);
+            if (ret != 0) {
+                if (ret == -7) {
+                    bad = 1;
+                } else if (ret == -10) {
+                    continue;
+                } else {
+                    return ret;
+                }
+            }
+        }
+        if (buf == NULL) {
+            writeBuf = *(u8 **)((u8 *)dev + 0x4E78);
+            func_00004300(writeBuf, 0xFF, ((endPage - startPage) << 9) + 0x200);
+        } else {
+            writeBuf = buf;
+        }
+        ret = func_00008A54(dev, newPhys, startPage, endPage, (s32)writeBuf, (s32)extra);
+        if (ret != 0) {
+            if (ret == -10) {
+                continue;
+            }
+            return ret;
+        }
+        if (lastPage != endPage) {
+            ret = func_00004360(dev, oldPhys, newPhys, endPage + 1, lastPage, extra);
+            if (ret != 0) {
+                if (ret != -7) {
+                    if (ret == -10) {
+                        continue;
+                    }
+                    return ret;
+                }
+                bad = 1;
+            }
+        }
+        dev->l2p[logBlock] = newPhys;
+        if (!bad) {
+            ret = ((s32 (*)(SceMSstorDev *, s32))func_0000299C)(dev, oldPhys);
+            if (ret != 0) {
+                if (ret != -11) {
+                    return ret;
+                }
+                goto done;
+            }
+            dev->freeBlk[0][dev->freeCount[seg]++ + (seg << 4)] = oldPhys;
+        } else {
+            extra[0] = 0x7F;
+            ret = func_0000366C(dev, oldPhys, 0, extra);
+            if (ret != 0) {
+                return ret;
+            }
+        }
+    done:
+        return 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00003EC8);
+#endif
 
 s32 func_0000413C(SceMSstorDev *dev, s32 block, s32 page, u8 *extra) {
     s32 ret;
