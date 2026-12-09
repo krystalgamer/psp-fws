@@ -352,5 +352,8 @@ M2C_UNK sceSysregMsifIoDisable(s32);
 M2C_UNK sceSysregMsifIoEnable(s32);
 s32 sceSysregMsifResetDisable(s32);
 s32 sceSysregMsifResetEnable(s32);
+#if FW_VERSION == 100
+u32 strlen(const char *s);
+#endif
 
 #endif

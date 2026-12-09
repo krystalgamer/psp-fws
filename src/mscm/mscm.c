@@ -1,3 +1,4 @@
+/* cflags[100]: -Os -fno-builtin-strlen */
 /* cflags[201]: -Os */
 /* compiler[271]: 1.9.2 */
 /* cflags[271]: -O2 -frename-registers -mext */
@@ -689,7 +690,77 @@ INCLUDE_ASM("nonmatchings/mscm", sceMScmDetachCLD);
 
 INCLUDE_ASM("nonmatchings/mscm", sceMScmRegisterCLDM);
 
+#if FW_VERSION == 100
+s32 sceMScmUnRegisterCLDM(SceMScmCLDMInfo *info) {
+    SceMScmCLDM *head;
+    SceMScmCLDM *cur;
+    s32 slot;
+    s32 found;
+
+    if (info == NULL) {
+        return 0x80220081;
+    }
+    if (info->slot != 0) {
+        return 0x80220081;
+    }
+    if (D_00006F14[0].inService == 0) {
+        return 0x80220083;
+    }
+    if (info->nIds < 1 || info->nIds > 16) {
+        return 0x80220081;
+    }
+    if (info->load == NULL || info->unload == 0) {
+        if (info->path == NULL || strlen(info->path) >= 0x100) {
+            return 0x80220081;
+        }
+    }
+    if ((info->load == NULL && info->unload != 0) ||
+        (info->load != NULL && info->unload == 0)) {
+        return 0x80220081;
+    }
+    slot = info->slot;
+    if (info->cls >= 3) {
+        return 0x80220081;
+    }
+    head = &D_00006B54[slot][info->cls];
+    sceKernelWaitSema(D_00006ECC[slot], 1, 0);
+    found = 0;
+    cur = head->next;
+    while (head != cur) {
+        if (cur->info.path != NULL) {
+            if (strncmp(cur->info.path, info->path, 0xFF) == 0) {
+                found = 1;
+                break;
+            }
+        } else {
+            if (cur->info.load == info->load && cur->info.unload == info->unload) {
+                found = 1;
+                break;
+            }
+        }
+        cur = cur->next;
+    }
+    if (found) {
+        if (cur->info.args != 0) {
+            sceKernelFreeVpl(D_00006B50, (void *)cur->info.args);
+        }
+        if (cur->info.path != NULL) {
+            sceKernelFreeVpl(D_00006B50, cur->info.path);
+        }
+        cur->next->prev = cur->prev;
+        cur->prev->next = cur->next;
+        sceKernelFreeVpl(D_00006B50, cur);
+        D_00006F00[slot * 3 + cur->info.cls]--;
+    }
+    sceKernelSignalSema(D_00006ECC[slot], 1);
+    if (found != 0) {
+        return 0;
+    }
+    return 0x80220084;
+}
+#else
 INCLUDE_ASM("nonmatchings/mscm", sceMScmUnRegisterCLDM);
+#endif
 
 #if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/mscm", func_000015C8);
