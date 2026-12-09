@@ -10916,7 +10916,11 @@ void func_0014E438(void);
 M2C_UNK func_0014E6A0(s32);
 s32 func_0014E7FC(void);
 void func_0014EC0C(struct Unk_func_0014EC0C_0 *arg0);
+#if FW_VERSION == 100
+void func_0014ED3C(s32, s32, s32, s32, s32);
+#else
 s32 func_0014ED3C(s32, s32, s32, s32, s32);
+#endif
 char *func_0014F444(const char *s, char c);
 u32 func_0014F7AC(const char *s, const char *set);
 M2C_UNK func_00151E1C(void *);

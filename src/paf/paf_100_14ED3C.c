@@ -5,7 +5,30 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0014ED3C);
+void func_0014ED3C(s32 arg0, s32 size, s32 arg2, s32 left, s32 right) {
+    char *base = (char *)arg0;
+    s32 (*cmp)(const void *, const void *) = (s32 (*)(const void *, const void *))arg2;
+    void *pivot;
+    void *tmp;
+    tmp = __builtin_alloca(size);
+    pivot = __builtin_alloca(size);
+    sce_paf_private_memcpy(pivot, base + size * ((left + right) / 2), size);
+    s32 i = left;
+    s32 j = right;
+    do {
+        while (cmp(base + i * size, pivot) < 0) i++;
+        while (cmp(pivot, base + j * size) < 0) j--;
+        if (i <= j) {
+            sce_paf_private_memcpy(tmp, base + i * size, size);
+            sce_paf_private_memcpy(base + i * size, base + j * size, size);
+            sce_paf_private_memcpy(base + j * size, tmp, size);
+            i++;
+            j--;
+        }
+    } while (i <= j);
+    if (left < j) func_0014ED3C(arg0, size, arg2, left, j);
+    if (i < right) func_0014ED3C(arg0, size, arg2, i, right);
+}
 
 void sce_paf_private_qsort(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if ((((arg0 == 0) | (arg3 == 0)) != 0) || (((arg1 == 0) | (arg2 == 0)) != 0)) {
