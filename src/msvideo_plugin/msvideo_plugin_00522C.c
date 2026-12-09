@@ -4594,7 +4594,58 @@ extern "C" void func_000108D0(Obj108D0 *arg0, s32 arg1, paf::PhHandler *arg2) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000108D0);
 #endif
 
+#if FW_VERSION == 100
+struct Range_114B8 { s32 lo; s32 hi; };
+extern Range_114B8 D_00062788[3];
+
+struct Item_10964 {
+    u8 pad[0x344];
+    float f344;
+    inline float getX() const { return f344; }
+};
+
+struct Obj_10964 {
+    u8 pad[0x410];
+    Item_10964 *items[0x12];
+    float f458;
+};
+
+static inline bool le_10964(s32 a, s32 b) { return a <= b; }
+
+extern "C" s32 func_00010964(Obj_10964 *self, u32 idx) {
+    if (idx >= 3) {
+        return -1;
+    }
+    s32 lo = D_00062788[idx].lo;
+    s32 hi = D_00062788[idx].hi;
+    s32 res = -1;
+    while (le_10964(lo, hi)) {
+        s32 mid = lo + ((hi - lo) >> 1);
+        float target = self->f458;
+        s32 next = mid + 1;
+        if (self->items[mid]->getX() < target) {
+            if (mid == D_00062788[idx].hi) {
+                res = mid;
+                break;
+            }
+            if (target <= self->items[next]->getX()) {
+                res = mid;
+                break;
+            }
+            lo = next;
+        } else {
+            if (mid == D_00062788[idx].lo) {
+                res = mid;
+                break;
+            }
+            hi = mid - 1;
+        }
+    }
+    return res;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010964);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010A30);
 #endif
@@ -4674,11 +4725,53 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00011254);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00011324);
 
+#if FW_VERSION == 100
+extern s32 D_000495D4;
+
+struct Item_113E0 {
+    virtual s32 IsType(s32 type);
+    u8 pad[0x330];
+    VWStr f334;
+    u8 pad2[0xC];
+    VWStr f348;
+    u8 pad3[0x4];
+    s32 f354;
+};
+
+struct Obj_113E0 {
+    u8 pad[0x410];
+    Item_113E0 *items[0xE];
+};
+
+static inline Item_113E0 *cast_113E0(Item_113E0 *it, Item_113E0 *&slot) {
+    return it->IsType(D_000495D4) ? slot : 0;
+}
+
+extern "C" s32 func_000113E0(Obj_113E0 *self, const VWStr &str, s32 flags) {
+    u32 idx = (flags & 0xFFFF) - 1;
+    if (idx < 0xE) {
+        Item_113E0 *it = self->items[idx];
+        if (it != 0) {
+            if ((flags >> 16) & 1) {
+                Item_113E0 *p = cast_113E0(it, self->items[idx]);
+                if (__builtin_expect(p != 0, 0)) {
+                    p->f348 = str;
+                    if ((flags >> 20) & 1) {
+                        p->f354 ^= 1;
+                    }
+                }
+            } else {
+                it->f334 = str;
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000113E0);
+#endif
 
 #if FW_VERSION == 100
-struct Range_114B8 { s32 lo; s32 hi; };
-extern Range_114B8 D_00062788[3];
 struct Widget_114B8 {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
