@@ -824,7 +824,67 @@ INCLUDE_RODATA("nonmatchings/loadcorei", D_000079DC);
 
 INCLUDE_RODATA("nonmatchings/loadcorei", D_000079FC);
 
+#if FW_VERSION == 100
+void func_00003C00(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
+
+s32 sceKernelProbeExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    s32 ret;
+
+    if (func_000039A8(buf) != 0) {
+        buf += 0x40;
+    }
+    if (execInfo->isDecrypted == 0) {
+        ret = sceKernelCheckExecFile(buf, execInfo);
+        if (ret < 0) {
+            Kprintf("loadelf.c:%s:sceKernelCheckExecFile failed: 0x%08x\n", "sceKernelProbeExecutableObject", ret);
+            return ret;
+        }
+    }
+    switch (execInfo->elfType) {
+    case -1:
+    case 0:
+        break;
+    case 1:
+    case 2: {
+        u32 cpuid;
+        func_00003C00(buf, execInfo);
+        execInfo->moduleInfo = (SceModuleInfo *)(buf + execInfo->moduleInfoOffset);
+        execInfo->modInfoAttribute = execInfo->moduleInfo->modAttribute;
+        __asm__ volatile("mfc0 %0, $22" : "=r"(cpuid));
+        if (cpuid == 0 && execInfo->isDecrypted == 0) {
+            if (execInfo->modInfoAttribute & 0x800) {
+                Kprintf("***** WARNING: ");
+                Kprintf("Cannot load plain VSH module");
+                Kprintf(" *****\n");
+            }
+            switch (execInfo->apiType) {
+            case 0x11:
+            case 0x120:
+            case 0x121:
+            case 0x130:
+            case 0x131:
+            case 0x141:
+            case 0x142:
+                Kprintf("***** WARNING: ");
+                Kprintf("Cannot load plain USER module");
+                Kprintf(" in API 0x%08x ", execInfo->apiType);
+                Kprintf(" *****\n");
+                break;
+            }
+        }
+        break;
+    }
+    case 3:
+        func_000039CC(buf, execInfo);
+        break;
+    default:
+        break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadcorei", sceKernelProbeExecutableObject);
+#endif
 
 INCLUDE_RODATA("nonmatchings/loadcorei", D_00007AD8);
 

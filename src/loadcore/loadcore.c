@@ -2376,6 +2376,65 @@ INCLUDE_RODATA("nonmatchings/loadcore", D_00006D78);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/loadcore", func_0000395C);
+#elif FW_VERSION == 100
+void func_000034C4(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
+
+s32 sceKernelProbeExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    s32 ret;
+
+    if (func_0000326C(buf) != 0) {
+        buf += 0x40;
+    }
+    if (execInfo->isDecrypted == 0) {
+        ret = sceKernelCheckExecFile(buf, execInfo);
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    switch (execInfo->elfType) {
+    case -1:
+    case 0:
+        break;
+    case 1:
+    case 2: {
+        u32 cpuid;
+        func_000034C4(buf, execInfo);
+        execInfo->moduleInfo = (SceModuleInfo *)(buf + execInfo->moduleInfoOffset);
+        execInfo->modInfoAttribute = execInfo->moduleInfo->modAttribute;
+        __asm__ volatile("mfc0 %0, $22" : "=r"(cpuid));
+        if (cpuid == 0 && execInfo->isDecrypted == 0) {
+            if (execInfo->modInfoAttribute & 0x1000) {
+                Kprintf("Cannot load plain kernel module\n");
+                execInfo->elfType = -1;
+                return -1;
+            }
+            if (execInfo->modInfoAttribute & 0x800) {
+                Kprintf("Cannot load plain VSH module\n");
+                execInfo->elfType = -1;
+                return -1;
+            }
+            switch (execInfo->apiType) {
+            case 0x11:
+            case 0x120:
+            case 0x130:
+            case 0x131:
+            case 0x141:
+            case 0x142:
+                Kprintf("Cannot load plain USER module ");
+                Kprintf(" in API 0x%08x\n", execInfo->apiType);
+                return -1;
+            }
+        }
+        break;
+    }
+    case 3:
+        func_00003290(buf, execInfo);
+        break;
+    default:
+        break;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelProbeExecutableObject);
 #endif
