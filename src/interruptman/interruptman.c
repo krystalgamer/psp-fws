@@ -689,7 +689,54 @@ void sceKernelDisableIntr(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
+#if FW_VERSION == 100
+static inline void clearCop0StatusBits(u32 mask) {
+    u32 bits = mask & 0xFF00;
+    __asm__ __volatile__("mtc0 %0, $12" : : "r"(getCop0Status() & ~bits));
+}
+
+static inline void setCop0StatusBits(u32 mask) {
+    u32 bits = mask & 0xFF00;
+    __asm__ __volatile__("mtc0 %0, $12" : : "r"(getCop0Status() | bits));
+}
+
+s32 sceKernelResumeIntr(s32 intrNum, s32 enable) {
+    s32 ret = 0;
+    s32 intr;
+    u32 mask;
+    Interrupt *tab;
+
+    if ((u32)intrNum >= 67) {
+        return 0x80020065;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    mask = func_00000000(intrNum);
+    tab = g_intrInfo.intr;
+    if (tab[intrNum].handler == NULL) {
+        ret = 0x80020068;
+        if (intrNum < 64) {
+            IntrDisableAll(intrNum);
+        } else {
+            clearCop0StatusBits(mask);
+        }
+    } else if (intrNum < 64) {
+        if (enable == 0) {
+            IntrDisableAll(intrNum);
+        } else {
+            IntrEnableLevels(intrNum);
+            IntrUpdateMask();
+        }
+    } else {
+        if (enable == 0) {
+            clearCop0StatusBits(mask);
+        } else {
+            setCop0StatusBits(mask);
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+}
+#elif FW_VERSION < 150 || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelResumeIntr);
 #endif
 
