@@ -287,7 +287,7 @@ struct mbuf {
     struct {
         struct ifnet *rcvif;    /* 0x14 */
         s32 len;                /* 0x18 */
-        struct mbuf *aux;       /* 0x1C */
+        u32 csum_flags;         /* 0x1C */
         s16 unk20;              /* 0x20 rf info (adhoc) */
         s16 unk22;
         u32 unk24;
