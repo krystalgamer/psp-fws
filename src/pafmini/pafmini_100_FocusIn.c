@@ -558,7 +558,50 @@ extern "C" s32 func_00071810(paf::PhXmList *self, s32 from, s32 to) {
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00071810);
 #endif
 
+#if FW_VERSION == 100
+struct Node_718F0 {
+    Node_718F0 *prev;
+    Node_718F0 *next;
+    s32 val;
+};
+struct Iter_718F0 {
+    Node_718F0 *node;
+    Iter_718F0() : node(0) {}
+    Iter_718F0(Node_718F0 *n) : node(n) {}
+    Iter_718F0(const Iter_718F0 &o) : node(o.node) {}
+    Iter_718F0 &operator++() { node = node->next; return *this; }
+};
+struct List_718F0 {
+    Node_718F0 *head;
+    Iter_718F0 begin() { return Iter_718F0(head->next); }
+};
+struct Obj_718F0 {
+    u8 pad00[0x390];
+    List_718F0 list;
+};
+static inline void adv_718F0(Iter_718F0 &it, s32 n) {
+    while (n > 0) {
+        ++it;
+        n--;
+    }
+}
+extern "C" s32 func_000718F0(Obj_718F0 *self, s32 a1, s32 a2) {
+    if (a1 < 0) return -1;
+    if (a2 < 0) return -1;
+    Iter_718F0 it1;
+    Iter_718F0 it2;
+    it1 = it2 = self->list.begin();
+    adv_718F0(it1, a1);
+    adv_718F0(it2, a2);
+    ((Iter_718F0 (*)(List_718F0 *, Iter_718F0, s32 *))func_00071FC4)(&self->list, it2, &it1.node->val);
+    ((Iter_718F0 (*)(List_718F0 *, Iter_718F0, s32 *))func_00071FC4)(&self->list, it1, &it2.node->val);
+    ((Iter_718F0 (*)(List_718F0 *, Iter_718F0))func_00071EDC)(&self->list, it1);
+    ((Iter_718F0 (*)(List_718F0 *, Iter_718F0))func_00071EDC)(&self->list, it2);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_000718F0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_000719FC);
 
