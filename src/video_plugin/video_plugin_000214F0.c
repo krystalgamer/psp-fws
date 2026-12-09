@@ -2375,8 +2375,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000220E8);
 #endif
 
 #if FW_VERSION == 100
-void func_000220E8(void *arg0) {
-    func_000257E4((s32) (arg0 + (M2C_FIELD(arg0, s32 *, 0xC) << 6) + 0x24));
+void func_000220E8(void *arg0, s32 arg1) {
+    func_000257E4((s32) (arg0 + (M2C_FIELD(arg0, s32 *, 0xC) << 6) + 0x24), arg1);
 }
 #endif
 
@@ -2548,7 +2548,36 @@ extern "C" s32 func_00022570(u8 *a, s32 b, s32 c) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022570);
 #endif
 
+#if FW_VERSION == 100
+struct Buf_22610 {
+    u8 f00[0xC];
+    u8 f0C[0x10];
+    u8 f1C[0x14];
+    inline s32 set(void *t, s32 a, s32 b) { return func_00025A74(this, (s32)t, a, b); }
+};
+
+extern "C" s32 func_00022610(u8 *a, s32 b, s32 c, s32 d) {
+    Buf_22610 buf;
+    s32 tmp[4];
+    s32 args[2];
+    s32 r;
+    args[0] = c;
+    func_00025670(&buf);
+    r = func_000261F8((s32)(a + (*(s32 *)(a + 0xC) << 6) + 0x18), &buf, b);
+    *(s32 *)(a + 4) = r;
+    if (r != 0) return r;
+    func_000257E4((s32)&buf, args[0]);
+    r = func_0002EBD0(&args[0], &args[1]);
+    *(s32 *)(a + 4) = r;
+    if (r != 0) return r;
+    if (args[1] != 0x1B) return 2;
+    func_000267F4((s32)tmp);
+    buf.set(tmp, args[0], args[1]);
+    return func_00026880((s32)buf.f0C, d);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022610);
+#endif
 #endif
 
 #if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 260)
@@ -2611,7 +2640,29 @@ extern "C" s32 func_000228D8(u8 *a, s32 b, s32 c) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000228D8);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00022978(u8 *a, s32 b, s32 c, s32 d) {
+    Buf_22610 buf;
+    s32 tmp[4];
+    s32 args[2];
+    s32 r;
+    args[0] = c;
+    func_00025670(&buf);
+    r = func_000261F8((s32)(a + (*(s32 *)(a + 0xC) << 6) + 0x18), &buf, b);
+    *(s32 *)(a + 4) = r;
+    if (r != 0) return r;
+    func_000257E4((s32)&buf, args[0]);
+    r = func_0002EBD0(&args[0], &args[1]);
+    *(s32 *)(a + 4) = r;
+    if (r != 0) return r;
+    if (args[1] != 0xB1) return 2;
+    func_000269E0((s32)tmp);
+    buf.set(tmp, args[0], args[1]);
+    return func_00026A6C((s32)buf.f1C, d);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022978);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
