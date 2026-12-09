@@ -209,9 +209,58 @@ s32 func_000C5EAC(u8 *p, s32 a) {
     return *(s32 *) q;
 }
 
-INCLUDE_ASM("nonmatchings/paf_0C52B8c", func_0006D800);
-
 extern char D_001A5B38;
+struct Obj6DA1C;
+struct MapIter_6D800 {
+    void *node;
+    u32 pad[3];
+};
+struct FontSlot_6D800 {
+    void *h;
+    u32 key;
+    s32 ref;
+};
+extern "C" s32 func_0006DA1C(Obj6DA1C *, s32, float);
+extern "C" char *func_0006DE6C(s32, const s32 *);
+extern "C" void *func_000BA18C(s32, u32, s32, s32 *);
+extern "C" void *func_000BA300(s32, u32, u32, s32 *);
+
+extern "C" void func_0006D800(FontSlot_6D800 **self, s32 idx, float sz) {
+    FontSlot_6D800 **slotPtr = &self[idx != 0];
+    PafSemaLock lock(&D_001A5B48);
+    u32 key = (u32) func_0006DA1C((Obj6DA1C *) self, idx, sz);
+    if (*slotPtr != 0) {
+        if ((*slotPtr)->key == key) return;
+        func_000C6198((s32) *slotPtr);
+        *slotPtr = 0;
+    }
+    u32 k1 = key;
+    MapIter_6D800 it, end;
+    func_000C6840((s32 *) &it, (s32) &D_001A5B38, (s32) &k1);
+    end.node = 0;
+    if (it.node == end.node) {
+        FontSlot_6D800 *ns = (FontSlot_6D800 *) sce_paf_private_malloc(sizeof(FontSlot_6D800));
+        *slotPtr = ns;
+        if (ns == 0) return;
+        ns->ref = 1;
+        ns->key = key;
+        s32 err;
+        if (*(bool *) &D_00138868) {
+            ns->h = func_000BA18C(D_001A5B34, key, 0, &err);
+        } else {
+            u32 *p = (idx == 0) ? D_001397A8 : D_001397A0;
+            (*slotPtr)->h = func_000BA300(D_001A5B34, p[0], p[1], &err);
+        }
+        s32 k2 = (s32) key;
+        *(FontSlot_6D800 **) func_0006DE6C((s32) &D_001A5B38, &k2) = *slotPtr;
+    } else {
+        s32 k3 = (s32) key;
+        FontSlot_6D800 *found = *(FontSlot_6D800 **) func_0006DE6C((s32) &D_001A5B38, &k3);
+        *slotPtr = found;
+        found->ref++;
+    }
+}
+
 struct R_C6198 { int *p; int q; int cnt; };
 void a_C6198(void *, void *) __asm__("func_000C68A8");
 void f_C6198(void *) __asm__("sce_paf_private_free");
@@ -279,7 +328,82 @@ extern "C" s32 func_0006DA1C(Obj6DA1C *self, s32 mode, float f) {
 INCLUDE_ASM("nonmatchings/paf_0C52B8c", func_0006DA1C);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_0C52B8c", func_0006DAD8);
+struct FontHandleSub_6DAD8 {
+    u8 pad00[0x180];
+    u32 f180;
+    u32 f184;
+};
+struct FontHandleInner_6DAD8 {
+    u8 pad00[0x58];
+    FontHandleSub_6DAD8 sub;
+};
+struct FontHandle_6DAD8 {
+    u32 pad0;
+    FontHandleInner_6DAD8 *inner;
+};
+struct FontSlot_6DAD8 {
+    FontHandle_6DAD8 *h;
+};
+struct FontObj_6DAD8 {
+    FontSlot_6DAD8 *slot0;
+    FontSlot_6DAD8 *slot1;
+    u32 pad08;
+    u32 pad0C;
+    float size;
+    float scale;
+    s32 f18;
+    u32 f1C;
+    u32 f20;
+    u32 f24;
+};
+struct FontInfo_6DAD8 {
+    u8 pad00[0x8];
+    s32 f08;
+    u8 pad0C[0x46];
+    u16 f52;
+    u8 pad54[0x8];
+    float f5C;
+    u8 pad60[0x110 - 0x60];
+};
+extern "C" s32 func_000BA3D0(s32, s32);
+
+extern "C" s32 func_0006DAD8(s32 self_) {
+    FontObj_6DAD8 *self = (FontObj_6DAD8 *) self_;
+    FontInfo_6DAD8 info;
+    FontHandleSub_6DAD8 *sub;
+    float sz = self->size;
+    self->f18 = 0;
+    self->f1C = 0;
+    self->f20 = 0;
+    self->f24 = 0;
+    func_0006D800((FontSlot_6D800 **) self, 1, sz);
+    if (self->slot1 != 0 && self->slot1->h != 0) {
+        if (func_000BA3D0((s32) self->slot1->h, (s32) &info) == 0) {
+            if (info.f5C != self->size) {
+                sz = info.f5C;
+            }
+            self->f18 = info.f08;
+            self->f1C = info.f52;
+            sub = &self->slot1->h->inner->sub;
+            self->f20 = sub->f180;
+            self->f24 = sub->f184;
+        }
+    }
+    func_0006D800((FontSlot_6D800 **) self, 0, sz);
+    if (self->slot0 != 0 && self->slot0->h != 0) {
+        if (func_000BA3D0((s32) self->slot0->h, (s32) &info) == 0) {
+            if (self->f18 < info.f08) self->f18 = info.f08;
+            if (self->f1C < info.f52) self->f1C = info.f52;
+            sub = &self->slot1->h->inner->sub;
+            if (self->f20 < sub->f180) self->f20 = sub->f180;
+            if (self->f24 < sub->f184) self->f24 = sub->f184;
+        }
+    }
+    if (self->size == 0.0f) {
+        self->size = sz;
+    }
+    self->scale = (sz != 0.0f) ? (self->size / sz) : 0.0f;
+}
 
 extern "C" float func_000C6500(float);
 extern "C" void func_000C6480(char *p);

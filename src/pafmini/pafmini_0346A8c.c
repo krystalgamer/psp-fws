@@ -224,9 +224,58 @@ extern "C" s32 func_000417AC_s209(void *arg0, s32 arg1) {
     return var_v0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_00059784);
-
 extern char D_000E1EC0;
+struct Obj599A0;
+struct MapIter_59784 {
+    void *node;
+    u32 pad[3];
+};
+struct FontSlot_59784 {
+    void *h;
+    u32 key;
+    s32 ref;
+};
+extern "C" s32 func_000599A0(Obj599A0 *, s32, float);
+extern "C" char *func_00059DF0(void *, const s32 *);
+extern "C" void *func_0009F6D8(s32, u32, s32, s32 *);
+extern "C" void *func_0009F84C(s32, s32, s32, s32 *);
+
+extern "C" void func_00059784(FontSlot_59784 **self, s32 idx, float sz) {
+    FontSlot_59784 **slotPtr = &self[idx != 0];
+    PafSemaLock lock(&D_000E1ED0);
+    u32 key = (u32) func_000599A0((Obj599A0 *) self, idx, sz);
+    if (*slotPtr != 0) {
+        if ((*slotPtr)->key == key) return;
+        func_00041A98((s32) *slotPtr);
+        *slotPtr = 0;
+    }
+    u32 k1 = key;
+    MapIter_59784 it, end;
+    func_00042140((s32 *) &it, (s32) &D_000E1EC0, (s32) &k1);
+    end.node = 0;
+    if (it.node == end.node) {
+        FontSlot_59784 *ns = (FontSlot_59784 *) sce_paf_private_malloc(sizeof(FontSlot_59784));
+        *slotPtr = ns;
+        if (ns == 0) return;
+        ns->ref = 1;
+        ns->key = key;
+        s32 err;
+        if (*(bool *) &D_0010ED38) {
+            ns->h = func_0009F6D8(D_000E1EBC, key, 0, &err);
+        } else {
+            S591E0 *p = (idx == 0) ? &D_0010FA14 : &D_0010FA0C;
+            (*slotPtr)->h = func_0009F84C(D_000E1EBC, p->a, p->b, &err);
+        }
+        s32 k2 = (s32) key;
+        *(FontSlot_59784 **) func_00059DF0(&D_000E1EC0, &k2) = *slotPtr;
+    } else {
+        s32 k3 = (s32) key;
+        FontSlot_59784 *found = *(FontSlot_59784 **) func_00059DF0(&D_000E1EC0, &k3);
+        *slotPtr = found;
+        found->ref++;
+    }
+}
+
 struct R_41A98 { int *p; int q; int cnt; };
 void a_41A98(void *, void *) __asm__("func_000421A8");
 void f_41A98(void *) __asm__("sce_paf_private_free");
@@ -294,7 +343,82 @@ extern "C" s32 func_000599A0(Obj599A0 *self, s32 mode, float f) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_000599A0);
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_00059A5C);
+struct FontHandleSub_59A5C {
+    u8 pad00[0x180];
+    u32 f180;
+    u32 f184;
+};
+struct FontHandleInner_59A5C {
+    u8 pad00[0x58];
+    FontHandleSub_59A5C sub;
+};
+struct FontHandle_59A5C {
+    u32 pad0;
+    FontHandleInner_59A5C *inner;
+};
+struct FontSlot_59A5C {
+    FontHandle_59A5C *h;
+};
+struct FontObj_59A5C {
+    FontSlot_59A5C *slot0;
+    FontSlot_59A5C *slot1;
+    u32 pad08;
+    u32 pad0C;
+    float size;
+    float scale;
+    s32 f18;
+    u32 f1C;
+    u32 f20;
+    u32 f24;
+};
+struct FontInfo_59A5C {
+    u8 pad00[0x8];
+    s32 f08;
+    u8 pad0C[0x46];
+    u16 f52;
+    u8 pad54[0x8];
+    float f5C;
+    u8 pad60[0x110 - 0x60];
+};
+extern "C" s32 func_0009F91C(s32, s32);
+
+extern "C" s32 func_00059A5C(s32 self_) {
+    FontObj_59A5C *self = (FontObj_59A5C *) self_;
+    FontInfo_59A5C info;
+    FontHandleSub_59A5C *sub;
+    float sz = self->size;
+    self->f18 = 0;
+    self->f1C = 0;
+    self->f20 = 0;
+    self->f24 = 0;
+    func_00059784((FontSlot_59784 **) self, 1, sz);
+    if (self->slot1 != 0 && self->slot1->h != 0) {
+        if (func_0009F91C((s32) self->slot1->h, (s32) &info) == 0) {
+            if (info.f5C != self->size) {
+                sz = info.f5C;
+            }
+            self->f18 = info.f08;
+            self->f1C = info.f52;
+            sub = &self->slot1->h->inner->sub;
+            self->f20 = sub->f180;
+            self->f24 = sub->f184;
+        }
+    }
+    func_00059784((FontSlot_59784 **) self, 0, sz);
+    if (self->slot0 != 0 && self->slot0->h != 0) {
+        if (func_0009F91C((s32) self->slot0->h, (s32) &info) == 0) {
+            if (self->f18 < info.f08) self->f18 = info.f08;
+            if (self->f1C < info.f52) self->f1C = info.f52;
+            sub = &self->slot1->h->inner->sub;
+            if (self->f20 < sub->f180) self->f20 = sub->f180;
+            if (self->f24 < sub->f184) self->f24 = sub->f184;
+        }
+    }
+    if (self->size == 0.0f) {
+        self->size = sz;
+    }
+    self->scale = (sz != 0.0f) ? (self->size / sz) : 0.0f;
+}
 
 void func_00041D80(void *arg0) {
     func_00041E00(M2C_FIELD(arg0, float *, 0x10));
