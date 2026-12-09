@@ -790,7 +790,40 @@ extern "C" s32 func_0002CE88(s32 arg0) {
     return -5;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 sceKernelSignalSema(s32 id, s32 n);
+extern "C" s32 sceKernelGetThreadId(void);
+struct Mtx_2CF20 { s32 sema; s32 evf; s32 owner; };
+extern "C" s32 func_0002CF20(s32 id) {
+    u32 tmp;
+    u32 out;
+    s32 ret = 0;
+    Mtx_2CF20 *m = (Mtx_2CF20 *)func_0002CC7C(id, (s32 *)&tmp);
+    if (m == 0) return -5;
+    while (ret == 0) {
+        s32 r = sceKernelWaitSema(m->sema, 1, 0);
+        if (r == 0) {
+            if (m->owner == -1) {
+                m->owner = sceKernelGetThreadId();
+                sceKernelClearEventFlag(m->evf, ~1U);
+                sceKernelSignalSema(m->sema, 1);
+                return ret;
+            }
+            sceKernelSignalSema(m->sema, 1);
+            if (sceKernelWaitEventFlag(m->evf, 1, 0, &out, 0) != 0) {
+                ret = -5;
+                break;
+            }
+        } else {
+            sce_paf_private_printf("Error in sceKernelWaitSema 0x%08x\n", r);
+            ret = -5;
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002CF20);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 sceKernelSignalSema(s32 id, s32 n);
