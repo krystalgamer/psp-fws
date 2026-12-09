@@ -4295,7 +4295,70 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00003F94);
 
 INCLUDE_ASM("nonmatchings/lfatfs", ufat_dopen);
 
+#if FW_VERSION == 100
+void func_00006098(const u8 *sfn, u8 *dst);
+void func_000061A8(UFatUnit *unit, const u8 *de, SceIoStat *stat);
+
+s32 func_00004398(s32 a0, s32 a1) {
+    SceIoIob *iob = (SceIoIob *)a0;
+    SceIoDirent *dir = (SceIoDirent *)a1;
+    u8 ent[0x20];
+    UFatNode *node = iob->i_private;
+    UFatUnit *unit = node->unit;
+    s32 lfnChk = -1;
+    s32 ret;
+    u32 chk;
+    s32 i;
+    u8 *p;
+
+    if (dir == NULL) {
+        return 0x80010016;
+    }
+    bzero(dir->d_name, 0x100);
+    while (1) {
+        ret = func_0000168C((s32)node, (s32)ent, 0x20, 1);
+        if (ret < 0) {
+            return ret;
+        }
+        if ((u32)ret < 0x20) {
+            goto ret0;
+        }
+        if (ent[0] == 0) {
+            goto ret0;
+        }
+        if (ent[0] == 0xE5) {
+            lfnChk = -1;
+            continue;
+        }
+        if (unit->nameMode != 1 && ent[11] == 0x0F) {
+            lfnChk = func_000017FC(unit, (u8 *)dir->d_name, ent, lfnChk);
+            continue;
+        }
+        if (ent[11] & 8) {
+            lfnChk = -1;
+            continue;
+        }
+        break;
+    }
+    p = ent;
+    chk = 0;
+    i = 0;
+    while (i++ < 11) {
+        chk = (((chk << 7) | (chk >> 1)) + *p++) & 0xFF;
+    }
+    if (lfnChk == (s32)chk) {
+        func_000019E8(unit, (u8 *)dir->d_name);
+    } else {
+        func_00006098(ent, (u8 *)dir->d_name);
+    }
+    func_000061A8(unit, ent, &dir->d_stat);
+    return sizeof(SceIoDirent);
+ret0:
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", func_00004398);
+#endif
 
 INCLUDE_ASM("nonmatchings/lfatfs", func_00004510);
 

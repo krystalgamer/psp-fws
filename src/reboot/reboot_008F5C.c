@@ -1069,7 +1069,70 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000ABCC);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000AE8C);
 
+#if FW_VERSION == 100
+void func_0000AD20(const u8 *sfn, u8 *dst);
+void func_0000C244(UFatUnit *unit, const u8 *de, SceIoStat *stat);
+
+s32 func_0000AFCC(s32 a0, s32 a1) {
+    SceIoIob *iob = (SceIoIob *)a0;
+    SceIoDirent *dir = (SceIoDirent *)a1;
+    u8 ent[0x20];
+    UFatNode *node = iob->i_private;
+    UFatUnit *unit = node->unit;
+    s32 lfnChk = -1;
+    s32 ret;
+    u32 chk;
+    s32 i;
+    u8 *p;
+
+    if (dir == NULL) {
+        return 0x80010016;
+    }
+    bzero(dir->d_name, 0x100);
+    while (1) {
+        ret = func_000079E4((s32)node, (s32)ent, 0x20, 1);
+        if (ret < 0) {
+            return ret;
+        }
+        if ((u32)ret < 0x20) {
+            goto ret0;
+        }
+        if (ent[0] == 0) {
+            goto ret0;
+        }
+        if (ent[0] == 0xE5) {
+            lfnChk = -1;
+            continue;
+        }
+        if (unit->nameMode != 1 && ent[11] == 0x0F) {
+            lfnChk = func_00006AB4(unit, (u8 *)dir->d_name, ent, lfnChk);
+            continue;
+        }
+        if (ent[11] & 8) {
+            lfnChk = -1;
+            continue;
+        }
+        break;
+    }
+    p = ent;
+    chk = 0;
+    i = 0;
+    while (i++ < 11) {
+        chk = (((chk << 7) | (chk >> 1)) + *p++) & 0xFF;
+    }
+    if (lfnChk == (s32)chk) {
+        func_00007C3C(unit, (u8 *)dir->d_name);
+    } else {
+        func_0000AD20(ent, (u8 *)dir->d_name);
+    }
+    func_0000C244(unit, ent, &dir->d_stat);
+    return sizeof(SceIoDirent);
+ret0:
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000AFCC);
+#endif
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000B148);
 
