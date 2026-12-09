@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags: -O2 -fno-reorder-blocks -ffunction-sections */
+/* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_plugin_decls.h"
@@ -83,7 +83,78 @@ extern "C" s32 func_00038D48(s32 arg0, s32 arg1) {
     return r ? r : q;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00038C04", func_00038D78);
+struct CodecOps38D78 {
+    u8 pad[0x14];
+    s32 (*init)(void *, s32, s32);
+    s32 (*term)(void);
+};
+
+struct TrackEnt38D78 {
+    s32 f00;
+    s32 type;
+    s32 f08;
+};
+
+struct G63070_38D78 {
+    u8 pad00[0x1C];
+    TrackEnt38D78 *tracks;
+    u8 pad20[0xC];
+    s32 f2C;
+    s32 codecType;
+};
+
+extern CodecOps38D78 D_00061BC4;
+extern CodecOps38D78 D_00061BE8;
+extern CodecOps38D78 D_00061C0C;
+extern "C" s32 func_00038D18(s32);
+
+extern "C" s32 func_00038D78(s32 idx) {
+    if (func_00038D18(idx) != 0) {
+        return 0;
+    }
+    if ((*(G63070_38D78 *)&D_00063070).codecType != -1) {
+        (*(CodecOps38D78 **)&D_0006306C)->term();
+    }
+    s32 type = (*(G63070_38D78 *)&D_00063070).tracks[idx - 1].type;
+    if ((u32)type >= 6) {
+        return 0x5004;
+    }
+    s32 mode;
+    switch (type) {
+        case 0:
+            *(CodecOps38D78 **)&D_0006306C = &D_00061BC4;
+            (*(G63070_38D78 *)&D_00063070).codecType = 0;
+            break;
+        case 1:
+            *(CodecOps38D78 **)&D_0006306C = &D_00061BE8;
+            (*(G63070_38D78 *)&D_00063070).codecType = 1;
+            break;
+        case 2:
+        case 3:
+        case 4:
+        case 5: {
+            s32 t = (*(G63070_38D78 *)&D_00063070).tracks[idx - 1].type;
+            if (t == 2) {
+                mode = 0;
+            } else if (t == 3) {
+                mode = 0;
+            } else if (t == 4) {
+                mode = 2;
+            } else {
+                mode = 3;
+            }
+            (*(G63070_38D78 *)&D_00063070).codecType = (*(G63070_38D78 *)&D_00063070).tracks[idx - 1].type;
+            *(CodecOps38D78 **)&D_0006306C = &D_00061C0C;
+            break;
+        }
+    }
+    s32 r = (*(CodecOps38D78 **)&D_0006306C)->init((void *)func_00048918, (*(G63070_38D78 *)&D_00063070).f2C, mode);
+    if (r != 0) {
+        (*(G63070_38D78 *)&D_00063070).codecType = -1;
+        *(CodecOps38D78 **)&D_0006306C = 0;
+    }
+    return r;
+}
 
 s32 func_00038EFC(void) {
     s32 var_v0;
