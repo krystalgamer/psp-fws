@@ -162,7 +162,71 @@ INCLUDE_ASM("nonmatchings/paf_0E3294", func_00089E40);
 #endif
 
 #if FW_VERSION < 270
+#if FW_VERSION == 100
+struct Vec_89F00 {
+    void **data;
+    u32 count;
+    void *&operator[](u32 i) { return data[i]; }
+};
+struct Obj_89F00 {
+    u8 pad00[0x208];
+    float f208;
+    u8 pad20C[4];
+    vec4 v210;
+    u8 pad220[0x130];
+    u32 f350;
+    u8 pad354[0x324];
+    Vec_89F00 vec;
+};
+extern "C" s32 func_000F1840(void *, s32, s32, bool);
+struct Vec_8A1D8;
+extern "C" void func_0008A1D8(Vec_8A1D8 *, s32);
+extern "C" void func_000F18E8(void *);
+extern "C" void _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE(void *, void *, void *);
+struct Lbl_89F00 {
+    u8 raw[0x330];
+    Lbl_89F00(void *p, void *a) { _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE(this, p, a); }
+};
+extern "C" s32 func_00089F00(Obj_89F00 *self, s32 count, bool flag) {
+    s32 ret = func_000F1840(self, 0, count - 1, flag);
+    if (ret != 0) return ret;
+    func_0008A1D8((Vec_8A1D8 *)&self->vec, count);
+    for (s32 i = 0; i < count; i++) {
+        self->vec[i] = new Lbl_89F00(self, 0);
+        ((s32 (*)(void *, s32, u32))(*(void ***)self->vec[i])[0x6C / 4])(self->vec[i], 0xE, (self->f350 & ~0xF0) | 0x30);
+        ((s32 (*)(void *, s32, s32))(*(void ***)self->vec[i])[0x6C / 4])(self->vec[i], 0xF, 0x70);
+        ((s32 (*)(void *, s32, float))(*(void ***)self->vec[i])[0x70 / 4])(self->vec[i], 0x1B, 7.605f);
+        {
+            vec4 one;
+            one.x = 1.0f; one.y = 1.0f; one.z = 1.0f; one.w = 1.0f;
+            ((s32 (*)(void *, s32, const vec4 &))(*(void ***)self->vec[i])[0x74 / 4])(self->vec[i], 0x25, one);
+        }
+        {
+            vec4 one;
+            one.x = 1.0f; one.y = 1.0f; one.z = 1.0f; one.w = 1.0f;
+            ((s32 (*)(void *, s32, const vec4 &))(*(void ***)self->vec[i])[0x74 / 4])(self->vec[i], 0x26, one);
+        }
+        ((s32 (*)(void *, s32, const vec4 *))func_0008A8A8)(self->vec[i], 0, &self->v210);
+        {
+            void *p = self->vec[i];
+            vec4 sc;
+            sc.x = 1.0f; sc.y = 1.0f; sc.z = 1.0f; sc.w = 0.0f;
+            ((s32 (*)(void *, const vec4 &))(*(void ***)p)[0x50 / 4])(p, sc);
+            ((paf::PhWidget *)p)->KillTimerCB(0x1000002);
+        }
+        {
+            paf::PhWidget *p = (paf::PhWidget *)self->vec[i];
+            float f = self->f208;
+            ((void (*)(void *, s32, float))(*(void ***)p)[0x54 / 4])(p, 1, f);
+            p->KillTimerCB(0x1000003);
+        }
+    }
+    func_000F18E8(self);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_00089F00);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
