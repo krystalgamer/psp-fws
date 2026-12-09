@@ -173,7 +173,28 @@ unsigned int func_00002B44(AtracInfo *info)
 	return base + off;
 }
 
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002C24);
+unsigned int func_00002C24(AtracInfo *info)
+{
+	unsigned int a, b;
+
+	switch (info->state) {
+	case 3:
+		return func_00002FBC(info->unk30, info->unk28, info->unk3C, info->unk44);
+	case 4:
+		a = func_00002044(info, info->unk18);
+		b = func_000020B4(info, info->unk1C);
+		return func_00002FE0(info->unk28, info->unk3C, a, b, info->unk44);
+	case 5:
+		if (info->unkC <= info->unk1C) {
+			a = func_00002044(info, info->unk18);
+			b = func_000020B4(info, info->unk1C);
+			return func_00002FE0(info->unk28, info->unk3C, a, b, info->unk44);
+		} else {
+			return func_00002FBC(info->unk30, info->unk28, info->unk3C, info->unk50);
+		}
+	}
+	return 0;
+}
 
 unsigned int func_00002CE0(AtracInfo *info)
 {

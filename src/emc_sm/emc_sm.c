@@ -582,7 +582,32 @@ s32 sceNandEraseBlockWithRetry(u32 ppn) {
     return ret;
 }
 
+#if FW_VERSION == 100
+s32 sceNandIsBadBlock(u32 ppn) {
+    u8 spare[16];
+    s32 i;
+    s32 ret;
+
+    if (ppn % g_nandInfo.pagesPerBlock != 0) {
+        return 0x80230008;
+    }
+    i = 0;
+loop:
+    ret = sceNandReadPagesRawAll(ppn, NULL, spare, 1);
+    if (ret >= 0) {
+        goto ok;
+    }
+    i++;
+    if (i < 4) {
+        goto loop;
+    }
+    return ret;
+ok:
+    return spare[5] != 0xFF;
+}
+#else
 INCLUDE_ASM("nonmatchings/emc_sm", sceNandIsBadBlock);
+#endif
 
 s32 sceNandDoMarkAsBadBlock(u32 ppn) {
     s32 i;
