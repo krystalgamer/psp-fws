@@ -7530,7 +7530,33 @@ INCLUDE_ASM("nonmatchings/lfatfs", df_init);
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000A4DC);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION == 100
+s32 ReadPhysicalPageExtraOnly(LFlashDev *dev, s32 ppn, void *extra) {
+    u32 buf[4];
+    s32 ret;
+
+    sceNandLock(0);
+    ret = sceNandReadExtraOnly(ppn + (dev->pagesPerBlock << 6), buf, 1);
+    sceNandUnlock();
+    __builtin_memcpy(extra, &buf[1], 12);
+    if (ret < 0) {
+        Kprintf("lflash.c:%s:sceNandReadExtraOnly failed 0x%x, ppn=0x%x\n", __FUNCTION__, ret, ppn);
+        switch (ret) {
+        case (s32)0x80230003:
+            Kprintf("lflash.c:%s:SCE_NAND_ERROR_READ_ECCFAILED, ppn=0x%08x\n", __FUNCTION__, ppn);
+            return 0x80230003;
+        case (s32)0x80230009:
+            Kprintf("lflash.c:%s:SCE_NAND_ERROR_READEXTRA_ECCFAILED, ppn=0x%08x\n", __FUNCTION__, ppn);
+            return 0x80230009;
+        default:
+            Kprintf("lflash.c:%s:sceNandReadExtraOnly failed 0x%x\n", __FUNCTION__, ret);
+            Kprintf("lflash.c:%s:ppn 0x%x\n", __FUNCTION__, ppn);
+            return ret;
+        }
+    }
+    return 0;
+}
+#elif FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/lfatfs", ReadPhysicalPageExtraOnly);
 #endif
 
