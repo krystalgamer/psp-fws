@@ -781,7 +781,55 @@ void ReleaseContextHooks(void) {
 }
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
+#if FW_VERSION == 100
+s32 sceKernelRegisterDebuggerIntrHandler(s32 intrNum, s32 subIntrNum, void *handler) {
+    s32 oldIntr;
+    s32 ret = 0;
+    Interrupt *base;
+    Interrupt *target;
+
+    if ((s32)handler < 0) {
+        u32 bad = ((u32)intrNum >> 31) | (intrNum >= 64);
+        if (!bad) {
+            oldIntr = sceKernelCpuSuspendIntr();
+            base = &g_intrInfo.intr[intrNum];
+            target = base;
+            if (base->numSubIntrs != 0) {
+                if (subIntrNum >= 0 && subIntrNum < (s32)base->numSubIntrs) {
+                    target = base->subIntrs[subIntrNum];
+                } else {
+                    ret = (subIntrNum != -1) ? 0x80020065 : 0x80020067;
+                    goto out;
+                }
+            } else {
+                if (subIntrNum != -1) {
+                    ret = 0x80020065;
+                    goto out;
+                }
+            }
+            if (target->handler == 0) {
+                SceModule *mod;
+                s32 gp;
+                target->handler = (s32)handler | 3;
+                mod = sceKernelFindModuleByAddress((u32)handler);
+                gp = (mod != NULL) ? mod->gpValue : 0;
+                target->numSubIntrs = 0;
+                target->noLogging = 1;
+                target->isSubIntr = (target != base);
+                target->level = 0;
+                target->gp = gp;
+                target->arg = NULL;
+            } else {
+                ret = 0x80020067;
+            }
+        out:
+            sceKernelCpuResumeIntr(oldIntr);
+            return ret;
+        }
+    }
+    return 0x80020065;
+}
+#elif FW_VERSION < 150 || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelRegisterDebuggerIntrHandler);
 #endif
 
