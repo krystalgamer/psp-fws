@@ -262,7 +262,30 @@ s32 sceUsbstorBootGetDataSize(u32 *size)
 INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootGetDataSize);
 #endif
 
+#if FW_VERSION == 100
+s32 sceUsbstorBootSetStatus(s32 status)
+{
+    u32 k1 = shiftK1();
+    s32 intr = sceKernelCpuSuspendIntr();
+    s32 ret;
+
+    if (D_00001F20.unk0[0] != 0) {
+        D_00001F20.status = status;
+        if (status == 1) {
+            D_00001F20.flags |= 0x10;
+        }
+        ret = 0;
+    } else {
+        Kprintf("%serror - cannot set status: no connection\n", D_00001B60);
+        ret = 0x8024310C;
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(k1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootSetStatus);
+#endif
 
 s32 sceUsbstorBootRegisterNotify(SceUID evf)
 {
