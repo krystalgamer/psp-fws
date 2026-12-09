@@ -1231,7 +1231,77 @@ out:
     return ret;
 }
 
+#if FW_VERSION == 100
+extern u32 D_00008060;
+
+s32 func_00005D30(s32 a0, u8 *buf, s32 a2) {
+    u32 mac[2];
+    s32 flag = 0;
+    s32 ret;
+
+    D_00008060 = -1;
+    ret = sceMgrMSReadSeqPage(a0, buf, 0);
+    if (ret == (s32)0x80505008) {
+        ret = 5;
+        goto done;
+    }
+    if (ret >= 0) {
+        ret = func_00005A98(a0, (s32)mac, buf, a2, 0);
+        if (ret < 0) {
+            goto done;
+        }
+        ret = sceMgrMSCheckICV(a0, mac);
+        if (ret > (s32)0x80505007) {
+            return ret;
+        }
+        if (ret >= (s32)0x80505006) {
+            ret = 1;
+            goto done;
+        }
+        if (ret != (s32)0x80503003) {
+            goto done;
+        }
+        D_00008060 = __builtin_allegrex_wsbw(*(u32 *)(buf + 0xFFC));
+    } else {
+        if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
+            flag = 1;
+        } else {
+            goto done;
+        }
+    }
+    ret = sceMgrMSReadSeqPage(a0, buf, 1);
+    if (ret >= 0) {
+        if (flag == 1) {
+            D_00008060 = __builtin_allegrex_wsbw(*(u32 *)(buf + 0xFFC));
+        }
+        ret = func_00005A98(a0, (s32)mac, buf, a2, 0);
+        if (ret < 0) {
+            goto done;
+        }
+        ret = sceMgrMSWriteICV(a0, mac, 0);
+        if (ret < 0) {
+            if (ret == (s32)0x80505006 || ret == (s32)0x80505007 || ret == (s32)0x80505003) {
+                ret = 1;
+            }
+            goto done;
+        }
+        ret = sceMgrMSCompareICV(a0);
+        if (ret == (s32)0x80503003) {
+            ret = 1;
+        } else if (ret >= 0) {
+            ret = 2;
+        }
+    } else {
+        if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
+            ret = 1;
+        }
+    }
+done:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", func_00005D30);
+#endif
 
 INCLUDE_ASM("nonmatchings/msaudio", func_00005F4C);
 
