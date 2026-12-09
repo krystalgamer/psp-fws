@@ -567,9 +567,33 @@ extern "C" void func_0008D878(void *p) {
     t[0x78 / 4] = 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A7FB8);
+struct Surf8EB78;
+struct S_8ED90;
+struct Clut_8ED90;
+extern "C" s32 func_0008EB78(Surf8EB78 *, s32, s32);
+extern "C" s32 func_0008ED90(S_8ED90 *, Clut_8ED90 **);
+extern "C" void _ZN3paf7SurfaceC1Eii9ImageMode10ImageOrderbiPvi(void *, s32, s32, s32, s32, bool, s32, void *, s32);
 
-INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A80E4);
+static inline __attribute__((always_inline)) void init_A7FB8(u8 *self, s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 unk78) {
+    func_0008E13C(self, w, h, mode, 1, 1, numBuf, 0, 0);
+    *(void **)self = &D_000DB0D8;
+    *(s32 *)(self + 0x78) = unk78;
+    if (__builtin_expect(numBuf >= 2, 0)) {
+        func_0008EB78((Surf8EB78 *)self, 1, 1);
+    }
+    void *surf = operator new(0x78);
+    _ZN3paf7SurfaceC1Eii9ImageMode10ImageOrderbiPvi(surf, w, h, depthMode, 1, true, 1, 0, 0);
+    paf::SurfaceRCPtr<paf::Surface> tmp((paf::Surface *)surf);
+    func_0008ED90((S_8ED90 *)self, (Clut_8ED90 **)&tmp);
+}
+
+extern "C" void func_000A7FB8(u8 *self, s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 unk78) {
+    init_A7FB8(self, w, h, mode, numBuf, depthMode, unk78);
+}
+
+extern "C" void func_000A80E4(void *self, s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 unk78) {
+    init_A7FB8((u8 *)self, w, h, mode, numBuf, depthMode, unk78);
+}
 
 extern "C" s32 func_0008DD44(s32 *arg0) {
     s32 r = 0x64;
