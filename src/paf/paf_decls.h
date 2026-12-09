@@ -8041,10 +8041,10 @@ s32 func_00010904(void **arg0, void (*arg1)(void *, void *, void *, u8), void *a
 #endif
 M2C_UNK func_00010B58(s32, M2C_UNK, M2C_UNK);
 #ifdef __cplusplus
-int func_00011014(void *, void (*)(void*, void*, void*, bool), void *, void *, void *, int, bool);
+int func_00011014(void *, void (*)(void*, void*, void*, bool), void *, void *, void *, bool, bool);
 #endif
 #ifdef __cplusplus
-int func_00011178(void *, void (*)(void*, void*, void*, bool), void *, void *, void *, int);
+int func_00011178(void *, void (*)(void*, void*, void*, bool), void *, void *, void *, bool);
 #endif
 #if FW_VERSION == 100
 #ifdef __cplusplus

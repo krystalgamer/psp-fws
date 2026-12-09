@@ -406,7 +406,52 @@ int paf::PhHandler::HandleSystemEvent(paf::PhEvent* cxxp1) {
     return 1;
 }
 
+#if FW_VERSION == 100
+struct Elem_43550 { u32 w[4]; };
+struct Iter_43550 {
+    Elem_43550 *p;
+    Iter_43550(Elem_43550 *x) : p(x) {}
+    Iter_43550(const Iter_43550 &o) : p(o.p) {}
+};
+struct Vec_43550 {
+    Elem_43550 *data;
+    u32 count;
+    u32 pad[2];
+    Iter_43550 begin() { return Iter_43550(data); }
+    Iter_43550 end() { return Iter_43550(data + count); }
+};
+struct Obj_43550 {
+    u8 pad00[0x150];
+    Vec_43550 v150;
+    Vec_43550 v160;
+    Vec_43550 v170;
+    Vec_43550 v180;
+};
+extern "C" int func_00043550(void *self_, int flag_, void *outBegin_, void *outEnd_) {
+    Obj_43550 *self = (Obj_43550 *)self_;
+    u32 flag = (u32)flag_;
+    Iter_43550 *outBegin = (Iter_43550 *)outBegin_;
+    Iter_43550 *outEnd = (Iter_43550 *)outEnd_;
+    if (flag & 0x10000) {
+        *outBegin = self->v150.begin();
+        *outEnd = self->v150.end();
+    } else if (flag & 0x20000) {
+        *outBegin = self->v160.begin();
+        *outEnd = self->v160.end();
+    } else if (flag & 0x80000) {
+        *outBegin = self->v170.begin();
+        *outEnd = self->v170.end();
+    } else if (flag & 0x100000) {
+        *outBegin = self->v180.begin();
+        *outEnd = self->v180.end();
+    } else {
+        return -1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_05A5B4", func_00043550);
+#endif
 
 int paf::PhHandler::IsCallBack(int id) {
     PafCallBackIter first;

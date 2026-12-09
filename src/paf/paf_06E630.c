@@ -403,7 +403,52 @@ int paf::PhHandler::HandleSystemEvent(paf::PhEvent* cxxp1) {
     return 1;
 }
 
+#if FW_VERSION == 100
+struct Elem_C7C50 { u32 w[4]; };
+struct Iter_C7C50 {
+    Elem_C7C50 *p;
+    Iter_C7C50(Elem_C7C50 *x) : p(x) {}
+    Iter_C7C50(const Iter_C7C50 &o) : p(o.p) {}
+};
+struct Vec_C7C50 {
+    Elem_C7C50 *data;
+    u32 count;
+    u32 pad[2];
+    Iter_C7C50 begin() { return Iter_C7C50(data); }
+    Iter_C7C50 end() { return Iter_C7C50(data + count); }
+};
+struct Obj_C7C50 {
+    u8 pad00[0x150];
+    Vec_C7C50 v150;
+    Vec_C7C50 v160;
+    Vec_C7C50 v170;
+    Vec_C7C50 v180;
+};
+extern "C" int func_000C7C50(void *self_, int flag_, void *outBegin_, void *outEnd_) {
+    Obj_C7C50 *self = (Obj_C7C50 *)self_;
+    u32 flag = (u32)flag_;
+    Iter_C7C50 *outBegin = (Iter_C7C50 *)outBegin_;
+    Iter_C7C50 *outEnd = (Iter_C7C50 *)outEnd_;
+    if (flag & 0x10000) {
+        *outBegin = self->v150.begin();
+        *outEnd = self->v150.end();
+    } else if (flag & 0x20000) {
+        *outBegin = self->v160.begin();
+        *outEnd = self->v160.end();
+    } else if (flag & 0x80000) {
+        *outBegin = self->v170.begin();
+        *outEnd = self->v170.end();
+    } else if (flag & 0x100000) {
+        *outBegin = self->v180.begin();
+        *outEnd = self->v180.end();
+    } else {
+        return -1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_06E630", func_000C7C50);
+#endif
 
 int paf::PhHandler::IsCallBack(int id) {
     PafCallBackIter first;

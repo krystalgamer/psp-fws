@@ -6011,10 +6011,10 @@ s32 func_0000FCB8(void *arg0);
 s32 *func_0000FCF0(void);
 s32 func_0000FF30(s32, s32, s32, s32, s32);
 #ifdef __cplusplus
-int func_000103DC(void *, void (*)(void*, void*, void*, bool), void *, void *, void *, int, bool);
+int func_000103DC(void *, void (*)(void*, void*, void*, bool), void *, void *, void *, bool, bool);
 #endif
 #ifdef __cplusplus
-int func_000104F8(void *, void (*)(void*, void*, void*, bool), void *, void *, void *, int);
+int func_000104F8(void *, void (*)(void*, void*, void*, bool), void *, void *, void *, bool);
 #endif
 #ifdef __cplusplus
 int func_00010664(s32, void (*)(void*, void*, void*, bool), void *, void *, void *);
