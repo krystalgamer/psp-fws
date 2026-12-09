@@ -386,7 +386,56 @@ extern "C" s32 func_0001F9F8(KO1F9F8 *self, paf::PhEvent *ev) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001F9F8);
 #endif
 
+#if FW_VERSION == 100
+struct Ev_1FB04 {
+    u8 pad0[8];
+    u8 key;
+};
+struct Obj_1FB04 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24();
+    u32 flags;
+    paf::PhHandler *handler;
+};
+extern "C" s32 func_0001FB04(Obj_1FB04 *self, Ev_1FB04 *ev) {
+    s32 ret = 1;
+    switch (ev->key) {
+        case 0x52:
+            if (self->handler != 0) {
+                self->handler->KillTimerCB(0x300000A);
+            }
+            if (self->flags & 1) {
+                if (self->flags & 2) {
+                    self->v20();
+                } else {
+                    self->v10();
+                }
+            }
+            self->flags &= ~3U;
+            break;
+        case 0x53:
+            if (self->handler != 0) {
+                self->handler->KillTimerCB(0x300000B);
+            }
+            if (self->flags & 4) {
+                if (self->flags & 8) {
+                    self->v24();
+                } else {
+                    self->v14();
+                }
+            }
+            self->flags &= ~0xCU;
+            break;
+        default:
+            ret = 0;
+            break;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001FB04);
+#endif
 
 void func_0001FC14(void *arg0) {
     s32 temp_v0;

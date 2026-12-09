@@ -1442,7 +1442,58 @@ extern "C" s32 func_00010E4C(KO10E4C *self, paf::PhEvent *ev) {
     return ret;
 }
 
+#if FW_VERSION == 100
+struct Ev_10F58 {
+    u8 pad0[8];
+    u8 key;
+};
+struct Obj_10F58 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24();
+    u32 flags;
+    paf::PhHandler *handler;
+};
+extern "C" s32 func_00010F58(s32 self_, s32 ev_) {
+    Obj_10F58 *self = (Obj_10F58 *)self_;
+    Ev_10F58 *ev = (Ev_10F58 *)ev_;
+    s32 ret = 1;
+    switch (ev->key) {
+        case 0x52:
+            if (self->handler != 0) {
+                self->handler->KillTimerCB(0x3000008);
+            }
+            if (self->flags & 1) {
+                if (self->flags & 2) {
+                    self->v20();
+                } else {
+                    self->v10();
+                }
+            }
+            self->flags &= ~3U;
+            break;
+        case 0x53:
+            if (self->handler != 0) {
+                self->handler->KillTimerCB(0x3000009);
+            }
+            if (self->flags & 4) {
+                if (self->flags & 8) {
+                    self->v24();
+                } else {
+                    self->v14();
+                }
+            }
+            self->flags &= ~0xCU;
+            break;
+        default:
+            ret = 0;
+            break;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010F58);
+#endif
 
 void func_00011068(void *arg0) {
     s32 temp_v0;
