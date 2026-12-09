@@ -1032,7 +1032,66 @@ INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000AF7C);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000B08C);
 
+#if FW_VERSION == 100
+s32 func_00008B28(UFatNode *node, s32 isDir);
+s32 func_0000BD20(UFatNode *node, s32 isDir);
+
+s32 func_0000B4C0(UFatNode *node, const u8 *buf, s32 len, s32 isDir) {
+    UFatUnit *unit = node->unit;
+    s32 total = 0;
+    s32 n;
+    s32 ret;
+    s32 rem;
+
+    n = len;
+    while (len > 0) {
+        if (isDir != 0 && node->startCluster == 0) {
+            rem = (node->size - node->pos) + 0x40;
+            if (rem < len) {
+                n = rem;
+                if (rem <= 0) {
+                    break;
+                }
+            }
+            if (n != 0x20) {
+                return 0x80010005;
+            }
+            if ((u32)node->pos < 0x40) {
+                return 0x80010005;
+            }
+            ret = func_0000ABEC(unit, 0, node->pos, (void *)buf, 0x20);
+            if (ret < 0) {
+                return ret;
+            }
+        } else {
+            ret = func_00008B28(node, isDir);
+            if (ret < 0) {
+                ret = func_0000BD20(node, isDir);
+                if (ret < 0) {
+                    return ret;
+                }
+            }
+            rem = unit->clusterSize - node->clusterOff;
+            if (rem < len) {
+                n = rem;
+            }
+            ret = func_0000ABEC(unit, node->curCluster, node->clusterOff, (void *)buf, n);
+            if (ret < 0) {
+                return ret;
+            }
+            node->clusterOff += n;
+        }
+        node->pos += n;
+        buf += n;
+        len -= n;
+        total += n;
+        n = len;
+    }
+    return total;
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000B4C0);
+#endif
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000B634);
 

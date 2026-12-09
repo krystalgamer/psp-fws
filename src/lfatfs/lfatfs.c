@@ -4471,7 +4471,66 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_000061A8);
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_000065DC);
 
+#if FW_VERSION == 100
+s32 func_00003674(UFatNode *node, s32 isDir);
+s32 func_000077A4(UFatNode *node, s32 isDir);
+
+s32 func_00006718(UFatNode *node, const u8 *buf, s32 len, s32 isDir) {
+    UFatUnit *unit = node->unit;
+    s32 total = 0;
+    s32 n;
+    s32 ret;
+    s32 rem;
+
+    n = len;
+    while (len > 0) {
+        if (isDir != 0 && node->startCluster == 0) {
+            rem = (node->size - node->pos) + 0x40;
+            if (rem < len) {
+                n = rem;
+                if (rem <= 0) {
+                    break;
+                }
+            }
+            if (n != 0x20) {
+                return 0x80010005;
+            }
+            if ((u32)node->pos < 0x40) {
+                return 0x80010005;
+            }
+            ret = func_00005BE4(unit, 0, node->pos, (void *)buf, 0x20);
+            if (ret < 0) {
+                return ret;
+            }
+        } else {
+            ret = func_00003674(node, isDir);
+            if (ret < 0) {
+                ret = func_000077A4(node, isDir);
+                if (ret < 0) {
+                    return ret;
+                }
+            }
+            rem = unit->clusterSize - node->clusterOff;
+            if (rem < len) {
+                n = rem;
+            }
+            ret = func_00005BE4(unit, node->curCluster, node->clusterOff, (void *)buf, n);
+            if (ret < 0) {
+                return ret;
+            }
+            node->clusterOff += n;
+        }
+        node->pos += n;
+        buf += n;
+        len -= n;
+        total += n;
+        n = len;
+    }
+    return total;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", func_00006718);
+#endif
 #endif
 
 #if FW_VERSION < 201
