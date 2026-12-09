@@ -394,7 +394,40 @@ s32 func_00001A58(void)
 INCLUDE_ASM("nonmatchings/msaudio", func_00001A58);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00001ACC(s32 *out)
+{
+    s32 i;
+    s32 slot = -1;
+    s32 ret;
+
+    ret = func_000003A4(&D_00003080.sema);
+    if (ret < 0) {
+        return ret;
+    }
+    for (i = 0; i < 3; i++) {
+        MsaudioState *st = &D_00003080;
+        MsaudioSlot *s = &st->slots[i];
+        if (s->used == 0) {
+            s->used = 1;
+            slot = i;
+            break;
+        }
+    }
+    ret = func_00000424(&D_00003080.sema);
+    if (ret < 0) {
+        return ret;
+    }
+    if (slot < 0) {
+        ret = 0x8050800E;
+    } else {
+        *out = slot;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", func_00001ACC);
+#endif
 
 #if FW_VERSION < 201
 s32 sceMgrFreeKeyReg(s32 reg);
