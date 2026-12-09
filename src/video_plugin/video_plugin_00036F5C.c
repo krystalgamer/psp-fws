@@ -410,11 +410,168 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003865C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003878C);
 
+#if FW_VERSION == 100
+struct Cb_38BE8 {
+    void (*fn)(s32, s32, void *);
+    s32 a4;
+    s32 a8;
+};
+struct Dev_3893C {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9();
+    virtual s32 v28(s32, s32, s32 *);
+    virtual void v2C(); virtual void v30();
+    virtual s32 v34(s32, s32 *, u32 *);
+    virtual s32 v38();
+    virtual void v3C();
+    virtual s32 v40(s32, void **);
+    virtual void v44();
+    virtual s32 v48(s32);
+    virtual void v4C(); virtual void v50();
+    virtual s32 v54(s32, s32, void **);
+    virtual void v58();
+    virtual void v5C();
+    virtual s32 v60();
+};
+struct Sink_38A9C {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4();
+    virtual void v14(s32);
+};
+struct State_3893C {
+    u8 pad[0x18];
+    s32 f18;
+    u32 f1C;
+    s32 f20;
+    u32 f24;
+};
+struct Ent_3893C {
+    s32 f0;
+    u8 pad4[0xC];
+    u32 f10;
+};
+struct Arg_38BE8 {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    char name[0x18];
+};
+struct Out_38BE8 {
+    long f0;
+    s32 f4;
+    char name[0x18];
+    s32 f20;
+    s32 f24;
+    s32 f28;
+};
+struct Obj_3893C {
+    u8 pad0[0x4C];
+    Dev_3893C *f4C;
+    Sink_38A9C *f50;
+    Cb_38BE8 *f54;
+    u8 pad58[8];
+    volatile s32 st60;
+    u8 pad64[0x24];
+    State_3893C *f88;
+    u8 pad8C[4];
+    State_3893C defState;
+    u8 padB8[0xDC - 0xB8];
+    volatile s32 fDC;
+    s32 fE0;
+};
+extern "C" s32 D_000459E8[];
+extern "C" void func_00038CFC(void *, void *);
+extern "C" void func_00038BE8(Obj_3893C *self, Arg_38BE8 *arg);
+
+extern "C" void func_0003893C(Obj_3893C *self) {
+    State_3893C *st = self->f88;
+    if (st == 0) st = &self->defState;
+    s32 id = st->f18;
+    self->f4C->v5C();
+    s32 i = 0;
+    s32 n = self->f4C->v48(id);
+    while (i < n) {
+        Ent_3893C *ent;
+        u32 lim = st->f1C + (st->f24 * 0xBBB) / 2;
+        if (__builtin_expect(self->f4C->v54(id, i, (void **)&ent) == 0, 0)) {
+            if (ent->f10 >= st->f1C) {
+                if (ent->f10 < lim) {
+                    if (ent->f0 == 0x10) {
+                        func_00038CFC(self, ent);
+                    }
+                } else {
+                    self->fE0 = i;
+                    break;
+                }
+            }
+        }
+        i++;
+    }
+    if (i == n) {
+        self->fE0 = 0x7FFFFFFF;
+    }
+    self->f4C->v60();
+}
+
+extern "C" void func_00038A9C(Obj_3893C *self) {
+    State_3893C *st = self->f88;
+    if (st == 0) st = &self->defState;
+    self->f4C->v5C();
+    s32 n = self->f4C->v38();
+    for (; __builtin_expect(n != 0, 1); n--) {
+        s32 a;
+        u32 b;
+        if (__builtin_expect(self->f4C->v34(n, &a, &b) == 0, 0)) {
+            if (a == st->f18 && st->f1C >= b) {
+                if (self->fDC != n) {
+                    void *info;
+                    self->fDC = n;
+                    self->f4C->v40(self->fDC, &info);
+                    if (self->f50 != 0) {
+                        self->f50->v14(self->fDC);
+                    }
+                    func_00038BE8(self, (Arg_38BE8 *)info);
+                }
+                self->f4C->v60();
+                return;
+            }
+        }
+    }
+    self->fDC = 1;
+    self->f4C->v60();
+}
+
+extern "C" void func_00038BE8(Obj_3893C *self, Arg_38BE8 *arg) {
+    Cb_38BE8 *cb = &self->f54[0];
+    if (cb->fn == 0) return;
+    Out_38BE8 out;
+    out.f0 = arg->f18;
+    self->f4C->v28(arg->f8, arg->f10, &out.f4);
+    sce_paf_private_strncpy((s32)out.name, (s32)arg->name, arg->f4);
+    if (arg->f4 < 0x18) out.name[arg->f4] = 0;
+    out.f20 = self->fDC;
+    out.f24 = (self->st60 == 2);
+    switch (self->st60) {
+        case 0: out.f28 = D_000459E8[func_000378D4(self)]; break;
+        case 1: out.f28 = 1; break;
+        case 2:
+        case 3: out.f28 = 0; break;
+        default: out.f28 = 2; break;
+    }
+    cb->fn(cb->a4, cb->a8, &out);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003893C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00038A9C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00038BE8);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00038CFC);
 #endif
