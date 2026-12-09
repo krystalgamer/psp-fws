@@ -4957,9 +4957,73 @@ s32 *func_00026210(void) {
     return &D_000FE9B8;
 }
 
+#if FW_VERSION == 100
+extern "C" int func_0002621C(const PSJSContext &ctx, const PSJSValue &self, int isCall, int argc, PSJSValue *argv, PSJSValue &ret) {
+    if (!isCall) {
+        Class_000FEAC0 *obj;
+        if (argc > 0) {
+            PSJSValue v = func_00031A50(argv[0], ctx);
+            if (v.impl != 0 && v.impl->type == 3) goto do_num;
+            if (v.impl != 0 && v.impl->type == 4) {
+            do_num:
+                obj = new Class_000FEAC0(ctx, 0, argv[0].ToFloat());
+            } else if (v.impl != 0 && v.impl->type == 6) {
+                obj = new Class_000FEAC0(ctx, 2, 0.0f);
+            } else if (v.impl != 0 && v.impl->type == 7) {
+                obj = new Class_000FEAC0(ctx, 3, 0.0f);
+            } else {
+                obj = new Class_000FEAC0(ctx, 1, 0.0f);
+            }
+        } else {
+            obj = new Class_000FEAC0(ctx, 0, 0.0f);
+        }
+        ret = PSJSValueImpl::NewFromPool(ctx, obj);
+        return 1;
+    }
+    if (argc > 0) {
+        if (argv[0].impl != 0) {
+            int t = argv[0].impl->type;
+            if (t == 3) {
+                ret = PSJSValueImpl::NewFromPool(ctx, argv[0].ToFloat());
+                return 1;
+            }
+            if (t == 4) goto do_clone;
+            if (t == 5) goto do_clone;
+            if (t == 6) goto do_clone;
+            if (t == 7) {
+            do_clone:
+                PSJSValue tmp(func_0002FEB4(&ctx, argv[0].impl));
+                ret = tmp;
+                return 1;
+            }
+        }
+        ret = func_00031A50(argv[0], ctx);
+        return 1;
+    }
+    ret = PSJSValueImpl::NewFromPool(ctx, 0.0f);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0002621C);
+#endif
 
+#if FW_VERSION == 100
+extern "C" u16 D_000FE9C4[], D_000FE9D8[], D_000FE9EC[], D_000FE9F4[], D_000FEA18[];
+extern "C" void func_00026464(const PSJSContext &ctx, PSJSValue &obj) {
+    union { u32 u; float f; } mx;
+    mx.u = 0x7F7FFFFF;
+    float fmax = mx.f;
+    obj.SetAttr(psjsname(ctx, D_000FE9C4, 9), PSJSValue(PSJSValueImpl::NewFromPool(ctx, fmax)));
+    union { u32 u; float f; } mn;
+    mn.u = 1;
+    obj.SetAttr(psjsname(ctx, D_000FE9D8, 9), PSJSValue(PSJSValueImpl::NewFromPool(ctx, mn.f)));
+    obj.SetAttr(psjsname(ctx, D_000FE9EC, 3), PSJSValue((PSJSValueImpl *)func_0002FC50((s32 *)&ctx, 5)));
+    obj.SetAttr(psjsname(ctx, D_000FE9F4, 17), PSJSValue((PSJSValueImpl *)func_0002FC50((s32 *)&ctx, 7)));
+    obj.SetAttr(psjsname(ctx, D_000FEA18, 17), PSJSValue((PSJSValueImpl *)func_0002FC50((s32 *)&ctx, 6)));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00026464);
+#endif
 
 extern "C" PSJSValue func_000260A0(PSJSObject *, int);
 
@@ -5051,9 +5115,71 @@ s32 *func_00026B90(void) {
     return &D_000FEAF0;
 }
 
+#if FW_VERSION == 100
+extern "C" int func_00026B9C(const PSJSContext &ctx, const PSJSValue &self, int isCall, int argc, PSJSValue *argv, PSJSValue &ret) {
+    if (!isCall) {
+        PSJSObject *obj;
+        if (argc > 0) {
+            PSJSValue v = func_00031A50(argv[0], ctx);
+            if (v.impl != 0 && v.impl->type == 3) goto do_num;
+            if (v.impl != 0 && v.impl->type == 4) {
+            do_num:
+                obj = new Class_000FEBF0(ctx, v.ToInt32());
+            } else if (v.impl != 0 && v.impl->type == 6) {
+                obj = new Class_000FEAC0(ctx, 2, 0.0f);
+            } else if (v.impl != 0 && v.impl->type == 7) {
+                obj = new Class_000FEAC0(ctx, 3, 0.0f);
+            } else {
+                obj = new Class_000FEAC0(ctx, 1, 0.0f);
+            }
+        } else {
+            obj = new Class_000FEBF0(ctx, 0);
+        }
+        ret = PSJSValueImpl::NewFromPool(ctx, obj);
+        return 1;
+    }
+    if (argc > 0) {
+        if (argv[0].impl != 0) {
+            int t = argv[0].impl->type;
+            if (t == 4) {
+                ret = PSJSValueImpl::NewFromPool(ctx, argv[0].ToInt32());
+                return 1;
+            }
+            if (t == 3) goto do_clone;
+            if (t == 5) goto do_clone;
+            if (t == 6) goto do_clone;
+            if (t == 7) {
+            do_clone:
+                PSJSValue tmp(func_0002FEB4(&ctx, argv[0].impl));
+                ret = tmp;
+                return 1;
+            }
+        }
+        ret = func_00031A50(argv[0], ctx);
+        if (ret.impl != 0 && ret.impl->type == 4) {
+            ret = PSJSValueImpl::NewFromPool(ctx, ret.ToInt32());
+        }
+        return 1;
+    }
+    ret = PSJSValueImpl::NewFromPool(ctx, 0);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00026B9C);
+#endif
 
+#if FW_VERSION == 100
+extern "C" u16 D_000FEAF8[], D_000FEB0C[], D_000FEB20[], D_000FEB28[], D_000FEB4C[];
+extern "C" void func_00026E08(const PSJSContext &ctx, PSJSValue &obj) {
+    obj.SetAttr(psjsname(ctx, D_000FEAF8, 9), PSJSValue(PSJSValueImpl::NewFromPool(ctx, 0x7FFFFFFF)));
+    obj.SetAttr(psjsname(ctx, D_000FEB0C, 9), PSJSValue(PSJSValueImpl::NewFromPool(ctx, (int)0x80000000)));
+    obj.SetAttr(psjsname(ctx, D_000FEB20, 3), PSJSValue((PSJSValueImpl *)func_0002FC50((s32 *)&ctx, 5)));
+    obj.SetAttr(psjsname(ctx, D_000FEB28, 17), PSJSValue((PSJSValueImpl *)func_0002FC50((s32 *)&ctx, 7)));
+    obj.SetAttr(psjsname(ctx, D_000FEB4C, 17), PSJSValue((PSJSValueImpl *)func_0002FC50((s32 *)&ctx, 6)));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00026E08);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_000270D8);
 
