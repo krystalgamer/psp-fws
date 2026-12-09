@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 */
 #include "common.h"
 #include "pafmini_decls.h"
 
@@ -179,16 +181,44 @@ s32 fn_972A8(S972 *arg0, s16 a, s16 b, s16 c, u16 *out) {
     return arg0->e;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_AE7C0", func_000972F8);
+struct AtokVtbl_AE7C0 {
+    u32 pad[0x37];
+    s32 (*open)(void *, const char *, const char *);
+    u32 pad2[2];
+    s32 (*seek)(void *, s32, s32, s32);
+    s32 (*tell)(void *, s32);
+};
 
-INCLUDE_RODATA("nonmatchings/pafmini_100_AE7C0", D_001083A4);
+extern const char D_00108370[4] = "rb";
+extern const char k_atok_ver_AE7C0[0x30] = "ATOK Engine Ver00.00 The Aug 12 15:50:05 2004";
+extern const u16 D_001083A4[8] = {
+    0x201A, 0x2575, 0x1A20, 0x2575, 0x201B, 0x2576, 0x1B20, 0x2576
+};
+
+extern "C" s32 func_000972F8(const char *path, s32 mode) {
+    if (mode != 1) return -1;
+    AtokVtbl_AE7C0 *v = (AtokVtbl_AE7C0 *)D_000E2220;
+    s32 r = v->open(v, path, D_00108370);
+    if (r == 0) return -1;
+    return r;
+}
 
 s32 func_00097348(s32 arg0) {
     bool b = D_000E2220->unkE0(D_000E2220, arg0) != 0;
     return -(s32) b;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_AE7C0", func_00097380);
+extern "C" s32 func_00097380(s32 fd, s32 offset, s32 whence) {
+    s32 w;
+    switch (whence) {
+        case 0:
+        default: w = 0; break;
+        case 1: w = 1; break;
+        case 2: w = 2; break;
+    }
+    if (((AtokVtbl_AE7C0 *)D_000E2220)->seek(D_000E2220, fd, offset, w) != 0) return -1;
+    return ((AtokVtbl_AE7C0 *)D_000E2220)->tell(D_000E2220, fd);
+}
 
 s32 func_00097418(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_s4;

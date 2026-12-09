@@ -233,16 +233,44 @@ s32 fn_9725(S972 *arg0, s16 a, s16 b, s16 c, u16 *out) {
     return arg0->e;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_C9190", func_0012597C);
+struct AtokVtbl_C9190 {
+    u32 pad[0x37];
+    s32 (*open)(void *, const char *, const char *);
+    u32 pad2[2];
+    s32 (*seek)(void *, s32, s32, s32);
+    s32 (*tell)(void *, s32);
+};
 
-INCLUDE_RODATA("nonmatchings/paf_100_C9190", D_00131A7C);
+extern const char D_00131A48[4] = "rb";
+extern const char k_atok_ver_C9190[0x30] = "ATOK Engine Ver00.00 The Aug 12 15:50:05 2004";
+extern const u16 D_00131A7C[8] = {
+    0x201A, 0x2575, 0x1A20, 0x2575, 0x201B, 0x2576, 0x1B20, 0x2576
+};
+
+extern "C" s32 func_0012597C(const char *path, s32 mode) {
+    if (mode != 1) return -1;
+    AtokVtbl_C9190 *v = (AtokVtbl_C9190 *)D_001A7EE0;
+    s32 r = v->open(v, path, D_00131A48);
+    if (r == 0) return -1;
+    return r;
+}
 
 s32 func_001259CC(s32 arg0) {
     bool b = D_001A7EE0->unkE0(D_001A7EE0, arg0) != 0;
     return -(s32) b;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_C9190", func_00125A04);
+extern "C" s32 func_00125A04(s32 fd, s32 offset, s32 whence) {
+    s32 w;
+    switch (whence) {
+        case 0:
+        default: w = 0; break;
+        case 1: w = 1; break;
+        case 2: w = 2; break;
+    }
+    if (((AtokVtbl_C9190 *)D_001A7EE0)->seek(D_001A7EE0, fd, offset, w) != 0) return -1;
+    return ((AtokVtbl_C9190 *)D_001A7EE0)->tell(D_001A7EE0, fd);
+}
 
 s32 func_00125A9C(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_s4;
