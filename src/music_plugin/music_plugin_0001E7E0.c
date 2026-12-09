@@ -366,7 +366,49 @@ s32 func_0001F144(void) {
     }
 }
 
+#if FW_VERSION == 100
+struct Hdr1F18C {
+    u16 len;
+    u32 kind : 2;
+    u32 id : 14;
+    u16 type;
+    u8 data[1];
+};
+
+struct Pkt1F18C {
+    u32 f00;
+    u32 f04;
+    Hdr1F18C *f08;
+};
+
+extern "C" s32 func_0001F18C(s32 arg0, s32 type, s32 len, u8 *buf) {
+    s32 ret = 0;
+    if (*(s32 *)&D_00062088 < 0) {
+        ret = 0x500C;
+    } else {
+        s32 id = func_0001F284(arg0);
+        if (id == 0xFF) {
+            ret = 0x5010;
+        } else {
+            Pkt1F18C *p = (Pkt1F18C *)func_0001F2E8(len + 6);
+            if (p == 0) {
+                ret = 0x500C;
+            } else {
+                Hdr1F18C *h = p->f08;
+                h->len = len + 4;
+                h->id = id;
+                h->kind = 2;
+                h->type = type;
+                sce_paf_private_memcpy(h->data, buf, len);
+                func_00020BAC(*(s32 *)&D_00062088, (MusicRpcMsg *)p);
+            }
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F18C);
+#endif
 
 s32 func_0001F284(s32 id) {
     s32 i;
