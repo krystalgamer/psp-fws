@@ -356,7 +356,56 @@ void func_001549BC( SceGmoBone *bone )
  }
 }
 
-INCLUDE_ASM("nonmatchings/paf_gmo_bone", func_00154AD0);
+extern vec4 D_00138E40 ;
+const mat4 *func_00152E80( SceGmoModel *model ) ;
+
+static inline vec3 vec3_set( float x, float y, float z ) {
+ vec3 v = { x, y, z } ;
+ return v ;
+}
+
+void func_00154AD0( SceGmoBone *bone, SceGmoModel *model )
+{
+ mat4 *stack = &( bone->m_stack_matrix ) ;
+ SceGmoBone *parent = func_001530A4( model, bone->m_parent_bone ) ;
+ *stack = bone->m_local_matrix ;
+
+ int parent_scale = 0 ;
+ if ( parent != 0 ) {
+  parent_scale = parent->m_flags & STACK_SCALE_ACTIVE ;
+  if ( parent_scale != 0 ) {
+   bone->m_flags |= STACK_SCALE_ACTIVE ;
+   bone->m_stack_scale = parent->m_stack_scale ;
+   func_001550C8( (vec3 *)&( stack->w ), (vec3 *)&( stack->w ), &( parent->m_stack_scale ) ) ;
+  }
+ }
+ if ( bone->m_flags & HAS_PIVOT ) {
+  mat4 tmp ;
+  vec3 *p = (vec3 *)&D_00138E40 ;
+  *p = bone->m_pivot ;
+  if ( parent_scale != 0 ) {
+   func_001550C8( p, p, &( parent->m_stack_scale ) ) ;
+  }
+  mat4 *m = (mat4 *)( (char *)&D_00138E40 - 0x30 ) ;
+  func_00154F30( &tmp, m, stack ) ;
+  *p = vec3_set( -p->x, -p->y, -p->z ) ;
+  func_00154F30( stack, &tmp, m ) ;
+ }
+ if ( parent != 0 ) {
+  func_00154F30( stack, &( parent->m_stack_matrix ), stack ) ;
+ } else {
+  func_00154F30( stack, func_00152E80( model ), stack ) ;
+ }
+ if ( bone->m_flags & HAS_SCALE_2 ) {
+  if ( parent_scale != 0 ) {
+   func_001550C8( &( bone->m_stack_scale ), &( bone->m_stack_scale ), &( bone->m_scale ) ) ;
+  } else {
+   bone->m_flags |= STACK_SCALE_ACTIVE ;
+   bone->m_stack_scale = bone->m_scale ;
+  }
+ }
+ bone->m_flags |= WORLD_MATRIX_DIRTY ;
+}
 
 _Bool func_00154D0C( SceGmoBone *bone, const int *bones, int n_bones )
 {
