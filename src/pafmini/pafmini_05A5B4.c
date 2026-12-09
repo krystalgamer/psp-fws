@@ -573,7 +573,67 @@ int paf::PhHandler::SetCallBack(int id, void (*cb)(paf::PhWidget *, paf::PhEvent
 
 INCLUDE_ASM("nonmatchings/pafmini_05A5B4", _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE);
 
+#if FW_VERSION == 100
+extern "C" PafCallBackIter func_00044698(void *, PafCallBackIter, PafCallBackIter);
+static inline PafCallBackIter iter_add_43a40(PafCallBackIter it, s32 n) {
+    it.p += n;
+    return it;
+}
+struct CbVec_43A40 {
+    PafCallBackEntry *data;
+    u32 count;
+    u32 pad[2];
+    PafCallBackIter begin() { PafCallBackIter it; it.p = data; return it; }
+    PafCallBackIter end() { PafCallBackIter it; it.p = data + count; return it; }
+    PafCallBackIter erase(PafCallBackIter pos) {
+        return func_00044698(this, pos, iter_add_43a40(pos, 1));
+    }
+};
+struct Obj_43A40 {
+    u8 pad[0x150];
+    CbVec_43A40 v150;
+    CbVec_43A40 v160;
+    CbVec_43A40 v170;
+    CbVec_43A40 v180;
+};
+extern "C" void func_00043A40(void *self_p) {
+    Obj_43A40 *self = (Obj_43A40 *)self_p;
+    PafCallBackIter it = self->v150.begin();
+    while (it != self->v150.end()) {
+        if (*(u8 *)&it.p->unkC != 0) {
+            it = self->v150.erase(it);
+        } else {
+            it++;
+        }
+    }
+    it = self->v160.begin();
+    while (it != self->v160.end()) {
+        if (*(u8 *)&it.p->unkC != 0) {
+            it = self->v160.erase(it);
+        } else {
+            it++;
+        }
+    }
+    it = self->v170.begin();
+    while (it != self->v170.end()) {
+        if (*(u8 *)&it.p->unkC != 0) {
+            it = self->v170.erase(it);
+        } else {
+            it++;
+        }
+    }
+    it = self->v180.begin();
+    while (it != self->v180.end()) {
+        if (*(u8 *)&it.p->unkC != 0) {
+            it = self->v180.erase(it);
+        } else {
+            it++;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_05A5B4", func_00043A40);
+#endif
 
 void paf::PhHandler::SetDeleteCB(void (*cxxp1)(paf::PhWidget*, paf::PhEvent*, void*), void* cxxp2) {
     s32 arg0 = (s32) this;
