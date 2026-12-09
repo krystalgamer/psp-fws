@@ -1,3 +1,4 @@
+/* cflags[100]: -O2 -frename-registers -fno-builtin */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "rebooti_decls.h"
@@ -200,7 +201,66 @@ s32 func_0000E95C(SceIoIob *iob, u32 cmd, void *indata, s32 inlen, void *outdata
     return 0;
 }
 
+#if FW_VERSION == 100
+extern char D_00014874[];
+extern char D_0001668C[];
+typedef struct {
+    void *init, *exit, *open, *close, *read, *write, *lseek, *ioctl;
+    void *remove, *mkdir, *rmdir, *dopen, *dclose, *dread, *getstat, *chstat;
+    void *rename, *chdir, *mount, *umount, *devctl, *unk21;
+} FatDrvFuncs;
+typedef struct {
+    char *name;
+    u32 dev_type;
+    u32 unk2;
+    char *name2;
+    FatDrvFuncs *funcs;
+} FatIoDrv;
+extern FatIoDrv D_00016620;
+extern FatDrvFuncs D_00016634;
+s32 func_0000CADC();
+s32 func_0000E748();
+s32 func_0000F890();
+s32 func_0000E95C();
+
+s32 func_0000EA00(void) {
+    FatIoDrv *drv = &D_00016620;
+    FatDrvFuncs *f = &D_00016634;
+
+    bzero(drv, sizeof(FatIoDrv));
+    bzero(D_0001668C, 0x20);
+    __builtin_memcpy(D_0001668C, D_00014874, 7);
+    drv->name = D_0001668C;
+    drv->dev_type = 4;
+    drv->unk2 = 0x200;
+    drv->funcs = f;
+    f->init = func_0000C9F8;
+    f->exit = func_0000F734;
+    f->open = func_0000CA8C;
+    f->close = func_0000CADC;
+    f->read = func_0000E748;
+    f->write = func_0000F890;
+    f->lseek = func_0000E880;
+    f->ioctl = func_0000E95C;
+    f->remove = df_remove;
+    f->mkdir = df_mkdir;
+    f->rmdir = df_rmdir;
+    f->dopen = df_dopen;
+    f->dclose = df_dclose;
+    f->dread = df_dread;
+    f->getstat = df_getstat;
+    f->chstat = df_chstat;
+    f->rename = df_rename;
+    f->chdir = df_chdir;
+    f->mount = func_0000FBE0;
+    f->umount = func_0000FBEC;
+    f->devctl = func_0000FBF8;
+    f->unk21 = func_0000FC94;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti_00D728", func_0000EA00);
+#endif
 
 INCLUDE_RODATA("nonmatchings/rebooti_00D728", D_00014874);
 

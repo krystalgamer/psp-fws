@@ -6865,7 +6865,66 @@ INCLUDE_ASM("nonmatchings/lfatfs", df_open_locked);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+extern char D_0000CB54[];
+extern char D_0000D798[];
+typedef struct {
+    void *init, *exit, *open, *close, *read, *write, *lseek, *ioctl;
+    void *remove, *mkdir, *rmdir, *dopen, *dclose, *dread, *getstat, *chstat;
+    void *rename, *chdir, *mount, *umount, *devctl, *unk21;
+} FatDrvFuncs;
+typedef struct {
+    char *name;
+    u32 dev_type;
+    u32 unk2;
+    char *name2;
+    FatDrvFuncs *funcs;
+} FatIoDrv;
+extern FatDrvFuncs D_0000D740;
+s32 df_init(SceIoDeviceEntry *de);
+s32 df_read(SceIoIob *iob, u8 *buf, u32 len);
+s32 df_write();
+s64 df_lseek(SceIoIob *iob, s64 ofs, s32 whence);
+s32 func_0000AF3C(s32 a0, s32 a1, s32 cmd);
+
+s32 func_000097A8(void) {
+    FatIoDrv *drv = (FatIoDrv *)&D_0000D72C;
+    FatDrvFuncs *f = &D_0000D740;
+
+    bzero(drv, sizeof(FatIoDrv));
+    bzero(D_0000D798, 0x20);
+    __builtin_memcpy(D_0000D798, D_0000CB54, 7);
+    drv->name = D_0000D798;
+    drv->dev_type = 4;
+    drv->unk2 = 0x200;
+    drv->funcs = f;
+    f->init = df_init;
+    f->exit = func_0000A7AC;
+    f->open = df_open;
+    f->close = df_close;
+    f->read = df_read;
+    f->write = df_write;
+    f->lseek = df_lseek;
+    f->ioctl = func_0000AC4C;
+    f->remove = df_remove;
+    f->mkdir = df_mkdir;
+    f->rmdir = df_rmdir;
+    f->dopen = df_dopen;
+    f->dclose = df_dclose;
+    f->dread = df_dread;
+    f->getstat = df_getstat;
+    f->chstat = df_chstat;
+    f->rename = df_rename;
+    f->chdir = df_chdir;
+    f->mount = func_0000AF24;
+    f->umount = func_0000AF30;
+    f->devctl = func_0000AF3C;
+    f->unk21 = func_0000AF98;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", func_000097A8);
+#endif
 #endif
 
 #if FW_VERSION < 151
