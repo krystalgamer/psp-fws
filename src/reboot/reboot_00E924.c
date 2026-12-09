@@ -395,7 +395,35 @@ s32 func_0000FFF8(LFlashDev *dev, u32 lpn, u8 *buf) {
 
 INCLUDE_RODATA("nonmatchings/reboot_00E924", D_000167A4);
 
+#if FW_VERSION == 100
+s32 func_0000ED28(LFlashDev *dev, s32 ppn, void *extra) {
+    u32 buf[4];
+    s32 ret;
+
+    func_00011A80(0);
+    ret = func_00011864(ppn + (dev->pagesPerBlock << 6), buf, 1);
+    func_00011AB0();
+    __builtin_memcpy(extra, &buf[1], 12);
+    if (ret < 0) {
+        Kprintf("lflash.c:%s:sceNandReadExtraOnly failed 0x%x, ppn=0x%x\n", "ReadPhysicalPageExtraOnly", ret, ppn);
+        switch (ret) {
+        case (s32)0x80230003:
+            Kprintf("lflash.c:%s:SCE_NAND_ERROR_READ_ECCFAILED, ppn=0x%08x\n", "ReadPhysicalPageExtraOnly", ppn);
+            return 0x80230003;
+        case (s32)0x80230009:
+            Kprintf("lflash.c:%s:SCE_NAND_ERROR_READEXTRA_ECCFAILED, ppn=0x%08x\n", "ReadPhysicalPageExtraOnly", ppn);
+            return 0x80230009;
+        default:
+            Kprintf("lflash.c:%s:sceNandReadExtraOnly failed 0x%x\n", "ReadPhysicalPageExtraOnly", ret);
+            Kprintf("lflash.c:%s:ppn 0x%x\n", "ReadPhysicalPageExtraOnly", ppn);
+            return ret;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_00E924", func_0000ED28);
+#endif
 
 void func_00010328(s32 arg0) {
     s32 var_a1;
