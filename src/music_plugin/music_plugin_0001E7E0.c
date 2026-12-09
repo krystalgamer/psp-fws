@@ -1689,6 +1689,10 @@ s32 func_00020FE4(s32 fpl, void *p) {
     }
     return ret;
 }
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_0005D174);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 260
