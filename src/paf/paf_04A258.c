@@ -324,7 +324,51 @@ s32 func_000441D0(struct Unk_func_000441D0_0 *arg0, void *arg1, s32 arg2, s32 ar
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+struct Dim_4426C {
+    s32 w, h;
+    Dim_4426C() {}
+    Dim_4426C(s32 w_, s32 h_) : w(w_), h(h_) {}
+    bool operator!=(const Dim_4426C &o) const {
+        if (w != o.w) return true;
+        if (h != o.h) return true;
+        return false;
+    }
+};
+struct Rect_4426C {
+    Dim_4426C pos;
+    Dim_4426C size;
+    Rect_4426C() {}
+    Rect_4426C(const Dim_4426C &p, const Dim_4426C &s) : pos(p), size(s) {}
+    Dim_4426C GetSize() const { return size; }
+};
+struct Img_4426C {
+    Dim_4426C ext;
+    Dim_4426C origExt;
+    Rect_4426C rect;
+    Rect_4426C subRect;
+    u32 pad30[2];
+    s32 fmt;
+    u32 pad3C[6];
+    Rect_4426C GetRect() const { return rect; }
+};
+extern "C" s32 func_0004426C(void *, const Img_4426C *src, const Rect_4426C *r1, const Rect_4426C *r2, Img_4426C *dst) {
+    if (src->fmt >= 4) {
+        if (r2->GetSize() != r1->GetSize() && r2->GetSize() != Dim_4426C(1, 1)) {
+            return 0;
+        }
+    }
+    *dst = *src;
+    Rect_4426C zr(Dim_4426C(0, 0), src->GetRect().size);
+    dst->origExt = zr.size;
+    dst->ext = zr.size;
+    dst->subRect = zr;
+    dst->rect = zr;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004426C);
+#endif
 
 void func_00044394(Class_0016AAE0 *arg0) {
     s32 temp_v0;
