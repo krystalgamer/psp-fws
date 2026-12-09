@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags[100]: -O2 */
+/* cflags[100]: -O2 -fno-cse-skip-blocks */
 /* cflags: -Os */
 #include "common.h"
 #include "paf_decls.h"
@@ -52,7 +52,81 @@ M2C_UNK *func_00015FFC(void) {
     return &D_0016F410;
 }
 
+#if FW_VERSION == 100
+struct CtxTbl_16008 {
+    u8 pad0[0x50];
+    s32 res50;
+    u8 pad54[0xF4];
+    s32 sym148;
+};
+struct Obj_16008 : PSJSObject {
+    s32 f1C;
+    CtxTbl_16008 *tbl20;
+    PSJSValue f24;
+    PSJSValue f28;
+};
+struct RcObj_16008 {
+    virtual ~RcObj_16008();
+    s32 refCount;
+};
+struct RcPtr_16008 {
+    RcObj_16008 *p;
+    RcPtr_16008() { func_0000C344((s32 *)this, 0); }
+    ~RcPtr_16008() {
+        if (p != 0 && --p->refCount <= 0) {
+            delete p;
+        }
+    }
+    bool IsValid() const { return p != 0; }
+};
+struct Lock_16008 {
+    s32 saved;
+    Lock_16008() { saved = sceKernelSuspendDispatchThread(); }
+    ~Lock_16008() { sceKernelResumeDispatchThread(saved); }
+};
+struct W_16008 {
+    void **vtbl;
+};
+extern "C" void *PAF_Resource_DOMGetNodeData(s32);
+extern "C" void func_0000C344(s32 *, s32);
+extern "C" void func_00034880(s32, s32, s32 *);
+extern "C" PSJSValue func_000097F8(void *, s32);
+extern "C" s32 func_00014F44(void *, const psjsname &, PSJSValue *);
+extern "C" s32 func_00016008(Obj_16008 *self, const psjsname &name, PSJSValue *out) {
+    CtxTbl_16008 *t = self->tbl20;
+    if (__builtin_expect(*(const s32 *)&name == t->sym148, 1)) {
+        if (out != 0) {
+            if (self->f28.impl != 0 && self->f28.impl->type != 0) {
+                *out = self->f28;
+                return 1;
+            }
+            Lock_16008 lk;
+            W_16008 *w = *(W_16008 **)func_0003F340(self->f1C);
+            if (w != 0) {
+                RcPtr_16008 rc;
+                ((void (*)(W_16008 *, RcPtr_16008 *, s32))w->vtbl[0xAC / 4])(w, &rc, 0);
+                if (rc.IsValid()) {
+                    void *nd = PAF_Resource_DOMGetNodeData(self->f1C);
+                    if (nd != 0) {
+                        s32 id;
+                        func_00034880(self->tbl20->res50, (s32)((char *)nd + 0x40), &id);
+                        if (id != 0) {
+                            *out = func_000097F8(self->tbl20, id);
+                        }
+                    }
+                }
+            }
+            if (out->impl == 0 || out->impl->type == 0) {
+                *out = self->f28;
+            }
+        }
+        return 1;
+    }
+    return func_00014F44(self, name, out);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_015F14", func_00016008);
+#endif
 
 #if FW_VERSION == 100
 struct Lock_161B0 {

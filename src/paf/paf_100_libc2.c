@@ -102,7 +102,9 @@ void func_0014E438(void) {
 
 INCLUDE_ASM("nonmatchings/paf_100_libc2", sce_paf_private_fopen);
 
-INCLUDE_ASM("nonmatchings/paf_100_libc2", func_0010AF3C);
+s32 func_0010AF3C(void) {
+    return 0;
+}
 
 s32 func_0010AF44(void) {
     return 0;
