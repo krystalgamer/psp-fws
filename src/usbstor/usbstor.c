@@ -913,7 +913,107 @@ void func_00001D18(void *req)
 INCLUDE_ASM("nonmatchings/usbstor", func_00001D18);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+extern UsbStorReq D_00002AEC;
+extern UsbStorReq D_00002B14;
+s32 func_000008E4(void);
+s32 func_00002208(s32);
+
+s32 func_00001BD8(void) {
+    u32 timeout;
+    u32 ev;
+    u32 state = 0;
+    s32 waitShort;
+    u32 *toPtr;
+    s32 intr;
+
+    while (1) {
+        switch (state) {
+        case 1:
+            if (D_00002AEC.retcode > 0) {
+                func_00002208(2);
+            }
+            sceKernelDcacheInvalidateRange(D_00002AEC.data, 0x40);
+            if (sceUsbbdReqRecv(&D_00002AEC) < 0) {
+                waitShort = 1;
+            } else {
+                waitShort = (ST->unk4 >> 3) & 1;
+            }
+            break;
+        case 0:
+            waitShort = 0;
+            break;
+        case 2:
+            if (D_00002B14.retcode > 0) {
+                func_00002208(1);
+            }
+            sceKernelDcacheWritebackRange(D_00002B14.data, 0x40);
+            if (sceUsbbdReqSend(&D_00002B14) < 0) {
+                state = 1;
+                continue;
+            }
+            waitShort = (ST->unk4 >> 2) & 1;
+            break;
+        default:
+            waitShort = 0;
+            break;
+        }
+
+        timeout = 1000;
+        toPtr = waitShort ? &timeout : NULL;
+        if (__builtin_expect(sceKernelWaitEventFlag(ST->evf, 0x103F, 0x21, &ev, toPtr) < 0, 0)) {
+            if (toPtr != NULL) {
+                continue;
+            }
+            Kprintf("%serror - failed to wait event for storage\n", &D_00002724);
+            break;
+        }
+        intr = sceKernelCpuSuspendIntr();
+        ST->flags &= ~2;
+        sceKernelCpuResumeIntr(intr);
+        if (ev & 0x1000) {
+            break;
+        }
+        if (ev & 4) {
+            if (*(s32 *)((u8 *)ST + 0x114) < 0) {
+                state = 1;
+            } else {
+                state = 0;
+            }
+            intr = sceKernelCpuSuspendIntr();
+            ST->flags &= ~4;
+            sceKernelCpuResumeIntr(intr);
+        }
+        if (ev & 2) {
+            ST->unk4 &= ~0xC;
+            state = 0;
+        } else if (ev & 1) {
+            state = 1;
+        } else if (ev & 8) {
+            func_00002208(1);
+            func_00002208(2);
+            state = 1;
+        } else if (ev & 0x10) {
+            ST->unk4 &= ~4;
+            state = 1;
+        } else if (ev & 0x20) {
+            s32 ret;
+            ST->unk4 &= ~0xB;
+            state = 2;
+            ret = func_000008E4();
+            if (ret != 0) {
+                if (ret == (s32)0x80243101) {
+                    state = 1;
+                } else {
+                    state = (ret != (s32)0x80243109);
+                }
+            }
+        }
+    }
+    sceKernelSetEventFlag(ST->evf, 0x2000);
+    return 0;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usbstor", func_00001BD8);
 #endif
 
