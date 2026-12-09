@@ -73,10 +73,4 @@ void func_00151EA8( const char *filename, SceGimPicture *picture )
 }
 
 INCLUDE_RODATA("nonmatchings/paf_gmo_callback", D_001A1E54);
-
-INCLUDE_RODATA("nonmatchings/paf_gmo_callback", D_001A1E60);
-
-INCLUDE_RODATA("nonmatchings/paf_gmo_callback", D_001A1E70);
-
-INCLUDE_RODATA("nonmatchings/paf_gmo_callback", D_001A1E80);
 #endif

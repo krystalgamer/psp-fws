@@ -1,7 +1,7 @@
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
 /* cflags[103]: -Os */
-/* cflags[100]: -Os -freorder-blocks */
+/* cflags[100]: -O2 */
 
 #if FW_VERSION >= 350
 void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
@@ -47,7 +47,50 @@ s32 func_00030E24(struct Unk_func_00030E24_0 *arg0, s32 *arg1) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_030D84", func_00030E34);
+struct Ent30E34 {
+    s32 f00;
+    s32 f04;
+    s32 f08;
+    s32 f0C;
+};
+
+struct Self30E34 {
+    s32 f00;
+    Ent30E34 *f04;
+    s32 f08;
+    u8 f0C;
+};
+
+extern "C" void func_00030FE8(Ent30E34 *);
+extern "C" s32 func_00013AF0(s32, s32, s32);
+extern "C" s32 func_00018BB0(s32, s32, s32);
+
+extern "C" s32 func_00030E34(s32 a0) {
+    Self30E34 *self = (Self30E34 *)a0;
+    Ent30E34 *p = self->f04;
+    Ent30E34 *end = p + 8;
+    if (!self->f0C) {
+        func_00030FE8(p);
+    }
+    while ((p->f0C != 0) & (p < end)) {
+        s32 st = 1;
+        if (!self->f0C) {
+            st = 3;
+            if (func_00013AF0(p->f00, p->f04, 0) == 0) {
+                st = 0;
+                if (func_00018BB0(p->f0C, p->f08, p->f00) != p->f08) {
+                    st = 3;
+                }
+            }
+        }
+        s32 id = p->f0C;
+        p->f0C = 0;
+        ((s32 (*)(s32, s32, s32))func_00026E18)(self->f00, id, st);
+        p++;
+    }
+    self->f08 = 0;
+    return 0;
+}
 
 s32 func_00030F2C(struct Unk_func_00030F2C_0 *arg0) {
     arg0->unkC = 1;
