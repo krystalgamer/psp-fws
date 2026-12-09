@@ -3,7 +3,88 @@
 #include "common.h"
 #include "rebooti_decls.h"
 
+#if FW_VERSION == 100
+static inline s32 WritePhysicalPageExtraOnly(LFlashDev *dev, u32 page, void *extra) {
+    s32 ret;
+
+    func_000107AC(1);
+    ret = sceNandWritePagesRawExtra(page + (dev->pagesPerBlock << 6), NULL, extra, 1);
+    func_000107E4();
+    if (ret < 0) {
+        Kprintf("lflash.c:%s:sceNand|Write!|Page failed 0x%x\n", "WritePhysicalPageExtraOnly", ret);
+        return ret;
+    }
+    return 0;
+}
+
+static inline s32 WritePhysicalBlock(LFlashDev *dev, u32 ppn) {
+    s32 ret;
+
+    func_000107AC(1);
+    ret = func_00011034(ppn + (dev->pagesPerBlock << 6), dev->blockBuf, dev->unk1BC);
+    func_000107E4();
+    if (ret > 0) {
+        ret = 0;
+    }
+    return ret;
+}
+
+s32 func_0000D728(LFlashDev *dev) {
+    u8 extra[0x10];
+    LFlashSegment *seg;
+    u32 segIdx;
+    u32 newPbn;
+    s32 ret;
+
+    if (dev->unk1D0 != 0xFFFF) {
+        u16 oldPbn = dev->unk1D2;
+        s32 res;
+        func_0000F0FC(extra);
+        extra[0xA] &= ~0x10;
+        res = WritePhysicalPageExtraOnly(dev, oldPbn * dev->pagesPerBlock, extra);
+        if (res < 0) {
+            Kprintf("lflash.c:%s:WritePhysicalPageExtraOnly failed 0x%08x\n", "UpdatingPhysicalBlock", res);
+        }
+        segIdx = dev->unk1D2 / 496;
+        seg = (segIdx < dev->nSegments) ? &dev->segments[segIdx] : NULL;
+        for (;;) {
+            u16 lbn;
+            u32 ppn;
+            u8 *sp;
+
+            newPbn = func_0000EC78(seg);
+            if (newPbn == 0xFFFF) {
+                return 0x80270001;
+            }
+            func_000107AC(1);
+            ret = func_00010488(newPbn * dev->pagesPerBlock + (dev->pagesPerBlock << 6));
+            func_000107E4();
+            if (ret < 0) {
+                continue;
+            }
+            lbn = dev->unk1D0;
+            ppn = newPbn * dev->pagesPerBlock;
+            ((u8 *)dev->unk1BC)[0xA] |= 0x80;
+            ((u8 *)dev->unk1BC)[0xA] |= 0x60;
+            ((u8 *)dev->unk1BC)[0xA] |= 0x10;
+            ((u8 *)dev->unk1BC)[0xB] = 0xFF;
+            sp = dev->unk1BC;
+            sp[2] = lbn >> 8;
+            sp[3] = lbn;
+            if (WritePhysicalBlock(dev, ppn) >= 0) {
+                break;
+            }
+        }
+        func_0000EBC8(seg, dev->unk1D0, newPbn);
+        func_0000C594(dev, seg, dev->unk1D2);
+    }
+    dev->unk1D0 = 0xFFFF;
+    dev->unk1D2 = 0xFFFF;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti_00D728", func_0000D728);
+#endif
 
 INCLUDE_ASM("nonmatchings/rebooti_00D728", func_0000D97C);
 
