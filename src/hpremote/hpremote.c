@@ -785,7 +785,73 @@ INCLUDE_ASM("nonmatchings/hpremote", func_00001720);
 
 INCLUDE_ASM("nonmatchings/hpremote", func_00001418);
 
+#if FW_VERSION == 100
+s32 func_00001658(u8 *buf, s32 len, s32 wait) {
+    s32 r;
+    s32 count;
+    s32 csum;
+    s32 esc;
+    s32 i;
+
+    if (wait != 0) {
+        func_00001924();
+        r = func_000019D0(5000000);
+        if (r < 0) {
+            return -2;
+        }
+        if (r != 0xF0) {
+            return -2;
+        }
+    }
+    r = func_0000181C(0xF8);
+    if (r < 0) {
+        return r;
+    }
+    count = 0;
+    csum = 0;
+    esc = 0;
+    while (count < len) {
+        r = func_000019D0(40000);
+        if (r < 0) {
+            return -1;
+        }
+        if (count == 0 && r == 0xF0) {
+            continue;
+        }
+        if (esc != 0) {
+            esc = 0;
+            buf[count++] = r;
+        } else if (r == 0xFF) {
+            esc = 1;
+        } else {
+            buf[count++] = r;
+            if (r == 0xFE) {
+                break;
+            }
+            if (r >= 0xF0) {
+                if (count == 1 && r == 0xFD) {
+                    continue;
+                }
+                csum = 0xFF;
+                break;
+            }
+        }
+        csum = (csum ^ r) & 0xFF;
+    }
+    if (count < 3 || buf[0] != 0xFD || csum != 0 || buf[count - 1] != 0xFE) {
+        for (i = 0; i < count; i++) {
+        }
+        return -1;
+    }
+    func_0000181C((buf[1] & 1) | 0xFA);
+    if (buf[1] < 0x80 || buf[1] >= 0xF0) {
+        return -1;
+    }
+    return count;
+}
+#else
 INCLUDE_ASM("nonmatchings/hpremote", func_00001658);
+#endif
 
 #if FW_VERSION < 271
 s32 func_0000181C(u8 c) {
