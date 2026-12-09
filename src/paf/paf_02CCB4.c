@@ -160,7 +160,57 @@ INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_001704C0);
 
 INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_001704F0);
 
+#if FW_VERSION == 100
+struct PSJSValInit_2f7fc : PSJSValue {
+    PSJSValInit_2f7fc() { impl = 0; }
+};
+
+extern "C" int func_000324B4(const PSJSValue *, const unsigned short *);
+extern "C" int func_000351A0(const PSJSValue *, const PSJSContext &, int, PSJSValue *);
+
+extern "C" int func_0002F7FC(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+    int n = 0;
+    PSJSValInit_2f7fc *args = 0;
+    int res = 1;
+    PSJSValue thisVal;
+    thisVal.impl = 0;
+    if (argc > 0 && argv[0].impl != 0 && argv[0].impl->type != 1 && argv[0].impl->type != 0) {
+        thisVal = func_00031F70(&argv[0], ctx);
+    } else {
+        thisVal = PSJSValueImpl::NewFromPool(ctx);
+    }
+    if (argc >= 2) {
+        if (func_000324B4(&argv[1], (const unsigned short *)&D_00170F78) || argv[1].IsClass((const unsigned short *)&D_0012600C)) {
+            PSJSValue lenVal;
+            lenVal.impl = 0;
+            argv[1].GetAttr(ctx, *(const psjsname *)(*(const char **)&ctx + 0xB4), &lenVal);
+            n = lenVal.ToInt32();
+            args = new PSJSValInit_2f7fc[n];
+            if (args != 0) {
+                for (int i = 0; i < n; i++) {
+                    func_000351A0(&argv[1], ctx, i, &args[i]);
+                }
+            } else {
+                res = 0;
+            }
+        } else if (argv[1].impl != 0 && argv[1].impl->type != 1 && argv[1].impl->type != 0) {
+            res = 0;
+            ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)5, "Function.prototype.apply()");
+        }
+    }
+    if (res) {
+        if (((int (*)(const PSJSContext &, const PSJSValue &, PSJSValue &, int, PSJSValue *, PSJSValue *))_Z21PSJS_InternalExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_)(ctx, self, thisVal, n, args, &ret) != 0) {
+            res = 0;
+        }
+        if (args != 0) {
+            delete[] args;
+        }
+    }
+    return res;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02CCB4", func_0002F7FC);
+#endif
 
 Class_00170570::~Class_00170570() {
 }
