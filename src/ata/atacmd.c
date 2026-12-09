@@ -1073,7 +1073,86 @@ s32 func_00002E58(u32 cmd, u32 id) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 func_00003A4C(u32 cmd, SceAtaDrive *drive) {
+    SceAtaCmd *c;
+
+    switch ((s32)cmd) {
+    case 0xEF:
+        c = drive->cmd;
+        ATA_SELECT = c->tf.select;
+        ATA_FEATURES = c->tf.features;
+        ATA_NSECTOR = c->tf.nsector;
+        ATA_SECTOR = c->tf.sector;
+        ATA_LCYL = c->tf.lcyl;
+        ATA_HCYL = c->tf.hcyl;
+        ATA_COMMAND = 0xEF;
+        asm volatile("sync");
+        break;
+    case 0x70:
+        c = drive->cmd;
+        ATA_SELECT = c->tf.select;
+        ATA_FEATURES = 0;
+        ATA_NSECTOR = 0;
+        ATA_SECTOR = c->tf.sector;
+        ATA_LCYL = c->tf.lcyl;
+        ATA_HCYL = c->tf.hcyl;
+        ATA_COMMAND = cmd;
+        asm volatile("sync");
+        break;
+    case 0xE0:
+    case 0xE3:
+        func_00003CBC(cmd, drive->cmd);
+        break;
+    case 0xF0:
+        c = drive->cmd;
+        ATA_SELECT = c->tf.select;
+        ATA_FEATURES = c->tf.features;
+        ATA_NSECTOR = 0;
+        ATA_SECTOR = 0;
+        ATA_LCYL = 0;
+        ATA_HCYL = 0;
+        ATA_COMMAND = 0xF0;
+        asm volatile("sync");
+        break;
+    case 0x00:
+    case 0x08:
+    case 0x90:
+    case 0xDE:
+    case 0xDF:
+    case 0xE1:
+    case 0xE2:
+    case 0xE5:
+    case 0xE6:
+    case 0xE7:
+    case 0xED: {
+        s32 id = drive->driveId;
+        ATA_SELECT = id << 4;
+        ATA_FEATURES = 0;
+        ATA_NSECTOR = 0;
+        ATA_SECTOR = 0;
+        ATA_LCYL = 0;
+        ATA_HCYL = 0;
+        ATA_COMMAND = cmd;
+        asm volatile("sync");
+        break;
+    }
+    default:
+        return 0x80211004;
+    }
+
+    (void)ATA_ALTSTATUS;
+    (void)ATA_ALTSTATUS;
+    (void)ATA_ALTSTATUS;
+    if (ATA_STATUS & 1) {
+        return 0x80211008;
+    }
+    sceAtaWaitBusBusy2();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/atacmd", func_00003A4C);
+#endif
 
 s32 func_00003CBC(u32 cmd, SceAtaTaskFile *tf) {
     ATA_SELECT = tf->select;
