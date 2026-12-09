@@ -1303,7 +1303,104 @@ done:
 INCLUDE_ASM("nonmatchings/msaudio", func_00005D30);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00005F4C(s32 a0, u8 *seq, u8 *pool, s32 a3, s32 a4) {
+    u8 mediaId[16];
+    u64 mac;
+    s32 flag;
+    s32 ret;
+
+    ret = sceMgrMSReadSeqPage(a0, seq, 0);
+    if (ret >= 0) {
+        flag = 0;
+        ret = sceMgrMSReadPoolPage(a0, pool, 0);
+        if (ret >= 0) {
+            if (__builtin_allegrex_wsbw(*(u32 *)(pool + 4)) != 0) {
+                if (memcmp(seq + 0xFFC, pool, 4) != 0) {
+                    ret = 0x80503003;
+                    goto done;
+                }
+                ret = func_00005C18((s32)&mac, seq, pool, a3, a4, 0);
+                if (ret < 0) {
+                    goto done;
+                }
+                ret = sceMgrMSGetMediaID(a0, mediaId);
+                if (ret < 0) {
+                    goto done;
+                }
+                if (memcmp(pool + 0x18, &mac, 8) == 0) {
+                    ret = 0;
+                    goto done;
+                }
+            } else {
+                if (func_0000570C(seq) == 0) {
+                    ret = 0;
+                    goto done;
+                }
+            }
+            D_00008060 = __builtin_allegrex_wsbw(*(u32 *)(seq + 0xFFC));
+        } else {
+            if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
+                D_00008060 = __builtin_allegrex_wsbw(*(u32 *)(seq + 0xFFC));
+            } else {
+                goto done;
+            }
+        }
+    } else {
+        if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
+            flag = 1;
+        } else {
+            goto done;
+        }
+    }
+
+    ret = sceMgrMSReadSeqPage(a0, seq, 1);
+    if (ret < 0) {
+        goto err1;
+    }
+    if (flag == 1) {
+        D_00008060 = __builtin_allegrex_wsbw(*(u32 *)(seq + 0xFFC));
+    }
+    ret = sceMgrMSReadPoolPage(a0, pool, 1);
+    if (ret < 0) {
+        goto err1;
+    }
+    if (__builtin_allegrex_wsbw(*(u32 *)(pool + 4)) != 0) {
+        if (memcmp(seq + 0xFFC, pool, 4) != 0) {
+            ret = 0x80503003;
+            goto done;
+        }
+        ret = func_00005C18((s32)&mac, seq, pool, a3, a4, 0);
+        if (ret < 0) {
+            goto done;
+        }
+        ret = sceMgrMSGetMediaID(a0, mediaId);
+        if (ret < 0) {
+            goto done;
+        }
+        if (memcmp(pool + 0x18, &mac, 8) == 0) {
+            ret = 4;
+            goto done;
+        }
+    } else {
+        if (func_0000570C(seq) == 0) {
+            ret = 4;
+            goto done;
+        }
+    }
+    ret = 0x80503003;
+    goto done;
+
+err1:
+    if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
+        ret = 0x80503003;
+    }
+done:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", func_00005F4C);
+#endif
 
 #if FW_VERSION == 100
 s32 func_000061E4(s32 id, u8 *buf, s32 a2, s32 a3, s32 a4, s32 a5)
