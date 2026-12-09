@@ -275,7 +275,73 @@ s32 sceAudioChReserve(s32 channel, s32 sampleCount, s32 format) {
 INCLUDE_ASM("nonmatchings/audio", sceAudioChReserve);
 #endif
 
+#if FW_VERSION == 100
+s32 sceAudioOneshotOutput(s32 ch, s32 sampleCount, s32 format, s32 leftVol, s32 rightVol, void *buf) {
+    u32 oldK1 = shiftK1Noreorder();
+    s32 oldIntr = sceKernelCpuSuspendIntr();
+    SceAudioChannel *chan;
+    s32 i;
+
+    if (((u32)leftVol > 0xFFFF) | ((u32)rightVol > 0xFFFF)) {
+        return 0x8026000B;
+    }
+    if (ch < 0) {
+        for (i = 7; i >= 0; i--) {
+            if (g_audio.chans[i].sampleCount == 0 && g_audio.chans[i].buf == NULL) {
+                break;
+            }
+        }
+        ch = i;
+        if (ch < 0) {
+            sceKernelCpuResumeIntr(oldIntr);
+            setK1(oldK1);
+            return 0x80260005;
+        }
+    } else if ((u32)ch >= 9 || g_audio.chans[ch].sampleCount != 0) {
+        sceKernelCpuResumeIntr(oldIntr);
+        setK1(oldK1);
+        return 0x80260003;
+    }
+
+    if (sampleCount <= 0) {
+        sceKernelCpuResumeIntr(oldIntr);
+        setK1(oldK1);
+        return 0x80260006;
+    }
+    {
+        u32 bytes = sampleCount * 4;
+        if (k1IsUserMode() && (s32)((u32)buf | bytes | ((u32)buf + bytes)) < 0) {
+            sceKernelCpuResumeIntr(oldIntr);
+            setK1(oldK1);
+            return 0x80260004;
+        }
+    }
+
+    chan = &g_audio.chans[ch];
+    if (format == 0) {
+        chan->bytesPerSample = 4;
+    } else if (format == 0x10) {
+        chan->bytesPerSample = 2;
+    } else {
+        sceKernelCpuResumeIntr(oldIntr);
+        setK1(oldK1);
+        return 0x80260007;
+    }
+
+    chan->buf = buf;
+    chan->leftVol = leftVol;
+    chan->rightVol = rightVol;
+    chan->curSampleCnt = sampleCount;
+    if (!(g_audio.flags & 1)) {
+        updateAudioBuf(0);
+    }
+    sceKernelCpuResumeIntr(oldIntr);
+    setK1(oldK1);
+    return ch;
+}
+#else
 INCLUDE_ASM("nonmatchings/audio", sceAudioOneshotOutput);
+#endif
 
 #if FW_VERSION < 260
 s32 sceAudioChRelease(u32 channel) {
