@@ -127,7 +127,77 @@ INCLUDE_RODATA("nonmatchings/display", D_00002968);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_00000578(void);
+
+s32 sceDisplayInit(void) {
+    u16 duty0, duty1;
+    s32 width, bufWidth, fmt;
+    void *base;
+    s32 i;
+
+    func_0000118C();
+    for (i = 0; i < 4; i++) {
+        g_display.fb[i].changed = 0;
+        g_display.fb[i].topaddr = NULL;
+        g_display.fb[i].curTopaddr = NULL;
+        g_display.fb[i].bufferWidth = 480;
+        g_display.fb[i].pixelFormat = 3;
+    }
+    g_display.enabled = 1;
+    g_display.lcdOn = -1;
+    g_display.pwmState = 0;
+    g_display.suspendWait = 0;
+    g_display.modeChangeWait = 0;
+    g_display.curModeIdx = 0;
+    g_display.modeIdx = 0;
+    g_display.mode = 0;
+    g_display.sm1Ops = (SceDisplaySm1Ops *)sceKernelSm1ReferOperations();
+
+    base = (void *)sceDmacplusLcdcGetBaseAddr();
+    if (base != NULL) {
+        sceDmacplusLcdcGetFormat(&width, &bufWidth, &fmt);
+        fmt = ((u32)fmt < 4) ? ((0x13 >> (fmt * 2)) & 3) : (s32)0x80000108;
+        g_display.fb[2].topaddr = base;
+        g_display.fb[2].curTopaddr = base;
+        g_display.fb[2].bufferWidth = bufWidth;
+        g_display.fb[2].pixelFormat = fmt;
+        g_display.bufferWidth = bufWidth;
+        g_display.pixelFormat = fmt;
+        g_display.foregroundLevel = 2;
+    } else {
+        s32 neg1 = -1;
+        g_display.bufferWidth = neg1;
+        g_display.pixelFormat = neg1;
+        g_display.foregroundLevel = neg1;
+    }
+
+    if (scePwmReferDuty(0, &duty0, &duty1) != 0) {
+        s32 val = (duty1 * 100) / duty0;
+        g_display.brightness = val;
+        g_display.curBrightness = val;
+    } else if (duty0 != 25) {
+        g_display.brightness = 24;
+        func_00000868(24);
+    }
+
+    sceKernelRegisterSubIntrHandler(0x1E, 0x12, func_00000578, NULL);
+    sceKernelEnableSubIntr(0x1E, 0x12);
+    sceKernelRegisterSysEventHandler(&D_000020D0);
+    if (g_display.fb[2].curTopaddr == NULL) {
+        sceDmacplusLcdcSetBaseAddr(NULL);
+        func_0000092C(0, 480, 272, 512, 3);
+        if (g_display.sm1Ops != NULL) {
+            g_display.sm1Ops->unk24(3);
+        }
+        sceGpioSetPortMode(0, 0);
+        sceGpioPortSet(1);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/display", sceDisplayInit);
+#endif
 
 s32 sceDisplayEnd(void) {
     sceKernelUnregisterSysEventHandler(&D_000020D0);

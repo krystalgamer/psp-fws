@@ -165,7 +165,84 @@ void _sceGeErrorInterrupt(u32 attr, u32 unk1, s32 arg2) {
 
 }
 
+#if FW_VERSION == 100
+void _sceGeFinishInterrupt(u32 attr, u32 unk1, s32 arg2) {
+    s32 oldIntr = sceKernelCpuSuspendIntr();
+    SceGeDisplayList *dl = g_AwQueue.active_first;
+    SceGeDisplayList *next;
+
+    if (dl == NULL) {
+        sceKernelCpuResumeIntr(oldIntr);
+        return;
+    }
+
+    if (dl->signal == SCE_GE_DL_SIGNAL_PAUSE) {
+        dl->list = HW_GE_LISTADDR;
+        dl->stall = HW_GE_STALLADDR;
+        dl->signal = SCE_GE_DL_SIGNAL_HANDLER_SUSPEND;
+        if (dl->cbId >= 0) {
+            sceKernelCallSubIntrHandler(0x19, dl->cbId * 2, dl->signalData, 0);
+        }
+        sceKernelCpuResumeIntr(oldIntr);
+        return;
+    }
+
+    next = dl->next;
+    dl->next = NULL;
+    dl->state = SCE_GE_DL_STATE_COMPLETED;
+    g_AwQueue.active_first = next;
+    if (g_AwQueue.free_first != NULL) {
+        g_AwQueue.free_first->prev = dl;
+    }
+    dl->state = SCE_GE_DL_STATE_COMPLETED;
+    g_AwQueue.free_last->next = dl;
+    dl->prev = g_AwQueue.free_last;
+    dl->next = NULL;
+    g_AwQueue.free_last = dl;
+    if (g_AwQueue.stackOff != 0) {
+        g_AwQueue.stackOff = 0;
+    }
+    if (dl->cbId >= 0) {
+        sceKernelCallSubIntrHandler(0x19, dl->cbId * 2 + 1, HW_GE_CMD(0xF) & 0xFFFF, 0);
+    }
+    if (dl->ctx != NULL) {
+        sceGeRestoreContext(dl->ctx);
+    }
+    if (next != NULL) {
+        next->state = SCE_GE_DL_STATE_RUNNING;
+        next->prev = NULL;
+        if (next->ctx != NULL && next->signal == SCE_GE_DL_SIGNAL_NONE) {
+            if (dl->ctx != NULL) {
+                *next->ctx = *dl->ctx;
+            } else {
+                sceGeSaveContext(next->ctx);
+            }
+        }
+        HW_GE_EXEC = 0;
+        HW_GE_STALLADDR = next->stall & 0x1FFFFFFF;
+        HW_GE_LISTADDR = next->list & 0x1FFFFFFF;
+        pspSync();
+        if (dl->signal == SCE_GE_DL_SIGNAL_BREAK) {
+            sceSysregAwRegABusClockDisable();
+            next->state = SCE_GE_DL_STATE_PAUSED;
+        } else {
+            HW_GE_EXEC = 1;
+            pspSync();
+        }
+        sceKernelSetEventFlag(g_AwQueue.drawingEvFlagId, 1);
+        sceKernelClearEventFlag(g_AwQueue.drawingEvFlagId, ~1);
+    } else {
+        HW_GE_EXEC = 0;
+        pspSync();
+        sceSysregAwRegABusClockDisable();
+        sceKernelSetEventFlag(g_AwQueue.drawingEvFlagId, 3);
+        sceKernelClearEventFlag(g_AwQueue.drawingEvFlagId, ~1);
+    }
+    sceKernelCpuResumeIntr(oldIntr);
+}
+#else
 INCLUDE_ASM("nonmatchings/ge_E6C", _sceGeFinishInterrupt);
+#endif
 
 INCLUDE_RODATA("nonmatchings/ge_E6C", D_00005E34);
 
