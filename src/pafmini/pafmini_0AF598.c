@@ -3399,7 +3399,18 @@ void func_000C65BC(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C672C);
+struct Buf_C672C {
+    u32 f00;
+    u8 len;
+    u8 buf[1];
+};
+void func_000C672C(void) {
+    if (((struct Buf_C672C *)D_00135994)->buf[((struct Buf_C672C *)D_00135994)->len - 1] >= '0' &&
+        ((struct Buf_C672C *)D_00135994)->buf[((struct Buf_C672C *)D_00135994)->len - 1] <= '9') {
+        *(u8 *)&D_00134B00 = 0x10;
+        *((u8 *)&D_00134B00 + 3) = 0x80;
+    }
+}
 
 extern s16 Q_C67B8_A0 __asm__("D_00135DA0");
 extern s16 Q_C67B8_96 __asm__("D_00135D96");

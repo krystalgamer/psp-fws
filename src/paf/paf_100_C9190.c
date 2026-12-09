@@ -96,7 +96,45 @@ s32 func_00124DA0(struct Unk_func_00124DA0_0 *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_C9190", func_00124DD0);
+extern "C" void func_001220F8(char *);
+extern "C" s32 func_0012203C(s32, s32);
+struct St_124DD0 {
+    u8 pad0[0x18];
+    s16 len18;
+    u16 pad1A;
+    char *buf1C;
+    u8 pad20[0x10];
+    s16 f30;
+    s16 f32;
+};
+struct Obj_124DD0 {
+    u8 pad0[0xDB4];
+    St_124DD0 *st;
+};
+extern "C" s32 func_00124DD0(Obj_124DD0 *self, char *out, s32 outSize, s32 *outPos, s32 *outLen) {
+    if (out != 0) {
+        St_124DD0 *st = self->st;
+        s32 n = outSize - 1;
+        if (n > st->len18) n = st->len18;
+        sce_paf_private_memcpy(out, st->buf1C, n);
+        out[n] = 0;
+        if (n < self->st->len18) {
+            func_001220F8(out);
+        }
+    }
+    St_124DD0 *st = self->st;
+    s32 len = st->f32;
+    s32 pos = st->f30;
+    if (len > 0) {
+        len = func_0012203C((s32)(st->buf1C + pos), len);
+    }
+    if (pos > 0) {
+        pos = func_0012203C((s32)self->st->buf1C, pos);
+    }
+    if (outPos != 0) *outPos = pos;
+    if (outLen != 0) *outLen = len;
+    return 0;
+}
 
 struct I_124EB8 { char pad0[0x18]; s16 len; char pad1[2]; void *buf; };
 struct O_124EB8 { char pad[0xDB4]; I_124EB8 *p; };

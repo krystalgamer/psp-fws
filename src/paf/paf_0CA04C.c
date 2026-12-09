@@ -3468,7 +3468,18 @@ void func_000E1070(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000E11E0);
+struct Buf_E11E0 {
+    u32 f00;
+    u8 len;
+    u8 buf[1];
+};
+void func_000E11E0(void) {
+    if (((struct Buf_E11E0 *)D_00175A18)->buf[((struct Buf_E11E0 *)D_00175A18)->len - 1] >= '0' &&
+        ((struct Buf_E11E0 *)D_00175A18)->buf[((struct Buf_E11E0 *)D_00175A18)->len - 1] <= '9') {
+        *(u8 *)&D_00174B84 = 0x10;
+        *((u8 *)&D_00174B84 + 3) = 0x80;
+    }
+}
 
 extern s32 D_00175A14;
 extern s16 D_0017596E, D_00175E28;

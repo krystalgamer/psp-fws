@@ -49,7 +49,44 @@ s32 func_0009671C(struct Unk_func_0009671C_0 *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_AE7C0", func_0009674C);
+extern "C" void func_00093A74(char *);
+struct St_9674C {
+    u8 pad0[0x18];
+    s16 len18;
+    u16 pad1A;
+    char *buf1C;
+    u8 pad20[0x10];
+    s16 f30;
+    s16 f32;
+};
+struct Obj_9674C {
+    u8 pad0[0xDB4];
+    St_9674C *st;
+};
+extern "C" s32 func_0009674C(Obj_9674C *self, char *out, s32 outSize, s32 *outPos, s32 *outLen) {
+    if (out != 0) {
+        St_9674C *st = self->st;
+        s32 n = outSize - 1;
+        if (n > st->len18) n = st->len18;
+        sce_paf_private_memcpy(out, st->buf1C, n);
+        out[n] = 0;
+        if (n < self->st->len18) {
+            func_00093A74(out);
+        }
+    }
+    St_9674C *st = self->st;
+    s32 len = st->f32;
+    s32 pos = st->f30;
+    if (len > 0) {
+        len = func_000939B8(st->buf1C + pos, len);
+    }
+    if (pos > 0) {
+        pos = func_000939B8(self->st->buf1C, pos);
+    }
+    if (outPos != 0) *outPos = pos;
+    if (outLen != 0) *outLen = len;
+    return 0;
+}
 
 struct I_96834 { char pad0[0x18]; s16 len; char pad1[2]; void *buf; };
 struct O_96834 { char pad[0xDB4]; I_96834 *p; };
