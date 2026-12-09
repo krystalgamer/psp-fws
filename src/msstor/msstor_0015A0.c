@@ -327,7 +327,165 @@ void func_00001BBC(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 func_000047C8(SceMSstorDev *dev, void *buf);
+
+s32 func_00001BF0(SceMSstorDev *dev) {
+    u8 status;
+    s32 bootBlock;
+    s32 page = 0;
+    s32 numBlocks = 0;
+    u32 disabledSize = 0;
+    u8 *buf = dev->boot;
+    s32 loop = 1;
+
+    bootBlock = dev->unk8;
+    while (loop) {
+        s32 ret;
+        ret = func_000008F0(dev, bootBlock, page, 0x20, NULL, 0);
+        if (ret != 0) {
+            return ret;
+        }
+        ret = func_000008B8(dev, 0xAA, 5);
+        if (ret != 0) {
+            if (ret != -6) {
+                return ret;
+            }
+            ret = func_0000083C(dev, 3, 1, &status);
+            if (ret != 0) {
+                return ret;
+            }
+            if (status & 0x15) {
+                ret = func_000026A8(dev);
+                if (ret != 0) {
+                    return ret;
+                }
+                bootBlock = dev->unkC;
+                dev->unkC = -1;
+                page = 0;
+                buf = dev->boot;
+                dev->unk8 = bootBlock;
+                if (bootBlock == -1) {
+                    return -1;
+                }
+                continue;
+            }
+        }
+        ret = func_000047C8(dev, buf);
+        if (ret != 0) {
+            return ret;
+        }
+        if (page == 0) {
+            s32 blockSize;
+            s32 effBlocks;
+            s32 nSegs;
+            u32 disabledOffset;
+
+            if (buf[0x1A0] != 1) {
+                dev->mediaType2 = 0;
+                return -1;
+            }
+            {
+                s32 devType = buf[0x1D8];
+                switch (dev->mediaType.cls) {
+                case 0:
+                case 0xFF:
+                    if (devType == 0) {
+                        dev->mediaType2 = 0x10;
+                    } else if (devType == 1 || devType == 3) {
+                        dev->mediaType2 = 0x11;
+                        dev->writable = 0;
+                    } else {
+                        dev->mediaType2 = 0;
+                        return -1;
+                    }
+                    break;
+                case 1:
+                    if (devType == 1 || devType == 3) {
+                        dev->mediaType2 = 0x11;
+                        dev->writable = 0;
+                    } else {
+                        dev->mediaType2 = 0;
+                        return -1;
+                    }
+                    break;
+                case 2:
+                case 3:
+                    if (devType == 1 || devType == 2 || devType == 3) {
+                        dev->mediaType2 = 0x11;
+                        dev->writable = 0;
+                    } else {
+                        dev->mediaType2 = 0;
+                        return -1;
+                    }
+                    break;
+                default:
+                    dev->mediaType2 = 0;
+                    return -1;
+                }
+            }
+            if (buf[0x1D6] != 1) {
+                return -1;
+            }
+            numBlocks = (buf[0x1A4] << 8) | buf[0x1A5];
+            blockSize = (buf[0x1A2] << 8) | buf[0x1A3];
+            effBlocks = (buf[0x1A6] << 8) | buf[0x1A7];
+            nSegs = numBlocks >> 9;
+            if (nSegs == 1) {
+                if (blockSize != 8) {
+                    return -1;
+                }
+            } else if (nSegs == 2) {
+                if (blockSize != 8 && blockSize != 16) {
+                    return -1;
+                }
+            } else {
+                if (blockSize != 16) {
+                    return -1;
+                }
+            }
+            if (numBlocks - (nSegs << 4) != effBlocks) {
+                return -1;
+            }
+            disabledOffset = ((buf[0x172] << 8) | buf[0x173]) | (((buf[0x170] << 8) | buf[0x171]) << 16);
+            disabledSize = ((buf[0x176] << 8) | buf[0x177]) | (((buf[0x174] << 8) | buf[0x175]) << 16);
+            if (buf[0x178] != 1) {
+                return -1;
+            }
+            if (disabledSize == 0) {
+                return -1;
+            }
+            if (disabledOffset & 0x1FF) {
+                return -1;
+            }
+            page = (disabledOffset >> 9) + 1;
+            if (page >= (blockSize << 1)) {
+                return -1;
+            }
+            buf = dev->unk4460;
+        } else {
+            u32 i;
+            if (((buf[0] << 8) | buf[1]) >= numBlocks) {
+                return -1;
+            }
+            for (i = 0; i < disabledSize; i += 2) {
+                if (((buf[i] << 8) | buf[i + 1]) == 0xFFFF) {
+                    break;
+                }
+            }
+            if (i != disabledSize) {
+                dev->writable = 0;
+            } else if (((buf[i] << 8) | buf[i + 1]) != 0xFFFF) {
+                dev->writable = 0;
+            }
+            loop = 0;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00001BF0);
+#endif
 
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00001F78);
 
