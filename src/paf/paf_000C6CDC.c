@@ -642,9 +642,112 @@ extern "C" void scePaf_D6CDB3BB(const u8 *src, u16 *dst, s32 maxLen) {
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", scePaf_D6CDB3BB);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00121E94(const u8 *src, u8 *dst, u8 repl) {
+    s32 count = 0;
+    if (src == 0) {
+        return 0;
+    }
+    while (*src != 0) {
+        union {
+            u8 u;
+            s8 s;
+        } c;
+        c.u = *src;
+        if (c.u < 0x20) {
+            if (dst != 0) {
+                *dst++ = c.u;
+            }
+            src++;
+            count++;
+        } else if (c.s >= 0) {
+            if (dst != 0) {
+                *dst++ = c.u;
+            }
+            src++;
+            count++;
+        } else if (c.u < 0xA0) {
+            if (dst != 0) {
+                *dst++ = repl;
+            }
+            src++;
+            count++;
+        } else {
+            if (dst != 0) {
+                u16 w = (c.u < 0xDF) ? (u16)(c.u + 0xF5A0) : (u16)(c.u + 0xF5A1);
+                dst[0] = (u8)(w >> 8);
+                dst[1] = (u8)w;
+                dst += 2;
+            }
+            src++;
+            count += 2;
+        }
+    }
+    if (dst != 0) {
+        *dst = 0;
+    }
+    return count + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00121E94);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000C86BC(const u8 *src, u8 *dst, u8 repl) {
+    s32 count = 0;
+    if (src == 0) {
+        return 0;
+    }
+    while (*src != 0) {
+        union {
+            u8 u;
+            s8 s;
+        } c;
+        c.u = *src;
+        if (c.u < 0x20) {
+            if (dst != 0) {
+                *dst++ = c.u;
+            }
+            src++;
+            count++;
+        } else if (c.s >= 0) {
+            if (dst != 0) {
+                *dst++ = c.u;
+            }
+            src++;
+            count++;
+        } else if (c.u < 0xA0) {
+            if (dst != 0) {
+                *dst++ = repl;
+            }
+            src++;
+            count++;
+        } else {
+            if (dst != 0) {
+                u16 w;
+                if (c.u == 0xA0) {
+                    w = 0xF840;
+                } else if (c.u < 0xFD) {
+                    w = (u16)(c.u + 0xF800);
+                } else {
+                    w = (u16)(c.u + 0xF843);
+                }
+                dst[0] = (u8)(w >> 8);
+                dst[1] = (u8)w;
+                dst += 2;
+            }
+            src++;
+            count += 2;
+        }
+    }
+    if (dst != 0) {
+        *dst = 0;
+    }
+    return count + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C86BC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_0012203C);
 
@@ -1177,7 +1280,37 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00124250);
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_001242A0);
 #endif
 
+#if FW_VERSION == 100
+struct AllocCB1244F0 {
+    void *(*alloc)(void *, s32);
+    void (*free)(void *, void *);
+    s32 rest[9];
+};
+
+struct Obj1244F0;
+extern "C" Obj1244F0 *func_001244F0(AllocCB1244F0 *cb);
+
+struct Wrap1242D4 {
+    Obj1244F0 *inner;
+    AllocCB1244F0 cb;
+};
+
+extern "C" Wrap1242D4 *func_001242D4(AllocCB1244F0 *cb) {
+    if (cb == 0) return 0;
+    Wrap1242D4 *w = (Wrap1242D4 *)cb->alloc(0, 0x30);
+    if (w == 0) return 0;
+    w->cb = *cb;
+    AllocCB1244F0 copy = *cb;
+    w->inner = func_001244F0(&copy);
+    if (w->inner == 0) {
+        w->cb.free(0, w);
+        return 0;
+    }
+    return w;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_001242D4);
+#endif
 
 s32 func_0012441C(struct Unk_func_0012441C_0 *arg0) {
     s32 temp_v0;
@@ -1234,7 +1367,43 @@ s32 func_000C8AD0(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000C8ED4(void *, void *);
+
+struct Obj1244F0 {
+    u8 pad0[0xCC];
+    AllocCB1244F0 cb;
+    void *fnF8;
+    void *fnFC;
+    u8 unk100[0x610];
+    u8 unk710[0x61C];
+    s32 unkD2C;
+    s32 unkD30;
+    s32 unkD34;
+    void (*fnD38)(Obj1244F0 *);
+    u8 padD3C[0x80];
+    s32 unkDBC;
+};
+
+extern "C" Obj1244F0 *func_001244F0(AllocCB1244F0 *cb) {
+    Obj1244F0 *obj = (Obj1244F0 *)cb->alloc(0, 0xDC0);
+    if (obj == 0) return 0;
+    obj->cb = *cb;
+    obj->fnF8 = (void *)func_001247E4;
+    obj->fnFC = (void *)func_00124804;
+    ((void (*)(void *, s32))func_0012480C)(obj->unk100, 0);
+    ((void (*)(void *, s32))func_0012480C)(obj->unk710, 0);
+    func_000C8ED4(obj, &obj->unkD2C);
+    obj->unkDBC = 0;
+    if (obj->unkD2C != 0) {
+        obj->unkDBC = 1;
+    }
+    obj->fnD38(obj);
+    return obj;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_001244F0);
+#endif
 
 #if FW_VERSION == 100
 struct O_1245FC { char pad0[0xD0]; void (*fD0)(O_1245FC *, O_1245FC *); char pad1[0xD3C - 0xD4]; void (*fD3C)(); };
