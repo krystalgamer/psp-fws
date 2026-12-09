@@ -284,7 +284,51 @@ s32 func_00013BE4(struct Unk_func_00013BE4_0 *arg0, void *arg1, s32 arg2, s32 ar
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+struct Dim_13C80 {
+    s32 w, h;
+    Dim_13C80() {}
+    Dim_13C80(s32 w_, s32 h_) : w(w_), h(h_) {}
+    bool operator!=(const Dim_13C80 &o) const {
+        if (w != o.w) return true;
+        if (h != o.h) return true;
+        return false;
+    }
+};
+struct Rect_13C80 {
+    Dim_13C80 pos;
+    Dim_13C80 size;
+    Rect_13C80() {}
+    Rect_13C80(const Dim_13C80 &p, const Dim_13C80 &s) : pos(p), size(s) {}
+    Dim_13C80 GetSize() const { return size; }
+};
+struct Img_13C80 {
+    Dim_13C80 ext;
+    Dim_13C80 origExt;
+    Rect_13C80 rect;
+    Rect_13C80 subRect;
+    u32 pad30[2];
+    s32 fmt;
+    u32 pad3C[6];
+    Rect_13C80 GetRect() const { return rect; }
+};
+extern "C" s32 func_00013C80(void *, const Img_13C80 *src, const Rect_13C80 *r1, const Rect_13C80 *r2, Img_13C80 *dst) {
+    if (src->fmt >= 4) {
+        if (r2->GetSize() != r1->GetSize() && r2->GetSize() != Dim_13C80(1, 1)) {
+            return 0;
+        }
+    }
+    *dst = *src;
+    Rect_13C80 zr(Dim_13C80(0, 0), src->GetRect().size);
+    dst->origExt = zr.size;
+    dst->ext = zr.size;
+    dst->subRect = zr;
+    dst->rect = zr;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00013C80);
+#endif
 
 void func_00013DA8(Class_000D0798 *arg0) {
     s32 temp_v0;
