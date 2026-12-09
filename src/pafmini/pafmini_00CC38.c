@@ -159,10 +159,72 @@ INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000EFAC);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000EA6C);
-#endif
+struct StopOpt_D644 {
+    s32 size;
+    s32 priority;
+    s32 stacksize;
+    s32 attr;
+    s32 reserved;
+};
+extern "C" s32 sceKernelStopModule(s32, s32, void *, s32 *, StopOpt_D644 *);
+extern "C" s32 sceKernelUnloadModule(s32);
 
+struct Mod_D644 {
+    u8 pad0[0xC];
+    s32 modid;
+    u8 sub10[0x10];
+};
+
+extern "C" void func_0000EA6C(void *self_v) {
+    Mod_D644 *self = (Mod_D644 *)self_v;
+    if (self->modid == 0) {
+        ((void (*)(void *))func_0000A778)(&self->sub10);
+        ((void (*)(void *))func_000021EC)(self);
+        return;
+    }
+    StopOpt_D644 opt;
+    opt.size = 0x14;
+    opt.priority = func_0000FCF0()[1];
+    opt.stacksize = 0x1000;
+    opt.attr = func_0000FCF0()[3];
+    opt.reserved = 0;
+    s32 status;
+    if (sceKernelStopModule(self->modid, 0, 0, &status, &opt) < 0) {
+        ((void (*)(void *))func_0000A778)(&self->sub10);
+        ((void (*)(void *))func_000021EC)(self);
+        return;
+    }
+    sceKernelUnloadModule(self->modid);
+    ((void (*)(void *))func_0000A778)(&self->sub10);
+    ((void (*)(void *))func_000021EC)(self);
+}
+
+extern "C" void func_0000D644(void *self_v) {
+    Mod_D644 *self = (Mod_D644 *)self_v;
+    if (self->modid == 0) {
+        ((void (*)(void *))func_0000A778)(&self->sub10);
+        ((void (*)(void *))func_000021EC)(self);
+        return;
+    }
+    StopOpt_D644 opt;
+    opt.size = 0x14;
+    opt.priority = func_0000FCF0()[1];
+    opt.stacksize = 0x1000;
+    opt.attr = func_0000FCF0()[3];
+    opt.reserved = 0;
+    s32 status;
+    if (sceKernelStopModule(self->modid, 0, 0, &status, &opt) < 0) {
+        ((void (*)(void *))func_0000A778)(&self->sub10);
+        ((void (*)(void *))func_000021EC)(self);
+        return;
+    }
+    sceKernelUnloadModule(self->modid);
+    ((void (*)(void *))func_0000A778)(&self->sub10);
+    ((void (*)(void *))func_000021EC)(self);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000D644);
+#endif
 
 #if FW_VERSION == 100
 struct SMOption_D704 { s32 size; s32 mpidstack; s32 stacksize; s32 priority; s32 attribute; };

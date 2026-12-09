@@ -265,9 +265,75 @@ INCLUDE_ASM("nonmatchings/paf_00E344", func_0000EF98);
 INCLUDE_ASM("nonmatchings/paf_00E344", func_0000F3A4);
 #endif
 
+#if FW_VERSION == 100
+struct StopOpt_F5B0 {
+    s32 size;
+    s32 priority;
+    s32 stacksize;
+    s32 attr;
+    s32 reserved;
+};
+extern "C" s32 sceKernelStopModule(s32, s32, void *, s32 *, StopOpt_F5B0 *);
+extern "C" s32 sceKernelUnloadModule(s32);
+
+struct Mod_F5B0 {
+    u8 pad0[0xC];
+    s32 modid;
+    u8 sub10[0x10];
+};
+
+extern "C" void func_0000F150(void *self_v) {
+    Mod_F5B0 *self = (Mod_F5B0 *)self_v;
+    if (self->modid == 0) {
+        ((void (*)(void *))func_0000C2F0)(&self->sub10);
+        ((void (*)(void *))func_00001DB4)(self);
+        return;
+    }
+    StopOpt_F5B0 opt;
+    opt.size = 0x14;
+    opt.priority = ((s32 *(*)(void))func_000103D4)()[1];
+    opt.stacksize = 0x1000;
+    opt.attr = ((s32 *(*)(void))func_000103D4)()[3];
+    opt.reserved = 0;
+    s32 status;
+    if (sceKernelStopModule(self->modid, 0, 0, &status, &opt) < 0) {
+        ((void (*)(void *))func_0000C2F0)(&self->sub10);
+        ((void (*)(void *))func_00001DB4)(self);
+        return;
+    }
+    sceKernelUnloadModule(self->modid);
+    ((void (*)(void *))func_0000C2F0)(&self->sub10);
+    ((void (*)(void *))func_00001DB4)(self);
+}
+
+extern "C" void func_0000F5B0(void *self_v) {
+    Mod_F5B0 *self = (Mod_F5B0 *)self_v;
+    if (self->modid == 0) {
+        ((void (*)(void *))func_0000C2F0)(&self->sub10);
+        ((void (*)(void *))func_00001DB4)(self);
+        return;
+    }
+    StopOpt_F5B0 opt;
+    opt.size = 0x14;
+    opt.priority = ((s32 *(*)(void))func_000103D4)()[1];
+    opt.stacksize = 0x1000;
+    opt.attr = ((s32 *(*)(void))func_000103D4)()[3];
+    opt.reserved = 0;
+    s32 status;
+    if (sceKernelStopModule(self->modid, 0, 0, &status, &opt) < 0) {
+        ((void (*)(void *))func_0000C2F0)(&self->sub10);
+        ((void (*)(void *))func_00001DB4)(self);
+        return;
+    }
+    sceKernelUnloadModule(self->modid);
+    ((void (*)(void *))func_0000C2F0)(&self->sub10);
+    ((void (*)(void *))func_00001DB4)(self);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00E344", func_0000F150);
 
 INCLUDE_ASM("nonmatchings/paf_00E344", func_0000F5B0);
+#endif
 
 #if FW_VERSION == 100
 struct SMOption_F670 { s32 size; s32 mpidstack; s32 stacksize; s32 priority; s32 attribute; };
