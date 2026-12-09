@@ -94,9 +94,81 @@ INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052430);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052538);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_000526A0);
+extern "C" void _ZN14Class_0005E098C1EPKc(void *, const char *);
+extern char D_00060DB0[];
+extern char D_00060DD4[];
+extern char D_00060DF8[];
+extern char D_00060E20[];
 
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052784);
+struct Obj526A0 {
+    void *vt0;
+    void *vt4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    u8 sema28[8];
+    u8 evf30[8];
+    u16 unk38;
+    u16 pad3A;
+    s32 unk3C;
+    char *str40_buf;
+    s32 str40_len;
+    u8 pad48[0x14];
+    char *str5C_buf;
+    s32 str5C_len;
+    s32 unk64;
+    u16 unk68;
+    u16 pad6A;
+    u8 buf6C[0xC0];
+    u8 obj12C[0x14];
+    u8 evf140[8];
+    u8 sema148[8];
+    u8 unk150;
+    u8 pad151[3];
+    s32 unk154;
+};
+
+static inline void init_526A0(Obj526A0 *self) {
+    s32 unused[2];
+    _ZN14Class_00061208C2Ev((s32 **)self);
+    _ZN14Class_00061220C2Ev((s32 **)&self->vt4);
+    self->vt0 = (u8 *)&D_00060EB8;
+    self->vt4 = (u8 *)&D_00060EB8 + 0x18;
+    self->unk8 = 0;
+    self->unkC = 0;
+    self->unk10 = 0;
+    self->unk14 = 0;
+    self->unk18 = 0;
+    self->unk1C = 0;
+    self->unk20 = 1;
+    _ZN14Class_0005E098C1EPKc(self->sema28, D_00060DB0);
+    _ZN14Class_0005E088C1EPv(self->evf30, D_00060DD4);
+    self->unk38 = 0;
+    self->unk3C = 0x10000;
+    self->str40_buf = &PRX_ZERO;
+    self->str40_len = 0;
+    self->str5C_buf = &PRX_ZERO;
+    self->str5C_len = 0;
+    self->unk68 = 0;
+    func_00052408(self->obj12C, (s32)self->buf6C, 0x10);
+    _ZN14Class_0005E088C1EPv(self->evf140, D_00060DF8);
+    _ZN14Class_0005E098C1EPKc(self->sema148, D_00060E20);
+    self->unk150 = 0;
+    self->unk154 = -1;
+}
+
+extern "C" void func_000526A0(Obj526A0 *self) {
+    init_526A0(self);
+}
+
+extern "C" void func_00052784(Obj526A0 *self) {
+    init_526A0(self);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052868);
 
