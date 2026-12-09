@@ -688,7 +688,100 @@ s32 sceMScmDetachCLD(s32 slot, SceMScmCLD *cld) {
 INCLUDE_ASM("nonmatchings/mscm", sceMScmDetachCLD);
 #endif
 
+#if FW_VERSION == 100
+s32 sceMScmRegisterCLDM(SceMScmCLDMInfo *info) {
+    void *tmp;
+    void *argsCopy = NULL;
+    char *pathCopy;
+    SceMScmCLDM *node;
+    SceMScmCLDM *head;
+    s32 slot;
+    s32 cls;
+    s32 len;
+
+    if (info == NULL) {
+        return 0x80220081;
+    }
+    if (info->slot != 0) {
+        return 0x80220081;
+    }
+    if (D_00006F14[0].inService == 0) {
+        return 0x80220083;
+    }
+    if (info->nIds < 1 || info->nIds > 16) {
+        return 0x80220081;
+    }
+    if (info->load == NULL || info->unload == 0) {
+        if (info->path == NULL || strlen(info->path) >= 0x100) {
+            return 0x80220081;
+        }
+    }
+    if ((info->load == NULL && info->unload != 0) ||
+        (info->load != NULL && info->unload == 0)) {
+        return 0x80220081;
+    }
+    cls = info->cls;
+    slot = info->slot;
+    if (cls >= 3) {
+        return 0x80220081;
+    }
+    if (info->args != 0) {
+        s32 l = strlen((char *)info->args);
+        if (l != 0) {
+            len = l + 1;
+            if (sceKernelTryAllocateVpl(D_00006B50, len, &tmp) < 0) {
+                return 0x80220082;
+            }
+            argsCopy = tmp;
+            memset(argsCopy, 0, len);
+            strncpy(argsCopy, (char *)info->args, len);
+        }
+    }
+    pathCopy = NULL;
+    if (info->path != NULL) {
+        len = strlen(info->path) + 1;
+        if (sceKernelTryAllocateVpl(D_00006B50, len, &tmp) < 0) {
+            goto err_args;
+        }
+        pathCopy = tmp;
+        memset(argsCopy, 0, len);
+        strncpy(pathCopy, info->path, len);
+    }
+    if (sceKernelTryAllocateVpl(D_00006B50, sizeof(SceMScmCLDM), &tmp) < 0) {
+        goto err_path;
+    }
+    node = tmp;
+    memset(node, 0, sizeof(SceMScmCLDM));
+    node->info = *info;
+    node->unk124 = 1;
+    *(void **)&node->info.args = argsCopy;
+    node->info.path = pathCopy;
+    node->next = node;
+    node->prev = node;
+    sceKernelWaitSema(D_00006ECC[slot], 1, 0);
+    head = &D_00006B54[slot][cls];
+    node->prev = head->prev;
+    head->prev = node;
+    node->next = head;
+    node->prev->next = node;
+    D_00006F00[slot * 3 + cls]++;
+    sceKernelSignalSema(D_00006ECC[slot], 1);
+    sceKernelSetEventFlag(g_mainEvf[info->slot], 1);
+    return 0;
+
+err_path:
+    if (pathCopy != NULL) {
+        sceKernelFreeVpl(D_00006B50, pathCopy);
+    }
+err_args:
+    if (argsCopy != NULL) {
+        sceKernelFreeVpl(D_00006B50, argsCopy);
+    }
+    return 0x80220082;
+}
+#else
 INCLUDE_ASM("nonmatchings/mscm", sceMScmRegisterCLDM);
+#endif
 
 #if FW_VERSION == 100
 s32 sceMScmUnRegisterCLDM(SceMScmCLDMInfo *info) {
