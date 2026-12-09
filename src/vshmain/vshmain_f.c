@@ -210,7 +210,102 @@ void func_0001505C(s32 arg0) {
     sceIoClose(arg0);
 }
 
+#if FW_VERSION == 100
+extern "C" const char D_0002BA80[];
+extern "C" const char D_0002BA9C[];
+
+s32 func_00015078(void) {
+    SceIoStat st;
+    u32 flags;
+    s32 arg;
+
+    if (D_0001AAC0 == 0) {
+        return 0;
+    }
+    s32 ret = D_0001AAC0(&flags, &arg);
+    if (ret < 0) {
+        return ret;
+    }
+    if (flags == 0) {
+        return 2;
+    }
+    if (flags & 0x1000) {
+        flags |= 0x10;
+    }
+    if (flags & 0x2000) {
+        flags |= 0x40;
+    }
+    if (flags & 0x4000) {
+        flags |= 0x20;
+    }
+    sce_paf_private_printf("!!!!!!!!!!!! Furui UMD Wo Misutenai !!!!!!!!!!!!!\n");
+    u32 type = 0;
+    u32 mask = flags & 0x70;
+    if (flags & 0x10) {
+        type = 'G';
+    } else if (flags & 0x40) {
+        type = 'A';
+    } else if (flags & 0x20) {
+        type = 'V';
+    }
+    s32 res = 0;
+    if (mask & 0x10) {
+        res = 0x10;
+    }
+    if (mask & 0x40) {
+        res |= 0x20;
+    }
+    if (mask & 0x20) {
+        res |= 0x40;
+    }
+    switch (type) {
+    case 'G':
+        res |= 0x100;
+        break;
+    case 'A':
+        res |= 0x200;
+        break;
+    case 'V':
+        res |= 0x400;
+        break;
+    }
+    if (res & 0x10) {
+        s32 hasGame;
+        s32 hasUpdate;
+        ret = sceIoGetstat(D_0002BA80, &st);
+        if (ret == 0) {
+            hasGame = 1;
+        } else if (ret == (s32) 0x80010002) {
+            hasGame = 0;
+        } else {
+            return ret;
+        }
+        ret = sceIoGetstat(D_0002BA9C, &st);
+        if (ret == 0) {
+            hasUpdate = 1;
+        } else if (ret == (s32) 0x80010002) {
+            hasUpdate = 0;
+        } else {
+            return ret;
+        }
+        if (hasGame) {
+            if (hasUpdate) {
+                res |= 0x80;
+            }
+        } else {
+            if (!hasUpdate) {
+                return 4;
+            }
+            res &= ~0x10;
+            res &= ~0x90;
+            res |= 0x800;
+        }
+    }
+    return res;
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_f", func_00015078);
+#endif
 
 void func_00015254(VmUmdInfoFunc arg0) {
     D_0001AAC0 = arg0;

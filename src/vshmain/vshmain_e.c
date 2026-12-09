@@ -85,7 +85,39 @@ s32 func_00022CF8(void) {
     return ret;
 }
 
+#if FW_VERSION == 100
+struct VmAdhocctlProduct {
+    s32 type;
+    char name[9];
+    u8 pad[3];
+};
+extern "C" VmAdhocctlProduct D_0001AA50;
+extern "C" s32 sceNetAdhocctlInit(s32, s32, void *);
+extern "C" s32 func_00022E48(const char *product) {
+    s32 ret = 0;
+
+    D_0001AA48++;
+    if (D_0001AA48 == 1) {
+        D_0001AA74 = (s32) new paf::Module("flash0:/kd/memab.prx", 0, 0);
+        D_0001AA78 = (s32) new paf::Module("flash0:/kd/pspnet_adhoc.prx", 0, 0);
+        D_0001AA7C = (s32) new paf::Module("flash0:/kd/pspnet_adhoc_auth.prx", 0, 0);
+        D_0001AA70 = (s32) new paf::Module("flash0:/kd/pspnet_adhocctl.prx", 0, 0);
+        sce_paf_private_memset(&D_0001AA50, 0, sizeof(D_0001AA50));
+        if (product != 0) {
+            sce_paf_private_strncpy(D_0001AA50.name, product, 9);
+        } else {
+            sce_paf_private_strncpy(D_0001AA50.name, "testID", 9);
+        }
+        ret = sceNetAdhocctlInit(0x80000, 0x1E, &D_0001AA50);
+        if (ret != 0) {
+            sce_paf_private_printf("sceNetAdhocctlInit() failed. ret = %d\n", ret);
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_e", func_00022E48);
+#endif
 
 s32 func_000139D0(void) {
     s32 temp_s0;
@@ -192,7 +224,81 @@ s32 func_000233B8(s32 n) {
     return r > 0 ? 4 - r : 0;
 }
 
+#if FW_VERSION == 100
+struct BmpHeader {
+    u16 bfType;
+    u32 bfSize;
+    u16 bfReserved1;
+    u16 bfReserved2;
+    u32 bfOffBits;
+    u32 biSize;
+    s32 biWidth;
+    s32 biHeight;
+    u16 biPlanes;
+    u16 biBitCount;
+    u32 biCompression;
+    u32 biSizeImage;
+    s32 biXPelsPerMeter;
+    s32 biYPelsPerMeter;
+    u32 biClrUsed;
+    u32 biClrImportant;
+} __attribute__((packed));
+
+extern "C" void *sce_paf_private_fopen(const char *, const char *);
+extern "C" u32 sce_paf_private_fwrite(const void *, u32, u32, void *);
+extern "C" s32 sce_paf_private_fclose(void *);
+s32 func_000233F4(s32 path, s32 width, s32 height, s32 pixels) {
+    void *fp = sce_paf_private_fopen((const char *) path, "wb");
+    if (fp == 0) {
+        return -1;
+    }
+    s32 pad = func_000233B8(width);
+    s32 img_size = (width * 3 + pad) * height;
+
+    BmpHeader hdr;
+    hdr.bfType = 0x4D42;
+    hdr.bfSize = img_size + 0x36;
+    hdr.bfReserved1 = 0;
+    hdr.bfReserved2 = 0;
+    hdr.bfOffBits = 0x36;
+    hdr.biSize = 0x28;
+    hdr.biWidth = width;
+    hdr.biHeight = height;
+    hdr.biPlanes = 1;
+    hdr.biBitCount = 24;
+    hdr.biCompression = 0;
+    hdr.biSizeImage = img_size;
+    hdr.biXPelsPerMeter = 0;
+    hdr.biYPelsPerMeter = 0;
+    hdr.biClrUsed = 0;
+    hdr.biClrImportant = 0;
+
+    sce_paf_private_fwrite(&hdr, 0x36, 1, fp);
+
+    u8 *buf = new u8[img_size];
+    const u8 *src = (const u8 *) pixels;
+    u8 *dst = buf;
+    for (s32 y = height - 1; y >= 0; y--) {
+        for (s32 x = 0; x < width; x++) {
+            const u8 *p = &src[(y * width + x) * 4];
+            dst[x * 3 + 0] = p[2];
+            dst[x * 3 + 1] = p[1];
+            dst[x * 3 + 2] = p[0];
+        }
+        for (s32 p = 0; p < pad; p++) {
+            dst[width * 3 + p] = 0;
+        }
+        dst += width * 3 + pad;
+    }
+
+    sce_paf_private_fwrite(buf, (width * 3 + pad) * height, 1, fp);
+    delete[] buf;
+    sce_paf_private_fclose(fp);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_e", func_000233F4);
+#endif
 
 void func_00023688(const char *path, paf::Image *img) {
     paf::ImageSize sz;
