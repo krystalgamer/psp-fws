@@ -3401,7 +3401,54 @@ s32 func_000E2B10(struct Unk_func_000E2B10_0 *arg0) {
     return arg0->unk330 == 0;
 }
 
+#if FW_VERSION == 100
+struct V4_890E8;
+extern "C" {
+extern V4_890E8 D_00139860;
+extern V4_890E8 D_00139880;
+extern V4_890E8 D_00139890;
+}
+struct Obj_E2B1C {
+    u8 pad0[0x330];
+    s32 mode330;
+    s32 cur334;
+    u8 pad338[0x50];
+    paf::PhWidget *w388;
+    paf::PhWidget *w38C;
+    paf::PhWidget *fields[4];
+};
+extern "C" s32 func_000E2B1C(s32 self_, s32 mode) {
+    Obj_E2B1C *self = (Obj_E2B1C *)self_;
+    vec4 pos;
+    switch (mode) {
+    case 1:
+        if (func_000E2B10((Unk_func_000E2B10_0 *)self) == 0) return -1;
+        func_000E2878(self);
+    case 2:
+        if (func_000E2B10((Unk_func_000E2B10_0 *)self) == 0) return -1;
+        self->mode330 = mode;
+        pos = self->w38C->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        self->w388->SetPos(pos);
+        self->w388->vfunc74(0x12, *(const vec4 *)&D_00139860);
+        self->w38C->SetFocus(0, false);
+        return self->cur334;
+    case 0:
+        if (func_000E2B10((Unk_func_000E2B10_0 *)self) != 0) return -1;
+        func_00088810(self);
+        self->mode330 = 0;
+        self->cur334 = 0;
+        pos = self->fields[0]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)) + *(const vec4 *)&D_00139890;
+        self->w388->SetPos(pos);
+        self->w388->vfunc74(0x12, *(const vec4 *)&D_00139880);
+        self->fields[self->cur334]->SetFocus(0, false);
+        return self->cur334;
+    default:
+        return -1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E2B1C);
+#endif
 
 void func_000E2D44(s32 arg0, void *arg1, s32 arg2) {
     if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
