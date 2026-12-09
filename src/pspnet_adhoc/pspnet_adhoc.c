@@ -4245,7 +4245,64 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc", ptpSendFrame);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+void ptpSendCtl(SceNetAdhocPtpPcb *pcb, u8 type) {
+    u32 seq;
+    struct mbuf *m;
+
+    switch (type) {
+    case 1:
+    case 2:
+    case 3:
+    case 7:
+        seq = pcb->iss;
+        break;
+    case 0:
+    case 4:
+    default:
+        seq = 0;
+        break;
+    case 5:
+        seq = pcb->rcv_nxt - 1;
+        break;
+    case 6:
+        seq = pcb->rcv_nxt;
+        break;
+    }
+    switch (type) {
+    case 1:
+    case 2:
+    case 5: {
+        u32 win;
+        m = sceNetMallocInternal(0x100);
+        if (m == NULL) {
+            return;
+        }
+        m->m_pkthdr.csum_flags = 0;
+        m->m_type = MT_DATA;
+        m->m_data = m->m_dat;
+        m->m_flags = M_PKTHDR;
+        m->m_next = NULL;
+        m->m_nextpkt = NULL;
+        win = __builtin_allegrex_wsbw(pcb->rcv.hiwat - pcb->rcv.cc);
+        __builtin_memcpy(m->m_data, &win, 4);
+        m->m_len = 4;
+        m->m_pkthdr.len = 4;
+        m->m_pkthdr.rcvif = NULL;
+        break;
+    }
+    default:
+        m = NULL;
+        break;
+    }
+    ptpSendFrame(pcb->ifp, &pcb->laddr, pcb->lport, &pcb->paddr, pcb->pport, type, seq, m);
+    if (m != NULL) {
+        sceNetMFreem(m);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", ptpSendCtl);
+#endif
 
 void ptpOutput(SceNetAdhocPtpPcb *pcb, s32 rexmt) {
     struct mbuf *m;

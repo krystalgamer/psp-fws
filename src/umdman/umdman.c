@@ -10518,7 +10518,42 @@ INCLUDE_ASM("nonmatchings/umdman", func_00009840);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/umdman", func_0000BAE8);
+s32 func_0000BAE8(SceUmdDrive *drive, void *arg1) {
+    struct {
+        u16 len;
+        u8 unk2;
+        u8 unk3;
+    } cmd;
+    u8 buf[0x10];
+
+    if (drive == NULL || arg1 == NULL) {
+        return 0x80010016;
+    }
+    while (sceUmdExecStartStopUnitCmd(drive, arg1) != 0) {
+        sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+        sceKernelDelayThread(5000);
+    }
+    cmd.unk3 = 1;
+    cmd.len = 8;
+    cmd.unk2 = 4;
+    while (1) {
+        if (sceUmdExecGetEventStatusCmd(drive, (u16 *)&cmd, buf) != 0) {
+            sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+            sceKernelDelayThread(5000);
+            continue;
+        }
+        if ((buf[4] & 0xF) == 1 && buf[5] == 4) {
+            break;
+        }
+        sceKernelDelayThread(5000);
+    }
+    (void)*(volatile u8 *)0xBD700007;
+    while (sceUmdManLPNReadAlive() != 0) {
+    }
+    func_0000C350();
+    sceKernelDelayThread(10000);
+    return 0;
+}
 
 s32 func_0000BC1C(SceUmdDrive *drive, void *arg1, u32 expected) {
     u8 cmd[0x10];
