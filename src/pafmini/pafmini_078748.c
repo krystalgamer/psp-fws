@@ -3034,7 +3034,38 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F5E8);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F6D8);
 
+#if FW_VERSION == 100
+struct Obj_9F7AC {
+    s32 f0, f4, f8, fC, f10;
+    s32 f14, f18, f1C, f20;
+};
+extern "C" s32 func_000A04BC(void *, s32, s32, void *, void *, s32, u32 *);
+extern "C" s32 func_0009F7AC(Obj_9F7AC *self, s32 a1, s32 a2, u32 *err) {
+    s32 mode;
+    switch (a2) {
+    case 0:
+    default:
+        mode = 2;
+        break;
+    case 1:
+        mode = 3;
+        break;
+    }
+    if (mode == 2) {
+        if (self->f14 == 0 || self->f18 == 0 || self->f1C == 0 || self->f20 == 0) {
+            *err = 0x80460003;
+            return 0;
+        }
+    }
+    if (__builtin_expect(a1 == 0, 0)) {
+        *err = 0x80460003;
+        return 0;
+    }
+    return func_000A04BC(self, 0, a1, 0, 0, mode, err);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F7AC);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_000A04BC(void *, s32, s32, void *, void *, s32, u32 *);
