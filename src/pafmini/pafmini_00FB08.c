@@ -4871,7 +4871,56 @@ INCLUDE_RODATA("nonmatchings/pafmini_00FB08", D_000FE8C0);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00FB08", D_000FE8CC);
 
+#if FW_VERSION == 100
+struct Vec_22C60 {
+    PSJSValue *data;
+    s32 size;
+    PSJSValue &operator[](s32 i) { return data[i]; }
+};
+
+struct ArrObj_22C60 {
+    u8 pad[0x1C];
+    Vec_22C60 vec;
+};
+
+static inline PSJSValueImpl *CopyVal_Arr(const PSJSContext &ctx, const PSJSValue &val) {
+    return func_0002FEB4(&ctx, val.impl);
+}
+
+extern "C" int func_00022C60(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+    Class_000FE880 *out = new Class_000FE880(ctx);
+    ret = PSJSValueImpl::NewFromPool(ctx, (PSJSObject *)out);
+    if (out != 0) {
+        if (self.IsClass((const unsigned short *)&D_000FE768)) {
+            ArrObj_22C60 *arr = (ArrObj_22C60 *)self.GetObject();
+            s32 n = arr->vec.size;
+            for (s32 i = 0; i < n; i++) {
+                PSJSValue v(CopyVal_Arr(ctx, arr->vec[i]));
+                func_00021250((u8 *)&((ArrObj_22C60 *)out)->vec, (int)&v);
+            }
+        } else {
+            PSJSValue v(CopyVal_Arr(ctx, self));
+            func_00021250((u8 *)&((ArrObj_22C60 *)out)->vec, (int)&v);
+        }
+        for (int i = 0; i < argc; i++) {
+            if (argv[i].IsClass((const unsigned short *)&D_000FE768)) {
+                ArrObj_22C60 *arr = (ArrObj_22C60 *)argv[i].GetObject();
+                s32 n = arr->vec.size;
+                for (s32 j = 0; j < n; j++) {
+                    PSJSValue v(CopyVal_Arr(ctx, arr->vec[j]));
+                    func_00021250((u8 *)&((ArrObj_22C60 *)out)->vec, (int)&v);
+                }
+            } else {
+                PSJSValue v(CopyVal_Arr(ctx, argv[i]));
+                func_00021250((u8 *)&((ArrObj_22C60 *)out)->vec, (int)&v);
+            }
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00022C60);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00022F18);
 
@@ -4941,7 +4990,57 @@ extern "C" int func_000238EC(const PSJSContext &ctx, const PSJSValue &self, int,
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_000238EC);
 #endif
 
+#if FW_VERSION == 100
+extern "C" int func_00023BD4(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+    if (self.IsClass((const unsigned short *)&D_000FE768)) {
+        ArrObj_22C60 *arr = (ArrObj_22C60 *)self.GetObject();
+        Vec_22C60 *vec = &arr->vec;
+        s32 len = vec->size;
+        if (len <= 0) {
+            ret = PSJSValueImpl::NewFromPool(ctx);
+            return 1;
+        }
+        ret = arr->vec[0];
+        len--;
+        for (s32 i = 0; i < len; i++) {
+            arr->vec[i] = arr->vec[i + 1];
+        }
+        func_00021358((u8 *)vec, len);
+    } else if (self.impl != 0 && self.impl->type == 9) {
+        PSJSObject *obj = self.impl->obj;
+        PSJSValue lv;
+        lv.impl = 0;
+        obj->GetAttr(*(const psjsname *)(*(const char **)&ctx + 0xB4), &lv);
+        u32 len = lv.ToUint32();
+        if (len != 0) {
+            PSJSValue first;
+            first.impl = 0;
+            obj->GetAttr(0, &first);
+            ret = PSJSValue(CopyVal_Arr(ctx, first));
+            len--;
+            for (u32 i = 0; i < len; i++) {
+                if (obj->GetAttr((int)(i + 1), &lv)) {
+                    obj->SetAttr((int)i, lv);
+                } else {
+                    obj->DelAttr((int)i);
+                }
+            }
+            obj->DelAttr((int)len);
+            const psjsname &lenName = *(const psjsname *)(*(const char **)&ctx + 0xB4);
+            obj->SetAttr(lenName, PSJSValue(PSJSValueImpl::NewFromPool(ctx, (int)len)));
+        } else {
+            const psjsname &lenName = *(const psjsname *)(*(const char **)&ctx + 0xB4);
+            obj->SetAttr(lenName, PSJSValue(PSJSValueImpl::NewFromPool(ctx, 0)));
+            ret = PSJSValueImpl::NewFromPool(ctx);
+        }
+    } else {
+        ret = PSJSValueImpl::NewFromPool(ctx);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00023BD4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00023F24);
 
@@ -4949,7 +5048,59 @@ INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_000242CC);
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00024994);
 
+#if FW_VERSION == 100
+extern "C" int func_00025118(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+    s32 newLen;
+    if (self.IsClass((const unsigned short *)&D_000FE768)) {
+        ArrObj_22C60 *arr = (ArrObj_22C60 *)self.GetObject();
+        Vec_22C60 *vec = &arr->vec;
+        s32 i = vec->size;
+        newLen = i + argc;
+        func_00021358((u8 *)vec, newLen);
+        i--;
+        s32 j = newLen - 1;
+        while (i >= 0) {
+            arr->vec[j] = arr->vec[i];
+            i--;
+            j--;
+        }
+        for (s32 k = 0; k < argc; k++) {
+            arr->vec[k] = PSJSValue(CopyVal_Arr(ctx, argv[k]));
+        }
+    } else if (self.impl != 0 && self.impl->type == 9) {
+        PSJSObject *obj = self.impl->obj;
+        PSJSValue lv;
+        lv.impl = 0;
+        obj->GetAttr(*(const psjsname *)(*(const char **)&ctx + 0xB4), &lv);
+        s32 i = (s32)lv.ToUint32();
+        newLen = i + argc;
+        {
+            const psjsname &lenName = *(const psjsname *)(*(const char **)&ctx + 0xB4);
+            obj->SetAttr(lenName, PSJSValue(PSJSValueImpl::NewFromPool(ctx, newLen)));
+        }
+        i--;
+        s32 j = newLen - 1;
+        while (i >= 0) {
+            if (obj->GetAttr(i, &lv)) {
+                obj->SetAttr(j, lv);
+            } else {
+                obj->DelAttr(j);
+            }
+            i--;
+            j--;
+        }
+        for (s32 k = 0; k < argc; k++) {
+            obj->SetAttr(k, PSJSValue(CopyVal_Arr(ctx, argv[k])));
+        }
+    } else {
+        newLen = argc;
+    }
+    ret = PSJSValueImpl::NewFromPool(ctx, newLen);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00025118);
+#endif
 
 Class_000FE880::~Class_000FE880() {
 }
