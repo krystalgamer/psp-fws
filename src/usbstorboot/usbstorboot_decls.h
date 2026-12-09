@@ -89,6 +89,10 @@ s32 sceNpDrmDecActivation(s32, s32);
 #if FW_VERSION == 352
 s32 scePcactAuth2BB(s32, s32, s32);
 #endif
+#if FW_VERSION == 100
+s32 sceSemawm_4C268535(void *a, void *b, void *c);
+s32 sceSemawm_5B6C204D(void *a, void *b, void *c);
+#endif
 #if FW_VERSION == 352
 M2C_UNK sceSemawm_4C268535(M2C_UNK *, s32, s32);
 #endif

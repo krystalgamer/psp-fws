@@ -6,7 +6,94 @@
 #include "usbstormgr_decls.h"
 #include "usbstormgr_hand.h"
 
+#if FW_VERSION == 100
+s32 func_00000000(s32 err, s32 arg) {
+    u8 *sense = (u8 *)arg;
+
+    switch (err) {
+    default:
+        sense[1] = 2;
+        sense[2] = 0xFF;
+        sense[3] = 0xFF;
+        break;
+    case (s32)0x80501001:
+        sense[1] = 2;
+        sense[2] = 0xFF;
+        sense[3] = 0xFF;
+        break;
+    case (s32)0x80501002:
+        sense[1] = 2;
+        sense[2] = 0xFF;
+        sense[3] = 0xFF;
+        break;
+    case (s32)0x80501003:
+        sense[1] = 2;
+        sense[2] = 0xFF;
+        sense[3] = 0xFF;
+        break;
+    case (s32)0x80501004:
+        sense[1] = 2;
+        sense[2] = 0xFF;
+        sense[3] = 0xFF;
+        break;
+    case (s32)0x80502000:
+    case (s32)0x80502001:
+    case (s32)0x80502002:
+        sense[1] = 2;
+        sense[2] = 0xFF;
+        sense[3] = 0xFF;
+        break;
+    case (s32)0x80503001:
+        sense[1] = 2;
+        sense[2] = 0xFF;
+        sense[3] = 0xFF;
+        break;
+    case (s32)0x80504000:
+    case (s32)0x80504001:
+    case (s32)0x80504002:
+        sense[1] = 2;
+        sense[2] = 0xFF;
+        sense[3] = 0xFF;
+        break;
+    case (s32)0x80505000:
+    case (s32)0x80505004:
+    case (s32)0x80505005:
+    case (s32)0x80505009:
+        sense[1] = 2;
+        sense[2] = 0x30;
+        sense[3] = 0;
+        break;
+    case (s32)0x80505006:
+    case (s32)0x80505007:
+        sense[1] = 7;
+        sense[2] = 0x27;
+        sense[3] = 0;
+        break;
+    case (s32)0x80503003:
+    case (s32)0x80505003:
+    case (s32)0x80504003:
+    case (s32)0x80505008:
+        sense[1] = 5;
+        sense[2] = 0x30;
+        sense[3] = 2;
+        break;
+    case (s32)0x80505001:
+        sense[1] = 2;
+        sense[2] = 0x3A;
+        sense[3] = 0;
+        break;
+    case (s32)0x80503002:
+    case (s32)0x80505002:
+        sense[1] = 5;
+        sense[2] = 0x6F;
+        sense[3] = 0;
+        break;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00000000);
+#endif
 
 s32 func_00000170(struct Unk_func_00000170_0 *arg0, struct Unk_func_00000170_1 *arg1, s32 arg2) {
     s32 var_v1;
@@ -1076,7 +1163,55 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00002FE8);
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00002CD8);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION == 100
+s32 func_00002F1C(void *arg0, u8 *sense) {
+    u8 mediaId[16];
+    u64 buf1;
+    u64 buf2;
+    u8 *base = (u8 *)&D_00004B00;
+    u8 *buf = *(u8 **)(base + 0x44);
+    s32 ret;
+
+    ret = func_00000170(arg0, (void *)sense, 0xBE);
+    if (ret >= 0) {
+        ret = func_000001CC(arg0, (void *)sense, 0x24);
+        if (ret >= 0) {
+            if (*(s32 *)(base + 0x34) < 0) {
+                sense[1] = 5;
+                sense[2] = 0x6F;
+                sense[3] = 0;
+                return -1;
+            }
+            ret = sceMgr_driver_D1023CC2(*(s32 *)(base + 0x34), &buf1, &buf2);
+            if (ret < 0) {
+                if (ret == (s32)0x80504000 || ret == (s32)0x80504001) {
+                    sense[1] = 5;
+                    sense[2] = 0x6F;
+                    sense[3] = 0;
+                    ret = -1;
+                } else {
+                    ret = func_00000000(ret, (s32)sense);
+                }
+            } else {
+                ret = sceMgrMSGetMediaID(*(s32 *)(base + 0x34), mediaId);
+                if (ret < 0) {
+                    ret = func_00000000(ret, (s32)sense);
+                } else {
+                    buf[1] = 0x22;
+                    buf[0] = 0;
+                    buf[2] = 0;
+                    buf[3] = 0;
+                    __builtin_memcpy(buf + 4, mediaId, 16);
+                    __builtin_memcpy(buf + 0x14, &buf1, 8);
+                    __builtin_memcpy(buf + 0x1C, &buf2, 8);
+                    ret = func_000004E0((s32)buf, 0x24);
+                }
+            }
+        }
+    }
+    return ret;
+}
+#elif FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00002F1C);
 #endif
 
