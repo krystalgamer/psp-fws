@@ -319,7 +319,32 @@ s32 Class_0005E738::Load() {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00035EF0);
+extern "C" void func_00013598(Arr_00035FC8 *, const s32 *);
+
+extern "C" s32 func_00035EF0(Class_0005E718 *arg0, Arr_00035FC8 *arg1) {
+    arg1->Clear();
+    s32 off = 0x350;
+    for (s32 i = 0x190; i > 0; i--) {
+        s32 val = arg0->GetU16(off);
+        if (val >= 1 && val <= 0x190) {
+            bool found = false;
+            for (u32 j = 0; j < (u32)arg1->count; j++) {
+                if (val == ((s32 *)arg1->data)[j]) {
+                    found = true;
+                    break;
+                }
+            }
+            if (found) {
+                continue;
+            }
+            func_00013598(arg1, &val);
+        } else if (val == 0) {
+            break;
+        }
+        off += 2;
+    }
+    return 0;
+}
 
 void Arr_00035FC8::Clear() {
     VArrElem *p = this->data;

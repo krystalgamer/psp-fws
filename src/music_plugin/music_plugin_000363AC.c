@@ -103,7 +103,36 @@ extern "C" s32 func_0003676C(s32 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_00013598(Arr_00035FC8 *, const s32 *);
+
+extern "C" s32 func_000367B4(Class_0005E718 *arg0, Arr_00035FC8 *arg1) {
+    arg1->Clear();
+    s32 off = 0x350;
+    for (s32 i = 0x190; i > 0; i--) {
+        s32 val = arg0->GetU16(off);
+        if (val >= 1 && val <= 0x190) {
+            bool found = false;
+            for (u32 j = 0; j < (u32)arg1->count; j++) {
+                if (val == ((s32 *)arg1->data)[j]) {
+                    found = true;
+                    break;
+                }
+            }
+            if (found) {
+                continue;
+            }
+            func_00013598(arg1, &val);
+        } else if (val == 0) {
+            break;
+        }
+        off += 2;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_000367B4);
+#endif
 
 Class_0005E7F8::Class_0005E7F8() : unk4(0), unk8(0), unkC(0), unk10(0), unk14(0), unk18(0) {
     sce_paf_private_memset((u8 *) this + 0x1C, 0, 6);
