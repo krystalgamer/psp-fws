@@ -1131,7 +1131,37 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00095BCC);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00095C1C);
 #endif
 
+#if FW_VERSION == 100
+struct AllocCB95E6C {
+    void *(*alloc)(void *, s32);
+    void (*free)(void *, void *);
+    s32 rest[9];
+};
+
+struct Obj95E6C;
+extern "C" Obj95E6C *func_00095E6C(AllocCB95E6C *cb);
+
+struct Wrap95C50 {
+    Obj95E6C *inner;
+    AllocCB95E6C cb;
+};
+
+extern "C" Wrap95C50 *func_00095C50(AllocCB95E6C *cb) {
+    if (cb == 0) return 0;
+    Wrap95C50 *w = (Wrap95C50 *)cb->alloc(0, 0x30);
+    if (w == 0) return 0;
+    w->cb = *cb;
+    AllocCB95E6C copy = *cb;
+    w->inner = func_00095E6C(&copy);
+    if (w->inner == 0) {
+        w->cb.free(0, w);
+        return 0;
+    }
+    return w;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00095C50);
+#endif
 
 s32 func_00095D98(struct Unk_func_00095D98_0 *arg0) {
     s32 temp_v0;
@@ -1185,11 +1215,6 @@ s32 func_000AE01C(void) {
 
 #if FW_VERSION == 100
 extern "C" s32 func_000AE420(void *, void *);
-
-struct AllocCB95E6C {
-    void *(*alloc)(void *, s32);
-    s32 rest[10];
-};
 
 struct Obj95E6C {
     u8 pad0[0xCC];

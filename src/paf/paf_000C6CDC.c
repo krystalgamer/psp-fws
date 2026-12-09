@@ -1177,7 +1177,37 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00124250);
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_001242A0);
 #endif
 
+#if FW_VERSION == 100
+struct AllocCB1244F0 {
+    void *(*alloc)(void *, s32);
+    void (*free)(void *, void *);
+    s32 rest[9];
+};
+
+struct Obj1244F0;
+extern "C" Obj1244F0 *func_001244F0(AllocCB1244F0 *cb);
+
+struct Wrap1242D4 {
+    Obj1244F0 *inner;
+    AllocCB1244F0 cb;
+};
+
+extern "C" Wrap1242D4 *func_001242D4(AllocCB1244F0 *cb) {
+    if (cb == 0) return 0;
+    Wrap1242D4 *w = (Wrap1242D4 *)cb->alloc(0, 0x30);
+    if (w == 0) return 0;
+    w->cb = *cb;
+    AllocCB1244F0 copy = *cb;
+    w->inner = func_001244F0(&copy);
+    if (w->inner == 0) {
+        w->cb.free(0, w);
+        return 0;
+    }
+    return w;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_001242D4);
+#endif
 
 s32 func_0012441C(struct Unk_func_0012441C_0 *arg0) {
     s32 temp_v0;
@@ -1236,11 +1266,6 @@ s32 func_000C8AD0(void) {
 
 #if FW_VERSION == 100
 extern "C" s32 func_000C8ED4(void *, void *);
-
-struct AllocCB1244F0 {
-    void *(*alloc)(void *, s32);
-    s32 rest[10];
-};
 
 struct Obj1244F0 {
     u8 pad0[0xCC];
