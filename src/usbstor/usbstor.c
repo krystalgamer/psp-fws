@@ -13,8 +13,12 @@
 #if FW_VERSION == 100
 typedef struct {
     u8 lun;
-    u8 pad[7];
+    u8 pad1[2];
+    u8 prio;
+    void *fn4;
     void (*cb)(s32, s32);
+    void *fnC;
+    void *fn10;
 } UsbStorHandler;
 
 typedef struct {
@@ -240,7 +244,65 @@ INCLUDE_RODATA("nonmatchings/usbstor", D_000026B8);
 
 INCLUDE_RODATA("nonmatchings/usbstor", D_000026E8);
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern char D_000024C4[];
+extern char D_000024E0[];
+extern char D_00002510[];
+
+s32 sceUsbstor_internal_489E6BF1(UsbStorHandler *handler) {
+    s32 i;
+    s32 pos;
+
+    if (ST->unk4 & 0x1000) {
+        return 0x80243106;
+    }
+    if (handler == NULL) {
+        return 0x80243103;
+    }
+    if (handler->fn4 == NULL || handler->cb == NULL || handler->fnC == NULL || handler->fn10 == NULL) {
+        Kprintf("%serror - invalid handler\n", &D_00002724);
+        return 0x80243103;
+    }
+    if (handler->lun >= 8 && handler->lun != 0xFF) {
+        Kprintf(D_000024C4, &D_00002724, handler->lun);
+        return 0x80243103;
+    }
+    if (ST->numHandlers >= 8) {
+        Kprintf(D_00002510, &D_00002724);
+        return 0x80243104;
+    }
+    for (i = 0; i < ST->numHandlers; i++) {
+        if (ST->handlers[i] == handler) {
+            Kprintf(D_000024E0, &D_00002724, handler);
+            return 0x80243102;
+        }
+    }
+    if (handler->prio != 0) {
+        for (i = 0; i < ST->numHandlers; i++) {
+            if (handler->prio < ST->handlers[i]->prio || ST->handlers[i]->prio == 0) {
+                s32 j;
+                for (j = ST->numHandlers; j > i; j--) {
+                    ST->handlers[j] = ST->handlers[j - 1];
+                }
+                break;
+            }
+        }
+        pos = i;
+    } else {
+        pos = ST->numHandlers;
+    }
+    ST->handlers[pos] = handler;
+    ST->numHandlers++;
+    if (handler->lun != 0xFF) {
+        u32 m = ST->maxLun;
+        if (m < handler->lun) {
+            m = handler->lun;
+        }
+        ST->maxLun = m;
+    }
+    return 0;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/usbstor", sceUsbstor_internal_489E6BF1);
 #else
 INCLUDE_ASM("nonmatchings/usbstor", sceUsbstorSendData);
