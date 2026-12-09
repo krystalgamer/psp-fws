@@ -32,7 +32,15 @@ typedef struct SceGmoContext {
  rect m_current_crop ;
  rect m_default_trim ;
  rect m_current_trim ;
+ struct {
+  vec4 base ;
+  vec4 scale ;
+ } m_vtx_offs[ 4 ] ;
+ vec4 m_cur_base ;
+ vec4 m_cur_scale ;
 } SceGmoContext ;
+
+extern vec4 D_001A2120;
 
 extern SceGmoContext D_001D77B0;
 
@@ -224,7 +232,20 @@ void func_00159C00( const rect *trim )
  func_00159EA8() ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_gmo_context", func_00159C70);
+void func_00159C70( int type, const vec4 *offs )
+{
+ SceGmoContext *c = &D_001D77B0 ;
+ int bit = 0x100 << type ;
+ if ( offs != 0 ) {
+  c->m_flags |= bit ;
+  c->m_vtx_offs[ type ].base = offs[ 0 ] ;
+  c->m_vtx_offs[ type ].scale = offs[ 1 ] ;
+ } else {
+  if ( ( c->m_flags & bit ) == 0 ) return ;
+  c->m_flags &= ~bit ;
+ }
+ c->m_flags |= 0x8000 ;
+}
 
 void func_00159D14( int mask, int bits )
 {
@@ -311,5 +332,36 @@ void func_00159EA8()
    ( offs->y * hc + crop->y ) * ht + trim->y ) ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_gmo_context", func_00159F98);
+int func_00159F98( void )
+{
+ SceGmoContext *c = &D_001D77B0 ;
+ int ret = 0 ;
+ if ( ( c->m_flags & 0x0f00 ) == 0 ) goto done ;
+ if ( ( c->m_flags & 0x8000 ) == 0 ) {
+  ret = (int)&c->m_cur_base ;
+  goto done ;
+ }
+ c->m_flags &= ~0x8000 ;
+ c->m_cur_base.x = 0.0f ;
+ c->m_cur_base.y = 0.0f ;
+ c->m_cur_base.z = 0.0f ;
+ c->m_cur_base.w = 0.0f ;
+ vec4 one = D_001A2120 ;
+ c->m_cur_scale = one ;
+ int i ;
+ for ( i = 0 ; i < 4 ; i ++ ) {
+  if ( ( c->m_flags & ( 0x100 << i ) ) == 0 ) continue ;
+  c->m_cur_base.x += c->m_vtx_offs[ i ].base.x * c->m_cur_scale.x ;
+  c->m_cur_base.y += c->m_vtx_offs[ i ].base.y * c->m_cur_scale.y ;
+  c->m_cur_base.z += c->m_vtx_offs[ i ].base.z * c->m_cur_scale.z ;
+  c->m_cur_base.w += c->m_vtx_offs[ i ].base.w * c->m_cur_scale.w ;
+  c->m_cur_scale.x *= c->m_vtx_offs[ i ].scale.x ;
+  c->m_cur_scale.y *= c->m_vtx_offs[ i ].scale.y ;
+  c->m_cur_scale.z *= c->m_vtx_offs[ i ].scale.z ;
+  c->m_cur_scale.w *= c->m_vtx_offs[ i ].scale.w ;
+ }
+ ret = (int)&c->m_cur_base ;
+done:
+ return ret ;
+}
 #endif

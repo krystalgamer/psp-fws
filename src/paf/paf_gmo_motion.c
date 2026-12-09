@@ -166,7 +166,53 @@ void func_001587E4( SceGmoMotion *motion )
  motion->m_fcurves = 0 ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_gmo_motion", func_00158854);
+typedef struct {
+    int block;
+    int cmd;
+    int index;
+    int fcurve;
+} SceGmoAnimate_t;
+
+SceGmoBone *func_001530A4( SceGmoModel *model, int index );
+SceGmoMaterial *func_00153104( SceGmoModel *model, int index );
+void func_0015432C( SceGmoBone *bone, int cmd, int index, const float *output, int n, float weight );
+void func_00156AE4( SceGmoMaterial *mat, int cmd, int index, const float *output, int n, float weight );
+
+void func_00158854( SceGmoMotion *motion, SceGmoModel *model, float step )
+{
+ if ( motion == 0 ) return ;
+ float weight = motion->m_weight ;
+ if ( weight == 0.0f ) return ;
+ float start = motion->m_frame_loop[ 0 ] ;
+ float end = motion->m_frame_loop[ 1 ] ;
+ float frame = motion->m_frame + motion->m_frame_rate * step ;
+ if ( frame >= end && motion->m_frame < end ) {
+  frame = ( motion->m_flags & NOREPEAT ) ? end : start ;
+ } else if ( frame < start && motion->m_frame >= start ) {
+  frame = ( motion->m_flags & NOREPEAT ) ? start : end ;
+ }
+ motion->m_frame = frame ;
+ SceGmoModel *parent = (SceGmoModel *)( motion ? (void *)motion->m_base.m_parent.m_subject : (void *)0 ) ;
+ if ( parent != 0 ) model = parent ;
+ int i ;
+ for ( i = 0 ; i < motion->m_n_anims ; i ++ ) {
+  SceGmoChunk *chunk = motion->m_anims[ i ] ;
+  SceGmoAnimate_t *anim = (SceGmoAnimate_t *)( ( (short)chunk->type < 0 ) ? ( (char *)chunk + 8 ) : ( (char *)chunk + chunk->args_offs ) ) ;
+  int fcurve = anim->fcurve & 0x0fff ;
+  if ( fcurve >= motion->m_n_fcurves ) continue ;
+  float output[ 16 ] ;
+  int n = func_00158C0C( motion->m_fcurves[ fcurve ], frame, output ) ;
+  int block = anim->block ;
+  switch ( ( block >> 16 ) & 0x7fff ) {
+  case 4 :
+   func_0015432C( func_001530A4( model, block ), anim->cmd, anim->index, output, n, weight ) ;
+   break ;
+  case 8 :
+   func_00156AE4( func_00153104( model, block ), anim->cmd, anim->index, output, n, weight ) ;
+   break ;
+  }
+ }
+}
 
 void func_00158A60( SceGmoMotion *motion, SceGmoModel *parent )
 {

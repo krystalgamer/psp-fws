@@ -340,7 +340,67 @@ void func_000EEDD0(struct Unk_vt_func_000EEDD0_arg0 **arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0011C3D4(s32, s32, s32, void *);
+extern "C" void sceGuLightColor(s32, s32, s32);
+extern "C" s32 func_000DB478(void *);
+extern "C" void func_000DB708(void *);
+extern float D_0019AF48;
+extern u8 D_0019AF20[];
+extern u8 D_0019AF2C[];
+
+struct Vec3_EEE10 {
+    float x, y, z;
+};
+
+struct VecIter_EEE10 {
+    void **p;
+    u32 pad[3];
+    VecIter_EEE10(void **p_) : p(p_) {}
+    VecIter_EEE10 operator++(int) { VecIter_EEE10 t(p); p++; return t; }
+    bool operator!=(const VecIter_EEE10 &o) const { return p != o.p; }
+    void *operator*() const { return *p; }
+};
+
+struct Vec_EEE10 {
+    void **data;
+    s32 count;
+    VecIter_EEE10 begin() { return VecIter_EEE10(data); }
+    VecIter_EEE10 end() { return VecIter_EEE10(data + count); }
+};
+
+struct Obj_EEE10 {
+    u8 pad[0x550];
+    Vec_EEE10 list;
+};
+
+extern "C" void func_000EEE10(Obj_EEE10 *self) {
+    sceGuDisable(10);
+    func_0011C128(0xFF404040);
+    Vec3_EEE10 pos;
+    pos.x = 0.0f;
+    pos.y = 0.0f;
+    pos.z = D_0019AF48;
+    func_0011C3D4(0, 0, 2, &pos);
+    sceGuLightColor(0, 2, -1);
+    ((void (*)(s32))sceGuEnable)(11);
+    func_0011C3D4(2, 0, 2, D_0019AF20);
+    func_0011C3D4(3, 0, 2, D_0019AF2C);
+    sceGuDisable(7);
+    sceGuMaterial(1, 0xFFFFFF);
+    sceGuMaterial(2, 0xFFFFFF);
+    sceGuMaterial(4, 0xFFFFFF);
+    func_0011C18C(7);
+    ((void (*)(s32))func_0011C16C)(-1);
+    for (VecIter_EEE10 it = self->list.begin(); it != self->list.end(); it++) {
+        if (func_000DB478(*it)) {
+            func_000DB708(*it);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EEE10);
+#endif
 
 #if FW_VERSION == 100
 void *paf::PhScene::GetCamera(int i) const {

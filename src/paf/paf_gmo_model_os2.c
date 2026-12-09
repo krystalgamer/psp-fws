@@ -1,5 +1,5 @@
 /* compiler[100]: 1.6.1 */
-/* cflags[100]: -Os -fno-merge-constants */
+/* cflags[100]: -O2 -fno-merge-constants */
 /* SDK gmo_model.o (cc1 1.6.1), second half, after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_model.c */
 #include "common.h"
 
@@ -52,7 +52,20 @@ int func_00152EC0( SceGmoModel *model )
  return model->m_current_motion ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_gmo_model_os2", func_00152ED4);
+typedef struct {
+    float v[8];
+} GmoRect8_152ED4;
+
+void func_00152ED4( SceGmoModel *model, const GmoRect8_152ED4 *r )
+{
+ if ( model == 0 ) return ;
+ if ( r == 0 ) {
+  model->m_flags &= ~8 ;
+  return ;
+ }
+ *(GmoRect8_152ED4 *)((u8 *)model + 0x100) = *r ;
+ model->m_flags |= 8 ;
+}
 
 void *func_00152F40( SceGmoModel *model )
 {
@@ -178,6 +191,17 @@ SceGmoMotion *func_00153164( SceGmoModel *model, int index )
  return model->m_motions[ index ] ;
 }
 
+SceGmoBone *func_00153890( SceGmoBone *bone, int flags );
+void func_0015383C( SceGmoBone *bone );
+SceGmoPart *func_00155790( SceGmoPart *part, int flags );
+void func_0015573C( SceGmoPart *part );
+SceGmoMaterial *func_001564F4( SceGmoMaterial *material, int flags );
+void func_001564A0( SceGmoMaterial *material );
+SceGmoTexture *func_0015806C( SceGmoTexture *texture, int flags );
+void func_00158018( SceGmoTexture *texture );
+SceGmoMotion *func_0015851C( SceGmoMotion *motion, int flags );
+void func_001584C8( SceGmoMotion *motion );
+
 SceGmoBone *func_00153194( SceGmoModel *model, int index, SceGmoBone *bone, int flags )
 {
  if ( model == 0 ) return 0 ;
@@ -243,7 +267,42 @@ SceGmoMotion *func_001533F4( SceGmoModel *model, int index, SceGmoMotion *motion
  return motion2 ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_gmo_model_os2", func_0015348C);
+float func_00158B70( SceGmoMotion *motion );
+void func_00158B48( SceGmoMotion *motion, float weight );
+
+void func_0015348C( SceGmoModel *model, float step )
+{
+ float rem = model->m_change_motion ;
+ if ( rem < 0.0f ) return ;
+ if ( step < 0.0f ) step = -step ;
+ float nrem = rem - step ;
+ if ( nrem > 0.0f ) {
+  float ratio = nrem / rem ;
+  int i ;
+  for ( i = 0 ; i < model->m_n_motions ; i ++ ) {
+   SceGmoMotion *mot = model->m_motions[ i ] ;
+   if ( mot != 0 ) {
+    float w = func_00158B70( mot ) ;
+    if ( i == model->m_current_motion ) {
+     w += ( ( 1.0f - w ) * step ) / rem ;
+    } else {
+     w *= ratio ;
+    }
+    func_00158B48( mot, w ) ;
+   }
+  }
+  model->m_change_motion = nrem ;
+ } else {
+  int i ;
+  for ( i = 0 ; i < model->m_n_motions ; i ++ ) {
+   SceGmoMotion *mot = model->m_motions[ i ] ;
+   if ( mot != 0 ) {
+    func_00158B48( mot, ( i == model->m_current_motion ) ? 1.0f : 0.0f ) ;
+   }
+  }
+  model->m_change_motion = -1.0f ;
+ }
+}
 
 INCLUDE_RODATA("nonmatchings/paf_gmo_model_os2", D_001A1EDC);
 
