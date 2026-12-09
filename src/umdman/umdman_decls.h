@@ -956,6 +956,15 @@ s32 sceUmd_0F7E578A();
 s32 sceUmd_3CE40626(void);
 
 #if FW_VERSION == 100
+typedef struct {
+    u8 flags;
+    u8 page;
+    u8 pad2[2];
+    u16 len;
+    u8 pad6[10];
+} SceUmdModCmd;
+
+extern s32 D_0000EB40;
 void func_000053F0(s32 cmd, SceUmdSpkParam *spk, void *a2, s32 a3, void *a4, void *a5, s32 a6);
 s32 sceAtaCheckXferReady(s32 driveId, s32 a1, s32 a2);
 void sceAta_driver_F61EAFC0(void);
