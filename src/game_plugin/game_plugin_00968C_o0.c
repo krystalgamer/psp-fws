@@ -1229,7 +1229,62 @@ s32 func_0000F650(s32 arg0, s32 *arg1) {
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000F650);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0000F72C(const char *arg0) {
+    char c;
+    s32 val;
+    register u32 ret;
+
+    if (arg0 == NULL) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else if (arg0[0] == '\0') {
+        ret = 0x80120000;
+        ret |= 3;
+    } else {
+        c = arg0[0];
+        if (c == 'V') {
+            if (arg0[2] != '\0') {
+                ret = 0x80120000;
+                ret |= 3;
+            } else {
+                switch (arg0[1]) {
+                case 's':
+                    ret = 0x204;
+                    break;
+                case 'i':
+                    ret = 0x404;
+                    break;
+                case 'f':
+                    ret = 0x504;
+                    break;
+                default:
+                    ret = 0x80120000;
+                    ret |= 3;
+                    break;
+                }
+            }
+        } else if (func_0000F650((void *) (arg0 + 1), &val) == 0) {
+            ret = 0x80120000;
+            ret |= 3;
+        } else if (val == 0) {
+            ret = 0x80120000;
+            ret |= 3;
+        } else if (c == 'F') {
+            ret = val | 0x100;
+        } else if (c == 'R') {
+            register u32 tmp = val;
+            ret = tmp;
+        } else {
+            ret = 0x80120000;
+            ret |= 3;
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000F72C);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_000103FC);
