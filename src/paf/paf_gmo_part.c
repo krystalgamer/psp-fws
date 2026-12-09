@@ -247,7 +247,33 @@ void *func_00112324(void *arg0) {
 INCLUDE_ASM("nonmatchings/paf_gmo_part", func_00112324);
 #endif
 
+#if FW_VERSION == 100
+void func_00155D04(void *arg0);
+
+_Bool func_00155C2C( SceGmoMesh *mesh, SceGmoChunk *chunk )
+{
+    if ( mesh == 0 ) return 0;
+    if ( chunk == 0 ) return 0;
+    func_00155D04( mesh );
+    mesh->m_chunk = chunk;
+    SceGmoChunk *end = SCEGMO_CHUNK_NEXT( chunk );
+    for ( chunk = SCEGMO_CHUNK_CHILD( chunk ); chunk < end; chunk = SCEGMO_CHUNK_NEXT( chunk ) ) {
+        void *args = SCEGMO_CHUNK_ARGS( chunk );
+        switch ( SCEGMO_CHUNK_TYPE( chunk ) ) {
+            case 0x61:
+                mesh->m_material = *(int *)args;
+                break;
+            case 0x62:
+                mesh->m_n_blend_subset = *(int *)args;
+                mesh->m_blend_subset = (int *)args + 1;
+                break;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_gmo_part", func_00155C2C);
+#endif
 
 #if FW_VERSION == 100
 void func_00155D04(void *arg0) {

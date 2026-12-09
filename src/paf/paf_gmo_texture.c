@@ -70,7 +70,43 @@ SceGmoTexture *func_0015806C( SceGmoTexture *texture, int flags )
  return texture2 ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_gmo_texture", func_00158158);
+void func_001582AC( SceGmoTexture *texture );
+
+_Bool func_00158158( SceGmoTexture *texture, SceGmoChunk *chunk )
+{
+    if ( texture == 0 ) return 0;
+    if ( chunk == 0 ) return 0;
+    func_001582AC( texture );
+    char *filename = 0;
+    void *image = 0;
+    int image_size = 0;
+    SceGmoChunk *end = SCEGMO_CHUNK_NEXT( chunk );
+    for ( chunk = SCEGMO_CHUNK_CHILD( chunk ); chunk < end; chunk = SCEGMO_CHUNK_NEXT( chunk ) ) {
+        void *args = SCEGMO_CHUNK_ARGS( chunk );
+        switch ( SCEGMO_CHUNK_TYPE( chunk ) ) {
+            case 0x12:
+                filename = (char *)args;
+                break;
+            case 0x13:
+                image_size = *(int *)args;
+                image = (char *)args + 4;
+                break;
+        }
+    }
+    if ( image != 0 ) {
+        SceGimPicture *pic = (SceGimPicture *)func_0015A4BC( 0 );
+        if ( !func_0015A7B0( pic, image, image_size, 0 ) ) {
+            func_0015A5E4( pic );
+        } else {
+            texture->m_picture = pic;
+            func_00151EA8( filename, pic );
+        }
+    }
+    if ( texture->m_picture == 0 ) {
+        texture->m_picture = (SceGimPicture *)func_0015A630( func_00151E6C( filename ), 2 );
+    }
+    return 1;
+}
 
 void func_001582AC( SceGmoTexture *texture )
 {
