@@ -143,7 +143,57 @@ extern "C" int func_0002C924(const PSJSContext &ctx, const PSJSValue &self, int,
     return res;
 }
 
+#if FW_VERSION == 100
+struct PSJSValInit_2ca68 : PSJSValue {
+    PSJSValInit_2ca68() { impl = 0; }
+};
+
+extern "C" int func_00031DD0(const PSJSValue *, const unsigned short *);
+extern "C" int func_00031F28(const PSJSValue *, const PSJSContext &, int, PSJSValue *);
+
+extern "C" int func_0002CA68(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+    int n = 0;
+    PSJSValInit_2ca68 *args = 0;
+    int res = 1;
+    PSJSValue thisVal;
+    thisVal.impl = 0;
+    if (argc > 0 && argv[0].impl != 0 && argv[0].impl->type != 1 && argv[0].impl->type != 0) {
+        thisVal = func_0003188C(&argv[0], ctx);
+    } else {
+        thisVal = PSJSValueImpl::NewFromPool(ctx);
+    }
+    if (argc >= 2) {
+        if (func_00031DD0(&argv[1], (const unsigned short *)&D_000FE768) || argv[1].IsClass((const unsigned short *)&D_000FE71C)) {
+            PSJSValue lenVal;
+            lenVal.impl = 0;
+            argv[1].GetAttr(ctx, *(const psjsname *)(*(const char **)&ctx + 0xB4), &lenVal);
+            n = lenVal.ToInt32();
+            args = new PSJSValInit_2ca68[n];
+            if (args != 0) {
+                for (int i = 0; i < n; i++) {
+                    func_00031F28(&argv[1], ctx, i, &args[i]);
+                }
+            } else {
+                res = 0;
+            }
+        } else if (argv[1].impl != 0 && argv[1].impl->type != 1 && argv[1].impl->type != 0) {
+            res = 0;
+            ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)5, "Function.prototype.apply()");
+        }
+    }
+    if (res) {
+        if (((int (*)(const PSJSContext &, const PSJSValue &, PSJSValue &, int, PSJSValue *, PSJSValue *))_Z21PSJS_InternalExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_)(ctx, self, thisVal, n, args, &ret) != 0) {
+            res = 0;
+        }
+        if (args != 0) {
+            delete[] args;
+        }
+    }
+    return res;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002CA68);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_02C5D0", D_000FEF90);
 
