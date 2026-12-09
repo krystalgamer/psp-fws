@@ -718,9 +718,79 @@ Arr_000208C0::~Arr_000208C0() {
     }
 }
 
+#if FW_VERSION == 100
+extern char D_00048360[];
+extern "C" void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *, void *);
+extern "C" void _ZN3paf7SurfaceC1Eii9ImageMode10ImageOrderbiPvi(void *, s32, s32, s32, s32, bool, s32, void *, s32);
+struct Obj1B7A4;
+extern "C" s32 func_0001B7A4(Obj1B7A4 *);
+extern "C" void sceMpegBaseCscInit(s32);
+
+struct Render1AD68 {
+    void *vt;
+    long unk4;
+    long unk8;
+    long unkC;
+    long unk10;
+};
+
+struct Obj1AD68 {
+    void *vt0;
+    s32 unk4;
+    Render1AD68 render;
+    u8 pad1C[0x24];
+    u8 prim[6][0xC0];
+    s32 unk4C0;
+    s32 unk4C4;
+    s32 unk4C8;
+    s32 rc4CC;
+    s32 rc4D0;
+    u8 unk4D4;
+    u8 pad4D5[3];
+    s32 rc4D8;
+};
+
+static inline __attribute__((always_inline)) void init_1AD68(Obj1AD68 *self, s32 arg1) {
+    self->unk4 = arg1;
+    Render1AD68 *r = &self->render;
+    r->vt = &D_00062A70;
+    r->unkC = 0x1110140;
+    r->unk4 = 1;
+    r->unk8 = 1;
+    r->unk10 = 0;
+    self->vt0 = &D_00048360;
+    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim[0], r);
+    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim[1], r);
+    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim[2], r);
+    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim[3], r);
+    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim[4], r);
+    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim[5], r);
+    self->unk4C0 = 0;
+    self->unk4C4 = 0;
+    self->unk4C8 = 0;
+    func_00002868(&self->rc4CC, 0);
+    func_00002868(&self->rc4D0, 0);
+    self->unk4D4 = 0;
+    func_00002868(&self->rc4D8, 0);
+    func_0001B7A4((Obj1B7A4 *)self);
+    void *surf = operator new(0x78);
+    _ZN3paf7SurfaceC1Eii9ImageMode10ImageOrderbiPvi(surf, 0x200, 0xF0, 3, 1, false, 1, 0, 0);
+    func_0000E7B0((s32)&self->rc4CC, (s32)surf);
+    sceMpegBaseCscInit(0x200);
+}
+
+extern "C" void func_0001AD68(Obj1AD68 *self, s32 arg1) {
+    init_1AD68(self, arg1);
+}
+
+extern "C" void func_0001AEA4(Obj1AD68 *self, s32 arg1) {
+    init_1AD68(self, arg1);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001AD68);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001AEA4);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", _ZN14Class_00048360D2Ev);
 
