@@ -856,7 +856,60 @@ s32 func_000039A8(struct Unk_func_000039A8_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_000039CC);
 
+#if FW_VERSION == 100
+extern const char D_000078B0[];
+extern const char D_000078BC[];
+s32 func_00005BF8(const char *s1, const char *s2);
+
+void func_00003C00(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    Elf32_Ehdr *ehdr = (Elf32_Ehdr *)buf;
+    Elf32_Shdr *shdr = NULL;
+    u32 shoff;
+    s32 i;
+
+    if (ehdr->e_shoff != 0) {
+        shdr = (Elf32_Shdr *)(buf + ehdr->e_shoff);
+    }
+    shoff = shdr[ehdr->e_shstrndx].sh_offset;
+    execInfo->exportsInfo = (void *)-1;
+    execInfo->importsInfo = (void *)-1;
+    execInfo->entryAddr = ehdr->e_entry;
+    execInfo->strtab = (char *)(buf + shoff);
+    execInfo->textSize = 0;
+    execInfo->dataSize = 0;
+    execInfo->bssSize = 0;
+    for (i = 0; i < ehdr->e_shnum; i++) {
+        char *name = execInfo->strtab + shdr[i].sh_name;
+        if (func_00005BF8(name, D_000078B0) == 0) {
+            execInfo->exportsInfo = (void *)shdr[i].sh_addr;
+            execInfo->exportsSize = shdr[i].sh_size;
+        }
+        if (func_00005BF8(name, D_000078BC) == 0) {
+            execInfo->importsInfo = (void *)shdr[i].sh_addr;
+            execInfo->importsSize = shdr[i].sh_size;
+        }
+        if (shdr[i].sh_type == 1) {
+            if (shdr[i].sh_flags == 6) {
+                execInfo->textSize += shdr[i].sh_size;
+                continue;
+            }
+            if (shdr[i].sh_flags == 2) {
+                execInfo->textSize += shdr[i].sh_size;
+                continue;
+            }
+            if (shdr[i].sh_flags == 3) {
+                execInfo->dataSize += shdr[i].sh_size;
+                continue;
+            }
+        }
+        if (shdr[i].sh_type == 8 && shdr[i].sh_flags == 3) {
+            execInfo->bssSize += shdr[i].sh_size;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/loadcorei", func_00003C00);
+#endif
 
 INCLUDE_RODATA("nonmatchings/loadcorei", D_000078B0);
 

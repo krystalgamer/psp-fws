@@ -288,7 +288,99 @@ s32 func_00002A98(SceAtaDrive *drive, u32 lba, s8 dev) {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 sceAtaExecCmd(SceAtaDrive *drive, u32 cmd, s32 protocol, u32 *args) {
+    s32 ret;
+
+    switch (protocol) {
+    case 0x80: {
+        void *c = drive->cmd;
+        while (1) {
+            ret = func_00002124(c);
+            if (ret == 0) {
+                break;
+            }
+            if (ret == 1 || ret == -1) {
+                (void)ATA_STATUS;
+                return 0x8021101D;
+            }
+        }
+        if (ATA_ALTSTATUS & 1) {
+            (void)ATA_STATUS;
+            return 0x8021101D;
+        }
+        ret = func_00002C84(drive->driveId);
+        if (ret != 0) {
+            return ret;
+        }
+        ret = sceAtaAccessDataPort(drive, protocol, 1, 12);
+        if (ret != 0) {
+            return ret;
+        }
+        if (ATA_STATUS & 1) {
+            return 0x8021100F;
+        }
+        break;
+    }
+    case 2:
+        ret = func_00002AE8(cmd, drive, args);
+        if (ret != 0) {
+            return ret;
+        }
+        ret = sceAtaAccessDataPort(drive, 2, 1, *args);
+        if (ret != 0) {
+            return ret;
+        }
+        if (ATA_STATUS & 1) {
+            (void)ATA_STATUS;
+            return 0x8021101D;
+        }
+        break;
+    case 1:
+        ret = func_00003A4C(cmd, drive);
+        if (ret != 0) {
+            return ret;
+        }
+        break;
+    case 0x20: {
+        s32 id = drive->driveId;
+        ATA_SELECT = id << 4;
+        ATA_FEATURES = 0;
+        ATA_NSECTOR = 0;
+        ATA_SECTOR = 0;
+        ATA_LCYL = 0;
+        ATA_HCYL = 0;
+        ATA_COMMAND = cmd;
+        asm volatile("sync");
+        break;
+    }
+    case 4:
+        func_00002E58(cmd, drive);
+        ret = sceAtaAccessDataPort(drive, 4, 1, *args);
+        if (ret != 0) {
+            return ret;
+        }
+        if (ATA_STATUS & 1) {
+            return 0x8021101D;
+        }
+        break;
+    case 0x10:
+        ret = func_00002E58(cmd, drive);
+        if (ret != 0) {
+            return ret;
+        }
+        if (ATA_ALTSTATUS & 1) {
+            return 0x8021100F;
+        }
+        break;
+    default:
+        return 0x8021101D;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/atacmd", sceAtaExecCmd);
+#endif
 
 s32 sceAtaExecDeviceResetCmd(SceAtaDrive *drive) {
     SceAtaCmd c;
