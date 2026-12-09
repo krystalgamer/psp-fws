@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 */
 /* cflags: -Os */
 #include "common.h"
 #include "pafmini_decls.h"
@@ -9,13 +10,47 @@ s32 func_000781A8(struct Unk_func_000781A8_0 *arg0) {
 
     var_v1 = -1;
     temp_v0 = arg0->unk1C;
+#if FW_VERSION == 100
+    if (__builtin_expect(temp_v0 != 0, 1)) {
+#else
     if (temp_v0 != 0) {
+#endif
         var_v1 = func_0004A54C(temp_v0);
     }
     return var_v1;
 }
 
+#if FW_VERSION == 100
+struct Vec4_781DC {
+    float x, y, z, w;
+};
+struct W_781DC {
+    u8 pad[0x208];
+    float alpha;
+    u32 pad2;
+    Vec4_781DC color;
+};
+struct Cb_781DC {
+    virtual void v0();
+    virtual void v1();
+    virtual s32 v2(W_781DC *, const Vec4_781DC &);
+};
+struct S_781DC {
+    u32 pad0;
+    W_781DC *w;
+    u32 pad8[5];
+    Cb_781DC *cb;
+};
+extern "C" void func_000781DC(S_781DC *self) {
+    if (self->w != 0 && __builtin_expect(self->cb != 0, 0)) {
+        Vec4_781DC c = self->w->color;
+        c.w *= self->w->alpha;
+        self->cb->v2(self->w, c);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0781A8", func_000781DC);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0781A8", func_00078254);
