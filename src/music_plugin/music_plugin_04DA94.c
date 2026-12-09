@@ -99,7 +99,35 @@ s32 func_0004E468(void) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004E470);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00049C90(s32, s32, s32);
+extern "C" s32 func_00048E5C(s32, s32);
+
+extern "C" s32 func_0004E628(s32 a0, s32 a1) {
+    char *self = (char *)a0;
+    s32 offset = 0;
+    if (*(s32 *)func_000499CC((s32)(self + 0x4084)) == 0xFF) {
+        if (!func_00049C90((s32)(self + 0x4084), 0, a1)) {
+            return 0;
+        }
+    }
+    if (*(s32 *)func_000499CC((s32)(self + 0x4084)) == 1) {
+        offset = func_0004B9F8(func_000499D4((s32)(self + 0x4084))) + 10;
+    }
+    if (*(s32 *)func_00048D58((s32)(self + 0x4078)) == 0xFF) {
+        if (!func_00048E5C((s32)(self + 0x4078), a1)) {
+            return 0;
+        }
+    }
+    if (*(s32 *)func_00048D58((s32)(self + 0x4078)) == 1) {
+        offset += 0x80;
+    }
+    *(s32 *)(self + 0x418C) = func_0004D008(self + 0x14) - offset;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004E628);
+#endif
 
 #if FW_VERSION != 100
 void func_0004E74C(s32 arg0) {

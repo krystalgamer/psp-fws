@@ -139,5 +139,33 @@ INCLUDE_ASM("nonmatchings/music_plugin_00040640", func_00040F30);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00040640", func_000410C8);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00049C90(s32, s32, s32);
+extern "C" s32 func_00048E5C(s32, s32);
+
+extern "C" s32 func_00041260(s32 a0, s32 a1) {
+    char *self = (char *)a0;
+    s32 offset = 0;
+    if (*(s32 *)func_000499CC((s32)(self + 0x4084)) == 0xFF) {
+        if (!func_00049C90((s32)(self + 0x4084), 0, a1)) {
+            return 0;
+        }
+    }
+    if (*(s32 *)func_000499CC((s32)(self + 0x4084)) == 1) {
+        offset = func_0004B9F8(func_000499D4((s32)(self + 0x4084))) + 10;
+    }
+    if (*(s32 *)func_00048D58((s32)(self + 0x406C)) == 0xFF) {
+        if (!func_00048E5C((s32)(self + 0x406C), a1)) {
+            return 0;
+        }
+    }
+    if (*(s32 *)func_00048D58((s32)(self + 0x406C)) == 1) {
+        offset += 0x80;
+    }
+    *(s32 *)(self + 0x4180) = func_0004D008(self + 8) - offset;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00040640", func_00041260);
+#endif
 #endif
