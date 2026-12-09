@@ -961,7 +961,36 @@ s32 func_00009BC8(UFatUnit *unit, u32 cluster) {
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00009C58);
 
+#if FW_VERSION == 100
+s32 func_00009D10(UFatUnit *unit, u8 *dst, u8 *src, s32 len) {
+    s32 i;
+    u32 ch;
+
+    if (unit->nameMode == 1) {
+        return -1;
+    }
+    i = 0;
+    while (i < len) {
+        u8 *next;
+        ch = (src[1] << 8) | src[0];
+        i += 2;
+        if (unit->nameMode == 2 && (ch & 0xFF00)) {
+            return -1;
+        }
+        next = dst + 2;
+        dst[0] = ch;
+        dst[1] = ch >> 8;
+        if (ch == 0) {
+            return 0;
+        }
+        src += 2;
+        dst = next;
+    }
+    return i;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00009D10);
+#endif
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00009D98);
 
