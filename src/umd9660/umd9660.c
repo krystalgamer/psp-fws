@@ -3004,7 +3004,49 @@ s32 func_00004DDC(void) {
 INCLUDE_ASM("nonmatchings/umd9660", func_00004DDC);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00004EE8(SceUmdDrive *umd, void *bufArg, void *buf2) {
+    u8 *buf = (u8 *)bufArg;
+    struct {
+        u8 unk0;
+        u8 unk1;
+        u16 unk2;
+        u16 unk4;
+    } *cmd = buf2;
+    s32 len;
+
+    fordvdAssert(cmd != NULL, D_00005BF0, "sceUmd9660SetModePage4DVD", 0x24E);
+    fordvdAssert(umd != NULL, D_00005BF0, "sceUmd9660SetModePage4DVD", 0x24F);
+    fordvdAssert(buf != NULL, D_00005BF0, "sceUmd9660SetModePage4DVD", 0x250);
+    if (cmd == NULL || umd == NULL || buf == NULL) {
+        return 0x80010016;
+    }
+    len = 8;
+    cmd->unk4 = len;
+    cmd->unk0 = len;
+    cmd->unk1 = 0x1A;
+    for (;;) {
+        if (sceUmdExecModSenseCmd(umd, cmd, buf) == 0) {
+            break;
+        }
+        sceUmdExecReqSenseCmd(umd, (u8 *)umd + 0x28, 0x12);
+        sceAtaDisplayReqSense((u8 *)umd + 0x28);
+    }
+    cmd->unk0 = 8;
+    len = (buf[1] | (buf[0] << 8)) + 4;
+    cmd->unk1 = 0x5A;
+    cmd->unk4 = len;
+    for (;;) {
+        if (sceUmdExecModSenseCmd(umd, cmd, buf) == 0) {
+            return 0;
+        }
+        sceUmdExecReqSenseCmd(umd, (u8 *)umd + 0x28, 0x12);
+        sceAtaDisplayReqSense((u8 *)umd + 0x28);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/umd9660", func_00004EE8);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_000052B0(SceUmd9660Drive *drive) {
