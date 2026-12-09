@@ -1100,7 +1100,70 @@ s32 func_0001B83C(u32 *p) { int r = 0; if (p[0] == 0x584D5356) { int x = p[1] > 
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001B83C);
 #endif
 
+#if FW_VERSION == 100
+struct FrameVec_1B870 {
+    PSJSValue *data;
+    s32 size;
+};
+
+struct CtxImpl_1B870 {
+    u8 pad00[0x74];
+    FrameVec_1B870 locals;
+    u8 pad7C[8];
+    FrameVec_1B870 pool;
+};
+
+struct ScriptFunc_1B870 {
+    u8 pad00[0x20];
+    u8 nArgs;
+    u8 pad21;
+    u16 nLocals;
+};
+
+extern "C" void func_00027854(void *);
+extern "C" void func_000227F4(PSJSObject *, int, PSJSValue *, const PSJSValue &);
+extern "C" void func_0002231C(void *, const PSJSContext &, int, PSJSValue *, const PSJSValue &);
+
+extern "C" s32 func_0001B870(CtxImpl_1B870 *self, const PSJSContext &ctx, int argc, PSJSValue *argv, const PSJSValue &callee, ScriptFunc_1B870 *sf) {
+    FrameVec_1B870 *locals = &self->locals;
+    FrameVec_1B870 *pool = &self->pool;
+    s32 base = locals->size;
+    PSJSObject *argsObj;
+    if (pool->size != 0) {
+        PSJSValue *top = &pool->data[pool->size - 1];
+        argsObj = top->GetObject();
+        func_000227F4(argsObj, argc, argv, callee);
+        func_000277C8(locals, top);
+        func_00027854(pool);
+    } else {
+        PSJSObject *p = (PSJSObject *)PSJSObject::operator new(0x30);
+        func_0002231C(p, ctx, argc, argv, callee);
+        argsObj = p;
+        PSJSValue v(PSJSValueImpl::NewFromPool(ctx, p));
+        func_000277C8(locals, &v);
+    }
+    int nArgs = sf->nArgs;
+    int nLocals = sf->nLocals;
+    for (int i = 0; i < nArgs; i++) {
+        if (i < argc) {
+            PSJSValue v;
+            v.impl = 0;
+            argsObj->GetAttr(i, &v);
+            func_000277C8(locals, &v);
+        } else {
+            PSJSValue v(PSJSValueImpl::NewFromPool(ctx));
+            func_000277C8(locals, &v);
+        }
+    }
+    for (int i = nArgs + 1; i < nLocals; i++) {
+        PSJSValue v(PSJSValueImpl::NewFromPool(ctx));
+        func_000277C8(locals, &v);
+    }
+    return base;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001B870);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_00022748(void *);

@@ -6,7 +6,73 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" u16 D_00170848[];
+extern "C" int func_00033468(const PSJSValue *, int *, float *);
+extern "C" int func_0002F5B8(psjsstring *, psjsstring *);
+extern "C" void func_00034394(psjsstring *, int);
+extern "C" void func_0002CB34(int, s32 *, int);
+extern "C" PSJSValueImpl *_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextb(const PSJSContext &, int);
+
+static inline const u16 *str_cstr_2e484(const psjsstring &s) {
+    const u16 *p = D_00170848;
+    if (s.impl != 0) p = *(const u16 **)((char *)s.impl + 8);
+    return p;
+}
+
+extern "C" int func_0002E484(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+    int found = 0;
+    if (argc > 0) {
+        PSJSObject *obj = self.GetObject();
+        PSJSValue *protoPtr = &obj->proto;
+        PSJSValue savedProto(*protoPtr);
+        *protoPtr = (PSJSValueImpl *)0;
+        PSJSValue key(argv[0]);
+        if (key.impl != 0 && key.impl->type == 3 && key.impl->i >= 0) {
+            found = obj->GetAttr(key.impl->i, 0);
+        } else if (key.impl != 0 && key.impl->type == 4 && (float)key.ToInt32() == key.impl->f) {
+            int idx = (int)key.impl->f;
+            if (idx >= 0) {
+                found = obj->GetAttr(idx, 0);
+            } else {
+                psjsstring s;
+                func_00034394(&s, idx);
+                psjsname nm;
+                func_0002CB34((int)&nm, (s32 *)&ctx, (int)str_cstr_2e484(s));
+                found = obj->GetAttr(nm, 0);
+            }
+        } else if (key.impl != 0 && key.impl->type == 8) {
+            int iv;
+            float fv;
+            if (func_00033468(&key, &iv, &fv) == 3 && iv >= 0) {
+                psjsstring s;
+                func_00034394(&s, iv);
+                if (func_0002F5B8(key.impl->str, &s) == 0) {
+                    found = obj->GetAttr(iv, 0);
+                } else {
+                    psjsname nm;
+                    func_0002CB34((int)&nm, (s32 *)&ctx, (int)str_cstr_2e484(*key.impl->str));
+                    found = obj->GetAttr(nm, 0);
+                }
+            } else {
+                psjsname nm;
+                func_0002CB34((int)&nm, (s32 *)&ctx, (int)str_cstr_2e484(*key.impl->str));
+                found = obj->GetAttr(nm, 0);
+            }
+        } else {
+            psjsstring s = key.ToString();
+            psjsname nm;
+            func_0002CB34((int)&nm, (s32 *)&ctx, (int)str_cstr_2e484(s));
+            found = obj->GetAttr(nm, 0);
+        }
+        *protoPtr = savedProto;
+    }
+    ret = ((PSJSValueImpl *(*)(const PSJSContext &, int))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextb)(ctx, found);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E484", func_0002E484);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0002E884(const PSJSContext &ctx, const PSJSValue &self, s32 arg2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
