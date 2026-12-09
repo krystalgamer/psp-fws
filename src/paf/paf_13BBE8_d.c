@@ -1,16 +1,48 @@
-/* lang: c++ */
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 */
 #include "common.h"
 #include "paf_decls.h"
 
 #if FW_VERSION < 270
+#if FW_VERSION == 100
+s32 func_0010702C(u8 *, u8 *, u8 *, u32 *, u8 **);
+s32 func_00107120(u8 *, s32, u8 *, u8 **);
+s32 func_00106F10(u8 *dst, s32 dstSize, u8 *src, u32 *outCrc) {
+    u8 cmf;
+    u8 flg;
+    u8 *data;
+    u8 *end;
+    u32 crc;
+    s32 r = func_0010702C(src, &cmf, &flg, 0, &data);
+    if (r < 0) {
+        return 0x80000108;
+    }
+    if ((cmf & 0xF) != 8) {
+        return 0x80000004;
+    }
+    if (flg & 0x20) {
+        return 0x80000004;
+    }
+    r = func_00107120(dst, dstSize, data, &end);
+    if (r < 0) {
+        return r;
+    }
+    sce_paf_private_memcpy(&crc, end, 4);
+    if (outCrc != 0) {
+        *outCrc = crc;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8_d", func_00106F10);
+#endif
 
-extern "C" s32 func_00106FE4(u8 *arg0) {
+s32 func_00106FE4(u8 *arg0) {
     u16 v = (arg0[0] << 8) | arg0[1];
     return (v % 31) == 0;
 }
 
-extern "C" s32 func_0010702C(u8 *arg0, u8 *arg1, u8 *arg2, u32 *arg3, u8 **arg4) {
+s32 func_0010702C(u8 *arg0, u8 *arg1, u8 *arg2, u32 *arg3, u8 **arg4) {
     u8 *p = arg0;
     u8 *q = arg0;
     u8 b0 = arg0[0];
