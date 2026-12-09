@@ -690,7 +690,59 @@ s32 func_00003BD4(SceMSstorDev *dev, s32 a1, s32 a2, s32 a3) {
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00003BD4);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00003CA4(SceMSstorDev *dev, u32 lba, s32 count, u8 *buf) {
+    u8 extraBuf[128];
+    s32 physBlk;
+    u32 pagesPerBlock;
+    u16 logBlk;
+    s32 page;
+
+    pagesPerBlock = ((((u8 *)dev)[0x4402] << 8) | ((u8 *)dev)[0x4403]) << 1;
+    logBlk = lba / pagesPerBlock;
+    page = lba % pagesPerBlock;
+    while (count != 0) {
+        s32 endPage;
+        s32 ret;
+        u8 *extra;
+        u8 n;
+
+        if ((s32)(page + count) > (s32)pagesPerBlock) {
+            endPage = pagesPerBlock - 1;
+        } else {
+            endPage = page + count - 1;
+        }
+        ret = func_000034CC(dev, logBlk, &physBlk);
+        extra = extraBuf;
+        if (ret != 0) {
+            return ret;
+        }
+        ret = func_000086F4(dev, physBlk, page, endPage, buf, extraBuf);
+        if (ret != 0) {
+            if (ret != -7) {
+                return ret;
+            }
+            return -1;
+        }
+        for (n = 0; page <= endPage; page++, n++) {
+            if ((extra[0] & 0x60) != 0x60) {
+                return -1;
+            }
+            if ((extra[1] & 0x30) != 0x30) {
+                func_00004300(buf, 0, 0x200);
+            }
+            extra += 4;
+            buf += 0x200;
+        }
+        count -= n;
+        logBlk++;
+        page = 0;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00003CA4);
+#endif
 
 s32 func_00003E20(SceMSstorDev *dev) {
     s32 ret;
@@ -2118,7 +2170,21 @@ INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00005ED0);
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00006758);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00006A68(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, SceSize outlen) {
+    SceMSstorDev *dev = ((SceMSstorIoCtx *)iob->i_private)->dev;
+
+    if (dev->mediaType2 & 0x40) {
+        return 0x80220183;
+    }
+    if (in == NULL || inlen < 0x20) {
+        return 0x80220183;
+    }
+    return func_00007850(((s32 (*)(SceMSstorDev *, s32))func_0000299C)(dev, *(s32 *)in));
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00006A68);
+#endif
 
 s32 func_00006AC8(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, SceSize outlen) {
     SceMSstorDev *dev;
