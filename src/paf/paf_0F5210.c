@@ -454,7 +454,34 @@ loop_1:
     return sp10;
 }
 
+#if FW_VERSION == 100
+extern "C" s16 func_000F9150(u8 *a0, s16 a1, u8 a2, u8 *a3, s16 a4, u8 *a5) {
+    s16 ret;
+    *a5 = 0;
+    ret = 0;
+    if (a2 & 0xE0) {
+        if (a2 & 0x80) {
+            s16 flag = (a2 & 0x40) != 0;
+            if ((a2 & 0x20) && a4 == 0) {
+                ret = func_000CAE34(flag, (s32)a0, a1, (s32)a5);
+            } else {
+                ret = func_000CAE34(flag, (s32)a3, a4, (s32)a5);
+            }
+        } else if ((a2 & 0x20) && a4 == 0) {
+            func_000CA2D4(a1, (s32)a0, (s32)a5);
+            ret = a1;
+            goto done;
+        }
+    } else {
+        func_000CA2D4(a4, (s32)a3, (s32)a5);
+        ret = a4;
+    }
+done:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F5210", func_000F9150);
+#endif
 
 void func_000F9294(void) {
     struct {

@@ -3826,7 +3826,30 @@ extern "C" S2B94 *func_0000A9DC(S2B94 *t, S2B94 *s, int start, int len) {
 INCLUDE_ASM("nonmatchings/pafmini", func_0000A9DC);
 #endif
 
+#if FW_VERSION == 100
+extern "C" char *sce_paf_private_strchr(const char *, int);
+extern "C" int sce_paf_private_strncmp(const char *, const char *, u32);
+extern "C" s32 func_0000AA38(const S2B94 *str, const char *s, u32 pos, u32 n) {
+    if (n == 0 && pos <= (u32) str->n) {
+        return pos;
+    }
+    u32 rem = str->n - pos;
+    if ((pos < (u32) str->n) & (rem >= n)) {
+        const char *p = str->d + pos;
+        const char *q;
+        while (rem != 0 && (q = sce_paf_private_strchr(p, s[0])) != 0) {
+            if (sce_paf_private_strncmp(q, s, n) == 0) {
+                return q - str->d;
+            }
+            rem = rem + (p - q) - 1;
+            p = q + 1;
+        }
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000AA38);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void *func_0000D178(void **arg0) {

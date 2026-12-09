@@ -2243,7 +2243,77 @@ M2C_UNK *func_0001518C(void) {
     return &D_000FDF60;
 }
 
+#if FW_VERSION == 100
+struct CtxTbl_15198 {
+    u8 pad0[0x50];
+    s32 res50;
+    u8 pad54[0xF4];
+    s32 sym148;
+};
+struct Obj_15198 : PSJSObject {
+    s32 f1C;
+    CtxTbl_15198 *tbl20;
+    PSJSValue f24;
+    PSJSValue f28;
+};
+struct RcObj_15198 {
+    virtual ~RcObj_15198();
+    s32 refCount;
+};
+struct RcPtr_15198 {
+    RcObj_15198 *p;
+    RcPtr_15198() { func_0000A7CC((s32 *)this, 0); }
+    ~RcPtr_15198() {
+        if (p != 0 && --p->refCount <= 0) {
+            delete p;
+        }
+    }
+    bool IsValid() const { return p != 0; }
+};
+struct Lock_15198 {
+    s32 saved;
+    Lock_15198() { saved = sceKernelSuspendDispatchThread(); }
+    ~Lock_15198() { sceKernelResumeDispatchThread(saved); }
+};
+struct W_15198 {
+    void **vtbl;
+};
+extern "C" void *PAF_Resource_DOMGetNodeData(s32);
+extern "C" s32 func_00015198(Obj_15198 *self, const psjsname &name, PSJSValue *out) {
+    CtxTbl_15198 *t = self->tbl20;
+    if (__builtin_expect(*(const s32 *)&name == t->sym148, 1)) {
+        if (out != 0) {
+            if (self->f28.impl != 0 && self->f28.impl->type != 0) {
+                *out = self->f28;
+                return 1;
+            }
+            Lock_15198 lk;
+            W_15198 *w = *(W_15198 **)func_0000ED54(self->f1C);
+            if (w != 0) {
+                RcPtr_15198 rc;
+                ((void (*)(W_15198 *, RcPtr_15198 *, s32))w->vtbl[0xAC / 4])(w, &rc, 0);
+                if (rc.IsValid()) {
+                    void *nd = PAF_Resource_DOMGetNodeData(self->f1C);
+                    if (nd != 0) {
+                        s32 id;
+                        func_0003419C(self->tbl20->res50, (s32)((char *)nd + 0x40), &id);
+                        if (id != 0) {
+                            *out = func_000090C0(self->tbl20, id);
+                        }
+                    }
+                }
+            }
+            if (out->impl == 0 || out->impl->type == 0) {
+                *out = self->f28;
+            }
+        }
+        return 1;
+    }
+    return func_00014104(self, name, out);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00015198);
+#endif
 
 #if FW_VERSION == 100
 struct Lock_1533C {

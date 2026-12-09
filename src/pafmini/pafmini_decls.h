@@ -8883,7 +8883,7 @@ extern const float D_000D7EF4;
 float func_00051BF8(void *, float, float);
 #endif
 #if (FW_VERSION == 100)
-void func_0008CE5C(s32 *, s32 *, float, s32 *);
+void *func_0008CE5C(void *, const void *, float, const void *);
 #endif
 #if (FW_VERSION == 100)
 void func_000539F8(s32 *, s32 *, s32);

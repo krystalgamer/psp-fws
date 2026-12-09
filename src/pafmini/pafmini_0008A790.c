@@ -433,7 +433,35 @@ s32 func_0008CD8C(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008CDB4);
 
+#if FW_VERSION == 100
+extern "C" void *func_0008CE5C(void *out_, const void *a_, float t, const void *b_) {
+    vec4 *out = (vec4 *)out_;
+    const vec4 *a = (const vec4 *)a_;
+    const vec4 *b = (const vec4 *)b_;
+    bool neg = false;
+    float c = a->x * b->x + a->y * b->y + a->z * b->z + a->w * b->w;
+    if (c < 0.0f) {
+        c = -c;
+        neg = true;
+    }
+    float ang = sce_paf_private_acosf(c);
+    float s = sce_paf_private_sinf(ang);
+    if (s == 0.0f) {
+        *out = *b;
+        return out;
+    }
+    float k0 = sce_paf_private_sinf((1.0f - t) * ang) / s;
+    float k1 = sce_paf_private_sinf(t * ang) / s;
+    if (neg) k1 = -k1;
+    out->x = a->x * k0 + b->x * k1;
+    out->y = a->y * k0 + b->y * k1;
+    out->z = a->z * k0 + b->z * k1;
+    out->w = a->w * k0 + b->w * k1;
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008CE5C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008CFF0);
 
