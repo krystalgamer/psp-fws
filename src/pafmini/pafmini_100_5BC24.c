@@ -1613,7 +1613,39 @@ extern "C" s32 func_00048B70(void *a0_, void *a1) {
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_0005FD88);
+struct VecIter_48E2C {
+    paf::PhEvent *p;
+    VecIter_48E2C() {}
+    VecIter_48E2C(paf::PhEvent *q) : p(q) {}
+    VecIter_48E2C(const VecIter_48E2C &o) : p(o.p) {}
+    ~VecIter_48E2C() {}
+    s32 operator-(const VecIter_48E2C &o) const { return p - o.p; }
+    VecIter_48E2C operator+(s32 n) const { return VecIter_48E2C(p + n); }
+    VecIter_48E2C add(s32 n) const { VecIter_48E2C t = *this; t.p += n; return VecIter_48E2C(t); }
+};
+struct Vec_48E2C {
+    paf::PhEvent *d;
+    s32 n;
+    s32 cap;
+    s32 size() const { return n; }
+    paf::PhEvent &operator[](int i) { return d[i]; }
+    VecIter_48E2C begin() const { return VecIter_48E2C(d); }
+};
+extern "C" VecIter_48E2C func_00048F80(Vec_48E2C *v, const VecIter_48E2C &pos, const paf::PhEvent &val);
+static inline VecIter_48E2C insert_5FD88(Vec_48E2C *v, VecIter_48E2C pos, const paf::PhEvent &val) {
+    return func_00048F80(v, pos, val);
+}
+struct Obj_5FD88 {
+    s32 f0;
+    Vec_48E2C vec;
+};
+extern "C" bool func_0005FD88(Obj_5FD88 *self, const paf::PhEvent *val, s32 idx) {
+    if (val == 0 || idx < 0 || idx >= self->vec.size()) {
+        return false;
+    }
+    insert_5FD88(&self->vec, self->vec.begin().add(idx), *val);
+    return true;
+}
 
 extern "C" void func_00049178(s32, s32);
 
@@ -1650,23 +1682,6 @@ void func_00048DF8(struct Unk_func_00048DF8_0 *arg0, s32 arg1) {
         func_0004922C((s32) arg0, arg1);
     }
 }
-
-struct VecIter_48E2C {
-    paf::PhEvent *p;
-    VecIter_48E2C() {}
-    VecIter_48E2C(paf::PhEvent *q) : p(q) {}
-    VecIter_48E2C(const VecIter_48E2C &o) : p(o.p) {}
-    ~VecIter_48E2C() {}
-    s32 operator-(const VecIter_48E2C &o) const { return p - o.p; }
-    VecIter_48E2C operator+(s32 n) const { return VecIter_48E2C(p + n); }
-};
-struct Vec_48E2C {
-    paf::PhEvent *d;
-    s32 n;
-    s32 cap;
-    paf::PhEvent &operator[](int i) { return d[i]; }
-    VecIter_48E2C begin() const { return VecIter_48E2C(d); }
-};
 
 extern "C" VecIter_48E2C func_00048E2C(Vec_48E2C *a, const VecIter_48E2C &first, const VecIter_48E2C &last) {
     typedef paf::PhEvent T;
