@@ -633,11 +633,46 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002F654);
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002F7A4);
 #endif
 
+#if FW_VERSION == 100
+struct Rc446E8 {
+    void (**vt)(Rc446E8 *);
+    s32 cnt;
+};
+
+static inline void release_rc446E8(Rc446E8 *r) {
+    if (r) {
+        if (--r->cnt <= 0) r->vt[1](r);
+    }
+}
+
+static inline void destroy_prim446E8(u8 *self, s32 off) {
+    void **b = (void **)(self + off);
+    Rc446E8 *r = *(Rc446E8 **)(self + off + 0x64);
+    *b = (char *)&PRX_ZERO + 8;
+    release_rc446E8(r);
+    *b = &D_00044818;
+}
+
+Class_000446E8::~Class_000446E8() {
+    u8 *self = (u8 *)this;
+    release_rc446E8(*(Rc446E8 **)(self + 0x424));
+    release_rc446E8(*(Rc446E8 **)(self + 0x420));
+    destroy_prim446E8(self, 0x340);
+    destroy_prim446E8(self, 0x280);
+    destroy_prim446E8(self, 0x1C0);
+    destroy_prim446E8(self, 0x100);
+    release_rc446E8(*(Rc446E8 **)(self + 0xF0));
+    destroy_prim446E8(self, 0x30);
+    *(void **)self = &D_00044780;
+    *(void **)(self + 8) = &D_00044830;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", _ZN14Class_000446E8D2Ev);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", _ZN14Class_000446E8D1Ev);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", _ZN14Class_000446E8D0Ev);
+#endif
 
 extern "C" s32 SurfaceLock_2FFE0(s32) __asm__("_ZN3paf7Surface4LockEv");
 extern "C" void SurfaceUnlock_2FFE0(s32) __asm__("_ZN3paf7Surface6UnlockEv");
