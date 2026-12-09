@@ -33,7 +33,119 @@ out:
 	return ret;
 }
 
-INCLUDE_ASM("nonmatchings/usbstormgr_00003D14", func_00003D88);
+s32 func_00003D88(s32 a0, s32 a1, s32 a2, void *a3) {
+    u8 *seq = (u8 *)a1;
+    u8 *pool = (u8 *)a2;
+    u32 mac[2];
+    u32 flags = 0;
+    s32 ret;
+
+    ret = sceMgrMSReadSeqPage(a0, seq, 0);
+    if (ret < 0) {
+        if (ret == (s32)0x80505008) {
+            flags = 3;
+        } else if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
+            ret = sceMgrMSReadSeqPage(a0, seq, 1);
+            if (ret >= 0) {
+                flags = 1;
+            } else if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
+                flags = 3;
+            } else {
+                goto done;
+            }
+        } else {
+            return ret;
+        }
+    }
+
+    ret = sceMgrMSReadPoolPage(a0, pool, 0);
+    if (ret < 0) {
+        if (ret == (s32)0x80505008) {
+            flags |= 0xC;
+        } else if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
+            ret = sceMgrMSReadPoolPage(a0, pool, 1);
+            flags |= 4;
+            if (ret < 0) {
+                if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
+                    flags |= 8;
+                } else {
+                    goto done;
+                }
+            }
+        } else {
+            return ret;
+        }
+    }
+
+    if (flags & 2) {
+        memset(seq, 0, 0x1000);
+        ret = sceMgrMSGetMediaID(a0, seq + 0x10);
+        if (ret < 0) {
+            return ret;
+        }
+    } else {
+        *(u32 *)(seq + 0xFFC) = __builtin_allegrex_wsbw(__builtin_allegrex_wsbw(*(u32 *)(seq + 0xFFC)) + 1);
+        memset(seq + 0x20, 0, 0xFD8);
+    }
+
+    if (flags & 8) {
+        memset(pool, 0, 0x200);
+    } else {
+        memset(pool, 0, 0x20);
+    }
+
+    ret = func_000040A0(a0, mac, seq, (s32)a3, 1);
+    if (ret < 0) {
+        goto done;
+    }
+
+    sceKernelPowerLock(0);
+    ret = sceMgrMSInvalidateICV(a0);
+    if (ret < 0) {
+        switch (ret) {
+        case (s32)0x80504003:
+        case (s32)0x80505003:
+        case (s32)0x80505008:
+            break;
+        default:
+            goto unlock_err;
+        }
+    }
+
+    ret = sceMgrMSWriteSeqPage(a0, seq);
+    if (ret < 0) {
+        goto unlock_err;
+    }
+
+    ret = sceMgrMSWriteICV(a0, mac, 1);
+    if (ret < 0) {
+        if (ret != (s32)0x80505003) {
+            goto unlock_err;
+        }
+        flags |= 0x10;
+    }
+
+    ret = sceMgrMSWritePoolPage(a0, pool);
+    if (ret >= 0) {
+        goto ok;
+    }
+    if ((flags & 0x10) == 0) {
+        if (ret != (s32)0x80504000 && ret != (s32)0x80505003) {
+            goto unlock_err;
+        }
+        goto ok;
+    }
+
+unlock_err:
+    sceKernelPowerUnlock(0);
+    return ret;
+
+ok:
+    sceKernelPowerUnlock(0);
+    ret = 0;
+done:
+    return ret;
+}
 
 s32 func_000040A0(s32 ms, u32 *icv, u8 *page, s32 a3, s32 n) {
     u64 kc;
@@ -391,7 +503,7 @@ s32 func_00004A1C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
         }
         break;
     case 5:
-        ret = func_00003D88(a0, a1, a2, a3);
+        ret = func_00003D88(a0, a1, a2, (void *)a3);
         break;
     case 3:
         ret = 0x80503003;
