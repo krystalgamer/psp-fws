@@ -684,7 +684,59 @@ s32 sceDisplayGetMode(s32 *pMode, s32 *pWidth, s32 *pHeight) {
 INCLUDE_ASM("nonmatchings/display", sceDisplayGetMode);
 #endif
 
+#if FW_VERSION == 100
+s32 sceDisplay_driver_63E22A26(s32 pri, s32 topaddr, s32 bufferWidth, s32 pixelFormat, s32 sync) {
+    u32 oldK1;
+    s32 oldIntr;
+    s32 ret;
+
+    if ((u32)pri >= 4) {
+        return 0x80000102;
+    }
+    if (topaddr != 0) {
+        u32 addr = (u32)topaddr;
+        if ((addr & 0xF) != 0 ||
+            !((__builtin_allegrex_ext(addr, 23, 6) == 8 && ((0x35 >> __builtin_allegrex_ext(addr, 29, 3)) & 1)) ||
+              (__builtin_allegrex_ext(addr, 27, 2) == 1 && ((0x35 >> __builtin_allegrex_ext(addr, 29, 3)) & 1)))) {
+            return 0x80000103;
+        }
+    }
+    if (bufferWidth & 0x3F) {
+        return 0x80000104;
+    }
+    if ((u32)pixelFormat >= 4) {
+        return 0x80000108;
+    }
+
+    oldK1 = shiftK1Noreorder();
+    oldIntr = sceKernelCpuSuspendIntr();
+    if (sync == 0) {
+        if (g_display.fb[pri].pixelFormat != pixelFormat || g_display.fb[pri].bufferWidth != bufferWidth) {
+            ret = 0x80000107;
+            goto out;
+        }
+        if (g_display.foregroundLevel == pri) {
+            g_display.fb[pri].changed = 0;
+            g_display.fb[pri].curTopaddr = (void *)topaddr;
+            g_display.fb[pri].topaddr = (void *)topaddr;
+            sceDmacplusLcdcSetBaseAddr((void *)topaddr);
+            goto done;
+        }
+    }
+    g_display.fb[pri].changed = 1;
+    g_display.fb[pri].topaddr = (void *)topaddr;
+    g_display.fb[pri].bufferWidth = bufferWidth;
+    g_display.fb[pri].pixelFormat = pixelFormat;
+done:
+    ret = 0;
+out:
+    sceKernelCpuResumeIntr(oldIntr);
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/display", sceDisplay_driver_63E22A26);
+#endif
 #endif
 
 #if FW_VERSION < 271
