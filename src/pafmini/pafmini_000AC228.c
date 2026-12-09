@@ -766,9 +766,112 @@ extern "C" void scePaf_D6CDB3BB(const u8 *src, u16 *dst, s32 maxLen) {
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", scePaf_D6CDB3BB);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00093810(const u8 *src, u8 *dst, u8 repl) {
+    s32 count = 0;
+    if (src == 0) {
+        return 0;
+    }
+    while (*src != 0) {
+        union {
+            u8 u;
+            s8 s;
+        } c;
+        c.u = *src;
+        if (c.u < 0x20) {
+            if (dst != 0) {
+                *dst++ = c.u;
+            }
+            src++;
+            count++;
+        } else if (c.s >= 0) {
+            if (dst != 0) {
+                *dst++ = c.u;
+            }
+            src++;
+            count++;
+        } else if (c.u < 0xA0) {
+            if (dst != 0) {
+                *dst++ = repl;
+            }
+            src++;
+            count++;
+        } else {
+            if (dst != 0) {
+                u16 w = (c.u < 0xDF) ? (u16)(c.u + 0xF5A0) : (u16)(c.u + 0xF5A1);
+                dst[0] = (u8)(w >> 8);
+                dst[1] = (u8)w;
+                dst += 2;
+            }
+            src++;
+            count += 2;
+        }
+    }
+    if (dst != 0) {
+        *dst = 0;
+    }
+    return count + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00093810);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000ADC08(const u8 *src, u8 *dst, u8 repl) {
+    s32 count = 0;
+    if (src == 0) {
+        return 0;
+    }
+    while (*src != 0) {
+        union {
+            u8 u;
+            s8 s;
+        } c;
+        c.u = *src;
+        if (c.u < 0x20) {
+            if (dst != 0) {
+                *dst++ = c.u;
+            }
+            src++;
+            count++;
+        } else if (c.s >= 0) {
+            if (dst != 0) {
+                *dst++ = c.u;
+            }
+            src++;
+            count++;
+        } else if (c.u < 0xA0) {
+            if (dst != 0) {
+                *dst++ = repl;
+            }
+            src++;
+            count++;
+        } else {
+            if (dst != 0) {
+                u16 w;
+                if (c.u == 0xA0) {
+                    w = 0xF840;
+                } else if (c.u < 0xFD) {
+                    w = (u16)(c.u + 0xF800);
+                } else {
+                    w = (u16)(c.u + 0xF843);
+                }
+                dst[0] = (u8)(w >> 8);
+                dst[1] = (u8)w;
+                dst += 2;
+            }
+            src++;
+            count += 2;
+        }
+    }
+    if (dst != 0) {
+        *dst = 0;
+    }
+    return count + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000ADC08);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000939B8);
 
