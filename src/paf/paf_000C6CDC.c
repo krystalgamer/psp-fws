@@ -1234,7 +1234,48 @@ s32 func_000C8AD0(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000C8ED4(void *, void *);
+
+struct AllocCB1244F0 {
+    void *(*alloc)(void *, s32);
+    s32 rest[10];
+};
+
+struct Obj1244F0 {
+    u8 pad0[0xCC];
+    AllocCB1244F0 cb;
+    void *fnF8;
+    void *fnFC;
+    u8 unk100[0x610];
+    u8 unk710[0x61C];
+    s32 unkD2C;
+    s32 unkD30;
+    s32 unkD34;
+    void (*fnD38)(Obj1244F0 *);
+    u8 padD3C[0x80];
+    s32 unkDBC;
+};
+
+extern "C" Obj1244F0 *func_001244F0(AllocCB1244F0 *cb) {
+    Obj1244F0 *obj = (Obj1244F0 *)cb->alloc(0, 0xDC0);
+    if (obj == 0) return 0;
+    obj->cb = *cb;
+    obj->fnF8 = (void *)func_001247E4;
+    obj->fnFC = (void *)func_00124804;
+    ((void (*)(void *, s32))func_0012480C)(obj->unk100, 0);
+    ((void (*)(void *, s32))func_0012480C)(obj->unk710, 0);
+    func_000C8ED4(obj, &obj->unkD2C);
+    obj->unkDBC = 0;
+    if (obj->unkD2C != 0) {
+        obj->unkDBC = 1;
+    }
+    obj->fnD38(obj);
+    return obj;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_001244F0);
+#endif
 
 #if FW_VERSION == 100
 struct O_1245FC { char pad0[0xD0]; void (*fD0)(O_1245FC *, O_1245FC *); char pad1[0xD3C - 0xD4]; void (*fD3C)(); };

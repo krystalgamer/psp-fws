@@ -1183,7 +1183,48 @@ s32 func_000AE01C(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000AE420(void *, void *);
+
+struct AllocCB95E6C {
+    void *(*alloc)(void *, s32);
+    s32 rest[10];
+};
+
+struct Obj95E6C {
+    u8 pad0[0xCC];
+    AllocCB95E6C cb;
+    void *fnF8;
+    void *fnFC;
+    u8 unk100[0x610];
+    u8 unk710[0x61C];
+    s32 unkD2C;
+    s32 unkD30;
+    s32 unkD34;
+    void (*fnD38)(Obj95E6C *);
+    u8 padD3C[0x80];
+    s32 unkDBC;
+};
+
+extern "C" Obj95E6C *func_00095E6C(AllocCB95E6C *cb) {
+    Obj95E6C *obj = (Obj95E6C *)cb->alloc(0, 0xDC0);
+    if (obj == 0) return 0;
+    obj->cb = *cb;
+    obj->fnF8 = (void *)func_00096160;
+    obj->fnFC = (void *)func_00096180;
+    ((void (*)(void *, s32))func_00096188)(obj->unk100, 0);
+    ((void (*)(void *, s32))func_00096188)(obj->unk710, 0);
+    func_000AE420(obj, &obj->unkD2C);
+    obj->unkDBC = 0;
+    if (obj->unkD2C != 0) {
+        obj->unkDBC = 1;
+    }
+    obj->fnD38(obj);
+    return obj;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00095E6C);
+#endif
 
 #if FW_VERSION == 100
 struct O_95F78 { char pad0[0xD0]; void (*fD0)(O_95F78 *, O_95F78 *); char pad1[0xD3C - 0xD4]; void (*fD3C)(); };
