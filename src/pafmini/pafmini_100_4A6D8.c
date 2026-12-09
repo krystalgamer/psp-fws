@@ -18,7 +18,41 @@ INCLUDE_ASM("nonmatchings/pafmini_100_4A6D8", func_0004A7D4);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_4A6D8", func_0004AC28);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_4A6D8", func_0004B354);
+struct V3_4B354 {
+    float x, y, z;
+};
+struct Obj_4B354 {
+    u8 pad00[0x154];
+    float f154;
+    u8 pad158[0xC];
+    s32 f164;
+    float f168;
+};
+extern u8 D_000D7B58[];
+extern "C" void sceGumPushMatrix(void);
+extern "C" void sceGumTranslate(const V3_4B354 *);
+extern "C" void sceGumScale(const V3_4B354 *);
+extern "C" void sceGumPopMatrix(void);
+
+extern "C" void func_0004B354(Obj_4B354 *self, const vec4 *pos) {
+    if ((u32)D_0010FA54 < (u32)D_0010EDE8) {
+        V3_4B354 t;
+        V3_4B354 s;
+        t.x = pos->x + self->f168 - 1.0f;
+        t.y = pos->y;
+        t.z = pos->z;
+        s.x = 2.0f;
+        s.y = self->f154;
+        s.z = 1.0f;
+        func_000F6390(self->f164);
+        sceGuDisable(9);
+        sceGumPushMatrix();
+        sceGumTranslate(&t);
+        sceGumScale(&s);
+        sceGumDrawArray(4, 0x1E0, 4, 0, (s32)D_000D7B58);
+        sceGumPopMatrix();
+    }
+}
 
 extern "C" void hF4(char *) __asm__("func_0004C594");
 extern "C" void dF4(char *p, float x) __asm__("func_0004B43C");
