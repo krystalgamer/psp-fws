@@ -556,14 +556,42 @@ extern "C" vec4 *func_00053B60(vec4 *out, Obj53B60 *a0, Obj53B60 *a1) {
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00053B60);
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006A948);
-
 #if FW_VERSION == 100
 vec4 operator-(vec4 const &a, vec4 const &b);
 extern "C" vec4 func_0008A790(vec4 const &v);
 extern "C" vec4 func_0008A700(vec4 const &a, vec4 const &b);
 struct LookMat { vec4 r0, r1, r2, r3; LookMat(const vec4 &a, const vec4 &b, const vec4 &c, const vec4 &d) : r0(a), r1(b), r2(c), r3(d) {} };
 extern "C" vec4 func_0008CFF0(LookMat m);
+
+struct Obj_6A948 : public paf::PhHandler {
+    u8 pad_o[0x220 - sizeof(paf::PhHandler)];
+    vec4 pos220;
+    vec4 pad230;
+    vec4 rot240;
+};
+extern "C" void func_0006A948(Obj_6A948 *self, const vec4 &target, const vec4 &up) {
+    vec4 z = target - self->pos220;
+    vec4 y = up - self->pos220;
+    if (up.w == -10.0f) {
+        y.w = 0.0f;
+        y.x = 0.0f;
+        y.z = 0.0f;
+        y.y = 1.0f;
+    }
+    z.w = 0.0f;
+    y.w = 0.0f;
+    vec4 zn = func_0008A790(z);
+    vec4 x = func_0008A790(func_0008A700(y, zn));
+    vec4 yn = func_0008A700(zn, x);
+    self->rot240 = func_0008CFF0(LookMat(x, yn, zn, vec4(0.0f, 0.0f, 0.0f, 1.0f)));
+    func_00054270((s32)self, 1);
+    self->KillTimerCB(0x1000006);
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006A948);
+#endif
+
+#if FW_VERSION == 100
 
 void paf::PhWidget::LookAt(paf::PhWidget *target, vec4 const &offset, paf::PhWidget *up, vec4 const &upOffset) {
     if (target == 0) return;
@@ -1746,7 +1774,60 @@ void func_00056D1C(void *arg0, float *arg1, float *arg2, float *arg3) {
     *arg3 = M2C_FIELD(arg0, float *, 0x338);
 }
 
+#if FW_VERSION == 100
+extern "C" void sceGuDepthFunc(s32);
+extern "C" void sceGuDisable(s32);
+extern "C" void sceGumLoadMatrix(const void *);
+extern "C" void func_000F7A30(void);
+struct Mat4_56D38 {
+    vec4 r0, r1, r2, r3;
+    Mat4_56D38() {}
+    Mat4_56D38(const vec4 &a, const vec4 &b, const vec4 &c, const vec4 &d) : r0(a), r1(b), r2(c), r3(d) {}
+};
+extern "C" Mat4_56D38 func_0008B988(const Mat4_56D38 &);
+static inline vec4 neg_vec4_56D38(const vec4 &v) {
+    vec4 r;
+    func_0008A400(&r, (void *)&v);
+    return r;
+}
+struct Obj_56D38 {
+    u8 pad0[0x2A0];
+    vec4 v2A0, v2B0, v2C0, v2D0;
+    u8 pad2E0[0x70];
+    Mat4_56D38 view350;
+    Mat4_56D38 invView390;
+    Mat4_56D38 proj3D0;
+    s32 f410;
+    s32 f414;
+    s32 pad418, pad41C;
+    Obj_56764 render420;
+    u8 pad45C[0x24];
+    u8 flag480;
+};
+extern "C" s32 func_00056D38(Obj_56D38 *self) {
+    s32 r = func_00056764(&self->render420);
+    if (r != 1) return 0;
+    if (self->f410 == 0) {
+        sceGuDepthFunc(7);
+        ((void (*)(s32))sceGuEnable)(1);
+        self->flag480 = r;
+    } else {
+        sceGuDisable(1);
+    }
+    if (self->f414 == 0) return 0;
+    func_000F865C(0);
+    sceGumLoadMatrix(&self->proj3D0);
+    self->view350 = Mat4_56D38(neg_vec4_56D38(self->v2A0), self->v2B0, neg_vec4_56D38(self->v2C0), self->v2D0);
+    self->invView390 = func_0008B988(self->view350);
+    func_000F865C(1);
+    sceGumLoadMatrix(&self->invView390);
+    func_000F865C(2);
+    func_000F7A30();
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056D38);
+#endif
 
 #if FW_VERSION == 100
 struct Mat4_56EE8 { float m[16]; };

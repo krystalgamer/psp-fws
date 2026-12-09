@@ -643,14 +643,42 @@ extern "C" vec4 *func_000D82A0(vec4 *out, ObjD82A0 *a0, ObjD82A0 *a1) {
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D82A0);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_0D6370", func_0007EA04);
-
 #if FW_VERSION == 100
 vec4 operator-(vec4 const &a, vec4 const &b);
 extern "C" vec4 func_00118E14(vec4 const &v);
 extern "C" vec4 func_00118D84(vec4 const &a, vec4 const &b);
 struct LookMat { vec4 r0, r1, r2, r3; LookMat(const vec4 &a, const vec4 &b, const vec4 &c, const vec4 &d) : r0(a), r1(b), r2(c), r3(d) {} };
 extern "C" vec4 func_0011B674(LookMat m);
+
+struct Obj_7EA04 : public paf::PhHandler {
+    u8 pad_o[0x220 - sizeof(paf::PhHandler)];
+    vec4 pos220;
+    vec4 pad230;
+    vec4 rot240;
+};
+extern "C" void func_0007EA04(Obj_7EA04 *self, const vec4 &target, const vec4 &up) {
+    vec4 z = target - self->pos220;
+    vec4 y = up - self->pos220;
+    if (up.w == -10.0f) {
+        y.w = 0.0f;
+        y.x = 0.0f;
+        y.z = 0.0f;
+        y.y = 1.0f;
+    }
+    z.w = 0.0f;
+    y.w = 0.0f;
+    vec4 zn = func_00118E14(z);
+    vec4 x = func_00118E14(func_00118D84(y, zn));
+    vec4 yn = func_00118D84(zn, x);
+    self->rot240 = func_0011B674(LookMat(x, yn, zn, vec4(0.0f, 0.0f, 0.0f, 1.0f)));
+    func_000D89B0((void *)self, 1);
+    self->KillTimerCB(0x1000006);
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_0D6370", func_0007EA04);
+#endif
+
+#if FW_VERSION == 100
 
 void paf::PhWidget::LookAt(paf::PhWidget *target, vec4 const &offset, paf::PhWidget *up, vec4 const &upOffset) {
     if (target == 0) return;
