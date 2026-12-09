@@ -73,7 +73,52 @@ int func_0000026C(u8 *buf)
 INCLUDE_ASM("nonmatchings/memab", func_0000026C);
 #endif
 
+#if FW_VERSION == 100
+s32 func_000002F8(KirkHeader *hdr, u32 keyseed, u8 *p1, u32 l1, u8 *p2, u32 l2, u8 *p3, u32 l3, u8 *p4, u32 l4, u8 *p5, u32 l5, u8 *p6, u32 l6) {
+    u32 total = ((l1 + l2 + l3 + l4 + l5 + l6 + 0x1F) >> 4) << 4;
+    u8 *dst;
+    u32 *src;
+    u32 i;
+    s32 ret = -0x100;
+
+    if (sceUtilsBufferCopyWithRange((u8 *)hdr, 0x14, NULL, 0, 0xE) != 0) {
+        goto end;
+    }
+    dst = (u8 *)hdr + 0x14;
+    src = (u32 *)hdr;
+    for (i = 0; i < 8; i++) {
+        dst[i] = src[i];
+    }
+    dst += 8;
+    MEMSET(dst, 0, 8);
+    dst += 8;
+    hdr->mode = 4;
+    hdr->unk4 = 0;
+    hdr->unk8 = 0;
+    hdr->keyseed = keyseed;
+    hdr->size = total;
+    MEMCPY(dst, p1, l1);
+    dst += l1;
+    MEMCPY(dst, p2, l2);
+    dst += l2;
+    MEMCPY(dst, p3, l3);
+    dst += l3;
+    MEMCPY(dst, p4, l4);
+    dst += l4;
+    MEMCPY(dst, p5, l5);
+    dst += l5;
+    MEMCPY(dst, p6, l6);
+    if (sceUtilsBufferCopyWithRange((u8 *)hdr, total + 0x14, (u8 *)hdr, total + 0x14, 4) != 0) {
+        ret = -0x10A;
+        goto end;
+    }
+    ret = 0;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/memab", func_000002F8);
+#endif
 
 #if FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/memab", func_00000558);
@@ -132,7 +177,59 @@ INCLUDE_ASM("nonmatchings/memab", func_00000648);
 
 INCLUDE_ASM("nonmatchings/memab", func_00000708);
 
+#if FW_VERSION == 100
+s32 func_000008C4(u32 *buf, u32 *data, u32 len, u64 *iv, u64 *checkIv, void *key, u8 *tag, s32 encrypt, s32 check) {
+    u32 words = len >> 2;
+    s32 ret;
+    u32 j;
+
+    ret = func_000000E4((u8 *)buf, key, 0x14, tag, 0x10, (u8 *)data, len);
+    if (ret != 0) {
+        goto end;
+    }
+    {
+        const s8 *p1 = (const s8 *)buf;
+        const s8 *p2 = (const s8 *)(tag + 0x10);
+        s32 i;
+        for (i = 0; i < 16; i++) {
+            if (*p1 != *p2) {
+                ret = *p1 - *p2;
+                break;
+            }
+            p1++;
+            p2++;
+        }
+    }
+    if (ret != 0) {
+        ret = -0x500;
+        goto end;
+    }
+    if (check != 0) {
+        if (*iv < *checkIv) {
+            ret = -0x600;
+            goto end;
+        }
+    }
+    if (encrypt != 0) {
+        ret = func_00000648((u8 *)buf, len, iv, key);
+        if (ret != 0) {
+            goto end;
+        }
+        j = 0;
+        if (words != 0) {
+            do {
+                data[j] ^= buf[j];
+                j++;
+            } while (j < words);
+        }
+    }
+    ret = 0;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/memab", func_000008C4);
+#endif
 
 #if FW_VERSION < 352
 #if FW_VERSION < 104
