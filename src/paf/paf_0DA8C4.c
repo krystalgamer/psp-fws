@@ -430,7 +430,58 @@ void func_000DB45C(void *arg0, float *arg1, float *arg2, float *arg3) {
     *arg3 = M2C_FIELD(arg0, float *, 0x338);
 }
 
+#if FW_VERSION == 100
+extern "C" void sceGumLoadMatrix(const void *);
+extern "C" void func_00118A84(vec4 *, void *);
+struct Mat4_DB478 {
+    vec4 r0, r1, r2, r3;
+    Mat4_DB478() {}
+    Mat4_DB478(const vec4 &a, const vec4 &b, const vec4 &c, const vec4 &d) : r0(a), r1(b), r2(c), r3(d) {}
+};
+extern "C" Mat4_DB478 func_0011A00C(const Mat4_DB478 &);
+static inline vec4 neg_vec4_DB478(const vec4 &v) {
+    vec4 r;
+    func_00118A84(&r, (void *)&v);
+    return r;
+}
+struct Obj_DB478 {
+    u8 pad0[0x2A0];
+    vec4 v2A0, v2B0, v2C0, v2D0;
+    u8 pad2E0[0x70];
+    Mat4_DB478 view350;
+    Mat4_DB478 invView390;
+    Mat4_DB478 proj3D0;
+    s32 f410;
+    s32 f414;
+    s32 pad418, pad41C;
+    Obj_DAEA4 render420;
+    u8 pad45C[0x24];
+    u8 flag480;
+};
+extern "C" s32 func_000DB478(Obj_DB478 *self) {
+    s32 r = func_000DAEA4(&self->render420);
+    if (r != 1) return 0;
+    if (self->f410 == 0) {
+        sceGuDepthFunc(7);
+        ((void (*)(s32))sceGuEnable)(1);
+        self->flag480 = r;
+    } else {
+        sceGuDisable(1);
+    }
+    if (self->f414 == 0) return 0;
+    func_0011E438(0);
+    sceGumLoadMatrix(&self->proj3D0);
+    self->view350 = Mat4_DB478(neg_vec4_DB478(self->v2A0), self->v2B0, neg_vec4_DB478(self->v2C0), self->v2D0);
+    self->invView390 = func_0011A00C(self->view350);
+    func_0011E438(1);
+    sceGumLoadMatrix(&self->invView390);
+    func_0011E438(2);
+    func_0011D80C();
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB478);
+#endif
 
 #if FW_VERSION == 100
 struct Mat4_DB628 { float m[16]; };
@@ -3350,7 +3401,54 @@ s32 func_000E2B10(struct Unk_func_000E2B10_0 *arg0) {
     return arg0->unk330 == 0;
 }
 
+#if FW_VERSION == 100
+struct V4_890E8;
+extern "C" {
+extern V4_890E8 D_00139860;
+extern V4_890E8 D_00139880;
+extern V4_890E8 D_00139890;
+}
+struct Obj_E2B1C {
+    u8 pad0[0x330];
+    s32 mode330;
+    s32 cur334;
+    u8 pad338[0x50];
+    paf::PhWidget *w388;
+    paf::PhWidget *w38C;
+    paf::PhWidget *fields[4];
+};
+extern "C" s32 func_000E2B1C(s32 self_, s32 mode) {
+    Obj_E2B1C *self = (Obj_E2B1C *)self_;
+    vec4 pos;
+    switch (mode) {
+    case 1:
+        if (func_000E2B10((Unk_func_000E2B10_0 *)self) == 0) return -1;
+        func_000E2878(self);
+    case 2:
+        if (func_000E2B10((Unk_func_000E2B10_0 *)self) == 0) return -1;
+        self->mode330 = mode;
+        pos = self->w38C->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        self->w388->SetPos(pos);
+        self->w388->vfunc74(0x12, *(const vec4 *)&D_00139860);
+        self->w38C->SetFocus(0, false);
+        return self->cur334;
+    case 0:
+        if (func_000E2B10((Unk_func_000E2B10_0 *)self) != 0) return -1;
+        func_00088810(self);
+        self->mode330 = 0;
+        self->cur334 = 0;
+        pos = self->fields[0]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)) + *(const vec4 *)&D_00139890;
+        self->w388->SetPos(pos);
+        self->w388->vfunc74(0x12, *(const vec4 *)&D_00139880);
+        self->fields[self->cur334]->SetFocus(0, false);
+        return self->cur334;
+    default:
+        return -1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E2B1C);
+#endif
 
 void func_000E2D44(s32 arg0, void *arg1, s32 arg2) {
     if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
