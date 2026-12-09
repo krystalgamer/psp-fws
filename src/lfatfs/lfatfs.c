@@ -4712,7 +4712,53 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_000061A8);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern u8 D_0000D358[8];
+extern s32 D_0000D628;
+
+static inline void set_fat_time(u8 *p, s32 year, s32 mon, s32 day, s32 hour, s32 min, s32 sec, s32 msec) {
+    u16 y;
+    p[0] = msec;
+    p[1] = ((u32)sec < 60) ? sec : 0;
+    p[2] = ((u32)min < 60) ? min : 0;
+    p[3] = ((u32)hour < 24) ? hour : 0;
+    p[4] = ((u32)(day - 1) < 31) ? day : 1;
+    p[5] = ((u32)(mon - 1) < 12) ? mon : 1;
+    p += 6;
+    y = ((u32)(year - 1980) < 128) ? year : 1980;
+    p[0] = y;
+    p[1] = y >> 8;
+}
+
+u8 *func_000065DC(void) {
+    ScePspDateTime dt;
+    s32 ret;
+
+    ret = sceRtcGetCurrentClock(&dt, 0);
+    if (ret < 0) {
+        u16 y = 1980;
+        D_0000D358[0] = 0;
+        D_0000D358[1] = 0;
+        D_0000D358[2] = 0;
+        D_0000D358[3] = 0;
+        D_0000D358[4] = 1;
+        D_0000D358[5] = 1;
+        D_0000D358[6] = y;
+        D_0000D358[7] = y >> 8;
+        D_0000D628 = 0;
+    } else {
+        s32 year = dt.year;
+        if ((u32)(year - 1980) >= 128) {
+            year = 1980;
+        }
+        set_fat_time(D_0000D358, year, dt.month, dt.day, dt.hour, dt.minute, dt.second, 50);
+        D_0000D628 = 1;
+    }
+    return D_0000D358;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", func_000065DC);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00003674(UFatNode *node, s32 isDir);
