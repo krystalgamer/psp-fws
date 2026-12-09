@@ -15,7 +15,19 @@ extern "C" float sce_paf_private_sqrtf(float x) {
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_math", D_000DF730);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_math", func_000EFAF4);
+extern "C" float func_000EFAF4(float x) {
+    if (x <= 0.0f) {
+        return -2147483648.0f;
+    }
+    float t = (x - 1.0f) / (x + 1.0f);
+    float p = t;
+    float sum = t;
+    for (s32 i = 3; (float)i < x * 10.0f; i += 2) {
+        p = p * t * t;
+        sum += (1.0f / (float)i) * p;
+    }
+    return sum + sum;
+}
 
 extern "C" const Kf D_0010C8EC = {1.0f};
 
