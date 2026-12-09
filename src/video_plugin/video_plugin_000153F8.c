@@ -203,7 +203,35 @@ void func_000165A0(s32 arg0) {
     func_000165BC(arg0);
 }
 
+#if FW_VERSION == 100
+struct Wgt_165BC {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29();
+    virtual s32 SetStyle(s32, s32, bool);
+    virtual s32 SetStyle(s32, s32, s32);
+    virtual void v32();
+    virtual s32 SetStyle(s32, s32, const vec4&);
+};
+extern "C" const float D_000427A8;
+s32 func_000165BC(s32 arg0) {
+    Wgt_165BC *w = (Wgt_165BC *)arg0;
+    if (__builtin_expect(w != 0, 1)) {
+        w->SetStyle(2, 0xF, 0xFF);
+        float one = D_000427A8;
+        w->SetStyle(0xA, 0x25, vec4(one, one, one, one));
+        w->SetStyle(0xA, 0x26, vec4(one, one, one, one));
+        w->SetStyle(0xA, 0x2B, false);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000165BC);
+#endif
 
 void func_00016680(s32 arg0, void *arg1, M2C_UNK arg2) {
     if ((((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) || (D_00045B40 == 0)) {

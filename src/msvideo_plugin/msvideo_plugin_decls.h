@@ -5499,10 +5499,18 @@ void func_00000C38(s32 text, s32 flags, void (*cb)(void));
 #endif
 s32 func_00000CF4(void);
 s32 func_00000E24(void);
+#if FW_VERSION == 100
+void func_00000E5C(s32);
+#else
 void func_00000E5C(void);
+#endif
 void func_00000EC8(s32 arg0, s32 arg1, s32 arg2);
 void func_00000F8C(void);
+#if FW_VERSION == 100
+void func_00000FA8(s32);
+#else
 M2C_UNK func_00000FA8(...);
+#endif
 void func_0000106C(s32 arg0, void *arg1, M2C_UNK arg2);
 void func_000010C0(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_00001108(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
