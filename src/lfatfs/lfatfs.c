@@ -4834,7 +4834,74 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_000071FC);
 INCLUDE_ASM("nonmatchings/lfatfs", func_000074F8);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+static inline s32 ufat_lfn_checksum(const u8 *p) {
+    u32 chk = 0;
+    s32 i = 0;
+    while (i++ < 11) {
+        chk = (((chk << 7) | (chk >> 1)) + *p++) & 0xFF;
+    }
+    return chk;
+}
+
+s32 func_00006DFC(UFatNode *node) {
+    u8 ent[0x20];
+    u8 del = 0xE5;
+    UFatUnit *unit = node->unit;
+    s32 dirOff = *(s32 *)&node->pad44[4];
+    s32 dirClus = *(s32 *)&node->pad44[0];
+    u8 *p = ent;
+    s32 ret;
+    u8 chk;
+    s32 seq = 1;
+
+    ret = func_000033EC(unit, dirClus, dirOff, ent, 0x20);
+    if (ret < 0) {
+        return ret;
+    }
+    chk = ufat_lfn_checksum(ent);
+    ret = func_00005BE4(unit, dirClus, dirOff, &del, 1);
+    if (ret < 0) {
+        return ret;
+    }
+loop:
+    dirOff -= 0x20;
+    if (dirOff < 0) {
+        if (dirClus == 0) {
+            return 0;
+        }
+        if (dirClus == *(s32 *)&node->pad44[8]) {
+            return 0x80010005;
+        }
+        dirClus = *(s32 *)&node->pad44[8];
+        dirOff = unit->clusterSize - 0x20;
+    }
+    if (dirClus == 0 && dirOff < 0x40) {
+        return 0;
+    }
+    ret = func_000033EC(unit, dirClus, dirOff, p, 0x20);
+    if (ret < 0) {
+        return ret;
+    }
+    if (p[11] != 0x0F) {
+        return 0;
+    }
+    if ((p[0] & 0x3F) != seq++) {
+        return 0;
+    }
+    if (p[13] != chk) {
+        return 0;
+    }
+    ret = func_00005BE4(unit, dirClus, dirOff, &del, 1);
+    if (ret < 0) {
+        return ret;
+    }
+    if (!(p[0] & 0x40)) {
+        goto loop;
+    }
+    return 0;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00006DFC);
 #endif
 
