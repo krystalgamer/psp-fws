@@ -399,12 +399,14 @@ typedef struct {
     u32 releaseCount; /* 0x28 */
 } SceKernelThreadRunStatus;
 
+typedef s32 (*SceKernelThreadEntry)(SceSize args, void *argp);
+
 typedef struct {
     SceSize size;
     char name[32]; /* 0x04 */
     u32 attr; /* 0x24 */
     s32 status; /* 0x28 */
-    void *entry; /* 0x2C */
+    SceKernelThreadEntry entry; /* 0x2C */
     void *stack; /* 0x30 */
     s32 stackSize; /* 0x34 */
     void *gpReg; /* 0x38 */
