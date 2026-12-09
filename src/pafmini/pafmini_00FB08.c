@@ -1144,7 +1144,36 @@ s32 *func_00012108(void) {
     return &D_000FDBFC;
 }
 
+#if FW_VERSION == 100
+struct Lock_12114 {
+    s32 s;
+    Lock_12114() { s = sceKernelSuspendDispatchThread(); }
+    ~Lock_12114() { sceKernelResumeDispatchThread(s); }
+};
+struct Obj_12114 {
+    u8 pad00[0x1C];
+    s32 f1C;
+    u8 pad20[4];
+    s32 f24;
+};
+extern "C" s32 func_00031DD0(const PSJSValue *, const u16 *);
+extern "C" int func_00012114(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+    Obj_12114 *obj = (Obj_12114 *)self.GetObject();
+    if (argc > 0 && argv[0].impl != 0 && argv[0].impl->type == 9 && func_00031DD0(&argv[0], (const u16 *)&D_000FDF38) != 0) {
+        Obj_12114 *argObj = (Obj_12114 *)argv[0].GetObject();
+        s32 key = argObj->f1C;
+        Lock_12114 lk;
+        s32 w = *func_0000ED54(key);
+        if (w == 0) goto done;
+        func_00005D80(obj->f1C, w, obj->f24);
+    done:;
+    }
+    ret = self;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00012114);
+#endif
 
 Class_000FDC88::Class_000FDC88(char *c, int x) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
     unk20 = x;

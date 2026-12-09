@@ -1139,7 +1139,36 @@ M2C_UNK *func_00012E8C(void) {
     return &D_0016F0A4;
 }
 
+#if FW_VERSION == 100
+struct Lock_12E98 {
+    s32 s;
+    Lock_12E98() { s = sceKernelSuspendDispatchThread(); }
+    ~Lock_12E98() { sceKernelResumeDispatchThread(s); }
+};
+struct Obj_12E98 {
+    u8 pad00[0x1C];
+    s32 f1C;
+    u8 pad20[4];
+    s32 f24;
+};
+extern "C" s32 func_000324B4(const PSJSValue *, const u16 *);
+extern "C" int func_00012E98(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+    Obj_12E98 *obj = (Obj_12E98 *)self.GetObject();
+    if (argc > 0 && argv[0].impl != 0 && argv[0].impl->type == 9 && func_000324B4(&argv[0], (const u16 *)&D_0016F3E8) != 0) {
+        Obj_12E98 *argObj = (Obj_12E98 *)argv[0].GetObject();
+        s32 key = argObj->f1C;
+        Lock_12E98 lk;
+        s32 w = *func_0003F340(key);
+        if (w == 0) goto done;
+        func_00005AF8(obj->f1C, w, obj->f24);
+    done:;
+    }
+    ret = self;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00012E98);
+#endif
 
 Class_0016F138::Class_0016F138(char *c, int x) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
     unk20 = x;
