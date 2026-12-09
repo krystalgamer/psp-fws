@@ -335,7 +335,56 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00063EF4);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00063F38);
 
 
+#if FW_VERSION == 100
+struct KO1F9F8 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    u32 flags;
+    paf::PhWidget *w;
+};
+struct K1F9F8 {
+    float v;
+    s32 pad[3];
+};
+extern "C" const K1F9F8 D_000481C0 = {500.0f, {0, 0, 0}};
+
+extern "C" s32 func_0001F9F8(KO1F9F8 *self, paf::PhEvent *ev) {
+    s32 r = 1;
+    s32 ret = 0;
+    u32 k = ev->unk8;
+    if (!((k >> 8) & 0x80)) {
+        u32 f = self->flags;
+        ret = 1;
+        if (!(f & 0xF)) {
+            switch (k & 0xFF) {
+            case 0x50:
+                self->v2();
+                break;
+            case 0x51:
+                self->v3();
+                break;
+            case 0x52:
+                self->flags = f | 1;
+                if (self->w != 0) self->w->SetTimeout(0x300000A, D_000481C0.v, func_00019E38, self);
+                break;
+            case 0x53:
+                self->flags = f | 4;
+                if (self->w != 0) self->w->SetTimeout(0x300000B, D_000481C0.v, func_00019E38, self);
+                break;
+            default:
+                r = 0;
+                break;
+            }
+            ret = r;
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001F9F8);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001FB04);
 

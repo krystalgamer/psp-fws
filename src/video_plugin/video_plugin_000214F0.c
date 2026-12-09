@@ -1787,7 +1787,34 @@ extern "C" void func_00021694(u8 *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021694);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_00021748(void *arg0_, s32 arg1) {
+    u8 *arg0 = (u8 *)arg0_;
+    s32 temp_v0;
+    s32 var_s1;
+    u8 *var_s0;
+
+    *(void **) arg0 = &D_00043748;
+    var_s1 = 2;
+    var_s0 = arg0 + 0x18;
+    new ((void *) (arg0 + 0x10)) Class_00044158((const char *) &D_00043658);
+    do {
+        var_s1 -= 1;
+        func_00025FC8(var_s0);
+        var_s0 += 0x40;
+    } while (var_s1 != -1);
+    *(s32 *) (arg0 + 8) = 0;
+    temp_v0 = func_00021A54(arg0, arg1);
+    *(s32 *) (arg0 + 4) = temp_v0;
+    if (temp_v0 == 0) {
+        func_00021A90((s32 *) arg0);
+        func_00021BC0(arg0, 0);
+        *(s32 *) (arg0 + 4) = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021748);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
