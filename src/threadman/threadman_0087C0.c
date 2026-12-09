@@ -3028,7 +3028,53 @@ s32 sceKernelReferThreadRunStatus(SceUID thid, SceKernelThreadRunStatus *status)
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/threadman_0087C0", func_00012F3C);
+void func_00012F3C(SceSysmemUidCB *uid, SceKernelThreadKInfo *info)
+{
+    SceThread *th = UID_CB_TO_DATA(uid, g_threadmanInfo.uidThreadType, SceThread);
+
+    memset((s32)info, 0, sizeof(SceKernelThreadKInfo));
+    info->size = sizeof(SceKernelThreadKInfo);
+    if (uid->name != NULL) {
+        strncpy(info->name, uid->name, 31);
+    }
+    info->attr = th->attr;
+    info->status = th->status;
+    info->entry = th->entry;
+    info->stack = th->stack;
+    info->stackSize = th->stackSize;
+    info->kStack = th->kStack;
+    info->kStackSize = th->kStackSize;
+    info->gpReg = (void *)th->gpReg;
+    info->argSize = th->argSize;
+    info->argp = th->argp;
+    info->initPriority = th->initPriority;
+    info->currentPriority = th->currentPriority;
+    if (info->status == 4 || info->status == 12) {
+        info->waitType = th->waitType;
+        if (th->waitObj != NULL) {
+            info->waitId = th->waitObj->uid;
+        } else {
+            info->waitId = 0;
+        }
+    }
+    info->wakeupCount = th->wakeupCount;
+    func_000126C4(th, &info->runClocks);
+    info->intrPreemptCount = th->intrPreemptCount;
+    info->threadPreemptCount = th->threadPreemptCount;
+    info->releaseCount = th->releaseCount;
+    info->context = th->context;
+    info->vfpuContext = th->vfpuContext;
+    if (th->vfpuContext != NULL && g_threadmanInfo.vfpuContext == th->vfpuContext) {
+        func_00000A74(th->vfpuContext);
+        g_threadmanInfo.vfpuContext = NULL;
+    }
+    if (th->unk100 == NULL) {
+        info->syscallRa = NULL;
+    } else {
+        info->syscallRa = th->unk100->ra;
+    }
+    info->profiler = th->profiler;
+}
 
 s32 sceKernelReferThreadDebugStatus(SceUID thid, SceSize *info)
 {
@@ -3069,7 +3115,7 @@ s32 sceKernelReferThreadDebugStatus(SceUID thid, SceSize *info)
     if (g_threadmanInfo.logHandler != NULL)
         g_threadmanInfo.logHandler(0x24, ra, 2, thid, info);
     tmp = (SceSize *)g_threadmanInfo.tmpInfo.buf;
-    func_00012F3C(uid, tmp);
+    func_00012F3C(uid, (SceKernelThreadKInfo *)tmp);
     size = *info;
     if (*tmp < size)
         size = *tmp;
