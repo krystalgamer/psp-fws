@@ -27,7 +27,7 @@ s32 func_00042288(s32 arg0, s32 *arg1) {
 
 extern void (*D_000630D8)(s32, s32);
 extern s32 D_00061C68;
-extern "C" void func_0002D9D0(void *, void *, s32, s32);
+extern "C" s32 func_0002D9D0(void *, void *, s32, s32);
 extern "C" void func_000422C8(s32 p) {
     MusicWorkerLoop *arg0 = (MusicWorkerLoop *)p;
     func_0002DC5C(arg0->unkC);
@@ -129,7 +129,57 @@ void func_000426D8(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00042204", func_00042758);
 
+#if FW_VERSION == 100
+struct Deletable_42858 {
+    virtual ~Deletable_42858();
+};
+
+extern Deletable_42858 *D_000630F8;
+extern "C" {
+s32 func_00053380(s32);
+s32 func_00043470(void *, void **);
+}
+
+extern "C" s32 func_00042858(void) {
+    if (D_000630D0 == 0) {
+        return 0x961D;
+    }
+    s32 *obj = func_0004312C();
+    if (obj == 0) {
+        return 0x9624;
+    }
+    func_0002DC5C((volatile s32 *)&D_000630E4);
+    func_00053380(D_000630D0);
+    func_0002D9D0(&D_000630EC, &D_000630E4, D_00061C70, 0);
+    switch ((u32)D_00061C64) {
+        case 0:
+        case 0x21:
+            break;
+        case 4:
+            return 0x9624;
+        case 0x11:
+            return 0x9617;
+        case 0x51:
+        case 0x61:
+            return 0x9620;
+        case 0xF1:
+        default:
+            return 0x8300;
+    }
+    func_0002DC98((s32)&D_000630E4);
+    if (func_00043470(obj, (void **)D_000630D0) != 0) {
+        return 0x8300;
+    }
+    if (D_000630F8 != 0) {
+        delete D_000630F8;
+        D_000630F8 = 0;
+    }
+    D_000630D0 = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00042204", func_00042858);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_00042204", func_000429A8);
 
