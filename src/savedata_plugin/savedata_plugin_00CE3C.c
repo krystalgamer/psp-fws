@@ -988,7 +988,72 @@ s32 func_0000A708(void *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+struct DirEnt_A724 {
+    char name[0x30];
+    const char *origName;
+};
+struct Obj_A724 {
+    u8 pad0[5];
+    bool b5;
+    u8 pad6[2];
+    s32 f8;
+    DirEnt_A724 *fC;
+    DirEnt_A724 *f10;
+};
+extern "C" s32 sce_paf_private_strncmp(const char *, const char *, s32);
+
+extern "C" s32 func_0000A724(s32 arg0, void *arg1, s32 arg2) {
+    Obj_A724 *self = (Obj_A724 *)arg0;
+    const char *dir = (const char *)arg1;
+    const char (*names)[0x14] = (const char (*)[0x14])arg2;
+    s32 count = 0;
+    s32 matched;
+    s32 i;
+    for (i = 0; i < 0x400; i++) {
+        if (names[i][0] == 0) break;
+        count++;
+    }
+    DirEnt_A724 *dirBuf = new DirEnt_A724[0x800];
+    if (dirBuf == 0) return -0x64;
+    s32 r = func_00014900((u8 *)dirBuf, 0x800, 0);
+    if (r < 0) {
+        delete[] dirBuf;
+        return r;
+    }
+    s32 nDir = r;
+    self->fC = new DirEnt_A724[count];
+    if (self->fC == 0) {
+        delete[] dirBuf;
+        return -0x64;
+    }
+    matched = 0;
+    for (i = 0; i < count; i++) {
+        char full[0x20];
+        r = func_00014D5C((s32)dir, (s32)names[i], (s32)full, 0x20);
+        if (r < 0) {
+            if (dirBuf != 0) delete[] dirBuf;
+            return r;
+        }
+        for (s32 j = 0; j < nDir; j++) {
+            if (dirBuf[j].name[0] == full[0]) {
+                s32 len1 = sce_paf_private_strlen((s32)dirBuf[j].name);
+                s32 len2 = sce_paf_private_strlen((s32)full);
+                if (len1 == len2 && sce_paf_private_strncmp(dirBuf[j].name, full, len1) == 0) {
+                    sce_paf_private_memcpy(&self->fC[matched], &dirBuf[j], sizeof(DirEnt_A724));
+                    self->fC[matched].origName = names[i];
+                    matched++;
+                }
+            }
+        }
+    }
+    if (dirBuf != 0) delete[] dirBuf;
+    self->b5 = true;
+    self->f10 = self->fC;
+    self->f8 = matched;
+    return matched;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A724);
 #endif
 
