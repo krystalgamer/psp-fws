@@ -356,6 +356,7 @@ extern char D_00009250[];
 extern char D_00009264[];
 extern char D_00009270[];
 extern char D_00009284[];
+extern const u16 D_0000931C[];
 extern const u16 D_00009398[];
 extern const u16 D_00009414[];
 extern const u16 D_00009588[];

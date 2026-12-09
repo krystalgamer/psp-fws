@@ -419,7 +419,73 @@ s32 func_000031EC(SceMSstorDev *dev, s32 *blk, s32 seg) {
     return -13;
 }
 
+#if FW_VERSION == 100
+s32 func_000032A4(SceMSstorDev *dev) {
+    u8 extra[16];
+    u16 segEnd;
+    u16 logBlk;
+    s32 seg;
+    s32 nSegs;
+    u16 *l2p;
+    s32 minFree;
+
+    nSegs = (u32)((((u8 *)dev)[0x4404] << 8) | ((u8 *)dev)[0x4405]) >> 9;
+    l2p = dev->l2p;
+    segEnd = 0x1EE;
+    logBlk = 0;
+    seg = 0;
+    while (seg < nSegs) {
+        u16 *freeBlk = dev->freeBlk[seg];
+        u16 *freePtr = (u16 *)(*(u8 **)((u8 *)dev + 0x4E78) + (seg << 10));
+        s32 freeCnt = dev->freeCount[seg];
+
+        while (logBlk < segEnd) {
+            if (l2p[logBlk] == 0xFFFF) {
+                minFree = (nSegs - 1 == seg);
+                extra[1] = 0xFF;
+                extra[2] = logBlk >> 8;
+                extra[3] = logBlk;
+                while (freeCnt > minFree) {
+                    u16 phys;
+                    s32 ret;
+                    extra[0] = 0xFF;
+                    freeCnt--;
+                    phys = *freePtr;
+                    dev->freeCount[seg] = freeCnt;
+                    ret = func_0000413C(dev, phys, 0, extra);
+                    freePtr++;
+                    if (ret != 0) {
+                        if (ret != -10) {
+                            return ret;
+                        }
+                        continue;
+                    }
+                    l2p[logBlk] = phys;
+                    break;
+                }
+                if (l2p[logBlk] == 0xFFFF) {
+                    dev->writable = 0;
+                }
+            }
+            logBlk++;
+        }
+        segEnd += 0x1F0;
+        func_0000432C((u8 *)freeBlk, (u8 *)freePtr, freeCnt << 1);
+        seg++;
+    }
+    for (seg = 0; seg < nSegs - 1; seg++) {
+        if (dev->freeCount[seg] == 0) {
+            dev->writable = 0;
+        }
+    }
+    if (dev->freeCount[seg] == 1) {
+        dev->writable = 0;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_000032A4);
+#endif
 
 s32 func_000034CC(void *arg0, s32 arg1, s32 *arg2) {
     s32 temp_a1;
@@ -624,7 +690,59 @@ s32 func_00003BD4(SceMSstorDev *dev, s32 a1, s32 a2, s32 a3) {
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00003BD4);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00003CA4(SceMSstorDev *dev, u32 lba, s32 count, u8 *buf) {
+    u8 extraBuf[128];
+    s32 physBlk;
+    u32 pagesPerBlock;
+    u16 logBlk;
+    s32 page;
+
+    pagesPerBlock = ((((u8 *)dev)[0x4402] << 8) | ((u8 *)dev)[0x4403]) << 1;
+    logBlk = lba / pagesPerBlock;
+    page = lba % pagesPerBlock;
+    while (count != 0) {
+        s32 endPage;
+        s32 ret;
+        u8 *extra;
+        u8 n;
+
+        if ((s32)(page + count) > (s32)pagesPerBlock) {
+            endPage = pagesPerBlock - 1;
+        } else {
+            endPage = page + count - 1;
+        }
+        ret = func_000034CC(dev, logBlk, &physBlk);
+        extra = extraBuf;
+        if (ret != 0) {
+            return ret;
+        }
+        ret = func_000086F4(dev, physBlk, page, endPage, buf, extraBuf);
+        if (ret != 0) {
+            if (ret != -7) {
+                return ret;
+            }
+            return -1;
+        }
+        for (n = 0; page <= endPage; page++, n++) {
+            if ((extra[0] & 0x60) != 0x60) {
+                return -1;
+            }
+            if ((extra[1] & 0x30) != 0x30) {
+                func_00004300(buf, 0, 0x200);
+            }
+            extra += 4;
+            buf += 0x200;
+        }
+        count -= n;
+        logBlk++;
+        page = 0;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00003CA4);
+#endif
 
 s32 func_00003E20(SceMSstorDev *dev) {
     s32 ret;
@@ -658,7 +776,105 @@ void func_00003EA8(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 func_00004360(SceMSstorDev *dev, s32 srcBlock, s32 dstBlock, s32 startPage, s32 endPage, u8 *extra);
+
+s32 func_00003EC8(SceMSstorDev *dev, u16 logBlock, s32 startPage, s32 endPage, u8 *buf) {
+    u8 extra[16];
+    s32 oldPhys;
+    s32 newPhys;
+    s32 bad = 0;
+    s32 seg;
+    s32 lastPage;
+    u8 *writeBuf;
+    s32 ret;
+    s32 r;
+
+    ret = func_000034CC(dev, logBlock, &oldPhys);
+    if (ret != 0) {
+        return ret;
+    }
+    lastPage = (((((u8 *)dev)[0x4402] << 8) | ((u8 *)dev)[0x4403]) << 1) - 1;
+    extra[0] = 0xEF;
+    ret = func_0000366C(dev, oldPhys, 0, extra);
+    if (ret != 0) {
+        return ret;
+    }
+    seg = 0;
+    {
+        s32 tmp = logBlock - 0x1ED;
+        while (tmp > 0) {
+            tmp -= 0x1F0;
+            seg++;
+        }
+    }
+    extra[0] = 0xFF;
+    extra[1] = 0xFF;
+    extra[2] = logBlock >> 8;
+    extra[3] = logBlock;
+    while ((r = func_000031EC(dev, &newPhys, seg)) == 0) {
+        if (startPage > 0) {
+            ret = func_00004360(dev, oldPhys, newPhys, 0, startPage - 1, extra);
+            if (ret != 0) {
+                if (ret == -7) {
+                    bad = 1;
+                } else if (ret == -10) {
+                    continue;
+                } else {
+                    return ret;
+                }
+            }
+        }
+        if (buf == NULL) {
+            writeBuf = *(u8 **)((u8 *)dev + 0x4E78);
+            func_00004300(writeBuf, 0xFF, ((endPage - startPage) << 9) + 0x200);
+        } else {
+            writeBuf = buf;
+        }
+        ret = func_00008A54(dev, newPhys, startPage, endPage, (s32)writeBuf, (s32)extra);
+        if (ret != 0) {
+            if (ret == -10) {
+                continue;
+            }
+            return ret;
+        }
+        if (lastPage != endPage) {
+            ret = func_00004360(dev, oldPhys, newPhys, endPage + 1, lastPage, extra);
+            if (ret != 0) {
+                if (ret != -7) {
+                    if (ret == -10) {
+                        continue;
+                    }
+                    return ret;
+                }
+                bad = 1;
+            }
+        }
+        dev->l2p[logBlock] = newPhys;
+        if (!bad) {
+            ret = ((s32 (*)(SceMSstorDev *, s32))func_0000299C)(dev, oldPhys);
+            if (ret != 0) {
+                if (ret != -11) {
+                    return ret;
+                }
+                goto done;
+            }
+            dev->freeBlk[0][dev->freeCount[seg]++ + (seg << 4)] = oldPhys;
+        } else {
+            extra[0] = 0x7F;
+            ret = func_0000366C(dev, oldPhys, 0, extra);
+            if (ret != 0) {
+                return ret;
+            }
+        }
+    done:
+        return 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00003EC8);
+#endif
 
 s32 func_0000413C(SceMSstorDev *dev, s32 block, s32 page, u8 *extra) {
     s32 ret;
@@ -728,7 +944,127 @@ void func_0000432C(u8 *dst, const u8 *src, s32 n) {
     }
 }
 
+#if FW_VERSION == 100
+s32 func_000047C8(SceMSstorDev *dev, void *buf);
+s32 func_000048D4(SceMSstorDev *dev, void *buf);
+
+s32 func_00004360(SceMSstorDev *dev, s32 srcBlock, s32 dstBlock, s32 startPage, s32 endPage, u8 *extra) {
+    u8 rdExtra[16];
+    u8 wrExtra[16];
+    u8 status;
+    s32 page;
+    u32 errMask;
+    s32 ret;
+    u8 *pageBuf;
+
+    if (srcBlock == dstBlock) {
+        return 0;
+    }
+    if (startPage < 0) {
+        return -1;
+    }
+    if (endPage < startPage) {
+        return -1;
+    }
+    wrExtra[0] = 0xF8;
+    pageBuf = (u8 *)dev + 0x4660;
+    wrExtra[1] = 0xFF;
+    wrExtra[2] = extra[2];
+    wrExtra[3] = extra[3];
+    errMask = 0;
+    page = startPage;
+    do {
+        s32 ok = 3;
+        s32 r;
+        ret = func_000008F0(dev, srcBlock, page, 0x20, NULL, 0);
+        if (ret != 0) {
+            return ret;
+        }
+        r = func_000008B8(dev, 0xAA, 5);
+        ret = func_0000083C(dev, 0x16, 4, rdExtra);
+        if (ret != 0) {
+            return ret;
+        }
+        if (r != 0) {
+            if (r != -6) {
+                return r;
+            }
+            ret = func_0000083C(dev, 3, 1, &status);
+            if (ret != 0) {
+                return ret;
+            }
+            if (status & 0x15) {
+                errMask |= 1 << page;
+                ok = 0;
+            }
+            ret = func_000047C8(dev, pageBuf);
+            if (ret != 0) {
+                return ret;
+            }
+            ret = func_000048D4(dev, pageBuf);
+            if (ret != 0) {
+                return ret;
+            }
+        }
+        if ((rdExtra[0] & 0x60) != 0x60) {
+            if ((rdExtra[0] & 0x60) != 0) {
+                errMask |= 1 << page;
+            }
+            ok = 0;
+        }
+        if (ok != 0) {
+            wrExtra[0] |= 0x60;
+        } else {
+            wrExtra[0] &= 0x9F;
+        }
+        if ((rdExtra[1] & 0x30) != 0x30) {
+            ret = func_000026A8(dev);
+            if (ret != 0) {
+                return ret;
+            }
+            return -1;
+        }
+        ret = func_000008F0(dev, dstBlock, page, 0x20, wrExtra, 1);
+        if (ret != 0) {
+            return ret;
+        }
+        ret = func_000008B8(dev, 0x55, 10);
+        if (ret != 0) {
+            if (ret != -6) {
+                if (ret != -5) {
+                    return ret;
+                }
+                ret = func_000026A8(dev);
+                if (ret != 0) {
+                    return ret;
+                }
+                return -5;
+            }
+            wrExtra[0] = 0x7F;
+            ret = func_0000366C(dev, dstBlock, 0, wrExtra);
+            if (ret != 0) {
+                return ret;
+            }
+            return -10;
+        }
+    } while (page++ < endPage);
+    if (errMask == 0) {
+        return 0;
+    }
+    rdExtra[0] = 0xBF;
+    for (page = startPage; page <= endPage; page++) {
+        if (errMask & (1 << page)) {
+            ret = func_0000366C(dev, srcBlock, page, rdExtra);
+            if (ret != 0) {
+                return ret;
+            }
+        }
+    }
+    return -7;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00004360);
+#endif
 
 s32 func_00004664(SceMSstorDev *dev) {
     SceUID fpl;
@@ -1834,7 +2170,21 @@ INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00005ED0);
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00006758);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00006A68(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, SceSize outlen) {
+    SceMSstorDev *dev = ((SceMSstorIoCtx *)iob->i_private)->dev;
+
+    if (dev->mediaType2 & 0x40) {
+        return 0x80220183;
+    }
+    if (in == NULL || inlen < 0x20) {
+        return 0x80220183;
+    }
+    return func_00007850(((s32 (*)(SceMSstorDev *, s32))func_0000299C)(dev, *(s32 *)in));
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00006A68);
+#endif
 
 s32 func_00006AC8(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, SceSize outlen) {
     SceMSstorDev *dev;

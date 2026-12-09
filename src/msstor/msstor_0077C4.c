@@ -87,7 +87,68 @@ s32 sceMSstorRegisterCLDMSelf(char *path) {
     return sceMScmRegisterCLDM(&D_00009A28);
 }
 
+#if FW_VERSION == 100
+s32 func_00007928(SceMSstorDev *dev, u32 lba, s32 count, void *buf) {
+    s32 state;
+    s32 ret;
+    s32 retry = 2;
+
+    if (count <= 0) {
+        return -1;
+    }
+    do {
+        sceMScmClearALEvents(dev->hc);
+        ret = sceMScmIconLoadUcode(dev->hc, 0, D_0000931C, 0x3D);
+        if (ret < 0) {
+            return -1;
+        }
+        {
+            u8 *reg = *(u8 **)dev->hc;
+            *(volatile u16 *)(reg + 0x10) = count;
+            *(volatile u16 *)(reg + 0x00) = 0xE0;
+            __asm__ volatile("sync");
+            *(volatile u8 *)(reg + 0x24) = 0x24;
+        }
+        *(volatile u8 *)(*(u8 **)dev->hc + 0x24) = count >> 8;
+        *(volatile u8 *)(*(u8 **)dev->hc + 0x24) = count;
+        *(volatile u8 *)(*(u8 **)dev->hc + 0x24) = lba >> 24;
+        *(volatile u8 *)(*(u8 **)dev->hc + 0x24) = lba >> 16;
+        *(volatile u8 *)(*(u8 **)dev->hc + 0x24) = lba >> 8;
+        *(volatile u8 *)(*(u8 **)dev->hc + 0x24) = lba;
+        __asm__ volatile("sync");
+        ret = sceMScmStartReadDataDMA(dev->hc, 0, 0, buf, count << 9, 2, 4, (count << 10) + 0x1F3C6B);
+        if (ret >= 0) {
+            ret = sceMScmIconStartUcode(dev->hc, 0, 1000000);
+            if (ret < 0) {
+                sceMScmWaitAndEndDMA(dev->hc, 2, 1);
+            } else {
+                ret = func_000019C8(dev, 5000, 4);
+                if (ret == -13) {
+                    dev->writable = 0;
+                }
+                if (ret >= -4 && ret <= -2) {
+                    sceMScmWaitAndEndDMA(dev->hc, 2, 1);
+                } else {
+                    ret = sceMScmWaitAndEndDMA(dev->hc, 2, 0);
+                    if (ret >= 0) {
+                        break;
+                    }
+                }
+            }
+        }
+        sceMScmGetSlotState(dev->hc, &state);
+        if (state == 2) {
+            break;
+        }
+        sceMScmResetHC(dev->hc, 2);
+        sceMScmResetHC(dev->hc, 4);
+        func_00006CD8(dev, 150000, 0);
+    } while (--retry != -1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0077C4", func_00007928);
+#endif
 
 s32 func_00007B38(SceMSstorDev *dev, s32 lba, s32 count, void *buf) {
     SceMScmHCReg *reg;
