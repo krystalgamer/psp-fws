@@ -492,7 +492,7 @@ INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00007428);
 #if FW_VERSION == 100
 extern s32 D_0001546C;
 extern UFatUnit *D_00015470;
-extern void *D_00015480;
+extern UFatBuf *D_00015480;
 
 s32 func_00007D00(SceIoIob *iob) {
     u32 oldK1 = shiftK1Noreorder();
@@ -1577,7 +1577,118 @@ s32 func_0000A7A8(UFatUnit *unit, const void *buf, s32 sector, s32 count) {
     return ret;
 }
 
+#if FW_VERSION == 100
+extern UFatBuf *D_00015484;
+extern UFatBuf *D_0001548C;
+
+static inline void buf_move_to_head(UFatBuf *b) {
+    if (b->prev != NULL) {
+        UFatBuf *next = b->next;
+        if (next != NULL) {
+            next->prev = b->prev;
+        } else {
+            D_00015484 = b->prev;
+        }
+        b->prev->next = next;
+        D_00015480->prev = b;
+        b->prev = NULL;
+        b->next = D_00015480;
+        D_00015480 = b;
+    }
+}
+
+s32 func_0000A894(UFatBuf **out, UFatUnit *unit, s32 sector, s32 readFlag) {
+    UFatBuf *b;
+    UFatBuf *p;
+    s32 shift;
+    s32 n;
+    s32 i;
+    s32 ret = 0;
+
+    for (b = D_00015480; b != NULL; b = b->next) {
+        if (b->unit == unit && b->sector == sector) {
+            if (out != NULL) {
+                *out = b;
+            }
+            buf_move_to_head(b);
+            return 0;
+        }
+    }
+    b = D_00015484;
+    if (b == NULL) {
+        return 0x80010005;
+    }
+    shift = 9 - unit->devShift;
+    if (shift >= 0) {
+        if (b->flags & 1) {
+            return 0x8001000B;
+        }
+        b->sector = -1;
+        b->flags |= 1;
+        if (readFlag != 0) {
+            ret = func_0000A6B0(unit, b->data, sector << shift, 1 << shift);
+            if (ret < 0) {
+                b->flags &= ~1;
+                return ret;
+            }
+        }
+        b->unit = unit;
+        b->sector = sector;
+        b->flags &= ~1;
+        if (out != NULL) {
+            *out = b;
+        }
+        buf_move_to_head(b);
+        return 0;
+    } else {
+        shift = -shift;
+        n = 1 << shift;
+        while (b != NULL) {
+            for (i = 0, p = b; i < n && p < D_0001548C; i++, p++) {
+                if (b->flags & 1) {
+                    return 0x8001000B;
+                }
+            }
+            if (i >= n) {
+                goto found;
+            }
+            b = b->prev;
+        }
+        return 0x80010005;
+    found:
+        for (i = 0, p = b; i < n; i++, p++) {
+            p->sector = -1;
+            p->flags |= 1;
+        }
+        if (readFlag != 0) {
+            s32 devSec = sector >> shift;
+            Kprintf("lfatfs.c:%s:->disk_read-2(%d)\n", "buf_lookup", devSec);
+            ret = func_0000A6B0(unit, b->data, devSec, 1);
+            if (ret < 0) {
+                goto unlock;
+            }
+        }
+        for (i = 0, p = b; i < n; i++, p++) {
+            s32 s = (sector & (-1 << shift)) + i;
+            UFatBuf **dst;
+            p->unit = unit;
+            p->sector = s;
+            dst = (s == sector) ? out : NULL;
+            if (dst != NULL) {
+                *dst = p;
+            }
+            buf_move_to_head(p);
+        }
+    unlock:
+        for (i = 0, p = b; i < n; i++, p++) {
+            p->flags &= ~1;
+        }
+        return ret;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000A894);
+#endif
 
 #if FW_VERSION == 100
 s32 func_000084F8(UFatUnit *unit, s32 offset, const void *buf, s32 size);

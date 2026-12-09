@@ -88,9 +88,13 @@ typedef struct {
 } SceNandSpare;
 
 typedef struct UFatBuf UFatBuf;
-/* sector buffer cache entry (buf_lookup), size unknown */
+/* sector buffer cache entry (buf_lookup), 0x18 bytes */
 struct UFatBuf {
-    u8 pad0[0x14];
+    struct UFatBuf *next; /* 0x0 */
+    struct UFatBuf *prev; /* 0x4 */
+    struct UFatUnit *unit; /* 0x8 */
+    s32 flags; /* 0xC */
+    s32 sector; /* 0x10 */
     u8 *data; /* 0x14 */
 };
 
