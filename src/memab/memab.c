@@ -342,7 +342,87 @@ INCLUDE_ASM("nonmatchings/memab", sceAdhocBBAuth2);
 
 INCLUDE_ASM("nonmatchings/memab", sceAdhocBBAuth3);
 
+#if FW_VERSION == 100
+int sceAdhocBBAuth4(u8 *in_out_plain, const u8 *in_enc, u8 *out_enc) {
+    u8 seq_bytes[0x08];
+    u8 mac_hdr[0x20];
+    u8 sess_key_copy[0x20];
+    u64 ctr = 0;
+    u64 min_ctr = 0;
+    int ret = -0x109;
+
+    if (sceKernelWaitSema(D_000028E0, 1, 0) != 0) {
+        goto end;
+    }
+    if (D_00002880 == 0) {
+        ret = -0x200;
+        goto end;
+    }
+    ret = func_000005F8((KirkHeader *)D_00002B80, 2, (u8 *)in_enc, 0x100);
+    if (ret != 0) {
+        goto end;
+    }
+    ret = func_000000E4(D_00002A00, D_00002874 + 0x10, 0x60, 0, 0, 0, 0);
+    if (ret != 0) {
+        goto end;
+    }
+    if (func_000001C4(D_00002AC0, in_out_plain, D_00002870, D_00002874 + 0x70) != 0) {
+        ret = -0x307;
+        goto end;
+    }
+    MEMCMP(ret, in_out_plain + 0x28, D_00002874 + 0x38, 0x28);
+    if (ret != 0) {
+        ret = -0x30D;
+        goto end;
+    }
+    MEMCMP(ret, in_out_plain + 0x50, D_00002874 + 0x10, 0x28);
+    if (ret != 0) {
+        ret = -0x308;
+        goto end;
+    }
+    MEMCMP(ret, in_out_plain + 0x78, D_00002874 + 0x60, 0x10);
+    if (ret != 0) {
+        ret = -0x30E;
+        goto end;
+    }
+    ret = func_000000E4(D_00002A00, in_out_plain + 0x88, 0x14, D_00002874 + 0x10, 0x60, 0, 0);
+    if (ret != 0) {
+        goto end;
+    }
+    MEMCMP(ret, D_00002870, D_00002874 + 0x98, 0x14);
+    if (ret != 0) {
+        ret = -0x309;
+        goto end;
+    }
+    func_00000000(in_out_plain, in_out_plain + 0x88, 0x14, D_00002874 + 0xAC, 0x20, D_00002874 + 0xCC, 0x08, 0, 0);
+    ret = func_000008C4((u32 *)D_00002874, (u32 *)(in_out_plain + 0x14), 0x20, &ctr, &min_ctr, in_out_plain, D_00002874 + 0xD4, 1, 0);
+    if (ret != 0) {
+        goto end;
+    }
+    ctr = 0;
+    MEMCPY(sess_key_copy, D_000028C0, 0x20);
+    ret = func_00000708(D_00002874, sess_key_copy, 0x20, &ctr, in_out_plain, mac_hdr, 1);
+    if (ret != 0) {
+        goto end;
+    }
+    U64_TO_BYTES(seq_bytes, D_00002888);
+    ret = func_000002F8((KirkHeader *)D_00002B80, 2, sess_key_copy, 0x20, seq_bytes, 0x08, mac_hdr, 0x20, 0, 0, 0, 0, 0, 0);
+    if (ret == 0) {
+        MEMCPY(out_enc, D_00002874 + 0x14, 0x60);
+        ret = 0;
+    }
+end:
+    MEMSET(seq_bytes, 0, 0x08);
+    MEMSET(mac_hdr, 0, 0x20);
+    MEMSET(sess_key_copy, 0, 0x20);
+    if (sceKernelSignalSema(D_000028E0, 1) != 0) {
+        ret = -0x109;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/memab", sceAdhocBBAuth4);
+#endif
 
 #if FW_VERSION < 104
 int sceAdhocBBAuth5(u8 *obj, const u8 *in)
