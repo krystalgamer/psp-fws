@@ -63,7 +63,57 @@ void func_00000518(s32 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 func_00000548(SceMSstorDev *dev) {
+    u8 reg[8];
+    s32 ret;
+
+    ret = func_0000083C(dev, 0, 8, reg);
+    if (ret != 0) {
+        return ret;
+    }
+    dev->wpSwitch = reg[2] & 1;
+    dev->mediaType.type = reg[4];
+    dev->mediaType.cls = reg[7];
+    dev->mediaType.category = reg[6];
+    if ((u8)(reg[4] + 1) < 2) {
+        if ((u8)(reg[6] + 1) < 2) {
+            if ((u8)(reg[7] + 1) < 2) {
+                dev->mediaType2 = 0x10;
+            } else if (reg[7] < 4) {
+                dev->mediaType2 = 0x11;
+                dev->writable = 0;
+            } else {
+                dev->mediaType2 = 0;
+            }
+        } else if ((s8)reg[6] >= 0) {
+            dev->mediaType2 = 0x20;
+        } else {
+            dev->mediaType2 = 0;
+        }
+    } else if (reg[4] == 1) {
+        if (reg[6] == 0) {
+            if (reg[7] == 0) {
+                dev->mediaType2 = 0x40;
+            } else if (reg[7] < 3) {
+                dev->mediaType2 = 0x41;
+                dev->writable = 0;
+            } else {
+                dev->mediaType2 = 0;
+            }
+        } else if ((s8)reg[6] >= 0) {
+            dev->mediaType2 = 0x20;
+        } else {
+            dev->mediaType2 = 0;
+        }
+    } else {
+        dev->mediaType2 = 0;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000548);
+#endif
 
 s32 func_00000654(SceMSstorDev *dev, s32 on) {
     u8 param;
