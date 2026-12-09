@@ -132,7 +132,59 @@ INCLUDE_ASM("nonmatchings/memab", func_00000648);
 
 INCLUDE_ASM("nonmatchings/memab", func_00000708);
 
+#if FW_VERSION == 100
+s32 func_000008C4(u32 *buf, u32 *data, u32 len, u64 *iv, u64 *checkIv, void *key, u8 *tag, s32 encrypt, s32 check) {
+    u32 words = len >> 2;
+    s32 ret;
+    u32 j;
+
+    ret = func_000000E4((u8 *)buf, key, 0x14, tag, 0x10, (u8 *)data, len);
+    if (ret != 0) {
+        goto end;
+    }
+    {
+        const s8 *p1 = (const s8 *)buf;
+        const s8 *p2 = (const s8 *)(tag + 0x10);
+        s32 i;
+        for (i = 0; i < 16; i++) {
+            if (*p1 != *p2) {
+                ret = *p1 - *p2;
+                break;
+            }
+            p1++;
+            p2++;
+        }
+    }
+    if (ret != 0) {
+        ret = -0x500;
+        goto end;
+    }
+    if (check != 0) {
+        if (*iv < *checkIv) {
+            ret = -0x600;
+            goto end;
+        }
+    }
+    if (encrypt != 0) {
+        ret = func_00000648((u8 *)buf, len, iv, key);
+        if (ret != 0) {
+            goto end;
+        }
+        j = 0;
+        if (words != 0) {
+            do {
+                data[j] ^= buf[j];
+                j++;
+            } while (j < words);
+        }
+    }
+    ret = 0;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/memab", func_000008C4);
+#endif
 
 #if FW_VERSION < 352
 #if FW_VERSION < 104
