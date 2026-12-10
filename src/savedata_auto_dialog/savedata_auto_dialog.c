@@ -2637,7 +2637,7 @@ extern "C" void func_00003820(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
                     }
                 }
             }
-            func_00003924((s32) w, (s32) o, 1);
+            func_00003924(w, o, 1);
             w->KillTimerCB(0xC9);
         } else {
             w->KillTimerCB(0xC9);
@@ -2660,8 +2660,55 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_00020700);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_00020704);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+/* fade the item's detail texts in (sel == 1: opaque) */
+void func_00003924(paf::PhWidget *w, void *o, u8 sel) {
+    char *name;
+    paf::PhWidget *c;
+    vec4 col;
+    if (o == 0) {
+        return;
+    }
+    if (M2C_FIELD(M2C_FIELD(o, void **, 0x2C), u8 *, 0x10) == 1) {
+        if (sel == 1) {
+            return;
+        }
+    }
+    if (M2C_FIELD(w, s32 *, 0x1CC) == 0) {
+        return;
+    }
+    if (sel == 1) {
+        col.x = 1.0f;
+        col.y = 1.0f;
+        col.z = 1.0f;
+        col.w = 1.0f;
+    } else {
+        col.x = 1.0f;
+        col.y = 1.0f;
+        col.z = 1.0f;
+        col.w = 0.0f;
+    }
+    name = (char *) func_0000C5D0(M2C_FIELD(o, SuKeyTable **, 0x30), 5);
+    if (name != 0) {
+        c = (paf::PhWidget *) w->FindChild(name, 0);
+        if (c != 0) c->SetAnim(0x1000002, 200.0f, 0.0f, 0, col);
+    }
+    name = (char *) func_0000C5D0(M2C_FIELD(o, SuKeyTable **, 0x30), 7);
+    if (name != 0) {
+        c = (paf::PhWidget *) w->FindChild(name, 0);
+        if (c != 0) c->SetAnim(0x1000002, 200.0f, 0.0f, 0, col);
+    }
+    name = (char *) func_0000C5D0(M2C_FIELD(o, SuKeyTable **, 0x30), 6);
+    if (name != 0) {
+        c = (paf::PhWidget *) w->FindChild(name, 0);
+        if (c != 0) c->SetAnim(0x1000002, 200.0f, 0.0f, 0, col);
+    }
+    return;
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003924);
+#endif
+#if FW_VERSION < 150
 
 Str_00003AAC::~Str_00003AAC() {
     if (this->buf != &PRX_ZERO) {
@@ -2762,6 +2809,10 @@ Class_0001F988_2::~Class_0001F988_2() {
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003D08);
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001F788);
+#endif
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001F790);
 

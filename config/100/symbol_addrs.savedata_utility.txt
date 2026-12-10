@@ -488,3 +488,4 @@ D_0001F654 = 0x0001F654; // force_not_migration:True
 _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_ = 0x0000849C; // type:func
 D_0001F3B0 = 0x0001F3B0; // size:0x4
 D_0001F650 = 0x0001F650; // size:0x4
+D_0001F6C4 = 0x0001F6C4; // vtable header of Class_0001F6D0

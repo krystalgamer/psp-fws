@@ -894,7 +894,7 @@ void func_00008274(void *arg0) {
         temp_a0 = M2C_FIELD(arg0, void ***, 0x1C);
         temp_v0 = ((s32) ((paf::View *) (M2C_FIELD(*temp_a0, s32 (**)(void **), 0x24)(temp_a0)))->paf::View::PageRoot((char const*) (&D_0001FC30)));
         if (temp_v0 != 0) {
-            func_00003924(temp_v0, (s32) arg0, 0);
+            func_00003924((paf::PhWidget *) temp_v0, (void *) arg0, 0);
         }
         func_0000817C((s32) arg0);
     }

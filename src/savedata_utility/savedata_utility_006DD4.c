@@ -409,7 +409,7 @@ void func_0000A82C(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
                     }
                 }
             }
-            func_0000A940((s32) w, (s32) o, 1);
+            func_0000A940(w, o, 1);
             w->KillTimerCB(0xC9);
         } else {
             w->KillTimerCB(0xC9);
@@ -422,7 +422,52 @@ void func_0000A82C(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000A82C);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
+#if FW_VERSION == 100
+/* fade the item's detail texts in (sel == 1: opaque) */
+void func_0000A940(paf::PhWidget *w, void *o, u8 sel) {
+    char *name;
+    paf::PhWidget *c;
+    vec4 col;
+    if (o == 0) {
+        return;
+    }
+    if (M2C_FIELD(M2C_FIELD(o, void **, 0x2C), u8 *, 0x10) == 1) {
+        if (sel == 1) {
+            return;
+        }
+    }
+    if (M2C_FIELD(w, s32 *, 0x1CC) == 0) {
+        return;
+    }
+    if (sel == 1) {
+        col.x = 1.0f;
+        col.y = 1.0f;
+        col.z = 1.0f;
+        col.w = 1.0f;
+    } else {
+        col.x = 1.0f;
+        col.y = 1.0f;
+        col.z = 1.0f;
+        col.w = 0.0f;
+    }
+    name = (char *) func_00013CDC(M2C_FIELD(o, SuKeyTable **, 0x30), 5);
+    if (name != 0) {
+        c = (paf::PhWidget *) w->FindChild(name, 0);
+        if (c != 0) c->SetAnim(0x1000002, 200.0f, 0.0f, 0, col);
+    }
+    name = (char *) func_00013CDC(M2C_FIELD(o, SuKeyTable **, 0x30), 7);
+    if (name != 0) {
+        c = (paf::PhWidget *) w->FindChild(name, 0);
+        if (c != 0) c->SetAnim(0x1000002, 200.0f, 0.0f, 0, col);
+    }
+    name = (char *) func_00013CDC(M2C_FIELD(o, SuKeyTable **, 0x30), 6);
+    if (name != 0) {
+        c = (paf::PhWidget *) w->FindChild(name, 0);
+        if (c != 0) c->SetAnim(0x1000002, 200.0f, 0.0f, 0, col);
+    }
+    return;
+}
+#elif FW_VERSION < 150 || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000A940);
 #endif
 
@@ -520,6 +565,10 @@ void func_000063C0(void *arg0, s32 arg1) {
         M2C_FIELD(temp_v0, s32 *, (0x64 + LAYOUT_250_M8 + LAYOUT_260_P4 + LAYOUT_271_M4)) = arg1;
     }
 }
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_0001F6C4);
 #endif
 
 #if FW_VERSION < 250

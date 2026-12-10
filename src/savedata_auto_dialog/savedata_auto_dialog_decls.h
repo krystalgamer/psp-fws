@@ -1869,7 +1869,11 @@ void func_00002A98(void *w, void *o);
 s32 func_00002FAC(s32 arg0, u32 arg1);
 void func_00003328(s32 arg0);
 void func_0000335C(s32 arg0);
+#if FW_VERSION == 100
+void func_00003924(paf::PhWidget *w, void *o, u8 sel);
+#else
 s32 func_00003924(s32, s32, s32);
+#endif
 void func_00003A5C(void *arg0, s32 arg1);
 void func_00003A8C(void *arg0, s32 arg1);
 s32 func_00003AAC(s32);

@@ -3040,7 +3040,11 @@ void func_0000A8E8(void *arg0);
 void func_0000A918(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_0000A930(void);
 void func_0000A938(void);
+#if FW_VERSION == 100
+void func_0000A940(paf::PhWidget *w, void *o, u8 sel);
+#else
 s32 func_0000A940(s32, s32, s32);
+#endif
 void func_0000A990(s32 arg0);
 s32 func_0000AAC8(s32, s32, s32);
 void func_0000AB4C(s32 a, void *p, s32 b, s32 flag);
