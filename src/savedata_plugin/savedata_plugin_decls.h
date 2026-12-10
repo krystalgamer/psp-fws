@@ -202,6 +202,7 @@ public:
     void BlinkEnd(float);
     void ShowItems(float, float);
     void InfoEnter(float time, float delay);
+    void InfoExit(float time, float delay);
     void IconMove(int item, const vec4 &pos, float time, float delay, bool flag);
     /* the focused item, -1 when the list is empty */
     s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
@@ -2566,7 +2567,7 @@ void func_0000283C(void *, s32);
 void func_000028C8(paf::PhWidget *w);
 void func_00002BD8(s32 arg0);
 void func_00002C00(s32 arg0, void *arg1);
-s32 func_00002D74(s32);
+void func_00002D74(s32);
 void func_00002F7C(s32 arg0, s32 arg1);
 s32 func_00003214(void *arg0);
 void func_00003234(void *arg0, s32 arg1);

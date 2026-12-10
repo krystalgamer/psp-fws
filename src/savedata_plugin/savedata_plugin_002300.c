@@ -73,7 +73,34 @@ extern "C" void func_00002C38(paf::PhWidget *w) {
     func_00004C98(w, o);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002D74);
+extern "C" const char D_0002099C[20];
+extern "C" const char D_000209B0[16];
+extern "C" void func_000040B0(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o);
+void func_00002D74(s32 a0) {
+    void *o = (void *) a0;
+    void **host;
+    func_00010104(2, 0);
+    host = M2C_FIELD(o, void ***, 0x1C);
+    M2C_FIELD(*host, void (**)(void **), 0x1C)(host);
+    func_000111EC(M2C_FIELD(o, s32 *, 0x1C));
+    host = M2C_FIELD(o, void ***, 0x1C);
+    M2C_FIELD(*host, void (**)(void **, const char *), 0x44)(host, D_0002099C);
+    M2C_FIELD(o, paf::PhXmList **, 0x38)->ShowItems(200.0f, 0.0f);
+    M2C_FIELD(o, paf::PhXmList **, 0x38)->InfoExit(200.0f, 0.0f);
+    paf::PhXmList *l = M2C_FIELD(o, paf::PhXmList **, 0x38);
+    l->IconMove(l->GetFocus(), vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f, false);
+    host = M2C_FIELD(o, void ***, 0x1C);
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) (M2C_FIELD(*host, void *(**)(void **), 0x24)(host)))->PageRoot(D_000209B0);
+    if (__builtin_expect(w != 0, 0)) {
+        w->KillTimerCB(0xD3);
+        w->KillTimerCB(0xC8);
+        w->SetInterval(0xD3, 16.0f, func_000040B0, o);
+    }
+    func_00001E10(1);
+}
+
+extern "C" const char D_0002099C[20] = "page_context_menu";
+extern "C" const char D_000209B0[16] = "page_listdata";
 
 extern const char D_000209C0[12];
 
