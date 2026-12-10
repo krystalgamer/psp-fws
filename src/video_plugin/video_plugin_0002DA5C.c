@@ -1720,7 +1720,57 @@ void func_00033BF4(void *arg0, s8 arg1) {
     func_00033C20((s32) arg0, 2, M2C_FIELD(arg0, s32 *, 0x4B0) == 2);
 }
 
+#if FW_VERSION == 100
+struct W_33C20 {
+    void **vt;
+};
+
+struct Obj_33C20 {
+    u8 pad0[0x460];
+    W_33C20 *widgets[19];
+    u8 pad4AC[0x14];
+    vec4 color0;
+    vec4 color1;
+    vec4 color2;
+    vec4 color3;
+    s32 mode;
+    s32 flag504;
+    u8 flag508;
+    u8 flag509;
+};
+
+extern "C" {
+    extern u8 D_00044860[][19];
+    extern u8 D_0004489C[19];
+}
+
+extern "C" void func_00033C20(void *a0, s32 a1, s32 a2) {
+    Obj_33C20 *o = (Obj_33C20 *)a0;
+    u32 idx = (u32)a1;
+    u8 active = (u8)a2;
+    if (o->widgets != 0 && idx < 0x13) {
+        if (o->widgets[idx] == 0) {
+            return;
+        }
+        ((void (*)(W_33C20 *, s32, s32, const vec4 &))o->widgets[idx]->vt[0x84 / 4])(
+            o->widgets[idx], 3, 0x13, active ? o->color0 : o->color1);
+        ((void (*)(W_33C20 *, s32, s32, const vec4 &))o->widgets[idx]->vt[0x84 / 4])(
+            o->widgets[idx], 2, 0x13, active ? o->color0 : o->color1);
+        if (D_00044860[o->mode][idx] != 0
+            && (o->flag504 == 0 || D_0004489C[idx] != 0)
+            && (idx != 0 || o->flag508 != 0)
+            && (idx != 2 || o->flag509 != 0)) {
+            ((void (*)(W_33C20 *, s32, s32, const vec4 &))o->widgets[idx]->vt[0x84 / 4])(
+                o->widgets[idx], 0, 0x13, active ? o->color0 : o->color1);
+        } else {
+            ((void (*)(W_33C20 *, s32, s32, const vec4 &))o->widgets[idx]->vt[0x84 / 4])(
+                o->widgets[idx], 0, 0x13, active ? o->color2 : o->color3);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00033C20);
+#endif
 
 s32 func_00033DA4(s32 arg0) {
     s32 temp_a1;
