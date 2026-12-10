@@ -380,7 +380,53 @@ INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0003E870);
 
 INCLUDE_RODATA("nonmatchings/pafmini_03D91C", D_000D1FB0);
 
+#if FW_VERSION == 100
+struct PngDec_1E0BC {
+    u8 err;
+    void *pngPtr;
+    void *infoPtr;
+    void *endInfo;
+    u8 f10;
+    u8 f11;
+    u8 pad12[0xE];
+    u32 f20;
+    u32 f24;
+    u32 f28;
+    u32 f2C;
+    u32 f30;
+    u32 f34;
+    u32 f38;
+    u32 f3C;
+};
+extern "C" void *png_create_info_struct(void *);
+extern "C" s32 func_0001E0BC(s32 self_s) {
+    PngDec_1E0BC *self = (PngDec_1E0BC *)self_s;
+    self->err = 0;
+    self->pngPtr = 0;
+    self->endInfo = 0;
+    self->infoPtr = 0;
+    self->f11 = 0;
+    self->f10 = 0;
+    self->f3C = 0;
+    self->f30 = 0;
+    self->f2C = 0;
+    self->f28 = 0;
+    self->f24 = 0;
+    self->f38 = 0;
+    self->f20 = 0;
+    self->pngPtr = ((void *(*)(const char *, void *, void *, void *))png_create_read_struct)("1.2.6", 0, 0, 0);
+    self->infoPtr = png_create_info_struct(self->pngPtr);
+    self->endInfo = png_create_info_struct(self->pngPtr);
+    if (self->pngPtr == 0 || self->infoPtr == 0 || self->endInfo == 0) {
+        self->err = 1;
+        png_destroy_read_struct(&self->pngPtr, &self->infoPtr, &self->endInfo);
+    } else {
+        func_00022B5C((Unk_func_00022B5C_0 *)self->pngPtr, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001E0BC);
+#endif
 
 void func_0003E9F0(struct Unk_func_0001E1C8_0 *arg0) {
     struct Unk_func_0001E1C8_temp_v1 *temp_v1;
