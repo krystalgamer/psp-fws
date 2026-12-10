@@ -8,17 +8,6 @@
 #include "common.h"
 #include "interruptman_decls.h"
 
-static inline u32 getCop0Status(void) {
-    u32 v;
-
-    __asm__ __volatile__("mfc0 %0, $12" : "=r"(v));
-    return v;
-}
-
-static inline void setCop0Status(u32 v) {
-    __asm__ __volatile__("mtc0 %0, $12" : : "r"(v));
-}
-
 /* func_00000348 inlined (gnu89 extern inline: body for inlining only, never emitted);
    1.50-2.71 still emit the out-of-line func_00000348 where it stands */
 
@@ -44,13 +33,6 @@ extern inline u32 intrCop0Mask(s32 intrNum) {
     return mask;
 }
 #endif
-
-static inline u32 getCop0Count(void) {
-    u32 v;
-
-    __asm__ __volatile__("mfc0 %0, $9" : "=r"(v));
-    return v;
-}
 
 #if FW_VERSION < 150
 u32 func_00000000(s32 intrNum) {
@@ -620,11 +602,11 @@ s32 sceKernelSetIntrLogging(u32 intrNum, s32 enable) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelIsInterruptOccurred);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 sceKernelEnableIntr(u32 intrNum) {
     s32 ret = 0;
     s32 oldIntr;
@@ -683,64 +665,17 @@ s32 sceKernelSuspendIntr(u32 intrNum, s32 *state) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 void sceKernelDisableIntr(s32 arg0) {
     sceKernelSuspendIntr(arg0, 0);
 }
 #endif
 
-#if FW_VERSION == 100
-static inline void clearCop0StatusBits(u32 mask) {
-    u32 bits = mask & 0xFF00;
-    __asm__ __volatile__("mtc0 %0, $12" : : "r"(getCop0Status() & ~bits));
-}
-
-static inline void setCop0StatusBits(u32 mask) {
-    u32 bits = mask & 0xFF00;
-    __asm__ __volatile__("mtc0 %0, $12" : : "r"(getCop0Status() | bits));
-}
-
-s32 sceKernelResumeIntr(s32 intrNum, s32 enable) {
-    s32 ret = 0;
-    s32 intr;
-    u32 mask;
-    Interrupt *tab;
-
-    if ((u32)intrNum >= 67) {
-        return 0x80020065;
-    }
-    intr = sceKernelCpuSuspendIntr();
-    mask = func_00000000(intrNum);
-    tab = g_intrInfo.intr;
-    if (tab[intrNum].handler == NULL) {
-        ret = 0x80020068;
-        if (intrNum < 64) {
-            IntrDisableAll(intrNum);
-        } else {
-            clearCop0StatusBits(mask);
-        }
-    } else if (intrNum < 64) {
-        if (enable == 0) {
-            IntrDisableAll(intrNum);
-        } else {
-            IntrEnableLevels(intrNum);
-            IntrUpdateMask();
-        }
-    } else {
-        if (enable == 0) {
-            clearCop0StatusBits(mask);
-        } else {
-            setCop0StatusBits(mask);
-        }
-    }
-    sceKernelCpuResumeIntr(intr);
-    return ret;
-}
-#elif FW_VERSION < 150 || FW_VERSION >= 282
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelResumeIntr);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void RegisterContextHooks(s32 arg0, s32 arg1) {
     s32 intr;
 
@@ -762,7 +697,7 @@ void RegisterContextHooks(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void ReleaseContextHooks(void) {
     s32 intr;
 
@@ -773,7 +708,7 @@ void ReleaseContextHooks(void) {
 }
 #endif
 
-#if FW_VERSION < 201 || FW_VERSION == 271
+#if (FW_VERSION >= 102 && FW_VERSION < 201) || FW_VERSION == 271
 s32 UnSupportIntr(u32 intrNum) {
     s32 intr;
     Interrupt *p;
@@ -794,7 +729,7 @@ s32 UnSupportIntr(u32 intrNum) {
 INCLUDE_ASM("nonmatchings/interruptman", UnSupportIntr);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 s32 SupportIntr(u32 intrNum) {
     s32 intr;
     Interrupt *p;
@@ -828,59 +763,11 @@ void ReleaseContextHooks(void) {
 }
 #endif
 
-#if FW_VERSION == 100
-s32 sceKernelRegisterDebuggerIntrHandler(s32 intrNum, s32 subIntrNum, void *handler) {
-    s32 oldIntr;
-    s32 ret = 0;
-    Interrupt *base;
-    Interrupt *target;
-
-    if ((s32)handler < 0) {
-        u32 bad = ((u32)intrNum >> 31) | (intrNum >= 64);
-        if (!bad) {
-            oldIntr = sceKernelCpuSuspendIntr();
-            base = &g_intrInfo.intr[intrNum];
-            target = base;
-            if (base->numSubIntrs != 0) {
-                if (subIntrNum >= 0 && subIntrNum < (s32)base->numSubIntrs) {
-                    target = base->subIntrs[subIntrNum];
-                } else {
-                    ret = (subIntrNum != -1) ? 0x80020065 : 0x80020067;
-                    goto out;
-                }
-            } else {
-                if (subIntrNum != -1) {
-                    ret = 0x80020065;
-                    goto out;
-                }
-            }
-            if (target->handler == 0) {
-                SceModule *mod;
-                s32 gp;
-                target->handler = (s32)handler | 3;
-                mod = sceKernelFindModuleByAddress((u32)handler);
-                gp = (mod != NULL) ? mod->gpValue : 0;
-                target->numSubIntrs = 0;
-                target->noLogging = 1;
-                target->isSubIntr = (target != base);
-                target->level = 0;
-                target->gp = gp;
-                target->arg = NULL;
-            } else {
-                ret = 0x80020067;
-            }
-        out:
-            sceKernelCpuResumeIntr(oldIntr);
-            return ret;
-        }
-    }
-    return 0x80020065;
-}
-#elif FW_VERSION < 150 || FW_VERSION >= 282
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelRegisterDebuggerIntrHandler);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 sceKernelReleaseDebuggerIntrHandler(u32 intrNum, s32 subIntrNum)
 {
     Interrupt *intr;
@@ -926,7 +813,7 @@ badsub:
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelReleaseDebuggerIntrHandler);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelCallSubIntrHandler);
 
 s32 sceKernelGetUserIntrStack(void) {
@@ -941,46 +828,14 @@ s32 sceKernelGetUserIntrStack(void) {
     return *(s32 *)(v + 0x74);
 }
 
-#if FW_VERSION == 100
-s32 func_00003150(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, u32 sp);
-
-s32 sceKernelCallUserIntrHandler(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, u32 sp) {
-    s32 oldIntr;
-    s32 ret;
-    volatile u32 savedC15;
-    volatile u32 savedC14;
-    u8 frame[0x120];
-
-    oldIntr = sceKernelCpuSuspendIntr();
-    __asm__ __volatile__("cfc0 %0, $15" : "=r"(savedC15));
-    __asm__ __volatile__("cfc0 %0, $14" : "=r"(savedC14));
-    __asm__ __volatile__("ctc0 %0, $14" : : "r"(frame));
-    sp -= 0x20;
-    if (sp < g_intrInfo.userIntrStack + 0x240) {
-        for (;;) {
-            __asm__ __volatile__("break 3, 0x3ff");
-            __asm__ __volatile__("break 3, 0x3ff");
-            __asm__ __volatile__("break 3, 0x3ff");
-        }
-    }
-    g_intrInfo.unk1B4++;
-    ret = func_00003150(a0, a1, a2, a3, a4, sp);
-    g_intrInfo.unk1B4--;
-    __asm__ __volatile__("ctc0 %0, $15" : : "r"(savedC15));
-    __asm__ __volatile__("ctc0 %0, $14" : : "r"(savedC14));
-    sceKernelCpuResumeIntr(oldIntr);
-    return ret;
-}
-#else
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelCallUserIntrHandler);
-#endif
 
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelRegisterSubIntrHandler);
 
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelReleaseSubIntrHandler);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 s32 sceKernelEnableSubIntr(u32 intrNum, s32 subIntrNum) {
     s32 ret;
     s32 oldIntr;
@@ -1020,7 +875,7 @@ s32 sceKernelDisableSubIntr(u32 intrNum, s32 subIntrNum) {
 }
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 282
 s32 sceKernelSuspendSubIntr(u32 intrNum, s32 subIntrNum, s32 *state) {
     s32 ret;
     s32 oldIntr;
@@ -1043,7 +898,7 @@ s32 sceKernelSuspendSubIntr(u32 intrNum, s32 subIntrNum, s32 *state) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 s32 sceKernelResumeSubIntr(u32 intrNum, s32 subIntrNum, s32 state) {
     s32 ret;
     s32 oldIntr;
@@ -1083,52 +938,15 @@ s32 sceKernelIsSubInterruptOccurred(u32 intrNum, s32 subIntrNum) {
 }
 #endif
 
-#if FW_VERSION < 150
-#if FW_VERSION == 100
-s32 QueryIntrHandlerInfo(s32 intr_code, s32 sub_intr_code, PspIntrHandlerOptionParam *data) {
-    s32 intr;
-    Interrupt *handler;
-
-    if ((u32)intr_code >= 67) {
-        return 0x80020065;
-    }
-    if (data->size != sizeof(PspIntrHandlerOptionParam)) {
-        return 0x8002006B;
-    }
-    intr = sceKernelCpuSuspendIntr();
-    handler = &g_intrInfo.intr[intr_code];
-    if (handler->numSubIntrs != 0) {
-        if (sub_intr_code >= 0 && sub_intr_code < (s32)handler->numSubIntrs) {
-            handler = handler->subIntrs[sub_intr_code];
-        } else if (sub_intr_code != -1) {
-            sceKernelCpuResumeIntr(intr);
-            return 0x80020065;
-        }
-    }
-    data->common = (u32)handler->arg;
-    data->entry = *(void **)&handler->handler;
-    data->gp = handler->gp;
-    data->intr_code = intr_code;
-    data->intr_level = handler->level;
-    data->enabled = IntrIsEnabled(intr_code);
-    data->sub_count = handler->numSubIntrs;
-    data->calls = handler->unkC;
-    data->total_clock = *(u64 *)&handler->unk20;
-    data->min_clock = *(u64 *)&handler->unk10;
-    data->max_clock = *(u64 *)&handler->unk18;
-    sceKernelCpuResumeIntr(intr);
-    return 0;
-}
-#else
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/interruptman", QueryIntrHandlerInfo);
-#endif
 #endif
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelQueryIntrHandlerInfo);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 282
 void *mymemset(void *dst, u8 c, s32 n) {
     u8 *p = dst;
 
@@ -1147,26 +965,10 @@ INCLUDE_ASM("nonmatchings/interruptman", IntrIsEnabled);
 
 INCLUDE_ASM("nonmatchings/interruptman", IntrDisableAll);
 
-#if FW_VERSION == 100
-void IntrUpdateMask(void) {
-    s32 isIntr = sceKernelIsIntrContext();
-    InterruptInfo *info = &g_intrInfo;
-    if (!isIntr) {
-        union {
-            u64 v;
-            u32 w[2];
-        } m;
-        m.w[0] = ((u32 *)info)[6];
-        m.w[1] = ((u32 *)info)[7];
-        func_00003980(m.v);
-    }
-}
-#else
 INCLUDE_ASM("nonmatchings/interruptman", IntrUpdateMask);
 #endif
-#endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 sceKernelRegisterUserSpaceIntrStack(s32 stack, s32 size) {
     s32 oldIntr;
     s32 ret;
@@ -1398,6 +1200,7 @@ s32 sceKernelRegisterUserSpaceIntrStack(s32 arg0, s32 arg1) {
 }
 #endif
 
+#if FW_VERSION >= 102
 u32 sceKernelGetCpuClockCounter(void) {
     return getCop0Count();
 }
@@ -1414,18 +1217,21 @@ u64 sceKernelGetCpuClockCounterWide(void) {
     sceKernelCpuResumeIntr(oldIntr);
     return ((u64)hi << 32) | lo;
 }
+#endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 _sceKernelGetCpuClockCounterLow(void) {
     return g_intrInfo.clockCounterLo;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150
 s32 _sceKernelGetCpuClockCounterLow(void) {
     return D_00003F94;
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 _sceKernelGetCpuClockCounterHigh(void) {
     return g_intrInfo.clockCounterHi;
 }
@@ -1437,7 +1243,7 @@ s32 _sceKernelGetCpuClockCounterHigh(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelSetPrimarySyscallHandler);
 #endif
 
@@ -1447,6 +1253,7 @@ s32 _sceKernelGetCpuClockCounterHigh(void) {
 }
 #endif
 
+#if FW_VERSION >= 102
 s32 sceKernelRegisterSystemCallTable(SceSyscallTable *tbl) {
     s32 intr;
     SceSyscallTable *prev;
@@ -1490,6 +1297,7 @@ s32 sceKernelQuerySystemCall(void *func) {
     } while (t != NULL);
     return -1;
 }
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/interruptman", func_000021D4);
@@ -1516,27 +1324,33 @@ INCLUDE_ASM("nonmatchings/interruptman", func_000022C0);
 INCLUDE_ASM("nonmatchings/interruptman", func_00002310);
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/interruptman", func_00002380);
+#endif
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/interruptman", func_000027C0);
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/interruptman", ReturnToThread);
 
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelIsIntrContext);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/interruptman", InterruptManagerForKernel_7AD28215);
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/interruptman", InterruptManagerForKernel_53991063);
 
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelGetInterruptExitCount);
 
 INCLUDE_ASM("nonmatchings/interruptman", SaveThreadContext);
+#endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 s32 func_00002FDC(s32 arg0) {
     return arg0;
 }
@@ -1544,7 +1358,9 @@ s32 func_00002FDC(s32 arg0) {
 s32 func_00002FE4(void) {
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 282
 s32 func_000030AC(s32 arg0) {
     return arg0;
 }
@@ -1554,15 +1370,19 @@ s32 func_000030B4(void) {
 }
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/interruptman", func_000030BC);
 
 INCLUDE_ASM("nonmatchings/interruptman", func_00003118);
 
 INCLUDE_ASM("nonmatchings/interruptman", func_00003150);
+#endif
 
 #if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/interruptman", func_00003390);
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/interruptman", func_000031D0);
 #endif
 
@@ -1578,25 +1398,31 @@ INCLUDE_ASM("nonmatchings/interruptman", InterruptManagerForKernel_05E9D6C4);
 INCLUDE_ASM("nonmatchings/interruptman", InterruptManagerForKernel_8DC2BAEF);
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelCpuSuspendIntr);
 
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelCpuResumeIntr);
 
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelCpuResumeIntrWithSync);
+#endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 s32 func_000031AC(s32 arg0) {
     return arg0 == 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 282
 s32 func_0000340C(s32 arg0) {
     return arg0 == 0;
 }
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/interruptman", func_00003414);
 
 INCLUDE_ASM("nonmatchings/interruptman", func_00003440);
+#endif
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/interruptman", func_00003550);
@@ -1612,12 +1438,15 @@ INCLUDE_ASM("nonmatchings/interruptman", InterruptManagerForKernel_D63F3B31);
 INCLUDE_ASM("nonmatchings/interruptman", InterruptManagerForKernel_72CE22E8);
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/interruptman", func_00003734);
+#endif
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelGetSyscallRA);
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/interruptman", func_00003780);
 
 INCLUDE_ASM("nonmatchings/interruptman", func_00003790);
@@ -1643,11 +1472,13 @@ INCLUDE_ASM("nonmatchings/interruptman", func_000038E4);
 INCLUDE_ASM("nonmatchings/interruptman", func_000038F0);
 
 INCLUDE_ASM("nonmatchings/interruptman", func_000038FC);
+#endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/interruptman", func_000034E8);
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/interruptman", func_0000392C);
 
 INCLUDE_ASM("nonmatchings/interruptman", func_00003940);
@@ -1659,3 +1490,4 @@ INCLUDE_ASM("nonmatchings/interruptman", func_00003970);
 INCLUDE_ASM("nonmatchings/interruptman", func_00003980);
 
 INCLUDE_ASM("nonmatchings/interruptman", func_0000399C);
+#endif
