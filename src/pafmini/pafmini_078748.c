@@ -4227,7 +4227,119 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A2F60);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3080);
 
+#if FW_VERSION == 100
+extern "C" u32 func_000A3794(u8 *, s32, u32);
+
+extern "C" s32 func_000A3380(void *src_p, void *dst_p, s32 w, s32 h, s32 mode, s32 bitpos) {
+    u8 *src = (u8 *) src_p;
+    u8 *dst;
+    if (w == 0 || h == 0) {
+        return 0;
+    }
+    dst = (u8 *) dst_p;
+    if (dst == 0) {
+        return 0;
+    }
+    switch ((u32) mode) {
+        case 0:
+            break;
+        case 1: {
+            s32 done = 0;
+            s32 x = 0;
+            s32 y = 0;
+            s32 pos = bitpos;
+            while (!done) {
+                s32 n = func_000A3794(src, pos, 4);
+                u32 v;
+                pos += 4;
+                if (n & 8) {
+                    n = 16 - n;
+                    while (n-- > 0) {
+                        v = func_000A3794(src, pos, 4);
+                        pos += 4;
+                        *dst++ = v;
+                        if (++x == w) {
+                            x = 0;
+                            if (++y == h) {
+                                done = 1;
+                                break;
+                            }
+                        }
+                    }
+                } else {
+                    v = func_000A3794(src, pos, 4);
+                    pos += 4;
+                    n += 1;
+                    while (n-- > 0) {
+                        *dst++ = v;
+                        if (++x == w) {
+                            x = 0;
+                            if (++y == h) {
+                                done = 1;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            break;
+        }
+        case 2: {
+            s32 done = 0;
+            s32 x = 0;
+            s32 y = 0;
+            u8 *col = dst;
+            s32 pos = bitpos;
+            while (!done) {
+                s32 n = func_000A3794(src, pos, 4);
+                u32 v;
+                pos += 4;
+                if (n & 8) {
+                    n = 16 - n;
+                    while (n-- > 0) {
+                        v = func_000A3794(src, pos, 4);
+                        pos += 4;
+                        *dst = v;
+                        dst += w;
+                        if (++y == h) {
+                            col++;
+                            x++;
+                            y = 0;
+                            dst = col;
+                            if (x == w) {
+                                done = 1;
+                                break;
+                            }
+                        }
+                    }
+                } else {
+                    v = func_000A3794(src, pos, 4);
+                    pos += 4;
+                    n += 1;
+                    while (n-- > 0) {
+                        *dst = v;
+                        dst += w;
+                        if (++y == h) {
+                            col++;
+                            x++;
+                            y = 0;
+                            dst = col;
+                            if (x == w) {
+                                done = 1;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            break;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3380);
+#endif
 #endif
 
 #if FW_VERSION == 100
