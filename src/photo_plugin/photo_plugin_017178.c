@@ -1820,7 +1820,41 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000890C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000086F0);
+struct PhSizeView {
+    u8 pad0[0xC];
+    PhSizeC sz;
+    u8 pad14[0xC];
+    const char *name;
+};
+
+extern "C" vec4 func_000086F0(void *o) {
+    PhSizeView *item = (PhSizeView *)o;
+    PhSizeC sz = item->sz;
+    if (sz.w <= 0x1E0 && sz.h <= 0x110) {
+        return vec4(0.0f, 0.0f, 0.0f, 1.0f);
+    }
+    char buf[0x20];
+    float scale = 1.0f;
+    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, item->name);
+    sce_paf_private_strcat(buf, (const char *)&D_000226AC);
+    paf::PhWidget *w = (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(buf);
+    vec4 v;
+    if (w != 0) {
+        const vec4 *p = (const vec4 *)((u8 *)w + 0x230);
+        v = *p;
+        scale = v.x;
+    }
+    PhSizeC s2 = func_0001B2F8(item);
+    v.x = (float)(sz.w - s2.w) / scale;
+    if (v.x < 0.0f) {
+        v.x = 0.0f;
+    }
+    v.y = (float)(sz.h - s2.h) / scale;
+    if (v.y < 0.0f) {
+        v.y = 0.0f;
+    }
+    return v;
+}
 #endif
 
 #if FW_VERSION >= 150
