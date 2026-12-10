@@ -117,7 +117,64 @@ extern "C" s32 func_00015F14(s32 p0) {
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00015F14);
 #endif
 
+#if FW_VERSION == 100
+struct Wid15FE8 : paf::PhWidget {
+    inline void Show1() {
+        *((u8 *) this + 0x1FE) = 1;
+        *((u8 *) this + 0x1FF) = 1;
+        UpdateCameras();
+    }
+    inline void Hide1() {
+        *((u8 *) this + 0x1FE) = 0;
+        *((u8 *) this + 0x1FF) = 0;
+        UpdateCameras();
+    }
+};
+struct V3C15FE8 {
+    void (**vt)(void *, s32, s32);
+};
+struct Obj15FE8 {
+    u8 pad0[0x24];
+    Wid15FE8 *f24;
+    u32 pad28;
+    Wid15FE8 *f2C;
+    u32 pad30;
+    Wid15FE8 *f34;
+    u32 pad38;
+    V3C15FE8 *f3C;
+    u8 pad40[0x34];
+    Wid15FE8 *f74;
+    u8 pad78[0x8];
+    Wid15FE8 *f80;
+    u8 pad84[0x8];
+    u8 f8C;
+};
+
+extern "C" s32 func_00015FE8(s32 self_) {
+    Obj15FE8 *self = (Obj15FE8 *) self_;
+    if (self->f34 != 0) {
+        self->f34->Show1();
+    }
+    if (self->f24 != 0) {
+        self->f24->Show1();
+    }
+    if (self->f2C != 0) {
+        self->f2C->Show1();
+    }
+    if (self->f74 != 0) {
+        self->f74->Show1();
+    }
+    if (self->f80 != 0) {
+        self->f80->Hide1();
+    }
+    if (self->f3C != 0) {
+        self->f3C->vt[0xB8 / 4](self->f3C, 0, 0);
+    }
+    self->f8C = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00015FE8);
+#endif
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000153F8", D_00042828);
 
@@ -175,7 +232,44 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000153F8", D_00042A38);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000160E0);
 
+#if FW_VERSION == 100
+namespace paf {
+struct PhDispatcher {
+    void SetEventIgnore(int, float, bool);
+};
+}
+struct Sub1629C {
+    u32 f0;
+    u32 f4;
+};
+struct Obj1629C {
+    u8 pad0[0x24];
+    paf::PhDispatcher *f24;
+    paf::PhDispatcher *f28;
+    u8 pad2C[0x88];
+    Sub1629C *fB4;
+};
+
+extern "C" void func_0001629C(void) {
+    Obj1629C *p = (Obj1629C *) D_00045B60;
+    if (p != 0 && p->fB4 != 0) {
+        if (((s32 (*)(Sub1629C *)) func_00010F58)(p->fB4) != 0) {
+            Obj1629C *p1 = (Obj1629C *) D_00045B60;
+            if ((p1->fB4->f4 & 5) == 0) {
+                if (p1->f28 != 0) {
+                    p1->f28->SetEventIgnore(0, 0.0f, true);
+                }
+                Obj1629C *p2 = (Obj1629C *) D_00045B60;
+                if (p2->f24 != 0) {
+                    p2->f24->SetEventIgnore(0, 0.0f, true);
+                }
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001629C);
+#endif
 
 extern "C" void func_00016348(void) {
     func_00011CA8();
