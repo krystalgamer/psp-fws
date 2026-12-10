@@ -3769,7 +3769,7 @@ struct Cb44C8;
 struct S_A0D64 { u8 pad[0x40]; u32 f40; s32 f44; Cb44C8 *f48; s32 f4C; s32 f50; s32 f54; u8 f58[0x188]; };
 extern "C" s32 func_000A4600(Cb44C8 *, u32, s32, s32);
 extern "C" u32 func_000A44C8(Cb44C8 *, u32, s32, void *, u32, u32, s32 *);
-extern "C" void func_000A0E04(void *);
+extern "C" s32 func_000A0E04(void *);
 
 extern "C" s32 func_000A0D64(S_A0D64 *self) {
     u8 buf[0x188];
@@ -3794,7 +3794,68 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A0D64);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void func_000A3954(u8, u8 *, u32, u32);
+extern "C" s32 func_000A0E04(void *arg0) {
+    u8 *p = (u8 *) arg0;
+    func_000A3954(p[0], p + 0x0, *(u8 *)(p + 0x0), 1);
+    func_000A3954(p[0], p + 0x1, *(u8 *)(p + 0x1), 1);
+    func_000A3954(p[0], p + 0x2, *(u16 *)(p + 0x2), 2);
+    func_000A3954(p[0], p + 0x8, *(u16 *)(p + 0x8), 2);
+    func_000A3954(p[0], p + 0xA, *(u16 *)(p + 0xA), 2);
+    func_000A3954(p[0], p + 0xC, *(u8 *)(p + 0xC), 1);
+    func_000A3954(p[0], p + 0xD, *(u8 *)(p + 0xD), 1);
+    func_000A3954(p[0], p + 0xE, *(u8 *)(p + 0xE), 1);
+    func_000A3954(p[0], p + 0x10, *(u32 *)(p + 0x10), 4);
+    func_000A3954(p[0], p + 0x14, *(u32 *)(p + 0x14), 4);
+    func_000A3954(p[0], p + 0x18, *(u32 *)(p + 0x18), 4);
+    func_000A3954(p[0], p + 0x1C, *(u32 *)(p + 0x1C), 4);
+    func_000A3954(p[0], p + 0x22, *(u8 *)(p + 0x22), 1);
+    func_000A3954(p[0], p + 0x24, *(u32 *)(p + 0x24), 4);
+    func_000A3954(p[0], p + 0x28, *(u32 *)(p + 0x28), 4);
+    func_000A3954(p[0], p + 0x2C, *(u32 *)(p + 0x2C), 4);
+    func_000A3954(p[0], p + 0x30, *(u32 *)(p + 0x30), 4);
+    func_000A3954(p[0], p + 0x34, *(u8 *)(p + 0x34), 1);
+    func_000A3954(p[0], p + 0xB6, *(u16 *)(p + 0xB6), 2);
+    func_000A3954(p[0], p + 0xB8, *(u16 *)(p + 0xB8), 2);
+    func_000A3954(p[0], p + 0xDC, *(u32 *)(p + 0xDC), 4);
+    func_000A3954(p[0], p + 0xE0, *(u32 *)(p + 0xE0), 4);
+    func_000A3954(p[0], p + 0xE4, *(u32 *)(p + 0xE4), 4);
+    func_000A3954(p[0], p + 0xE8, *(u32 *)(p + 0xE8), 4);
+    func_000A3954(p[0], p + 0xEC, *(u32 *)(p + 0xEC), 4);
+    func_000A3954(p[0], p + 0xF0, *(u32 *)(p + 0xF0), 4);
+    func_000A3954(p[0], p + 0xF4, *(u32 *)(p + 0xF4), 4);
+    func_000A3954(p[0], p + 0xF8, *(u32 *)(p + 0xF8), 4);
+    func_000A3954(p[0], p + 0xFC, *(u16 *)(p + 0xFC), 2);
+    func_000A3954(p[0], p + 0xFE, *(u16 *)(p + 0xFE), 2);
+    func_000A3954(p[0], p + 0x100, *(u16 *)(p + 0x100), 2);
+    func_000A3954(p[0], p + 0x102, *(u8 *)(p + 0x102), 1);
+    func_000A3954(p[0], p + 0x103, *(u8 *)(p + 0x103), 1);
+    func_000A3954(p[0], p + 0x104, *(u8 *)(p + 0x104), 1);
+    func_000A3954(p[0], p + 0x105, *(u8 *)(p + 0x105), 1);
+    func_000A3954(p[0], p + 0x20, *(u8 *)(p + 0x20), 1);
+    func_000A3954(p[0], p + 0x21, *(u8 *)(p + 0x21), 1);
+    func_000A3954(p[0], p + 0xD4, *(u32 *)(p + 0xD4), 4);
+    func_000A3954(p[0], p + 0xD8, *(u32 *)(p + 0xD8), 4);
+    func_000A3954(p[0], p + 0xBC, *(u32 *)(p + 0xBC), 4);
+    func_000A3954(p[0], p + 0xC0, *(u32 *)(p + 0xC0), 4);
+    func_000A3954(p[0], p + 0xC4, *(u32 *)(p + 0xC4), 4);
+    func_000A3954(p[0], p + 0xC8, *(u32 *)(p + 0xC8), 4);
+    func_000A3954(p[0], p + 0xCC, *(u32 *)(p + 0xCC), 4);
+    func_000A3954(p[0], p + 0xD0, *(u32 *)(p + 0xD0), 4);
+    func_000A3954(p[0], p + 0x16C, *(u32 *)(p + 0x16C), 4);
+    func_000A3954(p[0], p + 0x170, *(u32 *)(p + 0x170), 4);
+    func_000A3954(p[0], p + 0x174, *(u8 *)(p + 0x174), 1);
+    func_000A3954(p[0], p + 0x175, *(u8 *)(p + 0x175), 1);
+    func_000A3954(p[0], p + 0x178, *(u32 *)(p + 0x178), 4);
+    func_000A3954(p[0], p + 0x17C, *(u32 *)(p + 0x17C), 4);
+    func_000A3954(p[0], p + 0x180, *(u32 *)(p + 0x180), 4);
+    func_000A3954(p[0], p + 0x184, *(u32 *)(p + 0x184), 4);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A0E04);
+#endif
 
 #if FW_VERSION == 100
 struct Pair_A1450 {
@@ -3827,7 +3888,7 @@ struct Slot_A1250 {
     Pair_A1450 *t3;
 };
 extern "C" s32 func_000A1450(Slot_A1250 *);
-extern "C" void func_000A3954(u8, s32 *, s32, s32);
+extern "C" void func_000A3954(u8, u8 *, u32, u32);
 
 extern "C" s32 func_000A1250(Slot_A1250 *slot) {
     s32 err;
@@ -3871,20 +3932,20 @@ extern "C" s32 func_000A1250(Slot_A1250 *slot) {
 
 extern "C" s32 func_000A1450(Slot_A1250 *slot) {
     for (s32 i = 0; i < slot->n0; i++) {
-        func_000A3954(slot->endian, &slot->t0[i].a, slot->t0[i].a, 4);
-        func_000A3954(slot->endian, &slot->t0[i].b, slot->t0[i].b, 4);
+        func_000A3954(slot->endian, (u8 *) &slot->t0[i].a, slot->t0[i].a, 4);
+        func_000A3954(slot->endian, (u8 *) &slot->t0[i].b, slot->t0[i].b, 4);
     }
     for (s32 i = 0; i < slot->n1; i++) {
-        func_000A3954(slot->endian, &slot->t1[i].a, slot->t1[i].a, 4);
-        func_000A3954(slot->endian, &slot->t1[i].b, slot->t1[i].b, 4);
+        func_000A3954(slot->endian, (u8 *) &slot->t1[i].a, slot->t1[i].a, 4);
+        func_000A3954(slot->endian, (u8 *) &slot->t1[i].b, slot->t1[i].b, 4);
     }
     for (s32 i = 0; i < slot->n2; i++) {
-        func_000A3954(slot->endian, &slot->t2[i].a, slot->t2[i].a, 4);
-        func_000A3954(slot->endian, &slot->t2[i].b, slot->t2[i].b, 4);
+        func_000A3954(slot->endian, (u8 *) &slot->t2[i].a, slot->t2[i].a, 4);
+        func_000A3954(slot->endian, (u8 *) &slot->t2[i].b, slot->t2[i].b, 4);
     }
     for (s32 i = 0; i < slot->n3; i++) {
-        func_000A3954(slot->endian, &slot->t3[i].a, slot->t3[i].a, 4);
-        func_000A3954(slot->endian, &slot->t3[i].b, slot->t3[i].b, 4);
+        func_000A3954(slot->endian, (u8 *) &slot->t3[i].a, slot->t3[i].a, 4);
+        func_000A3954(slot->endian, (u8 *) &slot->t3[i].b, slot->t3[i].b, 4);
     }
     return 0;
 }
