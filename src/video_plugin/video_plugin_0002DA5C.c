@@ -400,7 +400,43 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_000445B4);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_000445C4);
 
+#if FW_VERSION == 100
+struct Rec_2E704 {
+    u32 f0;
+    u32 len;
+    u32 f8;
+    u32 fc[2];
+    u32 f14;
+    u32 f18;
+    char str[1];
+};
+
+extern "C" s32 func_0002E704(s32 a0, s32 idx, Rec_2E704 *out) {
+    u8 *p = (u8 *)func_0002E598(a0);
+    if (idx >= 0 && idx < func_0002F2C8(p + 4)) {
+        p += 6;
+        if (idx > 0) {
+            s32 i = idx;
+            do {
+                p += 0x28;
+            } while (--i != 0);
+        }
+        out->f0 = p[0];
+        out->len = p[1];
+        sce_paf_private_memcpy(out->str, p + 0x10, out->len);
+        out->str[out->len] = 0;
+        out->f8 = func_0002F2C8(p + 2);
+        func_0002E0A8(out->fc, p + 4);
+        out->f14 = p[0xA];
+        out->f18 = func_0002F2E0(p + 0xC);
+    } else {
+        return 6;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002E704);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002E7D0);
 
