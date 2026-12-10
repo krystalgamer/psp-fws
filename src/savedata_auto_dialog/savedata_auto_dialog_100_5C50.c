@@ -241,7 +241,38 @@ extern "C" void func_00006360(paf::PhWidget *w) {
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_5C50", D_0001FB60);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_0000642C);
+struct SdView642C {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
+    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
+    virtual paf::View *GetView();
+};
+struct Sd642C { u8 pad0[0x1C]; SdView642C *unk1C; void *unk20; u8 pad24[4]; void *unk28; u8 pad2C[0xC]; paf::PhWidget *unk38; };
+struct SdItem642C { u8 pad0[0xC]; s32 id; };
+extern "C" char D_0001FB30[], D_0001FB40[], D_0001FB50[];
+extern "C" s32 func_0000F868(void *list, s32 id, void *tbl);
+
+extern "C" void func_0000642C(void *arg0, SdItem642C *item) {
+    Sd642C *o = (Sd642C *) D_00020A20;
+    if (func_00001870(o) == 2) return;
+    if (func_000092F0(o->unk28) > 0) {
+        o->unk38->SetStyle(item->id << 16, 0x19, 0);
+        {
+            paf::PhWidget *l = o->unk38;
+            l->SetTexture(o->unk1C->GetView()->GetTexture(D_0001FB30), item->id << 16);
+        }
+        o->unk38->SetStyle((item->id << 16) | 7, 0x19, 0);
+        {
+            paf::PhWidget *l = o->unk38;
+            l->SetTexture(o->unk1C->GetView()->GetTexture(D_0001FB40), (item->id << 16) | 7);
+        }
+        o->unk38->SetStyle((item->id << 16) | 0xE, 0x19, 0);
+        {
+            paf::PhWidget *l = o->unk38;
+            l->SetTexture(o->unk1C->GetView()->GetTexture(D_0001FB50), (item->id << 16) | 0xE);
+        }
+    }
+    func_0000F868(o->unk20, item->id, o->unk28);
+}
 
 void func_0000456C(M2C_UNK arg0) {
 

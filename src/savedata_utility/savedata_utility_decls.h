@@ -234,6 +234,12 @@ public:
     int SetItemNum(int);
     void SetOtherItemAlpha(float, float, float);
     void BlinkEnd(float);
+    void SetLabelAlpha(float alpha, float time, float delay);
+};
+class PhText : public PhWidget {
+public:
+    float GetVisibleLines() const;
+    int GetLineCount() const;
 };
 }
 namespace paf {
@@ -2845,7 +2851,7 @@ void func_0000A82C(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
 void func_00004528(void *w, void *o);
 void func_00004898(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
 void func_00004E20(paf::PhWidget *w, void *o);
-void func_00004974(s32 a, s32 b, s32 c);
+extern "C" void func_00004974(paf::PhWidget *w, void *o, bool show);
 void func_00004A10(s32 arg0, s32 arg1);
 s32 func_00005168(s32, s32, s32);
 void func_00005510(struct Unk_func_00005510_0 *arg0, s32 arg1);
@@ -2955,7 +2961,7 @@ void func_00007C50(M2C_UNK **arg0);
 void func_00007C78(M2C_UNK **arg0);
 void func_00007CA0(M2C_UNK **arg0);
 void func_00007E0C(s32 a, void *self, s32 job, s32 flag);
-void func_00007ED4(void *o);
+extern "C" s32 func_00007ED4(void *o);
 void func_00008134(s32 **arg0);
 s32 func_0000819C(s32 a0, s32 a1);
 void func_00008210(void *o);
