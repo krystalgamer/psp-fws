@@ -54,6 +54,7 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, libatrac3plus]
+      - [0x2654, c, libatrac3plus_25D4]
       - [0x27C4, c, libatrac3plus_100_2744]
       - { start: 0x371C, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x3754, type: prxpad, order: .text }
