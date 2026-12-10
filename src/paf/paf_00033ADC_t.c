@@ -1,3 +1,4 @@
+/* compiler[100]: 1.5.1 */
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -13,13 +14,77 @@ s32 func_0003F7CC(s32 arg0, s32 arg1, s32 arg2) {
     return func_0004051C(arg0, arg1, 0x400, arg2, 0);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_000354FC(s32 res, u16 id);
+
+extern "C" s32 func_0003F7F0(s32 *self, s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize) {
+    u8 *ptr;
+    s32 err = -0x76;
+    if (*self != 0) goto fail;
+    ptr = 0;
+    err = func_0004051C((s32)self, a1, 0x400, 0, (s32)&ptr);
+    if (err != 0) goto fail;
+    {
+        u32 base = func_000354FC((s32)self, 0xF004);
+        u16 tag = ptr[1] << 8;
+        tag |= ptr[0];
+        *outTag = tag;
+        u32 a = (ptr[9] << 8) | ptr[8];
+        u32 b = (ptr[10] << 16) | a;
+        u32 off = base + ((ptr[11] << 24) | b);
+        u32 c = (ptr[5] << 8) | ptr[4];
+        u32 d = (ptr[6] << 16) | c;
+        u32 sz = (ptr[7] << 24) | d;
+        *outOff = off;
+        *outSize = sz;
+    }
+    return 0;
+fail:
+    *outTag = 0;
+    *outOff = 0;
+    *outSize = 0;
+    return err;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_0003F7F0);
+#endif
 
 s32 func_0003F8BC(s32 arg0, s32 arg1, s32 arg2) {
     return func_0004051C(arg0, arg1, 0x500, arg2, 0);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0003F8E0(s32 *self, s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize) {
+    u8 *ptr;
+    s32 err = -0x76;
+    if (*self != 0) goto fail;
+    ptr = 0;
+    err = func_0004051C((s32)self, a1, 0x500, 0, (s32)&ptr);
+    if (err != 0) goto fail;
+    {
+        u32 base = func_000354FC((s32)self, 0xF006);
+        u16 tag = ptr[1] << 8;
+        tag |= ptr[0];
+        *outTag = tag;
+        u32 a = (ptr[9] << 8) | ptr[8];
+        u32 b = (ptr[10] << 16) | a;
+        u32 off = base + ((ptr[11] << 24) | b);
+        u32 c = (ptr[5] << 8) | ptr[4];
+        u32 d = (ptr[6] << 16) | c;
+        u32 sz = (ptr[7] << 24) | d;
+        *outOff = off;
+        *outSize = sz;
+    }
+    return 0;
+fail:
+    *outTag = 0;
+    *outOff = 0;
+    *outSize = 0;
+    return err;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_0003F8E0);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00034250(void *a0, void *a1, u16 *out_type, u8 **out_ptr, u32 *out_size) {
@@ -45,7 +110,36 @@ s32 func_0003FA44(s32 *arg0, s32 name, s32 *out) {
     return func_0004051C(arg0, (s32) name, 0x600, (s32) out, 0);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0003FA68(s32 *self, s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize) {
+    u8 *ptr;
+    s32 err = -0x76;
+    if (*self != 0) goto fail;
+    ptr = 0;
+    err = func_0004051C((s32)self, a1, 0x600, 0, (s32)&ptr);
+    if (err != 0) goto fail;
+    {
+        u32 base = func_000354FC((s32)self, 0xF005);
+        u16 tag = ptr[1] << 8;
+        tag |= ptr[0];
+        *outTag = tag;
+        u32 a = (ptr[0x11] << 8) | ptr[0x10];
+        u32 b = (ptr[0x12] << 16) | a;
+        *outOff = base + ((ptr[0x13] << 24) | b);
+        u32 c = (ptr[0xD] << 8) | ptr[0xC];
+        u32 d = (ptr[0xE] << 16) | c;
+        *outSize = (ptr[0xF] << 24) | d;
+    }
+    return 0;
+fail:
+    *outTag = 0;
+    *outOff = 0;
+    *outSize = 0;
+    return err;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_0003FA68);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00034438);
 
