@@ -102,7 +102,37 @@ extern "C" int func_000BA070(void *a, void *b, int *out) {
     return 0;
 }
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA09C);
+#if FW_VERSION == 100
+extern "C" s32 func_000BAF70(void *, s32, s32, void *, void *, s32, u32 *);
+
+extern "C" s32 func_000BA18C(u8 *arg0, s32 arg1, s32 arg2, s32 *err) {
+    *err = 0;
+    switch (arg2) {
+    case 1:
+        break;
+    case 0:
+    default:
+        arg2 = 0;
+        break;
+    }
+    if (__builtin_expect(arg1 < 0, 0)) {
+        *err = 0x80460003;
+        return 0;
+    }
+    if (arg1 < func_000B98DC(arg0, err)) {
+        if (__builtin_expect(*err != 0, 0)) {
+            return 0;
+        }
+        return func_000BAF70(arg0, arg1, 0, 0, 0, arg2, (u32 *)err);
+    }
+    if (*err == 0) {
+        *err = 0x80460003;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA18C);
+#endif
 #if FW_VERSION == 100
 struct Obj_BA260 {
     s32 f0, f4, f8, fC, f10;

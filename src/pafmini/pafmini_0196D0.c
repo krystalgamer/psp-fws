@@ -330,6 +330,18 @@ extern "C" s32 func_00013C80(void *, const Img_13C80 *src, const Rect_13C80 *r1,
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00013C80);
 #endif
 
+#if FW_VERSION == 100
+void func_00013DA8(Class_000D0798 *arg0, void *arg1) {
+    s32 temp_v0;
+
+    temp_v0 = arg0->unk4;
+    if (temp_v0 == 0) {
+
+    } else {
+        func_0001285C((void *)temp_v0, arg1);
+    }
+}
+#else
 void func_00013DA8(Class_000D0798 *arg0) {
     s32 temp_v0;
 
@@ -340,6 +352,7 @@ void func_00013DA8(Class_000D0798 *arg0) {
         func_0001285C(temp_v0);
     }
 }
+#endif
 
 #if FW_VERSION == 100
 struct ImageDecoder_13DD8 {

@@ -333,5 +333,52 @@ extern "C" void func_00042DF4(O12808 *o, s32 x) {
     *d = x;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_000436F8();
+
+template<class T> struct Iter_42E48 {
+    T *p;
+    Iter_42E48() {}
+    Iter_42E48(T *x) : p(x) {}
+    Iter_42E48(const Iter_42E48 &o) : p(o.p) {}
+    ~Iter_42E48() {}
+    Iter_42E48 &operator+=(s32 n) { p += n; return *this; }
+    Iter_42E48 operator+(s32 n) const { Iter_42E48 t(*this); return t += n; }
+};
+
+struct Vec_42E48 {
+    void **data;
+    u32 _size;
+    u32 size() const { return _size; }
+    Iter_42E48<void *> begin() { return Iter_42E48<void *>(data); }
+    Iter_42E48<void *> erase(Iter_42E48<void *> pos) {
+        return ((Iter_42E48<void *> (*)(Vec_42E48 *, Iter_42E48<void *>, Iter_42E48<void *>))func_000436F8)(this, pos, pos + 1);
+    }
+};
+
+struct Obj_42E48 {
+    u8 pad00[0x90];
+    Vec_42E48 vec;
+};
+
+extern "C" s32 func_00042E48(void *a0, void *target) {
+    Obj_42E48 *self = (Obj_42E48 *)a0;
+    if (self->vec.size() == 0) {
+        return 1;
+    }
+    u32 i;
+    for (i = 0; i < self->vec.size(); i++) {
+        if (self->vec.data[i] == target) {
+            break;
+        }
+    }
+    if (i == self->vec.size()) {
+        return 0;
+    }
+    self->vec.erase(self->vec.begin() + i);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00036C60", func_00042E48);
+#endif
 #endif

@@ -370,6 +370,18 @@ extern "C" s32 func_0004426C(void *, const Img_4426C *src, const Rect_4426C *r1,
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004426C);
 #endif
 
+#if FW_VERSION == 100
+void func_00044394(Class_0016AAE0 *arg0, void *arg1) {
+    s32 temp_v0;
+
+    temp_v0 = arg0->unk4;
+    if (temp_v0 == 0) {
+
+    } else {
+        func_00042E48((void *)temp_v0, arg1);
+    }
+}
+#else
 void func_00044394(Class_0016AAE0 *arg0) {
     s32 temp_v0;
 
@@ -380,6 +392,7 @@ void func_00044394(Class_0016AAE0 *arg0) {
         func_00042E48(temp_v0);
     }
 }
+#endif
 
 #if FW_VERSION == 100
 struct ImageDecoder_443C4 {

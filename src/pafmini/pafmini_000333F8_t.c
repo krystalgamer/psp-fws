@@ -1032,7 +1032,54 @@ extern "C" void func_00012808(O12808 *o, s32 x) {
     *d = x;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_0001310C();
+
+template<class T> struct Iter_1285C {
+    T *p;
+    Iter_1285C() {}
+    Iter_1285C(T *x) : p(x) {}
+    Iter_1285C(const Iter_1285C &o) : p(o.p) {}
+    ~Iter_1285C() {}
+    Iter_1285C &operator+=(s32 n) { p += n; return *this; }
+    Iter_1285C operator+(s32 n) const { Iter_1285C t(*this); return t += n; }
+};
+
+struct Vec_1285C {
+    void **data;
+    u32 _size;
+    u32 size() const { return _size; }
+    Iter_1285C<void *> begin() { return Iter_1285C<void *>(data); }
+    Iter_1285C<void *> erase(Iter_1285C<void *> pos) {
+        return ((Iter_1285C<void *> (*)(Vec_1285C *, Iter_1285C<void *>, Iter_1285C<void *>))func_0001310C)(this, pos, pos + 1);
+    }
+};
+
+struct Obj_1285C {
+    u8 pad00[0x90];
+    Vec_1285C vec;
+};
+
+extern "C" s32 func_0001285C(void *a0, void *target) {
+    Obj_1285C *self = (Obj_1285C *)a0;
+    if (self->vec.size() == 0) {
+        return 1;
+    }
+    u32 i;
+    for (i = 0; i < self->vec.size(); i++) {
+        if (self->vec.data[i] == target) {
+            break;
+        }
+    }
+    if (i == self->vec.size()) {
+        return 0;
+    }
+    self->vec.erase(self->vec.begin() + i);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_0001285C);
+#endif
 
 extern "C" void func_000128F8(void ***pp);
 

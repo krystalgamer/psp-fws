@@ -3002,7 +3002,37 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F5E8);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" s32 func_000A04BC(void *, s32, s32, void *, void *, s32, u32 *);
+
+extern "C" s32 func_0009F6D8(u8 *arg0, s32 arg1, s32 arg2, s32 *err) {
+    *err = 0;
+    switch (arg2) {
+    case 1:
+        break;
+    case 0:
+    default:
+        arg2 = 0;
+        break;
+    }
+    if (__builtin_expect(arg1 < 0, 0)) {
+        *err = 0x80460003;
+        return 0;
+    }
+    if (arg1 < func_0009EE28(arg0, err)) {
+        if (__builtin_expect(*err != 0, 0)) {
+            return 0;
+        }
+        return func_000A04BC(arg0, arg1, 0, 0, 0, arg2, (u32 *)err);
+    }
+    if (*err == 0) {
+        *err = 0x80460003;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F6D8);
+#endif
 #endif
 
 #if FW_VERSION == 100
