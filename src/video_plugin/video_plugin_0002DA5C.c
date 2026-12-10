@@ -481,7 +481,70 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002E7D0);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_000445D4);
 
+#if FW_VERSION == 100
+extern "C" {
+    extern const char D_000445A4[];
+    extern const char D_000445C4[];
+    s32 sce_paf_private_memcmp(const void *, const void *, u32);
+}
+
+extern "C" s32 func_0002E8CC(const char *name, u8 *dir, void **outObj, u32 *outSize, void **outFp) {
+    char buf[0x100];
+    void *hdr = 0;
+    s32 ret;
+    u32 n;
+    outObj[1] = dir;
+    sce_paf_private_strncpy((s32)buf, (s32)(dir + 8), 0xFF);
+    sce_paf_private_strcat(buf, "CLIPINF/");
+    sce_paf_private_strcat(buf, name);
+    sce_paf_private_strcat(buf, D_000445C4);
+    *outFp = ((void *(*)(const char *))func_0002DF54)(buf);
+    if (*outFp == 0) {
+        ret = 2;
+        goto err;
+    }
+    hdr = ((void *(*)(s32))func_0002F30C)(0x38);
+    if (hdr == 0) {
+        ret = 4;
+        goto err;
+    }
+    n = ((u32 (*)(void *, s32, s32, void *))func_0002E020)(hdr, 1, 0x28, *outFp);
+    if (n == 0x28) {
+        *outSize = func_0002F2E0((s32)((u8 *)hdr + 0xC));
+        if (((s32 (*)(void *, s32, s32))func_0002E03C)(*outFp, 0, 0) != 0) {
+            ret = 0xA;
+            goto err;
+        }
+        ((void (*)(void *))func_0002F328)(hdr);
+        *outObj = ((void *(*)(s32))func_0002F30C)(*outSize + 0x10);
+        if (*outObj == 0) {
+            ret = 4;
+            goto err;
+        }
+        n = ((u32 (*)(void *, s32, u32, void *))func_0002E020)(*outObj, 1, *outSize, *outFp);
+        if (n != *outSize) {
+            ret = 0xA;
+            goto err;
+        }
+        if (sce_paf_private_memcmp(*outObj, D_000445A4, 4) != 0) {
+            return 2;
+        }
+        ret = 0;
+        goto done;
+    }
+    ret = 0xA;
+err:
+    ((void (*)(void *))func_0002F328)(hdr);
+    ((void (*)(void *))func_0002F328)(*outObj);
+    ((void (*)(void *))func_0002DFC8)(*outFp);
+    *outObj = 0;
+    *outSize = 0;
+done:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002E8CC);
+#endif
 
 s32 func_0002EA60(s32 *arg0, void *arg1) {
     sce_paf_private_memcpy(arg1, *arg0 + 4, 4);
