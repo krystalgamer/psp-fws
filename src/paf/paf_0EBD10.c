@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -269,7 +270,66 @@ INCLUDE_RODATA("nonmatchings/paf_0EBD10", D_0019AC04);
 
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000EC398);
 
+#if FW_VERSION == 100
+extern "C" void sceGumPushMatrix(void);
+extern "C" void sceGumScale(const void *);
+extern "C" void sceGumPopMatrix(void);
+extern "C" void func_000F0D20(s32);
+
+struct Vec3_ECA00 { float x, y, z; };
+struct Vec4_ECA00 { float x, y, z, w; };
+struct VtECA00 {
+    void *f00, *f04;
+    void (*render)(void *, void *, Vec4_ECA00 *);
+};
+struct ChildECA00 {
+    VtECA00 *vt;
+};
+struct SubECA00 {
+    u8 pad[0xC];
+    ChildECA00 *children[10];
+};
+struct ObjECA00 {
+    u8 pad0[0x676];
+    u8 state;
+    u8 pad677[0x9];
+    SubECA00 sub;
+};
+
+extern "C" void func_000ECA00(s32 arg0) {
+    ObjECA00 *self = (ObjECA00 *) arg0;
+    u8 st = self->state;
+    if (st < 2) {
+        if (st == 0) {
+            self->state = 1;
+        } else {
+            Vec3_ECA00 zero;
+            zero.x = 0.0f;
+            zero.y = 0.0f;
+            zero.z = 0.0f;
+            sceGumPushMatrix();
+            sceGumScale(&zero);
+            self->state = 2;
+            SubECA00 *sub = &self->sub;
+            for (s32 i = 0; i < 10; i++) {
+                Vec4_ECA00 col;
+                col.x = 1.0f;
+                col.y = 1.0f;
+                col.z = 1.0f;
+                col.w = 1.0f;
+                sub->children[i]->vt->render(sub->children[i], self, &col);
+                if (func_000D0574((struct Unk_func_000D0574_0 *) sub->children[i]) == 0) {
+                    self->state = 1;
+                }
+            }
+            sceGumPopMatrix();
+        }
+    }
+    func_000F0D20(arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ECA00);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00090F74(char *a0, s32 a1, bool a2);
@@ -286,7 +346,50 @@ INCLUDE_ASM("nonmatchings/paf_0EBD10", func_00090F74);
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ECAD0);
 #endif
 
+#if FW_VERSION == 100
+struct VecF_ECB18 {
+    float *data;
+    u32 count;
+    u32 size() const { return count; }
+    float &operator[](u32 i) { return data[i]; }
+};
+struct WidgetECB18 {
+    void **vt;
+};
+struct ObjECB18 {
+    void **vt;
+    u8 pad04[0x31C];
+    float f320;
+    u8 pad324[0x30];
+    float f354;
+    u8 pad358[0x318];
+    WidgetECB18 *f670;
+    u8 pad674[0x40];
+    VecF_ECB18 vec;
+};
+
+extern "C" s32 func_000ECB18(s32 arg0, s32 style, float val) {
+    ObjECB18 *self = (ObjECB18 *) arg0;
+    if (style != 0x33) {
+        return ((paf::PhWidget *) self)->SetStyle(style, val);
+    }
+    if (val > 0.0f) {
+        for (u32 i = 1; i < self->vec.size(); i++) {
+            self->vec[i] = val;
+        }
+        float w = val * (float) (self->vec.size() - 1);
+        self->f354 = w;
+        if (self->f320 == 0.0f) {
+            vec4 tmp(w + 44.0f, 0.0f, 0.0f, 1.0f);
+            ((void (*)(void *, s32, const vec4 &)) self->f670->vt[0x74 / 4])(self->f670, 0x12, tmp);
+        }
+        ((void (*)(void *)) self->vt[0xC8 / 4])(self);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ECB18);
+#endif
 
 #if FW_VERSION == 280
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000EC980);

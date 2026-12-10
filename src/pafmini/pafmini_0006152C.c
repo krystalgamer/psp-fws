@@ -794,7 +794,66 @@ INCLUDE_RODATA("nonmatchings/pafmini_0006152C", D_000D8CF4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_0006443C);
 
+#if FW_VERSION == 100
+extern "C" void sceGumPushMatrix(void);
+extern "C" void sceGumScale(const void *);
+extern "C" void sceGumPopMatrix(void);
+extern "C" void func_00068DC4(s32);
+
+struct Vec3_64AA4 { float x, y, z; };
+struct Vec4_64AA4 { float x, y, z, w; };
+struct Vt64AA4 {
+    void *f00, *f04;
+    void (*render)(void *, void *, Vec4_64AA4 *);
+};
+struct Child64AA4 {
+    Vt64AA4 *vt;
+};
+struct Sub64AA4 {
+    u8 pad[0xC];
+    Child64AA4 *children[10];
+};
+struct Obj64AA4 {
+    u8 pad0[0x676];
+    u8 state;
+    u8 pad677[0x9];
+    Sub64AA4 sub;
+};
+
+extern "C" void func_00064AA4(s32 arg0) {
+    Obj64AA4 *self = (Obj64AA4 *) arg0;
+    u8 st = self->state;
+    if (st < 2) {
+        if (st == 0) {
+            self->state = 1;
+        } else {
+            Vec3_64AA4 zero;
+            zero.x = 0.0f;
+            zero.y = 0.0f;
+            zero.z = 0.0f;
+            sceGumPushMatrix();
+            sceGumScale(&zero);
+            self->state = 2;
+            Sub64AA4 *sub = &self->sub;
+            for (s32 i = 0; i < 10; i++) {
+                Vec4_64AA4 col;
+                col.x = 1.0f;
+                col.y = 1.0f;
+                col.z = 1.0f;
+                col.w = 1.0f;
+                sub->children[i]->vt->render(sub->children[i], self, &col);
+                if (func_0004BE34((struct Unk_func_0004BE34_0 *) sub->children[i]) == 0) {
+                    self->state = 1;
+                }
+            }
+            sceGumPopMatrix();
+        }
+    }
+    func_00068DC4(arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_00064AA4);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0007CAD0(char *a0, s32 a1, bool a2);
@@ -809,7 +868,50 @@ extern "C" s32 func_0007CAD0(char *a0, s32 a1, bool a2) {
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_0007CAD0);
 #endif
 
+#if FW_VERSION == 100
+struct VecF_64BBC {
+    float *data;
+    u32 count;
+    u32 size() const { return count; }
+    float &operator[](u32 i) { return data[i]; }
+};
+struct Widget64BBC {
+    void **vt;
+};
+struct Obj64BBC {
+    void **vt;
+    u8 pad04[0x31C];
+    float f320;
+    u8 pad324[0x30];
+    float f354;
+    u8 pad358[0x318];
+    Widget64BBC *f670;
+    u8 pad674[0x40];
+    VecF_64BBC vec;
+};
+
+extern "C" s32 func_00064BBC(s32 arg0, s32 style, float val) {
+    Obj64BBC *self = (Obj64BBC *) arg0;
+    if (style != 0x33) {
+        return ((paf::PhWidget *) self)->SetStyle(style, val);
+    }
+    if (val > 0.0f) {
+        for (u32 i = 1; i < self->vec.size(); i++) {
+            self->vec[i] = val;
+        }
+        float w = val * (float) (self->vec.size() - 1);
+        self->f354 = w;
+        if (self->f320 == 0.0f) {
+            vec4 tmp(w + 44.0f, 0.0f, 0.0f, 1.0f);
+            ((void (*)(void *, s32, const vec4 &)) self->f670->vt[0x74 / 4])(self->f670, 0x12, tmp);
+        }
+        ((void (*)(void *)) self->vt[0xC8 / 4])(self);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_00064BBC);
+#endif
 
 #if FW_VERSION == 100
 struct PhNumSpin_64D3C {
