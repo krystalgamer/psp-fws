@@ -33,7 +33,24 @@ extern "C" s32 func_000412E8(Ver412E8 *a, Ver412E8 *b) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0005A1D0_n", func_000413A8);
+extern "C" {
+    extern char D_0005315C[];
+    s32 sce_paf_private_sprintf(char *, const char *, ...);
+}
+
+extern "C" char *func_000413A8(u8 *self, u32 idx, char *out, u32 out_len) {
+    if (out != 0 && idx < *(u32 *) (self + 0xAC0)) {
+        u8 *e = (u8 *) ((idx << 5) + (u32) *(u8 **) (self + 0xAB8));
+        sce_paf_private_sprintf(D_0005315C, "%03dMNV01/M4V%c%04d", *(u16 *) (e + 2), *(u8 *) (e + 1), *(u16 *) (e + 6));
+        if ((u32) sce_paf_private_strlen((s32) D_0005315C) < out_len) {
+            sce_paf_private_strcpy(out, D_0005315C);
+            goto done;
+        }
+    }
+    out = 0;
+done:
+    return out;
+}
 
 extern "C" s32 sce_paf_private_swprintf(s32, s32, s32, s32, s32);
 extern char D_00065948[];

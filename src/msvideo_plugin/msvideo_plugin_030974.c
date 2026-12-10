@@ -1,3 +1,4 @@
+/* cflags[100]: -O2 */
 /* cflags: -Os */
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
@@ -47,7 +48,46 @@ s32 func_000266EC(void *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_030974", func_00030A3C);
+extern "C" {
+    s32 func_00030D04(void *);
+    s32 func_00030DC4(Unk_func_00030E24_0 *, s32, s32, s32, s32);
+}
+
+struct Msv30A3C {
+    s32 *f0;
+    s32 *f4;
+    s32 f8;
+};
+
+s32 func_00030A3C(s32 arg0) {
+    Msv30A3C **out = (Msv30A3C **) arg0;
+    Msv30A3C *p = (Msv30A3C *) sce_paf_private_malloc(sizeof(Msv30A3C));
+
+    if (p == NULL) {
+        return 2;
+    }
+    p->f8 = 0;
+    s32 r = func_000310BC(&p->f4);
+    if (r != 0) {
+        sce_paf_private_free(p);
+        return r;
+    }
+    r = func_00030D04(p);
+    if (r != 0) {
+        func_000310FC((s32) p->f4);
+        sce_paf_private_free(p);
+        return r;
+    }
+    r = func_00030DB8(p->f0, (s32) p->f4);
+    if (r != 0) {
+        func_000310FC((s32) p->f4);
+        func_00030D84((s32) p->f0);
+        sce_paf_private_free(p);
+        return r;
+    }
+    *out = p;
+    return 0;
+}
 
 s32 func_000267C8(s32 arg0) {
     func_00030D84(M2C_FIELD(arg0, s32 *, 0));
@@ -76,7 +116,27 @@ extern "C" s32 func_00030B50(O30B50 *o, s32 x) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_030974", func_00030BAC);
+extern "C" s32 func_00030BAC(Msv30A3C *self, s32 a1, s32 a2, s32 a3, s32 a4) {
+    if (func_00030DC4((Unk_func_00030E24_0 *) self->f0, a1, a2, a3, a4) != 0) {
+        s32 state;
+        func_00030E24((Unk_func_00030E24_0 *) self->f0, &state);
+        s32 saved = state;
+        if (saved != 1) {
+            return 1;
+        }
+        self->f8 = 3;
+        s32 r = func_00030E34((s32) self->f0);
+        self->f8 = saved;
+        if (r != 0) {
+            return 1;
+        }
+        if (func_00030DC4((Unk_func_00030E24_0 *) self->f0, a1, a2, a3, a4) != 0) {
+            return 1;
+        }
+    }
+    self->f8 = 2;
+    return 0;
+}
 
 s32 func_00026950(void *arg0, s32 *arg1) {
     *arg1 = M2C_FIELD(arg0, s32 *, 8);

@@ -84,7 +84,51 @@ s32 func_0003E870(const char *arg0) {
     return sceIoGetstat(arg0, buf) == 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003E500", func_0003E890);
+extern "C" {
+    extern const char *D_00061C50[2];
+    s32 sceIoDopen(const char *);
+    s32 sceIoDread(s32, void *);
+    s32 sceIoDclose(s32);
+}
+
+struct MuDirEnt {
+    u8 stat[0x58];
+    char name[0x100];
+    void *priv;
+    u32 pad;
+};
+
+extern "C" s32 func_0003E890(const char *path) {
+    s32 empty = 1;
+    s32 dfd = sceIoDopen(path);
+    if (__builtin_expect(dfd < 0, 0)) {
+        return 1;
+    }
+    MuDirEnt ent;
+    for (;;) {
+        ent.priv = 0;
+        s32 r = sceIoDread(dfd, &ent);
+        if (__builtin_expect(r == 0, 0)) {
+            break;
+        }
+        if (__builtin_expect(r < 0, 0)) {
+            break;
+        }
+        s32 skip = 0;
+        for (u32 i = 0; i < 2; i++) {
+            if (__builtin_expect(sce_paf_private_strcmp(ent.name, D_00061C50[i]) == 0, 1)) {
+                skip = 1;
+                break;
+            }
+        }
+        if (!skip) {
+            empty = 0;
+            break;
+        }
+    }
+    sceIoDclose(dfd);
+    return empty;
+}
 
 Class_0005F7B8::Class_0005F7B8() : unk4(-1), unk8(0), unkC(0), unk10(0), unk14(0), unk18(0) {
 }
