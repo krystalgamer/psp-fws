@@ -676,7 +676,67 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00033C60);
 #endif
 
 #if FW_VERSION < 152
+#if FW_VERSION == 100
+extern "C" void func_0004D318(void *, u32, u32 *);
+
+extern "C" s32 func_0003078C(void *arg0, u32 *outMin, u32 *outMax, u32 start, u32 len) {
+    s32 count;
+    u32 val;
+    u32 extra;
+    u32 maxIdx = 0;
+    u32 maxTrack = 0;
+    u32 maxVal = 0;
+    u32 minVal = 0xFFFFFFFF;
+    u32 track = 0;
+    void *stbl;
+    if (*(u32 *)((u8 *)arg0 + 8) != 0) {
+        do {
+            u8 *tr = (u8 *) func_00042278((s32) arg0, (s32) track);
+            if (*(void **)(tr + 0x284) != 0) {
+                stbl = *(void **)(tr + 0x284);
+            } else {
+                stbl = tr + 0x178;
+            }
+            func_0003E788(stbl, &count);
+            for (u32 i = 0; i < (u32) count; i++) {
+                func_0004D318(stbl, i, &val);
+                if (val >= start && val < start + len) {
+                    continue;
+                }
+                if (val < minVal) {
+                    minVal = val;
+                }
+                if (val >= maxVal) {
+                    maxVal = val;
+                    maxIdx = i;
+                    maxTrack = track;
+                }
+            }
+            track++;
+        } while (track < *(u32 *)((u8 *)arg0 + 8));
+    }
+    if (minVal != 0xFFFFFFFF) {
+        u8 *tr = (u8 *) func_00042278((s32) arg0, (s32) maxTrack);
+        if (*(void **)(tr + 0x284) != 0) {
+            stbl = *(void **)(tr + 0x284);
+        } else {
+            stbl = tr + 0x178;
+        }
+        if (func_0004BB24((s32) stbl, maxIdx, (s32) &extra, 0) != 0) {
+            return 0x101A;
+        }
+        if (0xFFFFFFFF - maxVal < extra) {
+            return 0x1018;
+        }
+        maxVal += extra;
+    }
+    *outMin = minVal;
+    *outMax = maxVal;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003078C);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 280
