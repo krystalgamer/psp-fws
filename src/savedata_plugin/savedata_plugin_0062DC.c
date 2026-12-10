@@ -140,9 +140,147 @@ s32 func_00007CB4(void *self, s32 job) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007CB4);
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006A64);
+#if FW_VERSION == 100
+namespace vsh {
+void BusyIcon_Dec();
+}
 
+struct VObj6A64 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual paf::View *v24();
+};
+
+struct Obj6A64 {
+    u8 pad00[0x14];
+    s32 f14;
+    s32 f18;
+    VObj6A64 *f1C;
+    u8 pad20[0xC];
+    s32 f2C;
+    u8 pad30[0x21];
+    u8 f51;
+};
+
+extern "C" void func_00006A64(s32 a0, Obj6A64 *self, s32 a2, u32 code) {
+    vsh::BusyIcon_Dec();
+    if (self == 0) {
+        return;
+    }
+    func_0000D850(self->f2C);
+    D_00021CB0 = 0;
+    func_0000E554(self->f18, a2, 3);
+    if (self->f51 != 0) {
+        return;
+    }
+    if (a0 != 0) {
+        return;
+    }
+    if (code == 0) {
+        paf::View *v = self->f1C->v24();
+        void *root = v->PageRoot((const char *) &D_000221AC);
+        if (root != 0) {
+            func_00008E98((s32) root, (s32) self);
+        }
+    } else if (code == 0x80101010) {
+        func_00010104(1, 0);
+        func_0000B22C(self->f14, 0x80101010, (s32) func_00009A60);
+    } else {
+        func_00010104(1, 0);
+        func_0000B22C(self->f14, 0x80101013, (s32) func_00008494);
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006A64);
+#endif
+
+#if FW_VERSION == 100
+struct Sub38_6B8C {
+    u8 pad00[0x330];
+    s32 f330;
+    u8 pad334[8];
+    s32 f33C;
+};
+
+struct Sub20_50_6B8C {
+    u8 pad00[0x18];
+    s32 f18;
+};
+
+struct Sub20_6B8C {
+    u8 pad00[0x50];
+    Sub20_50_6B8C *f50;
+};
+
+struct Sub24_6B8C {
+    u8 pad00[0x1C];
+    u8 f1C;
+};
+
+struct Obj6B8C {
+    u8 pad00[0x20];
+    Sub20_6B8C *f20;
+    Sub24_6B8C *f24;
+    u8 pad28[0x10];
+    Sub38_6B8C *f38;
+};
+
+struct Ent6B8C {
+    s32 f00;
+    const char *f04;
+};
+
+struct Wrap6B8C {
+    u8 pad00[0x1C];
+    Ent6B8C *f1C;
+};
+
+extern "C" void func_0001130C(void *, const char *);
+
+extern "C" s32 func_00006B8C(Obj6B8C *self, s32 job) {
+    if (self == 0) {
+        return -1;
+    }
+    Class_000227B8Ex *l = (Class_000227B8Ex *) self->f20;
+    s32 idx = -1;
+    if (self->f38->f330 != 0) {
+        idx = self->f38->f33C;
+    }
+    Ent6B8C *e = ((Wrap6B8C *) func_00012CB4(l, idx))->f1C;
+    if ((self->f24->f1C & 1) != 0) {
+        return 0x80105005;
+    }
+    if (Job_isCanceled(job)) {
+        return -1;
+    }
+    s32 a, b;
+    func_0000978C(e, &a, &b);
+    if (b == 1) {
+        if (D_00021CAC == 0) {
+            return 0x80101011;
+        }
+        const char *path = e->f04;
+        Str_00011150 s;
+        func_0001130C(&s, path);
+        if (func_0000AA28((void *) e->f04) != 0) {
+            return 0x80102102;
+        }
+        if (func_00009B04(self->f24, self->f20->f50->f18) == 0) {
+            return 0x80105002;
+        }
+    }
+    return func_000096D8(e);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006B8C);
+#endif
 
 extern "C" s32 func_00006CD4(void *self, s32 job) {
     s32 idx;
@@ -368,7 +506,53 @@ extern "C" s32 func_00007E9C(void *arg0, s32 arg1) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct Root92F0 {
+    u8 pad00[0x1D0];
+    s32 f1D0;
+};
+
+extern M2C_UNK D_000222F4;
+
+extern "C" void func_000092F0(s32 a0, Obj6A64 *self, s32 a2, u32 code) {
+    vsh::BusyIcon_Dec();
+    if (self == 0) {
+        return;
+    }
+    func_00010104(2, 1);
+    func_0000D850(self->f2C);
+    func_0000E554(self->f18, a2, 3);
+    if (self->f51 != 0) {
+        return;
+    }
+    if (a0 != 0) {
+        return;
+    }
+    paf::View *v = self->f1C->v24();
+    Root92F0 *root = (Root92F0 *) v->PageRoot((const char *) &D_000221AC);
+    if (root == 0) {
+        return;
+    }
+    if (code == 0) {
+        func_000065FC(5);
+        s32 dlg = self->f2C;
+        s32 parent = root->f1D0;
+        paf::View *v2 = self->f1C->v24();
+        const u16 *msg = (const u16 *) scePaf_BB3CBD19((s32) v2, &D_000222F4, -1);
+        Str_000020C4 s;
+        s32 unused[4];
+        *(u16 **) &s = (u16 *) &PRX_ZERO;
+        *((s32 *) &s + 1) = 0;
+        ((VWStr *) &s)->Assign(msg);
+        func_0000D7B0(dlg, parent, (s32) &s, 2, (s32) func_00009438, 2, 0, (s32) self);
+    } else {
+        func_00010104(1, 0);
+        func_0000B22C(self->f14, 0x80101013, (s32) func_00008494);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000092F0);
+#endif
 
 #if FW_VERSION == 100
 void func_00009438(void *arg0, void *arg1) {
