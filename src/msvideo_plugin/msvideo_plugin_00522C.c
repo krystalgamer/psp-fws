@@ -1156,7 +1156,46 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000ACA4);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00061BA0);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+struct V762C {
+    void *f0[4];
+    void (*v10)(void *);
+    void *f14;
+    void (*v18)(void *);
+    void *f1C[3];
+    void (*v28)(void *);
+};
+struct S762C {
+    V762C *vt;
+    u8 p4[0xC];
+    bool f10;
+    u8 p11[7];
+    u8 f18;
+};
+extern "C" void func_0000D888(Unk_D_000663E8 *o, s32 a, float t);
+extern "C" s32 func_0000EF10(void *);
+
+/* leave the page: hide the back button, close the panel and resume the page below */
+extern "C" s32 func_0000762C(void) {
+    Unk_D_000663E8 *panel = D_000663E8;
+    S762C *page = (S762C *) D_00065FB8;
+    vsh::ShowButtonNavigation_Back(false);
+    func_00001B80(0, 0);
+    if (panel != 0) {
+        func_0000D888(panel, 1, 200.0f);
+    }
+    if (page != 0 && page->f10) {
+        page->vt->v10(page);
+        if (page->f18 != 0 && func_0000EF10(page) == 0) {
+            page->vt->v28(page);
+            page->vt->v18(page);
+        }
+    }
+    return 1;
+}
+/* the 8-byte header (offset-to-top, RTTI) of the vtable at D_00061BA0 */
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_000464B8);
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000762C);
 #endif
 

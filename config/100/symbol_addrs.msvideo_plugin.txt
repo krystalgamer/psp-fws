@@ -1587,3 +1587,4 @@ D_000493C4 = 0x000493C4; // size:0xC
 
 D_000487AC = 0x000487AC; // force_not_migration:True
 D_00048A58 = 0x00048A58; // force_not_migration:True
+D_000464B8 = 0x000464B8; // vtable header of Class_00061BA0
