@@ -8170,12 +8170,20 @@ s32 func_000BD65C(s32, s32);
 void func_000BD654(s8 *arg0);
 s32 func_000BD7E4(s32 arg0);
 void func_000BE00C(s16 arg0, s16 arg1, s16 arg2);
+#if FW_VERSION == 100
+void func_000BE040(void *);
+#else
 void func_000BE040(void);
+#endif
 void func_000BE048(s16 arg0, s16 arg1, s16 arg2);
 void func_000BE084(s16 arg0, s16 arg1, s16 arg2);
 void func_000BE094(void *arg0, s32 arg1);
 s32 func_000BE0C8(s32, s32, s32, s32);
+#if FW_VERSION == 100
+void func_000BE184(s32);
+#else
 s32 func_000BE184(s32);
+#endif
 void func_000BE764(s32 arg0, s32 arg1, s32 arg2);
 void func_000BE784(int, int *, int, int);
 s32 func_000BEA5C(void);
