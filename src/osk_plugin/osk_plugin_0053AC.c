@@ -91,7 +91,36 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
     }
 }
 
+#if FW_VERSION == 100
+s32 func_00005684(OskEdit *o, s32 mode) {
+    s32 pos = o->unk460;
+    if (o->unk468 > 0) {
+        pos = o->unk464 + o->unk468;
+    }
+    o->unk438 = mode;
+    func_00009724(D_0000E408[mode].keys, D_0000E408[mode].unk04, D_0000E408[mode].unk08, D_0000E408[mode].unk0C);
+    o->onReset(o->cbArg, 0);
+    if (o->onMode != 0) {
+        o->onMode(o->cbArg, D_0000E408[o->unk438].keys, D_0000E408[o->unk438].unk04, D_0000E408[o->unk438].unk08, o->unk43C, D_0000E408[o->unk438].unk0C);
+    }
+    o->unk460 = pos;
+    o->unk46C = pos;
+    o->unk464 = pos;
+    o->unk470 = 0;
+    o->unk468 = 0;
+    if ((u32)o->unk460 > o->text418->GetTextLength()) {
+        o->unk460 = o->text418->GetTextLength();
+    }
+    o->unk464 = o->unk460;
+    o->unk46C = o->unk460;
+    o->unk468 = 0;
+    o->unk470 = 0;
+    func_00008408(o, o->unk454);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00005684);
+#endif
 
 void func_000057A8(OskRepeat *r)
 {
@@ -899,7 +928,34 @@ s32 func_000090A0(OskEdit *o)
     return 1;
 }
 
+#if FW_VERSION == 100
+s32 func_0000C404(OskEdit *o) {
+    char buf1[0x100];
+    u16 buf2[0x100];
+
+    o->ime->Begin(o->ime);
+    if (o->ime->Convert(o->ime, 0, 0, 0, 0x100, buf1, &o->unk484, &o->unk004, o) == 0) {
+        func_000094D8(o->sub, o->unk000 > 0);
+        func_0000AD20(0, buf2, 0x200, buf1);
+        VWStr tmp;
+        s32 pad[4];
+        u16 wbuf[0x40];
+        long start, len;
+        tmp.Assign(D_00012390);
+        scePaf_D6CDB3BB(buf2, wbuf, 0x40);
+        tmp.Assign(wbuf);
+        s32 n = func_00008658(o, 0, o->unk46C, o->unk470, &tmp);
+        o->ime->GetRange(o->ime, buf1, 0x100, (s32 *)&start, (s32 *)&len);
+        o->unk464 = o->unk46C + start;
+        o->unk468 = len;
+        o->unk470 = n;
+        func_00008408(o, o->unk454);
+    }
+    return o->unk484 == 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000C404);
+#endif
 
 s32 func_00009284(OskEdit *o)
 {
