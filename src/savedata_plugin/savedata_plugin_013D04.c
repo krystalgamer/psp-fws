@@ -16,7 +16,60 @@ void func_00011A84(void *arg0) {
     sce_paf_private_memcpy(&D_00022F0C, arg0, 0x10);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00011AD4);
+/* one preallocated work buffer of the pool */
+struct SdPoolBuf {
+    void *buf;
+    u16 size;
+    u8 used;
+};
+
+/* allocate the buffer pool: count buffers of size bytes (rounded up to 16) */
+extern "C" s32 func_00011AD4(u8 count, u16 reqSize) {
+    D_00021CB8 = 0;
+    D_00021CBC = count;
+    if (D_00021CBC <= 0) {
+        return 0x80084006;
+    }
+    D_00021CB8 = (s32) func_00013CAC(count * sizeof(SdPoolBuf));
+    if (D_00021CB8 == 0) {
+        return 0x80084006;
+    }
+    s32 ret;
+    s32 size = reqSize;
+    if (size < 0x800) {
+        func_00013D04(D_00021CB8);
+        ret = 0x80084005;
+        D_00021CB8 = 0;
+        return ret;
+    }
+    size = (size + 15) / 16 * 16;
+    s32 i;
+    for (i = 0; i < D_00021CBC; i++) {
+        SdPoolBuf *e = (SdPoolBuf *) (i * sizeof(SdPoolBuf) + D_00021CB8);
+        e->used = 0;
+        e->size = 0;
+        e->buf = 0;
+    }
+    for (i = 0; i < D_00021CBC; i++) {
+        ((SdPoolBuf *) D_00021CB8)[i].buf = func_00013CD8(16, size);
+        if (((SdPoolBuf *) D_00021CB8)[i].buf == 0) {
+            for (s32 j = 0; j < i; j++) {
+                if (((SdPoolBuf *) D_00021CB8)[j].buf != 0) {
+                    func_00013D04((s32) ((SdPoolBuf *) D_00021CB8)[j].buf);
+                    ((SdPoolBuf *) D_00021CB8)[j].buf = 0;
+                }
+            }
+            goto fail;
+        }
+        ((SdPoolBuf *) D_00021CB8)[i].size = size;
+    }
+    return 0;
+fail:
+    func_00013D04(D_00021CB8);
+    D_00021CB8 = 0;
+    return 0x80084003;
+}
+
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_000227B8);
 

@@ -16,22 +16,22 @@ template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-s32 func_00007F74(void) {
+void *func_00007F74(u32 size) {
     if (D_00047D24 == NULL) {
         return 0;
     }
-    return D_00047D24();
+    return D_00047D24(size);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_011490", func_00007F74);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00007FA0(void) {
+void *func_00007FA0(u32 align, u32 size) {
     if (D_00047D28 == NULL) {
         return 0;
     }
-    return D_00047D28();
+    return D_00047D28(align, size);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_011490", func_00007FA0);

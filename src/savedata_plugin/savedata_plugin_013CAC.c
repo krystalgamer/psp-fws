@@ -6,22 +6,22 @@
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-s32 func_00013CAC(void) {
+void *func_00013CAC(u32 size) {
     if (D_00022F0C == NULL) {
         return 0;
     }
-    return D_00022F0C();
+    return D_00022F0C(size);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_013CAC", func_00013CAC);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00013CD8(void) {
+void *func_00013CD8(u32 align, u32 size) {
     if (D_00022F10 == NULL) {
         return 0;
     }
-    return D_00022F10();
+    return D_00022F10(align, size);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_013CAC", func_00013CD8);

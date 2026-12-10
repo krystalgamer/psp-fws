@@ -19,13 +19,13 @@ INCLUDE_ASM("nonmatchings/savedata_utility_01080C", func_00017620);
 #endif
 
 #if FW_VERSION == 100
-s32 func_0001764C(void) {
-    s32 (*fn)(void) = (s32 (*)(void)) D_00025B30;
+void *func_0001764C(u32 align, u32 size) {
+    void *(*fn)(u32, u32) = (void *(*)(u32, u32)) D_00025B30;
 
     if (fn == NULL) {
         return 0;
     }
-    return fn();
+    return fn(align, size);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_01080C", func_0001764C);

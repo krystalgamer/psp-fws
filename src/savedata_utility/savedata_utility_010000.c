@@ -180,7 +180,7 @@ struct C10654 {
     u8 f50;
 };
 extern const char D_0001FCF0[];
-extern "C" s32 func_000108E8(s32, s32);
+extern "C" s32 func_000108E8(u8 count, u16 reqSize);
 extern "C" s32 vshRegSysconfGetParentalLockLevel(s32 *);
 
 extern "C" s32 func_00010654(void *self_p, s32 arg1, s32 arg2) {

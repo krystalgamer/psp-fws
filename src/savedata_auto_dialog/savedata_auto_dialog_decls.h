@@ -1596,8 +1596,8 @@ extern u8 D_00020A25;
 extern s32 D_00020A2C;
 extern s32 D_00020A30;
 extern s8 D_000214A9;
-extern s32 (*D_00047D24)(void);
-extern s32 (*D_00047D28)(void);
+extern void *(*D_00047D24)(u32 size);
+extern void *(*D_00047D28)(u32 align, u32 size);
 extern s32 D_00047D2C;
 extern M2C_UNK D_00047D34;
 extern struct D_00047E40_s D_00047E40;
@@ -1971,8 +1971,8 @@ void func_00007824(void *arg0, s32 arg1);
 s32 func_00007824(...);
 #endif
 M2C_UNK *func_00007F68(void);
-s32 func_00007F74(void);
-s32 func_00007FA0(void);
+void *func_00007F74(u32 size);
+void *func_00007FA0(u32 align, u32 size);
 void func_00007FCC(s32 arg0);
 s32 func_00008040(struct Unk_func_00008040_0 *arg0);
 void func_0000809C(s32 a0, void *arg1);
@@ -2322,7 +2322,7 @@ void func_0001151C(s32 arg0);
 #endif
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-s32 func_0001156C(s32 a, s32 b);
+s32 func_0001156C(u8 count, u16 size);
 #else
 void func_0001156C(s32 a, s32 b);
 #endif

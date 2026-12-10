@@ -175,7 +175,7 @@ extern const char D_00021330[];
 extern "C" void func_0001130C(Str_00011150 *, const char *);
 extern "C" void func_00013428(void *, s32, s32);
 extern "C" void func_00011A84(void *);
-extern "C" s32 func_00011AD4(s32, s32);
+extern "C" s32 func_00011AD4(u8 count, u16 reqSize);
 extern "C" s32 vshRegSysconfGetParentalLockLevel(s32 *);
 
 extern "C" s32 func_00011840(void *self_p, s32 arg1) {
