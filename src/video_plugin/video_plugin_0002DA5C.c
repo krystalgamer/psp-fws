@@ -1054,7 +1054,42 @@ extern "C" void func_0002FFE0(s32 a0) {
     *(u8 *)(a0 + 0x414) = 0;
 }
 
+#if FW_VERSION == 100
+extern "C" {
+    void _ZN3paf7SurfaceC1Eii9ImageMode10ImageOrderbiPvi(void *, s32, s32, s32, s32, bool, s32, void *, s32);
+    s32 sceMpegBaseCscInit(s32);
+    s32 _ZN3paf7PhSPrim8SetStyleEiRK4vec4(void *, s32, const vec4 *);
+}
+
+extern "C" s32 func_00030040(void *arg0) {
+    u8 *self = (u8 *)arg0;
+    void *m420 = self + 0x420;
+    void *surf = ::operator new(0x78);
+    _ZN3paf7SurfaceC1Eii9ImageMode10ImageOrderbiPvi(surf, 0x100, 0x1E1, 3, 1, false, 1, 0, 0);
+    func_00004FD4((s32)m420, (s32)surf);
+    func_0002FFE0((s32)self);
+    sceMpegBaseCscInit(0x100);
+    *(bool *)(self + 0x428) = false;
+    vec4 v;
+    vec4 *p = &v;
+    f32 z = 0.0f;
+    f32 h = 135.0f;
+    f32 o = 1.0f;
+    p->x = z; p->y = h; p->z = z; p->w = o;
+    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x280, 0x10, p);
+    f32 w = 480.0f;
+    f32 t = 2.0f;
+    p->x = w; p->y = t; p->z = z; p->w = o;
+    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x280, 0x12, p);
+    p->x = z; p->y = -135.0f; p->z = z; p->w = o;
+    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x340, 0x10, p);
+    p->x = w; p->y = t; p->z = z; p->w = o;
+    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x340, 0x12, p);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030040);
+#endif
 
 #if FW_VERSION == 100
 extern "C" {
