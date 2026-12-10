@@ -5,7 +5,32 @@
 #include "savedata_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_0000882C);
+extern "C" {
+    extern f32 D_00022434;
+    extern f32 D_00020F9C;
+    void func_0000DB9C(paf::PhWidget *, paf::PhTimer *, s32, void *);
+    void func_00009FA8(void *);
+}
+
+extern "C" void func_0000882C(paf::PhWidget *w, s32 a1, u8 *ctx) {
+    if (ctx == 0) {
+        return;
+    }
+    func_00010104(3, true);
+    func_00001E10(0);
+    w->KillTimerCB(0xCA);
+    w->SetInterval(0xCA, D_00022434, func_0000DB9C, ctx);
+    void *obj = *(void **)(ctx + 0x1C);
+    void *v = ((void *(*)(void *))(*(void ***)obj)[0x24 / 4])(obj);
+    const u16 *msg = (const u16 *)scePaf_BB3CBD19((s32)v, (M2C_UNK *)"msgshare_del_data_ask", -1);
+    Str_000020C4 str;
+    s32 pad[4];
+    ((VWStr *)&str)->buf = (u16 *)&PRX_ZERO;
+    ((VWStr *)&str)->len = 0;
+    ((VWStr *)&str)->Assign(msg);
+    func_0000D7B0(*(s32 *)(ctx + 0x2C), *(s32 *)((u8 *)w + 0x1D0), (s32)&str, 0, (s32)func_00009FA8, 5, 1, (s32)ctx);
+    (*(paf::PhXmList **)(ctx + 0x38))->BlinkEnd(D_00020F9C);
+}
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_000223B4);
 
