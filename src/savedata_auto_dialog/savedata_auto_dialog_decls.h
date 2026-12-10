@@ -597,6 +597,7 @@ class Class_00020138 {
 public:
     Class_00020138();
     virtual ~Class_00020138();
+    virtual int vfunc08(paf::View *view, void *param); /* vtable +0x8: init from the dialog param */
     void Release() __asm__("func_00011710");
     Str_0000053C unk4;
     s32 unk10;
