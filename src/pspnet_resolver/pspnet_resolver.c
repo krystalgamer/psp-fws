@@ -1007,7 +1007,71 @@ INCLUDE_ASM("nonmatchings/pspnet_resolver", func_000016D4);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+int get_domain_name(const char *src, const char *src_border, char *dst, char **dst_border, const char *buf_top, const char *buf_border) {
+    u32 walked = 0;
+    u8 segLen;
+    int ret = 0;
+
+    while (1) {
+        const char *nextSrc = src + 1;
+        char *nextDst;
+
+        if (nextSrc > src_border) {
+            ret = 0x8041040D;
+            break;
+        }
+        __builtin_memcpy(&segLen, src, 1);
+        switch (segLen & 0xC0) {
+        case 0x01:
+        case 0x10:
+            ret = 0x8041040D;
+            goto out;
+        case 0xC0: {
+            u16 offset;
+            if (src + 2 > src_border) {
+                ret = 0x8041040D;
+                goto out;
+            }
+            offset = ((src[0] & ~0xC0) << 8) + src[1];
+            walked += 2;
+            if (walked >= (u32)(buf_border - buf_top)) {
+                ret = 0x8041040D;
+                goto out;
+            }
+            src = buf_top + offset;
+            continue;
+        }
+        }
+        if (segLen == 0) {
+            dst[-1] = '\0';
+            *dst_border = dst;
+            break;
+        }
+        src = nextSrc;
+        nextSrc += segLen;
+        walked++;
+        if (nextSrc > src_border) {
+            ret = 0x8041040D;
+            break;
+        }
+        nextDst = dst + segLen + 1;
+        if (nextDst > *dst_border) {
+            ret = 0x8041040C;
+            break;
+        }
+        __builtin_memcpy(dst, src, segLen);
+        dst[segLen] = '.';
+        walked += (u32)(nextSrc - src);
+        src = nextSrc;
+        dst = nextDst;
+    }
+out:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_resolver", get_domain_name);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -1229,7 +1293,11 @@ int func_00001C78(const void *s1, const void *s2, int n) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+u8 *memcpy(u8 *arg0, u8 *arg1, s32 arg2) {
+#else
 u8 *func_00001CB8(u8 *arg0, u8 *arg1, s32 arg2) {
+#endif
     s32 var_a2;
     u8 *var_a1;
     u8 *var_v0;
