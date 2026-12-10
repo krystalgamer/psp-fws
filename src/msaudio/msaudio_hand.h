@@ -21,6 +21,14 @@ typedef struct {
 } MsaudioState;
 
 extern MsaudioState D_00003080;
+
+/* EKB blob passed to sceMSAudioInitTrack / sceMSAudioClearMACEntry */
+typedef struct {
+    u32 *ekb;
+    s32 size;
+} SceMSAudioEkb;
+
+extern u8 D_000031B8[]; /* 0x1000 sequence page + 0x200 pool page (D_000041B8) */
 extern s32 D_00003090;
 extern u8 D_000041B8[];
 s32 sceKernelPowerLock(s32);
@@ -33,4 +41,6 @@ s32 sceMgrMSGetMediaID(s32 id, void *buf);
 s32 sceMgrMSGetMediaType(s32 id);
 s32 sceMgrMSReadPoolPage(s32 id, void *buf, s32 page);
 s32 sceMgrDecryptWithKbCBC(void *a0, void *a1, void *a2, s32 a3, s32 keyreg);
+s32 sceMgrDecryptEKB(s32 keyreg, void *ekb, s32 size);
+s32 sceMgrMSReadSeqPage(s32 id, void *buf, s32 flag);
 #endif
