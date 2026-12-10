@@ -1222,7 +1222,56 @@ s32 scePowerSetIdleCallback(u32 slot, u32 attr, u32 dueTime, s32 (*callback)(s32
 INCLUDE_ASM("nonmatchings/power", scePowerSetIdleCallback);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+static inline u32 powerGetGp(void) {
+    u32 gp;
+    __asm__ __volatile__("move %0, $gp" : "=r"(gp));
+    return gp;
+}
+
+static inline u32 powerSetGp(u32 gp) {
+    u32 old;
+    __asm__ __volatile__("move %0, $gp\n\tmove $gp, %1" : "=&r"(old) : "r"(gp));
+    return old;
+}
+
+s32 _scePowerVblankInterrupt(s32 subIntNm, void *arg) {
+    u32 curTime;
+    s32 isAc;
+    u32 oldGp;
+    s32 i;
+
+    curTime = sceKernelGetSystemTimeLow();
+    g_PowerIdle.curSystemTime = curTime;
+    isAc = sceSysconIsAcSupplied();
+    oldGp = powerGetGp();
+    for (i = 0; i < 8; i++) {
+        if (g_PowerIdle.idleTimerCb[i].callback != NULL) {
+            if (isAc && !(g_PowerIdle.idleTimerCb[i].attr & 0x100)) {
+                g_PowerIdle.idleTimerCb[i].baseTime = curTime;
+                g_PowerIdle.idleTimerCb[i].isResetted = 1;
+            }
+            if (g_PowerIdle.idleTimerCb[i].isResetted) {
+                g_PowerIdle.idleTimerCb[i].isResetted = 0;
+                if (g_PowerIdle.idleTimerCb[i].isDueTimeReached != 0) {
+                    g_PowerIdle.idleTimerCb[i].isDueTimeReached = 0;
+                    powerSetGp(g_PowerIdle.idleTimerCb[i].gp);
+                    ((void (*)(s32, s32, void *))g_PowerIdle.idleTimerCb[i].callback)(i, 0, g_PowerIdle.idleTimerCb[i].callbackArg);
+                }
+            } else if (g_PowerIdle.idleTimerCb[i].isDueTimeReached != 1) {
+                u32 elapsed = curTime - g_PowerIdle.idleTimerCb[i].baseTime;
+                if (elapsed >= g_PowerIdle.idleTimerCb[i].dueTime) {
+                    g_PowerIdle.idleTimerCb[i].isDueTimeReached = 1;
+                    powerSetGp(g_PowerIdle.idleTimerCb[i].gp);
+                    ((void (*)(s32, s32, void *))g_PowerIdle.idleTimerCb[i].callback)(i, elapsed, g_PowerIdle.idleTimerCb[i].callbackArg);
+                }
+            }
+        }
+    }
+    powerSetGp(oldGp);
+    return -1;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/power", _scePowerVblankInterrupt);
 #else
 INCLUDE_ASM("nonmatchings/power", func_00002C78);
