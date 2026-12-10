@@ -28,7 +28,12 @@ extern u8 D_00002A00[];
 extern u8 D_00002A80[0x40];
 extern u8 D_00002AC0[0x80];
 extern u8 D_00002B40[0x40];
+#if FW_VERSION == 100
+extern u8 g_ab_kirk_buf[];
+#define D_00002B80 g_ab_kirk_buf
+#else
 extern u8 D_00002B80[];
+#endif
 extern u8 *D_00002870;
 extern u8 *D_00002874;
 

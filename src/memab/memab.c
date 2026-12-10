@@ -338,7 +338,81 @@ end:
 INCLUDE_ASM("nonmatchings/memab", sceAdhocBBAuth1);
 #endif
 
+#if FW_VERSION == 100
+int sceAdhocBBAuth2(u8 *out_plain, const u8 *in_enc, u8 *out_enc) {
+    u8 buf[0x60];
+    int ret = -0x109;
+
+    if (sceKernelWaitSema(D_000028E0, 1, 0) != 0) {
+        goto end;
+    }
+    if (D_00002880 == 0) {
+        ret = -0x200;
+        goto end;
+    }
+    ret = func_000005F8((KirkHeader *)g_ab_kirk_buf, 2, (u8 *)in_enc, 0xA0);
+    if (ret != 0) {
+        goto end;
+    }
+    ret = func_000000E4(D_00002A00, D_00002874 + 0x38, 0x38, 0, 0, 0, 0);
+    if (ret != 0) {
+        goto end;
+    }
+    ret = func_0000026C(D_00002940);
+    if (ret != 0) {
+        goto end;
+    }
+    if (func_000001C4(D_00002AC0, D_00002940 + 0x60, D_00002870, D_00002874 + 0x70) != 0) {
+        ret = -0x301;
+        goto end;
+    }
+    if (sceUtilsBufferCopyWithRange(D_00002900, 0x3C, 0, 0, 0xC) != 0) {
+        ret = -0x100;
+        goto end;
+    }
+    MEMCPY(D_00002A80, D_00002900, 0x14);
+    MEMCPY(D_00002A80 + 0x14, D_00002874 + 0x10, 0x28);
+    if (sceUtilsBufferCopyWithRange(D_00002A80, 0x3C, D_00002A80, 0x3C, 0xD) != 0) {
+        ret = -0x103;
+        goto end;
+    }
+    MEMCPY(buf, D_00002900 + 0x14, 0x28);
+    MEMCPY(buf + 0x28, D_00002874 + 0x10, 0x28);
+    MEMCPY(buf + 0x50, D_00002874 + 0x38, 0x10);
+    ret = func_000000E4(D_00002A00, buf, 0x60, 0, 0, 0, 0);
+    if (ret != 0) {
+        goto end;
+    }
+    ret = func_0000026C(D_00002940);
+    if (ret != 0) {
+        goto end;
+    }
+    MEMCPY(D_00002B40, D_00002940 + 0x88, 0x20);
+    MEMCPY(D_00002B40 + 0x20, D_00002870, 0x14);
+    if (sceUtilsBufferCopyWithRange(D_00002B40, 0x34, D_00002B40, 0x34, 0x10) != 0) {
+        ret = -0x104;
+        goto end;
+    }
+    ret = func_000000E4(D_00002A00, D_00002A80, 0x14, buf, 0x60, 0, 0);
+    if (ret != 0) {
+        goto end;
+    }
+    func_00000000(out_plain, D_00002874 + 0x48, 0x28, buf, 0x50, D_00002940, 0x10, D_00002A80, 0x14);
+    ret = func_000002F8((KirkHeader *)g_ab_kirk_buf, 2, buf, 0x60, D_00002B40, 0x28, D_00002870, 0x14, D_00002940, 0x60, 0, 0, 0, 0);
+    if (ret == 0) {
+        MEMCPY(out_enc, D_00002874 + 0x14, 0x110);
+        ret = 0;
+    }
+end:
+    MEMSET(buf, 0, 0x60);
+    if (sceKernelSignalSema(D_000028E0, 1) != 0) {
+        ret = -0x109;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/memab", sceAdhocBBAuth2);
+#endif
 
 INCLUDE_ASM("nonmatchings/memab", sceAdhocBBAuth3);
 
