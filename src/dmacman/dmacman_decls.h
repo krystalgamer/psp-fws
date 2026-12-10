@@ -144,7 +144,7 @@ s32 _sceKernelDmaInterrupt(s32 unk, s32 dmac);
 s32 _sceKernelDmaOpChCheck(SceDmaOp **ops, u32 n);
 void _sceKernelDmaOpQueue(SceDmaOp *op);
 void _sceKernelDmaOpStop(SceDmaOp *op);
-void _sceKernelDmaSchedule(void);
+s32 _sceKernelDmaSchedule(void);
 void _sceKernelDmacClkEnable(u32 dmac);
 void func_00000B2C(SceDmaOp *op);
 void *memset(void *s, s32 c, u32 n);
