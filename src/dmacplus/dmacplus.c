@@ -686,7 +686,53 @@ s32 sceDmacplusAvcResume(void) {
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusAvcResume);
 #endif
 
+#if FW_VERSION == 100
+typedef struct {
+    u16 unk00;
+    u16 unk02;
+    u16 unk04;
+    u16 unk06;
+    u16 unk08;
+    u16 unk0A;
+    u16 unk0C;
+    u16 unk0E;
+    u16 unk10;
+    u8 unk12;
+    u8 unk13;
+    u16 unk14;
+} SceDmacplusAvcDestConf;
+
+s32 sceDmacplusAvcSetDestConf(u32 a0, u32 a1, SceDmacplusAvcDestConf *conf) {
+    s32 intr = sceKernelCpuSuspendIntr();
+    u32 r0, r1, r2, r3;
+
+    if (((volatile SceDmacplusAvcState *)&D_00003FC0)->state != 0) {
+        sceKernelCpuResumeIntr(intr);
+        return 0x80000021;
+    }
+    r0 = ((conf->unk04 & 0x3FF) << 20) | ((conf->unk02 & 0x3FF) << 10) | (conf->unk00 & 0x3FF);
+    r1 = ((conf->unk0A & 0x3FF) << 20) | ((conf->unk08 & 0x3FF) << 10) | (conf->unk06 & 0x3FF);
+    r2 = ((conf->unk10 & 0x3FF) << 20) | ((conf->unk0E & 0x3FF) << 10) | (conf->unk0C & 0x3FF);
+    {
+        u32 t = conf->unk12;
+        r3 = ((conf->unk14 & 1) << 8) | t;
+    }
+    ((volatile SceDmacplusAvcState *)&D_00003FC0)->unk4C = a0;
+    *(volatile u32 *)0xBC800150 = r0;
+    ((volatile SceDmacplusAvcState *)&D_00003FC0)->unk48 = a1;
+    *(volatile u32 *)0xBC800154 = r1;
+    *(volatile u32 *)0xBC800158 = r2;
+    *(volatile u32 *)0xBC80015C = r3;
+    ((volatile SceDmacplusAvcState *)&D_00003FC0)->destConf[0] = r0;
+    ((volatile SceDmacplusAvcState *)&D_00003FC0)->destConf[1] = r1;
+    ((volatile SceDmacplusAvcState *)&D_00003FC0)->destConf[2] = r2;
+    ((volatile SceDmacplusAvcState *)&D_00003FC0)->destConf[3] = r3;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusAvcSetDestConf);
+#endif
 
 #if FW_VERSION < 260
 s32 func_00001678(void) {
