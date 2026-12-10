@@ -882,7 +882,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002F3C8);
 #if FW_VERSION == 100
 extern char D_000446E8[];
 extern "C" void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *, void *);
-extern "C" void func_00030040(void *);
+extern "C" s32 func_00030040(void *);
 
 struct Vec4_2F654 {
     f32 x, y, z, w;
@@ -1221,7 +1221,54 @@ void func_00030B7C(void *arg0) {
     func_00030BD8((s32) arg0, (s32) M2C_FIELD(arg0, u8 *, 0x411));
 }
 
+#if FW_VERSION == 100
+extern "C" {
+    void func_00031094(void *, s32, s32);
+    void func_000312EC(void *, s32, s32, s32);
+    void _ZN3paf7PhSPrim6RenderEPKNS_8PhWidgetERK4vec4(void *, void *, const vec4 *);
+}
+
+void func_00030BD8(s32 a0, s32 a1_in) {
+    u8 *self = (u8 *)a0;
+    u8 a1 = (u8)a1_in;
+    if (self[0x410] != 0) {
+        if (self[0x414] != 0) {
+            func_0002FFE0((s32)self);
+        }
+        s32 odd = 0;
+        for (s32 i = 0; i < *(s32 *)(self + 0x530); i++) {
+            func_00031094(self, i, odd);
+            if (i == *(s32 *)(self + 0x530) - 1) {
+                func_0003050C((s32 *)self);
+            }
+            func_000312EC(self, i, a1, odd);
+            odd ^= 1;
+            if (i == *(s32 *)(self + 0x530) - 1) {
+                vec4 v;
+                v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; v.w = 1.0f;
+                _ZN3paf7PhSPrim6RenderEPKNS_8PhWidgetERK4vec4(self + 0x280, *(void **)(self + 4), &v);
+                v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; v.w = 1.0f;
+                _ZN3paf7PhSPrim6RenderEPKNS_8PhWidgetERK4vec4(self + 0x340, *(void **)(self + 4), &v);
+            }
+            if (i == *(s32 *)(self + 0x530) - 1 || (i & 1) != 0) {
+                func_00031804((s32)self);
+            }
+        }
+    } else {
+        for (s32 i = 0; i < *(s32 *)(self + 0x530); i++) {
+            func_00031094(self, i, 0);
+            if (i == 3) {
+                func_0003050C((s32 *)self);
+            }
+            func_000312EC(self, i, 0, 0);
+            func_00031804((s32)self);
+        }
+        self[0x414] = 1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030BD8);
+#endif
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_00044690);
 

@@ -4143,7 +4143,7 @@ s32 func_000302D4(void *arg0, void *arg1);
 s32 func_00030310(void *arg0, void *arg1);
 s32 func_0003037C(void *arg0, void *arg1);
 void func_00030B7C(void *arg0);
-s32 func_00030BD8(s32, s32);
+void func_00030BD8(s32, s32);
 s32 func_00030DE8(void *arg0, void *arg1);
 s32 func_00030E24(void *arg0, void *arg1);
 s32 func_00030E90(void *arg0, void *arg1);
