@@ -101,7 +101,31 @@ extern "C" int func_000BA070(void *a, void *b, int *out) {
     else if (!b) *out = 0x80460003;
     return 0;
 }
+#if FW_VERSION == 100
+struct FontInfo_BA09C {
+    u32 w[0xA8 / 4];
+};
+struct FontLib_BA09C {
+    u8 pad00[0x44];
+    FontInfo_BA09C *fonts;
+};
+
+extern "C" s32 func_000BA09C(FontLib_BA09C *lib, FontInfo_BA09C *out, s32 idx) {
+    s32 err;
+    if (lib == 0) return (s32) 0x80460002;
+    if (out == 0) return (s32) 0x80460003;
+    if (idx < 0) return (s32) 0x80460003;
+    if (__builtin_expect(idx >= func_000B98DC((u8 *) lib, &err), 1)) {
+        if (err != 0) return err;
+        return (s32) 0x80460003;
+    }
+    if (err != 0) return err;
+    *out = lib->fonts[idx];
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA09C);
+#endif
 #if FW_VERSION == 100
 extern "C" s32 func_000BAF70(void *, s32, s32, void *, void *, s32, u32 *);
 
@@ -1138,7 +1162,119 @@ INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BD4D4);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BD800);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BDA14);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BDB34);
+#if FW_VERSION == 100
+extern "C" u32 func_000BE248(u8 *, s32, u32);
+
+extern "C" s32 func_000BDE34(void *src_p, void *dst_p, s32 w, s32 h, s32 mode, s32 bitpos) {
+    u8 *src = (u8 *) src_p;
+    u8 *dst;
+    if (w == 0 || h == 0) {
+        return 0;
+    }
+    dst = (u8 *) dst_p;
+    if (dst == 0) {
+        return 0;
+    }
+    switch ((u32) mode) {
+        case 0:
+            break;
+        case 1: {
+            s32 done = 0;
+            s32 x = 0;
+            s32 y = 0;
+            s32 pos = bitpos;
+            while (!done) {
+                s32 n = func_000BE248(src, pos, 4);
+                u32 v;
+                pos += 4;
+                if (n & 8) {
+                    n = 16 - n;
+                    while (n-- > 0) {
+                        v = func_000BE248(src, pos, 4);
+                        pos += 4;
+                        *dst++ = v;
+                        if (++x == w) {
+                            x = 0;
+                            if (++y == h) {
+                                done = 1;
+                                break;
+                            }
+                        }
+                    }
+                } else {
+                    v = func_000BE248(src, pos, 4);
+                    pos += 4;
+                    n += 1;
+                    while (n-- > 0) {
+                        *dst++ = v;
+                        if (++x == w) {
+                            x = 0;
+                            if (++y == h) {
+                                done = 1;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            break;
+        }
+        case 2: {
+            s32 done = 0;
+            s32 x = 0;
+            s32 y = 0;
+            u8 *col = dst;
+            s32 pos = bitpos;
+            while (!done) {
+                s32 n = func_000BE248(src, pos, 4);
+                u32 v;
+                pos += 4;
+                if (n & 8) {
+                    n = 16 - n;
+                    while (n-- > 0) {
+                        v = func_000BE248(src, pos, 4);
+                        pos += 4;
+                        *dst = v;
+                        dst += w;
+                        if (++y == h) {
+                            col++;
+                            x++;
+                            y = 0;
+                            dst = col;
+                            if (x == w) {
+                                done = 1;
+                                break;
+                            }
+                        }
+                    }
+                } else {
+                    v = func_000BE248(src, pos, 4);
+                    pos += 4;
+                    n += 1;
+                    while (n-- > 0) {
+                        *dst = v;
+                        dst += w;
+                        if (++y == h) {
+                            col++;
+                            x++;
+                            y = 0;
+                            dst = col;
+                            if (x == w) {
+                                done = 1;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            break;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BDE34);
+#endif
 #if FW_VERSION == 100
 struct S_BE0F4_In {
     u32 u0;
