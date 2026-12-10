@@ -1147,7 +1147,23 @@ INCLUDE_ASM("nonmatchings/interruptman", IntrIsEnabled);
 
 INCLUDE_ASM("nonmatchings/interruptman", IntrDisableAll);
 
+#if FW_VERSION == 100
+void IntrUpdateMask(void) {
+    s32 isIntr = sceKernelIsIntrContext();
+    InterruptInfo *info = &g_intrInfo;
+    if (!isIntr) {
+        union {
+            u64 v;
+            u32 w[2];
+        } m;
+        m.w[0] = ((u32 *)info)[6];
+        m.w[1] = ((u32 *)info)[7];
+        func_00003980(m.v);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/interruptman", IntrUpdateMask);
+#endif
 #endif
 
 #if FW_VERSION < 150
