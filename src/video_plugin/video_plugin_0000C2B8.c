@@ -278,7 +278,42 @@ void func_0000D694(s32 a0) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D6FC);
 
+#if FW_VERSION == 100
+struct V0D7FC {
+    void *f0[0x1D];
+    s32 (*v74)(void *, s32);
+    void *f78[2];
+    s32 (*v80)(void *, u32 *, u32 *);
+    void *f84[0xA];
+    s32 (*vAC)(void *);
+    void (*vB0)(void *);
+};
+struct S0D7FC {
+    u8 p0[8];
+    V0D7FC **f8;
+    u8 pC[0x20];
+    s32 f2C;
+    void *f30;
+};
+extern "C" s32 func_0000D7FC(s32 self_i) {
+    S0D7FC *self = (S0D7FC *)self_i;
+    s32 ret = 0;
+    if (self->f8 != 0) {
+        if ((*self->f8)->vAC(self->f8) == 0) {
+            u32 a, b;
+            if ((*self->f8)->v80(self->f8, &a, &b) == 0) {
+                self->f2C = (a == 0) ? 2 : 0;
+                self->f30 = 0;
+            }
+            ret = ((*self->f8)->v74(self->f8, 0) == 0);
+            (*self->f8)->vB0(self->f8);
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D7FC);
+#endif
 
 void func_0000D8C0(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x28) = 1;
@@ -1204,7 +1239,39 @@ s32 func_0000FC1C(s32 *arg0) {
     return r;
 }
 
+#if FW_VERSION == 100
+struct V0FC58 {
+    void *f0[0x17];
+    s32 (*v5C)(void *, s32, u32, s32, s32, void *);
+    void *f60[0x13];
+    s32 (*vAC)(void *);
+    void (*vB0)(void *);
+    void *fB4[0x11];
+    s32 (*vF8)(void *, void *);
+};
+struct S0FC58 {
+    u8 p0[8];
+    V0FC58 **f8;
+};
+extern "C" s32 func_0000FC58(s32 self_i) {
+    S0FC58 *self = (S0FC58 *)self_i;
+    s32 ret = 0;
+    if (self->f8 != 0) {
+        (*self->f8)->vAC(self->f8);
+        u32 info[4];
+        u8 buf[0x30];
+        if ((*self->f8)->vF8(self->f8, info) == 0) {
+            if (info[0] == 1) {
+                ret = ((*self->f8)->v5C(self->f8, 1, info[3], 0, 2, buf) == 0);
+            }
+        }
+        (*self->f8)->vB0(self->f8);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000FC58);
+#endif
 
 u8 func_0000FD18(void) { u8 r = 0; if (D_00045A80 != 0) { r = M2C_FIELD(D_00045A80, u8 *, 0x10); } return r; }
 
