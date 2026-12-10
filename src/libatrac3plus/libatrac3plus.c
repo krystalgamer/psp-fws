@@ -1179,7 +1179,35 @@ int func_000020FC(AtracInfo *info, unsigned int pos)
 	return ret;
 }
 
+#if FW_VERSION == 100
+int func_00002150(AtracInfo *info) {
+    int codec = info->codec;
+    unsigned int size = info->sampleSize;
+    unsigned int bitrate = 0;
+    unsigned int i;
+    int n;
+    int ret;
+    BitrateEnt *e = D_00003924;
+
+    for (i = 0; i < 10; i++, e++) {
+        if (codec == e->codec && size == e->sampleSize) {
+            bitrate = e->bitrate;
+            break;
+        }
+    }
+    ret = bitrate;
+    if (ret == 0) {
+        n = 0x800;
+        if (codec == 0x1001) {
+            n = 0x400;
+        }
+        ret = size * 352800 / (n * 1000);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002150);
+#endif
 
 u32 func_000021E4(void *arg0) {
     u32 var_a0;
