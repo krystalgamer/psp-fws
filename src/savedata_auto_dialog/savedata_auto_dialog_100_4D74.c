@@ -328,14 +328,13 @@ extern "C" s32 func_00005854(Class_00020098Ex *o, s32 pos) {
 }
 
 struct SuWidgetV : paf::PhWidget { void KillTimerV(int id) __asm__("_ZN3paf9PhHandler11KillTimerCBEi"); };
-extern "C" void func_00002EE4(s32, s32, s32);
 extern const float D_0001F9A8;
 
 s32 func_00005970(s32 a0, s32 a1) {
     void *arg0 = (void *) a0;
     void *arg1 = (void *) a1;
     s32 x = M2C_FIELD(arg1, s32 *, 0x1CC);
-    func_00002EE4(x, M2C_FIELD(arg0, s32 *, 0x38), 0);
+    func_00002EE4((paf::PhWidget *) x, M2C_FIELD(arg0, void **, 0x38), 0);
     ((paf::PhWidget *) arg1)->KillTimerCB(0xCC);
     ((SuWidgetV *) arg1)->KillTimerV(0x6E);
     ((paf::PhWidget *) arg1)->SetTimeout(0x6E, D_0001F9A8, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00005A50, arg0);

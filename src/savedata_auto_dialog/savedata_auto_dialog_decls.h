@@ -166,6 +166,12 @@ public:
     int SetItemType(int, int);
     int SetItemNum(int);
     void SetOtherItemAlpha(float, float, float);
+    void SetLabelAlpha(float alpha, float time, float delay);
+};
+class PhText : public PhWidget {
+public:
+    float GetVisibleLines() const;
+    int GetLineCount() const;
 };
 }
 #endif
@@ -2767,7 +2773,7 @@ extern "C" s32 func_00012928(void *self, u8 *buf);
 #endif
 extern "C" s32 func_000007A0(s32 a, s32 fd, s32 c, s32 d, s32 e);
 extern "C" s32 func_0000C5D0(SuKeyTable *t, s32 key);
-extern "C" void func_00002EE4(s32 a, s32 b, s32 c);
+extern "C" void func_00002EE4(paf::PhWidget *w, void *o, bool show);
 #if FW_VERSION == 100
 extern "C" void func_0000C1B0(s32 arg0, void *arg1, s32 arg2, s32 arg3);
 #else

@@ -3832,7 +3832,7 @@ void func_00004898(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
             return;
         }
     }
-    func_00004974((s32) w, (s32) o, 1);
+    func_00004974(w, o, 1);
     w->KillTimerCB(0xC8);
 }
 #else
