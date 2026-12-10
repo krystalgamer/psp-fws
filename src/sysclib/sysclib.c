@@ -659,8 +659,48 @@ INCLUDE_RODATA("nonmatchings/sysclib", D_00001EF0);
 
 INCLUDE_ASM("nonmatchings/sysclib", pseudo_fcvt);
 
+#if FW_VERSION == 100
+u64 __udivmoddi4(u64 n, u64 d, u64 *rp) {
+    u64 q;
+    u64 x;
+    u64 bit;
+    s32 shift;
+    s32 k;
+
+    x = n | d;
+    q = 0;
+    if (d == 0)
+        return q;
+    for (shift = 0; ((u32)x & 1) == 0; shift++)
+        x >>= 1;
+    if ((x >> 32) == 0) {
+        u32 d32 = d >> shift;
+        u32 n32 = n >> shift;
+        *rp = (u64)(n32 % d32) << shift;
+        return n32 / d32;
+    }
+    k = 0;
+    while (d < n && (d >> 63) == 0) {
+        d <<= 1;
+        k++;
+    }
+    bit = (u64)1 << k;
+    q = 0;
+    while (bit != 0) {
+        if (d <= n) {
+            n -= d;
+            q |= bit;
+        }
+        bit >>= 1;
+        d >>= 1;
+    }
+    *rp = n << shift;
+    return q;
+}
+#else
 u64 __udivmoddi4(u64 n, u64 d, u64 *rp);
 INCLUDE_ASM("nonmatchings/sysclib", __udivmoddi4);
+#endif
 
 u64 __udivdi3(u64 n, u64 d) {
     u64 q;
