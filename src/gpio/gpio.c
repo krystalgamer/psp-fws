@@ -338,7 +338,29 @@ s32 sceGpioGetCapturePort(u32 arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 sceGpioSetCapturePort(u32 idx, s32 port) {
+    s32 intr;
+    u32 val;
+    u32 shift;
+
+    if (idx >= 4 || port < 0 || port >= 32) {
+        return 0x80000102;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    val = D_00000E80.capturePort;
+    shift = idx * 8;
+    port = (val >> shift) & 0x1F;
+    val &= (u32)~0x1F << shift;
+    val |= port << shift;
+    D_00000E80.capturePort = val;
+    *(volatile u32 *)0xBE240030 = val;
+    sceKernelCpuResumeIntr(intr);
+    return port;
+}
+#else
 INCLUDE_ASM("nonmatchings/gpio", sceGpioSetCapturePort);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/gpio", sceGpioEnableTimerCapture);
