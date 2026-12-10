@@ -3546,7 +3546,35 @@ s32 sceNetAdhoc_lib_2CA12790(SceNetAdhocStat *out) {
     return 0;
 }
 
-#if FW_VERSION < 300
+#if FW_VERSION == 100
+void ptpTerm(void) {
+    SceNetAdhocPtpPcb *pcb;
+    SceNetAdhocPtpPcb *child;
+
+    while ((pcb = g_ptpList.first) != NULL) {
+        if (pcb->next != NULL) {
+            pcb->next->prev = pcb->prev;
+        } else {
+            g_ptpList.last = pcb->prev;
+        }
+        *pcb->prev = pcb->next;
+        while ((child = pcb->cfirst) != NULL) {
+            if (child->cnext != NULL) {
+                child->cnext->cprev = child->cprev;
+            } else {
+                ((SceNetAdhocPtpList *)&pcb->cfirst)->last = child->cprev;
+            }
+            *child->cprev = child->cnext;
+            _sce_pspnet_callout_stop(&child->callout);
+            ptpFlushSockbufs(child);
+            ptpDetach(child->desc);
+        }
+        _sce_pspnet_callout_stop(&pcb->callout);
+        ptpFlushSockbufs(pcb);
+        ptpDetach(pcb->desc);
+    }
+}
+#elif FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", ptpTerm);
 #endif
 
