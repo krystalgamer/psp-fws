@@ -1595,7 +1595,46 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_00044D54);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00034280);
 
+#if FW_VERSION == 100
+extern "C" {
+    extern const char D_00044D3C[];
+    extern const char D_00044D54[];
+    void _ZN3paf4View18PsjsCompleteResumeEPvS1_S1_b(void *, void *, void *, bool);
+    void _ZN8PSJSExec6ResumeEPFvPvS0_S0_bES0_S0_S0_(void *, void (*)(void *, void *, void *, bool), void *, void *, void *);
+    void _ZN3vsh25ShowButtonNavigation_BackEb(bool);
+    void _ZN3vsh13Infobar_CloseEv(void);
+}
+
+extern "C" s32 func_00034424(void) {
+    paf::View *v = (paf::View *)paf::View::Find(D_00044D3C);
+    if (v != 0) {
+        _ZN8PSJSExec6ResumeEPFvPvS0_S0_bES0_S0_S0_((u8 *)v + 0xF0, _ZN3paf4View18PsjsCompleteResumeEPvS1_S1_b, v, 0, 0);
+    }
+    _ZN3vsh25ShowButtonNavigation_BackEb(false);
+    _ZN3vsh13Infobar_CloseEv();
+    if (D_00045A48 != 0) {
+        s32 w = *(s32 *)((u8 *)D_00045A48 + 0x24);
+        if (w != 0) {
+            ((paf::PhWidget *)w)->ShowFade(0.0f, true, 0);
+        }
+    }
+    paf::View *v2 = (paf::View *)paf::View::Find(D_00044D54);
+    if (v2 != 0) {
+        void **iface = (void **)v2->GetInterface(1);
+        if (iface != 0) {
+            ((void (*)(s32, float))iface[0x2C / 4])(0, 0.0f);
+        }
+    }
+    func_00011CA8();
+    void *p = (void *)D_00045A74;
+    if (p != 0) {
+        func_0000B160((s32)p, -1);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00034424);
+#endif
 
 extern "C" void func_000002D0(void);
 extern "C" void func_000344FC(void);
