@@ -324,11 +324,69 @@ void func_00029EA4(void) {
 
 }
 
+#if FW_VERSION == 100
+struct R2F23C_29EAC {
+    s32 lo;
+    s32 hi;
+};
+
+extern "C" {
+    R2F23C_29EAC func_0002F23C(s32);
+    s32 func_0002F268(s32, u32 *);
+}
+
+extern "C" void func_00029EAC(void *self, void **a1) {
+    u32 out;
+    s32 i = 0;
+    void *tbl = *a1;
+    if (*(s32 *)((u8 *)tbl + 8) > 0) {
+        u32 *p = &out;
+        do {
+            R2F23C_29EAC r;
+            r = func_0002F23C(func_0002F224(tbl, i));
+            func_0002F268(func_0002F224(*a1, i), p);
+            i++;
+            tbl = *a1;
+        } while (i < *(s32 *)((u8 *)tbl + 8));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029EAC);
+#endif
 
 s32 func_00029F40(s32 *a) { s32 r = ((s32 (*)(s32 *))func_0002EAE0)(a + 1); *a = r; if (r) return r; return 0; }
 
+#if FW_VERSION == 100
+struct PsLL;
+extern "C" {
+    s32 func_0002EC84(void *, s32, void *);
+    s32 func_0002ADCC(PsLL *, s32);
+}
+
+extern "C" s32 func_00029F7C(void *arg0, void *arg1) {
+    s32 *self = (s32 *)arg0;
+    u8 *a1 = (u8 *)arg1;
+    if ((*self = ((s32 (*)(void *))func_0002EB70)(self + 3)) != 0) {
+        goto done;
+    }
+    s32 count;
+    if ((*self = func_0002EBC0(self + 3, &count)) != 0) {
+        goto done;
+    }
+    for (s32 i = 0; i < count; i++) {
+        void *p = ::operator new(0x14);
+        if ((*self = func_0002EC84(self + 3, i, p)) != 0) {
+            ::operator delete(p);
+            return *self;
+        }
+        func_0002ADCC((PsLL *)(a1 + 0x10), (s32)p);
+    }
+done:
+    return *self;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029F7C);
+#endif
 
 s32 func_0002A050(s32 arg0) {
     s32 temp_a1;
@@ -407,7 +465,9 @@ s32 func_0002A20C(void *arg0, u32 arg1) {
 extern "C" s32 func_0002E8CC(...);
 extern "C" s32 func_0002EA60_a(...) __asm__("func_0002EA60");
 extern "C" s32 func_0002EB28_a(...) __asm__("func_0002EB28");
+#if FW_VERSION != 100
 extern "C" s32 func_00029F7C(...);
+#endif
 extern "C" s32 func_0002EE78(...);
 extern "C" s32 func_0002EF04(...);
 extern "C" s32 func_0002EFD8(...);
