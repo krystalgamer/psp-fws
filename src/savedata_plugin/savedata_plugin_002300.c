@@ -56,7 +56,22 @@ void func_00002C00(s32 arg0, void *arg1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002C38);
+struct Sd2C38_58 { u8 pad[0x1C]; s32 gui; };
+struct Sd2C38_20 { u8 pad[0x58]; Sd2C38_58 *unk58; };
+struct Sd2C38 { u8 pad0[0x20]; Sd2C38_20 *unk20; u8 pad24[0x14]; paf::PhXmList *unk38; };
+extern "C" void sceVshCommonGui_5D36BCE6(s32 gui, float time, float delay);
+extern "C" void func_00002C38(paf::PhWidget *w) {
+    func_00010104(2, 1);
+    func_00001E10(0);
+    Sd2C38 *o = (Sd2C38 *) D_00022EE0;
+    o->unk38->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
+    o->unk38->InfoEnter(200.0f, 0.0f);
+    paf::PhXmList *l = o->unk38;
+    l->IconMove(l->GetFocus(), vec4(-97.0f, 83.0f, 0.0f, 1.0f), 200.0f, 0.0f, true);
+    sceVshCommonGui_5D36BCE6(o->unk20->unk58->gui, 200.0f, 0.0f);
+    func_00004D70(w, o);
+    func_00004C98(w, o);
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002D74);
 

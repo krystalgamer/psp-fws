@@ -201,6 +201,15 @@ public:
     void BlinkStart(float);
     void BlinkEnd(float);
     void ShowItems(float, float);
+    void InfoEnter(float time, float delay);
+    void IconMove(int item, const vec4 &pos, float time, float delay, bool flag);
+    /* the focused item, -1 when the list is empty */
+    s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
+
+    u8 unk004[0x330 - sizeof(paf::PhWidget)];
+    s32 unk330;
+    u8 unk334[8];
+    s32 unk33C;
 };
 }
 extern "C++" {
