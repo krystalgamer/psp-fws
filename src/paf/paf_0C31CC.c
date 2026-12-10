@@ -905,7 +905,7 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4988);
 
 #if FW_VERSION == 100
 extern "C" void *func_000C4C10(void *, s32, s32, s32);
-extern "C" void func_000C4AD8(void *, void *);
+extern "C" s32 func_000C4AD8(void *, void *);
 
 struct FocusObj_6C5F4 {
     virtual void v0();
@@ -943,7 +943,78 @@ int paf::PhDispatcher::EventExec(paf::PhEvent *ev) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", _ZN3paf12PhDispatcher9EventExecEPNS_7PhEventE);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void _ZN3paf7PhEventC1Ejjjiiii(void *, u32, u32, u32, s32, s32, s32, s32);
+struct FocusObj_C4AD8 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual s32 v5(void *);
+};
+struct PhEvent_C4AD8 {
+    void *vt;
+    u32 id;
+    u8 pad[0x18];
+    PhEvent_C4AD8(u32 a, u32 b, u32 c, s32 d, s32 e, s32 f, s32 g) {
+        _ZN3paf7PhEventC1Ejjjiiii(this, a, b, c, d, e, f, g);
+    }
+    ~PhEvent_C4AD8() { vt = &D_0016EE68; }
+};
+struct It_C4AD8 {
+    void **p;
+    It_C4AD8() {}
+    It_C4AD8(void **p_) : p(p_) {}
+    It_C4AD8(const It_C4AD8 &o) : p(o.p) {}
+    ~It_C4AD8() {}
+    It_C4AD8 operator++(int) { It_C4AD8 t(*this); p++; return t; }
+    bool operator!=(const It_C4AD8 &o) const { return p != o.p; }
+    bool operator==(const It_C4AD8 &o) const { return p == o.p; }
+    void *operator*() const { return *p; }
+};
+struct Vec_C4AD8 {
+    void **data;
+    s32 size;
+    s32 cap;
+    It_C4AD8 begin() { return It_C4AD8(data); }
+    It_C4AD8 end() { return It_C4AD8(data + size); }
+};
+struct Disp_C4AD8 {
+    u8 pad[0x1B0];
+    FocusObj_C4AD8 *focus;
+    Vec_C4AD8 list;
+};
+extern "C" s32 func_000C4AD8(void *self_, void *w_) {
+    Disp_C4AD8 *self = (Disp_C4AD8 *)self_;
+    FocusObj_C4AD8 *w = (FocusObj_C4AD8 *)w_;
+    if (w == 0) {
+        return 0;
+    }
+    if (self->focus == w) {
+        return 1;
+    }
+    It_C4AD8 it = self->list.begin();
+    for (; it != self->list.end(); it++) {
+        if (*it == w) {
+            break;
+        }
+    }
+    if (it == self->list.end()) {
+        return 0;
+    }
+    PhEvent_C4AD8 ev(0x102, 0x100000, 0, 0, 0, 0, 0);
+    if (self->focus != 0) {
+        self->focus->v5(&ev);
+    }
+    ev.id = 0x110101;
+    self->focus = w;
+    w->v5(&ev);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4AD8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4C10);
 
