@@ -845,7 +845,48 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000301A4);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030294);
 
+#if FW_VERSION == 100
+struct C3049C;
+extern "C" {
+    extern s32 D_000453A8;
+    s32 sceKernelGetThreadCurrentPriority(void);
+    s32 sceKernelChangeThreadPriority(s32, s32);
+    void _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(void *, s32, paf::PhEvent *);
+    void func_0003057C(s32, s32);
+    void func_00031828(s32, s32);
+    void func_0003049C(C3049C *);
+}
+
+extern "C" void func_00030378(u8 *o) {
+    if (*(void **)(o + 4) == 0) {
+        return;
+    }
+    s32 prio = sceKernelGetThreadCurrentPriority();
+    if (prio > 0) {
+        if (sceKernelChangeThreadPriority(0, 0x10) != 0) {
+            prio = 0;
+        }
+    }
+    paf::PhWidget *w = *(paf::PhWidget **)(o + 4);
+    if (((s32 (*)(paf::PhWidget *, s32))(*(void ***)w)[0])(w, D_000453A8)) {
+        paf::PhWidget *w2 = *(paf::PhWidget **)(o + 4);
+        paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(w2, 0x80002, &ev);
+        u8 *sub = (u8 *)w2 + 0x34C;
+        if (sub != 0 && *(s32 *)(sub + 0xC) != 2) {
+            func_0003057C((s32)o, (s32)sub);
+            func_00031828((s32)o, (s32)sub);
+        } else {
+            func_0003049C((C3049C *)o);
+        }
+    }
+    if (prio > 0) {
+        sceKernelChangeThreadPriority(0, prio);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030378);
+#endif
 
 struct C3049C { u8 pad0[4]; paf::PhWidget *w; u8 pad8[0x18]; vec4 color; u8 pad30[0xD0]; paf::PhSPrim prim; };
 extern "C" void func_0003050C(s32 *a0);
@@ -867,7 +908,62 @@ extern "C" void func_0003050C(s32 *a0) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0003057C);
 
+#if FW_VERSION == 100
+struct Yuv_30A50 {
+    u8 pad0[0x400];
+    u32 w;
+    u32 h;
+    u8 pad408[8];
+    u8 flag;
+    u8 pad411[0x153];
+    u32 d[8];
+    u32 pad584[2];
+    u32 dst[12];
+    u32 size[2];
+};
+
+extern "C" void sceMpegBaseYCrCbCopy(void *, void *, s32);
+
+extern "C" void func_00030A50(Yuv_30A50 *o, u32 *src, bool swap) {
+    if (swap) {
+        o->d[0] = src[2];
+        o->d[1] = src[0];
+        o->d[2] = src[6];
+        o->d[3] = src[4];
+        o->d[4] = src[3];
+        o->d[5] = src[1];
+        o->d[6] = src[7];
+        o->d[7] = src[5];
+    } else {
+        o->d[0] = src[0];
+        o->d[1] = src[2];
+        o->d[2] = src[4];
+        o->d[3] = src[6];
+        o->d[4] = src[1];
+        o->d[5] = src[3];
+        o->d[6] = src[5];
+        o->d[7] = src[7];
+    }
+    if (o->flag != 0) {
+        o->dst[1] = o->w;
+        o->dst[0] = o->h;
+        o->dst[4] = o->d[1];
+        o->dst[5] = o->d[5];
+        o->dst[6] = 0;
+        o->dst[7] = 0;
+        o->dst[8] = o->d[3];
+        o->dst[9] = o->d[7];
+        o->dst[10] = 0;
+        o->dst[11] = 0;
+        o->size[1] = o->w >> 4;
+        o->size[0] = o->h >> 4;
+        sceMpegBaseYCrCbCopy(o->size, o->dst, 1);
+    }
+    func_00030BD8((s32)o, (s32)swap);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030A50);
+#endif
 
 void func_00030B7C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x564) = (s32) M2C_FIELD(arg0, s32 *, 0x5CC);
@@ -905,7 +1001,73 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_000446B4);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_000446B8);
 
+#if FW_VERSION == 100
+struct AvcInfo_30D98 {
+    u8 flags;
+    u8 pad1[0x17];
+    u32 f18;
+    u32 f1c;
+    u8 type;
+    u8 pad21[3];
+    u8 f24;
+};
+
+struct Frame_30D98 {
+    u8 pad0[0x24];
+    AvcInfo_30D98 *a;
+    AvcInfo_30D98 *b;
+};
+
+extern "C" void func_00030D98(u8 *o, Frame_30D98 *f) {
+    AvcInfo_30D98 *a = f->a;
+    if (a == 0 || !(a->flags & 2)) {
+        o[0x411] = 1;
+        o[0x410] = 0;
+        return;
+    }
+    switch (a->type) {
+        case 1:
+        case 2: {
+            AvcInfo_30D98 *b = f->b;
+            o[0x410] = 1;
+            if (b != 0 && (b->flags & 2)) {
+                u32 ta = a->f1c;
+                if (!(a->flags & 1)) {
+                    ta += a->f18;
+                }
+                u32 tb = b->f1c;
+                if (!(b->flags & 1)) {
+                    tb += b->f18;
+                }
+                o[0x411] = (ta < tb);
+            } else {
+                o[0x411] = 1;
+            }
+            break;
+        }
+        case 3:
+        case 4: {
+            u8 eq = (a->f24 == 1);
+            o[0x410] = eq;
+            if (eq != 0) {
+                o[0x411] = (a->type == 3);
+            } else {
+                o[0x411] = 1;
+            }
+            break;
+        }
+        case 0:
+        case 5:
+        case 6:
+        default:
+            o[0x411] = 1;
+            o[0x410] = 0;
+            break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030D98);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030E7C);
 
