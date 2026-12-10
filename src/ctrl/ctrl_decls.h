@@ -18,10 +18,8 @@ typedef struct {
     u32 uiMask;
     u32 uiTrigger;
     u32 uiTarget;
-    u8 uiDelay;
-    u8 uiMake;
-    u8 uiBreak;
-    u8 unkF;
+    u8 eventData;
+    u8 times[3];
 } SceCtrlRapidFire;
 struct D_00001D70_s {
     union {

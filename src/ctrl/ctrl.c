@@ -401,7 +401,36 @@ s32 sceCtrlGetButtonIntercept(u32 mask) {
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlGetButtonIntercept);
 #endif
 
+#if FW_VERSION == 100
+s32 sceCtrlSetRapidFire(u32 idx, u32 uiMask, u32 uiTrigger, u32 uiTarget, u32 uiDelay, u32 uiMake, u32 uiBreak) {
+    u32 k1;
+    s32 intr;
+
+    if (idx >= 16) {
+        return 0x80000102;
+    }
+    if ((uiDelay | uiMake | uiBreak) - 1 >= 63) {
+        return 0x800001FE;
+    }
+    k1 = shiftK1();
+    if (k1IsUserMode() && ((uiMask | uiTrigger | uiTarget) & 0xFFFF0C06)) {
+        return 0x80000023;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    D_00001D70.rapidFire[idx].eventData = 0;
+    D_00001D70.rapidFire[idx].times[0] = uiMake;
+    D_00001D70.rapidFire[idx].uiMask = uiMask;
+    D_00001D70.rapidFire[idx].uiTrigger = uiTrigger;
+    D_00001D70.rapidFire[idx].uiTarget = uiTarget;
+    D_00001D70.rapidFire[idx].times[1] = uiBreak;
+    D_00001D70.rapidFire[idx].times[2] = uiDelay;
+    sceKernelCpuResumeIntr(intr);
+    setK1(k1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlSetRapidFire);
+#endif
 
 s32 module_start(void) {
     sceCtrlInit();
