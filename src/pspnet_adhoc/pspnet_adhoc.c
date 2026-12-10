@@ -225,7 +225,29 @@ void adhocNetIntr(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+void adhocEtherInput(struct ifnet *ifp, struct mbuf *m) {
+    if (ADHOC_MEMCMP(m->m_data, LLADDR(ifp->if_sadl), 6) == 0) {
+        if (IF_QFULL(&g_adhocIntrq))
+            goto drop;
+        *(struct mbuf **)&m->m_pkthdr.rcvif = (struct mbuf *)ifp;
+        IF_ENQUEUE(&g_adhocIntrq, m);
+        _sce_pspnet_schednetintr_with_evf(29);
+        return;
+    }
+    m->m_flags |= 0x8000;
+    IF_ENQUEUE(&ifp->if_snd, m);
+    if ((ifp->if_flags & IFF_OACTIVE) == 0) {
+        ifp->if_start(ifp);
+    }
+    return;
+drop:
+    IF_DROP(&g_adhocIntrq);
+    sceNetMFreem(m);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", adhocEtherInput);
+#endif
 
 s32 adhocGetIntrq(s32 a0, s32 a1, struct ifqueue **out) {
     *out = &g_adhocIntrq;
