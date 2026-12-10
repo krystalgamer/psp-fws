@@ -185,7 +185,38 @@ s32 func_00045A04(void) {
     return (-(D_00063100 != 0) & 0xFFFF69E3) + 0x961D;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0004870C(void *, s32 *);
+struct MuStr45A2C {
+    char *buf;
+    s32 len;
+    s32 pad[6];
+    MuStr45A2C(const char *p) {
+        buf = (char *) &PRX_ZERO;
+        len = 0;
+        func_00001340(this, p);
+    }
+    ~MuStr45A2C() {
+        ((MuBuf_00001290 *) this)->~MuBuf_00001290();
+    }
+};
+
+extern "C" s32 func_00045A2C(const char *path, s32 *out) {
+    Class_0005FD60 *p = (Class_0005FD60 *) operator new(0x806C);
+    {
+        MuStr45A2C s(path);
+        new (p) Class_0005FD60(*(const VStr *) &s);
+    }
+    s32 res;
+    *out = func_0004870C(p, &res);
+    if (__builtin_expect(p != 0, 0)) {
+        delete p;
+    }
+    return res;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00045A2C);
+#endif
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00044BE4", D_0005FB00);
 
