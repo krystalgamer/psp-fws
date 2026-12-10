@@ -371,7 +371,30 @@ void paf::PhWidget::SetMetaAlpha_ontimer(float a, bool recurse) {
     }
 }
 
+#if FW_VERSION == 100
+struct Vec4_534E0 {
+    float x, y, z, w;
+    Vec4_534E0(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+};
+struct Wdg_534E0 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void SetColor(const Vec4_534E0 *);
+};
+extern "C" void func_000534E0(Wdg_534E0 *self, u32 rgba) {
+    Vec4_534E0 c((float)(rgba & 0xFF) / 255.0f,
+                 (float)((rgba >> 8) & 0xFF) / 255.0f,
+                 (float)((rgba >> 16) & 0xFF) / 255.0f,
+                 (float)((rgba >> 24) & 0xFF) / 255.0f);
+    self->SetColor(&c);
+    ((paf::PhHandler *)self)->KillTimerCB(0x1000002);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000534E0);
+#endif
 
 #if FW_VERSION == 100
 struct Col102 { u8 pad[0x210]; float r; float g; float b; float a; };

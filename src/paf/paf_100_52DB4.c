@@ -1,0 +1,292 @@
+/* cflags: -O2 -ffunction-sections */
+/* lang: c++ */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#include "common.h"
+#include "paf_decls.h"
+
+#if FW_VERSION == 100
+struct PngReader_52AF0;
+extern "C" s32 func_00052AF0(PngReader_52AF0 *);
+extern "C" s32 func_000AC698(void *);
+extern "C" void func_0009F6F0(void *, void *, s32);
+extern "C" void png_read_end(void *, void *);
+extern "C" s32 func_00037D88(s32);
+struct PngCtx_52DB4 { u8 _0[4]; void *png; u8 _8[4]; void *info; u8 _10[0x18]; s32 height; };
+extern "C" s32 func_00052DB4(PngCtx_52DB4 *ctx, u8 *buf, s32 stride, s32 (*cb)(void *), void *arg) {
+    if (sce_paf_private_setjmp((s32) ctx->png) != 0)
+        return 0;
+    s32 passes = func_000AC698(ctx->png);
+    s32 pass = 0;
+    png_start_read_image((struct Unk_scePaf_DB1549DF_0 *)ctx->png);
+    if (passes > 0) {
+        do {
+            u8 *row = buf;
+            s32 y = 0;
+            if (ctx->height > 0) {
+                do {
+                    if (cb != 0 && cb(arg) != 0) {
+                        func_00037D88(7);
+                        return 0;
+                    }
+                    func_0009F6F0(ctx->png, row, 0);
+                    row += stride;
+                    y++;
+                } while (y < ctx->height);
+            }
+            pass++;
+        } while (pass < passes);
+    }
+    png_read_end(ctx->png, ctx->info);
+    return 1;
+}
+
+struct PngCtx_52ED8 { u8 _0[4]; void *png; u8 _8[4]; void *info; u8 _10[0x14]; u32 width; u32 height; };
+extern "C" s32 func_00052ED8(PngCtx_52ED8 *ctx, u8 *buf, s32 stride, s32 (*cb)(void *), void *arg) {
+    if (sce_paf_private_setjmp((s32) ctx->png) != 0)
+        return 0;
+    u32 w = ctx->width;
+    u32 rowBytes = (w + 3) >> 2;
+    s32 rowStep = stride - ((w + 1) >> 1);
+    u8 *tmp = (u8 *) sce_paf_private_malloc(rowBytes);
+    if (tmp == 0)
+        return 0;
+    s32 passes = func_000AC698(ctx->png);
+    s32 pass = 0;
+    png_start_read_image((struct Unk_scePaf_DB1549DF_0 *)ctx->png);
+    if (passes > 0) {
+        do {
+            u8 *row = buf;
+            u32 y = 0;
+            if (ctx->height != 0) {
+                do {
+                    if (cb != 0 && cb(arg) != 0) {
+                        sce_paf_private_free(tmp);
+                        func_00037D88(7);
+                        return 0;
+                    }
+                    func_0009F6F0(ctx->png, tmp, 0);
+                    u32 x;
+                    for (x = 0; x < (ctx->width >> 2); x++) {
+                        u8 *p = tmp + x;
+                        *row++ = ((*p & 0xC0U) >> 6) | (*p & 0x30);
+                        *row++ = ((*p & 0x0CU) >> 2) | ((*p & 0x03) << 4);
+                    }
+                    u32 rem = ctx->width & 3;
+                    if (rem != 0) {
+                        u8 *p = tmp + x;
+                        *row++ = ((*p & 0xC0U) >> 6) | (*p & 0x30);
+                        if (rem >= 3) {
+                            *row++ = ((*p & 0x0CU) >> 2) | ((*p & 0x03) << 4);
+                        }
+                    }
+                    row += rowStep;
+                    y++;
+                } while (y < ctx->height);
+            }
+            pass++;
+        } while (pass < passes);
+    }
+    sce_paf_private_free(tmp);
+    png_read_end(ctx->png, ctx->info);
+    return 1;
+}
+
+INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_000530E4);
+
+extern "C" s32 func_00056170(void *png, void *dst, s32 w, s32 h, s32 stride);
+
+extern "C" s32 func_00041A5C(char *self, void *dst, s32 stride) {
+    if (*(u8 *)(self + 0x11) == 0 && func_00052AF0((PngReader_52AF0 *) self) == 0) {
+        return 0;
+    }
+    if (sce_paf_private_setjmp(*(s32 *)(self + 4)) != 0) {
+        return 0;
+    }
+    if (dst == 0) {
+        return 0;
+    }
+    png_start_read_image(*(struct Unk_scePaf_DB1549DF_0 **)(self + 4));
+    if (func_00056170(*(void **)(self + 4), dst, *(s32 *)(self + 0x24), *(s32 *)(self + 0x28), stride) != 0) {
+        return 0;
+    }
+    png_read_end(*(void **)(self + 4), *(void **)(self + 0xC));
+    return 1;
+}
+
+extern "C" void func_00041B04(s32 *p);
+void func_00041B04(s32 *p) { *p = (s32) &D_00171A5C; }
+
+void func_00053690(s32 **arg0) {
+    *arg0 = &D_00171A5C;
+}
+
+Class_00171704_3::~Class_00171704_3() {
+}
+
+s32 func_00055D34(void *arg0, u32 arg1) {
+    s32 var_a2;
+
+    var_a2 = 0;
+    if (arg1 >= 2U) {
+        var_a2 = 1;
+        if (M2C_FIELD(arg0, u8 *, 0) != 0x42) {
+            goto block_2;
+        }
+        if (M2C_FIELD(arg0, u8 *, 1) == 0x4D) {
+
+        } else {
+block_2:
+            var_a2 = 0;
+        }
+    }
+    return var_a2;
+}
+
+INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00041BAC);
+
+extern "C" {
+void func_000581E0(void *, void *);
+s32 func_00041D40(void *, void *, s32, s32, s32);
+}
+
+struct Obj_41C90 {
+    u8 err;
+    u8 pad[0x8F];
+    Obj_41C90(void *p) { func_000581E0(this, p); }
+    ~Obj_41C90() { func_00058420((Unk_func_00058420_0 *)this); }
+};
+
+struct Arg_41C90 {
+    void *f0;
+    s32 f4;
+};
+
+extern "C" s32 func_00041C90(void *self, Arg_41C90 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    if (a1->f4 == 0) {
+        return 0;
+    }
+    if (__builtin_expect(a6 == 0, 0)) {
+        return 0;
+    }
+    Obj_41C90 obj(a1->f0);
+    if (obj.err != 0) {
+        return 0;
+    }
+    if (func_00041D40(self, &obj, a4, a5, a6) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
+INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00041D40);
+
+INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00041ED0);
+
+INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00041FE0);
+
+INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_000565E8);
+
+struct Pal_56708 {
+    u16 n;
+    u16 pad;
+    u8 *ent;
+};
+
+extern "C" s32 func_00056708(void *unused, u8 *dst, Pal_56708 *pal, s32 total);
+
+extern "C" s32 func_00056708(void *unused, u8 *dst, Pal_56708 *pal, s32 total) {
+    s32 i;
+    if (dst == 0 || pal == 0 || total == 0) return 0;
+    for (i = 0; i < pal->n; i++) {
+        *dst++ = pal->ent[i * 4 + 2];
+        *dst++ = pal->ent[i * 4 + 1];
+        *dst++ = pal->ent[i * 4 + 0];
+        *dst++ = 0xFF;
+    }
+    if (i < total) {
+        i = total - i;
+        do {
+            *dst++ = 0;
+            *dst++ = 0;
+            *dst++ = 0;
+            *dst++ = 0xFF;
+            i--;
+        } while (i != 0);
+    }
+    return 1;
+}
+
+INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_000567D4);
+
+INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00056908);
+
+INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00056B7C);
+
+INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00056D04);
+
+INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00056E58);
+
+INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00057000);
+
+INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00057358);
+
+INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_000575B0);
+
+struct MemStream_5765C {
+    u8 *cur;
+    u32 size;
+    u32 pos;
+};
+
+extern "C" s32 func_0005765C(MemStream_5765C *ms, s32 off, s32 whence) {
+    if (ms == 0) {
+        return 0;
+    }
+    switch (whence) {
+    case 0:
+        if (((s32)ms->size < off) | (off < 0)) {
+            return -1;
+        }
+        ms->cur = ms->cur - ms->pos + off;
+        ms->pos = off;
+        break;
+    case 1:
+        if (ms->size < ms->pos + (u32)off) {
+            return -1;
+        }
+        ms->pos += off;
+        ms->cur += off;
+        break;
+    case 2:
+        if (off > 0) {
+            return -1;
+        }
+        ms->cur = ms->cur + (ms->size - ms->pos) + off;
+        ms->pos = ms->size + off;
+        break;
+    default:
+        return -1;
+    }
+    return 0;
+}
+
+s32 func_00043228(s32 arg0, s32 arg1, u32 arg2, s32 arg3, u32 arg4) {
+    s32 var_a0;
+    u32 temp_a1;
+    u32 var_a4;
+
+    var_a4 = arg4;
+    temp_a1 = arg1 & arg3;
+    var_a0 = 0;
+    if (arg2 < var_a4) {
+        do {
+            var_a4 -= arg2;
+            var_a0 |= temp_a1 << var_a4;
+        } while (arg2 < var_a4);
+    }
+    if (var_a4 != 0) {
+        var_a0 |= temp_a1 >> (arg2 - var_a4);
+    }
+    return var_a0;
+}
+#endif

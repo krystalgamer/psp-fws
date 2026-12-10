@@ -448,7 +448,30 @@ void paf::PhWidget::SetMetaAlpha_ontimer(float a, bool recurse) {
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget20SetMetaAlpha_ontimerEfb);
 #endif
 
+#if FW_VERSION == 100
+struct Vec4_D7C20 {
+    float x, y, z, w;
+    Vec4_D7C20(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+};
+struct Wdg_D7C20 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void SetColor(const Vec4_D7C20 *);
+};
+extern "C" void func_000D7C20(Wdg_D7C20 *self, u32 rgba) {
+    Vec4_D7C20 c((float)(rgba & 0xFF) / 255.0f,
+                 (float)((rgba >> 8) & 0xFF) / 255.0f,
+                 (float)((rgba >> 16) & 0xFF) / 255.0f,
+                 (float)((rgba >> 24) & 0xFF) / 255.0f);
+    self->SetColor(&c);
+    ((paf::PhHandler *)self)->KillTimerCB(0x1000002);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D7C20);
+#endif
 
 #if FW_VERSION < 200
 #if FW_VERSION == 100
