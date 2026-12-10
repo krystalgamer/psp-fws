@@ -2,6 +2,7 @@
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
+/* cflags[100]: -O2 -frename-registers -gstabs */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "libatrac3plus_decls.h"
@@ -1181,12 +1182,31 @@ u32 func_000021E4(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0) == 0x1001) {
         var_a0 = 0x400;
     }
-    return (u32) M2C_FIELD(arg0, u32 *, 0xC) % var_a0;
-}
+    return (u32) M2C_FIELD(arg0, u32 *, 0xC) % var_a0; }
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+int func_00002218(AtracInfo *info) {
+    int ret = 0;
+    unsigned int frameSize = 0x800;
+    unsigned int d = (info->codec == 0x1001) ? 0x400 : 0x800;
+    unsigned int rem;
+    unsigned int sum;
+
+    if (info->codec == 0x1001) {
+        frameSize = 0x400;
+    }
+    rem = info->unkC % d;
+    sum = rem + func_00002348(info);
+    if (sum < frameSize) {
+        ret = frameSize - sum;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002218);
+#endif
 
 s32 func_000022A4(s32 *arg0) {
     s32 var_a0;
