@@ -15,9 +15,43 @@ s32 func_00011024(s32 arg0, s32 arg1) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_011004", func_00011044);
+struct CStr_11044 {
+    const char *p;
+    bool operator==(const CStr_11044 &o) const {
+        return *p == *o.p && sce_paf_private_strcmp(p, o.p) == 0;
+    }
+    bool IsEq(const CStr_11044 &o) const {
+        return *this == o;
+    }
+};
+struct Entry_11044 {
+    CStr_11044 s;
+    u32 pad[2];
+};
+struct Obj_11044 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual s32 v1C();
+    u8 pad04[0x1C];
+    Entry_11044 *items;
+    s32 count;
+};
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_011004", func_000110B0);
+extern "C" s32 func_00011044(Obj_11044 *self, const CStr_11044 &name) {
+    s32 n = self->count;
+    for (s32 i = 0; i < n; i++) {
+        if (self->items[i].s.IsEq(name)) {
+            return 1;
+        }
+        self->v1C();
+    }
+    return 0;
+}
 
 void func_00011110(void *arg0) {
     void *temp_s1;

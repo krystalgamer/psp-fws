@@ -392,7 +392,7 @@ s32 func_00018DC4(s32 a0, s32 a1) {
         a->PushBack(*(VStr *) &s);
     } else {
         VStr *top = self->unk20.data + a->count;
-        if (sce_paf_private_strcmp((s32) top[-1].buf, (M2C_UNK *) page) != 0) {
+        if (sce_paf_private_strcmp((const char *) top[-1].buf, (const char *) page) != 0) {
             Str_00011150 s;
             ((VStr *) &s)->Assign(page);
             a->PushBack(*(VStr *) &s);
@@ -405,7 +405,7 @@ s32 func_00018DC4(s32 a0, s32 a1) {
         ((paf::View *) self->unk4)->PageActivate(page);
     } else {
         VStr *top = self->unk20.data + a->count;
-        if (sce_paf_private_strcmp((s32) top[-1].buf, (M2C_UNK *) page) == 0) {
+        if (sce_paf_private_strcmp((const char *) top[-1].buf, (const char *) page) == 0) {
             func_0001906C((Unk_func_0001906C_0 *) a);
         }
     }

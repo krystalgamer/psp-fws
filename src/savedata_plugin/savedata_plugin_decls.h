@@ -3379,7 +3379,7 @@ M2C_UNK sce_paf_private_memset(s32, M2C_UNK, M2C_UNK);
 s32 sce_paf_private_printf(const void *fmt, ...);
 M2C_UNK sce_paf_private_qsort(...);
 s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);
-s32 sce_paf_private_strcmp(s32, M2C_UNK *);
+s32 sce_paf_private_strcmp(const char *a, const char *b);
 s32 sce_paf_private_strlen(s32);
 s32 sce_paf_private_wcslen(s32);
 M2C_UNK vsh_DE027583(s32, s32, M2C_UNK, M2C_UNK, s32);

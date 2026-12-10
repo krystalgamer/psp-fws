@@ -1252,7 +1252,7 @@ s32 func_0000ABAC(s32 a, s32 b, const char *name) {
     SaveDirEntry *arr = (SaveDirEntry *)a;
     u32 i;
     for (i = 0; i < (u32)b; i++) {
-        if (sce_paf_private_strcmp((s32)arr[i].name, (M2C_UNK *)name) == 0) {
+        if (sce_paf_private_strcmp((const char *)arr[i].name, (const char *)name) == 0) {
             i++;
             break;
         }
