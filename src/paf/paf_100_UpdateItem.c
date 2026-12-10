@@ -1997,7 +1997,48 @@ void func_000A2040(s32 arg0, s32 arg1) {
     ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FED10);
+struct W_FED10 {
+    u8 pad0[0x208];
+    float alpha;
+    u8 pad20C[4];
+    vec4 color;
+};
+extern "C" s32 sce_paf_private_wcscmp(const u16 *, const u16 *);
+struct WStr_FED10 {
+    const u16 *p;
+    bool eq_impl(const u16 *o) const {
+        bool r = false;
+        if (*p == *o && sce_paf_private_wcscmp(p, o) == 0) {
+            r = true;
+        }
+        return r;
+    }
+    bool operator==(const u16 *o) const {
+        return eq_impl(o);
+    }
+};
+struct Ap_FED10 {
+    virtual void v0();
+    virtual void v4();
+    virtual s32 Render(W_FED10 *, const vec4 &);
+    u8 pad4[0x30];
+    WStr_FED10 name;
+};
+struct Obj_FED10 {
+    u8 pad0[4];
+    W_FED10 *widget;
+    u8 pad8[0x14];
+    Ap_FED10 *appear;
+};
+extern const u16 D_0019BC08[];
+
+extern "C" void func_000FED10(Obj_FED10 *self) {
+    if (!(self->appear->name == D_0019BC08) && self->widget != 0) {
+        vec4 c = self->widget->color;
+        c.w = c.w * self->widget->alpha;
+        self->appear->Render(self->widget, c);
+    }
+}
 
 void func_000A2128(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, u8 *, 0x20) != 0) {

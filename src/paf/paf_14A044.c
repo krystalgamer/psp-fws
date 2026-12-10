@@ -1597,7 +1597,15 @@ extern "C" s32 func_0014D314(s32 param, s32 value) {
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014D314);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 sce_paf_private___assert(const char *file, s32 line, const char *func, const char *expr) {
+    sce_paf_private_printf("%s:%d: %s: Assertion `%s' failed.\n", file, line, func, expr);
+    __asm__ volatile("nop\n\tnop\n\tbreak 512, 0\n\tnop\n\tnop");
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private___assert);
+#endif
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_toupper);
