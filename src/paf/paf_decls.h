@@ -8711,7 +8711,11 @@ s32 func_0006817C(struct Unk_func_0006817C_0 *arg0);
 s32 func_00068184(struct Unk_func_00068184_0 *arg0);
 s32 func_0006818C(struct Unk_func_0006818C_0 *arg0);
 s32 func_00068194(struct Unk_func_00068194_0 *arg0);
+#if FW_VERSION == 100
+s32 func_00069170(s32, s32, s32);
+#else
 s32 func_00069170(s32, s32);
+#endif
 s32 func_00069234(s32, s32, s32);
 s32 func_00069280(s32, s32);
 void func_000692C8(void);
@@ -8722,7 +8726,11 @@ s32 func_000693F8(s32, s32);
 s32 func_0006946C(s32, s32);
 s32 func_000694B4(s32, s32);
 s32 func_000694F8(s32, s32);
+#if FW_VERSION == 100
+s32 func_000694FC(s32, s32, s32);
+#else
 s32 func_000694FC(s32, s32);
+#endif
 s32 func_000697C4(s32);
 s32 func_000698A0(s32, s32);
 void func_0006A3CC(void);

@@ -1845,7 +1845,7 @@ void func_0008B25C(void *arg0, s32 arg1, bool arg2) {
 }
 
 void func_0008B27C(s32 arg0, s32 arg1, s32 arg2) {
-    func_000550F4(arg0 + 0x20, arg1);
+    func_000550F4(arg0 + 0x20, arg1, arg2);
 }
 
 void func_0008B298(s32 arg0, s32 arg1, float arg2) {
@@ -1869,7 +1869,7 @@ void func_0008B308(s32 arg0, s32 arg1, float*arg2) {
 }
 
 void func_0008B324(s32 arg0, s32 arg1, void *arg2) {
-    func_00055480(arg0 + 0x20, arg1);
+    func_00055480(arg0 + 0x20, arg1, (s32) arg2);
 }
 
 extern "C" int func_0008B340(char *t, int *p);
@@ -1975,8 +1975,8 @@ void func_0008B61C(s32 arg0, s32 arg1) {
     func_00055438(arg0 + 0x20, arg1);
 }
 
-void func_0008B638(s32 arg0, s32 arg1) {
-    func_00055480(arg0 + 0x20, arg1);
+extern "C" void func_0008B638(s32 arg0, s32 arg1, void *arg2) {
+    func_00055480(arg0 + 0x20, arg1, (s32) arg2);
 }
 
 extern "C" int func_0008B654(char *t, int *p);
@@ -2367,7 +2367,7 @@ extern "C" void func_00075300(char *o, int s, bool b) {
 
 void func_00075350(s32 arg0, s32 arg1, s32 arg2) {
     if ((u32) (arg1 - 0xD) < 0xDU) {
-        func_000550F4(arg0 + 0x20, arg1);
+        func_000550F4(arg0 + 0x20, arg1, arg2);
     } else {
         ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (int) (arg2));
     }

@@ -1852,7 +1852,7 @@ void func_000A1BEC(void *arg0, s32 arg1, bool arg2) {
 }
 
 void func_000A1C0C(s32 arg0, s32 arg1, s32 arg2) {
-    func_00069170(arg0 + 0x20, arg1);
+    func_00069170(arg0 + 0x20, arg1, arg2);
 }
 
 void func_000A1C28(s32 arg0, s32 arg1, float arg2) {
@@ -1876,7 +1876,7 @@ void func_000A1C98(s32 arg0, s32 arg1, float* arg2) {
 }
 
 void func_000A1CB4(s32 arg0, s32 arg1, void* arg2) {
-    func_000694FC(arg0 + 0x20, arg1);
+    func_000694FC(arg0 + 0x20, arg1, (s32) arg2);
 }
 
 void func_0000C8BC(char *, s32) __asm__("func_0000C8BC");
@@ -1981,7 +1981,7 @@ void func_000A1FAC(s32 arg0, s32 arg1, float* arg2) {
 }
 
 void func_000A1FC8(s32 arg0, s32 arg1, void* arg2) {
-    func_000694FC(arg0 + 0x20, arg1);
+    func_000694FC(arg0 + 0x20, arg1, (s32) arg2);
 }
 
 void func_0000C8BC(char *, s32) __asm__("func_0000C8BC");
