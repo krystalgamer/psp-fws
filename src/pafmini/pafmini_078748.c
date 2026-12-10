@@ -3961,7 +3961,132 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A53EC);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+struct Stream_A15E4 {
+    void *ctx;
+    u8 pad04[0x8];
+    void *(*allocFn)(void *, s32);
+    void (*freeFn)(void *, void *);
+};
+struct Slot_A15E4 {
+    u8 pad00[0x40];
+    u32 f40;
+    s32 f44;
+    Stream_A15E4 *stream;
+    s32 f4C;
+    s32 f50;
+    u32 f54;
+    u8 pad58[0x10];
+    s32 f68;
+    s32 f6C;
+    s32 f70;
+    s32 f74;
+    u8 f78;
+    u8 f79;
+    u8 pad7A[0xE0];
+    u8 n0;
+    u8 n1;
+    u8 n2;
+    u8 n3;
+    u8 pad15E[0x66];
+    s32 f1C4;
+    s32 f1C8;
+    u8 f1CC;
+    u8 pad1CD[0x23];
+    void *p1F0;
+    void *p1F4;
+    void *p1F8;
+    s32 f1FC;
+};
+
+extern "C" s32 func_000A15E4(Slot_A15E4 *slot) {
+    s32 err;
+    s32 ret;
+    slot->p1F0 = 0;
+    slot->p1F4 = 0;
+    slot->p1F8 = 0;
+    if (func_000A4600((Cb44C8 *) slot->stream, slot->f40, slot->f50,
+                      0x188 + (slot->n0 + slot->n1 + slot->n2 + slot->n3) * 8) != 0) {
+        return (s32) 0x80460008;
+    }
+    s32 sz0;
+    if (slot->f54 >= 2) {
+        sz0 = (u32) (slot->f1C4 * slot->f1C8 + 7) >> 3;
+        sz0 = ((sz0 + slot->f1CC - 1) / slot->f1CC) * slot->f1CC;
+    } else {
+        slot->f1C4 = 0;
+        sz0 = 0;
+    }
+    slot->p1F0 = slot->stream->allocFn(slot->stream->ctx, sz0);
+    if (slot->p1F0 == 0) {
+        return (s32) 0x80460001;
+    }
+    if (sz0 > 0) {
+        if (func_000A44C8((Cb44C8 *) slot->stream, slot->f40, slot->f50, slot->p1F0, sz0, 1, &err) == 0) {
+            ret = (s32) 0x80460007;
+            goto cleanup;
+        }
+    }
+    if (err != 0) {
+        ret = (s32) 0x80460007;
+        goto cleanup;
+    }
+    s32 sz1;
+    {
+        sz1 = (u32) (slot->f68 * slot->f70 + 7) >> 3;
+        sz1 = ((sz1 + slot->f78 - 1) / slot->f78) * slot->f78;
+    }
+    slot->p1F4 = slot->stream->allocFn(slot->stream->ctx, sz1);
+    if (slot->p1F4 == 0) {
+        ret = (s32) 0x80460001;
+        goto cleanup;
+    }
+    if (func_000A44C8((Cb44C8 *) slot->stream, slot->f40, slot->f50, slot->p1F4, sz1, 1, &err) == 0) {
+        ret = (s32) 0x80460007;
+        goto cleanup;
+    }
+    if (err != 0) {
+        ret = (s32) 0x80460007;
+        goto cleanup;
+    }
+    s32 sz2;
+    {
+        sz2 = (u32) (slot->f6C * slot->f74 + 7) >> 3;
+        sz2 = ((sz2 + slot->f79 - 1) / slot->f79) * slot->f79;
+    }
+    slot->p1F8 = slot->stream->allocFn(slot->stream->ctx, sz2);
+    if (slot->p1F8 == 0) {
+        ret = (s32) 0x80460001;
+        goto cleanup;
+    }
+    if (func_000A44C8((Cb44C8 *) slot->stream, slot->f40, slot->f50, slot->p1F8, sz2, 1, &err) == 0) {
+        ret = (s32) 0x80460007;
+        goto cleanup;
+    }
+    if (err != 0) {
+        ret = (s32) 0x80460007;
+        goto cleanup;
+    }
+    slot->f1FC = (slot->n0 + slot->n1 + slot->n2 + slot->n3) * 8 + sz1 + sz2 + sz0 + 0x188;
+    return 0;
+cleanup:
+    if (__builtin_expect(slot->p1F0 != 0, 0)) {
+        slot->stream->freeFn(slot->stream->ctx, slot->p1F0);
+        slot->p1F0 = 0;
+    }
+    if (__builtin_expect(slot->p1F4 != 0, 0)) {
+        slot->stream->freeFn(slot->stream->ctx, slot->p1F4);
+        slot->p1F4 = 0;
+    }
+    if (__builtin_expect(slot->p1F8 != 0, 0)) {
+        slot->stream->freeFn(slot->stream->ctx, slot->p1F8);
+        slot->p1F8 = 0;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A15E4);
+#endif
 #endif
 
 #if FW_VERSION < 201
