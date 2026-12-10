@@ -858,7 +858,106 @@ s32 func_00001270(void) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+typedef struct {
+    u32 TimeStamp;
+    u32 Buttons;
+    u8 Lx;
+    u8 Ly;
+    u8 Rsrv[6];
+} SceCtrlData;
+
+typedef struct {
+    SceCtrlLatchState latch; /* 0x00..0x13 */
+    s32 readIdx;             /* 0x14 */
+    s32 writeIdx;            /* 0x18 */
+    s32 unk1C;               /* 0x1C */
+    SceCtrlData samples[64]; /* 0x20 */
+} SceCtrlBuf;
+
+s32 func_00001298(s32 arg0, s32 count, s32 mode) {
+    SceCtrlData *data = (SceCtrlData *)arg0;
+    u32 oldK1;
+    SceCtrlBuf *buf;
+    s32 intr;
+    s32 writeIdx;
+    s32 readIdx;
+    s32 avail;
+    s32 ret;
+    SceCtrlData *src;
+
+    if (count <= 0 || count > 64) {
+        return 0x80000104;
+    }
+    oldK1 = shiftK1();
+    if (k1IsUserMode() && (s32)data < 0) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    if (k1IsUserMode()) {
+        buf = (SceCtrlBuf *)&D_00001D70.userLatch;
+    } else {
+        buf = (SceCtrlBuf *)&D_00001D70.kernelLatch;
+    }
+    if (mode & 2) {
+        ret = sceKernelWaitEventFlag(D_00001D70.unk4, 1, 1, NULL, NULL);
+        if (ret < 0) {
+            setK1(oldK1);
+            return ret;
+        }
+        intr = sceKernelCpuSuspendIntr();
+        sceKernelClearEventFlag(D_00001D70.unk4, ~1);
+        writeIdx = buf->writeIdx;
+        readIdx = buf->readIdx;
+        avail = writeIdx - readIdx;
+        buf->readIdx = writeIdx;
+        if (avail < 0) {
+            avail += 64;
+        }
+        ret = (count < avail);
+    } else {
+        intr = sceKernelCpuSuspendIntr();
+        avail = 64;
+        writeIdx = buf->writeIdx;
+        ret = (count < 64);
+        readIdx = writeIdx;
+    }
+    if (ret) {
+        readIdx = writeIdx - count;
+        if (readIdx < 0) {
+            readIdx += 64;
+        }
+        avail = count;
+    }
+    src = &buf->samples[readIdx];
+    if (avail > 0) {
+        s32 neg = mode & 1;
+        SceCtrlData *dst = data;
+        s32 limit = 64;
+        s32 i = avail;
+        do {
+            u32 buttons;
+            *dst = *src;
+            buttons = dst->Buttons;
+            if (neg) {
+                buttons = ~buttons;
+            }
+            dst->Buttons = buttons;
+            src++;
+            readIdx++;
+            if (readIdx == limit) {
+                readIdx = 0;
+                src = buf->samples;
+            }
+            dst++;
+            i--;
+        } while (__builtin_expect(i != 0, 0));
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return avail;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ctrl", func_00001298);
 #else
 s32 func_00001548(void) {
