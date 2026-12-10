@@ -81,9 +81,71 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_0000080C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000006D8);
+void func_000006D8(paf::PhWidget *arg0) {
+    paf::PhScene *scene = (arg0 != 0 && ((s32 (*)(paf::PhWidget *, const char *))(*(void ***)arg0)[0])(arg0, paf::PhScene::WidgetType()) != 0)
+        ? (paf::PhScene *)arg0 : 0;
+    u32 hdr[10];
+    sce_paf_private_memcpy(hdr, D_0001165C, 0x28);
+    D_00011668 = hdr[9] - hdr[8];
+    D_0001166C = (s32)(D_0001165C + hdr[8]);
+    switch (((s32 (*)(const void *, s32 *))vsh_EF3DAF7D)(D_0001165C + hdr[2], D_000115C8)) {
+    case 0:
+    default:
+        sce_paf_private_snprintf((M2C_UNK *)&D_000115D8, 0x80, "usb:");
+        func_00005E1C(4);
+        break;
+    case 1:
+        GameSetBackString8(vsh::GetString_Back((Locale)-1));
+        vsh::ShowButtonNavigation_Back(true);
+        func_00006790(scene, 0x80108508, (void (*)(void))func_000005D4, 0, 0);
+        break;
+    case 2:
+        GameSetBackString8(vsh::GetString_Back((Locale)-1));
+        vsh::ShowButtonNavigation_Back(true);
+        func_00006790(scene, 0x80108508, (void (*)(void))func_000005D4, 0, 0);
+        break;
+    case 3:
+        GameSetBackString8(vsh::GetString_Back((Locale)-1));
+        vsh::ShowButtonNavigation_Back(true);
+        func_00006790(scene, 0x80108508, (void (*)(void))func_000005D4, 0, 0);
+        break;
+    case 4:
+        break;
+    }
+}
 
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000810);
+void func_00000810(paf::PhWidget *arg0) {
+    paf::PhScene *scene = (arg0 != 0 && ((s32 (*)(paf::PhWidget *, const char *))(*(void ***)arg0)[0])(arg0, paf::PhScene::WidgetType()) != 0)
+        ? (paf::PhScene *)arg0 : 0;
+    u32 hdr[10];
+    sce_paf_private_memcpy(hdr, D_0001165C, 0x28);
+    D_00011668 = hdr[9] - hdr[8];
+    D_0001166C = (s32)(D_0001165C + hdr[8]);
+    switch (((s32 (*)(const void *, s32 *))vsh_EF3DAF7D)(D_0001165C + hdr[2], D_000115C8)) {
+    case 0:
+    default:
+        sce_paf_private_snprintf((M2C_UNK *)&D_000115D8, 0x80, "wlan:");
+        func_00005E1C(5);
+        break;
+    case 1:
+        GameSetBackString8(vsh::GetString_Back((Locale)-1));
+        vsh::ShowButtonNavigation_Back(true);
+        func_00006790(scene, 0x80108508, (void (*)(void))func_000005D4, 0, 0);
+        break;
+    case 2:
+        GameSetBackString8(vsh::GetString_Back((Locale)-1));
+        vsh::ShowButtonNavigation_Back(true);
+        func_00006790(scene, 0x80108508, (void (*)(void))func_000005D4, 0, 0);
+        break;
+    case 3:
+        GameSetBackString8(vsh::GetString_Back((Locale)-1));
+        vsh::ShowButtonNavigation_Back(true);
+        func_00006790(scene, 0x80108508, (void (*)(void))func_000005D4, 0, 0);
+        break;
+    case 4:
+        break;
+    }
+}
 
 s32 func_00000948(s32 arg0) {
     func_000074E0(&D_0001157C, arg0);

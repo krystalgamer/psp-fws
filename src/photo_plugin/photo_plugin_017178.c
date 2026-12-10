@@ -1820,7 +1820,41 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000890C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000086F0);
+struct PhSizeView {
+    u8 pad0[0xC];
+    PhSizeC sz;
+    u8 pad14[0xC];
+    const char *name;
+};
+
+extern "C" vec4 func_000086F0(void *o) {
+    PhSizeView *item = (PhSizeView *)o;
+    PhSizeC sz = item->sz;
+    if (sz.w <= 0x1E0 && sz.h <= 0x110) {
+        return vec4(0.0f, 0.0f, 0.0f, 1.0f);
+    }
+    char buf[0x20];
+    float scale = 1.0f;
+    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, item->name);
+    sce_paf_private_strcat(buf, (const char *)&D_000226AC);
+    paf::PhWidget *w = (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(buf);
+    vec4 v;
+    if (w != 0) {
+        const vec4 *p = (const vec4 *)((u8 *)w + 0x230);
+        v = *p;
+        scale = v.x;
+    }
+    PhSizeC s2 = func_0001B2F8(item);
+    v.x = (float)(sz.w - s2.w) / scale;
+    if (v.x < 0.0f) {
+        v.x = 0.0f;
+    }
+    v.y = (float)(sz.h - s2.h) / scale;
+    if (v.y < 0.0f) {
+        v.y = 0.0f;
+    }
+    return v;
+}
 #endif
 
 #if FW_VERSION >= 150
@@ -2801,7 +2835,27 @@ void PhListHide(PhListPage *pg, bool anim, vec4 pos) {
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CC30);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void PhListShow(PhListPage *pg, bool anim) {
+    float t = 0.0f;
+    if (anim) {
+        paf::PhXmList *list = pg->list;
+        s32 idx = M2C_FIELD(list, s32 *, 0x330) != 0 ? M2C_FIELD(list, s32 *, 0x33C) : -1;
+        vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
+        pg->list->IconMove(idx, v, 200.0f, 0.0f, false);
+        t = 200.0f;
+    }
+    pg->list->SetLabelAlpha(1.0f, 200.0f, t);
+    pg->list->SetOtherItemAlpha(0.5f, 200.0f, t);
+    if (pg->holder != 0) {
+        func_0000CAA8(pg->holder, 1);
+    }
+    func_00010BC8(0xA);
+    if (pg->menu != 0) {
+        vsh::OptionMenu::Show();
+    }
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CD38);
 #endif
 
@@ -2852,7 +2906,33 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000D200);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C734);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 100
+extern "C" void func_0000D1D4(s32 p) {
+    PhListPage *pg = (PhListPage *)p;
+    if (pg->menu == 0) {
+        return;
+    }
+    PhItem *it = func_0000EE48((PhListOwner2 *)pg);
+    if (((s32 (*)(PhItem *))(*(void ***)it)[4])(it) == 1) {
+        vsh::OptionMenu::Close((paf::View *)D_00031B30, (const char *)&D_00023A2C, 0);
+    } else {
+        vsh::OptionMenu::Close((paf::View *)D_00031B30, (const char *)&D_0003075C, 0);
+    }
+    pg->list->SetFocus(0, false);
+    pg->list->FocusIn(100.0f);
+    pg->list->SetInfoImageAlpha(1.0f, 200.0f, 0.0f);
+    pg->list->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
+    vec4 pos = pg->list->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    pg->list->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-94.0f, pos.y, pos.z, 1.0f));
+    if (D_00031B3C != 0) {
+        func_0000F7C0((PhWidgetHolder *)D_00031B38, -190.0f);
+        func_00010BC8(4);
+    } else {
+        func_00010BC8(1);
+    }
+    pg->menu = 0;
+}
+#elif FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000D1D4);
 #endif
 

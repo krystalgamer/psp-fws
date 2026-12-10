@@ -82,7 +82,32 @@ extern "C" s32 func_0002DB58(s32 arg0, s32 arg1) {
     return -5;
 }
 
+#if FW_VERSION == 100
+struct SceKernelThreadInfo_2D {
+    u32 pad0[0x10];
+    u32 currentPriority;
+    u32 pad1[0xB];
+};
+
+extern "C" s32 sceKernelReferThreadStatus(s32, void *);
+
+extern "C" s32 func_0002DBE4(u32 taskId, u32 *out) {
+    SceKernelThreadInfo_2D info;
+    u32 tmp;
+    s32 *e = (s32 *)func_0002D4DC(taskId, (s32)&tmp);
+    if (e != 0) {
+        if (sceKernelReferThreadStatus(e[0x34 / 4], &info) == 0) {
+            return -5;
+        }
+        *out = info.currentPriority;
+    } else {
+        func_0002C76C((s32 *)"OSW_ER osw_task_get_priority(long unsigned int, OSW_DWORD*)", D_0004432C, 0x17B, D_00044388);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002DBE4);
+#endif
 
 extern Class_00044588 g45BA8 __asm__("D_00045BA8");
 
