@@ -752,9 +752,84 @@ void func_000089A4(OskSub *s)
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008AE0);
 
+#if FW_VERSION == 100
+s32 func_00008D44(OskEdit *o) {
+    if (o->unk468 > 0) {
+        o->text418->EraseText(o->unk464, o->unk468);
+        if (o->unk460 > o->unk464 + o->unk468) {
+            o->unk460 -= o->unk468;
+        } else if (o->unk460 > o->unk464) {
+            o->unk460 = o->unk464;
+        }
+        o->unk470 -= o->unk468;
+        o->unk468 = 0;
+        o->text418->SetCurrentPos(o->unk460);
+        o->text418->EnsureVisible();
+        o->unk460 = o->text418->GetCurrentPos();
+        func_00008408(o, o->unk454);
+        return 1;
+    }
+    if (o->unk470 > 0 && o->unk460 <= o->unk46C) {
+        return 0;
+    }
+    if (o->unk460 <= 0) {
+        return 0;
+    }
+    o->text418->EraseText(o->unk460 - 1, 1);
+    if (o->unk460 <= o->unk46C + o->unk470) {
+        if (o->unk460 > o->unk46C) {
+            o->unk470--;
+        } else {
+            o->unk46C--;
+        }
+    }
+    o->unk460--;
+    o->text418->SetCurrentPos(o->unk460);
+    o->text418->EnsureVisible();
+    o->unk460 = o->text418->GetCurrentPos();
+    func_00008408(o, o->unk454);
+    return 1;
+}
+
+static inline bool osk_can_delete(OskEdit *o) {
+    return o->unk460 < (s32)o->text418->GetTextLength();
+}
+
+s32 func_00008E68(OskEdit *o) {
+    if (o->unk468 > 0) {
+        o->text418->EraseText(o->unk464, o->unk468);
+        o->unk470 -= o->unk468;
+        o->unk468 = 0;
+        o->text418->SetCurrentPos(o->unk460);
+        o->text418->EnsureVisible();
+        o->unk460 = o->text418->GetCurrentPos();
+        func_00008408(o, o->unk454);
+        return 1;
+    }
+    if (o->unk470 > 0) {
+        if (o->unk460 >= o->unk46C + o->unk470) {
+            return 0;
+        }
+    }
+    if (!osk_can_delete(o)) {
+        return 0;
+    }
+    o->text418->EraseText(o->unk460, 1);
+    if (o->unk460 < o->unk46C + o->unk470) {
+        if (o->unk460 >= o->unk46C && o->unk460 < o->unk46C + o->unk470) {
+            o->unk470--;
+        } else {
+            o->unk46C--;
+        }
+    }
+    func_00008408(o, o->unk454);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008D44);
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008E68);
+#endif
 
 s32 func_00008F78(OskEdit *o) {
     s32 cur = o->unk460;
