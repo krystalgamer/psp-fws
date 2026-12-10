@@ -157,7 +157,125 @@ INCLUDE_ASM("nonmatchings/ctrl", func_00000428);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/ctrl", func_000003D4);
+typedef struct {
+    u32 mask;
+    void (*cb)(u32 buttons, void *arg);
+    u32 gp;
+    void *arg;
+} SceCtrlSpecCb;
+
+typedef struct {
+    s32 timerID;
+    s32 unk4;
+    s32 samplingCycle;
+    s32 samplingMode;
+    s32 unk10;
+    u32 unk14;
+    s32 unk18;
+    u8 pad1C[0x7C - 0x1C];
+    u8 sysconModePkt[0xC];
+    u8 pktCmd;
+    u8 pktLen;
+    u8 pktArg;
+    u8 pad8B[0xA1C - 0x8B];
+    u32 buttons;
+    u32 unkA20;
+    u32 unkA24;
+    u8 lx;
+    u8 ly;
+    u8 padA2A[0xA34 - 0xA2A];
+    u32 unkA34;
+    u32 unkA38;
+    SceCtrlSpecCb specCb[4];
+} CtrlCtx100;
+
+static inline u32 ctrlGetGp(void) {
+    u32 gp;
+    __asm__ volatile("move %0, $gp" : "=r"(gp));
+    return gp;
+}
+
+static inline u32 ctrlSetGp(u32 gp) {
+    u32 old;
+    __asm__ volatile("move %0, $gp\n\tmove $gp, %1" : "=&r"(old) : "r"(gp) : "memory");
+    return old;
+}
+
+extern s32 func_00001270();
+
+s32 func_000003D4(u8 *pkt) {
+    u32 cmd = pkt[0xC];
+    u32 oldButtons = ((CtrlCtx100 *)&D_00001D70)->buttons;
+    u32 buttons;
+    u8 lx, ly;
+    u32 diff;
+    u32 idleMask;
+    u32 oldGp;
+    s32 i;
+
+    if (cmd == 2 || cmd == 6) {
+        u32 b2 = pkt[0x20];
+        u32 b1 = pkt[0x1F];
+        buttons = ((b2 & 0xF0) << 12) | ((b1 & 0xF0) << 8) | ((b2 & 6) << 7) | ((b1 & 0xF) << 4) | (b2 & 9);
+        buttons ^= 0x7F3F9;
+        buttons |= oldButtons & 0xFFF00000;
+    } else if (cmd == 7 || cmd == 8) {
+        u32 b2 = pkt[0x20];
+        u32 b3 = pkt[0x21];
+        u32 b1 = pkt[0x1F];
+        buttons = ((b3 & 0x3F) << 20) | ((b2 & 0xF0) << 12) | ((b1 & 0xF0) << 8) | ((b2 & 6) << 7) | ((b1 & 0xF) << 4) | (b2 & 9);
+        buttons ^= 0xF7F3F9;
+    } else {
+        buttons = oldButtons;
+    }
+
+    ((CtrlCtx100 *)&D_00001D70)->buttons = buttons;
+    lx = 0x80;
+    ly = 0x80;
+    if (((CtrlCtx100 *)&D_00001D70)->samplingMode == 1) {
+        if (cmd == 3) {
+            lx = pkt[0x1F];
+            ly = pkt[0x20];
+        } else if (cmd == 6) {
+            lx = pkt[0x21];
+            ly = pkt[0x22];
+        } else if (cmd == 8) {
+            lx = pkt[0x23];
+            ly = pkt[0x24];
+        } else {
+            lx = ((CtrlCtx100 *)&D_00001D70)->lx;
+            ly = ((CtrlCtx100 *)&D_00001D70)->ly;
+        }
+    }
+    ((CtrlCtx100 *)&D_00001D70)->lx = lx;
+    ((CtrlCtx100 *)&D_00001D70)->ly = ly;
+    func_00000804(buttons, lx, ly);
+    diff = buttons ^ oldButtons;
+    idleMask = (buttons & 0x20000) ? ((CtrlCtx100 *)&D_00001D70)->unkA38 : ((CtrlCtx100 *)&D_00001D70)->unkA34;
+    if (diff & idleMask) {
+        sceKernelPowerTick(0);
+    }
+    oldGp = ctrlGetGp();
+    for (i = 0; i < 4; i++) {
+        if ((diff & ((CtrlCtx100 *)&D_00001D70)->specCb[i].mask) && ((CtrlCtx100 *)&D_00001D70)->specCb[i].cb != NULL) {
+            ctrlSetGp(((CtrlCtx100 *)&D_00001D70)->specCb[i].gp);
+            ((CtrlCtx100 *)&D_00001D70)->specCb[i].cb(buttons, ((CtrlCtx100 *)&D_00001D70)->specCb[i].arg);
+        }
+    }
+    ctrlSetGp(oldGp);
+    if (((CtrlCtx100 *)&D_00001D70)->samplingMode != ((CtrlCtx100 *)&D_00001D70)->unk10 && !(((CtrlCtx100 *)&D_00001D70)->unk14 & 2)) {
+        u8 arg = 0;
+        if (((CtrlCtx100 *)&D_00001D70)->samplingMode == 1)
+            arg = 1;
+        ((CtrlCtx100 *)&D_00001D70)->unk14 |= 2;
+        ((CtrlCtx100 *)&D_00001D70)->pktCmd = 0x33;
+        ((CtrlCtx100 *)&D_00001D70)->pktLen = 3;
+        ((CtrlCtx100 *)&D_00001D70)->pktArg = arg;
+        sceSysconCmdExecAsync(((CtrlCtx100 *)&D_00001D70)->sysconModePkt, 0, func_00001270, NULL);
+    }
+    sceKernelSetEventFlag(((CtrlCtx100 *)&D_00001D70)->unk4, 1);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 282

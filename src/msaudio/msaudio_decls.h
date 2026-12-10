@@ -57,7 +57,7 @@ extern M2C_UNK D_00006CA0;
 extern s32 D_00006CC0;
 extern s32 D_00006DE0;
 
-M2C_UNK Kprintf(M2C_UNK *, M2C_UNK *, s32);
+s32 Kprintf(const char *fmt, ...);
 s32 func_00000000(s32);
 s32 func_00000194(M2C_UNK);
 s32 func_00000234(s32 arg0, M2C_UNK arg1);
