@@ -532,9 +532,34 @@ public:
 #endif
 
 #ifdef __cplusplus
+#if FW_VERSION == 100
+extern "C" void func_00002868(s32 *, s32);
+struct SurfPtr_63EB0 {
+    s32 v;
+    SurfPtr_63EB0() { func_00002868(&v, 0); }
+};
+#endif
 /* vtable _ZTV14Class_00063EB0 is data (vptr = label - 8 + 8) */
 class Class_00063EB0 : public Class_00062640 {
 public:
+#if FW_VERSION == 100
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    u8 pad2C[0x24];
+    s32 unk50;
+    u8 pad54[0x1C];
+    s32 unk70;
+    s32 unk74;
+    s32 unk78;
+    s32 unk7C;
+    s32 unk80;
+    s32 unk84;
+    SurfPtr_63EB0 arr88[13];
+    SurfPtr_63EB0 arrBC[13];
+    s32 unkF0;
+    Class_00063EB0(s32 arg1, s32 arg2);
+#endif
     virtual ~Class_00063EB0();
 };
 #endif

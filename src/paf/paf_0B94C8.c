@@ -737,7 +737,7 @@ struct Cb44C8;
 struct S_BB818 { u8 pad[0x40]; u32 f40; s32 f44; Cb44C8 *f48; s32 f4C; s32 f50; s32 f54; u8 f58[0x188]; };
 extern "C" s32 func_000BF0B4(Cb44C8 *, u32, s32, s32);
 extern "C" u32 func_000BEF7C(Cb44C8 *, u32, s32, void *, u32, u32, s32 *);
-extern "C" void func_000BB8B8(void *);
+extern "C" s32 func_000BB8B8(void *);
 extern "C" s32 func_000BB818(S_BB818 *self) {
     u8 buf[0x188];
     s32 err;
@@ -757,11 +757,353 @@ extern "C" s32 func_000BB818(S_BB818 *self) {
 #else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BB818);
 #endif
+#if FW_VERSION == 100
+extern "C" void func_000BE408(u8, u8 *, u32, u32);
+extern "C" s32 func_000BB8B8(void *arg0) {
+    u8 *p = (u8 *) arg0;
+    func_000BE408(p[0], p + 0x0, *(u8 *)(p + 0x0), 1);
+    func_000BE408(p[0], p + 0x1, *(u8 *)(p + 0x1), 1);
+    func_000BE408(p[0], p + 0x2, *(u16 *)(p + 0x2), 2);
+    func_000BE408(p[0], p + 0x8, *(u16 *)(p + 0x8), 2);
+    func_000BE408(p[0], p + 0xA, *(u16 *)(p + 0xA), 2);
+    func_000BE408(p[0], p + 0xC, *(u8 *)(p + 0xC), 1);
+    func_000BE408(p[0], p + 0xD, *(u8 *)(p + 0xD), 1);
+    func_000BE408(p[0], p + 0xE, *(u8 *)(p + 0xE), 1);
+    func_000BE408(p[0], p + 0x10, *(u32 *)(p + 0x10), 4);
+    func_000BE408(p[0], p + 0x14, *(u32 *)(p + 0x14), 4);
+    func_000BE408(p[0], p + 0x18, *(u32 *)(p + 0x18), 4);
+    func_000BE408(p[0], p + 0x1C, *(u32 *)(p + 0x1C), 4);
+    func_000BE408(p[0], p + 0x22, *(u8 *)(p + 0x22), 1);
+    func_000BE408(p[0], p + 0x24, *(u32 *)(p + 0x24), 4);
+    func_000BE408(p[0], p + 0x28, *(u32 *)(p + 0x28), 4);
+    func_000BE408(p[0], p + 0x2C, *(u32 *)(p + 0x2C), 4);
+    func_000BE408(p[0], p + 0x30, *(u32 *)(p + 0x30), 4);
+    func_000BE408(p[0], p + 0x34, *(u8 *)(p + 0x34), 1);
+    func_000BE408(p[0], p + 0xB6, *(u16 *)(p + 0xB6), 2);
+    func_000BE408(p[0], p + 0xB8, *(u16 *)(p + 0xB8), 2);
+    func_000BE408(p[0], p + 0xDC, *(u32 *)(p + 0xDC), 4);
+    func_000BE408(p[0], p + 0xE0, *(u32 *)(p + 0xE0), 4);
+    func_000BE408(p[0], p + 0xE4, *(u32 *)(p + 0xE4), 4);
+    func_000BE408(p[0], p + 0xE8, *(u32 *)(p + 0xE8), 4);
+    func_000BE408(p[0], p + 0xEC, *(u32 *)(p + 0xEC), 4);
+    func_000BE408(p[0], p + 0xF0, *(u32 *)(p + 0xF0), 4);
+    func_000BE408(p[0], p + 0xF4, *(u32 *)(p + 0xF4), 4);
+    func_000BE408(p[0], p + 0xF8, *(u32 *)(p + 0xF8), 4);
+    func_000BE408(p[0], p + 0xFC, *(u16 *)(p + 0xFC), 2);
+    func_000BE408(p[0], p + 0xFE, *(u16 *)(p + 0xFE), 2);
+    func_000BE408(p[0], p + 0x100, *(u16 *)(p + 0x100), 2);
+    func_000BE408(p[0], p + 0x102, *(u8 *)(p + 0x102), 1);
+    func_000BE408(p[0], p + 0x103, *(u8 *)(p + 0x103), 1);
+    func_000BE408(p[0], p + 0x104, *(u8 *)(p + 0x104), 1);
+    func_000BE408(p[0], p + 0x105, *(u8 *)(p + 0x105), 1);
+    func_000BE408(p[0], p + 0x20, *(u8 *)(p + 0x20), 1);
+    func_000BE408(p[0], p + 0x21, *(u8 *)(p + 0x21), 1);
+    func_000BE408(p[0], p + 0xD4, *(u32 *)(p + 0xD4), 4);
+    func_000BE408(p[0], p + 0xD8, *(u32 *)(p + 0xD8), 4);
+    func_000BE408(p[0], p + 0xBC, *(u32 *)(p + 0xBC), 4);
+    func_000BE408(p[0], p + 0xC0, *(u32 *)(p + 0xC0), 4);
+    func_000BE408(p[0], p + 0xC4, *(u32 *)(p + 0xC4), 4);
+    func_000BE408(p[0], p + 0xC8, *(u32 *)(p + 0xC8), 4);
+    func_000BE408(p[0], p + 0xCC, *(u32 *)(p + 0xCC), 4);
+    func_000BE408(p[0], p + 0xD0, *(u32 *)(p + 0xD0), 4);
+    func_000BE408(p[0], p + 0x16C, *(u32 *)(p + 0x16C), 4);
+    func_000BE408(p[0], p + 0x170, *(u32 *)(p + 0x170), 4);
+    func_000BE408(p[0], p + 0x174, *(u8 *)(p + 0x174), 1);
+    func_000BE408(p[0], p + 0x175, *(u8 *)(p + 0x175), 1);
+    func_000BE408(p[0], p + 0x178, *(u32 *)(p + 0x178), 4);
+    func_000BE408(p[0], p + 0x17C, *(u32 *)(p + 0x17C), 4);
+    func_000BE408(p[0], p + 0x180, *(u32 *)(p + 0x180), 4);
+    func_000BE408(p[0], p + 0x184, *(u32 *)(p + 0x184), 4);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BB8B8);
+#endif
+#if FW_VERSION == 100
+struct Pair_BBF04 {
+    s32 a;
+    s32 b;
+};
+struct Stream_BBD04 {
+    void *ctx;
+    u8 pad04[0x8];
+    void *(*allocFn)(void *, s32);
+};
+struct Slot_BBD04 {
+    u8 pad00[0x40];
+    u32 f40;
+    s32 f44;
+    Stream_BBD04 *stream;
+    s32 f4C;
+    s32 f50;
+    s32 f54;
+    u8 endian;
+    u8 pad59[0x101];
+    u8 n0;
+    u8 n1;
+    u8 n2;
+    u8 n3;
+    u8 pad15E[0x82];
+    Pair_BBF04 *t0;
+    Pair_BBF04 *t1;
+    Pair_BBF04 *t2;
+    Pair_BBF04 *t3;
+};
+extern "C" s32 func_000BBF04(Slot_BBD04 *);
+extern "C" void func_000BE408(u8, u8 *, u32, u32);
+
+extern "C" s32 func_000BBD04(Slot_BBD04 *slot) {
+    s32 err;
+    if (func_000BF0B4((Cb44C8 *) slot->stream, slot->f40, slot->f50, 0x188) != 0) {
+        return (s32) 0x80460008;
+    }
+    slot->t0 = (Pair_BBF04 *) slot->stream->allocFn(slot->stream->ctx, slot->n0 * 8);
+    slot->t1 = (Pair_BBF04 *) slot->stream->allocFn(slot->stream->ctx, slot->n1 * 8);
+    slot->t2 = (Pair_BBF04 *) slot->stream->allocFn(slot->stream->ctx, slot->n2 * 8);
+    slot->t3 = (Pair_BBF04 *) slot->stream->allocFn(slot->stream->ctx, slot->n3 * 8);
+    if (slot->t0 == 0 || slot->t1 == 0 || slot->t2 == 0 || slot->t3 == 0) {
+        return (s32) 0x80460001;
+    }
+    if (func_000BEF7C((Cb44C8 *) slot->stream, slot->f40, slot->f50, slot->t0, 8, slot->n0, &err) < slot->n0) {
+        return (s32) 0x80460007;
+    }
+    if (err != 0) {
+        return (s32) 0x80460007;
+    }
+    if (func_000BEF7C((Cb44C8 *) slot->stream, slot->f40, slot->f50, slot->t1, 8, slot->n1, &err) < slot->n1) {
+        return (s32) 0x80460007;
+    }
+    if (err != 0) {
+        return (s32) 0x80460007;
+    }
+    if (func_000BEF7C((Cb44C8 *) slot->stream, slot->f40, slot->f50, slot->t2, 8, slot->n2, &err) < slot->n2) {
+        return (s32) 0x80460007;
+    }
+    if (err != 0) {
+        return (s32) 0x80460007;
+    }
+    if (func_000BEF7C((Cb44C8 *) slot->stream, slot->f40, slot->f50, slot->t3, 8, slot->n3, &err) < slot->n3) {
+        return (s32) 0x80460007;
+    }
+    if (err != 0) {
+        return (s32) 0x80460007;
+    }
+    func_000BBF04(slot);
+    return 0;
+}
+
+extern "C" s32 func_000BBF04(Slot_BBD04 *slot) {
+    for (s32 i = 0; i < slot->n0; i++) {
+        func_000BE408(slot->endian, (u8 *) &slot->t0[i].a, slot->t0[i].a, 4);
+        func_000BE408(slot->endian, (u8 *) &slot->t0[i].b, slot->t0[i].b, 4);
+    }
+    for (s32 i = 0; i < slot->n1; i++) {
+        func_000BE408(slot->endian, (u8 *) &slot->t1[i].a, slot->t1[i].a, 4);
+        func_000BE408(slot->endian, (u8 *) &slot->t1[i].b, slot->t1[i].b, 4);
+    }
+    for (s32 i = 0; i < slot->n2; i++) {
+        func_000BE408(slot->endian, (u8 *) &slot->t2[i].a, slot->t2[i].a, 4);
+        func_000BE408(slot->endian, (u8 *) &slot->t2[i].b, slot->t2[i].b, 4);
+    }
+    for (s32 i = 0; i < slot->n3; i++) {
+        func_000BE408(slot->endian, (u8 *) &slot->t3[i].a, slot->t3[i].a, 4);
+        func_000BE408(slot->endian, (u8 *) &slot->t3[i].b, slot->t3[i].b, 4);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BBD04);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BBF04);
+#endif
+#if FW_VERSION == 100
+struct Stream_BC098 {
+    void *ctx;
+    u8 pad04[0x8];
+    void *(*allocFn)(void *, s32);
+    void (*freeFn)(void *, void *);
+};
+struct Slot_BC098 {
+    u8 pad00[0x40];
+    u32 f40;
+    s32 f44;
+    Stream_BC098 *stream;
+    s32 f4C;
+    s32 f50;
+    u32 f54;
+    u8 pad58[0x10];
+    s32 f68;
+    s32 f6C;
+    s32 f70;
+    s32 f74;
+    u8 f78;
+    u8 f79;
+    u8 pad7A[0xE0];
+    u8 n0;
+    u8 n1;
+    u8 n2;
+    u8 n3;
+    u8 pad15E[0x66];
+    s32 f1C4;
+    s32 f1C8;
+    u8 f1CC;
+    u8 pad1CD[0x23];
+    void *p1F0;
+    void *p1F4;
+    void *p1F8;
+    s32 f1FC;
+};
+
+extern "C" s32 func_000BC098(Slot_BC098 *slot) {
+    s32 err;
+    s32 ret;
+    slot->p1F0 = 0;
+    slot->p1F4 = 0;
+    slot->p1F8 = 0;
+    if (func_000BF0B4((Cb44C8 *) slot->stream, slot->f40, slot->f50,
+                      0x188 + (slot->n0 + slot->n1 + slot->n2 + slot->n3) * 8) != 0) {
+        return (s32) 0x80460008;
+    }
+    s32 sz0;
+    if (slot->f54 >= 2) {
+        sz0 = (u32) (slot->f1C4 * slot->f1C8 + 7) >> 3;
+        sz0 = ((sz0 + slot->f1CC - 1) / slot->f1CC) * slot->f1CC;
+    } else {
+        slot->f1C4 = 0;
+        sz0 = 0;
+    }
+    slot->p1F0 = slot->stream->allocFn(slot->stream->ctx, sz0);
+    if (slot->p1F0 == 0) {
+        return (s32) 0x80460001;
+    }
+    if (sz0 > 0) {
+        if (func_000BEF7C((Cb44C8 *) slot->stream, slot->f40, slot->f50, slot->p1F0, sz0, 1, &err) == 0) {
+            ret = (s32) 0x80460007;
+            goto cleanup;
+        }
+    }
+    if (err != 0) {
+        ret = (s32) 0x80460007;
+        goto cleanup;
+    }
+    s32 sz1;
+    {
+        sz1 = (u32) (slot->f68 * slot->f70 + 7) >> 3;
+        sz1 = ((sz1 + slot->f78 - 1) / slot->f78) * slot->f78;
+    }
+    slot->p1F4 = slot->stream->allocFn(slot->stream->ctx, sz1);
+    if (slot->p1F4 == 0) {
+        ret = (s32) 0x80460001;
+        goto cleanup;
+    }
+    if (func_000BEF7C((Cb44C8 *) slot->stream, slot->f40, slot->f50, slot->p1F4, sz1, 1, &err) == 0) {
+        ret = (s32) 0x80460007;
+        goto cleanup;
+    }
+    if (err != 0) {
+        ret = (s32) 0x80460007;
+        goto cleanup;
+    }
+    s32 sz2;
+    {
+        sz2 = (u32) (slot->f6C * slot->f74 + 7) >> 3;
+        sz2 = ((sz2 + slot->f79 - 1) / slot->f79) * slot->f79;
+    }
+    slot->p1F8 = slot->stream->allocFn(slot->stream->ctx, sz2);
+    if (slot->p1F8 == 0) {
+        ret = (s32) 0x80460001;
+        goto cleanup;
+    }
+    if (func_000BEF7C((Cb44C8 *) slot->stream, slot->f40, slot->f50, slot->p1F8, sz2, 1, &err) == 0) {
+        ret = (s32) 0x80460007;
+        goto cleanup;
+    }
+    if (err != 0) {
+        ret = (s32) 0x80460007;
+        goto cleanup;
+    }
+    slot->f1FC = (slot->n0 + slot->n1 + slot->n2 + slot->n3) * 8 + sz1 + sz2 + sz0 + 0x188;
+    return 0;
+cleanup:
+    if (__builtin_expect(slot->p1F0 != 0, 0)) {
+        slot->stream->freeFn(slot->stream->ctx, slot->p1F0);
+        slot->p1F0 = 0;
+    }
+    if (__builtin_expect(slot->p1F4 != 0, 0)) {
+        slot->stream->freeFn(slot->stream->ctx, slot->p1F4);
+        slot->p1F4 = 0;
+    }
+    if (__builtin_expect(slot->p1F8 != 0, 0)) {
+        slot->stream->freeFn(slot->stream->ctx, slot->p1F8);
+        slot->p1F8 = 0;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BC098);
+#endif
+#if FW_VERSION == 100
+struct Stream_BC3B8 {
+    void *ctx;
+    u8 pad04[0x8];
+    void *(*allocFn)(void *, s32);
+    void (*freeFn)(void *, void *);
+};
+struct Slot_BC3B8 {
+    u8 pad00[0x48];
+    Stream_BC3B8 *stream;
+};
+struct GlyphCtx_BC3B8 {
+    u32 f00;
+    Slot_BC3B8 *slot;
+    void *buf8;
+    void *bufC;
+    s32 w;
+    s32 h;
+    s32 f18;
+    s32 f1C;
+};
+extern "C" s32 func_000BD800(GlyphCtx_BC3B8 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32, s32);
+extern "C" s32 func_000BDA14(GlyphCtx_BC3B8 *, void *, s32, s32, s32);
+extern "C" s32 func_000BDE34(void *, void *, s32, s32, s32, s32);
+
+extern "C" s32 func_000BC3B8(GlyphCtx_BC3B8 *ctx, s32 key, s32 useCache) {
+    s32 w;
+    s32 h;
+    s32 f18;
+    s32 f1C;
+    s32 f20;
+    s32 bufSz;
+    s32 err = func_000BD800(ctx, &w, &h, &f18, &f1C, &f20, &bufSz, key, useCache);
+    if (err != 0) {
+        return err;
+    }
+    if (__builtin_expect(ctx->buf8 != 0, 0)) {
+        ctx->slot->stream->freeFn(ctx->slot->stream->ctx, ctx->buf8);
+    }
+    ctx->buf8 = ctx->slot->stream->allocFn(ctx->slot->stream->ctx, bufSz);
+    if (ctx->buf8 == 0) {
+        return (s32) 0x80460001;
+    }
+    if (__builtin_expect(ctx->bufC != 0, 0)) {
+        ctx->slot->stream->freeFn(ctx->slot->stream->ctx, ctx->bufC);
+    }
+    ctx->bufC = ctx->slot->stream->allocFn(ctx->slot->stream->ctx, w * h);
+    if (ctx->bufC == 0) {
+        return (s32) 0x80460001;
+    }
+    err = func_000BDA14(ctx, ctx->buf8, bufSz, key, useCache);
+    if (err != 0) {
+        return err;
+    }
+    ctx->f18 = f18;
+    ctx->f1C = f1C;
+    ctx->w = w;
+    ctx->h = h;
+    return func_000BDE34(ctx->buf8, ctx->bufC, w, h, f20, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BC3B8);
+#endif
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BC530);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BC96C);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BCE0C);

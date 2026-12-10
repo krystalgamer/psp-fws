@@ -232,7 +232,80 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9Im
 #endif
 
 #if FW_VERSION < 270
+#if FW_VERSION == 100
+struct Node_C354C {
+    Node_C354C *next;
+    Node_C354C *prev;
+};
+struct Surf_C354C {
+    void *vt;
+    s32 f04;
+    s32 mode;
+    u32 bppShift;
+    Node_C354C node;
+    s32 w;
+    s32 h;
+    s32 order;
+    s32 f24;
+    s32 f28;
+    u8 f2C;
+    u8 pad2D[3];
+    s32 texW;
+    s32 texH;
+    float scaleX;
+    float scaleY;
+    s32 f40;
+    s32 f44;
+    s32 f48;
+    s32 f4C;
+    s32 f50;
+    u8 f54;
+    u8 pad55[3];
+    s32 f58;
+    s32 f5C;
+    s32 f60;
+    s32 f64;
+    s32 f68;
+    s32 f6C;
+    s32 f70;
+    s32 f74;
+};
+extern "C" void func_000C53D8(void *, s32);
+extern "C" s32 func_0011C614(s32);
+extern "C" s32 func_000C5BE4(void *);
+
+extern "C" void func_000C354C(Surf_C354C *self, s32 stride) {
+    s32 padX = (self->f74 != 0 && (self->w & (self->w - 1)) != 0) ? 1 : 0;
+    s32 padY = (self->f74 != 0 && (self->h & (self->h - 1)) != 0) ? 1 : 0;
+    if (stride == 0) {
+        stride = (((self->w + padX) << self->bppShift) + 7) >> 3;
+    }
+    if (self->bppShift == 0) {
+        stride = 0;
+    }
+    func_000C53D8(self, stride);
+    func_000C543C((s32 *) self, self->h + padY);
+    self->texW = func_0011C614(self->w);
+    self->texH = func_0011C614(self->h);
+    self->scaleX = (float) self->w / (float) self->texW;
+    self->scaleY = (float) self->h / (float) self->texH;
+    self->f54 = 0;
+    self->f2C = 0;
+    self->f4C = 0;
+    self->f50 = 0;
+    func_0000C8BC((s32) &self->f6C, 0);
+    self->f60 = 0;
+    self->f68 = func_000C5BE4(self);
+    Node_C354C *head = *(Node_C354C **) &D_0013BA20;
+    Node_C354C *n = &self->node;
+    self->node.next = head;
+    n->prev = head->prev;
+    head->prev->next = n;
+    head->prev = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C354C);
+#endif
 #endif
 
 #if FW_VERSION == 100

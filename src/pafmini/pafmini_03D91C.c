@@ -48,7 +48,90 @@ s32 func_0001CA9C(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct GimImgHdr_1CAA4 {
+    u16 f00;
+    u16 f02;
+    u16 format;
+    u16 order;
+    u16 w;
+    u16 h;
+    u16 bpp;
+    u16 pitchAlign;
+    u16 heightAlign;
+    u16 f12;
+    u8 pad14[0x14];
+    u16 f28;
+    u16 f2A;
+    u16 f2C;
+    u16 f2E;
+};
+struct GimInfo_1CAA4 {
+    s32 w;
+    s32 h;
+    s32 f08;
+    s32 f0C;
+    s32 f10;
+    s32 f14;
+    s32 w2;
+    s32 h2;
+    u8 pad20[0x14];
+    long f34;
+    s32 format;
+    s32 order;
+    s32 f40;
+    s32 f44;
+    u16 pitchAlign;
+    u16 heightAlign;
+    s32 palW;
+    s32 palFormat;
+};
+extern "C" s32 func_0001CCAC(s32, const u8 *, u32, const void **, const void **);
+extern "C" s32 func_0001CC3C(u16);
+extern "C" s32 func_0001CC18(u16);
+extern "C" int func_0001CBE0(u32);
+extern "C" s32 func_0001CC08(s32);
+extern "C" void func_00018B5C(void *, s32, s32);
+
+extern "C" s32 func_0001CAA4(s32 idx, const u8 *buf, u32 size, void *a3, void *a4, GimInfo_1CAA4 *info) {
+    const GimImgHdr_1CAA4 *img = 0;
+    const GimImgHdr_1CAA4 *pal = 0;
+    if (func_0001CCAC(idx, buf, size, (const void **) &img, (const void **) &pal) == 0) {
+        return 0;
+    }
+    if (img != 0) {
+        s32 w = img->w;
+        s32 h = img->h;
+        s32 rect[4];
+        info->w2 = w;
+        info->h2 = h;
+        info->w = w;
+        info->h = h;
+        info->f10 = 0;
+        info->f14 = 0;
+        info->f34 = 4;
+        rect[0] = 0;
+        rect[1] = 0;
+        rect[2] = w;
+        rect[3] = h;
+        info->format = func_0001CC3C(img->format);
+        info->order = func_0001CC18(img->order);
+        info->f40 = func_0001CBE0(img->f28);
+        info->f44 = func_0001CC08(img->f2C);
+        info->pitchAlign = img->pitchAlign;
+        info->heightAlign = img->heightAlign;
+        func_00018B5C(a3, img->f2A, img->f2E);
+    }
+    if (pal != 0) {
+        info->palW = pal->w;
+        info->palFormat = func_0001CC3C(pal->format);
+        func_00018B5C(a4, pal->f2A, pal->f2E);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001CAA4);
+#endif
 
 extern "C" int func_0001CBE0(u32 a);
 
@@ -96,7 +179,54 @@ extern "C" s32 func_0001CC3C(u16 arg0) {
 
 __asm__(".pushsection .rodata\n.word 0, 0\n.popsection");
 
+#if FW_VERSION == 100
+struct GimChunk_1CCAC {
+    u16 type;
+    u16 unk2;
+    u32 nextOffs;
+    u32 childOffs;
+    u32 dataOffs;
+};
+extern "C" s32 func_0001CCAC(s32 unused, const u8 *buf, u32 size, const void **outImg, const void **outPal) {
+    const u32 *hdr = (const u32 *) buf;
+    if (hdr[0] != 0x2E47494D) return 0;
+    if (hdr[1] != 0x312E3030) return 0;
+    if (hdr[2] != 0x00505350) return 0;
+    const GimChunk_1CCAC *root = (const GimChunk_1CCAC *) (buf + 0x10);
+    if (root->type != 2) return 0;
+    if (size < root->nextOffs + 0x10) return 0;
+    const u8 *end = (const u8 *) root + root->nextOffs;
+    const u8 *p = (const u8 *) root + root->childOffs;
+    s32 n = 0;
+    while (p < end) {
+        const GimChunk_1CCAC *c = (const GimChunk_1CCAC *) p;
+        if (c->type == 3) {
+            if (--n == -1) break;
+        }
+        p += c->nextOffs;
+    }
+    if (p == end) return 0;
+    const GimChunk_1CCAC *pic = (const GimChunk_1CCAC *) p;
+    end = p + pic->nextOffs;
+    p = p + pic->childOffs;
+    *outImg = 0;
+    *outPal = 0;
+    while (p < end) {
+        const GimChunk_1CCAC *c = (const GimChunk_1CCAC *) p;
+        const void *data = p + c->dataOffs;
+        s32 t = c->type;
+        if (t == 5) {
+            if (*outPal == 0) *outPal = data;
+        } else if (t < 6) {
+            if (t == 4 && *outImg == 0) *outImg = data;
+        }
+        p += c->nextOffs;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001CCAC);
+#endif
 
 s32 func_0001CDF8(void) {
     return 0;
