@@ -48,7 +48,6 @@ s32 func_0001CA9C(void) {
     return 0;
 }
 
-#if FW_VERSION == 100
 struct GimImgHdr_1CAA4 {
     u16 f00;
     u16 f02;
@@ -129,9 +128,6 @@ extern "C" s32 func_0001CAA4(s32 idx, const u8 *buf, u32 size, void *a3, void *a
     }
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001CAA4);
-#endif
 
 extern "C" int func_0001CBE0(u32 a);
 
@@ -179,7 +175,6 @@ extern "C" s32 func_0001CC3C(u16 arg0) {
 
 __asm__(".pushsection .rodata\n.word 0, 0\n.popsection");
 
-#if FW_VERSION == 100
 struct GimChunk_1CCAC {
     u16 type;
     u16 unk2;
@@ -187,6 +182,7 @@ struct GimChunk_1CCAC {
     u32 childOffs;
     u32 dataOffs;
 };
+
 extern "C" s32 func_0001CCAC(s32 unused, const u8 *buf, u32 size, const void **outImg, const void **outPal) {
     const u32 *hdr = (const u32 *) buf;
     if (hdr[0] != 0x2E47494D) return 0;
@@ -224,9 +220,6 @@ extern "C" s32 func_0001CCAC(s32 unused, const u8 *buf, u32 size, const void **o
     }
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001CCAC);
-#endif
 
 s32 func_0001CDF8(void) {
     return 0;
@@ -299,7 +292,6 @@ extern "C" s32 func_0003E458(char *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5,
     return 1;
 }
 
-#if FW_VERSION == 100
 struct PngCtx1D5BC {
     u8 pad[0x3C];
     s32 numEntries;
@@ -333,14 +325,11 @@ extern "C" s32 func_0001D5BC(PngCtx1D5BC *self, u8 *dst, u8 *src, s32 maxEntries
     }
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001D5BC);
-#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001DAA0);
 
-#if FW_VERSION == 100
 extern "C" s32 func_0001DAA0(void *, s32, s32, s32, s32, s32, s32, s32);
+
 extern "C" s32 func_0003E7B4(char *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     S08_0001E264 g;
     func_0001E264(&g, a4, a5);
@@ -355,11 +344,7 @@ extern "C" s32 func_0003E7B4(char *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5,
     func_0001E4F0((struct Unk_func_0001E4F0_0 *)&g);
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0003E7B4);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0003E870(char *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
     S08_0001E344 g;
     func_0001E344(&g, a4, a5);
@@ -374,13 +359,9 @@ extern "C" s32 func_0003E870(char *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5,
     func_0001E4F0((struct Unk_func_0001E4F0_0 *)&g);
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0003E870);
-#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_03D91C", D_000D1FB0);
 
-#if FW_VERSION == 100
 struct PngDec_1E0BC {
     u8 err;
     void *pngPtr;
@@ -399,6 +380,7 @@ struct PngDec_1E0BC {
     u32 f3C;
 };
 extern "C" void *png_create_info_struct(void *);
+
 extern "C" s32 func_0001E0BC(s32 self_s) {
     PngDec_1E0BC *self = (PngDec_1E0BC *)self_s;
     self->err = 0;
@@ -424,9 +406,6 @@ extern "C" s32 func_0001E0BC(s32 self_s) {
         func_00022B5C((Unk_func_00022B5C_0 *)self->pngPtr, 0);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001E0BC);
-#endif
 
 void func_0003E9F0(struct Unk_func_0001E1C8_0 *arg0) {
     struct Unk_func_0001E1C8_temp_v1 *temp_v1;
@@ -469,18 +448,15 @@ extern "C" void func_0001E264(S08_0001E264 *o, int x, int y) {
     if (__builtin_expect(!o->b, 0)) g2_1E264(o, x, y);
 }
 
-#if FW_VERSION == 100
 struct S08_0003EB28 { unsigned char b; char p[0x13]; int a; int c; int d; };
 extern "C" void func_0001E694(S08_0003EB28 *, int, int);
+
 extern "C" void func_0003EB28_h(S08_0003EB28 *o, int x, int y) {
     int *q = &o->a;
     q[2] = 0; o->a = 0; q[1] = 0;
     ((void(*)(S08_0003EB28 *,int))func_0001E0BC)(o, x);
     if (__builtin_expect(!o->b, 0)) func_0001E694(o, x, y);
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0003EB28_h);
-#endif
 
 extern "C" void g2_1E344(S08_0001E344 *, int, int) __asm__("func_0001E694");
 extern "C" void func_0001E344(S08_0001E344 *o, int x, int y);
@@ -578,7 +554,6 @@ extern "C" void *fo1E788(const char *, const char *) __asm__("sce_paf_private_fo
 extern "C" s32 er1E788(s32) __asm__("func_000376A4");
 extern "C" void rf1E788(void *, void *, void *) __asm__("png_set_read_fn");
 
-#if FW_VERSION == 100
 extern "C" void func_0001E694(S08_0003EB28 *self, int pathArg, int offset) {
     char *o = (char *) self;
     const char **path = (const char **) pathArg;
@@ -598,9 +573,6 @@ extern "C" void func_0001E694(S08_0003EB28 *self, int pathArg, int offset) {
     rf1E788(*(void **) (o + 4), *(void **) (o + 0x20), (void *) func_0001E5F8);
     o[0x10] = 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001E694);
-#endif
 
 extern "C" void func_0001E788(char *o, const char **path) {
     const char *name = *path;
@@ -617,7 +589,6 @@ extern "C" void func_0001E788(char *o, const char **path) {
     o[0x10] = 1;
 }
 
-#if FW_VERSION == 100
 struct PngReader_1E80C {
     u8 _0[4];
     void *png;
@@ -654,9 +625,6 @@ extern "C" s32 func_0001E80C(PngReader_1E80C *self) {
     }
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001E80C);
-#endif
 
 void func_0001E8B4(struct Unk_func_0001E8B4_0 *arg0) {
     func_00023070(arg0->unk4);
@@ -692,72 +660,4 @@ extern "C" s32 func_0001E95C(s32 *o, s32 p, s32 q) {
     }
     return r;
 }
-
-INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001E9D0);
-
-#if FW_VERSION == 100
-extern "C" void func_000376A4(s32);
-struct PngCtx_1EAD0 { u8 _0[4]; void *png; u8 _8[4]; void *info; u8 _10[0x18]; s32 height; };
-extern "C" s32 func_0001EAD0(PngCtx_1EAD0 *ctx, u8 *buf, s32 stride, s32 (*cb)(void *), void *arg) {
-    if (sce_paf_private_setjmp(ctx->png) != 0)
-        return 0;
-    s32 passes = func_0002EB90(ctx->png);
-    s32 pass = 0;
-    png_start_read_image((struct Unk_scePaf_DB1549DF_0 *)ctx->png);
-    if (passes > 0) {
-        do {
-            u8 *row = buf;
-            s32 y = 0;
-            if (ctx->height > 0) {
-                do {
-                    if (cb != 0 && cb(arg) != 0) {
-                        func_000376A4(7);
-                        return 0;
-                    }
-                    func_00021BE8(ctx->png, row, 0);
-                    row += stride;
-                    y++;
-                } while (y < ctx->height);
-            }
-            pass++;
-        } while (pass < passes);
-    }
-    png_read_end(ctx->png, ctx->info);
-    return 1;
-}
-#else
-INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001EAD0);
-#endif
-
-INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001EBF4);
-
-INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001EE00);
-
-#if FW_VERSION == 100
-extern "C" s32 func_00042134(void *png, void *dst, s32 w, s32 h, s32 stride);
-
-extern "C" s32 func_0003F764(char *self, void *dst, s32 stride) {
-    if (*(u8 *)(self + 0x11) == 0 && func_0001E80C((PngReader_1E80C *) self) == 0) {
-        return 0;
-    }
-    if (sce_paf_private_setjmp(*(void **)(self + 4)) != 0) {
-        return 0;
-    }
-    if (dst == 0) {
-        return 0;
-    }
-    png_start_read_image(*(struct Unk_scePaf_DB1549DF_0 **)(self + 4));
-    if (func_00042134(*(void **)(self + 4), dst, *(s32 *)(self + 0x24), *(s32 *)(self + 0x28), stride) != 0) {
-        return 0;
-    }
-    png_read_end(*(void **)(self + 4), *(void **)(self + 0xC));
-    return 1;
-}
-#else
-INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0003F764);
-#endif
-
-INCLUDE_RODATA("nonmatchings/pafmini_03D91C", D_000D1FF8);
-
-INCLUDE_RODATA("nonmatchings/pafmini_03D91C", D_000D2004);
 #endif
