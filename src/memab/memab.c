@@ -175,7 +175,37 @@ int func_00000648(u8 *buf, u32 size, u64 *ctr, u64 *key)
 INCLUDE_ASM("nonmatchings/memab", func_00000648);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00000708(u32 *buf, u32 *data, u32 len, u64 *iv, u64 *key, u8 *tag, s32 encrypt) {
+    u32 words = len >> 2;
+    u8 *p = tag;
+    s32 ret;
+    u32 i;
+
+    U64_TO_BYTES(p, *iv);
+    p += 8;
+    MEMSET(p, 0, 8);
+    p += 8;
+    while (encrypt != 0) {
+        ret = func_00000648((u8 *)buf, len, iv, key);
+        if (ret != 0)
+            return ret;
+        for (i = 0; i < words; i++) {
+            data[i] ^= buf[i];
+        }
+        break;
+    }
+    ret = func_000000E4((u8 *)buf, (u8 *)key, 0x14, tag, 0x10, (u8 *)data, len);
+    if (ret != 0)
+        goto end;
+    MEMCPY(p, (u8 *)buf, 0x10);
+    ret = 0;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/memab", func_00000708);
+#endif
 
 #if FW_VERSION == 100
 s32 func_000008C4(u32 *buf, u32 *data, u32 len, u64 *iv, u64 *checkIv, void *key, u8 *tag, s32 encrypt, s32 check) {
