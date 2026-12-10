@@ -64,7 +64,35 @@ s32 func_0001BCE8(void) {
     return func_0001E7E0();
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001BAB8", func_0001BD04);
+extern "C" {
+    void func_0001DBF0(void);
+    extern u8 D_00061FD8, D_00061FD9, D_00061FDA, D_00061FDB, D_00061FDC, D_00061FDD, D_00061FDE;
+    extern s32 D_00061FE0, D_00061FE4, D_00061FE8, D_00061FEC, D_00061FF0, D_00061FF4, D_0006201C, D_0006204C;
+}
+
+extern "C" s32 func_0001BD04(u8 *self) {
+    *(u8 *) (self + 0x14) = 1;
+    s32 r = func_0001E840();
+    func_0001E978((s32) func_0001DF68);
+    func_0001E8C0((s32) func_0001DBF0);
+    func_0001E91C((s32) func_0001DFA4);
+    D_00061FD8 = 0;
+    D_00061FD9 = 0;
+    D_00061FDA = 0;
+    D_00061FDB = 0;
+    D_00061FDC = 0;
+    D_00061FDD = 0;
+    D_00061FDE = 0;
+    D_00061FE0 = 0;
+    D_00061FE4 = 5;
+    D_00061FE8 = 4;
+    D_00061FEC = 4;
+    D_00061FF0 = 0;
+    D_00061FF4 = 2;
+    D_0006201C = 0;
+    D_0006204C = 0;
+    return r;
+}
 
 void func_0000166C(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0x14) = 0;

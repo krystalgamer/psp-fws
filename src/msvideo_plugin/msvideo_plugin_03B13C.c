@@ -35,7 +35,32 @@ s32 func_0002E310(struct Unk_func_00039644_0 *arg0, s32 *arg1) {
     return var_v1;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03B13C", func_0003B240);
+extern "C" s32 func_0003B240(s32 arg0, s32 arg1, s32 a2, s32 a3, s32 a4) {
+    u8 *self = (u8 *) arg0;
+    u32 idx = (u32) arg1;
+    if (idx == 0) {
+        return 6;
+    }
+    if (*(s32 *) (self + 0x7C) == 0) {
+        return 0x2002;
+    }
+    if (*(s32 *) (self + 0x84) == 0) {
+        return 0x2002;
+    }
+    if (*(u32 *) (self + 0x90) < idx) {
+        return 0x2002;
+    }
+    if (func_00042410((Unk_func_00042410_0 *) (self + 0x84), idx - 1, 0, a2) != 0) {
+        return 0x2003;
+    }
+    if (func_00042410((Unk_func_00042410_0 *) (self + 0x84), idx - 1, 1, a3) != 0) {
+        return 0x2003;
+    }
+    if (func_00042410((Unk_func_00042410_0 *) (self + 0x84), idx - 1, 2, a4) != 0) {
+        return 0x2003;
+    }
+    return 0;
+}
 
 s32 func_0002E414(struct Unk_func_0003969C_0 *arg0, s32 *arg1) {
     s32 var_v1;
