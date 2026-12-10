@@ -6,7 +6,40 @@
 #include "savedata_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00005358);
+namespace vsh {
+void FormatFileSizeString(wchar_t *buf, int size, unsigned int bytes);
+}
+extern char D_00020A64[];
+extern const char D_00020AB0[];
+struct SdPage5358 { const char *name; s32 len; s32 cap; };
+struct SdStack5358 { u8 pad0[0x20]; SdPage5358 *items; s32 count; };
+
+/* show the free space text, but only while the page on top is the list page */
+extern "C" void func_00005358(paf::PhWidget *w, void *o, s32 size) {
+    u16 text[0x100];
+    struct { VWStr s; s32 pad[6]; } sp;
+    if (o == 0) {
+        return;
+    }
+    SdStack5358 *st = M2C_FIELD(o, SdStack5358 **, 0x1C);
+    s32 last = st->count - 1;
+    s32 off = last * sizeof(SdPage5358);
+    const char *top = ((SdPage5358 *) ((u8 *) st->items + off))->name;
+    if (top != 0 && sce_paf_private_strcmp(top, D_00020AB0) != 0) {
+        return;
+    }
+    if (M2C_FIELD(o, u8 *, 0x51) != 0) {
+        w->KillTimerCB(0xCB);
+        return;
+    }
+    vsh::FormatFileSizeString((wchar_t *) text, 0x100, size);
+    paf::PhWidget *c = (paf::PhWidget *) w->FindChild(D_00020A64, 0);
+    sp.s.buf = (u16 *) &PRX_ZERO;
+    sp.s.len = 0;
+    sp.s.Assign((const u16 *) text);
+    c->vfuncB0(&sp, 0x500C9);
+    ((Str_000020C4 *) &sp)->~Str_000020C4();
+}
 
 extern char D_00020A64[];
 extern "C" void func_000054FC(paf::PhWidget *w, void *o, u8 flag);
