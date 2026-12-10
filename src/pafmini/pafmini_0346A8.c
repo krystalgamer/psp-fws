@@ -2667,7 +2667,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004028C);
 
 #if FW_VERSION == 100
 extern "C" void *func_00040514(void *, s32, s32, s32);
-extern "C" void func_000403DC(void *, void *);
+extern "C" s32 func_000403DC(void *, void *);
 
 struct FocusObj_584C8 {
     virtual void v0();
@@ -2705,7 +2705,78 @@ int paf::PhDispatcher::EventExec(paf::PhEvent *ev) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf12PhDispatcher9EventExecEPNS_7PhEventE);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void _ZN3paf7PhEventC1Ejjjiiii(void *, u32, u32, u32, s32, s32, s32, s32);
+struct FocusObj_403DC {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual s32 v5(void *);
+};
+struct PhEvent_403DC {
+    void *vt;
+    u32 id;
+    u8 pad[0x18];
+    PhEvent_403DC(u32 a, u32 b, u32 c, s32 d, s32 e, s32 f, s32 g) {
+        _ZN3paf7PhEventC1Ejjjiiii(this, a, b, c, d, e, f, g);
+    }
+    ~PhEvent_403DC() { vt = &D_000D1940; }
+};
+struct It_403DC {
+    void **p;
+    It_403DC() {}
+    It_403DC(void **p_) : p(p_) {}
+    It_403DC(const It_403DC &o) : p(o.p) {}
+    ~It_403DC() {}
+    It_403DC operator++(int) { It_403DC t(*this); p++; return t; }
+    bool operator!=(const It_403DC &o) const { return p != o.p; }
+    bool operator==(const It_403DC &o) const { return p == o.p; }
+    void *operator*() const { return *p; }
+};
+struct Vec_403DC {
+    void **data;
+    s32 size;
+    s32 cap;
+    It_403DC begin() { return It_403DC(data); }
+    It_403DC end() { return It_403DC(data + size); }
+};
+struct Disp_403DC {
+    u8 pad[0x1B0];
+    FocusObj_403DC *focus;
+    Vec_403DC list;
+};
+extern "C" s32 func_000403DC(void *self_, void *w_) {
+    Disp_403DC *self = (Disp_403DC *)self_;
+    FocusObj_403DC *w = (FocusObj_403DC *)w_;
+    if (w == 0) {
+        return 0;
+    }
+    if (self->focus == w) {
+        return 1;
+    }
+    It_403DC it = self->list.begin();
+    for (; it != self->list.end(); it++) {
+        if (*it == w) {
+            break;
+        }
+    }
+    if (it == self->list.end()) {
+        return 0;
+    }
+    PhEvent_403DC ev(0x102, 0x100000, 0, 0, 0, 0, 0);
+    if (self->focus != 0) {
+        self->focus->v5(&ev);
+    }
+    ev.id = 0x110101;
+    self->focus = w;
+    w->v5(&ev);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000403DC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040514);
 
