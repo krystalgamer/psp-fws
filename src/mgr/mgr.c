@@ -189,9 +189,37 @@ s32 func_00000424(s32 arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
+#if FW_VERSION < 352
+s32 func_000004CC(s32 arg0) {
+    volatile u32 *reg = (volatile u32 *)0xBE100008;
+    s32 ret = func_00002748(arg0);
+
+    if (ret < 0) {
+        return ret;
+    }
+    ret = ret >> 6;
+    *reg &= ~0x300;
+    *reg |= ret << 8;
+    return 0;
+}
+
+s32 func_0000052C(s32 arg0) {
+    volatile u32 *reg = (volatile u32 *)0xBE100008;
+    s32 ret = func_00002748(arg0);
+
+    if (ret < 0) {
+        return ret;
+    }
+    ret = ret >> 10;
+    *reg &= ~0xE000;
+    *reg |= ret << 13;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/mgr", func_000004CC);
 
 INCLUDE_ASM("nonmatchings/mgr", func_0000052C);
+#endif
 
 s32 func_0000058C(s32 arg0, s32 arg1) {
     s32 ret = func_00000424(arg1, -1, -1);

@@ -5,3 +5,12 @@ func_0000665C  # mfie/mtie .word + nop padding (suspend intr)
 func_00006688  # mtie .word + nop padding (resume intr)
 func_000066B0  # sync;nop;sync + mtie .word (resume intr with sync)
 func_000066F0  # mfie .word; jr
+func_000059B0  # inflate state machine entry (rotrv/ext/bitrev/min/max), custom register convention shared with the fragments below
+func_00005C80  # inflate fragment: branches into func_00005C40 / mid-function labels, rotrv
+func_00005C9C  # inflate fragment: shares labels and live registers with func_000059B0
+func_00005D28  # inflate Huffman decode: bitrev, mid-function entry labels
+func_00005DB4  # one-instruction inflate fragment (addiu $s5,$s5,1)
+func_00005DB8  # inflate code-length decode: min, rotrv, jumps into func_00005D28
+func_00005ED0  # inflate table build: min/max, `Handwritten function` marker
+func_00005FF0  # word memcpy twin of sysclib func_00001DC0 (unrolled loop with unfilled delay slots); gcc -funroll-loops differs
+func_0000606C  # word memset twin of sysclib wmemset (unrolled loop with unfilled delay slots); gcc -funroll-loops differs
