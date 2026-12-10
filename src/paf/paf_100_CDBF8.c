@@ -36,11 +36,99 @@ INCLUDE_RODATA("nonmatchings/paf_100_CDBF8", D_00199370);
 
 INCLUDE_RODATA("nonmatchings/paf_100_CDBF8", D_00199374);
 
-INCLUDE_ASM("nonmatchings/paf_100_CDBF8", func_000746CC);
-
-INCLUDE_ASM("nonmatchings/paf_100_CDBF8", func_00074818);
-
 extern char D_001997D8[];
+extern const u32 D_00199370[];
+extern const char D_00199374[];
+extern const float D_0012DCB8;
+extern const float D_0012DCBC;
+extern const float D_0012DCC0;
+extern const float D_0012DCC4;
+extern "C" {
+void func_000D1390(void *, float);
+float func_000C6480(void *);
+void func_000D0CD4(void *);
+}
+struct Vec4_746CC {
+    float x, y, z, w;
+    Vec4_746CC(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+};
+struct Alloc_746CC {
+    Alloc_746CC() {}
+    Alloc_746CC(const Alloc_746CC &) {}
+    ~Alloc_746CC() {}
+};
+extern "C" void func_000D14B0(void *, Alloc_746CC);
+struct Str_746CC {
+    void *vt;
+    s32 f4;
+    Str_746CC(const void *s) : vt(&D_001ABCF4), f4(0) {
+        func_0000C480((s32)this, (s32)s);
+    }
+};
+struct Font_746CC {
+    u8 data[0xE0];
+    Font_746CC(float sz) { func_000D1390(this, sz); }
+};
+struct Deq_746CC {
+    u8 data[0xC];
+    Deq_746CC() { func_000D0EE0((Unk_func_000D0EE0_0 *)this); }
+};
+struct Vec178_746CC {
+    u8 data[0xC];
+    Vec178_746CC(const Alloc_746CC &a = Alloc_746CC()) { func_000D14B0(this, a); }
+};
+template<const float *One, const float *FontSz>
+struct PhTextBase_746CC {
+    void *vt;
+    s32 f4;
+    s32 f8;
+    u8 fC;
+    u8 padD[3];
+    float f10;
+    u8 pad14[0xC];
+    Vec4_746CC f20;
+    void *f30;
+    Str_746CC f34;
+    u8 pad3C[4];
+    Font_746CC f40;
+    Vec4_746CC f120;
+    u8 pad130[0x10];
+    s32 f140, f144, f148, f14C, f150;
+    float f154;
+    s32 f158, f15C;
+    u8 f160;
+    u8 pad161[3];
+    s32 f164;
+    u8 pad168[4];
+    Deq_746CC f16C;
+    Vec178_746CC f178;
+    s32 f184;
+    u8 f188;
+    u8 pad189[3];
+    s32 f18C;
+
+    inline __attribute__((always_inline)) PhTextBase_746CC(s32 a1, void *a2)
+        : vt(D_001997D8), f4(-1), f8(a1), fC(1), f10(*One), f20(0.0f, 0.0f, 0.0f, *One),
+          f30(a2), f34(D_00199370), f40(*FontSz), f120(0.0f, 0.0f, 0.0f, 0.0f),
+          f140(0), f144(0), f148(0), f14C(0), f150(0),
+          f154(func_000C6480(&f40)), f158(0), f15C(0), f160(0), f164(-1),
+          f16C(), f178(), f184(0), f188(0)
+    {
+        f18C = sceKernelCreateSema(D_00199374, 0x100, 1, 1, 0);
+        if (f30 == 0) {
+            f30 = (void *)_ZN3paf8PhAppear12ShadowRenderEv();
+        }
+        func_000D0CD4(this);
+    }
+};
+
+extern "C" void func_000746CC(void *self, s32 a1, void *a2) {
+    new (self) PhTextBase_746CC<&D_0012DCB8, &D_0012DCBC>(a1, a2);
+}
+
+extern "C" void func_00074818(void *self, s32 a1, void *a2) {
+    new (self) PhTextBase_746CC<&D_0012DCC0, &D_0012DCC4>(a1, a2);
+}
 
 extern "C" void func_00074964(void *p) {
     char *t = (char *)p;
