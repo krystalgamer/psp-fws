@@ -462,7 +462,70 @@ extern "C" s32 func_000518A0(PngCtx518A0 *self, u8 *dst, u8 *src, s32 maxEntries
     return 1;
 }
 
+#if FW_VERSION == 100
+struct PngDec_51D84 {
+    u8 pad0[0x30];
+    s32 f30;
+    u32 f34;
+    u8 *f38;
+    s32 f3C;
+};
+struct Img_51D84 {
+    u8 pad0[0x4C];
+    s32 f4C;
+};
+struct PngReader_52AF0;
+extern "C" {
+s32 func_00052AF0(PngReader_52AF0 *);
+s32 func_0004A074(void *, s32);
+s32 func_00052CB4(void *, void *, s32, void *, void *);
+}
+extern "C" s32 func_00051D84(void *self_s, s32 a1, s32 flags_s, s32 a3, s32 a4, s32 a5_s, s32 a6, s32 a7) {
+    PngDec_51D84 *self = (PngDec_51D84 *)self_s;
+    u32 flags = (u32)flags_s;
+    Img_51D84 *a5 = (Img_51D84 *)a5_s;
+    if (func_00052AF0((PngReader_52AF0 *)self) == 0) {
+        return 0;
+    }
+    if (self->f30 == 3) {
+        if (self->f3C <= 0) {
+            return 0;
+        }
+        u8 *pal = *(u8 **)func_000498D8((Unk_func_000498D8_0 *)a4, 0);
+        if (pal == 0) {
+            return 0;
+        }
+        if (self->f38 == 0) {
+            return 0;
+        }
+        if (func_000518A0((PngCtx518A0 *)self, pal, self->f38, a5->f4C) == 0) {
+            return 0;
+        }
+    }
+    s32 stride = func_0004A074(a5, 0);
+    if (__builtin_expect(flags & 1, 0)) {
+        func_00052B98((Unk_func_00052B98_0 *)self);
+    }
+    if (__builtin_expect(flags & 2, 0)) {
+        func_00052BB4((Unk_func_00052BB4_0 *)self);
+    }
+    if (__builtin_expect(flags & 4, 0)) {
+        ((void (*)(void *, s32, s32))func_00052BD0)(self, 0xFF, 1);
+    }
+    if (__builtin_expect(flags & 8, 0)) {
+        func_00052BEC((Unk_func_00052BEC_0 *)self);
+    }
+    if (__builtin_expect(flags & 0x10, 0)) {
+        func_00052C08((Unk_func_00052C08_0 *)self);
+    }
+    if (__builtin_expect(flags & 0x20, 0)) {
+        func_00052C24((Unk_func_00052C24_0 *)self);
+    }
+    return func_00052CB4(self, *(void **)func_000498D8((Unk_func_000498D8_0 *)a3, 0), stride, (void *)a6, (void *)a7) != 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_00051D84);
+#endif
 
 extern "C" s32 func_00051D84(void *, s32, s32, s32, s32, s32, s32, s32);
 
