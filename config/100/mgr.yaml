@@ -55,6 +55,8 @@ segments:
     subsegments:
       - [0x80, c, mgr]
       - [0x252C, c, mgr_seed]
+      - [0x29E4, c, mgr_seed_2964]
+      - [0x2ACC, c, mgr_seed_2A4C]
       - [0x4ABC, c, mgr_seed_6288]
       - [0x4B34, c, mgr_seed_6300]
       - [0x6D2C, c, mgr_ms]
@@ -68,7 +70,7 @@ segments:
       - { start: 0x9128, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x9428, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x94D8, .rodata, mgr]
-      - [0x9570, .rodata, mgr_seed]
+      - [0x9570, .rodata, mgr_seed_2A4C]
       - [0x95A8, .rodata, mgr_seed_6300]
       - [0x95B8, .rodata, mgr_seed2]
   - name: mgr_seg1
