@@ -54,10 +54,17 @@ s32 sceKernelDeleteSema(s32);
 s32 sceKernelGetThreadId(void);
 s32 sceKernelPowerLock(s32);
 s32 sceKernelPowerUnlock(s32);
+s32 sceKernelSignalSema(s32, s32);
 s32 sceKernelUnregisterSysEventHandler(void *);
 s32 sceKernelWaitSema(s32, s32, u32 *);
+s32 sceNandDoMarkAsBadBlock(u32);
 s32 sceNandEraseBlock(u32);
+s32 sceNandIsBadBlock(u32);
 s32 sceNandLock(s32);
+s32 sceNandTestBlock(u32);
 s32 sceNandUnlock(void);
+s32 sceNandWritePages(u32, void *, void *, u32);
+s32 _sceIdStorageLockMutex(void);
+s32 func_00001CA0(void);
 
 #endif
