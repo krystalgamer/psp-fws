@@ -1104,9 +1104,79 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00018EA8);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00019200);
 
-INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001939C);
+#if FW_VERSION == 100
+struct Dst_1A100;
+struct Src_1A100;
+struct Dst_1A5B0;
+struct Src_1A5B0;
+struct DevInfoOut;
+struct DevInfoDev;
+extern "C" void func_0001A1F4(Dst_1A100 *, const Src_1A100 *);
+extern "C" void func_0001A690(Dst_1A5B0 *, const Src_1A5B0 *);
+extern "C" void func_00019584(char *, s32, s32, u8);
+extern "C" void func_000196A4(char *, s32, s32, u8);
+extern "C" void func_000197BC(char *, s32, s32, u8);
+extern "C" void _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(void *, void (*)(void *, void *, void *, bool), void *, void *, void *, bool);
 
+extern "C" s32 func_0001939C(s32 a0, void *a1, void *a2) {
+    switch (a0) {
+    case 0: {
+        void *p = ((void *(*)(s32)) func_0001CAD0)(0x48);
+        func_0001A690((Dst_1A5B0 *) p, (const Src_1A5B0 *) a2);
+        _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(*(u8 **)((u8 *) a1 + 0x1C) + 0xF0, (void (*)(void *, void *, void *, bool)) func_000197BC, a1, p, 0, false);
+        break;
+    }
+    case 1: {
+        void *p = ((void *(*)(s32)) func_0001CA98)(4);
+        func_0001A520((s32 *) p, (s32 *) a2);
+        _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(*(u8 **)((u8 *) a1 + 0x1C) + 0xF0, (void (*)(void *, void *, void *, bool)) func_000196A4, a1, p, 0, false);
+        break;
+    }
+    case 2: {
+        void *p = ((void *(*)(s32)) func_0001CA60)(0x48);
+        func_0001A1F4((Dst_1A100 *) p, (const Src_1A100 *) a2);
+        _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(*(u8 **)((u8 *) a1 + 0x1C) + 0xF0, (void (*)(void *, void *, void *, bool)) func_00019584, a1, p, 0, false);
+        break;
+    }
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001939C);
+#endif
+
+#if FW_VERSION == 100
+extern "C" void func_0001AAC8(DevInfoOut *, DevInfoDev *);
+extern "C" void func_000198DC(char *, s32, s32, u8);
+extern "C" void func_000199FC(char *, s32, s32, u8);
+extern "C" void func_00019B1C(char *, s32, s32, u8);
+
+extern "C" s32 func_00019494(s32 a0, void *a1) {
+    switch (a0) {
+    case 4: {
+        void *p = ((void *(*)(s32)) func_0001CB08)(0x1C);
+        func_0001AAC8((DevInfoOut *) p, *(DevInfoDev **)((u8 *) a1 + 0x2C));
+        _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(*(u8 **)((u8 *) a1 + 0x1C) + 0xF0, (void (*)(void *, void *, void *, bool)) func_000198DC, a1, p, 0, false);
+        break;
+    }
+    case 5: {
+        void *p = ((void *(*)(s32)) func_0001CB08)(0x1C);
+        func_0001AAC8((DevInfoOut *) p, *(DevInfoDev **)((u8 *) a1 + 0x2C));
+        _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(*(u8 **)((u8 *) a1 + 0x1C) + 0xF0, (void (*)(void *, void *, void *, bool)) func_000199FC, a1, p, 0, false);
+        break;
+    }
+    case 6: {
+        void *p = ((void *(*)(s32)) func_0001CB08)(0x1C);
+        func_0001AAC8((DevInfoOut *) p, *(DevInfoDev **)((u8 *) a1 + 0x2C));
+        _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(*(u8 **)((u8 *) a1 + 0x1C) + 0xF0, (void (*)(void *, void *, void *, bool)) func_00019B1C, a1, p, 0, false);
+        break;
+    }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00019494);
+#endif
 
 class PSJSContext;
 class psjsname { public: s32 impl; };
