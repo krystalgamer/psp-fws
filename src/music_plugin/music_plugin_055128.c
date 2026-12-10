@@ -233,7 +233,50 @@ Class_00060FB8::~Class_00060FB8() {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" {
+    s32 sceAudiocodecCheckNeedMem(void *, s32);
+    s32 sceAudiocodecGetEDRAM(void *, s32);
+    s32 sceAudiocodecInit(void *, s32);
+}
+
+struct Mu55A44 {
+    u8 pad0[0x44];
+    u32 *codec;
+    u8 pad48[0xEA];
+    u8 buf[0x8000];
+    u8 has_edram;
+};
+
+extern "C" s32 func_00055A44(Mu55A44 *self) {
+    u32 *codec = self->codec;
+    if (codec == 0) {
+        return 4;
+    }
+    codec[5] = 1;
+    if (sceAudiocodecCheckNeedMem(codec, 0x1000) < 0) {
+        return 0x61;
+    }
+    if (self->codec[4] > 0x803F) {
+        return 4;
+    }
+    s32 r = sceAudiocodecGetEDRAM(self->codec, 0x1001);
+    if (__builtin_expect(r == 0, 1)) {
+        self->has_edram = 1;
+    } else if (r == (s32) 0x807F0003) {
+        self->has_edram = 0;
+        self->codec[3] = ((u32) self->buf) & ~0x3F;
+    } else {
+        return -1;
+    }
+    if (sceAudiocodecInit(self->codec, 0x1000) < 0) {
+        return -1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00055A44);
+#endif
 #endif
 
 #if FW_VERSION == 103

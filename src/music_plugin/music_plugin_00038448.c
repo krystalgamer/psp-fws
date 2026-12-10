@@ -5,7 +5,45 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_00038448", func_00038448);
+struct Mu38448V {
+    s32 (*v00)(void);
+    s32 (*v04)(void);
+    s32 (*v08)(void);
+    s32 (*v0C)(void);
+    s32 (*v10)(void);
+    s32 (*v14)(void);
+    s32 (*v18)(void);
+    s32 (*v1C)(s32 *);
+};
+
+extern "C" void func_00038F5C(s32, s32);
+
+extern "C" s32 func_00038448(s32 a0, s32 a1, s32 *out_changed, s32 a3) {
+    s32 *g = (s32 *) &D_00063070;
+    *out_changed = 0;
+    s32 a = g[3];
+    s32 b;
+    if (((Mu38448V *) D_0006306C)->v1C(&b) != 0) {
+        b = g[2];
+    }
+    if (b < a) {
+        s32 tmp = a;
+        a = b;
+        b = tmp;
+    }
+    s32 res = 0x5011;
+    if (a != b) {
+        res = ((Mu38448V *) D_0006306C)->v08();
+        g[3] = a;
+        g[4] = b;
+        g[6] = 1;
+        g[9] = -1;
+        g[10] = -1;
+        *out_changed = 1;
+    }
+    func_00038F5C(a3, res);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00038448", func_00038528);
 
