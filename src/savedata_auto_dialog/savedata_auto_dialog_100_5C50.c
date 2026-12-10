@@ -99,7 +99,7 @@ void func_00005EB4(void) {
     func_0000C524(M2C_FIELD(temp_s0, s32 *, 0x30), 5, (s32) "mini_title_name");
     func_0000C524(M2C_FIELD(temp_s0, s32 *, 0x30), 6, (s32) "mini_size");
     func_0000C524(M2C_FIELD(temp_s0, s32 *, 0x30), 7, (s32) "mini_makedate");
-    func_0000623C(temp_s0, func_00001870((void *) temp_s0));
+    func_0000623C((void *) temp_s0, func_00001870((void *) temp_s0));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_00005F78);
@@ -213,7 +213,46 @@ extern "C" s32 func_0000618C(void *arg0, s32 mode) {
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_5C50", D_0001FAB4);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_0000623C);
+struct SdView642C {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
+    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
+    virtual paf::View *GetView();
+};
+struct Sd642C { u8 pad0[0x1C]; SdView642C *unk1C; void *unk20; u8 pad24[4]; void *unk28; u8 pad2C[0xC]; paf::PhWidget *unk38; };
+extern "C" const char D_0001FAB8[24] = "msgsavedata_cmn_load";
+extern "C" const char D_0001FAD0[20] = "tex_infobar_icon";
+extern "C" const char D_0001FAE4[24] = "msgsavedata_cmn_save";
+extern "C" const char D_0001FAFC[20] = "msgshare_opt_del";
+extern "C" u16 D_0001FAB4[];
+extern "C" void sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *title, const u16 *text);
+
+extern "C" void func_0000623C(void *arg0, u32 mode) {
+    Sd642C *o = (Sd642C *) arg0;
+    paf::View *v = o->unk1C->GetView();
+    struct { VWStr s; s32 pad[6]; } sp;
+    sp.s.buf = (u16 *) &PRX_ZERO;
+    sp.s.len = 0;
+    sp.s.Assign(D_0001FAB4);
+    switch (mode) {
+    case 2:
+    case 4:
+        sp.s.Assign((const u16 *) scePaf_BB3CBD19((s32) v, (M2C_UNK *) D_0001FAB8, -1));
+        break;
+    case 3:
+    case 5:
+        sp.s.Assign((const u16 *) scePaf_BB3CBD19((s32) v, (M2C_UNK *) D_0001FAE4, -1));
+        break;
+    case 6:
+    case 7:
+        sp.s.Assign((const u16 *) scePaf_BB3CBD19((s32) v, (M2C_UNK *) D_0001FAFC, -1));
+        break;
+    default:
+        goto done;
+    }
+    sceVshCommonGui_D4353F96(v->GetTexture(D_0001FAD0), sp.s.buf, D_0001FAB4);
+done:
+    ((Str_00003AAC *) &sp)->~Str_00003AAC();
+}
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_5C50", D_0001FB30);
 
@@ -241,12 +280,6 @@ extern "C" void func_00006360(paf::PhWidget *w) {
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_5C50", D_0001FB60);
 
-struct SdView642C {
-    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
-    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
-    virtual paf::View *GetView();
-};
-struct Sd642C { u8 pad0[0x1C]; SdView642C *unk1C; void *unk20; u8 pad24[4]; void *unk28; u8 pad2C[0xC]; paf::PhWidget *unk38; };
 struct SdItem642C { u8 pad0[0xC]; s32 id; };
 extern "C" char D_0001FB30[], D_0001FB40[], D_0001FB50[];
 extern "C" s32 func_0000F868(void *list, s32 id, void *tbl);

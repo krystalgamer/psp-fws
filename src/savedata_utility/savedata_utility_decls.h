@@ -2738,7 +2738,7 @@ void func_00000EA4(void);
 #endif
 void func_00000EA8(void);
 s32 func_00000F90(void *, s32);
-M2C_UNK func_00001040(s32, s32);
+void func_00001040(void *arg0, u32 mode);
 void func_00001290(struct Unk_func_00001290_0 *arg0, struct Unk_func_00001290_1 *arg1);
 void func_00001438(void *arg0, u32 err);
 void func_00001470(void);

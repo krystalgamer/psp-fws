@@ -717,7 +717,7 @@ void func_00000EA8(void) {
     func_00013C30(M2C_FIELD(temp_s0, s32 *, 0x30), 5, (s32) "mini_title_name");
     func_00013C30(M2C_FIELD(temp_s0, s32 *, 0x30), 6, (s32) "mini_size");
     func_00013C30(M2C_FIELD(temp_s0, s32 *, 0x30), 7, (s32) "mini_makedate");
-    func_00001040(temp_s0, func_000008C0((void *) temp_s0));
+    func_00001040((void *) temp_s0, func_000008C0((void *) temp_s0));
 }
 #endif
 
@@ -885,7 +885,51 @@ s32 func_00000F90(void *arg0, s32 mode) {
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000F90);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/savedata_utility", D_0001F304);
+
+struct SdView1040 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
+    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
+    virtual paf::View *GetView();
+};
+struct Sd1040 { u8 pad0[0x1C]; SdView1040 *unk1C; };
+extern "C" const char D_0001F308[24] = "msgsavedata_cmn_load";
+extern "C" const char D_0001F320[20] = "tex_infobar_icon";
+extern "C" const char D_0001F334[24] = "msgsavedata_cmn_save";
+extern "C" const char D_0001F34C[20] = "msgshare_opt_del";
+extern "C" u16 D_0001F304[];
+extern "C" void sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *title, const u16 *text);
+
+/* info bar: title text for the dialog mode and the info bar icon */
+extern "C" void func_00001040(void *arg0, u32 mode) {
+    Sd1040 *o = (Sd1040 *) arg0;
+    paf::View *v = o->unk1C->GetView();
+    struct { VWStr s; s32 pad[6]; } sp;
+    sp.s.buf = (u16 *) &PRX_ZERO;
+    sp.s.len = 0;
+    sp.s.Assign(D_0001F304);
+    switch (mode) {
+    case 2:
+    case 4:
+        sp.s.Assign((const u16 *) scePaf_BB3CBD19((s32) v, (M2C_UNK *) D_0001F308, -1));
+        break;
+    case 3:
+    case 5:
+        sp.s.Assign((const u16 *) scePaf_BB3CBD19((s32) v, (M2C_UNK *) D_0001F334, -1));
+        break;
+    case 6:
+    case 7:
+        sp.s.Assign((const u16 *) scePaf_BB3CBD19((s32) v, (M2C_UNK *) D_0001F34C, -1));
+        break;
+    default:
+        goto done;
+    }
+    sceVshCommonGui_D4353F96(v->GetTexture(D_0001F320), sp.s.buf, D_0001F304);
+done:
+    ((Str_000015CC *) &sp)->~Str_000015CC();
+}
+#elif FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/savedata_utility", D_0001F304);
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00001040);
