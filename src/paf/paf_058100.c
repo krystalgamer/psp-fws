@@ -162,7 +162,50 @@ INCLUDE_ASM("nonmatchings/paf_058100", func_000584B8);
 
 INCLUDE_ASM("nonmatchings/paf_058100", func_000584E4);
 
+#if FW_VERSION == 100
+struct Bmp_585F0 {
+    u8 err;
+    u8 topDown;
+    u8 pad02[0x12];
+    s32 dataOffs;
+    u8 pad18[0x0E];
+    u16 offLo;
+    u16 offHi;
+    u16 pad2A;
+    u32 biSize;
+    s32 biWidth;
+    s32 biHeight;
+    u16 biPlanes;
+    u16 biBitCount;
+    u32 biCompression;
+    s32 biSizeImage;
+    u8 pad44[8];
+    u32 biClrUsed;
+    u32 biClrImp;
+    u16 palCount;
+    u16 pad56;
+    void *palData;
+};
+
+extern "C" void *func_000585F0(Bmp_585F0 *self) {
+    if (self->biCompression == 0 && self->biBitCount <= 8) {
+        u16 bytes = (self->palCount = self->biClrUsed ? self->biClrUsed : (1 << self->biBitCount)) * 4;
+        void *p = sce_paf_private_malloc(bytes);
+        self->palData = p;
+        if (func_00058B68(self, self, p, bytes) != bytes) {
+            return 0;
+        }
+        u32 off = (self->offHi << 16) | self->offLo;
+        if (off != 0) {
+            func_00058B90((s32)self, self, off + self->dataOffs, 0);
+        }
+        return &self->palCount;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_058100", func_000585F0);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_000586C0(char *p);
@@ -236,7 +279,48 @@ extern "C" s32 func_00058760(BmpInfo_58760 *self) {
 INCLUDE_ASM("nonmatchings/paf_058100", func_00058760);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000588B4(BmpInfo_58760 *self) {
+    if (self->biCompression != 0) {
+        return 0;
+    }
+    if (self->biBitCount != 16 && self->biBitCount != 32) {
+        return 0;
+    }
+    if (self->biBitCount == 16) {
+        self->r.mask = 0x7C00;
+        self->g.mask = 0x03E0;
+        self->b.mask = 0x001F;
+        self->r.shift = 10;
+        self->g.shift = 5;
+        self->b.shift = 0;
+        self->r.bits = 5;
+        self->g.bits = 5;
+        self->b.bits = 5;
+        u32 s = func_00058A38((s32)self, 5);
+        self->r.scale = s;
+        self->g.scale = s;
+        self->b.scale = s;
+    } else {
+        self->r.mask = 0xFF0000;
+        self->g.mask = 0xFF00;
+        self->b.mask = 0xFF;
+        self->r.shift = 16;
+        self->g.shift = 8;
+        self->b.shift = 0;
+        self->r.bits = 8;
+        self->g.bits = 8;
+        self->b.bits = 8;
+        u32 s = func_00058A38((s32)self, 8);
+        self->r.scale = s;
+        self->g.scale = s;
+        self->b.scale = s;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_058100", func_000588B4);
+#endif
 
 u32 func_00058998(s32 arg0, s32 arg1) {
     s32 var_a2;
