@@ -688,7 +688,20 @@ s32 Heap_CheckMemoryBounds(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" u32 func_0014BBD0(u32 sz) {
+    u32 x = sz >> 8;
+    if (x > 0xFFFF) {
+        return 0x5F;
+    }
+    u32 lz;
+    __asm__ volatile("clz %0, %1" : "=r"(lz) : "r"(x));
+    lz = 31 - lz;
+    return ((lz << 2) + ((sz >> (lz + 6)) & 3)) + 0x20;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014BBD0);
+#endif
 
 #if FW_VERSION == 100
 struct HeapSlot_14BC14 {
