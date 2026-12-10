@@ -1972,7 +1972,47 @@ paf::PhText::PhText(paf::PhWidget *parent, paf::PhAppear *appear)
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhTextC1EPNS_8PhWidgetEPNS_8PhAppearE);
 #endif
 
+#if FW_VERSION == 100
+struct Appear69E74 {
+    void **vt;
+};
+struct Obj69E74 {
+    u8 pad0[0x1E8];
+    Appear69E74 *appear;
+    u8 pad1EC[0x144];
+    void *vscroll;
+    u8 dirtyMax;
+    u8 dirtyVis;
+};
+extern "C" void func_0007EFAC(void *, float);
+extern "C" void func_0007F070(void *, float);
+
+extern "C" void func_00069E74(Obj69E74 *self) {
+    ((void (*)(void *)) _ZN3paf8PhWidget11UpdateStateEv)(self);
+    if (self->vscroll == 0) {
+        return;
+    }
+    if (((s32 (*)(void *)) self->appear->vt[0x88 / 4])(self->appear) == 0) {
+        return;
+    }
+    if (self->dirtyMax) {
+        u32 n = (u32) func_000784B0((s32) self->appear);
+        func_0007EFAC(self->vscroll, (float) n);
+        self->dirtyMax = 0;
+    }
+    if (self->dirtyVis && !self->dirtyMax) {
+        u32 n = (u32) func_000784B0((s32) self->appear);
+        float vis = func_00078614(self->appear);
+        if ((float) n < vis) {
+            vis = (float) n;
+        }
+        func_0007F070(self->vscroll, vis);
+        self->dirtyVis = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00069E74);
+#endif
 
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D93A0);
