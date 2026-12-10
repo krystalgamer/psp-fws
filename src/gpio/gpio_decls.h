@@ -22,7 +22,7 @@ extern M2C_UNK D_00000E40;
 extern SceGpio D_00000E80;
 extern u32 D_00000E94;
 
-s32 func_000009F8(void);
+s32 func_000009F8(s32, s32, s32);
 s32 module_reboot_before(void);
 s32 sceGpioEnd(void);
 s32 sceGpioGetCapturePort(u32 arg0);
