@@ -1268,7 +1268,63 @@ extern "C" s32 func_00040144(MvexBox *box, s32 trackId, s32 a2, s32 a3, s32 a4, 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00040144);
 #endif
 
+#if FW_VERSION == 100
+struct TrexBox4026C {
+    u8 pad00[0x18];
+    u32 defaultDuration;
+};
+
+struct TfhdBox4026C {
+    u8 pad00[0x13];
+    u8 flags3;
+    u8 pad14[0x14];
+    u32 defaultDuration;
+};
+
+struct TrunBox4026C {
+    u8 pad00[0xA];
+    u8 flags2;
+    u8 pad0B;
+    u32 count;
+};
+
+struct TrunEnt4026C {
+    u32 f00;
+    u32 f04;
+    u32 f08;
+    u32 f0C;
+};
+
+extern "C" s32 func_00043614(u8, s32);
+
+extern "C" s32 func_0004026C(TrexBox4026C *trex, TfhdBox4026C *tfhd, TrunBox4026C *trun, u32 start, u32 end, u32 *outSum) {
+    *outSum = 0;
+    if (start >= trun->count) {
+        return 0x100D;
+    }
+    if (func_00043614(trun->flags2, 1) != 0) {
+        for (u32 i = start; i <= end && i < trun->count; i++) {
+            TrunEnt4026C ent;
+            if (func_00040068(trun, i, (s32 *) &ent) != 0) {
+                return 0x100D;
+            }
+            *outSum += ent.f04;
+        }
+    } else {
+        if (func_00043614(tfhd->flags3, 4) != 0) {
+            *outSum += (end - start + 1) * tfhd->defaultDuration;
+        } else {
+            if (trex == 0) {
+                return 0x2003;
+            }
+            *outSum += (end - start + 1) * trex->defaultDuration;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0004026C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_000403A0(s32 *arg0, u32 arg1, u32 *arg2, u32 *arg3, s32 **arg4) {
