@@ -862,7 +862,48 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000CDC);
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021DFC);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION == 100
+namespace vsh {
+void BusyIcon_Inc();
+}
+extern "C" void sceVshCommonGui_01B60A5C(s32 gui, float time, float delay);
+extern "C" s32 func_00000ED0(s32 a0_, s32 a1);
+extern "C" void func_00000F54(s32 a, void *self, s32 job, s32 flag);
+void func_00000B18(void *o, s32 err) {
+    void **host;
+    paf::PhWidget *page;
+    s32 job;
+    if (o != 0) {
+    host = M2C_FIELD(o, void ***, 0x1C);
+    page = (paf::PhWidget *) ((paf::View *) (M2C_FIELD(*host, void *(**)(void **), 0x24)(host)))->PageRoot((const char *) &D_0002197C);
+    if (page != 0) {
+    switch (err) {
+    case 0x80101001:
+    case 0x80101003:
+        if (M2C_FIELD(o, bool *, 0x52) == 0) {
+            func_00004670(page, o, 1);
+            func_00005E68(M2C_FIELD(o, void **, 0x20), M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x334));
+        }
+        func_00001258(o, 0x80101001);
+        break;
+    case 0x80101004:
+        M2C_FIELD(o, bool *, 0x52) = 0;
+        func_00003234(M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x58), (s32) page);
+        func_00004950(o);
+        sceVshCommonGui_01B60A5C(M2C_FIELD(M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x58), s32 *, 0x1C), 200.0f, 0.0f);
+        vsh::BusyIcon_Inc();
+        {
+            void *jm = M2C_FIELD(o, void **, 0x18);
+            job = Job_Start(0, (M2C_UNK *) func_00000ED0, D_00022EE0, -1, -1, (M2C_UNK *) func_00000F54);
+            func_0000E500(jm, job);
+        }
+        func_0000E554(M2C_FIELD(o, void **, 0x18), job, 2);
+        break;
+    }
+    }
+    }
+}
+#elif FW_VERSION < 103
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000B18);
 #endif
 
