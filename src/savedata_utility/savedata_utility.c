@@ -2342,8 +2342,52 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00002138);
 INCLUDE_RODATA("nonmatchings/savedata_utility", D_000214E8);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+struct SdView2248 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
+    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
+    virtual paf::View *GetView();
+};
+struct Sd2248 { u8 pad0[0x1C]; SdView2248 *unk1C; void *unk20; u8 pad24[4]; void *unk28; s32 unk2C; u8 pad30[8]; paf::PhXmList *unk38; };
+extern "C" const char D_0001F434[28] = "msgsavedata_cmn_load_ask";
+extern const float D_00024508;
+extern const float D_00024524;
+
+/* load mode: fill the list, focus the stored item and ask before loading */
+s32 func_00002248(void *self, s32 a, s32 b) {
+    Sd2248 *o = (Sd2248 *) self;
+    o->unk38->SetItemType(7, 0xFFFF);
+    o->unk38->SetVisible(1, 0.0f);
+    {
+        paf::PhXmList *l = o->unk38;
+        l->SetItemNum(func_00008F10(o->unk28));
+    }
+    {
+        float t = D_00024508;
+        o->unk38->ShowFade(t, 1, 0);
+    }
+    paf::PhXmList *l = o->unk38;
+    Class_00025348 *t = (Class_00025348 *) o->unk20;
+    func_00004318(o, func_00016C7C(t, M2C_FIELD(l, s32 *, 0x330) != 0 ? M2C_FIELD(l, s32 *, 0x33C) : -1));
+    paf::PhWidget *page = (paf::PhWidget *) o->unk1C->GetView()->PageRoot((const char *) &D_00024494);
+    if (page != 0) {
+        page->KillTimerCB(0xCA);
+        page->SetInterval(0xCA, D_00024524, func_0000A720, o);
+    }
+    const u16 *msg = (const u16 *) scePaf_BB3CBD19((s32) o->unk1C->GetView(), (M2C_UNK *) D_0001F434, -1);
+    struct { VWStr s; s32 pad[6]; } sp;
+    sp.s.buf = (u16 *) &PRX_ZERO;
+    sp.s.len = 0;
+    sp.s.Assign(msg);
+    func_0000C784(o->unk2C, M2C_FIELD(page, s32 *, 0x1D0), (s32) &sp, 0, (s32) func_000023E4, 2, 0, (s32) o);
+    func_000142C4(3, 1);
+    ((Str_000015CC *) &sp)->~Str_000015CC();
+    return 0;
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00002248);
+#endif
+#if FW_VERSION < 250
 
 #if FW_VERSION == 100
 void func_000023E4(s32 arg0, void *arg1) {

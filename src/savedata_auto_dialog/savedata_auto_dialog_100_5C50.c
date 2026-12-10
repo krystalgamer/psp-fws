@@ -419,7 +419,44 @@ s32 func_000069B0(void *arg0) {
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_5C50", D_0001ACB8);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_00006A1C);
+extern M2C_UNK D_0001ACB8;
+extern "C" const char D_0001FBB4[28] = "msgsavedata_cmn_load_ask";
+extern const float D_0001FC10;
+extern const float D_0001FC14;
+extern "C" void func_0000372C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+struct Sd6A1C { u8 pad0[0x1C]; SdView642C *unk1C; void *unk20; u8 pad24[4]; void *unk28; s32 unk2C; u8 pad30[8]; paf::PhXmList *unk38; };
+
+/* load mode: fill the list, focus the stored item and ask before loading */
+s32 func_00006A1C(void *self, s32 a, s32 b) {
+    Sd6A1C *o = (Sd6A1C *) self;
+    o->unk38->SetItemType(7, 0xFFFF);
+    o->unk38->SetVisible(1, 0.0f);
+    {
+        paf::PhXmList *l = o->unk38;
+        l->SetItemNum(func_000092F0(o->unk28));
+    }
+    {
+        float t = D_0001FC10;
+        o->unk38->ShowFade(t, 1, 0);
+    }
+    paf::PhXmList *l = o->unk38;
+    Class_00020098Ex *t = (Class_00020098Ex *) o->unk20;
+    func_00002888(o, func_0000FC80(t, M2C_FIELD(l, s32 *, 0x330) != 0 ? M2C_FIELD(l, s32 *, 0x33C) : -1));
+    paf::PhWidget *page = (paf::PhWidget *) o->unk1C->GetView()->PageRoot((const char *) &D_0001ACB8);
+    if (page != 0) {
+        page->KillTimerCB(0xCA);
+        page->SetInterval(0xCA, D_0001FC14, func_0000372C, o);
+    }
+    const u16 *msg = (const u16 *) scePaf_BB3CBD19((s32) o->unk1C->GetView(), (M2C_UNK *) D_0001FBB4, -1);
+    struct { VWStr s; s32 pad[6]; } sp;
+    sp.s.buf = (u16 *) &PRX_ZERO;
+    sp.s.len = 0;
+    sp.s.Assign(msg);
+    func_0000CB64(o->unk2C, M2C_FIELD(page, s32 *, 0x1D0), (s32) &sp, 0, (s32) func_00006BB8, 2, 0, (s32) o);
+    func_0000CAE4(3, 1);
+    ((Str_00003AAC *) &sp)->~Str_00003AAC();
+    return 0;
+}
 
 void func_00006BB8(s32 arg0, void *arg1) {
     if (arg1 != NULL) {
@@ -486,7 +523,6 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_5C50", D_0001FC18);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_5C50", D_0001FC1C);
 
-extern M2C_UNK D_0001ACB8;
 struct XmL2738 : paf::PhWidget {
     void SetItemType(int, int) __asm__("_ZN3paf8PhXmList11SetItemTypeEii");
     void SetItemNum(int) __asm__("_ZN3paf8PhXmList10SetItemNumEi");
