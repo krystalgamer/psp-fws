@@ -38,7 +38,30 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00018AAC);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00018D88);
 
+#if FW_VERSION == 100
+struct V_195C8;
+struct E_195C8;
+struct Node1E1E4 { u32 f0; u16 *f4; s32 f8; };
+extern "C" void func_000195C8(V_195C8 *, E_195C8 *);
+extern "C" u16 *sce_paf_private_wcscpy(u16 *, const u16 *);
+
+extern "C" void func_0001E1E4(u8 *self, const u16 *str, s32 a2) {
+    Node1E1E4 n;
+    n.f0 = 0;
+    if (str != 0 && str[0] != 0) {
+        u16 *buf = new u16[sce_paf_private_wcslen((s32) str) + 1];
+        n.f4 = buf;
+        sce_paf_private_wcscpy(buf, str);
+        n.f0 |= 1;
+    } else {
+        n.f4 = 0;
+    }
+    n.f8 = a2;
+    func_000195C8((V_195C8 *)(self + 0xC), (E_195C8 *) &n);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001E1E4);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00018EF0);
 
