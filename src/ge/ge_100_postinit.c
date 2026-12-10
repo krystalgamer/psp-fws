@@ -100,7 +100,94 @@ s32 sceGeGetMtx(s32 id, s32 *mtx) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/ge_100_postinit", sceGeSaveContext);
+static inline s32 geAddrValid(u32 addr) {
+    if (!((0x35 >> __builtin_allegrex_ext(addr, 29, 3)) & 1)) {
+        return 0;
+    }
+    return 1;
+}
+
+s32 sceGeSaveContext(SceGeContext *ctx) {
+    u32 oldK1 = geShiftK1();
+    s32 oldIntr;
+    s32 oldBus;
+    u32 *out;
+    s32 i;
+    u32 clutAddr;
+
+    if (k1IsUserMode() && (s32)((u32)ctx | ((u32)ctx + sizeof(SceGeContext))) < 0) {
+        setK1(oldK1);
+        return (s32)0x80000023;
+    }
+    oldIntr = sceKernelCpuSuspendIntr();
+    oldBus = sceSysregAwRegABusClockEnable();
+    if ((HW_GE_EXEC & 1) != 0) {
+        sceKernelCpuResumeIntr(oldIntr);
+        setK1(oldK1);
+        return -1;
+    }
+    ctx->exec = HW_GE_EXEC;
+    ctx->ladr = HW_GE_LISTADDR;
+    ctx->sadr = HW_GE_STALLADDR;
+    ctx->radr1 = HW_GE_RADR1;
+    ctx->radr2 = HW_GE_RADR2;
+    ctx->vadr = HW_GE_VADR;
+    ctx->iadr = HW_GE_IADR;
+    ctx->oadr = HW_GE_OADR;
+    ctx->oadr1 = HW_GE_OADR1;
+    ctx->oadr2 = HW_GE_OADR2;
+
+    out = ctx->dl;
+    for (i = 0; i < 256; i++) {
+        if ((save_regs[i / 8] >> (i & 7)) & 1) {
+            *out++ = ((volatile u32 *)0xBD400800)[i];
+        }
+    }
+
+    clutAddr = __builtin_allegrex_ext(HW(0xBD400AC0), 0, 24) | ((HW(0xBD400AC4) & 0xFF0000) << 8);
+    if (((clutAddr >> 31) ^ 1) & 1) {
+        if ((__builtin_allegrex_ext(clutAddr, 14, 15) == 4 && geAddrValid(clutAddr)) ||
+            (__builtin_allegrex_ext(clutAddr, 23, 6) == 8 && geAddrValid(clutAddr)) ||
+            (__builtin_allegrex_ext(clutAddr, 27, 2) == 1 && geAddrValid(clutAddr))) {
+            *out++ = HW(0xBD400B10);
+        }
+    }
+
+    *out++ = 0x2A000000;
+    for (i = 0; i < 96; i++) {
+        *out++ = (((volatile u32 *)0xBD400C00)[i] & 0xFFFFFF) | 0x2B000000;
+    }
+    *out++ = 0x3A000000;
+    for (i = 0; i < 12; i++) {
+        *out++ = (((volatile u32 *)0xBD400D80)[i] & 0xFFFFFF) | 0x3B000000;
+    }
+    *out++ = 0x3C000000;
+    for (i = 0; i < 12; i++) {
+        *out++ = (((volatile u32 *)0xBD400DB0)[i] & 0xFFFFFF) | 0x3D000000;
+    }
+    *out++ = 0x3E000000;
+    for (i = 0; i < 16; i++) {
+        *out++ = (((volatile u32 *)0xBD400DE0)[i] & 0xFFFFFF) | 0x3F000000;
+    }
+    *out++ = 0x40000000;
+    for (i = 0; i < 12; i++) {
+        *out++ = (((volatile u32 *)0xBD400E20)[i] & 0xFFFFFF) | 0x41000000;
+    }
+
+    *out++ = HW(0xBD4008A8);
+    *out++ = HW(0xBD4008E8);
+    *out++ = HW(0xBD4008F0);
+    *out++ = HW(0xBD4008F8);
+    *out++ = HW(0xBD400900);
+    *out = 0x0C000000;
+    sceKernelDcacheWritebackInvalidateRange(ctx->dl, sizeof(ctx->dl));
+    if (oldBus == 0) {
+        sceSysregAwRegABusClockDisable();
+    }
+    sceKernelCpuResumeIntr(oldIntr);
+    setK1(oldK1);
+    return 0;
+}
 
 s32 sceGeRestoreContext(SceGeContext *ctx) {
     s32 ret = 0;
