@@ -138,7 +138,70 @@ s32 func_000292F0(s32 arg0, s32 *arg1) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct PsLL;
+extern "C" {
+    s32 func_0002E4B8(void *, void *);
+    s32 func_0002E5FC(void *, s32, void *);
+    s32 *func_00029C78(s32, s32);
+    s32 func_0002957C(s32 *, const void *, s32 *);
+    s32 func_0002A73C(PsLL *, s32);
+    s32 func_0002E704(void *, s32, void *);
+}
+
+extern "C" s32 func_00029320(s32 *self, u8 *a1) {
+    s32 count = 0;
+    s32 i;
+    if ((*self = func_0002E4B8(a1, a1 + 8)) != 0) {
+        goto done;
+    }
+    if ((*self = func_0002E5C4((s32 *)a1, &count)) != 0) {
+        goto done;
+    }
+    for (i = 0; i < count; i++) {
+        u8 *p = (u8 *)::operator new(0x38);
+        *(s32 *)(p + 0x34) = 0;
+        if ((*self = func_0002E5FC(a1, i, p)) != 0) {
+            ::operator delete(p);
+            return *self;
+        }
+        void *sub = func_00029C78((s32)self, (s32)(p + 4));
+        if (sub == 0) {
+            *self = 0xA;
+            ::operator delete(p);
+            return *self;
+        }
+        s32 sz;
+        if ((*self = func_0002957C(self, p + 4, &sz)) != 0) {
+            func_0002A108((s32)sub);
+            ::operator delete(sub);
+            ::operator delete(p);
+            return *self;
+        }
+        func_0002A20C(sub, sz);
+        *(void **)(p + 0x34) = sub;
+        func_0002A73C((PsLL *)(a1 + 0x2F8), (s32)p);
+    }
+    if ((*self = func_0002E6CC((s32 *)a1, &count)) != 0) {
+        goto done;
+    }
+    for (i = 0; i < count; i++) {
+        void *p = ::operator new(0x38);
+        if (p == 0) {
+            return 4;
+        }
+        if ((*self = func_0002E704(a1, i, p)) != 0) {
+            ::operator delete(p);
+            return *self;
+        }
+        ((s32 (*)(void *, void *))func_00025380)(a1 + 0x304, p);
+    }
+done:
+    return *self;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029320);
+#endif
 
 s32 func_000294E0(s32 *a) { s32 r = ((s32 (*)(s32 *))func_0002E344)(a + 1); *a = r; if (r) return r; return 0; }
 
@@ -254,9 +317,124 @@ extern "C" s32 func_00029694(s32 *self) {
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029694);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+    void _ZN14Class_00043F60C1Ev(void *);
+    void _ZN14Class_00043F50C1Ev(void *);
+    void _ZN14Class_00043F40C1Ev(void *);
+    s32 func_0002E144(const char *, void *);
+    s32 func_0002E3F8(void *, s32 *);
+    void func_0002A9DC(void *);
+    s32 func_0002E408(void *, s32, void *);
+    s32 func_0002A9F4(PsLL *, s32);
+    extern const char D_00043BFC[];
+    extern const char D_00043C04[];
+}
+
+extern "C" void func_00029768(s32 *self, const char *path) {
+    u8 *b = (u8 *)self;
+    _ZN14Class_00043F60C1Ev(b + 0x10C);
+    _ZN14Class_00043F50C1Ev(b + 0x118);
+    _ZN14Class_00043F40C1Ev(b + 0x124);
+    func_0002E110((s32)(b + 4));
+    *self = 0;
+    if (__builtin_expect((*self = func_0002E144(path, b + 4)) != 0, 0)) {
+        goto fail;
+    }
+    if (__builtin_expect((*self = func_00029694(self)) != 0, 0)) {
+        goto fail;
+    }
+    func_0002E3B8((s32 *)(b + 4), b + 0x130);
+    if (sce_paf_private_memcmp(b + 0x130, D_00043BFC, 4) != 0 &&
+        sce_paf_private_memcmp(b + 0x130, D_00043C04, 4) != 0) {
+        *self = 3;
+        goto fail;
+    }
+    s32 count;
+    if (__builtin_expect((*self = func_0002E3F8(b + 4, &count)) != 0, 0)) {
+        goto fail;
+    }
+    for (s32 i = 0; i < count; i++) {
+        u8 *p = (u8 *)::operator new(0x310);
+        func_0002A9DC(p + 0x2F8);
+        _ZN14Class_00043828C1Ev((s32)(p + 0x304));
+        if ((*self = func_0002E408(b + 4, i, p)) != 0) {
+            if (__builtin_expect(p != 0, 0)) {
+                func_000291A0((s32)p);
+                ::operator delete(p);
+            }
+            goto fail;
+        }
+        if ((*self = func_00029320(self, p)) != 0) {
+            if (__builtin_expect(p != 0, 0)) {
+                func_000291A0((s32)p);
+                ::operator delete(p);
+            }
+            goto fail;
+        }
+        func_0002A9F4((PsLL *)(b + 0x118), (s32)p);
+    }
+    *self = 0;
+    return;
+fail:
+    func_00029BB8((s32)self);
+}
+
+extern "C" void func_00029910(void *arg0, s32 arg1) {
+    s32 *self = (s32 *)arg0;
+    const char *path = (const char *)arg1;
+    u8 *b = (u8 *)self;
+    _ZN14Class_00043F60C1Ev(b + 0x10C);
+    _ZN14Class_00043F50C1Ev(b + 0x118);
+    _ZN14Class_00043F40C1Ev(b + 0x124);
+    func_0002E110((s32)(b + 4));
+    *self = 0;
+    if (__builtin_expect((*self = func_0002E144(path, b + 4)) != 0, 0)) {
+        goto fail;
+    }
+    if (__builtin_expect((*self = func_00029694(self)) != 0, 0)) {
+        goto fail;
+    }
+    func_0002E3B8((s32 *)(b + 4), b + 0x130);
+    if (sce_paf_private_memcmp(b + 0x130, D_00043BFC, 4) != 0 &&
+        sce_paf_private_memcmp(b + 0x130, D_00043C04, 4) != 0) {
+        *self = 3;
+        goto fail;
+    }
+    s32 count;
+    if (__builtin_expect((*self = func_0002E3F8(b + 4, &count)) != 0, 0)) {
+        goto fail;
+    }
+    for (s32 i = 0; i < count; i++) {
+        u8 *p = (u8 *)::operator new(0x310);
+        func_0002A9DC(p + 0x2F8);
+        _ZN14Class_00043828C1Ev((s32)(p + 0x304));
+        if ((*self = func_0002E408(b + 4, i, p)) != 0) {
+            if (__builtin_expect(p != 0, 0)) {
+                func_000291A0((s32)p);
+                ::operator delete(p);
+            }
+            goto fail;
+        }
+        if ((*self = func_00029320(self, p)) != 0) {
+            if (__builtin_expect(p != 0, 0)) {
+                func_000291A0((s32)p);
+                ::operator delete(p);
+            }
+            goto fail;
+        }
+        func_0002A9F4((PsLL *)(b + 0x118), (s32)p);
+    }
+    *self = 0;
+    return;
+fail:
+    func_00029BB8((s32)self);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029768);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029910);
+#endif
 
 extern "C" s32 func_0002AAC8(PsLL *, s32);
 

@@ -1989,7 +1989,38 @@ s32 func_00033DA4(s32 arg0) {
     return temp_v0;
 }
 
+#if FW_VERSION == 100
+struct W33DF8 {
+    u8 pad[0x460];
+    paf::PhWidget *arr[19];
+};
+
+extern "C" s32 func_00033DF8(paf::PhWidget *self, s32 style, s32 a2, s32 a3) {
+    if (style <= 0) {
+        return self->paf::PhWidget::SetStyle(style, a2, a3);
+    }
+    if ((u32)(style - 1) < 0x13) {
+        s32 idx = (style & 0xFFFF) - 1;
+        paf::PhWidget *w = ((W33DF8 *)self)->arr[idx];
+        if (w == 0) {
+            return -1;
+        }
+        return ((s32 (*)(paf::PhWidget *, s32, s32))(*(void ***)w)[0x6C / 4])(w, a2, a3);
+    }
+    if (style == 0x14) {
+        paf::PhWidget **arr = ((W33DF8 *)self)->arr;
+        for (s32 i = 0; i < 0x13; i++) {
+            paf::PhWidget *w = arr[i];
+            if (__builtin_expect(w != 0, 0)) {
+                w->SetStyle(3, a2, a3);
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00033DF8);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00033EE0);
 
