@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
 /* cflags[100]: -O2 -fno-merge-constants */
 #if FW_VERSION == 100
 #define PAF_MALLOC_IMPL 1
@@ -549,12 +550,12 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", Heap_Free);
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", Heap_MemAlign);
 #elif FW_VERSION == 100
-extern "C" void func_000BE4FC(s32, s32);
+extern "C" void *func_000BE4FC(u32, u32);
 extern "C" void *func_000ED7AC(int heap, int flags, int align, int size) {
     if (heap != 0) {
         D_0011390C = sceKernelSuspendDispatchThread();
         D_000E6040 = heap;
-        void *p = ((void *(*)(u32, u32))func_000BE4FC)((u32)align, (u32)size);
+        void *p = func_000BE4FC((u32)align, (u32)size);
         D_000E6040 = 0;
         D_000E6048 = 0;
         D_000E6044 = 0;
@@ -756,17 +757,302 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BD890);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BDB9C);
 
+#if FW_VERSION == 100
+struct MChunk_dl {
+    u32 prev_size;
+    u32 size;
+    MChunk_dl *fd;
+    MChunk_dl *bk;
+};
+struct MState_dl {
+    u32 pad00;
+    u32 max_fast;
+    MChunk_dl *fastbins[10];
+    MChunk_dl *top;
+    MChunk_dl *last_remainder;
+    MChunk_dl *bins[256];
+};
+
+extern "C" void func_000BE040(void *mem) {
+    MState_dl *av = (MState_dl *) D_000E6040;
+    MChunk_dl *p;
+    u32 size;
+    MChunk_dl **fb;
+    MChunk_dl *nextchunk;
+    u32 nextsize;
+    s32 nextinuse;
+    u32 prevsize;
+    MChunk_dl *bck;
+    MChunk_dl *fwd;
+
+    if (mem != 0) {
+        p = (MChunk_dl *)((u8 *) mem - 8);
+        size = p->size & ~3;
+        if (size <= av->max_fast) {
+            av->max_fast |= 3;
+            fb = &av->fastbins[(size >> 3) - 2];
+            p->fd = *fb;
+            *fb = p;
+        } else if ((p->size & 2) == 0) {
+            av->max_fast |= 1;
+            nextchunk = (MChunk_dl *)((u8 *) p + size);
+            nextsize = nextchunk->size & ~3;
+            if ((p->size & 1) == 0) {
+                prevsize = p->prev_size;
+                size += prevsize;
+                p = (MChunk_dl *)((u8 *) p - prevsize);
+                fwd = p->fd;
+                bck = p->bk;
+                fwd->bk = bck;
+                bck->fd = fwd;
+            }
+            if (nextchunk != av->top) {
+                nextinuse = ((MChunk_dl *)((u8 *) nextchunk + nextsize))->size & 1;
+                nextchunk->size = nextsize;
+                if (!nextinuse) {
+                    fwd = nextchunk->fd;
+                    bck = nextchunk->bk;
+                    fwd->bk = bck;
+                    bck->fd = fwd;
+                    size += nextsize;
+                }
+                bck = (MChunk_dl *)((u8 *) av + 0x38);
+                fwd = bck->fd;
+                p->bk = bck;
+                p->fd = fwd;
+                bck->fd = p;
+                fwd->bk = p;
+                p->size = size | 1;
+                ((MChunk_dl *)((u8 *) p + size))->prev_size = size;
+            } else {
+                size += nextsize;
+                p->size = size | 1;
+                av->top = p;
+            }
+            if (size >= 0x20000) {
+                if (av->max_fast & 2) {
+                    func_000BE184((s32) av);
+                }
+            }
+        }
+    }
+}
+
+extern "C" void func_000BE184(s32 avArg) {
+    MState_dl *av = (MState_dl *) avArg;
+    MChunk_dl **fb;
+    MChunk_dl **maxfb;
+    MChunk_dl *p;
+    MChunk_dl *nextp;
+    MChunk_dl *unsorted_bin;
+    MChunk_dl *first_unsorted;
+    MChunk_dl *nextchunk;
+    u32 size;
+    u32 nextsize;
+    u32 prevsize;
+    s32 nextinuse;
+    MChunk_dl *bck;
+    MChunk_dl *fwd;
+
+    if (av->max_fast != 0) {
+        av->max_fast &= ~2;
+        unsorted_bin = (MChunk_dl *)((u8 *) av + 0x38);
+        maxfb = &av->fastbins[(av->max_fast >> 3) - 2];
+        fb = &av->fastbins[0];
+        do {
+            if ((p = *fb) != 0) {
+                *fb = 0;
+                do {
+                    nextp = p->fd;
+                    u32 hd = p->size;
+                    size = hd & ~1;
+                    nextchunk = (MChunk_dl *)((u8 *) p + size);
+                    nextsize = nextchunk->size & ~3;
+                    if ((hd & 1) == 0) {
+                        prevsize = p->prev_size;
+                        size += prevsize;
+                        p = (MChunk_dl *)((u8 *) p - prevsize);
+                        fwd = p->fd;
+                        bck = p->bk;
+                        fwd->bk = bck;
+                        bck->fd = fwd;
+                    }
+                    if (nextchunk != av->top) {
+                        nextinuse = ((MChunk_dl *)((u8 *) nextchunk + nextsize))->size & 1;
+                        nextchunk->size = nextsize;
+                        if (!nextinuse) {
+                            size += nextsize;
+                            fwd = nextchunk->fd;
+                            bck = nextchunk->bk;
+                            fwd->bk = bck;
+                            bck->fd = fwd;
+                        }
+                        first_unsorted = unsorted_bin->fd;
+                        unsorted_bin->fd = p;
+                        first_unsorted->bk = p;
+                        p->size = size | 1;
+                        p->bk = unsorted_bin;
+                        p->fd = first_unsorted;
+                        ((MChunk_dl *)((u8 *) p + size))->prev_size = size;
+                    } else {
+                        size += nextsize;
+                        p->size = size | 1;
+                        av->top = p;
+                    }
+                } while ((p = nextp) != 0);
+            }
+        } while (fb++ != maxfb);
+    } else {
+        func_000BD82C((MState102 *) av);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BE040);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BE184);
+#endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" void *func_000EE838(void *oldmem, u32 bytes) {
+    MState_dl *av = (MState_dl *) D_000E6040;
+    if (oldmem == 0) {
+        return func_000BDB9C(bytes);
+    }
+    if (bytes >= (u32) -0x20) {
+        return 0;
+    }
+    u32 req = bytes + 11;
+    u32 nb = (req < 16) ? 16 : (req & ~7);
+    MChunk_dl *oldp = (MChunk_dl *)((u8 *) oldmem - 8);
+    u32 oldsize = oldp->size & ~3;
+    if ((oldp->size & 2) == 0) {
+        MChunk_dl *newp;
+        u32 newsize;
+        if (oldsize >= nb) {
+            newp = oldp;
+            newsize = oldsize;
+        } else {
+            MChunk_dl *next = (MChunk_dl *)((u8 *) oldp + oldsize);
+            if (next == av->top && (newsize = oldsize + (next->size & ~3)) >= nb + 16) {
+                oldp->size = (oldp->size & 1) | nb;
+                av->top = (MChunk_dl *)((u8 *) oldp + nb);
+                av->top->size = (newsize - nb) | 1;
+                return oldmem;
+            } else if (next != av->top && ((((MChunk_dl *)((u8 *) next + (next->size & ~1)))->size & 1) == 0) && (newsize = oldsize + (next->size & ~3)) >= nb) {
+                newp = oldp;
+                MChunk_dl *fwd = next->fd;
+                MChunk_dl *bck = next->bk;
+                fwd->bk = bck;
+                bck->fd = fwd;
+            } else {
+                void *newmem = func_000BDB9C(nb - 7);
+                if (newmem == 0) {
+                    return 0;
+                }
+                newp = (MChunk_dl *)((u8 *) newmem - 8);
+                newsize = newp->size & ~3;
+                if (newp == next) {
+                    newsize += oldsize;
+                    newp = oldp;
+                } else {
+                    u32 copysize = oldsize - 4;
+                    u32 ncopies = copysize >> 2;
+                    if (ncopies <= 9) {
+                        u32 *s = (u32 *) oldmem;
+                        u32 *d = (u32 *) newmem;
+                        d[0] = s[0];
+                        d[1] = s[1];
+                        d[2] = s[2];
+                        if (ncopies > 4) {
+                            d[3] = s[3];
+                            d[4] = s[4];
+                            if (ncopies > 6) {
+                                d[5] = s[5];
+                                d[6] = s[6];
+                                if (ncopies > 8) {
+                                    d[7] = s[7];
+                                    d[8] = s[8];
+                                }
+                            }
+                        }
+                    } else {
+                        sce_paf_private_memcpy(newmem, oldmem, copysize);
+                    }
+                    func_000BE040(oldmem);
+                    return (void *)((u8 *) newp + 8);
+                }
+            }
+        }
+        u32 remainder_size = newsize - nb;
+        if (remainder_size < 16) {
+            newp->size = (newp->size & 1) | newsize;
+            ((MChunk_dl *)((u8 *) newp + newsize))->size |= 1;
+        } else {
+            MChunk_dl *remainder = (MChunk_dl *)((u8 *) newp + nb);
+            newp->size = (newp->size & 1) | nb;
+            remainder->size = remainder_size | 1;
+            ((MChunk_dl *)((u8 *) remainder + remainder_size))->size |= 1;
+            func_000BE040((void *)((u8 *) remainder + 8));
+        }
+        return (void *)((u8 *) newp + 8);
+    }
+    return 0;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000EE838);
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BE29C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void *func_000BE4FC(u32 alignment, u32 bytes) {
+    if (alignment <= 8) {
+        return func_000BDB9C(bytes);
+    }
+    if (alignment < 16) {
+        alignment = 16;
+    }
+    if ((alignment & (alignment - 1)) != 0) {
+        u32 a = 16;
+        while (a < alignment) {
+            a <<= 1;
+        }
+        alignment = a;
+    }
+    if (bytes >= (u32) -0x20) {
+        return 0;
+    }
+    u32 req = bytes + 11;
+    u32 nb = (req < 16) ? 16 : (req & ~7);
+    void *m = func_000BDB9C(nb + alignment + 16);
+    if (m == 0) {
+        return 0;
+    }
+    MChunk_dl *p = (MChunk_dl *)((u8 *) m - 8);
+    if (((u32) m % alignment) != 0) {
+        u8 *brk = (u8 *)(((u32)((u8 *) m + alignment - 1)) & -(s32) alignment) - 8;
+        if ((u32)(brk - (u8 *) p) < 16) {
+            brk += alignment;
+        }
+        u32 leadsize = (u32)(brk - (u8 *) p);
+        u32 newsize = (p->size & ~3) - leadsize;
+        MChunk_dl *newp = (MChunk_dl *) brk;
+        if (p->size & 2) {
+            newp->prev_size = p->prev_size + leadsize;
+            newp->size = newsize | 2;
+            return (void *)((u8 *) newp + 8);
+        }
+        newp->size = newsize | 1;
+        ((MChunk_dl *)(brk + newsize))->size |= 1;
+        p->size = (p->size & 1) | leadsize;
+        func_000BE040(m);
+        p = newp;
+    }
+    return (void *)((u8 *) p + 8);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BE4FC);
+#endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000D9C68);
@@ -779,8 +1065,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000EEC10);
 #endif
 
 #if FW_VERSION == 100
-void func_000EECCC(void) {
-    func_000BE040();
+void func_000EECCC(void *p) {
+    func_000BE040(p);
 }
 #endif
 
@@ -818,7 +1104,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000DA014);
 
 #if FW_VERSION < 151
 #if FW_VERSION == 100
-extern "C" void func_000BE4FC(s32, s32);
 extern "C" void func_000EEF64(s32 a);
 void func_000EEF64(s32 a) {
     char *p = (*(char **)&D_000E6040);
@@ -985,7 +1270,68 @@ INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000DF5CC);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BEACC);
 #endif
 
+#if FW_VERSION == 100
+struct MState_BEC90 {
+    u32 pad00;
+    u32 max_fast;
+    u8 pad08[0x348 - 0x08];
+    u32 trim_threshold;
+    u32 top_pad;
+    u32 mmap_threshold;
+    u32 pad354;
+    u32 n_mmaps_max;
+};
+extern "C" s32 func_000BEC90(s32 param, s32 value) {
+    MState_BEC90 *av = (MState_BEC90 *) D_000E6040;
+    s32 res = 1;
+    func_000BE184((s32) av);
+    switch (param) {
+    case 1:
+        if ((u32) value <= 80) {
+            u32 flags = av->max_fast & 3;
+            if (value == 0) {
+                av->max_fast = 8 | flags;
+            } else {
+                u32 req = value + 11;
+                av->max_fast = ((req < 16) ? 16 : (req & ~7)) | flags;
+            }
+            res = 1;
+        } else {
+            res = 0;
+        }
+        break;
+    case -1:
+        av->trim_threshold = value;
+        res = 1;
+        break;
+    case -2:
+        av->top_pad = value;
+        res = 1;
+        break;
+    case -3:
+        av->mmap_threshold = value;
+        res = 1;
+        break;
+    case -4:
+        if (value == 0) {
+            av->n_mmaps_max = value;
+            res = 1;
+        } else {
+            res = 0;
+        }
+        break;
+    case 0:
+        res = 0;
+        break;
+    default:
+        res = 0;
+        break;
+    }
+    return res;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BEC90);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private___assert);
 
