@@ -55,6 +55,7 @@ segments:
     subsegments:
       - [0x80, c, dmacman]
       - [0xBD0, c, dmacman_b]
+      - [0x1628, c, dmacman_15A8]
       - { start: 0x1D04, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x1D7C, type: prxpad, order: .text }
       - { start: 0x1D80, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -67,7 +68,7 @@ segments:
       - { start: 0x1E48, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x1F90, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x1FCC, .rodata, dmacman]
-      - [0x1FE0, .rodata, dmacman_b]
+      - [0x1FE0, .rodata, dmacman_15A8]
       - { start: 0x202C, type: prxpad, order: .rodata }
   - name: dmacman_seg1
     type: code
