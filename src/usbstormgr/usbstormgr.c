@@ -979,7 +979,111 @@ end:
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION == 100
+typedef struct {
+    u8 unk0[0x10];
+    u8 unk10[8];    /* 0x10 */
+    u8 kc[8];       /* 0x18 */
+    u8 kse[8];      /* 0x20 */
+    u32 leaf0;      /* 0x28 */
+    u32 leaf1;      /* 0x2C */
+    u32 unk30;
+    s32 ms;         /* 0x34 */
+    u8 unk38[0xC];
+    u8 *buf;        /* 0x44 */
+    u8 *unk48;      /* 0x48 */
+    u8 *unk4C;      /* 0x4C */
+    s32 unk50;      /* 0x50 */
+    s32 keyreg;     /* 0x54 */
+    u32 flags;      /* 0x58 */
+    s32 unk5C;      /* 0x5C */
+    u32 unk60;      /* 0x60 */
+    u32 unk64;      /* 0x64 */
+} UsbstormgrCtx18B8;
+
+extern u64 D_00004B08;
+extern u8 D_00004B10[8];
+extern u8 *D_00004B4C;
+s32 sceMgrDecryptKicv(s32, void *, s32);
+
+#define S18B8 ((UsbstormgrCtx18B8 *)&D_00004B00)
+
+s32 func_000018B8(u8 *sense) {
+    u8 rand16[16];
+    u64 icv;
+    u64 macBuf;
+    s32 keyreg = -1;
+    u8 *buf = S18B8->buf;
+    s32 ret;
+
+    ret = func_000003C8(sense);
+    if (ret < 0)
+        goto out;
+    ret = func_00000468(sense);
+    if (ret < 0)
+        goto out;
+
+    if (func_00001868() < 0) {
+        s32 kr;
+        __builtin_memcpy(buf + 0x14, &S18B8->unk60, 4);
+        if (sceMgrRandom(rand16, &D_00004B00) < 0) {
+            ret = func_00000000(ret, (s32)sense);
+            goto out;
+        }
+        if (sceMgrRandom(rand16 + 8, &D_00004B00) < 0) {
+            ret = func_00000000(ret, (s32)sense);
+            goto out;
+        }
+        __builtin_memcpy(buf + 0x18, rand16, 0x10);
+        ret = sceMgrAllocKeyReg(0);
+        kr = ret;
+        if (ret < 0) {
+            ret = func_00000000(ret, (s32)sense);
+            goto out;
+        }
+        keyreg = kr;
+        ret = sceMgrDecryptKicv(kr, rand16, S18B8->keyreg);
+        if (ret < 0)
+            goto err_mgr;
+        ret = sceMgrGenerateICV(&icv, S18B8->unk4C + 0x20, 0, 0xFE0, kr);
+        if (ret < 0)
+            goto err_mgr;
+        __builtin_memcpy(buf + 0x28, &icv, 8);
+        memset(buf + 0x30, 0, 0xC);
+    } else {
+        memset(buf + 0x14, 0, 4);
+        memset(buf + 0x18, 0, 0x10);
+        memset(buf + 0x28, 0, 0x14);
+    }
+
+    __builtin_memcpy(buf + 4, D_00004B4C + 0x10, 0x10);
+    ret = sceMgrRandom(D_00004B10, D_00004B10 - 0x10);
+    if (ret < 0) {
+    err_mgr:
+        ret = func_00000000(ret, (s32)sense);
+        goto free_kr;
+    }
+    __builtin_memcpy(buf + 0x44, D_00004B10, 8);
+    {
+        u8 *macIn = buf + 0x50;
+        *(u64 *)(buf + 0x50) = D_00004B08;
+        __builtin_memcpy(buf + 0x58, buf + 4, 0x38);
+        ret = func_000013FC(&macBuf, macIn, 0x40, sense);
+    }
+    if (ret >= 0) {
+        __builtin_memcpy(buf + 0x3C, &macBuf, 8);
+        ret = func_000004E0((s32)buf, 0x4C);
+    }
+free_kr:
+    if (keyreg >= 0) {
+        ret = sceMgrFreeKeyReg(keyreg);
+        ret = (ret < -1) ? -1 : ret;
+    }
+out:
+    return ret;
+}
+#undef S18B8
+#elif FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/usbstormgr", func_000018B8);
 #endif
 
@@ -1064,7 +1168,151 @@ s32 func_00001F6C(s32 idx, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION == 100
+typedef struct {
+    u8 unk0[8];
+    u8 unk8[8];     /* 0x08 */
+    u8 unk10[8];    /* 0x10 */
+    u8 kc[8];       /* 0x18 */
+    u8 kse[8];      /* 0x20 */
+    u32 leaf0;      /* 0x28 */
+    u32 leaf1;      /* 0x2C */
+    u32 unk30;
+    s32 ms;         /* 0x34 */
+    u32 unk38;      /* 0x38 */
+    u8 unk3C[8];
+    u8 *buf;        /* 0x44 */
+    u8 *unk48;      /* 0x48 */
+    u32 unk4C;      /* 0x4C */
+    s32 unk50;      /* 0x50 */
+    s32 keyreg;     /* 0x54 */
+    u32 flags;      /* 0x58 */
+    s32 unk5C;      /* 0x5C */
+    u32 unk60;      /* 0x60 */
+    u32 unk64;      /* 0x64 */
+} UsbstormgrCtx2038;
+
+#define S2038 ((UsbstormgrCtx2038 *)&D_00004B00)
+
+s32 func_00002038(void *arg0, u8 *sense) {
+    u64 mac1;
+    u64 mac2;
+    u64 icv;
+    u8 *buf = S2038->buf;
+    s32 ret;
+
+    ret = func_0000019C(arg0, sense, S2038->unk5C);
+    if (ret < 0)
+        goto out;
+    ret = func_00000170(arg0, sense, 0xBF);
+    if (ret < 0)
+        goto out;
+    ret = func_000001CC(arg0, sense, 0x3E);
+    if (ret < 0)
+        goto out;
+    if (S2038->unk38 & 3) {
+        sense[1] = 7;
+        sense[2] = 0x27;
+        sense[3] = 0;
+        ret = -1;
+        goto out;
+    }
+    ret = func_0000050C((s32)buf, 0x3E);
+    if (ret < 0)
+        goto out;
+    {
+        u8 *q;
+        s32 idx;
+        s32 i;
+        __builtin_memcpy(S2038->unk8, buf + 0x36, 8);
+        idx = buf[4];
+        if (idx >= 0x10) {
+            sense[1] = 5;
+            sense[2] = 0x21;
+            sense[3] = 2;
+            ret = -1;
+            goto out;
+        }
+        q = buf + 6;
+        for (i = 0; i < 0x38; i++, q++) {
+            if (*q != 0)
+                goto non_zero;
+        }
+        ret = func_00001F6C(idx, (s32)sense);
+        goto out;
+    non_zero:
+        if (S2038->keyreg < 0 || __builtin_expect(S2038->unk50 != idx, 0)) {
+            sense[1] = 5;
+            sense[2] = 0x6F;
+            sense[3] = 2;
+            ret = -1;
+            goto out;
+        }
+    }
+    {
+        u8 *macIn = buf + 0x40;
+        *(u64 *)macIn = *(u64 *)D_00004B10;
+        __builtin_memcpy(buf + 0x48, buf + 6, 0x28);
+        ret = func_000013FC(&mac1, macIn, 0x30, sense);
+    }
+    if (ret < 0)
+        goto out;
+    if (memcmp(&mac1, buf + 0x2E, 8) != 0) {
+        sense[1] = 5;
+        sense[2] = 0x30;
+        sense[3] = 5;
+        ret = -1;
+        goto out;
+    }
+    ret = sceMgrMSInvalidateICV(S2038->ms);
+    if (ret < 0)
+        goto err_mgr;
+    if (S2038->unk50 == 0) {
+        __builtin_memcpy(S2038->unk48 + 8, buf + 0xA, 0x10);
+        ret = func_00004220(&mac2, (void *)S2038->unk4C, S2038->unk48, &D_00004B00, S2038->keyreg, 0);
+        if (ret < 0)
+            goto out;
+        if (memcmp(&mac2, buf + 0x1A, 8) != 0) {
+            sense[1] = 5;
+            sense[2] = 0x30;
+            sense[3] = 5;
+            ret = -1;
+            goto out;
+        }
+        ret = func_000040A0(S2038->ms, &icv, (void *)S2038->unk4C, &D_00004B00, 1);
+        if (ret < 0)
+            goto out;
+        ret = sceMgrMSWriteSeqPage(S2038->ms, (void *)S2038->unk4C);
+        if (ret < 0)
+            goto err_mgr;
+        ret = sceMgrMSWriteICV(S2038->ms, &icv, 1);
+    } else {
+        ret = func_00000468(sense);
+        if (ret < 0)
+            goto out;
+        {
+            u32 *seq = (u32 *)((u8 *)S2038->unk4C + 0xFFC);
+            *seq = __builtin_allegrex_wsbw(__builtin_allegrex_wsbw(*seq) + 1);
+        }
+        ret = sceMgrMSWriteSeqPage(S2038->ms, (void *)S2038->unk4C);
+    }
+    if (ret < 0)
+        goto err_mgr;
+    {
+        s32 off = S2038->unk50 << 5;
+        __builtin_memcpy(S2038->unk48 + off, (u8 *)S2038->unk4C + 0xFFC, 4);
+        __builtin_memcpy(S2038->unk48 + off + 4, buf + 6, 0x1C);
+    }
+    ret = sceMgrMSWritePoolPage(S2038->ms, S2038->unk48);
+    if (ret < 0) {
+    err_mgr:
+        ret = func_00000000(ret, (s32)sense);
+    }
+out:
+    return ret;
+}
+#undef S2038
+#elif FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00002038);
 #endif
 
@@ -1169,7 +1417,88 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00002A08);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/usbstormgr", func_00002948);
+typedef struct {
+    u8 unk0[0x18];
+    u8 kc[8];       /* 0x18 */
+    u8 kse[8];      /* 0x20 */
+    u32 leaf0;      /* 0x28 */
+    u32 leaf1;      /* 0x2C */
+    u32 unk30;
+    s32 ms;         /* 0x34 */
+    u8 unk38[0xC];
+    u8 *buf;        /* 0x44 */
+    u8 unk48[0xC];
+    s32 keyreg;     /* 0x54 */
+    u32 flags;      /* 0x58 */
+    s32 unk5C;      /* 0x5C */
+    u32 unk60;      /* 0x60 */
+    u32 unk64;      /* 0x64 */
+} UsbstormgrCtx2948;
+
+s32 sceMgrAllocKeyReg(s32);
+s32 sceMgrFreeKeyReg(s32);
+s32 sceMgr_driver_016A843B(s32, void *, void *);
+s32 sceMgrDecryptKcWithKse(s32, void *);
+s32 sceMgrEncryptKc(void *, s32, s32);
+
+s32 func_00002948(void *arg0, u8 *sense) {
+    u64 tmp;
+    UsbstormgrCtx2948 *st = (UsbstormgrCtx2948 *)&D_00004B00;
+    u8 *buf = st->buf;
+    s32 ret;
+
+    ret = func_0000019C(arg0, sense, st->unk5C);
+    if (ret >= 0) {
+        ret = func_00000170(arg0, sense, 0xBF);
+        if (ret >= 0) {
+            ret = func_000001CC(arg0, sense, 0xC);
+            if (ret >= 0) {
+                if (st->keyreg < 0) {
+                    ret = -1;
+                    sense[1] = 5;
+                    sense[2] = 0x6F;
+                    sense[3] = 2;
+                } else if (st->unk64 != 0xA328) {
+                    ret = -1;
+                    sense[1] = 5;
+                    sense[2] = 0x6F;
+                    sense[3] = 1;
+                } else if (st->ms < 0) {
+                    ret = -1;
+                } else {
+                    s32 kr;
+                    s32 keyreg;
+                    ret = sceMgrAllocKeyReg(1);
+                    kr = ret;
+                    keyreg = -1;
+                    if (ret < 0) {
+                        ret = func_00000000(ret, (s32)sense);
+                    } else {
+                        keyreg = kr;
+                        ret = sceMgr_driver_016A843B(st->ms, &tmp, st->kse);
+                        if (ret < 0 || (ret = sceMgrDecryptKcWithKse(kr, &tmp)) < 0 || (ret = sceMgrEncryptKc(st->kc, kr, st->keyreg)) < 0) {
+                            ret = func_00000000(ret, (s32)sense);
+                        } else {
+                            buf[1] = 0xA;
+                            buf[0] = 0;
+                            buf[2] = 0;
+                            buf[3] = 0;
+                            __builtin_memcpy(buf + 4, st->kc, 8);
+                            ret = func_000004E0((s32)buf, 0xC);
+                        }
+                    }
+                    if (keyreg >= 0) {
+                        ret = sceMgrFreeKeyReg(keyreg);
+                        if (ret < 0) {
+                            ret = func_00000000(ret, (s32)sense);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 340
@@ -1209,7 +1538,61 @@ out:
 INCLUDE_ASM("nonmatchings/usbstormgr", func_000028E8);
 #endif
 
+#if FW_VERSION == 100
+extern u64 D_00004B28;
+s32 sceMgrMSSetLeafID(s32 ms, void *leaf);
+s32 sceMgrMSGetLocalEKB(s32 ms, void *buf, s32 size);
+
+s32 func_000029D8(void *arg0, u8 *sense) {
+    u32 leaf[4];
+    UsbstormgrCtx2948 *st = (UsbstormgrCtx2948 *)&D_00004B00;
+    u8 *buf = st->buf;
+    u8 *ekb = buf + 0x420;
+    s32 ret;
+
+    ret = func_00000170(arg0, (void *)sense, 0xBE);
+    if (ret >= 0) {
+        ret = func_000001CC(arg0, (void *)sense, 0x41C);
+        if (ret >= 0) {
+            if (st->ms < 0 || (st->leaf0 | st->leaf1) == 0) {
+                sense[1] = 5;
+                sense[2] = 0x6F;
+                sense[3] = 0;
+                return -1;
+            }
+            leaf[0] = 0;
+            leaf[1] = 0;
+            *(u64 *)&leaf[2] = D_00004B28;
+            ret = sceMgrMSSetLeafID(st->ms, leaf);
+            if (ret < 0) {
+                ret = func_00000000(ret, (s32)sense);
+            } else {
+                ret = sceMgrMSGetLocalEKB(st->ms, ekb, 0x418);
+                if (ret < 0) {
+                    if (ret == (s32)0x80504000 || ret == (s32)0x80504001) {
+                        sense[1] = 5;
+                        sense[2] = 0x6F;
+                        sense[3] = 0;
+                        ret = -1;
+                    } else {
+                        ret = func_00000000(ret, (s32)sense);
+                    }
+                } else {
+                    buf[0] = 4;
+                    buf[1] = 0x1A;
+                    buf[2] = 0;
+                    buf[3] = 0;
+                    __builtin_memcpy(buf + 4, ekb, 0x418);
+                    ret = func_000004E0((s32)buf, 0x41C);
+                }
+            }
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstormgr", func_000029D8);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00002BF0(void *arg0, u8 *sense)
