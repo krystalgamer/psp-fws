@@ -144,7 +144,39 @@ block_2:
 
 INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00041BAC);
 
-INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00041C90);
+extern "C" {
+void func_000581E0(void *, void *);
+s32 func_00041D40(void *, void *, s32, s32, s32);
+}
+
+struct Obj_41C90 {
+    u8 err;
+    u8 pad[0x8F];
+    Obj_41C90(void *p) { func_000581E0(this, p); }
+    ~Obj_41C90() { func_00058420((Unk_func_00058420_0 *)this); }
+};
+
+struct Arg_41C90 {
+    void *f0;
+    s32 f4;
+};
+
+extern "C" s32 func_00041C90(void *self, Arg_41C90 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    if (a1->f4 == 0) {
+        return 0;
+    }
+    if (__builtin_expect(a6 == 0, 0)) {
+        return 0;
+    }
+    Obj_41C90 obj(a1->f0);
+    if (obj.err != 0) {
+        return 0;
+    }
+    if (func_00041D40(self, &obj, a4, a5, a6) == 0) {
+        return 0;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00041D40);
 
@@ -200,7 +232,43 @@ INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00057358);
 
 INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_000575B0);
 
-INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_0005765C);
+struct MemStream_5765C {
+    u8 *cur;
+    u32 size;
+    u32 pos;
+};
+
+extern "C" s32 func_0005765C(MemStream_5765C *ms, s32 off, s32 whence) {
+    if (ms == 0) {
+        return 0;
+    }
+    switch (whence) {
+    case 0:
+        if (((s32)ms->size < off) | (off < 0)) {
+            return -1;
+        }
+        ms->cur = ms->cur - ms->pos + off;
+        ms->pos = off;
+        break;
+    case 1:
+        if (ms->size < ms->pos + (u32)off) {
+            return -1;
+        }
+        ms->pos += off;
+        ms->cur += off;
+        break;
+    case 2:
+        if (off > 0) {
+            return -1;
+        }
+        ms->cur = ms->cur + (ms->size - ms->pos) + off;
+        ms->pos = ms->size + off;
+        break;
+    default:
+        return -1;
+    }
+    return 0;
+}
 
 s32 func_00043228(s32 arg0, s32 arg1, u32 arg2, s32 arg3, u32 arg4) {
     s32 var_a0;

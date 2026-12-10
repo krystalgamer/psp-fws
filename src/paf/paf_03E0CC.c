@@ -410,7 +410,49 @@ extern "C" void func_00050898(char *self, s32 n) {
 void func_0005091C(void) {
 }
 
-INCLUDE_ASM("nonmatchings/paf_03E0CC", func_00050924);
+struct JpegMem_50924 {
+    void *(*alloc_small)(void *, s32, u32);
+};
+
+struct JpegSrc_50924 {
+    void *next_input_byte;
+    u32 bytes_in_buffer;
+    void *init_source;
+    void *fill_input_buffer;
+    void *skip_input_data;
+    void *resync_to_restart;
+    void *term_source;
+    void *stream;
+    void *buffer;
+    u32 pad24;
+};
+
+struct JpegInfo_50924 {
+    u32 f0;
+    JpegMem_50924 *mem;
+    u8 pad8[0x10];
+    JpegSrc_50924 *src;
+};
+
+extern "C" void func_0008E728(void *);
+
+extern "C" s32 func_00050924(void *self, JpegInfo_50924 *cinfo, void *stream) {
+    if (cinfo->src == 0) {
+        cinfo->src = (JpegSrc_50924 *)cinfo->mem->alloc_small(cinfo, 0, sizeof(JpegSrc_50924));
+        JpegSrc_50924 *src = cinfo->src;
+        src->buffer = cinfo->mem->alloc_small(cinfo, 0, 0x1000);
+    }
+    JpegSrc_50924 *src = cinfo->src;
+    src->init_source = (void *)func_000507E8;
+    src->fill_input_buffer = (void *)func_000507F8;
+    src->skip_input_data = (void *)func_00050898;
+    src->resync_to_restart = (void *)func_0008E728;
+    src->term_source = (void *)func_0005091C;
+    src->stream = stream;
+    src->bytes_in_buffer = 0;
+    src->next_input_byte = 0;
+    return 1;
+}
 
 extern s32 D_00138F60;
 extern const char D_00127160[0x14] = "ScePafMutex";
