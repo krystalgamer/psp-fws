@@ -28,3 +28,12 @@ sceKernelCpuResumeIntrWithSync  # sync;nop;sync + mtie .word
 func_00003414  # mfie .word; jr
 func_0000399C  # gas `blt`/`bgt` macro expansion via $at with unfilled slots
 module_bootstart  # ctc0/mfc0/mtc0 cp0 handwritten bootstrap
+sceKernelIsIntrContext  # start.S object: sits between handwritten ReturnToThread/SaveThreadContext; lui/lw use $v0 as base (gcc 1.5.1 emits $v1), C attempt 2 words off
+InterruptManagerForKernel_53991063  # same start.S getter pattern (lui $v0; lw $v0,x($v0)), C attempt 2 words off
+sceKernelGetInterruptExitCount  # same start.S getter pattern (lui $v0; lw $v0,x($v0)), C attempt 2 words off
+sceKernelCpuEnableIntr  # mtie .word
+func_0000392C  # start.S INTC helper between handwritten stubs: uses $a0 as scratch, C attempt 4 words off
+func_00003940  # start.S INTC helper: 64-bit read, lw $v1,x($v1) reuses the base register; C attempt 13 words off
+func_00003958  # start.S INTC helper: 64-bit read, lw $v1,x($v1) reuses the base register; C attempt 13 words off
+func_00003970  # start.S INTC helper: 64-bit read, lw $v1,x($v1) reuses the base register; C attempt 9 words off
+func_00003980  # start.S INTC helper: sync in the delay-slot-free tail; C attempt 8 words off
