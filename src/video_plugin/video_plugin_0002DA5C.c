@@ -288,7 +288,77 @@ s32 func_0002E110(s32 arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" {
+    extern const char D_000445D4[];
+    extern const char D_000445B4[];
+    void sce_paf_private_bzero(void *, u32);
+    char *sce_paf_private_strcat(char *, const char *);
+    s32 sce_paf_private_strncmp(const char *, const char *, u32);
+}
+
+extern "C" s32 func_0002E144(const char *path, void **outObj) {
+    char buf[0x100];
+    s32 size;
+    void *fp = 0;
+    s32 ret = 0xA;
+    sce_paf_private_bzero(buf, 0x100);
+    size = 0;
+    sce_paf_private_strncpy((s32)buf, (s32)path, 0xFF);
+    if ((u32)sce_paf_private_strlen((s32)buf) + (u32)sce_paf_private_strlen((s32)D_000445D4) >= 0x100) {
+        goto done;
+    }
+    sce_paf_private_strcat(buf, D_000445D4);
+    sce_paf_private_strncpy((s32)((char *)outObj + 8), (s32)buf, 0xFF);
+    if ((u32)sce_paf_private_strlen((s32)buf) + (u32)sce_paf_private_strlen((s32)D_000445B4) >= 0x100) {
+        goto done;
+    }
+    sce_paf_private_strcat(buf, D_000445B4);
+    fp = ((void *(*)(const char *))func_0002DF54)(buf);
+    if (fp == 0) {
+        ret = 2;
+        goto done;
+    }
+    ret = func_0002E074((s32)buf, &size);
+    if (ret != 0) {
+        goto done;
+    }
+    *outObj = ((void *(*)(u32))func_0002F30C)(size + 0x20);
+    if (*outObj == 0) {
+        ret = 4;
+        goto done;
+    }
+    if (((u32 (*)(void *, s32, u32, void *))func_0002E020)(*outObj, 1, size, fp) != size) {
+        ret = 7;
+        goto free_err;
+    }
+    {
+        u8 *data = (u8 *)*outObj;
+        if (sce_paf_private_strncmp((const char *)data, "UMDV", 4) != 0) {
+            ret = 2;
+            goto free_err;
+        }
+        s32 cnt = func_0002F2C8(func_0002F2E0((s32)(data + 8)) + (s32)data + 4);
+        outObj[1] = (void *)cnt;
+        if (cnt < 0x65) {
+            goto done;
+        }
+        ret = 0xA;
+    }
+free_err:
+    if (*outObj != 0) {
+        ((void (*)(void *))func_0002F328)(*outObj);
+        *outObj = 0;
+    }
+done:
+    ((void (*)(void *))func_0002DFC8)(fp);
+    return ret;
+}
+
+INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_0004459C);
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002E144);
+#endif
 
 s32 func_0002E304(s32 arg0) {
     s32 temp_v0;
@@ -1989,7 +2059,65 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_00044D3C);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_00044D54);
 
+#if FW_VERSION == 100
+extern "C" {
+    extern const char D_00044D3C[];
+    extern const char D_00044D54[];
+    extern const char D_00044D20[];
+    extern const char D_00044B88[];
+    void _ZN3paf4View19PsjsCompleteSuspendEPvS1_S1_b(void *, void *, void *, bool);
+    void _ZN8PSJSExec7SuspendEPFvPvS0_S0_bES0_S0_S0_(void *, void (*)(void *, void *, void *, bool), void *, void *, void *);
+    void func_0000029C(void);
+    void func_000116B4(void);
+    void func_0000B240(s32);
+    void sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> *, s32, s32);
+    const u16 *_ZN3vsh14GetString_BackE6Locale(s32);
+    VWStr _ZN3vsh30SetButtonNavigationString_BackEPKw(const u16 *);
+    void _ZN3vsh25ShowButtonNavigation_BackEb(bool);
+}
+
+extern "C" void func_00034280(u8 *o) {
+    paf::View *v = (paf::View *)paf::View::Find(D_00044D3C);
+    if (v != 0) {
+        _ZN8PSJSExec7SuspendEPFvPvS0_S0_bES0_S0_S0_((u8 *)v + 0xF0, _ZN3paf4View19PsjsCompleteSuspendEPvS1_S1_b, v, 0, 0);
+    }
+    func_0000029C();
+    s32 p20 = *(s32 *)(o + 0x20);
+    if (p20 != 0) {
+        func_0000D7FC(p20);
+    }
+    func_000116B4();
+    if (D_00045A48 != 0) {
+        s32 w = *(s32 *)((u8 *)D_00045A48 + 0x24);
+        if (w != 0) {
+            ((paf::PhWidget *)w)->HideFade(0.0f, true, 0);
+        }
+    }
+    void *p74 = (void *)D_00045A74;
+    if (p74 != 0) {
+        func_0000B240((s32)p74);
+    }
+    paf::View *v2 = (paf::View *)paf::View::Find(D_00044D54);
+    if (v2 != 0) {
+        void **iface = (void **)v2->GetInterface(1);
+        if (iface != 0) {
+            ((void (*)(s32, float))iface[0x2C / 4])(1, 0.0f);
+        }
+    }
+    paf::View *v3 = (paf::View *)paf::View::Find(D_00044D20);
+    if (v3 != 0) {
+        paf::SurfaceRCPtr<paf::Surface> tex = (*(paf::View **)(o + 4))->GetTexture("tex_help_bar_icon");
+        s32 msg = scePaf_BB3CBD19((s32)v3, (M2C_UNK *)D_00044B88, -1);
+        sceVshCommonGui_D4353F96(&tex, msg, 0);
+    }
+    _ZN3vsh30SetButtonNavigationString_BackEPKw(_ZN3vsh14GetString_BackE6Locale(-1));
+    _ZN3vsh25ShowButtonNavigation_BackEb(true);
+}
+
+INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_00044D78);
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00034280);
+#endif
 
 #if FW_VERSION == 100
 extern "C" {
