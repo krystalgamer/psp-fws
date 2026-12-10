@@ -5,7 +5,8 @@
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags[152]: -O2 -frename-registers */
 /* cflags[150]: -O2 -frename-registers */
-/* cflags[100,102,103]: -O2 -frename-registers */
+/* cflags[102,103]: -O2 -frename-registers */
+/* cflags[100]: -O2 -frename-registers -mulsw */
 #include "common.h"
 #include "idstorage_decls.h"
 
@@ -207,7 +208,81 @@ INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageUnformat);
 
 INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageReadLeaf);
 
+#if FW_VERSION == 100
+static inline s32 find_cache_slot(s32 pos) {
+    s32 i;
+    for (i = 0; i < 32; i++) {
+        if (D_00006630.store[i].keyId == pos && D_00006630.store[i].state != 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+static inline s32 alloc_cache_slot(s32 pos) {
+    s32 i;
+    for (i = 0; i < 32; i++) {
+        if (D_00006630.store[i].state == 0) {
+            D_00006630.store[i].state = 1;
+            D_00006630.store[i].keyId = pos;
+            return i;
+        }
+    }
+    return -1;
+}
+
+s32 sceIdStorageWriteLeaf(u16 key, void *buf) {
+    s32 ret;
+    s32 pos;
+
+    if (key >= 0xFFF0) {
+        return 0x80000100;
+    }
+    if (!D_00006630.formatted) {
+        return 0x80000108;
+    }
+    if (D_00006630.unk15) {
+        return -1;
+    }
+    ret = _sceIdStorageLockMutex();
+    if (ret < 0) {
+        return ret;
+    }
+    ret = _sceIdStorageFindKeyPos(key);
+    pos = ret;
+    if (ret < 0) {
+        D_00006630.owner = -1;
+        sceKernelSignalSema(D_00006630.sema, 1);
+        return ret;
+    }
+    ret = find_cache_slot(ret);
+    if (ret < 0) {
+        ret = alloc_cache_slot(pos);
+        if (ret < 0) {
+            ret = sceIdStorageFlush();
+            if (ret < 0) {
+                D_00006630.owner = -1;
+                sceKernelSignalSema(D_00006630.sema, 1);
+                return ret;
+            }
+            ret = _sceIdStorageFindKeyPos(key);
+            if (ret < 0) {
+                D_00006630.owner = -1;
+                sceKernelSignalSema(D_00006630.sema, 1);
+                return ret;
+            }
+            ret = alloc_cache_slot(ret);
+        }
+    }
+    __builtin_memcpy((u8 *)D_00006630.pool + ret * 512, buf, 512);
+    D_00006630.store[ret].state = 3;
+    D_00006630.owner = -1;
+    sceKernelSignalSema(D_00006630.sema, 1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageWriteLeaf);
+#endif
 
 INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageFlush);
 
