@@ -344,7 +344,83 @@ s32 func_00000598(SceInitBoot *bi) {
 INCLUDE_ASM("nonmatchings/init", func_00000598);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+typedef struct {
+    u32 size;
+    s32 mpidText;
+    s32 mpidData;
+    u32 flags;
+    u8 position;
+    u8 access;
+    u8 cReserved[2];
+} SceKernelLMOption100;
+
+s32 sceIoOpen(const char *file, s32 flags, s32 mode);
+s32 sceIoClose(s32 fd);
+s32 sceKernelLoadModule(const char *path, s32 flags, void *opt);
+s32 sceKernelLoadModuleByID(s32 fid, s32 flags, SceKernelLMOption100 *opt);
+s32 sceKernelStartModule(s32 modid, s32 argsize, void *argp, s32 *status, void *opt);
+s32 sceKernelStopModule(s32 modid, s32 argsize, void *argp, s32 *status, void *opt);
+s32 sceKernelUnloadModule(s32 modid);
+
+s32 func_00000720(s32 *arg0, const char *path, s32 type, s32 flag, s32 unload, u32 argsize, void *argp) {
+    SceKernelLMOption100 lmopt;
+    s32 status;
+    s32 modid = 0;
+    s32 ret = 0;
+    s32 fd;
+
+    if (argsize == 0) {
+        argp = NULL;
+    }
+    lmopt.position = 0;
+    lmopt.access = 1;
+    if (type == 2 && arg0[9] != -1) {
+        ret = func_00000598(arg0);
+    } else {
+        if (flag == 0) {
+            fd = sceIoOpen(path, 1, 0xABCD);
+            if (fd < 0) {
+                Kprintf("init.c:%s:Cannot open file [%s]: 0x%x\n", "load_start", path, fd);
+                return fd;
+            }
+            lmopt.size = sizeof(lmopt);
+            lmopt.position = 0;
+            lmopt.access = 1;
+            if (type > 0) {
+                lmopt.mpidText = 2;
+                lmopt.mpidData = 2;
+            } else {
+                lmopt.mpidText = 1;
+                lmopt.mpidData = 1;
+            }
+            modid = sceKernelLoadModuleByID(fd, 0, &lmopt);
+            sceIoClose(fd);
+            if (__builtin_expect(modid < 0, 0)) {
+                Kprintf("init.c:%s:error result=0x%08x [%s]\n", "load_start", modid, path);
+                return 0;
+            }
+            modid = sceKernelStartModule(modid, argsize, argp, &status, NULL);
+        } else {
+            modid = sceKernelLoadModule(path, 0, NULL);
+            if (__builtin_expect(modid < 0, 0)) {
+                Kprintf("init.c:%s:sceKernelLoadStartModuleByFileName failed 0x%08x\n", "load_start", modid);
+                return modid;
+            }
+            modid = sceKernelStartModule(modid, argsize, argp, &status, NULL);
+        }
+    }
+    if (unload != 0) {
+        if (modid > 0) {
+            ret = sceKernelStopModule(modid, 0, NULL, &status, NULL);
+            if (ret >= 0) {
+                ret = sceKernelUnloadModule(modid);
+            }
+        }
+    }
+    return ret;
+}
+#elif FW_VERSION < 150
 
 INCLUDE_ASM("nonmatchings/init", func_00000720);
 #endif
