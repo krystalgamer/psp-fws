@@ -6,7 +6,73 @@
 #include "msaudio_decls.h"
 #include "msaudio_hand.h"
 
+#if FW_VERSION == 100
+s32 func_00000000(s32 err) {
+    s32 ret;
+
+    Kprintf("MGR ERR Trap ");
+    switch (err) {
+    case (s32)0x80501001:
+    case (s32)0x80501003:
+    case (s32)0x80501004:
+    case (s32)0x80501005:
+    case (s32)0x80501007:
+    case (s32)0x80503000:
+    case (s32)0x80503004:
+    case (s32)0x80504003:
+    case (s32)0x80505000:
+    default:
+        ret = err;
+        break;
+    case (s32)0x80501006:
+        ret = (s32)0x80508003;
+        break;
+    case (s32)0x80502000:
+    case (s32)0x80502001:
+    case (s32)0x80502002:
+    case (s32)0x80504000:
+    case (s32)0x80504001:
+    case (s32)0x80504002:
+        ret = (s32)0x80508009;
+        break;
+    case (s32)0x80503001:
+        ret = (s32)0x80508012;
+        break;
+    case (s32)0x80503002:
+    case (s32)0x80505005:
+        ret = (s32)0x80508004;
+        break;
+    case (s32)0x80503003:
+        ret = (s32)0x80508006;
+        break;
+    case (s32)0x80505001:
+        ret = (s32)0x80508007;
+        break;
+    case (s32)0x80505002:
+        ret = (s32)0x80508008;
+        break;
+    case (s32)0x80505003:
+        ret = (s32)0x8050800C;
+        break;
+    case (s32)0x80505004:
+        ret = (s32)0x8050800C;
+        break;
+    case (s32)0x80505006:
+        ret = (s32)0x8050800A;
+        break;
+    case (s32)0x80505007:
+        ret = (s32)0x8050800B;
+        break;
+    case (s32)0x80505009:
+        ret = (s32)0x80508007;
+        break;
+    }
+    Kprintf(": 0x%08x -> 0x%08x\n", err, ret);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", func_00000000);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/msaudio", func_00000194);

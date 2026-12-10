@@ -1,6 +1,6 @@
 {
  "funcs": {
-  "Kprintf": "M2C_UNK Kprintf(M2C_UNK *, M2C_UNK *, s32);",
+  "Kprintf": "s32 Kprintf(const char *fmt, ...);",
   "func_00000000": "s32 func_00000000(s32);",
   "func_00000194": "s32 func_00000194(M2C_UNK);",
   "func_00000234": "s32 func_00000234(s32 arg0, M2C_UNK arg1);",
