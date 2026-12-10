@@ -47,10 +47,6 @@ PhExif *func_0002BF84(const char *path) {
     return exif;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", _ZN6PhExifC2EiPKh);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", _ZN6PhExifC1EiPKh);
-
 __asm__("_ZN8PhMapValD1Ev = func_0002CA60\n_ZN8PhIntMapD2Ev = func_0002CC5C\n");
 
 inline PhOwnedMap::~PhOwnedMap() {
@@ -60,6 +56,31 @@ inline PhOwnedMap::~PhOwnedMap() {
         delete it.Value();
     }
     func_0002CD94(this);
+}
+
+inline PhIntMap::PhIntMap(const VAlloc &a) {
+    ((void (*)(PhIntMap *, const VAlloc *)) func_0002CC40)(this, &a);
+}
+
+/* the C2/C1 pair */
+
+PhExif::PhExif(s32 pos, const u8 *data) : big(1), tiffPos(pos + 6) {
+    const u8 *p = data + 6;
+    const u8 *base = p;
+
+    big = (((data[6] << 8) | data[7]) == 0x4D4D);
+    p += 2;
+    func_0002CB04(p, 2, big);
+    p += 2;
+    u32 ifd0 = func_0002CB04(p, 4, big);
+    u32 ifd1 = ReadIfd(ifd0, base);
+    PhMapVal *sub = func_0001722C(&map, 0x8769);
+    if (sub != NULL) {
+        ReadIfd(func_0002CAA8((Unk_func_0002CAA8_0 *) sub), base);
+    }
+    if (ifd1 != 0) {
+        ReadIfd(ifd1, base);
+    }
 }
 
 /* the D2/D1 pair */
