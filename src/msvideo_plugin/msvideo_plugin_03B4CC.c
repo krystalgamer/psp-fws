@@ -276,7 +276,28 @@ s32 func_0003BCD8(struct Unk_func_00039A48_0 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" s32 func_0003BD20(void **a0, void *a1, u32 *out) {
+    Tab3BBF8 *tab;
+    if (a1 != 0) {
+        a1 = *(void **)((u8 *) a1 + 0x288);
+        if (a1 == 0) { *out = 0; return 0; }
+        if (*(u32 *)((u8 *) a1 + 0x2C) == 0) { *out = 0; return 0; }
+        tab = (Tab3BBF8 *)((u8 *) a1 + 0x2C);
+    } else {
+        u8 *p = (u8 *) *a0;
+        if (*(u32 *) p == 0) return 0x2003;
+        void *u = *(void **)(p + 0x94);
+        if (u == 0) { *out = 0; return 0; }
+        if (*(u32 *)((u8 *) u + 0x2C) == 0) { *out = 0; return 0; }
+        tab = (Tab3BBF8 *)((u8 *) u + 0x2C);
+    }
+    *out = tab->f8;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003BD20);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0003BD84(void **a0, void *a1, u32 idx, u32 *outItem, u32 *out4, u16 *out8, u16 *outA, u16 *out0) {
