@@ -2080,7 +2080,66 @@ s32 func_000337D0(void *arg0, s32 *arg1) {
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_000337EC);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00044230(u32 *, s32);
+
+extern "C" s32 func_00033AEC(Moof3DAF0 *moof, s32 trackId, u32 trunIdx, s32 delta) {
+    if (moof == 0) {
+        return 0x500F;
+    }
+    u32 minVal, maxVal, tmp;
+    if (trackId == 0) {
+        if (func_0003DAF0(moof, &minVal, &maxVal) != 0) {
+            return 0x1018;
+        }
+        if (minVal == 0xFFFFFFFFU || maxVal == 0) {
+            return 0x100D;
+        }
+        maxVal -= 1;
+        if (func_00044230(&maxVal, delta) != 0) {
+            return 6;
+        }
+        if (func_00044230(&minVal, delta) != 0) {
+            return 6;
+        }
+        for (u32 i = 0; i < moof->trafCount; i++) {
+            for (u32 j = 0; j < moof->trafs[i]->trunCount; j++) {
+                tmp = ((Trun3DAF0 *) func_00040020(moof->trafs[i], j))->f24;
+                func_00044230(&tmp, delta);
+                ((Trun3DAF0 *) func_00040020(moof->trafs[i], j))->f24 = tmp;
+            }
+        }
+    } else {
+        Traf3DC3C *traf;
+        if (func_00030BF0((u8 *) moof, trackId, (void **) &traf) != 0) {
+            return 0x1003;
+        }
+        if (traf->trunCount == 0) {
+            return 0x100D;
+        }
+        Trun3DAF0 *trun = (Trun3DAF0 *) func_00040020(traf, trunIdx);
+        if (trun == 0) {
+            return 0x100D;
+        }
+        minVal = trun->f24;
+        u32 dur;
+        func_0003DC3C(moof->parent->mvex, traf, trunIdx, &dur);
+        maxVal = minVal + dur - 1;
+        if (func_00044230(&maxVal, delta) != 0) {
+            return 6;
+        }
+        if (func_00044230(&minVal, delta) != 0) {
+            return 6;
+        }
+        tmp = trun->f24;
+        func_00044230(&tmp, delta);
+        trun->f24 = tmp;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00033AEC);
+#endif
 
 s32 func_00033CE8(void *arg0, s32 arg1) {
     s32 var_v0;
