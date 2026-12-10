@@ -1371,7 +1371,81 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00002700);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/usbstormgr", func_00002644);
+s32 func_00002644(void *arg0, u8 *sense)
+{
+    UsbstormgrState *s = (UsbstormgrState *)&D_00004B00;
+    u8 *buf = *(u8 **)&s->unk3C[8];
+    s32 ret;
+    s32 keyreg;
+    s32 kr;
+    u8 enc[16];
+
+    ret = func_0000019C(arg0, (void *)sense, s->unk5C);
+    if (ret < 0)
+        goto out;
+    ret = func_00000170(arg0, (void *)sense, 0xBF);
+    if (ret < 0)
+        goto out;
+    ret = func_000001CC(arg0, (void *)sense, 0xC);
+    if (ret < 0)
+        goto out;
+    if (s->keyreg < 0) {
+        sense[1] = 5;
+        sense[2] = 0x6F;
+        sense[3] = 2;
+        ret = -1;
+        goto out;
+    }
+    if (*(u32 *)((u8 *)s + 0x64) != 0xA326) {
+        sense[1] = 5;
+        sense[2] = 0x6F;
+        sense[3] = 1;
+        ret = -1;
+        goto out;
+    }
+    if (s->ms < 0) {
+        sense[1] = 5;
+        sense[2] = 0x6F;
+        sense[3] = 0;
+        ret = -1;
+        goto out;
+    }
+    ret = sceMgrAllocKeyReg(1);
+    kr = ret;
+    if (ret < 0) {
+        ret = func_00000000(ret, (s32)sense);
+        goto out;
+    }
+    keyreg = kr;
+    ret = sceMgrDecryptKc(kr, &s->unk0[0x18], s->keyreg);
+    if (ret < 0) {
+        ret = func_00000000(ret, (s32)sense);
+        goto free_kr;
+    }
+    ret = sceMgrEncryptKcWithKse(enc, kr);
+    if (ret < 0) {
+        ret = func_00000000(ret, (s32)sense);
+        goto free_kr;
+    }
+    ret = sceMgr_driver_3EE1140B(s->ms, &s->unk0[0x20], enc);
+    if (ret < 0) {
+        ret = func_00000000(ret, (s32)sense);
+        goto free_kr;
+    }
+    buf[0] = 0;
+    buf[1] = 0xA;
+    buf[2] = 0;
+    buf[3] = 0;
+    __builtin_memcpy(buf + 4, &s->unk0[0x20], 8);
+    ret = func_000004E0((s32)buf, 0xC);
+free_kr:
+    if (keyreg >= 0) {
+        ret = sceMgrFreeKeyReg(keyreg);
+        ret = (ret < -1) ? -1 : ret;
+    }
+out:
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 340
