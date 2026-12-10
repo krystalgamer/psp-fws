@@ -412,7 +412,80 @@ INCLUDE_ASM("nonmatchings/init", func_00000908);
 
 INCLUDE_RODATA("nonmatchings/init", D_00002184);
 
+#if FW_VERSION == 100
+typedef struct {
+    u32 addr;
+    u32 size;
+    u32 attr;
+    SceUID partId;
+    u32 unk10;
+    u32 unk14;
+    u32 unk18;
+} SceBootProtect100;
+
+typedef struct {
+    u32 unk0[7];
+    u32 numProtects;
+    SceBootProtect100 *protects;
+} SceBootInfo100;
+
+extern char D_0000213C[];
+extern char D_00002184[];
+s32 sceKernelQueryMemoryInfo(void *addr, SceUID *partId, SceUID *blkId);
+s32 sceKernelFreePartitionMemory(SceUID id);
+
+s32 func_00000A5C(SceBootInfo100 *info) {
+    SceUID partId;
+    SceUID blkId;
+    s32 ret;
+    u32 i;
+
+    for (i = 0; i < info->numProtects; i++) {
+        SceBootProtect100 *prot = &info->protects[i];
+        switch (prot->attr & 0xFFFF) {
+        case 2:
+            if (prot->attr & 0x10000) {
+                sceKernelFreePartitionMemory(prot->partId);
+                prot->attr &= ~0x10000;
+            }
+            break;
+        case 0x100:
+            if (prot->attr & 0x10000) {
+                sceKernelFreePartitionMemory(prot->partId);
+                prot->attr &= ~0x10000;
+            }
+            break;
+        case 0x200:
+            if (prot->attr & 0x10000) {
+                sceKernelFreePartitionMemory(prot->partId);
+                prot->attr &= ~0x10000;
+            }
+            break;
+        case 4:
+            break;
+        }
+    }
+    if (info->protects != NULL) {
+        ret = sceKernelQueryMemoryInfo(info->protects, &partId, &blkId);
+        if (ret < 0) {
+            Kprintf(D_00002184, "CleanupPhase2", ret);
+            return ret;
+        }
+        ret = sceKernelFreePartitionMemory(blkId);
+        if (ret < 0) {
+            Kprintf(D_0000213C, "CleanupPhase2", ret);
+        }
+    }
+    sceKernelQueryMemoryInfo(info, &partId, &blkId);
+    ret = sceKernelFreePartitionMemory(blkId);
+    if (ret < 0) {
+        Kprintf("init.c:%s:clear pBoot failed: 0x%x\n", "CleanupPhase2", ret);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/init", func_00000A5C);
+#endif
 
 INCLUDE_ASM("nonmatchings/init", func_00000C18);
 
