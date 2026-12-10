@@ -1045,7 +1045,41 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_000208A4);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001B90);
 #endif
 
+#if FW_VERSION == 100
+struct SdView1C50 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
+    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
+    virtual paf::View *GetView();
+};
+struct Sd1C50 { u8 pad0[0x1C]; SdView1C50 *unk1C; void *unk20; u8 pad24[4]; void *unk28; u8 pad2C[0xC]; paf::PhWidget *unk38; };
+struct SdItem1C50 { u8 pad0[0xC]; s32 id; };
+extern "C" char D_00021A60[], D_00021A70[], D_00021A80[];
+extern "C" s32 func_00012868(void *list, s32 id, void *tbl);
+
+extern "C" void func_00001C50(void *arg0, SdItem1C50 *item) {
+    Sd1C50 *o = (Sd1C50 *) D_00022EE0;
+    if (func_00009FAC(o->unk28) <= 0) return;
+    if (item->id == -1) return;
+    o->unk38->SetStyle((item->id << 16) | 1, 0x19, 0);
+    {
+        paf::PhWidget *l = o->unk38;
+        l->SetTexture(o->unk1C->GetView()->GetTexture(D_00021A60), (item->id << 16) | 1);
+    }
+    o->unk38->SetStyle((item->id << 16) | 7, 0x19, 0);
+    {
+        paf::PhWidget *l = o->unk38;
+        l->SetTexture(o->unk1C->GetView()->GetTexture(D_00021A70), (item->id << 16) | 7);
+    }
+    o->unk38->SetStyle((item->id << 16) | 0xE, 0x19, 0);
+    {
+        paf::PhWidget *l = o->unk38;
+        l->SetTexture(o->unk1C->GetView()->GetTexture(D_00021A80), (item->id << 16) | 0xE);
+    }
+    func_00012868(o->unk20, item->id, ((Sd1C50 *) D_00022EE0)->unk28);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001C50);
+#endif
 
 #if FW_VERSION < 282
 void func_00001A74(void) {
