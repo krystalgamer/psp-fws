@@ -243,7 +243,67 @@ s32 func_0004EB40(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct GimImg_4EB48 {
+    u8 pad0[0xE];
+    u16 fE;
+    u16 f10;
+    u8 pad12[6];
+    u32 offsetsOfs;
+    u8 pad1C[0xE];
+    u16 f2A;
+    u16 pad2C;
+    u16 f2E;
+};
+struct Buf_4EB48 {
+    u32 f0, f4;
+    s32 f8;
+    s32 fC;
+};
+struct Info_4EB48 {
+    u8 pad0[0x48];
+    u16 f48;
+    u16 f4A;
+};
+struct Pair_4EB48 {
+    s32 a, b;
+    Pair_4EB48(s32 x, s32 y) : a(x), b(y) {}
+    bool operator!=(const Pair_4EB48 &o) const { return a != o.a || b != o.b; }
+};
+extern "C" s32 func_0004EB48(s32 self, Buf_4EB48 *imgBuf, Buf_4EB48 *palBuf, Info_4EB48 *info, const u8 *data, u32 size) {
+    const void *imgPtr = 0;
+    const void *palPtr = 0;
+    if (func_0004E9EC(self, data, size, &imgPtr, &palPtr) == 0) {
+        return 0;
+    }
+    const GimImg_4EB48 *imgHdr = (const GimImg_4EB48 *)imgPtr;
+    if (imgHdr != 0) {
+        if (Pair_4EB48(imgBuf->f8, imgBuf->fC) != Pair_4EB48(imgHdr->f2A, imgHdr->f2E)) {
+            return 0;
+        }
+        if (info->f48 != imgHdr->fE || info->f4A != imgHdr->f10) {
+            return 0;
+        }
+        const u32 *offs = (const u32 *)((const u8 *)imgHdr + imgHdr->offsetsOfs);
+        for (s32 i = 0; i < imgBuf->f8 * imgBuf->fC; i++) {
+            *(const u8 **)func_000498D8((Unk_func_000498D8_0 *)imgBuf, i) = (const u8 *)imgPtr + *offs++;
+        }
+    }
+    const GimImg_4EB48 *palHdr = (const GimImg_4EB48 *)palPtr;
+    if (palHdr != 0) {
+        if (Pair_4EB48(palBuf->f8, palBuf->fC) != Pair_4EB48(palHdr->f2A, palHdr->f2E)) {
+            return 0;
+        }
+        const u32 *offs = (const u32 *)((const u8 *)palHdr + palHdr->offsetsOfs);
+        for (s32 i = 0; i < palBuf->f8 * palBuf->fC; i++) {
+            *(const u8 **)func_000498D8((Unk_func_000498D8_0 *)palBuf, i) = (const u8 *)palPtr + *offs++;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0004EB48);
+#endif
 
 Class_00171704_7::~Class_00171704_7() {
 }

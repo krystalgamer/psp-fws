@@ -229,7 +229,67 @@ s32 func_0001CE00(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct GimImg_1CE08 {
+    u8 pad0[0xE];
+    u16 fE;
+    u16 f10;
+    u8 pad12[6];
+    u32 offsetsOfs;
+    u8 pad1C[0xE];
+    u16 f2A;
+    u16 pad2C;
+    u16 f2E;
+};
+struct Buf_1CE08 {
+    u32 f0, f4;
+    s32 f8;
+    s32 fC;
+};
+struct Info_1CE08 {
+    u8 pad0[0x48];
+    u16 f48;
+    u16 f4A;
+};
+struct Pair_1CE08 {
+    s32 a, b;
+    Pair_1CE08(s32 x, s32 y) : a(x), b(y) {}
+    bool operator!=(const Pair_1CE08 &o) const { return a != o.a || b != o.b; }
+};
+extern "C" s32 func_0001CE08(s32 self, Buf_1CE08 *imgBuf, Buf_1CE08 *palBuf, Info_1CE08 *info, const u8 *data, u32 size) {
+    const void *imgPtr = 0;
+    const void *palPtr = 0;
+    if (func_0001CCAC(self, data, size, &imgPtr, &palPtr) == 0) {
+        return 0;
+    }
+    const GimImg_1CE08 *imgHdr = (const GimImg_1CE08 *)imgPtr;
+    if (imgHdr != 0) {
+        if (Pair_1CE08(imgBuf->f8, imgBuf->fC) != Pair_1CE08(imgHdr->f2A, imgHdr->f2E)) {
+            return 0;
+        }
+        if (info->f48 != imgHdr->fE || info->f4A != imgHdr->f10) {
+            return 0;
+        }
+        const u32 *offs = (const u32 *)((const u8 *)imgHdr + imgHdr->offsetsOfs);
+        for (s32 i = 0; i < imgBuf->f8 * imgBuf->fC; i++) {
+            *(const u8 **)func_00018D50((Unk_func_00018D50_0 *)imgBuf, i) = (const u8 *)imgPtr + *offs++;
+        }
+    }
+    const GimImg_1CE08 *palHdr = (const GimImg_1CE08 *)palPtr;
+    if (palHdr != 0) {
+        if (Pair_1CE08(palBuf->f8, palBuf->fC) != Pair_1CE08(palHdr->f2A, palHdr->f2E)) {
+            return 0;
+        }
+        const u32 *offs = (const u32 *)((const u8 *)palHdr + palHdr->offsetsOfs);
+        for (s32 i = 0; i < palBuf->f8 * palBuf->fC; i++) {
+            *(const u8 **)func_00018D50((Unk_func_00018D50_0 *)palBuf, i) = (const u8 *)palPtr + *offs++;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001CE08);
+#endif
 
 Class_000D1ED8_3::~Class_000D1ED8_3() {
 }
