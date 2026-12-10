@@ -673,7 +673,48 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001A078);
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001A0DC);
 
+#if FW_VERSION == 100
+struct V1A3A0 {
+    void *f0[2];
+    void (*v8)(void *);
+    void *fC[3];
+    void (*v18)(void *);
+    void *f1C;
+    void (*v20)(void *);
+    void *f24;
+    void (*v28)(void *);
+};
+struct S1A3A0 {
+    V1A3A0 *vt;
+    u8 p4[0xC];
+    bool f10;
+    u8 p11[7];
+    u8 f18;
+    u8 p19[0x5F];
+    bool f78;
+};
+extern "C" s32 func_0000EF10(void *);
+extern "C" void func_0000F0A4(void *, s32);
+extern "C" void func_0001A3A0(s32 self_i) {
+    S1A3A0 *self = (S1A3A0 *)self_i;
+    self->f78 = false;
+    func_0000F0A4(self, 0);
+    if (!self->f10) {
+        self->vt->v8(self);
+        self->f10 = true;
+        self->vt->v20(self);
+    }
+    if (self->f18 != 0) {
+        if (func_0000EF10(self) == 0) {
+            self->vt->v28(self);
+            self->vt->v18(self);
+        }
+    }
+    func_0001A078((char *)self);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001A3A0);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0000EF10(void *);

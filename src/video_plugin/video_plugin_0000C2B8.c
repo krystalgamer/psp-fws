@@ -1142,7 +1142,34 @@ void func_0000FAB0(s32 arg0, s32 arg1, s32 arg2) {
     func_0000E420(arg0, arg1, arg2);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 sce_paf_private_swprintf(u16 *, s32, const u16 *, ...);
+extern "C" M2C_UNK D_00041DB8[];
+extern "C" const u16 D_00041C58[];
+extern "C" const u16 D_00041DD8[];
+struct S0FACC {
+    u32 f0;
+    s32 f4;
+    u8 p8[0xC];
+    void *f14;
+};
+extern "C" void func_0000FACC(S0FACC *self) {
+    s32 mode = func_0000E92C((s32)self) + 1;
+    if (mode >= 3) mode = 0;
+    func_0000E934((u8 *)self, mode);
+    u16 buf[16];
+    if (mode == 0) {
+        sce_paf_private_swprintf(buf, 16, D_00041C58, scePaf_BB3CBD19(self->f4, D_00041DB8, -1));
+    } else {
+        sce_paf_private_swprintf(buf, 16, D_00041DD8, mode);
+    }
+    if (self->f14 != 0) {
+        ((void (*)(void *, s32, u16 *))func_0000AC14)(self->f14, 7, buf);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000FACC);
+#endif
 
 extern "C" void *func_0000FB7C(void) { return D_00041DE0; }
 
