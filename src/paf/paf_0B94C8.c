@@ -761,7 +761,69 @@ INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BB8B8);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BBD04);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BBF04);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BC098);
+#if FW_VERSION == 100
+struct Stream_BC3B8 {
+    void *ctx;
+    u8 pad04[0x8];
+    void *(*allocFn)(void *, s32);
+    void (*freeFn)(void *, void *);
+};
+struct Slot_BC3B8 {
+    u8 pad00[0x48];
+    Stream_BC3B8 *stream;
+};
+struct GlyphCtx_BC3B8 {
+    u32 f00;
+    Slot_BC3B8 *slot;
+    void *buf8;
+    void *bufC;
+    s32 w;
+    s32 h;
+    s32 f18;
+    s32 f1C;
+};
+extern "C" s32 func_000BD800(GlyphCtx_BC3B8 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32, s32);
+extern "C" s32 func_000BDA14(GlyphCtx_BC3B8 *, void *, s32, s32, s32);
+extern "C" s32 func_000BDE34(void *, void *, s32, s32, s32, s32);
+
+extern "C" s32 func_000BC3B8(GlyphCtx_BC3B8 *ctx, s32 key, s32 useCache) {
+    s32 w;
+    s32 h;
+    s32 f18;
+    s32 f1C;
+    s32 f20;
+    s32 bufSz;
+    s32 err = func_000BD800(ctx, &w, &h, &f18, &f1C, &f20, &bufSz, key, useCache);
+    if (err != 0) {
+        return err;
+    }
+    if (__builtin_expect(ctx->buf8 != 0, 0)) {
+        ctx->slot->stream->freeFn(ctx->slot->stream->ctx, ctx->buf8);
+    }
+    ctx->buf8 = ctx->slot->stream->allocFn(ctx->slot->stream->ctx, bufSz);
+    if (ctx->buf8 == 0) {
+        return (s32) 0x80460001;
+    }
+    if (__builtin_expect(ctx->bufC != 0, 0)) {
+        ctx->slot->stream->freeFn(ctx->slot->stream->ctx, ctx->bufC);
+    }
+    ctx->bufC = ctx->slot->stream->allocFn(ctx->slot->stream->ctx, w * h);
+    if (ctx->bufC == 0) {
+        return (s32) 0x80460001;
+    }
+    err = func_000BDA14(ctx, ctx->buf8, bufSz, key, useCache);
+    if (err != 0) {
+        return err;
+    }
+    ctx->f18 = f18;
+    ctx->f1C = f1C;
+    ctx->w = w;
+    ctx->h = h;
+    return func_000BDE34(ctx->buf8, ctx->bufC, w, h, f20, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BC3B8);
+#endif
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BC530);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BC96C);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BCE0C);

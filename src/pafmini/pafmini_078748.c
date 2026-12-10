@@ -3810,7 +3810,69 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A15E4);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct Stream_A1904 {
+    void *ctx;
+    u8 pad04[0x8];
+    void *(*allocFn)(void *, s32);
+    void (*freeFn)(void *, void *);
+};
+struct Slot_A1904 {
+    u8 pad00[0x48];
+    Stream_A1904 *stream;
+};
+struct GlyphCtx_A1904 {
+    u32 f00;
+    Slot_A1904 *slot;
+    void *buf8;
+    void *bufC;
+    s32 w;
+    s32 h;
+    s32 f18;
+    s32 f1C;
+};
+extern "C" s32 func_000A2D4C(GlyphCtx_A1904 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32, s32);
+extern "C" s32 func_000A2F60(GlyphCtx_A1904 *, void *, s32, s32, s32);
+extern "C" s32 func_000A3380(void *, void *, s32, s32, s32, s32);
+
+extern "C" s32 func_000A1904(GlyphCtx_A1904 *ctx, s32 key, s32 useCache) {
+    s32 w;
+    s32 h;
+    s32 f18;
+    s32 f1C;
+    s32 f20;
+    s32 bufSz;
+    s32 err = func_000A2D4C(ctx, &w, &h, &f18, &f1C, &f20, &bufSz, key, useCache);
+    if (err != 0) {
+        return err;
+    }
+    if (__builtin_expect(ctx->buf8 != 0, 0)) {
+        ctx->slot->stream->freeFn(ctx->slot->stream->ctx, ctx->buf8);
+    }
+    ctx->buf8 = ctx->slot->stream->allocFn(ctx->slot->stream->ctx, bufSz);
+    if (ctx->buf8 == 0) {
+        return (s32) 0x80460001;
+    }
+    if (__builtin_expect(ctx->bufC != 0, 0)) {
+        ctx->slot->stream->freeFn(ctx->slot->stream->ctx, ctx->bufC);
+    }
+    ctx->bufC = ctx->slot->stream->allocFn(ctx->slot->stream->ctx, w * h);
+    if (ctx->bufC == 0) {
+        return (s32) 0x80460001;
+    }
+    err = func_000A2F60(ctx, ctx->buf8, bufSz, key, useCache);
+    if (err != 0) {
+        return err;
+    }
+    ctx->f18 = f18;
+    ctx->f1C = f1C;
+    ctx->w = w;
+    ctx->h = h;
+    return func_000A3380(ctx->buf8, ctx->bufC, w, h, f20, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A1904);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A1A7C);
 
