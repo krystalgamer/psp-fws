@@ -906,7 +906,45 @@ void func_00000B58(SceResidentLibrary *lib, SceResidentLibraryEntryTable *ent) {
     lib->stubCount = stubCount;
 }
 
+#if FW_VERSION == 100
+void func_00000B98(SceStubLibrary *stub, SceStubLibraryEntryTable *ent) {
+    const char *name;
+    u16 ver, attr, cnt;
+    u8 vcnt, len;
+    u32 *nids, *stubs;
+    s32 once = 0;
+    s32 isShort;
+
+    stub->unk20 = (u32)ent;
+    vcnt = ent->vStubCount;
+    name = ent->libName;
+    stub->stubEntryTableLen = ent->len;
+    len = ent->len;
+    ver = ent->version;
+    attr = ent->attribute;
+    cnt = ent->stubCount;
+    nids = ent->nidTable;
+    stubs = ent->stubTable;
+    isShort = (len < 6);
+    do {
+        stub->libName = name;
+        stub->version = ver;
+        stub->attribute = attr;
+    } while (once);
+    stub->vStubCount = vcnt;
+    stub->stubCount = cnt;
+    stub->nidTable = nids;
+    stub->stubTable = stubs;
+    if (!isShort) {
+        stub->vStubTable = ent->vStubTable;
+    } else {
+        stub->vStubTable = NULL;
+    }
+    stub->status = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadcore", func_00000B98);
+#endif
 #endif
 
 #if FW_VERSION < 103
