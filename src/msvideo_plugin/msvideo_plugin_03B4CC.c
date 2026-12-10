@@ -463,7 +463,7 @@ struct Obj2F36C {
 };
 
 extern "C" void *func_00041908(s32);
-extern "C" void func_00033DBC(void *, u32);
+extern "C" s32 func_00033DBC(void *, u32);
 extern "C" s32 func_0004D2A4(void *, s32, u32 *);
 
 extern "C" s32 func_0002F36C(Obj2F36C *self) {
@@ -2200,7 +2200,67 @@ extern "C" s32 func_00041944(s32 *arg0, u32 arg1, u32 arg2) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void func_00043948(void *);
+extern "C" void func_0005DC90(void *);
+extern "C" void func_00043C68(void *);
+extern "C" void func_0005D500(void *);
+extern "C" void func_0005D68C(void *);
+extern "C" void func_0005D648(void *);
+
+extern "C" s32 func_00033DBC(void *arg0, u32 fourcc) {
+    void **p = (void **) arg0;
+    if (*p == 0) {
+        return 0x5001;
+    }
+    switch (fourcc) {
+    case 0x6472656E:
+        func_00043948(*p);
+        break;
+    case 0x65736473:
+        func_0005DC90(*p);
+        break;
+    case 0x66747970:
+    case 0x73796E63:
+        func_00041C08(*p);
+        break;
+    case 0x6D6F6F66:
+        func_0003F960((N3F960 *) *p);
+        break;
+    case 0x6D703476:
+        func_00043C68(*p);
+        break;
+    case 0x6D766578:
+        func_0003F8E8((s32 *) *p);
+        break;
+    case 0x736D666D:
+        func_0005D500(*p);
+        break;
+    case 0x7374626C:
+        func_00043978((s32) *p);
+        break;
+    case 0x74726166:
+        func_0003F9E8((Unk_func_0003F9E8_0 *) *p);
+        break;
+    case 0x7472616B:
+        func_0005D68C(*p);
+        break;
+    case 0x74726566:
+        func_0005D648(*p);
+        break;
+    case 0x7472756E:
+        func_0003FA1C((s32 *) *p);
+        break;
+    case 0x7674626C:
+        func_0005DADC((s32) *p);
+        break;
+    default:
+        return 0x5001;
+    }
+    *p = 0;
+    return 0;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00033DBC);
 #endif
 
