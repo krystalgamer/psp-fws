@@ -212,7 +212,38 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00024604);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+struct Item3BBF8 { u16 f0; u16 f2; u32 f4; u16 f8; u16 fA; u32 fC; };
+struct Tab3BBF8 { u32 f0; u32 f4; u16 f8; u16 fA; u32 fC; Item3BBF8 *f10; };
+
+extern "C" s32 func_0003BBF8(void **a0, void *a1, u32 f4, u16 f8, u16 fA, Item3BBF8 **outItem, u16 *out0) {
+    Tab3BBF8 *tab;
+    if (a1 != 0) {
+        a1 = *(void **)((u8 *) a1 + 0x288);
+        if (a1 == 0) return 0x2002;
+        if (*(u32 *)((u8 *) a1 + 0x2C) == 0) return 0x2002;
+        tab = (Tab3BBF8 *)((u8 *) a1 + 0x2C);
+    } else {
+        u8 *p = (u8 *) *a0;
+        if (*(u32 *) p == 0) return 0x2003;
+        void *u = *(void **)(p + 0x94);
+        if (u == 0) return 0x2002;
+        if (*(u32 *)((u8 *) u + 0x2C) == 0) return 0x2002;
+        tab = (Tab3BBF8 *)((u8 *) u + 0x2C);
+    }
+    for (u32 i = 0; i < tab->f8; i++) {
+        Item3BBF8 *it = &tab->f10[i];
+        if (it->f4 == f4 && it->f8 == f8 && it->fA == fA) {
+            *outItem = it;
+            *out0 = it->f0 - 0xA;
+            return 0;
+        }
+    }
+    return 0x2002;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003BBF8);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -247,11 +278,112 @@ s32 func_0003BCD8(struct Unk_func_00039A48_0 *arg0, s32 arg1) {
 #if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003BD20);
 
+#if FW_VERSION == 100
+extern "C" s32 func_0003BD84(void **a0, void *a1, u32 idx, u32 *outItem, u32 *out4, u16 *out8, u16 *outA, u16 *out0) {
+    Tab3BBF8 *tab;
+    if (a1 != 0) {
+        a1 = *(void **)((u8 *) a1 + 0x288);
+        if (a1 == 0) return 0x2002;
+        if (*(u32 *)((u8 *) a1 + 0x2C) == 0) return 0x2002;
+        tab = (Tab3BBF8 *)((u8 *) a1 + 0x2C);
+    } else {
+        u8 *p = (u8 *) *a0;
+        if (*(u32 *) p == 0) return 0x2003;
+        void *u = *(void **)(p + 0x94);
+        if (u == 0) return 0x2002;
+        if (*(u32 *)((u8 *) u + 0x2C) == 0) return 0x2002;
+        tab = (Tab3BBF8 *)((u8 *) u + 0x2C);
+    }
+    if (idx == 0) return 6;
+    if (idx > tab->f8) return 0x2002;
+    u32 i = idx - 1;
+    Item3BBF8 *it = (Item3BBF8 *)((u8 *) tab->f10 + (i << 4));
+    *outItem = (u32) it;
+    *out8 = it->f8;
+    *outA = it->fA;
+    *out4 = it->f4;
+    *out0 = it->f0 - 0xA;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003BD84);
+#endif
 
+#if FW_VERSION == 100
+struct Item3BE3C { u32 f0; u32 f4; u16 f8; u16 fA; char fC[0x20]; };
+struct Tab3BE3C { u32 f0; u32 f4; u16 f8; u16 fA; u32 fC; Item3BE3C *f10; };
+
+extern "C" s32 func_0003BE3C(void **a0, void *a1, u32 f4, u16 *out8, u16 *outA, char *outStr) {
+    Tab3BE3C *tab;
+    if (a1 != 0) {
+        a1 = *(void **)((u8 *) a1 + 0x288);
+        if (a1 == 0) return 0x2002;
+        if (*(u32 *)((u8 *) a1 + 0x18) == 0) return 0x2002;
+        tab = (Tab3BE3C *)((u8 *) a1 + 0x18);
+    } else {
+        u8 *p = (u8 *) *a0;
+        if (*(u32 *) p == 0) return 0x2003;
+        void *u = *(void **)(p + 0x94);
+        if (u == 0) return 0x2002;
+        if (*(u32 *)((u8 *) u + 0x18) == 0) return 0x2002;
+        tab = (Tab3BE3C *)((u8 *) u + 0x18);
+    }
+    for (u32 i = 0; i < tab->f8; i++) {
+        Item3BE3C *it = &tab->f10[i];
+        if (it->f4 == f4) {
+            *out8 = it->f8;
+            *outA = it->fA;
+            u32 len = sce_paf_private_strlen(it->fC);
+            if (len >= 0x20) {
+                func_0003A288((s32) outStr, (s32) it->fC, 0x1F);
+                outStr[0x1F] = 0;
+            } else if (len != 0) {
+                func_0003A288((s32) outStr, (s32) it->fC, (s32) (len + 1));
+            }
+            return 0;
+        }
+    }
+    return 0x2002;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003BE3C);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0003BF60(void **a0, void *a1, u32 idx, u32 *out4, u16 *out8, u16 *outA, char *outStr) {
+    Tab3BE3C *tab;
+    if (a1 != 0) {
+        a1 = *(void **)((u8 *) a1 + 0x288);
+        if (a1 == 0) return 0x2002;
+        if (*(u32 *)((u8 *) a1 + 0x18) == 0) return 0x2002;
+        tab = (Tab3BE3C *)((u8 *) a1 + 0x18);
+    } else {
+        u8 *p = (u8 *) *a0;
+        if (*(u32 *) p == 0) return 0x2003;
+        void *u = *(void **)(p + 0x94);
+        if (u == 0) return 0x2002;
+        if (*(u32 *)((u8 *) u + 0x18) == 0) return 0x2002;
+        tab = (Tab3BE3C *)((u8 *) u + 0x18);
+    }
+    if (idx == 0) return 6;
+    if (idx > tab->f8) return 0x2002;
+    u32 i = idx - 1;
+    Item3BE3C *it = (Item3BE3C *)(i * sizeof(Item3BE3C) + (u32) tab->f10);
+    *out8 = it->f8;
+    *out4 = it->f4;
+    *outA = it->fA;
+    u32 len = sce_paf_private_strlen(it->fC);
+    if (len >= 0x20) {
+        func_0003A288((s32) outStr, (s32) tab->f10[i].fC, 0x1F);
+        outStr[0x1F] = 0;
+    } else if (len != 0) {
+        func_0003A288((s32) outStr, (s32) tab->f10[i].fC, (s32) (len + 1));
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003BF60);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0003C088_v100(s32 *a0, u32 a1, s32 *out) __asm__("func_0003C088");
