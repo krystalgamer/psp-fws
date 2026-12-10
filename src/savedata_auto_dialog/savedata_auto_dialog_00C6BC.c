@@ -1224,12 +1224,12 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020068);
 void func_0000FA24(s32 arg0, s32 arg1)
 {
     ((paf::PhWidget *) arg1)->KillTimerCB(0x6F);
-    ((paf::PhWidget *) arg1)->SetTimeout(0x6F, 300.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000FEA0, (void *) arg0);
+    ((paf::PhWidget *) arg1)->SetTimeout(0x6F, 300.0f, func_0000FEA0, (void *) arg0);
 }
 
 void func_0000FA7C(s32 arg0, s32 arg1) {
     if (__builtin_expect(arg1 != 0, 1)) {
-        func_0000FEA0(arg1, 0, 0, arg0);
+        func_0000FEA0((paf::PhWidget *) arg1, 0, 0, (void *) arg0);
     }
 }
 
@@ -1364,9 +1364,13 @@ extern "C" void func_0000FDE8(paf::PhWidget *a0, paf::PhTimer *, s32, void *a3_)
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000FDE8);
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000FEA0);
+/* poll the list every 16 ms (func_0000FDE8 kills the timer when done) */
+void func_0000FEA0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    w->SetInterval(0x70, 16.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000FDE8, arg);
+}
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000FEA8);
+/* the 8-byte header (offset-to-top, RTTI) of the next vtable (D_00020098) */
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020090);
 
 void func_0000FECC(s32 a, s32 b, s32 c, Class_0001F9F8 *o)
 {

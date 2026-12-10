@@ -345,3 +345,4 @@ D_0001FE24 = 0x0001FE24; // size:0xC
 D_0001FB60 = 0x0001FB60; // size:0x4
 D_0001FDD0 = 0x0001FDD0; // size:0x4
 D_0001F788 = 0x0001F788; // vtable header of Class_0001F790
+D_00020090 = 0x00020090; // vtable header of Class_00020098

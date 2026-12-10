@@ -1198,7 +1198,7 @@ void func_00001E90(s32 arg0, void *arg1) {
 
     if (M2C_FIELD(arg1, s32 *, 0xC) != -1) {
         temp_s0 = D_00022EE0;
-        if (sce_paf_private_strcmp(func_0001351C(M2C_FIELD(temp_s0, s32 *, 0x1C)), &D_0002197C) == 0) {
+        if (sce_paf_private_strcmp((const char *) func_0001351C(M2C_FIELD(temp_s0, s32 *, 0x1C)), (const char *) &D_0002197C) == 0) {
             if (M2C_FIELD(M2C_FIELD(temp_s0, void **, 0x28), u8 *, 5) == 1) {
                 func_000040D0(M2C_FIELD(M2C_FIELD(temp_s0, void **, 0x20), void **, 0x58));
                 func_0000FD8C(M2C_FIELD(temp_s0, s32 *, 0x2C), arg0, M2C_FIELD(arg1, s32 *, 0xC));

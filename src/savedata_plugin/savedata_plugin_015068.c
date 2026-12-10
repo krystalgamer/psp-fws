@@ -37,7 +37,7 @@ extern "C" s32 func_00013234(void *arg0, const char *arg1, void *arg2) {
         return 0x80083007;
     }
     for (s32 i = 0; i < 99; i++) {
-        if (p[i * 32] == arg1[0] && sce_paf_private_strcmp((s32)&p[i * 32], (M2C_UNK *)arg1) == 0) {
+        if (p[i * 32] == arg1[0] && sce_paf_private_strcmp((const char *)&p[i * 32], (const char *)arg1) == 0) {
             sce_paf_private_memcpy(arg2, &p[i * 32], 32);
             return 0;
         }

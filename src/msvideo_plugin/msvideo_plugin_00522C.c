@@ -547,7 +547,49 @@ extern "C" void func_000064B0_d(s32 a0, s32 a1, s32 a2, s32 a3) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000064B0);
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION == 100
+struct Msg64E8 { const char *m[3]; };
+extern "C" const Msg64E8 D_00061A60;
+extern "C" const char D_00061A6C[];
+struct Panel64E8 { u8 pad[0x1FE]; u8 unk1FE; u8 unk1FF; };
+struct O0D820;
+extern "C" void func_0000D820(O0D820 *o, float f);
+extern "C" void func_00006628(void);
+namespace vsh { void BusyIcon_Dec(); }
+
+/* show the result dialog of the job (mode 0: ok) */
+extern "C" void func_000064E8(s32 arg0, s32 arg1) {
+    u8 *self = (u8 *) arg0;
+    u32 mode = arg1;
+    vsh::BusyIcon_Dec();
+    Msg64E8 t = D_00061A60;
+    const char *msg = D_00061A6C;
+    if (mode < 3) {
+        msg = t.m[mode];
+    }
+    Unk_D_000663E8 *p = D_000663E8;
+    if (p != 0) {
+        func_0000D820((O0D820 *) p, mode != 0 ? 1.0f : 0.0f);
+    }
+    if (mode == 0) {
+        if (__builtin_expect(M2C_FIELD(self, paf::PhWidget **, 0x20) != 0, 0)) {
+            paf::PhWidget *w = M2C_FIELD(self, paf::PhWidget **, 0x20);
+            ((Panel64E8 *) w)->unk1FE = 0; ((Panel64E8 *) w)->unk1FF = 0; w->UpdateCameras();
+        }
+        if (__builtin_expect(M2C_FIELD(self, paf::PhWidget **, 0x24) != 0, 0)) {
+            paf::PhWidget *w = M2C_FIELD(self, paf::PhWidget **, 0x24);
+            ((Panel64E8 *) w)->unk1FE = 0; ((Panel64E8 *) w)->unk1FF = 0; w->UpdateCameras();
+        }
+        if (__builtin_expect(M2C_FIELD(self, paf::PhWidget **, 0x28) != 0, 0)) {
+            paf::PhWidget *w = M2C_FIELD(self, paf::PhWidget **, 0x28);
+            ((Panel64E8 *) w)->unk1FE = 0; ((Panel64E8 *) w)->unk1FF = 0; w->UpdateCameras();
+        }
+    }
+    func_00000C38(scePaf_BB3CBD19(M2C_FIELD(self, s32 *, 4), (M2C_UNK *) msg, -1), 9, mode == 0 ? func_00006628 : func_00006848);
+}
+/* alignment pad + the 8-byte header (offset-to-top, RTTI) of the vtable at D_00061AA8 */
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_0004642C);
+#elif FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000064E8);
 #endif
 
@@ -1156,7 +1198,46 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000ACA4);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00061BA0);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+struct V762C {
+    void *f0[4];
+    void (*v10)(void *);
+    void *f14;
+    void (*v18)(void *);
+    void *f1C[3];
+    void (*v28)(void *);
+};
+struct S762C {
+    V762C *vt;
+    u8 p4[0xC];
+    bool f10;
+    u8 p11[7];
+    u8 f18;
+};
+extern "C" void func_0000D888(Unk_D_000663E8 *o, s32 a, float t);
+extern "C" s32 func_0000EF10(void *);
+
+/* leave the page: hide the back button, close the panel and resume the page below */
+extern "C" s32 func_0000762C(void) {
+    Unk_D_000663E8 *panel = D_000663E8;
+    S762C *page = (S762C *) D_00065FB8;
+    vsh::ShowButtonNavigation_Back(false);
+    func_00001B80(0, 0);
+    if (panel != 0) {
+        func_0000D888(panel, 1, 200.0f);
+    }
+    if (page != 0 && page->f10) {
+        page->vt->v10(page);
+        if (page->f18 != 0 && func_0000EF10(page) == 0) {
+            page->vt->v28(page);
+            page->vt->v18(page);
+        }
+    }
+    return 1;
+}
+/* the 8-byte header (offset-to-top, RTTI) of the vtable at D_00061BA0 */
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_000464B8);
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000762C);
 #endif
 

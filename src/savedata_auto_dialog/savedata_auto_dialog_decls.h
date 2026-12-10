@@ -2270,7 +2270,7 @@ s32 func_0000FBC8(Class_00020098Ex *o, s32 idx);
 void *func_0000FC80(Class_00020098Ex *o, s32 idx);
 s32 func_0000FD48(void *arg0);
 void func_0000FD50(Class_00020098Ex *o);
-void func_0000FEA0(s32 w, s32 arg1, s32 arg2, s32 arg);
+void func_0000FEA0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 M2C_UNK func_0000FEAC(s32);
 void func_0000FECC(s32 a, s32 b, s32 c, Class_0001F9F8 *o);
 void func_0000FF94(void **arg0);
