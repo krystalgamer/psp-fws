@@ -685,7 +685,33 @@ extern "C" s32 func_0001A60C(Obj1A60C *arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001A60C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0001A72C(void *, u32);
+
+extern "C" void func_0001A698(void *a0, void *a1, u8 *obj) {
+    if (obj == 0 || obj[0x70] == 0) {
+        return;
+    }
+    u32 sec = 0;
+    u8 *h = *(u8 **)(obj + 0x34);
+    if (h != 0) {
+        u8 *m = *(u8 **)(obj + 0x38);
+        if (m != 0) {
+            u8 *s = *(u8 **)(obj + 0x3C);
+            if (s != 0) {
+                sec = *(u32 *)(s + 0x344) + (*(u32 *)(m + 0x344) + *(u32 *)(h + 0x344) * 60) * 60;
+                if (sec > 0xBA69) {
+                    sec = 0xBA69;
+                }
+                sec *= 90000;
+            }
+        }
+    }
+    func_0001A72C(obj, sec);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001A698);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001A72C);
 #endif
