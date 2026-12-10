@@ -156,7 +156,26 @@ out:
 INCLUDE_ASM("nonmatchings/dmacman_b", sceKernelDmaOpSync);
 #endif
 
+#if FW_VERSION == 100
+#define DMAC_REGS(n) ((SceDmacRegs *)((n) == 0 ? DMAC0_BASE : DMAC1_BASE))
+void _sceKernelDmaOpStop(SceDmaOp *op)
+{
+    s32 ch = op->ch % 8;
+    s32 dmac = op->ch / 8;
+    SceDmacChRegs *chRegs = (SceDmacChRegs *)(((dmac == 0) ? 0xBC900100 : 0xBCA00100) + (ch << 5));
+    u32 tc, err;
+
+    chRegs->config &= ~1;
+    op->flag = SCE_DMAOP_QUIT;
+    tc = DMAC_REGS(dmac)->intTCStatus;
+    err = DMAC_REGS(dmac)->intErrorStatus;
+    if (!(tc & (1 << ch)) && !(err & (1 << ch)))
+        g_dmaCh.op[op->ch] = NULL;
+}
+#undef DMAC_REGS
+#else
 INCLUDE_ASM("nonmatchings/dmacman_b", _sceKernelDmaOpStop);
+#endif
 
 s32 sceKernelDmaOpQuit(SceDmaOp *op)
 {
