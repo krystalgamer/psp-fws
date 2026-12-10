@@ -169,6 +169,14 @@ namespace paf {
 class PhList : public PhWidget {
 public:
     int GetShowState(int);
+    int SetShowState(int id, int state);
+};
+class Framework {
+public:
+    static Framework *Instance();
+
+    u8 unk0[0x90];
+    s32 unk90;      /* 0x90 (1.00): the language/region */
 };
 class PhMenuList : public PhList {
 public:
