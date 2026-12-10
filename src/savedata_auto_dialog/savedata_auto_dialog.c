@@ -142,7 +142,67 @@ void func_0000015C(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+extern u8 D_00020A18;
+extern "C" s32 sceUmdCheckMedium(void);
+extern "C" s32 sceUmdGetDiscInfo(void *info);
+struct SdUmdInfo {
+    u32 size;
+    u32 type;
+};
+
+/* job: check the target media and run the auto load (mode 0) or save (mode 1) */
+s32 func_0000015C(void *arg) {
+    u8 *p = (u8 *) arg;
+    char key[0x20];
+    if (p == 0) {
+        return 0x80103002;
+    }
+    s32 r = func_00009ECC((s32) (p + 0x3C), (s32) (p + 0x4C), (s32) key, 0x20);
+    if (r < 0) {
+        return r;
+    }
+    s32 mode = M2C_FIELD(p, s32 *, 0x30);
+    if (mode == 0) {
+        return func_000006BC((s32) key, (s32) p);
+    }
+    if (mode != 1) {
+        return 0;
+    }
+    r = func_0000189C((s32) p, &D_00020A18);
+    if (r < 0) {
+        return r;
+    }
+    r = func_000141C8();
+    if (r == 1) {
+        return 0x80101008;
+    }
+    if (r < 0) {
+        return r;
+    }
+    if (func_00014148() == 1) {
+        return 0x80101005;
+    }
+    if (func_00014224() == 1) {
+        return 0x80101009;
+    }
+    if (D_00020A18 != 0) {
+        if (sceUmdCheckMedium() == 0) {
+            return 0x80101081;
+        }
+        SdUmdInfo info;
+        sce_paf_private_memset(&info, 0, sizeof(info));
+        info.size = sizeof(info);
+        if (sceUmdGetDiscInfo(&info) != 0) {
+            return -1;
+        }
+        if ((info.type & 0x10) == 0) {
+            return 0x80101088;
+        }
+    }
+    return ((s32 (*)(char *, void *, s32)) func_00000FCC)(key, p, 0);
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000015C);
 #endif
 
@@ -298,7 +358,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000002B4);
 
 #if FW_VERSION == 100
 void func_00000304(void) {
-    Job_Start(0, func_0000015C, D_00020A04, -1, -1, (s32 (*)(s32)) func_000002B4);
+    Job_Start(0, (void (*)()) func_0000015C, D_00020A04, -1, -1, (s32 (*)(s32)) func_000002B4);
 }
 #endif
 

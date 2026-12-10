@@ -1768,7 +1768,11 @@ M2C_UNK _ZdaPv(s32);
 s32 _ZdlPv(s32);
 M2C_UNK func_00000000(...);
 void func_0000010C(void);
+#if FW_VERSION == 100
+s32 func_0000015C(void *arg);
+#else
 void func_0000015C(void);
+#endif
 void func_00000178(void);
 s32 func_00000188(void);
 void func_00000194(void);
