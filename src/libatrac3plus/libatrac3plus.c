@@ -185,11 +185,13 @@ fail:
 	}
 	return ret;
 }
-#else
-#if FW_VERSION < 250
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", sceAtracSetDataAndGetID);
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/libatrac3plus", sceAtracSetHalfwayBufferAndGetID);
 #endif
 
@@ -1136,6 +1138,7 @@ s32 func_00002014(void *arg0) {
     }
     return var_a1;
 }
+#endif
 
 #if FW_VERSION == 100
 s32 func_00002044(s32 a0, s32 a1)
@@ -1156,12 +1159,15 @@ s32 func_000020B4(s32 a0, s32 a1)
     unsigned int n = ((unsigned int)a1 / fs + 1) * info->sampleSize - 1;
     return n + info->unk2C;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002044);
 
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_000020B4);
 #endif
 
+#if FW_VERSION < 152
 int func_000020FC(AtracInfo *info, unsigned int pos)
 {
 	int n = frameSamples(info);
@@ -1185,7 +1191,6 @@ u32 func_000021E4(void *arg0) {
     return (u32) M2C_FIELD(arg0, u32 *, 0xC) % var_a0; }
 #endif
 
-#if FW_VERSION < 250
 #if FW_VERSION == 100
 int func_00002218(AtracInfo *info) {
     int ret = 0;
@@ -1204,10 +1209,13 @@ int func_00002218(AtracInfo *info) {
     }
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002218);
 #endif
 
+#if FW_VERSION < 250
 s32 func_000022A4(s32 *arg0) {
     s32 var_a0;
 
@@ -1356,7 +1364,7 @@ int func_00002390(AtracInfo *info, unsigned char *buf, unsigned int bufSize, uns
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002390);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102
+#if FW_VERSION < 103
 int func_000024A0(AtracInfo *info, WaveFmt *fmt, unsigned char *buf, unsigned int a, unsigned int bufSize, unsigned int b, unsigned int c, unsigned int d, int e, int f, int g)
 {
 	int ret;
@@ -1404,13 +1412,13 @@ int func_00002588(AtracInfo *info, int type)
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002588);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_000025D4);
 
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002628);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_00002714(AtracInfo *info, unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5)
 {
 	info->unk28 = a5;

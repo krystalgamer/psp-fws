@@ -152,7 +152,39 @@ INCLUDE_ASM("nonmatchings/syscon", sceSysconCmdExec);
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/syscon", sceSysconCmdExecAsync);
 
+#if FW_VERSION == 100
+s32 sceSysconCmdCancel(SceSysconPacket *pkt) {
+    s32 intr = sceKernelCpuSuspendIntr();
+    SceSysconPacket *cur = ((volatile struct D_00004600_s *)&D_00004600)->queue[0][pkt->tx[0] >> 5];
+    s32 ret = 0x80000025;
+    SceSysconPacket *prev = NULL;
+
+    while (cur != NULL) {
+        if (cur == pkt) {
+            if (cur->status & 0x20000) {
+                ret = 0x80000021;
+                break;
+            }
+            if (prev != NULL) {
+                prev->next = cur->next;
+            } else {
+                ((volatile struct D_00004600_s *)&D_00004600)->queue[0][cur->tx[0] >> 5] = cur->next;
+            }
+            if (cur->next == NULL) {
+                ((volatile struct D_00004600_s *)&D_00004600)->queue[1][pkt->tx[0] >> 5] = prev;
+            }
+            ret = 0;
+            break;
+        }
+        prev = cur;
+        cur = cur->next;
+    }
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/syscon", sceSysconCmdCancel);
+#endif
 #endif
 
 #if FW_VERSION == 282

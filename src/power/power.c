@@ -3,6 +3,7 @@
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags[152]: -O2 -frename-registers -mext */
+/* cflags[100]: -O2 -frename-registers -mulsw */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "k1.h"
@@ -553,7 +554,77 @@ INCLUDE_ASM("nonmatchings/power", scePowerWaitRequestCompletion);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 _scePowerOffThread(SceSize args, void *argp) {
+    u32 outBits;
+    u32 timeout;
+
+    while (1) {
+        sceKernelWaitEventFlag(g_PowerSwitch.eventId, 0x80000071, 1, &outBits, NULL);
+        if (outBits & 0x80000000) {
+            break;
+        }
+        if (outBits & 1) {
+            timeout = 2000000;
+            sceKernelWaitEventFlag(g_PowerSwitch.eventId, 0x80000072, 1, &outBits, &timeout);
+            if (outBits & 0x80000000) {
+                break;
+            }
+            if (g_PowerSwitch.mode & 1) {
+                if (outBits & 2) {
+                    _scePowerNotifyCallback(0, 0, 0x20000000);
+                } else {
+                    _scePowerNotifyCallback(0, 0, 0x10000000);
+                }
+            }
+            if (g_PowerSwitch.mode & 2) {
+                if (outBits & 2) {
+                    g_PowerSwitchV.curHardwarePowerSwitchRequest = 2;
+                } else {
+                    g_PowerSwitchV.curHardwarePowerSwitchRequest = 1;
+                }
+            }
+        }
+        if (outBits & 0x10) {
+            g_PowerSwitchV.curSoftwarePowerSwitchRequest = 1;
+        } else if (outBits & 0x20) {
+            g_PowerSwitchV.curSoftwarePowerSwitchRequest = 2;
+        } else if (outBits & 0x40) {
+            g_PowerSwitchV.curSoftwarePowerSwitchRequest = 3;
+        } else if (g_PowerSwitchV.curHardwarePowerSwitchRequest == 0) {
+            continue;
+        }
+        sceKernelWaitEventFlag(g_PowerSwitch.eventId, 0x80010000, 1, &outBits, NULL);
+        if (outBits & 0x80000000) {
+            break;
+        }
+        g_PowerSwitch.powerLockForUserShouldForceWait = 1;
+        sceKernelClearEventFlag(g_PowerSwitch.eventId, ~0x40000);
+        sceKernelSetEventFlag(g_PowerSwitch.eventId, 0x20000);
+        if (g_PowerSwitchV.curHardwarePowerSwitchRequest == 1 ||
+            g_PowerSwitchV.curSoftwarePowerSwitchRequest == 1) {
+            _scePowerSuspendOperation(0);
+        } else if (g_PowerSwitchV.curHardwarePowerSwitchRequest == 2 ||
+                   g_PowerSwitchV.curSoftwarePowerSwitchRequest == 2 ||
+                   g_PowerSwitchV.curSoftwarePowerSwitchRequest == 3) {
+            if (g_PowerSwitchV.curSoftwarePowerSwitchRequest == 3) {
+                _scePowerSuspendOperation(2);
+            } else {
+                _scePowerSuspendOperation(1);
+            }
+            g_PowerSwitchV.curHardwarePowerSwitchRequest = 0;
+            g_PowerSwitchV.curSoftwarePowerSwitchRequest = 0;
+            _scePowerNotifyCallback(0, 0, 0x40000);
+        }
+        sceKernelClearEventFlag(g_PowerSwitch.eventId, ~0x20000);
+        sceKernelSetEventFlag(g_PowerSwitch.eventId, 0x40000);
+        g_PowerSwitch.powerLockForUserShouldForceWait = 0;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/power", _scePowerOffThread);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1168,7 +1239,39 @@ s32 func_000016D8(u16 val) {
 }
 #endif
 
-#if FW_VERSION < 310
+#if FW_VERSION == 100
+void sceSuspendForKernel_B2C9640B(s32) __attribute__((noreturn));
+
+typedef struct {
+    s32 size;
+    u32 unk4[4];
+    void (*func)(s32);
+    u8 pad18[0x20];
+} ScePowerResumeInfo;
+
+typedef struct {
+    u8 scratchpad[0x4000];
+    u8 hwResetVector[0x1000];
+    s32 pllOutSelect;
+    s32 powerDownCounter;
+    ScePowerResumeInfo resumeInfo;
+} ScePowerResumeFull;
+
+void _scePowerResumePoint(ScePowerResumeInfo *arg) {
+    s32 i;
+    u8 *dst = g_Resume.resumeInfo;
+    u8 *src = (u8 *)arg;
+
+    for (i = 0; i < arg->size; i++) {
+        *dst++ = *src++;
+    }
+    ((ScePowerResumeFull *)&g_Resume)->resumeInfo.func = NULL;
+    arg->func(g_Resume.pllOutSelect);
+    memcpy((void *)0xBFC00000, g_Resume.hwResetVector, 0x1000);
+    g_PowerSwitch.resumeCount++;
+    sceSuspendForKernel_B2C9640B(1);
+}
+#elif FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/power", _scePowerResumePoint);
 #endif
 
@@ -1222,7 +1325,56 @@ s32 scePowerSetIdleCallback(u32 slot, u32 attr, u32 dueTime, s32 (*callback)(s32
 INCLUDE_ASM("nonmatchings/power", scePowerSetIdleCallback);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+static inline u32 powerGetGp(void) {
+    u32 gp;
+    __asm__ __volatile__("move %0, $gp" : "=r"(gp));
+    return gp;
+}
+
+static inline u32 powerSetGp(u32 gp) {
+    u32 old;
+    __asm__ __volatile__("move %0, $gp\n\tmove $gp, %1" : "=&r"(old) : "r"(gp));
+    return old;
+}
+
+s32 _scePowerVblankInterrupt(s32 subIntNm, void *arg) {
+    u32 curTime;
+    s32 isAc;
+    u32 oldGp;
+    s32 i;
+
+    curTime = sceKernelGetSystemTimeLow();
+    g_PowerIdle.curSystemTime = curTime;
+    isAc = sceSysconIsAcSupplied();
+    oldGp = powerGetGp();
+    for (i = 0; i < 8; i++) {
+        if (g_PowerIdle.idleTimerCb[i].callback != NULL) {
+            if (isAc && !(g_PowerIdle.idleTimerCb[i].attr & 0x100)) {
+                g_PowerIdle.idleTimerCb[i].baseTime = curTime;
+                g_PowerIdle.idleTimerCb[i].isResetted = 1;
+            }
+            if (g_PowerIdle.idleTimerCb[i].isResetted) {
+                g_PowerIdle.idleTimerCb[i].isResetted = 0;
+                if (g_PowerIdle.idleTimerCb[i].isDueTimeReached != 0) {
+                    g_PowerIdle.idleTimerCb[i].isDueTimeReached = 0;
+                    powerSetGp(g_PowerIdle.idleTimerCb[i].gp);
+                    ((void (*)(s32, s32, void *))g_PowerIdle.idleTimerCb[i].callback)(i, 0, g_PowerIdle.idleTimerCb[i].callbackArg);
+                }
+            } else if (g_PowerIdle.idleTimerCb[i].isDueTimeReached != 1) {
+                u32 elapsed = curTime - g_PowerIdle.idleTimerCb[i].baseTime;
+                if (elapsed >= g_PowerIdle.idleTimerCb[i].dueTime) {
+                    g_PowerIdle.idleTimerCb[i].isDueTimeReached = 1;
+                    powerSetGp(g_PowerIdle.idleTimerCb[i].gp);
+                    ((void (*)(s32, s32, void *))g_PowerIdle.idleTimerCb[i].callback)(i, elapsed, g_PowerIdle.idleTimerCb[i].callbackArg);
+                }
+            }
+        }
+    }
+    powerSetGp(oldGp);
+    return -1;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/power", _scePowerVblankInterrupt);
 #else
 INCLUDE_ASM("nonmatchings/power", func_00002C78);
