@@ -3684,7 +3684,32 @@ void func_00004A18(void) {
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+extern "C" void func_00004AE8(u32 idx, u8 ok) {
+    if (idx >= D_0000F168->dataCount) {
+        return;
+    }
+    if (D_0000F168 == 0 || D_0000F168->data == 0) {
+        return;
+    }
+    if (ok) {
+        VWStr str;
+        s32 unused[4];
+        if (D_0000F168->data[idx].outText != 0 && D_0000F144 != 0) {
+            func_000079F0(D_0000F144, &str);
+            func_00004F50(D_0000F168->data[idx].outText, str.buf, D_0000F168->data[idx].outTextLength);
+        }
+        D_0000F168->data[idx].result = 2;
+    } else {
+        if (D_0000F168->data[idx].outText != 0) {
+            D_0000F168->data[idx].outText[0] = 0;
+        }
+        D_0000F168->data[idx].result = 1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00004AE8);
+#endif
 
 void func_00004C04(s32 arg0, s32 arg1) {
     if (arg1 != 0) {

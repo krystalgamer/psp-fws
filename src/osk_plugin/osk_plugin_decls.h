@@ -1047,7 +1047,7 @@ s32 func_000048D8(void);
 #endif
 void func_00004998(void);
 void func_00004A18(void);
-void func_00004AE8(u32 i, s32 b);
+void func_00004AE8(u32 i, u8 b);
 void func_00004C04(s32 arg0, s32 arg1);
 s32 func_00004C20(void);
 void func_00004C24(s32 arg0, s32 arg1);
