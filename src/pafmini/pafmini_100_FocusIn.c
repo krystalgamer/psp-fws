@@ -1999,7 +1999,48 @@ void func_0008B6B0(s32 arg0, s32 arg1) {
     ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_0008B6D4);
+struct W_8B6D4 {
+    u8 pad0[0x208];
+    float alpha;
+    u8 pad20C[4];
+    vec4 color;
+};
+extern "C" s32 sce_paf_private_wcscmp(const u16 *, const u16 *);
+struct WStr_8B6D4 {
+    const u16 *p;
+    bool eq_impl(const u16 *o) const {
+        bool r = false;
+        if (*p == *o && sce_paf_private_wcscmp(p, o) == 0) {
+            r = true;
+        }
+        return r;
+    }
+    bool operator==(const u16 *o) const {
+        return eq_impl(o);
+    }
+};
+struct Ap_8B6D4 {
+    virtual void v0();
+    virtual void v4();
+    virtual s32 Render(W_8B6D4 *, const vec4 &);
+    u8 pad4[0x30];
+    WStr_8B6D4 name;
+};
+struct Obj_8B6D4 {
+    u8 pad0[4];
+    W_8B6D4 *widget;
+    u8 pad8[0x14];
+    Ap_8B6D4 *appear;
+};
+extern const u16 D_00106C98[];
+
+extern "C" void func_0008B6D4(Obj_8B6D4 *self) {
+    if (!(self->appear->name == D_00106C98) && self->widget != 0) {
+        vec4 c = self->widget->color;
+        c.w = c.w * self->widget->alpha;
+        self->appear->Render(self->widget, c);
+    }
+}
 
 void func_0008B798(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, u8 *, 0x20) != 0) {
