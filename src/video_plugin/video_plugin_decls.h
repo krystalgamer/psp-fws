@@ -2505,6 +2505,7 @@ extern s32 D_00040A98;
 extern M2C_UNK D_00040AA8;
 #if FW_VERSION == 100
 extern const paf::EventFunctionEntry D_00040E20[];
+extern const paf::EventFunctionEntry D_00045704[];
 #endif
 extern s32 D_00040E98;
 extern s32 D_00040EB8;
@@ -2619,12 +2620,14 @@ extern s32 D_00045A8C;
 extern s32 D_00045A90;
 extern s32 D_00045A94;
 extern s32 D_00045A98;
+extern s32 D_00045AA0;
 extern s32 D_00045AA4;
 extern s32 D_00045AA8;
 extern s32 D_00045AAC;
 extern void *D_00045AB0;
 extern s32 D_00045AB4;
 extern s32 D_00045AB8;
+extern s32 D_00045ABC;
 extern void *D_00045B00;
 extern s32 D_00045B04;
 extern s32 D_00045B40;
@@ -2691,6 +2694,7 @@ extern s32 func_00010074;
 extern M2C_UNK func_00012734;
 extern s32 func_000127BC;
 void func_00012CA0(s32 a0, void *a1);
+void func_00012D1C(s32 view);
 extern s32 func_00034D24;
 
 M2C_UNK D_00043894(...);

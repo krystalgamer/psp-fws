@@ -2346,7 +2346,26 @@ void func_00012CF4(void **arg0) {
     M2C_FIELD(*arg0, s32 (**)(void *, s32, s32), 0x6C)(arg0, 6, 3);
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00012D1C);
+void func_00012D1C(s32 view) {
+    D_00045AA0 = view;
+    paf::View *sys = (paf::View *) paf::View::Find("system_plugin");
+    if (sys != 0) {
+        ViViewHooks *hooks = (ViViewHooks *) sys->GetInterface(1);
+        if (hooks != 0) {
+            hooks->unk1C((paf::View *) D_00045AA0);
+            hooks->unk20((paf::View *) D_00045AA0);
+        }
+    }
+    ((paf::View *) D_00045AA0)->SetEventHandler(D_00045704);
+    D_00045AA4 = func_00011DE8(D_00045AA0);
+    D_00045AA8 = func_00034170(D_00045AA0);
+    D_00045AAC = func_000118EC(D_00045AA0);
+    D_00045AB0 = (void *) func_00034D98(D_00045AA0);
+    D_00045AB4 = func_00034610(D_00045AA0);
+    D_00045AB8 = func_0000A424(D_00045AA0);
+    D_00045ABC = func_00034BB8(D_00045AA0);
+    func_000168BC(D_00045AA0);
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00012E14);
 

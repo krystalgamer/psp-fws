@@ -25,7 +25,7 @@ s32 func_00029C38(s32 arg0, s32 arg1, s32 arg2) {
     return var_a4;
 }
 
-void func_00029C78(s32 arg0) {
+void func_00029C78(void) {
     M2C_VFIELD(&D_00062D54, s32, 0) = 0;
     M2C_VFIELD(&D_00062D54, s32, 0x18) = 0;
     M2C_VFIELD(&D_00062D54, s32, 4) = 0;
