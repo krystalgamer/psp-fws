@@ -59,6 +59,8 @@ segments:
       - [0x5BC, c, common_gui_0004C8]
       - [0x64C, c, common_gui_0005CC]
       - [0x16CC, c, common_gui_00164C]
+      - [0x3200, c, common_gui_100_SetMusic]
+      - [0x32B4, c, common_gui_100_SetTexture]
       - [0x3840, c, common_gui_0037C0]
       - [0x3888, c, common_gui_003808]
       - [0x3930, c, common_gui_0038B0]
@@ -86,6 +88,7 @@ segments:
       - [0x5DB4, .rodata, common_gui_0004C8]
       - [0x5DD8, .rodata, common_gui_0005CC]
       - [0x5E68, .rodata, common_gui_00164C]
+      - [0x5F54, .rodata, common_gui_100_SetTexture]
       - [0x5FAC, .rodata, common_gui_0008C8]
       - [0x60C4, .rodata, common_gui_0016E8]
   - name: common_gui_seg1
