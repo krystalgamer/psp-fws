@@ -166,7 +166,11 @@ public:
 };
 }
 namespace paf {
-class PhMenuList : public PhWidget {
+class PhList : public PhWidget {
+public:
+    int GetShowState(int);
+};
+class PhMenuList : public PhList {
 public:
     int SetSelected(int);
     static const char *WidgetType();
