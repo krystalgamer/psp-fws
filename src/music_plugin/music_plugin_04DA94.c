@@ -87,7 +87,30 @@ extern "C" s32 func_0004DD94(int self_, int out_, int err_) {
 INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004DD94);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0004DE70(u8 *self, u16 *out, s32 *err) {
+    if (func_0004CFF8((s32) (self + 0x14)) == 0) {
+        *err = 0x1005;
+        return 0;
+    }
+    if (*(s32 *) (self + 0x418C) < 0) {
+        if (func_0004E628((s32) self, (s32) err) == 0) {
+            return 0;
+        }
+    }
+    if (func_0004BD18((s32) (self + 0x40B4), *(s32 *) (self + 0x418C), (s32) err) == 0) {
+        if (*err == 0x1008) {
+            *err = 0x1006;
+        }
+        return 0;
+    }
+    *out = func_0004178C(*(u32 *) func_0004BD10((s32) (self + 0x40B4)));
+    *err = 0x1000;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004DE70);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004DF4C);
 
