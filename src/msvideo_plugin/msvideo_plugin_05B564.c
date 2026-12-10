@@ -6230,7 +6230,44 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0006ED30);
 #if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005CB34);
 
+#if FW_VERSION == 100
+struct Blk5CC0C {
+    u32 count;
+    u32 f4;
+    u32 stride;
+    Blk5CC0C *next;
+    u32 *data;
+};
+
+extern "C" s32 func_0005CC0C(Blk5CC0C *blk, u32 key, u32 col, u32 *outIdx) {
+    u32 base = 0;
+    if (blk == 0) {
+        return 0x5001;
+    }
+    if (blk->count == 0) {
+        return 0x5001;
+    }
+    while (blk != 0) {
+        u32 *p = blk->data;
+        u32 n = blk->count;
+        for (u32 i = 0; i < n; i++) {
+            if (key < p[i * blk->stride + col]) {
+                if (base == 0 && i == 0) {
+                    return 0x5001;
+                }
+                *outIdx = base + i - 1;
+                return 0;
+            }
+        }
+        base += n;
+        blk = blk->next;
+    }
+    *outIdx = base - 1;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005CC0C);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005CCA4);
 
