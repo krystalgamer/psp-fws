@@ -2998,7 +2998,31 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F5BC);
 #endif
 
 #if FW_VERSION < 151
+#if FW_VERSION == 100
+struct FontInfo_9F5E8 {
+    u32 w[0xA8 / 4];
+};
+struct FontLib_9F5E8 {
+    u8 pad00[0x44];
+    FontInfo_9F5E8 *fonts;
+};
+
+extern "C" s32 func_0009F5E8(FontLib_9F5E8 *lib, FontInfo_9F5E8 *out, s32 idx) {
+    s32 err;
+    if (lib == 0) return (s32) 0x80460002;
+    if (out == 0) return (s32) 0x80460003;
+    if (idx < 0) return (s32) 0x80460003;
+    if (__builtin_expect(idx >= func_0009EE28((u8 *) lib, &err), 1)) {
+        if (err != 0) return err;
+        return (s32) 0x80460003;
+    }
+    if (err != 0) return err;
+    *out = lib->fonts[idx];
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F5E8);
+#endif
 #endif
 
 #if FW_VERSION < 201

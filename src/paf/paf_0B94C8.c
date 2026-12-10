@@ -101,7 +101,31 @@ extern "C" int func_000BA070(void *a, void *b, int *out) {
     else if (!b) *out = 0x80460003;
     return 0;
 }
+#if FW_VERSION == 100
+struct FontInfo_BA09C {
+    u32 w[0xA8 / 4];
+};
+struct FontLib_BA09C {
+    u8 pad00[0x44];
+    FontInfo_BA09C *fonts;
+};
+
+extern "C" s32 func_000BA09C(FontLib_BA09C *lib, FontInfo_BA09C *out, s32 idx) {
+    s32 err;
+    if (lib == 0) return (s32) 0x80460002;
+    if (out == 0) return (s32) 0x80460003;
+    if (idx < 0) return (s32) 0x80460003;
+    if (__builtin_expect(idx >= func_000B98DC((u8 *) lib, &err), 1)) {
+        if (err != 0) return err;
+        return (s32) 0x80460003;
+    }
+    if (err != 0) return err;
+    *out = lib->fonts[idx];
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA09C);
+#endif
 #if FW_VERSION == 100
 extern "C" s32 func_000BAF70(void *, s32, s32, void *, void *, s32, u32 *);
 
