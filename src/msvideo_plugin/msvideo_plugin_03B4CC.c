@@ -926,7 +926,70 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003DD8C);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+struct List3FF80;
+struct Node3FF80;
+extern "C" s32 func_00049140(void *, u32, s32, u32, void *);
+extern "C" s32 func_0003E728(void *, u32, void *);
+extern "C" s32 func_0003FF80(List3FF80 *, Node3FF80 *);
+extern "C" void func_0003A1CC(s32, u32);
+
+extern "C" s32 func_0003E0FC(s32 arg0, s32 rem_, s32 *ctx) {
+    u32 rem = (u32) rem_;
+    u32 *box = 0;
+    while (rem >= 8) {
+        u32 sz = (u32) func_000590D0(ctx);
+        if (sz < 8) {
+            func_0004912C(0x736D666D, 1, ctx);
+            return 0;
+        }
+        u32 tag = (u32) func_000590D0(ctx);
+        if (rem < sz) {
+            func_0004912C((s32) tag, 1, ctx);
+            sz = rem;
+        }
+        u32 endPos = (u32) func_000189C8(ctx[0]) + sz - 8;
+        switch (tag) {
+        case 0x6D6F6F66:
+            if (func_00049140(&box, 0x6D6F6F66, 0x22C, endPos, ctx) != 0x5001) {
+                box[0] = sz;
+                box[1] = tag;
+                if (func_0003E728(box, sz - 8, ctx) == 0x5001) {
+                    return 0x5001;
+                }
+                func_0003FF80((List3FF80 *) arg0, (Node3FF80 *) box);
+                box = 0;
+            }
+            break;
+        case 0x66747970:
+        case 0x66726565:
+        case 0x6D646174:
+        case 0x6D6F6F76:
+            func_0003A1CC(ctx[0], endPos);
+            break;
+        case 0x736B6970:
+        default:
+            func_0004912C(0x736D666D, 4, ctx);
+            func_0003A1CC(ctx[0], endPos);
+            break;
+        }
+        if (ctx[1] & 0xE0000000) {
+            return 0x5001;
+        }
+        if ((u32) func_000189C8(ctx[0]) < endPos) {
+            func_0004912C((s32) tag, 1, ctx);
+            func_0003A1CC(ctx[0], endPos);
+        }
+        rem -= sz;
+    }
+    if (rem != 0) {
+        func_0004912C(0x736D666D, 1, ctx);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003E0FC);
+#endif
 #endif
 
 #if FW_VERSION < 201
