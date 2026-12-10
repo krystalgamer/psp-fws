@@ -209,7 +209,46 @@ extern "C" s32 func_00041C90(void *self, Arg_41C90 *a1, s32 a2, s32 a3, s32 a4, 
 
 INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00041D40);
 
-INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00041ED0);
+struct Bmp_565E8;
+struct Info_565E8;
+struct MemStream_5765C;
+
+extern "C" {
+s32 func_000575B0(void *, void *, u32);
+s32 func_0005765C(MemStream_5765C *, s32, s32);
+s32 func_000565E8(void *, Bmp_565E8 *, void *, void *, Info_565E8 *, s32, s32);
+}
+
+struct MemStream_41ED0 {
+    void *cur;
+    u32 size;
+    u32 pos;
+};
+
+struct BmpReader_41ED0 {
+    u8 err;
+    u8 pad[0x8F];
+    BmpReader_41ED0(void *ms, void *rd, void *sk) { func_000580D8((Unk_func_000580D8_0 *)this, (s32)ms, (s32)rd, (s32)sk); }
+    ~BmpReader_41ED0() { func_00058420((Unk_func_00058420_0 *)this); }
+};
+
+extern "C" s32 func_00041ED0(void *self, void *surf, void *clut, Info_565E8 *info, void *buf, u32 size, s32 cb, s32 cbArg) {
+    if (buf == 0 || size == 0 || surf == 0 || info == 0) {
+        return 0;
+    }
+    MemStream_41ED0 ms;
+    ms.cur = buf;
+    ms.size = size;
+    ms.pos = 0;
+    BmpReader_41ED0 obj(&ms, (void *)func_000575B0, (void *)func_0005765C);
+    if (obj.err != 0) {
+        return 0;
+    }
+    if (func_000565E8(self, (Bmp_565E8 *)&obj, surf, clut, info, cb, cbArg) == 0) {
+        return 0;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00041FE0);
 
