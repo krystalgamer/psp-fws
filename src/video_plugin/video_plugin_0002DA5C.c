@@ -599,7 +599,89 @@ s32 func_0002EBC0(void *arg0, s32 *arg1) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002EBD0);
 
+#if FW_VERSION == 100
+struct StreamInfo_2EC84 {
+    u32 f0;
+    s32 type;
+    u8 f8;
+    u8 f9[2];
+    u8 fb;
+    u8 fc;
+    u8 fd;
+    u8 fe;
+    u8 padf;
+    u8 *extra;
+};
+
+extern "C" s32 func_0002EBD0(void *, s32 *);
+
+extern "C" s32 func_0002EC84(u8 **obj, s32 idx, StreamInfo_2EC84 *out) {
+    u8 *base = obj[0];
+    if (idx < 0 || idx >= (s32)obj[1]) {
+        return 6;
+    }
+    u8 *p = base + 0x12;
+    for (s32 i = 0; i < idx; i++) {
+        p = (u8 *)(func_0002F2E0((s32)(p + 2)) + (u32)p + 6);
+    }
+    func_0002E0F4((s32 *)out, (void *)p);
+    s32 type;
+    if (func_0002EBD0(out, &type) != 0) {
+        return 6;
+    }
+    out->type = type;
+    switch (type) {
+        case 0x1B: {
+            u8 *q = p + 6;
+            out->f8 = p[6] >> 4;
+            out->f9[0] = p[6] & 0xF;
+            out->f9[1] = q[1] >> 4;
+            out->fb = q[1] & 1;
+            out->fe = p[0xD];
+            if (out->fe == 0) {
+                out->extra = 0;
+            } else {
+                out->extra = p + 0xE;
+            }
+            return 0;
+        }
+        case 0x10:
+        case 0xA0: {
+            u8 *q = p + 6;
+            out->f8 = p[6] >> 4;
+            sce_paf_private_memcpy(out->f9, p + 8, 2);
+            out->fb = q[4];
+            out->fc = q[5] >> 4;
+            out->fd = q[5] & 0xF;
+            out->fe = p[0xD];
+            if (out->fe == 0) {
+                out->extra = 0;
+            } else {
+                out->extra = p + 0xE;
+            }
+            return 0;
+        }
+        case 0xB1: {
+            u8 *q = p + 6;
+            out->f8 = p[6] >> 4;
+            sce_paf_private_memcpy(out->f9, p + 8, 2);
+            out->fb = q[5] >> 4;
+            out->fc = q[5] & 1;
+            out->fe = p[0xD];
+            if (out->fe == 0) {
+                out->extra = 0;
+            } else {
+                out->extra = p + 0xE;
+            }
+            return 0;
+        }
+        default:
+            return 6;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002EC84);
+#endif
 
 s32 func_0002EE38(s32 *arg0, s32 *arg1) {
     s32 p = *arg0;
