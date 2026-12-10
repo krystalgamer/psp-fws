@@ -2801,7 +2801,27 @@ void PhListHide(PhListPage *pg, bool anim, vec4 pos) {
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CC30);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void PhListShow(PhListPage *pg, bool anim) {
+    float t = 0.0f;
+    if (anim) {
+        paf::PhXmList *list = pg->list;
+        s32 idx = M2C_FIELD(list, s32 *, 0x330) != 0 ? M2C_FIELD(list, s32 *, 0x33C) : -1;
+        vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
+        pg->list->IconMove(idx, v, 200.0f, 0.0f, false);
+        t = 200.0f;
+    }
+    pg->list->SetLabelAlpha(1.0f, 200.0f, t);
+    pg->list->SetOtherItemAlpha(0.5f, 200.0f, t);
+    if (pg->holder != 0) {
+        func_0000CAA8(pg->holder, 1);
+    }
+    func_00010BC8(0xA);
+    if (pg->menu != 0) {
+        vsh::OptionMenu::Show();
+    }
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CD38);
 #endif
 
