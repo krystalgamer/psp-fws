@@ -2437,7 +2437,7 @@ s32 func_000146CC(s32 arg0);
 s32 func_000147C0(s32 arg0);
 s32 func_000147F4(s32 a, s32 b, s32 c, s32 d);
 M2C_UNK func_000149A0(...);
-s32 func_00014A00(void);
+s32 func_00014A00(const char *path);
 s32 func_00014AA4(s32, s32, s32, s32, s32, s32);
 s32 func_00014BA4(void);
 s32 func_00014BE0(const char *name, u16 mode);

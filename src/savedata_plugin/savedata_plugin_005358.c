@@ -289,5 +289,25 @@ void func_00006048(void *arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000060B4);
+extern "C" const float D_00021F98;
+extern "C" void func_000061EC(paf::PhWidget *w, paf::PhTimer *t, int id, void *o);
+extern "C" void func_0000E364(paf::PhWidget *w, paf::PhTimer *t, int id, void *o);
+void func_000060B4(s32 a0, s32 a1, s32 a2, s32 a3) {
+    paf::PhWidget *w = (paf::PhWidget *) a0;
+    void *ctx = (void *) a3;
+    void *o = M2C_FIELD(ctx, void **, 0x38);
+    s32 idx = M2C_FIELD(o, paf::PhXmList **, 0x38)->GetFocus();
+    if (M2C_FIELD(ctx, s32 *, 0x54) == idx) return;
+    w->KillTimerCB(0xCC);
+    if (M2C_FIELD(o, u8 *, 0x51) != 0) return;
+    if (func_0000BC04(M2C_FIELD(o, void **, 0x18)) != 0) return;
+    M2C_FIELD(ctx, s32 *, 0x54) = idx;
+    func_000040D0(M2C_FIELD(ctx, void **, 0x58));
+    func_0000328C(M2C_FIELD(ctx, Class_00022578 **, 0x58), (s32) func_0000A958(M2C_FIELD(o, SuTable10 **, 0x28), idx), idx);
+    float t = D_00021F98;
+    w->SetInterval(0x78, t, func_000061EC, ctx);
+    func_0000CC00(M2C_FIELD(ctx, void **, 0x50), o, func_0000A958(M2C_FIELD(o, SuTable10 **, 0x28), idx), idx);
+    w->SetInterval(0x65, t, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000CFC4, M2C_FIELD(ctx, void **, 0x50));
+    w->SetInterval(0xCC, t, func_0000E364, o);
+}
 #endif

@@ -40,7 +40,37 @@ void func_000028C8(paf::PhWidget *w) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_000023EC);
+extern "C" char D_00021B70[], D_00021B80[], D_00021B8C[];
+extern "C" void func_00004670(paf::PhWidget *w, void *o, s32 x);
+extern "C" void func_000023EC(paf::PhWidget *w, paf::PhEvent *ev) {
+    void **host;
+    if ((M2C_FIELD(ev, u32 *, 8) >> 8) & 0x80) return;
+    s32 item = M2C_FIELD(ev, s32 *, 0xC);
+    paf::PhMenuList *list = (w != NULL && w->vIsInherit(paf::PhMenuList::WidgetType())) ? (paf::PhMenuList *) w : NULL;
+    if (list->GetShowState((item << 16) | 0xC8) == 1) return;
+    host = M2C_FIELD(D_00022EE0, void ***, 0x1C);
+    paf::PhWidget *page = (paf::PhWidget *) ((paf::View *) (M2C_FIELD(*host, void *(**)(void **), 0x24)(host)))->PageRoot(D_00021B70);
+    if (__builtin_expect(page == 0, 1)) return;
+    func_00004670(page, D_00022EE0, 2);
+    paf::PhXmList *xl = M2C_FIELD(D_00022EE0, paf::PhXmList **, 0x38);
+    xl->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
+    func_00001E10(0);
+    func_00011208(M2C_FIELD(D_00022EE0, s32 *, 0x1C));
+    switch (item) {
+    case 0:
+        host = M2C_FIELD(D_00022EE0, void ***, 0x1C);
+        M2C_FIELD(*host, void (**)(void **, const char *, s32), 0x54)(host, D_00021B8C, 0);
+        break;
+    case 1:
+        host = M2C_FIELD(D_00022EE0, void ***, 0x1C);
+        M2C_FIELD(*host, void (**)(void **, const char *, s32), 0x54)(host, D_00021B8C, 1);
+        break;
+    case 2:
+        host = M2C_FIELD(D_00022EE0, void ***, 0x1C);
+        M2C_FIELD(*host, void (**)(void **, const char *, s32), 0x54)(host, D_00021B80, 0);
+        break;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002554);
 
@@ -56,9 +86,51 @@ void func_00002C00(s32 arg0, void *arg1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002C38);
+struct Sd2C38_58 { u8 pad[0x1C]; s32 gui; };
+struct Sd2C38_20 { u8 pad[0x58]; Sd2C38_58 *unk58; };
+struct Sd2C38 { u8 pad0[0x20]; Sd2C38_20 *unk20; u8 pad24[0x14]; paf::PhXmList *unk38; };
+extern "C" void sceVshCommonGui_5D36BCE6(s32 gui, float time, float delay);
+extern "C" void func_00002C38(paf::PhWidget *w) {
+    func_00010104(2, 1);
+    func_00001E10(0);
+    Sd2C38 *o = (Sd2C38 *) D_00022EE0;
+    o->unk38->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
+    o->unk38->InfoEnter(200.0f, 0.0f);
+    paf::PhXmList *l = o->unk38;
+    l->IconMove(l->GetFocus(), vec4(-97.0f, 83.0f, 0.0f, 1.0f), 200.0f, 0.0f, true);
+    sceVshCommonGui_5D36BCE6(o->unk20->unk58->gui, 200.0f, 0.0f);
+    func_00004D70(w, o);
+    func_00004C98(w, o);
+}
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002D74);
+extern "C" const char D_0002099C[20];
+extern "C" const char D_000209B0[16];
+extern "C" void func_000040B0(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o);
+void func_00002D74(s32 a0) {
+    void *o = (void *) a0;
+    void **host;
+    func_00010104(2, 0);
+    host = M2C_FIELD(o, void ***, 0x1C);
+    M2C_FIELD(*host, void (**)(void **), 0x1C)(host);
+    func_000111EC(M2C_FIELD(o, s32 *, 0x1C));
+    host = M2C_FIELD(o, void ***, 0x1C);
+    M2C_FIELD(*host, void (**)(void **, const char *), 0x44)(host, D_0002099C);
+    M2C_FIELD(o, paf::PhXmList **, 0x38)->ShowItems(200.0f, 0.0f);
+    M2C_FIELD(o, paf::PhXmList **, 0x38)->InfoExit(200.0f, 0.0f);
+    paf::PhXmList *l = M2C_FIELD(o, paf::PhXmList **, 0x38);
+    l->IconMove(l->GetFocus(), vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f, false);
+    host = M2C_FIELD(o, void ***, 0x1C);
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) (M2C_FIELD(*host, void *(**)(void **), 0x24)(host)))->PageRoot(D_000209B0);
+    if (__builtin_expect(w != 0, 0)) {
+        w->KillTimerCB(0xD3);
+        w->KillTimerCB(0xC8);
+        w->SetInterval(0xD3, 16.0f, func_000040B0, o);
+    }
+    func_00001E10(1);
+}
+
+extern "C" const char D_0002099C[20] = "page_context_menu";
+extern "C" const char D_000209B0[16] = "page_listdata";
 
 extern const char D_000209C0[12];
 
@@ -358,7 +430,39 @@ Class_00021E38::Class_00021E38(s32 arg1) : Class_000226A0(arg1) {
 Class_00021E38::~Class_00021E38() {
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00003F78);
+struct SdHost3F78 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
+    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
+    virtual paf::View *GetView();
+};
+struct SdItem3F78 { u8 pad0[0x10]; s32 id; u8 pad14[8]; void *sub; u8 pad20[4]; paf::SurfaceRCPtr<paf::Surface> tex; };
+extern "C" void func_0000EAD0(paf::View *view, paf::PhWidget *widget, s32 idx, paf::SurfaceRCPtr<paf::Surface> &tex);
+extern "C" s32 func_00003F78(void *o, SdItem3F78 *item) {
+    if (M2C_FIELD(o, u8 *, 0x51) != 0) return 0;
+    void **list = M2C_FIELD(o, void ***, 0x38);
+    paf::View *view = M2C_FIELD(o, SdHost3F78 **, 0x1C)->GetView();
+    void *sub = item->sub;
+    if (M2C_FIELD(sub, s32 *, 0x10) == 2) {
+        func_0000E6A0((s32) view, list, item->id);
+        {
+            paf::SurfaceRCPtr<paf::Surface> t(0);
+            func_00005A64(&item->tex, (M2C_UNK) t.ptr);
+        }
+    } else if (M2C_FIELD(o, u8 *, 0x50) != 0 && M2C_FIELD(sub, u8 *, 0xA30) != 0 && M2C_FIELD(o, u8 *, 0x50) < M2C_FIELD(sub, u8 *, 0xA30)) {
+        func_0000E8B8((s32) view, list, item->id);
+        {
+            paf::SurfaceRCPtr<paf::Surface> t(0);
+            func_00005A64(&item->tex, (M2C_UNK) t.ptr);
+        }
+    } else {
+        func_0000EAD0(view, (paf::PhWidget *) list, item->id, item->tex);
+        {
+            paf::SurfaceRCPtr<paf::Surface> t(0);
+            func_00005A64(&item->tex, (M2C_UNK) t.ptr);
+        }
+    }
+    return 1;
+}
 
 extern "C" void func_00004158(paf::PhWidget *w, void *o);
 

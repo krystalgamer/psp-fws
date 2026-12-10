@@ -541,7 +541,45 @@ void func_00000B14(void *arg0) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_000008EC(s32 a, void *b) {
+    u8 *o = (u8 *) a;
+    u8 *out = (u8 *) b;
+    if (o == 0) return -1;
+    if (M2C_FIELD(o, s32 *, 0x30) < 6) {
+        s32 err = func_00013D7C((const char *) (o + 0x64));
+        if (err < 0) return err;
+    }
+    if (M2C_FIELD(o, s32 *, 0x30) == 2 || M2C_FIELD(o, s32 *, 0x30) == 0) {
+        SuMem_00000464 s;
+        s32 r = func_00009A44(o + 0x3C, (s32) (o + 0x4C), (VStr *) &s);
+        if (r < 0) return r;
+        if (func_0000998C((s32) s.unk0) == 0) return 0x80102101;
+        r = func_00013970(s.unk0, (const char *) (o + 0x64));
+        if (r <= 0) {
+            if (r == -1) return 0x80103008;
+            return 0x80102005;
+        }
+        if (func_00013A48((s32) s.unk0) <= 0) return 0x80102006;
+    }
+    if ((M2C_FIELD(o, s32 *, 0x30) & 1) && M2C_FIELD(o, s32 *, 0x30) < 6) goto get_flag;
+check:
+    if ((M2C_FIELD(o, s32 *, 0x30) & 1) && M2C_FIELD(o, s32 *, 0x30) < 6) {
+        if (M2C_FIELD(o, s32 *, 0x30) == 3) {
+            void *p = M2C_FIELD(o, void **, 0x5C4);
+            if (p != 0 && M2C_FIELD(p, s32 *, 0xC) != 0) return 0x80103008;
+        }
+        if (M2C_FIELD(o, s32 *, 0x590) != 0) return 0x80103008;
+        if (M2C_FIELD(o, s32 *, 0x5A0) != 0) return 0x80103008;
+        if (M2C_FIELD(o, s32 *, 0x5B0) != 0) return 0x80103008;
+        if (M2C_FIELD(o, s32 *, 0x5C0) != 0) return 0x80103008;
+    }
+    return 0;
+get_flag:
+    *out = func_00006B04((s32) o);
+    goto check;
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility", func_000008EC);
 #endif
 

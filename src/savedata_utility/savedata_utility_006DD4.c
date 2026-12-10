@@ -658,7 +658,44 @@ void func_00005E74(void *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+extern "C" s32 func_00014940(s32 fd, void *key, s32 a, s32 b, s32 c, s32 d);
+extern "C" s32 func_00005E90(s32 a, s32 fd, s32 c, s32 d, s32 e) {
+    u8 *o = (u8 *) a;
+    s32 r;
+    s32 ret;
+    ret = func_00014940(fd, o + 0x64, M2C_FIELD(o, s32 *, 0x74), M2C_FIELD(o, s32 *, 0x78), d, e);
+    if (ret < 0) return ret;
+    M2C_FIELD(o, s32 *, 0x7C) = ret;
+    M2C_FIELD(o, s32 *, 0x34) = func_0001492C((void *) fd);
+    func_000186CC(fd, o + 0x80);
+    r = func_0001B948(c, o + 0x584, 0);
+    if (r <= 0) {
+        if (r != (s32) 0x80010002 && r != (s32) 0x8008400D) {
+            if (r < 0) return r;
+        }
+    }
+    r = func_0001B948(c, o + 0x594, 1);
+    if (r <= 0) {
+        if (r != (s32) 0x80010002 && r != (s32) 0x8008400D) {
+            if (r < 0) return r;
+        }
+    }
+    r = func_0001B948(c, o + 0x5A4, 2);
+    if (r <= 0) {
+        if (r != (s32) 0x80010002 && r != (s32) 0x8008400D) {
+            if (r < 0) return r;
+        }
+    }
+    r = func_0001B948(c, o + 0x5B4, 3);
+    if (r <= 0) {
+        if (r != (s32) 0x80010002 && r != (s32) 0x8008400D) {
+            if (r < 0) return r;
+        }
+    }
+    return 0;
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00005E90);
 #endif
 

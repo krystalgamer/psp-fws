@@ -862,7 +862,48 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000CDC);
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021DFC);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION == 100
+namespace vsh {
+void BusyIcon_Inc();
+}
+extern "C" void sceVshCommonGui_01B60A5C(s32 gui, float time, float delay);
+extern "C" s32 func_00000ED0(s32 a0_, s32 a1);
+extern "C" void func_00000F54(s32 a, void *self, s32 job, s32 flag);
+void func_00000B18(void *o, s32 err) {
+    void **host;
+    paf::PhWidget *page;
+    s32 job;
+    if (o != 0) {
+    host = M2C_FIELD(o, void ***, 0x1C);
+    page = (paf::PhWidget *) ((paf::View *) (M2C_FIELD(*host, void *(**)(void **), 0x24)(host)))->PageRoot((const char *) &D_0002197C);
+    if (page != 0) {
+    switch (err) {
+    case 0x80101001:
+    case 0x80101003:
+        if (M2C_FIELD(o, bool *, 0x52) == 0) {
+            func_00004670(page, o, 1);
+            func_00005E68(M2C_FIELD(o, void **, 0x20), M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x334));
+        }
+        func_00001258(o, 0x80101001);
+        break;
+    case 0x80101004:
+        M2C_FIELD(o, bool *, 0x52) = 0;
+        func_00003234(M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x58), (s32) page);
+        func_00004950(o);
+        sceVshCommonGui_01B60A5C(M2C_FIELD(M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x58), s32 *, 0x1C), 200.0f, 0.0f);
+        vsh::BusyIcon_Inc();
+        {
+            void *jm = M2C_FIELD(o, void **, 0x18);
+            job = Job_Start(0, (M2C_UNK *) func_00000ED0, D_00022EE0, -1, -1, (M2C_UNK *) func_00000F54);
+            func_0000E500(jm, job);
+        }
+        func_0000E554(M2C_FIELD(o, void **, 0x18), job, 2);
+        break;
+    }
+    }
+    }
+}
+#elif FW_VERSION < 103
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000B18);
 #endif
 
@@ -870,9 +911,60 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000B18);
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021ABC);
 #endif
 
+#if FW_VERSION == 100
+struct SdHost0F20 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
+    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
+    virtual paf::View *GetView();
+};
+void func_00000F20(s32 a0) {
+    void *o = (void *) a0;
+    paf::PhWidget *w = (paf::PhWidget *) M2C_FIELD(o, SdHost0F20 **, 0x1C)->GetView()->PageRoot((const char *) &D_0002197C);
+    if (w == 0) return;
+    w = (paf::PhWidget *) M2C_FIELD(o, SdHost0F20 **, 0x1C)->GetView()->PageRoot((const char *) &D_0002197C);
+    if (w == 0) return;
+    func_00004670(w, o, 1);
+    func_00005E68(M2C_FIELD(o, void **, 0x20), 0);
+    func_0000D214(M2C_FIELD(o, s32 *, 0x28));
+    func_00009EC0(M2C_FIELD(o, s32 *, 0x28));
+    if (__builtin_expect(M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x58) != 0, 1)) {
+        func_000040D0(M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x58));
+    }
+    func_00003234(M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x58), (s32) w);
+    func_00004950(o);
+    sceVshCommonGui_01B60A5C(M2C_FIELD(M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x58), s32 *, 0x1C), 200.0f, 0.0f);
+    void *jm = M2C_FIELD(o, void **, 0x18);
+    func_0000E500(jm, Job_Start(0, (M2C_UNK *) func_00000ED0, o, -1, -1, (M2C_UNK *) func_00000F54));
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000F20);
+#endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+struct SdHost0DC0 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
+    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
+    virtual void v28();
+    virtual paf::View *GetModuleView();
+};
+struct SdIface0DC0 { void *fn[9]; vec4 (*GetPos)(s32 which); };
+extern "C" s32 func_00000DC0(paf::PhXmList *l, float t) {
+    paf::View *v;
+    SdIface0DC0 *iface;
+    v = M2C_FIELD(D_00022EE0, SdHost0DC0 **, 0x1C)->GetModuleView();
+    if (v == 0) goto fail;
+    iface = (SdIface0DC0 *) v->GetInterface(1);
+    if (iface == 0) goto fail;
+    l->SetPos(iface->GetPos(5));
+    l->SetAnim(0x1000001, t, 0.0f, 4, iface->GetPos(4));
+    l->FocusIn(0.0f);
+    l->SetFocus(0, false);
+    l->BlinkStart(0.0f);
+    return 1;
+fail:
+    return 0;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000DC0);
 #endif
 
@@ -1022,7 +1114,6 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001964);
 
 #if FW_VERSION == 100
 extern const float D_000208A4;
-extern "C" void func_00000DC0(void *list, float f);
 
 extern "C" void func_00001B90(paf::PhWidget *w) {
     struct Unk_D_00022EE0 *o = D_00022EE0;
@@ -1037,7 +1128,7 @@ extern "C" void func_00001B90(paf::PhWidget *w) {
     y->KillTimerCB(0x1000003);
     paf::PhXmList *z = M2C_FIELD(o, paf::PhXmList **, 0x38);
     z->ShowFade(D_000208A4, 1, 0);
-    func_00000DC0(M2C_FIELD(o, void **, 0x38), 0.0f);
+    func_00000DC0(M2C_FIELD(o, paf::PhXmList **, 0x38), 0.0f);
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_000208A4);
@@ -1045,7 +1136,41 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_000208A4);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001B90);
 #endif
 
+#if FW_VERSION == 100
+struct SdView1C50 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
+    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
+    virtual paf::View *GetView();
+};
+struct Sd1C50 { u8 pad0[0x1C]; SdView1C50 *unk1C; void *unk20; u8 pad24[4]; void *unk28; u8 pad2C[0xC]; paf::PhWidget *unk38; };
+struct SdItem1C50 { u8 pad0[0xC]; s32 id; };
+extern "C" char D_00021A60[], D_00021A70[], D_00021A80[];
+extern "C" s32 func_00012868(void *list, s32 id, void *tbl);
+
+extern "C" void func_00001C50(void *arg0, SdItem1C50 *item) {
+    Sd1C50 *o = (Sd1C50 *) D_00022EE0;
+    if (func_00009FAC(o->unk28) <= 0) return;
+    if (item->id == -1) return;
+    o->unk38->SetStyle((item->id << 16) | 1, 0x19, 0);
+    {
+        paf::PhWidget *l = o->unk38;
+        l->SetTexture(o->unk1C->GetView()->GetTexture(D_00021A60), (item->id << 16) | 1);
+    }
+    o->unk38->SetStyle((item->id << 16) | 7, 0x19, 0);
+    {
+        paf::PhWidget *l = o->unk38;
+        l->SetTexture(o->unk1C->GetView()->GetTexture(D_00021A70), (item->id << 16) | 7);
+    }
+    o->unk38->SetStyle((item->id << 16) | 0xE, 0x19, 0);
+    {
+        paf::PhWidget *l = o->unk38;
+        l->SetTexture(o->unk1C->GetView()->GetTexture(D_00021A80), (item->id << 16) | 0xE);
+    }
+    func_00012868(o->unk20, item->id, ((Sd1C50 *) D_00022EE0)->unk28);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001C50);
+#endif
 
 #if FW_VERSION < 282
 void func_00001A74(void) {

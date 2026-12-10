@@ -166,7 +166,11 @@ public:
 };
 }
 namespace paf {
-class PhMenuList : public PhWidget {
+class PhList : public PhWidget {
+public:
+    int GetShowState(int);
+};
+class PhMenuList : public PhList {
 public:
     int SetSelected(int);
     static const char *WidgetType();
@@ -201,6 +205,17 @@ public:
     void BlinkStart(float);
     void BlinkEnd(float);
     void ShowItems(float, float);
+    void InfoEnter(float time, float delay);
+    void FocusIn(float time);
+    void InfoExit(float time, float delay);
+    void IconMove(int item, const vec4 &pos, float time, float delay, bool flag);
+    /* the focused item, -1 when the list is empty */
+    s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
+
+    u8 unk004[0x330 - sizeof(paf::PhWidget)];
+    s32 unk330;
+    u8 unk334[8];
+    s32 unk33C;
 };
 }
 extern "C++" {
@@ -2521,11 +2536,11 @@ s32 func_00000A58(struct Unk_func_00000A58_0 *arg0);
 void func_00000A60(s32 arg0);
 #endif
 s32 func_00000B00(s32, s32);
-M2C_UNK func_00000B18(void *, M2C_UNK);
+void func_00000B18(void *, s32);
 M2C_UNK func_00000D10(void *, M2C_UNK);
 void func_00000DBC(void *arg0);
 void func_00000E40(void *arg0);
-s32 func_00000F20(s32);
+void func_00000F20(s32);
 s32 func_00001124(void *arg0, s32 job);
 s32 func_00001340(void *arg0, s32 arg1);
 s32 func_00001478(struct Unk_func_00001478_0 *arg0, s32 arg1);
@@ -2557,7 +2572,7 @@ void func_0000283C(void *, s32);
 void func_000028C8(paf::PhWidget *w);
 void func_00002BD8(s32 arg0);
 void func_00002C00(s32 arg0, void *arg1);
-s32 func_00002D74(s32);
+void func_00002D74(s32);
 void func_00002F7C(s32 arg0, s32 arg1);
 s32 func_00003214(void *arg0);
 void func_00003234(void *arg0, s32 arg1);
@@ -2631,7 +2646,7 @@ void func_00005E68(void *, s32);
 void func_00005EF8(s32 arg0);
 void func_00005FCC(s32, s32);
 void func_00006048(void *arg0);
-s32 func_000060B4(s32, s32, s32, s32);
+void func_000060B4(s32, s32, s32, s32);
 void func_000061E0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 #if FW_VERSION == 100
 void func_0000625C(s32 arg0, s32 arg1, void *arg2);
