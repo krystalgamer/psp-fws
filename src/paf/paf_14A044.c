@@ -941,7 +941,93 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0014C808);
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014B278);
 #endif
 
-#if FW_VERSION < 270
+#if FW_VERSION == 100
+extern "C" void *func_001092E8(void *oldmem, u32 bytes) {
+    MState_dl *av = (MState_dl *) D_001ABD00;
+    if (oldmem == 0) {
+        return func_0014C220(bytes);
+    }
+    if (bytes >= (u32) -0x20) {
+        return 0;
+    }
+    u32 req = bytes + 11;
+    u32 nb = (req < 16) ? 16 : (req & ~7);
+    MChunk_dl *oldp = (MChunk_dl *)((u8 *) oldmem - 8);
+    u32 oldsize = oldp->size & ~3;
+    if ((oldp->size & 2) == 0) {
+        MChunk_dl *newp;
+        u32 newsize;
+        if (oldsize >= nb) {
+            newp = oldp;
+            newsize = oldsize;
+        } else {
+            MChunk_dl *next = (MChunk_dl *)((u8 *) oldp + oldsize);
+            if (next == av->top && (newsize = oldsize + (next->size & ~3)) >= nb + 16) {
+                oldp->size = (oldp->size & 1) | nb;
+                av->top = (MChunk_dl *)((u8 *) oldp + nb);
+                av->top->size = (newsize - nb) | 1;
+                return oldmem;
+            } else if (next != av->top && ((((MChunk_dl *)((u8 *) next + (next->size & ~1)))->size & 1) == 0) && (newsize = oldsize + (next->size & ~3)) >= nb) {
+                newp = oldp;
+                MChunk_dl *fwd = next->fd;
+                MChunk_dl *bck = next->bk;
+                fwd->bk = bck;
+                bck->fd = fwd;
+            } else {
+                void *newmem = func_0014C220(nb - 7);
+                if (newmem == 0) {
+                    return 0;
+                }
+                newp = (MChunk_dl *)((u8 *) newmem - 8);
+                newsize = newp->size & ~3;
+                if (newp == next) {
+                    newsize += oldsize;
+                    newp = oldp;
+                } else {
+                    u32 copysize = oldsize - 4;
+                    u32 ncopies = copysize >> 2;
+                    if (ncopies <= 9) {
+                        u32 *s = (u32 *) oldmem;
+                        u32 *d = (u32 *) newmem;
+                        d[0] = s[0];
+                        d[1] = s[1];
+                        d[2] = s[2];
+                        if (ncopies > 4) {
+                            d[3] = s[3];
+                            d[4] = s[4];
+                            if (ncopies > 6) {
+                                d[5] = s[5];
+                                d[6] = s[6];
+                                if (ncopies > 8) {
+                                    d[7] = s[7];
+                                    d[8] = s[8];
+                                }
+                            }
+                        }
+                    } else {
+                        sce_paf_private_memcpy(newmem, oldmem, copysize);
+                    }
+                    func_0014C6C4(oldmem);
+                    return (void *)((u8 *) newp + 8);
+                }
+            }
+        }
+        u32 remainder_size = newsize - nb;
+        if (remainder_size < 16) {
+            newp->size = (newp->size & 1) | newsize;
+            ((MChunk_dl *)((u8 *) newp + newsize))->size |= 1;
+        } else {
+            MChunk_dl *remainder = (MChunk_dl *)((u8 *) newp + nb);
+            newp->size = (newp->size & 1) | nb;
+            remainder->size = remainder_size | 1;
+            ((MChunk_dl *)((u8 *) remainder + remainder_size))->size |= 1;
+            func_0014C6C4((void *)((u8 *) remainder + 8));
+        }
+        return (void *)((u8 *) newp + 8);
+    }
+    return 0;
+}
+#elif FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_14A044", func_001092E8);
 #endif
 
