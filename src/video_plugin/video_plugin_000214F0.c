@@ -2603,7 +2603,42 @@ void func_000226EC(void *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+struct Slot22714 { u8 d[0x40]; };
+struct Obj22714 {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    u8 pad10[0x14];
+    Slot22714 f24[1];
+};
+
+extern "C" s32 func_00022714(s32 *self_, s32 a1, u8 *a2) {
+    Obj22714 *self = (Obj22714 *) self_;
+    s32 sp0[4];
+    s32 a1_copy = a1;
+    s32 type;
+    func_000268C4((s32) sp0);
+    s32 r = func_0002EBD0(&a1_copy, &type);
+    self->f4 = r;
+    if (r != 0) {
+        return r;
+    }
+    if (type == 0x10 || type == 0xA0) {
+        func_00025A74(&self->f24[self->fC], (s32) sp0, a1_copy, type);
+        r = func_00026960((s32) sp0, (s32) a2);
+        self->f4 = r;
+        if (r != 0) {
+            return r;
+        }
+        return 0;
+    }
+    return 6;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022714);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000227C4);
 #endif
