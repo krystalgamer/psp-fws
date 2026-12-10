@@ -324,7 +324,35 @@ void func_00029EA4(void) {
 
 }
 
+#if FW_VERSION == 100
+struct R2F23C_29EAC {
+    s32 lo;
+    s32 hi;
+};
+
+extern "C" {
+    R2F23C_29EAC func_0002F23C(s32);
+    s32 func_0002F268(s32, u32 *);
+}
+
+extern "C" void func_00029EAC(void *self, void **a1) {
+    u32 out;
+    s32 i = 0;
+    void *tbl = *a1;
+    if (*(s32 *)((u8 *)tbl + 8) > 0) {
+        u32 *p = &out;
+        do {
+            R2F23C_29EAC r;
+            r = func_0002F23C(func_0002F224(tbl, i));
+            func_0002F268(func_0002F224(*a1, i), p);
+            i++;
+            tbl = *a1;
+        } while (i < *(s32 *)((u8 *)tbl + 8));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029EAC);
+#endif
 
 s32 func_00029F40(s32 *a) { s32 r = ((s32 (*)(s32 *))func_0002EAE0)(a + 1); *a = r; if (r) return r; return 0; }
 
