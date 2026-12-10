@@ -389,7 +389,25 @@ s32 func_00000978(s32 ev) {
 INCLUDE_ASM("nonmatchings/gpio", func_00000978);
 #endif
 
+#if FW_VERSION == 100
+s32 func_000009F8(s32 intr, s32 unused, s32 arg) {
+    u32 stat = *(volatile u32 *)0xBE24001C & *(volatile u32 *)0xBE240020;
+
+    if (stat != 0) {
+        u32 idx = D_00000E80.unk1C;
+        u32 bit;
+
+        __asm__ volatile("rotrv %0, %1, %2\n\tclz %0, %0" : "=&r"(bit) : "r"(stat), "r"(idx));
+        bit = (idx - bit + 31) & 0x1F;
+        *(volatile u32 *)0xBE240024 = 1 << bit;
+        D_00000E80.unk1C = (idx + 1) & 0x1F;
+        sceKernelCallSubIntrHandler(intr, bit, bit, arg);
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/gpio", func_000009F8);
+#endif
 
 s32 func_00000A7C(s32 unused, u32 port) {
     u32 v = D_00000E80.intrEnable | (1 << port);

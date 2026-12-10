@@ -54,6 +54,8 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, ge]
+      - [0x1C4, c, ge_100_init]
+      - [0x2DC, c, ge_100_postinit]
       - [0xEEC, c, ge_E6C]
       - { start: 0x260C, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x2704, type: prxpad, order: .text }
