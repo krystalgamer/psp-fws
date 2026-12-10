@@ -3537,7 +3537,53 @@ extern "C" int func_000A049C(P_000A049C *t, u16 b) { if (!t) return 0x80460002; 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A049C);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+struct FontCtxA04BC {
+    u32 f00;
+    u32 maxSlots;
+    u8 pad08[0x2C];
+    u16 curSlots;
+};
+struct FontSlotA04BC {
+    u8 active;
+    u8 pad1[3];
+    void *data;
+    u32 f08;
+    u32 f0C;
+};
+extern "C" u8 *func_000A05D8(void *);
+extern "C" void *func_000A092C(void *, s32, s32, void *, void *, s32, u32 *);
+
+extern "C" s32 func_000A04BC(void *arg0, s32 a1, s32 a2, void *a3, void *a4, s32 a5, u32 *outErr) {
+    FontCtxA04BC *ctx = (FontCtxA04BC *)arg0;
+    *outErr = 0;
+    if (ctx == 0) {
+        *outErr = 0x80460002;
+        return 0;
+    }
+    if (__builtin_expect(ctx->curSlots >= ctx->maxSlots, 0)) {
+        *outErr = 0x80460009;
+        return 0;
+    }
+    FontSlotA04BC *slot = (FontSlotA04BC *)func_000A05D8(ctx);
+    slot->f08 = 0;
+    slot->f0C = 0;
+    void *d = func_000A092C(ctx, a1, a2, a3, a4, a5, outErr);
+    slot->data = d;
+    if (*outErr != 0) {
+        func_000A0774(slot);
+        return 0;
+    }
+    if (__builtin_expect(d == 0, 1)) {
+        func_000A0774(slot);
+        return 0;
+    }
+    slot->active = 1;
+    return (s32)slot;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A04BC);
 #endif
 
