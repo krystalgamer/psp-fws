@@ -728,7 +728,169 @@ s32 func_000026B0(struct Unk_func_000026B0_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+typedef struct {
+    u32 *ekb;
+    s32 size;
+} SceMSAudioEkb;
+
+typedef struct {
+    u32 w[20];
+} SceMSAudioTrackHdr;
+
+extern u8 D_000031B8[];
+s32 sceMgr_driver_016A843B(s32 id, void *out, void *in);
+s32 sceMgrDecryptKcWithKse(s32 keyreg, void *buf);
+s32 sceMgrDecryptEKB(s32 keyreg, void *ekb, s32 size);
+s32 sceMgrMSReadSeqPage(s32 id, void *buf, s32 flag);
+
+s32 sceMSAudioInitTrack(s32 *outSlot, u8 *header, SceMSAudioEkb *ekb, void *mac) {
+    u64 kseBuf;
+    u64 macBuf;
+    s32 keyreg1 = -1;
+    s32 keyreg0 = -1;
+    s32 slot = -1;
+    s32 ret;
+    u32 ekbId;
+    u8 *p;
+    void *cmpPtr;
+
+    if (D_00003080.state < 3) {
+        ret = (s32)0x80508005;
+        goto cleanup_k0;
+    }
+    if (D_00003080.flags & 0x10) {
+        ret = (s32)0x80508014;
+        goto cleanup_k0;
+    }
+    if (outSlot == NULL || header == NULL) {
+        ret = (s32)0x8050800D;
+        goto cleanup_k0;
+    }
+    p = header + 4;
+    ekbId = p[3] + (p[2] << 8) + (p[1] << 16) + (header[4] << 24);
+    if (ekbId != 0) {
+        if (ekb == NULL || ekb->ekb == NULL || ekb->size == 0) {
+            ret = (s32)0x8050800D;
+            goto cleanup_k0;
+        }
+    }
+    ret = func_00001ACC(&slot);
+    if (ret < 0) {
+        goto cleanup_k0;
+    }
+    if ((header[0x2D] & 0x3F) >= 2) {
+        ret = (s32)0x80508010;
+        goto cleanup_k0;
+    }
+    if ((s8)header[0x2D] < 0) {
+        ret = (s32)0x80508010;
+        goto cleanup_k0;
+    }
+    if (header[0x2D] & 0x40) {
+        ret = (s32)0x80508010;
+        goto cleanup_k0;
+    }
+    keyreg1 = sceMgrAllocKeyReg(1);
+    if (keyreg1 < 0) {
+        ret = func_00000000(keyreg1);
+        goto cleanup_k0;
+    }
+    if (ekbId == 0) {
+        if ((D_00003080.flags >> 2) & 1) {
+            ret = (s32)0x80508010;
+            goto cleanup_k0;
+        }
+        ret = sceMgr_driver_016A843B(D_00003080.slots[0].id, &kseBuf, header + 8);
+        if (ret < 0) {
+            ret = func_00000000(ret);
+            goto cleanup_k0;
+        }
+        ret = sceMgrDecryptKcWithKse(keyreg1, &kseBuf);
+        if (ret < 0) {
+            ret = func_00000000(ret);
+            goto cleanup_k0;
+        }
+    } else {
+        keyreg0 = sceMgrAllocKeyReg(0);
+        if (keyreg0 < 0) {
+            ret = func_00000000(keyreg0);
+            goto cleanup_k0;
+        }
+        ret = sceMgrDecryptEKB(keyreg0, ekb->ekb, ekb->size);
+        if (ret < 0) {
+            if (ret == (s32)0x80501004 || ret == (s32)0x80501002) {
+                ret = (s32)0x80508013;
+            } else {
+                ret = func_00000000(ret);
+            }
+            goto cleanup_k0;
+        }
+        ret = sceMgrDecryptKc(keyreg1, (s32)(header + 0x10), keyreg0);
+        if (ret < 0) {
+            ret = func_00000000(ret);
+            goto cleanup_k0;
+        }
+        ret = sceMgrFreeKeyReg(keyreg0);
+        if (ret < 0) {
+            ret = func_00000000(ret);
+            goto cleanup_k0;
+        }
+        keyreg0 = -1;
+    }
+    ret = func_00001820(header, keyreg1, &macBuf);
+    if (ret < 0) {
+        goto cleanup_k0;
+    }
+    if (!((D_00003080.flags >> 2) & 1)) {
+        s32 idx = header[0x2F] + (header[0x2E] << 8);
+        ret = sceMgrMSReadSeqPage(D_00003080.slots[0].id, D_000031B8, D_00003080.unk12C != 0);
+        if (ret < 0) {
+            ret = func_00000000(ret);
+            goto cleanup_k0;
+        }
+        if (memcmp(&macBuf, header + 0x18, 8) != 0) {
+            ret = (s32)0x80508006;
+            goto cleanup_k0;
+        }
+        cmpPtr = (u8 *)(idx * 8);
+        cmpPtr += (u32)(D_000031B8 + 0x20);
+    } else {
+        if (mac == NULL) {
+            ret = (s32)0x8050800D;
+            goto cleanup_k0;
+        }
+        cmpPtr = mac;
+    }
+    if (memcmp(&macBuf, cmpPtr, 8) != 0) {
+        ret = (s32)0x80508006;
+        goto cleanup_k0;
+    }
+    D_00003080.slots[slot].keyreg = keyreg1;
+    *(SceMSAudioTrackHdr *)D_00003080.slots[slot].unk10 = *(SceMSAudioTrackHdr *)header;
+    ret = 0;
+cleanup_k0:
+    if (keyreg0 >= 0) {
+        sceMgrFreeKeyReg(keyreg0);
+    }
+    if (ret < 0) {
+        if (keyreg1 >= 0) {
+            sceMgrFreeKeyReg(keyreg1);
+        }
+        if (slot >= 0) {
+            func_00001B78(slot);
+        }
+    } else {
+        *outSlot = slot;
+    }
+    if (ret == (s32)0x80508007 || ret == (s32)0x80508008) {
+        D_00003088 = 1;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioInitTrack);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudio_driver_68EF9696);
