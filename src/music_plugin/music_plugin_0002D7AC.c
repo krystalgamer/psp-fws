@@ -94,5 +94,20 @@ s32 func_0002DC98(s32 arg0) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0002DCD4);
+extern "C" s32 sceKernelCreateThread(const char *, void *, s32, s32, u32, void *);
+extern "C" s32 func_0002DCD4(const char *name, s32 *tidOut, void *entry, s32 argSize, void *argp, s32 prio, s32 stackSize) {
+    if (tidOut == 0 || argp == 0) {
+        return -1;
+    }
+    s32 tid = sceKernelCreateThread(name, entry, prio, stackSize, 0, 0);
+    *tidOut = tid;
+    if (tid <= 0) {
+        return -1;
+    }
+    s32 r = sceKernelStartThread(tid, argSize, argp);
+    if (r != 0) {
+        return r;
+    }
+    return 0;
+}
 #endif
