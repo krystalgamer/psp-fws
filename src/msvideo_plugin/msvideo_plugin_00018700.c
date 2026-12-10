@@ -611,7 +611,40 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00063B28);
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00019E54);
 
+#if FW_VERSION == 100
+struct W19FCC {
+    u8 p0[0x1FE];
+    u8 f1FE;
+    u8 f1FF;
+};
+struct S19FCC {
+    u8 p0[0x24];
+    paf::PhWidget *f24;
+    paf::PhWidget *f28;
+    paf::PhWidget *f2C;
+    u8 p30[0x3C];
+    paf::PhWidget *f6C;
+};
+static inline void show_w19fcc(paf::PhWidget *w) {
+    ((W19FCC *)w)->f1FE = 1;
+    ((W19FCC *)w)->f1FF = 1;
+    w->UpdateCameras();
+}
+static inline void hide_w19fcc(paf::PhWidget *w) {
+    ((W19FCC *)w)->f1FE = 0;
+    ((W19FCC *)w)->f1FF = 0;
+    w->UpdateCameras();
+}
+extern "C" void func_00019FCC(void *self_v) {
+    S19FCC *self = (S19FCC *)self_v;
+    if (self->f24 != 0) show_w19fcc(self->f24);
+    if (self->f28 != 0) show_w19fcc(self->f28);
+    if (self->f2C != 0) show_w19fcc(self->f2C);
+    if (self->f6C != 0) hide_w19fcc(self->f6C);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00019FCC);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -642,7 +675,47 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001A0DC);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001A3A0);
 
+#if FW_VERSION == 100
+extern "C" s32 func_0000EF10(void *);
+extern "C" void func_0000F0A4(void *, s32);
+struct V1A454 {
+    void *f0[2];
+    void (*v8)(void *);
+    void *fC[3];
+    void (*v18)(void *);
+    void *f1C;
+    void (*v20)(void *);
+    void *f24;
+    void (*v28)(void *);
+};
+struct S1A454 {
+    V1A454 *vt;
+    u8 p4[0xC];
+    bool f10;
+    u8 p11[7];
+    u8 f18;
+    u8 p19[0x5F];
+    bool f78;
+};
+extern "C" void func_0001A454(s32 self_i) {
+    S1A454 *self = (S1A454 *)self_i;
+    self->f78 = self->f10;
+    func_0000F0A4(self, 1);
+    if (!self->f10) {
+        self->vt->v8(self);
+        self->f10 = true;
+        self->vt->v20(self);
+    }
+    if (self->f18 != 0) {
+        if (func_0000EF10(self) == 0) {
+            self->vt->v28(self);
+            self->vt->v18(self);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001A454);
+#endif
 
 void func_0001A504(struct Unk_func_0001A504_0 *arg0) {
     if (arg0->unk20 != 0) {

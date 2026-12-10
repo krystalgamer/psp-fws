@@ -34,6 +34,7 @@ public:
 namespace paf {
 class PhEvent {
 public:
+    PhEvent();
     PhEvent(u32 type, u32 mod, u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
     virtual ~PhEvent() {}
     u32 type;
