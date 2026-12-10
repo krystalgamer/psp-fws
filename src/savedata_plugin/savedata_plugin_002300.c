@@ -72,7 +72,44 @@ extern "C" void func_000023EC(paf::PhWidget *w, paf::PhEvent *ev) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002554);
+extern "C" {
+s32 PAF_Resource_DOMGetNodeChildByPos(s32 res, s32 node, s32 pos, s32 *child);
+s32 PAF_Resource_DOMGetNodeData(s32 node);
+s32 PAF_Resource_ResolveRefWString(s32 res, s32 data, s32 lang, void *work, const u16 **str, s32 *len);
+}
+struct SdHost2554 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
+    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
+    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
+    virtual s32 GetResource();
+};
+extern "C" void func_00002554(paf::PhWidget *w, paf::PhEvent *ev, void *node) {
+    paf::PhMenuList *list = (w != NULL && w->vIsInherit(paf::PhMenuList::WidgetType())) ? (paf::PhMenuList *) w : NULL;
+    if (list == NULL) return;
+    s32 item = M2C_FIELD(ev, s32 *, 0xC);
+    u8 work[0x10];
+    s32 lang = paf::Framework::Instance()->unk90;
+    s32 res = M2C_FIELD(D_00022EE0, SdHost2554 **, 0x1C)->GetResource();
+    s32 child;
+    const u16 *str;
+    s32 len;
+    PAF_Resource_DOMGetNodeChildByPos(res, (s32) node, item, &child);
+    PAF_Resource_ResolveRefWString(res, PAF_Resource_DOMGetNodeData(child), lang, work, &str, &len);
+    {
+        struct { VWStr s; s32 pad[6]; } sp;
+        sp.s.buf = (u16 *) &PRX_ZERO;
+        sp.s.len = 0;
+        sp.s.Assign(str);
+        list->vfuncB0(&sp, (item << 16) | 0xC8);
+        ((Str_000020C4 *) &sp)->~Str_000020C4();
+    }
+    if (item != 0) return;
+    Class_000227B8Ex *tbl = M2C_FIELD(D_00022EE0, Class_000227B8Ex **, 0x20);
+    void *e = func_00012CB4(tbl, M2C_FIELD(D_00022EE0, paf::PhXmList **, 0x38)->GetFocus());
+    void *sub = M2C_FIELD(e, void **, 0x1C);
+    if (sub == 0) return;
+    if (M2C_FIELD(sub, s32 *, 0x10) == 2) list->SetShowState((item << 16) | 0xC8, 1);
+}
 
 void func_00002BD8(s32 arg0) {
     func_000139B8(D_00022EE0, arg0, D_00022EE0);
