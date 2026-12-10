@@ -158,6 +158,7 @@ s32 func_000030AC(s32 arg0);
 s32 func_000030B4(void);
 s32 func_000031AC(s32 arg0);
 s32 func_0000340C(s32 arg0);
+u64 func_00003958(void);
 u64 func_00003970(void);
 void func_00003980(u64 mask);
 extern inline u32 intrCop0Mask(s32 intrNum);
@@ -190,5 +191,23 @@ s32 sceKernelSetIntrLogging(u32 intrNum, s32 enable);
 s32 sceKernelSetUserModeIntrHanlerAcceptable(u32 intrNum, s32 subIntrNum, s32 setBit);
 s32 sceKernelSuspendIntr(u32 intrNum, s32 *state);
 s32 sceKernelSuspendSubIntr(u32 intrNum, s32 subIntrNum, s32 *state);
+
+static inline u32 getCop0Status(void) {
+    u32 v;
+
+    __asm__ __volatile__("mfc0 %0, $12" : "=r"(v));
+    return v;
+}
+
+static inline void setCop0Status(u32 v) {
+    __asm__ __volatile__("mtc0 %0, $12" : : "r"(v));
+}
+
+static inline u32 getCop0Count(void) {
+    u32 v;
+
+    __asm__ __volatile__("mfc0 %0, $9" : "=r"(v));
+    return v;
+}
 
 #endif
