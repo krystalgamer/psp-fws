@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/100/.splat_cache.iofilemgr
   symbol_addrs_path:
     - config/100/symbol_addrs.iofilemgr.txt
+    - config/100/func_starts.iofilemgr.txt
     - tmp/build/100/prx_syms.iofilemgr.txt
   reloc_addrs_path: [tmp/build/100/reloc_addrs.iofilemgr.txt]
   asset_path: tmp/assets/100/iofilemgr
@@ -53,6 +54,8 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, iofilemgr]
+      - [0xA94, c, iofilemgr_cb]
+      - [0xB6C, c, iofilemgr_tail]
       - { start: 0x3E14, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x3F8C, type: prxpad, order: .text }
       - { start: 0x3F90, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -65,6 +68,8 @@ segments:
       - { start: 0x407C, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x43BC, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x4478, .rodata, iofilemgr]
+      - [0x4614, .rodata, iofilemgr_cb]
+      - [0x4648, .rodata, iofilemgr_tail]
       - { start: 0x4CE8, type: prxpad, order: .rodata }
   - name: iofilemgr_seg1
     type: code
