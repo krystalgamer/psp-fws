@@ -57,7 +57,7 @@ public:
     int Redraw(int);
     int FocusGlobal(float);
     int FocusLocal(float);
-    int FocusIn(float);
+    void FocusIn(float);
     int SelectOut(float);
     int FocusOut(float);
     void SetOtherItemAlpha(float, float, float);
