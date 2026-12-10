@@ -341,9 +341,78 @@ block_2:
     return var_a2;
 }
 
-INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0004EE70);
+struct SemaLock_4EE70 {
+    s32 *sema;
+    SemaLock_4EE70(s32 *s) : sema(s) { sceKernelWaitSema(*sema, 1, 0); }
+    ~SemaLock_4EE70() { sceKernelSignalSema(*sema, 1); }
+};
 
-INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0004EFA0);
+struct MemStream_4EE70 {
+    void *buf;
+    u32 size;
+    u32 pos;
+};
+
+struct Path_4EFA0 {
+    const char *path;
+    s32 len;
+};
+
+extern "C" {
+s32 func_0003EB5C(void *, void *, void *, s32, s32, void *);
+s32 func_0004F234(char *, void *);
+s32 func_00037D88(s32);
+extern s32 D_00138F60;
+extern const char D_0012715C[];
+}
+
+extern "C" s32 func_0004EE70(char *self, void *buf, u32 size, void *a3, s32 a4, s32 a5) {
+    SemaLock_4EE70 lock(&D_00138F60);
+    if (buf == 0 || size == 0) {
+        return 0;
+    }
+    if (__builtin_expect(a5 == 0, 0)) {
+        return 0;
+    }
+    MemStream_4EE70 ms;
+    ms.buf = buf;
+    ms.size = size;
+    ms.pos = 0;
+    if (func_0003EB5C(self, &ms, a3, a4, a5, 0) == 0) {
+        func_0004F234(self, 0);
+        return 0;
+    }
+    func_000496E4(a3, 1, 1);
+    func_0004F234(self, 0);
+    return 1;
+}
+
+extern "C" s32 func_0004EFA0(char *self, Path_4EFA0 *p, s32 off, s32 a3, void *a4, s32 a5, s32 a6) {
+    SemaLock_4EE70 lock(&D_00138F60);
+    if (p->len == 0) {
+        return 0;
+    }
+    if (__builtin_expect(a6 == 0, 0)) {
+        return 0;
+    }
+    void *fp = sce_paf_private_fopen(p->path, D_0012715C);
+    if (fp == 0) {
+        func_00037D88(5);
+        return 0;
+    }
+    if (off != 0 && sce_paf_private_fseek(fp, off, 0) != 0) {
+        sce_paf_private_fclose(fp);
+        func_00037D88(6);
+        return 0;
+    }
+    if (func_0003EB5C(self, 0, a4, a5, a6, fp) == 0) {
+        func_0004F234(self, fp);
+        return 0;
+    }
+    func_000496E4(a4, 1, 1);
+    func_0004F234(self, fp);
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0003EB5C);
 

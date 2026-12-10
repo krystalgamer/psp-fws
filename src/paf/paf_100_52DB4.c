@@ -184,13 +184,63 @@ INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00041ED0);
 
 INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00041FE0);
 
-INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_000565E8);
-
 struct Pal_56708 {
     u16 n;
     u16 pad;
     u8 *ent;
 };
+
+struct Bmp_565E8 {
+    u8 pad0[0x3A];
+    u16 bpp;
+    u32 comp;
+};
+
+struct Info_565E8 {
+    u8 pad0[0x4C];
+    s32 numColors;
+};
+
+extern "C" {
+s32 func_000584B8(Bmp_565E8 *);
+s32 func_000584E4(Bmp_565E8 *);
+Pal_56708 *func_000585F0(Bmp_565E8 *);
+s32 func_00056708(void *, u8 *, Pal_56708 *, s32);
+s32 func_000567D4(void *, Bmp_565E8 *, void *, Info_565E8 *, s32, s32);
+s32 func_00056908(void *, Bmp_565E8 *, void *, Info_565E8 *, s32, s32);
+s32 func_00056B7C(void *, Bmp_565E8 *, void *, Info_565E8 *, s32, s32);
+s32 func_00056D04(void *, Bmp_565E8 *, void *, Info_565E8 *, s32, s32);
+s32 func_00056E58(void *, Bmp_565E8 *, void *, Info_565E8 *, s32, s32);
+s32 func_00057000(void *, Bmp_565E8 *, void *, Info_565E8 *, s32, s32);
+s32 func_00057358(void *, Bmp_565E8 *, void *, Info_565E8 *, s32, s32);
+}
+
+extern "C" s32 func_000565E8(void *self, Bmp_565E8 *bmp, void *surf, void *clut, Info_565E8 *info, s32 a5, s32 a6) {
+    if (!func_000584B8(bmp)) {
+        return 0;
+    }
+    if (!func_000584E4(bmp)) {
+        return 0;
+    }
+    if (bmp->bpp <= 8) {
+        if (!clut) {
+            return 0;
+        }
+        u8 *p = *(u8 **)func_000498D8((Unk_func_000498D8_0 *)clut, 0);
+        if (!p) {
+            return 0;
+        }
+        Pal_56708 *pal = func_000585F0(bmp);
+        if (!pal) {
+            return 0;
+        }
+        if (!func_00056708(self, p, pal, info->numColors)) {
+            return 0;
+        }
+    }
+    void *dst = *(void **)func_000498D8((Unk_func_000498D8_0 *)surf, 0);
+    return func_000567D4(self, bmp, dst, info, a5, a6) != 0;
+}
 
 extern "C" s32 func_00056708(void *unused, u8 *dst, Pal_56708 *pal, s32 total);
 
@@ -216,13 +266,72 @@ extern "C" s32 func_00056708(void *unused, u8 *dst, Pal_56708 *pal, s32 total) {
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_000567D4);
+extern "C" s32 func_000567D4(void *self, Bmp_565E8 *bmp, void *dst, Info_565E8 *info, s32 a4, s32 a5) {
+    u16 bpp = bmp->bpp;
+    u32 comp = bmp->comp;
+    if (bpp == 1 && comp == 0) {
+        return func_00056908(self, bmp, dst, info, a4, a5);
+    }
+    if (bpp == 4 && comp == 0) {
+        return func_00056B7C(self, bmp, dst, info, a4, a5);
+    }
+    if (bpp == 8 && comp == 0) {
+        return func_00056D04(self, bmp, dst, info, a4, a5);
+    }
+    if (bpp == 24 && comp == 0) {
+        return func_00056E58(self, bmp, dst, info, a4, a5);
+    }
+    if (bpp == 16 && (comp == 0 || comp == 3)) {
+        return func_00057000(self, bmp, dst, info, a4, a5);
+    }
+    if (bpp == 32 && (comp == 0 || comp == 3)) {
+        return func_00057358(self, bmp, dst, info, a4, a5);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00056908);
 
 INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00056B7C);
 
-INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00056D04);
+extern "C" {
+s32 func_0004A074(void *, s32);
+s32 func_00037D88(s32);
+}
+
+extern "C" s32 func_00056D04(void *self, Bmp_565E8 *bmp, void *dst_v, Info_565E8 *info, s32 cb_i, s32 cbArg_i) {
+    u8 *dst = (u8 *)dst_v;
+    s32 (*cb)(void *) = (s32 (*)(void *))cb_i;
+    void *cbArg = (void *)cbArg_i;
+    u32 w = ((u32 *)info)[0];
+    u32 h = ((u32 *)info)[1];
+    s32 pitch = func_0004A074(info, 0);
+    u8 *p = dst;
+    if (!((u8 *)bmp)[1]) {
+        p = dst + (h - 1) * pitch;
+        pitch = -pitch;
+    }
+    u32 rowBytes = (w + 3) & ~3U;
+    u8 *buf = (u8 *)sce_paf_private_malloc(rowBytes);
+    if (!buf) {
+        return 0;
+    }
+    for (u32 y = 0; y < h; y++) {
+        if (cb && cb(cbArg)) {
+            sce_paf_private_free(buf);
+            func_00037D88(7);
+            return 0;
+        }
+        if (!func_00058A64((s32)bmp, (s32)buf, rowBytes)) {
+            sce_paf_private_free(buf);
+            return 0;
+        }
+        sce_paf_private_memcpy(p, buf, w);
+        p += pitch;
+    }
+    sce_paf_private_free(buf);
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00056E58);
 
