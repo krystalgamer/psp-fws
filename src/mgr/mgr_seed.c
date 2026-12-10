@@ -374,7 +374,30 @@ end:
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00002F84);
 #endif
 
-INCLUDE_ASM("nonmatchings/mgr_seed", func_0000310C);
+s32 func_0000310C(u64 *dst, u64 *src, s32 count, u32 cmd) {
+    s32 ret;
+
+    func_000002EC((u32 *)src++);
+    func_0000027C(cmd);
+    count--;
+    while (count != 0) {
+        func_000002EC((u32 *)src++);
+        ret = func_0000064C();
+        count--;
+        if (ret < 0) {
+            return ret;
+        }
+        func_00000310((u32 *)dst);
+        dst++;
+        func_0000027C(cmd);
+    }
+    ret = func_0000064C();
+    if (ret < 0) {
+        return ret;
+    }
+    func_00000310((u32 *)dst);
+    return 0;
+}
 
 s32 func_000031C8(u32 *dst, u64 *src, s32 count, u32 cmd) {
     s32 ret;
