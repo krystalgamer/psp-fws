@@ -703,7 +703,77 @@ INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A8798);
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi);
 
+#if FW_VERSION == 100
+struct Node_A8A98 {
+    Node_A8A98 *next;
+    Node_A8A98 *prev;
+};
+struct Surf_A8A98 {
+    void *vt;
+    s32 f04;
+    s32 mode;
+    u32 bppShift;
+    Node_A8A98 node;
+    s32 w;
+    s32 h;
+    s32 order;
+    s32 f24;
+    s32 f28;
+    u8 f2C;
+    u8 pad2D[3];
+    s32 texW;
+    s32 texH;
+    float scaleX;
+    float scaleY;
+    s32 f40;
+    s32 f44;
+    s32 f48;
+    s32 f4C;
+    s32 f50;
+    u8 f54;
+    u8 pad55[3];
+    s32 f58;
+    s32 f5C;
+    s32 f60;
+    s32 f64;
+    s32 f68;
+    s32 f6C;
+    s32 f70;
+    s32 f74;
+};
+
+extern "C" void func_000A8A98(Surf_A8A98 *self, s32 stride) {
+    s32 padX = (self->f74 != 0 && (self->w & (self->w - 1)) != 0) ? 1 : 0;
+    s32 padY = (self->f74 != 0 && (self->h & (self->h - 1)) != 0) ? 1 : 0;
+    if (stride == 0) {
+        stride = (((self->w + padX) << self->bppShift) + 7) >> 3;
+    }
+    if (self->bppShift == 0) {
+        stride = 0;
+    }
+    func_000AA924_v100(self, stride);
+    func_000AA988((s32 *) self, self->h + padY);
+    self->texW = func_0008DF90(self->w);
+    self->texH = func_0008DF90(self->h);
+    self->scaleX = (float) self->w / (float) self->texW;
+    self->scaleY = (float) self->h / (float) self->texH;
+    self->f54 = 0;
+    self->f2C = 0;
+    self->f4C = 0;
+    self->f50 = 0;
+    func_0000AC60((s32) &self->f6C, 0);
+    self->f60 = 0;
+    self->f68 = func_000AB130(self);
+    Node_A8A98 *head = *(Node_A8A98 **) &D_0010FC30;
+    Node_A8A98 *n = &self->node;
+    self->node.next = head;
+    n->prev = head->prev;
+    head->prev->next = n;
+    head->prev = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A8A98);
+#endif
 
 #if FW_VERSION == 100
 extern "C" {
