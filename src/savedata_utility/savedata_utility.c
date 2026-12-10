@@ -2483,8 +2483,49 @@ INCLUDE_RODATA("nonmatchings/savedata_utility", D_000244D8);
 INCLUDE_RODATA("nonmatchings/savedata_utility", D_000244F0);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+extern "C" const char D_0001F454[28] = "msgsavedata_cmn_save_ask";
+extern "C" const char D_0001F470[32] = "msgsavedata_cmn_overwrite_ask";
+extern "C" u16 D_000244F0[];
+extern const float D_00024548;
+extern const float D_0002456C;
+
+/* save mode: one new-data item, then ask to save (mode 2) or to overwrite (mode 1) */
+s32 func_000024F0(void *self, s32 a, s32 b) {
+    Sd2248 *o = (Sd2248 *) self;
+    o->unk38->SetItemType(7, 0xFFFF);
+    o->unk38->SetVisible(1, 0.0f);
+    o->unk38->SetItemNum(1);
+    {
+        float t = D_00024548;
+        o->unk38->ShowFade(t, 1, 0);
+    }
+    func_0000C370(o->unk20, b == 1);
+    paf::PhWidget *page = (paf::PhWidget *) o->unk1C->GetView()->PageRoot((const char *) &D_00024494);
+    if (page != 0) {
+        page->KillTimerCB(0xCA);
+        page->SetInterval(0xCA, D_0002456C, func_0000A720, o);
+    }
+    struct { VWStr s; s32 pad[6]; } sp;
+    sp.s.buf = (u16 *) &PRX_ZERO;
+    sp.s.len = 0;
+    sp.s.Assign(D_000244F0);
+    if (b == 1) {
+        sp.s.Assign((const u16 *) scePaf_BB3CBD19((s32) o->unk1C->GetView(), (M2C_UNK *) D_0001F470, -1));
+    } else if (b == 2) {
+        sp.s.Assign((const u16 *) scePaf_BB3CBD19((s32) o->unk1C->GetView(), (M2C_UNK *) D_0001F454, -1));
+    }
+    if (page != 0) {
+        func_000142C4(3, 1);
+        func_0000C784(o->unk2C, M2C_FIELD(page, s32 *, 0x1D0), (s32) &sp, 0, (s32) func_000041B8, 2, 0, (s32) o);
+    }
+    ((Str_000015CC *) &sp)->~Str_000015CC();
+    return 0;
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility", func_000024F0);
+#endif
+#if FW_VERSION < 250
 
 #if FW_VERSION == 100
 s32 func_000026C0(void *self)
