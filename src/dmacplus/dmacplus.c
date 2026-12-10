@@ -355,7 +355,39 @@ s32 func_000006B4(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/dmacplus", func_000006B4);
 #endif
 
+#if FW_VERSION == 100
+s32 sceDmacplusLcdcInit(void) {
+    SceDmacplusLcdcState *lcdc = (SceDmacplusLcdcState *)&D_00002F40;
+    s32 intr;
+
+    memset(D_00002F80, 0, 0x1000);
+    intr = sceKernelCpuSuspendIntr();
+    lcdc->unk8 = -1;
+    lcdc->enabled = 0;
+    lcdc->suspended = 0;
+    if (*(volatile u32 *)0xBC800110 & 1) {
+        lcdc->enabled = 1;
+        lcdc->bufferWidth = *(volatile u32 *)0xBC80010C;
+        lcdc->width = *(volatile u32 *)0xBC800108;
+        lcdc->pixelFormat = *(volatile s32 *)0xBC800104;
+        if (lcdc->bufferWidth != 0) {
+            sceDmacplusLcdcSetBaseAddr((void *)*(volatile u32 *)0xBC800100);
+        } else {
+            sceDmacplusLcdcSetBaseAddr(NULL);
+        }
+    } else {
+        sceDmacplusLcdcSetBaseAddr(NULL);
+    }
+    sceKernelRegisterSubIntrHandler(0x15, 1, func_00000D18, NULL);
+    sceKernelEnableSubIntr(0x15, 1);
+    *(volatile u32 *)0xBC800110 |= 2;
+    sceKernelCpuResumeIntrWithSync(intr);
+    sceDmacplusLcdcEnable();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusLcdcInit);
+#endif
 
 #if FW_VERSION == 100
 s32 sceDmacplusLcdcResume(void) {
