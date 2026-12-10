@@ -36,7 +36,68 @@ end:
 INCLUDE_ASM("nonmatchings/libparse_http", sceParseHttpStatusLine);
 #endif
 
+#if FW_VERSION == 100
+#define HTTP_ISSPACE(c) (((const u8 *)&D_00000C41)[(u8)(c)] & 8)
+
+s32 sceParseHttpResponseHeader(const u8 *buf, SceSize len, const char *field_name, const u8 **value_out, SceSize *value_len_out) {
+    s32 has_cr = 0;
+    s32 at_line_start = 1;
+    s32 found = 0;
+    SceSize i = 0;
+    SceSize val_start;
+    SceSize end_pos;
+
+    while (i < len) {
+        if (at_line_start) {
+            if (!HTTP_ISSPACE(buf[i])) {
+                if ((SceSize)func_00000954(field_name) < len - i) {
+                    if (strncmp_uc(field_name, (const char *)(buf + i), func_00000954(field_name)) == 0) {
+                        i += func_00000954(field_name);
+                        found = 1;
+                        break;
+                    }
+                }
+            }
+            at_line_start = 0;
+        }
+        if (buf[i] == '\n')
+            at_line_start = 1;
+        i++;
+    }
+    if (!found)
+        return 0x80432025;
+
+    if (i > len || buf[i] != ':')
+        return 0x80432025;
+    i++;
+    while (i < len) {
+        if (!HTTP_ISSPACE(buf[i]))
+            break;
+        i++;
+    }
+    val_start = i;
+    end_pos = len;
+    while (i < len) {
+        if (buf[i] == '\n') {
+            if (i != 1 && buf[i - 1] == '\r')
+                has_cr = 1;
+            if (i + 1 < len && buf[i + 1] != ' ' && buf[i + 1] != '\t') {
+                if (has_cr == 1)
+                    i--;
+                end_pos = i;
+                break;
+            }
+        }
+        i++;
+    }
+    *value_out = buf + val_start;
+    *value_len_out = end_pos - val_start;
+    end_pos = i;
+    return end_pos;
+}
+#else
 INCLUDE_ASM("nonmatchings/libparse_http", sceParseHttpResponseHeader);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/libparse_http", D_00000D08);
