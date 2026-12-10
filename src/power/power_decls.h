@@ -234,6 +234,21 @@ typedef struct SceSysEventHandler {
     s32 reserved[9];
 } SceSysEventHandler;
 
+/* sysmem UID control block (common header of every kernel object). */
+typedef struct SceSysmemUidCB {
+    struct SceSysmemUidCB *PARENT0;
+    struct SceSysmemUidCB *nextChild;
+    struct SceSysmemUidCB *meta;
+    SceUID uid;
+    char *name;
+    u8 childSize;
+    u8 size;
+    u16 attr;
+    struct SceSysmemUidCB *next;
+    struct SceSysmemUidCB *PARENT1;
+    void *funcTable;
+} SceSysmemUidCB;
+
 extern s32 D_00003DC4;
 extern s32 D_00003E08;
 extern s32 D_00003E20;
@@ -373,6 +388,8 @@ M2C_UNK sceKernelEnableSubIntr(M2C_UNK, M2C_UNK);
 s32 sceKernelGetAWeDramSaveAddr();
 s32 sceKernelGetMEeDramSaveAddr();
 u32 sceKernelGetSystemTimeLow(void);
+s32 sceKernelGetThreadmanIdType(SceUID uid);
+s32 sceKernelGetUIDcontrolBlock(SceUID uid, SceSysmemUidCB **block);
 M2C_UNK sceKernelRegisterPowerHandlers(M2C_UNK);
 M2C_UNK sceKernelRegisterSubIntrHandler(M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK);
 M2C_UNK sceKernelReleaseSubIntrHandler(M2C_UNK, M2C_UNK);

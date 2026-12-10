@@ -49,6 +49,21 @@ struct D_00002080_s {
     };
 };
 
+/* sysmem UID control block (common header of every kernel object). */
+typedef struct SceSysmemUidCB {
+    struct SceSysmemUidCB *PARENT0;
+    struct SceSysmemUidCB *nextChild;
+    struct SceSysmemUidCB *meta;
+    SceUID uid;
+    char *name;
+    u8 childSize;
+    u8 size;
+    u16 attr;
+    struct SceSysmemUidCB *next;
+    struct SceSysmemUidCB *PARENT1;
+    void *funcTable;
+} SceSysmemUidCB;
+
 static inline u32 pspGetGp(void) {
     u32 gp;
     asm volatile("move %0, $gp" : "=r"(gp));
@@ -105,6 +120,8 @@ s32 sceHprmSetIdleCancelKey(s32 arg0);
 s32 sceHprmSuspend(void);
 s32 sceKernelCpuResumeIntr(s32);
 s32 sceKernelCpuSuspendIntr(void);
+s32 sceKernelGetThreadmanIdType(SceUID uid);
+s32 sceKernelGetUIDcontrolBlock(SceUID uid, SceSysmemUidCB **block);
 s32 sceKernelSetEventFlag(s32, u32);
 M2C_UNK sceSysregUartClkEnable(M2C_UNK);
 M2C_UNK sceSysregUartIoDisable(M2C_UNK);

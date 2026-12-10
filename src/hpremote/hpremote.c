@@ -335,7 +335,56 @@ void func_00000B40(void) {
 INCLUDE_ASM("nonmatchings/hpremote", func_00000B40);
 #endif
 
+#if FW_VERSION == 100
+/* a user-mode caller may only register callbacks created with attr bit 1 */
+static inline u8 isCbAccessible(SceSysmemUidCB *cbCb) {
+    s32 ok;
+
+    if (k1IsUserMode()) {
+        ok = 0;
+        if (cbCb->attr & 2) {
+            ok = 1;
+        }
+    } else {
+        ok = 1;
+    }
+    return ok;
+}
+
+/* 1.00 returns SCE_ERROR_PRIV_REQUIRED even after registering */
+s32 sceHprmRegisterCallback(s32 slot, SceUID cb) {
+    SceSysmemUidCB *cbCb;
+    s32 intr;
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (slot < 0) {
+        setK1(oldK1);
+        return 0x80000102;
+    }
+    if (k1IsUserMode() && slot >= 16) {
+        goto fail;
+    }
+    if (sceKernelGetThreadmanIdType(cb) != 8) {
+        setK1(oldK1);
+        return 0x80000100;
+    }
+    if (sceKernelGetUIDcontrolBlock(cb, &cbCb) != 0) {
+        goto fail;
+    }
+    if (isCbAccessible(cbCb)) {
+        intr = sceKernelCpuSuspendIntr();
+        if (D_00002080.cbIds[slot] < 0) {
+            D_00002080.cbIds[slot] = cb;
+        }
+        sceKernelCpuResumeIntr(intr);
+    }
+fail:
+    setK1(oldK1);
+    return 0x80000023;
+}
+#else
 INCLUDE_ASM("nonmatchings/hpremote", sceHprmRegisterCallback);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/hpremote", sceHprm_driver_FD7DE6CD);
