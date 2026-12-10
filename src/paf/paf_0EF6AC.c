@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
 /* cflags: -O2 -ffunction-sections */
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -112,7 +113,55 @@ void paf::PhScroll::SetShadowRender(paf::PhSRender* cxxp1) {
 }
 #endif
 
+#if FW_VERSION == 100
+struct PhScrollAppear {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual s32 SetStyle(s32, s32, bool);
+};
+struct PhScrollObj {
+    u8 pad0[0x1E8];
+    PhScrollAppear *appear;
+    u8 pad1EC[0x334 - 0x1EC];
+    float f334;
+    float f338;
+    u8 pad33C[8];
+    float f344;
+};
+
+extern "C" void func_000EFA00(void *arg0) {
+    PhScrollObj *self = (PhScrollObj *)arg0;
+    if (self->f344 > 0.0f) {
+        self->appear->SetStyle(6, 0xD, true);
+        self->appear->SetStyle(7, 0xD, true);
+    } else {
+        self->appear->SetStyle(6, 0xD, false);
+        self->appear->SetStyle(7, 0xD, false);
+    }
+    if (self->f344 < self->f334 - self->f338) {
+        self->appear->SetStyle(8, 0xD, true);
+        self->appear->SetStyle(9, 0xD, true);
+    } else {
+        self->appear->SetStyle(8, 0xD, false);
+        self->appear->SetStyle(9, 0xD, false);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000EFA00);
+#endif
 
 #if FW_VERSION == 100
 extern const float D_0019B044;

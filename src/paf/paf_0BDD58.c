@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
 /* cflags[100]: -O2 -fno-merge-constants */
 #include "common.h"
 #include "paf_decls.h"
@@ -212,7 +213,50 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrim8SetStyleEib);
 
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrim8SetStyleEif);
 #else
+#if FW_VERSION == 100
+struct PhSPrimStyleFields {
+    void *vt;
+    u32 flags;
+    paf::PhSRender *render;
+    u8 pad0C[0x14];
+    vec4 f20;
+    vec4 f30;
+    vec4 f40;
+    float f50;
+    float f54;
+    float f58;
+    float f5C;
+    u32 f60;
+    u8 pad64[0x4C];
+    u32 fB0;
+};
+
+s32 func_00069170(s32 self, s32 style, s32 v) {
+    PhSPrimStyleFields *s = (PhSPrimStyleFields *)self;
+    if (style < 13) {
+        return s->render->SetStyle(style, v);
+    }
+    switch (style) {
+    case 14:
+        s->f60 = (s->f60 & 0xFFFF0000) | v;
+        s->flags |= 0x4000;
+        break;
+    case 15:
+        s->f60 = (s->f60 & 0xFF00FFFF) | (v << 16);
+        s->flags |= 0x8000;
+        break;
+    case 24:
+        s->fB0 = v & 3;
+        s->flags |= 0xC000;
+        break;
+    default:
+        return -1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_00069170);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00069234(char *p, s32 id, bool v) __asm__("func_00069234");
@@ -247,7 +291,49 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_00069280);
 INCLUDE_RODATA("nonmatchings/paf_0BDD58", D_00198C04);
 #endif
 
+#if FW_VERSION == 100
+s32 paf::PhSPrim::SetStyle(int style, vec4 const& v) {
+    PhSPrimStyleFields *s = (PhSPrimStyleFields *)this;
+    if (style < 13) {
+        return s->render->SetStyle(style, v);
+    }
+    switch (style) {
+    case 16:
+        s->f20 = v;
+        s->flags |= 0x10000;
+        break;
+    case 18:
+        s->f30 = v;
+        s->flags |= 0x40000;
+        break;
+    case 19:
+        s->f40 = v;
+        break;
+    case 21: {
+        float x = v.x;
+        float y = v.y;
+        s->f54 = y;
+        s->f50 = x;
+        break;
+    }
+    case 22: {
+        float x = v.x;
+        float y = v.y;
+        s->f5C = y;
+        s->f58 = x;
+        break;
+    }
+    case 23:
+        *(vec4 *)&s->f50 = v;
+        break;
+    default:
+        return -1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrim8SetStyleEiRK4vec4);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZNK3paf7PhSPrim8GetStyleEiRi);
@@ -300,7 +386,52 @@ s32 func_000694B4(char *p, s32 id, float *out) {
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000694B4);
 #endif
 
+#if FW_VERSION == 100
+s32 func_000694FC(s32 self, s32 style, s32 out) {
+    const PhSPrimStyleFields *s = (const PhSPrimStyleFields *)self;
+    vec4 &v = *(vec4 *)out;
+    if (__builtin_expect(style < 13, 0)) {
+        return s->render->GetStyle(style, v);
+    }
+    switch (style) {
+    case 16:
+        v = s->f20;
+        break;
+    case 18:
+        v = s->f30;
+        break;
+    case 19:
+        v = s->f40;
+        break;
+    case 21: {
+        float x = s->f50;
+        float y = s->f54;
+        v.x = x;
+        v.y = y;
+        v.w = 0.0f;
+        v.z = 0.0f;
+        break;
+    }
+    case 22: {
+        float x = s->f58;
+        float y = s->f5C;
+        v.x = x;
+        v.y = y;
+        v.w = 0.0f;
+        v.z = 0.0f;
+        break;
+    }
+    case 23:
+        v = *(const vec4 *)&s->f50;
+        break;
+    default:
+        return -1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000694FC);
+#endif
 #endif
 
 #if FW_VERSION < 282
@@ -778,6 +909,10 @@ void func_000C2F78(void* arg0, s32 arg1, void* arg2) {
 }
 #else
 void func_000C2F78(void* arg0, s32 arg1, void* arg2) {
+#if FW_VERSION == 100
+    func_000694FC((s32) arg0, arg1, (s32) arg2);
+#else
     func_000694FC((s32) arg0, arg1);
+#endif
 }
 #endif

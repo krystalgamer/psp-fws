@@ -1,3 +1,4 @@
+/* compiler[100]: 1.5.1 */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -13,13 +14,77 @@ s32 func_0000F1E0(s32 arg0, s32 arg1, s32 arg2) {
     return func_0000FF30(arg0, arg1, 0x400, arg2, 0);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00034E18(s32 res, u16 id);
+
+extern "C" s32 func_0000F204(s32 *self, s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize) {
+    u8 *ptr;
+    s32 err = -0x76;
+    if (*self != 0) goto fail;
+    ptr = 0;
+    err = func_0000FF30((s32)self, a1, 0x400, 0, (s32)&ptr);
+    if (err != 0) goto fail;
+    {
+        u32 base = func_00034E18((s32)self, 0xF004);
+        u16 tag = ptr[1] << 8;
+        tag |= ptr[0];
+        *outTag = tag;
+        u32 a = (ptr[9] << 8) | ptr[8];
+        u32 b = (ptr[10] << 16) | a;
+        u32 off = base + ((ptr[11] << 24) | b);
+        u32 c = (ptr[5] << 8) | ptr[4];
+        u32 d = (ptr[6] << 16) | c;
+        u32 sz = (ptr[7] << 24) | d;
+        *outOff = off;
+        *outSize = sz;
+    }
+    return 0;
+fail:
+    *outTag = 0;
+    *outOff = 0;
+    *outSize = 0;
+    return err;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_0000F204);
+#endif
 
 s32 func_0000F2D0(s32 *arg0, s32 arg1, s32 *arg2) {
     func_0000FF30(arg0, arg1, 0x500, arg2, 0);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0000F2F4(s32 *self, s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize) {
+    u8 *ptr;
+    s32 err = -0x76;
+    if (*self != 0) goto fail;
+    ptr = 0;
+    err = func_0000FF30((s32)self, a1, 0x500, 0, (s32)&ptr);
+    if (err != 0) goto fail;
+    {
+        u32 base = func_00034E18((s32)self, 0xF006);
+        u16 tag = ptr[1] << 8;
+        tag |= ptr[0];
+        *outTag = tag;
+        u32 a = (ptr[9] << 8) | ptr[8];
+        u32 b = (ptr[10] << 16) | a;
+        u32 off = base + ((ptr[11] << 24) | b);
+        u32 c = (ptr[5] << 8) | ptr[4];
+        u32 d = (ptr[6] << 16) | c;
+        u32 sz = (ptr[7] << 24) | d;
+        *outOff = off;
+        *outSize = sz;
+    }
+    return 0;
+fail:
+    *outTag = 0;
+    *outOff = 0;
+    *outSize = 0;
+    return err;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_0000F2F4);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00033B6C(void *a0, void *a1, u16 *out_type, u8 **out_ptr, u32 *out_size) {
@@ -45,9 +110,73 @@ s32 func_0000F458(s32 arg0, const char *name, s32 *out) {
     return func_0000FF30(arg0, (s32) name, 0x600, (s32) out, 0);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0000F47C(s32 *self, s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize) {
+    u8 *ptr;
+    s32 err = -0x76;
+    if (*self != 0) goto fail;
+    ptr = 0;
+    err = func_0000FF30((s32)self, a1, 0x600, 0, (s32)&ptr);
+    if (err != 0) goto fail;
+    {
+        u32 base = func_00034E18((s32)self, 0xF005);
+        u16 tag = ptr[1] << 8;
+        tag |= ptr[0];
+        *outTag = tag;
+        u32 a = (ptr[0x11] << 8) | ptr[0x10];
+        u32 b = (ptr[0x12] << 16) | a;
+        *outOff = base + ((ptr[0x13] << 24) | b);
+        u32 c = (ptr[0xD] << 8) | ptr[0xC];
+        u32 d = (ptr[0xE] << 16) | c;
+        *outSize = (ptr[0xF] << 24) | d;
+    }
+    return 0;
+fail:
+    *outTag = 0;
+    *outOff = 0;
+    *outSize = 0;
+    return err;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_0000F47C);
+#endif
 
+#if FW_VERSION == 100
+extern "C" char *PAF_Resource_DOMGetNodeData(const u8 *);
+
+extern "C" s32 func_00033D54(s32 self, const u8 *node, u32 *outOff1, u32 *outSz1, u32 *outOff2, u32 *outSz2) {
+    *outOff1 = 0;
+    *outOff2 = 0;
+    u32 base = func_00034E18(self, 0xF005);
+    u8 *ptr = (u8 *)PAF_Resource_DOMGetNodeData(node);
+    if (ptr == 0) return -0x66;
+    {
+        u32 a = (ptr[0xD] << 8) | ptr[0xC];
+        u32 b = (ptr[0xE] << 16) | a;
+        u32 sz1 = (ptr[0xF] << 24) | b;
+        *outSz1 = sz1;
+        if (sz1 != 0) {
+            u32 c = (ptr[0x11] << 8) | ptr[0x10];
+            u32 d = (ptr[0x12] << 16) | c;
+            *outOff1 = base + ((ptr[0x13] << 24) | d);
+        }
+    }
+    {
+        u32 a = (ptr[0x15] << 8) | ptr[0x14];
+        u32 b = (ptr[0x16] << 16) | a;
+        u32 sz2 = (ptr[0x17] << 24) | b;
+        *outSz2 = sz2;
+        if (sz2 != 0) {
+            u32 c = (ptr[0x19] << 8) | ptr[0x18];
+            u32 d = (ptr[0x1A] << 16) | c;
+            *outOff2 = base + ((ptr[0x1B] << 24) | d);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00033D54);
+#endif
 
 extern "C" s32 func_00034E18(s32 res, u16 id);
 extern "C" char *PAF_Resource_DOMGetNodeData(const u8 *);
