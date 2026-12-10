@@ -344,7 +344,40 @@ extern "C" s32 func_00043D88(Msv43D88 *self, s32 a1) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct Item5DE98 {
+    u32 f0, f4, f8;
+    void *fC;
+};
+struct S5DE98 {
+    u8 p0[0x28];
+    void *f28;
+    u8 p2C[8];
+    u16 f34;
+    u16 f36;
+    u32 f38;
+    Item5DE98 *f3C;
+};
+extern "C" void func_0005DE98(void *self_v) {
+    S5DE98 *self = (S5DE98 *)self_v;
+    if (self != 0) {
+        if (self->f28 != 0) {
+            func_00041C08(self->f28);
+        }
+        if (self->f3C != 0) {
+            for (u32 i = 0; i < self->f34; i++) {
+                if (self->f3C[i].fC != 0) {
+                    func_00041C08(self->f3C[i].fC);
+                }
+            }
+            func_00041C08(self->f3C);
+        }
+    }
+    func_00041C08(self);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_0005DE98);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_0005DF48);
 

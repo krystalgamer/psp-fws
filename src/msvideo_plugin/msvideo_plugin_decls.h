@@ -5604,7 +5604,11 @@ s32 func_00003684(s32);
 void func_00003868(void);
 void func_00003928(void);
 void func_00003A6C(void);
+#if FW_VERSION == 100
+void func_00003AB0(s32);
+#else
 s32 func_00003AB0(s32);
+#endif
 void func_00003D44(void *arg0);
 s32 func_00003E44(s32 arg0);
 void func_00003E88(struct Unk_func_00003E88_0 *arg0);
