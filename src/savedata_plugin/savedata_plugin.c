@@ -911,7 +911,34 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000B18);
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021ABC);
 #endif
 
+#if FW_VERSION == 100
+struct SdHost0F20 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
+    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
+    virtual paf::View *GetView();
+};
+void func_00000F20(s32 a0) {
+    void *o = (void *) a0;
+    paf::PhWidget *w = (paf::PhWidget *) M2C_FIELD(o, SdHost0F20 **, 0x1C)->GetView()->PageRoot((const char *) &D_0002197C);
+    if (w == 0) return;
+    w = (paf::PhWidget *) M2C_FIELD(o, SdHost0F20 **, 0x1C)->GetView()->PageRoot((const char *) &D_0002197C);
+    if (w == 0) return;
+    func_00004670(w, o, 1);
+    func_00005E68(M2C_FIELD(o, void **, 0x20), 0);
+    func_0000D214(M2C_FIELD(o, s32 *, 0x28));
+    func_00009EC0(M2C_FIELD(o, s32 *, 0x28));
+    if (__builtin_expect(M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x58) != 0, 1)) {
+        func_000040D0(M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x58));
+    }
+    func_00003234(M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x58), (s32) w);
+    func_00004950(o);
+    sceVshCommonGui_01B60A5C(M2C_FIELD(M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x58), s32 *, 0x1C), 200.0f, 0.0f);
+    void *jm = M2C_FIELD(o, void **, 0x18);
+    func_0000E500(jm, Job_Start(0, (M2C_UNK *) func_00000ED0, o, -1, -1, (M2C_UNK *) func_00000F54));
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000F20);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000DC0);

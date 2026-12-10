@@ -2539,7 +2539,7 @@ void func_00000B18(void *, s32);
 M2C_UNK func_00000D10(void *, M2C_UNK);
 void func_00000DBC(void *arg0);
 void func_00000E40(void *arg0);
-s32 func_00000F20(s32);
+void func_00000F20(s32);
 s32 func_00001124(void *arg0, s32 job);
 s32 func_00001340(void *arg0, s32 arg1);
 s32 func_00001478(struct Unk_func_00001478_0 *arg0, s32 arg1);
