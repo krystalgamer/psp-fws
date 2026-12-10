@@ -438,7 +438,46 @@ extern "C" s32 func_0002E704(s32 a0, s32 idx, Rec_2E704 *out) {
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002E704);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+    extern const char D_000445E4[];
+    char *sce_paf_private_strcpy(char *, const char *);
+    char *sce_paf_private_strcat(char *, const char *);
+}
+
+extern "C" s32 func_0002E7D0(const char *name, u8 *dir, u32 *out) {
+    char buf[0x100];
+    sce_paf_private_strcpy(buf, (const char *)(dir + 8));
+    sce_paf_private_strcat(buf, D_000445E4);
+    sce_paf_private_strcat(buf, name);
+    sce_paf_private_strcat(buf, ".MPS");
+    void *fp = ((void *(*)(const char *))func_0002DF54)(buf);
+    s32 ret = 0;
+    if (fp == 0) {
+        ret = 2;
+        goto done;
+    }
+    if (((s32 (*)(void *, s32, s32))func_0002E03C)(fp, 0, 2) != 0) {
+        ((void (*)(void *))func_0002DFC8)(fp);
+        ret = 2;
+        goto done;
+    }
+    *out = ((u32 (*)(void *))func_0002E058)(fp) >> 11;
+    if (((s32 (*)(void *, s32, s32))func_0002E03C)(fp, 0, 0) != 0) {
+        ((void (*)(void *))func_0002DFC8)(fp);
+        ret = 2;
+        goto done;
+    }
+    if (((s32 (*)(void *))func_0002DFC8)(fp) == 1) {
+        ret = 5;
+    }
+done:
+    ((void (*)(void *))func_0002DFC8)(fp);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002E7D0);
+#endif
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_000445D4);
 
