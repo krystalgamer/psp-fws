@@ -41,3 +41,4 @@ _sce_pspnet_resolver_strncasecmp = 0x000006E0; // type:func
 create_query_message = 0x00000E34; // type:func
 parse_dns_header = 0x00001210; // type:func
 get_domain_name = 0x000016D4; // type:func
+memcpy = 0x00001CB8; // type:func

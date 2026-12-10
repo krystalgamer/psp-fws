@@ -3687,7 +3687,34 @@ u32 func_00004E94(s32 index) {
 }
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+s32 func_00004F60(s32 arg0) {
+    s32 ret = 0;
+    s32 r;
+
+    if (arg0 != 0) {
+        return 0x80220081;
+    }
+    r = sceKernelRegisterIntrHandler(7, 1, sceMScmHCIrqPrimaryHandler, &D_00006F14, NULL);
+    if (r != 0) {
+        ret = 0xC0220000;
+    } else {
+        r = sceKernelRegisterIntrHandler(0x3C, 1, func_00004D30, &D_00006F14, NULL);
+        if (r != 0) {
+            sceKernelReleaseIntrHandler(7);
+            ret = 0xC0220000;
+        } else {
+            r = sceKernelRegisterIntrHandler(0x3D, 1, func_00004D30, &D_00006F14, NULL);
+            if (r != 0) {
+                sceKernelReleaseIntrHandler(0x3C);
+                sceKernelReleaseIntrHandler(7);
+                ret = 0xC0220000;
+            }
+        }
+    }
+    return ret;
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/mscm", func_00004F60);
 #endif
 
