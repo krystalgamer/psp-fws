@@ -1066,7 +1066,47 @@ extern "C" s32 func_0003FEF8(O3FEF8 *o, M3FEF8 *msg) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003FEF8);
 #endif
 
+#if FW_VERSION == 100
+struct Node3FF80 {
+    u8 pad00[0x218];
+    s32 next;
+    void *parent;
+};
+
+struct List3FF80 {
+    u8 pad00[0xE8];
+    s32 count;
+    Node3FF80 *head;
+};
+
+extern "C" s32 func_000400FC(s32, u32);
+
+extern "C" s32 func_0003FF80(List3FF80 *list, Node3FF80 *node) {
+    if (list == 0 || node == 0) {
+        return 0x5001;
+    }
+    s32 n = list->count;
+    if (n == 0) {
+        if (list->head != 0) {
+            return 0x5001;
+        }
+        list->head = node;
+    } else {
+        Node3FF80 *tail = (Node3FF80 *) func_000400FC((s32) list, n - 1);
+        if (tail->next != 0) {
+            return 0x5001;
+        }
+        Node3FF80 *tail2 = (Node3FF80 *) func_000400FC((s32) list, list->count - 1);
+        n = list->count;
+        tail2->next = (s32) node;
+    }
+    node->parent = list;
+    list->count = n + 1;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003FF80);
+#endif
 
 #if FW_VERSION == 100
 struct LNode_40020 {
