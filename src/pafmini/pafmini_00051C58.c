@@ -4262,7 +4262,43 @@ INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_000D8568);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_000D856C);
 
+#if FW_VERSION == 100
+struct V4_7502C;
+extern "C" {
+extern V4_7502C D_0010FB00;
+}
+struct Obj_747C0 {
+    u8 pad0[0x334];
+    s32 cur334;
+    u8 pad338[0x50];
+    paf::PhWidget *w388;
+    paf::PhWidget *w38C;
+    paf::PhWidget *fields[4];
+};
+extern "C" s32 func_000747C0(s32 self_, s32 dir) {
+    Obj_747C0 *self = (Obj_747C0 *)self_;
+    s32 ok = 0;
+    if (dir > 0) {
+        if (self->cur334 < 3) {
+            self->cur334++;
+            ok = 1;
+        }
+    } else {
+        if (self->cur334 > 0) {
+            self->cur334--;
+            ok = 1;
+        }
+    }
+    if (!ok) return 0;
+    vec4 pos;
+    pos = self->fields[self->cur334]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)) + *(const vec4 *)&D_0010FB00;
+    self->fields[self->cur334]->SetFocus(0, false);
+    self->w388->SetAnim(0x1000001, 100.0f, 0.0f, 4, pos);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000747C0);
+#endif
 
 s32 func_0005BF74(struct Unk_func_0005BF74_0 *arg0) {
     return arg0->unk330 == 0;
