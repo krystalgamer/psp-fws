@@ -495,7 +495,46 @@ s32 func_00001050(SceIoIob *iob, char *dev, s32 cmd, void *indata, s32 inlen, vo
 INCLUDE_ASM("nonmatchings/sircs", func_00001050);
 #endif
 
+#if FW_VERSION == 100
+s32 func_000011E4(s32 baud) {
+    volatile u32 tmp;
+    s32 intr;
+    s32 v;
+
+    if (D_00002720.inited == 0) {
+        return 0x80020323;
+    }
+    if (baud != 9600 && baud != 14400 && baud != 19200 && baud != 38400 && baud != 57600 && baud != 115200) {
+        return 0x802A0002;
+    }
+    {
+        volatile u32 *hw = (volatile u32 *)0xBE540000;
+        intr = sceKernelCpuSuspendIntr();
+        tmp = hw[12];
+        tmp &= ~1;
+        hw[12] = tmp;
+        tmp = hw[11];
+        hw[9] = 24000000 / (baud * 16);
+        if (D_00002720.unk10 == 0) {
+            v = 1536000000 / (s32)(D_00002720.unk8[0] * 16);
+            hw[10] = v - (v / 64) * 64;
+        } else {
+            hw[10] = 0;
+        }
+        hw[11] = tmp;
+        hw[8] = 24000000 / (baud * 16);
+        tmp = hw[12];
+        tmp |= 1;
+        hw[12] = tmp;
+        D_00002720.unk8[0] = baud;
+        D_00002720.unk8[1] = (1000000 / baud) << 7;
+        sceKernelCpuResumeIntr(intr);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sircs", func_000011E4);
+#endif
 
 #if FW_VERSION < 271
 s32 func_00001390(s32 *out) {
