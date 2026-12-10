@@ -430,7 +430,39 @@ Class_00021E38::Class_00021E38(s32 arg1) : Class_000226A0(arg1) {
 Class_00021E38::~Class_00021E38() {
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00003F78);
+struct SdHost3F78 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
+    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
+    virtual paf::View *GetView();
+};
+struct SdItem3F78 { u8 pad0[0x10]; s32 id; u8 pad14[8]; void *sub; u8 pad20[4]; paf::SurfaceRCPtr<paf::Surface> tex; };
+extern "C" void func_0000EAD0(paf::View *view, paf::PhWidget *widget, s32 idx, paf::SurfaceRCPtr<paf::Surface> &tex);
+extern "C" s32 func_00003F78(void *o, SdItem3F78 *item) {
+    if (M2C_FIELD(o, u8 *, 0x51) != 0) return 0;
+    void **list = M2C_FIELD(o, void ***, 0x38);
+    paf::View *view = M2C_FIELD(o, SdHost3F78 **, 0x1C)->GetView();
+    void *sub = item->sub;
+    if (M2C_FIELD(sub, s32 *, 0x10) == 2) {
+        func_0000E6A0((s32) view, list, item->id);
+        {
+            paf::SurfaceRCPtr<paf::Surface> t(0);
+            func_00005A64(&item->tex, (M2C_UNK) t.ptr);
+        }
+    } else if (M2C_FIELD(o, u8 *, 0x50) != 0 && M2C_FIELD(sub, u8 *, 0xA30) != 0 && M2C_FIELD(o, u8 *, 0x50) < M2C_FIELD(sub, u8 *, 0xA30)) {
+        func_0000E8B8((s32) view, list, item->id);
+        {
+            paf::SurfaceRCPtr<paf::Surface> t(0);
+            func_00005A64(&item->tex, (M2C_UNK) t.ptr);
+        }
+    } else {
+        func_0000EAD0(view, (paf::PhWidget *) list, item->id, item->tex);
+        {
+            paf::SurfaceRCPtr<paf::Surface> t(0);
+            func_00005A64(&item->tex, (M2C_UNK) t.ptr);
+        }
+    }
+    return 1;
+}
 
 extern "C" void func_00004158(paf::PhWidget *w, void *o);
 
