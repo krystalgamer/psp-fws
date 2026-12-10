@@ -148,3 +148,4 @@ xx_stat = 0x00001DAC; // type:func
 parsefile = 0x000038C0; // type:func
 parsedev = 0x00003730; // type:func
 parse_alias = 0x00003830; // type:func
+s_iofilemgr_c = 0x0000449C; // rom:0x451C
