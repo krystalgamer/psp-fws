@@ -294,7 +294,44 @@ INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00056908);
 
 INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00056B7C);
 
-INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00056D04);
+extern "C" {
+s32 func_0004A074(void *, s32);
+s32 func_00037D88(s32);
+}
+
+extern "C" s32 func_00056D04(void *self, Bmp_565E8 *bmp, void *dst_v, Info_565E8 *info, s32 cb_i, s32 cbArg_i) {
+    u8 *dst = (u8 *)dst_v;
+    s32 (*cb)(void *) = (s32 (*)(void *))cb_i;
+    void *cbArg = (void *)cbArg_i;
+    u32 w = ((u32 *)info)[0];
+    u32 h = ((u32 *)info)[1];
+    s32 pitch = func_0004A074(info, 0);
+    u8 *p = dst;
+    if (!((u8 *)bmp)[1]) {
+        p = dst + (h - 1) * pitch;
+        pitch = -pitch;
+    }
+    u32 rowBytes = (w + 3) & ~3U;
+    u8 *buf = (u8 *)sce_paf_private_malloc(rowBytes);
+    if (!buf) {
+        return 0;
+    }
+    for (u32 y = 0; y < h; y++) {
+        if (cb && cb(cbArg)) {
+            sce_paf_private_free(buf);
+            func_00037D88(7);
+            return 0;
+        }
+        if (!func_00058A64((s32)bmp, (s32)buf, rowBytes)) {
+            sce_paf_private_free(buf);
+            return 0;
+        }
+        sce_paf_private_memcpy(p, buf, w);
+        p += pitch;
+    }
+    sce_paf_private_free(buf);
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00056E58);
 
