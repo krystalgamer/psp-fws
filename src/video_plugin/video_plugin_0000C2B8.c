@@ -841,7 +841,30 @@ s32 func_0000E92C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x1C);
 }
 
+#if FW_VERSION == 100
+extern "C" {
+    extern const char D_00041928[];
+    extern const char D_00041940[];
+}
+
+extern "C" void func_0000E934(u8 *self, u32 vol) {
+    if (vol >= 3) {
+        return;
+    }
+    void *core = *(void **)(self + 8);
+    if (__builtin_expect(core != 0, 0)) {
+        s32 r = ((s32 (*)(void *, u32))(*(void ***)core)[0xD4 / 4])(core, vol);
+        if (r != 0) {
+            sce_paf_private_printf(D_00041928, D_00041940, 0x6FF);
+            sce_paf_private_printf("VideoCore::setVolumeLevel() returns error(%08x)\n", r);
+        } else {
+            *(u32 *)(self + 0x1C) = vol;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000E934);
+#endif
 
 typedef s32 (*VFAC_E9D0)(void *);
 typedef void (*VFB0_E9D0)(void *);

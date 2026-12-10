@@ -882,7 +882,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002F3C8);
 #if FW_VERSION == 100
 extern char D_000446E8[];
 extern "C" void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *, void *);
-extern "C" void func_00030040(void *);
+extern "C" s32 func_00030040(void *);
 
 struct Vec4_2F654 {
     f32 x, y, z, w;
@@ -1054,9 +1054,74 @@ extern "C" void func_0002FFE0(s32 a0) {
     *(u8 *)(a0 + 0x414) = 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030040);
+#if FW_VERSION == 100
+extern "C" {
+    void _ZN3paf7SurfaceC1Eii9ImageMode10ImageOrderbiPvi(void *, s32, s32, s32, s32, bool, s32, void *, s32);
+    s32 sceMpegBaseCscInit(s32);
+    s32 _ZN3paf7PhSPrim8SetStyleEiRK4vec4(void *, s32, const vec4 *);
+}
 
+extern "C" s32 func_00030040(void *arg0) {
+    u8 *self = (u8 *)arg0;
+    void *m420 = self + 0x420;
+    void *surf = ::operator new(0x78);
+    _ZN3paf7SurfaceC1Eii9ImageMode10ImageOrderbiPvi(surf, 0x100, 0x1E1, 3, 1, false, 1, 0, 0);
+    func_00004FD4((s32)m420, (s32)surf);
+    func_0002FFE0((s32)self);
+    sceMpegBaseCscInit(0x100);
+    *(bool *)(self + 0x428) = false;
+    vec4 v;
+    vec4 *p = &v;
+    f32 z = 0.0f;
+    f32 h = 135.0f;
+    f32 o = 1.0f;
+    p->x = z; p->y = h; p->z = z; p->w = o;
+    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x280, 0x10, p);
+    f32 w = 480.0f;
+    f32 t = 2.0f;
+    p->x = w; p->y = t; p->z = z; p->w = o;
+    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x280, 0x12, p);
+    p->x = z; p->y = -135.0f; p->z = z; p->w = o;
+    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x340, 0x10, p);
+    p->x = w; p->y = t; p->z = z; p->w = o;
+    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x340, 0x12, p);
+    return 1;
+}
+#else
+INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030040);
+#endif
+
+#if FW_VERSION == 100
+extern "C" {
+    void func_00030E7C(void *);
+    void _ZN3paf7PhEventC1Ejjjiiii(void *, u32, u32, u32, s32, s32, s32, s32);
+    s32 _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(void *, s32, paf::PhEvent *);
+}
+
+struct PhEvent301A4 {
+    void *vt;
+    s32 f4, f8, fC, f10, f14, f18, f1C;
+    inline PhEvent301A4(u32 a, u32 b, u32 c, s32 d, s32 e, s32 f, s32 g) {
+        _ZN3paf7PhEventC1Ejjjiiii(this, a, b, c, d, e, f, g);
+    }
+    inline ~PhEvent301A4() { vt = &D_00041668; }
+};
+
+extern "C" void func_000301A4(u8 *self, vec4 *v) {
+    *(vec4 *)(self + 0x20) = *v;
+    bool full = (v->x == 480.0f && v->y == 272.0f);
+    self[0x412] = full;
+    void *h = *(void **)(self + 4);
+    if (__builtin_expect(h != 0, 0)) {
+        PhEvent301A4 ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+        ev.fC = (self[0x412] != 0);
+        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(h, 0x80005, (paf::PhEvent *)&ev);
+    }
+    func_00030E7C(self);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000301A4);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030294);
 
@@ -1066,7 +1131,6 @@ extern "C" {
     extern s32 D_000453A8;
     s32 sceKernelGetThreadCurrentPriority(void);
     s32 sceKernelChangeThreadPriority(s32, s32);
-    void _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(void *, s32, paf::PhEvent *);
     void func_0003057C(s32, s32);
     void func_00031828(s32, s32);
     void func_0003049C(C3049C *);
@@ -1192,7 +1256,54 @@ void func_00030B7C(void *arg0) {
     func_00030BD8((s32) arg0, (s32) M2C_FIELD(arg0, u8 *, 0x411));
 }
 
+#if FW_VERSION == 100
+extern "C" {
+    void func_00031094(void *, s32, s32);
+    void func_000312EC(void *, s32, s32, s32);
+    void _ZN3paf7PhSPrim6RenderEPKNS_8PhWidgetERK4vec4(void *, void *, const vec4 *);
+}
+
+void func_00030BD8(s32 a0, s32 a1_in) {
+    u8 *self = (u8 *)a0;
+    u8 a1 = (u8)a1_in;
+    if (self[0x410] != 0) {
+        if (self[0x414] != 0) {
+            func_0002FFE0((s32)self);
+        }
+        s32 odd = 0;
+        for (s32 i = 0; i < *(s32 *)(self + 0x530); i++) {
+            func_00031094(self, i, odd);
+            if (i == *(s32 *)(self + 0x530) - 1) {
+                func_0003050C((s32 *)self);
+            }
+            func_000312EC(self, i, a1, odd);
+            odd ^= 1;
+            if (i == *(s32 *)(self + 0x530) - 1) {
+                vec4 v;
+                v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; v.w = 1.0f;
+                _ZN3paf7PhSPrim6RenderEPKNS_8PhWidgetERK4vec4(self + 0x280, *(void **)(self + 4), &v);
+                v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; v.w = 1.0f;
+                _ZN3paf7PhSPrim6RenderEPKNS_8PhWidgetERK4vec4(self + 0x340, *(void **)(self + 4), &v);
+            }
+            if (i == *(s32 *)(self + 0x530) - 1 || (i & 1) != 0) {
+                func_00031804((s32)self);
+            }
+        }
+    } else {
+        for (s32 i = 0; i < *(s32 *)(self + 0x530); i++) {
+            func_00031094(self, i, 0);
+            if (i == 3) {
+                func_0003050C((s32 *)self);
+            }
+            func_000312EC(self, i, 0, 0);
+            func_00031804((s32)self);
+        }
+        self[0x414] = 1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030BD8);
+#endif
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_00044690);
 
@@ -1290,7 +1401,27 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031094);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000312EC);
 
+#if FW_VERSION == 100
+extern "C" void *_ZNK3paf7PhScene9GetCameraEi(void *, s32);
+
+typedef paf::SurfaceRCPtr<paf::Surface> (*GetSurfFn_31740)(void *);
+
+extern "C" void func_00031740(u8 *self) {
+    void *scene = *(void **)(*(u8 **)(self + 4) + 0x1D0);
+    u8 *cam = (u8 *)_ZNK3paf7PhScene9GetCameraEi(scene, 0);
+    paf::SurfaceRCPtr<paf::Surface> surf = ((GetSurfFn_31740)func_00004B8C)(cam + 0x454);
+    if (surf.ptr != 0) {
+        paf::Surface *dst = *(paf::Surface **)(self + 0x424);
+        if (__builtin_expect(dst != 0, 0)) {
+            s32 page = surf.ptr->GetActivePage((paf::Surface::PageMode)1);
+            dst->Copy(0, surf, page);
+            self[0x428] = 1;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031740);
+#endif
 
 void func_00031804(s32 arg0) {
     paf::PhApplication::FinishDispList();
@@ -1714,7 +1845,35 @@ extern "C" void func_00033764(Q32 *self_, s32 idx_, P32 *) {
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00033764);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00033834(paf::PhWidget *self, const paf::SurfaceRCPtr<paf::Surface> &tex, s32 idx) {
+    if (idx <= 0) {
+        self->paf::PhWidget::SetTexture(tex, idx);
+        return 0;
+    }
+    s32 n = (idx & 0xFFFF) - 1;
+    if (n < 0) {
+        if (n >= 0x13) {
+            return -1;
+        }
+    }
+    paf::PhWidget *w = ((paf::PhWidget **)((u8 *)self + 0x460))[n];
+    if (w == 0) {
+        return -1;
+    }
+    s32 flags = idx >> 24;
+    if (flags & 2) {
+        w->SetTexture(tex, 2);
+    } else if (flags & 1) {
+        w->SetTexture(tex, 3);
+    } else {
+        w->SetTexture(tex, 0);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00033834);
+#endif
 
 #if FW_VERSION == 100
 extern s32 D_0004599C;
@@ -1941,7 +2100,38 @@ s32 func_00033DA4(s32 arg0) {
     return temp_v0;
 }
 
+#if FW_VERSION == 100
+struct W33DF8 {
+    u8 pad[0x460];
+    paf::PhWidget *arr[19];
+};
+
+extern "C" s32 func_00033DF8(paf::PhWidget *self, s32 style, s32 a2, s32 a3) {
+    if (style <= 0) {
+        return self->paf::PhWidget::SetStyle(style, a2, a3);
+    }
+    if ((u32)(style - 1) < 0x13) {
+        s32 idx = (style & 0xFFFF) - 1;
+        paf::PhWidget *w = ((W33DF8 *)self)->arr[idx];
+        if (w == 0) {
+            return -1;
+        }
+        return ((s32 (*)(paf::PhWidget *, s32, s32))(*(void ***)w)[0x6C / 4])(w, a2, a3);
+    }
+    if (style == 0x14) {
+        paf::PhWidget **arr = ((W33DF8 *)self)->arr;
+        for (s32 i = 0; i < 0x13; i++) {
+            paf::PhWidget *w = arr[i];
+            if (__builtin_expect(w != 0, 0)) {
+                w->SetStyle(3, a2, a3);
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00033DF8);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00033EE0);
 
