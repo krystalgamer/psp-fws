@@ -219,6 +219,193 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", sceCccJIStoUCS);
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C75F8);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+u32 func_000C7550(u32, u32);
+u32 func_000C75F8(u32, u32);
+void func_000C743C(u8 **, u32);
+void func_000C6F80(u8 **, u32);
+void sceCccEncodeUTF16(u16 **, u32);
+extern u16 D_001A7DE4;
+}
+
+extern "C" u32 sceCccUTF8toUTF16(u16 *dst, u32 dstSize, const u8 *src) {
+    u16 buf[8];
+    u16 *p;
+    u32 count = 0;
+    u32 rem = dstSize - 2;
+    if (dstSize < 2) {
+        return 0;
+    }
+    u32 ucs;
+    while ((ucs = sceCccDecodeUTF8(&src)) != 0) {
+        p = buf;
+        sceCccEncodeUTF16(&p, ucs);
+        u32 n = (u32)(p - buf);
+        u32 bytes = n * 2;
+        if (bytes > rem) {
+            break;
+        }
+        rem -= bytes;
+        u16 *q = buf;
+        while (n-- != 0) {
+            *dst++ = *q++;
+        }
+        count++;
+    }
+    *dst = 0;
+    return count;
+}
+
+extern "C" u32 func_000C7754(u8 *dst, u32 dstSize, const u8 *src) {
+    u8 buf[16];
+    u8 *p;
+    u32 count = 0;
+    u32 rem = dstSize - 1;
+    if (dstSize == 0) {
+        return 0;
+    }
+    u32 ucs;
+    while ((ucs = sceCccDecodeUTF8(&src)) != 0) {
+        p = buf;
+        u32 sjis = func_000C7550(ucs, D_001A7DE4);
+        if (sjis == 0) {
+            break;
+        }
+        func_000C743C(&p, sjis);
+        u32 len = (u32)(p - buf);
+        if (len > rem) {
+            break;
+        }
+        rem -= len;
+        u8 *q = buf;
+        while (len-- != 0) {
+            *dst++ = *q++;
+        }
+        count++;
+    }
+    *dst = 0;
+    return count;
+}
+
+extern "C" u32 func_000C782C(u8 *dst, u32 dstSize, const u8 *src) {
+    u8 buf[16];
+    u8 *p;
+    u32 count = 0;
+    u32 rem = dstSize - 1;
+    if (dstSize == 0) {
+        return 0;
+    }
+    u32 sjis;
+    while ((sjis = func_000C7064(&src)) != 0) {
+        p = buf;
+        u32 ucs = func_000C75F8(sjis, D_0013BAB8);
+        if (ucs == 0) {
+            break;
+        }
+        func_000C6F80(&p, ucs);
+        u32 len = (u32)(p - buf);
+        if (len > rem) {
+            break;
+        }
+        rem -= len;
+        u8 *q = buf;
+        while (len-- != 0) {
+            *dst++ = *q++;
+        }
+        count++;
+    }
+    *dst = 0;
+    return count;
+}
+
+extern "C" u32 sceCccSJIStoUTF16(u16 *dst, u32 dstSize, const u8 *src) {
+    u16 buf[8];
+    u16 *p;
+    u32 count = 0;
+    u32 rem = dstSize - 2;
+    if (dstSize < 2) {
+        return 0;
+    }
+    u32 sjis;
+    while ((sjis = func_000C7064(&src)) != 0) {
+        p = buf;
+        u32 ucs = func_000C75F8(sjis, D_0013BABC);
+        sceCccEncodeUTF16(&p, ucs);
+        u32 n = (u32)(p - buf);
+        u32 bytes = n * 2;
+        if (bytes > rem) {
+            break;
+        }
+        rem -= bytes;
+        u16 *q = buf;
+        while (n-- != 0) {
+            *dst++ = *q++;
+        }
+        count++;
+    }
+    *dst = 0;
+    return count;
+}
+
+extern "C" u32 sceCccUTF16toSJIS(u8 *dst, u32 dstSize, const u16 *src) {
+    u8 buf[16];
+    u8 *p;
+    u32 count = 0;
+    u32 rem = dstSize - 1;
+    if (dstSize == 0) {
+        return 0;
+    }
+    u32 ucs;
+    while ((ucs = sceCccDecodeUTF16(&src)) != 0) {
+        p = buf;
+        u32 sjis = func_000C7550(ucs, D_001A7DE4);
+        if (sjis == 0) {
+            break;
+        }
+        func_000C743C(&p, sjis);
+        u32 len = (u32)(p - buf);
+        if (len > rem) {
+            break;
+        }
+        rem -= len;
+        u8 *q = buf;
+        while (len-- != 0) {
+            *dst++ = *q++;
+        }
+        count++;
+    }
+    *dst = 0;
+    return count;
+}
+
+extern "C" u32 sceCccUTF16toUTF8(u8 *dst, u32 dstSize, const u16 *src) {
+    u8 buf[16];
+    u8 *p;
+    u32 count = 0;
+    u32 rem = dstSize - 1;
+    if (dstSize == 0) {
+        return 0;
+    }
+    u32 ucs;
+    while ((ucs = sceCccDecodeUTF16(&src)) != 0) {
+        p = buf;
+        func_000C6F80(&p, ucs);
+        u32 len = (u32)(p - buf);
+        if (len > rem) {
+            break;
+        }
+        rem -= len;
+        u8 *q = buf;
+        while (len-- != 0) {
+            *dst++ = *q++;
+        }
+        count++;
+    }
+    *dst = 0;
+    return count;
+}
+#else
 #if FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", sceCccUTF8toUTF16);
 #endif
@@ -247,6 +434,7 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", sceCccSJIStoUTF16);
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", sceCccUTF16toSJIS);
 
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", sceCccUTF16toUTF8);
+#endif
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", scePaf_B9383A25);
