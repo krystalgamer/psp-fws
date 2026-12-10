@@ -1077,7 +1077,66 @@ s32 func_00117D98(s32 arg0) {
     sceRegCloseRegistry();
     return 0;
 }
+#if FW_VERSION == 100
+struct RegParam_BEB2C {
+    u32 regtype;
+    char name[0x100];
+    u32 namelen;
+    u32 unk2;
+    u32 unk3;
+};
+extern "C" const char D_0013165C[];
+
+extern "C" s32 func_000BEB2C(void) {
+    RegParam_BEB2C reg;
+    char cat[0x101];
+    char key[0x101];
+    s32 hReg;
+    s32 hCat;
+    s32 hKey;
+    u32 type;
+    u32 size;
+    s32 val;
+
+    sce_paf_private_memset(&reg, 0, sizeof(reg));
+    reg.regtype = 1;
+    sce_paf_private_strcpy(reg.name, D_001314E8);
+    reg.namelen = 0;
+    reg.unk2 = 0;
+    reg.unk3 = 0;
+    if (((s32 (*)(RegParam_BEB2C *, s32, s32 *)) sceRegOpenRegistry)(&reg, 2, &hReg) != 0) {
+        return 0;
+    }
+    sce_paf_private_memset(cat, 0, sizeof(cat));
+    sce_paf_private_strcpy(cat, D_0013153C);
+    if (((s32 (*)(s32, const char *, s32, s32 *)) sceRegOpenCategory)(hReg, cat, 2, &hCat) != 0) {
+        ((s32 (*)(s32)) sceRegCloseRegistry)(hReg);
+        return 0;
+    }
+    sce_paf_private_memset(key, 0, sizeof(key));
+    sce_paf_private_strcpy(key, D_0013165C);
+    if (((s32 (*)(s32, const char *, s32 *, u32 *, u32 *)) sceRegGetKeyInfo)(hCat, key, &hKey, &type, &size) != 0) {
+        ((s32 (*)(s32)) sceRegCloseCategory)(hCat);
+        ((s32 (*)(s32)) sceRegCloseRegistry)(hReg);
+        return 0;
+    }
+    if (size > 4) {
+        ((s32 (*)(s32)) sceRegCloseCategory)(hCat);
+        ((s32 (*)(s32)) sceRegCloseRegistry)(hReg);
+        return 0;
+    }
+    if (__builtin_expect(((s32 (*)(s32, s32, void *, u32)) sceRegGetKeyValue)(hCat, hKey, &val, size) == 0, 0)) {
+        ((s32 (*)(s32)) sceRegCloseCategory)(hCat);
+        ((s32 (*)(s32)) sceRegCloseRegistry)(hReg);
+        return val;
+    }
+    ((s32 (*)(s32)) sceRegCloseCategory)(hCat);
+    ((s32 (*)(s32)) sceRegCloseRegistry)(hReg);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BEB2C);
+#endif
 extern "C" void func_00167500(void *, s32, u8 *);
 extern "C" u32 func_000BEC68(void *a);
 u32 func_000BEC68(void *a) {
