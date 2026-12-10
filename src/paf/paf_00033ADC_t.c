@@ -141,7 +141,42 @@ fail:
 INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_0003FA68);
 #endif
 
+#if FW_VERSION == 100
+extern "C" char *PAF_Resource_DOMGetNodeData(const u8 *);
+
+extern "C" s32 func_00034438(s32 self, const u8 *node, u32 *outOff1, u32 *outSz1, u32 *outOff2, u32 *outSz2) {
+    *outOff1 = 0;
+    *outOff2 = 0;
+    u32 base = func_000354FC(self, 0xF005);
+    u8 *ptr = (u8 *)PAF_Resource_DOMGetNodeData(node);
+    if (ptr == 0) return -0x66;
+    {
+        u32 a = (ptr[0xD] << 8) | ptr[0xC];
+        u32 b = (ptr[0xE] << 16) | a;
+        u32 sz1 = (ptr[0xF] << 24) | b;
+        *outSz1 = sz1;
+        if (sz1 != 0) {
+            u32 c = (ptr[0x11] << 8) | ptr[0x10];
+            u32 d = (ptr[0x12] << 16) | c;
+            *outOff1 = base + ((ptr[0x13] << 24) | d);
+        }
+    }
+    {
+        u32 a = (ptr[0x15] << 8) | ptr[0x14];
+        u32 b = (ptr[0x16] << 16) | a;
+        u32 sz2 = (ptr[0x17] << 24) | b;
+        *outSz2 = sz2;
+        if (sz2 != 0) {
+            u32 c = (ptr[0x19] << 8) | ptr[0x18];
+            u32 d = (ptr[0x1A] << 16) | c;
+            *outOff2 = base + ((ptr[0x1B] << 24) | d);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00034438);
+#endif
 
 extern "C" s32 func_000354FC(s32 res, u16 id);
 extern "C" char *PAF_Resource_DOMGetNodeData(const u8 *);
