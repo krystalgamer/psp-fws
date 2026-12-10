@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
 /* cflags[100]: -O2 -fno-merge-constants */
 #if FW_VERSION == 100
 #define PAF_MALLOC_IMPL 1
@@ -568,12 +569,12 @@ INCLUDE_ASM("nonmatchings/paf_14A044", Heap_Free);
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_14A044", Heap_MemAlign);
 #elif FW_VERSION == 100
-extern "C" void func_0014CB80(s32, s32);
+extern "C" void *func_0014CB80(u32, u32);
 extern "C" void *func_0010825C(int heap, int flags, int align, int size) {
     if (heap != 0) {
         D_0013F6FC = sceKernelSuspendDispatchThread();
         D_001ABD00 = heap;
-        void *p = ((void *(*)(u32, u32))func_0014CB80)((u32)align, (u32)size);
+        void *p = func_0014CB80((u32)align, (u32)size);
         D_001ABD00 = 0;
         D_001ABD08 = 0;
         D_001ABD04 = 0;
@@ -948,7 +949,55 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_001092E8);
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014C920);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void *func_0014CB80(u32 alignment, u32 bytes) {
+    if (alignment <= 8) {
+        return func_0014C220(bytes);
+    }
+    if (alignment < 16) {
+        alignment = 16;
+    }
+    if ((alignment & (alignment - 1)) != 0) {
+        u32 a = 16;
+        while (a < alignment) {
+            a <<= 1;
+        }
+        alignment = a;
+    }
+    if (bytes >= (u32) -0x20) {
+        return 0;
+    }
+    u32 req = bytes + 11;
+    u32 nb = (req < 16) ? 16 : (req & ~7);
+    void *m = func_0014C220(nb + alignment + 16);
+    if (m == 0) {
+        return 0;
+    }
+    MChunk_dl *p = (MChunk_dl *)((u8 *) m - 8);
+    if (((u32) m % alignment) != 0) {
+        u8 *brk = (u8 *)(((u32)((u8 *) m + alignment - 1)) & -(s32) alignment) - 8;
+        if ((u32)(brk - (u8 *) p) < 16) {
+            brk += alignment;
+        }
+        u32 leadsize = (u32)(brk - (u8 *) p);
+        u32 newsize = (p->size & ~3) - leadsize;
+        MChunk_dl *newp = (MChunk_dl *) brk;
+        if (p->size & 2) {
+            newp->prev_size = p->prev_size + leadsize;
+            newp->size = newsize | 2;
+            return (void *)((u8 *) newp + 8);
+        }
+        newp->size = newsize | 1;
+        ((MChunk_dl *)(brk + newsize))->size |= 1;
+        p->size = (p->size & 1) | leadsize;
+        func_0014C6C4(m);
+        p = newp;
+    }
+    return (void *)((u8 *) p + 8);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014CB80);
+#endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_14A044", func_000F48A8);
@@ -997,7 +1046,6 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_000F4C54);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0014CB80(s32, s32);
 extern "C" void func_00109A14(s32 a);
 
 void func_00109A14(s32 a) {
