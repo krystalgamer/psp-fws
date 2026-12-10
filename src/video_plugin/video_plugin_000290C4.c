@@ -156,7 +156,34 @@ extern "C" s32 func_0002951C(s32 a) {
     return (s32)o;
 }
 
+#if FW_VERSION == 100
+extern "C" {
+    void *func_0002A7C0(void *, s32);
+    s32 sce_paf_private_memcmp(const void *, const void *, u32);
+}
+
+struct List2957C {
+    s32 unk0;
+    long count;
+};
+
+extern "C" s32 func_0002957C(s32 *self, const void *key, s32 *out) {
+    *self = 0xA;
+    List2957C *list = (List2957C *)((u8 *)self + 0x10C);
+    for (s32 i = 0; i < list->count; i++) {
+        u8 *item = (u8 *)func_0002A7C0(list, i);
+        if (sce_paf_private_memcmp(key, item, 5) == 0) {
+            s32 val = *(s32 *)(item + 0x100);
+            *self = 0;
+            *out = val;
+            break;
+        }
+    }
+    return *self;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002957C);
+#endif
 
 s32 func_00029630(s32 arg0) {
     s32 temp_a1;
@@ -181,7 +208,51 @@ s32 func_00029630(s32 arg0) {
     return var_v0;
 }
 
+#if FW_VERSION == 100
+struct PsLL;
+extern "C" {
+    char *sce_paf_private_strcpy(char *, const char *);
+    char *sce_paf_private_strcat(char *, const char *);
+    s32 sceIoDopen(const char *);
+    s32 sceIoDread(s32, void *);
+    s32 sceIoDclose(s32);
+    s32 func_0002A8E0(PsLL *, s32);
+}
+
+struct DirEnt29694 {
+    s32 unk0;
+    s32 unk4;
+    s32 size;
+    u8 padC[0x58 - 0xC];
+    char name[0x100];
+    u8 pad158[0x160 - 0x158];
+};
+
+extern "C" s32 func_00029694(s32 *self) {
+    *self = 0;
+    char path[0x100];
+    DirEnt29694 dir;
+    sce_paf_private_strcpy(path, (const char *)(self + 3));
+    sce_paf_private_strcat(path, "STREAM/");
+    s32 fd = sceIoDopen(path);
+    if (fd < 0) {
+        *self = 0xA;
+    } else {
+        while (sceIoDread(fd, &dir) > 0) {
+            u8 *entry = (u8 *)::operator new(0x104);
+            *(s32 *)(entry + 0x100) = dir.size;
+            sce_paf_private_strcpy((char *)entry, dir.name);
+            func_0002A8E0((PsLL *)((u8 *)self + 0x10C), (s32)entry);
+        }
+        if (fd >= 0) {
+            sceIoDclose(fd);
+        }
+    }
+    return *self;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029694);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029768);
 

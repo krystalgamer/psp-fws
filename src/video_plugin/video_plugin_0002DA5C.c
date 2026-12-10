@@ -1290,7 +1290,27 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031094);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000312EC);
 
+#if FW_VERSION == 100
+extern "C" void *_ZNK3paf7PhScene9GetCameraEi(void *, s32);
+
+typedef paf::SurfaceRCPtr<paf::Surface> (*GetSurfFn_31740)(void *);
+
+extern "C" void func_00031740(u8 *self) {
+    void *scene = *(void **)(*(u8 **)(self + 4) + 0x1D0);
+    u8 *cam = (u8 *)_ZNK3paf7PhScene9GetCameraEi(scene, 0);
+    paf::SurfaceRCPtr<paf::Surface> surf = ((GetSurfFn_31740)func_00004B8C)(cam + 0x454);
+    if (surf.ptr != 0) {
+        paf::Surface *dst = *(paf::Surface **)(self + 0x424);
+        if (__builtin_expect(dst != 0, 0)) {
+            s32 page = surf.ptr->GetActivePage((paf::Surface::PageMode)1);
+            dst->Copy(0, surf, page);
+            self[0x428] = 1;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031740);
+#endif
 
 void func_00031804(s32 arg0) {
     paf::PhApplication::FinishDispList();
@@ -1714,7 +1734,35 @@ extern "C" void func_00033764(Q32 *self_, s32 idx_, P32 *) {
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00033764);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00033834(paf::PhWidget *self, const paf::SurfaceRCPtr<paf::Surface> &tex, s32 idx) {
+    if (idx <= 0) {
+        self->paf::PhWidget::SetTexture(tex, idx);
+        return 0;
+    }
+    s32 n = (idx & 0xFFFF) - 1;
+    if (n < 0) {
+        if (n >= 0x13) {
+            return -1;
+        }
+    }
+    paf::PhWidget *w = ((paf::PhWidget **)((u8 *)self + 0x460))[n];
+    if (w == 0) {
+        return -1;
+    }
+    s32 flags = idx >> 24;
+    if (flags & 2) {
+        w->SetTexture(tex, 2);
+    } else if (flags & 1) {
+        w->SetTexture(tex, 3);
+    } else {
+        w->SetTexture(tex, 0);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00033834);
+#endif
 
 #if FW_VERSION == 100
 extern s32 D_0004599C;
