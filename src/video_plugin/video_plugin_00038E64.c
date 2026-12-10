@@ -937,7 +937,42 @@ extern "C" s32 func_0003EDB8(s32 a0, s32 a1) {
     return r;
 }
 
+#if FW_VERSION == 100
+struct S3EE18 {
+    u8 p0[0x14];
+    u8 f14[0x28];
+    u8 f3C[8];
+    u8 f44[8];
+    u8 f4C[0x24];
+    s32 f70;
+    u8 f74;
+    u8 f75;
+};
+extern "C" void func_0002B164(void *, void *);
+extern "C" s32 func_0003EE18(S3EE18 *self, u8 flag) {
+    func_0002C600((s32)self->f44);
+    func_0002C600((s32)self->f3C);
+    if (self->f70 != 0) goto active;
+    func_0002C61C((s32)self->f3C);
+out:
+    func_0002C61C((s32)self->f44);
+    return 0;
+active:
+    self->f74 = 1;
+    self->f75 = flag;
+    u32 msg[4];
+    msg[0] = 2;
+    msg[1] = 0;
+    msg[2] = 0;
+    msg[3] = 0;
+    func_0002B164(self->f14, msg);
+    func_0002C61C((s32)self->f3C);
+    func_0003F0D0((s32 *)self->f4C, 1, 0x11, -1);
+    goto out;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EE18);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 sceMpegRingbufferQueryMemSize(s32);
