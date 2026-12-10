@@ -18,7 +18,7 @@ extern "C" {
     void func_0000E500(void *, s32);
     void func_0000E554(void *, s32, s32);
     void func_0000DB9C(paf::PhWidget *, paf::PhTimer *, s32, void *);
-    void func_00006688(void *);
+    void func_00006688(s32, void *, s32, u32);
 }
 
 extern "C" void func_000062DC(paf::PhWidget *w, s32 a1, u8 *ctx) {
@@ -113,7 +113,112 @@ s32 func_00006614(void *self, s32 job) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006614);
 #endif
 
+#if FW_VERSION == 100
+namespace vsh {
+void BusyIcon_Dec();
+}
+
+struct VObj6688 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual paf::View *v24();
+};
+
+struct Sub38_6688 {
+    u8 pad00[0x330];
+    s32 f330;
+    u8 pad334[8];
+    s32 f33C;
+};
+
+struct Ent6688 {
+    s32 f00;
+    const char *f04;
+};
+
+struct Wrap6688 {
+    u8 pad00[0x1C];
+    Ent6688 *f1C;
+};
+
+struct Root6688 {
+    u8 pad00[0x1D0];
+    s32 f1D0;
+};
+
+struct Obj6688 {
+    u8 pad00[0x14];
+    s32 f14;
+    s32 f18;
+    VObj6688 *f1C;
+    void *f20;
+    u8 pad24[8];
+    s32 f2C;
+    u8 pad30[8];
+    Sub38_6688 *f38;
+    u8 pad3C[0x15];
+    u8 f51;
+};
+
+extern M2C_UNK D_000221BC;
+extern "C" void func_000097D4(s32, VWStr *, s32);
+extern "C" void func_00007B18(s32, void *);
+
+extern "C" void func_00006688(s32 a0, void *p1, s32 a2, u32 code) {
+    Obj6688 *self = (Obj6688 *) p1;
+    vsh::BusyIcon_Dec();
+    if (self == 0) {
+        return;
+    }
+    func_0000E554((void *) self->f18, a2, 3);
+    if (self->f51 != 0) {
+        return;
+    }
+    if (a0 != 0) {
+        return;
+    }
+    paf::View *v = self->f1C->v24();
+    Root6688 *root = (Root6688 *) v->PageRoot((const char *) &D_000221AC);
+    if (root == 0) {
+        return;
+    }
+    if (code != 0) {
+        func_0000D850((void *) self->f2C);
+        func_00010104(1, 0);
+        func_00010104(2, 1);
+        func_000065FC(9);
+        func_0000B22C(self->f14, 0x80101013, (s32) func_00008494);
+    } else {
+        func_00010104(3, 1);
+        func_000065FC(1);
+        s32 sz = 0;
+        s32 idx = -1;
+        Class_000227B8Ex *l = (Class_000227B8Ex *) self->f20;
+        if (self->f38->f330 != 0) {
+            idx = self->f38->f33C;
+        }
+        Ent6688 *e = ((Wrap6688 *) func_00012CB4(l, idx))->f1C;
+        func_0000978C(e, &sz, 0);
+        Str_000020C4 s;
+        s32 unused[4];
+        *(u16 **) &s = (u16 *) &PRX_ZERO;
+        *((s32 *) &s + 1) = 0;
+        paf::View *v2 = self->f1C->v24();
+        s32 fmt = scePaf_BB3CBD19((s32) v2, &D_000221BC, -1);
+        func_000097D4(fmt, (VWStr *) &s, sz);
+        func_0000D7B0(self->f2C, root->f1D0, (s32) &s, 5, (s32) func_00007B18, 5, 0, (s32) self);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006688);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007B18);
 
