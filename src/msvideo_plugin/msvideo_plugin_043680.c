@@ -89,7 +89,34 @@ void func_00043888(s32 arg0) {
     func_000438A4(arg0 + 8);
 }
 
+#if FW_VERSION == 100
+struct Item438A4 {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+};
+struct S438A4 {
+    u8 p0[0xC];
+    u32 fC;
+    u32 f10;
+    Item438A4 *f14;
+};
+extern "C" void func_000438A4(s32 self_i) {
+    S438A4 *self = (S438A4 *)self_i;
+    for (u16 i = 0; i < self->fC; i++) {
+        if (self->f14 != 0 && self->f14[i].f0 != 0) {
+            func_00043948(&self->f14[i]);
+        }
+    }
+    if (self->f14 != 0) {
+        func_00041C08(self->f14);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_000438A4);
+#endif
 
 void func_00043948(void *arg0) {
     s32 temp_v0;
