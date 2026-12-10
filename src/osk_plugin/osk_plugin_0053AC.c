@@ -982,6 +982,32 @@ s32 func_00009284(OskEdit *o)
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000C560);
 
+#if FW_VERSION == 100
+void func_000094D8(OskSub *s, u8 on) {
+    if (s->enabled == on) {
+        return;
+    }
+    s->enabled = on;
+    if (s->onEnable != 0) {
+        if (s->mode == 1) {
+            if (__builtin_expect(!on, 1)) {
+                s->onEnable(s->cbArg, 0);
+            } else {
+                s->onEnable(s->cbArg, 1);
+            }
+        } else if (s->mode > 0 && s->unk004 >= 0) {
+            if (__builtin_expect(!on, 1)) {
+                s->onEnable(s->cbArg, 0);
+            } else {
+                s->onEnable(s->cbArg, 1);
+            }
+        } else {
+            s->onEnable(s->cbArg, 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000094D8);
+#endif
 
 #endif
