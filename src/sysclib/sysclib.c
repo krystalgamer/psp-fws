@@ -657,10 +657,112 @@ INCLUDE_RODATA("nonmatchings/sysclib", D_00001ED0);
 INCLUDE_RODATA("nonmatchings/sysclib", D_00001EF0);
 #endif
 
-INCLUDE_ASM("nonmatchings/sysclib", pseudo_fcvt);
+#if FW_VERSION == 100
+char *pseudo_fcvt(char *buf, s32 len, float val) {
+    u8 digits[128];
+    u8 expbuf[128];
+    char *p = buf;
+    u8 *q;
+    s32 exp = 0;
+    union {
+        float f;
+        u32 u;
+    } u;
 
+    if (len == 0)
+        return p;
+    if (val != val)
+        return strncpy(buf, "NaN", len);
+    if (val < 0.0f) {
+        *p++ = '-';
+        len--;
+        if (len == 0)
+            return p;
+        val = -val;
+    }
+    u.f = val;
+    if ((u.u & 0x7FFFFFFF) == 0x7F800000)
+        return strncpy(p, "INF", len);
+    if (val < 10000000.0f) {
+        while (val < 10000000.0f) {
+            val *= 10.0f;
+            exp--;
+        }
+    } else if (val > 100000000.0f) {
+        while (val > 100000000.0f) {
+            val *= 0.1f;
+            exp++;
+        }
+    }
+    u.f = val;
+    sprintf((char *)digits, "%d", ((u.u & 0x7FFFFF) | 0x800000) << ((u.u >> 23) + 10));
+    sprintf((char *)expbuf, "e%d", exp + 8);
+    q = digits;
+    *p++ = *q++;
+    len--;
+    if (len == 0)
+        return buf;
+    *p++ = '.';
+    do {
+        if (--len == 0)
+            break;
+    } while ((*p++ = *q++) != 0);
+    if (--len != 0) {
+        p--;
+        q = expbuf;
+        do {
+            if (--len == 0)
+                break;
+        } while ((*p++ = *q++) != 0);
+    }
+    return buf;
+}
+#else
+INCLUDE_ASM("nonmatchings/sysclib", pseudo_fcvt);
+#endif
+
+#if FW_VERSION == 100
+u64 __udivmoddi4(u64 n, u64 d, u64 *rp) {
+    u64 q;
+    u64 x;
+    u64 bit;
+    s32 shift;
+    s32 k;
+
+    x = n | d;
+    q = 0;
+    if (d == 0)
+        return q;
+    for (shift = 0; ((u32)x & 1) == 0; shift++)
+        x >>= 1;
+    if ((x >> 32) == 0) {
+        u32 d32 = d >> shift;
+        u32 n32 = n >> shift;
+        *rp = (u64)(n32 % d32) << shift;
+        return n32 / d32;
+    }
+    k = 0;
+    while (d < n && (d >> 63) == 0) {
+        d <<= 1;
+        k++;
+    }
+    bit = (u64)1 << k;
+    q = 0;
+    while (bit != 0) {
+        if (d <= n) {
+            n -= d;
+            q |= bit;
+        }
+        bit >>= 1;
+        d >>= 1;
+    }
+    *rp = n << shift;
+    return q;
+}
+#else
 u64 __udivmoddi4(u64 n, u64 d, u64 *rp);
 INCLUDE_ASM("nonmatchings/sysclib", __udivmoddi4);
+#endif
 
 u64 __udivdi3(u64 n, u64 d) {
     u64 q;
