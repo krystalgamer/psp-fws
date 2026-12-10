@@ -1290,7 +1290,61 @@ out:
 INCLUDE_ASM("nonmatchings/usbstormgr", func_000028E8);
 #endif
 
+#if FW_VERSION == 100
+extern u64 D_00004B28;
+s32 sceMgrMSSetLeafID(s32 ms, void *leaf);
+s32 sceMgrMSGetLocalEKB(s32 ms, void *buf, s32 size);
+
+s32 func_000029D8(void *arg0, u8 *sense) {
+    u32 leaf[4];
+    UsbstormgrCtx2948 *st = (UsbstormgrCtx2948 *)&D_00004B00;
+    u8 *buf = st->buf;
+    u8 *ekb = buf + 0x420;
+    s32 ret;
+
+    ret = func_00000170(arg0, (void *)sense, 0xBE);
+    if (ret >= 0) {
+        ret = func_000001CC(arg0, (void *)sense, 0x41C);
+        if (ret >= 0) {
+            if (st->ms < 0 || (st->leaf0 | st->leaf1) == 0) {
+                sense[1] = 5;
+                sense[2] = 0x6F;
+                sense[3] = 0;
+                return -1;
+            }
+            leaf[0] = 0;
+            leaf[1] = 0;
+            *(u64 *)&leaf[2] = D_00004B28;
+            ret = sceMgrMSSetLeafID(st->ms, leaf);
+            if (ret < 0) {
+                ret = func_00000000(ret, (s32)sense);
+            } else {
+                ret = sceMgrMSGetLocalEKB(st->ms, ekb, 0x418);
+                if (ret < 0) {
+                    if (ret == (s32)0x80504000 || ret == (s32)0x80504001) {
+                        sense[1] = 5;
+                        sense[2] = 0x6F;
+                        sense[3] = 0;
+                        ret = -1;
+                    } else {
+                        ret = func_00000000(ret, (s32)sense);
+                    }
+                } else {
+                    buf[0] = 4;
+                    buf[1] = 0x1A;
+                    buf[2] = 0;
+                    buf[3] = 0;
+                    __builtin_memcpy(buf + 4, ekb, 0x418);
+                    ret = func_000004E0((s32)buf, 0x41C);
+                }
+            }
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstormgr", func_000029D8);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00002BF0(void *arg0, u8 *sense)
