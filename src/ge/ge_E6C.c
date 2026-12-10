@@ -8,22 +8,6 @@
 #include "ge_decls.h"
 #include "k1.h"
 
-/* $k1 shift in its own noreorder block: psp-as never moves the srl into a
-   following branch delay slot (k1.h's shiftK1 lets it) */
-static inline u32 geShiftK1(void) {
-    u32 oldK1;
-
-    __asm__ __volatile__(".set noreorder\n\tmove %0, $27\n\tsrl $27, $27, 16\n\t.set reorder" : "=r"(oldK1));
-    return oldK1;
-}
-
-/* pspK1PtrOk as a bool: user-mode callers get (p >> 31) ^ 1 */
-static inline s32 geK1PtrOk(const void *p) {
-    if (!k1IsUserMode())
-        return 1;
-    return ((u32)p >> 31) ^ 1;
-}
-
 #if FW_VERSION == 100
 s32 sceGeSetGeometryClock(s32 arg0) {
     s32 temp_a3;

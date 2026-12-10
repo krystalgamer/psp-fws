@@ -7,22 +7,6 @@
 #include "ge_decls.h"
 #include "k1.h"
 
-/* $k1 shift in its own noreorder block: psp-as never moves the srl into a
-   following branch delay slot (k1.h's shiftK1 lets it) */
-static inline u32 geShiftK1(void) {
-    u32 oldK1;
-
-    __asm__ __volatile__(".set noreorder\n\tmove %0, $27\n\tsrl $27, $27, 16\n\t.set reorder" : "=r"(oldK1));
-    return oldK1;
-}
-
-/* pspK1PtrOk as a bool: user-mode callers get (p >> 31) ^ 1 */
-static inline s32 geK1PtrOk(const void *p) {
-    if (!k1IsUserMode())
-        return 1;
-    return ((u32)p >> 31) ^ 1;
-}
-
 #if FW_VERSION < 201
 s32 _sceGeReset(void) {
     s32 oldIntr = sceKernelCpuSuspendIntr();
@@ -137,9 +121,11 @@ INCLUDE_RODATA("nonmatchings/ge", D_00004C94);
 INCLUDE_RODATA("nonmatchings/ge", D_00005C9C);
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/ge", sceGeInit);
+#endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceGeGetReg(s32 regId) {
     u32 val = 0;
     u32 oldK1 = geShiftK1();
@@ -192,7 +178,9 @@ INCLUDE_ASM("nonmatchings/ge", sceGeGetReg);
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/ge", sceGeSetReg);
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceGeGetCmd(u32 cmdOff) {
     u32 oldK1 = geShiftK1();
     s32 oldBus;
@@ -236,7 +224,7 @@ s32 sceGeGetCmd(u32 cmdOff) {
 INCLUDE_ASM("nonmatchings/ge", sceGeSetCmd);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 102 && FW_VERSION < 271
 s32 sceGeGetMtx(s32 id, s32 *mtx) {
 #if FW_VERSION >= 201
     u32 oldK1;
@@ -291,7 +279,9 @@ s32 sceGeGetMtx(s32 id, s32 *mtx) {
     setK1(oldK1);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/ge", sceGeGetMtx);
 #endif
 
@@ -299,9 +289,11 @@ INCLUDE_ASM("nonmatchings/ge", sceGeGetMtx);
 INCLUDE_ASM("nonmatchings/ge", sceGeSetMtx);
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/ge", sceGeSaveContext);
+#endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceGeRestoreContext(SceGeContext *ctx) {
     s32 ret = 0;
     u32 oldK1 = geShiftK1();
@@ -353,7 +345,9 @@ s32 sceGeRestoreContext(SceGeContext *ctx) {
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/ge", sceGeRestoreContext);
 #endif
 
@@ -385,7 +379,7 @@ INCLUDE_RODATA("nonmatchings/ge", D_00004D64);
 INCLUDE_ASM("nonmatchings/ge", func_00001B60);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 _sceGeInterrupt(s32 arg0, s32 arg1, s32 arg2) {
     s32 oldIntr = sceKernelCpuSuspendIntr();
     u32 attr = HW_GE_INTERRUPT_TYPE1;
@@ -434,80 +428,18 @@ INCLUDE_RODATA("nonmatchings/ge", D_00005DB8);
 INCLUDE_ASM("nonmatchings/ge", func_00001A38);
 #endif
 
-#if FW_VERSION == 100
-s32 _sceGeSysEventHandler(s32 ev, char *name, void *param, s32 *result) {
-    SceGeContext *ctx;
-
-    switch (ev) {
-    case 0x402:
-        return _sceGeQueueStatus();
-    case 0x4003:
-        sceSysregAwRegABusClockEnable();
-        _sceGeQueueSuspend();
-        ctx = &_aw_ctx;
-        sceGeSaveContext(ctx);
-        ctx->edramTransDisable = HW_GE_EDRAM_ADDR_TRANS_DISABLE;
-        ctx->edramTransVal = HW_GE_EDRAM_ADDR_TRANS_VALUE;
-        ctx->edramRefresh1 = HW_GE_EDRAM_REFRESH_UNK1;
-        ctx->edramRefresh2 = HW_GE_EDRAM_REFRESH_UNK2;
-        ctx->edramRefresh3 = HW_GE_EDRAM_REFRESH_UNK3;
-        ctx->edramUnk40 = HW_GE_EDRAM_UNK40;
-        ctx->geometryClock = HW_GE_GEOMETRY_CLOCK;
-        _sceGeEdramSuspend();
-        sceSysregAwRegABusClockDisable();
-        sceSysregAwRegBBusClockDisable();
-        sceSysregAwEdramBusClockDisable();
-        break;
-    case 0x10003:
-        sceSysregAwResetDisable();
-        sceSysregAwRegABusClockEnable();
-        sceSysregAwRegBBusClockEnable();
-        sceSysregAwEdramBusClockEnable();
-        sceGeEdramInit();
-        _sceGeEdramResume();
-        HW_GE_EDRAM_ENABLED_SIZE = 4;
-        HW_GE_EXEC = 0;
-        HW_GE_LISTADDR = 0;
-        HW_GE_STALLADDR = 0;
-        HW_GE_RADR1 = 0;
-        HW_GE_RADR2 = 0;
-        HW_GE_VADR = 0;
-        HW_GE_IADR = 0;
-        HW_GE_OADR = 0;
-        HW_GE_OADR1 = 0;
-        HW_GE_OADR2 = 0;
-        HW_GE_INTERRUPT_TYPE2 = HW_GE_INTERR | HW_GE_INTFIN | HW_GE_INTEND;
-        ctx = &_aw_ctx;
-        HW_GE_EDRAM_ADDR_TRANS_DISABLE = ctx->edramTransDisable;
-        HW_GE_EDRAM_ADDR_TRANS_VALUE = ctx->edramTransVal;
-        HW_GE_EDRAM_REFRESH_UNK1 = ctx->edramRefresh1;
-        HW_GE_EDRAM_REFRESH_UNK2 = ctx->edramRefresh2;
-        HW_GE_EDRAM_REFRESH_UNK3 = ctx->edramRefresh3;
-        HW_GE_EDRAM_UNK40 = ctx->edramUnk40;
-        HW_GE_GEOMETRY_CLOCK = ctx->geometryClock;
-        sceSysregSetMasterPriv(64, 1);
-        sceGeRestoreContext(ctx);
-        sceSysregSetMasterPriv(64, 0);
-        _sceGeQueueResume();
-        if (_sceGeQueueStatus() == 0) {
-            sceSysregAwRegABusClockDisable();
-        }
-        break;
-    }
-    return 0;
-}
-#endif
-
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/ge", _sceGeSysEventHandler);
 #endif
 
+#if FW_VERSION >= 102
 s32 module_start(void) {
     sceGeInit();
     return 0;
 }
+#endif
 
-#if FW_VERSION < 310
+#if FW_VERSION >= 102 && FW_VERSION < 310
 s32 module_reboot_before(void) {
     _sceGeQueueEnd();
     sceKernelDisableIntr(SCE_GE_INTR);
@@ -517,11 +449,13 @@ s32 module_reboot_before(void) {
     sceSysregAwRegABusClockDisable();
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/ge", module_reboot_before);
 #endif
 
-#if FW_VERSION < 310
+#if FW_VERSION >= 102 && FW_VERSION < 310
 s32 sceGeEnd(void) {
     _sceGeQueueEnd();
     sceKernelDisableIntr(SCE_GE_INTR);
@@ -531,7 +465,9 @@ s32 sceGeEnd(void) {
     sceSysregAwRegABusClockDisable();
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/ge", sceGeEnd);
 #endif
 
