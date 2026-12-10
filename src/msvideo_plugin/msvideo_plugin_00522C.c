@@ -547,7 +547,49 @@ extern "C" void func_000064B0_d(s32 a0, s32 a1, s32 a2, s32 a3) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000064B0);
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION == 100
+struct Msg64E8 { const char *m[3]; };
+extern "C" const Msg64E8 D_00061A60;
+extern "C" const char D_00061A6C[];
+struct Panel64E8 { u8 pad[0x1FE]; u8 unk1FE; u8 unk1FF; };
+struct O0D820;
+extern "C" void func_0000D820(O0D820 *o, float f);
+extern "C" void func_00006628(void);
+namespace vsh { void BusyIcon_Dec(); }
+
+/* show the result dialog of the job (mode 0: ok) */
+extern "C" void func_000064E8(s32 arg0, s32 arg1) {
+    u8 *self = (u8 *) arg0;
+    u32 mode = arg1;
+    vsh::BusyIcon_Dec();
+    Msg64E8 t = D_00061A60;
+    const char *msg = D_00061A6C;
+    if (mode < 3) {
+        msg = t.m[mode];
+    }
+    Unk_D_000663E8 *p = D_000663E8;
+    if (p != 0) {
+        func_0000D820((O0D820 *) p, mode != 0 ? 1.0f : 0.0f);
+    }
+    if (mode == 0) {
+        if (__builtin_expect(M2C_FIELD(self, paf::PhWidget **, 0x20) != 0, 0)) {
+            paf::PhWidget *w = M2C_FIELD(self, paf::PhWidget **, 0x20);
+            ((Panel64E8 *) w)->unk1FE = 0; ((Panel64E8 *) w)->unk1FF = 0; w->UpdateCameras();
+        }
+        if (__builtin_expect(M2C_FIELD(self, paf::PhWidget **, 0x24) != 0, 0)) {
+            paf::PhWidget *w = M2C_FIELD(self, paf::PhWidget **, 0x24);
+            ((Panel64E8 *) w)->unk1FE = 0; ((Panel64E8 *) w)->unk1FF = 0; w->UpdateCameras();
+        }
+        if (__builtin_expect(M2C_FIELD(self, paf::PhWidget **, 0x28) != 0, 0)) {
+            paf::PhWidget *w = M2C_FIELD(self, paf::PhWidget **, 0x28);
+            ((Panel64E8 *) w)->unk1FE = 0; ((Panel64E8 *) w)->unk1FF = 0; w->UpdateCameras();
+        }
+    }
+    func_00000C38(scePaf_BB3CBD19(M2C_FIELD(self, s32 *, 4), (M2C_UNK *) msg, -1), 9, mode == 0 ? func_00006628 : func_00006848);
+}
+/* alignment pad + the 8-byte header (offset-to-top, RTTI) of the vtable at D_00061AA8 */
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_0004642C);
+#elif FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000064E8);
 #endif
 
