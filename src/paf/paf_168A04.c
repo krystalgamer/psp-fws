@@ -64,7 +64,29 @@ end:
 INCLUDE_ASM("nonmatchings/paf_168A04", func_00168A88);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00168B34(void *self_v, s32 idx) {
+    MpegPsmf *self = (MpegPsmf *)self_v;
+    u8 *ep = self->epMap;
+    if (idx >= ep[5]) {
+        self->curEntry = 0;
+        self->curData = 0;
+        return 0x80615100;
+    }
+    u8 *p = &ep[6];
+    p = &p[idx << 4];
+    self->curEntry = p;
+    u32 off = func_0016B084((s32)(p + 4));
+    if (off == 0) {
+        self->curData = 0;
+    } else {
+        self->curData = self->base + off;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_168A04", func_00168B34);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_168A04", func_00168BAC);
