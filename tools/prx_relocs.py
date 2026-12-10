@@ -104,6 +104,87 @@ def main():
         data_syms.add(target)
         return f"D_{target:08X}"
 
+    hi16_at = set()  # (ofs_base, ofs, addr_base) of every HI16
+    for data in prxinfo.reloc_tables(elf):
+        for i in range(0, len(data), 8):
+            ofs, info = struct.unpack_from("<II", data, i)
+            if info & 0xFF == R_MIPS_HI16:
+                hi16_at.add(((info >> 8) & 0xFF, ofs, (info >> 16) & 0xFF))
+
+    CALL_CLOBBERED = set(range(1, 16)) | {24, 25, 31}
+
+    def writes(w, reg):
+        """May instruction w write reg? (conservative: unknown encodings that name reg count)"""
+        op, rs, rt, rd = w >> 26, (w >> 21) & 0x1F, (w >> 16) & 0x1F, (w >> 11) & 0x1F
+        if op == 3 or (op == 0 and w & 0x3F == 9):  # jal/jalr: the callee clobbers these
+            return reg in CALL_CLOBBERED or (op == 0 and rd == reg)
+        if op == 0:
+            return rd == reg
+        if op in (0x1C, 0x1F):
+            return reg in (rt, rd)
+        if op == 1 and rt & 0x10:
+            return reg == 31
+        if op in (0x11, 0x12):
+            return rs in (0, 2, 3) and rt == reg
+        return (8 <= op <= 0x0F or 0x20 <= op <= 0x27 or op == 0x30) and rt == reg
+
+    def branch_target(a, w):
+        """(target, likely) of a branch/j at a, None for anything else"""
+        op, rs, rt = w >> 26, (w >> 21) & 0x1F, (w >> 16) & 0x1F
+        rel = a + 4 + (sext16(w & 0xFFFF) << 2)
+        if op in (4, 5, 6, 7) or (op == 1 and rt in (0, 1, 0x10, 0x11)) or (op in (0x11, 0x12) and rs == 8):
+            return rel, op == 0x11 and rt & 2 or op == 0x12 and rt & 2 or op == 1 and rt & 2
+        if op in (0x14, 0x15, 0x16, 0x17) or (op == 1 and rt in (2, 3, 0x12, 0x13)):
+            return rel, True
+        if op == 2:
+            return (w & 0x3FFFFFF) << 2, False
+        return None
+
+    def unconditional(w):
+        op = w >> 26
+        return op == 2 or (op == 0 and w & 0x3F == 8) or (op in (4, 0x14) and (w >> 16) & 0x3FF == 0)
+
+    text_words = {}
+    branch_preds = {}  # target -> delay slots that jump there
+    if segs[0]["p_vaddr"] == 0:
+        for a in range(0, text_end, 4):
+            w = text_words[a] = word(file_offset(0, a))
+            bt = branch_target(a, w)
+            if bt is not None:
+                branch_preds.setdefault(bt[0], []).append(a + 4)
+
+    def base_lui(ofs_base, ofs, reg, addr_base, limit=4000):
+        """%hi set by the `lui reg` that reaches ofs along every control-flow path (walking back
+        through fall-throughs and branches) when all of them are HI16s of addr_base with one
+        value; None if any path writes reg otherwise or the walk gets too long."""
+        if ofs_base != 0 or ofs not in text_words:
+            return None
+        found, seen, todo = set(), set(), [ofs]
+        while todo:
+            a = todo.pop()
+            preds = list(branch_preds.get(a, []))
+            prev = text_words.get(a - 8)
+            if a - 4 in text_words and not (prev is not None and unconditional(prev)):
+                preds.append(a - 4)
+            if prev is not None and (bt := branch_target(a - 8, prev)) and bt[1]:
+                preds.append(a - 8)  # a not-taken branch-likely skips its delay slot
+            for p in preds:
+                if p in seen:
+                    continue
+                seen.add(p)
+                if len(seen) > limit:
+                    return None
+                w = text_words[p]
+                if w >> 26 == 0x0F and (w >> 16) & 0x1F == reg:
+                    if (ofs_base, p, addr_base) not in hi16_at:
+                        return None
+                    found.add(w & 0xFFFF)
+                elif writes(w, reg):
+                    return None
+                else:
+                    todo.append(p)
+        return found.pop() if len(found) == 1 else None
+
     lines = []
     all_roms = set()
     resolved = []  # (typ, rom, loc_vram, target, link_value, addr_base)
@@ -138,14 +219,30 @@ def main():
                 hi_reg[addr_base, (insn >> 16) & 0x1F] = insn & 0xFFFF
             else:
                 target = (hi_value.get(addr_base, 0) << 16) + sext16(insn & 0xFFFF)
-                # a load/store can't address code: its HI16 is an earlier lui of its base register (another
-                # HI16 came in between)
+                # Each HI16 entry directly precedes its first LO16; further LO16s of the same lui
+                # come later, after other HI16s, so the latest HI16 may be another register's lui.
+                # A %lo pairs with the lui of ITS base register (rs). A load/store can't address
+                # code, so its HI16 is the latest lui of its base register in the table. An addiu
+                # without its own HI16 entry that lands in code may still be a data address whose
+                # lui came earlier (`lui s6,%hi(str)` ... `lui a2,%hi(func)` ... `addiu a1,s6,%lo(str)`):
+                # take the nearest preceding `lui rs` in the code and believe it if it addresses data.
                 key = (addr_base, (insn >> 21) & 0x1F)
-                if insn >> 26 >= 0x20 and target + segs[addr_base]["p_vaddr"] < text_end and key in hi_reg:
+                fixed = None
+                if target + segs[addr_base]["p_vaddr"] < text_end:
+                    if insn >> 26 >= 0x20:
+                        if key in hi_reg:
+                            fixed = (hi_reg[key] << 16) + sext16(insn & 0xFFFF)
+                    elif insn >> 26 == 0x09 and not (i and ents[i - 1][1] & 0xFF == R_MIPS_HI16):
+                        hi = base_lui(ofs_base, ofs, (insn >> 21) & 0x1F, addr_base)
+                        if hi is not None:
+                            fixed = (hi << 16) + sext16(insn & 0xFFFF)
+                            if fixed + segs[addr_base]["p_vaddr"] < text_end:
+                                fixed = None  # a code pointer after all: keep the table pairing
+                if fixed is not None:
                     # (the jump-table detection below still sees the old pairing, which its
                     # function-start heuristic was tuned with)
                     old_lo_code.add(target + segs[addr_base]["p_vaddr"])
-                    target = (hi_reg[key] << 16) + sext16(insn & 0xFFFF)
+                    target = fixed
             if typ != R_MIPS_32 and segs[addr_base]["p_vaddr"] and 0 <= target <= 0xFFFFFFFF:
                 # spimdisasm also pairs the raw (unrelocated) immediates,
                 # which point at bogus low addresses; ban those.
