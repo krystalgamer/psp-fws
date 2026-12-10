@@ -26,4 +26,7 @@ func_00000708 = 0x000006BC; // type:func
 func_000008C4 = 0x00000878; // type:func
 // shared names (tools/add_version.py) end
 D_00002888 = 0x00002888; // size:0x8
+g_sha1_ptr = 0x00002870; // rom:0x2900
+g_sha1_data = 0x00002A00;
+g_ecdh_buf = 0x00002A80;
 g_ab_kirk_buf = 0x00002B80;

@@ -414,7 +414,135 @@ end:
 INCLUDE_ASM("nonmatchings/memab", sceAdhocBBAuth2);
 #endif
 
+#if FW_VERSION == 100
+#define MEMCMP_STEP(ret, a, b, n) \
+    do { \
+        const s8 *_a = (const s8 *)(a); \
+        const s8 *_b = (const s8 *)(b); \
+        int _i; \
+        for (_i = 0; _i < (n); _i++) { \
+            s8 _c1 = *_a; \
+            s8 _c2 = *_b; \
+            if (_c1 != _c2) { \
+                ret = _c1 - _c2; \
+                break; \
+            } \
+            _a++; \
+            _b++; \
+        } \
+    } while (0)
+
+int sceAdhocBBAuth3(u8 *in_out_plain, const u8 *in_enc, u8 *out_enc) {
+    u8 buf[0x60];
+    u8 seq_bytes[0x08];
+    u8 mac_hdr[0x20];
+    u8 sess_key_copy[0x20];
+    u64 ctr = 0;
+    int ret;
+
+    if (sceKernelWaitSema(D_000028E0, 1, 0) != 0) {
+        ret = -0x109;
+        goto end;
+    }
+    if (D_00002880 == 0) {
+        ret = -0x200;
+        goto end;
+    }
+    ret = func_000005F8((KirkHeader *)g_ab_kirk_buf, 2, (u8 *)in_enc, 0x110);
+    if (ret != 0) {
+        goto end;
+    }
+    ret = func_000000E4(g_sha1_data, D_00002874 + 0xAC, 0x38, 0, 0, 0, 0);
+    if (ret != 0) {
+        goto end;
+    }
+    ret = func_0000026C(D_00002940);
+    if (ret != 0) {
+        goto end;
+    }
+    if (func_000001C4(D_00002AC0, D_00002940 + 0x60, g_sha1_ptr, D_00002874 + 0xE4) != 0) {
+        ret = -0x301;
+        goto end;
+    }
+    ret = func_000000E4(g_sha1_data, D_00002874 + 0x10, 0x60, 0, 0, 0, 0);
+    if (ret != 0) {
+        goto end;
+    }
+    if (func_000001C4(D_00002AC0, D_00002874 + 0xBC, g_sha1_ptr, D_00002874 + 0x70) != 0) {
+        ret = -0x303;
+        goto end;
+    }
+    MEMCMP_STEP(ret, in_out_plain + 0x14, D_00002874 + 0x38, 0x28);
+    if (ret != 0) {
+        ret = -0x308;
+        goto end;
+    }
+    MEMCMP_STEP(ret, in_out_plain + 0x3C, D_00002874 + 0x60, 0x10);
+    if (ret != 0) {
+        ret = -0x304;
+        goto end;
+    }
+    MEMCPY(D_00002A80, in_out_plain, 0x14);
+    MEMCPY(D_00002A80 + 0x14, D_00002874 + 0x10, 0x28);
+    if (sceUtilsBufferCopyWithRange(D_00002A80, 0x3C, D_00002A80, 0x3C, 0xD) != 0) {
+        ret = -0x105;
+        goto end;
+    }
+    ret = func_000000E4(g_sha1_data, D_00002A80, 0x14, D_00002874 + 0x10, 0x60, 0, 0);
+    if (ret != 0) {
+        goto end;
+    }
+    MEMCMP_STEP(ret, D_00002874 + 0x98, g_sha1_ptr, 0x14);
+    if (ret != 0) {
+        ret = -0x305;
+        goto end;
+    }
+    MEMCPY(buf, D_00002874 + 0x38, 0x28);
+    MEMCPY(buf + 0x28, D_00002874 + 0x10, 0x28);
+    MEMCPY(buf + 0x50, D_00002874 + 0xAC, 0x10);
+    ret = func_000000E4(g_sha1_data, buf, 0x60, 0, 0, 0, 0);
+    if (ret != 0) {
+        goto end;
+    }
+    ret = func_0000026C(D_00002940);
+    if (ret != 0) {
+        goto end;
+    }
+    MEMCPY(D_00002B40, D_00002940 + 0x88, 0x20);
+    MEMCPY(D_00002B40 + 0x20, g_sha1_ptr, 0x14);
+    if (sceUtilsBufferCopyWithRange(D_00002B40, 0x34, D_00002B40, 0x34, 0x10) != 0) {
+        ret = -0x104;
+        goto end;
+    }
+    ret = func_000000E4(g_sha1_data, D_00002A80, 0x14, buf, 0x60, 0, 0);
+    if (ret != 0) {
+        goto end;
+    }
+    func_00000000(in_out_plain, D_00002A80, 0x14, 0, 0, 0, 0, 0, 0);
+    MEMCPY(sess_key_copy, D_000028C0, 0x20);
+    ret = func_00000708(D_00002874, sess_key_copy, 0x20, &ctr, in_out_plain, mac_hdr, 1);
+    if (ret != 0) {
+        goto end;
+    }
+    U64_TO_BYTES(seq_bytes, D_00002888);
+    ret = func_000002F8((KirkHeader *)g_ab_kirk_buf, 2, buf, 0x60, D_00002B40, 0x28, g_sha1_ptr, 0x14, sess_key_copy, 0x20, seq_bytes, 0x08, mac_hdr, 0x20);
+    if (ret == 0) {
+        MEMCPY(out_enc, D_00002874 + 0x14, 0x100);
+        ret = 0;
+    }
+end:
+    MEMSET(buf, 0, 0x60);
+    MEMSET(seq_bytes, 0, 0x08);
+    MEMSET(mac_hdr, 0, 0x20);
+    MEMSET(sess_key_copy, 0, 0x20);
+    if (sceKernelSignalSema(D_000028E0, 1) != 0) {
+        ret = -0x109;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/memab", sceAdhocBBAuth3);
+#endif
 
 #if FW_VERSION == 100
 int sceAdhocBBAuth4(u8 *in_out_plain, const u8 *in_enc, u8 *out_enc) {
