@@ -981,7 +981,84 @@ s32 IsUserModulePartition(SceUID mpid) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+extern char D_00006E78[];
+extern char D_00004E70[];
+extern char D_00004EA4[];
+
+s32 func_00000718(SceModuleMgrParam *param) {
+    SceLoadCoreExecFileInfo *exec = param->pExecInfo;
+    SceModule *mod = param->pMod;
+    s32 res;
+
+    res = func_0000035C(exec->fileBase, exec);
+    if (res < 0) {
+        Kprintf(D_00004EA4, "allocate_module_block", res);
+        return res;
+    }
+    switch (exec->elfType) {
+    case 1: {
+        const char *fn = "allocate_module_block";
+        s32 cond = (exec->topAddr == 0);
+        if (!cond) {
+            Kprintf(D_00006D34, D_00006D64, fn, 0x255);
+            sceKernelAssert(cond, 0);
+        }
+        if (*(u16 *)exec->unk58 & 0x1000) {
+            res = IsKernelOnlyModulePartition(exec->partitionId);
+            if (res < 0) {
+                Kprintf(D_00006E78, fn, res);
+                return res;
+            }
+        } else {
+            res = IsUserModulePartition(exec->partitionId);
+            if (res < 0) {
+                Kprintf(D_00004E70, fn, res);
+                return res;
+            }
+        }
+        if (exec->isCompressed == 1 || (s8)param->position == 2) {
+            SceUID id = exec->decompressionMemId;
+            exec->topAddr = (u32)exec->fileBase;
+            mod->memId = id;
+        } else {
+            SceUID blk = sceKernelAllocPartitionMemory(exec->partitionId, "SceModmgrModuleBlockAuto", (s8)param->position, exec->modCodeSize, NULL);
+            if (blk < 0) {
+                Kprintf(D_00006E3C, "allocate_module_block", blk);
+                return blk;
+            }
+            exec->topAddr = (u32)sceKernelGetBlockHeadAddr(blk);
+            mod->memId = blk;
+        }
+        mod->mpIdText = exec->partitionId;
+        mod->mpIdData = exec->partitionId;
+        if (exec->topAddr == 0) {
+            Kprintf("modulemgr.c:%s:topaddr is NULL, SCE_KERNEL_ERROR_NO_MEMORY\n", "allocate_module_block");
+            return 0x80020190;
+        }
+        break;
+    }
+    case 3:
+        if (*(u16 *)exec->unk58 & 0x1000) {
+            Kprintf("modulemgr.c:%s:Cannot use kernel mode ELF\n", "allocate_module_block");
+            return 0x80020001;
+        }
+        if (exec->isCompressed == 1) {
+            SceUID id = exec->decompressionMemId;
+            exec->topAddr = (u32)exec->fileBase;
+            mod->memId = id;
+        }
+        mod->mpIdText = exec->partitionId;
+        mod->mpIdData = exec->partitionId;
+        break;
+    case 0:
+    default:
+        Kprintf("modulemgr.c:%s:type=%d (res 0x%08x)\n", "allocate_module_block", exec->elfType, 0x8002012D);
+        return 0x8002012D;
+    }
+    return res;
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/modulemgr", func_00000718);
 #endif
 
