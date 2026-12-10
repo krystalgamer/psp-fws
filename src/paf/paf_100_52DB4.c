@@ -91,7 +91,36 @@ extern "C" s32 func_00052ED8(PngCtx_52ED8 *ctx, u8 *buf, s32 stride, s32 (*cb)(v
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_000530E4);
+extern "C" s32 func_000530E4(PngCtx_52ED8 *ctx, u8 *buf, s32 stride, s32 (*cb)(void *), void *arg) {
+    if (sce_paf_private_setjmp((s32) ctx->png) != 0)
+        return 0;
+    s32 passes = func_000AC698(ctx->png);
+    u32 rowBytes = (ctx->width + 1) >> 1;
+    u8 *tmp = (u8 *) sce_paf_private_malloc(rowBytes);
+    s32 rowStep = stride - rowBytes;
+    if (tmp == 0)
+        return 0;
+    png_start_read_image((struct Unk_scePaf_DB1549DF_0 *)ctx->png);
+    for (s32 pass = 0; pass < passes; pass++) {
+        u8 *row = buf;
+        for (u32 y = 0; y < ctx->height; y++) {
+            if (cb != 0 && cb(arg) != 0) {
+                sce_paf_private_free(tmp);
+                func_00037D88(7);
+                return 0;
+            }
+            func_0009F6F0(ctx->png, tmp, 0);
+            for (u32 x = 0; x < rowBytes; x++) {
+                u8 b = tmp[x];
+                *row++ = (b >> 4) | ((b << 4) & 0xF0);
+            }
+            row += rowStep;
+        }
+    }
+    sce_paf_private_free(tmp);
+    png_read_end(ctx->png, ctx->info);
+    return 1;
+}
 
 extern "C" s32 func_00056170(void *png, void *dst, s32 w, s32 h, s32 stride);
 
