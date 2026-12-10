@@ -117,7 +117,64 @@ extern "C" s32 func_00015F14(s32 p0) {
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00015F14);
 #endif
 
+#if FW_VERSION == 100
+struct Wid15FE8 : paf::PhWidget {
+    inline void Show1() {
+        *((u8 *) this + 0x1FE) = 1;
+        *((u8 *) this + 0x1FF) = 1;
+        UpdateCameras();
+    }
+    inline void Hide1() {
+        *((u8 *) this + 0x1FE) = 0;
+        *((u8 *) this + 0x1FF) = 0;
+        UpdateCameras();
+    }
+};
+struct V3C15FE8 {
+    void (**vt)(void *, s32, s32);
+};
+struct Obj15FE8 {
+    u8 pad0[0x24];
+    Wid15FE8 *f24;
+    u32 pad28;
+    Wid15FE8 *f2C;
+    u32 pad30;
+    Wid15FE8 *f34;
+    u32 pad38;
+    V3C15FE8 *f3C;
+    u8 pad40[0x34];
+    Wid15FE8 *f74;
+    u8 pad78[0x8];
+    Wid15FE8 *f80;
+    u8 pad84[0x8];
+    u8 f8C;
+};
+
+extern "C" s32 func_00015FE8(s32 self_) {
+    Obj15FE8 *self = (Obj15FE8 *) self_;
+    if (self->f34 != 0) {
+        self->f34->Show1();
+    }
+    if (self->f24 != 0) {
+        self->f24->Show1();
+    }
+    if (self->f2C != 0) {
+        self->f2C->Show1();
+    }
+    if (self->f74 != 0) {
+        self->f74->Show1();
+    }
+    if (self->f80 != 0) {
+        self->f80->Hide1();
+    }
+    if (self->f3C != 0) {
+        self->f3C->vt[0xB8 / 4](self->f3C, 0, 0);
+    }
+    self->f8C = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00015FE8);
+#endif
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000153F8", D_00042828);
 
@@ -175,7 +232,44 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000153F8", D_00042A38);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000160E0);
 
+#if FW_VERSION == 100
+namespace paf {
+struct PhDispatcher {
+    void SetEventIgnore(int, float, bool);
+};
+}
+struct Sub1629C {
+    u32 f0;
+    u32 f4;
+};
+struct Obj1629C {
+    u8 pad0[0x24];
+    paf::PhDispatcher *f24;
+    paf::PhDispatcher *f28;
+    u8 pad2C[0x88];
+    Sub1629C *fB4;
+};
+
+extern "C" void func_0001629C(void) {
+    Obj1629C *p = (Obj1629C *) D_00045B60;
+    if (p != 0 && p->fB4 != 0) {
+        if (((s32 (*)(Sub1629C *)) func_00010F58)(p->fB4) != 0) {
+            Obj1629C *p1 = (Obj1629C *) D_00045B60;
+            if ((p1->fB4->f4 & 5) == 0) {
+                if (p1->f28 != 0) {
+                    p1->f28->SetEventIgnore(0, 0.0f, true);
+                }
+                Obj1629C *p2 = (Obj1629C *) D_00045B60;
+                if (p2->f24 != 0) {
+                    p2->f24->SetEventIgnore(0, 0.0f, true);
+                }
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001629C);
+#endif
 
 extern "C" void func_00016348(void) {
     func_00011CA8();
@@ -1010,9 +1104,79 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00018EA8);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00019200);
 
-INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001939C);
+#if FW_VERSION == 100
+struct Dst_1A100;
+struct Src_1A100;
+struct Dst_1A5B0;
+struct Src_1A5B0;
+struct DevInfoOut;
+struct DevInfoDev;
+extern "C" void func_0001A1F4(Dst_1A100 *, const Src_1A100 *);
+extern "C" void func_0001A690(Dst_1A5B0 *, const Src_1A5B0 *);
+extern "C" void func_00019584(char *, s32, s32, u8);
+extern "C" void func_000196A4(char *, s32, s32, u8);
+extern "C" void func_000197BC(char *, s32, s32, u8);
+extern "C" void _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(void *, void (*)(void *, void *, void *, bool), void *, void *, void *, bool);
 
+extern "C" s32 func_0001939C(s32 a0, void *a1, void *a2) {
+    switch (a0) {
+    case 0: {
+        void *p = ((void *(*)(s32)) func_0001CAD0)(0x48);
+        func_0001A690((Dst_1A5B0 *) p, (const Src_1A5B0 *) a2);
+        _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(*(u8 **)((u8 *) a1 + 0x1C) + 0xF0, (void (*)(void *, void *, void *, bool)) func_000197BC, a1, p, 0, false);
+        break;
+    }
+    case 1: {
+        void *p = ((void *(*)(s32)) func_0001CA98)(4);
+        func_0001A520((s32 *) p, (s32 *) a2);
+        _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(*(u8 **)((u8 *) a1 + 0x1C) + 0xF0, (void (*)(void *, void *, void *, bool)) func_000196A4, a1, p, 0, false);
+        break;
+    }
+    case 2: {
+        void *p = ((void *(*)(s32)) func_0001CA60)(0x48);
+        func_0001A1F4((Dst_1A100 *) p, (const Src_1A100 *) a2);
+        _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(*(u8 **)((u8 *) a1 + 0x1C) + 0xF0, (void (*)(void *, void *, void *, bool)) func_00019584, a1, p, 0, false);
+        break;
+    }
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001939C);
+#endif
+
+#if FW_VERSION == 100
+extern "C" void func_0001AAC8(DevInfoOut *, DevInfoDev *);
+extern "C" void func_000198DC(char *, s32, s32, u8);
+extern "C" void func_000199FC(char *, s32, s32, u8);
+extern "C" void func_00019B1C(char *, s32, s32, u8);
+
+extern "C" s32 func_00019494(s32 a0, void *a1) {
+    switch (a0) {
+    case 4: {
+        void *p = ((void *(*)(s32)) func_0001CB08)(0x1C);
+        func_0001AAC8((DevInfoOut *) p, *(DevInfoDev **)((u8 *) a1 + 0x2C));
+        _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(*(u8 **)((u8 *) a1 + 0x1C) + 0xF0, (void (*)(void *, void *, void *, bool)) func_000198DC, a1, p, 0, false);
+        break;
+    }
+    case 5: {
+        void *p = ((void *(*)(s32)) func_0001CB08)(0x1C);
+        func_0001AAC8((DevInfoOut *) p, *(DevInfoDev **)((u8 *) a1 + 0x2C));
+        _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(*(u8 **)((u8 *) a1 + 0x1C) + 0xF0, (void (*)(void *, void *, void *, bool)) func_000199FC, a1, p, 0, false);
+        break;
+    }
+    case 6: {
+        void *p = ((void *(*)(s32)) func_0001CB08)(0x1C);
+        func_0001AAC8((DevInfoOut *) p, *(DevInfoDev **)((u8 *) a1 + 0x2C));
+        _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(*(u8 **)((u8 *) a1 + 0x1C) + 0xF0, (void (*)(void *, void *, void *, bool)) func_00019B1C, a1, p, 0, false);
+        break;
+    }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00019494);
+#endif
 
 class PSJSContext;
 class psjsname { public: s32 impl; };
