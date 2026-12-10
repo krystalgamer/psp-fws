@@ -308,7 +308,43 @@ extern "C" s32 func_00040750(char *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5,
     return 1;
 }
 
+#if FW_VERSION == 100
+struct PngCtx518A0 {
+    u8 pad[0x3C];
+    s32 numEntries;
+};
+extern "C" s32 func_00052C40(s32 *, int, int);
+
+extern "C" s32 func_000518A0(PngCtx518A0 *self, u8 *dst, u8 *src, s32 maxEntries) {
+    if (dst == 0 || src == 0) return 0;
+    u8 *p = dst;
+    s32 n = self->numEntries;
+    s32 i;
+    for (i = 0; i < n; i++) {
+        *p++ = src[0];
+        *p++ = src[1];
+        *p++ = src[2];
+        *p++ = 0xFF;
+        src += 3;
+    }
+    for (; i < maxEntries; i++) {
+        *p++ = 0;
+        *p++ = 0;
+        *p++ = 0;
+        *p++ = 0xFF;
+    }
+    u8 *alpha;
+    s32 numAlpha;
+    if (func_00052C40((s32 *)self, (int)&alpha, (int)&numAlpha) != 0) {
+        for (s32 j = 0; j < numAlpha; j++) {
+            dst[j * 4 + 3] = alpha[j];
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_000518A0);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_00051D84);
 

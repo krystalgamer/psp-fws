@@ -3389,7 +3389,43 @@ INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_0019A28C);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1EB8);
 #endif
 
-#if FW_VERSION < 270
+#if FW_VERSION == 100
+struct V4_890E8;
+extern "C" {
+extern V4_890E8 D_00139890;
+}
+struct Obj_8887C {
+    u8 pad0[0x334];
+    s32 cur334;
+    u8 pad338[0x50];
+    paf::PhWidget *w388;
+    paf::PhWidget *w38C;
+    paf::PhWidget *fields[4];
+};
+extern "C" s32 func_0008887C(s32 self_, s32 dir) {
+    Obj_8887C *self = (Obj_8887C *)self_;
+    s32 ok = 0;
+    if (dir > 0) {
+        if (self->cur334 < 3) {
+            self->cur334++;
+            ok = 1;
+        }
+    } else {
+        if (self->cur334 > 0) {
+            self->cur334--;
+            ok = 1;
+        }
+    }
+    if (!ok) return 0;
+    vec4 pos;
+    pos = self->fields[self->cur334]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)) + *(const vec4 *)&D_00139890;
+    self->fields[self->cur334]->SetFocus(0, false);
+    self->w388->SetAnim(0x1000001, 100.0f, 0.0f, 4, pos);
+    return 1;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_0008887C);
 #endif
 
