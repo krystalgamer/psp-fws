@@ -893,13 +893,13 @@ INCLUDE_ASM("nonmatchings/iofilemgr", module_bootstart);
 s32 init_iofm(s32 arg) {
     if ((g_heap = sceKernelCreateHeap(1, 0x2000, 1, "SceIofile")) < 0) {
         Kprintf("iofilemgr.c:%s:sceKernelCreateHeap failed: 0x%08x\n", "init_iofm", g_heap);
-        Kprintf(D_0000447C, D_0000449C, "init_iofm", 185);
+        Kprintf(D_0000447C, IOFILEMGR_SRC_FILE, "init_iofm", 185);
         sceKernelAssert(0, 0);
     }
     init_iob_table();
     if ((g_ktls = sceKernelAllocateKTLS(4, (void *)free_cwd, 0)) < 0) {
         Kprintf("iofilemgr.c:%s:sceKernelAllocateKTLS failed: 0x%08x\n", "init_iofm", g_ktls);
-        Kprintf(D_0000447C, D_0000449C, "init_iofm", 193);
+        Kprintf(D_0000447C, IOFILEMGR_SRC_FILE, "init_iofm", 193);
         sceKernelAssert(0, 0);
     }
     func_00003D68();
@@ -914,7 +914,11 @@ void module_reboot_before(void) {
 #if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/iofilemgr", D_0000447C);
 
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/iofilemgr", s_iofilemgr_c);
+#else
 INCLUDE_RODATA("nonmatchings/iofilemgr", D_0000449C);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -941,7 +945,83 @@ s32 terminate_iofm(s32 arg) {
     return 0;
 }
 
+#if FW_VERSION == 100
+static const char func_async_loop[] = "async_loop";
+
+s32 async_loop(SceSize args, void *argp) {
+    SceIoIob *iob = *(SceIoIob **)argp;
+    u32 bits;
+    s64 ret;
+
+    while (1) {
+        if (sceKernelWaitEventFlag(iob->asyncEvFlag, 2, 0x21, &bits, NULL) != 0) {
+            break;
+        }
+        setK1(iob->k1);
+        switch (iob->asyncCmd) {
+        case 1: {
+            char **ktls = (char **)sceKernelGetKTLS(g_ktls);
+            if (ktls != NULL) {
+                if (*ktls != NULL) {
+                    sceKernelFreeHeapMemory(g_heap, *ktls);
+                }
+                *ktls = iob->asyncCwd;
+                iob->asyncCwd = NULL;
+            }
+            ret = open_main(iob);
+            if (ret < 0) {
+                iob->asyncClosed = 1;
+            }
+            break;
+        }
+        case 0:
+            ret = 0;
+            iob->asyncClosed = 1;
+            break;
+        case 2:
+            ret = iob->i_de->d_dp->dt_func->df_close(iob);
+            if (ret >= 0) {
+                iob->asyncClosed = 1;
+            }
+            break;
+        case 3:
+            ret = iob->i_de->d_dp->dt_func->df_read(iob, (void *)iob->asyncArgs[0], (SceSize)iob->asyncArgs[1]);
+            break;
+        case 4:
+            ret = iob->i_de->d_dp->dt_func->df_write(iob, (const void *)iob->asyncArgs[0], (SceSize)iob->asyncArgs[1]);
+            break;
+        case 5:
+            ret = iob->i_de->d_dp->dt_func->df_lseek(iob, *(SceOff *)&iob->asyncArgs[0], iob->asyncArgs[2]);
+            break;
+        case 6:
+            ret = iob->i_de->d_dp->dt_func->df_ioctl(iob, iob->asyncArgs[0], (void *)iob->asyncArgs[1], (SceSize)iob->asyncArgs[2], (void *)iob->asyncArgs[3], (SceSize)iob->asyncArgs[4]);
+            break;
+        default: {
+            char *f = s_iofilemgr_c;
+            Kprintf(D_0000447C, f, func_async_loop, 0x159);
+            sceKernelAssert(0, 0);
+            ret = 0x80020323U;
+            break;
+        }
+        }
+        iob->asyncRet = ret;
+        if (iob->asyncCb > 0) {
+            sceKernelNotifyCallback(iob->asyncCb, (s32)iob->asyncCbArgp);
+        }
+        if (sceKernelSetEventFlag(iob->asyncEvFlag, 4) != 0) {
+            break;
+        }
+    }
+    {
+        char *f = s_iofilemgr_c;
+        Kprintf(D_0000447C, f, func_async_loop, 0x16B);
+    }
+    sceKernelAssert(0, 0);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/iofilemgr", async_loop);
+#endif
 
 #if FW_VERSION == 100
 s32 create_async_thread(SceIoIob *iob) {
