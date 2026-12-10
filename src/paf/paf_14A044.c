@@ -778,7 +778,151 @@ extern "C" void func_0014BEB0(MState102 *m) {
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014BEB0);
 #endif
 
+#if FW_VERSION == 100
+struct MChunk_sys {
+    u32 prev_size;
+    u32 size;
+    MChunk_sys *fd;
+    MChunk_sys *bk;
+};
+struct MState_sys {
+    u32 pad00;
+    u32 max_fast;
+    MChunk_sys *fastbins[10];
+    MChunk_sys *top;
+    u8 pad34[0x348 - 0x34];
+    u32 trim_threshold;
+    u32 top_pad;
+    u8 pad350[0x360 - 0x350];
+    u32 pagesize;
+    u32 flags;
+    u32 mmapped_mem;
+    u32 sbrked_mem;
+    u32 max_sbrked_mem;
+    u32 pad374;
+    u32 max_total_mem;
+};
+
+extern "C" void *func_0014BF14(u32 nb, MState_sys *av) {
+    MChunk_sys *old_top;
+    u32 old_size;
+    char *old_end;
+    s32 size;
+    char *brk;
+    s32 correction;
+    char *snd_brk;
+    u32 front_misalign;
+    u32 end_misalign;
+    char *aligned_brk;
+    MChunk_sys *p;
+    MChunk_sys *remainder;
+    u32 remainder_size;
+    u32 sum;
+    u32 pagemask = av->pagesize - 1;
+
+    if (av->max_fast & 2) {
+        func_0014C808((char *) av);
+        return func_0014C220(nb - 7);
+    }
+
+    old_top = av->top;
+    old_size = old_top->size & ~3;
+    old_end = (char *)((u8 *) old_top + old_size);
+    brk = snd_brk = (char *) -1;
+
+    size = nb + av->top_pad + 16;
+    if (av->flags & 1) {
+        size -= old_size;
+    }
+    size = (size + pagemask) & ~pagemask;
+
+    if (size > 0) {
+        brk = (char *) func_0014BE68(size);
+    }
+
+    if (brk != (char *) -1) {
+        av->sbrked_mem += size;
+        if (brk == old_end && snd_brk == (char *) -1) {
+            old_top->size = (size + old_size) | 1;
+        } else {
+            front_misalign = 0;
+            end_misalign = 0;
+            correction = 0;
+            aligned_brk = brk;
+
+            if (((av->flags & 1) & (old_size != 0)) && brk < old_end) {
+                av->flags &= ~1;
+            }
+            if (av->flags & 1) {
+                if (old_size != 0) {
+                    av->sbrked_mem += brk - old_end;
+                }
+                front_misalign = (u32) brk & 7;
+                if (front_misalign > 0) {
+                    correction = 8 - front_misalign;
+                    aligned_brk += correction;
+                }
+                correction += old_size;
+                end_misalign = (u32)(brk + size + correction);
+                correction += ((end_misalign + pagemask) & ~pagemask) - end_misalign;
+                snd_brk = (char *) func_0014BE68(correction);
+                if (snd_brk == (char *) -1) {
+                    correction = 0;
+                    snd_brk = (char *) func_0014BE68(0);
+                } else if (snd_brk < brk) {
+                    snd_brk = brk + size;
+                    correction = 0;
+                    av->flags &= ~1;
+                }
+            } else {
+                if (snd_brk == (char *) -1) {
+                    snd_brk = (char *) func_0014BE68(0);
+                    av->sbrked_mem += snd_brk - brk - size;
+                }
+            }
+
+            if (snd_brk != (char *) -1) {
+                av->top = (MChunk_sys *) aligned_brk;
+                av->top->size = (snd_brk - aligned_brk + correction) | 1;
+                av->sbrked_mem += correction;
+                if (old_size != 0) {
+                    old_size = (old_size - 12) & ~7;
+                    old_top->size = old_size | 1;
+                    ((MChunk_sys *)((u8 *) old_top + old_size))->size = 5;
+                    ((MChunk_sys *)((u8 *) old_top + old_size + 4))->size = 5;
+                    if (old_size >= 16) {
+                        u32 saved = av->trim_threshold;
+                        av->trim_threshold = (u32) -1;
+                        func_0014C6C4((void *)((u8 *) old_top + 8));
+                        av->trim_threshold = saved;
+                    }
+                }
+            }
+        }
+        sum = av->sbrked_mem;
+        if (sum > av->max_sbrked_mem) {
+            av->max_sbrked_mem = sum;
+        }
+        sum += av->mmapped_mem;
+        if (sum > av->max_total_mem) {
+            av->max_total_mem = sum;
+        }
+        p = av->top;
+        size = p->size & ~3;
+        if ((u32) size >= nb + 16) {
+            remainder_size = size - nb;
+            remainder = (MChunk_sys *)((u8 *) p + nb);
+            av->top = remainder;
+            p->size = nb | 1;
+            remainder->size = remainder_size | 1;
+            return (void *)((u8 *) p + 8);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014BF14);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014C220);
 
