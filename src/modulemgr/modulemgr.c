@@ -2426,7 +2426,150 @@ s32 UnloadModule(SceModule *mod) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/modulemgr", exe_thread);
+s32 exe_thread(SceSize argSize, void *argp) {
+    SceLoadCoreExecFileInfo execInfo;
+    SceModuleMgrParam *param = (SceModuleMgrParam *)argp;
+    SceModule *mod;
+    s32 ret = 0;
+    const char *fn = "exe_thread";
+    s32 cond = (argSize == sizeof(SceModuleMgrParam));
+
+    if (!cond) {
+        Kprintf(D_00006D34, D_00006D64, fn, 0x772);
+        sceKernelAssert(cond, 0);
+    }
+
+    mod = param->pMod;
+    memset(&execInfo, 0, sizeof(execInfo));
+
+    switch (param->modeStart) {
+    case CMD_LOAD_MODULE:
+        if (mod == NULL) {
+            mod = func_00000108();
+            param->pMod = mod;
+            if (mod == NULL) {
+                break;
+            }
+        }
+        param->pExecInfo = &execInfo;
+        ret = func_000013F4(param);
+        sceKernelChangeThreadPriority(0, 0x20);
+        if (ret < 0) {
+            Kprintf("modulemgr.c:%s:LoadModule failed: 0x%08x\n", "exe_thread", ret);
+            *param->pResult = ret;
+            if (mod != NULL) {
+                func_00000220(mod);
+            }
+            break;
+        }
+        {
+            SceUID modId = mod->modId;
+            *param->pResult = modId;
+        }
+        if (param->modeFinish == CMD_LOAD_MODULE) {
+            break;
+        }
+    case CMD_RELOCATE_MODULE:
+        if (mod == NULL) {
+            mod = func_00000108();
+            param->pMod = mod;
+            if (mod == NULL) {
+                Kprintf("modulemgr.c:%s:CreateModule failed\n", "exe_thread");
+                break;
+            }
+            mod->status = (mod->status & 0xFFF0) | 2;
+            func_00000190(mod);
+        }
+        if (param->pExecInfo == NULL) {
+            memset(&execInfo, 0, sizeof(execInfo));
+            param->pExecInfo = &execInfo;
+        }
+        ret = func_00001994(param);
+        if (ret < 0) {
+            Kprintf("modulemgr.c:%s:RelocateModule failed: 0x%08x\n", "exe_thread", ret);
+            *param->pResult = ret;
+            if (mod != NULL) {
+                func_000001D8(mod);
+                func_00000220(mod);
+            }
+            break;
+        }
+        *param->pResult = mod->modId;
+        if (param->modeFinish == CMD_RELOCATE_MODULE) {
+            break;
+        }
+    case CMD_START_MODULE:
+        mod = func_000002B0(param->modId);
+        if (mod == NULL && (mod = func_000002F8(param->modId)) == NULL) {
+            Kprintf("modulemgr.c:%s:SCE_KERNEL_ERROR_UNKNOWN_MODULE\n", "exe_thread");
+            *param->pResult = 0x8002012E;
+        } else {
+            ret = StartModule(param, mod, param->argSize, param->argp, param->pStatus);
+            switch (ret) {
+            case 0: {
+                SceUID modId = mod->modId;
+                *param->pResult = modId;
+                break;
+            }
+            case 1:
+                *param->pResult = 0;
+                break;
+            default:
+                Kprintf("modulemgr.c:%s:start_module failed: 0x%08x\n", "exe_thread", ret);
+                *param->pResult = ret;
+                break;
+            }
+        }
+        if (ret < 0 || param->modeFinish == CMD_START_MODULE) {
+            break;
+        }
+    case CMD_STOP_MODULE:
+        if (mod == NULL) {
+            mod = sceKernelModuleFromUID(param->modId);
+        }
+        if (mod == NULL) {
+            Kprintf("modulemgr.c:%s:SCE_KERNEL_ERROR_UNKNOWN_MODULE: 0x%08x\n", "exe_thread", param->modId);
+            ret = 0x8002012E;
+            *param->pResult = ret;
+        } else {
+            ret = func_00001D78(param, mod, param->modeStart, param->callerModId, param->argSize, param->argp, param->pStatus);
+            switch (ret) {
+            case 0:
+                *param->pResult = 0;
+                break;
+            case 1:
+                *param->pResult = mod->modId;
+                break;
+            default:
+                Kprintf("modulemgr.c:%s:start_module failed: 0x%08x\n", "exe_thread", ret);
+                *param->pResult = ret;
+                break;
+            }
+        }
+        if (param->modeFinish == CMD_STOP_MODULE) {
+            break;
+        }
+    case CMD_UNLOAD_MODULE:
+        mod = sceKernelModuleFromUID(param->modId);
+        if (mod == NULL) {
+            *param->pResult = 0x8002012E;
+            break;
+        }
+        ret = UnloadModule(mod);
+        if (ret < 0) {
+            *param->pResult = ret;
+        } else {
+            *param->pResult = mod->modId;
+        }
+        break;
+    }
+
+    if (param->eventId != 0) {
+        sceKernelChangeThreadPriority(0, 1);
+        sceKernelSetEventFlag(param->eventId, 1);
+    }
+    return 0;
+}
 
 s32 start_exe_thread(SceModuleMgrParam *modParams) {
     u8 unused[0x70];
