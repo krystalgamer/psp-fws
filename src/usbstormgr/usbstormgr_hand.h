@@ -45,5 +45,8 @@ s32 sceMgrMSSetRd(s32 ms, void *rd);
 extern s32 D_000051D0;
 s32 func_000040A0(s32 ms, u32 *icv, u8 *page, s32 a3, s32 n);
 s32 func_00004984(s32 a0, u8 *page, u32 *out, s32 a3, s32 kicv, s32 rnd);
+s32 func_00004A1C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 s32 sceMgr_driver_D1023CC2(s32 ms, void *a1, void *a2);
+s32 sceMgrDecryptLocalEKB(s32 kr, void *ekb);
+s32 memcmp(const void *a, const void *b, u32 n);
 #endif
