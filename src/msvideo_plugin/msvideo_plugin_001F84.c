@@ -393,7 +393,40 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00003AA0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00003194);
+struct V3194 {
+    void *f0[11];
+    s32 (*v2C)(void *, s32, s32);
+};
+struct S3194 {
+    u8 p0[8];
+    V3194 **f8;
+    u8 pC[8];
+    void *f14;
+    u8 p18[8];
+    u8 f20;
+    u8 p21[0x17];
+    s32 f38;
+    u8 p3C[4];
+    s32 f40;
+    s32 f44;
+    u8 p48[5];
+    u8 f4D;
+};
+extern "C" void func_00003194(s32 self_i) {
+    S3194 *self = (S3194 *)self_i;
+    if (self->f8 == 0) return;
+    if (self->f38 == 1 && self->f4D != 0) {
+        self->f44 = 1;
+        func_00003AB0((s32)self);
+        return;
+    }
+    if ((*self->f8)->v2C(self->f8, 2, 1) == 0) {
+        if (self->f20 != 0 && self->f14 != 0) {
+            func_0001CDA0((s32)self->f14, 0);
+        }
+        self->f40 = 1;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00003238);
 #endif
