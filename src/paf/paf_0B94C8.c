@@ -1155,8 +1155,51 @@ u32 func_000BEF7C(Cb44C8 *o, u32 kind, s32 a, void *b, u32 c, u32 d, s32 *err) {
     }
     return ret;
 }
+#if FW_VERSION == 100
+struct FontStreamCtxBF0B4 {
+    void *userArg;
+    u8 pad04[0x1C];
+    s32 (*seekCb)(void *, s32, u32);
+};
+struct MemStreamBF0B4 {
+    u32 size;
+    u32 pos;
+};
+extern "C" s64 sceIoLseek(s32, s64, s32);
+extern "C" s32 func_000BF0B4(Cb44C8 *ctx_, u32 mode, s32 handle, s32 offset_) {
+    FontStreamCtxBF0B4 *ctx = (FontStreamCtxBF0B4 *)ctx_;
+    u32 offset = (u32)offset_;
+    s32 ret;
+    switch (mode) {
+    case 1:
+    case 3:
+    case 4: {
+        MemStreamBF0B4 *m = (MemStreamBF0B4 *)handle;
+        if (offset <= m->size) {
+            m->pos = offset;
+            ret = 0;
+        } else {
+            ret = 0x80460008;
+        }
+        break;
+    }
+    case 0:
+    default:
+        ret = (sceIoLseek(handle, (s64)offset, 0) < 0) ? 0x80460008 : 0;
+        break;
+    case 2:
+        if (ctx->seekCb == 0) {
+            return 0x80460008;
+        }
+        ret = ctx->seekCb(ctx->userArg, handle, offset);
+        break;
+    }
+    return ret;
+}
+#else
 INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_001316A4);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BF0B4);
+#endif
 INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_001316B8);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BF170);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BF1AC);
