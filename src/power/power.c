@@ -554,7 +554,77 @@ INCLUDE_ASM("nonmatchings/power", scePowerWaitRequestCompletion);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 _scePowerOffThread(SceSize args, void *argp) {
+    u32 outBits;
+    u32 timeout;
+
+    while (1) {
+        sceKernelWaitEventFlag(g_PowerSwitch.eventId, 0x80000071, 1, &outBits, NULL);
+        if (outBits & 0x80000000) {
+            break;
+        }
+        if (outBits & 1) {
+            timeout = 2000000;
+            sceKernelWaitEventFlag(g_PowerSwitch.eventId, 0x80000072, 1, &outBits, &timeout);
+            if (outBits & 0x80000000) {
+                break;
+            }
+            if (g_PowerSwitch.mode & 1) {
+                if (outBits & 2) {
+                    _scePowerNotifyCallback(0, 0, 0x20000000);
+                } else {
+                    _scePowerNotifyCallback(0, 0, 0x10000000);
+                }
+            }
+            if (g_PowerSwitch.mode & 2) {
+                if (outBits & 2) {
+                    g_PowerSwitchV.curHardwarePowerSwitchRequest = 2;
+                } else {
+                    g_PowerSwitchV.curHardwarePowerSwitchRequest = 1;
+                }
+            }
+        }
+        if (outBits & 0x10) {
+            g_PowerSwitchV.curSoftwarePowerSwitchRequest = 1;
+        } else if (outBits & 0x20) {
+            g_PowerSwitchV.curSoftwarePowerSwitchRequest = 2;
+        } else if (outBits & 0x40) {
+            g_PowerSwitchV.curSoftwarePowerSwitchRequest = 3;
+        } else if (g_PowerSwitchV.curHardwarePowerSwitchRequest == 0) {
+            continue;
+        }
+        sceKernelWaitEventFlag(g_PowerSwitch.eventId, 0x80010000, 1, &outBits, NULL);
+        if (outBits & 0x80000000) {
+            break;
+        }
+        g_PowerSwitch.powerLockForUserShouldForceWait = 1;
+        sceKernelClearEventFlag(g_PowerSwitch.eventId, ~0x40000);
+        sceKernelSetEventFlag(g_PowerSwitch.eventId, 0x20000);
+        if (g_PowerSwitchV.curHardwarePowerSwitchRequest == 1 ||
+            g_PowerSwitchV.curSoftwarePowerSwitchRequest == 1) {
+            _scePowerSuspendOperation(0);
+        } else if (g_PowerSwitchV.curHardwarePowerSwitchRequest == 2 ||
+                   g_PowerSwitchV.curSoftwarePowerSwitchRequest == 2 ||
+                   g_PowerSwitchV.curSoftwarePowerSwitchRequest == 3) {
+            if (g_PowerSwitchV.curSoftwarePowerSwitchRequest == 3) {
+                _scePowerSuspendOperation(2);
+            } else {
+                _scePowerSuspendOperation(1);
+            }
+            g_PowerSwitchV.curHardwarePowerSwitchRequest = 0;
+            g_PowerSwitchV.curSoftwarePowerSwitchRequest = 0;
+            _scePowerNotifyCallback(0, 0, 0x40000);
+        }
+        sceKernelClearEventFlag(g_PowerSwitch.eventId, ~0x20000);
+        sceKernelSetEventFlag(g_PowerSwitch.eventId, 0x40000);
+        g_PowerSwitch.powerLockForUserShouldForceWait = 0;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/power", _scePowerOffThread);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
