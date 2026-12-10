@@ -69,7 +69,53 @@ extern "C" void func_00015E88(s32 a0, s32 b, M2C_UNK c, M2C_UNK d) {
     }
 }
 
+#if FW_VERSION == 100
+struct Wgt15F14 : public paf::PhWidget {
+    void SetVis(bool v) {
+        u8 *p = (u8 *) this;
+        p[0x1FE] = v;
+        p[0x1FF] = v;
+        UpdateCameras();
+    }
+};
+
+struct Obj15F14 {
+    u8 pad00[0x28];
+    Wgt15F14 *f28;
+    u8 pad2C[4];
+    Wgt15F14 *f30;
+    u8 pad34[4];
+    paf::PhWidget *f38;
+    u8 pad3C[0x38];
+    Wgt15F14 *f74;
+    u8 pad78[8];
+    Wgt15F14 *f80;
+    u8 pad84[8];
+    u8 f8C;
+};
+
+extern "C" s32 func_00015F14(s32 p0) {
+    Obj15F14 *self = (Obj15F14 *) p0;
+    if (self->f30 != 0) {
+        self->f30->SetVis(true);
+    }
+    if (self->f28 != 0) {
+        self->f28->SetVis(true);
+    }
+    if (self->f74 != 0) {
+        self->f74->SetVis(true);
+    }
+    if (self->f80 != 0) {
+        self->f80->SetVis(false);
+    }
+    if (self->f38 != 0) {
+        self->f38->SetFocus(0, false);
+    }
+    self->f8C = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00015F14);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00015FE8);
 

@@ -140,7 +140,66 @@ s32 func_00007CB4(void *self, s32 job) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007CB4);
 #endif
 
+#if FW_VERSION == 100
+namespace vsh {
+void BusyIcon_Dec();
+}
+
+struct VObj6A64 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual paf::View *v24();
+};
+
+struct Obj6A64 {
+    u8 pad00[0x14];
+    s32 f14;
+    s32 f18;
+    VObj6A64 *f1C;
+    u8 pad20[0xC];
+    s32 f2C;
+    u8 pad30[0x21];
+    u8 f51;
+};
+
+extern "C" void func_00006A64(s32 a0, Obj6A64 *self, s32 a2, u32 code) {
+    vsh::BusyIcon_Dec();
+    if (self == 0) {
+        return;
+    }
+    func_0000D850(self->f2C);
+    D_00021CB0 = 0;
+    func_0000E554(self->f18, a2, 3);
+    if (self->f51 != 0) {
+        return;
+    }
+    if (a0 != 0) {
+        return;
+    }
+    if (code == 0) {
+        paf::View *v = self->f1C->v24();
+        void *root = v->PageRoot((const char *) &D_000221AC);
+        if (root != 0) {
+            func_00008E98((s32) root, (s32) self);
+        }
+    } else if (code == 0x80101010) {
+        func_00010104(1, 0);
+        func_0000B22C(self->f14, 0x80101010, (s32) func_00009A60);
+    } else {
+        func_00010104(1, 0);
+        func_0000B22C(self->f14, 0x80101013, (s32) func_00008494);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006A64);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006B8C);
 
