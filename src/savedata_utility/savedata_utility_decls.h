@@ -3347,7 +3347,11 @@ s32 func_00013CDC(SuKeyTable *t, s32 key);
 s32 func_00013D18(s32 arg0, s32 arg1);
 void func_00013D44(struct Unk_func_00013D44_0 *arg0, s32 arg1);
 s32 func_00013D70(void);
+#if FW_VERSION == 100
+s32 func_00013D7C(const char *path);
+#else
 s32 func_00013D7C(void);
+#endif
 void func_00013D80(M2C_UNK **arg0);
 void func_00013D90(M2C_UNK **arg0);
 s32 func_00013DB8(s32 arg0);

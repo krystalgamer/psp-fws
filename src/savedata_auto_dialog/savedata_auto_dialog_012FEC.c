@@ -666,7 +666,7 @@ s32 func_000145F4(const char *pDirName, const char *pFileName) {
     }
     sce_paf_private_sprintf(path, "%s/%s/%s", D_0001AE90, pDirName, pFileName);
     if (func_00009330(path) != 1) {
-        if (((s32 (*)(const char *)) func_00014A00)(pFileName) < 0) return -1;
+        if (func_00014A00(pFileName) < 0) return -1;
         return 0;
     }
     return 1;
