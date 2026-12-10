@@ -24,3 +24,5 @@ _ZTV16Class_000201C8_2 = 0x000201C0;
 _ZN10ListElem12D1Ev = func_0000B590;
 _ZN5VListD1Ev = func_0000FF94;
 _ZTVN3paf7PhEventE = 0x0001FE10;
+/* not a vtable: tools/prx_relocs.py pairs the LO16 at 0xD37C (func_0000CFE4, really D_0001FEA8) with a stale HI and names it after 0xFEA8, inside func_0000FEA0 */
+func_0000FEA8 = 0x0000FEA8;
