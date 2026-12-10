@@ -182,7 +182,103 @@ s32 sceIdStorageIsDirty(void) {
 INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageIsDirty);
 #endif
 
+#if FW_VERSION == 100
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u8 tag;
+    u8 ver0;
+    u8 ver1;
+    u8 ver2;
+    u8 unk6[6];
+} SceNandExtra;
+
+static inline void _sceIdStorageUnlockMutex(void) {
+    D_00006630.owner = -1;
+    sceKernelSignalSema(D_00006630.sema, 1);
+}
+
+s32 sceIdStorageFormat(void) {
+    SceNandExtra extra[32];
+    s32 ret;
+    s32 i;
+    u32 blk;
+
+    ret = _sceIdStorageLockMutex();
+    if (ret < 0) {
+        return ret;
+    }
+    ret = sceNandLock(1);
+    if (ret < 0) {
+        _sceIdStorageUnlockMutex();
+        return ret;
+    }
+    sceKernelPowerLock(0);
+    D_00006630.dirty = 0;
+    for (i = 0; i < 32; i++) {
+        D_00006630.store[i].state = 0;
+    }
+    for (i = 0; i < 512; i++) {
+        D_00006630.index[i] = 0xFFFF;
+    }
+    for (blk = 0; blk < 512; blk += D_00006630.pagesPerBlock) {
+        ret = sceNandIsBadBlock(0x600 + blk);
+        if (ret == 0) {
+            ret = sceNandTestBlock(0x600 + blk);
+            if (ret < 0) {
+                sceNandDoMarkAsBadBlock(0x600 + blk);
+            }
+        }
+        if (ret != 0) {
+            for (i = 0; i < D_00006630.pagesPerBlock; i++) {
+                D_00006630.index[blk + i] = 0xFFF0;
+            }
+        }
+    }
+    ret = func_00001CA0();
+    if (ret < 0) {
+        sceKernelPowerUnlock(0);
+        sceNandUnlock();
+        _sceIdStorageUnlockMutex();
+        return ret;
+    }
+    blk = ret;
+    for (i = 0; i < D_00006630.pagesPerBlock; i++) {
+        D_00006630.index[ret + i] = 0xFFF5;
+    }
+    ret = sceNandEraseBlock(0x600 + ret);
+    if (ret < 0) {
+        sceKernelPowerUnlock(0);
+        sceNandUnlock();
+        _sceIdStorageUnlockMutex();
+        return ret;
+    }
+    memset(extra, 0xFF, sizeof(extra));
+    for (i = 0; i < D_00006630.pagesPerBlock; i++) {
+        extra[i].tag = 0x73;
+        extra[i].ver0 = 1;
+        extra[i].ver1 = 1;
+        extra[i].ver2 = 1;
+    }
+    ret = sceNandWritePages(0x600 + blk, D_00006630.index, extra, 2);
+    if (ret < 0) {
+        sceKernelPowerUnlock(0);
+        sceNandUnlock();
+        _sceIdStorageUnlockMutex();
+        return ret;
+    }
+    D_00006630.unk10 = 1;
+    D_00006630.formatted = 1;
+    D_00006630.indexPos = blk;
+    D_00006630.unk15 = 0;
+    sceKernelPowerUnlock(0);
+    sceNandUnlock();
+    _sceIdStorageUnlockMutex();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageFormat);
+#endif
 
 #if FW_VERSION < 271
 s32 sceIdStorageUnformat(void) {
