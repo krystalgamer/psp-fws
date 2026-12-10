@@ -940,7 +940,31 @@ void func_00000F20(s32 a0) {
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000F20);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+struct SdHost0DC0 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
+    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
+    virtual void v28();
+    virtual paf::View *GetModuleView();
+};
+struct SdIface0DC0 { void *fn[9]; vec4 (*GetPos)(s32 which); };
+extern "C" s32 func_00000DC0(paf::PhXmList *l, float t) {
+    paf::View *v;
+    SdIface0DC0 *iface;
+    v = M2C_FIELD(D_00022EE0, SdHost0DC0 **, 0x1C)->GetModuleView();
+    if (v == 0) goto fail;
+    iface = (SdIface0DC0 *) v->GetInterface(1);
+    if (iface == 0) goto fail;
+    l->SetPos(iface->GetPos(5));
+    l->SetAnim(0x1000001, t, 0.0f, 4, iface->GetPos(4));
+    l->FocusIn(0.0f);
+    l->SetFocus(0, false);
+    l->BlinkStart(0.0f);
+    return 1;
+fail:
+    return 0;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000DC0);
 #endif
 
@@ -1090,7 +1114,6 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001964);
 
 #if FW_VERSION == 100
 extern const float D_000208A4;
-extern "C" void func_00000DC0(void *list, float f);
 
 extern "C" void func_00001B90(paf::PhWidget *w) {
     struct Unk_D_00022EE0 *o = D_00022EE0;
@@ -1105,7 +1128,7 @@ extern "C" void func_00001B90(paf::PhWidget *w) {
     y->KillTimerCB(0x1000003);
     paf::PhXmList *z = M2C_FIELD(o, paf::PhXmList **, 0x38);
     z->ShowFade(D_000208A4, 1, 0);
-    func_00000DC0(M2C_FIELD(o, void **, 0x38), 0.0f);
+    func_00000DC0(M2C_FIELD(o, paf::PhXmList **, 0x38), 0.0f);
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_000208A4);

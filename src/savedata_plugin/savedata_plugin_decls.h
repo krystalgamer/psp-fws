@@ -206,6 +206,7 @@ public:
     void BlinkEnd(float);
     void ShowItems(float, float);
     void InfoEnter(float time, float delay);
+    void FocusIn(float time);
     void InfoExit(float time, float delay);
     void IconMove(int item, const vec4 &pos, float time, float delay, bool flag);
     /* the focused item, -1 when the list is empty */
