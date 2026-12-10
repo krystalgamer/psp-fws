@@ -248,7 +248,48 @@ public:
 /* vtable _ZTV14Class_00061910 is data (vptr = label - 8 + 8) */
 class Class_00061910 {
 public:
+    Class_00061910(s32 arg);
     virtual ~Class_00061910();
+    s32 unk4;
+    s32 unk8;
+    void *unkC;
+    s32 unk10;
+    s32 unk14;
+    bool b18;
+    s32 unk1C;
+    bool b20;
+    bool b21;
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    bool b34;
+    bool b35;
+    bool b36;
+    bool b37;
+    s32 unk38;
+    s32 unk3C;
+    s32 unk40;
+    s32 unk44;
+    s32 unk48;
+    bool b4C;
+    bool b4D;
+    bool b4E;
+    bool b4F;
+    u8 pad50[0x450 - 0x50];
+    s32 unk450;
+    s32 unk454;
+    s32 unk458;
+    s32 unk45C;
+    s32 unk460;
+    s32 unk464;
+    s32 unk468;
+    s32 unk46C;
+    s32 unk470;
+    s32 unk474;
+    s32 unk478;
+    s32 unk47C;
+    u8 b480;
 };
 #endif
 

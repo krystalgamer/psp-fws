@@ -137,13 +137,10 @@ template <> void paf::SurfaceRCPtr<Rc_00002888>::AddRef() {
 
 #if FW_VERSION == 100
 extern s32 D_000496D4;
-extern "C" void func_00002A14(void *o, s32 a);
 void *operator new(unsigned int);
 extern "C" s32 func_000028A8(s32 arg0) {
     if (D_000496D4 == 0 && __builtin_expect(arg0 != 0, 1)) {
-        void *o = operator new(0x484);
-        func_00002A14(o, arg0);
-        D_000496D4 = (s32)o;
+        D_000496D4 = (s32) new Class_00061910(arg0);
     }
     return D_000496D4;
 }
@@ -152,7 +149,52 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000028A8);
 #endif
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION == 100
+extern "C" void func_00009498(s32 *);
+Class_00061910::Class_00061910(s32 arg) {
+    unk4 = arg;
+    unk8 = 0;
+    s32 *o = (s32 *) operator new(0x40);
+    func_00009498(o);
+    unkC = o;
+    unk10 = 0;
+    unk14 = 0;
+    b18 = 0;
+    unk1C = -1;
+    unk450 = -1;
+    b20 = 0;
+    b21 = 0;
+    unk24 = 0;
+    unk28 = 0;
+    unk2C = -1;
+    b34 = 1;
+    b35 = 1;
+    b36 = 1;
+    b37 = 1;
+    unk38 = 0;
+    unk3C = 0;
+    unk40 = 0;
+    unk44 = 0;
+    unk48 = 0;
+    b4C = 0;
+    b4D = 0;
+    b4E = 0;
+    unk47C = 0;
+    b480 = 0;
+    unk30 = 0;
+    b4F = 0;
+    unk454 = 0;
+    unk458 = 0;
+    unk45C = 0;
+    unk460 = 0;
+    unk464 = 1;
+    unk468 = 2;
+    unk46C = 0;
+    unk470 = 0;
+    unk474 = 0;
+    unk478 = 0;
+}
+#elif FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_0000290C);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002A14);
