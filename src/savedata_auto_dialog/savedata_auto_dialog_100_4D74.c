@@ -291,7 +291,41 @@ void func_000055E0(s32 a, void *self, s32 job, s32 flag) {
     func_00002888(M2C_FIELD(self, void **, 0x38), (s32) obj);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_000056A8);
+extern "C" s32 func_000056A8(void *o) {
+    void *q;
+    if (M2C_FIELD(o, void **, 0x58) == 0 || M2C_FIELD(o, void **, 0x5C) == 0) {
+        return 0;
+    }
+    q = M2C_FIELD(o, void **, 0x38);
+    {
+        void *u = M2C_FIELD(M2C_FIELD(o, void **, 0x58), void **, 0x1C);
+        SdAuto501C_6 *info = M2C_FIELD(M2C_FIELD(q, void **, 0x54), SdAuto501C_6 **, 0x5C4);
+        func_00007824(u, 3);
+        func_0000BD58(M2C_FIELD(o, void **, 0x58), 4);
+        if (info != 0) {
+            func_0000501C((SdAuto501C *) q, M2C_FIELD(o, SdAuto501C_5 **, 0x58), info);
+        } else {
+            paf::SurfaceRCPtr<Rc_00003B4C> &tex = M2C_FIELD(o, SdAuto501C_5 **, 0x58)->tex;
+            tex = (Rc_00003B4C *) ((SdAuto501C *) q)->unk1C->v24()->GetTexture(D_0001F9B0).ptr;
+        }
+        void *data = M2C_FIELD(q, void **, 0x54);
+        u16 *s = (u16 *) scePaf_BB3CBD19((s32) ((SdAuto501C *) q)->unk1C->v24(), (M2C_UNK *) "msgsavedata_cmn_new", -1);
+        func_0000099C(u, data, s);
+        func_0000BD58(M2C_FIELD(o, void **, 0x58), 8);
+    }
+    {
+        void *u = M2C_FIELD(M2C_FIELD(o, void **, 0x5C), void **, 0x1C);
+        SdAuto501C_6 *info = (SdAuto501C_6 *) ((u8 *) M2C_FIELD(q, void **, 0x54) + 0x584);
+        func_00007824(u, 3);
+        func_0000BD58(M2C_FIELD(o, void **, 0x5C), 4);
+        func_0000501C((SdAuto501C *) q, M2C_FIELD(o, SdAuto501C_5 **, 0x5C), info);
+        s32 d = M2C_FIELD(q, s32 *, 0x54);
+        func_00008ADC(M2C_FIELD(o, s32 *, 0x50), d);
+        func_00000974(u, (u8 *) M2C_FIELD(q, void **, 0x54) + 0x80);
+        func_0000BD58(M2C_FIELD(o, void **, 0x5C), 8);
+    }
+    return 1;
+}
 
 static inline void ListPushFront5854(VList *l, void *p) {
     func_00005CE8(l, &p);

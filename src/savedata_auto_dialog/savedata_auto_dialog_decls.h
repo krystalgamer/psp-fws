@@ -1917,7 +1917,7 @@ void func_000052B4(s32 arg0);
 s32 func_000052D0(void *arg0);
 s32 func_00005508(void *arg0);
 s32 func_00005608(s32, s32);
-void func_000056A8(void *o);
+extern "C" s32 func_000056A8(void *o);
 void func_000056E8(s32 arg0);
 void func_00005704(s32 arg0);
 s32 func_00005720(struct Unk_func_00005720_0 *arg0);

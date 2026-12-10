@@ -1697,7 +1697,43 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007E0C);
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000D038);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+extern "C" s32 func_00007ED4(void *o) {
+    void *q;
+    if (M2C_FIELD(o, void **, 0x58) == 0 || M2C_FIELD(o, void **, 0x5C) == 0) {
+        return 0;
+    }
+    q = M2C_FIELD(o, void **, 0x38);
+    {
+        void *u = M2C_FIELD(M2C_FIELD(o, void **, 0x58), void **, 0x1C);
+        Su7848_6 *info = M2C_FIELD(M2C_FIELD(q, void **, 0x54), Su7848_6 **, 0x5C4);
+        func_0000E818(u, 3);
+        func_0000B978(M2C_FIELD(o, void **, 0x58), 4);
+        if (info != 0) {
+            func_00007848((Su7848 *) q, M2C_FIELD(o, Su7848_5 **, 0x58), info);
+        } else {
+            paf::SurfaceRCPtr<paf::Surface> &tex = M2C_FIELD(o, Su7848_5 **, 0x58)->tex;
+            tex = ((Su7848 *) q)->unk1C->v24()->GetTexture(D_0001F928).ptr;
+        }
+        void *data = M2C_FIELD(q, void **, 0x54);
+        u16 *s = (u16 *) scePaf_BB3CBD19((s32) ((Su7848 *) q)->unk1C->v24(), (M2C_UNK *) "msgsavedata_cmn_new", -1);
+        func_0000608C(u, data, s);
+        func_0000B978(M2C_FIELD(o, void **, 0x58), 8);
+    }
+    {
+        void *u = M2C_FIELD(M2C_FIELD(o, void **, 0x5C), void **, 0x1C);
+        Su7848_6 *info = (Su7848_6 *) ((u8 *) M2C_FIELD(q, void **, 0x54) + 0x584);
+        func_0000E818(u, 3);
+        func_0000B978(M2C_FIELD(o, void **, 0x5C), 4);
+        func_00007848((Su7848 *) q, M2C_FIELD(o, Su7848_5 **, 0x5C), info);
+        s32 d = M2C_FIELD(q, s32 *, 0x54);
+        func_000086FC(M2C_FIELD(o, s32 *, 0x50), d);
+        func_00006064(u, (u8 *) M2C_FIELD(q, void **, 0x54) + 0x80);
+        func_0000B978(M2C_FIELD(o, void **, 0x5C), 8);
+    }
+    return 1;
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007ED4);
 #endif
 
