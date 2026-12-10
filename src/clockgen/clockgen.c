@@ -39,7 +39,71 @@ s32 sceClockgenInit(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 sceClockgenSetSpectrumSpreading(s32 mode) {
+    s32 reg;
+    s32 ret;
+
+    if (mode < 0)
+        return 0x800001FE;
+    ret = D_00000930.curReg[0] & 0xF;
+    if (ret == 8) {
+        if (mode < 2) {
+            mode = 0;
+            reg = 0;
+        } else if (mode < 7) {
+            mode = 5;
+            reg = 1;
+        } else if (mode < 15) {
+            mode = 10;
+            reg = 2;
+        } else if (mode < 25) {
+            mode = 20;
+            reg = 4;
+        } else {
+            mode = 30;
+            reg = 6;
+        }
+    } else if (ret == 4) {
+        if (mode < 2) {
+            mode = 0;
+            reg = 0;
+        } else if (mode < 7) {
+            mode = 5;
+            reg = 1;
+        } else if (mode < 12) {
+            mode = 10;
+            reg = 2;
+        } else if (mode < 17) {
+            mode = 15;
+            reg = 3;
+        } else if (mode < 22) {
+            mode = 20;
+            reg = 4;
+        } else if (mode < 27) {
+            mode = 25;
+            reg = 5;
+        } else {
+            mode = 30;
+            reg = 6;
+        }
+    } else {
+        return 0x80000004;
+    }
+    ret = sceKernelWaitSema(D_00000930.mutex, 1, NULL);
+    if (ret < 0)
+        return ret;
+    reg |= (u8)D_00000930.curReg[2] & 0xF8;
+    D_00000930.curReg[2] = reg;
+    ret = func_000006C0(2, reg);
+    sceKernelSignalSema(D_00000930.mutex, 1);
+    if (ret < 0)
+        return ret;
+    return mode;
+}
+#else
 INCLUDE_ASM("nonmatchings/clockgen", sceClockgenSetSpectrumSpreading);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/clockgen", module_start);
