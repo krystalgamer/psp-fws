@@ -216,7 +216,61 @@ s32 func_000001F0(void)
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_00000260(const char *str, u32 *out)
+{
+    s32 found = 0;
+    s32 len = 0;
+    s32 base = 10;
+    u32 val = 0;
+    char c;
+    s32 ret;
+
+    while (1) {
+        c = *str;
+        if (((c == ' ') | (c == '\t')) == 0)
+            break;
+        str++;
+        len++;
+    }
+    if (c == '0' && ((str[1] == 'x') | (str[1] == 'X'))) {
+        base = 16;
+        str += 2;
+        len += 2;
+    }
+    while (1) {
+        s32 digit;
+
+        c = *str;
+        if ((u8)(c - '0') < 10) {
+            digit = c - '0';
+            found = 1;
+        } else if (base == 16) {
+            if ((u32)(c - 'A') < 6) {
+                digit = c - 0x37;
+                found = 1;
+            } else if (c == 'a') {
+                digit = 10;
+                found = 1;
+            } else {
+                break;
+            }
+        } else {
+            break;
+        }
+        val = val * base + digit;
+        str++;
+        len++;
+    }
+    ret = len;
+    *out = val;
+    if (found != 1)
+        ret = -1;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/init", func_00000260);
+#endif
 
 s32 func_00000358(char *dst, const char *src, s32 len)
 {
