@@ -659,7 +659,74 @@ INCLUDE_RODATA("nonmatchings/audio", D_00002D7C);
 INCLUDE_RODATA("nonmatchings/audio", D_00002D88);
 #endif
 
+#if FW_VERSION == 100
+extern const char *D_00002E00[];
+s32 audioMixerThread(SceSize args, void *argp);
+s32 audioInputThread(SceSize args, void *argp);
+s32 audioIntrHandler(void);
+
+#define AUDIO_PHYS(x) __builtin_allegrex_ext((u32)(x), 0, 29)
+
+s32 sceAudioInit(void) {
+    s32 i;
+    SceUID thid;
+
+    if (((u32)&g_audio & 0x3F) != 0) {
+        return 1;
+    }
+    memset(&g_audio, 0, sizeof(g_audio));
+    for (i = 0; i < 3; i++) {
+        g_audio.dmaPtr[i] = sceKernelDmaOpAlloc();
+        g_audio.evFlagId[i] = sceKernelCreateEventFlag(D_00002E00[i], 0x201, 0, NULL);
+    }
+    g_audio.volumeOffset = 8;
+    g_audio.freq = 44100;
+    for (i = 0; i < 4; i += 2) {
+        g_audio.dmaLink[i].ctrl = 0x0448903C;
+        g_audio.dmaLink[i].src = AUDIO_PHYS(g_audio.buf0 + (i / 2) * 0x100);
+        g_audio.dmaLink[i].next = AUDIO_PHYS(&g_audio.dmaLink[i + 1]);
+        g_audio.dmaLink[i + 1].src = AUDIO_PHYS(g_audio.buf240 + (i / 2) * 0x100);
+        g_audio.dmaLink[i + 1].ctrl = 0x84489004;
+        g_audio.dmaLink[i + 1].next = 0;
+        g_audio.dmaLink[i + 1].dst = AUDIO_PHYS(0xBE000060);
+        g_audio.dmaLink[i].dst = AUDIO_PHYS(0xBE000060);
+        g_audio.dmaLink[i + 8].dst = AUDIO_PHYS(g_audio.buf512 + (i / 2) * 0x100);
+        g_audio.dmaLink[i + 8].ctrl = 0x0848903C;
+        g_audio.dmaLink[i + 8].next = AUDIO_PHYS(&g_audio.dmaLink[i + 9]);
+        g_audio.dmaLink[i + 9].dst = AUDIO_PHYS(g_audio.buf752 + (i / 2) * 0x100);
+        g_audio.dmaLink[i + 9].ctrl = 0x88489004;
+        g_audio.dmaLink[i + 9].next = 0;
+        g_audio.dmaLink[i + 9].src = AUDIO_PHYS(0xBE000080);
+        g_audio.dmaLink[i + 8].src = AUDIO_PHYS(0xBE000080);
+        g_audio.dmaLink[i + 4].next = 0;
+        g_audio.dmaLink[i + 5].next = 0;
+        g_audio.dmaLink[i + 5].dst = AUDIO_PHYS(0xBE000070);
+        g_audio.dmaLink[i + 4].dst = AUDIO_PHYS(0xBE000070);
+    }
+    audioHwInit();
+    thid = sceKernelCreateThread("SceAudioMixer", audioMixerThread, 5, 0x400, 0, NULL);
+    if (thid < 0) {
+        return 1;
+    }
+    if (sceKernelStartThread(thid, 0, NULL) != 0) {
+        return 1;
+    }
+    thid = sceKernelCreateThread("SceAudioInput", audioInputThread, 6, 0x400, 0, NULL);
+    if (thid < 0) {
+        return 1;
+    }
+    if (sceKernelStartThread(thid, 0, NULL) != 0) {
+        return 1;
+    }
+    sceKernelRegisterSysEventHandler(&g_audioEvent);
+    sceKernelRegisterIntrHandler(0xA, 1, audioIntrHandler, NULL, NULL);
+    sceKernelEnableIntr(0xA);
+    sceKernelDcacheWritebackInvalidateRange(&g_audio, sizeof(g_audio));
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/audio", sceAudioInit);
+#endif
 
 #if FW_VERSION < 201
 s32 sceAudioEnd(void) {
