@@ -861,7 +861,33 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003FA1C);
 #endif
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+struct Obj32474 {
+    s32 f00;
+    s32 f04;
+    u32 count;
+};
+
+struct Sub32474 {
+    u8 pad00[0x178];
+    u8 f178[0x10C];
+    void *f284;
+};
+
+extern "C" s32 func_00032474(Obj32474 *self) {
+    for (u32 i = 0; i < self->count; i++) {
+        if (func_00042278((s32) self, i) != 0) {
+            Sub32474 *a = (Sub32474 *) func_00042278((s32) self, i);
+            Sub32474 *b = (Sub32474 *) func_00042278((s32) self, i);
+            if (a->f284 != (void *) b->f178) {
+                func_0005D964((s32 *) ((Sub32474 *) func_00042278((s32) self, i))->f284);
+            }
+            ((Sub32474 *) func_00042278((s32) self, i))->f284 = 0;
+        }
+    }
+    return 0;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00032474);
 #endif
 
@@ -1182,7 +1208,65 @@ extern "C" s32 func_000400FC(s32 a, u32 n) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_000400FC);
 #endif
 
+#if FW_VERSION == 100
+struct TrexBox {
+    s32 size;
+    u32 type;
+    s32 f08;
+    s32 trackId;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    s32 f1C;
+    s32 f20;
+};
+
+struct MvexBox {
+    u8 pad00[0x18];
+    s32 count;
+    TrexBox *trex[127];
+};
+
+extern "C" void *func_00041908(s32);
+
+extern "C" s32 func_00040144(MvexBox *box, s32 trackId, s32 a2, s32 a3, s32 a4, s32 a5) {
+    TrexBox *trex = 0;
+    u32 i;
+    for (i = 0; i < 127; i++) {
+        if (box->trex[i] != 0 && box->trex[i]->trackId == trackId) {
+            trex = box->trex[i];
+            break;
+        }
+    }
+    if (trex == 0) {
+        for (i = 0; i < 127; i++) {
+            if (box->trex[i] == 0) {
+                TrexBox *p = (TrexBox *) func_00041908(0x24);
+                box->trex[i] = p;
+                if (p == 0) {
+                    return 1;
+                }
+                box->count++;
+                trex = p;
+                break;
+            }
+        }
+        if (trex == 0) {
+            return 0x1002;
+        }
+    }
+    trex->size = 0x20;
+    trex->type = 0x74726578;
+    trex->trackId = trackId;
+    trex->f10 = a2;
+    trex->f14 = a3;
+    trex->f18 = a4;
+    trex->f20 = a5;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00040144);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0004026C);
 
