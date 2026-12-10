@@ -3092,7 +3092,7 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F84C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_000A061C(struct Own_9F8B8 *);
+extern "C" s32 func_000A061C(struct Own_9F8B8 *);
 
 extern "C" s32 func_0009F8B8(struct Obj_9F8B8 *o) {
     s32 r = 0x80460003;
@@ -3620,7 +3620,80 @@ block_4:
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct FontStream_A061C {
+    void *ctx;
+    u8 pad04[0xC];
+    void (*freeFn)(void *, void *);
+    u8 pad14[0x22];
+    u16 openCount;
+};
+struct FontSlot_A061C {
+    u8 pad00[0x40];
+    u32 f40;
+    s32 f44;
+    FontStream_A061C *stream;
+    u8 opened;
+    u8 refCount;
+    u8 pad4E[2];
+    s32 f50;
+    u8 pad54[0x18C];
+    void *p1E0;
+    void *p1E4;
+    void *p1E8;
+    void *p1EC;
+    void *p1F0;
+    void *p1F4;
+    void *p1F8;
+};
+extern "C" s32 func_000A4430(void *, u32, s32);
+
+extern "C" s32 func_000A061C(struct Own_9F8B8 *arg0) {
+    FontSlot_A061C *slot = (FontSlot_A061C *) arg0;
+    if (slot->opened == 0) {
+        return 0;
+    }
+    if (--slot->refCount != 0) {
+        return 0;
+    }
+    if (__builtin_expect(slot->p1F8 != 0, 0)) {
+        slot->stream->freeFn(slot->stream->ctx, slot->p1F8);
+        slot->p1F8 = 0;
+    }
+    if (__builtin_expect(slot->p1F4 != 0, 0)) {
+        slot->stream->freeFn(slot->stream->ctx, slot->p1F4);
+        slot->p1F4 = 0;
+    }
+    if (__builtin_expect(slot->p1F0 != 0, 0)) {
+        slot->stream->freeFn(slot->stream->ctx, slot->p1F0);
+        slot->p1F0 = 0;
+    }
+    if (__builtin_expect(slot->p1E0 != 0, 0)) {
+        slot->stream->freeFn(slot->stream->ctx, slot->p1E0);
+        slot->p1E0 = 0;
+    }
+    if (__builtin_expect(slot->p1E4 != 0, 0)) {
+        slot->stream->freeFn(slot->stream->ctx, slot->p1E4);
+        slot->p1E4 = 0;
+    }
+    if (__builtin_expect(slot->p1E8 != 0, 0)) {
+        slot->stream->freeFn(slot->stream->ctx, slot->p1E8);
+        slot->p1E8 = 0;
+    }
+    if (__builtin_expect(slot->p1EC != 0, 0)) {
+        slot->stream->freeFn(slot->stream->ctx, slot->p1EC);
+        slot->p1EC = 0;
+    }
+    if (func_000A4430(slot->stream, slot->f40, slot->f50) != 0) {
+        return (s32) 0x80460006;
+    }
+    slot->opened = 0;
+    slot->stream->openCount--;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A061C);
+#endif
 
 s32 func_000A0774(void *arg0) {
     s32 temp_v0;
