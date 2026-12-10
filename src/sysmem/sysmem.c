@@ -1093,7 +1093,36 @@ s32 func_00001200(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 sceKernelQueryMemoryPartitionInfo(SceUID mpid, SceSysmemPartitionInfo *info) {
+    SceSysmemMemoryPartition *part = MpidToCB(mpid);
+    SceSysmemPartitionInfo localInfo;
+    s32 oldIntr;
+
+    if (part == NULL) {
+        return 0x800200D6;
+    }
+    if (info == NULL) {
+        Kprintf(D_0000AEE4, D_0000AED8, "sceKernelQueryMemoryPartitionInfo", 0x12E);
+        sceKernelAssert(0, 0);
+        return 0x800200D2;
+    }
+    oldIntr = suspendIntr();
+    if (info->size != sizeof(SceSysmemPartitionInfo)) {
+        resumeIntr(oldIntr);
+        return 0x800200D2;
+    }
+    localInfo.size = sizeof(SceSysmemPartitionInfo);
+    localInfo.memSize = part->size;
+    localInfo.startAddr = (u32)*(void **)&part->addr;
+    localInfo.attr = part->attr;
+    memcpy(info, &localInfo, sizeof(SceSysmemPartitionInfo));
+    resumeIntr(oldIntr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelQueryMemoryPartitionInfo);
+#endif
 
 #if FW_VERSION >= 270
 INCLUDE_ASM("nonmatchings/sysmem", func_000012CC);

@@ -225,7 +225,29 @@ void adhocNetIntr(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+void adhocEtherInput(struct ifnet *ifp, struct mbuf *m) {
+    if (ADHOC_MEMCMP(m->m_data, LLADDR(ifp->if_sadl), 6) == 0) {
+        if (IF_QFULL(&g_adhocIntrq))
+            goto drop;
+        *(struct mbuf **)&m->m_pkthdr.rcvif = (struct mbuf *)ifp;
+        IF_ENQUEUE(&g_adhocIntrq, m);
+        _sce_pspnet_schednetintr_with_evf(29);
+        return;
+    }
+    m->m_flags |= 0x8000;
+    IF_ENQUEUE(&ifp->if_snd, m);
+    if ((ifp->if_flags & IFF_OACTIVE) == 0) {
+        ifp->if_start(ifp);
+    }
+    return;
+drop:
+    IF_DROP(&g_adhocIntrq);
+    sceNetMFreem(m);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", adhocEtherInput);
+#endif
 
 s32 adhocGetIntrq(s32 a0, s32 a1, struct ifqueue **out) {
     *out = &g_adhocIntrq;
@@ -3546,7 +3568,35 @@ s32 sceNetAdhoc_lib_2CA12790(SceNetAdhocStat *out) {
     return 0;
 }
 
-#if FW_VERSION < 300
+#if FW_VERSION == 100
+void ptpTerm(void) {
+    SceNetAdhocPtpPcb *pcb;
+    SceNetAdhocPtpPcb *child;
+
+    while ((pcb = g_ptpList.first) != NULL) {
+        if (pcb->next != NULL) {
+            pcb->next->prev = pcb->prev;
+        } else {
+            g_ptpList.last = pcb->prev;
+        }
+        *pcb->prev = pcb->next;
+        while ((child = pcb->cfirst) != NULL) {
+            if (child->cnext != NULL) {
+                child->cnext->cprev = child->cprev;
+            } else {
+                ((SceNetAdhocPtpList *)&pcb->cfirst)->last = child->cprev;
+            }
+            *child->cprev = child->cnext;
+            _sce_pspnet_callout_stop(&child->callout);
+            ptpFlushSockbufs(child);
+            ptpDetach(child->desc);
+        }
+        _sce_pspnet_callout_stop(&pcb->callout);
+        ptpFlushSockbufs(pcb);
+        ptpDetach(pcb->desc);
+    }
+}
+#elif FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", ptpTerm);
 #endif
 
