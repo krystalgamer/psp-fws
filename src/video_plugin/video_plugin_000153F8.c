@@ -698,7 +698,27 @@ s32 func_00017CFC(s32 *arg0, s32 arg1) {
     return var_v1;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00017D34(s32 *self) {
+    if (*self != 0 && func_0000F5B8(*self) == 1) {
+        if (func_000183E0((s32) self, 1) != 0) {
+            func_00018454((s32) self, 1, 0);
+        }
+        return 0;
+    }
+    if (func_000183E0((s32) self, 0) != 0) {
+        func_00018454((s32) self, 0, 0);
+        return 0;
+    }
+    if (*self != 0) {
+        func_0000D980(*self, 1);
+        return 0;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00017D34);
+#endif
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000153F8", D_00042AC0);
 
