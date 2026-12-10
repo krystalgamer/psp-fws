@@ -67,7 +67,8 @@ typedef struct {
     u8 unk0[4];
     s32 modeAttribute;
     u32 apiType;
-    u8 unkC[8];
+    u32 unkC;
+    SceSize execSize;
     SceSize maxAllocSize;
     SceUID decompressionMemId;
     void *fileBase;
