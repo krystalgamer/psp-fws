@@ -721,7 +721,80 @@ extern "C" void func_0014BCD8(s8 *arg0) {
     *arg0 = 0;
 }
 
+#if FW_VERSION == 100
+struct MChunk_walk {
+    u32 prev_size;
+    u32 size;
+    MChunk_walk *fd;
+    MChunk_walk *bk;
+};
+struct MState_walk {
+    u32 pad00;
+    u32 max_fast;
+    MChunk_walk *fastbins[10];
+    MChunk_walk *top;
+    MChunk_walk *last_remainder;
+    MChunk_walk *bins[254];
+};
+typedef s32 (*WalkCb)(void *addr, u32 size, u32 count, void *arg);
+extern "C" s32 func_0014BCE0(s32 cb_s, s32 arg_s) {
+    WalkCb cb = (WalkCb)cb_s;
+    void *arg = (void *)arg_s;
+    MState_walk *av = (MState_walk *)D_001ABD00;
+    if (av->top == 0) {
+        func_0014C808((char *)av);
+    }
+    s32 r = cb(av->top, av->top->size & ~3U, 1, arg);
+    u32 total = 1;
+    if (r == 0) {
+        return total;
+    }
+    s32 i;
+    for (i = 0; (u32)i < 10; i++) {
+        MChunk_walk *p = av->fastbins[i];
+        while (p != 0) {
+            u8 *start = (u8 *)p;
+            u32 sz = p->size & ~3U;
+            u8 *end = start + sz;
+            u32 cnt = 1;
+            MChunk_walk *q = p->fd;
+            while (q != 0) {
+                u32 qsz = q->size & ~3U;
+                u8 *qend = (u8 *)q + qsz;
+                if (start == qend) {
+                    start = (u8 *)q;
+                } else if (end == (u8 *)q) {
+                    end = qend;
+                } else {
+                    break;
+                }
+                sz += qsz;
+                p = q;
+                MChunk_walk *next = p->fd;
+                cnt++;
+                q = next;
+            }
+            total += cnt;
+            if (cb(start, sz, cnt, arg) == 0) {
+                return total;
+            }
+            p = p->fd;
+        }
+    }
+    for (i = 1; i < 96; i++) {
+        MChunk_walk *b = (MChunk_walk *)((u8 *)&av->bins[i * 2 - 2]);
+        for (MChunk_walk *p = b->bk; p != b; p = p->bk) {
+            total++;
+            if (cb(p, p->size & ~3U, 1, arg) == 0) {
+                return total;
+            }
+        }
+    }
+    return total;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014BCE0);
+#endif
 
 s32 func_0014BE68(s32 arg0) {
     s32 temp_v1;
