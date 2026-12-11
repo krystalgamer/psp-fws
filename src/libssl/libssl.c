@@ -2970,12 +2970,8 @@ INCLUDE_ASM("nonmatchings/libssl", func_0001D4F0);
 INCLUDE_ASM("nonmatchings/libssl", func_0001D850);
 #endif
 
-#if FW_VERSION >= 282
+#if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/libssl", func_0001D70C);
-#endif
-
-#if FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/libssl", func_0001D6DC);
 #endif
 
 #if FW_VERSION < 271
