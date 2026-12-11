@@ -1593,6 +1593,12 @@ extern s32 D_00020A1C;
 extern s32 D_00020A20;
 extern u8 D_00020A24;
 extern u8 D_00020A25;
+/* one preallocated work buffer of the pool (array at D_00020A2C) */
+typedef struct SdPoolBuf {
+    void *buf;
+    u16 size;
+    u8 used;
+} SdPoolBuf;
 extern s32 D_00020A2C;
 extern s32 D_00020A30;
 extern s8 D_000214A9;
@@ -2732,6 +2738,7 @@ M2C_UNK scePowerCancelRequest(...);
 M2C_UNK sceRegCloseRegistry(...);
 s32 sceSdGetLastIndex(void *ctx, u8 *hash, u8 *key);
 s32 sceSdRemoveValue(void *ctx, const void *data, u32 len);
+s32 sceSdSetMember(void *ctx, const void *data, u32 len);
 s32 sceSdSetIndex(void *ctx, s32 mode);
 s32 sceVshCommonGui_10906D79(s32, s32, s32, s32, s32, s32, s32);
 s32 sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);

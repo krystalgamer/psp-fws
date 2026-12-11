@@ -217,6 +217,7 @@ public:
     void FocusIn(float time);
     void InfoExit(float time, float delay);
     void IconMove(int item, const vec4 &pos, float time, float delay, bool flag);
+    void ItemScale(int item, const vec4 &scale, float time, float delay);
     /* the focused item, -1 when the list is empty */
     s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
 

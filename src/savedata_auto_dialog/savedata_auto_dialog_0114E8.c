@@ -30,13 +30,6 @@ int func_0001151C(s32 arg0) {
     sce_paf_private_memcpy((M2C_UNK *) &D_00047D24, arg0, 0x10);
 }
 
-/* one preallocated work buffer of the pool */
-struct SdPoolBuf {
-    void *buf;
-    u16 size;
-    u8 used;
-};
-
 /* allocate the buffer pool: count buffers of size bytes (rounded up to 16) */
 s32 func_0001156C(u8 count, u16 reqSize) {
     D_00020A2C = 0;
