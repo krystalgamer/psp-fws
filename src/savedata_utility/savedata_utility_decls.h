@@ -3232,6 +3232,25 @@ s32 func_0001137C(const char *pDirName, s32 type, s32 *size);
 M2C_UNK func_000113AC(s32);
 M2C_UNK func_000113C4(s32);
 s32 func_00011438(s32 n, u32 blk);
+/* a save data file description (SceUtilitySavedataFileData; at 1.00 the last word names a file to stat) */
+typedef struct SdFileData {
+    void *buf;
+    u32 bufSize;
+    u32 size;
+    const char *path;
+} SdFileData;
+
+typedef struct SdSaveParam {
+    u8 pad0[0x7C];
+    u32 dataSize;
+    u8 pad80[0x504];
+    SdFileData icon0;
+    SdFileData icon1;
+    SdFileData pic1;
+    SdFileData snd0;
+} SdSaveParam;
+
+s32 func_000116A8(SdSaveParam *p, u32 blk, u8 withEntries);
 s32 func_000114A8(const char *dirName, s32 (*isCanceled)(s32), s32 job, u32 blk, u8 withEntries);
 s32 func_00011584(s32, s32, s32, s32, s32);
 s32 func_000117A8(s32);

@@ -59,7 +59,6 @@ Class_00024FE8::~Class_00024FE8() {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_000116A8(void *, u32, s32);
 struct Su86FC54 {
     u8 pad0[0x7C];
     u32 unk7C;
@@ -115,7 +114,7 @@ extern "C" s32 func_000086FC(Su86FC *self) {
     {
         void *p54 = sub->unk54;
         Su86FCInfo *i2 = self->unk4->unk24;
-        err = func_000116A8(p54, i2->unk18 * i2->unkC, 1);
+        err = func_000116A8((SdSaveParam *) p54, i2->unk18 * i2->unkC, 1);
         if (err < 0) {
             self->unk18 = 0;
             func_0000B978(self, 0x10);

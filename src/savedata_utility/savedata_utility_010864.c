@@ -312,7 +312,52 @@ s32 func_000114A8(const char *dirName, s32 (*isCanceled)(s32), s32 job, u32 blk,
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_000114A8);
 #endif
 
+#if FW_VERSION == 100
+/* size of a save in blocks of `blk` bytes: PARAM.SFO, the data file and the four optional files */
+s32 func_000116A8(SdSaveParam *p, u32 blk, u8 withEntries) {
+    SceIoStat st;
+    s32 count = 2;
+    u32 blocks = (0x1330 + blk - 1) / blk + (p->dataSize + blk - 1) / blk;
+
+    if (p->icon0.buf != 0 && p->icon0.size != 0) {
+        count++;
+        blocks += (p->icon0.size + blk - 1) / blk;
+    } else if (p->icon0.path != 0) {
+        SceIoStat st0;
+        if (sceIoGetstat(p->icon0.path, &st0) == 0) {
+            count++;
+            blocks += (st0.st_size + (blk - 1)) / blk;
+        }
+    }
+    if (p->icon1.buf != 0 && p->icon1.size != 0) {
+        count++;
+        blocks += (p->icon1.size + blk - 1) / blk;
+    } else if (p->icon1.path != 0 && sceIoGetstat(p->icon1.path, &st) == 0) {
+        count++;
+        blocks += (st.st_size + (blk - 1)) / blk;
+    }
+    if (p->pic1.buf != 0 && p->pic1.size != 0) {
+        count++;
+        blocks += (p->pic1.size + blk - 1) / blk;
+    } else if (p->pic1.path != 0 && sceIoGetstat(p->pic1.path, &st) == 0) {
+        count++;
+        blocks += (st.st_size + (blk - 1)) / blk;
+    }
+    if (p->snd0.buf != 0 && p->snd0.size != 0) {
+        count++;
+        blocks += (p->snd0.size + blk - 1) / blk;
+    } else if (p->snd0.path != 0 && sceIoGetstat(p->snd0.path, &st) == 0) {
+        count++;
+        blocks += (st.st_size + (blk - 1)) / blk;
+    }
+    if (withEntries) {
+        return blocks * blk + func_00011438(count, blk);
+    }
+    return blocks * blk;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_000116A8);
+#endif
 
 u32 func_00011964(u16 mode) {
     if (mode & 0x10) {

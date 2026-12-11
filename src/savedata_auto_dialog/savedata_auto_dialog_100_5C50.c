@@ -1110,7 +1110,6 @@ Class_0001FDE0::Class_0001FDE0(s32 arg1) : Class_0001FE90(arg1) {
 Class_0001FDE0::~Class_0001FDE0() {
 }
 
-extern "C" s32 func_0001232C(void *, u32, s32);
 struct Sd8ADC54 {
     u8 pad0[0x7C];
     u32 unk7C;
@@ -1168,7 +1167,7 @@ extern "C" s32 func_00008ADC(s32 arg0, s32 arg1) {
     {
         void *p54 = sub->unk54;
         Sd8ADCInfo *i2 = self->unk4->unk24;
-        err = func_0001232C(p54, i2->unk18 * i2->unkC, 1);
+        err = func_0001232C((SdSaveParam *) p54, i2->unk18 * i2->unkC, 1);
         if (err < 0) {
             self->unk18 = 0;
             func_0000BD58(self, 0x10);
