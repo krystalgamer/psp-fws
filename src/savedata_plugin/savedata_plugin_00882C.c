@@ -102,7 +102,7 @@ extern "C" const char D_000223E8[];
 extern const float D_00020FAC;
 extern const float D_00020FB0;
 extern const float D_00020FB4;
-extern "C" void func_00008C80(void);
+extern "C" s32 func_00008C80(u8 *ctx, s32 job);
 extern "C" void func_00008E44(void);
 extern "C" void sceVshCommonGui_61A1FA3A(void *gui, float time, float delay);
 namespace vsh { void BusyIcon_Inc(); }
@@ -158,7 +158,67 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00020FB4);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_00009FA8);
 #endif
 
+#if FW_VERSION == 100
+/* media state bits (byte at +0x1C of the plugin state) */
+struct SdMediaFlags {
+    u8 unk00[0x1C];
+    u8 flags;   /* bit 0: no media, bit 1: read only, bit 2: busy */
+};
+
+extern "C" void *func_00012D18(void *);
+extern "C" s32 func_00012AB0(void *list, s32 idx);
+namespace paf { void Sleep(int ms); }
+
+/* the delete job: wait until the item and both list icons are loaded, then delete the focused save */
+extern "C" s32 func_00008C80(u8 *ctx, s32 job) {
+    if (ctx == 0) {
+        return -1;
+    }
+    vsh::PowerLock lock;
+    SdMediaFlags *m = *(SdMediaFlags **) (ctx + 0x24);
+    if ((m->flags >> 2) & 1) {
+        return 0x80107008;
+    }
+    if (m->flags & 1) {
+        return 0x80107005;
+    }
+    if ((m->flags >> 1) & 1) {
+        return 0x80107009;
+    }
+    if (Job_isCanceled(job) != 0) {
+        return -1;
+    }
+    void *item = func_00012D18(*(void **) (ctx + 0x20));
+    if (item == 0) {
+        return -1;
+    }
+    void *a = *(void **) (*(u8 **) (ctx + 0x20) + 0x58);
+    if (a == 0) {
+        return -1;
+    }
+    void *b = *(void **) (*(u8 **) (ctx + 0x20) + 0x50);
+    if (b == 0) {
+        return -1;
+    }
+    while (Job_isCanceled(job) == 0) {
+        if (func_0000CA3C(item) != 0 && func_0000CA3C(a) != 0 && func_0000CA3C(b) != 0) {
+            if (Job_isCanceled(job) != 0) {
+                return -1;
+            }
+            s32 idx = (*(paf::PhXmList **) (ctx + 0x38))->GetFocus();
+            if (func_00012AB0(*(void **) (ctx + 0x20), idx) < 0) {
+                return 0x80102103;
+            }
+            func_0000A988(*(void **) (ctx + 0x28), idx);
+            return 0;
+        }
+        paf::Sleep(500);
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_00008C80);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_00008E44);
 
