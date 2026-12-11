@@ -5,15 +5,10 @@
 
 #if FW_VERSION == 100
 Class_0005FA90::~Class_0005FA90() {
-    char *b = (char *) this;
-    func_0002DC5C((volatile s32 *) (b + 0xC));
-    M2C_FIELD(b, u8 *, 0x18) = 1;
-    func_0002DA7C(b + 4, -1);
-    func_0002DC98((s32) (b + 0xC));
-    func_0002DDA8(M2C_FIELD(b, s32 *, 0x14), b + 0x24, b + 0x2C, b + 0x34);
-    ((Class_0005E098 *) (b + 0x2C))->Class_0005E098::~Class_0005E098();
-    ((Class_0005E088 *) (b + 0x24))->Class_0005E088::~Class_0005E088();
-    ((Class_0005E098 *) (b + 0xC))->Class_0005E098::~Class_0005E098();
-    ((Class_0005E088 *) (b + 4))->Class_0005E088::~Class_0005E088();
+    func_0002DC5C((volatile s32 *) &sema);
+    m18 = 1;
+    func_0002DA7C(&evf, -1);
+    func_0002DC98((s32) &sema);
+    func_0002DDA8((s32) thid, &evf2, &sema2, &m34);
 }
 #endif

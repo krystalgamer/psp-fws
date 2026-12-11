@@ -255,6 +255,7 @@ public:
     Class_0005E088(void *arg1);
     Class_0005E088(const Class_0005E088 &o);
     virtual ~Class_0005E088();
+    s32 id;   /* event flag */
 };
 #endif
 
@@ -268,6 +269,7 @@ public:
 #endif
 
     virtual ~Class_0005E098();
+    s32 id;   /* semaphore */
 };
 #endif
 
@@ -282,13 +284,9 @@ public:
     u8 unk5;
     u8 pad6[6];
     Class_0005E088 evfA;
-    s32 evfAId;
     Class_0005E098 semaA;
-    s32 semaAId;
     Class_0005E088 evfB;
-    s32 evfBId;
     Class_0005E098 semaB;
-    s32 semaBId;
     u8 unk2C;
 #else
     virtual ~Class_0005D138_2();
@@ -948,7 +946,7 @@ class Class_000609C0_2 : public Class_00060B30, public Class_00060D20 {
 public:
     char pad8[0x2C];
     Class_0005E098 unk34;
-    char pad38[8];
+    char pad3C[4];
     Class_00060C38 unk40;
     virtual ~Class_000609C0_2();
     virtual void v0();
@@ -1108,7 +1106,21 @@ public:
 /* vtable _ZTV14Class_0005FA90 is data (vptr = label - 8 + 8) */
 class Class_0005FA90 : public Class_00060D88 {
 public:
+#if FW_VERSION == 100
+    Class_0005FA90(s32 prio);
+#endif
     virtual ~Class_0005FA90();
+#if FW_VERSION == 100
+    Class_0005E088 evf;
+    Class_0005E098 sema;
+    s32 thid;
+    u8 m18;
+    s32 m1C;
+    s32 m20;
+    Class_0005E088 evf2;
+    Class_0005E098 sema2;
+    u8 m34;
+#endif
 };
 #endif
 

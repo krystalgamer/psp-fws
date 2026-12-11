@@ -49,7 +49,11 @@ void func_00041E34(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/music_plugin_00041D54", _ZN14Class_0005FA90C2Ei);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00041D54", _ZN14Class_0005FA90C1Ei);
+#elif FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_00041E50);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_00041F0C);
