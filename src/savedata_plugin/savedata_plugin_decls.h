@@ -3070,7 +3070,7 @@ void func_00011F54(struct Unk_func_00011F54_0 *arg0, s32 arg1);
 void func_00012418(...);
 s32 func_00012568(const char *pDirName, s32 type, s32 *size);
 s32 func_00012624(s32 n, u32 blk);
-s32 func_00012694(s32 a, s32 cb, s32 c, s32 d, s32 e);
+s32 func_00012694(const char *dirName, s32 (*isCanceled)(s32), s32 job, u32 blk, u8 withEntries);
 M2C_UNK func_000126B0(...);
 void func_00012764(struct Unk_func_00012764_0 *arg0, s32 arg1);
 s32 func_0001276C(Class_000227B8Ex *o, s32 pos, s32 b, s32 c);
@@ -3337,6 +3337,33 @@ u32 sceCccDecodeUTF8(const char **src);
 void sceCccEncodeUTF16(u16 **dst, u32 c);
 s32 sceIoAssign(const char *dev1, const char *dev2, const char *dev3, s32 mode, void *arg, s32 len);
 s32 sceIoClose(s32);
+typedef struct ScePspDateTime {
+    u16 year;
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 minute;
+    u16 second;
+    u32 microsecond;
+} ScePspDateTime;
+
+typedef struct SceIoStat {
+    s32 st_mode;
+    u32 st_attr;
+    s64 st_size;
+    ScePspDateTime st_ctime;
+    ScePspDateTime st_atime;
+    ScePspDateTime st_mtime;
+    u32 st_private[6];
+} SceIoStat;
+
+typedef struct SceIoDirent {
+    SceIoStat d_stat;
+    char d_name[256];
+    void *d_private;
+    s32 dummy;
+} SceIoDirent;
+
 s32 sceIoDclose(s32 fd);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 s32 sceIoDopen(const char *dir);
