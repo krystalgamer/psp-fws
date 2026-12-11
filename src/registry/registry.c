@@ -1641,7 +1641,47 @@ INCLUDE_ASM("nonmatchings/registry", func_00003498);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_00002C78(SceRegIregHeader *hdr, s32 unk4, s32 startIdx, const char *name, s32 block0, SceRegIndexEntry **outEntry)
+{
+    SceRegIndexEntry *entries = (SceRegIndexEntry *)((u8 *)hdr + hdr->entriesOffset);
+    u32 count = hdr->blockCount;
+    u32 idx = startIdx;
+    SceRegIndexEntry *e;
+    s32 ret;
+
+    do {
+        e = &entries[idx];
+        if (e->unk6 == 0xFFFF) {
+            goto found;
+        }
+        idx++;
+        if (idx == count) {
+            idx = 0;
+        }
+    } while (idx != startIdx);
+    ret = 0x80082718;
+    *outEntry = NULL;
+    goto end;
+
+found:
+    e->hive = NULL;
+    e->unk4 = unk4;
+    e->unk6 = startIdx;
+    e->index = idx;
+    e->numKeys = 0;
+    e->unkC = 1;
+    *(SceRegName27 *)e->name = *(const SceRegName27 *)name;
+    e->blocks[0] = block0;
+    e->opened = NULL;
+    *outEntry = e;
+    return 0;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/registry", func_00002C78);
+#endif
 #endif
 
 #if FW_VERSION >= 282
