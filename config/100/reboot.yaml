@@ -63,6 +63,8 @@ segments:
       - [0x5330, c, reboot_008F5C]
       - [0xD458, c, reboot_00E830]
       - [0xD54C, c, reboot_00E924]
+      - [0xFE00, c, reboot_nandst]
+      - [0xFE90, c, reboot_nandid]
       - [0x11774, c, reboot_012C04]
       - { start: 0x12648, type: prxpad, order: .text }
       - { start: 0x12650, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
