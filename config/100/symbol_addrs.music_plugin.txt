@@ -817,3 +817,4 @@ _ZN14Class_0005F860C2ERKS_ = 0x0003F440; // type:func
 _ZN14Class_0005F860C1ERKS_ = 0x0003F4A4; // type:func
 D_0005DF98 = 0x0005DF98; // size:0x8
 D_0005CD94 = 0x0005CD94; // size:0xC
+D_00060EE8 = 0x00060EE8; // vtable header of Class_00060EF0

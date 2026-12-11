@@ -2169,7 +2169,44 @@ s32 func_00034078(s32 arg0) {
     return arg0 + 0x334;
 }
 
+#if FW_VERSION == 100
+/* help bar labels: widget name and message id */
+struct Pair_34080 {
+    const char *widget;
+    const char *msg;
+};
+
+/* a named wide-string local: the original reserves 0x20 bytes (frame layout) for what is used as a VWStr
+   (destroyed through its D1, as a member); real class unknown, as VWStrLocal in osk/netconf */
+struct VWStrLocal_34080 {
+    VWStr str;
+    s32 unk08[6];
+};
+
+extern "C" {
+    extern const char D_00044D20[];
+    extern Pair_34080 D_000459A0[9];
+}
+
+extern "C" void func_00034080(s32 a0, s32 a1) {
+    u8 *o = (u8 *) a0;
+    paf::View *v = (paf::View *) paf::View::Find(D_00044D20);
+    paf::PhWidget *root = *(paf::PhWidget **) (o + 0x14);
+    if (root != 0 && v != 0) {
+        for (u32 i = 0; i < 9; i++) {
+            paf::PhWidget *w = (paf::PhWidget *) (*(paf::PhWidget **) (o + 0x14))->FindChild(D_000459A0[i].widget, 0);
+            if (w != 0) {
+                s32 msg = scePaf_BB3CBD19((s32) v, (M2C_UNK *) D_000459A0[i].msg, -1);
+                VWStrLocal_34080 text;
+                func_0000BDFC((s32) &text.str, msg);
+                w->vfuncB0(&text.str, 0);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00034080);
+#endif
 
 s32 func_00034170(s32 arg0) {
     s32 temp_v0;
