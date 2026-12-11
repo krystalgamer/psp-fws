@@ -4028,10 +4028,13 @@ public:
 
 #ifdef __cplusplus
 /* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
+extern char PRX_ZERO;
 class VWStr {
 public:
     u16 *buf;
     s32 len;
+    VWStr() : buf((u16 *) &PRX_ZERO), len(0) {}
+    ~VWStr();   /* 1.00: the D1 at Str_00006A14's address (config/100/vtables.msvideo_plugin.ld) */
     VWStr &operator=(const VWStr &o);
     VWStr &Assign(const u16 *s, s32 n);
     void Assign(const u16 *s);
@@ -6108,7 +6111,7 @@ s32 func_00013F98(void);
 s32 func_00013F98_v150(s32, s32);
 s32 func_00013FA0(void);
 s32 func_00013FA8(void);
-s32 func_00013FB0(s32);
+void func_00013FB0(s32);
 s32 func_00014000(struct Unk_vt_func_00014000_arg0 **arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 func_00014074(struct Unk_vt_func_00014074_arg0 **arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 func_00014094(s32, s32);

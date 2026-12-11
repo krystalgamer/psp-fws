@@ -274,7 +274,40 @@ s32 func_00013FA8(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+/* help bar labels: widget name and message id */
+struct Pair_13FB0 {
+    const char *widget;
+    const char *msg;
+};
+
+/* a named wide-string local: the original reserves 0x20 bytes (frame layout) for what is used as a VWStr
+   (destroyed through its D1, as a member); real class unknown, as VWStrLocal in osk/netconf */
+struct VWStrLocal_13FB0 {
+    VWStr str;
+    s32 unk08[6];
+};
+
+extern "C" Pair_13FB0 D_00049620[7];
+
+extern "C" void func_00013FB0(s32 a0) {
+    u8 *o = (u8 *) a0;
+    if (*(paf::PhWidget **) (o + 0x14) == 0 || *(s32 *) (o + 4) == 0) {
+        return;
+    }
+    for (u32 i = 0; i < 7; i++) {
+        paf::PhWidget *w = (paf::PhWidget *) (*(paf::PhWidget **) (o + 0x14))->FindChild(D_00049620[i].widget, 0);
+        if (w != 0) {
+            const u16 *msg = (const u16 *) scePaf_BB3CBD19(*(s32 *) (o + 4), (s32) D_00049620[i].msg, -1);
+            VWStrLocal_13FB0 text;
+            text.str.Assign(msg);
+            w->vfuncB0(&text.str, 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00013FB0);
+#endif
 #endif
 
 #if FW_VERSION == 201
