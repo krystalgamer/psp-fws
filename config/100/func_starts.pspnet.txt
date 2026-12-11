@@ -2,3 +2,15 @@
 func_00006654 = 0x00006654; // type:func
 func_00006844 = 0x00006844; // type:func
 func_000069D4 = 0x000069D4; // type:func
+func_00005404 = 0x00005404; // type:func
+ether_crc32_be = 0x00006C28; // type:func
+func_000071FC = 0x000071FC; // type:func
+func_00007738 = 0x00007738; // type:func
+func_00007778 = 0x00007778; // type:func
+func_000079DC = 0x000079DC; // type:func
+func_000079E4 = 0x000079E4; // type:func
+func_00007A68 = 0x00007A68; // type:func
+func_00007D20 = 0x00007D20; // type:func
+func_000080A0 = 0x000080A0; // type:func
+func_000087C8 = 0x000087C8; // type:func
+func_0000885C = 0x0000885C; // type:func

@@ -54,6 +54,8 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, pspnet]
+      - [0x2520, c, pspnet_bpfpoll]
+      - [0x26C8, c, pspnet_bpf]
       - [0x88E8, c, pspnet_100_udivdi3]
       - [0x8E38, c, pspnet_100_umoddi3]
       - { start: 0x93C0, type: asm, name: sceStub, linker_section: .sceStub.text }
@@ -69,6 +71,7 @@ segments:
       - { start: 0x9978, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x9A1C, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x9A7C, .rodata, pspnet]
+      - [0x9DDC, .rodata, pspnet_bpf]
   - name: pspnet_seg1
     type: code
     start: 0xA150
