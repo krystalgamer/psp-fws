@@ -37,7 +37,7 @@ s32 func_0000CCD4(void *self, s32 b, s32 x, s32 c) {
     func_0000C9A4(self, 4);
     s32 *t = M2C_FIELD(M2C_FIELD(self, void **, 4), s32 **, 0x24);
     M2C_FIELD(self, s32 *, 0x18) = 0;
-    r = func_00012694(x, 0, 0, t[6] * t[3], 1);
+    r = func_00012694((const char *) x, 0, 0, t[6] * t[3], 1);
     if (r < 0) {
         func_0000C9A4(self, 0x10);
         return -1;
@@ -61,7 +61,7 @@ s32 func_0000CD7C(void *o, s32 job) {
         return -1;
     }
     p = M2C_FIELD(M2C_FIELD(o, void **, 4), void **, 0x24);
-    r = func_00012694(M2C_FIELD(o, s32 *, 0x1C), (s32) func_0000F518, M2C_FIELD(o, s32 *, 0xC), M2C_FIELD(p, s32 *, 0x18) * M2C_FIELD(p, s32 *, 0xC), 1);
+    r = func_00012694(M2C_FIELD(o, const char **, 0x1C), func_0000F518, M2C_FIELD(o, s32 *, 0xC), M2C_FIELD(p, s32 *, 0x18) * M2C_FIELD(p, s32 *, 0xC), 1);
     if (r < 0) {
         return -1;
     }

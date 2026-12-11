@@ -9,7 +9,7 @@ extern "C" {
     extern f32 D_00022434;
     extern f32 D_00020F9C;
     void func_0000DB9C(paf::PhWidget *, paf::PhTimer *, s32, void *);
-    void func_00009FA8(void *);
+    void func_00009FA8(s32 cancel, u8 *ctx);
 }
 
 extern "C" void func_0000882C(paf::PhWidget *w, s32 a1, u8 *ctx) {
@@ -96,9 +96,129 @@ s32 func_00009F20(s32 arg0, void *arg1, s32 arg2) {
     return var_v1;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_00009FA8);
+#if FW_VERSION == 100
+extern "C" const char D_000223D8[];
+extern "C" const char D_000223E8[];
+extern const float D_00020FAC;
+extern const float D_00020FB0;
+extern const float D_00020FB4;
+extern "C" s32 func_00008C80(u8 *ctx, s32 job);
+extern "C" void func_00008E44(void);
+extern "C" void sceVshCommonGui_61A1FA3A(void *gui, float time, float delay);
+namespace vsh { void BusyIcon_Inc(); }
 
+/* answer of the delete-ask dialog: start the delete job, or go back to the list */
+extern "C" void func_00009FA8(s32 cancel, u8 *ctx) {
+    if (ctx == 0) {
+        return;
+    }
+    func_00010260(*(void **) (ctx + 0x2C));
+    if (cancel == 0) {
+        func_00010104(3, 0);
+        InputDevice_PspPad_Lock();
+        paf::PhXmList *l = *(paf::PhXmList **) (ctx + 0x38);
+        s32 idx = l->GetFocus();
+        vec4 scale(D_00020FAC, D_00020FAC, D_00020FB0, D_00020FB0);
+        float t = D_00020FB4;
+        l->ItemScale(idx, scale, t, 0.0f);
+        void *obj = *(void **) (ctx + 0x1C);
+        paf::View *v = (paf::View *) ((void *(*)(void *))(*(void ***) obj)[0x24 / 4])(obj);
+        paf::PhWidget *root = v->PageRoot(D_000223D8);
+        obj = *(void **) (ctx + 0x1C);
+        v = (paf::View *) ((void *(*)(void *))(*(void ***) obj)[0x24 / 4])(obj);
+        const u16 *msg = (const u16 *) scePaf_BB3CBD19((s32) v, (M2C_UNK *) D_000223E8, -1);
+        Str_000020C4 str;
+        s32 pad[4];
+        ((VWStr *) &str)->buf = (u16 *) &PRX_ZERO;
+        ((VWStr *) &str)->len = 0;
+        ((VWStr *) &str)->Assign(msg);
+        func_0000D7B0(*(s32 *) (ctx + 0x2C), *(s32 *) ((u8 *) root + 0x1D0), (s32) &str, 3, 0, 2, 0, (s32) ctx);
+        void *w = *(void **) (ctx + 0x18);
+        s32 job = Job_Start(0, (M2C_UNK *) func_00008C80, ctx, -1, -1, (M2C_UNK *) func_00008E44);
+        func_0000E500(w, job);
+        func_0000E554(*(void **) (ctx + 0x18), job, 2);
+        vsh::BusyIcon_Inc();
+    } else {
+        paf::PhXmList *l = *(paf::PhXmList **) (ctx + 0x38);
+        l->SetOtherItemAlpha(D_00020FAC, 0.0f, 0.0f);
+        void *gui = *(void **) (*(u8 **) (*(u8 **) (ctx + 0x20) + 0x58) + 0x1C);
+        if (gui != 0) {
+            sceVshCommonGui_61A1FA3A(gui, D_00020FB4, 0.0f);
+        }
+        func_00009E30(ctx, 1);
+    }
+}
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00020FAC);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00020FB0);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00020FB4);
+#else
+INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_00009FA8);
+#endif
+
+#if FW_VERSION == 100
+/* media state bits (byte at +0x1C of the plugin state) */
+struct SdMediaFlags {
+    u8 unk00[0x1C];
+    u8 flags;   /* bit 0: no media, bit 1: read only, bit 2: busy */
+};
+
+extern "C" void *func_00012D18(void *);
+extern "C" s32 func_00012AB0(void *list, s32 idx);
+namespace paf { void Sleep(int ms); }
+
+/* the delete job: wait until the item and both list icons are loaded, then delete the focused save */
+extern "C" s32 func_00008C80(u8 *ctx, s32 job) {
+    if (ctx == 0) {
+        return -1;
+    }
+    vsh::PowerLock lock;
+    SdMediaFlags *m = *(SdMediaFlags **) (ctx + 0x24);
+    if ((m->flags >> 2) & 1) {
+        return 0x80107008;
+    }
+    if (m->flags & 1) {
+        return 0x80107005;
+    }
+    if ((m->flags >> 1) & 1) {
+        return 0x80107009;
+    }
+    if (Job_isCanceled(job) != 0) {
+        return -1;
+    }
+    void *item = func_00012D18(*(void **) (ctx + 0x20));
+    if (item == 0) {
+        return -1;
+    }
+    void *a = *(void **) (*(u8 **) (ctx + 0x20) + 0x58);
+    if (a == 0) {
+        return -1;
+    }
+    void *b = *(void **) (*(u8 **) (ctx + 0x20) + 0x50);
+    if (b == 0) {
+        return -1;
+    }
+    while (Job_isCanceled(job) == 0) {
+        if (func_0000CA3C(item) != 0 && func_0000CA3C(a) != 0 && func_0000CA3C(b) != 0) {
+            if (Job_isCanceled(job) != 0) {
+                return -1;
+            }
+            s32 idx = (*(paf::PhXmList **) (ctx + 0x38))->GetFocus();
+            if (func_00012AB0(*(void **) (ctx + 0x20), idx) < 0) {
+                return 0x80102103;
+            }
+            func_0000A988(*(void **) (ctx + 0x28), idx);
+            return 0;
+        }
+        paf::Sleep(500);
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_00008C80);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_00008E44);
 

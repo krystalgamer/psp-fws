@@ -1593,6 +1593,12 @@ extern s32 D_00020A1C;
 extern s32 D_00020A20;
 extern u8 D_00020A24;
 extern u8 D_00020A25;
+/* one preallocated work buffer of the pool (array at D_00020A2C) */
+typedef struct SdPoolBuf {
+    void *buf;
+    u16 size;
+    u8 used;
+} SdPoolBuf;
 extern s32 D_00020A2C;
 extern s32 D_00020A30;
 extern s8 D_000214A9;
@@ -2342,7 +2348,26 @@ s32 func_00011AB8(s32, s32, s32, s32, s32);
 s32 func_00011E08(const char *name, void *out);
 s32 func_00012000(const char *pDirName, s32 type, s32 *size);
 s32 func_000120BC(s32 n, u32 blk);
-s32 func_0001212C(s32 a, s32 cb, s32 c, s32 d, s32 e);
+/* a save data file description (SceUtilitySavedataFileData; at 1.00 the last word names a file to stat) */
+typedef struct SdFileData {
+    void *buf;
+    u32 bufSize;
+    u32 size;
+    const char *path;
+} SdFileData;
+
+typedef struct SdSaveParam {
+    u8 pad0[0x7C];
+    u32 dataSize;
+    u8 pad80[0x504];
+    SdFileData icon0;
+    SdFileData icon1;
+    SdFileData pic1;
+    SdFileData snd0;
+} SdSaveParam;
+
+s32 func_0001232C(SdSaveParam *p, u32 blk, u8 withEntries);
+s32 func_0001212C(const char *dirName, s32 (*isCanceled)(s32), s32 job, u32 blk, u8 withEntries);
 u32 func_000125E8(u16 mode);
 void func_000126B0(s32 *arg0);
 void func_0001270C(s32 arg0, s32 arg1);
@@ -2637,6 +2662,33 @@ void * sceGeEdramGetAddr(void);
 s32 sceGeListEnQueue(void *, void *, s32, void *);
 s32 sceGeListSync(s32, s32);
 s32 sceGeListUpdateStallAddr(s32, void *);
+typedef struct ScePspDateTime {
+    u16 year;
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 minute;
+    u16 second;
+    u32 microsecond;
+} ScePspDateTime;
+
+typedef struct SceIoStat {
+    s32 st_mode;
+    u32 st_attr;
+    s64 st_size;
+    ScePspDateTime st_ctime;
+    ScePspDateTime st_atime;
+    ScePspDateTime st_mtime;
+    u32 st_private[6];
+} SceIoStat;
+
+typedef struct SceIoDirent {
+    SceIoStat d_stat;
+    char d_name[256];
+    void *d_private;
+    s32 dummy;
+} SceIoDirent;
+
 s32 sceGuColor(s32);
 s32 sceGuDrawArray(s32, s32, s32, s32, s32);
 s32 sceGuDrawBezier(s32, s32, s32, s32, s32);
@@ -2686,6 +2738,7 @@ M2C_UNK scePowerCancelRequest(...);
 M2C_UNK sceRegCloseRegistry(...);
 s32 sceSdGetLastIndex(void *ctx, u8 *hash, u8 *key);
 s32 sceSdRemoveValue(void *ctx, const void *data, u32 len);
+s32 sceSdSetMember(void *ctx, const void *data, u32 len);
 s32 sceSdSetIndex(void *ctx, s32 mode);
 s32 sceVshCommonGui_10906D79(s32, s32, s32, s32, s32, s32, s32);
 s32 sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
