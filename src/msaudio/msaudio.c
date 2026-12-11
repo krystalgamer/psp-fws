@@ -724,7 +724,70 @@ s32 sceMSAudioGetMediaType(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 sceMSAudioCheckICV(SceMSAudioEkb *param) {
+    s32 keyreg = -1;
+    s32 ret;
+    u32 ekbHdr;
+
+    if (D_00003080.state < 2) {
+        ret = (s32)0x80508004;
+        goto done;
+    }
+    if ((D_00003080.flags >> 2) & 1) {
+        ret = (s32)0x80508011;
+        goto done;
+    }
+    if (param == NULL || param->ekb == NULL || param->size == 0) {
+        ekbHdr = 0;
+    } else {
+        ekbHdr = *param->ekb;
+    }
+    D_00003080.unk12C = 0;
+    if (ekbHdr != 0) {
+        keyreg = sceMgrAllocKeyReg(0);
+        if (keyreg < 0) {
+            ret = func_00000000(keyreg);
+            goto cleanup;
+        }
+        ret = sceMgrDecryptEKB(keyreg, param->ekb, param->size);
+        if (ret < 0) {
+            if (ret == (s32)0x80501004 || ret == (s32)0x80501002) {
+                ret = (s32)0x80508013;
+            } else {
+                ret = func_00000000(ret);
+            }
+            goto cleanup;
+        }
+    }
+    ret = func_00006414(D_00003080.slots[0].id, D_000031B8, D_000031B8 + 0x1000, &D_00003080, keyreg, ekbHdr);
+    if (ret < 0) {
+        ret = func_00000000(ret);
+    } else {
+        if (ret == 1) {
+            D_00003080.unk12C = ret;
+        }
+        D_00003080.state = 3;
+        ret = 0;
+    }
+cleanup:
+    if (keyreg >= 0) {
+        s32 r = sceMgrFreeKeyReg(keyreg);
+        if (r < 0) {
+            if (ret >= 0) {
+                ret = func_00000000(r);
+            }
+        }
+    }
+done:
+    if (ret == (s32)0x80508007 || ret == (s32)0x80508008) {
+        D_00003080.state = 1;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioCheckICV);
+#endif
 
 #if FW_VERSION == 100
 s32 sceMSAudioCheckICVn(u32 a0, s32 a1, u32 *a2) {
