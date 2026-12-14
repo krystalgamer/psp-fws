@@ -245,7 +245,41 @@ extern "C" void func_0001B5C8(void *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+namespace paf {
+class PhScene {
+public:
+    static const char *WidgetType();
+};
+}
+extern "C" vsh::MessageDialog *sceVshCommonGui_FE305D6D(paf::PhWidget *scene, VWStr *msg, s32 type, void (*cb)(void), s32 arg);
+
+struct MsgBox1B674 {
+    u8 pad0[0x10];
+    u8 enabled;
+    u8 pad11[3];
+    paf::PhWidget *scene;
+    u8 pad18[0x14];
+    vsh::MessageDialog *dialog;
+};
+
+struct VWStrLocal_1B674 {
+    VWStr str;
+    s32 unk08[6];
+};
+
+extern "C" void func_0001B674(MsgBox1B674 *o, const u16 *text) {
+    if (o->enabled == 0) {
+        return;
+    }
+    paf::PhWidget *scene = (o->scene != 0 && o->scene->vIsInherit(paf::PhScene::WidgetType())) ? o->scene : 0;
+    VWStrLocal_1B674 msg;
+    msg.str.Assign(text);
+    o->dialog = sceVshCommonGui_FE305D6D(scene, &msg.str, 2, func_0001BA50, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001B674);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001B730);
 

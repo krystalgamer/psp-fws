@@ -4037,7 +4037,7 @@ public:
     ~VWStr();   /* 1.00: the D1 at Str_00006A14's address (config/100/vtables.msvideo_plugin.ld) */
     VWStr &operator=(const VWStr &o);
     VWStr &Assign(const u16 *s, s32 n);
-    void Assign(const u16 *s);
+    VWStr &Assign(const u16 *s);
 };
 #endif
 
