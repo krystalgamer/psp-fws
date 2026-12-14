@@ -99,11 +99,12 @@ s32 func_00009F20(s32 arg0, void *arg1, s32 arg2) {
 #if FW_VERSION == 100
 extern "C" const char D_000223D8[];
 extern "C" const char D_000223E8[];
+extern "C" const char D_00022420[];
 extern const float D_00020FAC;
 extern const float D_00020FB0;
 extern const float D_00020FB4;
 extern "C" s32 func_00008C80(u8 *ctx, s32 job);
-extern "C" void func_00008E44(void);
+extern "C" void func_00008E44(s32 err, u8 *ctx, s32 job, s32 result);
 extern "C" void sceVshCommonGui_61A1FA3A(void *gui, float time, float delay);
 namespace vsh { void BusyIcon_Inc(); }
 
@@ -220,7 +221,119 @@ extern "C" s32 func_00008C80(u8 *ctx, s32 job) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_00008C80);
 #endif
 
+#if FW_VERSION == 100
+namespace vsh {
+void BusyIcon_Dec();
+class ContentInfo {
+public:
+    void DeleteMotion(float time, float delay);
+};
+}
+extern "C" void InputDevice_PspPad_Unlock(void);
+extern "C" void sceVshCommonGui_4016357A(vsh::ContentInfo *info, float time, float delay);
+extern "C" void func_000091A4(void);
+extern "C" void func_0000932C(void *o);
+extern "C" s32 func_00003F78(void *o, void *item);
+extern "C" void func_00010C74(void *o, void *sub, s32 id);
+extern "C" void func_0000DC30(paf::PhWidget *root, void *o);
+extern const float D_00020FB8;
+extern const float D_00020FBC;
+
+/* a deleted save entry (list item) */
+struct SdDelItem {
+    u8 pad0[0x10];
+    s32 id;
+    u8 pad14[8];
+    void *sub;
+};
+
+/* end of the delete job: refresh the list, or report the error */
+extern "C" void func_00008E44(s32 err, u8 *ctx, s32 job, s32 result) {
+    if (ctx == 0) {
+        return;
+    }
+    vsh::BusyIcon_Dec();
+    func_0000D850(*(s32 *) (ctx + 0x2C));
+    InputDevice_PspPad_Unlock();
+    func_0000E554(*(void **) (ctx + 0x18), job, 3);
+    if (ctx[0x51] != 0) {
+        return;
+    }
+    if (err != 0) {
+        return;
+    }
+    if (result == 0) {
+        paf::PhXmList *l = *(paf::PhXmList **) (ctx + 0x38);
+        s32 idx = l->GetFocus();
+        float z = 0.0f;
+        float t = D_00020FBC;
+        l->ItemScale(idx, vec4(z, z, z, D_00020FB8), t, z);
+        ((vsh::ContentInfo *) *(void **) (*(u8 **) (*(u8 **) (ctx + 0x20) + 0x58) + 0x1C))->DeleteMotion(t, 0.0f);
+        sceVshCommonGui_4016357A((vsh::ContentInfo *) *(void **) (*(u8 **) (*(u8 **) (ctx + 0x20) + 0x58) + 0x1C), t, 0.0f);
+        void *info = *(void **) (*(u8 **) (ctx + 0x20) + 0x58);
+        if (info != 0) {
+            func_000040D0(info);
+        }
+        func_00010104(2, 1);
+        void *obj = *(void **) (ctx + 0x1C);
+        paf::View *v = (paf::View *) ((void *(*)(void *))(*(void ***) obj)[0x24 / 4])(obj);
+        paf::PhWidget *root = v->PageRoot(D_000223D8);
+        if (__builtin_expect(root == 0, 1)) {
+            return;
+        }
+        func_0000E180(root, ctx, 0);
+        obj = *(void **) (ctx + 0x1C);
+        v = (paf::View *) ((void *(*)(void *))(*(void ***) obj)[0x24 / 4])(obj);
+        const u16 *msg = (const u16 *) scePaf_BB3CBD19((s32) v, (M2C_UNK *) D_00022420, -1);
+        Str_000020C4 str;
+        s32 pad[4];
+        ((VWStr *) &str)->buf = (u16 *) &PRX_ZERO;
+        ((VWStr *) &str)->len = 0;
+        ((VWStr *) &str)->Assign(msg);
+        func_0000D7B0(*(s32 *) (ctx + 0x2C), *(s32 *) ((u8 *) root + 0x1D0), (s32) &str, 2, (s32) func_000091A4, 5, 0, (s32) ctx);
+        return;
+    }
+    paf::PhXmList *l = *(paf::PhXmList **) (ctx + 0x38);
+    s32 idx = l->GetFocus();
+    float t = D_00020FBC;
+    float one = D_00020FB8;
+    l->ItemScale(idx, vec4(one, one, one, one), t, 0.0f);
+    ((vsh::ContentInfo *) *(void **) (*(u8 **) (*(u8 **) (ctx + 0x20) + 0x58) + 0x1C))->DeleteMotion(t, 0.0f);
+    sceVshCommonGui_4016357A((vsh::ContentInfo *) *(void **) (*(u8 **) (*(u8 **) (ctx + 0x20) + 0x58) + 0x1C), t, 0.0f);
+    SdDelItem *item = (SdDelItem *) func_00012D18(*(void **) (ctx + 0x20));
+    if (item == 0) {
+        return;
+    }
+    func_0000F844(item->sub, 2);
+    void *obj = *(void **) (ctx + 0x1C);
+    paf::View *v = (paf::View *) ((void *(*)(void *))(*(void ***) obj)[0x24 / 4])(obj);
+    if (v->PageRoot(D_000223C8) != 0) {
+        func_00003F78(ctx, item);
+        {
+            paf::PhWidget *w = *(paf::PhWidget **) (ctx + 0x38);
+            Str_000020C4 str;
+            ((VWStr *) &str)->buf = (u16 *) &PRX_ZERO;
+            ((VWStr *) &str)->len = 0;
+            ((VWStr *) &str)->Assign((const u16 *) 0);
+            w->vfuncB0(&str, (item->id << 16) | 5);
+        }
+        func_00010C74(ctx, item->sub, item->id);
+        obj = *(void **) (ctx + 0x1C);
+        v = (paf::View *) ((void *(*)(void *))(*(void ***) obj)[0x24 / 4])(obj);
+        paf::PhWidget *root = v->PageRoot(D_000223D8);
+        if (__builtin_expect(root != 0, 0)) {
+            func_0000DC30(root, ctx);
+        }
+    }
+    func_0000B22C(*(void **) (ctx + 0x14), result, (s32) func_0000932C);
+}
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00020FB8);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00020FBC);
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_00008E44);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_000091A4);
 
