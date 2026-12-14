@@ -123,7 +123,13 @@ void func_0000019C(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000019C);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION == 100
+void func_000001DC(s32 arg0) {
+    if ((u32) arg0 < 7U) {
+        func_0001159C(scePaf_BB3CBD19(D_00045A30, *(s32 *)((arg0 * 4) + (char *)&D_000452E8), -1), 1, 0);
+    }
+}
+#elif FW_VERSION < 260
 s32 func_000001DC(s32 arg0) {
     M2C_UNK *var_v0;
 

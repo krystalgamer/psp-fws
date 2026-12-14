@@ -1725,7 +1725,8 @@ void func_000112DC(void *arg0) {
 
 struct Q11B78;
 extern "C" void func_00011B78(Q11B78 *);
-extern "C" s32 func_00011AB4(void *, s32, s32, s32);
+struct MsgBox11AB4;
+extern "C" void func_00011AB4(MsgBox11AB4 *o, const u16 *text, u8 flag, s32 unused);
 
 extern "C" void func_00011350(void) {
     PageCtl *o = (PageCtl *)D_00045AA8;
@@ -1787,7 +1788,7 @@ extern "C" void func_00011558(s32 a0) {
     }
 }
 
-s32 func_0001159C(s32 a0, u8 a1, s32 a2) {
+void func_0001159C(s32 a0, u8 a1, s32 a2) {
     s32 r = (s32)D_00045AAC;
     if (r != 0) {
         func_00011B78((Q11B78 *)r);
@@ -1803,9 +1804,8 @@ s32 func_0001159C(s32 a0, u8 a1, s32 a2) {
                 if (o->view != 0 && o->page != 0) o->view->PageActivate(o->page);
             }
         }
-        r = func_00011AB4((void *)D_00045AAC, a0, a1, a2);
+        func_00011AB4((MsgBox11AB4 *)D_00045AAC, (const u16 *)a0, a1, a2);
     }
-    return r;
 }
 
 void func_000116B4(void) {
@@ -1990,7 +1990,37 @@ void func_00011A9C(void) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" vsh::MessageDialog *sceVshCommonGui_FE305D6D(paf::PhWidget *scene, VWStr *msg, s32 type, void (*cb)(void), s32 arg);
+
+struct MsgBox11AB4 {
+    u8 pad0[0x10];
+    u8 enabled;
+    u8 pad11[3];
+    paf::PhWidget *scene;
+    u8 pad18[0xC];
+    vsh::MessageDialog *dialog;
+    u8 flag28;
+};
+
+struct VWStrLocal_11AB4 {
+    VWStr str;
+    s32 unk08[6];
+};
+
+extern "C" void func_00011AB4(MsgBox11AB4 *o, const u16 *text, u8 flag, s32 unused) {
+    if (o->enabled == 0) {
+        return;
+    }
+    o->flag28 = flag;
+    paf::PhWidget *scene = (o->scene != 0 && o->scene->vIsInherit(paf::PhScene::WidgetType())) ? o->scene : 0;
+    VWStrLocal_11AB4 msg;
+    msg.str.Assign(text);
+    o->dialog = sceVshCommonGui_FE305D6D(scene, &msg.str, 2, func_00011A9C, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00011AB4);
+#endif
 
 struct Q11B78 { u8 pad0[0x10]; u8 b10; u8 pad11[0x17]; u8 b28; u8 pad29[3]; void (*cb)(); };
 

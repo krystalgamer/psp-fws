@@ -54,6 +54,7 @@ namespace paf {
 class PhScene {
 public:
     PhScene(paf::PhWidget*, paf::PhAppear*);
+    static const char *WidgetType();
 };
 }
 namespace vsh {
@@ -322,6 +323,7 @@ public:
     ~VWStr();
     VWStr &operator=(const VWStr &o);
     VWStr &Assign(const u16 *s, s32 n);
+    VWStr &Assign(const u16 *s);
 };
 #endif
 
@@ -2866,7 +2868,11 @@ M2C_UNK _ZN3paf8PhWidgetD2Ev(M2C_UNK **);
 M2C_UNK _ZdlPv(void *);
 M2C_UNK func_00000000(...);
 void func_0000019C(s32 arg0, s32 arg1);
+#if FW_VERSION == 100
+void func_000001DC(s32 arg0);
+#else
 s32 func_000001DC(s32 arg0);
+#endif
 void func_00000234(void);
 void func_00000268(void);
 void func_0000029C(void);
@@ -3137,7 +3143,11 @@ void func_0001121C(void *arg0);
 void func_000112A8(void *arg0);
 void func_000112DC(void *arg0);
 void func_00011524(void);
+#if FW_VERSION == 100
+void func_0001159C(s32, u8, s32);
+#else
 s32 func_0001159C(s32, u8, s32);
+#endif
 void func_000116B4(void);
 void func_0001172C(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 func_00011774(s32, s32, s32);
