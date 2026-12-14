@@ -2,7 +2,7 @@
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags[100]: -O2 -frename-registers -gstabs */
+/* cflags[100]: -O2 -frename-registers -gstabs -fno-strict-aliasing */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "libatrac3plus_decls.h"
@@ -14,7 +14,14 @@
 #include "libatrac3plus_tony.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/libatrac3plus_25D4", func_000025D4);
+void func_000025D4(AtracInfo *info, int skip, WaveFmt *fmt) {
+    int r = func_000022C4(&info->codec);
+    int s = skip;
+    skip = r + s;
+    info->unk10 = skip;
+    info->channel = fmt->nChannels;
+    info->sampleSize = fmt->nBlockAlign;
+}
 
 void func_00002628(AtracInfo *info, unsigned int endSample, unsigned int dataSize, int skip0, int loopStart, int loopEnd) {
     int delay = func_000022C4(&info->codec);
