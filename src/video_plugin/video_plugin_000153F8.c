@@ -993,9 +993,73 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000153F8", D_00042BF4);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000153F8", D_00042C10);
 
+#if FW_VERSION == 100
+extern "C" const char D_00042BDC[];
+extern "C" const char D_00042BF4[];
+extern "C" const char D_00042C10[];
+extern "C" s32 func_0000F07C(s32);
+extern "C" s32 func_0000F268(s32);
+
+extern "C" s32 func_0001865C(s32 *t) {
+    O18 buf;
+    s32 m = *t;
+    if (m == 0) return 2;
+    s32 r;
+    if (func_000183E0(t, 5) != 0) {
+        r = func_00018550(t, &buf);
+        if (r != 0) {
+            sce_paf_private_printf(D_00042BDC, D_00042BF4, 0x384);
+            sce_paf_private_printf(D_00042C10, r);
+            return r;
+        }
+        r = func_00018454(t, 5, &buf);
+        if (r != 0) {
+            sce_paf_private_printf(D_00042BDC, D_00042BF4, 0x38F);
+            sce_paf_private_printf("Script::onAudioChange() returns error(%08x)\n", r);
+        }
+        return r;
+    } else {
+        r = func_0000F07C(m);
+        if (r != 0) {
+            sce_paf_private_printf(D_00042BDC, D_00042BF4, 0x39B);
+            sce_paf_private_printf("NativeVideoPlayer::ChangeAudio() returns error(%08x)\n", r);
+        }
+        return r;
+    }
+}
+
+extern "C" s32 func_0001874C(s32 *t) {
+    O18 buf;
+    s32 m = *t;
+    if (m == 0) return 2;
+    s32 r;
+    if (func_000183E0(t, 6) != 0) {
+        r = func_00018550(t, &buf);
+        if (r != 0) {
+            sce_paf_private_printf(D_00042BDC, D_00042BF4, 0x3B9);
+            sce_paf_private_printf(D_00042C10, r);
+            return r;
+        }
+        r = func_00018454(t, 6, &buf);
+        if (r != 0) {
+            sce_paf_private_printf(D_00042BDC, D_00042BF4, 0x3C4);
+            sce_paf_private_printf("Script::onSubtitleChange() returns error(%08x)\n", r);
+        }
+        return r;
+    } else {
+        r = func_0000F268(m);
+        if (r != 0) {
+            sce_paf_private_printf(D_00042BDC, D_00042BF4, 0x3D0);
+            sce_paf_private_printf("NativeVideoPlayer::ChangeSubtitle() returns error(%08x)\n", r);
+        }
+        return r;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001865C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001874C);
+#endif
 
 extern "C" s32 sceKernelCreateSema(const char *, u32, s32, s32, void *);
 extern "C" s32 func_0001883C(s32 a0, s32 a1);
