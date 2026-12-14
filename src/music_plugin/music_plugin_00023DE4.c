@@ -1,4 +1,5 @@
 /* cflags: -O2 -fno-reorder-blocks */
+/* cflags[100]: -O2 */
 /* lang: c++ */
 #include "common.h"
 #include "music_plugin_decls.h"
@@ -58,7 +59,7 @@ void func_00023FA4(void *arg0, void *arg1) {
 extern "C" s32 func_00023FC8(const char *arg0, u8 arg1) {
     S27Stat st;
     s32 r = sceIoGetstat(arg0, &st);
-    if (r == 0) {
+    if (__builtin_expect(r == 0, 1)) {
         s32 a = func_00023A24(st.attr);
         if (a & 0x10) arg1 |= 0x10; else arg1 &= 0xEF;
         st.attr = func_00023A1C(arg1);
@@ -67,7 +68,21 @@ extern "C" s32 func_00023FC8(const char *arg0, u8 arg1) {
     return func_00023870(r);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00023DE4", func_00024044);
+extern "C" s32 func_0002476C(void);
+struct StatOut24044 { u8 attr; u8 pad[7]; s64 size; };
+
+extern "C" s32 func_00024044(StatOut24044 *out, const char *path) {
+    S27Stat st;
+    s32 r = sceIoGetstat(path, &st);
+    if (__builtin_expect(r == 0, 0)) {
+        out->attr = func_00023A24(st.attr);
+        out->size = st.size;
+        if (func_0002476C() == 1) {
+            out->attr |= 0x80;
+        }
+    }
+    return func_00023870(r);
+}
 
 s32 func_000240C4(void) {
     return -1;
