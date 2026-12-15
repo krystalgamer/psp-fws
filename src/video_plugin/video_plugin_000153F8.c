@@ -92,7 +92,46 @@ void func_00015B74(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00015B90);
 
+#if FW_VERSION == 100
+struct W15D6C : paf::PhWidget {
+    void Hide() {
+        *((u8 *)this + 0x1FE) = 0;
+        *((u8 *)this + 0x1FF) = 0;
+        UpdateCameras();
+    }
+};
+struct Obj15D6C {
+    u8 pad0[0x38];
+    W15D6C *p38;
+    u8 pad3C[0x10];
+    W15D6C *p4C;
+    W15D6C *p50;
+    u8 pad54[0x30];
+    W15D6C *p84;
+};
+extern "C" void func_00015D6C(s32 a0, s32 a1, M2C_UNK a2, M2C_UNK a3) {
+    Obj15D6C *self = (Obj15D6C *)a0;
+    W15D6C *w = self->p4C;
+    if (__builtin_expect(w != 0, 0)) {
+        ((s32 (*)(void *, s32, s32, void *))(*(void ***)w)[0x84 / 4])(w, 10, 0x25, &D_00045B20);
+        ((s32 (*)(void *, s32, s32, void *))(*(void ***)w)[0x84 / 4])(w, 10, 0x26, &D_00045B20);
+    }
+    w = self->p50;
+    if (__builtin_expect(w != 0, 0)) {
+        ((void (*)(void *, void *))(*(void ***)w)[0x50 / 4])(w, &D_00045B20);
+        w->KillTimerCB(0x1000002);
+    }
+    if (self->p38 != 0) {
+        ((s32 (*)(void *, s32, s32))(*(void ***)self->p38)[0xB8 / 4])(self->p38, 0, 0);
+    }
+    if (self->p84 != 0) {
+        self->p84->Hide();
+        self->p84->KillTimerCB(0x1000003);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00015D6C);
+#endif
 
 struct T15 { u8 pad[0x3C]; paf::PhWidget *m3C; u8 pad2[0x48]; paf::PhWidget *m88; };
 
