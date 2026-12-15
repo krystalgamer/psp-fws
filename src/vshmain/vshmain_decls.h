@@ -3033,7 +3033,16 @@ s32 scePowerUnregisterCallback(s32);
 s32 scePowerUnregitserCallback(M2C_UNK);
 s32 sceRegOpenRegistry(void *param, s32 mode, s32 *h);
 s32 sceRegRemoveRegistry(VmRegParam *param);
+#if FW_VERSION == 100
+s32 sceResmgr_9DC14891(void *buf, s32 size, s32 *outSize);
+s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
+s32 sce_paf_private_sprintf(char *dst, const char *fmt, ...);
+s32 vshMSAudioInit(void);
+s32 vshMSAudioAuth(u32 *outId);
+s32 vshMSAudioCheckICV(void *bufInfo);
+#else
 void sceResmgr_9DC14891(void);
+#endif
 s32 sceRtcGetCurrentTick(void *);
 s32 sceRtcIsAlarmed(void);
 s32 sceRtcUnregisterCallback(s32);

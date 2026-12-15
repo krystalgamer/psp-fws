@@ -373,7 +373,63 @@ s32 func_00024910(void) {
     return value;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_f", vsh_3E00F3B4);
+s32 vsh_3E00F3B4(void) {
+    struct {
+        void *data;
+        s32 size;
+    } icv;
+    SceIoStat st;
+    char path[0x80];
+    u32 id;
+    s32 ret;
+    void *buf;
+    s32 mode;
+    s32 res;
+
+    if (D_0001AAC4 == 0) {
+        return 0;
+    }
+    if (vshMSAudioInit() != 0) {
+        return -1;
+    }
+    res = -1;
+    ret = vshMSAudioAuth(&id);
+    if (ret >= 0) {
+        mode = ((ret >> 2) & 1) ? 2 : 1;
+        icv.data = NULL;
+        icv.size = 0;
+        buf = NULL;
+        if (id != 0 && id != 0xFFFFFFFF) {
+            buf = (void *)sce_paf_private_memalign(8, 0x4000);
+            if (buf != NULL) {
+                sce_paf_private_memset(buf, 0, 0x4000);
+                sce_paf_private_sprintf(path, "%s/HIFI/%08X.MSF", "ms0:", id);
+                if (sceIoGetstat(path, &st) == 0 && (s32)st.st_size <= 0x4000) {
+                    s32 fd = sceIoOpen(path, 1, 0);
+                    if (fd >= 0) {
+                        s32 n = sceIoRead(fd, buf, 0x4000);
+                        if (n >= 0) {
+                            if (n > 0x20) {
+                                icv.data = (u8 *)buf + 0x20;
+                                icv.size = n - 0x20;
+                            }
+                        }
+                        sceIoClose(fd);
+                    }
+                }
+            }
+        }
+        if (mode == 1) {
+            if (vshMSAudioCheckICV(icv.size != 0 ? &icv : NULL) == 0) {
+                res = 0;
+            }
+        }
+        if (buf != NULL) {
+            sce_paf_private_free(buf);
+        }
+    }
+    return res;
+}
 
 s32 vsh_4A619A1D(void) {
     if (D_0001AAC4 == 0) {
@@ -445,5 +501,37 @@ void * vsh::FixedAlloc::Instance() {
     return D_0001AAC8;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_f", vvvGetVersion);
+extern "C" s32 vvvGetVersion(const char *path, void *buf, u32 size, s32 *outSize) {
+    SceIoStat st;
+    s32 ret;
+
+    if (path == NULL || buf == NULL) {
+        return -401;
+    }
+    ret = sceIoGetstat(path, &st);
+    if (ret != 0) {
+        return ret;
+    }
+    if (st.st_size != (s64)size) {
+        return -400;
+    }
+    s32 fd = sceIoOpen(path, 1, 0x1FF);
+    if (fd < 0) {
+        return fd;
+    }
+    ret = sceIoRead(fd, buf, size);
+    if (ret < 0) {
+        return ret;
+    }
+    sceIoClose(fd);
+    s32 cmp = sce_paf_private_strncmp((const char *)buf, "PSPsysGP", 9);
+    if (cmp != 0) {
+        return 0;
+    }
+    ret = sceResmgr_9DC14891(buf, size, outSize);
+    if (ret < 0) {
+        return ret;
+    }
+    return 0;
+}
 #endif
