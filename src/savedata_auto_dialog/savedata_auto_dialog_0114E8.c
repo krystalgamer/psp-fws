@@ -364,7 +364,74 @@ u32 func_000125E8(u16 mode) {
     return mode & 0xE00;
 }
 
+#if FW_VERSION == 100
+struct SdDSF_8DEC {
+    void *buf;
+    s32 size;
+    SfFile *sf;
+};
+
+extern "C" s32 func_00008DEC(SdDSF_8DEC *pDSF, const char *pDirPath) {
+    char path[0x100];
+    SceIoStat st;
+    s32 fd = -1;
+    s32 ret;
+    if (!pDSF) sce_paf_private___assert(D_0001ADEC, 0x3FE, "readSystemFile", "pDSF != NULL");
+    if (!pDirPath) sce_paf_private___assert(D_0001ADEC, 0x3FF, "readSystemFile", "pDirPath != NULL");
+    if (pDSF == 0) {
+        return 0x8008400D;
+    }
+    if (func_0000935C(pDirPath, path, 0xF3) == 0) {
+        ret = 0x80083015;
+        goto end;
+    }
+    ret = func_00012C78(path, 0x1330);
+    if (ret == 0) {
+        return 0x80082009;
+    }
+    if (ret == -1) {
+        return 0x8008200E;
+    }
+    ret = sceIoGetstat(path, &st);
+    if (ret != 0) {
+        goto end;
+    }
+    fd = sceIoOpen(path, 1, 0x1FF);
+    if (fd < 0) {
+        return fd;
+    }
+    if (pDSF->buf != 0) {
+        func_00007FCC((s32) pDSF->buf);
+    }
+    pDSF->buf = func_00007FA0(0x10, (u32) (((st.st_size + 0xF) / 0x10) * 0x10));
+    if (pDSF->buf == 0) {
+        ret = 0x80084003;
+        goto end;
+    }
+    ret = sceIoRead(fd, pDSF->buf, (s32) st.st_size);
+    if (ret != (s32) st.st_size) {
+        if (pDSF->buf != 0) {
+            func_00007FCC((s32) pDSF->buf);
+            pDSF->buf = 0;
+        }
+        sceIoClose(fd);
+        goto end;
+    }
+    pDSF->size = ret;
+    ret = func_00018578(pDSF->buf, &pDSF->sf);
+    if (ret != 0) {
+        if (ret == (s32) 0x80120004) ret = 0x8008300B; else ret = 0x80082002;
+        sceIoClose(fd);
+        goto end;
+    }
+    ret = sceIoClose(fd);
+    return (ret < 0) ? ret : 0;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00008DEC);
+#endif
 
 extern s32 D_0002095C[];
 
