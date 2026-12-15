@@ -350,7 +350,43 @@ void func_0000FA0C(void) {
     D_0001A9C0->PageClose(D_0002AC20);
 }
 
+#if FW_VERSION == 100
+extern char D_0002AC2C[];
+extern "C" s32 func_0001692C(void *);
+extern "C" s32 func_00016AC4(void *);
+extern "C" void _ZN3paf10PhInfoList10SetItemNumEi(void *, s32);
+struct VInfoFA40 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual void vfuncB0(Str_0000F020 *, s32);
+};
+extern "C" void func_0000FA40(VInfoFA40 *list) {
+    s32 n = func_0001692C(D_0003089C);
+    if (n == 0) return;
+    _ZN3paf10PhInfoList10SetItemNumEi(list, n);
+    for (s32 i = 0; i < n; i++) {
+        {
+            Str_0000F020 s(scePaf_BB3CBD19(D_0001A9C0, (char *)func_00016AC4(D_0003089C) + i * 0x24, -1));
+            list->vfuncB0(&s, (i << 16) | 0xC8);
+        }
+        {
+            Str_0000F020 s(scePaf_BB3CBD19(D_0001A9C0, D_0002AC2C, -1));
+            list->vfuncB0(&s, (i << 16) | 0xC9);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000FA40);
+#endif
 
 INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000FB94);
 
