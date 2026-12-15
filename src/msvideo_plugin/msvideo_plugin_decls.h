@@ -5561,7 +5561,11 @@ void func_00000268(void);
 void func_000002A4(void);
 void func_00000480(void);
 void func_000004F8();
+#if FW_VERSION == 100
+void func_000009D0(s32, u8, s32);
+#else
 M2C_UNK func_000009D0(s32, M2C_UNK, M2C_UNK);
+#endif
 s32 func_00000AD0(void);
 void func_00000BF0(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
 #if FW_VERSION == 100
