@@ -1,4 +1,5 @@
 /* cflags: -O2 -fno-reorder-blocks -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -53,7 +54,21 @@ s32 func_0002D9C4(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4) > 0;
 }
 
+#if FW_VERSION == 100
+struct Obj2D9D0 { s32 w0; s32 evf; };
+extern "C" s32 func_0002D9D0(Obj2D9D0 *self, void *mtx, u32 bits, u32 *timeout) {
+    if (self->evf <= 0) return -1;
+    u32 outBits = 0;
+    s32 ret = sceKernelClearEventFlag(self->evf, 0);
+    if (ret != 0) return ret;
+    func_0002DC98(mtx);
+    ret = sceKernelWaitEventFlag(self->evf, bits, 0x11, &outBits, timeout);
+    func_0002DC5C(mtx);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0002D9D0);
+#endif
 
 s32 func_0002DA7C(void *arg0, u32 arg1) {
     s32 temp_v0;
