@@ -3393,7 +3393,37 @@ extern "C" void func_0000BD10(void *a0, float f) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000BD10);
 #endif
 
+#if FW_VERSION == 100
+extern "C" const char D_00062330[];
+struct ObjBE28 {
+    u8 pad[0x28];
+    paf::PhWidget *m28;
+};
+
+extern "C" void func_0000BE28(void *a0, float f) {
+    ObjBE28 *self = (ObjBE28 *)a0;
+    if (self->m28 == 0) return;
+    paf::View *v = (paf::View *)paf::View::Find(D_00062330);
+    if (v == 0) return;
+    void *iface = v->GetInterface(1);
+    if (iface == 0) return;
+    vec4 pos = (*(vec4 (**)(s32))((u8 *)iface + 0x24))(3);
+    if (f != 0.0f) {
+        vec4 p2;
+        p2.x = pos.x - 30.0f;
+        p2.y = pos.y;
+        p2.z = pos.z;
+        p2.w = 1.0f;
+        self->m28->SetPos(p2);
+        self->m28->SetAnim(0x1000001, (f * 170.0f) / 200.0f, (f * 30.0f) / 200.0f, 4, pos);
+    } else {
+        self->m28->SetPos(pos);
+    }
+    (*(void (**)(s32))((u8 *)iface + 0x18))(1);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000BE28);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000BFB4);
 #endif
