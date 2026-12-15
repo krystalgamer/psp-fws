@@ -174,7 +174,38 @@ extern "C" s32 func_0002D800(Obj_2D800 **arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0002D800);
 #endif
 
+#if FW_VERSION == 100
+struct Obj2D8C0Item {
+    u8 pad[0x2A4];
+    s32 p2A4;
+};
+
+struct Obj2D8C0Inner {
+    u8 pad0[8];
+    u32 w8;
+    u8 padC[0xF0];
+    s32 pFC;
+};
+
+struct Obj2D8C0 {
+    Obj2D8C0Inner *p0;
+};
+
+extern "C" void func_0002D8C0(Obj2D8C0 *self) {
+    if (self != 0 && self->p0 != 0 && self->p0->pFC != 0) {
+        func_00041C08(self->p0->pFC);
+        u32 n = self->p0->w8;
+        for (u32 i = 0; i < n; i++) {
+            Obj2D8C0Item *it = (Obj2D8C0Item *)func_00042278((s32)self->p0, i);
+            if (it->p2A4 != 0) {
+                func_00041C08(it->p2A4);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0002D8C0);
+#endif
 #endif
 
 #if FW_VERSION == 100
