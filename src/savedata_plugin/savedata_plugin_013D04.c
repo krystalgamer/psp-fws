@@ -475,6 +475,23 @@ s32 func_00012E90(void *self, u8 *buf) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct Obj12F9C { u32 m00, m04; s32 m08; };
+extern "C" s32 func_00012F9C(Obj12F9C *self, u32 idx, void *buf, s32 size) {
+    s32 r;
+    s32 key, a, b, len;
+    if (__builtin_expect(idx >= 4, 0)) return 0x8008400D;
+    r = func_0001E0CC(self->m08, D_00021C24[idx], (s32)&key);
+    if (__builtin_expect(r != 0, 0)) return 0x80083016;
+    r = func_0001DCB8(self->m08, key, (s32)&a, (s32)&b, (s32)&len);
+    if (__builtin_expect(r != 0, 0)) return 0x80083007;
+    if (__builtin_expect(len < size, 1)) return 0x8008400D;
+    r = func_0001BF30(self->m08, key, (s32)buf, size);
+    if (r != 0) return 0x80083016;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00012F9C);
+#endif
 
 #endif
