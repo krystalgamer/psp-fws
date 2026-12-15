@@ -3213,11 +3213,13 @@ void func_0001518C(s32, s32);
 void func_000152E8(void *arg0, u32 arg1);
 s32 func_00015334(s32, u32, s32, s32, s32);
 void func_000153F8(void *, s32);
-M2C_UNK func_000155BC(s32, s32, void *, M2C_UNK);
-M2C_UNK func_000156E0(s32, s32, void *, M2C_UNK);
 #if FW_VERSION == 100
+void func_000155BC(s32, s32, void *, M2C_UNK);
+void func_000156E0(s32, s32, void *, M2C_UNK);
 void func_00015824(s32, s32, void *, M2C_UNK);
 #else
+M2C_UNK func_000155BC(s32, s32, void *, M2C_UNK);
+M2C_UNK func_000156E0(s32, s32, void *, M2C_UNK);
 M2C_UNK func_00015824(s32, s32, void *, M2C_UNK);
 #endif
 void func_00015934(s32 arg0);

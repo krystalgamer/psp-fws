@@ -13,9 +13,81 @@ template <> void paf::SurfaceRCPtr<Rc_0000504C>::AddRef();
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000153F8);
 
+#if FW_VERSION == 100
+extern "C" void _ZN3paf7PhEventC1Ev(void *);
+struct Ev155BC {
+    void *vt;
+    u8 pad[0x1C];
+    Ev155BC() { _ZN3paf7PhEventC1Ev(this); }
+    ~Ev155BC() { vt = &D_00041668; }
+};
+struct W155BC : paf::PhWidget {
+    void SetVis(bool v) {
+        *((bool *)this + 0x1FE) = v;
+        *((bool *)this + 0x1FF) = v;
+        UpdateCameras();
+    }
+};
+struct Obj155BC {
+    u8 pad0[0x24];
+    W155BC *p24;
+    W155BC *p28;
+    W155BC *p2C;
+    W155BC *p30;
+    W155BC *p34;
+    u8 pad38[8];
+    W155BC *p40;
+    u8 pad44[8];
+    W155BC *p4C;
+    u8 pad50[0x24];
+    W155BC *p74;
+    u8 pad78[8];
+    W155BC *p80;
+    W155BC *p84;
+    W155BC *p88;
+    bool b8C;
+};
+extern "C" void func_00014E68(void *, void *, void *);
+extern "C" void func_000155BC(s32 a0, s32 a1, void *a2, M2C_UNK a3) {
+    Obj155BC *self = (Obj155BC *)a0;
+    self->b8C = true;
+    if (self->p30 != 0) self->p30->SetVis(true);
+    if (self->p88 != 0) {
+        self->p88->SetVis(false);
+        self->p88->KillTimerCB(0x1000003);
+    }
+    if (self->p28 != 0) self->p28->SetVis(false);
+    if (self->p74 != 0) self->p74->SetVis(false);
+    if (self->p80 != 0) self->p80->SetVis(true);
+    if (self->p40 != 0) {
+        ((void (*)(void *, s32, s32))(*(void ***)self->p40)[0xB8 / 4])(self->p40, 0, 0);
+        Ev155BC ev;
+        func_00014E68(self->p40, &ev, self);
+    }
+}
+extern "C" void func_000156E0(s32 a0, s32 a1, void *a2, M2C_UNK a3) {
+    Obj155BC *self = (Obj155BC *)a0;
+    self->b8C = true;
+    if (self->p34 != 0) self->p34->SetVis(true);
+    if (self->p84 != 0) {
+        self->p84->SetVis(false);
+        self->p84->KillTimerCB(0x1000003);
+    }
+    if (self->p24 != 0) self->p24->SetVis(false);
+    if (self->p2C != 0) self->p2C->SetVis(false);
+    if (self->p74 != 0) self->p74->SetVis(false);
+    if (self->p80 != 0) self->p80->SetVis(true);
+    if (self->p4C != 0) {
+        ((void (*)(void *, s32, s32))(*(void ***)self->p4C)[0xB8 / 4])(self->p4C, 0, 0);
+        Ev155BC ev;
+        func_00015014((s32)self->p4C, (s32)&ev, (s32)self);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000155BC);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000156E0);
+#endif
 
 #if FW_VERSION == 100
 namespace paf { class PhSpin { public: void SetSelected(s32); }; }
