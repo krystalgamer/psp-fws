@@ -942,7 +942,31 @@ s32 func_00059210(s32 arg0, s32 arg1, s32 *arg2) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00059210);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void func_0003AB98(u8 *fmt, u8 *dst, u32 start, s32 *src) {
+    u32 off = 0;
+    u32 i = 1;
+    if (*fmt == start) return;
+    u8 *p = (u8 *)(start + (u32)fmt) + 1;
+    do {
+        u8 sz = *p;
+        if (sz == 2) {
+            u16 v = func_0003AA9C(src);
+            *(u16 *)(dst + off) = v;
+            off += 2;
+        } else if (sz == 4) {
+            u32 v = func_000590D0(src);
+            *(u32 *)(dst + off) = v;
+            off += 4;
+        } else if (sz != 0) {
+            func_00059210((s32)(dst + off), sz, src);
+            off += *p;
+        }
+        i++;
+        p++;
+    } while (i <= (u32)(*fmt - start));
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003AB98);
 #endif
 
