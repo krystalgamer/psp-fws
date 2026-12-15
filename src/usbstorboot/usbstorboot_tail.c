@@ -337,7 +337,102 @@ s32 func_000013F0(u8 *cdb, u8 *sense) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/usbstorboot_tail", func_000014CC);
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+} Usb1F00;
+
+s32 func_000014CC(u8 *cdb, u8 *sense) {
+    unsigned long lba;
+    u32 count;
+    u32 off;
+    u32 sz;
+    u8 *base;
+    u8 *dst;
+    s32 intr;
+
+    __builtin_memcpy(&lba, &cdb[2], 4);
+    count = (cdb[7] << 8) | cdb[8];
+    lba = __builtin_allegrex_wsbw(lba);
+    off = lba << 9;
+    sz = count << 9;
+
+    base = (u8 *)D_00001F20.unk0[1];
+    if ((D_00001F20.status & 1) == 0) {
+        sense[1] = 9;
+        sense[2] = 0x83;
+        sense[3] = 0;
+        return -1;
+    }
+    if (__builtin_expect((D_00001F20.status & 4) != 0, 0)) {
+        sense[1] = 9;
+        sense[2] = 0x85;
+        sense[3] = 0;
+        return -1;
+    }
+    if (D_00001F20.unk0[3] == 0 || D_00001F20.unk0[2] == 0) {
+        sense[1] = 9;
+        sense[2] = 0x83;
+        sense[3] = 0;
+        goto err_evf;
+    }
+    if (base == NULL) {
+        sense[1] = 9;
+        sense[2] = 0x83;
+        sense[3] = 0;
+        goto err_evf;
+    }
+    {
+        if (off + sz > D_00001F20.unk0[3]) {
+            sense[1] = 5;
+            sense[2] = 0x21;
+            sense[3] = 0;
+            func_00000108();
+            goto err_evf;
+        }
+        dst = base + off;
+        ((Usb1F00 *)&D_00001F00)->unk2 = 2;
+        if (sceUsbstorRecvData(dst, sz, 1000000) < 0) {
+            func_00000108();
+            goto err_evf;
+        }
+        D_00001F20.unk0[4] += sz;
+        if (func_00000108() < 0) {
+            goto err_90;
+        }
+        func_000000B4(dst, sz);
+        if (D_00001F20.unk0[4] == D_00001F20.unk0[3]) {
+            if (func_00000108() < 0) {
+                goto err_90;
+            }
+            func_0000005C();
+            D_00001F20.flags = (D_00001F20.flags & ~0x10) | 0x20;
+            D_00001F20.status = 2;
+            intr = sceKernelCpuSuspendIntr();
+            if (D_00001F20.notifyEvf > 0 && (s32)D_00001F20.unk0[0] > 0) {
+                sceKernelSetEventFlag(D_00001F20.notifyEvf, 2);
+            }
+            sceKernelCpuResumeIntr(intr);
+        }
+        ((Usb1F00 *)&D_00001F00)->unk2 = 0;
+        return 0;
+    }
+
+err_90:
+    sense[1] = 0x90;
+    sense[2] = 0x84;
+    sense[3] = 0;
+err_evf:
+    intr = sceKernelCpuSuspendIntr();
+    if ((D_00001F20.flags & 0x10) != 0 && (s32)D_00001F20.unk0[0] > 0) {
+        sceKernelSetEventFlag(D_00001F20.evf, 4);
+    }
+    sceKernelCpuResumeIntr(intr);
+    ((Usb1F00 *)&D_00001F00)->unk2 = 0;
+    return -1;
+}
 
 s32 func_00001754(void) {
     SceUsbstorBoot *sb = &D_00001F20;
