@@ -1,5 +1,6 @@
 /* lang: c++ */
 /* cflags: -O2 -fno-reorder-blocks */
+/* cflags[100]: -O2 */
 #include "common.h"
 #include "music_plugin_decls.h"
 
@@ -70,7 +71,35 @@ void func_000475D8(s32 arg0) {
     func_00056308(arg0 + 4);
 }
 
+#if FW_VERSION == 100
+struct S_475F4 {
+    s32 w0;
+    s32 w4;
+    u8 pad8[0x8040];
+    volatile s32 w8048;
+};
+extern "C" void func_00056314(void *, s32, s32, s32);
+extern "C" s32 func_000475F4(S_475F4 *self, s32 mode, s32 a2, s32 a3) {
+    if (func_00047C28((s32) self) < 0) {
+        return 0;
+    }
+    switch (mode) {
+    case 0:
+        func_00056314(&self->w4, 0, 0, 0);
+        return 1;
+    case 1:
+        func_00056314(&self->w4, 1, a2 * self->w8048, a3 * self->w8048);
+        return 1;
+    case 2:
+        func_00056314(&self->w4, 2, a2 * self->w8048, a3 * self->w8048);
+        return 1;
+    default:
+        return 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_000475F4);
+#endif
 
 s32 func_000476D8(s32 arg0, s32 arg1) {
     switch (arg1) {

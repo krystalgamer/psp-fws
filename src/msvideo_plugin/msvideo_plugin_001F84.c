@@ -252,7 +252,60 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002B08);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 280)
+#if FW_VERSION == 100
+struct W8_2CB0 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
+    virtual void vB0(); virtual void vB4();
+    virtual s32 vB8(s32);
+};
+struct S_2CB0 {
+    u8 pad0[8];
+    W8_2CB0 *w8;
+    s32 wC;
+    u8 pad10[0x38];
+    s32 w48;
+    u8 b4C;
+    u8 b4D;
+    u8 b4E;
+    char buf4F[0x400];
+    u8 pad44F;
+    s32 w450;
+};
+extern "C" char *sce_paf_private_strncpy(char *, const char *, s32);
+extern "C" s32 func_00002CB0(S_2CB0 *self, const char *path, s32 a2) {
+    if (self->w8 != 0) {
+        self->w8->v4();
+        self->w8 = 0;
+    }
+    self->w8 = (W8_2CB0 *) func_00012674((s32) path);
+    if (sce_paf_private_strcmp((s32) path, (s32) self->buf4F) != 0) {
+        self->w450 = -1;
+    }
+    sce_paf_private_strncpy(self->buf4F, path, 0x400);
+    self->buf4F[0x3FF] = 0;
+    self->w48 = a2;
+    if (self->w8 != 0) {
+        self->w8->vB8(self->wC);
+    }
+    ((void (*)(void *, s32)) func_00004C04)(self, 0);
+    self->b4C = 0;
+    self->b4D = 0;
+    self->b4E = 0;
+    return self->w8 != 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002CB0);
+#endif
 #endif
 
 #if FW_VERSION < 300
