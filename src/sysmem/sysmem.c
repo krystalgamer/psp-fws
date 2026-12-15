@@ -1150,7 +1150,7 @@ s32 _DeleteMemoryPartition(SceSysmemMemoryPartition *part) {
     if (part == MpidToCB(1)) {
         return 0x800200D7;
     }
-    if ((part->firstCtlBlk->segs[0].word4 & 1) || (part->firstCtlBlk->segs[1].word4 & 1)) {
+    if (part->firstCtlBlk->segs[0].used || part->firstCtlBlk->segs[1].used) {
         return 0x800200D7;
     }
     cur = g_MemInfo_partList;
@@ -1302,8 +1302,8 @@ void PartitionInit(SceSysmemMemoryPartition *part) {
     ctl->next = NULL;
     for (i = 0; i < 20; i++) {
         ctl->segs[i].next = &ctl->segs[i + 1];
-        ctl->segs[i].word4 = 0;
-        ctl->segs[i].word8 = 0;
+        ((u32 *)&ctl->segs[i])[1] = 0;
+        ((u32 *)&ctl->segs[i])[2] = 0;
     }
     ctl->segs[19].next = NULL;
     ctl->segs[0].size = part->size >> 8;
@@ -1927,7 +1927,7 @@ s32 sceKernelSizeLockMemoryBlock(SceUID id) {
     }
     blk = UID_CB_TO_DATA(uid, g_MemBlockType, SceSysmemMemoryBlock);
     seg = AddrToSeg(blk->part, (u32)blk->addr);
-    seg->word8 |= 2;
+    seg->sizeLocked = 1;
     resumeIntr(oldIntr);
     return 0;
 }
@@ -1947,6 +1947,170 @@ s32 sceKernelSizeLockMemoryBlock(SceUID id) {
     findSeg(blk->part, (u32)blk->addr)->sizeLocked = 1;
     resumeIntr(oldIntr);
     return 0;
+}
+#elif FW_VERSION == 100
+s32 sceKernelResizeMemoryBlock(SceUID id, s32 leftShift, s32 rightShift) {
+    SceSysmemUidCB *uid;
+    SceSysmemMemoryBlock *memBlock;
+    SceSysmemMemoryPartition *part;
+    SceSysmemSeg *seg;
+    SceSysmemSeg *prevSeg = NULL;
+    s32 oldIntr;
+    s32 ret;
+    u32 leftSegs = 0;
+    u32 rightSegs = 0;
+    u32 headAddr, tailAddr;
+    u32 newHead, newTail, newLeftAddr;
+
+    if (leftShift != 0) {
+        leftSegs = (leftShift >= 0 ? leftShift : -leftShift) / 256;
+    }
+    if (rightShift != 0) {
+        rightSegs = (rightShift >= 0 ? rightShift : -rightShift) / 256;
+    }
+    if ((leftSegs | rightSegs) == 0) {
+        return 0;
+    }
+    oldIntr = suspendIntr();
+    ret = sceKernelGetUIDcontrolBlockWithType(id, g_MemBlockType, &uid);
+    if (ret != 0) {
+        resumeIntr(oldIntr);
+        return ret;
+    }
+    memBlock = UID_CB_TO_DATA(uid, g_MemBlockType, SceSysmemMemoryBlock);
+    seg = AddrToSeg(memBlock->part, memBlock->addr);
+    if (!seg->used) {
+        Kprintf(D_0000B174, D_0000B194, "sceKernelResizeMemoryBlock", 0x153);
+        sceKernelAssert(0, 0);
+        resumeIntr(oldIntr);
+        return 0x800200DB;
+    }
+    if (seg->sizeLocked) {
+        resumeIntr(oldIntr);
+        return 0x800200DA;
+    }
+    part = memBlock->part;
+    headAddr = part->addr + (seg->offset << 8);
+    tailAddr = part->addr + ((seg->offset + seg->size) << 8);
+    newHead = (headAddr - leftShift) >> 8;
+    newTail = (tailAddr + rightShift + 0xFF) >> 8;
+    if (newHead < newTail) {
+        newLeftAddr = newHead << 8;
+        if (newLeftAddr < part->addr || newLeftAddr >= part->addr + part->size) {
+            Kprintf("block.c:%s:resized block addr is out of partition address range\n", "sceKernelResizeMemoryBlock");
+            resumeIntr(oldIntr);
+            return 0x800200DB;
+        }
+        if (seg->offset != 0) {
+            prevSeg = AddrToSeg(part, headAddr - 0x100);
+        }
+        if (leftShift > 0) {
+            if (prevSeg->used || prevSeg->size < leftSegs) {
+                Kprintf("block.c:%s:Previous block is used, so cannot extend this block.\n", "sceKernelResizeMemoryBlock");
+                resumeIntr(oldIntr);
+                return 0x800200DB;
+            }
+        }
+        if (rightShift > 0) {
+            if (seg->next->used || seg->next->size < rightSegs) {
+                Kprintf("block.c:%s:Next block is used, so cannot extend this block.\n", "sceKernelResizeMemoryBlock");
+                resumeIntr(oldIntr);
+                return 0x800200DB;
+            }
+        }
+        if (leftSegs != 0) {
+            memBlock->addr = (void *)newLeftAddr;
+            if (leftShift > 0) {
+                memBlock->size += leftSegs << 8;
+                seg->offset -= leftSegs;
+                seg->size += leftSegs;
+                if (prevSeg->size == leftSegs) {
+                    SceSysmemSeg *next;
+                    SceSysmemSeg *cur;
+                    memBlock->part->ctlBlkCount--;
+                    for (cur = prevSeg, next = seg; next != NULL; cur = cur->next, next = next->next) {
+                        SceSysmemSeg *save = cur->next;
+                        *cur = *next;
+                        cur->next = save;
+                    }
+                    seg = prevSeg;
+                    func_00003BC4(memBlock->part);
+                } else {
+                    prevSeg->size -= leftSegs;
+                }
+            } else {
+                memBlock->size -= leftSegs << 8;
+                seg->offset += leftSegs;
+                seg->size -= leftSegs;
+                if (prevSeg->used) {
+                    SceSysmemSeg newSeg;
+                    SceSysmemSeg *cur = seg;
+                    newSeg.offset = seg->offset;
+                    newSeg.size = leftSegs;
+                    while (cur != NULL) {
+                        SceSysmemSeg tmp = *cur;
+                        *cur = newSeg;
+                        cur->next = tmp.next;
+                        newSeg = tmp;
+                        cur = cur->next;
+                    }
+                    func_00003BC4(memBlock->part);
+                } else {
+                    prevSeg->size += leftSegs;
+                }
+            }
+        }
+        if (rightSegs != 0) {
+            if (rightShift > 0) {
+                memBlock->size += rightSegs << 8;
+                seg->size += rightSegs;
+                if (seg->next->size == rightSegs) {
+                    SceSysmemSeg *cur = seg->next;
+                    SceSysmemSeg *next = cur->next;
+                    memBlock->part->ctlBlkCount--;
+                    while (next != NULL) {
+                        SceSysmemSeg *save = cur->next;
+                        *cur = *next;
+                        cur->next = save;
+                        cur = save;
+                        next = next->next;
+                    }
+                    func_00003BC4(memBlock->part);
+                } else {
+                    seg->next->offset += rightSegs;
+                    seg->next->size -= rightSegs;
+                }
+            } else {
+                memBlock->size -= rightSegs << 8;
+                seg->size -= rightSegs;
+                if (seg->next->used) {
+                    SceSysmemSeg newSeg;
+                    SceSysmemSeg *cur;
+                    memBlock->part->ctlBlkCount++;
+                    newSeg.offset = seg->offset + seg->size;
+                    newSeg.size = rightSegs;
+                    newSeg.used = 0;
+                    cur = seg->next;
+                    while (cur != NULL) {
+                        SceSysmemSeg tmp = *cur;
+                        *cur = newSeg;
+                        cur->next = tmp.next;
+                        newSeg = tmp;
+                        cur = cur->next;
+                    }
+                    func_00003BC4(memBlock->part);
+                } else {
+                    seg->next->offset -= rightSegs;
+                    seg->next->size += rightSegs;
+                }
+            }
+        }
+        resumeIntr(oldIntr);
+        return 0;
+    }
+    Kprintf("block.c:%s:head and tail position is illegal\n", "sceKernelResizeMemoryBlock");
+    resumeIntr(oldIntr);
+    return 0x800200DB;
 }
 #else
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelResizeMemoryBlock);
@@ -2514,8 +2678,8 @@ void func_00003BC4(SceSysmemMemoryPartition *part) {
             ctl->next = NULL;
             for (i = 0; i < 20; i++) {
                 ctl->segs[i].next = &ctl->segs[i + 1];
-                ctl->segs[i].word4 = 0;
-                ctl->segs[i].word8 = 0;
+                ((u32 *)&ctl->segs[i])[1] = 0;
+                ((u32 *)&ctl->segs[i])[2] = 0;
             }
             ctl->segs[19].next = NULL;
         }

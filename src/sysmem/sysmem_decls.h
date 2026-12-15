@@ -129,6 +129,13 @@ typedef struct {
 
 typedef struct SceSysmemSeg {
     struct SceSysmemSeg *next; /* 0x0 */
+#if FW_VERSION == 100
+    u32 used : 1;
+    u32 offset : 31; /* from the partition start, in 0x100 units */
+    u32 isProtected : 1;
+    u32 sizeLocked : 1;
+    u32 size : 30; /* in 0x100 units */
+#else
     union {
         u32 word4;
         struct {
@@ -144,6 +151,7 @@ typedef struct SceSysmemSeg {
             u32 size : 30; /* in 0x100 units */
         };
     }; /* 0x8 */
+#endif
 } SceSysmemSeg; /* 1.00: 12 bytes */
 typedef struct SceSysmemCtlBlk {
     struct SceSysmemCtlBlk *next; /* 0x0 */
