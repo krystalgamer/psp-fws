@@ -1801,14 +1801,13 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001B970);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001BEA8);
 
-INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001C268);
-
 #if FW_VERSION == 100
 enum PSJS_EXCEPTION_TYPE { PSJS_EX_5 = 5 };
 class PSJSContext {};
 extern "C" s32 _ZNK9PSJSValue7IsClassEPKt(const void *, const u16 *);
 extern "C" void *_Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc(const PSJSContext &, PSJS_EXCEPTION_TYPE, const char *);
 extern "C" void _ZN9PSJSValueaSEP13PSJSValueImpl(void *, void *);
+extern "C" s32 _ZNK9PSJSValue7ToInt32Ev(const void *);
 extern "C" float _ZNK9PSJSValue7ToFloatEv(const void *);
 extern "C" s32 sceKernelSuspendDispatchThread(void);
 extern "C" s32 sceKernelResumeDispatchThread(s32);
@@ -1816,6 +1815,45 @@ extern "C" void func_0000A254(void *, float, float, float);
 extern const float D_00043088;
 extern const float D_0004308C;
 extern const float D_00043090;
+
+struct ResumeInfo1C268 { u32 w[10]; };
+extern "C" void func_00019FF4(ResumeInfo1C268 *, s32, s32, s32, s32, s32, s32, s32);
+
+struct Obj1C268 { u8 pad[0x1C]; u8 *p1C; void *w20; u8 pad24[4]; s32 *w28; };
+struct Impl1C268 { s32 w0; s32 type; Obj1C268 *obj; };
+struct Val1C268 { Impl1C268 *impl; };
+
+extern "C" s32 func_0001C268(const PSJSContext &ctx, const Val1C268 &selfVal, s32 a2, s32 argc, Val1C268 *argv, void *retVal) {
+    if (!_ZNK9PSJSValue7IsClassEPKt(&selfVal, (const u16 *)&D_00042D2C)) {
+        _ZN9PSJSValueaSEP13PSJSValueImpl(retVal, _Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc(ctx, PSJS_EX_5, "MoviePlayer.prototype.changeResumeInfo()"));
+        return 0;
+    }
+    Obj1C268 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+    s32 p0 = -1, p1 = -1, p2 = -1, p3 = -1, p4 = -1;
+    if (argc > 0) {
+        p0 = _ZNK9PSJSValue7ToInt32Ev(&argv[0]);
+        if (argc >= 2) {
+            p1 = _ZNK9PSJSValue7ToInt32Ev(&argv[1]);
+            if (argc >= 3) {
+                p2 = _ZNK9PSJSValue7ToInt32Ev(&argv[2]);
+                if (argc >= 4) {
+                    p3 = _ZNK9PSJSValue7ToInt32Ev(&argv[3]);
+                    if (argc >= 5) {
+                        p4 = _ZNK9PSJSValue7ToInt32Ev(&argv[4]);
+                    }
+                }
+            }
+        }
+    }
+    ResumeInfo1C268 info;
+    func_00019FF4(&info, p0, p1, p2, p3, p4, 0, -1);
+    if (func_00017CFC(obj->w28, (s32)&info) == 8) {
+        ResumeInfo1C268 *copy = ((ResumeInfo1C268 *(*)(s32))func_0001CC90)(sizeof(ResumeInfo1C268));
+        *copy = info;
+        _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(obj->p1C + 0xF0, (void (*)(void *, void *, void *, bool))func_00019F6C, obj, copy, 0, false);
+    }
+    return 1;
+}
 
 struct DispatchLock1C468 {
     s32 st;
@@ -1846,6 +1884,8 @@ extern "C" s32 func_0001C468(const PSJSContext &ctx, const Val1C468 &selfVal, s3
     return 1;
 }
 #else
+INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001C268);
+
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001C468);
 #endif
 
