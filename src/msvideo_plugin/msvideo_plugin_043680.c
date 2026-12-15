@@ -5,6 +5,7 @@
 void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
 #endif
 
+#define MSVIDEO_5E278_IMPL
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -480,7 +481,47 @@ s32 func_00044204(s32 a, s32 b, s32 *out) {
     return 0x5001;
 }
 
+#if FW_VERSION == 100
+struct Moov5E278 {
+    u32 size;
+    u32 pad04;
+    u32 count;
+    u32 mvhd;
+    u8 pad10[0x74];
+    u32 *mvex;
+    u8 pad88[0xC];
+    u32 *udta;
+};
+extern "C" void func_0005E398(s32);
+
+extern "C" void func_0005E278(s32 arg0) {
+    Moov5E278 *self = (Moov5E278 *)arg0;
+    if (self == NULL || self->size == 0) {
+        return;
+    }
+    self->size = 8;
+    if (self->mvhd != 0) {
+        self->mvhd = 0x6C;
+        self->size = 0x74;
+    }
+    for (u32 i = 0; i < self->count; i++) {
+        if (func_00042278((s32)self, i) != 0) {
+            func_0005E398(func_00042278((s32)self, i));
+            self->size += *(u32 *)func_00042278((s32)self, i);
+        }
+    }
+    if (self->mvex != NULL) {
+        func_0003FB3C((s32 *)self->mvex);
+        self->size += *self->mvex;
+    }
+    if (self->udta != NULL) {
+        func_0005E964((s32)self->udta);
+        self->size += *self->udta;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_0005E278);
+#endif
 #if FW_VERSION == 100
 extern "C" void func_0005E398(s32 a0) {
     char *arg0 = (char *)a0;

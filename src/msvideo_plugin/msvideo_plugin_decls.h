@@ -7769,7 +7769,11 @@ s32 func_0005E134(struct Unk_func_0005E134_0 *arg0, s32 arg1);
 s32 func_0005E184(struct Unk_func_0005E184_0 *arg0, s32 arg1);
 s32 func_0005E1D4(s32 *, s32);
 s32 func_0005E228(struct Unk_func_0005E228_0 *arg0, s32 arg1);
+#if FW_VERSION == 100 && defined(MSVIDEO_5E278_IMPL)
+void func_0005E278(s32);
+#else
 s32 func_0005E278(s32);
+#endif
 void func_0005E480(struct Unk_func_0005E480_0 *arg0);
 void func_0005E4B4(struct Unk_func_0005E4B4_0 *arg0);
 void func_0005E504(struct Unk_func_0005E504_0 *arg0);
