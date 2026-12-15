@@ -80,7 +80,45 @@ extern "C" void *func_00031C94(s32 *arg0, s32 arg1) {
     return r;
 }
 
+#if FW_VERSION == 100
+struct Obj31D20 {
+    u8 pad[0x64];
+    s32 f64;
+};
+extern "C" void func_00031E7C(s32 *, s32, s32, s32);
+
+extern "C" void *func_00031D20(Obj31D20 *self, s32 a1) {
+    s32 t = self->f64;
+    if (t == 0) return 0;
+    switch (t) {
+    case 0x0:
+        break;
+    case 0x2026:
+    case 0x2030:
+    case 0x22018:
+    case 0x1002817:
+    case 0x1002822:
+    case 0x100282E:
+    case 0x100288B:
+    case 0x10028B9:
+    case 0x10028FF:
+    case 0x4002900: {
+        void *p = 0;
+        if (a1 == 1) {
+            p = ::operator new(0x18);
+            typedef void (*Ctor31E7CFn)(void *, s64);
+            ((Ctor31E7CFn)func_00031E7C)(p, 0xAC44LL);
+        }
+        return p;
+    }
+    default:
+        break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00031164", func_00031D20);
+#endif
 
 s32 func_00031E10(void) {
     return 0x80070005;
