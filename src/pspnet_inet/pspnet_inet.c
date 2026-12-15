@@ -454,7 +454,55 @@ void func_00001320(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+#define RT_ROUNDUP(a) ((a) > 0 ? (1 + (((a) - 1) | (sizeof(s32) - 1))) : sizeof(s32))
+
+s32 func_00001334(s32 req, struct sockaddr_in *dst, struct sockaddr_in *gateway, struct sockaddr_in *netmask, s32 flags) {
+    struct {
+        struct rt_msghdr rtm;
+        u8 space[0x200];
+    } msg;
+    u8 *cp = msg.space;
+    s32 s;
+    s32 l;
+    s32 ret;
+
+    s = sceNetInetSocket(17, 3, 0);
+    if (s < 0) {
+        return 0x80410280;
+    }
+    memset(&msg, 0, sizeof(msg));
+    msg.rtm.rtm_type = req;
+    msg.rtm.rtm_flags = flags;
+    msg.rtm.rtm_version = 3;
+    msg.rtm.rtm_seq = ++D_0002EB40;
+    if (dst != NULL) {
+        msg.rtm.rtm_addrs |= 1;
+        l = RT_ROUNDUP(dst->sin_len);
+        func_0002C864(cp, dst, l);
+        cp += l;
+    }
+    if (gateway != NULL) {
+        msg.rtm.rtm_addrs |= 2;
+        l = RT_ROUNDUP(gateway->sin_len);
+        func_0002C864(cp, gateway, l);
+        cp += l;
+    }
+    if (netmask != NULL) {
+        msg.rtm.rtm_addrs |= 4;
+        l = RT_ROUNDUP(netmask->sin_len);
+        func_0002C864(cp, netmask, l);
+        cp += l;
+    }
+    l = cp - (u8 *)&msg;
+    msg.rtm.rtm_msglen = l;
+    ret = (sceNetInetSend(s, &msg, l, 0) < 0) ? 0x80410209 : 0;
+    sceNetInetClose(s);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet", func_00001334);
+#endif
 
 #if FW_VERSION < 201
 s32 func_000014DC(char **bufp, u32 *lenp)
