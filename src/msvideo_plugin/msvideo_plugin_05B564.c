@@ -6058,7 +6058,122 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0006BF5C);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+struct BitReader5CAB0;
+struct Dcd5C4FC;
+struct SlCfg5C6FC;
+extern "C" s32 func_0005CA10(u8 *, u32, u8 *, u32 *, u8 *);
+extern "C" u32 func_0005CAB0(BitReader5CAB0 *, u8);
+extern "C" s32 func_0005C4FC(Dcd5C4FC *, u32, u8 *);
+extern "C" s32 func_0005C6FC(SlCfg5C6FC *, u32, u8 *);
+struct Bs5C228 { u32 w[4]; };
+struct EsDescr5C228 {
+    u8 tag;
+    u8 pad1;
+    u16 esId;
+    u32 streamDependenceFlag;
+    u32 urlFlag;
+    u32 ocrStreamFlag;
+    u8 pad10[2];
+    u16 dependsOnEsId;
+    u8 urlLength;
+    u8 pad15[3];
+    u8 *urlString;
+    u16 ocrEsId;
+    u8 pad1E[0x6A];
+};
+struct Wrap5C228 {
+    u8 tag;
+    u8 pad[3];
+    EsDescr5C228 *descr;
+};
+
+extern "C" s32 func_0005C228(u32 rem, u8 *buf, Wrap5C228 **out) {
+    Bs5C228 bs;
+    Bs5C228 *bsp = &bs;
+    u8 tag, hdrLen;
+    u8 *pTag = &tag;
+    u8 *pHdrLen = &hdrLen;
+    u32 size;
+    s32 r;
+    s32 found = 0;
+    while (!found) {
+        r = func_0005CA10(buf, rem, pTag, &size, pHdrLen);
+        if (r != 0) return r;
+        rem -= hdrLen;
+        buf += hdrLen;
+        if (rem < size) return 0x2003;
+        if (tag == 3) {
+            found = 1;
+        } else {
+            buf += size;
+            rem -= size;
+        }
+    }
+    func_0005CAA0((struct Unk_func_0005CAA0_0 *)bsp, (s32)buf);
+    Wrap5C228 *wrap = (Wrap5C228 *)func_00041908(8);
+    if (wrap == NULL) return 1;
+    wrap->tag = 3;
+    EsDescr5C228 *es = (EsDescr5C228 *)func_00041908(0x88);
+    wrap->descr = es;
+    if (es == NULL) {
+        func_00041C08(wrap);
+        return 1;
+    }
+    es->tag = 3;
+    if (rem < 3) return 0x2003;
+    es->esId = func_0005CAB0((BitReader5CAB0 *)bsp, 16);
+    es->streamDependenceFlag = func_0005CAB0((BitReader5CAB0 *)bsp, 1);
+    es->urlFlag = func_0005CAB0((BitReader5CAB0 *)bsp, 1);
+    es->ocrStreamFlag = func_0005CAB0((BitReader5CAB0 *)bsp, 1);
+    func_0005CAB0((BitReader5CAB0 *)bsp, 5);
+    buf += 3;
+    rem -= 3;
+    if (es->streamDependenceFlag == 1) {
+        es->dependsOnEsId = (buf[0] << 8) + buf[1];
+        rem -= 2;
+        buf += 2;
+    }
+    if (es->urlFlag == 1) {
+        es->urlLength = buf[0];
+        rem--;
+        buf++;
+        es->urlString = (u8 *)func_00041908(es->urlLength);
+        if (es->urlString == NULL) {
+            func_0005C178((struct Unk_func_0005C178_0 *)wrap);
+            return 1;
+        }
+        func_0003A288((s32)es->urlString, (s32)buf, es->urlLength);
+        rem -= es->urlLength;
+    }
+    if (es->ocrStreamFlag == 1) {
+        es->ocrEsId = (buf[0] << 8) + buf[1];
+        rem -= 2;
+        buf += 2;
+    }
+    while (rem >= 3) {
+        r = func_0005CA10(buf, rem, pTag, &size, pHdrLen);
+        if (r != 0) return r;
+        rem -= hdrLen;
+        buf += hdrLen;
+        if (rem < size) return 0x2003;
+        if (tag == 4) {
+            r = func_0005C4FC((Dcd5C4FC *)es, size, buf);
+            if (r != 0) return r;
+        } else if (tag == 6) {
+            r = func_0005C6FC((SlCfg5C6FC *)es, size, buf);
+            if (r != 0) return r;
+        }
+        rem -= size;
+        buf += size;
+    }
+    if (rem != 0) return 0x2003;
+    *out = wrap;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005C228);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 280
@@ -6153,7 +6268,121 @@ extern "C" s32 func_0005C67C(s32 *a0, s32 a1, void *a2) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct Bs5C6FC { u32 w[4]; };
+struct SlCfg5C6FC {
+    u8 pad0[0x3C];
+    u8 tag;
+    u8 predefined;
+    u8 pad3E[2];
+    u32 useAccessUnitStartFlag;
+    u32 useAccessUnitEndFlag;
+    u32 useRandomAccessPointFlag;
+    u32 hasRandomAccessUnitsOnlyFlag;
+    u32 usePaddingFlag;
+    u32 useTimeStampsFlag;
+    u32 useIdleFlag;
+    u32 durationFlag;
+    u32 timeStampResolution;
+    u32 ocrResolution;
+    u8 timeStampLength;
+    u8 ocrLength;
+    u8 auLength;
+    u8 instantBitrateLength;
+    u8 degradationPriorityLength;
+    u8 auSeqNumLength;
+    u8 packetSeqNumLength;
+    u8 pad6F;
+    u32 timeScale;
+    u16 accessUnitDuration;
+    u16 compositionUnitDuration;
+    u32 startDecodingTimeStampLo;
+    u32 startDecodingTimeStampHi;
+    u32 startCompositionTimeStampLo;
+    u32 startCompositionTimeStampHi;
+};
+
+extern "C" s32 func_0005C6FC(SlCfg5C6FC *self, u32 len_in, u8 *buf) {
+    Bs5C6FC bs;
+    BitReader5CAB0 *bsp = (BitReader5CAB0 *)&bs;
+    u32 len = len_in;
+    func_0005CAA0((struct Unk_func_0005CAA0_0 *)&bs, (s32)buf);
+    self->tag = 6;
+    if (len == 0) {
+        return 0x2003;
+    }
+    self->predefined = func_0005CAB0(bsp, 8);
+    len--;
+    if (self->predefined == 0) {
+        if (len < 15) {
+            return 0x2003;
+        }
+        self->useAccessUnitStartFlag = func_0005CAB0(bsp, 1);
+        self->useAccessUnitEndFlag = func_0005CAB0(bsp, 1);
+        self->useRandomAccessPointFlag = func_0005CAB0(bsp, 1);
+        self->hasRandomAccessUnitsOnlyFlag = func_0005CAB0(bsp, 1);
+        self->usePaddingFlag = func_0005CAB0(bsp, 1);
+        self->useTimeStampsFlag = func_0005CAB0(bsp, 1);
+        self->useIdleFlag = func_0005CAB0(bsp, 1);
+        self->durationFlag = func_0005CAB0(bsp, 1);
+        self->timeStampResolution = func_0005CAB0(bsp, 32);
+        self->ocrResolution = func_0005CAB0(bsp, 32);
+        self->timeStampLength = func_0005CAB0(bsp, 8);
+        self->ocrLength = func_0005CAB0(bsp, 8);
+        self->auLength = func_0005CAB0(bsp, 8);
+        self->instantBitrateLength = func_0005CAB0(bsp, 8);
+        self->degradationPriorityLength = func_0005CAB0(bsp, 4);
+        self->auSeqNumLength = func_0005CAB0(bsp, 5);
+        self->packetSeqNumLength = func_0005CAB0(bsp, 5);
+        func_0005CAB0(bsp, 2);
+        len -= 15;
+    } else if (self->predefined == 1) {
+        self->timeStampResolution = 1000;
+        self->timeStampLength = 32;
+        self->useTimeStampsFlag = 0;
+    } else if (self->predefined == 2) {
+        self->useTimeStampsFlag = 1;
+    }
+    if (self->durationFlag == 1) {
+        if (len < 8) {
+            return 0x2003;
+        }
+        self->timeScale = func_0005CAB0(bsp, 32);
+        self->accessUnitDuration = func_0005CAB0(bsp, 16);
+        self->compositionUnitDuration = func_0005CAB0(bsp, 16);
+        len -= 8;
+    }
+    if (self->useTimeStampsFlag == 0) {
+        u32 bytes = ((s32)(self->timeStampLength * 2 - 1)) / 8 + 1;
+        if (len < bytes) {
+            return 0x2003;
+        }
+        if (self->timeStampLength <= 32) {
+            self->startDecodingTimeStampLo = func_0005CAB0(bsp, self->timeStampLength);
+        } else if (self->timeStampLength <= 64) {
+            self->startDecodingTimeStampHi = func_0005CAB0(bsp, (u8)(self->timeStampLength - 32));
+            self->startDecodingTimeStampLo = func_0005CAB0(bsp, 32);
+        } else {
+            return 0x2003;
+        }
+        if (self->timeStampLength <= 32) {
+            self->startCompositionTimeStampLo = func_0005CAB0(bsp, self->timeStampLength);
+        } else if (self->timeStampLength <= 64) {
+            self->startCompositionTimeStampHi = func_0005CAB0(bsp, (u8)(self->timeStampLength - 32));
+            self->startCompositionTimeStampLo = func_0005CAB0(bsp, 32);
+        } else {
+            return 0x2003;
+        }
+        len -= ((s32)(self->timeStampLength * 2 - 1)) / 8 + 1;
+    }
+    if (len != 0) {
+        return 0x2003;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005C6FC);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 280
