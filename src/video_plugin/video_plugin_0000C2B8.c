@@ -1450,7 +1450,106 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000EE38);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000F07C);
 
+#if FW_VERSION == 100
+struct InfoF268 {
+    s32 w0, w4, w8, wC, w10;
+    u8 b14;
+    s32 w18;
+    s32 w1C;
+};
+struct ParamF268 {
+    s32 w0, w4, w8, wC, w10, w14, w18, w1C, w20, w24, w28, w2C;
+};
+struct PlayerF268 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33();
+    virtual s32 v34(ParamF268 *); /* +0x88 */
+    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38();
+    virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42();
+    virtual s32 v43(); /* +0xAC */
+    virtual void v44(); /* +0xB0 */
+    virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48();
+    virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52();
+    virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56();
+    virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60();
+    virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64();
+    virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68();
+    virtual void v69(); virtual void v70(); virtual void v71(); virtual void v72();
+    virtual void v73(); virtual void v74(); virtual void v75(); virtual void v76();
+    virtual void v77(); virtual void v78(); virtual void v79();
+    virtual s32 v80(InfoF268 *); /* +0x140 */
+};
+struct ObjF268 {
+    s32 m0;
+    s32 m4;
+    PlayerF268 *m8;
+    s32 mC, m10;
+    s32 m14;
+};
+extern "C" const u16 D_00041C58[];
+extern "C" const u16 D_00041C60[];
+extern "C" const char D_00041CD8[];
+extern "C" s32 sce_paf_private_swprintf(u16 *, s32, const u16 *, ...);
+extern "C" void sce_paf_private_wcscpy(u16 *, const u16 *);
+extern "C" s32 func_0000EE38(ObjF268 *, s32);
+
+extern "C" s32 func_0000F268(ObjF268 *self) {
+    InfoF268 info;
+    ParamF268 param;
+    u16 buf[0x40];
+    s32 ret = 0;
+    if (self->m8 != 0 && self->m8->v43() == 0) {
+        ret = self->m8->v80(&info);
+        if (ret != 0) {
+            func_000001DC(3);
+        } else {
+            param.w0 = 0xFF;
+            param.w4 = 0xFF;
+            param.w8 = 0xFF;
+            param.wC = 0xFF;
+            param.w10 = -1;
+            param.w14 = 2;
+            param.w18 = info.w0;
+            param.w1C = info.w4;
+            param.w20 = info.b14;
+            param.w24 = info.w18;
+            ret = self->m8->v34(&param);
+            if (ret != 0) {
+                func_000001DC(2);
+            }
+        }
+        self->m8->v44();
+        if (ret != 0) return ret;
+    }
+    if (info.b14 != 0) {
+        if (info.wC == 0) {
+            sce_paf_private_swprintf(buf, 0x40, D_00041C58, func_0000EE38(self, info.w10));
+        } else {
+            sce_paf_private_swprintf(buf, 0x40, D_00041C60, func_0000EE38(self, info.w10), info.wC);
+        }
+    } else {
+        const u16 *s = (const u16 *)scePaf_BB3CBD19(self->m4, (M2C_UNK *)D_00041CD8, -1);
+        if (s != 0) {
+            sce_paf_private_wcscpy(buf, s);
+        } else {
+            buf[0] = 0;
+        }
+    }
+    if (self->m14 != 0) {
+        ((void (*)(s32, s32, u16 *))func_0000AC14)(self->m14, 2, buf);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000F268);
+#endif
 
 void func_0000F420(s32 arg0) {
     func_000001DC(1);
