@@ -504,7 +504,52 @@ s32 func_0002ED6C(void) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002ED98);
 
+#if FW_VERSION == 100
+struct Codec2EF90 {
+    s32 f0, f4, f8, fC, f10, f14, f18, f1C, f20, f24, f28, f2C;
+    Codec2EF90 *f30;
+    s32 f34;
+    Codec2EF90 *f38;
+};
+extern "C" s32 D_00062E80;
+extern "C" Codec2EF90 *D_00061B20[];
+extern "C" s32 sceAudiocodecDecode(void *, s32);
+
+extern "C" s32 func_0002EF90(s32 a0, s32 a1, void *a2, s32 *a3) {
+    s32 ret;
+    if (D_00062E80 == 0) {
+        ret = 0x9609;
+    } else {
+        s32 idx = 0;
+        s32 codec = 0x1001;
+        if (func_00024D50(a0) == 0) {
+            D_00061B20[1]->f30 = 0;
+            D_00061B20[1]->f38 = 0;
+            idx = 1;
+            codec = 0x1000;
+        }
+        Codec2EF90 *obj = D_00061B20[idx];
+        obj->f18 = a1;
+        obj->f20 = (s32)a2;
+        ret = sceAudiocodecDecode(obj, codec);
+        *a3 = obj->f24;
+        if (ret != 0) {
+            if (ret == (s32)0x807F0002) {
+                if (obj->f8 < 0x100) {
+                    ret = 0;
+                } else {
+                    ret = 0x9609;
+                }
+            } else {
+                ret = 0x9609;
+            }
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002EF90);
+#endif
 
 s32 func_0002F074(void) {
     s32 t = (D_00062E80 == 0);
