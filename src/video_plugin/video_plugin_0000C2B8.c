@@ -140,7 +140,65 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000C8A8);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000CA70);
 
+#if FW_VERSION == 100
+struct PlayerCB8C {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual s32 v28(s32); /* +0x70 */
+    virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32();
+    virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36();
+    virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40();
+    virtual void v41(); virtual void v42();
+    virtual s32 v43(); /* +0xAC */
+    virtual void v44(); /* +0xB0 */
+};
+struct ObjCB8C {
+    s32 m0, m4;
+    PlayerCB8C *m8;
+    s32 mC, m10;
+    s32 m14;
+    u8 pad18[0x28];
+    s32 m40;
+    s32 m44, m48;
+    s32 m4C;
+};
+extern "C" s32 D_000456C4[][6];
+extern "C" s32 D_000456E4[][6];
+
+extern "C" s32 func_0000CB8C(s32 a0, s32 a1, s32 a2) {
+    ObjCB8C *self = (ObjCB8C *)a0;
+    u8 flag = (u8)a2;
+    s32 ret = 2;
+    if (a1 == -1) a1 = self->m4C;
+    if (self->m14 != 0) {
+        func_0000B240(self->m14);
+        self->m40 = 0;
+    }
+    if (self->m8 != 0 && self->m8->v43() == 0) {
+        s32 mode = func_0000E84C((s32)self);
+        if (mode != 1) mode = 0;
+        s32 val;
+        if (!flag) {
+            val = ((s32 (*)[2][2])D_000456C4)[a1][self->m4C][mode];
+        } else {
+            val = ((s32 (*)[2][2])D_000456E4)[a1][self->m4C][mode];
+        }
+        ret = self->m8->v28(val);
+        if (ret == 0) {
+            func_0000C780(self, a1);
+        }
+        self->m8->v44();
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000CB8C);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000CCD8);
 
@@ -2734,7 +2792,47 @@ void func_00012D1C(s32 view) {
     func_000168BC(D_00045AA0);
 }
 
+#if FW_VERSION == 100
+struct DelObj12E14 { virtual ~DelObj12E14(); };
+
+extern "C" void func_00012E14(void) {
+    func_000168E0();
+    if (D_00045ABC != 0) {
+        delete (DelObj12E14 *)D_00045ABC;
+        D_00045ABC = 0;
+    }
+    if (D_00045AB8 != 0) {
+        func_00005884((void *)D_00045AB8);
+        if (D_00045AB8 != 0) {
+            delete (DelObj12E14 *)D_00045AB8;
+        }
+        D_00045AB8 = 0;
+    }
+    if (D_00045AB4 != 0) {
+        delete (DelObj12E14 *)D_00045AB4;
+        D_00045AB4 = 0;
+    }
+    if (D_00045AB0 != 0) {
+        delete (DelObj12E14 *)D_00045AB0;
+        D_00045AB0 = 0;
+    }
+    if (D_00045AAC != 0) {
+        delete (DelObj12E14 *)D_00045AAC;
+        D_00045AAC = 0;
+    }
+    if (D_00045AA8 != 0) {
+        delete (DelObj12E14 *)D_00045AA8;
+        D_00045AA8 = 0;
+    }
+    if (D_00045AA4 != 0) {
+        delete (DelObj12E14 *)D_00045AA4;
+        D_00045AA4 = 0;
+    }
+    D_00045AA0 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00012E14);
+#endif
 
 void func_00012F54(V4 *a, V4 *b, V4 *c, V4 *d, float f) {
     D_00045AC0 = *a; D_00045AD0 = *b; D_00045AE0 = *c; D_00045AF0 = *d; D_0004583C = f;
