@@ -119,7 +119,58 @@ INCLUDE_ASM("nonmatchings/video_plugin_00020308", func_00020774);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00020308", func_0002087C);
 
+#if FW_VERSION == 100
+struct V2091C_Obj {
+    virtual s32 v0(); virtual s32 v1(); virtual s32 v2(); virtual s32 v3();
+    virtual s32 v4(); virtual s32 v5(); virtual s32 v6(); virtual s32 v7();
+    virtual s32 v8(); virtual s32 v9(void *);
+};
+struct S2091C_Out {
+    s32 f0, f4, f8, fC, f10, f14, f18, f1C, f20, f24, f28, f2C, f30;
+};
+struct S2091C_In {
+    s32 f0, f4, f8, fC, f10, f14;
+};
+
+extern "C" s32 func_0002091C(Class_00043250 *self) {
+    S2091C_Out out;
+    S2091C_In in;
+    if (func_0003790C(&self->m40, &out.f2C) == 0) {
+        V2091C_Obj *o = *(V2091C_Obj **)((u8 *)self + 0x764);
+        s32 r = o->v9(&in);
+        if (r == 0) {
+            out.f8 = in.f0;
+            out.fC = in.f4;
+            out.f10 = in.f8;
+            out.f14 = in.fC;
+            out.f24 = in.f14;
+            out.f18 = (in.f8 != 0);
+            out.f1C = 2;
+            out.f20 = in.f10;
+            s32 b;
+            if (in.f10 != 0) {
+                b = (*((u8 *)self + 0x1D0) != 0);
+            } else {
+                b = 0;
+            }
+            out.f28 = b;
+        }
+        if (r == 0) {
+            r = func_0003797C(&self->m40, &out.f0);
+            if (r == 0) {
+                out.f4 = (self->m774 != 0) ? 2 : self->m774;
+            }
+            if (r == 0) {
+                *(S2091C_Out *)((u8 *)self + 0x7A0) = out;
+                *((u8 *)self + 0x7D0) = 1;
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00020308", func_0002091C);
+#endif
 
 s32 func_00020A48(void) {
     return 0;

@@ -981,7 +981,7 @@ extern "C" s32 func_0001EDBC(Class_00043250 *);
 extern "C" s32 func_0003790C(Class_00043250_Sub *, s32 *);
 extern "C" s32 func_0003797C(Class_00043250_Sub *, s32 *);
 extern "C" s32 func_000375EC(u8 *);
-extern "C" void func_0002091C(Class_00043250 *);
+extern "C" s32 func_0002091C(Class_00043250 *);
 extern "C" s32 func_0001DD24(Class_00043250 *, s32, s32, s32, s32, S40);
 extern "C" s32 func_0001F088(Class_00043250 *, u8);
 extern "C" s32 func_0001F2E8(Class_00043250 *, u8);
