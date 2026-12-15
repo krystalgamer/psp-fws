@@ -44,7 +44,13 @@ void func_00024CA0(s32 arg0) {
     func_00024CBC(arg0, 0);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000248FC", func_00024CBC);
+s32 func_00024CBC(s32 t, s32 flag) {
+    s64 m = (flag == 0);
+    m = -m & 0x400; m += 0x400;
+    if (t < 0) return 0;
+    s64 x = t;
+    return (s32)((x * 44100) / (m * 1000));
+}
 
 s32 func_00024D50(s32 arg0) {
     return arg0 < 8;
