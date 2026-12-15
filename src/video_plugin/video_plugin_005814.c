@@ -34,7 +34,45 @@ void func_0000587C(void) {
 
 }
 
+#if FW_VERSION == 100
+struct Obj5884 {
+    void **vt;
+    paf::View *view;
+    s32 w8;
+    void *page;
+    u8 b10;
+    u8 pad11[3];
+    s32 w14;
+    u8 b18;
+};
+extern "C" Obj5884 *func_0001729C(void *);
+extern "C" void func_00005884(s32 a0) {
+    Obj5884 *self = (Obj5884 *)a0;
+    if (self->b10 == 0) return;
+    if (((s32 (*)(void *))self->vt[0x10 / 4])(self) == 0) return;
+    Obj5884 *next = 0;
+    if (self->view != 0 && self->page != 0) {
+        self->view->PageClose(self->page);
+    }
+    if (self->b18 != 0) {
+        if (func_000171C8((s32)self) == 0) {
+            next = func_0001729C(self);
+        }
+    }
+    self->b10 = 0;
+    self->w14 = 0;
+    if (next != 0) {
+        if (func_000171C8((s32)next) == 0) {
+            ((void (*)(void *))next->vt[0x14 / 4])(next);
+            if (next->view != 0 && next->page != 0) {
+                next->view->PageActivate(next->page);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00005884);
+#endif
 
 void func_00005974(void) {
 
@@ -696,7 +734,36 @@ INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041460);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041490);
 
+#if FW_VERSION == 100
+extern "C" void *_ZN3vsh10FixedAlloc8InstanceEv(void);
+extern "C" u32 _ZN3vsh10FixedAlloc4LockEPKc(void *, const char *);
+extern "C" u32 D_00045A64;
+extern "C" u32 D_00045A68;
+extern "C" u32 D_00045A6C;
+extern "C" s32 func_000097DC(void) {
+    if (D_00045A58 == 0) {
+        u32 base = _ZN3vsh10FixedAlloc4LockEPKc(_ZN3vsh10FixedAlloc8InstanceEv(), (const char *)&D_00041490);
+        D_00045A58 = base;
+        if (base == 0) {
+            sce_paf_private_printf("Error at vsh::FixedAlloc::Instance()->Lock()\n");
+            return 0x8001;
+        }
+        u32 a6C = (base & 0xFFC00000) + (((base & 0x3FFFFF) != 0) << 22);
+        u32 a64 = a6C + 0x90000;
+        u32 a68 = 0x800000 - (a64 - base);
+        u32 a5C = (base & ~0x3FU) + (((base & 0x3F) != 0) << 6);
+        u32 a60 = (base - a5C) - a68 + 0x770000;
+        D_00045A60 = a60;
+        D_00045A5C = a5C;
+        D_00045A6C = a6C;
+        D_00045A64 = a64;
+        D_00045A68 = a68;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000097DC);
+#endif
 
 void func_000098C8(void) {
     if (D_00045A58 != 0) {
