@@ -1364,7 +1364,70 @@ void func_0000F5C0(void *arg0) {
     func_0000EA48((s32) arg0, M2C_FIELD(arg0, s32 *, 0x38));
 }
 
+#if FW_VERSION == 100
+struct VObjF5F8 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8();
+    virtual s32 vAC();
+    virtual s32 vB0();
+    virtual void vB4(); virtual void vB8(); virtual void vBC(); virtual void vC0();
+    virtual void vC4(); virtual void vC8(); virtual void vCC(); virtual void vD0();
+    virtual void vD4(); virtual void vD8(); virtual void vDC(); virtual void vE0();
+    virtual void vE4(); virtual void vE8(); virtual void vEC(); virtual void vF0();
+    virtual void vF4(); virtual void vF8();
+    virtual s32 vFC(s32 *);
+    virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10C();
+    virtual void v110(); virtual void v114();
+    virtual s32 v118(s32, s32 *);
+};
+struct ObjF5F8 {
+    s32 f0, f4;
+    VObjF5F8 *obj;
+    s32 fC, f10;
+    s32 f14;
+    u8 pad18[0x20];
+    s32 f38;
+    u8 pad3C[0x10];
+    s32 f4C;
+};
+extern "C" void func_0000F728(ObjF5F8 *);
+extern "C" void func_0000F7D8(u8 *);
+
+extern "C" void func_0000F5F8(ObjF5F8 *self) {
+    if (self->obj != 0 && self->obj->vAC() == 0) {
+        s32 sp0;
+        s32 sp4 = 0;
+        if (self->obj->vFC(&sp0) == 0 && self->obj->v118(sp0, &sp4) == 0) {
+            if (sp4 == 0 && self->f4C == 0) {
+                if (self->f38 == 3) {
+                    func_0000F7D8((u8 *)self);
+                } else if (self->f38 == 0 && func_0000EAAC((s32)self) != 0) {
+                    func_0000EB68((u8 *)self);
+                }
+                func_0000F5C0((s32)self);
+                func_0000F728(self);
+                if (self->f14 != 0) {
+                    func_0000B160(self->f14, -1);
+                }
+            } else {
+                func_000001DC(2);
+            }
+        }
+        self->obj->vB0();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000F5F8);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000F728);
 

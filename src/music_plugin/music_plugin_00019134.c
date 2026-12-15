@@ -345,7 +345,34 @@ Class_0005CF20::~Class_0005CF20() {
     }
 }
 
+#if FW_VERSION == 100
+struct Obj1A128 {
+    u8 pad0[0x10];
+    char *ptr;
+    char buf[0x41];
+};
+
+extern "C" s32 func_0001A128(Obj1A128 *self, const char *s) {
+    if (s == 0) return 0x80070057;
+    u32 len = sce_paf_private_strlen(s);
+    if (len <= 0x40) {
+        sce_paf_private_strncpy(self->buf, s, 0x40);
+        self->buf[0x40] = 0;
+        return 0;
+    }
+    if (self->ptr != 0) {
+        delete[] self->ptr;
+        self->ptr = 0;
+    }
+    self->ptr = new char[len + 1];
+    if (self->ptr == 0) return 0x8007000E;
+    sce_paf_private_strncpy(self->ptr, s, len);
+    self->ptr[len] = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_0001A128);
+#endif
 
 s32 func_0001A1FC(void *arg0, void *arg1) {
     s32 var_v1;

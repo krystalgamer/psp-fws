@@ -2497,7 +2497,59 @@ s32 func_0001C51C(PhTwoLists *o, u32 i) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct V1C594 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual s32 v10();
+};
+struct Iter1C594 {
+    V1C594 **p;
+    Iter1C594() : p(0) {}
+    Iter1C594(V1C594 **x) : p(x) {}
+    ~Iter1C594() {}
+    Iter1C594 &operator++() { p++; return *this; }
+    Iter1C594 operator+(s32 n) const { Iter1C594 a(*this); a.p += n; return Iter1C594(a.p); }
+    bool operator!=(const Iter1C594 &o) const { return p != o.p; }
+    V1C594 *operator*() const { return *p; }
+};
+typedef Iter1C594 (*Erase1C594Fn)(void *, Iter1C594, Iter1C594);
+struct Vec1C594 {
+    V1C594 **data;
+    s32 count;
+    s32 cap;
+    s32 unkC;
+    Iter1C594 begin() { return Iter1C594(data); }
+    Iter1C594 end() { return Iter1C594(data + count); }
+    Iter1C594 erase(Iter1C594 pos) {
+        return ((Erase1C594Fn)func_0001E278)(this, pos, pos + 1);
+    }
+};
+struct Obj1C594 {
+    u8 pad0[0x3C];
+    Vec1C594 vec3C;
+    Vec1C594 vec4C;
+};
+
+extern "C" void func_0001C594(Obj1C594 *self, V1C594 *item) {
+    if (item->v10() == 1) {
+        for (Iter1C594 it = self->vec3C.begin(); it != self->vec3C.end(); ++it) {
+            if (*it == item) {
+                self->vec3C.erase(it);
+                break;
+            }
+        }
+    } else if (item->v10() == 0) {
+        for (Iter1C594 it = self->vec4C.begin(); it != self->vec4C.end(); ++it) {
+            if (*it == item) {
+                self->vec4C.erase(it);
+                break;
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C594);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A384);
 

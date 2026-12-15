@@ -1685,7 +1685,50 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00008238);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct Page6F5C {
+    virtual void v0(); virtual void v4(); virtual void v8();
+    virtual void vC();
+    virtual void v10(); virtual void v14();
+    virtual void v18();
+    virtual void v1C(); virtual void v20();
+    virtual s32 v24();
+    virtual void v28();
+    u8 pad4[0xC];
+    bool f10;
+    u8 pad11[3];
+    s32 f14;
+    bool f18;
+    u8 pad19[7];
+    s32 f20;
+};
+struct PageItemEFE4;
+extern "C" PageItemEFE4 *func_0000EFE4(PageItemEFE4 *);
+
+extern "C" void func_00006F5C(s32 a0, s32 *a1) {
+    if (a1[7] == 2) {
+        Page6F5C *p = (Page6F5C *)D_00065FBC;
+        if (p != 0) {
+            if (p->f10 && p->v24() != 0) {
+                Page6F5C *next = 0;
+                p->vC();
+                if (p->f18 && func_0000EF10(p) == 0) {
+                    next = (Page6F5C *)func_0000EFE4((PageItemEFE4 *)p);
+                }
+                p->f10 = false;
+                p->f14 = 0;
+                if (next != 0 && func_0000EF10(next) == 0) {
+                    next->v28();
+                    next->v18();
+                }
+            }
+            ((Page6F5C *)D_00065FBC)->f20 = 1;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006F5C);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 280

@@ -453,7 +453,42 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000199A0);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00019AAC);
 
+#if FW_VERSION == 100
+extern "C" s32 func_000399F0(s32, s32, s32, s32, s32, s32 *, u16 *);
+struct Buf4E3CC { u16 data[0x80]; u16 term; };
+
+extern "C" s32 func_00019B70(s32 a0) {
+    u16 len;
+    s32 id;
+    if (func_000399F0(a0, 0, 1, 0x2A0E, 1, &id, &len) != 0) {
+        return 0;
+    }
+    ((Buf4E3CC *)D_0004E3CC)->data[0] = 0;
+    if (len != 0) {
+        if (len <= 0x100) {
+            typedef s32 (*Fn2C8E0)(s32, u16 *);
+            if (((Fn2C8E0)func_0002C8E0)(id, ((Buf4E3CC *)D_0004E3CC)->data) != 0) {
+                return 1;
+            }
+            len >>= 1;
+            u8 *p = (u8 *)((Buf4E3CC *)D_0004E3CC)->data;
+            if (len != 0) {
+                for (u32 i = len; i != 0; i--) {
+                    u8 b0 = p[0];
+                    u8 b1 = p[1];
+                    p[1] = b0;
+                    p[0] = b1;
+                    p += 2;
+                }
+            }
+            ((Buf4E3CC *)D_0004E3CC)->term = 0;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00019B70);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00019C30(s32 *arg0) {
@@ -861,7 +896,57 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00020360);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000203F4);
 
+#if FW_VERSION == 100
+typedef void (*Cb204D0)(void *, s32);
+struct E204D0 { Cb204D0 fn; s32 user; };
+struct Iter204D0 {
+    E204D0 *p;
+    Iter204D0() : p(0) {}
+    Iter204D0(E204D0 *x) : p(x) {}
+    ~Iter204D0() {}
+    Iter204D0 operator++(int) { Iter204D0 t(*this); p++; return t; }
+    bool operator!=(const Iter204D0 &o) const { return p != o.p; }
+    E204D0 *operator->() const { return p; }
+};
+struct Vec204D0 {
+    E204D0 *data;
+    s32 count;
+    s32 cap;
+    s32 unkC;
+    s32 size() const { return count; }
+    Iter204D0 begin() { return Iter204D0(data); }
+    Iter204D0 end() { return Iter204D0(data + count); }
+};
+struct Obj204D0 {
+    u8 pad0[0x330];
+    Vec204D0 vec;
+    void (*cb340)(s32);
+    s32 f344;
+};
+extern "C" s32 func_0000299C(s32);
+extern "C" s32 func_000036E8(s32, void *);
+
+extern "C" void func_000204D0(Obj204D0 *self) {
+    if (self->f344 != 0) {
+        s32 st = func_0000299C(self->f344);
+        if (self->vec.size() != 0) {
+            s32 buf[4];
+            if (func_000036E8(self->f344, buf) != 0) {
+                for (Iter204D0 it = self->vec.begin(); it != self->vec.end(); it++) {
+                    if (it->fn != 0) {
+                        it->fn(buf, it->user);
+                    }
+                }
+            }
+        }
+        if (st != 0 && self->cb340 != 0) {
+            self->cb340(st == 2);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000204D0);
+#endif
 
 void func_0001AA28(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
