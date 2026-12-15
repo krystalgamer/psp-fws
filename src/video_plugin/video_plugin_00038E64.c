@@ -705,7 +705,66 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003D9A4);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003DB84);
 
+#if FW_VERSION == 100
+struct A3DF10 {
+    u8 pad0[0xE0];
+    s32 wE0;
+    u8 padE4[0x44];
+    u32 a128[16];
+    u8 pad168[0x258];
+    s32 w3C0;
+    u8 pad3C4[0x5C];
+    u8 b420;
+};
+struct B3DF10 { s32 w0; s32 w4; u32 w8; };
+struct C3DF10 {
+    u8 pad0[0x48];
+    u32 a48[9];
+    u8 pad6C[0x270];
+    u32 w2DC;
+    s32 w2E0;
+    u32 w2E4;
+};
+extern "C" void func_0003DF10(A3DF10 *a, B3DF10 *b, C3DF10 *c) {
+    u32 v = b->w8;
+    if (v != 0xFFFE && v != 0xFFFF) {
+        for (s32 i = 0; i < 9; i++) {
+            u32 x = c->a48[i];
+            if (x == 0) {
+                b->w8 = 0xFFFF;
+                break;
+            }
+            if (x == v) break;
+        }
+    }
+    if (a->b420 != 0) {
+        if (b->w8 == 0xFFFF || (b->w8 == 0xFFFE && b->w0 == a->wE0)) {
+            b->w8 = 0xFFFE;
+            u32 want = a->a128[a->w3C0];
+            for (s32 i = 0; i < 9; i++) {
+                u32 x = c->a48[i];
+                if (x == 0) break;
+                if (x == want) {
+                    b->w8 = want;
+                    break;
+                }
+            }
+        }
+    } else {
+        if (b->w8 == 0xFFFF) {
+            b->w8 = 0xFFFE;
+        }
+    }
+    if (b->w8 == 0xFFFE) {
+        c->w2DC = c->a48[0];
+    } else {
+        c->w2DC = b->w8;
+    }
+    c->w2E4 = c->w2DC & 0xF;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003DF10);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E018);
 
