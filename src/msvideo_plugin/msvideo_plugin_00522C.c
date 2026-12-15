@@ -4828,7 +4828,51 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000F630);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000F82C);
 
+#if FW_VERSION == 100
+struct EvF9D4 { s32 w0, w4; u8 b8; };
+struct ObjF9D4 {
+    u8 pad0[0x20];
+    s32 m20;
+    u8 pad24[0xC];
+    s32 m30;
+    bool m34;
+    bool m35;
+    bool m36;
+    bool m37;
+    bool m38;
+};
+extern "C" void func_0000F9D4(void *a0, EvF9D4 *ev) {
+    ObjF9D4 *g = (ObjF9D4 *)D_000663F8;
+    if (g == 0 || g->m20 == 0) return;
+    if (g->m30 != 0 && func_0001FB04(g->m30, (s32)ev) != 0) return;
+    u8 code = ev->b8;
+    s32 m20 = ((ObjF9D4 *)D_000663F8)->m20;
+    if (code == 3) {
+        ((ObjF9D4 *)D_000663F8)->m35 = 0;
+        s32 t = func_00004B24(m20);
+        if ((u32)(t - 2) < 2 && ((ObjF9D4 *)D_000663F8)->m37 != 0) {
+            func_00004608(m20);
+        }
+        ((ObjF9D4 *)D_000663F8)->m37 = 0;
+    } else if (code == 4) {
+        ((ObjF9D4 *)D_000663F8)->m34 = 0;
+        s32 t = func_00004B24(m20);
+        if (t == 4) {
+            if (((ObjF9D4 *)D_000663F8)->m36 != 0) {
+                func_00003E9C(m20);
+            }
+        } else if (t == 5) {
+            if (((ObjF9D4 *)D_000663F8)->m38 != 0) {
+                func_00003238(m20);
+            }
+        }
+        ((ObjF9D4 *)D_000663F8)->m36 = 0;
+        ((ObjF9D4 *)D_000663F8)->m38 = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000F9D4);
+#endif
 #endif
 
 #if FW_VERSION < 201
