@@ -3672,7 +3672,45 @@ extern "C" s32 func_00023E24(S_23E24 *self) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023E24);
 #endif
 
+#if FW_VERSION == 100
+struct V23F00 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3(s32); /* +0xC */
+    virtual void v4();
+    virtual void v5();
+    virtual void v6(s32); /* +0x18 */
+};
+struct S10_23F00 { u8 b[16]; };
+
+extern "C" s32 func_00023F00(s32 a0) {
+    V23F00 *self = (V23F00 *)a0;
+    S10_23F00 s0, s10, s20;
+    u32 s30;
+    self->v3(1);
+    self->v6(0);
+    func_000220E8((void *)self, 0xE000);
+    func_000220E8((void *)self, 0xBD00);
+    func_00022548((void *)self, (s32)&s10);
+    func_000226EC((void *)self, (s32)&s20);
+    func_00022570((s32)self, 0xE000, (s32)&s10);
+    func_00022714((s32 *)self, 0xBD00, s20.b);
+    func_00022610((s32)self, 0, 0xE000, (s32)&s10);
+    func_00022610((s32)self, 1, 0xE000, (s32)&s10);
+    func_000227C4((s32 *)self, 0, 0xBD00, s20.b);
+    func_000227C4((s32 *)self, 1, 0xBD00, s20.b);
+    func_00022204((s32)self, 0xBD00, &s0);
+    func_000222C8((s32)self, &s0, 0xA0);
+    func_00022380((S_22380 *)self, 0, 0xBD, &s0);
+    func_000224F8((s32 *)self, 0xBD00, &s30);
+    func_000224A8((s32 *)self, 0, 0xBD00, &s30);
+    func_00022458((s32 *)self, &s30);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023F00);
+#endif
 
 #if FW_VERSION == 100
 struct VObj24064 { virtual s32 v0(); virtual s32 v1(); virtual s32 v2(); virtual s32 v3(s32); };
