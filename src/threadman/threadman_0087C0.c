@@ -1866,7 +1866,63 @@ s32 sceKernelFreeKTLS(s32 id)
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 sceKernelGetThreadKTLS(s32 id, SceUID thid, s32 mode) {
+    SceSysmemUidCB *cb;
+    SceThread *thread;
+    SceKTLSSlot *slot;
+    void *ptr;
+    s32 intr;
+    u32 oldK1;
+    void *ra = getRa();
+
+    if (__builtin_expect(sceKernelIsIntrContext(), 0)) {
+        return 0;
+    }
+    if (__builtin_expect((u32)id >= 16U, 0)) {
+        return 0;
+    }
+    oldK1 = shiftK1Noreorder();
+    intr = sceKernelCpuSuspendIntr();
+    if (thid == 0) {
+        thid = g_threadmanInfo.currentThread->uid;
+    }
+    if (__builtin_expect(sceKernelGetUIDcontrolBlockWithType(thid, g_threadmanInfo.uidThreadType, &cb) != 0, 0)) {
+        goto err;
+    }
+    slot = &g_threadmanInfo.ktls[id];
+    thread = UID_CB_TO_DATA(cb, g_threadmanInfo.uidThreadType, SceThread);
+    if (__builtin_expect(slot->used == 0, 0)) {
+        goto err;
+    }
+    ptr = thread->ktls[id];
+    if (ptr != NULL) {
+        if (g_threadmanInfo.logHandler != NULL) {
+            g_threadmanInfo.logHandler(0x8F, ra, 4, id, thid, mode, ptr);
+        }
+    } else if (mode != 0) {
+        ptr = sceKernelAllocHeapMemory(g_threadmanInfo.heapId, slot->size);
+        if (g_threadmanInfo.logHandler != NULL) {
+            g_threadmanInfo.logHandler(0x8F, ra, 4, id, thid, mode, ptr);
+        }
+        if (ptr == NULL) {
+            goto err;
+        }
+        memset(ptr, 0, slot->size);
+        thread->ktls[id] = ptr;
+        slot->count++;
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return (s32)ptr;
+err:
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelGetThreadKTLS);
+#endif
 
 void sceKernelGetKTLS(s32 arg0) {
     sceKernelGetThreadKTLS(arg0, 0, 1);
