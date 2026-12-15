@@ -3887,11 +3887,144 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", _ZN14Class_00062640D1Ev);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", _ZN14Class_00062640D0Ev);
 
+#if FW_VERSION == 100
+struct PageItemEFE4 {
+    u8 pad0[0x10];
+    u8 unk10;
+    u8 pad11[3];
+    u8 *unk14;
+    u8 pad18[4];
+    s32 layer;
+    u8 IsVisible() {
+        if (!unk10) return 0;
+        return unk14 ? unk14[0x1FE] : unk10;
+    }
+};
+struct VecIterEFE4 {
+    PageItemEFE4 **p;
+    VecIterEFE4() : p(0) {}
+    VecIterEFE4(PageItemEFE4 **x) : p(x) {}
+    ~VecIterEFE4() {}
+    bool operator!=(const VecIterEFE4 &o) const { return p != o.p; }
+    PageItemEFE4 *&operator*() { return *p; }
+    VecIterEFE4 operator++(int) { VecIterEFE4 tmp(*this); p++; return tmp; }
+};
+struct LayerVecEFE4 {
+    PageItemEFE4 **data;
+    s32 count;
+    s32 cap;
+    s32 unkC;
+    VecIterEFE4 begin() { return VecIterEFE4(data); }
+    VecIterEFE4 end() { return VecIterEFE4(data + count); }
+};
+struct MgrEFE4 {
+    u8 pad0[0x10];
+    LayerVecEFE4 layers[1];
+};
+
+extern "C" s32 func_0000EF10(void *arg0) {
+    PageItemEFE4 *self = (PageItemEFE4 *) arg0;
+    VecIterEFE4 it;
+    PageItemEFE4 *found = 0;
+    if (D_000663F0 != 0) {
+        s32 selfLayer = self->layer;
+        if (selfLayer >= 0 && selfLayer < D_000663F4) {
+            s32 layer = D_000663F4 - 1;
+            while (layer > selfLayer) {
+                for (it = ((MgrEFE4 *) D_000663F0)->layers[layer].begin(); it != ((MgrEFE4 *) D_000663F0)->layers[layer].end(); it++) {
+                    if (*it != 0 && (*it)->IsVisible()) {
+                        found = *it;
+                        break;
+                    }
+                }
+                layer--;
+                if (found != 0) {
+                    break;
+                }
+            }
+        }
+    }
+    return (s32) found;
+}
+
+extern "C" PageItemEFE4 *func_0000EFE4(PageItemEFE4 *self) {
+    s32 layer = self->layer;
+    VecIterEFE4 it;
+    PageItemEFE4 *found = 0;
+    while (layer >= 0 && found == 0) {
+        for (it = ((MgrEFE4 *) D_000663F0)->layers[layer].begin(); it != ((MgrEFE4 *) D_000663F0)->layers[layer].end(); it++) {
+            if (*it != 0 && *it != self && (*it)->IsVisible()) {
+                found = *it;
+                break;
+            }
+        }
+        layer--;
+    }
+    return found;
+}
+struct V_F280;
+struct It_F280;
+extern "C" It_F280 func_0000F280(V_F280 *, const It_F280 &, const It_F280 &);
+struct PageItemF0A4 {
+    u8 pad0[0xC];
+    s32 unkC;
+    u8 unk10;
+    u8 pad11[3];
+    u8 *unk14;
+    u8 unk18;
+    u8 pad19[3];
+    s32 layer;
+};
+struct VecIterF0A4 {
+    PageItemF0A4 **p;
+    VecIterF0A4() : p(0) {}
+    VecIterF0A4(PageItemF0A4 **x) : p(x) {}
+    ~VecIterF0A4() {}
+    bool operator!=(const VecIterF0A4 &o) const { return p != o.p; }
+    PageItemF0A4 *&operator*() { return *p; }
+    VecIterF0A4 operator++(int) { VecIterF0A4 tmp(*this); p++; return tmp; }
+    VecIterF0A4 operator+(s32 n) const { VecIterF0A4 a(*this); a.p += n; return VecIterF0A4(a.p); }
+};
+typedef VecIterF0A4 (*Erase2FnF0A4)(void *, VecIterF0A4, VecIterF0A4);
+struct LayerVecF0A4 {
+    PageItemF0A4 **data;
+    s32 count;
+    s32 cap;
+    s32 unkC;
+    VecIterF0A4 begin() { return VecIterF0A4(data); }
+    VecIterF0A4 end() { return VecIterF0A4(data + count); }
+    VecIterF0A4 erase(VecIterF0A4 pos) {
+        return ((Erase2FnF0A4) func_0000F280)(this, pos, pos + 1);
+    }
+};
+
+extern "C" void func_0000F0A4(PageItemF0A4 *self, u8 flag) {
+    if (self->unk18 == flag) return;
+    self->unk18 = flag;
+    if (self->unkC == 0) return;
+    if (D_000663F0 == 0) return;
+    s32 layer = self->layer;
+    if (layer < 0 || layer >= D_000663F4) return;
+    VecIterF0A4 it;
+    s32 src, dst;
+    if (flag) { src = 0; dst = layer + 1; }
+    else { src = layer + 1; dst = 0; }
+    for (it = ((LayerVecF0A4 *) D_000663F0)[src].begin(); it != ((LayerVecF0A4 *) D_000663F0)[src].end(); it++) {
+        if (*it == self) {
+            ((LayerVecF0A4 *) D_000663F0)[src].erase(it);
+            break;
+        }
+    }
+    s32 val = (s32) self;
+    ((PArr_0000F20C *) &((LayerVecF0A4 *) D_000663F0)[dst])->PushBack(val);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000EF10);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000EFE4);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000F0A4);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 280

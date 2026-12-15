@@ -1751,7 +1751,12 @@ extern "C" s32 func_00010F58(s32, s32);
 extern "C" void func_000350D0(s32);
 class psjsname;
 class PSJSValue;
+#if FW_VERSION == 100
+class PSJSContext;
+class PSJSObject { public: PSJSObject(PSJSContext const &); virtual ~PSJSObject(); int IsSubClass(const unsigned short *) const; int GetAttr(psjsname const &, PSJSValue *) const; void DelAttr(psjsname const &); };
+#else
 class PSJSObject { public: int IsSubClass(const unsigned short *) const; int GetAttr(psjsname const &, PSJSValue *) const; void DelAttr(psjsname const &); };
+#endif
 
 extern "C" void func_000096DC(void *);
 
@@ -3253,7 +3258,11 @@ M2C_UNK func_00016C04(...);
 s32 func_00016DBC(s32, s32, s32, s32, s32);
 s32 func_00016F3C(s32);
 s32 func_000171C8(s32);
+#if FW_VERSION == 100
+void func_0001735C(s32, bool);
+#else
 void func_0001735C(s32, s32);
+#endif
 void func_000174A8(void *arg0);
 s32 func_000176D8(void);
 void func_000176E0(void);

@@ -539,11 +539,143 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", _ZN14Class_00042AE0D1Ev);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", _ZN14Class_00042AE0D0Ev);
 
+#if FW_VERSION == 100
+struct PageItem1729C {
+    u8 pad0[0x10];
+    u8 unk10;
+    u8 pad11[3];
+    u8 *unk14;
+    u8 pad18[4];
+    s32 layer;
+    u8 IsVisible() {
+        if (!unk10) return 0;
+        return unk14 ? unk14[0x1FE] : unk10;
+    }
+};
+struct VecIter1729C {
+    PageItem1729C **p;
+    VecIter1729C() : p(0) {}
+    VecIter1729C(PageItem1729C **x) : p(x) {}
+    ~VecIter1729C() {}
+    bool operator!=(const VecIter1729C &o) const { return p != o.p; }
+    PageItem1729C *&operator*() { return *p; }
+    VecIter1729C operator++(int) { VecIter1729C tmp(*this); p++; return tmp; }
+};
+struct LayerVec1729C {
+    PageItem1729C **data;
+    s32 count;
+    s32 cap;
+    s32 unkC;
+    VecIter1729C begin() { return VecIter1729C(data); }
+    VecIter1729C end() { return VecIter1729C(data + count); }
+};
+struct Mgr1729C {
+    u8 pad0[0x10];
+    LayerVec1729C layers[1];
+};
+
+extern "C" s32 func_000171C8(s32 arg0) {
+    PageItem1729C *self = (PageItem1729C *) arg0;
+    VecIter1729C it;
+    PageItem1729C *found = 0;
+    if (D_00045B70 != 0) {
+        s32 selfLayer = self->layer;
+        if (selfLayer >= 0 && selfLayer < D_00045B74) {
+            s32 layer = D_00045B74 - 1;
+            while (layer > selfLayer) {
+                for (it = ((Mgr1729C *) D_00045B70)->layers[layer].begin(); it != ((Mgr1729C *) D_00045B70)->layers[layer].end(); it++) {
+                    if (*it != 0 && (*it)->IsVisible()) {
+                        found = *it;
+                        break;
+                    }
+                }
+                layer--;
+                if (found != 0) {
+                    break;
+                }
+            }
+        }
+    }
+    return (s32) found;
+}
+
+extern "C" PageItem1729C *func_0001729C(PageItem1729C *self) {
+    s32 layer = self->layer;
+    VecIter1729C it;
+    PageItem1729C *found = 0;
+    while (layer >= 0 && found == 0) {
+        for (it = ((Mgr1729C *) D_00045B70)->layers[layer].begin(); it != ((Mgr1729C *) D_00045B70)->layers[layer].end(); it++) {
+            if (*it != 0 && *it != self && (*it)->IsVisible()) {
+                found = *it;
+                break;
+            }
+        }
+        layer--;
+    }
+    return found;
+}
+struct It_F280;
+extern "C" It_F280 func_0001752C(PArr_000174B8 *, const It_F280 &, const It_F280 &);
+struct PageItem1735C {
+    u8 pad0[0xC];
+    s32 unkC;
+    u8 unk10;
+    u8 pad11[3];
+    u8 *unk14;
+    bool unk18;
+    u8 pad19[3];
+    s32 layer;
+};
+struct VecIter1735C {
+    PageItem1735C **p;
+    VecIter1735C() : p(0) {}
+    VecIter1735C(PageItem1735C **x) : p(x) {}
+    ~VecIter1735C() {}
+    bool operator!=(const VecIter1735C &o) const { return p != o.p; }
+    PageItem1735C *&operator*() { return *p; }
+    VecIter1735C operator++(int) { VecIter1735C tmp(*this); p++; return tmp; }
+    VecIter1735C operator+(s32 n) const { VecIter1735C a(*this); a.p += n; return VecIter1735C(a.p); }
+};
+typedef VecIter1735C (*Erase2Fn1735C)(void *, VecIter1735C, VecIter1735C);
+struct LayerVec1735C {
+    PageItem1735C **data;
+    s32 count;
+    s32 cap;
+    s32 unkC;
+    VecIter1735C begin() { return VecIter1735C(data); }
+    VecIter1735C end() { return VecIter1735C(data + count); }
+    VecIter1735C erase(VecIter1735C pos) {
+        return ((Erase2Fn1735C) func_0001752C)(this, pos, pos + 1);
+    }
+};
+
+extern "C" void func_0001735C(s32 arg0, bool flag) {
+    PageItem1735C *self = (PageItem1735C *) arg0;
+    if (self->unk18 == flag) return;
+    self->unk18 = flag;
+    if (D_00045B70 == 0) return;
+    s32 layer = self->layer;
+    if (layer < 0 || layer >= D_00045B74) return;
+    VecIter1735C it;
+    s32 src, dst;
+    if (flag) { src = 0; dst = layer + 1; }
+    else { src = layer + 1; dst = 0; }
+    for (it = ((LayerVec1735C *) D_00045B70)[src].begin(); it != ((LayerVec1735C *) D_00045B70)[src].end(); it++) {
+        if (*it == self) {
+            ((LayerVec1735C *) D_00045B70)[src].erase(it);
+            break;
+        }
+    }
+    s32 val = (s32) self;
+    ((PArr_000174B8 *) &((LayerVec1735C *) D_00045B70)[dst])->PushBack(val);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000171C8);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001729C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001735C);
+#endif
 
 Arr_00017468::~Arr_00017468() {
     VArrElem *p = this->data;

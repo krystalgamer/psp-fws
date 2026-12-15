@@ -5,7 +5,30 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0002D7AC);
+struct Reader2D7AC {
+    u8 pad0[0xC];
+    u8 *buf;
+    s32 unk10;
+    s32 size;
+};
+
+extern "C" Class_0005E078 *func_0002D7AC(Reader2D7AC *self, s32 off) {
+    if (self->buf == 0) {
+        return 0;
+    }
+    if (off < 0) {
+        return 0;
+    }
+    if (self->size < off + 0x80) {
+        return 0;
+    }
+    Class_0005E078 *p = new Class_0005E078();
+    if (p == 0) {
+        return 0;
+    }
+    sce_paf_private_memcpy(p->pad4, self->buf + off, 0x80);
+    return p;
+}
 
 Class_0005E078::~Class_0005E078() {
 }
