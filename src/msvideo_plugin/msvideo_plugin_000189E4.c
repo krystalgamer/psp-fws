@@ -799,7 +799,65 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_000481D0);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001A384);
 
+#if FW_VERSION == 100
+struct Buf200C0 { void *ptr; u32 size; };
+struct Img200C0 {
+    u8 pad0[0x7C];
+    s32 mode;
+};
+extern "C" Buf200C0 _ZN3paf5Image12ToCLUTBufferEb(Img200C0 *, bool);
+extern "C" void _ZN3paf12SurfaceRCPtrI11Rc_000202B8EC1EPS1_(void *, void *);
+extern "C" void _ZN3paf12SurfaceRCPtrI11Rc_000202B8EaSEPS1_(void *, void *);
+extern "C" void _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(void *, void *, s32, s32);
+extern "C" void _ZN3paf11SurfaceCLUT4CopyEPv(void *, void *);
+extern "C" void _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE(void *, void *);
+
+struct Rc200C0 {
+    virtual void v0();
+    virtual void v4();
+    s32 ref;
+};
+struct RCPtr200C0 {
+    Rc200C0 *p;
+    RCPtr200C0(Rc200C0 *x) { _ZN3paf12SurfaceRCPtrI11Rc_000202B8EC1EPS1_(this, x); }
+    ~RCPtr200C0() {
+        if (p != 0) {
+            if (--p->ref <= 0) {
+                p->v4();
+            }
+        }
+    }
+    void operator=(Rc200C0 *x) { _ZN3paf12SurfaceRCPtrI11Rc_000202B8EaSEPS1_(this, x); }
+};
+
+extern "C" void func_000200C0(void *pool, void **surfPtr, Img200C0 *img) {
+    Buf200C0 buf = _ZN3paf5Image12ToCLUTBufferEb(img, true);
+    if (buf.ptr == 0) return;
+    RCPtr200C0 clut(0);
+    switch (img->mode) {
+    case 0:
+    case 1:
+    case 2: {
+        Rc200C0 *c = (Rc200C0 *)operator new(0x28);
+        _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(c, pool, img->mode, buf.size >> 1);
+        clut = c;
+        break;
+    }
+    case 3: {
+        Rc200C0 *c = (Rc200C0 *)operator new(0x28);
+        _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(c, pool, img->mode, buf.size >> 2);
+        clut = c;
+        break;
+    }
+    }
+    if (clut.p != 0) {
+        _ZN3paf11SurfaceCLUT4CopyEPv(clut.p, buf.ptr);
+    }
+    _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE(*surfPtr, &clut);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000200C0);
+#endif
 
 template <> paf::SurfaceRCPtr<Rc_000202B8>::SurfaceRCPtr(Rc_000202B8 *p) : ptr(p) {
     AddRef();
