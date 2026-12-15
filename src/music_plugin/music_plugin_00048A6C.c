@@ -97,9 +97,76 @@ s32 func_00048D58(s32 arg0) {
     return arg0 + 8;
 }
 
+#if FW_VERSION == 100
+struct Obj48D60 { s32 f0; void *f4; s32 f8; };
+extern "C" void *func_0004D020(void *, s32, s32, s32, s32 *);
+extern "C" char D_0005FDE0[];
+
+extern "C" s32 func_00048D60(Obj48D60 *self, s32 *err) {
+    if (self->f8 != 0xFF) {
+        *err = 0x1008;
+        return 0;
+    }
+    if (self->f4 == 0) {
+        *err = -1;
+        return 0;
+    }
+    if (func_0004D008(self->f4) - 0x80 < 0) {
+        *err = 0x1006;
+        return 0;
+    }
+    void *p = func_0004D020(self->f4, func_0004D008(self->f4) - 0x80, 3, 0, err);
+    if (p == 0) {
+        if (*err == 0x1007) {
+            *err = 0x1006;
+        }
+        return 0;
+    }
+    if (sce_paf_private_memcmp(p, D_0005FDE0, 3) != 0) {
+        *err = 0x1008;
+        self->f8 = 0;
+        return 0;
+    }
+    self->f8 = 1;
+    *err = 0x1000;
+    return 1;
+}
+
+extern "C" s32 func_00048E5C(Obj48D60 *self, s32 *err) {
+    if (self->f4 == 0) {
+        *err = -1;
+        return 0;
+    }
+    if (self->f8 != 0xFF) {
+        *err = 0x1000;
+        return 0;
+    }
+    if (func_0004D008(self->f4) - 0x80 < 0) {
+        *err = 0x1006;
+        return 0;
+    }
+    void *p = func_0004D020(self->f4, func_0004D008(self->f4) - 0x80, 3, 0, err);
+    if (p == 0) {
+        if (*err == 0x1007) {
+            *err = 0x1000;
+            self->f8 = 0;
+            return 1;
+        }
+        return 0;
+    }
+    if (sce_paf_private_memcmp(p, D_0005FDE0, 3) != 0) {
+        self->f8 = 0;
+    } else {
+        self->f8 = 1;
+    }
+    *err = 0x1000;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00048A6C", func_00048D60);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00048A6C", func_00048E5C);
+#endif
 
 Class_0005FE00::Class_0005FE00() : unk4(0), unk8(0) {
 }
