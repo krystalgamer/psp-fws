@@ -1,4 +1,5 @@
 /* cflags: -O2 -fno-reorder-blocks -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -18,7 +19,40 @@ s32 func_00016DC8(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00016DC8", func_00016E18);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00016DC8", func_00016FB8);
+struct Node16FB8 {
+    Node16FB8 *prev;
+    Node16FB8 *next;
+    s32 val;
+};
+struct Iter16FB8 {
+    Node16FB8 *p;
+    Iter16FB8() : p(0) {}
+    Iter16FB8(Node16FB8 *x) : p(x) {}
+    ~Iter16FB8() {}
+    bool operator!=(const Iter16FB8 &o) const { return p != o.p; }
+    s32 &operator*() { return p->val; }
+    Iter16FB8 &operator++() { p = p->next; return *this; }
+};
+struct List16FB8 {
+    Node16FB8 *head;
+    Iter16FB8 begin() { return Iter16FB8(head->next); }
+    Iter16FB8 end() { return Iter16FB8(head); }
+};
+
+extern "C" s32 func_00016FB8(List16FB8 *self, u8 arg1) {
+    s32 ret = 0;
+    Iter16FB8 it = self->begin();
+    while (it != self->end()) {
+        ret = func_000171A8((s32) self, *it, arg1);
+        if (ret == 0) {
+            break;
+        }
+        ++it;
+    }
+    Iter16FB8 copy(it);
+    func_000174E0((s32) self, (s32) &copy);
+    return ret;
+}
 
 extern "C" s32 func_00017058(s32 arg0, void **arg1) {
     s32 r = 0;

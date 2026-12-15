@@ -1,10 +1,52 @@
 /* cflags: -O2 -fno-reorder-blocks */
+/* cflags[100]: -O2 */
 /* lang: c++ */
 #include "common.h"
 #include "music_plugin_decls.h"
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" s32 func_0004B57C(u8 arg0, u16 arg1, s32 *out) {
+    u32 r = func_0004B098(arg1);
+    if ((u8) (r - 2) < 2) {
+        switch (arg0) {
+        case 0:
+            *out = 0;
+            break;
+        case 1:
+            *out = 1;
+            break;
+        default:
+            *out = 0xFF;
+            break;
+        }
+        return 1;
+    } else if (r == 4) {
+        switch (arg0) {
+        case 0:
+            *out = 0;
+            break;
+        case 1:
+            *out = 1;
+            break;
+        case 2:
+            *out = 2;
+            break;
+        case 3:
+            *out = 3;
+            break;
+        default:
+            *out = 0xFF;
+            break;
+        }
+        return 1;
+    }
+    *out = 0xFF;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004B57C);
+#endif
 
 s32 func_0004B640(s32 arg0, s32 *arg1) {
     *arg1 = arg0 & 0xFF;
