@@ -2458,7 +2458,45 @@ s32 _freeSysMemory(SceSysmemMemoryPartition *part, void *addr) {
 INCLUDE_ASM("nonmatchings/sysmem", _freeSysMemory);
 #endif
 
+#if FW_VERSION == 100
+void func_00003BC4(SceSysmemMemoryPartition *part) {
+    SceSysmemCtlBlk *ctl;
+    SceSysmemCtlBlk *cur;
+
+    part->unk18++;
+    ctl = part->firstCtlBlk;
+    while ((cur = ctl->next) != NULL) {
+        ctl = cur;
+    }
+    if ((s32)ctl->segs[16].size > 0) {
+        SceSysmemCtlBlk *newCtl = func_000031E4(MpidToCB(1), 0, 0x100, 0);
+        ctl->next = newCtl;
+        if (newCtl != NULL) {
+            u32 i;
+            ctl->segs[19].next = &newCtl->segs[0];
+            ctl = newCtl;
+            ctl->next = NULL;
+            for (i = 0; i < 20; i++) {
+                ctl->segs[i].next = &ctl->segs[i + 1];
+                ctl->segs[i].word4 = 0;
+                ctl->segs[i].word8 = 0;
+            }
+            ctl->segs[19].next = NULL;
+        }
+    }
+    ctl = part->firstCtlBlk;
+    while ((cur = ctl->next) != NULL && ctl->next->next != NULL) {
+        ctl = ctl->next;
+    }
+    if (cur != NULL && ctl->segs[16].size == 0) {
+        ctl->segs[19].next = NULL;
+        ctl->next = NULL;
+        _freeSysMemory(MpidToCB(1), cur);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem", func_00003BC4);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 350
