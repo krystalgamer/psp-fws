@@ -66,7 +66,38 @@ extern "C" s32 func_00026A6C(s32 arg0, s32 val) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00026998", func_00026B20);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00026998", func_00026CC4);
+extern "C" s32 func_00020400(s32 *);
+extern "C" void *func_0002703C(u32);
+extern "C" s32 func_00026CC4(u32 mask, u32 *outMask, void **outMsg) {
+    s32 tid;
+    void *mbx;
+    u32 pat;
+    MusicRpcMsg *msg;
+    if (func_00020400(&tid) != 0) {
+        func_00024D58(D_0005D81C, 0x167, "ms_au_prcv_msg", "A_MSG13");
+    }
+    u32 bit = func_00026F98(tid, &mbx);
+    s32 ret = func_0002067C((s32 *)&pat, D_000617F0, mask, 1);
+    pat &= mask;
+    if (ret != 0 && ret != (s32)0x800201A8) {
+        func_00024D58(D_0005D81C, 0x172, "ms_au_prcv_msg", "A_MSG14");
+    }
+    if (ret == 0) {
+        if (pat & bit) {
+            ret = func_00020CF8(&msg, (s32)mbx);
+            *outMsg = msg;
+            if (ret == (s32)0x800201A8) {
+                func_00020528(D_000617F0, ~bit);
+            }
+        } else {
+            *outMsg = func_0002703C(pat);
+        }
+    } else {
+        *outMsg = 0;
+    }
+    *outMask = pat & mask;
+    return ret;
+}
 
 void func_00026E30(s32 *arg0) {
     MusicEvfStatus st;
@@ -74,5 +105,26 @@ void func_00026E30(s32 *arg0) {
     *arg0 = st.pattern;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00026998", func_00026E68);
+extern "C" s32 func_00026E68(void) {
+    s32 tid;
+    void *mbx;
+    MusicRpcMsg *msg;
+    if (func_00020400(&tid) != 0) {
+        func_00024D58(D_0005D81C, 0x1BA, "ms_au_msg_init", "A_MSG18");
+    }
+    u32 bit = func_00026F98(tid, &mbx);
+    func_00020528(D_000617F0, ~bit);
+    s32 r = func_00020CF8(&msg, (s32)mbx);
+    while (r != (s32)0x800201A8) {
+        if (r != 0) {
+            func_00024D58(D_0005D81C, 0x1C8, "ms_au_msg_init", "A_MSG19");
+            break;
+        }
+        if (func_0002A6A8((s32)msg, (M2C_UNK *)D_0005D81C, 0x1CC) != 0) {
+            func_00024D58(D_0005D81C, 0x1CD, "ms_au_msg_init", "A_MSG20");
+        }
+        r = func_00020CF8(&msg, (s32)mbx);
+    }
+    return 0;
+}
 #endif
