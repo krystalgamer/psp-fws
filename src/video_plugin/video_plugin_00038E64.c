@@ -240,7 +240,33 @@ void func_0003A01C(s32 arg0) {
     D_000463A4 = arg0;
 }
 
+#if FW_VERSION == 100
+struct Obj3A028 {
+    u8 pad0[0x128];
+    s32 a128[9];
+    s32 a14C[8];
+    s32 a16C[32];
+    u8 pad1EC[0x280];
+    s32 a46C[9];
+    s32 a490[8];
+    s32 a4B0[32];
+    u8 pad530[0x234];
+    u8 b764;
+};
+extern "C" void func_0003A028(s32 a0) {
+    Obj3A028 *self = (Obj3A028 *)a0;
+    for (u32 i = 0; i < 9; i++) { if (self->a128[i] == 0) break; }
+    for (u32 i = 0; i < 8; i++) { if (self->a14C[i] == 0) break; }
+    for (u32 i = 0; i < 32; i++) { if (self->a16C[i] == 0) break; }
+    if (self->b764 != 0) {
+        for (u32 i = 0; i < 9; i++) { if (self->a46C[i] == 0) break; }
+        for (u32 i = 0; i < 8; i++) { if (self->a490[i] == 0) break; }
+        for (u32 i = 0; i < 32; i++) { if (self->a4B0[i] == 0) break; }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003A028);
+#endif
 
 INCLUDE_RODATA("nonmatchings/video_plugin_00038E64", D_00044F58);
 
