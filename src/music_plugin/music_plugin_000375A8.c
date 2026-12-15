@@ -1,3 +1,4 @@
+/* cflags[100]: -O2 -ffunction-sections */
 /* cflags: -O2 -fno-reorder-blocks -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -119,9 +120,55 @@ s32 func_00037BE8(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_000375A8", func_00037C10);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000375A8", func_00037D0C);
+extern "C" s32 func_00039008(s32);
+extern "C" s32 func_000398E8(s32, s32, s32, s32);
+extern "C" s32 func_0003993C(s32, s32, s32, s32, s32, s32);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000375A8", func_00037DF8);
+extern "C" s32 func_00037D0C(MusicCmd *arg0, s32 arg1, s32 *arg2, s32 arg3) {
+    *arg2 = 0;
+    s32 speed = arg0->unk18;
+    s32 r;
+    if (((u32)(speed + 15) >= 31) | (speed == 0)) {
+        r = 0x5001;
+    } else if (func_000398E8(D_00063070.unk18, speed, D_00063070.unk24, D_00063070.unk28) == 1) {
+        r = M2C_FIELD(D_0006306C, s32 (**)(), 8)();
+        D_00063070.unk18 = speed;
+        D_00063070.unk24 = -1;
+        D_00063070.unk28 = -1;
+        *(s32 *)((char *)&D_00063070 + 0x58) = 1;
+        *arg2 = 1;
+    } else {
+        r = func_00039008(speed);
+        if (r == 0) {
+            *(s32 *)((char *)&D_00063070 + 0x58) = 1;
+        }
+    }
+    func_00038F5C(arg3, r);
+    return 0;
+}
+
+extern "C" s32 func_00037DF8(MusicCmd *arg0, s32 arg1, s32 *arg2, s32 arg3) {
+    *arg2 = 0;
+    s32 speed = arg0->unk18;
+    s32 r;
+    if (((u32)(speed + 15) >= 31) | (speed == 0)) {
+        r = 0x5001;
+    } else if (func_0003993C(D_00063070.unk18, speed, D_00063070.unk24, D_00063070.unk28, D_00063070.unkC, D_00063070.unk10) == 1) {
+        r = M2C_FIELD(D_0006306C, s32 (**)(), 8)();
+        D_00063070.unk18 = speed;
+        D_00063070.unk24 = -1;
+        D_00063070.unk28 = -1;
+        *(s32 *)((char *)&D_00063070 + 0x58) = 1;
+        *arg2 = 1;
+    } else {
+        r = func_00039008(speed);
+        if (r == 0) {
+            *(s32 *)((char *)&D_00063070 + 0x58) = 1;
+        }
+    }
+    func_00038F5C(arg3, r);
+    return 0;
+}
 
 s32 func_00037EEC(void *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     *arg2 = 0;
