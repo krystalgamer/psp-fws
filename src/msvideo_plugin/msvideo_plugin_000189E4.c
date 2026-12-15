@@ -364,7 +364,44 @@ int func_00019970(int a) {
     return r;
 }
 
+#if FW_VERSION == 100
+struct Info199A0 {
+    u32 w0;
+    u32 fourcc;
+    u32 profile;
+    u32 wC;
+    u32 w10;
+    u32 w14;
+    u32 w18;
+    u32 fps;
+    u32 res;
+    u32 pad[3];
+};
+extern "C" s32 func_000199A0(s32 ctx) {
+    Info199A0 info;
+    s32 ret = -1;
+    if (((s32 (*)(s32, s32, Info199A0 *))func_0002CA94)(ctx, 1, &info) == 0) {
+        u32 prof = info.profile;
+        u32 p = prof & 0xFF;
+        ret = 1;
+        if (((info.fourcc == 0x6D703476) & (((prof >> 8) & 0xFF) == 1))
+            && (p < 4 || (p >= 0xF0 && p <= 0xF3))
+            && (info.wC & ~6) == 0
+            && info.w10 <= 0x302
+            && info.fps <= 0x1E0000
+            && (info.res == 0x00A00070 || info.res == 0x014000F0)) {
+            if (((s32 (*)(s32, s32, Info199A0 *))func_0002CA94)(ctx, 2, &info) == 0x2002) {
+                ret = 0;
+            } else {
+                ret = -1;
+            }
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000199A0);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00019AAC);
 
