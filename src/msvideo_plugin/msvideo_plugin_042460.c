@@ -799,7 +799,51 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00047B54);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00047EC4);
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION == 100
+struct Sub48394 {
+    u32 size;
+    u32 type;
+    void *data;
+};
+struct Box48394 {
+    u32 w0;
+    u32 w4;
+    u8 pad8[0x20];
+    Sub48394 *slots[3];
+};
+extern "C" s32 func_0003A1CC(s32, s32);
+
+extern "C" s32 func_00048394(Box48394 *self, u32 type, u32 size, u32 a3, s32 *stream) {
+    func_0004912C(self->w4, 4, stream);
+    u32 idx = 0xFFFF;
+    for (u32 i = 0; i < 3; i++) {
+        if (self->slots[i] == NULL) {
+            idx = i;
+            i = 3;
+        }
+    }
+    if (idx == 0xFFFF) {
+        func_0004912C(type, 2, stream);
+        func_0003A1CC(*stream, a3);
+    }
+    self->slots[idx] = (Sub48394 *)func_00041908(0xC);
+    if (self->slots[idx] == NULL) {
+        func_0004912C(type, 0x40000000, stream);
+        return 0x5001;
+    }
+    self->slots[idx]->size = size;
+    self->slots[idx]->type = type;
+    if (size != 8) {
+        self->slots[idx]->data = (void *)func_00041908(size - 8);
+        if (self->slots[idx]->data == NULL) {
+            func_0004912C(type, 0x40000000, stream);
+            return 0x5001;
+        }
+        func_00059210((s32)self->slots[idx]->data, size - 8, stream);
+    }
+    return 0;
+}
+#elif FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00048394);
 #endif
 
@@ -1217,7 +1261,68 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_000498A4);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00049F08);
 
+#if FW_VERSION == 100
+struct Sub4A140_B { u32 w0, w4, w8, m0C; };
+struct Sub4A140 {
+    u32 m00;
+    u8 pad04[0x10];
+    u32 m14;
+    u32 pad18;
+    u32 m1C;
+    u32 m20;
+    u8 pad24[0xC];
+    Sub4A140_B *m30;
+};
+struct Obj4A140 {
+    u8 pad0[0xA0];
+    u32 mA0;
+    u8 padA4[0x64];
+    Sub4A140 *m108;
+};
+extern "C" s32 func_0004B068(...);
+
+extern "C" s32 func_0004A140(s32 arg0) {
+    Obj4A140 *self = (Obj4A140 *)arg0;
+    if (self == NULL || self->m108 == NULL) {
+        return 7;
+    }
+    Sub4A140 *sub = self->m108;
+    u32 diff = sub->m30->m0C - sub->m20;
+    u32 count = 1;
+    if (diff == 0) {
+        u32 sp0, sp4;
+        if (sub->m14 == sub->m00 + self->mA0) {
+            count = sub->m20;
+        } else {
+            func_0004B068(self, sub->m14, &sp0, &sp4);
+            count = 0;
+            for (u32 i = 0; i < self->m108->m20; i++) {
+                func_0005CFDC(self->m108->m1C, i, 0, (s32)&sp4);
+                if (sp4 >= sp0) {
+                    count = i;
+                    break;
+                }
+            }
+        }
+        count += diff;
+        if (count >= 2) {
+            count = 1;
+        }
+        if (count == 0) {
+            return 0x5011;
+        }
+    }
+    for (u32 i = 0; i < count; i++) {
+        s32 r = func_0003BB74((s32)self);
+        if (r != 0) {
+            return r;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004A140);
+#endif
 #endif
 
 #if FW_VERSION < 201
