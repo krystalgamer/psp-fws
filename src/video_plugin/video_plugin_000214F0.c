@@ -3097,11 +3097,76 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025F54);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000230C8);
+struct Pair230C8 { u32 a; u32 b; };
+struct Ch230C8 {
+    u8 pad0[0xC];
+    u8 subC[0x24];
+    u8 sub30[0x10];
+};
+struct Obj230C8 {
+    s32 w0, w4, w8;
+    long idx;
+    u8 pad10[8];
+    Ch230C8 ch[1];
+};
+extern "C" s32 func_000230C8(void *a0, u32 target, void *a2) {
+    Obj230C8 *self = (Obj230C8 *)a0;
+    Pair230C8 *out = (Pair230C8 *)a2;
+    func_00025518((s32)self->ch[self->idx].sub30, 0, out);
+    if (out->b < target) {
+        bool found = false;
+        for (s32 i = 1; i < func_000254FC((s32)self->ch[self->idx].sub30); i++) {
+            Pair230C8 tmp;
+            func_00025518((s32)self->ch[self->idx].sub30, i, &tmp);
+            if (target < tmp.b) {
+                found = true;
+                break;
+            }
+            *out = tmp;
+        }
+        if (!found) {
+            out->b = func_00025CD4((s32)self->ch[self->idx].subC);
+            out->a = func_00025CB8((s32)self->ch[self->idx].subC);
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+struct Obj231D0 {
+    s32 w0;
+    s32 err;
+    s32 w8;
+    s32 idx;
+    u8 pad10[8];
+    u8 ch[1][0x40];
+};
+extern "C" s32 func_000231D0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+    Obj231D0 *self = (Obj231D0 *)a0;
+    u8 buf[0x30];
+    s32 id = a3;
+    s32 type;
+    func_00025670(buf);
+    s32 ret = func_000261F8((s32)&self->ch[self->idx], buf, a1);
+    self->err = ret;
+    if (ret != 0) return ret;
+    ret = func_0002EBD0(&id, &type);
+    self->err = ret;
+    if (ret != 0) return ret;
+    ret = func_000257E4((s32)buf, id);
+    self->err = ret;
+    if (ret != 0) return ret;
+    if (__builtin_expect(type == 0x1B, 0)) {
+        return func_000230C8(self, a2, (void *)a4);
+    }
+    self->err = 6;
+    return 6;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000231D0);
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -4243,7 +4308,54 @@ s32 func_00025788(s32 a0, s32 a1, s32 a2) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025788);
 #endif
 
+#if FW_VERSION == 100
+struct A25B;
+struct O268E8;
+extern "C" s32 func_00025B74(A25B *, s32, s32 *);
+extern "C" s32 func_000268E8(O268E8 *, s32, s32);
+extern "C" s32 func_00026810(s32 *, s32, s32);
+extern "C" s32 func_00026A04(s32 *, s32, s32);
+struct A25;
+extern "C" void **func_00025C24(A25 *, s32);
+struct Obj257E4 {
+    s32 w0, w4, w8;
+    s32 subC[2];
+    s32 sub14[2];
+    s32 sub1C[2];
+    s32 sub24[2];
+};
+extern "C" s32 func_000257E4(s32 a0, s32 a1) {
+    Obj257E4 *self = (Obj257E4 *)a0;
+    s32 id = a1;
+    s32 type;
+    s32 p;
+    if (self->w8 == 0) return 0xB;
+    s32 ret = func_0002EBD0(&id, &type);
+    if (ret != 0) return ret;
+    ret = func_00025B74((A25B *)self, id, &p);
+    if (ret != 0) return ret;
+    switch (type) {
+    case 0x10:
+    case 0xA0:
+        func_000268E8((O268E8 *)self->sub14, id, p);
+        return 0;
+    case 0x1B: {
+        func_00026810(self->subC, id, p);
+        void **x = func_00025C24((A25 *)self, id);
+        if (x == 0) return 0xA;
+        func_000254C4(self->sub24, (s32)x);
+        return 0;
+    }
+    case 0xB1:
+        func_00026A04(self->sub1C, id, p);
+        return 0;
+    default:
+        return 6;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000257E4);
+#endif
 #endif
 
 #if FW_VERSION < 201
