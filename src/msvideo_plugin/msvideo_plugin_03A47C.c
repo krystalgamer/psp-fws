@@ -267,7 +267,55 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003A7B0);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+struct P0_3AC0C {
+    u8 pad0[0xF8];
+    void *pF8;
+};
+struct P4_3AC0C {
+    s32 w0;
+    u32 w4;
+    u8 pad8[0xC];
+    s32 w14;
+};
+struct S_3AC0C {
+    P0_3AC0C *p0;
+    P4_3AC0C *p4;
+};
+extern "C" void func_0002BB0C(void *);
+
+extern "C" s32 func_0003AC0C(s32 arg0_raw, s32 arg1_raw) {
+    S_3AC0C *arg0 = (S_3AC0C *) arg0_raw;
+    u32 *arg1 = (u32 *) arg1_raw;
+    if (arg0->p4->w14 == 0) {
+        return 2;
+    }
+    if (arg0->p0 != 0) {
+        func_0002BB0C(arg0);
+    }
+    arg0->p0 = (P0_3AC0C *) func_00041908(0x100);
+    if (arg0->p0 == 0) {
+        return 1;
+    }
+    arg0->p0->pF8 = arg0;
+    func_00041C80((s32) arg0->p0, 3, arg0->p4);
+    *arg1 = arg0->p4->w4;
+    if (*arg1 & 0xE0000000) {
+        func_0002BB0C(arg0);
+        arg0 = 0;
+        if ((s32) *arg1 < 0) return 2;
+        if (*arg1 & 0x40000000) return 1;
+        if (*arg1 & 0x20000000) return 0x2001;
+    }
+    if (*arg1 & 0xB) {
+        func_0002BB0C(arg0);
+        return 0x2003;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003AC0C);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003AD1C);
 #endif

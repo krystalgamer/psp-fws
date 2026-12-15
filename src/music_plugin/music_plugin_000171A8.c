@@ -25,8 +25,6 @@ s32 func_000172D0(u8 *arg0, s32 arg1) {
     return out[0] != 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000171A8", func_00017304);
-
 struct Node1744C {
     Node1744C *prev;
     Node1744C *next;
@@ -38,7 +36,9 @@ struct Iter1744C {
     Iter1744C(Node1744C *x) : p(x) {}
     ~Iter1744C() {}
     bool operator==(const Iter1744C &o) const { return p == o.p; }
+    bool operator!=(const Iter1744C &o) const { return p != o.p; }
     s32 &operator*() { return p->val; }
+    Iter1744C &operator++() { p = p->next; return *this; }
     Iter1744C operator--(int) { Iter1744C tmp(*this); p = p->prev; return tmp; }
 };
 struct List1744C {
@@ -46,6 +46,40 @@ struct List1744C {
     Iter1744C begin() { return Iter1744C(head->next); }
     Iter1744C end() { return Iter1744C(head); }
 };
+struct S_174E0 {
+    Node1744C *head;
+    u8 pad4[0x8];
+    u8 mapC[0x828];
+    s32 w834;
+    s32 w838;
+    Iter1744C begin() { return Iter1744C(head->next); }
+    Iter1744C end() { return Iter1744C(head); }
+};
+
+extern "C" s32 func_00017304(S_174E0 *self, s32 limit, u8 flag) {
+    s32 total = 0;
+    Iter1744C it = self->begin();
+    while (it != self->end()) {
+        if (flag != 0) {
+            if (*(s32 *) (func_000183F0(self->mapC, &(*it)) + 0x20) > 0) {
+                total += *(s32 *) (func_000183F0(self->mapC, &(*it)) + 0x20);
+                *(s32 *) (func_000183F0(self->mapC, &(*it)) + 0x20) = 0;
+                *(paf::SurfaceRCPtr<paf::Surface> *) (func_000183F0(self->mapC, &(*it)) + 0x28) = (paf::Surface *) 0;
+            }
+        } else {
+            if (*(s32 *) (func_000183F0(self->mapC, &(*it)) + 0x1C) > 0) {
+                total += *(s32 *) (func_000183F0(self->mapC, &(*it)) + 0x1C);
+                *(s32 *) (func_000183F0(self->mapC, &(*it)) + 0x1C) = 0;
+                *(paf::SurfaceRCPtr<paf::Surface> *) (func_000183F0(self->mapC, &(*it)) + 0x24) = (paf::Surface *) 0;
+            }
+        }
+        if (total >= limit) {
+            break;
+        }
+        ++it;
+    }
+    return total;
+}
 
 extern "C" s32 func_0001744C(s32 ret_raw, s32 self_raw, s32 key) {
     Iter1744C *ret = (Iter1744C *) ret_raw;
@@ -70,14 +104,6 @@ extern "C" s32 func_0001744C(s32 ret_raw, s32 self_raw, s32 key) {
     *ret = it;
     return ret_raw;
 }
-
-struct S_174E0 {
-    Node1744C *head;
-    u8 pad4[0x8];
-    u8 mapC[0x828];
-    s32 w834;
-    s32 w838;
-};
 
 extern "C" s32 func_000174E0(s32 self_raw, s32 it_raw) {
     S_174E0 *self = (S_174E0 *) self_raw;
