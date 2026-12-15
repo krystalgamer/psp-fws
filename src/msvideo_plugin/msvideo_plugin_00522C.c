@@ -4221,12 +4221,64 @@ Class_00062640::Class_00062640(s32 arg1, s32 arg2, s32 arg3, s32 arg4) : unk4(ar
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000BFE8);
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION == 100
+struct V_F280;
+struct It_F280 {
+    void **p;
+    It_F280(void **q) : p(q) {}
+    It_F280(const It_F280 &o) : p(o.p) {}
+    int operator-(const It_F280 &o) const { return p - o.p; }
+    It_F280 operator+(int n) const { return It_F280(p + n); }
+};
+extern "C" It_F280 func_0000F280(V_F280 *, const It_F280 &, const It_F280 &);
+struct Iter62640 {
+    s32 *ptr;
+    Iter62640() : ptr(0) {}
+    Iter62640(s32 *p) : ptr(p) {}
+    ~Iter62640() {}
+    Iter62640 operator++(int) { Iter62640 t = *this; ptr++; return t; }
+    Iter62640 operator+(s32 n) const { Iter62640 a(*this); a.ptr += n; return Iter62640(a.ptr); }
+    bool operator!=(const Iter62640 &o) const { return ptr != o.ptr; }
+    s32 operator*() const { return *ptr; }
+};
+typedef Iter62640 (*Erase2Fn62640)(void *, Iter62640, Iter62640);
+struct PArrErase62640 : PArr_0000F20C {
+    s32 pad;
+    Iter62640 begin() { return Iter62640(data); }
+    Iter62640 end() { return Iter62640(data + count); }
+    Iter62640 erase(Iter62640 pos) {
+        return ((Erase2Fn62640) func_0000F280)(this, pos, pos + 1);
+    }
+};
+
+Class_00062640::~Class_00062640() {
+    Iter62640 it;
+    if (D_000663F0 != 0) {
+        s32 idx;
+        if (unk18 != 0 && unk1C >= 0 && unk1C < D_000663F4) {
+            idx = unk1C + 1;
+        } else {
+            idx = 0;
+        }
+        for (it = ((PArrErase62640 *)D_000663F0)[idx].begin();
+             it != ((PArrErase62640 *)D_000663F0)[idx].end();
+             it++) {
+            if (*it == (s32)this) {
+                ((PArrErase62640 *)D_000663F0)[idx].erase(it);
+                break;
+            }
+        }
+    }
+}
+#elif FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", _ZN14Class_00062640D2Ev);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", _ZN14Class_00062640D1Ev);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", _ZN14Class_00062640D0Ev);
+#endif
+
+#if FW_VERSION < 280
 
 #if FW_VERSION == 100
 struct PageItemEFE4 {
@@ -4410,9 +4462,6 @@ void PArr_0000F20C::PushBack(const s32 &v) {
 
 #if FW_VERSION == 100
 struct V_F280 { void **d; int n; int cap; };
-struct It_F280 { void **p; It_F280(void **q) : p(q) {} It_F280(const It_F280 &o) : p(o.p) {}
-    int operator-(const It_F280 &o) const { return p - o.p; }
-    It_F280 operator+(int n) const { return It_F280(p + n); } };
 extern "C" void func_0000F36C(V_F280 *, int);
 extern "C" It_F280 func_0000F280(V_F280 *a, const It_F280 &first, const It_F280 &last);
 
