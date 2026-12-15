@@ -67,7 +67,37 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00018EF0);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001E474);
 
+#if FW_VERSION == 100
+struct Item_19250 { s32 a, b, f8; };
+struct S_19250 {
+    u8 pad0[0xC];
+    Item_19250 *arr;
+    s32 count;
+    u8 pad14[8];
+    s32 f1C;
+    inline Item_19250 &at(s32 i) { return arr[i]; }
+};
+extern char D_0004DFCC[0x400];
+extern "C" s32 func_000413A8(s32, s32, char *, s32);
+struct Alloc_19250 { ~Alloc_19250() {} };
+struct VStrR_19250 {
+    char *buf;
+    s32 len;
+    VStrR_19250(const char *s, const Alloc_19250 & = Alloc_19250()) : buf(&PRX_ZERO), len(0) {
+        ((VStr *) this)->Assign(s);
+    }
+    VStrR_19250(const VStrR_19250 &o) : buf(o.buf), len(o.len) {}
+};
+extern "C" VStrR_19250 func_00019250(S_19250 *self, s32 idx) {
+    if (idx >= 0 && idx < self->count) {
+        func_000413A8(self->f1C, self->at(idx).f8, D_0004DFCC, 0x400);
+        return VStrR_19250(D_0004DFCC);
+    }
+    return VStrR_19250(0);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00019250);
+#endif
 
 #if FW_VERSION == 100
 struct Ent192F4 { s32 a, b, c; };
