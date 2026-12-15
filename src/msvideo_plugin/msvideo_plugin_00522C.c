@@ -3889,7 +3889,59 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", _ZN14Class_00062640D0Ev);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000EF10);
 
+#if FW_VERSION == 100
+struct PageItemEFE4 {
+    u8 pad0[0x10];
+    u8 unk10;
+    u8 pad11[3];
+    u8 *unk14;
+    u8 pad18[4];
+    s32 layer;
+    u8 IsVisible() {
+        if (!unk10) return 0;
+        return unk14 ? unk14[0x1FE] : unk10;
+    }
+};
+struct VecIterEFE4 {
+    PageItemEFE4 **p;
+    VecIterEFE4() : p(0) {}
+    VecIterEFE4(PageItemEFE4 **x) : p(x) {}
+    ~VecIterEFE4() {}
+    bool operator!=(const VecIterEFE4 &o) const { return p != o.p; }
+    PageItemEFE4 *&operator*() { return *p; }
+    VecIterEFE4 operator++(int) { VecIterEFE4 tmp(*this); p++; return tmp; }
+};
+struct LayerVecEFE4 {
+    PageItemEFE4 **data;
+    s32 count;
+    s32 cap;
+    s32 unkC;
+    VecIterEFE4 begin() { return VecIterEFE4(data); }
+    VecIterEFE4 end() { return VecIterEFE4(data + count); }
+};
+struct MgrEFE4 {
+    u8 pad0[0x10];
+    LayerVecEFE4 layers[1];
+};
+
+extern "C" PageItemEFE4 *func_0000EFE4(PageItemEFE4 *self) {
+    s32 layer = self->layer;
+    VecIterEFE4 it;
+    PageItemEFE4 *found = 0;
+    while (layer >= 0 && found == 0) {
+        for (it = ((MgrEFE4 *) D_000663F0)->layers[layer].begin(); it != ((MgrEFE4 *) D_000663F0)->layers[layer].end(); it++) {
+            if (*it != 0 && *it != self && (*it)->IsVisible()) {
+                found = *it;
+                break;
+            }
+        }
+        layer--;
+    }
+    return found;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000EFE4);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000F0A4);
 #endif
