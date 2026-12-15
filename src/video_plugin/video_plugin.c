@@ -835,7 +835,59 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000156C);
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+extern "C" s32 func_0000D48C(s32);
+struct Obj1814 {
+    u8 pad0[0x20];
+    s32 p20;
+    u8 pad24[0xC];
+    s32 p30;
+    bool b34;
+    bool b35;
+    bool b36;
+    bool b37;
+    bool b38;
+};
+struct Ev1814 { u8 pad0[8]; u8 b8; };
+extern "C" void func_00001814(s32 arg0, void *ev_arg) {
+    Ev1814 *ev = (Ev1814 *)ev_arg;
+    Obj1814 *p = (Obj1814 *)D_00045A48;
+    if (p == 0 || p->p20 == 0) return;
+    if (p->p30 != 0 && ((s32 (*)(s32))func_00010F58)(p->p30) != 0) return;
+    u8 cmd = ev->b8;
+    s32 p20 = ((Obj1814 *)D_00045A48)->p20;
+    if (cmd == 3) {
+        ((Obj1814 *)D_00045A48)->b35 = false;
+        if (func_0000D48C(p20) == 0) {
+            s32 st = func_0000E84C(p20);
+            if ((st == 2 || st == 3) && ((Obj1814 *)D_00045A48)->b37) {
+                func_0000DFF0((void *)p20);
+            }
+            func_0000D4C8(p20);
+        }
+        ((Obj1814 *)D_00045A48)->b37 = false;
+    } else if (cmd == 4) {
+        ((Obj1814 *)D_00045A48)->b34 = false;
+        if (func_0000D48C(p20) == 0) {
+            s32 st = func_0000E84C(p20);
+            if (st == 4) {
+                if (((Obj1814 *)D_00045A48)->b36) {
+                    func_0000D56C((void *)p20);
+                }
+            } else if (st == 5) {
+                if (((Obj1814 *)D_00045A48)->b38) {
+                    func_0000D6FC(p20);
+                }
+            }
+            func_0000D4C8(p20);
+        }
+        ((Obj1814 *)D_00045A48)->b36 = false;
+        ((Obj1814 *)D_00045A48)->b38 = false;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00001814);
+#endif
 
 void func_00001984(s32 arg0, void *arg1) {
     s32 temp_s1;
@@ -1074,7 +1126,70 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00001D34);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+extern "C" void func_00011418(void);
+extern "C" void func_000114F0(void);
+extern "C" s32 func_0001729C(void *);
+struct PhW1D88 {
+    u8 pad0[0x1FE];
+    bool vis;
+    bool dirty;
+    void SetVis(bool v) {
+        vis = v;
+        dirty = v;
+        ((paf::PhWidget *)this)->UpdateCameras();
+    }
+};
+class Obj1D88 {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual void v3(); virtual void v4(); virtual void v5();
+    paf::View *view;
+    s32 w8;
+    void *page;
+    bool b10;
+    u8 pad11[3];
+    PhW1D88 *w14;
+    bool b18;
+    u8 pad19[0xF];
+    PhW1D88 *w28;
+};
+extern "C" void func_00001D88(void *arg0, s32 flag_arg) {
+    Obj1D88 *p = (Obj1D88 *)arg0;
+    u8 flag = flag_arg;
+    if (flag != 0) {
+        if (p->b10 && p->w14 != 0) {
+            p->w14->SetVis(false);
+            if (p->b18 && func_000171C8((s32)p) == 0) {
+                Obj1D88 *q = (Obj1D88 *)func_0001729C(p);
+                if (q != 0 && func_000171C8((s32)q) == 0) {
+                    q->v5();
+                    if (q->view != 0 && q->page != 0) {
+                        q->view->PageActivate(q->page);
+                    }
+                }
+            }
+        }
+        func_00011418();
+    } else {
+        if (p->b10 && p->w14 != 0) {
+            p->w14->SetVis(true);
+            if (p->b18 && func_000171C8((s32)p) == 0) {
+                p->v5();
+                if (p->view != 0 && p->page != 0) {
+                    p->view->PageActivate(p->page);
+                }
+            }
+        }
+        func_000114F0();
+    }
+    if (p->w28 != 0) {
+        p->w28->SetVis(false);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00001D88);
+#endif
 #endif
 
 #if FW_VERSION == 100

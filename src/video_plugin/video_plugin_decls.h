@@ -2928,7 +2928,11 @@ M2C_UNK func_00001768(M2C_UNK, M2C_UNK);
 void func_0000176C(void);
 void func_000017F4(void);
 void func_0000180C(s32 arg0);
+#if FW_VERSION == 100
+void func_00001814(s32, void *);
+#else
 void func_00001814(void);
+#endif
 s32 func_00001830(s32, s32);
 s32 func_0000185C(s32, s32);
 void func_00001864(void);
