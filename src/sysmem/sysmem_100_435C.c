@@ -1285,9 +1285,153 @@ s32 func_00007AE4(u32 mode, u32 maskA, u32 maskB, volatile u32 *val) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem_100_435C", func_00007B28);
+s32 func_00007B28(u32 phys, u32 endOff, u32 access) {
+    if (phys - 0x1C000000 < 0x1FFFFFF && (phys + endOff) - 0x1C000000 < 0x1FFFFFF) {
+        if (phys - 0x1C000000 <= 0xFFFFF && (phys + endOff) - 0x1C000000 <= 0xFFFFF) {
+            return func_00007AE4(access, 0x1, 0x2, (volatile u32 *)0xBC000030);
+        }
+        if (phys - 0x1C100000 <= 0xFFFFF && (phys + endOff) - 0x1C100000 <= 0xFFFFF) {
+            return func_00007AE4(access, 0x4, 0x8, (volatile u32 *)0xBC000030);
+        }
+        if (phys - 0x1C200000 <= 0xFFFFF && (phys + endOff) - 0x1C200000 <= 0xFFFFF) {
+            return func_00007AE4(access, 0x10, 0x20, (volatile u32 *)0xBC000030);
+        }
+        if (phys - 0x1C300000 <= 0xFFFFF && (phys + endOff) - 0x1C300000 <= 0xFFFFF) {
+            return func_00007AE4(access, 0x40, 0x80, (volatile u32 *)0xBC000030);
+        }
+        if (phys - 0x1C400000 <= 0xFFFFF && (phys + endOff) - 0x1C400000 <= 0xFFFFF) {
+            return func_00007AE4(access, 0x100, 0x200, (volatile u32 *)0xBC000030);
+        }
+        if (phys - 0x1C500000 <= 0xFFFFF && (phys + endOff) - 0x1C500000 <= 0xFFFFF) {
+            return func_00007AE4(access, 0x400, 0x800, (volatile u32 *)0xBC000030);
+        }
+        if (phys - 0x1C600000 <= 0xFFFFF && (phys + endOff) - 0x1C600000 <= 0xFFFFF) {
+            return func_00007AE4(access, 0x1000, 0x2000, (volatile u32 *)0xBC000030);
+        }
+        if (phys - 0x1C800000 <= 0xFFFFF && (phys + endOff) - 0x1C800000 <= 0xFFFFF) {
+            return func_00007AE4(access, 0x10000, 0x20000, (volatile u32 *)0xBC000030);
+        }
+        if (phys - 0x1C900000 <= 0xFFFFF && (phys + endOff) - 0x1C900000 <= 0xFFFFF) {
+            return func_00007AE4(access, 0x40000, 0x80000, (volatile u32 *)0xBC000030);
+        }
+        if (phys - 0x1CA00000 <= 0xFFFFF && (phys + endOff) - 0x1CA00000 <= 0xFFFFF) {
+            return func_00007AE4(access, 0x100000, 0x200000, (volatile u32 *)0xBC000030);
+        }
+        if (phys - 0x1D000000 <= 0xFFFFF && (phys + endOff) - 0x1D000000 <= 0xFFFFF) {
+            return func_00007AE4(access, 0x1, 0x2, (volatile u32 *)0xBC000034);
+        }
+        if (phys - 0x1D100000 <= 0xFFFFF && (phys + endOff) - 0x1D100000 <= 0xFFFFF) {
+            return func_00007AE4(access, 0x4, 0x8, (volatile u32 *)0xBC000034);
+        }
+        if (phys - 0x1D200000 <= 0xFFFFF && (phys + endOff) - 0x1D200000 <= 0xFFFFF) {
+            return func_00007AE4(access, 0x10, 0x20, (volatile u32 *)0xBC000034);
+        }
+        if (phys - 0x1D300000 <= 0xFFFFF && (phys + endOff) - 0x1D300000 <= 0xFFFFF) {
+            return func_00007AE4(access, 0x40, 0x80, (volatile u32 *)0xBC000034);
+        }
+        if (phys - 0x1D400000 <= 0xFFFFF && (phys + endOff) - 0x1D400000 <= 0xFFFFF) {
+            return func_00007AE4(access, 0x100, 0x200, (volatile u32 *)0xBC000034);
+        }
+        if (phys - 0x1D500000 <= 0xFFFFF && (phys + endOff) - 0x1D500000 <= 0xFFFFF) {
+            return func_00007AE4(access, 0x400, 0x800, (volatile u32 *)0xBC000034);
+        }
+        if (phys - 0x1D600000 <= 0xFFFFF && (phys + endOff) - 0x1D600000 <= 0xFFFFF) {
+            return func_00007AE4(access, 0x1000, 0x2000, (volatile u32 *)0xBC000034);
+        }
+        if (phys - 0x1D700000 <= 0xFFFFF && (phys + endOff) - 0x1D700000 <= 0xFFFFF) {
+            return func_00007AE4(access, 0x4000, 0x8000, (volatile u32 *)0xBC000034);
+        }
+        if (phys - 0x1D800000 <= 0xFFFFF && (phys + endOff) - 0x1D800000 <= 0xFFFFF) {
+            return func_00007AE4(access, 0x10000, 0x20000, (volatile u32 *)0xBC000034);
+        }
+        if (phys - 0x1DE00000 <= 0xFFFFF && (phys + endOff) - 0x1DE00000 <= 0xFFFFF) {
+            return func_00007AE4(access, 0x10000000, 0x20000000, (volatile u32 *)0xBC000034);
+        }
+        if (phys - 0x1DF00000 <= 0xFFFFF && (phys + endOff) - 0x1DF00000 <= 0xFFFFF) {
+            return func_00007AE4(access, 0x40000000, 0x80000000, (volatile u32 *)0xBC000034);
+        }
+        return -2;
+    }
+    if (phys - 0x1E000000 < 0xFFFFFF && (phys + endOff) - 0x1E000000 < 0xFFFFFF) {
+        if (phys - 0x1E000000 <= 0xFFFF && (phys + endOff) - 0x1E000000 <= 0xFFFF) {
+            return func_00007AE4(access, 0x1, 0x2, (volatile u32 *)0xBC000038);
+        }
+        if (phys - 0x1E040000 <= 0xFFFF && (phys + endOff) - 0x1E040000 <= 0xFFFF) {
+            return func_00007AE4(access, 0x4, 0x8, (volatile u32 *)0xBC000038);
+        }
+        if (phys - 0x1E100000 <= 0xFFFF && (phys + endOff) - 0x1E100000 <= 0xFFFF) {
+            return func_00007AE4(access, 0x100, 0x200, (volatile u32 *)0xBC000038);
+        }
+        if (phys - 0x1E140000 <= 0xFFFF && (phys + endOff) - 0x1E140000 <= 0xFFFF) {
+            return func_00007AE4(access, 0x400, 0x800, (volatile u32 *)0xBC000038);
+        }
+        if (phys - 0x1E200000 <= 0xFFFF && (phys + endOff) - 0x1E200000 <= 0xFFFF) {
+            return func_00007AE4(access, 0x10000, 0x20000, (volatile u32 *)0xBC000038);
+        }
+        if (phys - 0x1E240000 <= 0xFFFF && (phys + endOff) - 0x1E240000 <= 0xFFFF) {
+            return func_00007AE4(access, 0x40000, 0x80000, (volatile u32 *)0xBC000038);
+        }
+        if (phys - 0x1E280000 <= 0xFFFF && (phys + endOff) - 0x1E280000 <= 0xFFFF) {
+            return func_00007AE4(access, 0x100000, 0x200000, (volatile u32 *)0xBC000038);
+        }
+        if (phys - 0x1E300000 <= 0xFFFF && (phys + endOff) - 0x1E300000 <= 0xFFFF) {
+            return func_00007AE4(access, 0x1000000, 0x2000000, (volatile u32 *)0xBC000038);
+        }
+        if (phys - 0x1E340000 <= 0xFFFF && (phys + endOff) - 0x1E340000 <= 0xFFFF) {
+            return func_00007AE4(access, 0x4000000, 0x8000000, (volatile u32 *)0xBC000038);
+        }
+        if (phys - 0x1E400000 <= 0xFFFF && (phys + endOff) - 0x1E400000 <= 0xFFFF) {
+            return func_00007AE4(access, 0x1, 0x2, (volatile u32 *)0xBC00003C);
+        }
+        if (phys - 0x1E440000 <= 0xFFFF && (phys + endOff) - 0x1E440000 <= 0xFFFF) {
+            return func_00007AE4(access, 0x4, 0x8, (volatile u32 *)0xBC00003C);
+        }
+        if (phys - 0x1E480000 <= 0xFFFF && (phys + endOff) - 0x1E480000 <= 0xFFFF) {
+            return func_00007AE4(access, 0x10, 0x20, (volatile u32 *)0xBC00003C);
+        }
+        if (phys - 0x1E4C0000 <= 0xFFFF && (phys + endOff) - 0x1E4C0000 <= 0xFFFF) {
+            return func_00007AE4(access, 0x40, 0x80, (volatile u32 *)0xBC00003C);
+        }
+        if (phys - 0x1E500000 <= 0xFFFF && (phys + endOff) - 0x1E500000 <= 0xFFFF) {
+            return func_00007AE4(access, 0x100, 0x200, (volatile u32 *)0xBC00003C);
+        }
+        if (phys - 0x1E540000 <= 0xFFFF && (phys + endOff) - 0x1E540000 <= 0xFFFF) {
+            return func_00007AE4(access, 0x400, 0x800, (volatile u32 *)0xBC00003C);
+        }
+        if (phys - 0x1E580000 <= 0xFFFF && (phys + endOff) - 0x1E580000 <= 0xFFFF) {
+            return func_00007AE4(access, 0x1000, 0x2000, (volatile u32 *)0xBC00003C);
+        }
+        if (phys - 0x1E5C0000 <= 0xFFFF && (phys + endOff) - 0x1E5C0000 <= 0xFFFF) {
+            return func_00007AE4(access, 0x4000, 0x8000, (volatile u32 *)0xBC00003C);
+        }
+        if (phys - 0x1E600000 <= 0xFFFF && (phys + endOff) - 0x1E600000 <= 0xFFFF) {
+            return func_00007AE4(access, 0x10000, 0x20000, (volatile u32 *)0xBC00003C);
+        }
+        if (phys - 0x1E640000 <= 0xFFFF && (phys + endOff) - 0x1E640000 <= 0xFFFF) {
+            return func_00007AE4(access, 0x40000, 0x80000, (volatile u32 *)0xBC00003C);
+        }
+        if (phys - 0x1E680000 <= 0xFFFF && (phys + endOff) - 0x1E680000 <= 0xFFFF) {
+            return func_00007AE4(access, 0x100000, 0x200000, (volatile u32 *)0xBC00003C);
+        }
+        if (phys - 0x1E6C0000 <= 0xFFFF && (phys + endOff) - 0x1E6C0000 <= 0xFFFF) {
+            return func_00007AE4(access, 0x400000, 0x800000, (volatile u32 *)0xBC00003C);
+        }
+        if (phys - 0x1E700000 <= 0xFFFF && (phys + endOff) - 0x1E700000 <= 0xFFFF) {
+            return func_00007AE4(access, 0x1000000, 0x2000000, (volatile u32 *)0xBC00003C);
+        }
+        if (phys - 0x1E740000 <= 0xFFFF && (phys + endOff) - 0x1E740000 <= 0xFFFF) {
+            return func_00007AE4(access, 0x4000000, 0x8000000, (volatile u32 *)0xBC00003C);
+        }
+        if (phys - 0x1E780000 <= 0xFFFF && (phys + endOff) - 0x1E780000 <= 0xFFFF) {
+            return func_00007AE4(access, 0x10000000, 0x20000000, (volatile u32 *)0xBC00003C);
+        }
+        if (phys - 0x1E7C0000 <= 0xFFFF && (phys + endOff) - 0x1E7C0000 <= 0xFFFF) {
+            return func_00007AE4(access, 0x40000000, 0x80000000, (volatile u32 *)0xBC00003C);
+        }
+    }
+    return -2;
+}
 
-s32 func_00007B28(u32 phys, u32 endOff, u32 arg3);
 
 s32 sceKernelSysmemIsValidAccess(s32 addr_s, s32 size, s32 mode, s32 access) {
     u32 addr = (u32)addr_s;
