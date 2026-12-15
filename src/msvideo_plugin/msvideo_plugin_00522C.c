@@ -3353,7 +3353,45 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000C4B4);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" void _ZN3paf8PhXmList7FocusInEf(paf::PhXmList *, float);
+extern "C" void _ZN3paf8PhWidget8ShowFadeEfbi(paf::PhWidget *, float, bool, s32);
+extern "C" void func_0000BE28(void *, float);
+struct ObjBD10 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10();
+    u8 pad4[0xC];
+    bool m10;
+    s32 m14;
+    bool m18;
+    u8 pad19[0xF];
+    paf::PhXmList *m28;
+};
+
+extern "C" void func_0000BD10(void *a0, float f) {
+    ObjBD10 *self = (ObjBD10 *)a0;
+    if (self->m10) {
+        self->v4();
+        if (self->m18 && func_0000EF10(self) == 0) {
+            self->v10();
+            self->v6();
+        }
+    }
+    if (self->m28 != 0) {
+        _ZN3paf8PhXmList7FocusInEf(self->m28, 0.0f);
+        if (f != 0.0f) {
+            paf::PhWidget *w = (paf::PhWidget *)self->m28;
+            w->vfunc54(1, 0.0f);
+            w->KillTimerCB(0x1000003);
+        }
+        _ZN3paf8PhWidget8ShowFadeEfbi((paf::PhWidget *)self->m28, f, true, 0);
+    }
+    func_0000BE28(self, f);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000BD10);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000BE28);
 
