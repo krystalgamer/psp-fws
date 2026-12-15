@@ -2807,7 +2807,34 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00032168);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+struct S22A7C {
+    s32 w0;
+    s32 err;
+    s32 w8;
+    s32 idx;
+    s32 pad10[2];
+    u8 items[1][0x40];
+};
+
+extern "C" s32 func_00022A7C(S22A7C *self, s32 a1, s32 a2) {
+    u32 buf[12];
+    s32 v34;
+    func_00025670((s32)buf);
+    self->err = func_000261F8((s32)&self->items[self->idx], buf, a2);
+    if (self->err != 0) return 0;
+    self->err = func_0002EBD0(&a1, &v34);
+    if (self->err != 0) return 0;
+    func_000257E4((s32)buf, a1);
+    if (v34 == 0x1B) {
+        return func_000254FC((s32)&buf[9]);
+    }
+    self->err = 6;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022A7C);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00021EDC_r(void *) __asm__("func_00021EDC");
