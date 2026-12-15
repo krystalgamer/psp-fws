@@ -2923,7 +2923,7 @@ void func_00028B7C(void);
 void func_00028D50(void);
 void func_00028E80(void);
 void func_00028FA0(struct mbuf *m);
-s32 func_00028FBC(struct mbuf *m);
+void func_00028FBC(struct mbuf *m);
 s32 func_00029108(struct ifnet *ifp, u32 cmd, void *data);
 void func_00029280(void *arg);
 s32 func_00029330(void *arg0);
