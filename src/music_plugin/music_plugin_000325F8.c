@@ -181,7 +181,32 @@ INCLUDE_RODATA("nonmatchings/music_plugin_000325F8", D_0005E6D8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00034608);
 
+#if FW_VERSION == 100
+extern "C" void _ZN12Arr_00013558D1Ev(void *);
+extern "C" s32 func_00033988(void *, void *);
+extern "C" s32 func_00033AA8(void *, void *, s32 *);
+struct Alloc_347F0 { ~Alloc_347F0() {} };
+struct Arr_347F0 {
+    s32 w0, w4, w8, wC;
+    Arr_347F0(const Alloc_347F0 &a = Alloc_347F0()) { ((void (*)(void *, const void *)) func_00013548)(this, &a); }
+    ~Arr_347F0() { _ZN12Arr_00013558D1Ev(this); }
+};
+extern "C" s32 func_000347F0(void *a0) {
+    Arr_347F0 arr0;
+    s32 r = func_00033988(a0, &arr0);
+    if (r != 0) {
+        return r;
+    }
+    Arr_347F0 arr1;
+    s32 cnt = 0;
+    if (func_00033AA8(a0, &arr1, &cnt) == 0 && cnt == arr0.w4) {
+        return 0;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_000347F0);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_000348C8);
 
