@@ -3438,7 +3438,84 @@ INCLUDE_RODATA("nonmatchings/loadcore", D_00007268);
 INCLUDE_RODATA("nonmatchings/loadcore", D_0000728C);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 260) || (FW_VERSION >= 282 && FW_VERSION < 350)
+#if FW_VERSION == 100
+typedef struct {
+    u32 r_offset;
+    u8 r_type;
+    u8 r_sym[3];
+} SceElf32Rel;
+
+s32 sceKernelApplyElfRelSection(u32 textAddr, u32 dataAddr, SceElf32Rel *rel, s32 count, u32 secAddr, u32 secSize) {
+    s32 i;
+    u32 endAddr = secAddr + secSize;
+
+    for (i = 0; i < count; i++, rel++) {
+        u32 *addr;
+        u32 val;
+        if (rel->r_offset < secAddr || rel->r_offset >= endAddr) {
+            Kprintf("loadelf.c:%s:internal error !\n", "sceKernelApplyElfRelSection");
+            {
+                const char *f = D_00006D78;
+                Kprintf(D_00006D58, f, "sceKernelApplyElfRelSection", 0x909);
+            }
+            sceKernelAssert(0, 0);
+        }
+        addr = (u32 *)(rel->r_offset + dataAddr);
+        switch (rel->r_type) {
+        case 0:
+            break;
+        case 1:
+            val = *addr + textAddr;
+            *addr = (*addr & 0xFFFF0000) | (val & 0xFFFF);
+            break;
+        case 2:
+            val = read_u32_unaligned(addr);
+            val += textAddr;
+            write_u32_unaligned(addr, val);
+            break;
+        case 4:
+            val = *addr;
+            val = (val & 0x03FFFFFF) << 2;
+            val |= (u32)addr & 0xF0000000;
+            val += textAddr;
+            *addr = (*addr & 0xFC000000) | ((val << 4) >> 6);
+            break;
+        case 5: {
+            u32 insn = *addr;
+            val = insn << 16;
+            val += *(s16 *)(rel[1].r_offset + dataAddr);
+            val += textAddr;
+            *addr = (insn & 0xFFFF0000) | ((((val >> 15) + 1) >> 1) & 0xFFFF);
+            break;
+        }
+        case 6:
+            val = *addr + textAddr;
+            *addr = (*addr & 0xFFFF0000) | (val & 0xFFFF);
+            break;
+        case 0xFA: {
+            s32 off;
+            val = rel[1].r_offset;
+            val += textAddr;
+            val = (((val >> 15) + 1) >> 1) & 0xFFFF;
+            do {
+                u32 insn = *addr;
+                off = ((s32)(insn << 16) >> 14);
+                *addr = (insn & 0xFFFF0000) | val;
+                addr = (u32 *)((u32)addr + off);
+            } while (off != 0);
+            rel++;
+            i++;
+            break;
+        }
+        default:
+            break;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if (FW_VERSION >= 150 && FW_VERSION < 260) || (FW_VERSION >= 282 && FW_VERSION < 350)
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelApplyElfRelSection);
 #endif
 

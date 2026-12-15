@@ -1682,7 +1682,94 @@ s32 func_00004964(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
 INCLUDE_ASM("nonmatchings/loadcorei", func_00004964);
 #endif
 
+#if FW_VERSION == 100
+extern const char D_00007C7C[];
+
+typedef struct {
+    u32 r_offset;
+    union {
+        u32 r_info;
+        u8 r_type;
+    };
+} SceElf32RelI;
+
+s32 sceKernelApplyElfRelSection(u32 textAddr, u32 dataAddr, SceElf32RelI *rel, s32 count, u32 secAddr, u32 secSize) {
+    s32 i;
+    u32 endAddr = secAddr + secSize;
+
+    for (i = 0; i < count; i++, rel++) {
+        u32 *addr;
+        u32 val;
+        s32 rtype;
+        if (rel->r_offset < secAddr || rel->r_offset >= endAddr) {
+            Kprintf("loadelf.c:%s:internal error !\n", "sceKernelApplyElfRelSection");
+            {
+                const char *f = D_000079FC;
+                Kprintf(D_000079DC, f, "sceKernelApplyElfRelSection", 0x909);
+            }
+            sceKernelAssert(0, 0);
+        }
+        if ((rel->r_info >> 8) != 0) {
+            Kprintf("loadelf.c:%s:ELF32_R_SYM %d != SHN_UNDEF %d\n", "sceKernelApplyElfRelSection", rel->r_info >> 8, 0);
+        }
+        rtype = rel->r_type;
+        addr = (u32 *)(rel->r_offset + dataAddr);
+        switch (rtype) {
+        case 0:
+            break;
+        case 1:
+            val = *addr + textAddr;
+            *addr = (*addr & 0xFFFF0000) | (val & 0xFFFF);
+            break;
+        case 2:
+            val = read_u32_unaligned(addr);
+            val += textAddr;
+            write_u32_unaligned(addr, val);
+            break;
+        case 4:
+            val = *addr;
+            val = (val & 0x03FFFFFF) << 2;
+            val |= (u32)addr & 0xF0000000;
+            val += textAddr;
+            *addr = (*addr & 0xFC000000) | ((val << 4) >> 6);
+            break;
+        case 5: {
+            u32 insn = *addr;
+            val = insn << 16;
+            val += *(s16 *)(rel[1].r_offset + dataAddr);
+            val += textAddr;
+            *addr = (insn & 0xFFFF0000) | ((((val >> 15) + 1) >> 1) & 0xFFFF);
+            break;
+        }
+        case 6:
+            val = *addr + textAddr;
+            *addr = (*addr & 0xFFFF0000) | (val & 0xFFFF);
+            break;
+        case 0xFA: {
+            s32 off;
+            val = rel[1].r_offset;
+            val += textAddr;
+            val = (((val >> 15) + 1) >> 1) & 0xFFFF;
+            do {
+                u32 insn = *addr;
+                off = ((s32)(insn << 16) >> 14);
+                *addr = (insn & 0xFFFF0000) | val;
+                addr = (u32 *)((u32)addr + off);
+            } while (off != 0);
+            rel++;
+            i++;
+            break;
+        }
+        default:
+            Kprintf(D_00007C7C, "sceKernelApplyElfRelSection", rtype);
+            break;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadcorei", sceKernelApplyElfRelSection);
+#endif
 
 INCLUDE_RODATA("nonmatchings/loadcorei", D_00007C7C);
 
