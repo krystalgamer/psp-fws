@@ -300,7 +300,71 @@ INCLUDE_RODATA("nonmatchings/video_plugin_00038E64", D_0004505C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003A110);
 
+#if FW_VERSION == 100
+struct Msg3A400 { s32 a, b, c, d; };
+struct Obj3A400 {
+    u8 pad0[0x68];
+    u8 q68[0x34];
+    u8 lock9C[0x6D8];
+    volatile s32 m774;
+    volatile u32 m778;
+    s32 m77C;
+    s32 m780;
+    volatile u8 m784;
+};
+extern "C" void func_0002B164(void *, void *);
+
+extern "C" void func_0003A400(void *a0, s32 a1, s32 a2, u32 cmd) {
+    Obj3A400 *self = (Obj3A400 *)a0;
+    func_0002C600((s32)self->lock9C);
+    switch (cmd) {
+    case 0:
+        if (self->m774 == 1) {
+            self->m778 &= ~0x70;
+            Msg3A400 m;
+            m.a = 3;
+            m.b = self->m77C;
+            m.c = 0;
+            m.d = 0;
+            func_0002B164(self->q68, &m);
+        }
+        break;
+    case 1:
+        if (self->m774 == 2) {
+            self->m774 = 1;
+            Msg3A400 m;
+            m.a = 3;
+            m.b = self->m77C;
+            m.c = 0;
+            m.d = 0;
+            func_0002B164(self->q68, &m);
+        }
+        break;
+    case 3:
+        self->m784 = 1;
+        if (self->m774 == 2) {
+            self->m774 = 1;
+            Msg3A400 m;
+            m.a = cmd;
+            m.b = self->m77C;
+            m.c = 0;
+            m.d = 0;
+            func_0002B164(self->q68, &m);
+        } else if (self->m774 == 1) {
+            Msg3A400 m;
+            m.a = cmd;
+            m.b = self->m77C;
+            m.c = 0;
+            m.d = 0;
+            func_0002B164(self->q68, &m);
+        }
+        break;
+    }
+    func_0002C61C((s32)self->lock9C);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003A400);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003A518);
 
@@ -1026,9 +1090,15 @@ void func_0003E484(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_0003A110(arg0 - 0x54, arg1, arg2, arg3);
 }
 
+#if FW_VERSION == 100
+void func_0003E4A0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_0003A400((u8 *)arg0 - 0x8C, arg1, arg2, arg3);
+}
+#else
 s32 func_0003E4A0(void *arg0, s32 arg1) {
     return func_0003A400((s32) (arg0 - 0x8C));
 }
+#endif
 
 struct Obj_00045158 {
     void *vt;
