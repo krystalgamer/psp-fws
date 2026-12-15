@@ -477,7 +477,34 @@ INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008EC4);
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000090C0);
 
+#if FW_VERSION == 100
+enum PSJS_EXCEPTION_TYPE { PSJS_EX_5 = 5 };
+extern "C" s32 _ZNK9PSJSValue7IsClassEPKt(const void *, const u16 *);
+extern "C" void *_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextb(const PSJSContext &, bool);
+extern "C" void *_Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc(const PSJSContext &, PSJS_EXCEPTION_TYPE, const char *);
+extern "C" void _ZN9PSJSValueaSEP13PSJSValueImpl(void *, void *);
+extern "C" bool func_00017D34(s32);
+struct Sub9290 { u8 pad[0xAC]; u8 bAC; };
+struct Obj9290 { u8 pad[0x20]; Sub9290 *p20; s32 w24; };
+struct Impl9290 { s32 w0; s32 type; Obj9290 *obj; };
+struct Val9290 { Impl9290 *impl; };
+
+extern "C" s32 func_00009290(const PSJSContext &ctx, const Val9290 &selfVal, s32 a2, s32 a3, s32 a4, void *retVal) {
+    if (!_ZNK9PSJSValue7IsClassEPKt(&selfVal, (const u16 *)&D_00041338)) {
+        _ZN9PSJSValueaSEP13PSJSValueImpl(retVal, _Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc(ctx, PSJS_EX_5, "Controller.prototype.end()"));
+        return 0;
+    }
+    Obj9290 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+    if (obj->p20->bAC) {
+        _ZN9PSJSValueaSEP13PSJSValueImpl(retVal, _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextb(ctx, false));
+        return 1;
+    }
+    _ZN9PSJSValueaSEP13PSJSValueImpl(retVal, _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextb(ctx, func_00017D34(obj->w24)));
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009290);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009360);
 
