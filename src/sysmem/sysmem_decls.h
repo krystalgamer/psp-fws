@@ -336,7 +336,27 @@ extern SceSysmemUidLookupFunc g_HeapFuncs[];
 extern SceSysmemUidCB *g_HeapType;
 extern SceSysmemUidLookupFunc g_MemBlockFuncs[];
 extern SceSysmemUidCB *g_MemBlockType;
+#if FW_VERSION == 100
+typedef struct {
+    u32 memAddr; /* 0x00 */
+    u32 memSize; /* 0x04 */
+    SceSysmemMemoryPartition *partList; /* 0x08 */
+    SceSysmemMemoryPartition *kernel; /* 0x0C */
+    SceSysmemMemoryPartition *user; /* 0x10 */
+    SceSysmemMemoryPartition *otherKernel; /* 0x14 */
+    SceSysmemMemoryPartition *unk18; /* 0x18 */
+    SceSysmemMemoryPartition *part3; /* 0x1C */
+    SceSysmemMemoryPartition *part4; /* 0x20 */
+    SceSysmemMemoryPartition *vshell; /* 0x24 */
+    SceSysmemMemoryPartition *part6; /* 0x28 */
+    SceSysmemMemoryPartition *part7; /* 0x2C */
+    SceSysmemMemoryPartition *main; /* 0x30 */
+    SceSysmemMemoryPartition *userMain; /* 0x34 */
+} SceSysmemMemInfo100;
+extern SceSysmemMemInfo100 g_MemInfo_memAddr;
+#else
 extern u32 g_MemInfo_memAddr;
+#endif
 extern u32 g_MemInfo_memSize;
 extern SceSysmemMemoryPartition *g_MemInfo_partList;
 extern SceSysmemMemoryPartition *g_MemPartKernel;
