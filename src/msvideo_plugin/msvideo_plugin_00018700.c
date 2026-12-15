@@ -76,7 +76,40 @@ s32 func_0001390C(void) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct Ent13974 { s32 w0; s32 w4; s32 w8; s32 fd; s32 w10; s32 w14; };
+struct Stat13974 { s32 mode; s32 attr; s64 size; u8 pad[0x48]; };
+struct F13F04;
+extern "C" s32 sceIoOpen(const char *, s32, s32);
+extern "C" s32 sceIoGetstat(const char *, void *);
+extern "C" s32 func_00013F04(F13F04 *);
+extern "C" s32 func_00013974(const char *path, s32 *outIdx) {
+    Ent13974 *e = 0;
+    if (path == 0) return 1;
+    Ent13974 *arr = (Ent13974 *)&D_00049F40;
+    for (s32 i = 0; i < 1; i++) {
+        if (arr[i].w4 == 0) {
+            e = &arr[i];
+            *outIdx = i;
+            break;
+        }
+    }
+    if (e == 0) return 1;
+    e->fd = sceIoOpen(path, 1, 0);
+    if (e->fd < 0) return 1;
+    Stat13974 st;
+    if (sceIoGetstat(path, &st) != 0) return 1;
+    e->w10 = 0;
+    e->w8 = 0;
+    e->w14 = (s32)st.size;
+    if (func_00013F04((F13F04 *)e) < 0) return 1;
+    e->w4 = 1;
+    e->w10 = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00013974);
+#endif
 #endif
 
 #if FW_VERSION == 201
