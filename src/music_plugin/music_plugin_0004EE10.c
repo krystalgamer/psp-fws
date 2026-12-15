@@ -1,4 +1,5 @@
 /* cflags: -O2 -fno-reorder-blocks */
+/* cflags[100]: -O2 */
 /* lang: c++ */
 #include "common.h"
 #include "music_plugin_decls.h"
@@ -24,24 +25,29 @@ s32 func_0004EE18(void *arg0) {
 
 extern "C" s32 func_0004EE64(void *arg0) {
     s32 t = func_000302B0(M2C_FIELD(arg0, s32 *, 0x28));
-    register s32 r __asm__("$5");
-    if (t == 0 || (r = 4, t != 0x0A1FAFFD) && (r = -1, t == 0x0A1FAFFF)) {
-        D_00063134 = (s32)arg0;
-        r = 0;
+    if (t == 0) {
+        goto ok;
     }
-    return r;
+    if (t == 0x0A1FAFFD) {
+        return 4;
+    }
+    if (t != 0x0A1FAFFF) {
+        return -1;
+    }
+ok:
+    D_00063134 = (s32) arg0;
+    return 0;
 }
 
 s32 func_0004EEC0(void *arg0) {
-    s32 temp_v0;
-    s32 var_a0;
-
-    temp_v0 = func_00030354(M2C_FIELD(arg0, s32 *, 0x28));
-    if ((temp_v0 == 0) || (var_a0 = -1, (temp_v0 == 0x0A1FAFFF))) {
-        D_00063134 = 0;
-        var_a0 = 0;
+    s32 t = func_00030354(M2C_FIELD(arg0, s32 *, 0x28));
+    if (t != 0) {
+        if (t != 0x0A1FAFFF) {
+            return -1;
+        }
     }
-    return var_a0;
+    D_00063134 = 0;
+    return 0;
 }
 
 void func_0004EF00(void *arg0, s32 arg1) {
@@ -68,7 +74,34 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004EE10", func_0004F050);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004EE10", func_0004F27C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004EE10", func_0004F36C);
+struct Item_4F36C {
+    s32 id;
+    u8 pad4[0x24];
+};
+struct S_4F36C {
+    void **vt;
+    u8 pad4[0xC];
+    s32 count;
+    u8 pad14[4];
+    Item_4F36C *items;
+    volatile s32 cur;
+};
+
+extern "C" s32 func_0004F36C(S_4F36C *self, s32 key) {
+    if (self->cur < 0) {
+        return 0;
+    }
+    if (self->items[self->cur].id != key) {
+        for (s32 i = 0; i < self->count; i++) {
+        }
+        return 0x8300;
+    }
+    s32 r = ((s32 (*)(S_4F36C *, Item_4F36C *)) self->vt[0x38 / 4])(self, &self->items[self->cur]);
+    if (r != 0) {
+        return 0x8300;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004EE10", func_0004F410);
 
