@@ -98,7 +98,95 @@ INCLUDE_RODATA("nonmatchings/threadman_0087C0", D_00014E78);
 
 INCLUDE_RODATA("nonmatchings/threadman_0087C0", D_00014E80);
 
+#if FW_VERSION == 100
+SceUID sceKernelCreateVpl(const char *name, s32 part, u32 attr, SceSize size, void *opt) {
+    SceSysmemPartitionInfo pinfo;
+    SceSysmemUidCB *uid;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+    SceVpl *vpl;
+    SceWaitQ *wq;
+    SceUID heapId;
+    SceUID vplId;
+    s32 intr;
+    s32 ret;
+    s32 uidAttr;
+
+    if (k1IsUserMode() && IS_USER_ADDR(name) == 0) {
+        goto err_addr;
+    }
+    if (k1IsUserMode() && IS_USER_ADDR((u32)opt | ((u32)opt + 4)) == 0) {
+err_addr:
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        goto err_intr;
+    }
+    if (attr & ~0x41FFU) {
+        goto err_attr;
+    }
+    if (size == 0) {
+        goto err_size;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    pinfo.size = sizeof(pinfo);
+    ret = sceKernelQueryMemoryPartitionInfo(part, &pinfo);
+    if (__builtin_expect(ret != 0, 0)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return ret;
+    }
+    if (k1IsUserMode() && (pinfo.attr & 3) != 3) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    if (__builtin_expect(k1IsUserMode(), 0)) {
+        uidAttr = 0xFF;
+    } else {
+        uidAttr = attr & 0xFF;
+    }
+    ret = sceKernelCreateUID(g_threadmanInfo.uidVplType, name, uidAttr, &uid);
+    if (__builtin_expect(ret != 0, 0)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return ret;
+    }
+    vpl = UID_CB_TO_DATA(uid, g_threadmanInfo.uidVplType, SceVpl);
+    wq = UID_CB_TO_DATA(uid, g_threadmanInfo.uidWaitQType, SceWaitQ);
+    vplId = uid->uid;
+    heapId = sceKernelCreateHeap(part, size, (attr >> 13) & 2, name);
+    vpl->heapId = heapId;
+    if (heapId <= 0) {
+        s32 ok = sceKernelDeleteUID(vplId) == 0;
+        thvplAssert(ok, D_00014E78, __FUNCTION__, 0x5E);
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020190;
+    }
+    vpl->poolSize = sceKernelHeapTotalFreeSize(heapId);
+    vpl->opt = opt;
+    wq->attr = attr;
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x59, ra, 1, vplId);
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return vplId;
+err_size:
+    setK1(oldK1);
+    return 0x800201B7;
+err_attr:
+    setK1(oldK1);
+    return 0x80020191;
+err_intr:
+    setK1(oldK1);
+    return 0x80020064;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelCreateVpl);
+#endif
 
 s32 sceKernelDeleteVpl(SceUID id) {
     SceSysmemUidCB *cb;
