@@ -265,6 +265,22 @@ public:
 /* vtable _ZTV14Class_00042738 is data (vptr = label - 8 + 8) */
 class Class_00042738 {
 public:
+#if FW_VERSION == 100
+    s32 m4;
+    volatile s32 m8;
+    s32 mC;
+    volatile s32 m10, m14, m18, m1C;
+    s32 m20, m24;
+    volatile bool m28;
+    volatile s32 m2C;
+    volatile bool m30;
+    volatile s32 m34;
+    volatile bool m38;
+    volatile s32 m3C;
+    volatile bool m40;
+    s32 m44;
+    Class_00042738();
+#endif
     virtual ~Class_00042738();
 };
 #endif

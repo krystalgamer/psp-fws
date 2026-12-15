@@ -3441,9 +3441,30 @@ Class_00042708::~Class_00042708() {
     D_00045B00 = NULL;
 }
 
+#if FW_VERSION == 100
+extern "C" const char D_00042720[];
+extern "C" s32 sceKernelCreateSema(const char *, u32, s32, s32, void *);
+Class_00042738::Class_00042738() {
+    m8 = 0;
+    m28 = false;
+    m2C = 0;
+    m30 = false;
+    m4 = 0;
+    m34 = 0;
+    m38 = false;
+    m3C = 0;
+    m40 = false;
+    m44 = sceKernelCreateSema(D_00042720, 0x100, 1, 1, 0);
+    m10 = 0;
+    m14 = 0;
+    m18 = 0;
+    m1C = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00013190);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00013214);
+#endif
 
 Class_00042738::~Class_00042738() {
     sceKernelDeleteSema(M2C_FIELD(this, s32 *, 0x44));

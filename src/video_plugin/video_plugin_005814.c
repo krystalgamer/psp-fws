@@ -1402,7 +1402,7 @@ s32 func_0000BF00(s32 arg0) {
 
 #if FW_VERSION == 100
 extern char D_00041E10[];
-extern "C" void func_00013214(s32);
+extern "C" void _ZN14Class_00042738C1Ev(s32);
 extern "C" void *func_0001CEC8(s32);
 struct PlayerBF64 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -1421,7 +1421,7 @@ struct PlayerBF64 {
 };
 struct SubBF64 {
     u8 d[0x48];
-    SubBF64() { func_00013214((s32)this); }
+    SubBF64() { _ZN14Class_00042738C1Ev((s32)this); }
 };
 struct ObjBF64 {
     void *vt;
