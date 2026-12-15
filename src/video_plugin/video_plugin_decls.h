@@ -3008,7 +3008,7 @@ s32 func_00006128(s32, s32, s32);
 void func_00006BA8(void);
 void func_00006BB0(void);
 void func_00007B24(s32, s32, s32);
-u8 func_00007BDC(void *arg0);
+u8 func_00007BDC(void *arg0, const char *arg1);
 void func_00007EDC(void);
 extern "C" void func_00007EFC(void);
 s32 func_000084E0(s32 arg0, s32 arg1);
@@ -3298,7 +3298,7 @@ void func_00017C80(s32, void *);
 #endif
 #endif
 s32 func_00017CFC(s32 *arg0, s32 arg1);
-u8 func_00017DEC(s32);
+u8 func_00017DEC(s32, const char *);
 s32 func_00017F58(void);
 void func_00018000(s32 arg0);
 void func_0001801C(s32 arg0);

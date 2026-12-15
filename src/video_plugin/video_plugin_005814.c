@@ -109,13 +109,13 @@ void func_00007B24(s32 arg0, s32 w, s32 h) {
     }
 }
 
-u8 func_00007BDC(void *arg0) {
+u8 func_00007BDC(void *arg0, const char *arg1) {
     u8 temp_v0;
     void **temp_a0;
     void **temp_a0_2;
     void **temp_v0_2;
 
-    temp_v0 = func_00017DEC(M2C_FIELD(arg0, s32 *, 0x98));
+    temp_v0 = func_00017DEC(M2C_FIELD(arg0, s32 *, 0x98), arg1);
     M2C_FIELD(arg0, u8 *, 0xAC) = temp_v0;
     if (temp_v0 == 0) {
 

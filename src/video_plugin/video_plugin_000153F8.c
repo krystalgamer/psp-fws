@@ -1252,7 +1252,44 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000153F8", D_00042AE0);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000153F8", D_00042AF8);
 
+#if FW_VERSION == 100
+extern "C" void *memset(void *, s32, u32);
+extern "C" s32 sce_paf_private_snprintf(char *, u32, const char *, ...);
+extern "C" s32 sceIoOpen(const char *, s32, s32);
+extern "C" s32 sceIoClose(s32);
+extern "C" s32 func_00017F88(s32);
+struct Obj17DEC { void *p0; char path[0x40]; };
+extern "C" u8 func_00017DEC(s32 a0, const char *name) {
+    Obj17DEC *self = (Obj17DEC *)a0;
+    char buf[0x40];
+    memset(buf, 0, sizeof(buf));
+    if (self->p0 == 0) return 0;
+    if (sce_paf_private_strlen((s32)name) != 8) return 0;
+    sce_paf_private_snprintf(buf, sizeof(buf), "%s/%s%s", "disc0:/UMD_VIDEO/RESOURCE", name, ".RCO");
+    buf[0x3F] = 0;
+    s32 fd = sceIoOpen(buf, 1, 0);
+    if (fd < 0) return 0;
+    sceIoClose(fd);
+    sce_paf_private_strncpy((s32)self->path, (s32)buf, 0x40);
+    self->path[0x3F] = 0;
+    if ((u8)D_00045B80 == 1) return 0;
+    func_000176E8(1);
+    s32 r1 = func_0000C7A0((s32)self->p0);
+    s32 r2 = func_0000E84C((s32)self->p0);
+    if (r1 == 1 && (r2 == 1 || r2 == 2)) {
+        func_00018398(self);
+        if (Job_Start(0, (M2C_UNK *)func_00017F58, 0, -1, -1, (void (*)(void))func_00017F88) != 0) {
+            return 1;
+        }
+        func_000176E8(0);
+        return 0;
+    }
+    func_000176E8(0);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00017DEC);
+#endif
 
 s32 func_00017F58(void) {
     ((PSJSExec *) (((s32) paf::View::Find((char const*) (&D_00042B2C))) + (PAF_BASE_SIZE + 0xB8)))->PSJSExec::FinalizeExecSync();
