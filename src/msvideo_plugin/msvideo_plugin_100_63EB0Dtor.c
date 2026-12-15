@@ -180,7 +180,38 @@ s32 func_0001CD74(void *arg0) {
     return 1;
 }
 
+#if FW_VERSION == 100
+extern const float D_00048140;
+extern "C" s32 func_000182E4(void *);
+struct Obj1CDA0 {
+    u8 pad0[0x14];
+    paf::PhWidget *p14;
+    u8 pad18[8];
+    s32 p20;
+};
+extern "C" s32 func_0001CDA0(s32 arg0, s32 mode) {
+    Obj1CDA0 *a = (Obj1CDA0 *)arg0;
+    if (mode == -1) {
+        if (a->p20 != 0) {
+            mode = (func_00004B24(a->p20) != 0) ? -1 : 0;
+        }
+    }
+    if (a->p14 != 0) {
+        a->p14->KillTimerCB(0x3000001);
+        if (func_000182E4(a) != 0 && mode == 0) {
+            paf::PhWidget *w = a->p14;
+            w->SetTimeout(0x3000003, D_00048140, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *))func_0001D17C, 0);
+        } else {
+            a->p14->KillTimerCB(0x3000003);
+        }
+    }
+    if (mode != -1) {
+        ((void (*)(void *, s32))func_00018054)(a, mode);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_100_63EB0Dtor", func_0001CDA0);
+#endif
 
 void func_0001CE70(s32 arg0) {
     func_0001D38C();
