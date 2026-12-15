@@ -6527,7 +6527,7 @@ void func_0001BA94(s32 **arg0);
 s32 func_0001BAD4(s32 arg0);
 void func_0001BB90(s32 *a, s32 b);
 void func_0001BED0(struct Unk_func_0001BED0_0 *arg0);
-s32 func_0001BF00(s32);
+void func_0001BF00(s32);
 s32 func_0001BFF8(void);
 void func_0001C020(s32 **arg0);
 void func_0001C04C(s32 **arg0);

@@ -483,7 +483,52 @@ void func_0001B830(s32 self_i, s32 a1, M2C_UNK a2, M2C_UNK a3) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001B830);
 #endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_000168B0);
+struct Page1BF00 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual s32 v24(); virtual void v28();
+    u8 pad4[0xC];
+    bool b10;
+    u8 pad11[3];
+    s32 w14;
+    bool b18;
+    u8 pad19[7];
+    void (*cb20)(void);
+    bool b24;
+    u8 pad25[3];
+    void (*cb28)(void);
+    u8 pad2C[4];
+    bool b30;
+    void Close() {
+        if (b10 && v24() != 0) {
+            vC();
+            Page1BF00 *prev = 0;
+            if (b18 && func_0000EF10((W_1AC04 *)this) == 0) {
+                prev = (Page1BF00 *)func_0000EFE4((W_1AC04 *)this);
+            }
+            b10 = false;
+            w14 = 0;
+            if (prev != 0 && func_0000EF10((W_1AC04 *)prev) == 0) {
+                prev->v28();
+                prev->v18();
+            }
+        }
+    }
+};
+
+struct Ev168B0 {
+    u8 pad[0x1C];
+    s32 type;
+};
+
+extern "C" void func_000168B0(void *a0, Ev168B0 *ev) {
+    if (ev->type != 2) return;
+    Page1BF00 *p = (Page1BF00 *)D_0007E590;
+    if (p == 0) return;
+    void (*cb)(void) = p->cb28;
+    p->Close();
+    if (cb != 0) cb();
+}
 
 s32 func_0001BA0C(struct Unk_func_0001BA0C_0 *arg0) {
     s32 temp_v0;
@@ -589,7 +634,18 @@ void func_00016E14(void *arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001BF00);
+extern "C" void func_0001BF00(s32 self_) {
+    Page1BF00 *self = (Page1BF00 *)self_;
+    self->Close();
+    if (self->cb20 != 0) {
+        self->b30 = false;
+        self->cb20();
+        if (!self->b30) {
+            self->cb20 = 0;
+        }
+    }
+    self->cb28 = 0;
+}
 
 s32 func_0001BFF8(void) {
     vsh::ShowButtonNavigation_Enter((bool) 0);

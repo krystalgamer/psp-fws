@@ -85,5 +85,26 @@ extern "C" void func_000503E4(s32 chunk_, s32 cols_, s32 total_, s32 writer_) {
     } while (chunk != 0);
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03FDD8", func_0004008C);
+extern s32 D_000657D8;
+
+struct Atom4008C {
+    u32 size;
+    u32 pad4[4];
+    u32 *entries;
+};
+
+extern "C" s32 func_0004008C(s32 atom_, s32 writer_) {
+    Atom4008C *atom = (Atom4008C *)atom_;
+    Writer503E4 *writer = (Writer503E4 *)writer_;
+    writer->err = 0;
+    if (atom == 0) return 0x5001;
+    if (atom->size < 0x10) return 0x5001;
+    u32 *p = atom->entries;
+    func_0003F09C((s32)&D_000657D8, (s32)atom, (s32)writer);
+    for (u32 i = 0; i < (atom->size - 0x10) >> 2; i++) {
+        func_00059318(*p++, (s32)writer);
+    }
+    if (writer->err != 0) return 0x5001;
+    return 0;
+}
 #endif
