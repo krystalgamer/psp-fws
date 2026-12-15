@@ -1200,7 +1200,51 @@ s32 sceKernelIsValidUserAccess(s32 arg0, s32 arg1, s32 arg2) {
     return sceKernelSysmemIsValidAccess(arg0, arg1, 2, arg2) == 0;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem_100_435C", sceKernelSysMemCheckCtlBlk);
+s32 sceKernelSysMemCheckCtlBlk(void) {
+    SceSysmemMemoryPartition *part;
+    SceSysmemCtlBlk *cb;
+    s32 errors = 0;
+    u32 i;
+
+    Kprintf("%s:%s()\n", "memtest.c", "sceKernelSysMemCheckCtlBlk");
+    for (part = g_MemInfo_partList; part != NULL; part = part->next) {
+        for (cb = part->firstCtlBlk; cb != NULL; cb = cb->next) {
+            for (i = 0; i < 20; i++) {
+                if (i < 18) {
+                    if (cb->segs[i].next != &cb->segs[i + 1]) {
+                        Kprintf("link error %p\n ", &cb->segs[i]);
+                        errors++;
+                    }
+                }
+                if (i == 19 && cb->next != NULL) {
+                    if (cb->segs[i].next != &cb->next->segs[0]) {
+                        Kprintf("link error(to next SmemCB) %p\n", &cb->segs[i]);
+                        errors++;
+                    }
+                }
+                if (cb->segs[i].used && cb->segs[i].size == 0) {
+                    Kprintf("zero size used block found %p\n", &cb->segs[i]);
+                    errors++;
+                }
+                if (cb->segs[i].next != NULL) {
+                    if (cb->segs[i].next->offset != 0 || cb->segs[i].next->size != 0 || cb->segs[i].next->used != 0) {
+                        if (cb->segs[i].offset + cb->segs[i].size != cb->segs[i].next->offset) {
+                            Kprintf("memory segment not continuous (leak?) %p\n", &cb->segs[i]);
+                            errors++;
+                        }
+                    }
+                }
+                if (cb->segs[i].next != NULL && cb->segs[i].next->next != NULL && cb->segs[i].next->next->next == NULL) {
+                    if (cb->segs[i].size != 0 || cb->segs[i].next->size != 0 || cb->segs[i].next->next->size != 0) {
+                        Kprintf("last 3 segtable use !! %p\n", &cb->segs[i]);
+                        errors++;
+                    }
+                }
+            }
+        }
+    }
+    return errors;
+}
 
 void sceKernelSysMemDump(void) {
     SceSysmemMemoryPartition *part;
