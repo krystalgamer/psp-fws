@@ -3962,13 +3962,69 @@ extern "C" PageItemEFE4 *func_0000EFE4(PageItemEFE4 *self) {
     }
     return found;
 }
+struct V_F280;
+struct It_F280;
+extern "C" It_F280 func_0000F280(V_F280 *, const It_F280 &, const It_F280 &);
+struct PageItemF0A4 {
+    u8 pad0[0xC];
+    s32 unkC;
+    u8 unk10;
+    u8 pad11[3];
+    u8 *unk14;
+    u8 unk18;
+    u8 pad19[3];
+    s32 layer;
+};
+struct VecIterF0A4 {
+    PageItemF0A4 **p;
+    VecIterF0A4() : p(0) {}
+    VecIterF0A4(PageItemF0A4 **x) : p(x) {}
+    ~VecIterF0A4() {}
+    bool operator!=(const VecIterF0A4 &o) const { return p != o.p; }
+    PageItemF0A4 *&operator*() { return *p; }
+    VecIterF0A4 operator++(int) { VecIterF0A4 tmp(*this); p++; return tmp; }
+    VecIterF0A4 operator+(s32 n) const { VecIterF0A4 a(*this); a.p += n; return VecIterF0A4(a.p); }
+};
+typedef VecIterF0A4 (*Erase2FnF0A4)(void *, VecIterF0A4, VecIterF0A4);
+struct LayerVecF0A4 {
+    PageItemF0A4 **data;
+    s32 count;
+    s32 cap;
+    s32 unkC;
+    VecIterF0A4 begin() { return VecIterF0A4(data); }
+    VecIterF0A4 end() { return VecIterF0A4(data + count); }
+    VecIterF0A4 erase(VecIterF0A4 pos) {
+        return ((Erase2FnF0A4) func_0000F280)(this, pos, pos + 1);
+    }
+};
+
+extern "C" void func_0000F0A4(PageItemF0A4 *self, u8 flag) {
+    if (self->unk18 == flag) return;
+    self->unk18 = flag;
+    if (self->unkC == 0) return;
+    if (D_000663F0 == 0) return;
+    s32 layer = self->layer;
+    if (layer < 0 || layer >= D_000663F4) return;
+    VecIterF0A4 it;
+    s32 src, dst;
+    if (flag) { src = 0; dst = layer + 1; }
+    else { src = layer + 1; dst = 0; }
+    for (it = ((LayerVecF0A4 *) D_000663F0)[src].begin(); it != ((LayerVecF0A4 *) D_000663F0)[src].end(); it++) {
+        if (*it == self) {
+            ((LayerVecF0A4 *) D_000663F0)[src].erase(it);
+            break;
+        }
+    }
+    s32 val = (s32) self;
+    ((PArr_0000F20C *) &((LayerVecF0A4 *) D_000663F0)[dst])->PushBack(val);
+}
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000EF10);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000EFE4);
-#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000F0A4);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 280
