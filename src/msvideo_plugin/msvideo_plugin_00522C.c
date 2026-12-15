@@ -3200,7 +3200,49 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00018554);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+struct Ev_C06C {
+    s32 w0, w4;
+    u32 w8;
+    s32 wC;
+};
+
+struct S_C06C {
+    u8 pad0[0x2C];
+    s32 w2C;
+    u8 pad30[5];
+    u8 b35;
+    u8 pad36[0x22];
+    u8 b58;
+};
+
+extern "C" void func_0000C06C(s32 self_, s32 a1, void *ev_, M2C_UNK a3) {
+    S_C06C *self = (S_C06C *)self_;
+    Ev_C06C *ev = (Ev_C06C *)ev_;
+    if ((ev->w8 >> 8) & 0x80) return;
+    s32 idx = ev->wC;
+    self->w2C = idx;
+    if (idx < 0) return;
+    if (self->b58) return;
+    Obj9C08 *p = (Obj9C08 *)D_00065FB8;
+    if (p != 0) {
+        if (!p->b10) {
+            p->v8();
+            p->b10 = true;
+            p->v20();
+        }
+        if (p->b18) {
+            if (func_0000EF10((void *)p) == 0) {
+                p->v28();
+                p->v18();
+            }
+        }
+    }
+    self->b35 = 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000C06C);
+#endif
 #endif
 
 #if FW_VERSION == 100

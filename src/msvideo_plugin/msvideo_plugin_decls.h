@@ -5803,7 +5803,7 @@ void func_0000B890(void);
 void func_0000BB58(void);
 void func_0000BBA0(void);
 M2C_UNK func_0000BC20(f32, s32);
-M2C_UNK func_0000C06C(s32, s32, M2C_UNK, M2C_UNK);
+void func_0000C06C(s32, s32, void *, M2C_UNK);
 void func_0000C14C_a(s32, s32, s32, s32) __asm__("func_0000C14C");
 void func_0000C94C(void);
 void func_0000C994(void);
