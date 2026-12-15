@@ -42,7 +42,35 @@ s32 func_00041800(s32 arg0) {
     return ((u32) (temp_s0 / func_000416E0(arg0)) >> 3) + var_s2;
 }
 
+#if FW_VERSION == 100
+extern u16 D_0005F928[];
+extern u16 D_0005F970[];
+extern u16 D_0005F9B8[];
+extern "C" s32 func_000415EC(u32);
+extern "C" u32 func_00041880(u32 a0) {
+    s32 v = func_000415EC(a0);
+    u32 idx = (a0 & 0xC00) >> 10;
+    u32 bps = 0;
+    u32 rate = 0;
+    switch (v) {
+    case 1:
+        rate = D_0005F928[idx];
+        bps = 0x7D00;
+        break;
+    case 2:
+        rate = D_0005F970[idx];
+        bps = 0x1F40;
+        break;
+    case 4:
+        rate = D_0005F9B8[idx];
+        bps = 0x1F40;
+        break;
+    }
+    return ((bps * 576) / rate) >> 3;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0004178C", func_00041880);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004178C", func_00041948_h);
 
