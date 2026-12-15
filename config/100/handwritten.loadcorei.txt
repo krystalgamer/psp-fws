@@ -1,3 +1,16 @@
 # 1.00 loadcorei: cp0/cache instructions gcc cannot emit
 sceKernelIcacheClearAll  # cache-op/mfc0 handwritten
 sceKernelDcacheWBinvAll  # cache-op/mfc0 handwritten
+func_000061CC  # mfie/mtie .word + nop padding (suspend intr, twin of loadcore func_0000665C)
+func_000061F8  # mtie .word + nop padding (resume intr, twin of loadcore func_00006688)
+func_00006220  # sync;nop;sync + mtie .word (resume intr with sync, twin of loadcore func_000066B0)
+func_00006260  # mfie .word; jr (twin of loadcore func_000066F0)
+func_00006270  # inflate state machine entry (rotrv/ext/bitrev/min/max, twin of loadcore func_000059B0)
+func_00006540  # inflate fragment: rotrv, mid-function branch into func_00006500 (twin of loadcore func_00005C80)
+func_0000655C  # inflate fragment: rotrv, shares labels and live registers with func_00006270 (twin of loadcore func_00005C9C)
+func_000065E8  # inflate Huffman decode: bitrev, mid-function entry labels (twin of loadcore func_00005D28)
+func_00006674  # one-instruction inflate fragment (addiu $s5,$s5,1, twin of loadcore func_00005DB4)
+func_00006678  # inflate code-length decode: min, rotrv, jumps into func_000065E8 (twin of loadcore func_00005DB8)
+func_00006790  # inflate table build: min/max, `Handwritten function` marker (twin of loadcore func_00005ED0)
+func_000068B0  # word memcpy unrolled loop with unfilled delay slots (twin of loadcore func_00005FF0)
+func_0000692C  # word memset unrolled loop with unfilled delay slots (twin of loadcore func_0000606C)
