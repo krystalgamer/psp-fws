@@ -198,7 +198,119 @@ SceUID sceKernelGetHeapIDfromVAddr(u32 addr) {
     return -1;
 }
 
+#if FW_VERSION == 100
+typedef struct SceSysmemHeapBlockFull {
+    struct SceSysmemHeapBlockFull *next; /* 0x00 */
+    struct SceSysmemHeapBlockFull *prev; /* 0x04 */
+    SceSysmemLowheap lowh; /* 0x08 */
+    SceSysmemLowheapBlock blocks[1]; /* 0x18 */
+} SceSysmemHeapBlockFull;
+
+s32 sceKernelIsValidHeap(SceUID heapId, s32 verbose) {
+    SceSysmemUidCB *uid;
+    SceSysmemHeap *heap;
+    SceSysmemHeapBlockFull *head;
+    SceSysmemHeapBlockFull *blk;
+    SceSysmemLowheapBlock *cur;
+    SceSysmemLowheapBlock *prevFree;
+    SceSysmemLowheapBlock *prevBlk = NULL;
+    SceSysmemLowheapBlock *start;
+    SceSysmemLowheapBlock *end;
+    s32 oldIntr = suspendIntr();
+    s32 ret;
+
+    ret = sceKernelGetUIDcontrolBlockWithType(heapId, g_HeapType, &uid);
+    if (ret != 0) {
+        resumeIntr(oldIntr);
+        return ret;
+    }
+    heap = UID_CB_TO_DATA(uid, g_HeapType, SceSysmemHeap);
+    head = (SceSysmemHeapBlockFull *)heap->firstBlock;
+    blk = head;
+    if (verbose != 0) {
+        s32 freeSize;
+        Kprintf("\n[heap list] heapid 0x%08x\n", heapId);
+        Kprintf("+++++++++++++++++++++++++++++++++++++++++++++++\n");
+        freeSize = func_0000435C(&((SceSysmemHeapBlockFull *)heap->firstBlock)->lowh);
+        {
+            SceSysmemHeapBlockFull *b = (SceSysmemHeapBlockFull *)heap->firstBlock;
+            Kprintf("    | (freep 0x%08x : total 0x%lx : used 0x%lx : free 0x%lx)\n",
+                    b->lowh.firstBlock,
+                    (((b->lowh.size - 0x10) >> 3) << 3) - 8,
+                    b->lowh.busyBlocks << 3,
+                    freeSize);
+        }
+    }
+    cur = ((SceSysmemHeapBlockFull *)heap->firstBlock)->blocks;
+    prevFree = NULL;
+    start = blk->blocks;
+    end = &blk->blocks[blk->lowh.size];
+    while (1) {
+        if (cur < start || &cur[cur->count] > end) {
+            goto broken;
+        }
+        if (cur == (SceSysmemLowheapBlock *)((u8 *)blk + blk->lowh.size)) {
+            if (cur->count != 0) {
+                goto broken;
+            }
+            if (cur->next < start || cur->next > end) {
+                goto broken;
+            }
+            if (blk->next == head) {
+                if (verbose != 0) {
+                    Kprintf("    | ### (END)  [footer]: 0x%08x - 0x%08x\n", cur, cur + 1);
+                    Kprintf("+++++++++++++++++++++++++++++++++++++++++++++++\n\n");
+                }
+                resumeIntr(oldIntr);
+                return 0;
+            }
+            blk = blk->next;
+            if (verbose != 0) {
+                s32 freeSize;
+                Kprintf("    | * * * * * * * * * * * * *\n");
+                freeSize = func_0000435C(&blk->lowh);
+                Kprintf("    | (freep 0x%08x : total 0x%lx : used 0x%lx : free 0x%lx)\n",
+                        blk->lowh.firstBlock,
+                        (((blk->lowh.size - 0x10) >> 3) << 3) - 8,
+                        blk->lowh.busyBlocks << 3,
+                        freeSize);
+            }
+            prevBlk = cur;
+            cur = blk->blocks;
+            prevFree = NULL;
+            end = &blk->blocks[blk->lowh.size];
+            start = cur;
+            continue;
+        }
+        if (cur->next == (SceSysmemLowheapBlock *)&blk->lowh) {
+            if (verbose != 0) {
+                Kprintf("    | +++ (USED) [header]: 0x%08x, [valid heap range]: 0x%08x - 0x%08x (size 0x%x)\n",
+                        cur, cur + 1, &cur[cur->count], (cur->count << 3) - 8);
+            }
+        } else {
+            if (prevFree != NULL && prevFree->next != cur) {
+                goto broken;
+            }
+            prevFree = cur;
+            if (verbose != 0) {
+                Kprintf("    | --- (FREE) [header]: 0x%08x, [valid heap range]: 0x%08x - 0x%08x (size 0x%x)\n",
+                        cur, cur + 1, &cur[cur->count], (cur->count << 3) - 8);
+            }
+        }
+        prevBlk = cur;
+        cur = &cur[cur->count];
+    }
+broken:
+    if (verbose != 0) {
+        Kprintf("\n !!!  Heap(0x%08x) is broken: Maybe heap(0x%08x - 0x%08x) overrun ...  \n\n",
+                cur + 1, prevBlk + 1, &prevBlk[prevBlk->count]);
+    }
+    resumeIntr(oldIntr);
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelIsValidHeap);
+#endif
 #endif
 
 #if FW_VERSION == 150
