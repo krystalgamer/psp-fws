@@ -33,6 +33,8 @@ typedef struct {
     s32 (*txEnd)(u32 status);
     s32 (*rxStart)(s32 addr, s32 size);
     s32 (*rxEnd)(u32 status, u8 *buf, s32 size);
+    s32 (*txRxStart)(s32 txAddr, u8 *txBuf, s32 txSize, s32 rxAddr, s32 rxSize);
+    s32 (*txRxEnd)(u32 status, u8 *rxBuf, s32 rxSize);
 } SceI2cDebugHandlers;
 
 s32 sceI2cMasterTransmit(s32 addr, u8 *buf, s32 size) {
@@ -171,15 +173,139 @@ s32 sceI2cMasterReceive(s32 addr, u8 *buf, s32 size) {
     sceKernelSignalSema(D_000015B0.sema, 1);
     return ret;
 }
+
+s32 sceI2cMasterTransmitReceive(s32 txAddr, u8 *txBuf, s32 txSize, s32 rxAddr, u8 *rxBuf, s32 rxSize) {
+    u32 outBits1;
+    u32 outBits2;
+    u32 outBits3;
+    s32 ret;
+    s32 i;
+
+    if (txSize <= 0 || txSize >= 16 || rxSize <= 0 || rxSize > 16) {
+        return 0x80000104;
+    }
+    ret = sceKernelWaitSema(D_000015B0.sema, 1, NULL);
+    if (ret < 0) {
+        return ret;
+    }
+    if (D_000015B0.unk8 != 0) {
+        ((SceI2cDebugHandlers *)D_000015B0.unk8)->txRxStart(txAddr, txBuf, txSize, rxAddr, rxSize);
+    }
+    func_000012BC();
+    while (*(volatile u32 *)0xBE200008 & 0x8000) {
+        sceKernelDelayThread(100);
+    }
+    *(volatile u32 *)0xBE200008 = txSize;
+    while (*(volatile u32 *)0xBE200008 & 0x8000) {
+        sceKernelDelayThread(100);
+    }
+    *(volatile u32 *)0xBE20000C = txAddr;
+    for (i = 0; i < txSize; i++) {
+        *(volatile u32 *)0xBE20000C = txBuf[i];
+    }
+    while (*(volatile u32 *)0xBE200004 & 0x8000) {
+        sceKernelDelayThread(100);
+    }
+    *(volatile u32 *)0xBE200004 = 0x85;
+    while (*(volatile u32 *)0xBE200004 & 0x8000) {
+        sceKernelDelayThread(100);
+    }
+    sceKernelEnableIntr(12);
+    sceKernelWaitEventFlag(D_000015B0.eventFlag, 1, 0x11, &outBits1, NULL);
+    sceKernelDisableIntr(12);
+    if (*(u16 *)&D_000015B0.unk14 & 0x20) {
+        if (D_000015B0.unk8 != 0) {
+            ((SceI2cDebugHandlers *)D_000015B0.unk8)->txRxEnd(*(u16 *)&D_000015B0.unk14, NULL, 0);
+        }
+        *(volatile u32 *)0xBE20001C = 0;
+        while (*(volatile u32 *)0xBE20001C & 0x8000) {
+            sceKernelDelayThread(100);
+        }
+        sceKernelSignalSema(D_000015B0.sema, 1);
+        return 0x803F4900;
+    }
+    while (*(volatile u32 *)0xBE200008 & 0x8000) {
+        sceKernelDelayThread(100);
+    }
+    *(volatile u32 *)0xBE200008 = 0;
+    while (*(volatile u32 *)0xBE200008 & 0x8000) {
+        sceKernelDelayThread(100);
+    }
+    *(volatile u32 *)0xBE20000C = rxAddr | 1;
+    while (*(volatile u32 *)0xBE200004 & 0x8000) {
+        sceKernelDelayThread(100);
+    }
+    *(volatile u32 *)0xBE200004 = 0x85;
+    while (*(volatile u32 *)0xBE200004 & 0x8000) {
+        sceKernelDelayThread(100);
+    }
+    sceKernelEnableIntr(12);
+    sceKernelWaitEventFlag(D_000015B0.eventFlag, 1, 0x11, &outBits2, NULL);
+    sceKernelDisableIntr(12);
+    if (*(u16 *)&D_000015B0.unk14 & 0x20) {
+        if (D_000015B0.unk8 != 0) {
+            ((SceI2cDebugHandlers *)D_000015B0.unk8)->txRxEnd(*(u16 *)&D_000015B0.unk14, NULL, 1);
+        }
+        *(volatile u32 *)0xBE20001C = 0;
+        while (*(volatile u32 *)0xBE20001C & 0x8000) {
+            sceKernelDelayThread(100);
+        }
+        sceKernelSignalSema(D_000015B0.sema, 1);
+        return 0x803F4900;
+    }
+    {
+        s32 cnt = rxSize - 1;
+        while (*(volatile u32 *)0xBE200008 & 0x8000) {
+            sceKernelDelayThread(100);
+        }
+        *(volatile u32 *)0xBE200008 = cnt;
+    }
+    while (*(volatile u32 *)0xBE200008 & 0x8000) {
+        sceKernelDelayThread(100);
+    }
+    while (*(volatile u32 *)0xBE200004 & 0x8000) {
+        sceKernelDelayThread(100);
+    }
+    *(volatile u32 *)0xBE200004 = 0x8A;
+    while (*(volatile u32 *)0xBE200004 & 0x8000) {
+        sceKernelDelayThread(100);
+    }
+    sceKernelEnableIntr(12);
+    sceKernelWaitEventFlag(D_000015B0.eventFlag, 1, 0x11, &outBits3, NULL);
+    sceKernelDisableIntr(12);
+    if (*(u16 *)&D_000015B0.unk14 & 0x20) {
+        if (D_000015B0.unk8 != 0) {
+            ((SceI2cDebugHandlers *)D_000015B0.unk8)->txRxEnd(*(u16 *)&D_000015B0.unk14, NULL, 2);
+        }
+        *(volatile u32 *)0xBE20001C = 0;
+        while (*(volatile u32 *)0xBE20001C & 0x8000) {
+            sceKernelDelayThread(100);
+        }
+        sceKernelSignalSema(D_000015B0.sema, 1);
+        return 0x803F4901;
+    }
+    for (i = 0; i < rxSize; i++) {
+        rxBuf[i] = *(volatile u32 *)0xBE20000C;
+    }
+    if (D_000015B0.unk8 != 0) {
+        ((SceI2cDebugHandlers *)D_000015B0.unk8)->txRxEnd(*(u16 *)&D_000015B0.unk14, rxBuf, rxSize);
+    }
+    *(volatile u32 *)0xBE20001C = 0;
+    while (*(volatile u32 *)0xBE20001C & 0x8000) {
+        sceKernelDelayThread(100);
+    }
+    sceKernelSignalSema(D_000015B0.sema, 1);
+    return ret;
+}
 #else
 #if FW_VERSION != 103
 INCLUDE_ASM("nonmatchings/i2c", sceI2cMasterTransmit);
 #endif
 
 INCLUDE_ASM("nonmatchings/i2c", sceI2cMasterReceive);
-#endif
 
 INCLUDE_ASM("nonmatchings/i2c", sceI2cMasterTransmitReceive);
+#endif
 
 #if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 282)
 s32 module_start(void) {
