@@ -186,16 +186,23 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AC72C);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00092B34);
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00092C04);
-
 #if FW_VERSION == 100
-extern "C" void *sce_paf_private_bsearch(const void *, const void *, u32, u32, void *);
-extern "C" s32 func_00092C04(const void *, const void *);
 struct CccEntry {
     u16 start;
     u16 end;
     u16 offset;
 };
+static inline s32 ccc_entry_cmp(const CccEntry *a, const CccEntry *b) {
+    if (b->start >= a->start && b->start <= a->end) return 0;
+    return a->start - b->start;
+}
+extern "C" s32 func_00092C04(const void *p0, const void *p1) {
+    const CccEntry *a = (const CccEntry *)p0;
+    CccEntry *b = (CccEntry *)p1;
+    b->offset++;
+    return ccc_entry_cmp(a, b);
+}
+extern "C" void *sce_paf_private_bsearch(const void *, const void *, u32, u32, void *);
 extern "C" s32 func_00092C4C(u32 num, const CccEntry *table, const u16 *map, u16 code) {
     CccEntry key;
     key.end = code;
@@ -208,6 +215,7 @@ extern "C" s32 func_00092C4C(u32 num, const CccEntry *table, const u16 *map, u16
     return 0;
 }
 #else
+INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00092C04);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00092C4C);
 #endif
 
