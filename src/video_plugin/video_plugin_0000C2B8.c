@@ -1456,7 +1456,86 @@ void func_0000F420(s32 arg0) {
     func_000001DC(1);
 }
 
+#if FW_VERSION == 100
+struct InfoF43C { s32 w0, w4, w8, wC; u8 pad[0x30]; };
+struct PlayerF43C {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22();
+    virtual s32 v23(s32, s32, s32, s32, void *); /* +0x5C */
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42();
+    virtual s32 v43(); /* +0xAC */
+    virtual void v44(); /* +0xB0 */
+    virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48();
+    virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52();
+    virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56();
+    virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60();
+    virtual void v61();
+    virtual s32 v62(InfoF43C *); /* +0xF8 */
+};
+struct ObjF43C {
+    s32 m0;
+    s32 m4;
+    PlayerF43C *m8;
+    s32 mC;
+    s32 m10;
+    s32 m14;
+    u8 pad18[0x24];
+    s32 m3C;
+};
+extern "C" const char D_00041CE8[];
+extern "C" const char D_00041D04[];
+extern "C" const char D_00041D20[];
+extern "C" const char D_00041D3C[];
+
+extern "C" void func_0000F43C(ObjF43C *self) {
+    if (self->m10 == 0) return;
+    s32 mode = func_00001AFC_v100(self->m10);
+    s32 txt;
+    switch (mode) {
+    case 0:
+        txt = scePaf_BB3CBD19(self->m4, (M2C_UNK *)D_00041D20, -1);
+        self->m3C = 0;
+        break;
+    case 1:
+        txt = scePaf_BB3CBD19(self->m4, (M2C_UNK *)D_00041D3C, -1);
+        self->m3C = mode;
+        break;
+    case 2:
+        txt = scePaf_BB3CBD19(self->m4, (M2C_UNK *)D_00041D04, -1);
+        self->m3C = mode;
+        break;
+    case 3:
+        txt = scePaf_BB3CBD19(self->m4, (M2C_UNK *)D_00041CE8, -1);
+        self->m3C = mode;
+        break;
+    default:
+        self->m3C = 0;
+        txt = 0;
+        break;
+    }
+    if (self->m14 != 0 && txt != 0) {
+        ((void (*)(s32, s32, s32))func_0000AC14)(self->m14, 5, txt);
+    }
+    if (self->m8 != 0) {
+        self->m8->v43();
+        InfoF43C info;
+        if (self->m8->v62(&info) == 0 && info.w0 == 1) {
+            self->m8->v23(1, info.wC, 0, 2, info.pad);
+        }
+        self->m8->v44();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000F43C);
+#endif
 
 s32 func_0000F5B8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x38);
