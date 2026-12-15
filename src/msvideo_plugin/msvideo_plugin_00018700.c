@@ -445,7 +445,37 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00047B88);
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00019134);
 
+#if FW_VERSION == 100
+namespace vsh { void Infobar_Close(); }
+extern "C" s32 D_0007E598;
+extern "C" const char D_00047B88[];
+extern "C" void func_000004F8(void);
+
+extern "C" s32 func_00019258(void) {
+    vsh::ShowButtonNavigation_Back(false);
+    vsh::Infobar_Close();
+    if (__builtin_expect(D_000663F8 != 0, 1)) {
+        paf::PhWidget *w = *(paf::PhWidget **) ((u8 *) D_000663F8 + 0x24);
+        if (__builtin_expect(w != 0, 0)) {
+            w->ShowFade(0.0f, true, 0);
+        }
+    }
+    if (__builtin_expect(D_0007E598 != 0, 1)) {
+        func_0001CDA0(D_0007E598, -1);
+    }
+    paf::View *v = paf::View::Find(D_00047B88);
+    if (v != 0) {
+        void **iface = (void **) v->GetInterface(1);
+        if (iface != 0) {
+            ((void (*)(s32, float)) iface[0x2C / 4])(0, 0.0f);
+        }
+    }
+    func_000004F8();
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00019258);
+#endif
 
 Class_00063900::~Class_00063900() {
     D_0007E540 = 0;
