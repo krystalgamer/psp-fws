@@ -1014,7 +1014,50 @@ s32 func_00002AE8(u32 cmd, SceAtaDrive *drive, u32 *args)
 	return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_00002C84(u32 id) {
+    s32 cnt = 0;
+    s32 timer;
+    u8 r2, rE;
+
+    sceAtaWaitBusBusy1();
+    if (sceKernelDipswAll() & 0x10000) {
+        timer = func_00001274(0xE4E1C00);
+        goto loop;
+    err_stat:
+        func_000012D4(timer);
+        return 0x8021100F;
+    err_to:
+        (void)ATA_STATUS;
+        return 0xC021A004;
+    } else {
+        timer = func_00001274(0x1312D000);
+        goto loop;
+    }
+loop:
+    r2 = ATA_NSECTOR;
+    rE = ATA_ALTSTATUS;
+    __asm__ volatile("sync");
+    if (rE & 1) {
+        goto err_stat;
+    }
+    if (func_000012C8() == 1) {
+        goto err_to;
+    }
+    sceAtaIsNormalDriveStat(id);
+    if (cnt != 0) {
+        sceKernelDelayThread(100);
+    }
+    cnt++;
+    if (((r2 & 7) == 6) && (rE & 0x80) && !(rE & 8)) {
+        goto loop;
+    }
+    func_000012D4(timer);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/atacmd", func_00002C84);
+#endif
 #endif
 
 #if FW_VERSION >= 282
