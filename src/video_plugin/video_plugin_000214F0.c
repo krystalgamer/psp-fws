@@ -4986,7 +4986,36 @@ extern "C" s32 func_000264A4(s32 self_raw, s32 type, s32 idx, s32 out_raw) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000264A4);
 #endif
 
+#if FW_VERSION == 100
+struct Ent2657C { s32 w0; s32 w4; s32 w8; s32 wC; s32 w10; u32 w14; };
+struct Obj2657C { u8 *p0; };
+extern "C" s32 func_0002657C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+    Obj2657C *self = (Obj2657C *)a0;
+    void **out = (void **)a4;
+    s32 cnt = 0;
+    if (a3 < 0 || a3 >= func_00026370((s32)self, a1, a2)) return 6;
+    bool found = false;
+    for (s32 i = 0; i < func_000262E4((s32)self); i++) {
+        Ent2657C *e = (Ent2657C *)func_00025404((s32 **)(self->p0 + 0x304), i);
+        if (e->w8 == a1) {
+            u32 f = e->w14;
+            u32 m = f & 0xFF00;
+            if ((a2 != 0 ? (m == 1) : (m == 0)) || f == 0) {
+                cnt++;
+                if (cnt == a3 + 1) {
+                    *out = e;
+                    found = true;
+                    break;
+                }
+            }
+        }
+    }
+    if (found) return 0;
+    return 6;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002657C);
+#endif
 #endif
 
 #if FW_VERSION < 271
