@@ -7141,9 +7141,122 @@ skip:
     }
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0001155C);
+#if FW_VERSION == 100
+extern "C" s32 func_00012994(s32);
+extern "C" s32 func_00020064(s32, s32);
+extern "C" s32 func_0002715C(s32, s32);
+struct V1155C_76C {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual s32 v10();
+};
+struct V1155C_978 {
+    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual s32 vC(void *);
+};
+struct Obj1155C {
+    u8 pad0[0x40];
+    u8 m40[0x72C];
+    V1155C_76C *p76C;
+    u8 pad770[0x48];
+    volatile s32 state;
+    u8 pad7BC[0x58];
+    u8 f814;
+    u8 pad815[0x163];
+    V1155C_978 *p978;
+};
 
+extern "C" s32 func_0001155C(s32 a0, s32 a1) {
+    Obj1155C *self = (Obj1155C *)a0;
+    s32 msg[6];
+    switch (a1) {
+    case 0: break;
+    case 1:
+        func_00012994((s32)self);
+        break;
+    case 2:
+        self->f814 = 0;
+        break;
+    }
+    msg[0] = 3;
+    msg[5] = 0;
+    s32 r = func_0001FFF4((s32)&self->m40, (s32)&msg[3]);
+    self->p76C->v10();
+    if (r == 0) {
+        if (func_00020064((s32)&self->m40, (s32)&msg[1]) == 0) {
+            func_0002011C(&self->m40, &msg[2]);
+        }
+    }
+    msg[4] = 6;
+    func_0002715C((s32)&self->m40, 1);
+    self->state = 0;
+    if (self->p978 != 0) {
+        self->p978->vC(msg);
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0001155C);
+#endif
+
+#if FW_VERSION == 100
+extern "C" s32 func_0001FCD4(s32);
+extern "C" s32 func_00012994(s32);
+struct V11658 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6();
+    virtual s32 v1C(s32, s32);
+};
+struct Obj11658 {
+    u8 pad0[0x40];
+    u8 m40[0x72C];
+    V11658 *p76C;
+    u8 pad770[0x48];
+    volatile s32 state;
+    u8 pad7BC[0x58];
+    volatile u8 f814;
+};
+
+extern "C" s32 func_00011658(s32 a0, s32 a1) {
+    Obj11658 *self = (Obj11658 *)a0;
+    s32 r;
+    switch (self->state) {
+    case -3:
+    case -2:
+    case -1:
+    case 3:
+        self->p76C->v1C(0, 1);
+        break;
+    }
+    switch (a1) {
+    case 0:
+        r = func_0001FCD4((s32)&self->m40);
+        if (r == 0) {
+            self->state = 0;
+        }
+        break;
+    case 1:
+        r = func_0001FCD4((s32)&self->m40);
+        if (r == 0) {
+            self->state = 0;
+            func_00012994((s32)self);
+        }
+        break;
+    case 2:
+        r = func_0001FCD4((s32)&self->m40);
+        if (r == 0) {
+            self->f814 = 0;
+            self->state = 0;
+        }
+        break;
+    default:
+        r = 1;
+        break;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00011658);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0001FE14(s32);
