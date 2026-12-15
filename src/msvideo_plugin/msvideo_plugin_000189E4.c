@@ -36,7 +36,55 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00018A1C);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00018AAC);
 
+#if FW_VERSION == 100
+struct E18D88 { s32 a, b, c; };
+struct Iter18D88 {
+    E18D88 *p;
+    Iter18D88() : p(0) {}
+    Iter18D88(E18D88 *x) : p(x) {}
+    ~Iter18D88() {}
+    Iter18D88 operator+(s32 n) const { Iter18D88 a(*this); a.p += n; return Iter18D88(a.p); }
+    void operator++() { p++; }
+};
+typedef Iter18D88 (*Erase18D88Fn)(void *, Iter18D88, Iter18D88);
+struct V_195C8;
+struct It_194A8;
+extern "C" It_194A8 func_000194A8(V_195C8 *, const It_194A8 &, const It_194A8 &);
+extern "C" void func_000414B8(s32, s32);
+struct Vec18D88 {
+    E18D88 *data;
+    s32 count;
+    s32 cap;
+    s32 unkC;
+    s32 size() const { return count; }
+    E18D88 &operator[](s32 i) { return data[i]; }
+    Iter18D88 begin() { return Iter18D88(data); }
+    Iter18D88 erase(Iter18D88 pos) {
+        return ((Erase18D88Fn)func_000194A8)(this, pos, pos + 1);
+    }
+};
+struct Obj18D88 {
+    s32 f0, f4, f8;
+    Vec18D88 vec;
+    s32 f1C;
+};
+
+extern "C" void func_00018D88(Obj18D88 *self, s32 idx) {
+    if (idx < 0 || idx >= self->vec.size()) return;
+    s32 item = self->vec[idx].c;
+    if (self->f1C != 0) {
+        func_000414B8(self->f1C, item);
+    }
+    Iter18D88 it = self->vec.begin();
+    for (s32 i = idx; i > 0; i--) {
+        ++it;
+    }
+    self->vec.erase(it);
+    func_000189E4((s32)self);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00018D88);
+#endif
 
 #if FW_VERSION == 100
 struct V_195C8;

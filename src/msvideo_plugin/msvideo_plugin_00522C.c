@@ -3174,7 +3174,50 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000BB50);
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+struct PageBC20 {
+    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual void vC(); virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C(); virtual void v20(); virtual s32 v24();
+    virtual void v28();
+    u8 pad4[0xC];
+    u8 f10;
+    u8 pad11[7];
+    u8 f18;
+    u8 pad19[0xF];
+    paf::PhXmList *list;
+    u8 pad2C[0x9];
+    u8 f35;
+};
+struct PageItemEFE4;
+extern "C" PageItemEFE4 *func_0000EFE4(PageItemEFE4 *);
+extern "C" void _ZN3paf8PhXmList8FocusOutEf(paf::PhXmList *, float);
+
+extern "C" M2C_UNK func_0000BC20(float f, s32 a0) {
+    PageBC20 *self = (PageBC20 *)a0;
+    if (self->f10 != 0) {
+        if (self->list != 0) {
+            _ZN3paf8PhXmList8FocusOutEf(self->list, 0.0f);
+            self->list->HideFade(f, true, 0);
+        }
+        if (self->f10 != 0) {
+            self->v14();
+            if (self->f18 != 0 && func_0000EF10(self) == 0) {
+                PageBC20 *next = (PageBC20 *)func_0000EFE4((PageItemEFE4 *)self);
+                if (next != 0 && func_0000EF10(next) == 0) {
+                    next->v28();
+                    next->v18();
+                }
+            }
+        }
+        self->f35 = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000BC20);
+#endif
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 280
