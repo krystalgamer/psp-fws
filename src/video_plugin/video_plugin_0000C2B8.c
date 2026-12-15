@@ -11,7 +11,65 @@ template <> void paf::SurfaceRCPtr<Rc_00005294>::AddRef();
 template <> void paf::SurfaceRCPtr<Rc_0000504C>::AddRef();
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+struct VObjC2B8 {
+    virtual ~VObjC2B8();
+    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
+    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
+    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
+    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
+    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
+    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
+    virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74();
+    virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84();
+    virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94();
+    virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4();
+    virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4();
+    virtual void vB8(); virtual void vBC(); virtual void vC0(); virtual void vC4();
+    virtual void vC8(); virtual void vCC();
+    virtual s32 vD0(void *);
+    virtual void vD4(); virtual void vD8(); virtual void vDC(); virtual void vE0();
+    virtual void vE4(); virtual void vE8();
+    virtual s32 vEC();
+};
+struct ObjC2B8 {
+    s32 f0;
+    s32 f4;
+    VObjC2B8 *obj;
+    u8 padC[0x38];
+    u8 f44;
+};
+
+extern "C" s32 func_0000C2B8(s32 a0, s32 a1, s32 a2) {
+    ObjC2B8 *self = (ObjC2B8 *)a0;
+    s32 r = 0;
+    self->f44 = 0;
+    if (self->obj != 0) {
+        r = self->obj->vEC();
+        if (r != 0) {
+            if (self->obj != 0) {
+                delete self->obj;
+            }
+            self->obj = 0;
+        } else {
+            s32 p[3];
+            p[0] = 0;
+            p[1] = a1;
+            p[2] = a2;
+            r = self->obj->vD0(p);
+            if (r != 0) {
+                if (self->obj != 0) {
+                    delete self->obj;
+                }
+                self->obj = 0;
+            }
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000C2B8);
+#endif
 
 void func_0000C38C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
