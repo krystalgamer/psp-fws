@@ -454,7 +454,53 @@ void func_00001320(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 func_00001334(s32 req, struct sockaddr_in *dst, struct sockaddr_in *gateway, struct sockaddr_in *netmask, s32 flags) {
+    struct {
+        struct rt_msghdr rtm;
+        u8 space[0x200];
+    } msg;
+    u8 *cp = msg.space;
+    s32 s;
+    s32 l;
+    s32 ret;
+
+    s = sceNetInetSocket(17, 3, 0);
+    if (s < 0) {
+        return 0x80410280;
+    }
+    memset(&msg, 0, sizeof(msg));
+    msg.rtm.rtm_type = req;
+    msg.rtm.rtm_flags = flags;
+    msg.rtm.rtm_version = 3;
+    msg.rtm.rtm_seq = ++D_0002EB40;
+    if (dst != NULL) {
+        msg.rtm.rtm_addrs |= 1;
+        l = RT_ROUNDUP(dst->sin_len);
+        func_0002C864(cp, dst, l);
+        cp += l;
+    }
+    if (gateway != NULL) {
+        msg.rtm.rtm_addrs |= 2;
+        l = RT_ROUNDUP(gateway->sin_len);
+        func_0002C864(cp, gateway, l);
+        cp += l;
+    }
+    if (netmask != NULL) {
+        msg.rtm.rtm_addrs |= 4;
+        l = RT_ROUNDUP(netmask->sin_len);
+        func_0002C864(cp, netmask, l);
+        cp += l;
+    }
+    l = cp - (u8 *)&msg;
+    msg.rtm.rtm_msglen = l;
+    ret = (sceNetInetSend(s, &msg, l, 0) < 0) ? 0x80410209 : 0;
+    sceNetInetClose(s);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet", func_00001334);
+#endif
 
 #if FW_VERSION < 201
 s32 func_000014DC(char **bufp, u32 *lenp)
@@ -501,7 +547,73 @@ retry:
 INCLUDE_ASM("nonmatchings/pspnet_inet", func_000014DC);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00001624(s32 sock, void *msg, s32 type, void *dst, void *gw, void *mask, s32 flags, s32 seq) {
+    struct rt_msghdr *rtm = (struct rt_msghdr *)msg;
+    u8 *cp = (u8 *)msg + sizeof(struct rt_msghdr);
+    s32 pid;
+    s32 l;
+    s32 ret = 0;
+
+    pid = sceKernelGetThreadId();
+    if (__builtin_expect(pid < 0, 0)) {
+        return pid;
+    }
+    if (type != 2) {
+        memset(rtm, 0, sizeof(struct rt_msghdr) + 0x200);
+        rtm->rtm_flags = flags;
+        rtm->rtm_version = 3;
+        if (type == 1) {
+            rtm->rtm_inits = 4;
+            rtm->rtm_rmx.rmx_expire = 0;
+        }
+        if (dst != NULL) {
+            rtm->rtm_addrs |= 1;
+            l = RT_ROUNDUP(((struct sockaddr *)dst)->sa_len);
+            func_0002C864(cp, dst, l);
+            cp += l;
+        }
+        if (gw != NULL) {
+            rtm->rtm_addrs |= 2;
+            l = RT_ROUNDUP(((struct sockaddr *)gw)->sa_len);
+            func_0002C864(cp, gw, l);
+            cp += l;
+        }
+        if (mask != NULL) {
+            rtm->rtm_addrs |= 4;
+            l = RT_ROUNDUP(((struct sockaddr *)mask)->sa_len);
+            func_0002C864(cp, mask, l);
+            cp += l;
+        }
+        rtm->rtm_msglen = cp - (u8 *)rtm;
+    }
+    rtm->rtm_type = type;
+    rtm->rtm_seq = seq;
+    l = rtm->rtm_msglen;
+    if (sceNetInetSend(sock, rtm, l, 0) < 0) {
+        ret = 0x80410281;
+    } else {
+        while (1) {
+            l = sceNetInetRecv(sock, rtm, sizeof(struct rt_msghdr) + 0x200, 0);
+            if (l <= 0) {
+                break;
+            }
+            if (rtm->rtm_seq != seq) {
+                continue;
+            }
+            if (rtm->rtm_pid == pid) {
+                break;
+            }
+        }
+        if (l < 0) {
+            ret = 0x80410282;
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet", func_00001624);
+#endif
 
 s32 sceNetConfigGetDNS(SceNetBytes4 *primary, SceNetBytes4 *secondary) {
     if (primary != NULL) {

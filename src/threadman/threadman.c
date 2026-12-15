@@ -3727,7 +3727,81 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelWaitEventFlag);
 
 INCLUDE_ASM("nonmatchings/threadman", sceKernelWaitEventFlagCB);
 
+#if FW_VERSION == 100
+s32 sceKernelPollEventFlag(SceUID evid, u32 bits, u32 waitMode, u32 *outBits) {
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *uid;
+    SceWaitQ *wq;
+    SceEventFlag *evf;
+    u32 cur;
+    s32 match;
+    s32 intr;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (k1IsUserMode() && (s32)((u32)outBits | ((u32)outBits + 4)) < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (__builtin_expect((waitMode & ~0x31U) != 0, 0) || __builtin_expect((waitMode & 0x30U) == 0x30U, 0)) {
+        setK1(oldK1);
+        return 0x80020195;
+    }
+    if (bits == 0) {
+        setK1(oldK1);
+        return 0x800201B1;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    cb = (SceSysmemUidCB *)((((u32)evid >> 7) << 2) | 0x88000000);
+    if (sceKernelGetUIDcontrolBlockWithType(evid, g_threadmanInfo.uidEventFlagType, &cb) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x8002019A;
+    }
+    uid = cb;
+    if (k1IsUserMode() && !(uid->attr & 4)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    wq = UID_CB_TO_DATA(uid, g_threadmanInfo.uidWaitQType, SceWaitQ);
+    evf = UID_CB_TO_DATA(uid, g_threadmanInfo.uidEventFlagType, SceEventFlag);
+    if (!(wq->attr & 0x200) && wq->numWaitThreads > 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201B0;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x44, ra, 4, evid, bits, waitMode, outBits);
+    }
+    if (__builtin_expect((waitMode & 1) != 0, 1)) {
+        cur = evf->currentPattern;
+        match = cur & bits;
+    } else {
+        cur = evf->currentPattern;
+        match = (cur & bits) == bits;
+    }
+    if (__builtin_expect(outBits != NULL, 0)) {
+        *outBits = cur;
+    }
+    if (!match) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201AF;
+    }
+    if (waitMode & 0x10) {
+        evf->currentPattern = 0;
+    }
+    if (waitMode & 0x20) {
+        evf->currentPattern &= ~bits;
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman", sceKernelPollEventFlag);
+#endif
 
 #if FW_VERSION < 270
 s32 sceKernelCancelEventFlag(SceUID evid, u32 setPattern, s32 *numWaitThreads) {
