@@ -146,7 +146,55 @@ s32 func_00006D74(SceWlanMac *mac) {
 
 INCLUDE_ASM("nonmatchings/wlan_00006B04", func_00006DFC);
 
+#if FW_VERSION == 100
+s32 func_00007060(SceWlanMac *mac, s32 dir, void *buf, s32 len) {
+    s32 dmaOp;
+    u32 dst, src, ctrl, attr;
+
+    dmaOp = mac->dmaOp;
+    if (len & 7) {
+        return -1;
+    }
+    if (dmaOp == 0) {
+        dmaOp = sceKernelDmaOpAlloc();
+        if (dmaOp == 0) {
+            return -3;
+        }
+        mac->dmaOp = dmaOp;
+    }
+    if (dir == 0) {
+        src = __builtin_allegrex_ext((u32)mac->bus.reg10, 0, 29);
+        dst = __builtin_allegrex_ext((u32)buf, 0, 29);
+        ctrl = 0x84481000;
+        attr = 0x0100C901;
+    } else {
+        dst = __builtin_allegrex_ext((u32)mac->bus.reg10, 0, 29);
+        src = __builtin_allegrex_ext((u32)buf, 0, 29);
+        ctrl = 0x88488000;
+        attr = 0x0100D009;
+    }
+    sceKernelDcacheWritebackInvalidateRange(buf, len);
+    if (len <= 0x200) {
+        s32 op = mac->dmaOp;
+        s32 words = len / 4;
+        u32 dctrl;
+        if (words == 0) {
+            words = 1;
+        }
+        dctrl = ctrl | words;
+        if (sceKernelDmaOpAssign(op, 0xFF, 0xFF, attr, 0) == 0) {
+            if (sceKernelDmaOpSetCallback(op, func_00009810, mac) == 0) {
+                sceKernelDmaOpSetupNormal(op, attr, src, dst, dctrl);
+            }
+        }
+    } else {
+        func_00009900(mac, dst, src, ctrl, attr, len);
+    }
+    return (sceKernelDmaOpEnQueue(dmaOp) == 0) ? 0 : -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan_00006B04", func_00007060);
+#endif
 
 s32 func_000071F8(SceSize args, void *argp) {
     SceWlanMac *mac = *(SceWlanMac **)argp;
