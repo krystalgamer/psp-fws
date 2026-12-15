@@ -888,13 +888,46 @@ void func_000098C8(void) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00009920(s32 size_s) {
+    u32 size = (u32)size_s;
+    if (D_00045A58 != 0) {
+        u32 ptr;
+        if (D_00045A60 >= size) {
+            ptr = D_00045A5C;
+            if ((size & 0x3F) != 0) {
+                size = (size & ~0x3FU) + 0x40;
+            }
+            D_00045A5C = ptr + size;
+            D_00045A60 -= size;
+        } else if (D_00045A68 >= size) {
+            ptr = D_00045A64;
+            if ((size & 0x3F) != 0) {
+                size = (size & ~0x3FU) + 0x40;
+            }
+            D_00045A64 = ptr + size;
+            D_00045A68 -= size;
+        } else {
+            sce_paf_private_printf("cFixedAlloc::Alloc() can't allocate (%d)\n", size);
+            ptr = 0;
+        }
+        return (s32)ptr;
+    } else {
+        sce_paf_private_printf("cFixedAlloc is not initialized!\n");
+        return 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009920);
+#endif
 
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041520);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004152C);
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004156C);
+#endif
 
 #if FW_VERSION == 100
 struct Appear9AD4 { u8 pad[0x5F0]; };
@@ -913,6 +946,32 @@ struct Widget9AD4 : public paf::PhWidget {
     s32 unk354;
     s32 unk358;
 };
+extern "C" void func_000099EC(Widget9AD4 *self, paf::PhWidget *parent, paf::PhAppear *appear) {
+    if (appear == 0) {
+        Appear9AD4 *a = (Appear9AD4 *)::operator new(0x5F0);
+        func_0002F7A4(a, self);
+        appear = (paf::PhAppear *)a;
+    }
+    _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(self, parent, appear);
+    *(void ***)self = (void **)&D_00041598;
+    self->unk334 = 0.0f;
+    self->unk330 = 0;
+    self->unk338 = 0;
+    self->unk33C = 0;
+    self->unk340 = 1;
+    self->unk344 = 0;
+    self->unk348 = 1;
+    self->flags |= 0x590;
+    vec4 c;
+    c.x = 0.0f;
+    c.y = 0.0f;
+    c.z = 0.0f;
+    c.w = 1.0f;
+    self->SetColor(c);
+    self->unk358 = 2;
+    self->unk354 = 0;
+    self->unk34C = 0;
+}
 extern "C" void func_00009AD4(Widget9AD4 *self, paf::PhWidget *parent, paf::PhAppear *appear) {
     if (appear == 0) {
         Appear9AD4 *a = (Appear9AD4 *)::operator new(0x5F0);
