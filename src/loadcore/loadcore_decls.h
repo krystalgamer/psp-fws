@@ -35,14 +35,14 @@ typedef struct {
     u16 e_shstrndx; /* 0x32 */
 } Elf32_Ehdr;
 typedef struct {
-    u32 p_type; /* 0x0 */
-    u32 p_offset; /* 0x4 */
-    u32 p_vaddr; /* 0x8 */
-    u32 p_paddr; /* 0xC */
-    u32 p_filesz; /* 0x10 */
-    u32 p_memsz; /* 0x14 */
-    u32 p_flags; /* 0x18 */
-    u32 p_align; /* 0x1C */
+    unsigned long p_type; /* 0x0 */
+    unsigned long p_offset; /* 0x4 */
+    unsigned long p_vaddr; /* 0x8 */
+    unsigned long p_paddr; /* 0xC */
+    unsigned long p_filesz; /* 0x10 */
+    unsigned long p_memsz; /* 0x14 */
+    unsigned long p_flags; /* 0x18 */
+    unsigned long p_align; /* 0x1C */
 } Elf32_Phdr;
 typedef struct {
     u32 sh_name; /* 0x0 */

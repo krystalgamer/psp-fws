@@ -34,14 +34,14 @@ typedef struct {
     u16 e_shstrndx; /* 0x32 */
 } Elf32_Ehdr;
 typedef struct {
-    u32 p_type; /* 0x0 */
-    u32 p_offset; /* 0x4 */
-    u32 p_vaddr; /* 0x8 */
-    u32 p_paddr; /* 0xC */
-    u32 p_filesz; /* 0x10 */
-    u32 p_memsz; /* 0x14 */
-    u32 p_flags; /* 0x18 */
-    u32 p_align; /* 0x1C */
+    unsigned long p_type; /* 0x0 */
+    unsigned long p_offset; /* 0x4 */
+    unsigned long p_vaddr; /* 0x8 */
+    unsigned long p_paddr; /* 0xC */
+    unsigned long p_filesz; /* 0x10 */
+    unsigned long p_memsz; /* 0x14 */
+    unsigned long p_flags; /* 0x18 */
+    unsigned long p_align; /* 0x1C */
 } Elf32_Phdr;
 typedef struct {
     u32 sh_name; /* 0x0 */
@@ -55,6 +55,22 @@ typedef struct {
     u32 sh_addralign; /* 0x20 */
     u32 sh_entsize; /* 0x24 */
 } Elf32_Shdr;
+
+typedef struct {
+    u32 magic; /* 0x0 "~PSP" */
+    u16 modAttribute; /* 0x4 */
+    u16 compAttribute; /* 0x6 */
+    u8 unk8[0x1F];
+    s8 nSegments; /* 0x27 */
+    u32 elfSize; /* 0x28 */
+    u32 pspSize; /* 0x2C */
+    u32 entry; /* 0x30 */
+    s32 modInfoOffset; /* 0x34 */
+    u32 bssSize; /* 0x38 */
+    s16 segAlign[4]; /* 0x3C */
+    u32 segAddress[4]; /* 0x44 */
+    u32 segSize[4]; /* 0x54 */
+} PspHeader;
 
 /* loadcore exec file info (1.00 copy in loadelf.c). Offsets 0x8, 0x10, 0x20, 0x28, 0x34-0x3C, 0x48-0x58, 0x70-0x80 confirmed in the 1.00 asm;
    names from uOFW (6.60 layout, same offsets up to here). */
