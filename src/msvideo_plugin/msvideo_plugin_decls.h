@@ -5642,7 +5642,7 @@ void func_00003194(s32);
 #else
 s32 func_00003194(s32);
 #endif
-s32 func_00003238(s32);
+void func_00003238(s32);
 void func_00003310(void *arg0);
 void func_0000331C(void *arg0);
 s32 func_00003684(s32);
@@ -5803,7 +5803,7 @@ void func_0000B890(void);
 void func_0000BB58(void);
 void func_0000BBA0(void);
 M2C_UNK func_0000BC20(f32, s32);
-M2C_UNK func_0000C06C(s32, s32, M2C_UNK, M2C_UNK);
+void func_0000C06C(s32, s32, void *, M2C_UNK);
 void func_0000C14C_a(s32, s32, s32, s32) __asm__("func_0000C14C");
 void func_0000C94C(void);
 void func_0000C994(void);
@@ -6527,7 +6527,7 @@ void func_0001BA94(s32 **arg0);
 s32 func_0001BAD4(s32 arg0);
 void func_0001BB90(s32 *a, s32 b);
 void func_0001BED0(struct Unk_func_0001BED0_0 *arg0);
-s32 func_0001BF00(s32);
+void func_0001BF00(s32);
 s32 func_0001BFF8(void);
 void func_0001C020(s32 **arg0);
 void func_0001C04C(s32 **arg0);

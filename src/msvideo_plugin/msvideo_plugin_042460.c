@@ -1611,7 +1611,37 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004BB24);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+struct Node4BBA8 { u32 w0; u32 w4; };
+struct Obj4BBA8 {
+    u8 pad0[0x90];
+    s32 sub90;
+    u8 pad94[0x30];
+    u32 wC4;
+    u8 padC8[0x40];
+    Node4BBA8 *p108;
+};
+extern "C" u32 func_0004B4B0(s32 *, u32);
+
+extern "C" s32 func_0004BBA8(s32 self_, s32 idx_, s32 out_) {
+    Obj4BBA8 *self = (Obj4BBA8 *)self_;
+    u32 idx = (u32)idx_;
+    u32 *out = (u32 *)out_;
+    u32 base = self->p108->w4;
+    if (idx < base || idx > self->wC4 + base) return 0x2009;
+    *out = 0;
+    u32 a, b, c;
+    s32 r = func_0004AC04(self, idx, &a, &b, &c);
+    if (r != 0) return r;
+    a -= self->p108->w0;
+    for (u32 i = a; i < a + b; i++) {
+        *out += func_0004B4B0(&self->sub90, i);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004BBA8);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004BC84);
 
