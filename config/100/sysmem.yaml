@@ -55,6 +55,8 @@ segments:
     subsegments:
       - [0x80, c, sysmem]
       - [0x4084, c, sysmem_100_lowheap]
+      - [0x40DC, c, sysmem_100_405C]
+      - [0x4228, c, sysmem_100_41A8]
       - [0x43DC, c, sysmem_100_435C]
       - { start: 0xA748, type: prxpad, order: .text }
       - { start: 0xA750, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
