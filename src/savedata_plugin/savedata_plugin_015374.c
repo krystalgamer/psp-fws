@@ -113,7 +113,53 @@ void func_000169AC(u8 *flags, u8 bits) {
     *flags &= ~bits;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_00015654);
+extern "C" s32 func_00015654(void *a0) {
+    SfoCtx15374 *self = (SfoCtx15374 *)a0;
+    u8 buf[0x80];
+    void *ptr;
+    u32 sz;
+    void *out88;
+    s32 r;
+    s32 ret;
+
+    r = func_00014FB0((s32)self, (s32)D_00021C24[7], (s32)&ptr, (s32)&sz);
+    if (r < 0) {
+        ret = (s32)0x80083007;
+        goto out;
+    }
+    if (__builtin_expect(sz != 0x80, 0)) {
+        ret = (s32)0x8008400D;
+        goto out;
+    }
+    sce_paf_private_memcpy(buf, ptr, 0x80);
+    sce_paf_private_memset(buf, 0, 0x10);
+    sce_paf_private_memset(buf + 0x20, 0, 0x20);
+    r = func_00016CA4(buf + 0x20, self->data, self->size, ((self->size + 15) >> 4) << 4, 2);
+    if (r < 0) {
+        ret = (s32)0x80083008;
+        goto out;
+    }
+    func_00016988(buf, 1);
+    r = func_0001E0CC(self->sf, D_00021C24[7], &out88);
+    if (r != 0) {
+        ret = (s32)0x80083008;
+        goto out;
+    }
+    r = func_0001BF30(self->sf, (SfEntryRef *)out88, buf, 0x80);
+    if (r != 0) {
+        ret = (s32)0x80083008;
+        goto out;
+    }
+    r = func_00016CA4(buf + 0x10, self->data, self->size, ((self->size + 15) >> 4) << 4, 1);
+    if (r < 0) {
+        ret = (s32)0x80083008;
+        goto out;
+    }
+    r = func_0001BF30(self->sf, (SfEntryRef *)out88, buf, 0x80);
+    ret = (r == 0) ? 0 : (s32)0x80083008;
+out:
+    return ret;
+}
 
 void func_00016C28(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
@@ -336,7 +382,35 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_00015FF8);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_00016250);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_00016428);
+extern "C" s32 func_00016428(void *a0, const char *entry) {
+    SfoCtx15374 *self = (SfoCtx15374 *)a0;
+    char table[99][0x20];
+    u32 outSz;
+    void *id;
+    s32 r;
+    s32 ret;
+    sce_paf_private_memset(table, 0, sizeof(table));
+    r = func_00013118(self->sf, D_00021C24[5], (void **)table, &outSz);
+    if (r != 0) {
+        ret = 0x80083006;
+        goto out;
+    }
+    s32 i;
+    for (i = 0; i < 99; i++) {
+        if (table[i][0] == 0) break;
+        if (table[i][0] == entry[0] && sce_paf_private_strcmp(table[i], entry) == 0) break;
+    }
+    sce_paf_private_memcpy(table[i], entry, 0x20);
+    r = func_0001E0CC(self->sf, D_00021C24[5], &id);
+    if (__builtin_expect(r != 0, 0)) {
+        ret = 0x80083006;
+        goto out;
+    }
+    r = func_0001BF30(self->sf, (SfEntryRef *)id, table, sizeof(table));
+    ret = (r == 0) ? 0 : 0x80083006;
+out:
+    return ret;
+}
 
 void func_00016560(s32 arg0, s8 arg1) {
     M2C_FIELD(((arg0 * 8) + D_00021CB8), s8 *, 6) = arg1;
