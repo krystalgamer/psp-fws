@@ -3817,7 +3817,70 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000C9E8);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+struct PageAC7C {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3(); /* +0x0C */
+    virtual void v4(); /* +0x10 */
+    virtual void v5();
+    virtual void v6(); /* +0x18 */
+    virtual void v7();
+    virtual void v8();
+    virtual s32 v9(); /* +0x24 */
+    virtual void v10(); /* +0x28 */
+    u8 pad4[0xC];
+    u8 m10;
+    s32 m14;
+    u8 m18;
+    void Close() {
+        if (this->m10 && this->v9() != 0) {
+            this->v3();
+            PageAC7C *next = 0;
+            if (this->m18 && func_0000EF10(this) == 0) {
+                next = (PageAC7C *)func_0000EFE4((PageItemEFE4 *)this);
+            }
+            this->m10 = 0;
+            this->m14 = 0;
+            if (next != 0 && func_0000EF10(next) == 0) {
+                next->v10();
+                next->v6();
+            }
+        }
+    }
+};
+struct ObjAC7C {
+    u8 pad0[0x20];
+    s32 m20;
+    u8 pad24[0x10];
+    u8 m34;
+    u8 pad35[0x1B];
+    PageAC7C *m50;
+    PageAC7C *m54;
+    u8 m58;
+    u8 m59;
+};
+extern "C" void func_00002DE0(s32);
+
+extern "C" void func_0000AC7C(void *a0) {
+    ObjAC7C *self = (ObjAC7C *)a0;
+    if (self->m50 != 0) {
+        self->m50->Close();
+    }
+    if (self->m54 != 0) {
+        self->m54->Close();
+    }
+    self->m59 = 0;
+    self->m34 = 0;
+    if (self->m20 != 0) {
+        func_00003EFC(self->m20);
+        func_00002DE0(self->m20);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000AC7C);
+#endif
 #endif
 
 #if FW_VERSION == 103
