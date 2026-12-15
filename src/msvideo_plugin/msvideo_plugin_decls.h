@@ -6001,7 +6001,11 @@ void func_00012FDC(s32 arg0, s32 arg1);
 void func_00012FF8(s32 arg0, s32 arg1);
 void func_00013014(s32 a, u8 b);
 void func_00013034(s32 arg0, s32 arg1, s32 arg2);
+#if FW_VERSION == 100
+void func_00013050(s32 arg0, s32 *arg1, s32 *arg2);
+#else
 void func_00013050(s32 arg0);
+#endif
 void func_0001306C(s32 a);
 s32 func_000130A0(s32);
 void func_000130F4(s32 a);
@@ -6245,7 +6249,13 @@ s32 func_00015790(void);
 M2C_UNK func_00015830(s32);
 s32 func_0001598C(void);
 s32 func_00015A80(void);
+#if FW_VERSION == 100
+struct Tbl4_15CE8 { s32 w[4]; };
+extern const Tbl4_15CE8 D_000630EC;
+s32 func_00015CE8(u8 *self, s32 *outA, s32 *outB);
+#else
 M2C_UNK func_00015CE8(s32);
+#endif
 s32 func_00015E20(s32 arg0);
 s32 func_00015EE8(s32 arg0);
 s32 func_00015EF0(s32 arg0);

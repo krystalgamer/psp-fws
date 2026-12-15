@@ -7707,7 +7707,43 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_0006314C);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+extern "C" s32 func_00015CE8(u8 *self, s32 *outA, s32 *outB) {
+    Tbl4_15CE8 tbl = D_000630EC;
+    if (outA == 0 || outB == 0) return 1;
+    u8 *sub = self + 0x40;
+    switch (*(s32 *)(sub + 0x60)) {
+    case 0:
+        switch (func_0001FFBC(sub)) {
+        case 0:
+            *outA = 2;
+            *outB = 1;
+            break;
+        case 2:
+            *outA = 3;
+            *outB = tbl.w[func_0001FFD8(sub)];
+            break;
+        case 3:
+            *outA = -3;
+            *outB = tbl.w[func_0001FFD8(sub)];
+            break;
+        }
+        break;
+    case 1:
+        *outB = 1;
+        *outA = 1;
+        break;
+    case 2:
+    case 3:
+        *outB = 1;
+        *outA = 0;
+        break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00015CE8);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
