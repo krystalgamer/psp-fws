@@ -584,7 +584,61 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003BCA4);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003C270);
 
+#if FW_VERSION == 100
+struct S3EE18;
+extern "C" s32 func_0003EE18(S3EE18 *, u8);
+extern "C" s32 func_0003D2A0(s32);
+struct P94_3C674 {
+    void **vt;
+};
+struct S_3C674 {
+    u8 pad0[0x94];
+    P94_3C674 *p94;
+    u8 pad98[4];
+    s32 lock9C;
+    u8 padA0[0x48];
+    s32 wE8;
+    s32 wEC;
+    u8 padF0[8];
+    s32 wF8;
+    s32 wFC;
+    u8 pad100[0x91C];
+    s32 subA1C;
+};
+
+extern "C" s32 func_0003C674(s32 self_raw, s32 a1, s32 a2) {
+    S_3C674 *self = (S_3C674 *) self_raw;
+    switch (self->wE8) {
+    case 1:
+        break;
+    case 2:
+        func_0002C61C((s32) &self->lock9C);
+        func_0003EE18((S3EE18 *) &self->subA1C, 1);
+        func_0002C600((s32) &self->lock9C);
+        func_0003D2A0((s32) self);
+        ((void (*)(P94_3C674 *)) self->p94->vt[0x5C / 4])(self->p94);
+        self->wE8 = a1;
+        self->wEC = a2;
+        ((void (*)(P94_3C674 *)) self->p94->vt[0x60 / 4])(self->p94);
+        break;
+    case 3:
+        func_0002C61C((s32) &self->lock9C);
+        func_0003EE18((S3EE18 *) &self->subA1C, 1);
+        func_0002C600((s32) &self->lock9C);
+        func_0003D2A0((s32) self);
+        ((void (*)(P94_3C674 *)) self->p94->vt[0x5C / 4])(self->p94);
+        self->wE8 = a1;
+        self->wEC = a2;
+        ((void (*)(P94_3C674 *)) self->p94->vt[0x60 / 4])(self->p94);
+        break;
+    default:
+        break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003C674);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003C73C);
 
