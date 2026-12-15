@@ -4335,14 +4335,12 @@ void func_0000D2A4(void) {
     }
 }
 
-void func_0000B6AC(struct Unk_func_0000B6AC_0 *arg0) {
+void func_0000B6AC(struct Unk_func_0000B6AC_0 *arg0, s32 a1, s32 a2) {
     s32 temp_v0;
 
     temp_v0 = M2C_FIELD(arg0, s32 *, (0x2C + LAYOUT_103_P380 + LAYOUT_150_P4));
-    if (temp_v0 == 0) {
-
-    } else {
-        func_00020360(temp_v0);
+    if (temp_v0 != 0) {
+        func_00020360(temp_v0, a1, a2);
     }
 }
 

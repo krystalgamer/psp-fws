@@ -630,7 +630,51 @@ extern "C" void func_0002031C(Class_00063FA0 *self, s32 a1, s32 a2) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0002031C);
 #endif
 
+#if FW_VERSION == 100
+struct Pair20360 { s32 a, b; };
+struct Iter20360 {
+    Pair20360 *p;
+    Iter20360() : p(0) {}
+    Iter20360(Pair20360 *x) : p(x) {}
+    ~Iter20360() {}
+    bool operator!=(const Iter20360 &o) const { return p != o.p; }
+    Pair20360 &operator*() { return *p; }
+    Iter20360 operator++(int) { Iter20360 tmp(*this); p++; return tmp; }
+};
+struct Vec20360 {
+    void *data;
+    s32 count;
+    Iter20360 begin() { return Iter20360((Pair20360 *) data); }
+    Iter20360 end() { return Iter20360((Pair20360 *) data + count); }
+};
+struct V_205D0;
+struct E_205D0;
+extern "C" void func_000205D0(V_205D0 *, E_205D0 *);
+
+struct Obj20360 {
+    u8 pad0[0x330];
+    Vec20360 vec;
+};
+
+extern "C" void func_00020360(s32 arg0, s32 a, s32 b) {
+    Obj20360 *self = (Obj20360 *) arg0;
+    s32 found = 0;
+    for (Iter20360 it = self->vec.begin(); it != self->vec.end(); it++) {
+        if ((*it).a == a && (*it).b == b) {
+            found = 1;
+            break;
+        }
+    }
+    if (!found) {
+        Pair20360 item;
+        item.a = a;
+        item.b = b;
+        func_000205D0((V_205D0 *) &self->vec, (E_205D0 *) &item);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00020360);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000203F4);
 
