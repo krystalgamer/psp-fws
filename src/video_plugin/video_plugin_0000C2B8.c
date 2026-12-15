@@ -783,7 +783,97 @@ void func_0000DD80(s32 a0, s32 a1) {
     }
 }
 
+#if FW_VERSION == 100
+struct VideoCoreDDF8 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30();
+    virtual s32 v31(s32, s32); /* +0x7C */
+    virtual s32 v32(s32 *, s32 *); /* +0x80 */
+    virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36();
+    virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40();
+    virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
+    virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48();
+    virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52();
+    virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56();
+    virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60();
+    virtual void v61(); virtual void v62();
+    virtual s32 v63(s32 *); /* +0xFC */
+    virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67();
+    virtual void v68(); virtual void v69();
+    virtual s32 v70(s32, s32 *); /* +0x118 */
+};
+struct ObjDDF8 {
+    s32 m0, m4;
+    VideoCoreDDF8 *m8;
+    s32 mC, m10;
+    s32 m14;
+    u8 pad18[0x28];
+    s32 m40;
+    s32 m44, m48;
+    s32 m4C;
+};
+extern "C" void func_000001DC(s32);
+
+extern "C" void func_0000DDF8(s32 a0, s32 a1) {
+    ObjDDF8 *self = (ObjDDF8 *)a0;
+    struct { s32 v0; s32 v4; s32 mode; s32 speed; } st;
+    st.v4 = 0;
+    if (self->m8->v63(&st.v0) != 0) return;
+    if (self->m8->v70(st.v0, &st.v4) != 0) return;
+    if (st.v4 == 1 || self->m4C != 0) {
+        func_000001DC(2);
+        return;
+    }
+    if (self->m8->v32(&st.mode, &st.speed) != 0) return;
+    bool do_set = false;
+    switch (st.mode) {
+    case 3:
+        if (st.speed < 3) {
+            st.speed++;
+            do_set = true;
+        }
+        break;
+    case -3:
+    case 1:
+    case 2:
+        st.speed = 1;
+        do_set = true;
+        break;
+    default:
+        return;
+    }
+    if (do_set && self->m8->v31(3, st.speed) != 0) return;
+    s32 icon, msg;
+    switch (st.speed) {
+    case 2:
+        msg = 0x11;
+        icon = 4;
+        break;
+    case 3:
+        msg = 0x12;
+        icon = 5;
+        break;
+    case 1:
+    default:
+        msg = 0x10;
+        icon = 3;
+        break;
+    }
+    if (self->m14 != 0) {
+        func_0000B160(self->m14, icon);
+    }
+    self->m40 = 7;
+    func_0000DAD0((char *)self, msg);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000DDF8);
+#endif
 
 typedef s32 (*VFAC_DF88)(void *);
 typedef void (*VFB0_DF88)(void *);
