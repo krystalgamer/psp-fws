@@ -2285,7 +2285,34 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000153F8", D_000430BC);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000153F8", D_000430C8);
 
+#if FW_VERSION == 100
+extern "C" void func_0001D748(void *, const char *);
+struct Base1_1CEC8 : CThread {
+    u8 pad1[0x38 - sizeof(CThread)];
+};
+struct Base2_1CEC8 {
+    u8 pad2[0x99C - 0x38];
+};
+struct ModeControl_1CEC8 : Base1_1CEC8, Base2_1CEC8 {
+    ModeControl_1CEC8(const char *path) { func_0001D748(this, path); }
+};
+
+extern "C" Base2_1CEC8 *func_0001CEC8(s32 mode) {
+    if (mode == 0) {
+        D_00045B8C = new ModeControl_1CEC8("disc0:/UMD_VIDEO");
+    } else if (mode == 1) {
+        D_00045B8C = new ModeControl_1CEC8("disc0:/UMD_AUDIO");
+    } else {
+        D_00045B8C = 0;
+    }
+    if (D_00045B8C != 0) {
+        ((ModeControl_1CEC8 *)D_00045B8C)->Start("ModeControl", 0x8000);
+    }
+    return (ModeControl_1CEC8 *)D_00045B8C;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001CEC8);
+#endif
 
 s32 func_0001CF80(void) {
     if (D_00045B8C) { return (s32)D_00045B8C + 0x38; }
@@ -2624,11 +2651,103 @@ skip:
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001F088);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_000372F0(void *, s32);
+extern "C" s32 func_0001F0FC(Class_00043250 *self, s32 mode) {
+    Class_00043250_Evt ev;
+    switch (mode) {
+    case 0:
+        break;
+    case 1:
+        func_0002091C(self);
+        break;
+    case 2:
+        self->m7D0 = 0;
+        break;
+    }
+    ev.kind = 3;
+    ev.f = 0;
+    s32 r = func_0003790C(&self->m40, &ev.d);
+    self->m764->v4();
+    if (r == 0) {
+        if (func_0003797C(&self->m40, &ev.b) == 0) {
+            func_00037A34(&self->m40, &ev.c);
+        }
+    }
+    ev.e = 6;
+    func_000372F0(&self->m40, 1);
+    self->m774 = 0;
+    if (self->m934 != 0) {
+        self->m934->v3(&ev);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001F0FC);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0001F1F8(Class_00043250 *self, s32 mode) {
+    switch (self->m774) {
+    case -3:
+    case -2:
+    case -1:
+    case 3:
+        self->m764->v7(0, 1);
+        break;
+    }
+    s32 ret;
+    switch (mode) {
+    case 0:
+        ret = func_000375EC((u8 *)&self->m40);
+        if (ret == 0) {
+            goto set0;
+        }
+        break;
+    case 1:
+        ret = func_000375EC((u8 *)&self->m40);
+        if (ret == 0) {
+            self->m774 = 0;
+            func_0002091C(self);
+        }
+        break;
+    case 2:
+        ret = func_000375EC((u8 *)&self->m40);
+        if (ret == 0) {
+            self->m7D0 = 0;
+        set0:
+            self->m774 = 0;
+        }
+        break;
+    default:
+        ret = 1;
+        break;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001F1F8);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0001F2E8(Class_00043250 *self, u8 arg1) {
+    switch (self->m774) {
+    case -3:
+    case -2:
+    case -1:
+    case 3:
+        self->m764->v7(0, 1);
+        break;
+    }
+    s32 ret = func_0003772C(&self->m40);
+    if (ret == 0) {
+        self->m774 = 1;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001F2E8);
+#endif
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000153F8", D_0004312C);
 

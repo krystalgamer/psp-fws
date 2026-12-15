@@ -902,8 +902,9 @@ public:
     Class_00043250_Sub m40;
     Class_00043250_Hdl *m764;
     Class_00043250_Hdl2 *m768;
-    u8 pad76C[8];
-    s32 m774;
+    s32 pad76C_unused;
+    s32 pad770_unused;
+    volatile s32 m774;
     u8 pad778[0x58];
     u8 m7D0;
     u8 pad7D1[0x14F];
