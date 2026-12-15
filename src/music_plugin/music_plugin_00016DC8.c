@@ -17,7 +17,33 @@ s32 func_00016DC8(s32 arg0, s32 arg1) {
     return func_000174E0(arg0, &sp0);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00016DC8", func_00016E18);
+extern "C" s32 func_00016E18(s32 self, s32 obj_raw, s32 depth) {
+    void **obj = (void **) obj_raw;
+    void *sp0;
+    s32 ret = 0;
+    s32 n1 = M2C_FIELD(*obj, s32 (**)(void **), 0x28)(obj);
+    for (s32 i = 0; i < n1; i++) {
+        s32 child = M2C_FIELD(*obj, s32 (**)(void **, s32), 0x24)(obj, i);
+        if (func_000172D0((u8 *) self, child) != 0) {
+            func_000171A8(self, child, 1);
+            func_0001744C((s32) &sp0, self, child);
+            ret = func_000174E0(self, (s32) &sp0);
+        }
+    }
+    s32 n2 = M2C_FIELD(*obj, s32 (**)(void **), 0x20)(obj);
+    for (s32 i = 0; i < n2; i++) {
+        void **child = M2C_FIELD(*obj, void **(**)(void **, s32), 0x1C)(obj, i);
+        if (func_000172D0((u8 *) self, (s32) child) != 0) {
+            func_00016E18(self, (s32) child, depth + 1);
+        }
+    }
+    if ((depth > 0) & (obj != 0)) {
+        func_000171A8(self, (s32) obj, 1);
+        func_0001744C((s32) &sp0, self, (s32) obj);
+        ret = func_000174E0(self, (s32) &sp0);
+    }
+    return ret;
+}
 
 struct Node16FB8 {
     Node16FB8 *prev;
