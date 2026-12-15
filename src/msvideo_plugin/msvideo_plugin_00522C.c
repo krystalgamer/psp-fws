@@ -3817,7 +3817,70 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000C9E8);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+struct PageAC7C {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3(); /* +0x0C */
+    virtual void v4(); /* +0x10 */
+    virtual void v5();
+    virtual void v6(); /* +0x18 */
+    virtual void v7();
+    virtual void v8();
+    virtual s32 v9(); /* +0x24 */
+    virtual void v10(); /* +0x28 */
+    u8 pad4[0xC];
+    u8 m10;
+    s32 m14;
+    u8 m18;
+    void Close() {
+        if (this->m10 && this->v9() != 0) {
+            this->v3();
+            PageAC7C *next = 0;
+            if (this->m18 && func_0000EF10(this) == 0) {
+                next = (PageAC7C *)func_0000EFE4((PageItemEFE4 *)this);
+            }
+            this->m10 = 0;
+            this->m14 = 0;
+            if (next != 0 && func_0000EF10(next) == 0) {
+                next->v10();
+                next->v6();
+            }
+        }
+    }
+};
+struct ObjAC7C {
+    u8 pad0[0x20];
+    s32 m20;
+    u8 pad24[0x10];
+    u8 m34;
+    u8 pad35[0x1B];
+    PageAC7C *m50;
+    PageAC7C *m54;
+    u8 m58;
+    u8 m59;
+};
+extern "C" void func_00002DE0(s32);
+
+extern "C" void func_0000AC7C(void *a0) {
+    ObjAC7C *self = (ObjAC7C *)a0;
+    if (self->m50 != 0) {
+        self->m50->Close();
+    }
+    if (self->m54 != 0) {
+        self->m54->Close();
+    }
+    self->m59 = 0;
+    self->m34 = 0;
+    if (self->m20 != 0) {
+        func_00003EFC(self->m20);
+        func_00002DE0(self->m20);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000AC7C);
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -3827,7 +3890,97 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000BE98);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+struct PageAE30 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3(); /* +0x0C */
+    virtual void v4(); /* +0x10 */
+    virtual void v5();
+    virtual void v6(); /* +0x18 */
+    virtual void v7();
+    virtual void v8();
+    virtual s32 v9(); /* +0x24 */
+    virtual void v10(); /* +0x28 */
+    u8 pad4[0xC];
+    u8 m10;
+    s32 m14;
+    u8 m18;
+    void Close() {
+        if (this->m10 && this->v9() != 0) {
+            this->v3();
+            PageAE30 *next = 0;
+            if (this->m18 && func_0000EF10(this) == 0) {
+                next = (PageAE30 *)func_0000EFE4((PageItemEFE4 *)this);
+            }
+            this->m10 = 0;
+            this->m14 = 0;
+            if (next != 0 && func_0000EF10(next) == 0) {
+                next->v10();
+                next->v6();
+            }
+        }
+    }
+};
+struct ObjAE30 {
+    u8 pad0[0x20];
+    s32 m20;
+    u8 pad24[0x10];
+    u8 m34;
+    u8 pad35[0x1B];
+    PageAE30 *m50;
+    PageAE30 *m54;
+    u8 m58;
+    u8 m59;
+    u8 m5A;
+    u8 m5B;
+    u8 pad5C[0x198 - 0x5C];
+    s32 m198;
+};
+struct FwAE30 { u8 pad0[0x8C]; u8 m8C; };
+struct Obj0D3AC;
+extern "C" void func_0000D3AC(Obj0D3AC *, u8);
+extern "C" void *_ZN3paf8PhAppear12ShadowRenderEv(void);
+extern "C" s32 _ZN3paf9PhSRender8SetStyleEii(void *, s32, s32);
+extern "C" FwAE30 *_ZN3paf9Framework8InstanceEv(void);
+
+extern "C" void func_0000AE30(ObjAE30 *self, u8 flag) {
+    if (self->m50 != 0) {
+        if (flag) {
+            func_0000D3AC((Obj0D3AC *)self->m50, 1);
+        } else {
+            self->m50->Close();
+        }
+        func_0000D344(self->m50, 0);
+    }
+    if (self->m54 != 0) {
+        func_0001CE70((s32)self->m54);
+        self->m54->Close();
+    }
+    if (self->m198 >= 0) {
+        _ZN3paf9PhSRender8SetStyleEii(_ZN3paf8PhAppear12ShadowRenderEv(), 6, self->m198);
+        self->m198 = -1;
+    }
+    func_00001B80(self->m34 ^ 1, flag ? 2 : 1);
+    func_0000BB50((ObjBB50 *)self, flag);
+    if (self->m20 != 0) {
+        func_000056F8(self->m20);
+        if (flag) {
+            func_0000331C((void *)self->m20);
+            func_00003238(self->m20);
+        }
+    }
+    self->m59 = 0;
+    _ZN3paf9Framework8InstanceEv()->m8C = self->m5A;
+    if (self->m5B) {
+        func_00002188(2);
+        self->m5B = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000AE30);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void _ZN3paf8PhXmList12AnimIconStopEi(void *, s32);
@@ -4391,7 +4544,71 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000CED8);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+struct EvB9D4 { u32 w0; u16 m4; u16 m6; s32 m8; s32 mC; };
+struct PageB9D4 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3(); /* +0x0C */
+    virtual void v4(); /* +0x10 */
+    virtual void v5();
+    virtual void v6(); /* +0x18 */
+    virtual void v7();
+    virtual void v8();
+    virtual s32 v9(); /* +0x24 */
+    virtual void v10(); /* +0x28 */
+    u8 pad4[0xC];
+    u8 m10;
+    s32 m14;
+    u8 m18;
+    u8 pad19[7];
+    s32 m20;
+    u8 pad24[0x35];
+    u8 m59;
+    u8 m5A;
+    bool m5B;
+    void Close() {
+        if (this->m10 && this->v9() != 0) {
+            this->v3();
+            PageB9D4 *next = 0;
+            if (this->m18 && func_0000EF10(this) == 0) {
+                next = (PageB9D4 *)func_0000EFE4((PageItemEFE4 *)this);
+            }
+            this->m10 = 0;
+            this->m14 = 0;
+            if (next != 0 && func_0000EF10(next) == 0) {
+                next->v10();
+                next->v6();
+            }
+        }
+    }
+};
+extern "C" void func_0000E98C(void);
+extern "C" void func_00002188(s32);
+extern "C" void func_00002DE0(s32);
+
+extern "C" void func_0000B9D4(void *a0, EvB9D4 *ev) {
+    if (D_000663E8 == 0) return;
+    if (ev->m4 != 0x401 || ev->mC != 0) return;
+    ((PageB9D4 *)D_000663E8)->m5B = true;
+    if (!((PageB9D4 *)D_000663E8)->m10) return;
+    if (D_0007E540 != 0) {
+        ((PageB9D4 *)D_0007E540)->Close();
+    }
+    if (((PageB9D4 *)D_000663E8)->m59) {
+        ((PageB9D4 *)D_000663E8)->Close();
+    } else {
+        func_0000E98C();
+        func_00002188(2);
+    }
+    if (((PageB9D4 *)D_000663E8)->m20 != 0) {
+        func_00002DE0(((PageB9D4 *)D_000663E8)->m20);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B9D4);
+#endif
 #endif
 
 #if FW_VERSION == 201
@@ -5111,7 +5328,74 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062670);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000F630);
 
+#if FW_VERSION == 100
+struct EvF82C { s32 w0; u32 w4; u8 b8; u8 b9; u8 bA; u8 bB; };
+struct GF82C {
+    u8 pad0[0x20];
+    s32 m20;
+    u8 pad24[0xC];
+    void *m30;
+    u8 m34;
+    u8 m35;
+};
+extern "C" void func_00004208(s32, s32);
+extern "C" void func_000004F8(void);
+
+extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
+    u32 w8 = *(u32 *)&ev->b8;
+    if ((w8 >> 8) & 0x80) return;
+    GF82C *g = (GF82C *)D_000663F8;
+    if (g == 0 || g->m20 == 0) return;
+    if (g->m34 != 0) return;
+    if (g->m35 != 0) return;
+    if (g->m30 != 0 && func_0001F9F8(g->m30, ev) != 0) return;
+    s32 m20 = ((GF82C *)D_000663F8)->m20;
+    s32 playing = func_00004B24(m20);
+    switch (ev->b8) {
+    case 7:
+        func_00000480();
+        if (playing == 0) {
+            func_00003238(m20);
+        } else {
+            func_00003194(m20);
+        }
+        break;
+    case 3:
+        func_00000480();
+        func_00004208(m20, 0);
+        ((GF82C *)D_000663F8)->m35 = 1;
+        break;
+    case 4:
+        func_00000480();
+        func_00003684(m20);
+        ((GF82C *)D_000663F8)->m34 = 1;
+        break;
+    case 5:
+    case 6:
+        func_000014C0(1);
+        break;
+    case 0x1A:
+        func_00000480();
+        if (playing != 0) {
+            func_00003194(m20);
+        }
+        break;
+    case 0x1C:
+        func_00000480();
+        func_000004F8();
+        break;
+    case 0x1E:
+        func_00000480();
+        func_0000464C(m20);
+        break;
+    default:
+        ev->w4 = (ev->w4 & 0xFFF0FFFFu) | 0x40000u;
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000F82C);
+#endif
 
 #if FW_VERSION == 100
 struct EvF9D4 { s32 w0, w4; u8 b8; };
@@ -5928,7 +6212,93 @@ extern "C" s32 func_00010964(Obj_10964 *self, u32 idx) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010964);
 #endif
 
+#if FW_VERSION == 100
+struct Ev10A30 { u32 w0; u16 m4; u16 m6; u8 b8; };
+struct Nav10A30 { s32 left, right, pad8, padC; };
+struct Btn10A30 : public paf::PhWidget {
+    u8 pad[0x340 - sizeof(paf::PhWidget)];
+    u8 m340;
+    virtual void v46(s32, s32); /* +0xB8 */
+};
+struct Panel10A30 : public paf::PhHandler {
+    u8 pad[0x1FE - sizeof(paf::PhHandler) + 1];
+    u8 m1FE;
+    u8 pad1FF[0x338 - 0x200];
+    Nav10A30 m338[0xD];
+    u8 pad408[8];
+    Btn10A30 *m410[0xE];
+    s32 m448;
+    s32 m44C;
+    s32 m450;
+    s32 m454;
+    float m458;
+    s32 m45C;
+};
+static inline vec4 mkvec4_10A30(float x, float y, float z, float w) {
+    vec4 v; v.x = x; v.y = y; v.z = z; v.w = w; return v;
+}
+
+extern "C" s32 func_00010A30(Panel10A30 *self, Ev10A30 *ev) {
+    self->HandleKeycodeEvent((paf::PhEvent *)ev);
+    if (self->m1FE && ev->m4 == 0x11) {
+        switch ((u32)ev->b8) {
+        case 1: {
+            s32 cur = self->m44C;
+            if ((cur == 5 || cur == 6) && self->m410[cur]->m340 != 0) return 1;
+            s32 row = self->m45C - 1;
+            if (row < 0) row = 2;
+            s32 idx = func_00010964((Obj_10964 *)self, row);
+            if (idx >= 0) {
+                self->m44C = idx;
+                self->m45C = row;
+            }
+            ((void (*)(void *, s32, s32))(*(void ***)self->m410[self->m44C])[0xB8 / 4])(self->m410[self->m44C], 0, 0);
+            break;
+        }
+        case 2: {
+            s32 cur = self->m44C;
+            if ((cur == 5 || cur == 6) && self->m410[cur]->m340 != 0) return 1;
+            s32 row = self->m45C + 1;
+            if (row >= 3) row = 0;
+            s32 idx = func_00010964((Obj_10964 *)self, row);
+            if (idx >= 0) {
+                self->m44C = idx;
+                self->m45C = row;
+            }
+            ((void (*)(void *, s32, s32))(*(void ***)self->m410[self->m44C])[0xB8 / 4])(self->m410[self->m44C], 0, 0);
+            break;
+        }
+        case 4: {
+            s32 cur = self->m44C;
+            if ((cur == 5 || cur == 6) && self->m410[cur]->m340 != 0) return 1;
+            s32 next = self->m338[cur].right;
+            if (next >= 0) {
+                self->m44C = next;
+                vec4 pos = self->m410[next]->GetPos(0, mkvec4_10A30(0.0f, 0.0f, 0.0f, 1.0f));
+                self->m458 = pos.x;
+            }
+            ((void (*)(void *, s32, s32))(*(void ***)self->m410[self->m44C])[0xB8 / 4])(self->m410[self->m44C], 0, 0);
+            break;
+        }
+        case 3: {
+            s32 cur = self->m44C;
+            if ((cur == 5 || cur == 6) && self->m410[cur]->m340 != 0) return 1;
+            s32 next = self->m338[cur].left;
+            if (next >= 0) {
+                self->m44C = next;
+                vec4 pos = self->m410[next]->GetPos(0, mkvec4_10A30(0.0f, 0.0f, 0.0f, 1.0f));
+                self->m458 = pos.x;
+            }
+            ((void (*)(void *, s32, s32))(*(void ***)self->m410[self->m44C])[0xB8 / 4])(self->m410[self->m44C], 0, 0);
+            break;
+        }
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010A30);
+#endif
 #endif
 
 #if FW_VERSION == 100
