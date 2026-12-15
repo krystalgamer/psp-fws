@@ -1101,7 +1101,331 @@ INCLUDE_RODATA("nonmatchings/loadcorei", D_000075C0);
 
 INCLUDE_RODATA("nonmatchings/loadcorei", D_000075F8);
 
+#if FW_VERSION == 100
+s32 func_00002B48(u8 *file, SceLoadCoreExecFileInfo *execInfo, u32 *buf) {
+    s32 ret;
+
+    switch (execInfo->apiType) {
+    case 0x000:
+    case 0x100:
+        break;
+    case 0x010:
+        switch ((s32)func_00002B3C((SceModule *)file)) {
+        case 0:
+            if (file[0x7C] == 0) break;
+            if (file[0x7C] == 4) break;
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", 0x010, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        case 0x1000:
+            if (file[0x7C] == 1) break;
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", 0x010, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        default:
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", 0x010, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        }
+        break;
+    case 0x011:
+        switch ((s32)func_00002B3C((SceModule *)file)) {
+        case 0:
+            if (file[0x7C] == 4) break;
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", 0x011, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        case 0x1000:
+            if (file[0x7C] == 1) break;
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", 0x011, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        default:
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", 0x011, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        }
+        break;
+    case 0x020:
+        switch ((s32)func_00002B3C((SceModule *)file)) {
+        case 0x800:
+            if (file[0x7C] == 3) break;
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", execInfo->apiType, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        case 0:
+            if (file[0x7C] == 0) break;
+            if (file[0x7C] == 4) break;
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", execInfo->apiType, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        case 0x1000:
+            if (file[0x7C] == 1) break;
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", execInfo->apiType, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        default:
+            return 0x80020148;
+        }
+        break;
+    case 0x030: {
+        s32 attr = (s32)func_00002B3C((SceModule *)file);
+        if (attr != 0) {
+            if (attr != 0x1000) {
+                return 0x80020148;
+            }
+            if (file[0x7C] == 1) break;
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", execInfo->apiType, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        } else {
+            if (file[0x7C] == 0) break;
+            if (file[0x7C] == 4) break;
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", execInfo->apiType, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        }
+        }
+        break;
+    case 0x110: {
+        s32 attr = (s32)func_00002B3C((SceModule *)file);
+        if (attr != 0) {
+            if (attr != 0x1000) {
+                return 0x80020148;
+            }
+            if (file[0x7C] == 1) break;
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", execInfo->apiType, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        } else {
+            if (file[0x7C] == 0) break;
+            if (file[0x7C] == 4) break;
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", execInfo->apiType, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        }
+        }
+        break;
+    case 0x120:
+        if (func_00002B3C((SceModule *)file) != 0) {
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", execInfo->apiType, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        }
+        if (file[0x7C] != 9) {
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", execInfo->apiType, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        }
+        break;
+    case 0x121:
+        if (func_00002B3C((SceModule *)file) != 0x800) {
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", execInfo->apiType, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        }
+        if (file[0x7C] != 4) {
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", execInfo->apiType, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        }
+        break;
+    case 0x130:
+        switch ((s32)func_00002B3C((SceModule *)file)) {
+        case 0:
+            if (file[0x7C] == 10) {
+                Kprintf("loadelf.c:%s:*** WARNING ***\n", "PspUncompress");
+                Kprintf("loadelf.c:%s:temporary accept\n", "PspUncompress");
+                break;
+            }
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", execInfo->apiType, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        case 0x400:
+            if (file[0x7C] == 10) break;
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", execInfo->apiType, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        default:
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", execInfo->apiType, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        }
+        break;
+    case 0x131:
+        if (func_00002B3C((SceModule *)file) != 0x400) {
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", execInfo->apiType, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        }
+        if (file[0x7C] != 11) {
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", execInfo->apiType, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        }
+        break;
+    case 0x140:
+        if (func_00002B3C((SceModule *)file) != 0x800) {
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", execInfo->apiType, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        }
+        if (file[0x7C] != 12) {
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", execInfo->apiType, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        }
+        break;
+    case 0x141:
+        if (func_00002B3C((SceModule *)file) != 0) {
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", execInfo->apiType, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        }
+        if (file[0x7C] != 13) {
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", execInfo->apiType, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        }
+        break;
+    case 0x142:
+        if (func_00002B3C((SceModule *)file) != 0) {
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", execInfo->apiType, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        }
+        if (file[0x7C] != 14) {
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", execInfo->apiType, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        }
+        break;
+    case 0x210:
+        if (func_00002B3C((SceModule *)file) != 0x800) {
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", execInfo->apiType, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        }
+        if (file[0x7C] != 3) {
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", execInfo->apiType, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        }
+        break;
+    case 0x220:
+        if (func_00002B3C((SceModule *)file) != 0x800) {
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", execInfo->apiType, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        }
+        if (file[0x7C] != 3) {
+            Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", execInfo->apiType, func_00002B3C((SceModule *)file), file[0x7C]);
+            return 0x80020148;
+        }
+        break;
+    default:
+    err_148:
+        Kprintf("loadelf.c:%s:apitype 0x%04x, level %d, e 0x%02x\n", "PspUncompress", execInfo->apiType, func_00002B3C((SceModule *)file), file[0x7C]);
+        return 0x80020148;
+    }
+
+    switch (file[0x7C]) {
+    case 0:
+        break;
+    case 1: {
+        s32 attr = (s32)func_00002B3C((SceModule *)file);
+        if (attr != 0x1000) {
+            Kprintf("loadelf.c:%s:0x01 - 0x%04x\n", "PspUncompress", attr);
+            return 0x80020148;
+        }
+        if (D_00007FF0 != 0) {
+            ret = ((s32 (*)(u8 *, u32, u32 *))D_00007FF0)(file, execInfo->execSize, buf);
+            if (ret < 0) {
+                Kprintf("loadelf.c:%s:file 0x%08x\n", "PspUncompress", file);
+                Kprintf(D_0000756C, "PspUncompress", execInfo->execSize, *buf, ret, ret);
+            }
+            func_00002B24(execInfo, ret);
+        } else {
+            ret = sceUtilsGetLoadModuleABLength(file, execInfo->execSize, buf);
+            func_00002B24(execInfo, ret);
+            if (ret != 0) {
+                Kprintf("loadelf.c:%s:sceUtilsGetLoadModuleABLength: %d [0x%x], ch=0x%08x\n", "PspUncompress", ret, ret);
+                ret = sceUtilsGetLoadModuleABLengthByPolling(file, execInfo->execSize, buf);
+                if (ret < 0) {
+                    Kprintf("loadelf.c:%s:sceUtilsGetLoadModuleABLengthByPolling: [0x%x]\n", "PspUncompress", ret);
+                }
+            }
+        }
+        break;
+    }
+    case 3: {
+        s32 attr = (s32)func_00002B3C((SceModule *)file);
+        if (attr != 0x800) {
+            Kprintf("loadelf.c:%s:0x%02x - 0x%04x\n", "PspUncompress", file[0x7C], attr);
+            return 0x80020148;
+        }
+        ret = sceUtilsGetLoadModuleCLength(file, execInfo->execSize, buf);
+        func_00002B24(execInfo, ret);
+        break;
+    }
+    case 4: {
+        s32 attr = (s32)func_00002B3C((SceModule *)file);
+        if (attr != 0) {
+            Kprintf("loadelf.c:%s:0x%02x - 0x%04x\n", "PspUncompress", file[0x7C], attr);
+            return 0x80020148;
+        }
+        ret = sceUtilsGetLoadModuleDLength(file, execInfo->execSize, buf);
+        func_00002B24(execInfo, ret);
+        break;
+    }
+    case 9: {
+        s32 attr = (s32)func_00002B3C((SceModule *)file);
+        if (attr != 0) {
+            Kprintf("loadelf.c:%s:0x%02x - 0x%04x\n", "PspUncompress", file[0x7C], attr);
+            return 0x80020148;
+        }
+        ret = sceUtilsGetLoadModuleILength(file, execInfo->execSize, buf);
+        func_00002B24(execInfo, ret);
+        break;
+    }
+    case 10: {
+        s32 attr = (s32)func_00002B3C((SceModule *)file);
+        if (attr != 0x400) {
+            Kprintf("loadelf.c:%s:0x%02x - 0x%04x\n", "PspUncompress", file[0x7C], attr);
+            return 0x80020148;
+        }
+        ret = sceUtilsGetLoadModuleJLength(file, execInfo->execSize, buf);
+        func_00002B24(execInfo, ret);
+        Kprintf("loadelf.c:%s:0x0a - J - 0x%08x(%d)\n", "PspUncompress", ret, ret);
+        break;
+    }
+    case 11: {
+        s32 attr = (s32)func_00002B3C((SceModule *)file);
+        if (attr != 0x400) {
+            Kprintf("loadelf.c:%s:0x%02x - 0x%04x\n", "PspUncompress", file[0x7C], attr);
+            return 0x80020148;
+        }
+        ret = sceUtilsGetLoadModuleKLength(file, execInfo->execSize, buf);
+        func_00002B24(execInfo, ret);
+        break;
+    }
+    case 12: {
+        s32 attr = (s32)func_00002B3C((SceModule *)file);
+        if (attr != 0x800) {
+            Kprintf("loadelf.c:%s:0x%02x - 0x%04x\n", "PspUncompress", file[0x7C], attr);
+            return 0x80020148;
+        }
+        ret = sceUtilsGetLoadModuleLLength(file, execInfo->execSize, buf);
+        func_00002B24(execInfo, ret);
+        break;
+    }
+    case 13: {
+        s32 attr = (s32)func_00002B3C((SceModule *)file);
+        if (attr != 0) {
+            Kprintf("loadelf.c:%s:0x%02x - 0x%04x\n", "PspUncompress", file[0x7C], attr);
+            return 0x80020148;
+        }
+        ret = sceUtilsGetLoadModuleMLength(file, execInfo->execSize, buf);
+        func_00002B24(execInfo, ret);
+        break;
+    }
+    case 14: {
+        s32 attr = (s32)func_00002B3C((SceModule *)file);
+        if (attr != 0) {
+            Kprintf("loadelf.c:%s:0x%02x - 0x%04x\n", "PspUncompress", file[0x7C], attr);
+            return 0x80020148;
+        }
+        ret = sceUtilsGetLoadModuleNLength(file, execInfo->execSize, buf);
+        func_00002B24(execInfo, ret);
+        break;
+    }
+    default:
+        Kprintf("loadelf.c:%s:Unknown etype 0x%02x\n", "PspUncompress", file[0x7C]);
+        return 0x80020148;
+    }
+
+    if (ret < 0) {
+        Kprintf("loadelf.c:%s:failed res=0x%08x\n", "PspUncompress", ret);
+    } else if ((execInfo->execAttribute & 1) && execInfo->topAddr != NULL) {
+        u32 sp0;
+        if (func_00005EA0(execInfo->topAddr, execInfo->decSize, file, &sp0) > 0) {
+            func_00002B24(execInfo, 0);
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadcorei", func_00002B48);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00003760(u8 *file, SceLoadCoreExecFileInfo *execInfo) {
