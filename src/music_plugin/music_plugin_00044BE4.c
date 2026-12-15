@@ -187,9 +187,79 @@ extern "C" s32 func_00045250(void) {
 INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00045250);
 #endif
 
+#if FW_VERSION == 100
+extern s32 D_0006311C;
+extern "C" u32 func_000532B4(s32, s32, s32, s32, s32);
+extern "C" u32 func_000453A0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, void (*cb1)(u32), void (*cb2)(s32, s32), void (*cb3)(void)) {
+    if (D_00063100 == 0) return 0x961D;
+    if (a4 != 0) {
+        a3 = -a3;
+        if (a4 != 1) return 0x9619;
+    }
+    func_0002DC5C((volatile s32 *)&D_00063114);
+    u32 r = func_000532B4(D_00063100, a0, a1, a2, a3);
+    u32 ret;
+    if (r != 0) {
+        func_0002DC98((s32)&D_00063114);
+        switch (r) {
+        case 4: ret = 0x9624; break;
+        case 0x71: ret = 0x800496C4; break;
+        case 0xF1: ret = 0x9619; break;
+        default: ret = 0x8300; break;
+        }
+    } else {
+        D_00063104 = cb1;
+        D_00063108 = cb2;
+        D_0006310C = cb3;
+        func_0002D9D0(&D_0006311C, &D_00063114, D_00061C94, 0);
+        switch ((u32)D_00061C8C) {
+        case 0: ret = 0; break;
+        case 4: ret = 0x9624; break;
+        case 0x11: ret = 0x9617; break;
+        case 0x51: case 0x61: ret = 0x9620; break;
+        case 0x71: ret = 0x800496C4; break;
+        case 0xF1: case 0xF2:
+        default: ret = 0x8300; break;
+        }
+        func_0002DC98((s32)&D_00063114);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_000453A0);
+#endif
 
+#if FW_VERSION == 100
+extern "C" u32 func_00045574(void) {
+    if (D_00063100 == 0) return 0x961D;
+    func_0002DC5C((volatile s32 *)&D_00063114);
+    u32 r = func_00053380(D_00063100);
+    u32 ret;
+    if (r != 0) {
+        func_0002DC98((s32)&D_00063114);
+        switch (r) {
+        case 4: ret = 0x9624; break;
+        case 0x71: ret = 0x800496C4; break;
+        default: ret = 0x8300; break;
+        }
+    } else {
+        func_0002D9D0(&D_0006311C, &D_00063114, D_00061C98, 0);
+        switch ((u32)D_00061C8C) {
+        case 0: ret = 0; break;
+        case 4: ret = 0x9624; break;
+        case 0x11: ret = 0x9617; break;
+        case 0x51: case 0x61: ret = 0x9620; break;
+        case 0x71: ret = 0x800496C4; break;
+        case 0xF1: case 0xF2:
+        default: ret = 0x8300; break;
+        }
+        func_0002DC98((s32)&D_00063114);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00045574);
+#endif
 
 #if FW_VERSION == 100
 extern "C" u32 func_0005349C(s32, void *);
@@ -214,7 +284,44 @@ extern "C" u32 func_000456A8(void *arg0) {
 INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_000456A8);
 #endif
 
+#if FW_VERSION == 100
+extern "C" u32 func_0005340C(s32, s32);
+extern "C" u32 func_0004576C(s32 dir, s32 val) {
+    if (D_00063100 == 0) return 0x961D;
+    if (val <= 0) return 0x9619;
+    if (dir != 0) {
+        if (dir != 1) return 0x9619;
+        val = -val;
+    }
+    func_0002DC5C((volatile s32 *)&D_00063114);
+    u32 r = func_0005340C(D_00063100, val);
+    u32 ret;
+    if (r != 0) {
+        func_0002DC98((s32)&D_00063114);
+        switch (r) {
+        case 4: ret = 0x9624; break;
+        case 0x71: ret = 0x800496C4; break;
+        case 0xF1: ret = 0x9619; break;
+        default: ret = 0x8300; break;
+        }
+    } else {
+        func_0002D9D0(&D_0006311C, &D_00063114, D_00061CA0, 0);
+        switch ((u32)D_00061C8C) {
+        case 0: ret = 0; break;
+        case 4: ret = 0x9624; break;
+        case 0x11: ret = 0x9617; break;
+        case 0x51: case 0x61: ret = 0x9620; break;
+        case 0x71: ret = 0x800496C4; break;
+        case 0xF1: case 0xF2:
+        default: ret = 0x8300; break;
+        }
+        func_0002DC98((s32)&D_00063114);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_0004576C);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_000458DC);
 
