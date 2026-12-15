@@ -1,4 +1,5 @@
 /* cflags: -O2 -fno-reorder-blocks */
+/* cflags[100]: -O2 */
 /* lang: c++ */
 #include "common.h"
 #include "music_plugin_decls.h"
@@ -41,7 +42,25 @@ extern "C" s32 func_000265BC(void) {
     return ((s32 (*)(void)) func_0002647C)();
 }
 
+#if FW_VERSION == 100
+extern "C" s32 vshMSAudioDecryptTrack(s32, s32, s32, s32, void *, void *, void *);
+extern "C" s32 func_000265D8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, void *a5, void *a6, void *a7) {
+    u64 b0, b1, b2;
+    s32 sz = a3 * a4;
+    sce_paf_private_memcpy(&b0, a5, 8);
+    sce_paf_private_memcpy(&b1, a6, 8);
+    sce_paf_private_memcpy(&b2, a7, 8);
+    s32 r = vshMSAudioDecryptTrack(a0, a2, a1, sz, &b1, &b0, &b2);
+    if (r == sz) {
+        r = 0;
+    } else if (r >= 0) {
+        r = 0x96A7;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00025E80", func_000265D8);
+#endif
 
 void func_00026698(void) {
     vshMSAudioEndTrack();
