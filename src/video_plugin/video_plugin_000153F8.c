@@ -1346,7 +1346,30 @@ s32 func_000183E0(void *o, s32 i) {
     return r;
 }
 
+#if FW_VERSION == 100
+typedef s32 (*Cb18454)(s32, void *, s32);
+struct Obj18454 {
+    u8 pad0[0x50];
+    Cb18454 cb[8];
+    void *ud[8];
+};
+extern "C" s32 func_00018454(void *a0, s32 idx, s32 arg2) {
+    Obj18454 *self = (Obj18454 *)a0;
+    switch (idx) {
+    case 0: if (self->cb[0] != 0) return self->cb[0](idx, self->ud[0], 0); return -1;
+    case 1: if (self->cb[1] != 0) return self->cb[1](idx, self->ud[1], 0); return -1;
+    case 2: if (self->cb[2] != 0) return self->cb[2](idx, self->ud[2], 0); return -1;
+    case 3: if (self->cb[3] != 0) return self->cb[3](idx, self->ud[3], 0); return -1;
+    case 4: if (self->cb[4] != 0) return self->cb[4](idx, self->ud[4], arg2); return -1;
+    case 5: if (self->cb[5] != 0) return self->cb[5](idx, self->ud[5], arg2); return -1;
+    case 6: if (self->cb[6] != 0) return self->cb[6](idx, self->ud[6], arg2); return -1;
+    case 7: if (self->cb[7] != 0) return self->cb[7](idx, self->ud[7], 0); return -1;
+    default: return -1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00018454);
+#endif
 
 struct Z18 { s32 w0, w4, w8, wC; };
 struct X18 { s32 w[10]; };
@@ -1552,7 +1575,55 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00018C14);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00018EA8);
 
+#if FW_VERSION == 100
+extern "C" void _ZN10PSJSObject7DelAttrERK8psjsname(void *, const void *);
+extern "C" void _ZN9PSJSValueaSEP13PSJSValueImpl(void *, void *);
+struct Names19200 {
+    u8 pad0[0x1C];
+    s32 w1C, w20, w24, w28, w2C;
+    u8 pad30[0x3C];
+    s32 w6C, w70, w74;
+    u8 pad78[0xC];
+    s32 w84, w88, w8C;
+};
+struct Obj19200 {
+    u8 pad0[0x18];
+    void *ctx;
+    u8 pad1C[8];
+    Names19200 *names;
+    void *p28;
+    void *p2C;
+    s32 v30, v34, v38, v3C, v40, v44;
+};
+extern "C" void func_00019200(Obj19200 *self, const s32 *name) {
+    Names19200 *n = self->names;
+    s32 id = *name;
+    if (id == n->w6C) {
+        _ZN9PSJSValueaSEP13PSJSValueImpl(&self->v30, _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext(self->ctx));
+        ((s32 (*)(void *, s32, s32, s32))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 2, 0, 0);
+    } else if (id == n->w70) {
+        _ZN9PSJSValueaSEP13PSJSValueImpl(&self->v34, _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext(self->ctx));
+        ((s32 (*)(void *, s32, s32, s32))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 1, 0, 0);
+    } else if (id == n->w74) {
+        _ZN9PSJSValueaSEP13PSJSValueImpl(&self->v38, _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext(self->ctx));
+        ((s32 (*)(void *, s32, s32, s32))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 0, 0, 0);
+    } else if (id == n->w84) {
+        _ZN9PSJSValueaSEP13PSJSValueImpl(&self->v3C, _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext(self->ctx));
+        func_0001830C(self->p28, 4, 0, 0);
+    } else if (id == n->w88) {
+        _ZN9PSJSValueaSEP13PSJSValueImpl(&self->v40, _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext(self->ctx));
+        func_0001830C(self->p28, 5, 0, 0);
+    } else if (id == n->w8C) {
+        _ZN9PSJSValueaSEP13PSJSValueImpl(&self->v44, _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext(self->ctx));
+        func_0001830C(self->p28, 6, 0, 0);
+    } else if (id == n->w1C || id == n->w20 || id == n->w24 || id == n->w28) {
+    } else if (__builtin_expect(id != n->w2C, 0)) {
+        _ZN10PSJSObject7DelAttrERK8psjsname(self, name);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00019200);
+#endif
 
 #if FW_VERSION == 100
 struct Dst_1A100;
@@ -1807,7 +1878,48 @@ void func_00019F6C(void *a0, void *a1, void *a2, u8 a3) {
     if (a1) del_00019F6C(a1);
 }
 
+#if FW_VERSION == 100
+struct ResumeInfo1C268 { u32 w[10]; };
+extern "C" void func_00019FF4(ResumeInfo1C268 *info, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+    s32 *out = (s32 *)info->w;
+    if (a1 < a7) a1 = -1;
+    out[0] = (a1 >> 8) & 0xFF;
+    out[1] = a1 & 0xFF;
+    if (a2 < a7) a2 = -1;
+    out[2] = (a2 >> 8) & 0xFF;
+    out[3] = a2 & 0xFF;
+    if (a3 < -1 || a3 >= 4) a3 = -1;
+    switch (a3) {
+    case -1:
+        out[4] = -1;
+        break;
+    case 0:
+        out[4] = 0;
+        break;
+    case 1:
+        out[4] = 1;
+        out[5] = 2;
+        break;
+    case 2:
+        out[4] = 1;
+        out[5] = 0;
+        break;
+    case 3:
+        out[4] = 1;
+        out[5] = 1;
+        break;
+    }
+    if (a4 < a7) a4 = -1;
+    out[6] = (a4 >> 8) & 0xFF;
+    out[7] = a4 & 0xFF;
+    if (a5 < a7 || a5 >= 2) a5 = -1;
+    out[8] = a5;
+    if (a6 < -1) a6 = -1;
+    out[9] = a6;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00019FF4);
+#endif
 
 #if FW_VERSION == 100
 enum E40_1A100 { E40_1A100_1 = 1, E40_1A100_2 = 2 };
@@ -2095,8 +2207,6 @@ struct StopObj1B4E8 { u8 pad[0x1C]; u8 *p1C; void *p20; StopSub1B4E8 *p24; s32 *
 struct StopImpl1B4E8 { s32 w0; s32 type; StopObj1B4E8 *obj; };
 struct StopVal1B4E8 { StopImpl1B4E8 *impl; };
 struct StopArg1B4E8 { s32 w0; bool b4; };
-struct ResumeInfo1C268 { u32 w[10]; };
-extern "C" void func_00019FF4(ResumeInfo1C268 *, s32, s32, s32, s32, s32, s32, s32);
 
 extern "C" s32 func_0001B4E8(const PSJSContext &ctx, const StopVal1B4E8 &selfVal, s32 a2, s32 argc, const StopVal1B4E8 *argv, void *retVal) {
     if (!_ZNK9PSJSValue7IsClassEPKt(&selfVal, (const u16 *)&D_00042D2C)) {
