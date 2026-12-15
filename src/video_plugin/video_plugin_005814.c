@@ -168,7 +168,55 @@ u8 func_00007BDC(void *arg0, const char *arg1) {
     return M2C_FIELD(arg0, u8 *, 0xAC);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 sceKernelSuspendDispatchThread(void);
+extern "C" s32 sceKernelResumeDispatchThread(s32);
+struct DispatchLock7C74 {
+    s32 state;
+    DispatchLock7C74() : state(sceKernelSuspendDispatchThread()) {}
+    ~DispatchLock7C74() { sceKernelResumeDispatchThread(state); }
+};
+struct Page7C74 {
+    u8 pad[0x24];
+    void *node;
+};
+struct Impl7C74 {
+    s32 w0;
+    s32 type;
+    Page7C74 *page;
+};
+struct Val7C74 {
+    Impl7C74 *impl;
+    Page7C74 *GetPage() const { return (impl != 0 && impl->type == 9) ? impl->page : 0; }
+};
+struct Ud7C74 {
+    u8 pad[0x9C];
+    paf::View *view;
+    s32 wA0;
+    s32 w;
+    s32 h;
+};
+extern "C" Ud7C74 *_ZNK11PSJSContext11GetUserDataEv(const void *);
+extern "C" s32 _ZNK8PSJSPage6IsOpenEv(Page7C74 *);
+extern "C" s32 _Z21PSJS_InternalExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_(const void *, const void *, Val7C74 &, s32, void *, void *);
+extern "C" s32 func_00007C74(const void *ctx, Val7C74 &selfVal, s32 a2, s32 argc, void *argv, void *retVal) {
+    Ud7C74 *ud = _ZNK11PSJSContext11GetUserDataEv(ctx);
+    s32 wasClosed = 0;
+    if (_ZNK8PSJSPage6IsOpenEv(selfVal.GetPage()) == 0) {
+        wasClosed = 1;
+    }
+    DispatchLock7C74 lock;
+    if (_Z21PSJS_InternalExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_(ctx, ud, selfVal, argc, argv, retVal) != 0) {
+        return 0;
+    }
+    if (wasClosed != 0) {
+        ud->view->SetVirtualScreenSize(selfVal.GetPage()->node, ud->w, ud->h);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00007C74);
+#endif
 
 class PSJSContext { public: s32 GetUserData() const; };
 class PSJSPage { public: int IsOpen() const; };
