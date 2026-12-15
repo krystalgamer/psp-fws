@@ -115,7 +115,57 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_100_63EB0Dtor", D_00063DB4);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_100_63EB0Dtor", D_00063DC8);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_100_63EB0Dtor", func_0001CCA0);
+extern "C" void _ZN3paf8PhWidget13UpdateCamerasEv(void *);
+extern "C" const float D_00048138;
+extern "C" const float D_0004813C;
+struct Wid_1CCA0 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28();
+    virtual int SetStyle74(s32, const vec4 *);
+    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33();
+    virtual void v34(); virtual void v35(); virtual void v36();
+    virtual int GetStyle94(s32, vec4 *);
+    u8 pad4[0x1FA];
+    bool b1FE;
+    bool b1FF;
+};
+struct P50_1CCA0 {
+    u8 pad0[0x320];
+    float f320;
+};
+struct S_1CCA0 {
+    u8 pad0[0x24];
+    Wid_1CCA0 *p24;
+    u8 pad28[0xC];
+    float f34;
+    u8 pad38[0x18];
+    P50_1CCA0 *p50;
+    u8 pad54[0x1C];
+    s32 w70;
+};
+
+extern "C" void func_0001CCA0(Wid_1CCA0 *w, s32 a1, S_1CCA0 *ctx) {
+    if (ctx == 0) return;
+    vec4 v;
+    w->GetStyle94(0x12, &v);
+    Wid_1CCA0 *dst = ctx->p24;
+    if (dst == 0) return;
+    v.x += D_00048138;
+    v.y = ctx->f34;
+    if (ctx->p50 != 0 && ctx->w70 == 5) {
+        v.x += ctx->p50->f320 + D_0004813C;
+    }
+    dst->SetStyle74(0x12, &v);
+    ctx->p24->b1FE = true;
+    ctx->p24->b1FF = true;
+    _ZN3paf8PhWidget13UpdateCamerasEv(ctx->p24);
+}
 
 s32 func_0001CD74(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
