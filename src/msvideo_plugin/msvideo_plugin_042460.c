@@ -1339,7 +1339,90 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00049388);
 #endif
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+struct Sub3AF68_B { u32 w0, w4, w8, wC, m10; };
+struct Sub3AF68 {
+    u32 w0, w4, w8, wC, w10, w14, w18;
+    void *m1C;
+    u32 w20, m24, w28, w2C;
+    Sub3AF68_B *m30;
+};
+struct Obj3AF68 {
+    u8 pad0[0x34];
+    u32 m34;
+    void *m38;
+    u32 m3C, m40, m44;
+    u8 pad48[0x10];
+    u32 m58;
+    void *m5C;
+    u32 m60, m64, m68;
+    u8 pad6C[0x10];
+    u32 m7C;
+    void *m80;
+    u32 m84, m88, m8C;
+    u8 pad90[0xC];
+    u32 m9C, mA0;
+    void *mA4;
+    u8 padA8[0x1C];
+    u32 mC4;
+    void *mC8;
+    u8 padCC[0x1C];
+    u32 mE8;
+    void *mEC;
+    u32 mF0, mF4, mF8;
+    u8 padFC[0xC];
+    Sub3AF68 *m108;
+};
+
+extern "C" s32 func_0003AF68(Obj3AF68 *self) {
+    if (self->m108 == NULL) {
+        return 7;
+    }
+    if (self->m108->m30->m10 == 0) {
+        return 3;
+    }
+    if (self->m38 != NULL) func_00033DBC(&self->m38, 0x7674626C);
+    self->m34 = 0;
+    if (self->mEC != NULL) func_00033DBC(&self->mEC, 0x7674626C);
+    self->mE8 = 0;
+    if (self->m80 != NULL) func_00033DBC(&self->m80, 0x7674626C);
+    self->m7C = 0;
+    if (self->mA4 != NULL) func_00033DBC(&self->mA4, 0x7674626C);
+    self->mA0 = 0;
+    self->m9C = 0;
+    if (self->mC8 != NULL) func_00033DBC(&self->mC8, 0x7674626C);
+    self->mC4 = 0;
+    if (self->m5C != NULL) func_00033DBC(&self->m5C, 0x7674626C);
+    self->m58 = 0;
+    if (self->m108->m1C != NULL) func_00033DBC(&self->m108->m1C, 0x7674626C);
+    Sub3AF68 *s = self->m108;
+    s->w0 = 0;
+    s->w4 = 0;
+    s->w8 = 0;
+    s->wC = 0;
+    s->w10 = 0;
+    s->w20 = 0;
+    s->w18 = 0;
+    s->w14 = 0;
+    if (s->m24 == 0) {
+        s->w2C = 0;
+        s->w28 = 0;
+    }
+    self->m3C = 0;
+    self->m40 = 0;
+    self->m44 = 0;
+    self->m84 = 0;
+    self->m88 = 0;
+    self->m8C = 0;
+    self->m60 = 0;
+    self->m64 = 0;
+    self->m68 = 0;
+    self->mF0 = 0;
+    self->mF4 = 0;
+    self->mF8 = 0;
+    return 0;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003AF68);
 #endif
 
