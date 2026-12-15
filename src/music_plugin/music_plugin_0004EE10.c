@@ -112,7 +112,50 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004EE10", func_0004EF84);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004EE10", func_0004F050);
 
+#if FW_VERSION == 100
+struct Cb_4F27C {
+    virtual void v0(); virtual void v4(); virtual void v8();
+    virtual s32 vC();
+};
+struct S_4F27C {
+    u8 pad0[0x10];
+    s32 w10;
+    s32 w14;
+    Entry_4EF84 *w18;
+    volatile s32 w1C;
+    s32 w20;
+    Cb_4F27C *w24;
+    u8 pad28[0xC];
+    volatile s32 lock34;
+};
+s32 func_0004F27C(s32 self_i, s32 out_i) {
+    S_4F27C *self = (S_4F27C *) self_i;
+    Entry_4EF84 **out = (Entry_4EF84 **) out_i;
+    if (self->w14 == 0 || self->w18 == 0) {
+        return 4;
+    }
+    if (self->w24 == 0) {
+        return -1;
+    }
+    func_0002DC5C(&self->lock34);
+    if (self->w1C < 0) {
+        func_0002DC98((s32) &self->lock34);
+        *out = 0;
+        return 0x43;
+    }
+    if (self->w1C >= self->w10) {
+        func_0002DC98((s32) &self->lock34);
+        *out = 0;
+        self->w24->vC();
+        return -1;
+    }
+    *out = &self->w18[self->w1C];
+    func_0002DC98((s32) &self->lock34);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0004EE10", func_0004F27C);
+#endif
 
 struct Item_4F36C {
     s32 id;

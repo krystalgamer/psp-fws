@@ -787,7 +787,29 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00048394);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct Obj_3A440 { s32 w0; s32 w4; void *p8; };
+extern "C" s32 func_00049140(void **, s32, s32, s32, s32 *);
+extern "C" void *func_00041908(s32);
+extern "C" s32 func_0003A440(Obj_3A440 **out, void *a1, u32 a2, s32 a3, s32 a4) {
+    if (((s32 (*)(Obj_3A440 **, s32, s32, s32, void *)) func_00049140)(out, a3, 0xC, a4, a1) == 0x5001) {
+        return 0x5001;
+    }
+    (*out)->w0 = a2;
+    (*out)->w4 = a3;
+    if (a2 > 8) {
+        (*out)->p8 = func_00041908(a2 - 8);
+        if ((*out)->p8 == 0) {
+            func_0004912C(a3, 0x40000000, a1);
+            return 0x5001;
+        }
+        func_00059210((s32) (*out)->p8, a2 - 8, (s32 *) a1);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003A440);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
