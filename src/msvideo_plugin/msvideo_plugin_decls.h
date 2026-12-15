@@ -7554,7 +7554,11 @@ s32 func_00044274(u32 *arg0, u32 arg1);
 void func_00044448(void *arg0);
 void func_0004447C(void *arg0);
 void func_000444CC(void *arg0);
+#if FW_VERSION == 100 && defined(MSVIDEO_4461C_IMPL)
+s32 func_0004461C(s32 arg0, s32 *arg1, s32 arg2);
+#else
 s32 func_0004461C(...);
+#endif
 void func_000446AC(void *);
 M2C_UNK func_00044B78(...);
 s32 func_00045054(s32, s32);
