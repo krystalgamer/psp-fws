@@ -2381,7 +2381,152 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00047A1C);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" const char D_00049234[];
+extern "C" const char D_00049244[];
+extern "C" const char D_00049250[];
+extern "C" u16 func_0003AA9C(s32 *);
+struct Entry39CD8 {
+    u32 size;
+    u32 type;
+    u8 reserved[6];
+    u16 dataRefIdx;
+    u32 handler;
+    u32 m14;
+    u32 index;
+    void *parent;
+    u8 *data;
+    u8 pad24[0x10];
+};
+struct Stsd39CD8 {
+    u32 m00;
+    u32 m04;
+    u32 m08;
+    u32 count;
+    u32 m10;
+    Entry39CD8 *entries;
+};
+struct Entry3A040;
+struct Stream3A040;
+extern "C" s32 func_0003A040(Entry3A040 *, u32, u32, Stream3A040 *);
+
+extern "C" s32 func_00039CD8(void *self_in, u32 rem, Stream46C88 *st, u32 handler) {
+    Stsd39CD8 *self = (Stsd39CD8 *)self_in;
+    u32 maxEntries = self->count;
+    self->count = 0;
+    while (rem >= 8) {
+        if (self->count == maxEntries) {
+            func_0004912C(0x73747364, 2, (void *)st);
+            return 0;
+        }
+        u32 boxSize = func_000590D0((s32)st);
+        if (boxSize < 8) {
+            func_0004912C(0x73747364, 1, (void *)st);
+            return 0;
+        }
+        u32 boxType = func_000590D0((s32)st);
+        if (rem < boxSize) {
+            func_0004912C(boxType, 1, (void *)st);
+            boxSize = rem;
+        }
+        u32 nextPos = func_000189C8(st->fd) + boxSize - 8;
+        if (boxSize < 16) {
+            func_0004912C(boxType, 0x20000000, (void *)st);
+            return 0x5001;
+        }
+        u32 idx = self->count;
+        self->count = idx + 1;
+        Entry39CD8 *e = &self->entries[idx];
+        e->size = boxSize;
+        e->type = boxType;
+        func_00059210((s32 *)e->reserved, 6, (s32)st);
+        e->dataRefIdx = func_0003AA9C((s32 *)st);
+        e->index = idx + 1;
+        e->handler = handler;
+        e->parent = self;
+        if (handler == 0x736F756E) {
+            if (boxSize >= 0x24) {
+                u8 *p = (u8 *)func_00041908(0x24);
+                if (p != NULL) {
+                    e->data = p;
+                    u16 ver = func_0003AA9C((s32 *)st);
+                    *(u16 *)p = ver;
+                    if (ver == 0) {
+                        func_0003AB98((u8 *)D_00049244, p + 2, 1, (s32 *)st);
+                        boxSize -= 0x24;
+                        rem -= 0x24;
+                    } else if (boxSize >= 0x34) {
+                        func_0003AB98((u8 *)D_00049250, p + 2, 1, (s32 *)st);
+                        boxSize -= 0x34;
+                        rem -= 0x34;
+                    } else {
+                        func_0004912C(boxType, 0x20000000, (void *)st);
+                        goto done_entry;
+                    }
+                    if (boxSize >= 8) {
+                        if (func_0003A040((Entry3A040 *)e, boxSize, 0, (Stream3A040 *)st) == 0x5001) {
+                            return 0x5001;
+                        }
+                    }
+                done_entry:;
+                } else {
+                    func_0004912C(boxType, 0x40000000, (void *)st);
+                }
+            } else {
+                func_0004912C(boxType, 0x20000000, (void *)st);
+            }
+        } else if (handler == 0x76696465) {
+            if (boxSize >= 0x56) {
+                u8 *p = (u8 *)func_00041908(0x48);
+                if (p != NULL) {
+                    e->data = p;
+                    func_0003AB98((u8 *)D_00049234, p, 0, (s32 *)st);
+                    boxSize -= 0x56;
+                    rem -= 0x56;
+                    if (boxSize >= 8) {
+                        if (func_0003A040((Entry3A040 *)e, boxSize, 0, (Stream3A040 *)st) == 0x5001) {
+                            return 0x5001;
+                        }
+                    }
+                } else {
+                    func_0004912C(boxType, 0x40000000, (void *)st);
+                }
+            } else {
+                func_0004912C(boxType, 0x20000000, (void *)st);
+            }
+        } else {
+            func_0004912C(0x73747364, 4, (void *)st);
+            if (boxSize > 16) {
+                u32 dataSz = boxSize - 16;
+                e->data = (u8 *)func_00041908(dataSz);
+                if (e->data != NULL) {
+                    func_00059210((s32 *)e->data, dataSz, (s32)st);
+                    rem -= boxSize;
+                    boxSize = 0;
+                }
+            } else {
+                e->data = NULL;
+                rem -= boxSize;
+                boxSize = 0;
+            }
+        }
+        if ((st->err & 0xE0000000) != 0) {
+            return 0x5001;
+        }
+        if ((u32)func_000189C8(st->fd) < nextPos) {
+            func_0004912C(boxType, 1, (void *)st);
+            func_0003A1CC(st->fd, nextPos);
+        }
+        rem -= boxSize;
+    }
+    if (rem != 0) {
+        func_0004912C(0x73747364, 1, (void *)st);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00039CD8);
+#endif
 
 #if FW_VERSION == 100
 struct Esds3A040 {
