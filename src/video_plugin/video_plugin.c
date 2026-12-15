@@ -2370,7 +2370,67 @@ extern "C" void func_0000464C(s32 h, s32 a, s32 *out) {
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000464C);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+struct Buf46D0 { void *ptr; u32 size; };
+struct Img46D0 {
+    u8 pad0[0x7C];
+    s32 mode;
+};
+extern "C" Buf46D0 _ZN3paf5Image12ToCLUTBufferEb(Img46D0 *, bool);
+extern "C" void _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(void *, void *, s32, s32);
+extern "C" void _ZN3paf11SurfaceCLUT4CopyEPv(void *, void *);
+extern "C" void _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE(void *, void *);
+extern "C" s32 func_00004F5C(s32, s32);
+
+struct Rc46D0 {
+    virtual void v0();
+    virtual void v4();
+    s32 ref;
+};
+struct RCPtr46D0 {
+    Rc46D0 *p;
+    RCPtr46D0(Rc46D0 *x) { func_00004F3C((s32)this, (s32)x); }
+    ~RCPtr46D0() {
+        if (p != 0) {
+            if (--p->ref <= 0) {
+                p->v4();
+            }
+        }
+    }
+    void operator=(Rc46D0 *x) { func_00004F5C((s32)this, (s32)x); }
+};
+
+struct Obj46D0 {
+    u8 pad0[0x1B4];
+    void *pool;
+};
+
+extern "C" void func_000046D0(Obj46D0 *self, void **surfPtr, Img46D0 *img) {
+    Buf46D0 buf = _ZN3paf5Image12ToCLUTBufferEb(img, true);
+    if (buf.ptr == 0) return;
+    RCPtr46D0 clut(0);
+    switch (img->mode) {
+    case 0:
+    case 1:
+    case 2: {
+        Rc46D0 *c = (Rc46D0 *)operator new(0x28);
+        _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(c, self->pool, img->mode, buf.size >> 1);
+        clut = c;
+        break;
+    }
+    case 3: {
+        Rc46D0 *c = (Rc46D0 *)operator new(0x28);
+        _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(c, self->pool, img->mode, buf.size >> 2);
+        clut = c;
+        break;
+    }
+    }
+    if (clut.p != 0) {
+        _ZN3paf11SurfaceCLUT4CopyEPv(clut.p, buf.ptr);
+    }
+    _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE(*surfPtr, &clut);
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin", func_000046D0);
 #endif
 
