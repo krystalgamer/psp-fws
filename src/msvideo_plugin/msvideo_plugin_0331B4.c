@@ -819,7 +819,57 @@ s32 func_000349F4(void *arg0) {
 }
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+struct Ctx34A3C {
+    void *mp4;
+    u8 pad04[0x58];
+    u32 m5C;
+    u8 pad60[0x134];
+    s32 fd;
+};
+extern "C" s32 func_00013974(const char *, s32 *);
+extern "C" s32 func_00038890(Ctx34A3C *);
+extern "C" s32 func_0002BAE0(void *, s32);
+
+extern "C" s32 func_00034A3C(Ctx34A3C *self, const char *path) {
+    if (self == NULL || path == NULL) {
+        return 1;
+    }
+    if (sce_paf_private_strlen((s32)path) == 0) {
+        return 1;
+    }
+    func_000296D0((s32 *)self);
+    func_0002A8E4((Obj2A8E4 *)self);
+    u32 aInfo[8];
+    u32 vInfo[12];
+    s32 fd;
+    u32 v54, v58, v5C;
+    if (func_00013974(path, &fd) != 0) {
+        self->fd = -1;
+        return 1;
+    }
+    self->fd = fd;
+    if (func_00038890(self) != 0) goto err1;
+    if (func_0002BAE0(self->mp4, self->fd) != 0) goto err1;
+    if (func_0002C304(self->mp4, (s32)&v54) != 0) goto err1;
+    if (func_0002C18C((s32 *)self->mp4, 0x4D534E56, (s32 *)&v58) != 0) goto err1;
+    if (v58 != 1) goto err5;
+    if (((s32 (*)(void *, u32 *))func_0002CACC)(self->mp4, &v5C) != 0) goto err1;
+    if (v5C != 0) goto err5;
+    if (((s32 (*)(void *, u32, u32 *))func_0002CA94)(self->mp4, 1, vInfo) != 0) goto err1;
+    if (__builtin_expect(vInfo[1] != 0x6D703476, 0)) goto err5;
+    self->m5C = vInfo[6];
+    if (((s32 (*)(void *, u32, u32 *))func_0002CA5C)(self->mp4, 1, aInfo) != 0) goto err1;
+    if (aInfo[1] != 0x6D703461) goto err5;
+    return 0;
+err5:
+    func_000296D0((s32 *)self);
+    return 5;
+err1:
+    func_000296D0((s32 *)self);
+    return 1;
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00034A3C);
 #endif
 
@@ -1099,7 +1149,50 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_0002DA90);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00035FAC);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+struct Blk18_35FC0 { u32 w[6]; };
+struct Blk48_35FC0 { u32 w[18]; };
+struct Blk30_35FC0 { u32 w[12]; };
+struct Obj35FC0 {
+    Blk18_35FC0 b18;
+    Blk48_35FC0 b48;
+    Blk30_35FC0 b30;
+    u8 pad90[0x104];
+    s32 fd;
+};
+
+extern "C" s32 func_00035FC0(Obj35FC0 *self) {
+    if (self == NULL || self->fd < 0) {
+        return 1;
+    }
+    u32 tmp0[12];
+    Blk18_35FC0 s18;
+    Blk48_35FC0 s48;
+    Blk30_35FC0 s30;
+    u32 spD0;
+    sce_paf_private_memcpy(&s18, &self->b18, sizeof(s18));
+    sce_paf_private_memcpy(&s48, &self->b48, sizeof(s48));
+    sce_paf_private_memcpy(&s30, &self->b30, sizeof(s30));
+    s48.w[8] = s48.w[2];
+    s48.w[7] = s48.w[2];
+    s30.w[7] = s30.w[2];
+    s30.w[6] = s30.w[2];
+    s48.w[11] = 0;
+    s30.w[9] = 0;
+    if (((s32 (*)(u32, u32 *))func_0002C64C)(s48.w[1], &spD0) != 0) return 1;
+    if (func_00036EF0(s48.w[1], s48.w[2], 0, (s32)tmp0) != 0) return 1;
+    s48.w[9] = spD0 - tmp0[2];
+    if (((s32 (*)(u32, u32 *))func_0002C64C)(s30.w[1], &spD0) != 0) return 1;
+    if (func_00036EF0(s30.w[1], s30.w[2], 0, (s32)tmp0) != 0) return 1;
+    s18.w[4] = 1;
+    s18.w[3] = 0;
+    s30.w[8] = spD0 - tmp0[2];
+    sce_paf_private_memcpy(&self->b18, &s18, sizeof(s18));
+    sce_paf_private_memcpy(&self->b48, &s48, sizeof(s48));
+    sce_paf_private_memcpy(&self->b30, &s30, sizeof(s30));
+    return 0;
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00035FC0);
 #endif
 

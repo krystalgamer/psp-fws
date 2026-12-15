@@ -6078,7 +6078,67 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0006CB14);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+struct Dcd5C4FC {
+    u8 pad0[0x20];
+    u8 tag;
+    u8 objType;
+    u8 streamType;
+    u8 pad23;
+    u32 upStream;
+    u32 bufSize;
+    u32 maxBitrate;
+    u32 avgBitrate;
+};
+struct BitReader5CAB0;
+extern "C" u32 func_0005CAB0(BitReader5CAB0 *, u8);
+extern "C" s32 func_0005CA10(u8 *, u32, u8 *, u32 *, u8 *);
+extern "C" s32 func_0005C67C(s32 *, s32, void *);
+
+extern "C" s32 func_0005C4FC(Dcd5C4FC *self, u32 rem, u8 *ptr) {
+    u32 bs[4];
+    u8 subTag;
+    u8 hdrLen;
+    u32 subLen;
+    func_0005CAA0((struct Unk_func_0005CAA0_0 *)bs, (s32)ptr);
+    self->tag = 4;
+    if (rem < 13) {
+        return 0x2003;
+    }
+    self->objType = func_0005CAB0((BitReader5CAB0 *)bs, 8);
+    self->streamType = func_0005CAB0((BitReader5CAB0 *)bs, 6);
+    self->upStream = func_0005CAB0((BitReader5CAB0 *)bs, 1);
+    func_0005CAB0((BitReader5CAB0 *)bs, 1);
+    self->bufSize = func_0005CAB0((BitReader5CAB0 *)bs, 24);
+    self->maxBitrate = func_0005CAB0((BitReader5CAB0 *)bs, 32);
+    self->avgBitrate = func_0005CAB0((BitReader5CAB0 *)bs, 32);
+    rem -= 13;
+    ptr += 13;
+    while (rem >= 3) {
+        s32 r = func_0005CA10(ptr, rem, &subTag, &subLen, &hdrLen);
+        if (r != 0) {
+            return r;
+        }
+        rem -= hdrLen;
+        ptr += hdrLen;
+        if (rem < subLen) {
+            return 0x2003;
+        }
+        if (subTag == 5) {
+            r = func_0005C67C((s32 *)self, subLen, ptr);
+            if (r != 0) {
+                return r;
+            }
+        }
+        rem -= subLen;
+        ptr += subLen;
+    }
+    if (rem != 0) return 0x2003;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005C4FC);
+#endif
 
 extern "C" void *al_5C67C(s32) __asm__("func_00041908");
 extern "C" void cp_5C67C(void *, void *, s32) __asm__("func_0003A288");
