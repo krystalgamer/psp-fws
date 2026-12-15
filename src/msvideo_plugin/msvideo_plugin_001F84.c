@@ -581,7 +581,62 @@ void func_00003E9C(void *arg0) {
 #endif
 
 #if FW_VERSION < 300
+#if FW_VERSION == 100
+struct W8_3EFC {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual s32 v70(s32); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8();
+    virtual s32 vAC(); virtual s32 vB0(); virtual void vB4(); virtual void vB8();
+    virtual void vBC(); virtual void vC0(); virtual void vC4(); virtual void vC8();
+    virtual void vCC(); virtual void vD0(); virtual void vD4(); virtual void vD8();
+    virtual void vDC(); virtual void vE0(); virtual void vE4(); virtual void vE8();
+    virtual void vEC(); virtual void vF0(); virtual void vF4();
+    virtual s32 vF8(u32 *);
+};
+struct S_3EFC {
+    u8 pad0[8];
+    W8_3EFC *w8;
+    u8 padC[8];
+    void *p14;
+    u8 pad18[0x28];
+    s32 w40;
+    s32 w44;
+    u32 w48;
+    u8 pad4C[0x450 - 0x4C];
+    u32 w450;
+};
+s32 func_00003EFC(s32 self_i) {
+    S_3EFC *self = (S_3EFC *) self_i;
+    if (self->w8 != 0) {
+        self->w8->vAC();
+        u32 buf[4];
+        if (self->w8->vF8(buf) == 0) {
+            if (buf[3] >= self->w48 - 90000) {
+                self->w450 = (u32) -1;
+            } else {
+                self->w450 = buf[3];
+            }
+        }
+        if (self->w8->v70(0) == 0) {
+            if (self->p14 != 0) {
+                func_0001CDA0((s32) self->p14, 1);
+            }
+            self->w40 = 3;
+        }
+        self->w8->vB0();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00003EFC);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 300
