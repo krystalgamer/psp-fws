@@ -503,7 +503,60 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00061A80);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00061A8C);
 
+#if FW_VERSION == 100
+struct Page5E30 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3(); /* +0x0C */
+    virtual void v4(); /* +0x10 */
+    virtual void v5();
+    virtual void v6(); /* +0x18 */
+    virtual void v7();
+    virtual void v8();
+    virtual s32 v9(); /* +0x24 */
+    virtual void v10(); /* +0x28 */
+    u8 pad4[0xC];
+    u8 m10;
+    s32 m14;
+    u8 m18;
+};
+
+struct PageItemEFE4;
+extern "C" void func_0000D888(Unk_D_000663E8 *o, s32 a, float t);
+extern "C" PageItemEFE4 *func_0000EFE4(PageItemEFE4 *);
+
+extern "C" void func_00005E30(s32 a0) {
+    Page5E30 *self = (Page5E30 *)a0;
+    Unk_D_000663E8 *d = D_000663E8;
+    if (d != 0) {
+        func_0000D888(d, 0, 200.0f);
+    }
+    Page5E30 *g = (Page5E30 *)D_00065FB8;
+    if (g != 0 && g->m10) {
+        g->v4();
+        if (g->m18 && func_0000EF10(g) == 0) {
+            g->v10();
+            g->v6();
+        }
+    }
+    if (self->m10 && self->v9() != 0) {
+        self->v3();
+        Page5E30 *next = 0;
+        if (self->m18 && func_0000EF10(self) == 0) {
+            next = (Page5E30 *)func_0000EFE4((PageItemEFE4 *)self);
+        }
+        self->m10 = 0;
+        self->m14 = 0;
+        if (next != 0 && func_0000EF10(next) == 0) {
+            next->v10();
+            next->v6();
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005E30);
+#endif
 
 #if FW_VERSION == 100
 struct S_5F88 { s32 w0; s32 w4; };
