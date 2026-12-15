@@ -364,7 +364,73 @@ extern "C" s32 func_00007FE4(void *node) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct Obj808C {
+    u8 pad0[0x50];
+    void *m50;
+};
+extern "C" s32 PAF_Resource_DOMGetNodeTable(void *, s32, void **);
+extern "C" s32 PAF_Resource_DOMGetNodeFirstChild(void *, void **);
+extern "C" s32 PAF_Resource_DOMGetNodeNext(void *, void **);
+extern "C" s32 PAF_Resource_DOMGetNodeType(void *);
+extern "C" u8 *PAF_Resource_DOMGetNodeData(void *);
+extern "C" s32 func_00007FE4(void *);
+
+extern "C" s32 func_0000808C(Obj808C *self) {
+    void *res = self->m50;
+    if (res != 0) {
+        void *t400, *n400;
+        if (PAF_Resource_DOMGetNodeTable(res, 0x400, &t400) == 0) {
+            PAF_Resource_DOMGetNodeFirstChild(t400, &n400);
+            while (n400 != 0) {
+                if (PAF_Resource_DOMGetNodeType(n400) != 0x401) return 0;
+                u8 *d = PAF_Resource_DOMGetNodeData(n400);
+                s32 v = (d[1] << 8) | d[0];
+                switch (v) {
+                case 0:
+                case 1:
+                case 4:
+                    break;
+                default:
+                    return 0;
+                }
+                PAF_Resource_DOMGetNodeNext(n400, &n400);
+            }
+        }
+        void *t900, *n900;
+        if (PAF_Resource_DOMGetNodeTable(res, 0x900, &t900) == 0) {
+            PAF_Resource_DOMGetNodeFirstChild(t900, &n900);
+            while (n900 != 0) {
+                void *c900;
+                PAF_Resource_DOMGetNodeFirstChild(n900, &c900);
+                while (c900 != 0) {
+                    s32 ty = PAF_Resource_DOMGetNodeType(c900);
+                    if (ty < 0x902 || ty > 0x90B) return 0;
+                    PAF_Resource_DOMGetNodeNext(c900, &c900);
+                }
+                PAF_Resource_DOMGetNodeNext(n900, &n900);
+            }
+        }
+        void *t800, *n800;
+        if (PAF_Resource_DOMGetNodeTable(res, 0x800, &t800) == 0) {
+            PAF_Resource_DOMGetNodeFirstChild(t800, &n800);
+            while (n800 != 0) {
+                if (PAF_Resource_DOMGetNodeType(n800) != 0x801) return 0;
+                void *c800;
+                PAF_Resource_DOMGetNodeFirstChild(n800, &c800);
+                while (c800 != 0) {
+                    if (func_00007FE4(c800) == 0) return 0;
+                    PAF_Resource_DOMGetNodeNext(c800, &c800);
+                }
+                PAF_Resource_DOMGetNodeNext(n800, &n800);
+            }
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000808C);
+#endif
 
 #if FW_VERSION == 100
 struct CtxHolder8290 {

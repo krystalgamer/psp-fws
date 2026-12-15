@@ -111,7 +111,60 @@ extern "C" void func_0001E1E4(u8 *self, const u16 *str, s32 a2) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001E1E4);
 #endif
 
+#if FW_VERSION == 100
+struct Item18EF0 { s32 w0, w4, w8; };
+struct Vec18EF0 {
+    Item18EF0 *begin;
+    s32 count;
+    Item18EF0 &operator[](s32 i) { return *(begin + i); }
+};
+struct Obj18EF0 {
+    u8 pad0[0xC];
+    Vec18EF0 vec;
+    s32 m14, m18;
+    void *m1C;
+};
+struct Out18EF0 {
+    u32 flags;
+    s32 w4;
+    u8 b8, b9, bA, bB;
+    s32 wC;
+    s32 w10, w14, w18, w1C;
+};
+extern "C" s32 func_00041828(void *, s32, s32 *);
+extern "C" s32 func_0005A878(void *, s32, s32 *, s32 *, s32 *, s32 *);
+
+extern "C" bool func_00018EF0(Obj18EF0 *self, s32 idx, Out18EF0 *out) {
+    if (out == 0 || idx < 0 || idx >= self->vec.count || self->m1C == 0) return false;
+    s32 id = self->vec[idx].w8;
+    out->flags = 0;
+    s32 a0, a4, a8, aC, a10;
+    if (((s32 (*)(void *, s32, s32 *, s32 *, s32 *, s32 *, s32 *))func_000416E0)(self->m1C, id, &a0, &a4, &a8, &aC, &a10) != 0) {
+        out->w4 = a0;
+        out->b8 = (u8)a4;
+        out->b9 = (u8)a8;
+        out->bA = (u8)aC;
+        out->bB = (u8)a10;
+        out->flags |= 2;
+    }
+    s32 a14;
+    if (func_00041828(self->m1C, id, &a14) != 0) {
+        out->wC = a14;
+        out->flags |= 8;
+    }
+    s32 a18, a1C, a20, a24;
+    if (func_0005A878(self->m1C, id, &a18, &a1C, &a20, &a24) != 0) {
+        out->flags |= 4;
+        out->w14 = a1C;
+        out->w18 = a20;
+        out->w1C = a24;
+        out->w10 = a18;
+    }
+    return true;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00018EF0);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001E474);
 
