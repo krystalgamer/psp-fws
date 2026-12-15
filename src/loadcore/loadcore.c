@@ -2528,7 +2528,230 @@ u32 func_00002AB8(SceModule *mod) {
     return mod->attribute & 0x1E00;
 }
 
+#if FW_VERSION == 100
+s32 func_00002AC4(u8 *file, SceLoadCoreExecFileInfo *execInfo, u32 *buf) {
+    s32 ret;
+
+    switch (execInfo->apiType) {
+    case 0x000:
+    case 0x100:
+        break;
+    case 0x010: {
+        s32 attr = (s32)func_00002AB8((SceModule *)file);
+        if (attr == 0) {
+            if (file[0x7C] == 0) break;
+            if (file[0x7C] == 4) break;
+            return 0x80020148;
+        } else if (attr == 0x1000) {
+            if (file[0x7C] == 1) break;
+            return 0x80020148;
+        }
+        return 0x80020148;
+    }
+    case 0x011: {
+        s32 attr = (s32)func_00002AB8((SceModule *)file);
+        if (attr == 0) {
+            if (file[0x7C] == 4) break;
+            return 0x80020148;
+        } else if (attr == 0x1000) {
+            if (file[0x7C] == 1) break;
+            return 0x80020148;
+        }
+        return 0x80020148;
+    }
+    case 0x020:
+        switch ((s32)func_00002AB8((SceModule *)file)) {
+        case 0x800:
+            if (file[0x7C] == 3) break;
+            return 0x80020148;
+        case 0:
+            if (file[0x7C] == 0) break;
+            if (file[0x7C] == 4) break;
+            return 0x80020148;
+        case 0x1000:
+            if (file[0x7C] == 1) break;
+            return 0x80020148;
+        default:
+            return 0x80020148;
+        }
+        break;
+    case 0x030: {
+        s32 attr = (s32)func_00002AB8((SceModule *)file);
+        if (attr == 0) {
+            if (file[0x7C] == 0) break;
+            if (file[0x7C] == 4) break;
+            return 0x80020148;
+        } else if (attr == 0x1000) {
+            if (file[0x7C] == 1) break;
+            return 0x80020148;
+        }
+        return 0x80020148;
+    }
+    case 0x110: {
+        s32 attr = (s32)func_00002AB8((SceModule *)file);
+        if (attr == 0) {
+            if (file[0x7C] == 0) break;
+            if (file[0x7C] == 4) break;
+            return 0x80020148;
+        } else if (attr == 0x1000) {
+            if (file[0x7C] == 1) break;
+            return 0x80020148;
+        }
+        return 0x80020148;
+    }
+    case 0x120:
+        if (func_00002AB8((SceModule *)file) != 0) {
+            return 0x80020148;
+        }
+        if (file[0x7C] != 9) {
+            return 0x80020148;
+        }
+        break;
+    case 0x121:
+        if (func_00002AB8((SceModule *)file) != 0x800) {
+            return 0x80020148;
+        }
+        if (file[0x7C] != 4) {
+            return 0x80020148;
+        }
+        break;
+    case 0x130:
+        switch ((s32)func_00002AB8((SceModule *)file)) {
+        case 0:
+        case 0x400:
+            if (file[0x7C] == 10) break;
+            return 0x80020148;
+        default:
+            goto err_148;
+        }
+        break;
+    case 0x140:
+        if (func_00002AB8((SceModule *)file) != 0x800) {
+            return 0x80020148;
+        }
+        if (file[0x7C] != 12) {
+            return 0x80020148;
+        }
+        break;
+    case 0x141:
+        if (func_00002AB8((SceModule *)file) != 0) {
+            return 0x80020148;
+        }
+        if (file[0x7C] != 13) {
+            return 0x80020148;
+        }
+        break;
+    case 0x142:
+        if (func_00002AB8((SceModule *)file) != 0) {
+            return 0x80020148;
+        }
+        if (file[0x7C] != 14) {
+            return 0x80020148;
+        }
+        break;
+    case 0x210:
+        if (func_00002AB8((SceModule *)file) != 0x800) {
+            return 0x80020148;
+        }
+        if (file[0x7C] != 3) {
+            return 0x80020148;
+        }
+        break;
+    case 0x220:
+        if (func_00002AB8((SceModule *)file) != 0x800) {
+            return 0x80020148;
+        }
+        if (file[0x7C] != 3) {
+            return 0x80020148;
+        }
+        break;
+    default:
+    err_148:
+        return 0x80020148;
+    }
+
+    switch (file[0x7C]) {
+    case 0:
+        break;
+    case 1:
+        if (func_00002AB8((SceModule *)file) != 0x1000) {
+            return 0x80020148;
+        }
+        if (D_00007270 != 0) {
+            ret = ((s32 (*)(u8 *, u32, u32 *))D_00007270)(file, execInfo->execSize, buf);
+            func_00002AA0(execInfo, ret);
+        } else {
+            ret = sceUtilsGetLoadModuleABLength(file, execInfo->execSize, buf);
+            func_00002AA0(execInfo, ret);
+            if (ret != 0) {
+                ret = sceUtilsGetLoadModuleABLengthByPolling(file, execInfo->execSize, buf);
+            }
+        }
+        break;
+    case 3:
+        if (func_00002AB8((SceModule *)file) != 0x800) {
+            return 0x80020148;
+        }
+        ret = sceUtilsGetLoadModuleCLength(file, execInfo->execSize, buf);
+        func_00002AA0(execInfo, ret);
+        break;
+    case 4:
+        if (func_00002AB8((SceModule *)file) != 0) {
+            return 0x80020148;
+        }
+        ret = sceUtilsGetLoadModuleDLength(file, execInfo->execSize, buf);
+        func_00002AA0(execInfo, ret);
+        break;
+    case 9:
+        if (func_00002AB8((SceModule *)file) != 0) {
+            return 0x80020148;
+        }
+        ret = sceUtilsGetLoadModuleILength(file, execInfo->execSize, buf);
+        func_00002AA0(execInfo, ret);
+        break;
+    case 10:
+        if (func_00002AB8((SceModule *)file) != 0x400) {
+            return 0x80020148;
+        }
+        ret = sceUtilsGetLoadModuleJLength(file, execInfo->execSize, buf);
+        func_00002AA0(execInfo, ret);
+        break;
+    case 12:
+        if (func_00002AB8((SceModule *)file) != 0x800) {
+            return 0x80020148;
+        }
+        ret = sceUtilsGetLoadModuleLLength(file, execInfo->execSize, buf);
+        func_00002AA0(execInfo, ret);
+        break;
+    case 13:
+        if (func_00002AB8((SceModule *)file) != 0) {
+            return 0x80020148;
+        }
+        ret = sceUtilsGetLoadModuleMLength(file, execInfo->execSize, buf);
+        func_00002AA0(execInfo, ret);
+        break;
+    case 14:
+        if (func_00002AB8((SceModule *)file) != 0) {
+            return 0x80020148;
+        }
+        ret = sceUtilsGetLoadModuleNLength(file, execInfo->execSize, buf);
+        func_00002AA0(execInfo, ret);
+        break;
+    default:
+        return 0x80020148;
+    }
+
+    if (ret >= 0 && (execInfo->execAttribute & 1) && execInfo->topAddr != NULL) {
+        u32 sp0;
+        if (func_000055E0(execInfo->topAddr, execInfo->decSize, file, &sp0) > 0) {
+            func_00002AA0(execInfo, 0);
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadcore", func_00002AC4);
+#endif
 #endif
 
 #if FW_VERSION == 103
