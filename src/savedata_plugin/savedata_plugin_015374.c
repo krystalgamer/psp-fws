@@ -5,7 +5,93 @@
 #include "savedata_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_00015374);
+struct SfoCtx15374 {
+    void *data;
+    u32 size;
+    SfFile *sf;
+    u8 pad0C[0xF4];
+    s32 m100[1];
+};
+
+extern "C" s32 func_00013118(SfFile *f, const char *key, void **out, u32 *size);
+
+extern "C" s32 func_00015374(void *arg0) {
+    SfoCtx15374 *sfo = (SfoCtx15374 *)arg0;
+    u8 buf0[0x80];
+    u8 buf1[0x80];
+    u8 hash1[0x10];
+    u8 hash2[0x10];
+    void *ptr;
+    u32 sz;
+    SfEntryRef *ref;
+    s32 ret;
+    s32 r;
+
+    r = func_00013118(sfo->sf, D_00021C24[7], &ptr, &sz);
+    if (r < 0) {
+        ret = 0x80083007;
+        goto out;
+    }
+    if (__builtin_expect(sz != 0x80, 0)) {
+        ret = 0x8008400D;
+        goto out;
+    }
+    sce_paf_private_memcpy(buf0, ptr, 0x80);
+    sce_paf_private_memcpy(buf1, ptr, sz);
+    sce_paf_private_memset(buf1 + 0x10, 0, 0x10);
+    r = func_0001E0CC(sfo->sf, D_00021C24[7], (void **)&ref);
+    if (r != 0) {
+        ret = 0x80083008;
+        goto out;
+    }
+    r = func_0001BF30(sfo->sf, ref, buf1, sz);
+    if (r != 0) {
+        ret = 0x80083008;
+        goto out;
+    }
+    sce_paf_private_memset(hash1, 0, 0x10);
+    r = func_00016CA4(hash1, sfo->data, sfo->size, ((sfo->size + 0xF) >> 4) << 4, 1);
+    if (r < 0) {
+        ret = 0x80083008;
+        goto out;
+    }
+    r = sce_paf_private_memcmp(hash1, buf0 + 0x10, 0x10);
+    if (r != 0) {
+        ret = 0x80083003;
+        goto out;
+    }
+    if (func_00016998((s8 *)buf0, 1) != 0) {
+        sce_paf_private_memset(buf1 + 0x20, 0, 0x10);
+        func_000169AC(buf1, 1);
+        r = func_0001BF30(sfo->sf, ref, buf1, sz);
+        if (r != 0) {
+            ret = 0x80083008;
+            goto out;
+        }
+        sce_paf_private_memset(hash2, 0, 0x10);
+        r = func_00016CA4(hash2, sfo->data, sfo->size, ((sfo->size + 0xF) >> 4) << 4, 2);
+        if (r < 0) {
+            ret = 0x80083008;
+            goto out;
+        }
+        if (sce_paf_private_memcmp(hash2, buf0 + 0x20, 0x10) != 0) {
+            func_000155D8(sfo->m100, 0, 2);
+        } else {
+            func_000155D8(sfo->m100, 0, 1);
+        }
+    } else {
+        func_000155FC(sfo->m100, 0);
+    }
+    r = func_0001E0CC(sfo->sf, D_00021C24[7], (void **)&ref);
+    if (r != 0) {
+        ret = 0x80083008;
+        goto out;
+    }
+    r = func_0001BF30(sfo->sf, ref, buf0, sz);
+    ret = (r == 0) ? 0 : 0x80083008;
+out:
+    return ret;
+}
 
 void func_000155D8(s32 *arg0, s32 arg1, s32 arg2) {
     *arg0 = (*arg0 & ~(3 << arg1)) | (arg2 << arg1);
