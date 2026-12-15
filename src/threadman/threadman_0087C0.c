@@ -868,7 +868,34 @@ void func_0000B258(SceTimer *timer) {
     timer->prev->next = timer;
 }
 
+#if FW_VERSION == 100
+void timerUpdate(void) {
+    SceTimer *head = (SceTimer *)&g_threadmanInfo.timers;
+    SceTimer *first = head->next;
+    u32 margin = g_threadmanInfo.timerMargin;
+    u64 target = ((u64)first->time.hi << 32) + first->time.low;
+    u64 limit = target + margin;
+    SceTimer *t;
+    u64 now;
+
+    for (t = first; t != head; t = t->next) {
+        u64 next = ((u64)t->time.hi << 32) + t->time.low;
+        if ((s64)(limit - next) <= 0) {
+            break;
+        }
+        target = next;
+    }
+    now = func_0000B634();
+    if ((s64)(target - now) < (s64)g_threadmanInfo.timerMargin) {
+        target = now + g_threadmanInfo.timerMargin;
+    }
+    u64ToSysClock((SceKernelSysClock *)&g_threadmanInfo.unk438, target);
+    *(volatile u32 *)0xBC600004 = (u32)target;
+    __asm__ volatile("sync");
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman_0087C0", timerUpdate);
+#endif
 
 s32 sceKernelUSec2SysClock(u32 usec, SceKernelSysClock *clock) {
     u32 oldK1 = shiftK1();
