@@ -317,6 +317,9 @@ public:
 /* dtor still asm/m2c (not trivial) */
 class Class_0005E548 : public Class_0005F628 {
 public:
+#if FW_VERSION == 100
+    u8 padC[0x10];
+#endif
     Class_0005E548();
     Class_0005E548(s32 arg1, s32 arg2, s32 arg3);
     virtual ~Class_0005E548();
@@ -327,7 +330,9 @@ public:
 /* vtable _ZTV17Class_0005E538_b2 is data (vptr = label - 8 + 8) */
 class Class_0005E538_b2 : public Class_0005E548 {
 public:
+#if FW_VERSION != 100
     u8 padC[0x10];
+#endif
     s32 unk1C;
     s32 unk20;
     Class_0005E538_b2(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
@@ -703,6 +708,9 @@ class Class_0005CFA0 {
 public:
     u8 buf[0x404];
     char *unk408;
+#if FW_VERSION == 100
+    Class_0005CFA0(s32);
+#endif
     virtual ~Class_0005CFA0();
 };
 #endif

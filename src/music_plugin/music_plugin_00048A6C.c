@@ -4,7 +4,21 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_00048A6C", func_00048A6C);
+extern "C" Class_0005E548 *func_00048A6C(s32 *a0, s32 mode) {
+    Class_0005E548 *ret = 0;
+    if (mode == 2) {
+        Class_0005CFA0 obj(a0[4] ? a0[4] : (s32) &a0[5]);
+        const char *s = ((const char *(*)(void *)) func_0001B850)(&obj);
+        if (s != 0) {
+            s32 i;
+            for (i = 0; i < 0x400; i++) {
+                if (s[0] == 0) break;
+            }
+            ret = new Class_0005E548((s32) s, i, 0x90);
+        }
+    }
+    return ret;
+}
 
 extern "C" void func_0001B184(void *, void *);
 extern "C" void *func_00031E7C(void *, u64);
