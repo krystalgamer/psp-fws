@@ -1878,7 +1878,68 @@ INCLUDE_ASM("nonmatchings/wlan", func_00002C50);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_00002DC4(SceWlanSoftc *sc) {
+    SceWlanMbuf *m;
+    SceWlanQEnt *ent;
+    u32 *msg = NULL;
+    s32 count = 0;
+
+    if ((sc->flags & 0x200) == 0) {
+        return;
+    }
+    if ((sc->flags & 9) == 0) {
+        return;
+    }
+    if (sc->flags & 0x100) {
+        return;
+    }
+    sc->flags |= 0x100;
+    while ((m = sceNetIfDequeue(&sc->ifh)) != NULL) {
+        s32 len;
+        void *buf;
+        if ((m->m_flags & 2) == 0) {
+            sceNetMFreem(m);
+            continue;
+        }
+        len = m->m_pkthdr.len;
+        if (len >= 0x7FF) {
+            sceNetMFreem(m);
+            continue;
+        }
+        ent = (SceWlanQEnt *)func_00000000(sc, 1);
+        if (ent == NULL) {
+            sceNetIfPrepend(&sc->ifh, m);
+            break;
+        }
+        if (count == 0) {
+            msg = (u32 *)func_00008440(sc, 0x1C);
+            if (msg == NULL) {
+                sceKernelWaitSema(sc->poolSema, 1, NULL);
+                ent->inUse = 0;
+                sc->poolNext = ent;
+                sceKernelSignalSema(sc->poolSema, 1);
+                sceNetIfPrepend(&sc->ifh, m);
+                break;
+            }
+            msg[2] = 0x80000002;
+        }
+        buf = ent->buf;
+        ent->unkC = len;
+        sceNetMCopydata(m, 0, len, buf);
+        func_000065EC(&sc->q2A8, ent);
+        count++;
+        sceNetMFreem(m);
+    }
+    if (count != 0) {
+        sceKernelSendMbx(sc->mbx, msg);
+    } else {
+        sc->flags &= ~0x100;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan", func_00002DC4);
+#endif
 
 void func_00002F60(void *ifh, u8 *data, u32 len, s32 rx0, s32 rx1) {
     u32 *opt;
