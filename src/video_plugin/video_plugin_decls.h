@@ -3086,7 +3086,7 @@ void func_0000D8C0(void *arg0);
 void func_0000D8CC(void *arg0);
 void func_0000D8D4(void *arg0);
 void func_0000D980(void **, M2C_UNK);
-M2C_UNK func_0000DBAC(s32, M2C_UNK);
+void func_0000DBAC(s32, M2C_UNK);
 void func_0000DDF8(s32, s32);
 void func_0000DFF0(void *arg0);
 void func_0000E02C(s32);
