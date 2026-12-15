@@ -10,8 +10,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_0002D258", func_0002D258);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002D258", func_0002D41C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002D258", func_0002D58C);
-
 struct Ent_2D67C {
     s32 w0;
     s32 w4;
@@ -28,6 +26,32 @@ struct S_2D67C {
     s32 count20;
     Ent_2D67C *items24;
 };
+
+extern "C" s32 func_0002D58C(S_2D67C *self, s32 id, s32 idx) {
+    Ent_2D67C *found = 0;
+    for (s32 i = 0; i < self->count20; i++) {
+        if (self->items24[i].w4 == id) {
+            found = &self->items24[i];
+            break;
+        }
+    }
+    if (found != 0) {
+        if (idx > 0) {
+            if (__builtin_expect(idx <= found->w10, 0)) {
+                if (found->w14 > 0x100000) {
+                    return 0x8000FFFF;
+                }
+                s32 r = func_0002CE88((s32) self, found->w8 + found->w14 * (idx - 1) + 0x10, 0);
+                if (r < 0) {
+                    return r;
+                }
+                r = func_0002CDB0((s32) self, found->w14);
+                return (r < 0) ? r : 0;
+            }
+        }
+    }
+    return 0x80070057;
+}
 
 extern "C" s32 func_0002D67C(S_2D67C *self, s32 id, s32 idx) {
     Ent_2D67C *found = 0;
