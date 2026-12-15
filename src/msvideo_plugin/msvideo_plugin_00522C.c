@@ -4130,7 +4130,68 @@ extern "C" void func_0000E914(void) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000E914);
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION == 100
+struct IterE98C {
+    s32 *ptr;
+    IterE98C() : ptr(0) {}
+    IterE98C(s32 *p) : ptr(p) {}
+    ~IterE98C() {}
+    IterE98C operator++(int) { IterE98C t = *this; ptr++; return t; }
+    bool operator!=(const IterE98C &o) const { return ptr != o.ptr; }
+    s32 operator*() const { return *ptr; }
+};
+struct PArrIterE98C : PArr_0000F20C {
+    s32 pad;
+    IterE98C begin() { return IterE98C(data); }
+    IterE98C end() { return IterE98C(data + count); }
+};
+struct PageE98C {
+    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual void vC();
+    virtual void v10(); virtual void v14();
+    virtual void v18();
+    virtual void v1C(); virtual void v20();
+    virtual s32 v24();
+    virtual void v28();
+    u8 pad4[0xC];
+    bool f10;
+    u8 pad11[3];
+    s32 f14;
+    bool f18;
+};
+struct PageItemEFE4;
+extern "C" PageItemEFE4 *func_0000EFE4(PageItemEFE4 *);
+
+extern "C" void func_0000E98C(void) {
+    IterE98C it;
+    for (s32 i = 0; i < D_000663F4 + 1; i++) {
+        for (it = ((PArrIterE98C *)D_000663F0)[i].begin();
+             it != ((PArrIterE98C *)D_000663F0)[i].end();
+             it++) {
+            PageE98C *p = (PageE98C *)*it;
+            if (p != 0 && p->f10) {
+                if (__builtin_expect(p->v24() != 0, 0)) {
+                    PageE98C *next = 0;
+                    p->vC();
+                    if (p->f18) {
+                        if (func_0000EF10(p) == 0) {
+                            next = (PageE98C *)func_0000EFE4((PageItemEFE4 *)p);
+                        }
+                    }
+                    p->f10 = false;
+                    p->f14 = 0;
+                    if (next != 0) {
+                        if (__builtin_expect(func_0000EF10(next) == 0, 1)) {
+                            next->v28();
+                            next->v18();
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+#elif FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000E98C);
 #endif
 
