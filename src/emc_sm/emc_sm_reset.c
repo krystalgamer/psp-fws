@@ -266,7 +266,40 @@ s32 nandDmaReadPage(s32 mode, void *user, void *spare) {
 
 INCLUDE_ASM("nonmatchings/emc_sm_reset", nandDmaWritePage);
 
+#if FW_VERSION == 100
+s32 nandWaitReady(void) {
+    s32 intr;
+    s32 ret;
+    s32 i;
+
+    if (nandIsReady())
+        return 0;
+    if (sceKernelIsIntrContext()) {
+        while (!nandIsReady()) {
+            for (i = 0; i < 1000; i++) {
+            }
+        }
+        return 0;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    g_nand.state = 0;
+    g_nand.count = 0;
+    if (__builtin_expect(!nandIsReady(), 0)) {
+        NAND_INTR &= ~0x203;
+        if (!nandIsReady()) {
+            sceKernelCpuResumeIntrWithSync(intr);
+            ret = sceKernelWaitEventFlag(g_nand.evFlagId, 1, 0x21, NULL, NULL);
+            return (ret < 0) ? ret : 0;
+        }
+        NAND_INTR = (NAND_INTR & ~1) | 0x202;
+    }
+    g_nand.state = -1;
+    sceKernelCpuResumeIntrWithSync(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/emc_sm_reset", nandWaitReady);
+#endif
 
 INCLUDE_ASM("nonmatchings/emc_sm_reset", sceNandDetectChip);
 
