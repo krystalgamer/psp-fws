@@ -758,9 +758,53 @@ extern "C" void func_00016B8C(void) {
     D_00045B74 = 0;
 }
 
+#if FW_VERSION == 100
+struct Iter16CD8 {
+    s32 *ptr;
+    Iter16CD8() : ptr(0) {}
+    Iter16CD8(s32 *p) : ptr(p) {}
+    ~Iter16CD8() {}
+    Iter16CD8 operator++(int) { Iter16CD8 t = *this; ptr++; return t; }
+    bool operator!=(const Iter16CD8 &o) const { return ptr != o.ptr; }
+    s32 operator*() const { return *ptr; }
+};
+struct PArrIter : PArrSlot {
+    Iter16CD8 begin() { return Iter16CD8(data); }
+    Iter16CD8 end() { return Iter16CD8(data + count); }
+};
+
+extern "C" void func_00016C04(void) {
+    Iter16CD8 it;
+    for (s32 i = 0; i < D_00045B74 + 1; i++) {
+        for (it = ((PArrIter *)D_00045B70)[i].begin();
+             it != ((PArrIter *)D_00045B70)[i].end();
+             it++) {
+            s32 v = *it;
+            if (v != 0) {
+                func_00005884(v);
+            }
+        }
+    }
+}
+
+extern "C" void func_00016CD8(void) {
+    Iter16CD8 it;
+    for (s32 i = 0; i < D_00045B74 + 1; i++) {
+        for (it = ((PArrIter *)D_00045B70)[i].begin();
+             it != ((PArrIter *)D_00045B70)[i].end();
+             it++) {
+            s32 v = *it;
+            if (v != 0 && v != (s32)D_00045B78) {
+                func_00005884(v);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00016C04);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00016CD8);
+#endif
 
 Class_00042AE0::Class_00042AE0(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     view = (paf::View *) arg1;
@@ -787,11 +831,60 @@ Class_00042AE0::Class_00042AE0(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
 }
 
+#if FW_VERSION == 100
+struct It_F280 {
+    void **p;
+    It_F280(void **q) : p(q) {}
+    It_F280(const It_F280 &o) : p(o.p) {}
+    int operator-(const It_F280 &o) const { return p - o.p; }
+    It_F280 operator+(int n) const { return It_F280(p + n); }
+};
+extern "C" It_F280 func_0001752C(PArr_000174B8 *, const It_F280 &, const It_F280 &);
+struct Iter42AE0 {
+    s32 *ptr;
+    Iter42AE0() : ptr(0) {}
+    Iter42AE0(s32 *p) : ptr(p) {}
+    ~Iter42AE0() {}
+    Iter42AE0 operator++(int) { Iter42AE0 t = *this; ptr++; return t; }
+    Iter42AE0 operator+(s32 n) const { Iter42AE0 a(*this); a.ptr += n; return Iter42AE0(a.ptr); }
+    bool operator!=(const Iter42AE0 &o) const { return ptr != o.ptr; }
+    s32 operator*() const { return *ptr; }
+};
+typedef Iter42AE0 (*Erase2Fn42AE0)(void *, Iter42AE0, Iter42AE0);
+struct PArrErase : PArrSlot {
+    Iter42AE0 begin() { return Iter42AE0(data); }
+    Iter42AE0 end() { return Iter42AE0(data + count); }
+    Iter42AE0 erase(Iter42AE0 pos) {
+        return ((Erase2Fn42AE0) func_0001752C)(this, pos, pos + 1);
+    }
+};
+
+Class_00042AE0::~Class_00042AE0() {
+    Iter42AE0 it;
+    if (D_00045B70 != 0) {
+        s32 idx;
+        if (flag != 0 && slot >= 0 && slot < D_00045B74) {
+            idx = slot + 1;
+        } else {
+            idx = 0;
+        }
+        for (it = ((PArrErase *)D_00045B70)[idx].begin();
+             it != ((PArrErase *)D_00045B70)[idx].end();
+             it++) {
+            if (*it == (s32)this) {
+                ((PArrErase *)D_00045B70)[idx].erase(it);
+                break;
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", _ZN14Class_00042AE0D2Ev);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", _ZN14Class_00042AE0D1Ev);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", _ZN14Class_00042AE0D0Ev);
+#endif
 
 #if FW_VERSION == 100
 struct PageItem1729C {
@@ -964,9 +1057,6 @@ void PArr_000174B8::PushBack(const s32 &v) {
 }
 
 typedef PArr_000174B8 V_F280;
-struct It_F280 { void **p; It_F280(void **q) : p(q) {} It_F280(const It_F280 &o) : p(o.p) {}
-    int operator-(const It_F280 &o) const { return p - o.p; }
-    It_F280 operator+(int n) const { return It_F280(p + n); } };
 
 extern "C" It_F280 func_0001752C(V_F280 *a, const It_F280 &first, const It_F280 &last) {
     typedef void *T;

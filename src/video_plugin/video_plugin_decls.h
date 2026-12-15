@@ -3273,7 +3273,11 @@ M2C_UNK func_00016A98(M2C_UNK);
 #endif
 s32 func_00016ADC(void);
 void func_00016B8C(void);
+#if FW_VERSION == 100
+void func_00016C04(void);
+#else
 M2C_UNK func_00016C04(...);
+#endif
 s32 func_00016DBC(s32, s32, s32, s32, s32);
 s32 func_00016F3C(s32);
 s32 func_000171C8(s32);
