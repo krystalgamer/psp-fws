@@ -3642,7 +3642,49 @@ s32 func_00023904(s32 arg0) {
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023924);
 
+#if FW_VERSION == 100
+struct V23C74 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual s32 v3(s32); /* +0xC */
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual s32 v7(void *); /* +0x1C */
+};
+
+extern "C" s32 func_00023C74(V23C74 *self) {
+    u8 buf[16];
+    for (s32 i = 0; i < 3; i++) {
+        func_00021BC0((s32)self, i);
+        self->v3((i % 2) + 1);
+        if (self->v7(buf) != 0) return 10;
+    }
+    for (s32 i = 0; i < 3; i++) {
+        func_00021BC0((s32)self, i);
+        if (self->v7(buf) != 0) return 10;
+    }
+    for (s32 i = 2; i >= 0; i--) {
+        func_00021BC0((s32)self, i);
+        if (self->v7(buf) != 0) return 10;
+    }
+    for (s32 i = 2; i >= 0; i--) {
+        func_00021BC0((s32)self, i);
+        if (self->v3(0) != 0) {
+            self->v3(1);
+        }
+        if (self->v7(buf) != 0) return 10;
+    }
+    for (s32 i = 2; i >= 0; i--) {
+        func_00021BC0((s32)self, i);
+        if (self->v7(buf) != 0) return 10;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023C74);
+#endif
 
 #if FW_VERSION == 100
 struct S_23E24 {
