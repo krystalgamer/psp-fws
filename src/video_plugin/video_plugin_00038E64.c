@@ -1205,7 +1205,7 @@ extern "C" void d_44158_2_a(...) __asm__("_ZN14Class_00044158D2Ev");
 extern "C" void d_45238_a(...) __asm__("_ZN14Class_00045238D1Ev");
 extern "C" void d_44158_1_a(...) __asm__("_ZN14Class_00044158D1Ev");
 extern "C" void d_43FD0_a(...) __asm__("_ZN14Class_00043FD0D2Ev");
-extern "C" void sceMpegRingbufferDestruct(...);
+extern "C" s32 sceMpegRingbufferDestruct(...);
 extern char D_00045218[];
 extern "C" void func_0003E85C(char *p) {
     char *q = p + 0x5C;
@@ -1239,7 +1239,38 @@ extern "C" void func_0003E8F4(char *p) {
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E85C);
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E8F4);
 #endif
+#if FW_VERSION == 100
+struct Obj3E98C {
+    void *vtbl;
+    u8 pad4[0x38];
+    u8 m3C[8];
+    u8 m44[8];
+    u8 m4C[8];
+    void *m54;
+    s32 m58;
+    void *m5C;
+    u8 m60[4];
+    u8 m64[0x10];
+};
+extern "C" void func_0003E98C(Obj3E98C *p) {
+    void *q = &p->m5C;
+    p->vtbl = D_00045218;
+    sceMpegRingbufferDestruct(p->m54);
+    if (p->m54 != 0) {
+        operator delete(p->m54);
+    }
+    p->m5C = &D_00043A98;
+    d_440B8_a(p->m64);
+    d_44158_2_a(q);
+    d_45238_a(p->m4C);
+    d_44158_1_a(p->m44);
+    d_44158_1_a(p->m3C);
+    d_43FD0_a(p);
+    operator delete(p);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E98C);
+#endif
 
 void func_0003EA2C(s32 arg0) {
     D_000463BC = arg0;
