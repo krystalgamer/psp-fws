@@ -518,9 +518,24 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00000DA8);
 INCLUDE_ASM("nonmatchings/video_plugin", func_00001060);
 #endif
 
-#if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/video_plugin", func_0000063C);
+#if FW_VERSION == 100
+extern "C" void sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> *, s32, s32);
 
+extern "C" void func_0000063C(s32 *arg0) {
+    {
+        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) D_00045A30)->GetTexture("title_icon");
+        sceVshCommonGui_D4353F96(&tex, arg0[9], 0);
+    }
+    if (__builtin_expect(D_00045A74 != 0, 1)) {
+        func_0000B160(D_00045A74, -1);
+    }
+    func_00016958();
+}
+#elif FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/video_plugin", func_0000063C);
+#endif
+
+#if FW_VERSION < 250
 extern "C" void func_000006E0(s32 a, s32 *b) { if (b[7] == 2) { s32 o = D_00045A44; if (o) { func_00005884(o); *(s32 *)(D_00045A44 + 0x20) = 1; } } }
 #endif
 

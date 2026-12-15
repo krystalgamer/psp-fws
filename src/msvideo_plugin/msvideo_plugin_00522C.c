@@ -401,7 +401,30 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_0006197C);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006C50);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+struct Obj5D00 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28();
+};
+extern "C" s32 func_0000EF10(void *);
+extern "C" void func_0000D7B8(void *, float);
+extern "C" void func_00000C38(s32, s32, void (*)(void));
+extern "C" void func_00005F88(void);
+extern "C" const float D_00061A8C;
+
+extern "C" void func_00005D00(s32 *self) {
+    Obj5D00 *o = (Obj5D00 *) D_000663E8;
+    if (o != 0) {
+        if (func_0000EF10(o) == 0) {
+            o->v28();
+            o->v18();
+        }
+        func_0000D7B8(o, D_00061A8C);
+    }
+    func_00000C38(scePaf_BB3CBD19(self[1], (s32) "msgvideoms_del_video_ask", -1), 0x12B, func_00005F88);
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005D00);
 #endif
 
@@ -4335,14 +4358,12 @@ void func_0000D2A4(void) {
     }
 }
 
-void func_0000B6AC(struct Unk_func_0000B6AC_0 *arg0) {
+void func_0000B6AC(struct Unk_func_0000B6AC_0 *arg0, s32 a1, s32 a2) {
     s32 temp_v0;
 
     temp_v0 = M2C_FIELD(arg0, s32 *, (0x2C + LAYOUT_103_P380 + LAYOUT_150_P4));
-    if (temp_v0 == 0) {
-
-    } else {
-        func_00020360(temp_v0);
+    if (temp_v0 != 0) {
+        func_00020360(temp_v0, a1, a2);
     }
 }
 
