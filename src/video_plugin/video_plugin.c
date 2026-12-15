@@ -1617,7 +1617,48 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_00040E70);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+extern u8 D_00045A20;
+struct Iface23F0 {
+    void (*f0)(s32);
+    void *pad4[7];
+    void (*f20)(s32, s32, f32);
+    void *pad24;
+    void (*f28)(s32, f32);
+    void (*f2C)(s32, f32);
+    void *pad30;
+    void (*f34)(s32, f32);
+};
+extern "C" void func_000023F0(s32 mode, s32 flag_arg) {
+    u8 flag = flag_arg;
+    paf::View *v = (paf::View *)paf::View::Find((const char *)&D_0004095C);
+    if (v != 0) {
+        Iface23F0 *i = (Iface23F0 *)v->GetInterface(1);
+        if (i != 0) {
+            i->f0(mode);
+            bool is3 = (mode == 3);
+            D_00045A20 = is3;
+            i->f20(3, 0, is3 ? 0.5f : 99.9f);
+        }
+    }
+    if (flag != 0) {
+        paf::View *v2 = (paf::View *)paf::View::Find((const char *)&D_00040A98);
+        if (v2 != 0) {
+            Iface23F0 *i2 = (Iface23F0 *)v2->GetInterface(1);
+            if (i2 != 0) {
+                i2->f34(1, 100.0f);
+                if (mode == 3) {
+                    i2->f28(1, 0.0f);
+                } else {
+                    i2->f2C(1, 0.0f);
+                }
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_000023F0);
+#endif
 #endif
 
 #if FW_VERSION == 100
