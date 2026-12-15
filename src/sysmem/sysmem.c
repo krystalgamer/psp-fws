@@ -1074,7 +1074,43 @@ s32 func_0000152C(void) {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_0000125C(SceSysmemMemoryPartition *part, u32 attr, u32 addr, u32 size) {
+    u32 p_membase = g_MemInfo_memAddr.memAddr & 0x1FFFFFFF;
+    u32 p_topaddr = addr & 0x1FFFFFFF;
+    SceSysmemMemoryPartition *cur;
+
+    if (p_topaddr < p_membase || p_topaddr + size > p_membase + g_MemInfo_memAddr.memSize) {
+        Kprintf("partition.c:%s:p_membase 0x%08x, p_topaddr 0x%08x\n", "_CreateMemoryPartition", p_membase, p_topaddr);
+        Kprintf("partition.c:%s:p_membase +size 0x%08x, p_topaddr+size 0x%08x\n", "_CreateMemoryPartition", p_membase + size, p_membase + g_MemInfo_memAddr.memSize);
+        return 0x800200D4;
+    }
+    for (cur = g_MemInfo_memAddr.partList; cur != NULL; cur = cur->next) {
+        u32 cur_base = cur->addr & 0x1FFFFFFF;
+        if ((cur_base < p_topaddr && p_topaddr < cur_base + cur->size) ||
+            (cur_base < p_topaddr + size && p_topaddr + size < cur_base + cur->size)) {
+            Kprintf("partition.c:%s:overlap(new) 0x%08p, size 0x%08x\n", "_CreateMemoryPartition", p_topaddr, size, cur_base, cur->size);
+            Kprintf("partition.c:%s:overlap(old) 0x%08p, psize 0x%08x\n", "_CreateMemoryPartition", p_topaddr, size, cur_base, cur->size);
+            return 0x800200D5;
+        }
+    }
+    part->attr = attr & 0xF;
+    part->next = NULL;
+    part->addr = addr;
+    part->size = size;
+    part->ctlBlkCount = 0;
+    part->unk18 = 0;
+    cur = g_MemInfo_memAddr.partList;
+    while (cur->next != NULL) {
+        cur = cur->next;
+    }
+    cur->next = part;
+    part->firstCtlBlk = (SceSysmemCtlBlk *)func_00003FBC(sceKernelAllocPartitionMemory(1, "Memory Managing Block", 0, 0x100, 0));
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem", func_0000125C);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00001458(const char *name, u32 attr, u32 addr, u32 size) {

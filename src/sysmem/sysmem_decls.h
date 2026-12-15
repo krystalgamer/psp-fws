@@ -162,7 +162,7 @@ typedef struct SceSysmemMemoryPartition {
     };
     SceSysmemCtlBlk *firstCtlBlk; /* 0x10 */
     unsigned long ctlBlkCount; /* 0x14 */
-    unsigned long unk18; /* 0x18 */
+    volatile unsigned long unk18; /* 0x18 */
 } SceSysmemMemoryPartition; /* 1.00: 0x1C (UID data) */
 typedef struct {
     u32 size; /* 0x0 */
