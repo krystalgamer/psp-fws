@@ -66,7 +66,29 @@ extern "C" s32 func_0005076C(Ob5076C *o, s32 c) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0505B0", func_0005076C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00050864(u32 size, s32 *c) {
+    u8 buf[0x80];
+    u32 total = 0;
+    u32 i;
+    c[2] = 0;
+    if (size < 8) return 0x1013;
+    func_00059318(size, (s32)c);
+    func_00059318(0x66726565, (s32)c);
+    for (i = 0; i < 0x80; i++) buf[i] = 0;
+    for (i = 0; i < (size - 8) / 0x80; i++) {
+        total += func_00059450(buf, 0x80, (s32)c);
+        if (c[2] != 0) return 2;
+    }
+    if ((size - 8) - i * 0x80 != 0) {
+        total += func_00059450(buf, (size - 8) - i * 0x80, (s32)c);
+    }
+    if (c[2] == 0 && size - 8 == total) return 0;
+    return 2;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0505B0", func_00050864);
+#endif
 
 #if FW_VERSION == 100
 struct O50974 { s32 f0; s32 f4; s32 arr[4]; u8 b18; u8 b19; u8 pad1A[2]; u32 n1C; u32 n20; u32 n24; u8 *p28; u8 *p2C; u8 *p30; };
