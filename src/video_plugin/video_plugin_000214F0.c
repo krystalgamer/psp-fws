@@ -5196,7 +5196,39 @@ s32 func_00026698(void *arg0, s32 arg1) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct Entry266A4 {
+    u8 pad00[0x28];
+    u32 m28;
+    u32 m2C;
+    u32 m30;
+};
+struct Vec266A4 {
+    u32 m00;
+    s32 count;
+    s32 GetCount() const { return count; }
+};
+struct Inner266A4 {
+    u8 pad00[0x2F8];
+    Vec266A4 vec;
+    Vec266A4 *GetVec() { return &vec; }
+};
+struct Obj266A4 {
+    Inner266A4 *inner;
+};
+extern "C" s32 func_000266A4(s32 a0, s32 a1) {
+    Obj266A4 *self = (Obj266A4 *)a0;
+    long *out = (long *)a1;
+    *out = 0;
+    for (s32 i = 0; i < self->inner->GetVec()->GetCount(); i++) {
+        Entry266A4 *e = (Entry266A4 *)func_00026750((s32)self->inner->GetVec(), i);
+        *out += e->m30 - e->m28;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000266A4);
+#endif
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 271
