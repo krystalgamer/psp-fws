@@ -43,7 +43,11 @@ void func_00021560(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+extern "C" void func_0002157C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_0002087C((Class_00043250 *)(arg0 - 0x3C), arg1, arg2, arg3);
+}
+#elif FW_VERSION < 271
 void func_0002157C(s32 arg0, s32 arg1, s32 arg2) {
     func_0002087C(arg0 - 0x3C, arg1, arg2);
 }

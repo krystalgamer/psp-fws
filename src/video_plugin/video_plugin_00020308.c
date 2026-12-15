@@ -117,7 +117,40 @@ extern "C" void func_00020774(Class_00043250 *t, s32 mode) {
 INCLUDE_ASM("nonmatchings/video_plugin_00020308", func_00020774);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0002087C(Class_00043250 *self, s32 a1, s32 a2, s32 a3) {
+    switch (a2) {
+    case 0:
+        switch (a3) {
+        case 0:
+            self->m774 = 2;
+            break;
+        case 1:
+            break;
+        case 2:
+        case 3:
+            self->m774 = 0;
+            break;
+        }
+        break;
+    case 1: {
+        CMsg msg;
+        if (a3 == 0) {
+            msg.type = 1;
+        } else if (a3 == 1) {
+            msg.type = 2;
+        }
+        msg.arg0 = 0;
+        msg.arg1 = 0;
+        msg.arg2 = 0;
+        ((CMsgQue *)((u8 *)self + 0x14))->Push(&msg);
+        break;
+    }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00020308", func_0002087C);
+#endif
 
 #if FW_VERSION == 100
 struct V2091C_Obj {
