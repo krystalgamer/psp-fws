@@ -26,7 +26,40 @@ INCLUDE_ASM("nonmatchings/music_plugin_0002711C", func_0002716C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002711C", func_000273D4);
 
+#if FW_VERSION == 100
+struct G616C4 {
+    char buf[0x100];
+    u8 f100;
+    s8 f101;
+};
+extern "C" s8 D_000616C4[];
+extern "C" double D_0005D9B0;
+
+extern "C" void func_00027554(u8 a0, const char *a1, s32 a2) {
+    if (a0 != 1) {
+        ((G616C4 *)D_000616C4)->f101 = -1;
+        ((G616C4 *)D_000616C4)->buf[0] = 0;
+        ((G616C4 *)D_000616C4)->f100 = 0;
+        return;
+    }
+    if (((G616C4 *)D_000616C4)->f100 == 1 && ((G616C4 *)D_000616C4)->f101 == -1) {
+        if (sce_paf_private_strcmp(((G616C4 *)D_000616C4)->buf, a1) == 0) {
+            return;
+        }
+    }
+    s32 v = (s32)((double)a2 * D_0005D9B0);
+    if (v < 31) {
+        ((G616C4 *)D_000616C4)->f101 = v;
+    } else {
+        ((G616C4 *)D_000616C4)->f101 = 30;
+    }
+    ((G616C4 *)D_000616C4)->f100 = 1;
+    sce_paf_private_strncpy(((G616C4 *)D_000616C4)->buf, a1, 0x100);
+    ((G616C4 *)D_000616C4)->buf[0xFF] = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0002711C", func_00027554);
+#endif
 
 extern "C" s8 D_000616C4[];
 extern "C" s32 D_000617D4;
