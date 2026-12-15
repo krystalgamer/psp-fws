@@ -613,9 +613,61 @@ s32 func_00044274(u32 *arg0, u32 arg1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_000442A8);
 #endif
 
-#if FW_VERSION < 280
-INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00044358);
+#if FW_VERSION == 100
+struct Entry44358 {
+    u16 a;
+    u16 pad2;
+    u32 b;
+    u16 c;
+    u16 d;
+    char str[0x20];
+};
+struct List44358 {
+    u32 w0;
+    u32 w4;
+    u16 count;
+    u16 padA;
+    u32 cap;
+    Entry44358 *entries;
+};
+extern "C" s32 func_00041944(Entry44358 **, u32, u32);
 
+extern "C" s32 func_00044358(List44358 *self, u16 a1, u32 a2, u16 a3, u16 a4, u32 idx, void *a6) {
+    if (self->entries == NULL) {
+        self->entries = (Entry44358 *)func_00041908(10 * sizeof(Entry44358));
+        if (self->entries == NULL) {
+            return 1;
+        }
+        self->cap = 10;
+    }
+    if (idx >= self->cap) {
+        if (func_00041944(&self->entries, self->cap * 20, self->cap * 20 + 200) == 1) {
+            return 1;
+        }
+        self->cap += 10;
+    }
+    self->entries[idx].a = a1;
+    self->entries[idx].b = a2;
+    self->entries[idx].c = a3;
+    self->entries[idx].d = a4;
+    if (a1 >= 11) {
+        if (a1 >= 42) {
+            func_0003A288((s32)self->entries[idx].str, (s32)a6, 31);
+            self->entries[idx].str[31] = 0;
+        } else {
+            func_0003A288((s32)self->entries[idx].str, (s32)a6, a1 - 10);
+        }
+    }
+    if (idx >= self->count) {
+        self->count++;
+    }
+    return 0;
+}
+#elif FW_VERSION < 280
+INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00044358);
+#endif
+
+#if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_000444B4);
 
 #if FW_VERSION == 100

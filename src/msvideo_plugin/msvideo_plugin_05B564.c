@@ -6383,9 +6383,54 @@ s32 func_0005D148(struct Unk_func_0005D148_0 *arg0, s32 *arg1) {
 }
 #endif
 
-#if FW_VERSION < 280
-INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005D164);
+#if FW_VERSION == 100
+struct Chunk5D164 {
+    u32 count;
+    u32 cap;
+    u32 cols;
+    Chunk5D164 *next;
+    void *data;
+};
 
+extern "C" s32 func_0005D164(Chunk5D164 **head, u32 newCols) {
+    if (*head == NULL) {
+        return 0;
+    }
+    void *tmp;
+    if ((*head)->cols > newCols) {
+        tmp = ((void *(*)(u32))func_00041928)((*head)->cols * 4);
+    } else {
+        tmp = ((void *(*)(u32))func_00041928)(newCols * 4);
+    }
+    if (tmp == NULL) {
+        return 1;
+    }
+    while (*head != NULL) {
+        Chunk5D164 *cur = *head;
+        Chunk5D164 *newNode = NULL;
+        for (u32 i = 0; i < cur->count; i++) {
+            func_0005D064((s32)cur, i, (s32)tmp);
+            if (func_0005CD48((s32)&newNode, newCols, (s32)tmp, cur->cap) != 0) {
+                func_00041C08(tmp);
+                return 1;
+            }
+        }
+        *head = newNode;
+        newNode->next = cur->next;
+        if (cur->data != NULL) {
+            func_00041C08(cur->data);
+        }
+        func_00041C08(cur);
+        head = &newNode->next;
+    }
+    func_00041C08(tmp);
+    return 0;
+}
+#elif FW_VERSION < 280
+INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005D164);
+#endif
+
+#if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_000432DC);
 
 #if FW_VERSION == 100
