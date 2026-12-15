@@ -111,10 +111,10 @@ typedef struct {
     void *importsInfo; /* 0x78 */
     u32 importsSize; /* 0x7C */
     char *strtab; /* 0x80 */
-    u8 numSegments; /* 0x84 */
-    u8 padding[3];
+    u32 numSegments; /* 0x84 */
     u32 segmentAddr[4]; /* 0x88 */
     u32 segmentSize[4]; /* 0x98 */
+    SceUID blockId; /* 0xA8 */
 } SceLoadCoreExecFileInfo;
 /* "~SCE" wrapper header in front of a module (magic 0x4543537E, size at 4) */
 typedef struct {
