@@ -953,7 +953,94 @@ extern "C" s32 func_0003D8E0(Mpeg3D8E0 *self) {
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003D8E0);
 #endif
 
+#if FW_VERSION == 100
+struct Param3D9A4 {
+    u8 pad0[0x48];
+    u32 m48[9];
+    u32 m6C[8];
+    u32 m8C[32];
+    u8 pad10C[0x2DC - 0x10C];
+    u32 m2DC;
+    s32 m2E0;
+    s32 m2E4;
+    u32 m2E8;
+    s32 m2EC;
+    s32 m2F0;
+    u32 m2F4;
+    s32 m2F8;
+};
+struct Obj3D9A4 {
+    u8 pad0[0x3BC];
+    u32 m3BC;
+    s32 m3C0;
+    s32 m3C4;
+    u32 m3C8;
+    s32 m3CC;
+    s32 m3D0;
+    u32 m3D4;
+    s32 m3D8;
+    u8 pad3DC[0x940 - 0x3DC];
+    s32 m940;
+    u8 pad944[0x14];
+    void *m958[9];
+    void *m97C[8];
+    void *m99C[32];
+};
+
+extern "C" s32 func_0003D9A4(Obj3D9A4 *self, Param3D9A4 *p) {
+    if (p->m2DC == self->m3BC) {
+        p->m2E0 = self->m3C0;
+    } else {
+        sceMpegChangeGetAuMode(self->m940, self->m958[self->m3C0], 1);
+        p->m2E0 = -1;
+        for (s32 i = 0; i < 9; i++) {
+            if (p->m48[i] == 0) break;
+            if (p->m48[i] == p->m2DC) {
+                sceMpegChangeGetAuMode(self->m940, self->m958[i], 0);
+                p->m2E0 = i;
+                break;
+            }
+        }
+    }
+    if (p->m2E8 == self->m3C8) {
+        p->m2E0 = self->m3C0;
+    } else {
+        if (self->m3C8 != 0) {
+            sceMpegChangeGetAuMode(self->m940, self->m97C[self->m3CC], 1);
+        }
+        p->m2EC = -1;
+        if (p->m2E8 != 0) {
+            for (s32 i = 0; i < 8; i++) {
+                if (p->m6C[i] == 0) break;
+                if (p->m6C[i] == p->m2E8) {
+                    sceMpegChangeGetAuMode(self->m940, self->m97C[i], 0);
+                    p->m2EC = i;
+                    break;
+                }
+            }
+        }
+    }
+    if (p->m2F4 != self->m3D4) {
+        if (self->m3D4 != 0) {
+            sceMpegChangeGetAuMode(self->m940, self->m99C[self->m3D8], 1);
+        }
+        p->m2F8 = -1;
+        if (p->m2F4 != 0) {
+            for (s32 i = 0; i < 32; i++) {
+                if (p->m8C[i] == 0) break;
+                if (p->m8C[i] == p->m2F4) {
+                    sceMpegChangeGetAuMode(self->m940, self->m99C[i], 0);
+                    p->m2F8 = i;
+                    break;
+                }
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003D9A4);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003DB84);
 
