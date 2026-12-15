@@ -156,7 +156,43 @@ extern "C" s32 func_00015950(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00015950);
 #endif
 
+#if FW_VERSION == 100
+struct Obj159E0 {
+    u8 pad0[0x24];
+    W155BC *p24;
+    W155BC *p28;
+    W155BC *p2C;
+    W155BC *p30;
+    W155BC *p34;
+    W155BC *p38;
+    W155BC *p3C;
+    u8 pad40[0x40];
+    W155BC *p80;
+    W155BC *p84;
+    W155BC *p88;
+};
+extern "C" void func_000159E0(s32 a0) {
+    Obj159E0 *self = (Obj159E0 *)a0;
+    if (self->p28 != 0) self->p28->SetVis(true);
+    if (self->p84 != 0) {
+        self->p84->SetVis(false);
+        self->p84->KillTimerCB(0x1000003);
+    }
+    if (self->p34 != 0) self->p34->SetVis(true);
+    if (self->p24 != 0) self->p24->SetVis(true);
+    if (self->p2C != 0) self->p2C->SetVis(true);
+    if (self->p30 != 0) self->p30->SetVis(true);
+    if (self->p88 != 0) {
+        self->p88->SetVis(false);
+        self->p88->KillTimerCB(0x1000003);
+    }
+    if (self->p80 != 0) self->p80->SetVis(false);
+    if (self->p3C != 0) self->p3C->SetVis(false);
+    if (self->p38 != 0) self->p38->SetVis(false);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000159E0);
+#endif
 
 void func_00015B74(s32 arg0) {
     func_00015FE8(arg0);
