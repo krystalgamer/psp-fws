@@ -511,7 +511,38 @@ void func_000058D8(s32 *arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005900);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000063C4);
+struct Node63C4 {
+    Node63C4 *prev;
+    Node63C4 *next;
+    void *val;
+};
+struct Iter63C4 {
+    Node63C4 *p;
+    Iter63C4() : p(0) {}
+    Iter63C4(Node63C4 *x) : p(x) {}
+    ~Iter63C4() {}
+    bool operator!=(const Iter63C4 &o) const { return p != o.p; }
+    void *&operator*() { return p->val; }
+    Iter63C4 operator++(int) { Iter63C4 tmp(*this); p = p->next; return tmp; }
+};
+struct List63C4 {
+    Node63C4 *head;
+    Iter63C4 begin() { return Iter63C4(head->next); }
+    Iter63C4 end() { return Iter63C4(head); }
+};
+extern "C" s32 D_00061DEC;
+extern "C" List63C4 D_00061DC0;
+
+extern "C" void func_000063C4(void) {
+    if (D_00061DEC != 0) {
+        Job_Cancel2(0, D_00061DEC);
+        D_00061DEC = 0;
+    }
+    for (Iter63C4 it = D_00061DC0.begin(); it != D_00061DC0.end(); it++) {
+        operator delete(*it);
+    }
+    func_00013174(&D_00061DC0);
+}
 
 extern "C" s32 func_00006450(s32 *arg0, s32 arg1) {
     *(V16_15C1C *) (arg0 + 4) = func_00015C1C(D_00061E34, arg0[0], 0, arg1, arg0[3]);
