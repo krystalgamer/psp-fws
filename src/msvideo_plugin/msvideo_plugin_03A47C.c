@@ -139,7 +139,40 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003A674);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct Sub_2D800 {
+    void *p0;
+};
+struct Obj_2D800 {
+    u8 pad0[8];
+    u32 cnt8;
+    u8 padC[0xD8];
+    Sub_2D800 *pE4;
+};
+struct Trk_2D800 {
+    u8 pad0[0x290];
+    void *p290;
+};
+
+extern "C" s32 func_0002D800(Obj_2D800 **arg0) {
+    if ((*arg0)->pE4 != 0) {
+        if ((*arg0)->pE4->p0 != 0) {
+            func_00041C08((*arg0)->pE4->p0);
+        }
+        func_00041C08((*arg0)->pE4);
+    }
+    u32 n = (*arg0)->cnt8;
+    for (u32 i = 0; i < n; i++) {
+        Trk_2D800 *t = (Trk_2D800 *) func_00042278((s32) *arg0, i);
+        if (t != 0 && t->p290 != 0) {
+            func_00041C08(t->p290);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0002D800);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0002D8C0);
 #endif
