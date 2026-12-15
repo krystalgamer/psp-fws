@@ -1803,7 +1803,51 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001BEA8);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001C268);
 
+#if FW_VERSION == 100
+enum PSJS_EXCEPTION_TYPE { PSJS_EX_5 = 5 };
+class PSJSContext {};
+extern "C" s32 _ZNK9PSJSValue7IsClassEPKt(const void *, const u16 *);
+extern "C" void *_Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc(const PSJSContext &, PSJS_EXCEPTION_TYPE, const char *);
+extern "C" void _ZN9PSJSValueaSEP13PSJSValueImpl(void *, void *);
+extern "C" float _ZNK9PSJSValue7ToFloatEv(const void *);
+extern "C" s32 sceKernelSuspendDispatchThread(void);
+extern "C" s32 sceKernelResumeDispatchThread(s32);
+extern "C" void func_0000A254(void *, float, float, float);
+extern const float D_00043088;
+extern const float D_0004308C;
+extern const float D_00043090;
+
+struct DispatchLock1C468 {
+    s32 st;
+    DispatchLock1C468() { st = sceKernelSuspendDispatchThread(); }
+    ~DispatchLock1C468() { sceKernelResumeDispatchThread(st); }
+};
+
+struct Obj1C468 { u8 pad[0x20]; void *w20; };
+struct Impl1C468 { s32 w0; s32 type; Obj1C468 *obj; };
+struct Val1C468 { Impl1C468 *impl; };
+
+extern "C" s32 func_0001C468(const PSJSContext &ctx, const Val1C468 &selfVal, s32 a2, s32 argc, Val1C468 *argv, void *retVal) {
+    if (!_ZNK9PSJSValue7IsClassEPKt(&selfVal, (const u16 *)&D_00042D2C)) {
+        _ZN9PSJSValueaSEP13PSJSValueImpl(retVal, _Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc(ctx, PSJS_EX_5, "MoviePlayer.prototype.setPos()"));
+        return 0;
+    }
+    float x = 0.0f;
+    float y = 0.0f;
+    if (argc > 0) {
+        x = (_ZNK9PSJSValue7ToFloatEv(&argv[0]) * D_00043088) / D_0004308C;
+        if (argc >= 2) {
+            y = (_ZNK9PSJSValue7ToFloatEv(&argv[1]) * D_00043090) / D_00043088;
+        }
+    }
+    Obj1C468 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+    DispatchLock1C468 lock;
+    func_0000A254(obj->w20, x, y, 0.0f);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001C468);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001C5A4);
 
