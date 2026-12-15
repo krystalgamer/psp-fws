@@ -323,7 +323,35 @@ extern "C" u32 func_0004576C(s32 dir, s32 val) {
 INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_0004576C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" u32 func_000534E0(s32);
+extern "C" u32 func_000458DC(long *out) {
+    if (out == 0) return 0x9619;
+    if (D_00063100 == 0) return 0x961D;
+    func_0002DC5C((volatile s32 *)&D_00063114);
+    u32 r = func_000534E0(D_00063100);
+    if (r != 0) {
+        func_0002DC98((s32)&D_00063114);
+        return 0x8300;
+    }
+    func_0002D9D0(&D_0006311C, &D_00063114, D_00061CA4, 0);
+    *out = D_00061C88;
+    u32 code = D_00061C8C;
+    u32 ret;
+    switch (code) {
+    case 0: ret = 0; break;
+    case 4: ret = 0x9624; break;
+    case 0x21: ret = 0x9614; break;
+    case 0x71: ret = 0x800496C4; break;
+    case 0x11: case 0xF1: case 0xF2:
+    default: ret = 0x8300; break;
+    }
+    func_0002DC98((s32)&D_00063114);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_000458DC);
+#endif
 
 s32 func_000459E8(void) {
     return (D_00063100 == 0) ? 0x961D : 0x961F;
