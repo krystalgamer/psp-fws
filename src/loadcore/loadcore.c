@@ -2500,7 +2500,72 @@ s32 func_0000326C(void *arg0) {
     return var_a1;
 }
 
+#if FW_VERSION == 100
+extern const char D_00006CC0[];
+extern const char D_00006CCC[];
+extern const char D_00006CD8[];
+extern const char D_00006D10[];
+
+void func_00003290(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    Elf32_Ehdr *ehdr = (Elf32_Ehdr *)buf;
+    Elf32_Shdr *shdr;
+    u32 shoff;
+    s32 i;
+
+    if (ehdr->e_shoff != 0) {
+        shdr = (Elf32_Shdr *)(buf + ehdr->e_shoff);
+    } else {
+        Kprintf(D_00006CD8, D_00006D10);
+    }
+    shoff = shdr[ehdr->e_shstrndx].sh_offset;
+    execInfo->entryAddr = ehdr->e_entry;
+    execInfo->unk2C = 0;
+    execInfo->textSize = 0;
+    execInfo->dataSize = 0;
+    execInfo->bssSize = 0;
+    execInfo->exportsInfo = (void *)-1;
+    execInfo->exportsSize = 0;
+    execInfo->importsInfo = (void *)-1;
+    execInfo->importsSize = 0;
+    execInfo->strtab = (char *)(buf + shoff);
+    for (i = 0; i < ehdr->e_shnum; i++) {
+        if (func_00005338(execInfo->strtab + shdr[i].sh_name, ".rodata.sceModuleInfo") == 0) {
+            execInfo->moduleInfo = (SceModuleInfo *)shdr[i].sh_addr;
+            break;
+        }
+    }
+    for (i = 0; i < ehdr->e_shnum; i++) {
+        char *name = execInfo->strtab + shdr[i].sh_name;
+        if (func_00005338(name, D_00006CC0) == 0) {
+            execInfo->exportsInfo = (void *)shdr[i].sh_addr;
+            execInfo->exportsSize = shdr[i].sh_size;
+        }
+        if (func_00005338(name, D_00006CCC) == 0) {
+            execInfo->importsInfo = (void *)shdr[i].sh_addr;
+            execInfo->importsSize = shdr[i].sh_size;
+        }
+        if (shdr[i].sh_type == 1) {
+            if (shdr[i].sh_flags == 6) {
+                execInfo->textSize += shdr[i].sh_size;
+                continue;
+            }
+            if (shdr[i].sh_flags == 2) {
+                execInfo->textSize += shdr[i].sh_size;
+                continue;
+            }
+            if (shdr[i].sh_flags == 3) {
+                execInfo->dataSize += shdr[i].sh_size;
+                continue;
+            }
+        }
+        if (shdr[i].sh_type == 8 && shdr[i].sh_flags == 3) {
+            execInfo->bssSize += shdr[i].sh_size;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/loadcore", func_00003290);
+#endif
 #endif
 
 #if FW_VERSION == 100
