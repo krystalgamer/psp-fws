@@ -1060,6 +1060,7 @@ s32 mbxAddMessage(SceMbx *mbx, SceWaitQ *wq, void *message);
 M2C_UNK memset(s32, M2C_UNK, s32);
 s32 module_reboot_before(void);
 void *sceKernelAllocHeapMemory(SceUID heapId, SceSize size);
+void *sceKernelAllocHeapMemoryWithOption(SceUID heapId, SceSize size, void *opt);
 void sceKernelAssert(s32 test, s32 lvl);
 M2C_UNK sceKernelCallUIDObjCommonFunction();
 M2C_UNK sceKernelCallUIDObjFunction(s32, M2C_UNK);

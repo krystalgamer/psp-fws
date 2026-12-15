@@ -2724,7 +2724,69 @@ s32 sceKernelResumeDispatchThread(s32 state) {
 INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelResumeDispatchThread);
 #endif
 
+#if FW_VERSION == 100
+s32 sceKernelChangeCurrentThreadAttr(u32 clearAttr, u32 setAttr) {
+    SceThread *cur = g_threadmanInfo.currentThread;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+    s32 intr;
+    u32 sr;
+
+    if (__builtin_expect(sceKernelIsIntrContext(), 0)) {
+        goto err_intr;
+    }
+    if (__builtin_expect(g_threadmanInfo.currentThread->unk44 != 0, 0)) {
+        goto err_intr;
+    }
+    if ((clearAttr & ~0x4000U) || (setAttr & ~0x4000U)) {
+        setK1(oldK1);
+        return 0x80020191;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x19, ra, 2, clearAttr, setAttr);
+    }
+    intr = sceKernelCpuSuspendIntr();
+    cur->attr = (cur->attr & ~clearAttr) | setAttr;
+    __asm__ volatile("mfc0 %0, $12" : "=r"(sr));
+    if ((cur->attr & 0x4000) && !(sr & 0x40000000)) {
+        if (__builtin_expect(cur->vfpuContext == NULL, 0)) {
+            u32 opt[2];
+            void *vctx;
+            opt[0] = 8;
+            opt[1] = 64;
+            vctx = sceKernelAllocHeapMemoryWithOption(g_threadmanInfo.heapId, 0x240, opt);
+            cur->vfpuContext = vctx;
+            if (__builtin_expect(vctx == NULL, 0)) {
+                cur->attr &= ~0x4000U;
+                sceKernelCpuResumeIntr(intr);
+                setK1(oldK1);
+                return 0x80020190;
+            }
+            func_000102C8(vctx);
+        }
+        cur->context->status |= 0x40000000;
+        if (__builtin_expect(cur->unk100 != NULL, 1)) {
+            *(u32 *)cur->unk100 |= 0x40000000;
+        }
+        __asm__ volatile("mfc0 %0, $12\n\tor %0, %0, 0x40000000\n\tmtc0 %0, $12" : "=&r"(sr));
+        func_0000F880(cur);
+    } else if (__builtin_expect(!(cur->attr & 0x4000), 1) && __builtin_expect((sr & 0x40000000) != 0, 1)) {
+        cur->context->status &= ~0x40000000;
+        if (__builtin_expect(cur->unk100 != NULL, 1)) {
+            *(u32 *)cur->unk100 &= ~0x40000000;
+        }
+        __asm__ volatile("mfc0 %0, $12\n\tand %0, %0, 0xBFFFFFFF\n\tmtc0 %0, $12" : "=&r"(sr));
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+err_intr:
+    setK1(oldK1);
+    return 0x80020064;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelChangeCurrentThreadAttr);
+#endif
 
 INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelChangeThreadPriority);
 
