@@ -2471,7 +2471,43 @@ Class_00042738::~Class_00042738() {
     M2C_FIELD(this, M2C_UNK **, 0) = &D_00042760;
 }
 
+#if FW_VERSION == 100
+struct SemaLock13360 {
+    s32 *sema;
+    SemaLock13360(s32 *s) : sema(s) { sceKernelWaitSema(*sema, 1, 0); }
+    ~SemaLock13360() { sceKernelSignalSema(*sema, 1); }
+};
+
+struct Msg13360 {
+    s32 w[6];
+};
+
+struct Queue13360 {
+    s32 w0;
+    s32 seq;
+    s32 w8;
+    bool bC;
+    u8 padD[3];
+    Msg13360 msg;
+    bool b28;
+    u8 pad29[0x1B];
+    s32 sema44;
+};
+
+extern "C" s32 func_00013360(Queue13360 *self, Msg13360 msg) {
+    SemaLock13360 lock(&self->sema44);
+    s32 cur = self->w8;
+    if (msg.w[1] != cur) {
+        self->w8 = msg.w[1];
+        self->bC = true;
+    }
+    sce_paf_private_memcpy(&self->msg, &msg, sizeof(Msg13360));
+    self->b28 = true;
+    return self->seq++;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00013360);
+#endif
 
 #if FW_VERSION == 100
 struct Mbox_func_00013428 { s32 unk0; s32 count; u8 pad8[0x24]; void *val; bool flag; u8 pad[0x13]; s32 sema; };
