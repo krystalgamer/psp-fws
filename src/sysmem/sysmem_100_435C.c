@@ -1346,8 +1346,6 @@ INCLUDE_RODATA("nonmatchings/sysmem_100_435C", D_0000BF60);
 
 INCLUDE_RODATA("nonmatchings/sysmem_100_435C", D_0000BF88);
 
-INCLUDE_ASM("nonmatchings/sysmem_100_435C", func_00009B8C);
-
 #if FW_VERSION == 100
 extern SceSysmemMemoryPartition D_0000C84C;
 extern SceSysmemMemoryPartition D_0000C868;
@@ -1364,6 +1362,80 @@ static inline void sysmemAssert(s32 cond, const char *file, const char *func, s3
     }
 }
 
+static inline u32 AddrToSize(SceSysmemMemoryPartition *part, void *addr) {
+    u32 phys = (u32)addr & 0x1FFFFFFF;
+    sysmemAssert(part != NULL, D_0000BF10, "AddrToSize", 0xCB);
+    return phys - (part->addr & 0x1FFFFFFF);
+}
+
+#define SYSMEM_DBG_LED(val) do { \
+    u32 _cpuId; \
+    __asm__ __volatile__("mfc0 %0, $22" : "=r"(_cpuId)); \
+    if (_cpuId == 0) { \
+        *(volatile u32 *)0xB0000000 = (val); \
+    } else { \
+        *(volatile u32 *)0xBFC00400 = (val); \
+    } \
+} while (0)
+
+s32 func_00009B8C(void) {
+    s32 oldIntr = suspendIntr();
+    SYSMEM_DBG_LED(0x01010201);
+    if (D_0000C84C.firstCtlBlk != NULL) {
+        u32 size;
+        void *addr;
+        g_MemInfo_partList = &D_0000C84C;
+        D_0000C84C.next = NULL;
+        PartitionInit(&D_0000C84C);
+        size = AddrToSize(&D_0000C84C, D_0000C84C.firstCtlBlk);
+        addr = func_00001EAC(&D_0000C84C, 0, size, D_0000C84C.addr);
+        if (addr == NULL) {
+            Kprintf("sysmem.c:%s:%04d:Pannic ! first segment can not alloc\n", "SysMemReInit", 0x23F);
+            Kprintf(D_0000BF1C, D_0000BF10, "SysMemReInit", 0x240);
+            sceKernelAssert(0, 0);
+            D_0000C84C.firstCtlBlk = NULL;
+            resumeIntr(oldIntr);
+            return 0;
+        }
+        D_0000C8E0.addr = addr;
+        D_0000C8E0.size = ((size + 0xFF) >> 8) << 8;
+        addr = func_00001EAC(&D_0000C84C, 2, 0xF4, (u32)D_0000C84C.firstCtlBlk);
+        if (addr == NULL) {
+            resumeIntr(oldIntr);
+            return 0x80020001;
+        }
+        if (((u32)addr & 0x1FFFFFFF) != ((u32)D_0000C84C.firstCtlBlk & 0x1FFFFFFF)) {
+            Kprintf("sysmem.c:%s:memory management block = 0x%08x\n", "SysMemReInit", addr);
+            Kprintf("sysmem.c:%s:MyKernelPartitionCB.SmemCB = 0x%08x\n", "SysMemReInit", D_0000C84C.firstCtlBlk);
+            Kprintf("Pannic ! seconde segment can not alloc\n");
+            Kprintf(D_0000BF1C, D_0000BF10, "SysMemReInit", 0x257);
+            sceKernelAssert(0, 0);
+            D_0000C84C.firstCtlBlk = NULL;
+            resumeIntr(oldIntr);
+            return 0x80020001;
+        }
+        D_0000C8EC.addr = addr;
+        D_0000C8EC.size = 0x100;
+        {
+            SceSysmemSeg *seg = &D_0000C84C.firstCtlBlk->segs[0];
+            while (seg != NULL) {
+                if (!seg->used) {
+                    resumeIntr(oldIntr);
+                    return seg->offset << 8;
+                }
+                seg = seg->next;
+            }
+        }
+        SYSMEM_DBG_LED(0x01010202);
+    }
+    resumeIntr(oldIntr);
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/sysmem_100_435C", func_00009B8C);
+#endif
+
+#if FW_VERSION == 100
 s32 func_00009E40(void) {
     SceSysmemUidCB *uidKernel;
     SceSysmemUidCB *uidBlk;
