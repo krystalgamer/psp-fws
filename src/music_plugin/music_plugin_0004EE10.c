@@ -68,7 +68,47 @@ s32 func_0004EF74(s32 arg0) {
     return (s32) ((u32) ~M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_150_P4)) >> 0x1F);
 }
 
+#if FW_VERSION == 100
+struct Entry_4EF84 { u8 d[0x28]; };
+struct S_4EF84 {
+    u8 pad0[0x10];
+    s32 w10;
+    s32 w14;
+    Entry_4EF84 *w18;
+    s32 w1C;
+    volatile s32 w20;
+    s32 w24;
+    u8 pad28[0xC];
+    volatile s32 lock34;
+};
+s32 func_0004EF84(s32 self_i, s32 out_i) {
+    S_4EF84 *self = (S_4EF84 *) self_i;
+    Entry_4EF84 **out = (Entry_4EF84 **) out_i;
+    if (self->w14 == 0 || self->w18 == 0) {
+        return 4;
+    }
+    if (self->w24 == 0) {
+        *out = 0;
+        return -1;
+    }
+    func_0002DC5C(&self->lock34);
+    if (self->w20 < 0) {
+        func_0002DC98((s32) &self->lock34);
+        *out = 0;
+        return 0x42;
+    }
+    if (self->w20 >= self->w10) {
+        func_0002DC98((s32) &self->lock34);
+        *out = 0;
+        return -1;
+    }
+    *out = &self->w18[self->w20];
+    func_0002DC98((s32) &self->lock34);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0004EE10", func_0004EF84);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004EE10", func_0004F050);
 

@@ -3315,7 +3315,52 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000BE98);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000AE30);
 
+#if FW_VERSION == 100
+extern "C" void _ZN3paf8PhXmList12AnimIconStopEi(void *, s32);
+extern "C" void _ZN3paf8PhXmList16DeleteItem_timerEi(void *, s32);
+struct PhXmList_B0AC {
+    u8 pad0[0x330];
+    s32 w330;
+    u8 pad334[8];
+    s32 w33C;
+    inline s32 GetCurIdx() { return w330 ? w33C : -1; }
+};
+struct S_B0AC {
+    u8 pad0[0x24];
+    void *p24;
+    PhXmList_B0AC *list28;
+    s32 w2C;
+    s32 w30;
+    u8 b34;
+};
+extern char D_00062484[];
+extern "C" void func_00018D88(void *, s32);
+extern "C" void func_0000B0AC(S_B0AC *self) {
+    if (self->list28 == 0) {
+        return;
+    }
+    s32 idx = self->list28->GetCurIdx();
+    if (idx == self->w30) {
+        _ZN3paf8PhXmList12AnimIconStopEi(self->list28, idx);
+        if (self->b34 != 0) {
+            paf::View *v = paf::View::Find(D_00062484);
+            if (v != 0) {
+                void **iface = (void **) v->GetInterface(1);
+                if (iface != 0) {
+                    ((void (*)(s32, float)) iface[0x2C / 4])(1, 0.0f);
+                }
+            }
+        }
+        self->w30 = -1;
+    }
+    _ZN3paf8PhXmList16DeleteItem_timerEi(self->list28, idx);
+    if (self->p24 != 0) {
+        func_00018D88(self->p24, idx);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B0AC);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -3454,7 +3499,38 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000C864);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+struct Vec4_B3E0 {
+    float x, y, z, w;
+    Vec4_B3E0(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+};
+extern "C" void _ZN3paf8PhXmList17SetOtherItemAlphaEfff(void *, float, float, float);
+extern "C" void _ZN3paf8PhXmList13SetLabelAlphaEfff(void *, float, float, float);
+extern "C" void _ZN3paf8PhXmList8IconMoveEiRK4vec4ffb(void *, s32, const Vec4_B3E0 &, float, float, bool);
+struct PhXmList_B3E0 {
+    u8 pad0[0x330];
+    s32 w330;
+    u8 pad334[8];
+    s32 w33C;
+    inline s32 GetCurIdx() { return w330 ? w33C : -1; }
+};
+struct S_B3E0 {
+    u8 pad0[0x28];
+    PhXmList_B3E0 *list28;
+};
+extern "C" void func_0000B3E0(S_B3E0 *self, float f) {
+    if (self->list28 == 0) {
+        return;
+    }
+    _ZN3paf8PhXmList17SetOtherItemAlphaEfff(self->list28, 0.0f, f, 0.0f);
+    _ZN3paf8PhXmList13SetLabelAlphaEfff(self->list28, 0.0f, f, 0.0f);
+    s32 idx = self->list28->GetCurIdx();
+    Vec4_B3E0 v(-97.0f, 83.0f, 0.0f, 1.0f);
+    _ZN3paf8PhXmList8IconMoveEiRK4vec4ffb(self->list28, idx, v, f, v.z, true);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B3E0);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
