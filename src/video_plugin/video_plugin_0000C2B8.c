@@ -200,7 +200,58 @@ extern "C" s32 func_0000CB8C(s32 a0, s32 a1, s32 a2) {
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000CB8C);
 #endif
 
+#if FW_VERSION == 100
+struct S28_CCD8 { s32 w[10]; };
+struct PlayerCCD8 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual s32 v24(s32, s32, s32, s32, S28_CCD8 *); /* +0x60 */
+    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28();
+    virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32();
+    virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36();
+    virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40();
+    virtual void v41(); virtual void v42();
+    virtual s32 v43(); /* +0xAC */
+    virtual void v44(); /* +0xB0 */
+};
+struct ObjCCD8 {
+    s32 m0, m4;
+    PlayerCCD8 *m8;
+    s32 mC, m10;
+    s32 m14;
+    u8 pad18[0x28];
+    s32 m40;
+    s32 m44, m48;
+    s32 m4C;
+};
+extern "C" s32 D_00045684[2][2][2];
+
+extern "C" s32 func_0000CCD8(ObjCCD8 *self, s32 a1, s32 a2, s32 a3, s32 a4, S28_CCD8 s) {
+    s32 ret = 2;
+    if (a3 == -1) a3 = self->m4C;
+    if (self->m14 != 0) {
+        func_0000B240(self->m14);
+        self->m40 = 0;
+    }
+    if (self->m8 != 0 && self->m8->v43() == 0) {
+        s32 mode = func_0000E84C((s32)self);
+        if (mode != 1) mode = 0;
+        s32 val = D_00045684[a3][self->m4C][mode];
+        ret = self->m8->v24(a1, a2, val, a4, &s);
+        if (ret == 0) {
+            func_0000C780(self, a3);
+        }
+        self->m8->v44();
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000CCD8);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000CE60);
 
@@ -3222,7 +3273,69 @@ extern "C" void func_00014948(s32 a0) {
     func_00014A1C(o);
 }
 
+#if FW_VERSION == 100
+extern "C" const float D_0004278C;
+extern "C" s32 _ZN3paf9PhHandler9IsTimerCBEi(paf::PhWidget *, s32);
+struct W14A1C {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32();
+    virtual s32 v33(s32, s32, const vec4 &); /* +0x84 */
+};
+struct Obj14A1C {
+    u8 pad0[0x4C];
+    W14A1C *m4C;
+    paf::PhWidget *m50;
+    u8 pad54[0x30];
+    paf::PhWidget *m84;
+    paf::PhWidget *m88;
+    u8 m8C;
+};
+
+extern "C" void func_00014A1C(PageCtl *a0) {
+    Obj14A1C *self = (Obj14A1C *)a0;
+    self->m8C = 0;
+    float f = D_0004278C;
+    vec4 v;
+    v.x = f; v.y = f; v.z = f; v.w = f;
+    func_00014684(self, &D_00045B50, (float *)&v);
+    W14A1C *w4c = self->m4C;
+    v.x = f; v.y = f; v.z = f; v.w = f;
+    if (w4c != 0) {
+        w4c->v33(10, 0x25, v);
+        w4c->v33(10, 0x26, v);
+    }
+    paf::PhWidget *w50 = self->m50;
+    if (__builtin_expect(w50 != 0, 0)) {
+        v.x = f; v.y = f; v.z = f; v.w = f;
+        w50->SetColor(v);
+    }
+    if (self->m88 != 0) {
+        *(bool *)((u8 *)self->m88 + 0x1FE) = false;
+        *(bool *)((u8 *)self->m88 + 0x1FF) = false;
+        self->m88->UpdateCameras();
+        if ((u8)_ZN3paf9PhHandler9IsTimerCBEi(self->m88, 0x1000003) != 0) {
+            self->m88->KillTimerCB(0x1000003);
+        }
+    }
+    if (self->m84 != 0) {
+        *(bool *)((u8 *)self->m84 + 0x1FE) = false;
+        *(bool *)((u8 *)self->m84 + 0x1FF) = false;
+        self->m84->UpdateCameras();
+        if ((u8)_ZN3paf9PhHandler9IsTimerCBEi(self->m84, 0x1000003) != 0) {
+            self->m84->KillTimerCB(0x1000003);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00014A1C);
+#endif
 
 extern "C" void func_00014BA4(s32 a0) {
     PageCtl94 *o = (PageCtl94 *)a0;
