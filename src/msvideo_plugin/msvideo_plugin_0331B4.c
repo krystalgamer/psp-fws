@@ -915,7 +915,71 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_0002CFE4);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00029B9C);
+struct Blk18_29B9C { u32 w[6]; };
+struct Blk48_29B9C {
+    u32 w[13];
+    u16 h34;
+    u16 h36;
+    u32 w14[4];
+};
+struct Blk30_29B9C { u32 w[12]; };
+struct Obj29B9C {
+    Blk18_29B9C b18;
+    Blk48_29B9C b48;
+    Blk30_29B9C b30;
+    u8 pad90[0x104];
+    s32 fd;
+};
+extern "C" s32 func_000367D8(s32, s32, s32, u32 *, u32 *, u32 *, u32 *);
+extern "C" s32 func_0002B070(s32, s32, s32, s32, s32, u32 *, u32 *);
+extern "C" void func_0002B158(s32 *, s32 *);
+
+extern "C" s32 func_00029B9C(Obj29B9C *self, u32 ts) {
+    if (self == NULL) {
+        return 1;
+    }
+    if (self->fd < 0) {
+        return 1;
+    }
+    Blk18_29B9C s18;
+    Blk48_29B9C s48;
+    Blk30_29B9C s30;
+    u32 spA0, spA4, spA8;
+    sce_paf_private_memcpy(&s18, &self->b18, sizeof(s18));
+    sce_paf_private_memcpy(&s48, &self->b48, sizeof(s48));
+    sce_paf_private_memcpy(&s30, &self->b30, sizeof(s30));
+    if (func_000367D8(ts, s18.w[1], s48.w[1], &spA0, &s48.w[7], &s48.w[9], &spA4) != 0) {
+        return 1;
+    }
+    if (spA4 != 0) {
+        s48.w[10] = 0;
+        s48.w[8] = s48.w[7];
+    } else {
+        if (func_00036E44(s48.w[1], s48.w[7], 0, (s32)&s48.w[8], (s32)&spA8) != 0) {
+            return 1;
+        }
+        s48.w[10] = 0;
+        s48.w[9] -= spA8;
+        s48.w[7] = s48.w[8];
+    }
+    if (func_0002B070(s48.w[9], s48.w[0], s18.w[1], s30.w[1], s30.w[0], &s30.w[6], &s30.w[8]) != 0) {
+        return 1;
+    }
+    s30.w[7] = s30.w[6];
+    s48.w[11] = 1;
+    s30.w[9] = 1;
+    if (s18.w[3] == 2 || s18.w[3] == 3) {
+        s48.h34 = 4;
+    }
+    s48.w[12] = 0;
+    func_0002B158((s32 *)&s18, (s32 *)&s48);
+    sce_paf_private_memcpy(&s48.w[4], &s48.w[7], 0xC);
+    sce_paf_private_memcpy(&s30.w[3], &s30.w[6], 0xC);
+    sce_paf_private_memcpy(&self->b18, &s18, sizeof(s18));
+    sce_paf_private_memcpy(&self->b48, &s48, sizeof(s48));
+    sce_paf_private_memcpy(&self->b30, &s30, sizeof(s30));
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00029D80);
 #endif

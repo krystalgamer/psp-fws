@@ -5,7 +5,57 @@
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+struct Edts42460 {
+    u32 size;
+    u32 type;
+    u32 elstSize;
+    u32 elstType;
+    u32 m10;
+    u32 count;
+    u32 tbl;
+};
+
+extern "C" s32 func_00042460(Edts42460 *self, s32 idx, u32 *vals, u32 mode) {
+    if (self == NULL) {
+        return 0x500F;
+    }
+    if (self->size == 0) {
+        sce_paf_private_memset(self, 0, 0x1C);
+        self->size = 0x1C;
+        self->type = 0x65647473;
+    }
+    if (self->elstSize == 0) {
+        sce_paf_private_memset(&self->elstSize, 0, 0x14);
+        self->elstSize = 0x14;
+        self->elstType = 0x656C7374;
+    }
+    if ((u32)idx >= self->count) {
+        return func_0005E228((struct Unk_func_0005E228_0 *)&self->elstSize, (s32)vals);
+    }
+    if (mode == 2) {
+        if (func_0005E228((struct Unk_func_0005E228_0 *)&self->elstSize, (s32)vals) != 0) {
+            return 1;
+        }
+        s32 j = self->count - 2;
+        while (j >= idx) {
+            u32 tmp[3];
+            func_00042410((struct Unk_func_00042410_0 *)&self->elstSize, j, 0, (s32)&tmp[0]);
+            func_00042410((struct Unk_func_00042410_0 *)&self->elstSize, j, 1, (s32)&tmp[1]);
+            func_00042410((struct Unk_func_00042410_0 *)&self->elstSize, j, 2, (s32)&tmp[2]);
+            if (func_00042460(self, j + 1, tmp, 1) != 0) {
+                return 1;
+            }
+            j--;
+        }
+    }
+    if (func_0005CF38((s32)&self->tbl, idx, 3, 0, vals[0]) != 0) return 1;
+    if (func_0005CF38((s32)&self->tbl, idx, 3, 1, vals[1]) != 0) return 1;
+    return func_0005CF38((s32)&self->tbl, idx, 3, 2, vals[2]) != 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00042460);
+#endif
 #endif
 
 #if FW_VERSION < 201
