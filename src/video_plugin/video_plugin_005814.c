@@ -1424,7 +1424,83 @@ void func_0000B240(s32 arg0) {
     func_0000BDA0(arg0);
 }
 
+#if FW_VERSION == 100
+struct WidB26C {
+    virtual s32 IsType(void *);
+    u8 pad4[0x10];
+    u32 flags;
+    u8 pad18[0x1CC - 0x18];
+    WidB26C *parent;
+};
+struct RcB26C {
+    virtual void v0();
+    virtual void v4();
+    s32 ref;
+};
+struct RCPtrB26C {
+    RcB26C *p;
+    ~RCPtrB26C() {
+        if (p != 0 && --p->ref <= 0) {
+            p->v4();
+        }
+    }
+};
+struct ObjB26C {
+    s32 w0;
+    void *view;
+    u8 pad8[0x74 - 8];
+    WidB26C *m74;
+    u8 pad78[0x8C - 0x78];
+    RcB26C *texA[14];
+    RcB26C *texB[14];
+    u8 padFC[4];
+    vec4 pos100;
+};
+extern "C" WidB26C *_ZN3paf8PhWidget9FindChildEPKci(WidB26C *, const char *, s32);
+extern "C" void *_ZN3paf8PhButton10WidgetTypeEv();
+extern "C" s32 _ZN3paf8PhWidget15ReorderChildrenEPKS0_S2_i(WidB26C *, WidB26C *, WidB26C *, s32);
+extern "C" vec4 _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(WidB26C *, WidB26C *, const vec4 &);
+extern "C" RCPtrB26C _ZNK3paf4View10GetTextureEPKc(void *, const char *);
+extern "C" s32 sce_paf_private_sprintf(char *, const char *, ...);
+extern "C" const char D_000417F4[];
+extern "C" const char D_00041800[];
+extern "C" const char D_0004180C[];
+extern "C" const char *D_000417BC[14];
+extern "C" const f32 D_000418F4;
+
+struct NamesB26C { const char *n[14]; };
+
+extern "C" void func_0000B26C(ObjB26C *self, WidB26C *parent) {
+    WidB26C *w = _ZN3paf8PhWidget9FindChildEPKci(parent, D_000417F4, 0);
+    if (w == 0) return;
+    WidB26C *btn = (_ZN3paf8PhWidget9FindChildEPKci(w, D_00041800, 0) != 0 &&
+                    _ZN3paf8PhWidget9FindChildEPKci(w, D_00041800, 0)->IsType(_ZN3paf8PhButton10WidgetTypeEv()) != 0)
+                   ? _ZN3paf8PhWidget9FindChildEPKci(w, D_00041800, 0) : 0;
+    self->m74 = btn;
+    if (__builtin_expect(btn != 0, 0)) {
+        btn->flags &= 0xFFFF000F;
+        self->pos100 = _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(btn, 0, vec4(0.0f, 0.0f, 0.0f, D_000418F4));
+    }
+    func_0000B744((s32)self);
+    _ZN3paf8PhWidget15ReorderChildrenEPKS0_S2_i(w->parent, w, 0, 0x20);
+    NamesB26C names = *(const NamesB26C *)D_000417BC;
+    if (self->view == 0) return;
+    for (int i = 0; i < 14; i++) {
+        {
+            RCPtrB26C t = _ZNK3paf4View10GetTextureEPKc(self->view, names.n[i]);
+            func_00004FD4((s32)&self->texA[i], (s32)t.p);
+        }
+        char buf[32];
+        sce_paf_private_sprintf(buf, D_0004180C, names.n[i]);
+        {
+            RCPtrB26C t = _ZNK3paf4View10GetTextureEPKc(self->view, buf);
+            func_00004FD4((s32)&self->texB[i], (s32)t.p);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B26C);
+#endif
 
 void func_0000B514(s32 arg0, s32 arg1) {
     if (func_0000B58C(arg0, arg1) != 0) {
@@ -1529,24 +1605,14 @@ extern "C" void func_0000B744(s32 b0) {
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B78C);
 
 #if FW_VERSION == 100
-struct WidBA7C {
-    virtual s32 IsType(void *);
-    u8 pad4[0x10];
-    u32 flags;
-    u8 pad18[0x1CC - 0x18];
-    WidBA7C *parent;
-};
 struct ObjBA7C {
     u8 pad0[0x78];
-    WidBA7C *m78;
-    WidBA7C *m7C;
-    WidBA7C *m80;
-    WidBA7C *m84;
-    WidBA7C *m88;
+    WidB26C *m78;
+    WidB26C *m7C;
+    WidB26C *m80;
+    WidB26C *m84;
+    WidB26C *m88;
 };
-extern "C" WidBA7C *_ZN3paf8PhWidget9FindChildEPKci(WidBA7C *, const char *, s32);
-extern "C" void *_ZN3paf8PhButton10WidgetTypeEv();
-extern "C" void _ZN3paf8PhWidget15ReorderChildrenEPKS0_S2_i(WidBA7C *, WidBA7C *, WidBA7C *, s32);
 extern "C" const char D_00041850[];
 extern "C" const char D_00041868[];
 extern "C" const char D_00041888[];
@@ -1560,7 +1626,7 @@ extern "C" const char D_000418C0[];
     if (self->field != 0) self->field->flags &= 0xFFFF000F; \
 } while (0)
 
-extern "C" void func_0000BA7C(ObjBA7C *self, WidBA7C *parent) {
+extern "C" void func_0000BA7C(ObjBA7C *self, WidB26C *parent) {
     self->m78 = _ZN3paf8PhWidget9FindChildEPKci(parent, D_00041850, 0);
     if (self->m78 == 0) return;
     FIND_BTN_BA7C(m7C, D_00041868);
