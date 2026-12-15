@@ -280,9 +280,51 @@ extern "C" s32 func_00007FE4(void *node) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000808C);
 
+#if FW_VERSION == 100
+struct CtxHolder8290 {
+    u8 pad0[0xE8];
+    PSJSContext ctx;
+};
+struct Arg2_8290 {
+    u8 pad0[0x14];
+    PSJSValue val14;
+};
+struct PSJSValInit : public PSJSValue {
+    PSJSValInit() { impl = 0; }
+    using PSJSValue::operator=;
+};
+class Class_00041460 : public PSJSObject {
+public:
+    u8 pad4[0x10];
+    PSJSValue val14;
+    s32 unk18;
+    CtxHolder8290 *unk1C;
+    Arg2_8290 *unk20;
+    s32 unk24;
+    s32 unk28;
+    PSJSValInit v2C;
+    PSJSValInit v30;
+    PSJSValInit v34;
+    PSJSValInit v38;
+    PSJSValInit v3C;
+    Class_00041460(CtxHolder8290 *a1, Arg2_8290 *a2, s32 a3, s32 a4);
+};
+
+Class_00041460::Class_00041460(CtxHolder8290 *a1, Arg2_8290 *a2, s32 a3, s32 a4)
+    : PSJSObject(a1->ctx), unk1C(a1), unk20(a2), unk24(a3), unk28(a4)
+{
+    val14 = a2->val14;
+    v2C = PSJSValueImpl::NewFromPool(a1->ctx);
+    v30 = PSJSValueImpl::NewFromPool(a1->ctx);
+    v34 = PSJSValueImpl::NewFromPool(a1->ctx);
+    v38 = PSJSValueImpl::NewFromPool(a1->ctx);
+    v3C = PSJSValueImpl::NewFromPool(a1->ctx);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008290);
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000083B8);
+#endif
 
 s32 func_000084E0(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_00041338;

@@ -1751,7 +1751,12 @@ extern "C" s32 func_00010F58(s32, s32);
 extern "C" void func_000350D0(s32);
 class psjsname;
 class PSJSValue;
+#if FW_VERSION == 100
+class PSJSContext;
+class PSJSObject { public: PSJSObject(PSJSContext const &); virtual ~PSJSObject(); int IsSubClass(const unsigned short *) const; int GetAttr(psjsname const &, PSJSValue *) const; void DelAttr(psjsname const &); };
+#else
 class PSJSObject { public: int IsSubClass(const unsigned short *) const; int GetAttr(psjsname const &, PSJSValue *) const; void DelAttr(psjsname const &); };
+#endif
 
 extern "C" void func_000096DC(void *);
 
