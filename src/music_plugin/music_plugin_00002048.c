@@ -877,7 +877,39 @@ void func_000099AC(void) {
     D_00061E48 = 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00009A0C);
+extern "C" void func_00009A0C(paf::PhWidget *a0, paf::PhEvent *ev_raw, void *a2) {
+    u8 *ev = (u8 *) ev_raw;
+    if (D_00061E2C != 0) {
+        switch ((u32) ev[8]) {
+        case 0x52:
+            func_0001C594((void *) D_00061E1C);
+            break;
+        case 0x53:
+            func_0001C5CC((void *) D_00061E1C);
+            break;
+        default:
+            break;
+        }
+        D_00061E2C = 0;
+    } else {
+        switch ((u32) ev[8]) {
+        case 3:
+            func_0001C604((void *) D_00061E1C);
+            break;
+        case 4:
+            func_0001C604((void *) D_00061E1C);
+            break;
+        case 0x52:
+            func_0001C604((void *) D_00061E1C);
+            break;
+        case 0x53:
+            func_0001C604((void *) D_00061E1C);
+            break;
+        default:
+            break;
+        }
+    }
+}
 
 extern "C" void func_00009ABC(paf::PhWidget *arg0, paf::PhTimer *arg1, int arg2, void *arg3) {
     s32 temp_v0 = func_0001D94C(D_00061E1C);
