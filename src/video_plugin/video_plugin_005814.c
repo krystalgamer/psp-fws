@@ -1042,7 +1042,49 @@ void func_0000B010(s32 arg0, void *arg1) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" const float D_000418E8;
+extern "C" const float D_000418EC;
+struct Sub50_B050 { u8 pad[0x320]; float f320; };
+struct W_B050 : paf::PhWidget {
+    void SetVis(bool v) {
+        *((bool *)this + 0x1FE) = v;
+        *((bool *)this + 0x1FF) = v;
+        UpdateCameras();
+    }
+};
+struct ObjB050 {
+    u8 pad0[0x24];
+    W_B050 *p24;
+    u8 pad28[0xC];
+    float f34;
+    u8 pad38[0x18];
+    Sub50_B050 *p50;
+    u8 pad54[0x1C];
+    u32 w70;
+};
+extern "C" void func_0000B050(void *a0, s32 a1, ObjB050 *self) {
+    float v[4];
+    if (self == 0) return;
+    ((s32 (*)(void *, s32, float *))(*(void ***)a0)[0x94 / 4])(a0, 0x12, v);
+    if (self->p24 == 0) return;
+    v[0] += D_000418E8;
+    v[1] = self->f34;
+    Sub50_B050 *s50 = self->p50;
+    if (s50 != 0) {
+        switch (self->w70) {
+        case 0: case 4: case 6: break;
+        case 1: case 2: case 3: case 5: case 7:
+            v[0] += s50->f320 + D_000418EC;
+            break;
+        }
+    }
+    ((s32 (*)(void *, s32, float *))(*(void ***)self->p24)[0x74 / 4])(self->p24, 0x12, v);
+    self->p24->SetVis(true);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B050);
+#endif
 
 s32 func_0000B130(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
