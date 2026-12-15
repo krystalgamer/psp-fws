@@ -72,7 +72,35 @@ extern "C" u32 func_00041880(u32 a0) {
 INCLUDE_ASM("nonmatchings/music_plugin_0004178C", func_00041880);
 #endif
 
+#if FW_VERSION == 100
+extern u16 D_0005F928[];
+extern u16 D_0005F970[];
+extern u16 D_0005F9B8[];
+extern "C" s32 func_000415EC(u32);
+extern "C" u32 func_00041948_h(u32 hdr) {
+    s32 ver = func_000415EC(hdr);
+    u32 sr_idx = (hdr & 0xC00) >> 10;
+    u32 bitrate = 0;
+    u32 srate = 0;
+    switch (ver) {
+    case 1:
+        srate = D_0005F928[sr_idx];
+        bitrate = 320000;
+        break;
+    case 2:
+        srate = D_0005F970[sr_idx];
+        bitrate = 160000;
+        break;
+    case 4:
+        srate = D_0005F9B8[sr_idx];
+        bitrate = 160000;
+        break;
+    }
+    return ((bitrate * 576) / srate) / 8 + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0004178C", func_00041948_h);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004178C", func_00041A1C);
 
