@@ -408,7 +408,35 @@ s32 Class_0005E768::Load() {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_000361BC(Class_0005E718 *self, Arr_00035FC8 *arr) {
+    arr->Clear();
+    s32 off = 0x350;
+    s32 cnt = *(s32 *)((u8 *)self + 0x2C);
+    for (; cnt > 0; cnt--) {
+        s32 v = self->GetU16(off);
+        if (v > 0 && v <= *(s32 *)((u8 *)self + 0x2C)) {
+            u32 n = arr->count;
+            bool found = false;
+            for (u32 i = 0; i < n; i++) {
+                if (v == ((s32 *)arr->data)[i]) {
+                    found = true;
+                    break;
+                }
+            }
+            if (found) continue;
+            func_00013598(arr, &v);
+            off += 2;
+        } else {
+            if (v == 0) break;
+            off += 2;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_000361BC);
+#endif
 
 Class_0005E798::Class_0005E798() : unk18(0), unk1C(0), unk20(0), unk24(0) {
 }
