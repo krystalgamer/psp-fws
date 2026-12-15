@@ -1,0 +1,302 @@
+/* cflags: -O2 -frename-registers -mulsw */
+/* compiler[271]: 1.9.2 */
+/* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
+#include "common.h"
+#include "syscon_decls.h"
+
+#if FW_VERSION == 100
+s32 func_00000204(s32 ev, char *name, void *param) {
+    u32 *p;
+    volatile SceSysconSpiHw *spi;
+
+    switch (ev) {
+    case 0x402:
+        return (sceSysconCmdSync(0, 1) == 0) - 1;
+    case 0x4008:
+        break;
+    case 0x10008:
+        spi = SYSCON_SPI;
+        p = ((u32 **)param)[1];
+        sceSysregSpiClkSelect(0, 1);
+        sceSysregSpiClkEnable(0);
+        sceSysregSpiIoEnable(0);
+        SYSCON_SPI->unk0 = 0xCF;
+        spi->unk4 = 4;
+        spi->unk14 = 0;
+        spi->unk24 = 0;
+        sceGpioSetPortMode(3, 0);
+        sceGpioSetPortMode(4, 1);
+        sceGpioSetIntrMode(4, 3);
+        D_00004600.unk28 = sceKernelGetSystemTimeLow();
+        D_00004600.unk3C = 0;
+        D_00004600.unk3D = __builtin_allegrex_ext(p[8], 21, 1);
+        D_00004600.unk3E = __builtin_allegrex_ext(p[6], 1, 1);
+        D_00004600.unk3F = 1;
+        D_00004600.unk40 = 1;
+        D_00004600.unk41 = 1;
+        D_00004600.unk42 = 1;
+        D_00004600.unk43 = __builtin_allegrex_ext(p[6], 2, 1);
+        D_00004600.unk38 = __builtin_allegrex_ext(p[8], 15, 1);
+        D_00004600.unk39 = __builtin_allegrex_ext(~p[8], 14, 1);
+        D_00004600.unk3A = __builtin_allegrex_ext(~p[8], 13, 1);
+        D_00004600.unk3B = __builtin_allegrex_ext(p[8], 20, 1);
+        break;
+    }
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/syscon_0204", func_00000360);
+
+s32 sceSysconCmdExec(SceSysconPacket *packet, u32 flags) {
+    s32 ret;
+    register s32 ie asm("$8");
+
+    ret = 0x80000030;
+    if (sceKernelIsIntrContext() != 0)
+        return ret;
+    asm volatile(".word 0x70080024 /* mfie $8 */" : "=r"(ie));
+    if (ie == 0)
+        return 0x80000031;
+    ret = sceSysconCmdExecAsync(packet, flags, NULL, NULL);
+    if (ret < 0)
+        return ret;
+    return sceSysconCmdSync(packet, 0);
+}
+
+INCLUDE_ASM("nonmatchings/syscon_0204", sceSysconCmdExecAsync);
+
+s32 sceSysconCmdCancel(SceSysconPacket *pkt) {
+    s32 intr = sceKernelCpuSuspendIntr();
+    SceSysconPacket *cur = ((volatile struct D_00004600_s *)&D_00004600)->queue[0][pkt->tx[0] >> 5];
+    s32 ret = 0x80000025;
+    SceSysconPacket *prev = NULL;
+
+    while (cur != NULL) {
+        if (cur == pkt) {
+            if (cur->status & 0x20000) {
+                ret = 0x80000021;
+                break;
+            }
+            if (prev != NULL) {
+                prev->next = cur->next;
+            } else {
+                ((volatile struct D_00004600_s *)&D_00004600)->queue[0][cur->tx[0] >> 5] = cur->next;
+            }
+            if (cur->next == NULL) {
+                ((volatile struct D_00004600_s *)&D_00004600)->queue[1][pkt->tx[0] >> 5] = prev;
+            }
+            ret = 0;
+            break;
+        }
+        prev = cur;
+        cur = cur->next;
+    }
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+}
+
+INCLUDE_RODATA("nonmatchings/syscon_0204", D_0000453C);
+
+s32 sceSysconCmdSync(SceSysconPacket *packet, s32 noWait) {
+    s32 intr;
+    s32 sema;
+
+    if (noWait == 0) {
+        if (sceKernelIsIntrContext())
+            return (s32)0x80000030;
+        intr = sceKernelCpuSuspendIntr();
+        if (intr == 0) {
+            sceKernelCpuResumeIntr(0);
+            return (s32)0x80000031;
+        }
+        if (packet->status & 0x80000) {
+            sceKernelCpuResumeIntr(intr);
+        } else {
+            sema = sceKernelCreateSema("SceSysconSync", 1, 0, 1, NULL);
+            if (sema < 0) {
+                sceKernelCpuResumeIntr(intr);
+                return sema;
+            }
+            packet->semaId = sema;
+            sceKernelCpuResumeIntr(intr);
+            sceKernelWaitSema(sema, 1, NULL);
+            sceKernelDeleteSema(sema);
+        }
+    } else if (noWait == 1) {
+        if (packet == NULL) {
+            if (D_00004600.queue[0][0] != NULL ||
+                D_00004600.queue[0][1] != NULL ||
+                D_00004600.queue[0][2] != NULL ||
+                D_00004600.queue[0][3] != NULL)
+                return 1;
+            return 0;
+        }
+        if (!(packet->status & 0x80000))
+            return 1;
+    } else {
+        return (s32)0x80000107;
+    }
+    if (packet->status & 0xB00000)
+        return (s32)0x80250002;
+    if ((packet->rx[2] & 0x80) && packet->rx[2] != 0x82)
+        return (s32)(0x80250000 | packet->rx[2]);
+    return 0;
+}
+
+s32 func_00001444(s32 *ptr, s32 cmd) {
+    SceSysconPacket packet;
+    s32 ret;
+    s32 tmp;
+
+    if (ptr == NULL)
+        return 0x80000103;
+    packet.tx[0] = cmd;
+    packet.tx[1] = 2;
+    ret = sceSysconCmdExec(&packet, 0);
+    if (ret < 0)
+        return ret;
+    if ((u8)(packet.rx[1] - 4) >= 4)
+        return 0x80250001;
+    tmp = 0;
+    memcpy(&tmp, &packet.rx[3], packet.rx[1] - 3);
+    *ptr = tmp;
+    return 0;
+}
+
+s32 module_start(void) {
+    sceSysconInit();
+    return 0;
+}
+
+s32 module_reboot_before(void) {
+    D_00004600.unk30 = 1;
+    if (sceSysconCmdSync(0, 1) != 0) {
+        Kprintf("Syscon Cmd remained\n");
+        while (sceSysconCmdSync(0, 1) != 0)
+            sceKernelDelayThread(1000);
+    }
+    while (D_00004600.unk0 != 0)
+        sceKernelDelayThread(100000);
+    sceKernelUnregisterSysEventHandler(&D_000045C0);
+    sceKernelDisableSubIntr(4, 4);
+    sceKernelReleaseSubIntrHandler(4, 4);
+    return 0;
+}
+
+s32 sceSysconEnd(void) {
+    while (D_00004600.unk0 != 0)
+        sceKernelDelayThread(100000);
+    sceKernelUnregisterSysEventHandler(&D_000045C0);
+    sceKernelDisableSubIntr(4, 4);
+    sceKernelReleaseSubIntrHandler(4, 4);
+    return 0;
+}
+
+s32 sceSysconSuspend(void) {
+    return 0;
+}
+
+s32 sceSysconResume(s32 *arg0)
+{
+    volatile u32 *spi;
+
+    sceSysregSpiClkSelect(0, 1);
+    sceSysregSpiClkEnable(0);
+    sceSysregSpiIoEnable(0);
+    spi = (volatile u32 *)0xBE580000;
+    spi[0] = 0xCF;
+    spi[1] = 4;
+    spi[5] = 0;
+    spi[9] = 0;
+    sceGpioSetPortMode(3, 0);
+    sceGpioSetPortMode(4, 1);
+    sceGpioSetIntrMode(4, 3);
+    D_00004600.unk28 = sceKernelGetSystemTimeLow();
+    D_00004600.unk3C = 0;
+    D_00004600.unk3D = __builtin_allegrex_ext(arg0[8], 21, 1);
+    D_00004600.unk3E = __builtin_allegrex_ext(arg0[6], 1, 1);
+    D_00004600.unk3F = 1;
+    D_00004600.unk40 = 1;
+    D_00004600.unk41 = 1;
+    D_00004600.unk42 = 1;
+    D_00004600.unk43 = __builtin_allegrex_ext(arg0[6], 2, 1);
+    D_00004600.unk38 = __builtin_allegrex_ext(arg0[8], 15, 1);
+    D_00004600.unk39 = __builtin_allegrex_ext(~arg0[8], 14, 1);
+    D_00004600.unk3A = __builtin_allegrex_ext(~arg0[8], 13, 1);
+    D_00004600.unk3B = __builtin_allegrex_ext(arg0[8], 20, 1);
+    return 0;
+}
+
+s32 sceSysconSetDebugHandlers(s32 arg0) {
+    D_00004600.unk24 = arg0;
+    return 0;
+}
+
+s32 _sceSysconGetBaryonVersion(void) {
+    return M2C_VFIELD(&D_00004600, s32, 0x108);
+}
+
+u64 _sceSysconGetBaryonTimeStamp(void) {
+    return D_00004600.unk120;
+}
+
+void sceSysconSetLowBatteryCallback(s32 arg0, s32 arg1) {
+    func_00001CA0(arg0, arg1, 0);
+}
+
+void sceSysconSetPowerSwitchCallback(s32 arg0, s32 arg1) {
+    func_00001CA0(arg0, arg1, 1);
+}
+
+void sceSysconSetAlarmCallback(s32 arg0, s32 arg1) {
+    func_00001CA0(arg0, arg1, 2);
+}
+
+void sceSysconSetAcSupplyCallback(s32 arg0, s32 arg1) {
+    func_00001CA0(arg0, arg1, 3);
+}
+
+void sceSysconSetHPConnectCallback(s32 arg0, s32 arg1) {
+    func_00001CA0(arg0, arg1, 4);
+}
+
+void sceSysconSetHRPowerCallback(s32 arg0, s32 arg1) {
+    func_00001CA0(arg0, arg1, 8);
+}
+
+void sceSysconSetWlanSwitchCallback(s32 arg0, s32 arg1) {
+    func_00001CA0(arg0, arg1, 5);
+}
+
+void sceSysconSetWlanPowerCallback(s32 arg0, s32 arg1) {
+    func_00001CA0(arg0, arg1, 9);
+}
+
+void sceSysconSetHoldSwitchCallback(s32 arg0, s32 arg1) {
+    func_00001CA0(arg0, arg1, 6);
+}
+
+void sceSysconSetUmdSwitchCallback(s32 arg0, s32 arg1) {
+    func_00001CA0(arg0, arg1, 7);
+}
+
+s32 func_0000193C(u32 val, s32 cmd, s32 size) {
+    SceSysconPacket packet;
+    s32 ret;
+
+    packet.tx[0] = cmd;
+    packet.tx[1] = size;
+    packet.tx[2] = val;
+    packet.tx[3] = val >> 8;
+    packet.tx[4] = val >> 16;
+    packet.tx[5] = val >> 24;
+    ret = sceSysconCmdExec(&packet, 0);
+    if (ret >= 0)
+        return 0;
+    return ret;
+}
+
+s32 sceSysconGetBaryonStatus(void) {
+    return D_00004600.unk45 & 0xFF;
+}
+#endif
