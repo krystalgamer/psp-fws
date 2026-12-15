@@ -3186,7 +3186,42 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00026174);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000232B8);
+struct Ent232B8 { u8 pad[0x28]; u32 w28; u32 w2C; u32 w30; };
+struct Obj232B8 {
+    s32 w0;
+    s32 err;
+    s32 w8;
+    s32 idx;
+    u8 pad10[8];
+    u8 ch[1][0x40];
+};
+extern "C" s32 func_00026114(s32 *, s32);
+
+extern "C" s32 func_000232B8(void *a0, u32 target, s32 *outIdx, u32 *outTime) {
+    Obj232B8 *self = (Obj232B8 *)a0;
+    u32 acc = 0;
+    s32 i = 0;
+    self->err = func_00026738(&self->ch[self->idx], target);
+    if (self->err != 0) {
+        s32 last = func_00026194((s32)&self->ch[self->idx]) - 1;
+        *outIdx = last;
+        *outTime = ((Ent232B8 *)func_00026114((s32 *)&self->ch[self->idx], last))->w30;
+        return 0;
+    }
+    for (; i < func_00026194((s32)&self->ch[self->idx]); i++) {
+        Ent232B8 *e = (Ent232B8 *)func_00026114((s32 *)&self->ch[self->idx], i);
+        u32 end = e->w30;
+        u32 start = e->w28;
+        u32 next = acc + (end - start);
+        if (target < next) {
+            *outIdx = i;
+            *outTime = (target - acc) + start;
+            return 0;
+        }
+        acc = next;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 271
