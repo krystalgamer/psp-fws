@@ -4967,11 +4967,65 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_0004A74C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D448);
+struct AppearD448 { u8 pad[0x4E0]; };
+extern "C" void func_0001AEA4(AppearD448 *, void *);
+extern "C" void _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(void *, paf::PhWidget *, paf::PhAppear *);
+struct WidgetD448 : public paf::PhWidget {
+    float unk330;
+    bool unk334;
+    s32 unk338;
+    bool unk33C;
+    s32 unk340;
+};
+extern "C" void func_0000D448(WidgetD448 *self, paf::PhWidget *parent, paf::PhAppear *appear) {
+    if (appear == 0) {
+        AppearD448 *a = (AppearD448 *)::operator new(0x4E0);
+        func_0001AEA4(a, self);
+        appear = (paf::PhAppear *)a;
+    }
+    _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(self, parent, appear);
+    *(void ***)self = (void **)&D_00047050;
+    self->unk330 = 0.0f;
+    self->unk334 = 0;
+    self->unk338 = 0;
+    self->unk33C = 0;
+    self->unk340 = 1;
+    self->flags |= 0x590;
+    vec4 c;
+    c.x = 1.0f;
+    c.y = 1.0f;
+    c.z = 1.0f;
+    c.w = 1.0f;
+    self->SetColor(c);
+}
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void func_0000D518(WidgetD448 *self, paf::PhWidget *parent, paf::PhAppear *appear) {
+    if (appear == 0) {
+        AppearD448 *a = (AppearD448 *)::operator new(0x4E0);
+        func_0001AEA4(a, self);
+        appear = (paf::PhAppear *)a;
+    }
+    _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(self, parent, appear);
+    *(void ***)self = (void **)&D_00047050;
+    self->unk330 = 0.0f;
+    self->unk334 = 0;
+    self->unk338 = 0;
+    self->unk33C = 0;
+    self->unk340 = 1;
+    self->flags |= 0x590;
+    vec4 c;
+    c.x = 1.0f;
+    c.y = 1.0f;
+    c.z = 1.0f;
+    c.w = 1.0f;
+    self->SetColor(c);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D518);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
