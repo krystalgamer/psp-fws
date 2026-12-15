@@ -3890,7 +3890,97 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000BE98);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+struct PageAE30 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3(); /* +0x0C */
+    virtual void v4(); /* +0x10 */
+    virtual void v5();
+    virtual void v6(); /* +0x18 */
+    virtual void v7();
+    virtual void v8();
+    virtual s32 v9(); /* +0x24 */
+    virtual void v10(); /* +0x28 */
+    u8 pad4[0xC];
+    u8 m10;
+    s32 m14;
+    u8 m18;
+    void Close() {
+        if (this->m10 && this->v9() != 0) {
+            this->v3();
+            PageAE30 *next = 0;
+            if (this->m18 && func_0000EF10(this) == 0) {
+                next = (PageAE30 *)func_0000EFE4((PageItemEFE4 *)this);
+            }
+            this->m10 = 0;
+            this->m14 = 0;
+            if (next != 0 && func_0000EF10(next) == 0) {
+                next->v10();
+                next->v6();
+            }
+        }
+    }
+};
+struct ObjAE30 {
+    u8 pad0[0x20];
+    s32 m20;
+    u8 pad24[0x10];
+    u8 m34;
+    u8 pad35[0x1B];
+    PageAE30 *m50;
+    PageAE30 *m54;
+    u8 m58;
+    u8 m59;
+    u8 m5A;
+    u8 m5B;
+    u8 pad5C[0x198 - 0x5C];
+    s32 m198;
+};
+struct FwAE30 { u8 pad0[0x8C]; u8 m8C; };
+struct Obj0D3AC;
+extern "C" void func_0000D3AC(Obj0D3AC *, u8);
+extern "C" void *_ZN3paf8PhAppear12ShadowRenderEv(void);
+extern "C" s32 _ZN3paf9PhSRender8SetStyleEii(void *, s32, s32);
+extern "C" FwAE30 *_ZN3paf9Framework8InstanceEv(void);
+
+extern "C" void func_0000AE30(ObjAE30 *self, u8 flag) {
+    if (self->m50 != 0) {
+        if (flag) {
+            func_0000D3AC((Obj0D3AC *)self->m50, 1);
+        } else {
+            self->m50->Close();
+        }
+        func_0000D344(self->m50, 0);
+    }
+    if (self->m54 != 0) {
+        func_0001CE70((s32)self->m54);
+        self->m54->Close();
+    }
+    if (self->m198 >= 0) {
+        _ZN3paf9PhSRender8SetStyleEii(_ZN3paf8PhAppear12ShadowRenderEv(), 6, self->m198);
+        self->m198 = -1;
+    }
+    func_00001B80(self->m34 ^ 1, flag ? 2 : 1);
+    func_0000BB50((ObjBB50 *)self, flag);
+    if (self->m20 != 0) {
+        func_000056F8(self->m20);
+        if (flag) {
+            func_0000331C((void *)self->m20);
+            func_00003238(self->m20);
+        }
+    }
+    self->m59 = 0;
+    _ZN3paf9Framework8InstanceEv()->m8C = self->m5A;
+    if (self->m5B) {
+        func_00002188(2);
+        self->m5B = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000AE30);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void _ZN3paf8PhXmList12AnimIconStopEi(void *, s32);
