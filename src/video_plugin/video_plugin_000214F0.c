@@ -2966,7 +2966,7 @@ extern "C" s32 func_00022C18(S_22C18 *self, u32 a1, s32 *out) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022C18);
 #endif
 
-extern "C" void func_00022D64(s32, s32, s32, s32, s32);
+extern "C" s32 func_00022D64(s32, s32, s32, s32, s32);
 extern "C" void func_00022D00(s32 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v0, v4;
     register s32 *vt __asm__("$3") = (s32 *)*a0; /* stand-in */
@@ -2975,7 +2975,60 @@ extern "C" void func_00022D00(s32 *a0, s32 a1, s32 a2, s32 a3) {
 }
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+struct Sub22D64 {
+    u8 pad0[0x24];
+    u8 m24[0xC];
+};
+struct Out22D64 {
+    u32 w0, w4;
+    u32 w8, wC;
+};
+struct Obj22D64 {
+    s32 w0;
+    s32 err;
+    s32 w8;
+    s32 idx;
+    s32 w10, w14;
+    u8 arr18[8][0x40];
+};
+
+extern "C" s32 func_00022D64(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+    Obj22D64 *self = (Obj22D64 *)a0;
+    u32 target = (u32)a3;
+    s32 *out = (s32 *)a4;
+    Sub22D64 sub;
+    Out22D64 tmp;
+    s32 v40 = a2;
+    s32 v44;
+    func_00025670(&sub);
+    s32 r = func_000261F8((s32)self->arr18[self->idx], &sub, a1);
+    self->err = r;
+    if (r != 0) return r;
+    r = func_0002EBD0(&v40, &v44);
+    self->err = r;
+    if (r != 0) return r;
+    r = func_000257E4((s32)&sub, v40);
+    self->err = r;
+    if (r != 0) return r;
+    if (v44 != 0x1B) return 6;
+    func_00022B38((s32)self, 0, (s32)&tmp);
+    if (tmp.w4 >= target) {
+        *out = 0;
+        return 6;
+    }
+    *out = func_000254FC((s32)&sub.m24) - 1;
+    for (s32 i = 0; i < func_000254FC((s32)&sub.m24) - 1; i++) {
+        func_00025518((s32)&sub.m24, i, &tmp);
+        if (target < tmp.w4) {
+            if (i <= 0) return 6;
+            *out = i - 1;
+            break;
+        }
+    }
+    return 0;
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022D64);
 #endif
 
