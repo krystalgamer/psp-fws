@@ -1,4 +1,5 @@
 /* cflags: -O2 -fno-reorder-blocks */
+/* cflags[100]: -O2 */
 /* lang: c++ */
 #include "common.h"
 #include "music_plugin_decls.h"
@@ -30,7 +31,33 @@ s32 func_000493F0(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_0492F0", func_000493F8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0492F0", func_00049504);
+struct S_49504 {
+    u8 pad0[0x10];
+    s32 w10;
+    s32 w14;
+    void *p18;
+};
+extern "C" s32 func_000493F8(void *, s32 *);
+extern "C" s32 func_000495C4(void *, s32, s32 *);
+
+extern "C" s32 func_00049504(S_49504 *self, s32 a1, s32 *err) {
+    if (self->w14 == 0 || self->p18 == 0) {
+        *err = -1;
+        return 0;
+    }
+    if (func_000499B4(self->p18) == 0) {
+        if (func_000493F8(self, err) == 0) {
+            return 0;
+        }
+    }
+    s32 old = self->w10;
+    self->w10 = *(s32 *) func_000499DC((s32) self->p18) + 10;
+    if (func_000495C4(self, a1, err) != 0) {
+        return 1;
+    }
+    self->w10 = old;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0492F0", func_000495C4);
 
@@ -429,13 +456,11 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0492F0", D_00060578);
 INCLUDE_RODATA("nonmatchings/music_plugin_0492F0", D_00060588);
 
 s32 func_0004AD0C(s32 arg0) {
-    s32 var_v1;
-
-    var_v1 = 0;
-    if (arg0 != 0) {
-        var_v1 = sce_paf_private_memcmp(arg0, (s32) "ID3", 3) == 0;
+    const void *p = (const void *) arg0;
+    if (p == 0) {
+        return 0;
     }
-    return var_v1;
+    return sce_paf_private_memcmp((s32) p, (s32) "ID3", 3) == 0;
 }
 
 s32 func_0004AD44(s32 arg0) {

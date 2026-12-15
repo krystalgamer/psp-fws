@@ -138,7 +138,51 @@ extern "C" void func_00015F8C(Obj15F8C *arg0) {
     arg0->unk70 = 0;
 }
 
+#if FW_VERSION == 100
+extern "C" void _ZN3paf8PhWidget13UpdateCamerasEv(void *);
+struct Wid_16020 {
+    void **vt;
+    u8 pad4[0x1FA];
+    bool b1FE;
+    bool b1FF;
+};
+struct S_16020 {
+    u8 pad0[0x24];
+    Wid_16020 *p24;
+    Wid_16020 *p28;
+    u8 pad2C[0x34];
+    Wid_16020 *p60;
+    u8 pad64[8];
+    Wid_16020 *p6C;
+    bool b70;
+};
+
+extern "C" void func_00016020(S_16020 *self) {
+    if (self->p24 != 0) {
+        self->p24->b1FE = true;
+        self->p24->b1FF = true;
+        _ZN3paf8PhWidget13UpdateCamerasEv(self->p24);
+    }
+    if (self->p28 != 0) {
+        self->p28->b1FE = true;
+        self->p28->b1FF = true;
+        _ZN3paf8PhWidget13UpdateCamerasEv(self->p28);
+    }
+    if (self->p60 != 0) {
+        self->p60->b1FE = true;
+        self->p60->b1FF = true;
+        _ZN3paf8PhWidget13UpdateCamerasEv(self->p60);
+    }
+    if (self->p6C != 0) {
+        self->p6C->b1FE = false;
+        self->p6C->b1FF = false;
+        _ZN3paf8PhWidget13UpdateCamerasEv(self->p6C);
+    }
+    self->b70 = false;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_00016020);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001B0D4);
 

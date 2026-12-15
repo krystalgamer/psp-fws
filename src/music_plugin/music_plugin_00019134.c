@@ -81,7 +81,26 @@ void func_00019230(s32 arg0) {
     func_00019308(arg0);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_0001924C);
+extern "C" s32 func_0001924C(u8 *self, const char *path) {
+    u8 buf[0xA0];
+    s32 fd = sceIoOpen((void *) path, 1, 0);
+    if (fd == 0) {
+        return 0x80070005;
+    }
+    s32 ret;
+    if (sceIoLseek(fd, 0x320, 0) < 0) {
+        ret = 0x80070005;
+    } else if (sceIoRead(fd, buf, 0xA0) <= 0) {
+        ret = 0x80070005;
+    } else {
+        ret = ((s32 (*)(void *, void *)) func_000219C4)(self, buf);
+        if (ret == 0) {
+            self[4] = 1;
+        }
+    }
+    sceIoClose(fd);
+    return ret;
+}
 
 extern "C" s32 func_00019308(s32 arg0) {
     s32 r = 0;

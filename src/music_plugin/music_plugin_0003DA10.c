@@ -77,5 +77,26 @@ void func_0003DD94(void *arg0, s32 arg1, s32 arg2) {
     func_00033DB0((s32) var_a0, arg1, arg2);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003DA10", func_0003DDC0);
+struct S_3DDC0 {
+    u8 pad0[0xC];
+    void *pC;
+    const char *p10;
+    char buf14[4];
+};
+struct Path_3DDC0 {
+    u8 data[0x410];
+    Path_3DDC0(const char *s) { func_0001B518((void *) this, (s32) s); }
+    ~Path_3DDC0() { ((Class_0005CFA0 *) this)->Class_0005CFA0::~Class_0005CFA0(); }
+};
+extern "C" S_3DDC0 *func_00013858(void *);
+extern "C" void *func_0001B66C(void *, const char *);
+
+extern "C" s32 func_0003DDC0(S_3DDC0 *self, s32 a1, s32 a2) {
+    S_3DDC0 *p = self->pC ? func_00013858(self->pC) : self;
+    if (p == 0) return 0x8000FFFF;
+    Path_3DDC0 path(p->p10 ? p->p10 : p->buf14);
+    void *f = func_0001B66C(&path, "/HIFI/PBLIST.MSF");
+    if (f == 0) return 0x8000FFFF;
+    return func_00033DB0((s32) f, a1, a2);
+}
 #endif

@@ -4,7 +4,33 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_00056900", func_00056900);
+struct UMDFileParser_56900 {
+    u8 pad0[0x8018];
+    volatile s32 fd;
+};
+
+extern "C" s32 func_00056900(UMDFileParser_56900 *self, u32 off, s32 size, s32 whence, void *buf, s32 *status) {
+    s32 w;
+    if (whence == 0) {
+        w = 0;
+    } else if (whence == 1) {
+        w = 2;
+    } else {
+        *status = 0x10FF;
+        return -1;
+    }
+    if (sceIoLseek(self->fd, off, w) < 0) {
+        *status = 0x1004;
+        return -1;
+    }
+    s32 r = sceIoRead(self->fd, buf, size);
+    if (r < 0) {
+        *status = 0x1003;
+        return -1;
+    }
+    *status = 0x1000;
+    return r;
+}
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00056900", D_00060FB8);
 

@@ -6418,7 +6418,38 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005D490);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+struct S_5D500 {
+    u8 pad0[0x98];
+    s32 w98;
+    u8 pad9C[0x24];
+    void *pC0;
+    void *pC4;
+    void *pC8;
+    s32 wCC;
+    u8 padD0[0x10];
+    void *pE0;
+    u8 padE4[8];
+    void *pEC;
+};
+extern "C" void func_0005D5C4(void *);
+extern "C" void func_0003F960(void *);
+
+extern "C" void func_0005D500(S_5D500 *self) {
+    if (self == 0) return;
+    if (self->wCC != 0 && self->pE0 != 0) func_00041C08(self->pE0);
+    if (self->w98 != 0) {
+        if (self->pC0 != 0) func_00041C08(self->pC0);
+        if (self->pC4 != 0) func_00041C08(self->pC4);
+        if (self->pC8 != 0) func_00041C08(self->pC8);
+    }
+    func_0005D5C4(self);
+    func_0003F960(self->pEC);
+    func_00041C08(self);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005D500);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 280

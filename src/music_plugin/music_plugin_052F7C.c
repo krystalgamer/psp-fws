@@ -1,4 +1,5 @@
 /* cflags: -O2 -fno-reorder-blocks */
+/* cflags[100]: -O2 */
 /* lang: c++ */
 #include "common.h"
 #include "music_plugin_decls.h"
@@ -126,7 +127,33 @@ INCLUDE_ASM("nonmatchings/music_plugin_052F7C", func_000538AC);
 
 INCLUDE_ASM("nonmatchings/music_plugin_052F7C", func_00053B24);
 
-INCLUDE_ASM("nonmatchings/music_plugin_052F7C", func_00053C04);
+struct P8_53C04 {
+    void **vt;
+};
+struct P1C_53C04 {
+    void **vt;
+};
+struct S_53C04 {
+    u8 pad0[8];
+    P8_53C04 *p8;
+    u8 padC[0x10];
+    P1C_53C04 *p1C;
+};
+
+extern "C" s32 func_00053C04(s32 self_raw, s32 arg1) {
+    S_53C04 *self = (S_53C04 *) self_raw;
+    if (self->p1C != 0 && ((s32 (*)(P8_53C04 *)) self->p8->vt[0x40 / 4])(self->p8) != 0) {
+        s32 mode;
+        if (((s32 (*)(P8_53C04 *)) self->p8->vt[0x40 / 4])(self->p8) == 1) {
+            mode = 2;
+        } else if (((s32 (*)(P8_53C04 *)) self->p8->vt[0x40 / 4])(self->p8) > 0) {
+            mode = 3;
+        } else {
+            mode = 4;
+        }
+        ((void (*)(P1C_53C04 *, s32, s32)) self->p1C->vt[0x10 / 4])(self->p1C, arg1, mode);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_052F7C", func_00053CB8);
 

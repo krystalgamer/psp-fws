@@ -1,6 +1,6 @@
 /* lang: c++ */
 /* cflags: -O2 -fno-reorder-blocks -ffunction-sections */
-/* cflags[100]: -O2 -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections -fno-cse-skip-blocks */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_plugin_decls.h"
@@ -289,7 +289,37 @@ extern "C" s32 func_00036C60(s32 *a, s32 b, void **out, s32 c) {
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00036C60);
 #endif
 
+#if FW_VERSION == 100
+struct S_36CD8 {
+    void *p0;
+    s32 w4;
+    s32 w8;
+    s32 wC;
+    u32 w10;
+};
+extern "C" s32 func_0003942C(s32 *, s32);
+
+extern "C" s32 func_00036CD8(S_36CD8 *arg0, s32 arg1, s32 *arg2, s32 arg3) {
+    *arg2 = 0;
+    s32 r = func_00038CA8(arg0->w4, (s32) arg0->p0, arg0->w10);
+    if (r == 0) {
+        if (D_00063070.unk0 <= 0) {
+            r = 0x5003;
+        }
+        if (r == 0) {
+            r = func_0003942C(arg2, 1);
+            D_00063070.unk3C = 0;
+            goto done;
+        }
+    }
+    *arg2 = 1;
+done:
+    func_00038F5C(arg3, r);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00036CD8);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00036D80(s32 *a, s32 b, void **out, s32 c) {

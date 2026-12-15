@@ -55,7 +55,40 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_030FE8", _ZN14Class_00049058D1Ev);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030FE8", _ZN14Class_00049058D0Ev);
 
+#if FW_VERSION == 100
+struct S_2797C {
+    u8 pad0[0x370];
+    u8 sub370[0x1C];
+    u8 *p38C;
+    s32 pad390;
+    s32 lock394;
+};
+extern "C" s32 func_000381E8(s32, s32, s32);
+extern "C" s32 func_00038274(void *, void *, s32, s32, s32, s32, s32);
+
+extern "C" s32 func_0002797C(S_2797C *self) {
+    func_000250D4((s32) &self->lock394);
+    if (self->p38C != 0) {
+        func_000250F0((s32) &self->lock394);
+        return -1;
+    }
+    s32 sz = func_000381E8(0x140, 0xF0, 0x14000);
+    u8 *buf = new u8[sz];
+    self->p38C = buf;
+    if (buf == 0) {
+        func_000250F0((s32) &self->lock394);
+        return -1;
+    }
+    if (__builtin_expect(func_00038274(self->sub370, buf, sz, 0x140, 0xF0, 0x14000, 0x200) != 0, 0)) {
+        func_000250F0((s32) &self->lock394);
+        return -1;
+    }
+    func_000250F0((s32) &self->lock394);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030FE8", func_0002797C);
+#endif
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_030FE8", D_00065060);
 
