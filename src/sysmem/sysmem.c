@@ -2282,7 +2282,88 @@ void func_00002EC4(s32 arg0, s32 arg1) {
     M2C_FIELD(temp_v0, s32 *, 8) = (s32) (M2C_FIELD(temp_v0, s32 *, 8) | 1);
 }
 
+#if FW_VERSION == 100
+s32 SysMemForKernel_2F3B7611(SceUID blockId) {
+    char name[30];
+    s32 oldIntr = suspendIntr();
+    SceSysmemMemoryBlock *blk;
+    SceSysmemSeg *seg;
+    SceSysmemSeg *cur;
+    u32 addr;
+    SceUID uid;
+    u32 i;
+
+    Kprintf("\n ++++ BLOCK INFO ... ++++ \n\n");
+    blk = UID_CB_TO_DATA((SceSysmemUidCB *)((((u32)blockId >> 7) << 2) | 0x88000000), g_MemBlockType, SceSysmemMemoryBlock);
+    seg = AddrToSeg(blk->part, (u32)blk->addr);
+    {
+        SceSysmemSeg *p = blk->part->firstCtlBlk->segs;
+        if (seg != p) {
+            do {
+                cur = p;
+                p = p->next;
+            } while (p != seg);
+            addr = blk->part->addr + (cur->offset << 8);
+            Kprintf("Prev Block Info      : status <%s>, range 0x%08x - 0x%08x (size 0x%08x)\n",
+                    cur->used ? "USED" : "FREE",
+                    addr,
+                    addr + (cur->size << 8),
+                    cur->size << 8);
+            if (cur->used) {
+                uid = func_00001D60(addr);
+                if (uid < 0) {
+                    Kprintf("\n");
+                } else if (sceKernelGetUIDname(uid, 30, name) != 0) {
+                    Kprintf("Can't Get Block name ... [UID 0x%08x]\n\n", uid);
+                    resumeIntr(oldIntr);
+                    return 0x80020001;
+                } else {
+                    Kprintf("                     : UID [0x%08x], Block name [%s]\n\n", uid, name);
+                }
+            } else {
+                Kprintf("\n");
+            }
+        }
+    }
+    if (sceKernelGetUIDname(blockId, 30, name) != 0) {
+        resumeIntr(oldIntr);
+        return 0;
+    }
+    Kprintf("Aforesaid Block Info : status <%s>, range 0x%08x - 0x%08x (size 0x%08x)\n",
+            seg->used ? "USED" : "FREE",
+            blk->addr,
+            (u32)blk->addr + (seg->size << 8),
+            seg->size << 8);
+    Kprintf("                     : UID [0x%08x], Block name [%s]\n\n", blockId, name);
+    cur = seg->next;
+    for (i = 1; i < 4 && cur != NULL; i++, cur = cur->next) {
+        addr = blk->part->addr + (cur->offset << 8);
+        Kprintf("Next Block Info (%d)  : status <%s>, range 0x%08x - 0x%08x (size 0x%08x)\n",
+                i,
+                cur->used ? "USED" : "FREE",
+                addr,
+                addr + (cur->size << 8),
+                cur->size << 8);
+        if (cur->used) {
+            uid = func_00001D60(addr);
+            if (uid >= 0) {
+                if (sceKernelGetUIDname(uid, 30, name) != 0) {
+                    resumeIntr(oldIntr);
+                    return 0;
+                }
+                Kprintf("                     : UID [0x%08x], Block name [%s]\n\n", uid, name);
+            }
+        } else {
+            Kprintf("\n");
+        }
+    }
+    Kprintf("\n ++++ BLOCK INFO END ++++ \n\n");
+    resumeIntr(oldIntr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem", SysMemForKernel_2F3B7611);
+#endif
 
 INCLUDE_ASM("nonmatchings/sysmem", func_000031E4);
 
