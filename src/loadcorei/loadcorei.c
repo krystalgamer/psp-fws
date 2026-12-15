@@ -995,7 +995,72 @@ INCLUDE_RODATA("nonmatchings/loadcorei", D_000075F8);
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_00002B48);
 
+#if FW_VERSION == 100
+s32 func_00003760(u8 *file, SceLoadCoreExecFileInfo *execInfo) {
+    PspHeader *hdr = (PspHeader *)file;
+    u32 buf[4];
+    s32 ret;
+    s32 i;
+
+    execInfo->isDecrypted = 0;
+    if (((u32)file & 0x3F) != 0) {
+        Kprintf("loadelf.c:%s:no align\n", "CheckPspCompress");
+        return 0;
+    }
+    if (hdr->magic == 0x5053507E) {
+        execInfo->execSize = hdr->pspSize;
+        execInfo->modInfoAttribute = hdr->modAttribute;
+        execInfo->decSize = hdr->elfSize;
+        execInfo->execSize = hdr->pspSize;
+        execInfo->execAttribute = hdr->compAttribute;
+        execInfo->entryAddr = hdr->entry;
+        if (hdr->modInfoOffset >= 0) {
+            execInfo->isKernelMod = 1;
+            execInfo->moduleInfoOffset = hdr->modInfoOffset;
+        } else {
+            execInfo->isKernelMod = 0;
+            execInfo->moduleInfoOffset = hdr->modInfoOffset & 0x7FFFFFFF;
+        }
+        execInfo->bssSize = hdr->bssSize;
+        if (execInfo->modeAttribute & 1) {
+            execInfo->elfType = 1;
+            execInfo->modCodeSize = 0;
+            for (i = 0; i < hdr->nSegments; i++)
+                execInfo->modCodeSize = execInfo->modCodeSize + hdr->segSize[i] + hdr->segAlign[i];
+            return 0;
+        }
+        if ((execInfo->execAttribute & 1) && execInfo->topAddr == NULL) {
+            execInfo->elfType = 1;
+            execInfo->modCodeSize = 0;
+            for (i = 0; i < hdr->nSegments; i++)
+                execInfo->modCodeSize = execInfo->modCodeSize + hdr->segSize[i] + hdr->segAlign[i];
+            return 0;
+        }
+        ret = func_00002B48(file, execInfo, buf);
+        if (ret < 0) {
+            Kprintf("loadelf.c:%s:PspUncompress failed: 0x%08x\n", "CheckPspCompress", ret);
+            return ret;
+        }
+        if (ret == 0x8002013A) {
+            if (D_00007FF0 != NULL) {
+                ret = ((s32 (*)(u8 *, u32, u32 *))D_00007FF0)(file, execInfo->execSize, buf);
+                func_00002B24(execInfo, ret);
+                return ret;
+            }
+            Kprintf("loadelf.c:%s:Cannot Get Length\n", "CheckPspCompress");
+            return 0;
+        }
+        if (ret == 0)
+            return 0;
+        return ret;
+    } else {
+        execInfo->execSize = 0;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadcorei", func_00003760);
+#endif
 
 s32 func_000039A8(struct Unk_func_000039A8_0 *arg0) {
     s32 var_a1;
