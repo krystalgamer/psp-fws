@@ -627,7 +627,47 @@ INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusAvcDoAVCdec);
 
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusAvcDoVME);
 
+#if FW_VERSION == 100
+s32 sceDmacplusAvcSync(s32 mode, u32 *out) {
+    u32 bits;
+    s32 ret;
+
+    if (mode == 0) {
+        ret = sceKernelWaitEventFlag(D_00003FC0.evf, 3, 1, &bits, NULL);
+        if (ret < 0)
+            return ret;
+    } else {
+        if (mode != 1)
+            return 0x80000107;
+        ret = sceKernelPollEventFlag(D_00003FC0.evf, 3, 1, &bits);
+        if (ret == (s32)0x800201AF)
+            return 1;
+        if (ret < 0)
+            return ret;
+    }
+    if (bits & 2) {
+        if (out != NULL) {
+            out[0] = D_00003FC0.regs[0];
+            out[1] = D_00003FC0.regs[1];
+            out[2] = D_00003FC0.regs[2];
+            out[3] = D_00003FC0.regs[3];
+            out[4] = D_00003FC0.regs[4];
+            out[5] = D_00003FC0.regs[5];
+            out[6] = D_00003FC0.regs[6];
+            out[7] = D_00003FC0.regs[7];
+            out[8] = D_00003FC0.regs[8];
+            out[9] = D_00003FC0.regs[9];
+            out[10] = D_00003FC0.regs[10];
+            out[11] = D_00003FC0.regs[11];
+        }
+        D_00003FC0.state = 0;
+        ret = -1;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusAvcSync);
+#endif
 
 #if FW_VERSION < 260
 s32 func_00001328(void) {
@@ -897,7 +937,39 @@ s32 sceDmacplusSc2MeLLI(u32 *lli) {
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc2MeLLI);
 #endif
 
+#if FW_VERSION == 100
+s32 sceDmacplusSc2MeSync(s32 mode, u32 *out) {
+    u32 bits;
+    s32 ret;
+
+    if (mode == 0) {
+        ret = sceKernelWaitEventFlag(D_0000400C.evf, 3, 1, &bits, NULL);
+        if (ret < 0)
+            return ret;
+    } else {
+        if (mode != 1)
+            return 0x80000107;
+        ret = sceKernelPollEventFlag(D_0000400C.evf, 3, 1, &bits);
+        if (ret == (s32)0x800201AF)
+            return 1;
+        if (ret < 0)
+            return ret;
+    }
+    if (bits & 2) {
+        if (out != NULL) {
+            out[0] = D_0000400C.regs[0];
+            out[1] = D_0000400C.regs[1];
+            out[2] = D_0000400C.regs[2];
+            out[3] = D_0000400C.regs[3];
+        }
+        D_0000400C.state = 0;
+        ret = -1;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc2MeSync);
+#endif
 
 #if FW_VERSION < 260
 s32 func_00001A64(void) {
@@ -1060,7 +1132,41 @@ err:
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusMe2ScNormal16);
 #endif
 
+#if FW_VERSION == 100
+s32 sceDmacplusMe2ScSync(s32 mode, u32 *out) {
+    u32 bits;
+    s32 ret;
+
+    if (mode == 0) {
+        ret = sceKernelWaitEventFlag(D_00004020.evf, 3, 1, &bits, NULL);
+        if (ret < 0)
+            return ret;
+    } else {
+        if (mode != 1)
+            return 0x80000107;
+        ret = sceKernelPollEventFlag(D_00004020.evf, 3, 1, &bits);
+        if (ret == (s32)0x800201AF)
+            return 1;
+        if (ret < 0)
+            return ret;
+    }
+    if (bits & 2) {
+        if (out != NULL) {
+            out[0] = D_00004020.regs[0];
+            out[1] = D_00004020.regs[1];
+            out[2] = D_00004020.regs[2];
+            out[3] = D_00004020.regs[3];
+        }
+        func_00001A70(0);
+        func_00001334(0);
+        D_00004020.state = 0;
+        ret = -1;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusMe2ScSync);
+#endif
 
 #if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusMe2ScInit);
