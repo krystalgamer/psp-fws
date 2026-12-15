@@ -5159,7 +5159,39 @@ extern "C" void func_00011254(O107A0 *self_, int idx_, E107A0 *) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00011254);
 #endif
 
+#if FW_VERSION == 100
+struct Obj_11324 : public paf::PhWidget {
+    u8 pad[0x410 - sizeof(paf::PhWidget)];
+    paf::PhWidget *widgets[14];
+};
+
+extern "C" s32 func_00011324(Obj_11324 *self, const paf::SurfaceRCPtr<paf::Surface> &tex, s32 idx) {
+    if (idx <= 0) {
+        self->PhWidget::SetTexture(tex, idx);
+        return 0;
+    }
+    s32 i = (idx & 0xFFFF) - 1;
+    if (i < 0) {
+        if (i >= 14) {
+            return -1;
+        }
+    }
+    paf::PhWidget *w = self->widgets[i];
+    if (w == 0) {
+        return -1;
+    }
+    if ((idx >> 25) & 1) {
+        w->SetTexture(tex, 2);
+    } else if ((idx >> 24) & 1) {
+        w->SetTexture(tex, 3);
+    } else {
+        w->SetTexture(tex, 0);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00011324);
+#endif
 
 #if FW_VERSION == 100
 extern s32 D_000495D4;
