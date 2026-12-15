@@ -2,6 +2,7 @@
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
+/* cflags[100]: -O2 -frename-registers -fno-builtin-strlen */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "libparse_uri_decls.h"
@@ -200,7 +201,188 @@ INCLUDE_RODATA("nonmatchings/libparse_uri", D_00002C38);
 INCLUDE_RODATA("nonmatchings/libparse_uri", D_00002798);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+typedef struct SceParsedUri100 {
+    SceBool noSlash;
+    char *scheme;
+    char *username;
+    char *password;
+    char *hostname;
+    char *path;
+    char *query;
+    char *fragment;
+    u16 port;
+    u16 pad22;
+    u32 pad24[2];
+} SceParsedUri100;
+
+void func_00001310(const unsigned char *scheme, SceUShort16 *port);
+int func_00001DA4(const char *s1, const char *s2);
+void func_000021F4(char *buf, const char *fmt, ...);
+
+int sceUriBuild(char *url, SceSize *urlLenOut, SceSize urlBufSize, const SceParsedUri100 *parsedArea, u32 flags)
+{
+    u16 defaultPort = 0;
+    char portBuf[16];
+    u32 schemeLen;
+    u32 hostLen;
+    u32 portLen;
+    u32 userLen;
+    u32 passLen;
+    u32 pathLen;
+    u32 queryLen;
+    u32 fragLen;
+    int doCopy = 1;
+    int hasUserOrPass;
+    u32 totalLen = 0;
+    int isDefaultPort;
+    u32 offset = 0;
+
+    schemeLen = 0;
+    hostLen = 0;
+    portLen = 0;
+    pathLen = 0;
+    queryLen = 0;
+    userLen = 0;
+    passLen = 0;
+    fragLen = 0;
+    hasUserOrPass = 0;
+    isDefaultPort = 0;
+    if (parsedArea == NULL) {
+        return 0x80433060;
+    }
+    if (url == NULL) {
+        if (urlLenOut == NULL) {
+            return 0x804331FE;
+        }
+        doCopy = 0;
+    }
+
+    if ((flags & 0x01) != 0) {
+        if (parsedArea->scheme != NULL) {
+            schemeLen = strlen(parsedArea->scheme);
+            totalLen = schemeLen + 1;
+        }
+    }
+    if (parsedArea->noSlash != 1) {
+        totalLen += 2;
+    }
+    if ((flags & 0x10) != 0) {
+        if (parsedArea->username != NULL && parsedArea->username[0] != '\0') {
+            userLen = strlen(parsedArea->username);
+            totalLen += userLen + 1;
+            hasUserOrPass = 1;
+        }
+    }
+    if ((flags & 0x20) != 0) {
+        if (parsedArea->password != NULL && parsedArea->password[0] != '\0') {
+            passLen = strlen(parsedArea->password);
+            totalLen += passLen + 1;
+            if (hasUserOrPass != 1) {
+                hasUserOrPass = 1;
+                totalLen += userLen + 1;
+            }
+        }
+    }
+    if ((flags & 0x02) != 0) {
+        if (parsedArea->hostname != NULL) {
+            hostLen = strlen(parsedArea->hostname);
+            totalLen += hostLen;
+        }
+    }
+    if ((flags & 0x04) != 0) {
+        if (parsedArea->scheme != NULL) {
+            func_00001310((const unsigned char *)parsedArea->scheme, &defaultPort);
+            if (defaultPort != 0 || func_00001DA4(parsedArea->scheme, "mailto") == 0) {
+                if (defaultPort == parsedArea->port) {
+                    isDefaultPort = 1;
+                }
+            }
+        }
+        if (isDefaultPort != 1 && parsedArea->port != 0) {
+            func_000021F4(portBuf, ":%d", parsedArea->port);
+            portLen = strlen(portBuf);
+            totalLen += portLen;
+        }
+    }
+    if ((flags & 0x08) != 0) {
+        if (parsedArea->path != NULL) {
+            pathLen = strlen(parsedArea->path);
+            totalLen += pathLen;
+        }
+    }
+    if ((flags & 0x40) != 0) {
+        if (parsedArea->query != NULL) {
+            queryLen = strlen(parsedArea->query);
+            totalLen += queryLen;
+        }
+    }
+    if ((flags & 0x80) != 0) {
+        if (parsedArea->fragment != NULL) {
+            fragLen = strlen(parsedArea->fragment);
+            totalLen += fragLen;
+        }
+    }
+
+    totalLen += 1;
+    if (urlLenOut != NULL) {
+        *urlLenOut = totalLen;
+    }
+    if (doCopy == 0) {
+        return 0;
+    }
+    if (urlBufSize < totalLen) {
+        return 0x80433022;
+    }
+
+    if ((flags & 0x01) != 0 && parsedArea->scheme != NULL && parsedArea->scheme[0] != '\0') {
+        func_000018A0(url + offset, parsedArea->scheme, schemeLen);
+        offset += schemeLen;
+        __builtin_memcpy(url + offset, ":", 1);
+        offset += 1;
+    }
+    if (parsedArea->noSlash != 1) {
+        __builtin_memcpy(url + offset, "//", 2);
+        offset += 2;
+    }
+    if ((flags & 0x10) != 0 && parsedArea->username != NULL && parsedArea->username[0] != '\0') {
+        func_000018A0(url + offset, parsedArea->username, userLen);
+        offset += userLen;
+    }
+    if ((flags & 0x20) != 0 && parsedArea->password != NULL && parsedArea->password[0] != '\0') {
+        __builtin_memcpy(url + offset, ":", 1);
+        offset += 1;
+        func_000018A0(url + offset, parsedArea->password, passLen);
+        offset += passLen;
+    }
+    if (hasUserOrPass == 1) {
+        __builtin_memcpy(url + offset, "@", 1);
+        offset += 1;
+    }
+    if ((flags & 0x02) != 0 && parsedArea->hostname != NULL && parsedArea->hostname[0] != '\0') {
+        func_000018A0(url + offset, parsedArea->hostname, hostLen);
+        offset += hostLen;
+    }
+    if ((flags & 0x04) != 0 && isDefaultPort != 1) {
+        func_000018A0(url + offset, portBuf, portLen);
+        offset += portLen;
+    }
+    if ((flags & 0x08) != 0 && parsedArea->path != NULL) {
+        func_000018A0(url + offset, parsedArea->path, pathLen);
+        offset += pathLen;
+    }
+    if ((flags & 0x40) != 0 && parsedArea->query != NULL) {
+        func_000018A0(url + offset, parsedArea->query, queryLen);
+        offset += queryLen;
+    }
+    if ((flags & 0x80) != 0 && parsedArea->fragment != NULL) {
+        func_000018A0(url + offset, parsedArea->fragment, fragLen);
+        offset += fragLen;
+    }
+    url[offset] = '\0';
+    return 0;
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/libparse_uri", sceUriBuild);
 #endif
 
@@ -463,7 +645,9 @@ loop2:
 INCLUDE_RODATA("nonmatchings/libparse_uri", D_00002B98);
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/libparse_uri", D_00002BAC);
+#endif
 
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/libparse_uri", sceUriBuild);
@@ -480,7 +664,9 @@ INCLUDE_ASM("nonmatchings/libparse_uri", func_0000124C);
 
 INCLUDE_ASM("nonmatchings/libparse_uri", func_00001398);
 #else
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/libparse_uri", D_000027B4);
+#endif
 #endif
 
 #if FW_VERSION == 100
