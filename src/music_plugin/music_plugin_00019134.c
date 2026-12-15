@@ -299,7 +299,45 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00019134", D_0005CE88);
 INCLUDE_RODATA("nonmatchings/music_plugin_00019134", D_0005CE98);
 
 
+#if FW_VERSION == 100
+struct Sub19E44 {
+    s32 w0, w4;
+    void *parent;
+};
+struct Obj19E44 {
+    s32 w0, w4;
+    Sub19E44 *sub;
+    s32 mC;
+};
+struct Obj1A128;
+extern "C" void func_0002A90C(void *);
+extern "C" s32 func_0001A128(Obj1A128 *, const char *);
+extern "C" s32 func_00019F0C(u8 *, s32);
+
+extern "C" s32 func_00019E44(Obj19E44 *self) {
+    static const char s_umd_audio[] = "/UMD_AUDIO";
+    static const char s_10f00[] = "/UMD_AUDIO/10F00";
+    static const char s_10f01[] = "/UMD_AUDIO/10F01";
+    static const char s_20p00[] = "/UMD_AUDIO/20P00";
+    static const char s_20p01[0x20] = "/UMD_AUDIO/20P01";
+    s32 r = func_0002C894(self);
+    if (r < 0) return r;
+    Sub19E44 *s = (Sub19E44 *)operator new(0xA0);
+    func_0002A90C(s);
+    if (__builtin_expect(s == 0, 1)) return (s32)0x8007000E;
+    self->sub = s;
+    func_0001A128((Obj1A128 *)s, (const char *)&self->mC);
+    s->parent = self;
+    func_00019F0C((u8 *)self, (s32)s_umd_audio);
+    func_00019F0C((u8 *)self, (s32)s_10f00);
+    func_00019F0C((u8 *)self, (s32)s_10f01);
+    func_00019F0C((u8 *)self, (s32)s_20p00);
+    func_00019F0C((u8 *)self, (s32)s_20p01);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_00019E44);
+#endif
 
 extern "C" char *func_0001B66C(void *, s32);
 extern "C" void _ZN14Class_0005CFA0D1Ev(void *);
