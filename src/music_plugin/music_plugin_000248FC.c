@@ -1,12 +1,58 @@
+/* cflags[100]: -O2 */
 /* cflags: -O2 -fno-reorder-blocks */
 /* lang: c++ */
 #include "common.h"
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_000248FC", func_000248FC);
+struct ErrorMapEntry {
+    s32 key;
+    s32 val;
+};
+extern const ErrorMapEntry D_0005D6C8[];
+extern const ErrorMapEntry D_0005D728[];
 
-INCLUDE_ASM("nonmatchings/music_plugin_000248FC", func_00024970);
+extern "C" s32 func_000248FC(s32 key) {
+    s32 res;
+    for (s32 i = 0; ; i++) {
+        if (key == D_0005D6C8[i].key) {
+            res = D_0005D6C8[i].val;
+            break;
+        }
+        if (D_0005D6C8[i].key == 0x8200) {
+            res = 0x960A;
+            break;
+        }
+    }
+    if (res != 0) {
+        s32 a, b;
+        if (func_00024250((s32)&a, (s32)&b) != 0) {
+            res = 0x960A;
+        }
+    }
+    return res;
+}
+
+extern "C" s32 func_00024970(s32 key) {
+    s32 res;
+    for (s32 i = 0; ; i++) {
+        if (key == D_0005D728[i].key) {
+            res = D_0005D728[i].val;
+            break;
+        }
+        if (D_0005D728[i].key == 0x8200) {
+            res = 0x96A7;
+            break;
+        }
+    }
+    if (res != 0) {
+        s32 a, b;
+        if (func_00024250((s32)&a, (s32)&b) != 0) {
+            res = 0x960A;
+        }
+    }
+    return res;
+}
 
 extern "C" s32 sce_paf_private_toupper(s32);
 
