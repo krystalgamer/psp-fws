@@ -2646,7 +2646,91 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00003450);
 INCLUDE_ASM("nonmatchings/loadcore", func_00003534);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 150
+#if FW_VERSION == 100
+extern const char D_00006D58[];
+extern const char D_00006D78[];
+
+s32 sceKernelCheckExecFile(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    s32 hasSce = 0;
+    s32 ret;
+
+    if (execInfo == NULL) {
+        Kprintf("loadelf.c:%s:Illegal parameter\n", "sceKernelCheckExecFile");
+        Kprintf(D_00006D58, D_00006D78, "sceKernelCheckExecFile", 0x52D);
+        sceKernelAssert(0, 0);
+        return 0x80020001;
+    }
+    if (func_0000326C(buf) != 0) {
+        hasSce = 1;
+        buf += 0x40;
+    }
+    if ((execInfo->modeAttribute & 2) == 0) {
+        ret = func_0000305C(buf, execInfo);
+        if (ret != 0) {
+            return ret;
+        }
+        if (execInfo->execSize != 0 && execInfo->isDecrypted == 0) {
+            goto done_elf;
+        }
+        if ((execInfo->execAttribute & 1) != 0) {
+            buf = (u8 *)execInfo->topAddr;
+            execInfo->isCompressed = 1;
+            execInfo->fileBase = buf;
+        }
+    }
+    {
+        Elf32_Ehdr *ehdr = (Elf32_Ehdr *)buf;
+        Elf32_Phdr *phdr = NULL;
+        if (ehdr->e_phoff != 0) {
+            phdr = (Elf32_Phdr *)(buf + ehdr->e_phoff);
+        }
+        u32 maxAddr = 0;
+
+        execInfo->topAddr = (void *)-1;
+        execInfo->modCodeSize = 0;
+        if ((((union { u16 h; u32 w; } *)&ehdr->e_ident[4])->h) == 0x101 && ehdr->e_machine == 8) {
+            s32 phnum;
+            s32 i;
+            if (ehdr->e_type == 2) {
+                execInfo->elfType = 3;
+            } else if (ehdr->e_type == 0xFFA0 || (u16)(ehdr->e_type + 0x80) < 2) {
+                execInfo->elfType = 1;
+            }
+            phnum = ehdr->e_phnum;
+            while (phnum > 0 && phdr->p_type != 1) {
+                phdr++;
+                phnum--;
+            }
+            if (phnum > 0 && phdr->p_type == 1) {
+                execInfo->isKernelMod = ((u32)~phdr->p_paddr) >> 31;
+                if (phdr->p_paddr == phdr->p_vaddr) {
+                    execInfo->moduleInfoOffset = 0;
+                } else {
+                    execInfo->moduleInfoOffset = phdr->p_paddr & 0x7FFFFFFF;
+                }
+            }
+            execInfo->topAddr = (void *)phdr->p_vaddr;
+            for (i = 0; i < phnum && phdr->p_type == 1; i++, phdr++) {
+                if (phdr->p_vaddr < (u32)execInfo->topAddr) {
+                    execInfo->topAddr = (void *)phdr->p_vaddr;
+                }
+                if (maxAddr < phdr->p_vaddr + phdr->p_memsz) {
+                    maxAddr = phdr->p_vaddr + phdr->p_memsz;
+                }
+            }
+            execInfo->modCodeSize = maxAddr - (u32)execInfo->topAddr;
+        }
+    }
+done_elf:
+    if ((execInfo->modeAttribute & 1) != 0 && execInfo->execSize == 0) {
+        return 0;
+    }
+    if (hasSce == 1) {
+        execInfo->execSize += 0x40;
+    }
+    return 0;
+}
+#elif FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelCheckExecFile);
 #endif
 
