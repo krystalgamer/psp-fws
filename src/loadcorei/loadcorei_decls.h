@@ -399,7 +399,7 @@ void func_000006AC(u32 addr, u32 value, s32 arg2);
 s32 func_000006AC(u32 addr, u32 value, s32 arg2);
 #endif
 s32 func_000008D0(s32 arg0, s32 arg1, s32 arg2);
-void func_00000AAC(SceResidentLibrary *a, SceResidentLibrary *b);
+s32 func_00000AAC(SceResidentLibrary *a, SceResidentLibrary *b);
 s32 func_00000ACC(SceResidentLibrary *a, SceResidentLibrary *b);
 s32 func_00000ADC(SceResidentLibrary *lib, SceStubLibrary *stub);
 s32 func_00000AEC(SceResidentLibrary *lib, SceStubLibrary *stub);
