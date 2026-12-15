@@ -597,7 +597,77 @@ void func_0000604C(void) {
     }
 }
 
+#if FW_VERSION == 100
+struct Alloc6080 { ~Alloc6080() {} };
+extern "C" void _ZN3vsh12BusyIcon_IncEv();
+struct O0D820;
+extern "C" void func_0000D820(O0D820 *, f32);
+extern "C" void func_0000B950(void *, s32);
+extern "C" void func_000051E0();
+extern "C" void _ZN12Str_000069E4D1Ev(void *);
+extern "C" void _ZN4VStr6AssignEPKc(void *, const char *);
+extern "C" void _ZN4VStraSERKS_(void *, const void *);
+extern "C" void *_ZN4VStr6AppendEPKci(void *, const char *, s32);
+extern "C" char D_000496D8[];
+extern "C" const char D_000619EC[];
+extern "C" const char D_00061A0C[];
+extern "C" const char D_00061A1C[];
+
+struct VStr6080 {
+    char *buf;
+    s32 len;
+    VStr6080() : buf((char *)&PRX_ZERO), len(0) {}
+    VStr6080(const char *s, const Alloc6080 & = Alloc6080()) : buf((char *)&PRX_ZERO), len(0) {
+        _ZN4VStr6AssignEPKc(this, s);
+    }
+    VStr6080(const VStr6080 &o) : buf((char *)&PRX_ZERO), len(0) {
+        _ZN4VStraSERKS_(this, &o);
+    }
+    ~VStr6080() {
+        _ZN12Str_000069E4D1Ev(this);
+    }
+    VStr6080 &append(const char *b, s32 n) {
+        return *(VStr6080 *)_ZN4VStr6AppendEPKci(this, b, n);
+    }
+    VStr6080 operator+(const char *b) const {
+        VStr6080 r(*this);
+        return r.append(b, sce_paf_private_strlen((s32)b));
+    }
+};
+extern "C" VStr6080 func_00019250(void *, s32);
+
+struct Obj6080 { s32 w0; s32 m4; };
+struct Glob6080 {
+    u8 pad0[0x24];
+    void *m24;
+    s32 m28;
+    s32 m2C;
+};
+
+extern "C" void func_00006080(s32 a0) {
+    Obj6080 *self = (Obj6080 *)a0;
+    _ZN3vsh12BusyIcon_IncEv();
+    s32 w = scePaf_BB3CBD19(self->m4, (s32)D_000619EC, -1);
+    func_00000C38(w, 8, 0);
+    Glob6080 *g = (Glob6080 *)D_000663E8;
+    if (g == 0) return;
+    func_0000D820((O0D820 *)g, 0.5f);
+    s32 idx = g->m2C;
+    if (idx < 0) return;
+    void *p = g->m24;
+    if (p == 0) return;
+    VStr6080 path(D_00061A0C);
+    {
+        VStr6080 name = func_00019250(p, idx);
+        path.append(name.buf, name.len);
+    }
+    sce_paf_private_strcpy(D_000496D8, path.buf);
+    func_0000B950(g, (s32)(VStr6080(D_000496D8) + D_00061A1C).buf);
+    Job_Start(0, (M2C_UNK *)func_000051E0, (M2C_UNK *)D_000496D8, -1, -1, (M2C_UNK *)&func_000064B0);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006080);
+#endif
 #endif
 
 #if FW_VERSION == 103
