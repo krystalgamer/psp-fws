@@ -1782,7 +1782,60 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00008C74);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+struct Obj84A0 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual s32 v9(); virtual void v10();
+    u8 pad4[0xC];
+    bool m10;
+    paf::PhWidget *m14;
+    bool m18;
+    u8 pad19[7];
+    s32 m20;
+};
+struct PageItemEFE4;
+extern "C" PageItemEFE4 *func_0000EFE4(PageItemEFE4 *);
+
+extern "C" void func_000084A0(s32 a0) {
+    Obj84A0 *self = (Obj84A0 *)a0;
+    if (self->m20 == 0) {
+        self->m20 = 2;
+        if (self->m14 != 0) {
+            self->m14->KillTimerCB(0x3000007);
+        }
+    }
+    s32 st = ++self->m20;
+    if (st >= 3) {
+        if (self->m10 != 0 && self->v9() != 0) {
+            self->v3();
+            Obj84A0 *next = 0;
+            if (self->m18 != 0 && func_0000EF10(self) == 0) {
+                next = (Obj84A0 *)func_0000EFE4((PageItemEFE4 *)self);
+            }
+            self->m10 = 0;
+            self->m14 = 0;
+            if (next != 0 && func_0000EF10(next) == 0) {
+                next->v10();
+                next->v6();
+            }
+        }
+        self->m20 = 1;
+    } else if (st == 2) {
+        if (self->m10 == 0) {
+            self->v2();
+            self->m10 = 1;
+            self->v8();
+        }
+        if (self->m18 != 0 && func_0000EF10(self) == 0) {
+            self->v10();
+            self->v6();
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000084A0);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 280
