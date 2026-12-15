@@ -517,7 +517,24 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000B560);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000B860);
 
+#if FW_VERSION == 100
+extern u8 D_0001A130[];
+extern u8 D_0001A240[];
+extern u8 D_0001A3D8[];
+extern u8 D_0001A5F8[];
+extern "C" void func_000184DC(Unk_D_0003089C *m) {
+    if (!m->unk11E) {
+        *(bool *)&m->unk11E = true;
+        func_000174C0(m, 1, ((XmBar16208 *)m->xmbar)->GetItemCount(1), D_0001A130);
+        func_000174C0(m, 2, ((XmBar16208 *)m->xmbar)->GetItemCount(2), D_0001A240);
+        func_000174C0(m, 3, ((XmBar16208 *)m->xmbar)->GetItemCount(3), D_0001A3D8);
+        func_000174C0(m, 4, ((XmBar16208 *)m->xmbar)->GetItemCount(4), D_0001A5F8);
+    }
+    func_0000C4DC(m);
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_000184DC);
+#endif
 
 #if FW_VERSION == 100
 void func_0000BCA8(Unk_D_0003089C *m) {
