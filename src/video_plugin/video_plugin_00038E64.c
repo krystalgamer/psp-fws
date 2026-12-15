@@ -430,7 +430,89 @@ extern "C" s32 func_0003A518(Obj3A518 *self, s32 a1, s32 a2, s32 a3, s32 a4, s32
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003A518);
 #endif
 
+#if FW_VERSION == 100
+struct Sub3A6B4 {
+    virtual void v0();
+    virtual void v1();
+    virtual s32 v8();       /* +0x8 (2) */
+    virtual void vC(s32);   /* +0xC (3) */
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8_(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual s32 v30(s32, s32 *); /* +0x30 (12) */
+    virtual void v13();
+    virtual s32 v38();      /* +0x38 (14) */
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
+    virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();
+    virtual s32 v5C();      /* +0x5C (23) */
+    virtual void v60();     /* +0x60 (24) */
+};
+struct Msg3A6B4 { s32 m0, m4, m8, mC; };
+struct Obj3A6B4 {
+    u8 pad0[0x68];
+    u8 m68[0x2C];
+    Sub3A6B4 *m94;
+    u8 pad98[0xC];
+    s32 mA4;
+    s32 mA8;
+    s32 mAC;
+    s32 mB0;
+    s32 mB4;
+    s32 mB8;
+    s32 mBC;
+    s32 mC0;
+    s32 mC4;
+    bool mC8;
+    u8 padC9[3];
+    u8 mCC[0x10];
+    u8 padDC[0x788 - 0xDC];
+    s32 m788;
+    s32 m78C;
+    s32 m790;
+};
+
+extern "C" s32 func_0003A6B4(Obj3A6B4 *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, bool a9) {
+    s32 err = 0;
+    s32 tmp10;
+    self->m94->v5C();
+    func_00021BC0((s32)self->m94, self->m790);
+    if (a1 != 0) {
+        if (self->m94->v8() < a1) {
+            err = 1;
+        } else {
+            self->m94->vC(a1);
+            if (a2 == 0 || self->m94->v38() < a2 || self->m94->v30(a2, &tmp10) != 0) {
+                err = 1;
+            }
+        }
+    } else {
+        err = 1;
+    }
+    func_00021BC0((s32)self->m94, self->m788);
+    self->m94->v60();
+    if (err != 0) return err;
+    ((void (*)(void *))func_0002C600)(&self->mCC);
+    self->mA4 = a1;
+    self->mC4++;
+    self->mA8 = tmp10;
+    self->mAC = ((s32 (*)(Sub3A6B4 *, s32, s32))func_00023890)(self->m94, a3, a4);
+    self->mB4 = ((s32 (*)(Sub3A6B4 *, s32, s32))func_00023890)(self->m94, a5, a6);
+    self->mBC = ((s32 (*)(Sub3A6B4 *, s32, s32))func_00023890)(self->m94, a7, a8);
+    self->mB0 = a3 & 0xF;
+    self->mB8 = a6 & 0xF;
+    self->mC0 = a8 & 0xF;
+    self->mC8 = a9;
+    Msg3A6B4 msg;
+    msg.m0 = 1;
+    msg.m4 = self->mC4;
+    msg.m8 = 0;
+    msg.mC = 0;
+    ((void (*)(void *))func_0002C61C)(&self->mCC);
+    func_0002B164(&self->m68, &msg);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003A6B4);
+#endif
 
 s32 func_0003A8C4(s32 arg0) {
     s32 temp_s0;
