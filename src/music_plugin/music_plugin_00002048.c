@@ -455,7 +455,18 @@ extern "C" void func_000046B8(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000046F8);
+namespace paf { class PhScene { public: static const char *WidgetType(); }; }
+extern "C" s32 D_00061E44;
+extern "C" void func_00004B6C(paf::PhWidget *, paf::PhEvent *, void *);
+extern "C" void func_00004C00(paf::PhWidget *, paf::PhEvent *, void *);
+
+extern "C" void func_000046F8(paf::PhWidget *w, paf::PhEvent *ev, void *arg2) {
+    ((s32 (*)(paf::PhWidget *, s32, float)) (*(void ***) w)[0x54 / 4])(w, 1, 0.0f);
+    w->KillTimerCB(0x1000003);
+    w->SetCallBack(0x80004, func_00004B6C, arg2);
+    w->SetCallBack(0x10001, func_00004C00, arg2);
+    D_00061E44 = w->vIsInherit(paf::PhScene::WidgetType()) ? (s32) w : 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000047AC);
 
