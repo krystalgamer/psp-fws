@@ -510,7 +510,202 @@ s32 func_00000EDC(s32 lun, u8 *cdb) {
 INCLUDE_ASM("nonmatchings/usbstor", func_00000EDC);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+typedef struct {
+    u8 pad0[2];
+    u8 unk2;
+    u8 pad3;
+    u8 pad4[8];
+    s32 (*start)(void);
+    s32 (*stop)(void);
+} UsbStorStartHandler;
+
+typedef struct {
+    void *ep;           /* 0x00 */
+    u8 *data;           /* 0x04 */
+    s32 size;           /* 0x08 */
+    s32 unkC;           /* 0x0C */
+    void *func;         /* 0x10 */
+    s32 recvsize;       /* 0x14 */
+    s32 retcode;        /* 0x18 */
+    void *arg;          /* 0x1C */
+    void *link;         /* 0x20 */
+    s32 unk24;          /* 0x24 */
+} UsbStorInitReq;
+
+typedef struct { u8 data[0x1F]; } UsbStorCbw;
+typedef struct { u8 data[0xD]; } UsbStorCsw;
+
+typedef struct {
+    u32 flags;          /* 0x00 */
+    u32 errFlags;       /* 0x04 */
+    s32 unk08;          /* 0x08 */
+    UsbStorStartHandler *luns[8]; /* 0x0C */
+    s32 nluns;          /* 0x2C */
+    s32 unk30[8];       /* 0x30 */
+    u8 pad50[8];
+    SceUID fpl;         /* 0x58 */
+    SceUID thid;        /* 0x5C */
+    SceUID evf;         /* 0x60 */
+    u8 pad64[0xC];
+    u8 *unk70;          /* 0x70 */
+    u8 *unk74;          /* 0x74 */
+    u8 *unk78;          /* 0x78 */
+    u8 *unk7C;          /* 0x7C */
+    u8 *unk80;          /* 0x80 */
+    UsbStorInitReq req0;/* 0x84 */
+    UsbStorInitReq req1;/* 0xAC */
+    UsbStorInitReq req2;/* 0xD4 */
+    UsbStorInitReq req4;/* 0xFC */
+    UsbStorInitReq req3;/* 0x124 */
+    UsbStorCbw *cbw;    /* 0x14C */
+    UsbStorCsw *csw;    /* 0x150 */
+} UsbStorInitCtx;
+
+typedef struct {
+    u8 pad0[0x10];
+    void *hiDev;        /* 0x10 */
+    void *hiConf;       /* 0x14 */
+    void *fsDev;        /* 0x18 */
+    void *fsConf;       /* 0x1C */
+} UsbStorDriverDesc;
+
+struct UsbDescSet;
+extern u8 D_00002978[];
+void *func_00001E5C(s32 speed, u8 *devDesc, struct UsbDescSet *set, u8 *buf);
+s32 func_00001BD8(void);
+void func_00001BEC(void *req);
+void func_00001C50(void *req);
+void func_00001CB4(void *req);
+void func_00001D18(void *req);
+SceUID sceKernelCreateFpl(const char *, s32, u32, u32, s32, void *);
+s32 sceKernelTryAllocateFpl(SceUID, void **);
+s32 sceKernelDeleteFpl(SceUID);
+SceUID sceKernelCreateEventFlag(const char *, u32, u32, void *);
+s32 sceKernelDeleteEventFlag(SceUID);
+SceUID sceKernelCreateThread(const char *, void *, s32, s32, u32, void *);
+s32 sceKernelStartThread(SceUID, s32, void *);
+s32 sceKernelDeleteThread(SceUID);
+s32 sceIdStorageIsFormatted(void);
+s32 sceIdStorageLookup(u16, u32, void *, u32);
+
+static inline void usbstor_init_req(UsbStorInitReq *req, void *ep, void *data, s32 size, s32 unkC, void *func)
+{
+    req->ep = ep;
+    req->data = data;
+    req->size = size;
+    req->unkC = unkC;
+    req->func = func;
+    req->arg = NULL;
+    req->link = NULL;
+    req->recvsize = 0;
+    req->retcode = 0;
+}
+
+s32 func_00000FE0(void)
+{
+    void *buf;
+    u8 *p;
+    s32 i;
+    s32 j;
+
+    ((UsbStorInitCtx *)&D_000029F0)->unk08 = 1;
+    for (i = 0; i < 8; i++) {
+        ((UsbStorInitCtx *)&D_000029F0)->unk30[i] = -1;
+    }
+    ((UsbStorInitCtx *)&D_000029F0)->fpl = sceKernelCreateFpl("SceUsbstor", 1, 0, 0x910, 1, NULL);
+    if (((UsbStorInitCtx *)&D_000029F0)->fpl < 0) {
+        Kprintf("%serror - cannot create fpl\n", &D_00002724);
+        return 0x8024310A;
+    }
+    if (sceKernelTryAllocateFpl(((UsbStorInitCtx *)&D_000029F0)->fpl, &buf) < 0) {
+        Kprintf("%serror - cannot allocate memory\n", &D_00002724);
+        return 0x8024310A;
+    }
+    ((UsbStorDriverDesc *)&D_000029A8)->hiDev = buf;
+    ((UsbStorDriverDesc *)&D_000029A8)->hiConf = (u8 *)buf + 0x14;
+    buf = (u8 *)buf + 0x24;
+    buf = func_00001E5C(2, ((UsbStorDriverDesc *)&D_000029A8)->hiDev, ((UsbStorDriverDesc *)&D_000029A8)->hiConf, buf);
+    ((UsbStorDriverDesc *)&D_000029A8)->fsDev = buf;
+    ((UsbStorDriverDesc *)&D_000029A8)->fsConf = (u8 *)buf + 0x14;
+    buf = (u8 *)buf + 0x24;
+    buf = func_00001E5C(1, ((UsbStorDriverDesc *)&D_000029A8)->fsDev, ((UsbStorDriverDesc *)&D_000029A8)->fsConf, buf);
+
+    p = (u8 *)((((u32)buf - 1) | 0x3F) + 1);
+    ((UsbStorInitCtx *)&D_000029F0)->cbw = (UsbStorCbw *)p;
+    ((UsbStorInitCtx *)&D_000029F0)->csw = (UsbStorCsw *)(p + 0x40);
+    ((UsbStorInitCtx *)&D_000029F0)->unk70 = p + 0x80;
+    ((UsbStorInitCtx *)&D_000029F0)->unk74 = p + 0xC0;
+    ((UsbStorInitCtx *)&D_000029F0)->unk78 = p + 0x2C0;
+    ((UsbStorInitCtx *)&D_000029F0)->unk7C = p + 0x4C0;
+    buf = p + 0x6C0;
+    memset(((UsbStorInitCtx *)&D_000029F0)->unk78, 0, 0x200);
+    ((UsbStorInitCtx *)&D_000029F0)->unk80 = buf;
+    buf = (u8 *)buf + 0xC0;
+    memset(((UsbStorInitCtx *)&D_000029F0)->unk80, 0, 0xC0);
+
+    ((UsbStorInitCtx *)&D_000029F0)->evf = sceKernelCreateEventFlag("SceUsbstor", 0x201, 0, NULL);
+    if (((UsbStorInitCtx *)&D_000029F0)->evf < 0) {
+        Kprintf("%serror - cannot create event flag\n", &D_00002724);
+        goto err_fpl;
+    }
+    ((UsbStorInitCtx *)&D_000029F0)->thid = sceKernelCreateThread("SceUsbstor", func_00001BD8, 0x28, 0x1000, 0x200001, NULL);
+    if (((UsbStorInitCtx *)&D_000029F0)->thid < 0) {
+        Kprintf("%serror - cannot create thread\n", &D_00002724);
+        goto err_evf;
+    }
+
+    usbstor_init_req(&((UsbStorInitCtx *)&D_000029F0)->req0, &D_00002978[0], ((UsbStorInitCtx *)&D_000029F0)->unk70, 1, 1, func_00001A40);
+    usbstor_init_req(&((UsbStorInitCtx *)&D_000029F0)->req1, &D_00002978[0xC], ((UsbStorInitCtx *)&D_000029F0)->unk74, 0, 0, func_00001D18);
+    usbstor_init_req(&((UsbStorInitCtx *)&D_000029F0)->req2, &D_00002978[0x18], NULL, 0, 0, func_00001CB4);
+    usbstor_init_req(&((UsbStorInitCtx *)&D_000029F0)->req3, &D_00002978[0xC], ((UsbStorInitCtx *)&D_000029F0)->csw, 0xD, 0, func_00001C50);
+    usbstor_init_req(&((UsbStorInitCtx *)&D_000029F0)->req4, &D_00002978[0x18], ((UsbStorInitCtx *)&D_000029F0)->cbw, 0x1F, 0, func_00001BEC);
+
+    if (sceIdStorageIsFormatted()) {
+        if (sceIdStorageLookup(0x43, 0, ((UsbStorInitCtx *)&D_000029F0)->unk80, 0xC0) == 0) {
+            u8 *id = ((UsbStorInitCtx *)&D_000029F0)->unk80;
+            if (id[0] != 'U' || id[1] != 's' || id[2] != 't' || id[3] != 'r') {
+                Kprintf("%snot found string data in ID storage\n", &D_00002724);
+            }
+        } else {
+            Kprintf("%scannot lookup ID storage data\n", &D_00002724);
+        }
+    } else {
+        Kprintf("%sID Storage is not formatted\n", &D_00002724);
+    }
+
+    for (i = 0; i < ((UsbStorInitCtx *)&D_000029F0)->nluns; i++) {
+        if (((UsbStorInitCtx *)&D_000029F0)->luns[i]->start != NULL) {
+            ((UsbStorInitCtx *)&D_000029F0)->luns[i]->unk2 = 0;
+            if (((UsbStorInitCtx *)&D_000029F0)->luns[i]->start() < 0) {
+                Kprintf("%serror - cannot start handler#%d\n", &D_00002724, i + 1);
+                for (j = 0; j < i - 1; j++) {
+                    if (((UsbStorInitCtx *)&D_000029F0)->luns[j]->stop != NULL) {
+                        ((UsbStorInitCtx *)&D_000029F0)->luns[i]->stop();
+                    }
+                }
+                goto err_thid;
+            }
+        }
+    }
+
+    if (sceKernelStartThread(((UsbStorInitCtx *)&D_000029F0)->thid, 0, NULL) < 0) {
+        Kprintf("%serror - cannot start thread\n", &D_00002724);
+        goto err_thid;
+    }
+    ((UsbStorInitCtx *)&D_000029F0)->errFlags |= 0x1000;
+    return 0;
+
+err_thid:
+    sceKernelDeleteThread(((UsbStorInitCtx *)&D_000029F0)->thid);
+err_evf:
+    sceKernelDeleteEventFlag(((UsbStorInitCtx *)&D_000029F0)->evf);
+err_fpl:
+    sceKernelDeleteFpl(((UsbStorInitCtx *)&D_000029F0)->fpl);
+    Kprintf("%serror - cannot start USB Mass Storage Driver\n", &D_00002724);
+    return 0x80243101;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/usbstor", func_00000FE0);
 #endif
 
@@ -524,6 +719,7 @@ INCLUDE_ASM("nonmatchings/usbstor", func_00001004);
 INCLUDE_ASM("nonmatchings/usbstor", func_000010E4);
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/usbstor", D_00002868);
 
 INCLUDE_RODATA("nonmatchings/usbstor", D_00002890);
@@ -553,6 +749,7 @@ INCLUDE_RODATA("nonmatchings/usbstor", D_0000296C);
 #endif
 
 INCLUDE_RODATA("nonmatchings/usbstor", D_00002990);
+#endif
 
 #if FW_VERSION == 100
 typedef struct {
@@ -1032,7 +1229,7 @@ typedef struct { UsbEp16 ep[3]; } UsbEndpDesc48b;
 typedef struct { u32 w[3]; UsbEndpDesc48b *ptr; u32 w2[8]; } UsbEndpDesc48;
 typedef struct { UsbEndpDesc48 *ptr; u32 w[2]; } UsbInterfDesc12;
 typedef struct { u32 w[3]; UsbInterfDesc12 *ptr; u32 w2[2]; } UsbConfDesc24;
-typedef struct {
+typedef struct UsbDescSet {
     UsbConfDesc24 *conf;
     UsbInterfDesc12 *interf;
     UsbEndpDesc48 *endp;
