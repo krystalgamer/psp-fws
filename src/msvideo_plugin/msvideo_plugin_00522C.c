@@ -4082,7 +4082,55 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000DAF4);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+namespace paf { class Image { public: ~Image(); }; }
+struct ArgB7C4 {
+    s32 idx;
+    u8 pad4[0x14];
+    paf::Image *img18;
+};
+struct WidgetB7C4 : public paf::PhWidget {
+    void SetStyleInt(s32 a, s32 b, s32 c) {
+        ((s32 (*)(paf::PhWidget *, s32, s32, s32))(*(void ***)this)[0x1F])(this, a, b, c);
+    }
+};
+struct G663E8_B7C4 {
+    s32 m0;
+    s32 m4;
+    u8 pad8[0x20];
+    paf::PhWidget *m28;
+    u8 pad2C[0x150];
+    paf::SurfaceRCPtr<paf::Surface> tex17C;
+    paf::SurfaceRCPtr<paf::Surface> tex180;
+    u8 pad184[0x10];
+    paf::SurfaceRCPtr<paf::Surface> tex194;
+};
+extern "C" paf::SurfaceRCPtr<paf::Surface> func_0001A384(s32, paf::Image *);
+
+extern "C" void func_0000B7C4(void *a0, ArgB7C4 *arg1, s32 a2, s32 a3) {
+    G663E8_B7C4 *g = (G663E8_B7C4 *)D_000663E8;
+    if (g != 0 && arg1 != 0) {
+        paf::PhWidget *w = g->m28;
+        if (w == 0) return;
+        s32 idx = arg1->idx;
+        if (a3 == 0 && arg1->img18 != 0) {
+            paf::SurfaceRCPtr<paf::Surface> tex = func_0001A384(g->m4, arg1->img18);
+            w->SetTexture(tex, idx << 16);
+        } else {
+            w->SetTexture(((G663E8_B7C4 *)D_000663E8)->tex194, idx << 16);
+        }
+        ((WidgetB7C4 *)w)->SetStyleInt((idx << 16) | 7, 0x19, 3);
+        w->SetTexture(((G663E8_B7C4 *)D_000663E8)->tex17C, (idx << 16) | 7);
+        ((WidgetB7C4 *)w)->SetStyleInt((idx << 16) | 0xE, 0x19, 3);
+        w->SetTexture(((G663E8_B7C4 *)D_000663E8)->tex180, (idx << 16) | 0xE);
+        if (arg1->img18 != 0) {
+            delete arg1->img18;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B7C4);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
