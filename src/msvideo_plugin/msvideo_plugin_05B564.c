@@ -6590,7 +6590,68 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005CC0C);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005CCA4);
 
+#if FW_VERSION == 100
+struct TableNode5CD48 {
+    u32 count;
+    u32 cap;
+    u32 cols;
+    TableNode5CD48 *next;
+    u32 *data;
+};
+struct O5D490;
+extern "C" s32 func_0005D490(O5D490 *, s32, s32);
+extern "C" s32 func_0005CD48(s32 a0, s32 a1, s32 a2, s32 a3) {
+    TableNode5CD48 **self = (TableNode5CD48 **)a0;
+    u32 nvals = (u32)a1;
+    u32 *vals = (u32 *)a2;
+    u32 cap = (u32)a3;
+    TableNode5CD48 *orig = *self;
+    TableNode5CD48 *node = orig;
+    if (node == NULL) {
+        node = (TableNode5CD48 *)func_00041908(0x18);
+        *self = node;
+        if (node == NULL) {
+            return 1;
+        }
+    } else if (node->cols < nvals) {
+        return 0x5001;
+    }
+    if (node->data == NULL) {
+        if (func_0005D490((O5D490 *)node, cap, nvals) != 0) {
+            if (orig == NULL) {
+                func_00041C08(node);
+            }
+            *self = NULL;
+            return 1;
+        }
+    }
+    while (node->next != NULL) {
+        node = node->next;
+    }
+    if (node->cap == node->count) {
+        node->next = (TableNode5CD48 *)func_00041908(0x18);
+        if (node->next == NULL) {
+            return 1;
+        }
+        if (func_0005D490((O5D490 *)node->next, cap, node->cols) != 0) {
+            func_00041C08(node->next);
+            node->next = NULL;
+            return 1;
+        }
+        node = node->next;
+    }
+    for (u32 i = 0; i < nvals; i++) {
+        node->data[node->count * node->cols + i] = vals[i];
+    }
+    for (u32 i = nvals; i < node->cols; i++) {
+        node->data[node->count * node->cols + i] = 0;
+    }
+    node->count++;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005CD48);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005CF38);
 
