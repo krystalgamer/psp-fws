@@ -1640,7 +1640,35 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004C3B4);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct P108_3DE90 { u8 pad0[0x38]; u32 w38; };
+struct S_3DE90 { u8 pad0[0x108]; P108_3DE90 *p108; };
+extern "C" s32 func_0004BC84(void *, u32, s32);
+extern "C" s32 func_0004C3B4(void *, u32, s32 *, s32);
+extern "C" s32 func_0003DE90(S_3DE90 *self, u32 a1, s32 *a2, s32 a3, s32 a4, s32 a5) {
+    if (self->p108 == 0) {
+        return 7;
+    }
+    if (a1 < self->p108->w38) {
+        return 0x2005;
+    }
+    s32 r = func_0004BC84(self, a1, a5);
+    if (r != 0) {
+        return r;
+    }
+    r = func_0004C3B4(self, a1, a2, a4);
+    if (r != 0) {
+        return r;
+    }
+    r = func_0004CB20((s32) self, *a2, a3);
+    if (r == 0x100D) {
+        return 0x2003;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003DE90);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003DF58);
 #endif
@@ -2009,7 +2037,48 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004D8B4);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct P108_3EF80 {
+    u32 w0;
+    u8 pad4[0x30];
+    u32 w34;
+    u32 w38;
+    u32 w3C;
+};
+struct S_3EF80 {
+    u8 pad0[0xA0];
+    u32 wA0;
+    u8 padA4[0x108 - 0xA4];
+    P108_3EF80 *p108;
+};
+extern "C" s32 func_0003EF80(S_3EF80 *self, u32 a1) {
+    if (self->p108 == 0) {
+        return 7;
+    }
+    if (a1 < self->p108->w0 || a1 >= self->p108->w0 + self->wA0) {
+        return 0x1012;
+    }
+    u32 a, b, c, d;
+    s32 r = ((s32 (*)(void *, u32, u32 *, u32 *)) func_0004C088)(self, a1, &a, &b);
+    if (r != 0) {
+        return r;
+    }
+    a += b;
+    r = func_0004B068(self, a1, &c, &d);
+    if (r != 0) {
+        return r;
+    }
+    if (a1 < self->p108->w34 - 1) {
+        return 0x2009;
+    }
+    self->p108->w34 = a1 + 1;
+    self->p108->w38 = a;
+    self->p108->w3C = c + 1;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003EF80);
+#endif
 
 s32 func_0003F05C(s32 a0, s32 a1) { if (*(s32*)(a0 + 0x108) == 0) return 7; func_0004B860(a0 + 0x24, 0, 0, a1); return 0; }
 #if FW_VERSION == 100

@@ -706,7 +706,59 @@ s32 func_00007BC8(s32 *arg0) {
     return var_s0;
 }
 
+#if FW_VERSION == 100
+struct W4_7C28 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
+    virtual s32 vB0(void *, s32);
+};
+struct Arg1_7C28 {
+    s32 w0;
+    W4_7C28 *w4;
+    s32 w8;
+};
+extern "C" void _ZN3vsh12BusyIcon_DecEv(void);
+extern "C" void _ZN3vsh20FormatFileSizeStringEPwij(u16 *, s32, u32);
+extern "C" void _ZN12Str_000012C0D1Ev(void *);
+extern "C" void func_00017DDC(s32, s32);
+extern void *D_00061F94;
+extern "C" char PRX_ZERO;
+struct Alloc_7C28 { ~Alloc_7C28() {} };
+struct Str_7C28 {
+    char *p;
+    s32 len;
+    Str_7C28(void *s, const Alloc_7C28 & = Alloc_7C28()) : p(&PRX_ZERO), len(0) { func_000012F0((s32) this, (s32) s); }
+    ~Str_7C28() { _ZN12Str_000012C0D1Ev(this); }
+};
+extern "C" void func_00007C28(s32 a0, Arg1_7C28 *a1, s32 a2, s32 a3) {
+    _ZN3vsh12BusyIcon_DecEv();
+    if (a0 == 0) {
+        D_00061DE4 = 0;
+        if (a3 >= 0) {
+            u16 buf[10];
+            _ZN3vsh20FormatFileSizeStringEPwij(buf, 10, (u32) a3);
+            Str_7C28 s(buf);
+            a1->w4->vB0(&s, a1->w8);
+        } else if (a1->w8 != 0) {
+            Str_7C28 s((void *) D_00061F94);
+            a1->w4->vB0(&s, a1->w8);
+        }
+    }
+    func_00017DDC(D_00061E34, a1->w0);
+    operator delete(a1);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007C28);
+#endif
 
 extern "C" void func_00007D04(void) {
     if (D_00061DE4 != 0) {

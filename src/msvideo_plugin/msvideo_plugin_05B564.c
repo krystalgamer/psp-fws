@@ -6228,7 +6228,37 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0006ED30);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+struct Node_5CB34 {
+    u32 w0;
+    u32 w4;
+    u32 w8;
+    Node_5CB34 *next;
+    u32 *arr;
+};
+extern "C" s32 func_0005CB34(void *a0, u32 a1, u32 a2, u32 a3, u32 *out) {
+    *out = 0;
+    u32 idx = a1;
+    Node_5CB34 *node = (Node_5CB34 *) func_0005D0EC((s32 *) a0, &idx);
+    if (node == 0) {
+        return 0x5001;
+    }
+    for (u32 i = a1; i <= a2; i++) {
+        if (node->w0 == idx) {
+            node = node->next;
+            idx = 0;
+            if (node == 0) {
+                return 0x5001;
+            }
+        }
+        *out += node->arr[node->w8 * idx + a3];
+        idx++;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005CB34);
+#endif
 
 #if FW_VERSION == 100
 struct Blk5CC0C {

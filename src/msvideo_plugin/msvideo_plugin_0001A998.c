@@ -13,9 +13,98 @@ void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001A998);
 
+#if FW_VERSION == 100
+struct Spin_1AB14 { u8 pad0[0x344]; u32 w344; };
+struct W14_1AB14 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
+    virtual void vB0(); virtual void vB4(); virtual void vB8();
+    virtual s32 vBC(s32);
+};
+struct S_1AB14 {
+    u8 pad0[0x14];
+    W14_1AB14 *w14;
+    u8 pad18[8];
+    void *w20;
+    u8 pad24[0x10];
+    Spin_1AB14 *w34;
+    Spin_1AB14 *w38;
+    Spin_1AB14 *w3C;
+    u8 pad40[0x34];
+    s32 w74;
+};
+extern "C" void func_0001B278(void);
+extern "C" void func_00019FCC(void *);
+extern "C" void func_0001A078(void *);
+void func_0001AB14(s32 self_i, s32 a1, void *a2, M2C_UNK a3) {
+    S_1AB14 *self = (S_1AB14 *) self_i;
+    if (self->w20 == 0) {
+        return;
+    }
+    if (self->w34 != 0 && self->w38 != 0 && self->w3C != 0) {
+        u32 t = self->w3C->w344 + (self->w38->w344 + self->w34->w344 * 60) * 60;
+        if (t > 0xBA69) {
+            t = 0xBA69;
+        }
+        ((s32 (*)(void *, u32, s32)) func_000055AC)(self->w20, t * 90000, (s32) func_0001B278);
+        self->w74 = -1;
+    }
+    func_00019FCC(self);
+    func_0001A078(self);
+    if (self->w14 != 0) {
+        self->w14->vBC(1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001AB14);
+#endif
 
+#if FW_VERSION == 100
+struct W_1AC04 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual s32 v18(); virtual void v1C();
+    virtual void v20(); virtual s32 v24(); virtual s32 v28();
+    u8 pad4[0xC];
+    u8 b10;
+    u8 pad11[3];
+    s32 w14;
+    u8 b18;
+};
+extern "C" s32 func_0000EF10(W_1AC04 *);
+extern "C" W_1AC04 *func_0000EFE4(W_1AC04 *);
+void func_0001AC04(s32 self_i, s32 a1, M2C_UNK a2, M2C_UNK a3) {
+    W_1AC04 *self = (W_1AC04 *) self_i;
+    if (self->b10 != 0) {
+        if (self->v24() != 0) {
+            W_1AC04 *other = 0;
+            self->vC();
+            if (self->b18 != 0) {
+                if (func_0000EF10(self) == 0) {
+                    other = func_0000EFE4(self);
+                }
+            }
+            self->b10 = 0;
+            self->w14 = 0;
+            if (other != 0 && func_0000EF10(other) == 0) {
+                other->v28();
+                other->v18();
+            }
+        }
+    }
+    func_000004F8();
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001AC04);
+#endif
 
 extern char D_00063988[];
 
@@ -201,7 +290,31 @@ extern "C" void func_0001B1F4(s32 x, s32 a1) {
     }
 }
 
+#if FW_VERSION == 100
+void func_0001B278(void) {
+    W_1AC04 *self = (W_1AC04 *) D_0007E584;
+    if (self != 0 && self->b10 != 0) {
+        if (self->v24() != 0) {
+            W_1AC04 *other = 0;
+            self->vC();
+            if (self->b18 != 0) {
+                if (func_0000EF10(self) == 0) {
+                    other = func_0000EFE4(self);
+                }
+            }
+            self->b10 = 0;
+            self->w14 = 0;
+            if (other != 0 && func_0000EF10(other) == 0) {
+                other->v28();
+                other->v18();
+            }
+        }
+    }
+    func_000004F8();
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001B278);
+#endif
 
 void func_0001B35C(void *arg0, s32 arg1, void *arg2) {
     void *temp_a0;
@@ -327,7 +440,48 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001B674);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001B730);
 
+#if FW_VERSION == 100
+struct W_1B830 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual s32 v18(); virtual void v1C();
+    virtual void v20(); virtual s32 v24(); virtual s32 v28();
+    u8 pad4[0xC];
+    u8 b10;
+    u8 pad11[3];
+    s32 w14;
+    u8 b18;
+    u8 pad19[0xB];
+    u8 b24;
+    u8 pad25[3];
+    s32 w28;
+};
+void func_0001B830(s32 self_i, s32 a1, M2C_UNK a2, M2C_UNK a3) {
+    W_1B830 *self = (W_1B830 *) self_i;
+    if (self->b24 != 0) {
+        return;
+    }
+    self->w28 = 0;
+    if (self->b10 != 0) {
+        if (self->v24() != 0) {
+            W_1B830 *other = 0;
+            self->vC();
+            if (self->b18 != 0) {
+                if (func_0000EF10((W_1AC04 *) self) == 0) {
+                    other = (W_1B830 *) func_0000EFE4((W_1AC04 *) self);
+                }
+            }
+            self->b10 = 0;
+            self->w14 = 0;
+            if (other != 0 && func_0000EF10((W_1AC04 *) other) == 0) {
+                other->v28();
+                other->v18();
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001B830);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_000168B0);
 

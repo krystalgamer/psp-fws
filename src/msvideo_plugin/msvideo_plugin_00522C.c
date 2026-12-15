@@ -505,7 +505,36 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00061A8C);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005E30);
 
+#if FW_VERSION == 100
+struct S_5F88 { s32 w0; s32 w4; };
+extern char D_000619AC[];
+extern char D_000619CC[];
+extern "C" s32 func_00005800(s32);
+extern "C" s32 func_0000687C(void);
+extern "C" s32 func_00006904(void);
+extern "C" void func_00006080(s32);
+extern "C" void func_0000604C(void);
+extern "C" void func_00005F88(void) {
+    if (D_00065FB0 == 0) {
+        return;
+    }
+    if (func_00000CF4() == 0) {
+        if (func_00005800(D_00065FB0) != 0) {
+            func_00000C38(scePaf_BB3CBD19(((S_5F88 *) D_00065FB0)->w4, (s32) D_000619CC, -1), 9, (void (*)(void)) func_0000604C);
+        } else if (((s32 (*)(s32)) func_0000687C)(D_00065FB0) != 0) {
+            func_00000C38(scePaf_BB3CBD19(((S_5F88 *) D_00065FB0)->w4, (s32) D_000619AC, -1), 9, (void (*)(void)) func_0000604C);
+        } else if (((s32 (*)(s32)) func_00006904)(D_00065FB0) != 0) {
+            func_00000C38(scePaf_BB3CBD19(((S_5F88 *) D_00065FB0)->w4, (s32) D_000619CC, -1), 9, (void (*)(void)) func_0000604C);
+        } else {
+            func_00006080(D_00065FB0);
+        }
+    } else {
+        func_00005E30(D_00065FB0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005F88);
+#endif
 
 void func_0000604C(void) {
     if (D_00065FB0 == 0) {
@@ -3286,7 +3315,52 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000BE98);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000AE30);
 
+#if FW_VERSION == 100
+extern "C" void _ZN3paf8PhXmList12AnimIconStopEi(void *, s32);
+extern "C" void _ZN3paf8PhXmList16DeleteItem_timerEi(void *, s32);
+struct PhXmList_B0AC {
+    u8 pad0[0x330];
+    s32 w330;
+    u8 pad334[8];
+    s32 w33C;
+    inline s32 GetCurIdx() { return w330 ? w33C : -1; }
+};
+struct S_B0AC {
+    u8 pad0[0x24];
+    void *p24;
+    PhXmList_B0AC *list28;
+    s32 w2C;
+    s32 w30;
+    u8 b34;
+};
+extern char D_00062484[];
+extern "C" void func_00018D88(void *, s32);
+extern "C" void func_0000B0AC(S_B0AC *self) {
+    if (self->list28 == 0) {
+        return;
+    }
+    s32 idx = self->list28->GetCurIdx();
+    if (idx == self->w30) {
+        _ZN3paf8PhXmList12AnimIconStopEi(self->list28, idx);
+        if (self->b34 != 0) {
+            paf::View *v = paf::View::Find(D_00062484);
+            if (v != 0) {
+                void **iface = (void **) v->GetInterface(1);
+                if (iface != 0) {
+                    ((void (*)(s32, float)) iface[0x2C / 4])(1, 0.0f);
+                }
+            }
+        }
+        self->w30 = -1;
+    }
+    _ZN3paf8PhXmList16DeleteItem_timerEi(self->list28, idx);
+    if (self->p24 != 0) {
+        func_00018D88(self->p24, idx);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B0AC);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -3425,7 +3499,38 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000C864);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+struct Vec4_B3E0 {
+    float x, y, z, w;
+    Vec4_B3E0(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+};
+extern "C" void _ZN3paf8PhXmList17SetOtherItemAlphaEfff(void *, float, float, float);
+extern "C" void _ZN3paf8PhXmList13SetLabelAlphaEfff(void *, float, float, float);
+extern "C" void _ZN3paf8PhXmList8IconMoveEiRK4vec4ffb(void *, s32, const Vec4_B3E0 &, float, float, bool);
+struct PhXmList_B3E0 {
+    u8 pad0[0x330];
+    s32 w330;
+    u8 pad334[8];
+    s32 w33C;
+    inline s32 GetCurIdx() { return w330 ? w33C : -1; }
+};
+struct S_B3E0 {
+    u8 pad0[0x28];
+    PhXmList_B3E0 *list28;
+};
+extern "C" void func_0000B3E0(S_B3E0 *self, float f) {
+    if (self->list28 == 0) {
+        return;
+    }
+    _ZN3paf8PhXmList17SetOtherItemAlphaEfff(self->list28, 0.0f, f, 0.0f);
+    _ZN3paf8PhXmList13SetLabelAlphaEfff(self->list28, 0.0f, f, 0.0f);
+    s32 idx = self->list28->GetCurIdx();
+    Vec4_B3E0 v(-97.0f, 83.0f, 0.0f, 1.0f);
+    _ZN3paf8PhXmList8IconMoveEiRK4vec4ffb(self->list28, idx, v, f, v.z, true);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B3E0);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
@@ -4866,7 +4971,43 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000107A0);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+struct Vec4_10814 {
+    float x, y, z, w;
+    Vec4_10814(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+};
+struct W_10814 {
+    virtual s32 v0(s32); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual s32 v50(const Vec4_10814 &); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
+    virtual s32 vB0(s32, s32); virtual void vB4(); virtual void vB8(); virtual void vBC();
+    virtual void vC0(); virtual void vC4();
+    virtual s32 vC8();
+};
+struct Ctx_10814 {
+    u8 pad0[0x448];
+    W_10814 *p448;
+};
+extern "C" void func_00010814(W_10814 *a0, s32 a1, Ctx_10814 *a2) {
+    a0->v50(Vec4_10814(1.0f, 1.0f, 1.0f, 1.0f));
+    ((paf::PhHandler *) a0)->KillTimerCB(0x1000002);
+    W_10814 *w = a0->v0(D_00065CA0) ? a0 : 0;
+    if (w == 0) return;
+    if (a2 == 0) return;
+    s32 x = w->vC8();
+    a2->p448->vB0(x, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010814);
+#endif
 
 #if FW_VERSION == 100
 struct Obj108D0 : paf::PhHandler {
