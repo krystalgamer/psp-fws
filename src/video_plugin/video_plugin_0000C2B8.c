@@ -3640,7 +3640,57 @@ extern "C" s32 func_00014D64(Class_00042AC0 *o) {
     return 1;
 }
 
+#if FW_VERSION == 100
+struct Spin14E68 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32();
+    virtual s32 v33(s32, s32, const W4 &); /* +0x84 */
+    u8 pad4[0x340];
+    u32 val344;
+};
+struct Obj14E68 {
+    u8 pad0[0x18];
+    bool m18;
+    u8 pad19[0x27];
+    Spin14E68 *m40;
+    Spin14E68 *m44;
+    Spin14E68 *m48;
+    u8 pad4C[0x40];
+    bool m8C;
+};
+
+extern "C" void func_00014E68(void *a0, void *a1, Obj14E68 *self) {
+    if (self == 0) return;
+    if (self->m40 != 0 && self->m44 != 0 && self->m48 != 0 && !self->m18) {
+        W4 c = D_00045B50;
+        self->m40->v33(10, 0x25, c);
+        self->m40->v33(10, 0x26, c);
+        self->m44->v33(10, 0x25, c);
+        self->m44->v33(10, 0x26, c);
+        self->m48->v33(10, 0x25, c);
+        self->m48->v33(10, 0x26, c);
+    }
+    if (self->m8C) {
+        u32 t = 0;
+        if (self->m40 != 0 && self->m44 != 0 && self->m48 != 0) {
+            u32 m = self->m44->val344 + self->m40->val344 * 60;
+            u32 s = self->m48->val344 + m * 60;
+            if (s > 0xBA69) s = 0xBA69;
+            t = s * 90000;
+        }
+        func_0001518C((s32)self, t);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00014E68);
+#endif
 
 void func_00015014(s32 arg0, s32 arg1, s32 arg2) {
     s32 a;
