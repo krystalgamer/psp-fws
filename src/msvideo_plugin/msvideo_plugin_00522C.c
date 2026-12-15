@@ -6212,7 +6212,93 @@ extern "C" s32 func_00010964(Obj_10964 *self, u32 idx) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010964);
 #endif
 
+#if FW_VERSION == 100
+struct Ev10A30 { u32 w0; u16 m4; u16 m6; u8 b8; };
+struct Nav10A30 { s32 left, right, pad8, padC; };
+struct Btn10A30 : public paf::PhWidget {
+    u8 pad[0x340 - sizeof(paf::PhWidget)];
+    u8 m340;
+    virtual void v46(s32, s32); /* +0xB8 */
+};
+struct Panel10A30 : public paf::PhHandler {
+    u8 pad[0x1FE - sizeof(paf::PhHandler) + 1];
+    u8 m1FE;
+    u8 pad1FF[0x338 - 0x200];
+    Nav10A30 m338[0xD];
+    u8 pad408[8];
+    Btn10A30 *m410[0xE];
+    s32 m448;
+    s32 m44C;
+    s32 m450;
+    s32 m454;
+    float m458;
+    s32 m45C;
+};
+static inline vec4 mkvec4_10A30(float x, float y, float z, float w) {
+    vec4 v; v.x = x; v.y = y; v.z = z; v.w = w; return v;
+}
+
+extern "C" s32 func_00010A30(Panel10A30 *self, Ev10A30 *ev) {
+    self->HandleKeycodeEvent((paf::PhEvent *)ev);
+    if (self->m1FE && ev->m4 == 0x11) {
+        switch ((u32)ev->b8) {
+        case 1: {
+            s32 cur = self->m44C;
+            if ((cur == 5 || cur == 6) && self->m410[cur]->m340 != 0) return 1;
+            s32 row = self->m45C - 1;
+            if (row < 0) row = 2;
+            s32 idx = func_00010964((Obj_10964 *)self, row);
+            if (idx >= 0) {
+                self->m44C = idx;
+                self->m45C = row;
+            }
+            ((void (*)(void *, s32, s32))(*(void ***)self->m410[self->m44C])[0xB8 / 4])(self->m410[self->m44C], 0, 0);
+            break;
+        }
+        case 2: {
+            s32 cur = self->m44C;
+            if ((cur == 5 || cur == 6) && self->m410[cur]->m340 != 0) return 1;
+            s32 row = self->m45C + 1;
+            if (row >= 3) row = 0;
+            s32 idx = func_00010964((Obj_10964 *)self, row);
+            if (idx >= 0) {
+                self->m44C = idx;
+                self->m45C = row;
+            }
+            ((void (*)(void *, s32, s32))(*(void ***)self->m410[self->m44C])[0xB8 / 4])(self->m410[self->m44C], 0, 0);
+            break;
+        }
+        case 4: {
+            s32 cur = self->m44C;
+            if ((cur == 5 || cur == 6) && self->m410[cur]->m340 != 0) return 1;
+            s32 next = self->m338[cur].right;
+            if (next >= 0) {
+                self->m44C = next;
+                vec4 pos = self->m410[next]->GetPos(0, mkvec4_10A30(0.0f, 0.0f, 0.0f, 1.0f));
+                self->m458 = pos.x;
+            }
+            ((void (*)(void *, s32, s32))(*(void ***)self->m410[self->m44C])[0xB8 / 4])(self->m410[self->m44C], 0, 0);
+            break;
+        }
+        case 3: {
+            s32 cur = self->m44C;
+            if ((cur == 5 || cur == 6) && self->m410[cur]->m340 != 0) return 1;
+            s32 next = self->m338[cur].left;
+            if (next >= 0) {
+                self->m44C = next;
+                vec4 pos = self->m410[next]->GetPos(0, mkvec4_10A30(0.0f, 0.0f, 0.0f, 1.0f));
+                self->m458 = pos.x;
+            }
+            ((void (*)(void *, s32, s32))(*(void ***)self->m410[self->m44C])[0xB8 / 4])(self->m410[self->m44C], 0, 0);
+            break;
+        }
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010A30);
+#endif
 #endif
 
 #if FW_VERSION == 100
