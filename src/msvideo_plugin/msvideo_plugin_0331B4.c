@@ -58,7 +58,37 @@ s32 func_00033820(struct Unk_func_00033820_0 *arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00033840);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+extern "C" void func_000247F4(s32, s32);
+extern "C" s32 func_0003470C(void *, s32);
+
+struct Msg_338E8 {
+    s32 a;
+    s32 b;
+    s32 c;
+};
+
+struct Self_338E8 {
+    u8 pad0[0x2C];
+    u8 m2C[0x210];
+    u8 m23C[0x155];
+    bool flag;
+};
+
+extern "C" s32 func_000338E8(Self_338E8 *self, s32 a1, s32 a2, s32 a3) {
+    Msg_338E8 msg;
+    msg.a = a2;
+    msg.b = a3;
+    msg.c = a1;
+    u8 *m2C = self->m2C;
+    if (self->flag) {
+        func_000247F4((s32) m2C, (s32) &msg);
+    } else {
+        func_0003470C(self->m23C, a1);
+    }
+    return 0;
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_000338E8);
 #endif
 
