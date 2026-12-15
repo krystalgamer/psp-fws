@@ -1,6 +1,7 @@
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
 #include "common.h"
+#define MSVIDEO_4461C_IMPL 1
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION < 280
@@ -617,7 +618,23 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00044358);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_000444B4);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00018B7C(s32);
+extern "C" s32 func_000446CC(s32, s32, s32 *, s32);
+extern "C" s32 func_0004461C(s32 a0, s32 *a1, s32 a2) {
+    a1[1] = 0;
+    s32 r = func_000446CC(a0, func_00018B7C(a1[0]), a1, a2);
+    if (r == 0x5001) return 0x5001;
+    if ((a1[1] & 0xE0000000) != 0) return 0x5001;
+    if ((a1[1] & 0xFF) != 0) return 0x5005;
+    if (a2 == 1) {
+        if (r == 0x200F) return 0x200F;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004461C);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_000446CC);
 #endif
