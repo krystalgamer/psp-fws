@@ -1,4 +1,5 @@
 /* cflags: -O2 -fno-reorder-blocks -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections -fno-cse-skip-blocks */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -26,7 +27,70 @@ s32 func_000172D0(u8 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_000171A8", func_00017304);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000171A8", func_0001744C);
+struct Node1744C {
+    Node1744C *prev;
+    Node1744C *next;
+    s32 val;
+};
+struct Iter1744C {
+    Node1744C *p;
+    Iter1744C() : p(0) {}
+    Iter1744C(Node1744C *x) : p(x) {}
+    ~Iter1744C() {}
+    bool operator==(const Iter1744C &o) const { return p == o.p; }
+    s32 &operator*() { return p->val; }
+    Iter1744C operator--(int) { Iter1744C tmp(*this); p = p->prev; return tmp; }
+};
+struct List1744C {
+    Node1744C *head;
+    Iter1744C begin() { return Iter1744C(head->next); }
+    Iter1744C end() { return Iter1744C(head); }
+};
 
-INCLUDE_ASM("nonmatchings/music_plugin_000171A8", func_000174E0);
+extern "C" s32 func_0001744C(s32 ret_raw, s32 self_raw, s32 key) {
+    Iter1744C *ret = (Iter1744C *) ret_raw;
+    List1744C *self = (List1744C *) self_raw;
+    if (func_000172D0((u8 *) self, key) == 0) {
+        ret->p = 0;
+        return ret_raw;
+    }
+    Iter1744C it = self->end();
+    for (;;) {
+        if (it-- == self->begin()) {
+            break;
+        }
+        if (*it == key) {
+            break;
+        }
+    }
+    if (*it != key) {
+        ret->p = 0;
+        return ret_raw;
+    }
+    *ret = it;
+    return ret_raw;
+}
+
+struct S_174E0 {
+    Node1744C *head;
+    u8 pad4[0x8];
+    u8 mapC[0x828];
+    s32 w834;
+    s32 w838;
+};
+
+extern "C" s32 func_000174E0(s32 self_raw, s32 it_raw) {
+    S_174E0 *self = (S_174E0 *) self_raw;
+    Iter1744C *it = (Iter1744C *) it_raw;
+    if (*it == Iter1744C()) {
+        return 0x80070057;
+    }
+    u8 *e1 = func_000183F0(self->mapC, &(*(*it)));
+    self->w834 -= *(s32 *) (e1 + 0x1C);
+    u8 *e2 = func_000183F0(self->mapC, &(*(*it)));
+    self->w838 -= *(s32 *) (e2 + 0x20);
+    func_000186D8((s32) self->mapC, (s32) &(*(*it)));
+    func_00018574((MusicList *) self, *(MusicListIter *) it);
+    return 0;
+}
 #endif
