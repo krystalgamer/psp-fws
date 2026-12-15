@@ -368,7 +368,46 @@ extern "C" void func_0000D980(void **a0, M2C_UNK a1) {
     }
 }
 
+#if FW_VERSION == 100
+struct P8_D9F8 {
+    virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3();
+    virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7();
+    virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11();
+    virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15();
+    virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19();
+    virtual int v20(); virtual int v21(); virtual int v22(); virtual int v23();
+    virtual int v24(); virtual int v25(); virtual int v26(); virtual int v27();
+    virtual int v70(s32);
+};
+struct S_D9F8 {
+    u8 pad0[8];
+    P8_D9F8 *p8;
+    u8 padC[8];
+    s32 p14;
+    u8 pad18[0x28];
+    s32 w40;
+    u8 pad44[8];
+    s32 w4C;
+};
+extern "C" s32 D_000456E4[][6];
+extern "C" s32 D_000456C4[][6];
+
+extern "C" void func_0000D9F8(void *self_raw, s32 flag_raw) {
+    S_D9F8 *self = (S_D9F8 *) self_raw;
+    u8 flag = (u8) flag_raw;
+    s32 v = func_0000E84C((s32) self);
+    if (v != 1) v = 0;
+    s32 val = flag ? D_000456E4[self->w4C][v] : D_000456C4[self->w4C][v];
+    if (self->p8->v70(val) == 0) {
+        if (self->p14 != 0) {
+            func_0000B160(self->p14, 1);
+        }
+        self->w40 = 3;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D9F8);
+#endif
 
 extern "C" void func_0000AC14(s32, s32);
 
