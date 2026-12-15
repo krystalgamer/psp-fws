@@ -7520,7 +7520,9 @@ void func_0004218C(void);
 s32 func_00042278(s32, s32);
 s32 func_000422B8(struct Unk_func_000422B8_0 *arg0, s32 *arg1);
 s32 func_00042410(struct Unk_func_00042410_0 *arg0, u32 arg1, u32 arg2, s32 arg3);
+#if !(FW_VERSION == 100 && defined(MSVIDEO_42FEC_IMPL))
 M2C_UNK func_00042FEC(...);
+#endif
 s32 func_00043180(void *arg0, s32 *arg1);
 s32 func_00043614(u8 arg0, s32 arg1);
 void func_0004362C(u8 *arg0, s32 arg1, s32 arg2);

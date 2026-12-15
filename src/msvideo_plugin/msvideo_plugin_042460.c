@@ -2,6 +2,7 @@
 /* compiler[280-352]: 1.9.2 */
 #include "common.h"
 #define MSVIDEO_4461C_IMPL 1
+#define MSVIDEO_42FEC_IMPL 1
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION < 280
@@ -410,7 +411,72 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00042F94);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" s32 func_0004351C(s32, s32, u32, s32);
+extern "C" s32 func_00042AF8(s32, u32, s32);
+struct Moov42FEC {
+    u32 m00;
+    u32 m04;
+    u32 numTracks;
+};
+struct Trak42FEC {
+    u8 pad0[0x28];
+    u32 m28;
+    u8 pad2C[0x58];
+    u32 elst;
+    u8 pad88[0x8];
+    u32 elstCount;
+};
+
+extern "C" s32 func_00042FEC(Moov42FEC *self, s32 a1, s32 a2, u32 startTs, u32 endTs) {
+    if (func_0004351C(a1, a2, startTs, 1) != 0) {
+        return 0x5001;
+    }
+    for (u32 i = 0; i < self->numTracks; i++) {
+        if (func_00042278((s32)self, i) != 0) {
+            if (func_00042AF8((s32)self, 0x656C7374, i) == 0x5001 ||
+                (func_00042AF8((s32)self, 0x656C7374, i) != 0x5001 &&
+                 ((Trak42FEC *)func_00042278((s32)self, i))->elstCount == 0)) {
+                if (startTs < ((Trak42FEC *)func_00042278((s32)self, i))->m28 &&
+                    ((Trak42FEC *)func_00042278((s32)self, i))->m28 <= endTs) {
+                    if (func_0004351C(a1, a2, ((Trak42FEC *)func_00042278((s32)self, i))->m28, 1) != 0) {
+                        return 0x5001;
+                    }
+                }
+            }
+            if (func_00042AF8((s32)self, 0x656C7374, i) != 0x5001) {
+                u32 acc = 0;
+                if (((Trak42FEC *)func_00042278((s32)self, i))->elstCount != 0) {
+                    for (u32 j = 0; j < ((Trak42FEC *)func_00042278((s32)self, i))->elstCount; j++) {
+                        u32 mediaTime, segDur;
+                        func_00042410((struct Unk_func_00042410_0 *)&((Trak42FEC *)func_00042278((s32)self, i))->elst, j, 1, (s32)&mediaTime);
+                        func_00042410((struct Unk_func_00042410_0 *)&((Trak42FEC *)func_00042278((s32)self, i))->elst, j, 0, (s32)&segDur);
+                        if ((s32)mediaTime != -1) {
+                            if (startTs < acc && acc < endTs) {
+                                if (func_0004351C(a1, a2, acc, 1) != 0) {
+                                    return 0x5001;
+                                }
+                            }
+                            if (startTs < acc + segDur && acc + segDur <= endTs) {
+                                if (func_0004351C(a1, a2, acc + segDur, 1) != 0) {
+                                    return 0x5001;
+                                }
+                            }
+                        }
+                        acc += segDur;
+                    }
+                }
+            }
+        }
+    }
+    if (func_0004351C(a1, a2, endTs, 1) != 0) {
+        return 0x5001;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00042FEC);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004351C);
 
