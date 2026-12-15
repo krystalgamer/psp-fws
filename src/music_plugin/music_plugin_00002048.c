@@ -1152,7 +1152,35 @@ void func_0000B2E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     ((paf::View *) D_00061DFC)->paf::View::PageClose((void *) arg3);
 }
 
+#if FW_VERSION == 100
+struct Ops61E08 {
+    s32 (*fn0)(s32);
+    s32 f4, f8, fC, f10, f14;
+    void (*fn18)(s32);
+};
+struct ArgB304 { s32 f0; s32 f4; };
+extern "C" s32 D_00061E38;
+extern "C" s32 D_000613D0;
+extern "C" Ops61E08 *D_00061E08;
+extern "C" s32 D_00061E14;
+extern "C" char D_0005B8AC[];
+
+extern "C" void func_0000B304(s32 a0, ArgB304 *a1) {
+    D_00061E38 = 0;
+    if (a0 == -1) {
+        func_000032EC(a1->f4, 1, 1.0f);
+        func_000032EC((s32)D_0005B8AC, D_000613D0 + 1, 1.0f);
+        D_00061E08->fn18(10);
+    }
+    if (D_000613D0 < 0) {
+        D_00061E08->fn0(2);
+        D_00061E14 = 0;
+    }
+    vsh::ShowButtonNavigation_Back(false);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000B304);
+#endif
 
 void func_0000B3C0(void) {
     D_00061E3C = 0;

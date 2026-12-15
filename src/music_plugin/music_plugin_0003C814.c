@@ -102,7 +102,58 @@ extern "C" s32 func_0003D234(void *arg0) {
     return r;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_00033734();
+struct Item3D2C8 {
+    virtual void v0();
+    virtual void release();
+    virtual void v2();
+    virtual void v3();
+    virtual s32 close();
+};
+struct Iter3D2C8 {
+    Item3D2C8 **p;
+    Iter3D2C8(Item3D2C8 **q) : p(q) {}
+    ~Iter3D2C8() {}
+    Iter3D2C8 operator++(int) { Iter3D2C8 t = *this; p++; return t; }
+    Iter3D2C8 &operator+=(s32 n) { p += n; return *this; }
+    Iter3D2C8 operator+(s32 n) const { Iter3D2C8 t = *this; return t += n; }
+    bool operator!=(const Iter3D2C8 &o) const { return p != o.p; }
+    Item3D2C8 *&operator*() const { return *p; }
+};
+typedef Iter3D2C8 (*Erase3D2C8Fn)(void *, Iter3D2C8, Iter3D2C8);
+struct Vec3D2C8 {
+    Item3D2C8 **data;
+    s32 count;
+    Iter3D2C8 begin() { return Iter3D2C8(data); }
+    Iter3D2C8 end() { return Iter3D2C8(data + count); }
+    Iter3D2C8 erase(Iter3D2C8 pos) {
+        return ((Erase3D2C8Fn)func_00033734)(this, pos, pos + 1);
+    }
+};
+struct Obj3D2C8 {
+    u8 pad[0x6C];
+    Vec3D2C8 vec;
+};
+
+extern "C" s32 func_0003D2C8(Obj3D2C8 *self, Item3D2C8 *target) {
+    if (target == 0) return (s32)0x80070057;
+    for (Iter3D2C8 it = self->vec.begin(); it != self->vec.end(); it++) {
+        Item3D2C8 *cur = *it;
+        if (cur == target) {
+            s32 r = cur->close();
+            if (r >= 0) {
+                self->vec.erase(it);
+                cur->release();
+            }
+            return r;
+        }
+    }
+    return (s32)0x80004005;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0003C814", func_0003D2C8);
+#endif
 
 extern "C" s32 func_0003D3B0(s32 arg0) {
     s32 r;

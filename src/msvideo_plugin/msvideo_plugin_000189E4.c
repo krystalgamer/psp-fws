@@ -1197,7 +1197,46 @@ void func_0001B834(void *arg0, void *arg1) {
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001B858);
 
+#if FW_VERSION == 100
+namespace paf {
+class PhScene {
+public:
+    void *GetCamera(s32) const;
+};
+}
+struct Cam1C260 {
+    u8 pad[0x454];
+    paf::SurfaceRCPtr<paf::Surface> surf454;
+};
+struct Scene1C260 {
+    u8 pad[0x1D0];
+    paf::PhScene *scene;
+    u8 pad1D4[0x34];
+    float f208;
+};
+struct Obj1C260 {
+    s32 f0;
+    Scene1C260 *f4;
+    u8 pad8[0x4C8];
+    paf::Surface *surf4D0;
+    u8 f4D4;
+};
+
+extern "C" void func_0001C260(Obj1C260 *self) {
+    Cam1C260 *cam = (Cam1C260 *)self->f4->scene->GetCamera(0);
+    paf::SurfaceRCPtr<paf::Surface> rc(cam->surf454);
+    if (rc.ptr != 0) {
+        paf::Surface *dst = self->surf4D0;
+        if (dst != 0 && self->f4->f208 == 1.0f) {
+            s32 page = rc.ptr->GetActivePage((paf::Surface::PageMode)1);
+            dst->Copy(0, rc, page);
+            self->f4D4 = 1;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001C260);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0001C340(s32 a0, s32 *a1, s32 a2);

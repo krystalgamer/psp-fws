@@ -1,3 +1,4 @@
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -647,7 +648,35 @@ int Class_0005CDA0::SetStyle(int id, int style, vec4 const & value) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_0001519C);
 
+#if FW_VERSION == 100
+namespace paf {
+class PhLabelText : public PhWidget {
+public:
+    void SetColumnOffset(float);
+};
+}
+struct Obj15488 {
+    u8 pad[0x334];
+    float f334;
+};
+struct Ev15488 {
+    u8 pad[0x10];
+    float f10;
+};
+
+extern "C" void func_00015488(Obj15488 *a0, Ev15488 *a1, s32 a2, paf::PhLabelText *lbl) {
+    float t = a1->f10;
+    if (t < 1.0f) {
+        lbl->SetColumnOffset(a0->f334 * t);
+    } else {
+        lbl->SetColumnOffset(0.0f);
+        lbl->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+        lbl->SetAnim(0x1000002, 200.0f, 200.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015488);
+#endif
 
 s32 func_00015560(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x1D4);
