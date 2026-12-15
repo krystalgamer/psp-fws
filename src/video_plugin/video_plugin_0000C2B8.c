@@ -276,7 +276,71 @@ void func_0000D694(s32 a0) {
     }
 }
 
+#if FW_VERSION == 100
+class SubD6FC {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28();
+    virtual s32 v74(s32);
+    virtual void v78(); virtual void v7C();
+    virtual s32 v80(long *, long *);
+    virtual void v84(); virtual void v88(); virtual void v8C(); virtual void v90();
+    virtual void v94(); virtual void v98(); virtual void v9C(); virtual void vA0();
+    virtual void vA4(); virtual void vA8(); virtual void vAC(); virtual void vB0();
+    virtual void vB4(); virtual void vB8(); virtual void vBC(); virtual void vC0();
+    virtual void vC4(); virtual void vC8(); virtual void vCC(); virtual void vD0();
+    virtual void vD4(); virtual void vD8(); virtual void vDC(); virtual void vE0();
+    virtual void vE4(); virtual void vE8(); virtual void vEC(); virtual void vF0();
+    virtual void vF4(); virtual void vF8();
+    virtual s32 vFC(s32 *);
+    virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10C();
+    virtual void v110(); virtual void v114();
+    virtual s32 v118(s32, s32 *);
+};
+struct ObjD6FC {
+    u8 pad0[8];
+    SubD6FC *p8;
+    s32 wC;
+    s32 w10;
+    s32 p14;
+    u8 pad18[0x14];
+    s32 w2C;
+    s32 w30;
+    u8 pad34[0xC];
+    s32 w40;
+    u8 pad44[8];
+    s32 w4C;
+};
+extern "C" void func_0000D6FC(s32 arg0) {
+    ObjD6FC *a = (ObjD6FC *)arg0;
+    s32 id;
+    s32 st = 0;
+    if (a->p8->vFC(&id) != 0) return;
+    if (a->p8->v118(id, &st) != 0) return;
+    if (st == 1 || a->w4C != 0) {
+        func_000001DC(2);
+        return;
+    }
+    long x, y;
+    if (a->p8->v80(&x, &y) == 0) {
+        a->w2C = (x == 0) ? 2 : 0;
+        a->w30 = 0;
+    }
+    if (a->p8->v74(0) != 0) return;
+    if (a->p14 != 0) {
+        func_0000B160(a->p14, 2);
+    }
+    a->w40 = 2;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D6FC);
+#endif
 
 #if FW_VERSION == 100
 struct V0D7FC {
@@ -1204,7 +1268,66 @@ extern "C" void func_0000F7D8(u8 *a0) {
     func_0000EA48((s32)a0, 0);
 }
 
+#if FW_VERSION == 100
+class SubF848 {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42();
+    virtual s32 vAC();
+    virtual s32 vB0();
+    virtual void vB4(); virtual void vB8(); virtual void vBC(); virtual void vC0();
+    virtual void vC4(); virtual void vC8(); virtual void vCC(); virtual void vD0();
+    virtual void vD4(); virtual void vD8(); virtual void vDC(); virtual void vE0();
+    virtual void vE4(); virtual void vE8(); virtual void vEC(); virtual void vF0();
+    virtual void vF4(); virtual void vF8();
+    virtual s32 vFC(s32 *);
+    virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10C();
+    virtual void v110(); virtual void v114();
+    virtual s32 v118(s32, s32 *);
+};
+struct ObjF848 {
+    u8 pad0[8];
+    SubF848 *p8;
+    s32 wC;
+    s32 w10;
+    s32 p14;
+    u8 pad18[0x20];
+    s32 w38;
+    u8 pad3C[0x10];
+    s32 w4C;
+};
+extern "C" void func_0000F848(ObjF848 *a) {
+    if (a->w38 == 0) {
+        if (func_0000EAAC(a) == 0) return;
+    }
+    if (a->p8 == 0) return;
+    if (a->p8->vAC() != 0) return;
+    s32 id;
+    s32 st = 0;
+    if (a->p8->vFC(&id) == 0 && a->p8->v118(id, &st) == 0) {
+        if (st != 0 || a->w4C != 0) {
+            func_000001DC(2);
+        } else {
+            func_0000F7D8((u8 *)a);
+            if (a->p14 != 0) {
+                func_0000B160(a->p14, -1);
+            }
+        }
+    }
+    a->p8->vB0();
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000F848);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000F944);
 

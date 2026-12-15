@@ -324,7 +324,29 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00019AAC);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00019B70);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00019C30(s32 *arg0) {
+    u32 scale;
+    s32 r = func_0002C41C(arg0, (s32)&D_0004E4D8);
+    if (r != 0 || (r = func_0002C3E4(arg0, (s32 *)&scale)) != 0) {
+        D_0004E4D8 = -1;
+    } else if (scale != 0) {
+        u32 dur = (u32)D_0004E4D8;
+        u32 secs = dur / scale;
+        u32 mins = secs / 60;
+        secs %= 60;
+        u32 hrs = mins / 60;
+        mins %= 60;
+        D_0004E4CC = hrs;
+        D_0004E4D0 = mins;
+        D_0004E4D4 = secs;
+        D_0004E4D8 = dur * (90000U / scale);
+    }
+    return r == 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00019C30);
+#endif
 
 Class_000481D0::Class_000481D0(s32 arg1, s32 arg2) : unk4(0), unk8(arg1), unkC(arg2) {
 }
