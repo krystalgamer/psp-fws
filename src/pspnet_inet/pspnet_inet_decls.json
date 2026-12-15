@@ -224,7 +224,7 @@
   "func_00028D50": "void func_00028D50(void);",
   "func_00028E80": "void func_00028E80(void);",
   "func_00028FA0": "void func_00028FA0(struct mbuf *m);",
-  "func_00028FBC": "s32 func_00028FBC(struct mbuf *m);",
+  "func_00028FBC": "void func_00028FBC(struct mbuf *m);",
   "func_00029108": "s32 func_00029108(struct ifnet *ifp, u32 cmd, void *data);",
   "func_00029280": "void func_00029280(void *arg);",
   "func_00029330": "s32 func_00029330(void *arg0);",
