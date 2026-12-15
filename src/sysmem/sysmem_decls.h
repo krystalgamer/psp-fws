@@ -516,7 +516,11 @@ s32 func_00006D84(SceSysmemUidCB *parent, SceSysmemUidCB *uidType, SceSysmemUidC
 void *func_000070E0(const void *s, s32 c, s32 n) LIBSYM_memchr;
 s32 func_00007118(const char *s) LIBSYM_strlen;
 s32 func_00007A38(s32 arg0, s32 arg1);
+#if FW_VERSION == 100
+s32 func_00007AE4(u32 mode, u32 maskA, u32 maskB, volatile u32 *val);
+#else
 s32 func_00007AE4(u32 mode, u32 maskA, u32 maskB, u32 *val);
+#endif
 s32 func_00007F4C(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 func_00008160(void);
 s32 func_00008284(void);
