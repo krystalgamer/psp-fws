@@ -460,6 +460,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000036E8);
 #endif
 
 #if FW_VERSION == 100
+struct Status41B4 { s32 w0; s32 w4; s32 w8; u32 wC; };
+
 struct Param464C { u32 w[10]; };
 
 struct Iface464C {
@@ -485,19 +487,28 @@ struct Iface464C {
     virtual void vA0(); virtual void vA4(); virtual void vA8();
     virtual s32 vAC();
     virtual s32 vB0();
+    virtual void vB4(); virtual void vB8(); virtual void vBC();
+    virtual void vC0(); virtual void vC4(); virtual void vC8(); virtual void vCC();
+    virtual void vD0(); virtual void vD4(); virtual void vD8(); virtual void vDC();
+    virtual void vE0(); virtual void vE4(); virtual void vE8(); virtual void vEC();
+    virtual void vF0(); virtual void vF4();
+    virtual s32 vF8(Status41B4 *);
 };
 
 struct Obj464C {
-    u8 pad0[8];
+    s32 w0;
+    s32 p4;
     Iface464C *p8;
-    u8 padC[8];
+    s32 wC;
+    s32 p10;
     s32 p14;
     s32 w18;
     s32 w1C;
     u8 pad20[0xC];
     s32 w2C;
     long w30;
-    u8 pad34[0xC];
+    u8 pad34[8];
+    s32 w3C;
     s32 state40;
     s32 w44;
     u32 w48;
@@ -1438,7 +1449,51 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00004C84);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000041B4);
+extern const char D_000617B4[];
+extern const char D_000617D0[];
+extern const char D_000461FC[];
+extern const char D_000461E0[];
+extern "C" s32 func_0000D194(s32);
+
+extern "C" void func_000041B4(s32 self_) {
+    Obj464C *self = (Obj464C *)self_;
+    if (self->p10 == 0) return;
+    s32 mode = func_0000D194(self->p10);
+    s32 str;
+    switch (mode) {
+        case 0:
+            str = scePaf_BB3CBD19(self->p4, (s32)D_000617B4, -1);
+            self->w3C = 0;
+            break;
+        case 1:
+            str = scePaf_BB3CBD19(self->p4, (s32)D_000617D0, -1);
+            self->w3C = mode;
+            break;
+        case 2:
+            str = scePaf_BB3CBD19(self->p4, (s32)D_000461FC, -1);
+            self->w3C = mode;
+            break;
+        case 3:
+            str = scePaf_BB3CBD19(self->p4, (s32)D_000461E0, -1);
+            self->w3C = mode;
+            break;
+        default:
+            self->w3C = 0;
+            str = 0;
+            break;
+    }
+    if ((self->p14 != 0) & (str != 0)) {
+        ((void (*)(s32, s32, s32))func_0001C8A4)(self->p14, 5, str);
+    }
+    if (self->p8 != 0) {
+        self->p8->vAC();
+        Status41B4 st;
+        if (self->p8->vF8(&st) == 0 && st.w0 == 1) {
+            self->p8->v5C(1, st.wC, 0, 2, self->param454);
+        }
+        self->p8->vB0();
+    }
+}
 #endif
 
 #if FW_VERSION < 201
