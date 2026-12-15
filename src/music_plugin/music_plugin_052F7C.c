@@ -45,7 +45,38 @@ s32 func_00052FAC(s32 arg0, s32 *arg1) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_052F7C", func_00052FF4);
 
+#if FW_VERSION == 100
+struct Obj532B4 {
+    u8 pad0[0x24];
+    s32 w24;
+    volatile s32 m28;
+    u8 pad2C[4];
+    s32 m30;
+    u8 pad34[8];
+    s32 w3C;
+    u8 m40[0xC];
+    s32 w4C;
+    s32 w50;
+    s32 w54;
+};
+extern "C" s32 func_000532B4(Obj532B4 *a, void *a1, s32 a2, s32 a3, s32 a4) {
+    if (a->w24 < 0) return 4;
+    if (a1 == 0) return 0xF1;
+    if (a4 == 0) return 0xF1;
+    if (a4 < -19 || a4 > 19) return 0xF1;
+    func_0002DC5C(&a->m28);
+    a->w3C = 0x10001;
+    func_00001340((s32)a->m40, (s32)a1);
+    a->w4C = a2;
+    a->w50 = a3;
+    a->w54 = a4;
+    func_0002DA7C(&a->m30, 1);
+    func_0002DC98((s32)&a->m28);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_052F7C", func_000532B4);
+#endif
 
 extern "C" s32 func_00053380(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x24) < 0) return 4;
