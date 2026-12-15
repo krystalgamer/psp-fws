@@ -1296,7 +1296,114 @@ void sceKernelSysMemDumpTail(void) {
     }
 }
 
+#if FW_VERSION == 100
+extern M2C_UNK D_0000A6F4;
+extern M2C_UNK D_0000A704;
+extern M2C_UNK D_0000A714;
+extern M2C_UNK D_0000A724;
+s32 sceKernelSysMemInit(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7, u32 a8, u32 a9, u32 a10, u32 a11, u32 a12, u32 a13);
+void func_000046D0(void);
+s32 func_00009E40(void);
+
+typedef struct {
+    u32 addr; /* 0x00 */
+    u32 size; /* 0x04 */
+    u32 attr; /* 0x08 */
+    SceUID partId; /* 0x0C */
+    u32 unk10[3]; /* 0x10..0x18 */
+} SceSysmemProtectBlock100; /* 0x1C */
+
+typedef struct {
+    u32 unk00; /* 0x00 */
+    u32 numKernelLibs; /* 0x04 */
+    void *kernelLibs[6]; /* 0x08..0x1C */
+    u32 unk20[2]; /* 0x20..0x24 */
+    u32 loadCoreBlock; /* 0x28 */
+    u32 unk2C; /* 0x2C */
+    u32 unk30[6]; /* 0x30..0x44 */
+    u32 initThreadStack; /* 0x48 */
+    u32 unk4C[5]; /* 0x4C..0x5C */
+    void *Kprintf; /* 0x60 */
+} SceSysmemThreadConfig100;
+
+typedef struct {
+    u32 unk00; /* 0x00 */
+    u32 sysmemArgs[14]; /* 0x04..0x38 */
+    s32 dipsLo; /* 0x3C */
+    s32 dipsHi; /* 0x40 */
+    u32 nBlocks; /* 0x44 */
+    SceSysmemProtectBlock100 *memBlocks; /* 0x48 */
+    s32 debugPutchar; /* 0x4C */
+    u32 loadCoreSize; /* 0x50 */
+    SceSysmemThreadConfig100 *threadConf; /* 0x54 */
+} SceSysmemBootConfig100;
+
+#define SYSMEM_DBG_LED(val) do { \
+    u32 _cpuId; \
+    __asm__ __volatile__("mfc0 %0, $22" : "=r"(_cpuId)); \
+    if (_cpuId == 0) { \
+        *(volatile u32 *)0xB0000000 = (val); \
+    } else { \
+        *(volatile u32 *)0xBFC00400 = (val); \
+    } \
+} while (0)
+
+s32 module_bootstart(SceSize argSize, SceSysmemBootConfig100 *config) {
+    u32 i;
+    SceSysmemThreadConfig100 *threadConf;
+
+    SYSMEM_DBG_LED(0x01010001);
+    D_0000C82C = config->debugPutchar;
+    SYSMEM_DBG_LED(0x01010002);
+    if (argSize != 4) {
+        Kprintf("sysmem.c:%s:argument size is invalid (%d)\n", "SysMemInit", argSize);
+    }
+    func_00007A38(config->dipsLo, config->dipsHi);
+    SYSMEM_DBG_LED(0x01010003);
+    sceKernelSysMemInit(
+        config->sysmemArgs[0], config->sysmemArgs[1], config->sysmemArgs[2], config->sysmemArgs[3],
+        config->sysmemArgs[4], config->sysmemArgs[5], config->sysmemArgs[6], config->sysmemArgs[7],
+        config->sysmemArgs[8], config->sysmemArgs[9], config->sysmemArgs[10], config->sysmemArgs[11],
+        config->sysmemArgs[12], config->sysmemArgs[13]);
+    SYSMEM_DBG_LED(0x01010004);
+    SYSMEM_DBG_LED(0x01010005);
+    func_000046D0();
+    SYSMEM_DBG_LED(0x01010006);
+    func_00009E40();
+    func_00008284();
+    func_00006620();
+    for (i = 0; i < config->nBlocks; i++) {
+        SceSysmemProtectBlock100 *blk = &config->memBlocks[i];
+        if ((blk->attr & 0xFFFF) == 0x200) {
+            SceUID id = sceKernelAllocPartitionMemory(1, "SceSysmemProtectSystem", 2, blk->size, blk->addr);
+            blk->partId = id;
+            if (id < 0) {
+                Kprintf("sysmem.c:%s:Cannot allocate protect memory: 0x&08x\n", "SysMemInit", id);
+            } else {
+                blk->attr |= 0x10000;
+            }
+        }
+    }
+    threadConf = config->threadConf;
+    threadConf->kernelLibs[0] = &D_0000A6E4;
+    threadConf->kernelLibs[1] = &D_0000A734;
+    threadConf->kernelLibs[2] = &D_0000A714;
+    threadConf->kernelLibs[3] = &D_0000A704;
+    threadConf->unk2C = 4;
+    threadConf->kernelLibs[4] = &D_0000A6F4;
+    threadConf->kernelLibs[5] = &D_0000A724;
+    threadConf->numKernelLibs = 6;
+    SYSMEM_DBG_LED(0x01010006);
+    threadConf->loadCoreBlock = func_00003FBC(sceKernelAllocPartitionMemory(1, "SceSysmemLoadCoreBlock", 0, config->loadCoreSize, 0));
+    threadConf->initThreadStack = func_00003FBC(sceKernelAllocPartitionMemory(1, "SceSysmemInitialThread.stack", 1, 0x4000, 0)) + 0x4000;
+    sceKernelRegisterSuspendHandler(31, func_00009498, NULL);
+    sceKernelRegisterResumeHandler(31, func_00009554, NULL);
+    threadConf->Kprintf = Kprintf;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem_100_435C", module_bootstart);
+#endif
 
 s32 func_00009498(void) {
     D_0000C8F8[0] = *(volatile u32 *)0xBC100040;
@@ -1367,16 +1474,6 @@ static inline u32 AddrToSize(SceSysmemMemoryPartition *part, void *addr) {
     sysmemAssert(part != NULL, D_0000BF10, "AddrToSize", 0xCB);
     return phys - (part->addr & 0x1FFFFFFF);
 }
-
-#define SYSMEM_DBG_LED(val) do { \
-    u32 _cpuId; \
-    __asm__ __volatile__("mfc0 %0, $22" : "=r"(_cpuId)); \
-    if (_cpuId == 0) { \
-        *(volatile u32 *)0xB0000000 = (val); \
-    } else { \
-        *(volatile u32 *)0xBFC00400 = (val); \
-    } \
-} while (0)
 
 s32 func_00009B8C(void) {
     s32 oldIntr = suspendIntr();
