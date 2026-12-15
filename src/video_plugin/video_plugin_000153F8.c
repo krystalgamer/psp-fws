@@ -17,7 +17,48 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000155BC);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000156E0);
 
+#if FW_VERSION == 100
+namespace paf { class PhSpin { public: void SetSelected(s32); }; }
+struct Spin344 { u8 pad[0x344]; u32 val; };
+struct Obj15824 {
+    u8 pad0[0x20];
+    s32 p20;
+    u8 pad24[0x1C];
+    Spin344 *p40;
+    Spin344 *p44;
+    Spin344 *p48;
+    paf::PhSpin *p4C;
+    u8 pad50[0x40];
+    s32 w90;
+};
+extern "C" void func_00016348(void);
+extern "C" void func_00014A1C(void *);
+typedef s32 (*Fab0Fn)(s32, s32, s32);
+extern "C" void func_00015824(s32 a0, s32 a1, void *a2, M2C_UNK a3) {
+    Obj15824 *self = (Obj15824 *)a0;
+    if (self->p20 == 0) return;
+    if (self->p40 == 0 || self->p44 == 0 || self->p48 == 0) {
+        func_00016348();
+        return;
+    }
+    u32 sec = self->p48->val + (self->p44->val + self->p40->val * 60) * 60;
+    if (sec > 0xBA69) sec = 0xBA69;
+    sec *= 90000;
+    if (((Fab0Fn)func_0000FAB0)(self->p20, sec, (s32)func_00016348) == 0) {
+        func_00016348();
+        return;
+    }
+    self->w90 = -1;
+    paf::PhSpin *spin = self->p4C;
+    if (__builtin_expect(spin != 0, 0)) {
+        spin->SetSelected(func_0000EC94(self->p20, sec));
+    }
+    func_000159E0((s32)self);
+    func_00014A1C(self);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00015824);
+#endif
 
 void func_00015934(s32 arg0) {
     func_00015F14(arg0);
@@ -1410,7 +1451,36 @@ extern "C" void NAME(char *t, s32 p, s32 a2, u8 flag) { \
 
 PS_EXEC_CB2(func_00019584, 0x30, func_0001A2E8, func_0001CA7C)
 
+#if FW_VERSION == 100
+struct N1A52C;
+extern "C" void func_0001A52C(s32 *, const PSJSContext &, N1A52C *, PSJSValue *);
+struct Obj196A4 {
+    u8 pad0[0x18];
+    PSJSContext *ctx;
+    u8 pad1C[8];
+    struct { u8 pad[0x10]; PSJSValue val; } *p24;
+    u8 pad28[0xC];
+    PSJSValue fn;
+};
+extern "C" void func_000196A4(char *a0, s32 arg1, s32 arg2, u8 flag) {
+    Obj196A4 *self = (Obj196A4 *)a0;
+    if (flag != 0) {
+        PSJSValue v0(self->p24->val);
+        PSJSContext *ctx = self->ctx;
+        PSJSValue tmp = PSJS_BuildValue_TemporaryObject(*ctx);
+        func_0001A52C((s32 *)arg1, *ctx, (N1A52C *)self->p24, &tmp);
+        PSJSValue res;
+        res.impl = 0;
+        PSJS_ExecFunc(*ctx, self->fn, v0, 1, &tmp, &res);
+        PSJS_RecycleValue_TemporaryObject(*ctx, tmp);
+    }
+    if (__builtin_expect(arg1 != 0, 1)) {
+        func_0001CAB4(arg1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000196A4);
+#endif
 
 PS_EXEC_CB2(func_000197BC, 0x38, func_0001A770, func_0001CAEC)
 
