@@ -52,7 +52,27 @@ extern "C" void func_00044CA8(s32 p) {
     func_0002DC98((s32)arg0->unkC);
 }
 
+#if FW_VERSION == 100
+extern void (*D_00063104)(u32);
+extern "C" void func_00044DA8(s32 a0, s32 a1, u32 code) {
+    if (D_00063104 == 0) return;
+    u32 arg;
+    switch (code) {
+    case 0: arg = 0; break;
+    case 4: arg = 0x9624; break;
+    case 0x11: arg = 0x9617; break;
+    case 0x13: case 0x14: arg = 0x9627; break;
+    case 0x51: case 0x61: arg = 0x9620; break;
+    case 0x71: arg = 0x800496C4; break;
+    case 0xF1: arg = 0x9619; break;
+    case 0xF2:
+    default: arg = 0x8300; break;
+    }
+    D_00063104(arg);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00044DA8);
+#endif
 
 extern "C" void func_00044E60(void *arg0, s32 arg1, s32 arg2) {
     if (D_00063108 != 0) {
