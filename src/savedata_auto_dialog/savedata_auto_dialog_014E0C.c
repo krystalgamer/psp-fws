@@ -306,5 +306,77 @@ s32 func_000162D8(const char *name, s32 *b, s32 slot) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_000162D8);
 #endif
 
+#if FW_VERSION == 100
+struct Param163DC {
+    s32 w0, w4, w8;
+    const char *path;
+};
+struct IoStat163DC {
+    u32 w0, w4;
+    s32 size;
+    u8 pad[0x54];
+};
+struct BufEnt163DC {
+    void *ptr;
+    u16 size;
+    u16 pad;
+};
+extern "C" const char D_0001AFEC[];
+extern "C" const char D_0001AF84[];
+extern "C" const char D_0001AF90[];
+
+extern "C" s32 func_000163DC(const char *dir, Param163DC *param, s32 idx) {
+    if (param == 0) return (s32)0x80084002;
+    if (param->path == 0) return (s32)0x8008400D;
+    if (sce_paf_private_memcmp((void *)D_0001AFEC, (void *)param->path, sce_paf_private_strlen((void *)D_0001AFEC)) != 0) {
+        return (s32)0x8008400D;
+    }
+    IoStat163DC st;
+    char dstPath[0x100];
+    sce_paf_private_sprintf(dstPath, (void *)D_0001AF84, D_0001AF90, dir, D_000209AC[idx]);
+    s32 r = sceIoGetstat((void *)param->path, &st);
+    if (r != 0) {
+        if (r == (s32)0x80010002 || r == (s32)0x80000202) return (s32)0x8008400D;
+        return r;
+    }
+    s32 fdIn = sceIoOpen((void *)param->path, 1, 0x124);
+    if (fdIn < 0) return (s32)0x80081086;
+    s32 fdOut = sceIoOpen(dstPath, 0x202, 0x1FF);
+    if (fdOut < 0) {
+        sceIoClose(fdIn);
+        return (s32)0x80081006;
+    }
+    s32 bufId = func_00016010();
+    if (bufId < 0) return bufId;
+    func_00015FF8(bufId, 1);
+    s32 chunk = ((BufEnt163DC *)D_00020A2C)[bufId].size;
+    s32 fileSize = st.size;
+    if (chunk > fileSize) chunk = fileSize;
+    s32 written = 0;
+    while (written < fileSize) {
+        s32 rd = sceIoRead(fdIn, ((BufEnt163DC *)D_00020A2C)[bufId].ptr, chunk);
+        if (rd < 0) {
+            r = (s32)0x80082002;
+            goto done;
+        }
+        s32 wr = sceIoWrite(fdOut, ((BufEnt163DC *)D_00020A2C)[bufId].ptr, rd);
+        written += wr;
+        if (wr < 0) {
+            r = (s32)0x80082003;
+            goto done;
+        }
+        if (written + chunk > fileSize) {
+            chunk = fileSize - written;
+        }
+    }
+    r = 0;
+done:
+    sceIoClose(fdIn);
+    sceIoClose(fdOut);
+    func_00015FF8(bufId, 0);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_000163DC);
+#endif
 #endif

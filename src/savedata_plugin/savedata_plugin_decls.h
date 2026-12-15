@@ -3240,7 +3240,11 @@ void func_00016560(s32 arg0, s8 arg1);
 s32 func_00016578(void);
 s32 func_00016800(u8 *arg0, s32 arg1);
 void func_00016828(s32 *arg0, s32 arg1, s32 arg2);
+#if FW_VERSION == 100
+s32 func_00016944(s32 *arg0, s32 arg1, s32 arg2);
+#else
 void func_00016944(s32 *arg0, s32 arg1, s32 arg2);
+#endif
 void func_0001696C(s32 *arg0, s32 arg1);
 void func_00016988(u8 *flags, u8 bits);
 s32 func_00016998(s8 *flags, u8 bits);

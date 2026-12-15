@@ -532,7 +532,92 @@ extern "C" s32 func_00008534(PSJSObj8534 *arg0, const psjsname &name, PSJSValue 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008534);
 #endif
 
+#if FW_VERSION == 100
+struct Names85D0 {
+    u8 pad0[0x78];
+    s32 n78;
+    s32 n7C;
+    s32 n80;
+    u8 pad84[0xC];
+    s32 n90;
+    s32 n94;
+};
+struct CtxHolder85D0 {
+    u8 pad0[0xE8];
+    s32 ctx;
+};
+struct PSJSVal85D0 {
+    void *impl;
+};
+struct Obj85D0 {
+    u8 pad0[0x1C];
+    CtxHolder85D0 *m1C;
+    Names85D0 *m20;
+    void *m24;
+    s32 m28;
+    PSJSVal85D0 m2C;
+    PSJSVal85D0 m30;
+    PSJSVal85D0 m34;
+    PSJSVal85D0 m38;
+    PSJSVal85D0 m3C;
+};
+extern "C" void _ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl(PSJSVal85D0 *, void *, void *);
+extern "C" const u16 *_Z25PSJS_ClassType_ScriptFuncv();
+extern "C" const u16 *_Z25PSJS_ClassType_NativeFuncv();
+extern "C" s32 _ZNK9PSJSValue7IsClassEPKt(const void *, const u16 *);
+extern "C" void _ZN10PSJSObject7SetAttrERK8psjsnameRK9PSJSValue(Obj85D0 *, const s32 *, const PSJSVal85D0 *);
+extern "C" s32 func_0000896C(s32, char *);
+
+extern "C" void func_000085D0(Obj85D0 *self, const s32 *name, const PSJSVal85D0 *val) {
+    Names85D0 *n = self->m20;
+    s32 k = *name;
+    if (k == n->n78) {
+        _ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl(&self->m2C, &self->m1C->ctx, val->impl);
+        if (_ZNK9PSJSValue7IsClassEPKt(val, _Z25PSJS_ClassType_ScriptFuncv()) ||
+            _ZNK9PSJSValue7IsClassEPKt(val, _Z25PSJS_ClassType_NativeFuncv())) {
+            func_0001830C((s32)self->m24, 3, (s32)func_0000896C, (s32)self);
+        } else {
+            func_0001830C((s32)self->m24, 3, 0, 0);
+        }
+    } else if (k == n->n7C) {
+        _ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl(&self->m30, &self->m1C->ctx, val->impl);
+        if (_ZNK9PSJSValue7IsClassEPKt(val, _Z25PSJS_ClassType_ScriptFuncv()) ||
+            _ZNK9PSJSValue7IsClassEPKt(val, _Z25PSJS_ClassType_NativeFuncv())) {
+            func_0001830C((s32)self->m24, 1, (s32)func_0000896C, (s32)self);
+        } else {
+            func_0001830C((s32)self->m24, 1, 0, 0);
+        }
+    } else if (k == n->n80) {
+        _ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl(&self->m34, &self->m1C->ctx, val->impl);
+        if (_ZNK9PSJSValue7IsClassEPKt(val, _Z25PSJS_ClassType_ScriptFuncv()) ||
+            _ZNK9PSJSValue7IsClassEPKt(val, _Z25PSJS_ClassType_NativeFuncv())) {
+            func_0001830C((s32)self->m24, 2, (s32)func_0000896C, (s32)self);
+        } else {
+            func_0001830C((s32)self->m24, 2, 0, 0);
+        }
+    } else if (k == n->n90) {
+        _ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl(&self->m38, &self->m1C->ctx, val->impl);
+        if (_ZNK9PSJSValue7IsClassEPKt(val, _Z25PSJS_ClassType_ScriptFuncv()) ||
+            _ZNK9PSJSValue7IsClassEPKt(val, _Z25PSJS_ClassType_NativeFuncv())) {
+            func_0001830C((s32)self->m24, 0, (s32)func_0000896C, (s32)self);
+        } else {
+            func_0001830C((s32)self->m24, 0, 0, 0);
+        }
+    } else if (__builtin_expect(k == n->n94, 1)) {
+        _ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl(&self->m3C, &self->m1C->ctx, val->impl);
+        if (_ZNK9PSJSValue7IsClassEPKt(val, _Z25PSJS_ClassType_ScriptFuncv()) ||
+            _ZNK9PSJSValue7IsClassEPKt(val, _Z25PSJS_ClassType_NativeFuncv())) {
+            func_0001830C((s32)self->m24, 7, (s32)func_0000896C, (s32)self);
+        } else {
+            func_0001830C((s32)self->m24, 7, 0, 0);
+        }
+    } else {
+        _ZN10PSJSObject7SetAttrERK8psjsnameRK9PSJSValue(self, name, val);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000085D0);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_00008854(PSJSObj8534 *arg0, const psjsname &name) {
@@ -888,13 +973,46 @@ void func_000098C8(void) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00009920(s32 size_s) {
+    u32 size = (u32)size_s;
+    if (D_00045A58 != 0) {
+        u32 ptr;
+        if (D_00045A60 >= size) {
+            ptr = D_00045A5C;
+            if ((size & 0x3F) != 0) {
+                size = (size & ~0x3FU) + 0x40;
+            }
+            D_00045A5C = ptr + size;
+            D_00045A60 -= size;
+        } else if (D_00045A68 >= size) {
+            ptr = D_00045A64;
+            if ((size & 0x3F) != 0) {
+                size = (size & ~0x3FU) + 0x40;
+            }
+            D_00045A64 = ptr + size;
+            D_00045A68 -= size;
+        } else {
+            sce_paf_private_printf("cFixedAlloc::Alloc() can't allocate (%d)\n", size);
+            ptr = 0;
+        }
+        return (s32)ptr;
+    } else {
+        sce_paf_private_printf("cFixedAlloc is not initialized!\n");
+        return 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009920);
+#endif
 
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041520);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004152C);
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004156C);
+#endif
 
 #if FW_VERSION == 100
 struct Appear9AD4 { u8 pad[0x5F0]; };
@@ -913,6 +1031,32 @@ struct Widget9AD4 : public paf::PhWidget {
     s32 unk354;
     s32 unk358;
 };
+extern "C" void func_000099EC(Widget9AD4 *self, paf::PhWidget *parent, paf::PhAppear *appear) {
+    if (appear == 0) {
+        Appear9AD4 *a = (Appear9AD4 *)::operator new(0x5F0);
+        func_0002F7A4(a, self);
+        appear = (paf::PhAppear *)a;
+    }
+    _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(self, parent, appear);
+    *(void ***)self = (void **)&D_00041598;
+    self->unk334 = 0.0f;
+    self->unk330 = 0;
+    self->unk338 = 0;
+    self->unk33C = 0;
+    self->unk340 = 1;
+    self->unk344 = 0;
+    self->unk348 = 1;
+    self->flags |= 0x590;
+    vec4 c;
+    c.x = 0.0f;
+    c.y = 0.0f;
+    c.z = 0.0f;
+    c.w = 1.0f;
+    self->SetColor(c);
+    self->unk358 = 2;
+    self->unk354 = 0;
+    self->unk34C = 0;
+}
 extern "C" void func_00009AD4(Widget9AD4 *self, paf::PhWidget *parent, paf::PhAppear *appear) {
     if (appear == 0) {
         Appear9AD4 *a = (Appear9AD4 *)::operator new(0x5F0);
@@ -1115,7 +1259,87 @@ INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041668);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041670);
 
+#if FW_VERSION == 100
+struct WidA934 {
+    virtual s32 IsType(void *);
+    u8 pad4[0x10];
+    u32 flags;
+    u8 pad18[0x1CC - 0x18];
+    WidA934 *parent;
+    u8 pad1D0[0x1FE - 0x1D0];
+    bool m1FE;
+    bool m1FF;
+    u8 pad200[0x120];
+    vec4 pos320;
+    const vec4 &getPos320() const { return pos320; }
+};
+struct ObjA934 {
+    u8 pad0[0x14];
+    WidA934 *m14;
+    u8 pad18[8];
+    s32 m20;
+    WidA934 *m24;
+    WidA934 *m28;
+    u8 pad2C[4];
+    vec4 pos30;
+    vec4 pos40;
+    WidA934 *m50;
+    u8 pad54[0xC];
+    vec4 pos60;
+    s32 m70;
+};
+struct ObjB26C;
+struct ObjBA7C;
+extern "C" WidA934 *_ZN3paf8PhWidget9FindChildEPKci(WidA934 *, const char *, s32);
+extern "C" void *_ZN3paf7PhPlane10WidgetTypeEv();
+extern "C" void *_ZN3paf6PhText10WidgetTypeEv();
+extern "C" void _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(WidA934 *, s32, void *, void *);
+extern "C" vec4 _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(WidA934 *, WidA934 *, const vec4 &);
+extern "C" void _ZN3paf8PhWidget13UpdateCamerasEv(WidA934 *);
+struct ObjB050;
+extern "C" void func_0000B050(void *, s32, ObjB050 *);
+extern "C" void func_0000B26C(ObjB26C *, WidA934 *);
+extern "C" void func_0000BA7C(ObjBA7C *, WidA934 *);
+extern "C" const f32 D_000418D8;
+
+#define FIND_TYPE_A934(field, name, typefn) do { \
+    const char *_nm = name; \
+    self->field = (_ZN3paf8PhWidget9FindChildEPKci(self->m14, _nm, 0) != 0 && \
+                   _ZN3paf8PhWidget9FindChildEPKci(self->m14, _nm, 0)->IsType(typefn()) != 0) \
+                  ? _ZN3paf8PhWidget9FindChildEPKci(self->m14, _nm, 0) : 0; \
+} while (0)
+
+extern "C" void func_0000A934(ObjA934 *self) {
+    self->m20 = D_00045A78;
+    FIND_TYPE_A934(m24, "ModeInfoBase", _ZN3paf7PhPlane10WidgetTypeEv);
+    FIND_TYPE_A934(m28, "ModeInfoLabel", _ZN3paf6PhText10WidgetTypeEv);
+    FIND_TYPE_A934(m50, "ModeInfoIcon", _ZN3paf7PhPlane10WidgetTypeEv);
+    self->m70 = 0;
+    if (__builtin_expect(self->m28 != 0, 0)) {
+        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->m28, 0x2000C, (void *)func_0000B050, self);
+        self->pos40 = _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(self->m28, 0, vec4(0.0f, 0.0f, 0.0f, D_000418D8));
+        self->m28->m1FE = false;
+        self->m28->m1FF = false;
+        _ZN3paf8PhWidget13UpdateCamerasEv(self->m28);
+    }
+    if (__builtin_expect(self->m24 != 0, 0)) {
+        self->pos30 = self->m24->getPos320();
+        self->m24->m1FE = false;
+        self->m24->m1FF = false;
+        _ZN3paf8PhWidget13UpdateCamerasEv(self->m24);
+    }
+    if (__builtin_expect(self->m50 != 0, 0)) {
+        self->pos60 = _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(self->m50, 0, vec4(0.0f, 0.0f, 0.0f, D_000418D8));
+        self->m50->m1FE = false;
+        self->m50->m1FF = false;
+        _ZN3paf8PhWidget13UpdateCamerasEv(self->m50);
+    }
+    func_0000B26C((ObjB26C *)self, self->m14);
+    func_0000BA7C((ObjBA7C *)self, self->m14);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000A934);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000AC14);
 
@@ -1280,7 +1504,74 @@ void func_0000B240(s32 arg0) {
     func_0000BDA0(arg0);
 }
 
+#if FW_VERSION == 100
+struct RcB26C {
+    virtual void v0();
+    virtual void v4();
+    s32 ref;
+};
+struct RCPtrB26C {
+    RcB26C *p;
+    ~RCPtrB26C() {
+        if (p != 0 && --p->ref <= 0) {
+            p->v4();
+        }
+    }
+};
+struct ObjB26C {
+    s32 w0;
+    void *view;
+    u8 pad8[0x74 - 8];
+    WidA934 *m74;
+    u8 pad78[0x8C - 0x78];
+    RcB26C *texA[14];
+    RcB26C *texB[14];
+    u8 padFC[4];
+    vec4 pos100;
+};
+extern "C" s32 _ZN3paf8PhWidget15ReorderChildrenEPKS0_S2_i(WidA934 *, WidA934 *, WidA934 *, s32);
+extern "C" void *_ZN3paf8PhButton10WidgetTypeEv();
+extern "C" RCPtrB26C _ZNK3paf4View10GetTextureEPKc(void *, const char *);
+extern "C" s32 sce_paf_private_sprintf(char *, const char *, ...);
+extern "C" const char D_000417F4[];
+extern "C" const char D_00041800[];
+extern "C" const char D_0004180C[];
+extern "C" const char *D_000417BC[14];
+extern "C" const f32 D_000418F4;
+
+struct NamesB26C { const char *n[14]; };
+
+extern "C" void func_0000B26C(ObjB26C *self, WidA934 *parent) {
+    WidA934 *w = _ZN3paf8PhWidget9FindChildEPKci(parent, D_000417F4, 0);
+    if (w == 0) return;
+    WidA934 *btn = (_ZN3paf8PhWidget9FindChildEPKci(w, D_00041800, 0) != 0 &&
+                    _ZN3paf8PhWidget9FindChildEPKci(w, D_00041800, 0)->IsType(_ZN3paf8PhButton10WidgetTypeEv()) != 0)
+                   ? _ZN3paf8PhWidget9FindChildEPKci(w, D_00041800, 0) : 0;
+    self->m74 = btn;
+    if (__builtin_expect(btn != 0, 0)) {
+        btn->flags &= 0xFFFF000F;
+        self->pos100 = _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(btn, 0, vec4(0.0f, 0.0f, 0.0f, D_000418F4));
+    }
+    func_0000B744((s32)self);
+    _ZN3paf8PhWidget15ReorderChildrenEPKS0_S2_i(w->parent, w, 0, 0x20);
+    NamesB26C names = *(const NamesB26C *)D_000417BC;
+    if (self->view == 0) return;
+    for (int i = 0; i < 14; i++) {
+        {
+            RCPtrB26C t = _ZNK3paf4View10GetTextureEPKc(self->view, names.n[i]);
+            func_00004FD4((s32)&self->texA[i], (s32)t.p);
+        }
+        char buf[32];
+        sce_paf_private_sprintf(buf, D_0004180C, names.n[i]);
+        {
+            RCPtrB26C t = _ZNK3paf4View10GetTextureEPKc(self->view, buf);
+            func_00004FD4((s32)&self->texB[i], (s32)t.p);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B26C);
+#endif
 
 void func_0000B514(s32 arg0, s32 arg1) {
     if (func_0000B58C(arg0, arg1) != 0) {
@@ -1384,7 +1675,41 @@ extern "C" void func_0000B744(s32 b0) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B78C);
 
+#if FW_VERSION == 100
+struct ObjBA7C {
+    u8 pad0[0x78];
+    WidA934 *m78;
+    WidA934 *m7C;
+    WidA934 *m80;
+    WidA934 *m84;
+    WidA934 *m88;
+};
+extern "C" const char D_00041850[];
+extern "C" const char D_00041868[];
+extern "C" const char D_00041888[];
+extern "C" const char D_000418A8[];
+extern "C" const char D_000418C0[];
+
+#define FIND_BTN_BA7C(field, name) do { \
+    self->field = (_ZN3paf8PhWidget9FindChildEPKci(self->m78, name, 0) != 0 && \
+                   _ZN3paf8PhWidget9FindChildEPKci(self->m78, name, 0)->IsType(_ZN3paf8PhButton10WidgetTypeEv()) != 0) \
+                  ? _ZN3paf8PhWidget9FindChildEPKci(self->m78, name, 0) : 0; \
+    if (self->field != 0) self->field->flags &= 0xFFFF000F; \
+} while (0)
+
+extern "C" void func_0000BA7C(ObjBA7C *self, WidA934 *parent) {
+    self->m78 = _ZN3paf8PhWidget9FindChildEPKci(parent, D_00041850, 0);
+    if (self->m78 == 0) return;
+    FIND_BTN_BA7C(m7C, D_00041868);
+    FIND_BTN_BA7C(m80, D_00041888);
+    FIND_BTN_BA7C(m84, D_000418A8);
+    FIND_BTN_BA7C(m88, D_000418C0);
+    _ZN3paf8PhWidget15ReorderChildrenEPKS0_S2_i(self->m78->parent, self->m78, 0, 0x20);
+    func_0000BDA0((s32)self);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000BA7C);
+#endif
 
 extern "C" void func_0000BD10(s32 a0, s32 *a1);
 

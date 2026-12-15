@@ -40,7 +40,24 @@ struct Slot6Obj {
 extern Slot6Obj *D_00061E04;
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00002048);
+extern "C" void _ZN14MuBuf_00001290D1Ev(void *);
+struct ViewArg2048 {
+    s32 w0, w4;
+    s32 buf[4];
+    ~ViewArg2048() { _ZN14MuBuf_00001290D1Ev(buf); }
+};
+extern "C" ViewArg2048 _ZNK3paf4View6GetArgEPKc(void *, const char *);
+extern "C" s32 _ZNK3paf4View8ArgumentcviEv(const ViewArg2048 *);
+extern "C" void func_00002840(s32);
+extern "C" char D_0005B8AC[];
+extern "C" const char D_00002048[];
+
+extern "C" void func_00002048() {
+    _ZN3paf4View8PageOpenEPKcii((s32)D_00061DFC, (M2C_UNK *)"music_page_background", 0, 0);
+    _ZN3paf4View8PageOpenEPKcii((s32)D_00061DFC, (M2C_UNK *)D_0005B8AC, 0, 0);
+    ViewArg2048 arg = _ZNK3paf4View6GetArgEPKc((void *)D_00061DFC, D_00002048);
+    func_00002840(_ZNK3paf4View8ArgumentcviEv(&arg));
+}
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B8AC);
 

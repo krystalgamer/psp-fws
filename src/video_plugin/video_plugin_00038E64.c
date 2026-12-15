@@ -842,7 +842,136 @@ s32 func_0003B388(void *arg0, s32 arg1) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct Sub3B394 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual u32 v10(); /* +0x10 (4) */
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
+    virtual void v9(); virtual void v10_(); virtual void v11(); virtual void v12();
+    virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16();
+    virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20();
+    virtual void v21(); virtual void v22();
+    virtual s32 v5C(); /* +0x5C (23) */
+    virtual void v60(); /* +0x60 (24) */
+};
+struct Blk344_3B394 {
+    u32 w0;
+    u32 w4;
+    u8 pad8[0x344 - 8];
+};
+struct Req3B394 {
+    u32 w0, w4, w8, wC, w10, w14, w18, w1C, w20;
+};
+struct Obj3B394 {
+    u8 pad0[0x94];
+    Sub3B394 *m94;
+    u8 pad98[4];
+    u8 m9C[8];
+    u32 mA4;
+    u8 padA8[0xC4 - 0xA8];
+    s32 mC4;
+    u8 padC8[0xE0 - 0xC8];
+    union {
+        Blk344_3B394 mE0;
+        struct {
+            u32 mE0_w0;
+            u32 mE4;
+            u8 padE8[0x398 - 0xE8];
+            u32 m398;
+            u8 pad39C[0x3A8 - 0x39C];
+            u32 m3A8;
+            u8 pad3AC[0x3B4 - 0x3AC];
+            u32 m3B4;
+            u8 pad3B8[0x3E0 - 0x3B8];
+            char m3E0[0x44];
+        };
+    };
+    Blk344_3B394 m424;
+    u8 pad768[8];
+    volatile s32 m770;
+    volatile s32 m774;
+    volatile s32 m778;
+    s32 m77C;
+    volatile s32 m780;
+    volatile bool m784;
+    u8 pad785[3];
+    s32 m788;
+    s32 m78C;
+    u8 pad790[0xA1C - 0x790];
+    u8 mA1C[4];
+};
+struct S3EE18;
+struct Obj3D714;
+struct Param3D714;
+extern "C" s32 func_0003D364(void *, void *, void *);
+extern "C" s32 func_0003D714(Obj3D714 *, Param3D714 *);
+extern "C" s32 sceIoOpen(const char *, s32, s32);
+extern "C" s32 func_0003ED1C(u8 *, s32, s32, s32);
+extern "C" s32 func_0003EE18(S3EE18 *, u8);
+extern "C" void func_0003B878(void *);
+
+extern "C" s32 func_0003B394(Obj3B394 *self, s32 seq) {
+    if (self->mC4 != seq) return 0;
+    if (self->m774 == 1) {
+        self->m94->v5C();
+        func_00021BC0((s32)self->m94, self->m78C);
+        self->m424 = self->mE0;
+        s32 r = func_0003D364(self, &self->mA4, &self->m424);
+        if (r != 0) {
+            func_00021BC0((s32)self->m94, self->m788);
+            self->m94->v60();
+            return r;
+        }
+        func_00021BC0((s32)self->m94, self->m788);
+        self->m94->v60();
+        ((void (*)(void *))func_0002C61C)(&self->m9C);
+        func_0003EE18((S3EE18 *)&self->mA1C, 1);
+        ((void (*)(void *))func_0002C600)(&self->m9C);
+        func_0003B878(self);
+        return 0;
+    }
+    if (self->m774 != 0) return 0;
+    self->m94->v5C();
+    func_00021BC0((s32)self->m94, self->m788);
+    s32 r = func_0003D364(self, &self->mA4, &self->mE0);
+    if (r != 0) {
+        self->m94->v60();
+        return r;
+    }
+    u32 cnt = self->m94->v10();
+    if (self->mE4 + 1 < cnt) {
+        Req3B394 req;
+        req.w0 = self->mA4;
+        req.w4 = self->m3A8;
+        req.w8 = 0xFFFF;
+        req.w10 = 0xFFFF;
+        req.w18 = 0xFFFF;
+        req.w20 = 0;
+        func_00021BC0((s32)self->m94, self->m78C);
+        r = func_0003D364(self, &req, &self->m424);
+        if (r != 0) {
+            self->m94->v60();
+            return r;
+        }
+        func_00021BC0((s32)self->m94, self->m788);
+    }
+    r = func_0003D714((Obj3D714 *)self, (Param3D714 *)&self->mE0);
+    if (r != 0) {
+        self->m94->v60();
+        return r;
+    }
+    self->m94->v60();
+    self->m770 = sceIoOpen(self->m3E0, 1, 0x1B6);
+    if (self->m770 <= 0) return -1;
+    self->m784 = false;
+    func_0003ECCC(&self->mA1C, self->m770);
+    func_0003ED1C(self->mA1C, (s32)self->m398, (s32)(self->m3B4 - self->m398), -1);
+    self->m774 = 2;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003B394);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003B624);
 
