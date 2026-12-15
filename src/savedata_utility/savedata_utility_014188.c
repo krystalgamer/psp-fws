@@ -300,7 +300,79 @@ s32 func_00015654(const char *name, s32 *b, s32 slot) {
     return r;
 }
 
+#if FW_VERSION == 100
+struct Param15758 {
+    s32 w0, w4, w8;
+    const char *path;
+};
+struct IoStat15758 {
+    u32 w0, w4;
+    s32 size;
+    u8 pad[0x54];
+};
+struct BufEnt15758 {
+    void *ptr;
+    u16 size;
+    u16 pad;
+};
+extern "C" const char D_000255C8[];
+extern "C" const char D_00025560[];
+extern "C" const char D_0002556C[];
+
+extern "C" s32 func_00015758(const char *dir, Param15758 *param, s32 idx) {
+    if (param == 0) return (s32)0x80084002;
+    if (param->path == 0) return (s32)0x8008400D;
+    if (sce_paf_private_memcmp((void *)D_000255C8, (void *)param->path, sce_paf_private_strlen((void *)D_000255C8)) != 0) {
+        return (s32)0x8008400D;
+    }
+    IoStat15758 st;
+    char dstPath[0x100];
+    sce_paf_private_sprintf(dstPath, (void *)D_00025560, D_0002556C, dir, D_00020560[idx]);
+    s32 r = sceIoGetstat((void *)param->path, &st);
+    if (r != 0) {
+        if (r == (s32)0x80010002 || r == (s32)0x80000202) return (s32)0x8008400D;
+        return r;
+    }
+    s32 fdIn = sceIoOpen((void *)param->path, 1, 0x124);
+    if (fdIn < 0) return (s32)0x80081086;
+    s32 fdOut = sceIoOpen(dstPath, 0x202, 0x1FF);
+    if (fdOut < 0) {
+        sceIoClose(fdIn);
+        return (s32)0x80081006;
+    }
+    s32 bufId = func_0001538C();
+    if (bufId < 0) return bufId;
+    func_00015374(bufId, 1);
+    s32 chunk = ((BufEnt15758 *)D_000205BC)[bufId].size;
+    s32 fileSize = st.size;
+    if (chunk > fileSize) chunk = fileSize;
+    s32 written = 0;
+    while (written < fileSize) {
+        s32 rd = sceIoRead(fdIn, ((BufEnt15758 *)D_000205BC)[bufId].ptr, chunk);
+        if (rd < 0) {
+            r = (s32)0x80082002;
+            goto done;
+        }
+        s32 wr = sceIoWrite(fdOut, ((BufEnt15758 *)D_000205BC)[bufId].ptr, rd);
+        written += wr;
+        if (wr < 0) {
+            r = (s32)0x80082003;
+            goto done;
+        }
+        if (written + chunk > fileSize) {
+            chunk = fileSize - written;
+        }
+    }
+    r = 0;
+done:
+    sceIoClose(fdIn);
+    sceIoClose(fdOut);
+    func_00015374(bufId, 0);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_00015758);
+#endif
 
 Class_000202C8::Class_000202C8(s32 n) : unk4(0), unk8(0), unkC(0), unk10(0), unk14(0), unk18(0), unk1C(0) {
     unk20.ReserveAtLeast(n);
