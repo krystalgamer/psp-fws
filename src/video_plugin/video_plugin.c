@@ -1088,7 +1088,48 @@ s32 func_00001F04(s32 arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern u8 D_00045A20;
+extern u8 D_00045A28;
+extern s32 D_00045A2C;
+extern "C" s32 func_0000C2B8(void *, s32, s32);
+extern "C" void func_00017828(void *, void *, s32, s32, s32);
+struct Obj1F68 {
+    u8 pad0[0x10];
+    void *w10;
+    s32 w14;
+    s32 w18;
+    void Set(void *a, s32 b, s32 c) {
+        w10 = a;
+        w14 = b;
+        w18 = c;
+    }
+};
+extern "C" s32 func_00001F68(s32 arg0, s32 arg1, s32 arg2) {
+    s32 ret = 0;
+    D_00045A20 = 0;
+    D_00045A28 = 0;
+    D_00045A2C = 0;
+    s32 p = func_0000BF00(D_00045A30);
+    D_00045A38 = (void **)p;
+    if (p != 0) {
+        ret = func_0000C2B8((void *)p, arg1, arg2);
+        if (ret != 0) {
+            return ret;
+        }
+        ((Obj1F68 *)D_00045A38)->Set(D_00045A3C, D_00045A74, D_00045B04);
+    }
+    if (D_00045A3C != 0) {
+        func_00001A80((s32)D_00045A3C, (s32)D_00045A38);
+    }
+    void *obj = operator new(0x90);
+    func_00017828(obj, D_00045A38, arg0, arg1, arg2);
+    D_00045A34 = (s32)obj;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00001F68);
+#endif
 
 void func_00002084(void *arg0) {
     s32 temp_s0;
@@ -1121,7 +1162,71 @@ void func_00002084(void *arg0) {
     func_000098C8();
 }
 
+#if FW_VERSION == 100
+extern s32 D_00045A24;
+extern char D_00002584[];
+extern "C" void func_000036BC(void);
+extern "C" void func_00016CD8(void);
+extern "C" s32 func_0001729C(void *);
+extern "C" void func_000023F0(s32, s32);
+extern "C" void *_ZN3paf9Framework8InstanceEv(void);
+extern "C" paf::PhSRender *_ZN3paf8PhAppear12ShadowRenderEv(void);
+struct PhW2188 {
+    u8 pad0[0x1FE];
+    bool vis;
+    bool dirty;
+    void SetVis(bool v) {
+        vis = v;
+        dirty = v;
+        ((paf::PhWidget *)this)->UpdateCameras();
+    }
+};
+class Obj2188 {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual void v3(); virtual void v4(); virtual void v5();
+    paf::View *view;
+    s32 w8;
+    void *page;
+    bool b10;
+    u8 pad11[3];
+    PhW2188 *w14;
+    bool b18;
+};
+struct Fw2188 { u8 pad0[0x8C]; bool b8C; };
+extern "C" s32 func_00002188(s32 flag_arg) {
+    u8 flag = flag_arg;
+    func_000036BC();
+    func_00016CD8();
+    Obj2188 *p = (Obj2188 *)D_00045A3C;
+    if (p != 0 && p->b10 && p->w14 != 0) {
+        p->w14->SetVis(false);
+        if (p->b18 && func_000171C8((s32)p) == 0) {
+            Obj2188 *q = (Obj2188 *)func_0001729C(p);
+            if (q != 0 && func_000171C8((s32)q) == 0) {
+                q->v5();
+                if (q->view != 0 && q->page != 0) {
+                    q->view->PageActivate(q->page);
+                }
+            }
+        }
+    }
+    Fw2188 *fw = (Fw2188 *)_ZN3paf9Framework8InstanceEv();
+    fw->b8C = *(bool *)&D_00045A22;
+    if (D_00045A24 >= 0) {
+        paf::PhSRender *sr = _ZN3paf8PhAppear12ShadowRenderEv();
+        sr->SetStyle(6, D_00045A24);
+        D_00045A24 = -1;
+    }
+    paf::View *v = (paf::View *)paf::View::Find(D_00002584);
+    if (v != 0) {
+        paf::View::Unload(v, (void (*)(const char *))func_00003F9C);
+    }
+    func_000023F0(2, flag);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00002188);
+#endif
 
 extern "C" void func_00016CD8(void);
 extern const char D_00040A4C[];
