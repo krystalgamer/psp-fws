@@ -3703,7 +3703,36 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D504);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" const char D_00062330[];
+struct ObjD59C {
+    u8 pad[0x28];
+    paf::PhXmList *m28;
+};
+static inline vec4 mkvec4_D59C(float x, float y, float z, float w) {
+    vec4 v; v.x = x; v.y = y; v.z = z; v.w = w; return v;
+}
+
+extern "C" M2C_UNK func_0000D59C(s32 a0) {
+    ObjD59C *self = (ObjD59C *)a0;
+    if (__builtin_expect(self->m28 != 0, 0)) {
+        _ZN3paf8PhXmList8FocusOutEf(self->m28, 0.0f);
+        self->m28->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
+        vec4 pos = ((paf::PhWidget *)self->m28)->GetPos(0, mkvec4_D59C(0.0f, 0.0f, 0.0f, 1.0f));
+        pos.x = -144.0f;
+        ((paf::PhWidget *)self->m28)->SetAnim(0x1000001, 200.0f, 0.0f, 4, pos);
+    }
+    paf::View *v = (paf::View *)paf::View::Find(D_00062330);
+    if (v != 0) {
+        void *iface = v->GetInterface(1);
+        if (iface != 0) {
+            (*(void (**)(s32))((u8 *)iface + 0x18))(6);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D59C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_0000BE28(void *, f32);
