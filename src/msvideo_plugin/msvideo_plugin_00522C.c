@@ -3470,7 +3470,53 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B0AC);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern char D_00046D64[];
+extern "C" s32 _ZN3paf8PhXmList10SetItemNumEi(void *, s32);
+class ListB178 {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26();
+    virtual void v6C(s32, s32);
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
+    virtual void vB0(const WStr6A14 &, s32);
+};
+struct Sub24 { u8 pad0[0x10]; s32 w10; };
+struct ObjB178 {
+    u8 pad0[4];
+    s32 view;
+    u8 pad8[0x1C];
+    Sub24 *p24;
+    ListB178 *list;
+    u8 pad2C[0x2C];
+    bool b58;
+};
+extern "C" void func_0000B178(s32 arg0) {
+    ObjB178 *a = (ObjB178 *)arg0;
+    if (a->list == 0 || a->p24 == 0) return;
+    _ZN3paf8PhXmList10SetItemNumEi(a->list, a->p24->w10);
+    if (a->p24->w10 == 0) {
+        if (a->list != 0) {
+            _ZN3paf8PhXmList10SetItemNumEi(a->list, 1);
+            a->list->v6C(0x30, 4);
+            a->list->vB0(WStr6A14((const u16 *)scePaf_BB3CBD19(a->view, (s32)D_00046D64, -1)), 4);
+        }
+        a->b58 = true;
+    } else {
+        a->b58 = false;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B178);
+#endif
 #endif
 
 #if FW_VERSION == 201

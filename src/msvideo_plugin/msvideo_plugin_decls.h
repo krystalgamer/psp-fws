@@ -5790,7 +5790,11 @@ void func_0000A7B4(void);
 void func_0000A7B4_a(s32, s32, s32, s32) __asm__("func_0000A7B4");
 void func_0000A820(s32 arg0);
 void func_0000A9AC(void *arg0, s32 arg1, s32 arg2);
+#if FW_VERSION == 100
+void func_0000B178(s32);
+#else
 s32 func_0000B178(s32);
+#endif
 #if FW_VERSION == 100
 void func_0000B6AC(struct Unk_func_0000B6AC_0 *arg0, s32 a1, s32 a2);
 #else
