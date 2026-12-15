@@ -1015,7 +1015,229 @@ void func_00002204(u32 arg0, u32 arg1, M2C_UNK arg2) {
     }
 }
 
+#if FW_VERSION == 100
+extern u32 D_00009678;
+extern char D_00006EE4[];
+extern char D_00006F04[];
+
+typedef struct {
+    u32 unk0;
+    void *buf; /* 0x4 */
+    u32 unk8[6];
+} SceLoadCoreBootModuleInfo100; /* 0x20 */
+
+typedef struct {
+    u32 unk0[7]; /* 0x1C = 28 bytes */
+} SceLoadCoreProtectInfo100;
+
+typedef struct {
+    u32 memBase; /* 0x0 */
+    u32 memSize; /* 0x4 */
+    s32 loadedModules; /* 0x8 */
+    s32 numModules; /* 0xC */
+    SceLoadCoreBootModuleInfo100 *modules; /* 0x10 */
+    u32 unk14; /* 0x14 */
+    u32 unk18; /* 0x18 */
+    s32 numProtects; /* 0x1C */
+    SceLoadCoreProtectInfo100 *protects; /* 0x20 */
+    u32 unk24[7]; /* 0x24..0x3F -> 0x40 total */
+} SceLoadCoreBootInfo100;
+
+typedef struct {
+    u32 unk0; /* 0x0 */
+    u32 numTotalLibs; /* 0x4 */
+    s32 libs[9]; /* 0x8 */
+    u32 numKernelLibs; /* 0x2C */
+} SceSysMemThreadConfig100;
+
+typedef struct {
+    u32 bootCBFunc; /* 0x0 */
+    s32 gp; /* 0x4 */
+} SceBootCallback100;
+
+static inline void lcAssert2284(const char *file, const char *func, s32 line) {
+    Kprintf(D_00006EE4, file, func, line);
+    sceKernelAssert(0, 0);
+}
+
+void func_00002284(SceLoadCoreBootInfo100 *bootInfo, SceSysMemThreadConfig100 *threadConfig) {
+    SceLoadCoreExecFileInfo execInfo;
+    u32 pad[4]; /* pad execInfo from 0xAC to 0xC0 */
+    s32 status;
+    SceUID memId;
+    SceUID gzipMemId = 0;
+    SceUID modMemId = 0;
+    SceLoadCoreBootInfo100 *lcBootInfo;
+    u32 sr;
+    s32 i;
+    u32 level;
+    u32 sz;
+    SceBootCallback100 *cbPtr;
+
+    __asm__ __volatile__("mfc0 %0, $12" : "=r"(sr));
+    D_00009678 = sr;
+    sr &= ~0x1F;
+    __asm__ __volatile__("mtc0 %0, $12" : : "r"(sr));
+
+    memId = sceKernelAllocPartitionMemory(1, "SceLoadCoreBootInfo", 1, sizeof(SceLoadCoreBootInfo100), 0);
+    if (memId < 0) {
+        Kprintf("loadcore.c:%s:Cannot allocate memory: res=0x%08x\n", "SysBoot", memId);
+        lcAssert2284(D_00006F04, "SysBoot", 0x568);
+    }
+    {
+        void *p = sceKernelGetBlockHeadAddr(memId);
+        func_00000A7C((u32 *)bootInfo, (u32 *)p, sizeof(SceLoadCoreBootInfo100) >> 2);
+        lcBootInfo = (SceLoadCoreBootInfo100 *)p;
+    }
+
+    if (lcBootInfo->numModules > 0) {
+        sz = lcBootInfo->numModules * sizeof(SceLoadCoreBootModuleInfo100);
+        SceLoadCoreBootModuleInfo100 *mods;
+        memId = sceKernelAllocPartitionMemory(1, "SceLoadCoreBootModuleInfo", 1, sz, 0);
+        if (memId < 0) {
+            Kprintf("loadcore.c:%s:Cannot allocate memory: res=0x%08x\n", "SysBoot", memId);
+            lcAssert2284(D_00006F04, "SysBoot", 0x57E);
+        }
+        mods = (SceLoadCoreBootModuleInfo100 *)sceKernelGetBlockHeadAddr(memId);
+        func_00000A7C((u32 *)lcBootInfo->modules, (u32 *)mods, sz >> 2);
+        lcBootInfo->modules = mods;
+    } else {
+        lcBootInfo->modules = NULL;
+    }
+
+    if (lcBootInfo->numProtects != 0) {
+        sz = lcBootInfo->numProtects * sizeof(SceLoadCoreProtectInfo100);
+        SceLoadCoreProtectInfo100 *prots;
+        memId = sceKernelAllocPartitionMemory(1, "SceLoadCoreProtectInfo", 1, sz, 0);
+        if (memId < 0) {
+            Kprintf("loadcore.c:%s:Cannot allocate memory: res=0x%08x\n", "SysBoot", memId);
+            lcAssert2284(D_00006F04, "SysBoot", 0x59A);
+        }
+        prots = (SceLoadCoreProtectInfo100 *)sceKernelGetBlockHeadAddr(memId);
+        func_00000A7C((u32 *)lcBootInfo->protects, (u32 *)prots, sz >> 2);
+        lcBootInfo->protects = prots;
+    }
+
+    SceBootCallback100 *bootCallbacks = (SceBootCallback100 *)__builtin_alloca(lcBootInfo->numModules * sizeof(SceBootCallback100));
+        g_loadCore.bootCallBacks = bootCallbacks;
+        bootCallbacks[0].bootCBFunc = 0;
+        sceKernelSetBootCallbackLevel((s32 (*)(void *, s32, void *))func_00001ECC, 3, &status);
+
+        for (i = lcBootInfo->loadedModules; i < lcBootInfo->numModules; i++) {
+            SceLoadCoreBootModuleInfo100 *m = &lcBootInfo->modules[i];
+            void *fileBuf = m->buf;
+            SceModule *mod;
+
+            func_00005E30(&execInfo, 0, 0xC0);
+            execInfo.apiType = 0;
+            execInfo.topAddr = NULL;
+            execInfo.modeAttribute = 0;
+            sceKernelCheckExecFile(fileBuf, &execInfo);
+            if (execInfo.execAttribute & 1) {
+                gzipMemId = sceKernelAllocPartitionMemory(1, "SceLoadcoreGzipBuffer", 1, execInfo.decSize, 0);
+                execInfo.topAddr = sceKernelGetBlockHeadAddr(gzipMemId);
+                sceKernelCheckExecFile(fileBuf, &execInfo);
+                fileBuf = execInfo.fileBase;
+                execInfo.topAddr = NULL;
+                status = sceKernelProbeExecutableObject(fileBuf, &execInfo);
+            } else {
+                status = sceKernelProbeExecutableObject(fileBuf, &execInfo);
+            }
+            if (status < 0) {
+                Kprintf("loadcore.c:%s:sceKernelProbeExecutableObject failed 0x%08x\n", "SysBoot", status);
+            } else {
+                switch (execInfo.elfType) {
+                case 1:
+                case 2:
+                    if (execInfo.topAddr != NULL) {
+                        Kprintf("loadcore.c:%s:execFileInfo.topaddr 0x%08x\n", "SysBoot", execInfo.topAddr);
+                        Kprintf("loadcore.c:%s:something wrong\n", "SysBoot");
+                    }
+                    if (execInfo.modInfoAttribute & 0x1000) {
+                        modMemId = sceKernelAllocPartitionMemory(1, "SceLoadcorePRXKernel", 0, execInfo.modCodeSize, 0);
+                        execInfo.topAddr = sceKernelGetBlockHeadAddr(modMemId);
+                    } else {
+                        modMemId = sceKernelAllocPartitionMemory(2, "SceLoadcorePRXUser", 0, execInfo.modCodeSize, 0);
+                        execInfo.topAddr = sceKernelGetBlockHeadAddr(modMemId);
+                    }
+                    break;
+                case -1:
+                case 0:
+                case 3:
+                default:
+                    Kprintf("loadcore.c:%s:Unsupported type %d, i=%d\n", "SysBoot", execInfo.elfType, i);
+                    lcAssert2284(D_00006F04, "SysBoot", 0x626);
+                    break;
+                }
+            }
+            status = sceKernelLoadExecutableObject(fileBuf, &execInfo);
+            if (status < 0) {
+                Kprintf("loadcore.c:%s:sceKernelLoadExecutableObject failed 0x%08x\n", "SysBoot", status);
+            }
+            if (gzipMemId > 0) {
+                status = sceKernelFreePartitionMemory(gzipMemId);
+                if (status < 0) {
+                    Kprintf("loadcore.c:%s:sceKernelFreePartitionMemory failed 0x%08x: res\n", "SysBoot");
+                }
+                gzipMemId = 0;
+            }
+            func_00002144(execInfo.exportsInfo, execInfo.exportsSize);
+            sz = execInfo.importsSize;
+            if ((u32)execInfo.importsInfo != 0xFFFFFFFF) {
+                sceKernelLinkLibraryEntries((s32)execInfo.importsInfo, sz);
+            }
+            sceKernelIcacheClearAll();
+            sceKernelDcacheWBinvAll();
+            mod = sceKernelAllocModule(&execInfo);
+            mod->moduleBlockId = modMemId;
+            sceKernelRegisterModule(mod);
+            func_00002204((u32)execInfo.exportsInfo, execInfo.exportsSize, (s32)mod);
+            if (func_00005BF8(mod->modName, "sceInit") == 0) {
+                lcBootInfo->loadedModules = i + 1;
+                ((s32 (*)(s32, void *))execInfo.entryAddr)(4, lcBootInfo);
+                break;
+            }
+            ((s32 (*)(s32, void *))execInfo.entryAddr)(0, NULL);
+        }
+
+        func_00001ED4(lcBootInfo);
+        func_000029D8(NULL);
+
+        for (i = threadConfig->numKernelLibs; (u32)i < threadConfig->numTotalLibs; i++) {
+            status = sceKernelRegisterLibrary(threadConfig->libs[i]);
+            if (status != 0) {
+                Kprintf("loadcore.c:%s:sceKernelRegisterLibraryForUser failed 0x%08x\n", "SysBoot", status);
+            }
+        }
+
+        for (level = 0; level < 4; level++) {
+            if (level == 3) {
+                g_loadCore.bootCallBacks = NULL;
+            }
+            for (cbPtr = bootCallbacks; cbPtr->bootCBFunc != 0; cbPtr++) {
+                if ((cbPtr->bootCBFunc & 3) == level) {
+                    if (level == 3) {
+                        ((void (*)(void *, s32, void *))(cbPtr->bootCBFunc & ~3))((u8 *)cbPtr + 2, 1, NULL);
+                    } else {
+                        ((void (*)(void *, s32, void *))(cbPtr->bootCBFunc & ~3))(bootCallbacks, 1, NULL);
+                    }
+                }
+            }
+            if (level == 2) {
+                while (cbPtr > bootCallbacks) {
+                    cbPtr--;
+                    if ((cbPtr->bootCBFunc & 3) == 3) {
+                        break;
+                    }
+                    cbPtr->bootCBFunc = 0;
+                }
+            }
+        }
+        Kprintf("loadcore.c:%s:Does not reach here!!!\n", "SysBoot");
+}
+#else
 INCLUDE_ASM("nonmatchings/loadcorei", func_00002284);
+#endif
 
 s32 sceKernelSetBootCallbackLevel(s32 (*bootCBFunc)(void *, s32, void *), u32 flag, s32 *status) {
     u32 *cb = g_loadCore.bootCallBacks;
