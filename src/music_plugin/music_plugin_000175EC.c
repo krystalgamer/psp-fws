@@ -23,7 +23,28 @@ extern "C" s32 func_000176EC(s32 arg0, void *arg1) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_000175EC(void);
+extern "C" s32 func_00017768(s32 arg0, void *arg1, s32 arg2) {
+    switch (func_000175EC()) {
+        case 0x2030:
+        case 0x100282E:
+        case 0x10028B9:
+        case 0x4002900:
+            return 1;
+        case 0x10055AA:
+            break;
+        case 0x10055FF:
+        case 0x400A900:
+        case 0x400AA00:
+        default:
+            break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000175EC", func_00017768);
+#endif
 
 extern "C" s32 func_000175EC(void);
 extern "C" s32 func_000177DC(void) {

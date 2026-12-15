@@ -151,7 +151,98 @@ s32 func_00015B18(s32 arg0, s32 arg1, s32 arg2) {
     return var_v0;
 }
 
+#if FW_VERSION == 100
+namespace {
+struct SdReadObj {
+    void *m0;
+    s32 m4;
+    void *m8;
+    char dir[0xE0];
+    char name[0xE];
+    u16 openFlags;
+};
+struct SdIoStat {
+    u32 w0, w4;
+    s64 size;
+    u8 pad[0x50];
+};
+}
+extern "C" const char D_000229A0[];
+extern "C" s32 func_00013234(SdReadObj *, const char *, void *);
+extern "C" s32 sceSdCreateList(void *, s32, s32, void *, s32);
+extern "C" s32 sceSdCleanList(void *);
+extern "C" s32 func_00015E20(s32, void *, s32, void *, void *, s32, s32);
+
+extern "C" s32 func_00015B2C(SdReadObj *self, const char *filename, void *buf, u32 bufSize, s32 a4, s32 a5) {
+    s32 fd = -1;
+    if (self == 0) return (s32)0x80082002;
+    if (self->m0 == 0 || self->m8 == 0) return (s32)0x8008200E;
+    if (buf == 0 || bufSize == 0) return 0;
+    if (((s32 (*)(const char *))func_00015EAC)(filename) < 0) return (s32)0x80083015;
+    char path[0x100];
+    u8 mac[0x10];
+    u8 key[0x20];
+    u8 sdCtx[0x30];
+    u8 listCtx[0x20];
+    u8 hdr[0x10];
+    SdIoStat st;
+    sce_paf_private_sprintf(path, (void *)D_000229A0, self->dir, filename);
+    s32 r = sceIoGetstat(path, &st);
+    if (r != 0) return r;
+    if (st.size - 0x10 > (s64)bufSize) return (s32)0x8008400D;
+    if ((s32)st.size - 0x10 < 0) return (s32)0x80083004;
+    sce_paf_private_memset(key, 0, 0x20);
+    r = func_00013234(self, filename, key);
+    if (r != 0) return r;
+    r = sceSdSetIndex(sdCtx, 1);
+    if (r >= 0) {
+        fd = sceIoOpen(path, self->openFlags | 1, 0x124);
+        if (fd < 0) return fd;
+        sce_paf_private_memcpy(self->name, filename, 0xD);
+        r = sceIoRead(fd, hdr, 0x10);
+        if (r >= 0) {
+            r = sceSdCreateList(listCtx, 1, 2, hdr, 0);
+            if (r >= 0) {
+                r = sceSdRemoveValue(sdCtx, hdr, 0x10);
+                if (r < 0) return (s32)0x80082002;
+                s32 readBytes = func_00015E20(fd, buf, (s32)st.size - 0x10, sdCtx, listCtx, a4, a5);
+                if (readBytes >= 0) {
+                    r = sceSdCleanList(listCtx);
+                    if (r >= 0) {
+                        sce_paf_private_memset(mac, 0, 0x10);
+                        r = sceSdGetLastIndex(sdCtx, mac, 0);
+                        if (r >= 0) {
+                            if (sce_paf_private_memcmp(mac, key + 0xD, 0x10) == 0) {
+                                s32 c = sceIoClose(fd);
+                                if (c < 0) return c;
+                                return readBytes;
+                            } else {
+                                sce_paf_private_memset(buf, 0, bufSize);
+                                r = (s32)0x80083003;
+                            }
+                        } else {
+                            r = (s32)0x80082002;
+                        }
+                    } else {
+                        r = (s32)0x80082002;
+                    }
+                } else {
+                    sce_paf_private_memset(buf, 0, bufSize);
+                    r = (s32)0x80082002;
+                }
+            } else {
+                r = (s32)0x80082002;
+            }
+        }
+    } else {
+        r = (s32)0x80082002;
+    }
+    sceIoClose(fd);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_00015B2C);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_00015E20);
 
