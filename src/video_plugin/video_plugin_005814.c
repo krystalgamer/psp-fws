@@ -473,17 +473,80 @@ extern "C" void func_00008DD4(void *a0, s32 arg1, s32 arg2, u8 arg3) {
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008DD4);
 #endif
 
+#if FW_VERSION == 100
+enum PSJS_EXCEPTION_TYPE { PSJS_EX_5 = 5 };
+extern "C" s32 _ZNK9PSJSValue7IsClassEPKt(const void *, const u16 *);
+extern "C" const u16 *_Z20PSJS_ClassType_Arrayv(void);
+extern "C" s32 _ZNK9PSJSValue7ToInt32Ev(const void *);
+extern "C" void *_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextb(const PSJSContext &, bool);
+extern "C" void *_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti(const PSJSContext &, s32);
+extern "C" void *_Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc(const PSJSContext &, PSJS_EXCEPTION_TYPE, const char *);
+extern "C" void _ZN9PSJSValueaSEP13PSJSValueImpl(void *, void *);
+extern "C" bool func_00017D34(s32);
+
+struct PSJSValInit8EC4 : PSJSValue {
+    PSJSValInit8EC4() { impl = 0; }
+};
+struct ArrObj8EC4 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14();
+    virtual void v18(void *, PSJSValue *);
+    virtual void v1C(); virtual void v20();
+    virtual s32 v24(s32, PSJSValue *);
+};
+struct Sub8EC4 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
+    virtual void vB0(); virtual void vB4(); virtual void vB8();
+    virtual s32 vBC(s32 *, s32);
+};
+struct Obj8EC4 { u8 pad[0x20]; u8 *p20; void *p24; Sub8EC4 *p28; };
+struct Impl8EC4 { s32 w0; s32 type; Obj8EC4 *obj; };
+struct Val8EC4 { Impl8EC4 *impl; };
+
+extern "C" s32 func_00008EC4(const PSJSContext &ctx, const Val8EC4 &selfVal, s32 a2, s32 argc, const Val8EC4 *argv, void *retVal) {
+    if (!_ZNK9PSJSValue7IsClassEPKt(&selfVal, (const u16 *)&D_00041338)) {
+        _ZN9PSJSValueaSEP13PSJSValueImpl(retVal, _Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc(ctx, PSJS_EX_5, "Controller.prototype.setUserData()"));
+        return 0;
+    }
+    s32 res = 0;
+    if (argc > 0 && _ZNK9PSJSValue7IsClassEPKt(&argv[0], _Z20PSJS_ClassType_Arrayv())) {
+        Obj8EC4 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+        ArrObj8EC4 *arr = (argv[0].impl && argv[0].impl->type == 9) ? (ArrObj8EC4 *)argv[0].impl->obj : 0;
+        PSJSValInit8EC4 lenVal;
+        arr->v18(obj->p20 + 0x5C, &lenVal);
+        s32 len = _ZNK9PSJSValue7ToInt32Ev(&lenVal);
+        if (len <= 0x40) {
+            s32 buf[64];
+            PSJSValInit8EC4 elemVal;
+            for (s32 i = 0; i < len; i++) {
+                arr->v24(i, &elemVal);
+                buf[i] = _ZNK9PSJSValue7ToInt32Ev(&elemVal);
+            }
+            if (obj->p28->vBC(buf, len) == 0) {
+                res = 1;
+            }
+        }
+    }
+    _ZN9PSJSValueaSEP13PSJSValueImpl(retVal, _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti(ctx, res));
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008EC4);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000090C0);
 
 #if FW_VERSION == 100
-enum PSJS_EXCEPTION_TYPE { PSJS_EX_5 = 5 };
-extern "C" s32 _ZNK9PSJSValue7IsClassEPKt(const void *, const u16 *);
-extern "C" void *_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextb(const PSJSContext &, bool);
-extern "C" void *_Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc(const PSJSContext &, PSJS_EXCEPTION_TYPE, const char *);
-extern "C" void _ZN9PSJSValueaSEP13PSJSValueImpl(void *, void *);
-extern "C" bool func_00017D34(s32);
 struct Sub9290 { u8 pad[0xAC]; u8 bAC; };
 struct Obj9290 { u8 pad[0x20]; Sub9290 *p20; s32 w24; };
 struct Impl9290 { s32 w0; s32 type; Obj9290 *obj; };
