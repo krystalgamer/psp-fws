@@ -482,10 +482,17 @@ typedef struct SceFpl {
 
 /* "Vpl" uid type data (partial) */
 typedef struct SceVpl {
-    u32 unk0;
+    void *opt;
     SceUID heapId; /* 0x04 */
     s32 poolSize; /* 0x08 */
 } SceVpl;
+
+typedef struct SceSysmemPartitionInfo {
+    SceSize size;
+    u32 startAddr;
+    u32 memSize;
+    u32 attr;
+} SceSysmemPartitionInfo;
 
 /* "Mbx" uid type data (partial) */
 typedef struct SceMbx {
@@ -1090,6 +1097,10 @@ s32 sceKernelExitDeleteThread(s32 status);
 s32 sceKernelExitThread(s32 status);
 s32 sceKernelFreeHeapMemory(SceUID heapId, void *block);
 s32 sceKernelFreePartitionMemory(); /* (SceUID blockId); one 2.x draft passes two */
+SceUID sceKernelAllocPartitionMemory(s32 pid, const char *name, s32 type, SceSize size, void *addr);
+SceUID sceKernelCreateHeap(s32 pid, SceSize size, s32 attr, const char *name);
+void *sceKernelGetBlockHeadAddr(SceUID blockId);
+s32 sceKernelQueryMemoryPartitionInfo(s32 pid, SceSysmemPartitionInfo *info);
 s32 sceKernelFreeVpl(SceUID vplid, void *data);
 s32 sceKernelGetCallbackCount(SceUID cbid);
 void sceKernelGetKTLS(s32 arg0);
