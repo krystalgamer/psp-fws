@@ -83,7 +83,72 @@ extern "C" s32 func_00034B88(Obj34B88 *a0, u32 a1, void **a2, u32 *a3) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00034B88);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00041944(void *, u32, u32);
+struct Url34C18 {
+    u32 size;
+    u32 type;
+    u8 ver;
+    u8 flags[3];
+    char *url;
+    u16 ref;
+    u16 pad12;
+};
+struct Dref34C18 {
+    u8 pad0[0xC];
+    u32 count;
+    u16 cap;
+    u16 pad12;
+    Url34C18 *entries;
+};
+struct Obj34C18 {
+    u8 pad0[0x160];
+    Dref34C18 dref;
+};
+
+extern "C" s32 func_00034C18(Obj34C18 *self, const char *url, u32 idx) {
+    if (self == NULL) {
+        return 0x1003;
+    }
+    Dref34C18 *d = &self->dref;
+    s32 ret = 0x5009;
+    if (idx >= d->count) {
+        if (d->count == d->cap) {
+            if (func_00041944(&d->entries, d->count * 20, d->count * 20 + 60) != 0) {
+                return 1;
+            }
+            d->cap += 3;
+        }
+        idx = d->count;
+        d->count = idx + 1;
+        ret = 0x500C;
+    }
+    if (d->entries[idx].url != NULL) {
+        func_00041C08(d->entries[idx].url);
+        d->entries[idx].url = NULL;
+    }
+    if (url != NULL) {
+        d->entries[idx].url = (char *)func_00041908(sce_paf_private_strlen((s32)url) + 1);
+        if (d->entries[idx].url == NULL) {
+            return 1;
+        }
+        sce_paf_private_strcpy((s32)d->entries[idx].url, (s32)url);
+        d->entries[idx].size = sce_paf_private_strlen((s32)url) + 0xD;
+        d->entries[idx].type = 0x75726C20;
+        sce_paf_private_memset(d->entries[idx].flags, 0, 3);
+    } else {
+        d->entries[idx].flags[0] = 0;
+        d->entries[idx].flags[1] = 0;
+        d->entries[idx].flags[2] = 1;
+        d->entries[idx].size = 0xC;
+        d->entries[idx].type = 0x75726C20;
+    }
+    d->entries[idx].ref = (u16)self->dref.count;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00034C18);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
@@ -630,8 +695,6 @@ struct List44358 {
     u32 cap;
     Entry44358 *entries;
 };
-extern "C" s32 func_00041944(Entry44358 **, u32, u32);
-
 extern "C" s32 func_00044358(List44358 *self, u16 a1, u32 a2, u16 a3, u16 a4, u32 idx, void *a6) {
     if (self->entries == NULL) {
         self->entries = (Entry44358 *)func_00041908(10 * sizeof(Entry44358));
