@@ -3764,7 +3764,7 @@ s32 func_000254B8(s32 *arg0);
 s32 func_000254C4(s32 *arg0, s32 arg1);
 s32 func_000254FC(s32 arg0);
 #if FW_VERSION == 100
-s32 func_00025518(s32);
+s32 func_00025518(s32, u32, void *);
 #endif
 s32 func_000255B0(s32, s32, s32);
 void func_00025670(void *arg0);

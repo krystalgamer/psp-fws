@@ -2840,7 +2840,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022A7C);
 s32 func_00021EDC_r(void *) __asm__("func_00021EDC");
 s32 func_000220C0_r(void *) __asm__("func_000220C0");
 s32 func_00022B38(s32 arg0, s32 arg1, s32 arg2) {
-    if (func_00025518(arg0 + (*(s32 *) (arg0 + 0xC) << 6) + 0x48) != 0) {
+    if (func_00025518(arg0 + (*(s32 *) (arg0 + 0xC) << 6) + 0x48, arg1, (void *) arg2) != 0) {
         *(s32 *) arg2 = func_00021EDC_r((void *) arg0);
         *(s32 *) (arg2 + 4) = func_000220C0_r((void *) arg0);
     }
@@ -4088,7 +4088,25 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000254FC);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+struct Pair25518 { s32 a; s32 b; };
+struct Inner25518 { void *p0; };
+struct Obj25518 { Inner25518 *p0; };
+extern "C" Pair25518 func_0002F23C(s32);
+typedef s32 (*Fn2F2AC)(s32);
+extern "C" s32 func_00025518(s32 a0, u32 idx, void *a2) {
+    Obj25518 *self = (Obj25518 *)a0;
+    Pair25518 *out = (Pair25518 *)a2;
+    if (idx >= (u32)func_000254FC((s32)self)) return 6;
+    Pair25518 p;
+    p = func_0002F23C(func_0002F224(self->p0->p0, idx));
+    out->b = p.b;
+    out->a = ((Fn2F2AC)func_0002F2AC)(func_0002F224(self->p0->p0, idx));
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025518);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0002F268(u8 *a0, u32 *a1);
@@ -4292,7 +4310,35 @@ extern "C" s32 func_000259F4(void *a, s32 b, s32 c) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000259F4);
 #endif
 
+#if FW_VERSION == 100
+struct A25B;
+struct O268E8;
+extern "C" s32 func_00025B74(A25B *, s32, s32 *);
+extern "C" s32 func_000268E8(O268E8 *, s32, s32);
+extern "C" s32 func_00026810(s32 *, s32, s32);
+extern "C" s32 func_00026A04(s32 *, s32, s32);
+extern "C" s32 func_00025A74(void *a0, s32 a1, s32 a2, s32 type) {
+    s32 p;
+    s32 ret = func_00025B74((A25B *)a0, a2, &p);
+    if (ret != 0) return ret;
+    switch (type) {
+    case 0x10:
+    case 0xA0:
+        func_000268E8((O268E8 *)a1, a2, p);
+        return 0;
+    case 0x1B:
+        func_00026810((s32 *)a1, a2, p);
+        return 0;
+    case 0xB1:
+        func_00026A04((s32 *)a1, a2, p);
+        return 0;
+    default:
+        return 6;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025A74);
+#endif
 
 void func_00025B40(void *arg0, s32 *arg1) {
     func_00029E44(M2C_FIELD(arg0, s32 *, 8), arg1);
