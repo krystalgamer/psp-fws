@@ -3467,7 +3467,59 @@ s32 func_000048B0(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+SceUID sceKernelCreateEventFlag(const char *name, u32 attr, u32 initPattern, void *opt) {
+    SceSysmemUidCB *uid;
+    SceEventFlag *evf;
+    SceWaitQ *wq;
+    s32 intr;
+    s32 ret;
+    s32 uidAttr;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (k1IsUserMode() && __builtin_expect(IS_USER_ADDR(name) == 0, 0)) {
+        goto err_addr;
+    }
+    if (k1IsUserMode() && IS_USER_ADDR((u32)opt | ((u32)opt + 4)) == 0) {
+err_addr:
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (attr & ~0x2FFU) {
+        setK1(oldK1);
+        return 0x80020191;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (k1IsUserMode()) {
+        uidAttr = 0xFF;
+    } else {
+        uidAttr = attr & 0xFF;
+    }
+    ret = sceKernelCreateUID(g_threadmanInfo.uidEventFlagType, name, uidAttr, &uid);
+    if (__builtin_expect(ret == 0, 1)) {
+        evf = UID_CB_TO_DATA(uid, g_threadmanInfo.uidEventFlagType, SceEventFlag);
+        wq = UID_CB_TO_DATA(uid, g_threadmanInfo.uidWaitQType, SceWaitQ);
+        ret = uid->uid;
+        evf->unk0 = (u32)opt;
+        wq->attr = attr;
+        evf->currentPattern = initPattern;
+        evf->initPattern = initPattern;
+        if (g_threadmanInfo.logHandler != NULL) {
+            g_threadmanInfo.logHandler(0x3E, ra, 1, ret);
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman", sceKernelCreateEventFlag);
+#endif
 
 #if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/threadman", D_00014D10);
