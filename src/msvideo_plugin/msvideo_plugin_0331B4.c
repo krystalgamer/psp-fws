@@ -995,7 +995,114 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_000354AC);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+struct Blk18_357D0 {
+    u32 w[3];
+    s32 mode;
+    u32 param;
+    u32 w5;
+};
+struct Blk48_357D0 {
+    u32 w[13];
+    u16 h34;
+    u16 h36;
+    u32 w14[4];
+};
+struct Blk30_357D0 { u32 w[12]; };
+struct Obj357D0 {
+    Blk18_357D0 b18;
+    Blk48_357D0 b48;
+    Blk30_357D0 b30;
+    u8 pad90[0x104];
+    s32 fd;
+};
+
+extern "C" s32 func_000357D0(Obj357D0 *self, s32 mode, u32 param) {
+    if (self == NULL) {
+        return 1;
+    }
+    if (self->fd < 0) {
+        return 1;
+    }
+    if (self->b18.mode == mode) {
+        if (self->b18.param == param) {
+            return 0;
+        }
+        self->b18.param = param;
+        return 0;
+    }
+    u32 info[12];
+    Blk18_357D0 s18;
+    Blk48_357D0 s48;
+    Blk30_357D0 s30;
+    sce_paf_private_memcpy(&s18, &self->b18, sizeof(s18));
+    sce_paf_private_memcpy(&s48, &self->b48, sizeof(s48));
+    sce_paf_private_memcpy(&s30, &self->b30, sizeof(s30));
+    if (func_00036EF0(s48.w[1], s48.w[5], 0, (s32)info) != 0) {
+        return 0;
+    }
+    s18.param = param;
+    s48.h34 = 0;
+    s48.w[12] = 0;
+    s18.mode = mode;
+    switch (self->b18.mode) {
+    case 0:
+        switch (mode) {
+        case 0:
+            break;
+        case 2:
+            break;
+        case 3:
+            s48.w[11] = 1;
+            s30.w[9] = 1;
+            break;
+        }
+        break;
+    case 2:
+        switch (mode) {
+        case 0:
+            if (func_0002B070(s48.w[9], s48.w[0], s18.w[1], s30.w[1], s30.w[0], &s30.w[6], &s30.w[8]) != 0) {
+                return 1;
+            }
+            s30.w[7] = s30.w[6];
+            break;
+        case 2:
+            break;
+        case 3:
+            s48.w[11] = 1;
+            s30.w[9] = 1;
+            break;
+        }
+        break;
+    case 3:
+        switch (mode) {
+        case 0:
+            s48.w[11] = 1;
+            s30.w[9] = 1;
+            s48.w[8] = s48.w[5] + 1;
+            s48.w[9] = s48.w[6] + info[2];
+            if (func_0002B070(s48.w[9], s48.w[0], s18.w[1], s30.w[1], s30.w[0], &s30.w[6], &s30.w[8]) != 0) {
+                return 1;
+            }
+            s30.w[7] = s30.w[6];
+            break;
+        case 2:
+            s48.w[11] = 1;
+            s30.w[9] = 1;
+            break;
+        case 3:
+            break;
+        }
+        break;
+    }
+    sce_paf_private_memcpy(&self->b18, &s18, sizeof(s18));
+    sce_paf_private_memcpy(&self->b48, &s48, sizeof(s48));
+    sce_paf_private_memcpy(&self->b30, &s30, sizeof(s30));
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_000357D0);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00035A24_d(u8 *, s32 *, s32 *) __asm__("func_00035A24");
