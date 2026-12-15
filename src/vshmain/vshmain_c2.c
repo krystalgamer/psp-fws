@@ -117,7 +117,43 @@ s32 func_00015C24(Unk_D_0003089C *m, s32 col, s32 n) {
     return ((VmBarItem *) *it)->unk19;
 }
 
+#if FW_VERSION == 100
+struct XmColA548 { u8 pad[0x330]; s32 count; };
+struct XmBarA548 {
+    u8 pad0[0x334];
+    s32 colCount;
+    s32 curList;
+    u8 pad33C[0x24];
+    XmColA548 **cols;
+    inline s32 GetItemCount(s32 col) {
+        if (col >= 0 && col < colCount) return (*(XmColA548 **)((u32)cols + (col << 2)))->count;
+        return -1;
+    }
+};
+struct VshObjA548 {
+    u8 pad0[0x60];
+    XmBarA548 *bar;
+    u8 pad64[0x70];
+    VList lists[16];
+};
+static inline void advance_it(VListIter &it, s32 n) {
+    for (; n > 0; n--) {
+        it.node = it.node->next;
+    }
+}
+extern "C" s32 func_0000A548(Unk_D_0003089C *arg0, s32 col, s32 idx) {
+    VshObjA548 *self = (VshObjA548 *)arg0;
+    if (col < 0 || col >= self->bar->colCount) return 0;
+    if (idx < 0 || idx >= self->bar->GetItemCount(self->bar->curList)) return 0;
+    if ((*(VList *)((char *)self->lists + ((col * 3) << 2))).count == 0) return 0;
+    VListIter it = (*(VList *)((char *)self->lists + ((col * 3) << 2))).begin();
+    advance_it(it, idx);
+    if (it == (*(VList *)((char *)self->lists + ((col * 3) << 2))).end()) return 0;
+    return ((u8 *)(*it))[0x18];
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A548);
+#endif
 
 s32 func_0000A620(Unk_D_0003089C *m, s32 mode) {
     s32 ret = -1;
@@ -233,7 +269,44 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018484);
 
+#if FW_VERSION == 100
+struct XmCol16208 { u8 pad[0x330]; s32 count; };
+struct XmBar16208 {
+    u8 pad0[0x334];
+    s32 colCount;
+    u8 pad338[0x28];
+    XmCol16208 **cols;
+    inline s32 GetItemCount(s32 col) {
+        if (col >= 0 && col < colCount) return (*(XmCol16208 **)((u32)cols + (col << 2)))->count;
+        return -1;
+    }
+};
+struct VshObj16208 {
+    u8 pad0[0x60];
+    XmBar16208 *bar;
+    u8 pad64[0x70];
+    VList lists[16];
+};
+extern "C" s32 func_00016208(Unk_D_0003089C *arg0, s32 key, s32 col) {
+    VshObj16208 *self = (VshObj16208 *)arg0;
+    s32 ret = -1010;
+    if (col < 0) {
+        col = 0;
+    } else if (col >= 5) {
+        return -1;
+    }
+    s32 i = 0;
+    for (VListIter it = self->lists[col].begin(); it != self->lists[col].end() && i < self->bar->GetItemCount(col); it++, i++) {
+        if (((s32 *)(*it))[0] == key) {
+            ret = i;
+            break;
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016208);
+#endif
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A82C);
 
@@ -444,7 +517,24 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000B560);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000B860);
 
+#if FW_VERSION == 100
+extern u8 D_0001A130[];
+extern u8 D_0001A240[];
+extern u8 D_0001A3D8[];
+extern u8 D_0001A5F8[];
+extern "C" void func_000184DC(Unk_D_0003089C *m) {
+    if (!m->unk11E) {
+        *(bool *)&m->unk11E = true;
+        func_000174C0(m, 1, ((XmBar16208 *)m->xmbar)->GetItemCount(1), D_0001A130);
+        func_000174C0(m, 2, ((XmBar16208 *)m->xmbar)->GetItemCount(2), D_0001A240);
+        func_000174C0(m, 3, ((XmBar16208 *)m->xmbar)->GetItemCount(3), D_0001A3D8);
+        func_000174C0(m, 4, ((XmBar16208 *)m->xmbar)->GetItemCount(4), D_0001A5F8);
+    }
+    func_0000C4DC(m);
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_000184DC);
+#endif
 
 #if FW_VERSION == 100
 void func_0000BCA8(Unk_D_0003089C *m) {
