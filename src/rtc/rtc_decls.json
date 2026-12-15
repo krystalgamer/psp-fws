@@ -57,7 +57,7 @@
   "sceRtcSetDosTime": "s32 sceRtcSetDosTime(pspTime *date, u32 dosTime);",
   "sceRtcSetTick": "s32 sceRtcSetTick(pspTime *date, const u64 *tick);",
   "sceRtcSetTime_t": "s32 sceRtcSetTime_t(pspTime *date, u32 time);",
-  "sceRtcSetWin32FileTime": "s32 sceRtcSetWin32FileTime(pspTime *date, const u64 *win32Time);",
+  "sceRtcSetWin32FileTime": "#if FW_VERSION == 100\ns32 sceRtcSetWin32FileTime(pspTime *date, u64 win32Time);\n#else\ns32 sceRtcSetWin32FileTime(pspTime *date, const u64 *win32Time);\n#endif",
   "sceRtcSuspend": "s32 sceRtcSuspend(void);",
   "sceRtcSynchronize": "s32 sceRtcSynchronize(void);",
   "sceRtcTickAddDays": "s32 sceRtcTickAddDays(u64 *destTick, const u64 *srcTick, s32 numDays);",
