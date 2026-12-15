@@ -11,7 +11,74 @@ template <> void paf::SurfaceRCPtr<Rc_00005294>::AddRef();
 template <> void paf::SurfaceRCPtr<Rc_0000504C>::AddRef();
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+namespace paf {
+    class PhSpin { public: void SetSelected(s32); };
+    class PhProgress { public: void SetValue(float); };
+}
+struct U16_8 { u16 c[8]; };
+extern "C" const U16_8 D_00042A38;
+extern "C" void func_00011CA8(void);
+typedef void (*Fn144B8)(void *);
+typedef s32 (*Fn0BDFC)(VWStr *, const u16 *);
+struct VWStrLocal_153F8 {
+    VWStr str;
+    u8 pad[0x18];
+    VWStrLocal_153F8(const u16 *p) { ((Fn0BDFC)func_0000BDFC)(&str, p); }
+};
+struct Info153F8 { u32 flags; u32 time; s32 sel; s32 wC; s32 w10; };
+struct Obj153F8 {
+    u8 pad0[0x10];
+    u8 b10;
+    u8 pad11[7];
+    u8 b18;
+    u8 pad19[7];
+    void *p20;
+    u8 pad24[0x1C];
+    void *p40;
+    void *p44;
+    void *p48;
+    paf::PhSpin *p4C;
+    u8 pad50[0x28];
+    void *p78;
+    paf::PhProgress *p7C;
+    u8 pad80[0xC];
+    u8 b8C;
+    u8 pad8D[0x23];
+    s32 wB0;
+};
+extern "C" void func_000153F8(void *a0, s32 a1) {
+    Obj153F8 *self = (Obj153F8 *)a0;
+    Info153F8 *info = (Info153F8 *)a1;
+    if (self->b10 == 0 || self->p20 == 0) return;
+    if ((info->flags & 8) && self->wB0 != info->w10) {
+        ((Fn144B8)func_000144B8)(self);
+        if (self->b18 != 0) {
+            func_00011CA8();
+            func_00005884((s32)self);
+            return;
+        }
+    }
+    if (self->b8C == 0) {
+        if (self->p4C != 0) {
+            self->p4C->SetSelected(info->sel);
+        }
+        if (self->p40 != 0 || self->p44 != 0 || self->p48 != 0) {
+            func_000152E8(self, info->time);
+        }
+        if (self->p78 != 0) {
+            U16_8 buf = D_00042A38;
+            VWStrLocal_153F8 s(buf.c);
+            ((s32 (*)(void *, VWStr *, s32))(*(void ***)self->p78)[0xB0 / 4])(self->p78, &s.str, 0);
+        }
+    }
+    if (self->p7C != 0) {
+        self->p7C->SetValue((float)info->time);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000153F8);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void _ZN3paf7PhEventC1Ev(void *);
@@ -90,7 +157,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000156E0);
 #endif
 
 #if FW_VERSION == 100
-namespace paf { class PhSpin { public: void SetSelected(s32); }; }
 struct Spin344 { u8 pad[0x344]; u32 val; };
 struct Obj15824 {
     u8 pad0[0x20];
