@@ -426,7 +426,72 @@ s32 sceIdStorageEnumId(s32 (*cb)(u16, s32, void *), void *arg) {
 INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageEnumId);
 #endif
 
+#if FW_VERSION == 100
+s32 sceIdStorageCreateLeaf(u16 key) {
+    s32 intr;
+    s32 i;
+    s32 j;
+    s32 bestBlock;
+    s32 bestFree;
+    s32 ret;
+
+    if (!D_00006630.formatted) {
+        return 0x80000108;
+    }
+    if (D_00006630.unk15) {
+        return -1;
+    }
+    if (key > 0xFFEF) {
+        return 0x80000100;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    ret = _sceIdStorageFindKeyPos(key);
+    if (ret >= 0) {
+        sceKernelCpuResumeIntr(intr);
+        return 0x80000020;
+    }
+    if (key != 0) {
+        ret = _sceIdStorageFindKeyPos((u16)(key - 1));
+        if ((u32)ret < 0x1FF && D_00006630.index[ret + 1] == 0xFFFF) {
+            D_00006630.index[ret + 1] = key;
+            D_00006630.dirty = 1;
+            sceKernelCpuResumeIntr(intr);
+            return 0;
+        }
+    }
+    bestBlock = -1;
+    bestFree = D_00006630.pagesPerBlock + 1;
+    for (i = 0; i < 0x200; i += D_00006630.pagesPerBlock) {
+        s32 freeCnt = 0;
+        for (j = 0; j < D_00006630.pagesPerBlock; j++) {
+            if (D_00006630.index[i + j] == 0xFFFF) {
+                freeCnt++;
+            }
+        }
+        if (freeCnt > 0 && freeCnt < bestFree) {
+            bestFree = freeCnt;
+            bestBlock = i;
+        }
+    }
+    if (bestBlock < 0) {
+        ret = 0x80000022;
+        goto out;
+    }
+    for (i = 0; i < D_00006630.pagesPerBlock; i++) {
+        if (D_00006630.index[bestBlock + i] == 0xFFFF) {
+            D_00006630.index[bestBlock + i] = key;
+            break;
+        }
+    }
+    D_00006630.dirty = 1;
+    ret = 0;
+out:
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageCreateLeaf);
+#endif
 
 INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageCreateAtomicLeaves);
 

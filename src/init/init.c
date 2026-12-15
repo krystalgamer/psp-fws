@@ -8,7 +8,8 @@
 /* cflags[152]: -O2 -frename-registers -mno-split-addresses */
 /* cflags[151]: -O2 -frename-registers -mno-split-addresses */
 /* cflags[150]: -O2 -frename-registers -mno-split-addresses */
-/* cflags[100,102,103]: -O2 -mno-split-addresses */
+/* cflags[102,103]: -O2 -mno-split-addresses */
+/* cflags[100]: -O2 -mno-split-addresses -fno-builtin-printf */
 #include "common.h"
 #include "init_decls.h"
 
@@ -762,7 +763,218 @@ s32 func_00001328(void)
     return ret;
 }
 
+#if FW_VERSION == 100
+extern char D_00002010[];
+extern s32 D_00002648;
+
+typedef struct {
+    u32 modBuf; /* 0x0? no: 0x0 unk, 0x4 modBuf, 0x8 modSize, 0xC unkC, 0x10 attr, 0x14 bootData, 0x18 argSize, 0x1C argPartId */
+    void *buf; /* 0x4 */
+    u32 size; /* 0x8 */
+    u32 unkC; /* 0xC */
+    u32 attr; /* 0x10 */
+    SceUID bootData; /* 0x14 */
+    u32 argSize; /* 0x18 */
+    SceUID argPartId; /* 0x1C */
+} SceInitBootMod100; /* 0x20 */
+
+typedef struct {
+    void *addr; /* 0x0 */
+    u32 size; /* 0x4 */
+    u32 attr; /* 0x8 */
+    SceUID partId; /* 0xC */
+    u32 unk10[3]; /* 0x10..0x1B -> 0x1C total */
+} SceInitProtectInfo100;
+
+typedef struct {
+    u32 memBase; /* 0x0 */
+    u32 memSize; /* 0x4 */
+    s32 loadedModules; /* 0x8 */
+    s32 numModules; /* 0xC */
+    SceInitBootMod100 *modules; /* 0x10 */
+    u32 unk14; /* 0x14 */
+    u32 bootMode; /* 0x18 */
+    s32 numProtects; /* 0x1C */
+    SceInitProtectInfo100 *protects; /* 0x20 */
+    s32 modProtId; /* 0x24 */
+    s32 modArgProtId; /* 0x28 */
+    u32 unk2C; /* 0x2C */
+    u32 buildVersion; /* 0x30 */
+} SceInitBootInfo100;
+
+typedef struct {
+    SceUID initThreadId;
+    SceInitBootInfo100 *bootInfo;
+} SceInitThreadArgs100;
+
+extern SceInitBootMod100 D_00002624;
+
+void func_00001404(SceSize args, void *argp) {
+    SceSysmemPartitionInfo partInfo;
+    s32 modStatus;
+    SceInitBootInfo100 *bootInfo;
+    SceUID threadId;
+    s32 foundMod = 0;
+    s32 curMod;
+    s32 i;
+    void *buf;
+    SceInitBootMod100 *mod;
+    SceInitProtectInfo100 *prot;
+    SceUID modId;
+    s32 res;
+
+    if (args < 8) {
+        return;
+    }
+    threadId = ((SceInitThreadArgs100 *)argp)->initThreadId;
+    bootInfo = ((SceInitThreadArgs100 *)argp)->bootInfo;
+    sceKernelWaitThreadEnd(threadId, NULL);
+    printf("devkit version 0x%08x\n", 0x00100000);
+    if (bootInfo->buildVersion != 0) {
+        printf("build version 0x%08x\n", bootInfo->buildVersion);
+    }
+    if (args >= 4 && bootInfo->loadedModules < bootInfo->numModules) {
+        curMod = bootInfo->numModules;
+        partInfo.size = sizeof(SceSysmemPartitionInfo);
+        sceKernelQueryMemoryPartitionInfo(5, &partInfo);
+        func_00001008(bootInfo);
+        if (bootInfo->bootMode == 1 || bootInfo->bootMode == 2) {
+            mod = &bootInfo->modules[bootInfo->numModules - 1];
+            D_00002620 = mod->bootData;
+        } else {
+            D_00002620 = 0;
+        }
+        for (i = bootInfo->loadedModules; i < bootInfo->numModules; i++) {
+            if (bootInfo->modules[i].attr & 1) {
+                curMod = i;
+                break;
+            }
+        }
+        buf = (void *)__builtin_allegrex_ext(partInfo.startAddr, 0, 29);
+        for (i = curMod; i < bootInfo->numModules; i++) {
+            mod = &bootInfo->modules[i];
+            if (func_000012D0((InitModInfo *)mod)) {
+                memmove(buf, mod->buf, mod->size);
+                mod->buf = buf;
+                buf = (void *)((u32)buf + mod->size);
+                buf = (void *)((((u32)buf + 0x3F) >> 6) << 6);
+            }
+        }
+        for (i = bootInfo->numModules - 1; i >= curMod; i--) {
+            mod = &bootInfo->modules[i];
+            if (mod->attr & 2) {
+                s32 protId = bootInfo->modProtId;
+                foundMod = 1;
+                if (protId != -1) {
+                    prot = &bootInfo->protects[protId];
+                    mod->size = prot->size;
+                    mod->buf = prot->addr;
+                    if (prot->attr & 2) {
+                        mod->attr |= 4;
+                        D_00002644 = (s32)mod->buf;
+                    }
+                }
+                protId = bootInfo->modArgProtId;
+                if (protId != -1) {
+                    prot = &bootInfo->protects[protId];
+                    mod->argPartId = prot->partId;
+                    mod->argSize = prot->size;
+                }
+            }
+            if (func_000012D0((InitModInfo *)mod)) {
+                SceUID blockId = sceKernelAllocPartitionMemory(2, "backup area", 1, mod->size, NULL);
+                void *addr = (void *)sceKernelGetBlockHeadAddr(blockId);
+                memmove(addr, mod->buf, mod->size);
+                mod->buf = addr;
+                mod->bootData = blockId;
+            } else {
+                mod->bootData = 0;
+            }
+        }
+        while (bootInfo->loadedModules < bootInfo->numModules) {
+            mod = &bootInfo->modules[bootInfo->loadedModules];
+            if (mod->bootData != 0) {
+                sceKernelFreePartitionMemory(mod->bootData);
+            }
+            if (mod->attr & 2) {
+                memmove(&D_00002624, mod, sizeof(SceInitBootMod100));
+                func_00000908(bootInfo);
+                func_000001F0();
+                mod = &D_00002624;
+                if (D_00002624.attr & 4) {
+                    modId = sceKernelLoadModuleWithApitype(D_00002624.buf, 0, D_00002620, NULL);
+                } else {
+                    modId = sceKernelLoadModuleBufferWithApitype(D_00002624.buf, 0, D_00002620, NULL);
+                }
+                if (modId < 0) {
+                    Kprintf("init.c:%s:LoadModule anchor failed 0x%08x\n", "InitThreadEntry", modId);
+                    func_0000013C(modId);
+                }
+            } else if (mod->attr & 4) {
+                modId = sceKernelLoadModule(mod->buf, 0, NULL);
+            } else {
+                modId = sceKernelLoadModuleBuffer(mod->buf, 0, NULL);
+            }
+            if (mod->attr & 2) {
+                res = func_00001328();
+                if (res < 0) {
+                    Kprintf("init.c:%s:ClearFreeBlock failed 0x%08x\n", "InitThreadEntry", res);
+                }
+            }
+            if (modId < 0) {
+                Kprintf(D_00002010, "InitThreadEntry", modId);
+            } else {
+                if (mod->argPartId != 0 && mod->argSize != 0) {
+                    modId = sceKernelStartModule(modId, mod->argSize, (void *)sceKernelGetBlockHeadAddr(mod->argPartId), &modStatus, NULL);
+                } else {
+                    modId = sceKernelStartModule(modId, 0, NULL, &modStatus, NULL);
+                }
+                if (modId < 0) {
+                    Kprintf("init.c:%s:sceKernelStartModule failed: 0x%08x\n", "InitThreadEntry", modId);
+                    if (mod->attr & 2) {
+                        func_0000013C(modId);
+                    }
+                }
+            }
+            if (mod->argPartId != 0) {
+                sceKernelFreePartitionMemory(mod->argPartId);
+            }
+            bootInfo->loadedModules++;
+            if (mod->attr & 2) {
+                goto done_modules;
+            }
+        }
+        if (!foundMod) {
+            goto check_cfg;
+        }
+        goto done_modules;
+    }
+check_cfg:
+    if (D_00002648 != 0) {
+        func_00000C18(bootInfo);
+    }
+done_modules:
+    func_00000908(bootInfo);
+    func_00000A5C(bootInfo);
+    if (!foundMod) {
+        res = func_00001328();
+        if (res < 0) {
+            Kprintf("init.c:%s:ClearFreeBlock failed 0x%08x\n", "InitThreadEntry", res);
+        }
+    }
+    printf("Loading all modules ... Ready\n");
+    {
+        void (**ops)(s32) = (void (**)(s32))sceKernelDeci2pReferOperations();
+        if (ops != NULL) {
+            ops[2](2);
+        }
+    }
+    sceKernelExitDeleteThread(0);
+    return;
+}
+#else
 INCLUDE_ASM("nonmatchings/init", func_00001404);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -770,7 +982,7 @@ INCLUDE_ASM("nonmatchings/init", func_00001968);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00001404(SceSize args, void *argp);
+void func_00001404(SceSize args, void *argp);
 typedef struct {
     s32 apitype;
     u8 pad4[0x20];
