@@ -768,9 +768,9 @@ s32 sceRtcSetDosTime(pspTime *t, u32 dosTime) {
 }
 #else
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetDosTime);
-#endif
 
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetWin32FileTime);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetTime64_t);
@@ -792,7 +792,7 @@ s32 func_00001E10(pspTime *date, s64 time) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION < 152
 s32 sceRtcSetTime_t(pspTime *date, u32 time) {
     u64 tick;
     u32 oldK1 = shiftK1();
@@ -818,7 +818,7 @@ s32 sceRtcSetTime_t(pspTime *date, u32 time) {
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetTime_t);
 #endif
 
-#if FW_VERSION < 270
+#if FW_VERSION >= 102 && FW_VERSION < 270
 s32 sceRtcTickAddTicks(u64 *destTick, const u64 *srcTick, s64 numTicks) {
     u32 oldK1 = shiftK1();
 
@@ -830,7 +830,9 @@ s32 sceRtcTickAddTicks(u64 *destTick, const u64 *srcTick, s64 numTicks) {
     setK1(oldK1);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 270
 s32 sceRtcTickAddTicks(u64 *destTick, const u64 *srcTick, s64 numTicks) {
     u32 oldK1 = shiftK1();
 
@@ -844,6 +846,7 @@ s32 sceRtcTickAddTicks(u64 *destTick, const u64 *srcTick, s64 numTicks) {
 }
 #endif
 
+#if FW_VERSION >= 102
 s32 sceRtcTickAddMicroseconds(u64 *destTick, const u64 *srcTick, s64 num) {
     return sceRtcTickAddTicks(destTick, srcTick, num);
 }
@@ -881,6 +884,7 @@ s32 sceRtcCompareTick(const u64 *tick1, const u64 *tick2) {
 INCLUDE_ASM("nonmatchings/rtc", sceRtcParseDateTime);
 
 INCLUDE_ASM("nonmatchings/rtc", sceRtcParseRFC3339);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/rtc", D_00003EB4);
@@ -990,7 +994,9 @@ INCLUDE_RODATA("nonmatchings/rtc", D_000045C0_v300);
 
 #if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/rtc", func_00003038);
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 300
 s32 func_000030C4(const s8 *s) {
     s32 ret;
 
@@ -1077,6 +1083,7 @@ s32 func_00003188(const char *s) {
 }
 #endif
 
+#if FW_VERSION >= 102
 s32 parseDigits2(const char *s) {
     s8 c0 = s[0];
     s8 c1 = s[1];
@@ -1098,8 +1105,9 @@ s32 parseDigits4(const char *s) {
     }
     return (c0 - '0') * 1000 + (c1 - '0') * 100 + (c2 - '0') * 10 + (c3 - '0');
 }
+#endif
 
-#if FW_VERSION < 250
+#if FW_VERSION >= 102 && FW_VERSION < 250
 s32 func_00003374(char *buf, const u64 *srcTick) {
     pspTime t;
     u64 tick;
@@ -1132,11 +1140,13 @@ s32 func_00003374(char *buf, const u64 *srcTick) {
     *buf = '\0';
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/rtc", func_00003374);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION >= 102 && FW_VERSION < 250
 s32 func_00002D34(char *buf, const u64 *srcTick) {
     pspTime t;
     u64 tick;
@@ -1188,6 +1198,7 @@ s32 func_00002D34(char *buf, const u64 *srcTick) {
 }
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/rtc", sceRtcFormatRFC2822);
 
 INCLUDE_ASM("nonmatchings/rtc", sceRtcFormatRFC3339);
@@ -1208,8 +1219,9 @@ char *formatDigits4(char *buf, s32 n) {
     buf[0] = n % 10 + '0';
     return buf + 4;
 }
+#endif
 
-#if FW_VERSION < 270
+#if FW_VERSION >= 102 && FW_VERSION < 270
 s32 sceRtcFormatRFC2822LocalTime(char *pszDateTime, const u64 *pUtc) {
     s32 ret;
     u32 oldK1 = shiftK1();
@@ -1222,7 +1234,9 @@ s32 sceRtcFormatRFC2822LocalTime(char *pszDateTime, const u64 *pUtc) {
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 270
 s32 sceRtcFormatRFC2822LocalTime(char *pszDateTime, const u64 *pUtc) {
     s32 ret;
     u32 oldK1 = shiftK1();
@@ -1237,7 +1251,7 @@ s32 sceRtcFormatRFC2822LocalTime(char *pszDateTime, const u64 *pUtc) {
 }
 #endif
 
-#if FW_VERSION < 270
+#if FW_VERSION >= 102 && FW_VERSION < 270
 s32 sceRtcFormatRFC3339LocalTime(char *pszDateTime, const u64 *pUtc) {
     s32 ret;
     u32 oldK1 = shiftK1();
@@ -1250,7 +1264,9 @@ s32 sceRtcFormatRFC3339LocalTime(char *pszDateTime, const u64 *pUtc) {
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 270
 s32 sceRtcFormatRFC3339LocalTime(char *pszDateTime, const u64 *pUtc) {
     s32 ret;
     u32 oldK1 = shiftK1();
@@ -1265,38 +1281,23 @@ s32 sceRtcFormatRFC3339LocalTime(char *pszDateTime, const u64 *pUtc) {
 }
 #endif
 
-#if FW_VERSION == 100
-s32 getTimeOfDayHandler(SceKernelTimeval *tv, SceKernelTimezone *tz)
-{
-    pspTime dt;
-    u64 tick;
-
-    sceRtcGetCurrentTick(&tick);
-    sceRtcSetTick(&dt, &tick);
-    if (tv != NULL) {
-        tv->tv_sec = dt.hour * 3600 + dt.minutes * 60 + dt.seconds;
-        tv->tv_usec = dt.microseconds;
-    }
-    if (tz != NULL) {
-        tz->tz_minuteswest = 0;
-        tz->tz_dsttime = 0;
-    }
-    return 0;
-}
-#else
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/rtc", getTimeOfDayHandler);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 s32 registerFunctions(void) {
     return sceKernelRegisterLibcRtcFunc(clockHandler, timeHandler, getTimeOfDayHandler);
 }
-#else
+#endif
+
+#if FW_VERSION >= 282
 s32 registerFunctions(void) {
     return sceKernelRegisterRtcFunc(clockHandler, timeHandler, getTimeOfDayHandler, sceRtcGetCurrentSecureTick);
 }
 #endif
 
+#if FW_VERSION >= 102
 u32 clockHandler(void) {
     u64 tick;
 
@@ -1317,15 +1318,20 @@ u32 timeHandler(u32 *t) {
     }
     return ret;
 }
+#endif
 
 #if FW_VERSION >= 300
 INCLUDE_RODATA("nonmatchings/rtc", D_00004614);
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 300
 INCLUDE_RODATA("nonmatchings/rtc", D_000044D4);
 
 INCLUDE_RODATA("nonmatchings/rtc", g_daysInMonth);
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_RODATA("nonmatchings/rtc", D_000044F4);
 
 INCLUDE_RODATA("nonmatchings/rtc", D_0000450C);
+#endif

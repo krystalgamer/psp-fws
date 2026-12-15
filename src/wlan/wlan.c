@@ -2105,7 +2105,40 @@ INCLUDE_ASM("nonmatchings/wlan", func_000037F0);
 INCLUDE_ASM("nonmatchings/wlan", func_000037CC);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_0000509C(void *sc, s32 mode) {
+    s32 ret = 0;
+    SceWlanHalReq *req = (SceWlanHalReq *)func_0000840C(sc, 0xC);
+
+    req->cmd = 0x0101010A;
+    req->data = NULL;
+    req->len = 1;
+    req->data = (u8 *)func_0000840C(sc, 1);
+    switch ((u32)mode) {
+    case 0:
+        *req->data = 2;
+        break;
+    case 1:
+        *req->data = 1;
+        break;
+    case 2:
+        *req->data = 3;
+        break;
+    default:
+        mode = 0;
+        *req->data = 2;
+        break;
+    }
+    if (func_0000A98C(M2C_FIELD(sc, void **, 0x278), 0x101, req) == 0) {
+        M2C_FIELD(sc, s32 *, 0x17C) = mode;
+    } else {
+        ret = -1;
+    }
+    func_000067B8(sc, req);
+    func_000067B8(sc, req->data);
+    return ret;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/wlan", func_0000509C);
 #endif
 
