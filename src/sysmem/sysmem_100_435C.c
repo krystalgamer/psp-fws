@@ -1441,7 +1441,99 @@ s32 func_00009610(void *arg0) {
     return 2;
 }
 
+#if FW_VERSION == 100
+extern char PRX_ZERO[];
+extern char D_0000BF3C[];
+extern char D_0000BF60[];
+extern char D_0000BF88[];
+extern SceSysmemMemoryPartition D_0000C84C;
+extern SceSysmemMemoryPartition D_0000C868;
+extern SceSysmemMemoryPartition D_0000C884;
+extern SceSysmemMemoryPartition D_0000C8A0;
+extern SceSysmemMemoryPartition D_0000C8BC;
+extern s32 D_0000C8D8[2];
+extern SceSysmemMemoryBlock D_0000C8E0;
+extern SceSysmemMemoryBlock D_0000C8EC;
+s32 func_00009B8C(void);
+
+static inline void sysmemAssert(s32 cond, const char *file, const char *func, s32 line) {
+    if (!cond) {
+        Kprintf(D_0000BF1C, file, func, line);
+        sceKernelAssert(cond, 0);
+    }
+}
+
+s32 sceKernelSysMemInit(
+    u32 memAddr, u32 memSize,
+    u32 kernelAddr, u32 kernelSize,
+    u32 otherKernelAddr, u32 otherKernelSize,
+    u32 vshellAddr, u32 vshellSize,
+    u32 userAddr, u32 userSize,
+    u32 meUserAddr, u32 meUserSize,
+    u32 kernelPartMode, u32 userPartMode) {
+    SceSysmemCtlBlk *ctlBlk;
+
+    SYSMEM_DBG_LED(0x01010201);
+    if (memSize >= 0xFFFFFF01U) {
+        Kprintf(D_0000BF88, "sceKernelSysMemInit", 0xFFFFFF00U);
+        memSize = 0xFFFFFF00U;
+    }
+    sysmemAssert(kernelPartMode == 3 || kernelPartMode == 4, D_0000BF10, "sceKernelSysMemInit", 0x1C3);
+    sysmemAssert(userPartMode == 6 || userPartMode == 7, D_0000BF10, "sceKernelSysMemInit", 0x1C5);
+    D_0000C8D8[0] = kernelPartMode;
+    D_0000C8D8[1] = userPartMode;
+    sysmemAssert((kernelSize & 0x3FFFF) == 0, D_0000BF10, "sceKernelSysMemInit", 0x1CB);
+    sysmemAssert((otherKernelSize & 0x3FFFF) == 0, D_0000BF10, "sceKernelSysMemInit", 0x1CC);
+    sysmemAssert((vshellSize & 0x3FFFF) == 0, D_0000BF10, "sceKernelSysMemInit", 0x1CD);
+    sysmemAssert((userSize & 0x3FFFF) == 0, D_0000BF10, "sceKernelSysMemInit", 0x1CE);
+    sysmemAssert((meUserSize & 0x3FFFF) == 0, D_0000BF10, "sceKernelSysMemInit", 0x1CF);
+    if ((userAddr & 0x3FFFF) != 0) {
+        Kprintf(D_0000BF3C, "sceKernelSysMemInit", userAddr);
+        Kprintf(D_0000BF1C, D_0000BF10, "sceKernelSysMemInit", 0x1D3);
+        sceKernelAssert(0, 0);
+    }
+    SYSMEM_DBG_LED(0x01010202);
+    ctlBlk = (SceSysmemCtlBlk *)(PRX_ZERO + 0x8D4);
+    ctlBlk = (SceSysmemCtlBlk *)(((u32)ctlBlk + 0xFF) & 0xFFFFFF00U);
+    func_00004498();
+    g_MemInfo_memAddr.memAddr = memAddr;
+    g_MemInfo_memAddr.memSize = memSize;
+    *(u32 *)((u8 *)&g_MemInfo_memAddr + 0x40) = 0;
+    SYSMEM_DBG_LED(0x01010203);
+    D_0000C84C.firstCtlBlk = ctlBlk;
+    g_MemInfo_memAddr.main = &D_0000C84C;
+    D_0000C84C.addr = kernelAddr;
+    D_0000C84C.size = kernelSize;
+    D_0000C84C.attr = 0xC;
+    if (((kernelAddr + kernelSize) & 0x1FFFFFFF) < (((u32)ctlBlk + 0xF400) & 0x1FFFFFFF)) {
+        SYSMEM_DBG_LED(0x01010204);
+        Kprintf(D_0000BF60);
+        Kprintf(D_0000BF1C, D_0000BF10, "sceKernelSysMemInit", 0x204);
+        sceKernelAssert(0, 0);
+        Kprintf(D_0000BF1C, D_0000BF10, "sceKernelSysMemInit", 0x205);
+        sceKernelAssert(0, 0);
+        D_0000C84C.firstCtlBlk = NULL;
+        return 0;
+    }
+    SYSMEM_DBG_LED(0x01010205);
+    D_0000C868.addr = otherKernelAddr;
+    D_0000C868.size = otherKernelSize;
+    D_0000C868.attr = 0xC;
+    D_0000C884.addr = vshellAddr;
+    D_0000C884.size = vshellSize;
+    D_0000C884.attr = 0xF;
+    D_0000C8A0.addr = userAddr;
+    D_0000C8A0.size = userSize;
+    D_0000C8A0.attr = 0xF;
+    D_0000C8BC.addr = meUserAddr;
+    D_0000C8BC.size = meUserSize;
+    D_0000C8BC.attr = 0xF;
+    SYSMEM_DBG_LED(0x01010206);
+    return func_00009B8C();
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem_100_435C", sceKernelSysMemInit);
+#endif
 
 INCLUDE_RODATA("nonmatchings/sysmem_100_435C", D_0000BF10);
 
@@ -1454,21 +1546,6 @@ INCLUDE_RODATA("nonmatchings/sysmem_100_435C", D_0000BF60);
 INCLUDE_RODATA("nonmatchings/sysmem_100_435C", D_0000BF88);
 
 #if FW_VERSION == 100
-extern SceSysmemMemoryPartition D_0000C84C;
-extern SceSysmemMemoryPartition D_0000C868;
-extern SceSysmemMemoryPartition D_0000C884;
-extern SceSysmemMemoryPartition D_0000C8A0;
-extern s32 D_0000C8D8[2];
-extern SceSysmemMemoryBlock D_0000C8E0;
-extern SceSysmemMemoryBlock D_0000C8EC;
-
-static inline void sysmemAssert(s32 cond, const char *file, const char *func, s32 line) {
-    if (!cond) {
-        Kprintf(D_0000BF1C, file, func, line);
-        sceKernelAssert(cond, 0);
-    }
-}
-
 static inline u32 AddrToSize(SceSysmemMemoryPartition *part, void *addr) {
     u32 phys = (u32)addr & 0x1FFFFFFF;
     sysmemAssert(part != NULL, D_0000BF10, "AddrToSize", 0xCB);
