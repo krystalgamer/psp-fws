@@ -459,7 +459,25 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00000414);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain", func_00000464);
+struct Iface0464 {
+    u8 pad[0x2C];
+    void (*fn2C)(s32);
+    void (*fn30)(s32, s32);
+};
+extern "C" void func_00000464(void) {
+    sce_paf_private_printf(D_00027854, D_00027848, 0xAB);
+    if (D_0001A814 != NULL) {
+        Iface0464 *iface = (Iface0464 *)D_0001A814->GetInterface(1);
+        if (iface != NULL) {
+            sce_paf_private_printf(D_00027854, D_00027848, 0xB2);
+            iface->fn30(D_0001A85C, 0);
+            iface->fn2C(1);
+            Job_Start(0, (void *)func_000002B4, 0, -1, -1, (void *)func_000002DC);
+        }
+    } else {
+        D_0003032C.PushBack(VCallback(func_00000464));
+    }
+}
 
 void func_00000550(void) {
     if (D_0001A810 != 0) {
@@ -1433,7 +1451,37 @@ void func_00000A2C(void) {
 INCLUDE_ASM("nonmatchings/vshmain", func_00000A2C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_00000B84(paf::View *arg0) {
+    D_0001A810 = arg0;
+    func_000005BC(&D_0003033C);
+    void (*fn1)(void);
+    void (*fn2)(void);
+    switch (D_0001A818) {
+    case 0:
+        func_00000C64();
+        break;
+    case 1:
+        if (D_0001A860 == 0) {
+            func_00000EA4();
+        } else {
+            fn1 = func_00000EA4;
+            D_0003031C.PushBack(*(VCallback *)&fn1);
+        }
+        break;
+    case 2:
+        if (D_0001A860 == 0) {
+            func_00001068();
+        } else {
+            fn2 = func_00001068;
+            D_0003031C.PushBack(*(VCallback *)&fn2);
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_00000B84);
+#endif
 
 #if FW_VERSION == 100
 void func_00000C64(void) {
