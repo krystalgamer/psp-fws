@@ -288,7 +288,57 @@ INCLUDE_RODATA("nonmatchings/wlan", D_00018B14);
 INCLUDE_RODATA("nonmatchings/wlan", D_00018B20);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 150
+#if FW_VERSION == 100
+void func_00002C5C(void *ifh);
+void func_00002CD4(void *ifh);
+void func_00003C68(void *ifh);
+
+s32 sceWlanDevAttach(void) {
+    SceWlanSoftc *sc = D_000191B0;
+    u32 oldK1 = shiftK1();
+    s32 ret;
+    SceWlanEtherAddr addr;
+
+    if (sc == NULL) {
+        ret = 0x80410D0D;
+        goto err;
+    }
+    if (sc->mac == NULL || (sc->mac->status & 1) == 0) {
+        ret = 0x80410D0C;
+        goto err;
+    }
+    if ((sc->flags & 0x200) == 0) {
+        ret = 0x80410D0E;
+        goto err;
+    }
+    if (sc->ifh != NULL) {
+        ret = 0x80410D0F;
+        goto err;
+    }
+    ret = sceNetCreateIfhandleEther(&sc->ifh);
+    if (ret < 0) {
+        ret = 0x80410D0D;
+        goto err;
+    }
+    sceNetSetIfhandleOpt(&sc->ifh, sc);
+    addr = sc->etherAddr;
+    sc->ifhCb[0] = func_00002C5C;
+    sc->ifhCb[1] = func_00002CD4;
+    sc->ifhCb[2] = func_00003C68;
+    sc->ifhCb[3] = func_00000874;
+    ret = sceNetAttachIfhandleEther(&sc->ifh, &addr, "wlan");
+    if (ret >= 0) {
+        setK1(oldK1);
+        return ret;
+    }
+err:
+    sceWlanDevDetach();
+    setK1(oldK1);
+    return ret;
+}
+
+const u8 D_00013318[8] = { 0x00, 0x02, 0x04, 0x0B, 0x16, 0x00, 0x00, 0x00 };
+#elif FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/wlan", sceWlanDevAttach);
 #endif
 
@@ -436,7 +486,7 @@ INCLUDE_ASM("nonmatchings/wlan", func_00000A6C);
 INCLUDE_ASM("nonmatchings/wlan", func_000008A4);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION > 100 && FW_VERSION < 152
 INCLUDE_RODATA("nonmatchings/wlan", D_00013318);
 #endif
 
