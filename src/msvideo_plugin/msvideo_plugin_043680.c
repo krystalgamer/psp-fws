@@ -380,10 +380,32 @@ extern "C" void func_0005DE98(void *self_v) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_0005DE98);
 #endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_0005DF48);
-
 #if FW_VERSION == 100
 struct S5DFFC { u8 p0[0xC]; s32 w0C; u32 n10; s32 w14; };
+extern "C" s32 func_0005DFFC(S5DFFC *s);
+
+extern "C" s32 func_0005DF48(S5DFFC *s, s32 v) {
+    if (s->w0C == v && v != 0) {
+        s->n10++;
+        return 0;
+    }
+    if (s->n10 == 0 && v != 0) {
+        s->w0C = v;
+        s->n10++;
+        return 0;
+    }
+    if (s->w0C != 0) {
+        if (func_0005DFFC(s) != 0) {
+            return 1;
+        }
+    }
+    if (func_0005CD48((s32)&s->w14, 1, (s32)&v, 0x3E8) != 0) {
+        return 1;
+    }
+    s->n10++;
+    return 0;
+}
+
 extern "C" s32 func_0005DFFC(S5DFFC *s) {
     u32 i;
     s32 v = s->w0C;
@@ -398,6 +420,7 @@ extern "C" s32 func_0005DFFC(S5DFFC *s) {
     return 0;
 }
 #else
+INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_0005DF48);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_0005DFFC);
 #endif
 
@@ -640,7 +663,59 @@ void func_0005E698(void *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+struct Track446AC {
+    u32 size;
+    u8 pad04[0xC];
+    u32 type;
+    u8 pad14[0xC];
+    u16 *m20;
+    u32 *m24;
+    u32 *m28[3];
+};
+
+struct Stsd446AC {
+    u32 size;
+    u8 pad04[0x8];
+    u32 count;
+    u32 pad10;
+    Track446AC *tracks;
+};
+
+extern "C" void func_000446AC(void *arg0) {
+    Stsd446AC *self = (Stsd446AC *)arg0;
+    self->size = 0x10;
+    for (u16 i = 0; i < self->count; i++) {
+        Track446AC *t = (Track446AC *)(i * sizeof(Track446AC) + (u32)self->tracks);
+        if (t->size == 0) {
+            continue;
+        }
+        switch (t->type) {
+        case 0x76696465:
+            t->size = 0x56;
+            break;
+        case 0x736F756E:
+            if (*t->m20 == 0) {
+                t->size = 0x24;
+            } else {
+                t->size = 0x34;
+            }
+            break;
+        }
+        for (u32 j = 0; j < 3; j++) {
+            if (t->m28[j] != NULL) {
+                t->size += *t->m28[j];
+            }
+        }
+        if (t->m24 != NULL) {
+            t->size += *t->m24;
+        }
+        self->size += t->size;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_000446AC);
+#endif
 
 void func_0005E964(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0x18;
