@@ -2367,7 +2367,96 @@ INCLUDE_ASM("nonmatchings/sysmem", SysMemForKernel_2F3B7611);
 
 INCLUDE_ASM("nonmatchings/sysmem", func_000031E4);
 
+#if FW_VERSION == 100
+s32 _freeSysMemory(SceSysmemMemoryPartition *part, void *addr) {
+    char name[32];
+    s32 offset;
+    SceSysmemSeg *seg;
+    SceSysmemSeg *prev;
+    SceSysmemSeg *next;
+    SceSysmemSeg *dst;
+    s32 shift;
+
+    memoryAssert(part != NULL, D_0000B194, "_freeSysMemory", 0x40D);
+    memoryAssert(addr != NULL, D_0000B194, "_freeSysMemory", 0x40E);
+    offset = (s32)(((u32)addr & 0x1FFFFFFF) - (part->addr & 0x1FFFFFFF));
+    if (((u32)addr & 0xFF) != 0) {
+        Kprintf("block.c:%s:illegal addr 0x%08x\n", "_freeSysMemory", addr);
+        return -1;
+    }
+    offset /= 256;
+    seg = part->firstCtlBlk->segs;
+    prev = NULL;
+    while (seg != NULL) {
+        if (seg->size != 0 && seg->offset == (u32)offset) {
+            if (seg->isProtected != 0) {
+                SceSysmemSeg *s;
+                sceKernelGetUIDname(func_00001D60((u32)addr), 32, name);
+                Kprintf("block.c:%s:Deleting Protected Block: name[%s] addr 0x%08x\n", "_freeSysMemory", name, addr);
+                s = AddrToSeg(MpidToCB(1), (u32)addr);
+                Kprintf("block.c:%s:                        : pos      0x%x\n", "_freeSysMemory", s->offset);
+                Kprintf("block.c:%s:                        : nblocks  %d\n", "_freeSysMemory", s->size);
+                Kprintf("block.c:%s:                        : useflag  %d\n", "_freeSysMemory", s->used);
+                Kprintf("block.c:%s:                        : delflag  %d\n", "_freeSysMemory", s->isProtected);
+                Kprintf("block.c:%s:                        : sizelock %d\n", "_freeSysMemory", s->sizeLocked);
+                Kprintf("block.c:%s:                        : next     0x%08x\n", "_freeSysMemory", s->next);
+                Kprintf(D_0000B174, D_0000B194, "_freeSysMemory", 0x42C);
+                sceKernelAssert(0, 0);
+                return 0x80020001;
+            }
+            break;
+        }
+        prev = seg;
+        seg = seg->next;
+    }
+    if (seg == NULL) {
+        Kprintf("block.c:%s:can not find memory segment 0x%p\n", "_freeSysMemory", addr);
+        Kprintf(D_0000B174, D_0000B194, "_freeSysMemory", 0x435);
+        sceKernelAssert(0, 0);
+        return 0x80020001;
+    }
+    if (!seg->used) {
+        Kprintf("block.c:%s:memory segment %x,%x already free \n", "_freeSysMemory", seg->offset << 8, seg->size << 8);
+        Kprintf(D_0000B174, D_0000B194, "_freeSysMemory", 0x43B);
+        sceKernelAssert(0, 0);
+        return 0x80020001;
+    }
+    seg->used = 0;
+    seg->isProtected = 0;
+    seg->sizeLocked = 0;
+    shift = 0;
+    dst = NULL;
+    next = seg->next;
+    if (next != NULL && next->size != 0 && !next->used) {
+        part->ctlBlkCount--;
+        seg->size += next->size;
+        dst = next;
+        shift = 1;
+    }
+    if (prev != NULL && !prev->used) {
+        part->ctlBlkCount--;
+        prev->size += seg->size;
+        shift++;
+        dst = seg;
+    }
+    if (shift != 0) {
+        seg = dst;
+        while (shift-- != 0) {
+            seg = seg->next;
+        }
+        while (seg != NULL) {
+            prev = dst->next;
+            *dst = *seg;
+            dst->next = prev;
+            dst = prev;
+            seg = seg->next;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem", _freeSysMemory);
+#endif
 
 INCLUDE_ASM("nonmatchings/sysmem", func_00003BC4);
 #endif
