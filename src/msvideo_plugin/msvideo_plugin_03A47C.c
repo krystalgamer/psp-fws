@@ -317,7 +317,39 @@ extern "C" s32 func_0003AC0C(s32 arg0_raw, s32 arg1_raw) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003AC0C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0003AD1C(s32 arg0_raw, s32 mode, s32 arg2_raw) {
+    S_3AC0C *arg0 = (S_3AC0C *) arg0_raw;
+    u32 *arg2 = (u32 *) arg2_raw;
+    if (arg0->p4->w14 == 0) {
+        return 2;
+    }
+    if (arg0->p0 != 0) {
+        func_0002BB0C(arg0);
+    }
+    arg0->p0 = (P0_3AC0C *) func_00041908(0x100);
+    if (arg0->p0 == 0) {
+        return 1;
+    }
+    arg0->p0->pF8 = arg0;
+    func_00041C80((s32) arg0->p0, mode, arg0->p4);
+    *arg2 = arg0->p4->w4;
+    if (*arg2 & 0xE0000000) {
+        func_0002BB0C(arg0);
+        arg0 = 0;
+        if ((s32) *arg2 < 0) return 2;
+        if (*arg2 & 0x40000000) return 1;
+        if (*arg2 & 0x20000000) return 0x2001;
+    }
+    if (*arg2 & 0xB) {
+        func_0002BB0C(arg0);
+        return 0x2003;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003AD1C);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
