@@ -39,7 +39,30 @@ extern "C" s32 func_00026998(u16 arg0, s32 arg1) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00026998", func_00026A6C);
+struct Obj26A6C {
+    u8 pad0[0x10];
+    s32 w10;
+    s32 w14;
+    u8 b18;
+    u8 pad19[7];
+    s32 *p20;
+};
+extern "C" s32 func_000202AC(s32);
+extern "C" void func_00024D58(const char *, s32, const char *, const char *);
+extern "C" s32 func_00026A6C(s32 arg0, s32 val) {
+    Obj26A6C *a = (Obj26A6C *)arg0;
+    if (a->b18 == 1 && a->p20 != 0) {
+        *a->p20 = val;
+        if (func_000202AC(a->w10) != 0) {
+            func_00024D58(D_0005D81C, 0xE4, "ms_au_rsp_msg", "A_MSG07");
+        }
+    } else if (a->b18 != 1) {
+        func_00024D58(D_0005D81C, 0xEC, "ms_au_rsp_msg", "A_MSG08");
+    } else {
+        func_00024D58(D_0005D81C, 0xF2, "ms_au_rsp_msg", "A_MSG09");
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00026998", func_00026B20);
 
