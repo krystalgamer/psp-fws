@@ -136,7 +136,61 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041928);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041940);
 
+#if FW_VERSION == 100
+struct S28_C8A8 { s32 w[10]; };
+struct VideoCoreC8A8 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22();
+    virtual s32 v23(s32, s32, s32, s32, S28_C8A8 *); /* +0x5C */
+};
+struct ObjC8A8 {
+    s32 m0, m4;
+    VideoCoreC8A8 *m8;
+    s32 mC, m10;
+    s32 m14;
+    u8 pad18[0x28];
+    s32 m40;
+    s32 m44, m48;
+    s32 m4C;
+};
+extern "C" s32 D_00045684[2][2][2];
+extern "C" s32 D_000456A4[2][2][2];
+extern "C" const char D_00041928[];
+extern "C" const char D_00041940[];
+
+extern "C" s32 func_0000C8A8(ObjC8A8 *self, s32 a1, s32 a2, s32 a3, s32 a4, S28_C8A8 s, bool flag) {
+    s32 ret = 2;
+    if (a3 == -1) a3 = self->m4C;
+    if (self->m14 != 0) {
+        func_0000B240(self->m14);
+        self->m40 = 0;
+    }
+    if (self->m8 != 0) {
+        s32 mode = func_0000E84C((s32)self);
+        if (mode != 1) mode = 0;
+        s32 val;
+        if (flag) {
+            val = D_000456A4[a3][self->m4C][mode];
+        } else {
+            val = D_00045684[a3][self->m4C][mode];
+        }
+        ret = self->m8->v23(a1, a2, val, a4, &s);
+        if (ret == 0) {
+            func_0000C780(self, a3);
+        } else {
+            sce_paf_private_printf(D_00041928, D_00041940, 0x235);
+            sce_paf_private_printf("VideoCore::play() returns error(%08x)!!!\n", ret);
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000C8A8);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000CA70);
 

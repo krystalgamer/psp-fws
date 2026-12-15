@@ -2134,7 +2134,70 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00008CB4);
 #if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00008CD8);
 
+#if FW_VERSION == 100
+struct Ev8F8C { s32 w0, w4; u32 w8; };
+struct Sub8F8C { s32 w0; u32 w4; };
+extern "C" void _ZN3paf12PhDispatcher14SetEventIgnoreEifb(void *, s32, float, bool);
+struct G8F8C {
+    u8 pad0[0x10];
+    u8 m10;
+    u8 pad11[0xF];
+    s32 m20;
+    void *m24;
+    Sub8F8C *m28;
+    u8 pad2C[8];
+    s32 m34;
+};
+extern "C" s32 func_0001F9F8(void *, void *);
+extern "C" void func_000005A4(void);
+extern "C" void func_00000480(void);
+extern "C" void func_0000464C(s32);
+
+extern "C" void func_00008F8C(void *a0, Ev8F8C *ev) {
+    u32 v = ev->w8;
+    if ((v >> 8) & 0x80) return;
+    G8F8C *g = (G8F8C *)D_00065FC0;
+    if (g == 0 || g->m20 == 0 || g->m34 != 0) return;
+    if (g->m28 != 0 && func_0001F9F8(g->m28, ev) != 0) {
+        G8F8C *g2 = (G8F8C *)D_00065FC0;
+        if ((g2->m28->w4 & 5) != 0 && g2->m24 != 0) {
+            _ZN3paf12PhDispatcher14SetEventIgnoreEifb(g2->m24, 0x90, 0.0f, true);
+        }
+        return;
+    }
+    s32 m20 = ((G8F8C *)D_00065FC0)->m20;
+    switch (ev->w8 & 0xFF) {
+    case 0x1B:
+    case 0x1C:
+        if (D_00065FC0 != 0 && ((G8F8C *)D_00065FC0)->m10 != 0) {
+            func_00000AD0();
+            func_000005A4();
+        }
+        break;
+    case 5:
+    case 6:
+        func_00000AD0();
+        func_000014C0(1);
+        break;
+    case 7:
+        func_00000AD0();
+        func_00000480();
+        if (func_00004B24(m20) == 0) {
+            func_00003238(m20);
+        } else {
+            func_00003194(m20);
+        }
+        break;
+    case 0x1E:
+        func_00000AD0();
+        func_00000480();
+        func_0000464C(m20);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00008F8C);
+#endif
 
 extern "C" s32 func_0001FB04(s32 a, s32 b);
 extern "C" void q_sei(s32 t, s32 a, float f, s32 b) __asm__("_ZN3paf12PhDispatcher14SetEventIgnoreEifb");
