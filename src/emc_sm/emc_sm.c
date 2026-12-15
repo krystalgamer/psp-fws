@@ -164,10 +164,7 @@ void sceNandUnlock(void) {
 }
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/emc_sm", sceNandUnlock);
-#endif
-
+#if FW_VERSION >= 102
 s32 sceNandReset(u8 *status) {
     s32 ret;
     u32 v;
@@ -210,35 +207,6 @@ INCLUDE_ASM("nonmatchings/emc_sm", sceNandReadAccess);
 
 INCLUDE_ASM("nonmatchings/emc_sm", sceNandWriteAccess);
 
-#if FW_VERSION == 100
-s32 sceNandEraseBlock(u32 ppn) {
-    s32 ret;
-    u8 st;
-
-    ret = nandWaitReady();
-    if (ret < 0) {
-        return ret;
-    }
-    NAND_CMD = 0x60;
-    NAND_ADDR = ppn << 10;
-    NAND_INTR &= ~1;
-    NAND_CMD = 0xD0;
-    ret = nandWaitReady();
-    if (ret < 0) {
-        return ret;
-    }
-    NAND_CMD = 0x70;
-    ret = 0;
-    st = NAND_DATA;
-    NAND_RESET = 1;
-    if ((s8)st >= 0) {
-        ret = 0x80230007;
-    } else if (st & 1) {
-        ret = 0x80230004;
-    }
-    return ret;
-}
-#else
 s32 sceNandEraseBlock(u32 ppn) {
     s32 ret;
     u8 st;
@@ -272,7 +240,6 @@ s32 sceNandEraseBlock(u32 ppn) {
     }
     return ret;
 }
-#endif
 
 s32 sceNandReadExtraOnly(u32 ppn, void *spare, s32 len) {
     s32 ret;
@@ -339,15 +306,6 @@ s32 sceNandSuspend(void) {
     return 0;
 }
 
-#if FW_VERSION == 100
-s32 sceNandResume(void) {
-    sceSysregEmcsmBusClockEnable();
-    sceSysregEmcsmIoEnable();
-    NAND_INTR = 0x303;
-    NAND_STATUS |= 0x80;
-    return 0;
-}
-#else
 s32 sceNandResume(void) {
     sceSysregEmcsmBusClockEnable();
     sceSysregEmcsmIoEnable();
@@ -362,21 +320,6 @@ s32 sceNandResume(void) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION == 100
-s32 sceNandSetWriteProtect(s32 protect) {
-    u32 v = NAND_STATUS;
-    s32 old = __builtin_allegrex_ext(v ^ 0x80, 7, 1);
-    if (protect) {
-        v &= ~0x80;
-    } else {
-        v |= 0x80;
-    }
-    NAND_STATUS = v;
-    return old;
-}
-#endif
 
 s32 sceNandReadStatus(void) {
     u32 v;
@@ -385,6 +328,7 @@ s32 sceNandReadStatus(void) {
     NAND_RESET = 1;
     return v & 0xFF;
 }
+#endif
 
 #if FW_VERSION >= 300
 s32 sceNandSetScramble(u32 scramble) {
@@ -393,6 +337,7 @@ s32 sceNandSetScramble(u32 scramble) {
 }
 #endif
 
+#if FW_VERSION >= 102
 s32 sceNandReadPages(u32 ppn, void *user, void *spare, u32 len) {
     s32 ret = sceNandReadAccess(ppn, user, spare, len, 0);
     if (spare == NULL && ret == 0x80230009) {
@@ -431,7 +376,6 @@ s32 sceNandWritePagesRawAll(u32 ppn, void *user, void *spare, u32 len) {
     return sceNandWriteAccess(ppn, user, spare, len, 0x31);
 }
 
-#if FW_VERSION >= 102
 s32 nandSysEventHandler(s32 ev) {
     switch (ev) {
     case 0x4004:
@@ -458,20 +402,7 @@ s32 nandSysEventHandler(s32 ev) {
 INCLUDE_ASM("nonmatchings/emc_sm", nandDmaReadPage);
 #endif
 
-#if FW_VERSION == 100
-s32 nandSysEventHandler(s32 ev) {
-    switch (ev) {
-    case 0x4004:
-        break;
-    case 0x10004:
-        sceNandResume();
-        break;
-    }
-    return 0;
-}
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 nandDmaReadPage(s32 mode, void *user, void *spare) {
     s32 ret = 0;
     u32 sp[4];
@@ -517,44 +448,14 @@ s32 nandDmaReadPage(s32 mode, void *user, void *spare) {
 }
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/emc_sm", nandDmaWritePage);
 
 INCLUDE_ASM("nonmatchings/emc_sm", nandWaitReady);
 
 INCLUDE_ASM("nonmatchings/emc_sm", sceNandDetectChip);
 
-#if FW_VERSION == 100
-static inline s32 writeBlockInline(u32 ppn, void *user, void *spare) {
-    s32 ret = sceNandEraseBlockWithRetry(ppn);
-    if (ret < 0) {
-        return ret;
-    }
-    ret = sceNandWritePages(ppn, user, spare, g_nandInfo.pagesPerBlock);
-    if (ret < 0) {
-        return ret;
-    }
-    return 0;
-}
-
-s32 sceNandWriteBlockWithVerify(u32 ppn, void *user, void *spare) {
-    s32 i;
-    s32 ret;
-
-    for (i = 0; i < 4; i++) {
-        ret = writeBlockInline(ppn, user, spare);
-        if (ret < 0) {
-            return ret;
-        }
-        ret = sceNandVerifyBlockWithRetry(ppn, user, spare);
-        if (ret >= 0) {
-            return 0;
-        }
-    }
-    return ret;
-}
-#else
 INCLUDE_ASM("nonmatchings/emc_sm", sceNandWriteBlockWithVerify);
-#endif
 
 s32 sceNandReadBlockWithRetry(u32 ppn, void *user, void *spare) {
     s32 i;
@@ -613,32 +514,7 @@ s32 sceNandEraseBlockWithRetry(u32 ppn) {
     return ret;
 }
 
-#if FW_VERSION == 100
-s32 sceNandIsBadBlock(u32 ppn) {
-    u8 spare[16];
-    s32 i;
-    s32 ret;
-
-    if (ppn % g_nandInfo.pagesPerBlock != 0) {
-        return 0x80230008;
-    }
-    i = 0;
-loop:
-    ret = sceNandReadPagesRawAll(ppn, NULL, spare, 1);
-    if (ret >= 0) {
-        goto ok;
-    }
-    i++;
-    if (i < 4) {
-        goto loop;
-    }
-    return ret;
-ok:
-    return spare[5] != 0xFF;
-}
-#else
 INCLUDE_ASM("nonmatchings/emc_sm", sceNandIsBadBlock);
-#endif
 
 s32 sceNandDoMarkAsBadBlock(u32 ppn) {
     s32 i;
@@ -680,8 +556,9 @@ s32 sceNandCountChipMakersBBM(void) {
     }
     return count;
 }
+#endif
 
-#if FW_VERSION < 310
+#if FW_VERSION >= 102 && FW_VERSION < 310
 s32 sceNandDetectChipMakersBBM(u32 ppn) {
     s32 i;
     s32 ret;
@@ -699,10 +576,13 @@ s32 sceNandDetectChipMakersBBM(u32 ppn) {
     }
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/emc_sm", sceNandDetectChipMakersBBM);
 #endif
 
+#if FW_VERSION >= 102
 s32 sceNandEraseAllBlock(void) {
     s32 i;
     s32 count = 0;
@@ -806,9 +686,12 @@ s32 sceNandCollectEcc(u8 *buf, u32 ecc) {
 }
 
 INCLUDE_ASM("nonmatchings/emc_sm", nandCorrectEcc);
+#endif
 
 #if FW_VERSION >= 300
 INCLUDE_RODATA("nonmatchings/emc_sm", D_00002980);
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 300
 INCLUDE_RODATA("nonmatchings/emc_sm", D_00002860);
 #endif
