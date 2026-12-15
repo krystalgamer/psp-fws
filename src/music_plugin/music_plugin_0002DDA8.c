@@ -611,9 +611,30 @@ void func_0002F3B4(s32 arg0, s32 arg1, s32 arg2) {
     func_0002ED98(arg0 & 0xFF, arg1 & 0xFF, arg2);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002F3D4);
-
 extern "C" s32 func_0002E698(void *, s32, void (*)(s32));
+extern "C" s32 func_0002EF90(s32, s32, void *, s32 *);
+
+extern "C" s32 func_0002F3D4(s32 a0, s32 a1, s32 a2) {
+    s32 len = a2;
+    s32 ret = 0x8300;
+    void *p = (void *) func_0002F25C();
+    if (p != 0) {
+        if (func_0002EF90(a0, a1, p, &len) == 0) {
+            ret = 0;
+            if (len > 0) {
+                ret = func_0002E698(p, len, func_0002F30C);
+                if (ret != 0) {
+                    func_0002F30C((s32) p);
+                }
+            } else {
+                func_0002F30C((s32) p);
+            }
+        } else {
+            func_0002F30C((s32) p);
+        }
+    }
+    return ret;
+}
 extern "C" s32 func_0002F47C(s32 arg0, s32 arg1) {
     s32 sz = 0x1000;
     s32 i;
