@@ -83,7 +83,100 @@ s32 PartitionProtectInit(SceSysmemMemoryPartition *part) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern SceSysmemUidCB *D_0000C930;
+
+#define SYSMEM_DBG_LED(val) do { \
+    u32 _cpuId; \
+    __asm__ __volatile__("mfc0 %0, $22" : "=r"(_cpuId)); \
+    if (_cpuId == 0) { \
+        *(volatile u32 *)0xB0000000 = (val); \
+    } else { \
+        *(volatile u32 *)0xBFC00400 = (val); \
+    } \
+} while (0)
+
+static const char s_uidmem_assert[];
+
+static inline void uidmemAssert(s32 cond, const char *file, const char *func, s32 line) {
+    if (!cond) {
+        Kprintf(s_uidmem_assert, file, func, line);
+        sceKernelAssert(cond, 0);
+    }
+}
+
+void func_000046D0(void) {
+    SceSysmemUidCB *cb[4];
+    char *name[4];
+    SceSysmemHeapBlock *heapBlk = NULL;
+    s32 oldIntr = suspendIntr();
+
+    SYSMEM_DBG_LED(0x01010011);
+    D_0000C930 = NULL;
+    HeapCBUid = 0;
+    SYSMEM_DBG_LED(0x01010012);
+    _CreateHeap(MpidToCB(1), 0x2000, 1, &heapBlk);
+    SYSMEM_DBG_LED(0x01010013);
+    func_00002EC4((s32)MpidToCB(1), (s32)heapBlk);
+    EHeap4UID.size = 0x2000;
+    EHeap4UID.partId = 1;
+    EHeap4UID.firstBlock = heapBlk;
+    SYSMEM_DBG_LED(0x01010014);
+
+    cb[0] = _AllocHeapMemory(&EHeap4UID, sizeof(SceSysmemUidCB), 0);
+    uidmemAssert(cb[0] != NULL, "uidmemory.c", "InitUid", 0x6A);
+    wmemclear(cb[0], sizeof(SceSysmemUidCB));
+
+    cb[1] = _AllocHeapMemory(&EHeap4UID, sizeof(SceSysmemUidCB), 0);
+    uidmemAssert(cb[1] != NULL, "uidmemory.c", "InitUid", 0x6D);
+    wmemclear(cb[1], sizeof(SceSysmemUidCB));
+
+    cb[2] = _AllocHeapMemory(&EHeap4UID, sizeof(SceSysmemUidCB), 0);
+    uidmemAssert(cb[2] != NULL, "uidmemory.c", "InitUid", 0x70);
+    wmemclear(cb[2], sizeof(SceSysmemUidCB));
+
+    cb[3] = _AllocHeapMemory(&EHeap4UID, sizeof(SceSysmemUidCB), 0);
+    uidmemAssert(cb[3] != NULL, "uidmemory.c", "InitUid", 0x73);
+    wmemclear(cb[3], sizeof(SceSysmemUidCB));
+
+    name[0] = _AllocHeapMemory(&EHeap4UID, 5, 0);
+    uidmemAssert(name[0] != NULL, "uidmemory.c", "InitUid", 0x76);
+
+    name[1] = _AllocHeapMemory(&EHeap4UID, 9, 0);
+    uidmemAssert(name[1] != NULL, "uidmemory.c", "InitUid", 0x78);
+
+    name[2] = _AllocHeapMemory(&EHeap4UID, 6, 0);
+    uidmemAssert(name[2] != NULL, "uidmemory.c", "InitUid", 0x7A);
+
+    name[3] = _AllocHeapMemory(&EHeap4UID, 10, 0);
+    uidmemAssert(name[3] != NULL, "uidmemory.c", "InitUid", 0x7C);
+
+    SYSMEM_DBG_LED(0x01010015);
+    InitUidBasic(cb[0], name[0], cb[1], name[1], cb[2], name[2], cb[3], name[3]);
+    SYSMEM_DBG_LED(0x01010016);
+    HeapInit();
+    if (sceKernelCreateUID(g_HeapType, "Heap for UID management", 0, &D_0000C930) != 0) {
+        Kprintf(s_uidmem_assert, "uidmemory.c", "InitUid", 0x8C);
+        sceKernelAssert(0, 0);
+        resumeIntr(oldIntr);
+        return;
+    }
+    uidmemAssert(D_0000C930 != NULL, "uidmemory.c", "InitUid", 0x90);
+    {
+        SceSysmemHeap *dst = UID_CB_TO_DATA(D_0000C930, g_HeapType, SceSysmemHeap);
+        dst->size = EHeap4UID.size;
+        dst->partId = EHeap4UID.partId;
+        dst->firstBlock = EHeap4UID.firstBlock;
+    }
+    HeapCBUid = D_0000C930->uid;
+    SYSMEM_DBG_LED(0x01010017);
+    resumeIntr(oldIntr);
+}
+
+static const char s_uidmem_assert[] = "Assertion failed at %s:%s:%04d\n";
+#else
 INCLUDE_ASM("nonmatchings/sysmem_100_435C", func_000046D0);
+#endif
 
 void *AllocSceUIDtypeCB(void) {
     void *buf = _AllocHeapMemory(&EHeap4UID, sizeof(SceSysmemUidCB), 0);
@@ -1302,7 +1395,6 @@ extern M2C_UNK D_0000A704;
 extern M2C_UNK D_0000A714;
 extern M2C_UNK D_0000A724;
 s32 sceKernelSysMemInit(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7, u32 a8, u32 a9, u32 a10, u32 a11, u32 a12, u32 a13);
-void func_000046D0(void);
 s32 func_00009E40(void);
 
 typedef struct {
@@ -1337,16 +1429,6 @@ typedef struct {
     u32 loadCoreSize; /* 0x50 */
     SceSysmemThreadConfig100 *threadConf; /* 0x54 */
 } SceSysmemBootConfig100;
-
-#define SYSMEM_DBG_LED(val) do { \
-    u32 _cpuId; \
-    __asm__ __volatile__("mfc0 %0, $22" : "=r"(_cpuId)); \
-    if (_cpuId == 0) { \
-        *(volatile u32 *)0xB0000000 = (val); \
-    } else { \
-        *(volatile u32 *)0xBFC00400 = (val); \
-    } \
-} while (0)
 
 s32 module_bootstart(SceSize argSize, SceSysmemBootConfig100 *config) {
     u32 i;
