@@ -107,7 +107,61 @@ extern "C" s32 func_0000D030(s32 arg0, Msg28 arg1) {
     return 2;
 }
 
+#if FW_VERSION == 100
+struct CfgD0B4 {
+    s32 w0, w4, w8, wC, w10, w14, w18, w1C, w20, w24, w28, w2C;
+    u8 b30;
+    u8 pad31[0xF];
+};
+struct ArgD0B4 {
+    s32 w0, w4, w8, wC, w10, w14, w18, w1C, w20;
+};
+class SubD0B4 {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42();
+    virtual s32 vAC();
+    virtual s32 vB0();
+    virtual void vB4(); virtual void vB8(); virtual void vBC(); virtual void vC0();
+    virtual void vC4();
+    virtual s32 vC8(CfgD0B4 *);
+    virtual s32 vCC(CfgD0B4 *);
+};
+struct ObjD0B4 {
+    u8 pad0[8];
+    SubD0B4 *p8;
+};
+extern "C" s32 func_0000D0B4(s32 arg0, s32 arg1) {
+    ObjD0B4 *a = (ObjD0B4 *)arg0;
+    ArgD0B4 *b = (ArgD0B4 *)arg1;
+    s32 ret = 2;
+    if (a->p8 != 0 && a->p8->vAC() == 0) {
+        CfgD0B4 cfg;
+        ret = a->p8->vC8(&cfg);
+        if (ret == 0 && cfg.b30 != 0) {
+            if (b->w0 != 0xFF && b->w4 != 0xFF) { cfg.w8 = b->w0; cfg.wC = b->w4; }
+            if (b->w8 != 0xFF && b->wC != 0xFF) { cfg.w10 = b->w8; cfg.w14 = b->wC; }
+            if (b->w10 >= 0) { s32 x = b->w10, y = b->w14; cfg.w18 = x; cfg.w1C = y; }
+            if (b->w18 != 0xFF && b->w1C != 0xFF) { cfg.w20 = b->w18; cfg.w24 = b->w1C; }
+            if (b->w20 >= 0) { cfg.w28 = b->w20; }
+            ret = a->p8->vCC(&cfg);
+        }
+        a->p8->vB0();
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D0B4);
+#endif
 
 struct Dev0D1FC;
 struct DevVt0D1FC { u8 p[0xAC]; s32 (*f0AC)(Dev0D1FC *); s32 (*f0B0)(Dev0D1FC *); u8 pB4[0x3C]; s32 (*f0F0)(Dev0D1FC *, s32); s32 (*f0F4)(Dev0D1FC *); s32 (*f0F8)(Dev0D1FC *, s32 *); s32 (*f0FC)(Dev0D1FC *); s32 (*f100)(Dev0D1FC *, s32); };

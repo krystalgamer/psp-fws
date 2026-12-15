@@ -133,12 +133,38 @@ void func_000450C8(s32 arg0, s32 arg1, s32 arg2) {
     func_0002DC98((s32) &D_00063114);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00045148);
-
 #if FW_VERSION == 100
 struct Deletable_45250 {
     virtual ~Deletable_45250();
 };
+extern Deletable_45250 *D_00063128;
+extern "C" s32 func_00045C40(s32 *, s32, s32);
+extern "C" void func_000448EC(Deletable_45250 *, s32);
+extern "C" s32 func_000460E0(void *, s32);
+extern "C" u32 func_00045148(s32 a0, s32 a1, s32 a2) {
+    if (D_00063100 != 0) return 0x961E;
+    s32 *fac = func_00045C34();
+    if (fac == 0) return 0x9624;
+    D_00063100 = func_00045C40(fac, a1, a2);
+    if (D_00063100 == 0) return 0x9624;
+    Deletable_45250 *cb = (Deletable_45250 *)operator new(0x38);
+    func_000448EC(cb, 0x32);
+    D_00063128 = cb;
+    if (cb == 0) return 0x9624;
+    if (func_00044BE4(cb) == 0) {
+        func_000460E0(fac, D_00063100);
+        delete D_00063128;
+        D_00063128 = 0;
+        return 0x9624;
+    }
+    func_00052EF0((void *)D_00063100, (s32)D_00063128);
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00045148);
+#endif
+
+#if FW_VERSION == 100
 
 extern Deletable_45250 *D_00063128;
 extern "C" {

@@ -264,7 +264,53 @@ extern "C" void func_0001965C(V_195C8 *a, int n) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001965C);
 #endif
 
+#if FW_VERSION == 100
+extern const u16 D_0004E3CC[];
+extern "C" s32 func_00013974(const char *, s32 *);
+extern "C" s32 func_00018954(s32);
+extern "C" s32 func_00038890(void **);
+extern "C" s32 func_000199A0(s32);
+extern "C" s32 func_00019AAC(s32);
+extern "C" s32 func_00019B70(s32);
+extern "C" s32 func_00019C30(s32 *);
+extern "C" void func_000389A4(s32);
+extern "C" s32 func_00019744(const char *path) {
+    s32 fd;
+    void *ctx;
+    s32 tmp;
+    s32 ret = -1;
+    ((u16 *)D_0004E3CC)[0] = 0;
+    D_0004E4D4 = -1;
+    D_0004E4D0 = -1;
+    D_0004E4CC = (void *)-1;
+    D_0004E4D8 = -1;
+    if (func_00013974(path, &fd) == 0) {
+        if (func_00038890(&ctx) == 0) {
+            if (func_0002BAE0(ctx, fd) == 0 && func_0002C33C(ctx, 15, (s32)&tmp) == 0) {
+                ret = func_00019934((s32)ctx);
+                if (ret == 0) {
+                    ret = func_00019970((s32)ctx);
+                    if (ret == 0) {
+                        ret = func_000199A0((s32)ctx);
+                        if (ret == 0) {
+                            ret = func_00019AAC((s32)ctx);
+                        }
+                    }
+                }
+            } else {
+                ret = -1;
+            }
+            func_00019B70((s32)ctx);
+            func_00019C30((s32 *)ctx);
+            func_000389A4((s32)ctx);
+        }
+        func_00018954(fd);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00019744);
+#endif
 
 #if FW_VERSION == 100
 extern const u16 D_0004E3CC[];
@@ -318,7 +364,44 @@ int func_00019970(int a) {
     return r;
 }
 
+#if FW_VERSION == 100
+struct Info199A0 {
+    u32 w0;
+    u32 fourcc;
+    u32 profile;
+    u32 wC;
+    u32 w10;
+    u32 w14;
+    u32 w18;
+    u32 fps;
+    u32 res;
+    u32 pad[3];
+};
+extern "C" s32 func_000199A0(s32 ctx) {
+    Info199A0 info;
+    s32 ret = -1;
+    if (((s32 (*)(s32, s32, Info199A0 *))func_0002CA94)(ctx, 1, &info) == 0) {
+        u32 prof = info.profile;
+        u32 p = prof & 0xFF;
+        ret = 1;
+        if (((info.fourcc == 0x6D703476) & (((prof >> 8) & 0xFF) == 1))
+            && (p < 4 || (p >= 0xF0 && p <= 0xF3))
+            && (info.wC & ~6) == 0
+            && info.w10 <= 0x302
+            && info.fps <= 0x1E0000
+            && (info.res == 0x00A00070 || info.res == 0x014000F0)) {
+            if (((s32 (*)(s32, s32, Info199A0 *))func_0002CA94)(ctx, 2, &info) == 0x2002) {
+                ret = 0;
+            } else {
+                ret = -1;
+            }
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000199A0);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00019AAC);
 
