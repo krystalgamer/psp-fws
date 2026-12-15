@@ -1849,11 +1849,110 @@ extern "C" s32 func_0001C468(const PSJSContext &ctx, const Val1C468 &selfVal, s3
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001C468);
 #endif
 
+#if FW_VERSION == 100
+extern const float D_00043094;
+extern const float D_00043098;
+extern const float D_0004309C;
+extern const float D_000430A0;
+extern const float D_000430A4;
+extern const float D_000430A8;
+extern const float D_000430AC;
+extern const float D_000430B0;
+extern const float D_000430B4;
+extern const float D_000430B8;
+extern const float D_000430BC;
+
+struct PSJSValueImpl1C5A4 { s32 refCount; };
+extern "C" void _ZN13PSJSValueImpl6DecRefEv(s32);
+extern "C" PSJSValueImpl1C5A4 *_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(const PSJSContext &, float);
+extern "C" void *_Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue(const PSJSContext &, s32, void *);
+
+struct PSJSVal1C5A4 {
+    PSJSValueImpl1C5A4 *impl;
+    PSJSVal1C5A4(PSJSValueImpl1C5A4 *p) : impl(p) { if (impl) impl->refCount++; }
+    ~PSJSVal1C5A4() { if (impl) _ZN13PSJSValueImpl6DecRefEv((s32)impl); }
+};
+
+struct Widget1C8C8 {
+    u8 pad[0x320];
+    vec4 size320;
+    const vec4 &GetSize() const { return size320; }
+};
+
+struct Obj1C5A4 { u8 pad[0x20]; paf::PhWidget *w20; };
+struct Impl1C5A4 { s32 w0; s32 type; Obj1C5A4 *obj; };
+struct Val1C5A4 { Impl1C5A4 *impl; };
+
+extern "C" s32 func_0001C5A4(const PSJSContext &ctx, const Val1C5A4 &selfVal, s32 a2, s32 argc, Val1C5A4 *argv, void *retVal) {
+    if (!_ZNK9PSJSValue7IsClassEPKt(&selfVal, (const u16 *)&D_00042D2C)) {
+        _ZN9PSJSValueaSEP13PSJSValueImpl(retVal, _Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc(ctx, PSJS_EX_5, "MoviePlayer.prototype.getPos()"));
+        return 0;
+    }
+    Obj1C5A4 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+    vec4 pos;
+    {
+        DispatchLock1C468 lock;
+        pos = obj->w20->GetPos(0, vec4(0.0f, 0.0f, 0.0f, D_00043094));
+    }
+    PSJSVal1C5A4 arr[2] = {
+        _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(ctx, (pos.x * D_00043098) / D_0004309C),
+        _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(ctx, (pos.y * D_0004309C) / D_000430A0)
+    };
+    _ZN9PSJSValueaSEP13PSJSValueImpl(retVal, _Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue(ctx, 2, arr));
+    return 1;
+}
+
+extern "C" s32 func_0001C760(const PSJSContext &ctx, const Val1C5A4 &selfVal, s32 a2, s32 argc, Val1C5A4 *argv, void *retVal) {
+    if (!_ZNK9PSJSValue7IsClassEPKt(&selfVal, (const u16 *)&D_00042D2C)) {
+        _ZN9PSJSValueaSEP13PSJSValueImpl(retVal, _Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc(ctx, PSJS_EX_5, "MoviePlayer.prototype.setSize()"));
+        return 0;
+    }
+    float x = 0.0f;
+    float y = 0.0f;
+    if (argc > 0) {
+        x = (_ZNK9PSJSValue7ToFloatEv(&argv[0]) * D_000430A4) / D_000430A8;
+        if (argc >= 2) {
+            y = (_ZNK9PSJSValue7ToFloatEv(&argv[1]) * D_000430AC) / D_000430A4;
+        }
+    }
+    Obj1C5A4 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+    DispatchLock1C468 lock;
+    paf::PhWidget *w = obj->w20;
+    vec4 v;
+    v.x = x;
+    v.y = y;
+    v.z = 0.0f;
+    v.w = D_000430B0;
+    w->SetSize(v);
+    return 1;
+}
+
+extern "C" s32 func_0001C8C8(const PSJSContext &ctx, const Val1C5A4 &selfVal, s32 a2, s32 argc, Val1C5A4 *argv, void *retVal) {
+    if (!_ZNK9PSJSValue7IsClassEPKt(&selfVal, (const u16 *)&D_00042D2C)) {
+        _ZN9PSJSValueaSEP13PSJSValueImpl(retVal, _Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc(ctx, PSJS_EX_5, "MoviePlayer.prototype.getSize()"));
+        return 0;
+    }
+    Obj1C5A4 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+    vec4 sz;
+    {
+        DispatchLock1C468 lock;
+        const vec4 &ref = ((Widget1C8C8 *)obj->w20)->GetSize();
+        sz = ref;
+    }
+    PSJSVal1C5A4 arr[2] = {
+        _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(ctx, (sz.x * D_000430B4) / D_000430B8),
+        _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(ctx, (sz.y * D_000430B8) / D_000430BC)
+    };
+    _ZN9PSJSValueaSEP13PSJSValueImpl(retVal, _Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue(ctx, 2, arr));
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001C5A4);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001C760);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001C8C8);
+#endif
 
 void func_0001CA60(s32 arg0) {
     ::PSJS_Malloc((unsigned int) (arg0));
