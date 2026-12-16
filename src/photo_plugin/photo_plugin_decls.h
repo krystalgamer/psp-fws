@@ -1631,7 +1631,10 @@ public:
     s32 capacity;
     Arr_0001F994Alloc alloc;
     Arr_0001F994(const Arr_0001F994Alloc &a = Arr_0001F994Alloc());
+    Arr_0001F994(const Arr_0001F994 &o);
     ~Arr_0001F994();
+    u32 Size() const { return count; }
+    class Class_000250E8 *&At(u32 i) { return ((class Class_000250E8 **) data)[i]; }
 };
 #endif
 
@@ -1648,7 +1651,10 @@ public:
     s32 capacity;
     Arr_0001FA64Alloc alloc;
     Arr_0001FA64(const Arr_0001FA64Alloc &a = Arr_0001FA64Alloc());
+    Arr_0001FA64(const Arr_0001FA64 &o);
     ~Arr_0001FA64();
+    u32 Size() const { return count; }
+    class PhDcfDir *&At(u32 i) { return ((class PhDcfDir **) data)[i]; }
 };
 #endif
 

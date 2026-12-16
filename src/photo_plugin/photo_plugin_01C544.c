@@ -240,7 +240,47 @@ s32 func_0001E80C(void) {
 Class_00025068::Class_00025068(Str_0000389C path, s32 x) : Class_00024F30(path, x) {
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001CF2C);
+struct PhScanCtx {
+    u8 unk0[0x1C];
+    Str_0000389C path;
+    s32 unk28;
+    u8 unk2C[0xC];
+    void *job;
+    PArr_00018B30 items;
+};
+
+extern "C" void func_0001CF2C(PhScanCtx *self) {
+    PhRootDir *root = new PhRootDir(self->path);
+    PhDcimDir *dcim = root->dcim;
+
+    if (self->job != NULL && Job_isCanceled(self->job) != 0) {
+        delete dcim;
+        delete root;
+        return;
+    }
+
+    Arr_0001FA64 folders(dcim->folders);
+    for (u32 i = 0; i < folders.Size(); i++) {
+        Arr_0001F994 files(folders.At(i)->files);
+        for (u32 j = 0; j < files.Size(); j++) {
+            if (__builtin_expect(self->job != NULL, 1) && Job_isCanceled(self->job) != 0) {
+                delete dcim;
+                delete root;
+                return;
+            }
+            Class_000250E8 *e = files.At(j);
+            if (e->child != NULL && ((Class_00025020 *) e->child)->unk20 == 0) {
+                Class_00025040 *item = new Class_00025040((Class_00024FE0 *) files.At(j), (s32) self);
+                func_0001E4A4(&self->items, (const s32 *) &item);
+            } else {
+                delete files.At(j);
+            }
+        }
+        ((Arr_0001FAE4 *) &files)->Clear();
+        delete folders.At(i);
+    }
+    self->unk28 = 2;
+}
 
 // symbol: func_0001D1F4
 void func_0001D1F4(PhSortOwner *o) {
