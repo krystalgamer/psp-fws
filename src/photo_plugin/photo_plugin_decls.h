@@ -2188,7 +2188,11 @@ extern "C" void func_0001FBB0(paf::PhWidget *w);
 
 #ifdef __cplusplus
 s32 PhGetPlane(s32 a, s32 b) __asm__("func_00007000");
+#if FW_VERSION == 100
+extern "C" s32 func_00027600(s32 plane, s32 w, s32 h, u8 d, void *cb, void *arg, bool f);
+#else
 extern "C" s32 func_00027600(s32 plane, s32 w, s32 h, s32 d, void *cb, void *arg, s32 f);
+#endif
 extern "C" void func_00016250(void);
 struct PhPlaneList {
     s32 unk0;
