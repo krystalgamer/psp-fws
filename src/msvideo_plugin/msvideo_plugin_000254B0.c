@@ -36,7 +36,122 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000254B0", func_000254CC);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000254B0", D_00048E5C);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000254B0", func_0002554C);
+extern "C" {
+void *png_create_read_struct(const char *, void *, void *, void *);
+void *png_create_info_struct(void *);
+s32 sce_paf_private_setjmp(void *);
+void png_destroy_read_struct(void **, void **, void **);
+void png_set_read_fn(void *, void *, void (*)(s32, s32, s32));
+void png_set_sig_bytes(void *, s32);
+void png_read_info(void *, void *);
+u32 png_get_IHDR(void *, void *, u32 *, u32 *, s32 *, s32 *, s32 *, s32 *, s32 *);
+void png_set_packswap(void *);
+u32 png_get_PLTE(void *, void *, void **, s32 *);
+u32 png_get_tRNS(void *, void *, void **, s32 *, void **);
+void png_read_update_info(void *, void *);
+void png_read_image(void *, u8 **);
+void png_read_end(void *, void *);
+extern u8 *D_0004E528[];
+}
+
+struct PngReadCtx {
+    const u8 *buf;
+    u32 pos;
+    u32 size;
+    s32 err;
+};
+
+struct PngColor {
+    u8 r, g, b;
+};
+
+struct PngClutMap {
+    s32 v[16];
+};
+
+extern const PngClutMap D_00048E5C;
+
+struct PngDecodeOut {
+    u32 width;
+    u32 height;
+    u32 unk8;
+    struct {
+        u8 r, g, b, a;
+    } clut[16];
+    u32 pad4C;
+    u32 bufSize;
+};
+
+extern "C" s32 func_0002554C(const u8 *src, u8 *dst, u32 srcSize, PngDecodeOut *out) {
+    PngReadCtx ctx;
+    PngColor plte[16];
+    u8 trns[16];
+    PngClutMap map;
+    u32 width, height;
+    s32 bitDepth, colorType, interlace;
+    void *pltePtr;
+    s32 numPlte;
+    void *trnsPtr;
+    s32 numTrns;
+    void *trnsColor;
+    void *pngPtr;
+    void *infoPtr;
+    s32 ret = 0;
+
+    ctx.buf = src;
+    ctx.pos = 0;
+    ctx.size = srcSize;
+    ctx.err = 0;
+
+    pngPtr = png_create_read_struct("1.2.6", 0, 0, 0);
+    if (pngPtr == 0) {
+        return -1;
+    }
+    infoPtr = png_create_info_struct(pngPtr);
+    if (infoPtr == 0) {
+        ret = -1;
+        goto done;
+    }
+    if (sce_paf_private_setjmp(pngPtr) != 0) {
+        ret = -1;
+        goto done;
+    }
+    png_set_read_fn(pngPtr, &ctx, func_000254CC);
+    png_set_sig_bytes(pngPtr, 0);
+    png_read_info(pngPtr, infoPtr);
+    png_get_IHDR(pngPtr, infoPtr, &width, &height, &bitDepth, &colorType, &interlace, 0, 0);
+    out->width = width;
+    out->height = height;
+    png_set_packswap(pngPtr);
+    png_get_PLTE(pngPtr, infoPtr, &pltePtr, &numPlte);
+    sce_paf_private_memcpy(plte, pltePtr, numPlte * 3);
+    png_get_tRNS(pngPtr, infoPtr, &trnsPtr, &numTrns, &trnsColor);
+    sce_paf_private_memcpy(trns, trnsPtr, numTrns);
+    map = D_00048E5C;
+    s32 i;
+    for (i = 0; i < 16; i++) {
+        s32 idx = map.v[i];
+        out->clut[i].r = plte[idx].r;
+        out->clut[i].g = plte[idx].g;
+        out->clut[i].b = plte[idx].b;
+        out->clut[i].a = trns[idx];
+    }
+    png_read_update_info(pngPtr, infoPtr);
+    {
+        u8 **rowPtrs = D_0004E528;
+        for (i = 0; i < (s32)height; i++) {
+            rowPtrs[i] = dst + ((width + 1) >> 1) * i;
+        }
+        png_read_image(pngPtr, rowPtrs);
+    }
+    png_read_end(pngPtr, infoPtr);
+done:
+    png_destroy_read_struct(&pngPtr, &infoPtr, 0);
+    out->bufSize = (height * width) >> 1;
+    return ret;
+}
+
+extern const u32 D_00048EA4[3] = { 0, 0, 0 };
 
 #if FW_VERSION == 100
 extern "C" void func_000257D8(u16 *a0, u16 *a1);
