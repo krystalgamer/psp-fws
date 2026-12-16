@@ -166,7 +166,61 @@ extern "C" void func_00005854(s32 a, u32 code, s32 *out) {
     *out = 2;
 }
 
+#if FW_VERSION == 100
+extern u16 D_00021E48[];
+extern "C" void func_000058E4(void *self, void *view, u32 err, VWStr *out) {
+    out->Assign(D_00021E48);
+    if ((err & 0x100000) == 0) {
+        return;
+    }
+    const char *msg = 0;
+    switch (err) {
+    case 0x80101010:
+        msg = "msgsavedata_bu_error_ms_wrong_source";
+        break;
+    case 0x80101011:
+        msg = "msgsavedata_bu_error_ms_wrong_dest";
+        break;
+    case 0x80101012:
+        msg = "msgsavedata_bu_error_ms_removed";
+        break;
+    case 0x80101013:
+    case 0x80105008:
+    case 0x80105009:
+        msg = "msgsavedata_bu_error_ms_no_access";
+        break;
+    case 0x80101014:
+        msg = "msgsavedata_bu_error_ms_no_source";
+        break;
+    case 0x80101015:
+        msg = "msgsavedata_bu_error_ms_no_dest";
+        break;
+    case 0x80102103:
+        msg = "msgshare_error_del";
+        break;
+    case 0x80105002:
+        msg = "msgsavedata_bu_error_ms_full";
+        break;
+    case 0x80105005:
+        msg = "msgsavedata_bu_error_ms_locked";
+        break;
+    case 0x80107005:
+        msg = "msgshare_error_del_ms_locked";
+        break;
+    case 0x80107008:
+    case 0x80107009:
+        msg = "msgshare_error_del_ms_no_access";
+        break;
+    default:
+        return;
+    }
+    if (msg != 0) {
+        out->Assign((const u16 *)scePaf_BB3CBD19((s32)view, (void *)msg, -1));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000058E4);
+#endif
 
 void func_00005AA8(void *arg0) {
     s32 temp_v0;
@@ -292,6 +346,10 @@ extern "C" s32 func_00005F3C(void *arg0, s32 arg1) {
     return 0;
 }
 
+#if FW_VERSION == 100
+/* 4-byte align + 2-word vtable header (offset-to-top, RTTI) before Class_00022070 vtable */
+extern const u32 D_00020C74[3] = { 0, 0, 0 };
+#endif
 INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022070);
 
 extern "C" void func_00004670(void *, void *, s32);
