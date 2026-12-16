@@ -1,6 +1,7 @@
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
-/* cflags[100,103]: -Os */
+/* cflags[100]: -O2 */
+/* cflags[103]: -Os */
 
 #if FW_VERSION >= 350
 void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
@@ -73,7 +74,42 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_030680", D_00048F28);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_030680", D_00048F34);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+extern "C" s32 func_00023FAC(void *, void *);
+extern "C" void func_000242B0(void *, void *);
+struct Msg30818 {
+    s32 cmd;
+    s32 a1;
+    s32 a2;
+    s32 a3;
+};
+struct Thread30818 {
+    void (**vtable)(void);
+    u8 pad04[0x10];
+    u8 queue14[0x24];
+    s32 f38;
+};
+extern "C" void func_00030818(Thread30818 *self) {
+    Msg30818 msg;
+    s32 ev;
+    while (1) {
+        if (func_00023FAC(self->queue14, &msg) == 0) {
+            func_00026950(self->f38, &ev);
+            if (ev == 2) {
+                msg.cmd = 3;
+                ((void (*)(Thread30818 *, s32, s32, s32, s32)) self->vtable[4])(self, msg.cmd, msg.a1, msg.a2, msg.a3);
+            }
+            func_000242B0(self->queue14, &msg);
+        }
+        if (msg.cmd == 0) {
+            break;
+        }
+        ((void (*)(Thread30818 *, s32, s32, s32, s32)) self->vtable[4])(self, msg.cmd, msg.a1, msg.a2, msg.a3);
+    }
+    func_0001D0D4("CMsgThread : Termination\n");
+}
+extern "C" const u32 D_00048F5C_pad[3] = { 0, 0, 0 };
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030818);
 #endif
 
