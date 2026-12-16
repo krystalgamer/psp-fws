@@ -3068,7 +3068,56 @@ void func_0000CEB8(void *arg0) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern const char D_00023CC4[];
+extern const char D_00023CE0[];
+extern const char D_00023CF8[];
+extern const char D_00023D1C[];
+extern const char D_00023D38[];
+extern "C" void sceVshCommonGui_7B52F0E6(s32, const char *, const char *, s32, const char *, const char *);
+
+class PhC488V14 {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual s32 v10();
+    virtual s32 v14();
+};
+
+struct PhC488Ctx {
+    s32 unk0;
+    paf::PhXmList *list;
+    PhC488V14 *unk8;
+    u8 unkC;
+};
+
+void func_0000C488(void *arg0) {
+    PhC488Ctx *self = (PhC488Ctx *) arg0;
+    if (self->unk8->v14() == 0) {
+        return;
+    }
+    vec4 pos = self->list->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    self->list->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-144.0f, pos.y, pos.z, 1.0f));
+    if (D_00031B3C != 0) {
+        func_0000F7C0((PhWidgetHolder *) D_00031B38, -240.0f);
+        func_00010BC8(9);
+    } else {
+        func_00010BC8(6);
+    }
+    self->list->SetInfoImageAlpha(0.5f, 200.0f, 0.0f);
+    self->list->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
+    self->list->FocusOut(100.0f);
+    PhC488V14 *cur = (PhC488V14 *) func_0000EE48((PhListOwner2 *) self);
+    if (cur->v10() == 1) {
+        sceVshCommonGui_7B52F0E6(D_00031B30, (const char *) &D_00023A2C, D_00023D1C, 0, D_00023D38, 0);
+    } else {
+        sceVshCommonGui_7B52F0E6(D_00031B30, (const char *) &D_0003075C, D_00023CC4, 0, D_00023CE0, D_00023CF8);
+    }
+    self->unkC = 1;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C488);
 #endif
 

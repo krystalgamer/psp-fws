@@ -4082,7 +4082,7 @@ void func_0000BFBC(s32 arg0, void *arg1);
 s32 func_0000C2A8(s32, s32, s32, s32);
 void func_0000C3E0(struct Unk_func_0000C3E0_0 *arg0);
 void func_0000C450(struct Unk_func_0000C450_0 *arg0);
-M2C_UNK func_0000C488(void *);
+void func_0000C488(void *);
 void func_0000C548(s32 a);
 void func_0000C650(void);
 void func_0000C6D4(void);
