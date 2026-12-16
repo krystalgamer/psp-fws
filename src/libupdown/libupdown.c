@@ -229,8 +229,6 @@ M2C_UNK func_00000564(s32 v)
 INCLUDE_ASM("nonmatchings/libupdown", func_00000564);
 #endif
 
-INCLUDE_ASM("nonmatchings/libupdown", func_00000574);
-
 #if FW_VERSION == 100
 typedef struct UpdKv {
     char *key;
@@ -238,6 +236,85 @@ typedef struct UpdKv {
     struct UpdKv *next;
 } UpdKv;
 
+s32 func_00000574(const u8 *buf, u32 len, UpdKv **out) {
+    s32 first = 1;
+    UpdKv *head = NULL;
+    UpdKv *prev = NULL;
+    u32 pos = 0;
+    s32 ret;
+
+    while (__builtin_expect(pos < len, 0) && buf[pos] != '\r' && buf[pos] != '\n') {
+        UpdKv *node;
+        u32 keyLen = 0;
+        u32 valLen = 0;
+
+        node = (UpdKv *)func_0000214C(sizeof(UpdKv));
+        if (node == NULL) {
+            ret = (s32)0x805F0001;
+            goto err;
+        }
+        node->key = NULL;
+        node->val = NULL;
+        node->next = NULL;
+        if (first == 1) {
+            head = node;
+            first = 0;
+            goto key_cond;
+        } else {
+            prev->next = node;
+            if (buf[pos] == '=') {
+                goto key_done;
+            }
+        }
+    key_body:
+        if (buf[pos + keyLen] == '\n') {
+            ret = -1;
+            goto err;
+        }
+        keyLen++;
+    key_cond:
+        if (buf[pos + keyLen] != '=') {
+            goto key_body;
+        }
+    key_done:
+        node->key = (char *)func_0000214C(keyLen + 1);
+        if (node->key == NULL) {
+            ret = (s32)0x805F0001;
+            goto err;
+        }
+        memcpy(node->key, buf + pos, keyLen);
+        node->key[keyLen] = '\0';
+        pos += keyLen + 1;
+
+        while (buf[pos + valLen] != ';' && buf[pos + valLen] != '\n') {
+            valLen++;
+        }
+        node->val = (char *)func_0000214C(valLen + 1);
+        if (node->val == NULL) {
+            ret = (s32)0x805F0001;
+            goto err;
+        }
+        memcpy(node->val, buf + pos, valLen);
+        node->val[valLen] = '\0';
+        if (buf[pos + valLen] == ';') {
+            pos++;
+        }
+        pos += valLen;
+        prev = node;
+    }
+    *out = head;
+    return 0;
+err:
+    if (head != NULL) {
+        func_0000016C(head);
+    }
+    return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/libupdown", func_00000574);
+#endif
+
+#if FW_VERSION == 100
 typedef struct UpdInfo {
     u32 imgVer;
     s32 uriCount;
