@@ -609,7 +609,36 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000BEB0);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000C128);
 
+#if FW_VERSION == 100
+extern const char D_0002A6A4[];
+extern const u16 D_0002A6B8[];
+void func_0000C4DC(Unk_D_0003089C *m) {
+    if (!m->unk11E) return;
+    u16 sizeStr[8];
+    vsh::FormatFileSizeString((wchar_t *)sizeStr, 8, func_0000D914(m));
+    Str_0000F020 s(scePaf_BB3CBD19(m->view, D_0002A6A4, -1));
+    s.Append(D_0002A6B8, sce_paf_private_wcslen((s32)D_0002A6B8));
+    s.Append(sizeStr, sce_paf_private_wcslen((s32)sizeStr));
+    {
+        Str_0000F020 t(s.buf);
+        m->xmbar->vfuncB0(&t, (func_0000A620(m, 0) << 16) | 0x1000005);
+    }
+    {
+        Str_0000F020 t(s.buf);
+        m->xmbar->vfuncB0(&t, (func_0000A620(m, 2) << 16) | 0x2000005);
+    }
+    {
+        Str_0000F020 t(s.buf);
+        m->xmbar->vfuncB0(&t, (func_0000A620(m, 5) << 16) | 0x3000005);
+    }
+    {
+        Str_0000F020 t(s.buf);
+        m->xmbar->vfuncB0(&t, (func_0000A620(m, 9) << 16) | 0x4000005);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000C4DC);
+#endif
 
 s32 func_0000C6F8(Unk_D_0003089C *m, s32 kind, s32 arg) {
     s32 n = m->disc.unk18 < m->disc.unk14 ? m->disc.unk18 : m->disc.unk14;

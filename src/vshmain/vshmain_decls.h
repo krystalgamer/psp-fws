@@ -1095,6 +1095,7 @@ extern "C++" {
 namespace vsh {
     int DeallocateCccBuffer();
     void SetDateTimeDisplayType(int, int);
+    void FormatFileSizeString(wchar_t *buf, int len, unsigned int size);
 }
 }
 namespace paf {
