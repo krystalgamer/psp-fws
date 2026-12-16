@@ -94,7 +94,76 @@ extern "C" void func_00009D58(Unk_D_0003089C *m) {
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009D58);
 #endif
 
+#if FW_VERSION == 100
+struct XmBarA0A8 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual void v44(); virtual void v45();
+    virtual void vfuncB8(s32, s32);
+};
+struct MgrA0A8 {
+    u8 pad0[0x60];
+    paf::PhXmBar *xmbar;
+    u8 pad64[0x2C];
+    u32 unk90;
+    u8 pad94[0x30];
+    u8 unkC4;
+    u8 padC5[3];
+    s32 unkC8;
+    s32 unkCC;
+};
+void func_0000A0A8(s32 m__) {
+    Unk_D_0003089C *m_ = (Unk_D_0003089C *)m__;
+    MgrA0A8 *m = (MgrA0A8 *)m_;
+    s32 col;
+    s32 item;
+    if (m->unkC4 != 0) {
+        col = m->unkC8;
+        item = func_00016208(m_, m->unkCC, col);
+        if (item == -0x3F2) {
+            item = func_0000A620(m_, 0xB);
+            col = 4;
+        }
+    } else if (m->unk90 & 0x100) {
+        item = func_0000A620(m_, 8);
+        col = 4;
+    } else if (m->unk90 & 0x400) {
+        item = func_0000A620(m_, 4);
+        col = 3;
+    } else if (m->unk90 & 0x200) {
+        item = func_0000A620(m_, 1);
+        col = 2;
+    } else {
+        item = func_0000A620(m_, 0xB);
+        col = 4;
+    }
+    m->xmbar->Redraw(col, item);
+    ((XmBarA0A8 *)m->xmbar)->vfuncB8(0, 0);
+    if (m->unkC4 != 0) {
+        if (func_00015B4C(m_) != 0) {
+            m->xmbar->SetTimeout(0x6F, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00007AE4, 0);
+        }
+    } else if (m->unk90 & 0x400) {
+    } else if (m->unk90 & 0x200) {
+    } else {
+        if (func_00015B4C(m_) != 0) {
+            m->xmbar->SetTimeout(0x6F, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00007AE4, 0);
+        }
+    }
+    m->unkC4 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A0A8);
+#endif
 
 #if FW_VERSION == 100
 struct XmBar15950 {

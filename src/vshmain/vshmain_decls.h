@@ -2461,7 +2461,11 @@ s32 func_00009CD8(void);
 void func_00009D4C(void);
 void func_00009D54(s32 arg0);
 void func_00009D74(void);
+#if FW_VERSION == 100
+void func_0000A0A8(s32);
+#else
 s32 func_0000A0A8(s32);
+#endif
 s32 func_0000A620(Unk_D_0003089C *m, s32 mode);
 void func_0000A658(s32 arg0, M2C_UNK arg1);
 #ifdef __cplusplus
