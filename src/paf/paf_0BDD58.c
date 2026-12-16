@@ -110,8 +110,8 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C115C);
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C1208);
 #endif
 
-M2C_UNK * paf::PhAppear::ShadowRender() {
-    return &D_001A53C8;
+paf::PhSRender *paf::PhAppear::ShadowRender() {
+    return (paf::PhSRender *) &D_001A53C8;
 }
 
 #if FW_VERSION >= 200 && FW_VERSION < 282

@@ -19,12 +19,6 @@ namespace vsh {
     int ShowButtonNavigation_Enter(bool);
 }
 }
-namespace paf {
-class PhAppear {
-public:
-    static int ShadowRender();
-};
-}
 extern "C++" {
 namespace vsh {
     int BusyIcon_Dec();
@@ -2923,7 +2917,6 @@ typedef struct FixedAlloc FixedAlloc;
 typedef struct Framework Framework;
 typedef struct Image Image;
 typedef struct PArr_00018B30 PArr_00018B30;
-typedef struct PhAppear PhAppear;
 typedef struct PhAsyncLoader PhAsyncLoader;
 typedef struct PhBusyObj PhBusyObj;
 typedef struct PhButton PhButton;
@@ -3341,9 +3334,6 @@ struct FixedAlloc {
     void *vptr;
 };
 struct PArr_00018B30 {
-    void *vptr;
-};
-struct PhAppear {
     void *vptr;
 };
 struct PhAsyncLoader {

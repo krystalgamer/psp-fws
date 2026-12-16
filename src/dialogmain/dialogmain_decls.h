@@ -461,10 +461,6 @@ void func_000069E0(s32 arg0, paf::Image *img);
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
-class PhAppear {
-public:
-    static PhSRender *ShadowRender();
-};
 class PhAppearXmItem {
 public:
     static void SetDefaultLabelColor(vec4 const &color);
@@ -528,7 +524,6 @@ typedef struct DmArg DmArg;
 typedef struct DmGuard DmGuard;
 typedef struct Framework Framework;
 typedef struct Image Image;
-typedef struct PhAppear PhAppear;
 typedef struct PhAppearXmItem PhAppearXmItem;
 typedef struct PhModel PhModel;
 typedef struct PhScene PhScene;
@@ -551,9 +546,6 @@ struct DmArg {
     u8 unk14[0xC];
 };
 struct DmGuard {
-    void *vptr;
-};
-struct PhAppear {
     void *vptr;
 };
 struct PhAppearXmItem {

@@ -185,12 +185,6 @@ public:
 };
 }
 namespace paf {
-class PhAppear {
-public:
-    static int ShadowRender();
-};
-}
-namespace paf {
 class PhXmList : public PhWidget {
 public:
     static const char *WidgetType();
@@ -1822,7 +1816,6 @@ typedef struct MiconPointee MiconPointee;
 typedef struct Mp_00005B94 Mp_00005B94;
 typedef struct Mp_00005BC4 Mp_00005BC4;
 typedef struct PafMutex PafMutex;
-typedef struct PhAppear PhAppear;
 typedef struct PhInfoList PhInfoList;
 typedef struct PhMenuList PhMenuList;
 typedef struct Rc_00011718 Rc_00011718;
@@ -2173,9 +2166,6 @@ struct Mp_00005BC4 {
     void *vptr;
 };
 struct PafMutex {
-    void *vptr;
-};
-struct PhAppear {
     void *vptr;
 };
 struct PhInfoList {

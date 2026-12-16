@@ -92,12 +92,6 @@ namespace vsh {
     void Infobar_Close();
 }
 }
-namespace paf {
-class PhAppear {
-public:
-    int ShadowRender();
-};
-}
 #endif
 
 #ifdef __cplusplus
@@ -2082,7 +2076,6 @@ typedef struct PArr_000174B8 PArr_000174B8;
 typedef struct PSJSExec PSJSExec;
 typedef struct PSJSHeap PSJSHeap;
 typedef struct PSJSObject PSJSObject;
-typedef struct PhAppear PhAppear;
 typedef struct PhApplication PhApplication;
 typedef struct PhButton PhButton;
 typedef struct PhScene PhScene;
@@ -2425,9 +2418,6 @@ struct PSJSHeap {
     void *vptr;
 };
 struct PSJSObject {
-    void *vptr;
-};
-struct PhAppear {
     void *vptr;
 };
 struct PhApplication {

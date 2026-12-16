@@ -45,12 +45,6 @@ public:
     static int StartDispList();
 };
 }
-namespace paf {
-class PhAppear {
-public:
-    static int SetShadowBlendMode(int);
-};
-}
 extern "C++" {
 namespace vsh {
     RetByValue SetButtonNavigationString_Back(wchar_t const*);
@@ -120,16 +114,12 @@ struct Unk_func_0000278C_temp_v0_2 {
 #ifndef __cplusplus
 typedef struct Cond Cond;
 typedef struct Framework Framework;
-typedef struct PhAppear PhAppear;
 typedef struct PhApplication PhApplication;
 typedef struct Thread Thread;
 struct Cond {
     void *vptr;
 };
 struct Framework {
-    void *vptr;
-};
-struct PhAppear {
     void *vptr;
 };
 struct PhApplication {

@@ -370,6 +370,12 @@ public:
     int SetStyle(int, vec4 const&);
 };
 
+class PhAppear {
+public:
+    static PhSRender *ShadowRender();
+    static s32 SetShadowBlendMode(int);
+};
+
 class PhSPrim {
 public:
     int GetStyle(int, bool&) const;

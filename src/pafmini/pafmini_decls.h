@@ -3578,13 +3578,6 @@ public:
 };
 }
 namespace paf {
-class PhAppear {
-public:
-    M2C_UNK * ShadowRender();
-    static s32 SetShadowBlendMode(int);
-};
-}
-namespace paf {
 class PhApplication {
 public:
     void StartDispList();
@@ -4453,7 +4446,6 @@ typedef struct PSJSValueImpl PSJSValueImpl;
 typedef struct PSJSValueList PSJSValueList;
 typedef struct PafDispatchLock PafDispatchLock;
 typedef struct PafSemaLock PafSemaLock;
-typedef struct PhAppear PhAppear;
 typedef struct PhAppearXmItem PhAppearXmItem;
 typedef struct PhApplication PhApplication;
 typedef struct PhButton PhButton;
@@ -4787,9 +4779,6 @@ struct PafDispatchLock {
     void *vptr;
 };
 struct PafSemaLock {
-    void *vptr;
-};
-struct PhAppear {
     void *vptr;
 };
 struct PhAppearXmItem {

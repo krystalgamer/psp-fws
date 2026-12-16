@@ -237,12 +237,6 @@ namespace vsh {
 }
 }
 namespace paf {
-class PhAppear {
-public:
-    static paf::PhSRender *ShadowRender();
-};
-}
-namespace paf {
 class PhText : public PhWidget {
 public:
     int ShowCaret(bool);
@@ -566,7 +560,6 @@ typedef struct Class_00012220 Class_00012220;
 typedef struct Framework Framework;
 typedef struct OskArg OskArg;
 typedef struct OskWidget OskWidget;
-typedef struct PhAppear PhAppear;
 typedef struct PhButton PhButton;
 typedef struct PhFontStyle PhFontStyle;
 typedef struct PhText PhText;
@@ -595,9 +588,6 @@ struct OskWidget {
     u8 pad1D4[0x2A];
     u8 unk1FE;
     u8 unk1FF;
-};
-struct PhAppear {
-    void *vptr;
 };
 struct PhButton {
     void *vptr;
