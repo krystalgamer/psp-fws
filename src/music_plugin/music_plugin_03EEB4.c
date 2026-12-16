@@ -13,7 +13,46 @@ void Class_0005F800::StartEx(s32 type, s32 *outOff) {
     FindEntry(type, 1, outOff);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_03EEB4", _ZN14Class_0005F8009FindEntryEihPi);
+Class_0005F7B8 *Class_0005F800::FindEntry(s32 type, u8 flag, s32 *outOff) {
+    if (unkC == 0) {
+        return 0;
+    }
+    if (unk10 < 0x4000) {
+        return 0;
+    }
+    s32 rem = unk20;
+    s32 off = unk24 * 24 + 0x370;
+    while (rem > 0) {
+        if (GetU8(off) != 'i') {
+            return 0;
+        }
+        s32 len = GetU16(off + 4);
+        if (len < 0x10 || len > 0x3980) break;
+        if (len & 3) return 0;
+        if (GetU8(off + 2) == type) {
+            Class_0005F7B8 *entry = new Class_0005F7B8();
+            if (__builtin_expect(entry == 0, 0)) {
+                break;
+            }
+            const void *src = (const void *) (unkC + off);
+            entry->unk4 = type;
+            entry->unk8 = len;
+            if (entry->Init(src, flag ? 0x10 : len) < 0) {
+                delete entry;
+                return 0;
+            }
+            entry->unkC = GetU16(off + 6);
+            entry->unk10 = GetU16(off + 8);
+            if (outOff != 0) {
+                *outOff = off;
+            }
+            return entry;
+        }
+        off += len;
+        rem -= len;
+    }
+    return 0;
+}
 
 s32 Class_0005F800::GetString(s32 which, char *buf, s32 len) {
     char *base = (char *)unkC;
