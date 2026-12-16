@@ -545,7 +545,29 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00013D8C);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00015E08);
 
+#if FW_VERSION == 100
+static inline vec4 getSize320_23834(const paf::PhWidget *w) {
+    const vec4 *p = (const vec4 *)((const char *)w + 0x320);
+    return *p;
+}
+extern "C" void func_00023834(paf::PhWidget *w1, paf::PhWidget *w2, float width) {
+    if (w1 != 0 && w2 != 0) {
+        vec4 p1 = w1->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        vec4 s1 = getSize320_23834(w1);
+        float x = 240.0f - width * 0.5f;
+        w1->SetPos_ontimer(vec4(x, p1.y, p1.z, 1.0f), 0);
+        w1->KillTimerCB(0x1000001);
+        w1->SetSize(vec4(width, s1.y, s1.z, 1.0f));
+        vec4 p2 = w2->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        vec4 s2 = getSize320_23834(w2);
+        w2->SetPos_ontimer(vec4(x + 3.0f, p2.y, p2.z, 1.0f), 0);
+        w2->KillTimerCB(0x1000001);
+        w2->SetSize(vec4(width + 20.0f, s2.y, s2.z, 1.0f));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00023834);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00023A5C);
 
@@ -575,10 +597,51 @@ void func_00023F14(void) {
     w->SetTimeout(0x80010, 150.0f, func_00023A5C, (void *) 0);
 }
 
+#if FW_VERSION == 100
+extern "C" {
+extern char D_00030FC8[];
+extern char D_00030FE4[];
+extern char D_00031000[];
+extern char D_00031018[];
+extern char D_00031034[];
+extern char D_00030F6C[];
+extern s32 D_000256E8;
+}
+extern "C" void func_00024004(void *self, Quad q, s32 dir) {
+    u16 *dt = (u16 *)&q;
+    paf::PhSpin *sYear = (paf::PhSpin *)func_00024B1C(D_00030FC8);
+    paf::PhSpin *sMonth = (paf::PhSpin *)func_00024B1C(D_00030FE4);
+    paf::PhSpin *sDay = (paf::PhSpin *)func_00024B1C(D_00031000);
+    paf::PhSpin *sHour = (paf::PhSpin *)func_00024B1C(D_00031018);
+    paf::PhSpin *sMin = (paf::PhSpin *)func_00024B1C(D_00031034);
+    paf::PhSpin *sAmPm = PHOTO_WIDGET_CAST(paf::PhSpin, ((paf::View *)D_00031B30)->FindWidget(D_00030F6C));
+    if (sYear != 0 && sMonth != 0 && sDay != 0 && sHour != 0 && sMin != 0 && sAmPm != 0) {
+        u32 hour = dt[3];
+        bool is12h = (D_000256E8 == 1);
+        if (is12h) {
+            u32 h = hour;
+            if (hour >= 13) {
+                hour -= 12;
+            }
+            sAmPm->ChangeSelected((h >= 12 && h != 24), dir);
+        }
+        sYear->ChangeSelected(dt[0], dir);
+        sMonth->ChangeSelected(dt[1], dir);
+        sDay->ChangeSelected(dt[2], dir);
+        sHour->ChangeSelected(hour, dir);
+        sMin->ChangeSelected(dt[4], dir);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00024004);
+#endif
 
 void func_00024208(void *ret, Quad a, Quad b) {
+#if FW_VERSION == 100
+    func_00024004(ret, b, func_00018CFC(&a, &b) ? -1 : 1);
+#else
     func_00024004(ret, &b, func_00018CFC(&a, &b) ? -1 : 1);
+#endif
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00024298);

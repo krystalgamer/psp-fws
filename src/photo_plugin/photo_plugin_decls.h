@@ -93,6 +93,7 @@ class PhSpin : public PhWidget {
 public:
     static const char *WidgetType();
     int SetAnimTime(float);
+    int ChangeSelected(int, int);
 };
 }
 namespace paf {
@@ -2188,7 +2189,11 @@ extern "C" void func_0001FBB0(paf::PhWidget *w);
 
 #ifdef __cplusplus
 s32 PhGetPlane(s32 a, s32 b) __asm__("func_00007000");
+#if FW_VERSION == 100
+extern "C" s32 func_00027600(s32 plane, s32 w, s32 h, u8 d, void *cb, void *arg, bool f);
+#else
 extern "C" s32 func_00027600(s32 plane, s32 w, s32 h, s32 d, void *cb, void *arg, s32 f);
+#endif
 extern "C" void func_00016250(void);
 struct PhPlaneList {
     s32 unk0;
@@ -4281,7 +4286,11 @@ s32 func_000176C0(void *arg0);
 void func_00017A3C(void);
 void func_00017AA0(struct Unk_func_00017AA0_0 *arg0);
 void func_00017AD4(struct Unk_func_00017AD4_0 *arg0, s32 arg1);
+#if FW_VERSION == 100
+void func_00017B5C(Unk_D_00031B40 *, s32);
+#else
 M2C_UNK func_00017B5C(Unk_D_00031B40 *, M2C_UNK);
+#endif
 void func_00017DC4(s32 node);
 s32 func_00017ECC(s32, s32);
 void func_000181BC(void **arg0, s32 arg1, s32 arg2);
@@ -4544,7 +4553,11 @@ void func_00022F64(s32 arg0);
 /* func_00022F64's result (the item count to redraw) */
 s32 func_00022F64_r(s32 arg0) __asm__("func_00022F64");
 s32 func_00022F88(s32 arg0, s32 arg1);
+#if FW_VERSION == 100
+void func_00024004(void *ret, Quad q, s32 dir);
+#else
 void func_00024004(void *ret, Quad *q, s32 dir);
+#endif
 void func_00024208(void *ret, Quad a, Quad b);
 void func_00024690(s32 arg0, s32 arg1);
 void func_00024724(void);

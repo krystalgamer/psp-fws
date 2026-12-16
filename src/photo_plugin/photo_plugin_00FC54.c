@@ -120,7 +120,57 @@ s32 func_00011B28(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct Holder27600 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual s32 vfunc20();
+    virtual PhNamedEntry *Entry();
+};
+extern "C" paf::ImageExtent func_0001A430(Holder27600 *);
+extern "C" paf::ImageExtent func_00012168(paf::ImageExtent, paf::ImageExtent, bool);
+
+static inline Quad ZeroQuad2() {
+    Quad q = {{0, 0, 0, 0}};
+    return q;
+}
+
+extern "C" s32 func_00027600(s32 o_, s32 w, s32 h, u8 a3, void *cb, void *x_, bool f) {
+    Holder27600 *o = (Holder27600 *)o_;
+    paf::ImageExtent sz = func_0001A430(o);
+    if (sz.w <= 0) {
+        return 0;
+    }
+    if (sz.h <= 0) {
+        return 0;
+    }
+    s32 rot = o->vfunc20();
+    paf::ImageExtent dst(0, 0);
+    switch (rot) {
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    default:
+        dst = paf::ImageExtent(w, h);
+        break;
+    case 5:
+    case 6:
+    case 7:
+    case 8: {
+        s32 t = sz.w;
+        sz.w = sz.h;
+        sz.h = t;
+        dst = paf::ImageExtent(h, w);
+        break;
+    }
+    }
+    paf::ImageExtent res = func_00012168(sz, dst, false);
+    return func_00011910((s32)o->Entry()->GetName().buf, res.w, res.h, ZeroQuad2(), a3, cb, (s32)x_, f);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00027600);
+#endif
 
 // symbol: func_00011C94
 static inline Quad ZeroQuad() {
