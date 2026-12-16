@@ -2198,7 +2198,11 @@ extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-b
 extern M2C_UNK func_0000155C;
 extern M2C_UNK func_0000436C;
 extern s32 func_00007E94;
+#if FW_VERSION == 100
+void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *);
+#else
 extern M2C_UNK func_0000FC30;
+#endif
 extern M2C_UNK func_00014A8C;
 extern M2C_UNK func_0001FC94;
 
