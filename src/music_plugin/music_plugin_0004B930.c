@@ -37,9 +37,15 @@ void func_0004B9F8(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 func_0004BA14(void *arg0) {
+    return func_0004B074(func_0004B9DC(arg0));
+}
+#else
 void func_0004BA14(void *arg0) {
     func_0004B074(func_0004B9DC(arg0));
 }
+#endif
 
 void func_0004BA38(void *arg0) {
     func_0004B080(func_0004B9DC(arg0));

@@ -10,7 +10,41 @@ extern "C" s32 func_000363AC(void *arg0);
 extern "C" void func_000322B4(void *, s32);
 INCLUDE_ASM("nonmatchings/music_plugin_00031164", func_00031164);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00031164", func_0003169C);
+struct Obj31D20;
+extern "C" void *func_00031768(u8 *, s32);
+extern "C" void *func_000317CC(u8 *, s32);
+extern "C" void *func_00031830(u8 *, s32);
+extern "C" void *func_00031894(u8 *, s32);
+extern "C" void *func_000319AC(u8 *, s32);
+extern "C" void *func_00031ABC(u8 *, s32);
+extern "C" void *func_00031C28(char *, s32);
+extern "C" void *func_00031C94(s32 *, s32);
+extern "C" void *func_00031D20(Obj31D20 *, s32);
+
+extern "C" void *func_0003169C(u8 *self, s32 a1, s32 cmd) {
+    switch (cmd) {
+        case 1:
+            return func_00031768(self, a1);
+        case 3:
+            return func_000317CC(self, a1);
+        case 4:
+            return func_00031830(self, a1);
+        case 5:
+            return func_00031894(self, a1);
+        case 8:
+            return func_00031C94((s32 *) self, a1);
+        case 9:
+            return func_00031C28((char *) self, a1);
+        case 10:
+            return func_00031ABC(self, a1);
+        case 13:
+            return func_000319AC(self, a1);
+        case 14:
+            return func_00031D20((Obj31D20 *) self, a1);
+        default:
+            return 0;
+    }
+}
 
 extern "C" void *func_00031768(u8 *arg0, s32 arg1) {
     void *r = 0;

@@ -29,7 +29,49 @@ s32 func_000493F0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x10);
 }
 
+#if FW_VERSION == 100
+struct Obj493F8 {
+    u8 pad00[0x14];
+    s32 f14;
+    void *f18;
+};
+extern "C" s32 func_000499F4(void *, s32, s32 *);
+extern "C" s32 func_00049B30(void *, s32 *);
+
+extern "C" s32 func_000493F8(void *self_v, s32 *err) {
+    Obj493F8 *self = (Obj493F8 *) self_v;
+    if (self->f14 == 0 || self->f18 == 0) {
+        *err = -1;
+        return 0;
+    }
+    if (func_000499B4(self->f18) != 0) {
+        *err = 0x1000;
+        return 1;
+    }
+    if (func_000499F4(self->f18, 1, err) == 0 && func_000499F4(self->f18, 0, err) == 0) {
+        switch ((u32) *err) {
+            case (u32) -1:
+            case 0x1003:
+            case 0x1004:
+            case 0x1005:
+            case 0x10FF:
+                break;
+            default:
+                *err = 0x1008;
+                break;
+        }
+        return 0;
+    }
+    if (func_0004BA14((void *) func_000499D4((s32) self->f18)) != 0) {
+        if (func_00049B30(self->f18, err) == 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0492F0", func_000493F8);
+#endif
 
 struct S_49504 {
     u8 pad0[0x10];
