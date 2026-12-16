@@ -1055,7 +1055,7 @@ s32 func_00020150(s32 thid) {
     return ret;
 }
 
-void func_000201D0(s32 arg0) {
+void func_000201D0(void) {
     sceKernelExitThread(1);
 }
 
