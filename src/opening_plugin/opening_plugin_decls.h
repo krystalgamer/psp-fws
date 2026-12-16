@@ -88,10 +88,6 @@ class PhCamera : public PhWidget {
 public:
     int SetVirtualScreen(float w, float h, float z);
 };
-class PhScene : public PhWidget {
-public:
-    PhCamera *GetCamera(int i) const;
-};
 class DateTime {
 public:
     static DateTime Now();
@@ -181,7 +177,6 @@ typedef struct OpArg OpArg;
 typedef struct PhCamera PhCamera;
 typedef struct PhMicon PhMicon;
 typedef struct PhModel PhModel;
-typedef struct PhScene PhScene;
 typedef struct VStr VStr;
 struct DateTime {
     void *vptr;
@@ -204,9 +199,6 @@ struct PhMicon {
     void *vptr;
 };
 struct PhModel {
-    void *vptr;
-};
-struct PhScene {
     void *vptr;
 };
 struct VStr {

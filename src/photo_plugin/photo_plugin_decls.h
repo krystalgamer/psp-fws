@@ -71,10 +71,6 @@ class PhInfoList : public PhWidget {
 public:
     static const char *WidgetType();
 };
-class PhScene : public PhWidget {
-public:
-    static const char *WidgetType();
-};
 }
 namespace paf {
 class PhSpin : public PhWidget {
@@ -2952,7 +2948,6 @@ typedef struct PhOrientItem2 PhOrientItem2;
 typedef struct PhOwned PhOwned;
 typedef struct PhOwnedMap PhOwnedMap;
 typedef struct PhRootDir PhRootDir;
-typedef struct PhScene PhScene;
 typedef struct PhSortItem PhSortItem;
 typedef struct PhSpin PhSpin;
 typedef struct PhStrObj PhStrObj;
@@ -3474,9 +3469,6 @@ struct PhOwnedMap {
     s32 unk8;
 };
 struct PhRootDir {
-    void *vptr;
-};
-struct PhScene {
     void *vptr;
 };
 struct PhSortItem {

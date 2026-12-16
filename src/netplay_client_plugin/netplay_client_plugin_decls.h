@@ -489,10 +489,6 @@ struct NcpPluginIface {
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
-class PhScene : public PhWidget {
-public:
-    static const char *WidgetType();
-};
 class PhList : public PhWidget {
 public:
     int PushBackItem(int n);
@@ -715,7 +711,6 @@ typedef struct PhEvent PhEvent;
 typedef struct PhList PhList;
 typedef struct PhMenuList PhMenuList;
 typedef struct PhProgress PhProgress;
-typedef struct PhScene PhScene;
 typedef struct PhText PhText;
 typedef struct Str_00000480 Str_00000480;
 typedef struct Str_00003E08 Str_00003E08;
@@ -774,9 +769,6 @@ struct PhMenuList {
     s32 unk6D0;
 };
 struct PhProgress {
-    void *vptr;
-};
-struct PhScene {
     void *vptr;
 };
 struct PhText {

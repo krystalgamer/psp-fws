@@ -1166,13 +1166,6 @@ public:
 };
 }
 namespace paf {
-class PhScene {
-public:
-    s32 WidgetType();
-    void *GetCamera(int) const;
-};
-}
-namespace paf {
 class PhScroll {
 public:
     s32 WidgetType();
@@ -6221,7 +6214,6 @@ typedef struct PhModel PhModel;
 typedef struct PhNumSpin PhNumSpin;
 typedef struct PhPlane PhPlane;
 typedef struct PhProgress PhProgress;
-typedef struct PhScene PhScene;
 typedef struct PhScroll PhScroll;
 typedef struct PhSpin PhSpin;
 typedef struct PhText PhText;
@@ -6633,9 +6625,6 @@ struct PhPlane {
     void *vptr;
 };
 struct PhProgress {
-    void *vptr;
-};
-struct PhScene {
     void *vptr;
 };
 struct PhScroll {

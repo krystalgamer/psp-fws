@@ -13,12 +13,6 @@ extern "C" {
 
 #ifdef __cplusplus
 extern "C++" {
-namespace paf {
-class PhScene : public PhWidget {
-public:
-    static const char *WidgetType();
-};
-}
 }
 #define NSU_WIDGET_CAST(T, w) ((w) != 0 && (w)->vIsInherit(T::WidgetType()) ? (T *) (w) : (T *) 0)
 #endif
@@ -409,7 +403,6 @@ typedef struct Class_00004490_2 Class_00004490_2;
 typedef struct NsuArg NsuArg;
 typedef struct NsuStrLocal NsuStrLocal;
 typedef struct NsuWStrLocal NsuWStrLocal;
-typedef struct PhScene PhScene;
 typedef struct Str_000005CC Str_000005CC;
 typedef struct Str_000017D0 Str_000017D0;
 typedef struct VAlloc VAlloc;
@@ -449,9 +442,6 @@ struct NsuWStrLocal {
     void *vptr;
     u8 pad4[0x4];
     s32 unk08[3];
-};
-struct PhScene {
-    void *vptr;
 };
 struct Str_000005CC {
     void *vptr;

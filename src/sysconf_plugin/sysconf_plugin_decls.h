@@ -104,10 +104,6 @@ class PhText : public PhWidget {
 public:
     static const char *WidgetType();
 };
-class PhScene : public PhWidget {
-public:
-    static const char *WidgetType();
-};
 class PhClock : public PhWidget {
 public:
     struct datetime_t {
@@ -695,7 +691,6 @@ typedef struct PhEvent PhEvent;
 typedef struct PhList PhList;
 typedef struct PhMenuList PhMenuList;
 typedef struct PhNumSpin PhNumSpin;
-typedef struct PhScene PhScene;
 typedef struct PhSpin PhSpin;
 typedef struct PhText PhText;
 typedef struct PhXmList PhXmList;
@@ -751,9 +746,6 @@ struct PhNumSpin {
     const char *unk4;
     u8 pad8[0x1C8];
     paf::PhWidget *unk1D0;
-};
-struct PhScene {
-    void *vptr;
 };
 struct PhSpin {
     void *vptr;

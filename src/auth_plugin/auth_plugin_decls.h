@@ -124,15 +124,6 @@ public:
 
     u8 unk4[0x330 - sizeof(paf::PhWidget)];
 };
-class PhScene : public PhWidget {
-public:
-    static const char *WidgetType();
-
-#if FW_VERSION != 100
-    u8 unk4[0x1D0 - sizeof(paf::PhWidget)];
-    s32 unk1D0; /* 0x1D0: handed to the dialog */
-#endif
-};
 /* checked downcast of a widget (NULL if it is not a T) */
 template <class T> inline T *WidgetCast(PhWidget *w) {
     if (w != 0 && w->vIsInherit(T::WidgetType())) {
@@ -151,7 +142,6 @@ typedef struct AuthAlloc AuthAlloc;
 typedef struct AuthVec3 AuthVec3;
 typedef struct PhLabelText PhLabelText;
 typedef struct PhNumSpin PhNumSpin;
-typedef struct PhScene PhScene;
 typedef struct VStr VStr;
 typedef struct VWStr VWStr;
 struct AuthAlloc {
@@ -165,11 +155,6 @@ struct PhLabelText {
 };
 struct PhNumSpin {
     void *vptr;
-};
-struct PhScene {
-    void *vptr;
-    u8 pad4[0x1CC];
-    s32 unk1D0;
 };
 struct VStr {
     void *vptr;

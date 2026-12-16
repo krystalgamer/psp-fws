@@ -242,6 +242,17 @@ public:
 #endif
 };
 
+class PhScene : public PhWidget {
+public:
+    PhScene(PhWidget *parent, PhAppear *appear);
+    static const char *WidgetType();
+    PhWidget *GetCamera(int i) const;
+#if FW_VERSION != 100
+    u8 unk4[0x1D0 - sizeof(PhWidget)];
+    s32 unk1D0;
+#endif
+};
+
 class View {
 public:
     /* an argument of a page event handler */

@@ -458,7 +458,6 @@ extern "C" void func_000046B8(void) {
     }
 }
 
-namespace paf { class PhScene { public: static const char *WidgetType(); }; }
 extern "C" s32 D_00061E44;
 extern "C" void func_00004B6C(paf::PhWidget *, paf::PhEvent *, void *);
 extern "C" void func_00004C00(paf::PhWidget *, paf::PhEvent *, void *);

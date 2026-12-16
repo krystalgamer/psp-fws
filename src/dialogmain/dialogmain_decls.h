@@ -483,10 +483,6 @@ public:
     static const char *WidgetType();
     void ReleaseSurface();
 };
-class PhScene : public PhWidget {
-public:
-    PhWidget *GetCamera(int i) const;
-};
 /* checked downcast of a widget (NULL if it is not a T) */
 template <class T> inline T *WidgetCast(PhWidget *w) {
     if (w != 0 && w->vIsInherit(T::WidgetType())) {
@@ -526,7 +522,6 @@ typedef struct Framework Framework;
 typedef struct Image Image;
 typedef struct PhAppearXmItem PhAppearXmItem;
 typedef struct PhModel PhModel;
-typedef struct PhScene PhScene;
 typedef struct PhText PhText;
 typedef struct Rc_00005B74 Rc_00005B74;
 typedef struct RebootLock RebootLock;
@@ -552,9 +547,6 @@ struct PhAppearXmItem {
     void *vptr;
 };
 struct PhModel {
-    void *vptr;
-};
-struct PhScene {
     void *vptr;
 };
 struct PhText {

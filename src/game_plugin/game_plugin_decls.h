@@ -575,10 +575,6 @@ class PhText : public PhWidget {
 public:
     static const char *WidgetType();
 };
-class PhScene : public PhWidget {
-public:
-    static const char *WidgetType();
-};
 class PhMenuList : public PhWidget {
 public:
     static const char *WidgetType();
@@ -808,7 +804,6 @@ typedef struct Mp_00000A78 Mp_00000A78;
 typedef struct Mp_00000AA8 Mp_00000AA8;
 typedef struct PhEvent PhEvent;
 typedef struct PhMenuList PhMenuList;
-typedef struct PhScene PhScene;
 typedef struct PhText PhText;
 typedef struct PhXmList PhXmList;
 typedef struct Rc_00008020 Rc_00008020;
@@ -883,9 +878,6 @@ struct PhMenuList {
     void *vptr;
     u8 pad4[0x1CC];
     paf::PhWidget *unk1D0;
-};
-struct PhScene {
-    void *vptr;
 };
 struct PhText {
     void *vptr;
