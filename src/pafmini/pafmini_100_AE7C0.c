@@ -231,7 +231,91 @@ extern "C" s32 func_000AEBE0(Obj_AEBE0 *self, long *outCount, s32 **outLens, cha
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_AE7C0", func_00096C4C);
+struct St_96C4C {
+    u8 pad0[0xA];
+    s16 len1;
+    char *buf1;
+    u8 pad10[0x8];
+    s16 len2;
+    u16 pad1A;
+    char *buf2;
+    u8 pad20[0x14];
+    s16 f34;
+    s16 f36;
+    u16 pad38;
+    s16 state;
+};
+struct Obj_96C4C {
+    u8 pad0[0xDB4];
+    St_96C4C *st;
+};
+extern "C" s32 func_00096C4C(Obj_96C4C *self, s32 buf1Size, char *outBuf1, s32 *outLen1, s32 buf2Size, char *outBuf2, s32 *outLen2, s32 *out36, s32 *out34) {
+    St_96C4C *st = self->st;
+    if (out36 != 0) {
+        if (st->state == 7) {
+            *out36 = st->f36;
+        } else {
+            *out36 = 0;
+        }
+    }
+    if (out34 != 0) {
+        if (st->state == 7) {
+            *out34 = st->f34;
+        } else {
+            *out34 = 0;
+        }
+    }
+    s32 len1 = st->len1;
+    if (outLen1 != 0) {
+        if (len1 != 0) {
+            *outLen1 = func_000939B8(st->buf1, len1);
+        } else {
+            *outLen1 = 0;
+        }
+    }
+    if (outBuf1 != 0) {
+        if (buf1Size < len1) {
+            len1 = buf1Size - 1;
+            if (outLen1 != 0) {
+                if (len1 != 0) {
+                    *outLen1 = func_000939B8(st->buf1, len1);
+                } else {
+                    *outLen1 = 0;
+                }
+            }
+        }
+        sce_paf_private_strncpy(outBuf1, st->buf1, len1);
+        outBuf1[len1] = 0;
+    }
+    s32 len2 = st->len2;
+    if (outLen2 != 0) {
+        if (len2 != 0) {
+            *outLen2 = func_000939B8(st->buf2, len2);
+        } else {
+            *outLen2 = 0;
+        }
+    }
+    if (outBuf2 != 0) {
+        if (buf2Size < len2) {
+            len2 = buf2Size - 1;
+            if (outLen2 != 0) {
+                if (len2 != 0) {
+                    *outLen2 = func_000939B8(st->buf2, len2);
+                } else {
+                    *outLen2 = 0;
+                }
+            }
+        }
+        sce_paf_private_strncpy(outBuf2, st->buf2, len2);
+        outBuf2[len2] = 0;
+    }
+    if (out34 != 0 && out36 != 0) {
+        if (*out34 < 2) {
+            *out36 = 0;
+        }
+    }
+    return 0;
+}
 
 struct S96_00096E18 { char p0[0x1C]; char *base; };
 struct O96_00096E18 { char p[0xDB4]; S96_00096E18 *s; };

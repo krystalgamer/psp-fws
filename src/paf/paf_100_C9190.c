@@ -279,7 +279,92 @@ extern "C" s32 func_000C9694(Obj_C9694 *self, long *outCount, s32 **outLens, cha
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_C9190", func_001252D0);
+struct St_1252D0 {
+    u8 pad0[0xA];
+    s16 len1;
+    char *buf1;
+    u8 pad10[0x8];
+    s16 len2;
+    u16 pad1A;
+    char *buf2;
+    u8 pad20[0x14];
+    s16 f34;
+    s16 f36;
+    u16 pad38;
+    s16 state;
+};
+struct Obj_1252D0 {
+    u8 pad0[0xDB4];
+    St_1252D0 *st;
+};
+extern "C" s32 func_0012203C(s32, s32);
+extern "C" s32 func_001252D0(Obj_1252D0 *self, s32 buf1Size, char *outBuf1, s32 *outLen1, s32 buf2Size, char *outBuf2, s32 *outLen2, s32 *out36, s32 *out34) {
+    St_1252D0 *st = self->st;
+    if (out36 != 0) {
+        if (st->state == 7) {
+            *out36 = st->f36;
+        } else {
+            *out36 = 0;
+        }
+    }
+    if (out34 != 0) {
+        if (st->state == 7) {
+            *out34 = st->f34;
+        } else {
+            *out34 = 0;
+        }
+    }
+    s32 len1 = st->len1;
+    if (outLen1 != 0) {
+        if (len1 != 0) {
+            *outLen1 = func_0012203C((s32) st->buf1, len1);
+        } else {
+            *outLen1 = 0;
+        }
+    }
+    if (outBuf1 != 0) {
+        if (buf1Size < len1) {
+            len1 = buf1Size - 1;
+            if (outLen1 != 0) {
+                if (len1 != 0) {
+                    *outLen1 = func_0012203C((s32) st->buf1, len1);
+                } else {
+                    *outLen1 = 0;
+                }
+            }
+        }
+        sce_paf_private_strncpy(outBuf1, st->buf1, len1);
+        outBuf1[len1] = 0;
+    }
+    s32 len2 = st->len2;
+    if (outLen2 != 0) {
+        if (len2 != 0) {
+            *outLen2 = func_0012203C((s32) st->buf2, len2);
+        } else {
+            *outLen2 = 0;
+        }
+    }
+    if (outBuf2 != 0) {
+        if (buf2Size < len2) {
+            len2 = buf2Size - 1;
+            if (outLen2 != 0) {
+                if (len2 != 0) {
+                    *outLen2 = func_0012203C((s32) st->buf2, len2);
+                } else {
+                    *outLen2 = 0;
+                }
+            }
+        }
+        sce_paf_private_strncpy(outBuf2, st->buf2, len2);
+        outBuf2[len2] = 0;
+    }
+    if (out34 != 0 && out36 != 0) {
+        if (*out34 < 2) {
+            *out36 = 0;
+        }
+    }
+    return 0;
+}
 
 extern "C" s32 func_0012203C(s32, s32);
 extern "C" s32 func_0012549C(char *self, s32 *o1, s32 *o2);
