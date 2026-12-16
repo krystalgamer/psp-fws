@@ -571,7 +571,47 @@ next:
 	}
 }
 
-INCLUDE_ASM("nonmatchings/n25d", func_0000178C);
+const unsigned char D_0000459C[4] = { 0x88, 0xC8, 0x00, 0x00 };
+const unsigned char D_000045A0[4] = { 0x00, 0x01, 0x00, 0x00 };
+
+void func_0000178C(AuthCtx *ctx, Peer *peer)
+{
+    int locked;
+    struct mbuf *m;
+    int s;
+
+    locked = func_00003FBC();
+    if (peer == NULL)
+        goto out;
+    if (M2C_FIELD(peer, u32 *, 0x2EC) >= M2C_FIELD(ctx, u32 *, 0xE0) || ctx->unk0 == 2) {
+        func_00003E5C(ctx, peer, 0);
+        func_00003BB0(ctx, peer);
+        goto out;
+    }
+    if (peer->state == 1) {
+        m = func_0000268C(ctx, 3, (u8 *)peer + 0x15C);
+        if (m != NULL) {
+            send_pkt(ctx, m, peer->sa.mac.data);
+        }
+    } else if (peer->state == 2) {
+        m = func_0000268C(ctx, 5, (u8 *)peer + 0x15C);
+        if (m != NULL) {
+            send_pkt(ctx, m, peer->sa.mac.data);
+        }
+    } else if (peer->state != 3) {
+        goto out;
+    }
+    M2C_FIELD(peer, u32 *, 0x2EC)++;
+    s = sceKernelCpuSuspendIntr();
+    if (M2C_FIELD(peer, int *, 0x2DC) > 0) {
+        sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2DC));
+        M2C_FIELD(peer, int *, 0x2DC) = 0;
+    }
+    M2C_FIELD(peer, int *, 0x2DC) = sceKernelSetAlarm(M2C_FIELD(ctx, u32 *, 0xDC), func_00003514, (u8 *)peer + 0x27C);
+    sceKernelCpuResumeIntr(s);
+out:
+    func_00003AC8(locked);
+}
 
 void func_00001A34(AuthCtx *ctx, Peer *peer)
 {
@@ -666,9 +706,6 @@ out:
 }
 
 #if FW_VERSION == 100
-const unsigned char D_0000459C[4] = { 0x88, 0xC8, 0x00, 0x00 };
-const unsigned char D_000045A0[4] = { 0x00, 0x01, 0x00, 0x00 };
-
 void func_00001FE8(AuthCtx *ctx, Peer *peer)
 {
 	int locked;
