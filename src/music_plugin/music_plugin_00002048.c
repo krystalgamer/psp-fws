@@ -14,12 +14,6 @@ extern s32 D_00061DF8;
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
-namespace paf {
-class PhAppear {
-public:
-    static int ShadowRender();
-};
-}
 extern "C++" {
 namespace vsh {
     int ShowButtonNavigation_Back(bool);

@@ -991,8 +991,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003CA60);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003CB0C);
 #endif
 
-M2C_UNK * paf::PhAppear::ShadowRender() {
-    return &D_000E1750;
+paf::PhSRender *paf::PhAppear::ShadowRender() {
+    return (paf::PhSRender *) &D_000E1750;
 }
 
 #if FW_VERSION >= 201 && FW_VERSION < 282

@@ -38,10 +38,6 @@ public:
     s32 unk18;
     s32 unk1C;
 };
-class PhAppear {
-public:
-    static PhSRender *ShadowRender();
-};
 }
 }
 #endif
@@ -1133,7 +1129,6 @@ typedef struct Class_000201C8_2 Class_000201C8_2;
 typedef struct Class_000201C8_v102 Class_000201C8_v102;
 typedef struct DateTime DateTime;
 typedef struct PafMutex PafMutex;
-typedef struct PhAppear PhAppear;
 typedef struct Rc_00003B4C Rc_00003B4C;
 typedef struct Rc_0000E65C Rc_0000E65C;
 typedef struct SaArg SaArg;
@@ -1404,9 +1399,6 @@ struct DateTime {
     void *vptr;
 };
 struct PafMutex {
-    void *vptr;
-};
-struct PhAppear {
     void *vptr;
 };
 struct Rc_00003B4C {

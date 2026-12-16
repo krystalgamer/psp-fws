@@ -1420,10 +1420,6 @@ class PhScene : public PhWidget {
 public:
     PhWidget *GetCamera(int i) const;
 };
-class PhAppear {
-public:
-    static PhSRender *ShadowRender();
-};
 class PhAppearXmItem {
 public:
     static void SetDefaultLabelColor(const vec4 &c);
@@ -1504,7 +1500,6 @@ typedef struct Image Image;
 typedef struct MiconPointee MiconPointee;
 typedef struct Mp_000094E4 Mp_000094E4;
 typedef struct Mp_00009514 Mp_00009514;
-typedef struct PhAppear PhAppear;
 typedef struct PhAppearXmItem PhAppearXmItem;
 typedef struct PhEvent PhEvent;
 typedef struct PhList PhList;
@@ -1556,9 +1551,6 @@ struct Mp_000094E4 {
     void *vptr;
 };
 struct Mp_00009514 {
-    void *vptr;
-};
-struct PhAppear {
     void *vptr;
 };
 struct PhAppearXmItem {
