@@ -77,7 +77,28 @@ s32 func_000064EC(s32 arg0, s32 arg1) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/mgr_seed_6300", func_00006528);
+s32 func_00006528(s32 arg0, s32 cmd) {
+    u8 status;
+    u8 reg[1];
+    s32 state;
+    s32 ret;
+
+    reg[0] = 0;
+    if (cmd == 0x3C)
+        return 0;
+    if ((cmd & 0xF0) == 0x40) {
+        ret = sceMScmWriteMSReg(arg0, 0x17, 1, reg, 1, -1);
+        if (ret < 0)
+            return func_000057CC(ret);
+    }
+    status = 0;
+    ret = sceMScmTPCSetCmd(arg0, (u8)cmd, &status, -1);
+    if (ret >= 0)
+        return 0;
+    if (sceMScmGetSlotState(arg0, &state) >= 0 && state == 2)
+        return (s32)0x80505001;
+    return func_000057CC(ret);
+}
 
 s32 func_000065FC(s32 arg0, u8 *buf, s32 count) {
     s32 i;
