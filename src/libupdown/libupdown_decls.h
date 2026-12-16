@@ -60,6 +60,28 @@
 
 typedef struct { s32 idx; u32 state[624]; } UpdMt;
 
+typedef struct UpdNode {
+    char *url;
+    s32 timeout;
+    struct UpdNode *next;
+} UpdNode;
+
+typedef struct UpdKv {
+    char *key;
+    char *val;
+    struct UpdKv *next;
+} UpdKv;
+
+typedef struct UpdInfo {
+    u32 imgVer;
+    s32 uriCount;
+    s32 retry;
+    s32 timeout;
+    s32 cdnTimeout;
+    char *uris[10];
+    char *cdn;
+} UpdInfo;
+
 extern UpdMt D_000030D4;
 extern u8 D_000037B8;
 extern const char D_000037C0[];

@@ -71,16 +71,14 @@ INCLUDE_ASM("nonmatchings/libupdown", func_0000016C);
 #endif
 
 #if FW_VERSION < 201
-typedef struct UpdNode { void *data; s32 unk4; struct UpdNode *next; } UpdNode;
-
 void func_000001EC(UpdNode *n)
 {
     UpdNode *next;
 
     while (n != NULL) {
-        if (n->data != NULL) {
-            func_000021D0(n->data);
-            n->data = NULL;
+        if (n->url != NULL) {
+            func_000021D0(n->url);
+            n->url = NULL;
         }
         next = n->next;
         n->next = NULL;
@@ -230,12 +228,6 @@ INCLUDE_ASM("nonmatchings/libupdown", func_00000564);
 #endif
 
 #if FW_VERSION == 100
-typedef struct UpdKv {
-    char *key;
-    char *val;
-    struct UpdKv *next;
-} UpdKv;
-
 s32 func_00000574(const u8 *buf, u32 len, UpdKv **out) {
     s32 first = 1;
     UpdKv *head = NULL;
@@ -315,16 +307,6 @@ INCLUDE_ASM("nonmatchings/libupdown", func_00000574);
 #endif
 
 #if FW_VERSION == 100
-typedef struct UpdInfo {
-    u32 imgVer;
-    s32 uriCount;
-    s32 retry;
-    s32 timeout;
-    s32 cdnTimeout;
-    char *uris[10];
-    char *cdn;
-} UpdInfo;
-
 extern s32 func_00002780(const char *a, const char *b);
 extern u32 func_00000B44(const char *s, s32 base);
 
@@ -428,44 +410,28 @@ INCLUDE_ASM("nonmatchings/libupdown", func_000007B4);
 #endif
 
 #if FW_VERSION == 100
-typedef struct UpdownNode {
-    char *url;
-    u32 unk4;
-    struct UpdownNode *next;
-} UpdownNode;
-
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u32 count;
-    u32 unkC;
-    u32 unk10;
-    char *urls[10];
-    char *extraUrl;
-} UpdownInfo;
-
-s32 func_00000A24(UpdownNode **outHead, UpdownInfo *info) {
-    UpdownNode *head = NULL;
-    UpdownNode *prev = NULL;
-    UpdownNode *node = NULL;
+s32 func_00000A24(UpdNode **outHead, UpdInfo *info) {
+    UpdNode *head = NULL;
+    UpdNode *prev = NULL;
+    UpdNode *node = NULL;
     s32 isFirst = 1;
     s32 *order;
     u32 i;
     s32 ret = 0x805F0008;
 
-    order = (s32 *)func_00001F84(info->unk4);
+    order = (s32 *)func_00001F84(info->uriCount);
     if (order == NULL)
         goto err_mem;
 
-    for (i = 0; i < info->count; i++) {
+    for (i = 0; i < (u32)info->retry; i++) {
         char *src;
-        node = (UpdownNode *)func_0000214C(sizeof(UpdownNode));
+        node = (UpdNode *)func_0000214C(sizeof(UpdNode));
         if (node == NULL) {
             ret = 0x805F0001;
             goto err_mem;
         }
         node->url = NULL;
-        node->unk4 = 0;
+        node->timeout = 0;
         node->next = NULL;
         if (isFirst == 1) {
             head = node;
@@ -474,37 +440,37 @@ s32 func_00000A24(UpdownNode **outHead, UpdownInfo *info) {
             prev->next = node;
         }
         prev = node;
-        src = info->urls[order[i]];
+        src = info->uris[order[i]];
         node->url = (char *)func_0000214C(func_000028A0(src) + 1);
         if (node->url == NULL) {
             ret = 0x805F0001;
             goto err_mem;
         }
         func_00002B44(node->url, src);
-        node->unk4 = info->unkC;
+        node->timeout = info->timeout;
     }
 
-    if (info->extraUrl != NULL) {
-        node = (UpdownNode *)func_0000214C(sizeof(UpdownNode));
+    if (info->cdn != NULL) {
+        node = (UpdNode *)func_0000214C(sizeof(UpdNode));
         if (node == NULL) {
             ret = 0x805F0001;
             goto err_mem;
         }
         node->url = NULL;
-        node->unk4 = 0;
+        node->timeout = 0;
         node->next = NULL;
         if (isFirst == 1) {
             head = node;
         } else {
             prev->next = node;
         }
-        node->url = (char *)func_0000214C(func_000028A0(info->extraUrl) + 1);
+        node->url = (char *)func_0000214C(func_000028A0(info->cdn) + 1);
         if (node->url == NULL) {
             ret = 0x805F0001;
             goto err_mem;
         }
-        func_00002B44(node->url, info->extraUrl);
-        node->unk4 = info->unk10;
+        func_00002B44(node->url, info->cdn);
+        node->timeout = info->cdnTimeout;
     }
 
     node->next = NULL;
