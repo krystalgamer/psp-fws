@@ -105,10 +105,6 @@ namespace vsh {
     const wchar_t *GetString_Enter(Locale locale);
     VWStr SetButtonNavigationString_Back(const wchar_t *s);
     VWStr SetButtonNavigationString_Enter(const wchar_t *s);
-class MessageDialog {
-public:
-    paf::PhWidget *GetBasePlane();
-};
 }
 namespace paf {
 class PhSText;
@@ -153,7 +149,6 @@ typedef void (*func_ptr)(void);
 #ifndef __cplusplus
 typedef struct AuthAlloc AuthAlloc;
 typedef struct AuthVec3 AuthVec3;
-typedef struct MessageDialog MessageDialog;
 typedef struct PhLabelText PhLabelText;
 typedef struct PhNumSpin PhNumSpin;
 typedef struct PhScene PhScene;
@@ -163,9 +158,6 @@ struct AuthAlloc {
     void *vptr;
 };
 struct AuthVec3 {
-    void *vptr;
-};
-struct MessageDialog {
     void *vptr;
 };
 struct PhLabelText {

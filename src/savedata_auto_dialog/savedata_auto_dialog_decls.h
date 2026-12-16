@@ -177,12 +177,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-namespace vsh {
-class MessageDialog {
-public:
-    int HideDelete();
-};
-}
 enum Locale {};
 extern "C++" {
 namespace vsh {
@@ -1142,7 +1136,6 @@ typedef struct Class_000201C8 Class_000201C8;
 typedef struct Class_000201C8_2 Class_000201C8_2;
 typedef struct Class_000201C8_v102 Class_000201C8_v102;
 typedef struct DateTime DateTime;
-typedef struct MessageDialog MessageDialog;
 typedef struct PafMutex PafMutex;
 typedef struct PhAppear PhAppear;
 typedef struct PhSRender PhSRender;
@@ -1413,9 +1406,6 @@ struct Class_000201C8_v102 {
     s32 unk58;
 };
 struct DateTime {
-    void *vptr;
-};
-struct MessageDialog {
     void *vptr;
 };
 struct PafMutex {

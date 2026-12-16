@@ -25,12 +25,6 @@ public:
     int SetSelected(int);
 };
 }
-namespace vsh {
-class MessageDialog {
-public:
-    int HideDelete();
-};
-}
 namespace paf {
 class Framework {
 public:
@@ -4307,7 +4301,6 @@ typedef struct Class_000B4A08 Class_000B4A08;
 typedef struct Class_000B5528 Class_000B5528;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct Framework Framework;
-typedef struct MessageDialog MessageDialog;
 typedef struct PhApplication PhApplication;
 typedef struct PhSRender PhSRender;
 typedef struct PhSpin PhSpin;
@@ -4743,9 +4736,6 @@ struct FixedAlloc {
     void *vptr;
 };
 struct Framework {
-    void *vptr;
-};
-struct MessageDialog {
     void *vptr;
 };
 struct PhApplication {

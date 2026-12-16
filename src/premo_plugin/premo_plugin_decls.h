@@ -12,12 +12,6 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
-namespace vsh {
-class MessageDialog {
-public:
-    int HideDelete();
-};
-}
 extern "C++" {
 namespace vsh {
     int ShowButtonNavigation_Back(bool);
@@ -1813,7 +1807,6 @@ typedef struct Class_0002B7F0 Class_0002B7F0;
 typedef struct Class_0002C080 Class_0002C080;
 typedef struct Class_0002C150 Class_0002C150;
 typedef struct Class_0002C1D0 Class_0002C1D0;
-typedef struct MessageDialog MessageDialog;
 typedef struct PhApplication PhApplication;
 typedef struct PhSRender PhSRender;
 struct Class_00023DA0 {
@@ -1920,9 +1913,6 @@ struct Class_0002C1D0 {
     void *vptr;
     u8 pad4[0x8];
     s8 unkC;
-};
-struct MessageDialog {
-    void *vptr;
 };
 struct PhApplication {
     void *vptr;

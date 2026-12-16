@@ -11,12 +11,6 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
-namespace vsh {
-class MessageDialog {
-public:
-    int HideDelete();
-};
-}
 extern "C++" {
 namespace vsh {
     int ShowButtonNavigation_Back(bool);
@@ -31,10 +25,6 @@ struct Unk_func_0000186C_temp_v0_2 {
 };
 
 #ifndef __cplusplus
-typedef struct MessageDialog MessageDialog;
-struct MessageDialog {
-    void *vptr;
-};
 #endif
 
 extern M2C_UNK D_00003188_v260;

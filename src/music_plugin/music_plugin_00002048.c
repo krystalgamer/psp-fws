@@ -27,10 +27,6 @@ public:
 extern "C++" {
 namespace vsh {
     int ShowButtonNavigation_Back(bool);
-    class MessageDialog {
-    public:
-        int HideDelete();
-    };
 }
 }
 struct Slot6Obj {

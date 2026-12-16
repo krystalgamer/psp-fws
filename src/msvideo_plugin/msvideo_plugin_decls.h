@@ -18,12 +18,6 @@ namespace vsh {
     int ShowButtonNavigation_Enter(bool);
 }
 }
-namespace vsh {
-class MessageDialog {
-public:
-    int HideDelete();
-};
-}
 namespace paf {
 class PhApplication {
 public:
@@ -4520,7 +4514,6 @@ typedef struct Class_000A5228 Class_000A5228;
 typedef struct Class_000A5430 Class_000A5430;
 typedef struct Class_000A5820 Class_000A5820;
 typedef struct Class_000A5848 Class_000A5848;
-typedef struct MessageDialog MessageDialog;
 typedef struct MsvQueOwner_18700 MsvQueOwner_18700;
 typedef struct MsvQueOwner_30680 MsvQueOwner_30680;
 typedef struct MsvQueOwner_32F68 MsvQueOwner_32F68;
@@ -5134,9 +5127,6 @@ struct Class_000A5820 {
     void *vptr;
 };
 struct Class_000A5848 {
-    void *vptr;
-};
-struct MessageDialog {
     void *vptr;
 };
 struct PArr_0000F20C {

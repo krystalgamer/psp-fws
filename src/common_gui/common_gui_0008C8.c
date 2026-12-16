@@ -391,9 +391,9 @@ INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_FE305D6D);
 #endif
 
 #if FW_VERSION < 350
-void vsh::MessageDialog::HideDelete() {
+int vsh::MessageDialog::HideDelete() {
     s32 *arg0 = (s32 *) this;
-    ((paf::MessageBox *) (*arg0))->paf::MessageBox::HideDelete();
+    return ((paf::MessageBox *) (*arg0))->paf::MessageBox::HideDelete();
 }
 #endif
 
@@ -422,7 +422,7 @@ void sceVshCommonGui_9F196654(s32 *arg0) {
 #endif
 
 #if FW_VERSION < 350
-s32 vsh::MessageDialog::GetBasePlane() {
+paf::PhWidget *vsh::MessageDialog::GetBasePlane() {
     void **arg0 = (void **) this;
     s32 var_v0;
     struct Unk_sceVshCommonGui_ACFE7BE7_temp_a0 *temp_a0;
@@ -432,7 +432,7 @@ s32 vsh::MessageDialog::GetBasePlane() {
     if (temp_a0 != NULL) {
         var_v0 = temp_a0->unk84;
     }
-    return var_v0;
+    return (paf::PhWidget *) var_v0;
 }
 #endif
 

@@ -527,10 +527,6 @@ namespace vsh {
     int BusyIcon_Dec();
     void BusyIcon_Inc();
     int FormatFileSizeString(wchar_t *buf, int size, unsigned int bytes);
-    class MessageDialog {
-    public:
-        int HideDelete();
-    };
     class ContentInfo {
     public:
         static void DeleteMotion(s32 gui, float time, float delay) __asm__("_ZN3vsh11ContentInfo12DeleteMotionEff");

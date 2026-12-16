@@ -47,12 +47,6 @@ public:
     static const char *WidgetType();
 };
 }
-namespace vsh {
-class MessageDialog {
-public:
-    int HideDelete();
-};
-}
 class PSJSExec {
 public:
     int FinalizeExecSync();
@@ -2097,7 +2091,6 @@ typedef struct Class_0004F4C0 Class_0004F4C0;
 typedef struct Class_0004F510 Class_0004F510;
 typedef struct Class_0004F560 Class_0004F560;
 typedef struct FixedAlloc FixedAlloc;
-typedef struct MessageDialog MessageDialog;
 typedef struct PArr_000174B8 PArr_000174B8;
 typedef struct PSJSExec PSJSExec;
 typedef struct PSJSHeap PSJSHeap;
@@ -2434,9 +2427,6 @@ struct Class_0004F560 {
     void *vptr;
 };
 struct FixedAlloc {
-    void *vptr;
-};
-struct MessageDialog {
     void *vptr;
 };
 struct PArr_000174B8 {

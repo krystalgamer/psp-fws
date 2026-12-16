@@ -195,13 +195,6 @@ namespace vsh {
 }
 }
 #endif
-namespace vsh {
-class MessageDialog {
-public:
-    void HideDelete();
-    s32 GetBasePlane();
-};
-}
 #endif
 
 #ifdef __cplusplus
@@ -392,7 +385,6 @@ typedef struct Class_000037F0_2 Class_000037F0_2;
 typedef struct Class_00008148 Class_00008148;
 typedef struct ContentInfo ContentInfo;
 typedef struct Framework Framework;
-typedef struct MessageDialog MessageDialog;
 typedef struct MiconPointee MiconPointee;
 typedef struct MovieResource MovieResource;
 typedef struct MusicResource MusicResource;
@@ -411,9 +403,6 @@ struct Class_000037F0_2 {
     void *vptr;
 };
 struct Class_00008148 {
-    void *vptr;
-};
-struct MessageDialog {
     void *vptr;
 };
 struct MiconPointee {

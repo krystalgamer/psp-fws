@@ -28,6 +28,12 @@ public:
     PowerLock();
 };
 
+class MessageDialog {
+public:
+    int HideDelete();
+    paf::PhWidget *GetBasePlane();
+};
+
 } // namespace vsh
 
 #endif /* __cplusplus */

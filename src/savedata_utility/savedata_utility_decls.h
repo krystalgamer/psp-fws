@@ -249,12 +249,6 @@ namespace vsh {
     int GetString_Option();
 }
 }
-namespace vsh {
-class MessageDialog {
-public:
-    int HideDelete();
-};
-}
 enum Locale {};
 extern "C++" {
 namespace vsh {
@@ -1977,7 +1971,6 @@ typedef struct Class_00027400 Class_00027400;
 typedef struct Class_00027578 Class_00027578;
 typedef struct Class_000279C8 Class_000279C8;
 typedef struct DateTime DateTime;
-typedef struct MessageDialog MessageDialog;
 typedef struct PafMutex PafMutex;
 typedef struct PhAppear PhAppear;
 typedef struct PhSRender PhSRender;
@@ -2359,9 +2352,6 @@ struct Class_000279C8 {
     void *vptr;
 };
 struct DateTime {
-    void *vptr;
-};
-struct MessageDialog {
     void *vptr;
 };
 struct PafMutex {

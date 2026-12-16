@@ -1148,12 +1148,6 @@ public:
     void BlinkEnd(float);
 };
 }
-namespace vsh {
-class MessageDialog {
-public:
-    int HideDelete();
-};
-}
 namespace paf {
 class PhList {
 public:
@@ -1511,7 +1505,6 @@ typedef struct DateTime DateTime;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct Framework Framework;
 typedef struct Image Image;
-typedef struct MessageDialog MessageDialog;
 typedef struct MiconPointee MiconPointee;
 typedef struct Mp_000094E4 Mp_000094E4;
 typedef struct Mp_00009514 Mp_00009514;
@@ -1560,9 +1553,6 @@ struct DateTime {
 struct FixedAlloc {
     void *vptr;
     s32 unk4;
-};
-struct MessageDialog {
-    void *vptr;
 };
 struct MiconPointee {
     void *vptr;

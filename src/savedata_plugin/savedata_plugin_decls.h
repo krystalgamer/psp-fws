@@ -227,12 +227,6 @@ namespace vsh {
     int GetString_Option();
 }
 }
-namespace vsh {
-class MessageDialog {
-public:
-    int HideDelete();
-};
-}
 enum Locale {};
 extern "C++" {
 namespace vsh {
@@ -1830,7 +1824,6 @@ typedef struct Class_00022B58_2 Class_00022B58_2;
 typedef struct Class_00023078 Class_00023078;
 typedef struct DateTime DateTime;
 typedef struct FixedAlloc FixedAlloc;
-typedef struct MessageDialog MessageDialog;
 typedef struct MiconPointee MiconPointee;
 typedef struct Mp_00005B94 Mp_00005B94;
 typedef struct Mp_00005BC4 Mp_00005BC4;
@@ -2175,9 +2168,6 @@ struct DateTime {
     void *vptr;
 };
 struct FixedAlloc {
-    void *vptr;
-};
-struct MessageDialog {
     void *vptr;
 };
 struct MiconPointee {

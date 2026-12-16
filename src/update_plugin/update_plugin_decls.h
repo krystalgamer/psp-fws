@@ -351,12 +351,6 @@ namespace vsh {
     int ShowButtonNavigation_Back(bool);
 }
 }
-namespace vsh {
-class MessageDialog {
-public:
-    int HideDelete();
-};
-}
 #if FW_VERSION < 260
 enum Locale {};
 extern "C++" {
@@ -531,7 +525,6 @@ extern "C" void func_00005F34(UpdApp *app, char *name);
 #endif
 
 #ifndef __cplusplus
-typedef struct MessageDialog MessageDialog;
 typedef struct PhEvent PhEvent;
 typedef struct UpdAlloc UpdAlloc;
 typedef struct UpdPlane UpdPlane;
@@ -542,9 +535,6 @@ typedef struct VMapPairLocal VMapPairLocal;
 typedef struct VStr VStr;
 typedef struct VStrArray VStrArray;
 typedef struct VWStr VWStr;
-struct MessageDialog {
-    void *vptr;
-};
 struct PhEvent {
     void *vptr;
     u8 pad4[0x4];

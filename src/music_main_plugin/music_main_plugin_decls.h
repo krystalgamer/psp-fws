@@ -26,12 +26,6 @@ namespace vsh {
 }
 }
 namespace vsh {
-class MessageDialog {
-public:
-    int HideDelete();
-};
-}
-namespace vsh {
 class FixedAlloc {
 public:
     int Lock(char const*);
@@ -5468,7 +5462,6 @@ typedef struct Class_000BAC08 Class_000BAC08;
 typedef struct Class_000BB2F8 Class_000BB2F8;
 typedef struct Ext_music_common_7DBFD08B Ext_music_common_7DBFD08B;
 typedef struct FixedAlloc FixedAlloc;
-typedef struct MessageDialog MessageDialog;
 typedef struct PhSRender PhSRender;
 struct Class_00091A50 {
     void *vptr;
@@ -7122,9 +7115,6 @@ struct Ext_music_common_7DBFD08B {
     void *vptr;
 };
 struct FixedAlloc {
-    void *vptr;
-};
-struct MessageDialog {
     void *vptr;
 };
 struct PhSRender {

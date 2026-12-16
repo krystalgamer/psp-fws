@@ -102,10 +102,6 @@ enum Locale {};
 extern "C++" {
 namespace vsh {
     int ShowButtonNavigation_Enter(bool);
-    class MessageDialog {
-    public:
-        int HideDelete();
-    };
     int ShowButtonNavigation_Back(bool);
     void Infobar_Close();
 }

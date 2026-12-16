@@ -35,12 +35,6 @@ public:
     static int Instance();
 };
 }
-namespace vsh {
-class MessageDialog {
-public:
-    int HideDelete();
-};
-}
 class vec4;
 namespace paf {
 class PhSRender {
@@ -739,7 +733,6 @@ typedef struct Class_00023FC0 Class_00023FC0;
 typedef struct Class_000240B0 Class_000240B0;
 typedef struct Class_00024148 Class_00024148;
 typedef struct FixedAlloc FixedAlloc;
-typedef struct MessageDialog MessageDialog;
 typedef struct PhSRender PhSRender;
 typedef struct PhSpin PhSpin;
 struct Class_00020478 {
@@ -841,9 +834,6 @@ struct Class_00024148 {
     void *vptr;
 };
 struct FixedAlloc {
-    void *vptr;
-};
-struct MessageDialog {
     void *vptr;
 };
 struct PhSRender {

@@ -35,10 +35,6 @@ public:
 #ifdef __cplusplus
 extern "C++" {
 namespace vsh {
-class MessageDialog {
-public:
-    int HideDelete();
-};
 class FixedAlloc {
 public:
     static FixedAlloc *Instance();
@@ -694,7 +690,6 @@ typedef struct Class_0001EF18 Class_0001EF18;
 typedef struct DateTime DateTime;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct Framework Framework;
-typedef struct MessageDialog MessageDialog;
 typedef struct PhClock PhClock;
 typedef struct PhEvent PhEvent;
 typedef struct PhList PhList;
@@ -726,9 +721,6 @@ struct DateTime {
     void *vptr;
 };
 struct FixedAlloc {
-    void *vptr;
-};
-struct MessageDialog {
     void *vptr;
 };
 struct PhClock {
