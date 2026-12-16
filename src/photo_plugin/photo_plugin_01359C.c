@@ -383,9 +383,102 @@ void func_00012D9C(PhListOwner *obj) {
     }
 }
 
+#if FW_VERSION == 100
+struct PhEntryNode {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual s32 GetType();
+    virtual u32 GetCount();
+    virtual u32 GetSubCount();
+    virtual PhEntryNode *GetChild(u32 i);
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    u8 pad4[0xC];
+    PhEntryNode *parent;
+    u8 pad14[0x14];
+    s32 state;
+};
+struct PhSlideshowList {
+    PhEntryNode *root;
+    s32 unk4;
+    Arr_0000970C arr;
+    bool unk18;
+    bool unk19;
+    u8 pad1A[2];
+    void *unk1C;
+    void *unk20;
+    PhSlideshowList(PhEntryNode *r, bool rec);
+};
+static inline void ensure_loaded_node(PhEntryNode *n) {
+    if (n->state != 4) {
+        if (n->state != 2) {
+            n->v24();
+        }
+        n->v28();
+    }
+}
+PhSlideshowList::PhSlideshowList(PhEntryNode *r, bool rec) : root(r), unk4(0) {
+    this->unk18 = 0;
+    this->unk19 = 0;
+    this->unk1C = 0;
+    this->unk20 = 0;
+    PhEntryNode *g = (PhEntryNode *)D_000248E8;
+    if (g->state != 4) {
+        if (g->state != 2) {
+            g->v24();
+        }
+        ((PhEntryNode *)D_000248E8)->v28();
+    }
+    s32 rootAdded = -1;
+    for (u32 i = 0; i < this->root->GetCount(); i++) {
+        PhEntryNode *child = this->root->GetChild(i);
+        if (rec && child->GetType() == 1) {
+            ensure_loaded_node(child);
+            if (child->GetSubCount() != 0) {
+                s32 v = (s32)child;
+                ((PArr_00018B30 *)&this->arr)->PushBack(v);
+                s32 added = 0;
+                for (u32 j = 0; j < child->GetSubCount(); j++) {
+                    if (func_0001A984((s32)func_00007000(child, j)) > 0) {
+                        s32 sub = func_00007000(child, j);
+                        ((PArr_00018B30 *)&this->arr)->PushBack(sub);
+                        added++;
+                    }
+                }
+                if (added == 0) {
+                    func_00026324((Unk_func_00026324_0 *)&this->arr);
+                }
+            }
+        } else if (child->GetType() == 0) {
+            if (rec && rootAdded == -1) {
+                PhEntryNode *p = child->parent;
+                if (p->GetType() == 2) {
+                    s32 pv = (s32)p;
+                    ((PArr_00018B30 *)&this->arr)->PushBack(pv);
+                    rootAdded = 0;
+                }
+            }
+            if (func_0001A984((s32)child) > 0) {
+                s32 cv = (s32)child;
+                ((PArr_00018B30 *)&this->arr)->PushBack(cv);
+                if (rootAdded >= 0) {
+                    rootAdded++;
+                }
+            }
+            if (rootAdded == 0) {
+                func_00026324((Unk_func_00026324_0 *)&this->arr);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00012DD4);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00013074);
+#endif
 
 // symbol: func_000225C8
 
