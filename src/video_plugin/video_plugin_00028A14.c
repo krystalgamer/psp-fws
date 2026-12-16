@@ -120,7 +120,96 @@ INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_00028D60);
 #endif
 
 
+#if FW_VERSION == 100
+struct VidNode5C_28DB0 {
+    u32 unk0;
+    u32 unk4;
+    u8 pad8[0x14];
+    u32 unk1C;
+    u8 pad20[0x14];
+    VidNode5C_28DB0 *next;
+};
+struct VidNode64_28DB0 {
+    u32 unk0;
+    u32 unk4;
+    u8 pad8[0xB8];
+    VidNode64_28DB0 *next;
+};
+struct VidSync_28DB0 {
+    u8 pad0[0x40];
+    s32 unk40;
+    s32 unk44;
+    u8 mtx[0x10];
+    bool unk58;
+    u8 pad59[3];
+    VidNode5C_28DB0 *head5C;
+    VidNode5C_28DB0 **tail5C;
+    VidNode64_28DB0 *head64;
+    VidNode64_28DB0 **tail64;
+    VidNode5C_28DB0 *cur6C;
+    VidNode64_28DB0 *cur70;
+};
+struct VidSyncOut_28DB0 {
+    VidNode5C_28DB0 *a;
+    VidNode64_28DB0 *b;
+};
+extern "C" s32 func_00028000(s32, VidNode5C_28DB0 *);
+extern "C" s32 func_00027268(s32, VidNode64_28DB0 *);
+extern "C" s32 func_00028DB0(VidSync_28DB0 *self, VidSyncOut_28DB0 *out) {
+    ((CMutex *)self->mtx)->Lock();
+    if (self->head5C == 0) {
+        ((CMutex *)self->mtx)->Unlock();
+        return 3;
+    }
+    if (self->cur6C != 0) {
+        func_00028000(self->unk40, self->cur6C);
+        self->cur6C = 0;
+    }
+    VidNode5C_28DB0 *n = self->head5C;
+    self->cur6C = n;
+    self->head5C = n->next;
+    if (self->head5C == 0) {
+        self->tail5C = &self->head5C;
+    }
+    if (self->cur6C->unk4 != 0) {
+        while (self->cur70 != 0 && self->head64 != 0) {
+            func_00027268(self->unk44, self->cur70);
+            VidNode64_28DB0 *m = self->head64;
+            self->cur70 = m;
+            self->head64 = m->next;
+            if (self->head64 == 0) {
+                self->tail64 = &self->head64;
+            }
+        }
+    } else {
+        if (self->head64 != 0 && self->head64->unk0 <= self->cur6C->unk1C) {
+            if (self->cur70 != 0) {
+                func_00027268(self->unk44, self->cur70);
+            }
+            VidNode64_28DB0 *m = self->head64;
+            self->cur70 = m;
+            self->head64 = m->next;
+            if (self->head64 == 0) {
+                self->tail64 = &self->head64;
+            }
+        }
+    }
+    if (self->cur70 != 0 && self->cur70->unk4 < self->cur6C->unk1C) {
+        func_00027268(self->unk44, self->cur70);
+        self->cur70 = 0;
+    }
+    out->a = self->cur6C;
+    if (self->unk58) {
+        out->b = self->cur70;
+    } else {
+        out->b = 0;
+    }
+    ((CMutex *)self->mtx)->Unlock();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_00028DB0);
+#endif
 
 // symbol: func_00028F68
 

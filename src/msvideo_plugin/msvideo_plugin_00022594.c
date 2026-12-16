@@ -117,7 +117,92 @@ s32 func_000228E0(s32 a0, u8 a1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00022594", func_000228E0);
 #endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00022594", func_00022930);
+struct MsvNode5C_22930 {
+    u32 unk0;
+    u32 unk4;
+    u8 pad8[0x14];
+    u32 unk1C;
+    u8 pad20[0x14];
+    MsvNode5C_22930 *next;
+};
+struct MsvNode64_22930 {
+    u32 unk0;
+    u32 unk4;
+    u8 pad8[0xB8];
+    MsvNode64_22930 *next;
+};
+struct MsvSync_22930 {
+    u8 pad0[0x40];
+    s32 unk40;
+    s32 unk44;
+    u8 mtx[0x10];
+    bool unk58;
+    u8 pad59[3];
+    MsvNode5C_22930 *head5C;
+    MsvNode5C_22930 **tail5C;
+    MsvNode64_22930 *head64;
+    MsvNode64_22930 **tail64;
+    MsvNode5C_22930 *cur6C;
+    MsvNode64_22930 *cur70;
+};
+struct MsvSyncOut_22930 {
+    MsvNode5C_22930 *a;
+    MsvNode64_22930 *b;
+};
+extern "C" s32 func_000242E8(s32, MsvNode5C_22930 *);
+extern "C" s32 func_000251DC(s32, MsvNode64_22930 *);
+extern "C" s32 func_00022930(MsvSync_22930 *self, MsvSyncOut_22930 *out) {
+    ((CMutex *)self->mtx)->Lock();
+    if (self->head5C == 0) {
+        ((CMutex *)self->mtx)->Unlock();
+        return 3;
+    }
+    if (self->cur6C != 0) {
+        func_000242E8(self->unk40, self->cur6C);
+        self->cur6C = 0;
+    }
+    MsvNode5C_22930 *n = self->head5C;
+    self->cur6C = n;
+    self->head5C = n->next;
+    if (self->head5C == 0) {
+        self->tail5C = &self->head5C;
+    }
+    if (self->cur6C->unk4 != 0) {
+        while (self->cur70 != 0 && self->head64 != 0) {
+            func_000251DC(self->unk44, self->cur70);
+            MsvNode64_22930 *m = self->head64;
+            self->cur70 = m;
+            self->head64 = m->next;
+            if (self->head64 == 0) {
+                self->tail64 = &self->head64;
+            }
+        }
+    } else {
+        if (self->head64 != 0 && self->head64->unk0 <= self->cur6C->unk1C) {
+            if (self->cur70 != 0) {
+                func_000251DC(self->unk44, self->cur70);
+            }
+            MsvNode64_22930 *m = self->head64;
+            self->cur70 = m;
+            self->head64 = m->next;
+            if (self->head64 == 0) {
+                self->tail64 = &self->head64;
+            }
+        }
+    }
+    if (self->cur70 != 0 && self->cur70->unk4 < self->cur6C->unk1C) {
+        func_000251DC(self->unk44, self->cur70);
+        self->cur70 = 0;
+    }
+    out->a = self->cur6C;
+    if (self->unk58) {
+        out->b = self->cur70;
+    } else {
+        out->b = 0;
+    }
+    ((CMutex *)self->mtx)->Unlock();
+    return 0;
+}
 
 // symbol: func_00022AE8
 

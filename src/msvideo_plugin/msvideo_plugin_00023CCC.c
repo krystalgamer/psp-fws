@@ -197,7 +197,44 @@ s32 func_00024324(void *arg0, s32 arg1) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00023CCC", func_00024350);
+extern "C" s32 sceMpegAvcDecode(s32, s32, s32, s32, s32 *);
+extern "C" s32 sceMpegAvcDecodeDetail2(s32, s32 *);
+extern "C" s32 func_0002487C(MsvPlayer *, s32);
+
+extern "C" s32 func_00024350(MsvPlayer *self, MsvInfo *info) {
+    s32 detail;
+    s32 mpeg = info->m28;
+    s32 a = info->m24;
+    if (!info->b3) {
+        self->info = *info;
+        if (info->b1) {
+            self->b7C = 1;
+            self->b7D = 0;
+            self->cur = *info;
+        }
+    }
+    s32 ret;
+    if (info->b3) {
+        ret = self->Start(&self->m6C);
+        self->m68 = self->m6C * 0xBBB;
+    } else {
+        ret = sceMpegAvcDecode(mpeg, a, 0x300, 0, &self->m6C);
+    }
+    self->m70 = self->m6C;
+    if (ret != 0) {
+        ret = sceMpegAvcDecodeDetail2(mpeg, &detail);
+    } else if (self->m6C > 0) {
+        s32 next = self->Next();
+        if (next == 0) {
+            return -1;
+        }
+        func_0002487C(self, next);
+        if (self->m50 == 0) {
+            self->Start(0);
+        }
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00023CCC", func_00024508);
 
