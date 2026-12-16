@@ -1120,6 +1120,7 @@ public:
     void HideLabel(int, float, float);
     void IconMove(const vec4 &, float, float, bool);
     void UpdateItems(int);
+    void DeleteItem(int, int, float);
     void InsertItem(int, int);
     static const char *WidgetType();
     void AnimIconStop(int, int);
@@ -1138,6 +1139,7 @@ public:
 };
 class PhXmList {
 public:
+    void BlinkStart(float);
     void BlinkEnd(float);
 };
 }

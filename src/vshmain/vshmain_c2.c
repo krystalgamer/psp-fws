@@ -557,13 +557,13 @@ void func_0000B47C(Unk_D_0003089C *m) {
 
 #if FW_VERSION == 100
 struct PhEv2 { void *vptr; u8 pad[0x1C]; };
-extern "C" void func_0000BEB0(void);
+extern "C" void func_0000BEB0(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *);
 void evinit(PhEv2 *) __asm__("_ZN3paf7PhEventC1Ev");
 namespace paf { class PhXmBar2 : public PhXmBar { public: void IconSize(int, int, const vec4 &, float, float) __asm__("_ZN3paf7PhXmBar8IconSizeEiiRK4vec4ff"); }; }
 extern "C" s32 func_0000D60C(void);
 void gFE40(paf::PhWidget *, PhEv2 *, s32) __asm__("func_0000FE40");
 void gEA7C(paf::PhWidget *, PhEv2 *, s32) __asm__("func_0001EA7C");
-extern "C" void func_0000B860(void);
+extern "C" void func_0000B860(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *);
 struct CInfo { void DeleteMotion(float, float) __asm__("_ZN3vsh11ContentInfo12DeleteMotionEff"); };
 void func_0000B560(Unk_D_0003089C *m) {
     paf::PhWidget *w;
@@ -674,7 +674,69 @@ void func_0000BCA8(Unk_D_0003089C *m) {
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000BCA8);
 #endif
 
+#if FW_VERSION == 100
+typedef VListIter (*VListEraseFn)(VList *, VListIter);
+struct SubBC_BEB0 {
+    u8 pad[0x2C];
+    void (*fn2C)(s32);
+};
+struct MgrBEB0 {
+    u8 pad0[0x54];
+    u8 unk54;
+    u8 pad55[0xB];
+    paf::PhXmBar *xmbar;
+    u8 pad64[0x58];
+    SubBC_BEB0 *unkBC;
+    u8 padC0[0x14];
+    VList lists[5];
+};
+extern "C" void func_0000BEB0(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *m_) {
+    MgrBEB0 *m = (MgrBEB0 *)m_;
+    VListIter it(0);
+    m->xmbar->DeleteItem(1, func_00016208(m_, 0xA, 1), 0.0f);
+    it = m->lists[1].begin();
+    while (it != m->lists[1].end()) {
+        if (*(s32 *)(*it) == 0xA) {
+            ((VListEraseFn)func_0000F22C)(&m->lists[1], it);
+            break;
+        }
+        it++;
+    }
+    m->xmbar->DeleteItem(2, func_00016208(m_, 0xC, 2), 0.0f);
+    it = m->lists[2].begin();
+    while (it != m->lists[2].end()) {
+        if (*(s32 *)(*it) == 0xC) {
+            ((VListEraseFn)func_0000F22C)(&m->lists[2], it);
+            break;
+        }
+        it++;
+    }
+    m->xmbar->DeleteItem(3, func_00016208(m_, 0xF, 3), 0.0f);
+    it = m->lists[3].begin();
+    while (it != m->lists[3].end()) {
+        if (*(s32 *)(*it) == 0xF) {
+            ((VListEraseFn)func_0000F22C)(&m->lists[3], it);
+            break;
+        }
+        it++;
+    }
+    m->xmbar->DeleteItem(4, func_00016208(m_, 0x13, 4), 0.0f);
+    it = m->lists[4].begin();
+    while (it != m->lists[4].end()) {
+        if (*(s32 *)(*it) == 0x13) {
+            ((VListEraseFn)func_0000F22C)(&m->lists[4], it);
+            break;
+        }
+        it++;
+    }
+    if (m->unk54 != 0) {
+        (*(paf::PhXmList **)((u8 *)m->xmbar->columns + (m->xmbar->curList << 2)))->BlinkStart(80.0f);
+    }
+    m->unkBC->fn2C(0);
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000BEB0);
+#endif
 
 #if FW_VERSION == 100
 struct BarItemC128 {
