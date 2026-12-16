@@ -403,12 +403,6 @@ extern "C" void func_0001B5C8(void *arg0) {
 }
 
 #if FW_VERSION == 100
-namespace paf {
-class PhScene {
-public:
-    static const char *WidgetType();
-};
-}
 extern "C" vsh::MessageDialog *sceVshCommonGui_FE305D6D(paf::PhWidget *scene, VWStr *msg, s32 type, void (*cb)(void), s32 arg);
 
 struct MsgBox1B674 {

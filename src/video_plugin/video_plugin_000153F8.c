@@ -13,7 +13,6 @@ template <> void paf::SurfaceRCPtr<Rc_0000504C>::AddRef();
 #if FW_VERSION == 100
 #if FW_VERSION == 100
 namespace paf {
-    class PhSpin { public: void SetSelected(s32); };
     class PhProgress { public: void SetValue(float); };
 }
 struct U16_8 { u16 c[8]; };

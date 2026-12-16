@@ -11,12 +11,6 @@ template <> void paf::SurfaceRCPtr<Rc_00005294>::AddRef();
 template <> void paf::SurfaceRCPtr<Rc_0000504C>::AddRef();
 
 #if FW_VERSION == 100
-namespace paf {
-class PhSpin {
-public:
-    void SetSelected(int);
-};
-}
 s32 func_00015334(s32 self, u32 secs, s32 hSpin, s32 mSpin, s32 sSpin) {
     u32 h = secs / 3600;
     secs -= h * 3600;

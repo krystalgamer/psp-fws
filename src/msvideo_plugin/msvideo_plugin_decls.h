@@ -7928,6 +7928,14 @@ struct VObj1FF50 {
     virtual s32 v24();
 };
 struct Q1FF50 { u8 pad0[0x7AC]; VObj1FF50 *obj; };
+struct C505B0 { u8 pad[8]; s32 err; };
+namespace paf {
+class PhScene {
+public:
+    void *GetCamera(s32) const;
+    static const char *WidgetType();
+};
+}
 #endif
 
 #endif

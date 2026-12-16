@@ -8,11 +8,6 @@
 #include "common.h"
 #include "video_plugin_decls.h"
 
-#if FW_VERSION == 100
-struct PsLN { s32 v; PsLN *next; };
-struct PsLL { s32 p0; s32 count; PsLN *head; };
-#endif
-
 s32 * func_0002D444_a(...) __asm__("func_0002D444");
 
 s32 * func_0002DEBC_a(...) __asm__("func_0002DEBC");
