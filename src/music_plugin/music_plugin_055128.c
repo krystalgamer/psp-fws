@@ -24,7 +24,44 @@ void func_00055148(s32 arg0) {
 
 }
 
+#if FW_VERSION == 100
+extern char D_00060F65[];
+extern char D_00060F72[];
+extern "C" s32 func_0005526C(void *, u8 *, s32);
+struct Obj55150 {
+    u8 *buf;
+    s32 len;
+};
+extern "C" s32 func_00055150(Obj55150 *self) {
+    u8 *p = self->buf;
+    s32 rem = self->len;
+    while (rem > 0) {
+        s32 cnt = (p[0xE] << 8) + p[0xF];
+        s32 step = (cnt << 4) + 0x10;
+        s32 c1 = sce_paf_private_memcmp(p, D_00060F65, 0xC);
+        rem -= step;
+        if (c1 == 0 && p[0x10] == 1) {
+            switch (p[0x11]) {
+                case 0:
+                    break;
+                case 1:
+                case 2:
+                case 4:
+                    return 0;
+                default:
+                    return 1;
+            }
+        }
+        if (sce_paf_private_memcmp(p, D_00060F72, 0xC) == 0) {
+            return func_0005526C(self, p, cnt);
+        }
+        p += step;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00055150);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_055128", func_0005526C);
 
