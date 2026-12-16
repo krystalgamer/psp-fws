@@ -1597,7 +1597,47 @@ s32 regCloseCategory(SceRegIndexEntry *cat) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_0000236C(SceRegIndexEntry *cat, s32 size) {
+    SceRegCatData *data = (SceRegCatData *)cat->opened->buf;
+    s32 freeSlots;
+    s32 needEntries;
+    s32 needBlocks;
+    s32 i;
+    s32 ret;
+    s32 block;
+    SceRegCatNode *node;
+
+    if (cat->unkC == 4) {
+        ret = 0x8008271F;
+        goto err;
+    }
+    freeSlots = data->unk6;
+    needEntries = (size + 0x1F) / 0x20;
+    if (needEntries < freeSlots) {
+        goto err_space;
+    }
+    needBlocks = (needEntries + 0xF) / 0x10;
+    for (i = 0; i < needBlocks; i++) {
+        ret = func_00002B18(cat->hive->ireg, &block);
+        if (ret != 0) {
+            goto err;
+        }
+        cat->blocks[cat->unkC] = (u16)block;
+        cat->unkC++;
+    }
+    node = regFindCatNode(cat);
+    if (node != NULL) {
+        regSetHiveDirty(node->hive);
+    }
+    return 0;
+err:
+    return ret;
+err_space:
+    ret = 0x80082720;
+    goto err;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/registry", func_0000236C);
 #endif
 
