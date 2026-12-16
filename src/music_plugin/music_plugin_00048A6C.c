@@ -22,11 +22,6 @@ extern "C" Class_0005E548 *func_00048A6C(s32 *a0, s32 mode) {
 
 extern "C" void func_0001B184(void *, void *);
 extern "C" void *func_00031E7C(void *, u64);
-struct Stat48B1C {
-    u8 pad0[8];
-    u64 st_size;
-    u8 pad10[0x50];
-};
 struct Item48B1C {
     u8 pad0[0x10];
     const char *path10;
@@ -66,9 +61,9 @@ extern "C" void *func_00048B1C(Obj48B1C *a0, s32 a1) {
             for (Iter48B1C it = a0->vec.begin(); it != a0->vec.end(); it++) {
                 Item48B1C *item = *it;
                 const char *p = item->path10 != 0 ? item->path10 : item->path14;
-                Stat48B1C st;
+                SceIoStat st;
                 if (sceIoGetstat(p, &st) == 0) {
-                    total += st.st_size;
+                    total += st.size;
                 }
             }
             res = operator new(0x18);
@@ -178,7 +173,5 @@ Class_0005FE00::Class_0005FE00(s32 arg1, s32 arg2) {
 
 Class_0005FE00::~Class_0005FE00() {
 }
-
-INCLUDE_ASM("nonmatchings/music_plugin_00048A6C", func_00049000);
 
 #endif

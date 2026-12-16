@@ -325,6 +325,7 @@ segments:
       - [0x48998, c, music_plugin_00048918]
       - [0x48AA0, c, music_plugin_00048A20]
       - [0x48AEC, c, music_plugin_00048A6C]
+      - [0x49080, c, music_plugin_00049000]
       - [0x49268, c, music_plugin_0491E8]
       - [0x49370, c, music_plugin_0492F0]
       - [0x4AFF8, c, music_plugin_0004AF78]
