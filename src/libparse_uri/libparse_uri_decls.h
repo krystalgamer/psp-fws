@@ -126,6 +126,20 @@ int sceUriEscape(unsigned char *out, SceSize *require, SceSize prepare, const un
 int sceUriUnescape(unsigned char *out, SceSize *require, SceSize prepare, const unsigned char *in);
 int uri_decoded_len(const unsigned char *s);
 int uri_encoded_lenN(const unsigned char *s, unsigned int n);
+typedef struct SceParsedUri100 {
+    SceBool noSlash;
+    char *scheme;
+    char *username;
+    char *password;
+    char *hostname;
+    char *path;
+    char *query;
+    char *fragment;
+    u16 port;
+    u16 pad22;
+    u32 pad24[2];
+} SceParsedUri100;
+
 /* called through the ELF name: the C func_00001B58 is earlier in the TU */
 char uri_tolower_ext(char c) __asm__("func_00001B58");
 

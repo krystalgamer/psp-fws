@@ -202,20 +202,6 @@ INCLUDE_RODATA("nonmatchings/libparse_uri", D_00002798);
 #endif
 
 #if FW_VERSION == 100
-typedef struct SceParsedUri100 {
-    SceBool noSlash;
-    char *scheme;
-    char *username;
-    char *password;
-    char *hostname;
-    char *path;
-    char *query;
-    char *fragment;
-    u16 port;
-    u16 pad22;
-    u32 pad24[2];
-} SceParsedUri100;
-
 void func_00001310(const unsigned char *scheme, SceUShort16 *port);
 int func_00001DA4(const char *s1, const char *s2);
 void func_000021F4(char *buf, const char *fmt, ...);

@@ -967,6 +967,17 @@ typedef struct {
 extern s32 D_0000EB40;
 void func_000053F0(s32 cmd, SceUmdSpkParam *spk, void *a2, s32 a3, void *a4, void *a5, s32 a6);
 s32 sceAtaCheckXferReady(s32 driveId, s32 a1, s32 a2);
+typedef struct {
+    void *p0;
+    void *p1;
+    void *p2;
+    void *p3;
+    s32 count;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+} UmdManBuf8410;
+
 void sceAta_driver_F61EAFC0(void);
 #endif
 

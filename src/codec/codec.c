@@ -10,11 +10,6 @@
 #include "common.h"
 #include "codec_decls.h"
 
-typedef struct {
-    s16 reg;
-    s16 val;
-} CodecRegVal;
-
 extern const CodecRegVal D_000011B8[4];
 extern const CodecRegVal D_000011C8[7];
 extern const s16 D_00001160[43];

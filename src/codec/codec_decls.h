@@ -55,6 +55,11 @@ s32 sceKernelSignalSema(SceUID id, s32 signal);
 KDebugUnkIf *sceKernelSm1ReferOperations(void);
 s32 sceKernelUnregisterSysEventHandler(void *handler);
 s32 sceKernelWaitSema(SceUID id, s32 signal, u32 *timeout);
+typedef struct {
+    s16 reg;
+    s16 val;
+} CodecRegVal;
+
 s32 sceSysregAudioClkoutClkDisable();
 s32 sceSysregGetTachyonVersion();
 

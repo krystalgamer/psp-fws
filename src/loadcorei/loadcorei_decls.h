@@ -450,6 +450,49 @@ void *sceKernelQueryLoadCoreCB(void);
 s32 sceKernelRegisterLibrary(s32 arg0);
 void sceKernelRegisterLibraryForUser(s32 arg0);
 s32 sceKernelRenameUID(SceUID uid, const char *name);
+typedef struct {
+    u32 unk0;
+    void *buf; /* 0x4 */
+    u32 unk8[6];
+} SceLoadCoreBootModuleInfo100; /* 0x20 */
+
+typedef struct {
+    u32 unk0[7]; /* 0x1C = 28 bytes */
+} SceLoadCoreProtectInfo100;
+
+typedef struct {
+    u32 memBase; /* 0x0 */
+    u32 memSize; /* 0x4 */
+    s32 loadedModules; /* 0x8 */
+    s32 numModules; /* 0xC */
+    SceLoadCoreBootModuleInfo100 *modules; /* 0x10 */
+    u32 unk14; /* 0x14 */
+    u32 unk18; /* 0x18 */
+    s32 numProtects; /* 0x1C */
+    SceLoadCoreProtectInfo100 *protects; /* 0x20 */
+    u32 unk24[7]; /* 0x24..0x3F -> 0x40 total */
+} SceLoadCoreBootInfo100;
+
+typedef struct {
+    u32 unk0; /* 0x0 */
+    u32 numTotalLibs; /* 0x4 */
+    s32 libs[9]; /* 0x8 */
+    u32 numKernelLibs; /* 0x2C */
+} SceSysMemThreadConfig100;
+
+typedef struct {
+    u32 bootCBFunc; /* 0x0 */
+    s32 gp; /* 0x4 */
+} SceBootCallback100;
+
+typedef struct {
+    u32 r_offset;
+    union {
+        u32 r_info;
+        u8 r_type;
+    };
+} SceElf32RelI;
+
 s32 sceKernelUnLinkLibraryEntries(u32 arg0, u32 arg1);
 
 #endif
