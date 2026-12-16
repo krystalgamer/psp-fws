@@ -5,10 +5,6 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-struct ListNodeC {
-    char pad[0xC];
-    ListNodeC *next;
-};
 extern "C" ListNodeC *func_00013858(ListNodeC *arg0);
 
 extern "C" s32 func_00015BAC(s32 arg0, s32 arg1, u8 arg2) {

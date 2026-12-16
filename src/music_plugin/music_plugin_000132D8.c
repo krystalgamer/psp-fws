@@ -135,8 +135,6 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
     }
 }
 
-struct VWStr178 { u16 *buf; s32 len; };
-
 extern "C" VWStr178 *Assign0000150C(VWStr178 *self, const u16 *s, s32 n) __asm__("func_0000150C");
 extern "C" VWStr178 *Assign0000150C(VWStr178 *self, const u16 *s, s32 n) {
     if (self->buf != (u16 *) &PRX_ZERO) {
@@ -201,11 +199,6 @@ void func_00013794(void *arg0, s32 n) {
     a->data = nd;
     a->capacity = n;
 }
-
-struct ListNodeC {
-    char pad[0xC];
-    ListNodeC *next;
-};
 
 extern "C" ListNodeC *func_00013858(ListNodeC *arg0) {
     ListNodeC *p = arg0;

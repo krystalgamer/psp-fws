@@ -4,8 +4,6 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-struct PushArr { s32 *data; s32 count; s32 capacity; };
-
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);

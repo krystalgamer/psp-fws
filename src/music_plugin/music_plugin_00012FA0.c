@@ -53,8 +53,6 @@ extern "C" void func_0001307C(LH12FA0 *arg0) {
     arg0->count--;
 }
 
-struct VWStr178 { u16 *buf; s32 len; };
-
 extern "C" VWStr178 *func_000130D8(VWStr178 *self, const VWStr178 *o) {
     if (self->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(self->buf);
