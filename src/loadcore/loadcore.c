@@ -2204,41 +2204,6 @@ extern u32 D_000088F8;
 extern char D_000065E4[];
 extern char D_00006604[];
 
-typedef struct {
-    u32 unk0;
-    void *buf; /* 0x4 */
-    u32 unk8[6];
-} SceLoadCoreBootModuleInfo100; /* 0x20 */
-
-typedef struct {
-    u32 unk0[7]; /* 0x1C = 28 bytes */
-} SceLoadCoreProtectInfo100;
-
-typedef struct {
-    u32 memBase; /* 0x0 */
-    u32 memSize; /* 0x4 */
-    s32 loadedModules; /* 0x8 */
-    s32 numModules; /* 0xC */
-    SceLoadCoreBootModuleInfo100 *modules; /* 0x10 */
-    u32 unk14; /* 0x14 */
-    u32 unk18; /* 0x18 */
-    s32 numProtects; /* 0x1C */
-    SceLoadCoreProtectInfo100 *protects; /* 0x20 */
-    u32 unk24[7]; /* 0x24..0x3F -> 0x40 total */
-} SceLoadCoreBootInfo100;
-
-typedef struct {
-    u32 unk0; /* 0x0 */
-    u32 numTotalLibs; /* 0x4 */
-    s32 libs[9]; /* 0x8 */
-    u32 numKernelLibs; /* 0x2C */
-} SceSysMemThreadConfig100;
-
-typedef struct {
-    u32 bootCBFunc; /* 0x0 */
-    s32 gp; /* 0x4 */
-} SceBootCallback100;
-
 static inline void lcAssert2284(const char *file, const char *func, s32 line) {
     Kprintf(D_000065E4, file, func, line);
     sceKernelAssert(0, 0);
@@ -3661,12 +3626,6 @@ INCLUDE_RODATA("nonmatchings/loadcore", D_0000728C);
 #endif
 
 #if FW_VERSION == 100
-typedef struct {
-    u32 r_offset;
-    u8 r_type;
-    u8 r_sym[3];
-} SceElf32Rel;
-
 s32 sceKernelApplyElfRelSection(u32 textAddr, u32 dataAddr, SceElf32Rel *rel, s32 count, u32 secAddr, u32 secSize) {
     s32 i;
     u32 endAddr = secAddr + secSize;

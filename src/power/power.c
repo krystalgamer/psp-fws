@@ -1291,30 +1291,15 @@ s32 func_000016D8(u16 val) {
 #if FW_VERSION == 100
 void sceSuspendForKernel_B2C9640B(s32) __attribute__((noreturn));
 
-typedef struct {
-    s32 size;
-    u32 unk4[4];
-    void (*func)(s32);
-    u8 pad18[0x20];
-} ScePowerResumeInfo;
-
-typedef struct {
-    u8 scratchpad[0x4000];
-    u8 hwResetVector[0x1000];
-    s32 pllOutSelect;
-    s32 powerDownCounter;
-    ScePowerResumeInfo resumeInfo;
-} ScePowerResumeFull;
-
 void _scePowerResumePoint(ScePowerResumeInfo *arg) {
     s32 i;
-    u8 *dst = g_Resume.resumeInfo;
+    u8 *dst = (u8 *)&g_Resume.resumeInfo;
     u8 *src = (u8 *)arg;
 
     for (i = 0; i < arg->size; i++) {
         *dst++ = *src++;
     }
-    ((ScePowerResumeFull *)&g_Resume)->resumeInfo.func = NULL;
+    g_Resume.resumeInfo.func = NULL;
     arg->func(g_Resume.pllOutSelect);
     memcpy((void *)0xBFC00000, g_Resume.hwResetVector, 0x1000);
     g_PowerSwitch.resumeCount++;
