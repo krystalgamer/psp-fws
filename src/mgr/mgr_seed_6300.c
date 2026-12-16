@@ -443,7 +443,93 @@ fail:
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/mgr_seed_6300", sceMgrMSAuth);
+s32 sceMgrMSAuth(s32 arg0) {
+    union {
+        u64 q[2];
+        u8 b[16];
+    } mediaId;
+    s32 *st = &D_0000B004;
+    s32 ret;
+    s32 fd;
+    s32 fd2;
+    s32 retry;
+
+    ret = func_00006030();
+    if (ret < 0) {
+        return ret;
+    }
+    fd = st[-3];
+    if (func_00006884(fd, 1) >= 0 && (D_0000B004 & 8)) {
+        ret = fd;
+        goto end;
+    }
+restart:
+    retry = 0;
+    while (1) {
+        u32 *mid = g_mgrMsCtrl.info.mediaId;
+        mid[0] = 0;
+        mid[1] = 0;
+        mid[2] = 0;
+        mid[3] = 0;
+        *st = 0;
+        func_00005B88();
+        ret = func_00004358((MgrMsInfo *)st);
+        fd2 = ret;
+        if (ret < 0) {
+            goto fail;
+        }
+        fd = ret;
+        if (*st & 0x10) {
+            ret = func_0000A070(fd, (u32 *)mediaId.b);
+        } else {
+            ret = func_00007364(fd, mediaId.q, arg0);
+            if (ret < 0) {
+                goto check_err;
+            }
+            ret = func_000079B0(fd2);
+            if (ret < 0) {
+                if (ret == (s32)0x80505008) {
+                    *st |= 0x80;
+                    ret = 0;
+                }
+            }
+        }
+        if (ret >= 0) {
+            u64 *dst = (u64 *)g_mgrMsCtrl.info.mediaId;
+            *st |= 8;
+            dst[0] = mediaId.q[0];
+            dst[1] = mediaId.q[1];
+            *(s32 *)((u8 *)dst - 0x48) = fd;
+            ret = fd;
+            goto end;
+        }
+check_err:
+        if (ret == (s32)0x80505001) {
+            goto end;
+        }
+        if (ret == (s32)0x80505009) {
+            goto end;
+        }
+        if (ret == (s32)0x80505004) {
+            goto end;
+        }
+        retry++;
+        if (ret == (s32)0x80505002) {
+            goto restart;
+        }
+        if (retry >= 3) {
+            goto end;
+        }
+        func_00007644(fd);
+    }
+end:
+    if (ret < 0) {
+fail:
+        func_00005B88();
+    }
+    func_0000608C();
+    return ret;
+}
 
 s32 func_00007364(s32 arg0, u64 *id, s32 arg2) {
     s32 fd;
