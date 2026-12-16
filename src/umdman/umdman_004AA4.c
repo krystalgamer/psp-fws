@@ -2632,17 +2632,6 @@ s32 func_00008374(void *p, s32 n, s32 a, s32 b) {
     return 0;
 }
 
-typedef struct {
-    void *p0;
-    void *p1;
-    void *p2;
-    void *p3;
-    s32 count;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-} UmdManBuf8410;
-
 s32 func_00008410(s32 n, void *buf)
 {
     UmdManBuf8410 *out = (UmdManBuf8410 *)buf;

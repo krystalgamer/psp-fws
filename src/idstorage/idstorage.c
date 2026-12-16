@@ -183,16 +183,6 @@ INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageIsDirty);
 #endif
 
 #if FW_VERSION == 100
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 tag;
-    u8 ver0;
-    u8 ver1;
-    u8 ver2;
-    u8 unk6[6];
-} SceNandExtra;
-
 static inline void _sceIdStorageUnlockMutex(void) {
     D_00006630.owner = -1;
     sceKernelSignalSema(D_00006630.sema, 1);

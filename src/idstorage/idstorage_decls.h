@@ -64,6 +64,16 @@ s32 sceNandLock(s32);
 s32 sceNandTestBlock(u32);
 s32 sceNandUnlock(void);
 s32 sceNandWritePages(u32, void *, void *, u32);
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u8 tag;
+    u8 ver0;
+    u8 ver1;
+    u8 ver2;
+    u8 unk6[6];
+} SceNandExtra;
+
 s32 _sceIdStorageLockMutex(void);
 s32 func_00001CA0(void);
 
