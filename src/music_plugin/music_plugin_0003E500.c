@@ -7,11 +7,6 @@
 #if FW_VERSION == 100
 extern "C" void func_0001B184(void *, void *);
 extern "C" void *func_00031E7C(void *, u64);
-struct Stat3E500 {
-    u8 pad0[8];
-    u64 st_size;
-    u8 pad10[0x50];
-};
 struct Item3E500 {
     u8 pad0[0x10];
     const char *path10;
@@ -51,9 +46,9 @@ extern "C" void *func_0003E500(Obj3E500 *a0, s32 a1) {
             for (Iter3E500 it = a0->vec.begin(); it != a0->vec.end(); it++) {
                 Item3E500 *item = *it;
                 const char *p = item->path10 != 0 ? item->path10 : item->path14;
-                Stat3E500 st;
+                SceIoStat st;
                 if (sceIoGetstat(p, &st) == 0) {
-                    total += st.st_size;
+                    total += st.size;
                 }
             }
             res = operator new(0x18);
