@@ -175,7 +175,61 @@ extern "C" s32 func_000AEB68(char *arg0, s32 arg1, s8 *arg2, s32 *arg3) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_AE7C0", func_000AEBE0);
+struct DicEntry_AEBE0 {
+    u8 pad[0x1F];
+    char name[0x64 - 0x1F];
+};
+struct Obj_AEBE0 {
+    u8 pad0[0xCC];
+    void *(*alloc)(void *, s32);
+    void (*free)(void *, void *);
+    u8 padD4[0xCE0];
+    s32 st;
+};
+extern "C" s32 func_000DB114(s32, s32, DicEntry_AEBE0 *);
+extern "C" void func_000DB384(DicEntry_AEBE0 *);
+extern "C" s32 func_000AEBE0(Obj_AEBE0 *self, long *outCount, s32 **outLens, char **outBuf) {
+    DicEntry_AEBE0 entries[50];
+    s32 st;
+    s32 count;
+    s32 i;
+    s32 total;
+    char *dst;
+
+    *outCount = 0;
+    *outLens = 0;
+    *outBuf = 0;
+    st = self->st;
+    count = func_000DB114(0, 50, entries);
+    if (count <= 0) {
+        return 0;
+    }
+    *outCount = count;
+    *outLens = (s32 *) self->alloc(self, count * 4);
+    if (*outLens == 0) {
+        return 1;
+    }
+    total = 0;
+    for (i = 0; i < count; i++) {
+        s32 *lp = (s32 *) ((u32) (i * 4) + (u32) *outLens);
+        *lp = sce_paf_private_strlen(entries[i].name);
+        total += (*outLens)[i] + 1;
+    }
+    *outBuf = (char *) self->alloc(self, total);
+    if (*outBuf == 0) {
+        self->free(self, *outLens);
+        *outLens = 0;
+        return 1;
+    }
+    dst = *outBuf;
+    for (i = 0; i < count; i++) {
+        sce_paf_private_strcpy(dst, entries[i].name);
+        dst += (*outLens)[i] + 1;
+    }
+    func_000DB384(entries);
+    func_000972A8(st, 0x109, 0x107, 0, self->st + 0x3C4);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_AE7C0", func_00096C4C);
 
