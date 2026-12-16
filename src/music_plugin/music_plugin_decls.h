@@ -716,6 +716,7 @@ public:
     char *unk408;
 #if FW_VERSION == 100
     Class_0005CFA0(s32);
+    const char *GetName();
 #endif
     virtual ~Class_0005CFA0();
 };
