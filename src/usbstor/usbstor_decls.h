@@ -6,8 +6,19 @@
 
 #if FW_VERSION == 100
 typedef struct {
+    u8 lun;                /* 0x00 */
+    u8 pad1;               /* 0x01 */
+    u8 unk2;               /* 0x02 */
+    u8 prio;               /* 0x03 */
+    void *fn4;             /* 0x04 */
+    void (*cb)(s32, s32);  /* 0x08 */
+    s32 (*start)(void);    /* 0x0C */
+    s32 (*stop)(void);     /* 0x10 */
+} UsbStorHandler;
+
+typedef struct {
     void *ep;           /* 0x00 */
-    void *data;         /* 0x04 */
+    u8 *data;           /* 0x04 */
     s32 size;           /* 0x08 */
     s32 unkC;           /* 0x0C */
     void *func;         /* 0x10 */
@@ -18,18 +29,45 @@ typedef struct {
     s32 unk24;          /* 0x24 */
 } UsbStorReq;
 
+typedef struct { u8 data[0x1F]; } UsbStorCbw;
+typedef struct { u8 data[0xD]; } UsbStorCsw;
+
+typedef struct {
+    u8 valid;
+    u8 key;
+    u8 asc;
+    u8 ascq;
+    u8 info[4];
+} UsbStorSense;
+
 typedef struct {
     u32 flags;          /* 0x00 */
     u32 errFlags;       /* 0x04 */
-    u8 pad8[0x58];
+    s32 unk8;           /* 0x08 */
+    UsbStorHandler *handlers[8]; /* 0x0C */
+    s32 numHandlers;    /* 0x2C */
+    s32 unk30[8];       /* 0x30 */
+    u32 maxLun;         /* 0x50 */
+    u32 pad54;          /* 0x54 */
+    SceUID fpl;         /* 0x58 */
+    SceUID thid;        /* 0x5C */
     SceUID evf;         /* 0x60 */
     s32 unk64;          /* 0x64 */
     u32 unk68;          /* 0x68 */
-    u8 pad6C[0x40];
+    u32 pad6C;          /* 0x6C */
+    u8 *unk70;          /* 0x70 */
+    u8 *unk74;          /* 0x74 */
+    u8 *unk78;          /* 0x78 */
+    u8 *unk7C;          /* 0x7C */
+    u8 *unk80;          /* 0x80 */
+    UsbStorReq req0;    /* 0x84 */
     UsbStorReq sendReq; /* 0xAC (D_00002A9C) */
     UsbStorReq recvReq; /* 0xD4 (D_00002AC4) */
-    u8 padFC[0x50];
-    void *unk14C;       /* 0x14C */
+    UsbStorReq req4;    /* 0xFC */
+    UsbStorReq req3;    /* 0x124 */
+    UsbStorCbw *cbw;    /* 0x14C */
+    UsbStorCsw *csw;    /* 0x150 */
+    UsbStorSense sense[4]; /* 0x154 */
 } UsbStorCtx;
 extern void *D_00002A64;
 s32 func_00001758(u32 timeout);
