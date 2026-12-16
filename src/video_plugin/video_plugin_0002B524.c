@@ -5,11 +5,6 @@
 #include "common.h"
 #include "video_plugin_decls.h"
 
-#if FW_VERSION == 100
-struct PsLN { s32 v; PsLN *next; };
-struct PsLL { s32 p0; s32 count; PsLN *head; };
-#endif
-
 extern PsLL D_00045B9C;
 extern PsLL D_00045BA8;
 s32 *func_0002D2A0_b(PsLL *, s32) __asm__("func_0002D2A0");
