@@ -790,7 +790,99 @@ s32 sceMgrGetDefaultEKB(void *buf, u32 size) {
 INCLUDE_ASM("nonmatchings/mgr", sceMgrGetDefaultEKB);
 #endif
 
+#if FW_VERSION == 100
+#define MGR_GET_BIT(p, idx) (((p)[(idx) >> 3] >> (7 - ((idx) & 7))) & 1)
+
+s32 func_000015A4(const u8 *dn, const u8 *tree, const u8 *ekbKeys, u8 *outKeys, s32 *count, s32 *depth) {
+    s32 maxCount = *count;
+    s32 nodeIdx = 0;
+    s32 nextSkip = 0;
+    s32 curSkip = 0;
+    s32 keyIdx = -1;
+    s32 i;
+    s32 hi;
+    s32 j;
+
+    *count = 0;
+    *depth = 0;
+    while (1) {
+        if (MGR_GET_BIT(dn, *depth) == 0) {
+            if (MGR_GET_BIT(tree, nodeIdx * 3 + 1)) {
+                if (!MGR_GET_BIT(tree, nodeIdx * 3 + 2)) {
+                    return 0x80503001;
+                }
+                break;
+            }
+            if (!MGR_GET_BIT(tree, nodeIdx * 3 + 2)) {
+                nextSkip = 1;
+            }
+        } else {
+            if (!MGR_GET_BIT(tree, nodeIdx * 3 + 2)) {
+                if (!MGR_GET_BIT(tree, nodeIdx * 3 + 1)) {
+                    curSkip++;
+                }
+            } else {
+                if (!MGR_GET_BIT(tree, nodeIdx * 3 + 1)) {
+                    return 0x80503001;
+                }
+                break;
+            }
+        }
+        keyIdx += MGR_GET_BIT(tree, nodeIdx * 3);
+        while (curSkip != 0) {
+            nodeIdx++;
+            curSkip--;
+            if (nodeIdx == 8) {
+                tree += 3;
+                nodeIdx = 0;
+            }
+            keyIdx += MGR_GET_BIT(tree, nodeIdx * 3);
+            if (!MGR_GET_BIT(tree, nodeIdx * 3 + 2)) {
+                nextSkip++;
+            }
+            if (!MGR_GET_BIT(tree, nodeIdx * 3 + 1)) {
+                nextSkip++;
+            }
+        }
+        nodeIdx++;
+        if (nodeIdx == 8) {
+            nodeIdx = 0;
+            tree += 3;
+        }
+        if (MGR_GET_BIT(tree, nodeIdx * 3)) {
+            if (*count > maxCount) {
+                return 0x80501002;
+            }
+            for (i = 0; i < 16; i++) {
+                outKeys[*count * 16 + i] = ekbKeys[keyIdx * 16 + i];
+            }
+            (*count)++;
+        }
+        curSkip = nextSkip;
+        nextSkip = 0;
+        (*depth)++;
+        if (*depth >= 64) {
+            break;
+        }
+    }
+
+    i = 0;
+    hi = *count * 16 - 16;
+    while (i < hi) {
+        for (j = 0; j < 16; j++) {
+            u8 tmp = outKeys[i + j];
+            outKeys[i + j] = outKeys[hi + j];
+            outKeys[hi + j] = tmp;
+        }
+        i += 16;
+        hi -= 16;
+    }
+    return 0;
+}
+#undef MGR_GET_BIT
+#else
 INCLUDE_ASM("nonmatchings/mgr", func_000015A4);
+#endif
 
 #if FW_VERSION < 340
 s32 func_00001868(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, s32 arg5) {
@@ -804,7 +896,7 @@ s32 func_00001868(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, s32 arg5) 
     temp_v0 = temp_v1 + ((M2C_FIELD(arg4, u8 *, 0x20) << 0x18) | (M2C_FIELD(temp_a4, u8 *, 1) << 0x10) | (M2C_FIELD(temp_a4, u8 *, 2) << 8) | M2C_FIELD(temp_a4, u8 *, 3));
     var_t4 = 0x80501002;
     if ((u32) (arg4 + arg5) >= (u32) temp_v0) {
-        var_t4 = func_000015A4(arg3, (s32) temp_v1, (s32) temp_v0, arg0, arg1, arg2);
+        var_t4 = func_000015A4((const u8 *)arg3, (const u8 *)temp_v1, (const u8 *)temp_v0, (u8 *)arg0, (s32 *)arg1, (s32 *)arg2);
     }
     return var_t4;
 }
@@ -820,7 +912,7 @@ s32 func_000018F4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, struct Unk_func_000018
     temp_v0 = temp_v1 + ((arg4->unk20 << 0x18) | (temp_a4->unk1 << 0x10) | (temp_a4->unk2 << 8) | temp_a4->unk3);
     var_t4 = 0x80501002;
     if ((u32) ((u8 *)arg4 + arg5) >= (u32) temp_v0) {
-        var_t4 = func_000015A4(arg3, (s32) temp_v1, (s32) temp_v0, arg0, arg1, arg2);
+        var_t4 = func_000015A4((const u8 *)arg3, (const u8 *)temp_v1, (const u8 *)temp_v0, (u8 *)arg0, (s32 *)arg1, (s32 *)arg2);
     }
     return var_t4;
 }

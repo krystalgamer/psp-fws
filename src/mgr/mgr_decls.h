@@ -213,7 +213,7 @@ M2C_UNK *func_00001408(void);
 s32 *func_00001414(void);
 s32 *func_00001420(void);
 s32 func_0000142C(s32 arg0, s32 arg1);
-s32 func_000015A4(s32, s32, s32, s32, s32, s32);
+s32 func_000015A4(const u8 *dn, const u8 *tree, const u8 *ekbKeys, u8 *outKeys, s32 *count, s32 *depth);
 s32 func_00001868(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, s32 arg5);
 s32 func_000018F4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, struct Unk_func_000018F4_4 *arg4, s32 arg5);
 void func_00001980(void);
