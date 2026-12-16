@@ -185,9 +185,60 @@ extern "C" s32 func_00037F3C(MusicCmd *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct State38078 {
+    s32 f00, f04, f08, f0C, f10, f14, f18, f1C, f20, f24, f28;
+};
+struct Cb38078 {
+    s32 f0, f4;
+    s32 (*fn8)(void);
+};
+#define ST38078 (*(State38078 *) &D_00063070)
+
+extern "C" s32 func_00037F98(s32 a0, s32 a1, s32 *a2, s32 a3) {
+    *a2 = 0;
+    s32 st = ST38078.f18;
+    s32 val;
+    if (st == 1) {
+        val = ((Cb38078 *) D_0006306C)->fn8();
+    } else if (st >= 2 || (st <= 0 && ST38078.f28 == -1)) {
+        st = 1;
+        val = func_00039008(1);
+        *a2 = st;
+    } else {
+        st = 1;
+        val = ((Cb38078 *) D_0006306C)->fn8();
+        ST38078.f18 = st;
+        *a2 = 2;
+    }
+    func_00038F5C(a3, val);
+    return 0;
+}
+
+extern "C" s32 func_00038078(s32 a0, s32 a1, s32 *a2, s32 a3) {
+    *a2 = 0;
+    s32 st = ST38078.f18;
+    s32 val;
+    if (st == 1) {
+        val = ((Cb38078 *) D_0006306C)->fn8();
+    } else if (st >= 2 || (st <= 0 && ST38078.f28 == ST38078.f10)) {
+        st = 1;
+        val = func_00039008(1);
+        *a2 = st;
+    } else {
+        st = 1;
+        val = ((Cb38078 *) D_0006306C)->fn8();
+        ST38078.f18 = st;
+        *a2 = 2;
+    }
+    func_00038F5C(a3, val);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000375A8", func_00037F98);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000375A8", func_00038078);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_000375A8", func_00038158);
 
