@@ -7,19 +7,18 @@
 extern s32 D_00061830;
 extern "C" void func_00022188(s32, s32, s32);
 extern u8 D_000620D0[][2];
-struct Ent21E7C { s32 unk0; u8 unk4; u8 pad[3]; };
 extern "C" s32 func_00021E7C(u8 arg0, u8 arg1) {
     u8 *q;
     func_000208E8(D_00061830, -1);
     q = D_000620D0[arg0];
     if (q[0] == 0xFF) {
-        ((Ent21E7C *)D_000620A8)[arg1].unk4 = 0xFF;
+        D_000620A8[arg1].unk4 = 0xFF;
         q[0] = arg1;
         q[1] = arg1;
     } else {
         s32 prev = q[1];
-        ((Ent21E7C *)D_000620A8)[prev].unk4 = arg1;
-        ((Ent21E7C *)D_000620A8)[arg1].unk4 = 0xFF;
+        D_000620A8[prev].unk4 = arg1;
+        D_000620A8[arg1].unk4 = 0xFF;
         q[1] = arg1;
     }
     func_00022188(0, arg0, 0);
@@ -39,14 +38,14 @@ extern "C" s32 func_00021F3C(u8 arg0, u8 *arg1) {
         flag = 2;
     } else {
         *arg1 = q[0];
-        q[0] = ((Ent21E7C *)D_000620A8)[*arg1].unk4;
+        q[0] = D_000620A8[*arg1].unk4;
         if (q[0] == 0xFF) {
             q[1] = 0xFF;
             flag = 2;
         } else {
             flag = 0;
         }
-        ((Ent21E7C *)D_000620A8)[*arg1].unk4 = 0xFE;
+        D_000620A8[*arg1].unk4 = 0xFE;
         ret = 0;
     }
     func_00022188(0, arg0, flag);

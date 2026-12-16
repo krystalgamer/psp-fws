@@ -7,14 +7,6 @@
 #if FW_VERSION == 100
 extern "C" s32 sceIoWrite(s32, const void *, s32);
 
-struct S27Stat {
-    s32 mode;
-    s32 attr;
-    long long size;
-    u8 rest[0x50];
-};
-extern "C" s32 sceIoChstat(const char *, S27Stat *, s32);
-
 extern "C" s32 func_00023DE4(s32 arg0, s32 *arg1) {
     s64 l = sceIoLseek(arg0, *(s64 *)&arg1[2] << 14, 0);
     s32 r = (s32)l;
@@ -43,7 +35,7 @@ extern "C" s32 func_00023ED0(s32 arg0, s32 *arg1, s32 arg2) {
 }
 
 extern "C" s32 func_00023F48(const char *arg0, s32 arg1, long long arg2) {
-    S27Stat st;
+    SceIoStat st;
     st.size = arg2;
     return func_00023870(sceIoChstat(arg0, &st, 4));
 }
@@ -57,7 +49,7 @@ void func_00023FA4(void *arg0, void *arg1) {
 }
 
 extern "C" s32 func_00023FC8(const char *arg0, u8 arg1) {
-    S27Stat st;
+    SceIoStat st;
     s32 r = sceIoGetstat(arg0, &st);
     if (__builtin_expect(r == 0, 1)) {
         s32 a = func_00023A24(st.attr);
@@ -72,7 +64,7 @@ extern "C" s32 func_0002476C(void);
 struct StatOut24044 { u8 attr; u8 pad[7]; s64 size; };
 
 extern "C" s32 func_00024044(StatOut24044 *out, const char *path) {
-    S27Stat st;
+    SceIoStat st;
     s32 r = sceIoGetstat(path, &st);
     if (__builtin_expect(r == 0, 0)) {
         out->attr = func_00023A24(st.attr);
@@ -88,5 +80,57 @@ s32 func_000240C4(void) {
     return -1;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00023DE4", func_000240CC);
+struct MsIdEntry {
+    u8 id[5];
+    u8 pad[3];
+    u32 flags;
+    u32 type;
+    s32 err;
+};
+extern "C" MsIdEntry D_00061680[3];
+extern "C" s32 sceIoDevctl(const char *, u32, void *, s32, void *, s32);
+extern "C" s32 func_000240CC(s32 path_, s32 outType_, s32 outFlags_) {
+    const char *path = (const char *) path_;
+    u32 *outType = (u32 *) outType_;
+    u32 *outFlags = (u32 *) outFlags_;
+    u8 buf[0x10];
+    u32 ioctlOut;
+    s32 ret = 0;
+    *outType = 0;
+    *outFlags = 0;
+    s32 r = sceIoOpen((void *) path, 1, 0);
+    if (r >= 0) {
+        s32 fd = r;
+        r = sceIoDevctl(path, 0x02125801, 0, 0, buf, 5);
+        if (r == 0) {
+            s32 i;
+            MsIdEntry *e;
+            MsIdEntry *cur;
+            for (e = D_00061680, i = 0; i < 3; i++, e++) {
+                cur = e;
+                if (buf[0] == cur->id[0] && buf[1] == cur->id[1] && buf[2] == cur->id[2] && buf[3] == cur->id[3] && buf[4] == cur->id[4]) {
+                    break;
+                }
+            }
+            if (i < 3) {
+                ret = cur->err;
+                *outType = cur->type;
+                *outFlags |= cur->flags;
+                r = sceIoIoctl(fd, 0x02125008, 0, 0, &ioctlOut, 4);
+                if (r == 0) {
+                    *outFlags |= (ioctlOut == 0);
+                }
+            } else {
+                ret = 0x9621;
+            }
+        }
+        sceIoClose(fd);
+        if (r != 0) {
+            ret = 0x960A;
+        }
+    } else {
+        ret = 0x960A;
+    }
+    return ret;
+}
 #endif

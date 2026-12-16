@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
+/* cst[100]: unmerged */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
@@ -107,9 +109,72 @@ s32 func_000E4F0C(struct Unk_func_000E4F0C_0 *arg0, struct Unk_func_000E4F0C_1 *
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_0E44A0", func_0008B430);
+struct PhListView {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
+    virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC();
+    virtual void vC0(); virtual void vC4(); virtual void vC8(); virtual void vCC();
+    virtual void vD0(s32, s32);
+    u8 pad4[0x32C];
+    u8 unk330;
+    u8 unk331;
+    u8 pad332[0xA];
+    s32 numVisible;
+    s32 pad340;
+    s32 firstVis;
+    s32 lastVis;
+    s32 pad34C;
+    s32 pad350;
+    float scrollPos;
+    u8 pad358[0x58];
+    u8 prim0[0xC0];
+    u8 prim1[0xC0];
+    u8 prim2[0xC0];
+    u8 prim3[0xC0];
+    u8 pad6B0[8];
+    PafArray<PhListGroup> groups;
+};
 
-INCLUDE_ASM("nonmatchings/paf_0E44A0", func_0008B5B0);
+extern "C" void func_0008B430(PhListView *self, paf::PhEvent *ev) {
+    ((s32 (*)(void *, s32, float)) func_00069280)(self->prim0, 0x14, 0.0f);
+    ((s32 (*)(void *, s32, float)) func_00069280)(self->prim1, 0x14, 0.0f);
+    ((s32 (*)(void *, s32, float)) func_00069280)(self->prim2, 0x14, 0.0f);
+    ((s32 (*)(void *, s32, float)) func_00069280)(self->prim3, 0x14, 0.0f);
+    if (self->unk330 != 0 && self->unk331 == 0) {
+        for (u32 i = 0; i < self->groups.size(); i++) {
+            for (u32 j = 0; j < self->groups[i].items.size(); j++) {
+                paf::PhWidget *w = (paf::PhWidget *) self->groups[i].items[j];
+                w->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.8f));
+            }
+        }
+    }
+    ((paf::PhHandler *) self)->paf::PhHandler::HandleFocusOutEvent(ev);
+}
+
+extern "C" void func_0008B5B0(PhListView *self, paf::PhEvent *ev, bool flag) {
+    ((s32 (*)(void *, s32, float)) func_00069280)(self->prim0, 0x14, 1.0f);
+    ((s32 (*)(void *, s32, float)) func_00069280)(self->prim1, 0x14, 1.0f);
+    ((s32 (*)(void *, s32, float)) func_00069280)(self->prim2, 0x14, 1.0f);
+    ((s32 (*)(void *, s32, float)) func_00069280)(self->prim3, 0x14, 1.0f);
+    if (self->unk330 != 0) {
+        for (u32 i = 0; i < self->groups.size(); i++) {
+            for (u32 j = 0; j < self->groups[i].items.size(); j++) {
+                paf::PhWidget *w = (paf::PhWidget *) self->groups[i].items[j];
+                w->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            }
+        }
+    }
+    ((paf::PhWidget *) self)->paf::PhWidget::SetFocus(ev, flag);
+}
 
 extern "C" void func_000E50D4(char *t, s32 ***c);
 
@@ -121,7 +186,46 @@ extern "C" void func_000E50D4(char *t, s32 ***c) {
     ((paf::PhWidget *)t)->RemoveChild((paf::PhWidget *)c);
 }
 
-INCLUDE_ASM("nonmatchings/paf_0E44A0", func_0008B784);
+extern "C" void func_0008D95C(void *, s32, s32);
+extern "C" void func_000E8348(void *, s32, float);
+extern "C" void func_0008B784(PhListView *self) {
+    float pos = self->scrollPos;
+    s32 first = (s32) pos;
+    float frac = pos - (float) first;
+    s32 oldFirst = self->firstVis;
+    s32 oldLast = self->lastVis;
+    s32 n = first + self->numVisible;
+    s32 last = n - 1;
+    if (frac > 0.0f) {
+        last = n;
+    } else if (frac < 0.0f) {
+        first--;
+        frac += 1.0f;
+    }
+    self->firstVis = first;
+    self->lastVis = last;
+    if (oldFirst < first) {
+        func_0008D95C(self, oldFirst, (oldLast < first) ? oldLast : (first - 1));
+        func_000E8348(self, oldFirst, 1.0f);
+        func_000E8348(self, oldLast, 1.0f);
+    } else if (last < oldLast) {
+        func_0008D95C(self, (last < oldFirst) ? oldFirst : (last + 1), oldLast);
+        func_000E8348(self, oldFirst, 1.0f);
+        func_000E8348(self, oldLast, 1.0f);
+    }
+    if (first < oldFirst) {
+        s32 end = (last < oldFirst) ? last : (oldFirst - 1);
+        self->vD0(first, end);
+    } else if (oldLast < last) {
+        s32 start = (oldLast < first) ? first : (oldLast + 1);
+        self->vD0(start, last);
+    }
+    if (frac > 0.0f) {
+        func_000E8348(self, first, 1.0f - frac);
+        func_000E8348(self, last, frac);
+    }
+    ((paf::PhWidget *) self)->paf::PhWidget::UpdateState();
+}
 
 INCLUDE_ASM("nonmatchings/paf_0E44A0", func_000E5390);
 

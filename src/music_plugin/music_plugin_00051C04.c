@@ -1,4 +1,4 @@
-/* cflags[100]: -O2 */
+/* cflags[100]: -O2 -fno-merge-constants */
 /* cflags: -O2 -fno-reorder-blocks */
 /* lang: c++ */
 #include "common.h"
@@ -23,17 +23,35 @@ s32 func_00051C0C(void *arg0) {
     return var_v1;
 }
 
-struct Obj51C58 {
+struct AudioBufVObj {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual s32 v3();
+};
+struct AudioBufCb {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2(s32);
+};
+struct AudioBufElem {
+    s32 f00, f04, f08;
+    float ts;
+    u8 pad10[0x18];
+};
+struct AudioBufQueue {
     s32 f00, f04, f08, f0C;
     u8 *f10;
     volatile s32 f14, f18;
-    s32 f1C, f20, f24;
-    volatile s32 f28;
+    AudioBufVObj *f1C;
+    AudioBufVObj *f20;
+    AudioBufCb *f24;
+    s32 f28;
     volatile s32 lock2C;
 };
-extern "C" void func_00051C58(Obj51C58 *self) {
+extern "C" void func_00051C58(AudioBufQueue *self) {
     func_0002DC5C(&self->lock2C);
-    self->f28 = -1;
+    *(volatile s32 *) &self->f28 = -1;
     self->f18 = 0;
     self->f14 = -1;
     func_0002DC98((s32) &self->lock2C);
@@ -51,23 +69,7 @@ s32 func_00051CC4(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x28);
 }
 
-struct VObj51C04 {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual s32 v3();
-};
-struct Obj51C04 {
-    s32 f00, f04, f08, f0C;
-    u8 *f10;
-    volatile s32 f14, f18;
-    VObj51C04 *f1C;
-    VObj51C04 *f20;
-    s32 f24, f28;
-    volatile s32 lock2C;
-};
-
-extern "C" s32 func_00051CCC(Obj51C04 *self, void **out) {
+extern "C" s32 func_00051CCC(AudioBufQueue *self, void **out) {
     if (self->f0C == 0 || self->f10 == 0) {
         return 4;
     }
@@ -92,9 +94,65 @@ extern "C" s32 func_00051CCC(Obj51C04 *self, void **out) {
     goto fail;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00051DC4);
+extern "C" s32 func_00051DC4(AudioBufQueue *self, AudioBufElem *ptr) {
+    if (ptr == 0) {
+        return 0xF1;
+    }
+    if (self->f0C == 0 || self->f10 == 0) {
+        return 4;
+    }
+    if (self->f1C == 0 || self->f20 == 0) {
+        return -1;
+    }
+    if (self->f18 >= self->f08) {
+        return -1;
+    }
+    u32 diff = (u32) ((u8 *) ptr - self->f10);
+    if (diff % 0x28 != 0) {
+        return 0xF1;
+    }
+    s32 idx = ptr - (AudioBufElem *) self->f10;
+    if (idx >= self->f08) {
+        return 0xF1;
+    }
+    func_0002DC5C(&self->lock2C);
+    if (idx != self->f18) {
+        func_0002DC98((s32) &self->lock2C);
+        return 0x44;
+    }
+    if (self->f08 == idx + 1) {
+        if (self->f14 == 0) {
+            self->f18 = -1;
+        } else {
+            self->f18 = 0;
+            if (self->f14 < 0) {
+                self->f14 = idx;
+            }
+        }
+    } else if (self->f14 == idx + 1) {
+        self->f18 = -1;
+    } else {
+        self->f18 = self->f18 + 1;
+        if (self->f14 < 0) {
+            self->f14 = idx;
+        }
+    }
+    func_0002DC98((s32) &self->lock2C);
+    self->f20->v2();
+    if (self->f24 != 0) {
+        if (self->f28 < 0) {
+            self->f24->v2((s32) ptr->ts);
+        } else if ((float) (self->f28 / 1000) != ptr->ts / 1000.0f) {
+            self->f24->v2((s32) ptr->ts);
+        }
+    }
+    self->f28 = (s32) ptr->ts;
+    return 0;
+}
 
-extern "C" s32 func_00051FE4(Obj51C04 *self, void **out) {
+extern const u32 D_00060CE0[2] = { 0, 0 };
+
+extern "C" s32 func_00051FE4(AudioBufQueue *self, void **out) {
     if (self->f0C == 0 || self->f10 == 0) {
         return 4;
     }
@@ -118,10 +176,7 @@ extern "C" s32 func_00051FE4(Obj51C04 *self, void **out) {
     return -1;
 }
 
-struct Elem520D8 {
-    u8 data[0x28];
-};
-extern "C" s32 func_000520D8(Obj51C04 *self, Elem520D8 *ptr) {
+extern "C" s32 func_000520D8(AudioBufQueue *self, AudioBufElem *ptr) {
     if (self->f0C == 0 || self->f10 == 0) {
         return 4;
     }
@@ -135,7 +190,7 @@ extern "C" s32 func_000520D8(Obj51C04 *self, Elem520D8 *ptr) {
     if (diff % 0x28 != 0) {
         return 0xF1;
     }
-    s32 idx = ptr - (Elem520D8 *) self->f10;
+    s32 idx = ptr - (AudioBufElem *) self->f10;
     if (idx >= self->f08) {
         return 0xF1;
     }

@@ -2937,7 +2937,7 @@ typedef void (*func_ptr)(void);
 
 typedef struct MusicListNode { struct MusicListNode *next; struct MusicListNode *prev; s32 value; } MusicListNode;
 typedef struct { u16 a; s16 b; } MusicU16Pair;
-typedef struct { s32 unk0; s32 unk4; } MusicPair_000620A8;
+typedef struct { s32 unk0; u8 unk4; u8 pad5[3]; } MusicPair_000620A8;
 typedef struct { MusicListNode *head; s32 size; } MusicList;
 #ifdef __cplusplus
 /* list iterator: a class with a user copy ctor, so it is returned through a hidden pointer */
@@ -6951,6 +6951,14 @@ s32 vshMSAudioGetICVInfo(...);
 #endif
 
 #if FW_VERSION == 100 && defined(__cplusplus)
+struct SceIoStat {
+    s32 mode;
+    s32 attr;
+    long long size;
+    u8 rest[0x50];
+};
+extern "C" s32 sceIoChstat(const char *, SceIoStat *, s32);
+
 struct Seek28A78 {
     s32 unk0;
     s32 pad4;

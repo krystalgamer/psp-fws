@@ -7,18 +7,10 @@
 extern "C" s32 func_00023778(s32, s8 *);
 extern "C" s32 func_000248FC(s32);
 
-struct S27Stat {
-    s32 mode;
-    s32 attr;
-    long long size;
-    u8 rest[0x50];
-};
-extern "C" s32 sceIoChstat(const char *, S27Stat *, s32);
-
 extern "C" s32 func_0002476C(void);
 
 extern "C" s32 func_00023B40(s32 *arg0, s32 arg1, const char *arg2) {
-    S27Stat st;
+    SceIoStat st;
     s32 r;
     s32 fd;
     *arg0 = 0;
