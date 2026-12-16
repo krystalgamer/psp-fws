@@ -226,16 +226,28 @@ public:
 
 #ifdef __cplusplus
 extern char PRX_ZERO;
+#if FW_VERSION == 100
+extern u16 PRX_ZERO_W;
+struct VAllocW {
+    VAllocW() {}
+    ~VAllocW() {}
+};
+#define STR_W_EMPTY (&PRX_ZERO_W)
+#define STR_W_ALLOC VAllocW
+#else
+#define STR_W_EMPTY ((u16 *) &PRX_ZERO)
+#define STR_W_ALLOC VAlloc
+#endif
 /* a wide (16-bit) string (empty = the PRX_ZERO sentinel), real name unknown */
 class Str_0000F020 {
 public:
     u16 *buf;
     s32 len;
-    Str_0000F020(const VAlloc &a = VAlloc()) : buf((u16 *) &PRX_ZERO), len(0) {}
-    Str_0000F020(const Str_0000F020 &o) : buf((u16 *) &PRX_ZERO), len(0) {
+    Str_0000F020(const STR_W_ALLOC &a = STR_W_ALLOC()) : buf(STR_W_EMPTY), len(0) {}
+    Str_0000F020(const Str_0000F020 &o) : buf(STR_W_EMPTY), len(0) {
         *this = o;
     }
-    Str_0000F020(const u16 *s, const VAlloc &a = VAlloc()) : buf((u16 *) &PRX_ZERO), len(0) {
+    Str_0000F020(const u16 *s, const STR_W_ALLOC &a = STR_W_ALLOC()) : buf(STR_W_EMPTY), len(0) {
 #if FW_VERSION == 100
         *this = s;
 #else
@@ -1095,6 +1107,7 @@ extern "C++" {
 namespace vsh {
     int DeallocateCccBuffer();
     void SetDateTimeDisplayType(int, int);
+    void FormatFileSizeString(wchar_t *buf, int len, unsigned int size);
 }
 }
 namespace paf {
@@ -1119,6 +1132,7 @@ public:
     void HideLabel(int, float, float);
     void IconMove(const vec4 &, float, float, bool);
     void UpdateItems(int);
+    void DeleteItem(int, int, float);
     void InsertItem(int, int);
     static const char *WidgetType();
     void AnimIconStop(int, int);
@@ -1137,6 +1151,7 @@ public:
 };
 class PhXmList {
 public:
+    void BlinkStart(float);
     void BlinkEnd(float);
 };
 }
@@ -2195,7 +2210,11 @@ extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-b
 extern M2C_UNK func_0000155C;
 extern M2C_UNK func_0000436C;
 extern s32 func_00007E94;
+#if FW_VERSION == 100
+void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *);
+#else
 extern M2C_UNK func_0000FC30;
+#endif
 extern M2C_UNK func_00014A8C;
 extern M2C_UNK func_0001FC94;
 
@@ -2460,7 +2479,11 @@ s32 func_00009CD8(void);
 void func_00009D4C(void);
 void func_00009D54(s32 arg0);
 void func_00009D74(void);
+#if FW_VERSION == 100
+void func_0000A0A8(s32);
+#else
 s32 func_0000A0A8(s32);
+#endif
 s32 func_0000A620(Unk_D_0003089C *m, s32 mode);
 void func_0000A658(s32 arg0, M2C_UNK arg1);
 #ifdef __cplusplus
@@ -2498,7 +2521,11 @@ void func_0000BA58(void);
 struct Unk_ret_func_0000BA80 *func_0000BA80(M2C_UNK);
 s32 func_0000BB08(void *arg0);
 void func_0000BCA8(Unk_D_0003089C *m);
+#if FW_VERSION == 100
+void func_0000C128(Unk_D_0003089C *, s32, s32, void *);
+#else
 M2C_UNK func_0000C128(Unk_D_0003089C *, s32, s32, M2C_UNK);
+#endif
 void func_0000C184(struct Unk_func_0000C184_0 *arg0);
 void func_0000C4DC(Unk_D_0003089C *m);
 void func_0000C600(s32 arg0);

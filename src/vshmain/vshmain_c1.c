@@ -42,7 +42,40 @@ void func_0000ECA4(s32 arg0) {
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_0000FC30), (void*) (0));
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00005D88);
+extern "C" void func_00009630(void *, void *, paf::PhXmBar *);
+extern "C" void func_00009D58(Unk_D_0003089C *);
+inline paf::PhEvent::~PhEvent() {}
+struct UnkB8_5D88 {
+    u8 pad0[0x58];
+    s32 (*unk58)(void);
+    s32 (*unk5C)(void);
+};
+struct PhWidget_5D88 {
+    virtual s32 IsType(const char *);
+};
+struct Mgr5D88 {
+    u8 pad[0x128];
+    Mgr5D88(paf::PhXmBar *b) { func_00009630(this, D_0001A9C0, b); }
+};
+static inline paf::PhXmBar *CastXmBar(paf::PhWidget *w) {
+    return (w != 0 && ((PhWidget_5D88 *)w)->IsType(paf::PhXmBar::WidgetType())) ? (paf::PhXmBar *)w : 0;
+}
+extern "C" void func_00005D88(paf::PhWidget *w) {
+    D_0003089C = (Unk_D_0003089C *)new Mgr5D88(CastXmBar(w));
+    func_00009D58(D_0003089C);
+    if (D_0003089C->unkB8 != 0) {
+        paf::PhEvent ev;
+        *(u32 *)((u8 *)&ev + 4) = (*(u32 *)((u8 *)&ev + 4) & 0xFFFF0000) | 0x400;
+        ev.unkC = ((UnkB8_5D88 *)D_0003089C->unkB8)->unk58();
+        ev.unk10 = 0;
+        func_0000775C(&ev);
+        *(u32 *)((u8 *)&ev + 4) = (*(u32 *)((u8 *)&ev + 4) & 0xFFFF0000) | 0x401;
+        ev.unkC = ((UnkB8_5D88 *)D_0003089C->unkB8)->unk5C();
+        ev.unk10 = 0;
+        func_0000775C(&ev);
+    }
+    w->SetInterval(0x76, 0.16f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00005ED8, 0);
+}
 
 void func_00005ED8(s32 arg0) {
     if (M2C_FIELD(D_0003089C, s32 *, 0xC) == 0) {
@@ -63,7 +96,55 @@ void func_0000FBA8(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000FC30);
+struct XmBarFC30 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual void v44(); virtual void v45();
+    virtual s32 vfuncB8(s32, s32);
+};
+static inline bool VmPlaying_fc30(VmMainContent *c) {
+    if (c->micon != NULL) {
+        return c->micon->IsPlaying(0);
+    }
+    return false;
+}
+extern "C" void func_0000CA04(Unk_D_0003089C *);
+extern "C" void func_0000840C(s32);
+extern "C" void func_00007AE4(paf::PhWidget *, paf::PhTimer *, s32, void *);
+extern "C" void func_0000B560(Unk_D_0003089C *);
+extern "C" void func_0000BCA8(Unk_D_0003089C *);
+void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *) {
+    *(bool *)&D_0003089C->unk54 = true;
+    ((XmBarFC30 *)D_0003089C->xmbar)->vfuncB8(0, 0);
+    func_0000CA04(D_0003089C);
+    if (D_0003089C->unk55 != 0) {
+        func_0000840C(0xA);
+        func_0000840C(0);
+    }
+    if ((D_0003089C->unk4C == 0xC) | (D_0003089C->unk4C == 3)) {
+        func_00007F34(2);
+    }
+    if (func_00015B4C(D_0003089C) != 0) {
+        if (!VmPlaying_fc30(D_0003089C->unk70)) {
+            D_0003089C->xmbar->SetTimeout(0x6F, 1000.0f, func_00007AE4, 0);
+        }
+    }
+    if (*(u8 *)&D_0003089C->disc == 1) {
+        func_0000B560(D_0003089C);
+    }
+    if (*(u8 *)&D_0003089C->unk74 == 1) {
+        func_0000BCA8(D_0003089C);
+    }
+}
 
 void func_000060CC(s32 arg0, void *arg1) {
     func_0000C128(D_0003089C, M2C_FIELD(arg1, s32 *, 0xC), M2C_FIELD(arg1, s32 *, 0x10), 0);
@@ -608,7 +689,55 @@ void func_0000775C(paf::PhEvent *ev) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00007880);
+extern "C" s32 func_0000DDE0(Unk_D_0003089C *, s32, s32);
+extern "C" s32 func_0000DFEC(Unk_D_0003089C *, s32);
+extern "C" s32 func_00007880(s32 arg0, s32 job) {
+    if (Job_isCanceled(job)) {
+        return 0;
+    }
+    s32 rem = 0x7D000;
+    func_0000DCC0(D_0003089C);
+    if (!func_0000C9CC(D_0003089C, 4)) {
+        if (func_0000DDE0(D_0003089C, 4, rem)) {
+            func_0000DFEC(D_0003089C, 4);
+        }
+    }
+    if (Job_isCanceled(job)) {
+        return 0;
+    }
+    rem -= func_0000E204(D_0003089C, 4);
+    if (!func_0000C9CC(D_0003089C, 5)) {
+        if (func_0000DDE0(D_0003089C, 5, rem)) {
+            func_0000DFEC(D_0003089C, 5);
+        }
+    }
+    if (Job_isCanceled(job)) {
+        return 0;
+    }
+    if (!func_0000C9CC(D_0003089C, 2)) {
+        if (func_0000DDE0(D_0003089C, 2, 0xFA000)) {
+            func_0000DFEC(D_0003089C, 2);
+        }
+    }
+    if (Job_isCanceled(job)) {
+        return 0;
+    }
+    if (!func_0000C9CC(D_0003089C, 1)) {
+        if (func_0000DDE0(D_0003089C, 1, 0xFA000)) {
+            func_0000DFEC(D_0003089C, 1);
+        }
+    }
+    if (Job_isCanceled(job)) {
+        return 0;
+    }
+    if (!func_0000C9CC(D_0003089C, 0)) {
+        if (func_0000DDE0(D_0003089C, 0, 0xFA000)) {
+            func_0000DFEC(D_0003089C, 0);
+        }
+    }
+    Job_isCanceled(job);
+    return 0;
+}
 
 // symbol: func_00007A58
 static inline bool VmPlaying(VmMainContent *c) {

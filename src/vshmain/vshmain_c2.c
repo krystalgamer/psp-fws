@@ -94,7 +94,76 @@ extern "C" void func_00009D58(Unk_D_0003089C *m) {
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009D58);
 #endif
 
+#if FW_VERSION == 100
+struct XmBarA0A8 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual void v44(); virtual void v45();
+    virtual void vfuncB8(s32, s32);
+};
+struct MgrA0A8 {
+    u8 pad0[0x60];
+    paf::PhXmBar *xmbar;
+    u8 pad64[0x2C];
+    u32 unk90;
+    u8 pad94[0x30];
+    u8 unkC4;
+    u8 padC5[3];
+    s32 unkC8;
+    s32 unkCC;
+};
+void func_0000A0A8(s32 m__) {
+    Unk_D_0003089C *m_ = (Unk_D_0003089C *)m__;
+    MgrA0A8 *m = (MgrA0A8 *)m_;
+    s32 col;
+    s32 item;
+    if (m->unkC4 != 0) {
+        col = m->unkC8;
+        item = func_00016208(m_, m->unkCC, col);
+        if (item == -0x3F2) {
+            item = func_0000A620(m_, 0xB);
+            col = 4;
+        }
+    } else if (m->unk90 & 0x100) {
+        item = func_0000A620(m_, 8);
+        col = 4;
+    } else if (m->unk90 & 0x400) {
+        item = func_0000A620(m_, 4);
+        col = 3;
+    } else if (m->unk90 & 0x200) {
+        item = func_0000A620(m_, 1);
+        col = 2;
+    } else {
+        item = func_0000A620(m_, 0xB);
+        col = 4;
+    }
+    m->xmbar->Redraw(col, item);
+    ((XmBarA0A8 *)m->xmbar)->vfuncB8(0, 0);
+    if (m->unkC4 != 0) {
+        if (func_00015B4C(m_) != 0) {
+            m->xmbar->SetTimeout(0x6F, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00007AE4, 0);
+        }
+    } else if (m->unk90 & 0x400) {
+    } else if (m->unk90 & 0x200) {
+    } else {
+        if (func_00015B4C(m_) != 0) {
+            m->xmbar->SetTimeout(0x6F, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00007AE4, 0);
+        }
+    }
+    m->unkC4 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A0A8);
+#endif
 
 #if FW_VERSION == 100
 struct XmBar15950 {
@@ -272,31 +341,9 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A848);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A864);
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018398);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A91C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A930);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A950);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A960);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A970);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A980);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A990);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018430);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018444);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018458);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018484);
+#endif
 
 #if FW_VERSION == 100
 struct XmCol16208 { u8 pad[0x330]; s32 count; };
@@ -488,13 +535,13 @@ void func_0000B47C(Unk_D_0003089C *m) {
 
 #if FW_VERSION == 100
 struct PhEv2 { void *vptr; u8 pad[0x1C]; };
-extern "C" void func_0000BEB0(void);
+extern "C" void func_0000BEB0(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *);
 void evinit(PhEv2 *) __asm__("_ZN3paf7PhEventC1Ev");
 namespace paf { class PhXmBar2 : public PhXmBar { public: void IconSize(int, int, const vec4 &, float, float) __asm__("_ZN3paf7PhXmBar8IconSizeEiiRK4vec4ff"); }; }
 extern "C" s32 func_0000D60C(void);
 void gFE40(paf::PhWidget *, PhEv2 *, s32) __asm__("func_0000FE40");
 void gEA7C(paf::PhWidget *, PhEv2 *, s32) __asm__("func_0001EA7C");
-extern "C" void func_0000B860(void);
+extern "C" void func_0000B860(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *);
 struct CInfo { void DeleteMotion(float, float) __asm__("_ZN3vsh11ContentInfo12DeleteMotionEff"); };
 void func_0000B560(Unk_D_0003089C *m) {
     paf::PhWidget *w;
@@ -605,11 +652,156 @@ void func_0000BCA8(Unk_D_0003089C *m) {
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000BCA8);
 #endif
 
+#if FW_VERSION == 100
+typedef VListIter (*VListEraseFn)(VList *, VListIter);
+struct SubBC_BEB0 {
+    u8 pad[0x2C];
+    void (*fn2C)(s32);
+};
+struct MgrBEB0 {
+    u8 pad0[0x54];
+    u8 unk54;
+    u8 pad55[0xB];
+    paf::PhXmBar *xmbar;
+    u8 pad64[0x58];
+    SubBC_BEB0 *unkBC;
+    u8 padC0[0x14];
+    VList lists[5];
+};
+extern "C" void func_0000BEB0(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *m_) {
+    MgrBEB0 *m = (MgrBEB0 *)m_;
+    VListIter it(0);
+    m->xmbar->DeleteItem(1, func_00016208(m_, 0xA, 1), 0.0f);
+    it = m->lists[1].begin();
+    while (it != m->lists[1].end()) {
+        if (*(s32 *)(*it) == 0xA) {
+            ((VListEraseFn)func_0000F22C)(&m->lists[1], it);
+            break;
+        }
+        it++;
+    }
+    m->xmbar->DeleteItem(2, func_00016208(m_, 0xC, 2), 0.0f);
+    it = m->lists[2].begin();
+    while (it != m->lists[2].end()) {
+        if (*(s32 *)(*it) == 0xC) {
+            ((VListEraseFn)func_0000F22C)(&m->lists[2], it);
+            break;
+        }
+        it++;
+    }
+    m->xmbar->DeleteItem(3, func_00016208(m_, 0xF, 3), 0.0f);
+    it = m->lists[3].begin();
+    while (it != m->lists[3].end()) {
+        if (*(s32 *)(*it) == 0xF) {
+            ((VListEraseFn)func_0000F22C)(&m->lists[3], it);
+            break;
+        }
+        it++;
+    }
+    m->xmbar->DeleteItem(4, func_00016208(m_, 0x13, 4), 0.0f);
+    it = m->lists[4].begin();
+    while (it != m->lists[4].end()) {
+        if (*(s32 *)(*it) == 0x13) {
+            ((VListEraseFn)func_0000F22C)(&m->lists[4], it);
+            break;
+        }
+        it++;
+    }
+    if (m->unk54 != 0) {
+        (*(paf::PhXmList **)((u8 *)m->xmbar->columns + (m->xmbar->curList << 2)))->BlinkStart(80.0f);
+    }
+    m->unkBC->fn2C(0);
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000BEB0);
+#endif
 
+#if FW_VERSION == 100
+struct BarItemC128 {
+    s32 type;
+    u8 pad4[0x14];
+    u8 unk18;
+    u8 pad19;
+    char tex1A[0x18];
+    char tex32[0x18];
+    char tex4A[0x18];
+    char label62[0x18];
+};
+struct XmBarC128 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26();
+    virtual s32 vfunc6C(s32, s32);
+};
+extern char D_0002A688[];
+extern char D_0002A694[];
+void func_0000C128(Unk_D_0003089C *m, s32 col, s32 idx, void *item_) {
+    if (m->xmbar == 0) return;
+    if (col > m->xmbar->numColumns) return;
+    if (idx > ((XmBar16208 *)m->xmbar)->GetItemCount(col)) return;
+    if (m->view == 0) return;
+    BarItemC128 *item = (BarItemC128 *)item_;
+    if (item_ == 0) {
+        VListIter it = (*(VList *)((char *)m->lists + ((col * 3) << 2))).begin();
+        advance_it(it, idx);
+        item = (BarItemC128 *)(*it);
+    }
+    if (item->unk18 != 0) {
+        ((XmBarC128 *)m->xmbar)->vfunc6C((col << 24) | (idx << 16) | 0x30, 2);
+        m->xmbar->SetTexture(m->unk5C->GetTexture(D_0002A688), (col << 24) | (idx << 16) | 0xA);
+        m->xmbar->SetTexture(m->unk5C->GetTexture(D_0002A694), (col << 24) | (idx << 16) | 0xB);
+    } else {
+        ((XmBarC128 *)m->xmbar)->vfunc6C((col << 24) | (idx << 16) | 0x30, 1);
+    }
+    m->xmbar->SetTexture(m->view->GetTexture(item->tex1A), (col << 24) | (idx << 16));
+    m->xmbar->SetTexture(m->view->GetTexture(item->tex32), (col << 24) | (idx << 16) | 0xE);
+    m->xmbar->SetTexture(m->view->GetTexture(item->tex4A), (col << 24) | (idx << 16) | 0x7);
+    if (item->type == 0x14) {
+        Str_0000F020 s(*(const u16 **)((u8 *)m + 0xA8));
+        m->xmbar->vfuncB0(&s, (col << 24) | (idx << 16) | 0x4);
+    } else {
+        Str_0000F020 s(scePaf_BB3CBD19(m->view, item->label62, -1));
+        m->xmbar->vfuncB0(&s, (col << 24) | (idx << 16) | 0x4);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000C128);
+#endif
 
+#if FW_VERSION == 100
+extern const char D_0002A6A4[];
+extern const u16 D_0002A6B8[];
+void func_0000C4DC(Unk_D_0003089C *m) {
+    if (!m->unk11E) return;
+    u16 sizeStr[8];
+    vsh::FormatFileSizeString((wchar_t *)sizeStr, 8, func_0000D914(m));
+    Str_0000F020 s(scePaf_BB3CBD19(m->view, D_0002A6A4, -1));
+    s.Append(D_0002A6B8, sce_paf_private_wcslen((s32)D_0002A6B8));
+    s.Append(sizeStr, sce_paf_private_wcslen((s32)sizeStr));
+    {
+        Str_0000F020 t(s.buf);
+        m->xmbar->vfuncB0(&t, (func_0000A620(m, 0) << 16) | 0x1000005);
+    }
+    {
+        Str_0000F020 t(s.buf);
+        m->xmbar->vfuncB0(&t, (func_0000A620(m, 2) << 16) | 0x2000005);
+    }
+    {
+        Str_0000F020 t(s.buf);
+        m->xmbar->vfuncB0(&t, (func_0000A620(m, 5) << 16) | 0x3000005);
+    }
+    {
+        Str_0000F020 t(s.buf);
+        m->xmbar->vfuncB0(&t, (func_0000A620(m, 9) << 16) | 0x4000005);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000C4DC);
+#endif
 
 s32 func_0000C6F8(Unk_D_0003089C *m, s32 kind, s32 arg) {
     s32 n = m->disc.unk18 < m->disc.unk14 ? m->disc.unk18 : m->disc.unk14;
@@ -642,7 +834,93 @@ s32 func_0000C6F8(Unk_D_0003089C *m, s32 kind, s32 arg) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern const char D_0002A6F0[];
+extern const char D_0002A718[];
+extern const char D_0002A728[];
+extern const char D_000182A8[];
+extern const char D_0002A738[];
+extern const char D_000182EC[];
+extern const char D_0002A754[];
+extern const char D_0002A77C[];
+extern const char D_0002A848[];
+extern const char D_0002A864[];
+extern "C" void sceVshCommonGui_1A6F3382(void *, const Str_0000F020 &, s32, void *, s32, s32, void *);
+namespace vsh {
+    int ShowButtonNavigation_Back(bool);
+}
+struct SubBC_C7D8 {
+    u8 pad0[0x18];
+    void (*fn18)(s32);
+};
+struct MgrC7D8 {
+    u8 pad0[0x54];
+    u8 unk54;
+    u8 unk55;
+    u8 unk56;
+    u8 unk57;
+    u8 pad58[4];
+    paf::View *view;
+    paf::PhXmBar *xmbar;
+    u8 pad64[0x58];
+    SubBC_C7D8 *unkBC;
+    u8 padC0[0x10];
+    paf::View *unkD0;
+};
+extern "C" void func_0000C7D8(void *m_, s32 err, s32) {
+    MgrC7D8 *m = (MgrC7D8 *)m_;
+    if (m->unk57 != 0 || m->unk54 == 0) {
+        return;
+    }
+    m->unk57 = 1;
+    if (m->unk55 != 0) {
+        m->unkBC->fn18(0xC);
+    }
+    Str_00003E3C name;
+    name = D_0002A5D4;
+    switch (err) {
+    case 0: name = D_0002A6F0; break;
+    case 1: name = D_0002A728; break;
+    case 2: name = D_000182A8; break;
+    case 3: name = D_0002A738; break;
+    case 4: case 8: name = D_0002A848; break;
+    case 5: name = D_000182EC; break;
+    case 6: name = D_0002A754; break;
+    case 7: name = D_0002A77C; break;
+    case 9: name = D_0002A864; break;
+    }
+    void *w = *(void **)((u8 *)m->xmbar + 0x1D0);
+    sceVshCommonGui_1A6F3382(w, Str_0000F020(scePaf_BB3CBD19(m->unkD0, name.buf, -1)), 2, (void *)func_0000C99C, 0, 0, m_);
+    vsh::SetButtonNavigationString_Back((const wchar_t *)scePaf_BB3CBD19(m->view, D_0002A718, -1));
+    vsh::ShowButtonNavigation_Back(true);
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000C7D8);
+#endif
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A91C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A930);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A950);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A960);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A970);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A980);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A990);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018430);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018444);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018458);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018484);
 
 // symbol: func_0000C99C
 
@@ -815,7 +1093,9 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAEC);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AB04);
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000185BC);
+#endif
 
 s32 func_0000D738(struct Unk_D_0003089C *m) {
     if (m->unk54 == 0 || m->unk55 == 0 || m->resume.valid != 0) {
@@ -999,7 +1279,69 @@ void func_0000DD94(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DDE0);
 
+#if FW_VERSION == 100
+extern char D_0002AAD4[];
+extern char D_0002AAEC[];
+extern char D_0002AB04[];
+struct UnkC0_DFEC {
+    u8 pad0[0x10];
+    u8 loaded[8];
+    paf::SurfaceRCPtr<paf::Surface> surf18;
+    paf::SurfaceRCPtr<paf::Surface> surf1C;
+    paf::SurfaceRCPtr<paf::Surface> surf20;
+    paf::MiconRCPtr<Mp_000094E4> mp24;
+    paf::MiconRCPtr<Mp_00009514> mp28;
+};
+struct MgrDFEC {
+    u8 pad0[0x5C];
+    paf::View *view;
+    paf::PhXmBar *xmbar;
+    u8 pad64[0x5C];
+    UnkC0_DFEC *unkC0;
+};
+extern "C" s32 func_0000DFEC(Unk_D_0003089C *m_, s32 slot) {
+    MgrDFEC *m = (MgrDFEC *)m_;
+    switch (slot) {
+    case 0:
+        m->unkC0->surf18 = 0;
+        break;
+    case 1:
+        m->unkC0->surf1C = 0;
+        break;
+    case 2: {
+        paf::SurfaceRCPtr<paf::Surface> tex(0);
+        switch (m->xmbar->curList) {
+        case 2:
+            tex = m->view->GetTexture(D_0002AAD4);
+            break;
+        case 3:
+            tex = m->view->GetTexture(D_0002AB04);
+            break;
+        case 4:
+            tex = m->view->GetTexture(D_0002AAEC);
+            break;
+        default:
+            tex = 0;
+            break;
+        }
+        m->unkC0->surf20 = tex;
+        break;
+    }
+    case 4:
+        m->unkC0->mp24 = 0;
+        break;
+    case 5:
+        m->unkC0->mp28 = 0;
+        break;
+    default:
+        return -1;
+    }
+    m->unkC0->loaded[slot] = 1;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DFEC);
+#endif
 
 s32 func_0000E1AC(s32 arg0) {
     s32 temp_s0;
