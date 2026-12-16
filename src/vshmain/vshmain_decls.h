@@ -3023,7 +3023,21 @@ M2C_UNK scePaf_0CC722C1(s32, M2C_UNK);
 M2C_UNK scePaf_0D3A3A55(s32, M2C_UNK);
 s32 scePaf_6DD28F44(void);
 s32 scePaf_701BF220(s32);
+#if FW_VERSION == 100
+void scePaf_78219D10(SceUID (*load)(const char *path, s32 flags, SceKernelLMOption *opt));
+s32 vshKernelLoadExecVSHDisk(const char *path, VmLaunchParam *param);
+s32 vshKernelLoadExecVSHDiscUpdater(const char *path, VmLaunchParam *param);
+s32 vshKernelLoadExecVSHMs1(const char *path, VmLaunchParam *param);
+s32 vshKernelLoadExecVSHMs2(const char *path, VmLaunchParam *param);
+s32 vshKernelLoadExecVSHMs3(const char *path, VmLaunchParam *param);
+s32 vshKernelLoadExecBufferVSHUsbWlan(s32 size, void *buf, VmLaunchParam *param);
+s32 vshKernelExitVSHVSH(VmLaunchParam *param);
+s32 vshKernelLoadExecBufferVSHPlain(s32 size, void *buf, VmLaunchParam *param);
+s32 vshKernelLoadExec(const char *path, VmLaunchParam *param);
+void *sceVshCommonUtil_B55DCA45(void);
+#else
 s32 scePaf_78219D10(SceUID (*load)(const char *path, s32 flags, SceKernelLMOption *opt));
+#endif
 M2C_UNK scePaf_95E2FC53(s32, M2C_UNK);
 M2C_UNK scePaf_A80BB01F(s32);
 #ifdef __cplusplus

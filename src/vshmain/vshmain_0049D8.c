@@ -247,7 +247,60 @@ void vsh_7485813E(s32 arg0) {
     func_0000EBD8();
 }
 
+#if FW_VERSION == 100
+void func_00009D74(void) {
+    switch (D_0001A898) {
+    case 0:
+        return;
+    case 1:
+        vshKernelLoadExecVSHDisk(D_0001A8C0, &D_0001A89C);
+        break;
+    case 2:
+        vshKernelLoadExecVSHDiscUpdater(D_0001A8C0, &D_0001A89C);
+        break;
+    case 3:
+        vshKernelLoadExecVSHMs1(D_0001A8C0, &D_0001A89C);
+        break;
+    case 4:
+        vshKernelLoadExecVSHMs2(D_0001A8C0, &D_0001A89C);
+        break;
+    case 5:
+        vshKernelLoadExecVSHMs3(D_0001A8C0, &D_0001A89C);
+        break;
+    case 6:
+    case 7:
+        vshKernelLoadExecBufferVSHUsbWlan(D_0001A944, (void *)D_0001A940, &D_0001A89C);
+        break;
+    case 8:
+        vshKernelExitVSHVSH(&D_0001A89C);
+        break;
+    case 9:
+        vshKernelLoadExecBufferVSHPlain(D_0001A944, (void *)D_0001A940, &D_0001A89C);
+        break;
+    case 10:
+        vshKernelLoadExec(D_0001A8C0, &D_0001A89C);
+        break;
+    default:
+        return;
+    }
+    sce_paf_private_memset(&D_0001A89C, 0, 0x24);
+    D_0001A89C.size = 0x24;
+    D_0001A89C.unk4 = 0;
+    D_0001A89C.unk8 = 0;
+    D_0001A89C.unkC = 0;
+    D_0001A89C.unk10 = 0x400;
+    D_0001A89C.unk14 = sceVshCommonUtil_B55DCA45();
+    D_0001A89C.unk18 = 0;
+    D_0001A89C.unk1C = 0;
+    D_0001A89C.unk20 = 0;
+    vshKernelExitVSHVSH(&D_0001A89C);
+    if (D_0001A94C != 0) {
+        sce_paf_private_free((void *)D_0001A94C);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00009D74);
+#endif
 
 void vsh_FDEE4109(void) {
     sce_paf_private_strncpy(D_0001A8C0, "disc0:/PSP_GAME/SYSDIR/EBOOT.BIN", sizeof(D_0001A8C0));
@@ -749,7 +802,28 @@ PmPageArray::~PmPageArray() {
     }
 }
 
+#if FW_VERSION == 100
+void func_000053F0(void) {
+    func_0000B844();
+    D_0001A9A8 = func_000056B4();
+    func_0000557C();
+    paf::Framework::InitParam param;
+    param.unk0 = 1;
+    param.unk8 = 0x100000;
+    D_0001A98C = (s32)(new paf::Framework(param));
+    scePaf_78219D10((SceUID (*)(const char *, s32, SceKernelLMOption *))vshKernelLoadModuleVSH);
+    InputDevice_PspPad_SetDigitalHandler((void *)func_0000EB4C);
+    InputDevice_PspPad_SetAnalogHandler((void *)func_00005A04);
+    s32 sz1, sz2;
+    D_0001A9A0 = File_AllocLoad("flash0:/vsh/etc/jis2ucs.bin", 0, 0, &sz1, 0);
+    D_0001A9A4 = File_AllocLoad("flash0:/vsh/etc/ucs2jis.bin", 0, 0, &sz2, 0);
+    sceCccSetTable(D_0001A9A0, D_0001A9A4);
+    paf::DateTime dt = paf::DateTime::Now();
+    sce_paf_private_srand((dt.hour << 16) | (dt.minute << 8) | dt.second);
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000053F0);
+#endif
 
 void func_00005504(void) {
     s32 temp_s0;
