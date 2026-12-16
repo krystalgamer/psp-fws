@@ -2264,7 +2264,12 @@ void func_000014E0(paf::View *view);
 void func_00001544(s32 arg);
 void func_00001798(void);
 void func_000017C4(s32 mode);
+#if FW_VERSION == 100
+void func_0000166C(void);
+void func_00001870(u32 status);
+#else
 void func_00001870(void);
+#endif
 void func_00001AD4(void);
 void func_00001AF4(void);
 void func_00001B44(VMap *m);

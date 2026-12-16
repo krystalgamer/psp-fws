@@ -2057,7 +2057,51 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00001748);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain", func_00001870);
+void func_00001870(u32 status) {
+    sce_paf_private_printf("Bootup_UMDFirstDetect : 0x%x\n", status);
+    D_0001A868 = func_00014D78();
+    switch (D_0001A818) {
+    case 1:
+        sce_paf_private_printf("first boot\n");
+        if ((status & 0xF0) == 0x10) {
+            s32 ab = func_00024910();
+            if (ab != 0) {
+                sce_paf_private_printf("check disc\n");
+                if (ab == 2) {
+                    sce_paf_private_printf(D_00027854, D_00027848, 0x31F);
+                    func_00003B58(3);
+                }
+                func_0000166C();
+                break;
+            }
+        }
+        func_00000DE4(0x10);
+        break;
+    case 2:
+        sce_paf_private_printf("reset rtc\n");
+        func_00000DE4(0x20);
+        break;
+    default:
+        if (status & 2) {
+            sce_paf_private_printf("invalid disc\n");
+            func_00000DE4(8);
+        } else if (status & 4) {
+            sce_paf_private_printf("broken disc\n");
+            func_00000DE4(8);
+        } else if (status & 8) {
+            sce_paf_private_printf("region mismatch disc\n");
+            func_00000DE4(8);
+        } else if (status & 0x100) {
+            sce_paf_private_printf("valid game disc\n");
+            func_0000166C();
+        } else {
+            sce_paf_private_printf("not game disc\n");
+            func_00000DE4(8);
+        }
+        break;
+    }
+    sce_paf_private_printf(D_00027854, D_00027848, 0x35A);
+}
 #endif
 
 #if FW_VERSION >= 201
