@@ -264,7 +264,67 @@ s32 nandDmaReadPage(s32 mode, void *user, void *spare) {
     return ret;
 }
 
+#if FW_VERSION == 100
+s32 nandDmaWritePage(s32 mode, u32 ppn, void *user, u8 *spare) {
+    u32 *dst = (u32 *)0x9FF00000;
+    u32 *src = user;
+    s32 i;
+    u32 tmp[2];
+
+    NAND_CACHE_PAGE(0x18, dst);
+    i = 0;
+    if (src == NULL) {
+        s32 j;
+        for (j = 0; j < 0x80; j++) {
+            *dst++ = -1;
+        }
+    } else {
+        for (; i < 0x80; i++) {
+            *dst++ = *src++;
+        }
+    }
+    dst = (u32 *)0x9FF00000;
+    NAND_CACHE_PAGE(0x1B, dst);
+    if (mode & 0x10) {
+        if (mode & 1) {
+            NAND_DMA_ECC = (spare[2] << 16) | (spare[1] << 8) | spare[0];
+        } else {
+            NAND_DMA_ECC = -1;
+        }
+        *(volatile u32 *)0xBD101000 &= ~0x20000;
+    } else {
+        *(volatile u32 *)0xBD101000 |= 0x20000;
+    }
+    if (spare != NULL) {
+        if (mode & 1) {
+            spare += 4;
+        }
+        if (mode & 0x20) {
+            NAND_DMA_SPARE[0] = ((u32 *)spare)[0];
+            NAND_DMA_SPARE[1] = ((u32 *)spare)[1];
+            NAND_DMA_SPARE[2] = ((u32 *)spare)[2];
+        } else {
+            u32 ecc;
+            tmp[0] = ((u32 *)spare)[0];
+            tmp[1] = ((u32 *)spare)[1];
+            ecc = sceNandCalcEcc((u8 *)tmp) | 0xFFFFF000;
+            NAND_DMA_SPARE[0] = tmp[0];
+            NAND_DMA_SPARE[1] = tmp[1];
+            NAND_DMA_SPARE[2] = ecc;
+        }
+    } else {
+        NAND_DMA_SPARE[0] = -1;
+        NAND_DMA_SPARE[1] = -1;
+        NAND_DMA_SPARE[2] = -1;
+    }
+    *(volatile u32 *)0xBD101020 = ppn << 10;
+    NAND_INTR &= ~0x103;
+    *(volatile u32 *)0xBD101024 = 0x303;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/emc_sm_reset", nandDmaWritePage);
+#endif
 
 #if FW_VERSION == 100
 s32 nandWaitReady(void) {
