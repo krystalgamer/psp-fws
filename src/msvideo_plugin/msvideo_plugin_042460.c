@@ -2377,7 +2377,54 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_000474EC);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+typedef void *(*AllocFn47A1C)(u32);
+extern "C" s32 func_0003A9E8(u32 *, u32, s32 *);
+struct Chunk47A1C {
+    u32 count;
+    u32 cap;
+    u32 stride;
+    Chunk47A1C *next;
+    void *buf;
+};
+extern "C" s32 func_00047A1C(void *pp_, u32 rem, u32 stride, Stream45AF0 *st) {
+    Chunk47A1C **pp = (Chunk47A1C **)pp_;
+    while (rem != 0) {
+        if (*pp != 0) {
+            func_0004912C(0, 0x20000000, st);
+            return 0x5001;
+        }
+        Chunk47A1C *c = (Chunk47A1C *)func_00041908(0x18);
+        *pp = c;
+        pp = &c->next;
+        if (c == 0) {
+            func_0004912C(0, 0x40000000, st);
+            return 0x5001;
+        }
+        c->stride = stride;
+        if (c->buf != 0) {
+            func_0004912C(0, 0x20000000, st);
+            return 0x5001;
+        }
+        c->buf = ((AllocFn47A1C)func_00041928)(stride * 0xFA0);
+        if (c->buf == 0) {
+            func_0004912C(0, 0x40000000, st);
+            return 0x5001;
+        }
+        c->cap = 0x3E8;
+        u32 n = rem > c->cap ? 0x3E8 : rem;
+        rem -= n;
+        func_0003A9E8((u32 *)c->buf, (n * c->stride) << 2, (s32 *)st);
+        if (*(u32 *)((u8 *)st + 4) & 0xE0000000) {
+            return 0x5001;
+        }
+        c->count = n;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00047A1C);
+#endif
 #endif
 
 #if FW_VERSION < 201

@@ -2551,7 +2551,56 @@ extern "C" void func_0001C594(Obj1C594 *self, V1C594 *item) {
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C594);
 #endif
 
+#if FW_VERSION == 100
+struct Arr1A384 {
+    s32 *data;
+    s32 count;
+    s32 capacity;
+    s32 &operator[](u32 idx) { return data[idx]; }
+    void Clear() { ((Arr_0000970C *)this)->Clear(); }
+    void PushBack(const s32 &v) { ((PArr_00018B30 *)this)->PushBack(v); }
+};
+struct Obj1A384 {
+    u8 pad0[0x28];
+    s32 unk28;
+    u8 pad2C[0x10];
+    Arr1A384 arr3C;
+    u8 pad48[4];
+    Arr1A384 arr4C;
+};
+extern "C" void func_0001A384(Class_00024F70 *o_) {
+    Obj1A384 *o = (Obj1A384 *)o_;
+    Arr1A384 *a1 = &o->arr3C;
+    u32 n1 = (u32)a1->count;
+    s32 tmp1[n1];
+    if (n1 >= 2) {
+        for (u32 i = 0; i < n1; i++) {
+            tmp1[i] = o->arr3C[i];
+        }
+        sce_paf_private_qsort(&tmp1[1], n1 - 1, 4, (s32 (*)(const void *, const void *))func_0001A6B8);
+        a1->Clear();
+        for (u32 i = 0; i < n1; i++) {
+            a1->PushBack(tmp1[i]);
+        }
+    }
+    Arr1A384 *a2 = &o->arr4C;
+    u32 n2 = (u32)a2->count;
+    if (n2 != 0) {
+        s32 tmp2[n2];
+        for (u32 i = 0; i < n2; i++) {
+            tmp2[i] = o->arr4C[i];
+        }
+        sce_paf_private_qsort(tmp2, n2, 4, (s32 (*)(const void *, const void *))func_0001A738_v100);
+        a2->Clear();
+        for (u32 i = 0; i < n2; i++) {
+            a2->PushBack(tmp2[i]);
+        }
+    }
+    o->unk28 = 4;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A384);
+#endif
 
 s32 func_0001CB00(void) {
     s32 sp0;
