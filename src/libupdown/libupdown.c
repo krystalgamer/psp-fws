@@ -231,7 +231,124 @@ INCLUDE_ASM("nonmatchings/libupdown", func_00000564);
 
 INCLUDE_ASM("nonmatchings/libupdown", func_00000574);
 
+#if FW_VERSION == 100
+typedef struct UpdKv {
+    char *key;
+    char *val;
+    struct UpdKv *next;
+} UpdKv;
+
+typedef struct UpdInfo {
+    u32 imgVer;
+    s32 uriCount;
+    s32 retry;
+    s32 timeout;
+    s32 cdnTimeout;
+    char *uris[10];
+    char *cdn;
+} UpdInfo;
+
+extern s32 func_00002780(const char *a, const char *b);
+extern u32 func_00000B44(const char *s, s32 base);
+
+s32 func_000007B4(UpdKv *kv, UpdInfo *info) {
+    s32 hasDest = 0;
+    s32 hasImgVer = 0;
+    s32 uriCount = 0;
+    s32 hasCdn = 0;
+    s32 hasRetry = 0;
+    s32 hasTimeout = 0;
+    s32 hasCdnTimeout = 0;
+    s32 retry = 0;
+    s32 timeout = 0;
+    s32 cdnTimeout;
+    u32 imgVer;
+    s32 ret = 0;
+
+    imgVer = 0;
+    cdnTimeout = 0;
+    while (kv != NULL) {
+        if (func_00002780(kv->key, "Dest") == 0) {
+            if (hasDest == 1) {
+                ret = -1;
+                goto done;
+            }
+            hasDest = 1;
+        } else if (func_00002780(kv->key, "ImageVersion") == 0) {
+            if (hasImgVer == 1) {
+                ret = -1;
+                goto done;
+            }
+            hasImgVer = 1;
+            imgVer = func_00000B44(kv->val, 16);
+        } else if (func_00002780(kv->key, "URI") == 0) {
+            if (uriCount >= 10) {
+                ret = -1;
+                goto done;
+            }
+            info->uris[uriCount++] = kv->val;
+        } else if (func_00002780(kv->key, "CDN") == 0) {
+            if (hasCdn == 1) {
+                ret = -1;
+                goto done;
+            }
+            hasCdn = 1;
+            info->cdn = kv->val;
+        } else if (func_00002780(kv->key, "Retry") == 0) {
+            if (hasRetry == 1) {
+                ret = -1;
+                goto done;
+            }
+            hasRetry = 1;
+            retry = func_00000B44(kv->val, 10);
+        } else if (func_00002780(kv->key, "Timeout") == 0) {
+            if (hasTimeout == 1) {
+                ret = -1;
+                goto done;
+            }
+            hasTimeout = 1;
+            timeout = func_00000B44(kv->val, 10);
+        } else if (func_00002780(kv->key, "CDN_Timeout") == 0) {
+            if (hasCdnTimeout == 1) {
+                ret = -1;
+                goto done;
+            }
+            hasCdnTimeout = 1;
+            cdnTimeout = func_00000B44(kv->val, 10);
+        } else {
+            ret = -1;
+            goto done;
+        }
+        kv = kv->next;
+    }
+
+    if (hasDest == 0 || hasImgVer == 0) {
+        ret = -1;
+        goto done;
+    }
+    if (uriCount < retry) {
+        ret = -1;
+        goto done;
+    }
+    if (uriCount == 0 && hasCdn == 0) {
+        ret = -1;
+        goto done;
+    }
+
+    info->imgVer = imgVer;
+    info->uriCount = uriCount;
+    info->retry = retry;
+    info->timeout = timeout;
+    info->cdnTimeout = cdnTimeout;
+    if (imgVer <= (u32)D_00003094) {
+        ret = (s32)0x805F0004;
+    }
+done:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_000007B4);
+#endif
 
 #if FW_VERSION == 100
 typedef struct UpdownNode {
