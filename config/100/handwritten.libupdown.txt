@@ -1,0 +1,2 @@
+# 1.00 libupdown handwritten (w-neon146)
+func_000026F0  # libmt19937 genrand in .S: PC-relative b (0x1000FFDF, cc1 emits j), hand-coded lui 0x8000 + nor $13,$0,$12 for 0x7FFFFFFF, 16-byte .align 4 padding before/after
