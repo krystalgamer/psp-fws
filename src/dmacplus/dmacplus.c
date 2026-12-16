@@ -1385,7 +1385,32 @@ INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc128Memcpy);
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc128TryMemcpy);
 #endif
 
+#if FW_VERSION == 100
+s32 sceDmacplusSc128LLI(void *lli) {
+    u32 *p;
+    s32 ret;
+    u32 bits;
+
+    ret = sceKernelWaitSema(D_00004034.unk0, 1, NULL);
+    if (ret < 0)
+        return ret;
+    p = (u32 *)__builtin_allegrex_ins(0xA0000000, (u32)lli, 0, 29);
+    *(volatile u32 *)0xBC8001C0 = p[0];
+    *(volatile u32 *)0xBC8001C4 = p[1];
+    *(volatile u32 *)0xBC8001C8 = p[2];
+    *(volatile u32 *)0xBC8001CC = p[3];
+    *(volatile u32 *)0xBC8001D0 = 0xC001;
+    __builtin_allegrex_sync();
+    ret = sceKernelWaitEventFlag(D_00004034.unk4, 3, 0x21, &bits, NULL);
+    if (ret == 0 && (bits & 2)) {
+        ret = 0x80000103;
+        sceKernelSignalSema(D_00004034.unk0, 1);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc128LLI);
+#endif
 
 #if FW_VERSION < 282
 s32 sceDmacplusSc128Init(void) {
