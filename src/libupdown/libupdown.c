@@ -779,7 +779,117 @@ INCLUDE_ASM("nonmatchings/libupdown", func_00001FB8);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern const char *D_00003878;
+
+void func_000018B4(void) {
+    if (D_000030D0 != NULL) {
+        D_00003878 = D_000030D0;
+        return;
+    }
+
+    switch ((s8)D_000037B8) {
+    case 2:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fu02.psp.update.playstation.org/update/us/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fu01.psp.update.playstation.org/update/us/psp-updatelist.txt";
+        break;
+    case 3:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fe02.psp.update.playstation.org/update/eu/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fe01.psp.update.playstation.org/update/eu/psp-updatelist.txt";
+        break;
+    case 4:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02a.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01a.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        break;
+    case 5:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02b.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01b.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        break;
+    case 6:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02c.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01c.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        break;
+    case 7:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02d.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01d.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        break;
+    case 8:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02e.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01e.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        break;
+    case 9:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02f.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01f.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        break;
+    case 10:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02g.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01g.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        break;
+    case 11:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02h.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01h.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        break;
+    case 12:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02i.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01i.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        break;
+    case 13:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02j.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01j.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        break;
+    case 14:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02k.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01k.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        break;
+    case 15:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02l.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01l.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        break;
+    case 16:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02m.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01m.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        break;
+    case 0:
+        D_00003878 = "http://update-image-guid.fibre.asdfjkl.org/update/jp/psp-updatelist.txt";
+        break;
+    default:
+        D_00003878 = "http://fj01.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_000018B4);
+#endif
 
 extern const char *D_00003878;
 
