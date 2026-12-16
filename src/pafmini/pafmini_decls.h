@@ -3910,10 +3910,11 @@ public:
     void ScrollUp(float, paf::PhEvent*);
     void ScrollDown(float, paf::PhEvent*);
     s32 SetKeyMask(int);
-    int FocusIn(float);
+    void FocusIn(float);
     int Redraw(int);
     int SetArrowAlpha(float, float, float);
     int ArrowMove(vec4 const&, float, float);
+    void DeleteItem(int, float);
     void DeleteItem_timer(int);
     void UpdateItems();
     void ShowItems(float, float);

@@ -1317,7 +1317,7 @@ public:
     void DeleteItem_timer(int);
     s32 SetItemNum(int);
     s32 SetKeyMask(int);
-    int FocusIn(float);
+    void FocusIn(float);
     int Redraw(int);
     void DeleteItem(int, float);
     void InsertItem(int);

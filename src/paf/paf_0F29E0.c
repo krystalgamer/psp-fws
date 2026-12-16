@@ -1639,7 +1639,47 @@ void paf::PhXmList::ItemScale(int i, vec4 const &v, float a, float b) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_000F7408(paf::PhXmList *self);
+struct DelIntList {
+    PafListNode<int> *head;
+    s32 count;
+};
+extern "C" void func_000FC214(DelIntList *, int *);
+
+void paf::PhXmList::DeleteItem(int idx, float t) {
+    int cur = unk33C;
+    int fi = focusIndex;
+    if (idx >= cur - fi && idx <= cur + (itemCount - fi) - 1) {
+        DelIntList *list = (DelIntList *) ((u8 *) this + 0x39C);
+        PafListIter<int> it;
+        it.node = list->head->next;
+        int n = list->count;
+        int adj = idx;
+        for (int i = 0; i < n; i++) {
+            PafListIter<int> curIt = it;
+            if (idx >= curIt.node->value) {
+                adj++;
+            }
+            it.node = curIt.node->next;
+        }
+        func_000FBE1C(this, 0x80005, idx, 0);
+        IconSize(adj, vec4(0.0f, 0.0f, 0.0f, 1.0f), t, 0.0f);
+        *(int *) ((u8 *) this + 0x358) = idx;
+        if (t == 0.0f) {
+            DeleteItem_timer(idx);
+        } else {
+            func_000FC214(list, &idx);
+            SetTimeout(list->count + 0xC8, t, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000F7408,
+                       (u8 *) this + 0x358);
+        }
+    } else {
+        DeleteItem_timer(idx);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList10DeleteItemEif);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_000F7408(paf::PhXmList *self) {
