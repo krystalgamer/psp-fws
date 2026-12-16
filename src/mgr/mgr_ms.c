@@ -106,6 +106,8 @@ end:
 INCLUDE_ASM("nonmatchings/mgr_ms", func_000086AC);
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/mgr_ms", func_00008754);
 
 INCLUDE_ASM("nonmatchings/mgr_ms", func_00008B04);
+#endif
