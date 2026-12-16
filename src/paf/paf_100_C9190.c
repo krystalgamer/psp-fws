@@ -225,9 +225,146 @@ s32 func_000C961C(char *arg0, s32 arg1, s8 *arg2, s32 *arg3) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_C9190", func_000C9694);
+struct DicEntry_C9694 {
+    u8 pad[0x1F];
+    char name[0x64 - 0x1F];
+};
+struct Obj_C9694 {
+    u8 pad0[0xCC];
+    void *(*alloc)(void *, s32);
+    void (*free)(void *, void *);
+    u8 padD4[0xCE0];
+    s32 st;
+};
+extern "C" s32 func_000C9694(Obj_C9694 *self, long *outCount, s32 **outLens, char **outBuf) {
+    DicEntry_C9694 entries[50];
+    s32 st;
+    s32 count;
+    s32 i;
+    s32 total;
+    char *dst;
 
-INCLUDE_ASM("nonmatchings/paf_100_C9190", func_001252D0);
+    *outCount = 0;
+    *outLens = 0;
+    *outBuf = 0;
+    st = self->st;
+    count = func_000F5BC8(0, 50, entries);
+    if (count <= 0) {
+        return 0;
+    }
+    *outCount = count;
+    *outLens = (s32 *) self->alloc(self, count * 4);
+    if (*outLens == 0) {
+        return 1;
+    }
+    total = 0;
+    for (i = 0; i < count; i++) {
+        s32 *lp = (s32 *) ((u32) (i * 4) + (u32) *outLens);
+        *lp = sce_paf_private_strlen(entries[i].name);
+        total += (*outLens)[i] + 1;
+    }
+    *outBuf = (char *) self->alloc(self, total);
+    if (*outBuf == 0) {
+        self->free(self, *outLens);
+        *outLens = 0;
+        return 1;
+    }
+    dst = *outBuf;
+    for (i = 0; i < count; i++) {
+        sce_paf_private_strcpy(dst, entries[i].name);
+        dst += (*outLens)[i] + 1;
+    }
+    func_000F5E38(entries);
+    func_0012592C(st, 0x109, 0x107, 0, self->st + 0x3C4);
+    return 0;
+}
+
+struct St_1252D0 {
+    u8 pad0[0xA];
+    s16 len1;
+    char *buf1;
+    u8 pad10[0x8];
+    s16 len2;
+    u16 pad1A;
+    char *buf2;
+    u8 pad20[0x14];
+    s16 f34;
+    s16 f36;
+    u16 pad38;
+    s16 state;
+};
+struct Obj_1252D0 {
+    u8 pad0[0xDB4];
+    St_1252D0 *st;
+};
+extern "C" s32 func_0012203C(s32, s32);
+extern "C" s32 func_001252D0(Obj_1252D0 *self, s32 buf1Size, char *outBuf1, s32 *outLen1, s32 buf2Size, char *outBuf2, s32 *outLen2, s32 *out36, s32 *out34) {
+    St_1252D0 *st = self->st;
+    if (out36 != 0) {
+        if (st->state == 7) {
+            *out36 = st->f36;
+        } else {
+            *out36 = 0;
+        }
+    }
+    if (out34 != 0) {
+        if (st->state == 7) {
+            *out34 = st->f34;
+        } else {
+            *out34 = 0;
+        }
+    }
+    s32 len1 = st->len1;
+    if (outLen1 != 0) {
+        if (len1 != 0) {
+            *outLen1 = func_0012203C((s32) st->buf1, len1);
+        } else {
+            *outLen1 = 0;
+        }
+    }
+    if (outBuf1 != 0) {
+        if (buf1Size < len1) {
+            len1 = buf1Size - 1;
+            if (outLen1 != 0) {
+                if (len1 != 0) {
+                    *outLen1 = func_0012203C((s32) st->buf1, len1);
+                } else {
+                    *outLen1 = 0;
+                }
+            }
+        }
+        sce_paf_private_strncpy(outBuf1, st->buf1, len1);
+        outBuf1[len1] = 0;
+    }
+    s32 len2 = st->len2;
+    if (outLen2 != 0) {
+        if (len2 != 0) {
+            *outLen2 = func_0012203C((s32) st->buf2, len2);
+        } else {
+            *outLen2 = 0;
+        }
+    }
+    if (outBuf2 != 0) {
+        if (buf2Size < len2) {
+            len2 = buf2Size - 1;
+            if (outLen2 != 0) {
+                if (len2 != 0) {
+                    *outLen2 = func_0012203C((s32) st->buf2, len2);
+                } else {
+                    *outLen2 = 0;
+                }
+            }
+        }
+        sce_paf_private_strncpy(outBuf2, st->buf2, len2);
+        outBuf2[len2] = 0;
+    }
+    if (out34 != 0 && out36 != 0) {
+        if (*out34 < 2) {
+            *out36 = 0;
+        }
+    }
+    return 0;
+}
 
 extern "C" s32 func_0012203C(s32, s32);
 extern "C" s32 func_0012549C(char *self, s32 *o1, s32 *o2);
@@ -249,7 +386,113 @@ s32 func_0012549C(char *self, s32 *o1, s32 *o2) {
 
 INCLUDE_RODATA("nonmatchings/paf_100_C9190", D_0019D43C);
 
-INCLUDE_ASM("nonmatchings/paf_100_C9190", func_000C9AA0);
+extern "C" {
+s32 func_0012597C(const char *path, s32 mode);
+s32 func_00125A04(s32 fd, s32 offset, s32 whence);
+}
+struct AtokIoCb {
+    void *open;
+    void *close;
+    void *read;
+    void *seek;
+};
+struct AtokDicEntry {
+    const char *path;
+    s32 f04;
+    s32 f08;
+    AtokIoCb *io;
+};
+struct AtokInitParam {
+    AtokDicEntry mainDic;
+    s32 numAux;
+    AtokDicEntry *auxList;
+    s32 size18;
+    void *buf1C;
+    s32 size20;
+    void *buf24;
+    s32 size28;
+    void *buf2C;
+    s32 size30;
+    void *buf34;
+    AtokDicEntry userDic;
+    s32 f48;
+    s32 f4C;
+    s32 f50;
+    s32 f54;
+};
+struct Obj_C9AA0 {
+    u8 pad[0xDB4];
+    s32 st;
+};
+extern "C" s32 func_000C9AA0(Obj_C9AA0 *self) {
+    AtokInitParam param;
+    AtokIoCb io;
+    AtokDicEntry aux[4];
+
+    io.open = (void *) func_0012597C;
+    io.close = (void *) func_001259CC;
+    io.read = (void *) func_00125A04;
+    io.seek = (void *) func_00125A9C;
+    sce_paf_private_memset(&param, 0xFF, sizeof(param));
+    func_00125B30(&D_0019D43C, &D_0013BAEC, 0x3C00);
+
+    param.mainDic.path = "flash0:/dic/atokp.dic";
+    param.mainDic.f08 = 0;
+    param.mainDic.f04 = 0;
+    param.mainDic.io = &io;
+
+    param.userDic.path = "flash0:/dic/apotp.dic";
+    param.userDic.f08 = 0;
+    param.userDic.f04 = 0;
+    param.userDic.io = &io;
+
+    u8 *p = (u8 *) &D_0013BAEC;
+    param.buf1C = p;
+    param.size18 = 0x400;
+    p += 0x1000;
+    param.buf24 = p;
+    param.size20 = 0x400;
+    p += 0x400;
+    param.buf2C = p;
+    param.size28 = 0x800;
+    p += 0x800;
+    param.buf34 = p;
+    param.size30 = 0x2000;
+
+    aux[0].path = "flash0:/dic/aux0.dic";
+    aux[0].f08 = 0;
+    aux[0].f04 = 0;
+    aux[0].io = &io;
+    aux[1].path = "flash0:/dic/aux1.dic";
+    aux[1].f08 = 0;
+    aux[1].f04 = 0;
+    aux[1].io = &io;
+    aux[2].path = "flash0:/dic/aux2.dic";
+    aux[2].f08 = 0;
+    aux[2].f04 = 0;
+    aux[2].io = &io;
+    aux[3].path = "flash0:/dic/aux3.dic";
+    aux[3].f08 = 0;
+    aux[3].f04 = 0;
+    aux[3].io = &io;
+
+    param.numAux = 4;
+    param.auxList = aux;
+    param.f50 = 1;
+    param.f54 = 0xB;
+
+    if (func_000CB778((s32) &param) != -1) {
+        func_0012592C(self->st, 0x108, 0, 0, 0);
+        func_0012592C(self->st, 0x107, 0, 1, 0);
+        func_0012592C(self->st, 0x104, 0, 0, 0);
+        func_0012592C(self->st, 0x113, 0, 1, 0);
+        func_0012592C(self->st, 0x101, 0, 0, 0);
+        func_0012592C(self->st, 0x11, 0, 0x1E, 0);
+        func_0012592C(self->st, 0x17, 0, 1, 0);
+        func_0012592C(self->st, 0x112, 0, 0, 0);
+    }
+    return 0;
+}
 
 s32 func_000C9CE4(void *) {
     func_001269B8();
