@@ -746,7 +746,48 @@ s32 func_00006100(s32 fd) {
     return func_000065FC(fd, (u8 *)&D_0000AFCC, 4);
 }
 
-INCLUDE_ASM("nonmatchings/mgr_seed_6300", func_000079B0);
+s32 func_000079B0(s32 fd) {
+    u8 *page = g_mgrMsCtrl.page;
+    s32 *p40 = (s32 *)(page - 0x40);
+    s32 *p3c = (s32 *)(page - 0x3C);
+    s32 *p34 = (s32 *)(page - 0x34);
+    s32 *p2c = (s32 *)(page - 0x2C);
+    s32 *p28 = (s32 *)(page - 0x28);
+    s32 *p24 = (s32 *)(page - 0x24);
+    s32 flag = 0;
+    s32 ret;
+
+    ret = func_00007BAC(fd, p3c, page);
+    if (ret < 0) {
+        if (ret != (s32)0x80504003) {
+            goto end;
+        }
+        *(s32 *)(page - 0x40) = -1;
+    } else {
+        *(s32 *)(page - 0x40) = ret;
+    }
+    ret = func_00008754(fd, p3c, p2c, p28, p24);
+    if (ret < 0) {
+        if (ret != (s32)0x80505008) {
+            goto end;
+        }
+        flag = 1;
+    }
+    ret = func_00008204(fd, *p40);
+    if (ret < 0) {
+        if (ret != (s32)0x80504003 && ret != (s32)0x80505003) {
+            goto end;
+        }
+        *p40 = -1;
+    }
+    if (*p40 < 0) {
+        p34[0] = -1;
+        p34[1] = -1;
+    }
+    ret = flag ? (s32)0x80505008 : 0;
+end:
+    return ret;
+}
 
 s32 func_00007AD8(s32 fd) {
     u8 *pg = g_mgrMsCtrl.page;
