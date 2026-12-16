@@ -448,7 +448,45 @@ s32 func_0001D9C8(PhEntryUser *u) {
     return total;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001DAB0);
+extern "C" s32 func_0001DAB0(Class_00025040 *self) {
+    s32 r;
+
+    if (self->child != NULL) {
+        r = sceIoRemove(((PhNamed *) ((Class_000250E8 *) self->child)->child)->GetName().buf);
+        if (r == 0) {
+            Arr_0001F8C4 items(((Class_000250E8 *) self->child)->items);
+            for (u32 i = 0; r == 0 && i < items.Size(); i++) {
+                PhNamed *p = (PhNamed *) items.At(i);
+                r = sceIoRemove(p->GetName().buf);
+            }
+        }
+    }
+    if (r == 0) {
+        return 0;
+    }
+    s32 s = func_0001CB00();
+    if (s > 0) {
+        return 2;
+    }
+    if (s < 0) {
+        return s;
+    }
+    s = func_0001CBF0();
+    if (s > 0) {
+        return 1;
+    }
+    if (s < 0) {
+        return s;
+    }
+    s = func_0001CB60();
+    if (s > 0) {
+        return 2;
+    }
+    if (s < 0) {
+        return s;
+    }
+    return 4;
+}
 
 s32 func_0001DBF8(void *arg0) {
     s32 temp_v0;
