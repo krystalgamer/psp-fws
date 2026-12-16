@@ -351,13 +351,6 @@ namespace vsh {
     int ShowButtonNavigation_Back(bool);
 }
 }
-namespace paf {
-class PhHandler {
-public:
-    int KillTimerCB(int);
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-};
-}
 namespace vsh {
 class MessageDialog {
 public:
@@ -540,7 +533,6 @@ extern "C" void func_00005F34(UpdApp *app, char *name);
 #ifndef __cplusplus
 typedef struct MessageDialog MessageDialog;
 typedef struct PhEvent PhEvent;
-typedef struct PhHandler PhHandler;
 typedef struct UpdAlloc UpdAlloc;
 typedef struct UpdPlane UpdPlane;
 typedef struct UpdStrLocal UpdStrLocal;
@@ -562,9 +554,6 @@ struct PhEvent {
     s32 unk14;
     s32 unk18;
     s32 unk1C;
-};
-struct PhHandler {
-    void *vptr;
 };
 struct UpdAlloc {
     void *vptr;

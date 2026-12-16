@@ -12,12 +12,6 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
-namespace paf {
-class PhHandler {
-public:
-    int KillTimerCB(int);
-};
-}
 class vec4;
 namespace paf {
 class PhSRender {
@@ -430,7 +424,6 @@ typedef struct Class_0000D948 Class_0000D948;
 typedef struct Class_0000D970 Class_0000D970;
 typedef struct Class_0000DA28 Class_0000DA28;
 typedef struct Ext_scePaf_25DBB2B8 Ext_scePaf_25DBB2B8;
-typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
 struct Class_0000CE40 {
     void *vptr;
@@ -502,9 +495,6 @@ struct Class_0000DA28 {
     void *vptr;
 };
 struct Ext_scePaf_25DBB2B8 {
-    void *vptr;
-};
-struct PhHandler {
     void *vptr;
 };
 struct PhSRender {

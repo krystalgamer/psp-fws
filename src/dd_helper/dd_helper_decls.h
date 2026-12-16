@@ -27,12 +27,6 @@ public:
     static int WidgetType();
 };
 }
-namespace paf {
-class PhHandler {
-public:
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-};
-}
 extern "C++" {
 namespace vsh {
     RetByValue SetButtonNavigationString_Back(wchar_t const*);
@@ -604,7 +598,6 @@ typedef struct Class_0002CD10_b2 Class_0002CD10_b2;
 typedef struct Class_0002CEA0 Class_0002CEA0;
 typedef struct Class_0002CEA0_b2 Class_0002CEA0_b2;
 typedef struct Class_0002D5A0 Class_0002D5A0;
-typedef struct PhHandler PhHandler;
 typedef struct PhMenuList PhMenuList;
 struct Class_0000AAB8 {
     void *vptr;
@@ -758,9 +751,6 @@ struct Class_0002CEA0_b2 {
     void *vptr;
 };
 struct Class_0002D5A0 {
-    void *vptr;
-};
-struct PhHandler {
     void *vptr;
 };
 struct PhMenuList {

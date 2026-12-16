@@ -83,10 +83,6 @@ public:
 
     T *ptr;
 };
-class PhHandler {
-public:
-    int KillTimerCB(int id);
-};
 /* a scene camera */
 class PhCamera : public PhWidget {
 public:
@@ -183,7 +179,6 @@ typedef struct MiconPointee MiconPointee;
 typedef struct MovieResource MovieResource;
 typedef struct OpArg OpArg;
 typedef struct PhCamera PhCamera;
-typedef struct PhHandler PhHandler;
 typedef struct PhMicon PhMicon;
 typedef struct PhModel PhModel;
 typedef struct PhScene PhScene;
@@ -203,9 +198,6 @@ struct OpArg {
     u8 unk10[0x10];
 };
 struct PhCamera {
-    void *vptr;
-};
-struct PhHandler {
     void *vptr;
 };
 struct PhMicon {

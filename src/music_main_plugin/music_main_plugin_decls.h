@@ -19,13 +19,6 @@ namespace vsh {
     int ShowButtonNavigation_Enter(bool);
 }
 }
-namespace paf {
-class PhHandler {
-public:
-    int KillTimerCB(int);
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-};
-}
 extern "C++" {
 namespace vsh {
     int BusyIcon_Dec();
@@ -5476,7 +5469,6 @@ typedef struct Class_000BB2F8 Class_000BB2F8;
 typedef struct Ext_music_common_7DBFD08B Ext_music_common_7DBFD08B;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct MessageDialog MessageDialog;
-typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
 struct Class_00091A50 {
     void *vptr;
@@ -7133,9 +7125,6 @@ struct FixedAlloc {
     void *vptr;
 };
 struct MessageDialog {
-    void *vptr;
-};
-struct PhHandler {
     void *vptr;
 };
 struct PhSRender {

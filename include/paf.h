@@ -88,8 +88,30 @@ public:
 };
 
 class View;
+class PhWidget;
 
-class PhWidget {
+class PhHandler {
+public:
+    int HandlerProc(paf::PhEvent*);
+    s32 HandlePointEvent(paf::PhEvent*);
+    s32 HandleCommandEvent(paf::PhEvent*);
+    s32 PauseTimerAll();
+    s32 StartTimerAll();
+    int DoCallBack(int, paf::PhEvent*);
+    int HandleKeycodeEvent(paf::PhEvent*);
+    int HandleSystemEvent(paf::PhEvent*);
+    int KillTimerCB(int);
+    int IsTimerCB(int);
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
+    void SetDeleteCB(void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
+    int HandleFocusOutEvent(paf::PhEvent*);
+    int HandleFocusEvent(paf::PhEvent*);
+    int HandleAnalogEvent(paf::PhEvent*);
+    int HandleStateEvent(paf::PhEvent*);
+    int IsCallBack(int);
+};
+
+class PhWidget : public PhHandler {
 public:
     PhWidget(PhWidget *parent, PhAppear *appear);
     /* +0x00: the virtual IsInherit (1.00; slot 0 of video_plugin's widget vtables). Named apart because
@@ -132,13 +154,6 @@ public:
     static s32 WidgetType();
     void SetScale_ontimer(vec4 const&);
     void SetMetaAlpha_ontimer(float, bool);
-    /* paf::PhHandler::KillTimerCB (PhHandler is PhWidget's base at offset 0; not declared here because
-       module decls declare their own paf::PhHandler) */
-    int KillTimerCB(int id) __asm__("_ZN3paf9PhHandler11KillTimerCBEi");
-    int SetCallBack(int id, void (*cb)(paf::PhWidget *, paf::PhEvent *, void *), void *arg)
-        __asm__("_ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_");
-    int SetDeleteCB(void (*cb)(paf::PhWidget *, paf::PhEvent *, void *), void *arg)
-        __asm__("_ZN3paf9PhHandler11SetDeleteCBEPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_");
     /* immediate setters (inline in the original headers): the animated setter, then cancel that
        property's running animation */
     void SetPos(vec4 const &v) {

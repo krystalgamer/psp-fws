@@ -243,12 +243,6 @@ namespace paf {
     int Sleep(int);
 }
 }
-namespace paf {
-class PhHandler {
-public:
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-};
-}
 extern "C++" {
 namespace vsh {
     RetByValue SetButtonNavigationString_Back(wchar_t const*);
@@ -703,7 +697,6 @@ typedef struct Framework Framework;
 typedef struct MessageDialog MessageDialog;
 typedef struct PhClock PhClock;
 typedef struct PhEvent PhEvent;
-typedef struct PhHandler PhHandler;
 typedef struct PhList PhList;
 typedef struct PhMenuList PhMenuList;
 typedef struct PhNumSpin PhNumSpin;
@@ -750,9 +743,6 @@ struct PhEvent {
     s32 unk14;
     s32 unk18;
     s32 unk1C;
-};
-struct PhHandler {
-    void *vptr;
 };
 struct PhList {
     void *vptr;

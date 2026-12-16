@@ -20,14 +20,6 @@ class PSJSValueImpl {
 public:
     int DecRef();
 };
-namespace paf {
-class PhHandler {
-public:
-    int IsTimerCB(int);
-    int KillTimerCB(int);
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-};
-}
 extern "C++" {
 namespace vsh {
     int BusyIcon_Dec();
@@ -2701,7 +2693,6 @@ typedef struct Class_0005DAC0 Class_0005DAC0;
 typedef struct Class_0005DB00 Class_0005DB00;
 typedef struct PSJSValueImpl PSJSValueImpl;
 typedef struct PhApplication PhApplication;
-typedef struct PhHandler PhHandler;
 typedef struct PhMenuList PhMenuList;
 typedef struct PhSRender PhSRender;
 typedef struct psjsname_impl psjsname_impl;
@@ -3303,9 +3294,6 @@ struct PSJSValueImpl {
     void *vptr;
 };
 struct PhApplication {
-    void *vptr;
-};
-struct PhHandler {
     void *vptr;
 };
 struct PhMenuList {

@@ -11,12 +11,6 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
-namespace paf {
-class PhHandler {
-public:
-    int KillTimerCB(int);
-};
-}
 #endif
 
 #ifdef __cplusplus
@@ -48,15 +42,11 @@ typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct ImposeWidget ImposeWidget;
-typedef struct PhHandler PhHandler;
 struct ImposeWidget {
     void *vptr;
     u8 unk4[0x1FA];
     u8 unk1FE;
     u8 unk1FF;
-};
-struct PhHandler {
-    void *vptr;
 };
 #endif
 

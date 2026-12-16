@@ -197,13 +197,6 @@ public:
 };
 }
 namespace paf {
-class PhHandler {
-public:
-    int KillTimerCB(int);
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-};
-}
-namespace paf {
 class PhXmList : public PhWidget {
 public:
     static const char *WidgetType();
@@ -1843,7 +1836,6 @@ typedef struct Mp_00005B94 Mp_00005B94;
 typedef struct Mp_00005BC4 Mp_00005BC4;
 typedef struct PafMutex PafMutex;
 typedef struct PhAppear PhAppear;
-typedef struct PhHandler PhHandler;
 typedef struct PhInfoList PhInfoList;
 typedef struct PhMenuList PhMenuList;
 typedef struct PhSRender PhSRender;
@@ -2201,9 +2193,6 @@ struct PafMutex {
     void *vptr;
 };
 struct PhAppear {
-    void *vptr;
-};
-struct PhHandler {
     void *vptr;
 };
 struct PhInfoList {

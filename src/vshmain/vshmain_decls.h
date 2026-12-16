@@ -1111,13 +1111,6 @@ namespace vsh {
 }
 }
 namespace paf {
-class PhHandler {
-public:
-    int KillTimerCB(int);
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-};
-}
-namespace paf {
 class PhMicon {
 public:
     bool IsPlaying(int) const;
@@ -1525,7 +1518,6 @@ typedef struct Mp_00009514 Mp_00009514;
 typedef struct PhAppear PhAppear;
 typedef struct PhAppearXmItem PhAppearXmItem;
 typedef struct PhEvent PhEvent;
-typedef struct PhHandler PhHandler;
 typedef struct PhList PhList;
 typedef struct PhMicon PhMicon;
 typedef struct PhModel PhModel;
@@ -1596,9 +1588,6 @@ struct PhEvent {
     s32 unk14;
     s32 unk18;
     s32 unk1C;
-};
-struct PhHandler {
-    void *vptr;
 };
 struct PhList {
     void *vptr;

@@ -34,13 +34,6 @@ public:
     static int Instance();
 };
 }
-namespace paf {
-class PhHandler {
-public:
-    int KillTimerCB(int);
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-};
-}
 class PSJSExec {
 public:
     int FinalizeExecSync();
@@ -2330,7 +2323,6 @@ typedef struct PSJSExec PSJSExec;
 typedef struct PSJSHeap PSJSHeap;
 typedef struct PhApplication PhApplication;
 typedef struct PhButton PhButton;
-typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
 struct Class_000507D8 {
     void *vptr;
@@ -2520,9 +2512,6 @@ struct PhApplication {
     void *vptr;
 };
 struct PhButton {
-    void *vptr;
-};
-struct PhHandler {
     void *vptr;
 };
 struct PhSRender {

@@ -46,14 +46,6 @@ public:
     s32 unk1C;
 };
 }
-namespace paf {
-class PhHandler {
-public:
-    int KillTimerCB(int);
-    int HandleKeycodeEvent(paf::PhEvent*);
-    int DoCallBack(int, paf::PhEvent*);
-};
-}
 class vec4;
 namespace paf {
 class PhSRender {
@@ -4535,7 +4527,6 @@ typedef struct MsvQueOwner_32F68 MsvQueOwner_32F68;
 typedef struct PArr_0000F20C PArr_0000F20C;
 typedef struct PhApplication PhApplication;
 typedef struct PhButton PhButton;
-typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
 typedef struct Rc_00002888 Rc_00002888;
 typedef struct Rc_000202B8 Rc_000202B8;
@@ -5155,9 +5146,6 @@ struct PhApplication {
     void *vptr;
 };
 struct PhButton {
-    void *vptr;
-};
-struct PhHandler {
     void *vptr;
 };
 struct PhSRender {

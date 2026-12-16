@@ -103,14 +103,6 @@ public:
 };
 }
 namespace paf {
-class PhHandler {
-public:
-    int IsTimerCB(int);
-    int KillTimerCB(int);
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-};
-}
-namespace paf {
 struct ImageExtent {
     ImageExtent() {}
     ImageExtent(s32 w_, s32 h_) : w(w_), h(h_) {}
@@ -2954,7 +2946,6 @@ typedef struct PhDirBase PhDirBase;
 typedef struct PhExif PhExif;
 typedef struct PhFileEntry PhFileEntry;
 typedef struct PhFileInfo PhFileInfo;
-typedef struct PhHandler PhHandler;
 typedef struct PhImgEntry PhImgEntry;
 typedef struct PhInfoList PhInfoList;
 typedef struct PhIntLess PhIntLess;
@@ -3402,9 +3393,6 @@ struct PhFileEntry {
     s32 unk18;
 };
 struct PhFileInfo {
-    void *vptr;
-};
-struct PhHandler {
     void *vptr;
 };
 struct PhImgEntry {

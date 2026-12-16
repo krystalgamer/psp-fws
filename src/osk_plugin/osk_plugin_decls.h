@@ -250,13 +250,6 @@ public:
 };
 }
 namespace paf {
-class PhHandler {
-public:
-    int KillTimerCB(int);
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-};
-}
-namespace paf {
 class PhText : public PhWidget {
 public:
     int ShowCaret(bool);
@@ -583,7 +576,6 @@ typedef struct OskWidget OskWidget;
 typedef struct PhAppear PhAppear;
 typedef struct PhButton PhButton;
 typedef struct PhFontStyle PhFontStyle;
-typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
 typedef struct PhText PhText;
 typedef struct Str_000053AC Str_000053AC;
@@ -616,9 +608,6 @@ struct PhAppear {
     void *vptr;
 };
 struct PhButton {
-    void *vptr;
-};
-struct PhHandler {
     void *vptr;
 };
 struct PhSRender {

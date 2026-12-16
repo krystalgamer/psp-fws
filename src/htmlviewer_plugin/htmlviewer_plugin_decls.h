@@ -51,12 +51,6 @@ public:
     static int SetShadowBlendMode(int);
 };
 }
-namespace paf {
-class PhHandler {
-public:
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-};
-}
 extern "C++" {
 namespace vsh {
     RetByValue SetButtonNavigationString_Back(wchar_t const*);
@@ -128,7 +122,6 @@ typedef struct Cond Cond;
 typedef struct Framework Framework;
 typedef struct PhAppear PhAppear;
 typedef struct PhApplication PhApplication;
-typedef struct PhHandler PhHandler;
 typedef struct Thread Thread;
 struct Cond {
     void *vptr;
@@ -140,9 +133,6 @@ struct PhAppear {
     void *vptr;
 };
 struct PhApplication {
-    void *vptr;
-};
-struct PhHandler {
     void *vptr;
 };
 struct Thread {

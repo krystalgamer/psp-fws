@@ -16,12 +16,6 @@ namespace vsh {
     int ShowButtonNavigation_Back(bool);
     int ShowButtonNavigation_Enter(bool);
 }
-namespace paf {
-class PhHandler {
-public:
-    int KillTimerCB(int id);
-};
-}
 }
 #if FW_VERSION == 100
 /* the module's instances of paf::SurfaceRCPtr<paf::Surface> (explicit specializations) */
@@ -160,7 +154,6 @@ typedef void (*func_ptr)(void);
 typedef struct AuthAlloc AuthAlloc;
 typedef struct AuthVec3 AuthVec3;
 typedef struct MessageDialog MessageDialog;
-typedef struct PhHandler PhHandler;
 typedef struct PhLabelText PhLabelText;
 typedef struct PhNumSpin PhNumSpin;
 typedef struct PhScene PhScene;
@@ -173,9 +166,6 @@ struct AuthVec3 {
     void *vptr;
 };
 struct MessageDialog {
-    void *vptr;
-};
-struct PhHandler {
     void *vptr;
 };
 struct PhLabelText {

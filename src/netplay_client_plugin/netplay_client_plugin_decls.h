@@ -627,12 +627,6 @@ namespace vsh {
     int GetString_Back(Locale);
 }
 }
-namespace paf {
-class PhHandler {
-public:
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-};
-}
 #if FW_VERSION != 100
 extern "C++" {
 namespace vsh {
@@ -718,7 +712,6 @@ typedef struct NcpStrLocal NcpStrLocal;
 typedef struct NcpWStrLocal NcpWStrLocal;
 typedef struct PageManager PageManager;
 typedef struct PhEvent PhEvent;
-typedef struct PhHandler PhHandler;
 typedef struct PhList PhList;
 typedef struct PhMenuList PhMenuList;
 typedef struct PhProgress PhProgress;
@@ -771,9 +764,6 @@ struct PhEvent {
     s32 unk14;
     s32 unk18;
     s32 unk1C;
-};
-struct PhHandler {
-    void *vptr;
 };
 struct PhList {
     void *vptr;

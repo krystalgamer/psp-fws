@@ -177,13 +177,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-namespace paf {
-class PhHandler {
-public:
-    int KillTimerCB(int);
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-};
-}
 namespace vsh {
 class MessageDialog {
 public:
@@ -1152,7 +1145,6 @@ typedef struct DateTime DateTime;
 typedef struct MessageDialog MessageDialog;
 typedef struct PafMutex PafMutex;
 typedef struct PhAppear PhAppear;
-typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
 typedef struct Rc_00003B4C Rc_00003B4C;
 typedef struct Rc_0000E65C Rc_0000E65C;
@@ -1430,9 +1422,6 @@ struct PafMutex {
     void *vptr;
 };
 struct PhAppear {
-    void *vptr;
-};
-struct PhHandler {
     void *vptr;
 };
 struct PhSRender {

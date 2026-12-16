@@ -714,12 +714,6 @@ namespace vsh {
 #endif
 }
 }
-namespace paf {
-class PhHandler {
-public:
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-};
-}
 extern "C++" {
 namespace vsh {
 #if FW_VERSION == 100
@@ -1025,7 +1019,6 @@ typedef struct Framework Framework;
 typedef struct NetconfArg NetconfArg;
 typedef struct NetconfRootWidget NetconfRootWidget;
 typedef struct PhEvent PhEvent;
-typedef struct PhHandler PhHandler;
 typedef struct PhIPAddr PhIPAddr;
 typedef struct PhInfoList PhInfoList;
 typedef struct PhItemSpin PhItemSpin;
@@ -1062,9 +1055,6 @@ struct PhEvent {
     s32 unk14;
     s32 unk18;
     s32 unk1C;
-};
-struct PhHandler {
-    void *vptr;
 };
 struct PhIPAddr {
     void *vptr;

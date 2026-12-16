@@ -3634,28 +3634,6 @@ public:
 #endif
 }
 namespace paf {
-class PhHandler {
-public:
-    int HandlerProc(paf::PhEvent*);
-    s32 HandlePointEvent(paf::PhEvent*);
-    s32 HandleCommandEvent(paf::PhEvent*);
-    s32 PauseTimerAll();
-    s32 StartTimerAll();
-    int DoCallBack(int, paf::PhEvent*);
-    int HandleKeycodeEvent(paf::PhEvent*);
-    int HandleSystemEvent(paf::PhEvent*);
-    int KillTimerCB(int);
-    int IsTimerCB(int);
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-    void SetDeleteCB(void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-    int HandleFocusOutEvent(paf::PhEvent*);
-    int HandleFocusEvent(paf::PhEvent*);
-    int HandleAnalogEvent(paf::PhEvent*);
-    int HandleStateEvent(paf::PhEvent*);
-    int IsCallBack(int);
-};
-}
-namespace paf {
 class PhIPAddr {
 public:
     s32 WidgetType();
@@ -4494,7 +4472,6 @@ typedef struct PhButton PhButton;
 typedef struct PhCamera PhCamera;
 typedef struct PhClock PhClock;
 typedef struct PhEvent PhEvent;
-typedef struct PhHandler PhHandler;
 typedef struct PhIPAddr PhIPAddr;
 typedef struct PhInfoList PhInfoList;
 typedef struct PhItemSpin PhItemSpin;
@@ -4852,9 +4829,6 @@ struct PhEvent {
     s32 unk14;
     s32 unk18;
     s32 unk1C;
-};
-struct PhHandler {
-    void *vptr;
 };
 struct PhIPAddr {
     void *vptr;

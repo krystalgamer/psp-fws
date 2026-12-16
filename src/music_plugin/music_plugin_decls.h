@@ -49,10 +49,6 @@ public:
 };
 }
 namespace paf {
-class PhHandler {
-public:
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-};
 class PhPlane : public PhWidget {
 public:
     static const char *WidgetType();
@@ -3279,7 +3275,6 @@ typedef struct Class_00092A08 Class_00092A08;
 typedef struct Class_00093028 Class_00093028;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct MuBuf_00001290 MuBuf_00001290;
-typedef struct PhHandler PhHandler;
 typedef struct Str_000012C0 Str_000012C0;
 typedef struct VMap VMap;
 typedef struct VStr VStr;
@@ -4251,9 +4246,6 @@ struct FixedAlloc {
     void *vptr;
 };
 struct MuBuf_00001290 {
-    void *vptr;
-};
-struct PhHandler {
     void *vptr;
 };
 struct Str_000012C0 {

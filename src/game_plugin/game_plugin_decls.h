@@ -537,12 +537,6 @@ namespace vsh {
     };
 }
 }
-namespace paf {
-class PhHandler {
-public:
-    int KillTimerCB(int);
-};
-}
 #endif
 
 #ifdef __cplusplus
@@ -817,7 +811,6 @@ typedef struct MiconPointee MiconPointee;
 typedef struct Mp_00000A78 Mp_00000A78;
 typedef struct Mp_00000AA8 Mp_00000AA8;
 typedef struct PhEvent PhEvent;
-typedef struct PhHandler PhHandler;
 typedef struct PhMenuList PhMenuList;
 typedef struct PhScene PhScene;
 typedef struct PhText PhText;
@@ -889,9 +882,6 @@ struct PhEvent {
     s32 unk14;
     s32 unk18;
     s32 unk1C;
-};
-struct PhHandler {
-    void *vptr;
 };
 struct PhMenuList {
     void *vptr;

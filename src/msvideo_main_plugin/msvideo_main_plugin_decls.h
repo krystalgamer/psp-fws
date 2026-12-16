@@ -20,12 +20,6 @@ namespace vsh {
 }
 }
 namespace paf {
-class PhHandler {
-public:
-    int KillTimerCB(int);
-};
-}
-namespace paf {
 class PhSpin {
 public:
     int SetSelected(int);
@@ -4315,7 +4309,6 @@ typedef struct FixedAlloc FixedAlloc;
 typedef struct Framework Framework;
 typedef struct MessageDialog MessageDialog;
 typedef struct PhApplication PhApplication;
-typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
 typedef struct PhSpin PhSpin;
 struct Class_000AE948 {
@@ -4756,9 +4749,6 @@ struct MessageDialog {
     void *vptr;
 };
 struct PhApplication {
-    void *vptr;
-};
-struct PhHandler {
     void *vptr;
 };
 struct PhSRender {

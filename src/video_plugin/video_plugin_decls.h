@@ -27,16 +27,6 @@ public:
 };
 }
 namespace paf {
-class PhHandler {
-public:
-    int KillTimerCB(int);
-    int HandleKeycodeEvent(paf::PhEvent*);
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-    int DoCallBack(int, paf::PhEvent*);
-    int IsCallBack(int);
-};
-}
-namespace paf {
 class PhEvent {
 public:
     PhEvent(u32 type, u32 mod, u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
@@ -2115,7 +2105,6 @@ typedef struct PSJSObject PSJSObject;
 typedef struct PhAppear PhAppear;
 typedef struct PhApplication PhApplication;
 typedef struct PhButton PhButton;
-typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
 typedef struct PhScene PhScene;
 typedef struct Rc_0000504C Rc_0000504C;
@@ -2469,9 +2458,6 @@ struct PhApplication {
     void *vptr;
 };
 struct PhButton {
-    void *vptr;
-};
-struct PhHandler {
     void *vptr;
 };
 struct PhSRender {
