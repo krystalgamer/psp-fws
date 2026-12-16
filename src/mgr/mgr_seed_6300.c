@@ -443,7 +443,93 @@ fail:
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/mgr_seed_6300", sceMgrMSAuth);
+s32 sceMgrMSAuth(s32 arg0) {
+    union {
+        u64 q[2];
+        u8 b[16];
+    } mediaId;
+    s32 *st = &D_0000B004;
+    s32 ret;
+    s32 fd;
+    s32 fd2;
+    s32 retry;
+
+    ret = func_00006030();
+    if (ret < 0) {
+        return ret;
+    }
+    fd = st[-3];
+    if (func_00006884(fd, 1) >= 0 && (D_0000B004 & 8)) {
+        ret = fd;
+        goto end;
+    }
+restart:
+    retry = 0;
+    while (1) {
+        u32 *mid = g_mgrMsCtrl.info.mediaId;
+        mid[0] = 0;
+        mid[1] = 0;
+        mid[2] = 0;
+        mid[3] = 0;
+        *st = 0;
+        func_00005B88();
+        ret = func_00004358((MgrMsInfo *)st);
+        fd2 = ret;
+        if (ret < 0) {
+            goto fail;
+        }
+        fd = ret;
+        if (*st & 0x10) {
+            ret = func_0000A070(fd, (u32 *)mediaId.b);
+        } else {
+            ret = func_00007364(fd, mediaId.q, arg0);
+            if (ret < 0) {
+                goto check_err;
+            }
+            ret = func_000079B0(fd2);
+            if (ret < 0) {
+                if (ret == (s32)0x80505008) {
+                    *st |= 0x80;
+                    ret = 0;
+                }
+            }
+        }
+        if (ret >= 0) {
+            u64 *dst = (u64 *)g_mgrMsCtrl.info.mediaId;
+            *st |= 8;
+            dst[0] = mediaId.q[0];
+            dst[1] = mediaId.q[1];
+            *(s32 *)((u8 *)dst - 0x48) = fd;
+            ret = fd;
+            goto end;
+        }
+check_err:
+        if (ret == (s32)0x80505001) {
+            goto end;
+        }
+        if (ret == (s32)0x80505009) {
+            goto end;
+        }
+        if (ret == (s32)0x80505004) {
+            goto end;
+        }
+        retry++;
+        if (ret == (s32)0x80505002) {
+            goto restart;
+        }
+        if (retry >= 3) {
+            goto end;
+        }
+        func_00007644(fd);
+    }
+end:
+    if (ret < 0) {
+fail:
+        func_00005B88();
+    }
+    func_0000608C();
+    return ret;
+}
 
 s32 func_00007364(s32 arg0, u64 *id, s32 arg2) {
     s32 fd;
@@ -660,7 +746,48 @@ s32 func_00006100(s32 fd) {
     return func_000065FC(fd, (u8 *)&D_0000AFCC, 4);
 }
 
-INCLUDE_ASM("nonmatchings/mgr_seed_6300", func_000079B0);
+s32 func_000079B0(s32 fd) {
+    u8 *page = g_mgrMsCtrl.page;
+    s32 *p40 = (s32 *)(page - 0x40);
+    s32 *p3c = (s32 *)(page - 0x3C);
+    s32 *p34 = (s32 *)(page - 0x34);
+    s32 *p2c = (s32 *)(page - 0x2C);
+    s32 *p28 = (s32 *)(page - 0x28);
+    s32 *p24 = (s32 *)(page - 0x24);
+    s32 flag = 0;
+    s32 ret;
+
+    ret = func_00007BAC(fd, p3c, page);
+    if (ret < 0) {
+        if (ret != (s32)0x80504003) {
+            goto end;
+        }
+        *(s32 *)(page - 0x40) = -1;
+    } else {
+        *(s32 *)(page - 0x40) = ret;
+    }
+    ret = func_00008754(fd, p3c, p2c, p28, p24);
+    if (ret < 0) {
+        if (ret != (s32)0x80505008) {
+            goto end;
+        }
+        flag = 1;
+    }
+    ret = func_00008204(fd, *p40);
+    if (ret < 0) {
+        if (ret != (s32)0x80504003 && ret != (s32)0x80505003) {
+            goto end;
+        }
+        *p40 = -1;
+    }
+    if (*p40 < 0) {
+        p34[0] = -1;
+        p34[1] = -1;
+    }
+    ret = flag ? (s32)0x80505008 : 0;
+end:
+    return ret;
+}
 
 s32 func_00007AD8(s32 fd) {
     u8 *pg = g_mgrMsCtrl.page;
@@ -825,7 +952,50 @@ free_tmp:
 
 INCLUDE_ASM("nonmatchings/mgr_seed_6300", func_00007F24);
 
-INCLUDE_ASM("nonmatchings/mgr_seed_6300", func_000080F8);
+s32 func_000080F8(s32 fd, s32 *out, s32 arg2, u8 *buf) {
+    u8 extra[16];
+    s32 maxBlk = g_mgrMsCtrl.info.unk4;
+    s32 ret;
+    s32 i;
+    u8 *p;
+    s32 *dst;
+
+    ret = func_00006D70(fd, arg2, 0, extra);
+    if (ret < 0) {
+        goto out_ret;
+    }
+    if ((s8)extra[0] >= 0) {
+        ret = 0x80505003;
+        goto out_ret;
+    }
+    ret = func_00006C40(fd, arg2, 2, (s32)buf, extra);
+    if (ret < 0) {
+        goto out_ret;
+    }
+    if (!(extra[0] & 0x40)) {
+        ret = 0x80505003;
+        goto out_ret;
+    }
+    p = buf;
+    dst = out;
+    ret = 0;
+    for (i = 1; i >= 0; i--) {
+        s32 val = (p[0] << 8) | p[1];
+        *dst = val;
+        if (val >= 2) {
+            if (val <= maxBlk) {
+                goto next;
+            }
+        }
+        *dst = -1;
+        ret = 0x80504003;
+next:
+        p += 2;
+        dst++;
+    }
+out_ret:
+    return ret;
+}
 
 s32 func_00008204(s32 fd, s32 a1) {
     s32 saved[2];

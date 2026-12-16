@@ -135,7 +135,68 @@ INCLUDE_RODATA("nonmatchings/pspnet", D_0000A15C);
 INCLUDE_RODATA("nonmatchings/pspnet", D_0000A1A0);
 #endif
 
+#if FW_VERSION == 100
+typedef struct SceNetIfreq80211Info {
+    char ifr_name[IFNAMSIZ];
+    u8 unk10;
+    u8 unk11;
+    u16 unk12;
+    u16 unk14;
+    u8 unk16;
+    u8 pad;
+} SceNetIfreq80211Info;
+
+static inline void clear_ifreq80211(SceNetIfreq80211Info *p) {
+    __builtin_memset(p, 0, sizeof(*p));
+}
+
+s32 sceNetConfig80211GetIfInfo(const char *name, s32 code, void *out) {
+    s32 ret;
+
+    if (code < 6) {
+        SceNetIfreq80211Info req;
+
+        clear_ifreq80211(&req);
+        sceNetStrncpy(req.ifr_name, name, IFNAMSIZ);
+        ret = _sce_pspnet_ifioctl(NULL, 0x401869D9, &req, 1);
+        if (ret < 0)
+            return ret;
+        switch (code) {
+        case 1:
+            *(u8 *)out = req.unk10;
+            break;
+        case 2:
+            *(u8 *)out = req.unk11;
+            break;
+        case 3:
+            *(u16 *)out = req.unk12;
+            break;
+        case 4:
+            *(u16 *)out = req.unk14;
+            break;
+        case 5:
+            *(u8 *)out = req.unk16;
+            break;
+        default:
+            ret = (s32)0x80410103;
+            goto out;
+        }
+out:
+        return ret;
+    } else {
+        struct SceNetIfreq1 req = {{0}};
+
+        sceNetStrncpy(req.ifr_name, name, IFNAMSIZ);
+        ret = _sce_pspnet_ifioctl(NULL, 0x401469DA, &req, 1);
+        if (ret < 0)
+            return ret;
+        *(s32 *)out = req.args[0];
+        return ret;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet", sceNetConfig80211GetIfInfo);
+#endif
 
 #if FW_VERSION < 201
 s32 sceNetConfig80211GetBssDesc(const char *name, s32 arg) {
