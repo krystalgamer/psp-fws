@@ -23,7 +23,21 @@ s32 func_00051C0C(void *arg0) {
     return var_v1;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00051C58);
+struct Obj51C58 {
+    s32 f00, f04, f08, f0C;
+    u8 *f10;
+    volatile s32 f14, f18;
+    s32 f1C, f20, f24;
+    volatile s32 f28;
+    volatile s32 lock2C;
+};
+extern "C" void func_00051C58(Obj51C58 *self) {
+    func_0002DC5C(&self->lock2C);
+    self->f28 = -1;
+    self->f18 = 0;
+    self->f14 = -1;
+    func_0002DC98((s32) &self->lock2C);
+}
 
 u32 func_00051CA4(void *arg0) {
     return (u32) ~M2C_FIELD(arg0, s32 *, 0x14) >> 0x1F;
@@ -104,7 +118,53 @@ extern "C" s32 func_00051FE4(Obj51C04 *self, void **out) {
     return -1;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_000520D8);
+struct Elem520D8 {
+    u8 data[0x28];
+};
+extern "C" s32 func_000520D8(Obj51C04 *self, Elem520D8 *ptr) {
+    if (self->f0C == 0 || self->f10 == 0) {
+        return 4;
+    }
+    if (self->f1C == 0 || self->f20 == 0) {
+        return -1;
+    }
+    if (self->f14 >= self->f08) {
+        return -1;
+    }
+    u32 diff = (u32) ((u8 *) ptr - self->f10);
+    if (diff % 0x28 != 0) {
+        return 0xF1;
+    }
+    s32 idx = ptr - (Elem520D8 *) self->f10;
+    if (idx >= self->f08) {
+        return 0xF1;
+    }
+    func_0002DC5C(&self->lock2C);
+    if (idx != self->f14) {
+        func_0002DC98((s32) &self->lock2C);
+        return 0x44;
+    }
+    if (self->f08 == idx + 1) {
+        if (self->f18 == 0) {
+            self->f14 = -1;
+        } else {
+            self->f14 = 0;
+            if (self->f18 < 0) {
+                self->f18 = idx;
+            }
+        }
+    } else if (self->f18 == idx + 1) {
+        self->f14 = -1;
+    } else {
+        self->f14 = self->f14 + 1;
+        if (self->f18 < 0) {
+            self->f18 = idx;
+        }
+    }
+    func_0002DC98((s32) &self->lock2C);
+    self->f1C->v2();
+    return 0;
+}
 
 Class_00060D20::Class_00060D20() {
 }
@@ -152,9 +212,71 @@ void func_00052428(s32 arg0) {
 
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052430);
+struct Msg52430 {
+    void *a;
+    void *b;
+    u16 c;
+    u16 d;
+};
+struct Ring52430 {
+    Msg52430 *buf;
+    s32 cap;
+    volatile s32 head;
+    volatile s32 tail;
+};
+extern "C" s32 func_00052430(Ring52430 *self, Msg52430 msg) {
+    if (self->tail < 0) {
+        return 0x42;
+    }
+    self->buf[self->tail].a = msg.a;
+    self->buf[self->tail].b = msg.b;
+    self->buf[self->tail].c = msg.c;
+    self->buf[self->tail].d = msg.d;
+    if (self->head < 0) {
+        self->head = self->tail;
+    }
+    if (self->cap == self->tail + 1) {
+        if (self->head == 0) {
+            self->tail = -1;
+        } else {
+            self->tail = 0;
+        }
+    } else if (self->head == self->tail + 1) {
+        self->tail = -1;
+    } else {
+        self->tail = self->tail + 1;
+    }
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052538);
+extern "C" s32 func_00052538(Ring52430 *self, Msg52430 *out) {
+    if (self->head < 0) {
+        return 0x43;
+    }
+    out->a = self->buf[self->head].a;
+    out->b = self->buf[self->head].b;
+    out->c = self->buf[self->head].c;
+    out->d = self->buf[self->head].d;
+    self->buf[self->head].a = (void *) 0x20000;
+    self->buf[self->head].b = (void *) -1;
+    self->buf[self->head].c = 0;
+    self->buf[self->head].d = 0xFFFF;
+    if (self->tail < 0) {
+        self->tail = self->head;
+    }
+    if (self->cap == self->head + 1) {
+        if (self->tail == 0) {
+            self->head = -1;
+        } else {
+            self->head = 0;
+        }
+    } else if (self->tail == self->head + 1) {
+        self->head = -1;
+    } else {
+        self->head = self->head + 1;
+    }
+    return 0;
+}
 
 extern "C" void _ZN14Class_0005E098C1EPKc(void *, const char *);
 extern char D_00060DB0[];
