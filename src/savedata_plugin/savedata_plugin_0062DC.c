@@ -413,7 +413,101 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006D58);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007050);
 
+#if FW_VERSION == 100
+namespace vsh { void BusyIcon_Inc(); }
+extern M2C_UNK D_00022200;
+extern M2C_UNK D_00022254;
+extern "C" void func_000076E0(s32, s32);
+extern "C" void func_00009868(s32 arg0, VWStr *arg1, s32 arg2, s32 arg3);
+extern "C" void func_0000E500(void *, s32);
+
+struct Sub24_72F0 {
+    u8 pad0[4];
+    u8 unk4;
+};
+struct Sub38_72F0 {
+    u8 pad0[0x330];
+    s32 unk330;
+    u8 pad334[8];
+    s32 unk33C;
+};
+struct Sub1C_72F0 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual paf::View *GetView();
+};
+struct Obj72F0 {
+    u8 pad0[0x14];
+    void *unk14;
+    void *unk18;
+    Sub1C_72F0 *unk1C;
+    Class_000227B8Ex *unk20;
+    Sub24_72F0 *unk24;
+    u8 pad28[4];
+    s32 unk2C;
+    u8 pad30[8];
+    Sub38_72F0 *unk38;
+};
+
+extern "C" void func_000072F0(s32 arg0, Obj72F0 *arg1) {
+    if (arg1 == 0) {
+        return;
+    }
+    func_00010260(arg1->unk2C);
+    paf::PhWidget *root = (paf::PhWidget *)arg1->unk1C->GetView()->PageRoot((const char *)&D_000221AC);
+    struct { VWStr s; s32 pad[6]; } sp;
+    if (arg0 == 0) {
+        if (((s32 (*)(void))func_00006608)() != 5) {
+            return;
+        }
+        if (arg1->unk24->unk4 == 0) {
+            func_00010104(1, 0);
+            func_0000B22C(arg1->unk14, 0x80101014, (s32)func_000099B0);
+            return;
+        }
+        func_00010104(2, 1);
+        func_000065FC(2);
+        s32 sp20, sp24;
+        sp.s.len = 0;
+        sp.s.buf = (u16 *)&PRX_ZERO;
+        s32 idx = -1;
+        Class_000227B8Ex *l = arg1->unk20;
+        if (arg1->unk38->unk330 != 0) {
+            idx = arg1->unk38->unk33C;
+        }
+        void *item = func_00012CB4(l, idx);
+        func_0000978C(M2C_FIELD(item, void **, 0x1C), &sp20, &sp24);
+        func_00010104(1, 0);
+        vsh::BusyIcon_Inc();
+        const u16 *txt = (const u16 *)scePaf_BB3CBD19((s32)arg1->unk1C->GetView(), &D_00022200, -1);
+        func_00009868((s32)txt, &sp.s, sp24, sp20);
+        func_0000D7B0(arg1->unk2C, (s32)root->unk1D0, (s32)&sp, 2, (s32)func_000076E0, 2, 0, (s32)arg1);
+        void *obj18 = arg1->unk18;
+        func_0000E500(obj18, Job_Start(0, (s32 *)func_00007CB4, arg1, -1, -1, (s32 *)func_00006A64));
+        ((Str_000020C4 *)&sp)->~Str_000020C4();
+    } else {
+        func_00010104(3, 1);
+        func_000065FC(0xF);
+        paf::PhWidget *w = root->unk1D0;
+        s32 d2c = arg1->unk2C;
+        const u16 *txt = (const u16 *)scePaf_BB3CBD19((s32)arg1->unk1C->GetView(), &D_00022254, -1);
+        sp.s.buf = (u16 *)&PRX_ZERO;
+        sp.s.len = 0;
+        sp.s.Assign(txt);
+        func_0000D7B0(d2c, (s32)w, (s32)&sp, 0, (s32)func_00007900, 2, 1, (s32)arg1);
+        ((Str_000020C4 *)&sp)->~Str_000020C4();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000072F0);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008AC8);
 
@@ -532,7 +626,9 @@ void func_00007984(void *arg0, void *arg1) {
 }
 
 #if FW_VERSION == 100
+#if FW_VERSION != 100
 extern "C" void func_000072F0(void);
+#endif
 struct M133S { VWStr s; s32 pad[6]; };
 extern s32 D_00022294;
 extern "C" void func_00009868(s32 arg0, VWStr *arg1, s32 arg2, s32 arg3);
