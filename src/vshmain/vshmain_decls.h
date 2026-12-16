@@ -1109,7 +1109,10 @@ public:
     int GetFocusedItemIndex(int);
     void Redraw(int, int);
     void SetTopAlpha(float, float, float);
+    void SetOtherItemAlpha(float, float, float);
     void ShowLabel(int, float, float);
+    void HideLabel(int, float, float);
+    void IconMove(const vec4 &, float, float, bool);
     void InsertItem(int, int);
     static const char *WidgetType();
     void AnimIconStop(int, int);
@@ -1125,6 +1128,10 @@ public:
     s32 curList;                /* 0x338 (1.00): index of the focused column (main object's lists[]) */
     u8 unk33C[0x360 - 0x33C];
     PhXmBar **columns;          /* 0x360 (1.00) */
+};
+class PhXmList {
+public:
+    void BlinkEnd(float);
 };
 }
 namespace vsh {

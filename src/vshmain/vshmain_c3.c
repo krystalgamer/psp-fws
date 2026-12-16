@@ -37,7 +37,81 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000E85C);
 
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000ECAC);
+struct MpObjECAC {
+    void *vtable;
+    s32 refCount;
+    void *data;
+    s32 heap;
+    u32 size;
+    MpObjECAC(void *vt, const char *path) : vtable(vt), refCount(0), data(0), heap(0), size(0) {
+        data = File_AllocLoad(path, 0, 0, (s32 *)&size, 0);
+        if (data == 0) {
+            heap = 0;
+            size = 0;
+        }
+    }
+};
+
+struct LoaderECAC {
+    u8 pad0[0x10];
+    bool flags[0x10];
+    u8 pad20[0x4];
+    paf::MiconRCPtr<Mp_000094E4> ptr4;
+    paf::MiconRCPtr<Mp_00009514> ptr5;
+};
+
+extern "C" s32 func_0000ECAC(LoaderECAC *self, s32 kind, const char **pathPtr, s32 maxSize) {
+    SceIoStat st;
+    switch (kind) {
+    case 4: {
+        const char *p = *pathPtr;
+        self->flags[4] = 1;
+        if (sceIoGetstat(p, &st) != 0) {
+            return -0x3F4;
+        }
+        if ((s64)maxSize < st.st_size) {
+            return -0x3F5;
+        }
+        paf::MiconRCPtr<Mp_000094E4> *slot = &self->ptr4;
+        MpObjECAC *obj = new MpObjECAC(&D_0002ABE0, *pathPtr);
+        *slot = (Mp_000094E4 *)obj;
+        if (slot->ptr == 0) {
+            self->flags[kind] = 0;
+            return -0x3F6;
+        }
+        if (((MpObjECAC *)slot->ptr)->size > (u32)maxSize) {
+            *slot = 0;
+            return -0x3F5;
+        }
+        break;
+    }
+    case 5: {
+        const char *p = *pathPtr;
+        self->flags[5] = 1;
+        if (sceIoGetstat(p, &st) != 0) {
+            return -0x3F4;
+        }
+        if ((s64)maxSize < st.st_size) {
+            return -0x3F5;
+        }
+        paf::MiconRCPtr<Mp_00009514> *slot = &self->ptr5;
+        MpObjECAC *obj = new MpObjECAC(&D_0002ABD0, *pathPtr);
+        *slot = (Mp_00009514 *)obj;
+        if (slot->ptr == 0) {
+            self->flags[kind] = 0;
+            return -0x3F6;
+        }
+        if (((MpObjECAC *)slot->ptr)->size > 0x7D000U) {
+            *slot = 0;
+            return -0x3F5;
+        }
+        break;
+    }
+    default:
+        return -0x3F3;
+    }
+    return 0;
+}
 
 extern "C" void *func_0000EEE0(const char **path, s32 *outSize, s32 maxSize) {
     SceIoStat st;
@@ -302,7 +376,42 @@ INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002ABE0);
 INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002ABF0);
 
 
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0001DB84);
+struct VInfoFA40;
+extern "C" void func_0000FA40(VInfoFA40 *);
+extern "C" void func_0000FB94(void *);
+extern "C" void sceVshCommonGui_5D36BCE6(void *, float, float);
+
+extern const float D_0002AC64;
+
+extern "C" void func_0001DB84(paf::PhWidget *w) {
+    w->vfunc54(1, 0.0f);
+    w->KillTimerCB(0x1000003);
+    (*(paf::PhXmList **)((u8 *)D_0003089C->xmbar->columns + (D_0003089C->xmbar->curList << 2)))->BlinkEnd(10.0f);
+    float t = D_0002AC64;
+    D_0003089C->xmbar->SetTopAlpha(0.0f, t, 0.0f);
+    D_0003089C->xmbar->SetOtherItemAlpha(0.0f, t, 0.0f);
+    D_0003089C->xmbar->HideLabel(D_0003089C->xmbar->curList, 0.0f, 0.0f);
+    {
+        vec4 v(-80.0f, 85.0f, 0.0f, 1.0f);
+        D_0003089C->xmbar->IconMove(v, t, 0.0f, true);
+    }
+    paf::PhWidget *list = (paf::PhWidget *)D_0001A9C0->FindWidget("info_list");
+    func_0000FA40((VInfoFA40 *)list);
+    if (*(s32 *)((u8 *)D_0003089C + 0x24) != 0) {
+        func_0000FD5C(list);
+    } else {
+        if (D_0003089C->unk70 != 0) {
+            sceVshCommonGui_5D36BCE6(D_0003089C->unk70, t, 0.0f);
+        }
+        func_0000FB94(list);
+    }
+    {
+        vec4 v(1.0f, 0.0f, 0.0f, 1.0f);
+        w->SetAnim(0x1000003, 400.0f, 400.0f, 4, v);
+    }
+    D_0001A9D4 = vsh::SetButtonNavigationString_Back((const wchar_t *)scePaf_BB3CBD19(D_0003089C->unk5C, "msgsystem_back", -1));
+    vsh::ShowButtonNavigation_Back(true);
+}
 
 INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC20);
 
@@ -313,16 +422,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC54);
 INCLUDE_RODATA("nonmatchings/vshmain_c3", D_000186C8);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC64);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC68);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC6C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC70);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC74);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC78);
 
 // symbol: func_0000F8EC
 namespace paf { class PhXmBar4 : public PhXmBar { public: void IconMove(const vec4 &, float, float, bool) __asm__("_ZN3paf7PhXmBar8IconMoveERK4vec4ffb"); }; }
