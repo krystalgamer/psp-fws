@@ -9,7 +9,52 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_000175EC", func_000175EC);
+extern M2C_UNK D_0005CE78;
+struct VObj175EC_A {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void *v7(void *);
+};
+struct VObj175EC_B {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void *v3(s32, s32, s32);
+};
+struct VObj175EC_C {
+    virtual void v0();
+    virtual void v1();
+};
+struct Conv175EC {
+    void *vt;
+    u8 buf[0x800];
+    s32 size;
+    Conv175EC() : vt(&D_0005CE78), size(0x90) {}
+    ~Conv175EC() { vt = &D_0005CE78; }
+};
+extern "C" s32 func_000175EC(s32 a0, VObj175EC_A *a1, void *a2) {
+    char str[16];
+    s32 ret = 0;
+    if (func_00016CEC(a0, (s32) a1) == 0) {
+        VObj175EC_B *b = (VObj175EC_B *) a1->v7(a2);
+        if (func_00016CEC(a0, (s32) b) != 0) {
+            return 0;
+        }
+        VObj175EC_C *c = (VObj175EC_C *) b->v3(2, 1, 0);
+        if (c != 0) {
+            Conv175EC conv;
+            func_00017F3C((s32) &conv, (s32) c, str, 9);
+            c->v1();
+            ret = sce_paf_private_strtol(str, 0, 16);
+        }
+    }
+    return ret;
+}
 
 extern "C" s32 func_000175A0(s32 arg0, void *arg1);
 extern "C" s32 func_00017768(s32 arg0, void *arg1, s32 arg2);
@@ -24,9 +69,8 @@ extern "C" s32 func_000176EC(s32 arg0, void *arg1) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_000175EC(void);
 extern "C" s32 func_00017768(s32 arg0, void *arg1, s32 arg2) {
-    switch (func_000175EC()) {
+    switch (func_000175EC(arg0, (VObj175EC_A *) arg1, (void *) arg2)) {
         case 0x2030:
         case 0x100282E:
         case 0x10028B9:
@@ -46,10 +90,9 @@ extern "C" s32 func_00017768(s32 arg0, void *arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/music_plugin_000175EC", func_00017768);
 #endif
 
-extern "C" s32 func_000175EC(void);
-extern "C" s32 func_000177DC(void) {
+extern "C" s32 func_000177DC(s32 arg0, VObj175EC_A *arg1, void *arg2) {
     s32 r = 0x14;
-    switch (func_000175EC()) {
+    switch (func_000175EC(arg0, arg1, arg2)) {
     case 0x2030: r = 5; break;
     case 0x100282E: r = 0xA; break;
     case 0x10028B9: r = 0xC; break;
@@ -62,9 +105,9 @@ extern "C" s32 func_000177DC(void) {
     return r;
 }
 
-extern "C" s32 func_000178C0(void) {
+extern "C" s32 func_000178C0(s32 arg0, VObj175EC_A *arg1, void *arg2) {
     s32 r = 0;
-    switch (func_000175EC()) {
+    switch (func_000175EC(arg0, arg1, arg2)) {
     case 0x2030:
     case 0x100282E:
     case 0x10028B9:
