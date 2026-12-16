@@ -1107,8 +1107,67 @@ INCLUDE_ASM("nonmatchings/registry", func_0000140C);
 INCLUDE_ASM("nonmatchings/registry", func_000014A8);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION == 100
+s32 func_000012B0(const char *name, SceRegIregHeader *hdr)
+{
+	SceRegIndexEntry tmpl;
+	s32 nwritten;
+	s32 fd;
+	s32 ret;
+	SceRegIndexEntry *buf;
+	SceRegIndexEntry *p;
+	u32 i;
+
+	ret = 0x80084E21;
+	fd = regCreateFile(name);
+	if (fd == -1) {
+		goto done;
+	}
+	if (regWriteFile(hdr, 1, sizeof(SceRegIregHeader), fd, &nwritten) != 0) {
+		goto err_io;
+	}
+	ret = func_00001608(fd, hdr->bitmapSize, 0, 0);
+	if (ret != 0) {
+	err_io:
+		ret = 0x80084E23;
+	done:
+		return ret;
+	}
+	memset(&tmpl, 0, sizeof(tmpl));
+	tmpl.unk6 = 0xFFFF;
+	memset(tmpl.blocks, -1, 9);
+	buf = regAlloc(hdr->entriesSize);
+	if (buf == NULL) {
+		goto err_nomem;
+	}
+	p = buf;
+	for (i = 0; i < hdr->blockCount; i++, p++) {
+		*p = tmpl;
+	}
+	if (func_00001608(fd, hdr->entriesSize, (s32)buf, hdr->entriesSize) != 0) {
+		ret = 0x80084E23;
+		goto err_free;
+	}
+	regFree(buf);
+	ret = regCloseFile(fd);
+	if (ret == 0) {
+		return 0;
+	}
+	ret = 0x80084E26;
+err_free:
+	if (buf != NULL) {
+		regFree(buf);
+	}
+	return ret;
+err_nomem:
+	ret = 0x80082712;
+	goto err_free;
+}
+#elif FW_VERSION < 103
 INCLUDE_ASM("nonmatchings/registry", func_000012B0);
+#endif
+
+#if FW_VERSION < 103
 
 s32 func_00001560(const char *name, SceRegIregHeader *hdr)
 {
