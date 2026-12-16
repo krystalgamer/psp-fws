@@ -532,7 +532,29 @@ s32 func_00002778(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/umd9660_t780", func_0000281C);
+s32 func_0000281C(s32 *list, s32 *count) {
+    s32 ret = 0;
+    s32 n = 0;
+    s32 i;
+
+    sceKernelWaitSema(D_00005D90.semaId, 1, NULL);
+    if (D_00007000 == NULL) {
+        *count = 0;
+        *list = 0;
+        sceKernelSignalSema(D_00005D90.semaId, 1);
+        return (s32)0x80010016;
+    }
+    for (i = 0; i < D_00005D90.maxFiles; i++) {
+        if (D_00007000[i].iob != NULL || D_00007000[i].drive != NULL) {
+            list[n] = i;
+            n++;
+            *count = n;
+            ret = (s32)0x80010016;
+        }
+    }
+    sceKernelSignalSema(D_00005D90.semaId, 1);
+    return ret;
+}
 
 SceUmd9660File *func_00002910(SceIoIob *iob) {
     s32 i;
