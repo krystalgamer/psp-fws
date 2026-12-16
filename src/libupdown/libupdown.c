@@ -11,7 +11,31 @@
 #include "libupdown_decls.h"
 #include "libupdown_hand.h"
 
+#if FW_VERSION == 100
+s32 func_00000000(u8 *buf, u32 len, u32 *out) {
+    s32 ret = 0;
+    u32 pos = 0;
+    s32 found = 0;
+
+    *out = 0;
+    while (pos < len && found != 1) {
+        pos += func_00000480(buf + pos, len - pos);
+        ret = func_000002A0(buf + pos, len - pos, D_00003090);
+        if (ret == 1) {
+            ret = func_00000250(buf + pos, len - pos, out);
+            if (ret == 0) {
+                found = 1;
+            } else if (ret == (s32)0x805F0004) {
+                break;
+            }
+        }
+        pos += func_000004F8(buf + pos, len - pos);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_00000000);
+#endif
 
 #if FW_VERSION < 271
 void func_0000016C(void *arg0) {
