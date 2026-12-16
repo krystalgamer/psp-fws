@@ -1085,13 +1085,9 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA48);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA4C);
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001855C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAD4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAEC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AB04);
+#endif
 
 #if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000185BC);
@@ -1277,7 +1273,70 @@ void func_0000DD94(void *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+extern const char D_0002AA1C[];
+extern const char D_0002AA2C[];
+extern const char D_0002AA3C[];
+extern const char D_0002AA48[];
+extern const char D_0002AA4C[];
+extern "C" Str_00003E3C func_0000B058(Unk_D_0003089C *, const char *);
+extern "C" s32 func_0000E85C(void *, s32, Str_00003E3C, s32);
+extern "C" s32 func_0000ECAC(void *, s32, Str_00003E3C, s32);
+struct UnkC0_DDE0 {
+    u8 pad0[0x10];
+    u8 loaded[8];
+};
+struct MgrDDE0 {
+    u8 pad0[0x34];
+    s32 unk34;
+    u8 pad38[0x88];
+    UnkC0_DDE0 *unkC0;
+};
+extern "C" s32 func_0000DDE0(Unk_D_0003089C *m_, s32 slot, s32 maxSize) {
+    MgrDDE0 *m = (MgrDDE0 *)m_;
+    if (m->unk34 == 3) {
+        m->unkC0->loaded[slot] = 0;
+        return -1;
+    }
+    Str_00003E3C path;
+    switch (slot) {
+    case 0: path = func_0000B058(m_, D_0002AA1C); break;
+    case 1: path = func_0000B058(m_, D_0002AA2C); break;
+    case 2: path = func_0000B058(m_, D_0002AA3C); break;
+    case 4: path = func_0000B058(m_, D_0002AA48); break;
+    case 5: path = func_0000B058(m_, D_0002AA4C); break;
+    default: return -1;
+    }
+    switch (slot) {
+    case 0:
+    case 1:
+    case 2:
+        return func_0000E85C(m->unkC0, slot, path, maxSize);
+    case 4:
+    case 5:
+        if (m->unk34 == 1) {
+            m->unkC0->loaded[slot] = 0;
+            return -1;
+        } else {
+            s32 r = func_0000ECAC(m->unkC0, slot, path, maxSize);
+            if (r != -0x3F4 && slot == 5) {
+                m->unk34 = 2;
+            }
+            return r;
+        }
+    default:
+        return -1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DDE0);
+#endif
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAD4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAEC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AB04);
 
 #if FW_VERSION == 100
 extern char D_0002AAD4[];
