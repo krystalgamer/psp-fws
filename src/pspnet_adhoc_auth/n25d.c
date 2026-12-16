@@ -573,7 +573,34 @@ next:
 
 INCLUDE_ASM("nonmatchings/n25d", func_0000178C);
 
-INCLUDE_ASM("nonmatchings/n25d", func_00001A34);
+void func_00001A34(AuthCtx *ctx, Peer *peer)
+{
+    int locked;
+    struct {
+        u8 bb[0xA0];
+        AuthKey key;
+    } data;
+    struct mbuf *m;
+
+    locked = func_00003FBC();
+    if (peer != NULL) {
+        if (peer->state != 5)
+            goto out;
+        if (__builtin_expect(ctx->unk0 == 2, 0) || __builtin_expect(sceAdhocBBAuth1(&peer->sa, data.bb) < 0, 0)) {
+            func_00003E5C(ctx, peer, 0);
+            func_00003BB0(ctx, peer);
+            goto out;
+        }
+        data.key = ctx->key;
+        m = func_0000268C(ctx, 3, &data);
+        if (m != NULL) {
+            send_pkt(ctx, m, peer->sa.mac.data);
+        }
+        func_00003E5C(ctx, peer, 1);
+    }
+out:
+    func_00003AC8(locked);
+}
 
 void func_0000203C(AuthCtx *ctx)
 {
