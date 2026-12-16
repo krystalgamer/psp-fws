@@ -175,9 +175,36 @@ extern "C" s32 func_0001E778(const char *name) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", _ZN9PhDcimDirC2E12Str_0000389C);
+PhDcimDir::PhDcimDir(Str_0000389C p) : PhDirBase(p) {
+    PhIoDirent dent;
+    PhIoStat st;
+    u8 priv[0x110];
+    PhIoDirent *pd = &dent;
+    s32 dfd;
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", _ZN9PhDcimDirC1E12Str_0000389C);
+    dent.d_private = priv;
+    dfd = sceIoDopen(p.buf);
+    if (dfd < 0) {
+        goto done;
+    }
+    while (sceIoDread(dfd, pd) > 0) {
+        Str_0000389C full = func_0001FCCC(p.buf, pd->d_name);
+        st = pd->d_stat;
+        const char *shortName = (const char *) pd->d_private;
+        if ((st.st_mode & 0x1000) != 0) {
+            if (func_0001E778(shortName) != 0) {
+                PhDcfDir *dcf = new PhDcfDir(full);
+                func_00021864((PArr_00018B30 *) &folders, (const s32 *) &dcf);
+                Arr_0001FAA4 sub = dcf->GetFiles();
+                for (u32 i = 0; i < (u32) sub.count; i++) {
+                    func_000218D8((PArr_00018B30 *) &files, &((s32 *) sub.data)[i]);
+                }
+            }
+        }
+    }
+    sceIoDclose(dfd);
+done:;
+}
 
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01DF5C", D_00025040);

@@ -34,3 +34,4 @@ _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_ = func_00020E98;
 _ZN12Arr_0001F8C4C1ERK17Arr_0001F8C4Alloc = func_000219D0;
 func_00012DD4 = _ZN15PhSlideshowListC2EP11PhEntryNodeb;
 func_00013074 = _ZN15PhSlideshowListC1EP11PhEntryNodeb;
+_ZNK8PhDcfDir8GetFilesEv = func_0002108C;

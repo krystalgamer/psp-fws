@@ -1755,6 +1755,7 @@ public:
 class PhDcfDir : public PhDirBase {
 public:
     PhDcfDir(Str_0000389C p);
+    Arr_0001FAA4 GetFiles() const;
     s32 unkC;
     Arr_0001F994 files;         /* +0x10 */
 };
