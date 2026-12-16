@@ -563,7 +563,47 @@ extern "C" s32 func_0001A7BC(s32 arg0, u8 arg1, u32 arg2) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_0001A80C);
 
+#if FW_VERSION == 100
+struct Obj1A970 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40();
+    virtual s32 GetCount();
+    u8 pad4[0x78];
+    s32 *table;
+};
+extern "C" s32 func_0001A970(Obj1A970 *self, s32 idx) {
+    s32 count = self->GetCount();
+    if (idx >= count || idx < 0) {
+        return 0x80070057;
+    }
+    s32 key = idx;
+    if (self->table != 0) {
+        key = self->table[idx];
+    }
+    s32 r = func_0001A80C((s32)self, 1);
+    if (r < 0) {
+        return r;
+    }
+    if (self->table == 0) {
+        return 0x8000FFFF;
+    }
+    s32 n = self->GetCount();
+    for (s32 i = 0; i < n; i++) {
+        if (self->table[i] == key) {
+            s32 tmp = self->table[0];
+            self->table[i] = tmp;
+            self->table[0] = key;
+            return 0;
+        }
+    }
+    return 0x8000FFFF;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_0001A970);
+#endif
 
 u32 func_0001AA60(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 124) != 0;

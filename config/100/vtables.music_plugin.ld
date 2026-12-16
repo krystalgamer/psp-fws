@@ -113,6 +113,7 @@ func_00050644 = _ZThn8_N14Class_00060B50D1Ev;
 __divdi3 = func_00058090;
 __cmpdi2 = func_00058054;
 __muldf3 = func_00058AB0;
+__divdf3 = func_00058E28;
 __floatsidf = func_0005904C;
 __fixdfsi = func_00059128;
 func_0002DB84 = _ZN14Class_0005E098C2ERKS_;
