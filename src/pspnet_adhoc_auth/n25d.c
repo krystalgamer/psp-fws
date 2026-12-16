@@ -470,7 +470,79 @@ struct sa *func_00001848(const unsigned char *mac)
 	return p;
 }
 
+#if FW_VERSION == 100
+typedef struct {
+    s32 unk0;
+    s32 mbxId;
+    s32 unk8;
+    u32 flags;
+} AuthCtx1B84;
+
+typedef struct {
+    u8 pad[0x2F0];
+    u32 flags;
+} AuthPeer1B84;
+
+typedef struct {
+    s32 hdr[2];
+    s32 type;
+    AuthPeer1B84 *peer;
+} AuthMsg1B84;
+
+s32 func_00001B84(SceSize args, void *argp) {
+    AuthCtx1B84 *ctx = *(AuthCtx1B84 **)argp;
+    AuthMsg1B84 *msg;
+    s32 intr;
+
+    while (sceKernelReceiveMbx(ctx->mbxId, (void **)&msg, NULL) >= 0) {
+        AuthPeer1B84 *peer = msg->peer;
+        switch (msg->type) {
+        case 0:
+            intr = sceKernelCpuSuspendIntr();
+            ctx->flags &= ~1;
+            sceKernelCpuResumeIntr(intr);
+            func_00001CE4(ctx);
+            break;
+        case 3:
+            intr = sceKernelCpuSuspendIntr();
+            ctx->flags &= ~2;
+            sceKernelCpuResumeIntr(intr);
+            func_0000203C(ctx);
+            break;
+        case 1:
+            intr = sceKernelCpuSuspendIntr();
+            peer->flags &= ~0x10;
+            sceKernelCpuResumeIntr(intr);
+            func_0000178C(ctx, peer);
+            break;
+        case 2:
+            intr = sceKernelCpuSuspendIntr();
+            peer->flags &= ~0x20;
+            sceKernelCpuResumeIntr(intr);
+            func_00001A34(ctx, peer);
+            break;
+        case 4:
+            intr = sceKernelCpuSuspendIntr();
+            peer->flags &= ~0x80;
+            sceKernelCpuResumeIntr(intr);
+            func_000021D8(ctx, peer);
+            break;
+        case 5:
+            intr = sceKernelCpuSuspendIntr();
+            peer->flags &= ~0x40;
+            sceKernelCpuResumeIntr(intr);
+            func_00001FE8(ctx, peer);
+            break;
+        case 6:
+            func_00002520(ctx);
+            return 0;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/n25d", func_00001B84);
+#endif
 
 void func_00001CE4(AuthCtx *ctx)
 {
