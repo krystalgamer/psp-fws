@@ -106,7 +106,11 @@ int func_000025C0(const void *s1, const void *s2, int n) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+u8 *memcpy(u8 *arg0, u8 *arg1, s32 arg2) {
+#else
 u8 *func_00002600(u8 *arg0, u8 *arg1, s32 arg2) {
+#endif
     s32 var_a2;
     u8 *var_a1;
     u8 *var_v0;
