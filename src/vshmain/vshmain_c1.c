@@ -42,7 +42,40 @@ void func_0000ECA4(s32 arg0) {
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_0000FC30), (void*) (0));
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00005D88);
+extern "C" void func_00009630(void *, void *, paf::PhXmBar *);
+extern "C" void func_00009D58(Unk_D_0003089C *);
+inline paf::PhEvent::~PhEvent() {}
+struct UnkB8_5D88 {
+    u8 pad0[0x58];
+    s32 (*unk58)(void);
+    s32 (*unk5C)(void);
+};
+struct PhWidget_5D88 {
+    virtual s32 IsType(const char *);
+};
+struct Mgr5D88 {
+    u8 pad[0x128];
+    Mgr5D88(paf::PhXmBar *b) { func_00009630(this, D_0001A9C0, b); }
+};
+static inline paf::PhXmBar *CastXmBar(paf::PhWidget *w) {
+    return (w != 0 && ((PhWidget_5D88 *)w)->IsType(paf::PhXmBar::WidgetType())) ? (paf::PhXmBar *)w : 0;
+}
+extern "C" void func_00005D88(paf::PhWidget *w) {
+    D_0003089C = (Unk_D_0003089C *)new Mgr5D88(CastXmBar(w));
+    func_00009D58(D_0003089C);
+    if (D_0003089C->unkB8 != 0) {
+        paf::PhEvent ev;
+        *(u32 *)((u8 *)&ev + 4) = (*(u32 *)((u8 *)&ev + 4) & 0xFFFF0000) | 0x400;
+        ev.unkC = ((UnkB8_5D88 *)D_0003089C->unkB8)->unk58();
+        ev.unk10 = 0;
+        func_0000775C(&ev);
+        *(u32 *)((u8 *)&ev + 4) = (*(u32 *)((u8 *)&ev + 4) & 0xFFFF0000) | 0x401;
+        ev.unkC = ((UnkB8_5D88 *)D_0003089C->unkB8)->unk5C();
+        ev.unk10 = 0;
+        func_0000775C(&ev);
+    }
+    w->SetInterval(0x76, 0.16f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00005ED8, 0);
+}
 
 void func_00005ED8(s32 arg0) {
     if (M2C_FIELD(D_0003089C, s32 *, 0xC) == 0) {
