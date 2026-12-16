@@ -788,6 +788,218 @@ void func_000027F8(AuthCtx *ctx, char *buf, int len)
 	func_00003AC8(locked);
 }
 
+#if FW_VERSION == 100
+void func_00002694(AuthCtx *ctx, Peer *peer, char *pkt)
+{
+	AuthBuf buf;
+	struct mbuf *m;
+	int s;
+
+	if (ctx->unk0 != 1)
+		return;
+	if (ctx->npeers >= ctx->unkA8)
+		return;
+	if (peer != NULL)
+		return;
+	peer = sceNetMallocInternal(0x2FC);
+	if (peer == NULL)
+		return;
+	func_00003674(ctx, peer, pkt + 6, pkt + 0x14);
+	if (sceAdhocBBAuth1(&peer->sa, &buf) < 0) {
+		func_00003BB0(ctx, peer);
+		return;
+	}
+	buf.key = ctx->key;
+	m = func_0000268C(ctx, 3, &buf);
+	*(AuthBuf *)((char *)peer + 0x15C) = buf;
+	if (m != NULL) {
+		send_pkt(ctx, m, peer->sa.mac.data);
+	}
+	M2C_FIELD(peer, int *, 0x2EC) = 0;
+	s = sceKernelCpuSuspendIntr();
+	if (M2C_FIELD(peer, int *, 0x2DC) > 0) {
+		sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2DC));
+		M2C_FIELD(peer, int *, 0x2DC) = 0;
+	}
+	M2C_FIELD(peer, int *, 0x2DC) = sceKernelSetAlarm(ctx->unkDC, func_00003514, (char *)peer + 0x27C);
+	sceKernelCpuResumeIntr(s);
+	func_00003E5C(ctx, peer, 1);
+}
+
+void func_00002934(AuthCtx *ctx, Peer *peer, char *pkt)
+{
+	SaKey key;
+	AuthBuf3 buf3;
+	struct mbuf *m;
+	int s;
+
+	if (ctx->unk0 != 1)
+		return;
+	if (ctx->npeers >= ctx->unkA8)
+		return;
+	if (sceAdhocBBAuth2(&key, pkt + 0x14, &buf3) < 0)
+		return;
+	if (peer == NULL) {
+		peer = sceNetMallocInternal(0x2FC);
+		if (peer == NULL)
+			return;
+		func_00003674(ctx, peer, pkt + 6, pkt + 0xB4);
+	} else {
+		if (peer->state == 5) {
+			s = sceKernelCpuSuspendIntr();
+			if (M2C_FIELD(peer, int *, 0x2E0) > 0) {
+				sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2E0));
+				M2C_FIELD(peer, int *, 0x2E0) = 0;
+			}
+			sceKernelCpuResumeIntr(s);
+			func_00003E5C(ctx, peer, 0);
+		} else if (peer->state == 2 || peer->state == 3) {
+			s = sceKernelCpuSuspendIntr();
+			if (M2C_FIELD(peer, int *, 0x2DC) > 0) {
+				sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2DC));
+				M2C_FIELD(peer, int *, 0x2DC) = 0;
+			}
+			sceKernelCpuResumeIntr(s);
+			func_00003E5C(ctx, peer, 0);
+		} else if (peer->state == 4) {
+			s = sceKernelCpuSuspendIntr();
+			if (M2C_FIELD(peer, int *, 0x2E8) > 0) {
+				sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2E8));
+				M2C_FIELD(peer, int *, 0x2E8) = 0;
+			}
+			sceKernelCpuResumeIntr(s);
+			s = sceKernelCpuSuspendIntr();
+			if (M2C_FIELD(peer, int *, 0x2E4) > 0) {
+				sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2E4));
+				M2C_FIELD(peer, int *, 0x2E4) = 0;
+			}
+			sceKernelCpuResumeIntr(s);
+			func_00003E5C(ctx, peer, 0);
+		}
+	}
+	if (peer->state == 0) {
+		peer->sa.key = key;
+		m = func_0000268C(ctx, 4, &buf3);
+		if (m != NULL) {
+			send_pkt(ctx, m, peer->sa.mac.data);
+		}
+		s = sceKernelCpuSuspendIntr();
+		if (M2C_FIELD(peer, int *, 0x2DC) > 0) {
+			sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2DC));
+			M2C_FIELD(peer, int *, 0x2DC) = 0;
+		}
+		M2C_FIELD(peer, int *, 0x2DC) = sceKernelSetAlarm(ctx->unkDC, func_00003514, (char *)peer + 0x27C);
+		sceKernelCpuResumeIntr(s);
+		func_00003E5C(ctx, peer, 3);
+	} else if (peer->state == 1) {
+		unsigned int delay;
+		int s2;
+
+		s = sceKernelCpuSuspendIntr();
+		if (M2C_FIELD(peer, int *, 0x2DC) > 0) {
+			sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2DC));
+			M2C_FIELD(peer, int *, 0x2DC) = 0;
+		}
+		sceKernelCpuResumeIntr(s);
+		delay = (sceKernelGetSystemTimeLow() % (unsigned int)(ctx->unkDC * 2)) + 1;
+		s2 = sceKernelCpuSuspendIntr();
+		if (M2C_FIELD(peer, int *, 0x2E0) > 0) {
+			sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2E0));
+			M2C_FIELD(peer, int *, 0x2E0) = 0;
+		}
+		M2C_FIELD(peer, int *, 0x2E0) = sceKernelSetAlarm(delay, func_0000356C, (char *)peer + 0x294);
+		sceKernelCpuResumeIntr(s2);
+		func_00003E5C(ctx, peer, 5);
+	}
+}
+
+void func_000032C4(AuthCtx *ctx, Peer *peer, char *pkt)
+{
+	SaKey key;
+	AuthBuf2 buf2;
+	struct mbuf *m;
+	int s;
+	int s2;
+
+	if (ctx->unk0 != 1)
+		return;
+	if (peer == NULL)
+		return;
+	if (peer->state != 1)
+		return;
+	key = peer->sa.key;
+	if (sceAdhocBBAuth3(&key, pkt + 0x14, &buf2) < 0)
+		return;
+	s = sceKernelCpuSuspendIntr();
+	if (M2C_FIELD(peer, int *, 0x2DC) > 0) {
+		sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2DC));
+		M2C_FIELD(peer, int *, 0x2DC) = 0;
+	}
+	sceKernelCpuResumeIntr(s);
+	peer->sa.key = key;
+	m = func_0000268C(ctx, 5, &buf2);
+	*(AuthBuf2 *)((char *)peer + 0x15C) = buf2;
+	if (m != NULL) {
+		send_pkt(ctx, m, peer->sa.mac.data);
+	}
+	M2C_FIELD(peer, int *, 0x2EC) = 0;
+	s2 = sceKernelCpuSuspendIntr();
+	if (M2C_FIELD(peer, int *, 0x2DC) > 0) {
+		sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2DC));
+		M2C_FIELD(peer, int *, 0x2DC) = 0;
+	}
+	M2C_FIELD(peer, int *, 0x2DC) = sceKernelSetAlarm(ctx->unkDC, func_00003514, (char *)peer + 0x27C);
+	sceKernelCpuResumeIntr(s2);
+	func_00003E5C(ctx, peer, 2);
+}
+
+void func_00003540(AuthCtx *ctx, Peer *peer, char *pkt)
+{
+	SaKey key;
+	char buf4[0x60];
+	struct mbuf *m;
+	int s;
+	int s2;
+
+	if (ctx->unk0 != 1)
+		return;
+	if (peer == NULL)
+		return;
+	if (peer->state != 3)
+		return;
+	key = peer->sa.key;
+	if (sceAdhocBBAuth4(&key, pkt + 0x14, buf4) < 0)
+		return;
+	s = sceKernelCpuSuspendIntr();
+	if (M2C_FIELD(peer, int *, 0x2DC) > 0) {
+		sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2DC));
+		M2C_FIELD(peer, int *, 0x2DC) = 0;
+	}
+	sceKernelCpuResumeIntr(s);
+	peer->sa.key = key;
+	m = func_0000268C(ctx, 6, buf4);
+	M2C_FIELD(peer, int *, 0x2F4) = 0;
+	M2C_FIELD(peer, int *, 0x2F8) = 0;
+	if (m != NULL) {
+		send_pkt(ctx, m, peer->sa.mac.data);
+	}
+	s2 = sceKernelCpuSuspendIntr();
+	if (M2C_FIELD(peer, int *, 0x2E8) > 0) {
+		sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2E8));
+		M2C_FIELD(peer, int *, 0x2E8) = 0;
+	}
+	M2C_FIELD(peer, int *, 0x2E8) = sceKernelSetAlarm(ctx->unkE8, func_000035C4, (char *)peer + 0x2C4);
+	sceKernelCpuResumeIntr(s2);
+	s2 = sceKernelCpuSuspendIntr();
+	if (M2C_FIELD(peer, int *, 0x2E4) > 0) {
+		sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2E4));
+		M2C_FIELD(peer, int *, 0x2E4) = 0;
+	}
+	M2C_FIELD(peer, int *, 0x2E4) = sceKernelSetAlarm(ctx->unkE4, func_0000361C, (char *)peer + 0x2AC);
+	sceKernelCpuResumeIntr(s2);
+	func_00003E5C(ctx, peer, 4);
+}
+#else
 INCLUDE_ASM("nonmatchings/n25d", func_00002694);
 
 INCLUDE_ASM("nonmatchings/n25d", func_00002934);
@@ -795,6 +1007,7 @@ INCLUDE_ASM("nonmatchings/n25d", func_00002934);
 INCLUDE_ASM("nonmatchings/n25d", func_000032C4);
 
 INCLUDE_ASM("nonmatchings/n25d", func_00003540);
+#endif
 
 void func_000037C8(AuthCtx *ctx, Peer *peer, char *pkt)
 {
