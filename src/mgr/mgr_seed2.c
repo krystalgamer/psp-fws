@@ -272,7 +272,138 @@ INCLUDE_ASM("nonmatchings/mgr_seed2", sceMgrMSInvalidateICV);
 
 INCLUDE_ASM("nonmatchings/mgr_seed2", sceMgrMSWriteSeqPage);
 
+#if FW_VERSION == 100
+s32 sceMgrMSWritePoolPage(s32 fd, u8 *buf) {
+    MgrMsMap *map = &g_mgrMsCtrl.info.map;
+    s32 *poolBlk = map->poolBlk;
+    s32 idx;
+    s32 saved0, saved1;
+    s32 ret;
+    s32 pos;
+    s32 eraseBlk;
+    s32 blk;
+    s32 segBlocks;
+
+    ret = func_00006030();
+    if (ret < 0) {
+        return ret;
+    }
+    sceKernelPowerLock(0);
+    ret = func_00005194(fd, 2);
+    if (ret < 0) {
+        goto unlock;
+    }
+    while (1) {
+        if (map->poolValid < 0) {
+            ret = 0x80505003;
+            goto unlock;
+        }
+        if (poolBlk[0] < 0 || poolBlk[1] < 0) {
+            ret = func_00008204(fd, map->poolValid);
+            if (ret < 0) {
+                if (ret == (s32)0x80505003) {
+                    map->poolValid = -1;
+                }
+                goto unlock;
+            }
+        }
+        saved0 = (func_00008EB0(&idx, g_mgrMsCtrl.info.map.poolPos[0]) >= 0) ? poolBlk[idx] : -1;
+        saved1 = (func_00008EB0(&idx, g_mgrMsCtrl.info.map.poolPos[1]) >= 0) ? poolBlk[idx] : -1;
+        segBlocks = g_mgrMsCtrl.info.segBlocks;
+        if (g_mgrMsCtrl.info.map.poolPos[0] >= 0) {
+            pos = g_mgrMsCtrl.info.map.poolPos[0];
+        } else if (g_mgrMsCtrl.info.map.poolPos[1] >= 0) {
+            pos = g_mgrMsCtrl.info.map.poolPos[1];
+        } else {
+            pos = -1;
+        }
+        pos = func_00008EB0(&idx, pos + 1);
+        eraseBlk = -1;
+        while (1) {
+            blk = poolBlk[idx];
+            if (blk < 0) {
+                goto retry_outer;
+            }
+            if (eraseBlk >= 0) {
+                break;
+            }
+            ret = func_00008460(fd, blk, pos, 1);
+            if (ret < 0) {
+                if (ret == (s32)0x80505003) {
+                    pos = 0;
+                    poolBlk[idx] = -1;
+                    goto retry_outer;
+                }
+                if (ret != (s32)0x80504003) {
+                    goto unlock;
+                }
+                idx ^= 1;
+                eraseBlk = poolBlk[idx];
+                pos = 0;
+                continue;
+            }
+            if (ret != pos) {
+                pos = ret;
+            }
+            if (pos == segBlocks - 1) {
+                eraseBlk = poolBlk[idx ^ 1];
+            }
+            break;
+        }
+        if (eraseBlk >= 0) {
+            if (saved0 == eraseBlk) {
+                g_mgrMsCtrl.info.map.poolPos[0] = -1;
+            }
+            if (saved1 == eraseBlk) {
+                g_mgrMsCtrl.info.map.poolPos[1] = -1;
+            }
+            ret = func_00006A20(fd, eraseBlk, (u8 *)&D_00009BD8);
+            if (ret < 0) {
+                if (ret != (s32)0x80505003) {
+                    goto unlock;
+                }
+                if (eraseBlk == poolBlk[0]) {
+                    poolBlk[0] = -1;
+                } else if (eraseBlk == poolBlk[1]) {
+                    poolBlk[1] = -1;
+                }
+                continue;
+            }
+        }
+        ret = func_00006EAC(fd, blk, pos, (s32)buf, (u8 *)&D_00009BD8);
+        if (ret < 0) {
+            if (ret != (s32)0x80505003) {
+                goto unlock;
+            }
+            poolBlk[idx] = -1;
+            continue;
+        }
+        ret = func_00006C40(fd, blk, pos, (s32)&D_0000B050, NULL);
+        if (ret < 0) {
+            if (ret == (s32)0x80505001 || ret == (s32)0x80505002) {
+                goto unlock;
+            }
+            if (ret == (s32)0x80505003) {
+                poolBlk[idx] = -1;
+                continue;
+            }
+            ret = 0;
+        }
+        if (g_mgrMsCtrl.info.map.poolPos[0] >= 0) {
+            g_mgrMsCtrl.info.map.poolPos[1] = g_mgrMsCtrl.info.map.poolPos[0];
+        }
+        g_mgrMsCtrl.info.map.poolPos[0] = segBlocks * idx + pos;
+        break;
+retry_outer:;
+    }
+unlock:
+    sceKernelPowerUnlock(0);
+    func_0000608C();
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mgr_seed2", sceMgrMSWritePoolPage);
+#endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/mgr_seed2", func_00008274);
