@@ -324,7 +324,88 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00025008);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024168);
 
+#if FW_VERSION == 100
+struct PhOrientItem2;
+extern "C" {
+extern char D_00024168[];
+s32 func_0001DDE8(PhOrientItem2 *);
+}
+struct Item1D690 {
+    u8 pad0[0x54];
+    Class_000250D0 **ptr;
+};
+static inline PhMapVal *find_tag_1d690(PhOwnedMap *m, s32 tag) {
+    if (m == 0) {
+        return 0;
+    }
+    s32 k = tag;
+    PhMapIt it = PhMapFind((PhIntMap *)m, k);
+    return (it != PhMapIt(0)) ? it.Value() : 0;
+}
+extern "C" Str_0000389C func_0001D690(Item1D690 *self, u32 tag) {
+    Class_000250D0 *exif = *(Class_000250D0 **)((char *)self->ptr + 0x14);
+    if (exif != 0) {
+        switch (tag) {
+        case 1: {
+            PhMapVal *v = find_tag_1d690(exif->map2, 0x9003);
+            if (v != 0) {
+                return func_0002CAC0(v);
+            }
+            break;
+        }
+        case 2: {
+            PhMapVal *v = find_tag_1d690(exif->map2, 0x9004);
+            if (v != 0) {
+                return func_0002CAC0(v);
+            }
+            break;
+        }
+        case 3: {
+            PhMapVal *v = find_tag_1d690(exif->map0, 0x132);
+            if (v != 0) {
+                return func_0002CAC0(v);
+            }
+            break;
+        }
+        case 4: {
+            PhMapVal *v = find_tag_1d690(exif->map2, 0xA002);
+            if (v != 0) {
+                char buf[0x10];
+                sce_paf_private_sprintf(buf, "%d", func_0002CAA8((struct Unk_func_0002CAA8_0 *)v));
+                return Str_0000389C(buf);
+            }
+            break;
+        }
+        case 5: {
+            PhMapVal *v = find_tag_1d690(exif->map2, 0xA003);
+            if (v != 0) {
+                char buf[0x10];
+                sce_paf_private_sprintf(buf, "%d", func_0002CAA8((struct Unk_func_0002CAA8_0 *)v));
+                return Str_0000389C(buf);
+            }
+            break;
+        }
+        case 6: {
+            PhMapVal *v = find_tag_1d690(exif->map0, 0x110);
+            if (v != 0) {
+                Str_0000389C s = func_0002CAC0(v);
+                return s;
+            }
+            break;
+        }
+        case 0:
+        default:
+            break;
+        }
+        if (exif != 0) {
+            Job_Start(0, (void *)func_0001DDE8, self, -1, -1, (M2C_UNK *)func_0001DE58);
+        }
+    }
+    return Str_0000389C(D_00024168);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001D690);
+#endif
 
 void func_0001D8DC(void **arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
