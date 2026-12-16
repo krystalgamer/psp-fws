@@ -9,7 +9,49 @@
 inline Class_00025008::~Class_00025008() {
 }
 
+#if FW_VERSION == 100
+struct Arr1B53C {
+    s32 *data;
+    s32 count;
+    s32 capacity;
+    s32 &operator[](u32 idx) { return data[idx]; }
+    void Clear() { ((Arr_0001E364 *)this)->Clear(); }
+};
+struct Obj1B53C {
+    u8 pad0[0x28];
+    s32 unk28;
+    u8 pad2C[0xC];
+    void *unk38;
+    Arr1B53C arr3C;
+};
+extern "C" void func_0001B53C(Obj1B53C *o) {
+    Arr1B53C *arr = &o->arr3C;
+    u32 n = (u32)arr->count;
+    if (n != 0) {
+        s32 tmp[n];
+        for (u32 i = 0; i < n; i++) {
+            func_0001A6C8(o->arr3C[i]);
+            tmp[i] = o->arr3C[i];
+            if (__builtin_expect(o->unk38 != 0, 1)) {
+                if (Job_isCanceled((s32)o->unk38) != 0) {
+                    return;
+                }
+            }
+        }
+        sce_paf_private_qsort(tmp, n, 4, (s32 (*)(const void *, const void *))func_0001A738_v100);
+        if (o->unk38 != 0 && Job_isCanceled((s32)o->unk38) != 0) {
+            return;
+        }
+        arr->Clear();
+        for (u32 i = 0; i < n; i++) {
+            func_0001E4A4((PArr_00018B30 *)arr, &tmp[i]);
+        }
+    }
+    o->unk28 = 4;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001B53C);
+#endif
 
 Str_0000389C PhBaseName(Class_00024FE0 *o) __asm__("func_0001C328");
 
