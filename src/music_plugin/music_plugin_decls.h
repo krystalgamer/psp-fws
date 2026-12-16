@@ -6951,6 +6951,14 @@ s32 vshMSAudioGetICVInfo(...);
 #endif
 
 #if FW_VERSION == 100 && defined(__cplusplus)
+struct SceIoStat {
+    s32 mode;
+    s32 attr;
+    long long size;
+    u8 rest[0x50];
+};
+extern "C" s32 sceIoChstat(const char *, SceIoStat *, s32);
+
 struct Seek28A78 {
     s32 unk0;
     s32 pad4;
