@@ -1410,7 +1410,70 @@ void func_00000640(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00000700);
 
+#if FW_VERSION == 100
+extern "C" {
+void sceVshCommonUtil_2ACAD845(void *reg, const char *path);
+s32 sceVshCommonUtil_63FFE887(void *reg, const char *key, s32 *out);
+void sceVshCommonUtil_98E57F6D(void *reg);
+}
+s32 func_000007B4(s32, s32) {
+    u8 reg[0x10];
+    s32 lang;
+    s32 dateFmt;
+    s32 timeFmt;
+    s32 soundMode;
+    s32 r;
+
+    sce_paf_private_printf(D_00027854, D_00027848, 0x11B);
+    sceVshCommonUtil_2ACAD845(reg, "/CONFIG/SYSTEM/XMB");
+    r = sceVshCommonUtil_63FFE887(reg, "language", &lang);
+    if (r != 0) {
+        sce_paf_private_printf("registry_access returned %d\n", r);
+        lang = 0;
+    }
+    if ((u32)lang >= 2) {
+        lang = 0;
+    }
+    *(s32 *)((u8 *)paf::Framework::Instance() + 0x90) = lang;
+    sceVshCommonUtil_98E57F6D(reg);
+
+    sce_paf_private_printf(D_00027854, D_00027848, 0x130);
+    sceVshCommonUtil_2ACAD845(reg, "/CONFIG/DATE");
+    r = sceVshCommonUtil_63FFE887(reg, "date_format", &dateFmt);
+    if (r != 0) {
+        sce_paf_private_printf("registry_access returned %d\n", r);
+        dateFmt = 0;
+    }
+    if ((u32)dateFmt >= 3) {
+        dateFmt = 0;
+    }
+    r = sceVshCommonUtil_63FFE887(reg, "time_format", &timeFmt);
+    if (r != 0) {
+        sce_paf_private_printf("registry_access returned %d\n", r);
+        timeFmt = 0;
+    }
+    if ((u32)timeFmt >= 2) {
+        timeFmt = 0;
+    }
+    vsh::SetDateTimeDisplayType(dateFmt, timeFmt);
+    sceVshCommonUtil_98E57F6D(reg);
+
+    sce_paf_private_printf(D_00027854, D_00027848, 0x154);
+    sceVshCommonUtil_2ACAD845(reg, "/CONFIG/SYSTEM/SOUND");
+    r = sceVshCommonUtil_63FFE887(reg, "operation_sound_mode", &soundMode);
+    if (r != 0) {
+        sce_paf_private_printf("registry_access returned %d\n", r);
+        soundMode = 1;
+    }
+    *(u8 *)((u8 *)paf::Framework::Instance() + 0x8C) = (soundMode != 0);
+    sceVshCommonUtil_98E57F6D(reg);
+
+    sce_paf_private_printf(D_00027854, D_00027848, 0x164);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_000007B4);
+#endif
 
 void func_0000099C(void) {
     sce_paf_private_printf(D_00027854, D_00027848, 0x16B);

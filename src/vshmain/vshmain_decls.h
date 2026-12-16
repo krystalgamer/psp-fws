@@ -1090,6 +1090,7 @@ public:
 extern "C++" {
 namespace vsh {
     int DeallocateCccBuffer();
+    void SetDateTimeDisplayType(int, int);
 }
 }
 namespace paf {
