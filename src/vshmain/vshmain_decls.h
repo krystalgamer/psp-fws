@@ -236,7 +236,11 @@ public:
         *this = o;
     }
     Str_0000F020(const u16 *s, const VAlloc &a = VAlloc()) : buf((u16 *) &PRX_ZERO), len(0) {
+#if FW_VERSION == 100
+        *this = s;
+#else
         Assign(s);
+#endif
     }
     ~Str_0000F020();
     Str_0000F020 &operator=(const Str_0000F020 &o) __asm__("_ZN5VWStraSERKS_");

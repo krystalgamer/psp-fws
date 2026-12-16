@@ -667,7 +667,34 @@ void func_0000CABC(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CAFC);
 
+#if FW_VERSION == 100
+extern char D_0002A9A4[];
+extern char D_0002A688[];
+extern char D_0002A694[];
+struct XmBarD354 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26();
+    virtual s32 vfunc6C(s32, s32);
+};
+void func_0000D354(Unk_D_0003089C *m) {
+    s32 col = m->xmbar->curList;
+    s32 item = m->xmbar->GetFocusedItemIndex(-1);
+    ((XmBarD354 *)m->xmbar)->vfunc6C((col << 24) | (item << 16) | 0x30, 2);
+    {
+        Str_0000F020 s(scePaf_BB3CBD19(m->view, D_0002A9A4, -1));
+        m->xmbar->vfuncB0(&s, (col << 24) | (item << 16) | 0x4);
+    }
+    m->xmbar->SetTexture(m->unk5C->GetTexture(D_0002A688), (col << 24) | (item << 16) | 0xA);
+    m->xmbar->SetTexture(m->unk5C->GetTexture(D_0002A694), (col << 24) | (item << 16) | 0xB);
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D354);
+#endif
 
 void func_0001AC5C(Unk_D_0003089C *m) {
     VmMainContent *content = m->unk70;
