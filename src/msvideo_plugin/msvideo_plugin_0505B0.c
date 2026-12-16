@@ -8,7 +8,6 @@
 #if FW_VERSION == 100
 struct Ent50678 { u16 a; u16 pad; s32 b; u16 c; u16 d; u8 data[0x20]; };
 struct Ob50678 { s32 w0; s32 w4; u16 n; u16 pad; s32 pad2; Ent50678 *arr; };
-struct C505B0 { u8 pad[8]; s32 err; };
 struct O505B0 { s32 f0; s32 f4; s32 arr[4]; s32 f18; u8 pad[0x10]; s32 f2C; };
 extern "C" s32 func_00050678(Ob50678 *, s32);
 struct Ent5076C { u16 a; u16 pad; s32 b; u16 c; u16 d; void *p; };

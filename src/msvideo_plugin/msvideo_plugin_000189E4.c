@@ -1309,12 +1309,6 @@ void func_0001B834(void *arg0, void *arg1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001B858);
 
 #if FW_VERSION == 100
-namespace paf {
-class PhScene {
-public:
-    void *GetCamera(s32) const;
-};
-}
 struct Cam1C260 {
     u8 pad[0x454];
     paf::SurfaceRCPtr<paf::Surface> surf454;
