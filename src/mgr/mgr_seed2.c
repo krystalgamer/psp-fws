@@ -270,7 +270,165 @@ end:
 INCLUDE_ASM("nonmatchings/mgr_seed2", sceMgrMSInvalidateICV);
 #endif
 
+#if FW_VERSION == 100
+s32 sceMgrMSWriteSeqPage(s32 fd, u8 *buf) {
+    s32 *seqBlk = g_mgrMsCtrl.info.map.seqBlk;
+    s32 idx;
+    s32 tmpIdx;
+    s32 sess;
+    s32 ret;
+    s32 pos;
+    s32 eraseBlk;
+    s32 blk;
+    s32 segBlocks;
+
+    ret = func_00006030();
+    if (ret < 0) {
+        return ret;
+    }
+    sceKernelPowerLock(0);
+    ret = func_00006884(fd, 2);
+    if (ret < 0) {
+        goto unlock;
+    }
+    segBlocks = g_mgrMsCtrl.info.segBlocks;
+    if (g_mgrMsCtrl.info.status & 0x80) {
+        pos = -8;
+    } else if (g_mgrMsCtrl.info.map.seqPos[0] >= 0) {
+        pos = g_mgrMsCtrl.info.map.seqPos[0];
+    } else if (g_mgrMsCtrl.info.map.seqPos[1] >= 0) {
+        pos = g_mgrMsCtrl.info.map.seqPos[1];
+    } else {
+        pos = -8;
+    }
+    pos = func_00008EB0(&idx, pos + 8);
+    eraseBlk = -1;
+loop_top:
+    blk = seqBlk[idx];
+    if (blk < 0) {
+        s32 other = seqBlk[idx ^ 1];
+        if (other < 0) {
+            ret = 0x80505004;
+            goto unlock;
+        }
+        eraseBlk = other;
+        pos = 0;
+        idx ^= 1;
+        goto loop_top;
+    }
+    if (eraseBlk < 0) {
+        ret = func_00008460(fd, blk, pos, 8);
+        if (ret < 0) {
+            if (ret != (s32)0x80505003 && ret != (s32)0x80504003) {
+                goto unlock;
+            }
+            if (ret == (s32)0x80505003) {
+                seqBlk[idx] = -1;
+            }
+            pos = 0;
+            idx ^= 1;
+            eraseBlk = seqBlk[idx];
+            goto loop_top;
+        }
+        if (ret != pos) {
+            pos = ret;
+        }
+        if (pos == segBlocks - 8) {
+            eraseBlk = seqBlk[idx ^ 1];
+        }
+    }
+    sceKernelPowerLock(0);
+    if (eraseBlk >= 0) {
+        ret = func_00006A20(fd, eraseBlk, NULL);
+        if (ret < 0) {
+            if (ret != (s32)0x80505003) {
+                goto unlock;
+            }
+            if (eraseBlk == seqBlk[0]) {
+                seqBlk[0] = -1;
+            } else if (eraseBlk == seqBlk[1]) {
+                seqBlk[1] = -1;
+            }
+            if (eraseBlk == blk) {
+                pos = 0;
+                idx ^= 1;
+                eraseBlk = seqBlk[idx];
+                goto loop_top;
+            }
+        }
+        if (func_00008EB0(&tmpIdx, g_mgrMsCtrl.info.map.seqPos[1]) >= 0 && seqBlk[tmpIdx] == eraseBlk) {
+            g_mgrMsCtrl.info.map.seqPos[1] = -1;
+        }
+        if (func_00008EB0(&tmpIdx, g_mgrMsCtrl.info.map.seqPos[0]) >= 0 && seqBlk[tmpIdx] == eraseBlk) {
+            g_mgrMsCtrl.info.map.seqPos[0] = -1;
+        }
+    }
+    {
+        s32 *pSess = &sess;
+        ret = func_00006678(fd, pSess, 0, 0);
+    }
+    if (ret < 0) {
+        goto unlock;
+    }
+    ret = func_00008388(sess);
+    if (ret < 0) {
+        if (ret != (s32)0x80504000) {
+            func_000067CC(fd, 0);
+            goto unlock;
+        }
+    }
+    func_000067CC(fd, 0);
+    {
+        s32 st = g_mgrMsCtrl.info.status;
+        if (st & 0x80) {
+            g_mgrMsCtrl.info.status = st & ~0x80;
+        }
+    }
+    {
+        u8 *p = buf;
+        for (tmpIdx = 0; tmpIdx < 8; tmpIdx++) {
+            ret = func_00006EAC(fd, blk, pos + tmpIdx, (s32)p, D_00009BE4);
+            p += 0x200;
+            if (ret < 0) {
+                if (ret != (s32)0x80505003) {
+                    goto unlock;
+                }
+bad_blk:
+                seqBlk[idx] = -1;
+                pos = 0;
+                idx ^= 1;
+                eraseBlk = seqBlk[idx];
+                goto loop_top;
+            }
+        }
+    }
+    {
+        u8 *page = g_mgrMsCtrl.page;
+        for (tmpIdx = 0; tmpIdx < 8; tmpIdx++) {
+            ret = func_00006C40(fd, blk, pos + tmpIdx, (s32)page, NULL);
+            if (ret < 0) {
+                if (ret == (s32)0x80505001 || ret == (s32)0x80505002) {
+                    goto unlock;
+                }
+                if (ret == (s32)0x80505003) {
+                    goto bad_blk;
+                }
+            }
+        }
+    }
+    ret = 0;
+    if (func_00008EB0(&tmpIdx, g_mgrMsCtrl.info.map.seqPos[0]) >= 0 && seqBlk[tmpIdx] >= 0) {
+        g_mgrMsCtrl.info.map.seqPos[1] = g_mgrMsCtrl.info.map.seqPos[0];
+    }
+    g_mgrMsCtrl.info.map.seqPos[0] = segBlocks * idx + pos;
+unlock:
+    sceKernelPowerUnlock(0);
+    func_0000608C();
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mgr_seed2", sceMgrMSWriteSeqPage);
+#endif
 
 #if FW_VERSION == 100
 s32 sceMgrMSWritePoolPage(s32 fd, u8 *buf) {
@@ -445,8 +603,8 @@ void func_00009BAC(s32 arg0) {
 INCLUDE_RODATA("nonmatchings/mgr_seed2", D_0000AFCC);
 
 #if FW_VERSION < 340
-void func_00008388(s32 arg0) {
-    func_000065FC(arg0, (s32) "x~", 2);
+s32 func_00008388(s32 arg0) {
+    return func_000065FC(arg0, (s32) "x~", 2);
 }
 #endif
 
