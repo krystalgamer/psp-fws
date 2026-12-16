@@ -1281,7 +1281,55 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001AC74);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001A320);
 #endif
 
+#if FW_VERSION == 100
+namespace paf {
+class PhXmItem : public PhWidget {
+public:
+    static s32 WidgetType();
+};
+}
+struct Item1A988 {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual s32 v10();
+};
+struct Arg1A988 {
+    void *unk0;
+    Item1A988 *item;
+};
+extern "C" {
+extern const char D_00030474[];
+extern const char D_0003048C[];
+extern const char D_000304A4[];
+extern s32 D_000246F0;
+Str_000038CC func_0000F110(PhNamedFile *f);
+void func_000061FC(void);
+}
+extern "C" void func_0001A988(Arg1A988 *arg0) {
+    if (arg0->item->v10() != 1) {
+        return;
+    }
+    Item1A988 *item = arg0->item;
+    paf::PhText *t = PHOTO_WIDGET_CAST(paf::PhText, ((paf::View *)D_00031B30)->FindWidget(D_00030474));
+    if (t != 0) {
+        Str_000038CC s = func_0000F110((PhNamedFile *)item);
+        t->vfuncB0(&s, 0);
+    }
+    paf::PhXmItem *xm = PHOTO_WIDGET_CAST(paf::PhXmItem, ((paf::View *)D_00031B30)->FindWidget(D_0003048C));
+    if (xm != 0) {
+        ((u8 *)xm)[0x1FE] = 1;
+        ((u8 *)xm)[0x1FF] = 1;
+        xm->UpdateCameras();
+        xm->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 1);
+        xm->SetTexture(((paf::View *)D_00031B30)->GetTexture(D_000304A4), 0);
+    }
+    D_000246F0 = (s32)func_00027600((void *)func_00007000(item, 0), 0x34, 0x34, 0, (void *)func_000061FC, 0, 1);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001A988);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000069D8);
