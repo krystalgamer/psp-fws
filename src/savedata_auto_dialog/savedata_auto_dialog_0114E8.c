@@ -110,7 +110,57 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0114E8", D_0001AD94);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0114E8", D_00020234);
 
+#if FW_VERSION == 100
+extern const char D_0001ADA0[];
+extern const char D_0001ADB4[];
+extern "C" s32 func_000119C8(const char *);
+
+extern "C" s32 func_00011834(const char *dirName, s32 a1, const char *a2, u16 a3) {
+    char path[0xE0];
+    s32 r;
+
+    if (func_00009448(dirName) != 0) {
+        return 0x80083014;
+    }
+    r = func_00009330("ms0:/PSP");
+    if (r != 1) {
+        if (r == (s32) 0x80010002 || r == (s32) 0x80000202) {
+            r = sceIoMkdir("ms0:/PSP", 0x1FF);
+            if (r != 0) {
+                return r;
+            }
+        } else {
+            return r;
+        }
+    }
+    r = func_00009330((const char *) &D_0001ADA0);
+    if (r != 1) {
+        if (r == (s32) 0x80010002 || r == (s32) 0x80000202) {
+            r = sceIoMkdir((const char *) &D_0001ADA0, 0x1FF);
+            if (r != 0) {
+                return r;
+            }
+        } else {
+            return r;
+        }
+    }
+    sce_paf_private_sprintf(path, (const char *) &D_0001ADB4, (const char *) &D_0001ADA0, dirName);
+    r = func_00009330(path);
+    if (r != 1) {
+        r = sceIoMkdir(path, 0x1FF);
+        if (r != 0) {
+            return r;
+        }
+    }
+    r = func_000119C8(a2);
+    if (r != 0) {
+        return r;
+    }
+    return func_00011AB8((s32) path, a1, (s32) a2, a3, 1);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00011834);
+#endif
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0114E8", D_0001ADA0);
 

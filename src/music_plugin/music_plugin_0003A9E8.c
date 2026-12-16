@@ -114,7 +114,35 @@ extern "C" void *func_0003AEB0(u8 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003A9E8", func_0003AF1C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003A9E8", func_0003B014);
+struct Path3B014 {
+    u8 pad0[0x10];
+    const char *u10;
+    char u14[1];
+};
+
+extern "C" s32 func_0003B014(Path3B014 *obj) {
+    s32 res = 0;
+    Class_0005F7C8 reader;
+    const char *p = (obj->u10 != NULL) ? obj->u10 : obj->u14;
+    if (reader.Open(p) >= 0) {
+        if (reader.Load() >= 0) {
+            res = reader.GetU16(0x34E);
+        }
+        reader.Close();
+        if (res != 0) {
+            return res;
+        }
+    }
+    const char *p2 = (obj->u10 != NULL) ? obj->u10 : obj->u14;
+    Class_0005CFA0 f((s32) p2);
+    const char *name = f.GetName();
+    if (name != NULL && sce_paf_private_strncmp((s32) name, (s32) "A3D", 3) == 0) {
+        res = sce_paf_private_strtol((s32) (name + 3), 0, 16);
+    }
+    return res;
+}
+
+extern "C" const u32 D_0005F580_vtbl_hdr[2] = { 0, 0 };
 
 extern s32 D_0005F600;
 extern "C" void func_0003B104(char *arg0) {

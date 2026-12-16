@@ -1020,7 +1020,13 @@ void func_00009B40(s32 arg0) {
     ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00009BA8);
+extern "C" void func_00009BA8(paf::PhWidget *a0, s32 a1, s32 a2, paf::PhXmList *a3) {
+    a3->SetVisible(1, 0.0f);
+    a3->PlayerEnd(0.0f);
+    paf::PhXmItem *item = (a0 != NULL && a0->vIsInherit(paf::PhXmItem::WidgetType())) ? (paf::PhXmItem *) a0 : (paf::PhXmItem *) 0;
+    item->SetVisible(1, 1.0f);
+    item->AnimIconPlay(0.5f);
+}
 
 extern "C" s32 func_00009C78(s32 *arg0, s32 arg1) {
     *(V16_15C1C *) (arg0 + 2) = func_00015C1C(D_00061E34, arg0[0], 0, arg1, 0x40);

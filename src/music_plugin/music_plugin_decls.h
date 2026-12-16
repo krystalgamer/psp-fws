@@ -64,6 +64,12 @@ public:
 class PhXmList : public PhWidget {
 public:
     void AnimIconStop(int);
+    void PlayerEnd(float);
+};
+class PhXmItem : public PhWidget {
+public:
+    static const char *WidgetType();
+    void AnimIconPlay(float);
 };
 }
 #endif
@@ -710,6 +716,7 @@ public:
     char *unk408;
 #if FW_VERSION == 100
     Class_0005CFA0(s32);
+    const char *GetName();
 #endif
     virtual ~Class_0005CFA0();
 };
@@ -5557,7 +5564,7 @@ s32 func_000200D0(void);
 s32 func_000200D8(void);
 s32 func_000200E0(s32 thid);
 s32 func_00020150(s32 thid);
-void func_000201D0(s32 arg0);
+void func_000201D0(void);
 s32 func_000201EC(s32 usec);
 s32 func_00020240(void);
 s32 func_000202AC(s32 thid);

@@ -353,7 +353,29 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0002DDA8", D_0005E088);
 INCLUDE_RODATA("nonmatchings/music_plugin_0002DDA8", D_0005E098);
 
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002E79C);
+extern const char D_0005E0D4[];
+extern const char D_0005E0DC[];
+extern const char D_0005E0FC[];
+extern "C" s32 func_0002E8D4(void);
+extern "C" s32 func_00026B20(s32, s32 *, s32 *);
+extern "C" s32 func_0002488C(s32, const char *);
+extern "C" void func_00024D58(void *, s32, const char *, const char *);
+
+s32 func_0002E79C(void) {
+    s32 state = func_0002E8D4();
+    while (state != 1) {
+        s32 a0, a4;
+        if (func_00026B20(8, &a0, &a4) == 0) {
+            state = func_0002488C(a4, D_0005E0FC);
+            if (func_0002A6A8(a4, &D_0005E0B8, 0x5B) != 0) {
+                func_00024D58(&D_0005E0B8, 0x5C, "ms_au_cr_access_main", D_0005E0D4);
+            }
+        } else {
+            func_00024D58(&D_0005E0B8, 0x61, "ms_au_cr_access_main", D_0005E0DC);
+        }
+    }
+    func_000201D0();
+}
 
 void func_0002E898(s32 arg0) {
     func_0002E79C();
@@ -752,7 +774,27 @@ extern "C" s32 func_0002F904(void) {
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0002DDA8", D_0005E27C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002F9C0);
+extern char D_0005E2B4[];
+extern const char D_0005E2D0[];
+extern const char D_0005E2D8[];
+extern const char D_0005E2F8[];
+extern "C" s32 func_0002FB30(void);
+
+s32 func_0002F9C0(void) {
+    s32 state = func_0002FB30();
+    while (state != 1) {
+        s32 a0, a4;
+        if (func_00026B20(4, &a0, &a4) == 0) {
+            state = func_0002488C(a4, D_0005E2F8);
+            if (func_0002A6A8(a4, (M2C_UNK *) D_0005E2B4, 0x50) != 0) {
+                func_00024D58(D_0005E2B4, 0x51, "ms_au_ms_access_main", D_0005E2D0);
+            }
+        } else {
+            func_00024D58(D_0005E2B4, 0x56, "ms_au_ms_access_main", D_0005E2D8);
+        }
+    }
+    func_000201D0();
+}
 
 void func_0002FABC(s32 arg0) {
     func_0002F9C0();
