@@ -356,7 +356,46 @@ SceOff umd9660_set_lseek(SceUmd9660File *file, SceOff ofs, s32 whence) {
 
 INCLUDE_ASM("nonmatchings/umd9660_t780", sceUmd9660Init);
 
+#if FW_VERSION == 100
+void func_000022E8(void) {
+    union {
+        SceUmd9660DiscInfo d;
+        u32 w[9];
+    } disc;
+    s32 i;
+
+    if (sceKernelDipswAll() & 0x10000) {
+        disc.d.unk0 = func_000053CC();
+        disc.d.unk2 = func_000053D8();
+        disc.d.unk1 = func_000053E4();
+        disc.d.unk6 = func_000053B4();
+        disc.d.numSectors = sceUmd9660_driver_F42C0AEE();
+        disc.d.maxLbn = sceUmd9660_driver_2C6C3F4C();
+        disc.d.unk3 = func_000053F0();
+    } else {
+        u8 *info = (u8 *)sceUmdMan_driver_E192C10A();
+        disc.d.unk0 = info[0x64];
+        disc.d.unk2 = info[0x66];
+        disc.d.unk1 = info[0x65];
+        disc.d.unk3 = info[0x67];
+        disc.d.unk6 = info[0x68];
+        disc.d.numSectors = *(u32 *)(info + 0x70);
+        disc.d.maxLbn = *(u32 *)(info + 0x6C);
+    }
+    for (i = 0; i < 2; i++) {
+        SceUmd9660Drive *drv = sceUmd9660GetDrive(i);
+        drv->disc.unk0 = disc.d.unk0;
+        drv->disc.unk2 = disc.d.unk2;
+        drv->disc.unk3 = disc.d.unk3;
+        drv->disc.unk1 = disc.d.unk1;
+        drv->disc.unk6 = disc.d.unk6;
+        drv->disc.numSectors = disc.d.numSectors;
+        drv->disc.maxLbn = disc.d.maxLbn;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/umd9660_t780", func_000022E8);
+#endif
 
 INCLUDE_RODATA("nonmatchings/umd9660_t780", D_00005B30);
 
