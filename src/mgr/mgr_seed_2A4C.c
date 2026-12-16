@@ -297,7 +297,72 @@ unlock:
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/mgr_seed_2A4C", sceMgrGenerateMAC1d);
+s32 sceMgrGenerateMAC1d(u64 *a, u64 *b, s32 c, u64 *d, u64 *e) {
+    u64 tmp;
+    u64 *p1;
+    u64 *p2;
+    u64 *p3;
+    s32 k0;
+    s32 k1;
+    s32 sel;
+    s32 ret;
+
+    p1 = (u64 *)func_000013C8();
+    p2 = (u64 *)func_00001414();
+    p3 = (u64 *)func_00001420();
+    if (p1 == NULL) {
+        return 0x80501001;
+    }
+    ret = sceMgrLock();
+    if (ret < 0) {
+        return ret;
+    }
+    ret = func_00000708(p1, 0x2000);
+    if (ret < 0) goto unlock;
+    ret = func_00000708(p1 + 1, 0x2001);
+    if (ret < 0) goto unlock;
+    ret = func_00000708(p2, 0x2002);
+    if (ret < 0) goto unlock;
+    ret = func_00000708(p1 + 1, 0x2300);
+    if (ret < 0) goto unlock;
+    ret = func_00000708(p1, 0x2301);
+    if (ret < 0) goto unlock;
+    ret = func_00000708(p3, 0x1101);
+    if (ret < 0) goto unlock;
+    ret = func_00002934(&tmp, (u64 *)c);
+    if (ret < 0) goto unlock;
+    ret = func_00002934(b, (u64 *)c);
+    if (ret < 0) goto unlock;
+    sel = ((u8 *)&tmp)[7] & 7;
+    func_00000400(sel);
+    k0 = func_00002788(0);
+    k1 = func_00002788(1);
+    ret = func_00000424(k0, k1, -1);
+    if (ret < 0) goto unlock;
+    ret = func_000006CC(0x2100);
+    if (ret < 0) goto unlock;
+    ret = func_00000708(d, 0x2101);
+    if (ret < 0) goto unlock;
+    ret = func_00000840(d + 1, 0x2102, 6);
+    if (ret < 0) goto unlock;
+    ret = func_00000708(d, 0x2108);
+    if (ret < 0) goto unlock;
+    ret = func_00000840(d + 1, 0x2109, 5);
+    if (ret < 0) goto unlock;
+    ret = func_00000708(e, 0x210E);
+    if (ret < 0) goto unlock;
+    ret = func_00000708(b, 0x210F);
+    if (ret < 0) goto unlock;
+    ret = func_00000708(d, 0x2110);
+    if (ret < 0) goto unlock;
+    ret = func_00000840(d + 1, 0x2111, 3);
+    if (ret < 0) goto unlock;
+    func_00000310(a);
+    ret = sel;
+unlock:
+    sceMgrUnLock();
+    return ret;
+}
 
 s32 sceMgrStartSession(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_v0;
@@ -732,7 +797,83 @@ s32 func_00005B88(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/mgr_seed_2A4C", func_00004358);
+s32 func_00004358(MgrMsInfo *info) {
+    s32 sp0;
+    u32 sp4;
+    s32 sp8;
+    s32 fd = -1;
+    s32 ret;
+
+retry:
+    while ((ret = func_00004180(info, &sp0)) < 0) {
+        if (ret != (s32)0x80505002) {
+            goto end;
+        }
+        info->status = 0;
+    }
+    fd = ret;
+    ret = sceIoDevctl((const char *)&D_0000AFA0, 0x02125802, NULL, 0, &sp4, 4);
+    if (ret < 0) {
+        ret = func_00005834(ret);
+        goto end;
+    }
+    ret = sceIoDevctl((const char *)&D_0000AFA0, 0x0212D819, NULL, 0, &sp8, 4);
+    if (ret < 0) {
+        ret = func_00005834(ret);
+        goto end;
+    }
+    if ((sp8 & 0xC) != 0xC) {
+        info->status |= 0x100;
+    }
+    if (sp4 <= 0x11) {
+        if (sp4 < 0x10) {
+            goto is_invalid;
+        }
+        goto is_ms;
+    }
+    if (sp4 == 0x40) {
+        goto is_pro;
+    }
+    if (sp4 != 0x41) {
+        goto is_invalid;
+    }
+    goto is_pro_ro;
+is_ms:
+    ret = func_00007AD8(fd);
+    if (ret < 0) {
+        if (ret == (s32)0x80505002) {
+            sceIoClose(fd);
+            goto retry;
+        }
+        if (ret == (s32)0x80505007) {
+            info->status |= 0x40;
+        } else if (ret == (s32)0x80505004) {
+            info->status |= 4;
+            goto end;
+        } else {
+            goto end;
+        }
+    }
+    info->status |= 1;
+    ret = fd;
+    goto end;
+is_pro_ro:
+    *(s32 *)&info->status |= 0x40;
+is_pro:
+    *(s32 *)&info->status |= 0x11;
+    ret = fd;
+    goto end;
+is_invalid:
+    ret = 0x80505009;
+end:
+    if (ret < 0) {
+        *(s32 *)&info->status &= ~1;
+        if (fd >= 0) {
+            sceIoClose(fd);
+        }
+    }
+    return ret;
+}
 
 s32 sceMgrMSGetMediaType(s32 arg0) {
     s32 ret = func_00006030();

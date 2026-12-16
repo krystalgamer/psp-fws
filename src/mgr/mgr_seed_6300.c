@@ -728,7 +728,100 @@ bad:
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/mgr_seed_6300", func_00007C84);
+extern u32 D_0000B67C;
+
+s32 func_00007C84(s32 fd, s32 blk, s32 *blocks, u8 *buf) {
+    u8 extra[16];
+    s32 tmpBlk;
+    s32 pages = D_0000B00C;
+    s32 retry = 3;
+    s32 ret;
+    s32 i;
+
+retry_loop:
+    tmpBlk = -1;
+    if (blk < 0) {
+        ret = 0x80505003;
+        goto cleanup;
+    }
+    ret = func_00006B3C(fd);
+    if (ret < 0) {
+        goto cleanup;
+    }
+    tmpBlk = ret;
+    for (i = 0; i < pages; i++) {
+        if (i != 2) {
+            ret = func_00006C40(fd, blk, i, (s32)buf, extra);
+            if (ret < 0) {
+                if (ret != (s32)0x80505003) {
+                    goto cleanup;
+                }
+                if (i == 0) {
+                    goto err_5003;
+                }
+                continue;
+            }
+            if (i == 0 && (s8)extra[0] >= 0) {
+                goto err_5003;
+            }
+            if ((s8)extra[0] < 0 && (extra[0] & 0x40)) {
+                ret = func_00006EAC(fd, tmpBlk, i, (s32)buf, extra);
+                if (ret < 0) {
+                    if (ret != (s32)0x80505003) {
+                        goto cleanup;
+                    }
+                    if (retry-- <= 0) {
+                        ret = 0x80504003;
+                        goto cleanup;
+                    }
+                    goto retry_loop;
+                }
+            }
+        }
+    }
+    ret = func_00006A20(fd, blk, 0);
+    if (ret < 0) {
+        goto err_check;
+    }
+    for (i = 0; i < pages; i++) {
+        if (i == 2) {
+            *(u32 *)extra = D_0000B67C;
+            memset(buf, 0, 0x200);
+            buf[0] = blocks[0] >> 8;
+            buf[1] = blocks[0];
+            buf[2] = blocks[1] >> 8;
+            buf[3] = blocks[1];
+        } else {
+            ret = func_00006C40(fd, tmpBlk, i, (s32)buf, extra);
+            if (ret < 0) {
+                if (ret == (s32)0x80505003) {
+                    continue;
+                }
+                goto cleanup;
+            }
+            extra[0] = 0xFF;
+        }
+        ret = func_00006EAC(fd, blk, i, (s32)buf, extra);
+        if (ret < 0) {
+err_check:
+            if (ret == (s32)0x80505003) {
+                goto err_5003;
+            }
+            goto cleanup;
+        }
+    }
+cleanup:
+    if (blk >= 0) {
+        goto free_tmp;
+    }
+err_5003:
+    ret = 0x80505003;
+free_tmp:
+    if (tmpBlk > 0) {
+        func_00006A20(fd, tmpBlk, 0);
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/mgr_seed_6300", func_00007F24);
 
