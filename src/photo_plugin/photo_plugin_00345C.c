@@ -176,7 +176,89 @@ void func_00003BA4(s32 arg0, s32 arg1) {
     func_00003F04(arg0, arg1, 1);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00003C40);
+extern const char D_00022614[];
+extern const char D_00022620[];
+extern const char D_000301D4[];
+extern s32 D_000246F0;
+
+class PhListV10 {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual s32 v10();
+};
+
+struct PhViewer3C40 {
+    s32 unk0;
+    PhListV10 *unk4;
+    u8 unk8[0x18];
+    const char *unk20;
+};
+
+struct PhVshIface {
+    u8 unk0[0x18];
+    s32 (*fn18)(void);
+};
+
+static inline void ClosePageWithTimer(const char *name) {
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(name);
+    if (w != NULL) {
+        if ((u8) ((paf::PhHandler *) w)->IsTimerCB(1)) {
+            w->KillTimerCB(1);
+        }
+        ((paf::View *) D_00031B30)->PageClose(name);
+    }
+}
+
+void func_00003C40(void *arg0) {
+    PhViewer3C40 *self = (PhViewer3C40 *) arg0;
+    char buf[0x20];
+
+    PhotoStrcpy(buf, self->unk20);
+    sce_paf_private_strcat(buf, D_00022614);
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(buf);
+    if (w != NULL) {
+        paf::SurfaceRCPtr<paf::Surface> empty(0);
+        w->SetTexture(empty, 0);
+    }
+    if (D_000246F0 != 0) {
+        func_00027044(D_000246F0);
+        D_000246F0 = 0;
+    }
+    D_00031C48 = 0;
+    PhViewerUnzoom(self);
+    func_0001D298(self);
+    ClosePageWithTimer(D_00022620);
+    ClosePageWithTimer(D_000301D4);
+    {
+        paf::PhWidget *pw = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget((const char *) &D_000301C4);
+        if (pw != NULL) {
+            pw->SetCallBack(0x10001, 0, 0);
+            pw->SetCallBack(0x10002, 0, 0);
+        }
+    }
+    PhSetAnalog((s32) self, false);
+    ((paf::View *) D_00031B30)->PageClose((const char *) &D_000301C4);
+    paf::View *v = (paf::View *) paf::View::Find((const char *) &D_000301E8);
+    if (v != NULL) {
+        PhVshIface *iface = (PhVshIface *) v->GetInterface(1);
+        if (iface != NULL) {
+            if (iface->fn18() == 0) {
+                ((paf::PhSRender *) paf::PhAppear::ShadowRender())->SetStyle(6, 9);
+            } else {
+                ((paf::PhSRender *) paf::PhAppear::ShadowRender())->SetStyle(6, 3);
+            }
+        }
+    }
+    func_0001C81C((struct Unk_func_0001BDB4_0 *) self);
+    if (self->unk4 != NULL && self->unk4->v10() == 0) {
+        func_000182F8_v100(self->unk4);
+        func_00004460((struct Unk_func_00004460_0 *) self->unk4);
+    }
+    func_00011714();
+}
 
 // symbol: func_00003F04
 extern "C" void func_00007FE0(void *v, s32 kind, s32 dir);
