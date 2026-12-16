@@ -650,7 +650,36 @@ s32 func_00001058(void) {
     return -(sceUsbstorSendData(buf, 8, 1000000) < 0);
 }
 
-INCLUDE_ASM("nonmatchings/usbstorms", func_00001104);
+/* READ FORMAT CAPACITIES */
+s32 func_00001104(u8 *cmd) {
+    u32 allocLen = (cmd[7] << 8) | cmd[8];
+    u32 *buf = (u32 *)D_00002D20.unk50;
+    u32 sendLen;
+
+    if (D_00002D20.unk10 == 0) {
+        msSetSense(3, 0x30, 0);
+        return -1;
+    }
+    buf[0] = 0x10000000;
+    if (D_00002D20.flags & MS_MEDIUM_PRESENT) {
+        buf[1] = __builtin_allegrex_wsbw(D_00002D20.unk10);
+        buf[2] = __builtin_allegrex_wsbw(0x02000200);
+    } else {
+        buf[1] = __builtin_allegrex_wsbw(0x04000000);
+        buf[2] = __builtin_allegrex_wsbw(0x03000200);
+    }
+    buf[3] = buf[1];
+    buf[4] = __builtin_allegrex_wsbw(0x200);
+    if (allocLen < 0x14) {
+        sendLen = allocLen;
+    } else {
+        sendLen = 0x14;
+    }
+    if (sceUsbstorSendData(buf, sendLen, 1000000) < 0) {
+        return -1;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
