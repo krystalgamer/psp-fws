@@ -1703,7 +1703,58 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00002F10);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" {
+extern Str_0000389C D_00024698;
+extern char D_0002EDC0[];
+void func_0000C548(s32);
+}
+struct Iface2B70 {
+    void *pad[8];
+    void (*fn20)(s32, s32, float);
+};
+
+extern "C" s32 func_00002B70(s32 mode) {
+    Iface2B70 *iface = (Iface2B70 *)func_00012DE4();
+    if (iface != 0 && D_00031B40 != 0 && *((u8 *)D_00031B40 + 0x1C) == 0) {
+        iface->fn20(1, 1, 99.9f);
+    }
+    switch (mode) {
+    case 0:
+        if (D_000248E8 == 0) {
+            Str_0000389C p(D_00024698);
+            D_000248E8 = (PhotoTask *)new Class_00024F70(p);
+        }
+        ((void (*)(s32, s32, s32))func_0000C2A8)(0, 1, 0);
+        break;
+    case 1:
+        if (__builtin_expect(D_000248E8 != 0, 1)) {
+            ((void (*)(PhotoTask *, s32))func_00020EB8)(D_000248E8, 0);
+        } else {
+            {
+                Str_0000389C p(D_00024698);
+                D_000248E8 = (PhotoTask *)new Class_00024F70(p);
+            }
+            ((void (*)(PhotoTask *, s32))func_00020EB8)(D_000248E8, 0);
+        }
+        if (D_00031DE0 != 0) {
+            func_0000C548(0);
+        } else {
+            Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_0002EDC0, -1));
+            func_00010424((s32)&msg, func_00003384);
+        }
+        break;
+    case 2:
+        if (D_00031B40 != 0) {
+            func_00007F60((s32)D_00031B40);
+        }
+        break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002B70);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002FE8);
 #endif
