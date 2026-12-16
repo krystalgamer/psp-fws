@@ -157,38 +157,6 @@ INCLUDE_ASM("nonmatchings/ctrl", func_00000428);
 #endif
 
 #if FW_VERSION == 100
-typedef struct {
-    u32 mask;
-    void (*cb)(u32 buttons, void *arg);
-    u32 gp;
-    void *arg;
-} SceCtrlSpecCb;
-
-typedef struct {
-    s32 timerID;
-    s32 unk4;
-    s32 samplingCycle;
-    s32 samplingMode;
-    s32 unk10;
-    u32 unk14;
-    s32 unk18;
-    u8 pad1C[0x7C - 0x1C];
-    u8 sysconModePkt[0xC];
-    u8 pktCmd;
-    u8 pktLen;
-    u8 pktArg;
-    u8 pad8B[0xA1C - 0x8B];
-    u32 buttons;
-    u32 unkA20;
-    u32 unkA24;
-    u8 lx;
-    u8 ly;
-    u8 padA2A[0xA34 - 0xA2A];
-    u32 unkA34;
-    u32 unkA38;
-    SceCtrlSpecCb specCb[4];
-} CtrlCtx100;
-
 static inline u32 ctrlGetGp(void) {
     u32 gp;
     __asm__ volatile("move %0, $gp" : "=r"(gp));
@@ -205,7 +173,7 @@ extern s32 func_00001270();
 
 s32 func_000003D4(u8 *pkt) {
     u32 cmd = pkt[0xC];
-    u32 oldButtons = ((CtrlCtx100 *)&D_00001D70)->buttons;
+    u32 oldButtons = D_00001D70.buttons;
     u32 buttons;
     u8 lx, ly;
     u32 diff;
@@ -229,10 +197,10 @@ s32 func_000003D4(u8 *pkt) {
         buttons = oldButtons;
     }
 
-    ((CtrlCtx100 *)&D_00001D70)->buttons = buttons;
+    D_00001D70.buttons = buttons;
     lx = 0x80;
     ly = 0x80;
-    if (((CtrlCtx100 *)&D_00001D70)->samplingMode == 1) {
+    if (D_00001D70.samplingMode == 1) {
         if (cmd == 3) {
             lx = pkt[0x1F];
             ly = pkt[0x20];
@@ -243,37 +211,37 @@ s32 func_000003D4(u8 *pkt) {
             lx = pkt[0x23];
             ly = pkt[0x24];
         } else {
-            lx = ((CtrlCtx100 *)&D_00001D70)->lx;
-            ly = ((CtrlCtx100 *)&D_00001D70)->ly;
+            lx = D_00001D70.lx;
+            ly = D_00001D70.ly;
         }
     }
-    ((CtrlCtx100 *)&D_00001D70)->lx = lx;
-    ((CtrlCtx100 *)&D_00001D70)->ly = ly;
+    D_00001D70.lx = lx;
+    D_00001D70.ly = ly;
     func_00000804(buttons, lx, ly);
     diff = buttons ^ oldButtons;
-    idleMask = (buttons & 0x20000) ? ((CtrlCtx100 *)&D_00001D70)->unkA38 : ((CtrlCtx100 *)&D_00001D70)->unkA34;
+    idleMask = (buttons & 0x20000) ? D_00001D70.unkA38 : D_00001D70.unkA34;
     if (diff & idleMask) {
         sceKernelPowerTick(0);
     }
     oldGp = ctrlGetGp();
     for (i = 0; i < 4; i++) {
-        if ((diff & ((CtrlCtx100 *)&D_00001D70)->specCb[i].mask) && ((CtrlCtx100 *)&D_00001D70)->specCb[i].cb != NULL) {
-            ctrlSetGp(((CtrlCtx100 *)&D_00001D70)->specCb[i].gp);
-            ((CtrlCtx100 *)&D_00001D70)->specCb[i].cb(buttons, ((CtrlCtx100 *)&D_00001D70)->specCb[i].arg);
+        if ((diff & D_00001D70.specCb[i].mask) && D_00001D70.specCb[i].cb != NULL) {
+            ctrlSetGp(D_00001D70.specCb[i].gp);
+            D_00001D70.specCb[i].cb(buttons, D_00001D70.specCb[i].arg);
         }
     }
     ctrlSetGp(oldGp);
-    if (((CtrlCtx100 *)&D_00001D70)->samplingMode != ((CtrlCtx100 *)&D_00001D70)->unk10 && !(((CtrlCtx100 *)&D_00001D70)->unk14 & 2)) {
+    if (D_00001D70.samplingMode != D_00001D70.unk10 && !(D_00001D70.unk14 & 2)) {
         u8 arg = 0;
-        if (((CtrlCtx100 *)&D_00001D70)->samplingMode == 1)
+        if (D_00001D70.samplingMode == 1)
             arg = 1;
-        ((CtrlCtx100 *)&D_00001D70)->unk14 |= 2;
-        ((CtrlCtx100 *)&D_00001D70)->pktCmd = 0x33;
-        ((CtrlCtx100 *)&D_00001D70)->pktLen = 3;
-        ((CtrlCtx100 *)&D_00001D70)->pktArg = arg;
-        sceSysconCmdExecAsync(((CtrlCtx100 *)&D_00001D70)->sysconModePkt, 0, func_00001270, NULL);
+        D_00001D70.unk14 |= 2;
+        D_00001D70.pktCmd = 0x33;
+        D_00001D70.pktLen = 3;
+        D_00001D70.unk8A = arg;
+        sceSysconCmdExecAsync(D_00001D70.sysconModePkt, 0, func_00001270, NULL);
     }
-    sceKernelSetEventFlag(((CtrlCtx100 *)&D_00001D70)->unk4, 1);
+    sceKernelSetEventFlag(D_00001D70.unk4, 1);
     return 0;
 }
 #endif
@@ -718,8 +686,8 @@ s32 sceCtrlSetPollingMode(s8 arg0) {
 
 #if FW_VERSION == 100
 s32 sceCtrlSetIdleCancelKey(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    D_00001D70.unkA38 = arg1;
     D_00001D70.unkA34 = arg0;
+    D_00001D70.unkA38 = arg1;
     return 0;
 }
 #endif
@@ -1006,22 +974,6 @@ s32 func_00001270(void) {
 #endif
 
 #if FW_VERSION == 100
-typedef struct {
-    u32 TimeStamp;
-    u32 Buttons;
-    u8 Lx;
-    u8 Ly;
-    u8 Rsrv[6];
-} SceCtrlData;
-
-typedef struct {
-    SceCtrlLatchState latch; /* 0x00..0x13 */
-    s32 readIdx;             /* 0x14 */
-    s32 writeIdx;            /* 0x18 */
-    s32 unk1C;               /* 0x1C */
-    SceCtrlData samples[64]; /* 0x20 */
-} SceCtrlBuf;
-
 s32 func_00001298(s32 arg0, s32 count, s32 mode) {
     SceCtrlData *data = (SceCtrlData *)arg0;
     u32 oldK1;

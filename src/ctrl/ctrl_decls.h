@@ -15,12 +15,36 @@ typedef struct {
 } SceCtrlLatchState;
 
 typedef struct {
+    u32 TimeStamp;
+    u32 Buttons;
+    u8 Lx;
+    u8 Ly;
+    u8 Rsrv[6];
+} SceCtrlData;
+
+typedef struct {
+    SceCtrlLatchState latch; /* 0x00..0x13 */
+    s32 readIdx;             /* 0x14 */
+    s32 writeIdx;            /* 0x18 */
+    s32 unk1C;               /* 0x1C */
+    SceCtrlData samples[64]; /* 0x20 */
+} SceCtrlBuf;
+
+typedef struct {
     u32 uiMask;
     u32 uiTrigger;
     u32 uiTarget;
     u8 eventData;
     u8 times[3];
 } SceCtrlRapidFire;
+
+typedef struct {
+    u32 mask;
+    void (*cb)(u32 buttons, void *arg);
+    u32 gp;
+    void *arg;
+} SceCtrlSpecCb;
+
 struct D_00001D70_s {
     union {
         u8 pad0[0xA34];
@@ -38,23 +62,45 @@ struct D_00001D70_s {
             u8 sysconPacket[0xC];
             u8 unk28;
             u8 unk29;
-            u8 pad2A[0x8A - 0x2A];
+            u8 pad2A[0x7C - 0x2A];
+            u8 sysconModePkt[0xC];
+            u8 pktCmd;
+            u8 pktLen;
             u8 unk8A;
             u8 pad8B[0xDC - 0x8B];
-            SceCtrlLatchState userLatch;   /* 0xDC */
-            u8 padF0[0x4FC - 0xF0];
-            SceCtrlLatchState kernelLatch; /* 0x4FC */
-            u8 pad510[0x91C - 0x510];
-            SceCtrlRapidFire rapidFire[16];
-            u8 padA1C[0x10];
-            u32 maskSupportButtons;
-            u32 maskApplyButtons;
+            union {
+                SceCtrlLatchState userLatch;   /* 0xDC */
+                SceCtrlBuf userBuf;            /* 0xDC..0x4FB */
+            };
+            union {
+                SceCtrlLatchState kernelLatch; /* 0x4FC */
+                SceCtrlBuf kernelBuf;          /* 0x4FC..0x91B */
+            };
+            SceCtrlRapidFire rapidFire[16];    /* 0x91C..0xA1B */
+            u32 buttons;                       /* 0xA1C */
+            u32 prevUserButtons;               /* 0xA20 */
+            u32 prevKernelButtons;             /* 0xA24 */
+            u8 lx;                             /* 0xA28 */
+            u8 ly;                             /* 0xA29 */
+            u8 padA2A[2];
+            u32 maskSupportButtons;            /* 0xA2C */
+            u32 maskApplyButtons;              /* 0xA30 */
         };
     };
+#if FW_VERSION == 100
+    u32 unkA34;
+    u32 unkA38;
+#else
     volatile s32 unkA34;
     volatile s32 unkA38;
-    volatile s32 unkA3C;
-    volatile s32 unkA40;
+#endif
+    union {
+        struct {
+            volatile s32 unkA3C;
+            volatile s32 unkA40;
+        };
+        SceCtrlSpecCb specCb[4];
+    };
 };
 
 #if FW_VERSION != 201
