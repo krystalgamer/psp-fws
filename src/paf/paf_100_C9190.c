@@ -386,7 +386,113 @@ s32 func_0012549C(char *self, s32 *o1, s32 *o2) {
 
 INCLUDE_RODATA("nonmatchings/paf_100_C9190", D_0019D43C);
 
-INCLUDE_ASM("nonmatchings/paf_100_C9190", func_000C9AA0);
+extern "C" {
+s32 func_0012597C(const char *path, s32 mode);
+s32 func_00125A04(s32 fd, s32 offset, s32 whence);
+}
+struct AtokIoCb {
+    void *open;
+    void *close;
+    void *read;
+    void *seek;
+};
+struct AtokDicEntry {
+    const char *path;
+    s32 f04;
+    s32 f08;
+    AtokIoCb *io;
+};
+struct AtokInitParam {
+    AtokDicEntry mainDic;
+    s32 numAux;
+    AtokDicEntry *auxList;
+    s32 size18;
+    void *buf1C;
+    s32 size20;
+    void *buf24;
+    s32 size28;
+    void *buf2C;
+    s32 size30;
+    void *buf34;
+    AtokDicEntry userDic;
+    s32 f48;
+    s32 f4C;
+    s32 f50;
+    s32 f54;
+};
+struct Obj_C9AA0 {
+    u8 pad[0xDB4];
+    s32 st;
+};
+extern "C" s32 func_000C9AA0(Obj_C9AA0 *self) {
+    AtokInitParam param;
+    AtokIoCb io;
+    AtokDicEntry aux[4];
+
+    io.open = (void *) func_0012597C;
+    io.close = (void *) func_001259CC;
+    io.read = (void *) func_00125A04;
+    io.seek = (void *) func_00125A9C;
+    sce_paf_private_memset(&param, 0xFF, sizeof(param));
+    func_00125B30(&D_0019D43C, &D_0013BAEC, 0x3C00);
+
+    param.mainDic.path = "flash0:/dic/atokp.dic";
+    param.mainDic.f08 = 0;
+    param.mainDic.f04 = 0;
+    param.mainDic.io = &io;
+
+    param.userDic.path = "flash0:/dic/apotp.dic";
+    param.userDic.f08 = 0;
+    param.userDic.f04 = 0;
+    param.userDic.io = &io;
+
+    u8 *p = (u8 *) &D_0013BAEC;
+    param.buf1C = p;
+    param.size18 = 0x400;
+    p += 0x1000;
+    param.buf24 = p;
+    param.size20 = 0x400;
+    p += 0x400;
+    param.buf2C = p;
+    param.size28 = 0x800;
+    p += 0x800;
+    param.buf34 = p;
+    param.size30 = 0x2000;
+
+    aux[0].path = "flash0:/dic/aux0.dic";
+    aux[0].f08 = 0;
+    aux[0].f04 = 0;
+    aux[0].io = &io;
+    aux[1].path = "flash0:/dic/aux1.dic";
+    aux[1].f08 = 0;
+    aux[1].f04 = 0;
+    aux[1].io = &io;
+    aux[2].path = "flash0:/dic/aux2.dic";
+    aux[2].f08 = 0;
+    aux[2].f04 = 0;
+    aux[2].io = &io;
+    aux[3].path = "flash0:/dic/aux3.dic";
+    aux[3].f08 = 0;
+    aux[3].f04 = 0;
+    aux[3].io = &io;
+
+    param.numAux = 4;
+    param.auxList = aux;
+    param.f50 = 1;
+    param.f54 = 0xB;
+
+    if (func_000CB778((s32) &param) != -1) {
+        func_0012592C(self->st, 0x108, 0, 0, 0);
+        func_0012592C(self->st, 0x107, 0, 1, 0);
+        func_0012592C(self->st, 0x104, 0, 0, 0);
+        func_0012592C(self->st, 0x113, 0, 1, 0);
+        func_0012592C(self->st, 0x101, 0, 0, 0);
+        func_0012592C(self->st, 0x11, 0, 0x1E, 0);
+        func_0012592C(self->st, 0x17, 0, 1, 0);
+        func_0012592C(self->st, 0x112, 0, 0, 0);
+    }
+    return 0;
+}
 
 s32 func_000C9CE4(void *) {
     func_001269B8();
