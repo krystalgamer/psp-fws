@@ -312,7 +312,7 @@ struct Obj526A0 {
     u8 obj12C[0x14];
     u8 evf140[8];
     u8 sema148[8];
-    u8 unk150;
+    volatile u8 unk150;
     u8 pad151[3];
     s32 unk154;
 };
@@ -354,7 +354,65 @@ extern "C" void func_00052784(Obj526A0 *self) {
     init_526A0(self);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052868);
+extern char D_00060E48[];
+extern u16 D_00061CBE, D_00061CC4, D_00061CC8, D_00061CCA, D_00061CCC, D_00061CD0;
+extern "C" void func_0002DCD4(const char *, void *, void *, s32, void *, s32, s32);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052A40);
+struct VObj52868 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6(void *);
+};
+
+static inline void init_52868(Obj526A0 *self, s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5) __attribute__((always_inline));
+static inline void init_52868(Obj526A0 *self, s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5) {
+    s32 unused[2];
+    _ZN14Class_00061208C2Ev((s32 **)self);
+    _ZN14Class_00061220C2Ev((s32 **)&self->vt4);
+    self->vt0 = (u8 *)&D_00060EB8;
+    self->vt4 = (u8 *)&D_00060EB8 + 0x18;
+    self->unk8 = a2;
+    self->unkC = a3;
+    self->unk10 = a4;
+    self->unk14 = (s32) a5;
+    self->unk18 = (s32) a5;
+    self->unk1C = 0;
+    self->unk20 = 1;
+    _ZN14Class_0005E098C1EPKc(self->sema28, D_00060DB0);
+    _ZN14Class_0005E088C1EPv(self->evf30, D_00060DD4);
+    self->unk38 = 0;
+    self->unk3C = 0x10000;
+    self->str40_buf = &PRX_ZERO;
+    self->str40_len = 0;
+    self->str5C_buf = &PRX_ZERO;
+    self->str5C_len = 0;
+    self->unk68 = 0;
+    func_00052408(self->obj12C, (s32)self->buf6C, 0x10);
+    _ZN14Class_0005E088C1EPv(self->evf140, D_00060DF8);
+    _ZN14Class_0005E098C1EPKc(self->sema148, D_00060E20);
+    self->unk150 = 0;
+    self->unk154 = -1;
+    if (self->unk14 != 0) {
+        ((VObj52868 *) self->unk14)->v6(&self->vt4);
+    }
+    if (self->unk10 == 0) {
+        D_00061CC8 &= ~D_00061CBE;
+        D_00061CCA &= ~D_00061CC4;
+        D_00061CCC &= ~D_00061CD0;
+    }
+    Obj526A0 *arg = self;
+    func_0002DCD4(D_00060E48, &self->unk24, (void *) func_00052FAC, 4, &arg, prio, 0x8000);
+}
+
+extern "C" void func_00052868(Obj526A0 *self, s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5) {
+    init_52868(self, prio, a2, a3, a4, a5);
+}
+
+extern "C" void func_00052A40(Obj526A0 *self, s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5) {
+    init_52868(self, prio, a2, a3, a4, a5);
+}
 #endif
