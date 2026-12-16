@@ -2669,7 +2669,64 @@ s32 func_00008410(s32 n, void *buf)
 
 INCLUDE_ASM("nonmatchings/umdman_004AA4", func_000084A0);
 
-INCLUDE_ASM("nonmatchings/umdman_004AA4", sceUmdManLPNCreateCmd);
+s32 sceUmdManLPNCreateCmd(s32 cmd, SceUmdDrive *drive, void *param) {
+    s32 ret;
+
+    switch (cmd) {
+    case 0xF0:
+        ret = func_00008A3C(drive, param);
+        if (ret != 0)
+            return ret;
+        return 0;
+    case 0xF1:
+        ret = func_0000B308(drive, param);
+        if (ret != 0)
+            return ret;
+        return 0;
+    case 0xF2:
+        ret = func_0000879C(drive, param);
+        if (ret != 0)
+            return ret;
+        return 0;
+    case 0xF3:
+        ret = func_0000AFF0(drive, param);
+        if (ret != 0)
+            return ret;
+        return 0;
+    case 0xF4:
+        ret = func_0000AF24(drive, param);
+        if (ret != 0)
+            return ret;
+        return 0;
+    case 0xF5:
+    case 0xFA:
+    case 0xFB:
+        ret = func_000085D8(cmd, drive, param);
+        if (ret != 0)
+            return ret;
+        return 0;
+    case 0xF6:
+    case 0xF7:
+    case 0xF8:
+        ret = func_0000B1C0(cmd, drive, param);
+        if (ret != 0)
+            return ret;
+        return 0;
+    case 0xF9:
+        ret = func_0000B3F4(drive, param);
+        if (ret != 0)
+            return ret;
+        return 0;
+    case 0xFC:
+    case 0xFD:
+        ret = func_000086D0(cmd, drive, param);
+        if (ret != 0)
+            return ret;
+        return 0;
+    default:
+        return (s32)0x8021101D;
+    }
+}
 
 s32 func_000085D8(s32 op, SceUmdDrive *drive, u32 *param)
 {
