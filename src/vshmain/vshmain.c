@@ -85,28 +85,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000000AC);
 #endif
 
 #if FW_VERSION >= 102
-#if FW_VERSION == 100
-void func_0000010C(s32 arg) {
-    sce_paf_private_printf(D_00027854, D_00027848, 0x55);
-    paf::Module mod("flash0:/vsh/module/opening_plugin.prx", 0, 0);
-    VmViewCallbacks *iface = (VmViewCallbacks *) mod.GetInterface(1);
-    paf::View::InitParam param;
-
-    param.name = "opening_plugin";
-    param.module = D_000285E4;
-    param.callbacks = *iface;
-    param.unk34 = 0x96;
-    param.rco = D_000285F0;
-    param.unk4C = 0xC;
-    {
-        Str_00003E3CLocal key(D_00028640);
-        param.map[key.str] = VMapVal((VMapVal::Type) 0, arg);
-    }
-    paf::View::Load(param, func_00000700);
-}
-#else
 INCLUDE_ASM("nonmatchings/vshmain", func_0000010C);
-#endif
 #endif
 
 #if FW_VERSION >= 350
@@ -384,7 +363,24 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_00027854);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain", func_0000010C);
+void func_0000010C(s32 arg) {
+    sce_paf_private_printf(D_00027854, D_00027848, 0x55);
+    paf::Module mod("flash0:/vsh/module/opening_plugin.prx", 0, 0);
+    VmViewCallbacks *iface = (VmViewCallbacks *) mod.GetInterface(1);
+    paf::View::InitParam param;
+
+    param.name = "opening_plugin";
+    param.module = D_000285E4;
+    param.callbacks = *iface;
+    param.unk34 = 0x96;
+    param.rco = D_000285F0;
+    param.unk4C = 0xC;
+    {
+        Str_00003E3CLocal key(D_00028640);
+        param.map[key.str] = VMapVal((VMapVal::Type) 0, arg);
+    }
+    paf::View::Load(param, func_00000700);
+}
 #endif
 
 #if FW_VERSION < 201
