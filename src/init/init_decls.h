@@ -49,6 +49,75 @@ typedef struct {
     u32 attr;
 } SceSysmemPartitionInfo;
 
+typedef struct {
+    u32 size;
+    s32 mpidText;
+    s32 mpidData;
+    u32 flags;
+    u8 position;
+    u8 access;
+    u8 cReserved[2];
+} SceKernelLMOption;
+
+typedef struct {
+    u32 unk0;
+    void *buf;
+    u32 size;
+    u32 unkC;
+    u32 attr;
+    SceUID bootData;
+    u32 argSize;
+    SceUID argPartId;
+} SceInitBootMod;
+
+typedef struct {
+    u32 addr;
+    u32 size;
+    u32 attr;
+    SceUID partId;
+    u32 unk10;
+    u32 unk14;
+    u32 unk18;
+} SceKernelBootProtect;
+
+typedef struct {
+    u32 memBase;
+    u32 memSize;
+    s32 loadedModules;
+    s32 numModules;
+    SceInitBootMod *modules;
+    u32 unk14;
+    u32 bootMode;
+    u32 numProtects;
+    SceKernelBootProtect *protects;
+    s32 modProtId;
+    s32 modArgProtId;
+    u32 unk2C;
+    u32 buildVersion;
+} SceKernelBootParam;
+
+typedef struct {
+    SceUID initThreadId;
+    SceKernelBootParam *bootInfo;
+} SceInitThreadArgs;
+
+typedef struct {
+    u32 blockSize;
+    u32 headerSize;
+    u32 unk8;
+    u32 unkC;
+    void *unk10;
+    u32 unk14;
+} SceVshChunk;
+
+typedef struct {
+    s32 apitype;
+    u8 pad4[0x20];
+    char *fileName;
+    s32 hasFile;
+    char file[0x100];
+} SceInitGlobal;
+
 extern char D_00001DC8[];
 extern char D_00001EB8[];
 extern s32 D_00002248[];
