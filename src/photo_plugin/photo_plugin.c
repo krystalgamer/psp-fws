@@ -1117,9 +1117,99 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_000015A4);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00001840);
 
+#if FW_VERSION == 100
+extern "C" {
+extern float D_00024318;
+}
+struct ChildList1ADC {
+    s32 unk0;
+    s32 count;
+    s32 Size() const { return count; }
+};
+struct PhWidget1ADC : public paf::PhWidget {
+    paf::PhWidget *GetParent() const { return *(paf::PhWidget **)((const char *)this + 0x1CC); }
+    const ChildList1ADC &Children() const { return *(const ChildList1ADC *)((const char *)this + 0x1D8); }
+};
+struct VSlot0_1ADC {
+    virtual s32 IsKindOf(const char *);
+};
+
+extern "C" void func_00001ADC(paf::PhWidget *cur) {
+    vec4 curPos = cur->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    paf::PhWidget *best = 0;
+    paf::PhWidget *wrap = 0;
+    float bestDist = 480.0f;
+    float wrapDist = 0.0f;
+    PhWidget1ADC *parent = (PhWidget1ADC *)((PhWidget1ADC *)cur)->GetParent();
+    for (s32 i = 0; i < parent->Children().Size(); i++) {
+        paf::PhWidget *c = (paf::PhWidget *)parent->GetChild(i);
+        if (c != cur && ((VSlot0_1ADC *)c)->IsKindOf(paf::PhButton::WidgetType())) {
+            vec4 pos = c->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+            if (pos.y == curPos.y) {
+                if (pos.x < curPos.x) {
+                    float d = curPos.x - pos.x;
+                    if (d < bestDist) {
+                        bestDist = d;
+                        best = c;
+                    }
+                } else if (best == 0) {
+                    float d = pos.x - curPos.x;
+                    if (d > wrapDist) {
+                        wrapDist = d;
+                        wrap = c;
+                    }
+                }
+            }
+        }
+    }
+    paf::PhWidget *target = (best != 0) ? best : wrap;
+    if (target != 0) {
+        target->SetFocus(0, false);
+        vec4 tp = target->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        D_00024318 = tp.x;
+    }
+}
+
+extern "C" void func_00001CF4(paf::PhWidget *cur) {
+    vec4 curPos = cur->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    paf::PhWidget *best = 0;
+    paf::PhWidget *wrap = 0;
+    float bestDist = 480.0f;
+    float wrapDist = 0.0f;
+    PhWidget1ADC *parent = (PhWidget1ADC *)((PhWidget1ADC *)cur)->GetParent();
+    for (s32 i = 0; i < parent->Children().Size(); i++) {
+        paf::PhWidget *c = (paf::PhWidget *)parent->GetChild(i);
+        if (c != cur && ((VSlot0_1ADC *)c)->IsKindOf(paf::PhButton::WidgetType())) {
+            vec4 pos = c->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+            if (pos.y == curPos.y) {
+                if (curPos.x < pos.x) {
+                    float d = pos.x - curPos.x;
+                    if (d < bestDist) {
+                        bestDist = d;
+                        best = c;
+                    }
+                } else if (best == 0) {
+                    float d = curPos.x - pos.x;
+                    if (d > wrapDist) {
+                        wrapDist = d;
+                        wrap = c;
+                    }
+                }
+            }
+        }
+    }
+    paf::PhWidget *target = (best != 0) ? best : wrap;
+    if (target != 0) {
+        target->SetFocus(0, false);
+        vec4 tp = target->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        D_00024318 = tp.x;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00001ADC);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00001CF4);
+#endif
 #endif
 
 #if FW_VERSION < 150

@@ -545,7 +545,29 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00013D8C);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00015E08);
 
+#if FW_VERSION == 100
+static inline vec4 getSize320_23834(const paf::PhWidget *w) {
+    const vec4 *p = (const vec4 *)((const char *)w + 0x320);
+    return *p;
+}
+extern "C" void func_00023834(paf::PhWidget *w1, paf::PhWidget *w2, float width) {
+    if (w1 != 0 && w2 != 0) {
+        vec4 p1 = w1->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        vec4 s1 = getSize320_23834(w1);
+        float x = 240.0f - width * 0.5f;
+        w1->SetPos_ontimer(vec4(x, p1.y, p1.z, 1.0f), 0);
+        w1->KillTimerCB(0x1000001);
+        w1->SetSize(vec4(width, s1.y, s1.z, 1.0f));
+        vec4 p2 = w2->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        vec4 s2 = getSize320_23834(w2);
+        w2->SetPos_ontimer(vec4(x + 3.0f, p2.y, p2.z, 1.0f), 0);
+        w2->KillTimerCB(0x1000001);
+        w2->SetSize(vec4(width + 20.0f, s2.y, s2.z, 1.0f));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00023834);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00023A5C);
 
