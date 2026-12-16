@@ -102,7 +102,127 @@ INCLUDE_RODATA("nonmatchings/usbstorboot", D_0000354C);
 INCLUDE_RODATA("nonmatchings/usbstorboot", D_00003560);
 #endif
 
+#if FW_VERSION == 100
+extern s32 sceUsbstorGetString(s32 id, void *buf, s32 len);
+extern s32 sceUsbstorSendData(void *buf, s32 len, s32 timeout);
+extern s32 func_00000CC8(u8 *cmd, void *arg2);
+extern s32 func_00001068(u8 *cmd, void *arg2);
+extern s32 func_00001128(u8 *cmd, void *arg2);
+extern s32 func_00001234(u8 *cmd, void *arg2);
+extern s32 func_000012B4(void *arg2);
+extern s32 func_0000137C(void *arg2);
+extern s32 func_000013F0(u8 *cmd, void *arg2);
+extern s32 func_000014CC(u8 *cmd, void *arg2);
+extern s32 sceKernelCpuSuspendIntr(void);
+extern void sceKernelCpuResumeIntr(s32 intr);
+
+static inline s32 cmd_read10(u8 *cmd) {
+    u8 *buf = (u8 *)D_00001F20.unk18[1];
+    u32 n = ((u32)cmd[7] << 8) | cmd[8];
+    u32 i;
+    memset(buf, 0, 0x200);
+    for (i = 0; i < n; i++) {
+        if (sceUsbstorSendData(buf, 0x200, 1000000) < 0) {
+            return -1;
+        }
+    }
+    return 0;
+}
+
+s32 func_00000180(s32 arg0, u8 *cmd, void *arg2) {
+    s32 ret;
+    u8 *buf;
+
+    if (arg0 != 7) {
+        return -3;
+    }
+
+    switch (cmd[0]) {
+    case 0x00:
+        return 0;
+    case 0x1B:
+        return 0;
+    case 0x12: {
+        u8 len = cmd[4];
+        buf = (u8 *)D_00001F20.unk18[1];
+        buf[0] = 0;
+        buf[1] = 0x80;
+        buf[2] = 0;
+        buf[3] = 1;
+        buf[4] = 0x1F;
+        buf[5] = 0;
+        buf[6] = 0;
+        buf[7] = 0;
+        memset(buf + 8, 0x20, 0x1C);
+        sceUsbstorGetString(0, buf + 8, 8);
+        sceUsbstorGetString(1, buf + 16, 16);
+        sceUsbstorGetString(2, buf + 32, 4);
+        return (sceUsbstorSendData(buf, len < 0x24 ? len : 0x24, 1000000) < 0) ? -1 : 0;
+    }
+    case 0x28:
+        return cmd_read10(cmd);
+    case 0x25: {
+        u32 *p = (u32 *)D_00001F20.unk18[1];
+        p[0] = __builtin_allegrex_wsbw(0x03FFFFFF);
+        p[1] = __builtin_allegrex_wsbw(0x200);
+        return (sceUsbstorSendData(p, 8, 1000000) < 0) ? -1 : 0;
+    }
+    case 0x2A:
+        return func_000014CC(cmd, arg2);
+    case 0x5A:
+        return func_000013F0(cmd, arg2);
+    case 0xFC: {
+        if (cmd[3] != 'P' || cmd[4] != 'S' || cmd[5] != 'u' || cmd[6] != 'b') {
+            return -3;
+        }
+        switch (cmd[2]) {
+        case 0x80:
+            ret = func_00000CC8(cmd, arg2);
+            break;
+        case 0x81:
+            ret = func_00001068(cmd, arg2);
+            break;
+        case 0x82: {
+            u32 *p = (u32 *)D_00001F20.unk18[1];
+            p[0] = __builtin_allegrex_wsbw(D_00001F20.unk0[2]);
+            p[1] = 0;
+            ret = (sceUsbstorSendData(p, 8, 1000000) < 0) ? -1 : 0;
+            break;
+        }
+        case 0x83:
+            ret = func_00001128(cmd, arg2);
+            break;
+        case 0x84:
+            ret = func_00001234(cmd, arg2);
+            break;
+        case 0x85:
+            ret = func_000012B4(arg2);
+            break;
+        case 0x86:
+            ret = func_0000137C(arg2);
+            break;
+        default:
+            ret = -3;
+            break;
+        }
+        if (ret == -1) {
+            s32 intr = sceKernelCpuSuspendIntr();
+            if ((D_00001F20.flags & 0x10) && (s32)D_00001F20.unk0[0] > 0) {
+                sceKernelSetEventFlag(D_00001F20.evf, 4);
+            }
+            D_00001F20.flags &= ~0x1E;
+            D_00001F20.status = 2;
+            sceKernelCpuResumeIntr(intr);
+        }
+        return ret;
+    }
+    default:
+        return -3;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00000180);
+#endif
 
 #if FW_VERSION < 282
 s32 func_00000530(u32 ev)
