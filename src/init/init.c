@@ -341,29 +341,10 @@ INCLUDE_RODATA("nonmatchings/init", D_00002010);
 #endif
 
 #if FW_VERSION == 100
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u32 attr;
-    s32 blockId;
-    u32 unk10;
-    u32 unk14;
-    u32 unk18;
-} SceInitMod;
-typedef struct {
-    u32 unk0[4];
-    u32 addr;
-    u32 unk14;
-    u32 unk18;
-    u32 numMods;
-    SceInitMod *mods;
-    s32 curMod;
-    s32 argMod;
-} SceInitBoot;
 extern char D_00002010[];
 extern u32 D_00002634;
-s32 func_00000598(SceInitBoot *bi) {
-    SceInitMod *m = &bi->mods[bi->curMod];
+s32 func_00000598(SceKernelBootParam *bi) {
+    SceKernelBootProtect *m = &bi->protects[bi->modProtId];
     s32 ret;
     s32 modid;
     s32 status;
@@ -371,22 +352,22 @@ s32 func_00000598(SceInitBoot *bi) {
     if (m->attr & 2) {
         D_00002634 |= 4;
         /* permuter: *& keeps the load after the store */
-        ret = sceKernelLoadModuleWithApitype((const char *)*&m->unk0, 0, D_00002620, NULL);
+        ret = sceKernelLoadModuleWithApitype((const char *)*&m->addr, 0, D_00002620, NULL);
     } else
-        ret = sceKernelLoadModuleBufferWithApitype((void *)m->unk0, 0, D_00002620, NULL);
+        ret = sceKernelLoadModuleBufferWithApitype((void *)m->addr, 0, D_00002620, NULL);
     if (ret < 0) {
         modid = ret;
         Kprintf("init.c:%s:sceKernelLoadModuleXXX failed: 0x%08x\n", "load_start_anchor", ret);
         if (m->attr & 2)
-            Kprintf("init.c:%s:anchor filename [%s]\n", "load_start_anchor", m->unk0);
+            Kprintf("init.c:%s:anchor filename [%s]\n", "load_start_anchor", m->addr);
         func_0000013C(modid);
         return 0;
     }
     modid = ret;
-    if (bi->argMod != -1)
-        m = &bi->mods[bi->argMod];
-    if (m->blockId != 0 && m->unk4 != 0)
-        ret = sceKernelStartModule(modid, m->unk4, sceKernelGetBlockHeadAddr(m->blockId), &status, NULL);
+    if (bi->modArgProtId != -1)
+        m = &bi->protects[bi->modArgProtId];
+    if (m->partId != 0 && m->size != 0)
+        ret = sceKernelStartModule(modid, m->size, sceKernelGetBlockHeadAddr(m->partId), &status, NULL);
     else
         ret = sceKernelStartModule(modid, 0, NULL, &status, NULL);
     if (ret < 0) {
@@ -400,26 +381,16 @@ INCLUDE_ASM("nonmatchings/init", func_00000598);
 #endif
 
 #if FW_VERSION == 100
-typedef struct {
-    u32 size;
-    s32 mpidText;
-    s32 mpidData;
-    u32 flags;
-    u8 position;
-    u8 access;
-    u8 cReserved[2];
-} SceKernelLMOption100;
-
 s32 sceIoOpen(const char *file, s32 flags, s32 mode);
 s32 sceIoClose(s32 fd);
 s32 sceKernelLoadModule(const char *path, s32 flags, void *opt);
-s32 sceKernelLoadModuleByID(s32 fid, s32 flags, SceKernelLMOption100 *opt);
+s32 sceKernelLoadModuleByID(s32 fid, s32 flags, SceKernelLMOption *opt);
 s32 sceKernelStartModule(s32 modid, s32 argsize, void *argp, s32 *status, void *opt);
 s32 sceKernelStopModule(s32 modid, s32 argsize, void *argp, s32 *status, void *opt);
 s32 sceKernelUnloadModule(s32 modid);
 
 s32 func_00000720(s32 *arg0, const char *path, s32 type, s32 flag, s32 unload, u32 argsize, void *argp) {
-    SceKernelLMOption100 lmopt;
+    SceKernelLMOption lmopt;
     s32 status;
     s32 modid = 0;
     s32 ret = 0;
@@ -505,28 +476,28 @@ INCLUDE_ASM("nonmatchings/init", func_00001088);
 extern s32 D_000024B0;
 extern char D_00002184[];
 extern char D_0000213C[];
-s32 func_00000908(SceInitBoot *bi) {
+s32 func_00000908(SceKernelBootParam *bi) {
     u32 i;
     s32 ret;
     s32 pid;
     s32 blk;
-    SceInitMod *m;
+    SceKernelBootProtect *m;
 
     if (D_000024B0 > 0)
         return 0;
     D_000024B0++;
-    for (i = 0; i < bi->numMods; i++) {
-        m = &bi->mods[i];
+    for (i = 0; i < bi->numProtects; i++) {
+        m = &bi->protects[i];
         if ((m->attr & 0xFFFF) == 0x200) {
             if (m->attr & 0x10000) {
-                sceKernelFreePartitionMemory(m->blockId);
+                sceKernelFreePartitionMemory(m->partId);
                 m->attr &= ~0x10000;
             }
         }
 
     }
-    if (bi->addr != 0) {
-        ret = sceKernelQueryMemoryInfo(bi->addr, &pid, &blk);
+    if (bi->modules != NULL) {
+        ret = sceKernelQueryMemoryInfo(bi->modules, &pid, &blk);
         if (ret < 0) {
             Kprintf(D_00002184, "CleanupPhase1", ret);
             return ret;
@@ -544,35 +515,19 @@ INCLUDE_ASM("nonmatchings/init", func_00000908);
 INCLUDE_RODATA("nonmatchings/init", D_00002184);
 
 #if FW_VERSION == 100
-typedef struct {
-    u32 addr;
-    u32 size;
-    u32 attr;
-    SceUID partId;
-    u32 unk10;
-    u32 unk14;
-    u32 unk18;
-} SceBootProtect100;
-
-typedef struct {
-    u32 unk0[7];
-    u32 numProtects;
-    SceBootProtect100 *protects;
-} SceBootInfo100;
-
 extern char D_0000213C[];
 extern char D_00002184[];
 s32 sceKernelQueryMemoryInfo(void *addr, SceUID *partId, SceUID *blkId);
 s32 sceKernelFreePartitionMemory(SceUID id);
 
-s32 func_00000A5C(SceBootInfo100 *info) {
+s32 func_00000A5C(SceKernelBootParam *info) {
     SceUID partId;
     SceUID blkId;
     s32 ret;
     u32 i;
 
     for (i = 0; i < info->numProtects; i++) {
-        SceBootProtect100 *prot = &info->protects[i];
+        SceKernelBootProtect *prot = &info->protects[i];
         switch (prot->attr & 0xFFFF) {
         case 2:
             if (prot->attr & 0x10000) {
@@ -637,35 +592,19 @@ INCLUDE_RODATA("nonmatchings/init", D_00002280);
 
 #if FW_VERSION < 150
 #if FW_VERSION == 100
-typedef struct {
-    u32 unk0[7];
-    u32 numProtects;
-    SceBootProtect100 *protects;
-    u32 fileIdx;
-} SceBootInfo1008;
-
-typedef struct {
-    u32 blockSize;
-    u32 headerSize;
-    u32 unk8;
-    u32 unkC;
-    void *unk10;
-    u32 unk14;
-} SceVshChunk100;
-
 extern char D_00002248_v100[];
 SceUID sceKernelAllocPartitionMemory(s32 pid, const char *name, s32 type, u32 size, void *addr);
 void *sceKernelGetBlockHeadAddr(SceUID id);
 s32 sceKernelQueryBlockSize(void *addr);
 void *memmove(void *dst, const void *src, u32 n);
 
-void func_00001008(SceBootInfo1008 *info) {
+void func_00001008(SceKernelBootParam *info) {
     u32 i;
     SceUID id;
-    SceVshChunk100 *addr;
+    SceVshChunk *addr;
 
     for (i = 0; i < info->numProtects; i++) {
-        SceBootProtect100 *prot = &info->protects[i];
+        SceKernelBootProtect *prot = &info->protects[i];
         switch (prot->attr & 0xFFFF) {
         case 1:
             break;
@@ -682,7 +621,7 @@ void func_00001008(SceBootInfo1008 *info) {
                     Kprintf(D_00002248_v100, "ProtectHandling", id);
                 }
             }
-            if (i == info->fileIdx) {
+            if (i == (u32)info->modProtId) {
                 *(void **)&D_00002644 = (void *)prot->addr;
             }
             break;
@@ -767,67 +706,27 @@ s32 func_00001328(void)
 extern char D_00002010[];
 extern s32 D_00002648;
 
-typedef struct {
-    u32 modBuf; /* 0x0? no: 0x0 unk, 0x4 modBuf, 0x8 modSize, 0xC unkC, 0x10 attr, 0x14 bootData, 0x18 argSize, 0x1C argPartId */
-    void *buf; /* 0x4 */
-    u32 size; /* 0x8 */
-    u32 unkC; /* 0xC */
-    u32 attr; /* 0x10 */
-    SceUID bootData; /* 0x14 */
-    u32 argSize; /* 0x18 */
-    SceUID argPartId; /* 0x1C */
-} SceInitBootMod100; /* 0x20 */
-
-typedef struct {
-    void *addr; /* 0x0 */
-    u32 size; /* 0x4 */
-    u32 attr; /* 0x8 */
-    SceUID partId; /* 0xC */
-    u32 unk10[3]; /* 0x10..0x1B -> 0x1C total */
-} SceInitProtectInfo100;
-
-typedef struct {
-    u32 memBase; /* 0x0 */
-    u32 memSize; /* 0x4 */
-    s32 loadedModules; /* 0x8 */
-    s32 numModules; /* 0xC */
-    SceInitBootMod100 *modules; /* 0x10 */
-    u32 unk14; /* 0x14 */
-    u32 bootMode; /* 0x18 */
-    s32 numProtects; /* 0x1C */
-    SceInitProtectInfo100 *protects; /* 0x20 */
-    s32 modProtId; /* 0x24 */
-    s32 modArgProtId; /* 0x28 */
-    u32 unk2C; /* 0x2C */
-    u32 buildVersion; /* 0x30 */
-} SceInitBootInfo100;
-
-typedef struct {
-    SceUID initThreadId;
-    SceInitBootInfo100 *bootInfo;
-} SceInitThreadArgs100;
-
-extern SceInitBootMod100 D_00002624;
+extern SceInitBootMod D_00002624;
 
 void func_00001404(SceSize args, void *argp) {
     SceSysmemPartitionInfo partInfo;
     s32 modStatus;
-    SceInitBootInfo100 *bootInfo;
+    SceKernelBootParam *bootInfo;
     SceUID threadId;
     s32 foundMod = 0;
     s32 curMod;
     s32 i;
     void *buf;
-    SceInitBootMod100 *mod;
-    SceInitProtectInfo100 *prot;
+    SceInitBootMod *mod;
+    SceKernelBootProtect *prot;
     SceUID modId;
     s32 res;
 
     if (args < 8) {
         return;
     }
-    threadId = ((SceInitThreadArgs100 *)argp)->initThreadId;
-    bootInfo = ((SceInitThreadArgs100 *)argp)->bootInfo;
+    threadId = ((SceInitThreadArgs *)argp)->initThreadId;
+    bootInfo = ((SceInitThreadArgs *)argp)->bootInfo;
     sceKernelWaitThreadEnd(threadId, NULL);
     printf("devkit version 0x%08x\n", 0x00100000);
     if (bootInfo->buildVersion != 0) {
@@ -866,9 +765,11 @@ void func_00001404(SceSize args, void *argp) {
                 s32 protId = bootInfo->modProtId;
                 foundMod = 1;
                 if (protId != -1) {
+                    void *paddr;
                     prot = &bootInfo->protects[protId];
+                    paddr = (void *)prot->addr;
                     mod->size = prot->size;
-                    mod->buf = prot->addr;
+                    mod->buf = paddr;
                     if (prot->attr & 2) {
                         mod->attr |= 4;
                         D_00002644 = (s32)mod->buf;
@@ -897,7 +798,7 @@ void func_00001404(SceSize args, void *argp) {
                 sceKernelFreePartitionMemory(mod->bootData);
             }
             if (mod->attr & 2) {
-                memmove(&D_00002624, mod, sizeof(SceInitBootMod100));
+                memmove(&D_00002624, mod, sizeof(SceInitBootMod));
                 func_00000908(bootInfo);
                 func_000001F0();
                 mod = &D_00002624;
@@ -983,16 +884,9 @@ INCLUDE_ASM("nonmatchings/init", func_00001968);
 
 #if FW_VERSION == 100
 void func_00001404(SceSize args, void *argp);
-typedef struct {
-    s32 apitype;
-    u8 pad4[0x20];
-    char *fileName;
-    s32 hasFile;
-    char file[0x100];
-} SceInitG; /* 1.00 view of D_00002620 */
 
 s32 module_bootstart(SceSize args, void *argp) {
-    SceInitG *g = (SceInitG *)&D_00002620;
+    SceInitGlobal *g = (SceInitGlobal *)&D_00002620;
     s32 thid;
     s32 ret;
     void *thArgs[2];
