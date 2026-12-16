@@ -1550,7 +1550,49 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B778);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B7B4);
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+extern "C" {
+extern char D_00030568[];
+extern char D_00030584[];
+extern char D_0003033C[];
+}
+struct Iface72C0 {
+    void *pad[11];
+    void (*fn2C)(s32, float);
+};
+extern "C" void func_000072C0(void *self, float alpha) {
+    paf::PhWidget *w = (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget((const char *)&D_000301C4);
+    if (w != 0) {
+        w->SetVisible(1, 1.0f);
+        w->SetAnim(0x1000003, 200.0f, 0.0f, 0, vec4(alpha, 0.0f, 0.0f, 1.0f));
+    }
+    if (D_00031DE0 != 0) {
+        w = (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(D_00030568);
+    } else {
+        w = (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(D_00030584);
+    }
+    if (w != 0) {
+        w->SetVisible(1, 1.0f);
+        w->SetAnim(0x1000003, 200.0f, 0.0f, 0, vec4(alpha, 0.0f, 0.0f, 1.0f));
+    }
+    w = (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(D_0003033C);
+    if (w != 0) {
+        w->SetVisible(1, 1.0f);
+        w->SetAnim(0x1000003, 200.0f, 0.0f, 0, vec4(alpha, 0.0f, 0.0f, 1.0f));
+    }
+    paf::View *v = (paf::View *)paf::View::Find((const char *)&D_000301E8);
+    if (v != 0) {
+        Iface72C0 *iface = (Iface72C0 *)v->GetInterface(1);
+        if (iface != 0) {
+            iface->fn2C(1, 200.0f);
+        }
+    }
+    ((paf::PhSRender *)paf::PhAppear::ShadowRender())->SetStyle(6, 3);
+    *((u8 *)self + 0x1C) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000072C0);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001BAB4);
 #endif
