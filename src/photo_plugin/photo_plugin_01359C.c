@@ -575,10 +575,51 @@ void func_00023F14(void) {
     w->SetTimeout(0x80010, 150.0f, func_00023A5C, (void *) 0);
 }
 
+#if FW_VERSION == 100
+extern "C" {
+extern char D_00030FC8[];
+extern char D_00030FE4[];
+extern char D_00031000[];
+extern char D_00031018[];
+extern char D_00031034[];
+extern char D_00030F6C[];
+extern s32 D_000256E8;
+}
+extern "C" void func_00024004(void *self, Quad q, s32 dir) {
+    u16 *dt = (u16 *)&q;
+    paf::PhSpin *sYear = (paf::PhSpin *)func_00024B1C(D_00030FC8);
+    paf::PhSpin *sMonth = (paf::PhSpin *)func_00024B1C(D_00030FE4);
+    paf::PhSpin *sDay = (paf::PhSpin *)func_00024B1C(D_00031000);
+    paf::PhSpin *sHour = (paf::PhSpin *)func_00024B1C(D_00031018);
+    paf::PhSpin *sMin = (paf::PhSpin *)func_00024B1C(D_00031034);
+    paf::PhSpin *sAmPm = PHOTO_WIDGET_CAST(paf::PhSpin, ((paf::View *)D_00031B30)->FindWidget(D_00030F6C));
+    if (sYear != 0 && sMonth != 0 && sDay != 0 && sHour != 0 && sMin != 0 && sAmPm != 0) {
+        u32 hour = dt[3];
+        bool is12h = (D_000256E8 == 1);
+        if (is12h) {
+            u32 h = hour;
+            if (hour >= 13) {
+                hour -= 12;
+            }
+            sAmPm->ChangeSelected((h >= 12 && h != 24), dir);
+        }
+        sYear->ChangeSelected(dt[0], dir);
+        sMonth->ChangeSelected(dt[1], dir);
+        sDay->ChangeSelected(dt[2], dir);
+        sHour->ChangeSelected(hour, dir);
+        sMin->ChangeSelected(dt[4], dir);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00024004);
+#endif
 
 void func_00024208(void *ret, Quad a, Quad b) {
+#if FW_VERSION == 100
+    func_00024004(ret, b, func_00018CFC(&a, &b) ? -1 : 1);
+#else
     func_00024004(ret, &b, func_00018CFC(&a, &b) ? -1 : 1);
+#endif
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00024298);
