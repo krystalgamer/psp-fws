@@ -341,31 +341,9 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A848);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A864);
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018398);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A91C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A930);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A950);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A960);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A970);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A980);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A990);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018430);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018444);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018458);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018484);
+#endif
 
 #if FW_VERSION == 100
 struct XmCol16208 { u8 pad[0x330]; s32 count; };
@@ -856,7 +834,93 @@ s32 func_0000C6F8(Unk_D_0003089C *m, s32 kind, s32 arg) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern const char D_0002A6F0[];
+extern const char D_0002A718[];
+extern const char D_0002A728[];
+extern const char D_000182A8[];
+extern const char D_0002A738[];
+extern const char D_000182EC[];
+extern const char D_0002A754[];
+extern const char D_0002A77C[];
+extern const char D_0002A848[];
+extern const char D_0002A864[];
+extern "C" void sceVshCommonGui_1A6F3382(void *, const Str_0000F020 &, s32, void *, s32, s32, void *);
+namespace vsh {
+    int ShowButtonNavigation_Back(bool);
+}
+struct SubBC_C7D8 {
+    u8 pad0[0x18];
+    void (*fn18)(s32);
+};
+struct MgrC7D8 {
+    u8 pad0[0x54];
+    u8 unk54;
+    u8 unk55;
+    u8 unk56;
+    u8 unk57;
+    u8 pad58[4];
+    paf::View *view;
+    paf::PhXmBar *xmbar;
+    u8 pad64[0x58];
+    SubBC_C7D8 *unkBC;
+    u8 padC0[0x10];
+    paf::View *unkD0;
+};
+extern "C" void func_0000C7D8(void *m_, s32 err, s32) {
+    MgrC7D8 *m = (MgrC7D8 *)m_;
+    if (m->unk57 != 0 || m->unk54 == 0) {
+        return;
+    }
+    m->unk57 = 1;
+    if (m->unk55 != 0) {
+        m->unkBC->fn18(0xC);
+    }
+    Str_00003E3C name;
+    name = D_0002A5D4;
+    switch (err) {
+    case 0: name = D_0002A6F0; break;
+    case 1: name = D_0002A728; break;
+    case 2: name = D_000182A8; break;
+    case 3: name = D_0002A738; break;
+    case 4: case 8: name = D_0002A848; break;
+    case 5: name = D_000182EC; break;
+    case 6: name = D_0002A754; break;
+    case 7: name = D_0002A77C; break;
+    case 9: name = D_0002A864; break;
+    }
+    void *w = *(void **)((u8 *)m->xmbar + 0x1D0);
+    sceVshCommonGui_1A6F3382(w, Str_0000F020(scePaf_BB3CBD19(m->unkD0, name.buf, -1)), 2, (void *)func_0000C99C, 0, 0, m_);
+    vsh::SetButtonNavigationString_Back((const wchar_t *)scePaf_BB3CBD19(m->view, D_0002A718, -1));
+    vsh::ShowButtonNavigation_Back(true);
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000C7D8);
+#endif
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A91C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A930);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A950);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A960);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A970);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A980);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A990);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018430);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018444);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018458);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018484);
 
 // symbol: func_0000C99C
 
@@ -1029,7 +1093,9 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAEC);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AB04);
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000185BC);
+#endif
 
 s32 func_0000D738(struct Unk_D_0003089C *m) {
     if (m->unk54 == 0 || m->unk55 == 0 || m->resume.valid != 0) {
@@ -1213,7 +1279,69 @@ void func_0000DD94(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DDE0);
 
+#if FW_VERSION == 100
+extern char D_0002AAD4[];
+extern char D_0002AAEC[];
+extern char D_0002AB04[];
+struct UnkC0_DFEC {
+    u8 pad0[0x10];
+    u8 loaded[8];
+    paf::SurfaceRCPtr<paf::Surface> surf18;
+    paf::SurfaceRCPtr<paf::Surface> surf1C;
+    paf::SurfaceRCPtr<paf::Surface> surf20;
+    paf::MiconRCPtr<Mp_000094E4> mp24;
+    paf::MiconRCPtr<Mp_00009514> mp28;
+};
+struct MgrDFEC {
+    u8 pad0[0x5C];
+    paf::View *view;
+    paf::PhXmBar *xmbar;
+    u8 pad64[0x5C];
+    UnkC0_DFEC *unkC0;
+};
+extern "C" s32 func_0000DFEC(Unk_D_0003089C *m_, s32 slot) {
+    MgrDFEC *m = (MgrDFEC *)m_;
+    switch (slot) {
+    case 0:
+        m->unkC0->surf18 = 0;
+        break;
+    case 1:
+        m->unkC0->surf1C = 0;
+        break;
+    case 2: {
+        paf::SurfaceRCPtr<paf::Surface> tex(0);
+        switch (m->xmbar->curList) {
+        case 2:
+            tex = m->view->GetTexture(D_0002AAD4);
+            break;
+        case 3:
+            tex = m->view->GetTexture(D_0002AB04);
+            break;
+        case 4:
+            tex = m->view->GetTexture(D_0002AAEC);
+            break;
+        default:
+            tex = 0;
+            break;
+        }
+        m->unkC0->surf20 = tex;
+        break;
+    }
+    case 4:
+        m->unkC0->mp24 = 0;
+        break;
+    case 5:
+        m->unkC0->mp28 = 0;
+        break;
+    default:
+        return -1;
+    }
+    m->unkC0->loaded[slot] = 1;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DFEC);
+#endif
 
 s32 func_0000E1AC(s32 arg0) {
     s32 temp_s0;

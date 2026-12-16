@@ -226,16 +226,28 @@ public:
 
 #ifdef __cplusplus
 extern char PRX_ZERO;
+#if FW_VERSION == 100
+extern u16 PRX_ZERO_W;
+struct VAllocW {
+    VAllocW() {}
+    ~VAllocW() {}
+};
+#define STR_W_EMPTY (&PRX_ZERO_W)
+#define STR_W_ALLOC VAllocW
+#else
+#define STR_W_EMPTY ((u16 *) &PRX_ZERO)
+#define STR_W_ALLOC VAlloc
+#endif
 /* a wide (16-bit) string (empty = the PRX_ZERO sentinel), real name unknown */
 class Str_0000F020 {
 public:
     u16 *buf;
     s32 len;
-    Str_0000F020(const VAlloc &a = VAlloc()) : buf((u16 *) &PRX_ZERO), len(0) {}
-    Str_0000F020(const Str_0000F020 &o) : buf((u16 *) &PRX_ZERO), len(0) {
+    Str_0000F020(const STR_W_ALLOC &a = STR_W_ALLOC()) : buf(STR_W_EMPTY), len(0) {}
+    Str_0000F020(const Str_0000F020 &o) : buf(STR_W_EMPTY), len(0) {
         *this = o;
     }
-    Str_0000F020(const u16 *s, const VAlloc &a = VAlloc()) : buf((u16 *) &PRX_ZERO), len(0) {
+    Str_0000F020(const u16 *s, const STR_W_ALLOC &a = STR_W_ALLOC()) : buf(STR_W_EMPTY), len(0) {
 #if FW_VERSION == 100
         *this = s;
 #else
