@@ -6959,6 +6959,22 @@ struct SceIoStat {
 };
 extern "C" s32 sceIoChstat(const char *, SceIoStat *, s32);
 
+struct VWStr178 {
+    u16 *buf;
+    s32 len;
+};
+
+struct ListNodeC {
+    char pad[0xC];
+    ListNodeC *next;
+};
+
+struct PushArr {
+    s32 *data;
+    s32 count;
+    s32 capacity;
+};
+
 struct Seek28A78 {
     s32 unk0;
     s32 pad4;
