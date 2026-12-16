@@ -911,7 +911,50 @@ free_tmp:
 
 INCLUDE_ASM("nonmatchings/mgr_seed_6300", func_00007F24);
 
-INCLUDE_ASM("nonmatchings/mgr_seed_6300", func_000080F8);
+s32 func_000080F8(s32 fd, s32 *out, s32 arg2, u8 *buf) {
+    u8 extra[16];
+    s32 maxBlk = g_mgrMsCtrl.info.unk4;
+    s32 ret;
+    s32 i;
+    u8 *p;
+    s32 *dst;
+
+    ret = func_00006D70(fd, arg2, 0, extra);
+    if (ret < 0) {
+        goto out_ret;
+    }
+    if ((s8)extra[0] >= 0) {
+        ret = 0x80505003;
+        goto out_ret;
+    }
+    ret = func_00006C40(fd, arg2, 2, (s32)buf, extra);
+    if (ret < 0) {
+        goto out_ret;
+    }
+    if (!(extra[0] & 0x40)) {
+        ret = 0x80505003;
+        goto out_ret;
+    }
+    p = buf;
+    dst = out;
+    ret = 0;
+    for (i = 1; i >= 0; i--) {
+        s32 val = (p[0] << 8) | p[1];
+        *dst = val;
+        if (val >= 2) {
+            if (val <= maxBlk) {
+                goto next;
+            }
+        }
+        *dst = -1;
+        ret = 0x80504003;
+next:
+        p += 2;
+        dst++;
+    }
+out_ret:
+    return ret;
+}
 
 s32 func_00008204(s32 fd, s32 a1) {
     s32 saved[2];
