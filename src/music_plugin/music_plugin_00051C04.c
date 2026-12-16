@@ -23,7 +23,21 @@ s32 func_00051C0C(void *arg0) {
     return var_v1;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00051C58);
+struct Obj51C58 {
+    s32 f00, f04, f08, f0C;
+    u8 *f10;
+    volatile s32 f14, f18;
+    s32 f1C, f20, f24;
+    volatile s32 f28;
+    volatile s32 lock2C;
+};
+extern "C" void func_00051C58(Obj51C58 *self) {
+    func_0002DC5C(&self->lock2C);
+    self->f28 = -1;
+    self->f18 = 0;
+    self->f14 = -1;
+    func_0002DC98((s32) &self->lock2C);
+}
 
 u32 func_00051CA4(void *arg0) {
     return (u32) ~M2C_FIELD(arg0, s32 *, 0x14) >> 0x1F;
@@ -104,7 +118,53 @@ extern "C" s32 func_00051FE4(Obj51C04 *self, void **out) {
     return -1;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_000520D8);
+struct Elem520D8 {
+    u8 data[0x28];
+};
+extern "C" s32 func_000520D8(Obj51C04 *self, Elem520D8 *ptr) {
+    if (self->f0C == 0 || self->f10 == 0) {
+        return 4;
+    }
+    if (self->f1C == 0 || self->f20 == 0) {
+        return -1;
+    }
+    if (self->f14 >= self->f08) {
+        return -1;
+    }
+    u32 diff = (u32) ((u8 *) ptr - self->f10);
+    if (diff % 0x28 != 0) {
+        return 0xF1;
+    }
+    s32 idx = ptr - (Elem520D8 *) self->f10;
+    if (idx >= self->f08) {
+        return 0xF1;
+    }
+    func_0002DC5C(&self->lock2C);
+    if (idx != self->f14) {
+        func_0002DC98((s32) &self->lock2C);
+        return 0x44;
+    }
+    if (self->f08 == idx + 1) {
+        if (self->f18 == 0) {
+            self->f14 = -1;
+        } else {
+            self->f14 = 0;
+            if (self->f18 < 0) {
+                self->f18 = idx;
+            }
+        }
+    } else if (self->f18 == idx + 1) {
+        self->f14 = -1;
+    } else {
+        self->f14 = self->f14 + 1;
+        if (self->f18 < 0) {
+            self->f18 = idx;
+        }
+    }
+    func_0002DC98((s32) &self->lock2C);
+    self->f1C->v2();
+    return 0;
+}
 
 Class_00060D20::Class_00060D20() {
 }
@@ -152,9 +212,71 @@ void func_00052428(s32 arg0) {
 
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052430);
+struct Msg52430 {
+    void *a;
+    void *b;
+    u16 c;
+    u16 d;
+};
+struct Ring52430 {
+    Msg52430 *buf;
+    s32 cap;
+    volatile s32 head;
+    volatile s32 tail;
+};
+extern "C" s32 func_00052430(Ring52430 *self, Msg52430 msg) {
+    if (self->tail < 0) {
+        return 0x42;
+    }
+    self->buf[self->tail].a = msg.a;
+    self->buf[self->tail].b = msg.b;
+    self->buf[self->tail].c = msg.c;
+    self->buf[self->tail].d = msg.d;
+    if (self->head < 0) {
+        self->head = self->tail;
+    }
+    if (self->cap == self->tail + 1) {
+        if (self->head == 0) {
+            self->tail = -1;
+        } else {
+            self->tail = 0;
+        }
+    } else if (self->head == self->tail + 1) {
+        self->tail = -1;
+    } else {
+        self->tail = self->tail + 1;
+    }
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052538);
+extern "C" s32 func_00052538(Ring52430 *self, Msg52430 *out) {
+    if (self->head < 0) {
+        return 0x43;
+    }
+    out->a = self->buf[self->head].a;
+    out->b = self->buf[self->head].b;
+    out->c = self->buf[self->head].c;
+    out->d = self->buf[self->head].d;
+    self->buf[self->head].a = (void *) 0x20000;
+    self->buf[self->head].b = (void *) -1;
+    self->buf[self->head].c = 0;
+    self->buf[self->head].d = 0xFFFF;
+    if (self->tail < 0) {
+        self->tail = self->head;
+    }
+    if (self->cap == self->head + 1) {
+        if (self->tail == 0) {
+            self->head = -1;
+        } else {
+            self->head = 0;
+        }
+    } else if (self->tail == self->head + 1) {
+        self->head = -1;
+    } else {
+        self->head = self->head + 1;
+    }
+    return 0;
+}
 
 extern "C" void _ZN14Class_0005E098C1EPKc(void *, const char *);
 extern char D_00060DB0[];
@@ -190,7 +312,7 @@ struct Obj526A0 {
     u8 obj12C[0x14];
     u8 evf140[8];
     u8 sema148[8];
-    u8 unk150;
+    volatile u8 unk150;
     u8 pad151[3];
     s32 unk154;
 };
@@ -232,7 +354,65 @@ extern "C" void func_00052784(Obj526A0 *self) {
     init_526A0(self);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052868);
+extern char D_00060E48[];
+extern u16 D_00061CBE, D_00061CC4, D_00061CC8, D_00061CCA, D_00061CCC, D_00061CD0;
+extern "C" void func_0002DCD4(const char *, void *, void *, s32, void *, s32, s32);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052A40);
+struct VObj52868 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6(void *);
+};
+
+static inline void init_52868(Obj526A0 *self, s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5) __attribute__((always_inline));
+static inline void init_52868(Obj526A0 *self, s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5) {
+    s32 unused[2];
+    _ZN14Class_00061208C2Ev((s32 **)self);
+    _ZN14Class_00061220C2Ev((s32 **)&self->vt4);
+    self->vt0 = (u8 *)&D_00060EB8;
+    self->vt4 = (u8 *)&D_00060EB8 + 0x18;
+    self->unk8 = a2;
+    self->unkC = a3;
+    self->unk10 = a4;
+    self->unk14 = (s32) a5;
+    self->unk18 = (s32) a5;
+    self->unk1C = 0;
+    self->unk20 = 1;
+    _ZN14Class_0005E098C1EPKc(self->sema28, D_00060DB0);
+    _ZN14Class_0005E088C1EPv(self->evf30, D_00060DD4);
+    self->unk38 = 0;
+    self->unk3C = 0x10000;
+    self->str40_buf = &PRX_ZERO;
+    self->str40_len = 0;
+    self->str5C_buf = &PRX_ZERO;
+    self->str5C_len = 0;
+    self->unk68 = 0;
+    func_00052408(self->obj12C, (s32)self->buf6C, 0x10);
+    _ZN14Class_0005E088C1EPv(self->evf140, D_00060DF8);
+    _ZN14Class_0005E098C1EPKc(self->sema148, D_00060E20);
+    self->unk150 = 0;
+    self->unk154 = -1;
+    if (self->unk14 != 0) {
+        ((VObj52868 *) self->unk14)->v6(&self->vt4);
+    }
+    if (self->unk10 == 0) {
+        D_00061CC8 &= ~D_00061CBE;
+        D_00061CCA &= ~D_00061CC4;
+        D_00061CCC &= ~D_00061CD0;
+    }
+    Obj526A0 *arg = self;
+    func_0002DCD4(D_00060E48, &self->unk24, (void *) func_00052FAC, 4, &arg, prio, 0x8000);
+}
+
+extern "C" void func_00052868(Obj526A0 *self, s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5) {
+    init_52868(self, prio, a2, a3, a4, a5);
+}
+
+extern "C" void func_00052A40(Obj526A0 *self, s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5) {
+    init_52868(self, prio, a2, a3, a4, a5);
+}
 #endif

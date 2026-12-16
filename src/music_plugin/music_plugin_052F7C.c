@@ -156,7 +156,70 @@ INCLUDE_ASM("nonmatchings/music_plugin_052F7C", func_0005354C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_052F7C", func_000538AC);
 
+#if FW_VERSION == 100
+struct VSub53B24 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5(s32);
+    virtual void v6();
+    virtual void v7(s32);
+    virtual void v8();
+    virtual void v9(s32, s32);
+};
+struct VSub53B24_8 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9(s32);
+};
+struct Obj53B24 {
+    s32 f00, f04;
+    VSub53B24_8 *f08;
+    u8 pad0C[0x10];
+    VSub53B24 *f1C;
+    s32 f20;
+    u8 pad24[0x38];
+    s32 f5C;
+};
+extern "C" void func_00053B24(Obj53B24 *self, s32 cmd) {
+    switch (cmd) {
+        case 0x10001:
+            if (self->f1C != 0) {
+                self->f1C->v5(0x21);
+            }
+            break;
+        case 0x10002:
+            self->f20 = 0x220;
+            break;
+        case 0x10003:
+            self->f08->v9(self->f5C);
+            if (self->f1C != 0) {
+                self->f1C->v7(0);
+            }
+            break;
+        case 0x10004:
+            self->f20 = 0x240;
+            break;
+        case 0x10005:
+            if (self->f1C != 0) {
+                self->f1C->v9(-1, 0x21);
+            }
+            break;
+    }
+}
+extern "C" const u32 D_00060EAC_pad[3] = { 0, 0, 0 };
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_052F7C", func_00053B24);
+#endif
 
 struct P8_53C04 {
     void **vt;
