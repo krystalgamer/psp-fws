@@ -660,7 +660,69 @@ s32 func_000059BC(s32 err) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/mgr_seed_2A4C", func_00004180);
+s32 func_00004180(MgrMsInfo *info, s32 *out) {
+    s32 wp;
+    s32 pro;
+    s32 mode = 3;
+    s32 fd;
+    s32 r;
+    s32 ret;
+
+    while (1) {
+        ret = sceIoOpen((const char *)&D_0000AFA0, mode, 0);
+        r = ret;
+        if (ret >= 0) {
+            fd = ret;
+            break;
+        }
+        if (ret == (s32)0x80220182 && (mode & 2)) {
+            mode &= ~2;
+            continue;
+        }
+        ret = func_00005834(ret);
+        goto end;
+    }
+    ret = sceIoIoctl(fd, 0x02125008, NULL, 0, &wp, 4);
+    if (ret < 0) {
+        ret = func_00005834(ret);
+        goto close_fd;
+    }
+    if (wp != 0) {
+        if (!(mode & 2)) {
+            ret = 0x80505002;
+            goto close_fd;
+        }
+        *(s32 *)&info->status &= ~0x60;
+    } else {
+        if (mode & 2) {
+            ret = 0x80505002;
+            goto close_fd;
+        }
+        ret = sceIoIoctl(r, 0x02125009, NULL, 0, &pro, 4);
+        if (ret < 0) {
+            ret = func_00005834(ret);
+            goto close_fd;
+        }
+        if (pro != 0) {
+            *(s32 *)&info->status |= 0x20;
+        } else {
+            *(s32 *)&info->status |= 0x40;
+        }
+    }
+    ret = sceIoIoctl(fd, 0x0211D817, NULL, 0, out, 4);
+    if (ret < 0) {
+        ret = func_00005834(ret);
+    } else {
+        ret = fd;
+        fd = -1;
+    }
+close_fd:
+    if (fd >= 0) {
+        sceIoClose(fd);
+    }
+end:
+    return ret;
+}
 
 s32 func_00005B88(void) {
     if (g_mgrMsCtrl.fd >= 0) {

@@ -734,7 +734,48 @@ INCLUDE_ASM("nonmatchings/mgr_seed_6300", func_00007F24);
 
 INCLUDE_ASM("nonmatchings/mgr_seed_6300", func_000080F8);
 
-INCLUDE_ASM("nonmatchings/mgr_seed_6300", func_00008204);
+s32 func_00008204(s32 fd, s32 a1) {
+    s32 saved[2];
+    s32 ret;
+    s32 flag;
+    u8 *buf = (u8 *)&D_0000B050;
+    s32 *blocks = (s32 *)(buf - 0x34);
+    s32 *p30 = (s32 *)(buf - 0x20);
+    s32 *p34 = (s32 *)(buf - 0x1C);
+    s32 *p38 = (s32 *)(buf - 0x18);
+
+    if (a1 < 0) {
+        return 0x80504003;
+    }
+    ret = func_000080F8(fd, blocks, a1, buf);
+    if (ret < 0) {
+        if (ret != (s32)0x80504003) {
+            return ret;
+        }
+    }
+    do {
+        saved[0] = blocks[0];
+        saved[1] = blocks[1];
+        flag = 0;
+        ret = func_00008B04(fd, blocks, p30, p34, p38);
+        if (ret < 0) {
+            if (ret == (s32)0x80505003) {
+                flag = 1;
+            } else if (ret != (s32)0x80504003) {
+                break;
+            }
+        }
+        ret = func_00007F24(fd, blocks, *p30 >= 0 ? *p30 : *p34, flag, buf);
+        if (ret < 0) {
+            break;
+        }
+        if (saved[0] == blocks[0] && saved[1] == blocks[1]) {
+            break;
+        }
+        ret = func_00007C84(fd, a1, blocks, buf);
+    } while (ret >= 0);
+    return ret;
+}
 
 s32 func_00008374(s32 fd, s32 blk, s32 page, s32 count) {
     u8 extra[16];
