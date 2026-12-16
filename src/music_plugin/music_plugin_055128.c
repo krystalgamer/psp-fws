@@ -63,7 +63,53 @@ extern "C" s32 func_00055150(Obj55150 *self) {
 INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00055150);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000553B4(s32, s32);
+extern "C" s32 func_0005526C(void *self, u8 *buf, s32 count) {
+    u8 *p = buf;
+    for (s32 i = 0; i < count; i++) {
+        p += 0x10;
+        u8 tag = p[0xF];
+        switch (tag) {
+            case 0:
+                return 1;
+            case 1:
+                return 1;
+            case 0x80:
+                if (func_000553B4((s32) self, (s32) p) != 0) {
+                    return 1;
+                }
+                break;
+            case 0x81:
+                if (func_000553B4((s32) self, (s32) p) != 0) {
+                    return 0;
+                }
+                break;
+            case 0x82:
+                if (func_000553B4((s32) self, (s32) p) == 0) {
+                    return 1;
+                }
+                break;
+            case 0x83:
+                if (func_000553B4((s32) self, (s32) p) == 0) {
+                    return 0;
+                }
+                break;
+            default:
+                if ((s8) tag < 0) {
+                    return 1;
+                }
+                if (__builtin_expect(func_000553B4((s32) self, (s32) p) == 0, 1)) {
+                    p += tag << 4;
+                }
+                break;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_055128", func_0005526C);
+#endif
 
 INCLUDE_RODATA("nonmatchings/music_plugin_055128", D_00060EF0);
 #endif
