@@ -244,8 +244,8 @@ s32 func_00000C54(void) {
     return 0;
 }
 
-void func_00000C7C(void) {
-    sceKernelWaitSema(D_000020A0, 1, NULL);
+s32 func_00000C7C(void) {
+    return sceKernelWaitSema(D_000020A0, 1, NULL);
 }
 
 void func_00000CA4(void) {
@@ -338,8 +338,8 @@ s32 func_00001500(void) {
     return 0;
 }
 
-void func_00001528(void) {
-    sceKernelWaitSema(D_00002710, 1, NULL);
+s32 func_00001528(void) {
+    return sceKernelWaitSema(D_00002710, 1, NULL);
 }
 
 void func_00001550(void) {
@@ -351,7 +351,99 @@ void func_00001574(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 100
+static inline s32 k1StaBufOk(const void *p, u32 size) {
+    if (!k1IsUserMode())
+        return 1;
+    return (((u32)p | ((u32)p + size)) >> 31) ^ 1;
+}
+
+static inline s32 k1DynBufOk(u32 addr, u32 size) {
+    if (!k1IsUserMode())
+        return 1;
+    return ((addr | size | (addr + size)) >> 31) ^ 1;
+}
+
+s32 sceMpegBaseYCrCbCopy(u32 *dst, u32 *src, s32 flags) {
+    u32 oldK1 = shiftK1Noreorder();
+    s32 ret;
+    u32 y0, c0, y1, c1;
+
+    ret = func_00000C7C();
+    if (ret < 0) {
+        setK1(oldK1);
+        return ret;
+    }
+    ret = func_00001528();
+    if (ret < 0) {
+        func_00000CA4();
+        setK1(oldK1);
+        return ret;
+    }
+    ret = sceKernelWaitSema(D_00002740, 1, NULL);
+    if (ret < 0) {
+        func_00001550();
+        func_00000CA4();
+        setK1(oldK1);
+        return ret;
+    }
+
+    {
+        u32 tmp0 = (((src[1] >> 5) + ((src[1] >> 4) & 1)) * src[0]) << 4;
+        u32 tmp1 = ((src[1] >> 5) * src[0]) << 4;
+        y0 = tmp0 >> 1;
+        c0 = tmp0 >> 2;
+        y1 = tmp1 >> 1;
+        c1 = tmp1 >> 2;
+    }
+
+    if (!k1StaBufOk(src, 0x30) || !k1StaBufOk(dst, 0x30)) {
+        ret = 0x80000023;
+        goto out_sema;
+    }
+
+    if (flags & 1) {
+        if (!k1DynBufOk(src[4], y0) || !k1DynBufOk(src[8], c0) ||
+            !k1DynBufOk(src[5], y1) || !k1DynBufOk(src[9], c1) ||
+            !k1DynBufOk(dst[4], y0) || !k1DynBufOk(dst[8], c0) ||
+            !k1DynBufOk(dst[5], y1) || !k1DynBufOk(dst[9], c1)) {
+            ret = 0x80000023;
+            goto out_sema;
+        }
+    }
+
+    if (flags & 2) {
+        if (!k1DynBufOk(src[6], y0) || !k1DynBufOk(src[10], c0) ||
+            !k1DynBufOk(src[7], y1) || !k1DynBufOk(src[11], c1) ||
+            !k1DynBufOk(dst[6], y0) || !k1DynBufOk(dst[10], c0) ||
+            !k1DynBufOk(dst[7], y1) || !k1DynBufOk(dst[11], c1)) {
+            ret = 0x80000023;
+            goto out_sema;
+        }
+    }
+
+    if (flags & 1) {
+        func_00001C6C(dst[4], src[4], y0);
+        func_00001C6C(dst[5], src[5], y1);
+        func_00001C6C(dst[8], src[8], c0);
+        func_00001C6C(dst[9], src[9], c1);
+    }
+
+    if (flags & 2) {
+        func_00001C6C(dst[6], src[6], y0);
+        func_00001C6C(dst[7], src[7], y1);
+        func_00001C6C(dst[10], src[10], c0);
+        func_00001C6C(dst[11], src[11], c1);
+    }
+
+out_sema:
+    sceKernelSignalSema(D_00002740, 1);
+    func_00001550();
+    func_00000CA4();
+    setK1(oldK1);
+    return ret;
+}
+#elif FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/mpegbase", func_00000C70);
 
 INCLUDE_ASM("nonmatchings/mpegbase", func_00000FC0);
