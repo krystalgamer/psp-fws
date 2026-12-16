@@ -3178,7 +3178,61 @@ void func_0000DF48(void) {
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000DF58);
 
+#if FW_VERSION == 100
+extern "C" {
+extern char D_00022E94[];
+extern char D_00022EA0[];
+void func_0000E974(void);
+void _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff(void *, s32, const vec4 &, float, float);
+}
+struct ObjDA8C {
+    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual void vfuncC(void (*)(void), void *);
+    virtual s32 vfunc10();
+};
+struct XmListDA8C {
+    u8 pad[0x330];
+    s32 count;
+    u8 pad334[8];
+    s32 focused;
+};
+struct NodeDA8C {
+    XmListDA8C *list;
+    void *dlg;
+};
+struct ArgDA8C {
+    s32 pad0;
+    XmListDA8C *list;
+};
+
+extern "C" void func_0000DA8C(s32 arg_) {
+    ArgDA8C *arg = (ArgDA8C *)arg_;
+    ObjDA8C *o = (ObjDA8C *)func_0000EE48((PhListOwner2 *)arg);
+    if (o == 0) {
+        return;
+    }
+    if (o->vfunc10() == 0) {
+        vsh::OptionMenu::Close((paf::View *)D_00031B30, (const char *)&D_0003075C, 0);
+    } else if (o->vfunc10() == 1) {
+        vsh::OptionMenu::Close((paf::View *)D_00031B30, (const char *)&D_00023A2C, 0);
+    }
+    s32 focused = (arg->list->count != 0) ? arg->list->focused : -1;
+    _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff(arg->list, focused, vec4(0.5f, 0.5f, 0.0f, 1.0f), 200.0f, 0.0f);
+    void *dlg = 0;
+    paf::PhScene *scene = PHOTO_WIDGET_CAST(paf::PhScene, ((paf::View *)D_00031B30)->FindWidget(D_00022E94));
+    if (scene != 0) {
+        Str_000038CC s(scePaf_BB3CBD19(D_00031B30, D_00022EA0, -1));
+        dlg = (void *)sceVshCommonGui_1A6F3382(scene, &s, 3, 0, 2, 0, 0);
+    }
+    NodeDA8C *n = new NodeDA8C;
+    n->list = arg->list;
+    n->dlg = dlg;
+    o->vfuncC(func_0000E974, n);
+    vsh::BusyIcon_Inc();
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000DA8C);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
