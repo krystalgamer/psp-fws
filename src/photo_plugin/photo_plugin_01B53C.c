@@ -101,7 +101,111 @@ extern "C" Class_00024FE0 *func_0001BA7C(Class_00023FE0_v100 *self) {
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01B53C", D_00024E98);
 
+#if FW_VERSION == 100
+struct Item1BD2C {
+    u8 pad0[0x24];
+    s32 kind;
+    u8 pad28[0x2C];
+    Class_000250D0 *child;
+};
+static inline PhMapVal *find_tag_1bd2c(PhOwnedMap *m, s32 tag) {
+    if (m == 0) {
+        return 0;
+    }
+    s32 k = tag;
+    PhMapIt it = PhMapFind((PhIntMap *)m, k);
+    return (it != PhMapIt(0)) ? it.Value() : 0;
+}
+extern "C" Str_0000389C func_0001BD2C(Item1BD2C *self, s32 tag) {
+    if (self->kind == 2 || self->kind == 3) {
+        if (self->child != 0) {
+            Class_000250D0 *exif = self->child;
+            if (exif->map0 == 0) {
+                exif->LoadExif();
+            }
+            switch (tag) {
+            case 1: {
+                PhMapVal *v = find_tag_1bd2c(exif->map2, 0x9003);
+                if (v != 0) {
+                    return func_0002CAC0(v);
+                }
+                break;
+            }
+            case 2: {
+                PhMapVal *v = find_tag_1bd2c(exif->map2, 0x9004);
+                if (v != 0) {
+                    return func_0002CAC0(v);
+                }
+                break;
+            }
+            case 3: {
+                PhMapVal *v = find_tag_1bd2c(exif->map0, 0x132);
+                if (v != 0) {
+                    return func_0002CAC0(v);
+                }
+                break;
+            }
+            case 4: {
+                paf::Image *img = paf::Image::Open(self->child->GetName().buf, 0, (paf::ImageFormat)0, 0, 0);
+                if (img != 0) {
+                    char buf[0x10];
+                    paf::ImageExtent ext = img->GetOriginalExtent();
+                    sce_paf_private_sprintf(buf, "%d", ext.w);
+                    delete img;
+                    return Str_0000389C(buf);
+                }
+                break;
+            }
+            case 5: {
+                paf::Image *img = paf::Image::Open(self->child->GetName().buf, 0, (paf::ImageFormat)0, 0, 0);
+                if (img != 0) {
+                    char buf[0x10];
+                    paf::ImageExtent ext = img->GetOriginalExtent();
+                    sce_paf_private_sprintf(buf, "%d", ext.h);
+                    delete img;
+                    return Str_0000389C(buf);
+                }
+                break;
+            }
+            case 6: {
+                PhMapVal *v = find_tag_1bd2c(exif->map0, 0x110);
+                if (v != 0) {
+                    Str_0000389C s = func_0002CAC0(v);
+                    return s;
+                }
+                break;
+            }
+            case 0:
+            default:
+                break;
+            }
+        }
+    } else if (self->child != 0) {
+        if (tag == 4) {
+            paf::Image *img = paf::Image::Open(self->child->GetName().buf, 0, (paf::ImageFormat)0, 0, 0);
+            if (img != 0) {
+                char buf[0x10];
+                paf::ImageExtent ext = img->GetOriginalExtent();
+                sce_paf_private_sprintf(buf, "%d", ext.w);
+                delete img;
+                return Str_0000389C(buf);
+            }
+        } else if (tag == 5) {
+            paf::Image *img = paf::Image::Open(self->child->GetName().buf, 0, (paf::ImageFormat)0, 0, 0);
+            if (img != 0) {
+                char buf[0x10];
+                paf::ImageExtent ext = img->GetOriginalExtent();
+                sce_paf_private_sprintf(buf, "%d", ext.h);
+                delete img;
+                return Str_0000389C(buf);
+            }
+        }
+    }
+    return Str_0000389C(D_00024E98);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001BD2C);
+#endif
 
 s32 func_0001C054(void *arg0) {
     void *sp0;

@@ -780,7 +780,86 @@ void func_00005078(void) {
     sce_paf_private_free();
 }
 
+#if FW_VERSION == 100
+extern "C" {
+s32 vvvGetVersion(const char *path, void *buf, u32 size, s32 *outSize);
+void scePaf_8D3B3587(void *outArr, const Str_00003E3C *text, const Str_00003E3C *delim, s32 maxParts);
+}
+struct AutoFree5094 {
+    void (*fn)(void *);
+    void *ptr;
+    AutoFree5094() : fn(0), ptr(0) {}
+    ~AutoFree5094() {
+        if (fn != 0) {
+            fn(ptr);
+        }
+    }
+};
+struct VerLine5094 {
+    Str_00003E3C f0;
+    Str_00003E3C fC;
+    Str_00003E3C f18;
+};
+struct StrArr5094 {
+    Str_00003E3C *items;
+    u32 count;
+    u32 capacity;
+    StrArr5094() { func_0000E06C((PmPageArray *)this, VAlloc()); }
+    ~StrArr5094() { ((PmPageArray *)this)->~PmPageArray(); }
+};
+
+extern "C" s32 func_00005094(VerLine5094 *out) {
+    SceIoStat st;
+    s32 outSize = 0;
+    const char *path = "flash0:/vsh/etc/index.dat";
+    s32 r = sceIoGetstat(path, &st);
+    if (r < 0) {
+        sce_paf_private_printf("cannot open [%s] (ret=%x)\n", path, r);
+        return r;
+    }
+    if (st.st_size == 0) {
+        sce_paf_private_printf("[%s] file size zero\n", path);
+        return -1;
+    }
+    void *buf = (void *)sce_paf_private_memalign(0x40, (u32)st.st_size);
+    if (buf == 0) {
+        sce_paf_private_printf("cannot alloc memory\n");
+        return -1;
+    }
+    AutoFree5094 af;
+    r = vvvGetVersion(path, buf, (u32)st.st_size, &outSize);
+    if (r < 0) {
+        sce_paf_private_printf("error : vvvGetVersion : %x\n", r);
+        return r;
+    }
+    StrArr5094 lines;
+    {
+        Str_00003E3CLocal text((const char *)buf);
+        Str_00003E3CLocal nl("\n");
+        scePaf_8D3B3587(&lines, &text.str, &nl.str, 4);
+    }
+    for (u32 i = 0; i < lines.count; i++) {
+        StrArr5094 fields;
+        const Str_00003E3C *line = &lines.items[i];
+        {
+            Str_00003E3CLocal colon(":");
+            scePaf_8D3B3587(&fields, line, &colon.str, 3);
+        }
+        if (fields.count >= 1) {
+            out[i].f0 = fields.items[0];
+        }
+        if (fields.count >= 2) {
+            out[i].fC = fields.items[1];
+        }
+        if (fields.count >= 3) {
+            out[i].f18 = fields.items[2];
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00005094);
+#endif
 
 void func_0000E06C(PmPageArray *pages, const VAlloc &a) {
     pages->items = 0;
