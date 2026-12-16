@@ -4286,7 +4286,11 @@ s32 func_000176C0(void *arg0);
 void func_00017A3C(void);
 void func_00017AA0(struct Unk_func_00017AA0_0 *arg0);
 void func_00017AD4(struct Unk_func_00017AD4_0 *arg0, s32 arg1);
+#if FW_VERSION == 100
+void func_00017B5C(Unk_D_00031B40 *, s32);
+#else
 M2C_UNK func_00017B5C(Unk_D_00031B40 *, M2C_UNK);
+#endif
 void func_00017DC4(s32 node);
 s32 func_00017ECC(s32, s32);
 void func_000181BC(void **arg0, s32 arg1, s32 arg2);
