@@ -1411,10 +1411,6 @@ struct Unk_D_0003089C {
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
-class PhSRender {
-public:
-    int SetStyle(int, int);
-};
 class PhText : public PhWidget {
 public:
     static const char *WidgetType();
@@ -1514,7 +1510,6 @@ typedef struct PhEvent PhEvent;
 typedef struct PhList PhList;
 typedef struct PhMicon PhMicon;
 typedef struct PhModel PhModel;
-typedef struct PhSRender PhSRender;
 typedef struct PhScene PhScene;
 typedef struct PhText PhText;
 typedef struct PhXmBar PhXmBar;
@@ -1586,9 +1581,6 @@ struct PhMicon {
     void *vptr;
 };
 struct PhModel {
-    void *vptr;
-};
-struct PhSRender {
     void *vptr;
 };
 struct PhScene {

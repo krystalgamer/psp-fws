@@ -38,10 +38,6 @@ public:
     s32 unk18;
     s32 unk1C;
 };
-class PhSRender {
-public:
-    int SetStyle(int id, int value);
-};
 class PhAppear {
 public:
     static PhSRender *ShadowRender();
@@ -1138,7 +1134,6 @@ typedef struct Class_000201C8_v102 Class_000201C8_v102;
 typedef struct DateTime DateTime;
 typedef struct PafMutex PafMutex;
 typedef struct PhAppear PhAppear;
-typedef struct PhSRender PhSRender;
 typedef struct Rc_00003B4C Rc_00003B4C;
 typedef struct Rc_0000E65C Rc_0000E65C;
 typedef struct SaArg SaArg;
@@ -1412,9 +1407,6 @@ struct PafMutex {
     void *vptr;
 };
 struct PhAppear {
-    void *vptr;
-};
-struct PhSRender {
     void *vptr;
 };
 struct Rc_00003B4C {

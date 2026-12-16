@@ -1173,19 +1173,6 @@ public:
 };
 }
 namespace paf {
-class PhSRender {
-public:
-    s32 SetStyle(int, float);
-    s32 SetStyle(int, vec4 const&);
-    s32 GetStyle(int, bool&) const;
-    s32 GetStyle(int, float&) const;
-    s32 GetStyle(int, vec4&) const;
-    int GetStyle(int, int&) const;
-    int SetStyle(int, int);
-    s32 SetStyle(int, bool);
-};
-}
-namespace paf {
 class PhScene {
 public:
     s32 WidgetType();
@@ -6242,7 +6229,6 @@ typedef struct PhModel PhModel;
 typedef struct PhNumSpin PhNumSpin;
 typedef struct PhPlane PhPlane;
 typedef struct PhProgress PhProgress;
-typedef struct PhSRender PhSRender;
 typedef struct PhScene PhScene;
 typedef struct PhScroll PhScroll;
 typedef struct PhSpin PhSpin;
@@ -6658,9 +6644,6 @@ struct PhPlane {
     void *vptr;
 };
 struct PhProgress {
-    void *vptr;
-};
-struct PhSRender {
     void *vptr;
 };
 struct PhScene {

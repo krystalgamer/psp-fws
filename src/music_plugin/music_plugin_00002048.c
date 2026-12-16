@@ -15,10 +15,6 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 namespace paf {
-class PhSRender {
-public:
-    int SetStyle(int, int);
-};
 class PhAppear {
 public:
     static int ShadowRender();

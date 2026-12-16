@@ -74,19 +74,6 @@ int PSJS_Free(void*);
 int PSJS_Malloc(unsigned int);
 }
 class vec4;
-namespace paf {
-class PhSRender {
-public:
-    int GetStyle(int, bool&) const;
-    int GetStyle(int, int&) const;
-    int GetStyle(int, vec4&) const;
-    int SetStyle(int, int);
-    int SetStyle(int, vec4 const&);
-    int GetStyle(int, float&) const;
-    int SetStyle(int, float);
-    int SetStyle(int, bool);
-};
-}
 enum Locale {};
 extern "C++" {
 namespace vsh {
@@ -2098,7 +2085,6 @@ typedef struct PSJSObject PSJSObject;
 typedef struct PhAppear PhAppear;
 typedef struct PhApplication PhApplication;
 typedef struct PhButton PhButton;
-typedef struct PhSRender PhSRender;
 typedef struct PhScene PhScene;
 typedef struct Rc_0000504C Rc_0000504C;
 typedef struct Rc_00005294 Rc_00005294;
@@ -2448,9 +2434,6 @@ struct PhApplication {
     void *vptr;
 };
 struct PhButton {
-    void *vptr;
-};
-struct PhSRender {
     void *vptr;
 };
 struct PhScene {

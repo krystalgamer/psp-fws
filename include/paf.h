@@ -358,6 +358,18 @@ public:
     static void SetQueryProgressBarInfoHandler(void (*)(ProgressBarInfo *));
 };
 
+class PhSRender {
+public:
+    int GetStyle(int, bool&) const;
+    int GetStyle(int, int&) const;
+    int GetStyle(int, float&) const;
+    int GetStyle(int, vec4&) const;
+    int SetStyle(int, bool);
+    int SetStyle(int, int);
+    int SetStyle(int, float);
+    int SetStyle(int, vec4 const&);
+};
+
 class PhSPrim {
 public:
     int GetStyle(int, bool&) const;

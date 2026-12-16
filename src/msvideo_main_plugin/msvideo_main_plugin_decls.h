@@ -46,18 +46,6 @@ public:
 };
 }
 class vec4;
-namespace paf {
-class PhSRender {
-public:
-    int GetStyle(int, bool&) const;
-    int GetStyle(int, int&) const;
-    int GetStyle(int, vec4&) const;
-    int SetStyle(int, int);
-    int SetStyle(int, vec4 const&);
-    int GetStyle(int, float&) const;
-    int SetStyle(int, float);
-};
-}
 #endif
 
 #ifdef __cplusplus
@@ -4302,7 +4290,6 @@ typedef struct Class_000B5528 Class_000B5528;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct Framework Framework;
 typedef struct PhApplication PhApplication;
-typedef struct PhSRender PhSRender;
 typedef struct PhSpin PhSpin;
 struct Class_000AE948 {
     void *vptr;
@@ -4739,9 +4726,6 @@ struct Framework {
     void *vptr;
 };
 struct PhApplication {
-    void *vptr;
-};
-struct PhSRender {
     void *vptr;
 };
 struct PhSpin {

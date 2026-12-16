@@ -160,12 +160,6 @@ struct Vec20 {
 
 #ifdef __cplusplus
 namespace paf {
-class PhSRender {
-public:
-    int SetStyle(int, int);
-};
-}
-namespace paf {
 class PhList : public PhWidget {
 public:
     int GetShowState(int);
@@ -1831,7 +1825,6 @@ typedef struct PafMutex PafMutex;
 typedef struct PhAppear PhAppear;
 typedef struct PhInfoList PhInfoList;
 typedef struct PhMenuList PhMenuList;
-typedef struct PhSRender PhSRender;
 typedef struct Rc_00011718 Rc_00011718;
 typedef struct Str_000020C4 Str_000020C4;
 typedef struct Str_00011150 Str_00011150;
@@ -2189,9 +2182,6 @@ struct PhInfoList {
     void *vptr;
 };
 struct PhMenuList {
-    void *vptr;
-};
-struct PhSRender {
     void *vptr;
 };
 struct Rc_00011718 {

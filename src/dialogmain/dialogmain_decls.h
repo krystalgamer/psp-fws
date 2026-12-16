@@ -461,10 +461,6 @@ void func_000069E0(s32 arg0, paf::Image *img);
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
-class PhSRender {
-public:
-    int SetStyle(int id, int value);
-};
 class PhAppear {
 public:
     static PhSRender *ShadowRender();
@@ -535,7 +531,6 @@ typedef struct Image Image;
 typedef struct PhAppear PhAppear;
 typedef struct PhAppearXmItem PhAppearXmItem;
 typedef struct PhModel PhModel;
-typedef struct PhSRender PhSRender;
 typedef struct PhScene PhScene;
 typedef struct PhText PhText;
 typedef struct Rc_00005B74 Rc_00005B74;
@@ -565,9 +560,6 @@ struct PhAppearXmItem {
     void *vptr;
 };
 struct PhModel {
-    void *vptr;
-};
-struct PhSRender {
     void *vptr;
 };
 struct PhScene {

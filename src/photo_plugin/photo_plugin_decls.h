@@ -20,12 +20,6 @@ namespace vsh {
 }
 }
 namespace paf {
-class PhSRender {
-public:
-    int SetStyle(int, int);
-};
-}
-namespace paf {
 class PhAppear {
 public:
     static int ShadowRender();
@@ -2965,7 +2959,6 @@ typedef struct PhOrientItem2 PhOrientItem2;
 typedef struct PhOwned PhOwned;
 typedef struct PhOwnedMap PhOwnedMap;
 typedef struct PhRootDir PhRootDir;
-typedef struct PhSRender PhSRender;
 typedef struct PhScene PhScene;
 typedef struct PhSortItem PhSortItem;
 typedef struct PhSpin PhSpin;
@@ -3491,9 +3484,6 @@ struct PhOwnedMap {
     s32 unk8;
 };
 struct PhRootDir {
-    void *vptr;
-};
-struct PhSRender {
     void *vptr;
 };
 struct PhScene {

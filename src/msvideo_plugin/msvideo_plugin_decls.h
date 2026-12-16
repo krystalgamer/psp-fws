@@ -41,19 +41,6 @@ public:
 };
 }
 class vec4;
-namespace paf {
-class PhSRender {
-public:
-    int GetStyle(int, bool&) const;
-    int GetStyle(int, int&) const;
-    int GetStyle(int, vec4&) const;
-    int SetStyle(int, int);
-    int SetStyle(int, vec4 const&);
-    int GetStyle(int, float&) const;
-    int SetStyle(int, float);
-    int SetStyle(int, bool);
-};
-}
 enum Locale {};
 extern "C++" {
 namespace vsh {
@@ -4520,7 +4507,6 @@ typedef struct MsvQueOwner_32F68 MsvQueOwner_32F68;
 typedef struct PArr_0000F20C PArr_0000F20C;
 typedef struct PhApplication PhApplication;
 typedef struct PhButton PhButton;
-typedef struct PhSRender PhSRender;
 typedef struct Rc_00002888 Rc_00002888;
 typedef struct Rc_000202B8 Rc_000202B8;
 typedef struct Str_000069E4 Str_000069E4;
@@ -5136,9 +5122,6 @@ struct PhApplication {
     void *vptr;
 };
 struct PhButton {
-    void *vptr;
-};
-struct PhSRender {
     void *vptr;
 };
 struct Rc_00002888 {

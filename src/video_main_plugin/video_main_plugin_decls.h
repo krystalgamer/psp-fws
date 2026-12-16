@@ -54,18 +54,6 @@ int PSJS_Free(void*);
 int PSJS_Malloc(unsigned int);
 }
 class vec4;
-namespace paf {
-class PhSRender {
-public:
-    int GetStyle(int, bool&) const;
-    int GetStyle(int, int&) const;
-    int GetStyle(int, vec4&) const;
-    int SetStyle(int, int);
-    int SetStyle(int, vec4 const&);
-    int GetStyle(int, float&) const;
-    int SetStyle(int, float);
-};
-}
 extern "C++" {
 namespace vsh {
     RetByValue SetButtonNavigationString_Back(wchar_t const*);
@@ -2323,7 +2311,6 @@ typedef struct PSJSExec PSJSExec;
 typedef struct PSJSHeap PSJSHeap;
 typedef struct PhApplication PhApplication;
 typedef struct PhButton PhButton;
-typedef struct PhSRender PhSRender;
 struct Class_000507D8 {
     void *vptr;
 };
@@ -2512,9 +2499,6 @@ struct PhApplication {
     void *vptr;
 };
 struct PhButton {
-    void *vptr;
-};
-struct PhSRender {
     void *vptr;
 };
 #endif

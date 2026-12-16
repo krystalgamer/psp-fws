@@ -39,18 +39,6 @@ int netconf_write_apcnf(int);
 int netconf_write_temporary_apcnf();
 }
 class vec4;
-namespace paf {
-class PhSRender {
-public:
-    int GetStyle(int, bool&) const;
-    int GetStyle(int, int&) const;
-    int GetStyle(int, vec4&) const;
-    int SetStyle(int, int);
-    int SetStyle(int, vec4 const&);
-    int GetStyle(int, float&) const;
-    int SetStyle(int, float);
-};
-}
 #endif
 
 #ifdef __cplusplus
@@ -2694,7 +2682,6 @@ typedef struct Class_0005DB00 Class_0005DB00;
 typedef struct PSJSValueImpl PSJSValueImpl;
 typedef struct PhApplication PhApplication;
 typedef struct PhMenuList PhMenuList;
-typedef struct PhSRender PhSRender;
 typedef struct psjsname_impl psjsname_impl;
 struct Class_0003FFD0 {
     void *vptr;
@@ -3297,9 +3284,6 @@ struct PhApplication {
     void *vptr;
 };
 struct PhMenuList {
-    void *vptr;
-};
-struct PhSRender {
     void *vptr;
 };
 struct psjsname_impl {

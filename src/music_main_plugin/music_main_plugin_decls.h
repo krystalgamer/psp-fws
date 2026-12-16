@@ -34,18 +34,6 @@ public:
 };
 }
 class vec4;
-namespace paf {
-class PhSRender {
-public:
-    int GetStyle(int, bool&) const;
-    int GetStyle(int, int&) const;
-    int GetStyle(int, vec4&) const;
-    int SetStyle(int, int);
-    int SetStyle(int, vec4 const&);
-    int GetStyle(int, float&) const;
-    int SetStyle(int, float);
-};
-}
 extern "C++" {
 namespace vsh {
     RetByValue SetButtonNavigationString_Enter(wchar_t const*);
@@ -5462,7 +5450,6 @@ typedef struct Class_000BAC08 Class_000BAC08;
 typedef struct Class_000BB2F8 Class_000BB2F8;
 typedef struct Ext_music_common_7DBFD08B Ext_music_common_7DBFD08B;
 typedef struct FixedAlloc FixedAlloc;
-typedef struct PhSRender PhSRender;
 struct Class_00091A50 {
     void *vptr;
     s32 unk4;
@@ -7115,9 +7102,6 @@ struct Ext_music_common_7DBFD08B {
     void *vptr;
 };
 struct FixedAlloc {
-    void *vptr;
-};
-struct PhSRender {
     void *vptr;
 };
 #endif

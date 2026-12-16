@@ -13,18 +13,6 @@ extern "C" {
 
 #ifdef __cplusplus
 class vec4;
-namespace paf {
-class PhSRender {
-public:
-    int GetStyle(int, bool&) const;
-    int GetStyle(int, int&) const;
-    int GetStyle(int, vec4&) const;
-    int SetStyle(int, int);
-    int SetStyle(int, vec4 const&);
-    int GetStyle(int, float&) const;
-    int SetStyle(int, float);
-};
-}
 #endif
 
 #ifdef __cplusplus
@@ -424,7 +412,6 @@ typedef struct Class_0000D948 Class_0000D948;
 typedef struct Class_0000D970 Class_0000D970;
 typedef struct Class_0000DA28 Class_0000DA28;
 typedef struct Ext_scePaf_25DBB2B8 Ext_scePaf_25DBB2B8;
-typedef struct PhSRender PhSRender;
 struct Class_0000CE40 {
     void *vptr;
 };
@@ -495,9 +482,6 @@ struct Class_0000DA28 {
     void *vptr;
 };
 struct Ext_scePaf_25DBB2B8 {
-    void *vptr;
-};
-struct PhSRender {
     void *vptr;
 };
 #endif
