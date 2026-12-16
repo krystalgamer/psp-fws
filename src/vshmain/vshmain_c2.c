@@ -607,7 +607,61 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000BCA8);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000BEB0);
 
+#if FW_VERSION == 100
+struct BarItemC128 {
+    s32 type;
+    u8 pad4[0x14];
+    u8 unk18;
+    u8 pad19;
+    char tex1A[0x18];
+    char tex32[0x18];
+    char tex4A[0x18];
+    char label62[0x18];
+};
+struct XmBarC128 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26();
+    virtual s32 vfunc6C(s32, s32);
+};
+extern char D_0002A688[];
+extern char D_0002A694[];
+void func_0000C128(Unk_D_0003089C *m, s32 col, s32 idx, void *item_) {
+    if (m->xmbar == 0) return;
+    if (col > m->xmbar->numColumns) return;
+    if (idx > ((XmBar16208 *)m->xmbar)->GetItemCount(col)) return;
+    if (m->view == 0) return;
+    BarItemC128 *item = (BarItemC128 *)item_;
+    if (item_ == 0) {
+        VListIter it = (*(VList *)((char *)m->lists + ((col * 3) << 2))).begin();
+        advance_it(it, idx);
+        item = (BarItemC128 *)(*it);
+    }
+    if (item->unk18 != 0) {
+        ((XmBarC128 *)m->xmbar)->vfunc6C((col << 24) | (idx << 16) | 0x30, 2);
+        m->xmbar->SetTexture(m->unk5C->GetTexture(D_0002A688), (col << 24) | (idx << 16) | 0xA);
+        m->xmbar->SetTexture(m->unk5C->GetTexture(D_0002A694), (col << 24) | (idx << 16) | 0xB);
+    } else {
+        ((XmBarC128 *)m->xmbar)->vfunc6C((col << 24) | (idx << 16) | 0x30, 1);
+    }
+    m->xmbar->SetTexture(m->view->GetTexture(item->tex1A), (col << 24) | (idx << 16));
+    m->xmbar->SetTexture(m->view->GetTexture(item->tex32), (col << 24) | (idx << 16) | 0xE);
+    m->xmbar->SetTexture(m->view->GetTexture(item->tex4A), (col << 24) | (idx << 16) | 0x7);
+    if (item->type == 0x14) {
+        Str_0000F020 s(*(const u16 **)((u8 *)m + 0xA8));
+        m->xmbar->vfuncB0(&s, (col << 24) | (idx << 16) | 0x4);
+    } else {
+        Str_0000F020 s(scePaf_BB3CBD19(m->view, item->label62, -1));
+        m->xmbar->vfuncB0(&s, (col << 24) | (idx << 16) | 0x4);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000C128);
+#endif
 
 #if FW_VERSION == 100
 extern const char D_0002A6A4[];
