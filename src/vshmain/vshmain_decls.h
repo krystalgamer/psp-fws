@@ -1118,6 +1118,7 @@ public:
     void ShowLabel(int, float, float);
     void HideLabel(int, float, float);
     void IconMove(const vec4 &, float, float, bool);
+    void UpdateItems(int);
     void InsertItem(int, int);
     static const char *WidgetType();
     void AnimIconStop(int, int);
@@ -2539,7 +2540,11 @@ void func_0000D844(Unk_D_0003089C *m);
 s32 func_0000D8EC(Unk_D_0003089C *m);
 s32 func_0000D914(Unk_D_0003089C *m);
 #ifdef __cplusplus
+#if FW_VERSION == 100
+s32 func_0000D93C(Unk_D_0003089C *m, VmDiscInfo *info, Str_00003E3C path);
+#else
 void func_0000D93C(Unk_D_0003089C *m, VmDiscInfo *info, Str_00003E3C path);
+#endif
 #endif
 #ifdef __cplusplus
 s32 func_0000DB34(Unk_D_0003089C *m, VmDiscInfo *d, const char **path);

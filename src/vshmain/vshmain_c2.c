@@ -96,7 +96,36 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009D58);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A0A8);
 
+#if FW_VERSION == 100
+struct XmBar15950 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32();
+    virtual void vfunc84(s32, s32, const vec4 &);
+};
+void func_00015950(Unk_D_0003089C *m) {
+    for (s32 i = 0; i < m->xmbar->numColumns; i++) {
+        {
+            Str_0000F020 s(scePaf_BB3CBD19(m->view, D_00019778 + i * 64, -1));
+            m->xmbar->vfuncB0(&s, (i << 24) | 0x27);
+        }
+        {
+            vec4 c(1.0f, 1.0f, 1.0f, 1.0f);
+            ((XmBar15950 *)m->xmbar)->vfunc84((i << 24) | 0x1A, 0x14, c);
+        }
+    }
+    m->xmbar->UpdateItems(-1);
+    func_0000C4DC(m);
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015950);
+#endif
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015A70);
 
@@ -856,7 +885,59 @@ s32 func_0000D914(Unk_D_0003089C *m) {
     return v;
 }
 
+#if FW_VERSION == 100
+extern const char D_000184BC[];
+extern const char D_0002A9C0[];
+extern const char D_0002A9E0[];
+extern const char D_0002A9F4[];
+extern const char D_0002AA0C[];
+extern "C" s32 sceVshCommonUtil_EE5869D8(VmSfo *, const char *, s32 *, s32);
+
+s32 func_0000D93C(Unk_D_0003089C *m, VmDiscInfo *out, Str_00003E3C pathArg) {
+    u16 buf[0x40];
+    VmSfo *sfo = (VmSfo *)operator new(0x10);
+    sceVshCommonUtil_9E7D761E(sfo, pathArg.buf);
+    if (*(u8 *)sfo != 0) {
+        if (sceVshCommonUtil_3088B748(sfo, D_000184BC, buf, 0x80) == 0) {
+            out->title = buf;
+        } else {
+            Str_0000F020 *t = &out->title;
+            const u16 *s = scePaf_BB3CBD19(m->view, D_0002AA00, -1);
+            *t = s;
+        }
+        if (sceVshCommonUtil_EE5869D8(sfo, D_0002AA0C, &out->unk14, 4) != 0) {
+            out->unk14 = 0;
+        }
+    }
+    sceVshCommonUtil_0F553311(sfo);
+    operator delete(sfo);
+    out->unk28 = 0;
+    Str_00003E3CLocal p(D_0002A9C0);
+    p.str.Append(D_0002A9E0, sce_paf_private_strlen(D_0002A9E0));
+    sfo = (VmSfo *)operator new(0x10);
+    sceVshCommonUtil_9E7D761E(sfo, p.str.buf);
+    if (*(u8 *)sfo != 0) {
+        if (sceVshCommonUtil_3088B748(sfo, D_000184BC, buf, 0x80) == 0) {
+            out->unk1C.Assign(buf);
+        } else {
+            out->unk28 = 1;
+        }
+        p.str = D_0002A9C0;
+        p.str.Append(D_0002A9F4, sce_paf_private_strlen(D_0002A9F4));
+        SceIoStat st;
+        if (sceIoGetstat(p.str.buf, &st) != 0) {
+            out->unk28 = 1;
+        }
+    } else {
+        out->unk28 = 1;
+    }
+    sceVshCommonUtil_0F553311(sfo);
+    operator delete(sfo);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D93C);
+#endif
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DB34);
 
