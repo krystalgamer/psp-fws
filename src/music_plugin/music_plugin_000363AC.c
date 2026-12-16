@@ -377,7 +377,48 @@ extern "C" s32 func_00036E4C(MusicCmd *arg0, s32 arg1, s32 *arg2, s32 arg3) {
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00036E4C);
 #endif
 
+#if FW_VERSION == 100
+struct Obj36F2C {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    u32 unkC;
+};
+extern "C" s32 func_00039228(s32, s32, s32, s32, s32, s32);
+extern "C" s32 func_00036F2C(Obj36F2C *a0, s32 a1, s32 *a2, s32 a3) {
+    *a2 = 0;
+    s32 ret = 0x5001;
+    if (a0->unkC < 2) {
+        s32 x, lo;
+        if (a0->unkC == 0) {
+            lo = D_00063070.unk8;
+            x = D_00063070.unk4;
+            if (lo == 0) {
+                lo = -1;
+            }
+        } else {
+            x = a0->unk8;
+            lo = -1;
+        }
+        s32 hi = -1;
+        ret = func_00039228(1, x, 1, lo, hi, 1);
+        if (ret == 0) {
+            D_00063070.unk4 = x;
+            D_00063070.unk8 = (lo == hi) ? 0 : lo;
+            D_00063070.unk24 = lo;
+            D_00063070.unk28 = hi;
+            D_00063070.unk18 = 1;
+        } else {
+            D_00063070.unk4 = x;
+            D_00063070.unk8 = 0;
+        }
+    }
+    func_00038F5C(a3, ret);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00036F2C);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00037024);
 #endif
