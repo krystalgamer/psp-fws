@@ -11,7 +11,31 @@
 #include "libupdown_decls.h"
 #include "libupdown_hand.h"
 
+#if FW_VERSION == 100
+s32 func_00000000(u8 *buf, u32 len, u32 *out) {
+    s32 ret = 0;
+    u32 pos = 0;
+    s32 found = 0;
+
+    *out = 0;
+    while (pos < len && found != 1) {
+        pos += func_00000480(buf + pos, len - pos);
+        ret = func_000002A0(buf + pos, len - pos, D_00003090);
+        if (ret == 1) {
+            ret = func_00000250(buf + pos, len - pos, out);
+            if (ret == 0) {
+                found = 1;
+            } else if (ret == (s32)0x805F0004) {
+                break;
+            }
+        }
+        pos += func_000004F8(buf + pos, len - pos);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_00000000);
+#endif
 
 #if FW_VERSION < 271
 void func_0000016C(void *arg0) {
@@ -209,7 +233,99 @@ INCLUDE_ASM("nonmatchings/libupdown", func_00000574);
 
 INCLUDE_ASM("nonmatchings/libupdown", func_000007B4);
 
+#if FW_VERSION == 100
+typedef struct UpdownNode {
+    char *url;
+    u32 unk4;
+    struct UpdownNode *next;
+} UpdownNode;
+
+typedef struct {
+    u32 unk0;
+    u32 unk4;
+    u32 count;
+    u32 unkC;
+    u32 unk10;
+    char *urls[10];
+    char *extraUrl;
+} UpdownInfo;
+
+s32 func_00000A24(UpdownNode **outHead, UpdownInfo *info) {
+    UpdownNode *head = NULL;
+    UpdownNode *prev = NULL;
+    UpdownNode *node = NULL;
+    s32 isFirst = 1;
+    s32 *order;
+    u32 i;
+    s32 ret = 0x805F0008;
+
+    order = (s32 *)func_00001F84(info->unk4);
+    if (order == NULL)
+        goto err_mem;
+
+    for (i = 0; i < info->count; i++) {
+        char *src;
+        node = (UpdownNode *)func_0000214C(sizeof(UpdownNode));
+        if (node == NULL) {
+            ret = 0x805F0001;
+            goto err_mem;
+        }
+        node->url = NULL;
+        node->unk4 = 0;
+        node->next = NULL;
+        if (isFirst == 1) {
+            head = node;
+            isFirst = 0;
+        } else {
+            prev->next = node;
+        }
+        prev = node;
+        src = info->urls[order[i]];
+        node->url = (char *)func_0000214C(func_000028A0(src) + 1);
+        if (node->url == NULL) {
+            ret = 0x805F0001;
+            goto err_mem;
+        }
+        func_00002B44(node->url, src);
+        node->unk4 = info->unkC;
+    }
+
+    if (info->extraUrl != NULL) {
+        node = (UpdownNode *)func_0000214C(sizeof(UpdownNode));
+        if (node == NULL) {
+            ret = 0x805F0001;
+            goto err_mem;
+        }
+        node->url = NULL;
+        node->unk4 = 0;
+        node->next = NULL;
+        if (isFirst == 1) {
+            head = node;
+        } else {
+            prev->next = node;
+        }
+        node->url = (char *)func_0000214C(func_000028A0(info->extraUrl) + 1);
+        if (node->url == NULL) {
+            ret = 0x805F0001;
+            goto err_mem;
+        }
+        func_00002B44(node->url, info->extraUrl);
+        node->unk4 = info->unk10;
+    }
+
+    node->next = NULL;
+    *outHead = head;
+    return 0;
+
+err_mem:
+    if (head != NULL) {
+        func_000001EC(head);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_00000A24);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libupdown", func_00000C1C);
@@ -296,7 +412,7 @@ INCLUDE_ASM("nonmatchings/libupdown", func_00000D70);
 
 #if FW_VERSION == 100
 extern s32 D_000030A0;
-extern volatile s32 D_000030A8;
+extern s32 D_000030A8;
 extern volatile s32 D_000030AC;
 extern volatile s32 D_000030B0;
 extern volatile s32 D_000030B4;
@@ -355,7 +471,110 @@ INCLUDE_ASM("nonmatchings/libupdown", func_00001188);
 INCLUDE_ASM("nonmatchings/libupdown", func_00001200);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00001534(void *buf, u32 size, s32 *err) {
+    s32 statusCode = 0;
+    s32 ret;
+
+    *err = 0;
+    if (D_000030A8 == 1) {
+        ret = (s32)0x805F0009;
+        goto err_cleanup;
+    }
+    if (D_000030B4 == 0) {
+        ret = (s32)0x805F0003;
+        goto err_cleanup;
+    }
+    if (D_000030B8 == 0) {
+        ret = sceHttpCreateRequestWithURL(D_000030B4, 0, *D_00003874, 0ULL);
+        if (ret == (s32)0x80431022) {
+            ret = (s32)0x805F0001;
+            goto err_cleanup;
+        }
+        if (ret < 0) {
+            *err = ret;
+            ret = (s32)0x805F0007;
+            goto err_cleanup;
+        }
+        D_000030B8 = ret;
+        ret = sceHttpSendRequest(D_000030B8, NULL, 0);
+        if (ret == (s32)0x80431063) {
+            ret = sceHttpGetNetworkErrno(D_000030B8, err);
+            if (ret < 0) {
+                *err = ret;
+            } else {
+                *err |= 0x10000000;
+            }
+            ret = (s32)0x805F0007;
+            goto err_cleanup;
+        }
+        if (ret == (s32)0x80431022) {
+            ret = (s32)0x805F0001;
+            goto err_cleanup;
+        }
+        if (ret < 0) {
+            *err = ret;
+            ret = (s32)0x805F0007;
+            goto err_cleanup;
+        }
+        ret = sceHttpGetStatusCode(D_000030B8, &statusCode);
+        if (ret < 0 || statusCode != 200) {
+            *err = 0x20000001;
+            ret = (s32)0x805F0007;
+            goto err_cleanup;
+        }
+    }
+    ret = sceHttpReadData(D_000030B8, buf, size);
+    if (ret == 0) {
+        sceHttpDeleteRequest(D_000030B8);
+        sceHttpDeleteConnection(D_000030B4);
+        D_000030B8 = 0;
+        D_000030B4 = 0;
+        goto done;
+    }
+    if (ret == (s32)0x80431063) {
+        ret = sceHttpGetNetworkErrno(D_000030B8, err);
+        if (ret < 0) {
+            *err = ret;
+        } else {
+            *err |= 0x10000000;
+        }
+        ret = (s32)0x805F0007;
+        goto err_cleanup;
+    }
+    if (ret == (s32)0x80431022) {
+        ret = (s32)0x805F0001;
+        goto err_cleanup;
+    }
+    if (ret < 0) {
+        *err = ret;
+        ret = (s32)0x805F0007;
+        goto err_cleanup;
+    }
+    goto done;
+
+err_cleanup:
+    if (D_000030B8 != 0) {
+        sceHttpDeleteRequest(D_000030B8);
+        D_000030B8 = 0;
+    }
+    if (D_000030B4 != 0) {
+        sceHttpDeleteConnection(D_000030B4);
+        D_000030B4 = 0;
+    }
+    if (D_000030A8 == 1) {
+        ret = (s32)0x805F0009;
+    }
+    if (D_0000386C < 0) {
+        ret = D_0000386C;
+        D_0000386C = 0;
+    }
+done:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_00001534);
+#endif
 
 INCLUDE_ASM("nonmatchings/libupdown", func_000017D0);
 
@@ -445,7 +664,67 @@ INCLUDE_ASM("nonmatchings/libupdown", func_00001FB8);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/libupdown", func_000018B4);
 
-INCLUDE_ASM("nonmatchings/libupdown", func_00001B4C);
+extern const char *D_00003878;
+
+s32 func_00001B4C(s32 *contentLen, s32 *errOut) {
+    s32 ret;
+    s32 statusCode = 0;
+
+    ret = sceHttpCreateRequestWithURL(D_000030AC, 0, D_00003878, 0ULL);
+    if (ret == (s32)0x80431022) {
+        ret = 0x805F0001;
+        goto cleanup;
+    }
+    if (ret < 0) {
+        *errOut = ret;
+        ret = 0x805F0007;
+        goto cleanup;
+    }
+    D_000030B0 = ret;
+    sceHttpSetConnectTimeOut(D_000030B0, 30000000);
+    ret = sceHttpSendRequest(D_000030B0, NULL, 0);
+    if (((ret >> 16) & 0xFFF) == 0x41 && ((u32)ret >> 24) == 4) {
+        *errOut = ret;
+        ret = 0x805F0005;
+        goto cleanup;
+    }
+    if (ret == (s32)0x80431022) {
+        ret = 0x805F0001;
+        goto cleanup;
+    }
+    if (ret == (s32)0x8043106D) {
+        ret = 0x805F0009;
+        goto cleanup;
+    }
+    if (ret < 0) {
+        *errOut = ret;
+    }
+    ret = sceHttpGetStatusCode(D_000030B0, &statusCode);
+    if (ret < 0) {
+        *errOut = ret;
+        ret = 0x805F0007;
+        goto cleanup;
+    }
+    if (statusCode != 200) {
+        *errOut = 0x20000001;
+        ret = 0x805F0008;
+        goto cleanup;
+    }
+    ret = sceHttpGetContentLength(D_000030B0, contentLen);
+    if (ret < 0) {
+        *errOut = 0x20000002;
+        ret = 0x805F0008;
+        goto cleanup;
+    }
+    return ret;
+
+cleanup:
+    if (D_000030B0 != 0) {
+        sceHttpDeleteRequest(D_000030B0);
+        D_000030B0 = 0;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 282

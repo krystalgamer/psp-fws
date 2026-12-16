@@ -57,6 +57,8 @@ segments:
       - [0x1C4, c, ge_100_init]
       - [0x2DC, c, ge_100_postinit]
       - [0xEEC, c, ge_E6C]
+      - [0x1630, c, ge_15B0]
+      - [0x18C0, c, ge_1840]
       - { start: 0x260C, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x2704, type: prxpad, order: .text }
       - { start: 0x2710, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -69,6 +71,7 @@ segments:
       - { start: 0x2810, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x2A30, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x2AAC, .rodata, ge_E6C]
+      - [0x2B24, .rodata, ge_15B0]
       - { start: 0x2B7C, type: prxpad, order: .rodata }
   - name: ge_seg1
     type: code
