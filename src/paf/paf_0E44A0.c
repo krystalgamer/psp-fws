@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
+/* cst[100]: unmerged */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
@@ -107,9 +109,50 @@ s32 func_000E4F0C(struct Unk_func_000E4F0C_0 *arg0, struct Unk_func_000E4F0C_1 *
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_0E44A0", func_0008B430);
+struct PhListFocusView {
+    u8 pad0[0x330];
+    u8 unk330;
+    u8 unk331;
+    u8 pad332[0x7E];
+    u8 prim0[0xC0];
+    u8 prim1[0xC0];
+    u8 prim2[0xC0];
+    u8 prim3[0xC0];
+    u8 pad6B0[8];
+    PafArray<PhListGroup> groups;
+};
 
-INCLUDE_ASM("nonmatchings/paf_0E44A0", func_0008B5B0);
+extern "C" void func_0008B430(PhListFocusView *self, paf::PhEvent *ev) {
+    ((s32 (*)(void *, s32, float)) func_00069280)(self->prim0, 0x14, 0.0f);
+    ((s32 (*)(void *, s32, float)) func_00069280)(self->prim1, 0x14, 0.0f);
+    ((s32 (*)(void *, s32, float)) func_00069280)(self->prim2, 0x14, 0.0f);
+    ((s32 (*)(void *, s32, float)) func_00069280)(self->prim3, 0x14, 0.0f);
+    if (self->unk330 != 0 && self->unk331 == 0) {
+        for (u32 i = 0; i < self->groups.size(); i++) {
+            for (u32 j = 0; j < self->groups[i].items.size(); j++) {
+                paf::PhWidget *w = (paf::PhWidget *) self->groups[i].items[j];
+                w->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.8f));
+            }
+        }
+    }
+    ((paf::PhHandler *) self)->paf::PhHandler::HandleFocusOutEvent(ev);
+}
+
+extern "C" void func_0008B5B0(PhListFocusView *self, paf::PhEvent *ev, bool flag) {
+    ((s32 (*)(void *, s32, float)) func_00069280)(self->prim0, 0x14, 1.0f);
+    ((s32 (*)(void *, s32, float)) func_00069280)(self->prim1, 0x14, 1.0f);
+    ((s32 (*)(void *, s32, float)) func_00069280)(self->prim2, 0x14, 1.0f);
+    ((s32 (*)(void *, s32, float)) func_00069280)(self->prim3, 0x14, 1.0f);
+    if (self->unk330 != 0) {
+        for (u32 i = 0; i < self->groups.size(); i++) {
+            for (u32 j = 0; j < self->groups[i].items.size(); j++) {
+                paf::PhWidget *w = (paf::PhWidget *) self->groups[i].items[j];
+                w->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            }
+        }
+    }
+    ((paf::PhWidget *) self)->paf::PhWidget::SetFocus(ev, flag);
+}
 
 extern "C" void func_000E50D4(char *t, s32 ***c);
 

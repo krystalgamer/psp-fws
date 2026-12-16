@@ -786,6 +786,7 @@ template <class T> class PafArray {
 public:
     T *data;
     s32 count;
+    inline u32 size() const { return (u32) count; }
     T &operator[](int i) { return data[i]; }
     T const &operator[](int i) const { return data[i]; }
 };
