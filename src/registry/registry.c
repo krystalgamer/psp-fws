@@ -1757,7 +1757,52 @@ fail:
 INCLUDE_ASM("nonmatchings/registry", func_00002F10);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_00003070(s32 numBlocks, SceRegOpenCat **out) {
+    SceRegCatData *buf;
+    SceRegOpenCat *oc;
+    s32 n;
+    u16 lastEntry;
+    s32 ret = 0x80082712;
+
+    buf = regAlloc(numBlocks << 9);
+    n = numBlocks << 4;
+    if (buf != NULL) {
+        memset(buf, 0, numBlocks << 9);
+        lastEntry = n - 1;
+        buf->lastEntry = lastEntry;
+        buf->numBlocks = numBlocks;
+        buf->size = numBlocks << 5;
+        buf->unk6 = lastEntry;
+        buf->unkA = lastEntry;
+        buf->bitmap[0] = 0x80;
+        buf->numEntries = 1;
+        buf->numKeys = 0;
+        buf->bitmap[1] = 0;
+        buf->bitmap[2] = 0;
+        buf->bitmap[3] = 0;
+        buf->bitmap[4] = 0;
+        buf->bitmap[5] = 0;
+        buf->bitmap[6] = 0;
+        buf->bitmap[7] = 0;
+        oc = regAlloc(sizeof(SceRegOpenCat));
+        if (oc != NULL) {
+            oc->refCount = 0;
+            oc->unk2 = 1;
+            oc->buf = buf;
+            *out = oc;
+            ret = 0;
+            return ret;
+        }
+        regFree(buf);
+    }
+    if (out != NULL) {
+        regFree(out);
+    }
+    *out = NULL;
+    return ret;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/registry", func_00003070);
 #endif
 
