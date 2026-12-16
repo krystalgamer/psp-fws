@@ -3229,7 +3229,11 @@ s32 func_00015B18(s32, s32, s32);
 s32 func_00015B9C(s32, s32, s32);
 void func_00015CB8(s32 arg0, s32 arg1);
 void func_00015D3C(s32 arg0, s32 arg1);
+#if FW_VERSION == 100
+s32 func_00015EAC(const char *path);
+#else
 s32 func_00015EAC(void);
+#endif
 s32 func_0001603C(s32);
 s32 func_00016100(s32 arg0);
 void func_000161EC(s32 arg0, s32 arg1, s32 arg2);

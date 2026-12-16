@@ -48,7 +48,79 @@ s32 func_000147C0(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_000147F4);
 
+#if FW_VERSION == 100
+struct DbgVtbl14A00 {
+    void *f0, *f4, *f8;
+    s32 (*log)(const char *, ...);
+};
+
+extern "C" s32 func_00014A00(const char *fileName) {
+    if ((u32)(sce_paf_private_strlen((s32)fileName) + 1) >= 14) {
+        goto err;
+    }
+    {
+        s32 i = sce_paf_private_strlen((s32)fileName);
+        while (i > 0) {
+            if (fileName[i - 1] == '.') {
+                break;
+            }
+            i--;
+        }
+        if (i != 0) {
+            if (sce_paf_private_memcmp(".SFO", fileName + sce_paf_private_strlen((s32)fileName) - 4, 4) == 0) {
+                return 0x80083015;
+            }
+            if (sce_paf_private_memcmp("ICON", fileName, 4) == 0) {
+                return 0x80083015;
+            }
+            if (sce_paf_private_memcmp("PIC", fileName, 3) == 0) {
+                return 0x80083015;
+            }
+            if (__builtin_expect(sce_paf_private_memcmp("SND", fileName, 3) == 0, 0)) {
+                return 0x80083015;
+            }
+        }
+    }
+    {
+        s32 hasDot = 0;
+        s32 extLen = 0;
+        const u8 *fn = (const u8 *)fileName;
+        for (s32 idx = 0; idx < 13; idx++) {
+            if ((fn[idx] >= 'A' && fn[idx] <= 'Z') || (fn[idx] >= '0' && fn[idx] <= '9')) {
+                if (hasDot == 1) {
+                    extLen++;
+                }
+                if (hasDot == 0 && idx >= 8) {
+                    goto err;
+                }
+            } else {
+                char c = (char)fn[idx];
+                if (c == '.') {
+                    if (idx >= 9) {
+                        goto err;
+                    }
+                    hasDot = 1;
+                } else if (c == '\0') {
+                    if (hasDot != 1) {
+                        goto err;
+                    }
+                    if (extLen != 3) {
+                        goto err;
+                    }
+                    return idx;
+                } else {
+                    ((DbgVtbl14A00 *)&D_00047D24)->log("bad fileName(index=%d, char=%c).\n", idx, c);
+                    goto err;
+                }
+            }
+        }
+    }
+err:
+    return 0x80083015;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00014A00);
+#endif
 
 extern "C" {
 extern const char D_00020610[];
