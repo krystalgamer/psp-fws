@@ -1,3 +1,4 @@
+/* cflags[100]: -O2 */
 /* cflags: -O2 -fno-reorder-blocks */
 /* lang: c++ */
 #include "common.h"
@@ -36,11 +37,72 @@ s32 func_00051CC4(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x28);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00051CCC);
+struct VObj51C04 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual s32 v3();
+};
+struct Obj51C04 {
+    s32 f00, f04, f08, f0C;
+    u8 *f10;
+    volatile s32 f14, f18;
+    VObj51C04 *f1C;
+    VObj51C04 *f20;
+    s32 f24, f28;
+    volatile s32 lock2C;
+};
+
+extern "C" s32 func_00051CCC(Obj51C04 *self, void **out) {
+    if (self->f0C == 0 || self->f10 == 0) {
+        return 4;
+    }
+    if (self->f1C == 0 || self->f20 == 0) {
+    fail:
+        *out = 0;
+        return -1;
+    }
+    func_0002DC5C(&self->lock2C);
+    if (self->f18 < 0) {
+        func_0002DC98((s32) &self->lock2C);
+        *out = 0;
+        self->f20->v3();
+        return 0x42;
+    }
+    if (self->f18 < self->f08) {
+        *out = self->f10 + self->f18 * 0x28;
+        func_0002DC98((s32) &self->lock2C);
+        return 0;
+    }
+    func_0002DC98((s32) &self->lock2C);
+    goto fail;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00051DC4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00051FE4);
+extern "C" s32 func_00051FE4(Obj51C04 *self, void **out) {
+    if (self->f0C == 0 || self->f10 == 0) {
+        return 4;
+    }
+    if (self->f1C == 0 || self->f20 == 0) {
+        return -1;
+    }
+    func_0002DC5C(&self->lock2C);
+    if (self->f14 < 0) {
+        func_0002DC98((s32) &self->lock2C);
+        *out = 0;
+        return 0x43;
+    }
+    if (self->f14 < self->f08) {
+        *out = self->f10 + self->f14 * 0x28;
+        func_0002DC98((s32) &self->lock2C);
+        return 0;
+    }
+    func_0002DC98((s32) &self->lock2C);
+    *out = 0;
+    self->f1C->v3();
+    return -1;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_000520D8);
 
