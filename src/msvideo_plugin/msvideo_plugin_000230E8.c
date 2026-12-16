@@ -18,7 +18,118 @@ void func_000230F4(s32 arg0) {
 
 }
 
+#if FW_VERSION == 100
+struct Node60_230FC {
+    u8 b0;
+    u8 pad1[0x17];
+    Node60_230FC *next;
+};
+struct Sink40_230FC {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22();
+    virtual void Put(Node60_230FC *);
+};
+struct Q_230FC {
+    s32 *data;
+    u8 pad4[4];
+    volatile u32 count;
+    volatile u32 cap;
+    s32 m10;
+    u8 pad14[4];
+    u8 mtx[0x10];
+    void Remove(s32 val) {
+        ((CMutex *)mtx)->Lock();
+        for (u32 i = 0; i < count; i++) {
+            if (data[i] == val) {
+                s32 v = data[i];
+                u32 n = count;
+                count--;
+                u32 c = count;
+                data[i] = data[n - 1];
+                data[c] = v;
+                break;
+            }
+        }
+        ((CMutex *)mtx)->Unlock();
+    }
+    bool Full() const { return count >= cap; }
+    void Clear() { count = 0; }
+};
+class Obj230FC {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6();
+    virtual void vfunc1C(Node60_230FC *);
+    u8 pad4[0x3C];
+    Sink40_230FC *sink;
+    u8 mtx[0xC];
+    s32 unk50;
+    s32 unk54;
+    u8 pad58[4];
+    u8 unk5C;
+    u8 pad5D[3];
+    Node60_230FC *head;
+    Node60_230FC **tail;
+    u8 pad68[0xA0];
+    Q_230FC q;
+};
+
+extern "C" void func_000230FC(Obj230FC *self, u32 cmd, s32 a2, s32 a3, Node60_230FC *item) {
+    switch (cmd) {
+    case 0:
+        break;
+    case 4:
+        ((CMutex *)self->mtx)->Lock();
+        if (a2 != 0) {
+            self->unk50 = a2;
+        }
+        if (a3 != 0) {
+            self->unk54 = a3;
+        }
+        if (self->unk5C != 0 && item->b0 == 0) {
+            self->sink->Put(item);
+        } else {
+            if (item->b0 != 0) {
+                self->q.Clear();
+            }
+            if (self->q.Full() || self->head != 0) {
+                *self->tail = item;
+                self->tail = &item->next;
+                item->next = 0;
+            } else {
+                ((CMutex *)self->mtx)->Unlock();
+                self->vfunc1C(item);
+                ((CMutex *)self->mtx)->Lock();
+                self->sink->Put(item);
+            }
+        }
+        ((CMutex *)self->mtx)->Unlock();
+        break;
+    case 5:
+        ((CMutex *)self->mtx)->Lock();
+        self->q.Remove(a2);
+        if (self->head != 0) {
+            Node60_230FC *n = self->head;
+            self->head = n->next;
+            if (self->head == 0) {
+                self->tail = &self->head;
+            }
+            ((CMutex *)self->mtx)->Unlock();
+            self->vfunc1C(n);
+            ((CMutex *)self->mtx)->Lock();
+            self->sink->Put(n);
+        }
+        ((CMutex *)self->mtx)->Unlock();
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000230E8", func_000230FC);
+#endif
 
 void func_00023318(s32 a, s32 b, s32 c, s32 *d) {
     func_000234B0(a, d[0], d[1], d[2]);

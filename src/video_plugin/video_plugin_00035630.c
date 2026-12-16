@@ -21,7 +21,118 @@ void func_0003563C(s32 arg0) {
 
 }
 
+#if FW_VERSION == 100
+struct Node60_35644 {
+    u8 b0;
+    u8 pad1[0x17];
+    Node60_35644 *next;
+};
+struct Sink40_35644 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22();
+    virtual void Put(Node60_35644 *);
+};
+struct Q_35644 {
+    s32 *data;
+    u8 pad4[4];
+    volatile u32 count;
+    volatile u32 cap;
+    s32 m10;
+    u8 pad14[4];
+    u8 mtx[0x10];
+    void Remove(s32 val) {
+        ((CMutex *)mtx)->Lock();
+        for (u32 i = 0; i < count; i++) {
+            if (data[i] == val) {
+                s32 v = data[i];
+                u32 n = count;
+                count--;
+                u32 c = count;
+                data[i] = data[n - 1];
+                data[c] = v;
+                break;
+            }
+        }
+        ((CMutex *)mtx)->Unlock();
+    }
+    bool Full() const { return count >= cap; }
+    void Clear() { count = 0; }
+};
+class Obj35644 {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6();
+    virtual void vfunc1C(Node60_35644 *);
+    u8 pad4[0x3C];
+    Sink40_35644 *sink;
+    u8 mtx[0xC];
+    s32 unk50;
+    s32 unk54;
+    u8 pad58[4];
+    u8 unk5C;
+    u8 pad5D[3];
+    Node60_35644 *head;
+    Node60_35644 **tail;
+    u8 pad68[0xA0];
+    Q_35644 q;
+};
+
+extern "C" void func_00035644(Obj35644 *self, u32 cmd, s32 a2, s32 a3, Node60_35644 *item) {
+    switch (cmd) {
+    case 0:
+        break;
+    case 4:
+        ((CMutex *)self->mtx)->Lock();
+        if (a2 != 0) {
+            self->unk50 = a2;
+        }
+        if (a3 != 0) {
+            self->unk54 = a3;
+        }
+        if (self->unk5C != 0 && item->b0 == 0) {
+            self->sink->Put(item);
+        } else {
+            if (item->b0 != 0) {
+                self->q.Clear();
+            }
+            if (self->q.Full() || self->head != 0) {
+                *self->tail = item;
+                self->tail = &item->next;
+                item->next = 0;
+            } else {
+                ((CMutex *)self->mtx)->Unlock();
+                self->vfunc1C(item);
+                ((CMutex *)self->mtx)->Lock();
+                self->sink->Put(item);
+            }
+        }
+        ((CMutex *)self->mtx)->Unlock();
+        break;
+    case 5:
+        ((CMutex *)self->mtx)->Lock();
+        self->q.Remove(a2);
+        if (self->head != 0) {
+            Node60_35644 *n = self->head;
+            self->head = n->next;
+            if (self->head == 0) {
+                self->tail = &self->head;
+            }
+            ((CMutex *)self->mtx)->Unlock();
+            self->vfunc1C(n);
+            ((CMutex *)self->mtx)->Lock();
+            self->sink->Put(n);
+        }
+        ((CMutex *)self->mtx)->Unlock();
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00035630", func_00035644);
+#endif
 
 s32 func_00035860(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
     return func_000359F8(arg0, arg3[0], arg3[1], arg3[2]);
