@@ -105,7 +105,28 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_0000A1D0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00008BB0);
+s32 func_00008BB0(s32 idx) {
+    char oldDir[0x40];
+    char newDir[0x40];
+    char tmpName[0x20];
+    s32 r;
+
+    sce_paf_private_sprintf(oldDir, D_000122A0, D_0001222C, D_000116D8_v100[idx]->info->name);
+    sce_paf_private_sprintf(newDir, "%s/_%s", D_0001222C, D_000116D8_v100[idx]->info->name);
+    r = sceIoRename(oldDir, newDir);
+    if (__builtin_expect(r == 0, 0)) {
+        sce_paf_private_sprintf(tmpName, "_%s", D_000116D8_v100[idx]->info->name);
+        sce_paf_private_strcpy(D_000116D8_v100[idx]->info->name, tmpName);
+        sce_paf_private_sprintf(D_000116D8_v100[idx]->info->name + 0x20, D_00012258, D_0001222C, tmpName, D_00012264);
+        sce_paf_private_sprintf(newDir, D_00012258, D_0001222C, tmpName, D_00011378);
+        r = sceIoRename(D_000116D8_v100[idx]->info->name + 0x20, newDir);
+        if (r != 0) {
+            return (s32)0x801085E7;
+        }
+        return 0;
+    }
+    return (s32)0x801085DE;
+}
 
 s32 func_00008D30(s32 idx)
 {

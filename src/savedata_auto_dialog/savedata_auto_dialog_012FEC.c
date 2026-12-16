@@ -454,7 +454,63 @@ s32 func_00013D80(s32 arg0) {
     return r;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 sceIoRmdir(const char *path);
+extern "C" s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
+s32 func_00013E4C(const char *path, s32 depth) {
+    char sub[0x100];
+    struct {
+        u32 st_mode;
+        u8 pad[0x54];
+        char d_name[0x100];
+        u8 pad2[0x8];
+    } ent;
+    s32 r;
+
+    sce_paf_private_memset(&ent, 0, sizeof(ent));
+    if (depth >= 4) {
+        return (s32)0x8008300A;
+    }
+    SceUID dfd = sceIoDopen(path);
+    if (dfd < 0) {
+        return dfd;
+    }
+    while ((r = sceIoDread(dfd, &ent)) != 0) {
+        if (r < 0) {
+            sceIoDclose(dfd);
+            return r;
+        }
+        if (sce_paf_private_strlen(sub) + sce_paf_private_strlen(ent.d_name) + 1 >= 0xF4U) {
+            return (s32)0x8008300A;
+        }
+        sce_paf_private_sprintf(sub, D_0001AF08, path, ent.d_name);
+        if (ent.st_mode & 0x1000) {
+            if (sce_paf_private_strncmp(ent.d_name, ".", 2) != 0 &&
+                sce_paf_private_strncmp(ent.d_name, "..", 3) != 0) {
+                return func_00013E4C(sub, depth + 1);
+            }
+        }
+        if (ent.st_mode & 0x2000) {
+            r = sceIoRemove(sub);
+            if (r != 0) {
+                sceIoDclose(dfd);
+                return r;
+            }
+        }
+    }
+    r = sceIoDclose(dfd);
+    if (r < 0) {
+        return r;
+    }
+    r = sceIoRmdir(path);
+    if (r < 0) {
+        return r;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_00013E4C);
+#endif
 
 s32 func_0001400C(const char *a, const char *b) {
     char from[0xE0];
