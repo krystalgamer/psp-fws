@@ -2173,7 +2173,78 @@ void PhWhenLoaded(PhLoadable *o, void (*cb)(s32 result, s32 arg), s32 arg) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A984);
+class PhFmtItem {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual PhNamed *GetFile();
+    u8 unk4[0x20];
+    s32 format;
+};
+
+s32 func_0001A984(s32 arg0) {
+    PhFmtItem *self = (PhFmtItem *) arg0;
+    if (self->format != 0) {
+        return self->format;
+    }
+    Str_0000389C path = self->GetFile()->GetName();
+    s32 extFmt = func_000186EC(path);
+    paf::Image *img = paf::Image::Open(path.buf, NULL, (paf::ImageFormat) extFmt, 0, 0);
+    s32 res;
+    if (img != NULL) {
+        s32 imgFmt = *(s32 *) ((u8 *) img + 0x60);
+        if (imgFmt == extFmt) {
+            switch (imgFmt) {
+                case 1:
+                    res = 4;
+                    break;
+                case 2:
+                    res = 3;
+                    break;
+                case 3:
+                    res = 5;
+                    break;
+                case 0:
+                case 4:
+                default:
+                    res = 1;
+                    break;
+            }
+        } else {
+            res = -1;
+        }
+        delete img;
+    } else {
+        switch (paf::Image::GetErrorType()) {
+            case 2:
+                res = -2;
+                break;
+            case 3:
+            case 4:
+                res = -1;
+                break;
+            default:
+                res = 1;
+                break;
+        }
+    }
+    if (res == 3) {
+        PhExif *exif = func_0002BF84(path.buf);
+        if (exif != NULL) {
+            res = 2;
+            delete exif;
+        }
+    }
+    self->format = res;
+    return res;
+}
 
 void func_00018B64(s32 obj) {
     PhCbNode *n;
