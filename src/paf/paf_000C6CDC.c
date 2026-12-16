@@ -119,7 +119,32 @@ extern "C" void sceCccEncodeUTF16(u16 **str, u32 c) {
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", sceCccEncodeUTF16);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 sceCccDecodeUTF8(const u8 **str) {
+    const u8 *p = *str;
+    u8 c = *p++;
+    u32 ucs = c;
+    if ((s8) c < 0) {
+        ucs = c & 0x7F;
+        if (c < 0xC2 || c > 0xF4) {
+            ucs = D_0013BAB8;
+        } else {
+            u32 mask = 0x40;
+            do {
+                ucs &= (mask - 1);
+                ucs = (ucs << 6) | (*p++ & 0x3F);
+                mask <<= 5;
+            } while (ucs >= mask);
+            *str = p;
+            return ucs;
+        }
+    }
+    *str = p;
+    return ucs;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", sceCccDecodeUTF8);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_000C6F80(u8 **str, u32 c) {

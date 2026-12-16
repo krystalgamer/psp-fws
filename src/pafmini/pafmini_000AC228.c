@@ -131,7 +131,32 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", sceCccEncodeUTF16);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" s32 sceCccDecodeUTF8(const u8 **str) {
+    const u8 *p = *str;
+    u8 c = *p++;
+    u32 ucs = c;
+    if ((s8) c < 0) {
+        ucs = c & 0x7F;
+        if (c < 0xC2 || c > 0xF4) {
+            ucs = D_0010FCC8;
+        } else {
+            u32 mask = 0x40;
+            do {
+                ucs &= (mask - 1);
+                ucs = (ucs << 6) | (*p++ & 0x3F);
+                mask <<= 5;
+            } while (ucs >= mask);
+            *str = p;
+            return ucs;
+        }
+    }
+    *str = p;
+    return ucs;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", sceCccDecodeUTF8);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_000AC4CC(u8 **str, u32 c) {
