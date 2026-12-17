@@ -744,7 +744,38 @@ s32 func_00001914(u8 *cdb) {
 INCLUDE_ASM("nonmatchings/usbstorms", func_00001914);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00001A84(u8 *cdb) {
+    u8 *buf = (u8 *)D_00002D20.unk50;
+    u8 cmd = cdb[2];
+    u32 len = (cdb[7] << 8) | cdb[8];
+
+    switch (cmd) {
+    case 0xB4:
+        buf[0] = 0;
+        buf[1] = 0;
+        buf[2] = 0;
+        buf[3] = 1;
+        buf[4] = 1;
+        memset(buf + 5, 0xFF, 0x3B);
+        if (sceUsbstorSendData(buf, (len <= 0x40) ? len : 0x40, 1000000) < 0) {
+            return -1;
+        }
+        break;
+    case 0xB5:
+        sceUsbstorGetString(3, buf, 0x80);
+        if (sceUsbstorSendData(buf, 0x80, 1000000) < 0) {
+            return -1;
+        }
+        break;
+    default:
+        return -3;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstorms", func_00001A84);
+#endif
 
 /* REQUEST SENSE */
 s32 func_00001B54(u8 *cdb) {

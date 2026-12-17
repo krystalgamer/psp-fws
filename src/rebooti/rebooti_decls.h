@@ -4,6 +4,13 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+/* COP0 $22: non-zero when a hardware debugger (DTL-T) is attached */
+static inline u32 getCop0Reg22(void) {
+    u32 v;
+    __asm__ __volatile__("mfc0 %0, $22" : "=r"(v));
+    return v;
+}
+
 #if FW_VERSION == 100
 #define LIBSYM_strcmp __asm__("strcmp")
 #else
@@ -284,7 +291,7 @@ typedef struct {
     s32 decompressionMemId; /* 0x18 */
     void *fileBase; /* 0x1C */
     s32 elfType; /* 0x20, 1 = PRX, 2 = ELF */
-    void *topAddr; /* 0x24 */
+    u32 topAddr; /* 0x24 */
     u32 entryAddr; /* 0x28 */
     u32 unk2C;
     u32 modCodeSize; /* 0x30 */
@@ -309,12 +316,63 @@ typedef struct {
     void *importsInfo; /* 0x78 */
     u32 importsSize; /* 0x7C */
     char *strtab; /* 0x80 */
+    u32 numSegments; /* 0x84 */
+    u32 segmentAddr[4]; /* 0x88 */
+    u32 segmentSize[4]; /* 0x98 */
 } SceLoadCoreExecFileInfo;
+typedef struct {
+    u32 r_offset;
+    u8 r_type;
+    u8 r_sym[3];
+} SceElf32Rel;
 /* "~SCE" wrapper header in front of a module (magic 0x4543537E, size at 4) */
 typedef struct {
     u32 magic; /* 0x0 */
     u32 size; /* 0x4 */
 } SceHeader;
+/* standard ELF32 structures (loadelf.c) */
+typedef struct {
+    u8 e_ident[16]; /* 0x0 */
+    u16 e_type; /* 0x10, 0xFFA0 = PRX */
+    u16 e_machine; /* 0x12 */
+    u32 e_version; /* 0x14 */
+    u32 e_entry; /* 0x18 */
+    u32 e_phoff; /* 0x1C */
+    u32 e_shoff; /* 0x20 */
+    u32 e_flags; /* 0x24 */
+    u16 e_ehsize; /* 0x28 */
+    u16 e_phentsize; /* 0x2A */
+    u16 e_phnum; /* 0x2C */
+    u16 e_shentsize; /* 0x2E */
+    u16 e_shnum; /* 0x30 */
+    u16 e_shstrndx; /* 0x32 */
+} Elf32_Ehdr;
+typedef struct {
+    unsigned long p_type; /* 0x0 */
+    unsigned long p_offset; /* 0x4 */
+    unsigned long p_vaddr; /* 0x8 */
+    unsigned long p_paddr; /* 0xC */
+    unsigned long p_filesz; /* 0x10 */
+    unsigned long p_memsz; /* 0x14 */
+    unsigned long p_flags; /* 0x18 */
+    unsigned long p_align; /* 0x1C */
+} Elf32_Phdr;
+typedef struct {
+    u32 sh_name; /* 0x0 */
+    u32 sh_type; /* 0x4 */
+    u32 sh_flags; /* 0x8 */
+    u32 sh_addr; /* 0xC */
+    u32 sh_offset; /* 0x10 */
+    u32 sh_size; /* 0x14 */
+    u32 sh_link; /* 0x18 */
+    u32 sh_info; /* 0x1C */
+    u32 sh_addralign; /* 0x20 */
+    u32 sh_entsize; /* 0x24 */
+} Elf32_Shdr;
+typedef struct {
+    u32 r_offset; /* 0x0 */
+    u32 r_info; /* 0x4 */
+} Elf32_Rel;
 
 /* 0x160 bytes */
 struct SceIoDirent {

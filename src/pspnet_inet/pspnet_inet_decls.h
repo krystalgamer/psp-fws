@@ -487,6 +487,9 @@ typedef char chk_radix_node_head[(sizeof(struct radix_node_head) == 0x74) ? 1 : 
 #define RTF_HOST 0x4
 #define RTF_DYNAMIC 0x10
 #define RTF_CLONING 0x100
+#define RTF_LLINFO 0x400
+#define RTF_ANNOUNCE 0x4000
+#define AF_LINK 18
 #define RTF_STATIC 0x800
 #define RTM_ADD 1
 #define RTM_DELETE 2
@@ -2572,7 +2575,13 @@ extern s32 D_0002E5F0;
 extern s32 D_0002E5F4; /* lowportmin */
 extern s32 D_0002E5F8; /* lowportmax */
 extern s32 D_0002E7A4;
+extern s32 D_0002E7AC;
 extern s32 D_0002E7B0; /* ip_defttl */
+extern s32 D_0002E7B4;
+extern s32 D_0002E7B8;
+extern s32 D_0002EBC0;
+extern s32 D_0002EBC4;
+extern s32 ip_mtudisc_timeout;
 extern struct sockaddr_in D_0002E834 __attribute__((aligned(4)));
 extern struct sockaddr_in D_0002E844 __attribute__((aligned(4)));
 extern struct sockaddr_in D_0002E854 __attribute__((aligned(4)));
@@ -2590,6 +2599,8 @@ extern s32 D_0002EB40;
 extern s32 D_0002EB44;
 extern s32 D_0002EB54;
 extern s32 D_0002EB74;
+extern s32 D_0002E564;
+extern struct sockaddr D_0002E5C8;
 extern s32 D_0002EB88;
 extern s32 D_0002EB8C;
 extern s32 D_0002EB90;
@@ -2775,6 +2786,10 @@ s32 func_00006568(struct SceNetInetWaiter *w, s32 s, struct msghdr *mp, s32 flag
 s32 func_00006AB0(struct SceNetInetWaiter *w, s32 s, struct msghdr *mp, u32 *namelenp, s32 *retsize);
 void func_000076C4(s32 arg0, s32 arg1, s32 arg2);
 void func_000076E0(s32 arg0, s32 arg1, s32 arg2);
+u64 sceNetGetSystemClockUsec(void);
+void *_sce_pspnet_get_selwait_addr(void);
+s32 _sce_pspnet_tsleep_usec(void *ident, u32 usec);
+s32 func_00007914(void *p, u32 *ibitp, u32 *obitp, s32 nfd, s32 *retval);
 void func_00007A88(s32 arg0, s32 arg1, s32 arg2);
 void func_00007AA4(s32 arg0, s32 arg1, s32 arg2);
 void func_00007E00(struct SceNetInetWaiter *w, struct SceNetInetPollfd *fds, s32 n);

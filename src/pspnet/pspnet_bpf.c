@@ -1701,9 +1701,108 @@ s32 _sce_pspnet_stop_of_inet_module_in_if_core(void) {
 
 INCLUDE_ASM("nonmatchings/pspnet_bpf", func_000064CC);
 
+#if FW_VERSION == 100
+static __inline__ s32 ether_multiaddr_in(struct sockaddr *sa, u8 *addrlo, u8 *addrhi) {
+    s32 handled;
+
+    if (D_0000B3D4 > 0) {
+        s32 error;
+        handled = 0;
+        error = D_0000B3CC(sa, addrlo, addrhi, &handled);
+        if (handled > 0)
+            return error;
+    }
+    if (sa->sa_family != 0)
+        return 0x6A;
+    sceNetBcopy(sa->sa_data, addrlo, 6);
+    sceNetBcopy(addrlo, addrhi, 6);
+    return 0;
+}
+
+s32 func_00006654(struct ifreq *ifr, struct ethercom *ec) {
+    struct ether_multi *enm;
+    u8 addrlo[6];
+    u8 addrhi[6];
+    s32 s = _sce_pspnet_spllock();
+    s32 error;
+
+    error = ether_multiaddr_in(&ifr->ifr_addr, addrlo, addrhi);
+    if (error != 0) {
+        _sce_pspnet_splunlock(s);
+        return error;
+    }
+    if ((addrlo[0] & 1) == 0 || (addrhi[0] & 1) == 0) {
+        _sce_pspnet_splunlock(s);
+        return 0x16;
+    }
+    for (enm = ec->ec_multiaddrs.lh_first;
+         enm != NULL &&
+         (func_00007D20(enm->enm_addrlo, addrlo, 6) != 0 ||
+          func_00007D20(enm->enm_addrhi, addrhi, 6) != 0);
+         enm = enm->enm_list.le_next)
+        ;
+    if (enm != NULL) {
+        enm->enm_refcount++;
+        _sce_pspnet_splunlock(s);
+        return 0;
+    }
+    enm = sceNetMallocInternal(sizeof(*enm));
+    if (enm == NULL) {
+        _sce_pspnet_splunlock(s);
+        return 0x69;
+    }
+    sceNetBcopy(addrlo, enm->enm_addrlo, 6);
+    sceNetBcopy(addrhi, enm->enm_addrhi, 6);
+    enm->enm_ec = ec;
+    enm->enm_refcount = 1;
+    if ((enm->enm_list.le_next = ec->ec_multiaddrs.lh_first) != NULL)
+        ec->ec_multiaddrs.lh_first->enm_list.le_prev = &enm->enm_list.le_next;
+    ec->ec_multiaddrs.lh_first = enm;
+    enm->enm_list.le_prev = &ec->ec_multiaddrs.lh_first;
+    ec->ec_multicnt++;
+    _sce_pspnet_splunlock(s);
+    return 0x7E;
+}
+
+s32 func_00006844(struct ifreq *ifr, struct ethercom *ec) {
+    struct ether_multi *enm;
+    u8 addrlo[6];
+    u8 addrhi[6];
+    s32 s = _sce_pspnet_spllock();
+    s32 error;
+
+    error = ether_multiaddr_in(&ifr->ifr_addr, addrlo, addrhi);
+    if (error != 0) {
+        _sce_pspnet_splunlock(s);
+        return error;
+    }
+    for (enm = ec->ec_multiaddrs.lh_first;
+         enm != NULL &&
+         (func_00007D20(enm->enm_addrlo, addrlo, 6) != 0 ||
+          func_00007D20(enm->enm_addrhi, addrhi, 6) != 0);
+         enm = enm->enm_list.le_next)
+        ;
+    if (enm == NULL) {
+        _sce_pspnet_splunlock(s);
+        return 6;
+    }
+    if (--enm->enm_refcount != 0) {
+        _sce_pspnet_splunlock(s);
+        return 0;
+    }
+    if (enm->enm_list.le_next != NULL)
+        enm->enm_list.le_next->enm_list.le_prev = enm->enm_list.le_prev;
+    *enm->enm_list.le_prev = enm->enm_list.le_next;
+    sceNetFreeInternal(enm);
+    ec->ec_multicnt--;
+    _sce_pspnet_splunlock(s);
+    return 0x7E;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_bpf", func_00006654);
 
 INCLUDE_ASM("nonmatchings/pspnet_bpf", func_00006844);
+#endif
 
 char *func_000069D4(const u8 *ap)
 {

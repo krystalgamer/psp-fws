@@ -76,7 +76,98 @@ void lortrequest(s32 cmd, struct rtentry *rt) {
     }
 }
 
+#if FW_VERSION == 100
+void func_0000F730(s32 req, struct rtentry *rt) {
+    struct sockaddr *gate = rt->rt_gateway;
+    struct llinfo_arp *la = (struct llinfo_arp *)rt->rt_llinfo;
+
+    if (!D_0002EB88) {
+        D_0002EB88 = 1;
+        _sce_pspnet_callout_init(D_0002F514);
+        _sce_pspnet_callout_reset(D_0002F514, 100, func_00010A28, NULL);
+    }
+    if (rt->rt_flags & RTF_GATEWAY)
+        return;
+    {
+        s32 s = _sce_pspnet_spllock();
+        arp_locked++;
+        _sce_pspnet_splunlock(s);
+    }
+    switch (req) {
+    case RTM_ADD:
+        if ((rt->rt_flags & RTF_HOST) == 0 &&
+            ((struct sockaddr_in *)rt_mask(rt))->sin_addr.s_addr != 0xFFFFFFFF)
+            rt->rt_flags |= RTF_CLONING;
+        if (rt->rt_flags & RTF_CLONING) {
+            rt_setgate(rt, rt_key(rt), &D_0002E5C8);
+            gate = rt->rt_gateway;
+            ((struct sockaddr_dl *)gate)->sdl_type = rt->rt_ifp->if_data.ifi_type;
+            ((struct sockaddr_dl *)gate)->sdl_index = rt->rt_ifp->if_index;
+            rt->rt_rmx.rmx_expire = sceNetGetSystemClockSec();
+            break;
+        }
+        if (rt->rt_flags & RTF_ANNOUNCE) {
+            func_0000FA70(rt->rt_ifp,
+                &((struct sockaddr_in *)rt_key(rt))->sin_addr,
+                &((struct sockaddr_in *)rt_key(rt))->sin_addr,
+                LLADDR((struct sockaddr_dl *)gate));
+        }
+        /* FALLTHROUGH */
+    case 11:
+        if (gate->sa_family != AF_LINK || gate->sa_len < sizeof(struct sockaddr_dl))
+            break;
+        ((struct sockaddr_dl *)gate)->sdl_type = rt->rt_ifp->if_data.ifi_type;
+        ((struct sockaddr_dl *)gate)->sdl_index = rt->rt_ifp->if_index;
+        if (la != NULL)
+            break;
+        la = sceNetMallocInternal(sizeof(*la));
+        rt->rt_llinfo = (void *)la;
+        if (la == NULL)
+            break;
+        D_0002F50C++;
+        D_0002F500++;
+        func_0002C94C(la, 0, sizeof(*la));
+        la->la_rt = rt;
+        rt->rt_flags |= RTF_LLINFO;
+        if ((la->la_list.le_next = llinfo_arp_head.lh_first) != NULL)
+            llinfo_arp_head.lh_first->la_list.le_prev = &la->la_list.le_next;
+        llinfo_arp_head.lh_first = la;
+        la->la_list.le_prev = &llinfo_arp_head.lh_first;
+        if (((struct sockaddr_in *)rt_key(rt))->sin_addr.s_addr ==
+            ((struct sockaddr_in *)(void *)&((struct in_ifaddr *)rt->rt_ifa)->ia_addr)->sin_addr.s_addr) {
+            rt->rt_rmx.rmx_expire = 0;
+            func_0002C9B8(LLADDR(rt->rt_ifp->if_sadl),
+                LLADDR((struct sockaddr_dl *)gate),
+                ((struct sockaddr_dl *)gate)->sdl_alen = rt->rt_ifp->if_data.ifi_addrlen);
+            if (D_0002E564)
+                rt->rt_ifp = &loif;
+        }
+        break;
+    case RTM_DELETE:
+        if (la == NULL)
+            break;
+        D_0002F50C--;
+        if (la->la_list.le_next != NULL)
+            la->la_list.le_next->la_list.le_prev = la->la_list.le_prev;
+        *la->la_list.le_prev = la->la_list.le_next;
+        rt->rt_llinfo = NULL;
+        rt->rt_flags &= ~RTF_LLINFO;
+        {
+            s32 s = _sce_pspnet_spllock();
+            struct mbuf *m = la->la_hold;
+            la->la_hold = NULL;
+            _sce_pspnet_splunlock(s);
+            if (m != NULL)
+                sceNetMFreem(m);
+        }
+        sceNetFreeInternal(la);
+        break;
+    }
+    arp_unlock();
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_0000F730);
+#endif
 
 #if FW_VERSION < 201
 void func_0000FA70(struct ifnet *ifp, struct in_addr *sip, struct in_addr *tip, u8 *enaddr) {
