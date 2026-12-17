@@ -59,11 +59,6 @@ public:
     void AnimIconStop(int);
     void PlayerEnd(float);
 };
-class PhXmItem : public PhWidget {
-public:
-    static const char *WidgetType();
-    void AnimIconPlay(float);
-};
 }
 #endif
 

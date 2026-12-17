@@ -1137,33 +1137,6 @@ public:
 };
 }
 namespace paf {
-class PhXmItem : public PhWidget {
-public:
-    PhXmItem(PhWidget *parent, PhAppear *appear);
-    virtual ~PhXmItem();
-#if FW_VERSION == 100
-    s32 unk330;
-    s32 unk334;
-    s32 unk338;
-    s32 unk33C;
-#endif
-    s32 WidgetType();
-    void FocusIn(float, float);
-    int BlinkStart(float);
-    int BlinkEnd(float);
-    int LabelScrollLoop(vec4 const&, float);
-    int LabelScrollSet(vec4 const&, float, float);
-    int SetTextAlpha(float, float, float);
-    void SetLabelAlpha(float, float, float);
-    int IconSize(vec4 const&, float, float);
-    void PlayerStart(float, float);
-    void PlayerEnd(float, float);
-    int AnimIconMove(vec4 const&, float, float);
-    void PlayerStart(float, float, vec4 const&);
-    void AnimIconPlay(float);
-};
-}
-namespace paf {
 #if FW_VERSION >= 150
 #define PAF_XMLIST_P10 0x10
 #else

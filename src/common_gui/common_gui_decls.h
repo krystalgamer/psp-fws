@@ -41,16 +41,6 @@ public:
     T *ptr;
 };
 /* a cross-media-bar item */
-class PhXmItem : public PhWidget {
-public:
-    PhXmItem(PhWidget *parent, PhAppear *appear);
-    void SetLabelAlpha(float a, float t1, float t2);
-    int BlinkStart(float t);
-    int BlinkEnd(float t);
-    int IconSize(const vec4 &size, float t1, float t2);
-
-    u8 unk4[0x340 - sizeof(paf::PhWidget)];
-};
 class PhMicon : public PhWidget {
 public:
     PhMicon(PhWidget *parent, PhAppear *appear);

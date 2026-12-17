@@ -1282,12 +1282,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001A320);
 #endif
 
 #if FW_VERSION == 100
-namespace paf {
-class PhXmItem : public PhWidget {
-public:
-    static s32 WidgetType();
-};
-}
 struct Item1A988 {
     virtual void v0();
     virtual void v4();
