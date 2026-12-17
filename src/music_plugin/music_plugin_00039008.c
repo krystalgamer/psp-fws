@@ -19,7 +19,68 @@ extern "C" s32 func_00039008(s32 arg0) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00039008", func_00039074);
+extern "C" void func_00039074(s32 cmd, s32 track, s32 maxTrack, s32 mode, s32 playMode, s32 *outTrack, s32 *outPlayMode, s32 *outAction) {
+    *outTrack = track;
+    *outPlayMode = playMode;
+    *outAction = 0;
+    if (D_00063070.unk3C == 1) {
+        D_00063070.unk40 = cmd;
+        *outPlayMode = playMode;
+        *outAction = 1;
+        return;
+    }
+    if (mode == 1) {
+        if (D_00063070.unk50 == 1 && (cmd == 2 || cmd == 4)) {
+            mode = 3;
+        } else if (D_00063070.unk50 == 2 && (cmd == 1 || cmd == 3)) {
+            mode = 3;
+        }
+    }
+    if (cmd == 1 || cmd == 3) {
+        if (cmd == 1 && mode == 4) {
+            *outAction = 4;
+            *outTrack = track;
+            *outPlayMode = 1;
+        } else if (track < maxTrack) {
+            *outAction = 4;
+            *outTrack = track + 1;
+            *outPlayMode = playMode;
+        } else if (mode == 3 || mode == 4) {
+            *outAction = 0;
+            *outPlayMode = 1;
+        } else if (mode == 1) {
+            *outAction = 2;
+            *outPlayMode = 1;
+        } else {
+            *outAction = 1;
+            *outPlayMode = 1;
+        }
+    } else {
+        if (cmd == 2 && mode == 4) {
+            *outAction = 4;
+            *outTrack = track;
+            *outPlayMode = 1;
+        } else if (track >= 2) {
+            *outAction = 4;
+            *outTrack = track - 1;
+            *outPlayMode = playMode;
+        } else if (cmd == 2) {
+            *outAction = 4;
+            *outTrack = 1;
+            *outPlayMode = 1;
+        } else if (mode == 3 || mode == 4) {
+            *outAction = 4;
+            *outTrack = 1;
+            *outPlayMode = 1;
+        } else if (mode == 1) {
+            *outAction = 3;
+            *outPlayMode = 1;
+        } else {
+            *outAction = 5;
+            *outPlayMode = 1;
+        }
+    }
+}
 
 s32 func_00039210(s32 arg0) {
     s32 var_v1;
