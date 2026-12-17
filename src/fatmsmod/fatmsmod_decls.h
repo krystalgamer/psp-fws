@@ -760,7 +760,7 @@ s32 func_00006918(void);
 s32 func_00006960(void);
 s32 func_00006A54(SceSize args, void *argp); /* MS stub thread */
 void func_00006B10(PfDate *d, PfTime *t);
-s32 func_000072F0(PfDirCursor *cur);
+void func_000072F0(PfDirCursor *cur);
 s32 func_000075CC(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
 s32 func_0000764C(void);
 s32 func_000076F4(const u8 *src, u8 *ent);
@@ -872,7 +872,7 @@ s32 func_0000E3C0(struct Unk_func_0000E3C0_0 *arg0, s32 arg1);
 s32 func_0000E3CC(void *arg0, u32 arg1);
 s32 func_0000E3D8(struct Unk_func_0000E3D8_0 *arg0, u32 arg1);
 s32 func_0000E5E8(void);
-s32 func_0000E5F8(s32);
+s32 func_0000E5F8(const char *path);
 void func_0000F58C(u8 hi, u8 lo, u8 *out0, u8 *out1);
 s32 func_0000F7D8(PfFile *fp);
 s32 func_0000F8A4(PfFile *fp);
