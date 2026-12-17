@@ -222,9 +222,11 @@ struct ifnet {
     s16 if_flags;                       /* 0x30 IFF_* */
     u8 unk32[0x38 - 0x32];
     struct if_data if_data;             /* 0x38 */
-    u8 unk58[0x88 - 0x58];
+    u8 unk58[0x80 - 0x58];
+    u64 if_ibytes;                      /* 0x80 if_data.ifi_ibytes */
     u64 if_obytes;                      /* 0x88 if_data.ifi_obytes */
-    u8 unk90[0xB0 - 0x90];
+    u64 if_imcasts;                     /* 0x90 if_data.ifi_imcasts */
+    u8 unk98[0xB0 - 0x98];
     s32 (*if_output)();                 /* 0xB0 */
     void (*if_input)();                 /* 0xB4 */
     void (*if_start)();                 /* 0xB8 */
@@ -901,6 +903,7 @@ M2C_UNK sceNetIfhandle_lib_29ED84C5();
 char *sceNetIndex(const char *s, s32 c);
 s32 sceNetInit(s32 poolSize, s32 calloutPrio, s32 calloutStack, s32 netintrPrio, s32 netintrStack);
 char sceNetLook_ctype_table(s32 c);
+void sceNetMAdj(struct mbuf *m, s32 req_len);
 void sceNetMFreem(struct mbuf *m);
 void *sceNetMallocInternal(u32 size);
 void *sceNetMemchr(const void *s, s32 c, s32 n);
