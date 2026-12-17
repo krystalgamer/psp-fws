@@ -360,14 +360,42 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C7550);
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", sceCccJIStoUCS);
 #endif
 
-#if FW_VERSION < 200
+#if FW_VERSION == 100
+extern "C" {
+extern s32 D_001A7DE8;
+extern u32 D_001A7DF4;
+extern const CccEntry *D_001A7DEC;
+extern const u16 *D_001A7DF0;
+}
+static inline u32 lookup_c75f8(u16 code, u32 fb) {
+    u32 res = func_001212D0(D_001A7DF4, D_001A7DEC, D_001A7DF0, code);
+    if (res != 0) {
+        return res;
+    }
+    return fb;
+}
+
+extern "C" u32 func_000C75F8(u32 code, u32 fb) {
+    u16 c = (u16)code;
+    if (D_001A7DE8 != 0) {
+        return lookup_c75f8(c, fb);
+    }
+    if (D_001A7DDC != 0) {
+        u32 res = ((const u16 *)D_001A7DDC)[c];
+        if (res == 0) {
+            res = fb;
+        }
+        return res;
+    }
+    return 0;
+}
+#elif FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C75F8);
 #endif
 
 #if FW_VERSION == 100
 extern "C" {
 u32 func_000C7550(u32, u32);
-u32 func_000C75F8(u32, u32);
 void func_000C743C(u8 **, u32);
 void func_000C6F80(u8 **, u32);
 void sceCccEncodeUTF16(u16 **, u32);

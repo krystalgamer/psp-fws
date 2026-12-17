@@ -366,14 +366,42 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000ACA9C);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", sceCccJIStoUCS);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" {
+extern s32 D_000E2128;
+extern u32 D_000E2134;
+extern const CccEntry *D_000E212C;
+extern const u16 *D_000E2130;
+}
+static inline u32 lookup_acb44(u16 code, u32 fb) {
+    u32 res = func_00092C4C(D_000E2134, D_000E212C, D_000E2130, code);
+    if (res != 0) {
+        return res;
+    }
+    return fb;
+}
+
+extern "C" u32 func_000ACB44(u32 code, u32 fb) {
+    u16 c = (u16)code;
+    if (D_000E2128 != 0) {
+        return lookup_acb44(c, fb);
+    }
+    if (D_000E211C != 0) {
+        u32 res = ((const u16 *)D_000E211C)[c];
+        if (res == 0) {
+            res = fb;
+        }
+        return res;
+    }
+    return 0;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000ACB44);
 #endif
 
 #if FW_VERSION == 100
 extern "C" {
 u32 func_000ACA9C(u32, u32);
-u32 func_000ACB44(u32, u32);
 void func_000AC988(u8 **, u32);
 void func_000AC4CC(u8 **, u32);
 void sceCccEncodeUTF16(u16 **, u32);
