@@ -1,3 +1,4 @@
+/* cflags[100]: -O2 */
 /* cflags: -O2 -fno-reorder-blocks */
 /* lang: c++ */
 #include "common.h"
@@ -28,9 +29,103 @@ s32 func_0004D018(s32 arg0) {
     return arg0 + 0x4050;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004CFC8", func_0004D020);
+struct Self4D020 {
+    u8 pad0[4];
+    u8 *buf;
+    u8 pad8[0x4040];
+    s32 bufPos;
+    volatile s32 bufLen;
+    u8 pad4050[0xC];
+    volatile s32 fd;
+    volatile s32 fileSize;
+};
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004CFC8", func_0004D1E4);
+extern "C" s64 sceIoLseek(s32 fd, s64 offset, s32 whence);
+
+extern "C" void *func_0004D020(Self4D020 *self, s32 offset, s32 len, s32 whence, s32 *outErr) {
+    if (self->fd < 0) {
+        *outErr = 0x1005;
+        return 0;
+    }
+    if (self->fileSize < 0) {
+        *outErr = -1;
+        return 0;
+    }
+    if (offset < 0 || offset > self->fileSize) {
+        *outErr = 0x1007;
+        return 0;
+    }
+    if (len > 0x4000) {
+        *outErr = 0x10FF;
+        return 0;
+    }
+    s32 pos = offset;
+    if (whence != 0) {
+        if (whence != 1) {
+            *outErr = 0x10FF;
+            return 0;
+        }
+        pos = self->fileSize - offset;
+        offset = pos;
+    }
+    if (self->bufPos >= 0 && pos >= self->bufPos) {
+        s32 end = self->bufPos + self->bufLen;
+        if (pos + len <= end) {
+            u8 *ret = self->buf + (pos - self->bufPos);
+            *outErr = 0x1000;
+            return ret;
+        }
+    }
+    if (self->fileSize >= 0x4000 && pos + 0x4000 > self->fileSize) {
+        pos = self->fileSize - 0x4000;
+    }
+    if (sceIoLseek(self->fd, (s64) pos, 0) < 0) {
+        *outErr = 0x1004;
+        return 0;
+    }
+    s32 n = sceIoRead(self->fd, self->buf, 0x4000);
+    if (n < 0) {
+        *outErr = 0x1003;
+        return 0;
+    }
+    if (n >= len) {
+        *outErr = 0x1000;
+        self->bufLen = n;
+        self->bufPos = pos;
+        return self->buf + (offset - pos);
+    }
+    if (n > 0) {
+        self->bufLen = n;
+        *outErr = 0x1007;
+        self->bufPos = pos;
+        return 0;
+    }
+    *outErr = 0x1007;
+    return 0;
+}
+
+extern "C" s32 func_0004D1E4(Self4D020 *self, s32 offset, s32 size, s32 whence, void *buf, s32 *outErr) {
+    s32 w;
+    if (whence == 0) {
+        w = 0;
+    } else if (whence == 1) {
+        w = 2;
+    } else {
+        *outErr = 0x10FF;
+        return -1;
+    }
+    if (sceIoLseek(self->fd, (u32) offset, w) < 0) {
+        *outErr = 0x1004;
+        return -1;
+    }
+    s32 n = sceIoRead(self->fd, buf, size);
+    if (n < 0) {
+        *outErr = 0x1003;
+        return -1;
+    }
+    *outErr = 0x1000;
+    return n;
+}
 
 extern "C" char D_00060968[];
 extern "C" void func_0004CE58(void *, s32);
