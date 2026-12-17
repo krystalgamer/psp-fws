@@ -1116,7 +1116,47 @@ void func_000E8950(s32 a) {
     func_000E5FE4(a);
 }
 
+#if FW_VERSION == 100
+s32 func_000E8980(s32 a0, u8 *src, s32 len, u8 *prev, u8 *dst) {
+    s32 outLen = len;
+    if (a0 > 0) {
+        u8 c0 = 0;
+        u8 c1 = 0;
+        if (len > 0) {
+            c0 = src[0];
+            if (len >= 2) {
+                c1 = src[1];
+            }
+        }
+        if ((c0 == 0xCA || c0 == 0xCB || c0 == 0xCC || c0 == 0xCD || c0 == 0xCE) && c1 == 0xDE && prev[a0 - 1] == 0xB3) {
+            if (c0 == 0xCC) {
+                func_000EAC10(dst, src, len);
+            } else {
+                switch (c0) {
+                case 0xCA: dst[2] = 0xA7; break;
+                case 0xCB: dst[2] = 0xA8; break;
+                case 0xCD: dst[2] = 0xAA; break;
+                case 0xCE: dst[2] = 0xAB; break;
+                default: return -1;
+                }
+                func_000EAC10(dst + 3, src + 2, len - 2);
+                outLen++;
+            }
+            dst[1] = c1;
+        } else {
+            func_000EAC10(dst, src, len);
+        }
+        dst[0] = prev[a0 - 1];
+        dst[outLen] = 0;
+        return outLen;
+    }
+    func_000EAC10(dst, src, outLen);
+    dst[outLen] = 0;
+    return outLen;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E8980);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E8C38);
 
@@ -1496,9 +1536,121 @@ z:
     return 0;
 }
 
+#if FW_VERSION == 100
+typedef struct Hdr_E9D44 Hdr_E9D44;
+struct Hdr_E9D44 {
+    u16 unk0;
+    u16 count;
+    u8 pad4[0xC];
+};
+typedef struct Cache_E9D44 Cache_E9D44;
+struct Cache_E9D44 {
+    u32 base;
+    u32 avail;
+    u32 lo;
+    u32 hi;
+    u32 data[0x50];
+};
+
+void *func_000E9D44(void *arg0, u32 arg1, u32 arg2) {
+    Hdr_E9D44 hdr;
+    u32 avail;
+    u32 addr;
+    u32 cnt;
+    u32 n;
+    u32 lo = -1;
+    u32 hi = 0;
+    Cache_E9D44 *c = (Cache_E9D44 *) ((u8 *) arg0 + 0x1CBC);
+
+    if (arg1 != c->base) {
+        if (func_000E9960((s32) arg0, arg1, (s32) &hdr) == 0) {
+            return 0;
+        }
+        avail = hdr.count;
+    } else {
+        lo = c->lo;
+        hi = c->hi;
+        avail = c->avail;
+    }
+    if (arg2 < lo || hi < arg2) {
+        if (arg2 >= avail) {
+            return 0;
+        }
+        lo = arg2;
+        cnt = (avail - lo) <= 0x50 ? (avail - lo) : 0x50;
+        addr = (lo << 2) + arg1 + 4;
+        n = cnt << 2;
+        if (func_000E974C((s32) arg0, addr, n, (s32) c->data) != n) {
+            return 0;
+        }
+        hi = lo + cnt - 1;
+    }
+    c->base = arg1;
+    c->lo = lo;
+    c->hi = hi;
+    c->avail = avail;
+    return &c->data[arg2 - c->lo];
+}
+
+typedef struct Entry_E9F3C Entry_E9F3C;
+struct Entry_E9F3C {
+    u32 a;
+    u32 b;
+};
+typedef struct Cache_E9F3C Cache_E9F3C;
+struct Cache_E9F3C {
+    u32 base;
+    u32 avail;
+    u32 lo;
+    u32 hi;
+    Entry_E9F3C data[0x28];
+};
+
+void *func_000E9F3C(void *arg0, u32 arg1, u32 arg2) {
+    u32 *hdr;
+    u32 avail;
+    u32 addr;
+    u32 cnt;
+    u32 n;
+    u32 lo = -1;
+    u32 hi = 0;
+    Cache_E9F3C *c = (Cache_E9F3C *) ((u8 *) arg0 + 0x1E0C);
+
+    if (arg1 != c->base) {
+        hdr = (u32 *) func_000E99AC((s32) arg0, arg1);
+        if (hdr == 0) {
+            return 0;
+        }
+        avail = *hdr;
+    } else {
+        lo = c->lo;
+        hi = c->hi;
+        avail = c->avail;
+    }
+    if (arg2 < lo || hi < arg2) {
+        if (arg2 >= avail) {
+            return 0;
+        }
+        lo = arg2;
+        cnt = (avail - lo) <= 0x28 ? (avail - lo) : 0x28;
+        addr = (lo << 3) + arg1 + 4;
+        n = cnt << 3;
+        if (func_000E974C((s32) arg0, addr, n, (s32) c->data) != n) {
+            return 0;
+        }
+        hi = lo + cnt - 1;
+    }
+    c->base = arg1;
+    c->lo = lo;
+    c->hi = hi;
+    c->avail = avail;
+    return &c->data[arg2 - c->lo];
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E9D44);
 
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E9F3C);
+#endif
 
 typedef struct {
     u32 base;

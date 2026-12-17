@@ -153,7 +153,43 @@ void func_00103404(s32 arg0) {
     func_00100A98(arg0);
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00103434);
+extern "C" s32 func_00103434(s32 a0, u8 *src, s32 len, u8 *prev, u8 *dst) {
+    s32 outLen = len;
+    if (a0 > 0) {
+        u8 c0 = 0;
+        u8 c1 = 0;
+        if (len > 0) {
+            c0 = src[0];
+            if (len >= 2) {
+                c1 = src[1];
+            }
+        }
+        if ((c0 == 0xCA || c0 == 0xCB || c0 == 0xCC || c0 == 0xCD || c0 == 0xCE) && c1 == 0xDE && prev[a0 - 1] == 0xB3) {
+            if (c0 == 0xCC) {
+                func_001056C4(dst, src, len);
+            } else {
+                switch (c0) {
+                case 0xCA: dst[2] = 0xA7; break;
+                case 0xCB: dst[2] = 0xA8; break;
+                case 0xCD: dst[2] = 0xAA; break;
+                case 0xCE: dst[2] = 0xAB; break;
+                default: return -1;
+                }
+                func_001056C4(dst + 3, src + 2, len - 2);
+                outLen++;
+            }
+            dst[1] = c1;
+        } else {
+            func_001056C4(dst, src, len);
+        }
+        dst[0] = prev[a0 - 1];
+        dst[outLen] = 0;
+        return outLen;
+    }
+    func_001056C4(dst, src, outLen);
+    dst[outLen] = 0;
+    return outLen;
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_001036EC);
 
@@ -494,9 +530,111 @@ fail:
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_001047F8);
+struct Hdr47F8 {
+    u16 unk0;
+    u16 count;
+    u8 pad4[0xC];
+};
+struct Cache47F8 {
+    u32 base;
+    u32 avail;
+    u32 lo;
+    u32 hi;
+    u32 data[0x50];
+};
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_001049F0);
+extern "C" void *func_001047F8(void *arg0, u32 arg1, u32 arg2) {
+    Hdr47F8 hdr;
+    u32 avail;
+    u32 addr;
+    u32 cnt;
+    u32 n;
+    u32 lo = -1;
+    u32 hi = 0;
+    Cache47F8 *c = (Cache47F8 *) ((u8 *) arg0 + 0x1CBC);
+
+    if (arg1 != c->base) {
+        if (func_00104414((s32) arg0, arg1, (s32) &hdr) == 0) {
+            return 0;
+        }
+        avail = hdr.count;
+    } else {
+        lo = c->lo;
+        hi = c->hi;
+        avail = c->avail;
+    }
+    if (arg2 < lo || hi < arg2) {
+        if (arg2 >= avail) {
+            return 0;
+        }
+        lo = arg2;
+        cnt = (avail - lo) <= 0x50 ? (avail - lo) : 0x50;
+        addr = (lo << 2) + arg1 + 4;
+        n = cnt << 2;
+        if (func_00104200((s32) arg0, addr, n, (s32) c->data) != n) {
+            return 0;
+        }
+        hi = lo + cnt - 1;
+    }
+    c->base = arg1;
+    c->lo = lo;
+    c->hi = hi;
+    c->avail = avail;
+    return &c->data[arg2 - c->lo];
+}
+
+struct Entry49F0 {
+    u32 a;
+    u32 b;
+};
+struct Cache49F0 {
+    u32 base;
+    u32 avail;
+    u32 lo;
+    u32 hi;
+    Entry49F0 data[0x28];
+};
+
+extern "C" void *func_001049F0(void *arg0, u32 arg1, u32 arg2) {
+    u32 *hdr;
+    u32 avail;
+    u32 addr;
+    u32 cnt;
+    u32 n;
+    u32 lo = -1;
+    u32 hi = 0;
+    Cache49F0 *c = (Cache49F0 *) ((u8 *) arg0 + 0x1E0C);
+
+    if (arg1 != c->base) {
+        hdr = (u32 *) func_00104460((s32) arg0, arg1);
+        if (hdr == 0) {
+            return 0;
+        }
+        avail = *hdr;
+    } else {
+        lo = c->lo;
+        hi = c->hi;
+        avail = c->avail;
+    }
+    if (arg2 < lo || hi < arg2) {
+        if (arg2 >= avail) {
+            return 0;
+        }
+        lo = arg2;
+        cnt = (avail - lo) <= 0x28 ? (avail - lo) : 0x28;
+        addr = (lo << 3) + arg1 + 4;
+        n = cnt << 3;
+        if (func_00104200((s32) arg0, addr, n, (s32) c->data) != n) {
+            return 0;
+        }
+        hi = lo + cnt - 1;
+    }
+    c->base = arg1;
+    c->lo = lo;
+    c->hi = hi;
+    c->avail = avail;
+    return &c->data[arg2 - c->lo];
+}
 
 s32 func_00104BEC(void *arg0, u32 arg1, u32 arg2) {
     u32 avail;
