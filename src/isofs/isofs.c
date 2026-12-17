@@ -1874,7 +1874,71 @@ INCLUDE_ASM("nonmatchings/isofs", func_00002FC0);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+IsoDirectory *isofsReadIsoDir(IsofsUnit *unit, char *path, char *name, s32 flag, s32 *outRet) {
+    char dirpath[0x100];
+    char *p = path;
+    char *q;
+    s32 depth = 1;
+    u32 tailLen = 0;
+    u32 dirLen;
+    u32 lbn;
+    u32 dirSize;
+    u32 off = 0;
+    s32 ret;
+    IsoDirectory *dir;
+
+    *outRet = 0;
+    if (unit == NULL || path == NULL || name == NULL) {
+        *outRet = 0x80010016;
+        return NULL;
+    }
+    while ((q = strchr(p, '/')) != NULL) {
+        p = q + 1;
+        depth++;
+        tailLen = strlen(p);
+    }
+    dirLen = strlen(path) - tailLen;
+    memset(dirpath, 0, sizeof(dirpath));
+    memcpy(dirpath, path, dirLen);
+    dirpath[dirLen] = '\0';
+    if (strcmp(dirpath, "/") == 0) {
+        lbn = unit->rootDirLbn;
+    } else {
+        IsofsPath *pt = sceIsofsLookupDir(unit, dirpath, depth - 1, strlen(dirpath), flag, outRet);
+        if (*outRet != 0) {
+            if (*outRet != 0x20) {
+                return NULL;
+            }
+            pt = unit->paths;
+        }
+        lbn = pt->lbn;
+    }
+    ret = func_00003A24(unit, lbn, D_00008AC0);
+    if (ret != 0) {
+        *outRet = ret;
+        return NULL;
+    }
+    dirSize = D_00008AC0[0xA] | (D_00008AC0[0xB] << 8) | (D_00008AC0[0xC] << 16) | (D_00008AC0[0xD] << 24);
+    do {
+        dir = sceIsofsLookupFile(path, D_00008AC0, 2, outRet);
+        lbn += 2;
+        off += 0x1000;
+        if (dir != NULL) {
+            break;
+        }
+        ret = func_00003A24(unit, lbn, D_00008AC0);
+        if (ret != 0) {
+            *outRet = ret;
+            return NULL;
+        }
+    } while (off < dirSize);
+    *outRet = 0;
+    return dir;
+}
+#else
 INCLUDE_ASM("nonmatchings/isofs", isofsReadIsoDir);
+#endif
 
 INCLUDE_ASM("nonmatchings/isofs", sceIsofsCheckVFile);
 

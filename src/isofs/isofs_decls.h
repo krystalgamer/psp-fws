@@ -467,6 +467,8 @@ s32 sceIsofsGetPathTable(IsofsUnit *unit, u32 *req);
 s32 sceIsofsLbInit(IsofsUnit *unit, s32 count, s32 filesCount);
 void sceIsofsLbTerm(IsofsUnit *unit);
 IsofsPath *sceIsofsLookupDir(IsofsUnit *unit, char *path, s32 level, SceSize len, s32 flag, s32 *outRet);
+IsoDirectory *sceIsofsLookupFile(char *path, void *buf, s32 numSectors, s32 *outRet);
+extern u8 D_00008AC0[];
 s32 sceIsofsReadFile(const char *blockDev, IsofsFile *file, void *buf, SceSize size, u32 *args);
 void sceIsofsSbTerm(IsofsFd *fd);
 void *sceKernelAllocHeapMemory(SceUID heapId, SceSize size);
