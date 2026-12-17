@@ -150,7 +150,8 @@ typedef struct {
     s32 unk28;
     u8 pad2C[4];
     s32 unk30;
-    u8 pad34[8];
+    u8 pad34[4];
+    s32 unk38;
     s32 unk3C;
     s32 unk40;
     u8 pad44[4];
@@ -165,9 +166,22 @@ typedef struct {
 #if FW_VERSION >= 201
     u8 pad5C[0x700 - 0x6C];
 #else
-    u8 pad5C[0x264 - 0x5C];
+    u8 pad5C[0x260 - 0x5C];
+    s8 index; /* 0x260 */
+    u8 pad261[3];
 #endif
 } PfFile;
+
+typedef struct {
+    s8 drive; /* 0x0 */
+    u8 pad1[0x10F];
+    s32 unk110; /* 0x110 */
+    u8 pad114[0x11A];
+    s8 index; /* 0x22E */
+    char path[0x105]; /* 0x22F */
+    s32 unk334; /* 0x334 */
+    s32 unk338; /* 0x338 */
+} PfFindRec;
 
 /* Volume geometry from the boot sector (D_0002790C is the current one; 0x28 bytes). */
 typedef struct {
@@ -903,7 +917,7 @@ void func_000137DC(void *arg0);
 s32 func_00013A44(s32, s32);
 void func_00013B38(s32 arg0, s32 arg1);
 void func_00013E3C(void);
-s32 func_00014220(u8 attr);
+s32 func_00014220(s32 attr);
 void *func_0001443C(SceUID heapid, SceSize size);
 char *func_0001444C(char *d, const char *s);
 SceUID func_00014458(const char *file, s32 flags, SceMode mode);

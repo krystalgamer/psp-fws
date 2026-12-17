@@ -4706,10 +4706,127 @@ INCLUDE_RODATA("nonmatchings/fatmsmod_prfile", D_0001AEEC);
 INCLUDE_RODATA("nonmatchings/fatmsmod_prfile", D_0001AFEC);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+s32 func_00013EE0(PfFindRec *st, u32 cmd, s32 attr) {
+    func_0000A128();
+    if (st->drive != (s8)D_000193F8) {
+        D_00019E08 = 0xD;
+        return -1;
+    }
+    D_00027934.index = st->index;
+    D_00027934.unk38 = st->unk334;
+    D_00027934.unk44 = st->unk110;
+    func_00007AB4(D_00027934.path, st->path, 0x103);
+    D_00027934.path[0x103] = '\0';
+    D_00027934.unk34 = st->unk338;
+    if (!(D_00027CC8[st->drive - 'A']->vol->flags & 1)) {
+        D_00019E08 = 0xD;
+        return -1;
+    }
+    D_00019E0C = st->drive;
+    if (cmd == 1 || cmd == 3 || cmd == 2) {
+        if (D_00027CC8[st->drive - 'A']->vol->flags & 0x800) {
+            D_00019E08 = 0xD;
+            return -1;
+        }
+        if (cmd != 3) {
+            PfFile *f = D_0001BEFC;
+            s32 i;
+            for (i = 0; i < 10; i++, f++) {
+                if ((s8)f->unk54 == 0) {
+                    continue;
+                }
+                if (f->drive == st->drive &&
+                    f->unk38 == st->unk334 &&
+                    f->index == st->index) {
+                    D_00019E08 = 0xD;
+                    return -1;
+                }
+            }
+        }
+    }
+    switch (cmd) {
+    case 0:
+        break;
+    case 1:
+        if (D_00027934.de.attr & 0x19) {
+            D_00019E08 = 0xD;
+            return -1;
+        }
+        D_00027934.de.name[0] = (s8)0xE5;
+        if (func_00007814(&D_00027934) == -1) {
+            return -1;
+        }
+        if (func_0000A460(D_00027934.index, D_00027934.unk38, D_00027934.unk34, 0, 0) == -1) {
+            return -1;
+        }
+        if (D_00027DD0[D_00019E0C - 'A'] == 1) {
+            if (func_00009DC0() == -1) {
+                D_00019E08 = D_00019E04;
+                return -1;
+            }
+        }
+        if (D_00027934.unk2C != 0) {
+            if (func_00009B3C(D_00027934.unk2C) == -1) {
+                D_00019E08 = D_00019E04;
+                return -1;
+            }
+            if (D_00027DD0[D_00019E0C - 'A'] == 1) {
+                if (func_00009BF0() == -1) {
+                    D_00019E08 = D_00019E04;
+                    return -1;
+                }
+            }
+        }
+        break;
+    case 2:
+        if (attr & ~0x27) {
+            D_00019E08 = 0x16;
+            return -1;
+        }
+        if (D_00027934.de.attr & 0x18) {
+            D_00019E08 = 0xD;
+            return -1;
+        }
+    do_chmod:
+        if (func_00014220(attr) == -1) {
+            return -1;
+        }
+        break;
+    case 3:
+        if (attr & ~0x33) {
+            D_00019E08 = 0x16;
+            return -1;
+        }
+        if ((D_00027934.de.attr & 0x18) == 0x10) {
+            attr |= 0x10;
+            goto do_chmod;
+        }
+        D_00019E08 = 0xD;
+        return -1;
+    case 4:
+        if (func_00009DC0() == -1) {
+            D_00019E08 = D_00019E04;
+            return -1;
+        }
+        if (func_00009BF0() == -1) {
+            D_00019E08 = D_00019E04;
+            return -1;
+        }
+        break;
+    default:
+        D_00019E08 = 0x16;
+        return -1;
+    }
+    return 0;
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00013EE0);
+#endif
 
-s32 func_00014220(u8 attr) {
+#if FW_VERSION < 271
+
+s32 func_00014220(s32 attr) {
     D_00027934.de.attr = attr;
     if (func_00007814(&D_00027934) == -1)
         return -1;
