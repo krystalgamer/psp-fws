@@ -670,9 +670,72 @@ s32 func_00007814(PfDirCursor *cur) {
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00007814);
 #endif
 
-#if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000078D8);
+#if FW_VERSION == 100
+s32 func_000078D8(PfDirCursor *cur, s32 nEntries) {
+    u8 lfnEnt[0x20];
+    s32 dummy20;
+    s32 flag24;
+    u8 csum;
+    s32 i;
+    s32 off;
+    u32 sec;
+    u8 *p;
+    u8 *lfnSrc;
+    s8 seq;
 
+    if (func_00007814(cur) == -1) {
+        return -1;
+    }
+    off = cur->index << 5;
+    sec = cur->unk38;
+    p = (u8 *)cur;
+    csum = *p;
+    for (i = 9; i >= 0; i--) {
+        u8 c = *++p;
+        csum = (((csum & 1) << 7) | (csum >> 1)) + c;
+    }
+    lfnSrc = D_00027CCC;
+    nEntries--;
+    flag24 = 0;
+    seq = 1;
+    while (nEntries > 0) {
+        lfnSrc += func_000076F4(lfnSrc, lfnEnt);
+        if (off == 0) {
+            off = D_0002790C.bytesPerSector;
+            if (flag24 == 0) {
+                u32 nextSec;
+                flag24 = 1;
+                nextSec = func_0000A82C(cur->unk34, sec);
+                if (nextSec == 0) {
+                    return -1;
+                }
+                sec = nextSec;
+            } else {
+                sec = cur->unk34;
+            }
+        }
+        off -= 0x20;
+        lfnEnt[0] = seq++;
+        if (nEntries == 1) {
+            lfnEnt[0] |= 0x40;
+        }
+        lfnEnt[0xB] = 0xF;
+        lfnEnt[0xD] = csum;
+        if (func_00007C30(1, off, 0x20, lfnEnt, sec, &dummy20) == -1) {
+            D_00019E08 = D_00019E04;
+            func_0000793C(&D_0001BCE8, 0, 0x214);
+            return -1;
+        }
+        nEntries--;
+    }
+    func_0000BC84();
+    return 0;
+}
+#elif FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000078D8);
+#endif
+
+#if FW_VERSION < 271
 s32 func_00007A88(u32 cl, u32 sec, u32 *out) {
     u32 c;
     s32 s;
