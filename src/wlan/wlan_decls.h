@@ -812,6 +812,7 @@ extern s32 D_000192AC;
 extern s32 D_000192B0;
 extern s32 D_000192B4;
 extern s32 D_000194E4;
+extern u32 D_0002A034;
 extern SceWlanWakeUp D_0002A038;
 extern SceWlanMsg D_0002A060;
 extern SceWlanMsg D_0002A07C;

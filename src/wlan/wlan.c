@@ -874,7 +874,100 @@ INCLUDE_ASM("nonmatchings/wlan", func_00001EC8);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_00003708(u32 *arg);
+
+static inline void sendResumeMsg1F9C(u32 val) {
+    SceWlanSoftc *sc = D_000191B0;
+    s32 intr = sceKernelCpuSuspendIntr();
+    SceWlanMsg *msg = &D_0002A098;
+
+    msg->cmd = 0x8000000F;
+    if ((msg->state & 1) == 0) {
+        msg->state = 3;
+        msg->arg = val;
+        sceKernelSendMbx(sc->mbx, msg);
+    }
+    sceKernelCpuResumeIntr(intr);
+}
+
+s32 func_00001F9C(s32 ev_id, char *ev_name, void *param, s32 *result) {
+    SceWlanSoftc *sc = D_000191B0;
+    s32 ret = 0;
+
+    switch (ev_id) {
+    case 0x100:
+        if (sc->flags & 0x4000) {
+            *(*(u32 **)((u8 *)param + 0x10)) |= 0x10;
+        } else {
+            *(*(u32 **)((u8 *)param + 0x10)) &= ~0x10;
+        }
+        D_0002A034 = (sceSysconIsLowBattery() != 0);
+        ret = 0;
+        break;
+    case 0x400:
+        if (sc->ifh != NULL) {
+            sceNetFlagIfEvent(&sc->ifh, 7, 0);
+        }
+        if (sc->flags & 9) {
+            sceKernelSetAlarm(1000000, func_00003708, &D_0002A034);
+        } else {
+            SceWlanSoftc *sc2 = D_000191B0;
+            u32 v = D_0002A034;
+            s32 intr;
+            SceWlanMsg *msg;
+
+            sc2->flags |= 0x2000;
+            intr = sceKernelCpuSuspendIntr();
+            msg = &D_0002A098;
+            msg->cmd = 0x8000000E;
+            if ((msg->state & 1) == 0) {
+                msg->state = 3;
+                msg->arg = v;
+                sceKernelSendMbx(sc2->mbx, msg);
+            }
+            sceKernelCpuResumeIntr(intr);
+        }
+        break;
+    case 0x402: {
+        s32 r = (sc->flags & 0x1000) ? 0 : (s32)0x80000021;
+        ret = r;
+        break;
+    }
+    case 0x4000:
+        break;
+    case 0x10000:
+        ret = 0;
+        break;
+    case 0x100000: {
+        u32 *p = *(u32 **)((u8 *)param + 0x4);
+        func_00008394();
+        func_00008424(sc->mac);
+        if (p[1] & 2) {
+            if (sc->ifh != NULL) {
+                sceNetFlagIfEvent(&sc->ifh, 9, 0);
+            }
+            sendResumeMsg1F9C(1);
+        } else {
+            if (sc->ifh != NULL) {
+                sceNetFlagIfEvent(&sc->ifh, 8, 0);
+            }
+            sendResumeMsg1F9C(0);
+        }
+        ret = 0;
+        break;
+    }
+    case 0x100002: {
+        s32 r = (sc->flags & 0x1000) ? (s32)0x80000021 : 0;
+        ret = r;
+        break;
+    }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan", func_00001F9C);
+#endif
 
 void func_0000227C(void *arg0) {
     sceKernelWaitSema(M2C_FIELD(arg0, u32 *, 0x264), 1, NULL);
