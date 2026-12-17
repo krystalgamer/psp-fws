@@ -127,7 +127,53 @@ check_codec:
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002711C", func_000273D4);
+extern "C" {
+s32 sce_paf_private_sprintf(char *, const char *, ...);
+s32 func_000249E4(const char *, const char *);
+}
+
+extern "C" s32 func_000273D4(const char *path, const u8 *hdr, u32 size) {
+    char buf[0x10];
+    u8 outBytes[0x10];
+    s32 outCodec;
+    const u8 *p328 = hdr + 0x328;
+    s32 ret = 0x96B2;
+    s32 isAtrac = func_00024710();
+    u32 f14 = ((u32) hdr[0x14] << 8) | hdr[0x15];
+    s32 f16 = ((u32) hdr[0x16] << 8) | hdr[0x17];
+    s32 trackNo = ((u32) hdr[0x34E] << 8) | hdr[0x34F];
+    if (size >= 0x8000) {
+        if (f14 <= 0x3C68) {
+            if (f16 >= 1 && f16 <= 0x285) {
+                if (trackNo != 0) {
+                    if ((isAtrac != 0) ? (trackNo <= 0x7D00) : (trackNo <= 0x190)) {
+                        const char *fname = path + sce_paf_private_strlen((s32) path) - sce_paf_private_strlen((s32) "A3D00000.MSA");
+                        sce_paf_private_sprintf(buf, "A3D%05X.MSA", trackNo);
+                        if (func_000249E4(buf, fname) == 0) {
+                            s32 r = func_0002716C((s32) hdr, (s32) &outCodec, (s32) outBytes);
+                            if (r == 0) {
+                                u32 allZero = 1;
+                                if (isAtrac != 0) {
+                                    for (s32 i = 0; i < 8 && allZero != 0; i++) {
+                                        if (p328[i] != 0) {
+                                            allZero = 0;
+                                        }
+                                    }
+                                }
+                                if (allZero != 0) {
+                                    ret = 0;
+                                }
+                            } else {
+                                ret = r;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return ret;
+}
 
 #if FW_VERSION == 100
 struct G616C4 {
