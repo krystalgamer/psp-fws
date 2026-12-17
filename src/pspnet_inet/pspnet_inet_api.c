@@ -881,7 +881,112 @@ s32 sockargs(struct mbuf **mp, const void *buf, u32 buflen, s32 type) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 sceNetInetSelect(s32 nd, void *in, void *ou, void *ex, struct timeval *tv) {
+    u32 ibits[6 * 8];
+    u8 *bits;
+    s32 retval;
+    void *td;
+    s32 error;
+    s32 ni;
+    u32 timo;
+    u32 rem;
+    u64 start = 0;
+    s32 s;
+
+    td = _sce_pspnet_thread_enter();
+    if (td == NULL) {
+        return -1;
+    }
+    if (nd < 0) {
+        error = 22;
+        goto done2;
+    }
+    if (nd > 256) {
+        nd = 256;
+    }
+    ni = ((nd + 31) / 32) * 4;
+    bits = (u8 *)ibits;
+
+    if (in != NULL) {
+        bcopy(in, bits, ni);
+    } else {
+        memset(bits, 0, ni);
+    }
+    if (ou != NULL) {
+        bcopy(ou, bits + ni, ni);
+    } else {
+        memset(bits + ni, 0, ni);
+    }
+    if (ex != NULL) {
+        bcopy(ex, bits + ni * 2, ni);
+    } else {
+        memset(bits + ni * 2, 0, ni);
+    }
+
+    if (tv != NULL) {
+        if ((u32)tv->tv_sec >= 0x10C6 || (u32)tv->tv_usec >= 1000000) {
+            error = 22;
+            goto done2;
+        }
+        timo = tv->tv_sec * 1000000 + tv->tv_usec;
+    } else {
+        timo = 0;
+    }
+
+    rem = timo;
+retry:
+    func_000076C4((s32)td, (s32)bits, nd);
+    s = _sce_pspnet_spllock();
+    error = func_00007914(td, (u32 *)bits, (u32 *)(bits + ni * 3), nd, &retval);
+    if (error || retval) {
+        _sce_pspnet_splunlock(s);
+        goto done;
+    }
+    if (tv != NULL) {
+        u64 now;
+        if (start == 0) {
+            start = sceNetGetSystemClockUsec();
+        }
+        now = sceNetGetSystemClockUsec();
+        if (now - start >= (u64)timo) {
+            _sce_pspnet_splunlock(s);
+            goto done;
+        }
+        rem = timo - (u32)(now - start);
+    }
+    error = _sce_pspnet_tsleep_usec(_sce_pspnet_get_selwait_addr(), rem);
+    _sce_pspnet_splunlock(s);
+    if (error != 0) {
+        goto done;
+    }
+    func_000076E0((s32)td, (s32)bits, nd);
+    goto retry;
+done:
+    func_000076E0((s32)td, (s32)bits, nd);
+    if (error == 11) {
+        error = 0;
+    }
+    if (error == 0) {
+        if (in != NULL) {
+            bcopy(bits + ni * 3, in, ni);
+        }
+        if (ou != NULL) {
+            bcopy(bits + ni * 4, ou, ni);
+        }
+        if (ex != NULL) {
+            bcopy(bits + ni * 5, ex, ni);
+        }
+    }
+done2:
+    if (_sce_pspnet_thread_leave(td, error) < 0) {
+        return -1;
+    }
+    return retval;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSelect);
+#endif
 
 #if FW_VERSION == 100
 static inline s32 ffs_sel(s32 mask) {
