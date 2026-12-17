@@ -9758,7 +9758,7 @@ void func_000F63B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_000F6420(s32 arg0, s32 arg1, s32 arg2);
 s16 func_000F6464(s32 arg0);
 s32 func_000F64A0(u8 *arg0, u8 *arg1, s16 arg2, s16 arg3);
-s16 func_000F6580(s32, s16, M2C_UNK *, s32);
+s32 func_000F6580(u8 *, s16, void *, void *);
 void func_000F65AC(void *arg0);
 s32 func_000F66A0(s32 arg0);
 void func_000F70A4(s32 arg0, s32 arg1);
