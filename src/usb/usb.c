@@ -1552,7 +1552,53 @@ s32 func_00003734(SceUsbdDeviceRequest *req) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 func_000037C4(UsbbdEndpointDesc *desc) {
+    u32 ep = desc->bEndpointAddress & 0xF;
+    UsbbdEpRec *rec = &g_usbbd.eps[ep];
+
+    func_000026E8(ep);
+    rec->type = desc->bmAttributes & 3;
+    rec->address = desc->bEndpointAddress & 0x80;
+    rec->maxPacketSize = desc->wMaxPacketSize;
+    rec->tail = NULL;
+    rec->head = NULL;
+    if (g_usbbdHw.unk168[ep].unk10 != NULL) {
+        *g_usbbdHw.unk168[ep].unk10 = g_usbbdHw.unk168[ep].unk0;
+    }
+
+    if (rec->address == 0x80) {
+        if (rec->type == 1) {
+            g_usbbdHw.eps[ep].maxPacketSize = rec->maxPacketSize * 2;
+        } else {
+            g_usbbdHw.eps[ep].maxPacketSize = rec->maxPacketSize;
+        }
+    } else {
+        g_usbbdHw.eps[ep].maxPacketSize = rec->maxPacketSize;
+    }
+
+    if (rec->address == 0x80) {
+        if (rec->type == 1) {
+            g_usbbdHw.eps[ep].unk1C = 1 << (desc->bInterval - 1);
+        }
+        ((volatile u32 *)0xBD800000)[ep * 8] = (rec->type << 4) | 0x102;
+        g_usbbdHw.eps[ep].flags |= 8;
+        ((volatile u32 *)0xBD800008)[ep * 8] = g_usbbdHw.eps[ep].maxPacketSize >> 2;
+        ((volatile u32 *)0xBD80000C)[ep * 8] = rec->maxPacketSize;
+        ((volatile u32 *)0xBD800004)[ep * 8] = ((volatile u32 *)0xBD800004)[ep * 8];
+    } else {
+        ((volatile u32 *)0xBD800200)[ep * 8] = (rec->type << 4) | 0x80;
+        g_usbbdHw.eps[ep].flags &= ~8;
+        ((volatile u32 *)0xBD80020C)[ep * 8] = rec->maxPacketSize;
+        ((volatile u32 *)0xBD800204)[ep * 8] = ((volatile u32 *)0xBD800204)[ep * 8];
+        __builtin_allegrex_sync();
+        *(volatile u32 *)0xBD800418 &= ~(1 << (ep + 16));
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/usb", func_000037C4);
+#endif
 
 #if FW_VERSION == 100
 typedef struct {
