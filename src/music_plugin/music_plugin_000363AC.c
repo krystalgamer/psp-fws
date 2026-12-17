@@ -201,7 +201,50 @@ s32 func_0003696C(u32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003696C);
 #endif
 
+#if FW_VERSION == 100
+struct DispatchEnt369C0 {
+    u16 cmd;
+    u16 pad2;
+    s32 (*fn)(MusicCmd *, s32 *, s32 *, MusicRpcRes *);
+    u8 nextState[4];
+};
+extern "C" {
+extern s32 D_00062D74;
+extern DispatchEnt369C0 *D_00061B68[];
+}
+extern "C" s32 func_000369C0(s32 cmd, MusicCmd *arg1, MusicRpcRes *out) {
+    s32 state = D_00062D74;
+    s32 err = 0x500E;
+    s32 tmp0;
+    s32 idx;
+    *(s32 *) out = 0x500E;
+    tmp0 = 0;
+    if (state != 0) {
+        DispatchEnt369C0 *tbl = D_00061B68[state - 1];
+        s32 handled = 0;
+        for (s32 i = 0; tbl[i].cmd != 0; i++) {
+            if (tbl[i].cmd == cmd) {
+                err = tbl[i].fn(arg1, &tmp0, &idx, out);
+                if (err == 0) {
+                    state = tbl[i].nextState[idx];
+                }
+                handled = 1;
+                break;
+            }
+        }
+        if (handled == 0) {
+            func_00038F5C((s32) out, 0x500D);
+        }
+        D_00062D74 = state;
+    } else {
+        err = 0x5002;
+    }
+    *(s32 *) out = func_0003696C(D_00062D74, D_00063070.unk18);
+    return err;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_000369C0);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 (*D_00061C30)(s32, s32 *);

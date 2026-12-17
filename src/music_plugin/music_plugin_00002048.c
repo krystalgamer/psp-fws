@@ -1371,7 +1371,56 @@ void func_0000B3C0(void) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000B3CC);
 
+#if FW_VERSION == 100
+#define WIDGET_CAST_B608(T, expr) \
+    ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(T::WidgetType()) ? (T *)(expr) : (T *)0)
+
+struct FwB608 {
+    u8 pad0[0x8C];
+    bool unk8C;
+};
+extern "C" {
+extern bool D_00061E2F;
+extern bool D_00061E32;
+extern s32 D_000613D0;
+extern s32 D_000613D8;
+extern s32 D_00061E0C;
+extern s32 D_00061E20;
+extern s32 D_00061E24;
+extern s32 D_00061E28;
+void func_0000370C(paf::PhXmList *);
+void func_0000F394(void);
+}
+
+extern "C" void func_0000B608(void) {
+    if (((u8 *) D_00061E1C)[0x14] != 0) {
+        func_0000166C((void *) D_00061E1C);
+    }
+    ((FwB608 *) paf::Framework::Instance())->unk8C = D_00061E32;
+    ((paf::PhWidget *) D_00061E48)->KillTimerCB(0x3000000);
+    ((paf::PhWidget *) D_00061E48)->KillTimerCB(1);
+    ((paf::PhWidget *) D_00061E48)->SetTimeout(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000099AC, 0);
+    func_000030DC((s32) &D_0005C15C);
+    func_000030DC((s32) &D_0005C2C8);
+    if (D_00061E2F) {
+        ((paf::View *) D_00061E00)->PlaySound((const char *) &D_0005BD48);
+        func_0000F394();
+    } else {
+        ((void (**)(s32, s32, float)) D_00061E08)[8](2, 1, 99.9f);
+        ((void (**)(s32, s32, float)) D_00061E08)[8](2, 0, 99.9f);
+        for (s32 i = 0; i <= D_000613D0; i++) {
+            func_0000370C(WIDGET_CAST_B608(paf::PhXmList, ((paf::PhWidget *) D_00061E44)->GetChild(i + 1)));
+        }
+    }
+    D_000613D8 = 5;
+    D_00061E0C = 0;
+    D_00061E20 = 0;
+    D_00061E24 = 0;
+    D_00061E28 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000B608);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000B7E8);
 
