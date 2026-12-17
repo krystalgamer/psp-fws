@@ -8895,7 +8895,7 @@ extern u8 D_00136C63;
 #endif
 extern u8 D_00135E2E[];
 void func_000D7DE8(void);
-void func_000D68A8(s32, s32);
+void func_000D68A8(s16, s16);
 s32 func_000DA8CC(s32, s32);
 s32 func_000DA96C(s32);
 s32 func_000DA9D8(s32);
