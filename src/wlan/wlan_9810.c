@@ -233,7 +233,70 @@ INCLUDE_ASM("nonmatchings/wlan_9810", func_0000D2F4);
 
 INCLUDE_ASM("nonmatchings/wlan_9810", func_0000B174);
 
-INCLUDE_ASM("nonmatchings/wlan_9810", func_0000D924);
+typedef struct {
+    u32 v[4];
+} WlanWepLenTbl;
+
+extern const u16 D_0001359C[5];
+extern const WlanWepLenTbl D_0001901C;
+
+typedef struct __attribute__((packed)) {
+    u16 cmd;
+    u16 len;
+    u16 seq;
+    u16 res;
+    u16 mode;
+    u16 keyIdx;
+    u8 keyType[4];
+    u8 keys[4][16];
+} WlanCmdHdr13;
+
+typedef struct {
+    s32 mode;
+    u16 keyIdx;
+    u16 pad6;
+    struct {
+        s32 type;
+        u8 key[16];
+    } entries[4];
+} WlanWepParam;
+
+s32 func_0000D924(SceWlanMac *dev, WlanWepParam *param) {
+    SceWlanMlmeBuf *ctx = dev->sync->buf;
+    WlanCmdHdr13 *hdr = (WlanCmdHdr13 *)ctx->frame;
+    u16 map[5];
+    WlanWepLenTbl lens;
+
+    lens = D_0001901C;
+    __builtin_memcpy(map, D_0001359C, sizeof(map));
+    sceKernelWaitSema(ctx->sema, 1, NULL);
+    memset(hdr, 0, 0x50);
+    hdr->cmd = 0x13;
+    hdr->len = 0x50;
+    hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
+    hdr->mode = (param->mode == 1) ? 2 : 4;
+    hdr->keyIdx = param->keyIdx;
+
+    hdr->keyType[0] = (param->entries[0].type < 4) ? map[param->entries[0].type] : 0;
+    if (hdr->keyType[0] != 0) {
+        memcpy(hdr->keys[0], param->entries[0].key, lens.v[hdr->keyType[0]]);
+    }
+    hdr->keyType[1] = (param->entries[1].type < 4) ? map[param->entries[1].type] : 0;
+    if (hdr->keyType[1] != 0) {
+        memcpy(hdr->keys[1], param->entries[1].key, lens.v[hdr->keyType[1]]);
+    }
+    hdr->keyType[2] = (param->entries[2].type < 4) ? map[param->entries[2].type] : 0;
+    if (hdr->keyType[2] != 0) {
+        memcpy(hdr->keys[2], param->entries[2].key, lens.v[hdr->keyType[2]]);
+    }
+    hdr->keyType[3] = (param->entries[3].type < 4) ? map[param->entries[3].type] : 0;
+    if (hdr->keyType[3] != 0) {
+        memcpy(hdr->keys[3], param->entries[3].key, lens.v[hdr->keyType[3]]);
+    }
+    func_0000B194((u8 *)hdr, 0x50);
+    func_0000C488(dev, (s32)hdr, 0x50);
+    return 0;
+}
 
 s32 func_0000E088(SceWlanMac *m, u8 *f) {
     SceWlanMlmeMsg *msg = func_0000840C(m->sc, sizeof(SceWlanMlmeMsg));
