@@ -638,7 +638,7 @@ typedef struct SceThreadmanInfo {
 #if FW_VERSION < 150
     void *vfpuContext; /* 0x41C: context loaded in the VFPU */
     s32 vfpuKernelMode; /* 0x420 */
-    u8 unk424[0x428 - 0x424];
+    u32 (*getSystemTimeLow)(void); /* 0x424 */
     SceKernelSysClock lastSwitchTime; /* 0x428: when the current thread started running */
     u32 unk430; /* 0x430: system time low word at last update */
     u32 unk434; /* 0x434: system time high word */
@@ -678,9 +678,10 @@ typedef struct SceThreadmanInfo {
     s32 threadSwitchCount; /* 0x63C */
     u8 unk640[0x644 - 0x640];
     s32 vfpuSwitchCount; /* 0x644 */
-    u8 unk648[0x64C - 0x648];
+    u32 unk648; /* 0x648: 100us in sysclock ticks */
     u32 timerMargin; /* 0x64C: minimum timer distance */
-    u8 unk650[8];
+    u32 unk650; /* 0x650 */
+    u32 unk654; /* 0x654 */
     u32 unk658; /* 0x658: exit-thread syscall number */
     u32 unk65C; /* 0x65C: callback-return syscall number */
     union {
@@ -697,7 +698,7 @@ typedef struct SceThreadmanInfo {
         SceKernelMppInfo msgPipe;
         u8 buf[0x84];
     } tmpInfo; /* 0x660: refer-status scratch buffer */
-    u8 unk6E4[0x6E8 - 0x6E4];
+    s32 unk6E4; /* 0x6E4 */
     s32 unk6E8; /* 0x6E8: system timer interrupt number */
     s32 profilerMode; /* 0x6EC: 1 per-thread, 2 global (sceKernelRefer*Profiler) */
     u8 unk6F0[THREADMAN_LOG_OFF - 0x6F0];
@@ -997,9 +998,17 @@ void func_0000A818(SceFpl *fpl, s32 block);
 s32 func_0000A8A8(void *arg0);
 s32 func_0000A8D0(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcId, void *ap);
 s32 func_0000A968(void);
+void func_0000A9F4(void);
+s32 func_0000AA0C(void);
 s32 func_0000AA80(void);
 s32 func_0000AB0C(void);
 s32 func_0000ABD8(struct Unk_func_0000ABD8_0 *arg0);
+void func_0000AF9C(void);
+s32 sceKernelRegisterIntrHandler(s32 intno, s32 no, void *handler, void *arg, void *opt);
+s32 sceKernelSetIntrLevel(s32 intno, s32 level);
+s32 sceKernelSetPrimarySyscallHandler(s32 num, void *handler);
+s32 sceKernelRegisterSuspendHandler(s32 regno, void *handler, void *common);
+s32 sceKernelRegisterResumeHandler(s32 regno, void *handler, void *common);
 void func_0000860C(SceMsgPipe *mpp, u8 *src, u32 len);
 void func_0000B258(SceTimer *timer);
 u64 func_0000B490(void);

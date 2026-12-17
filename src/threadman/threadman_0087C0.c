@@ -790,7 +790,77 @@ s32 func_0000AA80(void) {
 
 INCLUDE_RODATA("nonmatchings/threadman_0087C0", D_00014F2C);
 
+#if FW_VERSION == 100
+static inline void tmInitQueue(SceThreadQueue *q) {
+    q->next = (SceThread *)q;
+    q->prev = (SceThread *)q;
+}
+
+static inline void tmTimerAddTail(SceTimer *q, SceTimer *node) {
+    node->prev = q->prev;
+    q->prev = node;
+    node->next = q;
+    node->prev->next = node;
+}
+
+void func_0000AB04(void) {
+    SceKernelSysClock clk;
+    SceSysmemUidCB *uid;
+    SceTimer *timer;
+    s32 intr;
+    s32 i;
+
+    g_threadmanInfo.unk650 = 1;
+    g_threadmanInfo.unk654 = 1;
+    sceKernelUSec2SysClock(100, &clk);
+    g_threadmanInfo.getSystemTimeLow = sceKernelGetSystemTimeLow;
+    g_threadmanInfo.timerMargin = clk.low * 2;
+    g_threadmanInfo.unk648 = clk.low;
+    if (g_threadmanInfo.unk6E4 == 0) {
+        g_threadmanInfo.unk6E8 = 0x13;
+    } else {
+        g_threadmanInfo.unk6E8 = 4;
+    }
+    *(volatile u32 *)0xBC60000C = 1;
+    *(volatile u32 *)0xBC600008 = 0x30;
+    *(volatile u32 *)0xBC600010 = 0;
+    __asm__ __volatile__("sync");
+    sceKernelRegisterIntrHandler(g_threadmanInfo.unk6E8, 1, func_0000AF9C, &g_threadmanInfo, NULL);
+    sceKernelSetIntrLevel(g_threadmanInfo.unk6E8, 2);
+    tmInitQueue(&g_threadmanInfo.unk5C4);
+    tmInitQueue(&g_threadmanInfo.timers);
+    g_threadmanInfo.unk5B8 = 0;
+    intr = sceKernelCpuSuspendIntr();
+    thtimerAssert(sceKernelCreateUID(g_threadmanInfo.uidTimerType, "SceThreadmanSysTimerOVF", 0, &uid) == 0,
+                  D_00014F2C, "InitSystemTimer", 0xCD);
+    timer = UID_CB_TO_DATA(uid, g_threadmanInfo.uidTimerType, SceTimer);
+    {
+        volatile SceKernelSysClock *t = &timer->time;
+        t->hi = 0;
+        t->low = 0xF0000000U;
+    }
+    u64ToSysClock((SceKernelSysClock *)&g_threadmanInfo.unk430, 0);
+    tmTimerAddTail((SceTimer *)&g_threadmanInfo.timers, timer);
+    g_threadmanInfo.unk438 = timer->time.low;
+    g_threadmanInfo.unk43C = timer->time.hi;
+    for (i = 0; i < 32; i++) {
+        thtimerAssert(sceKernelCreateUID(g_threadmanInfo.uidDelayType, D_0001679C, 0, &uid) == 0,
+                      D_00014F2C, "InitSystemTimer", 0xD7);
+        func_0000C048(uid);
+    }
+    *(volatile u32 *)0xBC600004 = g_threadmanInfo.unk438;
+    __asm__ __volatile__("sync");
+    *(volatile u32 *)0xBC600000 = 0;
+    __asm__ __volatile__("sync");
+    sceKernelSetPrimarySyscallHandler(0x18, func_0000A9F4);
+    sceKernelRegisterSuspendHandler(0x18, func_0000AA0C, NULL);
+    sceKernelRegisterResumeHandler(0x18, func_0000AA80, NULL);
+    sceKernelEnableIntr(g_threadmanInfo.unk6E8);
+    sceKernelCpuResumeIntr(intr);
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman_0087C0", func_0000AB04);
+#endif
 
 s32 _sceKernelReturnFromTimerHandler(void) {
     return 0;
