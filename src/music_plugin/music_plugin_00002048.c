@@ -946,7 +946,74 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007D44);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000082F8);
 
+#if FW_VERSION == 100
+#define WIDGET_CAST_8698(T, expr) \
+    ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(T::WidgetType()) ? (T *)(expr) : (T *)0)
+
+struct PhXmList8698 : public paf::PhXmList {
+    s32 itemCount;
+};
+struct Ops61E08 {
+    s32 (*fn0)(s32);
+    s32 f4, f8, fC, f10, f14;
+    void (*fn18)(s32);
+};
+extern "C" {
+extern u8 D_00061E33;
+extern s32 D_00061E14;
+extern s32 D_00061E18;
+extern s32 D_000613D0;
+extern Ops61E08 *D_00061E08;
+extern const char D_0005BF18[];
+void func_0000B7E8(s32);
+void func_0000B3CC(void);
+s32 func_000166C4(s32, s32);
+void _ZN3paf8PhXmList10DeleteItemEif(paf::PhXmList *, s32, float);
+void _ZN3paf8PhXmList11UpdateItemsEv(paf::PhXmList *);
+void _ZN3paf8PhXmList13SetLabelAlphaEfff(paf::PhXmList *, float, float, float);
+void _ZN3paf8PhXmList17SetOtherItemAlphaEfff(paf::PhXmList *, float, float, float);
+void _ZN3paf8PhXmList10SetItemNumEi(paf::PhXmList *, s32);
+void *_ZNK3paf4View7GetPageEPKc(paf::View *, const char *);
+void *_ZNK3paf4View10GetTopPageEv(paf::View *);
+void _ZN3vsh10OptionMenu4ShowEv(void);
+void _ZN3vsh25ShowButtonNavigation_BackEb(bool);
+}
+extern "C" void func_00008698(s32 result, paf::PhWidget *w) {
+    if (result == -1) {
+        if (D_00061E33 != 0) {
+            func_0000B7E8(func_00014020((void *) D_00061E14));
+        } else {
+            w->SetTimeout(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000B2E0,
+                          _ZNK3paf4View7GetPageEPKc((paf::View *) D_00061DFC, D_0005BF18));
+            ((paf::View *) D_00061DFC)->PageActivate(_ZNK3paf4View10GetTopPageEv((paf::View *) D_00061DFC));
+            _ZN3vsh10OptionMenu4ShowEv();
+            func_0000314C((s32) D_0005B8AC, D_000613D0);
+            paf::PhXmList *list = WIDGET_CAST_8698(paf::PhXmList, ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 + 1));
+            s32 count = func_000166C4(D_00061E34, D_00061E14);
+            if (count > 0) {
+                if (count < ((PhXmList8698 *) list)->itemCount) {
+                    _ZN3paf8PhXmList10DeleteItemEif(list, D_00061E18, 0.0f);
+                    _ZN3paf8PhXmList11UpdateItemsEv(list);
+                    if (D_00061E18 >= count) {
+                        D_00061E18 = count - 1;
+                    }
+                } else {
+                    _ZN3paf8PhXmList10UpdateItemEi(list, D_00061E18);
+                }
+            } else {
+                _ZN3paf8PhXmList10SetItemNumEi(list, 1);
+                func_0000B3CC();
+            }
+            _ZN3paf8PhXmList13SetLabelAlphaEfff(list, 1.0f, 200.0f, 0.0f);
+            _ZN3paf8PhXmList17SetOtherItemAlphaEfff(list, 0.5f, 200.0f, 0.0f);
+            D_00061E08->fn18(0xA);
+        }
+    }
+    _ZN3vsh25ShowButtonNavigation_BackEb(false);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00008698);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000088B8);
 
@@ -1358,11 +1425,6 @@ void func_0000B2E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 #if FW_VERSION == 100
-struct Ops61E08 {
-    s32 (*fn0)(s32);
-    s32 f4, f8, fC, f10, f14;
-    void (*fn18)(s32);
-};
 struct ArgB304 { s32 f0; s32 f4; };
 extern "C" s32 D_00061E38;
 extern "C" s32 D_000613D0;
@@ -1391,7 +1453,43 @@ void func_0000B3C0(void) {
     D_00061E3C = 0;
 }
 
+#if FW_VERSION == 100
+struct PosEntryB3CC {
+    vec4 pos0;
+    vec4 pos1;
+    vec4 pos2;
+    vec4 pos3;
+    vec4 pos4;
+};
+extern "C" {
+extern PosEntryB3CC D_00061D20[];
+extern s32 D_00061358;
+void *_ZNK3paf4View8PageRootEPv(paf::View *, void *);
+void _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_(paf::View *, const char *, const char *);
+void _ZN3paf8PhXmList7FocusInEf(paf::PhXmList *, float);
+void _ZN3paf8PhXmList17SetInfoImageAlphaEfff(paf::PhXmList *, float, float, float);
+void _ZN3paf8PhXmList18SetOtherLabelAlphaEfff(paf::PhXmList *, float, float, float);
+}
+extern "C" void func_0000B3CC(void) {
+    paf::PhWidget *root = (paf::PhWidget *) _ZNK3paf4View8PageRootEPv((paf::View *) D_00061DFC, _ZNK3paf4View10GetTopPageEv((paf::View *) D_00061DFC));
+    _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_((paf::View *) D_00061DFC, root->name, D_0005B8AC);
+    paf::PhXmList *list = WIDGET_CAST_8698(paf::PhXmList, ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 + 1));
+    _ZN3paf8PhXmList7FocusInEf(list, 0.0f);
+    _ZN3paf8PhXmList17SetOtherItemAlphaEfff(list, 1.0f, 200.0f, 0.0f);
+    _ZN3paf8PhXmList17SetInfoImageAlphaEfff(list, 1.0f, 200.0f, 0.0f);
+    _ZN3paf8PhXmList18SetOtherLabelAlphaEfff(list, 1.0f, 200.0f, 0.0f);
+    list->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0].pos0);
+    if (D_000613D0 > 0) {
+        list = WIDGET_CAST_8698(paf::PhXmList, ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0));
+        list->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0 - 1].pos1);
+        D_00061E08->fn18(4);
+    } else {
+        D_00061E08->fn18(D_00061358);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000B3CC);
+#endif
 
 #if FW_VERSION == 100
 #define WIDGET_CAST_B608(T, expr) \

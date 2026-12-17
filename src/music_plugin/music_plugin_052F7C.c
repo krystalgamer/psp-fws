@@ -339,11 +339,329 @@ extern "C" void func_00054160(Self54160 *self, const Ev54160 *ev_) {
 INCLUDE_ASM("nonmatchings/music_plugin_052F7C", func_00054160);
 #endif
 
+#if FW_VERSION == 100
+struct Msg542D4 {
+    u32 type;
+    s32 arg4;
+    s32 arg8;
+};
+struct ObjC542D4 {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14();
+};
+struct Obj14542D4 {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual s32 v1C();
+    virtual void v20();
+};
+struct Obj1C542D4 {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC(s32, s32);
+    virtual void v10();
+    virtual void v14(s32);
+    virtual void v18(s32);
+    virtual void v1C();
+    virtual void v20(s32);
+};
+struct Self542D4 {
+    u8 pad0[0xC];
+    ObjC542D4 *unkC;
+    u8 pad10[4];
+    Obj14542D4 *unk14;
+    u8 pad18[4];
+    Obj1C542D4 *unk1C;
+    u32 state20;
+    u8 pad24[0x118];
+    s32 unk13C;
+    u8 pad140[0x14];
+    s32 unk154;
+};
+extern "C" void func_000542D4(Self542D4 *self, Msg542D4 msg) {
+    switch (msg.type) {
+    case 0x20001:
+    case 0x20003:
+    case 0x20004:
+    case 0x20005:
+    case 0x20006:
+        break;
+    case 0x20002: {
+        s32 pos = self->unk14->v1C();
+        if (pos < 0) {
+            pos = self->unk154;
+        }
+        if (self->unk1C != 0) {
+            switch (self->state20) {
+            case 0x200:
+                self->unk1C->vC(pos, 0);
+                break;
+            case 0x220:
+                if (self->unkC != 0) {
+                    self->unkC->v14();
+                }
+                if (self->unk14 != 0) {
+                    self->unk14->v20();
+                }
+                self->unk1C->vC(pos, 0);
+                self->unk1C->v18(0);
+                break;
+            case 0x240:
+                if (self->unkC != 0) {
+                    self->unkC->v14();
+                }
+                if (self->unk14 != 0) {
+                    self->unk14->v20();
+                }
+                self->unk1C->vC(pos, 0);
+                self->unk1C->v20(0x21);
+                break;
+            }
+        }
+        self->state20 = 1;
+        break;
+    }
+    case 0xFFFFFFFFU:
+        self->unk13C = msg.arg4;
+        switch (self->state20) {
+        case 0x200:
+            self->state20 = 0x1200;
+            break;
+        case 0x220:
+            self->state20 = 0x1210;
+            break;
+        case 0x240:
+            self->state20 = 0x1240;
+            break;
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_052F7C", func_000542D4);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_052F7C", func_00054508);
 
-INCLUDE_ASM("nonmatchings/music_plugin_052F7C", func_00054600);
+#if FW_VERSION == 100
+extern u16 D_00061CCC;
+extern u16 D_00061CCE;
+extern u16 D_00061CD0;
+extern u16 D_00061CD2;
+extern "C" void func_00052430(void *, void *);
 
+struct Ev54600 {
+    s32 a;
+    s32 b;
+    u16 c;
+    u16 d;
+};
+struct ObjV14_54600 {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual s32 v10();
+    virtual s32 v14();
+};
+struct Base4_54600 {
+    virtual void bv0();
+    virtual void bv4();
+    virtual void bv8();
+    virtual void bvC();
+    virtual void bv10();
+    virtual void bv14();
+    virtual void bv18();
+    virtual void bv1C();
+    virtual void bv20();
+    virtual void bv24();
+    virtual void bv28();
+    virtual void bv2C(s32);
+};
+struct Base8_54600 {
+    virtual void bv0();
+    s32 b4;
+};
+struct Obj8_54600 : public Base4_54600, public ObjV14_54600 {};
+struct Obj10_54600 : public Base8_54600, public ObjV14_54600 {};
+struct Self54600 {
+    u8 pad0[0x8];
+    Obj8_54600 *unk8;
+    ObjV14_54600 *unkC;
+    Obj10_54600 *unk10;
+    Obj14542D4 *unk14;
+    ObjV14_54600 *unk18;
+    Obj1C542D4 *unk1C;
+    u32 state20;
+    u8 pad24[0x4];
+    u8 unk28[0x10];
+    u16 unk38;
+    u8 pad3A[0x1E];
+    s32 unk58;
+    u8 pad5C[0xD0];
+    u8 unk12C[0x10];
+    s32 unk13C;
+    u8 pad140[0x14];
+    s32 unk154;
+};
+extern "C" void func_00054600(Self54600 *self, Msg542D4 msg) {
+    switch (msg.type) {
+    case 0x20001:
+        if (self->state20 == 0x42) {
+            self->state20 = 2;
+            if (self->unk1C != 0) {
+                self->unk1C->v20(0);
+            }
+        }
+        break;
+    case 0x20002:
+        if (self->state20 == 0x41) {
+            u16 mask = 0;
+            if (self->unkC != 0) {
+                self->unkC->v14();
+            }
+            if (self->unk14 != 0) {
+                self->unk14->v20();
+            }
+            self->unk8->bv2C(self->unk58);
+            s32 r10 = 0;
+            s32 r18 = self->unk18->v10();
+            if (self->unk10 != 0) {
+                r10 = self->unk10->v10();
+            }
+            s32 r8 = self->unk8->v10();
+            if (r8 == 0) {
+                mask = D_00061CD2;
+            }
+            if (r10 == 0) {
+                mask |= D_00061CD0;
+            }
+            if (r18 == 0) {
+                mask |= D_00061CCE;
+            }
+            if ((D_00061CCC & mask) == 0) {
+                if (D_00061CD2 == (D_00061CD2 & mask)) {
+                    self->unk18->v14();
+                }
+                if (self->unk1C != 0) {
+                    s32 x = self->unk14->v1C();
+                    if (x < 0) {
+                        x = self->unk154;
+                    }
+                    self->unk1C->vC(x, r18);
+                    self->unk1C->v20(r18);
+                }
+                self->state20 = 1;
+            } else {
+                if (D_00061CCC != (D_00061CCC & mask)) {
+                    func_0002DC5C((volatile s32 *)&self->unk28);
+                    Ev54600 ev;
+                    ev.a = -1;
+                    if (r8 != 0) {
+                        ev.b = r8;
+                        ev.c = 3;
+                    } else if (r10 != 0) {
+                        ev.b = r10;
+                        ev.c = 2;
+                    } else {
+                        ev.b = r18;
+                        ev.c = 1;
+                    }
+                    ev.d = self->unk38;
+                    func_00052430(&self->unk12C, &ev);
+                    func_0002DC98((s32)&self->unk28);
+                }
+                self->state20 = 0x42;
+            }
+        }
+        break;
+    case 0x20003:
+        if (self->state20 == 0x41) {
+            self->state20 = 0x240;
+        }
+        break;
+    case 0x20004:
+    case 0x20005:
+    case 0x20006:
+        break;
+    case 0xFFFFFFFFU:
+        if (self->state20 == 0x42) {
+            self->unk18->v14();
+            if (self->unk10 != 0) {
+                self->unk10->v14();
+            }
+            self->unk8->v14();
+        }
+        self->unk13C = msg.arg4;
+        self->state20 = 0x1240;
+        break;
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/music_plugin_052F7C", func_00054600);
+#endif
+
+#if FW_VERSION == 100
+extern "C" void func_00054960(Self54600 *self, Msg542D4 msg) {
+    switch (msg.type) {
+    case 0x20001:
+        break;
+    case 0x20002: {
+        s32 pos = self->unk14->v1C();
+        if (pos < 0) {
+            pos = self->unk154;
+        }
+        if (self->unkC != 0) {
+            self->unkC->v14();
+        }
+        if (self->unk14 != 0) {
+            self->unk14->v20();
+        }
+        if (self->unk1C != 0) {
+            switch (self->state20) {
+            case 0x1200:
+                self->unk1C->vC(pos, self->unk13C);
+                break;
+            case 0x1210:
+                self->unk1C->v14(self->unk13C);
+                break;
+            case 0x1220:
+                self->unk1C->vC(pos, self->unk13C);
+                self->unk1C->v18(self->unk13C);
+                break;
+            case 0x1240:
+                self->unk1C->vC(pos, self->unk13C);
+                self->unk1C->v20(self->unk13C);
+                break;
+            }
+        }
+        self->state20 = 1;
+        self->unk13C = -1;
+        break;
+    }
+    case 0x20003:
+        break;
+    case 0x20004:
+        break;
+    case 0x20005:
+        break;
+    case 0x20006:
+        break;
+    case 0xFFFFFFFFU:
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_052F7C", func_00054960);
+#endif
 #endif
