@@ -905,7 +905,115 @@ INCLUDE_ASM("nonmatchings/pspnet", func_0000195C);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct SceNetIfUnk110 {
+    TAILQ_ENTRY(SceNetIfUnk110) entry;
+};
+TAILQ_HEAD(SceNetIfUnk110Head, SceNetIfUnk110);
+struct SceNetIfhandleEther {
+    struct ifnet ifp;
+    struct SceNetIfUnk110Head unk110;
+};
+
+s32 netintr_thread(SceSize args, void *argp) {
+    u32 bits;
+    struct ifnet *ifp;
+    s32 sema;
+    s32 s;
+    struct mbuf *m;
+
+    while (1) {
+        sceKernelWaitEventFlag(D_0000A0D0, 0xFFFFFFFF, 0x11, &bits, NULL);
+        s = _sce_pspnet_spllock();
+        if (bits & 1) {
+            if (sceNetIfhandleGetAttachEther(&ifp, &sema) == 0) {
+                struct SceNetIfhandleEther *eth = (struct SceNetIfhandleEther *)ifp;
+                ifp->if_start = (void (*)())func_000075C0;
+                *(void **)((u8 *)ifp + 0xF4) = sceNetIfhandleIfUp;
+                *(void **)((u8 *)ifp + 0xF8) = sceNetIfhandleIfDown;
+                *(void **)((u8 *)ifp + 0xFC) = sceNetIfhandleIfIoctl;
+                ifp->if_ioctl = (s32 (*)())func_000071FC;
+                ifp->if_flags = (s16)0x8822;
+                eth->unk110.tqh_first = NULL;
+                eth->unk110.tqh_last = &eth->unk110.tqh_first;
+                _sce_pspnet_if_attach(ifp);
+                ether_ifattach(ifp, (u8 *)ifp + 0xEC);
+                bpfattach((struct bpf_if **)&ifp->if_bpf, ifp, 1, 14);
+                sceNetIfhandleSignalSema(sema, 1);
+            }
+        }
+        if (bits & 2) {
+            if (sceNetIfhandleGetDetachEther(&ifp, &sema) == 0) {
+                struct SceNetIfUnk110 *e;
+                bpfdetach(ifp);
+                ether_ifdetach(ifp);
+                _sce_pspnet_if_detach(ifp);
+                while ((e = ((struct SceNetIfhandleEther *)ifp)->unk110.tqh_first) != NULL) {
+                    if (e->entry.tqe_next != NULL) {
+                        e->entry.tqe_next->entry.tqe_prev = e->entry.tqe_prev;
+                    } else {
+                        ((struct SceNetIfhandleEther *)ifp)->unk110.tqh_last = e->entry.tqe_prev;
+                    }
+                    *e->entry.tqe_prev = e->entry.tqe_next;
+                    sceNetFreeInternal(e);
+                }
+                sceNetIfhandleSignalSema(sema, 1);
+            }
+        }
+        if (bits & 4) {
+            while (1) {
+                m = sceNetIfhandleIfDequeue();
+                if (m == NULL) {
+                    break;
+                }
+                if (m->m_pkthdr.rcvif == NULL) {
+                    break;
+                }
+                ifp = m->m_pkthdr.rcvif;
+                if (ifp->if_bpf != NULL) {
+                    bpf_mtap(ifp->if_bpf, m);
+                }
+                (*ifp->if_input)(ifp, m);
+            }
+        }
+        if (bits & 8) {
+            if (D_0000AC1C > 0) {
+                ((void (*)(struct ifnet *))D_0000AC34)(ifp);
+            }
+        }
+        bits = D_0000AC38;
+        if (D_0000AC10 <= 0) {
+            goto skip_inet;
+        }
+        if (bits & 4) {
+            D_0000AC38 &= ~4;
+            ((void (*)(void))D_0000AC20)();
+        }
+        if (bits & 0x10000000) {
+            D_0000AC38 &= ~0x10000000;
+            ((void (*)(void))D_0000AC24)();
+        }
+skip_inet:
+        if (D_0000AC18 > 0) {
+            if (bits & 0x40000000) {
+                goto do_pppoe;
+            }
+        }
+        goto after_pppoe;
+do_pppoe:
+        D_0000AC38 &= ~0x40000000;
+        ((void (*)(void))D_0000AC2C)();
+after_pppoe:
+        if (D_0000AC1C > 0 && (bits & 0x20000000)) {
+            D_0000AC38 &= ~0x20000000;
+            ((void (*)(void))D_0000AC30)();
+        }
+        _sce_pspnet_splunlock(s);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet", netintr_thread);
+#endif
 #endif
 
 #if FW_VERSION >= 282
