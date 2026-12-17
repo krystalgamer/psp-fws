@@ -951,7 +951,8 @@ struct Out_E1030 {
 extern s32 func_000E47E0();
 extern s32 func_000E7C88();
 extern s32 func_000E809C();
-extern void func_000E25C0();
+typedef struct Sub_E25C0 Sub_E25C0;
+extern s32 func_000E25C0(Sub_E25C0 *, Slot_E1030 *, u16, u8 *, u32, u32);
 extern void func_000E306C();
 extern void func_000E346C();
 extern s32 func_000E5C0C();
@@ -1425,7 +1426,288 @@ s32 func_000E23DC(W86C *a, W86B *b) {
     return 1;
 }
 
+#if FW_VERSION == 100
+typedef struct ConnEntry_E25C0 ConnEntry_E25C0;
+struct ConnEntry_E25C0 {
+    u16 score;
+    u16 pos;
+};
+typedef struct WordRec_E25C0 WordRec_E25C0;
+struct WordRec_E25C0 {
+    u8 f0;
+    u8 f1;
+    u8 f2;
+    u8 f3;
+    u32 f4;
+};
+struct Sub_E25C0 {
+    u8 recBuf[0x64][0x41];
+    u8 pad1964[0x39F0 - 0x1964];
+    Dict_E1030 *dict;
+    Slot_E1030 curSlot;
+    u8 hash[0x100];
+    u16 tbl[0x32];
+    u16 count;
+    u16 pad3BDE;
+    Slot_E1030 slots[0x32];
+};
+
+extern s32 func_000E9A90(s32, u16, s32 *);
+extern s32 func_000E91B8(s32 *, u16, s32 *);
+extern void *func_000E9D44();
+extern u32 func_000E9BAC(u8 *, u16, u8, u32 *);
+extern s32 func_000E9284(s32 *, u16, u8, s32 **);
+extern void *func_000E9F3C();
+extern s32 func_000E95C8(s32, s32);
+extern s32 func_000E9A40();
+extern s32 func_000E93DC(s32 *, s32, s32 *);
+extern u32 func_000E944C(s32 *, u16, s32);
+extern s32 func_000EA554();
+
+s32 func_000E25C0(Sub_E25C0 *a0, Slot_E1030 *a1, u16 a2, u8 *a3, u32 a4, u32 a5) {
+    u8 *connPtr;
+    ConnEntry_E25C0 *connEntry;
+    u8 *wordBlk;
+    WordRec_E25C0 *wordRec;
+    u8 *rec;
+    u32 i;
+    u32 connCount;
+    s32 hasPrev;
+    s32 isSpec;
+    s32 matched;
+    u16 baseScore;
+    u16 score;
+    u32 maxScore;
+    Slot_E1030 *dstSlot;
+    u16 slotIdx;
+    u32 added;
+    u32 k;
+    u32 wordCount;
+    u16 flags;
+    u8 c0;
+    u8 c1;
+    u8 ch;
+    s32 isWild;
+    Elem_E1030 *e;
+    u8 *f4;
+    u16 connScore;
+    u16 connPos;
+    u32 connHandle;
+    u32 wordHandle;
+    u8 chars[0x10];
+    s32 j;
+    s32 charCount;
+    u8 keyBuf[0x20];
+    u16 pen;
+    s32 extraLen;
+    s32 elemIdx;
+    register s32 tmp;
+
+    connHandle = 0;
+    wordHandle = 0;
+    connPtr = 0;
+    connEntry = 0;
+    wordBlk = 0;
+    wordRec = 0;
+    rec = 0;
+    added = 0;
+    c1 = 0;
+    hasPrev = (a1 != 0);
+    isSpec = 0;
+    if (a1 == 0) {
+        a1 = &a0->curSlot;
+    }
+    if (a0->count < a5) {
+        slotIdx = a0->count;
+        dstSlot = &a0->slots[slotIdx];
+        maxScore = 0xFFFFFFFF;
+    } else {
+        slotIdx = func_000EAEC8((s32)a0);
+        dstSlot = &a0->slots[slotIdx];
+        maxScore = dstSlot->f82;
+    }
+    if (a4 != 0) {
+        c0 = a3[0];
+        isWild = 0;
+        if (a4 >= 2) {
+            c1 = a3[1];
+        }
+    } else {
+        c0 = 0xA0;
+        isWild = 1;
+    }
+    if (a0->dict->f4 != -1) {
+        connCount = func_000E9A90(a0->dict, a1->e[a1->f81 - 1].f0, &connHandle);
+        if (connHandle == 0) {
+            a0->count = 0;
+            return 0;
+        }
+    } else {
+        connPtr = 0;
+        connCount = func_000E91B8(a0->dict, a1->e[a1->f81 - 1].f0, &connPtr);
+        if (connPtr == 0) {
+            a0->count = 0;
+            return 0;
+        }
+        connEntry = (ConnEntry_E25C0 *)(connPtr + 4);
+    }
+    for (i = 0; i < connCount; i++) {
+        if (a0->dict->f4 != -1) {
+            connEntry = (ConnEntry_E25C0 *)func_000E9D44(a0->dict, connHandle, i);
+            if (connEntry == 0) {
+                a0->count = 0;
+                return 0;
+            }
+            connScore = connEntry->score;
+            connPos = connEntry->pos;
+        } else {
+            connScore = connEntry[i].score;
+            connPos = connEntry[i].pos;
+        }
+        flags = func_000E902C((s32 *)a0->dict, connPos);
+        if (!hasPrev) {
+            isSpec = 0;
+            if ((flags & 0x400) || (flags & 0x800) || (flags & 0x1000)) {
+                isSpec = 1;
+            }
+            baseScore = connScore;
+        } else {
+            if ((a2 & 0x400) || (a2 & 0x800)) {
+                if ((flags & 0xFF) < 0x15) {
+                    continue;
+                }
+            } else if (a2 & 0x1000) {
+                if ((flags & 0xFF) < 0x1B) {
+                    continue;
+                }
+            }
+            baseScore = a1->f82 + connScore;
+            isSpec = 0;
+        }
+        if (a0->count >= a5 && baseScore > maxScore) {
+            break;
+        }
+        charCount = func_000EAABC(c0, c1, chars, 3);
+        for (j = 0; j < charCount; j++) {
+            ch = chars[j];
+            if (a0->dict->f4 != -1) {
+                wordCount = func_000E9BAC(a0->dict, connPos, ch, &wordHandle);
+            } else {
+                wordCount = func_000E9284(a0->dict, connPos, ch, &wordBlk);
+            }
+            for (k = 0; k < wordCount; k++) {
+                if (a0->dict->f4 != -1) {
+                    wordRec = (WordRec_E25C0 *)func_000E9F3C(a0->dict, wordHandle, k);
+                    if (wordRec == 0) {
+                        a0->count = 0;
+                        return 0;
+                    }
+                } else {
+                    wordRec = (WordRec_E25C0 *)func_000E95C8(wordBlk, k);
+                }
+                if (hasPrev) {
+                    score = baseScore + wordRec->f1;
+                } else {
+                    score = wordRec->f1 + baseScore + 0xA44;
+                }
+                if (score < maxScore) {
+                    rec = 0;
+                    if (a4 == 0) {
+                        matched = a4;
+                        goto add_slot;
+                    }
+                    keyBuf[0] = ch;
+                    keyBuf[1] = wordRec->f2;
+                    keyBuf[2] = wordRec->f3;
+                    keyBuf[3] = 0;
+                    if (a4 >= 3) {
+                        if (a0->dict->f4 != -1) {
+                            elemIdx = hasPrev ? a1->f81 : 0;
+                            rec = a0->recBuf[slotIdx + elemIdx * 0x32];
+                            if (func_000E9A40(a0->dict, wordRec->f4, rec) == 0) {
+                                a0->count = 0;
+                                return 0;
+                            }
+                        } else {
+                            func_000E93DC(a0->dict, wordRec->f4, &rec);
+                        }
+                        if ((extraLen = rec[0] & 0xF) > 0) {
+                            func_000EAC10((s32)(keyBuf + 3), (s32)(rec + 1), extraLen);
+                        }
+                        keyBuf[3 + extraLen] = 0;
+                    }
+                    matched = func_000EA554((s32)a3, (s32)keyBuf, isSpec, (s32)&pen);
+                    if (matched > 0) {
+                        score += pen;
+add_slot:
+                        if (hasPrev) {
+                            func_000EAC10((s32)dstSlot, (s32)a1, 0x40);
+                            dstSlot->f81 = a1->f81;
+                            dstSlot->f80 += (u8)matched;
+                            if (a0->dict->f4 != -1) {
+                                dstSlot->e[0].f3C = a0->recBuf[slotIdx];
+                                func_000EAC10((s32)dstSlot->e[0].f3C, (s32)a1->e[0].f3C, 0x41);
+                            }
+                        } else {
+                            dstSlot->f81 = 0;
+                            dstSlot->f80 = matched;
+                        }
+                        if (rec == 0) {
+                            if (a0->dict->f4 != -1) {
+                                rec = a0->recBuf[slotIdx + dstSlot->f81 * 0x32];
+                                if (func_000E9A40(a0->dict, wordRec->f4, rec) == 0) {
+                                    a0->count = 0;
+                                    return 0;
+                                }
+                            } else {
+                                func_000E93DC(a0->dict, wordRec->f4, &rec);
+                            }
+                        }
+                        e = &dstSlot->e[dstSlot->f81];
+                        f4 = e->f4;
+                        e->f3C = rec;
+                        e->f0 = connPos;
+                        e->f2 = wordRec->f1;
+                        e->f7 = 0;
+                        *(u8 *)(e->f8) = 0;
+                        if (isWild) {
+                            tmp = func_000E944C(a0->dict, connPos, k);
+                            f4[0] = tmp;
+                        } else {
+                            f4[0] = ch;
+                        }
+                        f4[1] = wordRec->f2;
+                        f4[2] = wordRec->f3;
+                        dstSlot->f82 = score;
+                        dstSlot->f81++;
+                        if (a0->count < a5) {
+                            a0->tbl[a0->count] = slotIdx;
+                            a0->count++;
+                        }
+                        added++;
+                        if (a0->count < a5) {
+                            slotIdx = a0->count;
+                            dstSlot = &a0->slots[slotIdx];
+                            maxScore = 0xFFFFFFFF;
+                        } else {
+                            slotIdx = func_000EAEC8((s32)a0);
+                            dstSlot = &a0->slots[slotIdx];
+                            maxScore = dstSlot->f82;
+                        }
+                    }
+                } else {
+                    if (a0->count >= a5) {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    return a0->count;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E25C0);
+#endif
 
 #if FW_VERSION == 100
 typedef struct Elem_Sort Elem_Sort;
