@@ -13,11 +13,17 @@ s32 func_0002CFB4(void *, s32);
 }
 
 struct Self2D258 {
-    u8 pad0[0x18];
+    u8 pad0[0xC];
+    u8 *buf;
+    s32 unk10;
+    s32 bufSize;
     s32 unk18;
     u32 unk1C;
     s32 unk20;
     Class_0005E7F8 *unk24;
+    inline void ReadBytes(void *dst, s32 off, s32 len) {
+        sce_paf_private_memcpy(dst, buf + off, len);
+    }
 };
 
 extern "C" s32 func_0002D258(Self2D258 *self) {
@@ -48,7 +54,43 @@ extern "C" s32 func_0002D258(Self2D258 *self) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002D258", func_0002D41C);
+extern "C" s32 func_0002D41C(Self2D258 *self, s32 id, Class_0005E7F8 **out, s32 baseOff) {
+    if (self->unk24 == 0) {
+        return 0x8000FFFF;
+    }
+    Class_0005E7F8 *found = 0;
+    for (s32 i = 0; i < self->unk20; i++) {
+        if (self->unk24[i].unk4 == id) {
+            found = &self->unk24[i];
+            break;
+        }
+    }
+    if (found == 0) {
+        return 0x80070057;
+    }
+    s32 rel;
+    if (baseOff >= 0 && found->unk8 >= baseOff && baseOff + self->bufSize >= found->unk8 + 0x10) {
+        rel = found->unk8 - baseOff;
+    } else {
+        s32 r = func_0002CE88((s32) self, found->unk8, 0);
+        if (r < 0) return r;
+        r = func_0002CDB0(self, 0x10);
+        if (r < 0) return r;
+        rel = 0;
+    }
+    s32 tag = func_0002CFF0(self, rel);
+    if (found->unk4 != tag) {
+        return 0x8000FFFF;
+    }
+    found->unk10 = func_0002CFB4(self, rel + 4);
+    found->unk14 = func_0002CFB4(self, rel + 6);
+    found->unk18 = func_0002CFB4(self, rel + 8);
+    self->ReadBytes(&found->unk1C, rel + 10, 6);
+    if (out != 0) {
+        *out = found;
+    }
+    return 0;
+}
 
 struct Ent_2D67C {
     s32 w0;
