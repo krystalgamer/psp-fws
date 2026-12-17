@@ -1734,9 +1734,62 @@ extern "C" s32 func_00056764(Obj_56764 *self) {
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056764);
 #endif
 
+#if FW_VERSION == 100
+struct Mat4_Cam {
+    vec4 r0, r1, r2, r3;
+    Mat4_Cam()
+        : r0(1.0f, 0.0f, 0.0f, 0.0f),
+          r1(0.0f, 1.0f, 0.0f, 0.0f),
+          r2(0.0f, 0.0f, 1.0f, 0.0f),
+          r3(0.0f, 0.0f, 0.0f, 1.0f) {}
+};
+struct PhScene_Cam { void AddCamera(void *); };
+struct PhScreen_Cam { u8 raw[0x40]; PhScreen_Cam(); };
+struct Alloc1_Cam { Alloc1_Cam() {} ~Alloc1_Cam() {} };
+struct Alloc2_Cam { Alloc2_Cam() {} ~Alloc2_Cam() {} };
+struct Vec1_Cam { u8 raw[0xC]; Vec1_Cam(const Alloc1_Cam &a = Alloc1_Cam()); };
+struct Vec2_Cam { u8 raw[0x10]; Vec2_Cam(const Alloc2_Cam &a = Alloc2_Cam()); };
+extern char D_000D8264[];
+
+struct PhCamera_Ctor : public paf::PhWidget {
+    float f330, f334, f338;
+    s32 f33C;
+    float f340, f344;
+    s32 f348, f34C;
+    Mat4_Cam m350;
+    Mat4_Cam m390;
+    u8 pad3D0[0x40];
+    s32 f410, f414;
+    u8 pad418[8];
+    PhScreen_Cam f420;
+    Vec1_Cam f460;
+    s32 f46C;
+    Vec2_Cam f470;
+    bool f480;
+    virtual ~PhCamera_Ctor();
+    PhCamera_Ctor(paf::PhWidget *parent);
+};
+PhCamera_Ctor::PhCamera_Ctor(paf::PhWidget *parent)
+    : paf::PhWidget(parent, 0),
+      f330(480.0f), f334(272.0f), f338(500.0f),
+      f340(10.0f), f344(1000000.0f),
+      f410(1), f414(7),
+      f46C(0)
+{
+    PhScene_Cam *s = *(PhScene_Cam **)((char *)this + 0x1D0);
+    f480 = true;
+    *(u32 *)((char *)this + 0x14) = 0;
+    s->AddCamera(this);
+    func_00056EE8((s32)this);
+    f348 = 10;
+    f34C = 0;
+    func_00002464((s32)((char *)this + 4), (s32)D_000D8264);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006D5D4);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056A48);
+#endif
 
 #if FW_VERSION == 100
 void func_00056BD8(char *self) {
