@@ -1149,7 +1149,31 @@ extern "C" void func_0000AFB4(paf::PhWidget *arg0) {
     arg0->KillTimerCB(0x1000002);
 }
 
+#if FW_VERSION == 100
+extern "C" {
+extern char D_0005C670[];
+extern char D_0005C684[];
+extern u8 D_00061E30;
+void sceVshCommonGui_D4353F96(const paf::SurfaceRCPtr<paf::Surface> *, const u16 *, s32);
+}
+extern "C" void func_0000B014(paf::PhWidget *arg0) {
+    func_0000BBE4();
+    func_000030DC((s32) &D_0005C2B8);
+    func_000030DC((s32) &D_0005C15C);
+    arg0->KillTimerCB(4);
+    float d = 200.0f;
+    arg0->SetAnim(0x1000003, d, d, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+    {
+        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) D_00061DFC)->GetTexture(D_0005C670);
+        const u16 *msg = scePaf_BB3CBD19((paf::View *) D_00061DFC, D_0005C684, -1);
+        sceVshCommonGui_D4353F96(&tex, msg, 0);
+    }
+    D_00061E30 = 1;
+    vsh::ShowButtonNavigation_Back(true);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000B014);
+#endif
 
 extern u8 D_00061E30;
 extern "C" s32 func_00015BAC(s32, s32, s32);

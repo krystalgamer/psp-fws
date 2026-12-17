@@ -145,7 +145,55 @@ extern "C" void *func_000319AC(u8 *arg0, s32 arg1) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00031164", func_00031ABC);
+extern "C" void *func_00031ABC(u8 *arg0, s32 arg1) {
+    s32 codec = *(s32 *) (arg0 + 0x64);
+    if (codec == 0) {
+        return 0;
+    }
+    u32 bitrate;
+    switch (codec) {
+    case 0:
+        return 0;
+    case 0x2026:
+        bitrate = 0x19A28;
+        break;
+    case 0x2030:
+        bitrate = 0x203A0;
+        break;
+    case 0x22018:
+        bitrate = 0x101D0;
+        break;
+    case 0x1002817:
+        bitrate = 0x7D00;
+        break;
+    case 0x1002822:
+        bitrate = 0xBB80;
+        break;
+    case 0x100282E:
+        bitrate = 0xFA00;
+        break;
+    case 0x100288B:
+        bitrate = 0x2EE00;
+        break;
+    case 0x10028B9:
+        bitrate = 0x3E800;
+        break;
+    case 0x10028FF:
+        bitrate = 0x55F00;
+        break;
+    case 0x4002900:
+        bitrate = 0x1587B8;
+        break;
+    default:
+        return 0;
+    }
+    void *r = 0;
+    if (arg1 == 1) {
+        r = operator new(0x18);
+        ((void (*)(void *, u64)) func_00031E7C)(r, (u64) bitrate);
+    }
+    return r;
+}
 
 extern "C" void f_31E7C(void *, long long) __asm__("func_00031E7C");
 extern "C" void *func_00031C28(char *arg0, s32 arg1) {
