@@ -1699,7 +1699,184 @@ s32 _sce_pspnet_stop_of_inet_module_in_if_core(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct SceNetIfEvData {
+    u32 unk0;
+    u32 unk4;
+};
+struct SceNetIfEv {
+    TAILQ_ENTRY(SceNetIfEv) entry;
+    struct SceNetIfEvData data;
+};
+TAILQ_HEAD(SceNetIfEvHead, SceNetIfEv);
+
+struct SceNetIfnetExt {
+    struct ifnet ifp;
+    struct SceNetIfEvHead events; /* 0x110 */
+    u32 cb0;                      /* 0x118 */
+    u32 cb1;                      /* 0x11C */
+};
+
+struct SceNetIfDataFull {
+    u32 w[0x78 / 4];
+};
+
+s32 func_000064CC(struct socket *so, u32 cmd, void *data) {
+    struct ifnet *ifp;
+    struct ifreq *ifr = (struct ifreq *)data;
+    s32 error = 0;
+
+    ifp = ifunit_inline(ifr->ifr_name);
+    if (ifp == NULL) {
+        return 6;
+    }
+    {
+        s32 s = _sce_pspnet_spllock();
+        ifp->if_sce_unk108 = 0;
+        _sce_pspnet_splunlock(s);
+    }
+    if (D_0000B3AC > 0) {
+        s32 handled = 0;
+        s32 ret = ((s32 (*)())D_0000B39C)(cmd, data, data, &handled);
+        if (handled > 0) {
+            return ret;
+        }
+    }
+    switch (cmd) {
+    case 0xC0206911: /* SIOCGIFFLAGS */
+        *(s16 *)&ifr->ifr_addr = ifp->if_flags;
+        break;
+    case 0xC0206917: /* SIOCGIFMETRIC */
+        *(s32 *)&ifr->ifr_addr = ifp->if_data.ifi_metric;
+        break;
+    case 0xC020697E: /* SIOCGIFMTU */
+        *(s32 *)&ifr->ifr_addr = ifp->if_data.ifi_mtu;
+        break;
+    case 0x80206910: /* SIOCSIFFLAGS */
+        if ((ifp->if_flags & IFF_UP) && ((*(u16 *)&ifr->ifr_addr & IFF_UP) == 0)) {
+            s32 s = _sce_pspnet_spllock();
+            _sce_pspnet_if_down(ifp);
+            _sce_pspnet_splunlock(s);
+        }
+        if ((*(u16 *)&ifr->ifr_addr & IFF_UP) && ((ifp->if_flags & IFF_UP) == 0)) {
+            s32 s = _sce_pspnet_spllock();
+            ifp->if_flags |= IFF_UP;
+            if (D_0000B3AC > 0) {
+                D_0000B398(ifp);
+            }
+            _sce_pspnet_splunlock(s);
+        }
+        ifp->if_flags = (ifp->if_flags & ~0x71AD) | (*(u16 *)&ifr->ifr_addr & 0x71AD);
+        if (ifp->if_ioctl != NULL) {
+            (*ifp->if_ioctl)(ifp, cmd, data);
+        }
+        break;
+    case 0x80206918: /* SIOCSIFMETRIC */
+        ifp->if_data.ifi_metric = *(s32 *)&ifr->ifr_addr;
+        break;
+    case 0x8020697F: /* SIOCSIFMTU */
+        if (ifp->if_ioctl == NULL) {
+            return 0x5F;
+        }
+        error = (*ifp->if_ioctl)(ifp, 0x8020697F, data);
+        break;
+    case 0x80206931:
+    case 0x80206932:
+    case 0xC0206935:
+    case 0xC0286936:
+    case 0x80406946:
+    case 0xC0206947:
+    case 0xC0206948:
+    case 0x80206949:
+        if (ifp->if_ioctl == NULL) {
+            return 0x5F;
+        }
+        error = (*ifp->if_ioctl)(ifp, cmd, data);
+        break;
+    case 0xC020693B:
+        **(struct SceNetIfDataFull **)&ifr->ifr_addr = *(struct SceNetIfDataFull *)&ifp->if_data;
+        break;
+    case 0xC020693D: {
+        struct SceNetIfEvData *out = *(struct SceNetIfEvData **)&ifr->ifr_addr;
+        s32 intr = sceKernelCpuSuspendIntr();
+        struct SceNetIfnetExt *ext = (struct SceNetIfnetExt *)ifp;
+        struct SceNetIfEv *e = ext->events.tqh_first;
+        if (e == NULL) {
+            sceKernelCpuResumeIntr(intr);
+            return 2;
+        }
+        if (e->entry.tqe_next != NULL) {
+            e->entry.tqe_next->entry.tqe_prev = e->entry.tqe_prev;
+        } else {
+            ext->events.tqh_last = e->entry.tqe_prev;
+        }
+        *e->entry.tqe_prev = e->entry.tqe_next;
+        sceKernelCpuResumeIntr(intr);
+        {
+            u32 a = e->data.unk0;
+            u32 b = e->data.unk4;
+            out->unk0 = a;
+            out->unk4 = b;
+        }
+        sceNetFreeInternal(e);
+        break;
+    }
+    case 0x8020693E: {
+        u32 *in = *(u32 **)&ifr->ifr_addr;
+        s32 intr = sceKernelCpuSuspendIntr();
+        struct SceNetIfnetExt *ext = (struct SceNetIfnetExt *)ifp;
+        ext->cb0 = in[0];
+        ext->cb1 = in[1];
+        if (ext->cb0 == 0 || ext->cb1 == 0) {
+            struct SceNetIfEv *e;
+            while (1) {
+                e = ext->events.tqh_first;
+                if (e == NULL) {
+                    break;
+                }
+                if (e->entry.tqe_next != NULL) {
+                    e->entry.tqe_next->entry.tqe_prev = e->entry.tqe_prev;
+                } else {
+                    ext->events.tqh_last = e->entry.tqe_prev;
+                }
+                *e->entry.tqe_prev = e->entry.tqe_next;
+                sceNetFreeInternal(e);
+            }
+        }
+        sceKernelCpuResumeIntr(intr);
+        break;
+    }
+    case 0xC020693E: {
+        u32 *out = *(u32 **)&ifr->ifr_addr;
+        struct SceNetIfnetExt *ext = (struct SceNetIfnetExt *)ifp;
+        out[0] = ext->cb0;
+        out[1] = ext->cb1;
+        break;
+    }
+    case 0x8020690C: /* SIOCSIFADDR */
+    default:
+        if (so != NULL && D_0000B3AC > 0) {
+            s32 handled = 0;
+            s32 ret = ((s32 (*)())D_0000B3A0)(so, &handled);
+            if (handled > 0) {
+                return ret;
+            }
+        }
+        if (so != NULL && D_0000B3AC > 0) {
+            error = ((s32 (*)())D_0000B3A4)(so, cmd, data, ifp);
+        } else {
+            if (ifp->if_ioctl == NULL) {
+                return 0x5F;
+            }
+            error = (*ifp->if_ioctl)(ifp, cmd, data);
+        }
+        break;
+    }
+    return error;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_bpf", func_000064CC);
+#endif
 
 #if FW_VERSION == 100
 static __inline__ s32 ether_multiaddr_in(struct sockaddr *sa, u8 *addrlo, u8 *addrhi) {
