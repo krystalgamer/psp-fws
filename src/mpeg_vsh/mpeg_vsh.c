@@ -1360,7 +1360,72 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegFlushAu);
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpeg_5AC68A41);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+s32 sceMpegGetPcmAu(void *_p0, void *_p1, void *_p2, void *_p3) {
+    SceMpeg *mp = (SceMpeg *)_p0;
+    MpegStream *stream = (MpegStream *)_p1;
+    SceMpegAu *au = (SceMpegAu *)_p2;
+    u32 *attrOut = (u32 *)_p3;
+    MpegSys *sys = mp->sys;
+    SceMpegAuInfo auInfo;
+    s32 count;
+    StreamEntry *e;
+    u8 *hdr;
+    s32 ret;
+
+    ret = func_00001FC8(mp);
+    if (ret != 0) {
+        return ret;
+    }
+    func_000079D8(sys->sema);
+    e = func_00001310(stream->id, mp->sys, 1);
+    if (e == (StreamEntry *)-1) {
+        func_00007A68(sys->sema);
+        return SCE_MPEG_ERROR_INVALID_VALUE;
+    }
+    func_000022B4(e, 0, 1, &auInfo, &count);
+    if (count != 1) {
+        func_00007A68(sys->sema);
+        return 0x80618001;
+    }
+    if (stream->unk2C == 0) {
+        au->iEsSize = 0;
+        for (;;) {
+            func_000022B4(e, 0, 1, &auInfo, &count);
+            if (count != 1) {
+                func_00007A68(sys->sema);
+                return 0x80618001;
+            }
+            hdr = (u8 *)auInfo.unk[7];
+            if (stream->unk18 & 1) {
+                stream->unk1C = func_00009530(hdr + 2);
+                if (stream->unk1C == -1) {
+                    func_0000237C(e, 1, &count);
+                    continue;
+                }
+                au->ptsMSB = auInfo.unk[3];
+                au->pts = auInfo.unk[4];
+                au->dtsMSB = auInfo.unk[5];
+                au->dts = auInfo.unk[6];
+                stream->unk18 = 0;
+            } else {
+                au->dtsMSB = -1;
+                au->ptsMSB = -1;
+                au->dts = -1;
+                au->pts = -1;
+            }
+            break;
+        }
+        if (attrOut != NULL) {
+            *attrOut = hdr[1];
+        }
+        stream->unk24 = (hdr[1] & 0xF) * 160;
+    }
+    ret = func_00004D2C(mp, stream, 2, au);
+    func_00007A68(sys->sema);
+    return ret;
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegGetPcmAu);
 #endif
 
