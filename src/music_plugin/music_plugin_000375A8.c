@@ -104,7 +104,68 @@ s32 func_000379E4(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" {
+void func_00039074(s32, s32, s32, s32, s32, s32 *, s32 *, s32 *);
+s32 func_00039210(s32);
+}
+
+struct Cmd37A1C {
+    u8 pad0[0x1C];
+    s32 unk1C;
+    u8 pad20[0xC];
+    s32 unk2C;
+    s32 unk30;
+};
+
+extern "C" s32 func_00037A1C(Cmd37A1C *arg0, s32 arg1, s32 *arg2, Cmd37A1C *arg3) {
+    s32 tmp0, tmp4, tmp8;
+    s32 res = 0;
+    *arg2 = 0;
+    s32 mode = arg0->unk1C;
+    if ((u32) mode >= 2U) {
+        res = 0x5001;
+    } else {
+        if (mode == 0) {
+            func_00039074(3, D_00063070.unk4, D_00063070.unk0, D_00063070.unk14, 1, &tmp0, &tmp4, &tmp8);
+        } else {
+            if (D_00063070.unk8 < 1000) {
+                func_00039074(4, D_00063070.unk4, D_00063070.unk0, D_00063070.unk14, 1, &tmp0, &tmp4, &tmp8);
+                if (tmp8 == 4 && D_00063070.unk4 == tmp0) {
+                    res = 0x500A;
+                }
+            } else {
+                tmp8 = 4;
+                tmp0 = D_00063070.unk4;
+            }
+        }
+        D_00063070.unk34 = arg0->unk1C;
+        if (tmp8 == 4) {
+            D_00063070.unk4 = tmp0;
+            D_00063070.unk8 = 0;
+            D_00063070.unkC = -1;
+            D_00063070.unk10 = -1;
+            *arg2 = 2;
+        } else if (tmp8 == 0) {
+            res = 0x5009;
+        } else {
+            D_00063070.unk4 = 1;
+            D_00063070.unk8 = 0;
+            D_00063070.unk20 = tmp8;
+            D_00063070.unkC = -1;
+            D_00063070.unk10 = -1;
+            arg3->unk30 = func_00039210(tmp8);
+            arg3->unk2C = 1;
+            *arg2 = 1;
+        }
+    }
+    arg3->unk1C = arg0->unk1C;
+    func_00038F5C((s32) arg3, res);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000375A8", func_00037A1C);
+#endif
 
 s32 func_00037BC0(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3) {
     *arg2 = 0;
