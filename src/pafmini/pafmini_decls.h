@@ -3667,41 +3667,6 @@ virtual int SetFontStyle(const PhFontStyle &);   /* +0x90 */
 };
 }
 namespace paf {
-class PhXmBar {
-public:
-    void SetListNum(int);
-    void SetFocusIndex(int, int);
-    void Redraw(int, int);
-    void DeleteItem(int, int, float);
-    void InsertItem(int, int);
-    void UpdateItems(int);
-    void AnimIconPlay(int, int, float);
-    void AnimIconStop(int, int);
-    int GetFocusedItemIndex(int);
-    void CloseOff(int, int, float, float);
-    void SelectOut(float);
-    void ScrollDown(float, paf::PhEvent*);
-    void ScrollLeft(float, paf::PhEvent*);
-    void ScrollRight(float, paf::PhEvent*);
-    void ScrollUp(float, paf::PhEvent*);
-    void WidgetType();
-    void SelectIn(float, float, float);
-    void SetOtherItemAlpha(float, float, float);
-    void SetTopAlpha(float, float, float);
-    void SetTopLabelAlpha(float, float, float);
-    void SetOtherTopAlpha(float, float, float);
-    void HideFade(float, float);
-    void SetFade(float, float, float);
-    void SetAlpha(float, float, float);
-    void ShowFade(float, float);
-    void HideLabel(int, float, float);
-    void ShowLabel(int, float, float);
-    void IconSize(int, int, vec4 const&, float, float);
-    void CloseUp(int, int, bool, bool, float, float);
-    void IconMove(vec4 const&, float, float, bool);
-};
-}
-namespace paf {
 #if FW_VERSION >= 150
 #define PAF_XMLIST_P10 0x10
 #else
@@ -3858,12 +3823,6 @@ namespace paf {
 class PhAppearXmItem {
 public:
     void SetDefaultLabelColor(vec4 const&);
-};
-}
-namespace paf {
-class PhCamera {
-public:
-    void SetVirtualScreen(float, float, float);
 };
 }
 #endif

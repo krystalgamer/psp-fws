@@ -110,7 +110,106 @@ s32 func_0004EF84(s32 self_i, s32 out_i) {
 INCLUDE_ASM("nonmatchings/music_plugin_0004EE10", func_0004EF84);
 #endif
 
+#if FW_VERSION == 100
+struct Listener4F050 {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8(s32);
+};
+struct Buf4F050 {
+    s32 data;    /* 0x0 */
+    s32 unk4;
+    s32 samples; /* 0x8 */
+    float time;  /* 0xC */
+    s32 unk10;
+    s32 rate;    /* 0x14 */
+    u8 pad18[0x10];
+};
+struct Self4F050 {
+    u8 pad0[0x10];
+    s32 count;   /* 0x10 */
+    s32 unk14;   /* 0x14 */
+    Buf4F050 *bufs; /* 0x18 */
+    volatile s32 head;    /* 0x1C */
+    volatile s32 tail;    /* 0x20 */
+    s32 active;  /* 0x24 */
+    s32 ch;      /* 0x28 */
+    Listener4F050 *listener; /* 0x2C */
+    s32 lastTime; /* 0x30 */
+    s32 lock;    /* 0x34 */
+};
+extern "C" {
+s32 func_000304BC(s32, s32, s32, s32, s32);
+void func_0004E784(void);
+}
+extern "C" s32 func_0004F050(s32 self_, s32 buf_) {
+    Self4F050 *self = (Self4F050 *) self_;
+    Buf4F050 *buf = (Buf4F050 *) buf_;
+    if (buf == 0) {
+        return 0xF1;
+    }
+    if (self->unk14 == 0 || self->bufs == 0) {
+        return 4;
+    }
+    if (self->active == 0) {
+        return -1;
+    }
+    if (self->tail >= self->count) {
+        return -1;
+    }
+    u32 diff = (u8 *) buf - (u8 *) self->bufs;
+    if (diff % sizeof(Buf4F050) != 0) {
+        return 0xF1;
+    }
+    s32 idx = (s32) (buf - self->bufs);
+    if (idx >= self->count) {
+        return 0xF1;
+    }
+    func_0002DC5C((volatile s32 *) &self->lock);
+    if (idx != self->tail) {
+        func_0002DC98((s32) &self->lock);
+        return 0x44;
+    }
+    if (self->count == idx + 1) {
+        if (self->head == 0) {
+            self->tail = -1;
+        } else {
+            self->tail = 0;
+            if (self->head < 0) {
+                self->head = idx;
+            }
+        }
+    } else if (self->head == idx + 1) {
+        self->tail = -1;
+    } else {
+        self->tail++;
+        if (self->head < 0) {
+            self->head = idx;
+        }
+    }
+    func_0002DC98((s32) &self->lock);
+    s32 rate = buf->rate;
+    s32 samples = buf->samples;
+    s32 data = buf->data;
+    s32 r = func_000304BC(self->ch, rate, samples, data, (s32) func_0004E784);
+    if (r != 0) {
+        if (r != 0x0A1FAFFA) {
+            return -1;
+        }
+    }
+    if (self->listener != 0) {
+        if (self->lastTime < 0) {
+            self->listener->v8((s32) buf->time);
+        } else if (self->lastTime / 1000 != (s32) buf->time / 1000) {
+            self->listener->v8((s32) buf->time);
+        }
+    }
+    self->lastTime = (s32) buf->time;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0004EE10", func_0004F050);
+#endif
 
 #if FW_VERSION == 100
 struct Cb_4F27C {

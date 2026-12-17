@@ -1079,37 +1079,6 @@ virtual int SetFontStyle(const PhFontStyle &);   /* +0x90 */
 };
 }
 namespace paf {
-class PhXmBar {
-public:
-    s32 WidgetType();
-    void DeleteItem(int, int, float);
-    void InsertItem(int, int);
-    void ScrollUp(float, paf::PhEvent*);
-    void ScrollDown(float, paf::PhEvent*);
-    void ScrollLeft(float, paf::PhEvent*);
-    void ScrollRight(float, paf::PhEvent*);
-    void CloseOff(int, int, float, float);
-    void ShowFade(float, float);
-    void HideFade(float, float);
-    void SetFade(float, float, float);
-    void SetOtherItemAlpha(float, float, float);
-    void IconSize(int, int, vec4 const&, float, float);
-    void AnimIconPlay(int, int, float);
-    void AnimIconStop(int, int);
-    void HideLabel(int, float, float);
-    void ShowLabel(int, float, float);
-    int GetFocusedItemIndex(int);
-    void SetFocusIndex(int, int);
-    void SetTopLabelAlpha(float, float, float);
-    void SetAlpha(float, float, float);
-    void SetTopAlpha(float, float, float);
-    void SetOtherTopAlpha(float, float, float);
-    void UpdateItems(int);
-    void SelectOut(float);
-    void SelectIn(float, float, float);
-};
-}
-namespace paf {
 #if FW_VERSION >= 150
 #define PAF_XMLIST_P10 0x10
 #else
@@ -1273,12 +1242,6 @@ namespace paf {
 class PhAppearXmItem {
 public:
     void SetDefaultLabelColor(vec4 const&);
-};
-}
-namespace paf {
-class PhCamera {
-public:
-    void SetVirtualScreen(float, float, float);
 };
 }
 #endif

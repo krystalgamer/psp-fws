@@ -212,7 +212,7 @@ void paf::PhXmBar::ScrollUp(float cxxp1, paf::PhEvent* cxxp2) {
 
 }
 
-void paf::PhXmBar::WidgetType() {
+const char *paf::PhXmBar::WidgetType() {
 
 }
 
@@ -494,7 +494,7 @@ void paf::PhXmBar::ScrollUp(float cxxp1, paf::PhEvent* cxxp2) {
 
 }
 
-void paf::PhXmBar::WidgetType() {
+const char *paf::PhXmBar::WidgetType() {
 
 }
 
@@ -651,7 +651,7 @@ void paf::PhXmBar::ScrollRight(float cxxp1, paf::PhEvent* cxxp2) {
 void paf::PhXmBar::ScrollUp(float cxxp1, paf::PhEvent* cxxp2) {
 }
 
-void paf::PhXmBar::WidgetType() {
+const char *paf::PhXmBar::WidgetType() {
 }
 
 void paf::PhXmBar::SelectIn(float cxxp1, float cxxp2, float cxxp3) {

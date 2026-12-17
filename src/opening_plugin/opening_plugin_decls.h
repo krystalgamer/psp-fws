@@ -83,11 +83,6 @@ public:
 
     T *ptr;
 };
-/* a scene camera */
-class PhCamera : public PhWidget {
-public:
-    int SetVirtualScreen(float w, float h, float z);
-};
 class DateTime {
 public:
     static DateTime Now();

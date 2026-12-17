@@ -437,6 +437,59 @@ public:
     int GetValue(unsigned char *addr, int size);
 };
 
+class PhCamera : public PhWidget {
+public:
+    void SetVirtualScreen(float, float, float);
+};
+
+class PhXmBar : public PhWidget {
+public:
+    static const char *WidgetType();
+    void SetListNum(int);
+    void SetFocusIndex(int, int);
+    void Redraw(int, int);
+    void DeleteItem(int, int, float);
+    void InsertItem(int, int);
+    void UpdateItems(int);
+    void AnimIconPlay(int, int, float);
+    void AnimIconStop(int, int);
+    int GetFocusedItemIndex(int);
+    void CloseOff(int, int, float, float);
+    void CloseUp(int, int, bool, bool, float, float);
+    void SelectOut(float);
+    void SelectIn(float, float, float);
+    void ScrollDown(float, paf::PhEvent *);
+    void ScrollLeft(float, paf::PhEvent *);
+    void ScrollRight(float, paf::PhEvent *);
+    void ScrollUp(float, paf::PhEvent *);
+    void SetOtherItemAlpha(float, float, float);
+    void SetTopAlpha(float, float, float);
+    void SetTopLabelAlpha(float, float, float);
+    void SetOtherTopAlpha(float, float, float);
+    void HideFade(float, float);
+    void SetFade(float, float, float);
+    void SetAlpha(float, float, float);
+    void ShowFade(float, float);
+    void HideLabel(int, float, float);
+    void ShowLabel(int, float, float);
+    void IconSize(int, int, vec4 const &, float, float);
+    void IconMove(vec4 const &, float, float, bool);
+#if FW_VERSION == 100
+    s32 unk330;
+    s32 numColumns;
+    s32 curList;
+    u8 unk33C[0x360 - 0x33C];
+    PhXmBar **columns;
+#else
+    u8 unk4[0x330 - sizeof(paf::PhWidget)];
+    s32 unk330;
+    s32 numColumns;
+    s32 curList;
+    u8 unk33C[0x360 - 0x33C];
+    PhXmBar **columns;
+#endif
+};
+
 class PhText : public PhWidget {
 public:
     PhText(PhWidget *parent, PhAppear *appear);
