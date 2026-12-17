@@ -10,7 +10,114 @@
 INCLUDE_ASM("nonmatchings/pspnet", sceNetConfig80211InfraScanJoinRequest);
 #endif
 
+#if FW_VERSION == 100
+s32 sceNetConfig80211ScanJoinRequest(const char *name, const void *ssid, s32 ssidLen, const void *wepKey, s32 wepKeyLen, s32 powerSave, s32 bssType) {
+    struct SceNet80211ScanParam scanParam;
+    struct SceNet80211Auth auth;
+    struct SceNet80211JoinParam joinParam;
+    u8 ssidBuf[32];
+    struct SceNet80211BssNode *bss;
+    s32 i;
+    s32 ret;
+    s32 scanLen;
+
+    sceNetMemset(&scanParam, 0, sizeof(scanParam));
+    if (ssid != NULL) {
+        sceNetMemcpy(scanParam.ssid, ssid, ssidLen);
+    }
+    scanParam.bssType = bssType;
+    scanParam.ssidLen = ssidLen;
+    {
+        s32 ch = 1;
+        for (i = 0; i < 14; i++) {
+            scanParam.channels[i] = ch++;
+        }
+    }
+    scanParam.unk3C = 1;
+    scanParam.unk40 = 0;
+    scanParam.unk44 = 6;
+    scanParam.unk48 = 100;
+
+    scanLen = sizeof(D_0000A190);
+    sceNetMemset(D_0000A190, 0, sizeof(D_0000A190));
+
+    {
+        struct SceNetIfreq4 req = {{0}};
+        sceNetStrncpy(req.ifr_name, name, IFNAMSIZ);
+        req.args[0] = (s32)&scanParam;
+        req.args[1] = scanLen;
+        req.args[2] = (s32)D_0000A190;
+        ret = _sce_pspnet_ifioctl(NULL, 0xC02069D4, &req, 1);
+        if (ret == 0) {
+            scanLen = req.args[1];
+        }
+    }
+    if (ret < 0) {
+        goto end;
+    }
+    if (scanLen == 0) {
+        ret = 0x80410106;
+        goto end;
+    }
+
+    memset(ssidBuf, 0, sizeof(ssidBuf));
+    if (ssid != NULL) {
+        sceNetMemcpy(ssidBuf, ssid, ssidLen);
+    }
+
+    for (bss = D_0000A190; bss != NULL; bss = bss->next) {
+        if (ssidLen != 0 && sceNetMemcmp(bss->desc.ssid, ssidBuf, 0x20) != 0) {
+            continue;
+        }
+        sceNetMemset(&auth, 0, sizeof(auth));
+        if (wepKey != NULL) {
+            if (wepKeyLen != 5 && wepKeyLen != 13) {
+                ret = 0x80410103;
+                goto end;
+            }
+            auth.mode = 1;
+            auth.wepFlag = 1;
+            for (i = 0; i < 4; i++) {
+                if (wepKeyLen == 5) {
+                    auth.keys[i].keyType = 1;
+                } else if (wepKeyLen == 13) {
+                    auth.keys[i].keyType = 2;
+                }
+                sceNetMemcpy(auth.keys[i].key, wepKey, wepKeyLen);
+            }
+        } else {
+            auth.mode = 0;
+            auth.wepFlag = 0;
+        }
+        ret = sceNetConfig80211SetAuth(name, (s32)&auth);
+        if (ret < 0) {
+            goto end;
+        }
+        ret = sceNetConfig80211SetPowerSave(name, powerSave);
+        if (ret < 0) {
+            goto end;
+        }
+        sceNetMemset(&joinParam, 0, sizeof(joinParam));
+        joinParam.desc = bss->desc;
+        {
+            struct SceNetIfreq2 req = {{0}};
+            sceNetStrncpy(req.ifr_name, name, IFNAMSIZ);
+            req.args[0] = (s32)&joinParam;
+            ret = _sce_pspnet_ifioctl(NULL, 0xC01869D6, &req, 1);
+        }
+        if (ret == 0) {
+            break;
+        }
+    }
+    if (bss == NULL) {
+        ret = 0x80410107;
+    }
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet", sceNetConfig80211ScanJoinRequest);
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet", sceNetConfig80211ScanCreateRequest);
 

@@ -3474,7 +3474,74 @@ INCLUDE_ASM("nonmatchings/isofs", func_0000756C);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_000073FC(s32 status, IsofsUnit *unit) {
+    u32 req[8];
+    char oldUmdId[32];
+    s32 ret;
+
+    if (status != 2) {
+        return 0;
+    }
+    if (unit == NULL) {
+        return 0x80010016;
+    }
+    memcpy(oldUmdId, unit->umdId, 32);
+    ret = sceBLKStartFeatures(unit->blockDev, unit->unitNum, 1, 0, 0, 0, 0);
+    if (ret < 0) {
+        return ret;
+    }
+    req[0] = 1;
+    req[1] = 1;
+    while (1) {
+        ret = isofs_get_pvd(unit->blkDev, unit->blockDev, unit->unitNum, req);
+        if (ret == 0) {
+            break;
+        }
+        if (ret == (s32)0x80210001) {
+            continue;
+        }
+        if (ret == (s32)0x802110A0 || ret == (s32)0x802110A1) {
+            return 0x80210003;
+        }
+    }
+    if (memcmp(oldUmdId, unit->umdId, 32) == 0) {
+        return 0;
+    }
+    while (1) {
+        ret = isofs_get_umdpfi(unit->blkDev, unit->blockDev, unit->unitNum);
+        if (ret == 0) {
+            break;
+        }
+        if (ret == (s32)0x80210001) {
+            continue;
+        }
+        if (ret == (s32)0x802110A0 || ret == (s32)0x802110A1) {
+            return 0x80210003;
+        }
+    }
+    req[0] = 1;
+    req[1] = 1;
+    while (1) {
+        func_00002374(unit);
+        ret = sceIsofsGetPathTable(unit, req);
+        if (ret == 0) {
+            break;
+        }
+        if (ret == (s32)0x80210001) {
+            continue;
+        }
+        if (ret == (s32)0x802110A0 || ret == (s32)0x802110A1) {
+            return 0x80210003;
+        }
+    }
+    unit->mountState = 2;
+    sceUmdSetDriveStatus(4);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/isofs", func_000073FC);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

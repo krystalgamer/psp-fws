@@ -361,6 +361,51 @@ struct SceNetIfreq2 { char ifr_name[IFNAMSIZ]; s32 args[2]; };
 struct SceNetIfreq3 { char ifr_name[IFNAMSIZ]; s32 args[3]; };
 struct SceNetIfreq4 { char ifr_name[IFNAMSIZ]; s32 args[4]; };
 
+struct SceNet80211ScanParam {
+    u32 bssType;            /* 0x00 */
+    u8 pad04[6];            /* 0x04 */
+    u8 channels[14];        /* 0x0A */
+    u8 ssidLen;             /* 0x18 */
+    u8 pad19[3];            /* 0x19 */
+    u8 ssid[32];            /* 0x1C */
+    u32 unk3C;              /* 0x3C */
+    u32 unk40;              /* 0x40 */
+    u32 unk44;              /* 0x44 */
+    u32 unk48;              /* 0x48 */
+};
+
+struct SceNet80211WepKey {
+    u32 keyType;            /* 0x00 */
+    u8 key[16];             /* 0x04 */
+};
+
+struct SceNet80211Auth {
+    u32 mode;               /* 0x00 */
+    u32 wepFlag;            /* 0x04 */
+    u32 unk08;              /* 0x08 */
+    struct SceNet80211WepKey keys[4]; /* 0x0C */
+    u8 pad5C[0x44];         /* 0x5C..0x9F */
+};
+
+struct SceNet80211BssDesc {
+    u8 bssid[8];            /* 0x00 */
+    u8 ssid[32];            /* 0x08 */
+    u8 pad28[0x28];         /* 0x28 */
+};
+
+struct SceNet80211BssNode {
+    struct SceNet80211BssNode *next; /* 0x00 */
+    struct SceNet80211BssDesc desc;  /* 0x04 */
+    u8 pad54[0x54];                  /* 0x54..0xA7 */
+};
+
+struct SceNet80211JoinParam {
+    struct SceNet80211BssDesc desc;  /* 0x00 */
+    u8 pad50[0x14];                  /* 0x50..0x63 */
+};
+
+extern struct SceNet80211BssNode D_0000A190[16];
+
 /* sceNetConfig{Get,Set}IfEvent* data (ifr_data) */
 struct SceNetIfEvent {
     s32 unk0;
