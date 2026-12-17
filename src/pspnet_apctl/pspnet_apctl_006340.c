@@ -915,7 +915,88 @@ INCLUDE_RODATA("nonmatchings/pspnet_apctl_006340", D_00010888);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_00006A14(const char *ifname, void *func, s32 stackSize, s32 prio, s32 a4, SceNetApctlIpParam *param) {
+    struct {
+        char ifname[16];
+        s32 a;
+        s32 b;
+        s32 c;
+        s32 d;
+    } req1;
+    struct {
+        char ifname[16];
+        char user[0x80];
+        char pass[0x80];
+        s32 a;
+        s32 b;
+    } req2;
+    s32 ret;
+
+    if (D_00013F20 != NULL) {
+        return 0x80000020;
+    }
+    D_00013F20 = &D_00009F24;
+    memset(D_00013F20, 0, sizeof(*D_00013F20));
+    ret = _sce_pspnet_pppoe_init(ifname);
+    if (ret < 0) {
+        goto err_init;
+    }
+    D_00013F20->cb = func;
+    D_00013F20->param = *param;
+    if ((D_00013F20->sock = sceNetInetSocket(2, 2, 0)) < 0) {
+        ret = 0x80410381;
+        goto err_sock;
+    }
+    __builtin_memset(&req1, 0, sizeof(req1));
+    strncpy(req1.ifname, D_00010DA4, 16);
+    req1.a = 100;
+    req1.b = 2;
+    req1.c = 10;
+    req1.d = 10;
+    if (_sce_pspnet_ioctl_wait(D_00013F20->sock, 0x8020697A, &req1) < 0) {
+        ret = 0x80410382;
+        goto err_ioctl;
+    }
+    memset(&req2, 0, sizeof(req2));
+    strncpy(req2.ifname, D_00010DA4, 16);
+    __builtin_memcpy(req2.user, param->user, sizeof(req2.user));
+    __builtin_memcpy(req2.pass, param->pass, sizeof(req2.pass));
+    req2.a = 300;
+    req2.b = 10;
+    if (_sce_pspnet_ioctl_wait(D_00013F20->sock, 0x81186979, &req2) < 0) {
+        ret = 0x80410382;
+        goto err_ioctl;
+    }
+    if ((D_00013F20->sema = sceKernelCreateSema("SceNetPppoeClient", 0, 0, 1, NULL)) < 0) {
+        ret = D_00013F20->sema;
+        goto err_ioctl;
+    }
+    if ((D_00013F20->thid = sceKernelCreateThread("SceNetPppoeClient", func_00006D34, prio, stackSize, 0, NULL)) < 0) {
+        ret = D_00013F20->thid;
+        goto err_sema;
+    }
+    ret = sceKernelStartThread(D_00013F20->thid, 0, NULL);
+    if (ret < 0) {
+        goto err_thid;
+    }
+    return 0;
+
+err_thid:
+    sceKernelDeleteThread(D_00013F20->thid);
+err_sema:
+    sceKernelDeleteSema(D_00013F20->sema);
+err_ioctl:
+    sceNetInetClose(D_00013F20->sock);
+err_sock:
+    _sce_pspnet_pppoe_term();
+err_init:
+    D_00013F20 = NULL;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006A14);
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006D34);
 
