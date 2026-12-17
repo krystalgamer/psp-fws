@@ -36,7 +36,8 @@ typedef struct {
 /* prfile_mod.c mount state (0x4C bytes, cleared on the last umount). */
 typedef struct {
     s32 unit; /* 0x0, -1 = none */
-    u8 pad4[0x48];
+    u8 pad4[8];
+    char devName[0x40]; /* 0xC */
 } FatmsMountInfo;
 
 /* Per-iob private block checked by check_heap_alive: mode 0x10 = file, 2 = directory.
@@ -87,7 +88,7 @@ typedef struct {
     s32 unk34; /* 0x34 */
     s32 unk38; /* 0x38 */
     u32 dirtyMask; /* 0x3C, dirty sectors of the directory buffer */
-    u8 pad40[4];
+    u32 unk40; /* 0x40 */
     s32 unk44; /* 0x44 */
     u8 pad48[4];
     u32 unk4C; /* 0x4C (2.01+: 0x5C), flags: 2 = buffer dirty, 0x10 */
@@ -149,7 +150,8 @@ typedef struct {
     s32 unk28;
     u8 pad2C[4];
     s32 unk30;
-    u8 pad34[8];
+    u8 pad34[4];
+    s32 unk38;
     s32 unk3C;
     s32 unk40;
     u8 pad44[4];
@@ -164,9 +166,22 @@ typedef struct {
 #if FW_VERSION >= 201
     u8 pad5C[0x700 - 0x6C];
 #else
-    u8 pad5C[0x264 - 0x5C];
+    u8 pad5C[0x260 - 0x5C];
+    s8 index; /* 0x260 */
+    u8 pad261[3];
 #endif
 } PfFile;
+
+typedef struct {
+    s8 drive; /* 0x0 */
+    u8 pad1[0x10F];
+    s32 unk110; /* 0x110 */
+    u8 pad114[0x11A];
+    s8 index; /* 0x22E */
+    char path[0x105]; /* 0x22F */
+    s32 unk334; /* 0x334 */
+    s32 unk338; /* 0x338 */
+} PfFindRec;
 
 /* Volume geometry from the boot sector (D_0002790C is the current one; 0x28 bytes). */
 typedef struct {
@@ -180,7 +195,9 @@ typedef struct {
     u32 fatSectors; /* 0x10, sectors per FAT */
     u32 rootCluster; /* 0x14, FAT32 root directory cluster */
     u16 unk18; /* 0x18, power of two <= 0x80, else 1 */
-    u8 pad1A[6];
+    u16 unk1A; /* 0x1A, FSInfo sector */
+    u16 unk1C; /* 0x1C, backup boot sector */
+    u8 pad1E[2];
     u16 unk20; /* 0x20 */
     u8 pad22[2];
     u32 unk24; /* 0x24 */
@@ -493,6 +510,7 @@ extern SceUID D_00019958;
 extern SceUID D_00019960;
 extern M2C_UNK D_00019AD4;
 extern s32 D_00019B00;
+extern s8 D_000193FE;
 extern s8 D_00019B04;
 extern s32 D_00019E04;
 extern s32 D_00019E08; /* PrFILE errnum */
@@ -501,6 +519,8 @@ extern s32 D_00019E10[26]; /* last driver error per drive, index drive - 'A' */
 extern s32 D_00019E14[];
 extern s32 D_00019E18[];
 extern s8 D_00019E1C;
+extern u32 D_00019E20[];
+extern s8 D_00019E24;
 extern PfDrives D_00019E28;
 extern PfSavedEnt D_00019E2C;
 extern s32 D_0001A040;
@@ -528,6 +548,7 @@ extern u32 *D_0001BD00;
 extern u32 *D_0001BD40;
 extern u32 *D_0001BEC0;
 extern PfFile D_0001BEFC[10];
+extern u8 D_0001D6E4[];
 extern char D_00023B8C[]; /* "prfile_mod.c:%s:driver deleted\n" */
 extern M2C_UNK D_0002411C;
 extern const char D_000241C8[]; /* "msstor0:" */
@@ -549,11 +570,14 @@ extern s32 D_00027908;
 extern PfGeometry D_0002790C;
 extern PfGeometry D_0002790E;
 extern PfDirCursor D_00027934;
+extern s32 D_0002798C;
+extern s8 D_00027B94;
 extern char D_00027B98[]; /* name being created */
 extern s8 D_00027C98;
 extern char D_00027C99[];
 extern u32 D_00027CC4[1]; /* per drive: first freed cluster hint */
 extern PfDrive *D_00027CC8[1]; /* per drive (index drive - A; one drive in 1.00) */
+extern u8 D_00027CCC[];
 extern u32 D_00027DC4[1];
 extern s32 D_00027DCC; /* short-name tail position */
 extern s8 D_00027DD0[1]; /* per drive: 1 = flush after each operation */
@@ -643,7 +667,11 @@ s32 func_00001CD0_v151(u32 attr);
 s32 func_00001CD8(u32 attr);
 s32 func_00001DCC(FatmsPrivate *priv, SceIoDirent *dirent);
 s32 func_00001F98();
+#if FW_VERSION == 100
+s32 func_00001FA4(SceIoIob *iob, const char *fsName, const char *devName, s32 mode);
+#else
 s32 func_00001FA4(s32);
+#endif
 s32 func_000026FC(void);
 M2C_UNK func_00002708();
 s32 func_00002778(s32);
@@ -684,7 +712,7 @@ void func_000047C8(SceIoIob *iob);
 void func_000047E4(void);
 void func_00004800(void);
 void func_0000481C(void);
-s32 func_000048B8(SceMsStubMsg *msg); /* run one stub request */
+void func_000048B8(SceMsStubMsg *msg); /* run one stub request */
 void func_00004950(SceIoIob *iob);
 void func_00004A58(void);
 void func_00004A74(void);
@@ -777,7 +805,7 @@ void func_00009F90(FatDirEnt *de, s8 create);
 s32 func_00009FA0(s32);
 void func_0000A128(void);
 s32 func_0000A3AC(PfDirCursor *cur);
-s32 func_0000A460(s8 drive, s32 a1, s32 a2, s32 a3, s32 a4);
+s32 func_0000A460(s32 idx, u32 sec, u32 dirClus, s32 total, s32 skip);
 s32 func_0000A698(s32 a0, s32 a1, s32 a2);
 s32 func_0000A714(s32 a0, s32 a1, s32 n);
 s32 func_0000A744(s32 a0, s32 a1, s32 a2);
@@ -791,7 +819,7 @@ s32 func_0000ABF8(PfFile *fp);
 s32 func_0000ACF8(void);
 s32 func_0000AD4C(void);
 s32 func_0000AE30(); /* 1.00: (const char *path) select the drive/dir of a path */
-s32 func_0000B1D8(s32, s32);
+s32 func_0000B1D8(PfFile *file, s32 openFlag);
 void func_0000B418(u8 *p, u32 v);
 s32 func_0000B440(const char *path, s8 mode);
 s32 func_0000B440_v201(s32, s32, s32);
@@ -861,7 +889,11 @@ s32 func_00011430(s32, s32, s32);
 s32 func_000118E4(const char *s);
 s32 func_00012280(void);
 void func_000122FC(void);
+#if FW_VERSION == 100
+s32 func_00012480(const char *path);
+#else
 s32 func_00012480(s32);
+#endif
 s32 func_00012710(s32 mode);
 s32 func_00012788(void);
 s32 func_000128A4(s32, s32);
@@ -885,7 +917,7 @@ void func_000137DC(void *arg0);
 s32 func_00013A44(s32, s32);
 void func_00013B38(s32 arg0, s32 arg1);
 void func_00013E3C(void);
-s32 func_00014220(u8 attr);
+s32 func_00014220(s32 attr);
 void *func_0001443C(SceUID heapid, SceSize size);
 char *func_0001444C(char *d, const char *s);
 SceUID func_00014458(const char *file, s32 flags, SceMode mode);
@@ -963,7 +995,7 @@ void func_00023368(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_00023384(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 #endif
 void *get_heap(SceUID *heap, SceSize size);
-void memset(void *s, s32 c, SceSize n);
+void *memset(void *s, s32 c, SceSize n);
 s32 module_start(void);
 s32 prErr(s32 err);
 s32 sceFatMS_driver_BCB9DEDB(void);

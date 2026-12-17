@@ -4487,7 +4487,96 @@ s32 func_000068C0(void) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+SceUID sceKernelCreateMsgPipe(const char *name, s32 part, u32 attr, s32 size, void *opt) {
+    SceSysmemPartitionInfo info;
+    SceSysmemUidCB *uid;
+    void *buf = NULL;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+    s32 intr;
+    SceUID memid;
+    s32 ret;
+    s32 uidAttr;
+    SceMsgPipe *mpp;
+    SceWaitQ *wq;
+
+    if (k1IsUserMode() && __builtin_expect(IS_USER_ADDR(name) == 0, 0)) {
+        goto err_addr;
+    }
+    if (k1IsUserMode() && IS_USER_ADDR((u32)opt | ((u32)opt + 4)) == 0) {
+    err_addr:
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        goto err_intr;
+    }
+    if (attr & ~0x51FFU) {
+        goto err_attr;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    info.size = sizeof(info);
+    ret = sceKernelQueryMemoryPartitionInfo(part, &info);
+    if (ret != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return ret;
+    }
+    if (k1IsUserMode() && (info.attr & 3) != 3) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    memid = 0;
+    if (size != 0) {
+        memid = sceKernelAllocPartitionMemory(part, "threadman mpipe", (attr >> 14) & 1, size, NULL);
+        if (memid <= 0) {
+            sceKernelCpuResumeIntr(intr);
+            setK1(oldK1);
+            return 0x80020190;
+        }
+        buf = sceKernelGetBlockHeadAddr(memid);
+    }
+    if (k1IsUserMode()) {
+        uidAttr = 0xFF;
+    } else {
+        uidAttr = attr & 0xFF;
+    }
+    ret = sceKernelCreateUID(g_threadmanInfo.uidMsgPipeType, name, uidAttr, &uid);
+    if (ret != 0) {
+        if (memid > 0) {
+            sceKernelFreePartitionMemory(memid);
+        }
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return ret;
+    }
+    mpp = UID_CB_TO_DATA(uid, g_threadmanInfo.uidMsgPipeType, SceMsgPipe);
+    wq = UID_CB_TO_DATA(uid, g_threadmanInfo.uidWaitQType, SceWaitQ);
+    ret = uid->uid;
+    mpp->unk0 = opt;
+    wq->attr = attr;
+    mpp->readPtr = buf;
+    mpp->bufSize = size;
+    mpp->writePtr = buf;
+    mpp->usedSize = 0;
+    mpp->buf = buf;
+    mpp->unk4 = 0;
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x4F, ra, 1, ret);
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+err_attr:
+    setK1(oldK1);
+    return 0x80020191;
+err_intr:
+    setK1(oldK1);
+    return 0x80020064;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", sceKernelCreateMsgPipe);
 #endif
 

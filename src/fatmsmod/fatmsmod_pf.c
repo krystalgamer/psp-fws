@@ -663,7 +663,48 @@ INCLUDE_RODATA("nonmatchings/fatmsmod_pf", D_00024110);
 
 INCLUDE_RODATA("nonmatchings/fatmsmod_pf", D_0002411C);
 
+#if FW_VERSION == 100
+s32 func_00005444(SceSize args, void *argp) {
+    u32 bits;
+    s32 ret;
+
+    D_0001A040 = sceKernelCreateEventFlag("SceCheckMsIns", 0, 0, NULL);
+    if (D_0001A040 < 0) {
+        return D_0001A040;
+    }
+    if (sceIoDevctl((const char *)&D_0002411C, 0x0203D802, &D_0001A040, 4, &D_00019AD4, 4) < 0) {
+        return -1;
+    }
+    for (;;) {
+        sceKernelWaitEventFlag(D_0001A040, 3, 0x21, &bits, NULL);
+        if (bits & 1) {
+            func_00006694(0, 0x10);
+            sceKernelDelayThread(10000);
+            ret = auto_assign_func();
+            if (ret < 0) {
+                Kprintf("ms_drv/ms_ins.c:%s:Cannot assign, res:0x%x\n", "Check_MS_Ins", ret);
+            }
+        }
+        if (bits & 2) {
+            func_00006694(0, 0x20);
+            free_heap_all();
+            ret = sceIoUnassign("ms0:");
+            if (ret != 0 && ret != (s32)0x80020321) {
+                Kprintf("ms_drv/ms_ins.c:%s:Unassign fail, res:0x%x\n", "Check_MS_Ins", ret);
+            } else {
+                if (func_00003A50(0, 2) < 0) {
+                    Kprintf("ms_drv/ms_ins.c:%s:Callback fail\n", "Check_MS_Ins");
+                }
+            }
+        }
+        if ((bits & 1) == 0 && (bits & 2) == 0) {
+            Kprintf("ms_drv/ms_ins.c:%s:Unknown pattern\n", "Check_MS_Ins");
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005444);
+#endif
 
 #if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005B74);
@@ -686,18 +727,28 @@ s32 func_00005D18(s32 *flag) {
     } else {
         v = 0;
     }
+#if FW_VERSION == 100
+    ret = sceIoDevctl("msstor0:", 0x0211D814, &v, 4, NULL, 0);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = sceIoDevctl("msstor0:", 0x0210D816, NULL, 0, NULL, 0);
+#else
     ret = sceIoDevctl(D_000241C8, 0x0211D814, &v, 4, NULL, 0);
     if (ret < 0) {
         return ret;
     }
     ret = sceIoDevctl(D_000241C8, 0x0210D816, NULL, 0, NULL, 0);
+#endif
     if (ret >= 0) {
         return 0;
     }
     return ret;
 }
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/fatmsmod_pf", D_000241C8);
+#endif
 
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005DA4);
 
@@ -717,7 +768,46 @@ s32 func_000041D0(void) {
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005134);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION == 100
+s32 func_000041D8(void) {
+    SceUID fd;
+    s32 mode;
+
+    if (D_0002B5CC != -1) {
+        return 0x80000020;
+    }
+    strcpy(&D_00019B04, "msstor0p1:");
+    mode = 3;
+    fd = sceIoOpen(&D_00019B04, 3, 0);
+    if (fd < 0) {
+        mode = 1;
+        fd = sceIoOpen(&D_00019B04, 1, 0);
+        if (fd < 0) {
+            strcpy(&D_00019B04, "msstor0:");
+            mode = 3;
+            fd = sceIoOpen(&D_00019B04, 3, 0);
+            if (fd < 0) {
+                mode = 1;
+                fd = sceIoOpen(&D_00019B04, 1, 0);
+                if (fd < 0) {
+                    D_0002B5CC = -1;
+                    D_00019B04 = 0;
+                    D_00019B00 = 0;
+                    Kprintf("ms_drv/ms_drv.c:%s:Cannot Open, err=0x%x\n", "open_block_dev", fd);
+                    return fd;
+                }
+            }
+        }
+    }
+    D_0002B5CC = fd;
+    if (mode == 3) {
+        D_00019B00 = 0;
+    } else if (mode == 1) {
+        D_00019B00 = 1;
+    }
+    return 0;
+}
+#elif FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000041D8);
 #endif
 
@@ -739,7 +829,7 @@ static inline s32 ms_is_inserted(void) {
 
 static inline SceUID ms_open(void) {
     if (ms_is_inserted()) {
-        return sceIoOpen(D_000241C8, 1, 0);
+        return sceIoOpen("msstor0:", 1, 0);
     }
     return -1;
 }
@@ -1373,7 +1463,111 @@ INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000057F0);
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005868);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_000048B8(SceMsStubMsg *msg) {
+    s8 cmd = msg->cmd;
+
+    msg->ret = 0;
+    if (cmd != 0xE && cmd != 0xF) {
+        func_0000A128();
+    }
+    switch (cmd) {
+    case 0x00:
+        msg->ret = (s32)func_0000CB14((const char *)msg->p2, msg->p0);
+        break;
+    case 0x01:
+        msg->ret = func_0000F95C(msg->p2, msg->p3);
+        break;
+    case 0x02:
+        msg->ret = func_0000F7D8((void *)msg->p2);
+        break;
+    case 0x03:
+        msg->ret = func_0000FF1C(msg->p3, msg->p0, msg->p1, msg->p2);
+        break;
+    case 0x04:
+        msg->ret = func_00011AB4(msg->p3, msg->p0, msg->p1, msg->p2);
+        break;
+    case 0x05:
+        msg->ret = func_00011910((PfFile *)msg->p2, msg->p1, msg->p0);
+        break;
+    case 0x06:
+        msg->ret = func_00010238(msg->p2, msg->p0, msg->p3);
+        break;
+    case 0x07:
+        msg->ret = func_00012480((const char *)msg->p2);
+        break;
+    case 0x08:
+        msg->ret = func_00012964(msg->p2, msg->p3);
+        break;
+    case 0x09:
+        msg->ret = func_0000DCF4(msg->p2);
+        break;
+    case 0x0A:
+        msg->ret = func_0000E5F8(msg->p2);
+        break;
+    case 0x0B:
+        msg->ret = func_0000C120(msg->p2);
+        break;
+    case 0x0C:
+        msg->ret = func_0000D440((const char *)msg->p2, (PfStat *)msg->p3);
+        break;
+    case 0x0D:
+        msg->ret = func_00015908((const char *)msg->p2, msg->p0);
+        break;
+    case 0x0E:
+        msg->ret = func_0000E318(msg->p2);
+        break;
+    case 0x0F:
+        msg->ret = func_0000CC94(msg->drive, msg->p2);
+        break;
+    case 0x10:
+        msg->ret = func_0000C7E8(msg->drive, msg->p0);
+        break;
+    case 0x11:
+        msg->ret = func_0000F8F8((PfFile *)msg->p2);
+        break;
+    case 0x12:
+        msg->ret = func_0000F8A4((PfFile *)msg->p2);
+        break;
+    case 0x13:
+        msg->ret = func_0000CC88();
+        break;
+    case 0x14:
+        msg->ret = func_0000D558(msg->drive, (PfDiskInfo *)msg->p2);
+        break;
+    case 0x15:
+        msg->ret = func_0000EC18(msg->drive, msg->p2);
+        break;
+    case 0x16:
+        msg->ret = func_0001815C(msg->drive, (PfVolLabel *)msg->p2);
+        break;
+    case 0x17:
+        msg->ret = func_0000EA3C(msg->drive);
+        break;
+    case 0x18:
+        msg->ret = func_000155DC((const char *)msg->p2, msg->p0);
+        break;
+    case 0x19:
+        msg->ret = func_0000C3C0(msg->x0);
+        break;
+    case 0x1A:
+        msg->ret = func_00013EE0(msg->p3, msg->x1, msg->p0);
+        break;
+    case 0x1B:
+        msg->ret = func_0001337C(msg->x2);
+        break;
+    case 0x22:
+        msg->ret = func_0000F2CC((const char *)msg->p2, (PfDate *)msg->p3, (PfTime *)msg->p4, (PfDate *)msg->p5, (PfTime *)msg->p6);
+        break;
+    case 0x30:
+        msg->ret = func_0000E5E8();
+        break;
+    default:
+        msg->ret = 0xD;
+        break;
+    }
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000048B8);
 #endif
 

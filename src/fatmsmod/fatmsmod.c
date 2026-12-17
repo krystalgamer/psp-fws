@@ -1623,7 +1623,90 @@ char *func_00001A18(char *s) {
     return s + strlen(s) - 1;
 }
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_0000152C(SceIoIob *iob, const char *name) {
+    PfStat unused;
+    SceUID heap;
+    FatmsPrivate *priv;
+    const char *p;
+    s32 slashes;
+    s32 chars;
+    char *pathBuf;
+    char *last;
+    s32 err;
+
+    (void)unused;
+    if (check_reload_status(1, NULL) < 0) {
+        Kprintf(D_00023B8C, "df_dopen");
+        return 0x80010013;
+    }
+    priv = get_heap(&heap, 0x8AC);
+    if (priv == NULL) {
+        return 0x8001000C;
+    }
+    memset(priv, 0, 0x8AC);
+    priv->mode = 2;
+    if (strlen(name) >= 0x53E) {
+        free_heap(heap, priv);
+        return 0x80010016;
+    }
+    p = name;
+    slashes = 0;
+    chars = 0;
+    for (;;) {
+        if (*p == ' ') {
+            p++;
+        } else if (*p == '/') {
+            slashes++;
+            if (slashes >= 2) {
+                break;
+            }
+            p++;
+        } else if (*p++ != '\0') {
+            if (p > name + 0x540) {
+                free_heap(heap, priv);
+                return 0x80010016;
+            }
+            chars++;
+        } else {
+            break;
+        }
+    }
+    if (chars == 0) {
+        if (slashes >= 2) {
+            free_heap(heap, priv);
+            return 0x80010016;
+        }
+        if (add_drive_name((char *)priv + 0xC, "*", iob->i_unit) < 0) {
+            free_heap(heap, priv);
+            return 0x80010016;
+        }
+    } else {
+        pathBuf = (char *)priv + 0xC;
+        if (add_drive_name(pathBuf, name, iob->i_unit) < 0) {
+            free_heap(heap, priv);
+            return 0x80010016;
+        }
+        last = func_00001A18(pathBuf);
+        if (*last == '/') {
+            *last = '\0';
+        }
+        if (stub_pf_fstat(pathBuf, (PfStat *)((u8 *)priv + 0x54C)) < 0) {
+            err = stub_pf_errnum();
+            free_heap(heap, priv);
+            return prErr(err);
+        }
+        if (*func_00001A18(pathBuf) != '/') {
+            strcat(pathBuf, "/");
+        }
+        strcat(pathBuf, "*");
+    }
+    iob->i_private = priv;
+    priv->dirHeap = heap;
+    priv->unk4 = 0;
+    return 0;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod", func_0000152C);
 #endif
 
