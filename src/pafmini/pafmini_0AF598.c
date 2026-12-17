@@ -779,7 +779,23 @@ s32 func_000B1CEC(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B1F74);
+struct Buf_CCA28_In { u8 arr[20]; };
+struct Buf_CCA28 { s16 _0; u8 _2; u8 f03; u8 f04; struct Buf_CCA28_In in; };
+extern u8 D_001359BC[], D_001359BE, D_001359C3;
+extern u8 *D_00135994;
+extern u8 D_001359C2;
+void func_000A60AC(void);
+
+void func_000B1F74(void) {
+    func_000A60AC();
+    D_001359BC[0] = 0x20;
+    D_001359BE = ((struct Buf_CCA28 *)D_00135994)->f04;
+    D_001359C2 = ((struct Buf_CCA28 *)D_00135994)->f04 - ((struct Buf_CCA28 *)D_00135994)->f03;
+    D_001359C3 = D_001359C2;
+    if (((struct Buf_CCA28 *)D_00135994)->f04 < 0x14) {
+        ((struct Buf_CCA28 *)D_00135994)->in.arr[((struct Buf_CCA28 *)D_00135994)->f04] = 0;
+    }
+}
 
 struct S_B2028 { s32 f0; s32 f4; s32 f8; s32 fC; s32 f10; };
 extern s32 D_00134800;
@@ -1190,7 +1206,7 @@ void func_000B4988_v100(s16 a) {
 }
 
 extern s16 func_000B4C7C(u8 *, u8 *);
-extern s16 func_000B5F2C(s32);
+extern s16 func_000B5F2C(u8 *);
 extern s16 func_000B6104(void);
 extern u16 D_00138018;
 extern u8 D_00137FD4, D_00135DF7;
@@ -1664,7 +1680,45 @@ void func_000B5EA8(u8 *arg0, u8 *arg1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B5F2C);
+struct S_D09E0_In { u8 arr[8]; };
+struct S_D09E0_Mid { s32 _0; struct S_D09E0_In in; };
+struct S_D09E0_Sub { s32 _0[12]; struct S_D09E0_Mid mid; };
+extern u8 D_00135DF0[];
+
+s16 func_000B5F2C(u8 *arg0) {
+    u8 f4;
+    s16 f6;
+    s16 f8;
+    u8 fA;
+
+    f8 = 0;
+    D_00135DF0[f8++] = f4 = *arg0++;
+    f6 = 1;
+    switch (fA = f4 & 3) {
+        case 0:
+            break;
+        case 1:
+        case 2:
+        case 3:
+            if (f4 & 4) {
+                D_00135DF0[f8++] = ((struct S_D09E0_Sub *)D_00134810)->mid.in.arr[fA];
+            } else {
+                D_00135DF0[f8++] = *arg0++;
+                f6++;
+            }
+            break;
+    }
+    if (f4 & 8) {
+        if ((f4 & 7) == 4) {
+            D_00135DF0[f8++] = D_00134810->f34;
+        } else {
+            D_00135DF0[f8++] = *arg0++;
+            f6++;
+        }
+    }
+    D_00135DF0[f8] = 0xFF;
+    return f6;
+}
 
 extern u8 D_00137FAB;
 extern u8 D_00135DEF;
@@ -4735,7 +4789,21 @@ done:
     return idx;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C1434);
+struct S_DBEE8 { u8 _0[4]; u8 f04; u8 f05; u8 _6[8]; u8 f0E; u8 _F[10]; u8 f19; u8 _1A[8]; u8 f22; };
+struct S_7C70_InB { u8 arr[100]; };
+struct S_7C70_OutB { s32 _0; struct S_7C70_InB in; };
+extern u8 D_00137BEC[];
+
+void func_000C1434(s32 arg0) {
+    if ((*(s16 *)&D_00137FCE) != 0) {
+        ((struct S_DBEE8 *)arg0)->f22 = (*(u8 *)&D_00135940) - D_00137FCE;
+    } else if ((*(s16 *)D_0013595E) == 1 || (((struct S_DBEE8 *)arg0)->f0E & 4)) {
+        if ((*(s16 *)&D_00135940) >= 3 && ((struct S_DBEE8 *)arg0)->f19 == 0 && ((struct S_DBEE8 *)arg0)->f05 == 0 && ((struct S_DBEE8 *)arg0)->f04 == 0 &&
+            ((struct S_7C70_OutB *)D_00137BEC)->in.arr[D_00136CD6 + D_001358E8 + (*(s16 *)&D_00135940) - 1] == 0xC6) {
+            ((struct S_DBEE8 *)arg0)->f22 = (*(u8 *)&D_00135940) - 1;
+        }
+    }
+}
 
 extern s16 D_00134A92;
 struct S_DBFFC_Ent {
@@ -5005,7 +5073,156 @@ s16 func_000C20D8(s32 a, s16 arg1) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C21BC);
+struct S_DCC70 {
+    u8 f00; u8 f01; u8 f02; u8 f03; u8 f04; u8 f05; u8 f06; u8 f07;
+    u8 f08; u8 _09[6]; u8 f0F; u8 f10; u8 f11; u8 f12; u8 _13[5];
+    u8 f18; u8 f19; u8 f1A;
+};
+struct S_DCC70_A { u8 _0[0xA]; s16 f0A; };
+struct S_7C70_In { u8 arr[100]; };
+struct S_7C70_Out { s32 _0; struct S_7C70_In in; };
+extern s16 D_00137BE0;
+extern u8 D_000DB994[];
+extern u8 D_000DB99C[];
+s16 func_000C2C1C(void *);
+s32 func_000C2EC0(void *);
+
+#define A0 ((struct S_DCC70 *)arg0)
+void func_000C21BC(void *arg0) {
+    s16 f04;
+    s16 f06;
+    s16 f08;
+    s16 f0A;
+    u8 f0C;
+    u8 f0D;
+    s16 f0E;
+    s16 f10;
+    u8 f12;
+    u8 f13;
+    u8 f14;
+    u8 *f18;
+    u8 *f1C;
+
+    f06 = (u16)D_00136CD6 + (u16)D_001358E8;
+    f1C = (u8 *)(f06 + (s32)D_00137BF0);
+    if (D_00137BE0 == 1) {
+        func_000BB92C((s32)arg0);
+    }
+    f04 = (u16)f06 + A0->f02;
+    if (((struct S_DCC70_A *)(f04 * 2 + (s32)&D_00137E1C))->f0A == -1 && f04 < (*(s16 *)&D_00136CDA)) {
+        func_000C3014((s32)arg0);
+    }
+    func_000C2C1C(arg0);
+    f04 = (u16)f06 + A0->f02;
+    f10 = f04 > 0 ? ((struct S_DCC70_A *)((f04 - 1) * 2 + (s32)D_00137C4C))->f0A : 0;
+    f0E = ((struct S_DCC70_A *)(f04 * 2 + (s32)D_00137C4C))->f0A;
+    if (f04 < (*(s16 *)&D_00136CDA) && f0E == f10) {
+        f0D = f04 > 0 ? D_00137BF0[f04 - 1] : 0;
+        f0C = D_00137BF0[f04];
+        if (f0C == 0xAF || f0C == 0xDD || f0C == 0xA6) {
+            if (!(f04 + 1 < (*(s16 *)&D_00136CDA) && f0C == 0xAF && D_00137BF0[f04 + 1] == 0xBD)) {
+                func_000C3014((s32)arg0);
+                f04 = (u16)f06 + A0->f02;
+                f0D = f04 > 0 ? D_00137BF0[f04 - 1] : 0;
+                f0C = D_00137BF0[f04];
+            }
+        }
+        if (A0->f02 != A0->f06 && (f0D == 0xD6 || f0D == 0xAE) && f0C >= 0xA6 && f0C < 0xE0) {
+            func_000C3014((s32)arg0);
+            f04 = (u16)f06 + A0->f02;
+            f0C = D_00137BF0[f04];
+        }
+        if (A0->f08 == 3) {
+            for (f0A = 0; f0A < 0x11; f0A++) {
+                if (f0C <= D_000DB99C[f0A]) {
+                    break;
+                }
+            }
+            if (f0C == D_000DB99C[f0A]) {
+            } else {
+                func_000C3014((s32)arg0);
+            }
+        }
+        f12 = D_00137BF0[f04];
+        f13 = f04 > 0 ? D_00137BF0[f04 - 1] : 0;
+        f14 = f04 >= 2 ? D_00137BF0[f04 - 2] : 0;
+        if (f12 == 0xC2 && f13 == 0xD3 && (f14 == 0xA6 || f14 == 0xC9) && A0->f1A != 0) {
+            func_000C3014((s32)arg0);
+        }
+        if (f12 == 0xB2 && f13 == 0xB2 && f14 == 0xDE && A0->f1A == 0 && f04 >= 5 &&
+            D_00137BF0[f04 - 3] == 0xB6 && D_00137BF0[f04 - 4] == 0xB3 && D_00137BF0[f04 - 5] == 0xCE) {
+            func_000C3014((s32)arg0);
+        }
+    }
+    if (A0->f04 != 0) {
+        f0C = ((struct S_7C70_Out *)D_00137BEC)->in.arr[f06 + A0->f05 + A0->f04];
+        for (f04 = 0; f04 < 6; f04++) {
+            if (f0C == D_000DB994[f04]) {
+                func_000BBAF4((s32)arg0);
+                return;
+            }
+        }
+        if (A0->f05 != 0) {
+            f0A = A0->f03 & 0xF;
+            if ((f0A == 3 || f0A == 4 || f0A == 6 || f0A == 8) && f0C != 0xC8) {
+                func_000C3014((s32)arg0);
+            }
+        }
+        if (A0->f04 == 4 && f1C[0] == 0xBE && f1C[1] == 0xDD && f1C[2] == 0xBA && f1C[3] == 0xDE) {
+            func_000BBAF4((s32)arg0);
+        }
+        if (A0->f04 == 3 && f1C[0] == 0xC1 && f1C[1] == 0xAE && f1C[2] == 0xB3) {
+            func_000BBAF4((s32)arg0);
+        }
+    }
+    if (A0->f07 == A0->f06 && A0->f19 == 0) {
+        switch (A0->f01 & 0xE0) {
+            case 0x20:
+                if (A0->f0F & 0x21) {
+                    A0->f0F &= 0x21;
+                    f18 = f1C + A0->f06;
+                } else if ((A0->f0F & 0x9C) && (A0->f12 & 0x7C)) {
+                } else {
+                    func_000BBAF4((s32)arg0);
+                    return;
+                }
+                break;
+            case 0x80:
+                A0->f0F &= 1;
+                break;
+        }
+    }
+    if ((A0->f01 & 0x80) && (A0->f0F & 0xF) && A0->f19 != 0) {
+        if (!(A0->f18 & 1)) {
+            A0->f0F = 0;
+        } else if (A0->f10 & 0xF) {
+            A0->f0F &= 2;
+        }
+    }
+    if (A0->f19 != 0) {
+        f08 = func_000C2EC0(arg0);
+        if (f08 >= 0) {
+            while (f08 < (s16)(A0->f02 - A0->f06)) {
+                func_000C3014((s32)arg0);
+            }
+        }
+        f18 = f1C + A0->f06;
+        if (A0->f06 != 0 && A0->f02 >= 3 && (A0->f0F & 0x40) && (A0->f11 & 4) &&
+            f18[-1] == 0xB1 && f18[0] == 0xD7 && f18[1] == 0xC5) {
+            func_000C3014((s32)arg0);
+            return;
+        }
+        if (A0->f06 != 0 && (A0->f0F & 0x40) && (A0->f10 & 0x20) &&
+            f18[-1] == 0xD5 && f18[0] == 0xAF) {
+            func_000C3014((s32)arg0);
+            return;
+        }
+    }
+    if (D_00137BEE == 3 && A0->f02 < (*(u8 *)&D_00136CDA)) {
+        func_000BBAF4((s32)arg0);
+    }
+}
+#undef A0
 
 struct S_DD6D0 {
     u8 f00;
@@ -5063,7 +5280,30 @@ s16 func_000C2C1C(void *arg0) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C2EC0);
+struct S_DD974 { u8 _0[6]; u8 f06; u8 _7[0x12]; u8 f19; };
+struct S_7C70_InD { u8 arr[100]; };
+struct S_7C70_OutD { s32 _0; struct S_7C70_InD in; };
+extern u8 D_000DB964[][6];
+extern s16 D_000DB988[];
+s32 func_000AF958(u8 *, u8 *);
+
+s32 func_000C2EC0(void *arg0) {
+    s16 i;
+    s16 j;
+    u8 buf[0x40];
+
+    j = ((struct S_DD974 *)arg0)->f06;
+    for (i = 0; i + j < ((struct S_DD974 *)arg0)->f19; i++) {
+        buf[i] = ((struct S_7C70_OutD *)D_00137BEC)->in.arr[D_00136CD6 + D_001358E8 + j + i];
+    }
+    buf[i] = 0;
+    for (i = 0; i < 6; i++) {
+        if (func_000AF958(D_000DB964[i], buf) == 0) {
+            return D_000DB988[i];
+        }
+    }
+    return -1;
+}
 
 struct Q_C3014_S { u8 b0, b1, b2, b3, b4, b5, b6, b7; };
 extern void func_000C3014_v100(struct Q_C3014_S *a) __asm__("func_000C3014");
