@@ -680,7 +680,9 @@ typedef struct SceThreadmanInfo {
     s32 vfpuSwitchCount; /* 0x644 */
     u8 unk648[0x64C - 0x648];
     u32 timerMargin; /* 0x64C: minimum timer distance */
-    u8 unk650[0x660 - 0x650];
+    u8 unk650[8];
+    u32 unk658; /* 0x658: exit-thread syscall number */
+    u32 unk65C; /* 0x65C: callback-return syscall number */
     union {
         u32 size;
         SceKernelSemaInfo sema;
@@ -1044,6 +1046,7 @@ void func_0000F50C(void *arg0, s32 arg1, s32 arg2);
 s32 func_0000FD6C(void);
 void func_000106E4(s32 deleteThread, s32 exitStatus) __attribute__((noreturn));
 void func_00011B68(void *arg0, s32 arg1);
+void func_000123E0(SceThread *thread);
 void func_000126C4(SceThread *thread, SceKernelSysClock *out);
 void func_000127F8(struct Unk_func_000127F8_0 *arg0, s32 arg1);
 s32 func_00012F30(void);
