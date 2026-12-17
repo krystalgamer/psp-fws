@@ -216,9 +216,55 @@ INCLUDE_RODATA("nonmatchings/music_plugin_000325F8", D_0005E6B8);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_000325F8", D_0005E6CC);
 
+#if FW_VERSION == 100
+extern "C" s32 sceIoWrite(s32, const void *, u32);
+extern "C" s32 func_00034608(const char *root) {
+    Class_0005CFA0 path((s32) root);
+    const char *full = func_0001B66C(&path, "/HIFI/MGCRL.MSF");
+    if (full == 0) {
+        return 0x8000FFFF;
+    }
+    SceIoStat st;
+    if (sceIoGetstat(full, &st) == 0) {
+        return 0;
+    }
+    s32 fd = sceIoOpen(full, 0xA03, 0x1B6);
+    if (fd < 0) {
+        return 0x80070005;
+    }
+    u8 *buf = (u8 *) sce_paf_private_memalign(0x40, 0x400);
+    if (buf != 0) {
+        sce_paf_private_memset(buf, 0, 0x400);
+        char sig[4] = { 'C', 'R', 'L', 'F' };
+        sce_paf_private_memcpy(buf, sig, 4);
+        u16 v6 = 0x23;
+        sce_paf_private_memcpy(buf + 6, &v6, 2);
+        sce_paf_private_memset(buf + 0x10, 0xFF, 8);
+        sce_paf_private_memset(buf + 0x20, 0xFF, 8);
+        sce_paf_private_memset(buf + 0x30, 0xFF, 0x30);
+        u16 v60 = 0x1800;
+        sce_paf_private_memcpy(buf + 0x60, &v60, 2);
+        sce_paf_private_memset(buf + 0x70, 0xFF, 1);
+        sceIoWrite(fd, buf, 0x400);
+        sce_paf_private_free(buf);
+    }
+    sceIoClose(fd);
+    if (sceIoGetstat(full, &st) < 0) {
+        return 0x80070005;
+    }
+    if ((st.attr & 0x23) != 0x23) {
+        st.attr |= 0x23;
+        if (sceIoChstat(full, &st, 2) < 0) {
+            return 0x80070005;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_RODATA("nonmatchings/music_plugin_000325F8", D_0005E6D8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00034608);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void _ZN12Arr_00013558D1Ev(void *);

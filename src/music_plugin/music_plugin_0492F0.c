@@ -101,7 +101,67 @@ extern "C" s32 func_00049504(S_49504 *self, s32 a1, s32 *err) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct Self495C4 {
+    void *vt;
+    u8 unk4[0xC];
+    s32 pos;
+    s32 unk14;
+    s32 unk18;
+};
+extern "C" {
+s32 func_000499D4(s32);
+void *func_0004D020(s32, s32, s32, s32, s32 *);
+s32 func_0004B244(void *, s32, s32 *);
+}
+extern "C" s32 func_000495C4(void *self_, s32 tag_, s32 *outErr) {
+    Self495C4 *self = (Self495C4 *) self_;
+    const char *tag = (const char *) tag_;
+    if (self->unk14 == 0 || self->unk18 == 0) {
+        *outErr = -1;
+        return 0;
+    }
+    if (func_000499B4((void *) self->unk18) == 0) {
+        if (func_000493F8(self, outErr) == 0) {
+            return 0;
+        }
+    }
+    s32 pos = self->pos;
+    s32 *hdr = (s32 *) func_000499E4(self->unk18);
+    s32 origPos = pos;
+    s32 limit = *hdr + func_0004B9F8(func_000499D4(self->unk18)) + 0xA;
+    s32 frameSize = 0;
+    void *p = 0;
+    s32 found = 0;
+    while (pos > 0 && pos < limit) {
+        p = func_0004D020(self->unk14, pos, func_0004BAC8((void *) func_000499D4(self->unk18)), 0, outErr);
+        if (p == 0) {
+            self->pos = origPos;
+            return 0;
+        }
+        if (sce_paf_private_memcmp((s32) p, (s32) tag, sce_paf_private_strlen(tag)) == 0) {
+            found = 1;
+            break;
+        }
+        if (__builtin_expect(func_0004B244(p, func_0004B9C0((void *) func_000499D4(self->unk18)), &frameSize) == 0, 1)) {
+            *outErr = 0x1006;
+            return 0;
+        }
+        pos += func_0004BAC8((void *) func_000499D4(self->unk18)) + frameSize;
+    }
+    if (found == 0) {
+        self->pos = origPos;
+        *outErr = 0x1008;
+        return 0;
+    }
+    sce_paf_private_memcpy(self->unk4, p, func_0004BAC8((void *) func_000499D4(self->unk18)));
+    self->pos = pos;
+    *outErr = 0x1000;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0492F0", func_000495C4);
+#endif
 
 Class_00060540_2::Class_00060540_2() {
     func_0004B918((u8 *) this + 4);
