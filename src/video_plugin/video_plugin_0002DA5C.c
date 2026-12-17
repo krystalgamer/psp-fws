@@ -872,7 +872,124 @@ void func_0002F348(s32 a0, s32 a1, s32 a2) {
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_000445F8);
 
+#if FW_VERSION == 100
+extern "C" {
+void *png_create_read_struct(const char *, void *, void *, void *);
+void *png_create_info_struct(void *);
+s32 sce_paf_private_setjmp(void *);
+void png_destroy_read_struct(void **, void **, void **);
+void png_set_read_fn(void *, void *, void (*)(s32, s32, s32));
+void png_set_sig_bytes(void *, s32);
+void png_read_info(void *, void *);
+u32 png_get_IHDR(void *, void *, u32 *, u32 *, s32 *, s32 *, s32 *, s32 *, s32 *);
+void png_set_packswap(void *);
+u32 png_get_PLTE(void *, void *, void **, s32 *);
+u32 png_get_tRNS(void *, void *, void **, s32 *, void **);
+void png_read_update_info(void *, void *);
+void png_read_image(void *, u8 **);
+void png_read_end(void *, void *);
+extern u8 *D_00045BB4[];
+}
+
+struct PngReadCtx {
+    const u8 *buf;
+    u32 pos;
+    u32 size;
+    s32 err;
+};
+
+struct PngColor {
+    u8 r, g, b;
+};
+
+struct PngClutMap {
+    s32 v[16];
+};
+
+extern const PngClutMap D_000445F8;
+
+struct PngDecodeOut {
+    u32 width;
+    u32 height;
+    u32 unk8;
+    struct {
+        u8 r, g, b, a;
+    } clut[16];
+    u32 pad4C;
+    u32 bufSize;
+};
+
+extern "C" s32 func_0002F3C8(const u8 *src, u8 *dst, u32 srcSize, PngDecodeOut *out) {
+    PngReadCtx ctx;
+    PngColor plte[16];
+    u8 trns[16];
+    PngClutMap map;
+    u32 width, height;
+    s32 bitDepth, colorType, interlace;
+    void *pltePtr;
+    s32 numPlte;
+    void *trnsPtr;
+    s32 numTrns;
+    void *trnsColor;
+    void *pngPtr;
+    void *infoPtr;
+    s32 ret = 0;
+
+    ctx.buf = src;
+    ctx.pos = 0;
+    ctx.size = srcSize;
+    ctx.err = 0;
+
+    pngPtr = png_create_read_struct("1.2.6", 0, 0, 0);
+    if (pngPtr == 0) {
+        return -1;
+    }
+    infoPtr = png_create_info_struct(pngPtr);
+    if (infoPtr == 0) {
+        ret = -1;
+        goto done;
+    }
+    if (sce_paf_private_setjmp(pngPtr) != 0) {
+        ret = -1;
+        goto done;
+    }
+    png_set_read_fn(pngPtr, &ctx, func_0002F348);
+    png_set_sig_bytes(pngPtr, 0);
+    png_read_info(pngPtr, infoPtr);
+    png_get_IHDR(pngPtr, infoPtr, &width, &height, &bitDepth, &colorType, &interlace, 0, 0);
+    out->width = width;
+    out->height = height;
+    png_set_packswap(pngPtr);
+    png_get_PLTE(pngPtr, infoPtr, &pltePtr, &numPlte);
+    sce_paf_private_memcpy(plte, pltePtr, numPlte * 3);
+    png_get_tRNS(pngPtr, infoPtr, &trnsPtr, &numTrns, &trnsColor);
+    sce_paf_private_memcpy(trns, trnsPtr, numTrns);
+    map = D_000445F8;
+    s32 i;
+    for (i = 0; i < 16; i++) {
+        s32 idx = map.v[i];
+        out->clut[i].r = plte[idx].r;
+        out->clut[i].g = plte[idx].g;
+        out->clut[i].b = plte[idx].b;
+        out->clut[i].a = trns[idx];
+    }
+    png_read_update_info(pngPtr, infoPtr);
+    {
+        u8 **rowPtrs = D_00045BB4;
+        for (i = 0; i < (s32)height; i++) {
+            rowPtrs[i] = dst + ((width + 1) >> 1) * i;
+        }
+        png_read_image(pngPtr, rowPtrs);
+    }
+    png_read_end(pngPtr, infoPtr);
+done:
+    png_destroy_read_struct(&pngPtr, &infoPtr, 0);
+    out->bufSize = (height * width) >> 1;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002F3C8);
+#endif
 
 #if FW_VERSION == 100
 extern char D_000446E8[];
@@ -1780,7 +1897,91 @@ extern "C" s32 func_00032DE0(Obj_32DE0 *self, u32 idx) {
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00032DE0);
 #endif
 
+#if FW_VERSION == 100
+struct Ev32EAC { u32 w0; u16 m4; u16 m6; u8 b8; };
+struct Nav32EAC { s32 left, right, pad8, padC; };
+struct Btn32EAC : public paf::PhWidget {
+    u8 pad[0x340 - sizeof(paf::PhWidget)];
+    u8 m340;
+    virtual void v46(s32, s32); /* +0xB8 */
+};
+struct Panel32EAC : public paf::PhHandler {
+    u8 pad[0x1FE - sizeof(paf::PhHandler) + 1];
+    u8 m1FE;
+    u8 pad1FF[0x338 - 0x200];
+    Nav32EAC m338[0x12];
+    u8 pad458[8];
+    Btn32EAC *m460[0x14];
+    s32 m4B0;
+    u8 pad4B4[0x50C - 0x4B4];
+    float m50C;
+    s32 m510;
+};
+static inline vec4 mkvec4_32EAC(float x, float y, float z, float w) {
+    vec4 v; v.x = x; v.y = y; v.z = z; v.w = w; return v;
+}
+
+extern "C" s32 func_00032EAC(Panel32EAC *self, Ev32EAC *ev) {
+    self->HandleKeycodeEvent((paf::PhEvent *)ev);
+    if (self->m1FE && ev->m4 == 0x11) {
+        switch ((u32)ev->b8) {
+        case 1: {
+            s32 cur = self->m4B0;
+            if ((cur == 10 || cur == 11) && self->m460[cur]->m340 != 0) return 1;
+            s32 row = self->m510 - 1;
+            if (row < 0) row = 2;
+            s32 idx = func_00032DE0((Obj_32DE0 *)self, row);
+            if (idx >= 0) {
+                self->m4B0 = idx;
+                self->m510 = row;
+            }
+            ((void (*)(void *, s32, s32))(*(void ***)self->m460[self->m4B0])[0xB8 / 4])(self->m460[self->m4B0], 0, 0);
+            break;
+        }
+        case 2: {
+            s32 cur = self->m4B0;
+            if ((cur == 10 || cur == 11) && self->m460[cur]->m340 != 0) return 1;
+            s32 row = self->m510 + 1;
+            if (row >= 3) row = 0;
+            s32 idx = func_00032DE0((Obj_32DE0 *)self, row);
+            if (idx >= 0) {
+                self->m4B0 = idx;
+                self->m510 = row;
+            }
+            ((void (*)(void *, s32, s32))(*(void ***)self->m460[self->m4B0])[0xB8 / 4])(self->m460[self->m4B0], 0, 0);
+            break;
+        }
+        case 4: {
+            s32 cur = self->m4B0;
+            if ((cur == 10 || cur == 11) && self->m460[cur]->m340 != 0) return 1;
+            s32 next = self->m338[cur].right;
+            if (next >= 0) {
+                self->m4B0 = next;
+                vec4 pos = self->m460[next]->GetPos(0, mkvec4_32EAC(0.0f, 0.0f, 0.0f, 1.0f));
+                self->m50C = pos.x;
+            }
+            ((void (*)(void *, s32, s32))(*(void ***)self->m460[self->m4B0])[0xB8 / 4])(self->m460[self->m4B0], 0, 0);
+            break;
+        }
+        case 3: {
+            s32 cur = self->m4B0;
+            if ((cur == 10 || cur == 11) && self->m460[cur]->m340 != 0) return 1;
+            s32 next = self->m338[cur].left;
+            if (next >= 0) {
+                self->m4B0 = next;
+                vec4 pos = self->m460[next]->GetPos(0, mkvec4_32EAC(0.0f, 0.0f, 0.0f, 1.0f));
+                self->m50C = pos.x;
+            }
+            ((void (*)(void *, s32, s32))(*(void ***)self->m460[self->m4B0])[0xB8 / 4])(self->m460[self->m4B0], 0, 0);
+            break;
+        }
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00032EAC);
+#endif
 
 extern "C" void func_00033178(paf::PhWidget *);
 
