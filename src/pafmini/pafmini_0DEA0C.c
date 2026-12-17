@@ -2169,7 +2169,451 @@ s32 func_000E4588(Slot_E4588 *slot, Rec_E4588 *a1, Rec_E4588 *a2) {
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E4588);
 #endif
 
+#if FW_VERSION == 100
+extern u8 *func_000E74A8();
+typedef struct HistRec_FF294 HistRec_FF294;
+struct HistRec_FF294 {
+    u8 f0;
+    u8 f1;
+    u8 f2;
+    u8 f3;
+    u16 f4;
+    u8 f6;
+    u8 f7;
+    u8 f8[1];
+};
+typedef union U16Bytes_FF294 U16Bytes_FF294;
+union U16Bytes_FF294 {
+    u16 h;
+    struct {
+        u8 lo;
+        u8 hi;
+    } b;
+};
+typedef struct Ctx_FF294 Ctx_FF294;
+struct Ctx_FF294 {
+    u32 f0;
+    Sub_E25C0 *f4;
+    u32 f8;
+    void *fC;
+};
+typedef struct ConnEntryB_FF294 ConnEntryB_FF294;
+struct ConnEntryB_FF294 {
+    u16 score;
+    u8 posLo;
+    u8 posHi;
+};
+
+s32 func_000E47E0(Ctx_FF294 *a0, u8 *a1, u32 a2, u32 a3, s32 a4, s32 a5) {
+    HistRec_FF294 *nextRec;
+    HistRec_FF294 *curRec;
+    HistRec_FF294 *rec;
+    HistRec_FF294 *prevRec;
+    s32 kind;
+    u8 slotKind[0x32];
+    U16Bytes_FF294 zero;
+    s32 isBoundary;
+    Slot_E1030 *curSlot;
+    s32 curElemCount;
+    s32 specType;
+    Sub_E25C0 *sub;
+    u8 *connPtr;
+    ConnEntryB_FF294 *connEntry;
+    u32 ci;
+    u32 connCount;
+    s32 isSpec;
+    s32 matched;
+    u16 score;
+    u32 maxScore;
+    Slot_E1030 *dstSlot;
+    u16 slotIdx;
+    s32 cnt1;
+    s32 cnt2;
+    Elem_E1030 *e;
+    u8 *f4;
+    u16 recCost;
+    u16 flags;
+    u16 connScore;
+    U16Bytes_FF294 posU;
+    U16Bytes_FF294 curPosU;
+    u32 connHandle;
+    u8 keyBuf[0x20];
+    u16 pen;
+    union {
+        s32 extraLen;
+        u8 *remKey;
+        Slot_E1030 *slots;
+    } uF4;
+    union {
+        u8 *recData;
+        s32 remLen;
+        u8 *p;
+    } uF8;
+    U16Bytes_FF294 prevPosU;
+    u16 prevFlags;
+    union {
+        u8 keyBuf2[0x20];
+        struct {
+            u8 *p0;
+            u8 *p1;
+        } pair;
+    } u100;
+    union {
+        u16 pen2;
+        u8 *rptr;
+    } u120;
+    union {
+        s32 matched2;
+        u32 idx;
+    } u124;
+    union {
+        s32 extraLen2;
+        u32 len;
+    } u128;
+    union {
+        u8 *recData2;
+        s32 ok;
+        u32 j;
+    } u12C;
+
+    connHandle = 0;
+    nextRec = 0;
+    curRec = 0;
+    rec = 0;
+    prevRec = 0;
+    zero.h = 0;
+    isBoundary = 1;
+    sub = a0->f4;
+    connPtr = 0;
+    connEntry = 0;
+    cnt1 = 0;
+    cnt2 = 0;
+    func_000EADAC(slotKind, 0, 0x32);
+    curRec = (HistRec_FF294 *)func_000E74A8((s32)a0->fC, 0);
+    if (curRec == 0) {
+        return 0;
+    }
+    nextRec = (HistRec_FF294 *)func_000E74A8((s32)a0->fC, (s32)curRec);
+    curSlot = &sub->curSlot;
+    curElemCount = curSlot->f81;
+    if (curElemCount > 0) {
+        curPosU.h = curSlot->e[curElemCount - 1].f0;
+    } else {
+        curPosU.h = 0;
+    }
+    if (sub->count < a3) {
+        slotIdx = sub->count;
+        dstSlot = &sub->slots[slotIdx];
+        maxScore = 0xFFFFFFFF;
+    } else {
+        slotIdx = func_000EAEC8(sub);
+        dstSlot = &sub->slots[slotIdx];
+        maxScore = dstSlot->f82;
+    }
+    if (sub->dict->f4 != -1) {
+        connCount = func_000E9A90((s32)sub->dict, curPosU.h, (s32 *)&connHandle);
+        if (connHandle == 0) {
+            sub->count = 0;
+            return 0;
+        }
+    } else {
+        connPtr = 0;
+        connCount = func_000E91B8((void **)sub->dict, curPosU.h, &connPtr);
+        if (connPtr == 0) {
+            sub->count = 0;
+            return 0;
+        }
+        connEntry = (ConnEntryB_FF294 *)(connPtr + 4);
+    }
+    while (curRec != 0) {
+        prevRec = rec;
+        rec = curRec;
+        curRec = nextRec;
+        if (curRec != 0) {
+            nextRec = (HistRec_FF294 *)func_000E74A8((s32)a0->fC, (s32)curRec);
+        }
+        if (*((u8 *)rec + 5) == zero.b.hi && *((u8 *)rec + 4) == zero.b.lo) {
+            continue;
+        }
+        posU.b.hi = *((u8 *)rec + 5);
+        posU.b.lo = *((u8 *)rec + 4);
+        flags = func_000E902C(sub->dict, posU.h);
+        specType = 0;
+        if (flags & 0x400) {
+            specType = 1;
+        } else if (flags & 0x800) {
+            specType = 2;
+        } else if (flags & 0x1000) {
+            specType = 3;
+        }
+        isSpec = specType > 0;
+        if (a2 == 0) {
+            matched = a2;
+        } else {
+            keyBuf[0] = rec->f1;
+            keyBuf[1] = rec->f2;
+            keyBuf[2] = rec->f3;
+            keyBuf[3] = 0;
+            if (a2 >= 3) {
+                uF8.recData = rec->f8;
+                if ((uF4.extraLen = uF8.recData[0] & 0xF) > 0) {
+                    func_000EAC10((s32)(keyBuf + 3), (s32)(uF8.recData + 1), uF4.extraLen);
+                }
+                keyBuf[3 + uF4.extraLen] = 0;
+            }
+            matched = func_000EA554((s32)a1, (s32)keyBuf, isSpec, (s32)&pen);
+            if (matched <= 0) {
+                continue;
+            }
+        }
+        if (specType > 0) {
+            if (prevRec == 0) {
+                continue;
+            }
+            prevPosU.b.hi = *((u8 *)prevRec + 5);
+            prevPosU.b.lo = *((u8 *)prevRec + 4);
+            prevFlags = func_000E902C(sub->dict, prevPosU.h);
+            if (((prevFlags & 0xFF) >= 0x15 && specType == 1) ||
+                ((prevFlags & 0xFF) >= 0x15 && specType == 2) ||
+                ((prevFlags & 0xFF) >= 0x1B && specType == 3)) {
+                uF8.remLen = a2 - matched;
+                if (uF8.remLen < 0) {
+                    uF8.remLen = 0;
+                }
+                uF4.remKey = a1 + matched;
+                if (uF8.remLen <= 0) {
+                    matched += uF8.remLen;
+                } else {
+                    u100.keyBuf2[0] = prevRec->f1;
+                    u100.keyBuf2[1] = prevRec->f2;
+                    u100.keyBuf2[2] = prevRec->f3;
+                    u100.keyBuf2[3] = 0;
+                    if (uF8.remLen >= 3) {
+                        u12C.recData2 = prevRec->f8;
+                        if ((u128.extraLen2 = u12C.recData2[0] & 0xF) > 0) {
+                            func_000EAC10((s32)(u100.keyBuf2 + 3), (s32)(u12C.recData2 + 1), u128.extraLen2);
+                        }
+                        u100.keyBuf2[3 + u128.extraLen2] = 0;
+                    }
+                    u124.matched2 = func_000EA554((s32)uF4.remKey, (s32)u100.keyBuf2, 0, (s32)&u120.pen2);
+                    if (u124.matched2 > 0) {
+                        matched += u124.matched2;
+                    } else {
+                        continue;
+                    }
+                }
+            } else {
+                if (a2 != (u32)matched) {
+                    continue;
+                }
+                specType = 0;
+            }
+        }
+        kind = 0;
+        if (curRec != 0) {
+            isBoundary = (*((u8 *)curRec + 5) == zero.b.hi && *((u8 *)curRec + 4) == zero.b.lo);
+            if (!isBoundary && curPosU.h != zero.h && cnt1 < a4) {
+                u12C.ok = 1;
+                if (curElemCount >= 2) {
+                    u100.pair.p0 = nextRec;
+                    u100.pair.p1 = curRec;
+                } else {
+                    u100.pair.p0 = curRec;
+                    u100.pair.p1 = 0;
+                }
+                u12C.ok = func_000E4588((Slot_E4588 *)curSlot, (Rec_E4588 *)u100.pair.p0, (Rec_E4588 *)u100.pair.p1);
+                if (u12C.ok != 0) {
+                    kind = 1;
+                }
+            }
+            if (kind == 0 && a2 == 0) {
+                if (*((u8 *)curRec + 5) != curPosU.b.hi || *((u8 *)curRec + 4) != curPosU.b.lo) {
+                    continue;
+                }
+                if (cnt2 >= a5) {
+                    continue;
+                }
+                kind = 2;
+            }
+        }
+        if (kind == 0) {
+            if (a2 == 0) {
+                continue;
+            }
+            if (cnt2 >= a5) {
+                continue;
+            }
+            kind = 3;
+        }
+        if (kind != 1) {
+            for (ci = 0; ci < connCount; ci++) {
+                if (sub->dict->f4 != -1) {
+                    connEntry = (ConnEntryB_FF294 *)func_000E9D44(sub->dict, connHandle, ci);
+                    if (connEntry == 0) {
+                        sub->count = 0;
+                        return 0;
+                    }
+                    if (*((u8 *)rec + 5) == *(&connEntry->posHi) && *((u8 *)rec + 4) == *(&connEntry->posLo)) {
+                        break;
+                    }
+                } else {
+                    if (*((u8 *)rec + 5) == *(&connEntry[ci].posHi) && *((u8 *)rec + 4) == *(&connEntry[ci].posLo)) {
+                        break;
+                    }
+                }
+            }
+            if (ci >= connCount) {
+                continue;
+            }
+            if (sub->dict->f4 != -1) {
+                connScore = connEntry->score;
+            } else {
+                connScore = connEntry[ci].score;
+            }
+        } else {
+            connScore = 0;
+        }
+        if (flags & 0x200) {
+            continue;
+        }
+        switch (kind) {
+        case 1:
+            posU.b.hi = *((u8 *)curRec + 5);
+            posU.b.lo = *((u8 *)curRec + 4);
+            prevFlags = func_000E902C(sub->dict, posU.h);
+            if ((prevFlags & 0xFF) >= 0x15 && (flags & 0xFF) < 0x15) {
+                score = cnt1 + 0x206;
+            } else {
+                score = cnt1;
+            }
+            break;
+        case 2:
+            recCost = rec->f7;
+            score = recCost + cnt2 + 0xA44;
+            break;
+        case 3:
+        default:
+            score = cnt2 + 0x409;
+            break;
+        }
+        if (score < maxScore) {
+            Slot_E1030 tmpSlot;
+            u8 hashSum;
+            u8 elemHash;
+            u8 hVal;
+            s32 dup;
+            u32 k;
+            tmpSlot.f81 = 0;
+        tmpSlot.f80 = matched;
+        e = &tmpSlot.e[tmpSlot.f81];
+        f4 = e->f4;
+        e->f3C = rec->f8;
+        e->f7 = 0;
+        e->f7 = rec->f6;
+        *(u8 *)(e->f8) = 0;
+        *((u8 *)e + 1) = *((u8 *)rec + 5);
+        *((u8 *)e) = *((u8 *)rec + 4);
+        e->f2 = rec->f7;
+        f4[0] = rec->f1;
+        f4[1] = rec->f2;
+        f4[2] = rec->f3;
+        tmpSlot.f82 = score;
+        tmpSlot.f81++;
+        if (specType > 0) {
+            e = &tmpSlot.e[tmpSlot.f81];
+            tmpSlot.f80 += (u8)matched;
+            f4 = e->f4;
+            e->f3C = prevRec->f8;
+            e->f7 = 0;
+            e->f7 = prevRec->f6;
+            *(u8 *)(e->f8) = 0;
+            *((u8 *)e + 1) = *((u8 *)prevRec + 5);
+            *((u8 *)e) = *((u8 *)prevRec + 4);
+            e->f2 = prevRec->f7;
+            f4[0] = prevRec->f1;
+            f4[1] = prevRec->f2;
+            f4[2] = prevRec->f3;
+            tmpSlot.f81++;
+        }
+        hashSum = 0;
+        elemHash = 0;
+        for (u124.idx = 0; u124.idx < tmpSlot.f81; u124.idx++) {
+            u120.rptr = tmpSlot.e[u124.idx].f3C;
+            uF8.p = u120.rptr + (u120.rptr[0] & 0xF) + 1;
+            u128.len = e->f7;
+            for (u12C.j = 0; u12C.j < u128.len; u12C.j++) {
+                elemHash += *uF8.p++;
+            }
+            hashSum += elemHash;
+        }
+        hVal = sub->hash[hashSum];
+        if (hVal != 0xFF) {
+            dup = 0;
+            uF4.slots = sub->slots;
+            for (u12C.j = 0; u12C.j < slotIdx; u12C.j++) {
+                if (func_000E40E8((Slot_Sort *)&tmpSlot, (Slot_Sort *)&uF4.slots[u12C.j]) != 0) {
+                    dup = 1;
+                    if (tmpSlot.f82 > uF4.slots[u12C.j].f82) {
+                        break;
+                    }
+                    func_000EAC10((s32)&uF4.slots[u12C.j], (s32)&tmpSlot, sizeof(Slot_E1030));
+                    k = slotKind[u12C.j];
+                    if (k == 1) {
+                        cnt1--;
+                    } else {
+                        cnt2--;
+                    }
+                    if (kind == 1) {
+                        cnt1++;
+                    } else {
+                        cnt2++;
+                    }
+                    slotKind[slotIdx] = kind;
+                    break;
+                }
+            }
+            if (dup != 0) {
+                continue;
+            }
+        } else {
+            sub->hash[hashSum] = 0x32;
+        }
+        func_000EAC10((s32)dstSlot, (s32)&tmpSlot, sizeof(Slot_E1030));
+        if (sub->dict->f4 != -1) {
+            for (k = 0; k < tmpSlot.f81; k++) {
+                dstSlot->e[k].f3C = sub->recBuf[slotIdx + k * 0x32];
+                func_000EAC10((s32)dstSlot->e[k].f3C, (s32)tmpSlot.e[k].f3C, 0x41);
+            }
+        }
+        if (sub->count < a3) {
+            sub->tbl[sub->count] = slotIdx;
+            sub->count++;
+        }
+        if (kind == 1) {
+            cnt1++;
+        } else {
+            cnt2++;
+        }
+        slotKind[slotIdx] = kind;
+        if (cnt1 >= a4 && sub->count >= a3) {
+            break;
+        }
+        if (sub->count < a3) {
+            slotIdx = sub->count;
+            dstSlot = &sub->slots[slotIdx];
+            maxScore = 0xFFFFFFFF;
+        } else {
+            slotIdx = func_000EAEC8(sub);
+            dstSlot = &sub->slots[slotIdx];
+            maxScore = dstSlot->f82;
+        }
+        }
+    }
+    return sub->count;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E47E0);
+#endif
 
 typedef struct W69_5904 W69_5904; struct W69_5904 { u8 p[0x10]; s32 f10; s32 f14; };
 
