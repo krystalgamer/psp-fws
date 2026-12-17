@@ -4,14 +4,12 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_00028BEC", func_00028BEC);
-
 struct Info28D8C {
     s16 unk0;
     s16 pad2;
     s32 unk4;
     s32 unk8;
-    u8 unkC[4];
+    u8 unkC[8];
 };
 
 struct Sub28D8C {
@@ -26,8 +24,9 @@ extern "C" void func_00029054(s16, Sub28D8C *, void *, s32);
 struct Self28D8C {
     s32 unk0;
     u8 pad4[0x10C];
-    s32 unk110;
-    u8 pad114[0xC];
+    u8 *unk110;
+    u8 pad114[0x8];
+    s32 unk11C;
     s16 unk120;
     s16 unk122;
     s16 unk124;
@@ -39,6 +38,56 @@ struct Self28D8C {
     u16 unk15C;
     u8 unk15E;
 };
+
+extern "C" s32 func_00028BEC(Self28D8C *self, Info28D8C *info) {
+    s32 total = 0;
+    s32 start = 1;
+    s16 i = 0;
+    s32 done = 1;
+    self->unk15E |= 2;
+    u8 *p = self->unk110;
+    s32 pos = self->unk11C;
+    s16 count = (s16) ((p[0x16] << 8) | p[0x17]);
+    p += 0x370;
+    s32 nBlocks = 0;
+    while (i < count && done != 0) {
+        u16 raw0 = *(u16 *) p;
+        u16 raw2 = *(u16 *) (p + 2);
+        nBlocks = (s16) (((raw0 & 0xFF) << 8) | (raw0 >> 8));
+        u16 be2 = (u16) (((raw2 & 0xFF) << 8) | (raw2 >> 8));
+        s32 skip = be2 >> 8;
+        s32 tail = be2 & 0xFF;
+        s32 len = nBlocks * self->unk120;
+        len -= skip;
+        s32 d = tail - self->unk120;
+        len = (len + d) + 1;
+        if (total + len >= self->unk11C + 1) {
+            pos += skip;
+            s16 rem = pos % self->unk120;
+            if (self->unk0 == 0) {
+                self->unk124 = self->unk120 - rem;
+            } else {
+                self->unk124 = rem + 1;
+            }
+            self->unk128 = self->unk122 * rem + 0x20;
+            self->unk144 = start + pos / self->unk120;
+            done = 0;
+        } else {
+            total += len;
+            pos -= len;
+            p += 0x18;
+            start += nBlocks;
+            i++;
+        }
+    }
+    if (done == 0) {
+        info->unk0 = i;
+        sce_paf_private_memmove(info->unkC, p + 4, 8);
+        info->unk4 = start;
+        info->unk8 = start + nBlocks - 1;
+    }
+    return done;
+}
 
 extern "C" void func_00028D8C(Info28D8C *info, Self28D8C *self) {
     Sub28D8C sub;
