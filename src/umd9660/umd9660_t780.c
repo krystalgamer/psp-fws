@@ -763,7 +763,45 @@ s32 sceUmd9660InvalidateDeviceName(const char *name) {
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/umd9660_t780", func_00003370);
+s32 func_00003370(SceUmd9660Drive *drive, SceUmd9660MediaInfo *info, u32 size) {
+    SceUmdReadStructureCmd cmd;
+    u8 buf[0x20];
+    SceUmdDrive *umd;
+    s32 ret;
+
+    if (info == NULL || size < 0x24) {
+        return 0x80010016;
+    }
+    umd = drive->umdDrive;
+    cmd.len = 0x12;
+    cmd.unk0 = 0;
+    cmd.unkC = 0;
+    cmd.unkE = 0;
+    cmd.unkD = 0;
+    cmd.unkB = 0;
+    while (1) {
+        if (sceUmdExecReadUMDStructureCmd(umd, &cmd, buf) == 0) {
+            break;
+        }
+        sceUmdExecReqSenseCmd(umd, (u8 *)umd + 0x28, 0x12);
+    }
+    info->unk0 = buf[4] & 0xF;
+    info->unk1 = ((s8)buf[4] >> 4) & 0xF;
+    info->unk3 = buf[7];
+    info->unk2 = (((s8)buf[6]) >> 4) & 1;
+    info->unk18 = *(u32 *)(buf + 0x10);
+    ret = sceUmdExecGetMediaInfoCmd(umd, 2, buf);
+    if (ret != 0) {
+        return ret;
+    }
+    info->unk6 = *(u16 *)buf;
+    ret = sceUmdExecReadCapacityCmd(0x25, umd, 8, buf);
+    if (ret != 0) {
+        return ret;
+    }
+    info->unk20 = *(u32 *)buf;
+    return 0;
+}
 
 s32 sceUmd9660GetUnitNum(const char *name) {
     s32 i = 0;
