@@ -1870,7 +1870,90 @@ INCLUDE_ASM("nonmatchings/isofs", func_00002FE8);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void *func_00002FC0(IsofsUnit *unit, IsofsPath *pt, s32 *outRet) {
+    u32 req[8];
+    void *buf;
+    IsofsMgr *mgr;
+    u32 dirSize;
+    s32 ret;
+
+    lookupAssert(unit != NULL, D_000060FC, "sceIsofsReadDirectoryRecord", 0x4A0);
+    lookupAssert(pt != NULL, D_000060FC, "sceIsofsReadDirectoryRecord", 0x4A1);
+    if (unit == NULL || pt == NULL) {
+        *outRet = 0x80010016;
+        return NULL;
+    }
+    buf = func_00000A28(unit->blockDev, pt->lbn, pt->lbnSize);
+    if (buf != NULL) {
+        func_00000DB4(unit->blockDev, pt->lbn, pt->lbnSize);
+        *outRet = 0;
+        return buf;
+    }
+    mgr = isofsGetMgr();
+    buf = sceKernelAllocHeapMemory(mgr->fplId, 0x800);
+    if (buf == NULL) {
+        *outRet = 0x8001000C;
+        return NULL;
+    }
+    req[3] = 1;
+    req[4] = 0x800;
+    req[5] = 0x800;
+    req[6] = 0;
+    req[7] = 0;
+    req[0] = 0;
+    req[1] = 1;
+    if (mgr->driveType == 2) {
+        req[2] = func_0000506C(pt->lbn);
+    } else {
+        req[2] = pt->lbn;
+    }
+    ret = sceIoDevctl(unit->blockDev, 0x01E380C0, req, 0x20, buf, req[4]);
+    *outRet = ret;
+    if (ret < 0) {
+        SysMemForKernel_7B749390(mgr->fplId, buf);
+        return NULL;
+    }
+    dirSize = ((u8 *)buf)[0xA] | (((u8 *)buf)[0xB] << 8) | (((u8 *)buf)[0xC] << 16) | (((u8 *)buf)[0xC] << 24);
+    if (dirSize > 0x800) {
+        SysMemForKernel_7B749390(mgr->fplId, buf);
+        pt->lbnSize = dirSize >> 11;
+        buf = sceKernelAllocHeapMemory(mgr->fplId, pt->lbnSize << 11);
+        if (buf == NULL) {
+            *outRet = 0x8001000C;
+            return NULL;
+        }
+        req[3] = pt->lbnSize;
+        req[4] = pt->lbnSize << 11;
+        req[5] = pt->lbnSize << 11;
+        req[6] = 0;
+        req[7] = 0;
+        req[0] = 0;
+        req[1] = 0;
+        if (mgr->driveType == 2) {
+            req[2] = func_0000506C(pt->lbn);
+        } else {
+            req[2] = pt->lbn;
+        }
+        ret = sceIoDevctl(unit->blockDev, 0x01E380C0, req, 0x20, buf, req[4]);
+        *outRet = ret;
+        if (ret < 0) {
+            SysMemForKernel_7B749390(mgr->fplId, buf);
+            return NULL;
+        }
+    }
+    ret = func_000005B0(unit->blockDev, 1, pt->lbn, buf, pt->lbnSize);
+    *outRet = ret;
+    if (ret != 0) {
+        SysMemForKernel_7B749390(mgr->fplId, buf);
+        return NULL;
+    }
+    *outRet = 0;
+    return buf;
+}
+#else
 INCLUDE_ASM("nonmatchings/isofs", func_00002FC0);
+#endif
 #endif
 
 #if FW_VERSION < 201
