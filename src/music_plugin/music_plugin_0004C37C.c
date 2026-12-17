@@ -69,7 +69,102 @@ extern "C" s32 func_0004C38C(Obj4C38C *self, s32 arg1, s32 *outErr) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004C37C", func_0004C4C8);
+struct Self4C4C8 {
+    u8 pad0[8];
+    u8 hdr[0x1C];
+    s32 offset;
+    s32 state;
+    s32 *table;
+    void *reader;
+    void *unk34;
+};
+
+static inline s32 vbriNumEntries(void *hdr) {
+    return ((s32 (*)(void *)) func_00041DE0)(hdr);
+}
+
+static inline s32 vbriScaleFactor(void *hdr) {
+    return ((s32 (*)(void *)) func_00041DFC)(hdr);
+}
+
+static inline s32 vbriEntryBytes(void *hdr) {
+    return ((s32 (*)(void *)) func_00041E18)(hdr);
+}
+
+extern "C" s32 func_0004C4C8(Self4C4C8 *self, s32 arg1, s32 *outErr) {
+    if (self->reader == 0 || self->unk34 == 0) {
+        *outErr = -1;
+        return 0;
+    }
+    if (self->state == 1) {
+        *outErr = 0x1000;
+        return 1;
+    }
+    if (self->state == 0) {
+        *outErr = 0x1008;
+        return 0;
+    }
+    if (!func_0004C38C((Obj4C38C *) self, arg1, outErr)) {
+        return 0;
+    }
+    if ((u32) vbriEntryBytes(self->hdr) >= 5) {
+        *outErr = 0x1006;
+        return 0;
+    }
+    self->table = new s32[vbriNumEntries(self->hdr) + 1];
+    if (self->table == 0) {
+        *outErr = 0x100A;
+        return 0;
+    }
+    s32 pos = self->offset + 0x1A;
+    for (s32 i = 0; i <= vbriNumEntries(self->hdr); i++) {
+        if (pos < 0) {
+            *outErr = 0x1006;
+            return 0;
+        }
+        u8 *p = (u8 *) func_0004D020(self->reader, pos, vbriEntryBytes(self->hdr), 0, outErr);
+        if (p == 0) {
+            if (self->table != 0) {
+                delete[] self->table;
+            }
+            self->table = 0;
+            return 0;
+        }
+        switch (vbriEntryBytes(self->hdr)) {
+        case 1:
+            self->table[i] = (*p) * vbriScaleFactor(self->hdr);
+            break;
+        case 2:
+            self->table[i] = func_0001E0C8((s32) p) * vbriScaleFactor(self->hdr);
+            break;
+        case 3:
+            self->table[i] = func_0001E064((s32) p) * vbriScaleFactor(self->hdr);
+            break;
+        case 4:
+            self->table[i] = func_0001E000((s32) p) * vbriScaleFactor(self->hdr);
+            break;
+        default:
+            if (self->table != 0) {
+                delete[] self->table;
+            }
+            self->table = 0;
+            *outErr = -1;
+            return 0;
+        }
+        if (self->table[i] < 0) {
+            if (self->table != 0) {
+                delete[] self->table;
+            }
+            self->table = 0;
+            *outErr = 0x1006;
+            return 0;
+        }
+        pos += vbriEntryBytes(self->hdr);
+    }
+    self->state = 1;
+    *outErr = 0x1000;
+    return 1;
+}
 
 s32 func_0004C774(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x2C);
