@@ -4264,7 +4264,75 @@ INCLUDE_ASM("nonmatchings/isofs", func_00007ED8);
 #endif
 
 #if FW_VERSION < 152
+#if FW_VERSION == 100
+s32 isofs_exec_ioctl_cmd(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen) {
+    s32 ret;
+    IsofsFile *file = iob->i_private;
+    IsofsUnit *unit = sceIsofsGetFileSystem(iob->i_unit);
+
+    ret = 0;
+    isofsAssert(cmd > 0, D_00006200, "isofs_exec_ioctl_cmd", 0x708);
+    isofsAssert(iob != NULL, D_00006200, "isofs_exec_ioctl_cmd", 0x709);
+
+    if (cmd <= 0 || iob == NULL) {
+        return 0x80010016;
+    }
+
+    switch (cmd) {
+    case 0x01020004:
+        if (outlen < 4) {
+            return 0x80010016;
+        }
+        *(u32 *)outdata = (u32)file->fpos;
+        break;
+    case 0x01020003:
+        if (outlen < 4) {
+            return 0x80010016;
+        }
+        *(u32 *)outdata = 0x800;
+        break;
+    case 0x01020001:
+        if (outlen < 0x800) {
+            return 0x80010016;
+        }
+        memcpy(outdata, (void *)unit->unk7C, 0x800);
+        break;
+    case 0x01020002:
+        if (outlen < unit->pathTableSize) {
+            return 0x80010016;
+        }
+        memcpy(outdata, unit->pathTable, unit->pathTableSize);
+        break;
+    case 0x01000011:
+        if (indata == NULL) {
+            return 0x80010016;
+        }
+        ret = sceIoDevctl(unit->blockDev, 0x01E180D3, indata, 0x18, NULL, 0);
+        break;
+    case 0x01138001:
+        if (indata == NULL || inlen >= 4) {
+            return 0x80010016;
+        }
+        if (outdata == NULL || outlen >= *(u32 *)indata) {
+            return 0x80010016;
+        }
+        ret = func_000026E4(iob, unit, *(u32 *)indata, outdata);
+        break;
+    case 0x00008001:
+    case 0x00008003:
+    case 0x00008010:
+    case 0x00008012:
+        ret = 0;
+        break;
+    default:
+        return 0x8001B000;
+    }
+
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/isofs", isofs_exec_ioctl_cmd);
+#endif
 #endif
 
 #if FW_VERSION == 100
