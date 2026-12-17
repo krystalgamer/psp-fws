@@ -5538,9 +5538,34 @@ s32 func_00026A6C(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" {
+extern char D_000439F8[];
+extern char D_00043A0C[];
+extern char D_00043A20[];
+extern char D_00043A34[];
+}
+
+Class_00043A60::Class_00043A60()
+    : Class_00043FD0((M2C_UNK) D_00043A0C, (M2C_UNK) D_000439F8),
+      m44(D_00043A20),
+      m1E0((char *) m58, 2, 0xC4),
+      m200(D_00043A34) {
+    f54 = &f50;
+    f4C = 0;
+    f50 = 0;
+    *(s32 *) pad3C = 0;
+    sce_paf_private_memset(m58, 0, 0x188);
+    for (s32 i = 0; i < 2; i++) {
+        *(void **) ((char *) this + 0xB4 + i * 0xC4) = sce_paf_private_memalign(0x40, 0x29220);
+        *(void **) ((char *) this + 0x10C + i * 0xC4) = sce_paf_private_memalign(0x40, 0x29220);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00026AD4);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00026C1C);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

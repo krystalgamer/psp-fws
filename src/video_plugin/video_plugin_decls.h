@@ -648,6 +648,7 @@ public:
 #if defined(__cplusplus) && FW_VERSION == 100
 class Cx_000440B8 {
 public:
+    Cx_000440B8();
     ~Cx_000440B8();
 };
 
@@ -655,6 +656,8 @@ class Cx_00043A98 : public Class_00044158 {
 public:
     s32 pad4;
     Cx_000440B8 x8;
+    Cx_00043A98() {}
+    Cx_00043A98(const char *s) : Class_00044158(s) {}
     virtual ~Cx_00043A98() {}
     virtual void key();
 };
@@ -672,12 +675,26 @@ public:
 
 void free_a(void *) __asm__("sce_paf_private_free");
 
+extern "C" M2C_UNK sce_paf_private_malloc(...);
+
 class Cp_paf {
 public:
     void *p;
-    s32 pad4[5];
+    char *base;
+    volatile s32 e8, eC, e10, e14;
     Class_00044158 m18;
     s32 pad1C;
+    Cp_paf() {}
+    Cp_paf(char *b, u32 n, s32 sz) {
+        base = b;
+        char **arr = (char **) sce_paf_private_malloc(n * 4);
+        p = arr;
+        char *cur = b;
+        for (u32 i = 0; i < n; i++) { arr[i] = cur; cur += sz; }
+        e8 = 0;
+        eC = n;
+        e14 = sz;
+    }
     ~Cp_paf() { free_a(p); }
 };
 
@@ -687,11 +704,17 @@ public:
     struct W8 {
         Class_00044158 b;
         s32 p;
+        W8() {}
+        W8(const char *s) : b(s) {}
     };
     W8 m44;
-    u8 pad4C[0x1E0 - 0x4C];
+    u8 f4C;
+    s32 f50;
+    s32 *f54;
+    u8 m58[0x188];
     Cp_paf m1E0;
     Cx_00043A98 m200;
+    Class_00043A60();
     virtual void v5();
     virtual ~Class_00043A60();
 };
