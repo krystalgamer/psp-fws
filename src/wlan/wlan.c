@@ -163,7 +163,96 @@ INCLUDE_RODATA("nonmatchings/wlan", D_00018AD8);
 
 INCLUDE_RODATA("nonmatchings/wlan", D_00018AEC);
 
+#if FW_VERSION == 100
+static inline void initPool(SceWlanSoftc *s, s32 stride, s32 count) {
+    SceWlanQEnt *p;
+    SceWlanQEnt *e;
+    u8 *buf;
+    s32 i;
+
+    p = func_0000840C(s, count * (stride + sizeof(SceWlanQEnt)));
+    s->pool = p;
+    memset(p, 0, count * (stride + sizeof(SceWlanQEnt)));
+    s->poolSema = sceKernelCreateSema("SceWlanPktPoolLock", 0x101, 1, 1, NULL);
+    buf = (u8 *)s->pool + count * sizeof(SceWlanQEnt);
+    e = s->pool;
+    for (i = 0; i < count; i++) {
+        e->inUse = 0;
+        e->link = e + 1;
+        e->buf = buf;
+        buf += stride;
+        e++;
+    }
+    (e - 1)->link = s->pool;
+    s->poolStride = stride;
+    s->poolCount = count;
+    s->poolNext = s->pool;
+}
+
+static inline void initRing(SceWlanSoftc *s) {
+    SceWlanRingEnt *r;
+    u32 i;
+
+    r = func_0000840C(s, 0x320);
+    s->ring = r;
+    for (i = 0; i < 99; i++) {
+        r->flags = 0;
+        r->unk2 = 0;
+        r->next = r + 1;
+        r++;
+    }
+    r->flags = 0;
+    r->next = s->ring;
+    r->unk2 = 0;
+    s->ringHead = s->ring;
+    s->ringHead->flags |= 2;
+}
+
+s32 sceWlanDevInit(void) {
+    SceWlanSoftc *sc = NULL;
+    SceUID vpl;
+    u32 oldK1;
+    s32 ret = 0;
+
+    oldK1 = shiftK1();
+    D_0002A0B4 = 0;
+    D_0002A0B8 = 0;
+    if (D_000191B0 != NULL) {
+        ret = -1;
+    } else {
+        vpl = func_00006708(0xE000);
+        if (vpl < 0) {
+            ret = -1;
+        } else {
+            if (sceKernelAllocateVpl(vpl, sizeof(SceWlanSoftc), (void **)&sc, NULL) < 0) {
+                sc = NULL;
+            }
+            if (sc == NULL) {
+                ret = -1;
+            } else {
+                memset(sc, 0, sizeof(SceWlanSoftc));
+                sc->vpl = vpl;
+                sc->lock264 = sceKernelCreateSema("SceWlanMacIfLock", 0x101, 1, 1, NULL);
+                sc->lock268 = sceKernelCreateSema("SceWlanMacSync", 1, 0, 1, NULL);
+                sc->mbx = sceKernelCreateMbx("SceWlanMacMbx", 1, NULL);
+                func_000065D4(&sc->q2A8);
+                func_000065D4(&sc->q2B0);
+                initPool(sc, 0x5EC, 20);
+                sc->unk2B8 = func_0000840C(sc, 0x93A);
+                initRing(sc);
+                func_00000620(sc);
+                func_000011AC(sc);
+                sceKernelRegisterSysEventHandler(D_0001373C);
+                D_000191B0 = sc;
+            }
+        }
+    }
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan", sceWlanDevInit);
+#endif
 
 #if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/wlan", func_000003C0);

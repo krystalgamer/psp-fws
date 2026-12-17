@@ -136,7 +136,56 @@ s32 func_0000A580(void *ctx)
 
 INCLUDE_ASM("nonmatchings/wlan_9810", func_0000CBA4);
 
+#if FW_VERSION == 100
+s32 func_0000A6E0(u8 *dev, u8 *dst, u32 len)
+{
+    u32 aligned;
+    u8 *buf;
+    s32 ret = 0;
+
+    if (len == 0)
+        return -1;
+    if ((*(u32 *)(dev + 8) & 0x10) == 0) {
+        if (len & 7) {
+            aligned = len >> 3;
+            aligned++;
+            aligned <<= 3;
+        } else {
+            aligned = len;
+        }
+        buf = *(u8 **)(dev + 0xC8);
+        if (buf == NULL)
+            return 0;
+        if (*(u32 *)(dev + 8) & 4) {
+            func_00007060(dev, 1, buf, aligned);
+            ret = func_00008EEC(dev + 0xC, *(void **)(dev + 0xA8), len);
+            func_00008690(dev);
+        } else {
+            ret = func_00008CC8(dev + 0xC, buf, len);
+        }
+        if (buf != NULL) {
+            s32 n = len >> 2;
+            s32 rem = len - n * 4;
+            u32 w;
+            s32 i;
+            for (i = 0; i < n; i++) {
+                *(SceWlanBytes4 *)&w = *(SceWlanBytes4 *)&buf[i * 4];
+                w = __builtin_allegrex_wsbw(w);
+                *(SceWlanBytes4 *)&dst[i * 4] = *(SceWlanBytes4 *)&w;
+            }
+            if (rem != 0) {
+                *(SceWlanBytes4 *)&w = *(SceWlanBytes4 *)&buf[i * 4];
+                w = __builtin_allegrex_wsbw(w) << (4 - rem);
+                memcpy((void *)(i * 4 + (u32)dst), &w, rem);
+            }
+            ret = len;
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan_9810", func_0000A6E0);
+#endif
 
 s32 func_0000A898(u8 *dev, void *src, u32 len)
 {
