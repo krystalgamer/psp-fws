@@ -32,7 +32,40 @@ INCLUDE_ASM("nonmatchings/music_plugin_00025E80", func_00026084);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00025E80", func_000263EC);
 
+#if FW_VERSION == 100
+extern "C" s32 func_0002A5E4(s32, s32, M2C_UNK *, s32);
+extern "C" const char D_0005D7E0[];
+extern "C" s32 vshMSAudioInitTrack(s32, s32, s32, s32);
+extern "C" s32 func_0002647C(s32 arg0, s32 arg1_) {
+    const u8 *arg1 = (const u8 *) arg1_;
+    struct { u8 *ptr; s32 len; } info;
+    u8 *buf;
+    s32 size = 0x4000;
+    s32 ret = func_0002A5E4((s32) &buf, 0x4000, (M2C_UNK *) D_0005D7E0, 0x543);
+    if (ret == 0) {
+        sce_paf_private_memset(buf, 0, 0x4000);
+        u32 id = ((u32) arg1[4] << 24) | ((u32) arg1[5] << 16) | ((u32) arg1[6] << 8) | arg1[7];
+        if (id != 0) {
+            ret = func_00025300(id, (s32) buf, (s32) &size);
+            if (ret == 0) {
+                info.ptr = buf + 0x20;
+                info.len = size - 0x20;
+            }
+        } else {
+            info.ptr = 0;
+            info.len = 0;
+        }
+        if (ret == 0) {
+            func_00024710();
+            ret = vshMSAudioInitTrack(arg0, arg1_, (s32) &info, 0);
+        }
+        func_0002A6A8((s32) buf, (M2C_UNK *) D_0005D7E0, 0x55F);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00025E80", func_0002647C);
+#endif
 
 void func_000265A0(s32 arg0, s32 arg1) {
     func_0002647C(arg0, arg1);
