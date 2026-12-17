@@ -255,7 +255,74 @@ INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00035030);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_000353B8);
 
+#if FW_VERSION == 100
+struct Dirent357DC {
+    u32 attr;
+    u8 pad4[0x54];
+    char name[0x100];
+    void *priv;
+    u32 pad15C;
+};
+
+extern "C" {
+s32 sceIoDopen(const char *);
+s32 sceIoDclose(s32);
+s32 sceIoRmdir(const char *);
+s32 sce_paf_private_strcmp(const char *, const char *);
+const char *func_0001B66C(void *, const char *);
+s32 func_00033D30(const char *);
+extern const char *D_00061B60[2];
+}
+
+extern "C" s32 func_000357DC(const char *path, s32 depth) {
+    if (path == 0) {
+        return 0x80070057;
+    }
+    s32 dfd = sceIoDopen(path);
+    if (dfd < 0) {
+        return 0x80070005;
+    }
+    Dirent357DC ent;
+    while (true) {
+        ent.priv = 0;
+        s32 r = sceIoDread(dfd, &ent);
+        if (r == 0) break;
+        if (r < 0) break;
+        bool skip = false;
+        for (u32 i = 0; i < 2; i++) {
+            if (sce_paf_private_strcmp(ent.name, D_00061B60[i]) == 0) {
+                skip = true;
+                break;
+            }
+        }
+        if (skip) {
+            continue;
+        }
+        if (ent.attr & 0x1000) {
+            if (depth > 0) {
+                Class_0005CFA0 *sub = new Class_0005CFA0((s32) path);
+                if (sub != 0) {
+                    const char *subpath = func_0001B66C(sub, ent.name);
+                    if (subpath != 0) {
+                        func_000357DC(subpath, depth - 1);
+                    }
+                    delete sub;
+                }
+            }
+        } else if (ent.attr & 0x2000) {
+            Class_0005CFA0 sub((s32) path);
+            const char *subpath = func_0001B66C(&sub, ent.name);
+            if (subpath != 0 && func_00033D30(subpath) >= 0) {
+                sceIoRemove((void *) subpath);
+            }
+        }
+    }
+    sceIoDclose(dfd);
+    return sceIoRmdir(path) == 0 ? 0 : 0x80070005;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_000357DC);
+#endif
 
 Class_0005E718::Class_0005E718() : unk4(0), unk8(0), unkC(0), unk10(0), unk14(0) {
 }
