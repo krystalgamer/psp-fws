@@ -2608,8 +2608,8 @@ void func_000FC920(s32 arg0, s32 arg1, s32 arg2) {
     func_001022D4(arg0, arg1, temp_s0, arg2, func_0010566C(arg2));
 }
 
-void func_000FC984(s32 arg0) {
-    func_001005CC(arg0);
+s32 func_000FC984(s32 arg0) {
+    return func_001005CC(arg0);
 }
 
 void func_000FC9B4(s32 arg0) {
