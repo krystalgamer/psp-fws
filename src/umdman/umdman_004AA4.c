@@ -2231,7 +2231,46 @@ M2C_UNK *func_0000998C(void) {
     return &D_0000EC30;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_004AA4", func_00009998);
+void func_00009998(s64 arg) {
+    s32 mediaType;
+    u32 val;
+
+    if (arg >= 0) {
+        return;
+    }
+    mediaType = (s32)arg;
+    Kprintf("MediaType %x\n", mediaType);
+    switch (mediaType) {
+    case 0x00: val = 0x10; break;
+    case 0x01: val = 0x11; break;
+    case 0x02: val = 0x12; break;
+    case 0x0F: val = 0x1F; break;
+    case 0x10: val = 0x40; break;
+    case 0x11: val = 0x41; break;
+    case 0x12: val = 0x42; break;
+    case 0x1F: val = 0x4F; break;
+    case 0x20: val = 0x20; break;
+    case 0x21: val = 0x21; break;
+    case 0x22: val = 0x22; break;
+    case 0x2F: val = 0x2F; break;
+    case 0x30: val = 0x100; break;
+    case 0x31: val = 0x101; break;
+    case 0x32: val = 0x102; break;
+    case 0x3F: val = 0x10F; break;
+    case 0x40: val = 0x200; break;
+    case 0x41: val = 0x201; break;
+    case 0x42: val = 0x202; break;
+    case 0x4F: val = 0x20F; break;
+    case 0x1000000F: val = 0x100F; break;
+    case 0x1000001F: val = 0x200F; break;
+    case 0x1000002F: val = 0x400F; break;
+    case 0x1000003F: val = 0x1000F; break;
+    case 0x1000004F: val = 0x2000F; break;
+    case 0x20000000: val = 0x8F; break;
+    default: val = 0; break;
+    }
+    func_00009B70(val);
+}
 
 void func_00009B70(u32 mask) {
     s32 intr = sceKernelCpuSuspendIntr();
