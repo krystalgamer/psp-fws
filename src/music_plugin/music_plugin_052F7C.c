@@ -152,7 +152,223 @@ INCLUDE_RODATA("nonmatchings/music_plugin_052F7C", D_00060E20);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_052F7C", D_00060E48);
 
+#if FW_VERSION == 100
+struct Msg5354C {
+    s32 unk0;
+    s32 unk4;
+    s16 unk8;
+    u16 unkA;
+};
+struct Base5354C_4 {
+    virtual void bv0();
+    virtual void bv4();
+    virtual void bv8();
+    virtual void bvC();
+    virtual s32 bv10();
+    virtual s32 bv14();
+};
+struct Obj8_5354C {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20(s32);
+    virtual void v24();
+    virtual s32 v28(s32 *);
+    virtual void v2C(s32);
+    virtual void v30(s32);
+    virtual void v34(s32);
+    virtual s32 v38();
+};
+struct Obj8_5354C_Derived : Obj8_5354C, Base5354C_4 {
+};
+struct ObjC_5354C {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14();
+};
+struct Base10_5354C {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28(s32, s32);
+    s32 unk4;
+};
+struct Obj10_5354C : Base10_5354C, Base5354C_4 {
+};
+struct Obj14_5354C {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+};
+struct Obj18_5354C {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual s32 v10();
+    virtual void v14();
+};
+struct Obj1C_5354C {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14(s32);
+    virtual void v18(s32);
+    virtual void v1C(s32);
+    virtual void v20(s32);
+    virtual void v24(s32, s32);
+};
+struct Self5354C {
+    u8 pad0[8];
+    Obj8_5354C_Derived *unk8;
+    ObjC_5354C *unkC;
+    Obj10_5354C *unk10;
+    Obj14_5354C *unk14;
+    Obj18_5354C *unk18;
+    Obj1C_5354C *unk1C;
+    s32 state; /* 0x20 */
+    u8 pad24[4];
+    s32 lock; /* 0x28 */
+    u8 pad2C[0xC];
+    u16 unk38;
+    u8 pad3A[6];
+    s32 unk40;
+    u8 pad44[8];
+    s32 unk4C;
+    s32 unk50;
+    s32 unk54;
+    u8 pad58[0xD4];
+    u8 queue[0x28]; /* 0x12C */
+    s32 unk154;
+};
+extern "C" {
+extern u16 D_00061CCC;
+extern u16 D_00061CCE;
+extern u16 D_00061CD0;
+extern u16 D_00061CD2;
+void func_00052430(void *, void *);
+}
+extern "C" void func_0005354C(Self5354C *self, s32 cmd) {
+    switch (cmd) {
+    case 0x10001: {
+        u16 mask = 0;
+        self->unk8->v20(self->unk40);
+        self->unk8->v2C(self->unk54);
+        self->unk8->v30(self->unk4C);
+        self->unk8->v34(self->unk50);
+        if (self->unk54 > 0) {
+            self->unk154 = (self->unk4C > 0) ? self->unk4C : 0;
+        } else if (self->unk54 < 0) {
+            if (self->unk50 >= 0) {
+                self->unk154 = self->unk50;
+            } else {
+                self->unk154 = self->unk8->v38();
+            }
+        }
+        s32 tmp = 0;
+        if (self->unk10 != 0) {
+            s32 p = self->unk8->v28(&tmp);
+            self->unk10->v28(p, tmp);
+        }
+        s32 r1 = self->unk8->bv10();
+        s32 r2 = 0;
+        if (self->unk10 != 0) {
+            r2 = self->unk10->bv10();
+        }
+        s32 r3 = self->unk18->v10();
+        if (r1 == 0) {
+            mask = D_00061CCE;
+        }
+        if (r2 == 0) {
+            mask |= D_00061CD0;
+        }
+        if (r3 == 0) {
+            mask |= D_00061CD2;
+        }
+        if ((D_00061CCC & mask) == 0) {
+            if (D_00061CD2 == (D_00061CD2 & mask)) {
+                self->unk18->v14();
+            }
+            if (self->unk1C != 0) {
+                self->unk1C->v14(r1);
+            }
+        } else {
+            if (D_00061CCC != (D_00061CCC & mask)) {
+                func_0002DC5C((volatile s32 *) &self->lock);
+                Msg5354C msg;
+                msg.unk0 = -1;
+                if (r1 != 0) {
+                    msg.unk4 = r1;
+                    msg.unk8 = 1;
+                } else if (r2 != 0) {
+                    msg.unk4 = r2;
+                    msg.unk8 = 2;
+                } else {
+                    msg.unk4 = r3;
+                    msg.unk8 = 3;
+                }
+                msg.unkA = self->unk38;
+                func_00052430(self->queue, &msg);
+                func_0002DC98((s32) &self->lock);
+            }
+            self->state = 0x110;
+        }
+        break;
+    }
+    case 0x10002:
+        if (self->unkC != 0) {
+            self->unkC->v14();
+        }
+        if (self->unk14 != 0) {
+            self->unk14->v20();
+        }
+        if (self->unk1C != 0) {
+            self->unk1C->v18(0);
+        }
+        break;
+    case 0x10003:
+        if (self->unk1C != 0) {
+            self->unk1C->v1C(0x21);
+        }
+        break;
+    case 0x10004:
+        if (self->unk1C != 0) {
+            self->unk1C->v20(0x21);
+        }
+        break;
+    case 0x10005:
+        if (self->unk1C != 0) {
+            self->unk1C->v24(-1, 0x21);
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_052F7C", func_0005354C);
+#endif
 
 #if FW_VERSION == 100
 struct Base538AC_4 {
