@@ -495,7 +495,35 @@ INCLUDE_ASM("nonmatchings/libupdown", func_00000C1C);
 INCLUDE_ASM("nonmatchings/libupdown", func_00000B68);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION == 100
+u32 func_00000B44(const char *s, s32 base) {
+    u32 val = 0;
+    u32 d;
+
+    if (s == NULL) {
+        return 0;
+    }
+    if (base < 2 || base > 36) {
+        base = 10;
+    }
+    if ((u8)*s == '0') {
+        s++;
+        switch ((u8)*s) {
+        case 'X':
+        case 'x':
+            s++;
+            base = 16;
+            break;
+        }
+    }
+    while ((d = func_00000C0C(*s++)) < (u32)base) {
+        if (val > 0xFFFFFFFFU / (u32)base) {
+        }
+        val = val * base + d;
+    }
+    return val;
+}
+#elif FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/libupdown", func_00000B44);
 #endif
 

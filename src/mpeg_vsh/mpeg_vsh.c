@@ -532,7 +532,83 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00000F14);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 271)
+#if FW_VERSION == 100
+typedef struct AvcCscParam {
+    u32 height;
+    u32 width;
+    u32 unk8;
+    u32 unkC;
+    void *bufs[8];
+} AvcCscParam;
+
+s32 sceMpegAvcDecode(void *_p0, void *_p1, s32 iFrameWidth, void *_ppBuffer, void *_piInit) {
+    SceMpeg *mp = (SceMpeg *)_p0;
+    SceMpegAu *au = (SceMpegAu *)_p1;
+    void **ppBuffer = (void **)_ppBuffer;
+    s32 *piInit = (s32 *)_piInit;
+    MpegSys *sys;
+    s32 ret;
+    u8 *esBuf;
+    u32 *vctx;
+    u32 *vinfo;
+    u32 *vbufs;
+    s32 i;
+
+    ret = func_00001FC8(mp);
+    if (ret != 0) {
+        return ret;
+    }
+    sys = mp->sys;
+    vctx = *(u32 **)((u8 *)sys + 0x68C);
+    vbufs = *(u32 **)((u8 *)sys + 0x694);
+    vinfo = *(u32 **)((u8 *)sys + 0x690);
+    esBuf = (u8 *)func_00005A28(mp, au->pEsBuf);
+    if (*(s32 *)((u8 *)sys + 0x6A4) == 0) {
+        s32 pad = 16 - (au->iEsSize % 16);
+        if (pad == 16) {
+            pad = 0;
+        }
+        func_000060D0(esBuf, au->iEsSize + pad);
+        au->iEsSize += pad;
+    }
+    {
+        s32 sz = au->iEsSize;
+        vctx[9] = (u32)esBuf & 0x0FFFFFFF;
+        vctx[10] = sz;
+    }
+    ret = func_00006124(vctx);
+    au->iEsSize = 0;
+    if (ret != 0) {
+        return ret;
+    }
+    *piInit = vinfo[8];
+    if (sys->mode != 3) {
+        for (i = 0; i < *piInit; i++) {
+            AvcCscParam csc;
+            void *dst = ppBuffer[i];
+            csc.height = vinfo[3] >> 4;
+            csc.width = vinfo[2] >> 4;
+            csc.unk8 = 0;
+            csc.unkC = 0;
+            csc.bufs[0] = (void *)vbufs[0];
+            csc.bufs[2] = (void *)vbufs[2];
+            csc.bufs[4] = (void *)vbufs[4];
+            csc.bufs[6] = (void *)vbufs[6];
+            csc.bufs[1] = (void *)vbufs[1];
+            csc.bufs[3] = (void *)vbufs[3];
+            csc.bufs[5] = (void *)vbufs[5];
+            csc.bufs[7] = (void *)vbufs[7];
+            ret = sceMpegBaseCscAvc(dst, 0, iFrameWidth, &csc);
+            if (ret != 0) {
+                return ret;
+            }
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcDecode);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -1862,7 +1938,141 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_0000657C);
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_000057A4);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 260)
+#if FW_VERSION == 100
+extern const u8 D_00007B08[];
+extern s32 sceMpegBasePESpacketCopy(AuNode *nodes);
+
+typedef struct PesNode {
+    s32 addr;
+    s32 unk4;
+    s32 next;
+    s32 size;
+} PesNode;
+
+s32 func_00004D2C(SceMpeg *mp, MpegStream *stream, u32 kind, SceMpegAu *au) {
+    AuInfoTyped auInfo;
+    s32 count;
+    s32 ret;
+    s32 consumed;
+    s32 maxPkts;
+    AuList2 *e;
+    PesNode *nodes;
+    PesNode *end;
+    s32 rem;
+    s32 copied;
+    s32 i;
+
+    ret = 0x80618001;
+    e = func_00001310(stream->id, mp->sys, 1);
+    if (e == (void *)-1) {
+        return 0x806101FE;
+    }
+    nodes = (PesNode *)((AuList *)func_00005704((void **)mp))->nodes;
+    maxPkts = e->num;
+    rem = stream->unk24;
+    if (maxPkts >= 100) {
+        maxPkts = 99;
+    }
+    copied = 0;
+    consumed = 0;
+    i = 0;
+    while (i < maxPkts && rem > 0) {
+        s32 src;
+        s32 esBuf;
+        s32 chunk;
+        s32 dst;
+        s32 off;
+        PesNode *cur;
+
+        func_000022B4(e, i, 1, (SceMpegAuInfo *)&auInfo, &count);
+        off = stream->unk1C;
+        src = (s32)auInfo.data + stream->unk14 + off;
+        esBuf = func_00005A28(mp, (int)au->pEsBuf);
+        chunk = auInfo.size - (stream->unk14 + off);
+        dst = esBuf + au->iEsSize + copied;
+        rem -= chunk;
+        copied += chunk;
+        if (rem <= 0) {
+            if (rem == 0) {
+                stream->unk1C = 0;
+                consumed++;
+            } else {
+                chunk -= abs(rem);
+                copied -= abs(rem);
+                stream->unk1C = chunk + off;
+            }
+            if (consumed > 0 || stream->unk20 > 0 || stream->unk34 == 1) {
+                stream->unk34 = 0;
+                stream->unk18 |= 1;
+            }
+        }
+        cur = &nodes[i];
+        cur->addr = src;
+        cur->unk4 = dst;
+        cur->next = (s32)&nodes[i + 1];
+        if ((u32)chunk >= 0x1000) {
+            cur->size = 0;
+            ret = 0x80618007;
+            goto finish;
+        }
+        cur->size = chunk;
+        if (rem <= 0) {
+            i++;
+            if (stream->unk28 != 0) {
+                if (copied % stream->unk28 != 0) {
+                    PesNode *padNode = &nodes[i];
+                    s32 pad = stream->unk28 - (copied % stream->unk28);
+                    padNode->addr = (s32)D_00007B08;
+                    padNode->unk4 = dst + chunk;
+                    padNode->next = (s32)&nodes[i + 1];
+                    if ((u32)pad >= 0x1000) {
+                        padNode->size = 0;
+                    } else {
+                        padNode->size = pad;
+                    }
+                    i++;
+                    copied += stream->unk28 - (copied % stream->unk28);
+                }
+            }
+            ret = 0;
+            stream->unk2C = 0;
+            break;
+        }
+        i++;
+        consumed++;
+        stream->unk1C = 0;
+    }
+    if (i >= maxPkts && rem > 0) {
+        stream->unk24 = rem;
+        stream->unk20 += consumed;
+        stream->unk2C = copied;
+    } else {
+        stream->unk20 = 0;
+    }
+    end = &nodes[i];
+    end[-1].next = 0;
+    {
+        s32 chk = func_000051E4(mp, au->iEsSize + copied, kind);
+        if (chk != 0) {
+            ret = chk;
+            goto finish;
+        }
+        if ((stream->unk30 & 1) == 0) {
+            if ((stream->unk30 & 2) == 0 || stream->unk30 < 0) {
+                s32 copyRet = sceMpegBasePESpacketCopy((AuNode *)nodes);
+                if (copyRet != 0) {
+                    ret = copyRet;
+                }
+            }
+        }
+    }
+finish:
+    func_0000237C((MpegList *)e, consumed, &count);
+    ((s32 (*)(SceMpeg *))func_00005724)(mp);
+    au->iEsSize += copied;
+    return ret;
+}
+#elif FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00004D2C);
 #endif
 
