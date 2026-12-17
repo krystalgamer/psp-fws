@@ -846,6 +846,39 @@ typedef struct {
     u32 b7:1;
 } WlanAdhocParam2B;
 
+typedef struct __attribute__((packed)) {
+    u16 cmd;          /* 0x00 */
+    u16 len;          /* 0x02 */
+    u16 seq;          /* 0x04 */
+    u16 unk06;        /* 0x06 */
+    u8 flag;          /* 0x08 */
+    u8 unk09;         /* 0x09 */
+    u8 bssType;       /* 0x0A */
+    u8 bssid[6];      /* 0x0B */
+    u8 ssid[32];      /* 0x11 */
+    u8 scanType;      /* 0x31 */
+    u16 probeDelay;   /* 0x32 */
+    u8 channels[14];  /* 0x34 */
+    u16 minChanTime;  /* 0x42 */
+    u16 maxChanTime;  /* 0x44 */
+    u16 pad46;        /* 0x46 */
+} WlanCmdHdr06;
+
+typedef struct {
+    u32 bssType;      /* 0x00 */
+    u8 bssid[6];      /* 0x04 */
+    u8 ssid[32];      /* 0x0A */
+    u8 scanType;      /* 0x2A */
+    u8 pad2B;         /* 0x2B */
+    u32 probeDelay;   /* 0x2C */
+    u32 chanMask;     /* 0x30 */
+    u32 minChanTime;  /* 0x34 */
+    u32 maxChanTime;  /* 0x38 */
+} WlanScanParam06;
+
+extern const u8 D_00018FFC[3];
+extern const u8 D_00019000[2];
+
 typedef struct {
     u8 b[8];
 } SceWlanBytes8;

@@ -278,7 +278,60 @@ s32 func_0000AD1C(SceWlanMac *m, u8 *f) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/wlan_9810", func_0000D2F4);
+s32 func_0000D2F4(SceWlanMac *dev, s32 flag, WlanScanParam06 *param) {
+    SceWlanMlmeBuf *ctx = dev->sync->buf;
+    WlanCmdHdr06 *hdr = (WlanCmdHdr06 *)ctx->frame;
+    u16 reg;
+    s32 domain;
+    s32 i;
+    s32 cnt;
+
+    sceKernelWaitSema(ctx->sema, 1, NULL);
+    memset(hdr, 0, sizeof(WlanCmdHdr06));
+    hdr->cmd = 6;
+    hdr->len = sizeof(WlanCmdHdr06);
+    hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
+    reg = *(u16 *)((u8 *)dev->sc + 0xA0) >> 8;
+    domain = func_00003A88(&reg);
+    if (param == NULL) {
+        hdr->bssType = 3;
+        memset(hdr->bssid, 0xFF, 6);
+        memset(hdr->ssid, 0, 32);
+        hdr->scanType = 0;
+        hdr->probeDelay = 20;
+        for (i = 0; i < 14; i++) {
+            hdr->channels[i] = func_00003AC0(domain, i);
+        }
+        hdr->minChanTime = 12;
+        hdr->maxChanTime = 24;
+    } else {
+        u8 bssTypeMap[3];
+        u8 scanTypeMap[2];
+
+        __builtin_memcpy(bssTypeMap, D_00018FFC, 3);
+        __builtin_memcpy(scanTypeMap, D_00019000, 2);
+        hdr->bssType = bssTypeMap[param->bssType];
+        __builtin_memcpy(hdr->bssid, param->bssid, 6);
+        __builtin_memcpy(hdr->ssid, param->ssid, 32);
+        hdr->scanType = scanTypeMap[param->scanType];
+        hdr->probeDelay = (param->probeDelay > 0xFFFF) ? 0xFFFF : (u16)param->probeDelay;
+        for (i = 0, cnt = 0; i < 14; i++) {
+            if (param->chanMask & (1 << i)) {
+                u8 ch = func_00003AC0(domain, i);
+                if (ch != 0) {
+                    hdr->channels[cnt] = ch;
+                    cnt++;
+                }
+            }
+        }
+        hdr->minChanTime = (param->minChanTime > 0xFFFF) ? 0xFFFF : (u16)param->minChanTime;
+        hdr->maxChanTime = (param->maxChanTime > 0xFFFF) ? 0xFFFF : (u16)param->maxChanTime;
+    }
+    hdr->flag = (flag != 0);
+    hdr->unk09 = 0;
+    func_0000B194((u8 *)hdr, sizeof(WlanCmdHdr06));
+    return func_0000C488(dev, (s32)hdr, sizeof(WlanCmdHdr06));
+}
 
 s32 func_0000B174(SceWlanMac *dev, WlanAdhocParam2B *param) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
