@@ -13,9 +13,71 @@ void func_00056160(s32 arg0) {
     vshIoDevctl(&D_00061090, 0x01E000D5, 0, 0, 0, 0);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00056128", func_00056198);
+struct Str56128 {
+    void *data;
+    s32 len;
+    s32 cap;
+    void *c_str() const { return data; }
+};
 
-INCLUDE_ASM("nonmatchings/music_plugin_00056128", func_0005620C);
+struct Stat56128 {
+    s32 mode;
+    s32 attr;
+    s32 size;
+    s32 sizeHi;
+    u8 pad10[0x30];
+    s32 f40;
+    u8 pad44[0x1C];
+};
+
+struct Self56128 {
+    u8 pad0[0x8004];
+    s32 f8004;
+    s32 f8008;
+    Str56128 path;
+    volatile s32 fd;
+    volatile s32 size;
+    volatile s32 f8020;
+    volatile s32 f8024;
+    volatile s32 f8028;
+    volatile s32 f802C;
+    s32 f8030;
+};
+
+extern "C" {
+extern volatile u8 D_00063138;
+extern volatile s32 D_00061CD4;
+extern volatile s32 D_00061CD8;
+}
+
+extern "C" void func_00056198(Self56128 *self) {
+    s32 buf[6];
+    buf[0] = 0;
+    buf[1] = 0;
+    buf[2] = 0;
+    buf[3] = 2;
+    buf[4] = 0;
+    buf[5] = 0;
+    if ((s32) vshIoDevctl((M2C_UNK *) &D_00061090, 0x01E180D3, (s32) buf, 0x18, 0, 0) >= 0) {
+        D_00063138 = 0;
+        D_00061CD4 = -1;
+        D_00061CD8 = -1;
+    }
+}
+
+extern "C" s32 func_0005620C(s32 self_) {
+    Self56128 *self = (Self56128 *) self_;
+    Stat56128 st;
+    s32 ret = sceIoGetstat(self->path.c_str(), &st);
+    if (ret < 0) {
+        self->size = -1;
+        return ret;
+    }
+    self->size = st.size;
+    self->f8020 = st.f40;
+    self->fd = sceIoOpen(self->path.c_str(), 1, 0x100);
+    return self->fd;
+}
 
 s32 func_0005629C(s32 arg0) {
     s32 temp_v0;
@@ -53,23 +115,7 @@ struct Devctl56314 {
     s32 f18;
 };
 
-struct Self56314 {
-    u8 pad0[0x8004];
-    s32 f8004;
-    s32 f8008;
-    u8 pad800C[0x18];
-    volatile s32 f8024;
-    volatile s32 f8028;
-    volatile s32 f802C;
-    s32 f8030;
-};
-
-extern "C" {
-extern u8 D_00063138;
-void func_00056198(Self56314 *);
-}
-
-extern "C" void func_00056314(Self56314 *self, s32 a1, s32 a2, s32 a3) {
+extern "C" void func_00056314(Self56128 *self, s32 a1, s32 a2, s32 a3) {
     Devctl56314 cmd;
     func_0002DC5C((volatile s32 *) &D_00063144);
     self->f8024 = a1;
