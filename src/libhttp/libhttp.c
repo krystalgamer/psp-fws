@@ -1634,7 +1634,109 @@ end:
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+int sceHttpReadData(int requestid, void *data, unsigned int datasize) {
+    SceHttpReq *req;
+    SceHttpConn *con;
+    unsigned int total = 0;
+    int eof = 0;
+    int ret;
+
+    if (D_0000DCCC.inited != 1) {
+        ret = 0x80431001;
+        goto out;
+    }
+    ret = GetHttpReq(requestid, &req);
+    if (ret < 0) {
+        goto out;
+    }
+    if (req->redirect_con != NULL) {
+        con = req->redirect_con;
+    } else {
+        con = req->connection;
+    }
+    if (req->status == 0) {
+        ret = 0x80431065;
+        goto out;
+    }
+    if (req->status == 6) {
+        ret = 0x80431063;
+        goto out;
+    }
+    if (req->status == 4) {
+        ret = 0;
+        goto out;
+    }
+    if (req->status == 7) {
+        ret = 0x8043106C;
+        goto out;
+    }
+    if (req->unk14 == 2) {
+        ret = 0x8043106F;
+        goto out;
+    }
+    if (req->from_cache == 1) {
+        SceHttpCacheEntry *cache = req->cache_md5->cache;
+        u32 remain = cache->size08 - req->unk44;
+        if (remain < datasize) {
+            datasize = remain;
+        }
+        memcpy(data, (u8 *)cache->buf1C + req->unk44, datasize);
+        req->unk44 += datasize;
+        if (req->cache_md5->cache->size08 == (u32)req->unk44) {
+            func_00003D08(req->cache_md5);
+        }
+        req->reference_counter--;
+        return datasize;
+    }
+    if ((req->has_content_length == 1 && req->content_length == req->total_body_recv) ||
+        (req->has_content_length == 0 && req->status == 5)) {
+        req->reference_counter--;
+        return 0;
+    }
+    ret = 1;
+    while (ret != 0 && total < datasize && (req->has_content_length == 0 || req->total_body_recv < req->content_length)) {
+        u8 *dst = (u8 *)data + total;
+        unsigned int chunk = datasize - total;
+        if (req->has_content_length == 1) {
+            if (req->content_length - req->total_body_recv < chunk) {
+                chunk = (unsigned int)(req->content_length - req->total_body_recv);
+            }
+        }
+        ret = func_000060F8(req, dst, chunk, 0);
+        if (ret < 0) {
+            goto out;
+        }
+        if (ret == 0) {
+            eof = 1;
+            break;
+        }
+        total += ret;
+        req->total_body_recv += ret;
+    }
+    if (req->has_content_length == 1 && req->total_body_recv == req->content_length) {
+        con->pipeline_counter--;
+        con->pipeline_current_id = req->pipeline_next;
+        if (req->cache_entry != NULL) {
+            func_000038CC(req);
+        }
+    }
+    if ((req->has_content_length == 1 && req->total_body_recv == req->content_length && con->tmpl.keep_alive == 0) || eof == 1) {
+        func_00006380(con);
+    }
+    if (req->has_content_length == 1 && req->content_length == req->total_body_recv && req->unk48 == 1) {
+        func_00006380(con);
+    }
+    ret = total;
+out:
+    if (req != NULL) {
+        req->reference_counter--;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpReadData);
+#endif
 #endif
 
 #if FW_VERSION < 150
