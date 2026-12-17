@@ -154,7 +154,156 @@ INCLUDE_RODATA("nonmatchings/music_plugin_052F7C", D_00060E48);
 
 INCLUDE_ASM("nonmatchings/music_plugin_052F7C", func_0005354C);
 
+#if FW_VERSION == 100
+struct Base538AC_4 {
+    virtual void bv0();
+    virtual void bv4();
+    virtual void bv8();
+    virtual void bvC();
+    virtual void bv10();
+    virtual s32 bv14();
+};
+struct Obj8_538AC {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual s32 v24(s32);
+    virtual void v28();
+    virtual void v2C(s32);
+    virtual void v30();
+    virtual void v34();
+    virtual s32 v38();
+    virtual void v3C();
+    virtual s32 v40();
+    virtual s32 v44();
+    virtual s32 v48();
+};
+struct Obj8_538AC_Derived : Obj8_538AC, Base538AC_4 {
+};
+struct Base10_538AC {
+    virtual void v0();
+    s32 unk4;
+};
+struct Obj10_538AC : Base10_538AC, Base538AC_4 {
+};
+struct Obj14_538AC {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual s32 v1C();
+};
+struct Obj18_538AC {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14();
+};
+struct Obj1C_538AC {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14(s32);
+    virtual void v18();
+    virtual void v1C(s32);
+    virtual void v20(s32);
+    virtual void v24(s32, s32);
+};
+struct Self538AC {
+    u8 pad0[8];
+    Obj8_538AC_Derived *unk8;
+    u8 padC[4];
+    Obj10_538AC *unk10;
+    Obj14_538AC *unk14;
+    Obj18_538AC *unk18;
+    Obj1C_538AC *unk1C;
+    s32 state; /* 0x20 */
+    u8 pad24[0x34];
+    s32 unk58;
+    s32 unk5C;
+};
+extern "C" void func_000538AC(Self538AC *self, s32 cmd) {
+    switch (cmd) {
+    case 0x10001:
+        if (self->unk1C != 0) {
+            self->unk1C->v14(0x21);
+        }
+        break;
+    case 0x10002:
+        self->unk18->v14();
+        if (self->unk10 != 0) {
+            self->unk10->bv14();
+        }
+        self->unk8->bv14();
+        self->state = 0x220;
+        break;
+    case 0x10003: {
+        s32 r = self->unk8->v24(self->unk5C);
+        if (self->unk1C != 0) {
+            self->unk1C->v1C(r);
+        }
+        break;
+    }
+    case 0x10004:
+        if (self->unk8->v40() * self->unk58 < 0) {
+            self->unk18->v14();
+            if (self->unk10 != 0) {
+                self->unk10->bv14();
+            }
+            self->unk8->bv14();
+            self->state = 0x41;
+        } else {
+            self->unk8->v2C(self->unk58);
+            if (self->unk1C != 0) {
+                self->unk1C->v20(0);
+            }
+        }
+        break;
+    case 0x10005:
+        if (self->unk1C != 0) {
+            s32 v = self->unk14->v1C();
+            if (v < 0) {
+                s32 dir = self->unk8->v40();
+                if (dir > 0) {
+                    v = self->unk8->v44();
+                    if (v < 0) {
+                        v = 0;
+                    }
+                } else if (dir < 0) {
+                    v = self->unk8->v48();
+                    if (v < 0) {
+                        v = self->unk8->v38();
+                        if (v < 0) {
+                            self->unk1C->v24(-1, -1);
+                            break;
+                        }
+                    }
+                } else {
+                    self->unk1C->v24(-1, -1);
+                    break;
+                }
+            }
+            self->unk1C->v24(v, 0);
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_052F7C", func_000538AC);
+#endif
 
 #if FW_VERSION == 100
 struct VSub53B24 {
