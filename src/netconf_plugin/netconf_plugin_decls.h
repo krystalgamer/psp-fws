@@ -486,10 +486,6 @@ public:
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
-class PhSpin : public PhWidget {
-public:
-    int SetSelected(int index);
-};
 class PhItemSpin : public PhSpin {
 public:
     static const char *WidgetType();

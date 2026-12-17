@@ -316,6 +316,37 @@ public:
     s32 unk6D0;
 };
 
+class PhSText;
+
+class PhSpin : public PhWidget {
+public:
+    static const char *WidgetType();
+    int SetSelected(int);
+    int SetMaxSelected(int);
+    int SetAnimTime(float);
+    int ChangeSelected(int, int);
+};
+
+class PhNumSpin : public PhSpin {
+public:
+    PhNumSpin(PhWidget *parent, PhAppear *appear);
+    static const char *WidgetType();
+    int SetDigitMaxTbl(const int *);
+    int Create(int a, int b, bool c, int d, PhSText **texts, const int *values);
+#if FW_VERSION == 100
+    u8 unk330[0x344 - sizeof(PhSpin)];
+    s32 value;
+    u8 unk348[0x710 - 0x348];
+#else
+    const char *name;
+    u8 unk8[0x1D0 - 0x8];
+    PhWidget *unk1D0;
+    u8 unk1D4[0x344 - 0x1D4];
+    s32 value;
+    u8 unk348[0x710 - 0x348];
+#endif
+};
+
 class PhFontStyle;
 class PhScroll;
 

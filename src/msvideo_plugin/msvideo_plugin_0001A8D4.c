@@ -11,12 +11,6 @@ void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION == 100
-namespace paf {
-class PhSpin {
-public:
-    void SetSelected(int);
-};
-}
 extern "C" void func_0001A8D4(s32 *self, u32 secs, s32 hSpin, s32 mSpin, s32 sSpin) {
     u32 h = secs / 3600;
     secs -= h * 3600;

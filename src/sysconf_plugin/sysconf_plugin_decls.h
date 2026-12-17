@@ -66,20 +66,6 @@ public:
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
-class PhSpin : public PhWidget {
-public:
-    int SetSelected(int index);
-};
-class PhNumSpin : public PhSpin {
-public:
-    static const char *WidgetType();
-
-#if FW_VERSION != 100
-    const char *name;       /* +0x04 the widget name */
-    u8 unk8[0x1D0 - 0x8];
-    paf::PhWidget *unk1D0;  /* +0x1D0 */
-#endif
-};
 class PhClock : public PhWidget {
 public:
     struct datetime_t {

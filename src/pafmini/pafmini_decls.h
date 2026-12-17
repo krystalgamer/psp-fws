@@ -3692,13 +3692,6 @@ public:
 };
 }
 namespace paf {
-class PhNumSpin {
-public:
-    s32 WidgetType();
-    int SetDigitMaxTbl(int const*);
-};
-}
-namespace paf {
 class PhProgress {
 public:
     s32 WidgetType();
@@ -3713,16 +3706,6 @@ class PhScroll {
 public:
     s32 WidgetType();
     void SetShadowRender(paf::PhSRender*);
-};
-}
-namespace paf {
-class PhSpin {
-public:
-    s32 WidgetType();
-    int SetSelected(int);
-    int SetMaxSelected(int);
-    s32 SetAnimTime(float);
-    int ChangeSelected(int, int);
 };
 }
 namespace paf { class PhFontStyle; }

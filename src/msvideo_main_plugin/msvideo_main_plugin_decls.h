@@ -20,12 +20,6 @@ namespace vsh {
 }
 }
 namespace paf {
-class PhSpin {
-public:
-    int SetSelected(int);
-};
-}
-namespace paf {
 class Framework {
 public:
     static void * Instance();

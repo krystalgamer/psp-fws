@@ -197,8 +197,8 @@ s32 func_000EFBD4(void) {
     return D_001A481C;
 }
 
-s32 paf::PhSpin::WidgetType() {
-    return D_001A481C;
+const char *paf::PhSpin::WidgetType() {
+    return (const char *) D_001A481C;
 }
 
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0019B044);
