@@ -701,5 +701,42 @@ void func_0004AD8C(s32 arg0) {
     func_0004AFCC(arg0 + 6);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0492F0", func_0004ADA8);
+extern "C" const char *func_0004ADA8(s32 id, u16 ver) {
+    u32 v = func_0004B098(ver);
+    if ((u8) v == 3 || (u8) v == 4) {
+        switch (id) {
+        case 0x00: return "TIT1";
+        case 0x01: return "TIT2";
+        case 0x02: return "TIT3";
+        case 0x03: return "TALB";
+        case 0x10: return "TRCK";
+        case 0x11: return "TPOS";
+        case 0x12: return "TSST";
+        case 0x20: return "TPE1";
+        case 0x21: return "TPE2";
+        case 0x2A:
+        case 0x30: return "TCON";
+        case 0x40: return "TPUB";
+        case 0x50: return "TYER";
+        }
+    }
+    if (v == 2) {
+        switch (id) {
+        case 0x00: return "TT1";
+        case 0x01: return "TT2";
+        case 0x02: return "TT3";
+        case 0x03: return "TAL";
+        case 0x10: return "TRK";
+        case 0x11: return "TPA";
+        case 0x12: return "XXX";
+        case 0x20: return "TP1";
+        case 0x21: return "TP2";
+        case 0x2A: return "TCM";
+        case 0x30: return "TCO";
+        case 0x40: return "TPB";
+        case 0x50: return "TYE";
+        }
+    }
+    return 0;
+}
 #endif
