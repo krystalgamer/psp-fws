@@ -55,13 +55,17 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_041CE8", func_0002AC48);
 
 #if FW_VERSION < 280
 #if FW_VERSION == 100
+struct Obj41DD4;
+
 struct Trk41DD4 {
     s32 f0;
     s32 f4;
-    void *f8;
+    Trk41DD4 *f8;
     s32 fC;
     u8 pad10[0x10];
     u32 f20;
+    u8 pad24[0x270];
+    Obj41DD4 *f294;
 };
 
 struct Obj41DD4 {
@@ -145,7 +149,68 @@ extern "C" s32 func_00041F88(O41F88 *o, u32 i) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_041CE8", func_00041F88);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00042044(Obj41DD4 *o, Trk41DD4 *trk) {
+    u32 i;
+    u32 cand;
+    u32 id = trk->f20;
+    for (i = 0; i < o->f8; i++) {
+        if (func_00042278((s32) o, i) != 0) {
+            if (((Trk41DD4 *) func_00042278((s32) o, i))->f20 == id) {
+                id = 0;
+                i = o->f8;
+            }
+        }
+    }
+    if (id == 0) {
+        for (cand = 1; cand <= o->f8 + 1; cand++) {
+            id = cand;
+            for (i = 0; i < o->f8; i++) {
+                if (func_00042278((s32) o, i) != 0) {
+                    if (((Trk41DD4 *) func_00042278((s32) o, i))->f20 == cand) {
+                        id = 0;
+                    }
+                }
+            }
+            if (id != 0) {
+                cand = o->f8 + 1;
+            }
+        }
+    }
+    trk->f20 = id;
+    if (o->f8 == 0) {
+        if (o->f80 != 0) {
+            return 0x5001;
+        }
+        o->f80 = trk;
+    } else {
+        if (func_00042278((s32) o, o->f8 - 1) == 0 || ((Trk41DD4 *) func_00042278((s32) o, o->f8 - 1))->f8 != 0) {
+            return 0x5001;
+        }
+        ((Trk41DD4 *) func_00042278((s32) o, o->f8 - 1))->f8 = trk;
+    }
+    trk->f8 = 0;
+    o->f8++;
+    for (cand = 1; cand <= o->f8 + 1; cand++) {
+        id = cand;
+        for (i = 0; i < o->f8; i++) {
+            if (func_00042278((s32) o, i) != 0) {
+                if (((Trk41DD4 *) func_00042278((s32) o, i))->f20 == cand) {
+                    id = 0;
+                }
+            }
+        }
+        if (id != 0) {
+            cand = o->f8 + 1;
+        }
+    }
+    o->f74 = id;
+    trk->f294 = o;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_041CE8", func_00042044);
+#endif
 #endif
 
 #if FW_VERSION == 100
