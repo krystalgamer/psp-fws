@@ -8915,7 +8915,11 @@ extern u8 D_00136BC0[];
 #if (FW_VERSION == 100)
 extern u8 D_00136BC0[];
 #endif
+#if FW_VERSION == 100
+s32 func_000DFF04(s16, s16, u16);
+#else
 s16 func_000DFF04(s32, s32, s32);
+#endif
 extern s16 D_001360D4;
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 extern s16 D_001360D4;
@@ -9457,13 +9461,18 @@ extern u16 D_0013AC44;
 extern u16 D_0013AC36;
 #endif
 #if (FW_VERSION == 100)
-void func_000E19A4(s32, s32);
+struct Ctx_E19A4;
+void func_000E19A4(struct Ctx_E19A4 *, u16);
 #endif
 #if (FW_VERSION == 100)
 extern u8 D_0014421C[];
 #endif
 #if (FW_VERSION == 100)
+#if FW_VERSION == 100
+s32 func_000E86AC(s32, u16);
+#else
 s32 func_000E86AC(s32, s32);
+#endif
 #endif
 #if (FW_VERSION == 100)
 void func_000E62CC(s32, s32*);
@@ -9478,7 +9487,7 @@ extern u8 D_0013ABB8[];
 extern s16 D_0013ABD4;
 #endif
 #if (FW_VERSION == 100)
-void func_000DED0C(s32, s32);
+s32 func_000DED0C(u8 *, u8 *);
 #endif
 #if (FW_VERSION == 100)
 extern s32 D_0013ABD0;
@@ -9502,13 +9511,18 @@ extern char D_00144FA8[];
 s32 func_000E8C38(s32, char*);
 #endif
 #if (FW_VERSION == 100)
+#if FW_VERSION == 100
+void func_000E7820(s32, s32, s32, s32, s32);
+#else
 s32 func_000E7820(s32, s32, s32, s32, s32);
 #endif
-#if (FW_VERSION == 100)
-void func_000E2180(char*, struct W70H*);
 #endif
 #if (FW_VERSION == 100)
-void func_000E3684(s32, s32, s32);
+s32 func_000E2180();
+#endif
+#if (FW_VERSION == 100)
+struct PafImeSortSub;
+void func_000E3684(struct PafImeSortSub *, u16, u16);
 #endif
 #if (FW_VERSION == 100)
 s32 func_000E6F2C(s32, u16, u16, u8 *, u8 *, u8, u8 *, u8);
@@ -9654,7 +9668,11 @@ extern u8 func_000D0364[];
 extern u8 func_000D0310[];
 extern void func_000DBACC(void);
 extern void func_000DCE84(void);
+#if FW_VERSION == 100
+void *func_000EA2F4(void *, u32, u32);
+#else
 extern void func_000EA2F4(void);
+#endif
 extern void func_000A49CC(char *);
 extern void func_0008B328(void);
 extern void sce_paf_private_snprintf(void);
