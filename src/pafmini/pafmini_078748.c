@@ -141,12 +141,93 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009380C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_078748", func_00090110);
-#endif
-
+struct VDel_D { virtual ~VDel_D(); };
+struct RC_D {
+    virtual ~RC_D();
+    s32 refCount;
+};
+struct RCPtr_D {
+    RC_D *ptr;
+    inline ~RCPtr_D() {
+        if (ptr != 0 && --ptr->refCount <= 0) {
+            delete ptr;
+        }
+    }
+};
+struct PhSRender_D {
+    virtual ~PhSRender_D() {}
+    virtual void key_anchor();
+    u8 pad[0x10];
+};
+struct PhSPrimBase_D {
+    virtual ~PhSPrimBase_D() {}
+    virtual void key_anchor();
+};
+struct PhSPrim_D : public PhSPrimBase_D {
+    u8 pad4[0x60];
+    RCPtr_D surf;
+    u8 rest[0xC0 - 0x68];
+    virtual ~PhSPrim_D() {}
+    virtual void key_anchor();
+};
+struct PhSText_D {
+    PhSPrim_D prim;
+    u8 extra[0x300];
+};
+struct PhAppear_D {
+    virtual ~PhAppear_D() {}
+    virtual void key_anchor();
+    void *owner;
+    PhSRender_D sr;
+    u8 pad1C[4];
+};
+struct Cls_AABC4 : public PhAppear_D {
+    PhSPrim_D p20;
+    VDel_D *pE0;
+    u8 padE4[0xC];
+    PhSPrim_D pF0;
+    VDel_D *p1B0;
+    u8 pad1B4[0xC];
+    PhSPrim_D p1C0;
+    void *p280;
+    void *p284;
+    void *p288;
+    PhSRender_D sr28C;
+    PhSRender_D sr2A0;
+    u8 pad2B4[0xC];
+    PhSText_D p2C0;
+    PhSPrim_D p680;
+    VDel_D *p740;
+    u8 pad744[0xC];
+    PhSPrim_D p750;
+    PhSPrim_D p810;
+    PhSText_D p8D0;
+    PhSPrim_D pC90;
+    VDel_D *pD50[8];
+    virtual ~Cls_AABC4();
+    virtual void key_anchor();
+};
+Cls_AABC4::~Cls_AABC4() {
+    if (pE0) delete pE0;
+    if (p1B0) delete p1B0;
+    if (p280) func_00049968((s32)p280);
+    if (p284) func_00049968((s32)p284);
+    if (p288) func_00049968((s32)p288);
+    if (p740) delete p740;
+    if (pD50[0]) delete pD50[0];
+    if (pD50[1]) delete pD50[1];
+    if (pD50[2]) delete pD50[2];
+    if (pD50[3]) delete pD50[3];
+    if (pD50[4]) delete pD50[4];
+    if (pD50[5]) delete pD50[5];
+    if (pD50[6]) delete pD50[6];
+    if (pD50[7]) delete pD50[7];
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00079CA8);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007A138);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007A5D0);
 
