@@ -736,7 +736,35 @@ done:
 INCLUDE_ASM("nonmatchings/libupdown", func_00001534);
 #endif
 
+#if FW_VERSION == 100
+s32 func_000017D0(void) {
+    s32 ret = 0;
+
+    if (D_000030B0 == 0 && D_000030B8 == 0) {
+        ret = 0x805F000A;
+        goto out;
+    }
+    if (D_000030A8 == 1) {
+        goto out;
+    }
+    if (D_000030B0 != 0) {
+        sceHttpAbortRequest(D_000030B0);
+        sceHttpDeleteRequest(D_000030B0);
+        D_000030B0 = 0;
+    }
+    if (D_000030B8 != 0) {
+        sceHttpAbortRequest(D_000030B8);
+        sceHttpDeleteRequest(D_000030B8);
+        D_000030B8 = 0;
+    }
+    D_000030A8 = 1;
+    ret = 0;
+out:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_000017D0);
+#endif
 
 #if FW_VERSION < 201
 s32 func_000018A0(void)
