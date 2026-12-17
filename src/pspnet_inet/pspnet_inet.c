@@ -195,7 +195,94 @@ INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigGetIfaddr);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigFlushRoute);
 
+#if FW_VERSION == 100
+#ifndef RT_ROUNDUP
+#define RT_ROUNDUP(a) ((a) > 0 ? (1 + (((a) - 1) | (sizeof(long) - 1))) : sizeof(long))
+#endif
+
+typedef struct SceNetRouteEnt {
+    struct SceNetRouteEnt *next; /* 0x00 */
+    u32 flags;                   /* 0x04 */
+    struct in_addr dst;          /* 0x08 */
+    struct in_addr gw;           /* 0x0C */
+    struct in_addr mask;         /* 0x10 */
+    char ifname[16];             /* 0x14 */
+} SceNetRouteEnt;
+
+s32 func_000014DC(char **bufp, u32 *lenp);
+
+s32 sceNetConfigGetRouteInfo(s32 *lenp, void *out) {
+    char *buf;
+    u32 needed;
+    s32 ret;
+    char *cur;
+    char *end;
+    SceNetRouteEnt *prev;
+    u32 count;
+
+    buf = NULL;
+    count = 0;
+    ret = func_000014DC(&buf, &needed);
+    if (ret < 0) {
+        return ret;
+    }
+    prev = NULL;
+    end = buf + needed;
+    for (cur = buf; cur < end; cur += ((struct rt_msghdr *)cur)->rtm_msglen) {
+        struct rt_msghdr *rtm = (struct rt_msghdr *)cur;
+        struct sockaddr *sa;
+
+        if (rtm->rtm_flags & 0x400) {
+            continue;
+        }
+        sa = (struct sockaddr *)(rtm + 1);
+        if (sa->sa_family != AF_INET) {
+            continue;
+        }
+        if (out == NULL) {
+            count++;
+            continue;
+        }
+        if ((u32)*lenp < (count + 1) * sizeof(SceNetRouteEnt)) {
+            break;
+        }
+        {
+            SceNetRouteEnt *ent = &((SceNetRouteEnt *)out)[count];
+            if (prev != NULL) {
+                prev->next = ent;
+            }
+            memset(ent, 0, sizeof(SceNetRouteEnt));
+            ent->flags = rtm->rtm_flags & 0x837;
+            ent->dst = ((struct sockaddr_in *)sa)->sin_addr;
+            count++;
+            sa = (struct sockaddr *)((u8 *)sa + RT_ROUNDUP(sa->sa_len));
+            if (rtm->rtm_addrs & 2) {
+                ent->gw = ((struct sockaddr_in *)sa)->sin_addr;
+                sa = (struct sockaddr *)((u8 *)sa + RT_ROUNDUP(sa->sa_len));
+            }
+            if (rtm->rtm_addrs & 4) {
+                ent->mask = ((struct sockaddr_in *)sa)->sin_addr;
+                sa = (struct sockaddr *)((u8 *)sa + RT_ROUNDUP(sa->sa_len));
+            }
+            if (rtm->rtm_addrs & 8) {
+                sa = (struct sockaddr *)((u8 *)sa + RT_ROUNDUP(sa->sa_len));
+            }
+            if (rtm->rtm_addrs & 0x10) {
+                struct sockaddr_dl *sdl = (struct sockaddr_dl *)sa;
+                memcpy(ent->ifname, sdl->sdl_data, sdl->sdl_nlen);
+            }
+            prev = ent;
+        }
+    }
+    *lenp = count * sizeof(SceNetRouteEnt);
+    if (buf != NULL) {
+        sceNetFreeInternal(buf);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigGetRouteInfo);
+#endif
 
 #if FW_VERSION == 100
 #ifndef RT_ROUNDUP
@@ -307,7 +394,86 @@ INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigDelArp);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigFlushArp);
 
+#if FW_VERSION == 100
+struct ifnet *_sce_pspnet_ifplookup_index(u32 index);
+
+typedef struct SceNetArpInfo {
+    struct SceNetArpInfo *next;
+    s32 unk04;
+    u32 ip;
+    u8 mac[6];
+    u8 pad12[2];
+    char ifname[16];
+} SceNetArpInfo;
+
+s32 sceNetConfigGetArpInfo(s32 arg0, s32 arg1) {
+    u32 *sizePtr = (u32 *)arg0;
+    SceNetArpInfo *out = (SceNetArpInfo *)arg1;
+    char *buf;
+    u32 needed;
+    char *p;
+    char *end;
+    SceNetArpInfo *prev;
+    u32 count;
+    s32 ret;
+
+    buf = NULL;
+    count = 0;
+    ret = func_000014DC(&buf, &needed);
+    if (ret < 0) {
+        return ret;
+    }
+    prev = NULL;
+    end = buf + needed;
+    for (p = buf; p < end; p += ((struct rt_msghdr *)p)->rtm_msglen) {
+        struct rt_msghdr *rtm = (struct rt_msghdr *)p;
+        struct sockaddr_in *sin;
+        struct sockaddr_dl *sdl;
+        struct ifnet *ifp;
+        SceNetArpInfo *cur;
+
+        if (!(rtm->rtm_flags & 0x400)) {
+            continue;
+        }
+        sin = (struct sockaddr_in *)(rtm + 1);
+        sdl = (struct sockaddr_dl *)((u8 *)sin + RT_ROUNDUP(sin->sin_len));
+        if (sdl->sdl_family != 0x12) {
+            continue;
+        }
+        if (sdl->sdl_type != 6) {
+            continue;
+        }
+        ifp = _sce_pspnet_ifplookup_index(sdl->sdl_index);
+        if (ifp == NULL) {
+            continue;
+        }
+        if (out != NULL) {
+            if (*sizePtr < count * sizeof(SceNetArpInfo)) {
+                break;
+            }
+            cur = &out[count];
+            if (prev != NULL) {
+                prev->next = cur;
+            }
+            memset(cur, 0, sizeof(*cur));
+            cur->ip = sin->sin_addr.s_addr;
+            memcpy(cur->mac, LLADDR(sdl), 6);
+            memcpy(cur->ifname, ifp->if_xname, 16);
+            count++;
+            prev = cur;
+        } else {
+            count++;
+        }
+    }
+    *sizePtr = count * sizeof(SceNetArpInfo);
+    if (buf != NULL) {
+        sceNetFreeInternal(buf);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigGetArpInfo);
+#endif
 
 #if FW_VERSION < 201
 s32 sceNetConfigAddRoute(struct in_addr *dstaddr, struct in_addr *gwaddr, struct in_addr *maskaddr) {
