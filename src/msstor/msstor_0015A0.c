@@ -2829,7 +2829,43 @@ s32 func_000072A4(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, Sc
     return 0;
 }
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_00006858(SceSize args, void *argp) {
+    SceMSstorIoCtx *ctx = (SceMSstorIoCtx *)argp;
+    u8 intr;
+    u32 timeout = 5000000;
+    u32 outBits;
+    u32 *pTimeout = &timeout;
+
+    while (1) {
+        s32 ret = sceKernelWaitEventFlag(ctx->evf, 1, 0x10, &outBits, pTimeout);
+        if (ret != (s32)0x800201A8) {
+            timeout = 5000000;
+            pTimeout = &timeout;
+            continue;
+        }
+        if (sceKernelPollSema(ctx->sema, 1) < 0) {
+            timeout = 5000000;
+            pTimeout = &timeout;
+            continue;
+        }
+        switch (ctx->dev->mediaType2) {
+        case 0x10:
+        case 0x11:
+            sceMScmTPCSetCmd(ctx->hc, 0x5A, &intr, 100000);
+            break;
+        case 0x40:
+        case 0x41:
+            sceMScmTPCSetCmd(ctx->hc, 0x11, &intr, 2000000);
+            break;
+        default:
+            continue;
+        }
+        pTimeout = NULL;
+        sceKernelSignalSema(ctx->sema, 1);
+    }
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00006858);
 #else
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00007318);
