@@ -474,7 +474,68 @@ s32 func_0000C054(SceWlanMac *m) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/wlan_9810", func_0000C1B4);
+typedef struct __attribute__((packed)) {
+    u16 cmd;
+    u16 len;
+    u16 seq;
+    u16 res;
+    u16 flag;
+    u8 mode;
+    u8 unkB;
+    u8 unkC;
+    u8 unkD;
+    u8 data[0x20];
+    u8 pad2E;
+    u16 unk2F;
+    u16 unk31;
+    u16 unk33;
+    u16 unk35;
+} WlanCmdHdr43;
+
+typedef struct {
+    u8 mode;
+    u8 unk1;
+    u8 unk2;
+    u8 data[0x20];
+    u8 pad23;
+    u16 unk24;
+    u16 unk26;
+    u16 unk28;
+    u16 unk2A;
+} WlanCmd43Param;
+
+s32 func_0000C1B4(SceWlanMac *dev, s32 flag, WlanCmd43Param *param) {
+    SceWlanMlmeBuf *ctx = dev->sync->buf;
+    WlanCmdHdr43 *hdr = (WlanCmdHdr43 *)ctx->frame;
+
+    memset(hdr, 0, 0x37);
+    hdr->cmd = 0x43;
+    hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
+    hdr->len = 0x37;
+    if (param != NULL) {
+        if (flag == 1) {
+            hdr->flag = 1;
+        } else {
+            hdr->flag = 0;
+        }
+        if (param->mode == 1) {
+            hdr->mode = 2;
+        } else {
+            hdr->mode = 1;
+        }
+        hdr->unkB = 4;
+        hdr->unkC = param->unk1;
+        hdr->unkD = param->unk2;
+        __builtin_memcpy(hdr->data, param->data, 0x20);
+        hdr->unk2F = param->unk24;
+        hdr->unk31 = param->unk26;
+        hdr->unk33 = param->unk28;
+        hdr->unk35 = param->unk2A;
+    }
+    func_0000B194((u8 *)hdr, 0x38);
+    func_0000C488(dev, (s32)hdr, 0x38);
+    return 0;
+}
 
 s32 func_0000ECD0(SceWlanMac *m, u8 *f) {
     SceWlanMlmeMsg *msg = func_0000840C(m->sc, sizeof(SceWlanMlmeMsg));
