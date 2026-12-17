@@ -9407,7 +9407,7 @@ extern u16 D_0013AC46;
 extern u8 D_00137D2E;
 #endif
 #if (FW_VERSION == 100)
-void func_000D9D0C(s32);
+void func_000D9D0C(s16);
 #endif
 #if (FW_VERSION == 100)
 extern u8 D_00136BF2[];

@@ -9667,7 +9667,7 @@ void func_000F3D48(void);
 void func_000F3EAC(s32);
 void func_000F42B8(void);
 void func_000F4378(void);
-M2C_UNK func_000F47C0(s16);
+void func_000F47C0(s16);
 void func_000F4A50(void);
 s32 func_000F4B48(void);
 void func_000F4B54(s32 arg0, s32 arg1);
