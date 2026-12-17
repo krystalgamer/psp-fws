@@ -695,7 +695,7 @@ void func_000047C8(SceIoIob *iob);
 void func_000047E4(void);
 void func_00004800(void);
 void func_0000481C(void);
-s32 func_000048B8(SceMsStubMsg *msg); /* run one stub request */
+void func_000048B8(SceMsStubMsg *msg); /* run one stub request */
 void func_00004950(SceIoIob *iob);
 void func_00004A58(void);
 void func_00004A74(void);
