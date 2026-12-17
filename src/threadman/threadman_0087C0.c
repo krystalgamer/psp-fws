@@ -1514,7 +1514,66 @@ s64 sceKernelGetVTimerTimeWide(SceUID vtid) {
     return t;
 }
 
+#if FW_VERSION == 100
+s32 sceKernelSetVTimerTime(SceUID vtid, SceKernelSysClock *time) {
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *uid;
+    SceVTimer *vt;
+    SceTimer *tm;
+    s64 oldTime;
+    s32 intr;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (k1IsUserMode() && (s32)((u32)time | ((u32)time + 8)) < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (sceKernelGetUIDcontrolBlockWithType(vtid, g_threadmanInfo.uidVTimerType, &uid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201BE;
+    }
+    cb = uid;
+    if (k1IsUserMode() && !(cb->attr & 2)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x78, ra, 3, vtid, time->hi, time->low);
+    }
+    vt = UID_CB_TO_DATA(uid, g_threadmanInfo.uidVTimerType, SceVTimer);
+    tm = UID_CB_TO_DATA(uid, g_threadmanInfo.uidTimerType, SceTimer);
+    if (vt->active != 0) {
+        oldTime = func_0000B634() - sysClockToU64(&vt->base);
+        u64ToSysClock(&vt->base, func_0000B634() - sysClockToU64(time));
+        if (__builtin_expect(vt->handler != NULL, 0)) {
+            tm->next->prev = tm->prev;
+            tm->prev->next = tm->next;
+            u64ToSysClock(&tm->time, sysClockToU64(&vt->schedule) + sysClockToU64(&vt->base));
+            tm->next = tm;
+            tm->prev = tm;
+            func_0000B258(tm);
+            timerUpdate();
+        }
+    } else {
+        oldTime = sysClockToU64(&vt->base);
+        vt->base = *time;
+    }
+    u64ToSysClock(time, oldTime);
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelSetVTimerTime);
+#endif
 
 #if FW_VERSION == 100
 s64 sceKernelSetVTimerTimeWide(SceUID vtid, s64 time) {
