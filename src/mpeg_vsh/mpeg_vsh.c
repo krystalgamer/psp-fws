@@ -532,7 +532,83 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00000F14);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 271)
+#if FW_VERSION == 100
+typedef struct AvcCscParam {
+    u32 height;
+    u32 width;
+    u32 unk8;
+    u32 unkC;
+    void *bufs[8];
+} AvcCscParam;
+
+s32 sceMpegAvcDecode(void *_p0, void *_p1, s32 iFrameWidth, void *_ppBuffer, void *_piInit) {
+    SceMpeg *mp = (SceMpeg *)_p0;
+    SceMpegAu *au = (SceMpegAu *)_p1;
+    void **ppBuffer = (void **)_ppBuffer;
+    s32 *piInit = (s32 *)_piInit;
+    MpegSys *sys;
+    s32 ret;
+    u8 *esBuf;
+    u32 *vctx;
+    u32 *vinfo;
+    u32 *vbufs;
+    s32 i;
+
+    ret = func_00001FC8(mp);
+    if (ret != 0) {
+        return ret;
+    }
+    sys = mp->sys;
+    vctx = *(u32 **)((u8 *)sys + 0x68C);
+    vbufs = *(u32 **)((u8 *)sys + 0x694);
+    vinfo = *(u32 **)((u8 *)sys + 0x690);
+    esBuf = (u8 *)func_00005A28(mp, au->pEsBuf);
+    if (*(s32 *)((u8 *)sys + 0x6A4) == 0) {
+        s32 pad = 16 - (au->iEsSize % 16);
+        if (pad == 16) {
+            pad = 0;
+        }
+        func_000060D0(esBuf, au->iEsSize + pad);
+        au->iEsSize += pad;
+    }
+    {
+        s32 sz = au->iEsSize;
+        vctx[9] = (u32)esBuf & 0x0FFFFFFF;
+        vctx[10] = sz;
+    }
+    ret = func_00006124(vctx);
+    au->iEsSize = 0;
+    if (ret != 0) {
+        return ret;
+    }
+    *piInit = vinfo[8];
+    if (sys->mode != 3) {
+        for (i = 0; i < *piInit; i++) {
+            AvcCscParam csc;
+            void *dst = ppBuffer[i];
+            csc.height = vinfo[3] >> 4;
+            csc.width = vinfo[2] >> 4;
+            csc.unk8 = 0;
+            csc.unkC = 0;
+            csc.bufs[0] = (void *)vbufs[0];
+            csc.bufs[2] = (void *)vbufs[2];
+            csc.bufs[4] = (void *)vbufs[4];
+            csc.bufs[6] = (void *)vbufs[6];
+            csc.bufs[1] = (void *)vbufs[1];
+            csc.bufs[3] = (void *)vbufs[3];
+            csc.bufs[5] = (void *)vbufs[5];
+            csc.bufs[7] = (void *)vbufs[7];
+            ret = sceMpegBaseCscAvc(dst, 0, iFrameWidth, &csc);
+            if (ret != 0) {
+                return ret;
+            }
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcDecode);
+#endif
 #endif
 
 #if FW_VERSION == 100
