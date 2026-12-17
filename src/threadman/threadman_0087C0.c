@@ -2842,7 +2842,116 @@ err_intr:
 INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelChangeCurrentThreadAttr);
 #endif
 
+#if FW_VERSION == 100
+s32 sceKernelChangeThreadPriority(SceUID thid, s32 priority) {
+    SceSysmemUidCB *uid;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+    s32 intr;
+    s32 isIntr;
+    SceSysmemUidCB *cb;
+    SceThread *th;
+
+    intr = sceKernelCpuSuspendIntr();
+    isIntr = sceKernelIsIntrContext();
+    if (thid == 0) {
+        if (isIntr) {
+            sceKernelCpuResumeIntr(intr);
+            setK1(oldK1);
+            return 0x80020197;
+        }
+        thid = g_threadmanInfo.currentThread->uid;
+    }
+    if (__builtin_expect(sceKernelGetUIDcontrolBlockWithType(thid, g_threadmanInfo.uidThreadType, &uid) != 0, 0)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020198;
+    }
+    cb = uid;
+    if (k1IsUserMode() && !(cb->attr & 2)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    th = UID_CB_TO_DATA(cb, g_threadmanInfo.uidThreadType, SceThread);
+    if (__builtin_expect(th->status == 0x10 || th->status == 0x20, 0)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201A2;
+    }
+    if (priority == 0) {
+        priority = g_threadmanInfo.currentThread->currentPriority;
+    }
+    if ((s32)th->attr < 0) {
+        if (priority < 8 || priority >= 0x78) {
+            sceKernelCpuResumeIntr(intr);
+            setK1(oldK1);
+            return 0x80020193;
+        }
+    } else {
+        if (priority < 1 || priority >= 0x7F) {
+            sceKernelCpuResumeIntr(intr);
+            setK1(oldK1);
+            return 0x80020193;
+        }
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x1A, ra, 2, thid, priority);
+    }
+    if (th == g_threadmanInfo.currentThread) {
+        if (g_threadmanInfo.dispatchDisabled != 0) {
+            th->currentPriority = priority;
+        } else if (!isIntr) {
+            if (priority < func_0000F1EC()) {
+                th->currentPriority = priority;
+            } else {
+                th->currentPriority = priority;
+                if (intr != 0) {
+                    th->status = 2;
+                    func_0000F034(th);
+                }
+                g_threadmanInfo.nextThread = NULL;
+                func_000007F4(0, intr);
+            }
+        } else {
+            th->status = 2;
+            th->currentPriority = priority;
+            func_0000F034(th);
+            g_threadmanInfo.nextThread = NULL;
+        }
+    } else if (th->status == 2) {
+        func_0000F0E4(th, th->currentPriority);
+        th->currentPriority = priority;
+        if (!isIntr && g_threadmanInfo.dispatchDisabled == 0) {
+            func_0000F13C(th, intr);
+        } else {
+            func_0000F034(th);
+            g_threadmanInfo.nextThread = NULL;
+        }
+    } else {
+        th->currentPriority = priority;
+        if ((th->status == 4 || th->status == 0xC) && th->waitObj != NULL) {
+            SceWaitQ *wq = UID_CB_TO_DATA(th->waitObj, g_threadmanInfo.uidWaitQType, SceWaitQ);
+            if (wq->attr & 0x100) {
+                th->next->prev = th->prev;
+                th->prev->next = th->next;
+                func_000001B4(th, th->waitObj);
+                if (func_00000524(th->waitObj) != 0 && g_threadmanInfo.dispatchDisabled == 0) {
+                    g_threadmanInfo.nextThread = NULL;
+                    if (!isIntr) {
+                        func_000007F4(0, intr);
+                    }
+                }
+            }
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelChangeThreadPriority);
+#endif
 
 #if FW_VERSION == 100
 s32 sceKernelRotateThreadReadyQueue(s32 priority) {
