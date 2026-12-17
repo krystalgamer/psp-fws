@@ -221,7 +221,71 @@ INCLUDE_ASM("nonmatchings/music_plugin_0492F0", func_000499F4);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0492F0", func_00049B30);
 
+#if FW_VERSION == 100
+struct Obj49C90 {
+    u8 pad0[0x20];
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+};
+
+extern "C" s32 func_00049C90(void *self_, s32 flag_, s32 *out) {
+    Obj49C90 *self = (Obj49C90 *) self_;
+    u8 flag = (u8) flag_;
+    if (self->unk28 == 0) {
+        *out = -1;
+        return 0;
+    }
+    s32 st = (flag != 0) ? self->unk20 : self->unk24;
+    if (st != 0xFF) {
+        *out = 0x1000;
+        return 1;
+    }
+    if (flag != 0) {
+        void *p = func_0004D020(self->unk28, 0, 10, 0, out);
+        if (p == 0) {
+            if (*out != 0x1007) {
+                return 0;
+            }
+            *out = 0x1000;
+            self->unk20 = 0;
+            return 1;
+        }
+        if (func_0004AD0C((s32) p) != 0) {
+            self->unk20 = 1;
+            *out = 0x1000;
+            return 1;
+        }
+        *out = 0x1000;
+        self->unk20 = 0;
+        return 1;
+    } else {
+        if (func_0004D008(self->unk28) - 10 < 0) {
+            *out = 0x1006;
+            return 0;
+        }
+        void *p = func_0004D020(self->unk28, func_0004D008(self->unk28) - 10, 10, 0, out);
+        if (p == 0) {
+            if (*out != 0x1007) {
+                return 0;
+            }
+            *out = 0x1000;
+            self->unk20 = 0;
+            return 1;
+        }
+        if (func_0004AD44((s32) p) == 0) {
+            *out = 0x1000;
+            self->unk24 = 0;
+            return 1;
+        }
+        self->unk24 = 1;
+        *out = 0x1000;
+        return 1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0492F0", func_00049C90);
+#endif
 
 Class_00060578::Class_00060578() : unk4(0), unk8(0), unkC(0) {
 }
