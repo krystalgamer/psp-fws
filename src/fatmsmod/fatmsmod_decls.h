@@ -872,7 +872,7 @@ s32 func_0000E3C0(struct Unk_func_0000E3C0_0 *arg0, s32 arg1);
 s32 func_0000E3CC(void *arg0, u32 arg1);
 s32 func_0000E3D8(struct Unk_func_0000E3D8_0 *arg0, u32 arg1);
 s32 func_0000E5E8(void);
-s32 func_0000E5F8(s32);
+s32 func_0000E5F8(const char *path);
 void func_0000F58C(u8 hi, u8 lo, u8 *out0, u8 *out1);
 s32 func_0000F7D8(PfFile *fp);
 s32 func_0000F8A4(PfFile *fp);

@@ -3727,7 +3727,172 @@ s32 func_0000E5E8(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_0000E5F8(const char *path) {
+    char pathBuf[0x110];
+    u32 cluster;
+    s32 len;
+    s32 clusIdx;
+    u32 sector;
+    s32 secIdx;
+    u32 readSectors;
+    s32 numEntries;
+    s32 entryIdx;
+    u8 *ent;
+    s32 ret;
+
+    if (path == NULL || (u32)func_00004E68(path) >= 0x104) {
+        D_00019E08 = 0x16;
+        return -1;
+    }
+    func_000079CC(pathBuf, path);
+    if (func_0000B71C(D_00027804, pathBuf) == -1) {
+        D_00019E08 = 2;
+        return -1;
+    }
+    len = func_00004E68(pathBuf);
+    if (pathBuf[1] == ':') {
+        if (pathBuf[2] == '\\') {
+            if (__builtin_expect(len + 1 >= 0x104, 1)) {
+                D_00019E08 = 0x16;
+                return -1;
+            }
+        } else if (pathBuf[2] == '/') {
+            if (__builtin_expect(len + 1 >= 0x104, 1)) {
+                D_00019E08 = 0x16;
+                return -1;
+            }
+        }
+    }
+    if (pathBuf[1] == ':' && pathBuf[2] != '\\' && pathBuf[2] != '/') {
+        if (__builtin_expect(len + 2 >= 0x104, 1)) {
+            D_00019E08 = 0x16;
+            return -1;
+        }
+    }
+    if (pathBuf[0] == '\\') {
+        if (len + 3 >= 0x104) {
+            D_00019E08 = 0x16;
+            return -1;
+        }
+    } else if (pathBuf[0] == '/') {
+        if (len + 3 >= 0x104) {
+            D_00019E08 = 0x16;
+            return -1;
+        }
+    }
+    if (func_0000B440(pathBuf, 3) == -1) {
+        func_0000B650();
+        return -1;
+    }
+    if (func_0000B1D8(&D_00027934, 1) == -1) {
+        func_0000B650();
+        return -1;
+    }
+    if ((s8)D_000193FC == (s8)D_000193F8 && (u32)D_00027908 == (u32)D_00027934.unk2C) {
+        D_00019E08 = 0xD;
+        func_0000B650();
+        return -1;
+    }
+    if ((D_00027934.de.attr & 0x19) != 0x10) {
+        D_00019E08 = 0xD;
+        func_0000B650();
+        return -1;
+    }
+    func_0000793C(&D_0001BCE8, 0, 0x214);
+    cluster = D_00027934.unk2C;
+    clusIdx = 0;
+    do {
+        sector = func_00007BB0(cluster);
+        secIdx = 0;
+        readSectors = D_0001BCC4.rootSectors;
+        while (secIdx < (s16)D_0002790C.sectorsPerCluster) {
+            u32 avail = func_00007BD4(sector);
+            if (avail < readSectors) {
+                readSectors = avail;
+            }
+            if (func_0000A698((void *)D_00027DD4, sector, readSectors) == -1) {
+                D_00027800->sector = 0;
+                D_00019E08 = D_00019E04;
+                func_0000B650();
+                return -1;
+            }
+            D_00027934.sector = sector;
+            numEntries = (D_0002790C.bytesPerSector >> 5) * readSectors;
+            ent = (u8 *)D_00027DD4;
+            if (secIdx == 0 && clusIdx == 0) {
+                ent += 0x40;
+                numEntries -= 2;
+            }
+            for (entryIdx = 0; entryIdx < numEntries; entryIdx++) {
+                if (ent[0] == 0xE5) {
+                    ent += 0x20;
+                    continue;
+                }
+                if (ent[0] == 0) {
+                    entryIdx = numEntries + 1;
+                }
+                if ((s8)ent[0xB] == 0xF) {
+                    ent += 0x20;
+                    continue;
+                }
+                secIdx = D_0002790C.sectorsPerCluster;
+                break;
+            }
+            if (entryIdx > numEntries) {
+                break;
+            }
+            secIdx += readSectors;
+            sector += readSectors;
+        }
+        if (entryIdx < numEntries) {
+            D_00019E08 = 0xD;
+            func_0000B650();
+            return -1;
+        }
+        if (entryIdx != numEntries) {
+            break;
+        }
+        if (func_00008EFC(cluster, 1, &cluster) == -1) {
+            if (D_00019E04 == 0) {
+                break;
+            }
+            D_00019E08 = D_00019E04;
+            func_0000B650();
+            return -1;
+        }
+        clusIdx++;
+    } while (cluster < D_0001BCC4.clusterCount);
+
+    D_00027934.de.name[0] = (char)0xE5;
+    if (func_00007814(&D_00027934) == -1) {
+        func_0000B650();
+        return -1;
+    }
+    if (func_0000A460(D_00027934.index, D_00027934.unk38, D_00027934.unk34, 0, 0) == -1) {
+        func_0000B650();
+        return -1;
+    }
+    if (func_00009DC0() == -1) {
+        D_00019E08 = D_00019E04;
+        func_0000B650();
+        return -1;
+    }
+    if (func_00009B3C(D_00027934.unk2C) == -1) {
+        D_00019E08 = D_00019E04;
+        func_0000B650();
+        return -1;
+    }
+    ret = func_00009BF0();
+    if (ret != 0) {
+        D_00019E08 = D_00019E04;
+    }
+    func_0000B650();
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000E5F8);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
