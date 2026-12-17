@@ -201,7 +201,111 @@ INCLUDE_RODATA("nonmatchings/usbstorms", D_00003A50);
 
 INCLUDE_RODATA("nonmatchings/usbstorms", D_00003424);
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern u8 D_00002D02;
+extern char D_000028FC[];
+extern char D_000034A8[];
+extern char D_00003500[];
+extern char D_00003530[];
+extern char D_0000355C[];
+extern char D_00003588[];
+extern char D_000035B8[];
+extern char D_00002A48[];
+extern char D_000035E8[];
+extern char D_0000360C[];
+extern void func_000026A8(void);
+s32 func_00001E38(void);
+
+s32 func_00000374(void) {
+    void *ptr;
+    s32 ret;
+
+    D_00002D20.flags = 0;
+    D_00002D20.unk2C = 0x80;
+    D_00002D20.unk8 = -1;
+    D_00002D02 = 0;
+    D_00002D20.unk4 = 2;
+    D_00002D20.unk30 = 0x80;
+    D_00002D20.unkC = -1;
+
+    ret = sceKernelCreateFpl("SceUsbstorMs", 1, 0, 0x100A0, 1, NULL);
+    D_00002D20.unk4C = ret;
+    if (ret < 0) {
+        Kprintf(D_0000360C, &D_00003460);
+        return 0x8024310A;
+    }
+    ret = sceKernelTryAllocateFpl(ret, &ptr);
+    if (ret < 0) {
+        Kprintf(D_000035E8, &D_00003460);
+        sceKernelDeleteFpl(D_00002D20.unk4C);
+        return 0x8024310A;
+    }
+    D_00002D20.unk50 = (((u32)ptr - 1) | 0x3F) + 1;
+    D_00002D20.unk54 = D_00002D20.unk50 + 0x8000;
+    D_00002D20.unk14 = D_00002D20.unk54 + 0x8000;
+    ptr = (void *)(D_00002D20.unk14 + 0x60);
+
+    ret = sceKernelCreateSema("SceUsbstorMs", 1, 1, 1, NULL);
+    D_00002D20.unk48 = ret;
+    if (ret <= 0) {
+        Kprintf(D_00002A48, &D_00003460);
+        goto err_fpl;
+    }
+    ret = sceKernelCreateEventFlag("SceUsbstorMsMed", 1, 0, NULL);
+    D_00002D20.unk40 = ret;
+    if (ret <= 0) {
+        Kprintf(D_000035B8, &D_00003460);
+        goto err_sema;
+    }
+    ret = sceKernelCreateEventFlag("SceUsbstorMsCmd", 0x201, 0, NULL);
+    D_00002D20.unk44 = ret;
+    if (ret <= 0) {
+        Kprintf(D_00003588, &D_00003460);
+        goto err_evf1;
+    }
+    ret = sceKernelCreateThread("SceUsbstorMsMed", func_000026A8, 0x27, 0x400, 0x200001, NULL);
+    D_00002D20.unk38 = ret;
+    if (ret <= 0) {
+        Kprintf(D_0000355C, &D_00003460);
+        goto err_evf2;
+    }
+    ret = sceKernelCreateThread("SceUsbstorMsCmd", func_00001E38, 0x29, 0xC00, 0x200001, NULL);
+    D_00002D20.unk3C = ret;
+    if (ret <= 0) {
+        Kprintf(D_00003530, &D_00003460);
+        goto err_th1;
+    }
+    ret = sceIoDevctl(&D_00003430, 0x203D802, &D_00002D20.unk40, 4, &D_00002D20.unk8, 4);
+    if (ret < 0) {
+        Kprintf(D_00003500, &D_00003460);
+        goto err_th2;
+    }
+    if (sceKernelStartThread(D_00002D20.unk3C, 0, NULL) >= 0) {
+        if (sceKernelStartThread(D_00002D20.unk38, 0, NULL) >= 0) {
+            return 0;
+        }
+        Kprintf(D_000028FC, &D_00003460);
+    } else {
+        Kprintf(D_000034A8, &D_00003460);
+        sceKernelTerminateThread(D_00002D20.unk38);
+    }
+
+    sceIoDevctl(&D_00003430, 0x201D803, &D_00002D20.unk8, 4, NULL, 0);
+err_th2:
+    sceKernelDeleteThread(D_00002D20.unk3C);
+err_th1:
+    sceKernelDeleteThread(D_00002D20.unk38);
+err_evf2:
+    sceKernelDeleteEventFlag(D_00002D20.unk44);
+err_evf1:
+    sceKernelDeleteEventFlag(D_00002D20.unk40);
+err_sema:
+    sceKernelDeleteSema(D_00002D20.unk48);
+err_fpl:
+    sceKernelDeleteFpl(D_00002D20.unk4C);
+    return 0x80243101;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/usbstorms", func_00000374);
 #endif
 
