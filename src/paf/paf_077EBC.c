@@ -332,7 +332,75 @@ INCLUDE_ASM("nonmatchings/paf_077EBC", func_000789B4);
 
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_00078B4C);
 
+#if FW_VERSION == 100
+struct Entry79054 {
+    struct {
+        u8 pad0[0x18];
+        s32 f18;
+    } *p;
+    float f04;
+    float f08;
+    float f0C;
+};
+struct Obj79054 {
+    s32 f00;
+    u32 count;
+    struct Entry79054 *entries;
+};
+
+extern "C" float func_00079054(struct Obj79054 *self, float arg1, float arg2, float arg3) {
+    u32 i;
+    float cur = arg2;
+
+    for (i = 0; i < self->count; i++) {
+        struct Entry79054 *e = &self->entries[i];
+        if (e->p == 0) {
+            continue;
+        }
+        {
+            s32 n = e->p->f18;
+            float w = (float)(n - 2) * arg3;
+            float next;
+            if (cur < -w) {
+                next = w + cur;
+                arg2 += w;
+                e->f04 = 0.0f;
+            } else if (arg1 < cur) {
+                next = w + cur;
+                e->f04 = 0.0f;
+            } else {
+                float inv = 1.0f / (float)n;
+                float span = 1.0f - (inv + inv);
+                float u0;
+                float u1;
+                e->f04 = w;
+                if (cur < 0.0f) {
+                    next = w + cur;
+                    arg2 -= cur;
+                    e->f04 = next;
+                    u0 = span * (-cur / w);
+                } else {
+                    next = w + cur;
+                    u0 = 0.0f;
+                }
+                if (arg1 < next) {
+                    float over = next - arg1;
+                    e->f04 -= over;
+                    u1 = 1.0f - (span * over) / w;
+                } else {
+                    u1 = 1.0f;
+                }
+                e->f08 = u0 + inv;
+                e->f0C = (u1 - inv) - (u0 + inv);
+            }
+            cur = next;
+        }
+    }
+    return arg2;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_00079054);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_000D28C8);
 
@@ -420,7 +488,45 @@ INCLUDE_ASM("nonmatchings/paf_077EBC", func_00079CAC);
 
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_0007A028);
 
+#if FW_VERSION == 100
+struct Vec28_7A2F8 {
+    s32 *data;
+    u32 count;
+    u32 size() const { return count; }
+    s32 &operator[](u32 i) { return data[i]; }
+};
+struct Obj_7A2F8 {
+    u8 pad0[0x1C];
+    u32 start;
+    u32 end;
+    u8 pad24[4];
+    Vec28_7A2F8 vec;
+};
+
+extern "C" s32 func_0007A2F8(Obj_7A2F8 *self, s32 arg1, s32 arg2, u32 arg3, u32 *out1, u32 *out2) {
+    u32 idx;
+    if (arg3 < self->start || (arg3 != self->start && arg3 >= self->end)) {
+        return 0;
+    }
+    for (idx = arg3 - self->start + 1; idx < self->vec.size(); idx++) {
+        if (self->vec[idx] >= arg1) {
+            break;
+        }
+    }
+    *out1 = self->start + idx - 1;
+    u32 lim = self->vec.size() - 1;
+    s32 diff = arg2 - arg1;
+    for (; idx < lim; idx++) {
+        if (self->vec[idx] >= diff) {
+            break;
+        }
+    }
+    *out2 = self->start + idx;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_0007A2F8);
+#endif
 
 extern "C" s32 func_000D3CB4(u32 *t, u32 x, s32 unused, u32 y);
 
