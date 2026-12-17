@@ -487,6 +487,9 @@ typedef char chk_radix_node_head[(sizeof(struct radix_node_head) == 0x74) ? 1 : 
 #define RTF_HOST 0x4
 #define RTF_DYNAMIC 0x10
 #define RTF_CLONING 0x100
+#define RTF_LLINFO 0x400
+#define RTF_ANNOUNCE 0x4000
+#define AF_LINK 18
 #define RTF_STATIC 0x800
 #define RTM_ADD 1
 #define RTM_DELETE 2
@@ -2590,6 +2593,8 @@ extern s32 D_0002EB40;
 extern s32 D_0002EB44;
 extern s32 D_0002EB54;
 extern s32 D_0002EB74;
+extern s32 D_0002E564;
+extern struct sockaddr D_0002E5C8;
 extern s32 D_0002EB88;
 extern s32 D_0002EB8C;
 extern s32 D_0002EB90;
