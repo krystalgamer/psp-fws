@@ -555,18 +555,82 @@ Class_0005FCC0::~Class_0005FCC0() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00046618);
-
 #if FW_VERSION == 100
-struct Self4681C {
+struct Self44BE4 {
     u8 pad0[0x14];
     s32 lock;
-    u8 pad18[0x54];
+    u8 pad18[8];
+    s32 state;
+    u8 pad24[0x18];
+    u8 pathStr[0x18];
+    s32 unk54;
+    s32 unk58;
+    volatile float unk5C;
+    u8 pad60[8];
+    Class_0005FD60 *unk68;
     Class_0005FD60 *unk6C;
 };
 
+extern "C" s32 func_00046618(void *self_, const char *path) {
+    Self44BE4 *self = (Self44BE4 *) self_;
+    if (path == 0) {
+        return 0xF1;
+    }
+    func_0002DC5C((s32) &self->lock);
+    if (self->state != 2) {
+        func_0002DC98((s32) &self->lock);
+        return 0x21;
+    }
+    if (self->unk68 != 0) {
+        const char **p = ((const char **(*)(s32)) func_000475D8)((s32) self->unk68);
+        s32 cmp;
+        {
+            MuStr45A2C s(path);
+            cmp = sce_paf_private_strcmp(*p, *(const char **) &s);
+        }
+        if (cmp == 0) {
+            func_0002DC98((s32) &self->lock);
+            return 0;
+        }
+        if (self->unk68 != 0) {
+            delete self->unk68;
+        }
+        self->unk68 = 0;
+    }
+    self->unk5C = -1.0f;
+    if (self->unk6C != 0) {
+        const char **p = ((const char **(*)(s32)) func_000475D8)((s32) self->unk6C);
+        s32 cmp;
+        {
+            MuStr45A2C s(path);
+            cmp = sce_paf_private_strcmp(*p, *(const char **) &s);
+        }
+        if (cmp == 0) {
+            self->unk68 = self->unk6C;
+            self->unk6C = 0;
+            func_0002DC98((s32) &self->lock);
+            return 0;
+        }
+        if (self->unk6C != 0) {
+            delete self->unk6C;
+        }
+        self->unk6C = 0;
+    }
+    MuStr45A2C s(path);
+    Class_0005FD60 *obj = new Class_0005FD60(*(const VStr *) &s);
+    self->unk68 = obj;
+    if (obj == 0) {
+        func_0002DC98((s32) &self->lock);
+        return 4;
+    }
+    self->unk54 = -1;
+    func_00001340((s32) self->pathStr, (s32) path);
+    func_0002DC98((s32) &self->lock);
+    return 0;
+}
+
 extern "C" s32 func_0004681C(void *self_, const char *path) {
-    Self4681C *self = (Self4681C *) self_;
+    Self44BE4 *self = (Self44BE4 *) self_;
     if (path == 0) {
         return 0xF1;
     }
@@ -602,6 +666,8 @@ extern "C" s32 func_0004681C(void *self_, const char *path) {
     return 0;
 }
 #else
+INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00046618);
+
 INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_0004681C);
 #endif
 

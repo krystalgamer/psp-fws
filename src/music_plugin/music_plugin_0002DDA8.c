@@ -1056,7 +1056,67 @@ extern "C" s32 func_0002FCE0(s32 arg0) {
     return r;
 }
 
+#if FW_VERSION == 100
+struct ReadCtx2F20 {
+    char path[0x100];
+    u8 eof;
+    s32 dir;
+    s32 rem;
+    s32 cur;
+    s32 unk110;
+};
+
+extern "C" {
+s32 func_00021F3C(s32, u8 *);
+s32 func_0002310C(void *, s32, s32, s32 *);
+s32 func_00021E7C(s32, u8);
+}
+
+extern "C" s32 func_0002FDE8(void) {
+    u8 idx;
+    s32 readLen;
+    struct {
+        u8 pad[0x24];
+        s32 err;
+    } *msg;
+    s32 ret = 0;
+    if (func_00021F3C(0, &idx) != 2) {
+        func_00029CDC();
+        s32 buf = func_00022050(idx);
+        s32 err = func_0002310C(&D_00062F20, ((ReadCtx2F20 *) &D_00062F20)->cur, buf, &readLen);
+        if (err == 0 && readLen >= 0x4000) {
+            func_00021E7C(1, idx);
+            if (((ReadCtx2F20 *) &D_00062F20)->dir == 0) {
+                ((ReadCtx2F20 *) &D_00062F20)->cur++;
+            } else {
+                ((ReadCtx2F20 *) &D_00062F20)->cur--;
+            }
+            ((ReadCtx2F20 *) &D_00062F20)->rem--;
+            if (((ReadCtx2F20 *) &D_00062F20)->rem <= 0) {
+                ((ReadCtx2F20 *) &D_00062F20)->eof = 1;
+            }
+        } else {
+            if (err == 0) {
+                func_00021E7C(0, idx);
+                err = 0x96B2;
+                ret = 3;
+            } else {
+                ret = 3;
+            }
+            if (func_0002A5E4(&msg, 0x44, &D_0005E328, 0xF5) != 0) {
+                static const char kAmfReadExec[] = "amf_read_exec";
+                static const char kA_MSM03[] = "A_MSM03";
+                func_00024D58(&D_0005E328, 0xF7, kAmfReadExec, kA_MSM03);
+            }
+            msg->err = err;
+            func_000266EC(0xC01D, D_000617D0, 2, 0, msg);
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002FDE8);
+#endif
 
 s32 func_0002FF3C(void *arg0) {
     M2C_VFIELD(&D_00062F20, s32, 0x104) = (s32) M2C_FIELD(arg0, s32 *, 0x24);

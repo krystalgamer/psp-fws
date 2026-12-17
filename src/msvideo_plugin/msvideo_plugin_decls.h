@@ -810,17 +810,19 @@ class Cp_paf {
 public:
     void *p;
     char *base;
-    s32 e8, eC, e10, e14;
+    volatile s32 e8, eC, e10, e14;
     Class_000644E8 m18;
     s32 pad1C;
     Cp_paf() {}
-    Cp_paf(char *b) : base(b) {
-        char **arr = (char **) sce_paf_private_malloc(8);
+    Cp_paf(char *b, u32 n, s32 sz) {
+        base = b;
+        char **arr = (char **) sce_paf_private_malloc(n * 4);
         p = arr;
-        for (u32 i = 0; i < 2; i++) { arr[i] = b; b += 0xC4; }
+        char *cur = b;
+        for (u32 i = 0; i < n; i++) { arr[i] = cur; cur += sz; }
         e8 = 0;
-        eC = 2;
-        e14 = 0xC4;
+        eC = n;
+        e14 = sz;
     }
     ~Cp_paf() { free_a(p); }
 };
@@ -913,11 +915,34 @@ public:
     struct W8 {
         Class_000644E8 b;
         s32 p;
+        W8() {}
+        W8(const char *s) : b(s) {}
     };
     W8 m44;
-    u8 pad4C[0x140 - 0x4C];
+    u8 f4C;
+    s32 f50;
+    s32 f54;
+    s32 f58;
+    s32 f5C;
+    s32 f60;
+    s32 f64;
+    s32 f68;
+    s32 f6C;
+    s32 f70;
+    s32 f74;
+    s32 f78;
+    u8 f7C;
+    u8 f7D;
+    u8 pad7E[2];
+    u8 m80[0x38];
+    u8 mB8[0x38];
+    u8 padF0[0x10];
+    s32 f100;
+    s32 *f104;
+    u8 m108[0x38];
     Cp_paf m140;
     Cx_00064AD8 m160;
+    Class_00064CE0();
 #endif
     virtual ~Class_00064CE0();
     virtual void vf5();

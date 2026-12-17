@@ -997,13 +997,6 @@ public:
     int GetTime(paf::PhClock::datetime_t&);
 #endif
 };
-#if FW_VERSION == 100
-class PhDispatcher {
-public:
-    int SetEventIgnore(int, float, bool);
-    int EventExec(PhEvent *);
-};
-#endif
 }
 namespace paf {
 }

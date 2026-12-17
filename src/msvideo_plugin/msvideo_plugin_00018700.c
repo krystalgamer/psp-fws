@@ -162,7 +162,64 @@ s32 func_000189C8(s32 a) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000189C8);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+struct BufStream {
+    u8 *buf;
+    s32 pad4;
+    u32 pos;
+    s32 fd;
+    u32 filePos;
+    u32 fileSize;
+    u32 end;
+};
+
+extern "C" s32 func_00013AF0(s32 id, s32 offset, s16 whence) {
+    BufStream *st = 0;
+    if (func_000138E0(id, (M2C_UNK **) &st) != 0) {
+        return 1;
+    }
+    if (whence == 0) {
+        if (offset > 0) {
+            if ((u32) offset > st->fileSize) {
+                offset = st->fileSize;
+            }
+        }
+        if (offset < 0) {
+            offset = 0;
+        }
+        if ((u32) offset < st->filePos || (u32) offset >= st->filePos + 0x4000) {
+            u32 aligned = ((u32) offset >> 14) << 14;
+            if (sceIoLseek(st->fd, (s64) aligned, 0) < 0) {
+                return 1;
+            }
+            u32 oldFilePos = st->filePos;
+            st->filePos = aligned;
+            if (func_00013F04((F13F04 *) st) < 0) {
+                st->filePos = oldFilePos;
+                return 1;
+            }
+        }
+        st->pos = offset - st->filePos;
+        return 0;
+    } else if (whence == 1) {
+        u32 np = st->pos + offset;
+        if (np < 0x4000) {
+            st->pos = np;
+            return 0;
+        }
+        return func_00013AF0(id, func_000189C8(id) + offset, 0);
+    } else if (whence == 2) {
+        if (offset > 0) {
+            offset = 0;
+        }
+        if (offset < 0 && (u32) (-offset) > st->fileSize) {
+            offset = -(s32) st->fileSize;
+        }
+        return func_00013AF0(id, st->fileSize + offset, 0);
+    }
+    return 1;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00013AF0);
 #endif
 
@@ -197,13 +254,47 @@ s32 func_00018B7C(s32 a0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00018B7C);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+extern "C" s32 func_00018BB0(u8 *dst, u32 len, s32 id) {
+    BufStream *st = 0;
+    u32 total = 0;
+    if (func_000138E0(id, (M2C_UNK **) &st) != 0) {
+        return 0;
+    }
+    u32 origFilePos = st->filePos;
+    u32 origPos = st->pos;
+    while (len != 0) {
+        u32 chunk;
+        if (st->pos + len > st->end) {
+            chunk = st->end - st->pos;
+        } else {
+            chunk = len;
+        }
+        sce_paf_private_memcpy(dst, st->buf + st->pos, chunk);
+        total += chunk;
+        len -= chunk;
+        dst += chunk;
+        st->pos += chunk;
+        if (st->pos == 0x4000) {
+            sceIoLseek(st->fd, 0x4000, 1);
+            st->filePos += 0x4000;
+            if (func_00013F04((F13F04 *) st) < 0) {
+                st->filePos = origFilePos;
+                st->pos = origPos;
+                return -1;
+            }
+            st->pos = 0;
+        } else if (st->pos == st->end) {
+            return total;
+        }
+    }
+    return total;
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00018BB0);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00018BB0(void *, s32, s32);
-
 extern "C" s32 func_00018CC4(u32 *out, s32 b) {
     u8 buf[4];
     s32 r = func_00018BB0(buf, 4, b);
@@ -236,8 +327,6 @@ void func_00018D38(void) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00018BB0(void *, s32, s32);
-
 extern "C" s32 func_00018D54(u16 *out, s32 b) {
     u8 buf[2];
     s32 r = func_00018BB0(buf, 2, b);

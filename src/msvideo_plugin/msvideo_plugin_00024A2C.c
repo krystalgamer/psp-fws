@@ -14,9 +14,28 @@ void func_00024A2C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_0002415C(arg0 - PAF_BASE_SIZE, arg1, arg2, arg3);
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00024A2C", func_00024A48);
+extern "C" {
+extern char D_00064D20[];
+extern char D_00064D34[];
+extern char D_00064D48[];
+extern char D_00064D5C[];
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00024A2C", func_00024B90);
+Class_00064D88::Class_00064D88()
+    : Class_00064400((s32) D_00064D34, (s32) D_00064D20),
+      m44(D_00064D48),
+      m1E0((char *) m58, 2, 0xC4),
+      m200(D_00064D5C) {
+    f54 = &f50;
+    f4C = 0;
+    f50 = 0;
+    *(s32 *) pad3C = 0;
+    sce_paf_private_memset(m58, 0, 0x188);
+    for (s32 i = 0; i < 2; i++) {
+        *(void **) ((char *) this + 0xB4 + i * 0xC4) = sce_paf_private_memalign(0x40, 0x29220);
+        *(void **) ((char *) this + 0x10C + i * 0xC4) = sce_paf_private_memalign(0x40, 0x29220);
+    }
+}
 
 
 #endif
