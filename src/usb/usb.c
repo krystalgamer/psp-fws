@@ -1409,7 +1409,77 @@ s32 func_000033F8(void) {
 INCLUDE_RODATA("nonmatchings/usb", D_00009D20);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00003490(SceUsbdDriver *drv, u8 *desc, UsbbdConfig **cfgPtr) {
+    u32 rxTotal, txTotal;
+    UsbbdConfig *cfg;
+    UsbbdInterface *iface;
+    s32 i, j, k, m;
+
+    txTotal = desc[7];
+    rxTotal = txTotal;
+    if (g_usbbdHw.unk168[0].unk4 < txTotal) {
+        g_usbbdHw.unk168[0].unk4 = txTotal;
+    }
+
+    cfg = *cfgPtr;
+    iface = cfg->interfaces;
+    for (i = 0; i < cfg->bNumInterfaces; i++, iface++) {
+        UsbbdAltSetting *alt = iface->settings;
+        u32 altRx = 0;
+        u32 ifaceRx = 0;
+        u32 altTx = 0;
+        u32 ifaceTx = 0;
+
+        for (j = 0; j < iface->numSettings; j++, alt++) {
+            UsbbdEndpointDesc *ep = alt->endpoints;
+
+            for (k = 0; k < alt->bNumEndpoints; k++, ep++) {
+                if ((s8)ep->bEndpointAddress < 0) {
+                    if ((ep->bmAttributes & 3) == 1) {
+                        altTx += ep->wMaxPacketSize * 2;
+                    } else {
+                        altTx += ep->wMaxPacketSize;
+                    }
+                } else {
+                    u32 epNum = ep->bEndpointAddress & 0xF;
+
+                    altRx += ep->wMaxPacketSize;
+                    for (m = 0; m < drv->numEndpoints; m++) {
+                        if (drv->endpoints[m].endpointNumber == (s32)epNum) {
+                            epNum = drv->endpoints[m].busEndpointNumber;
+                            break;
+                        }
+                    }
+                    if (g_usbbdHw.unk168[epNum].unk4 < ep->wMaxPacketSize) {
+                        g_usbbdHw.unk168[epNum].unk4 = ep->wMaxPacketSize;
+                    }
+                }
+            }
+            if (ifaceRx < altRx) {
+                ifaceRx = altRx;
+            }
+            if (ifaceTx < altTx) {
+                ifaceTx = altTx;
+            }
+        }
+        rxTotal += ifaceRx;
+        txTotal += ifaceTx;
+    }
+
+    if (rxTotal > 0xCC0) {
+        Kprintf("usbbd ERROR : needed RxFIFO size is too large\n");
+        return -1;
+    }
+    if (txTotal > 0xCC0) {
+        Kprintf("usbbd ERROR : needed TxFIFO size is too large\n");
+        return -1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/usb", func_00003490);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void func_000034D8(void) {
