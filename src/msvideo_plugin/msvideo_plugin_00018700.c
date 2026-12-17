@@ -565,7 +565,62 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00047B88);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+struct Self19134 {
+    s32 f00;
+    paf::View *view;
+    u8 pad08[0x18];
+    s32 f20;
+};
+
+struct Global663F8 {
+    u8 pad0[0x24];
+    paf::PhWidget *w24;
+};
+
+extern "C" {
+extern const char D_00047B88[];
+extern const char D_000637B8[];
+void sceVshCommonGui_D4353F96(void *, s32, s32);
+void _ZN12Str_00006A14D1Ev(void *);
+}
+
+extern "C" void func_00019134(Self19134 *self) {
+    func_000002A4();
+    if (self->f20 != 0) {
+        func_00003238(self->f20);
+    }
+    func_00000AD0();
+    Global663F8 *g = (Global663F8 *) D_000663F8;
+    if (g != 0 && g->w24 != 0) {
+        g->w24->HideFade(0.0f, true, 0);
+    }
+    if (D_0007E598 == 0) {
+        goto after_7e598;
+    }
+    func_0001CE70((s32) D_0007E598);
+after_7e598:
+    paf::View *v = (paf::View *) paf::View::Find(D_00047B88);
+    if (v != 0) {
+        void **iface = (void **) v->GetInterface(1);
+        if (iface != 0) {
+            ((void (*)(s32, float)) iface[0x2C / 4])(1, 0.0f);
+        }
+    }
+    if (self->view != 0) {
+        paf::SurfaceRCPtr<paf::Surface> tex = self->view->GetTexture("tex_help_bar_icon");
+        s32 w = scePaf_BB3CBD19((s32) self->view, (s32) D_000637B8, -1);
+        sceVshCommonGui_D4353F96(&tex, w, 0);
+    }
+    {
+        RetByValue tmp = vsh::SetButtonNavigationString_Back((const wchar_t *) vsh::GetString_Back((Locale) -1));
+        _ZN12Str_00006A14D1Ev(&tmp);
+    }
+    vsh::ShowButtonNavigation_Back(true);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00019134);
+#endif
 
 #if FW_VERSION == 100
 namespace vsh { void Infobar_Close(); }
@@ -738,6 +793,10 @@ s32 func_00019588(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00047BAC);
+#endif
+
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00063900);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00063930);
