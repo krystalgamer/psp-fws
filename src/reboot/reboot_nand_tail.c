@@ -258,9 +258,86 @@ INCLUDE_RODATA("nonmatchings/reboot_nand_tail", D_00015050);
 extern const char D_000150A4[];
 extern const char D_000150C4[];
 
-INCLUDE_ASM("nonmatchings/reboot_nand_tail", func_000041DC);
+s32 func_000041DC(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    s32 hasSce = 0;
+    s32 ret;
 
-s32 func_000041DC(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
+    if (execInfo == NULL) {
+        Kprintf("../loadcore/loadelf.c:%s:Illegal parameter\n", "sceKernelCheckExecFile");
+        Kprintf(D_000150A4, D_000150C4, "sceKernelCheckExecFile", 0x52D);
+        sceKernelAssert(0, 0);
+        return 0x80020001;
+    }
+    if (func_00003DD8((SceHeader *)buf) != 0) {
+        hasSce = 1;
+        buf += 0x40;
+    }
+    if ((execInfo->modeAttribute & 2) == 0) {
+        ret = func_00003BC4_v100((RbPspHeader *)buf, execInfo);
+        if (ret != 0) {
+            return ret;
+        }
+        if (execInfo->execSize != 0 && execInfo->isDecrypted == 0) {
+            goto done_elf;
+        }
+        if ((execInfo->execAttribute & 1) != 0) {
+            buf = (u8 *)execInfo->topAddr;
+            execInfo->isCompressed = 1;
+            execInfo->fileBase = buf;
+        }
+    }
+    {
+        Elf32_Ehdr *ehdr = (Elf32_Ehdr *)buf;
+        Elf32_Phdr *phdr = NULL;
+        if (ehdr->e_phoff != 0) {
+            phdr = (Elf32_Phdr *)(buf + ehdr->e_phoff);
+        }
+        u32 maxAddr = 0;
+
+        execInfo->topAddr = 0xFFFFFFFF;
+        execInfo->modCodeSize = 0;
+        if ((((union { u16 h; u32 w; } *)&ehdr->e_ident[4])->h) == 0x101 && ehdr->e_machine == 8) {
+            s32 phnum;
+            s32 i;
+            if (ehdr->e_type == 2) {
+                execInfo->elfType = 3;
+            } else if (ehdr->e_type == 0xFFA0 || (u16)(ehdr->e_type + 0x80) < 2) {
+                execInfo->elfType = 1;
+            }
+            phnum = ehdr->e_phnum;
+            while (phnum > 0 && phdr->p_type != 1) {
+                phdr++;
+                phnum--;
+            }
+            if (phnum > 0 && phdr->p_type == 1) {
+                execInfo->isKernelMod = ((u32)~phdr->p_paddr) >> 31;
+                if (phdr->p_paddr == phdr->p_vaddr) {
+                    execInfo->moduleInfoOffset = 0;
+                } else {
+                    execInfo->moduleInfoOffset = phdr->p_paddr & 0x7FFFFFFF;
+                }
+            }
+            execInfo->topAddr = phdr->p_vaddr;
+            for (i = 0; i < phnum && phdr->p_type == 1; i++, phdr++) {
+                if (phdr->p_vaddr < execInfo->topAddr) {
+                    execInfo->topAddr = phdr->p_vaddr;
+                }
+                if (maxAddr < phdr->p_vaddr + phdr->p_memsz) {
+                    maxAddr = phdr->p_vaddr + phdr->p_memsz;
+                }
+            }
+            execInfo->modCodeSize = maxAddr - execInfo->topAddr;
+        }
+    }
+done_elf:
+    if ((execInfo->modeAttribute & 1) != 0 && execInfo->execSize == 0) {
+        return 0;
+    }
+    if (hasSce == 1) {
+        execInfo->execSize += 0x40;
+    }
+    return 0;
+}
 
 INCLUDE_RODATA("nonmatchings/reboot_nand_tail", D_000150A4);
 
