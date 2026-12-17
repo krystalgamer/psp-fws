@@ -798,6 +798,27 @@ struct ifreq {
     char ifr_name[16];                  /* 0x00 */
     struct sockaddr ifr_addr;           /* 0x10 */
 };
+
+struct sockaddr_storage {
+    u8 ss_len;                          /* 0x00 */
+    u8 ss_family;                       /* 0x01 */
+    u8 ss_pad[126];                     /* 0x02 */
+};
+
+struct if_laddrreq {
+    char iflr_name[16];                 /* 0x00 */
+    u32 flags;                          /* 0x10 */
+    u32 prefixlen;                      /* 0x14 */
+    struct sockaddr_storage addr;       /* 0x18 */
+    struct sockaddr_storage dstaddr;    /* 0x98 */
+};
+
+struct in_aliasreq {
+    char ifra_name[16];                 /* 0x00 */
+    struct sockaddr_in ifra_addr;       /* 0x10 */
+    struct sockaddr_in ifra_broadaddr;  /* 0x20 */
+    struct sockaddr_in ifra_mask;       /* 0x30 */
+};
 #define ia_broadaddr ia_dstaddr
 #define ia_ifp ia_ifa.ifa_ifp
 
