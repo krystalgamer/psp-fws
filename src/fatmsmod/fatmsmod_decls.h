@@ -180,7 +180,9 @@ typedef struct {
     u32 fatSectors; /* 0x10, sectors per FAT */
     u32 rootCluster; /* 0x14, FAT32 root directory cluster */
     u16 unk18; /* 0x18, power of two <= 0x80, else 1 */
-    u8 pad1A[6];
+    u8 pad1A[2];
+    u16 unk1C; /* 0x1C */
+    u8 pad1E[2];
     u16 unk20; /* 0x20 */
     u8 pad22[2];
     u32 unk24; /* 0x24 */
@@ -549,6 +551,7 @@ extern s32 D_00027908;
 extern PfGeometry D_0002790C;
 extern PfGeometry D_0002790E;
 extern PfDirCursor D_00027934;
+extern s8 D_00027B94;
 extern char D_00027B98[]; /* name being created */
 extern s8 D_00027C98;
 extern char D_00027C99[];
