@@ -317,7 +317,9 @@ extern char D_000084D8[];
 extern const char D_000086B0[]; /* ".." */
 extern char D_000086E4[];
 extern char D_00008700[];
+extern char D_0000873C[];
 extern char D_00008750[];
+extern char D_00008770[];
 extern char D_0000885C[];
 extern u8 D_000089F8[]; /* SceIoDrv "umd" (1.00) */
 extern s32 D_00008A90;
@@ -327,8 +329,8 @@ extern u8 D_00008E78[]; /* SceIoDrv "umd" */
 #endif
 extern u8 D_00008ED8[];
 extern s32 D_00009AC0;
-extern s32 D_00009B00;
-extern s32 D_00009B40;
+extern u8 *D_00009B00;
+extern u8 *D_00009B40;
 extern s32 D_00009B80;
 extern s32 D_00009BC0;
 extern s32 D_00009C00;
