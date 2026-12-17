@@ -1952,7 +1952,96 @@ s32 _sce_pspnet_stop_of_adhoc_module_in_if_ethersubr_core(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct ether_header {
+    u8 ether_dhost[6];
+    u8 ether_shost[6];
+    u16 ether_type;
+} __attribute__((packed));
+
+void ether_input(struct ifnet *ifp, struct mbuf *m) {
+    struct ifqueue *inq = NULL;
+    s32 isr = 0;
+    struct ether_header *eh;
+    u16 etype;
+    s32 s;
+
+    if ((ifp->if_flags & IFF_UP) == 0) {
+        sceNetMFreem(m);
+        return;
+    }
+    eh = (struct ether_header *)m->m_data;
+    etype = __builtin_allegrex_wsbh(eh->ether_type);
+    if ((u64)(s64)m->m_pkthdr.len >
+        ifp->if_mtu + 14 +
+        ((m->m_flags & 0x1000) ? 4ULL : 0ULL) +
+        ((etype == 0x8100) ? 4ULL : 0ULL)) {
+        sceNetMFreem(m);
+        return;
+    }
+    ifp->if_ibytes += m->m_pkthdr.len;
+    if (eh->ether_dhost[0] & 1) {
+        ifp->if_imcasts++;
+    } else if (ifp->if_flags & 0x100) {
+        if (sceNetMemcmp(LLADDR(ifp->if_sadl), eh->ether_dhost, 6) != 0) {
+            sceNetMFreem(m);
+            return;
+        }
+    }
+    if (etype == 0x88C8) {
+        s = _sce_pspnet_spllock();
+        if (D_0000B0D4 > 0) {
+            if (((s32 (*)(struct ifnet *, struct mbuf *, struct ifqueue **))D_0000B0CC)(ifp, m, &inq) < 0) {
+                _sce_pspnet_splunlock(s);
+                return;
+            }
+            if (IF_QFULL(inq)) {
+                inq->ifq_drops++;
+                sceNetMFreem(m);
+            } else {
+                IF_ENQUEUE(inq, m);
+            }
+            _sce_pspnet_splunlock(s);
+            _sce_pspnet_schednetintr(0x1D);
+            return;
+        }
+        _sce_pspnet_splunlock(s);
+    }
+    if (D_0000B3D4 > 0) {
+        s32 handled = 0;
+        ((void (*)(struct ifnet *, struct mbuf *, u16, s32 *))D_0000B3C4)(ifp, m, etype, &handled);
+        if (handled > 0) {
+            return;
+        }
+    }
+    sceNetMAdj(m, 14);
+    if (m->m_flags & 0x1000) {
+        sceNetMAdj(m, -4);
+    }
+    if (D_0000B3D4 > 0) {
+        s32 handled2 = 0;
+        ((void (*)(struct ifnet *, struct mbuf *, u16, struct ether_header *, struct ifqueue **, s32 *, s32 *))D_0000B3C8)(ifp, m, etype, eh, &inq, &isr, &handled2);
+        if (handled2 > 0) {
+            return;
+        }
+    }
+    if (inq == NULL) {
+        sceNetMFreem(m);
+        return;
+    }
+    s = _sce_pspnet_spllock();
+    if (IF_QFULL(inq)) {
+        inq->ifq_drops++;
+        sceNetMFreem(m);
+    } else {
+        IF_ENQUEUE(inq, m);
+        _sce_pspnet_schednetintr(isr);
+    }
+    _sce_pspnet_splunlock(s);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_bpf", ether_input);
+#endif
 
 s32 func_00007020(void *a0, void *a1, void *a2, void *a3) {
     if (D_0000B3D4 > 0)
