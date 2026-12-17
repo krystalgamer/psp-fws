@@ -248,7 +248,7 @@ typedef struct {
     s32 decompressionMemId; /* 0x18 */
     void *fileBase; /* 0x1C */
     s32 elfType; /* 0x20, 1 = PRX, 2 = ELF */
-    void *topAddr; /* 0x24 */
+    u32 topAddr; /* 0x24 */
     u32 entryAddr; /* 0x28 */
     u32 unk2C;
     u32 modCodeSize; /* 0x30 */
@@ -273,7 +273,15 @@ typedef struct {
     void *importsInfo; /* 0x78 */
     u32 importsSize; /* 0x7C */
     char *strtab; /* 0x80 */
+    u32 numSegments; /* 0x84 */
+    u32 segmentAddr[4]; /* 0x88 */
+    u32 segmentSize[4]; /* 0x98 */
 } SceLoadCoreExecFileInfo;
+typedef struct {
+    u32 r_offset;
+    u8 r_type;
+    u8 r_sym[3];
+} SceElf32Rel;
 /* "~SCE" wrapper header in front of a module (magic 0x4543537E, size at 4) */
 typedef struct {
     u32 magic; /* 0x0 */

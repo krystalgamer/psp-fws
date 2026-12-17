@@ -115,7 +115,7 @@ s32 func_00003C8C(RbPspHeader *hdr, SceLoadCoreExecFileInfo *execInfo) {
         execInfo->bssSize = hdr->bssSize;
         if (execInfo->modeAttribute & 1) {
             rbCalcCodeSize(hdr, execInfo);
-        } else if ((execInfo->execAttribute & 1) && execInfo->topAddr == NULL) {
+        } else if ((execInfo->execAttribute & 1) && execInfo->topAddr == 0) {
             rbCalcCodeSize(hdr, execInfo);
         } else {
             ret = ((s32 (*)(RbPspHeader *, SceLoadCoreExecFileInfo *, u32 *))func_00003BCC)(hdr, execInfo, &newSize);
@@ -299,7 +299,121 @@ s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
 
 INCLUDE_ASM("nonmatchings/rebooti_003AC8", func_0000482C);
 
-INCLUDE_ASM("nonmatchings/rebooti_003AC8", func_00004B30);
+extern const char D_0001331C[];
+extern const char D_0001333C[];
+void func_0000546C(u32 *src, u32 *dst, u32 size);
+void func_000054EC(u32 *p, s32 n);
+s32 func_00004F4C(u32 textAddr, u32 dataAddr, SceElf32Rel *rel, s32 count, u32 secAddr, u32 secSize);
+s32 func_000051D4(u32 segVaddr, u32 segSrc, u8 *rel, u32 count, u32 secAddr, u32 secSize);
+
+s32 func_00004B30(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    u32 segVaddr[4];
+    u32 segSrc[4];
+    u32 segSize[4];
+    void *bssAddr = NULL;
+    s32 bssSize = 0;
+    Elf32_Ehdr *ehdr = (Elf32_Ehdr *)buf;
+    Elf32_Phdr *phdr = NULL;
+    Elf32_Shdr *shdr = NULL;
+    s32 nph;
+    s32 nSeg;
+    s32 i;
+
+    if (ehdr->e_phoff != 0) {
+        phdr = (Elf32_Phdr *)(buf + ehdr->e_phoff);
+    }
+    if (ehdr->e_shoff != 0) {
+        shdr = (Elf32_Shdr *)(buf + ehdr->e_shoff);
+    }
+    nph = ehdr->e_phnum;
+    while (nph > 0 && phdr->p_type != 1) {
+        phdr++;
+        nph--;
+    }
+    {
+        u32 off = phdr->p_offset;
+        u32 top = execInfo->topAddr;
+        u32 filesz = phdr->p_filesz;
+        segSrc[0] = (u32)(buf + off);
+        segVaddr[0] = top;
+        segSize[0] = filesz;
+    }
+    nSeg = 1;
+    while (nSeg < nph && phdr[nSeg].p_type == 1) {
+        u32 vaddr = phdr[nSeg].p_vaddr;
+        u32 off = phdr[nSeg].p_offset;
+        u32 filesz = phdr[nSeg].p_filesz;
+        segVaddr[nSeg] = vaddr + (u32)execInfo->topAddr;
+        segSrc[nSeg] = (u32)(buf + off);
+        segSize[nSeg] = filesz;
+        nSeg++;
+    }
+    execInfo->numSegments = nSeg;
+    execInfo->segmentAddr[0] = segVaddr[0];
+    execInfo->segmentSize[0] = segSize[0];
+    {
+        s32 j;
+        for (j = 1; j < 4; j++) {
+            if (j < nSeg) {
+                execInfo->segmentAddr[j] = segVaddr[j];
+                execInfo->segmentSize[j] = segSize[j];
+            } else {
+                execInfo->segmentAddr[j] = 0;
+                execInfo->segmentSize[j] = 0;
+            }
+        }
+    }
+    execInfo->topAddr = segVaddr[0];
+    if (execInfo->entryAddr != 0xFFFFFFFF) {
+        execInfo->entryAddr += segVaddr[0];
+    }
+    execInfo->unk2C += segVaddr[0];
+    if ((u32)execInfo->exportsInfo != 0xFFFFFFFF) {
+        execInfo->exportsInfo = (void *)((u32)execInfo->exportsInfo + segVaddr[0]);
+    }
+    if ((u32)execInfo->importsInfo != 0xFFFFFFFF) {
+        execInfo->importsInfo = (void *)((u32)execInfo->importsInfo + segVaddr[0]);
+    }
+    for (i = 1; i < ehdr->e_shnum; i++) {
+        if (shdr[i].sh_type != 9 && shdr[i].sh_type != 0x700000A0) {
+            continue;
+        }
+        if (!(shdr[shdr[i].sh_info].sh_flags & 2)) {
+            continue;
+        }
+        if (shdr[i].sh_type == 0x700000A0) {
+            func_000051D4((u32)segVaddr, (u32)segSrc, (u8 *)shdr[i].sh_offset + (u32)buf, shdr[i].sh_size / shdr[i].sh_entsize, shdr[shdr[i].sh_info].sh_addr, shdr[shdr[i].sh_info].sh_size);
+        }
+        if (shdr[i].sh_type == 9) {
+            func_00004F4C(segVaddr[0], (u32)(buf + phdr->p_offset), (SceElf32Rel *)((u8 *)shdr[i].sh_offset + (u32)buf), shdr[i].sh_size / shdr[i].sh_entsize, shdr[shdr[i].sh_info].sh_addr, shdr[shdr[i].sh_info].sh_size);
+        }
+    }
+    switch (execInfo->elfType) {
+    case 1:
+    case 2:
+        if (phdr[nSeg - 1].p_memsz > phdr[nSeg - 1].p_filesz) {
+            bssSize = phdr[nSeg - 1].p_memsz - phdr[nSeg - 1].p_filesz;
+            bssAddr = (void *)((u32)execInfo->topAddr + phdr[nSeg - 1].p_vaddr + phdr[nSeg - 1].p_filesz);
+        }
+        execInfo->moduleInfo = (SceModuleInfo *)((u32)execInfo->topAddr - phdr->p_offset + execInfo->moduleInfoOffset);
+        for (i = 0; i < nSeg; i++) {
+            func_0000546C((u32 *)segSrc[i], (u32 *)segVaddr[i], segSize[i]);
+        }
+        break;
+    case -1:
+    case 0:
+    case 3:
+    default:
+        Kprintf(D_00013430, "loadrelelf_new");
+        Kprintf(D_0001331C, D_0001333C, "loadrelelf_new", 0x8C8);
+        sceKernelAssert(0, 0);
+        break;
+    }
+    if (bssSize != 0) {
+        func_000054EC((u32 *)bssAddr, bssSize >> 2);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/rebooti_003AC8", func_00004F4C);
 
