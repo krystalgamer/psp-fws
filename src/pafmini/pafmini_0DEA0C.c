@@ -1,8 +1,28 @@
-/* cflags: -O0 */
+/* cflags: -O0 -g */
 #include "common.h"
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
+extern s32 func_000DA75C();
+extern s32 func_000DAB78(u16);
+extern void func_000E0E78();
+extern void func_000E0EC0();
+extern void func_000E5904();
+extern s32 func_000E5A00();
+extern u8 func_000E5B6C();
+extern void func_000E5FE4();
+extern s32 func_000E75A4();
+extern s32 func_000E7728();
+extern u32 func_000E902C(s32 *, u16);
+extern void func_000E96FC();
+extern s32 func_000EAABC(u8, u8, u8 *, s32);
+extern s32 func_000EABB8();
+extern u8 *func_000EAC10();
+extern u8 *func_000EADAC();
+extern u16 func_000EAEC8();
+extern s32 func_000EB05C(u8 *, s32, u8, u8, s32);
+extern s32 func_000EB194();
+extern s32 func_000EB3AC();
 extern u8 D_00137FAC[];
 extern void func_000DEA0C();
 
@@ -463,10 +483,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E1030);
 
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E19A4);
 
-extern s32 func_000E1E6C(s32, s32, s32);
+extern void func_000E1E6C(s32, s32, s32);
 
-s32 func_000E1E6C(s32 a, s32 b, s32 c) {
-    return func_000E7820(a, b, func_000EABB8((s8 *)b), c, func_000EABB8((s8 *)c));
+void func_000E1E6C(s32 a, s32 b, s32 c) {
+    func_000E7820(a, b, func_000EABB8((s8 *)b), c, func_000EABB8((s8 *)c));
 }
 
 extern void func_000E1ED0(s32);
@@ -1007,7 +1027,120 @@ u16 func_000E6D84(u8 *a, u8 n) {
     return r;
 }
 
+#if FW_VERSION == 100
+typedef struct Ring_E6F2C Ring_E6F2C;
+struct Ring_E6F2C {
+    u32 size;
+    u32 head;
+    u32 tail;
+};
+typedef struct Entry_E6F2C Entry_E6F2C;
+struct Entry_E6F2C {
+    u8 prevLen;
+    u8 key[3];
+    u16 tag;
+    u8 valLen;
+    u8 flags;
+    u8 data[1];
+};
+
+s32 func_000E6F2C(s32 ring_, u16 tag, u16 flags, u8 *key3, u8 *ext, u8 extLen, u8 *val, u8 valLen) {
+    #define ring ((Ring_E6F2C *)ring_)
+    u8 *nextPos = 0;
+    u32 payloadLen;
+    u32 entrySize;
+    s32 freeSpace;
+    u8 *head = 0;
+    u8 *tail = 0;
+
+    if (ring == 0) {
+        return 0;
+    }
+    if (valLen > 0x32 || extLen > 0xD) {
+        return 0;
+    }
+    payloadLen = extLen + valLen + 1;
+    if (payloadLen + 8 >= 0x100) {
+        return 0;
+    }
+    entrySize = payloadLen + 9;
+    if (ring->tail == 0) {
+        ring->tail = ring->head;
+        freeSpace = ((u32)ring + ring->size) - ((u32)ring + ring->tail);
+        if (freeSpace < (s32)entrySize) {
+            ring->tail = 0;
+            return 0;
+        }
+        head = (u8 *)ring + ring->head;
+        tail = (u8 *)ring + ring->tail;
+    } else {
+        head = (u8 *)ring + ring->head;
+        tail = (u8 *)ring + ring->tail;
+        freeSpace = ((u32)ring + ring->size) - ((u32)ring + ring->tail);
+        if (freeSpace < (s32)entrySize) {
+            u8 prevLen = *tail;
+            if (prevLen == 0) {
+                return func_000E7728(ring, ring->size);
+            }
+            while (tail <= head && head < tail + entrySize - 1) {
+                head = (u8 *)func_000E75A4((s32)ring, (s32)head);
+                if (head == 0) {
+                    return 0;
+                }
+                ring->head = head - (u8 *)ring;
+            }
+            while (head >= (u8 *)ring + 0xC && head < (u8 *)ring + entrySize + 0xB) {
+                head = (u8 *)func_000E75A4((s32)ring, (s32)head);
+                if (head == 0) {
+                    return 0;
+                }
+                ring->head = head - (u8 *)ring;
+            }
+            *tail = 0xFF;
+            tail = (u8 *)ring + 0xC;
+            *tail = prevLen + (u8)freeSpace;
+            ring->tail = tail - (u8 *)ring;
+        } else {
+            while (tail <= head && head < tail + entrySize - 1) {
+                head = (u8 *)func_000E75A4((s32)ring, (s32)head);
+                if (head == 0) {
+                    return 0;
+                }
+                ring->head = head - (u8 *)ring;
+            }
+        }
+    }
+    nextPos = tail + payloadLen + 8;
+    *nextPos = (u8)(payloadLen + 8);
+    *(tail + 5) = ((u8 *)&tag)[1];
+    *(tail + 4) = ((u8 *)&tag)[0];
+    ((Entry_E6F2C *)tail)->flags = (u8)flags;
+    func_000EADAC(tail + 1, 0, 3);
+    {
+        s32 i;
+        for (i = 0; i < 3; i++) {
+            ((Entry_E6F2C *)tail)->key[i] = key3[i];
+            if (key3[i] == 0) break;
+        }
+        i = 0;
+        func_000EAC10(tail + i + 8, &extLen, 1);
+        i++;
+        ((Entry_E6F2C *)tail)->valLen = valLen;
+        if (extLen != 0) {
+            func_000EAC10(tail + i + 8, ext, extLen);
+            i += extLen;
+        }
+        func_000EAC10(tail + i + 8, val, valLen);
+    }
+    tail = nextPos;
+    ring->head = head - (u8 *)ring;
+    ring->tail = tail - (u8 *)ring;
+    return 1;
+    #undef ring
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E6F2C);
+#endif
 
 typedef struct W70Q W70Q; struct W70Q { s32 f0; s32 f4; s32 f8; };
 
@@ -1102,7 +1235,157 @@ s32 func_000E77BC(u8 *p) {
     return r;
 }
 
+#if FW_VERSION == 100
+extern u8 D_000DEDBC[];
+extern u16 D_000DEDC4[];
+
+typedef struct Node_E7820 Node_E7820;
+struct Node_E7820 {
+    u8 b0;
+    u8 b1;
+    u8 b2;
+    u8 b3;
+    u8 b4;
+    u8 b5;
+    u8 b6;
+    u8 b7;
+    u8 f8[1];
+};
+typedef struct Elem_E7820 Elem_E7820;
+struct Elem_E7820 {
+    u8 b0;
+    u8 b1;
+    u8 pad2[0x3E];
+};
+typedef struct Slot_E7820 Slot_E7820;
+struct Slot_E7820 {
+    Elem_E7820 e[2];
+    u8 f80;
+    u8 f81;
+    u16 f82;
+};
+typedef struct Sub_E7820 Sub_E7820;
+struct Sub_E7820 {
+    u8 pad0[0x39F0];
+    void *f39F0;
+    u16 f39F4;
+    u16 f39F6;
+    u8 f39F8;
+    u8 f39F9;
+    u8 f39FA;
+    u8 f39FB;
+    u8 pad39FC[0x3A30 - 0x39FC];
+    void *f3A30;
+    u8 pad3A34[0x3A75 - 0x3A34];
+    u8 f3A75;
+    u8 pad3A76[0x3B70 - 0x3A76];
+    struct {
+        u8 pad0[8];
+        u16 tbl[0x32];
+    } s3B70;
+    u16 count;
+    u16 pad3BDE;
+    Slot_E7820 slots[0x32];
+};
+typedef struct Ctx_E7820 Ctx_E7820;
+struct Ctx_E7820 {
+    u32 f0;
+    Sub_E7820 *f4;
+    u32 f8;
+    void *fC;
+};
+
+void func_000E7820(s32 a0_, s32 src1_, s32 len1, s32 src2_, s32 len2) {
+    #define a0 ((Ctx_E7820 *)a0_)
+    #define src1 ((u8 *)src1_)
+    #define src2 ((u8 *)src2_)
+    u16 pos;
+    u16 flag;
+    Sub_E7820 *sub = a0->f4;
+    Node_E7820 *node;
+    Slot_E7820 *slot;
+    u32 i;
+
+    flag = 0xFF;
+    if (len1 > 0x10 || len2 > 0x32 || len1 == 0 || len2 == 0) {
+        Node_E7820 *cur;
+        u16 tag;
+        tag = 0;
+        cur = (Node_E7820 *)func_000E74A8(a0->fC, 0);
+        if (cur != 0) {
+            if (*((u8 *)cur + 5) != ((u8 *)&tag)[1] || *((u8 *)cur + 4) != ((u8 *)&tag)[0]) {
+                func_000E6058(a0, 0, 0, 0, 0, 0, 0);
+            }
+        }
+    } else {
+        pos = 0;
+        for (i = 0; i < sub->count; i++) {
+            slot = &sub->slots[sub->s3B70.tbl[i]];
+            if (func_000EB3AC(slot, src2, len2) != 0) {
+                ((u8 *)&pos)[1] = *((u8 *)&slot->e[slot->f81 - 1] + 1);
+                ((u8 *)&pos)[0] = *((u8 *)&slot->e[slot->f81 - 1] + 0);
+                func_000E19A4(a0, (u16)i);
+                return;
+            }
+        }
+        if (pos == 0) {
+            if (len1 > 0) {
+                s32 n;
+                u16 pad2C;
+                s32 j;
+                u8 ch;
+                s32 matched = 0;
+                ch = src1[len1 - 1];
+                n = 6;
+                for (j = 0; j < n; j++) {
+                    if (D_000DEDBC[j] == ch) {
+                        pos = D_000DEDC4[j];
+                        matched = 1;
+                        break;
+                    }
+                }
+                if (matched == 0 && pos == 0) {
+                    pos = func_000E6B98(6);
+                }
+            } else {
+                if (pos == 0) {
+                    pos = func_000E6B98(6);
+                }
+            }
+        }
+        func_000E6058(a0, pos, flag, src1, len1, src2, len2);
+    }
+    if (func_000E5A00(a0, (u8)len2, func_000E5B6C(src2, len2), 0) == 0) {
+        func_000E5904(a0);
+    }
+    node = (Node_E7820 *)func_000E74A8(a0->fC, 0);
+    if (node != 0 && sub != 0) {
+        u16 tag;
+        u16 flags;
+        ((u8 *)&tag)[1] = *((u8 *)node + 5);
+        ((u8 *)&tag)[0] = *((u8 *)node + 4);
+        flags = func_000E902C(sub->f39F0, tag);
+        if (flags & 0x100) {
+            func_000E6058(a0, 0, 0, 0, 0, 0, 0);
+            tag = 0;
+        }
+        func_000EADAC(&sub->f39F4, 0, 0x40);
+        sub->f3A75 = 1;
+        sub->f39F4 = tag;
+        sub->f39FB = node->b6;
+        sub->f39F6 = node->b7;
+        sub->f39F8 = node->b1;
+        sub->f39F9 = node->b2;
+        sub->f39FA = node->b3;
+        sub->f3A30 = node->f8;
+    }
+    #undef a0
+    #undef src1
+    #undef src2
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E7820);
+#endif
 
 #if FW_VERSION == 100
 typedef struct Elem_E7C88 Elem_E7C88;
@@ -1224,7 +1507,87 @@ INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E7C88);
 
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E809C);
 
+#if FW_VERSION == 100
+typedef struct Slot_E86AC Slot_E86AC;
+struct Slot_E86AC {
+    u8 pad[0x81];
+    u8 f81;
+    u8 pad82[2];
+};
+typedef struct Sub_E86AC Sub_E86AC;
+struct Sub_E86AC {
+    u8 pad0[0x39F0];
+    void *f39F0;
+    u8 pad39F4[0x3B70 - 0x39F4];
+    struct {
+        u8 pad0[8];
+        u16 tbl[0x32];
+    } s3B70;
+    u16 count;
+    u16 pad3BDE;
+    Slot_E86AC slots[0x32];
+};
+typedef struct Ctx_E86AC Ctx_E86AC;
+struct Ctx_E86AC {
+    u32 f0;
+    Sub_E86AC *f4;
+    u32 f8;
+    void *fC;
+};
+
+s32 func_000E86AC(s32 a0, u16 idx) {
+    s32 ret;
+    Sub_E86AC *sub;
+    Slot_E86AC *slot;
+    u16 flags;
+    u16 k;
+    void *list;
+    void *cur;
+    void *next;
+
+    if (a0 == 0) return 0;
+    sub = ((Ctx_E86AC *)a0)->f4;
+    if (sub->count <= idx) return 0;
+    k = sub->s3B70.tbl[idx];
+    if (k >= 0x32) return 0;
+    slot = &sub->slots[k];
+    if (slot == 0) return 0;
+    list = ((Ctx_E86AC *)a0)->fC;
+    if (list == 0) return 0;
+    ret = 0;
+    cur = (void *)func_000E75A4((s32)list, 0);
+    while (cur != 0) {
+        u8 buf1[0x30];
+        u8 buf2[0x30];
+        s32 len1;
+        s32 len2;
+        void *pair[2];
+        u16 code;
+        next = (void *)func_000E75A4((s32)list, (s32)cur);
+        pair[0] = cur;
+        pair[1] = (slot->f81 >= 2) ? next : 0;
+        len1 = func_000EBC10(slot, buf1);
+        len2 = func_000EBDC4(pair, 2, buf2);
+        if (len1 == len2 && len1 > 0 && func_000EAC94(buf1, buf2, len1) == 0 && func_000E4588(slot, pair[0], pair[1]) != 0) {
+            if (func_000E77BC(pair[0]) != 0) {
+                ret = 1;
+            }
+            if (pair[1] != 0) {
+                ((u8 *)&code)[1] = *((u8 *)pair[1] + 5);
+                ((u8 *)&code)[0] = *((u8 *)pair[1] + 4);
+                flags = func_000E902C(sub->f39F0, code);
+                if ((flags & 0x400) || (flags & 0x800) || (flags & 0x1000)) {
+                    func_000E77BC(pair[1]);
+                }
+            }
+        }
+        cur = next;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E86AC);
+#endif
 
 extern void func_000E8950(s32);
 

@@ -9463,7 +9463,11 @@ void func_000E19A4(s32, s32);
 extern u8 D_0014421C[];
 #endif
 #if (FW_VERSION == 100)
+#if FW_VERSION == 100
+s32 func_000E86AC(s32, u16);
+#else
 s32 func_000E86AC(s32, s32);
+#endif
 #endif
 #if (FW_VERSION == 100)
 void func_000E62CC(s32, s32*);
@@ -9502,7 +9506,11 @@ extern char D_00144FA8[];
 s32 func_000E8C38(s32, char*);
 #endif
 #if (FW_VERSION == 100)
+#if FW_VERSION == 100
+void func_000E7820(s32, s32, s32, s32, s32);
+#else
 s32 func_000E7820(s32, s32, s32, s32, s32);
+#endif
 #endif
 #if (FW_VERSION == 100)
 void func_000E2180(char*, struct W70H*);

@@ -1,4 +1,4 @@
-/* cflags: -O0 */
+/* cflags: -O0 -g */
 /* lang: c */
 #include "common.h"
 #include "paf_decls.h"
@@ -55,7 +55,123 @@ u16 func_00101838(u8 *a, u8 n) {
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00101838);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_001019E0);
+typedef struct Ring19E0 Ring19E0;
+struct Ring19E0 {
+    u32 size;
+    u32 head;
+    u32 tail;
+};
+typedef struct Entry19E0 Entry19E0;
+struct Entry19E0 {
+    u8 prevLen;
+    u8 key[3];
+    u16 tag;
+    u8 valLen;
+    u8 flags;
+    u8 data[1];
+};
+
+s32 func_001019E0(s32 ring_, u16 tag, u16 flags, u8 *key3, u8 *ext, u8 extLen, s32 val, u8 valLen) {
+    #define ring ((Ring19E0 *)ring_)
+    u8 *nextPos = 0;
+    u32 payloadLen;
+    u32 entrySize;
+    s32 freeSpace;
+    u8 *head = 0;
+    u8 *tail = 0;
+
+    if (ring == 0) {
+        return 0;
+    }
+    if (valLen > 0x32 || extLen > 0xD) {
+        return 0;
+    }
+    payloadLen = extLen + valLen + 1;
+    if (payloadLen + 8 >= 0x100) {
+        return 0;
+    }
+    entrySize = payloadLen + 9;
+    if (ring->tail == 0) {
+        ring->tail = ring->head;
+        freeSpace = ((u32)ring + ring->size) - ((u32)ring + ring->tail);
+        if (freeSpace < (s32)entrySize) {
+            ring->tail = 0;
+            return 0;
+        }
+        head = (u8 *)ring + ring->head;
+        tail = (u8 *)ring + ring->tail;
+    } else {
+        head = (u8 *)ring + ring->head;
+        tail = (u8 *)ring + ring->tail;
+        freeSpace = ((u32)ring + ring->size) - ((u32)ring + ring->tail);
+        if (freeSpace < (s32)entrySize) {
+            u8 prevLen = *tail;
+            if (prevLen == 0) {
+                return func_001021DC(ring, ring->size);
+            }
+            while (tail <= head && head < tail + entrySize - 1) {
+                head = (u8 *)func_00102058((s32)ring, (s32)head);
+                if (head == 0) {
+                    return 0;
+                }
+                ring->head = head - (u8 *)ring;
+            }
+            while (head >= (u8 *)ring + 0xC && head < (u8 *)ring + entrySize + 0xB) {
+                head = (u8 *)func_00102058((s32)ring, (s32)head);
+                if (head == 0) {
+                    return 0;
+                }
+                ring->head = head - (u8 *)ring;
+            }
+            *tail = 0xFF;
+            tail = (u8 *)ring + 0xC;
+            *tail = prevLen + (u8)freeSpace;
+            ring->tail = tail - (u8 *)ring;
+        } else {
+            while (tail <= head && head < tail + entrySize - 1) {
+                head = (u8 *)func_00102058((s32)ring, (s32)head);
+                if (head == 0) {
+                    return 0;
+                }
+                ring->head = head - (u8 *)ring;
+            }
+        }
+    }
+    nextPos = tail + payloadLen + 8;
+    *nextPos = (u8)(payloadLen + 8);
+    *(tail + 5) = ((u8 *)&tag)[1];
+    *(tail + 4) = ((u8 *)&tag)[0];
+    ((Entry19E0 *)tail)->flags = (u8)flags;
+    func_00105860(tail + 1, 0, 3);
+    {
+        s32 i;
+        for (i = 0; i < 3; i++) {
+            ((Entry19E0 *)tail)->key[i] = key3[i];
+            if (key3[i] == 0) break;
+        }
+        i = 0;
+        func_001056C4(tail + i + 8, &extLen, 1);
+        i++;
+        ((Entry19E0 *)tail)->valLen = valLen;
+        if (extLen != 0) {
+            func_001056C4(tail + i + 8, ext, extLen);
+            i += extLen;
+        }
+        func_001056C4(tail + i + 8, val, valLen);
+    }
+    tail = nextPos;
+    ring->head = head - (u8 *)ring;
+    ring->tail = tail - (u8 *)ring;
+    return 1;
+    #undef ring
+}
+
+typedef struct Ring_1F5C Ring_1F5C;
+struct Ring_1F5C {
+    s32 size;
+    s32 head;
+    s32 tail;
+};
 
 s32 func_00101F5C(s32 arg0, s32 arg1) {
     s32 c;
@@ -64,11 +180,11 @@ s32 func_00101F5C(s32 arg0, s32 arg1) {
         return 0;
     }
     if (arg1 == 0) {
-        if (M2C_AT(arg0, s32, 8) == 0) {
+        if (((Ring_1F5C *) arg0)->tail == 0) {
             return 0;
         }
-        arg1 = arg0 + M2C_AT(arg0, s32, 8);
-    } else if (arg1 == arg0 + M2C_AT(arg0, s32, 4)) {
+        arg1 = arg0 + ((Ring_1F5C *) arg0)->tail;
+    } else if (arg1 == arg0 + ((Ring_1F5C *) arg0)->head) {
         return 0;
     }
     c = *(u8 *) arg1;
@@ -76,7 +192,7 @@ s32 func_00101F5C(s32 arg0, s32 arg1) {
         return 0;
     }
     if (arg1 == arg0 + 0xC) {
-        arg1 = arg0 + M2C_AT(arg0, s32, 0);
+        arg1 = arg0 + ((Ring_1F5C *) arg0)->size;
     }
     arg1 -= c;
     return arg1;
@@ -147,7 +263,153 @@ s32 func_00102270(void *arg0) {
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_001022D4);
+extern u8 D_001A100C[];
+extern u16 D_001A1014[];
+
+typedef struct Node22D4 Node22D4;
+struct Node22D4 {
+    u8 b0;
+    u8 b1;
+    u8 b2;
+    u8 b3;
+    u8 b4;
+    u8 b5;
+    u8 b6;
+    u8 b7;
+    u8 f8[1];
+};
+typedef struct Elem22D4 Elem22D4;
+struct Elem22D4 {
+    u8 b0;
+    u8 b1;
+    u8 pad2[0x3E];
+};
+typedef struct Slot22D4 Slot22D4;
+struct Slot22D4 {
+    Elem22D4 e[2];
+    u8 f80;
+    u8 f81;
+    u16 f82;
+};
+typedef struct Sub22D4 Sub22D4;
+struct Sub22D4 {
+    u8 pad0[0x39F0];
+    void *f39F0;
+    u16 f39F4;
+    u16 f39F6;
+    u8 f39F8;
+    u8 f39F9;
+    u8 f39FA;
+    u8 f39FB;
+    u8 pad39FC[0x3A30 - 0x39FC];
+    void *f3A30;
+    u8 pad3A34[0x3A75 - 0x3A34];
+    u8 f3A75;
+    u8 pad3A76[0x3B70 - 0x3A76];
+    struct {
+        u8 pad0[8];
+        u16 tbl[0x32];
+    } s3B70;
+    u16 count;
+    u16 pad3BDE;
+    Slot22D4 slots[0x32];
+};
+typedef struct Ctx22D4 Ctx22D4;
+struct Ctx22D4 {
+    u32 f0;
+    Sub22D4 *f4;
+    u32 f8;
+    void *fC;
+};
+
+void func_001022D4(s32 a0_, s32 src1_, s32 len1, s32 src2_, s32 len2) {
+    #define a0 ((Ctx22D4 *)a0_)
+    #define src1 ((u8 *)src1_)
+    #define src2 ((u8 *)src2_)
+    u16 pos;
+    u16 flag;
+    Sub22D4 *sub = a0->f4;
+    Node22D4 *node;
+    Slot22D4 *slot;
+    u32 i;
+
+    flag = 0xFF;
+    if (len1 > 0x10 || len2 > 0x32 || len1 == 0 || len2 == 0) {
+        Node22D4 *cur;
+        u16 tag;
+        tag = 0;
+        cur = (Node22D4 *)func_00101F5C(a0->fC, 0);
+        if (cur != 0) {
+            if (*((u8 *)cur + 5) != ((u8 *)&tag)[1] || *((u8 *)cur + 4) != ((u8 *)&tag)[0]) {
+                func_00100B0C(a0, 0, 0, 0, 0, 0, 0);
+            }
+        }
+    } else {
+        pos = 0;
+        for (i = 0; i < sub->count; i++) {
+            slot = &sub->slots[sub->s3B70.tbl[i]];
+            if (func_00105E60(slot, src2, len2) != 0) {
+                ((u8 *)&pos)[1] = *((u8 *)&slot->e[slot->f81 - 1] + 1);
+                ((u8 *)&pos)[0] = *((u8 *)&slot->e[slot->f81 - 1] + 0);
+                func_000FC458(a0, (u16)i);
+                return;
+            }
+        }
+        if (pos == 0) {
+            if (len1 > 0) {
+                s32 n;
+                u16 pad2C;
+                s32 j;
+                u8 ch;
+                s32 matched = 0;
+                ch = src1[len1 - 1];
+                n = 6;
+                for (j = 0; j < n; j++) {
+                    if (D_001A100C[j] == ch) {
+                        pos = D_001A1014[j];
+                        matched = 1;
+                        break;
+                    }
+                }
+                if (matched == 0 && pos == 0) {
+                    pos = func_0010164C(6);
+                }
+            } else {
+                if (pos == 0) {
+                    pos = func_0010164C(6);
+                }
+            }
+        }
+        func_00100B0C(a0, pos, flag, src1, len1, src2, len2);
+    }
+    if (func_001004B4(a0, (u8)len2, func_00100620(src2, len2), 0) == 0) {
+        func_001003B8(a0);
+    }
+    node = (Node22D4 *)func_00101F5C(a0->fC, 0);
+    if (node != 0 && sub != 0) {
+        u16 tag;
+        u16 flags;
+        ((u8 *)&tag)[1] = *((u8 *)node + 5);
+        ((u8 *)&tag)[0] = *((u8 *)node + 4);
+        flags = func_00103AE0(sub->f39F0, tag);
+        if (flags & 0x100) {
+            func_00100B0C(a0, 0, 0, 0, 0, 0, 0);
+            tag = 0;
+        }
+        func_00105860(&sub->f39F4, 0, 0x40);
+        sub->f3A75 = 1;
+        sub->f39F4 = tag;
+        sub->f39FB = node->b6;
+        sub->f39F6 = node->b7;
+        sub->f39F8 = node->b1;
+        sub->f39F9 = node->b2;
+        sub->f39FA = node->b3;
+        sub->f3A30 = node->f8;
+    }
+    #undef a0
+    #undef src1
+    #undef src2
+}
 
 typedef struct Elem273C Elem273C;
 struct Elem273C {
@@ -262,7 +524,83 @@ s32 func_0010273C(Ctx273C *a0, u8 *src, u32 len, u32 maxCnt, s32 limit) {
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00102B50_v100);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00103160);
+typedef struct Slot3160 Slot3160;
+struct Slot3160 {
+    u8 pad[0x81];
+    u8 f81;
+    u8 pad82[2];
+};
+typedef struct Sub3160 Sub3160;
+struct Sub3160 {
+    u8 pad0[0x39F0];
+    void *f39F0;
+    u8 pad39F4[0x3B70 - 0x39F4];
+    struct {
+        u8 pad0[8];
+        u16 tbl[0x32];
+    } s3B70;
+    u16 count;
+    u16 pad3BDE;
+    Slot3160 slots[0x32];
+};
+typedef struct Ctx3160 Ctx3160;
+struct Ctx3160 {
+    u32 f0;
+    Sub3160 *f4;
+    u32 f8;
+    void *fC;
+};
+
+s32 func_00103160(s32 a0, u16 idx) {
+    s32 ret;
+    Sub3160 *sub;
+    Slot3160 *slot;
+    u16 flags;
+    u16 k;
+    void *list;
+    void *cur;
+    void *next;
+
+    if (a0 == 0) return 0;
+    sub = ((Ctx3160 *)a0)->f4;
+    if (sub->count <= idx) return 0;
+    k = sub->s3B70.tbl[idx];
+    if (k >= 0x32) return 0;
+    slot = &sub->slots[k];
+    if (slot == 0) return 0;
+    list = ((Ctx3160 *)a0)->fC;
+    if (list == 0) return 0;
+    ret = 0;
+    cur = (void *)func_00102058((s32)list, 0);
+    while (cur != 0) {
+        u8 buf1[0x30];
+        u8 buf2[0x30];
+        s32 len1;
+        s32 len2;
+        void *pair[2];
+        u16 code;
+        next = (void *)func_00102058((s32)list, (s32)cur);
+        pair[0] = cur;
+        pair[1] = (slot->f81 >= 2) ? next : 0;
+        len1 = func_001066C4(slot, buf1);
+        len2 = func_00106878(pair, 2, buf2);
+        if (len1 == len2 && len1 > 0 && func_00105748((const s8 *)buf1, (const s8 *)buf2, len1) == 0 && func_000FF03C(slot, pair[0], pair[1]) != 0) {
+            if (func_00102270(pair[0]) != 0) {
+                ret = 1;
+            }
+            if (pair[1] != 0) {
+                ((u8 *)&code)[1] = *((u8 *)pair[1] + 5);
+                ((u8 *)&code)[0] = *((u8 *)pair[1] + 4);
+                flags = func_00103AE0(sub->f39F0, code);
+                if ((flags & 0x400) || (flags & 0x800) || (flags & 0x1000)) {
+                    func_00102270(pair[1]);
+                }
+            }
+        }
+        cur = next;
+    }
+    return ret;
+}
 
 void func_00103404(s32 arg0) {
     func_00100A98(arg0);
@@ -419,17 +757,30 @@ void func_00103A08(void *arg0) {
     func_00105860(arg0, 0, 0x208C);
 }
 
+typedef struct Dict_3A6C Dict_3A6C;
+struct Dict_3A6C {
+    void *f0;
+    s32 f4;
+    u8 pad8[0x1CB8 - 8];
+    u16 f1CB8;
+};
+typedef struct Hdr_3A6C Hdr_3A6C;
+struct Hdr_3A6C {
+    u8 pad0[0xE];
+    u16 fE;
+};
+
 s32 func_00103A6C(void *arg0) {
     void *sp4;
     s32 sp8;
-    if (M2C_AT(arg0, s32, 0x4) != -1) {
-        sp8 = (s32) M2C_AT(arg0, u16, 0x1CB8);
+    if (((Dict_3A6C *) arg0)->f4 != -1) {
+        sp8 = (s32) ((Dict_3A6C *) arg0)->f1CB8;
     } else {
-        sp4 = M2C_AT(arg0, void *, 0x0);
+        sp4 = ((Dict_3A6C *) arg0)->f0;
         if (sp4 == NULL) {
             sp8 = 0;
         } else {
-            sp8 = (s32) M2C_AT(sp4, u16, 0xE);
+            sp8 = (s32) ((Hdr_3A6C *) sp4)->fE;
         }
     }
     return sp8;
@@ -1124,6 +1475,17 @@ s32 func_001058D4(const u8 *arg0, const u8 *arg1) {
     return r;
 }
 
+typedef struct Slot_597C Slot_597C;
+struct Slot_597C {
+    u8 pad[0x82];
+    u16 f82;
+};
+typedef struct Sub_597C Sub_597C;
+struct Sub_597C {
+    u8 pad[0x3BDC];
+    u16 f3BDC;
+};
+
 u16 func_0010597C(void *arg0) {
     u16 sp4;
     u16 sp6;
@@ -1133,11 +1495,11 @@ u16 func_0010597C(void *arg0) {
     spC = (u8 *) arg0 + 0x3BE0;
     sp6 = 0;
     sp8 = 0;
-    spA = M2C_AT(arg0, u16, 0x3BDC);
+    spA = ((Sub_597C *) arg0)->f3BDC;
     sp4 = 0;
     while (sp4 < spA) {
-        if (sp6 < (u16) M2C_AT(spC, u16, 0x82)) {
-            sp6 = M2C_AT(spC, u16, 0x82);
+        if (sp6 < ((Slot_597C *) spC)->f82) {
+            sp6 = ((Slot_597C *) spC)->f82;
             sp8 = sp4;
         }
         spC += 0x84;
