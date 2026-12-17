@@ -1158,7 +1158,113 @@ s32 func_000E8980(s32 a0, u8 *src, s32 len, u8 *prev, u8 *dst) {
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E8980);
 #endif
 
+#if FW_VERSION == 100
+typedef struct Cb_E8C38 Cb_E8C38;
+struct Cb_E8C38 {
+    void *fnC;
+    void *fn10;
+    void *fn14;
+    void *fn18;
+};
+typedef struct Hdr_E8C38 Hdr_E8C38;
+struct Hdr_E8C38 {
+    u8 b0;
+    u8 b1;
+    u8 b2;
+    u8 b3;
+    u8 pad4[0xA];
+    u16 count;
+    u8 pad10[0x10];
+};
+typedef struct Param_E8C38 Param_E8C38;
+struct Param_E8C38 {
+    s32 mode;
+    s32 size;
+    Hdr_E8C38 *buf;
+    Cb_E8C38 cb;
+};
+typedef struct Dict_E8C38 Dict_E8C38;
+struct Dict_E8C38 {
+    Hdr_E8C38 *buf;
+    s32 fd;
+    u32 pad8;
+    Cb_E8C38 cb;
+    u32 fileSize;
+    u8 tbl[0x1CB8 - 0x20];
+    u16 count;
+};
+
+s32 func_000E8C38(s32 a0, char *d_) {
+    u32 endianTest = 0x01020304;
+    s32 isBigEndian;
+    Hdr_E8C38 hdr;
+    Param_E8C38 *p = (Param_E8C38 *)a0;
+    u32 tblBytes;
+    u8 f0, f1, f3;
+    #define d ((Dict_E8C38 *)d_)
+
+    if (p == 0 || d == 0) {
+        return 0;
+    }
+    func_000EADAC(d, 0, 0x208C);
+    if (p->mode == -1) {
+        if (p->buf == 0 || p->size <= 0) {
+            return 0;
+        }
+        d->fd = -1;
+        d->buf = p->buf;
+        f0 = d->buf->b0;
+        f1 = d->buf->b1;
+        f3 = d->buf->b3;
+    } else {
+        if (p->cb.fnC == 0 || p->cb.fn10 == 0 || p->cb.fn14 == 0 || p->cb.fn18 == 0) {
+            return 0;
+        }
+        if ((d->fd = func_000E969C(p)) == -1) {
+            return 0;
+        }
+        d->cb = p->cb;
+        if (func_000E9918((s32)d, (s32)&hdr) == 0) {
+            goto fail;
+        }
+        f0 = hdr.b0;
+        f1 = hdr.b1;
+        f3 = hdr.b3;
+        d->count = hdr.count;
+        if (d->count >= 0x263) {
+            goto fail;
+        }
+        tblBytes = d->count * 12;
+        if (func_000E974C((s32)d, 0x10, tblBytes, (s32)d->tbl) != tblBytes) {
+            goto fail;
+        }
+        d->fileSize = func_000E981C(d);
+    }
+    isBigEndian = (*(u8 *)&endianTest != 4);
+    if ((f0 & 0x80) > 0) {
+        if (isBigEndian == 1) {
+            goto check_endian;
+        }
+        goto fail;
+    } else if (isBigEndian == 0) {
+check_endian:
+        if (isBigEndian != 0) {
+            goto fail;
+        }
+        if ((f1 & 4) && (f1 & 1) && (f1 & 8)) {
+            return (s32)d;
+        }
+    }
+fail:
+    if (d->fd != -1) {
+        func_000E96FC(d);
+    }
+    return 0;
+    #undef d
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E8C38);
+#endif
 
 typedef struct W69_8F54 W69_8F54; struct W69_8F54 { s32 f0; s32 f4; };
 

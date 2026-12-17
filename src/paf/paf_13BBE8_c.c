@@ -1,7 +1,13 @@
-/* cflags: -O0 -g */
-/* lang: c++ */
+/* cflags: -O0 */
+/* lang: c */
 #include "common.h"
 #include "paf_decls.h"
+#ifndef M2C_AT
+typedef void (*PafFnV1)(s32);
+typedef s32 (*PafFnII)(s32, s32);
+typedef s32 (*PafFnIII)(s32, s32, s32);
+#define M2C_AT(expr, T, N) (((struct { u8 pad[N]; T f; } *)(expr))->f)
+#endif
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
@@ -10,7 +16,7 @@ extern u16 D_001A0F78[];
 extern u8 D_001354EC[];
 extern u8 D_00135524[];
 extern u16 D_001355A8[];
-extern "C" u16 func_00101838(u8 *a, u8 n) {
+u16 func_00101838(u8 *a, u8 n) {
     u16 r = 0xC8;
     u8 c;
     s32 i;
@@ -153,7 +159,7 @@ void func_00103404(s32 arg0) {
     func_00100A98(arg0);
 }
 
-extern "C" s32 func_00103434(s32 a0, u8 *src, s32 len, u8 *prev, u8 *dst) {
+s32 func_00103434(s32 a0, u8 *src, s32 len, u8 *prev, u8 *dst) {
     s32 outLen = len;
     if (a0 > 0) {
         u8 c0 = 0;
@@ -191,7 +197,109 @@ extern "C" s32 func_00103434(s32 a0, u8 *src, s32 len, u8 *prev, u8 *dst) {
     return outLen;
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_001036EC);
+typedef struct Cb36EC Cb36EC;
+struct Cb36EC {
+    void *fnC;
+    void *fn10;
+    void *fn14;
+    void *fn18;
+};
+typedef struct Hdr36EC Hdr36EC;
+struct Hdr36EC {
+    u8 b0;
+    u8 b1;
+    u8 b2;
+    u8 b3;
+    u8 pad4[0xA];
+    u16 count;
+    u8 pad10[0x10];
+};
+typedef struct Param36EC Param36EC;
+struct Param36EC {
+    s32 mode;
+    s32 size;
+    Hdr36EC *buf;
+    Cb36EC cb;
+};
+typedef struct Dict36EC Dict36EC;
+struct Dict36EC {
+    Hdr36EC *buf;
+    s32 fd;
+    u32 pad8;
+    Cb36EC cb;
+    u32 fileSize;
+    u8 tbl[0x1CB8 - 0x20];
+    u16 count;
+};
+
+s32 func_001036EC(s32 a0, void *d_) {
+    u32 endianTest = 0x01020304;
+    s32 isBigEndian;
+    Hdr36EC hdr;
+    Param36EC *p = (Param36EC *)a0;
+    u32 tblBytes;
+    u8 f0, f1, f3;
+    #define d ((Dict36EC *)d_)
+
+    if (p == 0 || d == 0) {
+        return 0;
+    }
+    func_00105860(d, 0, 0x208C);
+    if (p->mode == -1) {
+        if (p->buf == 0 || p->size <= 0) {
+            return 0;
+        }
+        d->fd = -1;
+        d->buf = p->buf;
+        f0 = d->buf->b0;
+        f1 = d->buf->b1;
+        f3 = d->buf->b3;
+    } else {
+        if (p->cb.fnC == 0 || p->cb.fn10 == 0 || p->cb.fn14 == 0 || p->cb.fn18 == 0) {
+            return 0;
+        }
+        if ((d->fd = func_00104150(p)) == -1) {
+            return 0;
+        }
+        d->cb = p->cb;
+        if (func_001043CC((s32)d, (s32)&hdr) == 0) {
+            goto fail;
+        }
+        f0 = hdr.b0;
+        f1 = hdr.b1;
+        f3 = hdr.b3;
+        d->count = hdr.count;
+        if (d->count >= 0x263) {
+            goto fail;
+        }
+        tblBytes = d->count * 12;
+        if (func_00104200((s32)d, 0x10, tblBytes, (s32)d->tbl) != tblBytes) {
+            goto fail;
+        }
+        d->fileSize = func_001042D0(d);
+    }
+    isBigEndian = (*(u8 *)&endianTest != 4);
+    if ((f0 & 0x80) > 0) {
+        if (isBigEndian == 1) {
+            goto check_endian;
+        }
+        goto fail;
+    } else if (isBigEndian == 0) {
+check_endian:
+        if (isBigEndian != 0) {
+            goto fail;
+        }
+        if ((f1 & 4) && (f1 & 1) && (f1 & 8)) {
+            return (s32)d;
+        }
+    }
+fail:
+    if (d->fd != -1) {
+        func_001041B0(d);
+    }
+    return 0;
+    #undef d
+}
 
 void func_00103A08(void *arg0) {
     if (M2C_AT(arg0, s32, 0x4) != -1) {
@@ -384,16 +492,16 @@ s32 func_00104150(void *arg0) {
 
 void func_001041B0(void *arg0) {
     if (M2C_AT(arg0, s32, 0x4) != -1) {
-        M2C_AT(arg0, void (*)(s32), 0x10)(M2C_AT(arg0, s32, 0x4));
+        M2C_AT(arg0, PafFnV1, 0x10)(M2C_AT(arg0, s32, 0x4));
     }
 }
 
 s32 func_00104200(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0 != 0 && M2C_AT(arg0, s32, 4) != -1) {
-        if (M2C_AT(arg0, s32 (*)(s32, s32, s32), 0x14)(M2C_AT(arg0, s32, 4), arg1, 0) != arg1) {
+        if (M2C_AT(arg0, PafFnIII, 0x14)(M2C_AT(arg0, s32, 4), arg1, 0) != arg1) {
             goto fail;
         }
-        arg2 = M2C_AT(arg0, s32 (*)(s32, s32, s32), 0x18)(M2C_AT(arg0, s32, 4), arg3, arg2);
+        arg2 = M2C_AT(arg0, PafFnIII, 0x18)(M2C_AT(arg0, s32, 4), arg3, arg2);
         if (arg2 == 0) {
             goto fail;
         }
@@ -530,11 +638,13 @@ fail:
     return 0;
 }
 
+typedef struct Hdr47F8 Hdr47F8;
 struct Hdr47F8 {
     u16 unk0;
     u16 count;
     u8 pad4[0xC];
 };
+typedef struct Cache47F8 Cache47F8;
 struct Cache47F8 {
     u32 base;
     u32 avail;
@@ -543,7 +653,7 @@ struct Cache47F8 {
     u32 data[0x50];
 };
 
-extern "C" void *func_001047F8(void *arg0, u32 arg1, u32 arg2) {
+void *func_001047F8(void *arg0, u32 arg1, u32 arg2) {
     Hdr47F8 hdr;
     u32 avail;
     u32 addr;
@@ -583,10 +693,12 @@ extern "C" void *func_001047F8(void *arg0, u32 arg1, u32 arg2) {
     return &c->data[arg2 - c->lo];
 }
 
+typedef struct Entry49F0 Entry49F0;
 struct Entry49F0 {
     u32 a;
     u32 b;
 };
+typedef struct Cache49F0 Cache49F0;
 struct Cache49F0 {
     u32 base;
     u32 avail;
@@ -595,7 +707,7 @@ struct Cache49F0 {
     Entry49F0 data[0x28];
 };
 
-extern "C" void *func_001049F0(void *arg0, u32 arg1, u32 arg2) {
+void *func_001049F0(void *arg0, u32 arg1, u32 arg2) {
     u32 *hdr;
     u32 avail;
     u32 addr;
@@ -669,6 +781,7 @@ s32 func_00104BEC(void *arg0, u32 arg1, u32 arg2) {
     return c->data[arg2 - c->lo];
 }
 
+typedef struct PafO0WordCache PafO0WordCache;
 struct PafO0WordCache {
     u32 base;
     u32 unk4;
@@ -947,7 +1060,7 @@ s32 func_00105DE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 typedef struct W86W W86W; struct W86W { u8 p[7]; u8 n; u8 d[0x34]; u8 *f; };
 typedef struct W86A W86A; struct W86A { W86W ec[2]; u8 pad; u8 n; };
 
-extern "C" s32 func_00105E60(W86A *a, u8 *b, u32 c) {
+s32 func_00105E60(W86A *a, u8 *b, u32 c) {
     W86W *p;
     u8 *q;
     u32 i;
@@ -992,7 +1105,7 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00106024);
 typedef struct W74G W74G; struct W74G { u8 h[4]; u8 p[3]; u8 d[0x35]; u8 *f; };
 typedef struct W74H W74H; struct W74H { W74G e[2]; u8 pad; u8 n; };
 
-extern "C" s32 func_001066C4(W74H *a, u8 *buf) {
+s32 func_001066C4(W74H *a, u8 *buf) {
     u32 i;
     u32 j;
     s32 pos = 0;
@@ -1022,6 +1135,7 @@ extern "C" s32 func_001066C4(W74H *a, u8 *buf) {
     return pos;
 }
 
+typedef struct W6878 W6878;
 struct W6878 {
     u8 b0;
     u8 p[3];
@@ -1031,7 +1145,7 @@ struct W6878 {
     u8 f[4];
 };
 
-extern "C" s32 func_00106878(W6878 **arr, u32 count, u8 *buf) {
+s32 func_00106878(W6878 **arr, u32 count, u8 *buf) {
     u32 i;
     u32 j;
     s32 pos;
