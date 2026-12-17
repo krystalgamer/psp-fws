@@ -108,7 +108,89 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0002711C", D_0005D9B0);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0002711C", D_0005D9B4);
 
+#if FW_VERSION == 100
+extern "C" {
+extern const char D_0005D9C8[];
+extern const char D_0005DB94[];
+extern char D_0005D9EC[];
+extern char D_0005D9E0[];
+extern char D_0005D9F8[];
+extern char D_0005DA04[];
+extern char D_0005DA20[];
+void func_00027134(s32);
+s32 func_00029C38(s32, s32, s32);
+s32 func_00027BB4(void *, s32 *);
+s32 func_00026B20(s32, void *, void *);
+s32 func_0002488C(s32, const char *);
+void func_00029C78(void);
+void func_00024D58(const char *, s32, const char *, const char *);
+s32 func_0002F210(void);
+s32 func_0002E5D8(void);
+void func_0002F47C(u8, s32);
+}
+struct Msg27924 {
+    u8 pad0[0x38];
+    s32 unk38;
+    s32 unk3C;
+    s32 unk40;
+};
+struct State27924 {
+    u8 pad0[0x12C];
+    u8 unk12C;
+    u8 pad12D[0x2F];
+    u16 unk15C;
+    u8 unk15E;
+};
+extern "C" s32 func_00027924(Msg27924 *arg0) {
+    s32 err;
+    s32 cmd;
+    void *msg;
+    s32 ret;
+    func_00027134(0x961C);
+    D_00062BF4.flags.h = 0;
+    ((State27924 *) &D_00062BF4)->unk15E = 0;
+    err = func_00029C38(arg0->unk38, arg0->unk3C, arg0->unk40);
+    if (err == 0) {
+        ret = func_00027BB4(arg0, &err);
+        if (ret == 0) {
+            func_00029ED4((s32) &D_00062BF4);
+            if (func_0002F210() == 0) {
+                func_0002F47C(((State27924 *) &D_00062BF4)->unk12C, 3);
+            }
+            s32 r = func_0002E5D8();
+            if (r != 0) {
+                err = (r == 0x8300) ? 0x9624 : 0x8300;
+                func_00024D58(D_0005D9C8, 0x15C, "ms_au_play_main", D_0005DA04);
+                ret = 3;
+            }
+        }
+        if (((s32 (*)(u8, s32)) func_0002F3AC)(((State27924 *) &D_00062BF4)->unk12C, 0) < 0) {
+            func_00024D58(D_0005D9C8, 0x161, "ms_au_play_main", D_0005D9F8);
+        }
+        func_00026A6C((s32) arg0, err);
+        if (ret == 0) {
+            do {
+                if (func_00026B20(0x202, &cmd, &msg) == 0) {
+                    ret = func_0002488C((s32) msg, D_0005DB94);
+                    if (func_0002A6A8((s32) msg, (M2C_UNK *) D_0005D9C8, 0x174) != 0) {
+                        func_00024D58(D_0005D9C8, 0x175, "ms_au_play_main", D_0005D9E0);
+                    }
+                } else {
+                    func_00024D58(D_0005D9C8, 0x17B, "ms_au_play_main", D_0005D9EC);
+                }
+            } while (ret == 0);
+        }
+        func_00029C78();
+    } else {
+        func_00026A6C((s32) arg0, err);
+        ret = 3;
+        func_00024D58(D_0005D9C8, 0x187, "ms_au_play_main", D_0005DA20);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0002711C", func_00027924);
+#endif
 
 s32 func_00027B58(s32 arg0) {
     func_0002E638();
