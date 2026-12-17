@@ -613,10 +613,23 @@ typedef struct SceHttpsUnkGroup {
     char *buf0C;            /* 0x0C domain */
 } SceHttpsUnkGroup;
 
-/* WWW-Authenticate parse result (func_0000786C/func_00007918); only the head is known */
+/* WWW-Authenticate parse result (func_0000786C/func_00007918/func_000083B0, 0x3C bytes) */
 typedef struct {
-    s32 type;
+    s32 type;               /* 0x00 0=Basic, 1=Digest */
     s32 proxy;              /* 0x04 1 = from Proxy-WWW-Authenticate */
+    const char *realm;      /* 0x08 */
+    SceSize realmLen;       /* 0x0C */
+    const char *qop;        /* 0x10 */
+    SceSize qopLen;         /* 0x14 */
+    const char *nonce;      /* 0x18 */
+    SceSize nonceLen;       /* 0x1C */
+    const char *opaque;     /* 0x20 */
+    SceSize opaqueLen;      /* 0x24 */
+    const char *algorithm;  /* 0x28 */
+    SceSize algorithmLen;   /* 0x2C */
+    const char *domain;     /* 0x30 */
+    SceSize domainLen;      /* 0x34 */
+    s32 stale;              /* 0x38 */
 } SceHttpAuth100;
 
 struct Unk_func_00005CD0_var_a0 {
@@ -841,6 +854,7 @@ void func_000073F4(SceHttpMd5Entry *entry, const char *value);
 int func_0000761C(_SceHttpReqHeaderList **header_list, const SceUChar8 *name);
 int func_0000786C(SceHttpAuth100 *auth, unsigned char *header, SceSize size);
 int func_00007918(SceHttpAuth100 *auth, unsigned char *value, SceSize len);
+int func_0000BF6C(const char *s1, const char *s2, int n);
 s32 func_00007C58(void);
 void func_00008360(void *arg0);
 s32 func_00008510(void);
@@ -948,7 +962,7 @@ void func_000154EC(void);
 void func_00015508(void);
 void func_00015524(void);
 void func_00015540(void);
-void func_00015A10(s32 arg0);
+s32 func_00015A10(const char *s);
 void func_00015A40(void);
 int lh_toupper(int c) __asm__("func_0000BAD4");
 s32 module_start(void);
