@@ -1,3 +1,4 @@
+/* compiler[100]: 1.5.1 */
 /* cflags: -O0 -gstabs */
 #include "common.h"
 #include "pafmini_decls.h"
@@ -1209,7 +1210,32 @@ s16 func_000B70DC(void) {
     return i;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B718C);
+u8 func_000B718C(void) {
+    u8 b0;
+    u8 b1;
+    s16 s2;
+
+    b1 = 0;
+    b0 = D_00135DF0[0];
+    s2 = 1;
+    switch (b0 & 3) {
+        case 0:
+            break;
+        case 1:
+        case 2:
+        case 3:
+            s2++;
+            break;
+    }
+    if (b0 & 8) {
+        if ((b0 & 7) == 4) {
+            b1 = D_00134810->f34;
+        } else {
+            b1 = D_00135DF0[s2];
+        }
+    }
+    return b1;
+}
 
 extern s32 (*Q_7250_AD)(s32, s32) __asm__("D_0013ADAC");
 extern s32 D_00134800;
@@ -1919,11 +1945,79 @@ void func_000B9F3C(s16 arg0) {
     func_000B9DB0();
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B9FFC);
+extern u8 D_00136BC1;
+struct S_DAF0 { s16 a[4]; };
+extern const struct S_DAF0 D_000DB8A0;
+s16 func_000BA1A4(s16);
+s32 func_000C4494(s16);
+void func_000CF540(s16, u8 *, s16, s16);
+
+s32 func_000B9FFC(s16 arg0) {
+    s16 s2;
+    s16 s4;
+
+    s2 = func_000BA1A4(arg0);
+    if (s2 == -1) {
+        return 1;
+    }
+    D_00136CDA = D_00136BC1;
+    D_00138012 = -0x7A00;
+    if (func_000C4080(0, s2) == 1) {
+        func_000C4494(s2);
+    }
+    if (arg0 == 7 || arg0 == 5) {
+        struct S_DAF0 arr;
+        s16 i;
+        s4 = (arg0 == 5);
+        arr = D_000DB8A0;
+        for (i = 0; arr.a[i] != -1; i++) {
+            func_000CF540(arr.a[i], &D_00137FD4, (s16)D_00138018, s4);
+            if (func_000C4080(0, s2) == 1) {
+                func_000C4494(s2);
+            }
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000BA1A4);
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000BA504);
+struct S_D4FB8 { u8 _0[0xA]; u16 fA; };
+extern u8 D_00137BF0[];
+extern s16 D_00137F8E;
+extern u8 D_000DB99C[];
+
+s32 func_000BA504(s16 arg0, s16 arg1) {
+    s16 f4;
+    s16 f6;
+    u8 f8;
+    s16 fA;
+
+    f4 = arg0;
+    while (f4 < arg1 + 1 && !(((struct S_D4FB8 *)(f4 * 2 + (s32)(u8 *)D_00137C4C))->fA & 0x80)) {
+        f8 = D_00137BF0[f4];
+        if ((f8 >= 'A' && f8 <= 'Z') || (f8 >= 'a' && f8 <= 'z')) {
+        } else {
+            if (D_00137F8E >= f4 || f8 >= 0xA6) {
+                break;
+            }
+            fA = 0x11;
+            for (f6 = 0; f6 < fA; f6++) {
+                if (f8 == D_000DB99C[f6]) {
+                    break;
+                }
+            }
+            if (f6 < fA) {
+                break;
+            }
+            if (f8 == ',' || f8 == '.' || f8 == 0xA1 || f8 == 0xA4) {
+                break;
+            }
+        }
+        f4++;
+    }
+    return f4 >= arg1 + 1;
+}
 
 extern s16 D_00137F8E;
 extern s16 func_000BA6DC(s16 a);
@@ -2691,7 +2785,39 @@ void func_000BFD34(s16 arg0, s16 arg1, s16 arg2) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000BFDA0);
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C00DC);
+struct S_DAB90 { u8 _0[3]; u8 f03; u8 f04; u8 f05; u8 f06; u8 _7[0x1D]; };
+extern u8 D_001358F4[];
+extern s16 D_001358E6;
+extern s16 D_00138016;
+
+s32 func_000C00DC(s16 arg0, s16 arg1, s16 arg2) {
+    s16 f6;
+    s16 f8;
+    struct S_DAB90 *fC;
+
+    for (f8 = 0; f8 < (*(s16 *)D_00135950); f8++) {
+        D_001358E6 = D_001358F4[f8];
+        fC = (struct S_DAB90 *)(D_001358E6 * 0x24 + (s32)(u8 *)D_00134B64);
+        f6 = fC->f05 + fC->f04;
+        if (arg0 == 0 && D_00137BEE != 2) {
+            if (fC->f06 != arg2 || f6 != arg1) {
+                continue;
+            }
+        }
+        if ((fC->f03 & 0xF0) && fC->f04 != 0 && (*(s16 *)D_00135950) >= 2) {
+            continue;
+        }
+        if (D_00138016 == fC->f06 - f6) {
+            if (func_000BF99C(0, (struct Q9C_S *)((u8 *)D_00134B64 + D_001358E6 * 0x24), 0) != 0 && func_000BAF0C() > 0) {
+                if (D_00137BEE != 2) {
+                    func_000BFBFC();
+                }
+                return 1;
+            }
+        }
+    }
+    return -1;
+}
 
 struct S02C8 { u8 _0[0x14]; u8 b14; u8 _15[15]; };
 extern s32 func_000C02C8_v100(s16 a) __asm__("func_000C02C8");
@@ -3098,7 +3224,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C4080);
 extern u8 Q_4494_CDE[] __asm__("D_00136CDE");
 struct S4494 { u8 b0; u8 b1; u16 h2; u16 h4; u8 b6; u8 b7; u8 b8; u8 b9; u16 hA; };
 
-s32 func_000C4494(u16 a) {
+s32 func_000C4494(s16 a) {
     struct S4494 *p;
     s32 ret;
     if (D_00136CDC >= 150 || (*(s16*)&D_00138018) + D_00137BDE >= 600) {
