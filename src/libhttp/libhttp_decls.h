@@ -525,7 +525,7 @@ typedef struct SceHttpReq {
     s32 ssl_error;          /* 1.50: 0x2C (sceHttpsGetSslError) */
     s32 ssl_detail;         /* 1.50: 0x30; status moves to 0x34 */
 #endif
-    s32 status;             /* 0x2C */
+    _SceHttpRequestStatus status; /* 0x2C */
     u8 unk30[0x34 - 0x30];
     u32 res_header_size;    /* 0x34 */
     u8 unk38[0x44 - 0x38];
@@ -834,7 +834,7 @@ void func_00006380(SceHttpConn *con);
 void func_00006388(void *ptr);
 void func_0000646C(void *arg0, void *arg1, u32 arg2, s32 arg3);
 s32 func_0000649C(SceSize pool_size);
-void func_000064A8(void *arg0, void *arg1, u32 arg2, s32 arg3);
+s32 func_000064A8(void *arg0, void *arg1, u32 arg2, s32 arg3);
 void func_00006558(void);
 int func_00006658(SceHttpReq *req);
 void func_000073F4(SceHttpMd5Entry *entry, const char *value);

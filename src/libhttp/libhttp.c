@@ -3208,7 +3208,106 @@ INCLUDE_ASM("nonmatchings/libhttp", func_000063E0);
 INCLUDE_ASM("nonmatchings/libhttp", func_000062E8);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+int func_000060F8(SceHttpReq *req, void *buf, SceSize len, int flags) {
+    SceSize total = 0;
+    int ret = 0;
+    int done = 0;
+    SceHttpConn *con;
+    struct _SceHttpRecvBuf *rb;
+
+    if (req == NULL) {
+        ret = 0x804311FE;
+        goto out;
+    }
+    if (req->status == 5) {
+        goto out;
+    }
+    if (req->status == 6) {
+        ret = 0x80431063;
+        goto out;
+    }
+    if (req->redirect_con != NULL) {
+        con = req->redirect_con;
+    } else if (req->connection != NULL) {
+        con = req->connection;
+    } else {
+        ret = 0x804311FE;
+        goto out;
+    }
+    rb = &con->recv_buf;
+    while (total != len) {
+        SceSize avail;
+        SceSize want;
+        SceSize n;
+        void *src;
+
+        if (done == 1) {
+            ret = total;
+            goto out;
+        }
+        if (req->status == 5) {
+            ret = total;
+            goto out;
+        }
+        if (rb->data_tail == rb->current) {
+            s32 r;
+            if (con->status != 3) {
+                ret = 0x80431070;
+                goto out;
+            }
+            r = func_000064A8(con, rb->byte_array, rb->size, flags);
+            if (r == (s32)0x80431075) {
+                func_00006380(con);
+                req->status = 5;
+                goto out;
+            }
+            if (r < 0) {
+                s32 err = sceNetInetGetErrno();
+                req->network_errno = err;
+                con->network_errno = err;
+                ret = (req->network_errno == 11) ? 0x80431068 : 0x80431063;
+                func_00006380(con);
+                req->status = 6;
+                goto out;
+            }
+            if (r == 0) {
+                rb->exhaust = 1;
+                func_00006380(con);
+                if (req->status == 2 || req->status == 3) {
+                    req->status = 5;
+                }
+            } else {
+                rb->current = 0;
+                rb->data_tail = r;
+                if ((SceSize)r != rb->size) {
+                    done = 1;
+                }
+            }
+        }
+        avail = rb->data_tail - rb->current;
+        want = len - total;
+        if (avail < want) {
+            total += avail;
+            n = avail;
+        } else {
+            total = len;
+            n = want;
+        }
+        src = (u8 *)rb->byte_array + rb->current;
+        memcpy(buf, src, n);
+        if (req->tmpl.cache == 1 && req->cache_entry != NULL) {
+            memcpy((u8 *)req->cache_entry->buf1C + req->cache_entry->unk14, src, n);
+            req->cache_entry->unk14 += n;
+        }
+        buf = (u8 *)buf + n;
+        rb->current += n;
+    }
+    return total;
+out:
+    return ret;
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/libhttp", func_000060F8);
 #endif
 
@@ -3282,11 +3381,11 @@ void func_0000646C(void *arg0, void *arg1, u32 arg2, s32 arg3) {
     }
 }
 
-void func_000064A8(void *arg0, void *arg1, u32 arg2, s32 arg3) {
+s32 func_000064A8(void *arg0, void *arg1, u32 arg2, s32 arg3) {
     if (M2C_FIELD(arg0, s32 *, 4) != 1) {
-        sceNetInetRecv(M2C_FIELD(arg0, s32 *, 0x24), arg1, arg2, arg3);
+        return sceNetInetRecv(M2C_FIELD(arg0, s32 *, 0x24), arg1, arg2, arg3);
     } else {
-        func_0000B484((s32) arg0, (s32) arg1, (s32) arg2);
+        return func_0000B484((s32) arg0, (s32) arg1, (s32) arg2);
     }
 }
 #endif
