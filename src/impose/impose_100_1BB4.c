@@ -88,7 +88,107 @@ void func_00001EC0(u32 flags, s32 reset)
 
 INCLUDE_ASM("nonmatchings/impose_100_1BB4", func_00002008);
 
-INCLUDE_ASM("nonmatchings/impose_100_1BB4", func_000024F8);
+s32 func_000024F8(void) {
+    u32 bits;
+    void *fb;
+
+    while (1) {
+        sceKernelWaitEventFlag(G_IMPOSE->evfId, 0x800000FF, 0x21, &bits, NULL);
+        if (bits & 2) {
+            if (G_IMPOSE->unkC8 != 0) {
+                func_00000298(0xFF);
+                sceDisplay_driver_63E22A26(0, NULL, G_IMPOSE->unkCC, G_IMPOSE->unkD0, 1);
+                sceCtrlSetButtonIntercept(0x10000, 0);
+                sceCtrlSetButtonIntercept(0xFFFF, 0);
+                sceCtrlSetButtonIntercept(G_IMPOSE->unkE4, 1);
+                sceCtrlSetButtonIntercept(G_IMPOSE->unkE8, 2);
+                G_IMPOSE->unkC8 = 0;
+            }
+        }
+        if (bits & 1) {
+            s32 i;
+            G_IMPOSE->unkE4 = 0;
+            G_IMPOSE->unkE8 = 0;
+            for (i = 0; i < 32; i++) {
+                u32 mask = 1 << i;
+                s32 ret = sceCtrlGetButtonIntercept(mask);
+                if (ret == 1) {
+                    G_IMPOSE->unkE4 |= mask;
+                } else if (ret == 2) {
+                    G_IMPOSE->unkE8 |= mask;
+                }
+            }
+            sceCtrlSetButtonIntercept(0xFFFF, 1);
+            sceCtrlSetButtonIntercept(0x10000, 2);
+            sceDisplayGetFrameBuf(&fb, &G_IMPOSE->unkCC, &G_IMPOSE->unkD0, 0);
+            sceDisplay_driver_63E22A26(0, G_IMPOSE->vram, 0x200, 1, 1);
+            G_IMPOSE->unkC8 = 1;
+        }
+        if (bits & 0x20) {
+            if (G_IMPOSE->unk58 & 4) {
+                s32 eff = (G_IMPOSE->unk40 == 1) ? G_IMPOSE->unk2C : 0;
+                s32 vol = sceVaudioSetEffectType(eff, G_IMPOSE->unk1C);
+                if (G_IMPOSE->unk20 == 0) {
+                    sceCodecSetOutputVolume(vol);
+                } else {
+                    sceCodecSetOutputVolume(0);
+                }
+                G_IMPOSE->unk70 |= 4;
+            }
+            sceCodecOutputEnable(G_IMPOSE->unk40, G_IMPOSE->unk40 == 0);
+        }
+        if (bits & 0x44) {
+            SceImposeState *st = G_IMPOSE;
+            s32 vol;
+            if (st->unk58 & 4) {
+                s32 eff = (st->unk40 == 1) ? st->unk2C : 0;
+                vol = sceVaudioSetEffectType(eff, G_IMPOSE->unk1C);
+            } else {
+                vol = st->unk1C;
+            }
+            if (G_IMPOSE->unk20 == 0) {
+                sceCodecSetOutputVolume(vol);
+            } else {
+                sceCodecSetOutputVolume(0);
+            }
+            if (bits & 4) {
+                G_IMPOSE->unk6C &= ~6;
+                G_IMPOSE->unk70 |= 1;
+            }
+            if (bits & 0x40) {
+                G_IMPOSE->unk6C &= ~1;
+                G_IMPOSE->unk70 |= 4;
+            }
+        }
+        if (bits & 8) {
+            func_000004C4();
+            G_IMPOSE->unk8C = 0;
+        }
+        if (bits & 0x80) {
+            if (G_IMPOSE->fplMem == NULL) {
+                return 0;
+            }
+            if (sceKernelFreeFpl(G_IMPOSE->fplId, G_IMPOSE->fplMem) < 0) {
+                return 0x8001000C;
+            }
+            if (sceKernelDeleteFpl(G_IMPOSE->fplId) < 0) {
+                return 0x8001000C;
+            }
+            G_IMPOSE->fplId = 0;
+            G_IMPOSE->fplMem = NULL;
+            G_IMPOSE->vram = NULL;
+        }
+        if (bits & 0x10) {
+            sceCodecSetOutputVolume(0);
+            if (sceKernelInvokeExitCallback() >= 0) {
+                G_IMPOSE->unk58 |= 0x80000000;
+            }
+        }
+        if (bits & 0x80000000) {
+            sceKernelExitThread(0);
+        }
+    }
+}
 
 void func_00003A90(s32 x, s32 y, s32 width, s32 height, u64 *src)
 {
