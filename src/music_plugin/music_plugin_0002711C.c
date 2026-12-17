@@ -22,7 +22,110 @@ void func_0002714C(s32 arg0, s32 arg1) {
     func_0002439C(arg0, 0x52, arg1);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002711C", func_0002716C);
+struct Tbl2716C {
+    s16 frameSize;
+    s16 unk2;
+};
+
+extern "C" {
+extern u8 D_0005D9A0[];
+s32 func_00024710(void);
+}
+
+extern "C" s32 func_0002716C(s32 hdr_, s32 outCodec_, s32 outBytes_) {
+    const u8 *hdr = (const u8 *) hdr_;
+    s32 *outCodec = (s32 *) outCodec_;
+    u8 *outBytes = (u8 *) outBytes_;
+    s32 isAtrac = func_00024710();
+    s32 ret = 0x9625;
+    s32 b = hdr[0x34C];
+    if (b == 2) {
+        u32 n = ((u32) hdr[0x16] << 8) | hdr[0x17];
+        const u8 *p = hdr + n * 24 + 0x370;
+        s32 found = 0;
+        while (*p == 0x69) {
+            u32 sz = ((u32) p[4] << 8) | p[5];
+            if (p[2] == 0x52) {
+                found = 1;
+                break;
+            }
+            if (sz > 0x4000) {
+                break;
+            }
+            p += sz;
+        }
+        if (found != 0) {
+            found = 0;
+            u32 w;
+            if (p[0xC] != 0) {
+                if (p[0xC] == 1) {
+                    w = ((u32) p[0xE] << 8) | p[0xF];
+                    u32 raw = w;
+                    w &= 0x1C00;
+                    w >>= 10;
+                    if (w == 1 || w == 2) {
+                        w = raw & 0x3FF;
+                        ret = 0;
+                        if (w == 0x17) {
+                            *outCodec = 8;
+                        } else if (w == 0x22) {
+                            *outCodec = 9;
+                        } else if (w == 0x2E) {
+                            *outCodec = 10;
+                        } else if (w == 0x8B) {
+                            *outCodec = 11;
+                        } else if (w == 0xB9) {
+                            *outCodec = 12;
+                        } else if (w == 0xFF) {
+                            *outCodec = 13;
+                        } else {
+                            ret = 0x9625;
+                        }
+                        if (ret == 0) {
+                            outBytes[0] = p[0xE];
+                            outBytes[1] = p[0xF];
+                            outBytes[2] = 0;
+                            outBytes[3] = 0;
+                        }
+                    }
+                }
+            } else {
+                w = ((u32) p[0xE] << 8) | p[0xF];
+                w &= 0x3FF;
+                for (s32 i = 0; i < 8; i++) {
+                    if (((Tbl2716C *) D_0005D968)[i].frameSize == (s32) w) {
+                        *outCodec = i;
+                        found = 1;
+                        break;
+                    }
+                }
+                if (found != 0) {
+                    if (isAtrac != 0) {
+                        goto check_codec;
+                    }
+                }
+            }
+        }
+    } else if (isAtrac == 0) {
+        s32 idx = (b & 0x70) >> 4;
+        *outCodec = idx;
+        if ((b & 0x80) != 0) {
+            if (D_0005D9A0[idx] != 0) {
+                goto check_codec;
+            }
+        } else {
+            if (D_0005D9A0[idx] == 0) {
+                goto check_codec;
+            }
+        }
+    }
+    return ret;
+check_codec:
+    if (*outCodec == 2 || *outCodec == 4 || *outCodec == 5) {
+        ret = 0;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002711C", func_000273D4);
 
