@@ -216,11 +216,6 @@ public:
     void BlinkEnd(float);
     void SetLabelAlpha(float alpha, float time, float delay);
 };
-class PhText : public PhWidget {
-public:
-    float GetVisibleLines() const;
-    int GetLineCount() const;
-};
 }
 extern "C++" {
 namespace vsh {

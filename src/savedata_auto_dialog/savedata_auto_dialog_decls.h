@@ -148,11 +148,6 @@ public:
     void SetOtherItemAlpha(float, float, float);
     void SetLabelAlpha(float alpha, float time, float delay);
 };
-class PhText : public PhWidget {
-public:
-    float GetVisibleLines() const;
-    int GetLineCount() const;
-};
 }
 #endif
 

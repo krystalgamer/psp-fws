@@ -651,10 +651,6 @@ public:
     static const char *WidgetType();
     int SetValue(float v);
 };
-class PhText : public PhWidget {
-public:
-    static const char *WidgetType();
-};
 }
 }
 extern paf::PhProgress *D_00006CE0;

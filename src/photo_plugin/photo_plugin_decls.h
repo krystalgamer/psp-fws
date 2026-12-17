@@ -62,11 +62,6 @@ class PhButton : public PhWidget {
 public:
     static const char *WidgetType();
 };
-class PhText : public PhWidget {
-public:
-    static const char *WidgetType();
-    float GetTextWidth() const;
-};
 class PhInfoList : public PhWidget {
 public:
     static const char *WidgetType();

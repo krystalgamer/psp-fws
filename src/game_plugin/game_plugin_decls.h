@@ -571,10 +571,6 @@ public:
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
-class PhText : public PhWidget {
-public:
-    static const char *WidgetType();
-};
 class PhMenuList : public PhWidget {
 public:
     static const char *WidgetType();

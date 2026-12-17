@@ -1393,11 +1393,6 @@ struct Unk_D_0003089C {
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
-class PhText : public PhWidget {
-public:
-    static const char *WidgetType();
-    void ReleaseSurface();
-};
 class PhAppearXmItem {
 public:
     static void SetDefaultLabelColor(const vec4 &c);

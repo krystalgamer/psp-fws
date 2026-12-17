@@ -237,25 +237,6 @@ namespace vsh {
 }
 }
 namespace paf {
-class PhText : public PhWidget {
-public:
-    int ShowCaret(bool);
-    int SetFontStyle(paf::PhFontStyle const&);
-    int CharRight(unsigned int);
-    int CharLeft(unsigned int);
-    int LineUp(unsigned int);
-    int LineDown(unsigned int);
-    void EnsureVisible();
-    int EraseText(unsigned int, unsigned int);
-    int GetCurrentPos() const;
-    int GetTextLength() const;
-    float GetVisibleLines() const;
-    int GetLineCount() const;
-    int SetCurrentPos(unsigned int);
-    int RemoveAttr(paf::PhTextAttrType, unsigned int, unsigned int);
-    int AddAttr(paf::PhTextAttrType, unsigned int, unsigned int);
-    int RemoveAllAttrs();
-};
 }
 enum Locale {};
 extern "C++" {

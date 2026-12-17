@@ -1942,8 +1942,8 @@ s32 func_00069D44(void) {
     return D_000E1284;
 }
 
-s32 paf::PhText::WidgetType() {
-    return D_000E1284;
+const char *paf::PhText::WidgetType() {
+    return (const char *) D_000E1284;
 }
 
 #if FW_VERSION != 100
