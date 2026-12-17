@@ -1320,7 +1320,62 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00009B3C);
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00009BF0);
 
+#if FW_VERSION == 100
+s32 func_00009DC0(void) {
+    PfDirCursor *cur = D_00027800;
+    u32 mask;
+    u32 sector;
+    u32 idx;
+    u32 count;
+
+    if (cur->unk4C & 2) {
+        cur->unk4C &= 0xFFFD;
+        sector = cur->sector;
+        if (!(cur->unk4C & 0x10)) {
+            cur->dirtyMask = 1;
+        }
+        cur->unk4C &= ~0x10U;
+        mask = cur->dirtyMask;
+        idx = 0;
+        while (1) {
+            u32 buf;
+            u32 s;
+            if (mask == 0) {
+                break;
+            }
+            count = 0;
+            while (1) {
+                if (mask & 1) {
+                    count++;
+                } else {
+                    if (count != 0) {
+                        break;
+                    }
+                    sector++;
+                    idx++;
+                }
+                mask >>= 1;
+            }
+            buf = D_00027DD4 + idx * D_0002790C.bytesPerSector;
+            s = sector;
+            idx += count;
+            sector += count;
+            if (func_0000A744(buf, s, count) == -1) {
+                D_00027800->sector = 0;
+                D_00027800->dirtyMask = 0;
+                if (D_00027800 == &D_00027934) {
+                    func_0000793C(&D_0001BCE8, 0, 0x214);
+                }
+                return -1;
+            }
+        }
+        D_00027800->dirtyMask = 0;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00009DC0);
+#endif
 #endif
 
 #if FW_VERSION < 282
