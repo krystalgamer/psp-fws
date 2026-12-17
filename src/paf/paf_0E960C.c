@@ -39,8 +39,8 @@ s32 func_000E9660(void) {
 }
 #endif
 
-s32 paf::PhMenuList::WidgetType() {
-    return D_001A47D8;
+const char *paf::PhMenuList::WidgetType() {
+    return (const char *) D_001A47D8;
 }
 
 INCLUDE_RODATA("nonmatchings/paf_0E960C", D_0019A6AC);

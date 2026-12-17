@@ -489,17 +489,6 @@ struct NcpPluginIface {
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
-class PhList : public PhWidget {
-public:
-    int PushBackItem(int n);
-};
-class PhMenuList : public PhList {
-public:
-    static const char *WidgetType();
-
-    u8 unk4[0x6D0 - sizeof(PhList)];
-    s32 unk6D0; /* 0x6D0 (1.00) */
-};
 /* checked downcast of a widget (NULL if it is not a T) */
 template <class T> inline T *WidgetCast(PhWidget *w) {
     if (w != 0 && w->vIsInherit(T::WidgetType())) {

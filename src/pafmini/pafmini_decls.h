@@ -3636,25 +3636,6 @@ public:
     void SetColumnOffset(float);
 };
 }
-namespace paf {
-class PhList {
-public:
-    void Redraw();
-    int SetItemNum(int);
-    int GetShowState(int);
-#if FW_VERSION == 100
-    int PushBackItem(int);
-    int SetShowState(int, int);
-#endif
-};
-}
-namespace paf {
-class PhMenuList {
-public:
-    s32 WidgetType();
-    s32 SetItemNum(int);
-};
-}
 extern "C++" {
 namespace paf {
 void SetFormatStringCallback(wchar_t const *(*)(wchar_t));

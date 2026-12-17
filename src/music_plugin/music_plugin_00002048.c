@@ -779,17 +779,6 @@ void func_00007254(void *arg0) {
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000072C0);
 
 #if FW_VERSION == 100
-namespace paf {
-class PhList : public PhWidget {
-public:
-    s32 GetShowState(s32);
-};
-class PhMenuList : public PhList {
-public:
-    static const char *WidgetType();
-};
-}
-
 extern "C" {
 extern char D_0005BD54[];
 void sceVshCommonGui_ADB52779(s32);

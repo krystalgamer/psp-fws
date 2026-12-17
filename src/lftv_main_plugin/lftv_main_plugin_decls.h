@@ -42,15 +42,6 @@ class vec4;
 #endif
 
 #ifdef __cplusplus
-namespace paf {
-class PhMenuList {
-public:
-    virtual ~PhMenuList();
-};
-}
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_0003FFD0 is data (vptr = label - 8 + 8) */
 class Class_0003FFD0 {
 public:

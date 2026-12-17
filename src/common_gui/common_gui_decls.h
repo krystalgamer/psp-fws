@@ -82,10 +82,6 @@ template <> SurfaceRCPtr<Surface>::SurfaceRCPtr(Surface *p);
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
-class PhMenuList : public PhWidget {
-public:
-    static const char *WidgetType();
-};
 class PhModel : public PhWidget {
 public:
     PhModel(PhWidget *parent, PhAppear *appear);
@@ -143,11 +139,6 @@ public:
 
 #ifdef __cplusplus
 namespace paf {
-class PhList : public PhWidget {
-public:
-    int Redraw();
-    int SetItemNum(int n);
-};
 class Framework {
 public:
     static Framework *Instance();

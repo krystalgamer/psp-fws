@@ -173,8 +173,8 @@ s32 func_00061AEC(void) {
     return D_000E1240;
 }
 
-s32 paf::PhMenuList::WidgetType() {
-    return D_000E1240;
+const char *paf::PhMenuList::WidgetType() {
+    return (const char *) D_000E1240;
 }
 
 INCLUDE_RODATA("nonmatchings/pafmini_0006152C", D_000D8884);

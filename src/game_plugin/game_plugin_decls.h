@@ -571,15 +571,6 @@ public:
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
-class PhMenuList : public PhWidget {
-public:
-    static const char *WidgetType();
-
-#if FW_VERSION != 100
-    u8 unk004[0x1D0 - sizeof(paf::PhWidget)];
-    paf::PhWidget *unk1D0;  /* +0x1D0 */
-#endif
-};
 /* checked downcast of a widget (NULL if it is not a T) */
 template <class T> inline T *WidgetCast(PhWidget *w) {
     if (w != 0 && w->vIsInherit(T::WidgetType())) {

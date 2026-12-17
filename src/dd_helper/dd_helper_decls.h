@@ -20,13 +20,6 @@ namespace vsh {
     int GetString_Enter();
 }
 }
-namespace paf {
-class PhMenuList {
-public:
-    int SetSelected(int);
-    static int WidgetType();
-};
-}
 extern "C++" {
 namespace vsh {
     RetByValue SetButtonNavigationString_Back(wchar_t const*);

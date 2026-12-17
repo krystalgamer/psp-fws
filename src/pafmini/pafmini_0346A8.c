@@ -8116,8 +8116,8 @@ s32 func_00061AEC(void) {
 #endif
 
 #if FW_VERSION >= 150
-s32 paf::PhMenuList::WidgetType() {
-    return D_000E1240;
+const char *paf::PhMenuList::WidgetType() {
+    return (const char *) D_000E1240;
 }
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D8884);

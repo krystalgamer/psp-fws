@@ -287,6 +287,35 @@ public:
 #endif
 };
 
+class PhList : public PhWidget {
+public:
+    virtual void vfuncC8();
+    virtual int vfuncCC(int item);
+    void Redraw();
+    int SetItemNum(int);
+    int GetShowState(int);
+    int PushBackItem(int);
+    int SetShowState(int, int);
+};
+
+class PhMenuList : public PhList {
+public:
+    virtual ~PhMenuList();
+    static const char *WidgetType();
+#if FW_VERSION != 100
+    int SetItemNum(int);
+#endif
+    int SetSelected(int);
+#if FW_VERSION != 100
+    u8 unk004[0x1D0 - sizeof(PhList)];
+    PhWidget *unk1D0;
+    u8 unk1D4[0x6D0 - 0x1D4];
+#else
+    u8 unk330[0x6D0 - sizeof(PhList)];
+#endif
+    s32 unk6D0;
+};
+
 class PhFontStyle;
 class PhScroll;
 

@@ -1148,14 +1148,6 @@ public:
     void BlinkEnd(float);
 };
 }
-namespace paf {
-class PhList {
-public:
-    int SetItemNum(int);
-};
-}
-#endif
-#ifdef __cplusplus
 extern "C++" {
 namespace paf {
 class DateTime {

@@ -501,20 +501,6 @@ public:
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
-class PhList : public PhWidget {
-public:
-    int Redraw();
-    int SetShowState(int id, int state);
-    int SetItemNum(int n);
-};
-class PhMenuList : public PhList {
-public:
-    static const char *WidgetType();
-    int SetSelected(int index);
-
-    u8 unk004[0x6D0 - sizeof(PhList)];
-    s32 unk6D0;             /* +0x6D0 (1.00) */
-};
 class PhIPAddr : public PhWidget {
 public:
     static const char *WidgetType();

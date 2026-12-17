@@ -80,26 +80,6 @@ public:
     paf::PhWidget *unk1D0;  /* +0x1D0 */
 #endif
 };
-class PhList : public PhWidget {
-public:
-    virtual void vfuncC8();
-    virtual int vfuncCC(int item);       /* +0xCC (1.00; sysconf: after PushBackItem) */
-    int PushBackItem(int item);
-};
-class PhMenuList : public PhList {
-public:
-    static const char *WidgetType();
-    int SetSelected(int index);
-
-#if FW_VERSION != 100
-    u8 unk004[0x1D0 - 4];
-    paf::PhWidget *unk1D0;  /* +0x1D0 */
-    u8 unk1D4[0x6D0 - 0x1D4];
-#else
-    u8 unk330[0x6D0 - sizeof(PhList)];
-#endif
-    s32 unk6D0;             /* +0x6D0 (1.00): the selected item */
-};
 class PhClock : public PhWidget {
 public:
     struct datetime_t {
