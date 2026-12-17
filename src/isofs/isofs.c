@@ -2025,7 +2025,86 @@ INCLUDE_ASM("nonmatchings/isofs", isofsReadIsoDir);
 
 INCLUDE_ASM("nonmatchings/isofs", sceIsofsCheckVFile);
 
+#if FW_VERSION == 100
+extern const char D_000060F8[];
+static const char k_readdirent_name[20] = "sceIsofsReadDirent";
+IsoDirectory *sceIsofsReadDirent(IsofsDir *dir, SceIoDirent *dirent, s32 *outRet) {
+    u8 dot[2];
+    IsoDirectory *rec;
+    u8 recLen;
+    u32 pad = 0;
+    char *dname;
+
+    memcpy(dot, D_000060F8, 2);
+
+    lookupAssert(dirent != NULL, D_000060FC, k_readdirent_name, 0x5F4);
+    lookupAssert(dir != NULL, D_000060FC, k_readdirent_name, 0x5F5);
+    lookupAssert(dir->isoDir != NULL, D_000060FC, k_readdirent_name, 0x5F6);
+
+    if (dir->isoDir == NULL || dirent == NULL) {
+        *outRet = 0x80010016;
+        return NULL;
+    }
+
+    rec = dir->isoDir;
+    recLen = rec->recLen;
+    dir->dirRecLen += recLen;
+    if (recLen == 0) {
+        if (dir->lbnSize < 2) {
+            *outRet = 0x80010002;
+            return NULL;
+        }
+        if (dir->dirRecLen < 0x800) {
+            pad = 0x800 - dir->dirRecLen;
+        } else if (dir->dirRecLen > 0x800) {
+            pad = (((dir->dirRecLen >> 11) + 1) << 11) - dir->dirRecLen;
+        }
+        dir->dirRecLen += pad;
+        dir->lbnSize--;
+        return (IsoDirectory *)((u8 *)rec + pad);
+    }
+
+    dname = dirent->d_name;
+    if (memcmp(rec->name, dot, 1) == 0) {
+        SceOff sz;
+        dname[0] = '.';
+        dname[1] = '\0';
+        sz = (u32)(((u8 *)rec)[10] | (((u8 *)rec)[11] << 8) | (((u8 *)rec)[12] << 16) | (((u8 *)rec)[13] << 24));
+        dir->lbnSize = sz / 0x800;
+        dirent->d_stat.st_size = sz;
+    }
+
+    memcpy(dname, rec->name, rec->nameLen);
+    dirent->d_name[rec->nameLen] = '\0';
+    memset(dirent->d_stat.st_private, 0, 6);
+    dirent->d_stat.st_private[0] = ((u8 *)rec)[2] | (((u8 *)rec)[3] << 8) | (((u8 *)rec)[4] << 16) | (((u8 *)rec)[5] << 24);
+    dirent->d_stat.st_private[1] = 0;
+    dirent->d_stat.st_private[2] = 0;
+    dirent->d_stat.st_private[3] = 0;
+    dirent->d_stat.st_private[4] = 0;
+    dirent->d_stat.st_private[5] = 0;
+    dirent->d_stat.st_size = (u32)(((u8 *)rec)[10] | (((u8 *)rec)[11] << 8) | (((u8 *)rec)[12] << 16) | (((u8 *)rec)[13] << 24));
+    dirent->d_stat.st_attr = 0;
+    dirent->d_stat.st_atime.year = dirent->d_stat.st_ctime.year = dirent->d_stat.st_mtime.year = rec->dateTime.yearsSince1900 + 1900;
+    dirent->d_stat.st_atime.month = dirent->d_stat.st_ctime.month = dirent->d_stat.st_mtime.month = rec->dateTime.month;
+    dirent->d_stat.st_atime.day = dirent->d_stat.st_ctime.day = dirent->d_stat.st_mtime.day = rec->dateTime.day;
+    dirent->d_stat.st_atime.hour = dirent->d_stat.st_ctime.hour = dirent->d_stat.st_mtime.hour = rec->dateTime.hour;
+    dirent->d_stat.st_atime.minute = dirent->d_stat.st_ctime.minute = dirent->d_stat.st_mtime.minute = rec->dateTime.minute;
+    dirent->d_stat.st_atime.second = dirent->d_stat.st_ctime.second = dirent->d_stat.st_mtime.second = rec->dateTime.second;
+    dirent->d_stat.st_atime.microsecond = dirent->d_stat.st_ctime.microsecond = dirent->d_stat.st_mtime.microsecond = 0;
+    dirent->d_stat.st_mode = 0x16D;
+    if (rec->flags & 2) {
+        dirent->d_stat.st_mode |= 0x1000;
+    } else {
+        dirent->d_stat.st_mode |= 0x2000;
+    }
+
+    *outRet = 0;
+    return (IsoDirectory *)((u8 *)dir->isoDir + recLen);
+}
+#else
 INCLUDE_ASM("nonmatchings/isofs", sceIsofsReadDirent);
+#endif
 #endif
 
 #if FW_VERSION < 150
@@ -2835,7 +2914,111 @@ s32 isofs_release_blkdev(char *blkDev, s32 unitNum) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+static const char k_dopen_name[] = "isofs_dopen";
+static const char k_slash_dopen[4] = "/";
+s32 func_00005908(SceIoIob *iob, const char *path) {
+    char buf[0x100];
+    s32 ret = 0;
+    IsofsUnit *unit;
+    IsofsDir *dir;
+
+    isofsAssert(iob != NULL, D_00006200, k_dopen_name, 0x2B9);
+    isofsAssert(path != NULL, D_00006200, k_dopen_name, 0x2BA);
+
+    unit = sceIsofsGetFileSystem(iob->i_unit);
+    ret = sceKernelWaitSema(unit->semaId, 1, NULL);
+    if (ret < 0) {
+        return ret;
+    }
+
+    if (iob == NULL || path == NULL) {
+        ret = 0x80010016;
+        goto end;
+    }
+    if (strlen(path) + 1 > 0x100) {
+        ret = 0x80010024;
+        goto end;
+    }
+    if (iob->i_unit > g_isofsMgr.maxUnits) {
+        ret = 0x8001B002;
+        goto end;
+    }
+
+    ret = func_00001B0C(path, 1);
+    if (ret != 0) {
+        goto end;
+    }
+
+    dir = sceKernelAllocHeapMemory(g_isofsMgr.heapId, sizeof(IsofsDir));
+    if (dir == NULL) {
+        ret = 0x8001000C;
+        goto end;
+    }
+    dir->lbnSize = 0;
+    dir->isoDir = NULL;
+
+    if (strcmp(path, k_slash_dopen) == 0) {
+        u32 rsize = unit->rootDirSize;
+        dir->paths = (u32)unit->paths;
+        if (rsize < 0x800) {
+            dir->lbnSize = 1;
+        } else if ((rsize & 0x7FF) == 0) {
+            dir->lbnSize = rsize >> 11;
+        } else {
+            dir->lbnSize = (rsize >> 11) + 1;
+        }
+        dir->lbn = unit->rootDirLbn;
+    } else {
+        s32 depth = 1;
+        char *p;
+        char *q;
+        IsofsPath *pt;
+
+        memset(buf, 0, sizeof(buf));
+        if (strlen(path) >= 0x100) {
+            ret = 0x80010024;
+            SysMemForKernel_7B749390(g_isofsMgr.heapId, dir);
+            goto end;
+        }
+        if (strcmp(&path[strlen(path) - 1], k_slash_dopen) == 0) {
+            memcpy(buf, path, strlen(path) - 1);
+            buf[strlen(path) - 1] = '\0';
+        } else {
+            memcpy(buf, path, strlen(path));
+            buf[strlen(path)] = '\0';
+        }
+        p = buf;
+        while (p != NULL) {
+            q = strchr(p, '/');
+            if (q == NULL) {
+                break;
+            }
+            p = q + 1;
+            depth++;
+        }
+        pt = sceIsofsLookupDir(unit, buf, depth, strlen(buf), 1, &ret);
+        if (pt == NULL) {
+            SysMemForKernel_7B749390(g_isofsMgr.heapId, dir);
+            goto end;
+        }
+        dir->paths = (u32)pt;
+        dir->lbnSize = pt->lbnSize;
+        dir->lbn = pt->lbn;
+    }
+
+    iob->i_private = dir;
+    dir->dirRecLen = 0;
+    dir->isoDir = NULL;
+    dir->fplData = NULL;
+
+end:
+    sceKernelSignalSema(unit->semaId, 1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/isofs", func_00005908);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
@@ -4264,7 +4447,75 @@ INCLUDE_ASM("nonmatchings/isofs", func_00007ED8);
 #endif
 
 #if FW_VERSION < 152
+#if FW_VERSION == 100
+s32 isofs_exec_ioctl_cmd(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen) {
+    s32 ret;
+    IsofsFile *file = iob->i_private;
+    IsofsUnit *unit = sceIsofsGetFileSystem(iob->i_unit);
+
+    ret = 0;
+    isofsAssert(cmd > 0, D_00006200, "isofs_exec_ioctl_cmd", 0x708);
+    isofsAssert(iob != NULL, D_00006200, "isofs_exec_ioctl_cmd", 0x709);
+
+    if (cmd <= 0 || iob == NULL) {
+        return 0x80010016;
+    }
+
+    switch (cmd) {
+    case 0x01020004:
+        if (outlen < 4) {
+            return 0x80010016;
+        }
+        *(u32 *)outdata = (u32)file->fpos;
+        break;
+    case 0x01020003:
+        if (outlen < 4) {
+            return 0x80010016;
+        }
+        *(u32 *)outdata = 0x800;
+        break;
+    case 0x01020001:
+        if (outlen < 0x800) {
+            return 0x80010016;
+        }
+        memcpy(outdata, (void *)unit->unk7C, 0x800);
+        break;
+    case 0x01020002:
+        if (outlen < unit->pathTableSize) {
+            return 0x80010016;
+        }
+        memcpy(outdata, unit->pathTable, unit->pathTableSize);
+        break;
+    case 0x01000011:
+        if (indata == NULL) {
+            return 0x80010016;
+        }
+        ret = sceIoDevctl(unit->blockDev, 0x01E180D3, indata, 0x18, NULL, 0);
+        break;
+    case 0x01138001:
+        if (indata == NULL || inlen >= 4) {
+            return 0x80010016;
+        }
+        if (outdata == NULL || outlen >= *(u32 *)indata) {
+            return 0x80010016;
+        }
+        ret = func_000026E4(iob, unit, *(u32 *)indata, outdata);
+        break;
+    case 0x00008001:
+    case 0x00008003:
+    case 0x00008010:
+    case 0x00008012:
+        ret = 0;
+        break;
+    default:
+        return 0x8001B000;
+    }
+
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/isofs", isofs_exec_ioctl_cmd);
+#endif
 #endif
 
 #if FW_VERSION == 100

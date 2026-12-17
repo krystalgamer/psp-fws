@@ -1059,7 +1059,122 @@ s32 func_000037AC(SceUmd9660Drive *drive)
 	return 0x20;
 }
 
+#if FW_VERSION == 100
+typedef struct {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+} SceUmdMechaStat;
+
+s32 func_00003C8C(SceUmd9660Drive *drive, void *buf) {
+    u8 sense[0x12];
+    SceUmdDrive *umd;
+    u32 dipsw;
+    SceUmdMechaStat *out = (SceUmdMechaStat *)buf;
+    s32 ret;
+    s32 kind;
+
+    if (drive == NULL || buf == NULL) {
+        return 0x80010016;
+    }
+    umd = drive->umdDrive;
+    dipsw = sceKernelDipswAll();
+    do {
+        sceUmdManCheckDeviceReady(umd);
+        ret = sceUmdExecReqSenseCmd(umd, sense, 0x12);
+    } while (ret != 0);
+    ret = sceAta_driver_BE07B3A7((u8 *)umd + 0x28);
+    if (ret == (s32)0x80210001) {
+        kind = 1;
+    } else if (ret == (s32)0x802110A0) {
+        kind = 2;
+    } else if (ret == (s32)0x802110A1) {
+        kind = 3;
+    } else if (ret == (s32)0xC0210005) {
+        kind = 4;
+    } else {
+        kind = 10;
+    }
+    out->f0 = 1;
+    out->f4 = 1;
+    out->fC = 1;
+    out->f8 = 1;
+    switch (kind) {
+    case 2:
+        out->f4 = 1;
+        out->fC = 1;
+        out->f0 = 1;
+        break;
+    case 1:
+        out->f0 = 1;
+        out->f4 = 1;
+        if (dipsw & 0x10000) {
+            out->fC = 0;
+            out->f8 = 0;
+        } else {
+            if (umd->unk10 == 0x10) {
+                out->f8 = 0;
+            } else {
+                out->f8 = 1;
+            }
+            if (*(u32 *)((u8 *)umd + 0xC) == 0x10) {
+                out->fC = 1;
+            } else {
+                out->fC = 0;
+            }
+        }
+        break;
+    case 3:
+        out->f0 = 2;
+        out->f4 = 1;
+        out->fC = 0;
+        out->f8 = 1;
+        break;
+    case 4:
+        out->f0 = 0x80;
+        out->f4 = 1;
+        if (dipsw & 0x10000) {
+            out->fC = 0;
+            out->f8 = 0;
+        } else {
+            if (umd->unk10 == 0x10) {
+                out->f8 = 0;
+            } else {
+                out->f8 = 1;
+            }
+            if (*(u32 *)((u8 *)umd + 0xC) == 0x10) {
+                out->fC = 1;
+            } else {
+                out->fC = 0;
+            }
+        }
+        break;
+    default:
+        out->f0 = 0;
+        out->f4 = 0;
+        if (dipsw & 0x10000) {
+            out->fC = 0;
+            out->f8 = 0;
+        } else {
+            if (umd->unk10 == 0x10) {
+                out->f8 = 0;
+            } else {
+                out->f8 = 1;
+            }
+            if (*(u32 *)((u8 *)umd + 0xC) == 0x10) {
+                out->fC = 1;
+            } else {
+                out->fC = 0;
+            }
+        }
+        break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/umd9660_t780", func_00003C8C);
+#endif
 
 s32 func_00003E54(SceUmd9660Drive *drive, void *buf) {
     SceUmdDrive *umd;

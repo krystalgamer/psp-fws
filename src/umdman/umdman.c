@@ -187,7 +187,48 @@ s32 sceUmdManUMDDriveStart(void) {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 sceUmdManSyncState(void) {
+    u32 bits;
+    s32 evf1;
+    s32 state1;
+    s32 state2;
+    s32 evf2;
+
+    evf1 = func_00002744();
+    state1 = sceUmdMan_driver_C634697D();
+    state2 = sceUmdMan_driver_1CB85F05();
+    evf2 = sceUmd_0F7E578A();
+
+    if (sceKernelDipswAll() & 0x10000) {
+        if (func_00002670() != 0 || state1 == 2 || state1 == 0x80000) {
+            if (state2 == 0) {
+                return 0;
+            }
+            return state2;
+        }
+    } else if (func_00002670() == 0) {
+        sceKernelWaitEventFlag(evf2, 0x370000, 1, &bits, NULL);
+        state1 = sceUmdMan_driver_C634697D();
+        state2 = sceUmdMan_driver_1CB85F05();
+        if (state1 == 2) {
+            return state2;
+        }
+    } else {
+        if (func_00002670() != 0 || state1 == 2) {
+            return state2;
+        }
+        if (state1 == 0x10) {
+            return 0x80010001;
+        }
+    }
+
+    sceKernelWaitEventFlag(evf1, 2, 1, &bits, NULL);
+    return sceUmdMan_driver_1CB85F05();
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManSyncState);
+#endif
 #endif
 
 #if FW_VERSION >= 201

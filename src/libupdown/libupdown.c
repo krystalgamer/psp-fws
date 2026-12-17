@@ -617,9 +617,225 @@ void func_00000DF4(void)
 INCLUDE_ASM("nonmatchings/libupdown", func_00000DF4);
 #endif
 
-INCLUDE_ASM("nonmatchings/libupdown", func_00000F24);
+#if FW_VERSION == 100
+extern const char *D_00003878;
+extern void func_000018B4(void);
+extern s32 func_00001B4C(s32 *contentLen, s32 *errOut);
+extern s32 sceHttpCreateTemplate(const char *agent, s32 httpver, s32 proxy);
+extern s32 sceHttpSetResolveTimeOut(s32 id, u32 timeout);
+extern s32 sceHttpSetRecvTimeOut(s32 id, u32 timeout);
+extern s32 sceHttpSetSendTimeOut(s32 id, u32 timeout);
+extern s32 sceHttpCreateConnectionWithURL(s32 tmplId, const char *url, s32 keepalive);
+extern s32 sceHttpReadData(s32 reqId, void *data, u32 size);
 
-#if FW_VERSION < 150
+s32 func_00000F24(s32 *errOut) {
+    u64 contentLen = 0;
+    s32 done = 0;
+    u32 total = 0;
+    u32 size;
+    void *buf;
+    s32 ret;
+
+    D_000030A8 = 0;
+    if (D_000030A0 == 0) {
+        ret = sceHttpCreateTemplate("PSPUpdate-agent/1.0.0 libhttp/1.0.0", 1, 1);
+        if (ret < 0) {
+            *errOut = ret;
+            ret = (s32)0x805F0007;
+            goto check_abort;
+        }
+        D_000030A0 = ret;
+    }
+    sceHttpSetResolveTimeOut(D_000030A0, 3000000);
+    sceHttpSetRecvTimeOut(D_000030A0, 60000000);
+    sceHttpSetSendTimeOut(D_000030A0, 60000000);
+    func_000018B4();
+    if (D_00003878 == NULL) {
+        ret = (s32)0x805F000C;
+        goto check_abort;
+    }
+    if (D_000030AC == 0) {
+        ret = sceHttpCreateConnectionWithURL(D_000030A0, D_00003878, 0);
+        if (ret == (s32)0x80431022) {
+            ret = (s32)0x805F0001;
+            goto check_abort;
+        }
+        if (ret < 0) {
+            *errOut = ret;
+            ret = (s32)0x805F0007;
+            goto check_abort;
+        }
+        D_000030AC = ret;
+    }
+    if (D_000030B0 != 0) {
+        sceHttpAbortRequest(D_000030B0);
+        sceHttpDeleteRequest(D_000030B0);
+        D_000030B0 = 0;
+    }
+    ret = func_00001B4C((s32 *)&contentLen, errOut);
+    if (ret < 0) {
+        goto check_abort;
+    }
+    if (contentLen > 0xFFFFULL) {
+        *errOut = 0x20000003;
+        ret = (s32)0x805F0008;
+        goto check_abort;
+    }
+    size = (u32)contentLen;
+    buf = (void *)func_0000214C(size);
+    if (buf == NULL) {
+        ret = (s32)0x805F0001;
+        goto free_buf;
+    }
+    func_00002634(buf, 0, size);
+    do {
+        ret = sceHttpReadData(D_000030B0, (u8 *)buf + total, size - total);
+        if (ret == 0) {
+            done = 1;
+        } else if (ret < 0) {
+            *errOut = ret;
+            ret = (s32)0x805F0007;
+            goto free_buf;
+        }
+        total += ret;
+    } while (done != 1);
+    if (total != size) {
+        *errOut = 0x20000004;
+    }
+    sceHttpDeleteRequest(D_000030B0);
+    D_000030B0 = 0;
+    sceHttpDeleteConnection(D_000030AC);
+    D_000030AC = 0;
+    ret = func_00000000((u8 *)buf, size, (u32 *)&D_000030C4);
+    if (ret == (s32)0x805F0004) {
+        goto free_buf;
+    }
+    if (ret < 0) {
+        *errOut = 0x20000005;
+        ret = (s32)0x805F0008;
+    }
+free_buf:
+    if (buf != NULL) {
+        func_000021D0((s32)buf);
+    }
+check_abort:
+    if (D_000030A8 == 1) {
+        ret = (s32)0x805F0009;
+    }
+    if (D_0000386C < 0) {
+        ret = D_0000386C;
+        D_0000386C = 0;
+    }
+    return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/libupdown", func_00000F24);
+#endif
+
+#if FW_VERSION == 100
+extern s32 sceHttpSetConnectTimeOut(s32 id, u32 timeout);
+extern s32 sceHttpCreateRequestWithURL(s32 connId, s32 method, const char *url, u64 contentLen);
+extern s32 sceHttpSendRequest(s32 reqId, const void *data, u32 size);
+extern s32 sceHttpGetStatusCode(s32 reqId, s32 *statusCode);
+extern s32 sceHttpGetContentLength(s32 reqId, u64 *contentLen);
+extern s32 sceHttpGetNetworkErrno(s32 reqId, s32 *err);
+
+s32 func_000011D8(u32 *sizeOut, s32 *errOut) {
+    s32 statusCode = 0;
+    u64 contentLen;
+    UpdNode *node = (UpdNode *)D_000030C4;
+    s32 ret = 0;
+
+    *errOut = 0;
+    if (D_000030A8 == 1) {
+        ret = (s32)0x805F0009;
+        goto check_abort;
+    }
+    if (D_000030B8 != 0) {
+        sceHttpDeleteRequest(D_000030B8);
+        D_000030B8 = 0;
+    }
+    if (D_000030B4 != 0) {
+        sceHttpDeleteConnection(D_000030B4);
+        D_000030B4 = 0;
+    }
+    while (node != NULL) {
+        ret = sceHttpCreateConnectionWithURL(D_000030A0, node->url, 1);
+        if (ret < 0) {
+            continue;
+        }
+        D_000030B4 = ret;
+        ret = sceHttpSetConnectTimeOut(D_000030B4, node->timeout * 1000000);
+        if (ret < 0) {
+            sceHttpDeleteConnection(D_000030B4);
+            D_000030B4 = 0;
+            node = node->next;
+            continue;
+        }
+        ret = sceHttpCreateRequestWithURL(D_000030B4, 2, node->url, 0ULL);
+        if (ret < 0) {
+            sceHttpDeleteConnection(D_000030B4);
+            D_000030B4 = 0;
+            node = node->next;
+            continue;
+        }
+        D_000030B8 = ret;
+        ret = sceHttpSendRequest(D_000030B8, NULL, 0);
+        if (ret < 0) {
+            sceHttpDeleteRequest(D_000030B8);
+            sceHttpDeleteConnection(D_000030B4);
+            D_000030B8 = 0;
+            D_000030B4 = 0;
+            node = node->next;
+            continue;
+        }
+        ret = sceHttpGetStatusCode(D_000030B8, &statusCode);
+        if (ret < 0 || statusCode != 200) {
+            sceHttpDeleteRequest(D_000030B8);
+            sceHttpDeleteConnection(D_000030B4);
+            D_000030B8 = 0;
+            D_000030B4 = 0;
+            node = node->next;
+            continue;
+        }
+        ret = sceHttpGetContentLength(D_000030B8, &contentLen);
+        if (ret < 0 || contentLen > 0xFFFFFFFFULL) {
+            sceHttpDeleteRequest(D_000030B8);
+            sceHttpDeleteConnection(D_000030B4);
+            D_000030B8 = 0;
+            D_000030B4 = 0;
+            node = node->next;
+            continue;
+        }
+        D_00003874 = node;
+        *sizeOut = (u32)contentLen;
+        sceHttpDeleteRequest(D_000030B8);
+        D_000030B8 = 0;
+        break;
+    }
+    if (node == NULL) {
+        *errOut = ret;
+        if (ret == (s32)0x80431063) {
+            if (D_000030B8 != 0) {
+                ret = sceHttpGetNetworkErrno(D_000030B8, errOut);
+                if (ret == 0) {
+                    *errOut |= 0x10000000;
+                }
+            }
+        }
+        ret = (s32)0x805F0007;
+    }
+check_abort:
+    if (D_000030A8 == 1) {
+        ret = (s32)0x805F0009;
+    }
+    if (D_0000386C < 0) {
+        ret = D_0000386C;
+        D_0000386C = 0;
+    }
+    return ret;
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/libupdown", func_000011D8);
 #endif
 
