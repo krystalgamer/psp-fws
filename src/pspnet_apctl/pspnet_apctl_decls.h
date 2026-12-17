@@ -529,6 +529,8 @@ struct Unk_D_00013F20 {
     s32 sock;                   /* 0x0 */
     SceUID sema;                /* 0x4 */
     SceUID thid;                /* 0x8 */
+    void *cb;                   /* 0xC */
+    SceNetApctlIpParam param;   /* 0x10 */
 };
 
 struct Unk_func_000016E0_0 {
@@ -740,6 +742,13 @@ extern SceNetApctlHandlerEntry D_00008B98[1]; /* 1.50+ internal handler */
 extern s32 (*D_00010510[])(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);
 extern char D_00010A8C[]; /* "wlan" */
 extern u8 D_00010ADC[4]; /* DHCP magic cookie 63 82 53 63 */
+extern const char D_00010DA4[]; /* "pppoe0" */
+extern struct Unk_D_00013F20 D_00009F24;
+s32 _sce_pspnet_ioctl_wait(s32, u32, void *);
+s32 _sce_pspnet_pppoe_init(const char *ifname);
+s32 _sce_pspnet_pppoe_term(void);
+s32 func_00006D34(SceSize args, void *argp);
+s32 func_000070FC(void);
 extern s32 D_00011710;
 extern s32 D_00011870;
 extern s32 D_00011C70;
