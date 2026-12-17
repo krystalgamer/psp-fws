@@ -3780,9 +3780,84 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0001EEDC);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0001EFF8);
 #endif
 
-#if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00011910);
+#if FW_VERSION == 100
+s32 func_00011910(PfFile *file, s32 offset, s32 whence) {
+    s32 i;
+    u32 newPos;
+    PfDrive *drv;
+    PfGeometry *geom;
+    u32 clusBytes;
+    u32 curClus;
+    u32 newClus;
 
+    func_0000A128();
+    for (i = 0; i < 10; i++) {
+        if (file == &D_0001BEFC[i]) {
+            break;
+        }
+    }
+    if (i == 10) {
+        D_00019E08 = 9;
+        return -1;
+    }
+    if (file->flags >= 0) {
+        file->unk50 = 9;
+        D_00019E08 = 9;
+        return -1;
+    }
+    if (whence == 1) {
+        newPos = file->pos;
+    } else if (whence == 0) {
+        newPos = 0;
+    } else if (whence == 2) {
+        newPos = file->size;
+    } else {
+        file->unk50 = 0x16;
+        D_00019E08 = 0x16;
+        return -1;
+    }
+    if (offset >= 0) {
+        if (~newPos < (u32)offset) {
+            file->unk50 = 0x16;
+            D_00019E08 = 0x16;
+            return -1;
+        }
+        newPos += offset;
+    } else {
+        u32 neg = (~(u32)offset & 0x7FFFFFFF) + 1;
+        if (newPos < neg) {
+            file->unk50 = 0x16;
+            D_00019E08 = 0x16;
+            return -1;
+        }
+        newPos -= neg;
+    }
+    drv = D_00027CC8[file->drive - 'A'];
+    geom = drv->geometry;
+    clusBytes = geom->bytesPerSector * geom->sectorsPerCluster;
+    if (file->pos == 0) {
+        curClus = 0;
+    } else if (file->unk24 != 0) {
+        curClus = file->pos / clusBytes - file->unk28;
+    } else {
+        curClus = (file->pos - 1) / clusBytes;
+    }
+    newClus = newPos / clusBytes;
+    if (newClus < curClus) {
+        file->unk24 = 0;
+    } else if (curClus < newClus) {
+        file->unk28 = newClus - curClus;
+    } else {
+        file->unk28 = 0;
+    }
+    file->pos = newPos;
+    return 0;
+}
+#elif FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00011910);
+#endif
+
+#if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00011AB4);
 
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00012480);
