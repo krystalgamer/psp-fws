@@ -1711,7 +1711,82 @@ void func_000041FC(s32 n) {
 }
 #endif
 
+#if FW_VERSION == 100
+typedef struct {
+    u8 *buf;
+    u32 size;
+} UsbbdFifoEnt;
+
+s32 func_00004258(s32 ep) {
+    UsbbdHwEpBf *hw = (UsbbdHwEpBf *)&g_usbbdHw.eps[ep];
+    UsbbdHwUnk14 *fifo = &g_usbbdHw.unk168[ep];
+    UsbbdEpRec *rec = hw->rec;
+    SceUsbdDeviceReq *req = rec->head;
+    s32 ret = 0;
+
+    if (fifo->unk8 == fifo->unkC) {
+        Kprintf("usbbd ERROR : no data in SW FIFO\n");
+        fifo->unkC = 0;
+        fifo->unk8 = 0;
+        hw->b4 = 0;
+        return -1;
+    }
+
+    hw->b5 = 1;
+    while (req != NULL) {
+        UsbbdFifoEnt *ent = &((UsbbdFifoEnt *)fifo->unk10)[fifo->unkC];
+        u8 *dst = (u8 *)req->data + req->transmittedBytes;
+        u32 len = ent->size;
+
+        if (len != 0) {
+            u32 rem = req->size - req->transmittedBytes;
+            u32 total = len;
+            u8 *src = ent->buf;
+            u32 invStart, invEnd;
+
+            while (len == rec->maxPacketSize && total < rem && fifo->unk8 != fifo->unkC + 1) {
+                fifo->unkC++;
+                len = ((UsbbdFifoEnt *)fifo->unk10)[fifo->unkC].size;
+                total += len;
+            }
+            invStart = (u32)src & ~0x3F;
+            invEnd = (((u32)src + total - 1) | 0x3F) + 1;
+            sceKernelDcacheInvalidateRange((void *)invStart, invEnd - invStart);
+            func_000005E4(dst, src, total);
+            if ((0xD3 >> __builtin_allegrex_ext((u32)dst, 29, 3)) & 1) {
+                sceKernelDcacheWritebackRange(dst, total);
+            }
+            req->transmittedBytes += total;
+        }
+        if ((u32)req->transmittedBytes >= (u32)req->size || len < rec->maxPacketSize) {
+            func_00002808(rec, 0);
+            if (ep == 0) {
+                hw->b3 = 1;
+                *(volatile u32 *)0xBD800000 |= 0x100;
+                if (*(volatile u32 *)0xBD800000 & 0x40) {
+                    func_00003E5C();
+                    g_usbbdHw.unk220 = 2;
+                }
+            }
+            req = rec->head;
+        }
+        fifo->unkC++;
+        if (fifo->unk8 == fifo->unkC) {
+            fifo->unkC = 0;
+            fifo->unk8 = 0;
+            hw->b4 = 0;
+            if (rec->head != NULL) {
+                ret = 1;
+            }
+            break;
+        }
+    }
+    hw->b5 = 0;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/usb", func_00004258);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usb", func_00004280);
