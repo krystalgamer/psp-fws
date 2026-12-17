@@ -1119,7 +1119,150 @@ end:
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/paf_0F5210", func_000F9C60);
+typedef struct {
+    u8 pad[0xA];
+    u16 v;
+} OffA_U16;
+
+extern s16 D_00176316;
+extern s16 D_00176154;
+extern u8 D_00177C73[];
+extern u16 D_00177CCE[];
+extern s16 D_0017810A;
+extern u8 D_00176185;
+
+void func_000F9C60(u8 *a0, u16 *a1, s16 a2, u8 *a3, u16 *a4, s16 *a5, s16 *a6, u8 *a7) {
+    s16 r;
+    s16 n;
+    s16 ch;
+    s16 up;
+    s16 mode;
+    s16 attr;
+    s16 skip;
+    s16 i;
+    s16 step;
+    s16 flag;
+    u8 prevCh;
+    s16 prevAttr;
+
+    skip = 0;
+    step = 0;
+    D_00176314 = 0;
+    (*(s16 *)&D_00176318) = 0;
+    D_00176316 = 0;
+    (*(s16 *)&D_00176312) = 0;
+    if (a2 < 0) {
+        mode = 1;
+    } else if (a2 & 0x4000) {
+        mode = 2;
+    } else {
+        mode = 0;
+    }
+    a2 &= 0x3FFF;
+    while (D_00176316 < a2) {
+        if (mode == 2 && (*(s16 *)&D_00176312) >= *a5) {
+            break;
+        }
+        ch = a0[D_00176316];
+        attr = a1[D_00176316];
+        if (ch >= 0x30 && ch < 0x3A) {
+            attr |= 0x100;
+        }
+        D_00176154 = 0;
+        if ((attr & 0xC00) || ((attr & 0x80) && (attr & 0x34))) {
+            D_00176154 = 1;
+        }
+        up = ((s16(*)(s16))func_000F5290)(ch);
+        if (D_00176316 == (*(s16 *)&D_00176318)) {
+            if (ch >= 0xA1 && ch < 0xE0) {
+                a3[(*(s16 *)&D_00176312)] = ch;
+                a4[(*(s16 *)&D_00176312)] = attr;
+                (*(s16 *)&D_00176312)++;
+                D_00176316++;
+                flag = 0;
+                if (func_000F54E4(ch) != 0) {
+                    if (D_00176314 != 0) {
+                        prevCh = a3[D_00176314 - 1];
+                        prevAttr = a4[D_00176314 - 1];
+                    } else {
+                        prevCh = D_00177C73[D_0017613E];
+                        prevAttr = ((OffA_U16 *)(D_00177CCE + D_0017613E))->v;
+                    }
+                    if (func_000F5380(prevCh, ch) != 0 || (prevCh == 0xB3 && ch == 0xDE && (prevAttr & 0xA) == 2)) {
+                        if (D_0017613E + D_00176314 > 0) {
+                            prevAttr = ((OffA_U16 *)(D_00177CCE + (D_0017613E + D_00176314)))->v;
+                            if (((prevAttr & 0x80) && (((prevAttr & 0x80) ? (prevAttr & 0x3F) : 0) == D_0017810A)) ||
+                                (!(prevAttr & 0x80) && D_0017810A == 0)) {
+                                flag = 1;
+                            }
+                        }
+                    }
+                }
+                if (flag != 0) {
+                    a7[D_00176314] = 0xFF;
+                } else {
+                    func_000FA42C();
+                }
+                goto next;
+            }
+            if (D_00178107 == 1 || D_00176154 != 0) {
+                if (D_00176154 != 0 || (up >= 0x20 && up < 0x7F)) {
+                    a3[(*(s16 *)&D_00176312)] = ch;
+                    a4[(*(s16 *)&D_00176312)] = attr;
+                    func_000FA42C();
+                    (*(s16 *)&D_00176312)++;
+                    D_00176316++;
+                    goto next;
+                }
+                break;
+            }
+        }
+        r = func_000F9B08(up, step);
+        if (r < 0 && mode > 0) {
+            D_00176184 = 0xDD;
+            D_00176185 = 0;
+            r = 1;
+        }
+        r &= 0x7FFF;
+        if (r == 1 || r == 5) {
+            for (i = 0; i < skip; i++) {
+                a4[(*(s16 *)&D_00176312)] = attr;
+                a3[(*(s16 *)&D_00176312)++] = 0xAF;
+                func_000FA42C();
+                D_00176314++;
+                (*(s16 *)&D_00176318)++;
+            }
+            n = ((s32(*)(u8 *, u8 *))func_000CA0A8)(&a3[D_00176314], &D_00176184);
+            func_000CA1FC((s32)&a4[D_00176314], n, attr);
+            if ((attr & 0x100) && a3[D_00176314] == 0xDD) {
+                a4[D_00176314] = attr & ~0x100;
+            }
+            (*(s16 *)&D_00176312) += n;
+            func_000FA464();
+            if (r != 5) {
+                D_00176316++;
+            }
+            skip = 0;
+            step = 0;
+next:
+            (*(s16 *)&D_00176318) = D_00176316;
+            D_00176314 = (*(s16 *)&D_00176312);
+            continue;
+        }
+        if (r == 3) {
+            D_00176316++;
+            step++;
+        } else if (r == 4) {
+            skip++;
+            step = 0;
+        } else {
+            break;
+        }
+    }
+    *a5 = D_00176314;
+    *a6 = (*(s16 *)&D_00176318);
+    D_00176154 = 0;
+}
 
 void func_000FA42C(void) {
     *((u8 *) &D_001760D2 + D_00176314) = D_00176318;

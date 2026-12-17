@@ -210,7 +210,166 @@ e:
     return r;
 }
 
+#if FW_VERSION == 100
+typedef struct {
+    u8 pad[0xA];
+    u16 v;
+} OffA_U16;
+
+extern s16 D_00136292;
+extern s16 D_001360D0;
+extern u8 D_00137BEF[];
+extern u16 D_00137C4A[];
+extern s16 D_00138086;
+extern u8 D_00136101;
+extern u8 D_00138083;
+extern u8 D_00136100;
+extern s16 func_000DA7DC(s16);
+extern void func_000DF978(void);
+extern void func_000DF9B0(void);
+
+#define PM_G28E (*(s16 *)&D_0013628E)
+#define PM_G294 (*(s16 *)&D_00136294)
+#define PM_G0BA (*(s16 *)&D_001360BA)
+
+void func_000DF1AC(u8 *a0, u16 *a1, s16 a2, u8 *a3, u16 *a4, s16 *a5, s16 *a6, u8 *a7) {
+    s16 r;
+    s16 n;
+    s16 ch;
+    s16 up;
+    s16 mode;
+    s16 attr;
+    s16 skip;
+    s16 i;
+    s16 step;
+    s16 flag;
+    u8 prevCh;
+    s16 prevAttr;
+
+    skip = 0;
+    step = 0;
+    D_00136290 = 0;
+    PM_G294 = 0;
+    D_00136292 = 0;
+    PM_G28E = 0;
+    if (a2 < 0) {
+        mode = 1;
+    } else if (a2 & 0x4000) {
+        mode = 2;
+    } else {
+        mode = 0;
+    }
+    a2 &= 0x3FFF;
+    while (D_00136292 < a2) {
+        if (mode == 2 && PM_G28E >= *a5) {
+            break;
+        }
+        ch = a0[D_00136292];
+        attr = a1[D_00136292];
+        if (ch >= 0x30 && ch < 0x3A) {
+            attr |= 0x100;
+        }
+        D_001360D0 = 0;
+        if ((attr & 0xC00) || ((attr & 0x80) && (attr & 0x34))) {
+            D_001360D0 = 1;
+        }
+        up = func_000DA7DC(ch);
+        if (D_00136292 == PM_G294) {
+            if (ch >= 0xA1 && ch < 0xE0) {
+                a3[PM_G28E] = ch;
+                a4[PM_G28E] = attr;
+                PM_G28E++;
+                D_00136292++;
+                flag = 0;
+                if (func_000DAA30(ch) != 0) {
+                    if (D_00136290 != 0) {
+                        prevCh = a3[D_00136290 - 1];
+                        prevAttr = a4[D_00136290 - 1];
+                    } else {
+                        prevCh = D_00137BEF[PM_G0BA];
+                        prevAttr = ((OffA_U16 *)(D_00137C4A + PM_G0BA))->v;
+                    }
+                    if (((s32(*)(u8, u8))func_000DA8CC)(prevCh, ch) != 0 || (prevCh == 0xB3 && ch == 0xDE && (prevAttr & 0xA) == 2)) {
+                        if (PM_G0BA + D_00136290 > 0) {
+                            prevAttr = ((OffA_U16 *)(D_00137C4A + (PM_G0BA + D_00136290)))->v;
+                            if (((prevAttr & 0x80) && (((prevAttr & 0x80) ? (prevAttr & 0x3F) : 0) == D_00138086)) ||
+                                (!(prevAttr & 0x80) && D_00138086 == 0)) {
+                                flag = 1;
+                            }
+                        }
+                    }
+                }
+                if (flag != 0) {
+                    a7[D_00136290] = 0xFF;
+                } else {
+                    func_000DF978();
+                }
+                goto next;
+            }
+            if (D_00138083 == 1 || D_001360D0 != 0) {
+                if (D_001360D0 != 0 || (up >= 0x20 && up < 0x7F)) {
+                    a3[PM_G28E] = ch;
+                    a4[PM_G28E] = attr;
+                    func_000DF978();
+                    PM_G28E++;
+                    D_00136292++;
+                    goto next;
+                }
+                break;
+            }
+        }
+        r = func_000DF054(up, step);
+        if (r < 0 && mode > 0) {
+            D_00136100 = 0xDD;
+            D_00136101 = 0;
+            r = 1;
+        }
+        r &= 0x7FFF;
+        if (r == 1 || r == 5) {
+            for (i = 0; i < skip; i++) {
+                a4[PM_G28E] = attr;
+                a3[PM_G28E++] = 0xAF;
+                func_000DF978();
+                D_00136290++;
+                PM_G294++;
+            }
+            n = ((s32(*)(u8 *, u8 *))func_000AF5F4)(&a3[D_00136290], &D_00136100);
+            ((void(*)(s32, s16, s16))func_000AF748)((s32)&a4[D_00136290], n, attr);
+            if ((attr & 0x100) && a3[D_00136290] == 0xDD) {
+                a4[D_00136290] = attr & ~0x100;
+            }
+            PM_G28E += n;
+            func_000DF9B0();
+            if (r != 5) {
+                D_00136292++;
+            }
+            skip = 0;
+            step = 0;
+next:
+            PM_G294 = D_00136292;
+            D_00136290 = PM_G28E;
+            continue;
+        }
+        if (r == 3) {
+            D_00136292++;
+            step++;
+        } else if (r == 4) {
+            skip++;
+            step = 0;
+        } else {
+            break;
+        }
+    }
+    *a5 = D_00136290;
+    *a6 = PM_G294;
+    D_001360D0 = 0;
+}
+#undef PM_G28E
+#undef PM_G294
+#undef PM_G0BA
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000DF1AC);
+#endif
 
 extern void func_000DF978();
 
