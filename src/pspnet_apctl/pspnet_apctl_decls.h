@@ -740,6 +740,9 @@ extern SceNetApctlHandlerEntry D_00008B98[1]; /* 1.50+ internal handler */
 extern s32 (*D_00010510[])(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);
 extern char D_00010A8C[]; /* "wlan" */
 extern u8 D_00010ADC[4]; /* DHCP magic cookie 63 82 53 63 */
+extern const char D_00010DA4[]; /* "pppoe0" */
+s32 _sce_pspnet_ioctl_wait(s32, u32, void *);
+s32 func_000070FC(void);
 extern s32 D_00011710;
 extern s32 D_00011870;
 extern s32 D_00011C70;

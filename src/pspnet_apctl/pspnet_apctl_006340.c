@@ -919,7 +919,91 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006A14);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006D34);
 
+#if FW_VERSION == 100
+s32 func_000070FC(void) {
+    struct {
+        char ifname[16];
+        s32 val;
+    } req1;
+    struct {
+        char ifname[16];
+        s32 val;
+        u8 pad[0x100];
+    } req2;
+    struct {
+        char ifname[16];
+        s32 val;
+    } req3;
+    s32 err = 0;
+    s32 ret = 0;
+
+    __builtin_memset(&req1, 0, sizeof(req1));
+    strncpy(req1.ifname, D_00010DA4, 16);
+    if (_sce_pspnet_ioctl_wait(D_00013F20->sock, 0x80146972, &req1) < 0) {
+        return 0x80410380;
+    }
+    switch (req1.val) {
+    case 0:
+        err = 0x80410301;
+        break;
+    case 1:
+        err = 0x80410302;
+        break;
+    case 3:
+        err = 0x80410303;
+        break;
+    case 6:
+        err = 0x80410304;
+        break;
+    case 2:
+    case 4:
+        memset(&req2, 0, sizeof(req2));
+        strncpy(req2.ifname, D_00010DA4, 16);
+        if (_sce_pspnet_ioctl_wait(D_00013F20->sock, 0xC1146974, &req2) < 0) {
+            return 0x80410380;
+        }
+        switch (req2.val) {
+        case 0x201:
+            err = 0x80410305;
+            break;
+        case 0x202:
+            err = 0x80410306;
+            break;
+        case 0x203:
+            err = 0x80410307;
+            break;
+        }
+        break;
+    case 5:
+    default:
+        break;
+    }
+
+    __builtin_memset(&req3, 0, sizeof(req3));
+    strncpy(req3.ifname, D_00010DA4, 16);
+    if (_sce_pspnet_ioctl_wait(D_00013F20->sock, 0xC014697D, &req3) < 0) {
+        return 0x80410380;
+    }
+    switch (req3.val) {
+    case 0:
+    case 1:
+        ret = err;
+        break;
+    case 3:
+        ret = 0x80410308;
+        break;
+    case 4:
+        ret = 0x80410309;
+        break;
+    case 2:
+        ret = 0x8041030A;
+        break;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000070FC);
+#endif
 #endif
 
 #if FW_VERSION < 282
