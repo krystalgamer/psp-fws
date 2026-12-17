@@ -3099,8 +3099,8 @@ s32 func_00070C5C(void) {
     return D_0010EF10;
 }
 
-s32 paf::PhInfoList::WidgetType() {
-    return D_0010EF10;
+const char *paf::PhInfoList::WidgetType() {
+    return (const char *) D_0010EF10;
 }
 
 INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_000D83A0);
@@ -4541,8 +4541,8 @@ s32 func_00075128(void) {
     return D_0010EF18;
 }
 
-s32 paf::PhItemSpin::WidgetType() {
-    return D_0010EF18;
+const char *paf::PhItemSpin::WidgetType() {
+    return (const char *) D_0010EF18;
 }
 
 extern int D_00105610;

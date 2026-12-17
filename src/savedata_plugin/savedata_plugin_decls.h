@@ -157,12 +157,6 @@ public:
 };
 }
 namespace paf {
-class PhInfoList : public PhWidget {
-public:
-    static const char *WidgetType();
-};
-}
-namespace paf {
 class PhXmList : public PhWidget {
 public:
     static const char *WidgetType();

@@ -792,16 +792,6 @@ public:
     s32 unk4C;
 };
 #endif
-#ifdef __cplusplus
-extern "C++" {
-namespace paf {
-class PhInfoList : public PhWidget {
-public:
-    static const char *WidgetType();
-};
-}
-}
-#endif
 extern char D_000108D4[];
 extern const char D_000108E4[];
 extern const char D_000108EC[];

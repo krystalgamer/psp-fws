@@ -6305,8 +6305,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006E9D4);
 #endif
 
 #if FW_VERSION == 282
-s32 paf::PhInfoList::WidgetType() {
-    return D_000E122C;
+const char *paf::PhInfoList::WidgetType() {
+    return (const char *) D_000E122C;
 }
 #endif
 
@@ -6552,8 +6552,8 @@ s32 func_00070C5C(void) {
     return D_0010EF10;
 }
 
-s32 paf::PhInfoList::WidgetType() {
-    return D_0010EF10;
+const char *paf::PhInfoList::WidgetType() {
+    return (const char *) D_0010EF10;
 }
 #endif
 
@@ -7157,8 +7157,8 @@ s32 func_00075128(void) {
     return D_0010EF18;
 }
 
-s32 paf::PhItemSpin::WidgetType() {
-    return D_0010EF18;
+const char *paf::PhItemSpin::WidgetType() {
+    return (const char *) D_0010EF18;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00075140);

@@ -408,6 +408,17 @@ public:
     void AnimIconPlay(float);
 };
 
+class PhInfoList : public PhWidget {
+public:
+    static const char *WidgetType();
+    int SetItemNum(int);
+};
+
+class PhItemSpin : public PhSpin {
+public:
+    static const char *WidgetType();
+};
+
 class PhText : public PhWidget {
 public:
     PhText(PhWidget *parent, PhAppear *appear);
