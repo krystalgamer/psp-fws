@@ -761,6 +761,7 @@ void sceKernelAssert(s32 test, u32 lvl);
 s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
 void sceKernelRegisterAssertHandler(void (*arg0)(s32));
 void sceKernelRegisterKprintfHandler(s32 arg0, s32 arg1);
+s32 func_000119B0(u8 *buf);
 s32 sceNandCollectEcc(s32 a0, s32 a1);
 s32 sceNandEraseBlockWithRetry(u32 ppn);
 s32 sceNandReadBlockWithRetry(u32 ppn, void *user, void *spare);
