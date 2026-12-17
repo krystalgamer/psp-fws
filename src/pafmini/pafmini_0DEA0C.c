@@ -96,7 +96,87 @@ s32 func_000DEB9C(s32 arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern u8 D_0013801A[];
+extern u8 D_0013802B[];
+extern void *D_0013ABCC;
+
+s32 func_000DED0C(u8 *a0, u8 *a1) {
+    s16 len0;
+    s16 len1;
+    s16 recLen;
+    u8 *dst;
+    u8 buf0[0x20];
+    s16 ret;
+    u8 buf1[0x40];
+    s32 mode;
+    u16 outCode;
+
+    mode = 6;
+    if (*(s32 *)D_0013ABBC == 0) {
+        return -6;
+    }
+    ret = func_000DC628(a0, 0, buf0);
+    if (ret != 0) {
+        return ret;
+    }
+    ret = func_000DC5F0(a1, 0);
+    if (ret != 0) {
+        return ret;
+    }
+    func_000AF5F4(D_0013801A, buf0);
+    func_000AF5F4(D_0013802B, a1);
+    D_00137F9E = (u16)mode;
+    len0 = func_000AF598(buf0);
+    len1 = func_000AF598(a1);
+    if (func_000DE0D0(buf0, a1, 6, 0) != 0) {
+        ret = -6;
+    } else {
+        func_000AF5F4(buf1, a1);
+        recLen = len0 + len1 + 2;
+        if (func_000DD210(recLen) == 0 && func_000DD26C() < (u32)recLen) {
+            func_000DE860();
+            ret = -1;
+            goto end;
+        }
+        if (D_0013ABC8 == 0) {
+            func_000AF6B4(D_0013ABCC, 0x200, 0xFF);
+        }
+        D_0013ABC4 = 0;
+        dst = (u8 *)func_000DE3B0(buf0, recLen, &outCode);
+        *dst = (u8)(recLen - 1);
+        *dst |= (s8)-0x80;
+        dst++;
+        *dst = (u8)len0;
+        dst++;
+        func_000AF820(len0, buf0, dst);
+        dst += len0;
+        func_000AF820(len1, buf1, dst);
+        dst += len1;
+        D_0013ABC8 += recLen;
+        D_0013ABD4 = 0;
+        func_000DE860();
+        func_000DE7E0();
+        ret = outCode;
+    }
+    if (D_00138092 != 0) {
+        func_000B586C();
+        D_00137FAA = 8;
+        D_00137FAB = 8;
+        func_000B8EB4();
+    }
+    if (len0 == 1 && buf0[0] >= 0xB1 && buf0[0] < 0xDD) {
+        if (D_00138092 == 0) {
+            func_000DEA0C();
+        }
+        func_000B5EA8(&D_00137FA8, &((u32 *)(D_00106A98 + 0x230))[buf0[0]]);
+    }
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000DED0C);
+#endif
 
 extern s16 func_000DF054(u8, s16);
 
@@ -153,7 +233,101 @@ void func_000DF9B0() {
 
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000DFA40);
 
+#if FW_VERSION == 100
+typedef struct Tbl_DFF04 Tbl_DFF04;
+struct Tbl_DFF04 {
+    u8 pad[0xA];
+    s16 fA;
+};
+extern u8 D_00137EF0[];
+extern u8 D_00137BF0[];
+
+s32 func_000DFF04(s16 a0, s16 a1, u16 a2) {
+    s16 rem;
+    u16 curAttr;
+    u8 *p;
+    u8 c0;
+    u8 c1;
+    s16 isWide;
+    u16 origAttr;
+    s16 runA;
+    u16 runB;
+    u16 width;
+    s16 pos;
+    s16 runLen;
+
+    runA = 0;
+    runB = 0;
+    width = 0;
+    pos = 0;
+    while (pos < a1) {
+        curAttr = ((Tbl_DFF04 *)&D_00137C4C[a0 + pos])->fA;
+        runLen = 0;
+        do {
+            if (pos + ++runLen >= a1) {
+                break;
+            }
+        } while ((s16)curAttr == ((Tbl_DFF04 *)&D_00137C4C[a0 + pos + runLen])->fA);
+        origAttr = curAttr;
+        if ((curAttr & 0x80) == 0) {
+            curAttr = D_0013808A & 0xF0E;
+        }
+        if ((curAttr & 4) || (curAttr & 0x30)) {
+            p = (u8 *)(((Tbl_DFF04 *)&((s16 *)D_00137E1C)[a0 + pos])->fA + (s32)D_00137EF0);
+            runA = runLen;
+            if (a0 + pos + runLen == (s16)D_00137E22) {
+                runB = (u16)D_00137E24 - ((Tbl_DFF04 *)&((s16 *)D_00137E1C)[a0 + pos])->fA;
+            } else {
+                runB = ((Tbl_DFF04 *)&((s16 *)D_00137E1C)[a0 + pos + runLen])->fA - ((Tbl_DFF04 *)&((s16 *)D_00137E1C)[a0 + pos])->fA;
+            }
+        } else {
+            p = (u8 *)((a0 + pos) + (s32)D_00137BF0);
+        }
+        if ((origAttr & 0x80) == 0 && (D_0013808A & 4)) {
+            pos += runA;
+            runLen = runB;
+        } else {
+            pos += runLen;
+        }
+        if ((curAttr & 8) || (curAttr & 0x30)) {
+            width += runLen;
+            if (width > (u16)a2) {
+                if ((D_0013808A & 4) && (origAttr & 0x80) == 0) {
+                    return func_000E03A4(runA, pos, (s16)a2);
+                }
+                pos -= (u16)(width - a2);
+                return pos;
+            }
+        } else {
+            isWide = 0;
+            if ((curAttr & 2) == 0 && (curAttr & 4) == 0) {
+                isWide++;
+            }
+            rem = runLen;
+            do {
+                c0 = *p++;
+                c1 = *p++;
+                rem -= 2;
+                if (func_000DA83C(isWide, c0, c1) == 0) {
+                    p--;
+                    rem++;
+                }
+                width += 2;
+                if (width > (u16)a2) {
+                    if ((D_0013808A & 4) && (origAttr & 0x80) == 0) {
+                        return func_000E03A4(runA, pos, (s16)a2);
+                    }
+                    pos = pos - rem - 1;
+                    return pos;
+                }
+            } while (rem > 0);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000DFF04);
+#endif
 
 typedef struct W70B W70B; struct W70B { u16 pad[5]; u16 f; };
 extern s16 func_000E03A4(u16, u16, u16);
@@ -484,7 +658,135 @@ void func_000E0EC0(u8 *a, u32 b, u32 c) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E1030);
 
+#if FW_VERSION == 100
+typedef struct Elem_E19A4 Elem_E19A4;
+struct Elem_E19A4 {
+    u16 f0;
+    u16 f2;
+    u8 f4[3];
+    u8 f7;
+    u8 f8[0x34];
+    u8 *f3C;
+};
+typedef struct Slot_E19A4 Slot_E19A4;
+struct Slot_E19A4 {
+    Elem_E19A4 e[2];
+    u8 f80;
+    u8 f81;
+    u16 f82;
+};
+typedef struct Sub_E19A4 Sub_E19A4;
+struct Sub_E19A4 {
+    u8 pad0[0x39F0];
+    void *dict;
+    Slot_E19A4 prevSlot;
+    u8 pad3A78[0x3B70 - 0x3A78];
+    struct {
+        u32 pad0[2];
+        u16 tbl[0x32];
+    } s3B70;
+    u16 count;
+    u16 pad3BDE;
+    Slot_E19A4 slots[0x32];
+};
+typedef struct Ctx_E19A4 Ctx_E19A4;
+struct Ctx_E19A4 {
+    u32 f0;
+    Sub_E19A4 *f4;
+    u32 f8;
+    s32 fC;
+    s32 f10;
+};
+
+void func_000E19A4(Ctx_E19A4 *ctx, u16 idx) {
+    Sub_E19A4 *sub;
+    Slot_E19A4 *slot;
+    u8 n;
+    u16 flg;
+
+    sub = ctx->f4;
+    if (sub->count <= idx) {
+        return;
+    }
+    idx = sub->s3B70.tbl[idx];
+    slot = &sub->slots[idx];
+    n = slot->f81;
+    {
+        u32 i;
+        for (i = 0; i < n; i++) {
+            Elem_E19A4 *elem = &slot->e[i];
+            u8 *f = elem->f3C;
+            s32 r;
+            if (f[0] & 0x10) {
+                r = func_000E6F2C(ctx->fC, elem->f0, elem->f2, elem->f4, f + 1, f[0] & 0xF, elem->f8, elem->f7);
+            } else {
+                r = func_000E6F2C(ctx->fC, elem->f0, elem->f2, elem->f4, f + 1, f[0] & 0xF, f + (f[0] & 0xF) + 1, elem->f7);
+            }
+            if (r != 0) {
+                if (func_000E5A00(ctx, 0, 0, 1) == 0) {
+                    func_000E5904(ctx);
+                }
+            }
+        }
+    }
+    if (ctx->f10 != 0) {
+        u32 i;
+        u8 *f;
+        u8 *str;
+        s32 len;
+        s32 totalChars;
+        s32 totalBytes;
+        i = 0;
+        totalChars = 0;
+        totalBytes = 0;
+        f = 0;
+        for (i = 0; i < n; i++) {
+            f = slot->e[i].f3C;
+            if (f[0] & 0x10) {
+                str = slot->e[i].f8;
+                len = slot->e[i].f7;
+            } else {
+                str = f + (f[0] & 0xF) + 1;
+                len = slot->e[i].f7;
+            }
+            totalChars += func_000E5B6C(str, len);
+            totalBytes += len;
+        }
+        if (func_000E5A00(ctx, totalBytes, totalChars, 0) == 0) {
+            func_000E5904(ctx);
+        }
+    }
+    flg = func_000E902C(sub->dict, slot->e[n - 1].f0);
+    if (flg & 0x100) {
+        func_000E6058(ctx, 0, 0, 0, 0, 0, 0);
+        func_000E0D9C(ctx);
+        return;
+    }
+    {
+        Slot_E19A4 *prevSlot;
+        Elem_E19A4 *dstElem;
+        Elem_E19A4 *srcElem;
+        u8 i = 0;
+        prevSlot = &sub->prevSlot;
+        prevSlot->f81 = n;
+        prevSlot->f82 = slot->f82;
+        prevSlot->f80 = slot->f80;
+        for (i = 0; i < n; i++) {
+            dstElem = &prevSlot->e[i];
+            srcElem = &slot->e[i];
+            dstElem->f2 = srcElem->f2;
+            dstElem->f0 = srcElem->f0;
+            dstElem->f7 = srcElem->f7;
+            dstElem->f3C = srcElem->f3C;
+            func_000EAC10(dstElem->f4, srcElem->f4, 3);
+            func_000EAC10(dstElem->f8, srcElem->f8, srcElem->f7);
+            dstElem->f8[srcElem->f7] = 0;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E19A4);
+#endif
 
 extern void func_000E1E6C(s32, s32, s32);
 

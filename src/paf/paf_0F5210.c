@@ -161,7 +161,7 @@ void func_000F5E38(void *arg0) {
     *((u8 *) &D_001842A0 + D_00177EA6) = 0;
     if ((M2C_AT(arg0, u8, 0x5C) & 0x78) == 8) {
         sp8 = (M2C_AT(arg0, u8, 0x5D) << 8) + M2C_AT(arg0, u8, 0x5E);
-        func_000FC458(D_0017E870, sp8);
+        func_000FC458((struct Ctx_FC458 *)D_0017E870, sp8);
         func_000F5E18(arg0);
         return;
     }
@@ -313,7 +313,7 @@ void func_000F70DC(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void func_000F711C(s32 arg0, s32 arg1) {
-    func_000F97C0(arg0, arg1);
+    func_000F97C0((u8 *)arg0, (u8 *)arg1);
 }
 
 INCLUDE_ASM("nonmatchings/paf_0F5210", func_000F7154);
@@ -603,7 +603,86 @@ s32 func_000F9650(s32 arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_0F5210", func_000F97C0);
+extern "C" u8 D_001780AF[];
+extern "C" u8 D_0017802F;
+extern "C" u8 D_001E09E8[];
+extern "C" s32 func_000F8B84(void *, void *, s32, s32);
+extern "C" s32 func_000F7CC4(s16);
+extern "C" void func_000D0320(void);
+
+extern "C" s32 func_000F97C0(u8 *a0, u8 *a1) {
+    s16 len0;
+    s16 len1;
+    s16 recLen;
+    u8 *dst;
+    u8 buf0[0x20];
+    s16 ret;
+    u8 buf1[0x40];
+    s32 mode;
+    u16 outCode;
+
+    mode = 6;
+    if (D_0017AC40 == 0) {
+        return -6;
+    }
+    ret = ((s16 (*)(void *, s32, void *))func_000F70DC)(a0, 0, buf0);
+    if (ret != 0) {
+        return ret;
+    }
+    ret = ((s16 (*)(void *, s32))func_000F70A4)(a1, 0);
+    if (ret != 0) {
+        return ret;
+    }
+    func_000CA0A8((s32)&D_0017809E, (s32)buf0);
+    func_000CA0A8((s32)D_001780AF, (s32)a1);
+    D_00178022 = (u16)mode;
+    len0 = func_000CA04C(buf0);
+    len1 = func_000CA04C(a1);
+    if (func_000F8B84(buf0, a1, 6, 0) != 0) {
+        ret = -6;
+    } else {
+        func_000CA0A8((s32)buf1, (s32)a1);
+        recLen = len0 + len1 + 2;
+        if (func_000F7CC4(recLen) == 0 && (u32)func_000F7D20() < (u32)recLen) {
+            func_000F9314();
+            ret = -1;
+            goto end;
+        }
+        if (D_0017AC4C == 0) {
+            func_000CA168(D_0017AC50, 0x200, 0xFF);
+        }
+        D_0017AC48 = 0;
+        dst = func_000F8E64(buf0, recLen, &outCode);
+        *dst = (u8)(recLen - 1);
+        *dst |= (s8)-0x80;
+        dst++;
+        *dst = (u8)len0;
+        dst++;
+        func_000CA2D4(len0, buf0, dst);
+        dst += len0;
+        func_000CA2D4(len1, buf1, dst);
+        dst += len1;
+        D_0017AC4C += recLen;
+        D_0017AC58 = 0;
+        func_000F9314();
+        func_000F9294();
+        ret = outCode;
+    }
+    if (D_00178116 != 0) {
+        func_000D0320();
+        D_0017802E = 8;
+        D_0017802F = 8;
+        func_000D3968();
+    }
+    if (len0 == 1 && buf0[0] >= 0xB1 && buf0[0] < 0xDD) {
+        if (D_00178116 == 0) {
+            func_000F94C0();
+        }
+        func_000D095C(&D_0017802C, (u8 *)&((u32 *)(D_001E09E8 + 0x23C))[buf0[0]]);
+    }
+end:
+    return ret;
+}
 
 s16 func_000F9B08(u8 arg0, s16 arg1) {
     s16 ret = 2;
@@ -659,7 +738,96 @@ void func_000FA464(void) {
 
 INCLUDE_ASM("nonmatchings/paf_0F5210", func_000FA4F4);
 
-INCLUDE_ASM("nonmatchings/paf_0F5210", func_000FA9B8);
+struct Tbl_FA9B8 {
+    u8 pad[0xA];
+    s16 fA;
+};
+extern "C" s16 D_00177CD0[];
+extern "C" s32 func_000F52F0(s16, u8, u8);
+
+extern "C" s32 func_000FA9B8(s16 a0, s16 a1, u16 a2) {
+    s16 rem;
+    s16 curAttr;
+    u8 *p;
+    u8 c0;
+    u8 c1;
+    s16 isWide;
+    u16 origAttr;
+    s16 runA;
+    u16 runB;
+    u16 width;
+    s16 pos;
+    s16 runLen;
+
+    runA = 0;
+    runB = 0;
+    width = 0;
+    pos = 0;
+    while (pos < a1) {
+        curAttr = ((struct Tbl_FA9B8 *)&D_00177CD0[a0 + pos])->fA;
+        runLen = 0;
+        do {
+            if (pos + ++runLen >= a1) {
+                break;
+            }
+        } while (curAttr == ((struct Tbl_FA9B8 *)&D_00177CD0[a0 + pos + runLen])->fA);
+        origAttr = curAttr;
+        if ((curAttr & 0x80) == 0) {
+            curAttr = D_0017810E & 0xF0E;
+        }
+        if ((curAttr & 4) || (curAttr & 0x30)) {
+            p = (u8 *)(((struct Tbl_FA9B8 *)&(&D_00177EA0)[a0 + pos])->fA + (s32)&D_00177F74);
+            runA = runLen;
+            if (a0 + pos + runLen == D_00177EA6) {
+                runB = D_00177EA8 - ((struct Tbl_FA9B8 *)&(&D_00177EA0)[a0 + pos])->fA;
+            } else {
+                runB = ((struct Tbl_FA9B8 *)&(&D_00177EA0)[a0 + pos + runLen])->fA - ((struct Tbl_FA9B8 *)&(&D_00177EA0)[a0 + pos])->fA;
+            }
+        } else {
+            p = (u8 *)((a0 + pos) + (s32)D_00177C74);
+        }
+        if ((origAttr & 0x80) == 0 && (D_0017810E & 4)) {
+            pos += runA;
+            runLen = runB;
+        } else {
+            pos += runLen;
+        }
+        if ((curAttr & 8) || (curAttr & 0x30)) {
+            width += runLen;
+            if (width > (u16)a2) {
+                if ((D_0017810E & 4) && (origAttr & 0x80) == 0) {
+                    return func_000FAE58(runA, pos, a2);
+                }
+                pos -= (u16)(width - a2);
+                return pos;
+            }
+        } else {
+            isWide = 0;
+            if ((curAttr & 2) == 0 && (curAttr & 4) == 0) {
+                isWide++;
+            }
+            rem = runLen;
+            do {
+                c0 = *p++;
+                c1 = *p++;
+                rem -= 2;
+                if (func_000F52F0(isWide, c0, c1) == 0) {
+                    p--;
+                    rem++;
+                }
+                width += 2;
+                if (width > (u16)a2) {
+                    if ((D_0017810E & 4) && (origAttr & 0x80) == 0) {
+                        return func_000FAE58(runA, pos, a2);
+                    }
+                    pos = pos - rem - 1;
+                    return pos;
+                }
+            } while (rem > 0);
+        }
+    }
+    return 0;
+}
 
 s16 func_000FAE58(s16 arg0, s16 arg1, s16 arg2) {
     s16 i;
@@ -932,7 +1100,132 @@ void func_000FB974(u8 *arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/paf_0F5210", func_000FBAE4);
 
-INCLUDE_ASM("nonmatchings/paf_0F5210", func_000FC458);
+struct Elem_FC458 {
+    u16 f0;
+    u16 f2;
+    u8 f4[3];
+    u8 f7;
+    u8 f8[0x34];
+    u8 *f3C;
+};
+struct Slot_FC458 {
+    struct Elem_FC458 e[2];
+    u8 f80;
+    u8 f81;
+    u16 f82;
+};
+struct Sub_FC458 {
+    u8 pad0[0x39F0];
+    void *dict;
+    struct Slot_FC458 prevSlot;
+    u8 pad3A78[0x3B70 - 0x3A78];
+    struct {
+        u32 pad0[2];
+        u16 tbl[0x32];
+    } s3B70;
+    u16 count;
+    u16 pad3BDE;
+    struct Slot_FC458 slots[0x32];
+};
+struct Ctx_FC458 {
+    u32 f0;
+    struct Sub_FC458 *f4;
+    u32 f8;
+    s32 fC;
+    s32 f10;
+};
+
+extern "C" s32 func_001004B4(void *, s32, s32, s32);
+extern "C" void func_001003B8(void *);
+extern "C" u8 func_00100620(s32, u32);
+extern "C" s32 func_00100B0C(void *, u16, u16, u8 *, u32, s32, s32);
+
+extern "C" void func_000FC458(struct Ctx_FC458 *ctx, u16 idx) {
+    struct Sub_FC458 *sub;
+    struct Slot_FC458 *slot;
+    u8 n;
+    u16 flg;
+
+    sub = ctx->f4;
+    if (sub->count <= idx) {
+        return;
+    }
+    idx = sub->s3B70.tbl[idx];
+    slot = &sub->slots[idx];
+    n = slot->f81;
+    {
+        u32 i;
+        for (i = 0; i < n; i++) {
+            struct Elem_FC458 *elem = &slot->e[i];
+            u8 *f = elem->f3C;
+            s32 r;
+            if (f[0] & 0x10) {
+                r = func_001019E0(ctx->fC, elem->f0, elem->f2, elem->f4, f + 1, f[0] & 0xF, elem->f8, elem->f7);
+            } else {
+                r = func_001019E0(ctx->fC, elem->f0, elem->f2, elem->f4, f + 1, f[0] & 0xF, f + (f[0] & 0xF) + 1, elem->f7);
+            }
+            if (r != 0) {
+                if (func_001004B4(ctx, 0, 0, 1) == 0) {
+                    func_001003B8(ctx);
+                }
+            }
+        }
+    }
+    if (ctx->f10 != 0) {
+        u32 i;
+        u8 *f;
+        u8 *str;
+        s32 len;
+        s32 totalChars;
+        s32 totalBytes;
+        i = 0;
+        totalChars = 0;
+        totalBytes = 0;
+        f = 0;
+        for (i = 0; i < n; i++) {
+            f = slot->e[i].f3C;
+            if (f[0] & 0x10) {
+                str = slot->e[i].f8;
+                len = slot->e[i].f7;
+            } else {
+                str = f + (f[0] & 0xF) + 1;
+                len = slot->e[i].f7;
+            }
+            totalChars += func_00100620((s32)str, len);
+            totalBytes += len;
+        }
+        if (func_001004B4(ctx, totalBytes, totalChars, 0) == 0) {
+            func_001003B8(ctx);
+        }
+    }
+    flg = func_00103AE0(sub->dict, slot->e[n - 1].f0);
+    if (flg & 0x100) {
+        func_00100B0C(ctx, 0, 0, 0, 0, 0, 0);
+        func_000FB850((s32)ctx);
+        return;
+    }
+    {
+        struct Slot_FC458 *prevSlot;
+        struct Elem_FC458 *dstElem;
+        struct Elem_FC458 *srcElem;
+        u8 i = 0;
+        prevSlot = &sub->prevSlot;
+        prevSlot->f81 = n;
+        prevSlot->f82 = slot->f82;
+        prevSlot->f80 = slot->f80;
+        for (i = 0; i < n; i++) {
+            dstElem = &prevSlot->e[i];
+            srcElem = &slot->e[i];
+            dstElem->f2 = srcElem->f2;
+            dstElem->f0 = srcElem->f0;
+            dstElem->f7 = srcElem->f7;
+            dstElem->f3C = srcElem->f3C;
+            func_001056C4((s32)dstElem->f4, (s32)srcElem->f4, 3);
+            func_001056C4((s32)dstElem->f8, (s32)srcElem->f8, srcElem->f7);
+            dstElem->f8[srcElem->f7] = 0;
+        }
+    }
+}
 
 void func_000FC920(s32 arg0, s32 arg1, s32 arg2) {
     register s32 temp_s0;
