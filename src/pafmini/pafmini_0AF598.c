@@ -16,8 +16,8 @@ s16 func_000AF598(u8 *arg0) {
     return n;
 }
 
-void func_000AF5F4(u8 *arg0, u8 *arg1) {
-    func_000AF630(arg0, arg1, 0);
+s16 func_000AF5F4(u8 *arg0, u8 *arg1) {
+    return func_000AF630(arg0, arg1, 0);
 }
 
 s16 func_000AF630(s32 arg0, s32 arg1, u8 arg2) {

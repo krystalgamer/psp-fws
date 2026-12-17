@@ -8978,7 +8978,7 @@ void func_000C9B0C(void *);
 s32 func_000C9CE4(void *);
 s32 func_000C9FC0(s32, s32, s32);
 s16 func_000CA04C(u8 *arg0);
-void func_000CA0A8(u8 *arg0, u8 *arg1);
+s16 func_000CA0A8(u8 *arg0, u8 *arg1);
 s16 func_000CA0E4(s32 arg0, s32 arg1, u8 arg2);
 void func_000CA158(void);
 void func_000CA168(u8 *arg0, s16 arg1, u8 arg2);

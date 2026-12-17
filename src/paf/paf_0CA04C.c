@@ -334,8 +334,8 @@ s16 func_000CA04C(u8 *arg0) {
     return n;
 }
 
-void func_000CA0A8(u8 *arg0, u8 *arg1) {
-    func_000CA0E4(arg0, arg1, 0);
+s16 func_000CA0A8(u8 *arg0, u8 *arg1) {
+    return func_000CA0E4(arg0, arg1, 0);
 }
 
 s16 func_000CA0E4(s32 arg0, s32 arg1, u8 arg2) {
