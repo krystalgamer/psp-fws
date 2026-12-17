@@ -1980,7 +1980,49 @@ loop:
 
 INCLUDE_ASM("nonmatchings/umdman", func_00002884);
 
+#if FW_VERSION == 100
+s32 func_00002BC4(void) {
+    SceUmdDrive *drv;
+    s8 unit;
+    s32 ret;
+    s32 intr;
+
+    sceKernelWaitSema(D_0000EB40, 1, NULL);
+    if (func_00001968() == 0) {
+        drv = sceUmdManStart(0);
+        sceAtaScanDevice(drv->ataDrive);
+        sceAtaSelectDevice(drv->ataDrive->driveId);
+        func_000019DC(1);
+    }
+    drv = sceUmdManGetUmdDrive(0);
+    unit = drv->ataDrive->driveId;
+    sceAtaClearDriveStat(unit, 0x10);
+    sceAtaSetDriveStat(unit, 0x40);
+    sceAta_driver_C144826E(sceUmdManRandTranslationReply);
+    sceUmdManGetUmdDrive(0);
+    ret = func_00003800(0);
+    if (__builtin_expect(ret != 0, 0)) {
+        intr = sceKernelCpuSuspendIntr();
+        if (ret == (s32)0x802110A0 || ret == (s32)0x802110A1) {
+            D_0000EB10 = 0x80210003;
+        } else {
+            D_0000EB10 = ret;
+        }
+        sceKernelCpuResumeIntr(intr);
+    } else {
+        intr = sceKernelCpuSuspendIntr();
+        D_0000EB10 = 0;
+        sceKernelCpuResumeIntr(intr);
+    }
+    sceAtaClearDriveStat(unit, 0x40);
+    sceAtaSetDriveStat(unit, 0x10);
+    func_000019DC(1);
+    sceKernelSignalSema(D_0000EB40, 1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman", func_00002BC4);
+#endif
 #endif
 
 #if FW_VERSION == 100
