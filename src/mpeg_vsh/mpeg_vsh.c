@@ -1195,7 +1195,55 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegRingbufferPut);
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00003B90);
 
+#if FW_VERSION == 100
+s32 sceMpegRingbufferAvailableSize(void *_rb) {
+    SceMpegRingbuffer *rb = (SceMpegRingbuffer *)_rb;
+    SceMpeg *mp = rb->mp;
+    MpegSys *sys = mp->sys;
+    s32 pos;
+    s32 ret;
+    s32 i;
+    s32 used;
+
+    ret = func_00001FC8(mp);
+    if (ret != 0) {
+        return ret;
+    }
+    func_000079D8(sys->sema);
+    if (rb->iDataPackNum == rb->iPackNum) {
+        func_00007A68(sys->sema);
+        return 0;
+    }
+    pos = rb->iRead;
+    for (i = 0; i < 0x70; i++) {
+        StreamEntry *e = &sys->streams[i];
+        if (e->stream == (MpegStream *)-1) {
+            continue;
+        }
+        if (e->unk4 == -1) {
+            continue;
+        }
+        func_00003794(rb, &pos, *(s32 *)(e->unk4 + 0x24));
+        if (pos == -1) {
+            break;
+        }
+    }
+    if (pos == -1) {
+        used = rb->iPackNum - rb->iDataPackNum;
+    } else if (rb->iWrite < rb->iRead) {
+        used = rb->iRead - pos;
+    } else if (rb->iRead >= pos) {
+        used = rb->iRead - pos;
+    } else {
+        used = (rb->iPackNum - pos) + rb->iRead;
+    }
+    ret = (rb->iPackNum - rb->iDataPackNum) - used;
+    func_00007A68(sys->sema);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegRingbufferAvailableSize);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
