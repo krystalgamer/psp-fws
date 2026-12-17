@@ -1548,7 +1548,117 @@ s32 sceMpeg_C345DED2(s32 _p0, s32 _p1)
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpeg_C345DED2);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+typedef struct AuInfoTyped {
+    u32 unk0[3];
+    u32 ptsMSB;
+    u32 pts;
+    u32 dtsMSB;
+    u32 dts;
+    u8 *data;
+    s32 size;
+    u32 unk24[2];
+} AuInfoTyped;
+
+s32 sceMpegGetAtracAu(void *_p0, void *_p1, void *_p2, void *_p3) {
+    SceMpeg *mp = (SceMpeg *)_p0;
+    MpegStream *stream = (MpegStream *)_p1;
+    SceMpegAu *au = (SceMpegAu *)_p2;
+    void **outPtr = (void **)_p3;
+    MpegSys *sys = mp->sys;
+    AuInfoTyped auInfo;
+    s32 count;
+    StreamEntry *e;
+    s32 ret;
+
+    ret = func_00001FC8(mp);
+    if (ret != 0) {
+        return ret;
+    }
+    func_000079D8(sys->sema);
+    e = func_00001310(stream->id, mp->sys, 1);
+    if (e == (StreamEntry *)-1) {
+        func_00007A68(sys->sema);
+        return SCE_MPEG_ERROR_INVALID_VALUE;
+    }
+    func_000022B4(e, 0, 1, &auInfo, &count);
+    if (count != 1) {
+        func_00007A68(sys->sema);
+        return 0x80618001;
+    }
+    if (stream->unk2C == 0 || stream->unk38 != 0) {
+        s32 off;
+        s32 avail;
+        u8 *dst;
+        s32 pktIdx;
+
+        if (stream->unk2C == 0) {
+            au->iEsSize = 0;
+        }
+        for (;;) {
+            func_000022B4(e, 0, 1, &auInfo, &count);
+            if (count != 1) {
+                func_00007A68(sys->sema);
+                return 0x80618001;
+            }
+            {
+                u8 *hdr = auInfo.data;
+                if (stream->unk18 & 1) {
+                    stream->unk1C = func_00009530(hdr + 2);
+                    if (stream->unk1C == -1) {
+                        func_0000237C(e, 1, &count);
+                        continue;
+                    }
+                    au->ptsMSB = auInfo.ptsMSB;
+                    au->pts = auInfo.pts;
+                    au->dtsMSB = auInfo.dtsMSB;
+                    au->dts = auInfo.dts;
+                    stream->unk18 = 0;
+                } else {
+                    au->dtsMSB = -1;
+                    au->ptsMSB = -1;
+                    au->dts = -1;
+                    au->pts = -1;
+                }
+            }
+            break;
+        }
+        off = stream->unk1C + 4;
+        avail = auInfo.size - off;
+        if (stream->unk38 == 0) {
+            stream->unk38 = 4;
+        }
+        dst = &stream->hdr[4 - stream->unk38];
+        pktIdx = 1;
+        for (;;) {
+            if (avail >= stream->unk38) {
+                __builtin_memcpy(dst, auInfo.data + off, stream->unk38);
+                stream->unk38 = 0;
+                stream->unk24 = func_000055EC(stream->hdr) - stream->unk2C + 8;
+                break;
+            }
+            __builtin_memcpy(dst, auInfo.data + off, avail);
+            dst += avail;
+            stream->unk38 -= avail;
+            func_000022B4(e, pktIdx, 1, &auInfo, &count);
+            pktIdx++;
+            if (count != 1) {
+                stream->unk24 = 4;
+                stream->unk34 = 1;
+                break;
+            }
+            off = 4;
+            avail = auInfo.size - 4;
+        }
+    }
+    ret = func_00004D2C(mp, stream, 1, au);
+    func_00007A68(sys->sema);
+    if (ret == 0 && outPtr != NULL) {
+        *outPtr = (u8 *)au->pEsBuf + 8;
+    }
+    return ret;
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegGetAtracAu);
 #endif
 
