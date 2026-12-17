@@ -30,7 +30,7 @@ typedef struct SceSysmemUidCB {
 
 /* "MsgPipe" uid type data (partial) */
 typedef struct SceMsgPipe {
-    s32 unk0;
+    void *unk0;
     s32 unk4; /* 0x04: who waits: 1 = senders, 2 = receivers, 0 = nobody */
     u8 *buf; /* 0x08 */
     u8 *writePtr; /* 0x0C */
