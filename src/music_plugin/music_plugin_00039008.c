@@ -94,9 +94,51 @@ extern "C" s32 func_00039228(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
 INCLUDE_ASM("nonmatchings/music_plugin_00039008", func_00039228);
 #endif
 
-INCLUDE_ASM("nonmatchings/music_plugin_00039008", func_0003942C);
+extern "C" void func_0003942C(s32 *arg0, s32 arg1) {
+    s32 track;
+    if (D_00063070.unk20 == 3 || D_00063070.unk20 == 5) {
+        track = D_00063070.unk0;
+    } else {
+        track = 1;
+    }
+    s32 u18 = D_00063070.unk18;
+    D_00063070.unk20 = 0;
+    s32 neg = -1;
+    if (func_00039228(1, track, u18, neg, neg, 1) == 0) {
+        D_00063070.unk24 = neg;
+        D_00063070.unk18 = u18;
+        D_00063070.unk4 = track;
+        D_00063070.unk28 = neg;
+        D_00063070.unk8 = 0;
+    } else {
+        D_00063070.unk4 = track;
+        D_00063070.unk8 = 0;
+        *arg0 = arg1;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00039008", func_000394F8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00039008", func_000396B4);
+extern "C" s32 func_000396B4(s32 *arg0, M2C_UNK arg1) {
+    s32 u4 = D_00063070.unk4;
+    s32 uC = D_00063070.unkC;
+    s32 u10 = D_00063070.unk10;
+    s32 r = func_00039228(0, u4, 1, uC, u10, 1);
+    s32 one = 1;
+    if (r == 0) {
+        D_00063070.unk18 = one;
+        D_00063070.unk8 = uC;
+        D_00063070.unk24 = uC;
+        D_00063070.unk28 = u10;
+    } else {
+        D_00063070.unk24 = -1;
+        D_00063070.unk28 = -1;
+        D_00063070.unkC = -1;
+        D_00063070.unk8 = 0;
+        D_00063070.unk10 = -1;
+        D_00063070.unk18 = one;
+        *arg0 = (s32) arg1;
+    }
+    return r;
+}
 #endif
