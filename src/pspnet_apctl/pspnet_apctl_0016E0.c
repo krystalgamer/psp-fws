@@ -2176,7 +2176,117 @@ s32 func_00002FAC(SceNetDhcpCtx *dc, s32 prev) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00002B04);
+s32 func_00002B04(SceNetDhcpCtx *dc, s32 prev) {
+    u8 msg[0x100];
+    s32 now;
+    s32 wait;
+    s32 n;
+    s32 ret;
+    u8 *p;
+    u8 *q;
+    s8 *opt;
+
+    if (prev == 4) {
+        dc->interval = dc->initInterval;
+    } else {
+        dc->interval += (u32)sceNetRand() % (u32)(dc->interval * 2);
+        if (dc->maxInterval < dc->interval) {
+            dc->interval = dc->maxInterval / 2 + (u32)sceNetRand() % (u32)dc->maxInterval;
+        }
+    }
+    now = sceNetGetSystemClockSec();
+    if (now < 0) {
+        return 0x80410586;
+    }
+    if (now >= dc->unkF98 + dc->lease->unk3E4) {
+        return 6;
+    }
+    wait = dc->unkF98 + dc->lease->unk3E4 - now;
+    wait = __builtin_allegrex_min(wait, dc->interval);
+    for (; wait > 0; wait--) {
+        n = sceNetBpfRead(dc->bpf, dc->rxBuf, dc->rxLen);
+        if (n < 0) {
+            return 0x80410582;
+        }
+        if (sceKernelPollSema(dc->sema, 1) == 0) {
+            func_00005D14(dc, 5, 0);
+        }
+        for (p = dc->rxBuf; n > 0; n -= p - q) {
+            u32 hl = *(u16 *)(p + 0x10);
+
+            q = p;
+            dc->rx.ether = p + hl;
+            dc->rx.ip = dc->rx.ether + 14;
+            dc->rx.udp = (SceNetDhcpUdpHdr *)(p + (hl + (dc->rx.ether[14] & 0xF) * 4) + 14);
+            dc->rx.bootp = p + (hl + (dc->rx.ether[14] & 0xF) * 4) + 22;
+            if (func_00003CD0(dc) == 0) {
+                opt = func_00006FC8(dc->rx.bootp, (u16)__builtin_allegrex_wsbh(dc->rx.udp->len) - 8, 53);
+                if (opt != NULL) {
+                    if (opt[2] == 6) {
+                        func_00007504(msg, 0, sizeof(msg));
+                        opt = func_00006FC8(dc->rx.bootp, (u16)__builtin_allegrex_wsbh(dc->rx.udp->len) - 8, 56);
+                        if (opt != NULL) {
+                            func_0000708C((u8 *)opt + 2, msg, opt[1]);
+                        }
+                        func_00005290(dc->lease);
+                        dc->lease = NULL;
+                        return 0x80410505;
+                    }
+                    if (opt[2] == 5) {
+                        if (func_00006870(dc->rx.bootp, (u16)__builtin_allegrex_wsbh(dc->rx.udp->len) - 8) == 0) {
+                            ret = func_00004AEC(dc->rx.bootp, (u16)__builtin_allegrex_wsbh(dc->rx.udp->len) - 8, dc->lease);
+                            if (ret < 0) {
+                                return ret;
+                            }
+                            dc->unkF98 = sceNetGetSystemClockSec();
+                            if (dc->unkF98 < 0) {
+                                return 0x80410586;
+                            }
+                            func_000045B8(dc, &dc->lease->yiaddr);
+                            if (dc->callback != NULL) {
+                                dc->callback(2, 0);
+                            }
+                            if (dc->sock >= 0) {
+                                sceNetInetClose(dc->sock);
+                                dc->sock = -1;
+                            }
+                            return 4;
+                        }
+                    }
+                }
+            }
+            p += (*(u16 *)(p + 0x10) + *(u32 *)(p + 8) + 3) & ~3;
+        }
+    }
+    now = sceNetGetSystemClockSec();
+    if (now < 0) {
+        return 0x80410586;
+    }
+    if (now >= dc->unkF98 + dc->lease->unk3E4) {
+        ret = func_00005678(dc, 6);
+        if (ret < 0) {
+            return ret;
+        }
+        if (sceNetBpfWrite(dc->bpf, dc->pkt, dc->pktLen) < dc->pktLen) {
+            return 0x80410582;
+        }
+        return 6;
+    }
+    if (dc->lease->unk3E8 == 0) {
+        return 0x80410502;
+    }
+    dc->sock = func_00006050(dc->sock);
+    if (dc->sock < 0) {
+        return dc->sock;
+    }
+    ret = func_00004704(dc->sock, (SceNetInAddrPacked *)&dc->lease->unk3E8, dc->tx.bootp);
+    if (ret < 0) {
+        sceNetInetClose(dc->sock);
+        dc->sock = -1;
+        return ret;
+    }
+    return 5;
+}
 
 s32 func_00002F50(SceNetDhcpCtx *dc, s32 prev) {
     u8 msg[0x100];
@@ -2564,7 +2674,157 @@ INCLUDE_RODATA("nonmatchings/pspnet_apctl_0016E0", D_00010AE0);
 INCLUDE_RODATA("nonmatchings/pspnet_apctl_0016E0", D_00010AFC);
 #endif
 
+#if FW_VERSION == 100
+s32 func_000051A0(const char *ifname, void *func, s32 stackSize, s32 prio, s32 timeout, SceNetApctlIpParam *param) {
+    struct {
+        char ifr_name[16];
+        u8 pad[16];
+    } ifr;
+    struct {
+        s32 tv_sec;
+        s32 tv_usec;
+    } tv;
+    u8 ethAddr[6];
+    SceNetDhcpCtx *dc = &D_00008B38;
+    s32 ret = 0x80410580;
+    SceUID thid = -1;
+    s32 bpf = -1;
+    s32 arpBpf = -1;
+    SceUID sema = -1;
+
+    if (D_00008134 > 0) {
+        goto fail;
+    }
+    bpf = sceNetBpfOpen();
+    if (bpf < 0) {
+        ret = 0x80410582;
+        goto fail;
+    }
+    arpBpf = sceNetBpfOpen();
+    if (arpBpf < 0) {
+        ret = 0x80410582;
+        goto fail;
+    }
+    memset(dc, 0, sizeof(SceNetDhcpCtx));
+    strncpy(dc->ifname, ifname, sizeof(dc->ifname));
+    dc->timeout = timeout;
+    dc->htype = 1;
+    dc->bpf = bpf;
+    dc->arpBpf = arpBpf;
+    dc->sock = -1;
+    dc->initInterval = 3;
+    dc->maxInterval = 15;
+    dc->hlen = 6;
+    ret = sceNetConfigGetEtherAddr(dc->ifname, ethAddr);
+    if (ret < 0) {
+        goto fail;
+    }
+    memcpy(dc->hwaddr, ethAddr, dc->hlen);
+    dc->cid[0] = dc->htype;
+    dc->cid[1] = dc->hlen;
+    dc->cidHw = dc->hwaddr;
+    dc->opt.clientId = dc->cid;
+    dc->opt.paramReq[1] = 1;
+    dc->opt.paramReq[2] = 3;
+    dc->opt.paramReq[3] = 28;
+    dc->opt.paramReq[4] = 6;
+    dc->opt.paramReq[0] = 5;
+    dc->opt.paramReq[5] = 15;
+    dc->callback = func;
+    if (param != NULL) {
+        if (strlen((char *)param + 4) >= 0x100 || strlen((char *)param + 0x14) >= 0x100) {
+        err_param:
+            ret = 0x80410584;
+            goto fail;
+        }
+        if (strlen((char *)param + 0x24) >= 0x100) {
+            goto err_param;
+        }
+    }
+    dc->param = param;
+    dc->rxLen = 0x5DC;
+    if (sceNetBpfIoctl(dc->bpf, 0xC0044266, &dc->rxLen) < 0) {
+        ret = 0x80410582;
+        goto fail;
+    }
+    memset(dc->rxBuf, 0, dc->rxLen);
+    dc->unkBD4 = 0x5DC;
+    if (sceNetBpfIoctl(dc->arpBpf, 0xC0044266, &dc->unkBD4) < 0) {
+        ret = 0x80410582;
+        goto fail;
+    }
+    memset(dc->unk5F8, 0, dc->unkBD4);
+    memset(&ifr, 0, sizeof(ifr));
+    strncpy(ifr.ifr_name, dc->ifname, sizeof(ifr.ifr_name));
+    if (sceNetBpfIoctl(dc->bpf, 0x8020426C, &ifr) < 0) {
+        ret = 0x80410582;
+        goto fail;
+    }
+    if (sceNetBpfIoctl(dc->arpBpf, 0x8020426C, &ifr) < 0) {
+        ret = 0x80410582;
+        goto fail;
+    }
+    if (sceNetBpfIoctl(dc->bpf, 0x80084267, D_000081C8) < 0) {
+        ret = 0x80410582;
+        goto fail;
+    }
+    tv.tv_sec = 1;
+    tv.tv_usec = 0;
+    if (sceNetBpfIoctl(dc->bpf, 0x8008426D, &tv) < 0) {
+        ret = 0x80410582;
+        goto fail;
+    }
+    tv.tv_sec = 1;
+    tv.tv_usec = 0;
+    if (sceNetBpfIoctl(dc->arpBpf, 0x8008426D, &tv) < 0) {
+        ret = 0x80410582;
+        goto fail;
+    }
+    dc->pktLen = sizeof(dc->pkt);
+    memset(dc->unkBD8, 0, sizeof(dc->unkBD8) + sizeof(dc->pkt));
+    dc->tx.ether = dc->pkt;
+    dc->tx.ip = dc->pkt + 14;
+    dc->tx.udp = (SceNetDhcpUdpHdr *)(dc->pkt + 34);
+    dc->tx.bootp = dc->pkt + 42;
+    sema = sceKernelCreateSema("SceNetDhcpClient", 0, 0, 1, NULL);
+    if (sema < 0) {
+        ret = sema;
+        goto fail;
+    }
+    dc->sema = sema;
+    thid = sceKernelCreateThread("sceNetDhcpClient", func_00003754, prio, stackSize, 0, NULL);
+    if (thid < 0) {
+        ret = thid;
+        goto fail;
+    }
+    ret = sceKernelStartThread(thid, 0, NULL);
+    if (ret < 0) {
+        goto fail;
+    }
+    dc->thid = thid;
+    D_00008134 = 1;
+    return ret;
+
+fail:
+    func_00004424(ifname);
+    if (thid >= 0) {
+        sceKernelTerminateThread(thid);
+        sceKernelDeleteThread(thid);
+    }
+    if (sema >= 0) {
+        sceKernelDeleteSema(sema);
+    }
+    if (bpf >= 0) {
+        sceNetBpfClose(bpf);
+    }
+    if (arpBpf >= 0) {
+        sceNetBpfClose(arpBpf);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_000051A0);
+#endif
 
 #if FW_VERSION == 201
 s32 func_00004F14(SceSize args, void *argp) {

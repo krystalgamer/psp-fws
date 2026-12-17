@@ -780,6 +780,7 @@ void sceBzero(void *s, u32 n) __asm__("bzero");
 s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
 void sceKernelRegisterAssertHandler(void (*arg0)(s32));
 void sceKernelRegisterKprintfHandler(s32 arg0, s32 arg1);
+s32 sceNandCalcEcc(u8 *buf);
 s32 sceNandCollectEcc(s32 a0, s32 a1);
 s32 sceNandEraseBlockWithRetry(u32 ppn);
 s32 sceNandReadBlockWithRetry(u32 ppn, void *user, void *spare);

@@ -656,7 +656,170 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00011968);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+static __inline void in_prefixlen2mask(struct in_addr *mask, s32 len) {
+    u8 *p = (u8 *)mask;
+    s32 i;
+
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0;
+    p[3] = 0;
+    for (i = 0; i < len / 8; i++) {
+        p[i] = 0xFF;
+    }
+    if (len % 8) {
+        p[i] = (0xFF00 >> (len % 8)) & 0xFF;
+    }
+}
+
+s32 func_0001184C(struct socket *so, u32 cmd, void *data, struct ifnet *ifp) {
+    struct if_laddrreq *iflr = (struct if_laddrreq *)data;
+    struct ifaddr *ifa;
+    struct sockaddr *sa;
+
+    switch (cmd) {
+    case 0xC118691D: /* SIOCGLIFADDR */
+        if ((iflr->flags & 0x8000) == 0) {
+            break;
+        }
+        /* fall through */
+    case 0x8118691C: /* SIOCALIFADDR */
+    case 0x8118691E: /* SIOCDLIFADDR */
+        sa = (struct sockaddr *)&iflr->addr;
+        if (sa->sa_family != AF_INET) {
+            return 0x16;
+        }
+        if (sa->sa_len != sizeof(struct sockaddr_in)) {
+            return 0x16;
+        }
+        sa = (struct sockaddr *)&iflr->dstaddr;
+        if (sa->sa_family != 0 && sa->sa_family != AF_INET) {
+            return 0x16;
+        }
+        if (sa->sa_len != 0 && sa->sa_len != sizeof(struct sockaddr_in)) {
+            return 0x16;
+        }
+        break;
+    default:
+        return 0x5F;
+    }
+
+    if (iflr->prefixlen > 32) {
+        return 0x16;
+    }
+
+    switch (cmd) {
+    case 0x8118691C: /* SIOCALIFADDR */
+    {
+        struct in_aliasreq ifra;
+
+        if (iflr->flags & 0x8000) {
+            return 0x16;
+        }
+        memset(&ifra, 0, sizeof(ifra));
+        bcopy(iflr->iflr_name, ifra.ifra_name, sizeof(ifra.ifra_name));
+        bcopy(&iflr->addr, &ifra.ifra_addr, iflr->addr.ss_len);
+        if (iflr->dstaddr.ss_family) {
+            bcopy(&iflr->dstaddr, &ifra.ifra_broadaddr, iflr->dstaddr.ss_len);
+        }
+        ifra.ifra_mask.sin_family = AF_INET;
+        ifra.ifra_mask.sin_len = sizeof(struct sockaddr_in);
+        in_prefixlen2mask(&ifra.ifra_mask.sin_addr, iflr->prefixlen);
+        return in_control(so, 0x8040691A, &ifra, ifp);
+    }
+    case 0xC118691D: /* SIOCGLIFADDR */
+    case 0x8118691E: /* SIOCDLIFADDR */
+    {
+        struct in_addr mask;
+        struct in_addr candidate;
+        struct in_addr match;
+        s32 matchall;
+
+        memset(&mask, 0, sizeof(mask));
+        if (iflr->flags & 0x8000) {
+            in_prefixlen2mask(&mask, iflr->prefixlen);
+            sa = (struct sockaddr *)&iflr->addr;
+            match.s_addr = ((struct sockaddr_in *)sa)->sin_addr.s_addr & mask.s_addr;
+            if (match.s_addr != ((struct sockaddr_in *)sa)->sin_addr.s_addr) {
+                return 0x16;
+            }
+            matchall = 1;
+        } else {
+            if (cmd == 0xC118691D) {
+                matchall = 0;
+            } else {
+                in_prefixlen2mask(&mask, 32);
+                sa = (struct sockaddr *)&iflr->addr;
+                match.s_addr = ((struct sockaddr_in *)sa)->sin_addr.s_addr;
+                matchall = 1;
+            }
+        }
+
+        for (ifa = ifp->if_addrlist.tqh_first; ifa != NULL; ifa = ifa->ifa_list.tqe_next) {
+            if (ifa->ifa_addr->sa_family != 24) {
+                continue;
+            }
+            if (!matchall) {
+                break;
+            }
+            candidate.s_addr = ((struct sockaddr_in *)ifa)->sin_addr.s_addr & mask.s_addr;
+            if (candidate.s_addr == match.s_addr) {
+                break;
+            }
+        }
+        if (ifa == NULL) {
+            return 0x7D;
+        }
+
+        if (cmd == 0xC118691D) {
+            u8 *p;
+            u32 i;
+            s32 len;
+
+            bcopy(&((struct in_ifaddr *)ifa)->ia_addr, &iflr->addr, ((struct in_ifaddr *)ifa)->ia_addr.sin_len);
+            if (ifp->if_flags & 0x10) {
+                bcopy(&((struct in_ifaddr *)ifa)->ia_dstaddr, &iflr->dstaddr, ((struct in_ifaddr *)ifa)->ia_dstaddr.sin_len);
+            } else {
+                memset(&iflr->dstaddr, 0, sizeof(iflr->dstaddr));
+            }
+            p = (u8 *)&((struct in_ifaddr *)ifa)->ia_sockmask.sin_addr;
+            for (i = 0; i < 4; i++) {
+                if (p[i] != 0xFF) {
+                    break;
+                }
+            }
+            len = 0;
+            if (i < 4) {
+                for (len = 0; len < 8; len++) {
+                    if ((p[i] & (0x80 >> len)) == 0) {
+                        break;
+                    }
+                }
+            }
+            iflr->prefixlen = i * 8 + len;
+            iflr->flags = 0;
+            return 0;
+        } else {
+            struct in_aliasreq ifra;
+
+            memset(&ifra, 0, sizeof(ifra));
+            bcopy(iflr->iflr_name, ifra.ifra_name, sizeof(ifra.ifra_name));
+            bcopy(&((struct in_ifaddr *)ifa)->ia_addr, &ifra.ifra_addr, ((struct in_ifaddr *)ifa)->ia_addr.sin_len);
+            if (ifp->if_flags & 0x10) {
+                bcopy(&((struct in_ifaddr *)ifa)->ia_dstaddr, &ifra.ifra_broadaddr, ((struct in_ifaddr *)ifa)->ia_dstaddr.sin_len);
+            }
+            bcopy(&((struct in_ifaddr *)ifa)->ia_sockmask, &ifra.ifra_broadaddr, ((struct in_ifaddr *)ifa)->ia_sockmask.sin_len);
+            return in_control(so, 0x80206919, &ifra, ifp);
+        }
+    }
+    default:
+        return 0x5F;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_0001184C);
+#endif
 #endif
 
 #if FW_VERSION >= 282

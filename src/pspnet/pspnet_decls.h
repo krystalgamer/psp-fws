@@ -222,9 +222,11 @@ struct ifnet {
     s16 if_flags;                       /* 0x30 IFF_* */
     u8 unk32[0x38 - 0x32];
     struct if_data if_data;             /* 0x38 */
-    u8 unk58[0x88 - 0x58];
+    u8 unk58[0x80 - 0x58];
+    u64 if_ibytes;                      /* 0x80 if_data.ifi_ibytes */
     u64 if_obytes;                      /* 0x88 if_data.ifi_obytes */
-    u8 unk90[0xB0 - 0x90];
+    u64 if_imcasts;                     /* 0x90 if_data.ifi_imcasts */
+    u8 unk98[0xB0 - 0x98];
     s32 (*if_output)();                 /* 0xB0 */
     void (*if_input)();                 /* 0xB4 */
     void (*if_start)();                 /* 0xB8 */
@@ -360,6 +362,51 @@ struct SceNetIfreq1 { char ifr_name[IFNAMSIZ]; s32 args[1]; };
 struct SceNetIfreq2 { char ifr_name[IFNAMSIZ]; s32 args[2]; };
 struct SceNetIfreq3 { char ifr_name[IFNAMSIZ]; s32 args[3]; };
 struct SceNetIfreq4 { char ifr_name[IFNAMSIZ]; s32 args[4]; };
+
+struct SceNet80211ScanParam {
+    u32 bssType;            /* 0x00 */
+    u8 pad04[6];            /* 0x04 */
+    u8 channels[14];        /* 0x0A */
+    u8 ssidLen;             /* 0x18 */
+    u8 pad19[3];            /* 0x19 */
+    u8 ssid[32];            /* 0x1C */
+    u32 unk3C;              /* 0x3C */
+    u32 unk40;              /* 0x40 */
+    u32 unk44;              /* 0x44 */
+    u32 unk48;              /* 0x48 */
+};
+
+struct SceNet80211WepKey {
+    u32 keyType;            /* 0x00 */
+    u8 key[16];             /* 0x04 */
+};
+
+struct SceNet80211Auth {
+    u32 mode;               /* 0x00 */
+    u32 wepFlag;            /* 0x04 */
+    u32 unk08;              /* 0x08 */
+    struct SceNet80211WepKey keys[4]; /* 0x0C */
+    u8 pad5C[0x44];         /* 0x5C..0x9F */
+};
+
+struct SceNet80211BssDesc {
+    u8 bssid[8];            /* 0x00 */
+    u8 ssid[32];            /* 0x08 */
+    u8 pad28[0x28];         /* 0x28 */
+};
+
+struct SceNet80211BssNode {
+    struct SceNet80211BssNode *next; /* 0x00 */
+    struct SceNet80211BssDesc desc;  /* 0x04 */
+    u8 pad54[0x54];                  /* 0x54..0xA7 */
+};
+
+struct SceNet80211JoinParam {
+    struct SceNet80211BssDesc desc;  /* 0x00 */
+    u8 pad50[0x14];                  /* 0x50..0x63 */
+};
+
+extern struct SceNet80211BssNode D_0000A190[16];
 
 /* sceNetConfig{Get,Set}IfEvent* data (ifr_data) */
 struct SceNetIfEvent {
@@ -846,7 +893,14 @@ s32 sceNetGetMallocStat(void *stat);
 s32 sceNetGetMallocStatInternal(void *stat);
 u32 sceNetGetSystemClockSec(void);
 s64 sceNetGetSystemClockUsec(void);
+s32 sceNetIfhandleGetAttachEther(struct ifnet **ifp, s32 *sema);
+s32 sceNetIfhandleGetDetachEther(struct ifnet **ifp, s32 *sema);
+struct mbuf *sceNetIfhandleIfDequeue(void);
+s32 sceNetIfhandleIfDown(struct ifnet *ifp);
+s32 sceNetIfhandleIfIoctl(struct ifnet *ifp, u32 cmd, void *data);
 s32 sceNetIfhandleIfStart(struct ifnet *ifp, struct mbuf *m);
+s32 sceNetIfhandleIfUp(struct ifnet *ifp);
+s32 func_000071FC(struct ifnet *ifp, u32 cmd, void *data);
 s32 sceNetIfhandlePollSema(s32 sema, s32 n);
 s32 sceNetIfhandleSignalSema(s32 sema, s32 n);
 M2C_UNK sceNetIfhandleTerm();
@@ -856,6 +910,7 @@ M2C_UNK sceNetIfhandle_lib_29ED84C5();
 char *sceNetIndex(const char *s, s32 c);
 s32 sceNetInit(s32 poolSize, s32 calloutPrio, s32 calloutStack, s32 netintrPrio, s32 netintrStack);
 char sceNetLook_ctype_table(s32 c);
+void sceNetMAdj(struct mbuf *m, s32 req_len);
 void sceNetMFreem(struct mbuf *m);
 void *sceNetMallocInternal(u32 size);
 void *sceNetMemchr(const void *s, s32 c, s32 n);
