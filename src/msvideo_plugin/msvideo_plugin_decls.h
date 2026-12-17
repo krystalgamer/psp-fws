@@ -42,16 +42,6 @@ namespace vsh {
 #endif
 
 #ifdef __cplusplus
-namespace paf {
-class PhButton {
-public:
-    virtual ~PhButton();
-    int IsInherit(char const *) const;
-};
-}
-#endif
-
-#ifdef __cplusplus
 /* a message of the CMsgQue ring buffer ("CMsgQue : Queue Full") */
 typedef struct CMsg {
     s32 type;

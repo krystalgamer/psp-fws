@@ -983,19 +983,6 @@ public:
 };
 }
 namespace paf {
-class PhButton : public PhWidget {
-public:
-    PhButton(PhWidget *parent, PhAppear *appear);
-    virtual ~PhButton();
-    int HandleKeycodeEvent(PhEvent *);
-    s32 IsInherit(char const*) const;
-    s32 WidgetType();
-    s32 HandleFocusSwitchEvent(paf::PhEvent*);
-    int HandleFocusOutEvent(paf::PhEvent*);
-    int SetFocus(paf::PhEvent*, bool);
-};
-}
-namespace paf {
 class PhClock {
 public:
 #if FW_VERSION == 100
@@ -1037,15 +1024,6 @@ namespace paf {
 class PhItemSpin {
 public:
     s32 WidgetType();
-};
-}
-namespace paf {
-class PhLabelText {
-public:
-    void ReleaseSurface();
-    void SetPrivateSurfacePool(paf::SurfacePool*);
-    float GetTextWidth() const;
-    void SetColumnOffset(float);
 };
 }
 extern "C++" {
@@ -1111,13 +1089,6 @@ public:
     int SetValue(float);
     int SetMaxValue(float);
     int ChangeValue(float, float, int);
-};
-}
-namespace paf {
-class PhScroll {
-public:
-    s32 WidgetType();
-    void SetShadowRender(paf::PhSRender*);
 };
 }
 namespace paf {

@@ -6101,8 +6101,8 @@ s32 func_00055FC4(void) {
     return D_000E1224;
 }
 
-s32 paf::PhButton::WidgetType() {
-    return D_000E1224;
+const char *paf::PhButton::WidgetType() {
+    return (const char *) D_000E1224;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhButtonC2EPNS_8PhWidgetEPNS_8PhAppearE);

@@ -1647,8 +1647,8 @@ s32 func_000DA704(void) {
     return D_001A47B4;
 }
 
-s32 paf::PhButton::WidgetType() {
-    return D_001A47B4;
+const char *paf::PhButton::WidgetType() {
+    return (const char *) D_001A47B4;
 }
 
 #if FW_VERSION == 100

@@ -737,12 +737,6 @@ int Class_0005CDA0::SetStyle(int id, int style, vec4 const & value) {
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_0001519C);
 
 #if FW_VERSION == 100
-namespace paf {
-class PhLabelText : public PhWidget {
-public:
-    void SetColumnOffset(float);
-};
-}
 struct Obj15488 {
     u8 pad[0x334];
     float f334;

@@ -348,7 +348,37 @@ public:
 };
 
 class PhFontStyle;
-class PhScroll;
+class PhSRender;
+
+class PhScroll : public PhWidget {
+public:
+    static const char *WidgetType();
+    void SetShadowRender(PhSRender *);
+};
+
+class PhLabelText : public PhWidget {
+public:
+    PhLabelText(PhWidget *parent, PhAppear *appear);
+#if FW_VERSION != 100
+    u8 unk4[0x330 - sizeof(PhWidget)];
+#endif
+    void ReleaseSurface();
+    void SetPrivateSurfacePool(SurfacePool *);
+    float GetTextWidth() const;
+    void SetColumnOffset(float);
+};
+
+class PhButton : public PhWidget {
+public:
+    PhButton(PhWidget *parent, PhAppear *appear);
+    virtual ~PhButton();
+    static const char *WidgetType();
+    int IsInherit(const char *) const;
+    int HandleKeycodeEvent(PhEvent *);
+    s32 HandleFocusSwitchEvent(PhEvent *);
+    int HandleFocusOutEvent(PhEvent *);
+    int SetFocus(PhEvent *, bool);
+};
 
 class PhText : public PhWidget {
 public:

@@ -679,8 +679,8 @@ s32 func_000EF4EC(void) {
     return D_001A4818;
 }
 
-s32 paf::PhScroll::WidgetType() {
-    return D_001A4818;
+const char *paf::PhScroll::WidgetType() {
+    return (const char *) D_001A4818;
 }
 
 INCLUDE_RODATA("nonmatchings/paf_0EE3AC", D_0019AF48);

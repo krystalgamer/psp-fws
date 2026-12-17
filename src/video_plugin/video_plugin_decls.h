@@ -76,16 +76,6 @@ namespace vsh {
 #endif
 
 #ifdef __cplusplus
-namespace paf {
-class PhButton {
-public:
-    virtual ~PhButton();
-    int IsInherit(char const*) const;
-};
-}
-#endif
-
-#ifdef __cplusplus
 /* objects on the PSJS heap: class-specific operator new/delete (one copy per class) */
 class Alloc_0001CB40 {
 public:

@@ -830,8 +830,8 @@ s32 func_00067590(void) {
     return D_000E127C;
 }
 
-s32 paf::PhScroll::WidgetType() {
-    return D_000E127C;
+const char *paf::PhScroll::WidgetType() {
+    return (const char *) D_000E127C;
 }
 
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D9040);

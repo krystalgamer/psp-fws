@@ -58,10 +58,6 @@ public:
 #define PHOTO_WIDGET_CAST(T, W) \
     (((W) != 0 && ((paf::PhWidget *) (W))->vIsInherit(T::WidgetType())) ? (T *) (W) : (T *) 0)
 namespace paf {
-class PhButton : public PhWidget {
-public:
-    static const char *WidgetType();
-};
 class PhInfoList : public PhWidget {
 public:
     static const char *WidgetType();

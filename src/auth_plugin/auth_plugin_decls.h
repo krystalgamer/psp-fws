@@ -107,12 +107,6 @@ namespace vsh {
     VWStr SetButtonNavigationString_Enter(const wchar_t *s);
 }
 namespace paf {
-class PhLabelText : public PhWidget {
-public:
-    PhLabelText(PhWidget *parent, PhAppear *appear);
-
-    u8 unk4[0x330 - sizeof(paf::PhWidget)];
-};
 /* checked downcast of a widget (NULL if it is not a T) */
 template <class T> inline T *WidgetCast(PhWidget *w) {
     if (w != 0 && w->vIsInherit(T::WidgetType())) {

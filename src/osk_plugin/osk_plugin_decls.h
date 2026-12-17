@@ -12,14 +12,6 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
-extern "C++" {
-namespace paf {
-class PhButton : public PhWidget {
-public:
-    static const char *WidgetType();
-};
-}
-}
 /* checked downcast of a widget expression (NULL if it is not a T); a macro in the original:
    W is evaluated up to three times (test, IsInherit, result) */
 #define OSK_WIDGET_CAST(T, W) \

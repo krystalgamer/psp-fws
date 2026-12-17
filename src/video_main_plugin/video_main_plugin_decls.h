@@ -63,15 +63,6 @@ namespace vsh {
 #endif
 
 #ifdef __cplusplus
-namespace paf {
-class PhButton {
-public:
-    virtual ~PhButton();
-};
-}
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_000507D8 is data (vptr = label - 8 + 8) */
 class Class_000507D8 : public paf::PhWidget {
 public:
