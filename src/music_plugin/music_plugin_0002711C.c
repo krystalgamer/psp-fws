@@ -22,9 +22,158 @@ void func_0002714C(s32 arg0, s32 arg1) {
     func_0002439C(arg0, 0x52, arg1);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002711C", func_0002716C);
+struct Tbl2716C {
+    s16 frameSize;
+    s16 unk2;
+};
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002711C", func_000273D4);
+extern "C" {
+extern u8 D_0005D9A0[];
+s32 func_00024710(void);
+}
+
+extern "C" s32 func_0002716C(s32 hdr_, s32 outCodec_, s32 outBytes_) {
+    const u8 *hdr = (const u8 *) hdr_;
+    s32 *outCodec = (s32 *) outCodec_;
+    u8 *outBytes = (u8 *) outBytes_;
+    s32 isAtrac = func_00024710();
+    s32 ret = 0x9625;
+    s32 b = hdr[0x34C];
+    if (b == 2) {
+        u32 n = ((u32) hdr[0x16] << 8) | hdr[0x17];
+        const u8 *p = hdr + n * 24 + 0x370;
+        s32 found = 0;
+        while (*p == 0x69) {
+            u32 sz = ((u32) p[4] << 8) | p[5];
+            if (p[2] == 0x52) {
+                found = 1;
+                break;
+            }
+            if (sz > 0x4000) {
+                break;
+            }
+            p += sz;
+        }
+        if (found != 0) {
+            found = 0;
+            u32 w;
+            if (p[0xC] != 0) {
+                if (p[0xC] == 1) {
+                    w = ((u32) p[0xE] << 8) | p[0xF];
+                    u32 raw = w;
+                    w &= 0x1C00;
+                    w >>= 10;
+                    if (w == 1 || w == 2) {
+                        w = raw & 0x3FF;
+                        ret = 0;
+                        if (w == 0x17) {
+                            *outCodec = 8;
+                        } else if (w == 0x22) {
+                            *outCodec = 9;
+                        } else if (w == 0x2E) {
+                            *outCodec = 10;
+                        } else if (w == 0x8B) {
+                            *outCodec = 11;
+                        } else if (w == 0xB9) {
+                            *outCodec = 12;
+                        } else if (w == 0xFF) {
+                            *outCodec = 13;
+                        } else {
+                            ret = 0x9625;
+                        }
+                        if (ret == 0) {
+                            outBytes[0] = p[0xE];
+                            outBytes[1] = p[0xF];
+                            outBytes[2] = 0;
+                            outBytes[3] = 0;
+                        }
+                    }
+                }
+            } else {
+                w = ((u32) p[0xE] << 8) | p[0xF];
+                w &= 0x3FF;
+                for (s32 i = 0; i < 8; i++) {
+                    if (((Tbl2716C *) D_0005D968)[i].frameSize == (s32) w) {
+                        *outCodec = i;
+                        found = 1;
+                        break;
+                    }
+                }
+                if (found != 0) {
+                    if (isAtrac != 0) {
+                        goto check_codec;
+                    }
+                }
+            }
+        }
+    } else if (isAtrac == 0) {
+        s32 idx = (b & 0x70) >> 4;
+        *outCodec = idx;
+        if ((b & 0x80) != 0) {
+            if (D_0005D9A0[idx] != 0) {
+                goto check_codec;
+            }
+        } else {
+            if (D_0005D9A0[idx] == 0) {
+                goto check_codec;
+            }
+        }
+    }
+    return ret;
+check_codec:
+    if (*outCodec == 2 || *outCodec == 4 || *outCodec == 5) {
+        ret = 0;
+    }
+    return ret;
+}
+
+extern "C" {
+s32 sce_paf_private_sprintf(char *, const char *, ...);
+s32 func_000249E4(const char *, const char *);
+}
+
+extern "C" s32 func_000273D4(const char *path, const u8 *hdr, u32 size) {
+    char buf[0x10];
+    u8 outBytes[0x10];
+    s32 outCodec;
+    const u8 *p328 = hdr + 0x328;
+    s32 ret = 0x96B2;
+    s32 isAtrac = func_00024710();
+    u32 f14 = ((u32) hdr[0x14] << 8) | hdr[0x15];
+    s32 f16 = ((u32) hdr[0x16] << 8) | hdr[0x17];
+    s32 trackNo = ((u32) hdr[0x34E] << 8) | hdr[0x34F];
+    if (size >= 0x8000) {
+        if (f14 <= 0x3C68) {
+            if (f16 >= 1 && f16 <= 0x285) {
+                if (trackNo != 0) {
+                    if ((isAtrac != 0) ? (trackNo <= 0x7D00) : (trackNo <= 0x190)) {
+                        const char *fname = path + sce_paf_private_strlen((s32) path) - sce_paf_private_strlen((s32) "A3D00000.MSA");
+                        sce_paf_private_sprintf(buf, "A3D%05X.MSA", trackNo);
+                        if (func_000249E4(buf, fname) == 0) {
+                            s32 r = func_0002716C((s32) hdr, (s32) &outCodec, (s32) outBytes);
+                            if (r == 0) {
+                                u32 allZero = 1;
+                                if (isAtrac != 0) {
+                                    for (s32 i = 0; i < 8 && allZero != 0; i++) {
+                                        if (p328[i] != 0) {
+                                            allZero = 0;
+                                        }
+                                    }
+                                }
+                                if (allZero != 0) {
+                                    ret = 0;
+                                }
+                            } else {
+                                ret = r;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return ret;
+}
 
 #if FW_VERSION == 100
 struct G616C4 {
