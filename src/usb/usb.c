@@ -1970,7 +1970,109 @@ INCLUDE_ASM("nonmatchings/usb", func_00005400);
 INCLUDE_RODATA("nonmatchings/usb", D_00009FE8);
 #endif
 
+#if FW_VERSION == 100
+extern UsbbdDmaDesc D_0000ACC0[];
+extern s32 func_00006B4C(void);
+extern s32 func_00007188(void);
+extern s32 sceKernelRegisterIntrHandler(s32 intr, s32 sub, void *handler, void *arg, void *opt);
+extern s32 sceKernelReleaseIntrHandler(s32 intr);
+extern s32 sceKernelEnableIntr(s32 intr);
+extern s32 sceSysregUsbQueryIntr(void);
+extern s32 sceSysregUsbAcquireIntr(s32 intr);
+extern s32 sceSysregUsbIoEnable(void);
+extern s32 sceSysregUsbGetConnectStatus(void);
+extern s32 sceKernelPowerLock(s32 lockType);
+extern s32 sceKernelPowerUnlock(s32 lockType);
+
+s32 func_0000574C(void) {
+    s32 i, j;
+    s32 ret;
+    s32 intr;
+
+    g_usbbdHw.unk22C = __builtin_allegrex_ins(0xA0000000, (u32)&D_0000ACC0[0], 0, 29);
+    for (i = 0; i < 10; i++) {
+        UsbbdHwEpDesc *ep = (UsbbdHwEpDesc *)&g_usbbdHw.eps[i];
+        for (j = 0; j < 2; j++) {
+            ep->desc[j] = (UsbbdDmaDesc *)__builtin_allegrex_ins(0xA0000000, (u32)&D_0000ACC0[1 + i * 2 + j], 0, 29);
+            ep->desc[j]->bs = 3;
+            ep->desc[j]->last = 1;
+            ep->desc[j]->next = __builtin_allegrex_ext((u32)ep->desc[j], 0, 29);
+        }
+        ep->unk18 = 0;
+    }
+    for (i = 0; i < 9; i++) {
+        g_usbbdHw.eps[i].rec = &g_usbbd.eps[i];
+        g_usbbdHw.eps[i].unk20 = 0;
+    }
+    g_usbbdHw.alarm = -1;
+    g_usbbdHw.eps[9].rec = &g_usbbd.eps[0];
+
+    ret = sceKernelRegisterIntrHandler(0x1A, 1, func_00006B4C, &g_usbbdHw, NULL);
+    if (ret < 0) {
+        Kprintf("usbbd ERROR : cannot register USB interrupt handler : 0x%08x\n", ret);
+        return ret;
+    }
+    ret = sceKernelRegisterIntrHandler(0x3A, 1, func_000070E8, &g_usbbdHw, NULL);
+    if (ret < 0) {
+        Kprintf("usbbd ERROR : cannot register USBCON interrupt handler : 0x%08x\n", ret);
+        goto err_1a;
+    }
+    ret = sceKernelRegisterIntrHandler(0x3B, 1, func_00007188, &g_usbbdHw, NULL);
+    if (ret < 0) {
+        Kprintf("usbbd ERROR : cannot register USBDIS interrupt handler : 0x%08x\n", ret);
+        goto err_3a;
+    }
+    ret = sceKernelRegisterIntrHandler(0x39, 1, func_000072A0, &g_usbbdHw, NULL);
+    if (ret < 0) {
+        Kprintf("usbbd ERROR : cannot register USBREADY interrupt handler : 0x%08x\n", ret);
+        goto err_3b;
+    }
+    ret = sceKernelRegisterIntrHandler(0x38, 1, func_0000732C, &g_usbbdHw, NULL);
+    if (ret < 0) {
+        Kprintf("usbbd ERROR : cannot register USBRESUME interrupt handler\n");
+        goto err_39;
+    }
+    intr = sceSysregUsbQueryIntr();
+    if (intr & 1) {
+        sceSysregUsbAcquireIntr(1);
+    }
+    if (intr & 2) {
+        sceSysregUsbAcquireIntr(2);
+    }
+    __builtin_allegrex_sync();
+    sceKernelPowerLock(0);
+    ret = func_0000751C();
+    if (ret < 0) {
+        goto err_38;
+    }
+    sceSysregUsbIoEnable();
+    sceSysregUsbAcquireIntr(sceSysregUsbQueryIntr());
+    __builtin_allegrex_sync();
+    g_usbbd.unkE4 = 0x10;
+    if (sceSysregUsbGetConnectStatus() != 0) {
+        g_usbbd.cableState = 0x20;
+    }
+    func_00000688();
+    sceKernelEnableIntr(0x3A);
+    sceKernelEnableIntr(0x3B);
+    sceKernelPowerUnlock(0);
+    return 0;
+
+err_38:
+    sceKernelReleaseIntrHandler(0x38);
+err_39:
+    sceKernelReleaseIntrHandler(0x39);
+err_3b:
+    sceKernelReleaseIntrHandler(0x3B);
+err_3a:
+    sceKernelReleaseIntrHandler(0x3A);
+err_1a:
+    sceKernelReleaseIntrHandler(0x1A);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/usb", func_0000574C);
+#endif
 
 #if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/usb", func_00005870);
