@@ -26,7 +26,77 @@ s32 func_00025EBC(s32 arg0) {
     return var_v0;
 }
 
+#if FW_VERSION == 100
+extern "C" {
+s32 func_0002588C(void);
+s32 func_0002A5E4(s32, s32, M2C_UNK *, s32);
+s32 func_00025B28(u32 *);
+s32 vshMSAudioInvalidateICV(void);
+s32 vshMSAudioClearMACEntry(s32, s32, void *);
+s32 func_00024FAC(void);
+s32 func_000250E4(s32, char *);
+void func_00025518(char *, s32, s32, s32, s32, s32);
+void func_00025180(s32);
+s32 sce_paf_private_printf(const char *, ...);
+extern const char D_0005D7E0[];
+extern const char D_0005D7F4[];
+}
+extern "C" s32 func_00025EE0(void) {
+    char path[0x80];
+    struct { u8 *p; s32 len; } info;
+    u8 *buf;
+    u32 id;
+    s32 size = 0x4000;
+    s32 err = func_0002588C();
+    if (err == 0) {
+        err = func_0002A5E4((s32) &buf, 0x4000, (M2C_UNK *) D_0005D7E0, 0x409);
+        if (err == 0) {
+            sce_paf_private_memset(buf, 0, 0x4000);
+            err = func_00025EBC((s32) &id);
+            if (err == 0) {
+                if ((id != 0) && (~id != 0)) {
+                } else {
+                    if (func_00025B28(&id) == 0) {
+                        goto do_read;
+                    }
+                    err = 0x9616;
+                }
+                if (err != 0) {
+                    goto free_buf;
+                }
+do_read:
+                err = func_00025300(id, (s32) buf, (s32) &size);
+                if (err == 0) {
+                    err = vshMSAudioInvalidateICV();
+                    if (err == 0) {
+                        info.p = buf + 0x20;
+                        info.len = size - 0x20;
+                        err = vshMSAudioClearMACEntry(0, 0x190, &info);
+                        if (err == 0) {
+                            s32 d = func_00024FAC();
+                            if (d >= 0) {
+                                while (func_000250E4(d, path) > 0) {
+                                    func_00025518(path, 0, 4, 0, 0, 0);
+                                }
+                                func_00025180(d);
+                            }
+                        }
+                    }
+                }
+            }
+free_buf:
+            func_0002A6A8((s32) buf, (M2C_UNK *) D_0005D7E0, 0x434);
+        }
+    }
+    if (err != 0) {
+        sce_paf_private_printf(D_0005D7F4, err);
+        err = 0x96A7;
+    }
+    return err;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00025E80", func_00025EE0);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_00025E80", func_00026084);
 
