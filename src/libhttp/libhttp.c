@@ -3662,7 +3662,170 @@ int func_00006658(SceHttpReq *req) {
     return ret;
 }
 
+#if FW_VERSION == 100
+int CreateRequest(int connection_id, int method, const unsigned char *path,
+                  const unsigned char *query, const unsigned char *fragment,
+                  SceULong64 content_length, const unsigned char *username,
+                  const unsigned char *password, const unsigned char *hostname) {
+    SceHttpConn *con = NULL;
+    _SceHttpReqHeaderList *hdr = NULL;
+    char *path_copy = NULL;
+    char *query_copy = NULL;
+    char *frag_copy = NULL;
+    char *user_copy = NULL;
+    char *pass_copy = NULL;
+    SceHttpReq *req = NULL;
+    int state;
+    int ret;
+    SceUriElement100 elem = {0};
+
+    path_copy = _sceHttpMallocInternal(func_0000BE38((const char *)path) + 1);
+    if (path_copy == NULL) {
+        ret = 0x80431022;
+        goto err_strs;
+    }
+    func_0000C0DC(path_copy, (const char *)path);
+
+    if (query != NULL) {
+        query_copy = _sceHttpMallocInternal(func_0000BE38((const char *)query) + 1);
+        if (query_copy == NULL) {
+            ret = 0x80431022;
+            goto err_strs;
+        }
+        func_0000C0DC(query_copy, (const char *)query);
+    }
+
+    if (fragment != NULL) {
+        frag_copy = _sceHttpMallocInternal(func_0000BE38((const char *)fragment) + 1);
+        if (frag_copy == NULL) {
+            ret = 0x80431022;
+            goto err_strs;
+        }
+        func_0000C0DC(frag_copy, (const char *)fragment);
+    }
+
+    if (username != NULL) {
+        user_copy = _sceHttpMallocInternal(func_0000BE38((const char *)username) + 1);
+        if (user_copy == NULL) {
+            ret = 0x80431022;
+            goto err_strs;
+        }
+        func_0000C0DC(user_copy, (const char *)username);
+    }
+
+    if (password != NULL) {
+        pass_copy = _sceHttpMallocInternal(func_0000BE38((const char *)password) + 1);
+        if (pass_copy == NULL) {
+            ret = 0x80431022;
+            goto err_strs;
+        }
+        func_0000C0DC(pass_copy, (const char *)password);
+    }
+
+    req = _sceHttpMallocInternal(sizeof(SceHttpReq));
+    if (req == NULL) {
+        ret = 0x80431022;
+        goto err_req;
+    }
+    func_0000BBCC(req, 0, sizeof(SceHttpReq));
+
+    state = sceKernelSuspendDispatchThread();
+    ret = GetHttpConnection(connection_id, &con);
+    if (con != NULL) {
+        req->connection = con;
+        ret = CopyHttpTmpl(&con->tmpl, &req->tmpl);
+    }
+    sceKernelResumeDispatchThread(state);
+    if (ret < 0) {
+        goto err_req;
+    }
+
+    if (hostname != NULL && func_0000BC98(con->hostname, (const char *)hostname) != 0) {
+        ret = CreateHttpExtraHeader(&hdr, (const SceUChar8 *)"Host", hostname);
+    } else {
+        ret = CreateHttpExtraHeader(&hdr, (const SceUChar8 *)"Host", (const SceUChar8 *)con->hostname);
+    }
+    if (ret < 0) {
+        goto err_req;
+    }
+
+    {
+        _SceHttpReqHeaderList *p = req->tmpl.header_list;
+        _SceHttpReqHeaderList *last = NULL;
+        while (p != NULL) {
+            last = p;
+            p = p->next;
+        }
+        if (last == NULL) {
+            req->tmpl.header_list = hdr;
+        } else {
+            last->next = hdr;
+        }
+    }
+
+    req->status = 0;
+    req->unk14 = method;
+    req->path = path_copy;
+    req->query = query_copy;
+    req->fragment = frag_copy;
+
+    if ((username != NULL && ((const char *)username)[0] == '\0') ||
+        (password != NULL && ((const char *)password)[0] == '\0')) {
+        if (req->tmpl.username != NULL) {
+            _sceHttpFreeInternal(req->tmpl.username);
+        }
+        if (req->tmpl.password != NULL) {
+            _sceHttpFreeInternal(req->tmpl.password);
+        }
+        req->tmpl.username = user_copy;
+        req->tmpl.password = pass_copy;
+    }
+
+    *(SceULong64 *)req->unk00 = content_length;
+    req->res_header_buf = _sceHttpMallocInternal(req->tmpl.unk24);
+    if (req->res_header_buf == NULL) {
+        ret = 0x80431022;
+        con->reference_counter--;
+        goto err_req;
+    }
+    func_0000BBCC(req->res_header_buf, 0, req->tmpl.unk24);
+
+    ret = InsertNewHttpReq(req);
+    if (ret < 0) {
+        goto err_req;
+    }
+    req->cache_key = func_000041A8(req);
+    return ret;
+
+err_req:
+    if (req != NULL) {
+        if (req->res_header_buf != NULL) {
+            _sceHttpFreeInternal(req->res_header_buf);
+        }
+        FreeHttpHederList(req->tmpl.header_list);
+        _sceHttpFreeInternal(req);
+    }
+err_strs:
+    if (path_copy != NULL) {
+        _sceHttpFreeInternal(path_copy);
+    }
+    if (query_copy != NULL) {
+        _sceHttpFreeInternal(query_copy);
+    }
+    if (frag_copy != NULL) {
+        _sceHttpFreeInternal(frag_copy);
+    }
+    if (user_copy != NULL) {
+        _sceHttpFreeInternal(user_copy);
+    }
+    if (pass_copy != NULL) {
+        _sceHttpFreeInternal(pass_copy);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", CreateRequest);
+#endif
 
 int CreateConnectionWithUrl(int template_id, const unsigned char *uri, int keepalive, int option, SceHttpReq *req) {
     SceSize size = 0;

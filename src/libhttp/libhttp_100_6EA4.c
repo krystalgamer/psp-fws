@@ -342,7 +342,145 @@ INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_000173D0);
 
 INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_0000D9A0);
 
-INCLUDE_ASM("nonmatchings/libhttp_100_6EA4", func_00007F54);
+extern const char D_000173B0[]; /* "realm" */
+extern const char D_000173B8[]; /* "nonce" */
+extern const char D_000173C0[]; /* "opaque" */
+extern const char D_0000D988[]; /* "qop" */
+int func_000083B0(void *digest, SceHttpAuth100 *auth);
+void func_000088E8(const char *alg, const char *user, const char *realm, const char *pass, const char *nonce, const char *cnonce, char *out);
+void func_00008A80(const char *ha1, const char *nonce, const char *nc, const char *cnonce, const char *qop, const char *method, const char *uri, const char *hentity, char *out);
+
+typedef struct {
+    const char *realm;   /* 0x00 */
+    const char *qop;     /* 0x04 */
+    const char *nonce;   /* 0x08 */
+    const char *unk0C;   /* 0x0C */
+    const char *opaque;  /* 0x10 */
+    const char *alg;     /* 0x14 */
+    const char *unk18;   /* 0x18 */
+    const char *unk1C;   /* 0x1C */
+    void *buf;           /* 0x20 */
+} SceHttpDigest100;
+
+int func_00007F54(char *out, SceSize *out_len, SceSize cap,
+                  const char *user, const char *pass, const char *uri,
+                  int method, u8 *entity, u32 entity_len, SceHttpAuth100 *auth) {
+    char ha1[0x20];
+    char hentity[0x20];
+    char resp[0x30];
+    char cnonce[0x30];
+    SceSize needed = 0;
+    SceHttpDigest100 digest = {0};
+    SceSize pos = 0;
+    int write = (out != NULL);
+    const char *method_str;
+    int ret;
+
+    ret = func_000083B0(&digest, auth);
+    if (ret < 0) {
+        goto out_free;
+    }
+    if (user == NULL || pass == NULL || digest.realm == NULL || digest.qop == NULL || digest.nonce == NULL || func_00015A10(digest.qop) >= 3) {
+        ret = 0x804311FE;
+        goto out_free;
+    }
+    switch (method) {
+    case 0:
+        method_str = "GET";
+        break;
+    case 2:
+        method_str = "HEAD";
+        break;
+    case 1:
+        method_str = "POST";
+        break;
+    case 7:
+        method_str = "CONNECT";
+        break;
+    case 3:
+        method_str = "OPTIONS";
+        break;
+    case 5:
+        method_str = "DELETE";
+        break;
+    case 4:
+        method_str = "PUT";
+        break;
+    case 6:
+        method_str = "TRACE";
+        break;
+    default:
+        ret = 0x8043106B;
+        goto out_free;
+    }
+
+    if (entity != NULL) {
+        func_00008D10(entity, entity_len, hentity);
+    }
+    func_00008CB0(sceKernelGetSystemTimeLow(), cnonce);
+    func_000088E8(digest.alg, user, digest.realm, pass, digest.nonce, cnonce, ha1);
+    func_00008A80(ha1, digest.nonce, "00000001", cnonce, digest.qop, method_str, uri, hentity, resp);
+
+    if (auth->proxy == 1) {
+        pos = 6;
+    }
+    pos += 7;
+    if (write == 1) {
+        func_0000C030(out, "Digest ", cap);
+    }
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "username", user, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, D_000173B0, digest.realm, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, D_000173B8, digest.nonce, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "uri", uri, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, D_0000D988, digest.qop, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "nc", "00000001", write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "cnonce", cnonce, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "response", resp, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    if (digest.opaque != NULL && digest.opaque[0] != '\0') {
+        ret = func_00008DA4(out + pos, cap - pos, &needed, D_000173C0, digest.opaque, write);
+        if (ret < 0) goto out_free;
+        pos += needed;
+    }
+
+    if (write == 1) {
+        out[pos] = '\0';
+    }
+    pos++;
+    if (out_len != NULL) {
+        *out_len = pos;
+    }
+
+out_free:
+    if (digest.buf != NULL) {
+        _sceHttpFreeInternal(digest.buf);
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/libhttp_100_6EA4", func_000083B0);
 
