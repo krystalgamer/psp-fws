@@ -776,6 +776,75 @@ typedef struct {
     u32 unk18;
 } WlanDF68Dst;
 
+typedef struct __attribute__((packed)) {
+    u16 cmd;          /* 0x00 */
+    u16 len;          /* 0x02 */
+    u16 seq;          /* 0x04 */
+    u16 res;          /* 0x06 */
+    u8 ssid[32];      /* 0x08 */
+    u8 bssType;       /* 0x28 */
+    u16 beaconPeriod; /* 0x29 */
+    u8 dtimPeriod;    /* 0x2B */
+    u8 unk2C;         /* 0x2C */
+    u8 unk2D;         /* 0x2D */
+    u16 capInfo;      /* 0x2E */
+    u8 pad30[4];      /* 0x30 */
+    u8 unk34;         /* 0x34 */
+    u8 unk35;         /* 0x35 */
+    union {
+        struct __attribute__((packed)) {
+            u16 unk36;
+            u8 unk38;
+            u8 unk39;
+            u8 unk3A;
+        } fh;
+        struct __attribute__((packed)) {
+            u8 chan;
+            u8 pad[4];
+        } ds;
+    } phy;            /* 0x36 */
+    u16 unk3B;        /* 0x3B */
+    u8 b0:1;          /* 0x3D */
+    u8 b1:1;
+    u8 b2:1;
+    u8 b3:1;
+    u8 b4:1;
+    u8 b5:1;
+    u8 b6:1;
+    u8 b7:1;
+    u8 pad3E;         /* 0x3E */
+    u8 unk3F[16];     /* 0x3F..0x4E */
+} WlanCmdHdr2B;
+
+typedef struct {
+    u8 pad0[6];
+    u8 ssid[32];      /* 0x06 */
+    u8 pad26[2];
+    u32 bssType;      /* 0x28 */
+    u16 beaconPeriod; /* 0x2C */
+    u8 pad2E[2];
+    u8 dtimPeriod;    /* 0x30 */
+    u8 pad31[11];
+    u32 phyType;      /* 0x3C */
+    u16 unk40;        /* 0x40 */
+    u8 unk42;         /* 0x42 */
+    u8 unk43;         /* 0x43 */
+    u8 unk44;         /* 0x44 */
+    u8 pad45[3];
+    u16 capInfo;      /* 0x48 */
+    u8 pad4A[2];
+    u16 unk4C;        /* 0x4C */
+    u8 pad4E[2];
+    u16 b0:1;         /* 0x50 */
+    u32 b1:1;
+    u32 b2:1;
+    u32 b3:1;
+    u32 b4:1;
+    u32 b5:1;
+    u32 b6:1;
+    u32 b7:1;
+} WlanAdhocParam2B;
+
 extern u8 D_0001373C[];
 extern u32 D_0001378C[];
 extern SceWlanChipOps D_0001379C;
