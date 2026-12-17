@@ -1168,7 +1168,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_000302B0);
 extern "C" {
 s32 sceKernelCancelSema(s32, s32, s32 *);
 s32 vshVaudioOutputBlocking(s32, void *);
-void func_00030B04(void);
+s32 func_00030B04(void);
 void func_00030D10(void);
 extern s32 D_00063068;
 }
@@ -1264,7 +1264,72 @@ extern "C" s32 func_000304BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_000304BC);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+extern s32 D_00063064;
+extern s32 D_00063068;
+s32 sceKernelClearEventFlag(s32, u32);
+s32 sceKernelCancelSema(s32, s32, s32 *);
+void func_00030D10(void);
+s32 vshVaudioOutputBlocking(s32, void *);
+}
+extern "C" s32 func_00030618(s32 arg0) {
+    SceKernelEventFlagInfo info;
+    s32 numWait;
+    if (((D_00063044[0] != 1) | (arg0 != 1))) {
+        return 0x0A1FAFFC;
+    }
+    if (D_00063044[4] <= 0) {
+        return 0x0A1FAFFE;
+    }
+    s32 r = sceKernelWaitSema(D_00063038, 1, 0);
+    if (r != 0) {
+        return func_00030DE4(r);
+    }
+    info.size = sizeof(info);
+    r = sceKernelReferEventFlagStatus(D_0006303C, &info);
+    if (r != 0) {
+        return func_00030DE4(r);
+    }
+    r = sceKernelClearEventFlag(D_0006303C, ~1U);
+    if (r != 0) {
+        r = sceKernelSignalSema(D_00063038, 1);
+        return func_00030DE4(r);
+    }
+    if (info.currPattern == 0x1001) {
+        func_00030B04();
+        func_00030D10();
+    }
+    s32 i = 0;
+    do {
+        s32 k = (D_00063064 + i) % 16;
+        E30 *e = (E30 *) (k * 20 + (s32) D_00063040);
+        if (e->e != 0) {
+            ((void (*)(void *)) e->d)(e->c);
+            ((E30 *) (k * 20 + (s32) D_00063040))->e = 0;
+        }
+        i++;
+    } while (i < 16);
+    D_00063044[4] = 0;
+    D_00063060 = 0;
+    D_00063064 = 0;
+    r = sceKernelCancelSema(D_00063038, 0, &numWait);
+    if (r != 0) {
+        return func_00030DE4(r);
+    }
+    r = sceKernelSignalSema(D_00063038, 1);
+    if (r != 0) {
+        return func_00030DE4(r);
+    }
+    if (info.currPattern == 0x1001) {
+        vshVaudioOutputBlocking(0x8000, ((void **) &D_00063058)[D_00063068]);
+        D_00063068 ^= 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_00030618);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0003082C);
 
