@@ -278,6 +278,47 @@ public:
 #endif
 };
 
+class PhFontStyle;
+class PhScroll;
+
+class PhText : public PhWidget {
+public:
+    PhText(PhWidget *parent, PhAppear *appear);
+    virtual ~PhText();
+#if FW_VERSION == 100
+    s32 unk330;
+    u8 unk334;
+    u8 unk335;
+#endif
+    static const char *WidgetType();
+    void ShowCaret(bool);
+    void GetFirstLine() const;
+    s32 GetTextLength() const;
+    s32 GetLineCount() const;
+    s32 GetCurrentPos() const;
+    s32 EraseText(int);
+    void ReleaseSurface();
+    float GetVisibleLines() const;
+    float GetLineHeight() const;
+    float GetTextWidth() const;
+    int EraseText(unsigned int, unsigned int);
+    void RemoveAllAttrs();
+    int SetFontStyle(const PhFontStyle &);
+    void SetSize(const vec4 &);
+    s32 AddAttr(paf::PhTextAttrType, unsigned int, unsigned int);
+    s32 RemoveAttr(paf::PhTextAttrType, unsigned int, unsigned int);
+    void SetFirstLine(float);
+    void EnsureVisible();
+    s32 SetCurrentPos(unsigned int);
+    s32 CharLeft(unsigned int);
+    s32 CharRight(unsigned int);
+    s32 LineUp(unsigned int);
+    s32 LineDown(unsigned int);
+    void SetPrivateSurfacePool(paf::SurfacePool *);
+    void SetSize(float, float, float);
+    void SetVScroll(paf::PhScroll *);
+};
+
 class View {
 public:
     /* an argument of a page event handler */

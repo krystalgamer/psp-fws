@@ -1130,8 +1130,8 @@ s32 func_000F1CA0(void) {
     return D_001A4820;
 }
 
-s32 paf::PhText::WidgetType() {
-    return D_001A4820;
+const char *paf::PhText::WidgetType() {
+    return (const char *) D_001A4820;
 }
 
 #if FW_VERSION != 100

@@ -100,10 +100,6 @@ public:
 #endif
     s32 unk6D0;             /* +0x6D0 (1.00): the selected item */
 };
-class PhText : public PhWidget {
-public:
-    static const char *WidgetType();
-};
 class PhClock : public PhWidget {
 public:
     struct datetime_t {

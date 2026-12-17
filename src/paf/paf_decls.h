@@ -1164,43 +1164,6 @@ public:
 }
 namespace paf {
 /* vtable _ZTVN3paf6PhTextE is data (D_0019B398 - 8 in 1.00) */
-class PhText : public paf::PhWidget {
-public:
-    void ShowCaret(bool);
-    PhText(paf::PhWidget*, paf::PhAppear*);
-    virtual ~PhText();
-#if FW_VERSION == 100
-    s32 unk330;
-    u8 unk334;
-    u8 unk335;
-#endif
-    s32 WidgetType();
-    void GetFirstLine() const;
-    s32 GetTextLength() const;
-    s32 GetLineCount() const;
-    s32 GetCurrentPos() const;
-    s32 EraseText(int);
-    void ReleaseSurface();
-    float GetVisibleLines() const;
-    float GetLineHeight() const;
-    float GetTextWidth() const;
-    int EraseText(unsigned int, unsigned int);
-    void RemoveAllAttrs();
-    int SetFontStyle(paf::PhFontStyle const&);
-    void SetSize(vec4 const&);
-    s32 AddAttr(paf::PhTextAttrType, unsigned int, unsigned int);
-    s32 RemoveAttr(paf::PhTextAttrType, unsigned int, unsigned int);
-    void SetFirstLine(float);
-    void EnsureVisible();
-    s32 SetCurrentPos(unsigned int);
-    s32 CharLeft(unsigned int);
-    s32 CharRight(unsigned int);
-    s32 LineUp(unsigned int);
-    s32 LineDown(unsigned int);
-    void SetPrivateSurfacePool(paf::SurfacePool*);
-    void SetSize(float, float, float);
-    void SetVScroll(paf::PhScroll*);
-};
 }
 namespace paf {
 class PhTextImpl {

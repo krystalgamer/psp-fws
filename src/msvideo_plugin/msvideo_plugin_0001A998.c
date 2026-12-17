@@ -380,10 +380,6 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001A998", D_00063B68);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001A998", D_00063B98);
 
 namespace paf {
-class PhText {
-public:
-    static const char *WidgetType();
-};
 }
 struct Wgt1B5C8 {
     virtual bool IsInherit(const char *);

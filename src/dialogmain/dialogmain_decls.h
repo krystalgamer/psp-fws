@@ -478,11 +478,6 @@ public:
     int SetPatchDivide(int n);
     void SetCurrentMotion(int motion, float t);
 };
-class PhText : public PhWidget {
-public:
-    static const char *WidgetType();
-    void ReleaseSurface();
-};
 /* checked downcast of a widget (NULL if it is not a T) */
 template <class T> inline T *WidgetCast(PhWidget *w) {
     if (w != 0 && w->vIsInherit(T::WidgetType())) {
