@@ -2711,7 +2711,130 @@ void sppp_cp_change_state(const struct cp *cp, struct sppp *sp, s32 newstate) {
     }
 }
 
+#if FW_VERSION == 100
+struct lcp_header {
+    u8 type;
+    u8 ident;
+    u16 len;
+};
+
+s32 func_00025FCC(struct sppp *sp, struct lcp_header *h, s32 len) {
+    u8 *buf, *r, *p;
+    s32 origlen, rlen;
+    u32 magic;
+    u16 authproto;
+    s32 l = 0;
+
+    len -= 4;
+    origlen = len;
+    buf = r = (u8 *)sceNetMallocInternal(len);
+    if (!buf) {
+        return 0;
+    }
+
+    p = (u8 *)(h + 1);
+    for (rlen = 0; len > 1 && p[1]; len -= p[1], p += p[1]) {
+        switch (*p) {
+        case 2:
+        case 5:
+            if (len >= 6 && p[1] == 6) {
+                continue;
+            }
+            break;
+        case 1:
+            if (len >= 4 && p[1] == 4) {
+                continue;
+            }
+            break;
+        case 3:
+            if (len >= 4) {
+                authproto = (p[2] << 8) + p[3];
+                if (authproto == 0xC023 && p[1] != 4) {
+                    break;
+                }
+                if (authproto == 0xC223 && p[1] != 5) {
+                    break;
+                }
+                sp->pp_flags |= 0x10;
+                continue;
+            }
+            break;
+        }
+        func_0002C9B8(p, r, p[1]);
+        r += p[1];
+        rlen += p[1];
+    }
+
+    if (rlen) {
+        func_00025638(sp, 0xC021, 4, h->ident, rlen, buf);
+        goto end;
+    }
+
+    p = (u8 *)(h + 1);
+    len = origlen;
+    for (rlen = 0; len > 1 && p[1]; len -= p[1], p += p[1]) {
+        switch (*p) {
+        case 5:
+            magic = ((u32)p[2] << 24) | ((u32)p[3] << 16) | ((u32)p[4] << 8) | p[5];
+            if (magic != sp->lcp_magic) {
+                continue;
+            }
+            magic = ~magic;
+            r[2] = magic >> 24;
+            r[3] = magic >> 16;
+            r[4] = magic >> 8;
+            r[5] = magic;
+            l = 4;
+            break;
+        case 2:
+            continue;
+        case 1:
+            sp->lcp_their_mru = (p[2] << 8) + p[3];
+            continue;
+        case 3:
+            authproto = (p[2] << 8) + p[3];
+            if (authproto != 0xC023 && authproto != 0xC223) {
+                sp->myauth_proto = 0xC023;
+                r[2] = sp->myauth_proto >> 8;
+                r[3] = sp->myauth_proto;
+                l = 4;
+                break;
+            }
+            if (authproto == 0xC223 && p[4] != 5) {
+                sp->myauth_proto = 0xC223;
+                r[2] = sp->myauth_proto >> 8;
+                r[3] = sp->myauth_proto;
+                r[4] = 5;
+                l = 5;
+                break;
+            }
+            sp->myauth_proto = authproto;
+            continue;
+        }
+        r[0] = p[0];
+        r[1] = l;
+        r += l;
+        rlen += l;
+    }
+
+    if (rlen) {
+        if (++sp->fail_counter[0] >= sp->lcp_max_failure) {
+            func_00025638(sp, 0xC021, 4, h->ident, rlen, buf);
+        } else {
+            func_00025638(sp, 0xC021, 3, h->ident, rlen, buf);
+        }
+    } else {
+        sp->fail_counter[0] = 0;
+        func_00025638(sp, 0xC021, 2, h->ident, origlen, h + 1);
+    }
+
+end:
+    sceNetFreeInternal(buf);
+    return (rlen == 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00025FCC);
+#endif
 
 void func_000263D0(struct sppp *sp, u8 *h, s32 len) {
     u8 *buf, *p;
@@ -2797,12 +2920,6 @@ void sppp_lcp_check_and_close(struct sppp *sp) {
 }
 
 #if FW_VERSION == 100
-struct lcp_header {
-    u8 type;
-    u8 ident;
-    u16 len;
-};
-
 s32 func_00026788(struct sppp *sp, struct lcp_header *h, s32 len) {
     u8 *buf, *r, *p;
     s32 origlen, rlen;
