@@ -180,7 +180,67 @@ s32 func_00001D14(SceSysconPacket *pkt) {
 INCLUDE_ASM("nonmatchings/syscon_13D0", func_00001D14);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00001E60(SceSysconPacket *pkt) {
+    volatile SceSysconSpiHw *spi = SYSCON_SPI;
+    s32 ret = 0;
+    s32 i;
+    s32 len;
+    u16 data;
+    u8 sum;
+
+    if (!(spi->unkC & 4)) {
+        pkt->rx[0] = 0xFF;
+        pkt->status |= 0x100000;
+        pkt->rx[1] = 0;
+        ret = -1;
+        for (i = 0; i < 16; i++) {
+        }
+    }
+    if (!(spi->unkC & 1)) {
+        pkt->status |= 0x200000;
+        ret = -1;
+    }
+    if (spi->unk18 & 1) {
+        spi->unk20 = 1;
+        pkt->status |= 0x400000;
+    }
+    for (i = 0; i < 16; i += 2) {
+        if (!(spi->unkC & 4)) {
+            break;
+        }
+        data = spi->unk8;
+        if (i == 0) {
+            ret = (u8)(data >> 8);
+        }
+        pkt->rx[i] = data >> 8;
+        pkt->rx[i + 1] = data;
+    }
+    spi->unk4 = 4;
+    sceGpioPortClear(8);
+    if (D_00004600.unk24 != 0) {
+        ((s32 (**)(SceSysconPacket *))D_00004600.unk24)[2](pkt);
+    }
+    if (ret >= 0) {
+        len = pkt->rx[1];
+        sum = 0;
+        if (len >= 3) {
+            for (i = 0; i < len; i++) {
+                sum += pkt->rx[i];
+            }
+            if (pkt->rx[len] == (u8)~sum) {
+                goto ok;
+            }
+        }
+        ret = -2;
+    ok:;
+    }
+    pkt->status &= ~0x20000;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/syscon_13D0", func_00001E60);
+#endif
 
 s32 sceSysconGetTimeStamp(s8 *timeStamp) {
     SceSysconPacket packet;
