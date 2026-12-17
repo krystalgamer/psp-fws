@@ -1302,7 +1302,7 @@ s32 func_000CD20C(s32 arg0, s32 arg1, s32 arg2) {
     return ~func_000CD168(arg0, arg1, arg2);
 }
 
-void func_000CD250(u8 *arg0) {
+s32 func_000CD250(u8 *arg0) {
 
     (*(u8 *)((u8 *)(arg0) + 0)) = 0x73;
     (*(s8 *)((u8 *)(arg0) + 1)) = 0x41;
@@ -1336,10 +1336,10 @@ void func_000CD250(u8 *arg0) {
     (*(s8 *)((u8 *)(arg0) + 0x1D)) = 0x6F;
     (*(s8 *)((u8 *)(arg0) + 0x1E)) = 0x4F;
     (*(s8 *)((u8 *)(arg0) + 0x1F)) = 0;
-    func_000CA04C(arg0);
+    return func_000CA04C(arg0);
 }
 
-void func_000CD478(u8 *arg0) {
+s32 func_000CD478(u8 *arg0) {
 
     (*(u8 *)((u8 *)(arg0) + 0)) = 0x48;
     (*(s8 *)((u8 *)(arg0) + 1)) = 0x30;
@@ -1373,7 +1373,7 @@ void func_000CD478(u8 *arg0) {
     (*(s8 *)((u8 *)(arg0) + 0x1D)) = 0x39;
     (*(s8 *)((u8 *)(arg0) + 0x1E)) = 0x41;
     (*(s8 *)((u8 *)(arg0) + 0x1F)) = 0;
-    func_000CA04C(arg0);
+    return func_000CA04C(arg0);
 }
 
 void func_000CD6A0(u32 arg0, u8 *arg1) {
@@ -1383,7 +1383,480 @@ void func_000CD6A0(u32 arg0, u8 *arg1) {
     *(arg1 + 3) = arg0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000CD70C);
+struct Dict_CD70C {
+    u32 f00; u32 f04; u32 f08; u32 f0C;
+    u32 f10; u32 f14; u32 f18; u32 f1C;
+    u32 f20; u32 f24; u32 f28; u32 f2C;
+    u32 f30; u32 f34; u32 f38; u32 f3C;
+    u32 f40;
+    s32 (*open_fn)(s32, s32);
+    void (*close_fn)(s32);
+    s32 (*seek_fn)(s32, s32, s32);
+    s32 (*read_fn)(s32, void *, s32);
+    s32 f54;
+    s32 f58;
+    u8 *f5C;
+    s32 f60;
+    u8 *f64;
+    u8 *f68;
+    u32 f6C;
+};
+struct DictHdr_CD70C {
+    u32 magic;
+    u32 f04;
+    u32 f08;
+    u8 _0C[0x44];
+    u32 f50;
+    u8 _54[0x58];
+    u32 fAC;
+    u32 fB0;
+    u32 fB4;
+    u32 fB8;
+    u32 fBC;
+    u32 fC0;
+    u32 fC4;
+};
+struct Q47_D;
+extern struct Q47_D D_00178258[];
+s16 func_000CF054(s32, u8 *, s16, s16, u8 *, u8 *);
+
+#define D4 ((struct Dict_CD70C *)arg4)
+s32 func_000CD70C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    u16 f014;
+    u8 *f018;
+    u32 f01C;
+    u32 f020;
+    u32 f024;
+    u32 f028;
+    u32 f02C;
+    u32 f030;
+    u32 f034;
+    u32 f038;
+    u32 f03C;
+    u32 f040;
+    u32 f044;
+    u32 f048;
+    s16 f04C;
+    s16 f04E;
+    struct DictHdr_CD70C *f050;
+    u8 f060[0xE0];
+    s32 f140;
+    s16 f144;
+    u32 f148;
+    s32 f14C;
+    u8 f150[0x10];
+    u8 f160[0x20];
+    u32 f180;
+    u32 f184;
+    s16 f188;
+    u8 f190[0x80];
+    u32 f210;
+    u32 f214;
+    u8 f220[0x10];
+    u8 f230[0x20];
+    u32 f250;
+    s16 f254;
+    s16 f256;
+    s16 f258;
+    u8 f25A;
+    s16 f25C;
+    u8 f260[0x80];
+
+    f04E = 0x45;
+    f144 = 0;
+    f140 = -1;
+    if (arg1 == -1) {
+        if (arg2 == 0 || (arg2 & 3) || (u32)arg3 > 0x10000 || (u32)arg3 < 0xD8) {
+            goto cleanup;
+        }
+        if (arg0 != 0) {
+            f14C = -1;
+            f148 = ((((u8 *)arg2 + arg3)[-4] << 24) + (((u8 *)arg2 + arg3)[-3] << 16) +
+                    (((u8 *)arg2 + arg3)[-2] << 8) + ((u8 *)arg2 + arg3)[-1]);
+            f14C = func_000CD168(f14C, (u8 *)arg2, arg3 - 0xC);
+            if (arg0 == 2) {
+                f180 = f14C;
+                f188 = func_000CD478(f160);
+                f180 = func_000CD168(f180, f160, f188);
+                func_000CD6A0(f180, f150);
+                f180 = -1;
+                f180 = ~func_000CD168(f180, f150, 4);
+                f184 = ((((u8 *)arg2 + arg3)[-8] << 24) + (((u8 *)arg2 + arg3)[-7] << 16) +
+                        (((u8 *)arg2 + arg3)[-6] << 8) + ((u8 *)arg2 + arg3)[-5]);
+                if (f180 != f184) {
+                    return 0;
+                }
+                f180 = -1;
+                f180 = func_000CD168(f180, (u8 *)arg2 + 0xC, 0x40);
+                f188 = func_000CD250(f160);
+                f180 = func_000CD168(f180, f160, f188);
+                f184 = ((((u8 *)arg2 + arg3)[-0xC] << 24) + (((u8 *)arg2 + arg3)[-0xB] << 16) +
+                        (((u8 *)arg2 + arg3)[-0xA] << 8) + ((u8 *)arg2 + arg3)[-9]);
+                if (f180 != f184) {
+                    return 0;
+                }
+            }
+            f14C = ~func_000CD168(f14C, (u8 *)arg2 + arg3 - 0xC, 8);
+            if (f14C != (s32)f148) {
+                goto cleanup;
+            }
+        }
+        f050 = (struct DictHdr_CD70C *)arg2;
+    } else {
+        if (D4 == 0) {
+            goto cleanup;
+        }
+        if (D4->open_fn == 0 || D4->close_fn == 0 || D4->seek_fn == 0 || D4->read_fn == 0) {
+            goto cleanup;
+        }
+        f140 = D4->open_fn(arg1, 1);
+        if (f140 == -1) {
+            goto cleanup;
+        }
+        if (D4->seek_fn(f140, 0, 2) > 0x10000 || (u32)D4->seek_fn(f140, 0, 2) < 0xD8) {
+            goto cleanup;
+        }
+        if (arg0 != 0) {
+            f180 = -1;
+            f14C = D4->seek_fn(f140, 0, 2);
+            if (f14C == -1) {
+                goto cleanup;
+            }
+            if (D4->seek_fn(f140, -0xC, 2) == -1) {
+                goto cleanup;
+            }
+            if (D4->read_fn(f140, f190, 0xC) != 0xC) {
+                goto cleanup;
+            }
+            f184 = (f190[8] << 24) + (f190[9] << 16) + (f190[10] << 8) + f190[11];
+            f148 = (f190[0] << 24) + (f190[1] << 16) + (f190[2] << 8) + f190[3];
+            f210 = (f190[4] << 24) + (f190[5] << 16) + (f190[6] << 8) + f190[7];
+            if (D4->seek_fn(f140, 0, 0) == -1) {
+                goto cleanup;
+            }
+            f14C -= 0xC;
+            while (f14C > 0) {
+                if ((u32)f14C > 0x80) {
+                    f214 = D4->read_fn(f140, f190, 0x80);
+                } else {
+                    f214 = D4->read_fn(f140, f190, f14C);
+                }
+                if (f214 != 0) {
+                    f180 = func_000CD168(f180, f190, f214);
+                    f14C -= f214;
+                    continue;
+                } else {
+                    goto cleanup;
+                }
+            }
+            if (arg0 == 2) {
+                f214 = f180;
+                f188 = func_000CD478(f230);
+                f214 = func_000CD168(f214, f230, f188);
+                func_000CD6A0(f214, f220);
+                f214 = -1;
+                f214 = ~func_000CD168(f214, f220, 4);
+                if (f214 != f210) {
+                    return 0;
+                }
+                if (D4->seek_fn(f140, 0xC, 0) == -1) {
+                    goto cleanup;
+                }
+                f250 = 0x40;
+                if (D4->read_fn(f140, f190, f250) != (s32)f250) {
+                    goto cleanup;
+                }
+                f214 = -1;
+                f214 = func_000CD168(f214, f190, f250);
+                f188 = func_000CD250(f230);
+                f214 = func_000CD168(f214, f230, f188);
+                if (f214 != f148) {
+                    return 0;
+                }
+            }
+            if (D4->seek_fn(f140, -0xC, 2) == -1) {
+                goto cleanup;
+            }
+            if (D4->read_fn(f140, f190, 8) != 8) {
+                goto cleanup;
+            }
+            f180 = ~func_000CD168(f180, f190, 8);
+            if (f180 != f184) {
+                goto cleanup;
+            }
+        }
+        if (D4->seek_fn(f140, 0, 0) == -1) {
+            goto cleanup;
+        }
+        if (D4->read_fn(f140, f060, 0xD8) != 0xD8) {
+            goto cleanup;
+        }
+        f050 = (struct DictHdr_CD70C *)f060;
+    }
+    f04C = 0;
+    if (f050->magic != 0x41544144) {
+        goto cleanup;
+    }
+    f01C = f050->f04;
+    f020 = f050->f08;
+    f024 = f050->fB0;
+    f028 = f050->fB4;
+    f02C = f050->fB8;
+    f030 = f050->fBC;
+    f034 = f050->fC0;
+    f038 = f050->fC4;
+    f03C = f050->f50;
+    f040 = f050->fAC;
+    if ((u32)arg3 < f01C && arg1 == -1) {
+        goto cleanup;
+    }
+    if (f020 == 0) {
+        goto cleanup;
+    }
+    if (f024 < 0xD8 || f024 + f028 > f01C || f02C < 0xD8 || f02C + f030 > f01C || f034 < 0xD8 || f034 + f038 > f01C) {
+        goto cleanup;
+    }
+    f048 = 2;
+    if (f048 == 2 && f038 > (u32)(f04E + 0x7FFF)) {
+        goto cleanup;
+    }
+    if (arg4 == 0) {
+        arg4 = (s32)&D_001781E4;
+        D4->f5C = D_0017843C;
+        (*(s32 *)D_00178258) = 0;
+    }
+    if (f028 != 0xB0) {
+        goto cleanup;
+    }
+    if (arg1 != -1) {
+        if (D4->seek_fn(f140, f024, 0) == -1) {
+            goto cleanup;
+        }
+        D4->f64 = D4->f5C;
+        if (D4->read_fn(f140, D4->f64, f028) != (s32)f028) {
+            goto cleanup;
+        }
+    }
+    if (f02C % f048 != 0) {
+        goto cleanup;
+    }
+    if ((f030 - 0x100) % f048 != 0) {
+        goto cleanup;
+    }
+    f044 = (f030 - 0x100) / f048;
+    if (arg1 != -1) {
+        if (D4->seek_fn(f140, f02C, 0) == -1) {
+            goto cleanup;
+        }
+        D4->f68 = D4->f5C + 0xB0;
+        if (D4->read_fn(f140, D4->f68, f030) != (s32)f030) {
+            goto cleanup;
+        }
+        D4->f5C = D4->f5C + f030 + 0xB0;
+        D4->f60 = 0x800 - (f028 + f030);
+        if (D4->f60 < 0x80) {
+            goto cleanup;
+        }
+    }
+    if (f048 == 4) {
+        if (arg1 == -1) {
+            f250 = (u32)((u8 *)arg2 + f02C);
+            f214 = (u32)((u8 *)arg2 + f02C + 0x100);
+        } else {
+            f250 = (u32)D4->f68;
+            f214 = (u32)(D4->f68 + 0x100);
+        }
+        f210 = *(u32 *)f214;
+        if (f210 != 0xFFFFFFFF) {
+            goto cleanup;
+        }
+        for (f014 = 1; f014 < f044; f014++) {
+            f210 = ((u32 *)f214)[f014];
+            if (f210 == 0xFFFFFFFF) {
+                goto cleanup;
+            }
+            if (f210 > f038) {
+                goto cleanup;
+            }
+        }
+        for (f014 = 0; f014 < 0x100; f014++) {
+            if (((u8 *)f250)[f014] >= f044) {
+                goto cleanup;
+            }
+            if (((u8 *)f250)[f014] != 0) {
+                f210 = ((u32 *)f214)[((u8 *)f250)[f014]];
+                if (arg1 != -1) {
+                    if (D4->seek_fn(f140, f034 + f210, 0) == -1) {
+                        goto cleanup;
+                    }
+                    if (D4->read_fn(f140, f220, 3) <= 0) {
+                        goto cleanup;
+                    }
+                    if ((u8)f014 != f220[2]) {
+                        goto cleanup;
+                    }
+                } else {
+                    if ((u8)f014 != ((u8 *)(f034 + f210 + (u32)arg2))[2]) {
+                        goto cleanup;
+                    }
+                }
+            }
+        }
+    } else {
+        if (arg1 == -1) {
+            f250 = (u32)((u8 *)arg2 + f02C);
+            f214 = (u32)((u8 *)arg2 + f02C + 0x100);
+        } else {
+            f250 = (u32)D4->f68;
+            f214 = (u32)(D4->f68 + 0x100);
+        }
+        f188 = *(u16 *)f214;
+        if ((u16)f188 != 0xFFFF) {
+            goto cleanup;
+        }
+        for (f014 = 1; f014 < f044; f014++) {
+            f188 = ((u16 *)f214)[f014];
+            if ((u16)f188 == 0xFFFF) {
+                goto cleanup;
+            }
+            if ((u16)f188 > (u16)f038) {
+                goto cleanup;
+            }
+        }
+        for (f014 = 0; f014 < 0x100; f014++) {
+            if (((u8 *)f250)[f014] >= f044) {
+                goto cleanup;
+            }
+            if (((u8 *)f250)[f014] != 0) {
+                f188 = ((u16 *)f214)[((u8 *)f250)[f014]];
+                if (arg1 != -1) {
+                    if (D4->seek_fn(f140, (u16)f188 + f034, 0) == -1) {
+                        goto cleanup;
+                    }
+                    if (D4->read_fn(f140, f220, 3) <= 0) {
+                        goto cleanup;
+                    }
+                    if ((u8)f014 != f220[2]) {
+                        goto cleanup;
+                    }
+                } else {
+                    if ((u8)f014 != ((u8 *)((u16)f188 + f034 + (u32)arg2))[2]) {
+                        goto cleanup;
+                    }
+                }
+            }
+        }
+    }
+    if (arg0 == 2) {
+        f018 = (u8 *)arg2 + f034;
+        f044 = 0;
+        f014 = 0;
+        while (f014 < f038) {
+            s16 f2E0;
+            s16 f2E2;
+            s16 f2E4;
+            if (arg1 != -1) {
+                if (D4->seek_fn(f140, f014 + f034, 0) == -1) {
+                    goto cleanup;
+                }
+                f2E0 = D4->read_fn(f140, f260, 0x80);
+                if (f2E0 <= 0) {
+                    goto cleanup;
+                }
+                f018 = f260;
+                f2E2 = 0;
+            } else {
+                f2E0 = 0;
+                f2E2 = f014;
+            }
+            f188 = (f018[f2E2] & ~0x80) + 1;
+            if (arg1 != -1 && f2E0 < f188) {
+                goto cleanup;
+            }
+            if (f188 <= 0 || f188 > f04E) {
+                goto cleanup;
+            }
+            f258 = (u16)~(s8)f018[f2E2] >> 15;
+            f25A = f018[f2E2 + 1];
+            f254 = f25A & 0x1F;
+            if (f254 <= 0 || f254 >= 0x11) {
+                goto cleanup;
+            }
+            if (f018[f2E2 + 2] == 0xFF) {
+                if (f254 != 1) {
+                    goto cleanup;
+                }
+            } else {
+                func_000CA2D4(f254, (s32)(f018 + f2E2 + 2), (s32)f230);
+                f230[f254] = 0;
+                f04C = f254;
+            }
+            if (func_000F9650(f230, 0, 0) != 0) {
+                goto cleanup;
+            }
+            f256 = (u16)((u16)f188 - (u16)f258) - (u16)f254 - 2;
+            if (!(f25A & 0xE0)) {
+                f2E4 = func_000CF054((s32)(f018 + f2E2), f230, f04C, f256, (f2E2 + f254) + f018 + 2, f190);
+                if (f2E4 <= 0 || f2E4 >= 0x33) {
+                    goto cleanup;
+                }
+                if (func_000F9558(f190, 0) != 0) {
+                    goto cleanup;
+                }
+            } else if ((f25A & 0x20) && f256 != 0) {
+                goto cleanup;
+            }
+            if (f258 != 0) {
+                f25C = f018[f2E2 + f254 + f256 + 2];
+                if (f25C <= 0 || f25C >= 0x22) {
+                    goto cleanup;
+                }
+            }
+            f014 += f188;
+            f044++;
+        }
+        if (f044 != f03C) {
+            goto cleanup;
+        }
+    }
+    if (D4 != 0) {
+        D4->f00 = (f048 == 4);
+        D4->f0C = f03C;
+        D4->f08 = f038;
+        D4->f10 = f038;
+        if (arg1 == -1) {
+            D4->f24 = (u32)((u8 *)arg2 + f024);
+            D4->f28 = (u32)((u8 *)arg2 + f02C);
+            D4->f14 = (u32)((u8 *)arg2 + f02C + 0x100);
+            D4->f04 = (u32)((u8 *)arg2 + f034);
+        } else {
+            D4->f24 = (u32)D4->f64;
+            D4->f28 = (u32)D4->f68;
+            D4->f14 = (u32)(D4->f68 + 0x100);
+            D4->f04 = 0;
+            D4->f6C = f034;
+        }
+    }
+    f144 = 1;
+cleanup:
+    if (arg0 == 0) {
+        D4->f58 = -1;
+        if (f140 != -1) {
+            if (f144 != 0) {
+                D4->f54 = arg1;
+                D4->f58 = f140;
+            } else {
+                D4->close_fn(f140);
+            }
+        } else {
+            D4->f58 = -2;
+        }
+    } else if (f140 != -1) {
+        D4->close_fn(f140);
+    }
+    return f144;
+}
+#undef D4
 
 s16 func_000CED48(s16 arg0, s32 arg1, s16 arg2) {
     s16 spA;                                       
