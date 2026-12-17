@@ -2576,7 +2576,52 @@ INCLUDE_ASM("nonmatchings/wlan", func_00006FD8);
 #if FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/wlan", func_00005688);
 
+#if FW_VERSION == 100
+s32 func_0000598C(SceWlanSoftc *sc, SceWlanMsg *msg) {
+    SceWlanBssParam *in = (SceWlanBssParam *)msg->unk10;
+    SceWlanAdhocCfg *cfg;
+    u32 preamble;
+    s32 ret;
+
+    cfg = func_0000840C(sc, 0x148);
+    memset(cfg, 0, 0x148);
+    __builtin_memcpy(cfg->ssid, in->ssid, 32);
+    cfg->unk2C = in->beaconPeriod;
+    cfg->unk3C = 1;
+    cfg->unk30 = in->dtimPeriod;
+    cfg->unk28 = 0;
+    cfg->unk40 = in->channel;
+    cfg->unk48 = in->capInfo;
+    cfg->unk4C = in->unk54;
+    cfg->b0 = (in->flags >> 0) & 1;
+    cfg->b1 = (in->flags >> 1) & 1;
+    cfg->b2 = (in->flags >> 2) & 1;
+    cfg->b3 = (in->flags >> 3) & 1;
+    cfg->b4 = (in->flags >> 4) & 1;
+    cfg->b5 = (in->flags >> 5) & 1;
+    cfg->b6 = (in->flags >> 6) & 1;
+    cfg->b7 = (in->flags >> 7) & 1;
+    cfg->unk52 = in->unk40;
+    cfg->unkD1 = in->unk58;
+    sc->flags |= 4;
+    preamble = (cfg->b5 != 0) ? 1 : 2;
+    if (func_0000A98C(sc->mac, 0x10B, &preamble) == 0) {
+        SceWlanU32x3 tbl = D_00018CE4;
+        sc->unk98 = tbl.r[preamble];
+    }
+    ret = func_0000A98C(sc->mac, 7, cfg);
+    if (ret == 0) {
+        __builtin_memcpy(&in->bssidLo, &cfg->bssidLo, 6);
+        func_000037A0(sc, sc->unk178);
+        sc->flags |= 8;
+    }
+    sc->flags &= ~4;
+    func_000067B8(sc, cfg);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan", func_0000598C);
+#endif
 #endif
 
 #if FW_VERSION < 201

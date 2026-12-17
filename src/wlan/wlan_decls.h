@@ -845,6 +845,63 @@ typedef struct {
     u32 b7:1;
 } WlanAdhocParam2B;
 
+typedef struct {
+    u8 b[8];
+} SceWlanBytes8;
+
+typedef struct {
+    u16 h[4];
+} SceWlanHalf4;
+
+typedef struct {
+    u32 bssidLo;      /* 0x00 */
+    u16 bssidHi;      /* 0x04 */
+    u8 channel;       /* 0x06 */
+    u8 pad07;
+    u8 ssid[32];      /* 0x08 */
+    u8 pad28[4];
+    u32 beaconPeriod; /* 0x2C */
+    u32 dtimPeriod;   /* 0x30 */
+    u8 pad34[8];
+    u16 capInfo;      /* 0x3C */
+    u16 flags;        /* 0x3E */
+    SceWlanHalf4 unk40; /* 0x40..0x47 */
+    u8 pad48[8];
+    u32 unk50;        /* 0x50 */
+    u32 unk54;        /* 0x54 */
+    SceWlanBytes8 unk58; /* 0x58..0x5F */
+} SceWlanBssParam;
+
+typedef struct {
+    u32 bssidLo;      /* 0x00 */
+    u16 bssidHi;      /* 0x04 */
+    u8 ssid[32];      /* 0x06 */
+    u8 pad26[2];
+    u32 unk28;        /* 0x28 */
+    u32 unk2C;        /* 0x2C */
+    u32 unk30;        /* 0x30 */
+    u8 pad34[8];
+    u32 unk3C;        /* 0x3C */
+    u8 unk40;         /* 0x40 */
+    u8 pad41[7];
+    u16 unk48;        /* 0x48 */
+    u8 pad4A[2];
+    s32 unk4C;        /* 0x4C */
+    u16 b0:1;         /* 0x50 */
+    u16 b1:1;
+    u16 b2:1;
+    u16 b3:1;
+    u16 b4:1;
+    u16 b5:1;
+    u16 b6:1;
+    u16 b7:1;
+    SceWlanHalf4 unk52; /* 0x52..0x59 */
+    u8 pad5A[0xD1 - 0x5A];
+    SceWlanBytes8 unkD1; /* 0xD1..0xD8 */
+    u8 padD9[0x148 - 0xD9];
+} SceWlanAdhocCfg;
+
+extern const SceWlanU32x3 D_00018CE4;
 extern u8 D_0001373C[];
 extern u32 D_0001378C[];
 extern SceWlanChipOps D_0001379C;
