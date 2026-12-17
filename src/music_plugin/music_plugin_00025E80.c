@@ -78,7 +78,76 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00025E80", D_0005D7E0);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00025E80", D_0005D7F4);
 
+#if FW_VERSION == 100
+struct Msg266EC {
+    s32 unk0;
+    u8 unk4;
+    u8 pad5[7];
+    u16 unkC;
+    u16 padE;
+    s32 unk10;
+    s32 unk14;
+    u8 unk18;
+    u8 pad19[3];
+    s32 unk1C;
+    s32 *unk20;
+};
+extern "C" {
+extern const char D_0005D81C[];
+extern const char D_0005D830[];
+extern const char D_0005D838[];
+extern const char D_0005D840[];
+extern const char D_0005D848[];
+extern const char D_0005D850[];
+extern const char D_0005D858[];
+extern s32 D_000617F0;
+s32 func_00020400(s32 *);
+s32 func_00026F98(s32, s32 *);
+s32 func_000204EC(s32, s32);
+void func_00024D58(const char *, s32, const char *, const char *);
+}
+extern "C" s32 func_000266EC(u16 a0, s32 a1, u8 a2, s32 a3, Msg266EC *msg) {
+    s32 tid;
+    s32 mbx;
+    s32 res;
+    if (func_00020400(&tid) != 0) {
+        func_00024D58(D_0005D81C, 0x43, "ms_au_snd_msg", D_0005D858);
+    } else {
+        msg->unk10 = tid;
+    }
+    msg->unk14 = a1;
+    msg->unk4 = 0x6F;
+    msg->unkC = a0;
+    msg->unk0 = 0;
+    msg->unk18 = a2;
+    s32 flg = func_00026F98(a1, &mbx);
+    if (a2 == 2) {
+        msg->unk1C = 0;
+        if (func_00020BAC(mbx, (MusicRpcMsg *) msg) != 0) {
+            func_00024D58(D_0005D81C, 0x59, "ms_au_snd_msg", D_0005D850);
+        }
+        if (func_000204EC(D_000617F0, flg) != 0) {
+            func_00024D58(D_0005D81C, 0x61, "ms_au_snd_msg", D_0005D848);
+        }
+        res = 0;
+    } else {
+        msg->unk1C = a3;
+        msg->unk20 = &res;
+        if (func_00020BAC(mbx, (MusicRpcMsg *) msg) != 0) {
+            func_00024D58(D_0005D81C, 0x71, "ms_au_snd_msg", D_0005D840);
+        }
+        if (func_000204EC(D_000617F0, flg) != 0) {
+            func_00024D58(D_0005D81C, 0x79, "ms_au_snd_msg", D_0005D838);
+        }
+        if (((s32 (*)(s32)) func_00020240)(-1) != 0) {
+            func_00024D58(D_0005D81C, 0x82, "ms_au_snd_msg", D_0005D830);
+        }
+    }
+    return res;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00025E80", func_000266EC);
+#endif
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00025E80", D_0005D81C);
 
