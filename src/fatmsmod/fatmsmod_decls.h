@@ -36,7 +36,8 @@ typedef struct {
 /* prfile_mod.c mount state (0x4C bytes, cleared on the last umount). */
 typedef struct {
     s32 unit; /* 0x0, -1 = none */
-    u8 pad4[0x48];
+    u8 pad4[8];
+    char devName[0x40]; /* 0xC */
 } FatmsMountInfo;
 
 /* Per-iob private block checked by check_heap_alive: mode 0x10 = file, 2 = directory.
@@ -87,7 +88,7 @@ typedef struct {
     s32 unk34; /* 0x34 */
     s32 unk38; /* 0x38 */
     u32 dirtyMask; /* 0x3C, dirty sectors of the directory buffer */
-    u8 pad40[4];
+    u32 unk40; /* 0x40 */
     s32 unk44; /* 0x44 */
     u8 pad48[4];
     u32 unk4C; /* 0x4C (2.01+: 0x5C), flags: 2 = buffer dirty, 0x10 */
@@ -648,7 +649,11 @@ s32 func_00001CD0_v151(u32 attr);
 s32 func_00001CD8(u32 attr);
 s32 func_00001DCC(FatmsPrivate *priv, SceIoDirent *dirent);
 s32 func_00001F98();
+#if FW_VERSION == 100
+s32 func_00001FA4(SceIoIob *iob, const char *fsName, const char *devName, s32 mode);
+#else
 s32 func_00001FA4(s32);
+#endif
 s32 func_000026FC(void);
 M2C_UNK func_00002708();
 s32 func_00002778(s32);
@@ -782,7 +787,7 @@ void func_00009F90(FatDirEnt *de, s8 create);
 s32 func_00009FA0(s32);
 void func_0000A128(void);
 s32 func_0000A3AC(PfDirCursor *cur);
-s32 func_0000A460(s8 drive, s32 a1, s32 a2, s32 a3, s32 a4);
+s32 func_0000A460(s32 idx, u32 sec, u32 dirClus, s32 total, s32 skip);
 s32 func_0000A698(s32 a0, s32 a1, s32 a2);
 s32 func_0000A714(s32 a0, s32 a1, s32 n);
 s32 func_0000A744(s32 a0, s32 a1, s32 a2);
@@ -796,7 +801,7 @@ s32 func_0000ABF8(PfFile *fp);
 s32 func_0000ACF8(void);
 s32 func_0000AD4C(void);
 s32 func_0000AE30(); /* 1.00: (const char *path) select the drive/dir of a path */
-s32 func_0000B1D8(s32, s32);
+s32 func_0000B1D8(PfFile *file, s32 openFlag);
 void func_0000B418(u8 *p, u32 v);
 s32 func_0000B440(const char *path, s8 mode);
 s32 func_0000B440_v201(s32, s32, s32);

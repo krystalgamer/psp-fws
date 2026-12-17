@@ -727,18 +727,28 @@ s32 func_00005D18(s32 *flag) {
     } else {
         v = 0;
     }
+#if FW_VERSION == 100
+    ret = sceIoDevctl("msstor0:", 0x0211D814, &v, 4, NULL, 0);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = sceIoDevctl("msstor0:", 0x0210D816, NULL, 0, NULL, 0);
+#else
     ret = sceIoDevctl(D_000241C8, 0x0211D814, &v, 4, NULL, 0);
     if (ret < 0) {
         return ret;
     }
     ret = sceIoDevctl(D_000241C8, 0x0210D816, NULL, 0, NULL, 0);
+#endif
     if (ret >= 0) {
         return 0;
     }
     return ret;
 }
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/fatmsmod_pf", D_000241C8);
+#endif
 
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005DA4);
 
@@ -758,7 +768,46 @@ s32 func_000041D0(void) {
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005134);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION == 100
+s32 func_000041D8(void) {
+    SceUID fd;
+    s32 mode;
+
+    if (D_0002B5CC != -1) {
+        return 0x80000020;
+    }
+    strcpy(&D_00019B04, "msstor0p1:");
+    mode = 3;
+    fd = sceIoOpen(&D_00019B04, 3, 0);
+    if (fd < 0) {
+        mode = 1;
+        fd = sceIoOpen(&D_00019B04, 1, 0);
+        if (fd < 0) {
+            strcpy(&D_00019B04, "msstor0:");
+            mode = 3;
+            fd = sceIoOpen(&D_00019B04, 3, 0);
+            if (fd < 0) {
+                mode = 1;
+                fd = sceIoOpen(&D_00019B04, 1, 0);
+                if (fd < 0) {
+                    D_0002B5CC = -1;
+                    D_00019B04 = 0;
+                    D_00019B00 = 0;
+                    Kprintf("ms_drv/ms_drv.c:%s:Cannot Open, err=0x%x\n", "open_block_dev", fd);
+                    return fd;
+                }
+            }
+        }
+    }
+    D_0002B5CC = fd;
+    if (mode == 3) {
+        D_00019B00 = 0;
+    } else if (mode == 1) {
+        D_00019B00 = 1;
+    }
+    return 0;
+}
+#elif FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000041D8);
 #endif
 
@@ -780,7 +829,7 @@ static inline s32 ms_is_inserted(void) {
 
 static inline SceUID ms_open(void) {
     if (ms_is_inserted()) {
-        return sceIoOpen(D_000241C8, 1, 0);
+        return sceIoOpen("msstor0:", 1, 0);
     }
     return -1;
 }
