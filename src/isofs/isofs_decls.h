@@ -101,7 +101,7 @@ typedef char chk_IsofsPath[(sizeof(IsofsPath) == 0x38) ? 1 : -1];
 /* open directory (iob->i_private for dopen) (0x18) */
 typedef struct {
     IsoDirectory *isoDir; /* 0x0 */
-    IsofsPath *paths; /* 0x4 */
+    u32 paths; /* 0x4 */
     void *fplData; /* 0x8 */
     u32 lbnSize; /* 0xC */
     u32 dirRecLen; /* 0x10 */
@@ -140,6 +140,13 @@ typedef struct {
     ScePspDateTime st_mtime; /* 0x30 */
     u32 st_private[6]; /* 0x40 */
 } SceIoStat;
+
+typedef struct SceIoDirent {
+    SceIoStat d_stat;
+    char d_name[256];
+    void *d_private;
+    s32 dummy;
+} SceIoDirent;
 typedef struct IsofsFdw IsofsFdw;
 typedef struct IsofsUnit IsofsUnit;
 typedef struct IsofsFile IsofsFile;
@@ -407,7 +414,11 @@ u8 func_00005060(void);
 s32 func_0000506C(u32 arg0);
 void func_000050CC(void *arg0);
 s32 func_000054D4(s32 arg0);
+#if FW_VERSION >= 280
 s32 func_00005908(void *arg0);
+#else
+s32 func_00005908(SceIoIob *iob, const char *path);
+#endif
 s32 func_00005970(s32 arg0);
 s32 func_000059DC(void);
 s32 func_00005E10(void);
@@ -461,6 +472,7 @@ void *memset(void *s, s32 c, SceSize n);
 s32 sceBLKInvalidateDeviceName(const char *name);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen);
 s32 sceIsofsCheckVFile(const char *path, u32 *outLbn, u32 *outSize);
+IsoDirectory *sceIsofsReadDirent(IsofsDir *dir, SceIoDirent *dirent, s32 *outRet);
 IsofsFile *sceIsofsFileAllocNfile(IsofsUnit *unit, SceIoIob *iob, IsoDirectory *dir, s32 *outRet);
 IsofsFile *sceIsofsFileAllocVfile(IsofsUnit *unit, SceIoIob *iob, u32 lbn, u32 size, s32 *outRet);
 s32 sceIsofsFileInit(IsofsFd *fd, s32 filesCount);
