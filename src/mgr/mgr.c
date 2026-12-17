@@ -609,7 +609,74 @@ s32 func_00000EE8(s32 id, void *mac) {
     return 0;
 }
 
+#if FW_VERSION == 100
+static inline u32 mgrGetBe32(u8 *p) {
+    return (p[0] << 24) | (p[1] << 16) | (p[2] << 8) | p[3];
+}
+
+s32 func_00000FE8(void) {
+    u8 buf[0x10];
+    u32 val;
+    u32 expected;
+    s32 off;
+    s32 total;
+    s32 ret;
+
+    if (D_00009C0C != 0)
+        return 0;
+    if (func_00000B7C() < 0)
+        return 0x80502000;
+    ret = func_00000DBC(0x1A0, buf, 0x10);
+    if (ret < 0)
+        return ret;
+    val = 0x2C;
+    val += mgrGetBe32(&buf[0]);
+    val += mgrGetBe32(&buf[4]);
+    val += mgrGetBe32(&buf[8]);
+    if (val >= 0xD1)
+        return 0x80502000;
+    D_00009C10 = val;
+    ret = func_00000DBC(0x38, buf, 0x10);
+    if (ret < 0)
+        return ret;
+    if (*(s32 *)&buf[8] != -1 || *(s32 *)&buf[12] != -1) {
+        s32 aligned = (D_00009C10 + 0xF) & ~0xF;
+        expected = mgrGetBe32(&buf[12]);
+        D_00009C14 = aligned + 0x320;
+        D_00009C18 = mgrGetBe32(&buf[4]);
+        off = aligned + 0x360;
+        ret = func_00000DBC(off >> 1, buf, 0x10);
+        if (ret < 0)
+            return ret;
+        val = 0x4C;
+        val += mgrGetBe32(&buf[0]);
+        val += mgrGetBe32(&buf[4]);
+        val += mgrGetBe32(&buf[8]);
+        if (D_00009C18 != val)
+            return 0x80502000;
+    } else {
+        D_00009C18 = 0;
+        expected = 0;
+    }
+    total = ((D_00009C10 + 0xF) & ~0xF) + ((D_00009C18 + 0xF) & ~0xF);
+    off = total + 0x320;
+    if (off >= 0x4001)
+        return 0x80502000;
+    ret = func_00000DBC(off >> 1, buf, 0x10);
+    if (ret < 0)
+        return ret;
+    val = mgrGetBe32(&buf[4]);
+    if (expected != 0 && val != expected)
+        return 0x80502000;
+    ret = func_00000EE8(total + 0x2A0, &buf[8]);
+    if (ret < 0)
+        return ret;
+    D_00009C0C = off;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/mgr", func_00000FE8);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00001308(void) {
