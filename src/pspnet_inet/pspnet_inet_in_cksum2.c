@@ -1006,7 +1006,111 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", save_rte);
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00015888);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION == 100
+void func_000161A0(struct mbuf *m, s32 srcrt) {
+    struct ip *ip = mtod(m, struct ip *);
+    struct sockaddr_in *sin;
+    struct rtentry *rt;
+    s32 error, type = 0, code = 0;
+    struct mbuf *mcopy;
+    u32 dest;
+    struct ifnet *destifp;
+
+    dest = 0;
+    if ((m->m_flags & (0x100 | 0x200)) || in_canforward(ip->ip_dst) == 0) {
+        D_0002D960.ips_cantforward++;
+        sceNetMFreem(m);
+        return;
+    }
+    if (ip->ip_ttl <= 1) {
+        icmp_error(m, 11, 0, dest, 0);
+        return;
+    }
+    ip->ip_ttl -= 1;
+
+    sin = (struct sockaddr_in *)&D_0002FF98.ro_dst;
+    if ((rt = D_0002FF98.ro_rt) == 0 ||
+        ip->ip_dst.s_addr != sin->sin_addr.s_addr) {
+        if (D_0002FF98.ro_rt) {
+            RTFREE(D_0002FF98.ro_rt);
+            D_0002FF98.ro_rt = 0;
+        }
+        sin->sin_family = AF_INET;
+        sin->sin_len = sizeof(*sin);
+        sin->sin_addr = ip->ip_dst;
+
+        rtalloc(&D_0002FF98);
+        if (D_0002FF98.ro_rt == 0) {
+            icmp_error(m, 3, 1, dest, 0);
+            return;
+        }
+        rt = D_0002FF98.ro_rt;
+    }
+
+    mcopy = sceNetMCopym(m, 0, imin((s32)ip->ip_len, 68), 1);
+    if (mcopy != NULL)
+        mcopy = sceNetMPullup(mcopy, (ip->ip_hl_v & 0xF) << 2);
+
+    if (rt->rt_ifp == m->m_pkthdr.rcvif &&
+        (rt->rt_flags & (0x10 | 0x20)) == 0 &&
+        ((struct sockaddr_in *)rt_key(rt))->sin_addr.s_addr != __builtin_allegrex_wsbw(0) &&
+        D_0002E7AC && !srcrt) {
+        if (rt->rt_ifa &&
+            (ip->ip_src.s_addr & ((struct in_ifaddr *)rt->rt_ifa)->ia_subnetmask) ==
+            ((struct in_ifaddr *)rt->rt_ifa)->ia_subnet) {
+            if (rt->rt_flags & RTF_GATEWAY)
+                dest = ((struct sockaddr_in *)rt->rt_gateway)->sin_addr.s_addr;
+            else
+                dest = ip->ip_dst.s_addr;
+            type = 5;
+            code = 1;
+        }
+    }
+
+    error = ip_output(m, NULL, &D_0002FF98,
+        (1 | (D_0002EBC4 ? 0x20 : 0)), NULL);
+    if (error)
+        D_0002D960.ips_cantforward++;
+    else {
+        D_0002D960.ips_forward++;
+        if (type)
+            D_0002D960.ips_redirectsent++;
+        else {
+            if (mcopy)
+                sceNetMFreem(mcopy);
+            return;
+        }
+    }
+    if (mcopy == NULL)
+        return;
+    destifp = NULL;
+
+    switch (error) {
+    case 0:
+        break;
+    case 114:
+    case 115:
+    case 117:
+    case 118:
+    default:
+        type = 3;
+        code = 1;
+        break;
+    case 122:
+        type = 3;
+        code = 4;
+        if (D_0002FF98.ro_rt)
+            destifp = D_0002FF98.ro_rt->rt_ifp;
+        D_0002D960.ips_cantfrag++;
+        break;
+    case 105:
+        type = 4;
+        code = 0;
+        break;
+    }
+    icmp_error(mcopy, type, code, dest, destifp);
+}
+#elif FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000161A0);
 #endif
 
