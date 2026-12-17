@@ -1290,7 +1290,7 @@ struct SemaLk_90078 {
     SemaLk_90078(s32 *p) : s(p) { sceKernelWaitSema(*s, 1, 0); }
     ~SemaLk_90078() { sceKernelSignalSema(*s, 1); }
 };
-struct Node_90078 { s32 pad; Node_90078 *next; };
+struct Node_90078 { Node_90078 *pad; Node_90078 *next; };
 struct Surf_90078 { u8 pad[0x10]; Node_90078 node; s32 pad18; void *pool; s32 f20; };
 extern s32 D_0010FC54;
 extern Node_90078 D_0010FC4C;
@@ -1308,7 +1308,32 @@ extern "C" void func_00090078(void *pool) {
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_00090078);
 #endif
 
+#if FW_VERSION == 100
+extern "C" u32 sceKernelCreateSema(const char *, u32, s32, s32, void *);
+extern const char D_0010819C[];
+M2C_UNK func_00090100(s32 init, s32 prio) {
+    if (((prio == 0xFFFF) & (init == 1)) == 0) {
+        goto fini;
+    }
+    D_0010FC30.a = &D_0010FC30;
+    D_0010FC30.b = &D_0010FC30;
+    D_0010FC38.a = &D_0010FC38;
+    D_0010FC38.b = &D_0010FC38;
+    D_0010FC40 = sceKernelCreateSema(D_0010819C, 0x100, 1, 1, 0);
+    D_0010FC44 = sceKernelCreateSema(D_0010819C, 0x100, 1, 1, 0);
+    D_0010FC4C.pad = &D_0010FC4C;
+    D_0010FC4C.next = &D_0010FC4C;
+    D_0010FC54 = sceKernelCreateSema(D_0010819C, 0x100, 1, 1, 0);
+fini:
+    if ((prio == 0xFFFF) & (init == 0)) {
+        sceKernelDeleteSema(D_0010FC54);
+        sceKernelDeleteSema(D_0010FC44);
+        sceKernelDeleteSema(D_0010FC40);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_00090100);
+#endif
 
 void func_0009021C(void) {
     func_00090100(1, 0xFFFF);
@@ -1586,7 +1611,7 @@ extern "C" s32 func_000AB700(s32 *arg0) {
 #if FW_VERSION == 100
 struct H_000909F8;
 extern "C" {
-s32 sceKernelCreateSema(const char *, s32, s32, s32, s32);
+u32 sceKernelCreateSema(const char *, u32, s32, s32, void *);
 void func_000909F8(H_000909F8 *, s32 *);
 extern const char D_000DB154[];
 }
@@ -1718,7 +1743,7 @@ struct H_00090B6C;
 struct H_00090BA8;
 extern "C" void func_00090B6C(H_00090B6C *t, void *);
 extern "C" void func_00090BA8(H_00090BA8 *t);
-extern "C" s32 sceKernelCreateSema(const char *, s32, s32, s32, s32);
+extern "C" u32 sceKernelCreateSema(const char *, u32, s32, s32, void *);
 extern s32 D_000E20D8[];
 extern s32 D_000E20E4;
 extern const char D_000DB154[];

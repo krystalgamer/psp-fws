@@ -1054,7 +1054,31 @@ INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_0019D390);
 
 #endif
 
+#if FW_VERSION == 100
+extern const char D_00131874[];
+M2C_UNK func_0011E784(s32 init, s32 prio) {
+    if (((prio == 0xFFFF) & (init == 1)) == 0) {
+        goto fini;
+    }
+    D_0013BA20.a = &D_0013BA20;
+    D_0013BA20.b = &D_0013BA20;
+    D_0013BA28.a = &D_0013BA28;
+    D_0013BA28.b = &D_0013BA28;
+    D_0013BA30 = sceKernelCreateSema(D_00131874, 0x100, 1, 1, NULL);
+    D_0013BA34 = sceKernelCreateSema(D_00131874, 0x100, 1, 1, NULL);
+    D_0013BA3C.pad = (s32)&D_0013BA3C;
+    D_0013BA3C.next = &D_0013BA3C;
+    D_0013BA44 = sceKernelCreateSema(D_00131874, 0x100, 1, 1, NULL);
+fini:
+    if ((prio == 0xFFFF) & (init == 0)) {
+        sceKernelDeleteSema(D_0013BA44);
+        sceKernelDeleteSema(D_0013BA34);
+        sceKernelDeleteSema(D_0013BA30);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011E784);
+#endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_0019AE54);
