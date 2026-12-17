@@ -2080,7 +2080,75 @@ INCLUDE_ASM("nonmatchings/umdman", func_00004DF4);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/umdman", func_00003E58);
+s32 func_00003E58(s32 driveNo) {
+    s32 ret;
+    SceUmdDrive *drv;
+    s32 alarm;
+    s32 intr;
+
+    if (func_00001968() == 0) {
+        drv = sceUmdManStart(0);
+        if (drv == NULL) {
+            intr = sceKernelCpuSuspendIntr();
+            ret = 0x8021100B;
+            D_0000EB10 = ret;
+            sceKernelCpuResumeIntr(intr);
+            return ret;
+        }
+        sceAtaScanDevice(drv->ataDrive);
+        sceAtaSelectDevice(drv->ataDrive->driveId);
+        ret = sceUmdManSPKStartStep0();
+        if (ret != 0) {
+            intr = sceKernelCpuSuspendIntr();
+            D_0000EB10 = 0xC021A007;
+            sceKernelCpuResumeIntr(intr);
+            return ret;
+        }
+        sceAta_driver_C144826E(sceUmdManRandTranslationReply);
+        drv = sceUmdManGetUmdDrive(0);
+        sceUmdManLPNSetVersion(drv);
+        func_000019DC(1);
+    } else {
+        drv = sceUmdManGetUmdDrive(driveNo);
+    }
+    for (;;) {
+        sceUmdManSPKStopCmd();
+        ret = sceKernelPollSema(drv->semaId, 1);
+        if (ret == 0) {
+            break;
+        }
+        sceKernelDelayThread(100);
+    }
+    sceKernelSignalSema(drv->semaId, 1);
+    sceKernelDelayThread(10000);
+    sceAtaDoSoftResetBit();
+    sceKernelDelayThread(10000);
+    alarm = sceUmdManSetAlarm(28000000);
+    for (;;) {
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            ret = 0x80211007;
+            break;
+        }
+        ret = sceUmdManCheckDeviceReady(drv);
+        if (ret == (s32)0x8021100F) {
+            ret = sceUmdExecReqSenseCmd(drv, drv->sense, 0x12);
+            if (ret == 0 && (drv->sense[2] & 0xF) == 2 && *(u16 *)&drv->sense[12] == 0x23A) {
+                ((u32 *)drv)[4] = 0x20;
+                ((u32 *)drv)[3] = 0x10;
+                break;
+            }
+        }
+        if (func_0000222C() != 0) {
+            ((u32 *)drv)[4] = 0x10;
+            ((u32 *)drv)[3] = 0x20;
+            ret = 0x5000;
+            break;
+        }
+        sceKernelDelayThread(1000);
+    }
+    sceUmdManCancelAlarm(alarm);
+    return ret;
+}
 
 s32 func_00004084(u32 driveNo) {
     SceUmdDrive *drive;
