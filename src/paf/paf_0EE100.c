@@ -22,8 +22,8 @@ s32 func_000EE164(void) {
     return D_001A4810;
 }
 
-s32 paf::PhProgress::WidgetType() {
-    return D_001A4810;
+const char *paf::PhProgress::WidgetType() {
+    return (const char *) D_001A4810;
 }
 
 INCLUDE_RODATA("nonmatchings/paf_0EE100", D_0019AC58);

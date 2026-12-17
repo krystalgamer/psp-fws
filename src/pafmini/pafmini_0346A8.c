@@ -6861,8 +6861,8 @@ s32 func_0005AF98(void) {
     return D_000E1230;
 }
 
-s32 paf::PhIPAddr::WidgetType() {
-    return D_000E1230;
+const char *paf::PhIPAddr::WidgetType() {
+    return (const char *) D_000E1230;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005AFB0);

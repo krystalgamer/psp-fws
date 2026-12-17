@@ -12,9 +12,6 @@ template <> void paf::SurfaceRCPtr<Rc_0000504C>::AddRef();
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-namespace paf {
-    class PhProgress { public: void SetValue(float); };
-}
 struct U16_8 { u16 c[8]; };
 extern "C" const U16_8 D_00042A38;
 extern "C" void func_00011CA8(void);

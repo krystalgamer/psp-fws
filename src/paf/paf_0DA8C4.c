@@ -3017,8 +3017,8 @@ s32 func_000E1B34(void) {
     return D_001A47C4;
 }
 
-s32 paf::PhIPAddr::WidgetType() {
-    return D_001A47C4;
+const char *paf::PhIPAddr::WidgetType() {
+    return (const char *) D_001A47C4;
 }
 
 #if FW_VERSION == 100
