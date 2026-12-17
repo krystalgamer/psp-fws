@@ -2166,7 +2166,61 @@ INCLUDE_ASM("nonmatchings/isofs", func_000027C0);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+s32 func_000028B4(IsofsFile *file, u32 size, IsofsReadPlan *plan) {
+    u32 fpos_lo;
+    u32 head;
+
+    if (file == NULL || plan == NULL || size == 0) {
+        return 0x80010016;
+    }
+    fpos_lo = (u32)file->fpos;
+    head = 0x800 - fpos_lo;
+    if ((u64)file->fpos < 0x800 && (u64)file->fpos + size <= 0x800) {
+        u32 lbn = file->lbn;
+        plan->totalSize = size;
+        plan->lbn = lbn;
+        plan->numSectors = 1;
+        plan->headSize = fpos_lo;
+        plan->tailSize = 0;
+        plan->midSize = 0;
+    } else if ((u64)file->fpos < 0x800 && (u64)file->fpos + size > 0x800 && (u64)file->fpos + size <= 0x1000) {
+        u32 lbn = file->lbn;
+        u32 h = 0x800 - fpos_lo;
+        u32 tail = size - h;
+        plan->tailSize = tail;
+        plan->lbn = lbn;
+        plan->numSectors = 2;
+        plan->totalSize = size;
+        plan->headSize = h;
+        plan->midSize = 0;
+    } else if ((u64)file->fpos < 0x800 && (u64)file->fpos + size > 0x800 && (u64)file->fpos + size > 0x1000 && ((size - head) & 0x7FF) == 0) {
+        u32 lbn = file->lbn;
+        u32 mid = size - head;
+        plan->totalSize = size;
+        plan->lbn = lbn;
+        plan->numSectors = (mid >> 11) + 1;
+        plan->headSize = head;
+        plan->midSize = mid;
+        plan->tailSize = 0;
+    } else if ((u64)file->fpos < 0x800 && (u64)file->fpos + size > 0x800 && (u64)file->fpos + size > 0x1000 && ((size - head) & 0x7FF) != 0) {
+        u32 tail = (size - head) & 0x7FF;
+        u32 mid = size - (tail + head);
+        u32 lbn = file->lbn;
+        plan->lbn = lbn;
+        plan->numSectors = (mid >> 11) + 2;
+        plan->headSize = head;
+        plan->midSize = mid;
+        plan->tailSize = tail;
+        plan->totalSize = size;
+    } else {
+        return 0x80010016;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/isofs", func_000028B4);
+#endif
 #endif
 
 #if FW_VERSION < 201
