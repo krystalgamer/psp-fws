@@ -9088,7 +9088,7 @@ extern u8 D_0010A298[];
 extern s16 D_00135968;
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
-void func_000C09E0(s32);
+void func_000C09E0(s16);
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 extern u8 D_00135938;
@@ -9172,7 +9172,7 @@ extern u8 D_00136CDD[];
 s32 func_000C3440(s16);
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
-s32 func_000C4080(s32, s32);
+s32 func_000C4080(s16, s16);
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 extern u8 D_0013611A[];
