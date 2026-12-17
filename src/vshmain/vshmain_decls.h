@@ -1262,24 +1262,6 @@ class Mp_00009514 : public paf::MiconPointee {
 #ifdef __cplusplus
 /* layout as in paf (src/paf); the event code byte at 8 is what this module tests */
 namespace paf {
-class PhEvent {
-public:
-    PhEvent();
-    virtual ~PhEvent();
-    union {
-        u32 type;
-        u16 typeLo; /* low half of type */
-    };
-    union {
-        u32 unk8;
-        u8 code;   /* low byte of unk8 */
-    };
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-};
 }
 #endif
 

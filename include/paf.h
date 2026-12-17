@@ -7,6 +7,7 @@
 #include "common.h"
 
 #ifdef __cplusplus
+#pragma interface
 namespace paf { enum PhTextAttrType {}; }
 enum ImageMode {};
 enum ImageOrder {};
@@ -89,6 +90,30 @@ public:
 
 class View;
 class PhWidget;
+
+class PhEvent {
+public:
+    PhEvent();
+    PhEvent(u32 type, s32 arg);
+    PhEvent(u32 type, u32 mod, u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#ifdef PAF_PHEVENT_OUTLINE_DTOR
+    virtual ~PhEvent();
+#else
+    virtual ~PhEvent() {}
+#endif
+    u32 type;   /* low 16 bits: event, high 16 bits: modifier */
+    u32 unk8;
+#ifdef PAF_PHEVENT_ARRAY_PARAMS
+    s32 unkC[4];
+    void *unk1C;
+#else
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+#endif
+};
 
 class PhHandler {
 public:

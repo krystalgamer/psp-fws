@@ -5,6 +5,9 @@
 #include "m2c_macros.h"
 
 #ifdef __cplusplus
+#ifndef PAF_PHEVENT_INLINE_DTOR
+#define PAF_PHEVENT_OUTLINE_DTOR 1
+#endif
 #include "paf.h"
 #include "vsh.h"
 #pragma interface
@@ -471,29 +474,6 @@ struct D_00106F70_s {
 #ifdef __cplusplus
 /* vtable _ZTVN3paf7PhEventE is data (D_000D1940 - 8 in 1.00) */
 namespace paf {
-class PhEvent {
-public:
-    PhEvent();
-    PhEvent(u32 type, s32 arg);
-    PhEvent(u32 type, u32 mod, u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-#ifdef PAF_PHEVENT_INLINE_DTOR
-    virtual ~PhEvent() {}
-#else
-    virtual ~PhEvent();
-#endif
-    u32 type;   /* low 16 bits: event, high 16 bits: modifier */
-    u32 unk8;
-#ifdef PAF_PHEVENT_ARRAY_PARAMS
-    s32 unkC[4];
-    void *unk1C;
-#else
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-#endif
-};
 }
 #endif
 

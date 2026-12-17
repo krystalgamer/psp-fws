@@ -586,20 +586,6 @@ public:
 #ifdef __cplusplus
 /* layout as in paf (src/paf); the event code byte at 8 is what this module tests */
 namespace paf {
-class PhEvent {
-public:
-    virtual ~PhEvent();
-    u32 type;
-    union {
-        u32 unk8;
-        u8 code;   /* low byte of unk8 */
-    };
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-};
 }
 #endif
 

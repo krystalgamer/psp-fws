@@ -703,17 +703,6 @@ struct GameDelReq {
 #ifdef __cplusplus
 /* layout as in paf (src/paf) */
 namespace paf {
-class PhEvent {
-public:
-    virtual ~PhEvent();
-    u32 type;   /* low 16 bits: event, high 16 bits: modifier */
-    u32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-};
 }
 #endif
 
