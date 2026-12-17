@@ -908,7 +908,79 @@ extern "C" s32 func_0002FFEC(s32 arg0) {
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0002DDA8", D_0005E380);
 
+#if FW_VERSION == 100
+struct E30;
+struct Slot30020 {
+    s32 pad[4];
+    s32 state;
+};
+extern "C" {
+s32 sceKernelCreateThread(const char *, void *, s32, s32, s32, void *);
+s32 sceKernelStartThread(s32, s32, void *);
+void *sce_paf_private_malloc(s32);
+void func_0003082C(void);
+s32 func_00030DE4(s32);
+extern s32 D_00063034;
+extern s32 D_00063038;
+extern s32 D_0006303C;
+extern E30 *D_00063040;
+extern s32 D_00063044[];
+extern s32 D_00063058;
+extern s32 D_00063060;
+extern s32 D_00063064;
+extern s32 D_00063068;
+}
+extern "C" s32 func_00030020(s32 arg0, s32 *arg1) {
+    if (D_00063044[0] != 0) {
+        return 0xA1FAFFC;
+    }
+    *arg1 = 1;
+    D_00063044[0] = 1;
+    D_00063060 = 0;
+    D_00063064 = 0;
+    D_00063068 = 0;
+    D_00063044[2] = -1;
+    D_00063044[3] = 0x400;
+    D_00063044[4] = 0;
+    s32 r = sceKernelCreateThread("AIF_THREAD_MAIN", (void *) func_0003082C, 0x10, 0x1000, 0, 0);
+    if (r < 0) {
+        return func_00030DE4(r);
+    }
+    D_00063034 = r;
+    r = sceKernelCreateSema((void *) "AIF_SEM_QUEUE", 0, 1, 1, 0);
+    if (r < 0) {
+        return func_00030DE4(r);
+    }
+    D_00063038 = r;
+    r = sceKernelCreateEventFlag((void *) "AIF_FLG_STATUS", 0, 0, 0);
+    if (r < 0) {
+        return func_00030DE4(r);
+    }
+    D_0006303C = r;
+    D_00063040 = (E30 *) sce_paf_private_malloc(0x140);
+    if (D_00063040 == 0) {
+        return 0xA1FAFFD;
+    }
+    ((void **) &D_00063058)[0] = sce_paf_private_malloc(0x1000);
+    if (((void **) &D_00063058)[0] == 0) {
+        return 0xA1FAFFD;
+    }
+    ((void **) &D_00063058)[1] = sce_paf_private_malloc(0x1000);
+    if (((void **) &D_00063058)[1] == 0) {
+        return 0xA1FAFFD;
+    }
+    for (s32 i = 0; i < 16; i++) {
+        ((Slot30020 *) D_00063040)[i].state = 0;
+    }
+    r = sceKernelStartThread(D_00063034, 0, 0);
+    if (r != 0) {
+        return func_00030DE4(r);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_00030020);
+#endif
 
 #if FW_VERSION == 100
 struct G63044 {
