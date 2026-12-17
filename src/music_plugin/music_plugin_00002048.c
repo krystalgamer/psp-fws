@@ -778,7 +778,63 @@ void func_00007254(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000072C0);
 
+#if FW_VERSION == 100
+namespace paf {
+class PhList : public PhWidget {
+public:
+    s32 GetShowState(s32);
+};
+class PhMenuList : public PhList {
+public:
+    static const char *WidgetType();
+};
+}
+
+extern "C" {
+extern char D_0005BD54[];
+void sceVshCommonGui_ADB52779(s32);
+s32 func_00016850(s32, s32, s32);
+s32 func_000179E4(s32, s32);
+s32 func_0001415C(s32);
+void func_00017984(s32, s32, s32);
+void _ZN3paf8PhXmList10UpdateItemEi(paf::PhXmList *, s32);
+}
+
+static inline s32 v_is_inherit_7408(paf::PhWidget *w, const char *t) {
+    typedef s32 (*Fn)(paf::PhWidget *, const char *);
+    return (*(Fn *)(*(u8 **)w))(w, t);
+}
+
+extern "C" void func_00007408(paf::PhWidget *w, paf::PhEvent *ev) {
+    if ((ev->unk8 >> 8) & 0x80) {
+        return;
+    }
+    s32 idx = ev->unkC;
+    paf::PhMenuList *ml = (w != 0 && v_is_inherit_7408(w, paf::PhMenuList::WidgetType())) ? (paf::PhMenuList *) w : 0;
+    if (ml->GetShowState((idx << 16) | 0xC8) == 1) {
+        return;
+    }
+    ((paf::View *) D_00061E00)->PlaySound(D_0005BD54);
+    s32 item = func_00016850(D_00061E34, D_00061E14, D_00061E18);
+    if (func_000179E4(D_00061E34, item) != idx) {
+        if (func_0001415C(item) != 0) {
+            func_0000166C((void *) D_00061E1C);
+        }
+        func_00017984(D_00061E34, item, idx);
+        paf::PhXmList *xl = (((const paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 + 1) != 0 && v_is_inherit_7408((paf::PhWidget *) ((const paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 + 1), paf::PhXmList::WidgetType()))
+            ? (paf::PhXmList *) ((const paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 + 1)
+            : 0;
+        _ZN3paf8PhXmList10UpdateItemEi(xl, D_00061E18);
+    }
+    sceVshCommonGui_ADB52779(0);
+    paf::PhWidget *p = *(paf::PhWidget **)((u8 *) w + 0x1D0);
+    paf::PhWidget *c = (paf::PhWidget *) p->FindChild((const char *) &D_0005BE58, 0);
+    typedef void (*VfnB8)(paf::PhWidget *, s32, s32);
+    (*(VfnB8 *)(*(u8 **)c + 0xB8))(c, 0, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007408);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000075C0);
 
@@ -1675,7 +1731,51 @@ extern "C" s32 func_00011CF4(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011D40);
 
+#if FW_VERSION == 100
+extern "C" {
+extern char D_0005C9C4[];
+extern char D_0005C9D8[];
+extern char D_0005C9EC[];
+extern char D_0005CA08[];
+}
+
+extern "C" s32 func_00011FE4(s32 arg0) {
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::PhWidget *) D_00061E48)->FindChild((const char *) &D_0005C2D8, 0);
+    *((u8 *) w + 0x1FE) = 0;
+    *((u8 *) w + 0x1FF) = 0;
+    w->UpdateCameras();
+    const char *tex1 = 0;
+    const char *tex2 = 0;
+    switch (arg0) {
+    case 0:
+        tex1 = D_0005C9C4;
+        tex2 = D_0005CA08;
+        break;
+    case 1:
+        tex1 = D_0005C9D8;
+        tex2 = D_0005C9EC;
+        break;
+    }
+    w = (paf::PhWidget *) ((paf::PhWidget *) D_00061E48)->FindChild((const char *) &D_0005C2F0, 0);
+    {
+        paf::SurfaceRCPtr<paf::Surface> sp = ((const paf::View *) D_00061DFC)->GetTexture(tex1);
+        typedef void (*SetTexFn)(paf::PhWidget *, const paf::SurfaceRCPtr<paf::Surface> &, s32);
+        (*(SetTexFn *)(*(u8 **)w + 0xA8))(w, sp, 1);
+    }
+    {
+        paf::SurfaceRCPtr<paf::Surface> sp = ((const paf::View *) D_00061DFC)->GetTexture(tex2);
+        typedef void (*SetTexFn)(paf::PhWidget *, const paf::SurfaceRCPtr<paf::Surface> &, s32);
+        (*(SetTexFn *)(*(u8 **)w + 0xA8))(w, sp, 3);
+    }
+    *((u8 *) w + 0x1FE) = 1;
+    *((u8 *) w + 0x1FF) = 1;
+    w->UpdateCameras();
+    ((paf::PhWidget *) D_00061E48)->SetTimeout(2, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *)) func_00009B40, 0);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011FE4);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000011C4);
 
