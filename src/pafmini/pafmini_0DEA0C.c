@@ -1541,7 +1541,56 @@ u8 func_000EA138(s32 *arg0, s32 arg1, s32 arg2) {
     return c->data[arg2 - c->lo];
 }
 
+#if FW_VERSION == 100
+typedef struct PafO0Ctx_EA2F4 PafO0Ctx_EA2F4;
+struct PafO0Ctx_EA2F4 {
+    u8 pad[0x1C];
+    u32 f1C;
+};
+typedef struct PafO0WordCache PafO0WordCache;
+struct PafO0WordCache {
+    u32 base;
+    u32 unk4;
+    u32 lo;
+    u32 hi;
+    u32 data[0x3C];
+};
+
+void *func_000EA2F4(void *arg0, u32 arg1, u32 arg2) {
+    u32 avail;
+    u32 addr;
+    u32 cnt;
+    u32 n;
+    u32 lo = -1;
+    u32 hi = 0;
+    PafO0WordCache *c = (PafO0WordCache *) ((u8 *) arg0 + 0x1F7C);
+
+    if (arg1 == c->base) {
+        lo = c->lo;
+        hi = c->hi;
+    }
+    if (arg2 < lo || hi < arg2) {
+        avail = (((PafO0Ctx_EA2F4 *) arg0)->f1C - arg1) >> 2;
+        if (arg2 >= avail) {
+            return 0;
+        }
+        lo = arg2;
+        cnt = (avail - lo) <= 0x3C ? (avail - lo) : 0x3C;
+        addr = arg1 + (lo << 2);
+        n = cnt << 2;
+        if (func_000E974C((s32) arg0, addr, n, (s32) c->data) != n) {
+            return 0;
+        }
+        hi = lo + cnt - 1;
+    }
+    c->base = arg1;
+    c->lo = lo;
+    c->hi = hi;
+    return &c->data[arg2 - c->lo];
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000EA2F4);
+#endif
 
 typedef struct W69_A4B8 W69_A4B8; struct W69_A4B8 { u8 pad[0x1F80]; s32 f; };
 
@@ -1873,5 +1922,51 @@ s32 func_000EBC10(W74H *a, u8 *buf) {
     return pos;
 }
 
+#if FW_VERSION == 100
+typedef struct W_EBDC4 W_EBDC4;
+struct W_EBDC4 {
+    u8 b0;
+    u8 p[3];
+    u8 b4;
+    u8 b5;
+    u16 pad6;
+    u8 f[4];
+};
+
+s32 func_000EBDC4(W_EBDC4 **arr, u32 count, u8 *buf) {
+    u32 i;
+    u32 j;
+    s32 pos;
+    W_EBDC4 *e;
+    u16 tag = 0;
+    s32 len;
+    u8 *s;
+
+    pos = 0;
+    for (i = 0; i < count; i++) {
+        e = arr[i];
+        if (e == 0) break;
+        if (*((u8 *)e + 5) == ((u8 *)&tag)[1] && *((u8 *)e + 4) == ((u8 *)&tag)[0]) break;
+        for (j = 0;; j++) {
+            if (!(j < 3)) break;
+            if (e->p[j] == 0) break;
+            if (buf) buf[pos] = e->p[j];
+            pos++;
+        }
+        if (j >= 3) {
+            s = e->f;
+            if (s == 0) return -1;
+            len = *s & 0xF;
+            if (len != 0) {
+                if (buf) func_000EAC10(buf + pos, s + 1, len);
+                pos += len;
+            }
+        }
+    }
+    if (buf) buf[pos] = 0;
+    return pos;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000EBDC4);
+#endif
 #endif

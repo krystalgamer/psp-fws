@@ -10013,7 +10013,11 @@ void func_00104C54(void *arg0, float fparg0);
 #if FW_VERSION == 100
 s32 func_00104D9C(s32);
 #endif
+#if FW_VERSION == 100
+void *func_00104DA8(void *, u32, u32);
+#else
 M2C_UNK func_00104DA8(void *, s32, s32);
+#endif
 void func_00104F6C(void *arg0, s32 arg1);
 u8 *func_00104F6C_r(void *, s32) __asm__("func_00104F6C");
 void func_00104FB4(void *arg0, s32 arg1);

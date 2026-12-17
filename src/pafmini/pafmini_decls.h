@@ -9654,7 +9654,11 @@ extern u8 func_000D0364[];
 extern u8 func_000D0310[];
 extern void func_000DBACC(void);
 extern void func_000DCE84(void);
+#if FW_VERSION == 100
+void *func_000EA2F4(void *, u32, u32);
+#else
 extern void func_000EA2F4(void);
+#endif
 extern void func_000A49CC(char *);
 extern void func_0008B328(void);
 extern void sce_paf_private_snprintf(void);
