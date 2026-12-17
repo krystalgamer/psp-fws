@@ -2058,7 +2058,114 @@ INCLUDE_ASM("nonmatchings/umdman", func_00002D1C);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_00002DF4(SceUmdDrive *drive) {
+    SceUID userEvf;
+    s32 state = 0x80000;
+
+    userEvf = sceUmdGetUserEventFlagId();
+    while (1) {
+        u32 outBits = 0;
+        u32 timeout = 3300000;
+        s32 ret;
+
+        ret = sceKernelWaitEventFlag(D_0000EB60, 0x60080, 1, &outBits, &timeout);
+        if (ret == 0) {
+            if (outBits & 0x80) {
+                sceUmdMan_driver_7E2A680C(0x80);
+                state = 0x80;
+                sceKernelClearEventFlag(D_0000EB60, ~0x80);
+            } else if (outBits & 0x20000) {
+                sceUmdMan_driver_7E2A680C(0x20000);
+                state = 0x20000;
+                sceKernelClearEventFlag(D_0000EB60, ~0x20000);
+            } else if (outBits & 0x40000) {
+                sceUmdMan_driver_7E2A680C(0x40000);
+                state = 0x40000;
+                sceKernelClearEventFlag(D_0000EB60, ~0x40000);
+            } else {
+                sceUmdMan_driver_7E2A680C(0x80000);
+                state = 0x80000;
+                sceKernelClearEventFlag(D_0000EB60, ~outBits);
+            }
+        } else if (ret == (s32)0x800201A8) {
+            sceUmdMan_driver_7E2A680C(0x80000);
+            state = 0x80000;
+            sceKernelClearEventFlag(D_0000EB60, ~outBits);
+        }
+
+        switch (state) {
+        case 0x80: {
+            s32 res;
+            s32 intr;
+
+            sceKernelWaitSema(D_0000EB50, 1, NULL);
+            res = func_00002BC4();
+            sceKernelSignalSema(D_0000EB50, 1);
+            intr = sceKernelCpuSuspendIntr();
+            if (res == (s32)0x802110A0 || res == (s32)0x802110A1) {
+                D_0000EB10 = 0x80210003;
+            } else {
+                D_0000EB10 = res;
+            }
+            sceKernelCpuResumeIntr(intr);
+            sceAtaClearDriveStat(0, 0x40);
+            sceAtaSetDriveStat(0, 0x10);
+            sceAtaSetIntrFlag(4);
+            sceKernelSetEventFlag(D_0000EB70, 2);
+            sceUmdMan_driver_7E2A680C(2);
+            sceKernelSignalSema(D_0000EB30, 1);
+            break;
+        }
+        case 0x20000: {
+            SceUID cbid = sceUmdGetDetectUMDCallBackId();
+            if (sceKernelGetThreadmanIdType(cbid) == 8) {
+                sceKernelNotifyCallback(cbid, 0x12);
+            }
+            sceUmdClearDriveStatus(9);
+            sceUmdSetDriveStatus(0x12);
+            sceKernelSetEventFlag(userEvf, 0x12);
+            if (sceUmdGetAssignedFlag() == 1 || sceUmdGetAssignedFlag() == 2) {
+                cbid = sceUmdGetDetectUMDCallBackId();
+                if (sceKernelGetThreadmanIdType(cbid) == 8) {
+                    sceKernelNotifyCallback(cbid, 0x22);
+                }
+                sceKernelSetEventFlag(userEvf, 0x22);
+            }
+            sceUmdMan_driver_7E2A680C(2);
+            break;
+        }
+        case 0x40000: {
+            SceUID cbid = sceUmdGetDetectUMDCallBackId();
+            if (sceKernelGetThreadmanIdType(cbid) == 8) {
+                sceKernelNotifyCallback(cbid, 1);
+            }
+            sceUmdClearDriveStatus(0x12);
+            sceKernelSetEventFlag(userEvf, 1);
+            sceUmdSetDriveStatus(1);
+            if (sceUmdGetAssignedFlag() == 1 || sceUmdGetAssignedFlag() == 2) {
+                cbid = sceUmdGetDetectUMDCallBackId();
+                if (sceKernelGetThreadmanIdType(cbid) == 8) {
+                    sceKernelNotifyCallback(cbid, 9);
+                }
+                sceKernelSetEventFlag(userEvf, 0xA);
+            }
+            sceUmdMan_driver_7E2A680C(2);
+            break;
+        }
+        default:
+            if (sceKernelWaitSema(D_0000EB50, 1, NULL) >= 0) {
+                func_00004890(0);
+                sceKernelSignalSema(D_0000EB50, 1);
+                sceUmdMan_driver_7E2A680C(0x80000);
+            }
+            break;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman", func_00002DF4);
+#endif
 
 INCLUDE_ASM("nonmatchings/umdman", func_00003188);
 #endif
