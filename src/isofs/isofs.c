@@ -2835,7 +2835,111 @@ s32 isofs_release_blkdev(char *blkDev, s32 unitNum) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+static const char k_dopen_name[] = "isofs_dopen";
+static const char k_slash_dopen[4] = "/";
+s32 func_00005908(SceIoIob *iob, const char *path) {
+    char buf[0x100];
+    s32 ret = 0;
+    IsofsUnit *unit;
+    IsofsDir *dir;
+
+    isofsAssert(iob != NULL, D_00006200, k_dopen_name, 0x2B9);
+    isofsAssert(path != NULL, D_00006200, k_dopen_name, 0x2BA);
+
+    unit = sceIsofsGetFileSystem(iob->i_unit);
+    ret = sceKernelWaitSema(unit->semaId, 1, NULL);
+    if (ret < 0) {
+        return ret;
+    }
+
+    if (iob == NULL || path == NULL) {
+        ret = 0x80010016;
+        goto end;
+    }
+    if (strlen(path) + 1 > 0x100) {
+        ret = 0x80010024;
+        goto end;
+    }
+    if (iob->i_unit > g_isofsMgr.maxUnits) {
+        ret = 0x8001B002;
+        goto end;
+    }
+
+    ret = func_00001B0C(path, 1);
+    if (ret != 0) {
+        goto end;
+    }
+
+    dir = sceKernelAllocHeapMemory(g_isofsMgr.heapId, sizeof(IsofsDir));
+    if (dir == NULL) {
+        ret = 0x8001000C;
+        goto end;
+    }
+    dir->lbnSize = 0;
+    dir->isoDir = NULL;
+
+    if (strcmp(path, k_slash_dopen) == 0) {
+        u32 rsize = unit->rootDirSize;
+        dir->paths = (u32)unit->paths;
+        if (rsize < 0x800) {
+            dir->lbnSize = 1;
+        } else if ((rsize & 0x7FF) == 0) {
+            dir->lbnSize = rsize >> 11;
+        } else {
+            dir->lbnSize = (rsize >> 11) + 1;
+        }
+        dir->lbn = unit->rootDirLbn;
+    } else {
+        s32 depth = 1;
+        char *p;
+        char *q;
+        IsofsPath *pt;
+
+        memset(buf, 0, sizeof(buf));
+        if (strlen(path) >= 0x100) {
+            ret = 0x80010024;
+            SysMemForKernel_7B749390(g_isofsMgr.heapId, dir);
+            goto end;
+        }
+        if (strcmp(&path[strlen(path) - 1], k_slash_dopen) == 0) {
+            memcpy(buf, path, strlen(path) - 1);
+            buf[strlen(path) - 1] = '\0';
+        } else {
+            memcpy(buf, path, strlen(path));
+            buf[strlen(path)] = '\0';
+        }
+        p = buf;
+        while (p != NULL) {
+            q = strchr(p, '/');
+            if (q == NULL) {
+                break;
+            }
+            p = q + 1;
+            depth++;
+        }
+        pt = sceIsofsLookupDir(unit, buf, depth, strlen(buf), 1, &ret);
+        if (pt == NULL) {
+            SysMemForKernel_7B749390(g_isofsMgr.heapId, dir);
+            goto end;
+        }
+        dir->paths = (u32)pt;
+        dir->lbnSize = pt->lbnSize;
+        dir->lbn = pt->lbn;
+    }
+
+    iob->i_private = dir;
+    dir->dirRecLen = 0;
+    dir->isoDir = NULL;
+    dir->fplData = NULL;
+
+end:
+    sceKernelSignalSema(unit->semaId, 1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/isofs", func_00005908);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271

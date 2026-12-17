@@ -101,7 +101,7 @@ typedef char chk_IsofsPath[(sizeof(IsofsPath) == 0x38) ? 1 : -1];
 /* open directory (iob->i_private for dopen) (0x18) */
 typedef struct {
     IsoDirectory *isoDir; /* 0x0 */
-    IsofsPath *paths; /* 0x4 */
+    u32 paths; /* 0x4 */
     void *fplData; /* 0x8 */
     u32 lbnSize; /* 0xC */
     u32 dirRecLen; /* 0x10 */
@@ -407,7 +407,11 @@ u8 func_00005060(void);
 s32 func_0000506C(u32 arg0);
 void func_000050CC(void *arg0);
 s32 func_000054D4(s32 arg0);
+#if FW_VERSION >= 280
 s32 func_00005908(void *arg0);
+#else
+s32 func_00005908(SceIoIob *iob, const char *path);
+#endif
 s32 func_00005970(s32 arg0);
 s32 func_000059DC(void);
 s32 func_00005E10(void);
