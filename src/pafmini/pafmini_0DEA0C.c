@@ -671,21 +671,31 @@ s32 func_000E23DC(W86C *a, W86B *b) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E25C0);
 
-INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E306C);
-
 #if FW_VERSION == 100
+typedef struct Elem_Sort Elem_Sort;
+struct Elem_Sort {
+    u16 f0;
+    u16 f2;
+    u8 f4[3];
+    u8 f7;
+    u8 f8[0x34];
+    u8 *f3C;
+};
 typedef struct Slot_Sort Slot_Sort;
 struct Slot_Sort {
-    u8 pad[0x82];
+    Elem_Sort e[2];
+    u8 f80;
+    u8 f81;
     u16 f82;
 };
 typedef struct PafImeSortSub PafImeSortSub;
 struct PafImeSortSub {
-    u8 pad0[0x3B70];
+    u8 pad0[0x3A70];
     struct {
         u32 pad0[2];
-        u16 tbl[0x32];
-    } s3B70;
+        u8 hash[0x100];
+    } s3A70;
+    u16 tbl[0x32];
     u16 count;
     u16 pad3BDE;
     Slot_Sort slots[0x32];
@@ -693,7 +703,88 @@ struct PafImeSortSub {
 
 extern void func_000E3A64(PafImeSortSub *, u32, u32);
 extern s32 func_000E3C0C(Slot_Sort *, Slot_Sort *);
+extern s32 func_000E40E8(Slot_Sort *, Slot_Sort *);
 extern s32 func_000EB330();
+extern s32 func_000EB570(u8 *, u8 *, u8 *, u8 *, u8 *);
+extern s32 func_000EBC10();
+
+void func_000E306C(PafImeSortSub *sub) {
+    Slot_Sort *slots;
+    Slot_Sort *curSlot;
+    Elem_Sort *elem;
+    u32 i;
+    u32 j;
+    u8 sum;
+    u8 elemSum;
+    u8 hval;
+    u32 k;
+    u8 outCount;
+    u32 keyLen;
+    u32 strLen;
+
+    slots = sub->slots;
+    sum = 0;
+    elemSum = 0;
+    outCount = 0;
+    if (sub->count == 0) {
+        return;
+    }
+    func_000EADAC(sub->s3A70.hash, 0xFF, 0x100);
+    for (i = 0; i < sub->count; i++) {
+        curSlot = &slots[i];
+        sum = 0;
+        keyLen = func_000EBC10(curSlot, 0);
+        strLen = 0;
+        for (k = 0; k < curSlot->f81; k++) {
+            elemSum = 0;
+            elem = &curSlot->e[k];
+            func_000EB570(elem->f4, elem->f3C, elem->f8, &elem->f7, &elemSum);
+            strLen += elem->f7;
+            sum += elemSum;
+        }
+        if (keyLen < 17 && strLen < 51) {
+            hval = sub->s3A70.hash[sum];
+            if (hval != 0xFF) {
+                if (hval == 0x32) {
+                    s32 found = 0;
+                    for (j = 0; j < outCount; j++) {
+                        Slot_Sort *other = &slots[sub->tbl[j]];
+                        if (func_000E40E8(curSlot, other) != 0) {
+                            found = 1;
+                            if (other->f82 <= curSlot->f82) {
+                                break;
+                            }
+                            sub->tbl[j] = i;
+                            break;
+                        }
+                    }
+                    if (!found) {
+                        sub->tbl[outCount] = i;
+                        outCount++;
+                    }
+                } else {
+                    u32 idx = sub->tbl[hval];
+                    Slot_Sort *other = &slots[idx];
+                    if (func_000E40E8(curSlot, other) != 0) {
+                        if (other->f82 <= curSlot->f82) {
+                            continue;
+                        }
+                        sub->tbl[hval] = i;
+                    } else {
+                        sub->s3A70.hash[sum] = 0x32;
+                        sub->tbl[outCount] = i;
+                        outCount++;
+                    }
+                }
+            } else {
+                sub->s3A70.hash[sum] = outCount;
+                sub->tbl[outCount] = i;
+                outCount++;
+            }
+        }
+    }
+    sub->count = outCount;
+}
 
 void func_000E346C(PafImeSortSub *sub) {
     u32 i;
@@ -704,13 +795,13 @@ void func_000E346C(PafImeSortSub *sub) {
     if (sub->count >= 2) {
         func_000E3684(sub, 0, (u16)(sub->count - 1));
         runStart = 0;
-        slot = &sub->slots[sub->s3B70.tbl[0]];
+        slot = &sub->slots[sub->tbl[0]];
         key = slot->f82;
         for (i = 1; i < sub->count; i++) {
-            slot = &sub->slots[sub->s3B70.tbl[i]];
+            slot = &sub->slots[sub->tbl[i]];
             if (slot->f82 == key) {
                 while (i < sub->count) {
-                    slot = &sub->slots[sub->s3B70.tbl[i]];
+                    slot = &sub->slots[sub->tbl[i]];
                     if (slot->f82 != key) {
                         break;
                     }
@@ -724,6 +815,8 @@ void func_000E346C(PafImeSortSub *sub) {
     }
 }
 #else
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E306C);
+
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E346C);
 #endif
 
@@ -746,21 +839,21 @@ void func_000E3684(PafImeSortSub *sub, u16 left, u16 right) {
     slots = sub->slots;
     if (left < 51 && right < 51) {
         if (right - left >= 3) {
-            pivot = (slots[sub->s3B70.tbl[i]].f82 + slots[sub->s3B70.tbl[(i + j) / 2]].f82 + slots[sub->s3B70.tbl[j]].f82) / 3;
+            pivot = (slots[sub->tbl[i]].f82 + slots[sub->tbl[(i + j) / 2]].f82 + slots[sub->tbl[j]].f82) / 3;
         } else {
-            pivot = (slots[sub->s3B70.tbl[i]].f82 + slots[sub->s3B70.tbl[j]].f82) / 2;
+            pivot = (slots[sub->tbl[i]].f82 + slots[sub->tbl[j]].f82) / 2;
         }
         while (i < j) {
-            while (slots[sub->s3B70.tbl[i]].f82 < pivot) {
+            while (slots[sub->tbl[i]].f82 < pivot) {
                 i++;
             }
-            while (slots[sub->s3B70.tbl[j]].f82 > pivot) {
+            while (slots[sub->tbl[j]].f82 > pivot) {
                 j--;
             }
             if (i < j) {
-                tmp = sub->s3B70.tbl[i];
-                sub->s3B70.tbl[i] = sub->s3B70.tbl[j];
-                sub->s3B70.tbl[j] = tmp;
+                tmp = sub->tbl[i];
+                sub->tbl[i] = sub->tbl[j];
+                sub->tbl[j] = tmp;
                 i++;
                 if (i != j - 1) {
                     j--;
@@ -786,24 +879,184 @@ void func_000E3A64(PafImeSortSub *sub, u32 start, u32 end) {
         slots = sub->slots;
         for (i = start; i < end; i++) {
             for (j = end; j > i; j--) {
-                if (func_000E3C0C(&slots[sub->s3B70.tbl[j - 1]], &slots[sub->s3B70.tbl[j]]) > 0) {
-                    tmp = sub->s3B70.tbl[j - 1];
-                    sub->s3B70.tbl[j - 1] = sub->s3B70.tbl[j];
-                    sub->s3B70.tbl[j] = tmp;
+                if (func_000E3C0C(&slots[sub->tbl[j - 1]], &slots[sub->tbl[j]]) > 0) {
+                    tmp = sub->tbl[j - 1];
+                    sub->tbl[j - 1] = sub->tbl[j];
+                    sub->tbl[j] = tmp;
                 }
             }
         }
     }
 }
+
+s32 func_000E3C0C(Slot_Sort *a0, Slot_Sort *a1) {
+    s32 done = 0;
+    u8 *p0 = 0;
+    u8 *p1 = 0;
+    s32 pos = 0;
+    s32 endPos = 0;
+    s32 len0 = 0;
+    s32 len1 = 0;
+    s32 base0 = 0;
+    s32 base1 = 0;
+    u32 idx0 = 0;
+    u32 idx1 = 0;
+    s32 diff = 0;
+    u8 c0;
+    u8 c1;
+
+    if (a0->e[idx0].f3C[0] & 0x10) {
+        Elem_Sort *e = &a0->e[idx0];
+        len0 = e->f7;
+        p0 = e->f8;
+        idx0++;
+    } else {
+        u8 *f = a0->e[idx0].f3C;
+        len0 = a0->e[idx0].f7;
+        p0 = f + (f[0] & 0xF) + 1;
+        idx0++;
+    }
+    if (a1->e[idx1].f3C[0] & 0x10) {
+        Elem_Sort *e = &a1->e[idx1];
+        len1 = e->f7;
+        p1 = e->f8;
+        idx1++;
+    } else {
+        u8 *f = a1->e[idx1].f3C;
+        len1 = a1->e[idx1].f7;
+        p1 = f + (f[0] & 0xF) + 1;
+        idx1++;
+    }
+    do {
+        endPos = (len0 < len1) ? len0 : len1;
+        for (; pos < endPos; pos++) {
+            c0 = p0[pos - base0];
+            c1 = p1[pos - base1];
+            diff = c0 - c1;
+            if (diff != 0) {
+                return diff;
+            }
+        }
+        done = 1;
+        if (idx0 < a0->f81 && len0 == endPos) {
+            base0 = len0;
+            if (a0->e[idx0].f3C[0] & 0x10) {
+                Elem_Sort *e = &a0->e[idx0];
+                len0 += e->f7;
+                p0 = e->f8;
+                idx0++;
+            } else {
+                u8 *f = a0->e[idx0].f3C;
+                len0 += a0->e[idx0].f7;
+                p0 = f + (f[0] & 0xF) + 1;
+                idx0++;
+            }
+            done = 0;
+        }
+        if (idx1 < a1->f81 && len1 == endPos) {
+            base1 = len1;
+            if (a1->e[idx1].f3C[0] & 0x10) {
+                Elem_Sort *e = &a1->e[idx1];
+                len1 += a1->e[idx1].f7;
+                p1 = e->f8;
+                idx1++;
+            } else {
+                u8 *f = a1->e[idx1].f3C;
+                len1 += a1->e[idx1].f7;
+                p1 = f + (f[0] & 0xF) + 1;
+                idx1++;
+            }
+            done = 0;
+        }
+    } while (done == 0);
+    return diff ? diff : (len0 - len1);
+}
+
+s32 func_000E40E8(Slot_Sort *a0, Slot_Sort *a1) {
+    s32 done = 0;
+    u8 *p0 = 0;
+    u8 *p1 = 0;
+    s32 pos = 0;
+    s32 endPos = 0;
+    s32 len0 = 0;
+    s32 len1 = 0;
+    s32 base0 = 0;
+    s32 base1 = 0;
+    u32 idx0 = 0;
+    u32 idx1 = 0;
+
+    if (a0->e[idx0].f3C[0] & 0x10) {
+        Elem_Sort *e = &a0->e[idx0];
+        len0 = e->f7;
+        p0 = e->f8;
+        idx0++;
+    } else {
+        u8 *f = a0->e[idx0].f3C;
+        len0 = a0->e[idx0].f7;
+        p0 = f + (f[0] & 0xF) + 1;
+        idx0++;
+    }
+    if (a1->e[idx1].f3C[0] & 0x10) {
+        Elem_Sort *e = &a1->e[idx1];
+        len1 = e->f7;
+        p1 = e->f8;
+        idx1++;
+    } else {
+        u8 *f = a1->e[idx1].f3C;
+        len1 = a1->e[idx1].f7;
+        p1 = f + (f[0] & 0xF) + 1;
+        idx1++;
+    }
+    do {
+        endPos = (len0 < len1) ? len0 : len1;
+        for (; pos < endPos; pos++) {
+            if (p0[pos - base0] != p1[pos - base1]) {
+                return 0;
+            }
+        }
+        done = 1;
+        if (idx0 < a0->f81 && len0 == endPos) {
+            base0 = len0;
+            if (a0->e[idx0].f3C[0] & 0x10) {
+                Elem_Sort *e = &a0->e[idx0];
+                len0 += e->f7;
+                p0 = e->f8;
+                idx0++;
+            } else {
+                u8 *f = a0->e[idx0].f3C;
+                len0 += a0->e[idx0].f7;
+                p0 = f + (f[0] & 0xF) + 1;
+                idx0++;
+            }
+            done = 0;
+        }
+        if (idx1 < a1->f81 && len1 == endPos) {
+            base1 = len1;
+            if (a1->e[idx1].f3C[0] & 0x10) {
+                Elem_Sort *e = &a1->e[idx1];
+                len1 += a1->e[idx1].f7;
+                p1 = e->f8;
+                idx1++;
+            } else {
+                u8 *f = a1->e[idx1].f3C;
+                len1 += a1->e[idx1].f7;
+                p1 = f + (f[0] & 0xF) + 1;
+                idx1++;
+            }
+            done = 0;
+        }
+    } while (done == 0);
+    return len0 == len1;
+}
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E3684);
 
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E3A64);
-#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E3C0C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E40E8);
+#endif
 
 #if FW_VERSION == 100
 typedef struct Rec_E4588 Rec_E4588;

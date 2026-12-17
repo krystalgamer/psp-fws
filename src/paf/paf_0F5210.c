@@ -1075,7 +1075,7 @@ extern "C" s32 func_000FCC34(struct Slot_FCC34 *slot, struct Out_FCC34 *out) {
     return 1;
 }
 
-struct W86S { u16 h0; u16 pad; u8 b4; u8 b5; u8 b6; };
+typedef struct W86S W86S; struct W86S { u16 h0; u16 pad; u8 b4; u8 b5; u8 b6; };
 
 extern "C" s32 func_000FCE90(W86C *a, W86B *b) {
     W86D *dst;
@@ -1107,18 +1107,27 @@ extern "C" s32 func_000FCE90(W86C *a, W86B *b) {
 
 INCLUDE_ASM("nonmatchings/paf_0F5210", func_000FD074);
 
-INCLUDE_ASM("nonmatchings/paf_0F5210", func_000FDB20);
-
+struct Elem_Sort {
+    u16 f0;
+    u16 f2;
+    u8 f4[3];
+    u8 f7;
+    u8 f8[0x34];
+    u8 *f3C;
+};
 struct Slot_Sort {
-    u8 pad[0x82];
+    struct Elem_Sort e[2];
+    u8 f80;
+    u8 f81;
     u16 f82;
 };
 struct PafImeSortSub {
-    u8 pad0[0x3B70];
+    u8 pad0[0x3A70];
     struct {
         u32 pad0[2];
-        u16 tbl[0x32];
-    } s3B70;
+        u8 hash[0x100];
+    } s3A70;
+    u16 tbl[0x32];
     u16 count;
     u16 pad3BDE;
     struct Slot_Sort slots[0x32];
@@ -1126,6 +1135,87 @@ struct PafImeSortSub {
 
 extern "C" void func_000FE518(struct PafImeSortSub *sub, u32 start, u32 end);
 extern "C" s32 func_000FE6C0(struct Slot_Sort *, struct Slot_Sort *);
+extern "C" s32 func_000FEB9C(struct Slot_Sort *, struct Slot_Sort *);
+extern "C" s32 func_00106024(u8 *, u8 *, u8 *, u8 *, u8 *);
+extern "C" s32 func_001066C4(void *, void *);
+
+extern "C" void func_000FDB20(struct PafImeSortSub *sub) {
+    struct Slot_Sort *slots;
+    struct Slot_Sort *curSlot;
+    struct Elem_Sort *elem;
+    u32 i;
+    u32 j;
+    u8 sum;
+    u8 elemSum;
+    u8 hval;
+    u32 k;
+    u8 outCount;
+    u32 keyLen;
+    u32 strLen;
+
+    slots = sub->slots;
+    sum = 0;
+    elemSum = 0;
+    outCount = 0;
+    if (sub->count == 0) {
+        return;
+    }
+    func_00105860(sub->s3A70.hash, 0xFF, 0x100);
+    for (i = 0; i < sub->count; i++) {
+        curSlot = &slots[i];
+        sum = 0;
+        keyLen = func_001066C4(curSlot, 0);
+        strLen = 0;
+        for (k = 0; k < curSlot->f81; k++) {
+            elemSum = 0;
+            elem = &curSlot->e[k];
+            func_00106024(elem->f4, elem->f3C, elem->f8, &elem->f7, &elemSum);
+            strLen += elem->f7;
+            sum += elemSum;
+        }
+        if (keyLen < 17 && strLen < 51) {
+            hval = sub->s3A70.hash[sum];
+            if (hval != 0xFF) {
+                if (hval == 0x32) {
+                    s32 found = 0;
+                    for (j = 0; j < outCount; j++) {
+                        struct Slot_Sort *other = &slots[sub->tbl[j]];
+                        if (func_000FEB9C(curSlot, other) != 0) {
+                            found = 1;
+                            if (other->f82 <= curSlot->f82) {
+                                break;
+                            }
+                            sub->tbl[j] = i;
+                            break;
+                        }
+                    }
+                    if (!found) {
+                        sub->tbl[outCount] = i;
+                        outCount++;
+                    }
+                } else {
+                    u32 idx = sub->tbl[hval];
+                    struct Slot_Sort *other = &slots[idx];
+                    if (func_000FEB9C(curSlot, other) != 0) {
+                        if (other->f82 <= curSlot->f82) {
+                            continue;
+                        }
+                        sub->tbl[hval] = i;
+                    } else {
+                        sub->s3A70.hash[sum] = 0x32;
+                        sub->tbl[outCount] = i;
+                        outCount++;
+                    }
+                }
+            } else {
+                sub->s3A70.hash[sum] = outCount;
+                sub->tbl[outCount] = i;
+                outCount++;
+            }
+        }
+    }
+    sub->count = outCount;
+}
 
 extern "C" void func_000FDF20(struct PafImeSortSub *sub) {
     u32 i;
@@ -1136,13 +1226,13 @@ extern "C" void func_000FDF20(struct PafImeSortSub *sub) {
     if (sub->count >= 2) {
         func_000FE138(sub, 0, (u16)(sub->count - 1));
         runStart = 0;
-        slot = &sub->slots[sub->s3B70.tbl[0]];
+        slot = &sub->slots[sub->tbl[0]];
         key = slot->f82;
         for (i = 1; i < sub->count; i++) {
-            slot = &sub->slots[sub->s3B70.tbl[i]];
+            slot = &sub->slots[sub->tbl[i]];
             if (slot->f82 == key) {
                 while (i < sub->count) {
-                    slot = &sub->slots[sub->s3B70.tbl[i]];
+                    slot = &sub->slots[sub->tbl[i]];
                     if (slot->f82 != key) {
                         break;
                     }
@@ -1172,21 +1262,21 @@ extern "C" void func_000FE138(struct PafImeSortSub *sub, u16 left, u16 right) {
     slots = sub->slots;
     if (left < 51 && right < 51) {
         if (right - left >= 3) {
-            pivot = (slots[sub->s3B70.tbl[i]].f82 + slots[sub->s3B70.tbl[(i + j) / 2]].f82 + slots[sub->s3B70.tbl[j]].f82) / 3;
+            pivot = (slots[sub->tbl[i]].f82 + slots[sub->tbl[(i + j) / 2]].f82 + slots[sub->tbl[j]].f82) / 3;
         } else {
-            pivot = (slots[sub->s3B70.tbl[i]].f82 + slots[sub->s3B70.tbl[j]].f82) / 2;
+            pivot = (slots[sub->tbl[i]].f82 + slots[sub->tbl[j]].f82) / 2;
         }
         while (i < j) {
-            while (slots[sub->s3B70.tbl[i]].f82 < pivot) {
+            while (slots[sub->tbl[i]].f82 < pivot) {
                 i++;
             }
-            while (slots[sub->s3B70.tbl[j]].f82 > pivot) {
+            while (slots[sub->tbl[j]].f82 > pivot) {
                 j--;
             }
             if (i < j) {
-                tmp = sub->s3B70.tbl[i];
-                sub->s3B70.tbl[i] = sub->s3B70.tbl[j];
-                sub->s3B70.tbl[j] = tmp;
+                tmp = sub->tbl[i];
+                sub->tbl[i] = sub->tbl[j];
+                sub->tbl[j] = tmp;
                 i++;
                 if (i != j - 1) {
                     j--;
@@ -1212,10 +1302,10 @@ extern "C" void func_000FE518(struct PafImeSortSub *sub, u32 start, u32 end) {
         slots = sub->slots;
         for (i = start; i < end; i++) {
             for (j = end; j > i; j--) {
-                if (func_000FE6C0(&slots[sub->s3B70.tbl[j - 1]], &slots[sub->s3B70.tbl[j]]) > 0) {
-                    tmp = sub->s3B70.tbl[j - 1];
-                    sub->s3B70.tbl[j - 1] = sub->s3B70.tbl[j];
-                    sub->s3B70.tbl[j] = tmp;
+                if (func_000FE6C0(&slots[sub->tbl[j - 1]], &slots[sub->tbl[j]]) > 0) {
+                    tmp = sub->tbl[j - 1];
+                    sub->tbl[j - 1] = sub->tbl[j];
+                    sub->tbl[j] = tmp;
                 }
             }
         }
