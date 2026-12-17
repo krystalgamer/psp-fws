@@ -9513,10 +9513,11 @@ s32 func_000E7820(s32, s32, s32, s32, s32);
 #endif
 #endif
 #if (FW_VERSION == 100)
-void func_000E2180(char*, struct W70H*);
+s32 func_000E2180();
 #endif
 #if (FW_VERSION == 100)
-void func_000E3684(s32, s32, s32);
+struct PafImeSortSub;
+void func_000E3684(struct PafImeSortSub *, u16, u16);
 #endif
 #if (FW_VERSION == 100)
 s32 func_000E6F2C(s32, u16, u16, u8 *, u8 *, u8, u8 *, u8);

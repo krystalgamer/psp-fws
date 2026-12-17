@@ -9824,7 +9824,13 @@ void func_000FC984(s32 arg0);
 void func_000FC9B4(s32 arg0);
 void *func_000FC9E4(void *arg0);
 s32 func_000FCB50(void *arg0, s32 arg1, u32 arg2);
+#if FW_VERSION == 100
+struct Slot_FCC34;
+struct Out_FCC34;
+s32 func_000FCC34(struct Slot_FCC34 *, struct Out_FCC34 *);
+#else
 M2C_UNK func_000FCC34(s32, void *);
+#endif
 void func_000FCC8C(struct Unk_func_000FCC8C_0 *arg0);
 typedef struct W86D W86D; struct W86D { u16 h0; u16 h2; u8 b4; u8 b5; u8 b6; u8 n7; u8 pad[0x34]; u8 *f; };
 typedef struct W86B W86B; struct W86B { W86D ec[2]; u8 pad; u8 n; };
@@ -9832,7 +9838,12 @@ typedef struct W86C W86C; struct W86C { u8 pad[0x88]; u8 n; };
 s32 func_000FCE90(W86C *, W86B *);
 M2C_UNK func_000FDE34(s32, M2C_UNK);
 void func_000FE0E8(s32 arg0, u16 arg1, u16 arg2);
+#if FW_VERSION == 100
+struct PafImeSortSub;
+void func_000FE138(struct PafImeSortSub *, u16, u16);
+#else
 M2C_UNK func_000FE138(s32, u16, u16);
+#endif
 void func_000FEC50(struct Unk_func_000FEC50_0 *arg0);
 M2C_UNK func_000FEDBC(s32);
 void func_000FEE24(struct Unk_func_000FEE24_0 *arg0);

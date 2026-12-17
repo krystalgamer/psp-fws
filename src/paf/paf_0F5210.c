@@ -1005,12 +1005,75 @@ s32 func_000FCB50(void *arg0, s32 arg1, u32 arg2) {
         M2C_AT(sp10, s16, 0x126) = 0;
         func_0010042C(arg0, arg1, arg2);
         M2C_AT(sp10, s8, 0x124) = 1;
-        func_000FCC34(sp14, sp10);
+        func_000FCC34((struct Slot_FCC34 *)sp14, (struct Out_FCC34 *)sp10);
         return 1;
     }
 }
 
-INCLUDE_ASM("nonmatchings/paf_0F5210", func_000FCC34);
+struct Elem_FCC34 {
+    u16 f0;
+    u16 f2;
+    u8 f4[3];
+    u8 f7;
+    u8 f8[0x34];
+    u8 *f3C;
+};
+struct Slot_FCC34 {
+    struct Elem_FCC34 e[2];
+    u8 f80;
+    u8 f81;
+    u16 f82;
+};
+struct OutItem_FCC34 {
+    u16 f0;
+    u16 f2;
+    u8 f4[0x14];
+    u8 f18[0x34];
+};
+struct Out_FCC34 {
+    u8 pad0[0x88];
+    u8 count;
+    u8 pad89[3];
+    struct OutItem_FCC34 items[2];
+};
+
+extern "C" s32 func_000FCC34(struct Slot_FCC34 *slot, struct Out_FCC34 *out) {
+    struct OutItem_FCC34 *dst;
+    struct Elem_FCC34 *src;
+    s32 extraLen;
+    u32 i;
+    u8 strLen;
+
+    if (out == 0 || slot == 0) {
+        return 0;
+    }
+    out->count = slot->f81;
+    for (i = 0; i < out->count; i++) {
+        src = &slot->e[i];
+        dst = &out->items[i];
+        dst->f0 = slot->e[i].f0;
+        if (slot->e[i].f3C == 0 || dst->f0 == 0) {
+            dst->f4[0] = 0;
+            dst->f18[0] = 0;
+            continue;
+        }
+        func_001056C4(dst->f4, src->f4, 3);
+        extraLen = src->f3C[0] & 0xF;
+        if (extraLen > 0) {
+            func_001056C4(&dst->f4[3], src->f3C + 1, extraLen);
+        }
+        dst->f4[extraLen + 3] = 0;
+        if (src->f3C[0] & 0x10) {
+            func_001056C4(dst->f18, src->f8, src->f7);
+            dst->f18[src->f7] = 0;
+        } else {
+            strLen = src->f7;
+            func_001056C4(dst->f18, src->f3C + (src->f3C[0] & 0xF) + 1, strLen);
+            dst->f18[strLen] = 0;
+        }
+    }
+    return 1;
+}
 
 struct W86S { u16 h0; u16 pad; u8 b4; u8 b5; u8 b6; };
 
@@ -1046,21 +1109,188 @@ INCLUDE_ASM("nonmatchings/paf_0F5210", func_000FD074);
 
 INCLUDE_ASM("nonmatchings/paf_0F5210", func_000FDB20);
 
-INCLUDE_ASM("nonmatchings/paf_0F5210", func_000FDF20);
+struct Slot_Sort {
+    u8 pad[0x82];
+    u16 f82;
+};
+struct PafImeSortSub {
+    u8 pad0[0x3B70];
+    struct {
+        u32 pad0[2];
+        u16 tbl[0x32];
+    } s3B70;
+    u16 count;
+    u16 pad3BDE;
+    struct Slot_Sort slots[0x32];
+};
 
-void func_000FE0E8(s32 arg0, u16 arg1, u16 arg2) {
-    func_000FE138(arg0, arg1, arg2);
+extern "C" void func_000FE518(struct PafImeSortSub *sub, u32 start, u32 end);
+extern "C" s32 func_000FE6C0(struct Slot_Sort *, struct Slot_Sort *);
+
+extern "C" void func_000FDF20(struct PafImeSortSub *sub) {
+    u32 i;
+    u32 runStart;
+    u16 key;
+    struct Slot_Sort *slot;
+
+    if (sub->count >= 2) {
+        func_000FE138(sub, 0, (u16)(sub->count - 1));
+        runStart = 0;
+        slot = &sub->slots[sub->s3B70.tbl[0]];
+        key = slot->f82;
+        for (i = 1; i < sub->count; i++) {
+            slot = &sub->slots[sub->s3B70.tbl[i]];
+            if (slot->f82 == key) {
+                while (i < sub->count) {
+                    slot = &sub->slots[sub->s3B70.tbl[i]];
+                    if (slot->f82 != key) {
+                        break;
+                    }
+                    i++;
+                }
+                func_000FE518(sub, runStart, i - 1);
+            }
+            runStart = i;
+            key = slot->f82;
+        }
+    }
 }
 
-INCLUDE_ASM("nonmatchings/paf_0F5210", func_000FE138);
+void func_000FE0E8(s32 arg0, u16 arg1, u16 arg2) {
+    func_000FE138((struct PafImeSortSub *)arg0, arg1, arg2);
+}
 
-INCLUDE_ASM("nonmatchings/paf_0F5210", func_000FE518);
+extern "C" void func_000FE138(struct PafImeSortSub *sub, u16 left, u16 right) {
+    struct Slot_Sort *slots;
+    s32 i;
+    s32 j;
+    u32 pivot;
+    u16 tmp;
+
+    i = left;
+    j = right;
+    slots = sub->slots;
+    if (left < 51 && right < 51) {
+        if (right - left >= 3) {
+            pivot = (slots[sub->s3B70.tbl[i]].f82 + slots[sub->s3B70.tbl[(i + j) / 2]].f82 + slots[sub->s3B70.tbl[j]].f82) / 3;
+        } else {
+            pivot = (slots[sub->s3B70.tbl[i]].f82 + slots[sub->s3B70.tbl[j]].f82) / 2;
+        }
+        while (i < j) {
+            while (slots[sub->s3B70.tbl[i]].f82 < pivot) {
+                i++;
+            }
+            while (slots[sub->s3B70.tbl[j]].f82 > pivot) {
+                j--;
+            }
+            if (i < j) {
+                tmp = sub->s3B70.tbl[i];
+                sub->s3B70.tbl[i] = sub->s3B70.tbl[j];
+                sub->s3B70.tbl[j] = tmp;
+                i++;
+                if (i != j - 1) {
+                    j--;
+                }
+            }
+        }
+        if (left < i - 1) {
+            func_000FE0E8((s32)sub, left, (u16)(i - 1));
+        }
+        if (right > j + 1) {
+            func_000FE0E8((s32)sub, (u16)(j + 1), right);
+        }
+    }
+}
+
+extern "C" void func_000FE518(struct PafImeSortSub *sub, u32 start, u32 end) {
+    struct Slot_Sort *slots;
+    u32 i;
+    u32 j;
+    s32 tmp;
+
+    if (start < 51 && end < 51) {
+        slots = sub->slots;
+        for (i = start; i < end; i++) {
+            for (j = end; j > i; j--) {
+                if (func_000FE6C0(&slots[sub->s3B70.tbl[j - 1]], &slots[sub->s3B70.tbl[j]]) > 0) {
+                    tmp = sub->s3B70.tbl[j - 1];
+                    sub->s3B70.tbl[j - 1] = sub->s3B70.tbl[j];
+                    sub->s3B70.tbl[j] = tmp;
+                }
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/paf_0F5210", func_000FE6C0);
 
 INCLUDE_ASM("nonmatchings/paf_0F5210", func_000FEB9C);
 
-INCLUDE_ASM("nonmatchings/paf_0F5210", func_000FF03C);
+struct Rec_FF03C {
+    u32 f0;
+    u16 f4;
+    u8 f6;
+    u8 f7;
+    u8 f8[1];
+};
+struct Elem_FF03C {
+    u16 f0;
+    u16 f2;
+    u8 pad4[3];
+    u8 f7;
+    u8 f8[0x34];
+    u8 *f3C;
+};
+struct Slot_FF03C {
+    struct Elem_FF03C e[2];
+    u8 f80;
+    u8 f81;
+    u16 f82;
+};
+
+extern "C" s32 func_000FF03C(struct Slot_FF03C *slot, struct Rec_FF03C *a1, struct Rec_FF03C *a2) {
+    s32 ret;
+    s32 i;
+    struct Rec_FF03C *ptrs[2];
+    s32 count;
+    struct Elem_FF03C *elem;
+    u8 *str;
+
+    count = slot->f81;
+    if (a1 == 0 || count <= 0) {
+        return 0;
+    }
+    ret = 1;
+    ptrs[0] = a1;
+    ptrs[1] = a2;
+    for (i = 0; i < count; i++) {
+        if (ptrs[i] == 0) {
+            ret = 0;
+            break;
+        }
+        elem = &slot->e[i];
+        if (elem == 0 || elem->f3C == 0) {
+            ret = 0;
+            break;
+        }
+        if (elem->f3C[0] & 0x10) {
+            str = elem->f8;
+        } else {
+            str = elem->f3C + (elem->f3C[0] & 0xF) + 1;
+        }
+        if (count < 2) {
+            if (((u8 *)ptrs[i])[5] != ((u8 *)elem)[1] || ((u8 *)ptrs[i])[4] != ((u8 *)elem)[0]) {
+                ret = 0;
+                break;
+            }
+        }
+        if (func_00105DE4((s32)((u8 *)ptrs[i] + (((u8 *)ptrs[i])[8] & 0xF) + 9), ptrs[i]->f6, (s32)str, elem->f7) == 0) {
+            ret = 0;
+            break;
+        }
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/paf_0F5210", func_000FF294);
 
