@@ -496,6 +496,7 @@ extern SceUID D_00019958;
 extern SceUID D_00019960;
 extern M2C_UNK D_00019AD4;
 extern s32 D_00019B00;
+extern s8 D_000193FE;
 extern s8 D_00019B04;
 extern s32 D_00019E04;
 extern s32 D_00019E08; /* PrFILE errnum */
@@ -533,6 +534,7 @@ extern u32 *D_0001BD00;
 extern u32 *D_0001BD40;
 extern u32 *D_0001BEC0;
 extern PfFile D_0001BEFC[10];
+extern u8 D_0001D6E4[];
 extern char D_00023B8C[]; /* "prfile_mod.c:%s:driver deleted\n" */
 extern M2C_UNK D_0002411C;
 extern const char D_000241C8[]; /* "msstor0:" */
@@ -554,6 +556,7 @@ extern s32 D_00027908;
 extern PfGeometry D_0002790C;
 extern PfGeometry D_0002790E;
 extern PfDirCursor D_00027934;
+extern s32 D_0002798C;
 extern s8 D_00027B94;
 extern char D_00027B98[]; /* name being created */
 extern s8 D_00027C98;

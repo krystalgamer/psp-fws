@@ -3514,8 +3514,99 @@ void func_00019A48(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+void func_00004FAC(void);
+s32 func_0000E318(PfDrive **drives) {
+    s32 i;
+    PfVolume *savedVol;
+
+    if (drives == NULL) {
+        D_00019E08 = 0x16;
+        return -1;
+    }
+    if (D_00019E28.word == 1) {
+        D_00019E08 = 0xD;
+        return -1;
+    }
+    if (D_00019E28.word == 0) {
+        for (i = 0; i < 1; i++) {
+            D_00027CC4[i] = 2;
+            D_00027CC8[i] = NULL;
+        }
+    }
+    for (i = D_00019E28.word; i < 1; i++) {
+        PfDrive *d = *drives++;
+        if (d == NULL) {
+            break;
+        }
+        D_00027CC8[i] = d;
+    }
+    if (D_00019E28.word == 0) {
+        func_00007718(&D_000276E8, D_00027CC8[0]->ops, 0x10);
+        D_000276E4 = D_00027CC8[0]->vol;
+        func_0000793C(D_00027DD0, 0, 1);
+        D_0002798C = D_000276E4->unk14;
+        for (i = 0; i < 10; i++) {
+            D_0001BEFC[i].unk58 = (s32)&D_0001D6E4[i * 0x1000];
+            D_0001BEFC[i].unk54 = 0;
+        }
+        D_00027804[0] = '\\';
+        D_000193FE = '\\';
+        D_00027804[1] = '\0';
+    }
+    savedVol = D_000276E4;
+    for (i = D_00019E28.word; i < 1; i++) {
+        PfGeometry *geom;
+        s32 res;
+
+        if (D_00027CC8[i] == NULL) {
+            break;
+        }
+        {
+            PfVolume *vol = D_00027CC8[i]->vol;
+            u32 flags = vol->flags;
+            geom = D_00027CC8[i]->geometry;
+            D_00019E28.word++;
+            D_000276E4 = vol;
+            if (flags & 0x4000) {
+                continue;
+            }
+        }
+        D_00019E10[i] = 0;
+        res = ((s32 (*)(void))((void **)D_00027CC8[i]->ops)[3])();
+        if (res != 0) {
+            D_00019E10[i] = res;
+            D_00019E08 = 0x1000;
+            continue;
+        }
+        D_000276E4->flags &= 0x4800;
+        if (geom->bytesPerSector == 0) {
+            D_000276E4->flags |= 0x20;
+            continue;
+        }
+        if (geom->bytesPerSector > 0x1000) {
+            D_000276E4->flags |= 0x20;
+            D_00019E08 = 0xD;
+            continue;
+        }
+        func_0000AB38(geom, D_000276E4);
+        if (i == 0) {
+            func_00007718(&D_0002790C, geom, 0x28);
+            func_00004FAC();
+        }
+        D_000276E4->fatBufSector = -1;
+        D_000276E4->flags |= 1;
+        D_000276E4->cwdSector = 0;
+    }
+    D_000276E4 = savedVol;
+    func_0000793C(&D_0001BCE8, 0, 0x214);
+    return 0;
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000E318);
+#endif
+
+#if FW_VERSION < 271
 
 s32 func_0000E5E8(void) {
     D_00019E28.word = 0;
