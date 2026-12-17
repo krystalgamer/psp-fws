@@ -1554,7 +1554,84 @@ s32 func_00003734(SceUsbdDeviceRequest *req) {
 
 INCLUDE_ASM("nonmatchings/usb", func_000037C4);
 
+#if FW_VERSION == 100
+typedef struct {
+    UsbbdEpRec *rec;
+    u32 maxPacketSize;
+    u32 b0 : 1;
+    u32 b1 : 2;
+    u32 b3 : 1;
+    u32 b4 : 1;
+    u32 b5 : 1;
+    u32 b6 : 1;
+    u32 b7 : 1;
+    u32 b8 : 1;
+    u32 b9 : 1;
+    u32 b10 : 1;
+    u32 rest : 21;
+    u32 unkC;
+    UsbbdDmaDesc *desc[2];
+    s32 unk18;
+    u32 unk1C;
+    u32 unk20;
+} UsbbdHwEpBf;
+
+s32 func_00003A10(s32 ep) {
+    UsbbdHwEpBf *hw = (UsbbdHwEpBf *)&g_usbbdHw.eps[ep];
+    s32 intr;
+
+    if (g_usbbd.actState != 0x200 || g_usbbd.cableState != 0x20 || g_usbbd.connState == 4)
+        return 0x80243007;
+    if (!((g_usbbdHw.unk21C >> ep) & 1)) {
+        hw->b6 = 1;
+        if (ep == 0) {
+            g_usbbdHw.eps[9].flags |= 0x40;
+        }
+        intr = sceKernelCpuSuspendIntr();
+        if (sceUsbbdReqCancel(hw->rec->head) >= 0) {
+            if (hw->rec->address == 0x80) {
+                hw->b6 = 0;
+                *((volatile u32 *)0xBD800000 + (ep << 3)) |= 2;
+                if (hw->rec->head != NULL) {
+                    func_00003EB8(ep);
+                }
+            } else {
+                UsbbdHwUnk14 *fifo = &g_usbbdHw.unk168[ep];
+                hw->b4 = 0;
+                fifo->unkC = 0;
+                fifo->unk8 = 0;
+                if (*(volatile u32 *)0xBD800408 & 0x8000) {
+                    if (ep == 0) {
+                        hw->b6 = 0;
+                        hw = (UsbbdHwEpBf *)&g_usbbdHw.eps[9];
+                    }
+                    if (hw->rec->address == 0xFF) {
+                        *((volatile u32 *)0xBD800000 + (ep << 3)) |= 2;
+                    }
+                    hw->b6 = 0;
+                    if (hw->rec->head != NULL) {
+                        if (hw->rec->head->returnCode == 2) {
+                            func_00004100(ep);
+                        } else {
+                            func_00003EB8(ep);
+                        }
+                    }
+                } else {
+                    g_usbbdHw.unk21C |= 1 << ep;
+                    hw->unkC = 16;
+                    if (g_usbbdHw.unk168[ep].unk10 != NULL) {
+                        func_000048A4(hw, 1);
+                    }
+                }
+            }
+        }
+        sceKernelCpuResumeIntr(intr);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/usb", func_00003A10);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00003C34(s32 ep) {
@@ -1699,27 +1776,6 @@ typedef struct {
     u32 ctrl;
     u32 pad[7];
 } UdcEpReg;
-
-typedef struct {
-    UsbbdEpRec *rec;
-    u32 maxPacketSize;
-    u32 b0 : 1;
-    u32 b1 : 2;
-    u32 b3 : 1;
-    u32 b4 : 1;
-    u32 b5 : 1;
-    u32 b6 : 1;
-    u32 b7 : 1;
-    u32 b8 : 1;
-    u32 b9 : 1;
-    u32 b10 : 1;
-    u32 rest : 21;
-    u32 unkC;
-    UsbbdDmaDesc *desc[2];
-    s32 unk18;
-    u32 unk1C;
-    u32 unk20;
-} UsbbdHwEpBf;
 
 void func_00004100(s32 ep) {
     UsbbdHwEpBf *e = (UsbbdHwEpBf *)&g_usbbdHw.eps[ep];
