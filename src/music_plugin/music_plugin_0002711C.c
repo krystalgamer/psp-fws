@@ -134,10 +134,15 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0002711C", D_0005DA04);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0002711C", D_0005DA20);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002711C", func_00027F5C);
-
 #if FW_VERSION == 100
 extern "C" {
+s32 func_00021F3C(s32, u8 *);
+s32 func_00022050(u8);
+void func_00028D8C(void *, void *);
+s32 func_00028484(void *, s32);
+s32 func_00026CC4(s32, s32 *, s32 *);
+s32 func_0002488C(s32, const char *);
+void func_00028814(void *);
 void func_00021E7C(s32, u8);
 void func_00024D58(const char *, s32, const char *, const char *);
 void func_00028B78(void *);
@@ -146,7 +151,53 @@ extern s32 D_00061828;
 extern const char D_0005D9C8[];
 extern const char D_0005DA70[];
 extern const char D_0005DA64[];
+extern const char D_0005DB94[];
 }
+struct Stream28108 {
+    u32 dir;
+    u8 speed;
+    u8 unk5;
+    u8 pad6[0x13A];
+    s32 unk140;
+    s32 unk144;
+    u8 unk148[0x14];
+    u16 unk15C;
+    u8 unk15E;
+};
+#define ST28108 ((Stream28108 *) &D_00062BF4)
+extern "C" s32 func_00027F5C(void) {
+    u8 slot;
+    s32 a, b;
+    if (func_00021F3C(1, &slot) == 2) {
+        func_00024D58(D_0005D9C8, 0x2D0, "acf_play_exec", "A_PLAY04");
+    }
+    s32 buf = func_00022050(slot);
+    ST28108->unk15E |= 8;
+    func_00028D8C(ST28108->unk148, ST28108);
+    s32 r;
+    do {
+        r = func_00028484(ST28108, buf);
+        if (r != 0) {
+            break;
+        }
+        if (func_00026CC4(2, &a, &b) == 0) {
+            r = func_0002488C(b, D_0005DB94);
+            if (func_0002A6A8(b, (M2C_UNK *) D_0005D9C8, 0x2EC) != 0) {
+                func_00024D58(D_0005D9C8, 0x2EE, "acf_play_exec", "A_PLAY05");
+            }
+        }
+        func_00028814(ST28108);
+    } while (r == 0);
+    if (r == 6) {
+        ST28108->unk140--;
+        ST28108->unk144 += (ST28108->dir == 0) ? 1 : -1;
+        r = 0;
+    }
+    func_00021E7C(0, slot);
+    ST28108->unk15E &= ~8;
+    return r;
+}
+
 struct PlayState282CC {
     MusicStreamState *cur;
     u8 flag;
@@ -157,15 +208,6 @@ struct Req28108 {
     s32 dir;
     u8 speed;
 };
-struct Stream28108 {
-    u32 dir;
-    u8 speed;
-    u8 unk5;
-    u8 pad6[0x156];
-    u16 unk15C;
-    u8 unk15E;
-};
-#define ST28108 ((Stream28108 *) &D_00062BF4)
 extern "C" s32 func_00028108(Req28108 *req) {
     s32 err = 0x9619;
     if (ST28108->dir < 2 && (u8)(ST28108->speed - 1) < 10) {
@@ -207,6 +249,8 @@ extern "C" s32 func_00028108(Req28108 *req) {
 }
 #undef ST28108
 #else
+INCLUDE_ASM("nonmatchings/music_plugin_0002711C", func_00027F5C);
+
 INCLUDE_ASM("nonmatchings/music_plugin_0002711C", func_00028108);
 #endif
 
