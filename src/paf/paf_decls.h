@@ -9559,7 +9559,7 @@ void func_000EEC88(void);
 void func_000EED0C(void);
 #endif
 #if FW_VERSION == 100
-s32 func_000EEDA8(void);
+void func_000EEDA8(void);
 #endif
 void func_000EEDD0(struct Unk_vt_func_000EEDD0_arg0 **arg0);
 s32 func_000EEFFC(struct Unk_func_000EEFFC_0 *arg0);
