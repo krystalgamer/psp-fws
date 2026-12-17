@@ -1189,7 +1189,6 @@ public:
     s32 unk8060;
     s32 unk8064;
     s32 unk8068;
-    s32 unk806C;
 };
 #endif
 #endif
@@ -6261,7 +6260,11 @@ void func_0004627C(void);
 s32 func_000464F8(s32);
 s32 func_00046584(s32);
 s32 func_000466B4(void);
+#if FW_VERSION == 100
+s32 func_0004681C(void *, const char *);
+#else
 s32 func_0004681C(void);
+#endif
 void func_0004699C(void *arg0, s32 arg1);
 s32 func_000469A4(void *arg0);
 s32 func_00046AA4(void *arg0);
