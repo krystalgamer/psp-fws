@@ -2574,7 +2574,69 @@ INCLUDE_ASM("nonmatchings/wlan", func_00006FD8);
 #endif
 
 #if FW_VERSION < 152
+#if FW_VERSION == 100
+s32 func_00005688(SceWlanSoftc *sc, SceWlanMsg *msg) {
+    SceWlanBssParam *in = (SceWlanBssParam *)msg->unk10;
+    SceWlanJoinCfg *cfg;
+    u32 preamble;
+    s32 ret;
+
+    cfg = func_0000840C(sc, sizeof(SceWlanJoinCfg));
+    __builtin_memset(cfg, 0, sizeof(SceWlanJoinCfg));
+    __builtin_memcpy(&cfg->bssidLo, &in->bssidLo, 6);
+    cfg->b0 = (in->flags >> 0) & 1;
+    cfg->b1 = (in->flags >> 1) & 1;
+    cfg->b2 = (in->flags >> 2) & 1;
+    cfg->b3 = (in->flags >> 3) & 1;
+    cfg->b4 = (in->flags >> 4) & 1;
+    cfg->b5 = (in->flags >> 5) & 1;
+    cfg->b6 = (in->flags >> 6) & 1;
+    cfg->b7 = (in->flags >> 7) & 1;
+    cfg->unk08 = in->unk50;
+    cfg->unk0C = sc->unk186;
+    sc->flags |= 4;
+    preamble = (cfg->b5 != 0) ? 1 : 2;
+    if (func_0000A98C(sc->mac, 0x10B, &preamble) == 0) {
+        SceWlanU32x3 tbl = D_00018CE4;
+        sc->unk98 = tbl.r[preamble];
+    }
+    ret = func_0000A98C(sc->mac, 3, cfg);
+    sc->flags &= ~4;
+    switch (ret) {
+    case 0:
+        sc->flags |= 1;
+        msg->arg = 0;
+        func_000037A0(sc, sc->unk178);
+        if (sc->flags & 0x40) {
+            u16 v[1];
+            sceKernelDelayThread(sc->unk186 * 1000);
+            v[0] = 1;
+            func_0000A98C(sc->mac, 0xC, v);
+        }
+        break;
+    case -2:
+        ret = (s32)0x80410D04;
+        msg->arg = -0x65;
+        break;
+    case -3:
+        ret = (s32)0x80410D07;
+        msg->arg = -0x66;
+        break;
+    case -4:
+        ret = (s32)0x80410D08;
+        msg->arg = -0x67;
+        break;
+    default:
+        msg->arg = 0;
+        ret = (s32)0x80410D09;
+        break;
+    }
+    func_000067B8(sc, cfg);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan", func_00005688);
+#endif
 
 #if FW_VERSION == 100
 s32 func_0000598C(SceWlanSoftc *sc, SceWlanMsg *msg) {

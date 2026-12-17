@@ -901,6 +901,21 @@ typedef struct {
     u8 padD9[0x148 - 0xD9];
 } SceWlanAdhocCfg;
 
+typedef struct {
+    u32 bssidLo;      /* 0x00 */
+    u16 bssidHi;      /* 0x04 */
+    u16 b0:1;         /* 0x06 */
+    u16 b1:1;
+    u16 b2:1;
+    u16 b3:1;
+    u16 b4:1;
+    u16 b5:1;
+    u16 b6:1;
+    u16 b7:1;
+    u32 unk08;        /* 0x08 */
+    u32 unk0C;        /* 0x0C */
+} SceWlanJoinCfg;
+
 extern const SceWlanU32x3 D_00018CE4;
 extern u8 D_0001373C[];
 extern u32 D_0001378C[];
