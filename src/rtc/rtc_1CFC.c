@@ -76,7 +76,95 @@ s32 sceRtcCompareTick(const u64 *tick1, const u64 *tick2) {
 
 INCLUDE_ASM("nonmatchings/rtc_1CFC", sceRtcParseDateTime);
 
-INCLUDE_ASM("nonmatchings/rtc_1CFC", sceRtcParseRFC3339);
+s32 sceRtcParseRFC3339(u64 *destTick, const char *dateString) {
+    pspTime dt;
+    u32 oldK1 = shiftK1();
+    s32 tz;
+    char c;
+
+    if ((k1IsUserMode() && IS_USER_ADDR(destTick) == 0) || (k1IsUserMode() && (s32)dateString < 0)) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    dt.year = parseDigits4(dateString);
+    if (dateString[4] != '-') {
+        setK1(oldK1);
+        return -1;
+    }
+    dt.month = parseDigits2(dateString + 5);
+    if (dateString[7] != '-') {
+        setK1(oldK1);
+        return -1;
+    }
+    dt.day = parseDigits2(dateString + 8);
+    if (dateString[10] != 'T' && dateString[10] != 't') {
+        setK1(oldK1);
+        return -1;
+    }
+    dt.hour = parseDigits2(dateString + 11);
+    if (dateString[13] != ':') {
+        setK1(oldK1);
+        return -1;
+    }
+    dt.minutes = parseDigits2(dateString + 14);
+    if (dateString[16] != ':') {
+        setK1(oldK1);
+        return -1;
+    }
+    dt.seconds = parseDigits2(dateString + 17);
+    dateString += 19;
+    if (*dateString == '.') {
+        u32 us = 0;
+        s32 scale = 100000;
+        dateString++;
+        for (;;) {
+            s32 d = *dateString - '0';
+            if ((u8)d >= 10) {
+                break;
+            }
+            us += d * scale;
+            if (scale == 100000) {
+                scale = 10000;
+            } else if (scale == 10000) {
+                scale = 1000;
+            } else if (scale == 1000) {
+                scale = 100;
+            } else if (scale == 100) {
+                scale = 10;
+            } else if (scale == 10) {
+                scale = 1;
+            } else {
+                scale = 0;
+            }
+            dateString++;
+        }
+        dt.microseconds = us;
+    } else {
+        dt.microseconds = 0;
+    }
+    c = *dateString++;
+    if (c == 'Z' || c == 'z') {
+        tz = 0;
+    } else if (c == '+' || c == '-') {
+        s32 h = parseDigits2(dateString);
+        s32 m = parseDigits2(dateString + 3);
+        if (h < 0 || dateString[2] != ':' || m < 0) {
+            setK1(oldK1);
+            return -1;
+        }
+        tz = h * 60 + m;
+        if (c == '-') {
+            tz = -tz;
+        }
+    } else {
+        setK1(oldK1);
+        return -1;
+    }
+    sceRtcGetTick(&dt, destTick);
+    sceRtcTickAddMinutes(destTick, destTick, -tz);
+    setK1(oldK1);
+    return 0;
+}
 
 s32 func_000030C4(const s8 *s) {
     s32 ret;
