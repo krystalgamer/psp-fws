@@ -7644,7 +7644,7 @@ s32 func_000AF230(void *);
 void func_000AF498(void);
 s32 func_000AF50C(void *arg0, void *arg1, u32 arg2);
 s16 func_000AF598(u8 *arg0);
-void func_000AF5F4(u8 *arg0, u8 *arg1);
+s16 func_000AF5F4(u8 *arg0, u8 *arg1);
 s16 func_000AF630(s32 arg0, s32 arg1, u8 arg2);
 void func_000AF6B4(s32 arg0, s16 arg1, u8 arg2);
 void func_000AF748(s32 arg0, s16 arg1, s16 arg2);
