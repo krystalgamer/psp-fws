@@ -1006,7 +1006,111 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", save_rte);
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00015888);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION == 100
+void func_000161A0(struct mbuf *m, s32 srcrt) {
+    struct ip *ip = mtod(m, struct ip *);
+    struct sockaddr_in *sin;
+    struct rtentry *rt;
+    s32 error, type = 0, code = 0;
+    struct mbuf *mcopy;
+    u32 dest;
+    struct ifnet *destifp;
+
+    dest = 0;
+    if ((m->m_flags & (0x100 | 0x200)) || in_canforward(ip->ip_dst) == 0) {
+        D_0002D960.ips_cantforward++;
+        sceNetMFreem(m);
+        return;
+    }
+    if (ip->ip_ttl <= 1) {
+        icmp_error(m, 11, 0, dest, 0);
+        return;
+    }
+    ip->ip_ttl -= 1;
+
+    sin = (struct sockaddr_in *)&D_0002FF98.ro_dst;
+    if ((rt = D_0002FF98.ro_rt) == 0 ||
+        ip->ip_dst.s_addr != sin->sin_addr.s_addr) {
+        if (D_0002FF98.ro_rt) {
+            RTFREE(D_0002FF98.ro_rt);
+            D_0002FF98.ro_rt = 0;
+        }
+        sin->sin_family = AF_INET;
+        sin->sin_len = sizeof(*sin);
+        sin->sin_addr = ip->ip_dst;
+
+        rtalloc(&D_0002FF98);
+        if (D_0002FF98.ro_rt == 0) {
+            icmp_error(m, 3, 1, dest, 0);
+            return;
+        }
+        rt = D_0002FF98.ro_rt;
+    }
+
+    mcopy = sceNetMCopym(m, 0, imin((s32)ip->ip_len, 68), 1);
+    if (mcopy != NULL)
+        mcopy = sceNetMPullup(mcopy, (ip->ip_hl_v & 0xF) << 2);
+
+    if (rt->rt_ifp == m->m_pkthdr.rcvif &&
+        (rt->rt_flags & (0x10 | 0x20)) == 0 &&
+        ((struct sockaddr_in *)rt_key(rt))->sin_addr.s_addr != __builtin_allegrex_wsbw(0) &&
+        D_0002E7AC && !srcrt) {
+        if (rt->rt_ifa &&
+            (ip->ip_src.s_addr & ((struct in_ifaddr *)rt->rt_ifa)->ia_subnetmask) ==
+            ((struct in_ifaddr *)rt->rt_ifa)->ia_subnet) {
+            if (rt->rt_flags & RTF_GATEWAY)
+                dest = ((struct sockaddr_in *)rt->rt_gateway)->sin_addr.s_addr;
+            else
+                dest = ip->ip_dst.s_addr;
+            type = 5;
+            code = 1;
+        }
+    }
+
+    error = ip_output(m, NULL, &D_0002FF98,
+        (1 | (D_0002EBC4 ? 0x20 : 0)), NULL);
+    if (error)
+        D_0002D960.ips_cantforward++;
+    else {
+        D_0002D960.ips_forward++;
+        if (type)
+            D_0002D960.ips_redirectsent++;
+        else {
+            if (mcopy)
+                sceNetMFreem(mcopy);
+            return;
+        }
+    }
+    if (mcopy == NULL)
+        return;
+    destifp = NULL;
+
+    switch (error) {
+    case 0:
+        break;
+    case 114:
+    case 115:
+    case 117:
+    case 118:
+    default:
+        type = 3;
+        code = 1;
+        break;
+    case 122:
+        type = 3;
+        code = 4;
+        if (D_0002FF98.ro_rt)
+            destifp = D_0002FF98.ro_rt->rt_ifp;
+        D_0002D960.ips_cantfrag++;
+        break;
+    case 105:
+        type = 4;
+        code = 0;
+        break;
+    }
+    icmp_error(mcopy, type, code, dest, destifp);
+}
+#elif FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000161A0);
 #endif
 
@@ -1046,7 +1150,88 @@ void ip_savecontrol(struct inpcb *inp, struct mbuf **mp, struct ip *ip, struct m
 
 INCLUDE_RODATA("nonmatchings/pspnet_inet_in_cksum2", D_0002B764);
 
+#if FW_VERSION == 100
+s32 func_000161F0(s32 *name, u32 namelen, void *oldp, u32 *oldlenp, void *newp, u32 newlen) {
+    s32 error;
+    s32 old;
+
+    if (namelen != 1)
+        return 20;
+
+    switch (name[0]) {
+    case 1:
+        return sysctl_int(oldp, oldlenp, newp, newlen, &D_0002EBC0);
+    case 2:
+        return sysctl_int(oldp, oldlenp, newp, newlen, &D_0002E7AC);
+    case 3:
+        return sysctl_int(oldp, oldlenp, newp, newlen, &D_0002E7B0);
+    case 5:
+        return sysctl_int(oldp, oldlenp, newp, newlen, &D_0002E7B4);
+    case 6:
+        return sysctl_int(oldp, oldlenp, newp, newlen, &D_0002EBC4);
+    case 7:
+        return sysctl_int(oldp, oldlenp, newp, newlen, &D_0002E7B8);
+    case 8:
+        return sysctl_int(oldp, oldlenp, newp, newlen, &D_0002C01C);
+    case 9:
+        error = sysctl_int(oldp, oldlenp, newp, newlen, &ip_mtudisc);
+        if (ip_mtudisc != 0 && ip_mtudisc_timeout_q == NULL) {
+            ip_mtudisc_timeout_q = func_0000D188(ip_mtudisc_timeout);
+        } else if (ip_mtudisc == 0 && ip_mtudisc_timeout_q != NULL) {
+            rt_timer_queue_destroy(ip_mtudisc_timeout_q, 1);
+            ip_mtudisc_timeout_q = NULL;
+        }
+        return error;
+    case 10:
+        old = D_0002E5EC;
+        error = sysctl_int(oldp, oldlenp, newp, newlen, &D_0002E5EC);
+        if (D_0002E5EC >= D_0002E5F0 || D_0002E5EC < 0 || D_0002E5EC > 65535 || D_0002E5EC < 1024) {
+            D_0002E5EC = old;
+            return 22;
+        }
+        return error;
+    case 11:
+        old = D_0002E5F0;
+        error = sysctl_int(oldp, oldlenp, newp, newlen, &D_0002E5F0);
+        if (D_0002E5EC >= D_0002E5F0 || D_0002E5F0 < 0 || D_0002E5F0 > 65535 || D_0002E5F0 < 1024) {
+            D_0002E5F0 = old;
+            return 22;
+        }
+        return error;
+    case 12:
+        error = sysctl_int(oldp, oldlenp, newp, newlen, &ip_mtudisc_timeout);
+        if (ip_mtudisc_timeout_q != NULL)
+            func_0000D25C((s32 *)ip_mtudisc_timeout_q, ip_mtudisc_timeout);
+        return error;
+    case 14:
+        return sysctl_int(oldp, oldlenp, newp, newlen, &D_0002C020);
+    case 16:
+        old = D_0002E5F4;
+        error = sysctl_int(oldp, oldlenp, newp, newlen, &D_0002E5F4);
+        if (D_0002E5F4 >= D_0002E5F8 || D_0002E5F4 > 1023 || D_0002E5F4 < 600) {
+            D_0002E5F4 = old;
+            return 22;
+        }
+        return error;
+    case 17:
+        old = D_0002E5F8;
+        error = sysctl_int(oldp, oldlenp, newp, newlen, &D_0002E5F8);
+        if (D_0002E5F4 >= D_0002E5F8 || D_0002E5F8 > 1023 || D_0002E5F8 < 600) {
+            D_0002E5F8 = old;
+            return 22;
+        }
+        return error;
+    case 18:
+        return sysctl_int(oldp, oldlenp, newp, newlen, &D_0002C208);
+    case 19:
+        return sysctl_rdstruct(oldp, oldlenp, newp, &D_0002D960, sizeof(D_0002D960));
+    default:
+        return 0x5F;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000161F0);
+#endif
 
 void ipintr(void) {
     struct mbuf *m;
