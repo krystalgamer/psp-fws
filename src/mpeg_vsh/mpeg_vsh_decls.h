@@ -395,7 +395,11 @@ s32 sceMpeg_AE693D0B(s32 arg0, s32 arg1);
 s32 sceMpeg_B27711A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 sceMpeg_C2F02CDD(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 sceMpeg_C345DED2(s32 arg0, s32 arg1);
+#if FW_VERSION == 100
+s32 sceMpeg_D4DD6E75(void *arg0, void *arg1, void *arg2, void *arg3);
+#else
 void sceMpeg_D4DD6E75(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+#endif
 s32 sceVideocodecDecode(s32, M2C_UNK);
 s32 sceVideocodecDelete(s32, M2C_UNK);
 s32 sceVideocodecGetFrameCrop(void *, M2C_UNK);
