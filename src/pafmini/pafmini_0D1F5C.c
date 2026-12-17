@@ -1791,7 +1791,275 @@ s16 func_000DD38C_v100(s16 a, s32 b) {
     return r;
 }
 
+#if FW_VERSION == 100
+extern u8 D_00137FAB;
+extern s16 D_00138016;
+extern s16 D_00138018;
+extern u8 D_00137FD4[];
+extern void func_000B586C(void);
+extern s32 func_000DE56C();
+
+s32 func_000DD3F8(s16 a0, u8 *a1, void *a2_, s16 a3) {
+#define a2 ((DictState_F6580 *)a2_)
+    u32 off;
+    u8 *base;
+    u32 size;
+    s16 *idxTbl16;
+    s32 *idxTbl32;
+    s16 argLen;
+    s16 isUserDict;
+    u8 posMask[0x10];
+    s16 ret;
+    s16 idx;
+    s16 cmp;
+    u8 *keyPtr;
+    u8 *prevKeyPtr;
+    u8 prevKeyBuf[0x10];
+    s16 prevKeyLen;
+    s16 keyLen;
+
+    argLen = func_000AF598(a1);
+    ret = -1;
+    base = a2->base;
+    isUserDict = 1;
+    if (base != (*(u8 **)D_0013ABBC)) {
+        isUserDict = 0;
+    }
+    if ((isUserDict || a2->fd == -2) && base == 0) {
+        return ret;
+    }
+    idx = 0;
+    off = 0;
+    size = a2->size;
+    prevKeyPtr = 0;
+    keyPtr = 0;
+    prevKeyBuf[0] = 0;
+    prevKeyLen = 0;
+    if (a2->f0 != 0) {
+        idxTbl16 = 0;
+        idxTbl32 = (s32 *)a2->idxTbl;
+    } else {
+        idxTbl16 = a2->idxTbl;
+        idxTbl32 = 0;
+    }
+    if (argLen <= 0 || argLen >= 0x11) {
+        return ret;
+    }
+    func_000B586C();
+    if (a3 == 0 && a0 == 2) {
+        func_000AF7DC((s32)posMask, 4);
+    }
+    cmp = -1;
+    if (a0 == 2 || a2->targetIdx == 0 || a2->targetIdx <= a2->curIdx) {
+        if (a2->idxTbl != 0) {
+            s32 startOff;
+            a2->curIdx = 0;
+            a2->curOff = 0;
+            startOff = -1;
+            if (isUserDict) {
+                if (a2->f0 != 0) {
+                    startOff = idxTbl32[a1[0]];
+                } else {
+                    startOff = idxTbl16[a1[0]];
+                }
+            } else {
+                u8 *mapTbl = (u8 *)a2->idxTbl - 0x100;
+                if (a2->f0 != 0) {
+                    startOff = idxTbl32[mapTbl[a1[0]]];
+                } else {
+                    startOff = idxTbl16[mapTbl[a1[0]]];
+                }
+            }
+            if (startOff == -1) {
+                return ret;
+            }
+            if ((u32)startOff < a2->size) {
+                off = startOff;
+            }
+        }
+    } else if (a2->targetIdx > a2->curIdx) {
+        off = a2->curOff;
+        idx = a2->curIdx + 1;
+        if (!isUserDict) {
+            keyPtr = prevKeyPtr = a2->savedKeyPtr;
+            prevKeyLen = keyLen = a2->savedKeyLen;
+            cmp = a2->savedCmp;
+        }
+    }
+    while (off < size) {
+        u32 locOff;
+        s32 pad64;
+        s16 recLen;
+        s16 flag;
+        s16 rawKeyLen;
+        u8 hdr;
+        if (!isUserDict && a2->fd != -2) {
+            s16 valLen;
+            if (off >= a2->bufStart && off < a2->bufStart + a2->bufLen) {
+                valLen = a2->buf[off - a2->bufStart] + 1;
+            } else {
+                valLen = 0x80;
+            }
+            if (valLen + off > a2->size) {
+                valLen = a2->size - off;
+            }
+            if (off >= a2->bufStart && valLen + off <= a2->bufStart + a2->bufLen) {
+                base = a2->buf + (off - a2->bufStart);
+            } else {
+                if (a2->seekFn(a2->fd, a2->fileOff + off, 0) == -1) {
+                    return -1;
+                }
+                valLen = a2->readFn(a2->fd, a2->buf, a2->bufCap);
+                if (valLen <= 0) {
+                    return -1;
+                }
+                base = a2->buf;
+                a2->bufStart = off;
+                a2->bufLen = valLen;
+            }
+            locOff = 0;
+        } else {
+            locOff = off;
+        }
+        off++;
+        recLen = base[locOff++];
+        flag = (((u16)recLen >> 7) ^ 1) & 1;
+        recLen &= ~0x80;
+        if (recLen <= 0) {
+            return ret;
+        }
+        hdr = base[locOff];
+        rawKeyLen = keyLen = hdr & 0x1F;
+        if (keyLen < 0) {
+            return ret;
+        }
+        if (keyLen == 0) {
+            off += recLen;
+            continue;
+        }
+        if (keyLen == 1 && base[locOff + 1] == 0xFF) {
+            rawKeyLen = keyLen;
+            keyPtr = prevKeyPtr;
+            if (keyPtr == 0) {
+                return ret;
+            }
+            keyLen = prevKeyLen;
+        } else {
+            if (a0 == 2) {
+                cmp = func_000DE56C((s32)a1, (s32)(base + locOff + 1), argLen, keyLen);
+            } else {
+                cmp = func_000DE56C((s32)(base + locOff + 1), (s32)a1, keyLen, argLen);
+            }
+            keyPtr = base + locOff + 1;
+            if (!isUserDict && a2->fd != -2) {
+                func_000AF820(keyLen, (s32)keyPtr, (s32)prevKeyBuf);
+                prevKeyPtr = prevKeyBuf;
+            } else {
+                prevKeyPtr = keyPtr;
+            }
+            prevKeyLen = keyLen;
+        }
+        if (cmp == 0) {
+            s16 valLen;
+            u8 valBuf[0x40];
+            valLen = 0;
+            if (a0 == 4) {
+                if (keyLen < argLen) {
+                    goto next_rec;
+                }
+                ret = 1;
+            } else if (a0 == 2) {
+                if (argLen < keyLen) {
+                    if (ret != 1) {
+                        ret = 0;
+                    }
+                    goto next_rec;
+                }
+                ret = 1;
+            }
+            if (a3 != 0) {
+                if (a0 != 2) {
+                    valLen = (u16)recLen - (u16)rawKeyLen - (u16)flag - 1;
+                    valLen = func_000DE69C(keyPtr, keyLen, hdr, base + (rawKeyLen + locOff) + 1, valLen, valBuf);
+                }
+                D_00137FAA |= 8;
+                D_00137FAB |= 8;
+            } else {
+                D_00137F9E = flag ? base[recLen + locOff - 1] : 1;
+                if (D_00137F9E > 0) {
+                    if (D_00137F9E < 0x22) {
+                    } else {
+                    }
+                }
+                func_000DEA0C();
+                if (a0 != 2) {
+                    valLen = (u16)recLen - (u16)rawKeyLen - (u16)flag - 1;
+                    if (!isUserDict) {
+                        if (hdr & 0xE0) {
+                            valLen = func_000DE69C(keyPtr, keyLen, hdr, base + (rawKeyLen + locOff) + 1, valLen, valBuf);
+                        } else {
+                            valLen = func_000B45A0(base + locOff - 1, keyPtr, keyLen, valLen, base + (rawKeyLen + locOff) + 1, valBuf);
+                        }
+                    } else {
+                        valLen = func_000DE69C(keyPtr, keyLen, hdr, base + (rawKeyLen + locOff) + 1, valLen, valBuf);
+                    }
+                } else {
+                    func_000B5EA8((u8 *)&D_00137FA8, posMask);
+                }
+            }
+            if (a0 == 3) {
+                D_00138016 = keyLen;
+                D_00138018 = valLen;
+                func_000AF820(valLen, (s32)valBuf, (s32)D_00137FD4);
+                D_00137FD4[D_00138018] = 0;
+                ret = off;
+            }
+next_rec:
+            a2->curIdx = idx;
+            a2->curOff = off + recLen;
+            if (!isUserDict) {
+                a2->savedKeyLen = prevKeyLen;
+                if (a2->fd != -2) {
+                    if (rawKeyLen != 1 || base[locOff + 1] != 0xFF) {
+                        func_000AF820(prevKeyLen, (s32)prevKeyBuf, (s32)a2->savedKey);
+                        a2->savedKeyPtr = a2->savedKey;
+                    }
+                } else {
+                    a2->savedKeyPtr = prevKeyPtr;
+                }
+                a2->savedCmp = cmp;
+            }
+            if (keyLen != argLen && a0 == 4) {
+                goto adv;
+            }
+            if ((a3 != 0 && idx >= a2->targetIdx) || (a3 == 0 && a0 != 2 && idx >= a2->targetIdx)) {
+                D_00138018 = valLen;
+                func_000AF820(valLen, (s32)valBuf, (s32)D_00137FD4);
+                D_00137FD4[D_00138018] = 0;
+                a2->targetIdx = idx;
+                break;
+            }
+            idx++;
+        } else {
+            if (keyPtr == 0) {
+                break;
+            }
+            if (keyPtr[0] > a1[0]) {
+                break;
+            }
+        }
+adv:
+        off += recLen;
+    }
+    if (a0 == 2 && a3 == 0) {
+        func_000AF820(4, (s32)posMask, (s32)(u8 *)&D_00137FA8);
+    }
+    return ret;
+#undef a2
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000DD3F8);
+#endif
 
 #if FW_VERSION == 100
 s32 func_000DE0D0(u8 *a0, u8 *a1, s32 a2, s32 *a3) {

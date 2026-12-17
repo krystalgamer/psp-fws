@@ -9776,7 +9776,7 @@ s32 func_000F7938(s32, s16, s32, s32, s32);
 s32 func_000F7CC4(s16 arg0);
 s32 func_000F7D20(void);
 s16 func_000F7E40(s16 arg0, s32 arg1);
-s16 func_000F7EAC(s16, s32, M2C_UNK *, M2C_UNK);
+s32 func_000F7EAC(s16, u8 *, void *, s16);
 s32 func_000F9020(u8 *arg0, u8 *arg1, s16 arg2, s16 arg3);
 void func_000F9294(void);
 void func_000F94C0(void);
