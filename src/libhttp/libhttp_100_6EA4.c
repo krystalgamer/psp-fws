@@ -482,7 +482,131 @@ out_free:
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/libhttp_100_6EA4", func_000083B0);
+static const char k_md5[] = "md5";
+static const char k_auth[] = "auth";
+static const char k_auth_int[] = "auth-int";
+static const char k_md5_sess[] = "md5-sess";
+
+int func_000083B0(void *digest_p, SceHttpAuth100 *auth) {
+    SceHttpDigest100 *digest = (SceHttpDigest100 *)digest_p;
+    int ret = 0;
+    char *algBuf = NULL;
+    char *qopBuf = NULL;
+    int isMd5Sess = 0;
+    int hasAuthInt = 0;
+    int hasAuth = 0;
+    SceSize pos = 0;
+    SceSize size;
+    char *buf;
+
+    if (auth->algorithm != NULL) {
+        algBuf = _sceHttpMallocInternal(auth->algorithmLen + 1);
+        if (algBuf == NULL) {
+            ret = 0x80431022;
+            goto end;
+        }
+        memcpy(algBuf, auth->algorithm, auth->algorithmLen);
+        algBuf[auth->algorithmLen] = '\0';
+        if (func_0000BF6C(algBuf, k_md5_sess, strlen(k_md5_sess)) == 0) {
+            isMd5Sess = 1;
+        } else if (func_0000BF6C(algBuf, k_md5, strlen(k_md5)) == 0) {
+            isMd5Sess = 0;
+        }
+    } else {
+        isMd5Sess = 0;
+    }
+
+    if (auth->qop != NULL) {
+        qopBuf = _sceHttpMallocInternal(auth->qopLen + 1);
+        if (qopBuf == NULL) {
+            ret = 0x80431022;
+            goto end;
+        }
+        memcpy(qopBuf, auth->qop, auth->qopLen);
+        qopBuf[auth->qopLen] = '\0';
+        while (pos < auth->qopLen) {
+            if (func_0000BF6C(&qopBuf[pos], k_auth_int, strlen(k_auth_int)) == 0) {
+                hasAuthInt = 1;
+            } else if (func_0000BF6C(&qopBuf[pos], k_auth, strlen(k_auth)) == 0) {
+                hasAuth = 1;
+            }
+            while (pos < auth->qopLen && qopBuf[pos] != ',') {
+                pos++;
+            }
+        }
+    }
+
+    size = (isMd5Sess == 1) ? 9 : 4;
+    if (hasAuthInt == 1) {
+        size += 5;
+    } else if (hasAuth == 1) {
+        size += 9;
+    }
+    size = size + auth->algorithmLen + auth->domainLen + auth->nonceLen + auth->opaqueLen + auth->qopLen + auth->realmLen + 6;
+
+    buf = _sceHttpMallocInternal(size);
+    if (buf == NULL) {
+        ret = 0x80431022;
+        goto end;
+    }
+    memset(buf, 0, size);
+
+    if (isMd5Sess == 1) {
+        digest->alg = buf;
+        memcpy(buf, k_md5_sess, 9);
+        pos = 9;
+    } else {
+        digest->alg = buf;
+        pos = 4;
+        memcpy(buf, k_md5, 4);
+    }
+
+    if (hasAuthInt == 1) {
+        digest->qop = buf + pos;
+        memcpy(buf + pos, k_auth_int, 9);
+        pos += 9;
+    } else if (hasAuth == 1) {
+        digest->qop = buf + pos;
+        memcpy(buf + pos, k_auth, 5);
+        pos += 5;
+    } else {
+        digest->qop = NULL;
+    }
+
+    digest->alg = buf + pos;
+    memcpy(buf + pos, auth->algorithm, auth->algorithmLen);
+    pos += auth->algorithmLen + 1;
+
+    digest->unk18 = buf + pos;
+    memcpy(buf + pos, auth->domain, auth->domainLen);
+    pos += auth->domainLen + 1;
+
+    digest->nonce = buf + pos;
+    memcpy(buf + pos, auth->nonce, auth->nonceLen);
+    pos += auth->nonceLen + 1;
+
+    digest->opaque = buf + pos;
+    memcpy(buf + pos, auth->opaque, auth->opaqueLen);
+    pos += auth->opaqueLen + 1;
+
+    digest->qop = buf + pos;
+    memcpy(buf + pos, auth->qop, auth->qopLen);
+    pos += auth->qopLen + 1;
+
+    digest->realm = buf + pos;
+    memcpy(buf + pos, auth->realm, auth->realmLen);
+
+    digest->buf = buf;
+
+end:
+    if (algBuf != NULL) {
+        _sceHttpFreeInternal(algBuf);
+    }
+    if (qopBuf != NULL) {
+        _sceHttpFreeInternal(qopBuf);
+    }
+    return ret;
+}
 
 void func_000088E8(const char *alg, const char *user, const char *realm, const char *pass, const char *nonce, const char *cnonce, char *out) {
     u8 ctx[0x60];
@@ -495,7 +619,7 @@ void func_000088E8(const char *alg, const char *user, const char *realm, const c
     sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
     sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)pass, func_0000BE38(pass));
     sceKernelUtilsMd5BlockResult(ctx, digest);
-    if (func_0000BC98(alg, D_0001746C) == 0) {
+    if (func_0000BC98(alg, k_md5_sess) == 0) {
         sceKernelUtilsMd5BlockInit(ctx);
         sceKernelUtilsMd5BlockUpdate(ctx, digest, 16);
         sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
@@ -517,7 +641,7 @@ void func_00008A80(const char *ha1, const char *nonce, const char *nc, const cha
     sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)method, func_0000BE38(method));
     sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
     sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)uri, func_0000BE38(uri));
-    if (func_0000BC98(qop, D_0000DA48) == 0) {
+    if (func_0000BC98(qop, k_auth_int) == 0) {
         sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
         sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)hentity, 0x20);
     }
@@ -565,14 +689,6 @@ int func_00008D10(u8 *data, u32 size, char *out) {
     func_00008EBC(digest, out);
     return 0;
 }
-
-INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_0000DA3C);
-
-INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_0000DA40);
-
-INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_0000DA48);
-
-INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_0001746C);
 
 int func_00008DA4(char *buf, SceSize cap, SceSize *needed, const char *name, const char *value, int write) {
     SceSize need = 0;
