@@ -483,7 +483,92 @@ extern "C" s32 func_0002EA88(void *arg0) {
     return var_s1;
 }
 
+#if FW_VERSION == 100
+extern "C" {
+s32 sceAudiocodecCheckNeedMem(void *, s32);
+s32 func_0002F08C(void);
+extern void *D_00061B24;
+extern const s8 D_0005E134[4];
+}
+struct Codec2EB08 {
+    u8 pad0[0x10];
+    u32 unk10;
+    s32 unk14;
+    u8 pad18[0x10];
+    u8 unk28[4];
+    u8 unk2C[4];
+    s32 unk30;
+    u8 pad34[0x38];
+    s32 unk6C;
+    s32 unk70;
+    s32 unk74;
+    u8 pad78[8];
+};
+struct Tag4 {
+    s8 b[4];
+};
+extern "C" s32 func_0002EB08(void) {
+    s32 ret = 0x9609;
+    if (D_00062E80 == 0) {
+        Codec2EB08 *c = (Codec2EB08 *) &D_00062D80;
+        c->unk6C = 0;
+        c->unk70 = 0;
+        c->unk74 = 0;
+        c++;
+        c->unk6C = 0;
+        c->unk70 = 0;
+        c->unk74 = 0;
+        c = (Codec2EB08 *) &D_00062D80;
+        if (sceAudiocodecCheckNeedMem(c, 0x1001) >= 0 && c->unk10 <= 0x4040U) {
+            ret = func_0002EA10((s32 *) c, 0x1001, 0x4040);
+            if (ret == 0) {
+                Codec2EB08 *p = (Codec2EB08 *) D_00061B24;
+                Tag4 tag = *(const Tag4 *) D_0005E134;
+                sce_paf_private_memcpy(p->unk28, &tag, 4);
+                sce_paf_private_memset(p->unk2C, 0, 4);
+                p->unk14 = 1;
+                p->unk30 = 0;
+                u32 need;
+                c++;
+                if (sceAudiocodecCheckNeedMem(p, 0x1000) >= 0) {
+                    need = p->unk10;
+                    ret = 0x9609;
+                    if (need <= 0x8040U) {
+                        goto do_second;
+                    }
+free0:
+                    func_0002EA88(&D_00062D80);
+                    if (ret != 0) {
+                        return ret;
+                    }
+ok:
+                    D_00062E80 = 1;
+                    return ret;
+do_second:
+                    ret = func_0002EA10((s32 *) c, 0x1000, 0x8040);
+                    if (ret != 0) {
+                        goto free0;
+                    }
+                    ret = func_0002F08C();
+                    if (ret == 0) {
+                        goto ok;
+                    }
+                    func_0002EA88(c);
+                } else {
+                    ret = 0x9609;
+                }
+                if (ret != 0) {
+                    goto free0;
+                }
+                goto ok;
+            }
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002EB08);
+#endif
 
 extern "C" s32 func_0002F19C(void);
 extern "C" char D_00062E00[];
