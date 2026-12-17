@@ -1110,7 +1110,32 @@ void func_00001DE8(SceNetApctlCtx *ctx) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00001E20);
+s32 func_00001E20(SceNetApctlCtx *ctx, SceNetInAddrPacked *ip, SceNetInAddrPacked *bcast, SceNetInAddrPacked *mask, SceNetInAddrPacked *route, SceNetInAddrPacked *dns1, SceNetInAddrPacked *dns2) {
+    s32 ret;
+
+    ret = sceNetInetInetPton(2, ctx->conf.addr.s.ip, ip);
+    if (ret <= 0) {
+        ret = 0x80410A03;
+        goto end;
+    }
+    ret = sceNetInetInetPton(2, ctx->conf.addr.s.netmask, mask);
+    if (ret <= 0) {
+        ret = 0x80410A03;
+        goto end;
+    }
+    bcast->s_addr = (ip->s_addr & mask->s_addr) | ~mask->s_addr;
+    sceNetInetInetPton(2, ctx->conf.addr.s.route, route);
+    dns1->s_addr = 0;
+    dns2->s_addr = 0;
+    if (ctx->conf.manualDns == 1) {
+        ret = sceNetInetInetAton(ctx->conf.primaryDns, dns1);
+        if (dns1->s_addr != 0) {
+            ret = sceNetInetInetAton(ctx->conf.secondaryDns, dns2);
+        }
+    }
+end:
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 282
