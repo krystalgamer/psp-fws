@@ -1046,7 +1046,88 @@ void ip_savecontrol(struct inpcb *inp, struct mbuf **mp, struct ip *ip, struct m
 
 INCLUDE_RODATA("nonmatchings/pspnet_inet_in_cksum2", D_0002B764);
 
+#if FW_VERSION == 100
+s32 func_000161F0(s32 *name, u32 namelen, void *oldp, u32 *oldlenp, void *newp, u32 newlen) {
+    s32 error;
+    s32 old;
+
+    if (namelen != 1)
+        return 20;
+
+    switch (name[0]) {
+    case 1:
+        return sysctl_int(oldp, oldlenp, newp, newlen, &D_0002EBC0);
+    case 2:
+        return sysctl_int(oldp, oldlenp, newp, newlen, &D_0002E7AC);
+    case 3:
+        return sysctl_int(oldp, oldlenp, newp, newlen, &D_0002E7B0);
+    case 5:
+        return sysctl_int(oldp, oldlenp, newp, newlen, &D_0002E7B4);
+    case 6:
+        return sysctl_int(oldp, oldlenp, newp, newlen, &D_0002EBC4);
+    case 7:
+        return sysctl_int(oldp, oldlenp, newp, newlen, &D_0002E7B8);
+    case 8:
+        return sysctl_int(oldp, oldlenp, newp, newlen, &D_0002C01C);
+    case 9:
+        error = sysctl_int(oldp, oldlenp, newp, newlen, &ip_mtudisc);
+        if (ip_mtudisc != 0 && ip_mtudisc_timeout_q == NULL) {
+            ip_mtudisc_timeout_q = func_0000D188(ip_mtudisc_timeout);
+        } else if (ip_mtudisc == 0 && ip_mtudisc_timeout_q != NULL) {
+            rt_timer_queue_destroy(ip_mtudisc_timeout_q, 1);
+            ip_mtudisc_timeout_q = NULL;
+        }
+        return error;
+    case 10:
+        old = D_0002E5EC;
+        error = sysctl_int(oldp, oldlenp, newp, newlen, &D_0002E5EC);
+        if (D_0002E5EC >= D_0002E5F0 || D_0002E5EC < 0 || D_0002E5EC > 65535 || D_0002E5EC < 1024) {
+            D_0002E5EC = old;
+            return 22;
+        }
+        return error;
+    case 11:
+        old = D_0002E5F0;
+        error = sysctl_int(oldp, oldlenp, newp, newlen, &D_0002E5F0);
+        if (D_0002E5EC >= D_0002E5F0 || D_0002E5F0 < 0 || D_0002E5F0 > 65535 || D_0002E5F0 < 1024) {
+            D_0002E5F0 = old;
+            return 22;
+        }
+        return error;
+    case 12:
+        error = sysctl_int(oldp, oldlenp, newp, newlen, &ip_mtudisc_timeout);
+        if (ip_mtudisc_timeout_q != NULL)
+            func_0000D25C((s32 *)ip_mtudisc_timeout_q, ip_mtudisc_timeout);
+        return error;
+    case 14:
+        return sysctl_int(oldp, oldlenp, newp, newlen, &D_0002C020);
+    case 16:
+        old = D_0002E5F4;
+        error = sysctl_int(oldp, oldlenp, newp, newlen, &D_0002E5F4);
+        if (D_0002E5F4 >= D_0002E5F8 || D_0002E5F4 > 1023 || D_0002E5F4 < 600) {
+            D_0002E5F4 = old;
+            return 22;
+        }
+        return error;
+    case 17:
+        old = D_0002E5F8;
+        error = sysctl_int(oldp, oldlenp, newp, newlen, &D_0002E5F8);
+        if (D_0002E5F4 >= D_0002E5F8 || D_0002E5F8 > 1023 || D_0002E5F8 < 600) {
+            D_0002E5F8 = old;
+            return 22;
+        }
+        return error;
+    case 18:
+        return sysctl_int(oldp, oldlenp, newp, newlen, &D_0002C208);
+    case 19:
+        return sysctl_rdstruct(oldp, oldlenp, newp, &D_0002D960, sizeof(D_0002D960));
+    default:
+        return 0x5F;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000161F0);
+#endif
 
 void ipintr(void) {
     struct mbuf *m;

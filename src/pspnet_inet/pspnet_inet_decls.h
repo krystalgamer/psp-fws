@@ -2575,7 +2575,13 @@ extern s32 D_0002E5F0;
 extern s32 D_0002E5F4; /* lowportmin */
 extern s32 D_0002E5F8; /* lowportmax */
 extern s32 D_0002E7A4;
+extern s32 D_0002E7AC;
 extern s32 D_0002E7B0; /* ip_defttl */
+extern s32 D_0002E7B4;
+extern s32 D_0002E7B8;
+extern s32 D_0002EBC0;
+extern s32 D_0002EBC4;
+extern s32 ip_mtudisc_timeout;
 extern struct sockaddr_in D_0002E834 __attribute__((aligned(4)));
 extern struct sockaddr_in D_0002E844 __attribute__((aligned(4)));
 extern struct sockaddr_in D_0002E854 __attribute__((aligned(4)));
