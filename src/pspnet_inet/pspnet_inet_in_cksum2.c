@@ -2643,7 +2643,205 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00018640);
 #endif
 
 #if FW_VERSION < 151
+#if FW_VERSION == 100
+void func_000192B8(struct mbuf *m, ...) {
+    struct icmp *icp;
+    struct ip *ip;
+    s32 icmplen;
+    s32 i;
+    struct in_ifaddr *ia;
+    void (*ctlfunc)(s32, struct sockaddr *, void *);
+    s32 code;
+    s32 hlen;
+    s32 proto;
+    va_list ap;
+
+    va_start(ap, m);
+    hlen = va_arg(ap, s32);
+    proto = va_arg(ap, s32);
+    va_end(ap);
+
+    ip = mtod(m, struct ip *);
+    icmplen = ip->ip_len - hlen;
+    if (icmplen < ICMP_MINLEN) {
+        D_0002DA50.icps_tooshort++;
+        goto freeit;
+    }
+    i = hlen + min(icmplen, 36);
+    if (m->m_len < i && (m = sceNetMPullup(m, i)) == 0) {
+        D_0002DA50.icps_tooshort++;
+        return;
+    }
+    ip = mtod(m, struct ip *);
+    m->m_len -= hlen;
+    m->m_data += hlen;
+    icp = mtod(m, struct icmp *);
+    if (in_cksum(m, icmplen)) {
+        D_0002DA50.icps_checksum++;
+        goto freeit;
+    }
+    m->m_len += hlen;
+    m->m_data -= hlen;
+
+    if (icp->icmp_type > ICMP_MAXTYPE) {
+        goto raw;
+    }
+    D_0002DA50.icps_inhist[icp->icmp_type]++;
+    code = icp->icmp_code;
+    switch (icp->icmp_type) {
+    case ICMP_UNREACH:
+        switch (code) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 5:
+            code += 8;
+            break;
+        case 4:
+            code = 5;
+            break;
+        case 6:
+        case 9:
+        case 11:
+            code = 8;
+            break;
+        case 7:
+        case 8:
+        case 10:
+        case 12:
+            code = 9;
+            break;
+        default:
+            goto badcode;
+        }
+        goto deliver;
+
+    case 11: /* ICMP_TIMXCEED */
+        if (code > 1) {
+            goto badcode;
+        }
+        code += 18;
+        goto deliver;
+
+    case ICMP_PARAMPROB:
+        if (code > 1) {
+            goto badcode;
+        }
+        code = 20;
+        goto deliver;
+
+    case 4: /* ICMP_SOURCEQUENCH */
+        if (code == 0) {
+            code = 4;
+            goto deliver;
+        }
+        goto badcode;
+    deliver:
+        if (icmplen < (u32)36 || icmplen < (s32)(8 + ((icp->icmp_ip.ip_hl_v & 0xf) << 2) + 8) ||
+            (icp->icmp_ip.ip_hl_v & 0xf) < (sizeof(struct ip) >> 2)) {
+            D_0002DA50.icps_badlen++;
+            goto freeit;
+        }
+        if (IN_MULTICAST(icp->icmp_ip.ip_dst.s_addr)) {
+            goto badcode;
+        }
+        icp->icmp_ip.ip_len = ntohs(icp->icmp_ip.ip_len);
+        D_0002E834.sin_addr = icp->icmp_ip.ip_dst;
+        ctlfunc = inetsw[ip_protox[icp->icmp_ip.ip_p]].pr_ctlinput;
+        if (ctlfunc) {
+            (*ctlfunc)(code, (struct sockaddr *)&D_0002E834, (void *)&icp->icmp_ip);
+        }
+        break;
+
+    badcode:
+        D_0002DA50.icps_badcode++;
+        break;
+
+    case 8: /* ICMP_ECHO */
+        icp->icmp_type = 0;
+        goto reflect;
+
+    case 13: /* ICMP_TSTAMP */
+        if (icmplen < (u32)20) {
+            D_0002DA50.icps_badlen++;
+            break;
+        }
+        icp->icmp_type = 14;
+        icp->icmp_rtime = iptime();
+        icp->icmp_ttime = icp->icmp_rtime;
+        goto reflect;
+
+    case 17: /* ICMP_MASKREQ */
+        if (D_0002C5B4 == 0) {
+            break;
+        }
+        if (icmplen < 12) {
+            D_0002DA50.icps_badlen++;
+            break;
+        }
+        if (ip->ip_dst.s_addr == INADDR_BROADCAST || ip->ip_dst.s_addr == __builtin_allegrex_wsbw(0)) {
+            D_0002E844.sin_addr = ip->ip_src;
+        } else {
+            D_0002E844.sin_addr = ip->ip_dst;
+        }
+        ia = ifatoia(ifaof_ifpforaddr((struct sockaddr *)&D_0002E844, m->m_pkthdr.rcvif));
+        if (ia == 0) {
+            break;
+        }
+        icp->icmp_type = 18;
+        icp->icmp_mask = ia->ia_sockmask.sin_addr.s_addr;
+        if (ip->ip_src.s_addr == __builtin_allegrex_wsbw(0)) {
+            if (ia->ia_ifp->if_flags & IFF_BROADCAST) {
+                ip->ip_src = ia->ia_broadaddr.sin_addr;
+            } else if (ia->ia_ifp->if_flags & IFF_POINTOPOINT) {
+                ip->ip_src = ia->ia_dstaddr.sin_addr;
+            }
+        }
+    reflect:
+        D_0002DA50.icps_reflect++;
+        D_0002DA50.icps_outhist[icp->icmp_type]++;
+        icmp_reflect(m);
+        return;
+
+    case ICMP_REDIRECT:
+        if (code > 3) {
+            goto badcode;
+        }
+        if (icmplen < (u32)36 || icmplen < (s32)(8 + ((icp->icmp_ip.ip_hl_v & 0xf) << 2) + 8) ||
+            (icp->icmp_ip.ip_hl_v & 0xf) < (sizeof(struct ip) >> 2)) {
+            D_0002DA50.icps_badlen++;
+            break;
+        }
+        D_0002E854.sin_addr = ip->ip_src;
+        D_0002E844.sin_addr = icp->icmp_gwaddr;
+        D_0002E834.sin_addr = icp->icmp_ip.ip_dst;
+        rtredirect((struct sockaddr *)&D_0002E834, (struct sockaddr *)&D_0002E844,
+                   (struct sockaddr *)0, 6, (struct sockaddr *)&D_0002E854, (struct rtentry **)0);
+        pfctlinput(15, (struct sockaddr *)&D_0002E834);
+        break;
+
+    case 0:
+    case 9:
+    case 10:
+    case 14:
+    case 15:
+    case 16:
+    case 18:
+    default:
+        break;
+    }
+
+raw:
+    rip_input(m, hlen, proto);
+    return;
+
+freeit:
+    sceNetMFreem(m);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000192B8);
+#endif
 #endif
 
 #if FW_VERSION < 271
