@@ -695,8 +695,8 @@ s32 func_000F4F08(void) {
     return D_001A4828;
 }
 
-s32 paf::PhXmItem::WidgetType() {
-    return D_001A4828;
+const char *paf::PhXmItem::WidgetType() {
+    return (const char *) D_001A4828;
 }
 
 #if FW_VERSION != 100

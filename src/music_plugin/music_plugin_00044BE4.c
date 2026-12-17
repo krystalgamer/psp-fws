@@ -557,7 +557,53 @@ Class_0005FCC0::~Class_0005FCC0() {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00046618);
 
+#if FW_VERSION == 100
+struct Self4681C {
+    u8 pad0[0x14];
+    s32 lock;
+    u8 pad18[0x54];
+    Class_0005FD60 *unk6C;
+};
+
+extern "C" s32 func_0004681C(void *self_, const char *path) {
+    Self4681C *self = (Self4681C *) self_;
+    if (path == 0) {
+        return 0xF1;
+    }
+    func_0002DC5C((s32) &self->lock);
+    if (self->unk6C != 0) {
+        func_000475BC((s32) self->unk6C);
+        delete self->unk6C;
+        self->unk6C = 0;
+    }
+    MuStr45A2C s(path);
+    Class_0005FD60 *p = new Class_0005FD60(*(const VStr *) &s);
+    self->unk6C = p;
+    if (p == 0) {
+        func_0002DC98((s32) &self->lock);
+        return 4;
+    }
+    s32 a = 0;
+    s32 b = -1;
+    if (func_000475A0((s32) p) < 0) {
+        func_0002DC98((s32) &self->lock);
+        return 0x11;
+    }
+    if (func_000477E0((s32) self->unk6C, &a, &b) == 0) {
+        func_000475BC((s32) self->unk6C);
+        func_0002DC98((s32) &self->lock);
+        return b;
+    }
+    if (((s32 (*)(s32)) func_000475BC)((s32) self->unk6C) < 0) {
+        func_0002DC98((s32) &self->lock);
+        return 0x12;
+    }
+    func_0002DC98((s32) &self->lock);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_0004681C);
+#endif
 
 void func_0004699C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x48) = arg1;

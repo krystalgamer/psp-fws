@@ -268,12 +268,12 @@ extern "C" s32 func_000265BC(void) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_000265D8);
 
-void func_00026698(void) {
-    vshMSAudioEndTrack();
+s32 func_00026698(void) {
+    return vshMSAudioEndTrack();
 }
 
-void func_000266B4(s32 arg0) {
-    func_00026698();
+s32 func_000266B4(s32 arg0) {
+    return func_00026698();
 }
 
 void func_000266D0(void) {

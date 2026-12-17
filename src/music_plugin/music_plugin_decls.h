@@ -59,11 +59,6 @@ public:
     void AnimIconStop(int);
     void PlayerEnd(float);
 };
-class PhXmItem : public PhWidget {
-public:
-    static const char *WidgetType();
-    void AnimIconPlay(float);
-};
 }
 #endif
 
@@ -1194,7 +1189,6 @@ public:
     s32 unk8060;
     s32 unk8064;
     s32 unk8068;
-    s32 unk806C;
 };
 #endif
 #endif
@@ -5684,8 +5678,8 @@ s32 func_0002647C(s32, s32);
 void func_000265A0(s32 arg0, s32 arg1);
 s32 func_000265BC(void);
 s32 func_00026618(s32, s32, s32, s32, s32);
-void func_00026698(void);
-void func_000266B4(s32 arg0);
+s32 func_00026698(void);
+s32 func_000266B4(s32 arg0);
 void func_000266D0(void);
 s32 func_00026870(s32, s32);
 s32 func_00026A6C(s32, s32);
@@ -6266,7 +6260,11 @@ void func_0004627C(void);
 s32 func_000464F8(s32);
 s32 func_00046584(s32);
 s32 func_000466B4(void);
+#if FW_VERSION == 100
+s32 func_0004681C(void *, const char *);
+#else
 s32 func_0004681C(void);
+#endif
 void func_0004699C(void *arg0, s32 arg1);
 s32 func_000469A4(void *arg0);
 s32 func_00046AA4(void *arg0);
@@ -6378,7 +6376,7 @@ u8 func_0004AD84(void *arg0);
 void func_0004AD8C(s32 arg0);
 s32 func_0004AFCC(s32);
 const char *func_0004AF78(s32 arg0);
-void func_0004B03C(s32 arg0);
+s32 func_0004B03C(s32 arg0);
 void func_0004B058(s32 arg0);
 s32 func_0004B074(u32 arg0);
 u32 func_0004B080(s8 arg0);

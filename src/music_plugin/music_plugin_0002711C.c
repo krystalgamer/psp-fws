@@ -142,5 +142,51 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0002711C", D_0005DA64);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0002711C", D_0005DA70);
 
+#if FW_VERSION == 100
+extern "C" {
+void func_00021E7C(s32, u8);
+void func_00024D58(const char *, s32, const char *, const char *);
+extern s32 D_00061828;
+extern const char D_0005D9C8[];
+extern const char D_0005DA70[];
+extern const char D_0005DA64[];
+}
+struct PlayState282CC {
+    MusicStreamState *cur;
+    u8 flag;
+};
+extern "C" PlayState282CC D_000617C8;
+extern "C" s32 func_000282CC(s32 arg0) {
+    func_0002E638();
+    func_0002E724();
+    if (func_000208E8(D_00061828, -1) != 0) {
+        func_00024D58(D_0005D9C8, 0x36D, "acf_play_stop", D_0005DA70);
+    }
+    MusicStreamState *p = D_000617C8.cur;
+    if (p != 0) {
+        if (M2C_FIELD(p, u16 *, 0x15C) & 4) {
+            func_000266B4(M2C_FIELD(p, s32 *, 0x138));
+            M2C_FIELD(p, u16 *, 0x15C) &= ~4;
+        }
+        func_0002A6A8((s32) p, (M2C_UNK *) D_0005D9C8, 0x378);
+    }
+    if (D_000617C8.flag != 0xFF) {
+        func_00021E7C(0, D_000617C8.flag);
+    }
+    D_000617C8.flag = 0xFF;
+    D_000617C8.cur = 0;
+    if (func_0002088C(D_00061828) != 0) {
+        func_00024D58(D_0005D9C8, 0x385, "acf_play_stop", D_0005DA64);
+    }
+    MusicStreamState *st = &D_00062BF4;
+    M2C_FIELD(st, u8 *, 0x15E) &= ~1;
+    func_0002ED6C();
+    func_000288E4(0, st);
+    func_0002E724();
+    func_00026A6C(arg0, 0);
+    return 2;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0002711C", func_000282CC);
+#endif
 #endif

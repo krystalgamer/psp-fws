@@ -380,6 +380,34 @@ public:
     int SetFocus(PhEvent *, bool);
 };
 
+class PhXmItem : public PhWidget {
+public:
+    PhXmItem(PhWidget *parent, PhAppear *appear);
+    virtual ~PhXmItem();
+#if FW_VERSION == 100
+    s32 unk330;
+    s32 unk334;
+    s32 unk338;
+    s32 unk33C;
+#else
+    u8 unk4[0x340 - sizeof(PhWidget)];
+#endif
+    static const char *WidgetType();
+    void FocusIn(float, float);
+    int BlinkStart(float);
+    int BlinkEnd(float);
+    int LabelScrollLoop(vec4 const&, float);
+    int LabelScrollSet(vec4 const&, float, float);
+    int SetTextAlpha(float, float, float);
+    void SetLabelAlpha(float, float, float);
+    int IconSize(vec4 const&, float, float);
+    void PlayerStart(float, float);
+    void PlayerEnd(float, float);
+    int AnimIconMove(vec4 const&, float, float);
+    void PlayerStart(float, float, vec4 const&);
+    void AnimIconPlay(float);
+};
+
 class PhText : public PhWidget {
 public:
     PhText(PhWidget *parent, PhAppear *appear);
