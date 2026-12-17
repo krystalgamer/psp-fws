@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/100/.splat_cache.impose
   symbol_addrs_path:
     - config/100/symbol_addrs.impose.txt
+    - config/100/func_starts.impose.txt
     - tmp/build/100/prx_syms.impose.txt
   reloc_addrs_path: [tmp/build/100/reloc_addrs.impose.txt]
   asset_path: tmp/assets/100/impose
@@ -53,6 +54,7 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, impose]
+      - [0x1C34, c, impose_100_1BB4]
       - { start: 0x47D0, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x4980, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
       - { start: 0x4984, type: rodata, name: lib_ent, linker_section: .lib.ent }
@@ -64,6 +66,7 @@ segments:
       - { start: 0x4AE8, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x4C88, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x4D60, .rodata, impose]
+      - [0x4F04, .rodata, impose_100_1BB4]
       - { start: 0x4F18, type: prxpad, order: .rodata }
   - name: impose_seg1
     type: code

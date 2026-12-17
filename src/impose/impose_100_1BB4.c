@@ -1,0 +1,192 @@
+/* compiler[270,271]: 1.9.2 */
+/* cflags[270,271]: -O2 -frename-registers -mext */
+/* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
+/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
+/* cflags[100]: -O2 -frename-registers -fno-cse-follow-jumps */
+/* cflags: -O2 -frename-registers */
+#include "common.h"
+#include "k1.h"
+#include "impose_decls.h"
+
+#if FW_VERSION == 100
+void func_00002B0C(void) {
+    if (G_IMPOSE->unkA8 % 20 < 12) {
+        impBlit(226, 123, 28, 25, D_00005D80);
+    } else {
+        impFill(226, 123, 28, 25);
+    }
+}
+
+void func_00001D04(s32 arg0) {
+    s32 temp_v1;
+    s32 var_a0;
+
+    if ((arg0 & 0xC10000) && (temp_v1 = G_IMPOSE->unk58, (temp_v1 != 0)) && !(arg0 & 0x20000)) {
+        if ((arg0 & 0x10000) && !(temp_v1 & 4)) {
+            if (!(G_IMPOSE->unk60 & 0x10000)) {
+                var_a0 = 1;
+                if (!(temp_v1 & 0x10)) {
+                    var_a0 = 0xA012;
+                }
+                sceImposeSetStatus(var_a0);
+            }
+        }
+        if ((arg0 & 0x400000) && !(G_IMPOSE->unk60 & 0x400000)) {
+            G_IMPOSE->unkB8 = 0;
+            G_IMPOSE->unk74 = (s32) (G_IMPOSE->unk74 | 0x400000);
+        }
+        if (arg0 & 0x800000) {
+            if (!(G_IMPOSE->unk60 & 0x800000)) {
+                G_IMPOSE->unkBC = 0;
+                G_IMPOSE->unk74 = (s32) (G_IMPOSE->unk74 | 0x800000);
+            }
+        }
+    }
+}
+
+void func_00001E08(s32 arg0) {
+    if ((arg0 & 0x300000) && (G_IMPOSE->unk58 != 0) && !(arg0 & 0x20000)) {
+        if (arg0 & 0x100000) {
+            G_IMPOSE->unk74 = (s32) (G_IMPOSE->unk74 | 0x100000);
+        }
+        if (arg0 & 0x200000) {
+            G_IMPOSE->unk7C = 0;
+            G_IMPOSE->unk74 = (s32) (G_IMPOSE->unk74 | 0x200000);
+        }
+        G_IMPOSE->unkB4 = 0;
+    }
+}
+
+void func_00001E78(s32 arg0) {
+    if (arg0 & 0x80000) {
+        G_IMPOSE->unk40 = 1;
+    } else {
+        G_IMPOSE->unk40 = 0;
+    }
+    func_00000000(0x20U);
+}
+
+void func_00001EC0(u32 flags, s32 reset)
+{
+    if (flags & 1) {
+        if (reset)
+            scePowerSetIdleCallback(0, 0, 0, 0, 0);
+        if (G_IMPOSE->unk50 != 0)
+            scePowerSetIdleCallback(0, 0, G_IMPOSE->unk50 * 1000000, func_00004A08, 0);
+    }
+    if (flags & 2) {
+        if (reset) {
+            scePowerSetIdleCallback(1, 0, 0, 0, 0);
+            scePowerSetIdleCallback(2, 0, 0, 0, 0);
+        }
+        if (G_IMPOSE->unk54 != 0) {
+            scePowerSetIdleCallback(1, 0x100, 60000000, func_0000367C, 0);
+            scePowerSetIdleCallback(2, 0x100, G_IMPOSE->unk54 * 1000000, func_000036A8, 0);
+        }
+    }
+}
+
+INCLUDE_ASM("nonmatchings/impose_100_1BB4", func_00002008);
+
+INCLUDE_ASM("nonmatchings/impose_100_1BB4", func_000024F8);
+
+void func_00003A90(s32 x, s32 y, s32 width, s32 height, u64 *src)
+{
+    u64 *dst = (u64 *)&G_IMPOSE->vram[G_IMPOSE->stride * y + x];
+    s32 i;
+    s32 j;
+    for (j = 0; j < height; j++) {
+        for (i = 0; i < width / 4; i += 2) {
+            dst[0] = src[0];
+            dst[1] = src[1];
+            dst += 2;
+            src += 2;
+        }
+        dst += (G_IMPOSE->stride - width) / 4;
+    }
+}
+
+void func_00003B40(s32 x, s32 y, s32 width, s32 height)
+{
+    u64 *dst = (u64 *)&G_IMPOSE->vram[G_IMPOSE->stride * y + x];
+    s32 i;
+    s32 j;
+#if FW_VERSION == 100
+    u64 fill = 0xEDC6EDC6EDC6EDC6ULL;
+#else
+    u64 fill = 0x9CE79CE79CE79CE7ULL;
+#endif
+    for (j = 0; j < height; j++) {
+        for (i = 0; i < width / 4; i += 2) {
+            dst[0] = fill;
+            dst[1] = fill;
+            dst += 2;
+        }
+        dst += (G_IMPOSE->stride - width) / 4;
+    }
+}
+
+INCLUDE_ASM("nonmatchings/impose_100_1BB4", func_00003BE8);
+
+INCLUDE_ASM("nonmatchings/impose_100_1BB4", func_000040DC);
+
+INCLUDE_ASM("nonmatchings/impose_100_1BB4", func_000042F0);
+
+void func_00004A08(s32 arg0, s32 arg1) {
+    if (arg1 == 0) {
+
+    } else if (scePowerIsPowerOnline() == 0) {
+        scePowerRequestSuspend();
+    }
+}
+
+void func_0000367C(s32 arg0, s32 arg1) {
+    if (arg1 == 0) {
+
+    } else {
+        func_00000028(1);
+    }
+}
+
+void func_000036A8(s32 arg0, s32 arg1) {
+    if (arg1 != 0) {
+        func_00000028(2);
+        G_IMPOSE->unk70 = (s32) (G_IMPOSE->unk70 | 0x40000000);
+    }
+}
+
+INCLUDE_ASM("nonmatchings/impose_100_1BB4", func_000036E8);
+
+INCLUDE_ASM("nonmatchings/impose_100_1BB4", func_00003C58);
+
+extern u8 D_00004EA0[];
+extern const s32 D_00004D00[4];
+
+void func_000044CC(void) {
+    s32 tbl[4];
+    s32 i;
+
+    __builtin_memcpy(tbl, D_00004D00, sizeof(tbl));
+    if (G_IMPOSE->unk6C & 0x80) {
+        return;
+    }
+    for (i = 0; i < 4; i++) {
+        if (tbl[i] < G_IMPOSE->unk34) {
+            break;
+        }
+    }
+    if (i == 4) {
+        return;
+    }
+    if (G_IMPOSE->unk48 != 0) {
+        if (G_IMPOSE->unkA8 % 60 < 36) {
+            impBlit(450, 5, 28, 17, D_00004EA0 + i * 0x3B8);
+        } else {
+            impFill(450, 5, 28, 17);
+        }
+    } else {
+        impBlit(450, 5, 28, 17, D_00004EA0 + i * 0x3B8);
+        G_IMPOSE->unk6C |= 0x80;
+    }
+}
+#endif

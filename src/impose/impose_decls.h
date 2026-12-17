@@ -135,6 +135,19 @@ static inline void impFill(s32 x, s32 y, s32 width, s32 height)
         dst += (G_IMPOSE->stride - width) / 4;
     }
 }
+
+static inline void impBlit(s32 x, s32 y, s32 width, s32 height, const void *buf)
+{
+    u64 *dst = (u64 *)&G_IMPOSE->vram[G_IMPOSE->stride * y + x];
+    const u64 *src = (const u64 *)buf;
+    s32 i;
+    s32 j;
+    for (j = 0; j < height; j++) {
+        for (i = 0; i < width / 4; i++)
+            *dst++ = *src++;
+        dst += (G_IMPOSE->stride - width) / 4;
+    }
+}
 #endif
 
 extern u8 D_00005D80[];
