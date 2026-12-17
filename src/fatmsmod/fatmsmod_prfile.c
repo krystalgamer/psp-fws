@@ -1640,9 +1640,58 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000125DC);
 
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000AEAC);
+#endif
 
+#if FW_VERSION == 100
+s32 func_0000AFD0(u32 *outSec) {
+    u32 clus;
+    s32 i;
+    PfDrive *drv;
+
+    if (func_000090A8(0, &clus) == -1) {
+        if (D_00019E04 == 0) {
+            D_00019E04 = 0x1C;
+        }
+        return -1;
+    }
+    if (func_00008954(clus, 0xFFFFFFF) == -1) {
+        return -1;
+    }
+    D_00027CC4[D_00019E0C - 'A'] = clus + 1;
+    func_00009DC0();
+    if (func_0000A698(D_00027DD4, 0, 1) == -1) {
+        return -1;
+    }
+    func_0000B418((u8 *)D_00027DD4 + 0x2C, clus);
+    for (i = 0; i < 2; i++) {
+        if (func_0000A744(D_00027DD4, D_0002790C.unk1C * i, 1) == -1) {
+            return -1;
+        }
+    }
+    if (func_0000A698(D_00027DD4, D_0002790C.unk1A, 1) == -1) {
+        return -1;
+    }
+    func_0000B418((u8 *)D_00027DD4 + 0x1EC, clus);
+    for (i = 0; i < 2; i++) {
+        if (func_0000A744(D_00027DD4, D_0002790C.unk1A + D_0002790C.unk1C * i, 1) == -1) {
+            return -1;
+        }
+    }
+    D_00027800->sector = D_0002790C.unk1A;
+    if (func_0000AEAC(clus, outSec, 0) == -1) {
+        return -1;
+    }
+    drv = D_00027CC8[D_00019E0C - 'A'];
+    D_0002790C.rootCluster = clus;
+    ((PfGeometry *)drv->geometry)->rootCluster = clus;
+    func_00009BF0();
+    return 0;
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000AFD0);
+#endif
 
+#if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000B1D8);
 #endif
 

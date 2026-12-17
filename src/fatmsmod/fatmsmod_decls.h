@@ -180,8 +180,8 @@ typedef struct {
     u32 fatSectors; /* 0x10, sectors per FAT */
     u32 rootCluster; /* 0x14, FAT32 root directory cluster */
     u16 unk18; /* 0x18, power of two <= 0x80, else 1 */
-    u8 pad1A[2];
-    u16 unk1C; /* 0x1C */
+    u16 unk1A; /* 0x1A, FSInfo sector */
+    u16 unk1C; /* 0x1C, backup boot sector */
     u8 pad1E[2];
     u16 unk20; /* 0x20 */
     u8 pad22[2];
