@@ -299,7 +299,40 @@ void func_00004048(struct Unk_func_00004048_0 *arg0) {
     func_000040D0(arg0);
 }
 
+#if FW_VERSION == 100
+extern "C" {
+s32 sceVshCommonGui_566AA22F(s32 gui, paf::SurfaceRCPtr<paf::Surface> *tex, s32 n);
+s32 sceVshCommonGui_C4D809CB(s32 gui, paf::MiconRCPtr<Mp_00005B94> *p, s32 n);
+s32 sceVshCommonGui_72C75A14(s32 gui, paf::MiconRCPtr<Mp_00005BC4> *p);
+}
+
+void func_000040D0(void *o) {
+    if (M2C_FIELD(o, s32 *, 0x1C) != 0) {
+        goto L_reset;
+    }
+L_cont:
+    func_00005A64((u8 *) o + 0x20, 0);
+    func_00005ADC((u8 *) o + 0x24, 0);
+    func_00005B38((u8 *) o + 0x28, 0);
+    return;
+L_reset:
+    {
+        paf::SurfaceRCPtr<paf::Surface> t(0);
+        sceVshCommonGui_566AA22F(M2C_FIELD(o, s32 *, 0x1C), &t, 0);
+    }
+    {
+        paf::MiconRCPtr<Mp_00005B94> m(0);
+        sceVshCommonGui_C4D809CB(M2C_FIELD(o, s32 *, 0x1C), &m, 0);
+    }
+    {
+        paf::MiconRCPtr<Mp_00005BC4> m(0);
+        sceVshCommonGui_72C75A14(M2C_FIELD(o, s32 *, 0x1C), &m);
+    }
+    goto L_cont;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_000040D0);
+#endif
 
 s32 func_00003214(void *arg0) {
     s32 var_v1;

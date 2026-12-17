@@ -2543,7 +2543,7 @@ void func_00003F18(M2C_UNK **arg0);
 void func_00003F40(M2C_UNK **arg0);
 void func_00004048(struct Unk_func_00004048_0 *arg0);
 void func_000040AC(struct Unk_func_000040AC_0 *arg0);
-M2C_UNK func_000040D0(void *);
+void func_000040D0(void *);
 void func_000041D4(struct Unk_func_000041D4_0 *arg0, s32 arg1);
 void func_00004598(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_000045E8(s32, s32, s32);
