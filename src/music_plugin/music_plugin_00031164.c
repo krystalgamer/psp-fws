@@ -73,9 +73,77 @@ extern "C" void *func_00031830(u8 *arg0, s32 arg1) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00031164", func_00031894);
+extern "C" void func_00031E7C(s32 *, s32, s32, s32);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00031164", func_000319AC);
+extern "C" void *func_00031894(u8 *arg0, s32 arg1) {
+    s32 codec = *(s32 *) (arg0 + 0x64);
+    if (codec == 0) {
+        return 0;
+    }
+    s32 type;
+    switch (codec) {
+    case 0:
+        return 0;
+    case 0x2026:
+    case 0x2030:
+    case 0x22018:
+        type = 0;
+        break;
+    case 0x1002817:
+    case 0x1002822:
+    case 0x100282E:
+    case 0x100288B:
+    case 0x10028B9:
+    case 0x10028FF:
+        type = 1;
+        break;
+    case 0x4002900:
+        type = 2;
+        break;
+    default:
+        return 0;
+    }
+    void *r = 0;
+    if (arg1 == 1) {
+        r = operator new(0x18);
+        ((void (*)(void *, u64)) func_00031E7C)(r, (u64) (u32) type);
+    }
+    return r;
+}
+
+extern const char kDurFmt[28] = "%02d:%02d:%02d";
+
+static inline __attribute__((always_inline)) void *make_dur_319AC(u32 sec, s32 arg1) {
+    char buf[0x80];
+    switch (arg1) {
+    case 1: {
+        void *p = operator new(0x18);
+        ((void (*)(void *, u64)) func_00031E7C)(p, (u64) sec);
+        return p;
+    }
+    case 2: {
+        u32 h = sec / 3600;
+        u32 rem = sec - h * 3600;
+        u32 m = rem / 60;
+        u32 s = rem - m * 60;
+        sce_paf_private_sprintf(buf, kDurFmt, h, m, s);
+        void *p = operator new(0x1C);
+        new (p) Class_0005E548((s32) buf, 8, 1);
+        return p;
+    }
+    default:
+        return 0;
+    }
+}
+
+extern "C" void *func_000319AC(u8 *arg0, s32 arg1) {
+    u32 ms = *(u32 *) (arg0 + 0x68);
+    void *r = 0;
+    if (ms != 0xFFFFFFFFU) {
+        r = make_dur_319AC(ms / 1000, arg1);
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00031164", func_00031ABC);
 

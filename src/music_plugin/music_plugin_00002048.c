@@ -402,7 +402,35 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C140);
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C15C);
 
 
+#if FW_VERSION == 100
+extern "C" char D_000021EC[];
+struct StrAlloc3600 {
+    ~StrAlloc3600() {}
+};
+struct Str3600 {
+    const char *buf;
+    s32 len;
+    Str3600(const char *s, const StrAlloc3600 &a = StrAlloc3600()) : buf(&PRX_ZERO), len(0) {
+        func_000012F0((s32) this, (s32) s);
+    }
+    ~Str3600() {
+        ((Str_000012C0 *) this)->~Str_000012C0();
+    }
+};
+extern "C" void _ZN3paf8PhXmList12ReleaseLabelEii(paf::PhXmList *, int, int);
+extern "C" void func_00003600(paf::PhXmList *arg0) {
+    s32 a0 = M2C_FIELD(arg0, s32 *, 0x338);
+    s32 v1 = M2C_FIELD(arg0, s32 *, 0x33C);
+    s32 end = v1 + (M2C_FIELD(arg0, s32 *, 0x334) - a0) - 1;
+    for (s32 i = v1 - a0; i <= end; i++) {
+        M2C_FIELD(*(void **) arg0, void (**)(paf::PhXmList *, const Str3600 &, s32), 0xB0)(arg0, Str3600(D_000021EC), (i << 16) | 4);
+        M2C_FIELD(*(void **) arg0, void (**)(paf::PhXmList *, const Str3600 &, s32), 0xB0)(arg0, Str3600(D_000021EC), (i << 16) | 5);
+    }
+    _ZN3paf8PhXmList12ReleaseLabelEii(arg0, 0xFFFF, 0x18);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003600);
+#endif
 
 extern "C" void func_0000370C(paf::PhXmList *arg0) {
     s32 var_s0;
