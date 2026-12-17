@@ -87,7 +87,7 @@ int func_0000C2F0(int c) {
     return ret;
 }
 
-void func_00015A10(s32 arg0) {
-    func_0000C114(arg0, 0, 0xA);
+s32 func_00015A10(const char *s) {
+    return func_0000C114((s32)s, 0, 0xA);
 }
 #endif

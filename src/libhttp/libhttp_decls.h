@@ -948,7 +948,7 @@ void func_000154EC(void);
 void func_00015508(void);
 void func_00015524(void);
 void func_00015540(void);
-void func_00015A10(s32 arg0);
+s32 func_00015A10(const char *s);
 void func_00015A40(void);
 int lh_toupper(int c) __asm__("func_0000BAD4");
 s32 module_start(void);
