@@ -122,7 +122,107 @@ INCLUDE_RODATA("nonmatchings/usb_100_751C", D_0000A5D4);
 
 INCLUDE_ASM("nonmatchings/usb_100_751C", sceUsbStop);
 
-INCLUDE_ASM("nonmatchings/usb_100_751C", sceUsbGetDrvList);
+typedef struct SceUsbDrvList {
+    u32 size;
+    char name[32];
+    u32 state;
+    u32 unk28;
+    u32 unk2C;
+} SceUsbDrvList;
+
+extern char D_0000A6B0[];
+
+s32 sceUsbGetDrvList(u32 flag, void *list_void, s32 cnt) {
+    SceUsbDrvList *list = (SceUsbDrvList *)list_void;
+    u32 timeout = 1000000;
+    u32 oldK1;
+    s32 i;
+    s32 ret;
+    s32 n;
+    SceUsbdDriver *drv;
+    SceUsbDrvList *p;
+    u32 sz;
+
+    if (cnt != 0 && list == NULL) {
+        Kprintf(D_0000A5D4);
+        return 0x80000103;
+    }
+    if (!(flag & 3)) {
+        Kprintf("usbbd ERROR : invalid flag\n");
+        return 0x80000105;
+    }
+    oldK1 = shiftK1Noreorder();
+    if (sceKernelIsIntrContext()) {
+        Kprintf(D_0000A46C);
+        setK1(oldK1);
+        return 0x80000030;
+    }
+    sz = cnt * sizeof(SceUsbDrvList);
+    if (k1IsUserMode() && (s32)(((u32)list | sz) | ((u32)list + sz)) < 0) {
+        Kprintf(D_0000A690);
+        setK1(oldK1);
+        return 0x80000103;
+    }
+    for (i = 0, p = list; i < cnt; i++, p++) {
+        if (p->size != sizeof(SceUsbDrvList)) {
+            Kprintf(D_0000A6B0, i, sizeof(SceUsbDrvList), p->size);
+            setK1(oldK1);
+            return 0x800001FE;
+        }
+    }
+    ret = sceKernelWaitSema(g_usbbd.sema, 1, &timeout);
+    if (ret < 0) {
+        Kprintf(D_0000A5A4, ret);
+        setK1(oldK1);
+        return ret;
+    }
+    n = 0;
+    p = list;
+    if (flag & 1) {
+        for (drv = g_usbbd.drivers; drv != NULL; drv = drv->link, n++) {
+            if (n >= cnt) {
+                continue;
+            }
+            {
+                u32 len = strlen(drv->name);
+                if (len >= 0x20) {
+                    len = 0x1F;
+                }
+                strncpy(p->name, drv->name, len);
+                p->name[len] = '\0';
+                p->state = 1;
+                p++;
+            }
+        }
+    }
+    if (flag & 2) {
+        for (drv = g_usbbdRegistered; drv != NULL; drv = drv->link, n++) {
+            if (n >= cnt) {
+                continue;
+            }
+            {
+                u32 len = strlen(drv->name);
+                if (len >= 0x20) {
+                    len = 0x1F;
+                }
+                strncpy(p->name, drv->name, len);
+                p->name[len] = '\0';
+                p->state = 2;
+                p++;
+            }
+        }
+    }
+    if (n < cnt) {
+        for (i = n; i < cnt; i++) {
+            p->name[0] = '\0';
+            p->state = 0;
+            p++;
+        }
+    }
+    sceKernelSignalSema(g_usbbd.sema, 1);
+    setK1(oldK1);
+    return n;
+}
 
 INCLUDE_RODATA("nonmatchings/usb_100_751C", D_0000A690);
 
