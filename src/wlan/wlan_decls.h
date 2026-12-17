@@ -342,7 +342,8 @@ typedef struct {
     s32 reqResult;              /* 0x60 */
     u32 unk64[2];
     s32 unk6C;                  /* 0x6C */
-    u8 unk70[0x78 - 0x70];
+    s32 unk70;                  /* 0x70 */
+    s32 unk74;                  /* 0x74 */
     u32 unk78;                  /* 0x78 */
 #if FW_VERSION >= 150
     u32 unk7C;                  /* 0x7C */
@@ -402,7 +403,7 @@ struct SceWlanMac {
     s32 unkF0;                  /* 0x0F0 */
     u32 unkF4[4];               /* 0x0F4 */
     s32 unk104;                 /* 0x104 */
-    u8 unk108[0x40];            /* 0x108 */
+    s32 unk108[0x10];           /* 0x108 */
     u16 unk148;                 /* 0x148 */
     u16 unk14A;                 /* 0x14A */
     u32 unk14C;                 /* 0x14C */
@@ -776,6 +777,147 @@ typedef struct {
     u32 unk18;
 } WlanDF68Dst;
 
+typedef struct __attribute__((packed)) {
+    u16 cmd;          /* 0x00 */
+    u16 len;          /* 0x02 */
+    u16 seq;          /* 0x04 */
+    u16 res;          /* 0x06 */
+    u8 ssid[32];      /* 0x08 */
+    u8 bssType;       /* 0x28 */
+    u16 beaconPeriod; /* 0x29 */
+    u8 dtimPeriod;    /* 0x2B */
+    u8 unk2C;         /* 0x2C */
+    u8 unk2D;         /* 0x2D */
+    u16 capInfo;      /* 0x2E */
+    u8 pad30[4];      /* 0x30 */
+    u8 unk34;         /* 0x34 */
+    u8 unk35;         /* 0x35 */
+    union {
+        struct __attribute__((packed)) {
+            u16 unk36;
+            u8 unk38;
+            u8 unk39;
+            u8 unk3A;
+        } fh;
+        struct __attribute__((packed)) {
+            u8 chan;
+            u8 pad[4];
+        } ds;
+    } phy;            /* 0x36 */
+    u16 unk3B;        /* 0x3B */
+    u8 b0:1;          /* 0x3D */
+    u8 b1:1;
+    u8 b2:1;
+    u8 b3:1;
+    u8 b4:1;
+    u8 b5:1;
+    u8 b6:1;
+    u8 b7:1;
+    u8 pad3E;         /* 0x3E */
+    u8 unk3F[16];     /* 0x3F..0x4E */
+} WlanCmdHdr2B;
+
+typedef struct {
+    u8 pad0[6];
+    u8 ssid[32];      /* 0x06 */
+    u8 pad26[2];
+    u32 bssType;      /* 0x28 */
+    u16 beaconPeriod; /* 0x2C */
+    u8 pad2E[2];
+    u8 dtimPeriod;    /* 0x30 */
+    u8 pad31[11];
+    u32 phyType;      /* 0x3C */
+    u16 unk40;        /* 0x40 */
+    u8 unk42;         /* 0x42 */
+    u8 unk43;         /* 0x43 */
+    u8 unk44;         /* 0x44 */
+    u8 pad45[3];
+    u16 capInfo;      /* 0x48 */
+    u8 pad4A[2];
+    u16 unk4C;        /* 0x4C */
+    u8 pad4E[2];
+    u16 b0:1;         /* 0x50 */
+    u32 b1:1;
+    u32 b2:1;
+    u32 b3:1;
+    u32 b4:1;
+    u32 b5:1;
+    u32 b6:1;
+    u32 b7:1;
+} WlanAdhocParam2B;
+
+typedef struct {
+    u8 b[8];
+} SceWlanBytes8;
+
+typedef struct {
+    u16 h[4];
+} SceWlanHalf4;
+
+typedef struct {
+    u32 bssidLo;      /* 0x00 */
+    u16 bssidHi;      /* 0x04 */
+    u8 channel;       /* 0x06 */
+    u8 pad07;
+    u8 ssid[32];      /* 0x08 */
+    u8 pad28[4];
+    u32 beaconPeriod; /* 0x2C */
+    u32 dtimPeriod;   /* 0x30 */
+    u8 pad34[8];
+    u16 capInfo;      /* 0x3C */
+    u16 flags;        /* 0x3E */
+    SceWlanHalf4 unk40; /* 0x40..0x47 */
+    u8 pad48[8];
+    u32 unk50;        /* 0x50 */
+    u32 unk54;        /* 0x54 */
+    SceWlanBytes8 unk58; /* 0x58..0x5F */
+} SceWlanBssParam;
+
+typedef struct {
+    u32 bssidLo;      /* 0x00 */
+    u16 bssidHi;      /* 0x04 */
+    u8 ssid[32];      /* 0x06 */
+    u8 pad26[2];
+    u32 unk28;        /* 0x28 */
+    u32 unk2C;        /* 0x2C */
+    u32 unk30;        /* 0x30 */
+    u8 pad34[8];
+    u32 unk3C;        /* 0x3C */
+    u8 unk40;         /* 0x40 */
+    u8 pad41[7];
+    u16 unk48;        /* 0x48 */
+    u8 pad4A[2];
+    s32 unk4C;        /* 0x4C */
+    u16 b0:1;         /* 0x50 */
+    u16 b1:1;
+    u16 b2:1;
+    u16 b3:1;
+    u16 b4:1;
+    u16 b5:1;
+    u16 b6:1;
+    u16 b7:1;
+    SceWlanHalf4 unk52; /* 0x52..0x59 */
+    u8 pad5A[0xD1 - 0x5A];
+    SceWlanBytes8 unkD1; /* 0xD1..0xD8 */
+    u8 padD9[0x148 - 0xD9];
+} SceWlanAdhocCfg;
+
+typedef struct {
+    u32 bssidLo;      /* 0x00 */
+    u16 bssidHi;      /* 0x04 */
+    u16 b0:1;         /* 0x06 */
+    u16 b1:1;
+    u16 b2:1;
+    u16 b3:1;
+    u16 b4:1;
+    u16 b5:1;
+    u16 b6:1;
+    u16 b7:1;
+    u32 unk08;        /* 0x08 */
+    u32 unk0C;        /* 0x0C */
+} SceWlanJoinCfg;
+
+extern const SceWlanU32x3 D_00018CE4;
 extern u8 D_0001373C[];
 extern u32 D_0001378C[];
 extern SceWlanChipOps D_0001379C;

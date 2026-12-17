@@ -280,7 +280,63 @@ s32 func_0000AD1C(SceWlanMac *m, u8 *f) {
 
 INCLUDE_ASM("nonmatchings/wlan_9810", func_0000D2F4);
 
-INCLUDE_ASM("nonmatchings/wlan_9810", func_0000B174);
+s32 func_0000B174(SceWlanMac *dev, WlanAdhocParam2B *param) {
+    SceWlanMlmeBuf *ctx = dev->sync->buf;
+    WlanCmdHdr2B *hdr = (WlanCmdHdr2B *)ctx->frame;
+
+    sceKernelWaitSema(ctx->sema, 1, NULL);
+    memset(hdr, 0, 0x4F);
+    hdr->cmd = 0x2B;
+    hdr->len = 0x4F;
+    hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
+    __builtin_memcpy(hdr->ssid, param->ssid, 32);
+    hdr->bssType = (param->bssType == 0) ? 2 : 1;
+    hdr->beaconPeriod = param->beaconPeriod;
+    hdr->dtimPeriod = param->dtimPeriod;
+    hdr->unk2C = 6;
+    hdr->unk2D = 2;
+    hdr->capInfo = param->capInfo;
+    if (param->phyType == 0) {
+        hdr->unk34 = 2;
+        hdr->unk35 = 5;
+        hdr->phy.fh.unk36 = param->unk40;
+        hdr->phy.fh.unk38 = param->unk42;
+        hdr->phy.fh.unk39 = param->unk43;
+        hdr->phy.fh.unk3A = param->unk44;
+    } else {
+        hdr->unk34 = 3;
+        hdr->unk35 = 1;
+        hdr->phy.ds.chan = (u8)param->unk40;
+    }
+    hdr->unk3B = param->unk4C;
+    hdr->b0 = param->b0;
+    hdr->b1 = param->b1;
+    hdr->b2 = param->b2;
+    hdr->b3 = param->b3;
+    hdr->b4 = param->b4;
+    hdr->b5 = param->b5;
+    hdr->b6 = param->b6;
+    hdr->b7 = param->b7;
+    hdr->unk3F[0] = 0;
+    hdr->unk3F[1] = 0;
+    hdr->unk3F[2] = 0;
+    hdr->unk3F[3] = 0;
+    hdr->unk3F[4] = 0;
+    hdr->unk3F[5] = 0;
+    hdr->unk3F[6] = 0;
+    hdr->unk3F[7] = 0;
+    hdr->unk3F[8] = 0;
+    hdr->unk3F[9] = 0;
+    hdr->unk3F[10] = 0;
+    hdr->unk3F[11] = 0;
+    hdr->unk3F[12] = 0;
+    hdr->unk3F[13] = 0;
+    hdr->unk3F[14] = 0;
+    hdr->unk3F[15] = 0;
+    func_0000B194((u8 *)hdr, 0x50);
+    func_0000C488(dev, (s32)hdr, 0x50);
+    return 0;
+}
 
 typedef struct {
     u32 v[4];
