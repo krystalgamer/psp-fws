@@ -308,7 +308,86 @@ end:
     return ret;
 }
 
-#if FW_VERSION >= 300
+#if FW_VERSION == 100
+s32 func_0000073C(void) {
+    s32 map[8];
+    SceUsbdDriver *drv;
+    SceUsbdDriver *sorted;
+    s32 i, j;
+
+    for (drv = g_usbbd.drivers; drv != NULL; drv = drv->link) {
+        drv->interface->unk4 = -1;
+    }
+    for (i = 0; i < 8; i++) {
+        map[i] = -2;
+    }
+    for (drv = g_usbbd.drivers; drv != NULL; drv = drv->link) {
+        SceUsbdInterface *iface = drv->interface;
+        if (iface->expectNumber != -1) {
+            for (i = iface->expectNumber; i < iface->expectNumber + iface->numInterfaces; i++) {
+                if (map[i] != -2) {
+                    Kprintf("usbbd ERROR : overlap interface #%d\n", i);
+                    return -1;
+                }
+                map[i] = iface->expectNumber;
+            }
+            iface->unk4 = iface->expectNumber;
+        }
+    }
+    for (i = 0; i < g_usbbd.numInterfaces; i++) {
+        if (map[i] == -2) {
+            for (drv = g_usbbd.drivers; drv != NULL; drv = drv->link) {
+                SceUsbdInterface *iface = drv->interface;
+                if (iface->expectNumber == -1 && iface->unk4 == -1) {
+                    for (j = 0; j < iface->numInterfaces; j++) {
+                        if (map[i + j] != -2) {
+                            break;
+                        }
+                    }
+                    if (j < iface->numInterfaces) {
+                        continue;
+                    }
+                    for (j = 0; j < iface->numInterfaces; j++) {
+                        map[i + j] = iface->expectNumber;
+                    }
+                    iface->unk4 = i;
+                    break;
+                }
+            }
+            if (map[i] == -2) {
+                Kprintf("usbbd ERROR : interface number is not continuous\n");
+                return -1;
+            }
+        }
+    }
+    sorted = NULL;
+    i = 0;
+    do {
+        SceUsbdDriver *prev = NULL;
+        drv = (sorted != NULL) ? sorted->link : g_usbbd.drivers;
+        while (drv != NULL) {
+            if (drv->interface->unk4 == i) {
+                break;
+            }
+            prev = drv;
+            drv = drv->link;
+        }
+        if (prev != NULL) {
+            prev->link = drv->link;
+            if (sorted == NULL) {
+                drv->link = g_usbbd.drivers;
+                g_usbbd.drivers = drv;
+            } else {
+                drv->link = sorted->link;
+                sorted->link = drv;
+            }
+        }
+        sorted = drv;
+        i += drv->interface->numInterfaces;
+    } while (sorted->link != NULL);
+    return 0;
+}
+#elif FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/usb", func_0000077C);
 #else
 INCLUDE_ASM("nonmatchings/usb", func_0000073C);
