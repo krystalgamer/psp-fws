@@ -360,7 +360,71 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00000ADC);
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00000B88);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00000BD0(SceMpeg *mp, s32 type, s32 ch, s32 esBuf, MpegStream *stream) {
+    MpegSys *sys;
+    StreamEntry *e;
+    s32 ret;
+    s32 a, b;
+
+    ret = func_00001FC8(mp);
+    if (ret != 0) {
+        return ret;
+    }
+    if (type >= 7) {
+        return SCE_MPEG_ERROR_INVALID_VALUE;
+    }
+    sys = mp->sys;
+    stream->id = func_00009224(type, ch);
+    stream->mask = func_00009504(type);
+    if (type == 0) {
+        stream->unkC = (void *)esBuf;
+    } else {
+        stream->unkC = NULL;
+    }
+    a = D_00007A30[type].unk0;
+    b = D_00007A30[type].unk4;
+    stream->unk10 = 0x7FFF;
+    stream->unk18 = 1;
+    stream->unk28 = a;
+    stream->unk14 = b;
+    stream->unk2C = 0;
+    stream->unk20 = 0;
+    stream->unk34 = 0;
+    stream->unk38 = 0;
+    stream->unk30 = 0;
+    e = func_00001310(stream->id, sys, 1);
+    if (e == (StreamEntry *)-1) {
+        return SCE_MPEG_ERROR_INVALID_VALUE;
+    }
+    if (e->stream != (MpegStream *)-1) {
+        return 0x80618005;
+    }
+    e->stream = stream;
+    e->unkC = 0;
+    e->unk0 = -1;
+    e->unk4 = -1;
+    if (type == 0) {
+        e = func_00001310(func_00009224(6, ch), sys, 1);
+        if (e == (StreamEntry *)-1) {
+            return SCE_MPEG_ERROR_INVALID_VALUE;
+        }
+        if (e->stream != (MpegStream *)-1) {
+            return 0x80618005;
+        }
+        e->stream = stream;
+        stream->pair = e;
+        e->unkC = 0;
+        e->unk0 = -1;
+        e->unk4 = -1;
+    } else {
+        stream->pair = (StreamEntry *)-1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00000BD0);
+#endif
 
 #if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00000D54);
