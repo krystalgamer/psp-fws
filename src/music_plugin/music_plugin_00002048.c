@@ -580,7 +580,29 @@ extern "C" void func_00004C00(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004C00);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+extern char D_0005BD60[];
+extern char D_0005BD70[];
+extern const char D_000020AC[];
+void _ZN3paf8PhXmList11SetItemTypeEii(paf::PhXmList *, s32, s32);
+void scePaf_98A6C193(paf::PhXmList *, const paf::SurfaceRCPtr<paf::Surface> &, const paf::SurfaceRCPtr<paf::Surface> &, const vec4 &, const vec4 &, s32, s32);
+}
+extern "C" void func_00004D80(paf::PhWidget *w) {
+    paf::PhXmList *list = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
+    _ZN3paf8PhXmList11SetItemTypeEii(list, 4, 0xFFFF);
+    list->SetTexture(((paf::View *) D_00061E00)->GetTexture(D_0005BD60), 0x1C);
+    list->SetTexture(((paf::View *) D_00061E00)->GetTexture(D_0005BD70), 0x1D);
+    scePaf_98A6C193(list,
+        ((paf::View *) D_00061E00)->GetTexture((const char *) &D_0000206C),
+        ((paf::View *) D_00061E00)->GetTexture(D_000020AC),
+        vec4(-26.0f, 26.0f, 0.0f, 1.0f),
+        vec4(-1.0f, -1.0f, -1.0f, -1.0f),
+        0x3C, 0x1E);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004D80);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_00004F9C(paf::PhWidget *arg0, paf::PhEvent *arg1) {
