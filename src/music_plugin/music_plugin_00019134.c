@@ -590,7 +590,55 @@ extern "C" s32 func_0001A7BC(s32 arg0, u8 arg1, u32 arg2) {
     return func_0001A80C(arg0, arg1);
 }
 
+#if FW_VERSION == 100
+extern "C" {
+s32 sce_paf_private_rand(void);
+extern double D_0005CF38;
+}
+struct Self1A80C {
+    PAF_VSLOT(00); PAF_VSLOT(01); PAF_VSLOT(02); PAF_VSLOT(03);
+    PAF_VSLOT(04); PAF_VSLOT(05); PAF_VSLOT(06); PAF_VSLOT(07);
+    PAF_VSLOT(08); PAF_VSLOT(09); PAF_VSLOT(0A); PAF_VSLOT(0B);
+    PAF_VSLOT(0C); PAF_VSLOT(0D); PAF_VSLOT(0E); PAF_VSLOT(0F);
+    PAF_VSLOT(10);
+    virtual s32 GetCount();
+    u8 pad4[0x78];
+    s32 *order;
+};
+extern "C" s32 func_0001A80C(s32 self_, s32 enable_) {
+    Self1A80C *self = (Self1A80C *) self_;
+    u8 enable = (u8) enable_;
+    if (self->order != 0) {
+        delete[] self->order;
+        self->order = 0;
+    }
+    if (!enable) {
+        return 0;
+    }
+    s32 n = self->GetCount();
+    if (n <= 0) {
+        return 0;
+    }
+    self->order = new s32[n];
+    if (self->order == 0) {
+        return 0x8007000E;
+    }
+    for (s32 i = 0; i < n; i++) {
+        self->order[i] = i;
+    }
+    for (s32 i = n - 1; i > 0; i--) {
+        s32 j = (s32) ((double) (i + 1) * (double) sce_paf_private_rand() * D_0005CF38);
+        if (j >= 0 && j <= i) {
+            s32 tmp = self->order[i];
+            self->order[i] = self->order[j];
+            self->order[j] = tmp;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_0001A80C);
+#endif
 
 #if FW_VERSION == 100
 struct Obj1A970 {
@@ -644,9 +692,125 @@ s32 func_0001AA6C(s32 arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" {
+void func_0001AFE4(void *, void *);
+void func_0001B184(void *, void *);
+s32 func_0001AE14(s32);
+s32 sce_paf_private_strcmp(const char *, const char *);
+}
+struct Item1AA9C {
+    u8 pad0[0x10];
+    const char *name;
+    char alt[1];
+};
+struct VecIter1AA9C {
+    Item1AA9C **p;
+    VecIter1AA9C(Item1AA9C **q) : p(q) {}
+    VecIter1AA9C(const VecIter1AA9C &o) : p(o.p) {}
+    VecIter1AA9C operator++(int) { VecIter1AA9C t(*this); p++; return t; }
+    bool operator!=(const VecIter1AA9C &o) const { return p != o.p; }
+    Item1AA9C *&operator*() { return *p; }
+};
+struct Vec1AA9C {
+    Item1AA9C **data;
+    s32 count;
+    s32 cap;
+    Vec1AA9C(const Vec1AA9C &o) { func_0001AFE4(this, (void *) &o); }
+    ~Vec1AA9C() { func_0001ADC4((s32) this); }
+    VecIter1AA9C begin() { return VecIter1AA9C(data); }
+    VecIter1AA9C end() { return VecIter1AA9C(data + count); }
+    void Clear() { ((Arr_0001AEA8 *) this)->Clear(); }
+    void PushBack(Item1AA9C *&x) { func_0001AEFC(this, (const s32 *) &x); }
+};
+struct Vec1AC18 {
+    Item1AA9C **data;
+    s32 count;
+    s32 cap;
+    Vec1AC18(const Vec1AC18 &o) { func_0001B184(this, (void *) &o); }
+    ~Vec1AC18() { func_0001AE14((s32) this); }
+    VecIter1AA9C begin() { return VecIter1AA9C(data); }
+    VecIter1AA9C end() { return VecIter1AA9C(data + count); }
+    void Clear() { ((Arr_0001AE54 *) this)->Clear(); }
+    void PushBack(Item1AA9C *&x) { func_0001AF70(this, (const s32 *) &x); }
+};
+struct Self1AA9C {
+    u8 pad0[0x5C];
+    Vec1AA9C arr5C;
+    u8 pad68[4];
+    Vec1AC18 arr6C;
+};
+extern "C" VecIter1AA9C func_0001B074(Vec1AA9C *, VecIter1AA9C, Item1AA9C **);
+extern "C" VecIter1AA9C func_0001B214(Vec1AC18 *, VecIter1AA9C, Item1AA9C **);
+
+extern "C" s32 func_0001AA9C(s32 arg0_) {
+    Self1AA9C *self = (Self1AA9C *) arg0_;
+    Vec1AA9C copy(self->arr5C);
+    self->arr5C.Clear();
+    for (VecIter1AA9C it = copy.begin(); it != copy.end(); it++) {
+        bool inserted = false;
+        for (VecIter1AA9C jt = self->arr5C.begin(); jt != self->arr5C.end(); jt++) {
+            const char *a = (*it)->name;
+            if (a == 0) {
+                a = (*it)->alt;
+            }
+            const char *b = (*jt)->name;
+            if (b == 0) {
+                b = (*jt)->alt;
+            }
+            s32 c = sce_paf_private_strcasecmp((s32) a, (s32) b);
+            if (c == 0) {
+                c = sce_paf_private_strcmp(a, b);
+            }
+            if (c < 0) {
+                func_0001B074(&self->arr5C, jt, &(*it));
+                inserted = true;
+                break;
+            }
+        }
+        if (!inserted) {
+            self->arr5C.PushBack(*it);
+        }
+    }
+    return 0;
+}
+
+extern "C" s32 func_0001AC18(s32 arg0_) {
+    Self1AA9C *self = (Self1AA9C *) arg0_;
+    Vec1AC18 copy(self->arr6C);
+    self->arr6C.Clear();
+    for (VecIter1AA9C it = copy.begin(); it != copy.end(); it++) {
+        bool inserted = false;
+        for (VecIter1AA9C jt = self->arr6C.begin(); jt != self->arr6C.end(); jt++) {
+            const char *a = (*it)->name;
+            if (a == 0) {
+                a = (*it)->alt;
+            }
+            const char *b = (*jt)->name;
+            if (b == 0) {
+                b = (*jt)->alt;
+            }
+            s32 c = sce_paf_private_strcasecmp((s32) a, (s32) b);
+            if (c == 0) {
+                c = sce_paf_private_strcmp(a, b);
+            }
+            if (c < 0) {
+                func_0001B214(&self->arr6C, jt, &(*it));
+                inserted = true;
+                break;
+            }
+        }
+        if (!inserted) {
+            self->arr6C.PushBack(*it);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_0001AA9C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_0001AC18);
+#endif
 
 s32 func_0001AD94(s32 *arg0, s32 arg1) {
     s32 *base = (s32 *) arg0[31];

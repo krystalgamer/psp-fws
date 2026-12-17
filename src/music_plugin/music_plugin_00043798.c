@@ -19,7 +19,80 @@ Class_0005FB00::~Class_0005FB00() {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_0004392C);
 
+#if FW_VERSION == 100
+struct VStrAlloc43B24 {
+    ~VStrAlloc43B24() {}
+};
+
+struct VStr43B24 {
+    const char *buf;
+    s32 len;
+    VStr43B24(const char *s, const VStrAlloc43B24 &a = VStrAlloc43B24()) : buf(&PRX_ZERO), len(0) {
+        func_00001340((s32) this, (s32) s);
+    }
+    ~VStr43B24() {
+        ((MuBuf_00001290 *) this)->~MuBuf_00001290();
+    }
+};
+
+struct MuFile43B24 {
+    virtual ~MuFile43B24();
+    u8 pad4[0x4190 - 4];
+    MuFile43B24(VStr43B24 &s);
+};
+
+struct Self43B24 {
+    u8 pad0[0x14];
+    volatile s32 lock;
+    u8 pad18[0x5C - 0x18];
+    MuFile43B24 *file;
+};
+
+extern "C" s32 func_00043B24(s32 self_, s32 path_) {
+    Self43B24 *self = (Self43B24 *) self_;
+    const char *path = (const char *) path_;
+    if (path == 0) {
+        return 0xF1;
+    }
+    func_0002DC5C(&self->lock);
+    if (self->file != 0) {
+        func_0004DA78((s32) self->file);
+        if (self->file != 0) {
+            delete self->file;
+        }
+        self->file = 0;
+    }
+    VStr43B24 s(path);
+    self->file = new MuFile43B24(s);
+    if (self->file == 0) {
+        func_0002DC98((s32) &self->lock);
+        return 4;
+    }
+    s32 tmp20 = 0;
+    u32 tmp24 = (u32) -1;
+    if (func_0004DA5C((s32) self->file) < 0) {
+        func_0002DC98((s32) &self->lock);
+        return 0x11;
+    }
+    if (func_0004DAB0((s32) self->file, &tmp20, (s32 *) &tmp24) != 0) {
+        func_0004DA78((s32) self->file);
+        func_0002DC98((s32) &self->lock);
+        return 0;
+    }
+    s32 err;
+    switch (tmp24) {
+    case 0x1003: err = 0x14; break;
+    case 0x1004: err = 0x13; break;
+    case 0x1006: err = 0x51; break;
+    default: err = -1; break;
+    }
+    func_0004DA78((s32) self->file);
+    func_0002DC98((s32) &self->lock);
+    return err;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_00043B24);
+#endif
 
 s32 func_00043CB0(s32 arg0, s32 *arg1) {
     *arg1 = 0;

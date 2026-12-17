@@ -186,6 +186,82 @@ extern "C" s32 func_0004F36C(S_4F36C *self, s32 key) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct Cb4F410 {
+    virtual void v0(); virtual void v4();
+    virtual void v8(s32, void *, s32);
+};
+struct Sem4F410 {
+    virtual void v0(); virtual void v4();
+    virtual void Signal();
+};
+struct Elem4F410 {
+    u8 data[40];
+};
+struct Self4F410 {
+    u8 pad0[8];
+    Cb4F410 *cb;
+    s32 padC;
+    s32 count;
+    void *unk14;
+    Elem4F410 *elems;
+    volatile s32 head;
+    volatile s32 tail;
+    Sem4F410 *sem;
+    u8 pad28[0x34 - 0x28];
+    volatile s32 lock;
+};
+extern "C" s32 func_0004F410(s32 self_, s32 elem_) {
+    Self4F410 *self = (Self4F410 *) self_;
+    Elem4F410 *elem = (Elem4F410 *) elem_;
+    if (self->unk14 == 0 || self->elems == 0) {
+        return 4;
+    }
+    if (self->sem == 0) {
+        return -1;
+    }
+    if (self->head >= self->count) {
+        return -1;
+    }
+    u32 diff = (u32) elem - (u32) self->elems;
+    if (diff % 40 != 0) {
+        return 0xF1;
+    }
+    s32 idx = elem - self->elems;
+    if (idx >= self->count) {
+        return 0xF1;
+    }
+    func_0002DC5C(&self->lock);
+    if (idx != self->head) {
+        func_0002DC98((s32) &self->lock);
+        return 0x44;
+    }
+    if (self->count == idx + 1) {
+        if (self->tail == 0) {
+            self->head = -1;
+        } else {
+            self->head = 0;
+            if (self->tail < 0) {
+                self->tail = idx;
+            }
+        }
+    } else if (self->tail == idx + 1) {
+        self->head = -1;
+    } else {
+        self->head++;
+        if (self->tail < 0) {
+            self->tail = idx;
+        }
+    }
+    if (self->head < 0 && self->cb != 0) {
+        self->cb->v8(3, self, 0);
+    }
+    func_0002DC98((s32) &self->lock);
+    self->sem->Signal();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0004EE10", func_0004F410);
+#endif
 
 #endif
