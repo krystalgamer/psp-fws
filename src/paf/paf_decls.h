@@ -973,16 +973,6 @@ public:
 };
 }
 namespace paf {
-class PhApplication {
-public:
-    void StartDispList();
-    void FinishDispList();
-    M2C_UNK * GetRootSurface();
-    static void SetRootSurfaceClearPolicy(int);
-    static s32 SetInitialShadowBlendMode(int);
-};
-}
-namespace paf {
 class PhClock {
 public:
 #if FW_VERSION == 100

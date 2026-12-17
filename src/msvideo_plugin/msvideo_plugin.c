@@ -901,7 +901,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000009D0);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00000AD0(void) {
+extern "C" void func_00000AD0(void) {
     Obj2A4 *o = (Obj2A4 *)D_00065E00;
     Obj2A4 *s;
     if (o) {
