@@ -342,7 +342,8 @@ typedef struct {
     s32 reqResult;              /* 0x60 */
     u32 unk64[2];
     s32 unk6C;                  /* 0x6C */
-    u8 unk70[0x78 - 0x70];
+    s32 unk70;                  /* 0x70 */
+    s32 unk74;                  /* 0x74 */
     u32 unk78;                  /* 0x78 */
 #if FW_VERSION >= 150
     u32 unk7C;                  /* 0x7C */
@@ -402,7 +403,7 @@ struct SceWlanMac {
     s32 unkF0;                  /* 0x0F0 */
     u32 unkF4[4];               /* 0x0F4 */
     s32 unk104;                 /* 0x104 */
-    u8 unk108[0x40];            /* 0x108 */
+    s32 unk108[0x10];           /* 0x108 */
     u16 unk148;                 /* 0x148 */
     u16 unk14A;                 /* 0x14A */
     u32 unk14C;                 /* 0x14C */
