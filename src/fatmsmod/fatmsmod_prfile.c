@@ -3159,7 +3159,67 @@ s32 func_0000D558(s8 drive, PfDiskInfo *info) {
     func_0000B5CC();
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
+s32 func_0000D67C(void) {
+    u32 clus;
+    u32 startClus;
+    u32 maxClus;
+    u32 prevClus;
+    u32 firstFree;
+    u16 align;
+    u16 runLen;
+    s32 foundFirst;
+
+    maxClus = D_0001BCC4.clusterCount;
+    D_00019E24 = 1;
+    firstFree = D_00027CC4[D_00019E0C - 'A'];
+    D_00019E14[D_00019E0C - 'A'] = 0;
+    D_00019E18[D_00019E0C - 'A'] = 0;
+    align = D_0002790C.unk18;
+    foundFirst = 0;
+    prevClus = 1;
+    runLen = 0;
+    for (startClus = 2; startClus < maxClus; startClus = clus + 1) {
+        if (func_000090A8(startClus, &clus) == -1) {
+            if (D_00019E04 != 0) {
+                func_0000B5CC();
+                D_00019E08 = D_00019E04;
+                D_00019E24 = 0;
+                return -1;
+            }
+            break;
+        }
+        if (clus % align == 0) {
+            runLen = 0;
+        }
+        if (clus != 0) {
+            s32 drv = D_00019E0C;
+            D_00019E14[drv - 'A']++;
+            if (!foundFirst) {
+                firstFree = clus;
+                foundFirst = 1;
+            }
+            if (clus == prevClus + 1 || clus % align == 0) {
+                runLen++;
+                if (runLen == align) {
+                    D_00019E18[drv - 'A'] += runLen;
+                    runLen = 0;
+                }
+            } else {
+                runLen = 0;
+            }
+            prevClus = clus;
+        }
+    }
+    D_00019E14[D_00019E0C - 'A'] |= 0x80000000;
+    D_00019E18[D_00019E0C - 'A'] |= 0x80000000;
+    D_00027CC4[D_00019E0C - 'A'] = firstFree;
+    D_00019E24 = 0;
+    return 0;
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000D67C);
 #endif
 
