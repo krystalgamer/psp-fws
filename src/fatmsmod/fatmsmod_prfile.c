@@ -801,8 +801,92 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000EB9C);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00008028);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+s32 func_00008314(u32 cl, u32 *off, u32 *sector) {
+    u32 fatOff;
+    u32 fatSecIdx;
+    u32 sec;
+    u32 cachedStart;
+
+    if (D_000276E4->flags & 0x1000) {
+        fatOff = cl * 4;
+    } else if (D_000276E4->flags & 0x8000) {
+        fatOff = cl * 2;
+    } else {
+        fatOff = (cl * 3) / 2;
+    }
+
+    fatSecIdx = fatOff / D_0002790C.bytesPerSector;
+    sec = fatSecIdx + D_0002790C.fatStart;
+    *sector = sec;
+    cachedStart = D_000276E4->fatBufSector;
+    if (sec < cachedStart || cachedStart + D_0001BCC4.cacheSectors - 1 < sec) {
+        u32 cacheSectors;
+        u32 fatSectors;
+        u8 *fatBuf;
+        u32 readSec;
+        u32 readCnt;
+
+        if (func_00009BF0() == -1) {
+            return -1;
+        }
+        cacheSectors = D_0001BCC4.cacheSectors;
+        fatSectors = D_0002790C.fatSectors;
+        fatBuf = D_000276E4->fatBuf;
+        readSec = *sector;
+        if (fatSectors < fatSecIdx + cacheSectors) {
+            u32 copied = 0;
+            u32 overlap = 0;
+            readSec -= (fatSecIdx + cacheSectors) - fatSectors;
+            if (readSec < cachedStart + cacheSectors && cachedStart != 0xFFFFFFFFU) {
+                u8 *src;
+                overlap = (cachedStart + cacheSectors) - readSec;
+                src = fatBuf + (cacheSectors - overlap) * D_0002790C.bytesPerSector;
+                for (copied = 0; copied < overlap; copied++) {
+                    u16 j;
+                    for (j = 0; j < D_0002790C.bytesPerSector; j++) {
+                        *fatBuf++ = *src++;
+                    }
+                }
+            }
+            readCnt = D_0001BCC4.cacheSectors - copied;
+            D_000276E4->fatBufSector = readSec;
+            readSec += overlap;
+        } else {
+            if (cachedStart >= readSec && cachedStart <= readSec + cacheSectors - 1) {
+                u32 overlap = (readSec + cacheSectors) - cachedStart;
+                u8 *dst;
+                u8 *src;
+                readCnt = cacheSectors - overlap;
+                dst = fatBuf + cacheSectors * D_0002790C.bytesPerSector - 1;
+                src = fatBuf + overlap * D_0002790C.bytesPerSector - 1;
+                fatBuf = dst;
+                for (; overlap != 0; overlap--) {
+                    u16 j;
+                    for (j = 0; j < D_0002790C.bytesPerSector; j++) {
+                        *fatBuf-- = *src--;
+                    }
+                }
+                fatBuf = D_000276E4->fatBuf;
+                D_000276E4->fatBufSector = *sector;
+            } else {
+                readCnt = D_0001BCC4.cacheSectors;
+                D_000276E4->fatBufSector = readSec;
+            }
+        }
+        if (func_0000A714((s32)fatBuf, readSec, readCnt) == -1) {
+            D_000276E4->fatBufSector = -1;
+            return -1;
+        }
+    }
+    *off = fatOff - (D_000276E4->fatBufSector - D_0002790C.fatStart) * D_0002790C.bytesPerSector;
+    return 0;
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00008314);
+#endif
+
+#if FW_VERSION < 271
 
 s32 func_000085D4(u32 sector, u8 **buf) {
     u32 first;
