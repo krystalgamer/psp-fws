@@ -13,7 +13,7 @@ void func_000CEEFC(void);
 void func_001449CC(void);
 void func_00127218(void);
 extern s16 D_0017616E;
-s32 func_000FA4F4(void);
+void func_000FA4F4(void);
 void func_000E6D88(void);
 s32 func_000CAF54(s16 arg0, u8 arg1, u8 arg2);
 struct SE0F { u8 p[0xB]; u8 fB; u8 q[2]; u8 fE; u8 fF; };

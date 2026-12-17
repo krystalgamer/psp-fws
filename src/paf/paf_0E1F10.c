@@ -15,7 +15,7 @@ extern u8 D_00175A1E;
 struct S_AA284 { u16 a; union { u16 b; s16 h2; }; union { u16 c; s16 cs; u8 c8; }; u16 d; s16 e; u16 f[1]; s32 wC; u16 g; u8 _12[2]; s32 w14; u16 h18; u8 _1a[2]; s32 w1C; u16 h20; u8 _22[2]; s32 w24; u8 _28[8]; s16 h30; s16 h32; u16 h34; u16 h36; u16 h38; u16 h3A; u16 h3C; u16 h3E; };
 void func_001449CC(void);
 extern s16 D_0017616E;
-s32 func_000FA4F4(void);
+void func_000FA4F4(void);
 void func_000E6D88(void);
 void func_000E89B0(void);
 struct SH10 { u8 p[0x10]; u16 h10; };

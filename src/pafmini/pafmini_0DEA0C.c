@@ -231,7 +231,96 @@ void func_000DF9B0() {
     }
 }
 
+#if FW_VERSION == 100
+extern u8 D_00136116;
+extern s16 D_0013610E;
+extern s16 D_00136112;
+extern u8 D_00136114;
+extern s16 D_00136286;
+
+void func_000DFA40(void) {
+    s16 pos;
+    s16 outLen;
+    s16 curPos;
+    s16 hasUnder;
+    s16 prevLen;
+
+    curPos = 0;
+    if (D_00136115 != 0) {
+        return;
+    }
+    if (D_00136116 != 0) {
+        D_00136116 = 0;
+    }
+    pos = 0;
+    hasUnder = 0;
+    if (D_001360D2 == 8) {
+        func_000AFD50(0, 0, (s16)D_001360BA, (u8 *)(pos + (s32)D_00136490), &outLen);
+        pos += (D_001360F2 = outLen);
+        curPos = pos;
+        func_000AFD50(0, (s16)D_001360BA, (s16)(D_001360C4 - D_001360BA), (u8 *)(pos + (s32)D_00136490), &outLen);
+        pos += outLen;
+        if (D_001360BC != 0) {
+            func_000AF820(*(s16 *)D_001360BE, D_00136560, (u8 *)(pos + (s32)D_00136490));
+        }
+        pos += *(s16 *)D_001360BE;
+    } else {
+        D_0013610A = -1;
+        if (D_001360D2 >= 2) {
+            func_000AF820(*(s16 *)D_001360BE, D_00136560, (u8 *)(pos + (s32)D_00136490));
+            pos += *(s16 *)D_001360BE;
+            curPos = pos;
+        } else if (D_001360D2 < 2) {
+            func_000AFD50(0, 0, (s16)D_001360BA, (u8 *)(pos + (s32)D_00136490), &outLen);
+            pos += outLen;
+            if ((s16)D_001360BA != (s16)D_00137E22) {
+                func_000AFD50(0, (s16)D_001360BA, (s16)(D_00137E22 - D_001360BA), (u8 *)(pos + (s32)D_00136490), &outLen);
+                if (D_001360B6 == 0 || D_001360B8 == D_001360B6) {
+                    curPos = pos;
+                    D_00136284 = 1;
+                    if (func_000DA75C((s16)((u8)D_00136490[pos] << 8)) != 0) {
+                        D_00136284 = 2;
+                    }
+                }
+                pos += outLen;
+            } else {
+                if (D_001360B6 == 0 || D_001360B8 == D_001360B6) {
+                    curPos = pos;
+                    D_00136284 = 0;
+                    if (pos != 0 && D_0013808E != 0) {
+                        D_00136490[pos] = 0x5F;
+                        hasUnder = 1;
+                    }
+                }
+            }
+        }
+    }
+    if (D_0013610A == -1) {
+        D_0013610A = (*(s16 *)D_0013610C = curPos);
+    }
+    D_0013610E = curPos;
+    D_00136112 = D_001360D2;
+    D_00136114 = 1;
+    prevLen = D_001360EA;
+    D_001360EA = pos;
+    pos += hasUnder;
+    D_00136110 = pos;
+    if (pos != 0 || prevLen != 0) {
+        D_00136490[pos] = 0;
+        func_000E05CC(D_00136490);
+        D_00136280 |= 0x100;
+        if ((D_00136286 = pos) != 0) {
+            func_000AF820(pos, D_00136490, D_001362BC);
+        }
+    }
+    if (curPos > pos) {
+        curPos = pos;
+    }
+    D_00136282 = curPos;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000DFA40);
+#endif
 
 #if FW_VERSION == 100
 typedef struct Tbl_DFF04 Tbl_DFF04;
@@ -1664,7 +1753,237 @@ e:
     return r;
 }
 
+#if FW_VERSION == 100
+extern u8 D_000DEDBC[];
+extern u16 D_000DEDC4[];
+extern u8 D_000DEDD0[][2];
+
+typedef struct Rec_E62CC Rec_E62CC;
+struct Rec_E62CC {
+    u8 f0;
+    u8 f1[3];
+    u16 f4;
+    u8 f6;
+    u8 f7;
+    u8 f8[1];
+};
+typedef struct Elem_E62CC Elem_E62CC;
+struct Elem_E62CC {
+    u16 f0;
+    u16 f2;
+    u8 f4[3];
+    u8 f7;
+    u8 f8[0x34];
+    u8 *f3C;
+};
+typedef struct Slot_E62CC Slot_E62CC;
+struct Slot_E62CC {
+    Elem_E62CC e[2];
+    u8 f80;
+    u8 f81;
+    u16 f82;
+};
+typedef struct Sub_E62CC Sub_E62CC;
+struct Sub_E62CC {
+    u8 pad0[0x39F0];
+    void *dict;
+    Slot_E62CC prevSlot;
+};
+typedef struct Ctx_E62CC Ctx_E62CC;
+struct Ctx_E62CC {
+    u32 f0;
+    Sub_E62CC *f4;
+    u32 f8;
+    s32 fC;
+};
+typedef struct Arg_E62CC Arg_E62CC;
+struct Arg_E62CC {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    u8 *f14;
+    u8 *f18;
+};
+
+void func_000E62CC(Ctx_E62CC *ctx, Arg_E62CC *arg) {
+    Sub_E62CC *sub;
+    Rec_E62CC *rec;
+    u16 pos1;
+    u16 pos2;
+    u16 prio;
+    s32 remKey;
+    s32 remStr;
+    s32 tailKey = 0;
+    s32 tailStr = 0;
+    s32 isSpec;
+    u16 flags;
+    s32 j;
+    union {
+        u16 h;
+        struct {
+            u8 a;
+            u8 b;
+        } s;
+    } zero;
+
+    sub = ctx->f4;
+    if (arg->f10 == 0) {
+        func_000E7820(ctx, arg->f14, arg->f0, arg->f18, arg->f4);
+        return;
+    }
+    pos1 = func_000E6B98(arg->f10);
+    pos2 = pos1;
+    remKey = arg->f0 - arg->f8;
+    remStr = arg->f4 - arg->fC;
+    flags = func_000E902C(sub->dict, pos2);
+    isSpec = 0;
+    if ((flags & 0x400) || (flags & 0x800) || (flags & 0x1000)) {
+        isSpec = 1;
+    }
+    if (func_000E5A00(ctx, arg->f4, func_000E5B6C(arg->f18, arg->f4), 0) == 0) {
+        func_000E5904(ctx);
+    }
+    if (arg->f8 >= 17 || arg->fC >= 51 || arg->f8 == 0 || arg->fC == 0 || remKey >= 17 || remStr >= 51 || (isSpec != 0 && (arg->f0 >= 17 || arg->f4 >= 51))) {
+        zero.h = 0;
+        j = func_000E74A8(ctx->fC, 0);
+        if (j != 0 && (*((u8 *)j + 5) != zero.s.b || *((u8 *)j + 4) != zero.s.a)) {
+            func_000E6058(ctx, 0, 0, 0, 0, 0, 0);
+        }
+        func_000E0D64(ctx);
+        return;
+    }
+    if (arg->fC > 0) {
+        prio = 100;
+        func_000E6058(ctx, pos1, prio, arg->f14, arg->f8, arg->f18, arg->fC);
+    }
+    if (remStr > 0) {
+        u16 tailPos;
+        s32 tblLen;
+        s32 matched;
+        s32 dummy;
+        u8 *remKeyPtr;
+
+        remKeyPtr = arg->f14 + arg->f8;
+        tailPos = 0;
+        tailKey = remKey;
+        tblLen = 6;
+        dummy = 0;
+        while (remKey > 0) {
+            matched = 0;
+            for (j = 0; j < tblLen; j++) {
+                if (D_000DEDBC[j] == remKeyPtr[remKey - 1]) {
+                    remKey--;
+                    matched = 1;
+                    if (dummy == 0) {
+                        tailPos = D_000DEDC4[j];
+                    }
+                    break;
+                }
+            }
+            if (!matched) {
+                break;
+            }
+        }
+        if (remKey < 0) {
+            remKey = 0;
+        }
+        tailKey = tailKey - remKey;
+        if (tailKey < 0) {
+            tailKey = 0;
+        }
+        tailStr = remStr;
+        tblLen = 6;
+        matched = 1;
+        while (remStr >= 2 && matched) {
+            matched = 0;
+            for (j = 0; j < tblLen; j++) {
+                if (func_000EAC94(arg->f18 + arg->fC + remStr - 2, D_000DEDD0[j], 2) == 0) {
+                    remStr -= 2;
+                    matched = 1;
+                    break;
+                }
+            }
+        }
+        if (remStr < 0) {
+            remStr = 0;
+        }
+        tailStr = tailStr - remStr;
+        if (tailStr < 0) {
+            tailStr = 0;
+        }
+        if (remKey != 0 && remStr != 0) {
+            prio = 0xFF;
+            pos1 = func_000E6D84(arg->f14 + arg->f8, (u8)remKey);
+            if (tailStr == 0) {
+                remKey += tailKey;
+                tailKey = 0;
+            }
+            if (tailKey == 0) {
+                remStr += tailStr;
+                tailStr = 0;
+            }
+            func_000E6058(ctx, pos1, prio, arg->f14 + arg->f8, remKey, arg->f18 + arg->fC, remStr);
+        }
+        if (tailKey != 0 && tailStr != 0) {
+            prio = 0xFF;
+            func_000E6058(ctx, tailPos, prio, arg->f14 + arg->f8 + remKey, tailKey, arg->f18 + arg->fC + remStr, tailStr);
+        }
+    }
+    {
+        s32 nPrev;
+        s32 dstIdx;
+        s32 k;
+
+        if (remStr > 0 && tailStr == 0) {
+            u16 flg = func_000E902C(sub->dict, pos2);
+            if ((flg & 0x400) || (flg & 0x800)) {
+                nPrev = 2;
+            } else {
+                nPrev = 1;
+            }
+        } else {
+            nPrev = 1;
+        }
+        rec = 0;
+        for (k = 0; k < nPrev; k++) {
+            rec = (Rec_E62CC *)func_000E74A8(ctx->fC, rec);
+            if (rec != 0 && sub != 0) {
+                union {
+                    u16 h;
+                    struct {
+                        u8 a;
+                        u8 b;
+                    } s;
+                } code;
+                u16 flg;
+                code.s.b = *((u8 *)rec + 5);
+                code.s.a = *((u8 *)rec + 4);
+                flg = func_000E902C(sub->dict, code.h);
+                if (flg & 0x100) {
+                    func_000E6058(ctx, 0, 0, 0, 0, 0, 0);
+                    code.h = 0;
+                }
+                dstIdx = nPrev - k - 1;
+                func_000EADAC(&sub->prevSlot.e[dstIdx], 0, 0x40);
+                sub->prevSlot.f81 = (u8)nPrev;
+                sub->prevSlot.e[dstIdx].f0 = code.h;
+                sub->prevSlot.e[dstIdx].f7 = rec->f6;
+                sub->prevSlot.e[dstIdx].f2 = rec->f7;
+                sub->prevSlot.e[dstIdx].f4[0] = rec->f1[0];
+                sub->prevSlot.e[dstIdx].f4[1] = rec->f1[1];
+                sub->prevSlot.e[dstIdx].f4[2] = rec->f1[2];
+                sub->prevSlot.e[dstIdx].f3C = rec->f8;
+            } else {
+                func_000E0D64(ctx);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E62CC);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_0DEA0C", D_000DEB5C);
 
