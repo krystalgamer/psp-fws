@@ -88,7 +88,7 @@ segments:
       - [0x387E4, c, pafmini_038764]
       - [0x388E4, c, pafmini_0196D0]
       - [0x3D8AC, c, pafmini_03D82C]
-      - [0x3D99C, c, pafmini_03D91C]
+      - [0x3DAA0, c, pafmini_03D91C]
       - [0x3F210, c, pafmini_100_1E9D0]
       - [0x3F308, c, pafmini_100_1EAD0]
       - [0x3F88C, c, pafmini_100_png]

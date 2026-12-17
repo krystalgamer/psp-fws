@@ -5,8 +5,6 @@
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0003D91C);
-
 struct K_1C344 {
     s32 a;
     s32 b;

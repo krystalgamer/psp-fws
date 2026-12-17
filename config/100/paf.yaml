@@ -112,7 +112,7 @@ segments:
       - [0x38EC8, c, paf_038E48]
       - [0x38FC8, c, paf_04A258]
       - [0x3E05C, c, paf_03DFDC]
-      - [0x3E14C, c, paf_03E0CC]
+      - [0x3E250, c, paf_03E0CC]
       - [0x41508, c, paf_100_52CB4]
       - [0x41600, c, paf_100_52DB4]
       - [0x432E8, c, paf_058070]
