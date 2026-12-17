@@ -1100,8 +1100,8 @@ s32 func_00067C78(void) {
     return D_000E1280;
 }
 
-s32 paf::PhSpin::WidgetType() {
-    return D_000E1280;
+const char *paf::PhSpin::WidgetType() {
+    return (const char *) D_000E1280;
 }
 
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D913C);

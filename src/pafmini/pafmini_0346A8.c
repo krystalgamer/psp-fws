@@ -8537,8 +8537,8 @@ s32 func_0006402C(void) {
     return D_000E126C;
 }
 
-s32 paf::PhNumSpin::WidgetType() {
-    return D_000E126C;
+const char *paf::PhNumSpin::WidgetType() {
+    return (const char *) D_000E126C;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00064044);

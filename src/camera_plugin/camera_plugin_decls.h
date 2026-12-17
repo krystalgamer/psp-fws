@@ -21,12 +21,6 @@ namespace vsh {
     int ShowButtonNavigation_Option(bool);
 }
 }
-namespace paf {
-class PhSpin {
-public:
-    int SetSelected(int);
-};
-}
 namespace vsh {
 class FixedAlloc {
 public:

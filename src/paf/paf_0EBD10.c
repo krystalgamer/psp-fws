@@ -120,8 +120,8 @@ s32 func_000EBF88(void) {
     return D_001A4808;
 }
 
-s32 paf::PhNumSpin::WidgetType() {
-    return D_001A4808;
+const char *paf::PhNumSpin::WidgetType() {
+    return (const char *) D_001A4808;
 }
 
 #if FW_VERSION == 100

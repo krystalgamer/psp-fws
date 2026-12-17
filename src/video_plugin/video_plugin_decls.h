@@ -4573,12 +4573,6 @@ struct VObj1FF50 {
 struct Q1FF50 { u8 pad0[0x768]; VObj1FF50 *obj; };
 struct PsLN { s32 v; PsLN *next; };
 struct PsLL { s32 p0; s32 count; PsLN *head; };
-namespace paf {
-class PhSpin {
-public:
-    void SetSelected(int);
-};
-}
 #endif
 
 /* a view-page controller: lazily opens its page (view/page) and activates it */

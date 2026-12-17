@@ -107,17 +107,6 @@ namespace vsh {
     VWStr SetButtonNavigationString_Enter(const wchar_t *s);
 }
 namespace paf {
-class PhSText;
-/* a digit spinner (password entry) */
-class PhNumSpin : public PhWidget {
-public:
-    PhNumSpin(PhWidget *parent, PhAppear *appear);
-
-    u8 unk4[0x344 - sizeof(paf::PhWidget)];
-    s32 value; /* 0x344 (1.00) */
-    u8 unk348[0x710 - 0x348];
-    int Create(int a, int b, bool c, int d, PhSText **texts, const int *values);
-};
 class PhLabelText : public PhWidget {
 public:
     PhLabelText(PhWidget *parent, PhAppear *appear);
