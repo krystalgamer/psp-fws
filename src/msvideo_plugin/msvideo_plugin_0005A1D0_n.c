@@ -11,7 +11,75 @@ void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0005A1D0_n", func_0005A1D0);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0005A1D0_n", func_00040F20);
+struct DirEntry40F20 {
+    u8 type;
+    u8 ch;
+    u16 dir_num;
+    u16 idx;
+    u16 num;
+    u8 pad[0x14];
+    u32 unk1C;
+};
+
+struct DirCtx40F20 {
+    u32 unk0;
+    const char *base_path;
+    u8 pad[0xAB0];
+    DirEntry40F20 *entries;
+    u32 unkABC;
+    u32 count;
+};
+
+extern "C" {
+    extern char D_00052D5C[];
+    s32 sce_paf_private_sprintf(char *, const char *, ...);
+    s32 sceIoDopen(const char *);
+    s32 sceIoDread(s32, void *);
+    s32 sceIoDclose(s32);
+    s32 func_00040D6C(void *, const char *);
+}
+
+extern "C" s32 func_00040F20(DirCtx40F20 *self, s32 dir_num, u32 skip) {
+    struct {
+        u32 mode;
+        u8 stat_rest[0x54];
+        char d_name[0x100];
+        void *d_private;
+        u32 dummy;
+    } dir;
+    u8 priv[0x110];
+
+    if (self->entries == 0) {
+        return 0;
+    }
+    sce_paf_private_sprintf(D_00052D5C, "%s/%03dMNV01", self->base_path, dir_num);
+    s32 dfd = sceIoDopen(D_00052D5C);
+    s32 count = 0;
+    if (dfd >= 0) {
+        dir.d_private = priv;
+        while (sceIoDread(dfd, &dir) > 0 && self->count < 0x400) {
+            if ((dir.mode & 0x2000) != 0) {
+                s32 num = func_00040D6C(self, dir.d_name);
+                if (num != 0) {
+                    if (skip == 0) {
+                        DirEntry40F20 *e = &self->entries[self->count];
+                        e->type = 1;
+                        e->idx = count++;
+                        e->num = num;
+                        e->dir_num = dir_num;
+                        e->ch = dir.d_name[3];
+                        e->unk1C = 0;
+                        self->count++;
+                    } else {
+                        skip--;
+                    }
+                }
+            }
+        }
+        sceIoDclose(dfd);
+    }
+    return count;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0005A1D0_n", func_0004105C);
 
