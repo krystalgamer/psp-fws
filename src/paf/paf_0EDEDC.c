@@ -16,8 +16,8 @@ s32 func_000EDF08(void) {
     return D_001A480C;
 }
 
-s32 paf::PhPlane::WidgetType() {
-    return D_001A480C;
+const char *paf::PhPlane::WidgetType() {
+    return (const char *) D_001A480C;
 }
 
 #if FW_VERSION == 100

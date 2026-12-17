@@ -1130,12 +1130,6 @@ public:
 };
 }
 namespace paf {
-class PhPlane {
-public:
-    s32 WidgetType();
-};
-}
-namespace paf {
 class PhProgress {
 public:
     s32 WidgetType();

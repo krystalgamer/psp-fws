@@ -278,6 +278,15 @@ public:
 #endif
 };
 
+class PhPlane : public PhWidget {
+public:
+    PhPlane(PhWidget *parent, PhAppear *appear);
+    static const char *WidgetType();
+#if FW_VERSION != 100
+    u8 unk4[0x330 - sizeof(PhWidget)];
+#endif
+};
+
 class PhFontStyle;
 class PhScroll;
 

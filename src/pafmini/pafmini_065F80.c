@@ -23,8 +23,8 @@ s32 func_00065FAC(void) {
     return D_000E1270;
 }
 
-s32 paf::PhPlane::WidgetType() {
-    return D_000E1270;
+const char *paf::PhPlane::WidgetType() {
+    return (const char *) D_000E1270;
 }
 
 #if FW_VERSION == 100

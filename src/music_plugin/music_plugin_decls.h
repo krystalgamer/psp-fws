@@ -49,10 +49,6 @@ public:
 };
 }
 namespace paf {
-class PhPlane : public PhWidget {
-public:
-    static const char *WidgetType();
-};
 class PhProgress : public PhWidget {
 public:
     static const char *WidgetType();
