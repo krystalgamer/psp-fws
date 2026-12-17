@@ -331,8 +331,8 @@ s32 func_00066A20(void) {
     return D_000E1278;
 }
 
-s32 paf::PhScene::WidgetType() {
-    return D_000E1278;
+const char *paf::PhScene::WidgetType() {
+    return (const char *) D_000E1278;
 }
 
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D8F2C);
@@ -556,10 +556,10 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00066EB4);
 #endif
 
 #if FW_VERSION == 100
-void *paf::PhScene::GetCamera(int i) const {
+paf::PhWidget *paf::PhScene::GetCamera(int i) const {
     if (i < *(s32 *) ((u8 *) this + 0x554)) {
         if (i >= 0) {
-            return (*(PafArray<void *> const *) ((u8 *) this + 0x550))[i];
+            return (paf::PhWidget *) (*(PafArray<void *> const *) ((u8 *) this + 0x550))[i];
         }
     }
     return 0;
@@ -1942,8 +1942,8 @@ s32 func_00069D44(void) {
     return D_000E1284;
 }
 
-s32 paf::PhText::WidgetType() {
-    return D_000E1284;
+const char *paf::PhText::WidgetType() {
+    return (const char *) D_000E1284;
 }
 
 #if FW_VERSION != 100

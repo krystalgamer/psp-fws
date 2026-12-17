@@ -44,7 +44,6 @@ void func_0000ECA4(s32 arg0) {
 
 extern "C" void func_00009630(void *, void *, paf::PhXmBar *);
 extern "C" void func_00009D58(Unk_D_0003089C *);
-inline paf::PhEvent::~PhEvent() {}
 struct UnkB8_5D88 {
     u8 pad0[0x58];
     s32 (*unk58)(void);
@@ -91,7 +90,7 @@ void func_00005ED8(s32 arg0) {
 }
 
 void func_0000FBA8(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
-    if ((u32) (ev->typeLo - 0x400) < 2) {
+    if ((u32) (*(u16 *)&ev->type - 0x400) < 2) {
         func_0000775C(ev);
     }
 }
@@ -640,7 +639,7 @@ s32 func_000120FC(s32 mode) {
     
 
 void func_0000775C(paf::PhEvent *ev) {
-    if (ev->typeLo == 0x400) {
+    if (*(u16 *)&ev->type == 0x400) {
         s32 cur = ev->unkC;
         if (cur == ev->unk10) {
             return;
@@ -670,7 +669,7 @@ void func_0000775C(paf::PhEvent *ev) {
             func_00007CDC(1);
             break;
         }
-    } else if (ev->typeLo == 0x401) {
+    } else if (*(u16 *)&ev->type == 0x401) {
         s32 cur = ev->unkC;
         if (cur == ev->unk10) {
             return;

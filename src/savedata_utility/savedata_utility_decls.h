@@ -27,18 +27,6 @@ public:
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
-class PhEvent {
-public:
-    PhEvent();
-    virtual ~PhEvent() {}
-    u32 type;
-    u32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-};
 }
 }
 #endif
@@ -227,11 +215,6 @@ public:
     void SetOtherItemAlpha(float, float, float);
     void BlinkEnd(float);
     void SetLabelAlpha(float alpha, float time, float delay);
-};
-class PhText : public PhWidget {
-public:
-    float GetVisibleLines() const;
-    int GetLineCount() const;
 };
 }
 extern "C++" {

@@ -26,19 +26,6 @@ public:
 };
 }
 namespace paf {
-class PhEvent {
-public:
-    PhEvent();
-    PhEvent(u32 type, u32 mod, u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-    virtual ~PhEvent() {}
-    u32 type;
-    u32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-};
 }
 class vec4;
 enum Locale {};
@@ -7929,13 +7916,6 @@ struct VObj1FF50 {
 };
 struct Q1FF50 { u8 pad0[0x7AC]; VObj1FF50 *obj; };
 struct C505B0 { u8 pad[8]; s32 err; };
-namespace paf {
-class PhScene {
-public:
-    void *GetCamera(s32) const;
-    static const char *WidgetType();
-};
-}
 #endif
 
 #endif

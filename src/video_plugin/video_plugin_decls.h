@@ -27,25 +27,6 @@ public:
 };
 }
 namespace paf {
-class PhEvent {
-public:
-    PhEvent(u32 type, u32 mod, u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-    virtual ~PhEvent() {}
-    u32 type;
-    u32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-};
-}
-namespace paf {
-class PhScene {
-public:
-    PhScene(paf::PhWidget*, paf::PhAppear*);
-    static const char *WidgetType();
-};
 }
 class PSJSExec {
 public:
@@ -2078,7 +2059,6 @@ typedef struct PSJSHeap PSJSHeap;
 typedef struct PSJSObject PSJSObject;
 typedef struct PhApplication PhApplication;
 typedef struct PhButton PhButton;
-typedef struct PhScene PhScene;
 typedef struct Rc_0000504C Rc_0000504C;
 typedef struct Rc_00005294 Rc_00005294;
 typedef struct Str_00001834 Str_00001834;
@@ -2424,9 +2404,6 @@ struct PhApplication {
     void *vptr;
 };
 struct PhButton {
-    void *vptr;
-};
-struct PhScene {
     void *vptr;
 };
 struct Rc_0000504C {

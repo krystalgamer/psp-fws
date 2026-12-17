@@ -2889,10 +2889,6 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00042188);
 
 #if FW_VERSION == 100
 namespace paf {
-class PhText {
-public:
-    static const char *WidgetType();
-};
 }
 struct Wgt119F0 {
     virtual bool IsInherit(const char *);

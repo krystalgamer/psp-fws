@@ -402,7 +402,35 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C140);
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C15C);
 
 
+#if FW_VERSION == 100
+extern "C" char D_000021EC[];
+struct StrAlloc3600 {
+    ~StrAlloc3600() {}
+};
+struct Str3600 {
+    const char *buf;
+    s32 len;
+    Str3600(const char *s, const StrAlloc3600 &a = StrAlloc3600()) : buf(&PRX_ZERO), len(0) {
+        func_000012F0((s32) this, (s32) s);
+    }
+    ~Str3600() {
+        ((Str_000012C0 *) this)->~Str_000012C0();
+    }
+};
+extern "C" void _ZN3paf8PhXmList12ReleaseLabelEii(paf::PhXmList *, int, int);
+extern "C" void func_00003600(paf::PhXmList *arg0) {
+    s32 a0 = M2C_FIELD(arg0, s32 *, 0x338);
+    s32 v1 = M2C_FIELD(arg0, s32 *, 0x33C);
+    s32 end = v1 + (M2C_FIELD(arg0, s32 *, 0x334) - a0) - 1;
+    for (s32 i = v1 - a0; i <= end; i++) {
+        M2C_FIELD(*(void **) arg0, void (**)(paf::PhXmList *, const Str3600 &, s32), 0xB0)(arg0, Str3600(D_000021EC), (i << 16) | 4);
+        M2C_FIELD(*(void **) arg0, void (**)(paf::PhXmList *, const Str3600 &, s32), 0xB0)(arg0, Str3600(D_000021EC), (i << 16) | 5);
+    }
+    _ZN3paf8PhXmList12ReleaseLabelEii(arg0, 0xFFFF, 0x18);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003600);
+#endif
 
 extern "C" void func_0000370C(paf::PhXmList *arg0) {
     s32 var_s0;
@@ -458,7 +486,6 @@ extern "C" void func_000046B8(void) {
     }
 }
 
-namespace paf { class PhScene { public: static const char *WidgetType(); }; }
 extern "C" s32 D_00061E44;
 extern "C" void func_00004B6C(paf::PhWidget *, paf::PhEvent *, void *);
 extern "C" void func_00004C00(paf::PhWidget *, paf::PhEvent *, void *);
@@ -1122,7 +1149,31 @@ extern "C" void func_0000AFB4(paf::PhWidget *arg0) {
     arg0->KillTimerCB(0x1000002);
 }
 
+#if FW_VERSION == 100
+extern "C" {
+extern char D_0005C670[];
+extern char D_0005C684[];
+extern u8 D_00061E30;
+void sceVshCommonGui_D4353F96(const paf::SurfaceRCPtr<paf::Surface> *, const u16 *, s32);
+}
+extern "C" void func_0000B014(paf::PhWidget *arg0) {
+    func_0000BBE4();
+    func_000030DC((s32) &D_0005C2B8);
+    func_000030DC((s32) &D_0005C15C);
+    arg0->KillTimerCB(4);
+    float d = 200.0f;
+    arg0->SetAnim(0x1000003, d, d, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+    {
+        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) D_00061DFC)->GetTexture(D_0005C670);
+        const u16 *msg = scePaf_BB3CBD19((paf::View *) D_00061DFC, D_0005C684, -1);
+        sceVshCommonGui_D4353F96(&tex, msg, 0);
+    }
+    D_00061E30 = 1;
+    vsh::ShowButtonNavigation_Back(true);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000B014);
+#endif
 
 extern u8 D_00061E30;
 extern "C" s32 func_00015BAC(s32, s32, s32);

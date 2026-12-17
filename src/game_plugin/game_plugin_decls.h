@@ -571,14 +571,6 @@ public:
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
-class PhText : public PhWidget {
-public:
-    static const char *WidgetType();
-};
-class PhScene : public PhWidget {
-public:
-    static const char *WidgetType();
-};
 class PhMenuList : public PhWidget {
 public:
     static const char *WidgetType();
@@ -707,17 +699,6 @@ struct GameDelReq {
 #ifdef __cplusplus
 /* layout as in paf (src/paf) */
 namespace paf {
-class PhEvent {
-public:
-    virtual ~PhEvent();
-    u32 type;   /* low 16 bits: event, high 16 bits: modifier */
-    u32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-};
 }
 #endif
 
@@ -808,7 +789,6 @@ typedef struct Mp_00000A78 Mp_00000A78;
 typedef struct Mp_00000AA8 Mp_00000AA8;
 typedef struct PhEvent PhEvent;
 typedef struct PhMenuList PhMenuList;
-typedef struct PhScene PhScene;
 typedef struct PhText PhText;
 typedef struct PhXmList PhXmList;
 typedef struct Rc_00008020 Rc_00008020;
@@ -883,9 +863,6 @@ struct PhMenuList {
     void *vptr;
     u8 pad4[0x1CC];
     paf::PhWidget *unk1D0;
-};
-struct PhScene {
-    void *vptr;
 };
 struct PhText {
     void *vptr;

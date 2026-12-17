@@ -100,14 +100,6 @@ public:
 #endif
     s32 unk6D0;             /* +0x6D0 (1.00): the selected item */
 };
-class PhText : public PhWidget {
-public:
-    static const char *WidgetType();
-};
-class PhScene : public PhWidget {
-public:
-    static const char *WidgetType();
-};
 class PhClock : public PhWidget {
 public:
     struct datetime_t {
@@ -203,17 +195,6 @@ public:
 #ifdef __cplusplus
 /* layout as in paf (src/paf) */
 namespace paf {
-class PhEvent {
-public:
-    virtual ~PhEvent();
-    u32 type;   /* low 16 bits: event, high 16 bits: modifier */
-    u32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-};
 }
 #endif
 
@@ -695,7 +676,6 @@ typedef struct PhEvent PhEvent;
 typedef struct PhList PhList;
 typedef struct PhMenuList PhMenuList;
 typedef struct PhNumSpin PhNumSpin;
-typedef struct PhScene PhScene;
 typedef struct PhSpin PhSpin;
 typedef struct PhText PhText;
 typedef struct PhXmList PhXmList;
@@ -751,9 +731,6 @@ struct PhNumSpin {
     const char *unk4;
     u8 pad8[0x1C8];
     paf::PhWidget *unk1D0;
-};
-struct PhScene {
-    void *vptr;
 };
 struct PhSpin {
     void *vptr;

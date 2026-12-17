@@ -678,7 +678,7 @@ void func_00000AE0(void) {
         D_000017DC->PageOpen("page_3d", 0, 0);
         D_000017DC->PageOpen("page_logo", 0, 0);
         scene = (paf::PhScene *) D_000017DC->PageRoot("page_3d");
-        D_0000176C = scene->GetCamera(0);
+        D_0000176C = (paf::PhCamera *) scene->GetCamera(0);
         D_0000176C->SetPos(vec4(0.0f, 0.0f, 236.0f, 1.0f));
         D_0000176C->SetVirtualScreen(width, height, 236.0f);
 

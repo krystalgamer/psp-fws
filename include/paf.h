@@ -7,6 +7,7 @@
 #include "common.h"
 
 #ifdef __cplusplus
+#pragma interface
 namespace paf { enum PhTextAttrType {}; }
 enum ImageMode {};
 enum ImageOrder {};
@@ -89,6 +90,30 @@ public:
 
 class View;
 class PhWidget;
+
+class PhEvent {
+public:
+    PhEvent();
+    PhEvent(u32 type, s32 arg);
+    PhEvent(u32 type, u32 mod, u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#ifdef PAF_PHEVENT_OUTLINE_DTOR
+    virtual ~PhEvent();
+#else
+    virtual ~PhEvent() {}
+#endif
+    u32 type;   /* low 16 bits: event, high 16 bits: modifier */
+    u32 unk8;
+#ifdef PAF_PHEVENT_ARRAY_PARAMS
+    s32 unkC[4];
+    void *unk1C;
+#else
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+#endif
+};
 
 class PhHandler {
 public:
@@ -240,6 +265,58 @@ public:
     u8 unk200[0x320 - 0x200];
     struct { float x, y, z, w; } unk320;
 #endif
+};
+
+class PhScene : public PhWidget {
+public:
+    PhScene(PhWidget *parent, PhAppear *appear);
+    static const char *WidgetType();
+    PhWidget *GetCamera(int i) const;
+#if FW_VERSION != 100
+    u8 unk4[0x1D0 - sizeof(PhWidget)];
+    s32 unk1D0;
+#endif
+};
+
+class PhFontStyle;
+class PhScroll;
+
+class PhText : public PhWidget {
+public:
+    PhText(PhWidget *parent, PhAppear *appear);
+    virtual ~PhText();
+#if FW_VERSION == 100
+    s32 unk330;
+    u8 unk334;
+    u8 unk335;
+#endif
+    static const char *WidgetType();
+    void ShowCaret(bool);
+    void GetFirstLine() const;
+    s32 GetTextLength() const;
+    s32 GetLineCount() const;
+    s32 GetCurrentPos() const;
+    s32 EraseText(int);
+    void ReleaseSurface();
+    float GetVisibleLines() const;
+    float GetLineHeight() const;
+    float GetTextWidth() const;
+    int EraseText(unsigned int, unsigned int);
+    void RemoveAllAttrs();
+    int SetFontStyle(const PhFontStyle &);
+    void SetSize(const vec4 &);
+    s32 AddAttr(paf::PhTextAttrType, unsigned int, unsigned int);
+    s32 RemoveAttr(paf::PhTextAttrType, unsigned int, unsigned int);
+    void SetFirstLine(float);
+    void EnsureVisible();
+    s32 SetCurrentPos(unsigned int);
+    s32 CharLeft(unsigned int);
+    s32 CharRight(unsigned int);
+    s32 LineUp(unsigned int);
+    s32 LineDown(unsigned int);
+    void SetPrivateSurfacePool(paf::SurfacePool *);
+    void SetSize(float, float, float);
+    void SetVScroll(paf::PhScroll *);
 };
 
 class View {

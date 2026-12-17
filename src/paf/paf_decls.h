@@ -5,6 +5,9 @@
 #include "m2c_macros.h"
 
 #ifdef __cplusplus
+#ifndef PAF_PHEVENT_INLINE_DTOR
+#define PAF_PHEVENT_OUTLINE_DTOR 1
+#endif
 #include "paf.h"
 #include "vsh.h"
 #pragma interface
@@ -572,29 +575,6 @@ struct PafDequeOwner {
     PafDequeRef dq;
 };
 namespace paf {
-class PhEvent {
-public:
-    PhEvent();
-    PhEvent(u32 type, s32 arg);
-    PhEvent(u32 type, u32 mod, u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-#ifdef PAF_PHEVENT_INLINE_DTOR
-    virtual ~PhEvent() {}
-#else
-    virtual ~PhEvent();
-#endif
-    u32 type;   /* low 16 bits: event, high 16 bits: modifier */
-    u32 unk8;
-#ifdef PAF_PHEVENT_ARRAY_PARAMS
-    s32 unkC[4];
-    void *unk1C;
-#else
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-#endif
-};
 }
 #endif
 
@@ -1166,13 +1146,6 @@ public:
 };
 }
 namespace paf {
-class PhScene {
-public:
-    s32 WidgetType();
-    void *GetCamera(int) const;
-};
-}
-namespace paf {
 class PhScroll {
 public:
     s32 WidgetType();
@@ -1191,43 +1164,6 @@ public:
 }
 namespace paf {
 /* vtable _ZTVN3paf6PhTextE is data (D_0019B398 - 8 in 1.00) */
-class PhText : public paf::PhWidget {
-public:
-    void ShowCaret(bool);
-    PhText(paf::PhWidget*, paf::PhAppear*);
-    virtual ~PhText();
-#if FW_VERSION == 100
-    s32 unk330;
-    u8 unk334;
-    u8 unk335;
-#endif
-    s32 WidgetType();
-    void GetFirstLine() const;
-    s32 GetTextLength() const;
-    s32 GetLineCount() const;
-    s32 GetCurrentPos() const;
-    s32 EraseText(int);
-    void ReleaseSurface();
-    float GetVisibleLines() const;
-    float GetLineHeight() const;
-    float GetTextWidth() const;
-    int EraseText(unsigned int, unsigned int);
-    void RemoveAllAttrs();
-    int SetFontStyle(paf::PhFontStyle const&);
-    void SetSize(vec4 const&);
-    s32 AddAttr(paf::PhTextAttrType, unsigned int, unsigned int);
-    s32 RemoveAttr(paf::PhTextAttrType, unsigned int, unsigned int);
-    void SetFirstLine(float);
-    void EnsureVisible();
-    s32 SetCurrentPos(unsigned int);
-    s32 CharLeft(unsigned int);
-    s32 CharRight(unsigned int);
-    s32 LineUp(unsigned int);
-    s32 LineDown(unsigned int);
-    void SetPrivateSurfacePool(paf::SurfacePool*);
-    void SetSize(float, float, float);
-    void SetVScroll(paf::PhScroll*);
-};
 }
 namespace paf {
 class PhTextImpl {
@@ -6221,7 +6157,6 @@ typedef struct PhModel PhModel;
 typedef struct PhNumSpin PhNumSpin;
 typedef struct PhPlane PhPlane;
 typedef struct PhProgress PhProgress;
-typedef struct PhScene PhScene;
 typedef struct PhScroll PhScroll;
 typedef struct PhSpin PhSpin;
 typedef struct PhText PhText;
@@ -6633,9 +6568,6 @@ struct PhPlane {
     void *vptr;
 };
 struct PhProgress {
-    void *vptr;
-};
-struct PhScene {
     void *vptr;
 };
 struct PhScroll {

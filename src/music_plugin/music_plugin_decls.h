@@ -160,6 +160,9 @@ public:
 
     s32 unk4;
     s32 unk8;
+#if FW_VERSION == 100
+    u8 padC[0x410 - 0xC];
+#endif
 };
 #endif
 

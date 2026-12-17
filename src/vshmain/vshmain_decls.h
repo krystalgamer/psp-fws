@@ -1262,24 +1262,6 @@ class Mp_00009514 : public paf::MiconPointee {
 #ifdef __cplusplus
 /* layout as in paf (src/paf); the event code byte at 8 is what this module tests */
 namespace paf {
-class PhEvent {
-public:
-    PhEvent();
-    virtual ~PhEvent();
-    union {
-        u32 type;
-        u16 typeLo; /* low half of type */
-    };
-    union {
-        u32 unk8;
-        u8 code;   /* low byte of unk8 */
-    };
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-};
 }
 #endif
 
@@ -1411,15 +1393,6 @@ struct Unk_D_0003089C {
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
-class PhText : public PhWidget {
-public:
-    static const char *WidgetType();
-    void ReleaseSurface();
-};
-class PhScene : public PhWidget {
-public:
-    PhWidget *GetCamera(int i) const;
-};
 class PhAppearXmItem {
 public:
     static void SetDefaultLabelColor(const vec4 &c);
@@ -1505,7 +1478,6 @@ typedef struct PhEvent PhEvent;
 typedef struct PhList PhList;
 typedef struct PhMicon PhMicon;
 typedef struct PhModel PhModel;
-typedef struct PhScene PhScene;
 typedef struct PhText PhText;
 typedef struct PhXmBar PhXmBar;
 typedef struct Rc_0000F510 Rc_0000F510;
@@ -1573,9 +1545,6 @@ struct PhMicon {
     void *vptr;
 };
 struct PhModel {
-    void *vptr;
-};
-struct PhScene {
     void *vptr;
 };
 struct PhText {

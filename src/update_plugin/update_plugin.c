@@ -2460,7 +2460,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00002024);
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_00002F68(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
-    if (e->typeLo == 0x401) {
+    if (*(u16 *)&e->type == 0x401) {
         if (e->unkC == 0) {
             sceUpdateDownloadAbort();
             func_000019CC(&D_00007A34, 0, 0);
@@ -2471,7 +2471,7 @@ void func_00002F68(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00002F68(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
-    if (e->typeLo == 0x401) {
+    if (*(u16 *)&e->type == 0x401) {
         if (e->unkC == 0) {
             sceUpdateDownloadAbort();
             func_000019CC(&D_00005294, 0, 0);
@@ -2486,7 +2486,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00002F68);
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void func_00001DE0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
-    if ((u32) (arg1->code - 5) >= 2U) {
+    if ((u32) (*(u8 *)&arg1->unk8 - 5) >= 2U) {
 
     } else {
         func_00000AB4(arg0, arg1, arg2);
@@ -2498,7 +2498,7 @@ void func_00001DE0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
 // symbol: func_00001DE0
 
 void func_00001DE0(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
-    if (e->code == 5) {
+    if (*(u8 *)&e->unk8 == 5) {
         func_00000AB4(w, e, arg);
     }
 }

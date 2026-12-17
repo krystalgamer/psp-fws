@@ -161,7 +161,46 @@ INCLUDE_RODATA("nonmatchings/music_plugin_000325F8", D_0005E618);
 INCLUDE_RODATA("nonmatchings/music_plugin_000325F8", D_0005E670);
 
 
+#if FW_VERSION == 100
+extern "C" {
+const char *func_0001B66C(void *, const char *);
+s32 func_000367B4(void *, s32);
+}
+extern "C" s32 func_00033988(void *arg0, void *arg1) {
+    Class_0005CFA0 path((s32) arg0);
+    const char *p = func_0001B66C(&path, "/HIFI/PBLIST.MSF");
+    if (p == 0) {
+        return 0x8000FFFF;
+    }
+    SceIoStat st;
+    if (sceIoGetstat(p, &st) != 0) {
+        return 0x8000FFFF;
+    }
+    if (st.size != 0x4000) {
+        return 1;
+    }
+    Class_0005E7C8 loader;
+    s32 r = loader.Open(p);
+    s32 ok = 0;
+    if (r < 0) {
+        return r;
+    }
+    r = loader.Load();
+    if (r >= 0) {
+        r = func_000367B4(&loader, (s32) arg1);
+        if (r >= 0) {
+            ok = 1;
+        }
+    }
+    loader.Close();
+    if (r < 0) {
+        return r;
+    }
+    return ok == 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00033988);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00033AA8);
 
