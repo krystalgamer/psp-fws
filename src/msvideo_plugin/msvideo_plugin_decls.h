@@ -6480,7 +6480,7 @@ void func_0001A1C4(void *arg0);
 void func_0001A3A0(s32);
 void func_0001A454(s32);
 void func_0001A504(struct Unk_func_0001A504_0 *arg0);
-M2C_UNK func_0001A888(void *, s32);
+void func_0001A888(void *, s32);
 void func_0001AA28(void *arg0);
 void func_0001AB14(s32, s32, void *, M2C_UNK);
 void func_0001AC04(s32, s32, M2C_UNK, M2C_UNK);

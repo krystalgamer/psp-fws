@@ -853,7 +853,51 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00063B28);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+struct Ui19E54 {
+    u8 pad0[0x14];
+    s32 unk14;
+    u8 pad18[0x8];
+    void *player;
+    u8 pad24[0x10];
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C;
+    s32 unk40;
+    s32 unk44;
+    s32 unk48;
+    s32 unk4C;
+    s32 unk50;
+    u8 pad54[0x14];
+    paf::PhProgress *progress;
+    paf::PhWidget *cursor;
+};
+
+extern "C" void func_0001A8D4(s32 *, u32, s32, s32, s32);
+
+extern "C" void func_00019E54(void *self_) {
+    Ui19E54 *self = (Ui19E54 *) self_;
+    if (self->player == 0 || self->unk14 == 0) {
+        return;
+    }
+    float total = (float) (u32) func_00003F78(self->player);
+    if (self->unk34 != 0 || self->unk38 != 0 || self->unk3C != 0) {
+        func_0001A888(self, func_00004D58((s32) self->player));
+        func_0001A8D4((s32 *) self, (u32) (total / 90000.0f), self->unk48, self->unk4C, self->unk50);
+    }
+    if (self->progress != 0) {
+        float cur = (float) (u32) func_00004D58((s32) self->player);
+        self->progress->SetValue(0.0f);
+        self->progress->SetMaxValue(total);
+        if (cur > total) {
+            cur = total;
+        }
+        self->progress->SetValue(cur);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00019E54);
+#endif
 
 #if FW_VERSION == 100
 struct W19FCC {
@@ -1071,7 +1115,38 @@ extern "C" void func_0001A698(void *a0, void *a1, u8 *obj) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001A698);
 #endif
 
+#if FW_VERSION == 100
+struct Prog1A72C {
+    u8 pad[0x320];
+    vec4 size;
+    const vec4 &GetSize() const { return size; }
+};
+
+extern "C" void func_0001A72C(void *self_, u32 pos) {
+    Ui19E54 *self = (Ui19E54 *) self_;
+    if (self->player == 0) {
+        return;
+    }
+    float total = (float) (u32) func_00003F78(self->player);
+    float cur = (float) pos;
+    if (total > 0.0f) {
+        float ratio = cur / total;
+        if (ratio > 1.0f) {
+            ratio = 1.0f;
+        }
+        if (self->progress != 0 && self->cursor != 0) {
+            vec4 p = self->cursor->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+            vec4 sz = ((Prog1A72C *) self->progress)->GetSize();
+            p.x = sz.x * ratio;
+            paf::PhWidget *c = self->cursor;
+            c->SetPos_ontimer(p, 0);
+            c->KillTimerCB(0x1000001);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001A72C);
+#endif
 #endif
 
 #if FW_VERSION == 100
