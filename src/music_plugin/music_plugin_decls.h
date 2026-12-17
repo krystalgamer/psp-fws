@@ -6378,7 +6378,7 @@ u8 func_0004AD84(void *arg0);
 void func_0004AD8C(s32 arg0);
 s32 func_0004AFCC(s32);
 const char *func_0004AF78(s32 arg0);
-void func_0004B03C(s32 arg0);
+s32 func_0004B03C(s32 arg0);
 void func_0004B058(s32 arg0);
 s32 func_0004B074(u32 arg0);
 u32 func_0004B080(s8 arg0);
