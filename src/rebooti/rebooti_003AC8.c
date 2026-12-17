@@ -276,7 +276,60 @@ INCLUDE_RODATA("nonmatchings/rebooti_003AC8", D_0001331C);
 
 INCLUDE_RODATA("nonmatchings/rebooti_003AC8", D_0001333C);
 
-INCLUDE_ASM("nonmatchings/rebooti_003AC8", func_00004608);
+s32 func_000042DC(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
+
+s32 func_00004608(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    s32 ret;
+
+    if (func_00003ED8((SceHeader *)buf) != 0) {
+        buf += 0x40;
+    }
+    if (execInfo->isDecrypted == 0) {
+        ret = func_000042DC(buf, execInfo);
+        if (ret < 0) {
+            Kprintf("../loadcore/loadelf.c:%s:sceKernelCheckExecFile failed: 0x%08x\n", "sceKernelProbeExecutableObject", ret);
+            return ret;
+        }
+    }
+    switch (execInfo->elfType) {
+    case -1:
+    case 0:
+        break;
+    case 1:
+    case 2:
+        func_0000412C(buf, execInfo);
+        execInfo->moduleInfo = (SceModuleInfo *)(buf + execInfo->moduleInfoOffset);
+        execInfo->modInfoAttribute = execInfo->moduleInfo->modAttribute;
+        if (getCop0Reg22() == 0 && execInfo->isDecrypted == 0) {
+            if (execInfo->modInfoAttribute & 0x800) {
+                Kprintf("***** WARNING: ");
+                Kprintf("Cannot load plain VSH module");
+                Kprintf(" *****\n");
+            }
+            switch (execInfo->apiType) {
+            case 0x11:
+            case 0x120:
+            case 0x121:
+            case 0x130:
+            case 0x131:
+            case 0x141:
+            case 0x142:
+                Kprintf("***** WARNING: ");
+                Kprintf("Cannot load plain USER module");
+                Kprintf(" in API 0x%08x ", execInfo->apiType);
+                Kprintf(" *****\n");
+                break;
+            }
+        }
+        break;
+    case 3:
+        func_00003EFC(buf, execInfo);
+        break;
+    default:
+        break;
+    }
+    return 0;
+}
 
 INCLUDE_RODATA("nonmatchings/rebooti_003AC8", D_00013430);
 
@@ -415,7 +468,94 @@ s32 func_00004B30(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/rebooti_003AC8", func_00004F4C);
+static inline u32 read_u32_unaligned(void *p) {
+    u32 val;
+    __asm__ volatile("lwr %0, 0(%1)\n\tlwl %0, 3(%1)" : "=&r"(val) : "r"(p) : "memory");
+    return val;
+}
+
+static inline void write_u32_unaligned(void *p, u32 val) {
+    __asm__ volatile("swr %0, 0(%1)\n\tswl %0, 3(%1)" : : "r"(val), "r"(p) : "memory");
+}
+
+extern const char D_00013508[];
+extern const char D_00013548[];
+
+s32 func_00004F4C(u32 textAddr, u32 dataAddr, SceElf32Rel *rel, s32 count, u32 secAddr, u32 secSize) {
+    s32 i;
+    u32 endAddr = secAddr + secSize;
+
+    for (i = 0; i < count; i++, rel++) {
+        u32 *addr;
+        u32 val;
+        if (rel->r_offset < secAddr || rel->r_offset >= endAddr) {
+            Kprintf("../loadcore/loadelf.c:%s:internal error !\n", "sceKernelApplyElfRelSection");
+            {
+                const char *f = D_0001333C;
+                Kprintf(D_0001331C, f, "sceKernelApplyElfRelSection", 0x909);
+            }
+            sceKernelAssert(0, 0);
+        }
+        if ((((Elf32_Rel *)rel)->r_info >> 8) != 0) {
+            Kprintf(D_00013548, "sceKernelApplyElfRelSection", ((Elf32_Rel *)rel)->r_info >> 8, 0);
+        }
+        addr = (u32 *)(rel->r_offset + dataAddr);
+        {
+            s32 type = rel->r_type;
+            switch (type) {
+            case 0:
+                break;
+            case 1:
+                val = *addr + textAddr;
+                *addr = (*addr & 0xFFFF0000) | (val & 0xFFFF);
+                break;
+            case 2:
+                val = read_u32_unaligned(addr);
+                val += textAddr;
+                write_u32_unaligned(addr, val);
+                break;
+            case 4:
+                val = *addr;
+                val = (val & 0x03FFFFFF) << 2;
+                val |= (u32)addr & 0xF0000000;
+                val += textAddr;
+                *addr = (*addr & 0xFC000000) | ((val << 4) >> 6);
+                break;
+            case 5: {
+                u32 insn = *addr;
+                val = insn << 16;
+                val += *(s16 *)(rel[1].r_offset + dataAddr);
+                val += textAddr;
+                *addr = (insn & 0xFFFF0000) | ((((val >> 15) + 1) >> 1) & 0xFFFF);
+                break;
+            }
+            case 6:
+                val = *addr + textAddr;
+                *addr = (*addr & 0xFFFF0000) | (val & 0xFFFF);
+                break;
+            case 0xFA: {
+                s32 off;
+                val = rel[1].r_offset;
+                val += textAddr;
+                val = (((val >> 15) + 1) >> 1) & 0xFFFF;
+                do {
+                    u32 insn = *addr;
+                    off = ((s32)(insn << 16) >> 14);
+                    *addr = (insn & 0xFFFF0000) | val;
+                    addr = (u32 *)((u32)addr + off);
+                } while (off != 0);
+                rel++;
+                i++;
+                break;
+            }
+            default:
+                Kprintf(D_00013508, "sceKernelApplyElfRelSection", type);
+                break;
+            }
+        }
+    }
+    return 0;
+}
 
 INCLUDE_RODATA("nonmatchings/rebooti_003AC8", D_00013508);
 

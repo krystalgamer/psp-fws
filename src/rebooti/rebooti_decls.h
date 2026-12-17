@@ -4,6 +4,13 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+/* COP0 $22: non-zero when a hardware debugger (DTL-T) is attached */
+static inline u32 getCop0Reg22(void) {
+    u32 v;
+    __asm__ __volatile__("mfc0 %0, $22" : "=r"(v));
+    return v;
+}
+
 #if FW_VERSION == 100
 #define LIBSYM_strcmp __asm__("strcmp")
 #else
