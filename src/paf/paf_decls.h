@@ -1013,19 +1013,6 @@ public:
     int SetValue(unsigned char *);
 };
 }
-namespace paf {
-class PhInfoList {
-public:
-    s32 WidgetType();
-    int SetItemNum(int);
-};
-}
-namespace paf {
-class PhItemSpin {
-public:
-    s32 WidgetType();
-};
-}
 extern "C++" {
 namespace paf {
 void SetFormatStringCallback(wchar_t const *(*)(wchar_t));

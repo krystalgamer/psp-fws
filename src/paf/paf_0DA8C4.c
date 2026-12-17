@@ -1929,8 +1929,8 @@ s32 func_000DE540(void) {
     return D_001A47C0;
 }
 
-s32 paf::PhInfoList::WidgetType() {
-    return D_001A47C0;
+const char *paf::PhInfoList::WidgetType() {
+    return (const char *) D_001A47C0;
 }
 
 #if FW_VERSION == 282
@@ -3669,8 +3669,8 @@ s32 func_000E31BC(void) {
     return D_001A47C8;
 }
 
-s32 paf::PhItemSpin::WidgetType() {
-    return D_001A47C8;
+const char *paf::PhItemSpin::WidgetType() {
+    return (const char *) D_001A47C8;
 }
 
 #if FW_VERSION >= 270 && FW_VERSION < 282

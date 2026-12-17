@@ -58,12 +58,6 @@ public:
 #define PHOTO_WIDGET_CAST(T, W) \
     (((W) != 0 && ((paf::PhWidget *) (W))->vIsInherit(T::WidgetType())) ? (T *) (W) : (T *) 0)
 namespace paf {
-class PhInfoList : public PhWidget {
-public:
-    static const char *WidgetType();
-};
-}
-namespace paf {
 struct ImageExtent {
     ImageExtent() {}
     ImageExtent(s32 w_, s32 h_) : w(w_), h(h_) {}

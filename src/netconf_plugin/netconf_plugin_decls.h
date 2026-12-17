@@ -486,27 +486,11 @@ public:
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
-class PhItemSpin : public PhSpin {
-public:
-    static const char *WidgetType();
-};
-}
-}
-#endif
-
-#ifdef __cplusplus
-extern "C++" {
-namespace paf {
 class PhIPAddr : public PhWidget {
 public:
     static const char *WidgetType();
     int SetValue(unsigned char *addr);
     int GetValue(unsigned char *addr, int size);
-};
-class PhInfoList : public PhWidget {
-public:
-    static const char *WidgetType();
-    int SetItemNum(int n);
 };
 /* checked downcast of a widget (NULL if it is not a T) */
 template <class T> inline T *WidgetCast(PhWidget *w) {

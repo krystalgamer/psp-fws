@@ -693,7 +693,7 @@ void paf::PhXmBar::IconMove(vec4 const& cxxp1, float cxxp2, float cxxp3, bool cx
 void paf::PhXmBar::IconSize(int cxxp1, int cxxp2, vec4 const& cxxp3, float cxxp4, float cxxp5) {
 }
 
-s32 paf::PhItemSpin::WidgetType() {
+const char *paf::PhItemSpin::WidgetType() {
 }
 
 void scePaf_16033F84(void) {
