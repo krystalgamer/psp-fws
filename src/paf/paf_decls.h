@@ -9772,7 +9772,7 @@ void func_000F7440(s32 arg0, s32 arg1);
 #if FW_VERSION == 100
 s32 func_000F7908(void);
 #endif
-M2C_UNK func_000F7938(M2C_UNK, M2C_UNK, s32, s32, M2C_UNK);
+s32 func_000F7938(s32, s16, s32, s32, s32);
 s32 func_000F7CC4(s16 arg0);
 s32 func_000F7D20(void);
 s16 func_000F7E40(s16 arg0, s32 arg1);

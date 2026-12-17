@@ -9667,7 +9667,7 @@ extern u8 func_000D02BC[];
 extern u8 func_000D0364[];
 extern u8 func_000D0310[];
 extern void func_000DBACC(void);
-extern void func_000DCE84(void);
+extern s32 func_000DCE84(s32, s16, s32, s32, s32);
 #if FW_VERSION == 100
 void *func_000EA2F4(void *, u32, u32);
 #else
