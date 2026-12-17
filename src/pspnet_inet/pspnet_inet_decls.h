@@ -1428,10 +1428,33 @@ struct icmp {
     u8 icmp_type;                       /* 0x0 */
     u8 icmp_code;                       /* 0x1 */
     u16 icmp_cksum;                     /* 0x2 */
-    u16 icmp_pmvoid;                    /* 0x4 icmp_hun.ih_pmtu.ipm_void */
-    u16 icmp_nextmtu;                   /* 0x6 icmp_hun.ih_pmtu.ipm_nextmtu */
-    struct ip icmp_ip;                  /* 0x8 icmp_dun.id_ip.idi_ip */
+    union {
+        struct {
+            u16 ipm_void;
+            u16 ipm_nextmtu;
+        } ih_pmtu;
+        struct in_addr ih_gwaddr;
+    } icmp_hun;                         /* 0x4 */
+    union {
+        struct {
+            u32 its_otime;
+            u32 its_rtime;
+            u32 its_ttime;
+        } id_ts;
+        struct {
+            struct ip idi_ip;
+        } id_ip;
+        u32 id_mask;
+    } icmp_dun;                         /* 0x8 */
 };
+#define icmp_pmvoid  icmp_hun.ih_pmtu.ipm_void
+#define icmp_nextmtu icmp_hun.ih_pmtu.ipm_nextmtu
+#define icmp_gwaddr  icmp_hun.ih_gwaddr
+#define icmp_otime   icmp_dun.id_ts.its_otime
+#define icmp_rtime   icmp_dun.id_ts.its_rtime
+#define icmp_ttime   icmp_dun.id_ts.its_ttime
+#define icmp_ip      icmp_dun.id_ip.idi_ip
+#define icmp_mask    icmp_dun.id_mask
 
 struct icmpstat {
     u64 icps_error;
