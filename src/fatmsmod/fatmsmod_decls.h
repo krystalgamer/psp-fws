@@ -504,6 +504,7 @@ extern s32 D_00019E10[26]; /* last driver error per drive, index drive - 'A' */
 extern s32 D_00019E14[];
 extern s32 D_00019E18[];
 extern s8 D_00019E1C;
+extern u32 D_00019E20[];
 extern s8 D_00019E24;
 extern PfDrives D_00019E28;
 extern PfSavedEnt D_00019E2C;

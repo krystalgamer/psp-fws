@@ -1164,7 +1164,79 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00011454);
 
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00009FF4);
+#endif
 
+#if FW_VERSION == 100
+void func_0000A128(void) {
+    s32 i;
+
+    D_00019E04 = 0;
+    for (i = 0; i < D_00019E28.word; i++) {
+        PfVolume *vol;
+        if (D_00027CC8[i] == NULL) {
+            continue;
+        }
+        vol = D_00027CC8[i]->vol;
+        if (vol->flags & 0x4000) {
+            s32 j;
+            vol->flags &= 0x2000;
+            D_00019E14[i] = 0;
+            func_0000793C(&D_0001BCE8, 0, 0x214);
+            D_00019E18[i] = 0;
+            vol->fatBufSector = -1;
+            vol->cwdSector = 0;
+            D_00027CC4[i] = 2;
+            for (j = 0; j < 10; j++) {
+                PfFile *fp = &D_0001BEFC[j];
+                if (fp->drive == (s8)(i + 'A')) {
+                    fp->unk54 = 0;
+                    fp->flags = 0;
+                }
+            }
+            if ((s8)D_000193F8 - 'A' == i) {
+                D_00027804[0] = '\\';
+                D_00027804[1] = 0;
+                vol->unk1C = 0;
+                D_00027934.unk4C = 0;
+                D_00027934.sector = 0;
+                for (j = 0; j < 1; j++) {
+                    D_00019E20[j] = 0;
+                }
+            }
+        }
+        if (vol->flags & 0x2000) {
+            PfDrive *drv = D_00027CC8[i];
+            PfGeometry *geom = drv->geometry;
+            s32 (*initFn)(void) = ((s32 (**)(void))drv->ops)[3];
+            s32 err;
+            D_00019E10[i] = 0;
+            err = initFn();
+            vol->flags &= 0x4800;
+            if (err != 0) {
+                D_00019E10[i] = err;
+                D_00019E08 = 0x1000;
+                continue;
+            }
+            if (geom->bytesPerSector == 0) {
+                vol->flags |= 0x20;
+                continue;
+            }
+            if (geom->bytesPerSector > 0x1000) {
+                vol->flags |= 0x20;
+                continue;
+            }
+            vol->flags |= 1;
+            func_0000AB38(geom, vol);
+            if ((s8)D_000193F8 == (s8)(i + 'A')) {
+                func_00007718(&D_0002790C, geom, 0x28);
+                func_00004FAC();
+            }
+            D_00027DD0[i] = 0;
+            D_00027CC4[i] = 2;
+        }
+    }
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000A128);
 #endif
 
