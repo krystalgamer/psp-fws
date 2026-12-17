@@ -43,9 +43,9 @@ void func_000E9D08(s16 a) {
     func_000FA4F4();
 }
 
-s32 func_000E9E30(s16 a) {
+void func_000E9E30(s16 a) {
     func_000E9E70(a);
-    return func_000FA4F4();
+    func_000FA4F4();
 }
 
 void func_000E9E70(s16 a) {

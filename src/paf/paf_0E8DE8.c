@@ -19,7 +19,7 @@ void func_000E9E70(s16);
 s32 func_000EAA8C(s32, s32);
 void func_000E95C8(s16);
 void func_000E8E40(void);
-s32 func_000E9E30(s16);
+void func_000E9E30(s16);
 void func_000EAD70(void);
 void func_000EADC4(void);
 void func_0013B558(void);

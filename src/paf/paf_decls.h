@@ -9452,7 +9452,11 @@ void func_000E9A68(M2C_UNK **arg0);
 void func_000E9A90(M2C_UNK **arg0);
 void func_000E9AB8(M2C_UNK **arg0);
 s32 func_000E9D4C(void);
+#if FW_VERSION == 100
+void func_000E9E30(s16);
+#else
 M2C_UNK func_000E9E30(s16);
+#endif
 void func_000E9F04(void);
 s32 func_000EA124(s32, s32, s32);
 void func_000EA278(s32 arg0, s16 arg1, s32 arg2);
@@ -9789,7 +9793,7 @@ void func_000FA414(s32 arg0);
 void func_000FA42C(void);
 void func_000FA464(void);
 #if FW_VERSION == 100
-s32 func_000FA4F4(void);
+void func_000FA4F4(void);
 #endif
 #ifdef __cplusplus
 void func_000FA970(void *, vec4 const &, float, float);
