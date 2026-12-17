@@ -1053,13 +1053,54 @@ INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_000302B0);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_00030354);
 
+#if FW_VERSION == 100
+struct E30 {
+    s32 a;
+    u32 b;
+    void *c;
+    void *d;
+    s32 e;
+};
+
+extern "C" s32 func_000304BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    if (((D_00063044[0] != 1) | (arg0 != 1))) {
+        return 0x0A1FAFFC;
+    }
+    if (D_00063044[4] >= 16) {
+        return 0x0A1FAFFE;
+    }
+    s32 r = sceKernelWaitSema(D_00063038, 1, 0);
+    if (r != 0) {
+        return func_00030DE4(r);
+    }
+    D_00063040[D_00063060].e = 1;
+    D_00063040[D_00063060].a = arg1;
+    D_00063040[D_00063060].b = (u32) arg2 >> 2;
+    D_00063040[D_00063060].d = (void *) arg4;
+    D_00063040[D_00063060].c = (void *) arg3;
+    D_00063060 = (D_00063060 + 1) % 16;
+    D_00063044[4]++;
+    r = sceKernelSetEventFlag(D_0006303C, 1);
+    if (r != 0) {
+        return func_00030DE4(r);
+    }
+    r = sceKernelSignalSema(D_00063038, 1);
+    if (r != 0) {
+        return func_00030DE4(r);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_000304BC);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_00030618);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0003082C);
 
+#if FW_VERSION != 100
 struct E30 { s32 a; s32 b; s32 c; s32 d; s32 e; };
+#endif
 extern E30 *D_00063040;
 extern s32 D_00063044[];
 extern s32 D_00063064;
