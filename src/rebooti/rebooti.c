@@ -372,7 +372,105 @@ INCLUDE_RODATA("nonmatchings/rebooti", D_00012A14);
 
 INCLUDE_RODATA("nonmatchings/rebooti", D_00012A34);
 
+#if FW_VERSION == 100
+typedef struct {
+    u32 nameOffset;
+    u8 *buf;
+    u32 size;
+    u32 loadAddr;
+    u32 unk10[4];
+} RbiBootModule;
+
+typedef struct {
+    u32 unk0;
+    u32 unk4;
+    u32 nLoad;
+    u32 nModule;
+    RbiBootModule *modules;
+} RbiBootParam;
+
+typedef struct {
+    u32 unk0[0x10];
+    void *importsInfo; /* 0x40 */
+    u32 importsSize;   /* 0x44 */
+    void *stackTop;    /* 0x48 */
+    void *execInfo0;   /* 0x4C */
+    void *execInfo1;   /* 0x50 */
+    u32 unk54[4];
+    void *decryptFn;   /* 0x64 */
+} RbiSysParam;
+
+typedef struct {
+    SceLoadCoreExecFileInfo info;
+    u8 pad[0xC0 - sizeof(SceLoadCoreExecFileInfo)];
+} RbiExecFileInfo;
+
+extern RbiExecFileInfo D_00017530[2];
+extern const char D_00012A14[];
+extern const char D_00012A34[];
+s32 func_000042DC(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
+s32 func_00004608(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
+s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
+void func_00002F3C(void);
+void func_00002B6C(void);
+void func_00000E4C(u32 entry, s32 argSize, void *argp, u32 sp);
+
+s32 func_00000E6C(RbiBootParam *bootParam, s32 idx, RbiSysParam *sysParam) {
+    u32 args[12];
+    SceLoadCoreExecFileInfo *info = &D_00017530[idx].info;
+    RbiBootModule *mod = &bootParam->modules[idx];
+    u8 *buf = mod->buf;
+    s32 ret;
+
+    info->modeAttribute = 0;
+    info->apiType = 0;
+    func_000042DC(buf, info);
+    ret = func_00004608(buf, info);
+    if (ret < 0) {
+        Kprintf("../loadexec/boot.c:%s:sceKernelProbeExecutableObject failed 0x%08x\n", "kactivate", ret);
+    } else if (info->elfType == 1) {
+        s32 ok = (info->topAddr == 0);
+        if (!ok) {
+            Kprintf(D_00012A14, D_00012A34, "kactivate", 0x224);
+            sceKernelAssert(ok, 0);
+        }
+        if ((*(u16 *)((u8 *)info + 0x58) & 0x1000) != 0) {
+            info->topAddr = mod->loadAddr;
+        } else {
+            Kprintf("../loadexec/boot.c:%s:nModule %d, nLoad %d\n", "kactivate", idx, bootParam->nModule);
+            Kprintf(D_00012A14, D_00012A34, "kactivate", 0x22A);
+            sceKernelAssert(0, 0);
+        }
+    } else {
+        Kprintf(D_00012A14, D_00012A34, "kactivate", 0x22E);
+        sceKernelAssert(0, 0);
+    }
+    sceKernelLoadExecutableObject(buf, info);
+    if (idx == 1) {
+        sysParam->importsInfo = info->importsInfo;
+        sysParam->importsSize = info->importsSize;
+        sysParam->execInfo0 = &D_00017530[0];
+        sysParam->execInfo1 = &D_00017530[1];
+        sysParam->decryptFn = func_000036F4;
+    }
+    func_00002F3C();
+    func_00002B6C();
+    bootParam->nLoad = 2;
+    if (idx == 0) {
+        ((void (*)(s32, void *))info->entryAddr)(4, sysParam);
+    } else if (idx == 1) {
+        args[0] = (u32)bootParam;
+        args[1] = (u32)sysParam;
+        func_00000E4C(info->entryAddr, 8, args, (u32)sysParam->stackTop);
+    } else {
+        Kprintf(D_00012A14, D_00012A34, "kactivate", 0x25D);
+        sceKernelAssert(0, 0);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti", func_00000E6C);
+#endif
 
 INCLUDE_ASM("nonmatchings/rebooti", func_000010E4);
 
