@@ -522,7 +522,163 @@ s32 func_0010273C(Ctx273C *a0, u8 *src, u32 len, u32 maxCnt, s32 limit) {
     return sub->count;
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00102B50_v100);
+typedef struct Dict2B50 Dict2B50;
+struct Dict2B50 {
+    u32 f0;
+    s32 fd;
+};
+typedef struct Elem2B50 Elem2B50;
+struct Elem2B50 {
+    u16 f0;
+    u16 f2;
+    u8 pad4[3];
+    u8 f7;
+    u8 f8[0x34];
+    u8 *f3C;
+};
+typedef struct Slot2B50 Slot2B50;
+struct Slot2B50 {
+    Elem2B50 e[2];
+    u8 f80;
+    u8 f81;
+    u16 f82;
+};
+typedef struct Sub2B50 Sub2B50;
+struct Sub2B50 {
+    u8 buf[100][0x41];
+    u8 pad1964[0x39F0 - 0x1964];
+    Dict2B50 *dict;
+    Slot2B50 prevSlot;
+    u8 pad3A78[0x3B70 - 0x3A78];
+    struct {
+        u8 pad0[8];
+        u16 tbl[0x32];
+    } s3B70;
+    u16 count;
+    u16 pad3BDE;
+    Slot2B50 slots[0x32];
+};
+typedef struct Ctx2B50 Ctx2B50;
+struct Ctx2B50 {
+    u32 f0;
+    Sub2B50 *f4;
+};
+
+s32 func_00102B50_v100(Ctx2B50 *a0, u8 *src, u32 len, u32 maxCnt, s32 limit) {
+    u16 score;
+    Slot2B50 *prevSlot;
+    s32 found;
+    Sub2B50 *sub;
+    u8 *tblBase;
+    u8 *tblPtr;
+    u32 j;
+    u32 tblCnt;
+    Slot2B50 *slot;
+    s32 nFound;
+    u16 idx;
+    Elem2B50 *elem;
+    s32 i;
+    s32 nVar;
+    u8 outBuf[0x20];
+    s32 outLen;
+    u8 c0;
+    u8 c1;
+    u8 prevBuf[0x10];
+    u32 dictOff = 0;
+
+    sub = a0->f4;
+    tblBase = 0;
+    tblPtr = 0;
+    nFound = 0;
+    score = 0;
+    if (sub->count < maxCnt) {
+        idx = sub->count;
+    } else {
+        idx = func_0010597C(sub);
+    }
+    slot = &sub->slots[idx];
+    prevSlot = &sub->prevSlot;
+    if (sub->dict->fd != -1) {
+        tblCnt = func_00104544(sub->dict, prevSlot->e[prevSlot->f81 - 1].f0, &dictOff);
+        if (dictOff == 0) {
+            sub->count = 0;
+            return 0;
+        }
+    } else {
+        tblCnt = func_00103C6C(sub->dict, prevSlot->e[prevSlot->f81 - 1].f0, &tblBase);
+        if (tblBase != 0) {
+            tblPtr = tblBase + 4;
+        }
+    }
+    slot->f81 = 0;
+    slot->f80 = (u8)len;
+    elem = &slot->e[slot->f81];
+    elem->f3C = sub->buf[idx + slot->f81 * 50];
+    nVar = 1;
+    c0 = 0;
+    c1 = 0;
+    if (len != 0) {
+        c0 = src[0];
+        if (len >= 2) {
+            c1 = src[1];
+        }
+    }
+    nVar += func_00105570(c0, c1, prevBuf, 3);
+    for (i = 0; i < nVar; i++) {
+        outLen = func_00103434(i, src, len, prevBuf, outBuf);
+        if (outLen <= 0) continue;
+        found = ((s32 (*)(u8 *, s32, Elem2B50 *, s32))func_000F6208)(outBuf, outLen, elem, (i < 2) ? i : 2);
+        while (found != 0) {
+            score = func_0010164C(elem->f0);
+            for (j = 0; j < tblCnt; j++) {
+                if (sub->dict->fd != -1) {
+                    tblPtr = (u8 *)func_001047F8(sub->dict, dictOff, j);
+                    if (tblPtr == 0) {
+                        sub->count = 0;
+                        return 0;
+                    }
+                    if (((u8 *)&score)[1] == *(tblPtr + 3) && ((u8 *)&score)[0] == *(tblPtr + 2)) {
+                        break;
+                    }
+                } else {
+                    if (((u8 *)&score)[1] == *(tblPtr + (j << 2) + 3) && ((u8 *)&score)[0] == *(tblPtr + (j << 2) + 2)) {
+                        break;
+                    }
+                }
+            }
+            if (j >= tblCnt) {
+                found = ((s32 (*)(u8 *, s32, Elem2B50 *))func_000F62F8)(outBuf, outLen, elem);
+                continue;
+            }
+            elem->f7 = func_0010566C(&elem->f3C[elem->f3C[0] + 1]);
+            *((u8 *)elem + 8) = 0;
+            elem->f0 = score;
+            elem->f2 = 0xFF;
+            slot->f82 = (u16)nFound + 0xB3E;
+            slot->f81 = 1;
+            if (sub->count < maxCnt) {
+                sub->s3B70.tbl[sub->count] = idx;
+                sub->count++;
+            }
+            nFound++;
+            if (nFound >= limit) {
+                return sub->count;
+            }
+            if (sub->count < maxCnt) {
+                idx = sub->count;
+            } else {
+                idx = func_0010597C(sub);
+            }
+            slot = &sub->slots[idx];
+            slot->f81 = 0;
+            elem = &slot->e[slot->f81];
+            elem->f3C = sub->buf[idx + slot->f81 * 50];
+            slot->f80 = (u8)outLen;
+            found = ((s32 (*)(u8 *, s32, Elem2B50 *))func_000F62F8)(outBuf, outLen, elem);
+        }
+    }
+    return sub->count;
+}
 
 typedef struct Slot3160 Slot3160;
 struct Slot3160 {
@@ -1661,7 +1817,134 @@ end:
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00106024);
+extern u8 D_001A16E4[];
+extern u8 D_001A1758[];
+extern u8 D_00135D8C[];
+
+s32 func_00106024(u8 *key3, u8 *entry, u8 *outBuf, u8 *outLen, u8 *outSum) {
+    u8 sum = 0;
+
+    if (entry == 0) {
+        return 0;
+    }
+    if (entry[0] & 0x10) {
+        u8 flags;
+        s32 isKata;
+        u8 nextCh;
+        u8 totalLen;
+        u8 subLen;
+        u8 startIdx;
+        u8 endIdx;
+        u8 *src;
+        s32 i;
+
+        if (outBuf == 0 || outLen == 0 || outSum == 0) {
+            return 0;
+        }
+        *outLen = 0;
+        src = key3;
+        totalLen = entry[0] & 0xF;
+        flags = entry[(entry[0] & 0xF) + 1];
+        isKata = flags & 0x80;
+        subLen = flags & 0xF;
+        for (i = 0; i < 3; i++) {
+            if (key3[i] == 0) break;
+            totalLen++;
+        }
+        nextCh = src[1];
+        if ((flags & 0x40) == 0 && (flags & 0x20) == 0) {
+            u8 *p = entry + (entry[0] & 0xF) + 2;
+            u8 *dst = outBuf;
+            while (*p >= 0x20) {
+                *dst = *p;
+                sum += *p;
+                (*outLen)++;
+                dst++;
+                p++;
+            }
+            startIdx = totalLen - subLen;
+            endIdx = totalLen;
+            if (startIdx >= 3) {
+                src = entry + startIdx - 2;
+                nextCh = src[1];
+            } else {
+                src += startIdx;
+            }
+        } else if ((flags & 0x40) == 0 && (flags & 0x20) != 0) {
+            startIdx = 0;
+            endIdx = subLen;
+        } else {
+            startIdx = 0;
+            endIdx = totalLen;
+        }
+        {
+            u8 *tbl = isKata ? D_001A16E4 : D_001A1758;
+            u8 k;
+            for (k = startIdx; k < endIdx; k++, src++) {
+                if (k == 2) {
+                    nextCh = entry[1];
+                } else if (k == 3) {
+                    src = entry + 1;
+                    nextCh = src[1];
+                } else {
+                    nextCh = src[1];
+                }
+                if (*src == 0xDE || *src == 0xDF) {
+                    continue;
+                }
+                if (k == totalLen - 1) {
+                    nextCh = 0;
+                }
+                {
+                    u8 pair[2];
+                    u8 idx = *src - 0xA6;
+                    pair[0] = tbl[idx * 2];
+                    pair[1] = tbl[idx * 2 + 1];
+                    if (nextCh == 0xDE) {
+                        if (isKata == 0 && *src == 0xB3) {
+                            pair[0] = D_00135D8C[0];
+                            pair[1] = D_00135D8C[1];
+                        } else {
+                            pair[1] += 1;
+                        }
+                    } else if (nextCh == 0xDF) {
+                        pair[1] += 2;
+                    }
+                    func_001056C4(outBuf + *outLen, pair, 2);
+                    *outLen += 2;
+                    sum = sum + pair[0] + pair[1];
+                }
+            }
+        }
+        if ((flags & 0x40) == 0 && (flags & 0x20) != 0) {
+            u8 *p = entry + (entry[0] & 0xF) + 2;
+            u8 *dst = outBuf + *outLen;
+            while (*p >= 0x20) {
+                *dst = *p;
+                sum += *p;
+                (*outLen)++;
+                dst++;
+                p++;
+            }
+        }
+        outBuf[*outLen] = 0;
+    } else {
+        u8 *p = entry + (entry[0] & 0xF) + 1;
+        u32 i;
+        if (*outLen != 0) {
+            for (i = 0; i < *outLen; i++) {
+                sum += *p++;
+            }
+        } else {
+            while (*p >= 0x20) {
+                (*outLen)++;
+                sum += *p++;
+            }
+        }
+    }
+    *outSum = sum;
+    return 1;
+}
 
 typedef struct W74G W74G; struct W74G { u8 h[4]; u8 p[3]; u8 d[0x35]; u8 *f; };
 typedef struct W74H W74H; struct W74H { W74G e[2]; u8 pad; u8 n; };
