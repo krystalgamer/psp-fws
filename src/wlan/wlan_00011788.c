@@ -167,7 +167,69 @@ s32 func_00011E2C(SceWlanMac *mac) {
 INCLUDE_ASM("nonmatchings/wlan_00011788", func_00011F5C);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+typedef struct {
+    u8 pad0[8];
+    s32 type;
+    u8 padC[8];
+    void *unk14;
+    void *unk18;
+} SceWlanMbxMsg;
+
+s32 func_00012630(SceWlanMac *mac, void *msg, void *data);
+s32 func_00017048(SceWlanMac *mac, s32 mode, u32 *arg);
+
+s32 func_000122B8(SceWlanMac *mac, s32 type, u32 *data) {
+    void *rawMsg;
+    u32 timeout;
+    SceWlanMbxMsg *msg;
+    s32 cont;
+    s32 ret = 0;
+
+    do {
+        timeout = 5000000;
+        msg = NULL;
+        if (type == 2) {
+            u32 mask = data[0x30 / 4];
+            s32 i = 0;
+            s32 n = 0;
+            for (; i < 14; i++) {
+                if (mask & (1 << i)) {
+                    n++;
+                }
+            }
+            timeout += (data[0x2C / 4] + data[0x38 / 4] + data[0x34 / 4]) * n * 1000;
+        }
+        sceKernelReceiveMbx(mac->mbx, &rawMsg, &timeout);
+        if (timeout != 0) {
+            msg = rawMsg;
+            if (type == msg->type) {
+                ret = func_00012630(mac, msg, data);
+                cont = 0;
+            } else if ((type == 8 || type == 0xB) && msg->type == 0x202) {
+                msg->type = type;
+                ret = func_00012630(mac, msg, data);
+                cont = 0;
+            } else {
+                if (msg->type == 2 && msg->unk14 != NULL) {
+                    func_000067B8(mac->sc, msg->unk14);
+                }
+                if (msg->type == 0x101 || msg->type == 0x102) {
+                    func_000067B8(mac->sc, msg->unk18);
+                }
+                cont = 1;
+            }
+        } else {
+            ret = func_00017048(mac, type, data);
+            cont = 0;
+        }
+        if (msg != NULL) {
+            func_000067B8(mac->sc, msg);
+        }
+    } while (cont != 0);
+    return ret;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/wlan_00011788", func_000122B8);
 #else
 INCLUDE_ASM("nonmatchings/wlan_00011788", func_000160E0);
