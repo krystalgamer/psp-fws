@@ -3594,12 +3594,6 @@ public:
 #endif
 }
 namespace paf {
-class PhIPAddr {
-public:
-    s32 WidgetType();
-    int GetValue(unsigned char*, int);
-    int SetValue(unsigned char *);
-};
 }
 extern "C++" {
 namespace paf {
@@ -3657,14 +3651,6 @@ public:
 };
 }
 namespace paf {
-class PhProgress {
-public:
-    s32 WidgetType();
-    void SetShadowRender(paf::PhSRender*);
-    int SetValue(float);
-    int SetMaxValue(float);
-    int ChangeValue(float, float, int);
-};
 }
 namespace paf { class PhFontStyle; }
 namespace paf {

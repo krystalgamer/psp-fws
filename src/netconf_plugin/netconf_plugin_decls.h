@@ -486,12 +486,6 @@ public:
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
-class PhIPAddr : public PhWidget {
-public:
-    static const char *WidgetType();
-    int SetValue(unsigned char *addr);
-    int GetValue(unsigned char *addr, int size);
-};
 /* checked downcast of a widget (NULL if it is not a T) */
 template <class T> inline T *WidgetCast(PhWidget *w) {
     if (w != 0 && w->vIsInherit(T::WidgetType())) {

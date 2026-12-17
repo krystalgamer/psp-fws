@@ -419,6 +419,24 @@ public:
     static const char *WidgetType();
 };
 
+class PhSRender;
+
+class PhProgress : public PhWidget {
+public:
+    static const char *WidgetType();
+    void SetShadowRender(PhSRender *);
+    int SetValue(float);
+    int SetMaxValue(float);
+    int ChangeValue(float, float, int);
+};
+
+class PhIPAddr : public PhWidget {
+public:
+    static const char *WidgetType();
+    int SetValue(unsigned char *addr);
+    int GetValue(unsigned char *addr, int size);
+};
+
 class PhText : public PhWidget {
 public:
     PhText(PhWidget *parent, PhAppear *appear);

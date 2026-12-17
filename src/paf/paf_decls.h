@@ -1006,12 +1006,6 @@ public:
 #endif
 }
 namespace paf {
-class PhIPAddr {
-public:
-    s32 WidgetType();
-    int GetValue(unsigned char*, int);
-    int SetValue(unsigned char *);
-};
 }
 extern "C++" {
 namespace paf {
@@ -1069,14 +1063,6 @@ public:
 };
 }
 namespace paf {
-class PhProgress {
-public:
-    s32 WidgetType();
-    void SetShadowRender(paf::PhSRender*);
-    int SetValue(float);
-    int SetMaxValue(float);
-    int ChangeValue(float, float, int);
-};
 }
 namespace paf {
 /* vtable _ZTVN3paf6PhTextE is data (D_0019B398 - 8 in 1.00) */

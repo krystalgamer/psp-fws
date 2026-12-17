@@ -635,11 +635,6 @@ namespace vsh {
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
-class PhProgress : public PhWidget {
-public:
-    static const char *WidgetType();
-    int SetValue(float v);
-};
 }
 }
 extern paf::PhProgress *D_00006CE0;

@@ -97,8 +97,8 @@ s32 func_00066208(void) {
     return D_000E1274;
 }
 
-s32 paf::PhProgress::WidgetType() {
-    return D_000E1274;
+const char *paf::PhProgress::WidgetType() {
+    return (const char *) D_000E1274;
 }
 
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D8D50);

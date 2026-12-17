@@ -1,4 +1,4 @@
-/* cflags: -O2 -fno-reorder-blocks */
+/* cflags: -O2 */
 /* lang: c++ */
 #include "common.h"
 #include "music_plugin_decls.h"
@@ -11,7 +11,40 @@ s32 func_00024FAC(void) {
     return sceIoDopen(buf);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_024FAC", func_00024FD0);
+extern "C" s32 sce_paf_private_toupper(s32);
+extern "C" s32 sce_paf_private_look_ctype_table(s32);
+
+extern "C" s32 func_00024FD0(const char *s) {
+    s32 ret = 0;
+    s32 i = 0;
+    s32 c;
+    while (i < 8) {
+        c = sce_paf_private_toupper(*s);
+        if ((sce_paf_private_look_ctype_table(c) & 4) == 0 && (c < 'A' || c > 'F')) {
+            break;
+        }
+        i++;
+        s++;
+    }
+    if (i >= 8) {
+        c = *s++;
+        if (sce_paf_private_toupper((char) c) == '.') {
+            c = *s++;
+            if (sce_paf_private_toupper((char) c) == 'M') {
+                c = *s++;
+                if (sce_paf_private_toupper((char) c) == 'S') {
+                    c = *s++;
+                    if (sce_paf_private_toupper((char) c) == 'F') {
+                        if (sce_paf_private_toupper(*s) == '\0') {
+                            ret = 1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return ret;
+}
 
 INCLUDE_RODATA("nonmatchings/music_plugin_024FAC", D_0005D7CC);
 
