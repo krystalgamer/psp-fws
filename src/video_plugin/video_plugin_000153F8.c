@@ -483,11 +483,6 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000153F8", D_00042A38);
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000160E0);
 
 #if FW_VERSION == 100
-namespace paf {
-struct PhDispatcher {
-    void SetEventIgnore(int, float, bool);
-};
-}
 struct Sub1629C {
     u32 f0;
     u32 f4;

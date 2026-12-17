@@ -3585,13 +3585,6 @@ public:
     void SetFormat(int, int);
     void SetShadowRender(paf::PhSRender*);
 };
-#if FW_VERSION == 100
-class PhDispatcher {
-public:
-    int SetEventIgnore(int, float, bool);
-    int EventExec(PhEvent *);
-};
-#endif
 }
 namespace paf {
 }
