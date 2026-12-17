@@ -2137,7 +2137,62 @@ INCLUDE_ASM("nonmatchings/umdman", func_000041E0);
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", func_0000452C);
 
+#if FW_VERSION == 100
+s32 func_00004720(void) {
+    SceUmdDrive *drv;
+    s8 unit;
+    s32 ret;
+    s32 intr;
+
+    sceKernelWaitSema(D_0000EB40, 1, NULL);
+    unit = sceUmdManGetUmdDrive(0)->ataDrive->driveId;
+    sceAtaSetDriveStat(unit, 0x40);
+    sceAtaClearDriveStat(unit, 0x10);
+    ret = func_00003994();
+    if (ret != 0) {
+        goto done;
+    }
+    ret = sceUmdManSPKStartStep1();
+    if (ret != 0) {
+        goto done;
+    }
+    ret = sceUmdManSPKStartStep2();
+    if (ret != 0) {
+        goto done;
+    }
+    ret = sceUmdManSPKStartStep3();
+    if (ret != 0) {
+        goto done;
+    }
+    drv = sceUmdManGetUmdDrive(0);
+    ret = sceUmdManSPKStartStep4(drv, 0, 2, 1, 0x16, 0);
+    if (ret != 0) {
+        goto done;
+    }
+    ret = sceUmdManSPKStartStep5();
+done:
+    if (__builtin_expect(ret != 0, 0)) {
+        intr = sceKernelCpuSuspendIntr();
+        if (ret == (s32)0x802110A0 || ret == (s32)0x802110A1) {
+            D_0000EB10 = 0x80210003;
+        } else {
+            D_0000EB10 = ret;
+        }
+        sceKernelCpuResumeIntr(intr);
+    } else {
+        intr = sceKernelCpuSuspendIntr();
+        D_0000EB10 = 0;
+        sceKernelCpuResumeIntr(intr);
+    }
+    sceAtaClearDriveStat(unit, 0x40);
+    sceAtaSetDriveStat(unit, 0x10);
+    sceUmdMan_driver_7E2A680C(2);
+    sceKernelSignalSema(D_0000EB40, 1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman", func_00004720);
+#endif
 #endif
 
 #if FW_VERSION == 100
