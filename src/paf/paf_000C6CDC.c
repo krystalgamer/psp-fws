@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
 #include "common.h"
 #include "paf_decls.h"
 
@@ -190,7 +191,63 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_0011FB10);
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+extern u16 D_001A7DE4;
+extern "C" s32 func_000C7064(const u8 **pp) {
+    const u8 *p = *pp;
+    u8 c = *p++;
+    u16 ret;
+    if (((c < 0x80) | (c >= 0xA0 && c <= 0xDF)) || c >= 0xFD) {
+        ret = c;
+    } else {
+        s32 flag = 0;
+        s32 hi = 0;
+        s32 lo = 0;
+        if (c >= 0x81 && c <= 0x9F) {
+            hi = (c - 0x81) * 2 + 1;
+        } else if (c >= 0xE0 && c <= 0xEF) {
+            hi = (c - 0xC1) * 2 + 1;
+        } else if (c >= 0xF0 && c <= 0xFC) {
+            s32 k = c * 2;
+            flag = 1;
+            if (c < 0xF4) {
+                hi = k - 0x1D9;
+            } else {
+                hi = k - 0x19B;
+            }
+        }
+        if (hi != 0) {
+            c = *p++;
+            if (c >= 0x40 && c <= 0x7E) {
+                lo = c - 0x3F;
+            } else if (c >= 0x80 && c <= 0x9E) {
+                lo = c - 0x40;
+            } else if (c >= 0x9F && c <= 0xFC) {
+                lo = c - 0x9E;
+                hi++;
+            }
+            if (flag != 0) {
+                if (hi == 7) {
+                    hi = 1;
+                } else if (hi == 11) {
+                    hi = 5;
+                } else if (hi == 77) {
+                    hi = 15;
+                }
+            }
+        }
+        if (hi == 0 || lo == 0) {
+            ret = D_001A7DE4;
+        } else {
+            ret = (flag << 15) | ((hi + 0x20) << 8) | (lo + 0x20);
+        }
+    }
+    *pp = p;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C7064);
+#endif
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
@@ -198,7 +255,62 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C9A84);
 #endif
 
 #if FW_VERSION < 151
+#if FW_VERSION == 100
+extern "C" s32 func_000C71E0(const u8 **pp, u16 fb) {
+    const u8 *p = *pp;
+    u8 c = *p++;
+    u16 ret;
+    if (((c < 0x80) | (c >= 0xA0 && c <= 0xDF)) || c >= 0xFD) {
+        ret = c;
+    } else {
+        s32 flag = 0;
+        s32 hi = 0;
+        s32 lo = 0;
+        if (c >= 0x81 && c <= 0x9F) {
+            hi = (c - 0x81) * 2 + 1;
+        } else if (c >= 0xE0 && c <= 0xEF) {
+            hi = (c - 0xC1) * 2 + 1;
+        } else if (c >= 0xF0 && c <= 0xFC) {
+            s32 k = c * 2;
+            flag = 1;
+            if (c < 0xF4) {
+                hi = k - 0x1D9;
+            } else {
+                hi = k - 0x19B;
+            }
+        }
+        if (hi != 0) {
+            c = *p++;
+            if (c >= 0x40 && c <= 0x7E) {
+                lo = c - 0x3F;
+            } else if (c >= 0x80 && c <= 0x9E) {
+                lo = c - 0x40;
+            } else if (c >= 0x9F && c <= 0xFC) {
+                lo = c - 0x9E;
+                hi++;
+            }
+            if (flag != 0) {
+                if (hi == 7) {
+                    hi = 1;
+                } else if (hi == 11) {
+                    hi = 5;
+                } else if (hi == 77) {
+                    hi = 15;
+                }
+            }
+        }
+        if (hi == 0 || lo == 0) {
+            ret = fb;
+        } else {
+            ret = (flag << 15) | ((hi + 0x20) << 8) | (lo + 0x20);
+        }
+    }
+    *pp = p;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C71E0);
+#endif
 #endif
 
 #if FW_VERSION == 282
