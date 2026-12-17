@@ -1580,7 +1580,48 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00005818);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/mpeg_vsh", func_000050D8);
+s32 func_000050D8(SceMpegRingbuffer *rb, u32 p1, u32 p2) {
+    u32 pktSize = rb->iPackSize;
+    u32 base = (u32)rb->pBuf;
+    u32 end = base + pktSize * rb->iPackNum;
+    u32 readPtr = base + pktSize * rb->iRead;
+    u32 writePtr = base + pktSize * rb->iWrite;
+
+    if (p1 < base || p1 > end || p2 < base || p2 > end) {
+        return 0x80618007;
+    }
+    if (writePtr < readPtr) {
+        if (p1 < p2) {
+            return 1;
+        }
+        if (p1 == p2) {
+            return 2;
+        }
+        return 3;
+    }
+    if ((p1 >= base && p1 <= readPtr) && (p2 >= base && p2 <= readPtr)) {
+        if (p1 < p2) {
+            return 1;
+        }
+        if (p1 == p2) {
+            return 2;
+        }
+        return 3;
+    }
+    if ((p1 >= writePtr && p1 <= end) && (p2 >= writePtr && p2 <= end)) {
+        if (p1 < p2) {
+            return 1;
+        }
+        if (p1 == p2) {
+            return 2;
+        }
+        return 3;
+    }
+    if (p1 < p2) {
+        return 3;
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 201
