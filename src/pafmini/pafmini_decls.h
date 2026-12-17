@@ -9172,7 +9172,7 @@ extern u8 D_00136CDD[];
 s32 func_000C3440(s16);
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
-s32 func_000C4080(s32, s32);
+s32 func_000C4080(s16, s16);
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 extern u8 D_0013611A[];
