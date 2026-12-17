@@ -1,3 +1,4 @@
+/* cflags[100]: -O2 -ffunction-sections */
 /* cflags: -O2 -fno-reorder-blocks -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -30,7 +31,68 @@ s32 func_00039210(s32 arg0) {
     return var_v1;
 }
 
+#if FW_VERSION == 100
+struct Track39228 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+};
+struct Ops39228 {
+    s32 (*play)(s32, s32, s32, s32, s32, void *, void *, void *);
+    s32 pad[7];
+    s32 (*seek)(s32, s32 *);
+};
+extern "C" {
+extern s32 D_00062D74;
+s32 func_00038D48(s32, s32);
+s32 func_00038D78(s32);
+void func_00039980(s32, s32 *, s32 *);
+void func_000487A8(void);
+void func_0004882C(void);
+void func_00048890(void);
+void func_000488D4(void);
+}
+extern "C" s32 func_00039228(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    s32 tmp0, tmp4;
+    D_00063070.unk5C = 0;
+    s32 r = func_00038D48(arg1, D_00063070.unk0);
+    if (r != 0) {
+        return r;
+    }
+    if (arg0 == 1) {
+        r = func_00038D78(arg1);
+    }
+    if (r != 0) {
+        return r;
+    }
+    func_00039980(arg2, &tmp0, &tmp4);
+    if (tmp4 != 1) {
+        if (D_00062D74 == 5) {
+            Track39228 *tracks = (Track39228 *) D_00063070.unk1C;
+            r = ((Ops39228 *) D_0006306C)->seek(tracks[arg1 - 1].unk0, &arg3);
+            D_00063070.unk5C = arg3;
+        } else if (arg3 == -1 || arg3 == 0) {
+            Track39228 *tracks = (Track39228 *) D_00063070.unk1C;
+            if (tracks[D_00063070.unk4 - 1].unk8 + 1 != tracks[arg1 - 1].unk8) {
+                r = ((Ops39228 *) D_0006306C)->seek(tracks[arg1 - 1].unk0, &arg3);
+                D_00063070.unk5C = arg3;
+            }
+        }
+    }
+    if (r != 0) {
+        return r;
+    }
+    Track39228 *tracks = (Track39228 *) D_00063070.unk1C;
+    r = ((Ops39228 *) D_0006306C)->play(tracks[arg1 - 1].unk0, arg3, arg4, tmp0, tmp4,
+                                        (void *) func_000487A8, (void *) func_0004882C, (void *) func_00048890);
+    if (r == 0 && arg5 == 1) {
+        func_000488D4();
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00039008", func_00039228);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_00039008", func_0003942C);
 
