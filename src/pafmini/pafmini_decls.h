@@ -7647,7 +7647,7 @@ s16 func_000AF598(u8 *arg0);
 void func_000AF5F4(u8 *arg0, u8 *arg1);
 s16 func_000AF630(s32 arg0, s32 arg1, u8 arg2);
 void func_000AF6B4(s32 arg0, s16 arg1, u8 arg2);
-void func_000AF748(s32 arg0, s16 arg1, u16 arg2);
+void func_000AF748(s32 arg0, s16 arg1, s16 arg2);
 void func_000AF7DC(s32 arg0, s16 arg1);
 void func_000AF820(s32, s32, s32);
 void func_000AF91C(u8 *arg0, u8 *arg1);
@@ -8127,7 +8127,7 @@ u32 func_000D84F8(void *arg0);
 s32 func_000D857C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000D8624(s32, s32, s32);
 s32 func_000D86E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_000D8CB4(s32);
+s32 func_000D8CB4(s16);
 s32 func_000D9E88(void);
 void func_000D9E94(s32 arg0, s32 arg1);
 void func_000DA0C4(void);
@@ -9359,7 +9359,7 @@ void func_000ED940(int, int *);
 extern u8 D_00138094;
 #endif
 #if (FW_VERSION == 100)
-void func_000D2AAC(s32, s32);
+void func_000D2AAC(s16, s16);
 #endif
 #if (FW_VERSION == 100)
 extern u16 D_001360E4;
@@ -9386,7 +9386,7 @@ extern char D_00136490[];
 extern u8 D_00136A90[];
 #endif
 #if (FW_VERSION == 100)
-void func_000D5B74(void);
+s32 func_000D5B74(void);
 #endif
 #if (FW_VERSION == 100)
 extern u8 D_00136361[];
