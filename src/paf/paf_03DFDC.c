@@ -9,6 +9,11 @@ class Loader9 {
 public:
     virtual void vslot0();
     virtual s32 vLoad(void *, u32, s32, s32, s32);
+    virtual void vslot2();
+    virtual void vslot3();
+    virtual void vslot4();
+    virtual void vslot5();
+    virtual s32 vLoadEx(s32, s32, s32, void *, u32, s32, s32);
 };
 extern "C" void *File_AllocLoad(void *, s32, s32, u32 *, s32);
 extern "C" void func_00037D88(s32);
@@ -22,6 +27,20 @@ extern "C" s32 func_0003DFDC(Loader9 *obj, void **path, s32 clamp, u32 max, s32 
     }
     if (clamp != 0) size = (max < size) ? max : size;
     s32 r = obj->vLoad(buf, size, a, b, c);
+    Heap_Free(0, 0, (s32)buf);
+    return r;
+}
+
+extern "C" s32 func_0003E0CC(Loader9 *obj, s32 a1, s32 a2, s32 a3, void **path, s32 clamp, u32 max, s32 a7, s32 a8) {
+    u32 size;
+    void *p = *path;
+    void *buf = File_AllocLoad(p, clamp, 0, &size, 0);
+    if (buf == 0) {
+        func_00037D88(5);
+        return 0;
+    }
+    if (clamp != 0) size = (max < size) ? max : size;
+    s32 r = obj->vLoadEx(a1, a2, a3, buf, size, a7, a8);
     Heap_Free(0, 0, (s32)buf);
     return r;
 }

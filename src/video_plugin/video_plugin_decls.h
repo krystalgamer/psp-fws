@@ -38,11 +38,6 @@ public:
     static int private_free(void*);
 };
 namespace paf {
-class PhApplication {
-public:
-    static int FinishDispList();
-    static int StartDispList();
-};
 }
 extern "C++" {
 namespace vsh {

@@ -27,11 +27,6 @@ namespace vsh {
 }
 }
 namespace paf {
-class PhApplication {
-public:
-    static int FinishDispList();
-    static int StartDispList();
-};
 }
 extern "C++" {
 int netconf_clear_temporary_apcnf();

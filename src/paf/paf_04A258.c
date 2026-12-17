@@ -757,17 +757,76 @@ INCLUDE_RODATA("nonmatchings/paf_04A258", D_001148B0);
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+struct Obj_3BB20 {
+    u8 pad[0x10];
+    s32 f10;
+};
+struct Img_3BB20 {
+    u8 pad[0x38];
+    u32 fmt;
+};
+extern "C" void func_0003BC2C(Img_3BB20 *, s32, s32, s32, s32);
+extern "C" void func_0003BEEC(Img_3BB20 *, s32, s32, s32, s32);
+extern "C" void func_0003C1AC(Img_3BB20 *, s32, s32, s32, s32);
+
+extern "C" s32 func_0003BB20(Obj_3BB20 *self, s32 *p1, Img_3BB20 *img, s32 *p3, s32 unused, s32 a4, s32 *p5) {
+    if (self->f10 == 0) {
+        switch (img->fmt) {
+        case 0:
+        case 1:
+        case 2:
+        case 6:
+            func_0003BC2C(img, a4, *p1, *p3, *p5);
+            return 1;
+        case 3:
+        case 7:
+            func_0003BEEC(img, a4, *p1, *p3, *p5);
+            return 1;
+        case 5:
+            func_0003C1AC(img, a4, *p1, *p3, *p5);
+            return 1;
+        case 4:
+        default:
+            break;
+        }
+    } else {
+        switch (img->fmt) {
+        case 0:
+        case 1:
+        case 2:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+            break;
+        case 3:
+            return ((s32 (*)(Obj_3BB20 *, Img_3BB20 *, s32, s32, s32, s32))func_0003BA5C)(self, img, a4, *p1, *p3, *p5);
+        default:
+            break;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003BB20);
+#endif
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/paf_04A258", D_001716C0);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003BC2C);
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003BEEC);
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003C1AC);
+#if FW_VERSION == 100
+extern const u32 k_vthdr_126FC0[2] = { 0, 0 };
+INCLUDE_RODATA("nonmatchings/paf_04A258", D_001716C0);
+#endif
 #endif
 
 #if FW_VERSION == 100

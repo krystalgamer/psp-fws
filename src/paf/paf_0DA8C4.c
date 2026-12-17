@@ -1545,7 +1545,38 @@ s32 func_000DDA10(char *o, bool b) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DDA10);
 #endif
 
-#if FW_VERSION < 200
+#if FW_VERSION == 100
+vec4 clamp4(const vec4 &, float, float);
+struct Child_841B0 {
+    void **vt;
+    inline void setColor(const vec4 &v) {
+        ((void (*)(void *, const vec4 &))vt[0x50 / 4])(this, v);
+    }
+};
+struct Obj_841B0 {
+    u8 pad00[0x210];
+    vec4 v210;
+    u8 pad220[0x110];
+    s32 f330;
+    u8 pad334[0x98];
+    Child_841B0 *a3CC[4];
+    Child_841B0 *a3DC[6];
+    Child_841B0 *w3F4;
+};
+extern "C" void func_000841B0(Obj_841B0 *self, const vec4 &v) {
+    self->v210 = clamp4(v, 0.0f, 1.0f);
+    if (self->f330 != 0) {
+        for (int i = 0; i < 4; i++) {
+            self->a3CC[i]->setColor(v);
+        }
+        for (int i = 0; i < 6; i++) {
+            self->a3DC[i]->setColor(v);
+        }
+        self->w3F4->setColor(v);
+    }
+}
+extern const u32 k_vthdr_12E520[2] = { 0, 0 };
+#elif FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000841B0);
 #endif
 

@@ -11,7 +11,74 @@ void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001A998);
+struct Text1A998 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
+    virtual void SetText(const VWStr &, s32);
+};
+
+struct Ui1A998 {
+    u8 pad0[0x10];
+    u8 unk10;
+    u8 pad11[0xF];
+    s32 player;
+    u8 pad24[0x10];
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C;
+    u8 pad40[0x24];
+    Text1A998 *text;
+    paf::PhProgress *progress;
+    u8 pad6C[4];
+    u8 unk70;
+};
+
+struct Buf16 {
+    u16 a[8];
+};
+
+struct VWStrLocal_1A998 {
+    VWStr str;
+    s32 unk08[6];
+};
+
+extern "C" {
+    extern const Buf16 D_00047DE0;
+    s32 func_00004B24(s32);
+}
+
+extern "C" void func_0001A998(s32 self_, s32 arg1_) {
+    Ui1A998 *self = (Ui1A998 *) self_;
+    u32 *arg1 = (u32 *) arg1_;
+    if (!self->unk10 || self->player == 0) {
+        return;
+    }
+    if (!self->unk70) {
+        if (func_00004B24(self->player) != -1) {
+            if (self->unk34 != 0 || self->unk38 != 0 || self->unk3C != 0) {
+                func_0001A888(self, arg1[1]);
+            }
+            if (self->text != 0) {
+                Buf16 buf = D_00047DE0;
+                VWStrLocal_1A998 s;
+                s.str.Assign(buf.a);
+                self->text->SetText(s.str, 0);
+            }
+        }
+    }
+    if (self->progress != 0) {
+        self->progress->SetValue((float) arg1[1]);
+    }
+}
 
 #if FW_VERSION == 100
 struct Spin_1AB14 { u8 pad0[0x344]; u32 w344; };

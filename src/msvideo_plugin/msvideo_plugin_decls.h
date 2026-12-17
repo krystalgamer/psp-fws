@@ -19,11 +19,6 @@ namespace vsh {
 }
 }
 namespace paf {
-class PhApplication {
-public:
-    static int FinishDispList();
-    static int StartDispList();
-};
 }
 namespace paf {
 }
@@ -5529,7 +5524,7 @@ void func_000009D0(s32, u8, s32);
 #else
 M2C_UNK func_000009D0(s32, M2C_UNK, M2C_UNK);
 #endif
-s32 func_00000AD0(void);
+void func_00000AD0(void);
 void func_00000BF0(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
 #if FW_VERSION == 100
 void func_00000C38(s32 text, s32 flags, void (*cb)(void));
@@ -6485,7 +6480,7 @@ void func_0001A1C4(void *arg0);
 void func_0001A3A0(s32);
 void func_0001A454(s32);
 void func_0001A504(struct Unk_func_0001A504_0 *arg0);
-M2C_UNK func_0001A888(void *, s32);
+void func_0001A888(void *, s32);
 void func_0001AA28(void *arg0);
 void func_0001AB14(s32, s32, void *, M2C_UNK);
 void func_0001AC04(s32, s32, M2C_UNK, M2C_UNK);

@@ -22,7 +22,48 @@ extern "C" s32 func_0003A1CC(void *self, u32 off) {
     return (r != 0) ? 2 : 0;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_0003A288(s32 dst_, s32 src_, s32 len_) {
+    u8 *dst = (u8 *) dst_;
+    u8 *src = (u8 *) src_;
+    u32 len = (u32) len_;
+    u8 *d = dst;
+    u8 *s = src;
+    if (src == dst) {
+        return;
+    }
+    if (src < dst && dst < src + len) {
+        d = dst + len;
+        u32 step = dst - src;
+        s = src + len;
+        while (dst < d) {
+            if (len < step) {
+                step = len;
+            }
+            d -= step;
+            s -= step;
+            sce_paf_private_memcpy(d, s, step);
+            len -= step;
+        }
+    } else if (dst < src && src < dst + len) {
+        u8 *end = dst + len;
+        u32 step = src - dst;
+        while (d < end) {
+            if (len < step) {
+                step = len;
+            }
+            sce_paf_private_memcpy(d, s, step);
+            d += step;
+            len -= step;
+            s += step;
+        }
+    } else {
+        sce_paf_private_memcpy(dst, src, len);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A1CC", func_0003A288);
+#endif
 
 extern "C" s32 func_0002D220(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);
 

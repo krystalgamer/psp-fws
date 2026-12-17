@@ -43,7 +43,103 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_100_63EB0Dtor", D_00063C38);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_100_63EB0Dtor", D_00063C68);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_100_63EB0Dtor", func_0001C5D0);
+struct WidC5D0 {
+    virtual s32 IsType(void *);
+    u8 pad4[0x10];
+    u32 flags;
+    u8 pad18[0x1CC - 0x18];
+    WidC5D0 *parent;
+    u8 pad1D0[0x1FE - 0x1D0];
+    bool m1FE;
+    bool m1FF;
+    u8 pad200[0x120];
+    vec4 pos320;
+    const vec4 &getPos320() const { return pos320; }
+};
+struct ObjC5D0 {
+    u8 pad0[0x14];
+    WidC5D0 *m14;
+    u8 pad18[0xC];
+    WidC5D0 *m24;
+    WidC5D0 *m28;
+    u8 pad2C[4];
+    vec4 pos30;
+    vec4 pos40;
+    WidC5D0 *m50;
+    u8 pad54[0xC];
+    vec4 pos60;
+    s32 m70;
+};
+struct RcCE9C {
+    virtual void v0();
+    virtual void v4();
+    s32 ref;
+};
+struct RCPtrCE9C {
+    RcCE9C *p;
+    ~RCPtrCE9C() {
+        if (p != 0 && --p->ref <= 0) {
+            p->v4();
+        }
+    }
+};
+struct ObjCE9C {
+    s32 w0;
+    void *view;
+    u8 pad8[0x74 - 8];
+    WidC5D0 *m74;
+    u8 pad78[0x88 - 0x78];
+    RcCE9C *texA[13];
+    RcCE9C *texB[13];
+    u8 padF0[0x10];
+    vec4 pos100;
+};
+extern "C" void *_ZN3paf7PhPlane10WidgetTypeEv();
+extern "C" void *_ZN3paf6PhText10WidgetTypeEv();
+extern "C" void _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(WidC5D0 *, s32, void *, void *);
+extern "C" vec4 _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(WidC5D0 *, WidC5D0 *, const vec4 &);
+extern "C" void _ZN3paf8PhWidget13UpdateCamerasEv(void *);
+struct Wid_1CCA0;
+struct S_1CCA0;
+extern "C" void func_0001CCA0(Wid_1CCA0 *, s32, S_1CCA0 *);
+extern "C" void func_0001CE9C(ObjCE9C *, WidC5D0 *);
+extern "C" void func_0001D61C(void *, WidC5D0 *);
+extern "C" const f32 D_00063E7C;
+
+#define FIND_TYPE_C5D0(field, name, typefn) do { \
+    const char *_nm = name; \
+    self->field = (((paf::PhWidget *)self->m14)->FindChild(_nm, 0) != 0 && \
+                   ((WidC5D0 *)((paf::PhWidget *)self->m14)->FindChild(_nm, 0))->IsType(typefn()) != 0) \
+                  ? (WidC5D0 *)((paf::PhWidget *)self->m14)->FindChild(_nm, 0) : 0; \
+} while (0)
+
+extern "C" void func_0001C5D0(ObjC5D0 *self) {
+    FIND_TYPE_C5D0(m24, "msvideo_mode_info_base", _ZN3paf7PhPlane10WidgetTypeEv);
+    FIND_TYPE_C5D0(m28, "msvideo_mode_info_text", _ZN3paf6PhText10WidgetTypeEv);
+    FIND_TYPE_C5D0(m50, "msvideo_mode_info_icon", _ZN3paf7PhPlane10WidgetTypeEv);
+    self->m70 = 0;
+    if (__builtin_expect(self->m28 != 0, 0)) {
+        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->m28, 0x2000C, (void *)func_0001CCA0, self);
+        self->pos40 = _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(self->m28, 0, vec4(0.0f, 0.0f, 0.0f, D_00063E7C));
+        self->m28->m1FE = false;
+        self->m28->m1FF = false;
+        _ZN3paf8PhWidget13UpdateCamerasEv(self->m28);
+    }
+    if (__builtin_expect(self->m24 != 0, 0)) {
+        self->pos30 = self->m24->getPos320();
+        self->m24->m1FE = false;
+        self->m24->m1FF = false;
+        _ZN3paf8PhWidget13UpdateCamerasEv(self->m24);
+    }
+    if (__builtin_expect(self->m50 != 0, 0)) {
+        self->pos60 = _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(self->m50, 0, vec4(0.0f, 0.0f, 0.0f, D_00063E7C));
+        self->m50->m1FE = false;
+        self->m50->m1FF = false;
+        _ZN3paf8PhWidget13UpdateCamerasEv(self->m50);
+    }
+    func_0001CE9C((ObjCE9C *)self, self->m14);
+    func_0001D61C(self, self->m14);
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_100_63EB0Dtor", func_0001C8A4);
 
@@ -218,7 +314,46 @@ void func_0001CE70(s32 arg0) {
     func_0001D8E4(arg0);
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_100_63EB0Dtor", func_0001CE9C);
+extern "C" s32 _ZN3paf8PhWidget15ReorderChildrenEPKS0_S2_i(WidC5D0 *, WidC5D0 *, WidC5D0 *, s32);
+extern "C" void *_ZN3paf8PhButton10WidgetTypeEv();
+extern "C" RCPtrCE9C _ZNK3paf4View10GetTextureEPKc(void *, const char *);
+extern "C" s32 sce_paf_private_sprintf(char *, const char *, ...);
+extern "C" const char D_00063D9C[];
+extern "C" const char D_00063DB4[];
+extern "C" const char D_00063DC8[];
+extern "C" const char *D_00063D68[13];
+extern "C" const f32 D_00048144;
+
+struct NamesCE9C { const char *n[13]; };
+
+extern "C" void func_0001CE9C(ObjCE9C *self, WidC5D0 *parent) {
+    WidC5D0 *w = (WidC5D0 *)((paf::PhWidget *)parent)->FindChild(D_00063D9C, 0);
+    if (w == 0) return;
+    WidC5D0 *btn = (((paf::PhWidget *)w)->FindChild(D_00063DB4, 0) != 0 &&
+                    ((WidC5D0 *)((paf::PhWidget *)w)->FindChild(D_00063DB4, 0))->IsType(_ZN3paf8PhButton10WidgetTypeEv()) != 0)
+                   ? (WidC5D0 *)((paf::PhWidget *)w)->FindChild(D_00063DB4, 0) : 0;
+    self->m74 = btn;
+    if (__builtin_expect(btn != 0, 0)) {
+        btn->flags &= 0xFFFF000F;
+        self->pos100 = _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(btn, 0, vec4(0.0f, 0.0f, 0.0f, D_00048144));
+    }
+    func_0001D38C((s32)self);
+    _ZN3paf8PhWidget15ReorderChildrenEPKS0_S2_i(w->parent, w, 0, 0x20);
+    NamesCE9C names = *(const NamesCE9C *)D_00063D68;
+    if (self->view == 0) return;
+    for (int i = 0; i < 13; i++) {
+        {
+            RCPtrCE9C t = _ZNK3paf4View10GetTextureEPKc(self->view, names.n[i]);
+            func_0000E7B0((s32)&self->texA[i], (s32)t.p);
+        }
+        char buf[32];
+        sce_paf_private_sprintf(buf, D_00063DC8, names.n[i]);
+        {
+            RCPtrCE9C t = _ZNK3paf4View10GetTextureEPKc(self->view, buf);
+            func_0000E7B0((s32)&self->texB[i], (s32)t.p);
+        }
+    }
+}
 
 extern "C" void func_00018054_v100(s32 a0, s32 a1) __asm__("func_00018054");
 
