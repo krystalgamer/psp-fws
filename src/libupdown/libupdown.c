@@ -732,7 +732,110 @@ check_abort:
 INCLUDE_ASM("nonmatchings/libupdown", func_00000F24);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+extern s32 sceHttpSetConnectTimeOut(s32 id, u32 timeout);
+extern s32 sceHttpCreateRequestWithURL(s32 connId, s32 method, const char *url, u64 contentLen);
+extern s32 sceHttpSendRequest(s32 reqId, const void *data, u32 size);
+extern s32 sceHttpGetStatusCode(s32 reqId, s32 *statusCode);
+extern s32 sceHttpGetContentLength(s32 reqId, u64 *contentLen);
+extern s32 sceHttpGetNetworkErrno(s32 reqId, s32 *err);
+
+s32 func_000011D8(u32 *sizeOut, s32 *errOut) {
+    s32 statusCode = 0;
+    u64 contentLen;
+    UpdNode *node = (UpdNode *)D_000030C4;
+    s32 ret = 0;
+
+    *errOut = 0;
+    if (D_000030A8 == 1) {
+        ret = (s32)0x805F0009;
+        goto check_abort;
+    }
+    if (D_000030B8 != 0) {
+        sceHttpDeleteRequest(D_000030B8);
+        D_000030B8 = 0;
+    }
+    if (D_000030B4 != 0) {
+        sceHttpDeleteConnection(D_000030B4);
+        D_000030B4 = 0;
+    }
+    while (node != NULL) {
+        ret = sceHttpCreateConnectionWithURL(D_000030A0, node->url, 1);
+        if (ret < 0) {
+            continue;
+        }
+        D_000030B4 = ret;
+        ret = sceHttpSetConnectTimeOut(D_000030B4, node->timeout * 1000000);
+        if (ret < 0) {
+            sceHttpDeleteConnection(D_000030B4);
+            D_000030B4 = 0;
+            node = node->next;
+            continue;
+        }
+        ret = sceHttpCreateRequestWithURL(D_000030B4, 2, node->url, 0ULL);
+        if (ret < 0) {
+            sceHttpDeleteConnection(D_000030B4);
+            D_000030B4 = 0;
+            node = node->next;
+            continue;
+        }
+        D_000030B8 = ret;
+        ret = sceHttpSendRequest(D_000030B8, NULL, 0);
+        if (ret < 0) {
+            sceHttpDeleteRequest(D_000030B8);
+            sceHttpDeleteConnection(D_000030B4);
+            D_000030B8 = 0;
+            D_000030B4 = 0;
+            node = node->next;
+            continue;
+        }
+        ret = sceHttpGetStatusCode(D_000030B8, &statusCode);
+        if (ret < 0 || statusCode != 200) {
+            sceHttpDeleteRequest(D_000030B8);
+            sceHttpDeleteConnection(D_000030B4);
+            D_000030B8 = 0;
+            D_000030B4 = 0;
+            node = node->next;
+            continue;
+        }
+        ret = sceHttpGetContentLength(D_000030B8, &contentLen);
+        if (ret < 0 || contentLen > 0xFFFFFFFFULL) {
+            sceHttpDeleteRequest(D_000030B8);
+            sceHttpDeleteConnection(D_000030B4);
+            D_000030B8 = 0;
+            D_000030B4 = 0;
+            node = node->next;
+            continue;
+        }
+        D_00003874 = node;
+        *sizeOut = (u32)contentLen;
+        sceHttpDeleteRequest(D_000030B8);
+        D_000030B8 = 0;
+        break;
+    }
+    if (node == NULL) {
+        *errOut = ret;
+        if (ret == (s32)0x80431063) {
+            if (D_000030B8 != 0) {
+                ret = sceHttpGetNetworkErrno(D_000030B8, errOut);
+                if (ret == 0) {
+                    *errOut |= 0x10000000;
+                }
+            }
+        }
+        ret = (s32)0x805F0007;
+    }
+check_abort:
+    if (D_000030A8 == 1) {
+        ret = (s32)0x805F0009;
+    }
+    if (D_0000386C < 0) {
+        ret = D_0000386C;
+        D_0000386C = 0;
+    }
+    return ret;
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/libupdown", func_000011D8);
 #endif
 
