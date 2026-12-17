@@ -1647,7 +1647,83 @@ s32 func_000B8704(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B8798);
+extern s16 D_00135DD2;
+extern s16 D_00137F96;
+extern u16 D_0013815C;
+extern s16 D_0013815A;
+s16 func_000B4EAC(void);
+void func_000B5EA8(u8 *, u8 *);
+
+s32 func_000B8798(s16 arg0) {
+    s16 r;
+    u8 b1;
+    u8 b2;
+    s16 t;
+    u8 buf[4];
+
+    if ((arg0 == 2 && (D_00137E12 & 0x1000)) || (arg0 == 3 && (D_00137E12 & 0x2000))) {
+        return 0;
+    }
+    (*(s16 *)&D_00138012) = D_00137E12 & 0x1FF;
+    D_001348DA = 0;
+    (*(s16 *)&D_001348D8) = 0;
+    func_000AF5F4(&D_00137FAE, &D_0013801A);
+    D_00135DD2 = 1;
+    func_000AF7DC((s32)buf, 4);
+    D_00137F96 = 3;
+    t = func_000B8B14(2, (s32)&D_00137FAE);
+    if (t == 1) {
+        func_000AF820(4, (s32)&D_00137FA8, (s32)buf);
+    }
+    D_00137F96 = 2, r = func_000B4EAC();
+    if (r == 1) {
+        func_000B5EA8((u8 *)&D_00137FA8, buf);
+    }
+    if (t == 1) {
+        r = t;
+    }
+    D_00137F96 = 6;
+    D_0013815A = D_0013815C;
+    ((struct S_D2B68 *)(D_0013815A * 0x78 + (s32)D_0013817C))->f4 = (*(s16 *)&D_00138012), t = func_000B4EAC();
+    if (t == 1) {
+        func_000B5EA8((u8 *)&D_00137FA8, buf);
+        r = t;
+    }
+    b1 = buf[1];
+    b2 = buf[2];
+    D_00135DD2 = 0;
+    if (r != 1) {
+        return -1;
+    }
+    switch (arg0) {
+        case 0:
+            if (b2 & 8) {
+                return 0;
+            }
+            break;
+        case 1:
+            if ((b2 & 1) && (b1 & 8)) {
+                return 0;
+            }
+            break;
+        case 2:
+            if (b2 & 0x10) {
+                return 0;
+            }
+            break;
+        case 3:
+            if (b2 & 4) {
+                return 0;
+            }
+            break;
+        case 4:
+            if ((b2 & 1) && (b1 & 4)) {
+                return 0;
+            }
+            break;
+    }
+    return -1;
+}
 
 s32 func_000B8A98(u16 arg0) {
     if ((arg0 & 1) && (D_00137E18 >= 0) && (D_00137E18 < 9)) {
@@ -3100,7 +3176,61 @@ s16 func_000C20D8(s32 a, s16 arg1) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C21BC);
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C2C1C);
+struct S_DD6D0 {
+    u8 f00;
+    s8 f01;
+    u8 f02;
+    u8 _03[4];
+    u8 f07;
+    u8 f08[4];
+    u8 f0C[0xD];
+    u8 f19[4];
+};
+
+s16 func_000C2C1C(void *arg0) {
+    s16 i;
+    s16 ret;
+    s16 j;
+    u8 *p19;
+    u8 *p08;
+    u8 *p0C;
+
+    p19 = ((struct S_DD6D0 *)arg0)->f19;
+    p08 = ((struct S_DD6D0 *)arg0)->f08;
+    p0C = ((struct S_DD6D0 *)arg0)->f0C;
+    ret = 0;
+    if (p19[0] != 0) {
+        for (i = 0; i < 4; i++) {
+            if (p19[i] & 0x40) {
+                p08[i] = 0;
+            } else {
+                break;
+            }
+        }
+        if (i > 0) {
+            func_000AF820(4 - i, (s32)(p19 + i), (s32)p19);
+            func_000AF820(4 - i, (s32)(p08 + i), (s32)p08);
+            for (j = 0; j < i; j++) {
+                p19[3 - j] = 0;
+                p08[3 - j] = 0;
+            }
+        }
+        ((struct S_DD6D0 *)arg0)->f02 = (p19[0] != 0) ? (p19[0] & 0x3F) : ((struct S_DD6D0 *)arg0)->f07;
+        if (((struct S_DD6D0 *)arg0)->f01 < 0) {
+            for (j = 0; j < i; j++) {
+                func_000AF820(6, (s32)(p0C + 6), (s32)(p0C + 4));
+                p0C[10] = p0C[11] = 0;
+            }
+        }
+    }
+    if (p19[0] == 0 && (((struct S_DD6D0 *)arg0)->f01 & 0x20)) {
+        if ((p0C[6] & 0xFC) == 0x80 || (p0C[3] != 0 && (p0C[6] & 2))) {
+            func_000BBAF4((s32)arg0);
+            ret++;
+        }
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C2EC0);
 
@@ -3615,7 +3745,75 @@ void func_000C61C8(void) {
     D_0013490C = -0x8000;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C6260);
+struct S_E0D14 {
+    u8 _0[2];
+    u8 f02;
+    u8 _3[4];
+    u8 f07;
+    u8 f08;
+    u8 _9[4];
+    s8 f0D;
+    u8 f0E;
+    u8 f0F;
+};
+
+void func_000C6260(void *arg0) {
+    u8 a;
+    u8 b;
+
+    a = ((struct S_E0D14 *)arg0)->f08;
+    b = ((struct S_E0D14 *)arg0)->f02 - ((struct S_E0D14 *)arg0)->f07;
+    if (b == 0 && ((struct S_E0D14 *)arg0)->f0E != 0) {
+        if ((s8)((struct S_E0D14 *)arg0)->f0E < 0) {
+            a = 8;
+        } else if (((struct S_E0D14 *)arg0)->f0E & 0x40) {
+            a = 1;
+        } else if (((struct S_E0D14 *)arg0)->f0E & 0x20) {
+            a = 0x20;
+        } else if (((struct S_E0D14 *)arg0)->f0E & 0x10) {
+            a = 5;
+        } else if (((struct S_E0D14 *)arg0)->f0E & 8) {
+            if (((struct S_E0D14 *)arg0)->f0D < 0) {
+                a = 0x14;
+            } else {
+                a = 4;
+            }
+        } else if (((struct S_E0D14 *)arg0)->f0E & 4) {
+            a = 0x10;
+        } else if (((struct S_E0D14 *)arg0)->f0E & 2) {
+            a = 2;
+        } else if (((struct S_E0D14 *)arg0)->f0E & 1) {
+            if (((struct S_E0D14 *)arg0)->f0D & 4) {
+                a = 0x16;
+            } else {
+                a = 6;
+            }
+        }
+    } else if (a & 1) {
+        if ((s8)a < 0) {
+            a = 3;
+        } else if (a & 0x40) {
+            a = 8;
+        } else if (a & 0x30) {
+            a = 2;
+        } else if ((a & 8) && (u8)((struct S_E0D14 *)arg0)->f0E == 8 && b == 1) {
+            a = 7;
+        } else if ((a & 4) && ((struct S_E0D14 *)arg0)->f0F != 0) {
+            a = 9;
+        } else {
+            a = 0;
+        }
+    } else if ((a & 0x11) == 0x10) {
+        a = 8;
+    } else if (b != 0) {
+        a = 0;
+    } else if ((a & 0x41) == 0x40) {
+        a = 2;
+    } else {
+        a = 0;
+    }
+    ((struct S_E0D14 *)arg0)->f08 = a;
+}
 
 typedef struct S_C6530 { u8 _0[0xB]; u8 fB; u8 _c[2]; u8 fE; u8 fF; } S_C6530;
 

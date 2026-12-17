@@ -9157,7 +9157,7 @@ extern u8 D_00137F8A;
 extern s16 D_00137F8C;
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
-void func_000C2C1C(struct Q_C3014_S *);
+s16 func_000C2C1C(void *);
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 extern s16 D_00137E1A;
