@@ -24,8 +24,8 @@ s32 func_000F2A44(void) {
     return D_001A4824;
 }
 
-s32 paf::PhXmBar::WidgetType() {
-    return D_001A4824;
+const char *paf::PhXmBar::WidgetType() {
+    return (const char *) D_001A4824;
 }
 
 INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0019B384);

@@ -1115,33 +1115,6 @@ class PhMicon {
 public:
     bool IsPlaying(int) const;
 };
-class PhXmBar : public PhWidget {
-public:
-    int GetFocusedItemIndex(int);
-    void Redraw(int, int);
-    void SetTopAlpha(float, float, float);
-    void SetOtherItemAlpha(float, float, float);
-    void ShowLabel(int, float, float);
-    void HideLabel(int, float, float);
-    void IconMove(const vec4 &, float, float, bool);
-    void UpdateItems(int);
-    void DeleteItem(int, int, float);
-    void InsertItem(int, int);
-    static const char *WidgetType();
-    void AnimIconStop(int, int);
-    void CloseOff(int, int, float, float);
-    void ScrollRight(float, paf::PhEvent *);
-    void ScrollLeft(float, paf::PhEvent *);
-    void ScrollDown(float, paf::PhEvent *);
-    void ScrollUp(float, paf::PhEvent *);
-    void AnimIconPlay(int, int, float);
-    u8 unk4[0x330 - sizeof(paf::PhWidget)];
-    s32 unk330;                 /* 0x330 (1.00; read from a column's entry) */
-    s32 numColumns;             /* 0x334 (1.00) */
-    s32 curList;                /* 0x338 (1.00): index of the focused column (main object's lists[]) */
-    u8 unk33C[0x360 - 0x33C];
-    PhXmBar **columns;          /* 0x360 (1.00) */
-};
 class PhXmList {
 public:
     void BlinkStart(float);
@@ -1433,10 +1406,6 @@ struct ImageAttr {
 class SurfaceBase {
 public:
     int PixelsToBytes(int) const;
-};
-class PhCamera : public PhWidget {
-public:
-    void SetVirtualScreen(float, float, float);
 };
 class Image {
 public:
