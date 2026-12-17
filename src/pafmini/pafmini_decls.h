@@ -9475,7 +9475,7 @@ s32 func_000E86AC(s32, s32);
 #endif
 #endif
 #if (FW_VERSION == 100)
-void func_000E62CC(s32, s32*);
+void func_000E62CC();
 #endif
 #if (FW_VERSION == 100)
 extern u16 D_00144FA2;

@@ -210,7 +210,7 @@ void func_000F6018(void *arg0, s16 arg1, s16 arg2, void *arg3, s16 arg4, s16 arg
         args.unk10 = arg6;
         args.src = arg0;
         args.dst = arg3;
-        func_00100D80(D_0017E870, &args);
+        func_00100D80((struct Ctx_100D80 *)D_0017E870, (struct Arg_100D80 *)&args);
     }
 }
 
@@ -1960,7 +1960,228 @@ s32 func_00100C70(void *arg0) {
     return p;
 }
 
-INCLUDE_ASM("nonmatchings/paf_0F5210", func_00100D80);
+extern "C" u8 D_001A100C[];
+extern "C" u16 D_001A1014[];
+extern "C" u8 D_001A1020[][2];
+extern "C" u16 func_00101838(u8 *, u8);
+
+struct Rec_100D80 {
+    u8 f0;
+    u8 f1[3];
+    u16 f4;
+    u8 f6;
+    u8 f7;
+    u8 f8[1];
+};
+struct Elem_100D80 {
+    u16 f0;
+    u16 f2;
+    u8 f4[3];
+    u8 f7;
+    u8 f8[0x34];
+    u8 *f3C;
+};
+struct Slot_100D80 {
+    struct Elem_100D80 e[2];
+    u8 f80;
+    u8 f81;
+    u16 f82;
+};
+struct Sub_100D80 {
+    u8 pad0[0x39F0];
+    void *dict;
+    struct Slot_100D80 prevSlot;
+};
+struct Ctx_100D80 {
+    u32 f0;
+    struct Sub_100D80 *f4;
+    u32 f8;
+    s32 fC;
+};
+struct Arg_100D80 {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    u8 *f14;
+    u8 *f18;
+};
+
+extern "C" void func_00100D80(struct Ctx_100D80 *ctx, struct Arg_100D80 *arg) {
+    struct Sub_100D80 *sub;
+    struct Rec_100D80 *rec;
+    u16 pos1;
+    u16 pos2;
+    u16 prio;
+    s32 remKey;
+    s32 remStr;
+    s32 tailKey = 0;
+    s32 tailStr = 0;
+    s32 isSpec;
+    u16 flags;
+    s32 j;
+    union {
+        u16 h;
+        struct {
+            u8 a;
+            u8 b;
+        } s;
+    } zero;
+
+    sub = ctx->f4;
+    if (arg->f10 == 0) {
+        func_001022D4((s32)ctx, (s32)arg->f14, arg->f0, (s32)arg->f18, arg->f4);
+        return;
+    }
+    pos1 = func_0010164C(arg->f10);
+    pos2 = pos1;
+    remKey = arg->f0 - arg->f8;
+    remStr = arg->f4 - arg->fC;
+    flags = func_00103AE0(sub->dict, pos2);
+    isSpec = 0;
+    if ((flags & 0x400) || (flags & 0x800) || (flags & 0x1000)) {
+        isSpec = 1;
+    }
+    if (func_001004B4(ctx, arg->f4, func_00100620((s32)arg->f18, arg->f4), 0) == 0) {
+        func_001003B8(ctx);
+    }
+    if (arg->f8 >= 17 || arg->fC >= 51 || arg->f8 == 0 || arg->fC == 0 || remKey >= 17 || remStr >= 51 || (isSpec != 0 && (arg->f0 >= 17 || arg->f4 >= 51))) {
+        zero.h = 0;
+        j = func_00101F5C(ctx->fC, 0);
+        if (j != 0 && (*((u8 *)j + 5) != zero.s.b || *((u8 *)j + 4) != zero.s.a)) {
+            func_00100B0C(ctx, 0, 0, 0, 0, 0, 0);
+        }
+        func_000FB818((s32)ctx);
+        return;
+    }
+    if (arg->fC > 0) {
+        prio = 100;
+        func_00100B0C(ctx, pos1, prio, arg->f14, arg->f8, (s32)arg->f18, arg->fC);
+    }
+    if (remStr > 0) {
+        u16 tailPos;
+        s32 tblLen;
+        s32 matched;
+        s32 dummy;
+        u8 *remKeyPtr;
+
+        remKeyPtr = arg->f14 + arg->f8;
+        tailPos = 0;
+        tailKey = remKey;
+        tblLen = 6;
+        dummy = 0;
+        while (remKey > 0) {
+            matched = 0;
+            for (j = 0; j < tblLen; j++) {
+                if (*(D_001A100C + j) == *(remKeyPtr + remKey - 1)) {
+                    remKey--;
+                    matched = 1;
+                    if (dummy == 0) {
+                        tailPos = D_001A1014[j];
+                    }
+                    break;
+                }
+            }
+            if (!matched) {
+                break;
+            }
+        }
+        if (remKey < 0) {
+            remKey = 0;
+        }
+        tailKey = tailKey - remKey;
+        if (tailKey < 0) {
+            tailKey = 0;
+        }
+        tailStr = remStr;
+        tblLen = 6;
+        matched = 1;
+        while (remStr >= 2 && matched) {
+            matched = 0;
+            for (j = 0; j < tblLen; j++) {
+                if (func_00105748((const s8 *)(arg->f18 + arg->fC + remStr - 2), (const s8 *)D_001A1020[j], 2) == 0) {
+                    remStr -= 2;
+                    matched = 1;
+                    break;
+                }
+            }
+        }
+        if (remStr < 0) {
+            remStr = 0;
+        }
+        tailStr = tailStr - remStr;
+        if (tailStr < 0) {
+            tailStr = 0;
+        }
+        if (remKey != 0 && remStr != 0) {
+            prio = 0xFF;
+            pos1 = func_00101838(arg->f14 + arg->f8, (u8)remKey);
+            if (tailStr == 0) {
+                remKey += tailKey;
+                tailKey = 0;
+            }
+            if (tailKey == 0) {
+                remStr += tailStr;
+                tailStr = 0;
+            }
+            func_00100B0C(ctx, pos1, prio, arg->f14 + arg->f8, remKey, (s32)(arg->f18 + arg->fC), remStr);
+        }
+        if (tailKey != 0 && tailStr != 0) {
+            prio = 0xFF;
+            func_00100B0C(ctx, tailPos, prio, arg->f14 + arg->f8 + remKey, tailKey, (s32)(arg->f18 + arg->fC + remStr), tailStr);
+        }
+    }
+    {
+        s32 nPrev;
+        s32 dstIdx;
+        s32 k;
+
+        if (remStr > 0 && tailStr == 0) {
+            u16 flg = func_00103AE0(sub->dict, pos2);
+            if ((flg & 0x400) || (flg & 0x800)) {
+                nPrev = 2;
+            } else {
+                nPrev = 1;
+            }
+        } else {
+            nPrev = 1;
+        }
+        rec = 0;
+        for (k = 0; k < nPrev; k++) {
+            rec = (struct Rec_100D80 *)func_00101F5C(ctx->fC, (s32)rec);
+            if (rec != 0 && sub != 0) {
+                union {
+                    u16 h;
+                    struct {
+                        u8 a;
+                        u8 b;
+                    } s;
+                } code;
+                u16 flg;
+                code.s.b = *((u8 *)rec + 5);
+                code.s.a = *((u8 *)rec + 4);
+                flg = func_00103AE0(sub->dict, code.h);
+                if (flg & 0x100) {
+                    func_00100B0C(ctx, 0, 0, 0, 0, 0, 0);
+                    code.h = 0;
+                }
+                dstIdx = nPrev - k - 1;
+                func_00105860(&sub->prevSlot.e[dstIdx], 0, 0x40);
+                sub->prevSlot.f81 = (u8)nPrev;
+                sub->prevSlot.e[dstIdx].f0 = code.h;
+                sub->prevSlot.e[dstIdx].f7 = rec->f6;
+                sub->prevSlot.e[dstIdx].f2 = rec->f7;
+                sub->prevSlot.e[dstIdx].f4[0] = rec->f1[0];
+                sub->prevSlot.e[dstIdx].f4[1] = rec->f1[1];
+                sub->prevSlot.e[dstIdx].f4[2] = rec->f1[2];
+                sub->prevSlot.e[dstIdx].f3C = rec->f8;
+            } else {
+                func_000FB818((s32)ctx);
+            }
+        }
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/paf_0F5210", D_001A0DAC);
 

@@ -9919,7 +9919,13 @@ void func_00100CA0(struct Unk_func_00100CA0_0 *arg0);
 s32 func_00100D2C(struct Unk_func_00100D2C_0 *arg0);
 s32 func_00100D40(struct Unk_func_00100D40_0 *arg0);
 s32 func_00100D54(s32);
+#if FW_VERSION == 100
+struct Ctx_100D80;
+struct Arg_100D80;
+void func_00100D80(struct Ctx_100D80 *, struct Arg_100D80 *);
+#else
 void func_00100D80(s32, void *);
+#endif
 u16 func_0010164C(u32);
 M2C_UNK func_00101718(void *);
 void func_001017B4(struct Unk_func_001017B4_0 *arg0);
