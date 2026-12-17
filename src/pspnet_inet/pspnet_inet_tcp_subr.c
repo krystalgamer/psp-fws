@@ -2796,7 +2796,84 @@ void sppp_lcp_check_and_close(struct sppp *sp) {
     D_0002BB24(sp);
 }
 
+#if FW_VERSION == 100
+struct lcp_header {
+    u8 type;
+    u8 ident;
+    u16 len;
+};
+
+s32 func_00026788(struct sppp *sp, struct lcp_header *h, s32 len) {
+    u8 *buf, *r, *p;
+    s32 origlen, rlen;
+
+    len -= 4;
+    origlen = len;
+    buf = r = (u8 *)sceNetMallocInternal(len < 6 ? 6 : len);
+    if (!buf) {
+        return 0;
+    }
+
+    p = (u8 *)(h + 1);
+    for (rlen = 0; len > 1 && p[1]; len -= p[1], p += p[1]) {
+        switch (*p) {
+        case 3:
+        case 0x81:
+        case 0x83:
+            if (len >= 6 && p[1] == 6) {
+                continue;
+            }
+            break;
+        }
+        func_0002C9B8(p, r, p[1]);
+        r += p[1];
+        rlen += p[1];
+    }
+
+    if (rlen) {
+        func_00025638(sp, 0x8021, 4, h->ident, rlen, buf);
+        goto end;
+    }
+
+    p = (u8 *)(h + 1);
+    len = origlen;
+    for (rlen = 0; len > 1 && p[1]; len -= p[1], p += p[1]) {
+        switch (*p) {
+        case 3:
+            sp->unk278 = ((u32)p[2] << 24) | ((u32)p[3] << 16) | ((u32)p[4] << 8) | p[5];
+            sp->ipcp_flags |= 1;
+            continue;
+        case 0x81:
+            sp->unk178 = ((u32)p[2] << 24) | ((u32)p[3] << 16) | ((u32)p[4] << 8) | p[5];
+            sp->ipcp_flags |= 4;
+            continue;
+        case 0x83:
+            sp->unk17C = ((u32)p[2] << 24) | ((u32)p[3] << 16) | ((u32)p[4] << 8) | p[5];
+            sp->ipcp_flags |= 8;
+            continue;
+        }
+        func_0002C9B8(p, r, p[1]);
+        r += p[1];
+        rlen += p[1];
+    }
+
+    if (rlen) {
+        if (++sp->fail_counter[1] >= sp->lcp_max_failure) {
+            func_00025638(sp, 0x8021, 4, h->ident, rlen, buf);
+        } else {
+            func_00025638(sp, 0x8021, 3, h->ident, rlen, buf);
+        }
+    } else {
+        func_00025638(sp, 0x8021, 2, h->ident, origlen, h + 1);
+    }
+
+end:
+    sceNetFreeInternal(buf);
+    return (rlen == 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00026788);
+#endif
 
 void func_00026A94(struct sppp *sp, u8 *h, s32 len) {
     u8 *p;
