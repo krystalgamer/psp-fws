@@ -915,11 +915,34 @@ public:
     struct W8 {
         Class_000644E8 b;
         s32 p;
+        W8() {}
+        W8(const char *s) : b(s) {}
     };
     W8 m44;
-    u8 pad4C[0x140 - 0x4C];
+    u8 f4C;
+    s32 f50;
+    s32 f54;
+    s32 f58;
+    s32 f5C;
+    s32 f60;
+    s32 f64;
+    s32 f68;
+    s32 f6C;
+    s32 f70;
+    s32 f74;
+    s32 f78;
+    u8 f7C;
+    u8 f7D;
+    u8 pad7E[2];
+    u8 m80[0x38];
+    u8 mB8[0x38];
+    u8 padF0[0x10];
+    s32 f100;
+    s32 *f104;
+    u8 m108[0x38];
     Cp_paf m140;
     Cx_00064AD8 m160;
+    Class_00064CE0();
 #endif
     virtual ~Class_00064CE0();
     virtual void vf5();
