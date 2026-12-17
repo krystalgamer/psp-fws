@@ -469,7 +469,49 @@ s32 *func_00045C34(void) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00045C40);
 
+#if FW_VERSION == 100
+struct Self460E0 {
+    s32 unk0;
+    s32 unk4;
+};
+
+extern "C" s32 func_000460E0(void *self_, s32 obj_) {
+    Self460E0 *self = (Self460E0 *) self_;
+    Deletable_45250 *obj = (Deletable_45250 *) obj_;
+    if (obj == 0) {
+        return 0xF1;
+    }
+    Deletable_45250 *p = (Deletable_45250 *) func_00052F7C((void *) obj);
+    if (p != 0) {
+        goto L_del;
+    }
+L1:
+    switch (self->unk4) {
+    case 0:
+        delete (Deletable_45250 *) func_00052F84((void *) obj);
+        break;
+    case 2:
+        delete (Deletable_45250 *) func_00052F84((void *) obj);
+        break;
+    case 3:
+    case 4:
+        break;
+    }
+    delete (Deletable_45250 *) func_00052F8C((void *) obj);
+    delete (Deletable_45250 *) func_00052F94((void *) obj);
+    if (obj == 0) {
+        goto L_ret;
+    }
+    delete obj;
+L_ret:
+    return 0;
+L_del:
+    delete p;
+    goto L1;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_000460E0);
+#endif
 
 extern "C" s32 func_000461E0(s32 arg0, s32 arg1) {
     if (arg1 == 0xFFFF && arg0 == 1) {
