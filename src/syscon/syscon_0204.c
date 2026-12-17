@@ -63,7 +63,83 @@ s32 sceSysconCmdExec(SceSysconPacket *packet, u32 flags) {
     return sceSysconCmdSync(packet, 0);
 }
 
-INCLUDE_ASM("nonmatchings/syscon_0204", sceSysconCmdExecAsync);
+s32 sceSysconCmdExecAsync(SceSysconPacket *packet, u32 flags, s32 (*cb)(SceSysconPacket *, void *), void *argp) {
+    s32 intr;
+    u32 prio;
+    SceSysconPacket *head;
+    SceSysconPacket *next;
+    u32 gp;
+    s32 i;
+
+    if (D_00004600.unk30 != 0) {
+        return 0x80250003;
+    }
+    if (!(flags & 0x100)) {
+        u8 len = packet->tx[1];
+        u32 sum = 0;
+        for (i = 0; i < len; i++) {
+            sum += packet->tx[i];
+        }
+        packet->tx[len] = ~sum;
+        for (i = len + 1; i < 16; i++) {
+            packet->tx[i] = 0xFF;
+        }
+    }
+    for (i = 0; i < 16; i++) {
+        packet->rx[i] = 0xFF;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    packet->status = (flags & 0xFFFF) | 0x10000;
+    packet->semaId = -1;
+    packet->callback = cb;
+    packet->next = NULL;
+    __asm__ volatile("move %0, $gp" : "=r"(gp));
+    packet->gp = gp;
+    packet->argp = argp;
+    prio = packet->tx[0] >> 5;
+    head = D_00004600.queue[0][prio];
+    if (head == NULL) {
+        D_00004600.queue[0][prio] = packet;
+        D_00004600.queue[1][prio] = packet;
+    } else if (flags & 1) {
+        if (__builtin_allegrex_ext(head->status, 17, 2) == 0) {
+            packet->next = head;
+            D_00004600.queue[0][prio] = packet;
+        } else {
+            SceSysconPacket *hn = head->next;
+            packet->next = hn;
+            head->next = packet;
+            if (hn == NULL) {
+                D_00004600.queue[1][prio] = packet;
+            }
+        }
+    } else {
+        D_00004600.queue[1][prio]->next = packet;
+        D_00004600.queue[1][prio] = packet;
+    }
+    if (D_00004600.unk0 == 0 && *(s32 *)D_00004600.pad2C == 0) {
+        next = D_00004600.queue[0][0];
+        if (next != NULL) {
+            if (next == packet && (flags & 2)) {
+                next = NULL;
+            }
+        }
+        if (prio != 0 && (next == NULL || (flags & 1))) {
+            next = D_00004600.queue[0][prio];
+            if (next == packet && (flags & 2)) {
+                next = NULL;
+            }
+        }
+        if (next != NULL) {
+            while ((u32)(sceKernelGetSystemTimeLow() - D_00004600.unk28) < 5)
+                ;
+            D_00004600.unk0 = (s32)next;
+            func_00001D14(next);
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
 
 s32 sceSysconCmdCancel(SceSysconPacket *pkt) {
     s32 intr = sceKernelCpuSuspendIntr();
