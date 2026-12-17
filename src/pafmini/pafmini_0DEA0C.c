@@ -1104,7 +1104,123 @@ s32 func_000E77BC(u8 *p) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E7820);
 
+#if FW_VERSION == 100
+typedef struct Elem_E7C88 Elem_E7C88;
+struct Elem_E7C88 {
+    u16 f0;
+    u16 f2;
+    u8 pad4[3];
+    u8 f7;
+    u8 f8[0x34];
+    u8 *f3C;
+};
+typedef struct Slot_E7C88 Slot_E7C88;
+struct Slot_E7C88 {
+    Elem_E7C88 e[2];
+    u8 f80;
+    u8 f81;
+    u16 f82;
+};
+typedef struct Sub_E7C88 Sub_E7C88;
+struct Sub_E7C88 {
+    u8 buf[100][0x41];
+    u8 pad1964[0x39F4 - 0x1964];
+    u32 f39F4;
+    u8 pad39F8[0x3B70 - 0x39F8];
+    struct {
+        u8 pad0[8];
+        u16 tbl[0x32];
+    } s3B70;
+    u16 count;
+    u16 pad3BDE;
+    Slot_E7C88 slots[0x32];
+};
+typedef struct Ctx_E7C88 Ctx_E7C88;
+struct Ctx_E7C88 {
+    u32 f0;
+    Sub_E7C88 *f4;
+};
+
+extern s32 func_000DB900(u8 *, s32, Elem_E7C88 *, s32);
+extern s32 func_000DB96C(u8 *, s32, Elem_E7C88 *);
+
+s32 func_000E7C88(Ctx_E7C88 *a0, u8 *src, u32 len, u32 maxCnt, s32 limit) {
+    u16 score;
+    void *p39F4;
+    s32 found;
+    Sub_E7C88 *sub = a0->f4;
+    Slot_E7C88 *slot;
+    s32 nFound = 0;
+    u16 idx;
+    Elem_E7C88 *elem;
+    s32 i;
+    s32 nVar;
+    u8 outBuf[0x20];
+    s32 outLen;
+    u8 c0;
+    u8 c1;
+    u8 prevBuf[0x10];
+
+    score = 0;
+    if (sub->count < maxCnt) {
+        idx = sub->count;
+    } else {
+        idx = func_000EAEC8(sub);
+    }
+    slot = &sub->slots[idx];
+    p39F4 = &sub->f39F4;
+    slot->f81 = 0;
+    slot->f80 = (u8)len;
+    elem = &slot->e[slot->f81];
+    elem->f3C = sub->buf[idx + slot->f81 * 50];
+    nVar = 1;
+    c0 = 0;
+    c1 = 0;
+    if (len != 0) {
+        c0 = src[0];
+        if (len >= 2) {
+            c1 = src[1];
+        }
+    }
+    nVar += func_000EAABC(c0, c1, prevBuf, 3);
+    for (i = 0; i < nVar; i++) {
+        outLen = func_000E8980(i, src, len, prevBuf, outBuf);
+        if (outLen <= 0) continue;
+        found = func_000DB900(outBuf, outLen, elem, (i < 2) ? i : 2);
+        while (found != 0) {
+            score = func_000E6B98(elem->f0);
+            elem->f7 = func_000EABB8(&elem->f3C[elem->f3C[0] + 1]);
+            *((u8 *)elem + 8) = 0;
+            elem->f0 = score;
+            elem->f2 = 0xFF;
+            slot->f82 = (u16)nFound + 0x60C;
+            slot->f81 = 1;
+            if (sub->count < maxCnt) {
+                sub->s3B70.tbl[sub->count] = idx;
+                sub->count++;
+            }
+            nFound++;
+            if (nFound >= limit) {
+                return sub->count;
+            }
+            if (sub->count < maxCnt) {
+                idx = sub->count;
+            } else {
+                idx = func_000EAEC8(sub);
+            }
+            slot = &sub->slots[idx];
+            slot->f81 = 0;
+            elem = &slot->e[slot->f81];
+            elem->f3C = sub->buf[idx + slot->f81 * 50];
+            slot->f80 = (u8)outLen;
+            found = func_000DB96C(outBuf, outLen, elem);
+        }
+    }
+    return sub->count;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E7C88);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E809C);
 
@@ -1864,7 +1980,101 @@ void func_000EA500(W69_A500 *a, s32 b) {
     ((void(*)(W69_A500 *,s32,s32))func_000EA2F4)(a, b, a->f);
 }
 
+#if FW_VERSION == 100
+typedef struct Rule_EA554 Rule_EA554;
+struct Rule_EA554 {
+    u32 mask;
+    u8 ch;
+    u8 pad5;
+    s16 cost;
+};
+extern u8 D_000DF104[];
+extern Rule_EA554 D_000DF294[];
+extern u8 D_000DF394[];
+extern u32 D_0010C14C[];
+
+s32 func_000EA554(u8 *s1, u8 *s2, s32 prefixMode, s32 *outScore) {
+    s32 inMulti;
+    s32 score;
+    u8 *start;
+    s32 rule;
+    u8 prev;
+
+    start = s1;
+    inMulti = 0;
+    score = 0;
+    while (*s1 != 0) {
+        rule = 0;
+        if (*s1 != *s2) {
+            if (prefixMode != 0 && *s2 == 0) {
+                break;
+            }
+            if (inMulti == 0 && (rule = D_000DF104[*s1]) != 0) {
+                if (D_000DF294[rule].ch != *s2) {
+                    if (*s1 == 0xC1 && *s2 == 0xC3 && s2[1] == 0xA8) {
+                        rule = 0x11;
+                        s2++;
+                    } else if ((D_000DF394[*s1] & 0x10) && (D_000DF394[s1[1]] & 4) && *s2 == 0xB3 && s1[1] == s2[1]) {
+                        if (*s1 == 0xCC) {
+                            s2++;
+                        } else if (s2[1] != 0) {
+                            switch (*s1) {
+                            case 0xCA:
+                                if (s2[2] != 0xA7) return -1;
+                                break;
+                            case 0xCB:
+                                if (s2[2] != 0xA8) return -1;
+                                break;
+                            case 0xCD:
+                                if (s2[2] != 0xAA) return -1;
+                                break;
+                            case 0xCE:
+                                if (s2[2] != 0xAB) return -1;
+                                break;
+                            default:
+                                return -1;
+                            }
+                            s2 += 2;
+                        }
+                        s1++;
+                        rule = 0x11;
+                    } else {
+                        return -1;
+                    }
+                } else {
+                    if (s1 > start) {
+                        if (D_000DF394[s1[-1]] & 0xC) {
+                            prev = (s1 - start >= 2) ? s1[-2] : 0;
+                        } else {
+                            prev = s1[-1];
+                        }
+                        if (!(D_000DF394[prev] & 2) || (D_0010C14C[prev] & D_000DF294[rule].mask) == 0) {
+                            return -1;
+                        }
+                    }
+                }
+            } else {
+                return -1;
+            }
+        } else {
+            if (inMulti == 0 && D_000DF104[*s1] == 0xB && s1[1] != 0 && (D_000DF394[s2[1]] & 0xC) && !(D_000DF394[s1[1]] & 0xC)) {
+                rule = 0xB;
+                s2++;
+            }
+        }
+        inMulti = (inMulti == 0) ? (D_000DF394[*s1] & 1) : 0;
+        if (rule > 0) {
+            score += D_000DF294[rule].cost;
+        }
+        s1++;
+        s2++;
+    }
+    *outScore = score;
+    return s1 - start;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000EA554);
+#endif
 
 extern s32 func_000EAABC(u8, u8, u8*, s32);
 
