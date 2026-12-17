@@ -1640,7 +1640,8 @@ typedef struct {
     u32 b5 : 1;
     u32 b6 : 1;
     u32 b7 : 1;
-    u32 b8 : 2;
+    u32 b8 : 1;
+    u32 b9 : 1;
     u32 b10 : 1;
     u32 rest : 21;
     u32 unkC;
@@ -1788,8 +1789,93 @@ s32 func_00004258(s32 ep) {
 INCLUDE_ASM("nonmatchings/usb", func_00004258);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_00004280(s32 ep, s32 arg1) {
+    UsbbdHwEpBf *hw = (UsbbdHwEpBf *)&g_usbbdHw.eps[ep];
+    s32 ret1;
+    s32 ret2;
+
+    if (hw->b8 || hw->b9) {
+        if (arg1 == -1) {
+            hw->b8 = 1;
+        } else {
+            hw->b9 = 1;
+        }
+        return -1;
+    }
+
+    ret2 = 0;
+    if (hw->rec->address != 0x80) {
+        UsbbdDmaDesc *desc = hw->desc[hw->unk18];
+        s32 nextIdx = (hw->unk18 == 0);
+        s32 intr = sceKernelCpuSuspendIntr();
+
+        switch (desc->bs) {
+        case 0:
+            desc->bs = 3;
+            hw->b10 = 0;
+            ((volatile u32 *)0xBD800214)[ep * 8] = __builtin_allegrex_ext((u32)hw->desc[nextIdx], 0, 29);
+            hw->unk18 = nextIdx;
+            /* fall through */
+        case 3:
+            ret1 = 0;
+            break;
+        default:
+            ret1 = -1;
+            break;
+        }
+        sceKernelCpuResumeIntrWithSync(intr);
+        if (ret1 != 0) {
+            if (arg1 == -1) {
+                hw->b8 = 1;
+            } else {
+                hw->b9 = 1;
+            }
+        } else {
+            hw->b8 = 0;
+            hw->b9 = 0;
+        }
+    } else {
+        ret1 = 0;
+    }
+
+    if (ep == 0) {
+        hw = (UsbbdHwEpBf *)&g_usbbdHw.eps[9];
+    }
+    if (hw->rec->address != 0) {
+        UsbbdDmaDesc *desc;
+        ((volatile u32 *)0xBD800000)[ep * 8] &= ~8;
+        desc = hw->desc[0];
+        switch (desc->bs) {
+        case 0:
+            desc->bs = 3;
+            hw->b10 = 0;
+            /* fall through */
+        case 3:
+            ret2 = 0;
+            break;
+        default:
+            ret2 = -1;
+            break;
+        }
+        if (ret2 != 0) {
+            if (arg1 == -1) {
+                hw->b8 = 1;
+            } else {
+                hw->b9 = 1;
+            }
+        } else {
+            hw->b8 = 0;
+            hw->b9 = 0;
+        }
+    }
+    return ret2 | ret1;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usb", func_00004280);
+#endif
+
+#if FW_VERSION < 282
 
 #if FW_VERSION == 100
 s32 func_000044AC(UsbbdHwEp *hw) {
