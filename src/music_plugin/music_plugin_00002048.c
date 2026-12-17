@@ -527,7 +527,56 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004C00);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004D80);
 
+#if FW_VERSION == 100
+namespace paf {
+class Framework {
+public:
+    static Framework *Instance();
+    u8 pad0[0x8C];
+    u8 unk8C;
+    u8 pad8D[3];
+    s32 unk90;
+};
+}
+extern "C" {
+extern char D_0005BD54[];
+extern s32 D_00061E00;
+s32 func_000166C4(s32, s32);
+s32 func_00010C84(void);
+void func_000108B4(void);
+void func_00003E94(s32, s32);
+}
+extern "C" void func_00004F9C(paf::PhWidget *arg0, paf::PhEvent *arg1) {
+    if ((arg1->unk8 >> 8) & 0x80) {
+        return;
+    }
+    paf::PhXmList *list = (arg0 != 0 && arg0->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) arg0 : 0;
+    if (M2C_FIELD(list, s32 *, 0x330) < 2 && func_000166C4(D_00061E34, D_00061E14) <= 0) {
+        return;
+    }
+    D_00061E18 = M2C_FIELD(list, s32 *, 0x330) != 0 ? M2C_FIELD(list, s32 *, 0x33C) : -1;
+    s32 item = func_00016850(D_00061E34, D_00061E14, D_00061E18);
+    switch (*(s32 *) (item + 4)) {
+    case 1:
+        ((paf::View *) D_00061E00)->PlaySound(D_0005BD54);
+        D_00061E14 = item;
+        func_000108B4();
+        break;
+    case 2: {
+        s32 r = func_00010C84();
+        if (r == 0) {
+            ((paf::View *) D_00061E00)->PlaySound(D_0005BD54);
+            paf::Framework::Instance()->unk8C = 0;
+        } else {
+            func_00003E94(D_00061E44, r);
+        }
+        break;
+    }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004F9C);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000050F0);
 
@@ -653,14 +702,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000680C);
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000068D4);
 
 #if FW_VERSION == 100
-namespace paf {
-class Framework {
-public:
-    static Framework *Instance();
-    u8 unk0[0x90];
-    s32 unk90;
-};
-}
 extern "C" {
 s32 PAF_Resource_DOMGetNodeChildByPos(s32, s32, s32, s32 *);
 s32 PAF_Resource_DOMGetNodeData(s32);
@@ -1466,7 +1507,47 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C980);
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C994);
 
 
+#if FW_VERSION == 100
+extern "C" {
+extern char D_0005C874[];
+extern char D_0005C890[];
+}
+extern "C" void func_000113E8(s32 arg0) {
+    paf::PhWidget *w1 = ((paf::PhWidget *) D_00061E48)->FindChild(D_0005C874, 0);
+    paf::PhWidget *w2 = ((paf::PhWidget *) D_00061E48)->FindChild(D_0005C890, 0);
+    w1->unk1FE = 0;
+    w1->unk1FF = 0;
+    w1->UpdateCameras();
+    w2->unk1FE = 0;
+    w2->unk1FF = 0;
+    w2->UpdateCameras();
+    w2->vfunc50(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    w2->KillTimerCB(0x1000002);
+    switch (arg0) {
+    case 0:
+        break;
+    case 1:
+        w1->unk1FE = 1;
+        w1->unk1FF = 1;
+        w1->UpdateCameras();
+        w2->unk1FE = 1;
+        w2->unk1FF = 1;
+        w2->UpdateCameras();
+        w2->SetAnim(0x1000002, 250.0f, 0.0f, 0x403, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+        break;
+    case 2:
+        w1->unk1FE = 1;
+        w1->unk1FF = 1;
+        w1->UpdateCameras();
+        w2->unk1FE = 1;
+        w2->unk1FF = 1;
+        w2->UpdateCameras();
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000113E8);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011558);
 

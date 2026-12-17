@@ -59,6 +59,7 @@ public:
 };
 class PhXmList : public PhWidget {
 public:
+    static const char *WidgetType();
     void AnimIconStop(int);
     void PlayerEnd(float);
 };

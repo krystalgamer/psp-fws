@@ -590,7 +590,55 @@ extern "C" s32 func_0001A7BC(s32 arg0, u8 arg1, u32 arg2) {
     return func_0001A80C(arg0, arg1);
 }
 
+#if FW_VERSION == 100
+extern "C" {
+s32 sce_paf_private_rand(void);
+extern double D_0005CF38;
+}
+struct Self1A80C {
+    PAF_VSLOT(00); PAF_VSLOT(01); PAF_VSLOT(02); PAF_VSLOT(03);
+    PAF_VSLOT(04); PAF_VSLOT(05); PAF_VSLOT(06); PAF_VSLOT(07);
+    PAF_VSLOT(08); PAF_VSLOT(09); PAF_VSLOT(0A); PAF_VSLOT(0B);
+    PAF_VSLOT(0C); PAF_VSLOT(0D); PAF_VSLOT(0E); PAF_VSLOT(0F);
+    PAF_VSLOT(10);
+    virtual s32 GetCount();
+    u8 pad4[0x78];
+    s32 *order;
+};
+extern "C" s32 func_0001A80C(s32 self_, s32 enable_) {
+    Self1A80C *self = (Self1A80C *) self_;
+    u8 enable = (u8) enable_;
+    if (self->order != 0) {
+        delete[] self->order;
+        self->order = 0;
+    }
+    if (!enable) {
+        return 0;
+    }
+    s32 n = self->GetCount();
+    if (n <= 0) {
+        return 0;
+    }
+    self->order = new s32[n];
+    if (self->order == 0) {
+        return 0x8007000E;
+    }
+    for (s32 i = 0; i < n; i++) {
+        self->order[i] = i;
+    }
+    for (s32 i = n - 1; i > 0; i--) {
+        s32 j = (s32) ((double) (i + 1) * (double) sce_paf_private_rand() * D_0005CF38);
+        if (j >= 0 && j <= i) {
+            s32 tmp = self->order[i];
+            self->order[i] = self->order[j];
+            self->order[j] = tmp;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_0001A80C);
+#endif
 
 #if FW_VERSION == 100
 struct Obj1A970 {
