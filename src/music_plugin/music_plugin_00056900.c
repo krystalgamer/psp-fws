@@ -100,7 +100,61 @@ void func_00056BE4(s32 arg0) {
 
 }
 
+#if FW_VERSION == 100
+extern "C" {
+s32 func_0005757C(void *, s32, s32, s32 *, s32 *, s32 *);
+s32 func_0005710C(void *, s32, s32, s32 *, s32 *, s32 *);
+s32 func_00056E08(void *, s32, s32, s32 *, s32 *, s32 *);
+s32 func_00041800(s32);
+}
+struct Obj56BEC {
+    void *unk0;
+    void *unk4;
+    void *unk8;
+};
+extern "C" s32 func_00056BEC(Obj56BEC *self, s32 a1, s32 a2, s32 *a3, s32 *a4, u8 *outFlag, s32 *outErr) {
+    if (self->unk0 == 0 || self->unk4 == 0 || self->unk8 == 0) {
+        *outErr = -1;
+        return 0;
+    }
+    if (func_0005757C(self->unk4, a1, a2, a3, a4, outErr) != 0) {
+        if (*a3 + func_00041800(*a4) >= a2) {
+            *outFlag = 1;
+        } else {
+            *outFlag = 0;
+        }
+        *outErr = 0x1000;
+        return 1;
+    }
+    if (*outErr == 0x1007) {
+        return 0;
+    }
+    if (func_0005710C(self->unk8, a1, a2, a3, a4, outErr) != 0) {
+        if (*a3 + func_00041800(*a4) >= a2) {
+            *outFlag = 1;
+        } else {
+            *outFlag = 0;
+        }
+        *outErr = 0x1000;
+        return 1;
+    }
+    if (*outErr == 0x1007) {
+        return 0;
+    }
+    if (func_00056E08(self->unk0, a1, a2, a3, a4, outErr) == 0) {
+        return 0;
+    }
+    if (*a3 + func_00041800(*a4) >= a2) {
+        *outFlag = 1;
+    } else {
+        *outFlag = 0;
+    }
+    *outErr = 0x1000;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00056900", func_00056BEC);
+#endif
 
 Class_00061108::Class_00061108() : unk4(0), unk8(0) {
 }

@@ -256,7 +256,88 @@ extern "C" void func_00054154(void) {
     __asm__ volatile("" : "=m"(x));
 }
 
+#if FW_VERSION == 100
+struct Ev54160 {
+    u32 type;
+    s32 param;
+    s32 unk8;
+};
+struct Base0_54160 {
+    virtual void b0();
+};
+struct Base1_54160 {
+    virtual void b1();
+};
+struct Base4_54160 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10();
+    virtual s32 Stop();
+};
+struct Sub8_54160 : public Base0_54160, public Base4_54160 {};
+struct Sub10_54160 : public Base0_54160, public Base1_54160, public Base4_54160 {};
+struct SubC_54160 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14();
+    virtual s32 v18();
+};
+struct Sub18_54160 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10();
+    virtual void v14();
+};
+struct Sub1C_54160 {
+    virtual void v0(); virtual void v4();
+    virtual void v8();
+};
+struct Self54160 {
+    u8 pad0[8];
+    Sub8_54160 *unk8;
+    SubC_54160 *unkC;
+    Sub10_54160 *unk10;
+    s32 unk14;
+    Sub18_54160 *unk18;
+    Sub1C_54160 *unk1C;
+    long state;
+    u8 pad24[0x13C - 0x24];
+    s32 unk13C;
+};
+extern "C" void func_00054160(Self54160 *self, const Ev54160 *ev_) {
+    Ev54160 ev = *ev_;
+    switch (ev.type) {
+    case 0x20001:
+    case 0x20002:
+    case 0x20004:
+    case 0x20006:
+        break;
+    case 0x20003:
+        if (self->unkC != 0 && self->unkC->v18() != 0) {
+            return;
+        }
+        self->state = 0x200;
+        if (self->unk10 != 0) {
+            self->unk10->Stop();
+        }
+        self->unk8->Stop();
+        break;
+    case 0x20005:
+        if (self->unk1C != 0) {
+            self->unk1C->v8();
+        }
+        break;
+    case 0xFFFFFFFFU:
+        self->unk18->v14();
+        if (self->unk10 != 0) {
+            self->unk10->Stop();
+        }
+        self->unk8->Stop();
+        self->unk13C = ev.param;
+        self->state = 0x1200;
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_052F7C", func_00054160);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_052F7C", func_000542D4);
 
