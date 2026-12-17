@@ -3905,7 +3905,78 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0001A234);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0001A518);
 #endif
 
+#if FW_VERSION == 100
+void func_0001A620(u8 lo, u8 hi, u8 *out1, u8 *out2) {
+    u16 ucs;
+    s32 i;
+    s32 j;
+    s32 found;
+    s32 hi_off;
+
+    if (lo <= 0x80 && hi == 0) {
+        *out1 = lo;
+        *out2 = 0;
+        return;
+    }
+    ucs = lo + (hi << 8);
+    if ((u16)(ucs + 0x9F) < 0x3F) {
+        ucs = ucs - 0xFEC0;
+        *out1 = ucs;
+        *out2 = 0;
+        return;
+    }
+    if (ucs == 0x25A0) {
+        *out1 = 0x81;
+        *out2 = 0xA1;
+        return;
+    }
+    found = 0;
+    for (i = 0; i < 0x54; i++) {
+        if (i >= 8 && i < 15 && i != 12) {
+            continue;
+        }
+        for (j = 0; j < 0x5E; j++) {
+            if (D_00024DC0[i * 0x5E + j] == ucs) {
+                found = 1;
+                break;
+            }
+        }
+        if (found == 1) {
+            break;
+        }
+    }
+    if (!found) {
+        *out1 = 0x81;
+        *out2 = 0xA1;
+        return;
+    }
+    hi_off = 0;
+    if (i < 0x3E) {
+        if (i != 0) {
+            hi_off = i / 2;
+        }
+        ucs = (hi_off << 8) + 0x8140;
+    } else {
+        i -= 0x3E;
+        if (i != 0) {
+            hi_off = i / 2;
+        }
+        ucs = (hi_off << 8) + 0xE040;
+    }
+    if (i & 1) {
+        ucs += 0x5F;
+    } else {
+        if (j >= 0x3F) {
+            j++;
+        }
+    }
+    ucs += j;
+    *out1 = ucs >> 8;
+    *out2 = ucs;
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0001A620);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/fatmsmod_prfile", D_00024BA0);
