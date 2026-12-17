@@ -2135,7 +2135,74 @@ INCLUDE_ASM("nonmatchings/umdman", func_000041E0);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_0000452C(void) {
+    SceUmdDrive *drv;
+    s8 unit = -1;
+    s32 ret;
+    s32 intr;
+
+    sceKernelWaitSema(D_0000EB40, 1, NULL);
+    if (func_00001968() == 0) {
+        drv = sceUmdManStart(0);
+        if (drv == NULL) {
+            intr = sceKernelCpuSuspendIntr();
+            ret = 0x8021100B;
+            D_0000EB10 = ret;
+            sceKernelCpuResumeIntr(intr);
+            goto cleanup;
+        }
+        sceAtaScanDevice(drv->ataDrive);
+        sceAtaSelectDevice(drv->ataDrive->driveId);
+        ret = sceUmdManSPKStartStep0();
+        if (ret != 0) {
+            intr = sceKernelCpuSuspendIntr();
+            D_0000EB10 = 0xA007;
+            sceKernelCpuResumeIntr(intr);
+            goto cleanup;
+        }
+        sceUmdManLPNSetVersion(drv);
+        sceAta_driver_C144826E(sceUmdManRandTranslationReply);
+        func_000019DC(1);
+    }
+    drv = sceUmdManGetUmdDrive(0);
+    unit = drv->ataDrive->driveId;
+    sceAta_driver_C144826E(sceUmdManRandTranslationReply);
+    sceAtaClearDriveStat(unit, 0x10);
+    sceAtaSetDriveStat(unit, 0x40);
+    if (func_0000222C() != 0) {
+        ((u32 *)drv)[4] = 0x10;
+        ((u32 *)drv)[3] = 0x20;
+        while (sceUmdManLPNAssertWakeup() != 0) {
+        }
+    } else {
+        ((u32 *)drv)[4] = 0x20;
+        while (sceUmdManLPNNegateWakeup() != 0) {
+        }
+        ret = 0x802110A0;
+        goto cleanup;
+    }
+    ret = func_00003800(unit);
+    if (ret == 0) {
+        if (((u32 *)drv)[4] == 0x20) {
+            ret = 0x802110A0;
+            goto cleanup;
+        }
+        intr = sceKernelCpuSuspendIntr();
+        D_0000EB10 = 0;
+        sceKernelCpuResumeIntr(intr);
+    }
+cleanup:
+    sceAtaClearDriveStat(unit, 0x40);
+    sceAtaSetDriveStat(unit, 0x10);
+    sceUmdMan_driver_7E2A680C(2);
+    func_000019DC(1);
+    sceKernelSignalSema(D_0000EB40, 1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman", func_0000452C);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00004720(void) {
