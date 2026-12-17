@@ -871,7 +871,11 @@ s32 func_00011430(s32, s32, s32);
 s32 func_000118E4(const char *s);
 s32 func_00012280(void);
 void func_000122FC(void);
+#if FW_VERSION == 100
+s32 func_00012480(const char *path);
+#else
 s32 func_00012480(s32);
+#endif
 s32 func_00012710(s32 mode);
 s32 func_00012788(void);
 s32 func_000128A4(s32, s32);
