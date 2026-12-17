@@ -810,17 +810,19 @@ class Cp_paf {
 public:
     void *p;
     char *base;
-    s32 e8, eC, e10, e14;
+    volatile s32 e8, eC, e10, e14;
     Class_000644E8 m18;
     s32 pad1C;
     Cp_paf() {}
-    Cp_paf(char *b) : base(b) {
-        char **arr = (char **) sce_paf_private_malloc(8);
+    Cp_paf(char *b, u32 n, s32 sz) {
+        base = b;
+        char **arr = (char **) sce_paf_private_malloc(n * 4);
         p = arr;
-        for (u32 i = 0; i < 2; i++) { arr[i] = b; b += 0xC4; }
+        char *cur = b;
+        for (u32 i = 0; i < n; i++) { arr[i] = cur; cur += sz; }
         e8 = 0;
-        eC = 2;
-        e14 = 0xC4;
+        eC = n;
+        e14 = sz;
     }
     ~Cp_paf() { free_a(p); }
 };
