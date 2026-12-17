@@ -14,9 +14,75 @@
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/paf_0E44A0", D_0019A61C);
 
-INCLUDE_ASM("nonmatchings/paf_0E44A0", func_000E44A0);
+struct PhSRender_Lst {
+    virtual ~PhSRender_Lst();
+    s32 f4, f8, fC, f10, f14, f18, f1C;
+    PhSRender_Lst() : f4(1), f8(1), fC(0x1110140), f10(0) {}
+};
+struct PhSPrim_Lst {
+    u8 raw[0xC0];
+    PhSPrim_Lst(PhSRender_Lst &r);
+    int SetStyle(int, int);
+    int SetStyle(int, bool);
+    int SetStyle(int, float);
+};
+struct Alloc_Lst { Alloc_Lst() {} ~Alloc_Lst() {} };
+struct Vec_Lst { u8 raw[0x10]; Vec_Lst(const Alloc_Lst &a = Alloc_Lst()); };
 
-INCLUDE_ASM("nonmatchings/paf_0E44A0", func_000E4728);
+struct PhList_Ctor : public paf::PhWidget {
+    bool f330, f331;
+    u8 pad332[2];
+    float f334;
+    s32 f338, f33C, f340, f344, f348, f34C, f350;
+    float f354, f358, f35C;
+    s32 f360;
+    u8 pad364[0xC];
+    vec4 f370;
+    vec4 f380;
+    PhSRender_Lst f390;
+    PhSPrim_Lst f3B0;
+    PhSPrim_Lst f470;
+    PhSPrim_Lst f530;
+    PhSPrim_Lst f5F0;
+    paf::PhWidget *f6B0;
+    s32 f6B4;
+    Vec_Lst f6B8;
+    virtual ~PhList_Ctor();
+    PhList_Ctor(paf::PhWidget *parent, paf::PhAppear *appear);
+};
+PhList_Ctor::PhList_Ctor(paf::PhWidget *parent, paf::PhAppear *appear)
+    : paf::PhWidget(parent, appear),
+      f330(false), f331(false),
+      f334(23.0f), f338(0), f33C(1), f340(1),
+      f344(0), f348(0), f34C(0), f350(0),
+      f354(0.0f), f358(0.0f), f35C(0.0f), f360(0),
+      f370(0.5f, 0.5f, 0.5f, 1.0f),
+      f380(1.0f, 1.0f, 1.0f, 1.0f),
+      f3B0(f390),
+      f470(*(PhSRender_Lst *)paf::PhAppear::ShadowRender()),
+      f530(f390),
+      f5F0(*(PhSRender_Lst *)paf::PhAppear::ShadowRender()),
+      f6B0(new paf::PhWidget(this, 0)),
+      f6B4(0)
+{
+    ((u8 *)this)[0x1FD] = 0;
+    *(u32 *)((char *)this + 0x14) |= 0x590;
+    UpdateCameras();
+    f3B0.SetStyle(0xF, 0x70);
+    f3B0.SetStyle(0xD, false);
+    f3B0.SetStyle(0x14, 0.0f);
+    f470.SetStyle(0xF, 0x70);
+    f470.SetStyle(0xD, false);
+    f470.SetStyle(0x14, 0.0f);
+    f530.SetStyle(0xF, 0x70);
+    f530.SetStyle(0x18, 2);
+    f530.SetStyle(0xD, false);
+    f530.SetStyle(0x14, 0.0f);
+    f5F0.SetStyle(0xF, 0x70);
+    f5F0.SetStyle(0x18, 2);
+    f5F0.SetStyle(0xD, false);
+    f5F0.SetStyle(0x14, 0.0f);
+}
 
 extern "C" extern M2C_UNK D_0016EE58;
 struct RefObj_19A6C0 {
