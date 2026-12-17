@@ -2025,7 +2025,86 @@ INCLUDE_ASM("nonmatchings/isofs", isofsReadIsoDir);
 
 INCLUDE_ASM("nonmatchings/isofs", sceIsofsCheckVFile);
 
+#if FW_VERSION == 100
+extern const char D_000060F8[];
+static const char k_readdirent_name[20] = "sceIsofsReadDirent";
+IsoDirectory *sceIsofsReadDirent(IsofsDir *dir, SceIoDirent *dirent, s32 *outRet) {
+    u8 dot[2];
+    IsoDirectory *rec;
+    u8 recLen;
+    u32 pad = 0;
+    char *dname;
+
+    memcpy(dot, D_000060F8, 2);
+
+    lookupAssert(dirent != NULL, D_000060FC, k_readdirent_name, 0x5F4);
+    lookupAssert(dir != NULL, D_000060FC, k_readdirent_name, 0x5F5);
+    lookupAssert(dir->isoDir != NULL, D_000060FC, k_readdirent_name, 0x5F6);
+
+    if (dir->isoDir == NULL || dirent == NULL) {
+        *outRet = 0x80010016;
+        return NULL;
+    }
+
+    rec = dir->isoDir;
+    recLen = rec->recLen;
+    dir->dirRecLen += recLen;
+    if (recLen == 0) {
+        if (dir->lbnSize < 2) {
+            *outRet = 0x80010002;
+            return NULL;
+        }
+        if (dir->dirRecLen < 0x800) {
+            pad = 0x800 - dir->dirRecLen;
+        } else if (dir->dirRecLen > 0x800) {
+            pad = (((dir->dirRecLen >> 11) + 1) << 11) - dir->dirRecLen;
+        }
+        dir->dirRecLen += pad;
+        dir->lbnSize--;
+        return (IsoDirectory *)((u8 *)rec + pad);
+    }
+
+    dname = dirent->d_name;
+    if (memcmp(rec->name, dot, 1) == 0) {
+        SceOff sz;
+        dname[0] = '.';
+        dname[1] = '\0';
+        sz = (u32)(((u8 *)rec)[10] | (((u8 *)rec)[11] << 8) | (((u8 *)rec)[12] << 16) | (((u8 *)rec)[13] << 24));
+        dir->lbnSize = sz / 0x800;
+        dirent->d_stat.st_size = sz;
+    }
+
+    memcpy(dname, rec->name, rec->nameLen);
+    dirent->d_name[rec->nameLen] = '\0';
+    memset(dirent->d_stat.st_private, 0, 6);
+    dirent->d_stat.st_private[0] = ((u8 *)rec)[2] | (((u8 *)rec)[3] << 8) | (((u8 *)rec)[4] << 16) | (((u8 *)rec)[5] << 24);
+    dirent->d_stat.st_private[1] = 0;
+    dirent->d_stat.st_private[2] = 0;
+    dirent->d_stat.st_private[3] = 0;
+    dirent->d_stat.st_private[4] = 0;
+    dirent->d_stat.st_private[5] = 0;
+    dirent->d_stat.st_size = (u32)(((u8 *)rec)[10] | (((u8 *)rec)[11] << 8) | (((u8 *)rec)[12] << 16) | (((u8 *)rec)[13] << 24));
+    dirent->d_stat.st_attr = 0;
+    dirent->d_stat.st_atime.year = dirent->d_stat.st_ctime.year = dirent->d_stat.st_mtime.year = rec->dateTime.yearsSince1900 + 1900;
+    dirent->d_stat.st_atime.month = dirent->d_stat.st_ctime.month = dirent->d_stat.st_mtime.month = rec->dateTime.month;
+    dirent->d_stat.st_atime.day = dirent->d_stat.st_ctime.day = dirent->d_stat.st_mtime.day = rec->dateTime.day;
+    dirent->d_stat.st_atime.hour = dirent->d_stat.st_ctime.hour = dirent->d_stat.st_mtime.hour = rec->dateTime.hour;
+    dirent->d_stat.st_atime.minute = dirent->d_stat.st_ctime.minute = dirent->d_stat.st_mtime.minute = rec->dateTime.minute;
+    dirent->d_stat.st_atime.second = dirent->d_stat.st_ctime.second = dirent->d_stat.st_mtime.second = rec->dateTime.second;
+    dirent->d_stat.st_atime.microsecond = dirent->d_stat.st_ctime.microsecond = dirent->d_stat.st_mtime.microsecond = 0;
+    dirent->d_stat.st_mode = 0x16D;
+    if (rec->flags & 2) {
+        dirent->d_stat.st_mode |= 0x1000;
+    } else {
+        dirent->d_stat.st_mode |= 0x2000;
+    }
+
+    *outRet = 0;
+    return (IsoDirectory *)((u8 *)dir->isoDir + recLen);
+}
+#else
 INCLUDE_ASM("nonmatchings/isofs", sceIsofsReadDirent);
+#endif
 #endif
 
 #if FW_VERSION < 150

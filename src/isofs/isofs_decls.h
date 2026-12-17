@@ -140,6 +140,13 @@ typedef struct {
     ScePspDateTime st_mtime; /* 0x30 */
     u32 st_private[6]; /* 0x40 */
 } SceIoStat;
+
+typedef struct SceIoDirent {
+    SceIoStat d_stat;
+    char d_name[256];
+    void *d_private;
+    s32 dummy;
+} SceIoDirent;
 typedef struct IsofsFdw IsofsFdw;
 typedef struct IsofsUnit IsofsUnit;
 typedef struct IsofsFile IsofsFile;
@@ -465,6 +472,7 @@ void *memset(void *s, s32 c, SceSize n);
 s32 sceBLKInvalidateDeviceName(const char *name);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen);
 s32 sceIsofsCheckVFile(const char *path, u32 *outLbn, u32 *outSize);
+IsoDirectory *sceIsofsReadDirent(IsofsDir *dir, SceIoDirent *dirent, s32 *outRet);
 IsofsFile *sceIsofsFileAllocNfile(IsofsUnit *unit, SceIoIob *iob, IsoDirectory *dir, s32 *outRet);
 IsofsFile *sceIsofsFileAllocVfile(IsofsUnit *unit, SceIoIob *iob, u32 lbn, u32 size, s32 *outRet);
 s32 sceIsofsFileInit(IsofsFd *fd, s32 filesCount);
