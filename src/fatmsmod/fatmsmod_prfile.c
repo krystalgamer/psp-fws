@@ -476,7 +476,121 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000E42C);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000070E0);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_000072F0(PfDirCursor *cur) {
+    s32 i;
+    s32 j;
+    s32 dotPos;
+    s32 lossy;
+    s32 seenNonDot;
+    s8 ch;
+
+    D_000276F9 = '1';
+    D_00027DD1 = 0;
+    D_000276F8 = 0;
+    D_00027DCC = 0;
+    dotPos = 0;
+    lossy = 0;
+    seenNonDot = 0;
+    i = 0;
+    while (D_00027B98[i] != '\0') {
+        if ((D_00027B98[i] == '.' || D_00027B98[i] == ' ') && !seenNonDot) {
+            lossy = 1;
+        } else {
+            seenNonDot = 1;
+            if (D_00027B98[i] == '.') {
+                dotPos = i + 1;
+            }
+        }
+        i++;
+    }
+
+    func_0000793C(cur->de.name, ' ', 11);
+    i = 0;
+    j = 0;
+    while (j < 11) {
+        ch = D_00027B98[i];
+        if (ch == '\0') {
+            if (!lossy || j >= 9) {
+                break;
+            }
+        }
+        if (ch == '.' && j == 0) {
+            i++;
+            continue;
+        }
+        if ((ch == '.' && j != 6) || ch == '\0') {
+            if (i != dotPos - 1 && ch != '\0') {
+                i++;
+                continue;
+            }
+            if (j < 6 || ch == '\0') {
+                *(char *)(j + (u32)cur) = '~';
+                j++;
+                D_00027DCC = j;
+                *(char *)(j + (u32)cur) = D_000276F9;
+                if (ch == '\0') {
+                    break;
+                }
+            }
+            i = dotPos;
+            j = 8;
+        }
+        if (j == 6) {
+            *(char *)(j + (u32)cur) = '~';
+            j++;
+            D_00027DCC = j;
+            *(char *)(j + (u32)cur) = D_000276F9;
+            j = 8;
+            if (dotPos == 0) {
+                break;
+            }
+            i = dotPos;
+        }
+        ch = D_00027B98[i];
+        if (func_0000A7C0(&D_00027B98[i])) {
+            if (j < 5 || j == 8 || j == 9) {
+                *(char *)(j + (u32)cur) = ch;
+                i++;
+                j++;
+                *(char *)(j + (u32)cur) = D_00027B98[i];
+                i++;
+                j++;
+            } else {
+                if (j == 5) {
+                    *(char *)(j + (u32)cur) = '~';
+                    j++;
+                    D_00027DCC = j;
+                    *(char *)(j + (u32)cur) = D_000276F9;
+                    j = 8;
+                    if (dotPos == 0) {
+                        break;
+                    }
+                    i = dotPos;
+                }
+                if (j == 10) {
+                    break;
+                }
+            }
+        } else {
+            if (ch == ' ') {
+                i++;
+                continue;
+            }
+            if (ch == '=' || ch == '[' || ch == ']' || ch == ';' || ch == '+' || ch == ',') {
+                ch = '_';
+                lossy = 1;
+            }
+            *(char *)(j + (u32)cur) = ch;
+            j++;
+            i++;
+        }
+    }
+    if ((u8)cur->de.name[0] == 0xE5) {
+        cur->de.name[0] = 5;
+    }
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000072F0);
 #endif
 

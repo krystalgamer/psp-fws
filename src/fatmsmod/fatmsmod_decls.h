@@ -760,7 +760,7 @@ s32 func_00006918(void);
 s32 func_00006960(void);
 s32 func_00006A54(SceSize args, void *argp); /* MS stub thread */
 void func_00006B10(PfDate *d, PfTime *t);
-s32 func_000072F0(PfDirCursor *cur);
+void func_000072F0(PfDirCursor *cur);
 s32 func_000075CC(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
 s32 func_0000764C(void);
 s32 func_000076F4(const u8 *src, u8 *ent);
