@@ -968,7 +968,7 @@ void func_00023368(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_00023384(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 #endif
 void *get_heap(SceUID *heap, SceSize size);
-void memset(void *s, s32 c, SceSize n);
+void *memset(void *s, s32 c, SceSize n);
 s32 module_start(void);
 s32 prErr(s32 err);
 s32 sceFatMS_driver_BCB9DEDB(void);
