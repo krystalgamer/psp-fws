@@ -523,10 +523,6 @@ call:
     }
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004C00);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004D80);
-
 #if FW_VERSION == 100
 namespace paf {
 class Framework {
@@ -539,13 +535,54 @@ public:
 };
 }
 extern "C" {
+extern s32 D_000613D0;
+extern s32 D_00061E1C;
 extern char D_0005BD54[];
 extern s32 D_00061E00;
+void func_000101A8(void);
 s32 func_000166C4(s32, s32);
 s32 func_00010C84(void);
 void func_000108B4(void);
 void func_00003E94(s32, s32);
 }
+#define GET_CHILD_4C00() ((paf::PhWidget *) ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 + 1))
+extern "C" void func_00004C00(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
+    if ((arg1->unk8 >> 8) & 0x80) {
+        return;
+    }
+    switch (arg1->unk8 & 0xFF) {
+    case 5:
+    case 6:
+        if (*(u8 *) (D_00061E1C + 0x14) != 0) {
+            func_000101A8();
+        }
+        break;
+    case 7:
+    case 0x50: {
+        paf::PhXmList *list = (GET_CHILD_4C00() != 0 && GET_CHILD_4C00()->vIsInherit(paf::PhXmList::WidgetType()))
+            ? (paf::PhXmList *) GET_CHILD_4C00() : 0;
+        if (M2C_FIELD(list, s32 *, 0x330) < 2 && func_000166C4(D_00061E34, D_00061E14) <= 0) {
+            return;
+        }
+        D_00061E18 = M2C_FIELD(list, s32 *, 0x330) != 0 ? M2C_FIELD(list, s32 *, 0x33C) : -1;
+        s32 r = func_00010C84();
+        if (r == 0) {
+            ((paf::View *) D_00061E00)->PlaySound(D_0005BD54);
+            paf::Framework::Instance()->unk8C = 0;
+        } else {
+            func_00003E94(D_00061E44, r);
+        }
+        break;
+    }
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004C00);
+#endif
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004D80);
+
+#if FW_VERSION == 100
 extern "C" void func_00004F9C(paf::PhWidget *arg0, paf::PhEvent *arg1) {
     if ((arg1->unk8 >> 8) & 0x80) {
         return;
