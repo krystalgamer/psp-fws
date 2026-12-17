@@ -5576,7 +5576,29 @@ s32 func_0000D194(s32 arg0) {
 
 void func_0000D1CC(s32 a0, u8 a1, f32 f) { s32 o = *(s32*)(a0 + 0x24); if (o) { *(f32*)(o + 0x330) = f; func_0000D8B0(o, a1); } }
 
+#if FW_VERSION == 100
+struct Vec4_D200 { s32 a, b, c, d; };
+struct Vec3_D200 { s32 a, b, c; };
+extern "C" const Vec4_D200 D_00046F7C;
+
+extern "C" void func_0000D200(void) {
+    u8 *o = (u8 *)D_000663F8;
+    if (o != 0) {
+        s32 *a = *(s32 **)(o + 0x20);
+        if (a != 0 && *(u8 **)(o + 0x24) != 0) {
+            Vec4_D200 v = D_00046F7C;
+            ((s32 (*)(void *, void *))func_00005648)(a, &v);
+            Vec3_D200 v3;
+            v3.a = v.a;
+            v3.b = v.c;
+            v3.c = v.d;
+            *(Vec3_D200 *)(*(u8 **)((u8 *)D_000663F8 + 0x24) + 0x344) = v3;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D200);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

@@ -5,8 +5,6 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0003E0CC);
-
 struct K_4D040 {
     s32 a;
     s32 b;
