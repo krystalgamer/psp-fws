@@ -663,7 +663,48 @@ INCLUDE_RODATA("nonmatchings/fatmsmod_pf", D_00024110);
 
 INCLUDE_RODATA("nonmatchings/fatmsmod_pf", D_0002411C);
 
+#if FW_VERSION == 100
+s32 func_00005444(SceSize args, void *argp) {
+    u32 bits;
+    s32 ret;
+
+    D_0001A040 = sceKernelCreateEventFlag("SceCheckMsIns", 0, 0, NULL);
+    if (D_0001A040 < 0) {
+        return D_0001A040;
+    }
+    if (sceIoDevctl((const char *)&D_0002411C, 0x0203D802, &D_0001A040, 4, &D_00019AD4, 4) < 0) {
+        return -1;
+    }
+    for (;;) {
+        sceKernelWaitEventFlag(D_0001A040, 3, 0x21, &bits, NULL);
+        if (bits & 1) {
+            func_00006694(0, 0x10);
+            sceKernelDelayThread(10000);
+            ret = auto_assign_func();
+            if (ret < 0) {
+                Kprintf("ms_drv/ms_ins.c:%s:Cannot assign, res:0x%x\n", "Check_MS_Ins", ret);
+            }
+        }
+        if (bits & 2) {
+            func_00006694(0, 0x20);
+            free_heap_all();
+            ret = sceIoUnassign("ms0:");
+            if (ret != 0 && ret != (s32)0x80020321) {
+                Kprintf("ms_drv/ms_ins.c:%s:Unassign fail, res:0x%x\n", "Check_MS_Ins", ret);
+            } else {
+                if (func_00003A50(0, 2) < 0) {
+                    Kprintf("ms_drv/ms_ins.c:%s:Callback fail\n", "Check_MS_Ins");
+                }
+            }
+        }
+        if ((bits & 1) == 0 && (bits & 2) == 0) {
+            Kprintf("ms_drv/ms_ins.c:%s:Unknown pattern\n", "Check_MS_Ins");
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005444);
+#endif
 
 #if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005B74);
