@@ -4160,8 +4160,161 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0001C468);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0001C594);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+PfFile *func_0000F95C(const char *path, const char *mode) {
+    char buf[0x104];
+    s32 flags = 0;
+    u16 uflags;
+    PfFile *fp;
+    s32 truncate;
+
+    if (mode == NULL || *mode == '\0') {
+        flags = 4;
+    } else {
+        if (*mode == 'c') {
+            flags = 0x800;
+            mode++;
+        }
+        switch (*mode++) {
+        case 'r':
+            flags |= 1;
+            break;
+        case 'w':
+            flags |= 0x302;
+            break;
+        case 'a':
+            flags |= 0x10A;
+            break;
+        default:
+            D_00019E08 = 0x16;
+            return NULL;
+        }
+        {
+            s32 sawB = 0;
+            while (*mode != '\0') {
+                switch (*mode++) {
+                case '+':
+                    if (flags & 4) {
+                        D_00019E08 = 0x16;
+                        return NULL;
+                    }
+                    flags = (flags & ~3) | 4;
+                    break;
+                case 'b':
+                    if (sawB > 0) {
+                        D_00019E08 = 0x16;
+                        return NULL;
+                    }
+                    sawB++;
+                    break;
+                case 'c':
+                default:
+                    D_00019E08 = 0x16;
+                    return NULL;
+                }
+            }
+        }
+    }
+
+    if (path == NULL || func_00004E68((char *)path) >= 0x104U) {
+        D_00019E08 = 0x16;
+        return NULL;
+    }
+
+    func_000079CC(buf, (char *)path);
+    uflags = flags;
+    fp = func_0000FD3C(buf, ((uflags & 0x300) == 0x300) ? 0x13 : 1);
+    if (fp == NULL) {
+        return NULL;
+    }
+
+    truncate = 0;
+    if (uflags & 0x100) {
+        s32 savedErr = D_00019E08;
+        s32 r = func_0000B1D8(fp, 0);
+        if (r != -1) {
+            if (func_0000FE34((PfDirCursor *)fp) == -1) {
+                func_0000B650();
+                return NULL;
+            }
+            goto after_open;
+        }
+        if (D_00019E04 != 0x11) {
+            func_0000B650();
+            return NULL;
+        }
+        if (func_0000B1D8(fp, 1) == -1) {
+            func_0000B650();
+            return NULL;
+        }
+        D_00019E08 = savedErr;
+        if (uflags & 0x200) {
+            truncate = 1;
+        }
+    } else {
+        if (func_0000B1D8(fp, 1) == -1) {
+            func_0000B650();
+            return NULL;
+        }
+    }
+
+    func_00007718((u8 *)fp + 0x5C, D_00027B98, 0x100);
+    {
+        u8 attr = ((u8 *)fp)[0xB];
+        if (attr & 0x10) {
+            D_00019E08 = 0xD;
+            func_0000B650();
+            return NULL;
+        }
+        if (uflags & 6) {
+            if ((attr & 0x19) || (D_000276E4->flags & 0x800)) {
+                D_00019E08 = 0xD;
+                func_0000B650();
+                return NULL;
+            }
+        }
+    }
+    if (truncate) {
+        u32 cl = *(u32 *)fp->pad2C;
+        if (cl != 0) {
+            *(u32 *)fp->pad2C = 0;
+            fp->size = 0;
+            if (func_00007814((PfDirCursor *)fp) == -1) {
+                func_0000B650();
+                return NULL;
+            }
+            if (func_00009DC0() == -1 || func_00009B3C(cl) == -1 || func_00009BF0() == -1) {
+                D_00019E08 = D_00019E04;
+                func_0000B650();
+                return NULL;
+            }
+        }
+    }
+
+after_open:
+    if (D_00027DD0[D_00019E0C - 'A'] == 1) {
+        if (func_00009BF0() == -1 || func_00009DC0() == -1) {
+            D_00019E08 = D_00019E04;
+            fp->unk50 = D_00019E04;
+            return NULL;
+        }
+    }
+    func_0000FD04(fp);
+    if (uflags & 8) {
+        fp->pos = fp->size;
+    }
+    if (D_0002790C.unk18 < 2) {
+        flags &= ~0x800;
+    }
+    fp->unk48 = flags;
+    func_0000B650();
+    return fp;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000F95C);
+#endif
+
+#if FW_VERSION < 201
 
 void func_0000FD04(PfFile *fp) {
     fp->flags = 0x80;
