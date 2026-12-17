@@ -687,6 +687,15 @@ public:
     int SetColumnOffset(float);
 };
 
+class PhApplication {
+public:
+    static void StartDispList();
+    static void FinishDispList();
+    static M2C_UNK *GetRootSurface();
+    static void SetRootSurfaceClearPolicy(int);
+    static s32 SetInitialShadowBlendMode(int);
+};
+
 } // namespace paf
 
 #endif /* __cplusplus */

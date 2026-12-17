@@ -19,11 +19,6 @@ namespace vsh {
 }
 }
 namespace paf {
-class PhApplication {
-public:
-    static int FinishDispList();
-    static int StartDispList();
-};
 }
 class vec4;
 #endif
