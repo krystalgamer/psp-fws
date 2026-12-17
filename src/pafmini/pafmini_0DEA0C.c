@@ -904,7 +904,213 @@ void func_000E0EC0(u8 *a, u32 b, u32 c) {
     }
 }
 
+#if FW_VERSION == 100
+typedef struct Elem_E1030 Elem_E1030;
+struct Elem_E1030 {
+    u16 f0;
+    u16 f2;
+    u8 f4[3];
+    u8 f7;
+    u8 f8[0x34];
+    u8 *f3C;
+};
+typedef struct Slot_E1030 Slot_E1030;
+struct Slot_E1030 {
+    Elem_E1030 e[2];
+    u8 f80;
+    u8 f81;
+    u16 f82;
+};
+typedef struct Dict_E1030 Dict_E1030;
+struct Dict_E1030 {
+    u32 f0;
+    s32 f4;
+};
+typedef struct Sub_E1030 Sub_E1030;
+struct Sub_E1030 {
+    u8 pad0[0x39F0];
+    Dict_E1030 *dict;
+    Slot_E1030 curSlot;
+    u8 hash[0x100];
+    u16 tbl[0x32];
+    u16 count;
+    u16 pad3BDE;
+    Slot_E1030 slots[0x32];
+};
+typedef struct Ctx_E1030 Ctx_E1030;
+struct Ctx_E1030 {
+    u32 f0;
+    Sub_E1030 *f4;
+};
+typedef struct Out_E1030 Out_E1030;
+struct Out_E1030 {
+    u8 key[0x11];
+    u8 val[0x33];
+};
+
+extern s32 func_000E47E0();
+extern s32 func_000E7C88();
+extern s32 func_000E809C();
+extern void func_000E25C0();
+extern void func_000E306C();
+extern void func_000E346C();
+extern s32 func_000E5C0C();
+
+u32 func_000E1030(Ctx_E1030 *a0, u8 *a1, Out_E1030 *a2, u16 a3) {
+    u32 total;
+    Sub_E1030 *sub;
+    u32 keyLen;
+    u16 prevCount;
+    u16 flags;
+    Slot_E1030 savedSlot;
+
+    sub = a0->f4;
+    total = 0;
+    if (a0 == 0 || a1 == 0) {
+        return 0;
+    }
+    sub->count = 0;
+    func_000EADAC(sub->hash, 0xFF, 0x100);
+    keyLen = func_000EABB8((s32)a1);
+    if (keyLen > 0x10) {
+        return 0;
+    }
+    total = func_000E47E0((s32)a0, (s32)a1, keyLen, 5, 5, 5);
+    if (total < a3) {
+        total += func_000E7C88((s32)a0, (s32)a1, keyLen, a3, 5);
+    }
+    if (total < a3) {
+        total += func_000E809C((s32)a0, (s32)a1, keyLen, total + 5, 5);
+    }
+    if (total < a3) {
+        prevCount = sub->count;
+        flags = func_000E902C((s32 *)sub->dict, sub->curSlot.e[sub->curSlot.f81 - 1].f0);
+        func_000E25C0((s32)sub, 0, 0, (s32)a1, keyLen, a3);
+        if (prevCount == sub->count && !(flags & 0x100)) {
+            savedSlot = sub->curSlot;
+            func_000EADAC(&sub->curSlot, 0, sizeof(Slot_E1030));
+            sub->curSlot.f81 = 1;
+            func_000E25C0((s32)sub, 0, 0, (s32)a1, keyLen, a3);
+            sub->curSlot = savedSlot;
+        }
+    }
+    {
+        Slot_E1030 *slots;
+        u32 i;
+        s32 isPart;
+        s32 rem;
+        u32 j;
+
+        for (i = 0; i < sub->count; i++) {
+            slots = sub->slots;
+            if (slots[i].f81 >= 2) {
+                continue;
+            }
+            if (slots[i].f82 < 0x60C) {
+                continue;
+            }
+            flags = func_000E902C((s32 *)sub->dict, slots[i].e[slots[i].f81 - 1].f0);
+            if (!(flags & 0x400) && !(flags & 0x800) && !(flags & 0x1000)) {
+                continue;
+            }
+            savedSlot = slots[i];
+            isPart = savedSlot.f80 < keyLen;
+            if ((flags & 0x400) || (((flags & 0x800) || (flags & 0x1000)) && isPart)) {
+                if (i != sub->count) {
+                    slots[i] = slots[sub->count - 1];
+                    if (sub->dict->f4 != -1) {
+                        func_000E0EC0((s32)sub, i, sub->count - 1);
+                        for (j = 0; j < 2; j++) {
+                            savedSlot.e[j].f3C = slots[sub->count - 1].e[j].f3C;
+                        }
+                    }
+                }
+                sub->count--;
+                i--;
+            }
+            rem = keyLen - savedSlot.f80;
+            if (rem < 0) {
+                rem = 0;
+            }
+            func_000E25C0((s32)sub, (s32)&savedSlot, flags, (s32)(a1 + savedSlot.f80), rem, a3);
+        }
+    }
+    func_000E306C((s32)sub);
+    func_000E346C((s32)sub);
+    if (sub->count > a3) {
+        sub->count = a3;
+    }
+    {
+        u8 *rec;
+        Slot_E1030 *sl;
+        Elem_E1030 *e;
+        u32 j;
+        u32 i;
+        Out_E1030 *out;
+        u32 valPos;
+        u32 keyPos;
+        u32 n;
+        u32 len;
+        u8 *p;
+        u8 *kp;
+
+        j = 0;
+        rec = 0;
+        for (i = 0; i < sub->count; i++) {
+            keyPos = 0;
+            valPos = 0;
+            out = &a2[i];
+            sl = &sub->slots[sub->tbl[i]];
+            for (j = 0; j < sl->f81; j++) {
+                e = &sl->e[j];
+                rec = e->f3C;
+                if (rec[0] & 0x10) {
+                    len = e->f7;
+                    p = e->f8;
+                } else {
+                    len = e->f7;
+                    p = rec + (rec[0] & 0xF) + 1;
+                }
+                if (valPos + len > 0x32) {
+                    len = 0x32 - valPos;
+                    while (func_000E5C0C((s32)p, len - 1) == 1) {
+                        len--;
+                    }
+                }
+                func_000EAC10((s32)(out->val + valPos), (s32)p, len);
+                valPos += len;
+                for (n = 0; n < 3; n++) {
+                    if (keyPos + n > 0x10) {
+                        break;
+                    }
+                    if (sl->e[j].f4[n] == 0) {
+                        break;
+                    }
+                }
+                func_000EAC10((s32)(out->key + keyPos), (s32)sl->e[j].f4, n);
+                keyPos += n;
+                n = rec[0] & 0xF;
+                kp = rec + 1;
+                if (kp != 0 && keyPos + n > 0x10) {
+                    n = 0x10 - keyPos;
+                    while (func_000E5C0C((s32)kp, n - 1) == 1) {
+                        n--;
+                    }
+                }
+                if (kp != 0 && n != 0) {
+                    func_000EAC10((s32)(out->key + keyPos), (s32)kp, n);
+                    keyPos += n;
+                }
+            }
+            out->val[valPos] = 0;
+            out->key[keyPos] = 0;
+        }
+    }
+    return sub->count;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E1030);
+#endif
 
 #if FW_VERSION == 100
 typedef struct Elem_E19A4 Elem_E19A4;

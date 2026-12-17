@@ -1736,7 +1736,201 @@ void func_000FB974(u8 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/paf_0F5210", func_000FBAE4);
+typedef struct Elem_FBAE4 Elem_FBAE4;
+struct Elem_FBAE4 {
+    u16 f0;
+    u16 f2;
+    u8 f4[3];
+    u8 f7;
+    u8 f8[0x34];
+    u8 *f3C;
+};
+typedef struct Slot_FBAE4 Slot_FBAE4;
+struct Slot_FBAE4 {
+    Elem_FBAE4 e[2];
+    u8 f80;
+    u8 f81;
+    u16 f82;
+};
+typedef struct Dict_FBAE4 Dict_FBAE4;
+struct Dict_FBAE4 {
+    u32 f0;
+    s32 f4;
+};
+typedef struct Sub_FBAE4 Sub_FBAE4;
+struct Sub_FBAE4 {
+    u8 pad0[0x39F0];
+    Dict_FBAE4 *dict;
+    Slot_FBAE4 curSlot;
+    u8 hash[0x100];
+    u16 tbl[0x32];
+    u16 count;
+    u16 pad3BDE;
+    Slot_FBAE4 slots[0x32];
+};
+typedef struct Ctx_FBAE4 Ctx_FBAE4;
+struct Ctx_FBAE4 {
+    u32 f0;
+    Sub_FBAE4 *f4;
+};
+typedef struct Out_FBAE4 Out_FBAE4;
+struct Out_FBAE4 {
+    u8 key[0x11];
+    u8 val[0x33];
+};
+
+u32 func_000FBAE4(Ctx_FBAE4 *a0, u8 *a1, Out_FBAE4 *a2, u16 a3) {
+    u32 total;
+    Sub_FBAE4 *sub;
+    u32 keyLen;
+    u16 prevCount;
+    u16 flags;
+    Slot_FBAE4 savedSlot;
+
+    sub = a0->f4;
+    total = 0;
+    if (a0 == 0 || a1 == 0) {
+        return 0;
+    }
+    sub->count = 0;
+    func_00105860(sub->hash, 0xFF, 0x100);
+    keyLen = func_0010566C((s32)a1);
+    if (keyLen > 0x10) {
+        return 0;
+    }
+    total = func_000FF294((s32)a0, (s32)a1, keyLen, 5, 5, 5);
+    if (total < a3) {
+        total += func_0010273C((s32)a0, (s32)a1, keyLen, a3, 5);
+    }
+    if (total < a3) {
+        total += func_00102B50_v100((s32)a0, (s32)a1, keyLen, total + 5, 5);
+    }
+    if (total < a3) {
+        prevCount = sub->count;
+        flags = func_00103AE0(sub->dict, sub->curSlot.e[sub->curSlot.f81 - 1].f0);
+        func_000FD074((s32)sub, 0, 0, (s32)a1, keyLen, a3);
+        if (prevCount == sub->count && !(flags & 0x100)) {
+            savedSlot = sub->curSlot;
+            func_00105860(&sub->curSlot, 0, sizeof(Slot_FBAE4));
+            sub->curSlot.f81 = 1;
+            func_000FD074((s32)sub, 0, 0, (s32)a1, keyLen, a3);
+            sub->curSlot = savedSlot;
+        }
+    }
+    {
+        Slot_FBAE4 *slots;
+        u32 i;
+        s32 isPart;
+        s32 rem;
+        u32 j;
+
+        for (i = 0; i < sub->count; i++) {
+            slots = sub->slots;
+            if (slots[i].f81 >= 2) {
+                continue;
+            }
+            if (slots[i].f82 < 0x60C) {
+                continue;
+            }
+            flags = func_00103AE0(sub->dict, slots[i].e[slots[i].f81 - 1].f0);
+            if (!(flags & 0x400) && !(flags & 0x800) && !(flags & 0x1000)) {
+                continue;
+            }
+            savedSlot = slots[i];
+            isPart = savedSlot.f80 < keyLen;
+            if ((flags & 0x400) || (((flags & 0x800) || (flags & 0x1000)) && isPart)) {
+                if (i != sub->count) {
+                    slots[i] = slots[sub->count - 1];
+                    if (sub->dict->f4 != -1) {
+                        func_000FB974((s32)sub, i, sub->count - 1);
+                        for (j = 0; j < 2; j++) {
+                            savedSlot.e[j].f3C = slots[sub->count - 1].e[j].f3C;
+                        }
+                    }
+                }
+                sub->count--;
+                i--;
+            }
+            rem = keyLen - savedSlot.f80;
+            if (rem < 0) {
+                rem = 0;
+            }
+            func_000FD074((s32)sub, (s32)&savedSlot, flags, (s32)(a1 + savedSlot.f80), rem, a3);
+        }
+    }
+    func_000FDB20((s32)sub);
+    func_000FDF20((s32)sub);
+    if (sub->count > a3) {
+        sub->count = a3;
+    }
+    {
+        u8 *rec;
+        Slot_FBAE4 *sl;
+        Elem_FBAE4 *e;
+        u32 j;
+        u32 i;
+        Out_FBAE4 *out;
+        u32 valPos;
+        u32 keyPos;
+        u32 n;
+        u32 len;
+        u8 *p;
+        u8 *kp;
+
+        j = 0;
+        rec = 0;
+        for (i = 0; i < sub->count; i++) {
+            keyPos = 0;
+            valPos = 0;
+            out = &a2[i];
+            sl = &sub->slots[sub->tbl[i]];
+            for (j = 0; j < sl->f81; j++) {
+                e = &sl->e[j];
+                rec = e->f3C;
+                if (rec[0] & 0x10) {
+                    len = e->f7;
+                    p = e->f8;
+                } else {
+                    len = e->f7;
+                    p = rec + (rec[0] & 0xF) + 1;
+                }
+                if (valPos + len > 0x32) {
+                    len = 0x32 - valPos;
+                    while (func_001006C0((s32)p, len - 1) == 1) {
+                        len--;
+                    }
+                }
+                func_001056C4((s32)(out->val + valPos), (s32)p, len);
+                valPos += len;
+                for (n = 0; n < 3; n++) {
+                    if (keyPos + n > 0x10) {
+                        break;
+                    }
+                    if (sl->e[j].f4[n] == 0) {
+                        break;
+                    }
+                }
+                func_001056C4((s32)(out->key + keyPos), (s32)sl->e[j].f4, n);
+                keyPos += n;
+                n = rec[0] & 0xF;
+                kp = rec + 1;
+                if (kp != 0 && keyPos + n > 0x10) {
+                    n = 0x10 - keyPos;
+                    while (func_001006C0((s32)kp, n - 1) == 1) {
+                        n--;
+                    }
+                }
+                if (kp != 0 && n != 0) {
+                    func_001056C4((s32)(out->key + keyPos), (s32)kp, n);
+                    keyPos += n;
+                }
+            }
+            out->val[valPos] = 0;
+            out->key[keyPos] = 0;
+        }
+    }
+    return sub->count;
+}
 
 typedef struct Elem_FC458 Elem_FC458;
 struct Elem_FC458 {
