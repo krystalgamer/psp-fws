@@ -1967,7 +1967,28 @@ void func_001391B8(void) {
     func_000E89B0();
 }
 
-INCLUDE_ASM("nonmatchings/paf_0E1F10", func_000E8620);
+s32 func_000E8620(s16 arg0) {
+    if (((arg0 & 0xFFFF) & 0x100) != 0) {
+        if (D_00178104 == 0) {
+            return -2;
+        }
+        if ((*(s16 *)&D_00176156) == 0 && arg0 != 0x111 && arg0 != 0x118 && arg0 != 0x116 && arg0 != 0x110) {
+            return -2;
+        }
+        return arg0;
+    }
+    arg0 &= 0xFF;
+    if (arg0 < 0x20) {
+        return -2;
+    }
+    if (arg0 >= 0x7F && arg0 < 0xA1) {
+        return -2;
+    }
+    if (arg0 >= 0xE0) {
+        return -2;
+    }
+    return -1;
+}
 
 void func_000E8754(u16 arg0) {
     D_00178114 = arg0;

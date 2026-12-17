@@ -8034,7 +8034,7 @@ void func_000CD72C(void);
 void func_000CD7A0(void);
 void func_000CD7E4(void);
 s32 func_000CD88C(void);
-s16 func_000CDB6C(s16 arg0);
+s32 func_000CDB6C(s16 arg0);
 s32 func_000CDBFC(s32);
 void func_000CDCA0(u16 arg0);
 void func_000CDCD0(u16 arg0);

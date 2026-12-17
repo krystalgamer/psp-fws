@@ -1899,7 +1899,28 @@ void func_000AAB34(void) {
     func_000CDEFC();
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0C745C", func_000CDB6C);
+s32 func_000CDB6C(s16 arg0) {
+    if (((arg0 & 0xFFFF) & 0x100) != 0) {
+        if (D_00138080 == 0) {
+            return -2;
+        }
+        if (D_001360D2 == 0 && arg0 != 0x111 && arg0 != 0x118 && arg0 != 0x116 && arg0 != 0x110) {
+            return -2;
+        }
+        return arg0;
+    }
+    arg0 &= 0xFF;
+    if (arg0 < 0x20) {
+        return -2;
+    }
+    if (arg0 >= 0x7F && arg0 < 0xA1) {
+        return -2;
+    }
+    if (arg0 >= 0xE0) {
+        return -2;
+    }
+    return -1;
+}
 
 extern s16 D_00138090;
 
