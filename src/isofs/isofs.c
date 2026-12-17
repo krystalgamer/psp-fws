@@ -2398,7 +2398,44 @@ s32 isofs_chdir(SceIoIob *iob, char *path) {
 INCLUDE_RODATA("nonmatchings/isofs", D_00006224);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00002E28(void **de) {
+    s32 ret;
+    s32 i;
+    IsofsUnit *unit;
+
+    isofsAssert(de != NULL, D_00006200, "isofs_init", 0x129);
+    ret = sceKernelWaitSema(g_isofsMgr.semaId, 1, NULL);
+    if (ret < 0) {
+        return ret;
+    }
+    if (de == NULL) {
+        ret = 0x80010016;
+        goto unlock;
+    }
+    for (i = 0; i < g_isofsMgr.maxUnits; i++) {
+        unit = sceIsofsGetFileSystem(i);
+        ret = sceKernelCreateSema("SceIsofs", 0, 1, 1, NULL);
+        if (ret < 0) {
+            for (i = 0; i < g_isofsMgr.maxUnits; i++) {
+                unit = sceIsofsGetFileSystem(i);
+                if (unit->semaId >= 0) {
+                    sceKernelDeleteSema(unit->semaId);
+                }
+            }
+            goto unlock;
+        }
+        unit->semaId = ret;
+    }
+    de[1] = sceIsofsGetFileSystem(0);
+    ret = func_00000504();
+unlock:
+    sceKernelSignalSema(g_isofsMgr.semaId, 1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/isofs", func_00002E28);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/isofs", func_00002FA0);
