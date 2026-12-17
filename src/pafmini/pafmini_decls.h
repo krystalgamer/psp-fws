@@ -7782,7 +7782,7 @@ s32 func_000B8040(void);
 s32 func_000B8704(void);
 void func_000B8808(void);
 s32 func_000B8A98(u16 arg0);
-void func_000B8B14(s32 arg0, s32 arg1);
+s16 func_000B8B14(s32 arg0, s32 arg1);
 s16 func_000B8C40(u8 *arg0, u8 *arg1);
 void func_000B8CE4(void);
 s32 func_000B8D8C(void);
@@ -7812,7 +7812,7 @@ s32 func_000B9FB0(s32, s32);
 s32 func_000BA810(s16 arg0, s16 arg1, s16 arg2);
 M2C_UNK func_000BAE78(s32);
 u16 func_000BAED0(struct Unk_func_000BAED0_0 *arg0);
-s16 func_000BAF0C(void);
+s32 func_000BAF0C(void);
 s32 func_000BB078(s32 *arg0, s32 arg1, s32 *arg2);
 s32 func_000BB158(s32 arg0, s32 arg1);
 s32 func_000BB168(s32 *arg0, s32 arg1);
@@ -7823,7 +7823,7 @@ s32 func_000BB2DC(s32, s32, s32, s32);
 void func_000BB318(s32 arg0, s32 arg1);
 void func_000BB33C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000BB3C0(s32 arg0, s32 arg1, s32 arg2);
-void func_000BB3D4(s16 arg0);
+s32 func_000BB3D4(s16 arg0);
 void func_000BB434(s32 arg0);
 s16 func_000BB5D0(void);
 s16 func_000BB6C4(void);
@@ -7893,7 +7893,7 @@ void func_000BFC6C(s16 arg0, s16 arg1, s16 arg2);
 void func_000BFC78(struct Unk_func_000BFC78_0 *arg0, s32 arg1);
 void func_000BFCD0(s16 arg0, s16 arg1, s16 arg2);
 void func_000BFD34(s16 arg0, s16 arg1, s16 arg2);
-void func_000BFDA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_000BFDA0(s16 arg0, s16 arg1, s16 arg2, s16 arg3);
 void func_000BFDB4(void);
 M2C_UNK func_000C001C(s32 arg0);
 s32 func_000C002C(void);
@@ -7948,7 +7948,7 @@ void func_000C693C(void);
 void func_000C6988(void);
 s32 func_000C69CC(void);
 s32 func_000C69E4(void);
-s32 func_000C6A2C(void);
+s16 func_000C6A2C(void);
 s32 func_000C6D48(void);
 s32 func_000C6D70(void);
 void func_000C6E3C(void);
@@ -9088,7 +9088,7 @@ extern u8 D_0010A298[];
 extern s16 D_00135968;
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
-void func_000C09E0(s32);
+void func_000C09E0(s16);
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 extern u8 D_00135938;
@@ -9157,7 +9157,7 @@ extern u8 D_00137F8A;
 extern s16 D_00137F8C;
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
-void func_000C2C1C(struct Q_C3014_S *);
+s16 func_000C2C1C(void *);
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 extern s16 D_00137E1A;
@@ -9172,7 +9172,7 @@ extern u8 D_00136CDD[];
 s32 func_000C3440(s16);
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
-s32 func_000C4080(s32, s32);
+s32 func_000C4080(s16, s16);
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 extern u8 D_0013611A[];
@@ -9656,7 +9656,7 @@ extern s16 func_000D6518(s32);
 extern void func_000D4A24(s32);
 extern s32 func_000DAA94(u16);
 extern s32 func_000DD3F8(s16, u8 *, void *, s16);
-extern s32 func_000DD38C(s32, u8 *);
+extern s16 func_000DD38C(s32, u8 *);
 extern u8 func_000D11CC[];
 extern u8 func_000CFA38[];
 extern u8 func_000CFC04[];
