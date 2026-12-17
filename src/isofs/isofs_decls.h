@@ -335,6 +335,7 @@ extern s32 D_00009C00;
 extern s32 D_00009C70;
 extern u8 D_00009C81;
 extern u8 D_00009C82;
+extern s32 D_00009C6C;
 extern u8 D_00009C83;
 extern u8 D_00009C84;
 extern u16 D_00009C86;

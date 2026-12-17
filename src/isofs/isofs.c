@@ -3532,7 +3532,44 @@ end:
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 isofs_get_pvd(void *pvd, const char *dev, s32 unitNum, u32 *req) {
+    IsofsUnit *unit;
+    s32 ret;
+    u32 baseLbn = 0;
+
+    unit = sceIsofsGetFileSystem(unitNum);
+    isofsAssert(unitNum >= 0, D_00006200, "isofs_get_pvd", 0x7EF);
+    isofsAssert(unit != NULL, D_00006200, "isofs_get_pvd", 0x7F0);
+    isofsAssert(pvd != NULL, D_00006200, "isofs_get_pvd", 0x7F1);
+    if (unit == NULL || pvd == NULL || dev == NULL || req == NULL || unitNum < 0) {
+        return 0x80010016;
+    }
+    unit->unk7C = (u32)pvd;
+    if (D_00009C6C == 2) {
+        baseLbn = sceUmd9660_driver_44EF600C();
+    }
+    req[2] = baseLbn + 0x10;
+    req[3] = 1;
+    req[4] = 0x800;
+    req[5] = 0x800;
+    req[6] = 0;
+    req[7] = 0;
+    ret = sceIoDevctl(dev, 0x01F200A1, req, 0x20, pvd, 0x800);
+    if (ret != 0) {
+        return ret;
+    }
+    unit->rootDirLbn = ((u8 *)pvd)[0x9E] | (((u8 *)pvd)[0x9F] << 8) | (((u8 *)pvd)[0xA0] << 16) | (((u8 *)pvd)[0xA1] << 24);
+    unit->rootDirSize = ((u8 *)pvd)[0xA6] | (((u8 *)pvd)[0xA7] << 8) | (((u8 *)pvd)[0xA8] << 16) | (((u8 *)pvd)[0xA9] << 24);
+    unit->pathTableSize = ((u8 *)pvd)[0x84] | (((u8 *)pvd)[0x85] << 8) | (((u8 *)pvd)[0x86] << 16) | (((u8 *)pvd)[0x87] << 24);
+    unit->pathTableLbn = ((u8 *)pvd)[0x8C] | (((u8 *)pvd)[0x8D] << 8) | (((u8 *)pvd)[0x8E] << 16) | (((u8 *)pvd)[0x8F] << 24);
+    unit->unitNum = unitNum;
+    __builtin_memcpy(unit->umdId, (u8 *)pvd + 0x373, 32);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/isofs", isofs_get_pvd);
+#endif
 #endif
 
 #if FW_VERSION == 100
