@@ -42,9 +42,100 @@ INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_000D7F74);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_00104DB0);
 
+#if FW_VERSION == 100
+struct Mat4_W {
+    vec4 r0, r1, r2, r3;
+    Mat4_W()
+        : r0(1.0f, 0.0f, 0.0f, 0.0f),
+          r1(0.0f, 1.0f, 0.0f, 0.0f),
+          r2(0.0f, 0.0f, 1.0f, 0.0f),
+          r3(0.0f, 0.0f, 0.0f, 1.0f) {}
+};
+struct PhSRender_W {
+    virtual ~PhSRender_W();
+    virtual void key_anchor();
+    s32 f4, f8, fC, f10;
+    PhSRender_W() : f4(1), f8(1), fC(0x1110140), f10(0) {}
+};
+struct PhAppear_W {
+    virtual ~PhAppear_W();
+    virtual void v08(void *);
+    virtual void key_anchor();
+    void *owner;
+    PhSRender_W sr;
+    PhAppear_W(void *w) : owner(w) {}
+};
+struct PhHandler_W {
+    virtual int IsType(const char *);
+    virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void *v40();
+    virtual void v44(); virtual void v48();
+    virtual void v4C(void *);
+    u8 pad[0x1CC - 4];
+    PhHandler_W();
+};
+struct Alloc_W { Alloc_W() {} ~Alloc_W() {} };
+struct Vec_W { u8 raw[0x10]; Vec_W(const Alloc_W &a = Alloc_W()); };
+extern s32 D_0010FA74;
+
+struct PhWidget_Ctor : public PhHandler_W {
+    PhWidget_Ctor *parent;
+    void *scene;
+    void *root;
+    Vec_W children;
+    PhAppear_W *appear;
+    s32 f1EC, f1F0;
+    float f1F4, f1F8;
+    bool f1FC, f1FD, f1FE, f1FF;
+    s32 f200, f204;
+    float f208;
+    s32 pad20C;
+    vec4 f210, f220, f230, f240, f250;
+    Mat4_W f260, f2A0, f2E0;
+    vec4 f320;
+    virtual void key_anchor();
+    PhWidget_Ctor(PhWidget_Ctor *p, PhAppear_W *a);
+};
+PhWidget_Ctor::PhWidget_Ctor(PhWidget_Ctor *p, PhAppear_W *a)
+    : parent(p), scene(0), root(0),
+      appear(a ? a : new PhAppear_W(this)),
+      f1EC(0), f1F0(0), f1F4(0.0f), f1F8(0.0f),
+      f1FC(false), f1FD(true), f1FE(true), f1FF(true),
+      f200(0), f204(3), f208(1.0f),
+      f210(1.0f, 1.0f, 1.0f, 1.0f),
+      f220(0.0f, 0.0f, 0.0f, 1.0f),
+      f230(1.0f, 1.0f, 1.0f, 1.0f),
+      f240(0.0f, 0.0f, 0.0f, 1.0f),
+      f250(0.0f, 0.0f, 0.0f, 1.0f),
+      f320(0.0f, 0.0f, 0.0f, 1.0f)
+{
+    if (p != 0) {
+        p->v4C(this);
+        scene = p->scene;
+        if (p->IsType((const char *)func_0003FFE4())) {
+            root = p;
+        } else {
+            root = p->v40();
+        }
+        func_000408AC((s32)root, (s32)this);
+        f200 = p->f200;
+    } else {
+        scene = 0;
+        f204 = 0;
+    }
+    if (appear != 0) {
+        appear->v08(this);
+    }
+    D_0010FA74++;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidgetC1EPS0_PNS_8PhAppearE);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_00040808(void *, void *);
