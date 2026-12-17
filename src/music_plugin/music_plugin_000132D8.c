@@ -302,7 +302,60 @@ void func_00013A34(s32 arg0, s32 arg1, s32 arg2) {
     D_00061FB8 = arg2;
 }
 
+#if FW_VERSION == 100
+struct Val13A50 {
+    virtual ~Val13A50();
+    u8 pad4[0xC];
+    s64 val;
+    s64 Get() const { return val; }
+};
+extern "C" {
+s32 func_00013BB0(s32, s32);
+s32 func_00013D08(s32, s32);
+}
+extern "C" s32 func_00013A50(u8 *arg0) {
+    s32 r = 0x14;
+    if (arg0 == 0) {
+        return 0x14;
+    }
+    switch (*(s32 *) (arg0 + 0x58)) {
+    case 1:
+        r = 0x13;
+        break;
+    case 2: {
+        Val13A50 *a = (Val13A50 *) func_00015A00(D_00061FB4, (s32) arg0, 1, 5, 0);
+        if (a != 0) {
+            Val13A50 *b = (Val13A50 *) func_00015A00(D_00061FB4, (s32) arg0, 1, 10, 0);
+            if (b != 0) {
+                s64 va = a->Get();
+                s64 vb = b->Get();
+                r = func_00013BB0((s32) va, (s32) vb);
+                delete b;
+            }
+            delete a;
+        }
+        break;
+    }
+    case 4: {
+        Val13A50 *a = (Val13A50 *) func_00015A00(D_00061FB4, (s32) arg0, 1, 5, 0);
+        if (a != 0) {
+            Val13A50 *b = (Val13A50 *) func_00015A00(D_00061FB4, (s32) arg0, 1, 10, 0);
+            if (b != 0) {
+                s64 va = a->Get();
+                s64 vb = b->Get();
+                r = func_00013D08((s32) va, (s32) vb);
+                delete b;
+            }
+            delete a;
+        }
+        break;
+    }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00013A50);
+#endif
 
 extern "C" s32 func_00013BB0(s32 arg0, s32 arg1) {
     s32 r;

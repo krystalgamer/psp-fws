@@ -1268,7 +1268,43 @@ extern "C" void func_0000BBE4(void) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" {
+extern s32 D_00061DE8;
+paf::SurfaceRCPtr<paf::Surface> func_00016310(s32, void *, s32, s32);
+void func_000044DC(void *);
+void Job_Cancel2(s32, s32);
+s32 Job_Start(s32, void *, void *, s32, s32, void *);
+}
+struct JobArgBC90 {
+    void *a0;
+    s32 a1, a2, a3, a4;
+    JobArgBC90(void *x) : a0(x), a1(0), a2(0), a3(0), a4(0) {}
+};
+extern "C" void func_0000BC90(void *arg0) {
+    if (func_00015BAC(D_00061E34, (s32) arg0, 1) == 0) {
+        JobArgBC90 *j = new JobArgBC90(arg0);
+        if (D_00061DE8 != 0) {
+            Job_Cancel2(0, D_00061DE8);
+        }
+        func_00017D28(D_00061E34, (s32) j->a0, 1);
+        D_00061DE8 = Job_Start(0, (void *) func_00004478, j, -1, -1, (void *) func_000044DC);
+    } else {
+        paf::SurfaceRCPtr<paf::Surface> tex = func_00016310(D_00061E34, arg0, 1, 0);
+        if (tex.ptr != 0) {
+            paf::PhWidget *w = (paf::PhWidget *) D_00061E40;
+            M2C_FIELD(*(void **) w, void (**)(paf::PhWidget *, const paf::SurfaceRCPtr<paf::Surface> *, s32), 0xA8)(w, &tex, 0);
+            if (D_00061E30 == 0) {
+                func_0000BB6C();
+            }
+        } else {
+            func_0000BBE4();
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000BC90);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000BDF4);
 
