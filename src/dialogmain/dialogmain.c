@@ -429,11 +429,105 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_00000788);
 INCLUDE_ASM("nonmatchings/dialogmain", func_00000674);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_000006D4(paf::View *view) {
+    switch (D_00008900) {
+    case 3: {
+        D_00008934 = new paf::Module("netplay_server_utility", "netplay_utility_main", 1);
+        DmPluginIface *iface = (DmPluginIface *) D_00008934->GetInterface(1);
+        paf::View::InitParam param;
+        param.name = "netplay_server_utility";
+        param.module = D_00008604;
+        *(DmPluginIface *) &param.unk18 = *iface;
+        param.rco = "flash0:/vsh/resource/netplay_plugin.rco";
+        {
+            StrLocal key("common_dialog_param");
+            param.map[key.str] = VMapVal(0, (s32) D_00008904);
+        }
+        param.unk4C = 0xC;
+        paf::View::Load(param, func_00000D68);
+        break;
+    }
+    case 1: {
+        paf::View::InitParam param;
+        param.module = D_00008604;
+        {
+            StrLocal key("common_dialog_param");
+            param.map[key.str] = VMapVal(0, (s32) D_00008904);
+        }
+        param.unk4C = 0xC;
+        if (((s32 *) D_00008904)[0xC] >= 2) {
+            param.name = "savedata_utility";
+            D_00008920 = new paf::Module("savedata_utility", "savedata_utility_main", 1);
+            DmPluginIface *iface = (DmPluginIface *) D_00008920->GetInterface(1);
+            *(DmPluginIface *) &param.unk18 = *iface;
+            param.rco = "flash0:/vsh/resource/savedata_utility.rco";
+        } else {
+            param.name = "savedata_utility";
+            D_00008924 = new paf::Module("savedata_auto_dialog", "savedata_auto_main", 1);
+            DmPluginIface *iface = (DmPluginIface *) D_00008924->GetInterface(1);
+            *(DmPluginIface *) &param.unk18 = *iface;
+        }
+        paf::View::Load(param, func_00000D68);
+        break;
+    }
+    case 4: {
+        D_00008928_v100 = new paf::Module("netconf_plugin", "netconf_plugin_main", 1);
+        DmPluginIface *iface = (DmPluginIface *) D_00008928_v100->GetInterface(1);
+        D_0000892C = new paf::Module("osk_plugin", "osk_plugin_main", 1);
+        paf::View::InitParam param;
+        param.name = "netconf_plugin";
+        param.module = D_00008604;
+        *(DmPluginIface *) &param.unk18 = *iface;
+        param.rco = "flash0:/vsh/resource/netconf_dialog.rco";
+        {
+            StrLocal key("common_dialog_param");
+            param.map[key.str] = VMapVal(0, (s32) D_00008904);
+        }
+        param.unk4C = 0xC;
+        paf::View::Load(param, func_00000D68);
+        break;
+    }
+    case 5: {
+        D_00008930 = new paf::Module("msgdialog_plugin", "msgdialog_plugin_main", 1);
+        DmPluginIface *iface = (DmPluginIface *) D_00008930->GetInterface(1);
+        paf::View::InitParam param;
+        param.name = "msgdialog_plugin";
+        param.module = D_00008604;
+        *(DmPluginIface *) &param.unk18 = *iface;
+        param.rco = "flash0:/vsh/resource/msgdialog_plugin.rco";
+        {
+            StrLocal key("common_dialog_param");
+            param.map[key.str] = VMapVal(0, (s32) D_00008904);
+        }
+        param.unk4C = 0xC;
+        paf::View::Load(param, func_00000D68);
+        break;
+    }
+    case 6: {
+        D_0000892C = new paf::Module("osk_plugin", "osk_plugin_main", 1);
+        DmPluginIface *iface = (DmPluginIface *) D_0000892C->GetInterface(1);
+        paf::View::InitParam param;
+        param.name = "osk_plugin";
+        param.module = D_00008604;
+        *(DmPluginIface *) &param.unk18 = *iface;
+        param.rco = "flash0:/vsh/resource/osk_utility.rco";
+        {
+            StrLocal key("common_dialog_param");
+            param.map[key.str] = VMapVal(0, (s32) D_00008904);
+        }
+        param.unk34 = 0x28;
+        param.unk4C = 0xC;
+        paf::View::Load(param, func_00000D68);
+        break;
+    }
+    }
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain", func_000006D4);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION > 100 && FW_VERSION < 103
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00006FF0);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00007004);
@@ -453,19 +547,19 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_00007098);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000070A8);
 #endif
 
-#if FW_VERSION < 103 || FW_VERSION == 150
+#if (FW_VERSION > 100 && FW_VERSION < 103) || FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000070B4);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION > 100 && FW_VERSION < 103
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000070DC);
 #endif
 
-#if FW_VERSION < 103 || FW_VERSION == 150
+#if (FW_VERSION > 100 && FW_VERSION < 103) || FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000070F0);
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if (FW_VERSION > 100 && FW_VERSION < 103) || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00007108);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00007134);
@@ -481,10 +575,6 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_000081B4);
 
 #if FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000081F4);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/dialogmain", D_0000715C);
 #endif
 
 #if FW_VERSION < 282
@@ -512,17 +602,17 @@ void func_00000D68(void) {
         BindPlugin("netplay_client_plugin");
         break;
     case 1:
-        BindPlugin(D_00006FF0);
+        BindPlugin("savedata_utility");
         break;
     case 4:
-        BindPlugin(D_00007074);
+        BindPlugin("netconf_plugin");
         func_00000130();
         break;
     case 5:
-        BindPlugin(D_000070DC);
+        BindPlugin("msgdialog_plugin");
         break;
     case 6:
-        BindPlugin(D_000070A8);
+        BindPlugin("osk_plugin");
         func_00000130();
         break;
     }
