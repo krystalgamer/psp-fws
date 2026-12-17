@@ -6,7 +6,47 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_0002D258", func_0002D258);
+extern "C" {
+s32 func_0002CDB0(void *, s32);
+s32 func_0002CFF0(void *, s32);
+s32 func_0002CFB4(void *, s32);
+}
+
+struct Self2D258 {
+    u8 pad0[0x18];
+    s32 unk18;
+    u32 unk1C;
+    s32 unk20;
+    Class_0005E7F8 *unk24;
+};
+
+extern "C" s32 func_0002D258(Self2D258 *self) {
+    s32 r = func_0002CE88((s32) self, 0, 0);
+    if (__builtin_expect(r < 0, 0)) return r;
+    r = func_0002CDB0(self, 0x1010);
+    if (__builtin_expect(r < 0, 0)) return r;
+    self->unk18 = func_0002CFF0(self, 0);
+    self->unk1C = func_0002CFB4(self, 4);
+    if (__builtin_expect((self->unk1C & 0xFF00U) > 0x100U, 0)) {
+        return 0x80040004;
+    }
+    self->unk20 = func_0002CF84(self, 8);
+    if (self->unk24 != 0) {
+        delete[] self->unk24;
+        self->unk24 = 0;
+    }
+    self->unk24 = new Class_0005E7F8[self->unk20];
+    if (__builtin_expect(self->unk24 == 0, 0)) {
+        return 0x8007000E;
+    }
+    s32 off = 0x10;
+    for (s32 i = 0; i < self->unk20; i++, off += 0x10) {
+        self->unk24[i].unk4 = func_0002CFF0(self, off);
+        self->unk24[i].unk8 = func_0002CFF0(self, off + 4);
+        self->unk24[i].unkC = func_0002CFF0(self, off + 8);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002D258", func_0002D41C);
 

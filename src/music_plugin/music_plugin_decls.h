@@ -480,6 +480,8 @@ public:
     s32 unk10;
     s32 unk14;
     s32 unk18;
+    s32 unk1C;
+    s32 unk20;
     Class_0005E7F8();
     virtual ~Class_0005E7F8();
 };
@@ -3505,6 +3507,8 @@ struct Class_0005E7F8 {
     s32 unk10;
     s32 unk14;
     s32 unk18;
+    s32 unk1C;
+    s32 unk20;
 };
 struct Class_0005F588 {
     void *vptr;
