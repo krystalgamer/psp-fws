@@ -3768,10 +3768,6 @@ extern "C" s32 func_00024064(VObj24064 *o) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024064);
 #endif
 
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024104);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024414);
-
 #if FW_VERSION == 100
 struct Ent24B6C {
     s32 f0;
@@ -3784,18 +3780,18 @@ struct Ent24B6C {
 struct Obj24738 {
     virtual void v0();
     virtual void v4();
-    virtual void v8();
+    virtual s32 v8();
     virtual void v0C(s32);
     virtual void v10();
     virtual void v14();
     virtual void v18(s32);
-    virtual void v1C();
-    virtual void v20();
-    virtual s32 v24(s32, s32 *, s32 *);
-    virtual s32 v28(s32, s32, s32 *);
-    virtual void v2C();
+    virtual s32 v1C(s32 *);
+    virtual s32 v20(s32 *, s32);
+    virtual s32 v24(s32, long *, long *);
+    virtual s32 v28(long, long, s32 *);
+    virtual s32 v2C(s32, s32 *);
     virtual s32 v30(s32, s32 *);
-    virtual s32 v34(s32, s32 *, s32 *);
+    virtual s32 v34(s32, long *, long *);
     virtual s32 v38();
     virtual s32 v3C(s32);
     virtual s32 v40(s32, void *);
@@ -3806,6 +3802,119 @@ struct Obj24738 {
     virtual s32 v54(s32, s32, Ent24B6C **);
     s32 err;
 };
+
+extern "C" s32 func_00024104(Obj24738 *self) {
+    u8 buf0[0x10];
+    s32 out10;
+    s32 out14;
+
+    self->v0C(1);
+    self->v18(0);
+    func_000220E8(self, 0xE000);
+    func_00022B38(self, 0, (s32) buf0);
+    func_00022B38(self, ((u32 (*)(void *)) func_00022A54)(self) >> 1, (s32) buf0);
+    func_00022B38(self, ((s32 (*)(void *)) func_00022A54)(self) - 1, (s32) buf0);
+    func_00022B38(self, ((s32 (*)(void *)) func_00022A54)(self), (s32) buf0);
+    func_00022BA0((s32) self, 0, 0, (s32) buf0);
+    func_00022BA0((s32) self, 0, 1, (s32) buf0);
+    func_00022BA0((s32) self, 0, 2, (s32) buf0);
+    ((s32 (*)(void *, s32, s32, void *)) func_00022BC0)(self, ((s32 (*)(void *)) func_00022A54)(self) - 1, 0, buf0);
+    ((s32 (*)(void *, s32, s32, void *)) func_00022BC0)(self, ((s32 (*)(void *)) func_00022A54)(self) - 1, 1, buf0);
+    ((s32 (*)(void *, s32, s32, void *)) func_00022BC0)(self, ((s32 (*)(void *)) func_00022A54)(self) - 1, 2, buf0);
+    func_00022BF0(self, 4, (s32) &out10);
+    func_00022BF0(self, 5, (s32) &out10);
+    func_00022BF0(self, 6, (s32) &out10);
+    func_00022C18((S_22C18 *) self, 0x15F90, &out14);
+    func_00022C18((S_22C18 *) self, 0x15F91, &out14);
+    func_00022C18((S_22C18 *) self, 0x14C08, &out14);
+    func_00022C18((S_22C18 *) self, 0x29D591, &out14);
+    func_00022C18((S_22C18 *) self, 0x2DC6C0, &out14);
+    func_00022C18((S_22C18 *) self, 0x15F90, &out14);
+    func_00022D64((s32) self, 0, 0xE000, 0x15F90, (s32) &out14);
+    func_00022D64((s32) self, 0, 0xE000, 0x15F91, (s32) &out14);
+    func_00022D64((s32) self, 0, 0xE000, 0x14C08, (s32) &out14);
+    func_00022D64((s32) self, 0, 0xE000, 0x29D591, (s32) &out14);
+    func_00022D64((s32) self, 0, 0xE000, 0x2DC6C0, (s32) &out14);
+    func_00022D64((s32) self, 0, 0xBD00, 0x15F90, (s32) &out14);
+    func_00022D00((s32 *) self, 0, 0xE000, (s32) &out14);
+    func_00022D00((s32 *) self, 1, 0xE000, (s32) &out14);
+    func_00022D00((s32 *) self, 0x287601, 0xE000, (s32) &out14);
+    func_00022D00((s32 *) self, 0x2932E0, 0xE000, (s32) &out14);
+    func_00022D00((s32 *) self, 0x15F90, 0xBD00, (s32) &out14);
+    return 0;
+}
+
+extern "C" s32 func_00024414(Obj24738 *self) {
+    u8 buf0[0x10];
+    s32 a10;
+    s32 a14;
+    long a18;
+    long a1C;
+    s32 a20;
+    s32 a24;
+
+    func_00021BC0(self, 2);
+    for (s32 i = 1; i <= self->v8(); i++) {
+        self->v0C(i);
+        self->v18(0);
+        self->err = self->v1C(&a10);
+        if (self->err != 0) {
+            return 10;
+        }
+        self->err = self->v20(&a14, i);
+        if (self->err != 0) {
+            return 10;
+        }
+        if (a10 != a14) {
+            return 10;
+        }
+        self->err = self->v24(0, &a18, &a1C);
+        if (self->err != 0) {
+            return 10;
+        }
+        self->err = self->v24(0xBFFEAA, &a18, &a1C);
+        if (self->err != 0) {
+            return 10;
+        }
+        self->err = self->v24(a10, &a18, &a1C);
+        if (self->err != 0) {
+            return 10;
+        }
+        self->err = self->v24(a10 + 1, &a18, &a1C);
+        if (self->err != 0) {
+            return 10;
+        }
+        self->err = self->v28(0, ((s32 (*)(void *)) func_00021F04)(self), &a20);
+        if (self->err != 0) {
+            return 10;
+        }
+        self->err = self->v2C(((s32 (*)(void *)) func_00021F04)(self), &a24);
+        if (self->err != 0) {
+            return 10;
+        }
+        if (a20 != a24) {
+            return 10;
+        }
+        self->err = self->v28(0, ((s32 (*)(void *)) func_00021F2C)(self), &a20);
+        if (self->err != 0) {
+            return 10;
+        }
+        self->err = self->v2C(((s32 (*)(void *)) func_00021F2C)(self), &a24);
+        if (self->err != 0) {
+            return 10;
+        }
+        self->v0C(0);
+        self->v18(0);
+        func_000220E8(self, 0xE000);
+        func_000230C8((O2304C *) self, ((s32 (*)(void *)) func_00021F04)(self), (s32) buf0);
+        func_000231D0((O2304C *) self, 0x15F90, ((s32 (*)(void *)) func_00021F04)(self), 0xE000, (s32) buf0);
+        func_0002304C((O2304C *) self, 0, 0xE000, (s32) buf0);
+        self->err = self->v30(1, &a20);
+        self->err = self->v34(1, &a18, &a1C);
+        self->v28(a18, a1C, &a20);
+    }
+    return 0;
+}
 
 extern "C" s32 func_00024738(Obj24738 *self) {
     u8 buf0[0x10];
@@ -3826,6 +3935,10 @@ extern "C" s32 func_00024738(Obj24738 *self) {
     return 0;
 }
 #else
+INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024104);
+
+INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024414);
+
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024738);
 #endif
 
@@ -3843,8 +3956,8 @@ s32 func_00024808(void *arg0) {
 #if FW_VERSION == 100
 extern "C" s32 func_000248BC(Obj24738 *self) {
     s32 off;
-    s32 hi;
-    s32 lo;
+    long hi;
+    long lo;
     s32 dummy;
 
     func_00021BC0(self, 0);
@@ -3901,7 +4014,7 @@ extern "C" s32 func_00024B6C(Obj24738 *self) {
     Arr9_24B6C b = D_0004368C;
     Arr9_24B6C c = D_000436B0;
     Ent24B6C *ent;
-    s32 x, y;
+    long x, y;
 
     func_00021BC0(self, 2);
     self->v0C(1);
