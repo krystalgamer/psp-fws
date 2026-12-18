@@ -39,7 +39,12 @@ s32 func_000266CC(void *arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_000266EC(void *arg0, void *arg1) {
+    (void) arg1;
+#else
 s32 func_000266EC(void *arg0) {
+#endif
     func_00030B34(M2C_FIELD(arg0, s32 *, PAF_BASE_SIZE));
     return 0;
 }

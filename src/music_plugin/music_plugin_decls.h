@@ -62,12 +62,18 @@ public:
 /* vtable _ZTV14Class_0005CDA0 (vptr D_0005CDA0) */
 class Class_0005CDA0 : public paf::PhWidget {
 public:
+#if FW_VERSION == 100
+    Class_0005CDA0(paf::PhWidget *parent, paf::PhAppear *appear);
+#endif
     virtual ~Class_0005CDA0();
     virtual int SetStyle(int id, int style, bool value);
     virtual int SetStyle(int id, int style, int value);
     virtual int SetStyle(int id, int style, float value);
     virtual int SetStyle(int id, int style, vec4 const &value);
-    u8 pad[0x338 - sizeof(paf::PhWidget)];
+    u8 pad[0x330 - sizeof(paf::PhWidget)];
+    u8 unk330;
+    u8 pad331[3];
+    float unk334;
     paf::PhWidget *unk338;
     paf::PhWidget *unk33C;
 };

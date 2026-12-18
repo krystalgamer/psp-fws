@@ -685,14 +685,89 @@ INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005CD1C);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005CD2C);
 
+#if FW_VERSION == 100
+extern "C" void _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE(void *, paf::PhWidget *, paf::PhAppear *);
+
+Class_0005CDA0::Class_0005CDA0(paf::PhWidget *parent, paf::PhAppear *appear)
+    : paf::PhWidget(parent, appear) {
+    unk334 = 0.0f;
+    unk330 = 0;
+    paf::PhWidget *l1 = (paf::PhWidget *) operator new(0x330);
+    _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE(l1, this, NULL);
+    unk338 = l1;
+    paf::PhWidget *l2 = (paf::PhWidget *) operator new(0x330);
+    _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE(l2, this, NULL);
+    unk33C = l2;
+    *(u32 *) ((u8 *) this + 0x14) |= 0x100;
+    unk338->vfunc74(0x10, vec4(-159.0f, 4.0f, 0.0f, 1.0f));
+    unk338->vfunc74(0x12, vec4(395.0f, 0.0f, 0.0f, 1.0f));
+    unk338->vfunc6C(0xE, 0x31);
+    unk338->vfunc6C(0xF, 0x20);
+    unk338->vfunc70(0x1B, 8.19f);
+    unk338->vfunc6C(0x24, 1);
+    unk338->vfunc74(0x25, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    unk338->vfunc74(0x26, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    unk338->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    unk33C->vfunc74(0x10, vec4(-159.0f, -5.0f, 0.0f, 1.0f));
+    unk33C->vfunc74(0x12, vec4(325.0f, 0.0f, 0.0f, 1.0f));
+    unk33C->vfunc6C(0xE, 0x11);
+    unk33C->vfunc6C(0xF, 0x20);
+    unk33C->vfunc70(0x1B, 6.43f);
+    unk33C->vfunc6C(0x24, 1);
+    unk33C->vfunc74(0x25, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    unk33C->vfunc74(0x26, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    unk33C->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00014634);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00014994);
+#endif
 
 Class_0005CDA0::~Class_0005CDA0() {
 }
 
+#if FW_VERSION == 100
+struct Obj15488;
+struct Ev15488;
+extern "C" void scePaf_DDA68BE8(void *, s32, f32, f32, s32, void *, void *);
+extern "C" void func_00015488(Obj15488 *, Ev15488 *, s32, paf::PhLabelText *);
+
+extern "C" s32 func_00014D7C(Class_0005CDA0 *self) {
+    if (self->unk330 != 0) {
+        paf::PhLabelText *l1 = (paf::PhLabelText *) self->unk338;
+        if (((*(u32 *) ((u8 *) l1 + 0x10) >> 12) & 1) == 0) {
+            paf::PhLabelText *l2 = (paf::PhLabelText *) self->unk33C;
+            if (((*(u32 *) ((u8 *) l2 + 0x10) >> 12) & 1) == 0) {
+                l1->SetAnim(0x1000002, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+                self->unk33C->SetAnim(0x1000002, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+                if (((paf::PhLabelText *) self->unk338)->GetTextWidth() > 395.0f &&
+                    ((paf::PhLabelText *) self->unk33C)->GetTextWidth() > 325.0f) {
+                    self->unk334 = ((paf::PhLabelText *) self->unk338)->GetTextWidth();
+                    if (self->unk334 < ((paf::PhLabelText *) self->unk33C)->GetTextWidth()) {
+                        self->unk334 = ((paf::PhLabelText *) self->unk33C)->GetTextWidth();
+                    }
+                    f32 dur = self->unk334 * 20.0f;
+                    scePaf_DDA68BE8(self, 0x100000A, dur, 500.0f, 0, (void *) func_00015488, self->unk338);
+                    scePaf_DDA68BE8(self, 0x100000B, dur, 500.0f, 0, (void *) func_00015488, self->unk33C);
+                } else if (((paf::PhLabelText *) self->unk338)->GetTextWidth() > 395.0f) {
+                    f32 w = ((paf::PhLabelText *) self->unk338)->GetTextWidth();
+                    self->unk334 = w;
+                    scePaf_DDA68BE8(self, 0x100000A, w * 20.0f, 500.0f, 0, (void *) func_00015488, self->unk338);
+                } else if (((paf::PhLabelText *) self->unk33C)->GetTextWidth() > 325.0f) {
+                    f32 w = ((paf::PhLabelText *) self->unk33C)->GetTextWidth();
+                    self->unk334 = w;
+                    scePaf_DDA68BE8(self, 0x100000B, w * 20.0f, 500.0f, 0, (void *) func_00015488, self->unk33C);
+                }
+                self->unk330 = 0;
+            }
+        }
+    }
+    return self->paf::PhWidget::UpdateState();
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00014D7C);
+#endif
 
 int Class_0005CDA0::SetStyle(int id, int style, bool value) {
     switch (id) {
