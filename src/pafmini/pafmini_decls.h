@@ -6420,7 +6420,11 @@ M2C_UNK func_0004B43C(s32);
 #if FW_VERSION == 100
 s32 func_0004B508(void *arg0, u32 arg1);
 #endif
+#if FW_VERSION == 100
+void func_0004B744(s32);
+#else
 M2C_UNK func_0004B744(s32);
+#endif
 void func_0004B880(struct Unk_func_0004B880_0 *arg0, s32 arg1);
 s32 func_0004B8A0(s32, s32, s32);
 s32 func_0004B99C(s32, s32);
