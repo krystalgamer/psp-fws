@@ -3848,7 +3848,63 @@ extern "C" s32 func_00059350(void *self_, float y) {
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00059350);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 sce_paf_private_wcscmp(const u16 *, const u16 *);
+struct WAlloc_59600 { ~WAlloc_59600() {} };
+struct WStr_59600 {
+    u16 *ptr;
+    u32 len;
+    WStr_59600(const WAlloc_59600 & = WAlloc_59600()) : ptr((u16 *)&D_000E6034), len(0) {}
+    ~WStr_59600() { ((void (*)(void *))func_0000A8F8)(this); }
+    bool operator!=(const u16 *s) const {
+        bool eq = false;
+        if (*ptr == *s && sce_paf_private_wcscmp(ptr, s) == 0) {
+            eq = true;
+        }
+        return !eq;
+    }
+};
+
+struct Item_59600 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual void v44();
+    virtual void vB4(WStr_59600 &, s32);
+    u8 pad4[0x10 - 4];
+    u32 flags10;
+};
+
+struct Obj_59600 {
+    u8 pad[0x370];
+    PafArr_58FCC<PafArr_58FCC<Item_59600 *> > arr370;
+};
+
+extern const u16 D_000D83AC[];
+
+extern "C" s32 func_00059600(Obj_59600 *self) {
+    for (u32 i = 0; i < self->arr370.size(); i++) {
+        for (u32 j = 0; j < self->arr370[i].size(); j++) {
+            WStr_59600 ws;
+            self->arr370[i][j]->vB4(ws, 0);
+            if (ws != D_000D83AC && ((self->arr370[i][j]->flags10 >> 12) & 1)) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00059600);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005976C);
 
