@@ -1215,7 +1215,11 @@ s32 func_00017A20(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return var_v1;
 }
 
+#if FW_VERSION == 100
+s32 func_00017A58(s32 *arg0, s32 *arg1) {
+#else
 s32 func_00017A58(s32 *arg0) {
+#endif
     s32 r = 0;
     s32 p = arg0[0];
     if (p) {
@@ -2681,7 +2685,60 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001B72C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001B970);
 
+#if FW_VERSION == 100
+extern "C" void *_Z26PSJS_BuildValueImpl_ObjectRK11PSJSContext(const PSJSContext &);
+struct ResumeInfo1BEA8 {
+    s32 w0;
+    s32 w4;
+    s32 w8;
+    u8 bC; u8 pD[3];
+    s32 w10;
+    u8 b14; u8 p15[3];
+    s32 w18;
+    s32 w1C;
+    s32 w20;
+    u8 b24; u8 p25[3];
+    s32 w28;
+    s32 w2C;
+    u8 b30; u8 p31[3];
+};
+extern "C" s32 func_0001BEA8(const PSJSContext &ctx, const StopVal1B4E8 &selfVal, s32 a2, s32 argc, const StopVal1B4E8 *argv, PSJSValue *retVal) {
+    if (!_ZNK9PSJSValue7IsClassEPKt(&selfVal, (const u16 *)&D_00042D2C)) {
+        _ZN9PSJSValueaSEP13PSJSValueImpl(retVal, _Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc(ctx, PSJS_EX_5, "MoviePlayer.prototype.getResumeInfo()"));
+        return 0;
+    }
+    StopObj1B4E8 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+    ResumeInfo1BEA8 info;
+    NamesPSJS *n = (NamesPSJS *)obj->p24;
+    if (func_00017A58(obj->p28, (s32 *)&info) != 0 || !info.b30) {
+        _ZN9PSJSValueaSEP13PSJSValueImpl(retVal, PSJSValueImpl::NewFromPool(ctx));
+        return 1;
+    }
+    _ZN9PSJSValueaSEP13PSJSValueImpl(retVal, _Z26PSJS_BuildValueImpl_ObjectRK11PSJSContext(ctx));
+    s32 v54 = 0;
+    if (info.w4 != 0) v54 = 2;
+    SetIntPSJS(retVal, n->f54, ctx, v54);
+    SetIntPSJS(retVal, n->f30, ctx, info.w0);
+    SetIntPSJS(retVal, n->f38, ctx, ((info.w8 << 8) & 0xFF00) | info.bC);
+    SetIntPSJS(retVal, n->f3C, ctx, ((info.w10 << 8) & 0xFF00) | info.b14);
+    s32 v48 = 0;
+    if (info.w18 == 1) {
+        switch (info.w1C) {
+        case 0: v48 = 2; break;
+        case 1: v48 = 3; break;
+        case 2: v48 = 1; break;
+        }
+    }
+    SetIntPSJS(retVal, n->f48, ctx, v48);
+    SetIntPSJS(retVal, n->f40, ctx, ((info.w20 << 8) & 0xFF00) | info.b24);
+    s32 v4C = 0;
+    if (info.w28 == 1) v4C = 1;
+    SetIntPSJS(retVal, n->f4C, ctx, v4C);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001BEA8);
+#endif
 
 #if FW_VERSION == 100
 struct Obj1C268 { u8 pad[0x1C]; u8 *p1C; void *w20; u8 pad24[4]; s32 *w28; };

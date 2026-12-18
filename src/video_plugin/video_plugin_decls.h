@@ -3282,7 +3282,11 @@ s32 func_0001793C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00017988(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000179D4(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00017A20(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#if FW_VERSION == 100
+s32 func_00017A58(s32 *arg0, s32 *arg1);
+#else
 s32 func_00017A58(s32 *arg0);
+#endif
 #if FW_VERSION == 100
 s32 func_00017B94(s32 arg0);
 #else
