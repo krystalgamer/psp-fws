@@ -2459,7 +2459,51 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DF6CC);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DF8B0);
 
+#if FW_VERSION == 100
+struct W_DFB68 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v50(const vec4 &);
+};
+
+template<class T>
+struct PafArr_DFB68 {
+    T *data;
+    u32 count;
+    u32 cap;
+    u32 pad;
+    inline u32 size() const { return count; }
+    inline T &operator[](u32 i) { return data[i]; }
+};
+
+struct Obj_DFB68 {
+    u8 pad[0x210];
+    vec4 color;
+    u8 pad2[0x330 - 0x220];
+    u8 b330;
+    u8 pad3[0x370 - 0x331];
+    PafArr_DFB68<PafArr_DFB68<W_DFB68 *> > arr370;
+};
+
+extern vec4 clamp4(const vec4 &, float, float);
+
+extern "C" void func_000DFB68(Obj_DFB68 *self, const vec4 &c);
+extern "C" void func_000DFB68(Obj_DFB68 *self, const vec4 &c) {
+    self->color = clamp4(c, 0.0f, 1.0f);
+    if (self->b330 != 0) {
+        for (u32 i = 0; i < self->arr370.size(); i++) {
+            for (u32 j = 0; j < self->arr370[i].size(); j++) {
+                self->arr370[i][j]->v50(c);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DFB68);
+#endif
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf10PhInfoList6CreateEif);

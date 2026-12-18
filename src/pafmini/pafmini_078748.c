@@ -1308,7 +1308,59 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000814CC);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000815B0);
 
+#if FW_VERSION == 100
+struct B_81810 {
+    u8 pad[0x7A0];
+    float f7A0;
+    float f7A4;
+    float f7A8;
+    float f7AC;
+    float f7B0;
+    float f7B4;
+    float f7B8;
+    float f7BC;
+};
+
+struct O_81810 {
+    u8 pad[0x1E8];
+    void *w;
+};
+
+extern "C" const float D_000DA348;
+
+extern "C" void func_00081810(O_81810 *o, float *a, s32, B_81810 *b) {
+    typedef void (*Fn81414)(void *, s32, float);
+    float t = a[4];
+    float v0 = b->f7B0, v1 = b->f7B4;
+    float v = v0 * (D_000DA348 - t) + v1 * t;
+    if (v0 < v1) {
+        if (b->f7A0 < v) {
+            v -= b->f7A0 + b->f7A4;
+        }
+    } else {
+        if (v < -(b->f7A0 + b->f7A4)) {
+            v += b->f7A0 + b->f7A4;
+        }
+    }
+    ((Fn81414)func_00081414)(o->w, 4, v);
+
+    v0 = b->f7B8;
+    v1 = b->f7BC;
+    v = v0 * (D_000DA348 - t) + v1 * t;
+    if (v0 < v1) {
+        if (b->f7A8 < v) {
+            v -= b->f7A8 + b->f7AC;
+        }
+    } else {
+        if (v < -(b->f7A8 + b->f7AC)) {
+            v += b->f7A8 + b->f7AC;
+        }
+    }
+    ((Fn81414)func_00081414)(o->w, 5, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00081810);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00081944);
 
