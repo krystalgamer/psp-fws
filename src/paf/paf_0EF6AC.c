@@ -1139,7 +1139,45 @@ s32 func_000F18C8(struct Unk_func_000F18C8_0 *arg0, s32 arg1) {
 }
 #endif
 
+#if FW_VERSION == 100
+struct PhSPrim_F18E8 {
+    u8 pad[0xC0];
+};
+struct PhSpin_F18E8 {
+    u8 pad0[0x350];
+    s32 flags350;
+    float f354;
+    u8 pad358[0x18];
+    PhSPrim_F18E8 prim370;
+    PhSPrim_F18E8 prim430;
+    PhSPrim_F18E8 prim4F0;
+    PhSPrim_F18E8 prim5B0;
+};
+
+extern const float D_0012F780;
+
+extern "C" void func_000F18E8(void *self_p) {
+    PhSpin_F18E8 *self = (PhSpin_F18E8 *)self_p;
+    float x;
+    if (self->flags350 & 1) {
+        x = self->f354 * 0.5f;
+    } else if (self->flags350 & 2) {
+        x = -self->f354 * 0.5f;
+    } else {
+        x = 0.0f;
+    }
+    ((int (*)(void *, int, const vec4 &))_ZN3paf7PhSPrim8SetStyleEiRK4vec4)(
+        &self->prim370, 0x10, vec4(x, 12.0f, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f));
+    ((int (*)(void *, int, const vec4 &))_ZN3paf7PhSPrim8SetStyleEiRK4vec4)(
+        &self->prim430, 0x10, vec4(x, 12.0f, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f) + vec4(3.0f, -3.0f, 0.0f, 1.0f));
+    ((int (*)(void *, int, const vec4 &))_ZN3paf7PhSPrim8SetStyleEiRK4vec4)(
+        &self->prim4F0, 0x10, vec4(x, D_0012F780, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f));
+    ((int (*)(void *, int, const vec4 &))_ZN3paf7PhSPrim8SetStyleEiRK4vec4)(
+        &self->prim5B0, 0x10, vec4(x, D_0012F780, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f) + vec4(3.0f, -3.0f, 0.0f, 1.0f));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F18E8);
+#endif
 
 #if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0011DAD8);

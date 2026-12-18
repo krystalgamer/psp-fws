@@ -47,11 +47,71 @@ extern "C" int func_000198D8(int a0, int *a1, u8 *obj, int *a3, int *t0, int t1,
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_000198D8);
 #endif
 
+#if FW_VERSION == 100
+struct Rect_19A00 { s32 x, y, w, h; };
+struct Size_19A00 { s32 w, h; };
+extern "C" void func_000193E0(Rect_19A00 *, int);
+extern "C" Size_19A00 func_00019330(int, int);
+extern "C" s32 func_000194EC(int, int);
+
+extern "C" void func_00019A00(int a0, int a1, int a2, int a3, int t0, int t1) {
+    Rect_19A00 r;
+    func_000193E0(&r, a0);
+    Size_19A00 sz = func_00019330(a1, a2);
+    u8 *dst = (u8 *)t0;
+    u8 *dstEnd = dst + sz.w * 4;
+    u16 *src = (u16 *)a3 + r.y * (func_000194EC(a0, a2) / 2) + r.x;
+    s32 dstPitch = func_000194EC(a1, a2);
+    s32 dstStep = dstPitch - sz.w * 4;
+    s32 srcStep = func_000194EC(a0, a2) / 2 - sz.w;
+    for (s32 y = 0; y < sz.h; y++) {
+        while (dst < dstEnd) {
+            dst[0] = ((*src << 3) & 0xF8) | ((*src >> 2) & 7);
+            dst[1] = ((*src >> 3) & 0xFC) | ((*src >> 9) & 3);
+            dst[2] = ((*src >> 8) & 0xF8) | ((*src >> 13) & 7);
+            dst[3] = 0xFF;
+            dst += 4;
+            src++;
+        }
+        dst += dstStep;
+        dstEnd += dstPitch;
+        src += srcStep;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00019A00);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00019B78);
 
+#if FW_VERSION == 100
+extern "C" void func_00019D04(int a0, int a1, int a2, int a3, int t0, int t1) {
+    Rect_19A00 r;
+    func_000193E0(&r, a0);
+    Size_19A00 sz = func_00019330(a1, a2);
+    u8 *dst = (u8 *)t0;
+    u8 *dstEnd = dst + sz.w * 4;
+    u16 *src = (u16 *)a3 + r.y * (func_000194EC(a0, a2) / 2) + r.x;
+    s32 dstPitch = func_000194EC(a1, a2);
+    s32 dstStep = dstPitch - sz.w * 4;
+    s32 srcStep = func_000194EC(a0, a2) / 2 - sz.w;
+    for (s32 y = 0; y < sz.h; y++) {
+        while (dst < dstEnd) {
+            dst[0] = ((*src << 4) & 0xF0) | (*src & 0xF);
+            dst[1] = (*src & 0xF0) | ((*src >> 4) & 0xF);
+            dst[2] = ((*src >> 4) & 0xF0) | ((*src >> 8) & 0xF);
+            dst[3] = ((*src >> 8) & 0xF0) | ((*src >> 12) & 0xF);
+            dst += 4;
+            src++;
+        }
+        dst += dstStep;
+        dstEnd += dstPitch;
+        src += srcStep;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00019D04);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00013FA4);
@@ -61,9 +121,73 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00013FA4);
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00019E94);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_00019FE4(int a0, int a1, int a2, int a3, int t0, int t1) {
+    Rect_19A00 r;
+    func_000193E0(&r, a0);
+    Size_19A00 sz = func_00019330(a1, a2);
+    u32 *dst = (u32 *)t0;
+    u32 *dstEnd = dst + sz.w;
+    u32 *clut = (u32 *)t1;
+    s32 srcStep = sz.w;
+    s32 oddEnd = sz.w;
+    if (r.x & 1) {
+        oddEnd--;
+        srcStep++;
+    }
+    oddEnd &= 1;
+    if (oddEnd) {
+        dstEnd--;
+        srcStep++;
+    }
+    srcStep = func_000194EC(a0, a2) - srcStep / 2;
+    u8 *src = (u8 *)a3 + r.y * func_000194EC(a0, a2) + r.x / 2;
+    s32 dstPitch = func_000194EC(a1, a2) / 4;
+    s32 dstStep = dstPitch - sz.w;
+    for (s32 y = 0; y < sz.h; y++) {
+        if (r.x & 1) {
+            *dst++ = clut[*src++ >> 4];
+        }
+        while (dst < dstEnd) {
+            dst[0] = clut[*src & 0xF];
+            dst[1] = clut[*src >> 4];
+            dst += 2;
+            src++;
+        }
+        if (oddEnd) {
+            *dst++ = clut[*src++ & 0xF];
+        }
+        dst += dstStep;
+        dstEnd += dstPitch;
+        src += srcStep;
+    }
+}
+
+extern "C" void func_0001A1E0(int a0, int a1, int a2, int a3, int t0, int t1) {
+    Rect_19A00 r;
+    func_000193E0(&r, a0);
+    Size_19A00 sz = func_00019330(a1, a2);
+    u32 *dst = (u32 *)t0;
+    u32 *dstEnd = dst + sz.w;
+    u32 *clut = (u32 *)t1;
+    u8 *src = (u8 *)a3 + r.y * func_000194EC(a0, a2) + r.x;
+    s32 dstPitch = func_000194EC(a1, a2) / 4;
+    s32 dstStep = dstPitch - sz.w;
+    s32 srcStep = func_000194EC(a0, a2) - sz.w;
+    for (s32 y = 0; y < sz.h; y++) {
+        while (dst < dstEnd) {
+            *dst++ = clut[*src++];
+        }
+        dst += dstStep;
+        dstEnd += dstPitch;
+        src += srcStep;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00019FE4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001A1E0);
+#endif
 
 #if FW_VERSION < 282
 s32 func_00013B60(void) {
@@ -146,14 +270,60 @@ INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF5B4);
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF5D8);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0001A5DC(void *a0_p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) {
+    int a0 = (int)a0_p;
+    Rect_19A00 r;
+    func_000193E0(&r, a0);
+    Size_19A00 sz = func_00019330(a1, a2);
+    u16 *dst = (u16 *)t0;
+    u16 *dstEnd = dst + sz.w;
+    u16 *src = (u16 *)a3 + r.y * (func_000194EC(a0, a2) / 2) + r.x;
+    s32 dstPitch = func_000194EC(a1, a2) / 2;
+    s32 dstStep = dstPitch - sz.w;
+    s32 srcStep = func_000194EC(a0, a2) / 2 - sz.w;
+    for (s32 y = 0; y < sz.h; y++) {
+        while (dst < dstEnd) {
+            *dst++ = *src++;
+        }
+        dst += dstStep;
+        dstEnd += dstPitch;
+        src += srcStep;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001A5DC);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00014838);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void func_00039788(void *a0_p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) {
+    int a0 = (int)a0_p;
+    Rect_19A00 r;
+    func_000193E0(&r, a0);
+    Size_19A00 sz = func_00019330(a1, a2);
+    u32 *dst = (u32 *)t0;
+    u32 *dstEnd = dst + sz.w;
+    u32 *src = (u32 *)a3 + (r.y * func_000194EC(a0, a2)) / 4 + r.x;
+    s32 dstPitch = func_000194EC(a1, a2) / 4;
+    s32 dstStep = dstPitch - sz.w;
+    s32 srcStep = func_000194EC(a0, a2) / 4 - sz.w;
+    for (s32 y = 0; y < sz.h; y++) {
+        while (dst < dstEnd) {
+            *dst++ = *src++;
+        }
+        dst += dstStep;
+        dstEnd += dstPitch;
+        src += srcStep;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00039788);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_000398D8);
 #endif
@@ -162,7 +332,30 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_000398D8);
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001A720);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0001A8B8(void *a0_p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) {
+    int a0 = (int)a0_p;
+    Rect_19A00 r;
+    func_000193E0(&r, a0);
+    Size_19A00 sz = func_00019330(a1, a2);
+    u8 *dst = (u8 *)t0;
+    u8 *dstEnd = dst + sz.w;
+    u8 *src = (u8 *)a3 + r.y * func_000194EC(a0, a2) + r.x;
+    s32 dstPitch = func_000194EC(a1, a2);
+    s32 dstStep = dstPitch - sz.w;
+    s32 srcStep = func_000194EC(a0, a2) - sz.w;
+    for (s32 y = 0; y < sz.h; y++) {
+        while (dst < dstEnd) {
+            *dst++ = *src++;
+        }
+        dst += dstStep;
+        dstEnd += dstPitch;
+        src += srcStep;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001A8B8);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00014AE0);

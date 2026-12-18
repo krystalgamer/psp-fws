@@ -727,7 +727,40 @@ void paf::PhWidget::LookAt(paf::PhWidget *target, vec4 const &offset, paf::PhWid
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget6LookAtEPS0_RK4vec4S1_S4_);
 #endif
 
+#if FW_VERSION == 100
+struct Widget_53FF8 {
+    u8 pad0[0x240];
+    vec4 rot240;
+    vec4 rot250;
+};
+
+extern "C" LookMat func_0008CC94(const vec4 &);
+
+extern "C" void func_00053FF8(Widget_53FF8 *self, const vec4 &dir, const vec4 &up, Widget_53FF8 *ref) {
+    vec4 d, u;
+    if (ref != 0) {
+        func_00054334((paf::PhWidget *)self);
+        vec4 q = ((vec4 (*)(const vec4 &))func_0008A400)(self->rot250);
+        q.w = -q.w;
+        LookMat m = func_0008CC94(((vec4 (*)(const vec4 &, const vec4 &))func_0008CDB4)(q, ref->rot250));
+        d = ((vec4 (*)(const LookMat &, const vec4 &))func_0008B328)(m, dir);
+        u = ((vec4 (*)(const LookMat &, const vec4 &))func_0008B328)(m, up);
+    } else {
+        d = dir;
+        u = up;
+    }
+    d.w = 0.0f;
+    u.w = 0.0f;
+    vec4 z = func_0008A790(d);
+    vec4 x = func_0008A790(func_0008A700(u, z));
+    vec4 y = func_0008A700(z, x);
+    self->rot240 = func_0008CFF0(LookMat(x, y, z, vec4(0.0f, 0.0f, 0.0f, 1.0f)));
+    func_00054270((s32)self, 1);
+    ((paf::PhHandler *)self)->KillTimerCB(0x1000006);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00053FF8);
+#endif
 
 #if FW_VERSION == 100
 struct ChIt_54270 {
