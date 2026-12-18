@@ -18,7 +18,124 @@ void func_0001F650(s32 arg0) {
 
 }
 
+#if FW_VERSION == 100
+extern s32 D_0004E508;
+extern s32 D_0004E50C;
+extern s32 D_0004E500;
+extern s32 D_0004E504;
+extern s32 D_0004E4FC;
+extern s32 D_00049678;
+extern "C" s32 sceDisplayWaitVblankStart(void);
+extern "C" void func_00021ED0(s32);
+
+struct V4C_26E08 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9();
+    virtual s32 v28(s32, s32, s32 *);
+    virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38();
+    virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48();
+    virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58();
+    virtual s32 v5C();
+    virtual s32 v60();
+};
+
+struct V50_26E08 {
+    virtual void v0(); virtual void v1();
+    virtual s32 v8();
+    virtual void vC(); virtual void v10(); virtual void v14();
+    virtual s32 v18(s32);
+};
+
+struct Sub88_26E08 {
+    u8 pad0[0x18];
+    s32 f18;
+    s32 f1C;
+};
+
+struct Obj26E08 {
+    u8 pad0[0x44];
+    void *f44;
+    u8 pad48[4];
+    V4C_26E08 *f4C;
+    V50_26E08 *f50;
+    u8 pad54[0xC];
+    volatile s32 f60;
+    u8 pad64[0x14];
+    volatile u8 f78;
+    u8 pad79[7];
+    volatile u8 f80;
+    u8 pad81[7];
+    Sub88_26E08 *f88;
+    u8 pad8C[0xC8 - 0x8C];
+    volatile s32 fC8;
+    volatile u32 fCC;
+    volatile s32 fD0;
+    volatile u32 fD4;
+    volatile s32 fD8;
+};
+
+extern "C" void func_00026E08(s32 self_) {
+    Obj26E08 *self = (Obj26E08 *) self_;
+    while (self->f60 != 3) {
+        sceDisplayWaitVblankStart();
+        if ((*(volatile s32 *)&D_0004E4F8) & 0x80) {
+            (*(volatile s32 *)&D_0004E4F8) &= ~0x80;
+        }
+        if (self->f50 != NULL) {
+            if (D_00049678 >= self->f50->v8()) {
+                if (self->f88 != NULL) {
+                    s32 val;
+                    self->f4C->v5C();
+                    self->f4C->v28(self->f88->f18, self->f88->f1C, &val);
+                    self->f4C->v60();
+                    self->f50->v18(val);
+                }
+                D_0004E504 = 0;
+                D_0004E4FC = 0;
+                D_00049678 = 1;
+            } else {
+                D_00049678++;
+            }
+        }
+        if (self->fD0 != 0) {
+            self->fD0--;
+            D_0004E508++;
+        } else if (D_0004E508 != 0) {
+            D_0004E508 = 0;
+        }
+        if (self->f60 == 1) {
+            self->fD8++;
+            if (self->fD8 >= 9) {
+                self->fD8 = 0;
+                if (self->f80 != 0) {
+                    self->f80 = 0;
+                }
+            }
+        }
+        if (self->f78 == 0 && self->f60 == 0) {
+            if (self->fC8 > 0) {
+                self->fC8--;
+                if (self->fC8 == 0) {
+                    func_00021ED0((s32) self->f44);
+                }
+            } else {
+                self->fD4 += 0xBBB;
+                if (self->fCC < self->fD4) {
+                    if (D_00049678 == 1) {
+                        D_0004E50C++;
+                        if ((D_0004E50C & 3) == 0) {
+                            D_0004E500 = 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_00026E08);
+#endif
 
 #if FW_VERSION == 100
 struct P2701C { s32 w0; s32 w4; s32 w8; s32 wC; u8 b10; u8 b11; };
