@@ -79,5 +79,93 @@ s32 func_0002D220(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03A1CC", func_0002D26C);
+struct S290_2D26C {
+    s32 f0;
+    s32 f4, f8, fC;
+};
+struct S2A4_2D26C {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+};
+struct Sub2D26C {
+    u8 pad0[0x290];
+    S290_2D26C *f290;
+    u8 pad294[0x10];
+    S2A4_2D26C *f2A4;
+};
+struct SFC_2D26C {
+    long f0;
+    long f4;
+    s32 f8;
+};
+struct Inner2D26C {
+    s32 f0;
+    s32 f4;
+    u32 count;
+    u8 padC[0x18];
+    s32 f24;
+    u8 pad28[0xBC];
+    void *fE4;
+    u8 padE8[0x14];
+    SFC_2D26C *fFC;
+};
+struct Outer2D26C {
+    Inner2D26C *p;
+};
+extern "C" void func_0002D800(Outer2D26C *);
+extern "C" void func_0002D8C0(Outer2D26C *);
+extern "C" void *func_00041908(s32);
+extern "C" s32 func_0002D440(Outer2D26C *, s32, s32, s32 *);
+
+extern "C" s32 func_0002D26C(s32 arg0) {
+    Outer2D26C *self = (Outer2D26C *) arg0;
+    if (self->p->f0 == 0) {
+        return 0x2003;
+    }
+    if (self->p->fE4 != 0) {
+        func_0002D800(self);
+    }
+    self->p->fE4 = func_00041908(8);
+    if (self->p->fE4 == 0) {
+        return 1;
+    }
+    if (self->p->fFC != 0) {
+        func_0002D8C0(self);
+    }
+    self->p->fFC = (SFC_2D26C *) func_00041908(0xC);
+    if (self->p->fFC == 0) {
+        return 1;
+    }
+    self->p->fFC->f8 = 0;
+    self->p->fFC->f0 = 1;
+    self->p->fFC->f4 = 0;
+    for (u32 i = 0; i < self->p->count; i++) {
+        Sub2D26C *sub = (Sub2D26C *) func_00042278((s32) self->p, i);
+        if (sub != 0) {
+            sub->f290 = (S290_2D26C *) func_00041908(0x10);
+            if (sub->f290 == 0) {
+                return 1;
+            }
+            sub->f290->f0 = 1;
+            sub->f2A4 = (S2A4_2D26C *) func_00041908(0x14);
+            if (sub->f2A4 == 0) {
+                return 1;
+            }
+            sub->f2A4->f0 = 0;
+            sub->f2A4->f4 = 0;
+            sub->f2A4->fC = 0;
+            sub->f2A4->f8 = 2;
+            sub->f2A4->f10 = 0;
+        }
+    }
+    s32 tmp[4];
+    s32 r = func_0002D440(self, 0, self->p->f24, tmp);
+    if (r != 0) {
+        return r;
+    }
+    return 0;
+}
 #endif
