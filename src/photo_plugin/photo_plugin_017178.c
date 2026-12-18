@@ -1589,7 +1589,92 @@ s32 func_0001B778(s32 arg0) {
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B778);
 #endif
 
+#if FW_VERSION == 100
+extern char D_0003033C[], D_00030568[], D_00030584[], D_0002294C[];
+
+struct VshIf1B7B4 {
+    u8 pad0[0x18];
+    s32 (*f18)(void);
+    u8 pad1C[0x10];
+    void (*f2C)(s32, float);
+};
+
+struct W1B7B4 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20();
+    virtual void v54(s32, float);
+    virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25();
+    virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33();
+    virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37();
+    virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41();
+    virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45();
+    virtual void vB8(s32, s32);
+    virtual void v47(); virtual void v48();
+    virtual void SetAnim(s32, float, float, s32, const vec4 &);
+};
+
+struct Obj1B7B4 {
+    u8 pad0[0x1C];
+    u8 unk1C;
+};
+
+extern "C" void func_0001B7B4(s32 a0) {
+    Obj1B7B4 *self = (Obj1B7B4 *) a0;
+    W1B7B4 *w = (W1B7B4 *) ((paf::View *) D_00031B30)->FindWidget((const char *) &D_000301C4);
+    if (w != 0) {
+        w->v54(1, 0.3f);
+        ((paf::PhHandler *) w)->KillTimerCB(0x1000003);
+        float t = 200.0f;
+        w->SetAnim(0x1000003, t, 0.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+    }
+    W1B7B4 *w2;
+    if (D_00031DE0 != 0) {
+        w2 = (W1B7B4 *) ((paf::View *) D_00031B30)->FindWidget(D_00030568);
+    } else {
+        w2 = (W1B7B4 *) ((paf::View *) D_00031B30)->FindWidget(D_00030584);
+    }
+    if (w2 != 0) {
+        w2->v54(1, 0.3f);
+        ((paf::PhHandler *) w2)->KillTimerCB(0x1000003);
+        w2->SetAnim(0x1000003, 200.0f, 0.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+    }
+    W1B7B4 *w3 = (W1B7B4 *) ((paf::View *) D_00031B30)->FindWidget(D_0003033C);
+    if (w3 != 0) {
+        w3->v54(1, 0.3f);
+        ((paf::PhHandler *) w3)->KillTimerCB(0x1000003);
+        w3->SetAnim(0x1000003, 200.0f, 0.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+    }
+    paf::View *v = (paf::View *) paf::View::Find((const char *) &D_000301E8);
+    if (v != 0) {
+        VshIf1B7B4 *iface = (VshIf1B7B4 *) v->GetInterface(1);
+        if (iface != 0) {
+            iface->f2C(0, 200.0f);
+        }
+        iface = (VshIf1B7B4 *) v->GetInterface(1);
+        if (iface != 0) {
+            if (iface->f18() == 0) {
+                paf::PhAppear::ShadowRender()->SetStyle(6, 9);
+            } else {
+                paf::PhAppear::ShadowRender()->SetStyle(6, 3);
+            }
+        }
+    }
+    if (w2 != 0) {
+        w2->vB8(0, 0);
+    } else {
+        ((paf::View *) D_00031B30)->PageActivate(D_0002294C);
+    }
+    func_00007BF0(self);
+    self->unk1C = 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B7B4);
+#endif
 
 #if FW_VERSION < 150
 #if FW_VERSION == 100
