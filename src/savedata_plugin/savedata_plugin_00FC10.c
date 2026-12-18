@@ -310,7 +310,172 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00022560);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00022578);
 
+#if FW_VERSION == 100
+struct SpDC30Host {
+    void **vt;
+    paf::View *GetView() { return ((paf::View *(*)(SpDC30Host *))vt[0x24 / 4])(this); }
+};
+
+struct SpDC30Info {
+    u8 pad0[0x10];
+    s32 unk10;
+    u8 pad14[0x908];
+    u16 buf91C[0x80];
+    s32 unkA1C;
+    u8 padA20[0x10];
+    u8 unkA30;
+};
+
+struct SpDC30Item {
+    u8 pad0[0x10];
+    s32 id;
+    u8 pad14[4];
+    u32 size18;
+    SpDC30Info *info;
+};
+
+struct SpDC30W20 {
+    u8 pad0[0x50];
+    SpDC30Item *unk50;
+};
+
+struct SpDC30List {
+    u8 pad0[0x330];
+    s32 unk330;
+    u8 pad334[8];
+    s32 unk33C;
+};
+
+struct SpDC30Obj {
+    u8 pad0[0x1C];
+    SpDC30Host *unk1C;
+    SpDC30W20 *unk20;
+    u8 pad24[4];
+    void *unk28;
+    u8 pad2C[4];
+    void *unk30;
+    u8 pad34[4];
+    SpDC30List *unk38;
+    u8 pad3C[0x14];
+    u8 unk50;
+};
+
+struct WStrDC30 {
+    char *buf;
+    s32 len;
+    s32 unk8;
+    WStrDC30() : buf(&PRX_ZERO), len(0) {}
+    WStrDC30(const u16 *t, const VAlloc &a = VAlloc()) : buf(&PRX_ZERO), len(0) {
+        ((VWStr *)this)->Assign(t);
+    }
+    ~WStrDC30() { ((Str_000020C4 *)this)->~Str_000020C4(); }
+};
+
+struct PhTextDC30 {
+    void **vt;
+    void SetText(const WStrDC30 &s, s32 a = 0) {
+        ((void (*)(PhTextDC30 *, const WStrDC30 &, s32))vt[0xB0 / 4])(this, s, a);
+    }
+};
+
+extern "C" {
+extern const float D_000211BC;
+extern M2C_UNK D_000210C4[];
+void func_0000E0B4(paf::PhWidget *, paf::PhTimer *, int, void *);
+}
+
+namespace vsh {
+void FormatFileSizeString(wchar_t *, int, unsigned int);
+}
+
+extern "C" void func_0000DC30(void *w_v, void *o_v) {
+    paf::PhWidget *w = (paf::PhWidget *)w_v;
+    SpDC30Obj *o = (SpDC30Obj *)o_v;
+    Class_000227B8Ex *l = (Class_000227B8Ex *)o->unk20;
+    s32 idx = -1;
+    if (o->unk38->unk330 != 0) {
+        idx = o->unk38->unk33C;
+    }
+    SpDC30Item *item = (SpDC30Item *)func_00012CB4(l, idx);
+    SpDC30Info *info = item->info;
+    if (info == NULL) {
+        return;
+    }
+    PhTextDC30 *c;
+    const u16 *txt = (const u16 *)scePaf_BB3CBD19((s32)o->unk1C->GetView(), (M2C_UNK *)"msgshare_info_none", -1);
+    if (info->unk10 == 2 || (o->unk50 != 0 && info->unkA30 != 0 && o->unk50 < info->unkA30)) {
+        const char *name = (const char *)func_0000FB1C((SuKeyTable *)o->unk30, 5);
+        if (name != NULL) {
+            c = (PhTextDC30 *)w->FindChild(name, 0);
+            if (c != NULL) {
+                WStrDC30 ws(txt);
+                c->SetText(ws, 0);
+            }
+        }
+        WStrDC30 dateStr;
+        const u16 *dateTxt = (const u16 *)scePaf_BB3CBD19((s32)o->unk1C->GetView(), (M2C_UNK *)"msgshare_info_none", -1);
+        if (info->unk10 != 2) {
+            const paf::DateTime *entry = (const paf::DateTime *)func_00009FB4(o->unk28, item->id);
+            if (entry != NULL) {
+                func_00010268(entry, scePaf_BB3CBD19((s32)o->unk1C->GetView(), D_000210C4, -1), (VWStr *)&dateStr);
+                dateTxt = (const u16 *)dateStr.buf;
+            }
+        }
+        name = (const char *)func_0000FB1C((SuKeyTable *)o->unk30, 7);
+        if (name != NULL) {
+            c = (PhTextDC30 *)w->FindChild(name, 0);
+            if (c != NULL) {
+                WStrDC30 ws(dateTxt);
+                c->SetText(ws, 0);
+            }
+        }
+    } else {
+        if (info->unk10 == 1 && info->unkA1C > 0) {
+            txt = info->buf91C;
+        }
+        const char *name = (const char *)func_0000FB1C((SuKeyTable *)o->unk30, 5);
+        if (name != NULL) {
+            c = (PhTextDC30 *)w->FindChild(name, 0);
+            if (c != NULL) {
+                WStrDC30 ws(txt);
+                c->SetText(ws, 0);
+            }
+        }
+        WStrDC30 dateStr;
+        const u16 *dateTxt = (const u16 *)scePaf_BB3CBD19((s32)o->unk1C->GetView(), (M2C_UNK *)"msgshare_info_none", -1);
+        if (info->unk10 != 2) {
+            const paf::DateTime *entry = (const paf::DateTime *)func_00009FB4(o->unk28, item->id);
+            if (entry != NULL) {
+                func_00010268(entry, scePaf_BB3CBD19((s32)o->unk1C->GetView(), D_000210C4, -1), (VWStr *)&dateStr);
+                dateTxt = (const u16 *)dateStr.buf;
+            }
+        }
+        name = (const char *)func_0000FB1C((SuKeyTable *)o->unk30, 7);
+        if (name != NULL) {
+            c = (PhTextDC30 *)w->FindChild(name, 0);
+            if (c != NULL) {
+                WStrDC30 ws(dateTxt);
+                c->SetText(ws, 0);
+            }
+        }
+    }
+    u16 sizeBuf[0x100];
+    vsh::FormatFileSizeString((wchar_t *)sizeBuf, 0x100, o->unk20->unk50->size18);
+    const char *name = (const char *)func_0000FB1C((SuKeyTable *)o->unk30, 6);
+    if (name != NULL) {
+        c = (PhTextDC30 *)w->FindChild(name, 0);
+        if (c != NULL) {
+            WStrDC30 ws(sizeBuf);
+            c->SetText(ws, 0);
+        }
+    }
+    w->KillTimerCB(0xC9);
+    float dt = D_000211BC;
+    w->SetInterval(0xC9, dt, func_0000E0B4, o);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000DC30);
+#endif
 
 void func_0000E0B4(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
     s32 r;

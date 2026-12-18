@@ -259,7 +259,46 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_4D74", D_0001F9AC);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_4D74", D_0001F9B0);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_00005438);
+struct Sd5438Sub {
+    s32 data;
+    s32 unk4;
+    s32 size;
+};
+
+struct Sd5438Buf {
+    u8 pad0[0xA20];
+    Sd5438Sub sub;
+};
+
+struct Sd5438Item {
+    u8 pad0[0x1C];
+    Sd5438Buf *unk1C;
+    s32 unk20;
+    paf::SurfaceRCPtr<Rc_00003B4C> tex24;
+};
+
+struct Sd5438Self {
+    u8 pad0[0x1C];
+    SdAuto501C_1C *unk1C;
+};
+
+extern "C" void func_00005438(void *self_v, void *item_v) {
+    Sd5438Self *self = (Sd5438Self *)self_v;
+    Sd5438Item *item = (Sd5438Item *)item_v;
+    Sd5438Buf *p = item->unk1C;
+    if (func_0000E95C(p) != 0) {
+        Sd5438Buf *buf = item->unk1C;
+        Sd5438Sub *sub = &buf->sub;
+        paf::SurfaceRCPtr<paf::Surface> surf((paf::Surface *)0);
+        if (func_0000CC48(self, &surf, buf->sub.data, sub->size) == 0) {
+            ((paf::SurfaceRCPtr<Rc_00003B4C> *)&surf)->operator=((Rc_00003B4C *)self->unk1C->v24()->GetTexture("tex_default_icon").ptr);
+        }
+        item->tex24 = (Rc_00003B4C *)((paf::SurfaceRCPtr<paf::Surface> (*)(void *))func_00005C50)(&surf).ptr;
+        func_0000E9F8(item->unk1C);
+    } else {
+        item->tex24 = (Rc_00003B4C *)self->unk1C->v24()->GetTexture("tex_default_icon").ptr;
+    }
+}
 
 void func_000055E0(s32 a, void *self, s32 job, s32 flag) {
     void *q;

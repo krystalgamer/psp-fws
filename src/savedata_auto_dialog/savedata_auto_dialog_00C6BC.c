@@ -321,7 +321,172 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_0001FE90);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_0001FEA0);
 
+#if FW_VERSION == 100
+struct SdCFE4Host {
+    void **vt;
+    paf::View *GetView() { return ((paf::View *(*)(SdCFE4Host *))vt[0x24 / 4])(this); }
+};
+
+struct SdCFE4Info {
+    u8 pad0[0x10];
+    s32 unk10;
+    u8 pad14[0x908];
+    u16 buf91C[0x80];
+    s32 unkA1C;
+    u8 padA20[0x10];
+    u8 unkA30;
+};
+
+struct SdCFE4Item {
+    u8 pad0[0x10];
+    s32 id;
+    u8 pad14[4];
+    u32 size18;
+    SdCFE4Info *info;
+};
+
+struct SdCFE4W20 {
+    u8 pad0[0x50];
+    SdCFE4Item *unk50;
+};
+
+struct SdCFE4List {
+    u8 pad0[0x330];
+    s32 unk330;
+    u8 pad334[8];
+    s32 unk33C;
+};
+
+struct SdCFE4Obj {
+    u8 pad0[0x1C];
+    SdCFE4Host *unk1C;
+    SdCFE4W20 *unk20;
+    u8 pad24[4];
+    void *unk28;
+    u8 pad2C[4];
+    void *unk30;
+    u8 pad34[4];
+    SdCFE4List *unk38;
+    u8 pad3C[0x14];
+    u8 unk50;
+};
+
+struct WStrCFE4 {
+    char *buf;
+    s32 len;
+    s32 unk8;
+    WStrCFE4() : buf(&PRX_ZERO), len(0) {}
+    WStrCFE4(const u16 *t, const VAlloc &a = VAlloc()) : buf(&PRX_ZERO), len(0) {
+        ((VWStr *)this)->Assign(t);
+    }
+    ~WStrCFE4() { ((Str_00003AAC *)this)->~Str_00003AAC(); }
+};
+
+struct PhTextCFE4 {
+    void **vt;
+    void SetText(const WStrCFE4 &s, s32 a = 0) {
+        ((void (*)(PhTextCFE4 *, const WStrCFE4 &, s32))vt[0xB0 / 4])(this, s, a);
+    }
+};
+
+extern "C" {
+extern const float D_0001FFB4;
+extern M2C_UNK D_0001AD3C[];
+void func_0000D468(paf::PhWidget *, paf::PhTimer *, int, void *);
+}
+
+namespace vsh {
+void FormatFileSizeString(wchar_t *, int, unsigned int);
+}
+
+extern "C" void func_0000CFE4(void *w_v, void *o_v) {
+    paf::PhWidget *w = (paf::PhWidget *)w_v;
+    SdCFE4Obj *o = (SdCFE4Obj *)o_v;
+    Class_00020098Ex *l = (Class_00020098Ex *)o->unk20;
+    s32 idx = -1;
+    if (o->unk38->unk330 != 0) {
+        idx = o->unk38->unk33C;
+    }
+    SdCFE4Item *item = (SdCFE4Item *)func_0000FC80(l, idx);
+    SdCFE4Info *info = item->info;
+    if (info == NULL) {
+        return;
+    }
+    PhTextCFE4 *c;
+    const u16 *txt = (const u16 *)scePaf_BB3CBD19((s32)o->unk1C->GetView(), (M2C_UNK *)"msgshare_info_none", -1);
+    if (info->unk10 == 2 || (o->unk50 != 0 && info->unkA30 != 0 && o->unk50 < info->unkA30)) {
+        const char *name = (const char *)func_0000C5D0((SuKeyTable *)o->unk30, 5);
+        if (name != NULL) {
+            c = (PhTextCFE4 *)w->FindChild(name, 0);
+            if (c != NULL) {
+                WStrCFE4 ws(txt);
+                c->SetText(ws, 0);
+            }
+        }
+        WStrCFE4 dateStr;
+        const u16 *dateTxt = (const u16 *)scePaf_BB3CBD19((s32)o->unk1C->GetView(), (M2C_UNK *)"msgshare_info_none", -1);
+        if (info->unk10 != 2) {
+            const paf::DateTime *entry = (const paf::DateTime *)func_000092F8(o->unk28, item->id);
+            if (entry != NULL) {
+                func_0000D694(entry, scePaf_BB3CBD19((s32)o->unk1C->GetView(), D_0001AD3C, -1), (VWStr *)&dateStr);
+                dateTxt = (const u16 *)dateStr.buf;
+            }
+        }
+        name = (const char *)func_0000C5D0((SuKeyTable *)o->unk30, 7);
+        if (name != NULL) {
+            c = (PhTextCFE4 *)w->FindChild(name, 0);
+            if (c != NULL) {
+                WStrCFE4 ws(dateTxt);
+                c->SetText(ws, 0);
+            }
+        }
+    } else {
+        if (info->unk10 == 1 && info->unkA1C > 0) {
+            txt = info->buf91C;
+        }
+        const char *name = (const char *)func_0000C5D0((SuKeyTable *)o->unk30, 5);
+        if (name != NULL) {
+            c = (PhTextCFE4 *)w->FindChild(name, 0);
+            if (c != NULL) {
+                WStrCFE4 ws(txt);
+                c->SetText(ws, 0);
+            }
+        }
+        WStrCFE4 dateStr;
+        const u16 *dateTxt = (const u16 *)scePaf_BB3CBD19((s32)o->unk1C->GetView(), (M2C_UNK *)"msgshare_info_none", -1);
+        if (info->unk10 != 2) {
+            const paf::DateTime *entry = (const paf::DateTime *)func_000092F8(o->unk28, item->id);
+            if (entry != NULL) {
+                func_0000D694(entry, scePaf_BB3CBD19((s32)o->unk1C->GetView(), D_0001AD3C, -1), (VWStr *)&dateStr);
+                dateTxt = (const u16 *)dateStr.buf;
+            }
+        }
+        name = (const char *)func_0000C5D0((SuKeyTable *)o->unk30, 7);
+        if (name != NULL) {
+            c = (PhTextCFE4 *)w->FindChild(name, 0);
+            if (c != NULL) {
+                WStrCFE4 ws(dateTxt);
+                c->SetText(ws, 0);
+            }
+        }
+    }
+    u16 sizeBuf[0x100];
+    vsh::FormatFileSizeString((wchar_t *)sizeBuf, 0x100, o->unk20->unk50->size18);
+    const char *name = (const char *)func_0000C5D0((SuKeyTable *)o->unk30, 6);
+    if (name != NULL) {
+        c = (PhTextCFE4 *)w->FindChild(name, 0);
+        if (c != NULL) {
+            WStrCFE4 ws(sizeBuf);
+            c->SetText(ws, 0);
+        }
+    }
+    w->KillTimerCB(0xC9);
+    float dt = D_0001FFB4;
+    w->SetInterval(0xC9, dt, func_0000D468, o);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000CFE4);
+#endif
 
 void func_0000D468(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
     s32 r;

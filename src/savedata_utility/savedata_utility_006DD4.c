@@ -2053,7 +2053,59 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C430);
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C640);
 #endif
 
+#if FW_VERSION == 100
+struct SuC7B0Host {
+    void **vt;
+    paf::View *v24() { return ((paf::View *(*)(SuC7B0Host *))vt[0x24 / 4])(this); }
+};
+
+struct SuC7B0Sub {
+    s32 data;
+    s32 unk4;
+    s32 size;
+};
+
+struct SuC7B0Buf {
+    u8 pad0[0xA20];
+    SuC7B0Sub sub;
+};
+
+struct SuC7B0Item {
+    u8 pad0[0x1C];
+    SuC7B0Buf *unk1C;
+    s32 unk20;
+    paf::SurfaceRCPtr<paf::Surface> tex24;
+};
+
+struct SuC7B0Self {
+    u8 pad0[0x1C];
+    SuC7B0Host *unk1C;
+};
+
+extern "C" {
+s32 func_0000C868(void *, void *, s32, s32);
+}
+
+extern "C" void func_0000C7B0(void *self_v, void *item_v) {
+    SuC7B0Self *self = (SuC7B0Self *)self_v;
+    SuC7B0Item *item = (SuC7B0Item *)item_v;
+    SuC7B0Buf *p = item->unk1C;
+    if (func_000159B8(p) != 0) {
+        SuC7B0Buf *buf = item->unk1C;
+        SuC7B0Sub *sub = &buf->sub;
+        paf::SurfaceRCPtr<paf::Surface> surf((paf::Surface *)0);
+        if (func_0000C868(self, &surf, buf->sub.data, sub->size) == 0) {
+            surf = self->unk1C->v24()->GetTexture("tex_default_icon").ptr;
+        }
+        item->tex24 = ((paf::SurfaceRCPtr<paf::Surface> (*)(void *))func_0000D1C8)(&surf).ptr;
+        func_0000E618(item->unk1C);
+    } else {
+        item->tex24 = self->unk1C->v24()->GetTexture("tex_default_icon").ptr;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C7B0);
+#endif
 
 #if FW_VERSION == 100
 void func_00007E0C(s32 a, void *self, s32 job, s32 flag) {

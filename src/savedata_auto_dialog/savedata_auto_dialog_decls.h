@@ -147,6 +147,7 @@ public:
     int SetItemNum(int);
     void SetOtherItemAlpha(float, float, float);
     void SetLabelAlpha(float alpha, float time, float delay);
+    void ItemScale(int, const vec4 &, float, float);
 };
 }
 #endif
