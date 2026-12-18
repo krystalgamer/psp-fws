@@ -41,7 +41,7 @@ s32 sceKernelDeleteSema(SceUID id);
 s32 sceKernelPollSema(s32, s32);
 s32 sceKernelSignalSema(s32, s32);
 s32 sceKernelWaitSema(s32, s32, u32 *);
-M2C_UNK sceMeWrapper_driver_3D5F109C(M2C_UNK);
+s32 sceMeWrapper_driver_3D5F109C(s32, ...);
 s32 sceMpegBaseInit(void);
 
 #endif
