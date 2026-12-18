@@ -264,10 +264,6 @@ extern "C" int func_0006C5C8(char *self, char *ev) {
 }
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_PhXmList", D_000D9744);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_PhXmList", D_00106784);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_PhXmList", D_001067A8);
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhXmList", func_0006C5C8);
 #endif
@@ -350,4 +346,136 @@ extern "C" s32 func_0006C834(paf::PhXmList *self, s32 a1, s32 a2) {
 INCLUDE_ASM("nonmatchings/pafmini_100_PhXmList", func_0006C834);
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_100_PhXmList", _ZN3paf8PhXmList11SetItemTypeEii);
+struct XmNode_SIT {
+    XmNode_SIT *prev;
+    XmNode_SIT *next;
+    struct XmItem_SIT *val;
+};
+
+struct XmItem_SIT {
+    void **vtbl;
+    inline s32 v6C(s32 a, s32 b) {
+        return ((s32 (*)(XmItem_SIT *, s32, s32))vtbl[0x6C / 4])(this, a, b);
+    }
+    inline void SetRot(const vec4 &v) {
+        ((paf::PhWidget *)this)->SetRot_ontimer(v, 0, 0);
+        ((paf::PhHandler *)this)->KillTimerCB(0x1000006);
+    }
+};
+
+struct XmIter_SIT {
+    XmNode_SIT *node;
+    inline XmIter_SIT(XmNode_SIT *n) : node(n) {}
+    inline ~XmIter_SIT() {}
+    inline XmIter_SIT &operator++() { node = node->next; return *this; }
+    inline XmIter_SIT operator++(int) { XmIter_SIT tmp = *this; node = node->next; return tmp; }
+    inline XmItem_SIT *operator*() const { return node->val; }
+};
+
+struct XmList_SIT {
+    u8 pad00[0x14];
+    u32 flags14;
+    u8 pad18[0x31C];
+    s32 f334;
+    s32 f338;
+    s32 f33C;
+    float f340;
+    u8 pad344[0x08];
+    float f34C;
+    float f350;
+    u8 pad354[0x3C];
+    XmNode_SIT *list390;
+    inline void SetRot(const vec4 &v) {
+        ((paf::PhWidget *)this)->SetRot_ontimer(v, 0, 0);
+        ((paf::PhHandler *)this)->KillTimerCB(0x1000006);
+    }
+};
+
+static inline void advance_sit(XmIter_SIT &it, s32 n) {
+    while (n > 0) { ++it; --n; }
+}
+
+static inline vec4 mkv_sit(float x, float y, float z, float w) {
+    vec4 v; v.x = x; v.y = y; v.z = z; v.w = w; return v;
+}
+
+extern "C" s32 _ZN3paf8PhXmList11SetItemTypeEii(void *self_raw, s32 type, s32 idx) {
+    XmList_SIT *self = (XmList_SIT *)self_raw;
+    switch (type & 0xFFFF) {
+    case 0:
+        self->f340 = 65.0f;
+        self->f34C = 65.0f;
+        self->f350 = 0.0f;
+        func_0006C834((paf::PhXmList *)self, 2, 2);
+        break;
+    case 1:
+        self->f340 = 65.0f;
+        self->f34C = 60.0f;
+        self->f350 = 0.0f;
+        break;
+    case 2:
+        self->f340 = 45.0f;
+        self->f34C = 10.0f;
+        self->f350 = 10.0f;
+        func_0006C834((paf::PhXmList *)self, 3, 3);
+        break;
+    case 3:
+        self->f340 = 54.0f;
+        self->f34C = 13.0f;
+        self->f350 = 13.0f;
+        break;
+    case 4:
+        self->f340 = 43.0f;
+        self->f34C = 17.0f;
+        self->f350 = 17.0f;
+        func_0006C834((paf::PhXmList *)self, 3, 3);
+        break;
+    case 5:
+        self->f340 = 38.0f;
+        self->f34C = 40.0f;
+        self->f350 = 45.0f;
+        func_0006C834((paf::PhXmList *)self, 3, 3);
+        break;
+    case 6:
+        self->f340 = 54.0f;
+        self->f34C = 13.0f;
+        self->f350 = 13.0f;
+        func_0006C834((paf::PhXmList *)self, 3, 3);
+        break;
+    case 7:
+        self->f340 = 45.0f;
+        self->f34C = 30.5f;
+        self->f350 = 30.5f;
+        break;
+    case 8: {
+        self->f340 = 56.0f;
+        self->f34C = 0.0f;
+        self->f350 = 0.0f;
+        func_0006C834((paf::PhXmList *)self, 5, 5);
+        self->SetRot(mkv_sit(0.0f, 0.0f, 1.570796013f, 1.0f));
+        XmIter_SIT it(self->list390->next);
+        for (s32 i = 0; i < self->f334; i++) {
+            (*it++)->SetRot(mkv_sit(0.0f, 0.0f, -1.570796013f, 1.0f));
+        }
+        self->flags14 &= ~0x590;
+        break;
+    }
+    }
+    XmIter_SIT it(self->list390->next);
+    s32 ret = 0;
+    if (idx == 0xFFFF) {
+        for (s32 i = 0; i < self->f334; i++) {
+            ret |= (*it++)->v6C(0x2F, type);
+        }
+    } else {
+        s32 pos = idx - (self->f33C - self->f338);
+        s32 n = (pos >= 0 && pos < self->f334) ? pos : -1;
+        if (n >= 0) {
+            advance_sit(it, n);
+            ret = (*it)->v6C(0x2F, type);
+        }
+    }
+    return ret;
+}
+
+INCLUDE_RODATA("nonmatchings/pafmini_100_PhXmList", D_001067A8);

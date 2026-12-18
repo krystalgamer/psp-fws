@@ -2123,9 +2123,161 @@ extern "C" void func_0010FE94(O_10FE94 *o, float *a, s32, B_10FE94 *b) {
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010FE94);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+extern const float D_0019C59C;
+extern const float D_0019C5A0;
+extern const float D_0019C5A4;
+extern const float D_0019C5A8;
+void func_000BF5DC(vec4 *, const vec4 *, const vec4 *);
+}
+
+struct Appear_10FFC8 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual s32 SetStyle(s32, s32, const vec4 &);
+    u8 pad04[0x152C];
+    u8 f1530;
+};
+
+struct Obj_10FFC8 {
+    u8 pad0[0x1E8];
+    Appear_10FFC8 *app;
+    inline Appear_10FFC8 *GetAppear() { return app; }
+};
+
+struct Ev_10FFC8 {
+    u8 pad0[0x10];
+    float f10;
+};
+
+struct Data_10FFC8 {
+    u8 pad0[0x40];
+    vec4 v40, v50, v60, v70, v80, v90, vA0, vB0, vC0, vD0, vE0, vF0;
+    vec4 v100, v110, v120, v130, v140, v150, v160, v170, v180, v190, v1A0, v1B0, v1C0, v1D0;
+    u8 pad1E0[0x20];
+    vec4 v200, v210;
+};
+
+struct Data_110650 {
+    u8 pad0[0x220];
+    vec4 v40, v50, v60, v70, v80, v90, vA0, vB0, vC0, vD0, vE0, vF0;
+    u8 pad2E0[0x40];
+    vec4 v100, v110, v120, v130, v140, v150, v160, v170, v180, v190, v1A0, v1B0, v1C0, v1D0;
+    u8 pad400[0x20];
+    vec4 v200, v210;
+};
+
+static inline vec4 make_vec4_10ffc8(float x, float y, float z, float w) {
+    vec4 v;
+    v.x = x; v.y = y; v.z = z; v.w = w;
+    return v;
+}
+
+static inline vec4 mul_vec4_10ffc8(const vec4 &a, const vec4 &b) {
+    return ((vec4 (*)(const vec4 &, const vec4 &))func_000BF5DC)(a, b);
+}
+
+extern "C" void func_0010FFC8(Obj_10FFC8 *obj, Ev_10FFC8 *ev, s32 arg2, Data_10FFC8 *d) {
+    float t = ev->f10;
+    vec4 *a, *b;
+    if (obj->GetAppear()->f1530 == 0) {
+        float s = D_0019C59C - t;
+        a = &d->v40; b = &d->v50;
+        obj->GetAppear()->SetStyle(0, 0x12, (*a) * s + (*b) * t);
+        a = &d->vC0; b = &d->vD0;
+        obj->GetAppear()->SetStyle(1, 0x12, (*a) * s + (*b) * t);
+        a = &d->vE0; b = &d->vF0;
+        obj->GetAppear()->SetStyle(0xE, 0x12, (*a) * s + (*b) * t);
+        a = &d->vA0; b = &d->vB0;
+        obj->GetAppear()->SetStyle(0x7, 0x12, (*a) * s + (*b) * t);
+    }
+    float s = D_0019C59C - t;
+    a = &d->v60; b = &d->v70;
+    obj->GetAppear()->SetStyle(0, 0x13, (*a) * s + (*b) * t);
+    obj->GetAppear()->SetStyle(0xE, 0x13, mul_vec4_10ffc8((*a) * s + (*b) * t, make_vec4_10ffc8(D_0019C5A0, D_0019C5A0, D_0019C5A0, D_0019C59C)));
+    a = &d->v80; b = &d->v90;
+    obj->GetAppear()->SetStyle(2, 0x13, (*a) * s + (*b) * t);
+    obj->GetAppear()->SetStyle(0xF, 0x13, mul_vec4_10ffc8((*a) * s + (*b) * t, make_vec4_10ffc8(D_0019C5A0, D_0019C5A0, D_0019C5A0, D_0019C59C)));
+    a = &d->v100; b = &d->v110;
+    obj->GetAppear()->SetStyle(4, 0x25, (*a) * s + (*b) * t);
+    a = &d->v120; b = &d->v130;
+    obj->GetAppear()->SetStyle(4, 0x26, (*a) * s + (*b) * t);
+    a = &d->v140; b = &d->v150;
+    obj->GetAppear()->SetStyle(5, 0x25, (*a) * s + (*b) * t);
+    a = &d->v160; b = &d->v170;
+    obj->GetAppear()->SetStyle(5, 0x26, (*a) * s + (*b) * t);
+    a = &d->v180; b = &d->v190;
+    obj->GetAppear()->SetStyle(6, 0x25, (*a) * s + (*b) * t);
+    a = &d->v1A0; b = &d->v1B0;
+    obj->GetAppear()->SetStyle(6, 0x26, (*a) * s + (*b) * t);
+    a = &d->v1C0; b = &d->v1D0;
+    vec4 c = (*a) * s + (*b) * t;
+    obj->GetAppear()->SetStyle(0xA, 0x13, c);
+    obj->GetAppear()->SetStyle(0xB, 0x13, c);
+    c = make_vec4_10ffc8(0.0f, 0.0f, D_0019C59C, D_0019C59C);
+    c.w = ((*a) * s + (*b) * t).w;
+    obj->GetAppear()->SetStyle(0xD, 0x13, c);
+    a = &d->v200; b = &d->v210;
+    obj->GetAppear()->SetStyle(0xC, 0x13, (*a) * s + (*b) * t);
+}
+
+extern "C" void func_00110650(Obj_10FFC8 *obj, Ev_10FFC8 *ev, s32 arg2, Data_110650 *d) {
+    float t = ev->f10;
+    vec4 *a, *b;
+    if (obj->GetAppear()->f1530 == 0) {
+        float s = D_0019C5A4 - t;
+        a = &d->v40; b = &d->v50;
+        obj->GetAppear()->SetStyle(0, 0x12, (*a) * s + (*b) * t);
+        a = &d->vC0; b = &d->vD0;
+        obj->GetAppear()->SetStyle(1, 0x12, (*a) * s + (*b) * t);
+        a = &d->vE0; b = &d->vF0;
+        obj->GetAppear()->SetStyle(0xE, 0x12, (*a) * s + (*b) * t);
+        a = &d->vA0; b = &d->vB0;
+        obj->GetAppear()->SetStyle(0x7, 0x12, (*a) * s + (*b) * t);
+    }
+    float s = D_0019C5A4 - t;
+    a = &d->v60; b = &d->v70;
+    obj->GetAppear()->SetStyle(0, 0x13, (*a) * s + (*b) * t);
+    obj->GetAppear()->SetStyle(0xE, 0x13, mul_vec4_10ffc8((*a) * s + (*b) * t, make_vec4_10ffc8(D_0019C5A8, D_0019C5A8, D_0019C5A8, D_0019C5A4)));
+    a = &d->v80; b = &d->v90;
+    obj->GetAppear()->SetStyle(2, 0x13, (*a) * s + (*b) * t);
+    obj->GetAppear()->SetStyle(0xF, 0x13, mul_vec4_10ffc8((*a) * s + (*b) * t, make_vec4_10ffc8(D_0019C5A8, D_0019C5A8, D_0019C5A8, D_0019C5A4)));
+    a = &d->v100; b = &d->v110;
+    obj->GetAppear()->SetStyle(4, 0x25, (*a) * s + (*b) * t);
+    a = &d->v120; b = &d->v130;
+    obj->GetAppear()->SetStyle(4, 0x26, (*a) * s + (*b) * t);
+    a = &d->v140; b = &d->v150;
+    obj->GetAppear()->SetStyle(5, 0x25, (*a) * s + (*b) * t);
+    a = &d->v160; b = &d->v170;
+    obj->GetAppear()->SetStyle(5, 0x26, (*a) * s + (*b) * t);
+    a = &d->v180; b = &d->v190;
+    obj->GetAppear()->SetStyle(6, 0x25, (*a) * s + (*b) * t);
+    a = &d->v1A0; b = &d->v1B0;
+    obj->GetAppear()->SetStyle(6, 0x26, (*a) * s + (*b) * t);
+    a = &d->v1C0; b = &d->v1D0;
+    vec4 c = (*a) * s + (*b) * t;
+    obj->GetAppear()->SetStyle(0xA, 0x13, c);
+    obj->GetAppear()->SetStyle(0xB, 0x13, c);
+    c = make_vec4_10ffc8(0.0f, 0.0f, D_0019C5A4, D_0019C5A4);
+    c.w = ((*a) * s + (*b) * t).w;
+    obj->GetAppear()->SetStyle(0xD, 0x13, c);
+    a = &d->v200; b = &d->v210;
+    obj->GetAppear()->SetStyle(0xC, 0x13, (*a) * s + (*b) * t);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010FFC8);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00110650);
+#endif
 
 #if FW_VERSION == 100
 struct V24_110CD8 {
