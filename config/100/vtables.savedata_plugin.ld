@@ -28,3 +28,4 @@ _ZN5VListD1Ev = func_00010BE0;
 _ZTVN3paf7PhEventE = 0x00021018;
 /* libgcc 64-bit signed division (savedata_plugin_divdi3.c) under its libcall name */
 __divdi3 = func_00020568;
+_ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_ = func_00005A64;
