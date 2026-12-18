@@ -2168,7 +2168,11 @@ INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00051794);
 extern "C" void func_000517D8(void *o, s32 f);
 
 extern "C" void func_000517D8(void *o, s32 f) {
+#if FW_VERSION == 100
+    if (__builtin_expect(f != 0, 1)) func_00051894(o, (*(const float*)D_00104D08));
+#else
     if (__builtin_expect(f != 0, 1)) func_00051894((*(const float*)D_00104D08));
+#endif
 }
 
 #if FW_VERSION == 100
@@ -2198,7 +2202,78 @@ __asm__(".pushsection .rodata\n.word 0, 0\n.popsection");
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_000517FC);
 #endif
 
+#if FW_VERSION == 100
+struct Timer_51894 {
+    void *vt;
+    float duration;
+    float invDur;
+    float cur;
+    float val;
+    s32 f14;
+    float delay;
+    s32 state;
+    u32 flags;
+};
+extern "C" {
+extern float D_000E1218;
+extern float D_000E121C;
+extern const float D_000D7EDC;
+}
+extern "C" float func_00051894(void *arg0, float dt) {
+    Timer_51894 *self = (Timer_51894 *) arg0;
+    dt *= D_000E121C;
+    if (self->state == 2) {
+        s32 mode = self->flags & 0xFF00;
+        if (mode != 0) switch (mode) {
+        case 0x100:
+        case 0x400:
+            self->state = 1;
+            self->cur = 0.0f;
+            break;
+        case 0xC00:
+            self->cur = self->duration;
+            self->state = 1;
+            break;
+        }
+    }
+    if ((self->flags & 0xFF00) == 0xC00) {
+        self->cur -= D_000E1218 * dt;
+    } else {
+        self->cur += D_000E1218 * dt;
+    }
+    switch (self->state) {
+    case 0:
+        if (self->cur >= self->delay) {
+            self->state = 1;
+            self->cur = 0.0f;
+        }
+        break;
+    case 1: {
+        float v = func_000517FC((char *) self, self->cur * self->invDur, self->flags & 0xFF);
+        self->val = v;
+        u32 mode = self->flags & 0xFF00;
+        if (mode != 0xC00 && v >= D_000D7EDC) {
+            self->state = 2;
+            self->val = D_000D7EDC;
+            if (mode == 0x400) {
+                self->flags = (self->flags & 0xFFFF00FF) | 0xC00;
+            }
+        } else if (mode == 0xC00 && self->val <= 0.0f) {
+            self->flags = (self->flags & 0xFFFF00FF) | 0x400;
+            self->state = 2;
+            self->val = 0.0f;
+        }
+        break;
+    }
+    case 2:
+        self->cur = self->duration;
+        break;
+    }
+    return self->val;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00051894);
+#endif
 
 extern "C" float func_00051A70(void *, float x, float);
 
