@@ -742,7 +742,153 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_0001F6D0);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" void sceVshCommonUtil_7EEFA381(void *, s32);
+
+struct WStr573C {
+    u16 *ptr;
+    s32 len;
+    ~WStr573C() { ((Str_000015CC *)this)->~Str_000015CC(); }
+};
+
+struct Sub24_573C {
+    u8 pad0[0xC];
+    u32 secSizeC;
+    u8 pad10[8];
+    u32 secPerClust18;
+};
+
+struct Sub20_573C {
+    u8 pad0[0x68];
+    u32 needClust68;
+};
+
+struct Obj573C {
+    u8 pad0[0x1C];
+    Sub1C_4E20 *m1C;
+    Sub20_573C *m20;
+    Sub24_573C *m24;
+    u8 pad28[0x30];
+    s32 state58;
+};
+
+struct Wrap573C {
+    u8 pad0[0x38];
+    Obj573C *o38;
+};
+
+namespace paf {
+WStr573C FormatString(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *);
+}
+
+extern "C" void func_0000573C(void *wrap_v, void *view, u32 err, VWStr *out) {
+    Wrap573C *wrap = (Wrap573C *)wrap_v;
+    Obj573C *o = wrap->o38;
+    if (o == 0) {
+        return;
+    }
+    if ((err & 0x00100000) == 0) {
+        return;
+    }
+    const char *msg = 0;
+    if (func_000008C0(o) == 2 || func_000008C0(o) == 4) {
+        switch (err) {
+            case 0x80101001:
+            case 0x80101003:
+                if (wrap->o38->state58 == 5) {
+                    msg = "msgshare_sd_error_load_ms_removed";
+                    o->state58 = 1;
+                } else {
+                    msg = "msgshare_error_insert_ms";
+                }
+                break;
+            case 0x80102005:
+            case 0x80102101:
+                msg = "msgshare_error_no_data";
+                break;
+            case 0x80102006:
+                msg = "msgshare_sd_error_load_data_corrupted\0\0\0\0\0\0\0\0\0\0\0\0";
+                break;
+            case 0x80102000:
+            default:
+                out->Assign((const u16 *)scePaf_BB3CBD19((s32)view, (M2C_UNK *)"msgshare_error_load", -1));
+                sceVshCommonUtil_7EEFA381(out, func_00001CA4(func_00001A98(err), func_000008C0(o)));
+                return;
+        }
+    } else if (func_000008C0(o) == 3 || func_000008C0(o) == 5) {
+        switch (err) {
+            case 0x80101001:
+            case 0x80101003:
+                if (wrap->o38->state58 == 5) {
+                    msg = "msgshare_sd_error_save_ms_removed";
+                    o->state58 = 1;
+                } else {
+                    msg = "msgshare_error_insert_ms";
+                }
+                break;
+            case 0x80101002: {
+                u16 sizeBuf[0x20];
+                vsh::FormatFileSizeString((wchar_t *)sizeBuf, 0x20, o->m20->needClust68 * (o->m24->secPerClust18 * o->m24->secSizeC));
+                const u16 *fmt = (const u16 *)scePaf_BB3CBD19((s32)o->m1C->v24(), (M2C_UNK *)"msgshare_sd_error_save_ms_full", -1);
+                { WStr573C tmp = paf::FormatString((const wchar_t *)fmt, (const wchar_t *)sizeBuf, 0, 0, 0, 0, 0, 0, 0, 0); *out = *(VWStr *)&tmp; }
+                return;
+            }
+            case 0x80101005:
+                msg = "msgshare_sd_error_save_ms_locked";
+                break;
+            case 0x80101008:
+            case 0x80101009:
+                msg = "msgshare_sd_error_save_ms_no_access";
+                break;
+            case 0x80101081:
+            case 0x80101083:
+                msg = "msgshare_error_save_no_disc";
+                break;
+            case 0x80101088:
+                msg = "msgshare_error_save_wrong_disc";
+                break;
+            default:
+                out->Assign((const u16 *)scePaf_BB3CBD19((s32)view, (M2C_UNK *)"msgshare_error_save", -1));
+                sceVshCommonUtil_7EEFA381(out, func_00001CA4(func_00001A98(err), func_000008C0(o)));
+                return;
+        }
+    } else if (func_000008C0(o) == 6 || func_000008C0(o) == 7) {
+        switch (err) {
+            case 0x80101001:
+            case 0x80101003:
+                if (wrap->o38->state58 == 5) {
+                    msg = "msgshare_error_del_ms_removed";
+                    o->state58 = 1;
+                } else {
+                    msg = "msgshare_error_insert_ms";
+                }
+                break;
+            case 0x80101005:
+                msg = "msgshare_error_del_ms_locked";
+                break;
+            case 0x80101008:
+            case 0x80101009:
+                msg = "msgshare_error_del_ms_no_access";
+                break;
+            case 0x80102005:
+            case 0x80102101:
+                msg = "msgshare_error_no_data";
+                break;
+            default:
+                out->Assign((const u16 *)scePaf_BB3CBD19((s32)view, (M2C_UNK *)"msgshare_error_del", -1));
+                sceVshCommonUtil_7EEFA381(out, func_00001CA4(func_00001A98(err), func_000008C0(o)));
+                return;
+        }
+    } else {
+        return;
+    }
+    if (msg != 0) {
+        out->Assign((const u16 *)scePaf_BB3CBD19((s32)view, (M2C_UNK *)msg, -1));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000573C);
+#endif
 #endif
 
 #if FW_VERSION < 271

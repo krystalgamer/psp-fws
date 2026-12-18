@@ -168,7 +168,146 @@ void func_0000C860(void *arg0) {
     M2C_FIELD(arg0, s32 *, (0xC + LAYOUT_103_P4)) = 0;
 }
 
+#if FW_VERSION == 100
+struct C868Extent {
+    s32 w;
+    s32 h;
+};
+
+struct C868Buf {
+    void *ptr;
+    u32 size;
+};
+
+struct C868View {
+    u8 pad0[0x1B4];
+    paf::SurfacePool *pool;
+};
+
+struct C868Host {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8();
+    virtual C868View *GetView();
+};
+
+struct C868Obj {
+    u8 pad0[0x1C];
+    C868Host *m1C;
+};
+
+namespace paf {
+enum ImageFormat {};
+
+class SurfaceBase {
+public:
+    s32 PixelsToBytes(int) const;
+};
+
+class SurfaceCLUT {
+public:
+    u8 pad[0x28];
+    SurfaceCLUT(SurfacePool *, ImageMode, int);
+    int Copy(void *);
+};
+
+class Image {
+public:
+    u8 pad0[4];
+    struct Attr {
+        u8 pad0[8];
+        s32 a8;
+        s32 aC;
+        C868Extent GetC() const { C868Extent e; e.w = a8; e.h = aC; return e; }
+    } attr4;
+    u8 pad14[0x18];
+    struct Info {
+        C868Extent ext;
+        u8 pad8[0x30];
+        ImageMode mode;
+        ImageOrder order;
+        u8 pad40[8];
+        u16 align;
+        u8 pad4A[6];
+    } info2C;
+    ImageMode clutMode7C;
+    static Image *Open(void *, unsigned int, void *, ImageFormat);
+    C868Buf ToBuffer(bool);
+    C868Buf ToCLUTBuffer(bool);
+    ~Image();
+};
+}
+
+extern "C" s32 func_0000C868(void *o_v, paf::SurfaceRCPtr<paf::Surface> *out, s32 buf_v, s32 size_v) {
+    C868Obj *o = (C868Obj *)o_v;
+    void *buf = (void *)buf_v;
+    u32 size = (u32)size_v;
+    if (buf == NULL || size == 0) {
+        *out = (paf::Surface *)0;
+        return 0;
+    }
+    paf::Image *img = paf::Image::Open(buf, size, NULL, (paf::ImageFormat)1);
+    if (img == NULL) {
+        return 0;
+    }
+    const paf::Image::Info *info = &img->info2C;
+    C868Extent ext;
+    C868Extent tmp1 = info->ext;
+    ext = tmp1;
+    C868Buf ibuf = img->ToBuffer(true);
+    s32 align = info->align;
+    if (out->ptr != NULL) {
+        *out = (paf::Surface *)0;
+    }
+    paf::SurfacePool *pool = o->m1C->GetView()->pool;
+    if (pool == NULL) {
+        return 0;
+    }
+    void *mem = operator new(0x78);
+    paf::SurfacePool *pool2 = o->m1C->GetView()->pool;
+    ImageMode mode2 = info->mode;
+    paf::Surface *surf = ::new (mem) paf::Surface(
+        pool2,
+        ext.w, ext.h,
+        mode2,
+        (ImageOrder)2,
+        false,
+        img->attr4.GetC().h
+    );
+    *out = surf;
+    paf::Surface *s = out->ptr;
+    ImageOrder order = info->order;
+    s32 rowBytes = ((((paf::SurfaceBase *)s)->PixelsToBytes(ext.w) + align - 1) / (s32)align) * (s32)align;
+    s->Copy(0, ibuf.ptr, order, rowBytes);
+    ImageMode mode = info->mode;
+    if (mode >= (ImageMode)4 && mode <= (ImageMode)7) {
+        C868Buf cbuf = img->ToCLUTBuffer(true);
+        if (cbuf.ptr != NULL) {
+            paf::SurfaceRCPtr<Rc_000156E0> clut((Rc_000156E0 *)0);
+            switch (img->clutMode7C) {
+                case 0:
+                case 1:
+                case 2:
+                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(o->m1C->GetView()->pool, img->clutMode7C, cbuf.size >> 1);
+                    break;
+                case 3:
+                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(o->m1C->GetView()->pool, img->clutMode7C, cbuf.size >> 2);
+                    break;
+            }
+            if (clut.ptr != NULL) {
+                ((paf::SurfaceCLUT *)clut.ptr)->Copy(cbuf.ptr);
+            }
+            out->ptr->AttachCLUT(*(const paf::SurfaceRCPtr<paf::SurfaceCLUT> *)&clut);
+        }
+    }
+    if (img != NULL) {
+        delete img;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000C868);
+#endif
 
 void func_0000CB70(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
 {
