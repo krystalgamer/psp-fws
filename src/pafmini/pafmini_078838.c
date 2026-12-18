@@ -59,7 +59,81 @@ extern "C" s32 func_00078838_v100(s32 self_, s32 arg1, s32 id) {
 #undef PHL_GR
 #undef PHL_GW
 
+#if FW_VERSION == 100
+struct Vec4_SS {
+    u32 x, y, z, w;
+};
+
+struct Item_SS {
+    void **vtbl;
+    s32 v64(s32 a) {
+        return ((s32 (*)(Item_SS *, s32))vtbl[0x64 / 4])(this, a);
+    }
+};
+
+template<typename T>
+struct Vec_SS {
+    T *data;
+    u32 count;
+    u32 cap;
+    u32 unk;
+    u32 size() const { return count; }
+    T &operator[](u32 i) { return data[i]; }
+};
+
+struct PhList_SS {
+    u8 pad0[0x1EC];
+    s32 f1EC;
+    u8 pad1F0[0x14C];
+    s32 f33C;
+    u8 pad340[0x30];
+    Vec4_SS color370;
+    Vec4_SS color380;
+    u8 pad390[0x328];
+    Vec_SS<Vec_SS<Item_SS *> > rows;
+};
+
+extern "C" s32 _ZN3paf6PhList12SetShowStateEii(PhList_SS *self, s32 a1, s32 a2) {
+    s32 ret = 0;
+    s32 col = a1 & 0xFFFF;
+    u32 row = ((u32)a1 >> 16) % (u32)(self->f33C + 1);
+    Vec4_SS color;
+    if (a2 == 1) {
+        color = self->color370;
+    } else if (a2 == 2) {
+        color = self->color380;
+    }
+    if (col >= 200) {
+        s32 idx = col - 200;
+        if ((s32)row < (s32)self->rows.size() && idx < (s32)self->rows[row].size()) {
+            func_000767EC(self->rows[row][idx], 0, (s32)&color);
+            return self->rows[row][idx]->v64(a2);
+        }
+    } else if (col >= 100) {
+        s32 idx = col - 100;
+        if ((s32)row < (s32)self->rows.size() && idx < (s32)self->rows[row].size()) {
+            for (u32 i = 0; i < self->rows.size(); i++) {
+                func_000767EC(self->rows[i][idx], 0, (s32)&color);
+                ret |= self->rows[i][idx]->v64(a2);
+            }
+            return ret;
+        }
+    }
+    if (col == 3) {
+        for (u32 i = 0; i < self->rows.size(); i++) {
+            for (u32 j = 0; j < self->rows[i].size(); j++) {
+                func_000767EC(self->rows[i][j], 0, (s32)&color);
+                ret |= self->rows[i][j]->v64(a2);
+            }
+        }
+        return ret;
+    }
+    self->f1EC = a2;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078838", _ZN3paf6PhList12SetShowStateEii);
+#endif
 
 int paf::PhList::GetShowState(int v) {
     int idx = v & 0xFFFF;
@@ -568,7 +642,85 @@ extern "C" void func_00060BA0(void *arg0) {
 INCLUDE_ASM("nonmatchings/pafmini_078838", func_00060BA0);
 #endif
 
+#if FW_VERSION == 100
+struct Vec4_60D24 {
+    float x, y, z, w;
+    Vec4_60D24() {}
+    Vec4_60D24(float x_, float y_, float z_, float w_) : x(x_), y(y_), z(z_), w(w_) {}
+};
+
+extern "C" Vec4_60D24 _ZplRK4vec4S1_(const Vec4_60D24 &, const Vec4_60D24 &);
+
+static inline Vec4_60D24 operator+(const Vec4_60D24 &a, const Vec4_60D24 &b) {
+    return _ZplRK4vec4S1_(a, b);
+}
+
+struct Prim_60D24 {
+    u8 pad[0xC0];
+    void SetStyle(s32 id, const Vec4_60D24 &v) {
+        _ZN3paf7PhSPrim8SetStyleEiRK4vec4(this, id, (void *)&v);
+    }
+};
+
+struct PhList_60D24 {
+    u8 pad0[0x334];
+    float f334;
+    u8 pad338[4];
+    s32 f33C;
+    u8 pad340[0x20];
+    u32 f360;
+    u8 pad364[0x4C];
+    Prim_60D24 prim[4];
+    u8 pad6B0[4];
+    s32 f6B4;
+};
+
+extern "C" void func_00060D24(void *arg0) {
+    PhList_60D24 *self = (PhList_60D24 *)arg0;
+    if (self->f6B4 != 0) {
+        return;
+    }
+    u32 flags = self->f360;
+    float x;
+    if (flags & 1) {
+        x = 6.0f;
+    } else if (flags & 2) {
+        x = -6.0f;
+    } else {
+        x = 0.0f;
+    }
+    float h = self->f334 * (float)(self->f33C - 1);
+    float top, bot;
+    if (flags & 0x20) {
+        top = h + 12.0f;
+        bot = -12.0f;
+    } else if (flags & 0x10) {
+        top = 12.0f;
+        bot = -12.0f - h;
+    } else {
+        top = h * 0.5f + 12.0f;
+        bot = -top;
+    }
+    {
+        Vec4_60D24 v0 = Vec4_60D24(x, top, 0.0f, 1.0f) + Vec4_60D24(0.0f, 6.0f, 0.0f, 1.0f);
+        self->prim[0].SetStyle(0x10, v0);
+    }
+    {
+        Vec4_60D24 v1 = Vec4_60D24(x, top, 0.0f, 1.0f) + Vec4_60D24(0.0f, 6.0f, 0.0f, 1.0f) + Vec4_60D24(3.0f, -3.0f, 0.0f, 1.0f);
+        self->prim[1].SetStyle(0x10, v1);
+    }
+    {
+        Vec4_60D24 v2 = Vec4_60D24(x, bot, 0.0f, 1.0f) + Vec4_60D24(0.0f, 6.0f, 0.0f, 1.0f);
+        self->prim[2].SetStyle(0x10, v2);
+    }
+    {
+        Vec4_60D24 v3 = Vec4_60D24(x, bot, 0.0f, 1.0f) + Vec4_60D24(0.0f, 6.0f, 0.0f, 1.0f) + Vec4_60D24(3.0f, -3.0f, 0.0f, 1.0f);
+        self->prim[3].SetStyle(0x10, v3);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078838", func_00060D24);
+#endif
 
 #if FW_VERSION == 100
 struct PhListLayout_79EC8 {
