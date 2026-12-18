@@ -1090,7 +1090,107 @@ s32 func_00002084(void) {
 INCLUDE_ASM("nonmatchings/usbstorms", func_00002138);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern s32 sceIoIoctl(s32 fd, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
+
+s32 func_00002220(void) {
+    u8 info[5];
+    s32 ret;
+
+    ret = sceIoDevctl(D_00003424, 0x2125801, NULL, 0, info, 5);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = sceIoIoctl(D_00002D20.unkC, 0x2125803, NULL, 0, (void *)D_00002D20.unk14, 0x60);
+    if (ret < 0) {
+        return ret;
+    }
+    D_00002D20.unk18 = 0;
+    D_00002D20.unk10 = 0;
+    if ((s8)info[1] > 0) {
+        D_00002D20.unk18 = 4;
+    } else {
+        switch (info[0]) {
+        case 0:
+            if (info[1] == 0) {
+                if (info[2] == 0 && info[4] == 0) {
+                    D_00002D20.unk18 = 0x10;
+                } else if (info[2] < 3 && info[4] == 1) {
+                    D_00002D20.unk19 = 1;
+                    D_00002D20.unk18 |= 0x10;
+                } else if (info[2] == 2 && info[4] == 2) {
+                    D_00002D20.unk18 |= 2;
+                }
+            }
+            break;
+        case 1:
+            if (info[1] == 0 && info[3] == 1 && info[2] < 3) {
+                if (info[2] == 0 && info[4] == 0) {
+                    D_00002D20.unk18 = 0x20;
+                } else if (info[4] == 1) {
+                    D_00002D20.unk19 = 1;
+                    D_00002D20.unk18 |= 0x20;
+                } else if (info[2] != 1 && info[4] == 2) {
+                    D_00002D20.unk18 |= 2;
+                }
+            }
+            break;
+        case 0xFF:
+            if (info[1] == 0xFF && info[3] == 0) {
+                if (info[2] == 0xFF && info[4] == 0) {
+                    D_00002D20.unk18 = 0x10;
+                } else if (info[4] == 1 && (info[2] == 1 || info[2] == 2 || info[2] == 0xFF)) {
+                    D_00002D20.unk19 = 1;
+                    D_00002D20.unk18 |= 0x10;
+                } else if (info[2] == 2 && info[4] == 2) {
+                    D_00002D20.unk18 |= 2;
+                }
+            }
+            break;
+        }
+    }
+    if (D_00002D20.unk18 == 0 || D_00002D20.unk18 == 4) {
+        return 0x80243101;
+    }
+    if (D_00002D20.unk18 & 0x10) {
+        u8 *p = (u8 *)D_00002D20.unk14;
+        if (p[0x28] == 0x10 && p[0x29] == 1) {
+            D_00002D20.unk18 |= 1;
+        }
+    }
+    if (D_00002D20.unk18 & 0x20) {
+        u8 *p = (u8 *)D_00002D20.unk14;
+        D_00002D20.unk10 = (((p[6] << 8) | p[7]) * ((p[2] << 8) | p[3]) * ((p[0x2E] << 8) | p[0x2F])) / 512;
+    } else {
+        u32 cap;
+        u8 *p = (u8 *)D_00002D20.unk14;
+        cap = ((p[2] << 8) | p[3]) * ((p[4] << 8) | p[5]);
+        switch (cap) {
+        case 0x1000:
+            D_00002D20.unk10 = 0x1EE0;
+            break;
+        case 0x2000:
+            D_00002D20.unk10 = 0x3DE0;
+            break;
+        case 0x4000:
+            D_00002D20.unk10 = 0x7BC0;
+            break;
+        case 0x8000:
+            D_00002D20.unk10 = 0xF7C0;
+            break;
+        case 0x10000:
+            D_00002D20.unk10 = 0x1EF80;
+            break;
+        case 0x20000:
+            D_00002D20.unk10 = 0x3DF00;
+            break;
+        default:
+            return 0x80243101;
+        }
+    }
+    return 0;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/usbstorms", func_00002220);
 #else
 INCLUDE_ASM("nonmatchings/usbstorms", func_000028E8);
