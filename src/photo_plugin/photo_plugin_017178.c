@@ -1884,7 +1884,73 @@ void func_0001BDB4(struct Unk_func_0001BDB4_0 *arg0, s32 arg1) {
     }
 }
 
-#if FW_VERSION == 100 || FW_VERSION >= 201
+#if FW_VERSION == 100
+struct Obj1BE10 {
+    u8 pad0[0xC];
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    u8 pad18[8];
+    const char *f20;
+};
+extern const char D_0002298C[];
+extern const char D_000229A8[];
+extern "C" void _ZN3paf8PhWidget14SetRot_ontimerERK4vec4PS0_i(paf::PhWidget *, const vec4 &, paf::PhWidget *, s32);
+extern "C" vec4 _ZN3paf8PhWidget6GetRotEPS0_RK4vec4i(paf::PhWidget *, paf::PhWidget *, const vec4 &, s32);
+
+struct PhW1BE10 {
+    u8 pad[0x1FE];
+    bool f1FE;
+    bool f1FF;
+};
+static inline void set_show_1BE10(paf::PhWidget *w, bool show) {
+    ((PhW1BE10 *) w)->f1FE = show;
+    ((PhW1BE10 *) w)->f1FF = show;
+    w->UpdateCameras();
+}
+
+extern "C" s32 func_0001BE10(s32 arg0_) {
+    Obj1BE10 *arg0 = (Obj1BE10 *) arg0_;
+    func_000072C0(arg0, 0.3f);
+    ((paf::View *) D_00031B30)->PageOpen((const char *) &D_000305F4, 0, 0);
+    paf::PhWidget *w1 = ((paf::View *) D_00031B30)->FindWidget(D_0002298C);
+    paf::PhWidget *w2 = ((paf::View *) D_00031B30)->FindWidget(D_000229A8);
+    if (w1 != NULL && w2 != NULL) {
+        paf::PhWidget *w3 = ((paf::View *) D_00031B30)->FindWidget(arg0->f20);
+        if (w3 != NULL) {
+            paf::SurfaceRCPtr<paf::Surface> tex(NULL);
+            ((void (*)(paf::PhWidget *, paf::SurfaceRCPtr<paf::Surface> *, s32)) (*(void ***) w3)[0xAC / 4])(w3, &tex, 0);
+            w1->SetTexture(tex, 0);
+            PhSizeC sz = func_0001B2F8(arg0);
+            s32 rotIdx = arg0->f14;
+            vec4 box;
+            if ((rotIdx & 1) == 0) {
+                box = vec4(141.0f, 80.0f, 0.0f, 1.0f);
+            } else {
+                box = vec4(80.0f, 141.0f, 0.0f, 1.0f);
+            }
+            float ang = (float) rotIdx * -3.141592741f * 0.5f;
+            vec4 rot = _ZN3paf8PhWidget6GetRotEPS0_RK4vec4i(w3, NULL, vec4(0.0f, 0.0f, 0.0f, 1.0f), 0);
+            _ZN3paf8PhWidget14SetRot_ontimerERK4vec4PS0_i(w1, vec4(0.0f, rot.y, ang, 1.0f), NULL, 0);
+            w1->KillTimerCB(0x1000006);
+            const vec4 *p320 = (const vec4 *) ((const char *) w3 + 0x320);
+            vec4 s320 = *p320;
+            w1->SetSize(vec4(s320.x * 141.1764679f / 480.0f, s320.y * 80.0f / 272.0f, 0.0f, 1.0f));
+            if (arg0->fC < sz.w || arg0->f10 < sz.h) {
+                set_show_1BE10(w2, true);
+                w2->SetVisible(1, 0.0f);
+                w2->SetAnim(0x1000003, 200.0f, 0.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+            } else {
+                ((u8 *) w2)[0x1FE] = 0;
+                ((u8 *) w2)[0x1FF] = 0;
+                w2->UpdateCameras();
+            }
+        }
+        w1->SetVisible(1, 0.0f);
+        w1->SetAnim(0x1000003, 200.0f, 0.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+    }
+}
+#elif FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001BE10);
 #endif
 
