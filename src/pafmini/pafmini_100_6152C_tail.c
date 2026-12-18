@@ -70,7 +70,97 @@ void func_0007BACC(PhMenuList100 *self, s32 idx, vec4 col);
 s32 _ZN3paf9PhHandler9IsTimerCBEi(void *self, s32 id);
 }
 
+#if FW_VERSION == 100
+extern M2C_UNK D_000D1940;
+extern "C" void _ZN3paf7PhEventC1Ejjjiiii(void *, u32, u32, u32, s32, s32, s32, s32);
+struct PhEvent_SS {
+    void *vt;
+    u32 type;
+    u32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    PhEvent_SS(u32 a, u32 b, u32 c, s32 d, s32 e, s32 f, s32 g) {
+        _ZN3paf7PhEventC1Ejjjiiii(this, a, b, c, d, e, f, g);
+    }
+    ~PhEvent_SS() { vt = &D_000D1940; }
+};
+
+struct PhMenuList_SS : public paf::PhWidget {
+    u8 f330;
+    u8 pad331[3];
+    float step334;
+    s32 count338;
+    s32 f33C;
+    s32 f340;
+    u8 pad344[8];
+    s32 top34C;
+    s32 f350;
+    float f354;
+    u8 pad358[0x6B4 - 0x358];
+    void *scroll6B4;
+    u8 pad6B8[0x6C8 - 0x6B8];
+    u8 dirty6C8;
+    u8 pad6C9[3];
+    s32 f6CC;
+    s32 sel6D0;
+    float curY6D4;
+    u8 pad6D8[0x6FC - 0x6D8];
+    paf::PhWidget *cursor6FC;
+};
+
+extern "C" void func_00060BA0(void *);
+extern "C" void func_00060D24(void *);
+extern "C" void func_00079EC8(void *);
+
+s32 paf::PhMenuList::SetSelected(int idx) {
+    PhMenuList_SS *self = (PhMenuList_SS *)this;
+    PhEvent_SS ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+    if (self->f330 == 0) {
+        return -1;
+    }
+    if (idx < 0 || idx >= self->count338) {
+        return -1;
+    }
+    if ((*(u32 *)((u8 *)self + 0x10) >> 4) & 1) {
+        func_0007BACC((PhMenuList100 *)self, idx, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    }
+    func_0007BACC((PhMenuList100 *)self, self->sel6D0, vec4(0.9f, 0.9f, 0.9f, 1.0f));
+    self->sel6D0 = idx;
+    ((paf::PhHandler *)self)->KillTimerCB(0x100000C);
+    self->dirty6C8 = 1;
+    self->curY6D4 = -self->step334 * (float)idx;
+    paf::PhWidget *c = self->cursor6FC;
+    c->SetPos_ontimer(vec4(0.0f, self->curY6D4, 0.0f, 1.0f), 0);
+    ((paf::PhHandler *)c)->KillTimerCB(0x1000001);
+    ((paf::PhHandler *)self)->KillTimerCB(0x100000A);
+    if (self->f6CC != -1) {
+        self->top34C = idx - self->f6CC;
+    } else {
+        s32 t = idx - self->f33C / 2;
+        self->top34C = t;
+        if (t < 0) {
+            self->top34C = 0;
+        } else if (t > self->count338 - self->f340) {
+            self->top34C = self->count338 - self->f340;
+        }
+    }
+    self->f354 = (float)self->top34C;
+    func_00060BA0(self);
+    func_00060D24(self);
+    func_00079EC8(self);
+    if (self->scroll6B4 != 0) {
+        func_0007F134((s32)self->scroll6B4, self->f354);
+    }
+    ev.unkC = self->sel6D0;
+    ((paf::PhHandler *)self)->DoCallBack(0x80006, (paf::PhEvent *)&ev);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_6152C_tail", _ZN3paf10PhMenuList11SetSelectedEi);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_100_6152C_tail", func_0007B6E8);
 
