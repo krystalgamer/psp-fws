@@ -2227,7 +2227,58 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000DCFC);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000E1A8);
 
+#if FW_VERSION == 100
+struct ItemECC8 {
+    s32 f0;
+    s32 type;
+    u8 pad[0x50];
+    s32 subType;
+    bool IsType1() const {
+        return type == 1;
+    }
+};
+struct WWidgetECC8 : public paf::PhWidget {
+    void SetStyleV(s32 a, s32 b, const vec4 &v) {
+        typedef void (*Fn)(paf::PhWidget *, s32, s32, const vec4 &);
+        ((Fn) (*(void ***) this)[0x84 / 4])(this, a, b, v);
+    }
+};
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F68;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F84;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F88;
+
+extern "C" void func_0000ECC8(void *itemArg, s32 widgetArg, s32 idx, paf::SurfaceRCPtr<paf::Surface> surf) {
+    ItemECC8 *item = (ItemECC8 *) itemArg;
+    paf::PhWidget *widget = (paf::PhWidget *) widgetArg;
+    if (surf.ptr != NULL) {
+        s32 base = idx << 16;
+        widget->SetStyle(base | 7, 0x19, 3);
+        widget->SetStyle(base | 0xE, 0x19, 3);
+        widget->SetTexture(surf, base);
+        widget->SetTexture(D_00061F84, base | 7);
+        widget->SetTexture(D_00061F88, base | 0xE);
+        if (!(item->IsType1() && item->subType == 5)) {
+            ((WWidgetECC8 *) widget)->SetStyleV(base, 0x12, vec4((f32) ((s32 *) surf.ptr)[6] * 0.53125f, (f32) ((s32 *) surf.ptr)[7] * 0.53125f, 0.0f, 1.0f));
+        }
+        widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 1);
+        widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 0x11);
+        widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 0x14);
+        widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 0x12);
+        widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 0x15);
+        widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 0x13);
+        widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 0x16);
+    } else if (item->IsType1() && item->subType == 5) {
+        s32 base = idx << 16;
+        widget->SetStyle(base | 7, 0x19, 3);
+        widget->SetStyle(base | 0xE, 0x19, 3);
+        widget->SetTexture(D_00061F68, base);
+        widget->SetTexture(D_00061F84, base | 7);
+        widget->SetTexture(D_00061F88, base | 0xE);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000ECC8);
+#endif
 
 #if FW_VERSION == 100
 extern const char D_0005C798[];
