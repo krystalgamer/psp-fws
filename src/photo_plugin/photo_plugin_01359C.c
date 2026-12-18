@@ -707,7 +707,82 @@ extern "C" void func_00023834(paf::PhWidget *w1, paf::PhWidget *w2, float width)
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00023834);
 #endif
 
+#if FW_VERSION == 100
+extern char D_00030E94[];
+extern char D_00030F0C[];
+extern char D_00030F18[];
+extern char D_00030F2C[];
+extern char D_00030F44[];
+extern char D_00030F58[];
+extern char D_00030F6C[];
+extern char D_00030FA4[];
+extern s32 D_000256E8;
+extern vec4 D_00024750;
+extern float D_00024770;
+extern float D_00024780;
+
+struct W23A5C {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void vA(); virtual void vB();
+    virtual void vC(); virtual void vD(); virtual void vE(); virtual void vF();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+    virtual void v50(const vec4 &);
+};
+
+static inline void set_show_23A5C(paf::PhWidget *w, bool show) {
+    ((u8 *) w)[0x1FE] = show;
+    ((u8 *) w)[0x1FF] = show;
+    w->UpdateCameras();
+}
+
+extern "C" void func_00023A5C(paf::PhWidget *arg0, paf::PhTimer *arg1, s32 arg2, void *arg3) {
+    bool flag = (arg3 != NULL);
+    paf::PhWidget *w1 = ((paf::View *) D_00031B30)->FindWidget(D_00030E94);
+    paf::PhWidget *w2 = ((paf::View *) D_00031B30)->FindWidget(D_00030F0C);
+    paf::PhWidget *w3 = ((paf::View *) D_00031B30)->FindWidget(D_00030F18);
+    paf::PhWidget *w4 = ((paf::View *) D_00031B30)->FindWidget(D_00030F2C);
+    paf::PhWidget *w5 = ((paf::View *) D_00031B30)->FindWidget(D_00030F44);
+    paf::PhWidget *w6 = ((paf::View *) D_00031B30)->FindWidget(D_00030F58);
+    paf::PhWidget *w7 = ((paf::View *) D_00031B30)->FindWidget(D_00030F6C);
+    paf::PhWidget *w8 = ((paf::View *) D_00031B30)->FindWidget(D_00030F88);
+    paf::PhWidget *w9 = ((paf::View *) D_00031B30)->FindWidget(D_00030FA4);
+    if (w1 != NULL && w2 != NULL && w3 != NULL && w4 != NULL && w5 != NULL && w6 != NULL && w7 != NULL && w8 != NULL && w9 != NULL) {
+        if (flag) {
+            set_show_23A5C(w1, true);
+            set_show_23A5C(w2, false);
+            set_show_23A5C(w3, false);
+            set_show_23A5C(w4, false);
+            set_show_23A5C(w5, false);
+            set_show_23A5C(w6, false);
+            if (D_000256E8 == 1) {
+                set_show_23A5C(w7, false);
+            }
+            ((W23A5C *) w8)->v50(D_00024750);
+            w8->KillTimerCB(0x1000002);
+            func_00023834(w8, w9, 152.0f);
+        } else {
+            set_show_23A5C(w1, false);
+            set_show_23A5C(w2, true);
+            set_show_23A5C(w3, true);
+            set_show_23A5C(w4, true);
+            set_show_23A5C(w5, true);
+            set_show_23A5C(w6, true);
+            if (D_000256E8 == 1) {
+                set_show_23A5C(w7, true);
+            }
+            func_00023834(w8, w9, 177.0f);
+        }
+    }
+    if (arg0 != NULL) {
+        vec4 p = arg0->GetPos(NULL, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        float x = (D_000256E8 == 1) ? D_00024770 : D_00024780;
+        arg0->SetAnim(0x1000001, 150.0f, 150.0f, 0, vec4(x, p.y, p.z, 1.0f));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00023A5C);
+#endif
 
 // symbol: func_00023E24
 
