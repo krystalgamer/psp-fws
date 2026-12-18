@@ -193,7 +193,20 @@ extern "C" void func_000C8FF4(Vec16_C8D04 *a, s32 n) {
 
 INCLUDE_RODATA("nonmatchings/paf_100_6FCA0", D_00199230);
 
-INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000C9278);
+extern "C" s32 func_000C9278(s32 mode, u8 *obj) {
+    switch (mode) {
+    case 0:
+        ((void (*)(void *, const char *))func_0000C480)(obj, "o0D0");
+        ((void (*)(void *, s32))func_0000C8BC)(obj + 0xC, 0);
+        return 1;
+    case 1:
+        ((void (*)(void *, const char *))func_0000C480)(obj, "D0D0H0");
+        ((void (*)(void *, s32))func_0000C8BC)(obj + 0xC, 0);
+        return 1;
+    default:
+        return 0;
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/paf_100_6FCA0", D_00199290);
 
@@ -209,13 +222,111 @@ INCLUDE_RODATA("nonmatchings/paf_100_6FCA0", D_001992F8);
 
 INCLUDE_RODATA("nonmatchings/paf_100_6FCA0", D_001992FC);
 
-INCLUDE_RODATA("nonmatchings/paf_100_6FCA0", D_00199304);
+struct Alloc_C9540 {
+    u8 pad[16];
+};
+struct Box_C9540 {
+    float x, y, z, w;
+    bool dirty;
+    u8 pad[15];
+    void Set(float a, float b, float c, float d) {
+        z = c; y = b; w = d; x = a;
+    }
+};
+struct Str_C9540 {
+    void *ptr;
+    s32 len;
+    s32 cap;
+    void Init(const Alloc_C9540 &) { ptr = &D_001ABCF4; len = 0; }
+};
+struct Vec_C9540 {
+    u8 data[0x10];
+};
+struct Cfg_C9540 {
+    float f0, f4, f8, fC;
+};
+struct MsgDlg_C9540 {
+    Box_C9540 box[4];
+    paf::PhWidget *parent;
+    paf::PhWidget *w84;
+    paf::PhPlane *w88;
+    paf::PhText *w8C;
+    s32 f90;
+    s32 f94;
+    s32 f98;
+    s32 f9C;
+    Str_C9540 sA0;
+    Str_C9540 sAC;
+    Vec_C9540 vB8;
+    Vec_C9540 vC8;
+    s32 fD8;
+    s32 fDC;
+    void *fE0;
+    s32 fE4;
+    float fE8;
+    Cfg_C9540 *fEC;
+    s32 fF0;
+    s32 fF4;
+};
 
-INCLUDE_RODATA("nonmatchings/paf_100_6FCA0", D_00199308);
+struct ObjCAC78;
+extern "C" void func_000CAC78(void *, void *, ObjCAC78 *);
+extern "C" void _ZN3paf7PhPlaneC1EPNS_8PhWidgetEPNS_8PhAppearE(void *, paf::PhWidget *, void *);
+extern "C" void _ZN3paf6PhTextC1EPNS_8PhWidgetEPNS_8PhAppearE(void *, paf::PhWidget *, void *);
 
-INCLUDE_RODATA("nonmatchings/paf_100_6FCA0", D_0019930C);
+static inline void set_v58_C9540(void *w, vec4 const &v) {
+    ((void (*)(void *, vec4 const &))(*(void ***)w)[0x58 / 4])(w, v);
+    ((paf::PhHandler *)w)->KillTimerCB(0x1000004);
+}
 
-INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000C9540);
+static inline __attribute__((always_inline)) void init_MsgDlg_C9540(MsgDlg_C9540 *self, paf::PhWidget *parent, s32 a2, M2C_UNK *a3, void *a4, s32 a5) {
+    Alloc_C9540 strAlloc, vec1Alloc, vec2Alloc;
+    self->parent = parent;
+    self->f90 = 0;
+    self->f94 = 0;
+    self->sA0.Init(strAlloc);
+    self->sAC.Init(strAlloc);
+    ((void (*)(Vec_C9540 *, const Alloc_C9540 &))func_000CC6C0)(&self->vB8, vec1Alloc);
+    ((void (*)(Vec_C9540 *, const Alloc_C9540 &))func_000CC710)(&self->vC8, vec2Alloc);
+    self->fD8 = 0;
+    self->fDC = a2;
+    self->fF4 = a5;
+    func_000CC2D8((Unk_func_000CC2D8_0 *)self, a3);
+    Cfg_C9540 *c = self->fEC;
+    self->box[0].Set(c->f0, c->f4, 0.0f, 1.0f);
+    self->box[3].Set(c->f8, c->fC, 0.0f, 1.0f);
+    self->box[0].dirty = true;
+    self->box[1].dirty = true;
+    self->box[2].dirty = true;
+    self->box[3].dirty = true;
+    self->fE0 = a4;
+    self->fE8 = 0.0f;
+    self->f98 = 0;
+    self->fE4 = 0;
+    if (parent != 0) {
+        ((paf::PhHandler *)parent)->SetCallBack(0x100001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_000CAC78, self);
+        paf::PhPlane *plane = (paf::PhPlane *)::operator new(0x330);
+        _ZN3paf7PhPlaneC1EPNS_8PhWidgetEPNS_8PhAppearE(plane, parent, 0);
+        self->w88 = plane;
+        set_v58_C9540(plane, vec4(480.0f, 272.0f, 0.0f, 1.0f));
+        paf::PhWidget *w = new paf::PhWidget(parent, 0);
+        self->w84 = w;
+        paf::PhText *t = (paf::PhText *)::operator new(0x340);
+        _ZN3paf6PhTextC1EPNS_8PhWidgetEPNS_8PhAppearE(t, self->w84, 0);
+        self->w8C = t;
+        *((u8 *)parent + 0x1FE) = 0;
+        *((u8 *)parent + 0x1FF) = 0;
+        parent->UpdateCameras();
+    }
+}
+
+extern "C" void func_000C9278_ctorC2(void *self, void *parent, void *a2, void *a3, s32 a4, void *a5) {
+    init_MsgDlg_C9540((MsgDlg_C9540 *)self, (paf::PhWidget *)parent, (s32)a2, (M2C_UNK *)a3, (void *)a4, (s32)a5);
+}
+
+extern "C" void func_000C9540(void *self, void *parent, void *a2, void *a3, s32 a4, void *a5) {
+    init_MsgDlg_C9540((MsgDlg_C9540 *)self, (paf::PhWidget *)parent, (s32)a2, (M2C_UNK *)a3, (void *)a4, (s32)a5);
+}
 
 extern "C" void func_000CC720(PafPtrArray *);
 extern "C" void func_000CC6D0(PafPtrArray *);
