@@ -440,9 +440,114 @@ extern "C" void func_00035744(u8 **o, u32 k, u8 **out2, u32 *out1) {
     *out1 >>= 2;
 }
 
+#if FW_VERSION == 100
+struct ResObj_3594C {
+    u8 pad[0xC];
+    u8 *base;
+};
+
+struct ResNode_3594C {
+    u32 f00;
+    u32 name_off;
+} __attribute__((packed));
+
+extern "C" s32 func_0003594C(ResObj_3594C *a0, char *a1, u8 *strtab, ResNode_3594C **out, u32 tag) {
+    u32 *htbl;
+    u32 hcap;
+    u32 i;
+    func_00035744((u8 **)a0, tag, (u8 **)&htbl, &hcap);
+    u32 h = func_00040B2C(a1, hcap);
+    u32 off = htbl[h];
+    if (off == 0) {
+        return -0x69;
+    }
+    ResNode_3594C *node = (ResNode_3594C *)(a0->base + off);
+    if (sce_paf_private_strcmp((s32)a1, (s32)(strtab + node->name_off)) == 0) {
+    found:
+        *out = node;
+        return 0;
+    }
+    for (i = h; i < hcap; i++) {
+        u32 o = htbl[i];
+        if (o == 0) {
+            return -0x69;
+        }
+        node = (ResNode_3594C *)(a0->base + o);
+        if (sce_paf_private_strcmp((s32)a1, (s32)(strtab + node->name_off)) == 0) {
+            goto found;
+        }
+    }
+    if (*out != node) {
+        for (i = 0; i < h; i++) {
+            u32 o = htbl[i];
+            if (o == 0) {
+                return -0x69;
+            }
+            node = (ResNode_3594C *)(a0->base + o);
+            if (sce_paf_private_strcmp((s32)a1, (s32)(strtab + node->name_off)) == 0) {
+                goto found;
+            }
+        }
+    }
+    return -0x69;
+}
+
+struct ResEntry_35B2C {
+    u32 name_off;
+} __attribute__((packed));
+
+extern "C" s32 func_00035B2C(ResObj_3594C *a0, s32 a1, char *a2, u8 *strtab, ResEntry_35B2C **out) {
+    u32 *htbl;
+    u32 hcap;
+    u32 i;
+    func_00035744((u8 **)a0, 0x300, (u8 **)&htbl, &hcap);
+    u32 half = hcap >> 1;
+    u32 base_idx = half * a1;
+    u32 h = func_00040B2C(a2, half);
+    h += base_idx;
+    u32 off = htbl[h];
+    ResEntry_35B2C *entry;
+    u32 end;
+    if (off == 0) {
+        goto not_found;
+    }
+    entry = (ResEntry_35B2C *)(a0->base + off);
+    if (sce_paf_private_strcmp((s32)a2, (s32)(strtab + entry->name_off)) == 0) {
+    found:
+        *out = entry;
+        return 0;
+    }
+    end = base_idx + half;
+    for (i = h + 1; i < end; i++) {
+        u32 o = htbl[i];
+        if (o == 0) {
+            goto not_found;
+        }
+        entry = (ResEntry_35B2C *)(a0->base + o);
+        if (sce_paf_private_strcmp((s32)a2, (s32)(strtab + entry->name_off)) == 0) {
+            goto found;
+        }
+    }
+    if (*out != entry) {
+        for (i = base_idx; i < h; i++) {
+            u32 o = htbl[i];
+            if (o == 0) {
+                goto not_found;
+            }
+            entry = (ResEntry_35B2C *)(a0->base + o);
+            if (sce_paf_private_strcmp((s32)a2, (s32)(strtab + entry->name_off)) == 0) {
+                goto found;
+            }
+        }
+    }
+not_found:
+    return -0x69;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_0003594C);
 
 INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00035B2C);
+#endif
 
 #if FW_VERSION == 100
 struct H_35D24 { u32 f00, f04, f08; void *f0C; };
