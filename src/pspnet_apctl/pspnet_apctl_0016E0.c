@@ -1907,7 +1907,87 @@ timeout:
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION == 100
+s32 func_00002818(SceNetDhcpCtx *dc) {
+    s32 ret;
+    s32 i;
+    s32 now;
+    SceNetDhcpLease *lease;
+
+    ret = func_0000407C(dc, dc->lease);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = func_000042D0(dc);
+    if (ret < 0) {
+        return ret;
+    }
+    lease = dc->lease;
+    if ((((SceNetInAddrPacked *)&lease->unk3E8)->s_addr & ((SceNetInAddrPacked *)&lease->netmask)->s_addr) ==
+        (((SceNetInAddrPacked *)&lease->yiaddr)->s_addr & ((SceNetInAddrPacked *)&lease->netmask)->s_addr)) {
+        __builtin_memcpy(dc->arpHw, &lease->unk3E8, 4);
+        __builtin_memcpy(dc->arpAddr, (s8 *)dc->rx.ether + 6, 6);
+        goto add_arp;
+    } else {
+        __builtin_memcpy(dc->arpHw, &lease->router, 4);
+        ret = func_00006340(dc, &dc->lease->router);
+        if (ret == 0) {
+            func_00005D14(dc, 4, 0);
+            goto add_arp;
+        }
+        if (ret >= 0) {
+        add_arp:
+            sceNetConfigAddArp(dc->arpAddr, dc->arpHw);
+        }
+    }
+    dc->bound = 1;
+    if (dc->callback != NULL) {
+        dc->callback(0, 0);
+    }
+    i = dc->lease->unk3E0;
+    while (i-- > 0) {
+        sceKernelDelayThread(1000000);
+        if (sceKernelPollSema(dc->sema, 1) == 0) {
+            func_00005D14(dc, 4, 0);
+        }
+    }
+    now = sceNetGetSystemClockSec();
+    if (now < 0) {
+        return 0x80410586;
+    }
+    if (now < dc->unkF98 + dc->lease->unk3E4) {
+        ret = func_00005678(dc, 5);
+        if (ret < 0) {
+            return ret;
+        }
+        if (dc->lease->unk3E8 == 0) {
+            return 0x80410502;
+        }
+        dc->sock = func_00006050(dc->sock);
+        if (dc->sock < 0) {
+            return dc->sock;
+        }
+        ret = func_00004704(dc->sock, (SceNetInAddrPacked *)&dc->lease->unk3E8, dc->tx.bootp);
+        if (ret < 0) {
+            sceNetInetClose(dc->sock);
+            dc->sock = -1;
+            return ret;
+        }
+        return 5;
+    } else if (__builtin_expect(now >= dc->unkF98 + dc->lease->unk3DC, 1)) {
+        return 0x80410504;
+    } else {
+        ret = func_00005678(dc, 6);
+        if (ret < 0) {
+            return ret;
+        }
+        if (sceNetBpfWrite(dc->bpf, dc->pkt, dc->pktLen) < dc->pktLen) {
+            return 0x80410582;
+        }
+        return 6;
+    }
+}
+#elif FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00002818);
 #endif
 
