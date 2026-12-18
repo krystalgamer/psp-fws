@@ -446,7 +446,80 @@ s32 func_00020B64(void *arg0, s32 arg1) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct V4C_20B70 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6();
+    virtual s32 v1C(s32 *);
+    virtual void v20();
+    virtual s32 v24(s32, s32 *, s32 *);
+    virtual void v28(); virtual void v2C();
+    virtual s32 v30(s32, s32 *);
+    virtual s32 v34(s32, s32 *, s32 *);
+    virtual s32 v38();
+    virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48();
+    virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58();
+    virtual s32 v5C();
+    virtual s32 v60();
+};
+
+struct Obj20B70 {
+    u8 pad0[0x4C];
+    V4C_20B70 *f4C;
+    u8 pad50[0xDC - 0x50];
+    volatile s32 fDC;
+    u8 padE0[8];
+    volatile s32 fE8;
+    s32 fEC;
+    s32 fF0;
+    s32 fF4;
+    bool fF8;
+    u8 padF9[3];
+    s32 fFC;
+    s32 f100;
+    s32 f104;
+    bool f108;
+    u8 pad109[3];
+    volatile s32 f10C;
+};
+
+s32 func_00020B70(s32 self_, s32 mode, s32 a2, s32 a3) {
+    Obj20B70 *self = (Obj20B70 *) self_;
+    self->fE8 = mode;
+    if (mode == 3) {
+        self->f4C->v5C();
+        self->fEC = a2;
+        self->f4C->v24(a2, &self->fF4, &self->fF0);
+        self->fF8 = true;
+        self->fFC = a3;
+        self->f4C->v24(a3, &self->f104, &self->f100);
+        self->f108 = true;
+        self->f4C->v60();
+        self->f10C = 0;
+    } else if (mode == 2) {
+        self->f4C->v5C();
+        self->f10C = self->fDC;
+        self->f4C->v30(self->fDC, &self->fEC);
+        self->f4C->v34(self->fDC, &self->fF4, &self->fF0);
+        self->fF8 = true;
+        if (self->f4C->v38() == self->fDC) {
+            self->f4C->v1C(&self->fFC);
+        } else {
+            self->f4C->v30(self->fDC + 1, &self->fFC);
+        }
+        self->fFC -= 0xBBB;
+        self->f4C->v24(self->fFC, &self->f104, &self->f100);
+        self->f108 = true;
+        self->f4C->v60();
+    } else {
+        self->fF8 = false;
+        self->f108 = false;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_00020B70);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_00020D44);
 
