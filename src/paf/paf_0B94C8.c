@@ -1228,7 +1228,200 @@ extern "C" s32 func_000BC3B8(GlyphCtx_BC3B8 *ctx, s32 key, s32 useCache) {
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BC3B8);
 #endif
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BC530);
+#if FW_VERSION == 100
+struct Glyph_BDB34;
+extern "C" {
+extern u8 D_0013B914[];
+s32 func_000BD364(u8 *);
+void func_000BD418(void *);
+u32 func_000BEC68(void *);
+s32 func_000BD4D4(void *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, void *, s32);
+s32 func_000BDB34(Glyph_BDB34 *, s32, u8, u8, u8, u8, s32 *, u32, s32);
+u32 func_000BE248(u8 *, s32, u32);
+}
+
+struct Cache_BC96C {
+    void *ctx00;
+    s32 (*lock04)(void *);
+    void (*unlock08)(void *);
+    void *(*find0C)(void *, s32, void *, s32 *);
+    s32 (*add10)(void *, void *, void *);
+    s32 pad14;
+    s32 pad18;
+    void (*cb1C)(void *, void *, void *, s32);
+    void (*cb20)(void *, void *, void *, s32);
+};
+
+struct Lib_BC96C {
+    void *ctx00;
+    s32 pad04;
+    Cache_BC96C *cache08;
+    void *(*alloc0C)(void *, s32);
+    void (*free10)(void *, void *);
+    u8 pad14[0x34];
+    u16 altChar48;
+};
+
+struct Font_BC96C {
+    void *lockArg00;
+    s32 (*lock04)(void *);
+    u8 pad08[0x38];
+    s32 f40;
+    void *f44;
+    Lib_BC96C *lib48;
+    s32 pad4C;
+    s32 f50;
+    u32 ver54;
+    u8 pad58[0x24];
+    s32 f7C;
+    u8 pad80[0x144];
+    u32 numShadows1C4;
+    u32 shadowBpe1C8;
+    u8 pad1CC[0x24];
+    u8 *shadowTbl1F0;
+};
+
+struct Saved_BC96C {
+    u32 w[10];
+};
+
+struct GlyphObj_BC96C {
+    u16 pad00;
+    u16 code02;
+    Font_BC96C *font;
+    void *buf08;
+    u8 pad0C[0x14];
+    Saved_BC96C glyph20;
+    u8 b48;
+    u8 b49;
+    u16 shadowIdx4A;
+};
+
+struct Key_BC96C {
+    void *f00;
+    s32 f04;
+    s32 f08;
+    s32 f0C;
+};
+
+extern "C" s32 func_000BC96C(ObjBA8C0 *o_raw, u32 code_arg, ParBA8C0 *unused) {
+    GlyphObj_BC96C *o = (GlyphObj_BC96C *)o_raw;
+    u16 code = (u16)code_arg;
+    void *cache = 0;
+    s32 hit = 0;
+    s32 glyphPtr, err, v64, v68, v6C, v70, v74, v78, v7C;
+    Font_BC96C *f;
+    u16 shadow, savedIdx;
+    Key_BC96C key;
+    Saved_BC96C saved;
+    u8 sb[2];
+
+    if (o->font->ver54 < 2) {
+        return 0;
+    }
+    o->code02 = code;
+    glyphPtr = func_000BD364((u8 *)o);
+    if (glyphPtr == 0) {
+        if (code >= 0x20) {
+            u32 alt = o->font->lib48->altChar48;
+            o->code02 = alt;
+            code = alt & 0xFFFF;
+            glyphPtr = func_000BD364((u8 *)o);
+        }
+        if (glyphPtr == 0) {
+            func_000BD418(o);
+            return 0;
+        }
+    }
+    if (o->font->lib48->cache08 != 0) {
+        Cache_BC96C *c0 = o->font->lib48->cache08;
+        c0->lock04(c0->ctx00);
+        Font_BC96C *ff = o->font;
+        key.f00 = ff->f44;
+        key.f04 = ff->f7C;
+        key.f08 = o->code02;
+        key.f0C = 1;
+        s32 hash = func_000BEC68(&key);
+        Cache_BC96C *c = o->font->lib48->cache08;
+        cache = c->find0C(c->ctx00, hash, &key, &hit);
+        if (hit == 0) {
+            Cache_BC96C *c2 = o->font->lib48->cache08;
+            if (c2->add10(c2->ctx00, cache, &key) < 0) {
+                cache = 0;
+            }
+        }
+    }
+    if (cache == 0 || hit == 0) {
+        if (func_000BF0B4((Cb44C8 *)o->font->lib48, o->font->f40, o->font->f50, glyphPtr) != 0) {
+            goto fail_8;
+        }
+    }
+    err = func_000BD4D4(o, &v64, &v68, &v6C, &v70, &v74, &v78, cache, hit);
+    if (err != 0) {
+        goto fail_err;
+    }
+    if (o->buf08 != 0) {
+        o->font->lib48->free10(o->font->lib48->ctx00, o->buf08);
+    }
+    o->buf08 = o->font->lib48->alloc0C(o->font->lib48->ctx00, v78 - 8);
+    if (o->buf08 == 0) {
+        goto fail_1;
+    }
+    v7C = 0;
+    err = func_000BDB34((Glyph_BDB34 *)o, v78 - 8, (u8)v64, (u8)v68, (u8)v6C, (u8)v70, &v7C, (u32)cache, hit);
+    if (err != 0) {
+        goto fail_err;
+    }
+    f = o->font;
+    shadow = o->shadowIdx4A;
+    if (shadow >= f->numShadows1C4) {
+        return 0x8046000B;
+    }
+    shadow = (u16)func_000BE248(f->shadowTbl1F0, shadow * f->shadowBpe1C8, f->shadowBpe1C8);
+    if (shadow == code) {
+        err = func_000BC3B8((GlyphCtx_BC3B8 *)o, (s32)cache, hit);
+        goto fail_err;
+    }
+    saved = o->glyph20;
+    sb[0] = o->b48;
+    sb[1] = o->b49;
+    savedIdx = o->shadowIdx4A;
+    if (cache != 0 && hit == 0) {
+        Cache_BC96C *c = o->font->lib48->cache08;
+        c->cb1C(c->ctx00, cache, D_0013B914, 0);
+        Cache_BC96C *c2 = o->font->lib48->cache08;
+        c2->cb20(c2->ctx00, cache, D_0013B914, 0);
+    }
+    if (o->font->lib48->cache08 != 0) {
+        o->font->lib48->cache08->unlock08(o->font->lib48->cache08->ctx00);
+    }
+    func_000BC530(o_raw, shadow, 1);
+    o->glyph20 = saved;
+    o->b48 = sb[0];
+    o->b49 = sb[1];
+    o->shadowIdx4A = savedIdx;
+    goto done_ok;
+fail_err:
+    if (o->font->lib48->cache08 != 0) {
+        o->font->lib48->cache08->unlock08(o->font->lib48->cache08->ctx00);
+    }
+    return err;
+fail_1:
+    if (o->font->lib48->cache08 != 0) {
+        o->font->lib48->cache08->unlock08(o->font->lib48->cache08->ctx00);
+    }
+    return 0x80460001;
+fail_8:
+    if (o->font->lib48->cache08 != 0) {
+        o->font->lib48->cache08->unlock08(o->font->lib48->cache08->ctx00);
+    }
+    return 0x80460008;
+done_ok:
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BC96C);
+#endif
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BCE0C);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BD15C);
 #if FW_VERSION == 100
