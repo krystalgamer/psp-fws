@@ -52,6 +52,7 @@ public:
     void SetInfoImageAlpha(float, float, float);
     void SetLabelAlpha(float alpha, float time, float delay);
     void IconMove(int item, const vec4 &pos, float time, float delay, bool flag);
+    void ItemScale(int item, const vec4 &scale, float time, float delay);
 };
 }
 /* checked downcast of a widget expression (NULL if it is not a T); a macro in the original */

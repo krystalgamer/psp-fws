@@ -1025,7 +1025,53 @@ void func_00025584(struct Unk_func_00025584_0 *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+struct Sub10_255C8 {
+    u8 pad0[0x28];
+    s32 f28;
+};
+struct Item255C8 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10();
+    virtual s32 v14();
+    u8 pad4[0xC];
+    Sub10_255C8 *f10;
+    u8 pad14[0x14];
+    s32 f28;
+};
+struct Obj255C8 {
+    u8 pad0[0xC];
+    paf::PhXmList *w;
+    s32 idx;
+};
+extern const char D_00031254[];
+extern const char D_00031264[];
+extern const char D_0003128C[];
+extern const char D_000312B0[];
+extern "C" void func_0001B280(void *, void (*)(s32, s32, Unk_func_0002591C_0 *), void *);
+
+extern "C" M2C_UNK func_000255C8(void *arg0, void **arg1) {
+    Obj255C8 *self = (Obj255C8 *) arg0;
+    Item255C8 *item = (Item255C8 *) arg1;
+    self->w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00031254), self->idx << 16);
+    self->w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00031264), (self->idx << 16) | 0xE);
+    self->w->IconMove(self->idx, vec4(-5.0f, 0.0f, 0.0f, 1.0f), 0.0f, 0.0f, false);
+    self->w->ItemScale(self->idx, vec4(0.8f, 0.8f, 0.0f, 1.0f), 0.0f, 0.0f);
+    self->w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_0003128C), (self->idx << 16) | 3);
+    self->w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_000312B0), (self->idx << 16) | 0x10);
+    self->w->vfunc84((self->idx << 16) | 3, 0x10, vec4(28.0f, 0.0f, 0.0f, 1.0f));
+    self->w->vfunc84((self->idx << 16) | 0x10, 0x10, vec4(31.0f, -1.0f, 0.0f, 1.0f));
+    if (item->f10->f28 >= 4) {
+        if (item->f28 < 2) {
+            func_0001B280(item, func_00025900, self);
+        } else {
+            func_0002591C((Unk_func_0002591C_0 *) self, item->v14());
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_000255C8);
+#endif
 
 void func_00025900(s32 arg0, s32 arg1, Unk_func_0002591C_0 *arg2) {
     func_0002591C(arg2, arg1);
