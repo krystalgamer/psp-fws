@@ -1672,7 +1672,73 @@ void func_000113C4(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+s32 func_0000A460(s32 idx, u32 sec, u32 dirClus, s32 total, s32 skip) {
+    u8 ent[0x20];
+    s32 dummy20;
+    s32 isLast;
+    s32 wrapped;
+    s32 off;
+    s32 i;
+    s32 seq = 1;
+
+    isLast = 0;
+    wrapped = 0;
+    off = idx << 5;
+    for (i = 0; dirClus != 0; i++) {
+        if (skip != 0 && i >= total - 1) {
+            break;
+        }
+        if (off == 0) {
+            off = D_0002790C.bytesPerSector;
+            if (wrapped == 0) {
+                sec = func_0000A82C(dirClus, sec);
+                if (sec == 0) {
+                    return -1;
+                }
+                wrapped = 1;
+            } else {
+                sec = dirClus;
+            }
+        }
+        off -= 0x20;
+        if (skip != 0 && i < skip - 1) {
+            continue;
+        }
+        if (func_00007C30(0, off, 0x20, ent, sec, &dummy20) == -1) {
+            D_00019E08 = D_00019E04;
+            func_0000793C(&D_0001BCE8, 0, 0x214);
+            return -1;
+        }
+        D_0001BCE8.unk8 = D_00027934.sector;
+        if (D_00027934.sector >= D_0001BCC4.dataStart) {
+            D_0001BCE8.unk4 = (D_00027934.sector - D_0001BCC4.dataStart) / D_0002790C.sectorsPerCluster + 2;
+        }
+        if (ent[0] & 0x40) {
+            isLast = 1;
+            i = total;
+        }
+        if ((s8)ent[0xB] != 0xF) {
+            break;
+        }
+        if ((s8)(ent[0] & ~0x40) == seq || skip != 0) {
+            ent[0] = 0xE5;
+            if (func_00007C30(1, off, 1, ent, sec, &dummy20) == -1) {
+                D_00019E08 = D_00019E04;
+                func_0000793C(&D_0001BCE8, 0, 0x214);
+                return -1;
+            }
+            if (isLast && skip == 0) {
+                break;
+            }
+            seq++;
+        } else {
+            break;
+        }
+    }
+    return 0;
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000A460);
 #endif
 
@@ -2093,7 +2159,37 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00012310);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000125DC);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+s32 func_0000AEAC(u32 arg0, unsigned long *arg1, u32 arg2) {
+    u32 sec;
+    u32 cur;
+    s32 cnt;
+
+    func_00009DC0();
+    func_0000793C(D_00027DD4, 0, 0x1000);
+    sec = func_00007BB0(arg0);
+    D_00027800->sector = sec;
+    *arg1 = sec;
+    sec += arg2;
+    cnt = D_0001BCE4;
+    cur = arg2;
+    if ((u16)cur < D_0002790C.sectorsPerCluster) {
+        do {
+            if ((u16)(cur + cnt) > D_0002790C.sectorsPerCluster) {
+                cnt = D_0002790C.sectorsPerCluster - cur;
+            }
+            if (func_0000A744(D_00027DD4, sec, cnt) == -1) {
+                D_00027800->sector = 0;
+                return -1;
+            }
+            cur += cnt;
+            sec += cnt;
+        } while ((u16)cur < D_0002790C.sectorsPerCluster);
+    }
+    func_0000BC84();
+    return 0;
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000AEAC);
 #endif
 
