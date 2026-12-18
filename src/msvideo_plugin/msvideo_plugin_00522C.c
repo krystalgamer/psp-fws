@@ -384,7 +384,135 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00061910);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00061918);
 
+#if FW_VERSION == 100
+extern "C" {
+    extern const u16 D_00061944[];
+    extern const char D_0006194C[];
+    extern const char D_00061960[];
+    extern const char D_0006197C[];
+    bool func_00018EF0(void *, s32, void *);
+    void _ZN3paf8DateTime6FormatEPwjPKw(void *, u16 *, u32, const u16 *);
+    void _ZN3vsh20FormatFileSizeStringEPwij(u16 *, s32, u32);
+}
+
+struct Str5A70 {
+    VWStr s;
+    s32 pad8[3];
+    Str5A70(const u16 *p) {
+        s.Assign(p);
+    }
+};
+struct DateTime5A70 {
+    u16 year;
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 min;
+    u16 sec;
+    u32 usec;
+    DateTime5A70(u16 y, u16 mo, u16 d, u16 h, u16 mi, u16 s_, u32 us)
+        : year(y), month(mo), day(d), hour(h), min(mi), sec(s_), usec(us) {}
+};
+struct Info5A70 {
+    u32 flags;
+    u16 year;
+    u16 pad6;
+    u8 month;
+    u8 day;
+    u8 hour;
+    u8 min;
+    u32 size;
+    u8 pad10[0x10];
+};
+struct Item5A70 {
+    u32 f0;
+    const u16 *f4;
+    u32 f8;
+};
+struct Vec5A70 {
+    Item5A70 *begin;
+    s32 count;
+    Item5A70 &operator[](s32 i) { return begin[i]; }
+};
+struct List5A70 {
+    u8 pad0[0xC];
+    Vec5A70 vec;
+};
+struct Global5A70 {
+    u8 pad0[0x24];
+    List5A70 *list;
+    u32 pad28;
+    s32 idx;
+};
+struct TextWidget5A70 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
+    virtual void SetText(const Str5A70 &, s32);
+};
+struct Obj5A70 {
+    u32 pad0;
+    void *f4;
+    u8 pad8[0xC];
+    paf::PhWidget *f14;
+    u8 pad18[0x8];
+    TextWidget5A70 *f20;
+    TextWidget5A70 *f24;
+    TextWidget5A70 *f28;
+};
+
+extern "C" void func_00005A70(void *arg0) {
+    Obj5A70 *self = (Obj5A70 *) arg0;
+    u16 buf[0x100];
+    Info5A70 info;
+    if (self->f14 != NULL) {
+        self->f20 = (TextWidget5A70 *) self->f14->FindChild("msvideo_delete_title", 0);
+        self->f24 = (TextWidget5A70 *) self->f14->FindChild(D_00061960, 0);
+        self->f28 = (TextWidget5A70 *) self->f14->FindChild(D_0006197C, 0);
+    }
+    Global5A70 *g = (Global5A70 *) D_000663E8;
+    if (g == NULL) {
+        return;
+    }
+    List5A70 *list = g->list;
+    if (list == NULL) {
+        return;
+    }
+    s32 idx = g->idx;
+    func_00018EF0(list, idx, &info);
+    if (self->f20 != NULL) {
+        const u16 *title = (idx >= 0 && idx < list->vec.count) ? list->vec[idx].f4 : NULL;
+        self->f20->SetText(Str5A70(title != NULL ? title : (const u16 *) scePaf_BB3CBD19((s32) self->f4, (s32) D_0006194C, -1)), 0);
+    }
+    if (self->f24 != NULL) {
+        if (info.flags & 2) {
+            DateTime5A70 dt(info.year, info.month, info.day, info.hour, info.min, 0, 0);
+            _ZN3paf8DateTime6FormatEPwjPKw(&dt, buf, 0x100, D_00061944);
+            self->f24->SetText(Str5A70(buf), 0);
+        } else {
+            self->f24->SetText(Str5A70((const u16 *) scePaf_BB3CBD19((s32) self->f4, (s32) D_0006194C, -1)), 0);
+        }
+    }
+    if (self->f28 != NULL) {
+        if (info.flags & 8) {
+            _ZN3vsh20FormatFileSizeStringEPwij(buf, 0x100, info.size);
+            self->f28->SetText(Str5A70(buf), 0);
+        } else {
+            self->f28->SetText(Str5A70((const u16 *) scePaf_BB3CBD19((s32) self->f4, (s32) D_0006194C, -1)), 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005A70);
+#endif
 #endif
 
 #if FW_VERSION < 280
