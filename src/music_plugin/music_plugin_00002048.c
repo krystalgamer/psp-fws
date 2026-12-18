@@ -698,11 +698,79 @@ extern "C" s32 func_00006450(s32 *arg0, s32 arg1) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000064B4);
-
 struct LNode_6764 { LNode_6764 *prev; LNode_6764 *next; s32 *data; };
 extern s32 D_00061DF0;
 extern LNode_6764 *D_00061DCC;
+
+#if FW_VERSION == 100
+namespace paf {
+class Image {
+public:
+    ~Image();
+};
+}
+struct V16_64B4 {
+    paf::Image *img;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+};
+struct JobArg64B4 {
+    void *item;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    V16_64B4 v16;
+};
+struct List64B4 {
+    LNode_6764 *head;
+    s32 count;
+};
+extern "C" s32 func_00015BAC(s32, s32, s32);
+extern "C" s32 func_00016088(s32, void *, V16_64B4, u8);
+extern "C" paf::SurfaceRCPtr<paf::Surface> func_00016310(s32, void *, s32, s32);
+extern "C" void func_0000ECC8(void *, s32, s32, paf::SurfaceRCPtr<paf::Surface>);
+extern "C" void func_000131D0(void *);
+extern "C" s32 Job_Start(s32, void *, void *, s32, s32, void *);
+
+extern "C" void func_000064B4(s32 status, JobArg64B4 *arg) {
+    switch (status) {
+    case 0:
+        D_00061DF0 = 0;
+        if (func_00015BAC(D_00061E34, (s32) arg->item, 0) == 0) {
+            { V16_64B4 v = arg->v16; func_00016088(D_00061E34, arg->item, v, 0); }
+            paf::SurfaceRCPtr<paf::Surface> sp = func_00016310(D_00061E34, arg->item, 0, arg->fC);
+            func_0000ECC8(arg->item, arg->f4, arg->f8, sp);
+        } else if (arg->v16.img != NULL) {
+            delete arg->v16.img;
+        }
+        while (((List64B4 *) &D_00061DCC)->count != 0) {
+            JobArg64B4 *next = (JobArg64B4 *) D_00061DCC->prev->data;
+            func_000131D0(&D_00061DCC);
+            if (func_00015BAC(D_00061E34, (s32) next->item, 0) == 0) {
+                D_00061DF0 = Job_Start(0, (void *) func_00006450, next, -1, -1, (void *) func_000064B4);
+                break;
+            }
+            func_00017D58(D_00061E34, (s32) next->item, 0);
+            delete next;
+        }
+        break;
+    case 1:
+        break;
+    case 2:
+        if (func_00015BAC(D_00061E34, (s32) arg->item, 0) == 0) {
+            { V16_64B4 v = arg->v16; func_00016088(D_00061E34, arg->item, v, 0); }
+        } else if (arg->v16.img != NULL) {
+            delete arg->v16.img;
+        }
+        break;
+    }
+    func_00017D58(D_00061E34, (s32) arg->item, 0);
+    delete arg;
+}
+#else
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000064B4);
+#endif
 
 extern "C" void func_00006764(void) {
     if (D_00061DF0 != 0) {
