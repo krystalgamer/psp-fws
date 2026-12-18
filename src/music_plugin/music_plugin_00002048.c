@@ -1548,7 +1548,71 @@ extern "C" void func_0000A9BC(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
     }
 }
 
+#if FW_VERSION == 100
+extern "C" {
+extern const char *D_00061394[];
+extern const char D_0005C44C[];
+extern const char D_0005ADBC[];
+extern const char D_0005ADE4[];
+extern const char D_0005AE04[];
+extern const char D_0005AE48[];
+extern const char D_0005AE68[];
+extern const char D_0005C498[];
+extern const char D_0000201C[];
+extern const char D_0005AD18[];
+extern const char D_0005AD38[];
+extern const char D_0005AD58[];
+extern const char D_0005AD78[];
+extern const char D_0005AD9C[];
+}
+
+extern "C" void func_0000AA40(paf::PhWidget *arg0) {
+    paf::PhWidget *w;
+    if ((paf::PhWidget *) D_00061E0C != NULL) {
+        w = (paf::PhWidget *) D_00061E0C;
+    } else {
+        const char *name = M2C_FIELD(arg0, const char **, 4);
+        s32 idx = 0;
+        if (sce_paf_private_strcmp(name, D_0005C44C) == 0) {
+            idx = 0;
+        } else if (sce_paf_private_strcmp(name, D_0005ADBC) == 0) {
+            idx = 1;
+        } else if (sce_paf_private_strcmp(name, D_0005ADE4) == 0) {
+            idx = 2;
+        } else if (sce_paf_private_strcmp(name, D_0005AE04) == 0) {
+            idx = 3;
+        } else if (sce_paf_private_strcmp(name, (const char *) &D_0005C474) == 0) {
+            idx = 4;
+        } else if (sce_paf_private_strcmp(name, (const char *) &D_0005AE24) == 0) {
+            idx = 5;
+        } else if (sce_paf_private_strcmp(name, D_0005AE48) == 0) {
+            idx = 6;
+        } else if (sce_paf_private_strcmp(name, D_0005AE68) == 0) {
+            idx = 7;
+        } else if (sce_paf_private_strcmp(name, D_0005C498) == 0) {
+            idx = 8;
+        } else if (sce_paf_private_strcmp(name, D_0000201C) == 0) {
+            idx = 9;
+        } else if (sce_paf_private_strcmp(name, D_0005AD18) == 0) {
+            idx = 10;
+        } else if (sce_paf_private_strcmp(name, D_0005AD38) == 0) {
+            idx = 11;
+        } else if (sce_paf_private_strcmp(name, D_0005AD58) == 0) {
+            idx = 12;
+        } else if (sce_paf_private_strcmp(name, D_0005AD78) == 0) {
+            idx = 13;
+        } else if (sce_paf_private_strcmp(name, D_0005AD9C) == 0) {
+            idx = 14;
+        }
+        const char *child = D_00061394[idx];
+        w = (paf::PhWidget *) M2C_FIELD(arg0, paf::PhWidget **, 0x1D0)->FindChild(child, 0);
+    }
+    w->SetFocus(0, false);
+    D_00061E0C = (s32) arg0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000AA40);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000AC70);
 
