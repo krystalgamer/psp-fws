@@ -1663,7 +1663,69 @@ INCLUDE_ASM("nonmatchings/registry", func_000030B8);
 INCLUDE_ASM("nonmatchings/registry", func_00003194);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_00002630(s32 hive, SceRegIregHeader *hdr, s32 parentIdx, s32 hashIdx, const char *name, SceRegIndexEntry **outEntry) {
+    SceRegIndexEntry *entries = (SceRegIndexEntry *)((u8 *)hdr + hdr->entriesOffset);
+    s32 maxEntries = hdr->blockCount;
+    SceRegIndexEntry *parent = &entries[parentIdx];
+    SceRegIndexEntry *ent;
+    s32 idx;
+    s32 ret;
+
+    if (parentIdx != 0 && parent->unk6 == 0xFFFF) {
+        ret = 0x8008272D;
+        goto fail;
+    }
+
+    idx = hashIdx;
+    do {
+        u16 h, p;
+        ent = &entries[idx];
+        ret = 0x80082718;
+        p = ent->unk4;
+        h = ent->unk6;
+        if (h == hashIdx && p == parentIdx) {
+            if (strcmp(ent->name, name) == 0) {
+                goto found;
+            }
+            {
+                s32 start = idx;
+                idx++;
+                do {
+                    SceRegIndexEntry *e2 = &entries[idx++];
+                    p = e2->unk4;
+                    h = e2->unk6;
+                    if (h == hashIdx && p == parentIdx && strcmp(e2->name, name) == 0) {
+                        ent = e2;
+                        goto found;
+                    }
+                    if (idx == maxEntries) {
+                        idx = 0;
+                    }
+                    ret = 0x80082718;
+                } while (idx != start);
+                goto fail;
+            }
+        }
+        idx++;
+        if (idx == maxEntries) {
+            idx = 0;
+        }
+    } while (idx != hashIdx);
+    goto fail;
+
+found:
+    ent->hive = regGetHive(hive);
+    if (ent->hive != NULL) {
+        *outEntry = ent;
+        return 0;
+    }
+    ret = 0x80082715;
+fail:
+    *outEntry = NULL;
+    return ret;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/registry", func_00002630);
 #endif
 
