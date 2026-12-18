@@ -747,7 +747,68 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003C53C);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+struct Info3C704 {
+    u32 w0;
+    u32 w4;
+    u32 w8;
+    u32 wC;
+    u32 w10;
+    u32 w14;
+    u32 w18;
+    u32 w1C;
+    u32 w20;
+};
+
+extern "C" {
+s32 func_0003DF58(void *, u32, u32, Info3C704 *, u32);
+s32 func_00049814(void *, u32, u32, u32, u32, s32, u32, u32);
+s32 func_00049F08(void *, u32);
+}
+
+extern "C" s32 func_0003C704(void *src_v, void *dst_v, u32 count) {
+    u32 *src = (u32 *)src_v;
+    u32 *dst = (u32 *)dst_v;
+    dst[2] = src[2];
+    dst[3] = src[3];
+    dst[4] = src[4];
+    dst[5] = src[5];
+    dst[6] = src[6];
+    dst[7] = src[7];
+    dst[8] = src[8];
+
+    u32 idx = 0;
+    while (idx < count) {
+        Info3C704 info;
+        if (func_0003DF58(src, idx, 1, &info, 0) != 0) {
+            return 0x101A;
+        }
+        u32 n = info.w1C;
+        for (u32 j = 0; j < n; j++) {
+            u32 cur = idx++;
+            if (j != 0) {
+                if (func_0003DF58(src, cur, 0, &info, 1) != 0) {
+                    return 0x101A;
+                }
+            }
+            s32 flag;
+            if (info.wC == 1) {
+                flag = 0;
+            } else {
+                flag = 1;
+            }
+            s32 r = func_00049814(dst, 1, info.w8, info.w4, info.w0, flag, info.w10, info.w20);
+            if (r != 0) {
+                return r;
+            }
+        }
+        func_00049F08(dst, 0);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003C704);
+#endif
 #endif
 
 #if FW_VERSION == 100
