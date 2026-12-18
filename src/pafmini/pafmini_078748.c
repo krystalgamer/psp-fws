@@ -1132,7 +1132,160 @@ extern "C" s32 func_0009339C(u8 *arg0, s32 out, u32 sel) {
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" {
+extern const float D_000DA2EC;
+void func_0007BE90(void *, s32);
+}
+
+struct Prim_93498 {
+    void **vtbl;
+    u8 pad04[8];
+    bool f0C;
+    u8 pad0D[0x33];
+    vec4 v40;
+    u8 pad50[0x14];
+    s32 tex64;
+    u8 pad68[0x58];
+    inline void ClearTex() { ((s32 (*)(void *, s32))func_0000AC60)(&tex64, 0); }
+    inline void SetStyleI(s32 a, s32 b) { ((void (*)(Prim_93498 *, s32, s32))vtbl[0x10 / 4])(this, a, b); }
+    inline void SetStyleV(s32 a, const vec4 &v) { ((void (*)(Prim_93498 *, s32, const vec4 &))vtbl[0x18 / 4])(this, a, v); }
+};
+
+struct Appear_93498 {
+    void **vtbl;
+    paf::PhHandler *owner;
+    u8 pad08[0x18];
+    Prim_93498 prim20;
+    Prim_93498 *fE0;
+    u8 padE4[0xC];
+    Prim_93498 primF0;
+    Prim_93498 *f1B0;
+    u8 pad1B4[0xC];
+    Prim_93498 prim1C0;
+    void *f280;
+    void *f284;
+    void *f288;
+    u8 pad28C[0x34];
+    Prim_93498 prim2C0;
+    u8 pad380[0x300];
+    Prim_93498 prim680;
+    Prim_93498 *f740;
+    u8 pad744[0xC];
+    Prim_93498 prim750;
+    Prim_93498 prim810;
+    Prim_93498 prim8D0;
+    u8 pad990[0x300];
+    Prim_93498 primC90;
+    Prim_93498 *fD50;
+    void *fD54;
+    Prim_93498 *fD58;
+    Prim_93498 *fD5C;
+    Prim_93498 *fD60;
+    Prim_93498 *fD64;
+    Prim_93498 *fD68;
+    Prim_93498 *fD6C;
+    u8 padD70[0x7C0];
+    bool f1530;
+    u8 pad1531[0xB];
+    s32 f153C;
+    u8 pad1540[8];
+    s32 f1548;
+    s32 f154C;
+};
+
+extern "C" s32 func_00093498(s32 self_) {
+    Appear_93498 *self = (Appear_93498 *)self_;
+    ((s32 (*)(void *, s32))func_0000AC60)(&self->prim20.tex64, 0);
+    self->prim20.f0C = 0;
+    if (self->fE0 != 0) {
+        self->fE0->ClearTex();
+        self->fE0->f0C = 0;
+    }
+    ((s32 (*)(void *, s32))func_0000AC60)(&self->prim2C0.tex64, 0);
+    self->prim2C0.f0C = 0;
+    ((paf::PhSPrim *)&self->prim20)->SetStyle(0x17, vec4(0.0f, 0.0f, D_000DA2EC, D_000DA2EC));
+    ((void (*)(void *, s32, s32))func_000550F4)(&self->prim20, 0x18, 0);
+    func_0003DE84((s32)&self->prim2C0, 0x18, 0);
+    func_0003DE84((s32)&self->prim8D0, 0x18, 0);
+    func_0003DE84((s32)&self->prim2C0, 0x19, self->f153C);
+    func_0003DE84((s32)&self->prim8D0, 0x19, self->f153C);
+    self->primF0.ClearTex();
+    self->primF0.f0C = 0;
+    self->prim680.ClearTex();
+    self->prim680.f0C = 0;
+    if (self->f1B0 != 0) {
+        self->f1B0->ClearTex();
+        self->f1B0->f0C = 0;
+        self->f1B0->SetStyleI(0x19, self->f153C);
+    }
+    if (self->f740 != 0) {
+        self->f740->ClearTex();
+        self->f740->f0C = 0;
+        self->f740->SetStyleI(0x19, self->f153C);
+    }
+    ((s32 (*)(void *, s32))func_0000AC60)(&self->prim8D0.tex64, 0);
+    ((void (*)(void *, s32, float))func_00055204)(&self->prim8D0, 0x14, 0.0f);
+    self->prim8D0.f0C = 0;
+    self->owner->KillTimerCB(0x100000D);
+    if (self->fD50 != 0) {
+        self->fD50->SetStyleV(0x13, vec4(D_000DA2EC, 0.0f, D_000DA2EC, 0.0f));
+        self->fD50->f0C = 1;
+    }
+    self->owner->KillTimerCB(0x1000018);
+    self->owner->KillTimerCB(0x100001A);
+    self->prim1C0.ClearTex();
+    {
+        vec4 *p = &self->prim1C0.v40;
+        p->x = D_000DA2EC;
+        p->y = D_000DA2EC;
+        p->z = D_000DA2EC;
+        p->w = 0.0f;
+    }
+    self->prim1C0.f0C = 0;
+    self->prim750.ClearTex();
+    self->prim750.v40 = self->prim1C0.v40;
+    self->prim750.f0C = 0;
+    if (self->f280 != 0) {
+        func_0004BF08((s32)self->f280);
+        *((u8 *)self->f280 + 0xC) = 0;
+    }
+    if (self->f284 != 0) {
+        func_0004BF08((s32)self->f284);
+        *((u8 *)self->f284 + 0xC) = 0;
+    }
+    if (self->f288 != 0) {
+        func_0004BF08((s32)self->f288);
+        *((u8 *)self->f288 + 0xC) = 0;
+    }
+    func_0007BE90(self, self->f1548 | self->f154C);
+    if (self->fD58 != 0) self->fD58->ClearTex();
+    if (self->fD5C != 0) self->fD5C->ClearTex();
+    if (self->fD60 != 0) self->fD60->ClearTex();
+    if (self->fD64 != 0) self->fD64->ClearTex();
+    if (self->fD68 != 0) self->fD68->ClearTex();
+    if (self->fD6C != 0) self->fD6C->ClearTex();
+    if (self->f1530 != 0) {
+        self->f1530 = 0;
+        float z = 0.0f;
+        ((void (*)(Appear_93498 *, s32, float, float, s32, const vec4 &))self->vtbl[0x84 / 4])(self, 0x100000B, z, z, 0, vec4(z, z, z, z));
+    }
+    if (self->fD54 != 0) {
+        *(s32 *)((u8 *)self->fD54 + 0x30) = 0;
+    }
+    {
+        void **vt = *(void ***)self->owner;
+        ((void (*)(void *, s32, s32, const vec4 &, float, float))vt[0xC4 / 4])(self->owner, 0x1000005, 4, vec4(D_000DA2EC, D_000DA2EC, D_000DA2EC, D_000DA2EC), 0.0f, 0.0f);
+    }
+    ((void (*)(Appear_93498 *, s32, s32, const vec4 &, float, float))self->vtbl[0x84 / 4])(self, 0x1000017, 4, vec4(0.0f, 0.0f, 0.0f, D_000DA2EC), 0.0f, 0.0f);
+    self->primC90.ClearTex();
+    self->primC90.f0C = 0;
+    self->prim810.ClearTex();
+    self->prim810.f0C = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00093498);
+#endif
 #else
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000DA414);
 
@@ -2112,7 +2265,54 @@ void func_00082BE8(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+extern const float D_000DA378;
+}
+
+struct Ev_82C18 {
+    u8 pad0[0x10];
+    float f10;
+};
+
+struct Data_82C18 {
+    u8 pad0[0x440];
+    vec4 v440;
+    vec4 v450;
+    vec4 v460;
+    vec4 v470;
+};
+
+struct Render_82C18 {
+    void **vtbl;
+    s32 SetStyle(s32 a, s32 b, const vec4 &v) {
+        return ((s32 (*)(Render_82C18 *, s32, s32, const vec4 &))vtbl[0x28 / 4])(this, a, b, v);
+    }
+};
+
+struct Obj_82C18 {
+    u8 pad0[0x1E8];
+    Render_82C18 *render;
+    Render_82C18 *GetAppear() { return render; }
+};
+
+extern "C" void func_00082C18(Obj_82C18 *obj, Ev_82C18 *ev, s32 arg2, Data_82C18 *data) {
+    float t = ev->f10;
+    float s = D_000DA378 - t;
+    vec4 *a = &data->v440;
+    vec4 *b = &data->v450;
+    vec4 c = (*a) * s + (*b) * t;
+    obj->GetAppear()->SetStyle(4, 0x25, c);
+    obj->GetAppear()->SetStyle(4, 0x26, c);
+    a = &data->v460;
+    b = &data->v470;
+    c = (*a) * s + (*b) * t;
+    obj->GetAppear()->SetStyle(5, 0x25, c);
+    obj->GetAppear()->SetStyle(5, 0x26, c);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00082C18);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00082D88);
@@ -2144,9 +2344,73 @@ extern "C" void func_00082DD8(Oo_2DD8 *o, float *a, int, B_2DD8 *b) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00082DD8);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+extern const float D_000DA384;
+extern const float D_000DA388;
+extern const float D_000DA38C;
+extern const float D_000DA390;
+}
+
+struct Data_82E78 {
+    u8 pad0[0x4C0];
+    vec4 v4C0, v4D0, v4E0, v4F0, v500, v510;
+    u8 pad520[0x20];
+    vec4 v540, v550, v560, v570, v580, v590, v5A0, v5B0, v5C0, v5D0, v5E0, v5F0;
+};
+
+extern "C" void func_00082E78(Obj_82C18 *obj, Ev_82C18 *ev, s32 arg2, Data_82E78 *d) {
+    float t = ev->f10;
+    float s = D_000DA384 - t;
+    vec4 *a = &d->v4C0;
+    vec4 *b = &d->v4D0;
+    vec4 c = (*a) * s + (*b) * t;
+    obj->GetAppear()->SetStyle(0, 0x12, (*a) * s + (*b) * t);
+    a = &d->v4E0;
+    b = &d->v4F0;
+    obj->GetAppear()->SetStyle(0xE, 0x12, (*a) * s + (*b) * t);
+    a = &d->v500;
+    b = &d->v510;
+    obj->GetAppear()->SetStyle(0x7, 0x12, (*a) * s + (*b) * t);
+    if (t == D_000DA384) {
+        *((u8 *)obj->GetAppear() + 0x1530) = 0;
+    }
+}
+
+extern "C" void func_0008304C(Obj_82C18 *obj, Ev_82C18 *ev, s32 arg2, Data_82E78 *d) {
+    float t = ev->f10;
+    float s = D_000DA388 - t;
+    vec4 *b = &d->v550;
+    vec4 c = d->v540 * s + (*b) * t;
+    obj->GetAppear()->SetStyle(0, 0x10, c);
+    b = &d->v5F0;
+    obj->GetAppear()->SetStyle(0xE, 0x10, c + vec4(D_000DA38C, D_000DA390, 0.0f, D_000DA388));
+    obj->GetAppear()->SetStyle(0x7, 0x10, c);
+    c = d->v5E0 * s + (*b) * t;
+    obj->GetAppear()->SetStyle(0x8, 0x10, c);
+    b = &d->v570;
+    obj->GetAppear()->SetStyle(0x9, 0x10, c + vec4(D_000DA38C, D_000DA390, 0.0f, D_000DA388));
+    obj->GetAppear()->SetStyle(0x1, 0x10, d->v560 * s + (*b) * t);
+    if (*(s32 *)((u8 *)obj->GetAppear() + 0x1538) == 4) {
+        b = &d->v590;
+        c = d->v580 * s + (*b) * t;
+        obj->GetAppear()->SetStyle(0x11, 0x10, c);
+        b = &d->v5B0;
+        obj->GetAppear()->SetStyle(0x14, 0x10, c + vec4(D_000DA38C, D_000DA390, 0.0f, D_000DA388));
+        c = d->v5A0 * s + (*b) * t;
+        obj->GetAppear()->SetStyle(0x12, 0x10, c);
+        b = &d->v5D0;
+        obj->GetAppear()->SetStyle(0x15, 0x10, c + vec4(D_000DA38C, D_000DA390, 0.0f, D_000DA388));
+        c = d->v5C0 * s + (*b) * t;
+        obj->GetAppear()->SetStyle(0x13, 0x10, c);
+        obj->GetAppear()->SetStyle(0x16, 0x10, c + vec4(D_000DA38C, D_000DA390, 0.0f, D_000DA388));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00082E78);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008304C);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00083510);
@@ -2865,7 +3129,82 @@ extern "C" s32 func_00085A30(u8 *arg0, s32 sel, s32 v) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00085A30);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+extern const float D_000DAA38;
+extern const float D_000DAA3C;
+}
+
+struct Appear_85AD4 {
+    void **vtbl;
+    u8 pad04[0x1C];
+    u8 prim20[0xC0];
+    void *fE0;
+    u8 padE4[0xEC];
+    u8 prim1D0[0xC0];
+    u8 prim290[0x190];
+    vec4 v420;
+    u8 pad430[0x70];
+    vec4 v4A0;
+    u8 pad4B0[0x30];
+    vec4 v4E0;
+    u8 pad4F0[0x30];
+    vec4 v520;
+    u8 pad530[0x30];
+    vec4 v560;
+    u8 pad570[0x70];
+    vec4 v5E0;
+    u8 pad5F0[0x30];
+    vec4 v620;
+    u8 pad630[0x30];
+    vec4 v660;
+};
+
+extern "C" s32 func_00085AD4(Appear_85AD4 *self, s32 part, s32 prop, const vec4 &val) {
+    switch (part) {
+    case 0x19:
+        if (prop == 0x12) {
+            float f = D_000DAA38;
+            self->v420 = val * f;
+            self->v560 = (val * D_000DAA3C) * f;
+        }
+        ((paf::PhSPrim *)self->prim20)->SetStyle(prop, val);
+        return 0;
+    case 0x1A:
+        if (prop == 0x12) {
+            self->v520 = val;
+            float f = D_000DAA3C;
+            self->v660 = val * f;
+        }
+        if (self->fE0 != 0) {
+            ((void (*)(void *, s32, const vec4 *))func_0004A290)(self->fE0, prop, &val);
+        }
+        return 0;
+    case 0x1E:
+        if (prop == 0x12) {
+            float f = D_000DAA38;
+            self->v4A0 = val * f;
+            self->v5E0 = (val * D_000DAA3C) * f;
+            self->v4E0 = val * f;
+        }
+        ((paf::PhSPrim *)self->prim1D0)->SetStyle(prop, val);
+        return 0;
+    case 0x1F:
+        if (prop == 0x12) {
+            float f = D_000DAA38;
+            self->v4E0 = (val * f) * f;
+            self->v620 = val * f;
+            self->v5E0 = val * f;
+        }
+        ((paf::PhSPrim *)self->prim290)->SetStyle(prop, val);
+        return 0;
+    default:
+        return ((s32 (*)(Appear_85AD4 *, s32, s32, const vec4 &))self->vtbl[0x28 / 4])(self, part, prop, val);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00085AD4);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00085E08(u8 *arg0, s32 sel, s32 v, bool w) {
@@ -2951,9 +3290,73 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00086008);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000860B4);
 
+#if FW_VERSION == 100
+extern "C" {
+extern const float D_000DAA70;
+extern const float D_000DAA74;
+}
+
+struct Data_86B18 {
+    vec4 v[20];
+    vec4 v2[20];
+};
+
+extern "C" void func_00086B18(Obj_82C18 *obj, Ev_82C18 *ev, s32 arg2, Data_86B18 *d) {
+    float t = ev->f10;
+    float s = D_000DAA70 - t;
+    vec4 *a, *b;
+    a = &d->v[0]; b = &d->v[1];
+    obj->GetAppear()->SetStyle(0x19, 0x12, (*a) * s + (*b) * t);
+    a = &d->v[2]; b = &d->v[3];
+    obj->GetAppear()->SetStyle(0x19, 0x10, (*a) * s + (*b) * t);
+    a = &d->v[8]; b = &d->v[9];
+    obj->GetAppear()->SetStyle(0x1E, 0x12, (*a) * s + (*b) * t);
+    a = &d->v[12]; b = &d->v[13];
+    obj->GetAppear()->SetStyle(0x1F, 0x12, (*a) * s + (*b) * t);
+    a = &d->v[6]; b = &d->v[7];
+    obj->GetAppear()->SetStyle(0x1E, 0x10, (*a) * s + (*b) * t);
+    obj->GetAppear()->SetStyle(0x1F, 0x10, (*a) * s + (*b) * t);
+    a = &d->v[4]; b = &d->v[5];
+    obj->GetAppear()->SetStyle(0x19, 0x13, (*a) * s + (*b) * t);
+    a = &d->v[10]; b = &d->v[11];
+    obj->GetAppear()->SetStyle(0x1E, 0x13, (*a) * s + (*b) * t);
+    a = &d->v[14]; b = &d->v[15];
+    obj->GetAppear()->SetStyle(0x1F, 0x13, (*a) * s + (*b) * t);
+    a = &d->v[18]; b = &d->v[19];
+    obj->GetAppear()->SetStyle(0x1A, 0x25, (*a) * s + (*b) * t);
+    obj->GetAppear()->SetStyle(0x1A, 0x26, (*a) * s + (*b) * t);
+}
+
+extern "C" void func_00086F48(Obj_82C18 *obj, Ev_82C18 *ev, s32 arg2, Data_86B18 *d) {
+    float t = ev->f10;
+    float s = D_000DAA74 - t;
+    vec4 *a, *b;
+    a = &d->v2[0]; b = &d->v2[1];
+    obj->GetAppear()->SetStyle(0x19, 0x12, (*a) * s + (*b) * t);
+    a = &d->v2[2]; b = &d->v2[3];
+    obj->GetAppear()->SetStyle(0x19, 0x10, (*a) * s + (*b) * t);
+    a = &d->v2[8]; b = &d->v2[9];
+    obj->GetAppear()->SetStyle(0x1E, 0x12, (*a) * s + (*b) * t);
+    a = &d->v2[12]; b = &d->v2[13];
+    obj->GetAppear()->SetStyle(0x1F, 0x12, (*a) * s + (*b) * t);
+    a = &d->v2[6]; b = &d->v2[7];
+    obj->GetAppear()->SetStyle(0x1E, 0x10, (*a) * s + (*b) * t);
+    obj->GetAppear()->SetStyle(0x1F, 0x10, (*a) * s + (*b) * t);
+    a = &d->v2[4]; b = &d->v2[5];
+    obj->GetAppear()->SetStyle(0x19, 0x13, (*a) * s + (*b) * t);
+    a = &d->v2[10]; b = &d->v2[11];
+    obj->GetAppear()->SetStyle(0x1E, 0x13, (*a) * s + (*b) * t);
+    a = &d->v2[14]; b = &d->v2[15];
+    obj->GetAppear()->SetStyle(0x1F, 0x13, (*a) * s + (*b) * t);
+    a = &d->v2[18]; b = &d->v2[19];
+    obj->GetAppear()->SetStyle(0x1A, 0x25, (*a) * s + (*b) * t);
+    obj->GetAppear()->SetStyle(0x1A, 0x26, (*a) * s + (*b) * t);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00086B18);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00086F48);
+#endif
 
 #if FW_VERSION == 100
 extern "C" const float D_000DAA78;
