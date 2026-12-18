@@ -71,7 +71,7 @@ public:
     virtual int SetStyle(int id, int style, float value);
     virtual int SetStyle(int id, int style, vec4 const &value);
     u8 pad[0x330 - sizeof(paf::PhWidget)];
-    u8 unk330;
+    bool unk330;
     u8 pad331[3];
     float unk334;
     paf::PhWidget *unk338;
