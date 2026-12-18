@@ -987,7 +987,64 @@ INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000930C8);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern const float D_0019AA10;
+struct Timer_8FDFC {
+    u8 pad[0x10];
+    float t;
+};
+struct Menu_8FDFC {
+    u8 pad0[0x6C8];
+    u8 dirty;
+    u8 pad6C9[0x6D4 - 0x6C9];
+    float curY;
+    float startY;
+    float endY;
+    float curW;
+    float startW;
+    float endW;
+    float curH;
+    float startH;
+    float endH;
+    float t0;
+    paf::PhWidget *cursor;
+};
+
+extern "C" void func_0008FDFC(Menu_8FDFC *self, Timer_8FDFC *timer) {
+    float t = timer->t;
+    if (self->dirty != 0) {
+        vec4 sz = func_0008FC90((PhMenuList100 *)self);
+        if (sz.x != 0.0f) {
+            self->startW = self->curW;
+            self->endW = sz.x;
+            self->startH = self->curH;
+            self->endH = sz.y;
+            self->t0 = t;
+            self->dirty = 0;
+        }
+    }
+    if (t < 1.0f) {
+        self->curY = (self->endY - self->startY) * t + self->startY;
+        t = (t - self->t0) / (1.0f - self->t0);
+        self->curW = (self->endW - self->startW) * t + self->startW;
+        self->curH = (self->endH - self->startH) * t + self->startH;
+    } else {
+        paf::PhWidget *c0 = self->cursor;
+        self->curY = self->endY;
+        self->curW = self->endW;
+        self->curH = self->endH;
+        if (!((u8)((paf::PhHandler *)c0)->IsTimerCB(0x1000002))) {
+            self->cursor->SetAnim(0x1000002, 600.0f, 0.0f, 0x400, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+        }
+    }
+    paf::PhWidget *c = self->cursor;
+    c->SetPos_ontimer(vec4(0.0f, self->curY, 0.0f, 1.0f), 0);
+    ((paf::PhHandler *)c)->KillTimerCB(0x1000001);
+    ((s32 (*)(paf::PhWidget *, s32, const vec4 &))(*(void ***)self->cursor)[0x74 / 4])(self->cursor, 0x12, vec4(self->curW + D_0019AA10, self->curH, 0.0f, 1.0f));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_0008FDFC);
+#endif
 #endif
 
 #if FW_VERSION == 282
