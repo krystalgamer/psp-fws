@@ -809,7 +809,141 @@ int Class_0005CDA0::SetStyle(int id, int style, vec4 const & value) {
     return paf::PhWidget::SetStyle(id, style, value);
 }
 
+#if FW_VERSION == 100
+extern u16 D_0005CD2C[];
+extern "C" char PRX_ZERO;
+extern "C" s32 scePaf_DB230BE1(void *, const void *, s32);
+extern "C" s32 sce_paf_private_wcscmp(const u16 *, const u16 *);
+
+struct Str1519C {
+    u16 *buf;
+    s32 len;
+    s32 pad[6];
+    Str1519C() : buf((u16 *) &PRX_ZERO), len(0) {}
+    ~Str1519C() { ((Str_000012C0 *) this)->~Str_000012C0(); }
+    bool operator==(const Str1519C &o) const {
+        bool eq = false;
+        if (*buf == *o.buf) {
+            if (sce_paf_private_wcscmp(buf, o.buf) == 0) {
+                eq = true;
+            }
+        }
+        return eq;
+    }
+    bool operator!=(const Str1519C &o) const {
+        return !(*this == o);
+    }
+    bool operator==(const u16 *o) const {
+        bool eq = false;
+        if (*buf == *o) {
+            if (sce_paf_private_wcscmp(buf, o) == 0) {
+                eq = true;
+            }
+        }
+        return eq;
+    }
+    bool operator!=(const u16 *o) const {
+        return !(*this == o);
+    }
+};
+
+struct Label1519C {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void SetColor(const vec4 &);
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+    virtual void v41();
+    virtual void v42();
+    virtual void v43();
+    virtual void SetLabel(const Str1519C &, s32);
+    virtual void GetLabel(Str1519C &, s32);
+};
+
+extern "C" s32 func_0001519C(s32 a0, s32 a1, s32 a2) {
+    Class_0005CDA0 *self = (Class_0005CDA0 *) a0;
+    const Str1519C *str = (const Str1519C *) a1;
+    Str1519C cur;
+    if (a2 == 1) {
+        ((Label1519C *) self->unk338)->GetLabel(cur, 0);
+        if (*str != cur) {
+            self->KillTimerCB(0x100000A);
+            self->KillTimerCB(0x100000B);
+            ((paf::PhLabelText *) self->unk338)->SetColumnOffset(0.0f);
+            ((paf::PhLabelText *) self->unk33C)->SetColumnOffset(0.0f);
+            if (*str != D_0005CD2C) {
+                self->unk330 = true;
+            } else {
+                paf::PhLabelText *lbl = (paf::PhLabelText *) self->unk338;
+                self->unk330 = false;
+                ((Label1519C *) lbl)->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+                lbl->KillTimerCB(0x1000002);
+                ((paf::PhLabelText *) self->unk338)->ReleaseSurface();
+            }
+            ((Label1519C *) self->unk338)->SetLabel(*str, 0);
+        }
+        return 0;
+    } else if (a2 == 2) {
+        ((Label1519C *) self->unk33C)->GetLabel(cur, 0);
+        if (*str != cur) {
+            self->KillTimerCB(0x100000A);
+            self->KillTimerCB(0x100000B);
+            ((paf::PhLabelText *) self->unk338)->SetColumnOffset(0.0f);
+            ((paf::PhLabelText *) self->unk33C)->SetColumnOffset(0.0f);
+            if (*str != D_0005CD2C) {
+                self->unk330 = true;
+            } else {
+                paf::PhLabelText *lbl = (paf::PhLabelText *) self->unk33C;
+                self->unk330 = false;
+                ((Label1519C *) lbl)->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+                lbl->KillTimerCB(0x1000002);
+                ((paf::PhLabelText *) self->unk33C)->ReleaseSurface();
+            }
+            ((Label1519C *) self->unk33C)->SetLabel(*str, 0);
+        }
+        return 0;
+    }
+    return scePaf_DB230BE1(self, str, a2);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_0001519C);
+#endif
 
 #if FW_VERSION == 100
 struct Obj15488 {

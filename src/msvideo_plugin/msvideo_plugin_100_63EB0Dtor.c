@@ -464,7 +464,45 @@ void func_0001D38C_x(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_100_63EB0Dtor", func_000182E4);
 
+#if FW_VERSION == 100
+struct Obj1D61C {
+    u8 pad0[0x78];
+    paf::PhWidget *f78;
+    paf::PhWidget *f7C;
+    paf::PhWidget *f80;
+    paf::PhWidget *f84;
+};
+extern const char D_00063E08[];
+extern const char D_00063E28[];
+extern const char D_00063E44[];
+extern const char D_00063E60[];
+
+#define FIND_BTN_1D61C(field, name) do { \
+    const char *_nm = name; \
+    self->field = (self->f78->FindChild(_nm, 0) != 0 && \
+        ((WidC5D0 *) self->f78->FindChild(_nm, 0))->IsType(_ZN3paf8PhButton10WidgetTypeEv()) != 0) \
+        ? (paf::PhWidget *) self->f78->FindChild(_nm, 0) : 0; \
+} while (0)
+
+extern "C" void func_0001D61C(void *arg0, WidC5D0 *parent) {
+    Obj1D61C *self = (Obj1D61C *) arg0;
+    self->f78 = ((paf::PhWidget *) parent)->FindChild(D_00063E08, 0);
+    if (self->f78 == NULL) {
+        return;
+    }
+    FIND_BTN_1D61C(f7C, D_00063E28);
+    if (self->f7C != NULL) {
+        M2C_FIELD(self->f7C, u32 *, 0x14) &= 0xFFFF000F;
+    }
+    FIND_BTN_1D61C(f80, D_00063E44);
+    FIND_BTN_1D61C(f84, D_00063E60);
+    _ZN3paf8PhWidget15ReorderChildrenEPKS0_S2_i(*(WidC5D0 **) ((u8 *) self->f78 + 0x1CC), (WidC5D0 *) self->f78, NULL, 0x20);
+    func_0001D8E4((s32) self);
+}
+#undef FIND_BTN_1D61C
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_100_63EB0Dtor", func_0001D61C);
+#endif
 
 void func_0001870C(s32 a0, s32 *a1) { if (a1[7] == 2) { s32 o = D_0007E598; if (o) func_0001D8E4(o); } }
 

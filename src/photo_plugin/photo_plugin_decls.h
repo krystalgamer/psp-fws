@@ -52,6 +52,7 @@ public:
     void SetInfoImageAlpha(float, float, float);
     void SetLabelAlpha(float alpha, float time, float delay);
     void IconMove(int item, const vec4 &pos, float time, float delay, bool flag);
+    void ItemScale(int item, const vec4 &scale, float time, float delay);
 };
 }
 /* checked downcast of a widget expression (NULL if it is not a T); a macro in the original */
@@ -4224,12 +4225,12 @@ void func_00017B5C(Unk_D_00031B40 *, s32);
 M2C_UNK func_00017B5C(Unk_D_00031B40 *, M2C_UNK);
 #endif
 void func_00017DC4(s32 node);
-s32 func_00017ECC(s32, s32);
+void func_00017ECC(s32, s32);
 void func_000181BC(void **arg0, s32 arg1, s32 arg2);
 M2C_UNK func_000181D4(void *);
 void func_000182F8(void *arg0);
 void func_000182F8_v100(void *arg0);
-void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on, s32 a, s32 b);
+void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on, u8 a, s32 b);
 s32 func_00018610(s32);
 M2C_UNK func_000186D0(void *, M2C_UNK);
 void func_00018AE0(void *arg0);
@@ -4292,7 +4293,7 @@ void func_0001B674(struct Unk_func_0001B674_0 *arg0);
 void func_0001B718(s32 obj);
 void func_0001B74C(struct Unk_func_0001B74C_0 *arg0, f32 time);
 s32 func_0001B778(s32 arg0);
-s32 func_0001B7B4(s32);
+void func_0001B7B4(s32);
 void func_0001B880(s32 arg0, s32 arg1);
 void func_0001B8BC(void);
 #ifdef __cplusplus
