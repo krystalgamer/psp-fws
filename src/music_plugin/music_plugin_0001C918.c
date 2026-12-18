@@ -58,7 +58,84 @@ void func_0001C9D0(void) {
     func_0001E9D4();
 }
 
+#if FW_VERSION == 100
+struct Node1C9EC {
+    u8 pad0[0xC];
+    s32 fC;
+};
+
+struct Obj1C9EC {
+    u8 pad0[0x14];
+    u8 f14;
+};
+
+extern s32 D_00061FEC;
+extern "C" s32 func_0001D56C(void *, void *, s32);
+extern "C" Node1C9EC *func_00013858(s32);
+extern "C" s32 func_0001BE08(void *, void *, s32, s32, s32, s32);
+extern "C" s32 func_0001CCB0(s32, s32);
+extern "C" s32 func_0001CD80(s32, s32);
+
+extern "C" s32 func_0001C9EC(s32 self_, s32 mode) {
+    Obj1C9EC *self = (Obj1C9EC *) self_;
+    if (self->f14 == 0) {
+        return (s32) 0x80040A00;
+    }
+    Node1C9EC *node = (Node1C9EC *) func_0001C370(self);
+    func_0001D6A8(self, 0);
+    s32 ret = (s32) 0x80004005;
+    switch (mode) {
+    case 1:
+        ret = func_0001BE08(self, node, 0, 1, 0, 0);
+        if (ret != 0 && D_00061FC8 != 0) {
+            ((void (*)(s32)) D_00061FC8)(4);
+        }
+        break;
+    case 0:
+        if (func_0001C970((s32) self) != 0) {
+            Node1C9EC *n = node;
+            if (n->fC != 0) {
+                n = func_00013858(n->fC);
+            }
+            ret = func_0001D56C(self, n, 0);
+        } else {
+        do_stop:
+            ret = func_0001D56C(self, (void *) func_0001C370(self), 1);
+        }
+        break;
+    case 2:
+        do {
+            ret = func_0001CCB0((s32) self, (s32) &node);
+            if (((func_0001C7B4((s32) self) ^ 1) & 1) && ret != 0) {
+                goto do_stop;
+            }
+            if (node == NULL) {
+                goto do_stop;
+            }
+            ret = func_0001BE08(self, node, 0, 1, 0, 0);
+        } while (ret != 0);
+        break;
+    case 3:
+        do {
+            ret = func_0001CD80((s32) self, (s32) &node);
+            if (((func_0001C7B4((s32) self) ^ 1) & 1) && ret != 0) {
+                goto do_stop;
+            }
+            if (node == NULL) {
+                goto do_stop;
+            }
+            ret = func_0001BE08(self, node, 0, 1, 0, 0);
+        } while (ret != 0);
+        break;
+    case 4:
+        break;
+    }
+    D_00061FEC = 4;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0001C918", func_0001C9EC);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001C918", func_0001CBE0);
 
