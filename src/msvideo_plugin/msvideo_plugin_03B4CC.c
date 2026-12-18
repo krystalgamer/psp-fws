@@ -888,7 +888,86 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_000257F8);
 #if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003CB00);
 
+#if FW_VERSION == 100
+struct ChunkInfo3CE2C {
+    u32 chunk;
+    u32 first;
+    u32 last;
+    u32 off;
+    u32 size;
+};
+
+extern "C" {
+s32 func_0004AB74(void *, u32, u32 *, s32);
+s32 func_0004AF50(void *, u32, u32 *, s32);
+s32 func_0004D318(void *, u32, u32 *);
+}
+
+extern "C" s32 func_0003CE2C(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, ChunkInfo3CE2C *arg5) {
+    u32 first_sample;
+    u32 cnt;
+    u32 mid_cnt;
+    u32 s;
+    if (arg2 == arg4) {
+        if (func_0004AB74(arg0, arg4, &first_sample, 0) != 0) {
+            return 0x5001;
+        }
+        arg5[0].chunk = arg4;
+        arg5[0].first = arg1;
+        arg5[0].last = arg3;
+        func_0004D318(arg0, arg4, &arg5[0].off);
+        for (s = first_sample; s < arg1; s++) {
+            func_0004D2A4(arg0, s, &arg5[0].off);
+        }
+        arg5[0].size = 0;
+        for (s = arg1; s <= arg3; s++) {
+            func_0004D2A4(arg0, s, &arg5[0].size);
+        }
+    } else {
+        if (func_0004AB74(arg0, arg2, &first_sample, 0) != 0) {
+            return 0x5001;
+        }
+        if (func_0004AF50(arg0, arg2, &cnt, 0) != 0) {
+            return 0x5001;
+        }
+        arg5[0].chunk = arg2;
+        arg5[0].first = arg1;
+        arg5[0].last = first_sample + cnt - 1;
+        func_0004D318(arg0, arg2, &arg5[0].off);
+        for (s = first_sample; s < arg1; s++) {
+            func_0004D2A4(arg0, s, &arg5[0].off);
+        }
+        arg5[0].size = 0;
+        for (s = arg1; s <= arg5[0].last; s++) {
+            func_0004D2A4(arg0, s, &arg5[0].size);
+        }
+        for (s = 1; s <= (arg4 - arg2) - 1; s++) {
+            if (func_0004AF50(arg0, s + arg2, &mid_cnt, 0) != 0) {
+                return 0x5001;
+            }
+            arg5[s].chunk = s + arg2;
+            arg5[s].first = arg5[s - 1].last + 1;
+            arg5[s].last = arg5[s].first + mid_cnt - 1;
+            func_0004D318(arg0, s + arg2, &arg5[s].off);
+            arg5[s].size = 0;
+            for (mid_cnt = arg5[s].first; mid_cnt <= arg5[s].last; mid_cnt++) {
+                func_0004D2A4(arg0, mid_cnt, &arg5[s].size);
+            }
+        }
+        arg5[arg4 - arg2].chunk = arg4;
+        arg5[arg4 - arg2].first = arg5[arg4 - arg2 - 1].last + 1;
+        arg5[arg4 - arg2].last = arg3;
+        func_0004D318(arg0, arg4, &arg5[arg4 - arg2].off);
+        arg5[arg4 - arg2].size = 0;
+        for (s = arg5[arg4 - arg2].first; s <= arg3; s++) {
+            func_0004D2A4(arg0, s, &arg5[arg4 - arg2].size);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003CE2C);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003D150);
 
@@ -901,8 +980,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00033C60);
 
 #if FW_VERSION < 152
 #if FW_VERSION == 100
-extern "C" void func_0004D318(void *, u32, u32 *);
-
 extern "C" s32 func_0003078C(void *arg0, u32 *outMin, u32 *outMax, u32 start, u32 len) {
     s32 count;
     u32 val;
