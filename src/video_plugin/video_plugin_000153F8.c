@@ -1821,7 +1821,74 @@ extern "C" s32 func_00018C14(Obj19200 *self, const s32 *name, void *out) {
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00018C14);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void _ZN10PSJSObject7SetAttrERK8psjsnameRK9PSJSValue(void *, const void *, const void *);
+extern "C" void _ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl(void *, const void *, void *);
+extern "C" const u16 *_Z25PSJS_ClassType_ScriptFuncv(void);
+extern "C" const u16 *_Z25PSJS_ClassType_NativeFuncv(void);
+extern "C" s32 _ZNK9PSJSValue7IsClassEPKt(const void *, const u16 *);
+extern "C" s32 func_0001939C(s32, void *, void *);
+extern "C" s32 func_00019494(s32, void *);
+
+extern "C" void func_00018EA8(Obj19200 *self, const s32 *name, void *const *val) {
+    Names19200 *n = self->names;
+    s32 id = *name;
+    if (id == n->w6C) {
+        _ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl(&self->v30, *(u8 **)((u8 *)self + 0x1C) + 0xE8, *val);
+        if (_ZNK9PSJSValue7IsClassEPKt(val, _Z25PSJS_ClassType_ScriptFuncv()) ||
+            _ZNK9PSJSValue7IsClassEPKt(val, _Z25PSJS_ClassType_NativeFuncv())) {
+            ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 2, (void *)func_0001939C, self);
+        } else {
+            ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 2, 0, 0);
+        }
+    } else if (id == n->w70) {
+        _ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl(&self->v34, *(u8 **)((u8 *)self + 0x1C) + 0xE8, *val);
+        if (_ZNK9PSJSValue7IsClassEPKt(val, _Z25PSJS_ClassType_ScriptFuncv()) ||
+            _ZNK9PSJSValue7IsClassEPKt(val, _Z25PSJS_ClassType_NativeFuncv())) {
+            ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 1, (void *)func_0001939C, self);
+        } else {
+            ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 1, 0, 0);
+        }
+    } else if (id == n->w74) {
+        _ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl(&self->v38, *(u8 **)((u8 *)self + 0x1C) + 0xE8, *val);
+        if (_ZNK9PSJSValue7IsClassEPKt(val, _Z25PSJS_ClassType_ScriptFuncv()) ||
+            _ZNK9PSJSValue7IsClassEPKt(val, _Z25PSJS_ClassType_NativeFuncv())) {
+            ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 0, (void *)func_0001939C, self);
+        } else {
+            ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 0, 0, 0);
+        }
+    } else if (id == n->w84) {
+        _ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl(&self->v3C, *(u8 **)((u8 *)self + 0x1C) + 0xE8, *val);
+        if (_ZNK9PSJSValue7IsClassEPKt(val, _Z25PSJS_ClassType_ScriptFuncv()) ||
+            _ZNK9PSJSValue7IsClassEPKt(val, _Z25PSJS_ClassType_NativeFuncv())) {
+            func_0001830C(self->p28, 4, (s32)func_00019494, (s32)self);
+        } else {
+            func_0001830C(self->p28, 4, 0, 0);
+        }
+    } else if (id == n->w88) {
+        _ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl(&self->v40, *(u8 **)((u8 *)self + 0x1C) + 0xE8, *val);
+        if (_ZNK9PSJSValue7IsClassEPKt(val, _Z25PSJS_ClassType_ScriptFuncv()) ||
+            _ZNK9PSJSValue7IsClassEPKt(val, _Z25PSJS_ClassType_NativeFuncv())) {
+            func_0001830C(self->p28, 5, (s32)func_00019494, (s32)self);
+        } else {
+            func_0001830C(self->p28, 5, 0, 0);
+        }
+    } else if (id == n->w8C) {
+        _ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl(&self->v44, *(u8 **)((u8 *)self + 0x1C) + 0xE8, *val);
+        if (_ZNK9PSJSValue7IsClassEPKt(val, _Z25PSJS_ClassType_ScriptFuncv()) ||
+            _ZNK9PSJSValue7IsClassEPKt(val, _Z25PSJS_ClassType_NativeFuncv())) {
+            func_0001830C(self->p28, 6, (s32)func_00019494, (s32)self);
+        } else {
+            func_0001830C(self->p28, 6, 0, 0);
+        }
+    } else if (id == n->w1C || id == n->w20 || id == n->w24 || id == n->w28) {
+    } else if (__builtin_expect(id != n->w2C, 0)) {
+        _ZN10PSJSObject7SetAttrERK8psjsnameRK9PSJSValue(self, name, val);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00018EA8);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_00019200(Obj19200 *self, const s32 *name) {
