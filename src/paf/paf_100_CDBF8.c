@@ -188,5 +188,91 @@ void func_000CE0A8(void *self) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_CDBF8", func_00074AF8);
+struct Entry_74AF8 {
+    u8 data[0x70];
+};
+struct BlkArr_74AF8 {
+    u32 count;
+    u32 cap;
+    Entry_74AF8 **blocks;
+    Entry_74AF8 &operator[](s32 i) {
+        return blocks[i >> 3][i & 7];
+    }
+};
+struct Obj_74AF8 {
+    u8 pad0[0x120];
+    float f120;
+    float f124;
+    u8 pad128[8];
+    float f130;
+    float f134;
+    u8 pad138[0xA];
+    s16 flags142;
+    u32 f144;
+    u32 f148;
+    float f14C;
+    float f150;
+    u8 pad154[8];
+    u32 f15C;
+    u8 pad160[0xC];
+    BlkArr_74AF8 arr16C;
+    u8 pad178[0xC];
+    u32 dirty184;
+};
+
+extern const float D_0012DCC8;
+extern const float D_0012DCCC;
+extern "C" float sce_paf_private_floorf(float);
+extern "C" float func_0010A634(float);
+extern "C" void func_0007AF74(Entry_74AF8 *);
+extern "C" void func_000775A8(Obj_74AF8 *);
+
+static inline u32 f2u_74AF8(float x) {
+    u32 r;
+    if (__builtin_expect(D_0012DCC8 <= x, 0)) {
+        x -= D_0012DCC8;
+        r = (s32)x;
+        r |= 0x80000000;
+    } else {
+        r = (s32)x;
+    }
+    return r;
+}
+
+extern "C" void func_00074AF8(Obj_74AF8 *self) {
+    if (self->dirty184 & 0x8000) {
+        return;
+    }
+    s32 flags = self->flags142;
+    if (flags & 0x10) {
+        self->f120 = func_0010A634(self->f130);
+    }
+    if (flags & 0x20) {
+        self->f124 = func_0010A634(self->f134);
+        func_000D0CD4(self);
+    }
+    self->f144 = self->arr16C.count;
+    u32 first = f2u_74AF8(sce_paf_private_floorf(self->f14C));
+    u32 vis = f2u_74AF8(func_0010A634(self->f150));
+    u32 end = first + vis;
+    for (u32 i = 0; i < self->f144; i++) {
+        func_0007AF74(&self->arr16C[i]);
+        if (i < first || i >= end) {
+            func_0007B020((char *)&self->arr16C[i], 0);
+        }
+    }
+    if (self->dirty184 & 0x20) {
+        func_000775A8(self);
+    }
+    ((void (*)(Obj_74AF8 *))func_000D0D3C)(self);
+    if (self->dirty184 & 0x10) {
+        u32 cur = self->f15C;
+        if ((float)cur < self->f14C) {
+            ((void (*)(Obj_74AF8 *, float))func_000CFB7C)(self, (float)cur);
+        } else if (self->f14C + self->f150 <= (float)cur) {
+            ((void (*)(Obj_74AF8 *, float))func_000CFB7C)(self, (float)cur - func_0010A634(self->f150) + D_0012DCCC);
+        }
+    }
+    self->dirty184 = 0;
+}
 #endif
