@@ -2305,7 +2305,11 @@ extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-b
 extern M2C_UNK func_000010A0;
 extern M2C_UNK func_000011A8;
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+void func_00001F34(void *, u32 *);
+#else
 extern M2C_UNK func_00001F34;
+#endif
 #endif
 extern s32 func_00004A40;
 extern M2C_UNK func_00004AC4;

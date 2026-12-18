@@ -289,7 +289,7 @@ struct OskEdit {
     void (*onScroll410)(void *arg, s32 more); /* +0x450 */
     s32 unk454;                             /* +0x454 */
     s32 unk458;                             /* +0x458 */
-    u8 unk45C;                              /* +0x45C */
+    bool unk45C;                            /* +0x45C */
     s32 unk460;                             /* +0x460 */
     s32 unk464;                             /* +0x464 */
     s32 unk468;                             /* +0x468 */

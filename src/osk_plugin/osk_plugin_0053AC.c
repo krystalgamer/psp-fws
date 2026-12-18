@@ -185,9 +185,161 @@ INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000CAC4);
 
 INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_00012390);
 
+#if FW_VERSION == 100
+struct ImeInit_5880 {
+    void *f00;
+    void *f04;
+    void *f08;
+    void *f0C;
+    void *f10;
+    void *f14;
+    void *f18;
+    void *f1C;
+    void *f20;
+    s32 f24;
+    s32 f28;
+    s32 f2C;
+    s32 f30;
+    s32 f34;
+};
+
+struct PhText_5880 : paf::PhText {
+    void SetStyleBool(s32 id, bool v) {
+        ((void (*)(paf::PhText *, s32, bool))(*(void ***)this)[0x68 / 4])(this, id, v);
+    }
+    void SetStyleInt(s32 id, s32 v) {
+        ((void (*)(paf::PhText *, s32, s32))(*(void ***)this)[0x6C / 4])(this, id, v);
+    }
+    void SetStyleVec4(s32 id, const vec4 &v) {
+        ((void (*)(paf::PhText *, s32, const vec4 &))(*(void ***)this)[0x74 / 4])(this, id, v);
+    }
+    s32 GetStyleFloat(s32 id, float *out) {
+        return ((s32 (*)(paf::PhText *, s32, float *))(*(void ***)this)[0x90 / 4])(this, id, out);
+    }
+};
+
+OskEdit::OskEdit(paf::View *v, void *arg, s32 type, OskEditCb reset, OskModeCb mode,
+                 OskEditCb special, OskEditCb commit, OskEditCb scroll418, OskEditCb scroll410) {
+    unk41C = true;
+    view = v;
+    onScroll418 = scroll418;
+    onScroll410 = scroll410;
+    unk480 = 0x800;
+    text418 = 0;
+    text410 = 0;
+    onCommit = commit;
+    unk45C = false;
+    unk454 = 0;
+    unk484 = 0;
+    if (onCommit != 0) {
+        onCommit(cbArg, 0);
+    }
+    func_0000B1C0(this, unk480);
+    func_00009C14();
+    unk484 = 0;
+    if (unk468 > 0) {
+        unk460 = unk464 + unk468;
+    }
+    buf00C[0] = 0;
+    unk40C = 0;
+    unk464 = 0;
+    unk468 = 0;
+    unk46C = 0;
+    unk470 = 0;
+    unk460 = 0;
+    unk488 = 0;
+    unk48C = 0;
+    unk474 = 0;
+    unk478 = 0;
+    unk47C = 1;
+    if (text418 == 0) {
+        text418 = (paf::PhText *)view->FindWidget((const char *)D_00012230);
+    }
+    if (text410 == 0) {
+        text410 = (paf::PhText *)view->FindWidget((const char *)D_00012228);
+    }
+    if (text418 == 0 || text410 == 0) {
+        return;
+    }
+    paf::PhFontStyle fs;
+    fs.unk0 = 0;
+    fs.unk2 = 5;
+    fs.unk4 = 0;
+    fs.size = 8.2f;
+    text418->SetFontStyle(fs);
+    text418->ShowCaret(true);
+    ((PhText_5880 *)text418)->SetStyleVec4(0x28, vec4(1.0f, 0.8f, 0.1f, 1.0f));
+    ((PhText_5880 *)text418)->SetStyleVec4(0x2A, vec4(0.2f, 0.5f, 1.0f, 1.0f));
+    ((PhText_5880 *)text418)->SetStyleVec4(0x29, vec4(0.2f, 0.5f, 1.0f, 1.0f));
+    ((PhText_5880 *)text418)->SetStyleBool(0x2B, false);
+    ((PhText_5880 *)text418)->SetStyleInt(0x2E, 3);
+    text418->SetCallBack(0x2000C, func_00006318, this);
+    func_000085E0(this);
+    if (text410 != 0) {
+        ((PhText_5880 *)text410)->GetStyleFloat(0x1B, &fs.size);
+        fs.unk0 = 0;
+        fs.unk2 = 5;
+        fs.unk4 = 0;
+        text410->SetFontStyle(fs);
+        text410->ShowCaret(false);
+        ((PhText_5880 *)text410)->SetStyleVec4(0x28, vec4(236.0f / 255.0f, 190.0f / 255.0f, 33.0f / 255.0f, 1.0f));
+        ((PhText_5880 *)text410)->SetStyleVec4(0x2A, vec4(0.2f, 0.5f, 1.0f, 1.0f));
+        ((PhText_5880 *)text410)->SetStyleVec4(0x29, vec4(0.2f, 0.5f, 1.0f, 1.0f));
+        text410->SetCallBack(0x2000C, func_00006384, this);
+    }
+    OskHostFuncs hf;
+    hf.Convert = func_0000AD20;
+    hf.cb20 = func_0000AD44;
+    hf.cb08 = func_00007C94;
+    hf.cb0C = func_00007E9C;
+    hf.cb10 = func_0000AB98;
+    hf.cb14 = func_00008164;
+    hf.cb18 = func_0000826C;
+    hf.Alloc = func_0000A1AC;
+    hf.Free = func_0000A1C8;
+    func_00009548(this, &hf);
+    ImeInit_5880 init;
+    init.f00 = (void *)func_0000A1AC;
+    init.f04 = (void *)func_0000A1C8;
+    init.f08 = (void *)func_0000A1E4;
+    init.f0C = (void *)func_0000A218;
+    init.f10 = (void *)func_00007ADC;
+    init.f14 = (void *)func_0000A270;
+    init.f18 = (void *)func_00007B90;
+    init.f1C = (void *)func_00007C0C;
+    init.f20 = (void *)func_0000A2B8;
+    init.f2C = 0;
+    init.f30 = 0;
+    init.f34 = 0;
+    init.f24 = 0;
+    init.f28 = 0;
+    ime = (OskIme *)scePaf_B9383A25(&init);
+    OskSub *s = new OskSub;
+    s->ime = ime;
+    s->text = text410;
+    s->cbArg = arg;
+    s->onEnable = commit;
+    s->mode = -1;
+    s->unk004 = -1;
+    s->text->EraseText(0, s->text->GetTextLength());
+    func_000089A4(s);
+    s->mode = -1;
+    sub = s;
+    unk434 = type;
+    func_000064E0(this);
+    unk440 = 1;
+    cbArg = arg;
+    onReset = reset;
+    onMode = mode;
+    unk43C = 0;
+    func_00005684(this, func_00008210(this, -1));
+    onSpecial = special;
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", _ZN7OskEditC2EPN3paf4ViewEPviPFvS3_iEPFvS3_iiiiiES5_S5_S5_S5_);
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", _ZN7OskEditC1EPN3paf4ViewEPviPFvS3_iEPFvS3_iiiiiES5_S5_S5_S5_);
+#endif
 
 void func_00006318(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
