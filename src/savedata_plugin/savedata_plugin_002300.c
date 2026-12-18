@@ -642,7 +642,112 @@ void func_00004980(void *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+extern u16 D_00020A5C[];
+extern "C" void _ZN12Str_000020C4D1Ev(void *);
+
+struct VWStr49E4 : public VWStr {
+    u8 pad[0x18];
+    VWStr49E4(const u16 *s) {
+        buf = (u16 *) &PRX_ZERO;
+        len = 0;
+        Assign(s);
+    }
+    ~VWStr49E4() { _ZN12Str_000020C4D1Ev(this); }
+};
+
+struct PhTextV49E4 : public paf::PhText {
+    void SetTextV(const VWStr &s, s32 a) {
+        ((void (*)(void *, const VWStr &, s32)) (*(void ***) this)[0xB0 / 4])(this, s, a);
+    }
+};
+
+struct Ctx49E4_1C {
+    u8 pad0[0x28];
+    s32 state28;
+};
+struct Ctx49E4_58 {
+    u8 pad0[0x1C];
+    Ctx49E4_1C *p1C;
+};
+struct Ctx49E4_20 {
+    u8 pad0[0x58];
+    Ctx49E4_58 *p58;
+};
+struct Ctx49E4 {
+    u8 pad0[0x20];
+    Ctx49E4_20 *p20;
+    u8 pad24[0xC];
+    SuKeyTable *id30;
+};
+
+void func_000049E4(void *page_, void *arg_, s32 show_) {
+    paf::PhWidget *page = (paf::PhWidget *) page_;
+    Ctx49E4 *ctx = (Ctx49E4 *) arg_;
+    u8 show = (u8) show_;
+    if (ctx == NULL) {
+        return;
+    }
+    Ctx49E4_1C *p1c = ctx->p20->p58->p1C;
+    if (p1c == NULL) {
+        return;
+    }
+    if (p1c->state28 != 0) {
+        if (p1c->state28 != 1) {
+            if (show == 1) {
+                return;
+            }
+        }
+    }
+    vec4 color;
+    if (show != 0) {
+        color.x = 1.0f; color.y = 1.0f; color.z = 1.0f; color.w = 1.0f;
+    } else {
+        color.x = 0.0f; color.y = 0.0f; color.z = 0.0f; color.w = 0.0f;
+    }
+    float delay = (show != 0) ? 300.0f : 0.0f;
+
+    paf::PhWidget *w = (paf::PhWidget *) page->FindChild((const char *) func_0000FB1C(ctx->id30, 2), 0);
+    if (w != NULL) {
+        w->SetAnim(0x1000003, 200.0f, delay, 0, color);
+    }
+
+    const char *name3 = (const char *) func_0000FB1C(ctx->id30, 3);
+    if (name3 != NULL) {
+        w = (paf::PhWidget *) page->FindChild(name3, 0);
+        if (w != NULL) {
+            if (show != 0) {
+                float vis = ((paf::PhText *) w)->GetVisibleLines();
+                float cnt = (float) (u32) ((paf::PhText *) w)->GetLineCount();
+                if (vis < cnt) {
+                    PhTextV49E4 *w4 = (PhTextV49E4 *) page->FindChild((const char *) func_0000FB1C(ctx->id30, 4), 0);
+                    if (w4 != NULL) {
+                        VWStr49E4 s(D_00020A5C);
+                        w4->SetTextV(s, 0);
+                    }
+                } else {
+                    PhTextV49E4 *w4 = (PhTextV49E4 *) page->FindChild((const char *) func_0000FB1C(ctx->id30, 4), 0);
+                    if (w4 != NULL) {
+                        VWStr49E4 s((const u16 *) 0);
+                        w4->SetTextV(s, 0);
+                    }
+                }
+            }
+            w->SetAnim(0x1000003, 200.0f, delay, 0, color);
+        }
+    }
+
+    const char *name4 = (const char *) func_0000FB1C(ctx->id30, 4);
+    if (name4 != NULL) {
+        w = (paf::PhWidget *) page->FindChild(name4, 0);
+        if (w != NULL) {
+            w->SetAnim(0x1000003, 200.0f, delay, 0, color);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_000049E4);
+#endif
 
 void func_00004C98(paf::PhWidget *w, void *arg) {
     if (w == NULL || arg == NULL) {
