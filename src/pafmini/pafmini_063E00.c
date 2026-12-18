@@ -407,7 +407,173 @@ INCLUDE_ASM("nonmatchings/pafmini_063E00", func_0004D818);
 
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_000648F8);
 
+#if FW_VERSION == 100
+struct RcObj;
+extern "C" {
+extern RcObj *D_000E1F50;
+extern RcObj *D_000E1F54;
+extern s32 D_000E1F58[];
+extern u8 D_0010EDF0[];
+extern u8 D_0010EE10[];
+void _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(void *, void *, s32, s32, s32, s32, bool, s32);
+void _ZN3paf11SurfaceCLUTC1E9ImageModePvi(void *, s32, void *, s32);
+void *_ZN3paf7Surface4LockEv(void *);
+s32 _ZN3paf7Surface6UnlockEv(void *);
+s32 _ZN3paf7Surface4CopyEiRKNS_12SurfaceRCPtrIS0_EEi(void *, s32, const void *, s32);
+s32 _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE(void *, const void *);
+s32 func_000681A8(void *, void *, s32, s32, const void *, u32, void *, void *);
+}
+
+struct Surf_64A90 {
+    void **vtbl;
+    s32 ref;
+    u8 pad08[0x10];
+    s32 w18;
+    s32 h1C;
+    u8 pad20[0x20];
+    u32 size40;
+    u8 pad44[0x78 - 0x44];
+    inline Surf_64A90(void *pool, s32 w, s32 h, s32 mode, s32 order, bool b, s32 a) {
+        _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(this, pool, w, h, mode, order, b, a);
+    }
+    inline s32 AttachCLUT(const void *c) { return _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE(this, c); }
+};
+
+struct Clut_64A90 {
+    u8 raw[0x28];
+    inline Clut_64A90(s32 mode, void *buf, s32 n) {
+        _ZN3paf11SurfaceCLUTC1E9ImageModePvi(this, mode, buf, n);
+    }
+};
+
+struct SurfPtr_64A90 {
+    Surf_64A90 *p;
+    inline SurfPtr_64A90() { func_0000A7CC((s32 *)&p, 0); }
+    inline ~SurfPtr_64A90() {
+        if (p != 0 && --p->ref <= 0) {
+            ((void (*)(Surf_64A90 *))p->vtbl[1])(p);
+        }
+    }
+    inline void set(Surf_64A90 *x) { ((s32 (*)(void *, void *))func_0000AC60)(this, x); }
+};
+
+struct Style_64A90 {
+    u8 pad0[0x14];
+    float f14;
+    u8 pad18[0x10];
+    u8 f28[0x14];
+    u8 f3C;
+    u8 f3D;
+    u8 pad3E[2];
+    s32 f40;
+    u8 pad44[0x8C];
+    u32 flagsD0;
+};
+
+struct TextObj_64A90 {
+    u8 pad0[0x34];
+    u16 *text34;
+    u32 textLen38;
+    u8 pad3C[4];
+    Style_64A90 style40;
+    u8 pad114[0x78];
+    s32 sema18C;
+};
+
+struct Line_64A90 {
+    TextObj_64A90 *txt;
+    u8 pad04[0x18];
+    u32 first1C;
+    s32 f20;
+    u8 pad24[4];
+    struct { s32 *p; inline s32 &operator[](u32 i) { return p[i]; } } offs28;
+    u8 pad2C[0x14];
+    s32 f40;
+};
+
+struct Out_64A90 {
+    Surf_64A90 *surf;
+    float f04;
+    float f08;
+    float f0C;
+};
+
+struct Ch2_64A90 { u16 v[2]; };
+extern "C" const Ch2_64A90 D_00104B18;
+extern "C" s32 func_00064A90(void **a0, Line_64A90 *line, Out_64A90 *out, s32 xOff, s32 yOff, u32 w, s32 h, u32 startIdx, u32 endIdx) {
+    TextObj_64A90 *txt = line->txt;
+    {
+        SurfPtr_64A90 tmp;
+        ((s32 (*)(void *, void *))func_0000AC60)(out, 0);
+        if ((*(void **)D_0010FA6C) != 0) {
+        tmp.set(new Surf_64A90((*(void **)D_0010FA6C), w + 2, h + 2, 4, 1, false, 1));
+        if (tmp.p != 0) {
+        if (D_000E1F50 == 0) {
+            ((s32 (*)(void *, void *))func_0000ACD8)(&D_000E1F50, new Clut_64A90(2, D_0010EDF0, 16));
+        }
+        if (D_000E1F54 == 0) {
+            ((s32 (*)(void *, void *))func_0000ACD8)(&D_000E1F54, new Clut_64A90(2, D_0010EE10, 16));
+        }
+        void *buf = _ZN3paf7Surface4LockEv(tmp.p);
+        if (buf != 0) {
+            sce_paf_private_memset(buf, 0, tmp.p->size40);
+            _ZN3paf7Surface6UnlockEv(tmp.p);
+        }
+        s32 curX = xOff + line->offs28[startIdx - line->first1C] + 0x40;
+        s32 curY = yOff + 0x40;
+        Style_64A90 *st = &txt->style40;
+        if (startIdx < endIdx) {
+            sceKernelWaitSema(txt->sema18C, 1, 0);
+            u16 *copy = 0;
+            u32 len = endIdx - startIdx;
+            if (endIdx <= txt->textLen38) {
+                u32 bytes = len * 2;
+                copy = (u16 *)sce_paf_private_malloc(bytes);
+                if (copy != 0) {
+                    sce_paf_private_memcpy(copy, txt->text34 + startIdx, bytes);
+                }
+            }
+            sceKernelSignalSema(txt->sema18C, 1);
+            if (copy != 0) {
+                curX = func_000681A8(*a0, &tmp, curX, curY, copy, len, st, st->f28);
+                if (st->flagsD0 != 0) {
+                    Ch2_64A90 ch;
+                    ch.v[0] = ((u16 (*)(u16))func_00064054)(copy[len - 1]);
+                    if (ch.v[0] != copy[len - 1]) {
+                        ch.v[1] = 0;
+                        curX = func_000681A8(*a0, &tmp, curX, curY, ch.v, 2, st, 0);
+                    }
+                }
+                sce_paf_private_free(copy);
+            }
+        }
+        if ((st->flagsD0 & 2) && endIdx == txt->textLen38) {
+            Ch2_64A90 ch = D_00104B18;
+            curX = func_000681A8(*a0, &tmp, curX, curY, ch.v, 2, st, 0);
+        }
+        if (st->f3C != 0) goto skip_ellip;
+        if (st->f3D != 0 && line->f40 != line->f20 && st->f40 == 1) {
+            func_000681A8(*a0, &tmp, curX, curY, (const void *)D_000E1F58[0], (u32)D_000E1F58[1], st, 0);
+        }
+        skip_ellip:
+        ((s32 (*)(void *, void *))func_0000AC60)(out, new Surf_64A90((*(void **)D_0010FA6C), tmp.p->w18, tmp.p->h1C, 4, 2, false, 1));
+        if (out->surf != 0) {
+        _ZN3paf7Surface4CopyEiRKNS_12SurfaceRCPtrIS0_EEi(out->surf, 0, &tmp, 0);
+        out->surf->AttachCLUT((*a0 == 0) ? &D_000E1F50 : &D_000E1F54);
+        out->f04 = (float)w * st->f14;
+        float invW = 1.0f / (float)out->surf->w18;
+        out->f08 = invW;
+        out->f0C = 1.0f - (invW + invW);
+        return 1;
+        }
+        }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00064A90);
+#endif
 
 #if FW_VERSION == 100
 struct Entry79054 {
