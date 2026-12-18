@@ -2188,9 +2188,117 @@ void func_00001438(void *arg0, u32 err) {
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00001438);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00001A98(s32 err) {
+    if ((err & 0x80100000) == 0x80100000) {
+        return err;
+    }
+    switch (err) {
+        case (s32)0x80000202:
+        case (s32)0x80010002:
+        case (s32)0x80082009:
+        case (s32)0x8008400B:
+            return 0x80102005;
+        case (s32)0x8000021C:
+            return 0x80101002;
+        case (s32)0x80020321:
+        case (s32)0x80020328:
+            return 0x80101001;
+        case 0:
+        case (s32)0x80081001:
+            return err;
+        case (s32)0x80081002:
+            return 0x80101002;
+        case (s32)0x80081003:
+            return 0x80101003;
+        case (s32)0x80081005:
+            return 0x80101005;
+        case (s32)0x80082001:
+        case (s32)0x80082002:
+        case (s32)0x8008200B:
+        case (s32)0x80082101:
+            return 0x80102000;
+        case (s32)0x80083001:
+        case (s32)0x80083002:
+        case (s32)0x80083003:
+        case (s32)0x80083004:
+        case (s32)0x8008300B:
+            return 0x80102006;
+        case (s32)0x80083014:
+        case (s32)0x80083015:
+        case (s32)0x8008400D:
+            return 0x80103008;
+        case (s32)0x800002FF:
+            return 0x8010300A;
+        case (s32)0x80000209:
+        case (s32)0x8000020D:
+        case (s32)0x80000211:
+        case (s32)0x80000216:
+        case (s32)0x80000218:
+        default:
+            return 0x8010300A;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00001A98);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00001CA4(u32 err, s32 mode) {
+    u32 ret = 0;
+    if (err == 0) {
+        return 0;
+    }
+    if (err == 0x8010300B) {
+        return 2;
+    }
+    if (mode == 1 || mode == 3 || mode == 5) {
+        switch (err) {
+            case 0x80101001: ret = 0x80110381; break;
+            case 0x80101003: ret = 0x80110382; break;
+            case 0x80101002: ret = 0x80110383; break;
+            case 0x80101005: ret = 0x80110384; break;
+            case 0x80101008:
+            case 0x80101009: ret = 0x80110385; break;
+            case 0x80103008: ret = 0x80110388; break;
+            case 0x80101081:
+            case 0x80101083:
+            case 0x8010108A: ret = 0x80110389; break;
+            case 0x80101088: ret = 0x8011038A; break;
+            case 0x80103009: ret = 1; break;
+            default: return 0x8011038B;
+        }
+    } else if (mode == 0 || mode == 2 || mode == 4) {
+        switch (err) {
+            case 0x80101001: ret = 0x80110301; break;
+            case 0x80101003: ret = 0x80110302; break;
+            case 0x80082101: ret = 0x80110305; break;
+            case 0x80102006: ret = 0x80110306; break;
+            case 0x80102005:
+            case 0x80102101: ret = 0x80110307; break;
+            case 0x80103008: ret = 0x80110308; break;
+            case 0x80103009: ret = 1; break;
+            default: return 0x8011030B;
+        }
+    } else if (mode == 6 || mode == 7) {
+        switch (err) {
+            case 0x80101001: ret = 0x80110341; break;
+            case 0x80101003: ret = 0x80110342; break;
+            case 0x80082101: ret = 0x80110345; break;
+            case 0x80101008:
+            case 0x80101009: ret = 0x80110345; break;
+            case 0x80102005:
+            case 0x80102101: ret = 0x80110347; break;
+            case 0x80103008: ret = 0x80110348; break;
+            case 0x80103009: ret = 1; break;
+            default: return 0x8011034B;
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00001CA4);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00001FF4(void *self) {

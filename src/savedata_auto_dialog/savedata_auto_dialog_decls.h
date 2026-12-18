@@ -1799,7 +1799,7 @@ s32 func_00001888(void);
 void func_00001B9C(void);
 void func_00001EA4(void *arg0);
 void func_00001EC8(void *arg0, u32 err);
-void *func_00001F34(s32 err);
+s32 func_00001F34(s32 err);
 s32 func_00002140(u32 err, s32 a);
 void func_00002490(void);
 void func_000024C4(void);
