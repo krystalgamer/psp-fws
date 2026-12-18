@@ -1007,7 +1007,79 @@ extern "C" s32 func_0008EE84(char *obj) {
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008EE84);
 #endif
 
+#if FW_VERSION == 100
+struct Pool_8EF28 {
+    u8 pad0[0x24];
+    u8 f24;
+};
+struct Surf_8EF28 {
+    u8 pad0[0x28];
+    s32 state28;
+    u8 pad2C[0x14];
+    s32 f40;
+    s32 f44;
+    s32 f48;
+    u8 pad4C[0xC];
+    void *f58;
+    s32 f5C;
+    void *f60;
+};
+extern "C" u8 *func_000AA6B8(u32);
+extern "C" void func_000A9C14(void *);
+extern "C" void func_000AB080(void *, void *, void *, s32);
+extern "C" void func_000A9CA4(int, LinkNode_FC30 *);
+
+extern "C" s32 func_0008EF28(Pool_8EF28 *self) {
+    PafSemaLock lk(&D_0010FC40);
+    if (!self->f24) {
+        return 0x65;
+    }
+    if (D_0010FC2C != self) {
+        return 0;
+    }
+    LinkNode_FC30 *n = D_0010FC30.b;
+    Surf_8EF28 *s;
+    for (; n != &D_0010FC30; n = n->b) {
+        if (n == &D_0010FC38) {
+            n = n->b;
+            D_0010FC38.a->b = D_0010FC38.b;
+            D_0010FC38.b->a = D_0010FC38.a;
+            break;
+        }
+        s = n ? (Surf_8EF28 *)((u8 *)n - 0x10) : 0;
+        if (s->state28 != 0) {
+            s->state28 = 1;
+        }
+        if (s->state28 == 1 && s->f60 == 0 && s->f58 != 0 && *(u8 *)&D_000E20C8 != 0) {
+            func_0008F824((struct Unk_func_0008F824_0 *)s);
+            if (s->f60 == 0 && *(u8 *)&D_000E20C8 != 0) {
+                func_000A9CA4(1, n->b);
+                func_0008F824((struct Unk_func_0008F824_0 *)s);
+            }
+            {
+                PafSemaLock lk2((s32 *)func_000AA6B8((u32)s->f60));
+                if (s->f60 != 0) {
+                    func_000AB080(self, s->f60, s->f58, s->f40 * s->f48);
+                } else {
+                    *(u8 *)&D_000E20C8 = 0;
+                }
+            }
+        }
+    }
+    for (; n != &D_0010FC30; n = n->b) {
+        s = n ? (Surf_8EF28 *)((u8 *)n - 0x10) : 0;
+        if (s->state28 == 1) {
+            s->state28 = 2;
+            func_000A9C14(s);
+        } else if (s->state28 == 2) {
+            return 0;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008EF28);
+#endif
 
 int paf::Surface::Lock() {
     PafSemaLock lock(&D_0010FC44);

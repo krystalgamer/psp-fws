@@ -849,7 +849,75 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhXmList_tail", func_0006F874);
 INCLUDE_ASM("nonmatchings/pafmini_100_PhXmList_tail", func_0006F9F0);
 #endif
 
+#if FW_VERSION == 100
+struct XmList_6FB54 {
+    u8 pad0[0x330];
+    s32 f330;
+    s32 f334;
+    s32 f338;
+    s32 f33C;
+    float f340;
+    u8 pad344[0x8];
+    float f34C;
+    float f350;
+    paf::PhWidget *f354;
+    u8 pad358[0x38];
+    PafListNode<paf::PhXmItem *> *f390;
+    u8 pad394[0x15];
+    u8 f3A9;
+    u8 pad3AA[0x2];
+    float f3AC;
+    float f3B0;
+};
+extern "C" void _ZN3paf8PhWidget13UpdateCamerasEv(void *);
+extern "C" void _ZN3paf8PhXmItem8BlinkEndEf(void *, float);
+extern "C" void _ZN3paf8PhXmItem7FocusInEff(void *, float, float);
+extern "C" void _ZN3paf8PhXmItem10BlinkStartEf(void *, float);
+
+extern "C" void func_0006FB54(void *self_p, float arg1) {
+    XmList_6FB54 *self = (XmList_6FB54 *)self_p;
+    vec4 v(0.0f, (float)self->f33C * self->f340, 0.0f, 1.0f);
+    self->f354->SetAnim(0x1000001, arg1, 0.0f, 4, v);
+    PafListIter<paf::PhXmItem *> it(self->f390->next);
+    for (s32 i = 0; i < self->f334; i++, it++) {
+        v.y = (float)(self->f338 - i) * self->f340 - (float)self->f33C * self->f340;
+        if (i < self->f338) {
+            v.y += self->f34C + self->f3AC;
+        } else if (i > self->f338) {
+            v.y -= self->f350 + self->f3AC;
+            if (i == self->f338 + 1) {
+                v.y -= self->f3B0;
+            }
+        }
+        (*it)->SetAnim(0x1000001, arg1, 0.0f, 4, v);
+        if ((self->f33C - self->f338) + i < self->f330 && (self->f33C - self->f338) + i >= 0) {
+            u8 *item = (u8 *) *it;
+            item[0x1FE] = 1;
+            item[0x1FF] = 1;
+            _ZN3paf8PhWidget13UpdateCamerasEv(item);
+            if (i == self->f338) {
+                _ZN3paf8PhXmItem7FocusInEff(*it, arg1, 0.0f);
+                if (self->f3A9) {
+                    _ZN3paf8PhXmItem10BlinkStartEf(*it, arg1);
+                }
+            } else {
+                func_0006AF3C((void ***) *it, arg1, 0.0f);
+                if (self->f3A9) {
+                    _ZN3paf8PhXmItem8BlinkEndEf(*it, 10.0f);
+                }
+            }
+        } else {
+            scePaf_F577BC82((int) *it);
+            u8 *item = (u8 *) *it;
+            item[0x1FE] = 0;
+            item[0x1FF] = 0;
+            _ZN3paf8PhWidget13UpdateCamerasEv(item);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhXmList_tail", func_0006FB54);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_100_PhXmList_tail", _ZN3paf8PhXmList6RedrawEi);
