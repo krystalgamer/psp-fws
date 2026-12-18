@@ -893,7 +893,120 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00001D18);
 INCLUDE_ASM("nonmatchings/video_plugin", func_00001D60);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 260)
+#if FW_VERSION == 100
+struct Obj45A48_156C {
+    u8 pad0[0x20];
+    s32 f20;
+    u8 pad24[0xC];
+    s32 f30;
+    u8 f34;
+    u8 f35;
+};
+struct Evt156C {
+    s32 f0;
+    u32 f4;
+    u32 f8;
+};
+
+extern "C" s32 func_00010E4C(s32, Evt156C *);
+extern "C" void func_000116B4(void);
+extern "C" void func_00011524(void);
+extern "C" void func_0000DBAC(s32, s32);
+extern "C" void func_0000DDF8(s32, s32);
+extern "C" void func_000022CC(u8);
+extern "C" void func_00011CA8(void);
+extern "C" s32 func_0000FD34(void);
+extern "C" void func_0000E170(s32);
+extern "C" void func_0000E02C(s32);
+
+extern "C" void func_0000156C(void *arg0, Evt156C *evt) {
+    if ((evt->f8 >> 8) & 0x80) {
+        return;
+    }
+    Obj45A48_156C *g = (Obj45A48_156C *) D_00045A48;
+    if (g == 0 || g->f20 == 0 || g->f34 != 0) {
+        return;
+    }
+    if (g->f35 != 0) {
+        return;
+    }
+    if (g->f30 != 0 && func_00010E4C(g->f30, evt) != 0) {
+        return;
+    }
+    s32 player = ((Obj45A48_156C *) D_00045A48)->f20;
+    switch (evt->f8 & 0xFF) {
+    case 7:
+        func_000116B4();
+        func_00011524();
+        if (func_0000D48C(player) == 0) {
+            if (func_0000E84C(player) == 0) {
+                func_0000D6FC(player);
+            } else {
+                func_0000D56C((void *) player);
+            }
+            func_0000D4C8(player);
+        }
+        break;
+    case 3:
+        func_000116B4();
+        func_00011524();
+        func_0000DBAC(player, 0);
+        ((Obj45A48_156C *) D_00045A48)->f35 = 1;
+        break;
+    case 4:
+        func_000116B4();
+        func_00011524();
+        if (func_0000D48C(player) == 0) {
+            if (func_0000E84C(player) == 2) {
+                func_0000E770((void *) player);
+            } else {
+                func_0000DDF8(player, 0);
+            }
+            ((Obj45A48_156C *) D_00045A48)->f34 = 1;
+            func_0000D4C8(player);
+        }
+        break;
+    case 5:
+    case 6:
+        func_000116B4();
+        func_000022CC(1);
+        break;
+    case 26:
+        func_000116B4();
+        func_00011524();
+        if (func_0000D48C(player) == 0) {
+            if (func_0000E84C(player) != 0) {
+                func_0000D56C((void *) player);
+            }
+            func_0000D4C8(player);
+        }
+        break;
+    default:
+        evt->f4 = (evt->f4 & 0xFFF0FFFF) | 0x40000;
+        break;
+    case 28:
+        func_000116B4();
+        func_00011524();
+        func_00011CA8();
+        break;
+    case 29:
+        func_000116B4();
+        func_00011524();
+        func_0000FD34();
+        break;
+    case 30:
+        func_000116B4();
+        func_00011524();
+        func_0000E170(player);
+        break;
+    case 31:
+        func_000116B4();
+        func_00011524();
+        func_0000E02C(player);
+        break;
+    }
+}
+#elif FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000156C);
 #endif
 
