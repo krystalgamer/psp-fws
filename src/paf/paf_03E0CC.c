@@ -88,7 +88,7 @@ extern "C" s32 func_0004E97C(u16);
 extern "C" s32 func_0004E958(u16);
 extern "C" s32 func_0004E920(u16);
 extern "C" s32 func_0004E948(s32);
-extern "C" void func_000496E4(void *, s32, s32);
+extern "C" s32 func_000496E4(void *, s32, s32);
 
 extern "C" s32 func_0004E7E4(s32 idx, const u8 *buf, u32 size, void *a3, void *a4, GimInfo_4E7E4 *info) {
     const GimImgHdr_4E7E4 *img = 0;
@@ -559,13 +559,157 @@ s32 func_00051360(s32 arg0, u32 arg1) {
 
 INCLUDE_RODATA("nonmatchings/paf_03E0CC", D_00171880);
 
+#if FW_VERSION == 100
+struct PngReader_4040C {
+    u8 pad0[0x24];
+    s32 w;
+    s32 h;
+    s32 bitDepth;
+    s32 colorType;
+    u8 pad34[8];
+    s32 palEntries;
+};
+
+struct ImgAttr_4040C {
+    paf::ImageExtent ext;
+    paf::ImageExtent orig;
+    paf::ImageRect clip;
+    paf::ImageRect sub;
+    s32 f30;
+    long f34;
+    long mode;
+    s32 order;
+    s32 f40;
+    s32 f44;
+    u16 f48;
+    u16 f4A;
+    s32 palCount;
+    long palMode;
+};
+
+struct PngReader_52AF0;
+extern "C" s32 func_00052AF0(PngReader_52AF0 *);
+
+extern "C" s32 func_0004040C(PngReader_4040C *png, s32 *outPitch, u32 *outFlags, void *a3, void *a4, ImgAttr_4040C *attr) {
+    if (func_00052AF0((PngReader_52AF0 *)png) == 0) {
+        return 0;
+    }
+    s32 w = png->w;
+    s32 h = png->h;
+    s32 pal = 0;
+    paf::ImageExtent ext;
+    ext.w = w;
+    ext.h = h;
+    paf::ImageRect rect;
+    rect.x = 0;
+    rect.y = 0;
+    rect.w = w;
+    rect.h = h;
+    attr->ext = ext;
+    attr->clip = rect;
+    s32 bitDepth = png->bitDepth;
+    attr->f34 = 1;
+    s32 colorType = png->colorType;
+    *outFlags = 0;
+    if (bitDepth == 16) {
+        *outFlags = 8;
+    }
+    switch (colorType) {
+    case 0:
+        if (bitDepth < 8) {
+            *outFlags |= 0x20;
+        }
+        *outFlags |= 4;
+        /* fall through */
+    case 4:
+        *outFlags |= 0x10;
+        *outPitch = w * 4;
+        attr->mode = 3;
+        break;
+    case 2:
+        *outFlags |= 4;
+        /* fall through */
+    case 6:
+        *outPitch = w * 4;
+        attr->mode = 3;
+        break;
+    case 3:
+        pal = png->palEntries;
+        if (pal <= 0) {
+            return 0;
+        }
+        switch (bitDepth) {
+        case 1:
+            if (pal > 2) {
+                return 0;
+            }
+            {
+                u32 fl = *outFlags;
+                attr->mode = 5;
+                *outFlags = fl | 2;
+            }
+            attr->palCount = 0x100;
+            *outPitch = w;
+            break;
+        case 2:
+            if (pal > 4) {
+                return 0;
+            }
+            attr->palCount = 0x10;
+            *outPitch = (w + 3) / 4;
+            attr->mode = 4;
+            break;
+        case 4:
+            if (pal > 16) {
+                return 0;
+            }
+            attr->palCount = 0x10;
+            attr->mode = 4;
+            *outPitch = (w + 1) / 2;
+            break;
+        case 8:
+            if (pal > 0x100) {
+                return 0;
+            }
+            attr->palCount = 0x100;
+            *outPitch = w;
+            attr->mode = 5;
+            break;
+        default:
+            return 0;
+        }
+        break;
+    default:
+        return 0;
+    }
+    attr->f40 = 2;
+    attr->order = 1;
+    attr->f44 = 1;
+    attr->f48 = 1;
+    attr->f4A = 1;
+    func_000496E4(a3, 1, 1);
+    if (pal > 0) {
+        func_000496E4(a4, 1, 1);
+        attr->palMode = 3;
+    } else {
+        attr->palMode = -1;
+        attr->palCount = 0;
+    }
+    return 1;
+}
+/* vtable header (offset, typeinfo) following D_00127194 */
+extern const u32 k_vthdr_4040C[2] = { 0, 0 };
+#else
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0004040C);
+#endif
 
 struct S08_00052548 { unsigned char b; char p[0x13]; int a; int c; int d; char more[0x14]; };
 struct S08_00052628 { unsigned char b; char p[0x13]; int a; int c; int d; char more[0x14]; };
 extern "C" void func_00052548(S08_00052548 *o, int x, int y);
 extern "C" void func_00052628(S08_00052628 *o, int x, int y);
+#if FW_VERSION != 100
 extern "C" s32 func_0004040C(void *, void *, void *, s32, s32, s32);
+#endif
 
 extern "C" s32 func_000406B4(char *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     S08_00052548 g;
@@ -574,7 +718,11 @@ extern "C" s32 func_000406B4(char *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5)
         func_000527D4((struct Unk_func_000527D4_0 *)&g);
         return 0;
     }
+#if FW_VERSION == 100
+    if (func_0004040C((PngReader_4040C *)&g, (s32 *)(self + 8), (u32 *)(self + 4), (void *)a3, (void *)a4, (ImgAttr_4040C *)a5) == 0) {
+#else
     if (func_0004040C(&g, self + 8, self + 4, a3, a4, a5) == 0) {
+#endif
         func_000527D4((struct Unk_func_000527D4_0 *)&g);
         return 0;
     }
@@ -589,7 +737,11 @@ extern "C" s32 func_00040750(char *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5,
         func_000527D4((struct Unk_func_000527D4_0 *)&g);
         return 0;
     }
+#if FW_VERSION == 100
+    if (func_0004040C((PngReader_4040C *)&g, (s32 *)(self + 8), (u32 *)(self + 4), (void *)a4, (void *)a5, (ImgAttr_4040C *)a6) == 0) {
+#else
     if (func_0004040C(&g, self + 8, self + 4, a4, a5, a6) == 0) {
+#endif
         func_000527D4((struct Unk_func_000527D4_0 *)&g);
         return 0;
     }

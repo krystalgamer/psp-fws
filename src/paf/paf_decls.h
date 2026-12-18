@@ -1217,6 +1217,7 @@ public:
     DateTime() {}
     DateTime(DateTime const &o) : year(o.year), month(o.month), day(o.day), hour(o.hour), minute(o.minute), second(o.second), microsecond(o.microsecond) {}
     static DateTime Now();
+    u32 Format(wchar_t *buf, u32 size, const wchar_t *fmt);
     u16 year;
     u16 month;
     u16 day;
