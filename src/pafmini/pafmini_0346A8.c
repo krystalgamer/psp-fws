@@ -1588,7 +1588,131 @@ extern "C" int func_0003DEDC_s92(int *p, int a, int *b) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003DEDC);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+void sceKernelDcacheWritebackAll(void);
+vec4 _ZdvRK4vec4f(const vec4 &, float);
+}
+
+struct Tex_3DF18 {
+    u8 pad00[0x18];
+    s32 w18;
+    s32 h1C;
+};
+
+struct Vert_3DF18 {
+    u32 f00;
+    u32 f04;
+    float x;
+    float y;
+    float z;
+    u32 f14;
+    u32 f18;
+    u32 f1C;
+};
+
+struct Prim_3DF18 {
+    u32 f00;
+    u32 flags04;
+    u8 pad08[0x18];
+    vec4 pos20;
+    vec4 size30;
+    u8 pad40[0x20];
+    union { u32 w60; struct { u16 align60; s16 h62; }; };
+    Tex_3DF18 *tex64;
+    u32 flags68;
+    u32 f6C;
+    u8 mat70[0x40];
+    s32 rotB0;
+    u8 padB4[0x0C];
+    Vert_3DF18 v[24];
+};
+
+struct Ctx_3DF18 {
+    u8 pad00[0x204];
+    u32 flags204;
+};
+
+extern "C" s32 func_0003DF18(Prim_3DF18 *self, Ctx_3DF18 *ctx) {
+    if ((self->flags04 & 0x0205C000) == 0 && (ctx->flags204 & 7) == 0) {
+        sceGumLoadMatrix(&self->mat70);
+        return 0;
+    }
+    vec4 sz = self->size30;
+    if (self->tex64 != 0) {
+        s32 f = self->h62;
+        if (f & 0x10) {
+            sz.x = (float)self->tex64->w18;
+        }
+        if (f & 0x20) {
+            sz.y = (float)self->tex64->h1C;
+        }
+    }
+    if (self->rotB0 != 0 && self->rotB0 != 2) {
+        float t = sz.x;
+        sz.x = sz.y;
+        sz.y = t;
+    }
+    vec4 half = _ZdvRK4vec4f(sz, 2.0f);
+    vec4 border;
+    border.x = 0.0f;
+    border.y = 0.0f;
+    border.z = 0.0f;
+    border.w = 1.0f;
+    if (self->tex64 != 0) {
+        if (self->flags68 & 1) {
+            border.x = (float)(self->tex64->w18 / 3);
+            if (half.x < border.x) {
+                border.x = half.x;
+            }
+        }
+        if (self->flags68 & 2) {
+            border.y = (float)(self->tex64->h1C / 3);
+            if (half.y < border.y) {
+                border.y = half.y;
+            }
+        }
+    }
+    self->v[0].x = self->v[1].x = self->v[8].x = self->v[9].x = self->v[16].x = self->v[17].x = -half.x;
+    self->v[2].x = self->v[3].x = self->v[10].x = self->v[11].x = self->v[18].x = self->v[19].x = border.x - half.x;
+    self->v[4].x = self->v[5].x = self->v[12].x = self->v[13].x = self->v[20].x = self->v[21].x = half.x - border.x;
+    self->v[6].x = self->v[7].x = self->v[14].x = self->v[15].x = self->v[22].x = self->v[23].x = half.x;
+
+    self->v[0].y = self->v[2].y = self->v[4].y = self->v[6].y = half.y;
+    self->v[1].y = self->v[3].y = self->v[5].y = self->v[7].y =
+    self->v[8].y = self->v[10].y = self->v[12].y = self->v[14].y = half.y - border.y;
+    self->v[9].y = self->v[11].y = self->v[13].y = self->v[15].y =
+    self->v[16].y = self->v[18].y = self->v[20].y = self->v[22].y = border.y - half.y;
+    self->v[17].y = self->v[19].y = self->v[21].y = self->v[23].y = -half.y;
+
+    sceKernelDcacheWritebackAll();
+
+    vec4 pos = self->pos20;
+    u32 w60 = self->w60;
+    u16 align = (u16)w60;
+    if (w60 & 1) {
+        pos.x += half.x;
+    } else if (w60 & 2) {
+        pos.x -= half.x;
+    }
+    if (align & 0x20) {
+        pos.y += half.y;
+    } else if (align & 0x10) {
+        pos.y -= half.y;
+    }
+    if (align & 0x200) {
+        pos.z += half.z;
+    } else if (align & 0x100) {
+        pos.z -= half.z;
+    }
+    sceGumTranslate(&pos);
+    sceGumStoreMatrix(&self->mat70);
+    self->flags04 &= ~0x0205C000;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003DF18);
+#endif
 
 #if FW_VERSION == 100
 extern "C" {
