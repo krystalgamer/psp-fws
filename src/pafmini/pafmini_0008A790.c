@@ -1460,7 +1460,39 @@ s32 func_000AB130(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x40) * (3 - M2C_FIELD(arg0, s32 *, 0x20));
 }
 
+#if FW_VERSION == 100
+extern "C" void func_000AB2F4(void *, s32);
+extern "C" M2C_UNK D_000E20E8;
+
+struct ScePafMutex_AB14C {
+    s32 id;
+    ScePafMutex_AB14C() { id = sceKernelCreateSema("ScePafMutex", 0x100, 1, 1, NULL); }
+    ~ScePafMutex_AB14C() { sceKernelDeleteSema(id); }
+};
+struct ScePafMutexArr_AB14C {
+    ScePafMutex_AB14C m[16];
+};
+
+extern "C" s32 func_000AB14C(s32 init, s32 prio) {
+    if (prio == 0xFFFF && init == 1) {
+        func_000AB2F4(&D_000E20E8, 0x40);
+    }
+    if (prio == 0xFFFF && init == 1) {
+        ScePafMutex_AB14C *p = (ScePafMutex_AB14C *)D_0010FC74;
+        for (s32 i = 15; i != -1; i--, p++) {
+            p->id = sceKernelCreateSema("ScePafMutex", 0x100, 1, 1, NULL);
+        }
+    }
+    if (prio == 0xFFFF && init == 0) {
+        ((ScePafMutexArr_AB14C *)D_0010FC74)->~ScePafMutexArr_AB14C();
+    }
+    if (prio == 0xFFFF && init == 0) {
+        func_000AB364(&D_000E20E8);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB14C);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_0008A790", D_0010824C);
 
