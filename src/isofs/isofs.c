@@ -1154,7 +1154,65 @@ INCLUDE_ASM("nonmatchings/isofs", func_0000140C);
 INCLUDE_RODATA("nonmatchings/isofs", D_000060F8);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern const char D_000060F8[];
+
+IsoDirectory *sceIsofsLookupFile(char *path, void *buf, s32 numSectors, s32 *outRet) {
+    char filename[32];
+    s8 skip[2];
+    s32 off = 0;
+    char *slash;
+    char *name;
+    u8 *p;
+    u8 recLen;
+
+    __builtin_memcpy(skip, D_000060F8, 2);
+
+    lookupAssert(outRet != NULL, D_000060FC, "sceIsofsLookupFile", 0xBE);
+    lookupAssert(path != NULL, D_000060FC, "sceIsofsLookupFile", 0xBF);
+    lookupAssert(numSectors > 0, D_000060FC, "sceIsofsLookupFile", 0xC0);
+    lookupAssert(buf != NULL, D_000060FC, "sceIsofsLookupFile", 0xC1);
+
+    if (path == NULL || buf == NULL || numSectors <= 0 || outRet == NULL) {
+        *outRet = 0x80010016;
+    }
+    *outRet = 0x80010002;
+    memset(filename, 0, sizeof(filename));
+    slash = strrchr(path, '/');
+    if (slash == NULL || strlen(slash) >= 0x20) {
+        *outRet = 0x80010016;
+    }
+    name = slash + 1;
+    memcpy(filename, name, strlen(name));
+    filename[strlen(name)] = '\0';
+
+    while (off <= 0x1000) {
+        p = (u8 *)buf + off;
+        recLen = p[0];
+        if (recLen == 0) {
+            if (numSectors < 2) {
+                return NULL;
+            }
+            for (;;) {
+                if (((s8 *)buf)[off] != 0) {
+                    break;
+                }
+                off++;
+            }
+            p = (u8 *)buf + off;
+            recLen = p[0];
+        }
+        if (memcmp(p + 0x21, &skip[0], 1) != 0 && memcmp(p + 0x21, &skip[1], 1) != 0) {
+            if (strcmp(filename, (const char *)(p + 0x21)) == 0) {
+                *outRet = 0;
+                return (IsoDirectory *)p;
+            }
+        }
+        off += recLen;
+    }
+    return NULL;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", sceIsofsLookupFile);
 #endif
 
