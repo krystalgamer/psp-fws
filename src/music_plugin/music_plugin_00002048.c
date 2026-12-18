@@ -1293,7 +1293,122 @@ extern "C" s32 func_00008B9C(void) {
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00008B9C);
 #endif
 
+#if FW_VERSION == 100
+#define WCAST_8D10(T, expr) \
+    ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit((const char *)T::WidgetType()) ? (T *)(expr) : (T *)0)
+
+namespace vsh {
+int ShowButtonNavigation_Enter(bool);
+}
+
+struct Info8D10 {
+    virtual void v0();
+    virtual void v4();
+    u8 pad4[0xC];
+    u64 size;
+};
+
+struct Str8D10 {
+    char *p;
+    s32 len;
+    Str8D10(const void *s, const Alloc_7C28 & = Alloc_7C28()) : p(&PRX_ZERO), len(0) {
+        ((Str8D10 &(*)(Str8D10 *, const void *))func_000012F0)(this, s);
+    }
+    ~Str8D10() { _ZN12Str_000012C0D1Ev(this); }
+    void Assign(const void *s) { func_000012F0((s32)this, (s32)s); }
+};
+
+extern "C" {
+extern s32 D_00061E38;
+extern char D_0005BF50[];
+extern char D_0005BFF4[];
+extern char D_0005C008[];
+extern char D_0005C028[];
+extern char D_0005C040[];
+extern char D_0005C060[];
+extern char D_0005C084[];
+extern char D_0005C0A0[];
+void sceKernelPowerUnlock(s32);
+void sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
+s32 _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff(void *, s32, const vec4 &, float, float);
+void func_000088B8();
+void func_000082F8();
+}
+
+static inline void SetAlpha8D10(paf::PhWidget *w, float a, float dur, float delay) {
+    w->SetAnim(0x1000003, dur, delay, 0, vec4(a, 0.0f, 0.0f, 1.0f));
+}
+
+extern "C" void func_00008D10(s32 canceled, paf::PhWidget *parent, s32, s32 res) {
+    func_0001BCCC((void *)D_00061E1C);
+    if (D_00061E38 != 0) {
+        ((vsh::MessageDialog *)D_00061E38)->HideDelete();
+        D_00061E38 = 0;
+    }
+    vsh::BusyIcon_Dec();
+    sceKernelPowerUnlock(0);
+    if (canceled != 0) {
+        return;
+    }
+    D_00061DF8 = 0;
+    Str8D10 msg(&D_000021EC);
+    switch (res) {
+    case 0:
+        msg.Assign(scePaf_BB3CBD19(D_00061DFC, D_0005C0A0, -1));
+        break;
+    case (s32)0x80040001:
+        msg.Assign(scePaf_BB3CBD19(D_00061DFC, D_0005C084, -1));
+        break;
+    case (s32)0x80040002:
+        msg.Assign(scePaf_BB3CBD19(D_00061DFC, D_0005C060, -1));
+        break;
+    case 0x9628:
+    case 0x9630:
+        msg.Assign(scePaf_BB3CBD19(D_00061DFC, D_0005C008, -1));
+        break;
+    case 0x9629:
+        msg.Assign(scePaf_BB3CBD19(D_00061DFC, D_0005C040, -1));
+        break;
+    case 0x96A7:
+        msg.Assign(scePaf_BB3CBD19(D_00061DFC, D_0005C028, -1));
+        break;
+    case (s32)0x80040000:
+    default:
+        msg.Assign(scePaf_BB3CBD19(D_00061DFC, D_0005BFF4, -1));
+        break;
+    }
+    if (res == 0) {
+        SetAlpha8D10((paf::PhWidget *)parent->FindChild((const char *)&D_0005BF50, 0), 0.0f, 200.0f, 0.0f);
+        _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff(WCAST_8D10(paf::PhXmList, ((paf::PhWidget *)D_00061E44)->GetChild(D_000613D0 + 1)), D_00061E18, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+        sceVshCommonGui_1A6F3382((s32)parent, (s32)&msg, 2, (s32)func_00008698, 5, 0, (s32)parent);
+    } else if (res == (s32)0x80040002) {
+        D_00061E33 = 1;
+        sceVshCommonGui_1A6F3382((s32)parent, (s32)&msg, 0, (s32)func_000082F8, 8, 1, (s32)parent);
+        vsh::ShowButtonNavigation_Enter(true);
+    } else {
+        if (res == (s32)0x80040001) {
+            paf::PhWidget *ch = ((paf::PhWidget *)parent->FindChild((const char *)&D_0005BF50, 0))->GetChild(1);
+            Info8D10 *info = (Info8D10 *)func_00015A00(D_00061E34, func_00016850(D_00061E34, D_00061E14, D_00061E18), 1, 9, 0);
+            if (info != 0) {
+                u16 buf[0x32];
+                ((void (*)(u16 *, s32, u64))_ZN3vsh20FormatFileSizeStringEPwij)(buf, 0x32, info->size);
+                {
+                    Str8D10 s(buf);
+                    ch->vfuncB0(&s, 0);
+                }
+                info->v4();
+            } else {
+                Str8D10 s((const void *)D_00061F94);
+                ch->vfuncB0(&s, 0);
+            }
+        }
+        sceVshCommonGui_1A6F3382((s32)parent, (s32)&msg, 2, (s32)func_000088B8, 8, 0, (s32)parent);
+    }
+    vsh::ShowButtonNavigation_Back(true);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00008D10);
+#endif
 
 extern "C" void func_00009180(void) {
     if (D_00061DF8 != 0) {
