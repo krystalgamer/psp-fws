@@ -4294,7 +4294,73 @@ extern "C" s32 func_0001F304(const PSJSContext &ctx, s32 a1, s32 a2, s32 argc, c
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0001F304);
 #endif
 
+#if FW_VERSION == 100
+extern const float D_000FE710;
+extern "C" s32 func_0001F3D4(const PSJSContext &ctx, s32 a1, s32 a2, s32 argc, const PSJSValue *argv, PSJSValue &ret) {
+    if (argc <= 0) {
+        ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, "parseInt()");
+        return 0;
+    }
+    s32 radix = 10;
+    if (argc >= 2) {
+        radix = argv[1].ToInt32();
+        if (radix == 0) {
+            radix = 10;
+        } else if (radix < 2 || radix > 36) {
+            ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32)) func_0002FC50)(ctx, 5);
+            return 1;
+        }
+    }
+    psjsstring s = argv[0].ToString();
+    const u16 *p = s.c_str();
+    s32 hasDigit = 0;
+    while (*p == 0x20 || *p == 0x09 || *p == 0x0D || *p == 0x0A || *p == 0x0B || *p == 0x0C) {
+        p++;
+    }
+    s32 sign = (*p == '-') ? -1 : 1;
+    if (*p == '+' || *p == '-') {
+        p++;
+    }
+    s32 val = 0;
+    if (*p == '0') {
+        p++;
+        if (*p == 'x' || *p == 'X') {
+            p++;
+            radix = 16;
+        } else {
+            radix = 8;
+            hasDigit = 1;
+        }
+    }
+    for (; *p != 0; p++) {
+        s32 d;
+        if (*p >= '0' && *p <= '9') {
+            d = *p - '0';
+        } else if (*p >= 'a' && *p <= 'z') {
+            d = *p - 'a' + 10;
+        } else if (*p >= 'A' && *p <= 'Z') {
+            d = *p - 'A' + 10;
+        } else {
+            break;
+        }
+        if (d >= radix) {
+            break;
+        }
+        val = val * radix + d;
+        hasDigit = 1;
+    }
+    if (hasDigit == 0) {
+        ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32)) func_0002FC50)(ctx, 5);
+    } else if (val == 0 && sign == -1) {
+        ret = PSJSValueImpl::NewFromPool(ctx, D_000FE710);
+    } else {
+        ret = (PSJSValueImpl *) PSJSValueImpl::NewFromPool(ctx, (int) (val * sign));
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0001F3D4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0001F67C);
 

@@ -9657,7 +9657,7 @@ extern s32 func_0008EC24(void *, float, float, float, float);
 #else
 extern void func_0008EC24(void);
 #endif
-extern void func_0003E294(void *, void *, void *);
+extern s32 func_0003E294(void *, void *, void *);
 extern void func_000D666C(s32);
 extern s32 func_000D6090(void);
 extern s16 func_000D65B0(s32);
