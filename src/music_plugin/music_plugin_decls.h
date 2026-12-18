@@ -4502,7 +4502,21 @@ extern s32 D_00062D74;
 extern s32 D_00062D78;
 extern s32 D_00062D7C;
 #if FW_VERSION == 100
-extern M2C_UNK D_00062D80;
+struct Codec2EB08 {
+    u8 pad0[0x10];
+    u32 unk10;
+    s32 unk14;
+    u8 pad18[0x10];
+    u8 unk28[4];
+    u8 unk2C[4];
+    s32 unk30;
+    u8 pad34[0x38];
+    s32 unk6C;
+    s32 unk70;
+    s32 unk74;
+    u8 pad78[8];
+};
+extern Codec2EB08 D_00062D80[2];
 #endif
 extern M2C_UNK D_00062E20;
 extern s32 D_00062E80;
@@ -5858,7 +5872,11 @@ s32 func_0002E9F0(s32 arg0);
 #if FW_VERSION == 100
 s32 func_0002ED6C(void);
 #endif
+#if FW_VERSION == 100
+s32 func_0002ED98(s32, u8, s32);
+#else
 s32 func_0002ED98(s32, s32, s32);
+#endif
 s32 func_0002F074(void);
 s32 func_0002F210(void);
 s32 func_0002F3AC(s32 arg0);
