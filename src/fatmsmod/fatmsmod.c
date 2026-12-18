@@ -2291,7 +2291,76 @@ s32 func_00001F98() { /* no prototype: 1.50 func_00003908 passes arguments */
     return 0x80020325;
 }
 
+#if FW_VERSION == 100
+s32 func_00001FA4(SceIoIob *iob, const char *fsName, const char *blockDev, s32 mode) {
+    SceUID heap;
+    void *findBuf;
+    s32 ret;
+    s8 *drvName;
+    s32 i;
+
+    ret = func_0000676C();
+    if (ret < 0) {
+        Kprintf(D_00023B8C, "df_mount");
+        return 0x80010013;
+    }
+
+    findBuf = get_heap(&heap, 0x344);
+    ret = stub_pf_find("A:*", 0x80, findBuf);
+    free_heap(heap, findBuf);
+    if (ret < 0) {
+        s32 err = stub_pf_errnum();
+        Kprintf("prfile_mod.c:%s:NOT FAT Format, er:%d(0x%x)\n", "df_mount", err, err);
+        return 0x8001007C;
+    }
+
+    if (strlen(blockDev) >= 0x40) {
+        return 0x80010016;
+    }
+    if (iob->i_unit != 0) {
+        return 0x80010013;
+    }
+
+    g_mountInfo.unit = 0;
+    drvName = func_000045F4();
+    while (*blockDev == ' ') {
+        blockDev++;
+    }
+    strcpy(g_mountInfo.devName, blockDev);
+
+    i = 1;
+    do {
+        if (*blockDev == ':' && *drvName == ':') {
+            break;
+        }
+        if (*blockDev != *drvName) {
+            Kprintf("prfile_mod.c:%s:%s: Unsupport!!\n", "df_mount", blockDev);
+            g_mountInfo.unit = -1;
+            return 0x80020325;
+        }
+        drvName++;
+        blockDev++;
+    } while (i++ < 0x40);
+    if (i > 0x40) {
+        g_mountInfo.unit = -1;
+        g_mountInfo.devName[0] = '\0';
+        return 0x80010016;
+    }
+
+    if ((func_00004600() & 1) && !(mode & 1)) {
+        Kprintf("prfile_mod.c:%s:app flag: !RDONLY\n", "df_mount");
+        g_mountInfo.unit = -1;
+        g_mountInfo.devName[0] = '\0';
+        return 0x80010001;
+    }
+
+    D_00019500++;
+    func_00003A34(0, 0x1020);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00001FA4);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

@@ -230,7 +230,59 @@ INCLUDE_ASM("nonmatchings/impose_100_1BB4", func_00003BE8);
 
 INCLUDE_ASM("nonmatchings/impose_100_1BB4", func_000040DC);
 
-INCLUDE_ASM("nonmatchings/impose_100_1BB4", func_000042F0);
+extern u8 D_00006FB8[];
+
+static inline void impFillLine(s32 x, s32 y, s32 width, u64 fill) {
+    u64 *dst = (u64 *)&G_IMPOSE->vram[G_IMPOSE->stride * y + x];
+    s32 i;
+    for (i = 0; i < width / 4; i++) {
+        *dst++ = fill;
+    }
+}
+
+s32 func_000042F0(void) {
+    switch (G_IMPOSE->unk78) {
+    case 0:
+        impFillLine(0x50, 0x87 - G_IMPOSE->unkAC, 0x140, 0xF6F3F6F3F6F3F6F3ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x88, 0x140, 0xF6F3F6F3F6F3F6F3ULL);
+        G_IMPOSE->unkAC += 4;
+        G_IMPOSE->unk78++;
+        break;
+    case 1:
+        impFillLine(0x50, 0x8B - G_IMPOSE->unkAC, 0x140, 0xEDC6EDC6EDC6EDC6ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x84, 0x140, 0xEDC6EDC6EDC6EDC6ULL);
+        impFillLine(0x50, 0x87 - G_IMPOSE->unkAC, 0x140, 0xF6F3F6F3F6F3F6F3ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x88, 0x140, 0xF6F3F6F3F6F3F6F3ULL);
+        G_IMPOSE->unkAC += 5;
+        G_IMPOSE->unk78++;
+        break;
+    case 2:
+        impFillLine(0x50, 0x8C - G_IMPOSE->unkAC, 0x140, 0xEDC6EDC6EDC6EDC6ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x83, 0x140, 0xEDC6EDC6EDC6EDC6ULL);
+        impFillLine(0x50, 0x87 - G_IMPOSE->unkAC, 0x140, 0xF6F3F6F3F6F3F6F3ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x88, 0x140, 0xF6F3F6F3F6F3F6F3ULL);
+        G_IMPOSE->unkAC += 5;
+        if (G_IMPOSE->unkAC >= 0x27) {
+            G_IMPOSE->unk78++;
+        }
+        break;
+    case 3:
+        impFillLine(0x50, 0x8C - G_IMPOSE->unkAC, 0x140, 0xEDC6EDC6EDC6EDC6ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x83, 0x140, 0xEDC6EDC6EDC6EDC6ULL);
+        G_IMPOSE->unkAC = 0;
+        G_IMPOSE->unk78++;
+        break;
+    case 4:
+    default:
+        if (!(G_IMPOSE->unk6C & 0x10)) {
+            func_00003A90(0x50, 0x60, 0x148, 9, D_00006FB8);
+            func_00003A90(0x50, 0xAF, 0x148, 9, D_00006FB8);
+            G_IMPOSE->unk6C |= 0x10;
+        }
+        return 1;
+    }
+    return 0;
+}
 
 void func_00004A08(s32 arg0, s32 arg1) {
     if (arg1 == 0) {

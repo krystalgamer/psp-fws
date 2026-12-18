@@ -1004,7 +1004,156 @@ INCLUDE_ASM("nonmatchings/impose", sceImposeCheckVideoOut);
 INCLUDE_ASM("nonmatchings/impose", sceImpose_A9884B00);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 150
+#if FW_VERSION == 100
+extern SceImposeState D_00018690;
+void func_00002B0C(void);
+void func_00001650(void);
+void func_000024F8(void);
+void func_00002008(void);
+
+s32 sceImposeInit(void) {
+    u32 padBuf[4];
+    s32 val;
+    s32 tz;
+    s32 dst;
+    s32 ret;
+    s32 i;
+
+    memset(&D_00018690, 0, sizeof(SceImposeState));
+    D_00018690.unk58 = 1;
+    D_00018690.stride = 0x200;
+    D_00018690.unk14 = 0x110;
+    D_00018690.unk1C = 0x14;
+    D_00018690.unk50 = 0x12C;
+    D_00018690.unk54 = 0x78;
+    D_00018690.unk18 = 0;
+    D_00018690.unk20 = 0;
+    D_00018690.unk28 = 0;
+    D_00018690.unk2C = 0;
+    D_00018690.unk38 = 0;
+    D_00018690.unk3C = 0;
+    D_00018648 = (u32 *)&D_00018690;
+
+    D_00018690.unk4C = scePowerIsBatteryExist();
+    if (G_IMPOSE->unk4C != 0) {
+        val = scePowerGetBatteryLifePercent();
+        if (val < 0) {
+            G_IMPOSE->unk34 = 100;
+        } else {
+            G_IMPOSE->unk34 = val;
+        }
+    }
+    G_IMPOSE->unk44 = scePowerIsPowerOnline();
+    G_IMPOSE->unk48 = scePowerIsBatteryCharging();
+
+    val = func_00002378(0);
+    if (val != -1) G_IMPOSE->stride = val;
+    val = func_00002378(1);
+    if (val != -1) G_IMPOSE->unk14 = val;
+    val = func_00002378(2);
+    if (val != -1) G_IMPOSE->unk18 = val;
+    val = func_00002378(3);
+    if (val != -1) G_IMPOSE->unk1C = val;
+    val = func_00002378(4);
+    if (val != -1) G_IMPOSE->unk20 = val;
+    val = func_00002378(5);
+    if (val != -1) G_IMPOSE->unk28 = val;
+    val = func_00002378(6);
+    if (val != -1) G_IMPOSE->unk2C = val;
+    val = func_00002378(8);
+    if (val != -1) G_IMPOSE->unk38 = val;
+    val = func_00002378(9);
+    if (val != -1) G_IMPOSE->unk3C = val;
+    val = func_00002378(12);
+    if (val != -1) G_IMPOSE->unk50 = val;
+    val = func_00002378(13);
+    if (val != -1) G_IMPOSE->unk54 = val;
+
+    val = func_00002378(7);
+    if ((u32)val < 4) {
+        G_IMPOSE->brightLevel = val;
+    } else if (G_IMPOSE->unk44 != 0) {
+        G_IMPOSE->brightLevel = 3;
+        G_IMPOSE->brightness = 100;
+    } else {
+        G_IMPOSE->brightLevel = 2;
+        G_IMPOSE->brightness = 72;
+    }
+
+    G_IMPOSE->unk84 = 1;
+    func_00000028(0);
+
+    tz = func_00002378(11);
+    if (tz == -1) {
+        tz = 0x21C;
+    }
+    dst = func_00002378(10);
+    if (dst == -1) {
+        dst = 0;
+    }
+    sceRtcSetConf(G_IMPOSE->unk3C, G_IMPOSE->unk38, tz, dst);
+    sceRtcGetCurrentClockLocalTime(&G_IMPOSE->unkD4);
+
+    sceCtrlPeekBufferPositive(padBuf, 1);
+    if (padBuf[1] & 0x80000) {
+        G_IMPOSE->unk40 = 1;
+    } else {
+        G_IMPOSE->unk40 = 0;
+    }
+
+    ret = sceKernelCreateFpl("SceImpose_FrameBuffer", 1, 0x100, G_IMPOSE->stride * G_IMPOSE->unk14 * 2 + 0x10, 1, NULL);
+    if (ret < 0) {
+        return 0x8001000C;
+    }
+    G_IMPOSE->fplId = ret;
+    ret = sceKernelAllocateFpl(ret, &G_IMPOSE->fplMem, NULL);
+    if (ret < 0) {
+        return 0x8001000C;
+    }
+    {
+        u32 align = (u32)G_IMPOSE->fplMem & 0xF;
+        u32 off = (align != 0) ? (0x10 - align) : 0;
+        G_IMPOSE->vram = (u16 *)((u8 *)G_IMPOSE->fplMem + off + 0x20000000);
+        G_IMPOSE->unkF0[0] = (s32)func_00001650;
+        G_IMPOSE->unkF0[1] = (s32)func_00002B0C;
+    }
+
+    ret = sceKernelCreateEventFlag(D_0000F2CC, 1, 0, NULL);
+    if (ret < 0) {
+        return 0x80000042;
+    }
+    G_IMPOSE->evfId = ret;
+
+    sceCtrlSetSpecialButtonCallback(0, 0xC10000, func_00001D04, NULL);
+    sceCtrlSetSpecialButtonCallback(1, 0x300000, func_00001E08, NULL);
+    sceCtrlSetSpecialButtonCallback(2, 0x80000, func_00001E78, NULL);
+
+    ret = sceKernelCreateThread(D_0000F2CC, func_000024F8, 0x14, 0x800, 0x200000, NULL);
+    if (ret < 0) {
+        return 0x80000040;
+    }
+    G_IMPOSE->thid = ret;
+    ret = sceKernelStartThread(ret, 0, NULL);
+    if (ret != 0) {
+        sceKernelDeleteThread(G_IMPOSE->thid);
+        return 0x80000040;
+    }
+
+    func_00001EC0(2, 1);
+    sceKernelRegisterSysEventHandler(&D_0001864C);
+
+    for (i = 0; i < (G_IMPOSE->stride * G_IMPOSE->unk14) / 2; i++) {
+        ((u32 *)G_IMPOSE->vram)[i] = 0xEDC6EDC6;
+    }
+
+    sceKernelRegisterSubIntrHandler(30, 20, func_00002008, NULL);
+    sceKernelEnableSubIntr(30, 20);
+    G_IMPOSE->unk98 = 100;
+    G_IMPOSE->unk9C = 5;
+    G_IMPOSE->unkB0 = 0;
+    return 0;
+}
+#elif FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/impose", sceImposeInit);
 #endif
 
