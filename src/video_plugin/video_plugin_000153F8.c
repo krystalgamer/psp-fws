@@ -1693,13 +1693,28 @@ s32 *func_00018C08(void) {
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000153F8", D_00042D2C);
 
-INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00018C14);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00018EA8);
-
 #if FW_VERSION == 100
+class PSJSContext;
+class psjsname { public: s32 impl; };
+class psjsstring_impl { public: void DecRef(); };
+class psjsstring {
+public:
+    psjsstring_impl *impl;
+    psjsstring(const unsigned short *);
+    ~psjsstring() { if (impl) impl->DecRef(); }
+};
+class PSJSValueImpl {
+public:
+    int DecRef();
+    static PSJSValueImpl *NewFromPool(PSJSContext const &);
+    static PSJSValueImpl *NewFromPool(PSJSContext const &, int);
+    static PSJSValueImpl *NewFromPool(PSJSContext const &, psjsstring const &);
+    s32 refCount;
+};
 extern "C" void _ZN10PSJSObject7DelAttrERK8psjsname(void *, const void *);
+extern "C" s32 _ZNK10PSJSObject7GetAttrERK8psjsnameP9PSJSValue(void *, const void *, void *);
 extern "C" void _ZN9PSJSValueaSEP13PSJSValueImpl(void *, void *);
+
 struct Names19200 {
     u8 pad0[0x1C];
     s32 w1C, w20, w24, w28, w2C;
@@ -1710,13 +1725,105 @@ struct Names19200 {
 };
 struct Obj19200 {
     u8 pad0[0x18];
-    void *ctx;
+    PSJSContext *ctx;
     u8 pad1C[8];
     Names19200 *names;
     void *p28;
     void *p2C;
     s32 v30, v34, v38, v3C, v40, v44;
 };
+
+static inline void SetWStr18C14(void *out, PSJSContext *ctx, const unsigned short *w) {
+    psjsstring s(w);
+    _ZN9PSJSValueaSEP13PSJSValueImpl(out, PSJSValueImpl::NewFromPool(*ctx, s));
+}
+
+extern "C" s32 func_00018C14(Obj19200 *self, const s32 *name, void *out) {
+    Names19200 *n = self->names;
+    s32 nm = *name;
+    if (__builtin_expect(nm == n->w1C, 1)) {
+        if (out != 0) {
+            SetWStr18C14(out, self->ctx, (const unsigned short *)"2");
+        }
+        return 1;
+    } else if (__builtin_expect(nm == n->w20, 1)) {
+        if (out != 0) {
+            _ZN9PSJSValueaSEP13PSJSValueImpl(out, PSJSValueImpl::NewFromPool(*self->ctx, 100));
+        }
+        return 1;
+    } else if (__builtin_expect(nm == n->w24, 1)) {
+        if (out != 0) {
+            u8 buf[16];
+            if (func_0001793C((s32)self->p28, (s32)buf, 16) != 0) {
+                _ZN9PSJSValueaSEP13PSJSValueImpl(out, PSJSValueImpl::NewFromPool(*self->ctx));
+            } else {
+                unsigned short wbuf[16];
+                s32 len = sce_paf_private_strlen((const char *)buf);
+                for (s32 i = 0; i <= len; i++) {
+                    wbuf[i] = buf[i];
+                }
+                SetWStr18C14(out, self->ctx, wbuf);
+            }
+        }
+        return 1;
+    } else if (__builtin_expect(nm == n->w28, 1)) {
+        if (out != 0) {
+            u8 buf[16];
+            if (func_00017988((s32)self->p28, (s32)buf, 16) != 0) {
+                _ZN9PSJSValueaSEP13PSJSValueImpl(out, PSJSValueImpl::NewFromPool(*self->ctx));
+            } else {
+                unsigned short wbuf[16];
+                s32 len = sce_paf_private_strlen((const char *)buf);
+                for (s32 i = 0; i <= len; i++) {
+                    wbuf[i] = buf[i];
+                }
+                SetWStr18C14(out, self->ctx, wbuf);
+            }
+        }
+        return 1;
+    } else if (__builtin_expect(nm == n->w2C, 1)) {
+        if (out != 0) {
+            u8 buf[16];
+            if (func_000179D4((s32)self->p28, (s32)buf, 16) != 0) {
+                _ZN9PSJSValueaSEP13PSJSValueImpl(out, PSJSValueImpl::NewFromPool(*self->ctx));
+            } else {
+                unsigned short wbuf[16];
+                s32 len = sce_paf_private_strlen((const char *)buf);
+                for (s32 i = 0; i <= len; i++) {
+                    wbuf[i] = buf[i];
+                }
+                SetWStr18C14(out, self->ctx, wbuf);
+            }
+        }
+        return 1;
+    } else if (__builtin_expect(nm == n->w6C, 1)) {
+        if (out != 0) _ZN9PSJSValueaSERKS_(out, &self->v30);
+        return 1;
+    } else if (__builtin_expect(nm == n->w70, 1)) {
+        if (out != 0) _ZN9PSJSValueaSERKS_(out, &self->v34);
+        return 1;
+    } else if (__builtin_expect(nm == n->w74, 1)) {
+        if (out != 0) _ZN9PSJSValueaSERKS_(out, &self->v38);
+        return 1;
+    } else if (__builtin_expect(nm == n->w84, 1)) {
+        if (out != 0) _ZN9PSJSValueaSERKS_(out, &self->v3C);
+        return 1;
+    } else if (__builtin_expect(nm == n->w88, 1)) {
+        if (out != 0) _ZN9PSJSValueaSERKS_(out, &self->v40);
+        return 1;
+    } else if (__builtin_expect(nm == n->w8C, 1)) {
+        if (out != 0) _ZN9PSJSValueaSERKS_(out, &self->v44);
+        return 1;
+    }
+    return _ZNK10PSJSObject7GetAttrERK8psjsnameP9PSJSValue(self, name, out);
+}
+#else
+INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00018C14);
+#endif
+
+INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00018EA8);
+
+#if FW_VERSION == 100
 extern "C" void func_00019200(Obj19200 *self, const s32 *name) {
     Names19200 *n = self->names;
     s32 id = *name;
@@ -1821,9 +1928,11 @@ extern "C" s32 func_00019494(s32 a0, void *a1) {
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00019494);
 #endif
 
+#if FW_VERSION != 100
 class PSJSContext;
 class psjsname { public: s32 impl; };
 class PSJSValueImpl { public: int DecRef(); static PSJSValueImpl *NewFromPool(PSJSContext const &, int); s32 refCount; };
+#endif
 class PSJSValue {
 public:
     PSJSValueImpl *impl;
@@ -2122,18 +2231,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001A1F4);
 #endif
 
 #if FW_VERSION == 100
-class psjsstring_impl {
-public:
-    void DecRef();
-};
-class psjsstring {
-public:
-    psjsstring_impl *impl;
-    psjsstring(const unsigned short *);
-    ~psjsstring() { if (impl) impl->DecRef(); }
-};
-extern "C" PSJSValueImpl *_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextRK10psjsstring(PSJSContext const &, psjsstring const &);
-
 struct NamesPSJS {
     u8 pad0[0x30];
     psjsname f30;
@@ -2156,7 +2253,7 @@ static inline void SetIntPSJS(PSJSValue *obj, psjsname const &name, PSJSContext 
     obj->SetAttr(name, PSJSValue(PSJSValueImpl::NewFromPool(ctx, val)));
 }
 static inline void SetStrPSJS(PSJSValue *obj, psjsname const &name, PSJSContext const &ctx, const unsigned short *s) {
-    obj->SetAttr(name, PSJSValue(_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextRK10psjsstring(ctx, psjsstring(s))));
+    obj->SetAttr(name, PSJSValue(PSJSValueImpl::NewFromPool(ctx, psjsstring(s))));
 }
 
 extern "C" void func_0001A2E8(s32 arg0, PSJSContext const &ctx, s32 namesArg, PSJSValue *obj, s32 *out) {
