@@ -1148,7 +1148,160 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_000ADE50);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" {
+extern const float D_0019C53C;
+void func_0010A514(void *, s32);
+}
+
+struct Prim_ADF4C {
+    void **vtbl;
+    u8 pad04[8];
+    bool f0C;
+    u8 pad0D[0x33];
+    vec4 v40;
+    u8 pad50[0x14];
+    s32 tex64;
+    u8 pad68[0x58];
+    inline void ClearTex() { ((s32 (*)(void *, s32))func_0000C8BC)(&tex64, 0); }
+    inline void SetStyleI(s32 a, s32 b) { ((void (*)(Prim_ADF4C *, s32, s32))vtbl[0x10 / 4])(this, a, b); }
+    inline void SetStyleV(s32 a, const vec4 &v) { ((void (*)(Prim_ADF4C *, s32, const vec4 &))vtbl[0x18 / 4])(this, a, v); }
+};
+
+struct Appear_ADF4C {
+    void **vtbl;
+    paf::PhHandler *owner;
+    u8 pad08[0x18];
+    Prim_ADF4C prim20;
+    Prim_ADF4C *fE0;
+    u8 padE4[0xC];
+    Prim_ADF4C primF0;
+    Prim_ADF4C *f1B0;
+    u8 pad1B4[0xC];
+    Prim_ADF4C prim1C0;
+    void *f280;
+    void *f284;
+    void *f288;
+    u8 pad28C[0x34];
+    Prim_ADF4C prim2C0;
+    u8 pad380[0x300];
+    Prim_ADF4C prim680;
+    Prim_ADF4C *f740;
+    u8 pad744[0xC];
+    Prim_ADF4C prim750;
+    Prim_ADF4C prim810;
+    Prim_ADF4C prim8D0;
+    u8 pad990[0x300];
+    Prim_ADF4C primC90;
+    Prim_ADF4C *fD50;
+    void *fD54;
+    Prim_ADF4C *fD58;
+    Prim_ADF4C *fD5C;
+    Prim_ADF4C *fD60;
+    Prim_ADF4C *fD64;
+    Prim_ADF4C *fD68;
+    Prim_ADF4C *fD6C;
+    u8 padD70[0x7C0];
+    bool f1530;
+    u8 pad1531[0xB];
+    s32 f153C;
+    u8 pad1540[8];
+    s32 f1548;
+    s32 f154C;
+};
+
+extern "C" s32 func_000ADF4C(s32 self_) {
+    Appear_ADF4C *self = (Appear_ADF4C *)self_;
+    ((s32 (*)(void *, s32))func_0000C8BC)(&self->prim20.tex64, 0);
+    self->prim20.f0C = 0;
+    if (self->fE0 != 0) {
+        self->fE0->ClearTex();
+        self->fE0->f0C = 0;
+    }
+    ((s32 (*)(void *, s32))func_0000C8BC)(&self->prim2C0.tex64, 0);
+    self->prim2C0.f0C = 0;
+    ((paf::PhSPrim *)&self->prim20)->SetStyle(0x17, vec4(0.0f, 0.0f, D_0019C53C, D_0019C53C));
+    ((void (*)(void *, s32, s32))func_00069170)(&self->prim20, 0x18, 0);
+    func_000C2580((s32)&self->prim2C0, 0x18, 0);
+    func_000C2580((s32)&self->prim8D0, 0x18, 0);
+    func_000C2580((s32)&self->prim2C0, 0x19, self->f153C);
+    func_000C2580((s32)&self->prim8D0, 0x19, self->f153C);
+    self->primF0.ClearTex();
+    self->primF0.f0C = 0;
+    self->prim680.ClearTex();
+    self->prim680.f0C = 0;
+    if (self->f1B0 != 0) {
+        self->f1B0->ClearTex();
+        self->f1B0->f0C = 0;
+        self->f1B0->SetStyleI(0x19, self->f153C);
+    }
+    if (self->f740 != 0) {
+        self->f740->ClearTex();
+        self->f740->f0C = 0;
+        self->f740->SetStyleI(0x19, self->f153C);
+    }
+    ((s32 (*)(void *, s32))func_0000C8BC)(&self->prim8D0.tex64, 0);
+    ((void (*)(void *, s32, float))func_00069280)(&self->prim8D0, 0x14, 0.0f);
+    self->prim8D0.f0C = 0;
+    self->owner->KillTimerCB(0x100000D);
+    if (self->fD50 != 0) {
+        self->fD50->SetStyleV(0x13, vec4(D_0019C53C, 0.0f, D_0019C53C, 0.0f));
+        self->fD50->f0C = 1;
+    }
+    self->owner->KillTimerCB(0x1000018);
+    self->owner->KillTimerCB(0x100001A);
+    self->prim1C0.ClearTex();
+    {
+        vec4 *p = &self->prim1C0.v40;
+        p->x = D_0019C53C;
+        p->y = D_0019C53C;
+        p->z = D_0019C53C;
+        p->w = 0.0f;
+    }
+    self->prim1C0.f0C = 0;
+    self->prim750.ClearTex();
+    self->prim750.v40 = self->prim1C0.v40;
+    self->prim750.f0C = 0;
+    if (self->f280 != 0) {
+        func_000D0648((s32)self->f280);
+        *((u8 *)self->f280 + 0xC) = 0;
+    }
+    if (self->f284 != 0) {
+        func_000D0648((s32)self->f284);
+        *((u8 *)self->f284 + 0xC) = 0;
+    }
+    if (self->f288 != 0) {
+        func_000D0648((s32)self->f288);
+        *((u8 *)self->f288 + 0xC) = 0;
+    }
+    func_0010A514(self, self->f1548 | self->f154C);
+    if (self->fD58 != 0) self->fD58->ClearTex();
+    if (self->fD5C != 0) self->fD5C->ClearTex();
+    if (self->fD60 != 0) self->fD60->ClearTex();
+    if (self->fD64 != 0) self->fD64->ClearTex();
+    if (self->fD68 != 0) self->fD68->ClearTex();
+    if (self->fD6C != 0) self->fD6C->ClearTex();
+    if (self->f1530 != 0) {
+        self->f1530 = 0;
+        float z = 0.0f;
+        ((void (*)(Appear_ADF4C *, s32, float, float, s32, const vec4 &))self->vtbl[0x84 / 4])(self, 0x100000B, z, z, 0, vec4(z, z, z, z));
+    }
+    if (self->fD54 != 0) {
+        *(s32 *)((u8 *)self->fD54 + 0x30) = 0;
+    }
+    {
+        void **vt = *(void ***)self->owner;
+        ((void (*)(void *, s32, s32, const vec4 &, float, float))vt[0xC4 / 4])(self->owner, 0x1000005, 4, vec4(D_0019C53C, D_0019C53C, D_0019C53C, D_0019C53C), 0.0f, 0.0f);
+    }
+    ((void (*)(Appear_ADF4C *, s32, s32, const vec4 &, float, float))self->vtbl[0x84 / 4])(self, 0x1000017, 4, vec4(0.0f, 0.0f, 0.0f, D_0019C53C), 0.0f, 0.0f);
+    self->primC90.ClearTex();
+    self->primC90.f0C = 0;
+    self->prim810.ClearTex();
+    self->prim810.f0C = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000ADF4C);
+#endif
 #else
 INCLUDE_RODATA("nonmatchings/paf_106DCC", D_0019C664);
 
