@@ -1,7 +1,8 @@
 /* lang: c++ */
 /* compiler[100]: 1.5.1 */
 /* cflags: -O2 -ffunction-sections */
-/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[100]: -O2 -ffunction-sections */
+/* cst[100]: unmerged */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #if FW_VERSION == 100
 #define PAF_PHEVENT_INLINE_DTOR 1
@@ -201,9 +202,11 @@ const char *paf::PhSpin::WidgetType() {
     return (const char *) D_001A481C;
 }
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0019B044);
 
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0019B058);
+#endif
 
 
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0019B128);
@@ -280,9 +283,157 @@ INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0019B200);
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0019B220);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_000C24C8(void *, void *);
+extern "C" void func_0008A498(void *, void *, void *);
+
+struct Vec4_Sp {
+    float x, y, z, w;
+    Vec4_Sp() {}
+    Vec4_Sp(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+};
+
+struct PhSRender_Sp {
+    virtual void key_anchor();
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    PhSRender_Sp() : f4(1), f8(1), fC(0x1110140), f10(0) {}
+};
+
+struct PhSPrim_Sp {
+    u8 pad[0xC0];
+    PhSPrim_Sp(paf::PhSRender &r);
+    void SetStyle(s32, s32);
+    void SetStyle(s32, bool);
+    void SetStyle(s32, float);
+};
+
+struct PhSText_Sp {
+    u8 pad[0x3C0];
+    PhSText_Sp(void *r) { func_000C24C8(this, r); }
+};
+
+struct PhAppear_Base_Sp {
+    void *id;
+    PhSRender_Sp r;
+    u8 pad1C[4];
+    virtual void key_anchor();
+    PhAppear_Base_Sp(void *a1) : id(a1), r() {}
+};
+
+struct AppearText_Sp : public PhAppear_Base_Sp {
+    PhSText_Sp t0;
+    virtual void key_anchor();
+    AppearText_Sp(void *a1) : PhAppear_Base_Sp(a1), t0(&r) {}
+};
+
+struct PhLabelText_Sp : public paf::PhHandler {
+    u8 pad[0x330 - sizeof(paf::PhHandler)];
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(const Vec4_Sp &);
+    virtual void v21(s32, float);
+    virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25();
+    virtual void v26();
+    virtual void v27(s32, s32);
+    void SetPos(const Vec4_Sp &v) {
+        ((paf::PhWidget *)this)->SetPos_ontimer(*(const vec4 *)&v, 0);
+        KillTimerCB(0x1000001);
+    }
+    void SetScale(const Vec4_Sp &v) {
+        v20(v);
+        KillTimerCB(0x1000002);
+    }
+    void SetAlpha(float a) {
+        v21(1, a);
+        KillTimerCB(0x1000003);
+    }
+};
+
+struct PhWidget_Sp {
+    virtual void key_anchor();
+    u8 pad4[0x10];
+    s32 f14;
+    u8 pad18[0x1D4];
+    s32 f1EC;
+    u8 pad1F0[0x18];
+    float f208;
+    u8 pad20C[0x330 - 0x20C];
+    PhWidget_Sp(paf::PhWidget *p, paf::PhAppear *a);
+};
+
+struct PhSpin_Ctor : public PhWidget_Sp {
+    bool f330, f331, f332, f333, f334;
+    u8 pad335[3];
+    s32 f338, f33C, f340, f344, f348;
+    u8 f34C;
+    u8 pad34D[3];
+    s32 f350;
+    float f354;
+    float f358;
+    PhSRender_Sp r;
+    PhSPrim_Sp p0;
+    PhSPrim_Sp p1;
+    PhSPrim_Sp p2;
+    PhSPrim_Sp p3;
+    PhLabelText_Sp *text;
+    virtual void key_anchor();
+    PhSpin_Ctor(paf::PhWidget *parent, paf::PhAppear *appear);
+};
+
+PhSpin_Ctor::PhSpin_Ctor(paf::PhWidget *parent, paf::PhAppear *appear)
+    : PhWidget_Sp(parent, appear),
+      f330(false), f331(false), f332(false), f333(false), f334(false),
+      f338(0), f33C(0), f340(0), f344(0), f348(0),
+      f34C(0), f350(0), f354(0.0f), f358(100.0f),
+      r(),
+      p0(*(paf::PhSRender *)&r),
+      p1(*paf::PhAppear::ShadowRender()),
+      p2(*(paf::PhSRender *)&r),
+      p3(*paf::PhAppear::ShadowRender()) {
+    void *mem = ::operator new(0x330);
+    AppearText_Sp *app = new AppearText_Sp(0);
+    func_0008A498(mem, this, app);
+    text = (PhLabelText_Sp *)mem;
+    f14 |= 0x590;
+
+    p0.SetStyle(0xF, 0x70);
+    p0.SetStyle(0xD, false);
+    p0.SetStyle(0x14, 0.0f);
+
+    p1.SetStyle(0xF, 0x70);
+    p1.SetStyle(0xD, false);
+    p1.SetStyle(0x14, 0.0f);
+
+    p2.SetStyle(0xF, 0x70);
+    p2.SetStyle(0x18, 2);
+    p2.SetStyle(0xD, false);
+    p2.SetStyle(0x14, 0.0f);
+
+    p3.SetStyle(0xF, 0x70);
+    p3.SetStyle(0x18, 2);
+    p3.SetStyle(0xD, false);
+    p3.SetStyle(0x14, 0.0f);
+
+    text->v27(0xF, 0x20);
+    text->v27(0x19, 1);
+
+    text->SetPos(Vec4_Sp(0.0f, 6.0f, 0.0f, 1.0f));
+    text->SetScale(Vec4_Sp(1.0f, 1.0f, 1.0f, 0.0f));
+    text->SetAlpha(f208);
+
+    f1EC = 6;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000EFBEC);
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000EFF0C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" extern M2C_UNK D_0016EE58;
@@ -452,8 +603,6 @@ s32 func_000F0920(struct Unk_func_000E4F0C_0 *arg0, struct Unk_func_000E4F0C_1 *
 }
 
 #if FW_VERSION == 100
-extern const float D_0012F74C;
-extern const float D_0012F750;
 extern "C" s32 func_000F0978(void *arg0, paf::PhEvent *ev) {
     u8 *self = (u8 *) arg0;
     if (self[0x334] != 0) {
@@ -463,11 +612,11 @@ extern "C" s32 func_000F0978(void *arg0, paf::PhEvent *ev) {
         ((s32 (*)(void *, s32)) (*(void ***) self)[0x64 / 4])(self, 6);
     }
     vec4 v;
-    v.x = D_0012F74C;
-    v.y = D_0012F74C;
-    v.z = D_0012F74C;
+    v.x = 1.0f;
+    v.y = 1.0f;
+    v.z = 1.0f;
     v.w = 0.0f;
-    (*(paf::PhWidget **) (self + 0x670))->SetAnim(0x1000002, D_0012F750, 0.0f, 0, v);
+    (*(paf::PhWidget **) (self + 0x670))->SetAnim(0x1000002, 100.0f, 0.0f, 0, v);
     return ((paf::PhHandler *) self)->paf::PhHandler::HandleFocusOutEvent(ev);
 }
 #else
@@ -499,11 +648,10 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0C3C);
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0D20);
 
 #if FW_VERSION == 100
-extern "C" const float D_0012F75C;
 extern "C" s32 func_00094A80(u8 *self, s32 id) {
     float f = 0.0f;
     if (id == 5) {
-        f = D_0012F75C;
+        f = 1.0f;
     }
     ((s32 (*)(u8 *, s32, float)) func_00069280)(self + 0x370, 0x14, f);
     ((s32 (*)(u8 *, s32, float)) func_00069280)(self + 0x430, 0x14, f);
@@ -817,29 +965,6 @@ extern "C" s32 func_000F13B0(u8 *self, s32 *v, s32 id) {
     }
     }
 }
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F734);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F738);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F73C);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F740);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F744);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F748);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F74C);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F750);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F754);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F758);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F75C);
-#endif
 #else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F13B0);
 
@@ -1041,14 +1166,6 @@ INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0011D238);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F780);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0019B2A8);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F860);
-#endif
-
-#if FW_VERSION == 100
 void func_000F1B14(void *arg0, int unused) {
     u8 *self = (u8 *) arg0;
     if (self[0x330] != 0 || *(s32 *) (self + 0x344) < *(s32 *) (self + 0x340)) {
@@ -1116,6 +1233,7 @@ void func_000F1C54(void) {
 }
 #endif
 
+#if FW_VERSION != 100
 s32 func_000F1C74(s32 arg0, s32 arg1) {
     s32 var_v0;
 
@@ -1210,12 +1328,14 @@ INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0019B378);
 #endif
 
 #if FW_VERSION == 100
+extern "C" const float D_0012F868;
 void paf::PhText::SetSize(float x, float y, float z) {
     vec4 v;
     v.x = x;
     v.y = y;
     v.z = z;
-    v.w = 1.0f;
+    float w = D_0012F868;
+    v.w = w;
     ((paf::PhWidget *) this)->SetSize(v);
     *(bool *) ((u8 *) this + 0x334) = true;
     *(bool *) ((u8 *) this + 0x335) = true;
@@ -1384,3 +1504,4 @@ float paf::PhText::GetLineHeight() const {
     }
     return r;
 }
+#endif

@@ -1086,6 +1086,11 @@ extern "C" void func_00067BEC(void *arg0, void *arg1) {
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067BEC);
 #endif
 
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D913C);
+
+INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D9150);
+#else
 s32 func_00067C4C(s32 arg0, s32 arg1) {
     s32 var_v0;
 
@@ -2195,3 +2200,4 @@ float paf::PhText::GetLineHeight() const {
     }
     return r;
 }
+#endif
