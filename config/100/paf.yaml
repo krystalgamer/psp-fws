@@ -434,7 +434,6 @@ segments:
       - [0x12FA54, rodata, paf_100_0F29E0_tail]
       - [0x12FA74, .rodata, paf_100_979EC]
       - [0x12FCB0, .rodata, paf_100_PhXmList]
-      - [0x12FDBC, rodata, paf_100_PhXmList_floats]
       - [0x12FDF8, .rodata, paf_100_PhXmList_tail]
       - [0x12FE34, .rodata, paf_100_UpdateItem]
       - [0x130090, .rodata, paf_0FEF54]

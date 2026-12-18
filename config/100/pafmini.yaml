@@ -280,7 +280,6 @@ segments:
       - [0x106548, .rodata, pafmini_100_PhText]
       - [0x106554, .rodata, pafmini_06A490]
       - [0x106770, .rodata, pafmini_100_PhXmList]
-      - [0x10687C, rodata, pafmini_100_PhXmList_floats]
       - [0x1068B8, .rodata, pafmini_100_PhXmList_tail]
       - [0x1068F4, .rodata, pafmini_100_FocusIn]
       - [0x10714C, rodata, pafmini_100_FocusIn_pad]
