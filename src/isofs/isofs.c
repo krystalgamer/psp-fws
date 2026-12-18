@@ -2207,7 +2207,58 @@ void func_00002328(void) {
 #if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/isofs", D_000086B0);
 
+#if FW_VERSION == 100
+const char *isofs_get_dirname(const char *path, s32 *len, s32 mode, s32 *err) {
+    const char *p;
+    const char *q;
+
+    lookupAssert(err != NULL, D_000060FC, "isofs_get_dirname", 0x5B);
+    lookupAssert(path != NULL, D_000060FC, "isofs_get_dirname", 0x5C);
+    lookupAssert(len != NULL, D_000060FC, "isofs_get_dirname", 0x5D);
+
+    if (path == NULL || len == NULL || err == NULL) {
+        return NULL;
+    }
+
+    if (mode == 2 || mode == 3) {
+        if (strrchr(path, '/') != NULL && strchr(path + 1, '/') != NULL) {
+            p = strchr(path, '/');
+            if (p != NULL) {
+                p++;
+                q = strchr(p, '/');
+                if (q != NULL) {
+                    *len = q - p;
+                } else {
+                    *len = strlen(p);
+                }
+                return p;
+            }
+        }
+        *err = 0;
+        return NULL;
+    } else if (mode == 1) {
+        p = strchr(path, '/');
+        if (p == NULL) {
+            *err = 0;
+            *len = strlen(path);
+            return path;
+        }
+        p++;
+        q = strchr(p, '/');
+        if (q != NULL) {
+            *len = q - p;
+        } else {
+            *len = strlen(p);
+        }
+        return p;
+    } else {
+        *err = 0x80010016;
+        return NULL;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/isofs", isofs_get_dirname);
+#endif
 #endif
 
 #if FW_VERSION < 103
