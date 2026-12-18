@@ -34,7 +34,112 @@ void func_00018A14(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00018A1C);
 
+#if FW_VERSION == 100
+extern char D_0004DFCC[0x400];
+extern char D_00063EF0[];
+extern char D_00063EF4[];
+extern "C" void func_0004105C(void *, s32);
+extern "C" s32 func_000413A8(s32, s32, char *, s32);
+extern "C" s32 func_00019744(const char *);
+extern "C" s32 func_00019844(u16 *, s32);
+extern "C" s32 func_00019914(s32 *);
+extern "C" void func_00041678(void *, u32, s32);
+extern "C" void func_0001E1E4(u8 *, const u16 *, s32);
+
+struct AllocC18AAC {
+    ~AllocC18AAC() {}
+};
+struct AllocW18AAC {
+    ~AllocW18AAC() {}
+};
+struct VStr18AAC {
+    Str_000069E4 s;
+    s32 len;
+    s32 cap;
+    inline VStr18AAC(const AllocC18AAC & = AllocC18AAC()) {
+        s.buf = (char *) &PRX_ZERO;
+        len = 0;
+    }
+    inline VStr18AAC(const VStr18AAC &o) {
+        s.buf = (char *) &PRX_ZERO;
+        len = 0;
+        *(VStr *) this = *(const VStr *) &o;
+    }
+    inline VStr18AAC(const char *p, const AllocC18AAC & = AllocC18AAC()) {
+        s.buf = (char *) &PRX_ZERO;
+        len = 0;
+        ((VStr *) this)->Assign(p);
+    }
+    inline VStr18AAC &operator=(const VStr18AAC &o) {
+        *(VStr *) this = *(const VStr *) &o;
+        return *this;
+    }
+    inline VStr18AAC &append(const char *p, s32 n) {
+        return *(VStr18AAC *) &((VStr *) this)->Append(p, n);
+    }
+};
+static inline VStr18AAC operator+(const VStr18AAC &a, const char *b) {
+    return VStr18AAC(a).append(b, sce_paf_private_strlen(b));
+}
+static inline VStr18AAC operator+(const VStr18AAC &a, const VStr18AAC &b) {
+    return ((VStr18AAC &) ((VStr &) VStr18AAC(a)).Append(b.s.buf, b.len));
+}
+extern char PRX_ZERO_W;
+struct WStr18AAC {
+    Str_00006A14 s;
+    s32 len;
+    s32 cap;
+    inline WStr18AAC(const AllocW18AAC & = AllocW18AAC()) {
+        s.buf = (char *) &PRX_ZERO_W;
+        len = 0;
+    }
+};
+struct Dir18AAC {
+    u8 pad0[0x4];
+    VStr18AAC path;
+    u8 pad10[0xAB4];
+    u32 count;
+    inline VStr18AAC getPath() { return path; }
+};
+struct Obj18AAC {
+    u8 pad0[0x1C];
+    Dir18AAC *dir;
+};
+
+extern "C" void func_00018AAC(Obj18AAC *self) {
+    WStr18AAC wdummy;
+    VStr18AAC fullPath;
+    if (self->dir != 0) {
+        func_0004105C(self->dir, 0);
+        u32 n = self->dir->count;
+        for (u32 i = 0; i < n; i++) {
+            func_000413A8((s32) self->dir, (s32) i, D_0004DFCC, 0x400);
+            fullPath = self->dir->getPath() + D_00063EF0 + VStr18AAC(D_0004DFCC) + D_00063EF4;
+            s32 type = func_00019744(fullPath.s.buf);
+            if (type == 0) {
+                func_000414F8((u8 *) self->dir, i, 0);
+            } else if (type == 1) {
+                func_000414F8((u8 *) self->dir, i, 1);
+            } else {
+                func_000414F8((u8 *) self->dir, i, 2);
+            }
+            u16 titleBuf[0x80];
+            u16 *titlePtr = 0;
+            if (func_00019844(titleBuf, 0x80) > 0) {
+                titlePtr = titleBuf;
+            }
+            s32 extra;
+            if (func_00019914(&extra) != 0) {
+                func_00041678(self->dir, i, extra);
+            }
+            func_0001E1E4((u8 *) self, titlePtr, (s32) i);
+        }
+    }
+    func_000189E4(self);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00018AAC);
+#endif
 
 #if FW_VERSION == 100
 struct E18D88 { s32 a, b, c; };
