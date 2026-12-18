@@ -3680,7 +3680,72 @@ extern "C" void func_00058FCC(Obj_58FCC *self, const vec4 &c) {
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00058FCC);
 #endif
 
+#if FW_VERSION == 100
+struct Child_721B4 {
+    virtual s32 IsType(const char *);
+};
+
+struct ChildIt_721B4 {
+    Child_721B4 **p;
+    ChildIt_721B4(Child_721B4 **p_) : p(p_) {}
+    ChildIt_721B4(const ChildIt_721B4 &o) : p(o.p) {}
+    ChildIt_721B4 operator++(int) { ChildIt_721B4 tmp(*this); p++; return tmp; }
+    bool operator<(const ChildIt_721B4 &o) const { return p < o.p; }
+    Child_721B4 *operator*() const { return *p; }
+};
+
+struct ChildVec_721B4 {
+    Child_721B4 **data;
+    u32 count;
+    ChildIt_721B4 begin() { return ChildIt_721B4(data); }
+    ChildIt_721B4 end() { return ChildIt_721B4(data + count); }
+};
+
+struct Obj_721B4 {
+    u8 pad0[0x1D8];
+    ChildVec_721B4 children;
+    u8 pad1E0[0x324 - 0x1E0];
+    float f324;
+    u8 pad328[8];
+    u8 b330;
+    u8 pad331[0x33C - 0x331];
+    float f33C;
+    float f340;
+    u8 pad344[0x35C - 0x344];
+    Child_721B4 *scroll;
+};
+
+struct ScrollHost_5A55C;
+extern "C" void func_0005A55C(ScrollHost_5A55C *);
+
+extern "C" s32 func_000721B4(Obj_721B4 *self, s32 count, float h);
+extern "C" s32 func_000721B4(Obj_721B4 *self, s32 count, float h) {
+    if (self->b330 != 0) {
+        return -1;
+    }
+    if (count < 0 || h < 0.0f) {
+        return -1;
+    }
+    self->b330 = 1;
+    self->f33C = h;
+    self->f340 = h;
+    if (self->f324 == 0.0f) {
+        self->f324 = 124.0f;
+    }
+    for (ChildIt_721B4 it = self->children.begin(); it < self->children.end(); it++) {
+        if ((*it)->IsType(paf::PhScroll::WidgetType())) {
+            self->scroll = *it;
+            break;
+        }
+    }
+    func_0005976C(self, count);
+    func_00072EFC((char *)self);
+    func_0005A55C((ScrollHost_5A55C *)self);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000721B4);
+#endif
 
 int paf::PhInfoList::SetItemNum(int n) {
     s32 cur;
