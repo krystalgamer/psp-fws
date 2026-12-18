@@ -2602,9 +2602,64 @@ extern "C" void func_00010768(void) {
     D_00045A88 = 0;
 }
 
+#if FW_VERSION == 100
+struct PSJSValueImpl {
+    void DecRef();
+};
+struct psjsname_impl {
+    void DecRef();
+};
+struct PSJSGlobals107FC {
+    PSJSValueImpl *v[7];
+    psjsname_impl *n[31];
+};
+
+extern "C" void func_000107FC(s32 arg0) {
+    PSJSGlobals107FC *s = (PSJSGlobals107FC *) arg0;
+    if (s->n[30]) s->n[30]->DecRef();
+    if (s->n[29]) s->n[29]->DecRef();
+    if (s->n[28]) s->n[28]->DecRef();
+    if (s->n[27]) s->n[27]->DecRef();
+    if (s->n[26]) s->n[26]->DecRef();
+    if (s->n[25]) s->n[25]->DecRef();
+    if (s->n[24]) s->n[24]->DecRef();
+    if (s->n[23]) s->n[23]->DecRef();
+    if (s->n[22]) s->n[22]->DecRef();
+    if (s->n[21]) s->n[21]->DecRef();
+    if (s->n[20]) s->n[20]->DecRef();
+    if (s->n[19]) s->n[19]->DecRef();
+    if (s->n[18]) s->n[18]->DecRef();
+    if (s->n[17]) s->n[17]->DecRef();
+    if (s->n[16]) s->n[16]->DecRef();
+    if (s->n[15]) s->n[15]->DecRef();
+    if (s->n[14]) s->n[14]->DecRef();
+    if (s->n[13]) s->n[13]->DecRef();
+    if (s->n[12]) s->n[12]->DecRef();
+    if (s->n[11]) s->n[11]->DecRef();
+    if (s->n[10]) s->n[10]->DecRef();
+    if (s->n[9]) s->n[9]->DecRef();
+    if (s->n[8]) s->n[8]->DecRef();
+    if (s->n[7]) s->n[7]->DecRef();
+    if (s->n[6]) s->n[6]->DecRef();
+    if (s->n[5]) s->n[5]->DecRef();
+    if (s->n[4]) s->n[4]->DecRef();
+    if (s->n[3]) s->n[3]->DecRef();
+    if (s->n[2]) s->n[2]->DecRef();
+    if (s->n[1]) s->n[1]->DecRef();
+    if (s->n[0]) s->n[0]->DecRef();
+    if (s->v[6]) s->v[6]->DecRef();
+    if (s->v[5]) s->v[5]->DecRef();
+    if (s->v[4]) s->v[4]->DecRef();
+    if (s->v[3]) s->v[3]->DecRef();
+    if (s->v[2]) s->v[2]->DecRef();
+    if (s->v[1]) s->v[1]->DecRef();
+    if (s->v[0]) s->v[0]->DecRef();
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000107FC);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010B9C);
+#endif
 
 Class_00041F08::~Class_00041F08() {
     D_00045A90 = 0;
