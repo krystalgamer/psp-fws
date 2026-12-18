@@ -3132,9 +3132,168 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00008F64);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini", func_00008E78);
+#if FW_VERSION == 100
+extern "C" void *_ZN10PSJSObjectnwEj(u32);
+extern "C" void _ZN14Class_000FE1D0C1EPci(void *, void *, void *);
+extern "C" void _ZN14Class_000FE128C1EPci(void *, void *, void *);
+extern "C" void _ZN14Class_000FE160C1EPci(void *, void *, void *);
+extern "C" void _ZN14Class_000FE198C1EPci(void *, void *, void *);
+extern "C" s32 func_0000BBF8(s32, s32 *);
+extern "C" s32 _ZN3paf7PhScene10WidgetTypeEv(void);
+extern "C" s32 _ZN3paf8PhButton10WidgetTypeEv(void);
+extern "C" s32 _ZN3paf7PhPlane10WidgetTypeEv(void);
+extern "C" s32 _ZN3paf8PhWidget10WidgetTypeEv(void);
+extern "C" void func_0000A164(s32 *, s32, s32);
 
+struct Widget_8E78 : public paf::PhHandler {
+    virtual void v00();
+    virtual s32 GetWidgetType();
+};
+
+struct Self_8E78 {
+    u8 pad0[0xE8];
+    u8 ctx[0xBC];
+    u8 map[0x10];
+};
+
+extern "C" PSJSValue func_00008E78(void *self_p, void *key) {
+    Self_8E78 *self = (Self_8E78 *)self_p;
+    PSJSValue found((PSJSValueImpl *)0);
+    if (func_00008E10(self, key, &found) != 0) {
+        return found;
+    }
+    if (key == 0) {
+        goto ret_undef;
+    }
+    {
+        Widget_8E78 *w = *(Widget_8E78 **)func_0000ED54(key);
+        if (w == 0) {
+            goto ret_undef;
+        }
+        void *obj = 0;
+        s32 t;
+        t = _ZN3paf7PhScene10WidgetTypeEv();
+        if (__builtin_expect(w->GetWidgetType() == t, 1)) {
+            obj = _ZN10PSJSObjectnwEj(0x30);
+            _ZN14Class_000FE1D0C1EPci(obj, self, key);
+        } else {
+            t = _ZN3paf8PhButton10WidgetTypeEv();
+            if (__builtin_expect(w->GetWidgetType() == t, 1)) {
+                obj = _ZN10PSJSObjectnwEj(0x48);
+                _ZN14Class_000FE128C1EPci(obj, self, key);
+            } else {
+                t = _ZN3paf7PhPlane10WidgetTypeEv();
+                if (__builtin_expect(w->GetWidgetType() == t, 1)) {
+                    obj = _ZN10PSJSObjectnwEj(0x2C);
+                    _ZN14Class_000FE160C1EPci(obj, self, key);
+                } else {
+                    t = _ZN3paf8PhWidget10WidgetTypeEv();
+                    if (__builtin_expect(w->GetWidgetType() == t, 1)) {
+                        obj = _ZN10PSJSObjectnwEj(0x28);
+                        _ZN14Class_000FE198C1EPci(obj, self, key);
+                    } else {
+                        goto ret_undef;
+                    }
+                }
+            }
+        }
+        PSJSValueImpl *impl = ((PSJSValueImpl *(*)(void *, void *))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextP10PSJSObject)(self->ctx, obj);
+        *((PSJSValue *(*)(void *, void *))func_0000BBF8)(self->map, &key) = impl;
+        w->SetCallBack(0x100003, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000A164, self);
+        return PSJSValue(impl);
+    }
+ret_undef:
+    return PSJSValue(((PSJSValueImpl *(*)(void *))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext)(self->ctx));
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini", func_00008E78);
+#endif
+
+#if FW_VERSION == 100
+struct Ref_90C0 {
+    virtual ~Ref_90C0();
+    s32 refCount;
+};
+
+struct RCPtr_90C0 {
+    Ref_90C0 *ptr;
+    RCPtr_90C0() {}
+    ~RCPtr_90C0() {
+        if (ptr != 0 && --ptr->refCount <= 0) {
+            delete ptr;
+        }
+    }
+};
+
+struct Val_90C0 {
+    s32 *impl;
+    Val_90C0(s32 *p) : impl(p) {
+        if (impl != 0) {
+            (*impl)++;
+        }
+    }
+    Val_90C0(const Val_90C0 &o) : impl(o.impl) {
+        if (impl != 0) {
+            (*impl)++;
+        }
+    }
+    ~Val_90C0() {}
+};
+
+struct Node_90C0 {
+    u8 pad0[0x10];
+    s32 *val;
+};
+
+struct MapIt_90C0 {
+    Node_90C0 *p;
+    MapIt_90C0() {}
+    MapIt_90C0(Node_90C0 *x) : p(x) {}
+    ~MapIt_90C0() {}
+};
+
+struct Self_90C0 {
+    u8 pad0[0xE8];
+    u8 ctx[0xA4];
+    u8 map[0x10];
+};
+
+extern "C" void _ZN14Class_000FDDA0C1EPcPi(void *, void *, void *);
+
+static inline MapIt_90C0 find_90C0(void *map, s32 *key) {
+    MapIt_90C0 ret;
+    ((void (*)(MapIt_90C0 *, void *, s32 *))func_0000ABA0)(&ret, map, key);
+    return ret;
+}
+
+extern "C" Val_90C0 func_000090C0(Self_90C0 *self, s32 key) {
+    MapIt_90C0 it(0);
+    {
+        MapIt_90C0 f = find_90C0(self->map, &key);
+        it.p = f.p;
+        f.p = 0;
+    }
+    if (it.p != 0) {
+        return Val_90C0(it.p->val);
+    }
+    RCPtr_90C0 rc;
+    ((void (*)(RCPtr_90C0 *, Self_90C0 *, s32))func_0000A614)(&rc, self, key);
+    if (rc.ptr != 0) {
+        void *obj = _ZN10PSJSObjectnwEj(0x20);
+        {
+            RCPtr_90C0 tmp;
+            ((void (*)(RCPtr_90C0 *, RCPtr_90C0 *))func_0000A8D8)(&tmp, &rc);
+            _ZN14Class_000FDDA0C1EPcPi(obj, self, &tmp);
+        }
+        PSJSValueImpl *impl = ((PSJSValueImpl *(*)(void *, void *))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextP10PSJSObject)(self->ctx, obj);
+        *((PSJSValue *(*)(void *, void *))func_0000BBF8)(self->map, &key) = impl;
+        return Val_90C0((s32 *)impl);
+    }
+    return Val_90C0((s32 *)((PSJSValueImpl *(*)(void *))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext)(self->ctx));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_000090C0);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -3311,7 +3470,129 @@ extern "C" s32 func_00009178(paf::View *self, const char *name) {
 INCLUDE_ASM("nonmatchings/pafmini", func_00009178);
 #endif
 
+#if FW_VERSION == 100
+struct Alloc_9234 { Alloc_9234() {} ~Alloc_9234() {} };
+
+struct Str_9234 {
+    char *buf;
+    s32 len;
+    s32 cap;
+    const char *c_str() const { return buf; }
+    Str_9234(const Alloc_9234 & = Alloc_9234()) : buf((char *)&D_000E6030), len(0) {}
+    ~Str_9234() { ((void (*)(Str_9234 *))func_000021EC)(this); }
+};
+
+struct Widget_9234 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2C();
+    virtual void v30();
+    virtual void v34();
+    virtual void v38();
+    virtual void v3C();
+    virtual void v40();
+    virtual void v44();
+    virtual void v48();
+    virtual void v4C();
+    virtual void v50();
+    virtual void v54();
+    virtual void v58();
+    virtual void v5C();
+    virtual void v60();
+    virtual void v64();
+    virtual void v68();
+    virtual void v6C();
+    virtual void v70();
+    virtual void v74();
+    virtual void v78();
+    virtual void v7C();
+    virtual void v80();
+    virtual void v84();
+    virtual void v88();
+    virtual void v8C();
+    virtual void v90();
+    virtual void v94();
+    virtual void v98();
+    virtual void v9C();
+    virtual void vA0();
+    virtual void vA4();
+    virtual void vA8();
+    virtual void vAC();
+    virtual void vB0();
+    virtual void vB4();
+    virtual void vB8(s32, s32);
+};
+
+struct Ev_9234 {
+    u8 pad0[0x1C];
+    void *f1C;
+};
+
+struct View_9234 {
+    u8 pad0[0x50];
+    void *f50;
+    u8 pad54[0x9C];
+    PSJSExec exec;
+};
+
+extern "C" void func_00009234(View_9234 *self, Ev_9234 *ev, u8 *node) {
+    s32 tag = ((u32)node[1] << 8) | node[0];
+    switch (tag) {
+    case 0x400: {
+        void *ref;
+        ((void (*)(void *, u8 *, void **))func_00034270)(self->f50, node, &ref);
+        if (ref != 0) {
+            Str_9234 s1;
+            Str_9234 s2;
+            s32 m = ((s32 (*)(View_9234 *, void *, Str_9234 *, Str_9234 *))func_00008918)(self, ref, &s1, &s2);
+            if (m == 1) {
+                void (*cb)(Ev_9234 *, s32, s32) = (void (*)(Ev_9234 *, s32, s32))((void *(*)(View_9234 *, const char *))func_00009178)(self, s2.c_str());
+                cb(ev, 0, 0);
+            } else if (m == 2) {
+                void *w = ev->f1C;
+                s32 len = sce_paf_private_strlen(s2.c_str()) + 1;
+                char *cp = new char[len];
+                sce_paf_private_memcpy(cp, s2.c_str(), len);
+                self->exec.RegistExec((void (*)(void *, void *, void *, bool))func_00008EC8, cp, self, w, false);
+            }
+        }
+        break;
+    }
+    case 0x407: {
+        void *ref;
+        ((void (*)(void *, u8 *, void **))func_0003419C)(self->f50, node, &ref);
+        if (ref != 0) {
+            Widget_9234 *w = *(Widget_9234 **)func_0000ED54(ref);
+            if (w != 0) {
+                w->vB8(0, 0);
+            } else {
+                sce_paf_private_printf((const char *)&D_000D1410);
+            }
+        }
+        break;
+    }
+    case 0x408: {
+        void *ref;
+        ((void (*)(void *, u8 *, void **))func_0003419C)(self->f50, node, &ref);
+        if (ref != 0) {
+            ((void (*)(View_9234 *, Ev_9234 *, void *))func_00005D80)(self, ev, ref);
+        }
+        break;
+    }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_00009234);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0003366C(s32 res, s32 id, const char *name, s32 *a, s32 *b, s32 *c);
