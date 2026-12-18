@@ -1395,7 +1395,63 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00007084);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+extern "C" {
+    extern const u16 D_00061B08[];
+    extern const char D_00061B18[];
+    const char *_ZN3paf10PhInfoList10WidgetTypeEv(void);
+    s32 func_00001FE0(u16 *, s32, s32, s32, s32);
+}
+
+#define CAST_INFOLIST(W) \
+    (((W) != 0 && ((paf::PhWidget *) (W))->vIsInherit(_ZN3paf10PhInfoList10WidgetTypeEv())) ? (TextWidget5A70 *) (W) : (TextWidget5A70 *) 0)
+
+extern "C" void func_000070BC(void *arg0) {
+    Obj5A70 *self = (Obj5A70 *) arg0;
+    u16 buf[0x100];
+    Info5A70 info;
+    self->f20 = CAST_INFOLIST(self->f14->FindChild("msvideo_opt_info_list", 0));
+    if (self->f20 == NULL) {
+        return;
+    }
+    Global5A70 *g = (Global5A70 *) D_000663E8;
+    if (g == NULL) {
+        return;
+    }
+    List5A70 *list = g->list;
+    if (list == NULL) {
+        return;
+    }
+    s32 idx = g->idx;
+    func_00018EF0(list, idx, &info);
+    {
+        const u16 *title = (idx >= 0 && idx < list->vec.count) ? list->vec[idx].f4 : NULL;
+        self->f20->SetText(Str5A70(title != NULL ? title : (const u16 *) scePaf_BB3CBD19((s32) self->f4, (s32) D_00061B18, -1)), 0xC9);
+    }
+    if (info.flags & 2) {
+        DateTime5A70 dt(info.year, info.month, info.day, info.hour, info.min, 0, 0);
+        _ZN3paf8DateTime6FormatEPwjPKw(&dt, buf, 0x100, D_00061B08);
+        self->f20->SetText(Str5A70(buf), 0x100C9);
+    } else {
+        self->f20->SetText(Str5A70((const u16 *) scePaf_BB3CBD19((s32) self->f4, (s32) D_00061B18, -1)), 0x100C9);
+    }
+    if (info.flags & 8) {
+        _ZN3vsh20FormatFileSizeStringEPwij(buf, 0x100, info.size);
+        self->f20->SetText(Str5A70(buf), 0x200C9);
+    } else {
+        self->f20->SetText(Str5A70((const u16 *) scePaf_BB3CBD19((s32) self->f4, (s32) D_00061B18, -1)), 0x200C9);
+    }
+    if (info.flags & 4) {
+        s32 *w = (s32 *) info.pad10;
+        func_00001FE0(buf, 0x100, w[0], w[1], w[2]);
+        self->f20->SetText(Str5A70(buf), 0x300C9);
+    } else {
+        self->f20->SetText(Str5A70((const u16 *) scePaf_BB3CBD19((s32) self->f4, (s32) D_00061B18, -1)), 0x300C9);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000070BC);
+#endif
 #endif
 
 #if FW_VERSION < 260
