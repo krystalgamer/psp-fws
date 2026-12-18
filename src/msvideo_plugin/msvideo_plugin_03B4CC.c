@@ -571,7 +571,78 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003C284);
 #endif
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+struct Obj2F36C;
+extern "C" {
+s32 func_0002F36C(Obj2F36C *);
+s32 func_00033DBC(void *, u32);
+void func_0003E654(void *, u32 *, s32);
+s32 func_000491EC(void *, void *);
+s32 func_0003C704(void *, void *, u32);
+void func_0003EF80(void *, u32);
+}
+
+extern "C" s32 func_0002F0D4(void *arg0, u32 *arg1, void *arg2) {
+    u32 i;
+    u32 j;
+    s32 ret;
+    if (arg0 == 0) {
+        return 0x500F;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x84) == 0) {
+        if (func_0002F36C((Obj2F36C *)arg0) != 0) {
+            return 1;
+        }
+    }
+    void **arr = (void **)func_00041908(M2C_FIELD(arg0, u32 *, 8) * 4);
+    if (arr == 0) {
+        return 1;
+    }
+    for (i = 0; i < M2C_FIELD(arg0, u32 *, 8); i++) {
+        u8 *trak = (u8 *)func_00042278(arg0, i);
+        u8 *stbl = (u8 *)func_00041908(0x10C);
+        if (stbl == 0) {
+            for (j = 0; j < i; j++) {
+                func_00033DBC(&arr[j], 0x7374626C);
+            }
+            func_00041C08(arr);
+            return 1;
+        }
+        M2C_FIELD(stbl, u32 *, 0) = 8;
+        M2C_FIELD(stbl, u32 *, 4) = 0x7374626C;
+        M2C_FIELD(stbl, u32 *, 0x104) = (u32)func_00042278(arg0, i);
+        u32 tmp;
+        func_0003E654(trak + 0x178, &tmp, 0);
+        if (tmp < arg1[i]) {
+            arg1[i] = tmp;
+        }
+        func_000491EC(stbl, arg2);
+        stbl[0xFC] = 1;
+        ret = func_0003C704(trak + 0x178, stbl, arg1[i]);
+        if (ret != 0) {
+            for (j = 0; j < i; j++) {
+                func_00033DBC(&arr[j], 0x7374626C);
+            }
+            func_00033DBC(stbl, 0x7374626C);
+            func_00041C08(arr);
+            return ret;
+        }
+        arr[i] = stbl;
+    }
+    for (i = 0; i < M2C_FIELD(arg0, u32 *, 8); i++) {
+        u8 *trak = (u8 *)func_00042278(arg0, i);
+        M2C_FIELD(trak, void **, 0x284) = arr[i];
+    }
+    func_00041C08(arr);
+    for (i = 0; i < M2C_FIELD(arg0, u32 *, 8); i++) {
+        if (arg1[i] != 0) {
+            u8 *trak = (u8 *)func_00042278(arg0, i);
+            func_0003EF80(trak + 0x178, arg1[i] - 1);
+        }
+    }
+    return 0;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0002F0D4);
 #endif
 
