@@ -6261,7 +6261,11 @@ void func_0003ECC8(struct Unk_func_0001E4F0_0 *arg0);
 s32 func_0003F488(void);
 void func_0003F58C(s32 arg0);
 s32 func_0003F624(s32 arg0);
+#if FW_VERSION == 100
+void func_0003F784(int, int);
+#else
 M2C_UNK func_0003F784(M2C_UNK, M2C_UNK);
+#endif
 void func_0003F904(void);
 void func_0003F924(void);
 s32 func_0003FC2C(s32 arg0, s32 arg1);

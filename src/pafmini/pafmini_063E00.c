@@ -1991,7 +1991,36 @@ extern "C" s32 func_00068010(TextFont100 *self, const float *kern, u16 c1, u16 c
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00068010);
 #endif
 
+#if FW_VERSION == 100
+struct WStr_512A8 {
+    u8 *ptr;
+};
+
+extern "C" s32 func_000512A8(s32 a0, const void *str_p, s32 start_s, s32 end_s, Cfg_65F6C *a4, s32 a5) {
+    const WStr_512A8 *str = (const WStr_512A8 *)str_p;
+    u32 start = (u32)start_s;
+    u32 end = (u32)end_s;
+    s32 total = 0;
+    u16 cur = *(u16 *)(str->ptr + (start << 1));
+    u32 i = start;
+    while (i < end) {
+        u32 next_i = i + 1;
+        u16 next = *(u16 *)(str->ptr + (next_i << 1));
+        s32 w;
+        if (func_000414B0(a4, a0, cur, 0, 0, &w) != 0) {
+            total += w;
+            if (i < end - 1) {
+                total += func_00068010((TextFont100 *)a4, (const float *)a5, cur, next);
+            }
+        }
+        cur = next;
+        i = next_i;
+    }
+    return total;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_000512A8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_000681A8);
 
