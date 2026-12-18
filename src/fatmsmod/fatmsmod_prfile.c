@@ -1320,7 +1320,108 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00009018);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000FDA0);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_000090A8(u32 startClus, u32 *outClus) {
+    u32 off;
+    u32 sector;
+    u32 entry;
+    u32 cl;
+    u32 total;
+    u32 checked;
+    u32 stride;
+    u32 bufBytes;
+    u32 step;
+    u8 *fatBuf;
+
+    step = D_0002790C.unk18;
+    if (D_00019E14[D_00019E0C - 'A'] < 0 && (D_00019E14[D_00019E0C - 'A'] & 0x7FFFFFFF) == 0) {
+        *outClus = 0;
+        return -1;
+    }
+    total = D_0001BCC4.clusterCount - 2;
+    if (startClus >= 2 && startClus < D_0001BCC4.clusterCount) {
+        cl = startClus;
+    } else {
+        cl = D_00027CC4[D_00019E0C - 'A'];
+        if (cl >= D_0001BCC4.clusterCount) {
+            cl = 2;
+        }
+    }
+    stride = (D_000276E4->flags & 0x1000) ? 4 : 2;
+    if (D_000276E4->flags & 0x9000) {
+        fatBuf = D_000276E4->fatBuf;
+        checked = 0;
+        bufBytes = D_0001BCC4.cacheSectors * D_0002790C.bytesPerSector;
+        off = bufBytes;
+        while (checked < total) {
+            while (1) {
+                u32 skip;
+                if (cl >= D_0001BCC4.clusterCount) {
+                    cl = 2;
+                    off = bufBytes;
+                }
+                if (D_00019E24 != 0 || func_00009018(cl) != 0) {
+                    break;
+                }
+                skip = step - cl % step;
+                cl += skip;
+                checked += skip;
+                if (off < bufBytes) {
+                    off += skip * stride;
+                }
+            }
+            if (off >= bufBytes) {
+                if (func_00008314(cl, &off, &sector) == -1) {
+                    goto fail;
+                }
+            }
+            if (D_000276E4->flags & 0x8000) {
+                entry = *(u16 *)(fatBuf + off);
+            } else {
+                entry = *(u32 *)(fatBuf + off);
+            }
+            off += stride;
+            if (entry == 0) {
+                break;
+            }
+            cl++;
+            if (cl >= D_0001BCC4.clusterCount) {
+                cl = 2;
+                if (D_00019E24 != 0) {
+                    goto fail;
+                }
+                off = bufBytes;
+            }
+            checked++;
+        }
+    } else {
+        checked = 0;
+        while (checked < total) {
+            if (func_000086E8(cl, &entry) == -1) {
+                goto fail;
+            }
+            if (entry == 0) {
+                break;
+            }
+            cl++;
+            checked++;
+            if (cl >= D_0001BCC4.clusterCount) {
+                cl = 2;
+                if (D_00019E24 != 0) {
+                    goto fail;
+                }
+            }
+        }
+    }
+    if (__builtin_expect(checked >= total, 0)) {
+fail:
+        *outClus = 0;
+        return -1;
+    }
+    *outClus = cl;
+    return 0;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000090A8);
 #endif
 
