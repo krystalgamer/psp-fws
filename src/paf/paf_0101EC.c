@@ -1577,7 +1577,80 @@ extern "C" Val_13E1C func_00013E1C(Mgr_13E1C *self, void *a1, void *a2, s32 a3, 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00013E1C);
 #endif
 
+#if FW_VERSION == 100
+struct DispatchLock_13F60 {
+    s32 state;
+    DispatchLock_13F60() { state = sceKernelSuspendDispatchThread(); }
+    ~DispatchLock_13F60() { sceKernelResumeDispatchThread(state); }
+};
+
+struct Val_13F60 {
+    u32 f0;
+    s32 type;
+    void *ptr;
+};
+
+struct ListNode_13F60 {
+    ListNode_13F60 *prev;
+    ListNode_13F60 *next;
+    Val_13F60 *val;
+};
+
+struct ListIt_13F60 {
+    ListNode_13F60 *node;
+    ListIt_13F60() {}
+    ListIt_13F60(ListNode_13F60 *n) : node(n) {}
+    bool operator!=(const ListIt_13F60 &o) const { return node != o.node; }
+    ListIt_13F60 &operator++() { node = node->next; return *this; }
+    Val_13F60 *operator*() const { return node->val; }
+} __attribute__((aligned(16)));
+
+struct List_13F60 {
+    ListNode_13F60 *head;
+    ListIt_13F60 begin() { return ListIt_13F60(head->next); }
+    ListIt_13F60 end() { return ListIt_13F60(head); }
+};
+
+struct Owner_13F60 {
+    u8 pad0[0x20];
+    List_13F60 list;
+};
+
+struct Ctx_13F60 {
+    u8 pad0[0xEC];
+    Val_13F60 *fEC;
+};
+
+static inline ListIt_13F60 erase_13F60(List_13F60 *lst, ListIt_13F60 it) {
+    ListIt_13F60 ret;
+    ((void (*)(ListIt_13F60 *, List_13F60 *, ListIt_13F60 *))func_00014C08)(&ret, lst, &it);
+    return ret;
+}
+
+static inline void *getPtr_13F60(Val_13F60 *v) {
+    if (v != 0 && v->type == 9) {
+        return v->ptr;
+    }
+    return 0;
+}
+
+extern "C" void func_00013F60(void *self, void *ctx_p, void *, bool flag) {
+    if (!flag) {
+        return;
+    }
+    Ctx_13F60 *ctx = (Ctx_13F60 *)ctx_p;
+    DispatchLock_13F60 lock;
+    Owner_13F60 *o = (Owner_13F60 *)getPtr_13F60(ctx->fEC);
+    for (ListIt_13F60 it = o->list.begin(); it != o->list.end(); ++it) {
+        if (self == getPtr_13F60(*it)) {
+            erase_13F60(&o->list, it);
+            break;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00013F60);
+#endif
 
 #if FW_VERSION == 100
 struct Node_14048 {

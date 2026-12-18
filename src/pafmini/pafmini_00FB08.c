@@ -1579,7 +1579,84 @@ extern "C" Val_12FF0 func_00012FF0(Mgr_12FF0 *self, void *a1, void *a2, s32 a3, 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00012FF0);
 #endif
 
+#if FW_VERSION == 100
+struct DispatchLock_1312C {
+    s32 state;
+    DispatchLock_1312C() { state = sceKernelSuspendDispatchThread(); }
+    ~DispatchLock_1312C() { sceKernelResumeDispatchThread(state); }
+};
+
+struct Val_1312C {
+    u32 f0;
+    s32 type;
+    void *ptr;
+};
+
+struct ListNode_1312C {
+    ListNode_1312C *prev;
+    ListNode_1312C *next;
+    Val_1312C *val;
+};
+
+struct ListIt_1312C {
+    ListNode_1312C *node;
+    ListIt_1312C() {}
+    ListIt_1312C(ListNode_1312C *n) : node(n) {}
+    bool operator!=(const ListIt_1312C &o) const { return node != o.node; }
+    ListIt_1312C &operator++() { node = node->next; return *this; }
+    Val_1312C *operator*() const { return node->val; }
+} __attribute__((aligned(16)));
+
+struct List_1312C {
+    ListNode_1312C *head;
+    ListIt_1312C begin() { return ListIt_1312C(head->next); }
+    ListIt_1312C end() { return ListIt_1312C(head); }
+};
+
+struct Owner_1312C {
+    u8 pad0[0x20];
+    List_1312C list;
+};
+
+struct Ctx_1312C {
+    u8 pad0[0xEC];
+    Val_1312C *fEC;
+};
+
+struct N13DC8;
+struct L13DC8;
+extern "C" N13DC8 **func_00013DC8(N13DC8 **, L13DC8 *, N13DC8 **);
+
+static inline ListIt_1312C erase_1312C(List_1312C *lst, ListIt_1312C it) {
+    ListIt_1312C ret;
+    ((void (*)(ListIt_1312C *, List_1312C *, ListIt_1312C *))func_00013DC8)(&ret, lst, &it);
+    return ret;
+}
+
+static inline void *getPtr_1312C(Val_1312C *v) {
+    if (v != 0 && v->type == 9) {
+        return v->ptr;
+    }
+    return 0;
+}
+
+extern "C" void func_0001312C(void *self, void *ctx_p, void *, bool flag) {
+    if (!flag) {
+        return;
+    }
+    Ctx_1312C *ctx = (Ctx_1312C *)ctx_p;
+    DispatchLock_1312C lock;
+    Owner_1312C *o = (Owner_1312C *)getPtr_1312C(ctx->fEC);
+    for (ListIt_1312C it = o->list.begin(); it != o->list.end(); ++it) {
+        if (self == getPtr_1312C(*it)) {
+            erase_1312C(&o->list, it);
+            break;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0001312C);
+#endif
 
 #if FW_VERSION == 100
 struct Node_13208 {
