@@ -2244,7 +2244,166 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00099E84);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" vec4 &func_0008A5F8(vec4 &, const vec4 &);
+extern "C" void func_000A4B28(vec4 *, const vec4 *, const vec4 *);
+
+struct SubWidget_9A080 : public paf::PhHandler {
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2C();
+    virtual void v30();
+    virtual void v34();
+    virtual void v38();
+    virtual void v3C();
+    virtual void v40();
+    virtual void v44();
+    virtual void v48();
+    virtual void v4C();
+    virtual void v50_pad();
+    virtual void v50(const vec4 &);
+    virtual void v54(s32, float);
+};
+
+struct Widget_9A080 : public paf::PhWidget {
+    u8 pad330[0xC];
+    SubWidget_9A080 *f33C;
+};
+
+struct Drawable_9A080 {
+    virtual void v00();
+    virtual void v04();
+    virtual s32 v08(const paf::PhWidget *, const vec4 &);
+    u8 pad04[0xC];
+    float f10;
+};
+
+struct Appear_9A080 {
+    void *vptr;
+    Widget_9A080 *widget;
+    u8 pad08[0x18];
+    u8 f20[0xC0];
+    Drawable_9A080 *fE0;
+    u8 padE4[0xC];
+    u8 fF0[0xC0];
+    Drawable_9A080 *f1B0;
+    u8 pad1B4[0xC];
+    u8 f1C0[0xC0];
+    Drawable_9A080 *f280;
+    Drawable_9A080 *f284;
+    Drawable_9A080 *f288;
+    u8 pad28C[0x34];
+    u8 f2C0[0x3C0];
+    u8 f680[0xC0];
+    Drawable_9A080 *f740;
+    u8 pad744[0xC];
+    u8 f750[0xC0];
+    u8 f810[0xC0];
+    u8 f8D0[0x3C0];
+    u8 fC90[0xC0];
+    Drawable_9A080 *fD50;
+    Drawable_9A080 *fD54;
+    Drawable_9A080 *fD58;
+    Drawable_9A080 *fD5C;
+    Drawable_9A080 *fD60;
+    Drawable_9A080 *fD64;
+    Drawable_9A080 *fD68;
+    Drawable_9A080 *fD6C;
+    u8 padD70[0x7C4];
+    s32 f1534;
+    u8 pad1538[0x28];
+    vec4 f1560;
+    vec4 f1570;
+    vec4 f1580;
+    vec4 f1590;
+    vec4 f15A0;
+};
+
+extern "C" void func_0009A080(Appear_9A080 *self) {
+    Widget_9A080 *w = self->widget;
+    if (w == 0) {
+        return;
+    }
+    vec4 col = *(vec4 *)((char *)w + 0x210);
+    col.w *= *(float *)((char *)w + 0x208);
+    func_0008A5F8(col, self->f1534 == 1 ? self->f1560 : self->f1570);
+    ((void (*)(void *, paf::PhWidget *, const vec4 *))func_0003E294)(self->f2C0, self->widget, &col);
+    if (__builtin_expect(self->f740 != 0, 0)) {
+        self->f740->v08(self->widget, col);
+    }
+    ((void (*)(void *, paf::PhWidget *, const vec4 *))func_0003E294)(self->f8D0, self->widget, &col);
+    if (__builtin_expect(self->fD50 != 0, 0)) {
+        self->fD50->v08(self->widget, col);
+    }
+    if (__builtin_expect(self->fE0 != 0, 0)) {
+        self->fE0->v08(self->widget, col);
+    }
+    ((paf::PhSPrim *)self->f20)->Render(self->widget, col);
+    if (__builtin_expect(self->f1B0 != 0, 0)) {
+        self->f1B0->v08(self->widget, col);
+    }
+    if (__builtin_expect(self->fD64 != 0, 0)) {
+        self->fD64->v08(self->widget, col);
+    }
+    if (__builtin_expect(self->fD68 != 0, 0)) {
+        self->fD68->v08(self->widget, col);
+    }
+    if (__builtin_expect(self->fD6C != 0, 0)) {
+        self->fD6C->v08(self->widget, col);
+    }
+    if (__builtin_expect(self->fD58 != 0, 0)) {
+        self->fD58->v08(self->widget, col);
+    }
+    if (__builtin_expect(self->fD5C != 0, 0)) {
+        self->fD5C->v08(self->widget, col);
+    }
+    if (__builtin_expect(self->fD60 != 0, 0)) {
+        self->fD60->v08(self->widget, col);
+    }
+    ((paf::PhSPrim *)self->f750)->Render(self->widget, col);
+    ((paf::PhSPrim *)self->f1C0)->Render(self->widget, col);
+    func_0008A5F8(col, self->f15A0);
+    func_0008A5F8(col, self->f1534 == 1 ? self->f1580 : self->f1590);
+    ((paf::PhSPrim *)self->f680)->Render(self->widget, col);
+    ((paf::PhSPrim *)self->f810)->Render(self->widget, col);
+    ((paf::PhSPrim *)self->fF0)->Render(self->widget, col);
+    if (__builtin_expect(self->f280 != 0, 0)) {
+        self->f280->v08(self->widget, col);
+    }
+    if (__builtin_expect(self->f284 != 0, 0)) {
+        self->f284->v08(self->widget, col);
+    }
+    if (__builtin_expect(self->f288 != 0, 0)) {
+        self->f288->v08(self->widget, col);
+        if (self->widget->f33C != 0) {
+            vec4 v10, v20, v30;
+            ((s32 (*)(void *, s32, vec4 *))func_00049EAC)(self->f288, 0x25, &v10);
+            SubWidget_9A080 *sub = self->widget->f33C;
+            func_000A4B28(&v30, &v10, &self->f15A0);
+            func_000A4B28(&v20, &v30, self->f1534 == 1 ? &self->f1580 : &self->f1590);
+            sub->v50(v20);
+            sub->KillTimerCB(0x1000002);
+            sub = self->widget->f33C;
+            sub->v54(1, self->f288->f10);
+            sub->KillTimerCB(0x1000003);
+        }
+    }
+    ((paf::PhSPrim *)self->fC90)->Render(self->widget, col);
+    if (__builtin_expect(self->fD54 != 0, 0)) {
+        self->fD54->v08(self->widget, col);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009A080);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00083BC8);
 
