@@ -3599,6 +3599,7 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00042738);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00042760);
 
+#if FW_VERSION != 100
 typedef struct { s32 a, b, c, d; } W4;
 typedef struct { u8 pad[0x10]; u8 x10; } W5;
 extern W4 D_00045B50;
@@ -4009,4 +4010,5 @@ void func_000152E8(void *arg0, u32 arg1) {
         func_00015334((s32) arg0, temp_v1, M2C_FIELD(arg0, s32 *, 0x40), M2C_FIELD(arg0, s32 *, 0x44), M2C_FIELD(arg0, s32 *, 0x48));
     }
 }
+#endif
 #endif

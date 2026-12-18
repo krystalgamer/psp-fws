@@ -3186,7 +3186,11 @@ void func_00013AAC(s32 **arg0);
 void func_00013AD8(s32 **arg0);
 void func_00013B04(s32 **arg0);
 s32 func_00013B44(s32 arg0);
+#if FW_VERSION == 100
+void func_000144B8(s32);
+#else
 s32 func_000144B8(s32);
+#endif
 void func_00014C70(void);
 #if FW_VERSION == 100
 void func_00015014(s32, s32, s32);
