@@ -6426,7 +6426,88 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0001100C);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+struct Item110C8 {
+    virtual s32 IsType(s32);
+    virtual s32 v04();
+    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
+    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
+    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
+    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
+    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
+    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
+    virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74();
+    virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84();
+    virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94();
+    virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4();
+    virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4();
+    virtual void vB8(); virtual void vBC(); virtual void vC0(); virtual void vC4();
+    virtual s32 vC8();
+    u8 pad[0x340 - 4];
+    u8 f340;
+    u8 pad341[0x13];
+    s32 f354;
+};
+struct Sub448_110C8 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void vA(); virtual void vB();
+    virtual void vC(); virtual void vD(); virtual void vE(); virtual void vF();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(); virtual void v19(); virtual void v1A(); virtual void v1B();
+    virtual void v1C(); virtual void v1D(); virtual void v1E(); virtual void v1F();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v2A(); virtual void v2B();
+    virtual void vB0(s32, s32);
+};
+struct Obj110C8 : public paf::PhWidget {
+    u8 pad[0x410 - sizeof(paf::PhWidget)];
+    Item110C8 *tab[0xE];
+    Sub448_110C8 *f448;
+};
+extern s32 D_000495D4;
+
+static inline Item110C8 *cast_110C8(Item110C8 *it, Item110C8 *&slot) {
+    if (__builtin_expect(it != NULL, 0)) {
+        if (it->IsType(D_000495D4)) {
+            return slot;
+        }
+    }
+    return NULL;
+}
+
+extern "C" void func_000110C8(void *selfArg, s32 idx, void *arg2) {
+    Obj110C8 *self = (Obj110C8 *) selfArg;
+    if ((u32) idx >= 0xE) {
+        return;
+    }
+    s32 w = (s32) self->tab[idx];
+    if (w == 0) {
+        return;
+    }
+    ((Item110C8 *) w)->f340 = 1;
+    if (idx == 6) {
+        self->SetTimeout(0x1000009, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *)) func_0001100C, 0);
+    } else if (idx == 5) {
+        self->SetTimeout(0x100000A, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *)) func_0001100C, 0);
+    }
+    if (self->tab[idx]->v04() == D_000495D4) {
+        Item110C8 *x = cast_110C8(self->tab[idx], self->tab[idx]);
+        if (x != NULL) {
+            x->f354 ^= 1;
+            s32 val = x->vC8();
+            self->f448->vB0(val, 0);
+        }
+    }
+    paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+    ev.unk8 = idx;
+    self->DoCallBack(0x80001, &ev);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000110C8);
+#endif
 
 #if FW_VERSION == 100
 struct Item_11254 {
