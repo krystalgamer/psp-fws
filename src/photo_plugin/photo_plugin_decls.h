@@ -4229,7 +4229,7 @@ void func_000181BC(void **arg0, s32 arg1, s32 arg2);
 M2C_UNK func_000181D4(void *);
 void func_000182F8(void *arg0);
 void func_000182F8_v100(void *arg0);
-void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on, s32 a, s32 b);
+void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on, u8 a, s32 b);
 s32 func_00018610(s32);
 M2C_UNK func_000186D0(void *, M2C_UNK);
 void func_00018AE0(void *arg0);

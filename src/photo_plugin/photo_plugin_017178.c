@@ -1269,7 +1269,66 @@ void func_000182F8(void *arg0) {
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000182F8);
 #endif
 
+#if FW_VERSION == 100
+extern char D_000301D4[], D_00030244[], D_0003025C[], D_00030274[], D_0003028C[], D_000302A8[], D_000302C0[];
+extern "C" {
+paf::PhWidget *func_00010A38(const char *name, bool on);
+void func_0001D564(void *);
+void _ZN12Str_0000389CD1Ev(void *);
+}
+
+struct VStrAlloc183B8 { ~VStrAlloc183B8() {} };
+struct VStr183B8 : public VStr {
+    VStr183B8(const char *s, const VStrAlloc183B8 & = VStrAlloc183B8()) {
+        buf = &PRX_ZERO;
+        len = 0;
+        Assign(s);
+    }
+    VStr183B8(const VStr &o) {
+        buf = &PRX_ZERO;
+        len = 0;
+        VStr::operator=(o);
+    }
+    VStr183B8(const VStr183B8 &o) {
+        buf = &PRX_ZERO;
+        len = 0;
+        VStr::operator=(o);
+    }
+    ~VStr183B8() { _ZN12Str_0000389CD1Ev(this); }
+};
+
+static inline VStr183B8 operator+(const VStr183B8 &a, const char *b) {
+    VStr183B8 tmp(a);
+    return VStr183B8(tmp.Append(b, sce_paf_private_strlen(b)));
+}
+
+extern "C" void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on, u8 setTimer, s32 b) {
+    ((paf::View *) D_00031B30)->PageOpen(D_000301D4, 0, 0);
+    func_00010A38(D_00030244, 1);
+    paf::PhWidget *w1 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_0003025C);
+    paf::PhWidget *w2 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030274);
+    paf::PhWidget *w3 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_0003028C);
+    if (w1 != 0 && w2 != 0 && w3 != 0) {
+        w1->SetTexture(((paf::View *) D_00031B30)->GetTexture(name), 0);
+        VStr183B8 s = VStr183B8(name) + D_000302C0;
+        w2->SetTexture(((paf::View *) D_00031B30)->GetTexture(s.buf), 0);
+        w3->SetTexture(((paf::View *) D_00031B30)->GetTexture(s.buf), 0);
+    }
+    ((paf::PhWidget *(*)(const char *, s32)) func_00010A38)(D_000302A8, on);
+    paf::PhWidget *wp = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_000301D4);
+    if (wp != 0) {
+        wp->KillTimerCB(1);
+        if (setTimer != 0) {
+            wp->SetTimeout(1, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00008CA8, (void *) b);
+        }
+    }
+    if (*((u8 *) p + 0x1E) != 0) {
+        func_0001D564(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000183B8);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00004AB0);
