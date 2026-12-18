@@ -828,7 +828,95 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00005678);
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00005B2C);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+typedef struct {
+    u8 htype;
+    u8 len;
+    u8 pad[2];
+    u8 *data;
+} SceNetDhcpCid;
+
+static inline u32 dhcp_make_xid(const u16 *hwaddr) {
+    u16 hw[8];
+    u32 now;
+    __builtin_memcpy(hw, hwaddr, 6);
+    now = sceNetGetSystemClockSec();
+    u16 hi = func_00005E90(hw, 6);
+    u16 lo = func_00005E90((u16 *)&now, 2);
+    return (hi << 16) + lo;
+}
+
+s32 func_000060AC(SceNetDhcpCtx *dc) {
+    char msg[0x100];
+    char ipstr[0x10];
+    SceNetDhcpFrame *tx;
+    SceNetDhcpOptCfg *opt;
+    SceNetBootp *bp;
+    s32 idx;
+    s32 mlen;
+    s32 ret = 0x80410586;
+
+    tx = &dc->tx;
+    memset(dc->unkBD8, 0, dc->pktLen + 2);
+    strcpy(msg, "I'm no longer need the IP address (");
+    mlen = 35;
+    if (sceNetInetInetNtop(2, &dc->lease->yiaddr, ipstr, 16) != NULL) {
+        strcpy(&msg[35], ipstr);
+        mlen = strlen(ipstr) + 35;
+    }
+    strcpy(&msg[mlen], ")");
+
+    tx->bootp[0] = 1;
+    tx->bootp[1] = dc->htype;
+    tx->bootp[2] = dc->hlen;
+    ((SceNetBootp *)tx->bootp)->xid = dhcp_make_xid((const u16 *)dc->hwaddr);
+
+    bp = (SceNetBootp *)tx->bootp;
+    bp->ciaddr = dc->lease->yiaddr.s_addr;
+    memcpy(bp->chaddr, dc->hwaddr, bp->hlen);
+
+    __builtin_memcpy(((SceNetBootp *)tx->bootp)->options, D_00010ADC, 4);
+    ((SceNetBootp *)tx->bootp)->options[4] = 0x35;
+    ((SceNetBootp *)tx->bootp)->options[5] = 1;
+    ((SceNetBootp *)tx->bootp)->options[6] = 7;
+    idx = 7;
+
+    opt = &dc->opt;
+    if (opt->clientId != NULL) {
+        if (idx + ((SceNetDhcpCid *)opt->clientId)->len + 3 < 0x138) {
+            ((SceNetBootp *)tx->bootp)->options[idx++] = 0x3D;
+            ((SceNetBootp *)tx->bootp)->options[idx++] = ((SceNetDhcpCid *)opt->clientId)->len + 1;
+            ((SceNetBootp *)tx->bootp)->options[idx++] = ((SceNetDhcpCid *)opt->clientId)->htype;
+            memcpy(&((SceNetBootp *)tx->bootp)->options[idx], ((SceNetDhcpCid *)opt->clientId)->data,
+                   ((SceNetDhcpCid *)opt->clientId)->len);
+            idx += ((SceNetDhcpCid *)opt->clientId)->len;
+        }
+    }
+
+    if (dc->lease->unk3E8 == 0 || __builtin_expect(idx + 6 >= 0x138, 0)) {
+        return ret;
+    }
+
+    ((SceNetBootp *)tx->bootp)->options[idx] = 0x36;
+    idx++;
+    ((SceNetBootp *)tx->bootp)->options[idx] = 4;
+    idx++;
+    __builtin_memcpy(&((SceNetBootp *)tx->bootp)->options[idx], &dc->lease->unk3E8, 4);
+    idx += 4;
+
+    if ((u32)(idx + strlen(msg) + 2) < 0x138) {
+        ((SceNetBootp *)tx->bootp)->options[idx] = 0x38;
+        idx++;
+        ((SceNetBootp *)tx->bootp)->options[idx] = strlen(msg);
+        idx++;
+        memcpy(&((SceNetBootp *)tx->bootp)->options[idx], msg, strlen(msg));
+        idx += strlen(msg);
+    }
+
+    ((SceNetBootp *)tx->bootp)->options[idx] = 0xFF;
+    return 0;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000060AC);
 #endif
 
@@ -965,7 +1053,7 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00008300);
 INCLUDE_RODATA("nonmatchings/pspnet_apctl_006340", D_000080F0);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION > 100 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/pspnet_apctl_006340", D_000080AC);
 
 INCLUDE_RODATA("nonmatchings/pspnet_apctl_006340", D_000080D0);
