@@ -976,7 +976,124 @@ INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000CB1C8);
 INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000CB2F0);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+extern const char D_001992B0[];
+void func_000EE258(void *, void *, void *);
+}
+
+struct Surf_CB458 {
+    void **vtbl;
+    s32 ref;
+};
+
+struct SurfPtr_CB458 {
+    Surf_CB458 *p;
+    inline SurfPtr_CB458() { func_0000C344((s32 *)&p, 0); }
+    inline ~SurfPtr_CB458() {
+        if (p != 0 && --p->ref <= 0) {
+            ((void (*)(Surf_CB458 *))p->vtbl[1])(p);
+        }
+    }
+};
+
+struct WStr_CB458 {
+    void *buf;
+    s32 len;
+    u8 pad[0x1C];
+    inline WStr_CB458() : buf(&D_001ABCF4), len(0) {}
+    inline ~WStr_CB458() { ((void (*)(void *))func_0000C450)(this); }
+};
+
+struct Pack_CB458 {
+    SurfPtr_CB458 s0;
+    SurfPtr_CB458 s1;
+    SurfPtr_CB458 s2;
+    WStr_CB458 str;
+};
+
+struct Vec4_CB458 {
+    float x, y, z, w;
+    inline Vec4_CB458(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+};
+
+struct Widget_CB458 {
+    void **vtbl;
+    u8 pad[0x34C];
+    inline Widget_CB458(void *parent, void *appear) {
+        func_000EE258(this, parent, appear);
+    }
+};
+
+struct PhText_CB458 {
+    void **vtbl;
+    u8 pad[0x33C];
+    inline PhText_CB458(void *parent, void *appear) {
+        _ZN3paf6PhTextC1EPNS_8PhWidgetEPNS_8PhAppearE(this, (paf::PhWidget *)parent, appear);
+    }
+};
+
+struct SubEC_CB458 {
+    u8 pad[0x4C];
+    float f4C;
+    float f50;
+    float f54;
+    float f58;
+};
+
+struct Self_CB458 {
+    u8 pad0[0x80];
+    s32 f80;
+    void *f84;
+    u8 pad88[0x10];
+    Widget_CB458 *f98;
+    PhText_CB458 *f9C;
+    u8 fA0[0x4C];
+    SubEC_CB458 *fEC;
+};
+
+extern "C" s32 func_000CB458(Self_CB458 *self) {
+    do {
+        Pack_CB458 pk;
+        if (self->f80 == 0) {
+            break;
+        }
+        if (self->f98 != 0) {
+            break;
+        }
+        self->f98 = new Widget_CB458(self->f84, 0);
+        if (D_001A5BA4 != 0) {
+            ((void (*)(void *))D_001A5BA4)(&pk);
+        }
+        ((void (*)(void *, void *))func_000CC8B0)(self->fA0, &pk.str);
+        Widget_CB458 *w = self->f98;
+        if (w == 0) {
+            break;
+        }
+        Vec4_CB458 v(self->fEC->f50, self->fEC->f54, self->fEC->f58, 1.0f);
+        ((void (*)(Widget_CB458 *, const Vec4_CB458 *))w->vtbl[0x58 / 4])(w, &v);
+        _ZN3paf9PhHandler11KillTimerCBEi((int)w, 0x1000004);
+        ((void (*)(Widget_CB458 *, SurfPtr_CB458 *, s32))self->f98->vtbl[0xA8 / 4])(self->f98, &pk.s0, 1);
+        ((void (*)(Widget_CB458 *, SurfPtr_CB458 *, s32))self->f98->vtbl[0xA8 / 4])(self->f98, &pk.s1, 2);
+        ((void (*)(Widget_CB458 *, SurfPtr_CB458 *, s32))self->f98->vtbl[0xA8 / 4])(self->f98, &pk.s2, 3);
+        PhText_CB458 *t = new PhText_CB458(self->f84, 0);
+        self->f9C = t;
+        if (t != 0) {
+            ((void (*)(PhText_CB458 *, WStr_CB458 *, s32))t->vtbl[0xB0 / 4])(t, &pk.str, 0);
+            ((void (*)(PhText_CB458 *, s32, s32))self->f9C->vtbl[0x6C / 4])(self->f9C, 0xF, 0x70);
+            ((void (*)(PhText_CB458 *, s32, s32))self->f9C->vtbl[0x6C / 4])(self->f9C, 0x24, 0);
+            ((void (*)(PhText_CB458 *, s32, float))self->f9C->vtbl[0x70 / 4])(self->f9C, 0x1B, self->fEC->f4C);
+        }
+        char buf[0x20];
+        sce_paf_private_sprintf(buf, D_001992B0);
+        ((void (*)(void *, const char *))func_0000202C)((u8 *)self->f98 + 4, buf);
+        return 1;
+    } while (0);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000CB458);
+#endif
 
 void func_000CB824(s32 arg0) {
     func_000CC8B0(arg0 + 0xAC);
