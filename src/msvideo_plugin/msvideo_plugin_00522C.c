@@ -8240,7 +8240,161 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00012270);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000109E4);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010E3C);
+struct VObj76C_10E3C {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual s32 v0C(s32, s32, s32, s32, s32, s32, s32, s32, bool);
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C(s32, s32);
+    virtual s32 v20(s32 *, s32 *);
+};
+struct VObj7AC_10E3C {
+    virtual void v0();
+    virtual void v4();
+    virtual s32 v08();
+};
+struct Sub40_10E3C {
+    u8 pad0[0x60];
+    volatile s32 state;
+    u8 pad64[0x84];
+    s32 fE8;
+    s32 GetState() const { return state; }
+    s32 GetFE8() const { return fE8; }
+};
+struct PlayObj10E3C {
+    u8 pad0[0x40];
+    Sub40_10E3C sub40;
+    u8 pad12C[0x178 - 0x40 - sizeof(Sub40_10E3C)];
+    u8 sub178[0x88];
+    u8 sub200[0x56C];
+    VObj76C_10E3C *v76c;
+    u8 pad770[0x3C];
+    VObj7AC_10E3C *v7ac;
+    u8 pad7B0[0x8];
+    volatile s32 f7B8;
+    u8 pad7BC[0x58];
+    u8 f814;
+};
+extern "C" s32 func_00012994(s32);
+extern "C" s32 func_00020064(s32, s32);
+extern "C" void func_000227AC(void *);
+extern "C" void func_00021B08(void *);
+extern "C" s32 func_0002715C(s32, s32);
+extern "C" void func_00027090(void *, s32);
+extern "C" void func_000228E0(void *, s32);
+
+extern "C" s32 func_00010E3C(void *selfArg, s32 title, s32 chapter, s32 startMode, s32 playMode, S40 param) {
+    PlayObj10E3C *self = (PlayObj10E3C *) selfArg;
+    if (title == 0) {
+        return 1;
+    }
+    switch (startMode) {
+    case 0:
+        break;
+    case 1:
+        func_00012994((s32) self);
+        break;
+    case 2:
+        self->f814 = 0;
+        break;
+    }
+    Sub40_10E3C *sub40 = &self->sub40;
+    s32 curState = sub40->GetState();
+    if (title == 0 || self->v7ac->v08() < title) {
+        return 1;
+    }
+    s32 curTitle;
+    if (curState == 3) {
+        curTitle = 1;
+    } else {
+        func_00020064((s32) sub40, (s32) &curTitle);
+    }
+    if (title == -1) {
+        title = curTitle;
+    }
+    if (chapter == -1) {
+        if (title != curTitle || curState == 3) {
+            chapter = 1;
+        } else {
+            func_0002011C((s32) sub40, &chapter);
+        }
+    }
+    if (title != curTitle || curState == 3) {
+        if (param.w[4] == -1) {
+            param.w[4] = 1;
+        }
+        if (param.w[8] == -1) {
+            param.w[8] = 1;
+        }
+    }
+    s32 nextState;
+    s32 p48, p4C;
+    switch (playMode) {
+    case 0:
+        self->f7B8 = 2;
+        p4C = 1;
+        p48 = 0;
+        nextState = 0;
+        break;
+    case 1:
+        p4C = 1;
+        self->f7B8 = 0;
+        p48 = 0;
+        nextState = 2;
+        break;
+    case 2:
+        nextState = (curState == 2) ? 2 : 0;
+        self->v76c->v20(&p48, &p4C);
+        break;
+    default:
+        nextState = sub40->GetState();
+        break;
+    }
+    if (curState == 3) {
+        func_000227AC(self->sub178);
+        func_00021B08(self->sub200);
+    } else {
+        func_0002715C((s32) sub40, 0);
+    }
+    func_00027090(sub40, nextState);
+    self->v76c->v1C(p48, p4C);
+    param.w[0] = (u8) param.w[0];
+    param.w[1] = (u8) param.w[1];
+    param.w[2] = (u8) param.w[2];
+    param.w[3] = (u8) param.w[3];
+    param.w[6] = (u8) param.w[6];
+    param.w[7] = (u8) param.w[7];
+    if (title != curTitle || curState == 3) {
+        if ((param.w[0] << 8) + param.w[1] == 0xFFFF) {
+            param.w[1] = 0xFE;
+        }
+        if ((param.w[2] << 8) + param.w[3] == 0xFFFF) {
+            param.w[3] = 0xFE;
+        }
+        if ((param.w[6] << 8) + param.w[7] == 0xFFFF) {
+            param.w[7] = 0xFE;
+        }
+    }
+    if (param.w[8] != -1) {
+        func_000228E0(self->sub178, param.w[8] != 0);
+    }
+    if (self->v76c->v0C(title, chapter, param.w[0], param.w[1], param.w[2], param.w[3], param.w[6], param.w[7], sub40->GetFE8() == 2) == 0) {
+        switch (param.w[4]) {
+        case -1:
+            break;
+        case 0:
+            func_00021D98(self->sub200);
+            break;
+        case 1:
+            func_00021DA8((volatile s32 *) self->sub200);
+            break;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150
