@@ -1341,7 +1341,155 @@ extern "C" void func_0000A934(ObjA934 *self) {
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000A934);
 #endif
 
+#if FW_VERSION == 100
+struct VAllocAC14 {
+    ~VAllocAC14() {}
+};
+
+struct WStrAC14 {
+    char *buf;
+    s32 len;
+    s32 cap;
+    WStrAC14(const u16 *t, const VAllocAC14 &a = VAllocAC14()) : buf(&PRX_ZERO), len(0) {
+        ((void (*)(WStrAC14 *, const u16 *))func_0000BDFC)(this, t);
+    }
+    ~WStrAC14() { ((VWStr *)this)->~VWStr(); }
+};
+
+struct RcObjAC14 {
+    virtual ~RcObjAC14();
+    s32 refCount;
+};
+
+struct TexPtrAC14 {
+    RcObjAC14 *ptr;
+    TexPtrAC14() { ((void (*)(TexPtrAC14 *, s32))func_00004D64)(this, 0); }
+    ~TexPtrAC14() {
+        if (ptr != NULL) {
+            if (--ptr->refCount <= 0) {
+                delete ptr;
+            }
+        }
+    }
+    TexPtrAC14 &operator=(const paf::SurfaceRCPtr<paf::Surface> &o) {
+        ((void (*)(TexPtrAC14 *, void *))func_00004FD4)(this, o.ptr);
+        return *this;
+    }
+};
+
+struct WidAC14 : public WidA934 {
+    void SetTex(const TexPtrAC14 &t, s32 a = 0) {
+        ((void (*)(WidAC14 *, const TexPtrAC14 &, s32))(*(void ***)this)[0xA8 / 4])(this, t, a);
+    }
+    void SetText(const WStrAC14 &s, s32 a = 0) {
+        ((void (*)(WidAC14 *, const WStrAC14 &, s32))(*(void ***)this)[0xB0 / 4])(this, s, a);
+    }
+};
+
+struct ObjAC14 {
+    u8 pad0[4];
+    paf::View *view4;
+    u8 pad8[8];
+    bool m10;
+    u8 pad11[3];
+    WidAC14 *m14;
+    u8 pad18[8];
+    s32 m20;
+    WidAC14 *m24;
+    WidAC14 *m28;
+    u8 pad2C[4];
+    vec4 pos30;
+    vec4 pos40;
+    WidAC14 *m50;
+    u8 pad54[0xC];
+    vec4 pos60;
+    s32 m70;
+};
+
+extern "C" {
+extern const f32 D_000418DC;
+extern const f32 D_000418E0;
+extern const f32 D_000418E4;
+}
+vec4 operator+(const vec4 &, const vec4 &);
+
+extern "C" void func_0000AC14(ObjAC14 *self, s32 mode, const u16 *text) {
+    if (!self->m10) {
+        return;
+    }
+    self->m70 = mode;
+    if (__builtin_expect(self->m24 != NULL, 0)) {
+        self->m24->m1FE = false;
+        self->m24->m1FF = false;
+        _ZN3paf8PhWidget13UpdateCamerasEv(self->m24);
+    }
+    if (__builtin_expect(self->m28 != NULL, 0)) {
+        {
+            WStrAC14 empty(NULL);
+            self->m28->SetText(empty, 0);
+        }
+        self->m28->m1FE = true;
+        self->m28->m1FF = true;
+        _ZN3paf8PhWidget13UpdateCamerasEv(self->m28);
+        {
+            WStrAC14 ws(text);
+            self->m28->SetText(ws, 0);
+        }
+    }
+    if (__builtin_expect(self->m14 != NULL, 0)) {
+        ((paf::PhWidget *)self->m14)->SetTimeout(0x3000002, D_000418DC, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0000B010, NULL);
+    }
+    if (self->m50 == NULL) {
+        return;
+    }
+    TexPtrAC14 tex;
+    switch (mode) {
+    case 1:
+        tex = self->view4->GetTexture("cp_sound");
+        break;
+    case 2:
+        tex = self->view4->GetTexture("cp_subtitle");
+        break;
+    case 3:
+        tex = self->view4->GetTexture("cp_angle");
+        break;
+    case 5:
+        tex = self->view4->GetTexture("cp_screen_mode");
+        break;
+    case 7:
+        tex = self->view4->GetTexture("cp_soundLevel");
+        break;
+    case 0:
+    case 4:
+    case 6:
+    default:
+        break;
+    }
+    f32 z = 0.0f;
+    if (tex.ptr != NULL) {
+        self->m50->m1FE = true;
+        self->m50->m1FF = true;
+        _ZN3paf8PhWidget13UpdateCamerasEv(self->m50);
+        self->m50->SetTex(tex, 0);
+        paf::PhWidget *w50 = (paf::PhWidget *)self->m50;
+        w50->SetPos_ontimer(self->pos60 + vec4(-z, z, z, D_000418E4), NULL);
+        w50->KillTimerCB(0x1000001);
+        f32 dx = self->m50->pos320.x + D_000418E0;
+        paf::PhWidget *w28 = (paf::PhWidget *)self->m28;
+        w28->SetPos_ontimer(self->pos40 + vec4(dx, z, z, D_000418E4), NULL);
+        w28->KillTimerCB(0x1000001);
+    } else {
+        self->m50->m1FE = false;
+        self->m50->m1FF = false;
+        _ZN3paf8PhWidget13UpdateCamerasEv(self->m50);
+        paf::PhWidget *w28 = (paf::PhWidget *)self->m28;
+        w28->SetPos_ontimer(self->pos40, NULL);
+        w28->KillTimerCB(0x1000001);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000AC14);
+#endif
 
 extern "C" void UpdCam_AF6C(void *) __asm__("_ZN3paf8PhWidget13UpdateCamerasEv");
 extern "C" void KillT_AF6C(void *, int) __asm__("_ZN3paf9PhHandler11KillTimerCBEi");
