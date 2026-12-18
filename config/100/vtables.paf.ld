@@ -242,3 +242,7 @@ _ZN9PhList_MLC2EPN3paf8PhWidgetEPNS0_8PhAppearE = func_000E44A0;
 func_000E9678 = _ZN15PhMenuList_CtorC2EPN3paf8PhWidgetEPNS0_8PhAppearE;
 func_0008E964 = _ZN15PhMenuList_CtorC1EPN3paf8PhWidgetEPNS0_8PhAppearE;
 func_000EA314 = h0EA314;
+_ZTV13PhXmList_Ctor = 0x0012FE08;
+_ZN11PhWidget_XmC2EPN3paf8PhWidgetEPNS0_8PhAppearE = _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE;
+func_000F6334 = _ZN13PhXmList_CtorC2EPN3paf8PhWidgetEPNS0_8PhAppearE;
+func_000F64EC = _ZN13PhXmList_CtorC1EPN3paf8PhWidgetEPNS0_8PhAppearE;

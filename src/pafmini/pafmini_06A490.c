@@ -792,6 +792,11 @@ void func_0006BEA0(struct Unk_func_0006BEA0_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000D95D4);
+
+INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000D95E8);
+#else
 s32 func_0006BED0(s32 arg0, s32 arg1) {
     s32 var_v0;
 
@@ -2985,4 +2990,5 @@ s32 func_00078134(struct Unk_func_00078134_0 *arg0, M2C_UNK arg1, M2C_UNK arg2) 
     }
     return var_v1;
 }
+#endif
 #endif
