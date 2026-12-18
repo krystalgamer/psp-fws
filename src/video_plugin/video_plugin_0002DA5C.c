@@ -1511,7 +1511,117 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030E7C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031094);
 
+#if FW_VERSION == 100
+extern const f32 D_000446A8;
+
+extern "C" {
+void _ZN3paf9PhSRender8SetStyleEii(void *, s32, s32);
+void _ZN3paf7PhSPrim6SpriteEPKNS_8PhWidgetEiiRK4vec4(void *, const void *, s32, s32, const vec4 *);
+}
+
+struct Surf312EC {
+    u8 pad0[0x18];
+    s32 w18;
+    s32 h1C;
+};
+
+struct Widget312EC {
+    u8 pad0[0x208];
+    f32 alpha208;
+    u8 pad20C[4];
+    vec4 col210;
+};
+
+struct Obj312EC {
+    u32 w0;
+    Widget312EC *widget4;
+    u8 pad8[0x28];
+    u8 prim30[8];
+    void *render38;
+    u8 pad3C[0x44];
+    vec4 uv80;
+    u8 pad90[4];
+    Surf312EC *surf94;
+    u8 pad98[0x36C];
+    s32 h404;
+    u8 pad408[8];
+    u8 b410;
+    u8 pad411[2];
+    u8 b413;
+    u8 pad414[0x1C];
+    vec4 vec430[8];
+    vec4 vec4B0[8];
+    s32 count530;
+
+    inline void SetUV(f32 x, f32 y, s32 w, f32 h) {
+        vec4 *uv = &uv80;
+        f32 invW = D_000446A8 / (f32)surf94->w18;
+        f32 invH = D_000446A8 / (f32)surf94->h1C;
+        uv->x = x * invW;
+        uv->y = y * invH;
+        uv->z = invW * (f32)w;
+        uv->w = h * invH;
+    }
+
+    inline void Draw() {
+        if (b413 != 0) {
+            Widget312EC *w = widget4;
+            vec4 col = w->col210;
+            col.w *= w->alpha208;
+            _ZN3paf7PhSPrim6SpriteEPKNS_8PhWidgetEiiRK4vec4(prim30, w, 480, 272, &col);
+        } else {
+            Widget312EC *w = widget4;
+            vec4 col = w->col210;
+            col.w *= w->alpha208;
+            _ZN3paf7PhSPrim6RenderEPKNS_8PhWidgetERK4vec4(prim30, w, &col);
+        }
+    }
+};
+
+extern "C" void func_000312EC(void *self_v, s32 idx, s32 flag1_i, s32 odd_i) {
+    Obj312EC *self = (Obj312EC *)self_v;
+    u8 flag1 = (u8)flag1_i;
+    u8 odd = (u8)odd_i;
+    if (idx < 0 || idx >= self->count530) {
+        return;
+    }
+    s32 h = self->h404;
+    if (self->b410 != 0) {
+        h >>= 1;
+    }
+    _ZN3paf9PhSRender8SetStyleEii(self->render38, 7, 0x11);
+
+    s32 x;
+    if (self->count530 == 2) {
+        x = (idx != 0) ? 16 : 0;
+    } else {
+        x = 8;
+    }
+    s32 y = (odd != 0) ? (h + 1) : 0;
+
+    if (flag1 != 0) {
+        self->SetUV((f32)x, (f32)y, 0x58, (f32)h);
+        _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->prim30, 0x10, &self->vec4B0[idx * 2]);
+        self->Draw();
+
+        f32 fx2 = (f32)(x + 0x58);
+        self->SetUV(fx2, (f32)y, 0x58, (f32)h);
+        _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->prim30, 0x10, &self->vec4B0[idx * 2 + 1]);
+        self->Draw();
+    } else {
+        self->SetUV((f32)x, (f32)y, 0x58, (f32)h);
+        _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->prim30, 0x10, &self->vec430[idx * 2]);
+        self->Draw();
+
+        f32 fx2 = (f32)(x + 0x58);
+        self->SetUV(fx2, (f32)y, 0x58, (f32)h);
+        _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->prim30, 0x10, &self->vec430[idx * 2 + 1]);
+        self->Draw();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000312EC);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void *_ZNK3paf7PhScene9GetCameraEi(void *, s32);
