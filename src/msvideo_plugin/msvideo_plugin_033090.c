@@ -1,4 +1,5 @@
 /* cflags: -Os */
+/* cflags[100]: -Os -freorder-blocks */
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
 #include "common.h"
@@ -35,7 +36,7 @@ s32 MsvQueOwner_32F68::Post_00033114(s32 a1) {
     CMsg msg;
     register s32 r __asm__("$6") = -1; /* stand-in */
 
-    if (enabled != 0) {
+    if (__builtin_expect(enabled != 0, 1)) {
         msg.type = 7;
         msg.arg0 = a1;
         que.Push(&msg);
@@ -109,5 +110,33 @@ s32 func_00028C3C(void *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_00028C5C);
+extern "C" void func_000247F4(s32, s32);
+extern "C" s32 func_0003470C(void *, s32);
+
+struct Msg_28C5C {
+    s32 a;
+    s32 b;
+    s32 c;
+};
+
+struct Self_28C5C {
+    u8 pad0[0x18];
+    u8 m18[0x84];
+    u8 m9C[0x2F5];
+    bool flag;
+};
+
+extern "C" s32 func_00028C5C(Self_28C5C *self, s32 a1, s32 a2, s32 a3) {
+    Msg_28C5C msg;
+    msg.a = a2;
+    msg.b = a3;
+    msg.c = a1;
+    u8 *m18 = self->m18;
+    if (self->flag) {
+        func_000247F4((s32)m18, (s32)&msg);
+    } else {
+        func_0003470C(self->m9C, a1);
+    }
+    return 0;
+}
 #endif
