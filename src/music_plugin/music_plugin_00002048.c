@@ -2023,7 +2023,86 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000CC24);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000D0C8);
 
+#if FW_VERSION == 100
+extern "C" s32 func_000130D8(void *, const void *);
+extern "C" s32 sce_paf_private_wcscmp(const u16 *, const u16 *);
+extern "C" s32 sce_paf_private_swprintf(u16 *, s32, const u16 *, ...);
+extern "C" s32 func_000165FC(s32, s32);
+extern const char D_0005C6A4[];
+extern const u16 D_000021F8[];
+namespace vsh {
+    int BusyIcon_Inc();
+}
+
+struct JobArgDAB4 {
+    void *item;
+    paf::PhWidget *widget;
+    s32 id;
+};
+
+struct WStrDAB4 {
+    const u16 *buf;
+    s32 len;
+    WStrDAB4(const StrAlloc3600 &a = StrAlloc3600()) : buf((const u16 *) &PRX_ZERO), len(0) {}
+    WStrDAB4(const u16 *s, const StrAlloc3600 &a = StrAlloc3600()) : buf((const u16 *) &PRX_ZERO), len(0) {
+        func_000012F0((s32) this, (s32) s);
+    }
+    WStrDAB4(const WStrDAB4 &o) : buf((const u16 *) &PRX_ZERO), len(0) {
+        func_000130D8(this, &o);
+    }
+    ~WStrDAB4() {
+        ((Str_000012C0 *) this)->~Str_000012C0();
+    }
+    WStrDAB4 &operator=(const WStrDAB4 &o) {
+        func_000130D8(this, &o);
+        return *this;
+    }
+    bool operator==(const u16 *o) const {
+        bool eq = false;
+        if (*buf == *o) {
+            if (sce_paf_private_wcscmp(buf, o) == 0) {
+                eq = true;
+            }
+        }
+        return eq;
+    }
+    bool operator!=(const u16 *o) const {
+        return !(*this == o);
+    }
+};
+
+extern "C" void func_0000DAB4(void *item, s32 widget_) {
+    paf::PhWidget *w = (paf::PhWidget *) widget_;
+    u16 buf[0x10];
+    WStrDAB4 name;
+    name = ((WStrDAB4 (*)(s32, void *, s32, s32)) func_00015A64)(D_00061E34, item, 1, 0x80);
+    struct WWidget : public paf::PhWidget {
+        s32 SetText(const WStrDAB4 &s, s32 id) {
+            return ((s32 (*)(paf::PhWidget *, const WStrDAB4 &, s32)) (*(void ***) this)[0xB0 / 4])(this, s, id);
+        }
+    };
+    ((WWidget *) w)->SetText((name != (const u16 *) D_000021EC) ? WStrDAB4(name) : WStrDAB4((const u16 *) D_00061F94), 0xC9);
+    s32 count = func_000165FC(D_00061E34, (s32) item);
+    sce_paf_private_swprintf(buf, 10, D_000021F8, count);
+    {
+        WStrDAB4 s(buf);
+        w->vfuncB0(&s, 0x100C9);
+    }
+    vsh::BusyIcon_Inc();
+    JobArgDAB4 *arg = new JobArgDAB4;
+    arg->item = item;
+    arg->widget = w;
+    arg->id = 0x200C9;
+    {
+        WStrDAB4 s(scePaf_BB3CBD19(D_00061DFC, D_0005C6A4, -1));
+        w->vfuncB0(&s, arg->id);
+    }
+    func_00017DC0(D_00061E34, (s32) arg->item);
+    D_00061DE4 = Job_Start(0, (void *) func_00007BC8, arg, -1, -1, (void *) func_00007C28);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000DAB4);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000DCFC);
 
