@@ -5573,7 +5573,11 @@ int func_000090CC(void const *, s32, void *, void *);
 void func_00009424(struct Unk_func_00009424_0 *arg0, s32 arg1);
 void func_00009554(void);
 void func_00009A44(void *arg0, s32 arg1);
+#if FW_VERSION == 100
+void func_00009D9C(void *, s32);
+#else
 M2C_UNK func_00009D9C(void *, s32);
+#endif
 void func_00009F50(void);
 void func_0000A6D0(struct Unk_func_0000A6D0_0 *arg0);
 #ifdef __cplusplus

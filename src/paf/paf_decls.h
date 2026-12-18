@@ -7618,7 +7618,11 @@ s32 func_0000B7B0(s32 arg0, s32 arg1);
 #ifdef __cplusplus
 s32 func_0000B7D0(s32 arg0, s32 *arg1);
 #endif
+#if FW_VERSION == 100
+void func_0000B914(void *, s32);
+#else
 M2C_UNK func_0000B914(void *, s32);
+#endif
 void func_0000BEDC(s32 arg0);
 void func_0000C0A0(struct Unk_func_0000C0A0_0 *arg0);
 void func_0000C174(struct Unk_func_0000C174_0 *arg0);

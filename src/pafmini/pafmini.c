@@ -3082,7 +3082,33 @@ s32 func_00008EC0(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" PSJSValue func_00008E78(void *, void *);
+extern "C" PSJSValue func_0001ADF8(void *, void *);
+
+extern "C" void func_00008EC8(char *buf, char *obj, void *a2, bool run) {
+    if (run) {
+        PSJSValue fn;
+        fn.impl = 0;
+        {
+            PafDispatchLock lock;
+            fn = func_00008E78(obj, a2);
+        }
+        if (fn.impl != 0 && ((s32 *)fn.impl)[1] != 0) {
+            PSJSContext *ctx = (PSJSContext *)(obj + 0xE8);
+            PSJSValue arg = func_0001ADF8(ctx, buf);
+            PSJSValue args[1] = { PSJS_BuildValue_TemporaryObject(*ctx) };
+            PSJSValue ret;
+            ret.impl = 0;
+            PSJS_ExecFunc(*ctx, arg, fn, 1, args, &ret);
+            PSJS_RecycleValue_TemporaryObject(*ctx, args[0]);
+        }
+    }
+    delete[] buf;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_00008EC8);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_0000A164(s32 *a0, s32 a1, s32 a2);
@@ -3304,7 +3330,70 @@ int paf::View::GetSound(const char *name) {
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View8GetSoundEPKc);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void *PAF_Resource_DOMGetNodeData(void *);
+extern const char D_000D1894[];
+extern const char D_000D18B0[];
+
+struct Obj_9D9C {
+    u8 pad0[0x50];
+    void *f50;
+    u8 pad54[8];
+    void *f5C;
+    u8 pad60[0x1D0 - 0x60];
+    u8 b1D0;
+    u8 pad1D1[0x1E0 - 0x1D1];
+    s32 f1E0;
+};
+
+extern "C" void func_00033D54(void *, void *, u8 **, s32 *, u8 **, s32 *);
+extern "C" void func_0003495C(void *, void *, void *, s32 *, u8 **, s32 *, u8 **, s32 *);
+extern "C" void func_00001D1C(void *, void *, u8 *, s32);
+extern "C" void func_00001EC0(void *, void *, u8 *, s32, u8 *, s32);
+
+void func_00009D9C(void *self_, s32 node_) {
+    Obj_9D9C *self = (Obj_9D9C *)self_;
+    void *node = (void *)node_;
+    if (self->b1D0 == 0) {
+        return;
+    }
+    u8 *data = (u8 *)PAF_Resource_DOMGetNodeData(node);
+    if (((data[1] << 8) | data[0]) != 1) {
+        sce_paf_private_printf(D_000D1894);
+        return;
+    }
+    s32 a0;
+    u8 *p1;
+    s32 sz1;
+    u8 *p2;
+    s32 sz2;
+    if (self->f1E0 == 0) {
+        if (self->f5C == 0) {
+            return;
+        }
+        func_0003495C(self->f50, self->f5C, node, &a0, &p1, &sz1, &p2, &sz2);
+    } else {
+        func_00033D54(self->f50, node, &p1, &sz1, &p2, &sz2);
+    }
+    switch (data[2]) {
+    case 1:
+        if (p1 != 0) {
+            func_00001D1C(D_000E15A8, node, p1 + 0x30, sz1 - 0x30);
+        }
+        break;
+    case 2:
+        if (p1 != 0 && p2 != 0) {
+            func_00001EC0(D_000E15A8, node, p1 + 0x30, sz1 - 0x30, p2 + 0x30, sz2 - 0x30);
+        }
+        break;
+    default:
+        sce_paf_private_printf(D_000D18B0);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_00009D9C);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View9PlaySoundEPKc);
