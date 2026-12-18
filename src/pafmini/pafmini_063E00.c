@@ -1094,7 +1094,71 @@ s32 func_0006793C(void *arg0) {
     return 1;
 }
 
+#if FW_VERSION == 100
+struct H_00050F60;
+extern "C" void func_00050F04(s32 *);
+extern "C" void func_0004A7D4(void *);
+extern "C" void func_00050F60(H_00050F60 *, s32 *);
+
+struct JobNode_50B3C {
+    JobNode_50B3C *next;
+    JobNode_50B3C *prev;
+    void *item;
+};
+
+struct JobList_50B3C {
+    JobNode_50B3C *head;
+    s32 count;
+    bool empty() const { return count == 0; }
+    void *back() { return head->prev->item; }
+    void pop_back() { func_00050F04((s32 *) this); }
+};
+
+struct JobQueue_50B3C {
+    u8 pad0[0x8];
+    JobList_50B3C queue;
+    u8 pad10[0x4];
+    JobList_50B3C doneList;
+    u8 pad1C[0x4];
+    void *current;
+    s32 sema;
+    s32 cond;
+    u8 pad2C[0x4];
+    bool stop;
+};
+
+extern "C" void func_00050B3C(JobQueue_50B3C *self) {
+    void *item;
+    sceKernelWaitSema(self->sema, 1, 0);
+    while (!self->stop) {
+        while (!self->stop && self->queue.empty()) {
+            func_000A476C(&self->cond);
+        }
+        if (self->stop) {
+            break;
+        }
+        item = self->queue.back();
+        self->queue.pop_back();
+        self->current = item;
+        sceKernelSignalSema(self->sema, 1);
+        if (item != NULL) {
+            func_0004A7D4(item);
+        }
+        sceKernelWaitSema(self->sema, 1, 0);
+        if (item != NULL) {
+            if (self->current == item) {
+                func_00050F60((H_00050F60 *) &self->doneList, (s32 *) &item);
+            } else {
+                func_00062E08((PafDequeOwner *) item);
+            }
+            self->current = NULL;
+        }
+    }
+    sceKernelSignalSema(self->sema, 1);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00050B3C);
+#endif
 
 #if FW_VERSION == 100
 struct Node50C88 { Node50C88 *prev; Node50C88 *next; void *val; };
