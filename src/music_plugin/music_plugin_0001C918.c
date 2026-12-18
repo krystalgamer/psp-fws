@@ -1,4 +1,5 @@
 /* cflags: -O2 -fno-reorder-blocks -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -61,5 +62,41 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001C918", func_0001C9EC);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001C918", func_0001CBE0);
 
+#if FW_VERSION == 100
+struct Node1CCB0 {
+    u8 pad0[0x58];
+    s32 f58;
+};
+
+struct Obj1CCB0 {
+    s32 f0;
+    s32 f4;
+};
+
+extern "C" Node1CCB0 *func_0001CE3C(void *, void *);
+extern "C" s32 func_0001D5F8(void *, void *);
+
+extern "C" s32 func_0001CCB0(s32 self_, s32 pnode_) {
+    Obj1CCB0 *self = (Obj1CCB0 *) self_;
+    Node1CCB0 **pnode = (Node1CCB0 **) pnode_;
+    s32 flag = 0;
+    func_00017D88(self->f4, (s32) *pnode);
+    Node1CCB0 *cur = *pnode;
+    s32 ret;
+    if ((cur->f58 ^ 0x80) == 0) flag = 1;
+    while (1) {
+        if ((cur->f58 ^ 0x80) == 0) ret = 1;
+        else ret = flag;
+        flag = ret;
+        cur = (Node1CCB0 *) func_0001CE3C(self, cur);
+        if (cur == *pnode) { cur = NULL; break; }
+        if (func_0001D5F8(self, cur) >= 0) break;
+    }
+    func_00017DA4(self->f4, (s32) *pnode);
+    *pnode = cur;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0001C918", func_0001CCB0);
+#endif
 #endif

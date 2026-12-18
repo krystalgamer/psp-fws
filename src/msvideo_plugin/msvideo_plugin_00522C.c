@@ -8634,7 +8634,111 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00013930);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" s32 func_0001FEC4(void *, s32);
+
+struct V76C_117C4 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6();
+    virtual s32 v1C(s32, s32);
+    virtual s32 v20(s32 *, s32 *);
+};
+
+struct Sub117C4 {
+    u8 pad0[0x60];
+    u32 f60;
+};
+
+struct Obj117C4 {
+    u8 pad0[0x40];
+    Sub117C4 f40;
+    u8 padA4[0x76C - 0xA4];
+    V76C_117C4 *f76C;
+    u8 pad770[0x7B8 - 0x770];
+    volatile s32 f7B8;
+};
+
+extern "C" s32 func_000117C4(s32 self_, s32 mode, s32 speed) {
+    Obj117C4 *self = (Obj117C4 *) self_;
+    Tbl4_15CE8 tbl = D_000630EC;
+    s32 curMode, curSpeed;
+    self->f76C->v20(&curMode, &curSpeed);
+    s32 ret = 0;
+    switch (mode) {
+    case 2: {
+        Sub117C4 *sub = &self->f40;
+        if (sub->f60 == 1 || sub->f60 == 2) {
+            ret = func_0001FEC4(sub, 0);
+        }
+        if (ret == 0 && curMode != 0) {
+            self->f76C->v1C(0, 1);
+        }
+        break;
+    }
+    case -3: {
+        Sub117C4 *sub = &self->f40;
+        if (sub->f60 == 1 || sub->f60 == 2) {
+            ret = func_0001FEC4(sub, 1);
+            self->f7B8 = 2;
+        }
+        if (ret == 0) {
+            if ((u32)(speed - 1) < 3) {
+                self->f76C->v1C(3, tbl.w[speed]);
+            } else {
+                ret = 1;
+            }
+        }
+        break;
+    }
+    case 0: {
+        Sub117C4 *sub = &self->f40;
+        if (sub->f60 < 3) {
+            ret = func_0001FCD4((s32) sub);
+        }
+        if (ret == 0 && curMode != 0) {
+            self->f76C->v1C(0, 1);
+        }
+        break;
+    }
+    case 1: {
+        Sub117C4 *sub = &self->f40;
+        if (sub->f60 < 3) {
+            ret = func_0001FE14((s32) sub);
+        }
+        if (ret == 0 && curMode != 0) {
+            self->f76C->v1C(0, 1);
+        }
+        break;
+    }
+    case 3: {
+        Sub117C4 *sub = &self->f40;
+        if (sub->f60 == 1 || sub->f60 == 2) {
+            ret = func_0001FEC4(sub, 0);
+            if (ret == 0) {
+                self->f7B8 = 2;
+            }
+        }
+        if (ret == 0) {
+            if ((u32)(speed - 1) >= 3) {
+                ret = 1;
+            } else {
+                self->f76C->v1C(2, tbl.w[speed]);
+            }
+        }
+        break;
+    }
+    default:
+        ret = 1;
+        break;
+    }
+    if (ret == 0) {
+        self->f7B8 = mode;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000117C4);
+#endif
 
 void func_000119F0(void) {
 

@@ -257,6 +257,7 @@ segments:
       - [0x1041AC, .rodata, pafmini_033B18]
       - [0x10432C, .rodata, pafmini_0340C4]
       - [0x104338, .rodata, pafmini_0346A8]
+      - [0x104424, rodata, pafmini_100_0346A8_tail]
       - [0x10455C, .rodata, pafmini_0346A8c]
       - [0x104580, .rodata, pafmini_100_IsTimerCB]
       - [0x10458C, .rodata, pafmini_100_5BC24]

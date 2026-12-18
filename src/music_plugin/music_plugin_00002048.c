@@ -1017,7 +1017,69 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00008698);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000088B8);
 
+#if FW_VERSION == 100
+struct Obj8B9C {
+    s32 f0;
+    s32 f4;
+    u8 pad8[0x50];
+    s32 f58;
+    u8 pad5C[0x28];
+    const char *f84;
+};
+
+struct V1E14_8B9C {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13();
+    virtual s32 v38(Obj8B9C *, u8);
+};
+
+extern s32 D_00061E1C;
+extern s32 D_00061E34;
+extern s32 D_00061E18;
+extern u8 D_00061E33;
+extern "C" s32 func_00014300(void);
+extern "C" s32 func_00016D58(s32, s32);
+
+static inline bool has_str_8b9c(const char *s) {
+    return s != NULL && s[0] != '\0';
+}
+
+extern "C" s32 func_00008B9C(void) {
+    ((void (*)(s32))func_0001BCE8)(D_00061E1C);
+    s32 ret = func_00014300();
+    if (ret != 0) {
+        return ret;
+    }
+    u8 flag = 0;
+    s32 p34 = D_00061E34;
+    s32 p18 = D_00061E18;
+    Obj8B9C *obj = (Obj8B9C *) func_00016850(p34, D_00061E14, p18);
+    func_00016D58(D_00061E34, (s32) obj);
+    if ((obj->f4 ^ 1) == 0 && obj->f58 == 4) {
+        flag = has_str_8b9c(obj->f84);
+    }
+    s32 before = func_000166C4(D_00061E34, D_00061E14);
+    ret = ((V1E14_8B9C *) D_00061E14)->v38(obj, D_00061E33);
+    s32 after = func_000166C4(D_00061E34, D_00061E14);
+    if (after < before) {
+        ret = 0;
+    }
+    if (ret != 0) {
+        s32 x = func_00017104(D_00061E34, (s32) obj);
+        func_000168F8(D_00061E34, (s32) obj, x);
+    }
+    if (flag != 0) {
+        if (ret == (s32) 0x80040001) {
+            ret = 0;
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00008B9C);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00008D10);
 

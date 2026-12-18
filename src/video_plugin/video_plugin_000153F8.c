@@ -3286,7 +3286,109 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000153F8", D_000431D4);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000153F8", D_000431E0);
 
+#if FW_VERSION == 100
+struct V764_1F364 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6();
+    virtual s32 v1C(s32, s32);
+    virtual s32 v20(s32 *, s32 *);
+};
+
+struct Sub1F364 {
+    u8 pad0[0x60];
+    u32 f60;
+};
+
+struct Obj1F364 {
+    u8 pad0[0x40];
+    Sub1F364 f40;
+    u8 padA4[0x764 - 0xA4];
+    V764_1F364 *f764;
+    u8 pad768[0x774 - 0x768];
+    volatile s32 f774;
+};
+
+extern "C" s32 func_0001F364(Class_00043250 *self_, s32 mode, s32 speed) {
+    Obj1F364 *self = (Obj1F364 *) self_;
+    Tbl4 tbl = D_000431E0;
+    s32 curMode, curSpeed;
+    self->f764->v20(&curMode, &curSpeed);
+    s32 ret = 0;
+    switch (mode) {
+    case 2: {
+        Sub1F364 *sub = &self->f40;
+        if (sub->f60 == 1 || sub->f60 == 2) {
+            ret = func_000377DC((Class_00043250_Sub *) sub, 0);
+        }
+        if (ret == 0 && curMode != 0) {
+            self->f764->v1C(0, 1);
+        }
+        break;
+    }
+    case -3: {
+        Sub1F364 *sub = &self->f40;
+        if (sub->f60 == 1 || sub->f60 == 2) {
+            ret = func_000377DC((Class_00043250_Sub *) sub, 1);
+            self->f774 = 2;
+        }
+        if (ret == 0) {
+            if ((u32)(speed - 1) < 3) {
+                self->f764->v1C(3, tbl.w[speed]);
+            } else {
+                ret = 1;
+            }
+        }
+        break;
+    }
+    case 0: {
+        Sub1F364 *sub = &self->f40;
+        if (sub->f60 < 3) {
+            ret = func_000375EC((u8 *) sub);
+        }
+        if (ret == 0 && curMode != 0) {
+            self->f764->v1C(0, 1);
+        }
+        break;
+    }
+    case 1: {
+        Sub1F364 *sub = &self->f40;
+        if (sub->f60 < 3) {
+            ret = func_0003772C((Class_00043250_Sub *) sub);
+        }
+        if (ret == 0 && curMode != 0) {
+            self->f764->v1C(0, 1);
+        }
+        break;
+    }
+    case 3: {
+        Sub1F364 *sub = &self->f40;
+        if (sub->f60 == 1 || sub->f60 == 2) {
+            ret = func_000377DC((Class_00043250_Sub *) sub, 0);
+            if (ret == 0) {
+                self->f774 = 2;
+            }
+        }
+        if (ret == 0) {
+            if ((u32)(speed - 1) >= 3) {
+                ret = 1;
+            } else {
+                self->f764->v1C(2, tbl.w[speed]);
+            }
+        }
+        break;
+    }
+    default:
+        ret = 1;
+        break;
+    }
+    if (ret == 0) {
+        self->f774 = mode;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001F364);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_000378D4(void *);

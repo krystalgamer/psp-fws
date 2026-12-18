@@ -744,7 +744,59 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2614);
 
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2990);
 
+#if FW_VERSION == 100
+struct VtxC2B64 {
+    float u, v;
+    u8 pad[0x18];
+};
+struct ObjC2B64 {
+    u8 pad0[0x68];
+    u32 flags;
+    u8 pad6C[0x48];
+    VtxC2B64 grid[3][8];
+};
+
+extern "C" void func_000C2B64(void *arg0) {
+    ObjC2B64 *self = (ObjC2B64 *) arg0;
+    u32 flags = self->flags;
+    if (flags & 1) {
+        for (s32 i = 0; i < 4; i++) {
+            float u = (float) i / 3.0f;
+            self->grid[0][i * 2].u =
+            self->grid[0][i * 2 + 1].u =
+            self->grid[1][i * 2].u =
+            self->grid[1][i * 2 + 1].u =
+            self->grid[2][i * 2].u =
+            self->grid[2][i * 2 + 1].u = u;
+        }
+    } else {
+        for (s32 i = 0; i < 4; i++) {
+            float u = (float) (i / 2);
+            self->grid[0][i * 2].u =
+            self->grid[0][i * 2 + 1].u =
+            self->grid[1][i * 2].u =
+            self->grid[1][i * 2 + 1].u =
+            self->grid[2][i * 2].u =
+            self->grid[2][i * 2 + 1].u = u;
+        }
+    }
+    if (flags & 2) {
+        for (s32 i = 0; i < 4; i++) {
+            self->grid[0][i * 2].v = 0.0f;
+            self->grid[0][i * 2 + 1].v = self->grid[1][i * 2].v = 1.0f / 3.0f;
+            self->grid[1][i * 2 + 1].v = self->grid[2][i * 2].v = 2.0f / 3.0f;
+            self->grid[2][i * 2 + 1].v = 1.0f;
+        }
+    } else {
+        for (s32 i = 0; i < 4; i++) {
+            self->grid[0][i * 2].v = self->grid[0][i * 2 + 1].v = self->grid[1][i * 2].v = 0.0f;
+            self->grid[1][i * 2 + 1].v = self->grid[2][i * 2].v = self->grid[2][i * 2 + 1].v = 1.0f;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2B64);
+#endif
 
 #if FW_VERSION == 100
 struct O_C2C80 { const void *vt; u32 a; u32 b; u32 c; u32 d; };
