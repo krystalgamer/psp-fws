@@ -2614,14 +2614,6 @@ void func_000047F4(struct adhocctl_ctx *p, u8 *info)
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000047F4);
-
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00004A10);
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000052A8);
-#endif
-
 #if FW_VERSION == 100
 static inline s32 calc_rem_timeout(u32 limit, u64 start, u32 *out)
 {
@@ -2637,6 +2629,102 @@ static inline s32 calc_rem_timeout(u32 limit, u64 start, u32 *out)
         return 0;
     }
 }
+
+s32 func_000052A8(struct gm_request *req, u64 start, s32 listenId, void *buf, s32 len)
+{
+    u16 port;
+    u8 mac[16];
+    u8 doneMacs[15][6];
+    u32 timeout;
+    s32 sendLen;
+    s32 doneCount = 0;
+    s32 ret = 0;
+    s32 connId;
+    s32 i;
+
+    __builtin_memset(doneMacs, 0, sizeof(doneMacs));
+
+    if (doneCount < req->num - 1) {
+        do {
+            ret = calc_rem_timeout(req->timeout, start, &timeout);
+            if (ret < 0)
+                goto out;
+
+            ret = sceNetAdhocPtpAccept(listenId, (void *)mac, &port, timeout, 0);
+            if (ret < 0)
+                goto out;
+
+            connId = ret;
+            if (port != 0x8001) {
+                sceNetAdhocPtpClose(connId, 0);
+                connId = 0;
+                continue;
+            }
+
+            for (i = 1; i < req->num; i++) {
+                if (func_000049F0(&req->macs[i], mac, 6) == 0)
+                    break;
+            }
+            if (i == req->num) {
+                sceNetAdhocPtpClose(connId, 0);
+                connId = 0;
+                continue;
+            }
+
+            for (i = 0; i < doneCount; i++) {
+                if (func_000049F0(doneMacs[i], mac, 6) == 0) {
+                    sceNetAdhocPtpClose(connId, 0);
+                    connId = 0;
+                }
+            }
+
+            ret = calc_rem_timeout(req->timeout, start, &timeout);
+            if (ret < 0)
+                break;
+
+            sendLen = len;
+            ret = sceNetAdhocPtpSend(connId, buf, &sendLen, timeout, 0);
+            if (ret < 0)
+                break;
+
+            ret = calc_rem_timeout(req->timeout, start, &timeout);
+            if (ret < 0)
+                break;
+
+            if (timeout > 3000000)
+                timeout = 3000000;
+
+            ret = sceNetAdhocPtpFlush(connId, timeout, 0);
+            if (ret < 0) {
+                if (timeout != 3000000 || (ret != (s32)0x80410715 && ret != (s32)0x8041070C))
+                    break;
+            }
+
+            ret = sceNetAdhocPtpClose(connId, 0);
+            connId = 0;
+            if (ret < 0)
+                goto out;
+
+            __builtin_memcpy(doneMacs[doneCount], mac, 6);
+            doneCount++;
+        } while (doneCount < req->num - 1);
+
+        if (connId > 0)
+            sceNetAdhocPtpClose(connId, 0);
+    }
+
+out:
+    return ret;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000047F4);
+
+INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00004A10);
+#else
+INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000052A8);
+#endif
+
+#if FW_VERSION == 100
 
 s32 func_00005640(void *ctx, u64 start, s32 sock, u8 *buf, s32 len)
 {
