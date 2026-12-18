@@ -67,7 +67,87 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", _ZN17Class_00048EF0_b2D0Ev);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct Info25F04 {
+    u8 f0;
+    u8 f1;
+    u8 f2;
+    u8 f3;
+    u8 pad4[0x20];
+    s32 f24;
+    s32 f28;
+    u8 pad2C[0xC];
+};
+struct Obj25F04 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18();
+    virtual s32 v1C();
+    virtual s32 v20(s32 *);
+    u8 pad4[0x4C];
+    s32 f50;
+    u8 pad54[0x14];
+    s32 f68;
+    s32 f6C;
+    s32 f70;
+    u8 pad74[8];
+    u8 f7C;
+    u8 f7D;
+    u8 pad7E[2];
+    Info25F04 f80;
+    Info25F04 fB8;
+    u8 padF0[0x84];
+    s32 f174;
+};
+extern "C" s32 func_0002487C(Obj25F04 *, s32);
+extern "C" s32 func_000383A8(s32, s32, s32 *, s32);
+
+extern "C" s32 func_00025F04(Obj25F04 *self, Info25F04 *info) {
+    s32 f28 = info->f28;
+    s32 f24 = info->f24;
+    s32 sp;
+    if (info->f3 == 0) {
+        self->fB8 = *info;
+        if (info->f1 != 0) {
+            self->f7C = 1;
+            self->f7D = 0;
+            self->f80 = *info;
+        }
+    }
+    s32 ret;
+    s32 cnt;
+    if (info->f3 != 0) {
+        ret = self->v20(&self->f6C);
+        cnt = self->f6C;
+        self->f68 = cnt * self->f174 * 0xBBB;
+    } else {
+        sp = 0;
+        ret = func_000383A8(f28, f24, &sp, 0);
+        if (ret == 0) {
+            self->f6C = 1;
+            cnt = 1;
+        } else {
+            self->f6C = 0;
+            cnt = 0;
+        }
+    }
+    self->f70 = cnt;
+    if (ret == 0 && __builtin_expect(cnt > 0, 1)) {
+        s32 x = self->v1C();
+        if (x == 0) {
+            return -1;
+        }
+        func_0002487C(self, x);
+        if (self->f50 == 0) {
+            self->v20(NULL);
+        }
+    } else {
+        return ret;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_00025F04);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_000260C0);
 #endif
