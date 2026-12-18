@@ -588,7 +588,60 @@ s32 func_00025DEC(s32 arg0, void **arg1) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct OswTaskObj {
+    s32 f0;
+    char name[0x20];
+    void *entry;
+    s32 prio;
+    s32 stack;
+    s32 handle;
+    s32 thid;
+    bool running;
+};
+
+struct OswTaskParam {
+    s32 arg;
+    const char *name;
+    void *entry;
+    s32 prio;
+    s32 stack;
+    void **out;
+};
+
+extern "C" s32 sceKernelCreateThread(const char *, s32 (*)(s32, void **), s32, s32, s32, void *);
+struct PsLL;
+extern "C" s32 func_000265F8(PsLL *, s32);
+extern "C" char *sce_paf_private_strncpy(char *, const char *, s32);
+
+extern "C" s32 func_00025E50(s32 p_) {
+    OswTaskParam *p = (OswTaskParam *) p_;
+    OswTaskObj *obj = new OswTaskObj;
+    obj->running = 0;
+    obj->f0 = p->arg;
+    obj->prio = p->prio;
+    obj->entry = p->entry;
+    obj->stack = p->stack;
+    obj->handle = 0;
+    if ((u32) sce_paf_private_strlen((s32) p->name) < 0x20) {
+        sce_paf_private_strcpy(obj->name, p->name);
+    } else {
+        sce_paf_private_strncpy(obj->name, p->name, 0x20);
+        obj->name[0x1F] = 0;
+    }
+    obj->thid = sceKernelCreateThread(obj->name, func_00025DEC, obj->prio, obj->stack, 0, NULL);
+    if (obj->thid <= 0) {
+        delete obj;
+        return -5;
+    }
+    *p->out = new s32;
+    obj->handle = (s32) *p->out;
+    func_000265F8((PsLL *) D_000CD70C, (s32) obj);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_00025E50);
+#endif
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001DA14", D_000646AC);
 
