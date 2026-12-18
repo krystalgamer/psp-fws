@@ -4168,7 +4168,181 @@ void func_0000A820(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000C9E8);
+namespace paf {
+struct Framework {
+    u8 pad0[0x8C];
+    bool f8C;
+    static Framework *Instance();
+};
+}
+extern "C" s32 func_000192F4(void *, s32);
+extern "C" void func_0001E474(void *, void *, s32);
+extern "C" void func_00002CB0(void *, char *, s32);
+struct Obj0D3AC;
+extern "C" void func_0000D3AC(Obj0D3AC *, u8);
+extern "C" void func_00002908(void *);
+extern "C" void func_00003948(void *);
+
+struct SubObjC9E8 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    u8 pad04[0xC];
+    bool f10;
+    u8 pad11[0x7];
+    bool f18;
+};
+struct ObjC9E8 {
+    u8 pad0[0x20];
+    void *f20;
+    void *f24;
+    paf::PhXmList *f28;
+    s32 f2C;
+    s32 f30;
+    u8 f34;
+    u8 pad35[0x1B];
+    SubObjC9E8 *f50;
+    SubObjC9E8 *f54;
+    u8 f58;
+    u8 f59;
+    u8 f5A;
+    u8 pad5B[0x13D];
+    s32 f198;
+};
+struct StrC9E8 {
+    Str_000069E4 s;
+    s32 len;
+    s32 cap;
+};
+
+static inline void stopSubC9E8(SubObjC9E8 *sub) {
+    if (!sub->f10) {
+        sub->v08();
+        sub->f10 = 1;
+        sub->v20();
+    }
+    if (sub->f18) {
+        if (!((s32 (*)(SubObjC9E8 *)) func_0000EF10)(sub)) {
+            sub->v28();
+            sub->v18();
+        }
+    }
+}
+
+extern "C" s32 func_0000C9E8(s32 self_, s32 mode) {
+    ObjC9E8 *self = (ObjC9E8 *) self_;
+    if (self->f58) {
+        return 0;
+    }
+
+    if (mode != 2 && self->f28 != 0) {
+        s32 sel = (*(s32 *) ((u8 *) self->f28 + 0x330) != 0) ? *(s32 *) ((u8 *) self->f28 + 0x33C) : -1;
+        self->f2C = sel;
+        if (sel != self->f30) {
+            if (self->f30 >= 0) {
+                self->f28->AnimIconStop(self->f30);
+            }
+            s32 st = ((s32 (*)(void *, s32)) func_000192F4)(self->f24, sel);
+            if (st == 0) {
+                mode = 1;
+                s32 loaded = -1;
+                if (self->f20 != 0) {
+                    if (self->f30 >= 0) {
+                        ((void (*)(void *)) func_00003EFC)(self->f20);
+                    }
+                    if (self->f24 == 0 || self->f28 == 0) {
+                        ((void (*)(ObjC9E8 *, s32)) func_0000D938)(self, 2);
+                        return 0;
+                    }
+                    if (sel >= 0) {
+                        u8 info[0x20];
+                        ((void (*)(void *, s32, void *)) func_00018EF0)(self->f24, sel, info);
+                        s32 flag = *(s32 *) (info + 0x1C);
+                        StrC9E8 path;
+                        ((void (*)(StrC9E8 *, void *, s32)) func_0001E474)(&path, self->f24, sel);
+                        if (path.len != 0) {
+                            if (!((s32 (*)(void *, char *)) func_00005730)(self->f20, path.s.buf)) {
+                                ((void (*)(void *, char *, s32)) func_00002CB0)(self->f20, path.s.buf, flag);
+                            }
+                            loaded = sel;
+                        }
+                    }
+                }
+                if (loaded < 0) {
+                    ((void (*)(ObjC9E8 *, s32)) func_0000D938)(self, 2);
+                    return 0;
+                }
+                self->f30 = loaded;
+            } else {
+                if (st == 1) {
+                    ((void (*)(ObjC9E8 *, s32)) func_0000D938)(self, 0);
+                } else if (st == 2) {
+                    ((void (*)(ObjC9E8 *, s32)) func_0000D938)(self, 1);
+                } else {
+                    ((void (*)(ObjC9E8 *, s32)) func_0000D938)(self, 2);
+                }
+                return 0;
+            }
+        } else {
+            mode = 2;
+        }
+    }
+
+    ((void (*)(s32)) func_00001ED0)(1);
+    ((void (*)(ObjC9E8 *, f32)) func_0000BC20)(self, 0.0f);
+    if (self->f34) {
+        self->f34 = 0;
+    }
+
+    if (self->f50 != 0) {
+        stopSubC9E8(self->f50);
+        ((void (*)(SubObjC9E8 *, s32)) func_0000D3AC)(self->f50, 0);
+    }
+    if (self->f54 != 0) {
+        stopSubC9E8(self->f54);
+    }
+
+    if (self->f20 != 0) {
+        ((void (*)(void *)) func_00003310)(self->f20);
+        ((void (*)(void *)) func_000056C0)(self->f20);
+        switch (mode) {
+        case 2:
+            ((void (*)(void *)) func_00003E9C)(self->f20);
+            break;
+        case 1:
+        default:
+            if (self->f34) {
+                ((void (*)(void *)) func_00003194)(self->f20);
+            } else {
+                ((void (*)(void *)) func_00002908)(self->f20);
+                ((void (*)(void *)) func_00003948)(self->f20);
+            }
+            break;
+        }
+    }
+
+    self->f59 = 1;
+    paf::Framework *fw = paf::Framework::Instance();
+    bool old8C = fw->f8C;
+    fw->f8C = false;
+    self->f5A = old8C;
+    if (self->f50 != 0) {
+        ((void (*)(SubObjC9E8 *, void *)) func_0000D344)(self->f50, (void *) func_0000A820);
+    }
+    if (self->f198 < 0) {
+        paf::PhAppear::ShadowRender()->GetStyle(6, self->f198);
+    }
+    paf::PhAppear::ShadowRender()->SetStyle(6, 3);
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 150

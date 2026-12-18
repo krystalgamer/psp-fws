@@ -98,7 +98,131 @@ free_buf:
 INCLUDE_ASM("nonmatchings/music_plugin_00025E80", func_00025EE0);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+s32 func_0002525C(s32 *);
+s32 func_00025404(void *, s32 *, u16 *);
+s32 func_00025864(s32);
+void func_00025720(s32, s32, s32, s32, s32, s32);
+}
+
+extern "C" s32 func_00026084(void **list) {
+    u16 idx[8];
+    struct { u8 *p; s32 len; } info;
+    s32 isLocked;
+    u8 *buf;
+    u32 id;
+    s32 size = 0x4000;
+    s32 *tbl;
+    s32 handle;
+    s32 err = func_0002525C(&isLocked);
+    if (err != 0) {
+        err = 0x96A7;
+    } else if (isLocked != 0) {
+        err = 0x9616;
+    } else {
+        err = func_0002A5E4((s32) &buf, 0x4000, (M2C_UNK *) D_0005D7E0, 0x461);
+        if (err == 0) {
+            sce_paf_private_memset(buf, 0, 0x4000);
+            err = func_00025EBC((s32) &id);
+            if (err == 0) {
+                if ((id != 0) && (~id != 0)) {
+                } else {
+                    if (func_00025B28(&id) == 0) {
+                        goto do_read;
+                    }
+                    err = 0x9616;
+                }
+                if (err != 0) {
+                    goto free_buf;
+                }
+do_read:
+                err = func_00025300(id, (s32) buf, (s32) &size);
+                if (err == 0) {
+                    err = func_0002A5E4((s32) &tbl, 0xC80, (M2C_UNK *) D_0005D7E0, 0x47A);
+                    if (err == 0) {
+                        sce_paf_private_memset(tbl, 0, 0xC80);
+                        s32 total = 0;
+                        s32 *ids = tbl + 0x190;
+                        s32 count = 0;
+                        if (*list == 0) {
+                            goto free_tbl;
+                        }
+                        s32 *dst;
+                        dst = ids;
+                        do {
+                            if (func_00025404(*list, &handle, idx) == 0 && (u16)(idx[0] - 1) < 0x190) {
+                                s32 dup = 0;
+                                for (s32 j = 0; j < count; j++) {
+                                    if (ids[j] == idx[0]) {
+                                        dup = 1;
+                                        break;
+                                    }
+                                }
+                                if (!dup) {
+                                    tbl[idx[0]] = handle;
+                                    *dst++ = idx[0];
+                                    total++;
+                                    count++;
+                                }
+                            }
+                            list++;
+                        } while (*list != 0);
+                        if (count > 0) {
+                            s32 done = 0;
+                            for (s32 i = 0; i < 0x190 && done < total; i++) {
+                                if (tbl[i] != 0) {
+                                    done++;
+                                    err = func_00025864(tbl[i]);
+                                    if (err != 0) {
+                                        goto free_tbl;
+                                    }
+                                }
+                            }
+                            if (err == 0) {
+                                err = vshMSAudioInvalidateICV();
+                                if (err == 0) {
+                                    info.p = buf + 0x20;
+                                    info.len = size - 0x20;
+                                    err = vshMSAudioClearMACEntry((s32) ids, count, &info);
+                                    if (err == 0) {
+                                        for (s32 i = 0; i < 0x190; i++) {
+                                            s32 h = tbl[i];
+                                            if (h != 0) {
+                                                s32 n = 0;
+                                                for (s32 j = i; j < 0x190; j++) {
+                                                    if (tbl[j] == h) {
+                                                        tbl[j] = 0;
+                                                        n++;
+                                                    }
+                                                }
+                                                if (n > 0) {
+                                                    func_00025720(h, 0, 3, -n, 0, 0);
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+free_tbl:
+                        func_0002A6A8((s32) tbl, (M2C_UNK *) D_0005D7E0, 0x4E0);
+                    }
+                }
+            }
+free_buf:
+            func_0002A6A8((s32) buf, (M2C_UNK *) D_0005D7E0, 0x4E5);
+        }
+        if (err != 0) {
+            sce_paf_private_printf(D_0005D7F4, err);
+            err = 0x96A7;
+        }
+    }
+    return err;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00025E80", func_00026084);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_00025E80", func_000263EC);
 

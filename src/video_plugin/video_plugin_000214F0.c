@@ -3635,7 +3635,123 @@ s32 func_00023904(s32 arg0) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023924);
+struct Ent24B6C {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+};
+
+struct Obj24738 {
+    virtual void v0();
+    virtual void v4();
+    virtual s32 v8();
+    virtual void v0C(s32);
+    virtual s32 v10();
+    virtual s32 v14(s32);
+    virtual s32 v18(s32);
+    virtual s32 v1C(s32 *);
+    virtual s32 v20(s32 *, s32);
+    virtual s32 v24(s32, long *, long *);
+    virtual s32 v28(long, long, s32 *);
+    virtual s32 v2C(s32, s32 *);
+    virtual s32 v30(s32, s32 *);
+    virtual s32 v34(s32, long *, long *);
+    virtual s32 v38();
+    virtual s32 v3C(s32);
+    virtual s32 v40(s32, void *);
+    virtual s32 v44();
+    virtual s32 v48(s32);
+    virtual void v4C();
+    virtual s32 v50(s32, Ent24B6C **);
+    virtual s32 v54(s32, s32, Ent24B6C **);
+    virtual void v58();
+    virtual s32 v5C();
+    virtual void v60();
+    s32 err;
+};
+
+extern "C" s32 func_00023924(s32 arg0) {
+    Obj24738 *self = (Obj24738 *) arg0;
+    s32 s0;
+    s32 s4;
+    s32 s8;
+    s32 sC;
+    s32 s10;
+    s32 s14;
+    s32 s18;
+    s32 s1C;
+    s32 s20;
+
+    self->v5C();
+    self->err = ((s32 (*)(void *, s32 *)) func_00021AEC)(self, &s0);
+    if (self->err != 0) {
+        self->v60();
+        return 10;
+    }
+    self->v60();
+    self->v5C();
+    self->err = func_00021B08((s32) self, &s4);
+    if (self->err != 0) {
+        self->v60();
+        return 10;
+    }
+    self->v60();
+    for (s32 i = 1; i <= self->v8(); i++) {
+        self->v0C(i);
+        if (self->v1C(&s8) != 0) {
+            return 10;
+        }
+        if (self->v20(&sC, i) != 0) {
+            return 10;
+        }
+        if (s8 != sC) {
+            return 10;
+        }
+        s32 cnt = self->v10();
+        if (cnt != self->v14(i)) {
+            return 10;
+        }
+        for (s32 j = 0; j < cnt; j++) {
+            self->v18(j);
+            func_00021B3C(self, &s10);
+            func_00021B64(self, &s14);
+            self->err = func_00021F54(self, &s18, &s1C);
+            if (self->err != 0) {
+                return 10;
+            }
+            if (s18 != ((s32 (*)(void *)) func_00021F04)(self) &&
+                s1C != ((s32 (*)(void *)) func_00021F2C)(self)) {
+                return 10;
+            }
+            ((s32 (*)(void *)) func_00021FC4)(self);
+            s32 n = ((s32 (*)(void *)) func_00021FC4)(self);
+            s32 sum = ((s32 (*)(void *, s32, s32)) func_00022014)(self, j, 0x1B);
+            sum += ((s32 (*)(void *, s32)) func_00021FEC)(self, 0x10);
+            sum += ((s32 (*)(void *, s32)) func_00021FEC)(self, 0xA0);
+            sum += ((s32 (*)(void *, s32, s32)) func_00022014)(self, j, 0xB1);
+            if (n != sum) {
+                return 10;
+            }
+            for (s32 k = 0; k < ((s32 (*)(void *, s32)) func_00021FEC)(self, 0x1B); k++) {
+                ((s32 (*)(void *, s32, s32, s32 *)) func_000221DC)(self, 0x1B, 0, &s20);
+                func_000220E8(self, s20);
+                for (s32 m = 0; m < ((s32 (*)(void *, s32)) func_00021FEC)(self, 0xA0); m++) {
+                    if (((s32 (*)(void *, s32, s32, s32 *)) func_000221DC)(self, 0xA0, 0, &s20) != 0) {
+                        func_000220E8(self, s20);
+                    }
+                }
+                for (s32 m = 0; m < ((s32 (*)(void *, s32)) func_00021FEC)(self, 0x10); m++) {
+                    if (((s32 (*)(void *, s32, s32, s32 *)) func_000221DC)(self, 0x10, 0, &s20) != 0) {
+                        func_000220E8(self, s20);
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
 
 #if FW_VERSION == 100
 struct V23C74 {
@@ -3768,11 +3884,145 @@ extern "C" s32 func_00024064(VObj24064 *o) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024064);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00024104(Obj24738 *self) {
+    u8 buf0[0x10];
+    s32 out10;
+    s32 out14;
+
+    self->v0C(1);
+    self->v18(0);
+    func_000220E8(self, 0xE000);
+    func_00022B38(self, 0, (s32) buf0);
+    func_00022B38(self, ((u32 (*)(void *)) func_00022A54)(self) >> 1, (s32) buf0);
+    func_00022B38(self, ((s32 (*)(void *)) func_00022A54)(self) - 1, (s32) buf0);
+    func_00022B38(self, ((s32 (*)(void *)) func_00022A54)(self), (s32) buf0);
+    func_00022BA0((s32) self, 0, 0, (s32) buf0);
+    func_00022BA0((s32) self, 0, 1, (s32) buf0);
+    func_00022BA0((s32) self, 0, 2, (s32) buf0);
+    ((s32 (*)(void *, s32, s32, void *)) func_00022BC0)(self, ((s32 (*)(void *)) func_00022A54)(self) - 1, 0, buf0);
+    ((s32 (*)(void *, s32, s32, void *)) func_00022BC0)(self, ((s32 (*)(void *)) func_00022A54)(self) - 1, 1, buf0);
+    ((s32 (*)(void *, s32, s32, void *)) func_00022BC0)(self, ((s32 (*)(void *)) func_00022A54)(self) - 1, 2, buf0);
+    func_00022BF0(self, 4, (s32) &out10);
+    func_00022BF0(self, 5, (s32) &out10);
+    func_00022BF0(self, 6, (s32) &out10);
+    func_00022C18((S_22C18 *) self, 0x15F90, &out14);
+    func_00022C18((S_22C18 *) self, 0x15F91, &out14);
+    func_00022C18((S_22C18 *) self, 0x14C08, &out14);
+    func_00022C18((S_22C18 *) self, 0x29D591, &out14);
+    func_00022C18((S_22C18 *) self, 0x2DC6C0, &out14);
+    func_00022C18((S_22C18 *) self, 0x15F90, &out14);
+    func_00022D64((s32) self, 0, 0xE000, 0x15F90, (s32) &out14);
+    func_00022D64((s32) self, 0, 0xE000, 0x15F91, (s32) &out14);
+    func_00022D64((s32) self, 0, 0xE000, 0x14C08, (s32) &out14);
+    func_00022D64((s32) self, 0, 0xE000, 0x29D591, (s32) &out14);
+    func_00022D64((s32) self, 0, 0xE000, 0x2DC6C0, (s32) &out14);
+    func_00022D64((s32) self, 0, 0xBD00, 0x15F90, (s32) &out14);
+    func_00022D00((s32 *) self, 0, 0xE000, (s32) &out14);
+    func_00022D00((s32 *) self, 1, 0xE000, (s32) &out14);
+    func_00022D00((s32 *) self, 0x287601, 0xE000, (s32) &out14);
+    func_00022D00((s32 *) self, 0x2932E0, 0xE000, (s32) &out14);
+    func_00022D00((s32 *) self, 0x15F90, 0xBD00, (s32) &out14);
+    return 0;
+}
+
+extern "C" s32 func_00024414(Obj24738 *self) {
+    u8 buf0[0x10];
+    s32 a10;
+    s32 a14;
+    long a18;
+    long a1C;
+    s32 a20;
+    s32 a24;
+
+    func_00021BC0(self, 2);
+    for (s32 i = 1; i <= self->v8(); i++) {
+        self->v0C(i);
+        self->v18(0);
+        self->err = self->v1C(&a10);
+        if (self->err != 0) {
+            return 10;
+        }
+        self->err = self->v20(&a14, i);
+        if (self->err != 0) {
+            return 10;
+        }
+        if (a10 != a14) {
+            return 10;
+        }
+        self->err = self->v24(0, &a18, &a1C);
+        if (self->err != 0) {
+            return 10;
+        }
+        self->err = self->v24(0xBFFEAA, &a18, &a1C);
+        if (self->err != 0) {
+            return 10;
+        }
+        self->err = self->v24(a10, &a18, &a1C);
+        if (self->err != 0) {
+            return 10;
+        }
+        self->err = self->v24(a10 + 1, &a18, &a1C);
+        if (self->err != 0) {
+            return 10;
+        }
+        self->err = self->v28(0, ((s32 (*)(void *)) func_00021F04)(self), &a20);
+        if (self->err != 0) {
+            return 10;
+        }
+        self->err = self->v2C(((s32 (*)(void *)) func_00021F04)(self), &a24);
+        if (self->err != 0) {
+            return 10;
+        }
+        if (a20 != a24) {
+            return 10;
+        }
+        self->err = self->v28(0, ((s32 (*)(void *)) func_00021F2C)(self), &a20);
+        if (self->err != 0) {
+            return 10;
+        }
+        self->err = self->v2C(((s32 (*)(void *)) func_00021F2C)(self), &a24);
+        if (self->err != 0) {
+            return 10;
+        }
+        self->v0C(0);
+        self->v18(0);
+        func_000220E8(self, 0xE000);
+        func_000230C8((O2304C *) self, ((s32 (*)(void *)) func_00021F04)(self), (s32) buf0);
+        func_000231D0((O2304C *) self, 0x15F90, ((s32 (*)(void *)) func_00021F04)(self), 0xE000, (s32) buf0);
+        func_0002304C((O2304C *) self, 0, 0xE000, (s32) buf0);
+        self->err = self->v30(1, &a20);
+        self->err = self->v34(1, &a18, &a1C);
+        self->v28(a18, a1C, &a20);
+    }
+    return 0;
+}
+
+extern "C" s32 func_00024738(Obj24738 *self) {
+    u8 buf0[0x10];
+    s32 x;
+
+    func_00021BC0(self, 2);
+    self->v0C(1);
+    self->v18(0);
+    func_000220E8(self, 0xE000);
+    s32 p = func_000237F4(self, 0x1B);
+    self->err = func_00023548((O2304C *) self, 1, p, (s32) buf0);
+    if (self->err != 0) {
+        return 10;
+    }
+    self->v38();
+    self->v3C(1);
+    self->v40(1, &x);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024104);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024414);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024738);
+#endif
 
 s32 func_00024808(void *arg0) {
     void *sp0;
@@ -3785,9 +4035,113 @@ s32 func_00024808(void *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000248BC);
+#if FW_VERSION == 100
+extern "C" s32 func_000248BC(Obj24738 *self) {
+    s32 off;
+    long hi;
+    long lo;
+    s32 dummy;
 
+    func_00021BC0(self, 0);
+    self->v0C(1);
+    self->v18(0);
+    func_000220E8(self, 0xE000);
+    s32 a = self->v38();
+    s32 b = self->v3C(1);
+    if ((a != 5) | (b != 5)) {
+        return 10;
+    }
+    self->v30(1, &off);
+    self->v34(1, &hi, &lo);
+    if (lo != 0x15F90 || hi != 0 || off != 0) {
+        self->v28(hi, lo, &dummy);
+        return 10;
+    }
+    self->v30(2, &off);
+    self->v34(2, &hi, &lo);
+    if (lo != 0x12C2DF3 || hi != 0 || off != 0x12ACE63) {
+        return 10;
+    }
+    self->v30(3, &off);
+    self->v34(3, &hi, &lo);
+    if (lo != 0x26A8D3F || hi != 0 || off != 0x2692DAF) {
+        return 10;
+    }
+    self->v30(4, &off);
+    self->v34(4, &hi, &lo);
+    if (lo != 0x12C2DF3 || hi != 1 || off != 0x3A3BF5A) {
+        return 10;
+    }
+    self->v30(5, &off);
+    self->v34(5, &hi, &lo);
+    if (lo != 0x26A8D3F || hi != 1 || off != 0x4E21EA6) {
+        return 10;
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000248BC);
+#endif
+
+#if FW_VERSION == 100
+struct Arr9_24B6C {
+    s32 v[9];
+};
+extern const Arr9_24B6C D_00043668;
+extern const Arr9_24B6C D_0004368C;
+extern const Arr9_24B6C D_000436B0;
+
+extern "C" s32 func_00024B6C(Obj24738 *self) {
+    Arr9_24B6C a = D_00043668;
+    Arr9_24B6C b = D_0004368C;
+    Arr9_24B6C c = D_000436B0;
+    Ent24B6C *ent;
+    long x, y;
+
+    func_00021BC0(self, 2);
+    self->v0C(1);
+    self->v18(0);
+    s32 total = self->v44();
+    s32 n0 = self->v48(0);
+    s32 n1 = self->v48(1);
+    if (total != 9 || n0 + n1 != total) {
+        return 10;
+    }
+    for (s32 i = 0; i < total; i++) {
+        self->v50(i, &ent);
+        if (ent->f8 != a.v[i] || ent->f10 != b.v[i]) {
+            return 10;
+        }
+        self->v24(c.v[i], &x, &y);
+        if (a.v[i] != x || b.v[i] != y) {
+            return 10;
+        }
+    }
+    for (s32 i = 0; i < n0; i++) {
+        self->v54(0, i, &ent);
+        if (ent->f8 != a.v[i] || ent->f10 != b.v[i]) {
+            return 10;
+        }
+        self->v24(c.v[i], &x, &y);
+        if (a.v[i] != x || b.v[i] != y) {
+            return 10;
+        }
+    }
+    for (s32 i = 0; i < n1; i++) {
+        self->v54(1, i, &ent);
+        if (ent->f8 != a.v[n0 + i] || ent->f10 != b.v[n0 + i]) {
+            return 10;
+        }
+        self->v24(c.v[n0 + i], &x, &y);
+        if (a.v[n0 + i] != x || b.v[n0 + i] != y) {
+            return 10;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024B6C);
+#endif
 #endif
 
 #if FW_VERSION < 260
