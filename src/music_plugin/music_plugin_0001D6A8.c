@@ -51,9 +51,14 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001D6A8", func_0001E064);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001D6A8", func_0001E0C8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001D6A8", _ZN16Class_0005D138_2C2Ev);
+extern char D_0005D084[];
+extern char D_0005D0A4[];
+extern char D_0005D0C0[];
+extern char D_0005D0E8[];
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001D6A8", _ZN16Class_0005D138_2C1Ev);
+Class_0005D138_2::Class_0005D138_2()
+    : unk4(0), unk5(0), evfA(D_0005D084), semaA(D_0005D0A4), evfB(D_0005D0C0), semaB(D_0005D0E8), unk2C(0) {
+}
 
 Class_0005D138_2::~Class_0005D138_2() {
 }

@@ -866,7 +866,45 @@ extern "C" void func_0000773C(paf::PhWidget *arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000077B4);
 
+#if FW_VERSION == 100
+extern "C" {
+s32 func_00016850(s32, s32, s32);
+void func_0000E1A8(void *, s32);
+void func_0000DCFC(void *, s32);
+void func_0000DAB4(void *, s32);
+}
+
+struct Item7B24 {
+    s32 f0;
+    s32 type4;
+    u8 pad8[0x50];
+    s32 sub58;
+};
+
+extern "C" void func_00007B24(s32 arg0) {
+    Item7B24 *item = (Item7B24 *) func_00016850(D_00061E34, D_00061E14, D_00061E18);
+    switch (item->type4) {
+        case 1:
+            switch (item->sub58) {
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                    func_0000DAB4(item, arg0);
+                    break;
+                case 5:
+                    func_0000DCFC(item, arg0);
+                    break;
+            }
+            break;
+        case 2:
+            func_0000E1A8(item, arg0);
+            break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007B24);
+#endif
 
 s32 func_00007BC8(s32 *arg0) {
     s32 temp_v0;
@@ -1532,7 +1570,98 @@ void func_0000A67C(s32 arg0, s32 arg1, s32 arg2) {
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_0000A9BC), (void*) (arg2));
 }
 
+#if FW_VERSION == 100
+extern "C" {
+extern const char *D_00061394[];
+extern const char D_0005C44C[];
+extern const char D_0005ADBC[];
+extern const char D_0005ADE4[];
+extern const char D_0005AE04[];
+extern const char D_0005AE48[];
+extern const char D_0005AE68[];
+extern const char D_0005C498[];
+extern const char D_0000201C[];
+extern const char D_0005AD18[];
+extern const char D_0005AD38[];
+extern const char D_0005AD58[];
+extern const char D_0005AD78[];
+extern const char D_0005AD9C[];
+extern const char D_0005C4B8[];
+extern const char D_0005C4D4[];
+extern const char D_0005C4F4[];
+extern const char D_0005C510[];
+extern const char D_0005C52C[];
+extern const char D_0005C548[];
+extern const char D_0005C568[];
+extern const char D_0005C588[];
+extern const char D_0005C5A0[];
+extern const char D_0005C5B8[];
+extern const char D_0005C5D0[];
+extern const char D_0005C5EC[];
+extern const char D_0005C608[];
+extern const char D_0005C624[];
+extern const char D_0005C63C[];
+extern const char D_0005C658[];
+void func_0001C72C(void *);
+void func_0001C6A4(void *);
+void func_00011178(void);
+}
+
+extern "C" void func_0000A6A8(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
+    if ((M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+        if (D_00061E2C != 0) {
+            D_00061E2C = 0;
+        }
+        return;
+    }
+    if (D_00061E3C != 0) {
+        ((vsh::MessageDialog *) D_00061E3C)->HideDelete();
+        D_00061E3C = 0;
+    }
+    const char *name = M2C_FIELD(arg0, const char **, 4);
+    if (sce_paf_private_strcmp(name, D_0005C44C) == 0) {
+        func_0001C72C((void *) D_00061E1C);
+    } else if (sce_paf_private_strcmp(name, D_0005ADBC) == 0) {
+        func_0001C6A4((void *) D_00061E1C);
+    } else if (sce_paf_private_strcmp(name, D_0005ADE4) == 0) {
+        func_0001C5CC((void *) D_00061E1C);
+    } else if (sce_paf_private_strcmp(name, D_0005AE04) == 0) {
+        func_0001C594((void *) D_00061E1C);
+    } else if (sce_paf_private_strcmp(name, (const char *) &D_0005C474) == 0) {
+        func_0001C55C((void *) D_00061E1C);
+        D_00061E2C = 1;
+    } else if (sce_paf_private_strcmp(name, (const char *) &D_0005AE24) == 0) {
+        func_0001C524((void *) D_00061E1C);
+        D_00061E2C = 1;
+    } else if (sce_paf_private_strcmp(name, D_0005AE48) == 0) {
+        func_0001C410((void *) D_00061E1C);
+    } else if (sce_paf_private_strcmp(name, D_0005AE68) == 0) {
+        func_0001C480((void *) D_00061E1C);
+    } else if (sce_paf_private_strcmp(name, D_0005C498) == 0) {
+        func_0001C44C((void *) D_00061E1C);
+    } else if (sce_paf_private_strcmp(name, D_0000201C) == 0) {
+        ((void (*)(void)) func_00011130)();
+    } else if (sce_paf_private_strcmp(name, D_0005AD18) == 0) {
+        func_0001C638((void *) D_00061E1C);
+    } else if (sce_paf_private_strcmp(name, D_0005AD38) == 0) {
+        func_00011178();
+    } else if (sce_paf_private_strcmp(name, D_0005AD58) == 0) {
+        func_0001C918((void *) D_00061E1C, 1);
+        func_00011228(1);
+        func_0001C7C4((void *) D_00061E1C, 0);
+        func_00011290(0);
+        func_0001C66C((void *) D_00061E1C);
+        func_000113E8(0);
+    } else if (sce_paf_private_strcmp(name, D_0005AD78) == 0) {
+        func_000110CC();
+    } else if (sce_paf_private_strcmp(name, D_0005AD9C) == 0) {
+        ((paf::View *) D_00061DFC)->PageOpen((const char *) &D_0005C2C8, 0, 0);
+        ((paf::View *) D_00061DFC)->PageActivate((const char *) &D_0005C2C8);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000A6A8);
+#endif
 
 extern "C" void func_0000A9BC(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
     char *temp_s0;
@@ -1548,9 +1677,101 @@ extern "C" void func_0000A9BC(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void func_0000AA40(paf::PhWidget *arg0) {
+    paf::PhWidget *w;
+    if ((paf::PhWidget *) D_00061E0C != NULL) {
+        w = (paf::PhWidget *) D_00061E0C;
+    } else {
+        const char *name = M2C_FIELD(arg0, const char **, 4);
+        s32 idx = 0;
+        if (sce_paf_private_strcmp(name, D_0005C44C) == 0) {
+            idx = 0;
+        } else if (sce_paf_private_strcmp(name, D_0005ADBC) == 0) {
+            idx = 1;
+        } else if (sce_paf_private_strcmp(name, D_0005ADE4) == 0) {
+            idx = 2;
+        } else if (sce_paf_private_strcmp(name, D_0005AE04) == 0) {
+            idx = 3;
+        } else if (sce_paf_private_strcmp(name, (const char *) &D_0005C474) == 0) {
+            idx = 4;
+        } else if (sce_paf_private_strcmp(name, (const char *) &D_0005AE24) == 0) {
+            idx = 5;
+        } else if (sce_paf_private_strcmp(name, D_0005AE48) == 0) {
+            idx = 6;
+        } else if (sce_paf_private_strcmp(name, D_0005AE68) == 0) {
+            idx = 7;
+        } else if (sce_paf_private_strcmp(name, D_0005C498) == 0) {
+            idx = 8;
+        } else if (sce_paf_private_strcmp(name, D_0000201C) == 0) {
+            idx = 9;
+        } else if (sce_paf_private_strcmp(name, D_0005AD18) == 0) {
+            idx = 10;
+        } else if (sce_paf_private_strcmp(name, D_0005AD38) == 0) {
+            idx = 11;
+        } else if (sce_paf_private_strcmp(name, D_0005AD58) == 0) {
+            idx = 12;
+        } else if (sce_paf_private_strcmp(name, D_0005AD78) == 0) {
+            idx = 13;
+        } else if (sce_paf_private_strcmp(name, D_0005AD9C) == 0) {
+            idx = 14;
+        }
+        const char *child = D_00061394[idx];
+        w = (paf::PhWidget *) M2C_FIELD(arg0, paf::PhWidget **, 0x1D0)->FindChild(child, 0);
+    }
+    w->SetFocus(0, false);
+    D_00061E0C = (s32) arg0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000AA40);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_0000AC70(paf::PhWidget *arg0) {
+    arg0->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    const char *name = M2C_FIELD(arg0, const char **, 4);
+    const u16 *msg = NULL;
+    if (sce_paf_private_strcmp(name, D_0005C44C) == 0) {
+        msg = (const u16 *) scePaf_BB3CBD19(D_00061DFC, (s32) D_0005C4B8, -1);
+    } else if (sce_paf_private_strcmp(name, D_0005ADBC) == 0) {
+        msg = (const u16 *) scePaf_BB3CBD19(D_00061DFC, (s32) D_0005C4F4, -1);
+    } else if (sce_paf_private_strcmp(name, D_0005ADE4) == 0) {
+        msg = (const u16 *) scePaf_BB3CBD19(D_00061DFC, (s32) D_0005C510, -1);
+    } else if (sce_paf_private_strcmp(name, D_0005AE04) == 0) {
+        msg = (const u16 *) scePaf_BB3CBD19(D_00061DFC, (s32) D_0005C52C, -1);
+    } else if (sce_paf_private_strcmp(name, (const char *) &D_0005C474) == 0) {
+        msg = (const u16 *) scePaf_BB3CBD19(D_00061DFC, (s32) D_0005C548, -1);
+    } else if (sce_paf_private_strcmp(name, (const char *) &D_0005AE24) == 0) {
+        msg = (const u16 *) scePaf_BB3CBD19(D_00061DFC, (s32) D_0005C568, -1);
+    } else if (sce_paf_private_strcmp(name, D_0005AE48) == 0) {
+        msg = (const u16 *) scePaf_BB3CBD19(D_00061DFC, (s32) D_0005C588, -1);
+    } else if (sce_paf_private_strcmp(name, D_0005AE68) == 0) {
+        msg = (const u16 *) scePaf_BB3CBD19(D_00061DFC, (s32) D_0005C5A0, -1);
+    } else if (sce_paf_private_strcmp(name, D_0005C498) == 0) {
+        msg = (const u16 *) scePaf_BB3CBD19(D_00061DFC, (s32) D_0005C5B8, -1);
+    } else if (sce_paf_private_strcmp(name, D_0000201C) == 0) {
+        msg = (const u16 *) scePaf_BB3CBD19(D_00061DFC, (s32) D_0005C5D0, -1);
+    } else if (sce_paf_private_strcmp(name, D_0005AD18) == 0) {
+        msg = (const u16 *) scePaf_BB3CBD19(D_00061DFC, (s32) D_0005C5EC, -1);
+    } else if (sce_paf_private_strcmp(name, D_0005AD38) == 0) {
+        msg = (const u16 *) scePaf_BB3CBD19(D_00061DFC, (s32) D_0005C608, -1);
+    } else if (sce_paf_private_strcmp(name, D_0005AD58) == 0) {
+        msg = (const u16 *) scePaf_BB3CBD19(D_00061DFC, (s32) D_0005C624, -1);
+    } else if (sce_paf_private_strcmp(name, D_0005AD78) == 0) {
+        msg = (const u16 *) scePaf_BB3CBD19(D_00061DFC, (s32) D_0005C63C, -1);
+    } else if (sce_paf_private_strcmp(name, D_0005AD9C) == 0) {
+        msg = (const u16 *) scePaf_BB3CBD19(D_00061DFC, (s32) D_0005C658, -1);
+    }
+    paf::PhWidget *txt = (paf::PhWidget *) M2C_FIELD(arg0, paf::PhWidget **, 0x1D0)->FindChild(D_0005C4D4, 0);
+    {
+        Str3600 s((const char *) msg);
+        txt->vfuncB0(&s, 0);
+    }
+    sce_paf_private_strcpy((char *) &D_00061360, name);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000AC70);
+#endif
 
 extern "C" void func_0000AFB4(paf::PhWidget *arg0) {
     arg0->vfunc50(vec4(1.0f, 1.0f, 1.0f, 0.7f));
@@ -1802,7 +2023,86 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000CC24);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000D0C8);
 
+#if FW_VERSION == 100
+extern "C" s32 func_000130D8(void *, const void *);
+extern "C" s32 sce_paf_private_wcscmp(const u16 *, const u16 *);
+extern "C" s32 sce_paf_private_swprintf(u16 *, s32, const u16 *, ...);
+extern "C" s32 func_000165FC(s32, s32);
+extern const char D_0005C6A4[];
+extern const u16 D_000021F8[];
+namespace vsh {
+    int BusyIcon_Inc();
+}
+
+struct JobArgDAB4 {
+    void *item;
+    paf::PhWidget *widget;
+    s32 id;
+};
+
+struct WStrDAB4 {
+    const u16 *buf;
+    s32 len;
+    WStrDAB4(const StrAlloc3600 &a = StrAlloc3600()) : buf((const u16 *) &PRX_ZERO), len(0) {}
+    WStrDAB4(const u16 *s, const StrAlloc3600 &a = StrAlloc3600()) : buf((const u16 *) &PRX_ZERO), len(0) {
+        func_000012F0((s32) this, (s32) s);
+    }
+    WStrDAB4(const WStrDAB4 &o) : buf((const u16 *) &PRX_ZERO), len(0) {
+        func_000130D8(this, &o);
+    }
+    ~WStrDAB4() {
+        ((Str_000012C0 *) this)->~Str_000012C0();
+    }
+    WStrDAB4 &operator=(const WStrDAB4 &o) {
+        func_000130D8(this, &o);
+        return *this;
+    }
+    bool operator==(const u16 *o) const {
+        bool eq = false;
+        if (*buf == *o) {
+            if (sce_paf_private_wcscmp(buf, o) == 0) {
+                eq = true;
+            }
+        }
+        return eq;
+    }
+    bool operator!=(const u16 *o) const {
+        return !(*this == o);
+    }
+};
+
+extern "C" void func_0000DAB4(void *item, s32 widget_) {
+    paf::PhWidget *w = (paf::PhWidget *) widget_;
+    u16 buf[0x10];
+    WStrDAB4 name;
+    name = ((WStrDAB4 (*)(s32, void *, s32, s32)) func_00015A64)(D_00061E34, item, 1, 0x80);
+    struct WWidget : public paf::PhWidget {
+        s32 SetText(const WStrDAB4 &s, s32 id) {
+            return ((s32 (*)(paf::PhWidget *, const WStrDAB4 &, s32)) (*(void ***) this)[0xB0 / 4])(this, s, id);
+        }
+    };
+    ((WWidget *) w)->SetText((name != (const u16 *) D_000021EC) ? WStrDAB4(name) : WStrDAB4((const u16 *) D_00061F94), 0xC9);
+    s32 count = func_000165FC(D_00061E34, (s32) item);
+    sce_paf_private_swprintf(buf, 10, D_000021F8, count);
+    {
+        WStrDAB4 s(buf);
+        w->vfuncB0(&s, 0x100C9);
+    }
+    vsh::BusyIcon_Inc();
+    JobArgDAB4 *arg = new JobArgDAB4;
+    arg->item = item;
+    arg->widget = w;
+    arg->id = 0x200C9;
+    {
+        WStrDAB4 s(scePaf_BB3CBD19(D_00061DFC, D_0005C6A4, -1));
+        w->vfuncB0(&s, arg->id);
+    }
+    func_00017DC0(D_00061E34, (s32) arg->item);
+    D_00061DE4 = Job_Start(0, (void *) func_00007BC8, arg, -1, -1, (void *) func_00007C28);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000DAB4);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000DCFC);
 
@@ -2083,7 +2383,73 @@ extern "C" s32 func_00011CF4(s32 arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" {
+extern s32 D_00061E28;
+extern s32 D_000613D8;
+extern const char D_0005C0F4[];
+s32 sceKernelPowerTick(s32);
+}
+
+#define FIND_WIDGET_11D40(T, p, name) \
+    ((((paf::PhWidget *)(p))->FindChild((name), 0) && ((paf::PhWidget *)((paf::PhWidget *)(p))->FindChild((name), 0))->vIsInherit(T::WidgetType())) \
+        ? (T *)((paf::PhWidget *)(p))->FindChild((name), 0) : (T *)0)
+
+extern "C" s32 func_00011D40(s32 arg0) {
+    s32 total = D_00061E28;
+    s32 rem = total * 1000 - arg0;
+    f32 val, dur;
+    switch (D_000613D8) {
+        case 0:
+            if (rem > 1000) {
+                val = 0.0f;
+                if (total != 0) {
+                    val = ((f32) (arg0 + 1000) / 1000.0f) / (f32) total;
+                }
+                dur = 1000.0f;
+            } else {
+                val = 1.0f;
+                dur = (f32) rem;
+            }
+            break;
+        case 1:
+            if (rem > 1000) {
+                val = 0.0f;
+                if (total != 0) {
+                    val = ((f32) (arg0 + 1000) / 1000.0f) / (f32) total;
+                }
+                dur = 100.0f;
+            } else {
+                val = 1.0f;
+                dur = (f32) rem / 10.0f;
+            }
+            break;
+        case 2:
+            if (arg0 > 1000) {
+                val = 0.0f;
+                if (total != 0) {
+                    val = ((f32) (arg0 - 1000) / 1000.0f) / (f32) total;
+                }
+                dur = 100.0f;
+            } else {
+                val = 0.0f;
+                dur = (f32) arg0 / 10.0f;
+            }
+            break;
+        default:
+            return 0;
+    }
+    paf::PhProgress *prog = FIND_WIDGET_11D40(paf::PhProgress, D_00061E48, (const char *) &D_0005C7BC);
+    paf::PhNumSpin *spin = FIND_WIDGET_11D40(paf::PhNumSpin, D_00061E48, D_0005C0F4);
+    prog->ChangeValue(val, dur, 0);
+    spin->SetSelected(arg0 / 1000);
+    sceKernelPowerTick(1);
+    return 0;
+}
+#undef FIND_WIDGET_11D40
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011D40);
+#endif
 
 #if FW_VERSION == 100
 extern "C" {

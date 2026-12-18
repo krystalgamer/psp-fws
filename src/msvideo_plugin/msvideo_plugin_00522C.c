@@ -8244,9 +8244,168 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010E3C);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+struct ChapterInfo1121C {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    s32 f1C;
+};
+
+struct ChapterDst1121C {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    s32 f1C;
+    s32 f20;
+};
+
+struct ChapterSub1121C {
+    u8 pad0[0x60];
+    volatile s32 f60;
+};
+
+struct ChapterV76C {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8();
+    virtual s32 v24(ChapterInfo1121C *);
+};
+
+struct ChapterV7AC {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void vA(); virtual void vB();
+    virtual s32 v30(u32, u32 *);
+    virtual void v34();
+    virtual u32 v38();
+};
+
+struct ChapterSelf1121C {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void vA(); virtual void vB();
+    virtual void vC(); virtual void vD(); virtual void vE(); virtual void vF();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(); virtual void v19(); virtual void v1A();
+    virtual s32 v6C(u32, u32, s32, s32, ChapterDst1121C *);
+
+    u8 pad4[0x3C];
+    ChapterSub1121C f40;
+    u8 padA4[0x1D0 - 0xA4];
+    u8 f1D0;
+    u8 pad1D1[0x76C - 0x1D1];
+    ChapterV76C *f76C;
+    u8 pad770[0x7AC - 0x770];
+    ChapterV7AC *f7AC;
+    u8 pad7B0[0x7B8 - 0x7B0];
+    volatile s32 f7B8;
+
+    inline bool Get1D0() const { return f1D0 != 0; }
+};
+
+extern "C" s32 func_00020064(s32, s32);
+
+extern "C" s32 func_0001121C(s32 self_) {
+    ChapterSelf1121C *self = (ChapterSelf1121C *) self_;
+    s32 ret = 0x101;
+    ChapterSub1121C *sub = &self->f40;
+    if (sub->f60 != 3) {
+        u32 title, chap, curTime, chapTime;
+        ret = func_00020064((s32) sub, (s32) &title);
+        if (ret == 0) {
+            ret = func_0002011C(sub, (s32 *) &chap);
+            if (ret == 0) {
+                ret = func_0001FFF4((s32) sub, (s32) &curTime);
+                if (ret == 0) {
+                    ret = self->f7AC->v30(chap, &chapTime);
+                    if (ret == 0) {
+                        if (curTime - chapTime <= 0x15F8F) {
+                            if (chap == 1) {
+                                ret = 0x101;
+                            } else {
+                                chap--;
+                            }
+                        }
+                        if (ret == 0) {
+                            ChapterDst1121C dst;
+                            ChapterInfo1121C src;
+                            ret = self->f76C->v24(&src);
+                            if (ret == 0) {
+                                dst.f0 = src.f0;
+                                dst.f4 = src.f4;
+                                dst.f8 = src.f8;
+                                dst.fC = src.fC;
+                                dst.f1C = src.f14;
+                                dst.f10 = (src.f8 != 0);
+                                dst.f14 = 2;
+                                dst.f18 = src.f10;
+                                dst.f20 = (src.f10 != 0) ? (s32) self->Get1D0() : 0;
+                            }
+                            if (ret == 0) {
+                                ret = self->v6C(title, chap, 0, self->f7B8 == 0, &dst);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return ret;
+}
+
+extern "C" s32 func_0001139C(s32 self_) {
+    ChapterSelf1121C *self = (ChapterSelf1121C *) self_;
+    s32 ret = 0x102;
+    ChapterSub1121C *sub = &self->f40;
+    if (sub->f60 != 3) {
+        u32 title, chap;
+        ret = func_00020064((s32) sub, (s32) &title);
+        if (ret == 0) {
+            ret = func_0002011C(sub, (s32 *) &chap);
+            if (ret == 0) {
+                if (chap >= self->f7AC->v38()) {
+                    ret = 0x102;
+                }
+                if (ret == 0) {
+                    chap++;
+                    ChapterDst1121C dst;
+                    ChapterInfo1121C src;
+                    ret = self->f76C->v24(&src);
+                    if (ret == 0) {
+                        dst.f0 = src.f0;
+                        dst.f4 = src.f4;
+                        dst.f8 = src.f8;
+                        dst.fC = src.fC;
+                        dst.f1C = src.f14;
+                        dst.f10 = (src.f8 != 0);
+                        dst.f14 = 2;
+                        dst.f18 = src.f10;
+                        dst.f20 = (src.f10 != 0) ? (s32) self->Get1D0() : 0;
+                    }
+                    if (ret == 0) {
+                        ret = self->v6C(title, chap, 0, self->f7B8 == 0, &dst);
+                    }
+                }
+            }
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0001121C);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0001139C);
+#endif
 #endif
 
 #if FW_VERSION == 103

@@ -274,7 +274,7 @@ public:
     Class_0005D138_2();
     virtual ~Class_0005D138_2();
     u8 unk4;
-    u8 unk5;
+    volatile u8 unk5;
     u8 pad6[6];
     Class_0005E088 evfA;
     Class_0005E098 semaA;
