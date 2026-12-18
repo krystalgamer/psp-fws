@@ -2189,7 +2189,111 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DE91C);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+struct W_850D8 : public paf::PhHandler {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
+    virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25();
+    virtual void v26(); virtual void v27();
+    virtual void v70(s32, float);
+    virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32();
+    virtual void v33(); virtual void v34(); virtual void v35();
+    virtual s32 v90(s32, float *);
+};
+
+template<typename T>
+struct Vec_850D8 {
+    T *data;
+    u32 count;
+    u32 cap;
+    u32 unk;
+    T &operator[](u32 i) { return data[i]; }
+    T &back() { return (data + count)[-1]; }
+    u32 size() const { return count; }
+};
+
+struct Item_850D8 {
+    u32 f0;
+    u32 f4;
+    float y;
+};
+
+struct Obj_850D8 : public paf::PhWidget {
+    u8 pad_w[0x331 - sizeof(paf::PhWidget)];
+    bool b331;
+    bool b332;
+    u8 pad333;
+    float f334;
+    float f338;
+    u8 pad33C[0x34C - 0x33C];
+    s32 first;
+    s32 last;
+    u8 pad354[0x360 - 0x354];
+    Vec_850D8<Item_850D8> items;
+    Vec_850D8<Vec_850D8<W_850D8 *> > arr370;
+};
+
+struct ScrollHost_E10F8;
+struct Obj_E019C;
+struct V_1628;
+struct E_1628;
+extern "C" s32 func_000E019C(Obj_E019C *);
+extern "C" void func_000E15D4(s32 *);
+extern "C" float func_0008A8E8(void *);
+extern "C" void func_000E1628(V_1628 *, E_1628 *);
+extern "C" void func_000E0E78(char *);
+extern "C" void func_000E10F8(ScrollHost_E10F8 *);
+
+extern "C" void func_000850D8(Obj_850D8 *self) {
+    if (self->b331 != 0 && func_000E019C((Obj_E019C *)self) != 0) {
+        func_000E15D4((s32 *)&self->items);
+        for (u32 i = 0; i < self->arr370.size(); i++) {
+            float y = (self->items.size() != 0) ? (self->items.back().y + self->f334) : 0.0f;
+            u32 max_lines = 1;
+            float max_h = 0.0f;
+            for (u32 j = 0; j < self->arr370[i].size(); j++) {
+                W_850D8 *w = self->arr370[i][j];
+                ((paf::PhWidget *)w)->SetPos_ontimer(vec4(0.0f, -y, 0.0f, 1.0f), 0);
+                w->KillTimerCB(0x01000001);
+                u32 lines = func_0008A898(self->arr370[i][j]);
+                if (max_lines < lines) {
+                    max_lines = lines;
+                }
+                self->arr370[i][j]->v70(0x14, 1.0f);
+                float val;
+                self->arr370[i][j]->v90(0x20, &val);
+                float h = func_0008A8E8(self->arr370[i][j]) + val * 128.0f / 72.0f;
+                if (max_h < h) {
+                    max_h = h;
+                }
+            }
+            for (u32 k = 0; k < max_lines; k++) {
+                Item_850D8 it;
+                it.f0 = i;
+                it.f4 = k;
+                it.y = y + max_h * (float)k;
+                func_000E1628((V_1628 *)&self->items, (E_1628 *)&it);
+            }
+        }
+        self->b331 = 0;
+        self->f338 = self->items.back().y;
+        self->last = self->items.size() - 1;
+        self->b332 = 0;
+        self->first = 0;
+        func_000E0E78((char *)self);
+        func_000E10F8((ScrollHost_E10F8 *)self);
+        paf::PhEvent ev(0x105, 0x100000, 0, 0, 0, 0, 0);
+        self->DoCallBack(0x2000C, &ev);
+    }
+    self->paf::PhWidget::UpdateState();
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000850D8);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
@@ -2828,7 +2932,93 @@ extern "C" s32 func_000E019C(Obj_E019C *self) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E019C);
 #endif
 
+#if FW_VERSION == 100
+struct V_1770;
+struct E_1770;
+struct V4_E14;
+extern "C" {
+void func_000E16BC(s32 **, s32, s32 *);
+void func_000E1770(V_1770 *, E_1770 *);
+}
+
+struct PhLabelText_E0308 : public paf::PhHandler {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(); virtual void v19();
+    virtual void v50(const vec4 &);
+    virtual void v54(s32, float);
+    virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25();
+    virtual void v68(s32, u8);
+    virtual void v6C(s32, s32);
+    virtual void v70(s32, float);
+    virtual void v74(s32, const vec4 &);
+    void SetColor(const vec4 &c) { v50(c); KillTimerCB(0x01000002); }
+    void SetAlpha(s32 a, float f) { v54(a, f); KillTimerCB(0x01000003); }
+};
+
+struct RowAlloc_E0308 { ~RowAlloc_E0308() {} };
+struct RowVec_E0308 {
+    PhLabelText_E0308 **data;
+    u32 count;
+    u32 cap;
+    u32 unk;
+    RowVec_E0308(u32 n, PhLabelText_E0308 * const &val, const RowAlloc_E0308 &a = RowAlloc_E0308()) {
+        ((void (*)(void *, u32, const void *, const void *))func_000E16BC)(this, n, &val, &a);
+    }
+    ~RowVec_E0308() {
+        func_000E1730((PafPtrArray *)this);
+    }
+    PhLabelText_E0308 *&operator[](u32 i) { return data[i]; }
+};
+
+struct Obj_E0308 {
+    u8 pad[0x208];
+    float f208;
+    u32 pad20C;
+    vec4 color210;
+    u8 pad220[0x358 - 0x220];
+    paf::PhWidget *w358;
+    u8 pad35C[0x370 - 0x35C];
+    u8 arr370[0x10];
+};
+
+extern V4_E14 D_00139820[2];
+extern V4_E14 D_00139840[2];
+extern s32 D_0019A0D0[];
+extern s32 D_0019A0D8[];
+extern u8 D_0019A0E0[];
+extern s32 D_0019A0E4[];
+
+extern "C" void func_000E0308(void *self_, s32 count) {
+    Obj_E0308 *self = (Obj_E0308 *)self_;
+    for (s32 i = 0; i < count; i++) {
+        PhLabelText_E0308 *zero = 0;
+        RowVec_E0308 row(2, zero);
+        for (s32 j = 0; j < 2; j++) {
+            row[j] = (PhLabelText_E0308 *)new paf::PhLabelText(self->w358, 0);
+            row[j]->v70(0x1B, 7.02f);
+            row[j]->v70(0x20, 1.17f);
+            row[j]->v74(0x25, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            row[j]->v74(0x26, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            row[j]->v74(0x10, ((vec4 *)D_00139820)[j]);
+            row[j]->v74(0x12, ((vec4 *)D_00139840)[j]);
+            row[j]->v6C(0xE, D_0019A0D0[j]);
+            row[j]->v6C(0xF, D_0019A0D8[j]);
+            row[j]->v68(0x21, D_0019A0E0[j]);
+            row[j]->v6C(0x24, D_0019A0E4[j]);
+            row[j]->v70(0x14, 0.0f);
+            row[j]->SetColor(self->color210);
+            row[j]->SetAlpha(1, self->f208);
+        }
+        func_000E1770((V_1770 *)self->arr370, (E_1770 *)&row);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E0308);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_000E17F0(void *, void *);
