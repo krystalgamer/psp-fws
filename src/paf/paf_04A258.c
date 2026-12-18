@@ -50,11 +50,71 @@ extern "C" int func_0004A460(int a0, int *a1, u8 *obj, int *a3, int *t0, int t1,
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004A460);
 #endif
 
+#if FW_VERSION == 100
+struct Rect_4A588 { s32 x, y, w, h; };
+struct Size_4A588 { s32 w, h; };
+extern "C" void func_00049F68(Rect_4A588 *, int);
+extern "C" Size_4A588 func_00049EB8(int, int);
+extern "C" s32 func_0004A074(int, int);
+
+extern "C" void func_0004A588(int a0, int a1, int a2, int a3, int t0, int t1) {
+    Rect_4A588 r;
+    func_00049F68(&r, a0);
+    Size_4A588 sz = func_00049EB8(a1, a2);
+    u8 *dst = (u8 *)t0;
+    u8 *dstEnd = dst + sz.w * 4;
+    u16 *src = (u16 *)a3 + r.y * (func_0004A074(a0, a2) / 2) + r.x;
+    s32 dstPitch = func_0004A074(a1, a2);
+    s32 dstStep = dstPitch - sz.w * 4;
+    s32 srcStep = func_0004A074(a0, a2) / 2 - sz.w;
+    for (s32 y = 0; y < sz.h; y++) {
+        while (dst < dstEnd) {
+            dst[0] = ((*src << 3) & 0xF8) | ((*src >> 2) & 7);
+            dst[1] = ((*src >> 3) & 0xFC) | ((*src >> 9) & 3);
+            dst[2] = ((*src >> 8) & 0xF8) | ((*src >> 13) & 7);
+            dst[3] = 0xFF;
+            dst += 4;
+            src++;
+        }
+        dst += dstStep;
+        dstEnd += dstPitch;
+        src += srcStep;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004A588);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004A700);
 
+#if FW_VERSION == 100
+extern "C" void func_0004A88C(int a0, int a1, int a2, int a3, int t0, int t1) {
+    Rect_4A588 r;
+    func_00049F68(&r, a0);
+    Size_4A588 sz = func_00049EB8(a1, a2);
+    u8 *dst = (u8 *)t0;
+    u8 *dstEnd = dst + sz.w * 4;
+    u16 *src = (u16 *)a3 + r.y * (func_0004A074(a0, a2) / 2) + r.x;
+    s32 dstPitch = func_0004A074(a1, a2);
+    s32 dstStep = dstPitch - sz.w * 4;
+    s32 srcStep = func_0004A074(a0, a2) / 2 - sz.w;
+    for (s32 y = 0; y < sz.h; y++) {
+        while (dst < dstEnd) {
+            dst[0] = ((*src << 4) & 0xF0) | (*src & 0xF);
+            dst[1] = (*src & 0xF0) | ((*src >> 4) & 0xF);
+            dst[2] = ((*src >> 4) & 0xF0) | ((*src >> 8) & 0xF);
+            dst[3] = ((*src >> 8) & 0xF0) | ((*src >> 12) & 0xF);
+            dst += 4;
+            src++;
+        }
+        dst += dstStep;
+        dstEnd += dstPitch;
+        src += srcStep;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004A88C);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 270
@@ -66,9 +126,73 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0004AA1C);
 #endif
 
 #if FW_VERSION < 270 || FW_VERSION == 282
+#if FW_VERSION == 100
+extern "C" void func_0004AB6C(int a0, int a1, int a2, int a3, int t0, int t1) {
+    Rect_4A588 r;
+    func_00049F68(&r, a0);
+    Size_4A588 sz = func_00049EB8(a1, a2);
+    u32 *dst = (u32 *)t0;
+    u32 *dstEnd = dst + sz.w;
+    u32 *clut = (u32 *)t1;
+    s32 srcStep = sz.w;
+    s32 oddEnd = sz.w;
+    if (r.x & 1) {
+        oddEnd--;
+        srcStep++;
+    }
+    oddEnd &= 1;
+    if (oddEnd) {
+        dstEnd--;
+        srcStep++;
+    }
+    srcStep = func_0004A074(a0, a2) - srcStep / 2;
+    u8 *src = (u8 *)a3 + r.y * func_0004A074(a0, a2) + r.x / 2;
+    s32 dstPitch = func_0004A074(a1, a2) / 4;
+    s32 dstStep = dstPitch - sz.w;
+    for (s32 y = 0; y < sz.h; y++) {
+        if (r.x & 1) {
+            *dst++ = clut[*src++ >> 4];
+        }
+        while (dst < dstEnd) {
+            dst[0] = clut[*src & 0xF];
+            dst[1] = clut[*src >> 4];
+            dst += 2;
+            src++;
+        }
+        if (oddEnd) {
+            *dst++ = clut[*src++ & 0xF];
+        }
+        dst += dstStep;
+        dstEnd += dstPitch;
+        src += srcStep;
+    }
+}
+
+extern "C" void func_0004AD68(int a0, int a1, int a2, int a3, int t0, int t1) {
+    Rect_4A588 r;
+    func_00049F68(&r, a0);
+    Size_4A588 sz = func_00049EB8(a1, a2);
+    u32 *dst = (u32 *)t0;
+    u32 *dstEnd = dst + sz.w;
+    u32 *clut = (u32 *)t1;
+    u8 *src = (u8 *)a3 + r.y * func_0004A074(a0, a2) + r.x;
+    s32 dstPitch = func_0004A074(a1, a2) / 4;
+    s32 dstStep = dstPitch - sz.w;
+    s32 srcStep = func_0004A074(a0, a2) - sz.w;
+    for (s32 y = 0; y < sz.h; y++) {
+        while (dst < dstEnd) {
+            *dst++ = clut[*src++];
+        }
+        dst += dstStep;
+        dstEnd += dstPitch;
+        src += srcStep;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004AB6C);
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004AD68);
+#endif
 #endif
 
 #if FW_VERSION < 270
