@@ -516,7 +516,140 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile_tail", func_00010238);
 
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_tail", func_00010A64);
 
+#if FW_VERSION == 100
+s32 func_00011430(s32 arg0, s32 arg1, s32 arg2) {
+    const char *pat = (const char *)arg0;
+    const char *str = (const char *)arg1;
+    s8 mode = (s8)arg2;
+    s32 matched = 0;
+    s32 starPatIdx = -1;
+    s32 starStrIdx = -1;
+    s32 starMode = 0;
+    s32 savedCh = 0;
+    s32 dotCount = 0;
+    s32 pi = 0;
+    s32 si = 0;
+    s8 pc, sc;
+
+    do {
+        s8 c = pat[pi++];
+        if (c == '.') {
+            dotCount++;
+        }
+        if (c == '\0') {
+            break;
+        }
+    } while (1);
+
+    pi = 0;
+    do {
+        pc = func_00004BBC(pat[pi]);
+        sc = func_00004BBC(str[si]);
+        if (sc == 0) {
+            if (pc == '.' && dotCount < 2) {
+                pi++;
+                continue;
+            }
+        }
+        if (pc == '*') {
+            pi++;
+            starPatIdx = pi;
+            starStrIdx = si;
+            matched = 0;
+            if (pat[pi] == '\0') {
+                return 0;
+            }
+            starMode = 1;
+            if (mode == 1 && dotCount < 2 && pat[pi] == '.') {
+                pi++;
+                do {
+                    if (str[si] == '.') {
+                        si++;
+                        starMode = 0;
+                        break;
+                    }
+                    starMode = 2;
+                    if (str[si] == '\0') {
+                        break;
+                    }
+                    si++;
+                } while (1);
+            }
+        } else if (pc == '?'
+                   || (!func_0000A7C0((const u8 *)&pat[pi]) && !func_0000A7C0((const u8 *)&str[si]) && pc == sc)
+                   || (func_0000A7C0((const u8 *)&pat[pi]) == 1 && func_0000A7C0((const u8 *)&str[si]) == 1
+                       && pat[pi] == str[si] && pat[pi + 1] == str[si + 1])) {
+            if (matched == 0) {
+                if ((pat[pi + 1] == '\0' && func_0000A7C0((const u8 *)&pat[pi]) == 0)
+                    || (pat[pi + 2] == '\0' && func_0000A7C0((const u8 *)&pat[pi]) == 1)) {
+                    if (pat[pi] != '?') {
+                        if (str[si + 2] != '\0' && func_0000A7C0((const u8 *)&str[si]) == 1) {
+                            pi -= 2;
+                        }
+                        pc = 1;
+                    }
+                }
+                matched = 1;
+                starPatIdx = pi;
+                starStrIdx = si;
+                if (starMode == 1) {
+                    savedCh = sc;
+                }
+            } else {
+                if (pat[pi + 1] == '\0') {
+                    if (str[si + 1] == '\0') {
+                        return 0;
+                    }
+                    if (savedCh == sc) {
+                        pi--;
+                    } else {
+                        savedCh = 0;
+                    }
+                }
+            }
+            if (func_0000A7C0((const u8 *)&pat[pi]) == 1) {
+                pi++;
+            }
+            if (func_0000A7C0((const u8 *)&str[si]) == 1) {
+                si++;
+            }
+            pi++;
+            si++;
+        } else {
+            if (matched == 1) {
+                if (starMode == 0) {
+                    return -1;
+                }
+                si = starStrIdx;
+                pi = starPatIdx;
+                pc = 1;
+                matched = 0;
+            } else if (starPatIdx == -1) {
+                return -1;
+            }
+            if (func_0000A7C0((const u8 *)&str[si]) == 1) {
+                si++;
+            }
+            if (starMode == 2 || starMode == 0) {
+                return -1;
+            }
+            si++;
+        }
+        if (pc == 0) {
+            break;
+        }
+        if (sc == 0 && starMode != 2) {
+            return -1;
+        }
+    } while (1);
+    if (sc != 0) {
+        return -1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_tail", func_00011430);
+#endif
 
 void func_000117FC(char *dst, const char *entry) {
     s32 i;
