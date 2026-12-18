@@ -476,7 +476,56 @@ extern "C" s32 func_000C3E50(s32 arg0) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3E50);
 #endif
 
+#if FW_VERSION == 100
+struct Alloc_C3E80 {};
+struct Ref_C3E80 {
+    virtual ~Ref_C3E80();
+    s32 refCount;
+};
+struct Obj_C3E80 {
+    s32 f4;
+    virtual void key();
+    virtual ~Obj_C3E80() {
+        ((void (*)(void *))func_000C4588)(&f4);
+    }
+};
+struct PafPtrArray;
+extern "C" void func_000C4604(PafPtrArray *);
+extern "C" void func_000CD1F8(void *, s32);
+extern "C" u8 D_001A53EC[];
+
+extern "C" void func_000C3E80(int init, int prio) {
+    if (prio == 0xFFFF && init == 1) {
+        Alloc_C3E80 a;
+        ((void (*)(void *, const Alloc_C3E80 *))func_000C45F4)(&D_001A53DC, &a);
+        ((void (*)(void *, const Alloc_C3E80 *))func_000C45F4)(&D_001A53EC, &a);
+        func_000CD1F8(&D_001A5408, 0x10);
+        ((void (*)(void *, s32))func_0000C344)(&D_001A5428, 0);
+        ((void (*)(void *, s32))func_0000C344)(&D_001A542C, 0);
+    }
+    if (prio == 0xFFFF && init == 0) {
+        Ref_C3E80 *p = *(Ref_C3E80 **)&D_001A542C;
+        if (p != 0 && --p->refCount <= 0) {
+            delete p;
+        }
+    }
+    if (prio == 0xFFFF && init == 0) {
+        Ref_C3E80 *p = *(Ref_C3E80 **)&D_001A5428;
+        if (p != 0 && --p->refCount <= 0) {
+            delete p;
+        }
+    }
+    if (prio == 0xFFFF && init == 0) {
+        ((Obj_C3E80 *)&D_001A5408)->Obj_C3E80::~Obj_C3E80();
+    }
+    if (prio == 0xFFFF && init == 0) {
+        func_000C4604((PafPtrArray *)&D_001A53EC);
+        func_000C4604((PafPtrArray *)&D_001A53DC);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3E80);
+#endif
 
 void func_000C4000(void) {
     func_000C3E80(1, 0xFFFF);

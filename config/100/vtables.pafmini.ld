@@ -242,3 +242,4 @@ _ZTV13PhXmList_Ctor = 0x001068C8;
 _ZN11PhWidget_XmC2EPN3paf8PhWidgetEPNS0_8PhAppearE = _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE;
 func_0006BF14 = _ZN13PhXmList_CtorC2EPN3paf8PhWidgetEPNS0_8PhAppearE;
 func_0006C0CC = _ZN13PhXmList_CtorC1EPN3paf8PhWidgetEPNS0_8PhAppearE;
+_ZTV9Obj_3F784 = D_000D75C0 - 8;

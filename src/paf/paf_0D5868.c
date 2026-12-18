@@ -135,7 +135,35 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_0007C0CC);
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D591C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000C5BB0(void *, void *, u32, s32, s32, s32 *);
+
+struct WStr_D59E8 {
+    u8 *ptr;
+};
+
+extern "C" s32 func_000D59E8(void *a0, WStr_D59E8 *str, u32 start, u32 end, TextFont100 *a4, const float *a5) {
+    s32 total = 0;
+    u16 cur = *(u16 *)(str->ptr + (start << 1));
+    u32 i = start;
+    while (i < end) {
+        u32 next_i = i + 1;
+        u16 next = *(u16 *)(str->ptr + (next_i << 1));
+        s32 w;
+        if (func_000C5BB0(a4, a0, cur, 0, 0, &w) != 0) {
+            total += w;
+            if (i < end - 1) {
+                total += func_0007C0CC(a4, a5, cur, next);
+            }
+        }
+        cur = next;
+        i = next_i;
+    }
+    return total;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D59E8);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000CF1C0);

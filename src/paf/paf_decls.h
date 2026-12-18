@@ -8886,7 +8886,11 @@ void func_000C362C(void);
 s32 func_000C3694(s32);
 s32 func_000C3B84(s32 arg0);
 s32 func_000C3D20(s32 arg0);
+#if FW_VERSION == 100
+void func_000C3E80(int, int);
+#else
 M2C_UNK func_000C3E80(M2C_UNK, M2C_UNK);
+#endif
 void func_000C4000(void);
 void func_000C4020(void);
 s32 func_000C4588(s32);
