@@ -93,7 +93,122 @@ INCLUDE_RODATA("nonmatchings/paf_0E3294", D_0019A2B0);
 
 INCLUDE_RODATA("nonmatchings/paf_0E3294", D_0019A380);
 
+#if FW_VERSION == 100
+extern "C" {
+void func_000F0C3C(void *);
+void func_00118BEC(vec4 *, const vec4 *);
+}
+
+static inline vec4 mkv_e32cc(float x, float y, float z, float w) {
+    vec4 v; v.x = x; v.y = y; v.z = z; v.w = w; return v;
+}
+
+struct Item_E32CC {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void SetColor_ontimer(const vec4 &);
+    virtual void v54();
+    virtual void SetSize_ontimer(const vec4 &);
+    virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90();
+    virtual void GetStyle(s32, vec4 *);
+    virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
+    virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC();
+    virtual void vC0();
+    virtual s32 SetAnim(s32, float, float, s32, const vec4 &);
+    u8 pad04[0x0C];
+    u32 flags10;
+    inline void SetPos(const vec4 &v) {
+        ((paf::PhWidget *)this)->SetPos_ontimer(v, 0);
+        ((paf::PhHandler *)this)->KillTimerCB(0x1000001);
+    }
+    inline void SetPos(const vec4 &v, const float &dur, s32 mode = 4, float delay = 0.0f) {
+        SetAnim(0x1000001, dur, delay, mode, v);
+    }
+    inline void SetColor(const vec4 &v) {
+        SetColor_ontimer(v);
+        ((paf::PhHandler *)this)->KillTimerCB(0x1000002);
+    }
+    inline void SetColor(const vec4 &v, const float &dur, s32 mode = 4, float delay = 0.0f) {
+        SetAnim(0x1000002, dur, delay, mode, v);
+    }
+    inline void SetSize(const vec4 &v) {
+        SetSize_ontimer(v);
+        ((paf::PhHandler *)this)->KillTimerCB(0x1000004);
+    }
+    inline void SetSize(const vec4 &v, const float &dur, s32 mode = 4, float delay = 0.0f) {
+        SetAnim(0x1000004, dur, delay, mode, v);
+    }
+};
+
+struct Spin_E32CC {
+    u8 pad0[0x320];
+    float f320;
+    u8 pad324[0x0F];
+    u8 f333;
+    u8 pad334[0x04];
+    s32 f338;
+    u8 pad33C[0x08];
+    s32 f344;
+    s32 f348;
+    s8 f34C;
+    u8 pad34D[0x0B];
+    float f358;
+    u8 pad35C[0x314];
+    Item_E32CC *f670;
+    u8 f674;
+    u8 pad675[3];
+    struct { Item_E32CC **p; inline Item_E32CC *&operator[](s32 i) { return *(p + i); } } items678;
+};
+
+extern "C" void func_000E32CC(Spin_E32CC *self) {
+    if (self->f348 != self->f344) {
+        s32 prev = (self->f348 == -1) ? self->f338 : self->f348;
+        s32 cur = self->f344;
+        if (self->f333 != 0) {
+            self->items678[prev]->SetPos(mkv_e32cc(0.0f, 0.0f, 0.0f, 1.0f));
+            self->items678[prev]->SetPos(mkv_e32cc(0.0f, (float)self->f34C * 10.0f, 0.0f, 1.0f), self->f358);
+            self->items678[cur]->SetPos(mkv_e32cc(0.0f, (float)self->f34C * -10.0f, 0.0f, 1.0f));
+            self->items678[cur]->SetPos(mkv_e32cc(0.0f, 0.0f, 0.0f, 1.0f), self->f358);
+            self->items678[prev]->SetColor(mkv_e32cc(1.0f, 1.0f, 1.0f, 0.0f), self->f358);
+            self->items678[cur]->SetColor(mkv_e32cc(1.0f, 1.0f, 1.0f, 0.0f));
+            self->items678[cur]->SetColor(mkv_e32cc(1.0f, 1.0f, 1.0f, 1.0f), self->f358);
+        } else {
+            self->items678[cur]->SetPos(mkv_e32cc(0.0f, 0.0f, 0.0f, 1.0f));
+            self->items678[prev]->SetColor(mkv_e32cc(1.0f, 1.0f, 1.0f, 0.0f));
+            self->items678[cur]->SetColor(mkv_e32cc(1.0f, 1.0f, 1.0f, 1.0f));
+        }
+        self->f674 = 1;
+    }
+    func_000F0C3C(self);
+    if (self->f320 == 0.0f && self->f674 != 0) {
+        Item_E32CC *w = self->items678[self->f344];
+        if (((w->flags10 >> 12) & 1) == 0) {
+            vec4 sz;
+            w->GetStyle(0x12, &sz);
+            if (sz.x != 0.0f || sz.y != 0.0f) {
+                vec4 pad = mkv_e32cc(34.0f, 0.0f, 0.0f, 1.0f);
+                func_00118BEC(&sz, &pad);
+            }
+            if (self->f333 != 0) {
+                self->f670->SetSize(sz, self->f358);
+            } else {
+                self->f670->SetSize(sz);
+            }
+            self->f674 = 0;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E32CC);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_000E3704(void **arg0, s32 arg1, s32 arg2);
