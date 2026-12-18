@@ -1099,7 +1099,131 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl", func_00001550);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_0000050C(SceNetApctlCtx *ctx, s32 code, union SceNetApctlInfo *info) {
+    SceNetApctlBssDesc desc;
+    u8 ipaddr[16];
+    char ifname[16];
+    s32 rssi;
+    s32 pwrsave;
+    s32 ret;
+
+    if (ctx->conf.ipType == 2) {
+        strncpy(ifname, "pppoe0", 16);
+    } else {
+        strncpy(ifname, ctx->ifname, 16);
+    }
+    ret = sceNetConfig80211GetBssDesc(ctx->ifname, &desc);
+    if (ret < 0) {
+        goto end;
+    }
+    switch (code) {
+    case 0:
+        strcpy(info->apcnf_name, ctx->conf.name);
+        break;
+    case 2:
+        __builtin_memcpy(info->ssid, desc.ssid, 32);
+        break;
+    case 1:
+        __builtin_memcpy(info->bssid, desc.bssid, 6);
+        break;
+    case 3:
+        info->ssidlen = desc.ssidLen;
+        break;
+    case 4:
+        if (desc.capability & 0x10) {
+            info->auth_proto = 1;
+        } else {
+            info->auth_proto = 0;
+        }
+        break;
+    case 5:
+        ret = sceNetConfig80211GetIfInfo(ctx->ifname, 5, &rssi);
+        if (ret < 0) {
+            goto end;
+        }
+        info->rssi = rssi;
+        break;
+    case 6:
+        info->channel = desc.channel;
+        break;
+    case 7:
+        ret = sceNetConfig80211GetPowerSave(ctx->ifname, &pwrsave);
+        if (ret < 0) {
+            goto end;
+        }
+        if (pwrsave == 1) {
+            info->pwrsave = 1;
+        } else {
+            info->pwrsave = 0;
+        }
+        break;
+    case 8:
+        ret = sceNetConfigGetIfaddr(ifname, ipaddr, NULL, NULL);
+        if (ret < 0) {
+            break;
+        }
+        if (sceNetInetInetNtop(2, ipaddr, info->ip_address, 16) == NULL) {
+            ret = 0x80410A03;
+        }
+        break;
+    case 9:
+        ret = sceNetConfigGetIfaddr(ifname, NULL, NULL, ipaddr);
+        if (ret < 0) {
+            break;
+        }
+        if (sceNetInetInetNtop(2, ipaddr, info->netmask, 16) == NULL) {
+            ret = 0x80410A03;
+        }
+        break;
+    case 10:
+        ret = sceNetConfigGetDefaultRoute(ipaddr);
+        if (ret == (s32)0x80410207) {
+            *(u32 *)ipaddr = 0;
+            ret = 0;
+        } else if (ret < 0) {
+            break;
+        }
+        if (sceNetInetInetNtop(2, ipaddr, info->default_route, 16) == NULL) {
+            ret = 0x80410A03;
+        }
+        break;
+    case 11:
+        ret = sceNetConfigGetDNS(ipaddr, NULL);
+        if (ret < 0) {
+            break;
+        }
+        if (sceNetInetInetNtop(2, ipaddr, info->primary_dns, 16) == NULL) {
+            ret = 0x80410A03;
+        }
+        break;
+    case 12:
+        ret = sceNetConfigGetDNS(NULL, ipaddr);
+        if (ret < 0) {
+            break;
+        }
+        if (sceNetInetInetNtop(2, ipaddr, info->secondary_dns, 16) == NULL) {
+            ret = 0x80410A03;
+        }
+        break;
+    case 13:
+        info->http_proxy_flag = ctx->conf.useProxy;
+        break;
+    case 14:
+        strcpy(info->http_proxy_server, ctx->conf.proxyServer);
+        break;
+    case 15:
+        info->http_proxy_port = ctx->conf.proxyPort;
+        break;
+    default:
+        return 0x80410A02;
+    }
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_apctl", func_0000050C);
+#endif
 
 s32 func_00000788(SceNetApctlCtx *ctx) {
     SceNetApctlNetParam p;
