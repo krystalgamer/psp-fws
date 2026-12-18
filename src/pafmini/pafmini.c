@@ -2876,7 +2876,80 @@ void func_000087DC(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+struct Node_86DC {
+    u16 type;
+} __attribute__((packed));
+
+struct Alloc_86DC {
+    ~Alloc_86DC() {}
+};
+
+struct Str_86DC {
+    const char *data;
+    u32 len;
+    u32 cap;
+    u32 unk;
+    Str_86DC(const Alloc_86DC & = Alloc_86DC()) : data((const char *)&D_000E6030), len(0) {}
+    ~Str_86DC() { ((void (*)(Str_86DC *))func_000021EC)(this); }
+};
+
+struct View_86DC {
+    u8 pad0[0x50];
+    void *f50;
+    u8 pad54[0x94];
+    u8 fE8[4];
+};
+
+struct Str_8918;
+extern "C" {
+void func_00034270(void *, Node_86DC *, void **);
+s32 func_00008918(void *, const char *, Str_8918 *, Str_8918 *);
+s32 func_00009178(paf::View *, const char *);
+PSJSValue func_00008E78(void *, void *);
+PSJSValue func_0001ADF8(void *, void *);
+}
+
+extern "C" void func_000086DC(View_86DC *self, void *a1, void *a2, s32 a3, void *a4, s32 a5, Node_86DC *a6) {
+    switch (a6->type) {
+    case 0x400: {
+        void *str;
+        func_00034270(self->f50, a6, &str);
+        if (str != 0) {
+            Str_86DC s0, s1;
+            s32 kind = func_00008918(self, (const char *)str, (Str_8918 *)&s0, (Str_8918 *)&s1);
+            if (kind == 1) {
+                s32 cb = func_00009178((paf::View *)self, s1.data);
+                _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_((s32)a2, a5, cb, (s32)a1);
+            } else if (kind == 2) {
+                PSJSValue v0 = func_00008E78(self, a1);
+                PSJSValue v1 = func_0001ADF8(&self->fE8, (void *)s1.data);
+                ((void (*)(PSJSValue *, void *, const PSJSValue *))_ZN9PSJSValue7SetAttrERK8psjsnameRKS_)(&v0, a4, &v1);
+            }
+        }
+        break;
+    }
+    case 0x407: {
+        s32 val;
+        func_0003419C((s32)self->f50, (s32)a6, &val);
+        if (val != 0) {
+            _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_((s32)a2, a5, (s32)func_00005518, val);
+        }
+        break;
+    }
+    case 0x408: {
+        s32 val;
+        func_0003419C((s32)self->f50, (s32)a6, &val);
+        if (val != 0) {
+            _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_((s32)a2, a5, (s32)func_000055A4, val);
+        }
+        break;
+    }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_000086DC);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_000088E0(s32 arg0, paf::PhHandler *h, s32 arg2, s32 arg3, void *arg4) {
