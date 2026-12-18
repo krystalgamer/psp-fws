@@ -932,7 +932,95 @@ extern "C" void func_00017B5C(Unk_D_00031B40 *self_, s32 dir) {
     }
 }
 
+#if FW_VERSION == 100
+extern char D_00022664[], D_000226AC[];
+extern "C" {
+void func_00004690(void *);
+void func_00005534(void *);
+void func_00004B2C(void *, const char *);
+}
+
+struct Obj17ECC {
+    u8 pad0[0x14];
+    s32 rot14;
+    s32 mode18;
+    u8 pad1C[4];
+    const char *name20;
+};
+
+struct Widget17ECC {
+    u8 pad0[0x230];
+    vec4 scale230;
+    const vec4 &GetScale() const { return scale230; }
+};
+
+extern "C" void func_00017ECC(s32 a0, s32 dir) {
+    Obj17ECC *self = (Obj17ECC *) a0;
+    if (dir != 4) {
+        char buf[0x20];
+        PhotoStrcpy(buf, self->name20);
+        sce_paf_private_strcat(buf, D_00022664);
+        paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(buf);
+        if (w == 0) {
+            return;
+        }
+        vec4 orig = w->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        vec4 pos = orig;
+        if (self->mode18 != 2) {
+            char buf2[0x20];
+            PhotoStrcpy(buf2, self->name20);
+            sce_paf_private_strcat(buf2, D_000226AC);
+            paf::PhWidget *w2 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(buf2);
+            if (w2 == 0) {
+                return;
+            }
+            vec4 scale = ((Widget17ECC *) w2)->GetScale();
+            float step = 20.0f / scale.x;
+            switch (dir) {
+                case 0:
+                    if ((self->rot14 & 1) == 0) {
+                        pos.x -= (float) (self->rot14 - 1) * step;
+                    } else {
+                        pos.y -= (float) (self->rot14 - 2) * step;
+                    }
+                    break;
+                case 1:
+                    if ((self->rot14 & 1) == 0) {
+                        pos.x += (float) (self->rot14 - 1) * step;
+                    } else {
+                        pos.y += (float) (self->rot14 - 2) * step;
+                    }
+                    break;
+                case 2:
+                    if ((self->rot14 & 1) == 0) {
+                        pos.y += (float) (self->rot14 - 1) * step;
+                    } else {
+                        pos.x -= (float) (self->rot14 - 2) * step;
+                    }
+                    break;
+                case 3:
+                    if ((self->rot14 & 1) == 0) {
+                        pos.y -= (float) (self->rot14 - 1) * step;
+                    } else {
+                        pos.x += (float) (self->rot14 - 2) * step;
+                    }
+                    break;
+            }
+        }
+        w->SetPos_ontimer(pos, 0);
+        w->KillTimerCB(0x1000001);
+        func_00004690(self);
+        pos = w->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        if (pos.x == orig.x && pos.y == orig.y) {
+            return;
+        }
+    }
+    func_00005534(self);
+    func_00004B2C(self, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00017ECC);
+#endif
 
 vec4 func_000045F4(const PhNamedGroup *o) {
     char buf[0x20];

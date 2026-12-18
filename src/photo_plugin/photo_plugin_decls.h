@@ -4224,7 +4224,7 @@ void func_00017B5C(Unk_D_00031B40 *, s32);
 M2C_UNK func_00017B5C(Unk_D_00031B40 *, M2C_UNK);
 #endif
 void func_00017DC4(s32 node);
-s32 func_00017ECC(s32, s32);
+void func_00017ECC(s32, s32);
 void func_000181BC(void **arg0, s32 arg1, s32 arg2);
 M2C_UNK func_000181D4(void *);
 void func_000182F8(void *arg0);
