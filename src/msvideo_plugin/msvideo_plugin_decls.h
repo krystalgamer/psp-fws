@@ -5604,7 +5604,11 @@ void func_00001370(s32 arg0, s32 arg1, s32 arg2);
 void func_000013B8(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_00001444(struct Unk_func_00006D98_0 *arg0);
 void func_0000148C(void);
+#if FW_VERSION == 100
+void func_000014C0(bool);
+#else
 M2C_UNK func_000014C0(M2C_UNK);
+#endif
 void func_0000185C(void);
 s32 func_00001980(s32);
 s32 func_0000198C(s32);
