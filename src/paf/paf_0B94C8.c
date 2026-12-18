@@ -94,7 +94,106 @@ INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B993C);
 #endif
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_0011744C);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B9A44);
+#if FW_VERSION == 100
+struct FontStyle_B9D98 {
+    float f00;
+    float f04;
+    float f08;
+    float f0C;
+    float f10;
+    u16 f14;
+    u16 f16;
+    u16 f18;
+    u16 f1A;
+    u16 f1C;
+    u16 f1E;
+    char family[0x40];
+    char name[0x40];
+    u8 padA0[8];
+};
+
+struct FontLib_B9D98 {
+    u8 pad0[0x38];
+    float resH;
+    float resV;
+    u32 f40;
+    FontStyle_B9D98 *list;
+};
+
+struct S_BE4C0;
+extern "C" {
+u32 func_000BE4C0(const S_BE4C0 *);
+s32 func_000BE488(float, float);
+s32 sce_paf_private_strncmp(const char *, const char *, u32);
+}
+
+extern "C" s32 func_000B9D98(FontLib_B9D98 *lib, FontStyle_B9D98 *req, s32 *err) {
+    float reqH = 0.0f;
+    float reqV = 0.0f;
+    *err = 0;
+    if (lib == 0) {
+        *err = 0x80460002;
+        return 0;
+    }
+    if (req == 0) {
+        *err = 0x80460003;
+        return 0;
+    }
+    s32 count = func_000B98DC((u8 *)lib, err);
+    if (*err != 0) {
+        return 0;
+    }
+    u32 mask = func_000BE4C0((const S_BE4C0 *)req);
+    if (mask & 0x1) {
+        if (mask & 0x4) {
+            reqH = req->f08 * req->f00;
+        } else {
+            reqH = lib->resH * req->f00;
+        }
+    } else {
+        mask &= ~0x4;
+    }
+    if (mask & 0x2) {
+        if (mask & 0x8) {
+            reqV = req->f08 * req->f00;
+        } else {
+            reqV = lib->resV * req->f00;
+        }
+    } else {
+        mask &= ~0x8;
+    }
+    if (mask == 0) {
+        return 0;
+    }
+    for (s32 i = 0; i < count; i++) {
+        if (lib->list == 0) {
+            *err = 0x8046000D;
+            return -1;
+        }
+        FontStyle_B9D98 *st = &lib->list[i];
+        if ((mask & 0x10) && func_000BE488(req->f10, st->f10) == 0) continue;
+        if ((mask & 0x20) && req->f14 != st->f14) continue;
+        if ((mask & 0x40) && req->f16 != st->f16) continue;
+        if ((mask & 0x80) && req->f18 != st->f18) continue;
+        if ((mask & 0x100) && req->f1A != st->f1A) continue;
+        if ((mask & 0x200) && req->f1C != st->f1C) continue;
+        if ((mask & 0x400) && req->f1E != st->f1E) continue;
+        if ((mask & 0x800) && sce_paf_private_strncmp(req->family, st->family, 0x40) != 0) continue;
+        if ((mask & 0x1000) && sce_paf_private_strncmp(req->name, st->name, 0x40) != 0) continue;
+        if ((mask & 0x1) == 0) {
+        } else if (func_000BE488(reqH, st->f08 * st->f00) == 0) {
+            continue;
+        }
+        if (mask & 0x2) {
+            if (func_000BE488(reqV, st->f0C * st->f04) == 0) continue;
+        }
+        return i;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B9D98);
+#endif
 extern "C" int func_000BA070(void *a, void *b, int *out) {
     *out = 0;
     if (!a) *out = 0x80460002;
@@ -1160,8 +1259,198 @@ INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BD364);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BD418);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BD4D4);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BD800);
+#if FW_VERSION == 100
+struct CacheVt_BDA14 {
+    void *ctx;
+    u8 pad04[0x20 - 4];
+    s32 (*set)(void *, u32, void *, s32);
+    u8 pad24[0x30 - 0x24];
+    s32 (*get)(void *, u32, void *);
+};
+
+struct Stream_BDA14 {
+    u8 pad0[8];
+    CacheVt_BDA14 *cache;
+};
+
+struct Font_BDA14 {
+    u8 pad0[0x40];
+    s32 f40;
+    u32 f44;
+    Stream_BDA14 *stream;
+    u32 f4C;
+    s32 f50;
+    u32 version;
+};
+
+struct Glyph_BDA14 {
+    u32 f00;
+    Font_BDA14 *font;
+};
+
+extern "C" s32 func_000BDA14(GlyphCtx_BC3B8 *a0, void *buf, s32 size, s32 key_s, s32 useCache) {
+    Glyph_BDA14 *g = (Glyph_BDA14 *)a0;
+    u32 key = (u32)key_s;
+    s32 err;
+    Font_BDA14 *f = g->font;
+    if (f->version < 2) {
+        return 0;
+    }
+    s32 hit = 0;
+    if (key != 0 && useCache != 0) {
+        CacheVt_BDA14 *c = f->stream->cache;
+        if (c->get(c->ctx, key, buf) >= 0) {
+            hit = 1;
+        }
+    }
+    if (hit == 0) {
+        Font_BDA14 *f2 = g->font;
+        if (func_000BEF7C((Cb44C8 *)f2->stream, f2->f40, f2->f50, buf, size, 1, &err) == 0) {
+            return 0x80460007;
+        }
+        if (err != 0) {
+            return 0x80460007;
+        }
+        if (key != 0 && useCache == 0) {
+            CacheVt_BDA14 *c = g->font->stream->cache;
+            c->set(c->ctx, key, buf, size);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BDA14);
+#endif
+#if FW_VERSION == 100
+struct CacheVt_BDB34 {
+    void *ctx;
+    u8 pad04[0x18 - 4];
+    s32 (*set)(void *, u32, void *, s32);
+    u8 pad1C[0x28 - 0x1C];
+    s32 (*get)(void *, u32, void *);
+};
+
+struct Stream_BDB34 {
+    u8 pad0[8];
+    CacheVt_BDB34 *cache;
+};
+
+struct Pair_BDB34 {
+    s32 a;
+    s32 b;
+};
+
+struct Font_BDB34 {
+    u8 pad0[0x40];
+    s32 f40;
+    u32 f44;
+    Stream_BDB34 *stream;
+    u32 f4C;
+    s32 f50;
+    u8 pad54[0x1E0 - 0x54];
+    Pair_BDB34 *tbl1E0;
+    Pair_BDB34 *tbl1E4;
+    Pair_BDB34 *tbl1E8;
+    Pair_BDB34 *tbl1EC;
+};
+
+struct Glyph_BDB34 {
+    u32 f00;
+    Font_BDB34 *font;
+    u8 *buf;
+    u8 pad0C[0x20 - 0x0C];
+    s32 f20;
+    s32 f24;
+    s32 f28;
+    s32 f2C;
+    s32 f30;
+    s32 f34;
+    s32 f38;
+    s32 f3C;
+    s32 f40;
+    s32 f44;
+};
+
+extern "C" s32 func_000BDB34(Glyph_BDB34 *g, s32 size, u8 b0, u8 b1, u8 b2, u8 b3, s32 *outBits, u32 key, s32 useCache) {
+    s32 err;
+    s32 bitPos;
+    u8 *buf;
+    s32 hit = 0;
+    if (key != 0 && useCache != 0) {
+        CacheVt_BDB34 *c = g->font->stream->cache;
+        if (c->get(c->ctx, key, g->buf) >= 0) {
+            hit = 1;
+        }
+    }
+    if (hit == 0) {
+        Font_BDB34 *f = g->font;
+        if (func_000BEF7C((Cb44C8 *)f->stream, f->f40, f->f50, g->buf, size, 1, &err) == 0) {
+            return 0x80460007;
+        }
+        if (err != 0) {
+            return 0x80460007;
+        }
+        if (key != 0 && useCache == 0) {
+            CacheVt_BDB34 *c = g->font->stream->cache;
+            c->set(c->ctx, key, g->buf, size);
+        }
+    }
+    buf = g->buf;
+    if (b0 != 0) {
+        s32 idx = func_000BE248(buf, 0, 8);
+        bitPos = 8;
+        Pair_BDB34 *p = (Pair_BDB34 *)((idx << 3) + (u32)g->font->tbl1E0);
+        g->f20 = p->a;
+        g->f24 = p->b;
+    } else {
+        g->f20 = func_000BE248(buf, 0, 32);
+        g->f24 = func_000BE248(buf, 32, 32);
+        bitPos = 64;
+    }
+    if (b1 != 0) {
+        s32 idx = func_000BE248(buf, bitPos, 8);
+        bitPos += 8;
+        Pair_BDB34 *p = (Pair_BDB34 *)((idx << 3) + (u32)g->font->tbl1E4);
+        g->f30 = p->a;
+        g->f38 = p->b;
+    } else {
+        g->f30 = func_000BE248(buf, bitPos, 32);
+        bitPos += 32;
+        g->f38 = func_000BE248(buf, bitPos, 32);
+        bitPos += 32;
+    }
+    if (b2 != 0) {
+        s32 idx = func_000BE248(buf, bitPos, 8);
+        bitPos += 8;
+        Pair_BDB34 *p = (Pair_BDB34 *)((idx << 3) + (u32)g->font->tbl1E8);
+        g->f34 = p->a;
+        g->f3C = p->b;
+    } else {
+        bitPos += 32;
+        g->f34 = func_000BE248(buf, bitPos, 32);
+        bitPos += 32;
+        g->f3C = func_000BE248(buf, bitPos, 32);
+    }
+    if (b3 != 0) {
+        s32 idx = func_000BE248(buf, bitPos, 8);
+        bitPos += 8;
+        Pair_BDB34 *p = (Pair_BDB34 *)((idx << 3) + (u32)g->font->tbl1EC);
+        g->f40 = p->a;
+        g->f44 = p->b;
+    } else {
+        bitPos += 32;
+        g->f40 = func_000BE248(buf, bitPos, 32);
+        bitPos += 32;
+        g->f44 = func_000BE248(buf, bitPos, 32);
+    }
+    *outBits = bitPos;
+    g->f28 = g->f34;
+    g->f2C = g->f34 - g->f24;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BDB34);
+#endif
 #if FW_VERSION == 100
 extern "C" u32 func_000BE248(u8 *, s32, u32);
 

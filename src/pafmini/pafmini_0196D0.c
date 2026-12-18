@@ -620,7 +620,90 @@ extern "C" s32 func_00013DD8(ImageDecoder_13DD8 *self, s32 a, s32 b, s32 c, bool
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00013DD8);
 #endif
 
+#if FW_VERSION == 100
+struct Pt_39FAC {
+    s32 x;
+    s32 y;
+};
+
+struct Ext_39FAC {
+    s32 w;
+    s32 h;
+    inline bool operator==(const Ext_39FAC &o) const { return w == o.w && h == o.h; }
+};
+
+struct Grid_39FAC {
+    u8 pad0[8];
+    Ext_39FAC ext;
+    inline Ext_39FAC GetExt() const { return ext; }
+};
+
+struct Dec_39FAC {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual s32 v14(Pt_39FAC *, void *, s32, s32, s32, s32, s32);
+};
+
+extern "C" {
+void func_000381E0(s32, s32);
+s32 func_00018DF0(s32);
+void func_00018F1C(s32);
+s32 func_00018D84(void *, Pt_39FAC *);
+void func_000189B4(s32, void *);
+}
+
+extern "C" s32 func_00039FAC(ImageDecoder_13DD8 *a0, void *a1, void *a2, void *a3, s32 a4, s32 a5, s32 a6) {
+    Dec_39FAC *self = (Dec_39FAC *)a0;
+    Grid_39FAC *g2 = (Grid_39FAC *)a2;
+    Grid_39FAC *g3 = (Grid_39FAC *)a3;
+    Grid_39FAC *g6 = (Grid_39FAC *)a6;
+    func_000381E0(a5, a4);
+    if (func_00018DF0(a5) == 0) {
+        return 0;
+    }
+    if (g6->ext.w * g6->ext.h != 0) {
+        func_000189B4(a6, a3);
+    }
+    s32 ok = 1;
+    Pt_39FAC pt;
+    Pt_39FAC zeroPt;
+    zeroPt.x = 0;
+    zeroPt.y = 0;
+    Pt_39FAC *pPt;
+    {
+        Ext_39FAC e3 = g3->GetExt();
+        Ext_39FAC one;
+        one.w = 1;
+        one.h = 1;
+        if (e3 == one) {
+            pPt = &zeroPt;
+        } else {
+            pPt = &pt;
+        }
+    }
+    for (pt.x = 0; pt.x < g2->GetExt().w; pt.x++) {
+        for (pt.y = 0; pt.y < g2->GetExt().h; pt.y++) {
+            s32 p0 = func_00018D84(g2, &pt);
+            s32 p1 = func_00018D84(g3, pPt);
+            s32 p2 = func_00018D84((void *)a5, &pt);
+            if (self->v14(&pt, a1, p0, p1, a4, p2, a6) == 0) {
+                ok = 0;
+                break;
+            }
+        }
+    }
+    if (ok == 0) {
+        func_00018F1C(a5);
+        func_00018F1C(a6);
+    }
+    return ok;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00039FAC);
+#endif
 
 void func_0003A1B4(void) {
 
@@ -999,11 +1082,149 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003B43C);
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000D1EB0);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+extern const float D_000FF668;
+extern const float D_000FF66C;
+extern const float D_000FF670;
+s32 func_000192D8(s32);
+}
+
+struct Info_3B548 {
+    s32 w;
+    u8 pad4[0x38 - 4];
+    s32 mode;
+};
+
+extern "C" void func_0003B548(Img_3B43C *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+    Info_3B548 *srcInfo = (Info_3B548 *)a0;
+    Info_3B548 *dstInfo = (Info_3B548 *)a1;
+    s32 arg2 = a2;
+    u16 *srcBuf = (u16 *)a3;
+    u16 *dstBuf = (u16 *)a4;
+    s32 *xMap = new s32[dstInfo->w];
+    Rect_19A00 srcRect;
+    ((void (*)(Rect_19A00 *, Info_3B548 *, s32))func_000193E0)(&srcRect, srcInfo, arg2);
+    Size_19A00 dstExt = func_00019330((s32)dstInfo, arg2);
+    float sx = (float)(srcRect.w - 1) / (float)(dstExt.w - 1);
+    float sy = (float)(srcRect.h - 1) / (float)(dstExt.h - 1);
+    u16 *dstEnd = dstBuf + dstExt.w;
+    s32 dstStride = func_000194EC((s32)dstInfo, arg2) / (func_000192D8(dstInfo->mode) / 8);
+    s32 srcStride = func_000194EC((s32)srcInfo, arg2) / (func_000192D8(srcInfo->mode) / 8);
+    s32 dstGap = dstStride - dstExt.w;
+    u16 *srcBase = (u16 *)(((srcRect.y * srcStride + srcRect.x) * 2) + (u32)srcBuf);
+    s32 rowBytes = dstExt.w * (func_000192D8(dstInfo->mode) / 8);
+    for (s32 x = 0; x < dstExt.w; x++) {
+        xMap[x] = (s32)((float)x * sx + D_000FF668);
+    }
+    s32 prevY = -1;
+    for (s32 y = 0; y < dstExt.h; y++) {
+        s32 syIdx = (s32)((float)y * sy + D_000FF668);
+        if (syIdx != prevY) {
+            u16 *srcRow = srcBase + syIdx * srcStride;
+            s32 *mp = xMap;
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = srcRow[*mp++];
+            }
+            dstBuf += dstGap;
+        } else {
+            sce_paf_private_memcpy(dstBuf, dstBuf - dstStride, rowBytes);
+            dstBuf += dstStride;
+        }
+        prevY = syIdx;
+        dstEnd += dstStride;
+    }
+    delete[] xMap;
+}
+
+extern "C" void func_0003B808(Img_3B43C *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+    Info_3B548 *srcInfo = (Info_3B548 *)a0;
+    Info_3B548 *dstInfo = (Info_3B548 *)a1;
+    s32 arg2 = a2;
+    u32 *srcBuf = (u32 *)a3;
+    u32 *dstBuf = (u32 *)a4;
+    s32 *xMap = new s32[dstInfo->w];
+    Rect_19A00 srcRect;
+    ((void (*)(Rect_19A00 *, Info_3B548 *, s32))func_000193E0)(&srcRect, srcInfo, arg2);
+    Size_19A00 dstExt = func_00019330((s32)dstInfo, arg2);
+    float sx = (float)(srcRect.w - 1) / (float)(dstExt.w - 1);
+    float sy = (float)(srcRect.h - 1) / (float)(dstExt.h - 1);
+    u32 *dstEnd = dstBuf + dstExt.w;
+    s32 dstStride = func_000194EC((s32)dstInfo, arg2) / (func_000192D8(dstInfo->mode) / 8);
+    s32 srcStride = func_000194EC((s32)srcInfo, arg2) / (func_000192D8(srcInfo->mode) / 8);
+    s32 dstGap = dstStride - dstExt.w;
+    u32 *srcBase = (u32 *)(((srcRect.y * srcStride + srcRect.x) * 4) + (u32)srcBuf);
+    s32 rowBytes = dstExt.w * (func_000192D8(dstInfo->mode) / 8);
+    for (s32 x = 0; x < dstExt.w; x++) {
+        xMap[x] = (s32)((float)x * sx + D_000FF66C);
+    }
+    s32 prevY = -1;
+    for (s32 y = 0; y < dstExt.h; y++) {
+        s32 syIdx = (s32)((float)y * sy + D_000FF66C);
+        if (syIdx != prevY) {
+            u32 *srcRow = srcBase + syIdx * srcStride;
+            s32 *mp = xMap;
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = srcRow[*mp++];
+            }
+            dstBuf += dstGap;
+        } else {
+            sce_paf_private_memcpy(dstBuf, dstBuf - dstStride, rowBytes);
+            dstBuf += dstStride;
+        }
+        prevY = syIdx;
+        dstEnd += dstStride;
+    }
+    delete[] xMap;
+}
+
+extern "C" void func_0003BAC8(Img_3B43C *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+    Info_3B548 *srcInfo = (Info_3B548 *)a0;
+    Info_3B548 *dstInfo = (Info_3B548 *)a1;
+    s32 arg2 = a2;
+    u8 *srcBuf = (u8 *)a3;
+    u8 *dstBuf = (u8 *)a4;
+    s32 *xMap = new s32[dstInfo->w];
+    Rect_19A00 srcRect;
+    ((void (*)(Rect_19A00 *, Info_3B548 *, s32))func_000193E0)(&srcRect, srcInfo, arg2);
+    Size_19A00 dstExt = func_00019330((s32)dstInfo, arg2);
+    float sx = (float)(srcRect.w - 1) / (float)(dstExt.w - 1);
+    float sy = (float)(srcRect.h - 1) / (float)(dstExt.h - 1);
+    u8 *dstEnd = dstBuf + dstExt.w;
+    s32 dstStride = func_000194EC((s32)dstInfo, arg2) / (func_000192D8(dstInfo->mode) / 8);
+    s32 srcStride = func_000194EC((s32)srcInfo, arg2) / (func_000192D8(srcInfo->mode) / 8);
+    s32 dstGap = dstStride - dstExt.w;
+    u8 *srcBase = srcBuf + srcRect.y * srcStride + srcRect.x;
+    s32 rowBytes = dstExt.w * (func_000192D8(dstInfo->mode) / 8);
+    for (s32 x = 0; x < dstExt.w; x++) {
+        xMap[x] = (s32)((float)x * sx + D_000FF670);
+    }
+    s32 prevY = -1;
+    for (s32 y = 0; y < dstExt.h; y++) {
+        s32 syIdx = (s32)((float)y * sy + D_000FF670);
+        if (syIdx != prevY) {
+            u8 *srcRow = srcBase + syIdx * srcStride;
+            s32 *mp = xMap;
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = srcRow[*mp++];
+            }
+            dstBuf += dstGap;
+        } else {
+            sce_paf_private_memcpy(dstBuf, dstBuf - dstStride, rowBytes);
+            dstBuf += dstStride;
+        }
+        prevY = syIdx;
+        dstEnd += dstStride;
+    }
+    delete[] xMap;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003B548);
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003B808);
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003BAC8);
+#endif
 #if FW_VERSION == 100
 extern const u32 k_vthdr_3B43C[2] = { 0, 0 };
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000D1EB0);
@@ -1068,7 +1289,197 @@ extern "C" s32 func_0003C078(s32 *self, s32 *a, s32 *obj, s32 *b, s32 u, s32 x, 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003C078);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" s32 func_000192D8(s32);
+
+extern "C" void func_0003C130(void *srcImg_, s32 dstImg_, s32 page, s32 srcBuf_, s32 dstBuf_, s32 rot) {
+    u8 *srcImg = (u8 *) srcImg_;
+    u8 *dstImg = (u8 *) dstImg_;
+    u16 *srcBuf = (u16 *) srcBuf_;
+    u16 *dstBuf = (u16 *) dstBuf_;
+    Size_19A00 sz = func_00019330(dstImg_, page);
+    Rect_19A00 r;
+    ((void (*)(Rect_19A00 *, void *, s32)) func_000193E0)(&r, srcImg_, page);
+    u16 *dstEnd = dstBuf + sz.w;
+    s32 srcPitch = func_000194EC((s32) srcImg_, page) / (func_000192D8(*(s32 *) (srcImg + 0x38)) / 8);
+    s32 dstPitch = func_000194EC(dstImg_, page) / (func_000192D8(*(s32 *) (dstImg + 0x38)) / 8);
+    s32 dstStep = dstPitch - sz.w;
+    switch (rot) {
+    case -3:
+    case 1: {
+        u16 *sp = (u16 *) ((((r.y + r.h) * 2 - 2) * srcPitch + r.x * 2) + (u32) srcBuf);
+        for (s32 y = 0; y < sz.h; y++) {
+            u16 *p = sp;
+            sp++;
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = *p;
+                p -= srcPitch;
+            }
+            dstBuf += dstStep;
+            dstEnd += dstPitch;
+        }
+        break;
+    }
+    case -2:
+    case 2: {
+        u16 *sp = (u16 *) ((((r.y + r.h) * 2 - 2) * srcPitch + r.x * 2) + (u32) srcBuf) + sz.w - 1;
+        s32 srcStep = srcPitch - sz.w;
+        for (s32 y = 0; y < sz.h; y++) {
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = *sp--;
+            }
+            dstBuf += dstStep;
+            dstEnd += dstPitch;
+            sp -= srcStep;
+        }
+        break;
+    }
+    case -1:
+    case 3: {
+        u16 *sp = (u16 *) (((r.y * srcPitch + r.x + r.w) * 2) + (u32) srcBuf) - 1;
+        for (s32 y = 0; y < sz.h; y++) {
+            u16 *p = sp;
+            sp--;
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = *p;
+                p += srcPitch;
+            }
+            dstBuf += dstStep;
+            dstEnd += dstPitch;
+        }
+        break;
+    }
+    case 0:
+        break;
+    }
+}
+
+extern "C" void func_0003C400(void *srcImg_, s32 dstImg_, s32 page, s32 srcBuf_, s32 dstBuf_, s32 rot) {
+    u8 *srcImg = (u8 *) srcImg_;
+    u8 *dstImg = (u8 *) dstImg_;
+    u32 *srcBuf = (u32 *) srcBuf_;
+    u32 *dstBuf = (u32 *) dstBuf_;
+    Size_19A00 sz = func_00019330(dstImg_, page);
+    Rect_19A00 r;
+    ((void (*)(Rect_19A00 *, void *, s32)) func_000193E0)(&r, srcImg_, page);
+    u32 *dstEnd = dstBuf + sz.w;
+    s32 srcPitch = func_000194EC((s32) srcImg_, page) / (func_000192D8(*(s32 *) (srcImg + 0x38)) / 8);
+    s32 dstPitch = func_000194EC(dstImg_, page) / (func_000192D8(*(s32 *) (dstImg + 0x38)) / 8);
+    s32 dstStep = dstPitch - sz.w;
+    switch (rot) {
+    case -3:
+    case 1: {
+        u32 *sp = (u32 *) ((((r.y + r.h) * 4 - 4) * srcPitch + r.x * 4) + (u32) srcBuf);
+        for (s32 y = 0; y < sz.h; y++) {
+            u32 *p = sp;
+            sp++;
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = *p;
+                p -= srcPitch;
+            }
+            dstBuf += dstStep;
+            dstEnd += dstPitch;
+        }
+        break;
+    }
+    case -2:
+    case 2: {
+        u32 *sp = (u32 *) ((((r.y + r.h) * 4 - 4) * srcPitch + r.x * 4) + (u32) srcBuf) + sz.w - 1;
+        s32 srcStep = srcPitch - sz.w;
+        for (s32 y = 0; y < sz.h; y++) {
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = *sp--;
+            }
+            dstBuf += dstStep;
+            dstEnd += dstPitch;
+            sp -= srcStep;
+        }
+        break;
+    }
+    case -1:
+    case 3: {
+        u32 *sp = (u32 *) (((r.y * srcPitch + r.x + r.w) * 4) + (u32) srcBuf) - 1;
+        for (s32 y = 0; y < sz.h; y++) {
+            u32 *p = sp;
+            sp--;
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = *p;
+                p += srcPitch;
+            }
+            dstBuf += dstStep;
+            dstEnd += dstPitch;
+        }
+        break;
+    }
+    case 0:
+        break;
+    }
+}
+
+extern "C" void func_0003C6D0(void *srcImg_, s32 dstImg_, s32 page, s32 srcBuf_, s32 dstBuf_, s32 rot) {
+    u8 *srcImg = (u8 *) srcImg_;
+    u8 *dstImg = (u8 *) dstImg_;
+    u8 *srcBuf = (u8 *) srcBuf_;
+    u8 *dstBuf = (u8 *) dstBuf_;
+    Size_19A00 sz = func_00019330(dstImg_, page);
+    Rect_19A00 r;
+    ((void (*)(Rect_19A00 *, void *, s32)) func_000193E0)(&r, srcImg_, page);
+    u8 *dstEnd = dstBuf + sz.w;
+    s32 srcPitch = func_000194EC((s32) srcImg_, page) / (func_000192D8(*(s32 *) (srcImg + 0x38)) / 8);
+    s32 dstPitch = func_000194EC(dstImg_, page) / (func_000192D8(*(s32 *) (dstImg + 0x38)) / 8);
+    s32 dstStep = dstPitch - sz.w;
+    switch (rot) {
+    case -3:
+    case 1: {
+        u8 *sp = srcBuf + (r.y + r.h - 1) * srcPitch + r.x;
+        for (s32 y = 0; y < sz.h; y++) {
+            u8 *p = sp;
+            sp++;
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = *p;
+                p -= srcPitch;
+            }
+            dstBuf += dstStep;
+            dstEnd += dstPitch;
+        }
+        break;
+    }
+    case -2:
+    case 2: {
+        u8 *sp = srcBuf + (r.y + r.h - 1) * srcPitch + r.x + sz.w - 1;
+        s32 srcStep = srcPitch - sz.w;
+        for (s32 y = 0; y < sz.h; y++) {
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = *sp--;
+            }
+            dstBuf += dstStep;
+            dstEnd += dstPitch;
+            sp -= srcStep;
+        }
+        break;
+    }
+    case -1:
+    case 3: {
+        u8 *sp = srcBuf + r.y * srcPitch + r.x + r.w - 1;
+        for (s32 y = 0; y < sz.h; y++) {
+            u8 *p = sp;
+            sp--;
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = *p;
+                p += srcPitch;
+            }
+            dstBuf += dstStep;
+            dstEnd += dstPitch;
+        }
+        break;
+    }
+    case 0:
+        break;
+    }
+}
+/* vtable header (offset, typeinfo) of following vtable */
+extern const u32 k_vthdr_3C6D0[2] = { 0, 0 };
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003C130);
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003C400);

@@ -361,11 +361,22 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5ED4);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_000D5FD4(float);
+struct Timer_D5FD4 {
+    void *vt;
+    float duration;
+    float invDur;
+    float cur;
+    float val;
+    s32 f14;
+    float delay;
+    s32 state;
+    u32 flags;
+};
+extern "C" float func_000D5FD4(Timer_D5FD4 *, float);
 extern "C" void func_000D5F18(void *o, s32 f);
 
 extern "C" void func_000D5F18(void *o, s32 f) {
-    if (__builtin_expect(f != 0, 1)) func_000D5FD4((*(const float*)D_0012DFC8));
+    if (__builtin_expect(f != 0, 1)) func_000D5FD4((Timer_D5FD4 *) o, (*(const float*)D_0012DFC8));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5F18);
@@ -460,7 +471,62 @@ __asm__(".pushsection .rodata\n.word 0, 0\n.popsection");
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5F3C);
 #endif
 
+#if FW_VERSION == 100
+extern const float D_00199A7C;
+extern "C" float func_000D5FD4(Timer_D5FD4 *self, float dt) {
+    dt *= D_001A47AC;
+    if (self->state == 2) {
+        s32 mode = self->flags & 0xFF00;
+        if (mode != 0) switch (mode) {
+        case 0x100:
+        case 0x400:
+            self->state = 1;
+            self->cur = 0.0f;
+            break;
+        case 0xC00:
+            self->cur = self->duration;
+            self->state = 1;
+            break;
+        }
+    }
+    if ((self->flags & 0xFF00) == 0xC00) {
+        self->cur -= D_001A47A8 * dt;
+    } else {
+        self->cur += D_001A47A8 * dt;
+    }
+    switch (self->state) {
+    case 0:
+        if (self->cur >= self->delay) {
+            self->state = 1;
+            self->cur = 0.0f;
+        }
+        break;
+    case 1: {
+        float v = func_000D5F3C((char *) self, self->cur * self->invDur, self->flags & 0xFF);
+        self->val = v;
+        u32 mode = self->flags & 0xFF00;
+        if (mode != 0xC00 && v >= D_00199A7C) {
+            self->state = 2;
+            self->val = D_00199A7C;
+            if (mode == 0x400) {
+                self->flags = (self->flags & 0xFFFF00FF) | 0xC00;
+            }
+        } else if (mode == 0xC00 && self->val <= 0.0f) {
+            self->flags = (self->flags & 0xFFFF00FF) | 0x400;
+            self->state = 2;
+            self->val = 0.0f;
+        }
+        break;
+    }
+    case 2:
+        self->cur = self->duration;
+        break;
+    }
+    return self->val;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5FD4);
+#endif
 
 #if FW_VERSION == 100
 extern float D_00199A80;
