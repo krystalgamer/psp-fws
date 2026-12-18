@@ -4292,7 +4292,7 @@ void func_0001B674(struct Unk_func_0001B674_0 *arg0);
 void func_0001B718(s32 obj);
 void func_0001B74C(struct Unk_func_0001B74C_0 *arg0, f32 time);
 s32 func_0001B778(s32 arg0);
-s32 func_0001B7B4(s32);
+void func_0001B7B4(s32);
 void func_0001B880(s32 arg0, s32 arg1);
 void func_0001B8BC(void);
 #ifdef __cplusplus
