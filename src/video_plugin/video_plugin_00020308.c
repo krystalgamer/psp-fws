@@ -328,7 +328,7 @@ void func_00020E34(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
 }
 
 void func_00020EA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
-    func_0001E9DC(arg0 - 0x38, arg1, arg2, arg3, arg4, arg5);
+    func_0001E9DC((void *) (arg0 - 0x38), arg1, arg2, arg3, arg4, arg5);
 }
 
 void func_00020F1C(s32 arg0) {

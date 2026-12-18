@@ -303,7 +303,7 @@ void func_00012E9C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
 }
 
 void func_00012F10(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
-    func_00010E3C(arg0 - 0x38, arg1, arg2, arg3, arg4, arg5);
+    func_00010E3C((void *) (arg0 - 0x38), arg1, arg2, arg3, arg4, arg5);
 }
 
 void func_00012F84(s32 arg0) {

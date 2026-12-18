@@ -1847,10 +1847,10 @@ extern "C" void func_000350D0(s32);
 extern "C" s32 func_0001CF80(void);
 
 extern "C" void func_0001E584(s32, s32, s32, s32, s32, S40);
-extern "C" void func_0001E9DC(s32, s32, s32, s32, s32, S40);
+extern "C" s32 func_0001E9DC(void *, s32, s32, s32, s32, S40);
 
 extern "C" void func_0001E584(s32, s32, s32, s32, s32, S40);
-extern "C" void func_0001E9DC(s32, s32, s32, s32, s32, S40);
+extern "C" s32 func_0001E9DC(void *, s32, s32, s32, s32, S40);
 
 extern "C" s32 func_0001DEBC(s32, u8);
 extern "C" s32 func_0001DFE0(s32, u8);
@@ -1859,10 +1859,10 @@ extern "C" s32 func_0001DEBC(s32, u8);
 extern "C" s32 func_0001DFE0(s32, u8);
 
 extern "C" void func_0001E584(s32, s32, s32, s32, s32, S40);
-extern "C" void func_0001E9DC(s32, s32, s32, s32, s32, S40);
+extern "C" s32 func_0001E9DC(void *, s32, s32, s32, s32, S40);
 
 extern "C" void func_0001E584(s32, s32, s32, s32, s32, S40);
-extern "C" void func_0001E9DC(s32, s32, s32, s32, s32, S40);
+extern "C" s32 func_0001E9DC(void *, s32, s32, s32, s32, S40);
 
 extern "C" s32 func_0001DEBC(s32, u8);
 extern "C" s32 func_0001DFE0(s32, u8);

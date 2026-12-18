@@ -4154,12 +4154,12 @@ public:
 extern "C" s32 func_00013994(Class_00047548_Obj *, s32, s32, s32, s32, S40);
 extern "C" s32 func_00013A74(Class_00047548_Obj *, s32, s32, s32, s32, S40);
 extern "C" void func_000109E4(s32, s32, s32, s32, s32, S40);
-extern "C" void func_00010E3C(s32, s32, s32, s32, s32, S40);
+extern "C" s32 func_00010E3C(void *, s32, s32, s32, s32, S40);
 
 extern "C" s32 func_00013994(Class_00047548_Obj *, s32, s32, s32, s32, S40);
 extern "C" s32 func_00013A74(Class_00047548_Obj *, s32, s32, s32, s32, S40);
 extern "C" void func_000109E4(s32, s32, s32, s32, s32, S40);
-extern "C" void func_00010E3C(s32, s32, s32, s32, s32, S40);
+extern "C" s32 func_00010E3C(void *, s32, s32, s32, s32, S40);
 
 extern "C" s32 func_00013C0C(s32, u8);
 extern "C" s32 func_00013D38(s32, u8);
@@ -4174,12 +4174,12 @@ extern "C" s32 func_00011748_v100(s32, u8);
 extern "C" s32 func_00013994(Class_00047548_Obj *, s32, s32, s32, s32, S40);
 extern "C" s32 func_00013A74(Class_00047548_Obj *, s32, s32, s32, s32, S40);
 extern "C" void func_000109E4(s32, s32, s32, s32, s32, S40);
-extern "C" void func_00010E3C(s32, s32, s32, s32, s32, S40);
+extern "C" s32 func_00010E3C(void *, s32, s32, s32, s32, S40);
 
 extern "C" s32 func_00013994(Class_00047548_Obj *, s32, s32, s32, s32, S40);
 extern "C" s32 func_00013A74(Class_00047548_Obj *, s32, s32, s32, s32, S40);
 extern "C" void func_000109E4(s32, s32, s32, s32, s32, S40);
-extern "C" void func_00010E3C(s32, s32, s32, s32, s32, S40);
+extern "C" s32 func_00010E3C(void *, s32, s32, s32, s32, S40);
 
 extern "C" s32 func_00013C0C(s32, u8);
 extern "C" s32 func_00013D38(s32, u8);

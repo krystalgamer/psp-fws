@@ -3137,7 +3137,162 @@ s32 func_0001E520(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001E584);
 
+#if FW_VERSION == 100
+struct VObj76C_1E9DC {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual s32 v0C(s32, s32, s32, s32, s32, s32, s32, s32, bool);
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C(s32, s32);
+    virtual s32 v20(s32 *, s32 *);
+};
+struct VObj7AC_1E9DC {
+    virtual void v0();
+    virtual void v4();
+    virtual s32 v08();
+};
+struct Sub40_1E9DC {
+    u8 pad0[0x60];
+    volatile s32 state;
+    u8 pad64[0x84];
+    s32 fE8;
+    s32 GetState() const { return state; }
+    s32 GetFE8() const { return fE8; }
+};
+struct PlayObj1E9DC {
+    u8 pad0[0x40];
+    Sub40_1E9DC sub40;
+    u8 pad12C[0x178 - 0x40 - sizeof(Sub40_1E9DC)];
+    u8 sub178[0x88];
+    u8 sub200[0x564];
+    VObj76C_1E9DC *v76c;
+    VObj7AC_1E9DC *v7ac;
+    u8 pad76C[0x8];
+    volatile s32 f7B8;
+    u8 pad778[0x58];
+    u8 f814;
+};
+extern "C" void func_00028C2C(void *);
+extern "C" void func_00036328(void *);
+extern "C" void func_000372F0(void *, s32);
+extern "C" void func_00037238(void *, s32);
+extern "C" void func_00028D60(void *, s32);
+
+extern "C" s32 func_0001E9DC(void *selfArg, s32 title, s32 chapter, s32 startMode, s32 playMode, S40 param) {
+    PlayObj1E9DC *self = (PlayObj1E9DC *) selfArg;
+    if (title == 0) {
+        return 1;
+    }
+    switch (startMode) {
+    case 0:
+        break;
+    case 1:
+        func_0002091C((Class_00043250 *) self);
+        break;
+    case 2:
+        self->f814 = 0;
+        break;
+    }
+    Sub40_1E9DC *sub40 = &self->sub40;
+    s32 curState = sub40->GetState();
+    if (title == 0 || self->v7ac->v08() < title) {
+        return 1;
+    }
+    s32 curTitle;
+    if (curState == 3) {
+        curTitle = 1;
+    } else {
+        func_0003797C((Class_00043250_Sub *) sub40, &curTitle);
+    }
+    if (title == -1) {
+        title = curTitle;
+    }
+    if (chapter == -1) {
+        if (title != curTitle || curState == 3) {
+            chapter = 1;
+        } else {
+            func_00037A34(sub40, &chapter);
+        }
+    }
+    if (title != curTitle || curState == 3) {
+        if (param.w[4] == -1) {
+            param.w[4] = 1;
+        }
+        if (param.w[8] == -1) {
+            param.w[8] = 1;
+        }
+    }
+    s32 nextState;
+    s32 p48, p4C;
+    switch (playMode) {
+    case 0:
+        self->f7B8 = 2;
+        p4C = 1;
+        p48 = 0;
+        nextState = 0;
+        break;
+    case 1:
+        p4C = 1;
+        self->f7B8 = 0;
+        p48 = 0;
+        nextState = 2;
+        break;
+    case 2:
+        nextState = (curState == 2) ? 2 : 0;
+        self->v76c->v20(&p48, &p4C);
+        break;
+    default:
+        nextState = sub40->GetState();
+        break;
+    }
+    if (curState == 3) {
+        func_00028C2C(self->sub178);
+        func_00036328(self->sub200);
+    } else {
+        func_000372F0(sub40, 0);
+    }
+    func_00037238(sub40, nextState);
+    self->v76c->v1C(p48, p4C);
+    param.w[0] = (u8) param.w[0];
+    param.w[1] = (u8) param.w[1];
+    param.w[2] = (u8) param.w[2];
+    param.w[3] = (u8) param.w[3];
+    param.w[6] = (u8) param.w[6];
+    param.w[7] = (u8) param.w[7];
+    if (title != curTitle || curState == 3) {
+        if ((param.w[0] << 8) + param.w[1] == 0xFFFF) {
+            param.w[1] = 0xFE;
+        }
+        if ((param.w[2] << 8) + param.w[3] == 0xFFFF) {
+            param.w[3] = 0xFE;
+        }
+        if ((param.w[6] << 8) + param.w[7] == 0xFFFF) {
+            param.w[7] = 0xFE;
+        }
+    }
+    if (param.w[8] != -1) {
+        func_00028D60(self->sub178, param.w[8] != 0);
+    }
+    if (self->v76c->v0C(title, chapter, param.w[0], param.w[1], param.w[2], param.w[3], param.w[6], param.w[7], sub40->GetFE8() == 2) == 0) {
+        switch (param.w[4]) {
+        case -1:
+            break;
+        case 0:
+            func_000365B8(self->sub200);
+            break;
+        case 1:
+            func_000365C8((volatile s32 *) self->sub200);
+            break;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001E9DC);
+#endif
 
 #if FW_VERSION == 100
 struct ChapterInfo1EDBC {
