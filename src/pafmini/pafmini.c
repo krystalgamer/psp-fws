@@ -3082,7 +3082,33 @@ s32 func_00008EC0(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" PSJSValue func_00008E78(void *, void *);
+extern "C" PSJSValue func_0001ADF8(void *, void *);
+
+extern "C" void func_00008EC8(char *buf, char *obj, void *a2, bool run) {
+    if (run) {
+        PSJSValue fn;
+        fn.impl = 0;
+        {
+            PafDispatchLock lock;
+            fn = func_00008E78(obj, a2);
+        }
+        if (fn.impl != 0 && ((s32 *)fn.impl)[1] != 0) {
+            PSJSContext *ctx = (PSJSContext *)(obj + 0xE8);
+            PSJSValue arg = func_0001ADF8(ctx, buf);
+            PSJSValue args[1] = { PSJS_BuildValue_TemporaryObject(*ctx) };
+            PSJSValue ret;
+            ret.impl = 0;
+            PSJS_ExecFunc(*ctx, arg, fn, 1, args, &ret);
+            PSJS_RecycleValue_TemporaryObject(*ctx, args[0]);
+        }
+    }
+    delete[] buf;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_00008EC8);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_0000A164(s32 *a0, s32 a1, s32 a2);

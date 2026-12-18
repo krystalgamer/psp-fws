@@ -3095,7 +3095,74 @@ extern "C" s32 func_000776AC(u8 *arg0, s32 sel, s32 v, s32 *w) {
     return (*(s32 (**)(u8 *, s32, s32, s32 *)) (*(u8 **) arg0 + 0x28))(arg0, sel, v, w);
 }
 
+#if FW_VERSION == 100
+struct Spr_777B8 {
+    void *vt;
+    u32 flags4;
+    u8 pad8[0x64 - 8];
+    u32 tex64;
+    void SetTex(void **t) {
+        flags4 |= 0x8000;
+        func_0000AC60((s32)&tex64, (s32)*t);
+    }
+};
+
+struct Obj_777B8 {
+    u8 pad0[0x20];
+    Spr_777B8 s20;
+    u8 pad20[0x3E0 - 0x20 - sizeof(Spr_777B8)];
+    Spr_777B8 s3E0;
+    u8 pad3E0[0x7A0 - 0x3E0 - sizeof(Spr_777B8)];
+    Spr_777B8 s7A0;
+    u8 pad7A0[0xB60 - 0x7A0 - sizeof(Spr_777B8)];
+    Spr_777B8 sB60;
+    u8 padB60[0xC20 - 0xB60 - sizeof(Spr_777B8)];
+    Spr_777B8 sC20;
+    u8 padC20[0xCE0 - 0xC20 - sizeof(Spr_777B8)];
+    Spr_777B8 sCE0;
+    u8 padCE0[0xDA0 - 0xCE0 - sizeof(Spr_777B8)];
+    Spr_777B8 sDA0;
+};
+
+extern "C" s32 func_000777B8(Obj_777B8 *self, void **tex, s32 idx) {
+    switch (idx) {
+    case 1:
+        self->s20.SetTex(tex);
+        break;
+    case 2:
+        self->s3E0.SetTex(tex);
+        break;
+    case 3:
+        self->s7A0.SetTex(tex);
+        break;
+    case 4:
+        self->sB60.SetTex(tex);
+        self->sCE0.SetTex(tex);
+        break;
+    case 5:
+        self->sC20.SetTex(tex);
+        self->sDA0.SetTex(tex);
+        break;
+    case 6:
+        self->sB60.SetTex(tex);
+        break;
+    case 7:
+        self->sC20.SetTex(tex);
+        break;
+    case 8:
+        self->sCE0.SetTex(tex);
+        break;
+    case 9:
+        self->sDA0.SetTex(tex);
+        break;
+    default:
+        return -1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_000777B8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00077914);
 

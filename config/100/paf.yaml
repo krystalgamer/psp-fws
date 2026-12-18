@@ -439,6 +439,7 @@ segments:
       - [0x12FE34, .rodata, paf_100_UpdateItem]
       - [0x130090, .rodata, paf_0FEF54]
       - [0x130328, .rodata, paf_101AC0]
+      - [0x130824, rodata, paf_100_101AC0_pad]
       - [0x130830, .rodata, paf_106DCC]
       - [0x131514, .rodata, paf_0B94C8]
       - [0x131760, .rodata, paf_0BF35C]
