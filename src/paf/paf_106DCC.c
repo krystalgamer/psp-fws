@@ -1853,7 +1853,68 @@ extern "C" void func_0010FB50(void *self_v, int which) {
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010FB50);
 #endif
 
+#if FW_VERSION == 100
+struct W_10FC34 {
+    u8 pad[0x280];
+    s32 f280;
+    s32 f284;
+};
+
+struct Self_10FC34 : public paf::PhHandler {
+    u8 pad[0x1E8 - sizeof(paf::PhHandler)];
+    W_10FC34 *w1E8;
+};
+
+struct State_10FC34 {
+    u8 pad[0x7A0];
+    float f7A0;
+    float f7A4;
+    float f7A8;
+    float f7AC;
+    float f7B0;
+    float f7B4;
+    float f7B8;
+    float f7BC;
+};
+
+extern const float D_0019C594;
+
+extern "C" void func_0010FC34(Self_10FC34 *self, s32, s32, State_10FC34 *st) {
+    W_10FC34 *w = self->w1E8;
+    s32 n1 = w->f280;
+    s32 n2 = w->f284;
+    if (st->f7B8 != 0.0f) {
+        ((void (*)(W_10FC34 *, s32, float))func_0010FA98)(w, 4, st->f7B0);
+        st->f7B0 += D_0019C594;
+    }
+    if (st->f7BC != 0.0f) {
+        ((void (*)(W_10FC34 *, s32, float))func_0010FA98)(self->w1E8, 5, st->f7B4);
+        st->f7B4 += D_0019C594;
+    }
+    if (n1 != 0 && n2 != 0) {
+        if (st->f7B0 == 0.0f && st->f7B8 > 0.0f) {
+            st->f7B8 -= D_0019C594;
+        }
+        if (st->f7B4 == 0.0f && st->f7BC > 0.0f) {
+            st->f7BC -= D_0019C594;
+        }
+        if (st->f7A0 + D_0019C594 < st->f7B0 && st->f7A4 + D_0019C594 < st->f7B4) {
+            float m = (st->f7A8 > st->f7AC) ? st->f7A8 : st->f7AC;
+            st->f7B0 = -m;
+            st->f7B4 = -m;
+        } else if (st->f7A0 + D_0019C594 < st->f7B0 && st->f7B4 == 0.0f && st->f7BC == 0.0f) {
+            st->f7B0 = -st->f7A8;
+        } else if (st->f7A4 + D_0019C594 < st->f7B4 && st->f7B0 == 0.0f && st->f7B8 == 0.0f) {
+            st->f7B4 = -st->f7AC;
+        }
+    }
+    if (st->f7A8 == 0.0f && st->f7AC == 0.0f) {
+        self->KillTimerCB(0x0100001C);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010FC34);
+#endif
 
 #if FW_VERSION == 100
 struct B_10FE94 {
@@ -2939,7 +3000,7 @@ extern "C" {
 void func_0011689C(s32 *);
 s32 func_000B8E04(s32 *);
 s32 func_000B8E4C(s32 *);
-void func_00116BF4();
+void *func_00116BF4(void *, u32, void *, s32 *);
 s32 func_00116D44(S_886C0 *, N_886C0 *, s32, s32);
 s32 func_00116E14(S_886C0 *, N_88790 *, s32, s32);
 s32 func_00116EE4(S_886C0 *, N_88860 *, s32, s32);
@@ -3294,7 +3355,57 @@ s32 func_00116BD8(struct Unk_func_00116BD8_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+struct Entry_116BF4 {
+    u32 stamp;
+    u8 key[0x14];
+    void *f18;
+    u32 f1C;
+    void *f20;
+    u32 f24;
+    void *f28;
+    u32 f2C;
+    void *f30;
+};
+
+struct Cache_116BF4 {
+    u8 pad[0x40];
+    u32 seq;
+    u32 num;
+    u32 pad48;
+    Entry_116BF4 *entries;
+};
+
+extern "C" void *func_00116BF4(void *cache_, u32 hash, void *key, s32 *hit) {
+    Cache_116BF4 *cache = (Cache_116BF4 *)cache_;
+    if (hit == 0) {
+        return 0;
+    }
+    *hit = 0;
+    if (cache == 0) {
+        return 0;
+    }
+    if (key == 0) {
+        return 0;
+    }
+    Entry_116BF4 *e = &cache->entries[hash % cache->num];
+    if (e->stamp == 0) {
+        return e;
+    }
+    if (func_00116B6C((Unk_func_00116B6C_0 *)key, (Unk_func_00116B6C_1 *)e->key) != 0
+        || e->f18 == 0 || e->f20 == 0 || e->f28 == 0 || e->f30 == 0) {
+        func_00116AA0((s32)cache, (s32)e);
+        return e;
+    }
+    u32 seq = cache->seq + 1;
+    cache->seq = seq;
+    e->stamp = seq;
+    *hit = 1;
+    return e;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116BF4);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00116CE8(s32 *arg0, s32 *arg1, s32 *arg2) {
