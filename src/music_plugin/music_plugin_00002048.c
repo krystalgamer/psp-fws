@@ -715,7 +715,42 @@ extern "C" void func_000050F0(paf::PhWidget *arg0, paf::PhEvent *arg1) {
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000050F0);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+    extern const char D_0005BE24[];
+    void func_0000BDF4(s32, paf::PhXmList *, s32);
+    void func_0000C63C(s32, paf::PhXmList *, s32);
+}
+
+extern "C" void func_0000542C(paf::PhWidget *arg0, paf::PhEvent *arg1) {
+    s32 idx = arg1->unkC;
+    paf::PhXmList *list = (arg0 != 0 && arg0->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) arg0 : 0;
+    list->vfuncB0(&Str3600(D_000021EC), (idx << 16) | 4);
+    list->vfuncB0(&Str3600(D_000021EC), (idx << 16) | 5);
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x11);
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x14);
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x12);
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x15);
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x13);
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x16);
+    if (M2C_FIELD(list, s32 *, 0x330) < 2 && func_000166C4(D_00061E34, D_00061E14) <= 0) {
+        list->vfunc6C((idx << 16) | 0x30, 4);
+        list->vfuncB0(&Str3600((const char *) scePaf_BB3CBD19(D_00061DFC, D_0005BE24, -1)), (idx << 16) | 4);
+        return;
+    }
+    s32 item = func_00016850(D_00061E34, D_00061E14, idx);
+    switch (*(s32 *) (item + 4)) {
+    case 1:
+        func_0000BDF4(item, list, idx);
+        break;
+    case 2:
+        func_0000C63C(item, list, idx);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000542C);
+#endif
 
 extern "C" void func_00005824(paf::PhWidget *arg0, void *arg1) {
     s32 temp_s0 = M2C_FIELD(arg1, s32 *, 0xC);
@@ -2462,7 +2497,54 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000F394);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000101A8);
 
+#if FW_VERSION == 100
+extern "C" {
+    s32 func_00017AEC(s32, s32);
+    void _ZN3paf8PhXmList8SelectInEfff(paf::PhXmList *, float, float, float);
+    void _ZN3paf8PhXmList12AnimIconStopEi(paf::PhXmList *, s32);
+    void _ZN3paf8PhXmList10SetItemNumEi(paf::PhXmList *, s32);
+    void _ZN3paf8PhXmList6RedrawEi(paf::PhXmList *, s32);
+    s32 func_00003E74(s32);
+    void func_00005894(paf::PhWidget *, paf::PhTimer *, s32, void *);
+}
+
+extern "C" void func_000108B4(void) {
+    D_000613D0++;
+    s32 count = func_000166C4(D_00061E34, D_00061E14);
+    s32 cur = func_00017AEC(D_00061E34, D_00061E14);
+    paf::PhXmList *list = WIDGET_CAST_50F0(paf::PhXmList, ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 + 1));
+    if (D_000613D0 > 0) {
+        paf::PhXmList *prev = WIDGET_CAST_50F0(paf::PhXmList, ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0));
+        func_00003600(prev);
+        prev->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0 - 1].pos1);
+        _ZN3paf8PhXmList8SelectInEfff(prev, 200.0f, 48.0f, 6.0f);
+        _ZN3paf8PhXmList12AnimIconStopEi(prev, D_00061E18);
+        if (D_000613D0 >= 2) {
+            paf::PhWidget *prev2 = ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 - 1);
+            prev2->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0 - 1].pos2);
+        } else {
+            D_00061E08->fn18(4);
+        }
+    } else {
+        s32 mode = func_00014020(D_00061E14);
+        D_00061E08->fn18(D_00061358);
+        ((void (**)(s32, s32, float)) D_00061E08)[8](2, func_00003E74(mode), 99.9f);
+        s32 item = func_00016850(D_00061E34, D_00061E14, cur);
+        list->SetTimeout(0, 1000.0f, func_00005894, (void *) item);
+    }
+    _ZN3paf8PhXmList10SetItemNumEi(list, count > 1 ? count : 1);
+    if (cur > 0) {
+        _ZN3paf8PhXmList6RedrawEi(list, cur);
+    }
+    _ZN3paf8PhXmList7FocusInEf(list, 0.0f);
+    ((void (*)(paf::PhXmList *, s32, s32)) (*(void ***) list)[0xB8 / 4])(list, 0, 0);
+    list->SetPos(D_00061D20[D_000613D0].pos3);
+    list->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0].pos0);
+    list->SetAnim(0x1000003, 200.0f, 0.0f, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000108B4);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00010C84);
 

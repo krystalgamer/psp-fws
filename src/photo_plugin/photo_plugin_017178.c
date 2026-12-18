@@ -1884,7 +1884,73 @@ void func_0001BDB4(struct Unk_func_0001BDB4_0 *arg0, s32 arg1) {
     }
 }
 
-#if FW_VERSION == 100 || FW_VERSION >= 201
+#if FW_VERSION == 100
+struct Obj1BE10 {
+    u8 pad0[0xC];
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    u8 pad18[8];
+    const char *f20;
+};
+extern const char D_0002298C[];
+extern const char D_000229A8[];
+extern "C" void _ZN3paf8PhWidget14SetRot_ontimerERK4vec4PS0_i(paf::PhWidget *, const vec4 &, paf::PhWidget *, s32);
+extern "C" vec4 _ZN3paf8PhWidget6GetRotEPS0_RK4vec4i(paf::PhWidget *, paf::PhWidget *, const vec4 &, s32);
+
+struct PhW1BE10 {
+    u8 pad[0x1FE];
+    bool f1FE;
+    bool f1FF;
+};
+static inline void set_show_1BE10(paf::PhWidget *w, bool show) {
+    ((PhW1BE10 *) w)->f1FE = show;
+    ((PhW1BE10 *) w)->f1FF = show;
+    w->UpdateCameras();
+}
+
+extern "C" s32 func_0001BE10(s32 arg0_) {
+    Obj1BE10 *arg0 = (Obj1BE10 *) arg0_;
+    func_000072C0(arg0, 0.3f);
+    ((paf::View *) D_00031B30)->PageOpen((const char *) &D_000305F4, 0, 0);
+    paf::PhWidget *w1 = ((paf::View *) D_00031B30)->FindWidget(D_0002298C);
+    paf::PhWidget *w2 = ((paf::View *) D_00031B30)->FindWidget(D_000229A8);
+    if (w1 != NULL && w2 != NULL) {
+        paf::PhWidget *w3 = ((paf::View *) D_00031B30)->FindWidget(arg0->f20);
+        if (w3 != NULL) {
+            paf::SurfaceRCPtr<paf::Surface> tex(NULL);
+            ((void (*)(paf::PhWidget *, paf::SurfaceRCPtr<paf::Surface> *, s32)) (*(void ***) w3)[0xAC / 4])(w3, &tex, 0);
+            w1->SetTexture(tex, 0);
+            PhSizeC sz = func_0001B2F8(arg0);
+            s32 rotIdx = arg0->f14;
+            vec4 box;
+            if ((rotIdx & 1) == 0) {
+                box = vec4(141.0f, 80.0f, 0.0f, 1.0f);
+            } else {
+                box = vec4(80.0f, 141.0f, 0.0f, 1.0f);
+            }
+            float ang = (float) rotIdx * -3.141592741f * 0.5f;
+            vec4 rot = _ZN3paf8PhWidget6GetRotEPS0_RK4vec4i(w3, NULL, vec4(0.0f, 0.0f, 0.0f, 1.0f), 0);
+            _ZN3paf8PhWidget14SetRot_ontimerERK4vec4PS0_i(w1, vec4(0.0f, rot.y, ang, 1.0f), NULL, 0);
+            w1->KillTimerCB(0x1000006);
+            const vec4 *p320 = (const vec4 *) ((const char *) w3 + 0x320);
+            vec4 s320 = *p320;
+            w1->SetSize(vec4(s320.x * 141.1764679f / 480.0f, s320.y * 80.0f / 272.0f, 0.0f, 1.0f));
+            if (arg0->fC < sz.w || arg0->f10 < sz.h) {
+                set_show_1BE10(w2, true);
+                w2->SetVisible(1, 0.0f);
+                w2->SetAnim(0x1000003, 200.0f, 0.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+            } else {
+                ((u8 *) w2)[0x1FE] = 0;
+                ((u8 *) w2)[0x1FF] = 0;
+                w2->UpdateCameras();
+            }
+        }
+        w1->SetVisible(1, 0.0f);
+        w1->SetAnim(0x1000003, 200.0f, 0.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+    }
+}
+#elif FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001BE10);
 #endif
 
@@ -2048,7 +2114,78 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00007FA4);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00007FE0);
+struct Obj7FE0 {
+    u8 pad0[0x20];
+    s32 f20;
+    paf::PhWidget *f24;
+};
+extern const char D_00030620[];
+extern const char D_0003063C[];
+extern const char D_00030658[];
+extern s32 D_0002332C;
+extern s32 D_00023344;
+extern s32 D_000246F4;
+
+extern "C" void func_00007FE0(Obj7FE0 *self, s32 mode, bool dir) {
+    if (self->f24 != NULL) {
+        vec4 zero(0.0f, 0.0f, 0.0f, 1.0f);
+        vec4 dst;
+        dst.x = dir ? -530.0f : 530.0f;
+        dst.y = 0.0f;
+        dst.z = 0.0f;
+        dst.w = 1.0f;
+        self->f24->SetPos(zero);
+        self->f24->SetAnim(0x1000001, 500.0f, 0.0f, 4, dst);
+        if (D_000246F4 != 0) {
+            func_00027044(D_000246F4);
+            D_000246F4 = 0;
+        }
+        paf::PhWidget *c0 = self->f24->GetChild(0);
+        if (c0 != NULL) {
+            paf::PhWidget *c1 = c0->GetChild(1);
+            paf::PhWidget *c2 = c0->GetChild(2);
+            if (c1 != NULL && c2 != NULL) {
+                c1->SetTimeout(3, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *)) func_0001FF2C, NULL);
+                c2->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), 0);
+                ((u8 *) c2)[0x1FE] = 0;
+                ((u8 *) c2)[0x1FF] = 0;
+                c2->UpdateCameras();
+            }
+        }
+    }
+    paf::PhWidget *next;
+    if (mode == 0) {
+        paf::PhWidget *wa = ((paf::View *) D_00031B30)->FindWidget(D_00030620);
+        paf::PhWidget *wb = ((paf::View *) D_00031B30)->FindWidget(D_0003063C);
+        next = (self->f24 == wa) ? wb : wa;
+        if (next != NULL) {
+            paf::PhWidget *c0 = next->GetChild(0);
+            if (c0 != NULL) {
+                c0->SetPos(vec4(0.0f, 0.0f, 0.0f, 1.0f));
+                paf::PhWidget *c1 = c0->GetChild(1);
+                paf::PhWidget *c2 = c0->GetChild(2);
+                if (c1 != NULL && c2 != NULL) {
+                    c1->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), 0);
+                    c2->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), 0);
+                }
+            }
+        }
+        self->f20 = (next == wa) ? D_0002332C : D_00023344;
+    } else {
+        next = ((paf::View *) D_00031B30)->FindWidget(D_00030658);
+    }
+    if (next != NULL) {
+        vec4 src;
+        src.x = dir ? 530.0f : -530.0f;
+        src.y = 0.0f;
+        src.z = 0.0f;
+        src.w = 1.0f;
+        vec4 zero(0.0f, 0.0f, 0.0f, 1.0f);
+        next->SetPos(src);
+        next->SetAnim(0x1000001, 500.0f, 0.0f, 4, zero);
+        self->f24 = next;
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 350
@@ -2924,7 +3061,76 @@ s32 func_0000B720(void *arg0) {
     return func_00010C00(M2C_FIELD(arg0, s32 *, 4));
 }
 
+#if FW_VERSION == 100
+struct Sub10_B73C {
+    u8 pad0[0x28];
+    s32 f28;
+};
+struct ItemB73C {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10();
+    virtual s32 v14();
+    u8 pad4[0xC];
+    Sub10_B73C *f10;
+    u8 pad14[0x14];
+    s32 f28;
+};
+struct Sub4_B73C {
+    u8 pad0[0x10];
+    ItemB73C *f10;
+};
+struct Glob31B40_B73C {
+    u8 pad0[4];
+    Sub4_B73C *f4;
+    u8 pad8[0x14];
+    u8 f1C;
+};
+struct ObjB73C {
+    u8 pad0[0xC];
+    paf::PhXmList *w;
+};
+extern const char D_000304A4[];
+extern const char D_00023C10[];
+extern const char D_00023C28[];
+extern const char D_00023C40[];
+extern const char D_00023C50[];
+extern const char D_00023B44[];
+extern const char D_00023B50[];
+extern "C" void func_0001B280(void *, void (*)(s32, s32, s32), void *);
+extern "C" void _ZN3paf8PhXmList12AnimIconPlayEif(paf::PhXmList *, s32, float);
+
+extern "C" s32 func_0000B73C(s32 arg0, s32 arg1) {
+    ObjB73C *self = (ObjB73C *) arg0;
+    ItemB73C *item = (ItemB73C *) arg1;
+    s32 idx = func_0000B720(self);
+    self->w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_000304A4), idx << 16);
+    self->w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00023C10), (idx << 16) | 0xE);
+    self->w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00023C28), (idx << 16) | 7);
+    paf::View *v2 = paf::View::Find((const char *) &D_000301E8);
+    if (v2 != NULL) {
+        self->w->SetTexture(v2->GetTexture(D_00023C40), (idx << 16) | 0x1C);
+        self->w->SetTexture(v2->GetTexture(D_00023C50), (idx << 16) | 0x1D);
+    }
+    self->w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00023B44), (idx << 16) | 0xA);
+    self->w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00023B50), (idx << 16) | 0xB);
+    if (item->f10->f28 >= 4) {
+        Glob31B40_B73C *g = (Glob31B40_B73C *) D_00031B40;
+        if (g != NULL && g->f1C == 0 && g->f4->f10 == item) {
+            if ((M2C_FIELD(self->w, u32 *, 0x10) >> 4) & 1) {
+                _ZN3paf8PhXmList12AnimIconPlayEif(self->w, idx, 0.5f);
+            }
+        }
+        self->w->vfuncB0(&func_0000F110((PhNamedFile *) item), (idx << 16) | 4);
+        if (item->f28 < 2) {
+            func_0001B280(item, func_0000BCCC, self);
+        } else {
+            func_0000BB6C((s32) self, item->v14());
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000B73C);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000BB6C);
 
