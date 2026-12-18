@@ -196,9 +196,29 @@ s32 func_0003738C(void) {
     return 1;
 }
 
+#if FW_VERSION == 100
+struct ImgSub_ToBuf { s32 f0, f4, w, h; };
+extern "C" paf::Image::ImageBuffer *func_0004990C(void *, void *);
+paf::Image::ImageBuffer paf::Image::ToBuffer(bool b) {
+    ImgSub_ToBuf *s = (ImgSub_ToBuf *)((char *)this + 4);
+    if (s->w * s->h == 0 || !Load(b)) {
+        return (ImageBuffer){ 0, 0 };
+    }
+    return *func_0004990C(s, (char *)this + 0x80);
+}
+
+paf::Image::ImageBuffer paf::Image::ToCLUTBuffer(bool b) {
+    ImgSub_ToBuf *s = (ImgSub_ToBuf *)((char *)this + 0x18);
+    if (s->w * s->h == 0 || !Load(b)) {
+        return (ImageBuffer){ 0, 0 };
+    }
+    return *func_0004990C(s, (char *)this + 0x88);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00036C60", _ZN3paf5Image8ToBufferEb);
 
 INCLUDE_ASM("nonmatchings/paf_00036C60", _ZN3paf5Image12ToCLUTBufferEb);
+#endif
 
 struct P36 { s32 x; s32 y; };
 struct R36 { s32 a; s32 b; P36 s; };
