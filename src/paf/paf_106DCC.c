@@ -2281,9 +2281,95 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B84DC);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" {
+extern const float D_0019C624;
+extern const float D_00130BDC;
+extern const float D_0019C628;
+extern const float D_0019C62C;
+extern const float D_0019C634;
+extern const float D_0019C638;
+extern const float D_0019C63C;
+extern const float D_0019C640;
+extern const float D_0019C644;
+extern const float D_0019C648;
+extern const float D_0019C64C;
+extern const float D_0019C650;
+}
+
+struct RCImpl_B473C {
+    void **vtbl;
+    s32 ref;
+};
+
+struct RCPtr_B473C {
+    RCImpl_B473C *p;
+    RCPtr_B473C() { func_0000C344((s32 *)&p, 0); }
+    ~RCPtr_B473C() {
+        if (p != 0) {
+            if (--p->ref <= 0) {
+                ((void (*)(RCImpl_B473C *))p->vtbl[1])(p);
+            }
+        }
+    }
+    bool operator!=(int) const { return p != 0; }
+};
+
+struct Render_B473C {
+    void **vtbl;
+    s32 SetStyle(s32 a, s32 b, const vec4 &v) {
+        return ((s32 (*)(Render_B473C *, s32, s32, const vec4 &))vtbl[0x28 / 4])(this, a, b, v);
+    }
+    void GetTex(RCPtr_B473C *out, s32 a) {
+        ((void (*)(Render_B473C *, RCPtr_B473C *, s32))vtbl[0x74 / 4])(this, out, a);
+    }
+};
+
+struct Obj_B473C {
+    u8 pad0[0x1E8];
+    Render_B473C *render;
+    Render_B473C *GetAppear() { return render; }
+};
+
+struct Ev_B473C {
+    u8 pad0[0x10];
+    float f10;
+};
+
+extern "C" void func_000B473C(Obj_B473C *obj, Ev_B473C *ev) {
+    float t = ev->f10;
+    float s = (D_0019C624 - t) + t * D_00130BDC;
+    vec4 v = vec4(D_0019C628, D_0019C62C, 0.0f, D_0019C624) * s;
+    obj->GetAppear()->SetStyle(0, 0x12, v);
+    RCPtr_B473C tex;
+    obj->GetAppear()->GetTex(&tex, 0);
+    if (tex != 0) {
+        obj->GetAppear()->SetStyle(0xE, 0x12, v + vec4(D_0019C634, D_0019C634, 0.0f, D_0019C624) * s);
+    }
+    if (tex != 0) {
+        obj->GetAppear()->SetStyle(0x7, 0x12, v + vec4(D_0019C638, D_0019C638, 0.0f, D_0019C624) * s);
+    }
+}
+
+extern "C" void func_000B4938(Obj_B473C *obj, Ev_B473C *ev) {
+    float t = ev->f10;
+    float s = (D_0019C63C - t) * D_0019C640 + t;
+    vec4 v = vec4(D_0019C644, D_0019C648, 0.0f, D_0019C63C) * s;
+    obj->GetAppear()->SetStyle(0, 0x12, v);
+    RCPtr_B473C tex;
+    obj->GetAppear()->GetTex(&tex, 0);
+    if (tex != 0) {
+        obj->GetAppear()->SetStyle(0xE, 0x12, v + vec4(D_0019C64C, D_0019C64C, 0.0f, D_0019C63C) * s);
+    }
+    if (tex != 0) {
+        obj->GetAppear()->SetStyle(0x7, 0x12, v + vec4(D_0019C650, D_0019C650, 0.0f, D_0019C63C) * s);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B473C);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B4938);
+#endif
 #endif
 
 #if FW_VERSION < 282
