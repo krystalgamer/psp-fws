@@ -337,7 +337,93 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007AD9C);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007B040);
 
+#if FW_VERSION == 100
+struct Prim_7B4FC {
+    void *vt;
+    u32 flags4;
+    u32 pad8;
+    bool bC;
+    u8 padD[0x20 - 0xD];
+    vec4 v20;
+    u8 pad30[0x10];
+    vec4 v40;
+};
+
+struct Obj_7B4FC {
+    u8 pad0[8];
+    paf::PhSRender render8;
+    u8 pad8[0xE0 - 8 - sizeof(paf::PhSRender)];
+    Prim_7B4FC *pE0;
+    u8 padE4[0xF0 - 0xE4];
+    Prim_7B4FC sF0;
+    u8 pad140[0x1CC - 0x140];
+    u8 b1CC;
+    u8 pad1CD[0x280 - 0x1CD];
+    Sub_7A5D0 *p280;
+    Sub_7A5D0 *p284;
+    Sub_7A5D0 *p288;
+    u8 pad28C[0x2C0 - 0x28C];
+    u8 s2C0[0x680 - 0x2C0];
+    Prim_7B4FC s680;
+    u8 pad6D0[0x75C - 0x6D0];
+    u8 b75C;
+    u8 pad75D[0x8D0 - 0x75D];
+    u8 s8D0[0xCB0 - 0x8D0];
+    vec4 vCB0;
+    u8 padCC0[0x1538 - 0xCC0];
+    s32 f1538;
+    s32 f153C;
+    u8 pad1540[8];
+    s32 f1548;
+    s32 f154C;
+    u32 pad1550;
+    float f1554;
+    float f1558;
+    u8 pad155C[0x15B0 - 0x155C];
+    vec4 v15B0;
+};
+
+extern "C" void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *, void *);
+
+extern "C" void func_0007B4FC(Obj_7B4FC *self) {
+    float one = 1.0f;
+    float half = 0.5f;
+    self->f1538 = 5;
+    self->f1548 = 2;
+    self->f154C = 0x30000;
+    self->f1558 = half;
+    self->v15B0 = vec4(3.0f, -3.0f, 0.0f, one);
+    self->f1554 = one;
+    if (self->p280 != 0) {
+        vec4 v(335.0f, 0.0f, 0.0f, one);
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p280, 0x12, v);
+    }
+    if (self->p284 != 0) {
+        vec4 v(263.0f, 0.0f, 0.0f, one);
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p284, 0x12, v);
+    }
+    func_0007BE90(self, self->f1548 | self->f154C);
+    Prim_7B4FC *p0 = &self->sF0;
+    func_000550F4((s32)p0, 0xE, 2);
+    Prim_7B4FC *p1 = &self->s680;
+    func_000550F4((s32)p1, 0xE, 2);
+    self->sF0.v20 = vec4(395.0f, (self->vCB0.y - 5.0f) - 3.215f, 0.0f, one);
+    vec4 v = self->sF0.v20 + self->v15B0;
+    p0->flags4 |= 0x10000;
+    p1->flags4 |= 0x10000;
+    self->s680.v20 = v;
+    self->f153C = 0;
+    func_0003DE84((s32)self->s2C0, 0x19, 0);
+    func_0003DE84((s32)self->s8D0, 0x19, self->f153C);
+    self->b1CC = 0;
+    self->b75C = 0;
+    if (self->p288 != 0) {
+        self->p288->bC = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007B4FC);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_0007B040(void *, s32);
@@ -372,9 +458,89 @@ extern "C" void func_0007B728(void *self) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007B728);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0007B818(Obj_7B4FC *self) {
+    float one = 1.0f;
+    self->f1538 = 6;
+    self->f1548 = 2;
+    self->f154C = 0x10000;
+    self->v15B0 = vec4(3.0f, -3.0f, 0.0f, one);
+    self->f1554 = one;
+    self->f1558 = one;
+    if (self->p280 != 0) {
+        vec4 v(287.0f, 0.0f, 0.0f, one);
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p280, 0x12, v);
+    }
+    if (self->p284 != 0) {
+        vec4 v(277.0f, 0.0f, 0.0f, one);
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p284, 0x12, v);
+    }
+    func_0007BE90(self, self->f1548 | self->f154C);
+    Prim_7B4FC *p0 = &self->sF0;
+    func_000550F4((s32)p0, 0xE, 2);
+    Prim_7B4FC *p1 = &self->s680;
+    func_000550F4((s32)p1, 0xE, 2);
+    self->sF0.v20 = vec4(338.0f, (self->vCB0.y - 5.0f) - 3.215f, 0.0f, one);
+    vec4 v = self->sF0.v20 + self->v15B0;
+    p0->flags4 |= 0x10000;
+    p1->flags4 |= 0x10000;
+    self->s680.v20 = v;
+    self->f153C = 0;
+    func_0003DE84((s32)self->s2C0, 0x19, 0);
+    func_0003DE84((s32)self->s8D0, 0x19, self->f153C);
+    self->b1CC = 0;
+    self->b75C = 0;
+    if (self->p288 != 0) {
+        self->p288->bC = 0;
+    }
+}
+
+extern "C" void func_0007BB34(Obj_7B4FC *self) {
+    float one = 1.0f;
+    float h = 0.5625f;
+    self->f1538 = 7;
+    self->f1548 = 2;
+    self->f1558 = h;
+    self->v15B0 = vec4(3.0f, -3.0f, 0.0f, one);
+    self->f154C = 0x10000;
+    self->f1554 = one;
+    if (self->p280 != 0) {
+        vec4 v(302.0f, 0.0f, 0.0f, one);
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p280, 0x12, v);
+    }
+    if (self->p284 != 0) {
+        vec4 v(297.0f, 0.0f, 0.0f, one);
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p284, 0x12, v);
+    }
+    func_0007BE90(self, self->f1548 | self->f154C);
+    self->f153C = 0;
+    func_0003DE84((s32)self->s2C0, 0x19, 0);
+    func_0003DE84((s32)self->s8D0, 0x19, self->f153C);
+    if (self->pE0 == 0) {
+        Prim_7B4FC *m = (Prim_7B4FC *)::operator new(0xC0);
+        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(m, &self->render8);
+        self->pE0 = m;
+    }
+    if (self->pE0 != 0) {
+        Prim_7B4FC *p = self->pE0;
+        p->bC = 0;
+        p->flags4 |= 0x10000;
+        p->v20 = vec4(one, one, one, one);
+        p->v40 = vec4(one, one, one, one);
+    }
+    self->sF0.bC = 0;
+    self->s680.bC = 0;
+    self->b1CC = 0;
+    self->b75C = 0;
+    if (self->p288 != 0) {
+        self->p288->bC = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007B818);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007BB34);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_0007BD44(Obj_7A5D0 *self) {
