@@ -1125,7 +1125,126 @@ int paf::Surface::Unlock() {
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN3paf7Surface6UnlockEv);
 #endif
 
+#if FW_VERSION == 100
+struct Surf_AAB18;
+extern "C" {
+s32 func_000AAB18(Surf_AAB18 *, u8 *, u8 *, s32, s32);
+s32 func_000AADDC(void *, void *);
+}
+
+struct SurfCopyRaw {
+    u8 pad0[0xC];
+    u32 bppShift;
+    u8 pad10[0x8];
+    s32 w;
+    s32 h;
+    s32 order;
+    u8 pad24[8];
+    u8 f2C;
+    u8 pad2D[0x13];
+    s32 f40;
+    s32 f44;
+    s32 f48;
+    u8 pad4C[0xC];
+    s32 f58;
+    s32 f5C;
+    s32 f60;
+    u8 pad64[0x10];
+    s32 f74;
+};
+
+int paf::Surface::Copy(int page, const void *src, ImageOrder order, int stride) {
+    SurfCopyRaw *s = (SurfCopyRaw *) this;
+    if (page < 0 || page >= s->f48 || src == 0) {
+        return 0x66;
+    }
+    PafSemaLock lock((s32 *) func_000AA6B8((u32) s->f60));
+    u8 *dst = (u8 *) func_0008F7F0(this, page);
+    if (dst == 0) {
+        return 0x64;
+    }
+    if (stride == 0) {
+        stride = ((s->w << s->bppShift) + 7) >> 3;
+    }
+    s32 ret;
+    if (s->order == 1 && order == 1) {
+        s32 rowBytes = ((s->w << s->bppShift) + 7) >> 3;
+        if (s->f44 == stride) {
+            func_000AB080(this, dst, (void *) src, s->f44 * s->h);
+        } else {
+            u8 *d = dst;
+            for (s32 y = 0; y < s->h; y++) {
+                sce_paf_private_memcpy(d, src, rowBytes);
+                d += s->f44;
+                src = (const u8 *) src + stride;
+            }
+        }
+        ret = 0;
+    } else {
+        ret = func_000AAB18((Surf_AAB18 *) this, dst, (u8 *) src, (s32) order, stride);
+    }
+    if (s->f74 != 0 && ret == 0) {
+        if (s->order == 1) {
+            if ((s->w & (s->w - 1)) != 0) {
+                u8 *p;
+                s32 y;
+                switch ((s32) s->bppShift) {
+                case 2:
+                    p = dst + (s->w >> 1);
+                    if ((s->w & 1) != 0) {
+                        for (y = 0; y < s->h; y++) {
+                            *p = (*p & 0xF) | (*p << 4);
+                            p += s->f44;
+                        }
+                    } else {
+                        for (y = 0; y < s->h; y++) {
+                            *p = p[-1] >> 4;
+                            p += s->f44;
+                        }
+                    }
+                    break;
+                case 3:
+                    p = dst + s->w;
+                    for (y = 0; y < s->h; y++) {
+                        *p = p[-1];
+                        p += s->f44;
+                    }
+                    break;
+                case 4:
+                    p = dst + s->w * 2;
+                    for (y = 0; y < s->h; y++) {
+                        *(u16 *) p = ((u16 *) p)[-1];
+                        p += s->f44;
+                    }
+                    break;
+                case 5:
+                    p = dst + s->w * 4;
+                    for (y = 0; y < s->h; y++) {
+                        *(u32 *) p = ((u32 *) p)[-1];
+                        p += s->f44;
+                    }
+                    break;
+                }
+            }
+            if ((s->h & (s->h - 1)) != 0) {
+                sce_paf_private_memcpy(dst + s->f44 * s->h, dst + s->f44 * (s->h - 1), s->f44);
+            }
+        } else {
+            ret = func_000AADDC(this, dst);
+        }
+    }
+    if (ret == 0) {
+        if (s->f60 != 0 && s->f58 != 0) {
+            s32 off = s->f40 * page;
+            func_000AB080(this, (u8 *) s->f60 + off, (u8 *) s->f58 + off, s->f40);
+        }
+        s->f2C = 1;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN3paf7Surface4CopyEiPKv10ImageOrderi);
+#endif
 
 #if FW_VERSION == 100
 struct SurfCopy {

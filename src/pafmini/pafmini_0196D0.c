@@ -1289,7 +1289,197 @@ extern "C" s32 func_0003C078(s32 *self, s32 *a, s32 *obj, s32 *b, s32 u, s32 x, 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003C078);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" s32 func_000192D8(s32);
+
+extern "C" void func_0003C130(void *srcImg_, s32 dstImg_, s32 page, s32 srcBuf_, s32 dstBuf_, s32 rot) {
+    u8 *srcImg = (u8 *) srcImg_;
+    u8 *dstImg = (u8 *) dstImg_;
+    u16 *srcBuf = (u16 *) srcBuf_;
+    u16 *dstBuf = (u16 *) dstBuf_;
+    Size_19A00 sz = func_00019330(dstImg_, page);
+    Rect_19A00 r;
+    ((void (*)(Rect_19A00 *, void *, s32)) func_000193E0)(&r, srcImg_, page);
+    u16 *dstEnd = dstBuf + sz.w;
+    s32 srcPitch = func_000194EC((s32) srcImg_, page) / (func_000192D8(*(s32 *) (srcImg + 0x38)) / 8);
+    s32 dstPitch = func_000194EC(dstImg_, page) / (func_000192D8(*(s32 *) (dstImg + 0x38)) / 8);
+    s32 dstStep = dstPitch - sz.w;
+    switch (rot) {
+    case -3:
+    case 1: {
+        u16 *sp = (u16 *) ((((r.y + r.h) * 2 - 2) * srcPitch + r.x * 2) + (u32) srcBuf);
+        for (s32 y = 0; y < sz.h; y++) {
+            u16 *p = sp;
+            sp++;
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = *p;
+                p -= srcPitch;
+            }
+            dstBuf += dstStep;
+            dstEnd += dstPitch;
+        }
+        break;
+    }
+    case -2:
+    case 2: {
+        u16 *sp = (u16 *) ((((r.y + r.h) * 2 - 2) * srcPitch + r.x * 2) + (u32) srcBuf) + sz.w - 1;
+        s32 srcStep = srcPitch - sz.w;
+        for (s32 y = 0; y < sz.h; y++) {
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = *sp--;
+            }
+            dstBuf += dstStep;
+            dstEnd += dstPitch;
+            sp -= srcStep;
+        }
+        break;
+    }
+    case -1:
+    case 3: {
+        u16 *sp = (u16 *) (((r.y * srcPitch + r.x + r.w) * 2) + (u32) srcBuf) - 1;
+        for (s32 y = 0; y < sz.h; y++) {
+            u16 *p = sp;
+            sp--;
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = *p;
+                p += srcPitch;
+            }
+            dstBuf += dstStep;
+            dstEnd += dstPitch;
+        }
+        break;
+    }
+    case 0:
+        break;
+    }
+}
+
+extern "C" void func_0003C400(void *srcImg_, s32 dstImg_, s32 page, s32 srcBuf_, s32 dstBuf_, s32 rot) {
+    u8 *srcImg = (u8 *) srcImg_;
+    u8 *dstImg = (u8 *) dstImg_;
+    u32 *srcBuf = (u32 *) srcBuf_;
+    u32 *dstBuf = (u32 *) dstBuf_;
+    Size_19A00 sz = func_00019330(dstImg_, page);
+    Rect_19A00 r;
+    ((void (*)(Rect_19A00 *, void *, s32)) func_000193E0)(&r, srcImg_, page);
+    u32 *dstEnd = dstBuf + sz.w;
+    s32 srcPitch = func_000194EC((s32) srcImg_, page) / (func_000192D8(*(s32 *) (srcImg + 0x38)) / 8);
+    s32 dstPitch = func_000194EC(dstImg_, page) / (func_000192D8(*(s32 *) (dstImg + 0x38)) / 8);
+    s32 dstStep = dstPitch - sz.w;
+    switch (rot) {
+    case -3:
+    case 1: {
+        u32 *sp = (u32 *) ((((r.y + r.h) * 4 - 4) * srcPitch + r.x * 4) + (u32) srcBuf);
+        for (s32 y = 0; y < sz.h; y++) {
+            u32 *p = sp;
+            sp++;
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = *p;
+                p -= srcPitch;
+            }
+            dstBuf += dstStep;
+            dstEnd += dstPitch;
+        }
+        break;
+    }
+    case -2:
+    case 2: {
+        u32 *sp = (u32 *) ((((r.y + r.h) * 4 - 4) * srcPitch + r.x * 4) + (u32) srcBuf) + sz.w - 1;
+        s32 srcStep = srcPitch - sz.w;
+        for (s32 y = 0; y < sz.h; y++) {
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = *sp--;
+            }
+            dstBuf += dstStep;
+            dstEnd += dstPitch;
+            sp -= srcStep;
+        }
+        break;
+    }
+    case -1:
+    case 3: {
+        u32 *sp = (u32 *) (((r.y * srcPitch + r.x + r.w) * 4) + (u32) srcBuf) - 1;
+        for (s32 y = 0; y < sz.h; y++) {
+            u32 *p = sp;
+            sp--;
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = *p;
+                p += srcPitch;
+            }
+            dstBuf += dstStep;
+            dstEnd += dstPitch;
+        }
+        break;
+    }
+    case 0:
+        break;
+    }
+}
+
+extern "C" void func_0003C6D0(void *srcImg_, s32 dstImg_, s32 page, s32 srcBuf_, s32 dstBuf_, s32 rot) {
+    u8 *srcImg = (u8 *) srcImg_;
+    u8 *dstImg = (u8 *) dstImg_;
+    u8 *srcBuf = (u8 *) srcBuf_;
+    u8 *dstBuf = (u8 *) dstBuf_;
+    Size_19A00 sz = func_00019330(dstImg_, page);
+    Rect_19A00 r;
+    ((void (*)(Rect_19A00 *, void *, s32)) func_000193E0)(&r, srcImg_, page);
+    u8 *dstEnd = dstBuf + sz.w;
+    s32 srcPitch = func_000194EC((s32) srcImg_, page) / (func_000192D8(*(s32 *) (srcImg + 0x38)) / 8);
+    s32 dstPitch = func_000194EC(dstImg_, page) / (func_000192D8(*(s32 *) (dstImg + 0x38)) / 8);
+    s32 dstStep = dstPitch - sz.w;
+    switch (rot) {
+    case -3:
+    case 1: {
+        u8 *sp = srcBuf + (r.y + r.h - 1) * srcPitch + r.x;
+        for (s32 y = 0; y < sz.h; y++) {
+            u8 *p = sp;
+            sp++;
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = *p;
+                p -= srcPitch;
+            }
+            dstBuf += dstStep;
+            dstEnd += dstPitch;
+        }
+        break;
+    }
+    case -2:
+    case 2: {
+        u8 *sp = srcBuf + (r.y + r.h - 1) * srcPitch + r.x + sz.w - 1;
+        s32 srcStep = srcPitch - sz.w;
+        for (s32 y = 0; y < sz.h; y++) {
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = *sp--;
+            }
+            dstBuf += dstStep;
+            dstEnd += dstPitch;
+            sp -= srcStep;
+        }
+        break;
+    }
+    case -1:
+    case 3: {
+        u8 *sp = srcBuf + r.y * srcPitch + r.x + r.w - 1;
+        for (s32 y = 0; y < sz.h; y++) {
+            u8 *p = sp;
+            sp--;
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = *p;
+                p += srcPitch;
+            }
+            dstBuf += dstStep;
+            dstEnd += dstPitch;
+        }
+        break;
+    }
+    case 0:
+        break;
+    }
+}
+/* vtable header (offset, typeinfo) of following vtable */
+extern const u32 k_vthdr_3C6D0[2] = { 0, 0 };
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003C130);
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003C400);
