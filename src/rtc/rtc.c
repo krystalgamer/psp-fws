@@ -566,7 +566,42 @@ end:
 INCLUDE_ASM("nonmatchings/rtc", sceRtcCheckValid);
 #endif
 
+#if FW_VERSION == 100
+s32 sceRtcGetDosTime(const pspTime *date, u32 *dosTime) {
+    u32 oldK1 = shiftK1();
+    u32 y;
+    u32 dosDate, dosClock;
+
+    if ((k1IsUserMode() && IS_USER_ADDR(date) == 0) || (k1IsUserMode() && IS_USER_ADDR(dosTime) == 0)) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    y = date->year;
+    if (y < 1980) {
+        if (dosTime != NULL)
+            *dosTime = 0;
+        setK1(oldK1);
+        return -1;
+    }
+    if (y < 2000) {
+        dosDate = (((y - 80) & 0x7F) << 9) | ((date->month & 0xF) << 5) | (date->day & 0x1F);
+    } else if (y < 2107) {
+        dosDate = (((y + 20) & 0x7F) << 9) | ((date->month & 0xF) << 5) | (date->day & 0x1F);
+    } else {
+        if (dosTime != NULL)
+            *dosTime = 0xFF9FBF7DU;
+        setK1(oldK1);
+        return -1;
+    }
+    dosClock = ((date->hour & 0x1F) << 11) | ((date->minutes & 0x3F) << 5) | __builtin_allegrex_ext(date->seconds, 1, 5);
+    if (dosTime != NULL)
+        *dosTime = (dosDate << 16) | dosClock;
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rtc", sceRtcGetDosTime);
+#endif
 
 #if FW_VERSION < 270
 s32 sceRtcGetWin32FileTime(const pspTime *date, u64 *win32Time) {
