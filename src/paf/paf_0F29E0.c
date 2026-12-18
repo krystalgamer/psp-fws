@@ -1,6 +1,7 @@
 /* lang: c++ */
 /* compiler[100]: 1.5.1 */
-/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
+/* cst[100]: unmerged */
+/* cflags[100]: -O2 -ffunction-sections */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -80,9 +81,87 @@ INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0011D328);
 INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0019B478);
 #endif
 
+#if FW_VERSION == 100
+extern "C" const char D_0019B470[];
+extern "C" void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(paf::PhSPrim *, paf::PhSRender *);
+extern "C" void _ZN3paf7PhXmBar10SetListNumEi(void *, s32);
+
+struct PhXmBar_Vec {
+    void *a;
+    void *b;
+    void *c;
+    struct Alloc {
+        Alloc() {}
+        ~Alloc() {}
+    };
+    PhXmBar_Vec(const Alloc &al = Alloc()) {
+        ((void (*)(void *, const void *)) func_000F4D20)(this, &al);
+    }
+};
+
+struct PhSRender_XB {
+    virtual void key_anchor();
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    PhSRender_XB() : f4(1), f8(1), fC(0x01110140), f10(0) {}
+};
+
+struct PhSPrim_XB {
+    u8 raw[0xC0];
+    PhSPrim_XB(PhSRender_XB *r) {
+        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE((paf::PhSPrim *) this, (paf::PhSRender *) r);
+    }
+};
+
+struct PhAppear_Base_XB {
+    paf::PhWidget *widget;
+    PhSRender_XB render;
+    u8 pad1C[4];
+    virtual void key_anchor();
+    PhAppear_Base_XB(paf::PhWidget *w) : widget(w), render() {}
+};
+
+struct PhXmBar_Appear : public PhAppear_Base_XB {
+    PhSPrim_XB prim;
+    virtual void key_anchor();
+    PhXmBar_Appear(paf::PhWidget *w) : PhAppear_Base_XB(w), prim(&render) {}
+};
+
+class PhXmBar_Ctor : public paf::PhWidget {
+public:
+    paf::PhWidget *f330;
+    s32 f334;
+    s32 f338;
+    float f33C;
+    float f340;
+    float f344;
+    u8 pad348[0x18];
+    PhXmBar_Vec f360;
+
+    PhXmBar_Ctor(paf::PhWidget *parent, paf::PhAppear *appear);
+    virtual ~PhXmBar_Ctor();
+};
+
+PhXmBar_Ctor::PhXmBar_Ctor(paf::PhWidget *parent, paf::PhAppear *appear)
+    : paf::PhWidget(parent, appear ? appear : (paf::PhAppear *) new PhXmBar_Appear(this)),
+      f334(0),
+      f338(0),
+      f33C(80.0f),
+      f340(5.0f),
+      f344(5.0f),
+      f360() {
+    f330 = new paf::PhWidget(this, 0);
+    func_0000202C((s32) f330 + 4, (s32) &D_0019B470);
+    _ZN3paf7PhXmBar10SetListNumEi(this, 1);
+    *(u32 *) ((u8 *) this + 0x14) |= 0x590;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F2A5C);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F2B94);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void hWD2b(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
@@ -132,16 +211,6 @@ int func_000F2D88(char *self, char *ev) {
     ((paf::PhHandler *)(self))->HandleKeycodeEvent((paf::PhEvent *)(ev));
     return 1;
 }
-
-INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012F9C4);
-
-INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012F9C8);
-
-INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012F9CC);
-
-INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012F9D0);
-
-INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012F9D4);
 #else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F2D88);
 #endif
@@ -198,7 +267,7 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00096D6C);
 #endif
 
 #if FW_VERSION == 100
-extern const u32 D_0019B504[1] = {0x43480000};
+extern const u32 D_0019B504[1];
 extern "C" void dF339C(char *p, s32 i, s32 n) __asm__("func_000F339C");
 
 extern "C" void dF339C(char *p, s32 i, s32 n) {
