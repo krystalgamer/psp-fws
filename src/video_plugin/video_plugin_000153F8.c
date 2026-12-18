@@ -1242,7 +1242,11 @@ extern "C" s32 func_00017B14(s32 *a, s32 b, s32 c, s32 d, s32 e, S28 s) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_00017B94(s32 arg0) {
+#else
 s32 func_00017B94(s32 arg0, s32 arg1) {
+#endif
     s32 temp_v0;
     s32 var_v1;
 
@@ -2379,8 +2383,6 @@ void func_0001AFC4(s32 arg0, void *arg1) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001AFE8);
 
-INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001B410);
-
 #if FW_VERSION == 100
 enum PSJS_EXCEPTION_TYPE { PSJS_EX_5 = 5 };
 class PSJSContext {};
@@ -2402,6 +2404,29 @@ struct StopObj1B4E8 { u8 pad[0x1C]; u8 *p1C; void *p20; StopSub1B4E8 *p24; s32 *
 struct StopImpl1B4E8 { s32 w0; s32 type; StopObj1B4E8 *obj; };
 struct StopVal1B4E8 { StopImpl1B4E8 *impl; };
 struct StopArg1B4E8 { s32 w0; bool b4; };
+
+extern "C" s32 func_0001B410(const PSJSContext &ctx, const StopVal1B4E8 &selfVal, s32 a2, s32 argc, const StopVal1B4E8 *argv, void *retVal) {
+    if (!_ZNK9PSJSValue7IsClassEPKt(&selfVal, (const u16 *)&D_00042D2C)) {
+        _ZN9PSJSValueaSEP13PSJSValueImpl(retVal, _Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc(ctx, PSJS_EX_5, "MoviePlayer.prototype.resume()"));
+        return 0;
+    }
+    StopObj1B4E8 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+    if (obj->p24->bAC) {
+        _ZN9PSJSValueaSEP13PSJSValueImpl(retVal, PSJSValueImpl::NewFromPool(ctx, -1));
+        return 1;
+    }
+    s32 res = -1;
+    if (func_00017B94((s32)obj->p28) == 0) {
+        res = 0;
+    }
+    _ZN9PSJSValueaSEP13PSJSValueImpl(retVal, PSJSValueImpl::NewFromPool(ctx, res));
+    return 1;
+}
+#else
+INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001B410);
+#endif
+
+#if FW_VERSION == 100
 
 extern "C" s32 func_0001B4E8(const PSJSContext &ctx, const StopVal1B4E8 &selfVal, s32 a2, s32 argc, const StopVal1B4E8 *argv, void *retVal) {
     if (!_ZNK9PSJSValue7IsClassEPKt(&selfVal, (const u16 *)&D_00042D2C)) {
