@@ -464,16 +464,57 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_000628C0 is data (vptr = label - 8 + 8) */
+class Class_00062998;
 class Class_000628C0 : public paf::PhWidget {
 public:
+#if FW_VERSION == 100
+    u8 pad_w[0x410 - sizeof(paf::PhWidget)];
+    Class_00062998 *btns[14];
+    paf::PhText *label;
+    s32 m44C;
+    s32 m450;
+    s32 m454;
+    s32 m458;
+    s32 m45C;
+    Class_000628C0(paf::PhWidget *parent, paf::PhAppear *appear);
+#endif
     virtual ~Class_000628C0();
 };
+#endif
+
+#ifdef __cplusplus
+#if FW_VERSION == 100
+extern "C" char PRX_ZERO;
+struct VAlloc62998 {
+    ~VAlloc62998() {}
+};
+struct VWStr62998 {
+    char *str;
+    s32 len;
+    s32 cap;
+    VWStr62998(const VAlloc62998 & = VAlloc62998()) : str(&PRX_ZERO), len(0) {}
+};
+#endif
 #endif
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00062998 is data (vptr = label - 8 + 8) */
 class Class_00062998 : public paf::PhButton {
 public:
+#if FW_VERSION == 100
+    u8 pad_b[0x334 - sizeof(paf::PhButton)];
+    VWStr62998 str334;
+    bool b340;
+    u8 pad341[3];
+    s32 f344;
+    s32 pad348;
+    s32 pad34C;
+    Class_00062998(paf::PhWidget *parent, paf::PhAppear *app)
+        : PhButton(parent, app), str334() {
+        b340 = false;
+        f344 = 0;
+    }
+#endif
     virtual ~Class_00062998();
 };
 #endif

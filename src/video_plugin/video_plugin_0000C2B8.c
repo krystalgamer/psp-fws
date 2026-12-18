@@ -3410,7 +3410,147 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_000424CC);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_000424E4);
 
+#if FW_VERSION == 100
+struct BtnDesc11F1C {
+    const char *tex;
+    const char *label;
+    const char *focusTex;
+};
+
+struct BtnTbl11F1C {
+    BtnDesc11F1C d[19];
+};
+
+struct VAlloc11F1C {
+    ~VAlloc11F1C() {}
+};
+
+struct WStr11F1C {
+    char *buf;
+    s32 len;
+    s32 cap;
+    WStr11F1C(const u16 *t, const VAlloc11F1C &a = VAlloc11F1C()) : buf(&PRX_ZERO), len(0) {
+        ((WStr11F1C &(*)(WStr11F1C *, const u16 *))func_0000BDFC)(this, t);
+    }
+    ~WStr11F1C() { ((VWStr *)this)->~VWStr(); }
+};
+
+struct TbWid11F1C : public paf::PhWidget {
+    void SetTex(const paf::SurfaceRCPtr<paf::Surface> &t, s32 idx) {
+        ((void (*)(TbWid11F1C *, const paf::SurfaceRCPtr<paf::Surface> &, s32))(*(void ***)this)[0xA8 / 4])(this, t, idx);
+    }
+    void SetText(const WStr11F1C &s, s32 idx) {
+        ((void (*)(TbWid11F1C *, const WStr11F1C &, s32))(*(void ***)this)[0xB0 / 4])(this, s, idx);
+    }
+};
+
+struct Evt123E4;
+struct Evt126E4;
+struct Ev12A00;
+struct Obj12A00;
+extern "C" {
+void func_00032710(void *, void *, s32);
+void func_000126E4(void *, Evt126E4 *);
+void func_000128B0(s32, s32);
+void func_000123E4(void *, Evt123E4 *);
+void func_00012A00(void *, Ev12A00 *, Obj12A00 *);
+void func_0000015C(void *, s32);
+}
+
+struct Toolbar11F1C {
+    u8 pad[0x520];
+    Toolbar11F1C(void *parent, s32 arg) {
+        ((void (*)(Toolbar11F1C *, void *, s32))func_00032710)(this, parent, arg);
+    }
+};
+
+struct Obj11F1C {
+    u8 pad0[4];
+    paf::View *view4;
+    u8 pad8[0xC];
+    paf::PhWidget *m14;
+    u8 pad18[8];
+    TbWid11F1C *m20;
+    void *m24;
+    s32 m28;
+    s32 m2C;
+    u8 pad30[4];
+    u8 b34;
+    u8 b35;
+    u8 b36;
+    u8 pad37;
+    s32 m38;
+};
+
+extern "C" {
+extern const BtnTbl11F1C D_000424E4;
+extern const f32 D_000426C4;
+extern const f32 D_000426C8;
+extern const f32 D_000426CC;
+void func_00033114(void *);
+void func_00033178(void *);
+s32 sce_paf_private_sprintf(char *, const char *, ...);
+}
+
+typedef void (*PhCb11F1C)(paf::PhWidget *, paf::PhEvent *, void *);
+
+extern "C" void func_00011F1C(Obj11F1C *self) {
+    BtnTbl11F1C tbl = D_000424E4;
+    self->m24 = (void *)D_00045A78;
+    self->m28 = D_00045B84;
+    self->m2C = ((s32 (*)(void))func_00010DB8)();
+    self->m14->SetCallBack(0x10001, (PhCb11F1C)func_000126E4, self);
+    self->m14->SetCallBack(0x10002, (PhCb11F1C)func_000128B0, self);
+    TbWid11F1C *tb = (TbWid11F1C *)new Toolbar11F1C(self->m14, 0);
+    self->m20 = tb;
+    if (tb != NULL) {
+        func_00033114(tb);
+        func_00004D84((s32)self->m20 + 4, (s32)"videoToolbar");
+        self->m20->SetCallBack(0x80001, (PhCb11F1C)func_000123E4, self);
+        self->m20->SetCallBack(0x80002, (PhCb11F1C)func_00012934, self);
+        self->m20->SetCallBack(0x80003, (PhCb11F1C)func_00012A00, self);
+        paf::View *v = (paf::View *)paf::View::Find("video_plugin");
+        for (s32 i = 0; i < 19; i++) {
+            const char *texName = tbl.d[i].tex;
+            if (self->view4 != NULL) {
+                if (texName != NULL) {
+                    char buf[0x20];
+                    const char *fName = tbl.d[i].focusTex;
+                    if (__builtin_expect(fName != NULL, 0)) {
+                        paf::SurfaceRCPtr<paf::Surface> t = self->view4->GetTexture(fName);
+                        self->m20->SetTex(t, i + 0x2000001);
+                    } else {
+                        sce_paf_private_sprintf(buf, "%s_focus", texName);
+                        paf::SurfaceRCPtr<paf::Surface> t = self->view4->GetTexture(buf);
+                        self->m20->SetTex(t, i + 0x2000001);
+                    }
+                } else {
+                    texName = "button";
+                }
+                {
+                    paf::SurfaceRCPtr<paf::Surface> t = self->view4->GetTexture(texName);
+                    self->m20->SetTex(t, i + 1);
+                }
+            }
+            if (v != NULL) {
+                WStr11F1C ws((const u16 *)scePaf_BB3CBD19((s32)v, (M2C_UNK *)tbl.d[i].label, -1));
+                self->m20->SetText(ws, i + 1);
+            }
+        }
+        func_00033178(self->m20);
+        TbWid11F1C *w = self->m20;
+        w->SetPos_ontimer(vec4(D_000426C4, D_000426C8, 0.0f, D_000426CC), (paf::PhWidget *)0);
+        w->KillTimerCB(0x1000001);
+    }
+    self->b34 = 0;
+    self->b35 = 0;
+    self->b36 = 0;
+    self->m38 = 0;
+    func_0000015C((void *)func_00012CA0, (s32)self);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00011F1C);
+#endif
 
 typedef struct V4 { float x, y, z, w; } V4;
 extern V4 D_00045AC0, D_00045AD0, D_00045AE0, D_00045AF0;

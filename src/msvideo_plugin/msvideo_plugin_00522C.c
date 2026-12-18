@@ -2363,7 +2363,138 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00061F44);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00061F5C);
 
+#if FW_VERSION == 100
+struct BtnDesc8898 {
+    const char *tex;
+    const char *label;
+    const char *pad8;
+};
+
+struct BtnTbl8898 {
+    BtnDesc8898 d[14];
+};
+
+struct VAlloc8898 {
+    ~VAlloc8898() {}
+};
+
+struct WStr8898 {
+    char *buf;
+    s32 len;
+    s32 cap;
+    WStr8898(const u16 *t, const VAlloc8898 &a = VAlloc8898()) : buf(&PRX_ZERO), len(0) {
+        ((VWStr *)this)->Assign(t);
+    }
+    ~WStr8898() { ((Str_00006A14 *)this)->~Str_00006A14(); }
+};
+
+struct TbWid8898 : public paf::PhWidget {
+    void SetTex(const paf::SurfaceRCPtr<paf::Surface> &t, s32 idx) {
+        SetTexture(t, idx);
+    }
+    void SetText(const WStr8898 &s, s32 idx) {
+        ((void (*)(TbWid8898 *, const WStr8898 &, s32))(*(void ***)this)[0xB0 / 4])(this, s, idx);
+    }
+};
+
+struct Ev8F8C;
+struct Ev9228;
+struct Obj9228;
+extern "C" {
+void func_0001028C(void *, void *, s32);
+void func_00010C94(paf::PhWidget *);
+void func_00010CF8(paf::PhWidget *);
+void func_00008F8C(void *, Ev8F8C *);
+void func_00009100(s32, s32);
+void func_00008CD8(s32, s32 *);
+void func_00009228(void *, Ev9228 *, Obj9228 *);
+extern const BtnTbl8898 D_00061F5C;
+extern const f32 D_000620EC;
+extern const f32 D_000620F0;
+extern const f32 D_000620F4;
+s32 sce_paf_private_sprintf(char *, const char *, ...);
+}
+
+struct Toolbar8898 {
+    u8 pad[0x460];
+    Toolbar8898(void *parent, s32 arg) {
+        func_0001028C(this, parent, arg);
+    }
+};
+
+struct Obj8898 {
+    u8 pad0[4];
+    paf::View *view4;
+    u8 pad8[0xC];
+    paf::PhWidget *m14;
+    u8 pad18[0xC];
+    TbWid8898 *m24;
+    s32 m28;
+    u8 pad2C[4];
+    u8 b30;
+    u8 b31;
+    u8 b32;
+    u8 pad33;
+    s32 m34;
+};
+
+typedef void (*PhCb8898)(paf::PhWidget *, paf::PhEvent *, void *);
+
+extern "C" void func_00008898(Obj8898 *self) {
+    BtnTbl8898 tbl = D_00061F5C;
+    self->m14->SetCallBack(0x10001, (PhCb8898)func_00008F8C, self);
+    self->m14->SetCallBack(0x10002, (PhCb8898)func_00009100, self);
+    TbWid8898 *tb = (TbWid8898 *)new Toolbar8898(self->m14, 0);
+    self->m24 = tb;
+    if (tb != NULL) {
+        func_00010C94(tb);
+        ((VStr *)((u8 *)self->m24 + 4))->Assign("videoToolbar");
+        self->m24->SetCallBack(0x80001, (PhCb8898)func_00008CD8, self);
+        self->m24->SetCallBack(0x80002, (PhCb8898)func_00009184, self);
+        self->m24->SetCallBack(0x80003, (PhCb8898)func_00009228, self);
+        for (s32 i = 0; i < 14; i++) {
+            const char *texName = tbl.d[i].tex;
+            paf::View *v = self->view4;
+            if (v != NULL) {
+                if (texName != NULL) {
+                    char buf[0x20];
+                    sce_paf_private_sprintf(buf, "%s_shadow", texName);
+                    {
+                        paf::SurfaceRCPtr<paf::Surface> t = v->GetTexture(buf);
+                        self->m24->SetTex(t, i + 0x1000001);
+                    }
+                    sce_paf_private_sprintf(buf, "%s_focus", texName);
+                    {
+                        paf::SurfaceRCPtr<paf::Surface> t = v->GetTexture(buf);
+                        self->m24->SetTex(t, i + 0x2000001);
+                    }
+                } else {
+                    texName = "button";
+                }
+                {
+                    paf::SurfaceRCPtr<paf::Surface> t = v->GetTexture(texName);
+                    self->m24->SetTex(t, i + 1);
+                }
+            }
+            if (self->view4 != NULL) {
+                WStr8898 ws((const u16 *)scePaf_BB3CBD19((s32)self->view4, (M2C_UNK *)tbl.d[i].label, -1));
+                self->m24->SetText(ws, i + 1);
+            }
+        }
+        func_00010CF8(self->m24);
+        TbWid8898 *w = self->m24;
+        w->SetPos_ontimer(vec4(D_000620EC, D_000620F0, 0.0f, D_000620F4), (paf::PhWidget *)0);
+        w->KillTimerCB(0x1000001);
+    }
+    self->b30 = 0;
+    self->b31 = 0;
+    self->b32 = 0;
+    self->m34 = 0;
+    self->m28 = ((s32 (*)(void))func_00019E2C)();
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00008898);
+#endif
 #endif
 
 #if FW_VERSION < 152
@@ -6553,7 +6684,80 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_000627C8);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_000627D4);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+struct Q10734;
+struct E107A0;
+struct O107A0;
+struct W_10814;
+struct Ctx_10814;
+struct Obj108D0;
+extern "C" {
+extern s32 D_00064080;
+void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *, void *);
+void func_00010734(s32, void *, Q10734 *);
+void func_000107A0(s32, E107A0 *, O107A0 *);
+void func_00010814(W_10814 *, s32, Ctx_10814 *);
+void func_000108D0(Obj108D0 *, s32, paf::PhHandler *);
+}
+
+namespace paf {
+class PhAppearBtnShadow : public PhAppear {
+public:
+    u8 pad_bs[0x1B0];
+    PhAppearBtnShadow(const PhWidget *);
+};
+}
+
+struct PhRender1028C {
+    void *vptr;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    PhRender1028C() : vptr(&D_00062A70), f4(1), f8(1), fC(0x01110140), f10(0) {}
+};
+
+struct PhAppear1028C : public paf::PhAppear {
+    void *vptr;
+    paf::PhWidget *owner;
+    PhRender1028C render;
+    u8 prim[0xE0 - 0x20];
+    PhAppear1028C(paf::PhWidget *w) : owner(w), render() {
+        vptr = &D_00064080;
+        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(prim, &render);
+    }
+};
+
+Class_000628C0::Class_000628C0(paf::PhWidget *parent, paf::PhAppear *appear)
+    : PhWidget(parent, appear ? appear : new PhAppear1028C(this)) {
+    flags |= 0x590;
+    m44C = 0;
+    m450 = 0;
+    m454 = 0;
+    m458 = 0;
+    m45C = 0;
+    for (s32 i = 0; i < 14; i++) {
+        Class_00062998 *btn = new Class_00062998(this, new paf::PhAppearBtnShadow(0));
+        btns[i] = btn;
+        btn->SetCallBack(0x80001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00010734, this);
+        btns[i]->SetCallBack(0x10002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_000107A0, this);
+        btns[i]->SetSize(vec4(32.0f, 32.0f, 1.0f, 1.0f));
+        btns[i]->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.6f));
+        btns[i]->SetCallBack(0x20001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00010814, this);
+        btns[i]->SetCallBack(0x20002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_000108D0, this);
+        btns[i]->vfunc6C(0xF, 0xFF);
+    }
+    paf::PhText *txt = new (::operator new(0x340)) paf::PhText(this, 0);
+    label = txt;
+    txt->SetPos(vec4(0.0f, -64.0f, 0.0f, 1.0f));
+    label->vfunc6C(0xF, 0xFF);
+    label->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    label->vfunc70(0x1B, 8.19f);
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000DB20);
 #endif
 
@@ -6569,7 +6773,7 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062860);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062864);
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION >= 103 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0001028C);
 #endif
 
