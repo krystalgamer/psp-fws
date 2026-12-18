@@ -1428,7 +1428,43 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000111F4);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00011454);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+s32 func_00009FF4(void) {
+    PfDrive *drv;
+    PfVolume *vol;
+    u32 sec;
+    s32 buf;
+
+    if (func_00009DC0() == -1 || func_00009BF0() == -1) {
+        return -1;
+    }
+    drv = D_00027CC8[(s8)D_00019E0C - 'A'];
+    D_000276E4->cwdSector = D_00027934.sector;
+    if (drv == NULL) {
+        D_00019E04 = 0xD;
+        return -1;
+    }
+    vol = drv->vol;
+    if (!(vol->flags & 1)) {
+        D_00019E04 = 0xD;
+        return -1;
+    }
+    sec = vol->cwdSector;
+    buf = vol->unk14;
+    D_000276E4 = vol;
+    D_00027934.unk58 = buf;
+    D_00027934.sector = sec;
+    func_00007718(&D_000276E8, drv->ops, 0x10);
+    func_00007718(&D_0002790C, drv->geometry, 0x28);
+    if (D_0002790C.bytesPerSector != 0) {
+        func_00004FAC();
+    }
+    D_00027DD4 = D_00027934.unk58;
+    D_00027800 = &D_00027934;
+    func_0000793C(&D_0001BCE8, 0, 0x214);
+    return 0;
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00009FF4);
 #endif
 
