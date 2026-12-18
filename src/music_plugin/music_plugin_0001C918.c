@@ -137,7 +137,41 @@ extern "C" s32 func_0001C9EC(s32 self_, s32 mode) {
 INCLUDE_ASM("nonmatchings/music_plugin_0001C918", func_0001C9EC);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0001CBE0(s32 self, void *node) {
+    if (node == NULL) {
+        return -2;
+    }
+    void *n1 = node;
+    void *n2 = node;
+    bool f2 = true;
+    s32 ret = 0;
+    bool f1 = true;
+    if (func_0001CCB0(self, (s32) &n1) == 1) {
+        ret = 2;
+        f1 = false;
+    }
+    if (func_0001CD80(self, (s32) &n2) == 1) {
+        ret = 1;
+        f2 = false;
+    }
+    if (!f1 && !f2) {
+        ret = -1;
+        goto done;
+    }
+    if (func_0001C970(self) == 0) {
+        ret = -1;
+        goto done;
+    }
+    if ((func_0001C7B4(self) & 1) != 0) {
+        ret = 0;
+    }
+done:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0001C918", func_0001CBE0);
+#endif
 
 #if FW_VERSION == 100
 struct Node1CCB0 {
