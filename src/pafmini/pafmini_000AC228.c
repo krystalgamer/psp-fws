@@ -610,7 +610,101 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", sceCccUTF16toUTF8);
 #endif
 #endif
 
+#if FW_VERSION == 100
+struct O_000931D4;
+struct AllocCB95E6C;
+struct Wrap95C50;
+extern "C" {
+s32 func_000930C4(void **); s32 func_000930F8(void **); s32 func_0009312C(void **, int); s32 func_00093164(void **, int);
+s32 func_0009319C(void **, int); s32 func_000931D4(O_000931D4 *, const char *); s32 func_00093280(void **); s32 func_000932B4(void **);
+s32 func_000932E8(void **); s32 func_0009331C(void **); s32 func_00093388(void **); s32 func_000933BC(void **);
+s32 func_000933F0(void **); s32 func_00093424(void **); s32 func_00093458(void **); s32 func_00093488(void **);
+s32 func_000934BC(void **); s32 func_000934F0(void **); s32 func_00093524(void **); s32 func_00093554(void **);
+s32 func_00093584(void **); s32 func_000935B4(void **); void func_00093604(int *, int, int, int, int);
+s32 func_00093668(char *, int, int, int, int, int, int, int, int);
+Wrap95C50 *func_00095C50(AllocCB95E6C *);
+}
+
+struct ImeCfg_B938 {
+    void *(*alloc)(void *, u32);
+    s32 w[10];
+    void *f2C;
+    void *f30;
+    void *f34;
+};
+
+struct ImeCopy_B938 {
+    s32 w[11];
+};
+
+struct ImeObj_B938 {
+    void *fn[30];
+    void *f78;
+    ImeCopy_B938 f7C;
+    s32 fA8;
+    s32 fAC;
+    s32 fB0;
+};
+
+extern "C" ImeObj_B938 *scePaf_B9383A25(ImeCfg_B938 *cfg) {
+    if (cfg == 0) {
+        return 0;
+    }
+    ImeObj_B938 *obj = (ImeObj_B938 *)cfg->alloc(0, sizeof(ImeObj_B938));
+    if (obj == 0) {
+        return 0;
+    }
+    obj->f7C = *(ImeCopy_B938 *)cfg;
+    obj->fA8 = 0;
+    if (cfg->f2C != 0) {
+        if (cfg->f30 != 0 || cfg->f34 != 0) {
+            ((void (*)(void *, void *))sceCccSetCTable)(cfg->f30, cfg->f34);
+            obj->fA8 = 1;
+        }
+    } else {
+        if (cfg->f30 != 0 || cfg->f34 != 0) {
+            ((void (*)(void *, void *))sceCccSetTable)(cfg->f30, cfg->f34);
+            obj->fA8 = 1;
+        }
+    }
+    ImeCopy_B938 tmp = *(ImeCopy_B938 *)cfg;
+    obj->f78 = func_00095C50((AllocCB95E6C *)&tmp);
+    obj->fn[0] = (void *)&func_000930C4;
+    obj->fn[1] = (void *)&func_000930F8;
+    obj->fn[3] = (void *)&func_0009312C;
+    obj->fn[2] = (void *)&func_00093164;
+    obj->fn[4] = (void *)&func_0009319C;
+    obj->fn[5] = (void *)&func_000931D4;
+    obj->fn[6] = (void *)&func_00093280;
+    obj->fn[7] = (void *)&func_0009331C;
+    obj->fn[8] = (void *)&func_000932B4;
+    obj->fn[9] = (void *)&func_000932E8;
+    obj->fn[10] = (void *)&func_00093388;
+    obj->fn[11] = (void *)&func_000933BC;
+    obj->fn[12] = (void *)&func_000933F0;
+    obj->fn[13] = (void *)&func_00093424;
+    obj->fn[14] = (void *)&func_00093458;
+    obj->fn[15] = (void *)&func_00093488;
+    obj->fn[16] = (void *)&func_000934BC;
+    obj->fn[17] = (void *)&func_000934F0;
+    obj->fn[18] = (void *)&func_00093524;
+    obj->fn[19] = (void *)&func_00093554;
+    obj->fn[20] = (void *)&func_00093584;
+    obj->fn[21] = (void *)&func_000935B4;
+    obj->fn[22] = (void *)&func_000935E4;
+    obj->fn[23] = (void *)&func_00093604;
+    obj->fn[24] = (void *)&func_0009362C;
+    obj->fn[25] = (void *)&func_00093634;
+    obj->fn[26] = (void *)&func_0009363C;
+    obj->fn[27] = (void *)&func_00093668;
+    obj->fn[28] = (void *)&func_0009369C;
+    obj->fn[29] = (void *)&func_000936C8;
+    obj->fAC = 0;
+    return obj;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", scePaf_B9383A25);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B17C8);

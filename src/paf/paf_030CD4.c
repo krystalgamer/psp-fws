@@ -547,7 +547,68 @@ extern "C" int func_000326D0(I_325C8 **p, int a) {
 
 INCLUDE_ASM("nonmatchings/paf_030CD4", func_000352C0);
 
+#if FW_VERSION == 100
+struct StrImpl_35904 {
+    s32 refCount;
+    s32 len;
+};
+
+struct Str_35904 {
+    StrImpl_35904 *p;
+    s32 length() const { return p != 0 ? p->len : 0; }
+};
+
+extern "C" s32 func_0002F5B8(void *, void *);
+
+static inline s32 getType_35904(const PSJSValue &v) {
+    if (v.impl == 0) return 0;
+    else return v.impl->type;
+}
+
+static inline bool isInt_35904(const PSJSValue &v) {
+    return v.impl != 0 && v.impl->type == 3;
+}
+
+static inline bool isFloat_35904(const PSJSValue &v) {
+    return v.impl != 0 && v.impl->type == 4;
+}
+
+extern "C" s32 func_00035904(const PSJSValue &a, const PSJSValue &b) {
+    if (isInt_35904(a) && isFloat_35904(b)) {
+        return (float)a.impl->i == b.impl->f;
+    }
+    if (isFloat_35904(a) && isInt_35904(b)) {
+        return a.impl->f == (float)b.impl->i;
+    }
+    if (getType_35904(a) != getType_35904(b)) {
+        return 0;
+    }
+    if (a.impl != 0) {
+        s32 t = a.impl->type;
+        if (t == 5) {
+            return 0;
+        } else if (t == 3) {
+            return a.impl->i == b.impl->i;
+        } else if (t == 4) {
+            return a.impl->f == b.impl->f;
+        } else if (t == 8) {
+            if (((Str_35904 *)a.impl->str)->length() != ((Str_35904 *)b.impl->str)->length()) {
+                return 0;
+            }
+            return func_0002F5B8(a.impl->str, b.impl->str) == 0;
+        } else if (t == 2) {
+            if (a.impl->b && b.impl->b) return 1;
+            if (!a.impl->b && !b.impl->b) return 1;
+            return 0;
+        } else if (t == 9) {
+            return a.impl->obj == b.impl->obj;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_030CD4", func_00035904);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_030CD4", func_00035AB8);
 
