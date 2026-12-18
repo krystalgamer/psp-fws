@@ -708,11 +708,158 @@ INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005444);
 
 #if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005B74);
+#elif FW_VERSION == 100
+void sceKernelDcacheWritebackInvalidateRange(const void *p, u32 size);
+extern void *D_00019DC0;
+s64 sceIoLseek(SceUID fd, s64 offset, s32 whence);
+
+s32 func_00005614(u8 *buf, s32 sector, s32 count) {
+    s32 ret;
+    s32 noTail;
+
+    if (D_0002B5CC < 0) {
+        return -4;
+    }
+    {
+        s64 off = sceIoLseek(D_0002B5CC, (s64)sector << 9, 0);
+        if (off < 0) {
+            return (s32)off;
+        }
+    }
+    if ((u32)buf & 3) {
+        s32 i;
+        for (i = 0; i < count; i++) {
+            ret = sceIoRead(D_0002B5CC, D_00019DC0, 0x200);
+            if (ret < 0) {
+                return ret;
+            }
+            memcpy(buf, D_00019DC0, 0x200);
+            sceKernelDcacheWritebackInvalidateRange(buf, 0x200);
+            buf += 0x200;
+        }
+        return 0;
+    }
+    noTail = 1;
+    if ((u32)buf & 0x3F) {
+        ret = sceIoRead(D_0002B5CC, D_00019DC0, 0x200);
+        if (ret < 0) {
+            return ret;
+        }
+        memcpy(buf, D_00019DC0, 0x200);
+        sceKernelDcacheWritebackInvalidateRange(buf, 0x200);
+        buf += 0x200;
+        count -= 2;
+        noTail = (count < 0);
+    }
+    if (count > 0) {
+        s32 cont = 1;
+    loop:
+        if (count > 0x80) {
+            ret = sceIoRead(D_0002B5CC, buf, 0x10000);
+            if (ret < 0) {
+                goto ret_err;
+            }
+            buf += 0x10000;
+            count -= 0x80;
+        } else {
+            ret = sceIoRead(D_0002B5CC, buf, count * 0x200);
+            buf += count * 0x200;
+            if (ret < 0) {
+                return ret;
+            }
+            cont = 0;
+        }
+        if (cont) {
+            goto loop;
+        }
+    }
+    if (!noTail) {
+        ret = sceIoRead(D_0002B5CC, D_00019DC0, 0x200);
+        if (ret < 0) {
+            return ret;
+        }
+        memcpy(buf, D_00019DC0, 0x200);
+        sceKernelDcacheWritebackInvalidateRange(buf, 0x200);
+    }
+    return 0;
+ret_err:
+    return ret;
+}
 #else
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005614);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_000037AC(u8 *buf, s32 sector, s32 count) {
+    s32 ret;
+    s32 noTail;
+
+    if (D_0002B5CC < 0) {
+        return -4;
+    }
+    {
+        s64 off = sceIoLseek(D_0002B5CC, (s64)sector << 9, 0);
+        if (off < 0) {
+            return (s32)off;
+        }
+    }
+    if ((u32)buf & 3) {
+        s32 i;
+        for (i = 0; i < count; i++) {
+            memcpy(D_00019DC0, buf, 0x200);
+            ret = sceIoWrite(D_0002B5CC, D_00019DC0, 0x200);
+            if (ret < 0) {
+                return ret;
+            }
+            buf += 0x200;
+        }
+        return 0;
+    }
+    noTail = 1;
+    if ((u32)buf & 0x3F) {
+        memcpy(D_00019DC0, buf, 0x200);
+        ret = sceIoWrite(D_0002B5CC, D_00019DC0, 0x200);
+        if (ret < 0) {
+            return ret;
+        }
+        buf += 0x200;
+        count -= 2;
+        noTail = (count < 0);
+    }
+    if (count > 0) {
+        s32 cont = 1;
+    loop:
+        if (count > 0x80) {
+            ret = sceIoWrite(D_0002B5CC, buf, 0x10000);
+            if (ret < 0) {
+                goto ret_err;
+            }
+            buf += 0x10000;
+            count -= 0x80;
+        } else {
+            ret = sceIoWrite(D_0002B5CC, buf, count * 0x200);
+            buf += count * 0x200;
+            if (ret < 0) {
+                return ret;
+            }
+            cont = 0;
+        }
+        if (cont) {
+            goto loop;
+        }
+    }
+    if (!noTail) {
+        memcpy(D_00019DC0, buf, 0x200);
+        ret = sceIoWrite(D_0002B5CC, D_00019DC0, 0x200);
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    return 0;
+ret_err:
+    return ret;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000037AC);
 #else
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000059A8);
