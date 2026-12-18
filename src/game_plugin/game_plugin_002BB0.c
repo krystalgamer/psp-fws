@@ -92,7 +92,79 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00002D88);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00002FAC);
 #endif
 
+#if FW_VERSION == 100
+#define WCAST_2E24(T, expr) \
+    (__builtin_expect((expr) != 0, 1) && ((paf::PhWidget *)(expr))->vIsInherit((const char *)T::WidgetType()) ? (T *)(expr) : (T *)0)
+
+extern "C" {
+extern char D_00011990[];
+extern char D_000119A0[];
+void sceVshCommonGui_35D57A35(void *, void *, s32, s32);
+void _ZN3paf8PhXmList6RedrawEi(paf::PhXmList *, s32);
+s32 _ZN3paf8PhXmList11SetItemTypeEii(paf::PhXmList *, s32, s32);
+}
+
+struct Sub115B0_2E24 {
+    s32 unk0;
+    s32 unk4;
+    s32 cnt;
+    s32 cur;
+};
+
+extern "C" void func_00002E24(paf::PhWidget *handler) {
+    handler->SetCallBack(0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00002A98, 0);
+    D_00011680 = 0;
+    D_00011674_v100 = WCAST_2E24(paf::PhXmList, D_0001157C.view->FindWidget(D_00011990));
+    void *obj = ::operator new(0x60);
+    sceVshCommonGui_35D57A35(obj, handler, 0, 0x10);
+    D_00011678 = (s32)obj;
+    _ZN3paf8PhXmList11SetItemTypeEii(D_00011674_v100, 7, 0xFFFF);
+    D_00011674_v100->HideFade(0.0f, true, 0);
+    Sub115B0_2E24 *m = (Sub115B0_2E24 *)&D_000115B0;
+    s32 cnt = m->cnt;
+    vec4 start;
+    vec4 end;
+    if (cnt <= 0) goto L_le0;
+    {
+        start = end = D_00011674_v100->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        start.x -= 20.0f;
+        paf::PhXmList *list = D_00011674_v100;
+        list->SetPos_ontimer(start, 0);
+        list->KillTimerCB(0x1000001);
+        D_00011674_v100->SetAnim(0x1000001, 200.0f, 0.0f, 4, end);
+        D_0001157C.callbacks->unk18(3);
+        D_00011674_v100->ShowFade(200.0f, true, 0);
+        D_00011674_v100->SetItemNum(cnt);
+        D_00011674_v100->SetFocus(0, false);
+        D_00011674_v100->FocusIn(200.0f);
+        if (m->cur >= 0) {
+            _ZN3paf8PhXmList6RedrawEi(D_00011674_v100, m->cur);
+        }
+        D_00011674_v100->BlinkStart(0.0f);
+        D_00011674_v100->SetTimeout(0x10000000, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_000026F0, 0);
+        return;
+    }
+L_le0:
+    if (cnt == 0) {
+        start = end = vec4(-58.0f, 0.0f, 0.0f, 1.0f);
+        start.x -= 20.0f;
+        paf::PhXmList *list = D_00011674_v100;
+        list->SetPos_ontimer(start, 0);
+        list->KillTimerCB(0x1000001);
+        D_00011674_v100->SetAnim(0x1000001, 200.0f, 0.0f, 4, end);
+        D_0001157C.callbacks->unk18(1);
+        D_00011674_v100->ShowFade(200.0f, true, 0);
+        D_00011674_v100->SetItemNum(1);
+        D_00011674_v100->SetFocus(0, false);
+        D_00011674_v100->FocusIn(200.0f);
+        D_00011674_v100->BlinkStart(0.0f);
+        D_00011674_v100->vfunc6C(0x30, 4);
+        D_00011674_v100->vfuncB0(&Str_00000E88Local((const u16 *)scePaf_BB3CBD19(D_0001157C.view, D_000119A0, -1)).str, 4);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00002E24);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003458);
