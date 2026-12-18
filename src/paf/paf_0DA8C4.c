@@ -2459,12 +2459,121 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DF6CC);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DF8B0);
 
+#if FW_VERSION == 100
+struct W_DFB68 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v50(const vec4 &);
+};
+
+template<class T>
+struct PafArr_DFB68 {
+    T *data;
+    u32 count;
+    u32 cap;
+    u32 pad;
+    inline u32 size() const { return count; }
+    inline T &operator[](u32 i) { return data[i]; }
+};
+
+struct Obj_DFB68 {
+    u8 pad[0x210];
+    vec4 color;
+    u8 pad2[0x330 - 0x220];
+    u8 b330;
+    u8 pad3[0x370 - 0x331];
+    PafArr_DFB68<PafArr_DFB68<W_DFB68 *> > arr370;
+};
+
+extern vec4 clamp4(const vec4 &, float, float);
+
+extern "C" void func_000DFB68(Obj_DFB68 *self, const vec4 &c);
+extern "C" void func_000DFB68(Obj_DFB68 *self, const vec4 &c) {
+    self->color = clamp4(c, 0.0f, 1.0f);
+    if (self->b330 != 0) {
+        for (u32 i = 0; i < self->arr370.size(); i++) {
+            for (u32 j = 0; j < self->arr370[i].size(); j++) {
+                self->arr370[i][j]->v50(c);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DFB68);
+#endif
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf10PhInfoList6CreateEif);
 #else
+#if FW_VERSION == 100
+struct Child_86270 {
+    virtual s32 IsType(const char *);
+};
+
+struct ChildIt_86270 {
+    Child_86270 **p;
+    ChildIt_86270(Child_86270 **p_) : p(p_) {}
+    ChildIt_86270(const ChildIt_86270 &o) : p(o.p) {}
+    ChildIt_86270 operator++(int) { ChildIt_86270 tmp(*this); p++; return tmp; }
+    bool operator<(const ChildIt_86270 &o) const { return p < o.p; }
+    Child_86270 *operator*() const { return *p; }
+};
+
+struct ChildVec_86270 {
+    Child_86270 **data;
+    u32 count;
+    ChildIt_86270 begin() { return ChildIt_86270(data); }
+    ChildIt_86270 end() { return ChildIt_86270(data + count); }
+};
+
+struct Obj_86270 {
+    u8 pad0[0x1D8];
+    ChildVec_86270 children;
+    u8 pad1E0[0x324 - 0x1E0];
+    float f324;
+    u8 pad328[8];
+    u8 b330;
+    u8 pad331[0x33C - 0x331];
+    float f33C;
+    float f340;
+    u8 pad344[0x35C - 0x344];
+    Child_86270 *scroll;
+};
+
+struct ScrollHost_E10F8;
+extern "C" void func_000E10F8(ScrollHost_E10F8 *);
+
+extern "C" s32 func_00086270(Obj_86270 *self, s32 count, float h);
+extern "C" s32 func_00086270(Obj_86270 *self, s32 count, float h) {
+    if (self->b330 != 0) {
+        return -1;
+    }
+    if (count < 0 || h < 0.0f) {
+        return -1;
+    }
+    self->b330 = 1;
+    self->f33C = h;
+    self->f340 = h;
+    if (self->f324 == 0.0f) {
+        self->f324 = 124.0f;
+    }
+    for (ChildIt_86270 it = self->children.begin(); it < self->children.end(); it++) {
+        if ((*it)->IsType(paf::PhScroll::WidgetType())) {
+            self->scroll = *it;
+            break;
+        }
+    }
+    func_000E0308(self, count);
+    func_00086FB8((char *)self);
+    func_000E10F8((ScrollHost_E10F8 *)self);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00086270);
+#endif
 
 int paf::PhInfoList::SetItemNum(int n) {
     s32 cur;
