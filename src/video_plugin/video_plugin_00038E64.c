@@ -234,7 +234,105 @@ s32 func_00039AE4(s32 arg0) {
     d44158_d2(m4);
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00039D7C);
+s32 func_00039D7C(s32 arg0) {
+    char *p = (char *) arg0;
+    char *vt = D_000450B0;
+    *(char **) (p + 0x54) = vt + 0x78;
+    *(char **) (p + 0x8C) = vt + 0x94;
+    *(char **) p = vt;
+    {
+        s32 i = 0;
+        char **q = (char **) (p + 0x958);
+        do {
+            char *v = *q;
+            i++;
+            q++;
+            if (!v) break;
+            sceMpegUnRegistStream(*(s32 *) (p + 0x940), v);
+        } while (i < 9);
+    }
+    {
+        s32 i = 0;
+        char **q = (char **) (p + 0x97C);
+        do {
+            char *v = *q;
+            i++;
+            q++;
+            if (!v) break;
+            sceMpegUnRegistStream(*(s32 *) (p + 0x940), v);
+        } while (i < 8);
+    }
+    {
+        s32 i = 0;
+        char **q = (char **) (p + 0x99C);
+        do {
+            char *v = *q;
+            i++;
+            q++;
+            if (!v) break;
+            sceMpegUnRegistStream(*(s32 *) (p + 0x940), v);
+        } while (i < 32);
+    }
+    char stk[4];
+    sceMpegAvcDecodeStop(*(s32 *) (p + 0x940), 0, 0, stk);
+    sceMpegDelete(*(s32 *) (p + 0x940));
+    if (*(s32 *) (p + 0x944)) _ZdaPv(*(s32 *) (p + 0x944));
+    _ZdlPv(*(void **) (p + 0x940));
+    {
+        char **q = (char **) (p + 0x7C4);
+        s32 i = 2;
+        do {
+            _ZdlPv(*q);
+            i--;
+            q = (char **) ((char *) q + 0x38);
+        } while (i >= 0);
+    }
+    char **r = (char **) (p + 0x878);
+    s32 n = 3;
+    do {
+        char *o = *r;
+        n--;
+        r = (char **) ((char *) r + 0x1C);
+        sce_paf_private_free(*(s32 *) (o + 0x10));
+        _ZdlPv(o);
+    } while (n >= 0);
+    r = (char **) (p + 0x904);
+    n = 1;
+    do {
+        char *o = *r;
+        n--;
+        r = (char **) ((char *) r + 0x14);
+        sce_paf_private_free(*(s32 *) (o + 0x10));
+        _ZdlPv(o);
+    } while (n >= 0);
+    if (*(volatile s32 *) (p + 0x770)) sceIoClose(*(volatile s32 *) (p + 0x770));
+    func_0003E8F4_a(p + 0xA1C);
+    char *m40 = p + 0x40, *m2c = p + 0x2C, *m18 = p + 0x18, *m4 = p + 4;
+    sce_paf_private_free(*(s32 *) (p + 0x920));
+    d44158_d1(p + 0x938);
+    sce_paf_private_free(*(s32 *) (p + 0x8D8));
+    d44158_d1(p + 0x8F0);
+    sce_paf_private_free(*(s32 *) (p + 0x848));
+    d44158_d1(p + 0x860);
+    d44158_d1(p + 0xCC);
+    d44158_d1(p + 0x9C);
+    d43ff0_d2(p + 0x8C);
+    d43fd0_d2(p + 0x54);
+    *(char **) p = D_00045158;
+    *(char **) m40 = (char *) &D_00043A98;
+    d440b8_d2(p + 0x48);
+    d44158_d2(m40);
+    *(char **) m2c = (char *) &D_00043A98;
+    d440b8_d2(p + 0x34);
+    d44158_d2(m2c);
+    *(char **) m18 = (char *) &D_00043A98;
+    d440b8_d2(p + 0x20);
+    d44158_d2(m18);
+    *(char **) m4 = (char *) &D_00043A98;
+    d440b8_d2(p + 0xC);
+    d44158_d2(m4);
+    _ZdlPv(p);
+}
 
 void func_0003A01C(s32 arg0) {
     D_000463A4 = arg0;
@@ -1225,7 +1323,9 @@ struct Obj3CB64 {
     bool b38C;
     bool b38D;
     bool b38E;
-    u8 pad38F[0x3DD];
+    u8 pad38F[0x25];
+    s32 w3B4;
+    u8 pad3B8[0x3B4];
     s32 w76C;
     s32 w770;
     volatile s32 w774;
@@ -1328,7 +1428,32 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003CF20);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003D0D8);
 
+#if FW_VERSION == 100
+extern "C" s32 func_0003D2A0(s32 self_raw) {
+    Obj3CB64 *self = (Obj3CB64 *) self_raw;
+    s32 ret = sceMpegFlushAllStream((s32) self->mpeg940);
+    if (ret != 0) {
+        return ret;
+    }
+    self->w77C++;
+    self->p94->v5C();
+    func_00022B38((s32) self->p94, self->wF8, (s32) &self->wFC);
+    self->p94->v60();
+    self->w780 = 0;
+    self->w778 = 0;
+    self->w774 = 2;
+    self->wEC = 1;
+    self->b38C = 1;
+    self->b38D = 1;
+    self->b38E = 1;
+    self->wE8 = 0;
+    self->b784 = 0;
+    func_0003ED1C(self->subA1C, self->wFC, self->w3B4 - self->wFC, -1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003D2A0);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003D364);
 
