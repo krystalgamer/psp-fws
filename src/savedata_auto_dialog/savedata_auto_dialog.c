@@ -1783,7 +1783,140 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_000201C8_v102);
 #if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001F618);
 
+#if FW_VERSION == 100
+namespace vsh {
+int Infobar_Close();
+}
+extern "C" void func_00005F78(void);
+extern "C" void _ZN3paf8PhXmList9HideItemsEff(void *, f32, f32);
+
+struct Sub1C_1B9C {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual paf::View *v24();
+};
+
+struct Sub54_1B9C {
+    u8 pad0[0x1C];
+    s32 err1C;
+};
+
+struct Obj1B9C {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    u8 pad4[0x10];
+    void *m14;
+    void *m18;
+    Sub1C_1B9C *m1C;
+    u8 pad20[0xC];
+    s32 m2C;
+    u8 pad30[8];
+    paf::PhXmList *list38;
+    u8 pad3C[0x18];
+    Sub54_1B9C *m54;
+    s32 state58;
+};
+
+extern "C" void func_00001B9C(void *arg0, s32 *ev) {
+    Obj1B9C *self = (Obj1B9C *)arg0;
+    if (self == 0) {
+        return;
+    }
+    switch (*ev) {
+        case (s32)0x80101001:
+        case (s32)0x80101003:
+            switch (self->state58) {
+                case 0:
+                    func_0000A570(self->m14, 0x80101001, (s32)func_00001EC8);
+                    break;
+                case 1:
+                    break;
+                case 2:
+                case 3:
+                case 4:
+                case 5: {
+                    func_0000CAE4(3, false);
+                    func_0000CC04(self->m2C);
+                    paf::PhXmList *list = self->list38;
+                    ((u8 *)list)[0x1FE] = 0;
+                    ((u8 *)list)[0x1FF] = 0;
+                    ((paf::PhWidget *)list)->UpdateCameras();
+                    paf::PhWidget *root = (paf::PhWidget *)self->m1C->v24()->PageRoot("page_listdata");
+                    if (__builtin_expect(root != 0, 0)) {
+                        func_00002EE4(root, self, false);
+                        func_00003924(root, self, (u8)0);
+                    }
+                    self->v0C();
+                    func_0000A570(self->m14, 0x80101003, (s32)func_00001EC8);
+                    if (self->state58 != 5) {
+                        self->state58 = 1;
+                    }
+                    break;
+                }
+                case 6: {
+                    s32 m = func_00001870(self);
+                    if (m >= 2) {
+                        if (m < 6) {
+                            func_0000CAE4(2, false);
+                            vsh::Infobar_Close();
+                            paf::PhWidget *root = (paf::PhWidget *)self->m1C->v24()->PageRoot("page_listdata");
+                            if (__builtin_expect(root != 0, 0)) {
+                                func_00002EE4(root, self, false);
+                                func_00003924(root, self, (u8)0);
+                            }
+                            s32 err = func_00002140(0, func_00001870(self));
+                            self->m54->err1C = err;
+                            ((void (*)(void *, s32))func_00001EA4)(self, 0);
+                        } else if (m < 8) {
+                            func_0000CC04(self->m2C);
+                            func_0000A570(self->m14, 0x80101003, (s32)func_00001EC8);
+                            self->state58 = 1;
+                        }
+                    }
+                    break;
+                }
+                case 7: {
+                    func_0000CC04(self->m2C);
+                    _ZN3paf8PhXmList9HideItemsEff(self->list38, 0.0f, 0.0f);
+                    paf::PhWidget *root = (paf::PhWidget *)self->m1C->v24()->PageRoot("page_listdata");
+                    if (root != 0) {
+                        func_0000335C((s32)root);
+                        func_00002EE4(root, self, false);
+                        func_00003924(root, self, (u8)0);
+                    }
+                    func_0000A570(self->m14, 0x80101003, (s32)func_00001EC8);
+                    self->state58 = 1;
+                    break;
+                }
+            }
+            break;
+        case (s32)0x80101004:
+            if (self->state58 == 0) {
+                func_0000CC04(self->m2C);
+                self->state58 = 0;
+                self->v0C();
+                func_00005F78();
+            } else if (self->state58 == 1) {
+                func_0000CC04(self->m2C);
+                self->state58 = 0;
+                self->v0C();
+                func_00005F78();
+            }
+            break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001B9C);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -4550,15 +4683,14 @@ void func_0000CB64(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     M2C_FIELD(arg0, s32 *, 0xC) = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 
-s32 func_0000CC04(s32 arg0) {
+void func_0000CC04(s32 arg0) {
     s32 var_v0;
 
     var_v0 = M2C_FIELD(arg0, s32 *, 0xC);
     if (var_v0 != 0) {
-        var_v0 = ((s32) ((vsh::MessageDialog *) (var_v0))->vsh::MessageDialog::HideDelete());
+        ((vsh::MessageDialog *) (var_v0))->vsh::MessageDialog::HideDelete();
         M2C_FIELD(arg0, s32 *, 0xC) = 0;
     }
-    return var_v0;
 }
 #endif
 
