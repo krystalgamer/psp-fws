@@ -3785,7 +3785,72 @@ s32 func_00024808(void *arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct Obj248BC {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void v0C(s32);
+    virtual void v10();
+    virtual void v14();
+    virtual void v18(s32);
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual s32 v28(s32, s32, s32 *);
+    virtual void v2C();
+    virtual s32 v30(s32, s32 *);
+    virtual s32 v34(s32, s32 *, s32 *);
+    virtual s32 v38();
+    virtual s32 v3C(s32);
+};
+
+extern "C" s32 func_000248BC(Obj248BC *self) {
+    s32 off;
+    s32 hi;
+    s32 lo;
+    s32 dummy;
+
+    func_00021BC0(self, 0);
+    self->v0C(1);
+    self->v18(0);
+    func_000220E8(self, 0xE000);
+    s32 a = self->v38();
+    s32 b = self->v3C(1);
+    if ((a != 5) | (b != 5)) {
+        return 10;
+    }
+    self->v30(1, &off);
+    self->v34(1, &hi, &lo);
+    if (lo != 0x15F90 || hi != 0 || off != 0) {
+        self->v28(hi, lo, &dummy);
+        return 10;
+    }
+    self->v30(2, &off);
+    self->v34(2, &hi, &lo);
+    if (lo != 0x12C2DF3 || hi != 0 || off != 0x12ACE63) {
+        return 10;
+    }
+    self->v30(3, &off);
+    self->v34(3, &hi, &lo);
+    if (lo != 0x26A8D3F || hi != 0 || off != 0x2692DAF) {
+        return 10;
+    }
+    self->v30(4, &off);
+    self->v34(4, &hi, &lo);
+    if (lo != 0x12C2DF3 || hi != 1 || off != 0x3A3BF5A) {
+        return 10;
+    }
+    self->v30(5, &off);
+    self->v34(5, &hi, &lo);
+    if (lo != 0x26A8D3F || hi != 1 || off != 0x4E21EA6) {
+        return 10;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000248BC);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024B6C);
 #endif

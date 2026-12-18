@@ -2365,7 +2365,154 @@ void func_00010128(void) {
     }
 }
 
+#if FW_VERSION == 100
+struct Sub10160 {
+    s32 f0;
+    s32 f4;
+};
+struct VObj10160 {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2C();
+    virtual void v30();
+    virtual void v34();
+    virtual void v38();
+    virtual void v3C();
+    virtual void v40();
+    virtual void v44();
+    virtual void v48();
+    virtual void v4C();
+    virtual void v50();
+    virtual void v54();
+    virtual void v58();
+    virtual void v5C();
+    virtual void v60();
+    virtual void v64();
+    virtual void v68();
+    virtual void v6C();
+    virtual void v70();
+    virtual void v74();
+    virtual void v78();
+    virtual void v7C();
+    virtual void v80();
+    virtual void v84();
+    virtual void v88();
+    virtual void v8C();
+    virtual void v90();
+    virtual void v94();
+    virtual void v98();
+    virtual void v9C();
+    virtual void vA0();
+    virtual void vA4();
+    virtual void vA8();
+    virtual void vAC();
+    virtual void vB0();
+    virtual void vB4();
+    virtual void vB8(s32, s32);
+};
+struct G45A80_10160 {
+    u8 pad0[0x14];
+    VObj10160 *f14;
+};
+struct Evt10160 {
+    s32 f0;
+    u32 f4;
+    u8 key;
+    u8 flags;
+    u8 padA[2];
+};
+
+struct KO10E4C;
+extern "C" s32 func_00010E4C(KO10E4C *, paf::PhEvent *);
+extern "C" void func_00011CA8(void);
+extern "C" void func_00011524(void);
+extern "C" void func_000022CC(s32);
+extern "C" s32 func_0000C7A0(void *);
+extern "C" void func_000001DC(s32);
+extern "C" void func_0000E1D8(void *);
+extern "C" void func_0000E094(void *);
+
+extern "C" void func_00010160(paf::PhWidget *arg0, paf::PhEvent *evtArg, void *user) {
+    Evt10160 *evt = (Evt10160 *) evtArg;
+    if ((*(u32 *) ((u8 *) evt + 8) >> 8) & 0x80) {
+        return;
+    }
+    Sub10160 *sub = (Sub10160 *) ((s32 (*)(void)) func_00010DB8)();
+    if (sub != 0 && func_00010E4C((KO10E4C *) sub, evtArg) != 0) {
+        if ((sub->f4 & 5) != 0) {
+            G45A80_10160 *g = (G45A80_10160 *) D_00045A80;
+            if (g != 0 && g->f14 != 0) {
+                g->f14->vB8(0, 0);
+            }
+        }
+        return;
+    }
+    switch (evt->key) {
+    case 28:
+        func_00011CA8();
+        break;
+    case 5:
+    case 6:
+        func_00011524();
+        func_000022CC(1);
+        break;
+    case 7:
+        func_00011524();
+        if (D_00045A88 != 0 && func_0000D48C((s32) D_00045A88) == 0) {
+            if (func_0000C7A0(D_00045A88) != 0) {
+                func_000001DC(2);
+            } else {
+                if (func_0000E84C((s32) D_00045A88) == 0) {
+                    func_0000D6FC((s32) D_00045A88);
+                } else {
+                    func_0000D56C(D_00045A88);
+                }
+            }
+            func_0000D4C8((s32) D_00045A88);
+        }
+        break;
+    case 29:
+        func_0000FD34();
+        break;
+    case 30:
+        func_00011524();
+        if (D_00045A88 != 0 && func_0000D48C((s32) D_00045A88) == 0) {
+            if (func_0000C7A0(D_00045A88) != 0) {
+                func_000001DC(2);
+            } else {
+                func_0000E1D8(D_00045A88);
+            }
+            func_0000D4C8((s32) D_00045A88);
+        }
+        break;
+    case 31:
+        func_00011524();
+        if (D_00045A88 != 0 && func_0000D48C((s32) D_00045A88) == 0) {
+            if (func_0000C7A0(D_00045A88) != 0) {
+                func_000001DC(2);
+            } else {
+                func_0000E094(D_00045A88);
+            }
+            func_0000D4C8((s32) D_00045A88);
+        }
+        break;
+    default:
+        evt->f4 = (evt->f4 & 0xFFF0FFFF) | 0x40000;
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010160);
+#endif
 
 extern "C" void func_00010390(s32 a, s32 b) { void *r = (void *)func_00010DB8(a); if (r) func_00010F58((s32)r, b); }
 
