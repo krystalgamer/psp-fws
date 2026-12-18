@@ -3346,7 +3346,11 @@ void func_0001CB08(s32 arg0);
 void func_0001CB24(s32 arg0);
 void func_0001CB40(s32 arg0);
 void func_0001CB5C(s32 arg0);
+#if FW_VERSION == 100
+void *func_0001CB78(s32 arg0);
+#else
 void func_0001CB78(s32 arg0);
+#endif
 void func_0001CB94(s32 arg0);
 void func_0001CBB0(s32 arg0);
 void func_0001CBCC(s32 arg0);
