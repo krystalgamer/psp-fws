@@ -3663,7 +3663,11 @@ s32 func_000238E4(s32 arg0);
 void func_000238E8(s32 arg0);
 s32 func_00023904(s32 arg0);
 void func_0002390C(s32 arg0, s32 arg1);
+#if FW_VERSION == 100
+s32 func_00023924(s32 arg0);
+#else
 void func_00023924(s32 arg0);
+#endif
 void func_00023928(s32 arg0, s32 arg1);
 void func_00023964(s32 arg0, s32 arg1, s32 arg2);
 void func_00023980(s32 arg0, s32 arg1, s32 arg2);

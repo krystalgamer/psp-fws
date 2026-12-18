@@ -3404,7 +3404,138 @@ s32 func_00012394(s32 arg0) {
     return 1;
 }
 
+#if FW_VERSION == 100
+struct G45B04_123E4 {
+    u8 pad0[0x24];
+    s32 f24;
+    s32 f28;
+    u8 pad2C[0xC];
+    u32 f38;
+};
+struct Evt123E4 {
+    s32 f0;
+    s32 f4;
+    s32 cmd;
+};
+
+extern "C" void func_00011350(void);
+extern "C" void func_0001865C(s32);
+extern "C" void func_000185D0(s32);
+extern "C" void func_0001874C(s32);
+extern "C" void func_00000234(void);
+extern "C" void func_0000DBAC(s32, s32);
+extern "C" void func_0000DDF8(s32, s32);
+
+extern "C" void func_000123E4(void *arg0, Evt123E4 *evt) {
+    G45B04_123E4 *g = (G45B04_123E4 *) D_00045B04;
+    if (g == 0) {
+        return;
+    }
+    s32 player = g->f24;
+    if (player == 0 || g->f28 == 0) {
+        return;
+    }
+    func_000116B4();
+    switch (evt->cmd) {
+    case 7:
+        func_00011524();
+        func_00011350();
+        func_00011D70();
+        break;
+    case 0:
+        func_00011524();
+        if (func_0000FD34() != 0) {
+            func_00011D70();
+        }
+        break;
+    case 1:
+        func_00011524();
+        func_0001865C(((G45B04_123E4 *) D_00045B04)->f28);
+        break;
+    case 2:
+        func_00011524();
+        func_000185D0(((G45B04_123E4 *) D_00045B04)->f28);
+        break;
+    case 3:
+        func_00011524();
+        func_0001874C(((G45B04_123E4 *) D_00045B04)->f28);
+        break;
+    case 4:
+        func_00011524();
+        func_0000FACC((S0FACC *) player);
+        break;
+    case 5:
+        func_0000F43C((void *) player);
+        break;
+    case 6:
+        func_00011524();
+        func_00000234();
+        break;
+    case 8:
+        func_00011524();
+        func_0000E170(player);
+        break;
+    case 9:
+        func_00011524();
+        func_0000E02C(player);
+        break;
+    case 10:
+        func_00011524();
+        func_0000DBAC(player, 0);
+        ((G45B04_123E4 *) D_00045B04)->f38 |= 2;
+        break;
+    case 11:
+        func_00011524();
+        if (func_0000D48C(player) == 0) {
+            if (func_0000E84C(player) == 2) {
+                func_0000E770((void *) player);
+            } else {
+                func_0000DDF8(player, 0);
+            }
+            func_0000D4C8(player);
+        }
+        ((G45B04_123E4 *) D_00045B04)->f38 |= 1;
+        break;
+    case 12:
+        func_00011524();
+        func_0000E708(player);
+        break;
+    case 13:
+        func_00011524();
+        func_0000E5C4(player);
+        break;
+    case 14:
+        func_00011524();
+        func_0000D504(player);
+        break;
+    case 15:
+        func_00011524();
+        if (func_0000D48C(player) == 0) {
+            if (func_0000E84C(player) == 2) {
+                func_0000D56C((void *) player);
+            } else {
+                func_0000D6FC(player);
+            }
+            func_0000D4C8(player);
+        }
+        break;
+    case 16:
+        func_00011524();
+        func_0000D980((void **) player, 0);
+        break;
+    case 17:
+        func_00011524();
+        func_0000F5F8((ObjF5F8 *) player);
+        break;
+    case 18:
+        func_00011524();
+        func_0000F848((ObjF848 *) player);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000123E4);
+#endif
 
 #if FW_VERSION == 100
 struct Sub2C_126E4 {
