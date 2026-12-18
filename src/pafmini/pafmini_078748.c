@@ -3953,7 +3953,105 @@ s32 func_00088DC8(s32 arg0, s32 arg1) {
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009EF90);
 
+#if FW_VERSION == 100
+struct FontStyle_9F2E4 {
+    float f00;
+    float f04;
+    float f08;
+    float f0C;
+    float f10;
+    u16 f14;
+    u16 f16;
+    u16 f18;
+    u16 f1A;
+    u16 f1C;
+    u16 f1E;
+    char family[0x40];
+    char name[0x40];
+    u8 padA0[8];
+};
+
+struct FontLib_9F2E4 {
+    u8 pad0[0x38];
+    float resH;
+    float resV;
+    u32 f40;
+    FontStyle_9F2E4 *list;
+};
+
+extern "C" {
+u32 func_000A3A0C(FontStyle_9F2E4 *);
+s32 func_000A39D4(float, float);
+s32 sce_paf_private_strncmp(const char *, const char *, u32);
+}
+
+extern "C" s32 func_0009F2E4(FontLib_9F2E4 *lib, FontStyle_9F2E4 *req, s32 *err) {
+    float reqH = 0.0f;
+    float reqV = 0.0f;
+    *err = 0;
+    if (lib == 0) {
+        *err = 0x80460002;
+        return 0;
+    }
+    if (req == 0) {
+        *err = 0x80460003;
+        return 0;
+    }
+    s32 count = func_0009EE28((u8 *)lib, err);
+    if (*err != 0) {
+        return 0;
+    }
+    u32 mask = func_000A3A0C(req);
+    if (mask & 0x1) {
+        if (mask & 0x4) {
+            reqH = req->f08 * req->f00;
+        } else {
+            reqH = lib->resH * req->f00;
+        }
+    } else {
+        mask &= ~0x4;
+    }
+    if (mask & 0x2) {
+        if (mask & 0x8) {
+            reqV = req->f08 * req->f00;
+        } else {
+            reqV = lib->resV * req->f00;
+        }
+    } else {
+        mask &= ~0x8;
+    }
+    if (mask == 0) {
+        return 0;
+    }
+    for (s32 i = 0; i < count; i++) {
+        if (lib->list == 0) {
+            *err = 0x8046000D;
+            return -1;
+        }
+        FontStyle_9F2E4 *st = &lib->list[i];
+        if ((mask & 0x10) && func_000A39D4(req->f10, st->f10) == 0) continue;
+        if ((mask & 0x20) && req->f14 != st->f14) continue;
+        if ((mask & 0x40) && req->f16 != st->f16) continue;
+        if ((mask & 0x80) && req->f18 != st->f18) continue;
+        if ((mask & 0x100) && req->f1A != st->f1A) continue;
+        if ((mask & 0x200) && req->f1C != st->f1C) continue;
+        if ((mask & 0x400) && req->f1E != st->f1E) continue;
+        if ((mask & 0x800) && sce_paf_private_strncmp(req->family, st->family, 0x40) != 0) continue;
+        if ((mask & 0x1000) && sce_paf_private_strncmp(req->name, st->name, 0x40) != 0) continue;
+        if ((mask & 0x1) == 0) {
+        } else if (func_000A39D4(reqH, st->f08 * st->f00) == 0) {
+            continue;
+        }
+        if (mask & 0x2) {
+            if (func_000A39D4(reqV, st->f0C * st->f04) == 0) continue;
+        }
+        return i;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F2E4);
+#endif
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201

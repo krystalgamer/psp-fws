@@ -620,7 +620,90 @@ extern "C" s32 func_00013DD8(ImageDecoder_13DD8 *self, s32 a, s32 b, s32 c, bool
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00013DD8);
 #endif
 
+#if FW_VERSION == 100
+struct Pt_39FAC {
+    s32 x;
+    s32 y;
+};
+
+struct Ext_39FAC {
+    s32 w;
+    s32 h;
+    inline bool operator==(const Ext_39FAC &o) const { return w == o.w && h == o.h; }
+};
+
+struct Grid_39FAC {
+    u8 pad0[8];
+    Ext_39FAC ext;
+    inline Ext_39FAC GetExt() const { return ext; }
+};
+
+struct Dec_39FAC {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual s32 v14(Pt_39FAC *, void *, s32, s32, s32, s32, s32);
+};
+
+extern "C" {
+void func_000381E0(s32, s32);
+s32 func_00018DF0(s32);
+void func_00018F1C(s32);
+s32 func_00018D84(void *, Pt_39FAC *);
+void func_000189B4(s32, void *);
+}
+
+extern "C" s32 func_00039FAC(ImageDecoder_13DD8 *a0, void *a1, void *a2, void *a3, s32 a4, s32 a5, s32 a6) {
+    Dec_39FAC *self = (Dec_39FAC *)a0;
+    Grid_39FAC *g2 = (Grid_39FAC *)a2;
+    Grid_39FAC *g3 = (Grid_39FAC *)a3;
+    Grid_39FAC *g6 = (Grid_39FAC *)a6;
+    func_000381E0(a5, a4);
+    if (func_00018DF0(a5) == 0) {
+        return 0;
+    }
+    if (g6->ext.w * g6->ext.h != 0) {
+        func_000189B4(a6, a3);
+    }
+    s32 ok = 1;
+    Pt_39FAC pt;
+    Pt_39FAC zeroPt;
+    zeroPt.x = 0;
+    zeroPt.y = 0;
+    Pt_39FAC *pPt;
+    {
+        Ext_39FAC e3 = g3->GetExt();
+        Ext_39FAC one;
+        one.w = 1;
+        one.h = 1;
+        if (e3 == one) {
+            pPt = &zeroPt;
+        } else {
+            pPt = &pt;
+        }
+    }
+    for (pt.x = 0; pt.x < g2->GetExt().w; pt.x++) {
+        for (pt.y = 0; pt.y < g2->GetExt().h; pt.y++) {
+            s32 p0 = func_00018D84(g2, &pt);
+            s32 p1 = func_00018D84(g3, pPt);
+            s32 p2 = func_00018D84((void *)a5, &pt);
+            if (self->v14(&pt, a1, p0, p1, a4, p2, a6) == 0) {
+                ok = 0;
+                break;
+            }
+        }
+    }
+    if (ok == 0) {
+        func_00018F1C(a5);
+        func_00018F1C(a6);
+    }
+    return ok;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00039FAC);
+#endif
 
 void func_0003A1B4(void) {
 
