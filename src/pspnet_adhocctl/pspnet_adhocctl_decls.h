@@ -262,7 +262,11 @@ s32 func_000022A4(void *arg0);
 s32 func_000022D4(void *arg0);
 s32 func_000023B4(s32 *arg0);
 s32 func_00002650(void *arg0);
+#if FW_VERSION == 100
+s32 func_00002984(s32 arg0);
+#else
 void func_00002984(s32 arg0);
+#endif
 s32 func_00002A24(s32 a0, s32 a1, s32 a2);
 s32 func_00002AE0(void *arg0);
 s32 func_000030BC(s32 *arg0);

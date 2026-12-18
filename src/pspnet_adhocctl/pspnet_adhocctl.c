@@ -1894,7 +1894,121 @@ end:
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000026FC);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+static inline void notify_v100(int event, int error)
+{
+    struct adhocctl_ctx *p = (struct adhocctl_ctx *)&D_000063F4;
+    int i;
+
+    sceKernelWaitSema(p->sema, 1, NULL);
+    for (i = 0; i < 2; i++) {
+        if (D_00006B94[i].func != NULL)
+            D_00006B94[i].func(event, error, D_00006B94[i].arg);
+    }
+    sceKernelSignalSema(p->sema, 1);
+}
+
+int func_00000F98(struct adhocctl_ctx *p);
+int func_00001F90(struct adhocctl_ctx *p);
+int func_00000AD0(struct adhocctl_ctx *p);
+int func_00002B38(struct adhocctl_ctx *p, struct gm_request *req);
+int func_00003304(struct adhocctl_ctx *p, struct gm_request *req);
+int func_000051D0(struct adhocctl_ctx *p, struct gm_request *req);
+int func_00001580(struct adhocctl_ctx *p);
+int func_00000FC0(struct adhocctl_ctx *p);
+int func_00003978(struct adhocctl_ctx *p);
+
+int func_000023D8(SceSize args, void *argp)
+{
+    struct adhocctl_ctx *p = *(struct adhocctl_ctx **)argp;
+    struct gm_request *req = &D_00006AD8;
+    unsigned int bits;
+    int ret;
+
+    while (1) {
+        bits = 0;
+        sceKernelWaitEventFlag(p->evf, 0x1FF, 0x11, &bits, NULL);
+
+        if (bits & 8) {
+            if (p->state == 1 || p->state == 3) {
+                ret = func_00002984((s32)p);
+                if (ret < 0) {
+                    goto notify_err;
+                }
+            }
+        }
+        if (bits & 1) {
+            ret = func_00000F98(p);
+            if (ret < 0) {
+                goto cleanup_err;
+            }
+            notify_v100(1, 0);
+        }
+        if (bits & 2) {
+            ret = func_00001F90(p);
+            if (ret < 0) {
+                goto cleanup_err;
+            }
+            notify_v100(2, 0);
+        }
+        if (bits & 4) {
+            ret = func_00000AD0(p);
+            if (ret < 0) {
+                goto cleanup_err;
+            }
+            notify_v100(3, 0);
+        }
+        if (bits & 0x10) {
+            ret = func_00002B38(p, req);
+            if (ret < 0) {
+                goto cleanup_err;
+            }
+            notify_v100(4, 0);
+        }
+        if (bits & 0x20) {
+            ret = func_00003304(p, req);
+            if (ret < 0) {
+                goto cleanup_err;
+            }
+            notify_v100(4, 0);
+        }
+        if (bits & 0x40) {
+            ret = func_000051D0(p, req);
+            if (ret < 0) {
+                goto cleanup_err;
+            }
+            notify_v100(2, 0);
+        }
+        if (bits & 0x80) {
+            ret = func_00001580(p);
+            if (ret < 0) {
+                goto cleanup_err;
+            }
+            notify_v100(1, 0);
+        }
+        if (bits & 0x100) {
+            ret = func_00000FC0(p);
+            if (ret < 0) {
+                goto cleanup_err;
+            }
+            notify_v100(1, 0);
+        }
+        p->busy = 0;
+        continue;
+
+    cleanup_err:
+        {
+            int ret2 = func_00003978(p);
+            if (ret2 < 0) {
+                ret = ret2;
+            }
+        }
+    notify_err:
+        p->busy = 0;
+        notify_v100(0, ret);
+    }
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000023D8);
 #endif
 
@@ -1940,7 +2054,14 @@ out:
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000028B0);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_00002984(s32 arg0) {
+    void *sp0;
+    M2C_UNK sp4;
+
+    return func_00002A24(arg0, &sp0, (s32) &sp4);
+}
+#elif FW_VERSION < 282
 void func_00002984(s32 arg0) {
     void *sp0;
     M2C_UNK sp4;
