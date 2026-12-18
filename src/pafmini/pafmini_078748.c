@@ -2976,7 +2976,82 @@ extern "C" s32 func_00085A30(u8 *arg0, s32 sel, s32 v) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00085A30);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+extern const float D_000DAA38;
+extern const float D_000DAA3C;
+}
+
+struct Appear_85AD4 {
+    void **vtbl;
+    u8 pad04[0x1C];
+    u8 prim20[0xC0];
+    void *fE0;
+    u8 padE4[0xEC];
+    u8 prim1D0[0xC0];
+    u8 prim290[0x190];
+    vec4 v420;
+    u8 pad430[0x70];
+    vec4 v4A0;
+    u8 pad4B0[0x30];
+    vec4 v4E0;
+    u8 pad4F0[0x30];
+    vec4 v520;
+    u8 pad530[0x30];
+    vec4 v560;
+    u8 pad570[0x70];
+    vec4 v5E0;
+    u8 pad5F0[0x30];
+    vec4 v620;
+    u8 pad630[0x30];
+    vec4 v660;
+};
+
+extern "C" s32 func_00085AD4(Appear_85AD4 *self, s32 part, s32 prop, const vec4 &val) {
+    switch (part) {
+    case 0x19:
+        if (prop == 0x12) {
+            float f = D_000DAA38;
+            self->v420 = val * f;
+            self->v560 = (val * D_000DAA3C) * f;
+        }
+        ((paf::PhSPrim *)self->prim20)->SetStyle(prop, val);
+        return 0;
+    case 0x1A:
+        if (prop == 0x12) {
+            self->v520 = val;
+            float f = D_000DAA3C;
+            self->v660 = val * f;
+        }
+        if (self->fE0 != 0) {
+            ((void (*)(void *, s32, const vec4 *))func_0004A290)(self->fE0, prop, &val);
+        }
+        return 0;
+    case 0x1E:
+        if (prop == 0x12) {
+            float f = D_000DAA38;
+            self->v4A0 = val * f;
+            self->v5E0 = (val * D_000DAA3C) * f;
+            self->v4E0 = val * f;
+        }
+        ((paf::PhSPrim *)self->prim1D0)->SetStyle(prop, val);
+        return 0;
+    case 0x1F:
+        if (prop == 0x12) {
+            float f = D_000DAA38;
+            self->v4E0 = (val * f) * f;
+            self->v620 = val * f;
+            self->v5E0 = val * f;
+        }
+        ((paf::PhSPrim *)self->prim290)->SetStyle(prop, val);
+        return 0;
+    default:
+        return ((s32 (*)(Appear_85AD4 *, s32, s32, const vec4 &))self->vtbl[0x28 / 4])(self, part, prop, val);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00085AD4);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00085E08(u8 *arg0, s32 sel, s32 v, bool w) {
