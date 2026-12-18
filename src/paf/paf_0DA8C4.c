@@ -2457,7 +2457,87 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DF4D4);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DF6CC);
 #endif
 
+#if FW_VERSION == 100
+struct W_DF8B0 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33();
+    virtual void v88(s32, bool *);
+    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38();
+    virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42();
+    virtual void v43();
+    virtual s32 vB0(void *, s32);
+};
+
+template<class T>
+struct PafArr_DF8B0 {
+    T *data;
+    u32 count;
+    u32 cap;
+    u32 pad;
+    inline u32 size() const { return count; }
+    inline T &operator[](u32 i) { return data[i]; }
+};
+
+struct Obj_DF8B0 {
+    u8 pad[0x331];
+    u8 b331;
+    u8 pad2[0x370 - 0x332];
+    PafArr_DF8B0<PafArr_DF8B0<W_DF8B0 *> > arr370;
+};
+
+extern "C" s32 func_000DF8B0(Obj_DF8B0 *self, void *arg1, u32 arg2) {
+    s32 lo = arg2 & 0xFFFF;
+    s32 hi = arg2 >> 16;
+    s32 ret = 0;
+    if (lo >= 200) {
+        s32 col = lo - 200;
+        if (hi < (s32)self->arr370.size() && col < (s32)self->arr370[hi].size()) {
+            bool flag;
+            self->arr370[hi][col]->v88(0x21, &flag);
+            if (flag) {
+                self->b331 = 1;
+            }
+            return self->arr370[hi][col]->vB0(arg1, 0);
+        }
+    } else if (lo >= 100) {
+        s32 col = lo - 100;
+        if (hi < (s32)self->arr370.size() && col < (s32)self->arr370[hi].size()) {
+            for (u32 i = 0; i < self->arr370.size(); i++) {
+                bool flag;
+                self->arr370[i][col]->v88(0x21, &flag);
+                if (flag) {
+                    self->b331 = 1;
+                }
+                ret |= self->arr370[i][col]->vB0(arg1, 0);
+            }
+            return ret;
+        }
+    }
+    if (lo == 1) {
+        for (u32 i = 0; i < self->arr370.size(); i++) {
+            for (u32 j = 0; j < self->arr370[i].size(); j++) {
+                bool flag;
+                self->arr370[i][j]->v88(0x21, &flag);
+                if (flag) {
+                    self->b331 = 1;
+                }
+                ret |= self->arr370[i][j]->vB0(arg1, 0);
+            }
+        }
+        return ret;
+    }
+    return ((s32 (*)(void *, void *, u32))scePaf_DB230BE1)(self, arg1, arg2);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DF8B0);
+#endif
 
 #if FW_VERSION == 100
 struct W_DFB68 {
@@ -2933,7 +3013,89 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E0B68);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E0D9C);
 #endif
 
+#if FW_VERSION == 100
+template<typename T>
+struct Vec_E0E78 {
+    T *data;
+    s32 count;
+    s32 cap;
+    s32 unk;
+    T &operator[](s32 i) { return data[i]; }
+    s32 size() const { return count; }
+};
+
+struct Item_E0E78 {
+    u32 f0;
+    u32 f4;
+    float y;
+};
+
+struct List_E0E78 {
+    u8 pad[0x324];
+    float f324;
+    u8 pad2[0x33C - 0x328];
+    float f33C;
+    u8 pad3[0x34C - 0x340];
+    s32 first;
+    s32 last;
+    u8 pad4[0x360 - 0x354];
+    Vec_E0E78<Item_E0E78> items;
+};
+
+extern "C" void func_000E0E78(char *self_) {
+    List_E0E78 *self = (List_E0E78 *)self_;
+    float lo = self->f33C - 0.1f;
+    float hi = self->f33C + self->f324 + 0.1f;
+    if (lo < self->items[self->first].y) {
+        for (s32 i = self->first - 1; i >= 0; i--) {
+            if (!(lo < self->items[i].y)) {
+                self->first = i + 1;
+                break;
+            }
+            ((void (*)(void *, s32))func_00086BC8)(self, i);
+            if (i == 0) {
+                self->first = 0;
+            }
+        }
+    } else if (self->items[self->first].y <= lo) {
+        for (s32 i = self->first; i < self->items.size(); i++) {
+            if (!(self->items[i].y <= lo)) {
+                self->first = i;
+                break;
+            }
+            ((void (*)(void *, s32))func_00086DC0)(self, i);
+            if (i == self->items.size() - 1) {
+                self->first = i;
+            }
+        }
+    }
+    if (hi <= self->items[self->last].y) {
+        for (s32 i = self->last; i >= 0; i--) {
+            if (!(hi <= self->items[i].y)) {
+                self->last = i;
+                break;
+            }
+            ((void (*)(void *, s32))func_00086DC0)(self, i);
+            if (i == 0) {
+                self->last = 0;
+            }
+        }
+    } else if (self->items[self->last].y < hi) {
+        for (s32 i = self->last + 1; i < self->items.size(); i++) {
+            if (!(self->items[i].y < hi)) {
+                self->last = i - 1;
+                break;
+            }
+            ((void (*)(void *, s32))func_00086BC8)(self, i);
+            if (i == self->items.size() - 1) {
+                self->last = i;
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E0E78);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_00093450(void *, float);
