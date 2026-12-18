@@ -1328,7 +1328,86 @@ s32 func_00009B3C(u32 cl) {
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00009B3C);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+s32 func_00009BF0(void) {
+    u32 mask;
+    u32 sector;
+    u32 runLen;
+    u32 bitIdx;
+    u32 bufOff;
+    u32 wordIdx;
+    u32 bitInWord;
+    u8 fatIdx;
+
+    if (D_000276E4->flags & 4) {
+        D_000276E4->flags &= 0xFFFB;
+        sector = D_000276E4->fatBufSector;
+        mask = D_00019E20[0];
+        D_00019E20[0] = 0;
+        wordIdx = 0;
+        bitIdx = 0;
+        bitInWord = 0;
+        bufOff = 0;
+        runLen = 0;
+
+        while (1) {
+            while (1) {
+                if (bitIdx > D_0001BCC4.cacheSectors) {
+                    break;
+                }
+                if (bitInWord == 32) {
+                    if (wordIdx == 0) {
+                        break;
+                    }
+                    wordIdx++;
+                    mask = D_00019E20[wordIdx];
+                    D_00019E20[wordIdx] = 0;
+                    if (mask == 0 && runLen == 0) {
+                        bitIdx += 32;
+                        bufOff += 32;
+                        sector += 32;
+                        continue;
+                    }
+                    bitInWord = 0;
+                }
+                bitInWord++;
+                bitIdx++;
+                if (mask & 1) {
+                    runLen++;
+                } else {
+                    if (runLen != 0) {
+                        mask >>= 1;
+                        break;
+                    }
+                    bufOff++;
+                    sector++;
+                }
+                mask >>= 1;
+            }
+            if (runLen == 0) {
+                break;
+            }
+            fatIdx = 0;
+            if (D_0002790C.numFats != 0) {
+                do {
+                    if (func_0000A744((s32)(D_000276E4->fatBuf + bufOff * D_0002790C.bytesPerSector),
+                                      sector + D_0002790C.fatSectors * fatIdx,
+                                      runLen) == -1) {
+                        return -1;
+                    }
+                    fatIdx++;
+                } while (fatIdx < D_0002790C.numFats);
+            }
+            sector += runLen;
+            bufOff += runLen;
+            sector++;
+            runLen = 0;
+            bufOff++;
+        }
+    }
+    return 0;
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00009BF0);
 #endif
 
