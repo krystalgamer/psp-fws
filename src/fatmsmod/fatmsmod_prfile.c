@@ -54,7 +54,151 @@ void func_00004FAC(void)
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00004FAC);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+s32 func_00005118(void) {
+    char name[0x104];
+    char outPath[0x104];
+    char savedLfn[0x100];
+    s32 isMb;
+    s32 srcIdx;
+    s32 nameIdx;
+    s32 baseLen;
+    s32 extLen;
+    s32 inExt;
+    s32 dotCount;
+    s32 outPos;
+    s32 hasLong;
+    s32 savedUnk1C;
+    s32 curPathLen;
+    s32 compLen;
+
+    savedUnk1C = D_000276E4->unk1C;
+    D_000276E4->unk1C = 0;
+
+    if (D_000276FC[0] != '\0') {
+        s32 cmp = func_0000BBAC(D_0001BCE8.path, D_000276FC);
+        if (cmp != 0) {
+            if (__builtin_expect(cmp != (cmp > 0 ? 1 : -1), 0)) {
+                return -1;
+            }
+        } else {
+            D_000276E4->unk1C = D_0001BCE8.unk0;
+            return 0;
+        }
+    }
+
+    D_00027934.path[0] = '\\';
+    D_00027934.path[1] = '\0';
+    curPathLen = 1;
+    outPos = 0;
+    hasLong = 0;
+    srcIdx = 0;
+    isMb = 0;
+
+    while (1) {
+        if (D_000276FC[srcIdx] == '\\' || D_000276FC[srcIdx] == '/') {
+            srcIdx++;
+        }
+        if (D_000276FC[srcIdx] == '\0') {
+            break;
+        }
+
+        func_0000793C(name, 0, 0x104);
+        nameIdx = 0;
+        baseLen = 0;
+        extLen = 0;
+        inExt = 0;
+        dotCount = 0;
+        if (D_000276FC[srcIdx] == '.') {
+            hasLong = 1;
+        }
+
+        while (1) {
+            if (D_000276FC[srcIdx] == ' ' || D_000276FC[srcIdx] == '=' ||
+                D_000276FC[srcIdx] == '[' || D_000276FC[srcIdx] == ']' ||
+                D_000276FC[srcIdx] == ';' || D_000276FC[srcIdx] == '+' ||
+                D_000276FC[srcIdx] == ',') {
+                if (isMb == 0) {
+                    hasLong = 1;
+                }
+            }
+            name[nameIdx++] = D_000276FC[srcIdx++];
+            if (inExt == 0) {
+                baseLen++;
+            } else {
+                extLen++;
+            }
+            if (isMb != 1) {
+                isMb = func_0000A7C0((const u8 *)&D_000276FC[srcIdx - 1]);
+            } else {
+                isMb = 0;
+            }
+            if ((D_000276FC[srcIdx] == '\\' || D_000276FC[srcIdx] == '/') && isMb != 1) {
+                break;
+            }
+            while (1) {
+                if (D_000276FC[srcIdx] != '.') {
+                    break;
+                }
+                name[nameIdx++] = D_000276FC[srcIdx++];
+                dotCount++;
+                inExt = 1;
+            }
+        }
+
+        outPath[outPos++] = '\\';
+        compLen = baseLen + extLen + dotCount;
+        if (name[0] == (char)0xE5) {
+            name[0] = 5;
+        }
+
+        if (baseLen > 8 || extLen > 3 || dotCount > 1 || hasLong != 0) {
+            D_00027934.de.name[0] = '\0';
+            if (func_00006414(&D_00027934, name, 5, 0) == -1) {
+                D_000276E4->unk1C = savedUnk1C;
+                return -1;
+            }
+            func_00007718(&outPath[outPos], name, compLen);
+            outPos += compLen;
+        } else {
+            func_0000793C(&D_00027934, 0x20, 0xB);
+            func_00007718(&D_00027934, name, baseLen);
+            func_00007718(&D_00027934.de.ext[0], &name[baseLen + dotCount], extLen);
+            func_00007718(savedLfn, D_00027B98, 0x100);
+            D_00027B98[0] = '\0';
+            if (func_00006414(&D_00027934, D_00027B98, 3, 0) == -1) {
+                D_000276E4->unk1C = savedUnk1C;
+                return -1;
+            }
+            if (D_00027B98[0] != '\0') {
+                func_00007718(&outPath[outPos], D_00027B98, func_00004E68((s8 *)D_00027B98));
+                outPos += func_00004E68((s8 *)D_00027B98);
+            } else {
+                func_00007718(&outPath[outPos], name, compLen);
+                outPos += compLen;
+            }
+            func_00007718(D_00027B98, savedLfn, 0x100);
+        }
+
+        func_00007AB4(&D_00027934.path[curPathLen], name, 0x104 - curPathLen);
+        curPathLen = func_00004E68((s8 *)D_00027934.path);
+        D_00027934.path[curPathLen] = '\\';
+        curPathLen++;
+        D_00027934.path[curPathLen] = '\0';
+        hasLong = 0;
+
+        if (!(D_00027934.de.attr & 0x10)) {
+            D_000276E4->unk1C = savedUnk1C;
+            return -1;
+        }
+        D_000276E4->unk1C = D_00027934.unk2C;
+    }
+    outPath[outPos++] = '\\';
+    outPath[outPos] = '\0';
+    func_00007718(D_000276FC, outPath, 0x104);
+    return 0;
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00005118);
 #endif
 
