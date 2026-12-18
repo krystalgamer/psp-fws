@@ -1309,7 +1309,151 @@ s32 prErr(s32 err) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern char D_00023BAC[];
+s32 stub_pf_errnum(void);
+
+s32 func_000009A0(SceIoIob *iob, const char *name, s32 flags, s32 mode) {
+    char modeStr[16];
+    SceUID heapPath, heapPriv, heapInfo;
+    char *path;
+    FatmsPrivate *priv;
+    void *info;
+    s32 exists;
+    s32 fh;
+    s32 r;
+
+    r = check_reload_status(1, NULL);
+    if (r < 0) {
+        Kprintf(D_00023B8C, D_00023BAC);
+        return 0x80010013;
+    }
+    path = get_heap(&heapPath, 0x540);
+    if (path == NULL) {
+        return 0x8001000C;
+    }
+    priv = get_heap(&heapPriv, 0x70);
+    if (priv == NULL) {
+        free_heap(heapPath, path);
+        return 0x8001000C;
+    }
+    priv->mode = 0x10;
+    r = add_drive_name(path, name, iob->i_unit);
+    if (r < 0) {
+        goto err_inval;
+    }
+    *(s32 *)((u8 *)priv + 0x68) = ((u32)flags >> 16) & 0xF;
+    info = get_heap(&heapInfo, 0x344);
+    memset(info, 0, 0x344);
+    r = stub_pf_find(path, 0x80, info);
+    exists = (r >= 0);
+    free_heap(heapInfo, info);
+
+    if ((flags & 0xA00) == 0xA00) {
+        if (exists) {
+            goto err_exist;
+        }
+    }
+    if ((flags & 0x500) == 0x500) {
+        goto err_inval;
+    }
+    if (flags & 0x200) {
+        if (!(mode & 0x80)) {
+            if (!exists) {
+                goto err_inval;
+            }
+        }
+    }
+
+    switch (flags & 3) {
+    case 1:
+        if (flags & 0x500) {
+            goto err_inval;
+        }
+        __builtin_memcpy(modeStr, "cr", 3);
+        break;
+    case 2:
+        if (flags & 0x400) {
+            if (!((flags & 0x200) | exists)) {
+                goto err_exist;
+            }
+            __builtin_memcpy(modeStr, "cw", 3);
+        } else if (flags & 0x100) {
+            if (!((flags & 0x200) | exists)) {
+                goto err_exist;
+            }
+            __builtin_memcpy(modeStr, "ca", 3);
+        } else {
+            if (flags & 0x200) {
+                __builtin_memcpy(modeStr, "cw", 3);
+            } else if (exists) {
+                __builtin_memcpy(modeStr, "cw", 3);
+            } else {
+                goto err_exist;
+            }
+        }
+        break;
+    case 3:
+        if (flags & 0x400) {
+            if (!((flags & 0x200) | exists)) {
+                goto err_exist;
+            }
+            __builtin_memcpy(modeStr, "cw+", 4);
+        } else if (flags & 0x100) {
+            if (!((flags & 0x200) | exists)) {
+                goto err_exist;
+            }
+            __builtin_memcpy(modeStr, "ca+", 4);
+        } else {
+            if (flags & 0x200) {
+                if (!exists) {
+                    __builtin_memcpy(modeStr, "cw+", 4);
+                } else {
+                    __builtin_memcpy(modeStr, "cr+", 4);
+                }
+            } else {
+                __builtin_memcpy(modeStr, "cr+", 4);
+            }
+        }
+        break;
+    default:
+        goto err_inval;
+    }
+
+    fh = stub_pf_fopen(path, modeStr + 1);
+    if (fh == 0) {
+        goto err_fopen;
+    }
+    {
+        SceUID hp = heapPath;
+        *(s32 *)((u8 *)priv + 0x10) = mode;
+        priv->unk4 = fh;
+        iob->i_private = priv;
+        priv->fileHeap = heapPriv;
+        r = free_heap(hp, path);
+        if (r > 0) {
+            r = 0;
+        }
+        return r;
+    }
+
+err_fopen:
+    free_heap(heapPath, path);
+    free_heap(heapPriv, priv);
+    r = stub_pf_errnum();
+    return prErr(r);
+
+err_exist:
+    free_heap(heapPath, path);
+    free_heap(heapPriv, priv);
+    return 0x80010011;
+
+err_inval:
+    free_heap(heapPath, path);
+    free_heap(heapPriv, priv);
+    return 0x80010016;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/fatmsmod", func_000009A0);
 #endif
 
