@@ -938,7 +938,13 @@ public:
     s32 SetCancelFunc(bool (*)(void*), void*);
     int UnLoad();
 #if FW_VERSION == 100
+    struct ImageBuffer {
+        void *a;
+        void *b;
+    };
     int Load(bool);
+    ImageBuffer ToBuffer(bool);
+    ImageBuffer ToCLUTBuffer(bool);
 #endif
     static void OpenGIM(void*, unsigned int);
     int SetExtent(paf::ImageExtent const&, paf::OpResizeType);

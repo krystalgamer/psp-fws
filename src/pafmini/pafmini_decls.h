@@ -3502,10 +3502,8 @@ class Image {
 public:
 #if FW_VERSION == 100
     struct ImageBuffer {
-        u32 ptr;
-        u32 size;
-        ImageBuffer() : ptr(0), size(0) {}
-        ImageBuffer(u32 p, u32 s) : ptr(p), size(s) {}
+        void *a;
+        void *b;
     };
     ~Image();
     ImageBuffer ToBuffer(bool);
