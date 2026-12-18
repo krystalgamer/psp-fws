@@ -2023,7 +2023,38 @@ IsoDirectory *isofsReadIsoDir(IsofsUnit *unit, char *path, char *name, s32 flag,
 INCLUDE_ASM("nonmatchings/isofs", isofsReadIsoDir);
 #endif
 
+#if FW_VERSION == 100
+static const char k_checkvfile_name[20] = "sceIsofsCheckVFile";
+
+s32 sceIsofsCheckVFile(const char *path, u32 *outLbn, u32 *outSize) {
+    const char *p = path;
+
+    lookupAssert(outLbn != NULL, D_000060FC, k_checkvfile_name, 0x5BE);
+    lookupAssert(path != NULL, D_000060FC, k_checkvfile_name, 0x5BF);
+    lookupAssert(outSize != NULL, D_000060FC, k_checkvfile_name, 0x5C0);
+
+    if (outLbn == NULL || outSize == NULL || p == NULL || strlen(p) >= 0x20) {
+        return 0x80010016;
+    }
+    if (strncmp(p, D_000061C8, 8) != 0) {
+        return 0x80010002;
+    }
+    *outLbn = strtol(p + 8, NULL, 16);
+    p = strrchr(p, 's');
+    if (p == NULL) {
+        return 0x80010002;
+    }
+    p = strrchr(path, 'e');
+    if (p == NULL) {
+        return 0x80010002;
+    }
+    p++;
+    *outSize = strtol(p, NULL, 16);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/isofs", sceIsofsCheckVFile);
+#endif
 
 #if FW_VERSION == 100
 extern const char D_000060F8[];
