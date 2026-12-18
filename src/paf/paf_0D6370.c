@@ -372,7 +372,76 @@ void paf::PhWidget::RegistChild(paf::PhWidget *child) {
     UpdateCameras();
 }
 
+#if FW_VERSION == 100
+struct Str_FC {
+    const char *p;
+    s32 len;
+    u8 pad[0x18];
+    inline Str_FC(const char *s) : p((const char *)&D_001ABCF0), len(0) {
+        ((void (*)(void *, const char *))func_0000202C)(this, s);
+    }
+    inline ~Str_FC() {
+        ((void (*)(void *))func_00001DB4)(this);
+    }
+};
+
+struct Widget_FC;
+
+struct WIter_FC {
+    Widget_FC **p;
+    inline WIter_FC(Widget_FC **q) : p(q) {}
+    inline ~WIter_FC() {}
+    inline WIter_FC operator++(int) { WIter_FC t = *this; p++; return t; }
+    inline bool operator!=(const WIter_FC &o) const { return p != o.p; }
+    inline Widget_FC *operator*() const { return *p; }
+};
+
+struct WVec_FC {
+    Widget_FC **data;
+    s32 size;
+    inline WIter_FC begin() { return WIter_FC(data); }
+    inline WIter_FC end() { return WIter_FC(data + size); }
+};
+
+struct Widget_FC {
+    void **vtbl;
+    const char *name04;
+    u8 pad08[0x1D0];
+    WVec_FC children1D8;
+    u8 pad1E0[0x1C];
+    u8 f1FC;
+};
+
+extern "C" void *_ZN3paf8PhWidget9FindChildEPKci(void *self_raw, const char *name, s32 mode) {
+    Widget_FC *self = (Widget_FC *)self_raw;
+    WIter_FC it = self->children1D8.begin();
+    if (mode == 2) {
+        for (; it != self->children1D8.end(); it++) {
+            if (sce_paf_private_strcmp((*it)->name04, Str_FC(name).p) == 0 && (*it)->f1FC == 0) {
+                return *it;
+            }
+        }
+        return 0;
+    }
+    for (; it != self->children1D8.end(); it++) {
+        if ((*it)->f1FC == 0) {
+            if (sce_paf_private_strcmp((*it)->name04, Str_FC(name).p) == 0) {
+                return *it;
+            }
+            void *res = _ZN3paf8PhWidget9FindChildEPKci(*it, name, mode);
+            if (res != 0) {
+                if (mode == 0) {
+                    return res;
+                }
+                return *it;
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget9FindChildEPKci);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D71B8);
 
