@@ -1590,7 +1590,80 @@ extern "C" void func_0000EDD8(s32 a0, s32 a1, s32 a2) {
     }
 }
 
+#if FW_VERSION == 100
+extern s32 D_000453AC[];
+extern const char D_00041ACC[];
+extern const char D_00041AD0[];
+extern const char D_00041AF0[];
+extern const char D_00041B08[];
+extern const char D_00041B20[];
+extern const char D_00041B38[];
+extern const char D_00041B50[];
+extern const char D_00041B68[];
+extern const char D_00041B80[];
+extern const char D_00041B98[];
+extern const char D_00041BB0[];
+extern const char D_00041BC8[];
+extern const char D_00041BDC[];
+extern const char D_00041BF4[];
+extern const char D_00041C0C[];
+extern const char D_00041C24[];
+extern const char D_00041C40[];
+
+struct ObjEE38 {
+    s32 f0;
+    s32 f4;
+};
+
+extern "C" s32 sce_paf_private_snprintf(char *, s32, const char *, ...);
+
+extern "C" s32 func_0000EE38(void *arg0, s32 code) {
+    ObjEE38 *self = (ObjEE38 *) arg0;
+    char buf[0x40];
+    switch (code) {
+    case 0x6461:
+        return scePaf_BB3CBD19(self->f4, (M2C_UNK *) D_00041AF0, -1);
+    case 0x656E:
+        return scePaf_BB3CBD19(self->f4, (M2C_UNK *) D_00041B08, -1);
+    case 0x6465:
+        return scePaf_BB3CBD19(self->f4, (M2C_UNK *) D_00041B20, -1);
+    case 0x6669:
+        return scePaf_BB3CBD19(self->f4, (M2C_UNK *) D_00041B38, -1);
+    case 0x6974:
+        return scePaf_BB3CBD19(self->f4, (M2C_UNK *) D_00041B50, -1);
+    case 0x6672:
+        return scePaf_BB3CBD19(self->f4, (M2C_UNK *) D_00041B68, -1);
+    case 0x6573:
+        return scePaf_BB3CBD19(self->f4, (M2C_UNK *) D_00041B80, -1);
+    case 0x6B6F:
+        return scePaf_BB3CBD19(self->f4, (M2C_UNK *) D_00041B98, -1);
+    case 0x6E6F:
+        return scePaf_BB3CBD19(self->f4, (M2C_UNK *) D_00041BB0, -1);
+    case 0x6E6C:
+        return scePaf_BB3CBD19(self->f4, (M2C_UNK *) D_00041BC8, -1);
+    case 0x7275:
+        return scePaf_BB3CBD19(self->f4, (M2C_UNK *) D_00041BDC, -1);
+    case 0x7A68:
+        return scePaf_BB3CBD19(self->f4, (M2C_UNK *) D_00041BF4, -1);
+    case 0x7376:
+        return scePaf_BB3CBD19(self->f4, (M2C_UNK *) D_00041C0C, -1);
+    case 0x7074:
+        return scePaf_BB3CBD19(self->f4, (M2C_UNK *) D_00041C24, -1);
+    case 0x6A61:
+        return scePaf_BB3CBD19(self->f4, (M2C_UNK *) D_00041C40, -1);
+    default:
+        for (s32 i = 0; i < 0xB6; i++) {
+            if (code == D_000453AC[i]) {
+                sce_paf_private_snprintf(buf, 0x40, D_00041AD0, ((u32) code >> 8) & 0xFF, code & 0xFF);
+                return scePaf_BB3CBD19(self->f4, (M2C_UNK *) buf, -1);
+            }
+        }
+        return (s32) D_00041ACC;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000EE38);
+#endif
 
 #if FW_VERSION == 100
 struct S0_F07C { s32 m0, m4, m8, mC, m10, m14, m18, m1C; };
