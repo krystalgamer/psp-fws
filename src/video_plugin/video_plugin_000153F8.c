@@ -1503,7 +1503,99 @@ void func_000180A0(void) {
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000153F8", D_00042B2C);
 
+#if FW_VERSION == 100
+struct Alloc180A8 {
+    ~Alloc180A8() {}
+};
+
+struct StrWrap180A8 {
+    Str_00001834 s;
+    s32 len;
+    s32 cap;
+    inline StrWrap180A8(const Alloc180A8 & = Alloc180A8()) : len(0) {
+        s.buf = (char *)&PRX_ZERO;
+    }
+    inline StrWrap180A8(const char *p, const Alloc180A8 & = Alloc180A8()) {
+        s.buf = (char *)&PRX_ZERO;
+        len = 0;
+        ((StrWrap180A8 &(*)(StrWrap180A8 *, const char *))func_00004D84)(this, p);
+    }
+    inline StrWrap180A8 &operator=(const char *p) {
+        ((StrWrap180A8 &(*)(StrWrap180A8 *, const char *))func_00004D84)(this, p);
+        return *this;
+    }
+    inline StrWrap180A8 &operator=(const StrWrap180A8 &o) {
+        *(VStr *)this = *(const VStr *)&o;
+        return *this;
+    }
+};
+
+struct MapVal180A8 {
+    VMapVal::Type type;
+    s32 val;
+    StrWrap180A8 str;
+    inline MapVal180A8(s32 v) : type(VMapVal::Int), val(v) {}
+};
+
+struct paf::View::InitParam {
+    StrWrap180A8 name;
+    StrWrap180A8 path;
+    void (*fn18)(s32);
+    void (*fn1C)(void *);
+    void (*fn20)();
+    StrWrap180A8 rco;
+    s32 f30;
+    s32 f34;
+    s32 f38;
+    s32 f3C;
+    VMap map;
+    s32 f48;
+    s32 f4C;
+    InitParam();
+    inline ~InitParam() {
+        func_00001AFC((s32)&map);
+    }
+};
+
+struct PlayerInner180A8 {
+    u8 pad0[8];
+    void *core8;
+    u8 padC[4];
+    void *plane10;
+};
+
+struct Player180A8 {
+    PlayerInner180A8 *p0;
+    char rco4[1];
+};
+
+extern "C" {
+VMapVal &func_00004DF0(VMap *, const VStr &);
+void func_00010768();
+s32 func_00007F48();
+}
+
+extern "C" void func_000180A8(const char *) {
+    DispLock lock;
+    paf::View::InitParam param;
+    param.name = (const char *)&D_00042B2C;
+    param.path = "video_plugin";
+    param.fn18 = func_0001801C;
+    param.fn1C = func_00018038;
+    param.fn20 = func_00010768;
+    param.rco = ((Player180A8 *)D_00045B84)->rco4;
+    param.f34 = 0x60;
+    param.f4C = 0xC;
+    ((MapVal180A8 &(*)(VMap *, const StrWrap180A8 &))func_00004DF0)(&param.map, StrWrap180A8("video_player")) = MapVal180A8(D_00045B84);
+    ((MapVal180A8 &(*)(VMap *, const StrWrap180A8 &))func_00004DF0)(&param.map, StrWrap180A8("video_core")) = MapVal180A8((s32)((Player180A8 *)D_00045B84)->p0->core8);
+    ((MapVal180A8 &(*)(VMap *, const StrWrap180A8 &))func_00004DF0)(&param.map, StrWrap180A8("video_plane")) = MapVal180A8(func_00001008(((Player180A8 *)D_00045B84)->p0->plane10));
+    param.f38 = 0;
+    param.f3C = func_00007F48();
+    paf::View::Load(param, (void (*)(paf::View *))func_000180A0);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000180A8);
+#endif
 
 extern "C" s32 func_0001830C(void *o, s32 i, s32 a, s32 b) {
     switch (i) {
