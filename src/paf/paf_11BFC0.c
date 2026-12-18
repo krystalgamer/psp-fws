@@ -658,7 +658,79 @@ extern "C" s32 func_0011D508(char *obj) {
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011D508);
 #endif
 
+#if FW_VERSION == 100
+struct Pool_11D5AC {
+    u8 pad0[0x24];
+    u8 f24;
+};
+struct Surf_11D5AC {
+    u8 pad0[0x28];
+    s32 state28;
+    u8 pad2C[0x14];
+    s32 f40;
+    s32 f44;
+    s32 f48;
+    u8 pad4C[0xC];
+    void *f58;
+    s32 f5C;
+    void *f60;
+};
+extern void *D_0013BA1C;
+extern "C" u8 *func_000C516C(u32);
+extern "C" void func_000C5B34(void *, void *, void *, s32);
+extern "C" void func_000C4758(int, LinkNode_BA20 *);
+
+extern "C" s32 func_0011D5AC(Pool_11D5AC *self) {
+    SemaLk_C2F38 lk(&D_0013BA30);
+    if (!self->f24) {
+        return 0x65;
+    }
+    if (D_0013BA1C != self) {
+        return 0;
+    }
+    LinkNode_BA20 *n = D_0013BA20.b;
+    Surf_11D5AC *s;
+    for (; n != &D_0013BA20; n = n->b) {
+        if (n == &D_0013BA28) {
+            n = n->b;
+            D_0013BA28.a->b = D_0013BA28.b;
+            D_0013BA28.b->a = D_0013BA28.a;
+            break;
+        }
+        s = n ? (Surf_11D5AC *)((u8 *)n - 0x10) : 0;
+        if (s->state28 != 0) {
+            s->state28 = 1;
+        }
+        if (s->state28 == 1 && s->f60 == 0 && s->f58 != 0 && *(u8 *)&D_001A7D88 != 0) {
+            func_0011DEA8((Unk_func_0011DEA8_0 *)s);
+            if (s->f60 == 0 && *(u8 *)&D_001A7D88 != 0) {
+                func_000C4758(1, n->b);
+                func_0011DEA8((Unk_func_0011DEA8_0 *)s);
+            }
+            {
+                SemaLk_C2F38 lk2((s32 *)func_000C516C((u32)s->f60));
+                if (s->f60 != 0) {
+                    func_000C5B34(self, s->f60, s->f58, s->f40 * s->f48);
+                } else {
+                    *(u8 *)&D_001A7D88 = 0;
+                }
+            }
+        }
+    }
+    for (; n != &D_0013BA20; n = n->b) {
+        s = n ? (Surf_11D5AC *)((u8 *)n - 0x10) : 0;
+        if (s->state28 == 1) {
+            s->state28 = 2;
+            func_000C46C8(s);
+        } else if (s->state28 == 2) {
+            return 0;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011D5AC);
+#endif
 #endif
 
 #if FW_VERSION < 270
