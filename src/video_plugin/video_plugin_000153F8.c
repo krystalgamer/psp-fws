@@ -2938,9 +2938,182 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", _ZN14Class_00043250D1Ev);
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", _ZN14Class_00043250D0Ev);
 #endif
 
+#if FW_VERSION == 100
+extern char D_00043144[];
+extern char D_00043154[];
+extern char D_00043164[];
+extern char D_00043174[];
+extern char D_00043184[];
+extern char D_00043194[];
+extern char D_000431A4[];
+extern char D_000431B4[];
+extern char D_000431C4[];
+extern char D_000431D4[];
+
+struct V764_1D344 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60();
+    virtual void v64(char *);
+    u8 pad04[0x50];
+    u8 th54[0x3C];
+    s32 err90;
+    s32 GetErr() const { return err90; }
+};
+
+struct VSub40 { u8 pad0[0x3C]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x110 - 0x40]; u8 m150[0x14]; u8 m164[0x14]; };
+struct VSub178 { u8 pad0[0x3C]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x88 - 0x40]; };
+struct VSub200 { u8 pad0[0x3C]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x9C - 0x40]; };
+struct VSub29C { u8 pad0[0x3C]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x174 - 0x40]; };
+struct VSub410 { u8 pad0[0x3C]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x140 - 0x40]; };
+struct VSub550 { u8 pad0[0x3C]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x214 - 0x40]; };
+
+struct Obj1D344 {
+    void *vt0;
+    u8 pad4[0x34];
+    void *vt38;
+    void *vt3C;
+    VSub40 m40;
+    VSub178 m178;
+    VSub200 m200;
+    VSub29C m29C;
+    VSub410 m410;
+    VSub550 m550;
+    V764_1D344 *f764;
+    void *f768;
+    u8 m76C[0x8];
+    volatile s32 f774;
+    u8 m778[0x28];
+    u8 m7A0[0x30];
+    bool f7D0;
+    u8 pad7D1[3];
+    bool f7D4;
+    u8 pad7D5[3];
+    u8 m7D8[0x140];
+    s32 f918;
+    u8 m91C[0xC];
+    u8 m928[0xC];
+    s32 f934;
+    u8 m938[0x24];
+    char f95C[0x40];
+};
+
+extern "C" void func_00036C40(void *);
+extern "C" void func_00028808(void *);
+extern "C" void func_00035EE0(void *);
+extern "C" void func_00027714(void *);
+extern "C" void func_000352C8(void *);
+extern "C" void func_00026C1C(void *);
+extern "C" void _ZN14Class_00044158C1EPKc(void *, const char *);
+extern "C" void *func_000219E4(const char *);
+extern "C" void func_0003936C(void *);
+
+static inline __attribute__((always_inline)) void ctor43250_path(Obj1D344 *a0, const char *path) {
+    _ZN14Class_00043FD0C2Eii((M2C_UNK **) a0, (M2C_UNK) &D_00043154, (M2C_UNK) &D_00043144);
+    a0->vt0 = D_00043250;
+    a0->vt38 = D_00043250 + 0x15C;
+    a0->vt3C = D_00043250 + 0x2A8;
+    func_00036C40(&a0->m40);
+    func_00028808(&a0->m178);
+    func_00035EE0(&a0->m200);
+    func_00027714(&a0->m29C);
+    func_000352C8(&a0->m410);
+    func_00026C1C(&a0->m550);
+    _ZN14Class_00044158C1EPKc(a0->m76C, D_00043164);
+
+    a0->f918 = 0;
+    a0->f774 = 0;
+    a0->f934 = 0;
+    a0->f7D4 = 0;
+    a0->f7D0 = 0;
+    sce_paf_private_memset(a0->m938, 0, 0x24);
+    sce_paf_private_memset(a0->m7D8, 0, 0x134);
+    sce_paf_private_memset(a0->m778, 0, 0x28);
+    sce_paf_private_memset(a0->m91C, 0, 0xC);
+    sce_paf_private_memset(a0->m928, 0, 0xC);
+    sce_paf_private_memset(a0->m7A0, 0, 0x34);
+
+    void *p768 = func_000219E4(path);
+    a0->f768 = p768;
+    if (__builtin_expect(p768 == 0, 1)) {
+        a0->f918 = 0x301;
+        return;
+    }
+
+    if ((u32) sce_paf_private_strlen(path) < 0x40) {
+        sce_paf_private_memcpy(a0->f95C, path, sce_paf_private_strlen(path));
+        a0->f95C[sce_paf_private_strlen(path)] = 0;
+    } else {
+        a0->f95C[0] = 0;
+    }
+
+    V764_1D344 *v764 = (V764_1D344 *) operator new(0xAA4);
+    func_0003936C(v764);
+    a0->f764 = v764;
+    if (__builtin_expect(v764 == 0, 1)) {
+        a0->f918 = 0x302;
+        return;
+    }
+
+    if ((a0->f918 = v764->GetErr()) != 0) goto done;
+    if ((a0->f918 = a0->m40.GetErr()) != 0) goto done;
+    if ((a0->f918 = a0->m178.GetErr()) != 0) goto done;
+    if ((a0->f918 = a0->m29C.GetErr()) != 0) goto done;
+    if ((a0->f918 = a0->m200.GetErr()) != 0) goto done;
+    if ((a0->f918 = a0->m410.GetErr()) != 0) goto done;
+    if ((a0->f918 = a0->m550.GetErr()) != 0) goto done;
+
+    func_0003B37C(v764, (s32) a0->f768);
+    a0->f764->v64(a0->f95C);
+    func_0002803C(&a0->m29C, (s32) a0->f764);
+    func_000272A4(&a0->m550, (s32) a0->f764);
+    func_00035A7C(&a0->m410, (s32) a0->f764);
+    func_00035A70(&a0->m410, ((s32 (*)(void)) func_00038E80)());
+    func_0002903C((s32) &a0->m178, (s32) &a0->m29C);
+    func_00029064((s32) &a0->m178, (s32) &a0->m550);
+    func_0003696C((s32) &a0->m200, (s32) &a0->m410);
+    func_00038418((s32) &a0->m40, (s32) &a0->m178);
+    func_00038444((s32) &a0->m40, (s32) &a0->m200);
+    func_000383E0((s32) &a0->m40, (s32) a0->f764);
+    func_0003840C((s32) &a0->m40, (s32) a0->f768);
+    func_0003847C((s32) &a0->m40, (s32) a0->m938);
+    func_0002B9C0((s32) &a0->vt3C, (s32) a0->m40.m150, 0);
+    func_0002B9C0((s32) &a0->vt3C, (s32) a0->m40.m164, 1);
+
+    ((CThread *) &a0->m178)->Start(D_00043174, 0x8000);
+    ((CThread *) &a0->m200)->Start(D_00043184, 0x8000);
+    ((CThread *) &a0->m29C)->Start(D_00043194, 0x8000);
+    ((CThread *) &a0->m410)->Start(D_000431A4, 0x8000);
+    ((CThread *) &a0->m550)->Start(D_000431B4, 0x8000);
+    ((CThread *) &a0->m40)->Start(D_000431C4, 0x8000);
+    ((CThread *) a0->f764->th54)->Start(D_000431D4, 0x8000);
+
+    func_0002C3C8(&a0->m178, 0x19);
+    func_0002C3C8(&a0->m200, 0x8);
+    func_0002C3C8(&a0->m29C, 0x17);
+    func_0002C3C8(&a0->m410, 0x14);
+    func_0002C3C8(&a0->m550, 0x19);
+    func_0002C3C8(&a0->m40, 0x16);
+    func_0002C3C8(a0->f764->th54, 0x12);
+done:;
+}
+
+extern "C" void func_0001D344(Obj1D344 *a0, const char *path) {
+    ctor43250_path(a0, path);
+}
+
+extern "C" void func_0001D748(void *a0, const char *path) {
+    ctor43250_path((Obj1D344 *) a0, path);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001D344);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001D748);
+#endif
 
 void func_0001DB4C(s32 arg0) {
     D_00045B88 = arg0;
