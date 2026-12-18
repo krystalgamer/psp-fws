@@ -685,9 +685,44 @@ INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005CD1C);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005CD2C);
 
+#if FW_VERSION == 100
+extern "C" void _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE(void *, paf::PhWidget *, paf::PhAppear *);
+
+Class_0005CDA0::Class_0005CDA0(paf::PhWidget *parent, paf::PhAppear *appear)
+    : paf::PhWidget(parent, appear) {
+    unk334 = 0.0f;
+    unk330 = 0;
+    paf::PhWidget *l1 = (paf::PhWidget *) operator new(0x330);
+    _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE(l1, this, NULL);
+    unk338 = l1;
+    paf::PhWidget *l2 = (paf::PhWidget *) operator new(0x330);
+    _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE(l2, this, NULL);
+    unk33C = l2;
+    *(u32 *) ((u8 *) this + 0x14) |= 0x100;
+    unk338->vfunc74(0x10, vec4(-159.0f, 4.0f, 0.0f, 1.0f));
+    unk338->vfunc74(0x12, vec4(395.0f, 0.0f, 0.0f, 1.0f));
+    unk338->vfunc6C(0xE, 0x31);
+    unk338->vfunc6C(0xF, 0x20);
+    unk338->vfunc70(0x1B, 8.19f);
+    unk338->vfunc6C(0x24, 1);
+    unk338->vfunc74(0x25, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    unk338->vfunc74(0x26, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    unk338->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    unk33C->vfunc74(0x10, vec4(-159.0f, -5.0f, 0.0f, 1.0f));
+    unk33C->vfunc74(0x12, vec4(325.0f, 0.0f, 0.0f, 1.0f));
+    unk33C->vfunc6C(0xE, 0x11);
+    unk33C->vfunc6C(0xF, 0x20);
+    unk33C->vfunc70(0x1B, 6.43f);
+    unk33C->vfunc6C(0x24, 1);
+    unk33C->vfunc74(0x25, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    unk33C->vfunc74(0x26, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    unk33C->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00014634);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00014994);
+#endif
 
 Class_0005CDA0::~Class_0005CDA0() {
 }

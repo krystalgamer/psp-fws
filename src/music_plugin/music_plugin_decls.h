@@ -62,6 +62,9 @@ public:
 /* vtable _ZTV14Class_0005CDA0 (vptr D_0005CDA0) */
 class Class_0005CDA0 : public paf::PhWidget {
 public:
+#if FW_VERSION == 100
+    Class_0005CDA0(paf::PhWidget *parent, paf::PhAppear *appear);
+#endif
     virtual ~Class_0005CDA0();
     virtual int SetStyle(int id, int style, bool value);
     virtual int SetStyle(int id, int style, int value);
