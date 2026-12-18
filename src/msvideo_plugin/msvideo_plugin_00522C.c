@@ -6684,7 +6684,80 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_000627C8);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_000627D4);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+struct Q10734;
+struct E107A0;
+struct O107A0;
+struct W_10814;
+struct Ctx_10814;
+struct Obj108D0;
+extern "C" {
+extern s32 D_00064080;
+void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *, void *);
+void func_00010734(s32, void *, Q10734 *);
+void func_000107A0(s32, E107A0 *, O107A0 *);
+void func_00010814(W_10814 *, s32, Ctx_10814 *);
+void func_000108D0(Obj108D0 *, s32, paf::PhHandler *);
+}
+
+namespace paf {
+class PhAppearBtnShadow : public PhAppear {
+public:
+    u8 pad_bs[0x1B0];
+    PhAppearBtnShadow(const PhWidget *);
+};
+}
+
+struct PhRender1028C {
+    void *vptr;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    PhRender1028C() : vptr(&D_00062A70), f4(1), f8(1), fC(0x01110140), f10(0) {}
+};
+
+struct PhAppear1028C : public paf::PhAppear {
+    void *vptr;
+    paf::PhWidget *owner;
+    PhRender1028C render;
+    u8 prim[0xE0 - 0x20];
+    PhAppear1028C(paf::PhWidget *w) : owner(w), render() {
+        vptr = &D_00064080;
+        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(prim, &render);
+    }
+};
+
+Class_000628C0::Class_000628C0(paf::PhWidget *parent, paf::PhAppear *appear)
+    : PhWidget(parent, appear ? appear : new PhAppear1028C(this)) {
+    flags |= 0x590;
+    m44C = 0;
+    m450 = 0;
+    m454 = 0;
+    m458 = 0;
+    m45C = 0;
+    for (s32 i = 0; i < 14; i++) {
+        Class_00062998 *btn = new Class_00062998(this, new paf::PhAppearBtnShadow(0));
+        btns[i] = btn;
+        btn->SetCallBack(0x80001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00010734, this);
+        btns[i]->SetCallBack(0x10002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_000107A0, this);
+        btns[i]->SetSize(vec4(32.0f, 32.0f, 1.0f, 1.0f));
+        btns[i]->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.6f));
+        btns[i]->SetCallBack(0x20001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00010814, this);
+        btns[i]->SetCallBack(0x20002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_000108D0, this);
+        btns[i]->vfunc6C(0xF, 0xFF);
+    }
+    paf::PhText *txt = new (::operator new(0x340)) paf::PhText(this, 0);
+    label = txt;
+    txt->SetPos(vec4(0.0f, -64.0f, 0.0f, 1.0f));
+    label->vfunc6C(0xF, 0xFF);
+    label->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    label->vfunc70(0x1B, 8.19f);
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000DB20);
 #endif
 
@@ -6700,7 +6773,7 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062860);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062864);
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION >= 103 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0001028C);
 #endif
 
