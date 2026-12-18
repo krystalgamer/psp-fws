@@ -296,7 +296,80 @@ s32 func_00008FB4(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+void sceKernelCpuResumeIntrWithSync(s32);
+
+typedef struct {
+    s8 b[8];
+} WlanB8;
+
+static inline void waitFifo8FBC(SceWlanBus *bus) {
+    u32 timeout = 1000;
+    u32 out;
+    s32 intr;
+    u32 st;
+
+    intr = sceKernelCpuSuspendIntr();
+    st = *bus->statusReg;
+    sceKernelCpuResumeIntrWithSync(intr);
+    if ((st & 0x4000) == 0) {
+        sceKernelWaitEventFlag(bus->evf, 4, 1, &out, timeout != 0 ? &timeout : NULL);
+        sceKernelClearEventFlag(bus->evf, ~4);
+    }
+}
+
+s32 func_00008FBC(SceWlanBus *bus, u8 *buf, u32 val) {
+    s32 intr;
+    u32 st;
+    u32 cmd;
+    s32 n;
+    union {
+        u32 w[2];
+        WlanB8 b8;
+    } u;
+
+    intr = sceKernelCpuSuspendIntr();
+    *bus->reg |= 0xA00;
+    sceKernelCpuResumeIntrWithSync(intr);
+    for (;;) {
+        intr = sceKernelCpuSuspendIntr();
+        st = *bus->reg;
+        sceKernelCpuResumeIntrWithSync(intr);
+        if ((st & 0x200) == 0)
+            break;
+        sceKernelDelayThread(10000);
+    }
+    intr = sceKernelCpuSuspendIntr();
+    cmd = val | 0xA000;
+    *bus->reg |= 0x100;
+    sceKernelCpuResumeIntrWithSync(intr);
+    intr = sceKernelCpuSuspendIntr();
+    *bus->cmdReg = cmd;
+    sceKernelCpuResumeIntrWithSync(intr);
+
+    {
+        s32 cnt = (val >> 3) + 1;
+        for (n = 0; n < cnt; n++) {
+            u32 w0, w1;
+            u.b8 = *(WlanB8 *)buf;
+            buf += 8;
+            waitFifo8FBC(bus);
+            w0 = u.w[0];
+            intr = sceKernelCpuSuspendIntr();
+            *bus->reg10 = w0;
+            sceKernelCpuResumeIntrWithSync(intr);
+            waitFifo8FBC(bus);
+            w1 = u.w[1];
+            intr = sceKernelCpuSuspendIntr();
+            *bus->reg10 = w1;
+            sceKernelCpuResumeIntrWithSync(intr);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_00008FBC);
+#endif
 
 s32 func_000091C4(SceWlanBus *bus, s32 unused, u32 val) {
     s32 intr;
