@@ -3635,7 +3635,123 @@ s32 func_00023904(s32 arg0) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023924);
+struct Ent24B6C {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+};
+
+struct Obj24738 {
+    virtual void v0();
+    virtual void v4();
+    virtual s32 v8();
+    virtual void v0C(s32);
+    virtual s32 v10();
+    virtual s32 v14(s32);
+    virtual s32 v18(s32);
+    virtual s32 v1C(s32 *);
+    virtual s32 v20(s32 *, s32);
+    virtual s32 v24(s32, long *, long *);
+    virtual s32 v28(long, long, s32 *);
+    virtual s32 v2C(s32, s32 *);
+    virtual s32 v30(s32, s32 *);
+    virtual s32 v34(s32, long *, long *);
+    virtual s32 v38();
+    virtual s32 v3C(s32);
+    virtual s32 v40(s32, void *);
+    virtual s32 v44();
+    virtual s32 v48(s32);
+    virtual void v4C();
+    virtual s32 v50(s32, Ent24B6C **);
+    virtual s32 v54(s32, s32, Ent24B6C **);
+    virtual void v58();
+    virtual s32 v5C();
+    virtual void v60();
+    s32 err;
+};
+
+extern "C" s32 func_00023924(s32 arg0) {
+    Obj24738 *self = (Obj24738 *) arg0;
+    s32 s0;
+    s32 s4;
+    s32 s8;
+    s32 sC;
+    s32 s10;
+    s32 s14;
+    s32 s18;
+    s32 s1C;
+    s32 s20;
+
+    self->v5C();
+    self->err = ((s32 (*)(void *, s32 *)) func_00021AEC)(self, &s0);
+    if (self->err != 0) {
+        self->v60();
+        return 10;
+    }
+    self->v60();
+    self->v5C();
+    self->err = func_00021B08((s32) self, &s4);
+    if (self->err != 0) {
+        self->v60();
+        return 10;
+    }
+    self->v60();
+    for (s32 i = 1; i <= self->v8(); i++) {
+        self->v0C(i);
+        if (self->v1C(&s8) != 0) {
+            return 10;
+        }
+        if (self->v20(&sC, i) != 0) {
+            return 10;
+        }
+        if (s8 != sC) {
+            return 10;
+        }
+        s32 cnt = self->v10();
+        if (cnt != self->v14(i)) {
+            return 10;
+        }
+        for (s32 j = 0; j < cnt; j++) {
+            self->v18(j);
+            func_00021B3C(self, &s10);
+            func_00021B64(self, &s14);
+            self->err = func_00021F54(self, &s18, &s1C);
+            if (self->err != 0) {
+                return 10;
+            }
+            if (s18 != ((s32 (*)(void *)) func_00021F04)(self) &&
+                s1C != ((s32 (*)(void *)) func_00021F2C)(self)) {
+                return 10;
+            }
+            ((s32 (*)(void *)) func_00021FC4)(self);
+            s32 n = ((s32 (*)(void *)) func_00021FC4)(self);
+            s32 sum = ((s32 (*)(void *, s32, s32)) func_00022014)(self, j, 0x1B);
+            sum += ((s32 (*)(void *, s32)) func_00021FEC)(self, 0x10);
+            sum += ((s32 (*)(void *, s32)) func_00021FEC)(self, 0xA0);
+            sum += ((s32 (*)(void *, s32, s32)) func_00022014)(self, j, 0xB1);
+            if (n != sum) {
+                return 10;
+            }
+            for (s32 k = 0; k < ((s32 (*)(void *, s32)) func_00021FEC)(self, 0x1B); k++) {
+                ((s32 (*)(void *, s32, s32, s32 *)) func_000221DC)(self, 0x1B, 0, &s20);
+                func_000220E8(self, s20);
+                for (s32 m = 0; m < ((s32 (*)(void *, s32)) func_00021FEC)(self, 0xA0); m++) {
+                    if (((s32 (*)(void *, s32, s32, s32 *)) func_000221DC)(self, 0xA0, 0, &s20) != 0) {
+                        func_000220E8(self, s20);
+                    }
+                }
+                for (s32 m = 0; m < ((s32 (*)(void *, s32)) func_00021FEC)(self, 0x10); m++) {
+                    if (((s32 (*)(void *, s32, s32, s32 *)) func_000221DC)(self, 0x10, 0, &s20) != 0) {
+                        func_000220E8(self, s20);
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
 
 #if FW_VERSION == 100
 struct V23C74 {
@@ -3769,40 +3885,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024064);
 #endif
 
 #if FW_VERSION == 100
-struct Ent24B6C {
-    s32 f0;
-    s32 f4;
-    s32 f8;
-    s32 fC;
-    s32 f10;
-};
-
-struct Obj24738 {
-    virtual void v0();
-    virtual void v4();
-    virtual s32 v8();
-    virtual void v0C(s32);
-    virtual void v10();
-    virtual void v14();
-    virtual void v18(s32);
-    virtual s32 v1C(s32 *);
-    virtual s32 v20(s32 *, s32);
-    virtual s32 v24(s32, long *, long *);
-    virtual s32 v28(long, long, s32 *);
-    virtual s32 v2C(s32, s32 *);
-    virtual s32 v30(s32, s32 *);
-    virtual s32 v34(s32, long *, long *);
-    virtual s32 v38();
-    virtual s32 v3C(s32);
-    virtual s32 v40(s32, void *);
-    virtual s32 v44();
-    virtual s32 v48(s32);
-    virtual void v4C();
-    virtual s32 v50(s32, Ent24B6C **);
-    virtual s32 v54(s32, s32, Ent24B6C **);
-    s32 err;
-};
-
 extern "C" s32 func_00024104(Obj24738 *self) {
     u8 buf0[0x10];
     s32 out10;
