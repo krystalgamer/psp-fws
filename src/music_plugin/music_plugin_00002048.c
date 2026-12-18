@@ -2104,7 +2104,58 @@ extern "C" void func_0000DAB4(void *item, s32 widget_) {
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000DAB4);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000178C0(s32, void *, s32);
+extern "C" s32 func_000177DC(s32, void *, s32);
+extern const u16 D_0005C6C0[];
+extern const char D_0005C6D0[];
+namespace paf {
+    WStrDAB4 FormatString(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *,
+                          const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *);
+}
+
+extern "C" void func_0000DCFC(void *item, s32 widget_) {
+    paf::PhWidget *w = (paf::PhWidget *) widget_;
+    u16 buf[0x10];
+    WStrDAB4 name;
+    s32 info = func_000179E4(D_00061E34, (s32) item);
+    struct WWidget : public paf::PhWidget {
+        s32 SetText(const WStrDAB4 &s, s32 id) {
+            return ((s32 (*)(paf::PhWidget *, const WStrDAB4 &, s32)) (*(void ***) this)[0xB0 / 4])(this, s, id);
+        }
+    };
+    s32 row = 0;
+    name = ((WStrDAB4 (*)(s32, void *, s32, s32)) func_00015A64)(D_00061E34, item, 1, 0x80);
+    ((WWidget *) w)->SetText((name != (const u16 *) D_000021EC) ? WStrDAB4(name) : WStrDAB4((const u16 *) D_00061F94), (row << 16) | 0xC9);
+    row++;
+    name = ((WStrDAB4 (*)(s32, void *, s32, s32)) func_00015A64)(D_00061E34, item, 3, 0x80);
+    ((WWidget *) w)->SetText((name != (const u16 *) D_000021EC) ? WStrDAB4(name) : WStrDAB4((const u16 *) D_00061F94), (row << 16) | 0xC9);
+    row++;
+    name = ((WStrDAB4 (*)(s32, void *, s32, s32)) func_00015A64)(D_00061E34, item, 4, 0x80);
+    ((WWidget *) w)->SetText((name != (const u16 *) D_000021EC) ? WStrDAB4(name) : WStrDAB4((const u16 *) D_00061F94), (row << 16) | 0xC9);
+    row++;
+    s32 count = func_000165FC(D_00061E34, (s32) item);
+    sce_paf_private_swprintf(buf, 10, D_000021F8, count);
+    ((WWidget *) w)->SetText(WStrDAB4(buf), (row << 16) | 0xC9);
+    row++;
+    s32 bitrate = func_000178C0(D_00061E34, item, info);
+    if (bitrate > 0) {
+        sce_paf_private_swprintf(buf, 10, D_0005C6C0, bitrate / 1000, bitrate % 1000);
+        const u16 *fmt = scePaf_BB3CBD19(D_00061DFC, D_0005C6D0, -1);
+        name = paf::FormatString((const wchar_t *) fmt, (const wchar_t *) buf, 0, 0, 0, 0, 0, 0, 0, 0);
+        ((WWidget *) w)->SetText(name, (row << 16) | 0xC9);
+    } else {
+        ((WWidget *) w)->SetText(WStrDAB4((const u16 *) D_00061F94), (row << 16) | 0xC9);
+    }
+    row++;
+    s32 codec = func_000177DC(D_00061E34, item, info);
+    const u16 *codecStr = ((const u16 *(*)(s32)) func_00003434)(codec);
+    func_000012F0((s32) &name, (s32) codecStr);
+    ((WWidget *) w)->SetText(name, (row << 16) | 0xC9);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000DCFC);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000E1A8);
 
