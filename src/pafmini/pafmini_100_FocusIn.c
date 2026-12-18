@@ -2534,9 +2534,64 @@ extern "C" void func_0008C4E8(char *o, int s, vec4 *v) {
     else ((paf::PhSRender *)(o + 8))->paf::PhSRender::SetStyle(s, *v);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_0008C52C);
+extern "C" void func_0003DDCC(void *, void *);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_0008C6A4);
+struct Vec4_A6 {
+    float x, y, z, w;
+    Vec4_A6() {}
+    Vec4_A6(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+};
+
+struct PhSRender_A6 {
+    virtual void key_anchor();
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    PhSRender_A6() : f4(1), f8(1), fC(0x1110140), f10(0) {}
+};
+
+struct PhAppear_Base_A6 {
+    void *id;
+    PhSRender_A6 r;
+    virtual void key_anchor();
+    PhAppear_Base_A6(void *a1) : id(a1), r() {}
+};
+
+struct PhSText_A6 {
+    u8 pad[0x3C0];
+    PhSText_A6(void *r) { func_0003DDCC(this, r); }
+};
+
+struct PhSPrim_A6 {
+    u8 pad[0xC0];
+    PhSPrim_A6(paf::PhSRender &r);
+};
+
+struct Appear_A6 : public PhAppear_Base_A6 {
+    PhSText_A6 t0;
+    PhSText_A6 t1;
+    PhSText_A6 t2;
+    float fB60;
+    s32 fB64;
+    u8 padB68[8];
+    Vec4_A6 fB70;
+    virtual void key_anchor();
+    Appear_A6(void *a1);
+};
+
+Appear_A6::Appear_A6(void *a1)
+    : PhAppear_Base_A6(a1), t0(&r), t1(&D_000E1750), t2(&r), fB60(0.0f), fB64(0), fB70(0.0f, 0.0f, 0.0f, 1.0f) {
+    func_0003DE84((s32)&t0, 0x19, 1);
+    func_0003DE84((s32)&t0, 0xF, 0x20);
+    func_0003DE84((s32)&t1, 0x19, 1);
+    func_0003DE84((s32)&t1, 0xF, 0x20);
+    Vec4_A6 off(3.0f, -3.0f, 0.0f, 1.0f);
+    ((paf::PhSPrim *)&t1)->paf::PhSPrim::SetStyle(0x10, *(const vec4 *)&off);
+    func_0003DE84((s32)&t2, 0x19, 1);
+    func_0003DE84((s32)&t2, 0xF, 0x20);
+}
 
 extern char D_00106F38[];
 extern M2C_UNK D_000D80D8;
@@ -2756,9 +2811,44 @@ extern "C" s32 func_0008D0B8(s32 s) {
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_FocusIn", D_00106F38);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00076800);
+struct Appear_104 : public PhAppear_Base_A6 {
+    PhSText_A6 t0;
+    PhSText_A6 t1;
+    PhSText_A6 t2;
+    PhSPrim_A6 p0;
+    PhSPrim_A6 p1;
+    PhSPrim_A6 p2;
+    PhSPrim_A6 p3;
+    float fE60;
+    float fE64;
+    s32 fE68;
+    u8 padE6C[4];
+    Vec4_A6 fE70;
+    virtual void key_anchor();
+    Appear_104(void *a1);
+};
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00076A3C);
+Appear_104::Appear_104(void *a1)
+    : PhAppear_Base_A6(a1),
+      t0(&r), t1(&D_000E1750), t2(&r),
+      p0(*(paf::PhSRender *)&r), p1(*(paf::PhSRender *)&D_000E1750),
+      p2(*(paf::PhSRender *)&r), p3(*(paf::PhSRender *)&D_000E1750),
+      fE60(0.0f), fE64(0.0f), fE68(0), fE70(0.0f, 0.0f, 0.0f, 1.0f) {
+    func_0003DE84((s32)&t0, 0x19, 2);
+    func_0003DE84((s32)&t0, 0xF, 0x10);
+    func_0003DE84((s32)&t1, 0x19, 2);
+    func_0003DE84((s32)&t1, 0xF, 0x10);
+    Vec4_A6 off(3.0f, -3.0f, 0.0f, 1.0f);
+    ((paf::PhSPrim *)&t1)->paf::PhSPrim::SetStyle(0x10, *(const vec4 *)&off);
+    func_0003DE84((s32)&t2, 0x19, 2);
+    func_0003DE84((s32)&t2, 0xF, 0x10);
+    func_000550F4((s32)&p0, 0xF, 0x70);
+    func_000550F4((s32)&p1, 0xF, 0x70);
+    func_000550F4((s32)&p2, 0xF, 0x70);
+    func_000550F4((s32)&p2, 0x18, 2);
+    func_000550F4((s32)&p3, 0xF, 0x70);
+    func_000550F4((s32)&p3, 0x18, 2);
+}
 
 #if FW_VERSION == 100
 struct RefObj_76C78 {

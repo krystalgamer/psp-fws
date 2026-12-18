@@ -349,7 +349,48 @@ void func_00021450(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_000214B8);
 
+#if FW_VERSION == 100
+extern "C" void func_00021A70(void *s) {
+    u8 buf[0x110];
+    s32 h;
+    s32 speed;
+    s32 v1;
+    s32 v2;
+
+    if (sceVshCommonUtil_8727574A(buf, &h) != 0) {
+        return;
+    }
+    if (sceVshCommonUtil_53CF01CA(h, D_00030D3C, 2, 4, &speed) != 0) {
+        sceVshCommonUtil_3E95607D(h, 0);
+        return;
+    }
+    if (sceVshCommonUtil_53CF01CA(h, D_00030D5C, 2, 4, &v1) != 0) {
+        sceVshCommonUtil_3E95607D(h, 0);
+        return;
+    }
+    if (sceVshCommonUtil_53CF01CA(h, D_00030D78, 2, 4, &v2) != 0) {
+        sceVshCommonUtil_3E95607D(h, 0);
+        return;
+    }
+    sceVshCommonUtil_3E95607D(h, 0);
+    switch (speed) {
+    case 0:
+        D_00031AE8 = 3000.0f;
+        break;
+    case 1:
+    default:
+        D_00031AE8 = 5000.0f;
+        break;
+    case 2:
+        D_00031AE8 = 9000.0f;
+        break;
+    }
+    D_000248B4 = v1;
+    D_000256E8 = v2;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00021A70);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00021B78);
 
