@@ -1117,7 +1117,99 @@ extern "C" s32 func_00030BF0(u8 *a0, s32 a1, void **a2) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00030BF0);
 #endif
 
+#if FW_VERSION == 100
+extern char D_0004918C[];
+extern "C" {
+void func_0003A1CC(s32, u32);
+void func_0003AB98(void *, void *, u32, void *);
+}
+
+extern "C" s32 func_00030C38(void *arg0, u32 arg1, void *arg2) {
+    while (arg1 >= 8) {
+        u32 sz = (u32)func_000590D0((s32 *)arg2);
+        if (sz < 8) {
+            func_0004912C(0x6D766578, 1, arg2);
+            return 0;
+        }
+        u32 tag = (u32)func_000590D0((s32 *)arg2);
+        if (arg1 < sz) {
+            func_0004912C(tag, 1, arg2);
+            sz = arg1;
+        }
+        u32 endpos = (u32)func_000189C8(*(s32 *)arg2) + sz - 8;
+        switch (tag) {
+        case 0x6D656864: {
+            if (sz < 12) {
+                func_0004912C(0x6D656864, 0x20000000, arg2);
+            } else {
+                u8 ver;
+                func_00059210((s32)&ver, 1, (s32 *)arg2);
+                if (ver != 0) {
+                    func_0004912C(0x6D656864, 4, arg2);
+                    func_0003A1CC(*(s32 *)arg2, endpos);
+                } else if (M2C_FIELD(arg0, u32 *, 8) != 0) {
+                    func_0004912C(0x6D656864, 8, arg2);
+                    func_0003A1CC(*(s32 *)arg2, endpos);
+                } else {
+                    M2C_FIELD(arg0, u8 *, 0x10) = ver;
+                    M2C_FIELD(arg0, u32 *, 8) = sz;
+                    M2C_FIELD(arg0, u32 *, 0xC) = tag;
+                    func_0003AB98(&D_00049194, (u8 *)arg0 + 0x11, 3, arg2);
+                }
+            }
+            break;
+        }
+        case 0x74726578: {
+            if (sz < 0x20) {
+                func_0004912C(0x74726578, 0x20000000, arg2);
+            } else {
+                void *trex = func_00041908(0x24);
+                if (trex == 0) {
+                    return 0x5001;
+                }
+                M2C_FIELD(trex, u32 *, 0) = sz;
+                M2C_FIELD(trex, u32 *, 4) = tag;
+                func_0003AB98(D_0004918C, (u8 *)trex + 8, 2, arg2);
+                if (M2C_FIELD(trex, u8 *, 8) == 1 && M2C_FIELD(trex, u8 *, 0xB) == 1) {
+                    M2C_FIELD(trex, u32 *, 0x1C) = (u32)func_000590D0((s32 *)arg2);
+                } else {
+                    M2C_FIELD(trex, u32 *, 0x18) = (u32)func_000590D0((s32 *)arg2);
+                }
+                M2C_FIELD(trex, u32 *, 0x20) = (u32)func_000590D0((s32 *)arg2);
+                u32 cnt = M2C_FIELD(arg0, u32 *, 0x18);
+                if (cnt < 0x7F) {
+                    ((void **)((u8 *)arg0 + 0x1C))[cnt] = trex;
+                    M2C_FIELD(arg0, u32 *, 0x18) = cnt + 1;
+                } else {
+                    func_0004912C(0x74726578, 0x10, arg2);
+                    func_00033DBC(&trex, 0x74726578);
+                }
+            }
+            break;
+        }
+        case 0x75756964:
+        default:
+            func_0004912C(0x6D766578, 4, arg2);
+            func_0003A1CC(*(s32 *)arg2, endpos);
+            break;
+        }
+        if ((M2C_FIELD(arg2, u32 *, 4) & 0xE0000000) != 0) {
+            return 0x5001;
+        }
+        if ((u32)func_000189C8(*(s32 *)arg2) < endpos) {
+            func_0004912C(tag, 1, arg2);
+            func_0003A1CC(*(s32 *)arg2, endpos);
+        }
+        arg1 -= sz;
+    }
+    if (arg1 != 0) {
+        func_0004912C(0x6D766578, 1, arg2);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00030C38);
+#endif
 #endif
 
 #if FW_VERSION == 152
