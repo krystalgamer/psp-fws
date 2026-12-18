@@ -715,7 +715,42 @@ extern "C" void func_000050F0(paf::PhWidget *arg0, paf::PhEvent *arg1) {
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000050F0);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+    extern const char D_0005BE24[];
+    void func_0000BDF4(s32, paf::PhXmList *, s32);
+    void func_0000C63C(s32, paf::PhXmList *, s32);
+}
+
+extern "C" void func_0000542C(paf::PhWidget *arg0, paf::PhEvent *arg1) {
+    s32 idx = arg1->unkC;
+    paf::PhXmList *list = (arg0 != 0 && arg0->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) arg0 : 0;
+    list->vfuncB0(&Str3600(D_000021EC), (idx << 16) | 4);
+    list->vfuncB0(&Str3600(D_000021EC), (idx << 16) | 5);
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x11);
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x14);
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x12);
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x15);
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x13);
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x16);
+    if (M2C_FIELD(list, s32 *, 0x330) < 2 && func_000166C4(D_00061E34, D_00061E14) <= 0) {
+        list->vfunc6C((idx << 16) | 0x30, 4);
+        list->vfuncB0(&Str3600((const char *) scePaf_BB3CBD19(D_00061DFC, D_0005BE24, -1)), (idx << 16) | 4);
+        return;
+    }
+    s32 item = func_00016850(D_00061E34, D_00061E14, idx);
+    switch (*(s32 *) (item + 4)) {
+    case 1:
+        func_0000BDF4(item, list, idx);
+        break;
+    case 2:
+        func_0000C63C(item, list, idx);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000542C);
+#endif
 
 extern "C" void func_00005824(paf::PhWidget *arg0, void *arg1) {
     s32 temp_s0 = M2C_FIELD(arg1, s32 *, 0xC);

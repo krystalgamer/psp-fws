@@ -2924,7 +2924,76 @@ s32 func_0000B720(void *arg0) {
     return func_00010C00(M2C_FIELD(arg0, s32 *, 4));
 }
 
+#if FW_VERSION == 100
+struct Sub10_B73C {
+    u8 pad0[0x28];
+    s32 f28;
+};
+struct ItemB73C {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10();
+    virtual s32 v14();
+    u8 pad4[0xC];
+    Sub10_B73C *f10;
+    u8 pad14[0x14];
+    s32 f28;
+};
+struct Sub4_B73C {
+    u8 pad0[0x10];
+    ItemB73C *f10;
+};
+struct Glob31B40_B73C {
+    u8 pad0[4];
+    Sub4_B73C *f4;
+    u8 pad8[0x14];
+    u8 f1C;
+};
+struct ObjB73C {
+    u8 pad0[0xC];
+    paf::PhXmList *w;
+};
+extern const char D_000304A4[];
+extern const char D_00023C10[];
+extern const char D_00023C28[];
+extern const char D_00023C40[];
+extern const char D_00023C50[];
+extern const char D_00023B44[];
+extern const char D_00023B50[];
+extern "C" void func_0001B280(void *, void (*)(s32, s32, s32), void *);
+extern "C" void _ZN3paf8PhXmList12AnimIconPlayEif(paf::PhXmList *, s32, float);
+
+extern "C" s32 func_0000B73C(s32 arg0, s32 arg1) {
+    ObjB73C *self = (ObjB73C *) arg0;
+    ItemB73C *item = (ItemB73C *) arg1;
+    s32 idx = func_0000B720(self);
+    self->w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_000304A4), idx << 16);
+    self->w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00023C10), (idx << 16) | 0xE);
+    self->w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00023C28), (idx << 16) | 7);
+    paf::View *v2 = paf::View::Find((const char *) &D_000301E8);
+    if (v2 != NULL) {
+        self->w->SetTexture(v2->GetTexture(D_00023C40), (idx << 16) | 0x1C);
+        self->w->SetTexture(v2->GetTexture(D_00023C50), (idx << 16) | 0x1D);
+    }
+    self->w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00023B44), (idx << 16) | 0xA);
+    self->w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00023B50), (idx << 16) | 0xB);
+    if (item->f10->f28 >= 4) {
+        Glob31B40_B73C *g = (Glob31B40_B73C *) D_00031B40;
+        if (g != NULL && g->f1C == 0 && g->f4->f10 == item) {
+            if ((M2C_FIELD(self->w, u32 *, 0x10) >> 4) & 1) {
+                _ZN3paf8PhXmList12AnimIconPlayEif(self->w, idx, 0.5f);
+            }
+        }
+        self->w->vfuncB0(&func_0000F110((PhNamedFile *) item), (idx << 16) | 4);
+        if (item->f28 < 2) {
+            func_0001B280(item, func_0000BCCC, self);
+        } else {
+            func_0000BB6C((s32) self, item->v14());
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000B73C);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000BB6C);
 
