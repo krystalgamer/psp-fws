@@ -1131,8 +1131,76 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002500);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002614);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+static inline int get_adhoc_prefix_char(int type, char *out)
+{
+    if (type == 0) {
+        *out = 'A';
+    } else if (type == 1) {
+        *out = 'X';
+    } else if (__builtin_expect(type == 0x80, 1)) {
+        *out = 'S';
+    } else {
+        return 0x80410B81;
+    }
+    return 0;
+}
+
+int func_000019B8(int *buflen, struct SceNetAdhocctlScanInfo *buf)
+{
+    struct adhocctl_ctx *p = (struct adhocctl_ctx *)&D_000063F4;
+    char prefix[10];
+    char ch;
+    struct scan_entry *cur;
+    struct SceNetAdhocctlScanInfo *prev;
+    struct SceNetAdhocctlScanInfo *out;
+    int count;
+    int ret;
+
+    __builtin_memset(prefix, 0, sizeof(prefix));
+    ret = get_adhoc_prefix_char(p->adhoc_id.type, &ch);
+    if (ret < 0) {
+        return ret;
+    }
+    prefix[0] = ch;
+    __builtin_memcpy(&prefix[1], p->adhoc_id.data, 9);
+    prev = NULL;
+    count = 0;
+    out = buf;
+    for (cur = p->scan; cur != NULL; cur = cur->next) {
+        if (cur->desc.ssid_len >= 16 && func_000049F0(prefix, cur->desc.u.s.id, 10) == 0) {
+            if (buf == NULL) {
+                count++;
+                continue;
+            }
+            if ((unsigned int)*buflen < (unsigned int)((count + 1) * sizeof(struct SceNetAdhocctlScanInfo))) {
+                break;
+            }
+            if (prev != NULL) {
+                prev->next = out;
+            }
+            out->channel = cur->desc.channel;
+            if (&cur->desc.u.s.group_name != NULL) {
+                __builtin_memcpy(out->group_name.data, &cur->desc.u.s.group_name, 8);
+            } else {
+                __builtin_memset(out->group_name.data, 0, 8);
+            }
+            out->bssid = cur->desc.bssid;
+            out->next = NULL;
+            prev = out;
+            out = &buf[count + 1];
+            count++;
+        }
+    }
+    *buflen = count * sizeof(struct SceNetAdhocctlScanInfo);
+    ret = 0;
+    return ret;
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000019B8);
+#endif
+
+#if FW_VERSION < 150
 
 int func_00001BE8(const struct SceNetAdhocctlGroupName *group_name)
 {
