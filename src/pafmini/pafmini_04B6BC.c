@@ -35,7 +35,34 @@ extern "C" u32 func_0004B6BC(void *a0_, u32 a1) {
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004B6BC);
 #endif
 
+#if FW_VERSION == 100
+struct Obj_4B744 {
+    u8 pad[0x14C];
+    float f14C;
+    float f150;
+    u8 pad154[0x15C - 0x154];
+    u32 f15C;
+    u8 pad160[0x184 - 0x160];
+    u32 flags184;
+};
+
+extern "C" float func_000EFB84(float);
+
+extern "C" void func_0004B744(s32 self_) {
+    Obj_4B744 *self = (Obj_4B744 *)self_;
+    if (func_0004BE34((Unk_func_0004BE34_0 *)self) != 0) {
+        if ((float)self->f15C < self->f14C) {
+            ((void (*)(Obj_4B744 *, float))func_0004B43C)(self, (float)self->f15C);
+        } else if (self->f14C + self->f150 <= (float)self->f15C) {
+            ((void (*)(Obj_4B744 *, float))func_0004B43C)(self, (float)self->f15C - func_000EFB84(self->f150) + 1.0f);
+        }
+    } else {
+        self->flags184 |= 0x8010;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004B744);
+#endif
 
 void func_0004B880(struct Unk_func_0004B880_0 *arg0, s32 arg1) {
     func_0004B8A0((s32) arg0, M2C_FIELD(arg0, s32 *, 0x158), arg1);
@@ -173,7 +200,97 @@ INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004B9F0);
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004BB04);
 #endif
 
+#if FW_VERSION == 100
+struct DeqElem_62BC4 {
+    u8 pad[0x70];
+};
+
+struct Deque_62BC4 {
+    u32 f00;
+    u32 f04;
+    DeqElem_62BC4 **map;
+    DeqElem_62BC4 &operator[](s32 i) {
+        return map[i >> 3][i & 7];
+    }
+};
+
+struct Span_62BC4 {
+    u32 id;
+    u32 start;
+    u32 end;
+};
+
+struct SpanNode_62BC4 {
+    SpanNode_62BC4 *prev;
+    SpanNode_62BC4 *next;
+    Span_62BC4 *val;
+};
+
+struct SpanIt_62BC4 {
+    SpanNode_62BC4 *node;
+    SpanIt_62BC4(SpanNode_62BC4 *n) : node(n) {}
+    SpanIt_62BC4(const SpanIt_62BC4 &o) : node(o.node) {}
+    SpanIt_62BC4 operator++(int) { SpanIt_62BC4 tmp(*this); node = node->next; return tmp; }
+    bool operator!=(const SpanIt_62BC4 &o) const { return node != o.node; }
+    Span_62BC4 *operator*() const { return node->val; }
+};
+
+struct SpanList_62BC4 {
+    SpanNode_62BC4 *head;
+    SpanIt_62BC4 begin() { return SpanIt_62BC4(head->next); }
+    SpanIt_62BC4 end() { return SpanIt_62BC4(head); }
+};
+
+struct Obj_62BC4 {
+    u8 pad[0x142];
+    u8 b142;
+    u8 pad143;
+    s32 f144;
+    u8 pad148[0x16C - 0x148];
+    Deque_62BC4 deq16C;
+    SpanList_62BC4 list178;
+    u8 pad17C[0x184 - 0x17C];
+    u32 flags184;
+};
+
+extern s32 D_0010FA54;
+extern "C" s32 func_0004F574(DeqElem_62BC4 *, u32, u32, s32);
+
+extern "C" void func_00062BC4(void *self_, u32 arg1, u32 arg2, s32 arg3) {
+    Obj_62BC4 *self = (Obj_62BC4 *)self_;
+    D_0010FA54 = 0;
+    if (self->b142 != 0) {
+        func_000494B8(self, 0);
+    } else {
+        s32 i = self->f144;
+        while (i-- > 0) {
+            if (func_0004F574(&self->deq16C[i], arg1, arg2, arg3) != 0) {
+                break;
+            }
+        }
+        self->flags184 |= 0x8001;
+    }
+    SpanIt_62BC4 it = self->list178.begin();
+    while (it != self->list178.end()) {
+        if ((*it)->start > arg1) {
+            s32 v = (s32)(*it)->start + arg3;
+            (*it)->start = (v > (s32)arg1) ? v : (s32)arg1;
+        }
+        if ((*it)->end > arg1) {
+            s32 v = (s32)(*it)->end + arg3;
+            (*it)->end = (v > (s32)arg1) ? v : (s32)arg1;
+        }
+        if ((*it)->start == (*it)->end) {
+            sce_paf_private_free(*it);
+            it = ((SpanIt_62BC4 (*)(SpanList_62BC4 *, SpanIt_62BC4))func_0004D058)(&self->list178, it);
+        } else {
+            it++;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_00062BC4);
+#endif
 
 s32 func_0004BE34(struct Unk_func_0004BE34_0 *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x184) == 0;
