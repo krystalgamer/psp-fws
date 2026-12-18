@@ -3103,7 +3103,11 @@ s32 func_00013E50(SuPair120 *p);
 s32 func_00013E84(void *arg0, s32 *arg1, s32 *arg2);
 s32 func_00013EBC(void *o, char *buf, s32 size);
 s32 func_00013F38(SuRdr *p, const char *dir);
+#if FW_VERSION == 100
+s32 func_00014038(s32, s32, s32, u16, s8);
+#else
 s32 func_00014038(s32, s32, s32, s32, s32);
+#endif
 s32 func_00014040(void *self, const char *dir);
 s32 func_00014144(s32 a, s32 b);
 s32 func_00014174(s32 a, s32 b);

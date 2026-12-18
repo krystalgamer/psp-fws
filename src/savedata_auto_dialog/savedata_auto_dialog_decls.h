@@ -2290,7 +2290,11 @@ void func_0001156C(s32 a, s32 b);
 s32 func_00011710(void);
 s32 func_000117A0(void);
 void func_00011814(void);
+#if FW_VERSION == 100
+s32 func_00011AB8(s32, s32, s32, u16, s8);
+#else
 s32 func_00011AB8(s32, s32, s32, s32, s32);
+#endif
 s32 func_00011E08(const char *name, void *out);
 s32 func_00012000(const char *pDirName, s32 type, s32 *size);
 s32 func_000120BC(s32 n, u32 blk);

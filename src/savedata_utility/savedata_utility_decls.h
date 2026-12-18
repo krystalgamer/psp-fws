@@ -3424,7 +3424,11 @@ void func_00017678(s32 arg);
 s32 func_000176EC(struct Unk_func_000176EC_0 *arg0);
 s32 func_00017760(void);
 s32 func_00017930(SfFile *f, SfEntryRef *e, void *data, u32 size);
+#if FW_VERSION == 100
+s32 func_000179AC(s32, s32, s32, u16, s8);
+#else
 s32 func_000179AC(s32, s32, s32, s32, s32);
+#endif
 s32 func_00017CCC(const char *name, void *out);
 s32 func_00017D48(const char *pFilePath, s32 *size);
 s32 func_00017DD0(s32 arg0, s32 arg1, s32 arg2);

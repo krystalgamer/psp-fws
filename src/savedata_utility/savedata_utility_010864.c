@@ -204,7 +204,97 @@ extern "C" s32 func_00010D44(const char *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00010D44);
 #endif
 
+#if FW_VERSION == 100
+struct SfoObj179AC {
+    u8 *buf;
+    u32 size;
+    SfFile *sfo;
+    char path[0xEE];
+    u16 flagFA;
+    u8 padFC[8];
+};
+
+extern "C" {
+extern void *D_000204F0[];
+extern u32 D_00020500[];
+extern u16 D_00020550[];
+}
+
+extern "C" s32 func_000179AC(s32 path_v, s32 title_v, s32 data_v, u16 flag, s8 alloc) {
+    char tmp[0x40];
+    SfFile *sfo = NULL;
+    void *entry;
+    u32 sfoSize = 0;
+    u8 *data = (u8 *)data_v;
+    u8 *p;
+    s32 i;
+    s32 tlen;
+    SfoObj179AC *obj = (SfoObj179AC *)func_00017620(0x104);
+    if (obj == NULL) {
+        return 0;
+    }
+    func_0001A59C(obj);
+    if (func_00018D88(&sfo) < 0) {
+        goto fail;
+    }
+    p = data;
+    for (i = 0; i < 3; i++) {
+        s32 len = func_00018BF4((const char *)p, D_00020510[i]);
+        if (func_0001BF48(sfo, D_00020530[i], p, D_00020550[i], len, D_00020510[i]) != 0) {
+            goto fail;
+        }
+        p += D_00020510[i];
+    }
+    if (func_0001BF48(sfo, D_00020530[i], data + 0x500, D_00020550[i], 1, D_00020510[i]) != 0) {
+        goto fail;
+    }
+    func_0001BF48(sfo, D_00020530[4], D_000204F0[0], D_00020550[4], D_00020500[0], D_00020510[4]);
+    if (func_0001B830(sfo, D_00020530[4], &entry) == 0) {
+        func_0001B438(sfo, entry, D_00020510[4]);
+    }
+    func_0001BF48(sfo, D_00020530[5], NULL, D_00020550[5], D_00020500[1], D_00020510[5]);
+    if (func_0001B830(sfo, D_00020530[5], &entry) == 0) {
+        func_0001B438(sfo, entry, D_00020510[5]);
+    }
+    sce_paf_private_sprintf(tmp, "%s", title_v);
+    tlen = sce_paf_private_strlen((s32)tmp) + 1;
+    if (func_0001BF48(sfo, D_00020530[6], tmp, D_00020550[6], tlen, D_00020510[6]) != 0) {
+        goto fail;
+    }
+    if (func_0001BF48(sfo, D_00020530[7], NULL, D_00020550[7], D_00020500[3], D_00020510[7]) != 0) {
+        goto fail;
+    }
+    if (func_0001A43C(sfo, &sfoSize) != 0) {
+        goto fail;
+    }
+    if (alloc == 0) {
+        func_00018C48(sfo);
+        func_000145FC(obj);
+        return sfoSize;
+    }
+    obj->buf = (u8 *)func_00017620(((sfoSize + 15) >> 4) << 4);
+    if (obj->buf == NULL) {
+        goto fail;
+    }
+    obj->size = sfoSize;
+    sce_paf_private_memset(obj->buf + sfoSize, 0, (((sfoSize + 15) >> 4) << 4) - sfoSize);
+    if (func_0001A37C((char *)obj->buf, obj->size, (s32)sfo) != 0) {
+        goto fail;
+    }
+    func_00018C48(sfo);
+    obj->sfo = NULL;
+    func_00018198(obj->buf, &obj->sfo);
+    sce_paf_private_sprintf(obj->path, "%s", path_v);
+    obj->flagFA = func_00011964(flag);
+    return (s32)obj;
+fail:
+    func_00018C48(sfo);
+    func_000145FC(obj);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_000179AC);
+#endif
 
 s32 func_00017CCC(const char *name, void *out) {
     u8 st[0x60];
