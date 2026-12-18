@@ -26,3 +26,4 @@ _ZN5VListD1Ev = func_0000FF94;
 _ZTVN3paf7PhEventE = 0x0001FE10;
 /* libgcc 64-bit signed division (savedata_auto_dialog_divdi3.c) under its libcall name */
 __divdi3 = func_0001E5DC;
+sd_get_mode_3390 = func_00001870;
