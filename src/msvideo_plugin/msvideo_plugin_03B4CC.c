@@ -1041,7 +1041,198 @@ extern "C" s32 func_0003D150(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4,
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003D150);
 #endif
 
+#if FW_VERSION == 100
+struct Tfhd3D464 {
+    u8 pad0[0x13];
+    u8 flags;
+    u8 pad14[8];
+    u32 base_data_offset;
+    u32 pad20;
+    u32 default_sample_duration;
+    u32 default_sample_size;
+};
+
+struct Trun3D464 {
+    u32 size;
+    u32 type;
+    u8 version;
+    u8 pad9;
+    u8 flagsHi;
+    u8 flagsLo;
+    u32 sample_count;
+    s32 data_offset;
+    u32 first_sample_flags;
+    u8 pad18[0xC];
+    u32 chunk_off;
+};
+
+struct TrunEnt3D464 {
+    u32 duration;
+    u32 size;
+    u32 flags;
+    u32 cto;
+};
+
+struct O3FEF8;
+struct M3FEF8;
+
+extern "C" {
+s32 func_0004CD8C(void *, u32, u32, u32 *, u32 *, s32);
+s32 func_0003FEF8(O3FEF8 *, M3FEF8 *);
+}
+
+extern "C" s32 func_0003D464(Obj2F36C *self, Tfhd3D464 *tfhd, u32 trackIdx, u32 chunkIdx, ChunkInfo3CE2C *chunks) {
+    TrunEnt3D464 ent;
+    u8 flagsLo;
+    u8 flagsHi;
+    s32 stts_a, stts_b;
+    s32 stss_a, stss_b;
+    s32 ctts_a, ctts_b;
+    u32 val;
+    u32 syncSample, syncIdx;
+    u32 isSync;
+    u32 sampleSync;
+
+    void *stbl = (u8 *)func_00042278((s32)self, trackIdx) + 0x178;
+    func_0004D224((s32)stbl, &stts_a, &stts_b);
+    func_0004D24C((s32)stbl, &stss_a, &stss_b);
+    func_0004D278((s32)stbl, &ctts_a, &ctts_b);
+
+    flagsLo = 0;
+    flagsHi = 0;
+
+    u32 first = chunks[chunkIdx].first;
+    u32 last = chunks[chunkIdx].last;
+
+    Trun3D464 *trun = (Trun3D464 *)func_00041908(0x28);
+    if (trun == 0) {
+        return 1;
+    }
+    func_000328C4(tfhd, (s32)trun);
+
+    trun->size = 8;
+    trun->type = 0x7472756E;
+    trun->version = 0;
+    trun->sample_count = 0;
+    trun->chunk_off = chunks[chunkIdx].off;
+
+    if (chunks[chunkIdx].off >= tfhd->base_data_offset) {
+        u32 diff = chunks[chunkIdx].off - tfhd->base_data_offset;
+        if ((s32)diff < 0) {
+            return 0x1018;
+        }
+        trun->data_offset = (s32)diff;
+    } else {
+        u32 diff = tfhd->base_data_offset - chunks[chunkIdx].off;
+        if ((s32)diff < 0) {
+            return 0x1018;
+        }
+        trun->data_offset = -(s32)diff;
+    }
+
+    func_0004362C(&flagsLo, 0, 1);
+
+    u32 s;
+    for (s = first; s <= last; s++) {
+        if (func_0004B988((s32)stbl, s, (s32)&val, 0) != 0) {
+            return 0x101A;
+        }
+        if (func_00043614(tfhd->flags, 3) != 0) {
+            if (tfhd->default_sample_duration != val) {
+                func_0004362C(&flagsHi, 0, 1);
+                s = last + 1;
+            }
+        }
+        if (func_00043614(tfhd->flags, 3) == 0) {
+            if (self->mvex->trex[trackIdx]->f14 != val) {
+                func_0004362C(&flagsHi, 0, 1);
+                s = last + 1;
+            }
+        }
+    }
+
+    for (s = first; s <= last; s++) {
+        func_0004D2A4(stbl, s, &val);
+        if (func_00043614(tfhd->flags, 4) != 0) {
+            if (tfhd->default_sample_size != val) {
+                func_0004362C(&flagsHi, 1, 1);
+                s = last + 1;
+            }
+        }
+        if (func_00043614(tfhd->flags, 4) == 0) {
+            if (self->mvex->trex[trackIdx]->f18 != val) {
+                func_0004362C(&flagsHi, 1, 1);
+                s = last + 1;
+            }
+        }
+    }
+
+    if (stss_a == 1) {
+        if (func_0004CD8C(stbl, first, 1, &syncSample, &syncIdx, 0) == 0) {
+            if (first < syncSample && syncSample <= last) {
+                func_0004362C(&flagsHi, 2, 1);
+            }
+        }
+    }
+
+    if (stss_a == 1 && func_00043614(flagsHi, 2) == 0) {
+        isSync = 0;
+        if (func_0004CA9C((s32)stbl, first, (s32)&isSync, 0) == 0 && isSync == 1) {
+            trun->first_sample_flags = 0;
+            func_0004362C(&flagsLo, 2, 1);
+        }
+    }
+
+    if (ctts_a == 1) {
+        func_0004362C(&flagsHi, 3, 1);
+    }
+
+    if (flagsHi != 0) {
+        u32 hasCto = 0;
+        u32 i;
+        for (i = 0; i < last - first + 1; i++) {
+            if (func_00043614(flagsHi, 0) != 0) {
+                if (func_0004B988((s32)stbl, first + i, (s32)&ent.duration, 0) != 0) {
+                    return 0x101A;
+                }
+            }
+            if (func_00043614(flagsHi, 1) != 0) {
+                func_0004D2A4(stbl, first + i, &ent.size);
+            }
+            if (func_00043614(flagsHi, 2) != 0) {
+                if (func_0004CA9C((s32)stbl, first + i, (s32)&sampleSync, 0) != 0) {
+                    return 0x101A;
+                }
+                if (sampleSync == 1) {
+                    ent.flags = 0;
+                } else {
+                    ent.flags = 0x10000;
+                }
+            }
+            if (func_00043614(flagsHi, 3) != 0) {
+                func_0004D830((s32)stbl, first + i, (s32)&ent.cto, 0);
+                if (ent.cto != 0) {
+                    hasCto = 1;
+                }
+            }
+            if (func_0003FEF8((O3FEF8 *)trun, (M3FEF8 *)&ent) != 0) {
+                return 1;
+            }
+        }
+        if (hasCto == 0) {
+            func_0004362C(&flagsHi, 3, 0);
+        }
+    } else {
+        trun->sample_count = last - first + 1;
+    }
+
+    trun->flagsLo = flagsLo;
+    trun->flagsHi = flagsHi;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003D464);
+#endif
 #endif
 
 #if FW_VERSION == 152
