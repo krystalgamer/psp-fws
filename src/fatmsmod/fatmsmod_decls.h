@@ -527,7 +527,11 @@ extern s32 D_0001A040;
 extern u32 *D_0001A07C; /* card status word */
 extern u32 *D_0001A17C;
 extern u32 *D_0001A1FC;
+#if FW_VERSION == 100
+extern PfDrive *D_0001B088[2];
+#else
 extern s32 D_0001B088;
+#endif
 extern s32 D_0001B0C8;
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern FatmsDrvArg D_0001B100[2];
