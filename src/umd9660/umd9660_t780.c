@@ -679,7 +679,124 @@ end:
 #endif
 }
 
+#if FW_VERSION == 100
+extern u8 D_00007300[];
+extern u8 D_00007B00[];
+
+typedef struct {
+    u64 lbn;
+    u16 lbnSize;
+    u8 flagsA;
+    u8 flagsB;
+} UmdRead10Param;
+
+typedef struct {
+    u8 pad0[0xC];
+    s32 cmd;
+    s32 arg1;
+    s32 arg2;
+} UmdRetryReq;
+
+s32 func_00002C08(SceUmd9660Drive *drive, SceUmdLbnParam *param, u8 *buf, s32 mode) {
+    UmdRead10Param r10;
+    UmdRetryReq req;
+    s32 alarm;
+    SceUmdDrive *umd;
+    s32 ret;
+
+    umd = drive->umdDrive;
+    if (umd == NULL || param == NULL || buf == NULL || mode >= 8) {
+        return 0x80010016;
+    }
+    {
+        u32 dip = sceKernelDipswAll();
+        r10.flagsA = (u8)param->unk0 << 3;
+        r10.lbn = param->lbn;
+        r10.lbnSize = param->lbnSize;
+        if (dip & 0x10000) {
+            r10.flagsA = 8;
+            r10.flagsB = 0;
+        } else {
+            if (param->cmd == 1) {
+                r10.flagsB = 0x20;
+            } else if (param->cmd == 2) {
+                r10.flagsB = 0x40;
+            } else if (param->cmd == 3) {
+                r10.flagsB = 0x60;
+            } else {
+                r10.flagsB = 0;
+            }
+        }
+    }
+    sceKernelDcacheWritebackInvalidateRange(buf, param->size);
+    sceKernelDcacheWritebackInvalidateRange(D_00007300, 0x800);
+    sceKernelDcacheWritebackInvalidateRange(D_00007B00, 0x800);
+    alarm = sceUmdManSetAlarm(180000000);
+    if ((ret = sceUmdMan_driver_1CB85F05()) == 0) {
+        for (;;) {
+            ret = sceUmdExecRead10Cmd(umd, &r10, D_00007B00, param->byteSizeMiddle, buf + param->byteSizeFirst, D_00007300, mode);
+            if (ret == 0) {
+                break;
+            }
+            if ((u32)(ret - 0x80211008) < 2) {
+                sceKernelDelayThread(1000);
+                continue;
+            }
+            if (ret == (s32)0x80211017 || ret == (s32)0x8001006E || ret == (s32)0xC021A004) {
+                sceAtaDoSoftResetBit();
+                continue;
+            }
+            if (ret == (s32)0x80010001) {
+                break;
+            }
+            sceUmdExecReqSenseCmd(umd, umd->sense, 0x12);
+            ret = sceAta_driver_BE07B3A7(umd->sense);
+            if (ret == (s32)0x802110B2) {
+                req.cmd = 1;
+                req.arg1 = 0;
+                req.arg2 = 0;
+                func_00003AF8(drive, &req);
+                continue;
+            }
+            if (ret == (s32)0x80210002) {
+                break;
+            }
+            if (ret == (s32)0x802110D0) {
+                req.cmd = 2;
+                req.arg1 = 0;
+                req.arg2 = 0;
+                func_000038F0(drive, 0x80);
+                continue;
+            }
+            if (ret == (s32)0xC0210004) {
+                break;
+            }
+            if (ret == (s32)0x802110A0) {
+                umd->unkC = 0x10;
+                umd->unk10 = 0x20;
+                ret = 0x80210003;
+                break;
+            }
+            if (ret == (s32)0x802110A1) {
+                umd->unkC = 0x20;
+                umd->unk10 = 0x20;
+                ret = 0x80210003;
+                break;
+            }
+            if (sceUmdManGetCommandTimerFlag() == 1) {
+                ret = 0x8001006E;
+                sceAtaDoSoftResetBit();
+                break;
+            }
+        }
+        sceUmdManCancelAlarm(alarm);
+        return ret;
+    }
+    return 0xC0210004;
+}
+#else
 INCLUDE_ASM("nonmatchings/umd9660_t780", func_00002C08);
+#endif
 
 s32 func_00002F24(void *buf, SceUmdLbnParam *param)
 {
