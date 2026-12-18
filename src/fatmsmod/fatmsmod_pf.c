@@ -754,6 +754,70 @@ INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005DA4);
 
 #if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000063E8);
+#elif FW_VERSION == 100
+extern u8 D_00019B80[];
+extern void *D_00019DC0;
+extern u8 D_0001A080[];
+extern void *D_0001A044;
+extern u8 D_0001B090[];
+extern void *D_0001BCC0;
+extern u8 D_0001BC94[];
+extern void *D_0001B084;
+extern u8 D_0001A048[];
+extern PfDrive D_0001A070;
+extern u8 D_000193E4[];
+s32 func_000041D8(void);
+
+#define ALIGN4_PTR(p) (((u32)(p) & 3) ? (void *)((u8 *)(p) + (4 - ((u32)(p) & 3))) : (void *)(p))
+
+s32 func_00006240(void) {
+    PfVolume *vol;
+
+    D_00019B04 = 0;
+    memset(D_00019B80, 0, 0x240);
+    D_00019DC0 = (void *)((u32)D_00019B80 & ~0x3F);
+    if ((u32)D_00019B80 & 0x3F) {
+        D_00019DC0 = (u8 *)D_00019DC0 + 0x40;
+    }
+
+    D_0001A044 = ALIGN4_PTR(D_0001A080);
+    D_0001BCC0 = ALIGN4_PTR(D_0001B090);
+    D_0001B084 = ALIGN4_PTR(D_0001BC94);
+    D_0001A07C = (u32 *)ALIGN4_PTR(D_0001A048);
+
+    memset(D_0001BCC0, 0, 0xC03);
+    memset(D_0001A044, 0, 0x1003);
+
+    vol = (PfVolume *)D_0001A07C;
+    vol->flags = 0x4000;
+    vol->fatBufSector = 0;
+    *(u32 *)vol->pad8 = 0;
+    vol->fatBuf = (u8 *)D_0001BCC0;
+    vol->cwdSector = 0;
+    vol->unk14 = (s32)D_0001A044;
+    *(u32 *)vol->pad18 = 0;
+    vol->unk1C = 0;
+    vol->fatBufSectors = 6;
+
+    D_0001A070.ops = D_000193E4;
+    D_0001A070.geometry = D_0001B084;
+    D_0001A070.vol = vol;
+
+    D_0001B088[0] = &D_0001A070;
+    D_0001B088[1] = NULL;
+
+    func_000065E4();
+    if (D_0001A07C[0] & 0x2000) {
+        s32 ret = func_000041D8();
+        if (ret < 0) {
+            Kprintf("ms_drv/ms_drv.c:%s:Block device Open Error:0x%x\n", "ms_driver", ret);
+            return ret;
+        }
+    }
+    return func_000075CC(D_0001B088);
+}
+
+#undef ALIGN4_PTR
 #else
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006240);
 #endif
