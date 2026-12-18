@@ -2497,7 +2497,54 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000F394);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000101A8);
 
+#if FW_VERSION == 100
+extern "C" {
+    s32 func_00017AEC(s32, s32);
+    void _ZN3paf8PhXmList8SelectInEfff(paf::PhXmList *, float, float, float);
+    void _ZN3paf8PhXmList12AnimIconStopEi(paf::PhXmList *, s32);
+    void _ZN3paf8PhXmList10SetItemNumEi(paf::PhXmList *, s32);
+    void _ZN3paf8PhXmList6RedrawEi(paf::PhXmList *, s32);
+    s32 func_00003E74(s32);
+    void func_00005894(paf::PhWidget *, paf::PhTimer *, s32, void *);
+}
+
+extern "C" void func_000108B4(void) {
+    D_000613D0++;
+    s32 count = func_000166C4(D_00061E34, D_00061E14);
+    s32 cur = func_00017AEC(D_00061E34, D_00061E14);
+    paf::PhXmList *list = WIDGET_CAST_50F0(paf::PhXmList, ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 + 1));
+    if (D_000613D0 > 0) {
+        paf::PhXmList *prev = WIDGET_CAST_50F0(paf::PhXmList, ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0));
+        func_00003600(prev);
+        prev->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0 - 1].pos1);
+        _ZN3paf8PhXmList8SelectInEfff(prev, 200.0f, 48.0f, 6.0f);
+        _ZN3paf8PhXmList12AnimIconStopEi(prev, D_00061E18);
+        if (D_000613D0 >= 2) {
+            paf::PhWidget *prev2 = ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 - 1);
+            prev2->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0 - 1].pos2);
+        } else {
+            D_00061E08->fn18(4);
+        }
+    } else {
+        s32 mode = func_00014020(D_00061E14);
+        D_00061E08->fn18(D_00061358);
+        ((void (**)(s32, s32, float)) D_00061E08)[8](2, func_00003E74(mode), 99.9f);
+        s32 item = func_00016850(D_00061E34, D_00061E14, cur);
+        list->SetTimeout(0, 1000.0f, func_00005894, (void *) item);
+    }
+    _ZN3paf8PhXmList10SetItemNumEi(list, count > 1 ? count : 1);
+    if (cur > 0) {
+        _ZN3paf8PhXmList6RedrawEi(list, cur);
+    }
+    _ZN3paf8PhXmList7FocusInEf(list, 0.0f);
+    ((void (*)(paf::PhXmList *, s32, s32)) (*(void ***) list)[0xB8 / 4])(list, 0, 0);
+    list->SetPos(D_00061D20[D_000613D0].pos3);
+    list->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0].pos0);
+    list->SetAnim(0x1000003, 200.0f, 0.0f, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000108B4);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00010C84);
 
