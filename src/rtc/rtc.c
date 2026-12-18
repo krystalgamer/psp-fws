@@ -61,7 +61,93 @@ INCLUDE_ASM("nonmatchings/rtc", func_00000000_v300);
 INCLUDE_ASM("nonmatchings/rtc", alarmCallback);
 #endif
 
+#if FW_VERSION == 100
+s32 sceRtcSynchronize(void) {
+    pspTime date;
+    u64 scratch;
+    u64 baseTick;
+    u32 clock;
+    u64 tickOffset;
+    u64 secureTickOffset;
+    u64 secureBaseTick;
+    u32 alarm;
+    u64 alarmTick;
+    u64 clockUs;
+    s64 sysTime;
+    s32 ret;
+    s32 intr;
+
+    sceSysconReadScratchPad(8, &g_rtc.clockAdjust, 4);
+
+    ret = sceSysconReadScratchPad(0x10, &scratch, 8);
+    if (ret < 0) {
+        return ret;
+    }
+    if (scratch == 0) {
+        u32 cpTime = sceKernelDipswCpTime();
+        g_rtc.tickValid = 0;
+        if (cpTime == 0) {
+            return 0;
+        }
+        sceRtcSetTime_t(&date, cpTime);
+        sceRtcGetTick(&date, &baseTick);
+        sceRtcSetCurrentTick(&baseTick);
+    } else {
+        baseTick = (scratch & 0xFFFFFFFFFFULL) << 19;
+    }
+
+    ret = sceSysconReadClock(&clock);
+    if (ret < 0) {
+        return ret;
+    }
+
+    clockUs = (u64)clock * 500000ULL;
+    sysTime = sceKernelGetSystemTimeWide();
+    sceRtcTickAddMicroseconds(&tickOffset, &baseTick, clockUs);
+    sceRtcTickAddMicroseconds(&tickOffset, &tickOffset, -sysTime);
+
+    ret = sceSysconReadScratchPad(0x18, &scratch, 8);
+    if (ret < 0) {
+        return ret;
+    }
+    if (scratch == 0) {
+        g_rtc.secureTickValid = 0;
+        secureBaseTick = 0;
+    } else {
+        secureBaseTick = (scratch & 0xFFFFFFFFFFULL) << 19;
+        g_rtc.secureTickValid = 1;
+        sceRtcTickAddMicroseconds(&secureTickOffset, &secureBaseTick, clockUs);
+        sceRtcTickAddMicroseconds(&secureTickOffset, &secureTickOffset, -sysTime);
+    }
+
+    ret = sceSysconReadAlarm(&alarm);
+    if (ret < 0) {
+        return ret;
+    }
+    if (alarm == 0xFFFFFFFFU) {
+        alarmTick = 0;
+    } else {
+        sceRtcTickAddSeconds(&alarmTick, &baseTick, alarm >> 1);
+        if (alarm & 1) {
+            sceRtcTickAddMicroseconds(&alarmTick, &alarmTick, 500000);
+        }
+    }
+
+    intr = sceKernelCpuSuspendIntr();
+    g_rtc.alarmTick = alarmTick;
+    g_rtc.clockUs = clockUs;
+    g_rtc.sysTimeAtSync = sysTime;
+    g_rtc.baseTick = baseTick;
+    g_rtc.secureBaseTick = secureBaseTick;
+    g_rtc.tickOffset = tickOffset;
+    g_rtc.secureTickOffset = secureTickOffset;
+    g_rtc.tickValid = 1;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSynchronize);
+#endif
 
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetCurrentTick);
 
