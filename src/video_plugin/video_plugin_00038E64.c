@@ -696,11 +696,131 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003AB08);
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003ABF0);
 #endif
 
+#if FW_VERSION == 100
+struct Entry3AC80 {
+    long f0;
+    s32 f4;
+    s32 f8;
+    u8 flag;
+    u8 pad[7];
+};
+struct Obj3AC80 {
+    u8 pad0[0x14C];
+    s32 arr14C[41];
+    Entry3AC80 entries[22];
+    u8 pad3A8[0x24];
+    s32 curIdx;
+};
+struct Out3AC80 {
+    s32 langHi;
+    s32 langLo;
+    s32 cur;
+    s32 total;
+    long extra;
+    bool isFirst;
+};
+
+extern "C" s32 func_0003AC80(Obj3AC80 *self, Out3AC80 *out) {
+    s32 ret = 0;
+    if (self->arr14C[0] == 0 || self->arr14C[1] == 0) {
+        ret = 0x501;
+        out->cur = 1;
+        out->total = 0;
+        out->langHi = 0;
+        out->langLo = 0;
+        out->isFirst = false;
+    } else {
+        s32 cur = self->curIdx;
+        s32 start = 0;
+        if (cur != -1) {
+            start = cur + 1;
+            if (self->arr14C[start] == 0) {
+                start = 0;
+            }
+        }
+        out->langHi = 0;
+        s32 i = start;
+        while (self->arr14C[start] != 0) {
+            if (self->entries[i].flag != 0) {
+                out->langHi = ((u8 *)&self->arr14C[i])[1];
+                out->langLo = ((u8 *)&self->arr14C[i])[0];
+                out->extra = self->entries[i].f0;
+                out->isFirst = (i == 0);
+                out->cur = self->entries[i].f4;
+                out->total = self->entries[i].f8;
+                break;
+            }
+            i++;
+        }
+        if (out->langHi == 0) {
+            for (i = 0; (u32)i < (u32)start; i++) {
+                if (self->entries[i].flag != 0) {
+                    out->langHi = ((u8 *)&self->arr14C[i])[1];
+                    out->langLo = ((u8 *)&self->arr14C[i])[0];
+                    out->extra = self->entries[i].f0;
+                    out->isFirst = (i == 0);
+                    out->cur = self->entries[i].f4;
+                    out->total = self->entries[i].f8;
+                    break;
+                }
+            }
+            if (out->langHi == 0) {
+                ret = 0x501;
+                out->cur = 0;
+                out->total = 0;
+                out->langHi = 0;
+                out->langLo = 0;
+                out->isFirst = false;
+            }
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003AC80);
+#endif
+
+#if FW_VERSION == 100
+struct Entry28C {
+    long f0;
+    s32 f4;
+};
+struct Obj3AE08 {
+    u8 pad0[0x16C];
+    s32 arr16C[72];
+    Entry28C entries28C[41];
+    u8 pad3D4[4];
+    s32 curIdx2;
+};
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003AE08);
 
+extern "C" s32 func_0003AEB0(Obj3AE08 *self, Out3AC80 *out) {
+    s32 ret = 0;
+    if (self->arr16C[0] == 0 || self->arr16C[1] == 0) {
+        ret = 0x501;
+        out->total = 0;
+        out->langHi = 0;
+        out->langLo = 0;
+        out->isFirst = false;
+    } else {
+        s32 idx = 0;
+        if (self->curIdx2 != -1) {
+            idx = self->curIdx2;
+        }
+        out->langHi = ((u8 *)&self->arr16C[idx])[1];
+        out->langLo = ((u8 *)&self->arr16C[idx])[0];
+        out->isFirst = (idx == 0);
+        out->extra = self->entries28C[idx].f0;
+        out->total = self->entries28C[idx].f4;
+    }
+    return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003AE08);
+
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003AEB0);
+#endif
 
 // symbol: func_0003AF34
 
