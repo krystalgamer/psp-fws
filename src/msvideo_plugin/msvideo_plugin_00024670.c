@@ -40,9 +40,15 @@ void func_00024758(void) {
 
 }
 
+#if FW_VERSION == 100
+s32 func_0001D340(s32 arg0, s32 arg1, s32 arg2) {
+    func_00024940(arg1, arg0, arg2 & 0xFFFF);
+}
+#else
 void func_0001D340(s32 arg0, s32 arg1, s32 arg2) {
     func_00024940(arg1, arg0, arg2 & 0xFFFF);
 }
+#endif
 
 void func_0001D368(s32 arg0, s32 arg1) {
     func_0002499C(arg1, arg0);
@@ -219,7 +225,12 @@ s32 func_0001D7C8(s32 a) {
     return r;
 }
 
+#if FW_VERSION == 100
+s32 func_0001D800(void *arg0, s32 arg1) {
+    (void) arg1;
+#else
 s32 func_0001D800(void *arg0) {
+#endif
     func_000263E8(M2C_FIELD(arg0, s32 *, 4));
     return 1;
 }
