@@ -948,7 +948,43 @@ void func_00024CB8(struct Unk_func_00024CB8_0 *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+extern char D_000311B8[], D_000311C4[], D_000311EC[], D_00031200[];
+extern vec4 D_00025620[];
+
+struct Sub10_24CFC {
+    u8 pad0[0x28];
+    s32 f28;
+};
+struct Item24CFC {
+    u8 pad0[0x10];
+    Sub10_24CFC *p10;
+};
+struct Obj24CFC {
+    u8 pad0[4];
+    Item24CFC *item;
+    paf::PhWidget *w;
+    s32 idx;
+};
+
+extern "C" void func_00024CFC(void *arg0) {
+    Obj24CFC *self = (Obj24CFC *) arg0;
+    self->w->SetStyle((self->idx << 16) | 3, 0x19, 3);
+    self->w->SetStyle((self->idx << 16) | 0x10, 0x19, 3);
+    self->w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_000311B8), (self->idx << 16) | 3);
+    self->w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_000311C4), (self->idx << 16) | 0x10);
+    Quad dt = func_0001A6C8(self->item);
+    self->w->vfunc84((self->idx << 16) | 0xC, 0x13, D_00025620[((PhDateTime *) &dt)->month - 1]);
+    self->w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_000311EC), self->idx << 16);
+    self->w->SetStyle((self->idx << 16) | 0xE, 0x19, 0);
+    self->w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00031200), (self->idx << 16) | 0xE);
+    if (self->item->p10->f28 >= 4) {
+        func_0001A8A8((s32) self->item, (s32) func_00024FA0, (s32) self);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00024CFC);
+#endif
 
 void func_00024FA0(s32 arg0, M2C_UNK arg1) {
     func_00024FC4(arg1, arg0);

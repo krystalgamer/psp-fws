@@ -4502,7 +4502,7 @@ void func_00024BD0(void);
 void func_00024C30(void);
 void func_00024C4C(struct Unk_func_00024C4C_0 *arg0, struct Unk_vt_func_00024C4C_arg1 **arg1);
 void func_00024CB8(struct Unk_func_00024CB8_0 *arg0);
-M2C_UNK func_00024CFC(void *);
+void func_00024CFC(void *);
 void func_00024FA0(s32 arg0, M2C_UNK arg1);
 s32 func_00024FC4(s32 arg0, s32 arg1);
 void func_0002522C(struct Unk_func_0001036C_0 *arg0);
