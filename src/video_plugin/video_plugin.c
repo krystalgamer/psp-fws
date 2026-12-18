@@ -2413,7 +2413,84 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000054D4);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin", func_000043BC);
+extern "C" void func_0000D9F8(void *, s32);
+extern "C" void func_000036BC(void);
+extern "C" void vsh_58925420(void);
+extern "C" void sceVshCommonUtil_2B8B7775(s32, void *, s32);
+extern const char D_00040D90[];
+
+struct ResumeInfo43BC {
+    s32 f0;
+    u8 f4[0x14];
+    s32 f18;
+    u8 f1C;
+    u8 pad1D[3];
+};
+
+struct Iface43BC {
+    u8 pad0[0x20];
+    void (*fn20)(s32, s32, float);
+    void (*fn24)(s32, float);
+};
+
+extern "C" void func_000043BC(void) {
+    u8 buf0[0x40];
+    u8 buf1[0x100];
+    ResumeInfo43BC info;
+    s32 len;
+
+    if (D_00045A38 != 0) {
+        if (func_0000D48C((s32) D_00045A38) == 0) {
+            if (func_0000E84C((s32) D_00045A38) != 1) {
+                func_0000D9F8(D_00045A38, 0);
+            }
+            func_0000D4C8((s32) D_00045A38);
+        }
+    }
+    func_000036BC();
+    if (D_00045A38 != 0) {
+        len = 0;
+        if (((s32 (*)(void *, void *)) func_0000D30C)(D_00045A38, buf0) == 0 &&
+            ((s32 (*)(void *, void *, s32 *)) func_0000D384)(D_00045A38, buf1, &len) == 0) {
+            info.f0 = func_0000D3FC(D_00045A38);
+            info.f18 = len;
+            sce_paf_private_memcpy(info.f4, (void *) func_0000D484((s32) D_00045A38), 0x11);
+            info.f1C = 1;
+            sceVshCommonUtil_2B8B7775(2, &info, 0x20);
+            sceVshCommonUtil_2B8B7775(3, buf0, 0x34);
+            sceVshCommonUtil_2B8B7775(4, buf1, 0x40);
+            sceVshCommonUtil_2B8B7775(5, buf1 + 0x40, 0x40);
+            sceVshCommonUtil_2B8B7775(6, buf1 + 0x80, 0x40);
+            sceVshCommonUtil_2B8B7775(7, buf1 + 0xC0, 0x40);
+        } else {
+            info.f0 = func_0000D3FC(D_00045A38);
+            info.f1C = 1;
+            sceVshCommonUtil_2B8B7775(2, &info, 0x20);
+        }
+    }
+    ((void (*)(void)) func_00002084)();
+    D_00045A30 = 0;
+    paf::View *v = paf::View::Find(D_00040D90);
+    if (v != 0) {
+        paf::View::Unload(v, (void (*)(const char *)) func_00003F9C);
+    }
+    vsh_58925420();
+    D_00045A1C = 0;
+    v = (paf::View *) paf::View::Find((const char *) &D_0004095C);
+    if (v != 0) {
+        Iface43BC *iface = (Iface43BC *) v->GetInterface(1);
+        if (iface != 0) {
+            iface->fn20(3, 0, 99.9f);
+        }
+    }
+    v = (paf::View *) paf::View::Find((const char *) &D_00040A98);
+    if (v != 0) {
+        Iface43BC *iface = (Iface43BC *) v->GetInterface(1);
+        if (iface != 0) {
+            iface->fn24(1, 0.0f);
+        }
+    }
+}
 
 extern "C" void f_000045E0(s32 a0, u16 *a1) __asm__("func_000045E0");
 

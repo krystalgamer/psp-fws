@@ -3186,7 +3186,91 @@ s32 func_00012394(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000123E4);
 
+#if FW_VERSION == 100
+struct Sub2C_126E4 {
+    s32 f0;
+    s32 f4;
+};
+struct Obj45B04_126E4 {
+    u8 pad0[0x10];
+    u8 f10;
+    u8 pad11[0xF];
+    paf::PhDispatcher *f20;
+    s32 f24;
+    s32 f28;
+    Sub2C_126E4 *f2C;
+    u8 pad30[8];
+    s32 f38;
+};
+struct Evt126E4 {
+    s32 f0;
+    s32 f4;
+    u8 key;
+    u8 flags;
+    u8 padA[2];
+};
+
+extern "C" void func_000022CC(s32);
+
+extern "C" void func_000126E4(void *arg0, Evt126E4 *evt) {
+    if ((*(u32 *) ((u8 *) evt + 8) >> 8) & 0x80) {
+        return;
+    }
+    Obj45B04_126E4 *g = (Obj45B04_126E4 *) D_00045B04;
+    if (g == 0 || g->f24 == 0 || g->f38 != 0) {
+        return;
+    }
+    if (g->f2C != 0 && func_00010E4C((KO10E4C *) g->f2C, (paf::PhEvent *) evt) != 0) {
+        Obj45B04_126E4 *g2 = (Obj45B04_126E4 *) D_00045B04;
+        if ((g2->f2C->f4 & 5) != 0 && g2->f20 != 0) {
+            g2->f20->SetEventIgnore(0x90, 0.0f, true);
+        }
+        return;
+    }
+    s32 player = ((Obj45B04_126E4 *) D_00045B04)->f24;
+    func_000116B4();
+    switch (evt->key) {
+    case 27:
+    case 28:
+        if (((Obj45B04_126E4 *) D_00045B04)->f10 != 0) {
+            func_00011D70();
+        }
+        break;
+    case 5:
+    case 6:
+        func_00011524();
+        func_000022CC(1);
+        break;
+    case 7:
+        func_00011524();
+        if (func_0000D48C(player) == 0) {
+            if (func_0000E84C(player) == 0) {
+                func_0000D6FC(player);
+            } else {
+                func_0000D56C(player);
+            }
+            func_0000D4C8(player);
+        }
+        break;
+    case 29:
+        func_00011524();
+        if (func_0000FD34() != 0) {
+            func_00011D70();
+        }
+        break;
+    case 30:
+        func_00011524();
+        func_0000E170(player);
+        break;
+    case 31:
+        func_00011524();
+        func_0000E02C(player);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000126E4);
+#endif
 
 extern "C" s32 func_00010F58(s32 a, s32 b);
 extern "C" void q_sei(s32 t, s32 a, float f, s32 b) __asm__("_ZN3paf12PhDispatcher14SetEventIgnoreEifb");
