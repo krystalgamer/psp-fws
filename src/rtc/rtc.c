@@ -753,7 +753,79 @@ s32 sceRtcGetTime_t(const pspTime *date, u32 *time) {
 INCLUDE_ASM("nonmatchings/rtc", sceRtcGetTime_t);
 #endif
 
+#if FW_VERSION == 100
+s32 sceRtcSetTick(pspTime *date, const u64 *tick) {
+    u32 oldK1 = shiftK1();
+    u64 t;
+    s32 days;
+    s32 sec;
+    s32 year;
+    s32 month;
+    s32 leap;
+
+    if ((k1IsUserMode() && IS_USER_ADDR(date) == 0) || (k1IsUserMode() && IS_USER_ADDR(tick) == 0)) {
+        setK1(oldK1);
+        return (s32)0x80000023;
+    }
+
+    t = *tick;
+    days = t / 86400000000ULL;
+    t -= (s64)days * 86400000000ULL;
+    sec = t / 1000000ULL;
+    date->microseconds = t - (s64)sec * 1000000;
+    date->seconds = sec % 60;
+    sec /= 60;
+    date->minutes = sec % 60;
+    sec /= 60;
+    date->hour = sec % 24;
+
+    year = 1;
+    if (days >= 146097) {
+        s32 n = days / 146097;
+        days -= n * 146097;
+        year += n * 400;
+    }
+    if (days >= 36524) {
+        year += (days / 36524) * 100;
+        days %= 36524;
+        if (days == 0) {
+            days = 365;
+            year--;
+        }
+    }
+    if (days >= 1461) {
+        year += (days / 1461) * 4;
+        days %= 1461;
+    }
+    while (1) {
+        if (sceRtcIsLeapYear(year)) {
+            if (days < 366)
+                break;
+            days -= 366;
+        } else {
+            if (days < 365)
+                break;
+            days -= 365;
+        }
+        year++;
+    }
+    date->year = year;
+
+    leap = sceRtcIsLeapYear(year);
+    month = 0;
+    while (days >= g_daysInMonth[leap][month]) {
+        days -= g_daysInMonth[leap][month];
+        month++;
+    }
+    date->month = month + 1;
+    date->day = days + 1;
+
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetTick);
+#endif
 
 #if FW_VERSION == 100
 s32 sceRtcGetTick(const pspTime *date, u64 *tick) {
