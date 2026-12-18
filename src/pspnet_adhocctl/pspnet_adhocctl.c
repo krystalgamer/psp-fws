@@ -2267,8 +2267,112 @@ end:
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000051D0);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern const unsigned char D_00006140[3] __attribute__((aligned(4)));
+extern struct gm_channel D_00006BAC[3];
+extern unsigned char D_00006FD4[0xA80];
+
+int func_00003ED4(const int *num, unsigned char *out_ch, unsigned char *out_slot)
+{
+    struct scan_req req;
+    int size;
+    int unk;
+    int ch_param;
+    int ret;
+    struct gm_bss *bss;
+    unsigned int mask = 0;
+    int i, j;
+
+    __builtin_memset(&req, 0, sizeof(req));
+    req.type = 2;
+    __builtin_memcpy(req.channels, D_00006140, 3);
+    req.unk3C = 1;
+    req.unk44 = 6;
+    req.unk48 = 500;
+    req.unk40 = 0;
+
+    __builtin_memset(D_00006FD4, 0, sizeof(D_00006FD4));
+    size = sizeof(D_00006FD4);
+    unk = 0;
+    ret = sceNetConfig80211ScanRequest(D_00006284, &req, &size, (struct scan_entry *)D_00006FD4, &unk);
+    if (ret < 0)
+        goto end;
+
+    __builtin_memset(D_00006BAC, 0, sizeof(D_00006BAC));
+    if (size != 0) {
+        for (bss = (struct gm_bss *)D_00006FD4; bss != NULL; bss = bss->next) {
+            if (bss->unk2C == 2 && bss->unk4E == 2) {
+                for (i = 0; i < 3; i++) {
+                    if (bss->channel == D_00006140[i])
+                        break;
+                }
+                if (ch_param == 3)
+                    continue;
+                if (bss->unk51 < 15)
+                    continue;
+                if (bss->unk51 + bss->unk52 * (bss->unk50 - 1) >= 256)
+                    continue;
+                for (j = 0; j < bss->unk50; j++) {
+                    int slot = (bss->unk51 + bss->unk52 * j - 15) / 8;
+                    D_00006BAC[i].bits |= (1 << slot);
+                }
+                D_00006BAC[i].count += bss->unk50;
+            }
+        }
+    }
+
+    ret = sceUtilityGetSystemParamInt(2, &ch_param);
+    if (ret < 0)
+        goto end;
+    if (ch_param != 11 && ch_param != 6 && ch_param != 1)
+        ch_param = 0;
+
+    for (i = 0; i < *num; i++) {
+        mask |= (1 << i);
+    }
+
+    while (1) {
+        int best = -1;
+        int best_cnt = 0;
+
+        for (i = 0; i < 3; i++) {
+            if (D_00006BAC[i].used == 1)
+                continue;
+            if (ch_param != 0 && D_00006140[i] != ch_param)
+                continue;
+            if (best == -1) {
+                best = i;
+                best_cnt = D_00006BAC[i].count;
+            } else if (D_00006BAC[i].count < best_cnt) {
+                best = i;
+                best_cnt = D_00006BAC[i].count;
+            }
+        }
+        if (best == -1 || D_00006BAC[best].count + *num > 16) {
+            ret = 0x80410B0D;
+            goto end;
+        }
+
+        for (i = 0; i < 32 - *num; i++) {
+            if ((D_00006BAC[best].bits & (mask << i)) == 0)
+                break;
+        }
+        if (i == 32 - *num) {
+            D_00006BAC[best].used = 1;
+        } else {
+            *out_ch = D_00006140[best];
+            *out_slot = i * 8 + 15;
+            break;
+        }
+    }
+end:
+    return ret;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00003ED4);
+#endif
+
+#if FW_VERSION < 201
 
 int func_000042E4(int value)
 {
