@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 -fno-merge-constants */
 #include "common.h"
 #include "paf_decls.h"
 
@@ -225,7 +226,119 @@ extern "C" s32 func_000B882C(void) {
 INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B882C);
 #endif
 
+#if FW_VERSION == 100
+struct PI4E { s32 a, b; };
+
+extern "C" {
+extern s32 D_001A52BC;
+extern PI4E D_001A3C54[13];
+extern s32 D_001A3CC0;
+extern s32 D_001A3CC4[4];
+extern float D_00138100;
+extern s32 D_00138F94;
+extern s32 D_00138F98;
+void func_000CD048(s32, s32, s32, u32, u32);
+void func_000CD0E4(s32, s32, s32, s32);
+}
+
+extern "C" s32 func_000B8888(s32 *arg0) {
+    if (D_001A52BC != 0) {
+        return 1;
+    }
+    long ax = 0;
+    long ay = 0;
+    u32 mods = 0;
+    u32 buttons = 0;
+    u32 i;
+    if (D_00138F9C != 0) {
+        buttons = ((u32 (*)(void))D_00138F9C)();
+    }
+    if (D_00138FA0 != 0) {
+        ((void (*)(s32 *, s32 *))D_00138FA0)((s32 *)&ax, (s32 *)&ay);
+    }
+    D_001A5280 = buttons;
+    for (i = 0; i < 13; i++) {
+        u32 m = (u32)D_001A3C54[i].b;
+        if (buttons & m) {
+            for (u32 j = 0; j < 4; j++) {
+                if (D_001A3C54[i].a == D_001A3CC4[j]) {
+                    mods |= (1 << j);
+                    buttons &= ~m;
+                    break;
+                }
+            }
+        }
+    }
+    if (arg0 != 0 && *arg0 == 0) goto analog;
+    {
+        u32 rel, press, held, mask;
+        rel = ~buttons & D_001A5284;
+        if (rel != 0) {
+            for (i = 0; i < 13; i++) {
+                mask = (u32)D_001A3C54[i].b;
+                if (rel & mask) {
+                    func_000CD048(0x12, 0, 0, mods, (u32)D_001A3C54[i].a);
+                    D_001A5284 &= ~mask;
+                    ((float *)D_001A5288)[i] = 0.0f;
+                    goto key_sent;
+                }
+            }
+        }
+        press = buttons & ~D_001A5284;
+        if (press != 0) {
+            for (i = 0; i < 13; i++) {
+                mask = (u32)D_001A3C54[i].b;
+                if (press & mask) {
+                    func_000CD048(0x11, 0, 0, mods, (u32)D_001A3C54[i].a);
+                    D_001A5284 |= mask;
+                    ((float *)D_001A5288)[i] = -1.0f;
+                    goto key_sent;
+                }
+            }
+        }
+        held = buttons & D_001A5284;
+        if (held != 0) {
+            for (i = 0; i < 13; i++) {
+                if (held & (u32)D_001A3C54[i].b) {
+                    if (((float *)D_001A5288)[i] < 0.0f) {
+                        ((float *)D_001A5288)[i] -= D_00138100;
+                        if (((float *)D_001A5288)[i] <= -200.0f) {
+                            func_000CD048(0x11, 0, 0, mods | 0x80, (u32)D_001A3C54[i].a);
+                            ((float *)D_001A5288)[i] = 0.0f;
+                            goto key_sent;
+                        }
+                    } else {
+                        ((float *)D_001A5288)[i] += D_00138100;
+                        if (((float *)D_001A5288)[i] >= 49.90000153f) {
+                            func_000CD048(0x11, 0, 0, mods | 0x80, (u32)D_001A3C54[i].a);
+                            ((float *)D_001A5288)[i] = 0.0f;
+                            goto key_sent;
+                        }
+                    }
+                }
+            }
+        }
+        goto analog;
+    key_sent:
+        if (arg0 != 0) {
+            *arg0 = 0;
+        }
+    }
+analog:
+    if (D_00138F94 != 0) {
+        if (ax * ax > D_001A3CC0 || ay * ay > D_001A3CC0) {
+            func_000CD0E4(0x21, ax, ay, 0);
+            D_00138F98 = 1;
+        } else if (D_00138F98 == 1) {
+            func_000CD0E4(0x22, 0, 0, 0);
+            D_00138F98 = 0;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B8888);
+#endif
 
 s32 func_000B8C4C(void) {
     return 1;
@@ -273,9 +386,7 @@ INCLUDE_ASM("nonmatchings/paf_0B8224", InputDevice_PspPad_DisableAnalog);
 #endif
 
 #if FW_VERSION == 100
-struct PI4E { s32 a, b; };
 extern s32 D_001A52C0;
-extern PI4E D_001A3C54[13];
 extern "C" void InputDevice_PspPad_SetKeyAssign(s32 f);
 extern "C" void InputDevice_PspPad_SetKeyAssign(s32 f) {
     s32 p = 0x2000, q = 0x4000;
