@@ -357,6 +357,148 @@ INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00019BD0);
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_0000CCA8);
 
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_0000CF20);
+#elif FW_VERSION == 100
+struct Buf7AF4 { void *ptr; u32 size; };
+struct ImgExt7AF4 {
+    s32 w; s32 h;
+};
+struct ImgExtL7AF4 { long w; long h; };
+struct ImgRect7AF4 {
+    s32 x; s32 y; long w; long h;
+};
+struct ImgAttr7AF4 {
+    ImgExt7AF4 ext;
+    u8 pad8[0x30];
+    ImageMode mode38;
+    s32 order3C;
+    u8 pad40[8];
+    u16 align48;
+};
+struct Img7AF4 {
+    u8 pad0[4];
+    ImgRect7AF4 rect4;
+    u8 pad14[0x18];
+    ImgAttr7AF4 attr2C;
+    u8 pad76[4];
+    s32 clutMode7C;
+};
+
+struct Global7AF4 {
+    u32 pad0;
+    struct { u8 pad0[0x1B4]; void *pool1B4; } *fw4;
+};
+
+extern "C" Img7AF4 *_ZN3paf5Image4OpenEPvjS1_NS_11ImageFormatE(void *, u32, void *, s32);
+extern "C" void _ZN3paf5Image4LoadEb(Img7AF4 *, bool);
+extern "C" void _ZN3paf5Image6UnLoadEv(Img7AF4 *);
+extern "C" void _ZN3paf5ImageD1Ev(Img7AF4 *);
+extern "C" Buf7AF4 _ZN3paf5Image8ToBufferEb(Img7AF4 *, bool);
+extern "C" Buf7AF4 _ZN3paf5Image12ToCLUTBufferEb(Img7AF4 *, bool);
+extern "C" void _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(void *, void *, s32, s32, s32, s32, bool, s32);
+extern "C" s32 _ZNK3paf11SurfaceBase13PixelsToBytesEi(void *, s32);
+extern "C" void _ZN3paf7Surface4CopyEiPKv10ImageOrderi(void *, s32, const void *, s32, s32);
+extern "C" void _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(void *, void *, s32, s32);
+extern "C" void _ZN3paf11SurfaceCLUT4CopyEPv(void *, void *);
+extern "C" void _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE(void *, void *);
+
+struct Rc7AF4 {
+    virtual void v0();
+    virtual void v4();
+    s32 ref;
+};
+
+struct ClutPtr7AF4 {
+    Rc7AF4 *p;
+    ClutPtr7AF4(Rc_00008020 *x) {
+        new (this) paf::SurfaceRCPtr<Rc_00008020>(x);
+    }
+    ~ClutPtr7AF4() {
+        if (p != 0) {
+            if (--p->ref <= 0) {
+                p->v4();
+            }
+        }
+    }
+    void operator=(Rc_00008020 *x) {
+        *(paf::SurfaceRCPtr<Rc_00008020> *)this = x;
+    }
+};
+
+extern "C" s32 func_00007AF4(void *outSurf_v, void *buf, u32 size) {
+    paf::SurfaceRCPtr<paf::Surface> *outSurf = (paf::SurfaceRCPtr<paf::Surface> *)outSurf_v;
+    Img7AF4 *img = _ZN3paf5Image4OpenEPvjS1_NS_11ImageFormatE(buf, size, 0, 1);
+    if (img == 0) {
+        *outSurf = 0;
+        return -1;
+    }
+    _ZN3paf5Image4LoadEb(img, true);
+    ImgAttr7AF4 *attr = &img->attr2C;
+    ImgExt7AF4 ext;
+    { ImgExt7AF4 t = attr->ext; ext = t; }
+    Buf7AF4 b = _ZN3paf5Image8ToBufferEb(img, true);
+    u16 align = attr->align48;
+    paf::Surface *surf = (paf::Surface *)operator new(0x78);
+    ImgRect7AF4 *sub4 = &img->rect4;
+    ImgExt7AF4 w1;
+    { ImgExt7AF4 w2 = attr->ext; w1 = w2; }
+    ImgExt7AF4 h1, h2;
+    ImgExtL7AF4 r1, r2;
+    void *pool;
+    ImageMode mode;
+    pool = ((Global7AF4 *)&D_0001157C)->fw4->pool1B4;
+    mode = attr->mode38;
+    h2 = attr->ext; h1 = h2;
+    r2.w = sub4->w; r2.h = sub4->h; r1 = r2;
+    _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
+        surf,
+        pool,
+        w1.w,
+        h1.h,
+        (s32)mode,
+        2,
+        false,
+        r1.h);
+    *outSurf = surf;
+    paf::Surface *s = *(paf::Surface **)outSurf;
+    if (__builtin_expect(s != 0, 0)) {
+        s32 order = attr->order3C;
+        s32 rowBytes = _ZNK3paf11SurfaceBase13PixelsToBytesEi(s, ext.w);
+        s32 pitch = ((rowBytes + align - 1) / align) * align;
+        _ZN3paf7Surface4CopyEiPKv10ImageOrderi(s, 0, b.ptr, order, pitch);
+    }
+    if ((u32)(attr->mode38 - 4) < 4) {
+        Buf7AF4 cb = _ZN3paf5Image12ToCLUTBufferEb(img, true);
+        if (cb.ptr != 0) {
+            ClutPtr7AF4 clut(0);
+            switch (img->clutMode7C) {
+                case 0:
+                case 1:
+                case 2: {
+                    Rc_00008020 *c = (Rc_00008020 *)operator new(0x28);
+                    _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(c, ((Global7AF4 *)&D_0001157C)->fw4->pool1B4, img->clutMode7C, cb.size >> 1);
+                    clut = c;
+                    break;
+                }
+                case 3: {
+                    Rc_00008020 *c = (Rc_00008020 *)operator new(0x28);
+                    _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(c, ((Global7AF4 *)&D_0001157C)->fw4->pool1B4, img->clutMode7C, cb.size >> 2);
+                    clut = c;
+                    break;
+                }
+            }
+            if (clut.p != 0) {
+                _ZN3paf11SurfaceCLUT4CopyEPv(clut.p, cb.ptr);
+            }
+            _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE(*(void **)outSurf, &clut);
+        }
+    }
+    if (img != 0) {
+        _ZN3paf5Image6UnLoadEv(img);
+        _ZN3paf5ImageD1Ev(img);
+        operator delete(img);
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00007AF4);
 #endif
