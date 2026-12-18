@@ -500,25 +500,9 @@ extern "C" s32 func_00068F38(u8 *self, s32 id, s32 v) {
 INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00068F38);
 #endif
 
-#if FW_VERSION == 100
-extern "C" s32 func_00068F88(u8 *self, s32 id, bool *out0) {
-    register bool *out __asm__("$6") = out0; /* stand-in */
-    register s32 r __asm__("$3") = 0; /* stand-in */
-    if (id == 0x30) {
-        *(u8 *)out = self[0x330];
-    } else if (id == 0x31) {
-        *(u8 *)out = self[0x331];
-    } else {
-        r = (s32) _ZN3paf8PhWidget8GetStyleEiRb(self, id, out);
-    }
-    return r;
-}
-#else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00068F88);
-#endif
 
 #if FW_VERSION == 100
-extern "C" int func_00068FD4_s92(int *p, int a, int *b) __asm__("func_00068FD4");
 extern "C" int func_00068FD4_s92(int *p, int a, int *b) {
     if (a == 0xE) { *b = p[0x350 / 4]; return 0; }
     return (int)(((paf::PhWidget *)(p))->GetStyle(a, *(int *)(b)));
@@ -724,7 +708,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00080D14);
 #endif
 
 #if FW_VERSION == 100
-extern "C" int g_000695A0(int *, int, int) __asm__("scePaf_DB230BE1");
+extern "C" int g_000695A0(int *, int, int);
 extern "C" int func_000695A0(int *p, int a, int c);
 extern "C" int func_000695A0(int *p, int a, int c) {
     if ((unsigned short)c == 8) {

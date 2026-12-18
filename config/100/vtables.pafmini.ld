@@ -230,3 +230,5 @@ _ZN10PhSPrim_Sp8SetStyleEib = func_000551B8;
 _ZN10PhSPrim_Sp8SetStyleEif = func_00055204;
 func_00067C90 = _ZN11PhSpin_CtorC2EPN3paf8PhWidgetEPNS0_8PhAppearE;
 func_00067FB0 = _ZN11PhSpin_CtorC1EPN3paf8PhWidgetEPNS0_8PhAppearE;
+func_00068FD4 = func_00068FD4_s92;
+g_000695A0 = scePaf_DB230BE1;
