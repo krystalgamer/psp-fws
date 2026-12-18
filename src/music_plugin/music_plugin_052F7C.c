@@ -614,7 +614,161 @@ extern "C" s32 func_00053C04(s32 self_raw, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_052F7C", func_00053CB8);
+extern u16 D_00061CBC;
+extern u16 D_00061CBE;
+extern u16 D_00061CC0;
+extern u16 D_00061CC2;
+extern u16 D_00061CC4;
+extern u16 D_00061CC6;
+extern u16 D_00061CC8;
+extern u16 D_00061CCA;
+
+struct Iface53CB8 {
+    virtual void v0();
+};
+struct BaseA53CB8 {
+    virtual void va();
+};
+struct BaseB53CB8 {
+    virtual void vb();
+};
+struct Derived4_53CB8 : BaseA53CB8, Iface53CB8 {};
+struct Derived8_53CB8 : BaseA53CB8, BaseB53CB8, Iface53CB8 {};
+struct Derived0_53CB8 : Iface53CB8 {};
+
+struct Msg53CB8 {
+    s32 type;
+    s32 param;
+    u16 id;
+    u16 flags;
+};
+
+struct Obj53CB8 {
+    u8 pad0[0x8];
+    Derived4_53CB8 *p08;
+    u8 pad0C[0x4];
+    Derived8_53CB8 *p10;
+    u8 pad14[0x4];
+    Derived0_53CB8 *p18;
+    u8 pad1C[0xC];
+    s32 lock28;
+    u8 pad2C[0x4];
+    s32 ev30;
+    u8 pad34[0x4];
+    volatile u16 flags38;
+    u8 pad3A[0xF2];
+    s32 q12C;
+};
+
+extern "C" void func_00053CB8(Obj53CB8 *self, u32 type, Iface53CB8 *src, s32 param) {
+    if (type == 5) {
+        return;
+    }
+    func_0002DC5C(&self->lock28);
+    s32 needNotify = 0;
+    u16 id = 0;
+    Msg53CB8 msg;
+    switch (type) {
+    case 1:
+        if (src == (Iface53CB8 *)self->p08) {
+            self->flags38 |= D_00061CBC;
+            id = 1;
+        } else if (src == (Iface53CB8 *)self->p10) {
+            self->flags38 |= D_00061CBE;
+            id = 2;
+        } else if (src == (Iface53CB8 *)self->p18) {
+            self->flags38 |= D_00061CC0;
+            id = 3;
+        }
+        if (D_00061CC8 == (D_00061CC8 & self->flags38)) {
+            msg.type = 0x20001;
+            msg.param = param;
+            msg.flags = self->flags38;
+            msg.id = id;
+            ((s32 (*)(void *, Msg53CB8))func_00052430)(&self->q12C, msg);
+            needNotify = 1;
+        }
+        break;
+    case 2:
+        if (src == (Iface53CB8 *)self->p08) {
+            self->flags38 &= ~D_00061CBC;
+            self->flags38 &= ~D_00061CC2;
+            id = 1;
+        } else if (src == (Iface53CB8 *)self->p10) {
+            self->flags38 &= ~D_00061CBE;
+            self->flags38 &= ~D_00061CC4;
+            id = 2;
+        } else if (src == (Iface53CB8 *)self->p18) {
+            self->flags38 &= ~D_00061CC0;
+            self->flags38 &= ~D_00061CC6;
+            id = 3;
+        }
+        if ((D_00061CC8 & self->flags38) == 0) {
+            msg.type = 0x20002;
+            msg.param = param;
+            msg.flags = self->flags38;
+            msg.id = id;
+            ((s32 (*)(void *, Msg53CB8))func_00052430)(&self->q12C, msg);
+            needNotify = 1;
+        }
+        break;
+    case 3:
+        if (src == (Iface53CB8 *)self->p08) {
+            self->flags38 |= D_00061CC2;
+            id = 1;
+            msg.type = 0x20005;
+            msg.flags = self->flags38;
+            msg.param = param;
+            msg.id = id;
+            needNotify = 1;
+            ((s32 (*)(void *, Msg53CB8))func_00052430)(&self->q12C, msg);
+        } else if (src == (Iface53CB8 *)self->p10) {
+            self->flags38 |= D_00061CC4;
+            id = 2;
+        } else if (src == (Iface53CB8 *)self->p18) {
+            self->flags38 |= D_00061CC6;
+            id = 3;
+        }
+        if (D_00061CCA == (D_00061CCA & self->flags38)) {
+            msg.type = 0x20003;
+            msg.param = param;
+            msg.flags = self->flags38;
+            msg.id = id;
+            needNotify = 1;
+            ((s32 (*)(void *, Msg53CB8))func_00052430)(&self->q12C, msg);
+        }
+        break;
+    case 4:
+        if (src == (Iface53CB8 *)self->p08) {
+            self->flags38 &= ~D_00061CC2;
+        } else if (src == (Iface53CB8 *)self->p10) {
+            self->flags38 &= ~D_00061CC4;
+        } else if (src == (Iface53CB8 *)self->p18) {
+            self->flags38 &= ~D_00061CC6;
+        }
+        (void)self->flags38;
+        break;
+    case 0xFFFFFFFFU:
+        if (src == (Iface53CB8 *)self->p08) {
+            id = 1;
+        } else if (src == (Iface53CB8 *)self->p10) {
+            id = 2;
+        } else if (src == (Iface53CB8 *)self->p18) {
+            id = 3;
+        }
+        msg.type = -1;
+        msg.param = param;
+        msg.flags = self->flags38;
+        msg.id = id;
+        needNotify = 1;
+        ((s32 (*)(void *, Msg53CB8))func_00052430)(&self->q12C, msg);
+        break;
+    }
+    if (needNotify) {
+        func_0002DA7C(&self->ev30, 2);
+    }
+    func_0002DC98((s32)&self->lock28);
+}
 
 extern "C" void func_00054154(void) {
     s32 x;

@@ -1664,7 +1664,43 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00004964);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" void func_0000AE30(s32, bool);
+
+#define CLOSE_OBJ2A4(g) \
+    do { \
+        Obj2A4 *o = (Obj2A4 *)(g); \
+        if (o && o->f10 && o->v9()) { \
+            Obj2A4 *s = 0; \
+            o->v3(); \
+            if (o->f18 && func_0000EF10(o) == 0) { \
+                s = func_0000EFE4(o); \
+            } \
+            o->f10 = 0; \
+            o->w14 = 0; \
+            if (s && func_0000EF10(s) == 0) { \
+                s->v10(); \
+                s->v6(); \
+            } \
+        } \
+    } while (0)
+
+extern "C" void func_000014C0(bool a0) {
+    CLOSE_OBJ2A4(D_00065E04);
+    CLOSE_OBJ2A4(D_00065E00);
+    CLOSE_OBJ2A4(D_00065DF8);
+    CLOSE_OBJ2A4(D_00065DFC);
+    CLOSE_OBJ2A4(D_00065DF4);
+    CLOSE_OBJ2A4(D_00065DF0);
+    func_00000268();
+    if (D_000496A4) {
+        func_0000AE30(D_000496A4, a0);
+    }
+}
+#undef CLOSE_OBJ2A4
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000014C0);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

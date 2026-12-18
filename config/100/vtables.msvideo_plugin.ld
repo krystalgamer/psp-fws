@@ -79,3 +79,4 @@ _ZN11Cx_000418FCD1Ev = func_000418FC;
 _ZTV14Class_000644E8 = D_000644E8 - 8;
 _ZN5VWStrD1Ev = _ZN12Str_00006A14D1Ev; /* VWStr::~VWStr (the module names its D1 Str_00006A14) */
 _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1ERKS2_ = func_0000D428;
+PRX_ZERO_W = 0;

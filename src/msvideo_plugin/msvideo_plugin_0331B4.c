@@ -976,7 +976,238 @@ s32 func_000296D0(s32 *arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_000296D0);
 #endif
 
+#if FW_VERSION == 100
+struct Obj34D10 {
+    void *mp4;
+    u32 timescale4;
+    u32 duration8;
+    u8 padC[0xC];
+    u32 vidSamples18;
+    void *vidTrack1C;
+    u32 vidTimescale20;
+    u8 pad24[0x2A];
+    u16 width4E;
+    u16 height50;
+    u8 pad52[2];
+    u32 vidW54;
+    u32 vidW58;
+    u8 pad5C[4];
+    u32 audSamples60;
+    void *audTrack64;
+    u32 audTimescale68;
+    u8 pad6C[0x1C];
+    u16 audCh88;
+    u8 pad8A[2];
+    u32 audRate8C;
+    u8 vos90[0x100];
+    u32 vosLen190;
+    s32 state194;
+};
+
+struct TrackInfo34D10 {
+    u32 w0;
+    u32 w4;
+    u32 w8;
+    u8 padC[0x14];
+};
+
+struct VidDesc34D10 {
+    u32 codec0;
+    u32 esds4;
+    u16 width8;
+    u16 heightA;
+    u32 wC;
+    u32 w10;
+    u8 pad14[0xC];
+};
+
+struct AudDesc34D10 {
+    u32 codec0;
+    void *esds4;
+    u16 ch8;
+    u16 padA;
+    u32 rateC;
+};
+
+struct EsdsInfo34D10 {
+    u8 pad0[0x10];
+    u32 len10;
+    u8 pad14[0xC];
+};
+
+extern "C" s32 func_00039508(void *, u32, void **);
+extern "C" s32 func_000367D8(s32, s32, s32, u32 *, u32 *, u32 *, u32 *);
+extern "C" s32 sce_paf_private_memcmp(const void *, const void *, u32);
+
+extern "C" s32 func_00034D10(Obj34D10 *self) {
+    u16 numTracks[8];
+    TrackInfo34D10 trackInfo;
+    VidDesc34D10 vidDesc;
+    AudDesc34D10 audDesc;
+    EsdsInfo34D10 esdsInfo;
+    u8 vosBuf[0x100];
+    u8 pat[0x10];
+    s32 tmp190;
+    u32 rawDur;
+    void *track;
+    u32 sampleCount;
+    u32 tmp1A0;
+    u32 handler;
+    void *stsd;
+    u32 esdsFlag;
+    u32 descCount;
+
+    if (self == 0) {
+        return 1;
+    }
+    if (self->state194 < 0) {
+        return 1;
+    }
+    if (func_0002C2CC(self->mp4, (s32)&tmp190, 2) != 0) {
+        return 1;
+    }
+    if (func_0002C154((s32 *)self->mp4) != 0) {
+        return 1;
+    }
+    if (func_0002C3E4((s32 *)self->mp4, (s32 *)&self->timescale4) != 0) {
+        return 1;
+    }
+    if (func_0002C41C((s32 *)self->mp4, (s32)&rawDur) != 0) {
+        return 1;
+    }
+    if (func_00038A08(rawDur, self->timescale4, 90000, (s32)&self->duration8) != 0) {
+        return 1;
+    }
+    if (func_0002C454((void **)self->mp4, numTracks) != 0) {
+        return 1;
+    }
+
+    s32 hasVid;
+    s32 hasAud;
+    hasAud = 0;
+    hasVid = 0;
+    for (u16 idx = 1; idx <= numTracks[0]; idx++) {
+        if (func_00039508(self->mp4, idx, &track) != 0) {
+            return 1;
+        }
+        if (func_0002C85C((s32)track, (s32)&sampleCount, (s32)&tmp1A0, 5) != 0) {
+            return 1;
+        }
+        if (sampleCount != 1) {
+            continue;
+        }
+        if (func_0002C678((s32)track, (s32 *)&handler) != 0) {
+            return 1;
+        }
+        if (((s32 (*)(void *, s32, void **))func_0002C728)(track, 1, &stsd) != 0) {
+            return 1;
+        }
+        if (handler == 0x76696465) {
+            if (hasVid != 0) {
+                return 5;
+            }
+            hasVid = 1;
+            self->vidTrack1C = track;
+            if (((s32 (*)(void *, TrackInfo34D10 *))func_0002C500)(track, &trackInfo) != 0) {
+                return 1;
+            }
+            if (trackInfo.w8 != 1) {
+                return 5;
+            }
+            if (func_0002C754((s32)stsd, (s32)&vidDesc) != 0) {
+                return 1;
+            }
+            if (vidDesc.codec0 != 0x6D703476) {
+                return 5;
+            }
+            self->width4E = vidDesc.width8;
+            self->vidW54 = vidDesc.wC;
+            self->height50 = vidDesc.heightA;
+            self->vidW58 = vidDesc.w10;
+            if (func_0002C804((s32)vidDesc.esds4, (s32)&esdsFlag) != 0) {
+                return 1;
+            }
+            if (esdsFlag != 0) {
+                return 5;
+            }
+            if (((s32 (*)(void *, u32 *))func_0002C6FC)(self->vidTrack1C, &descCount) != 0) {
+                return 1;
+            }
+            if (descCount >= 2) {
+                return 5;
+            }
+            if (((s32 (*)(void *, u32 *))func_0002C6A4)(self->vidTrack1C, &self->vidTimescale20) != 0) {
+                return 1;
+            }
+            if (func_0002C620((s32)self->vidTrack1C, (s32 *)&self->vidSamples18) != 0) {
+                return 1;
+            }
+            if (func_0002CB04((s32)stsd, (s32)&esdsInfo) != 0) {
+                return 1;
+            }
+            if (func_0002CB30((s32)stsd, (s32)vosBuf) != 0) {
+                return 1;
+            }
+            sce_paf_private_memset(pat, 0, 4);
+            pat[2] = 1;
+            u32 vosLen = 0;
+            for (u8 *p = vosBuf; p <= vosBuf + esdsInfo.len10 - 4; p++) {
+                if (sce_paf_private_memcmp(p, pat, 4) == 0) {
+                    vosLen = esdsInfo.len10 - (u32)(p - vosBuf);
+                    sce_paf_private_memcpy(self->vos90, p, vosLen);
+                    self->vosLen190 = vosLen;
+                    break;
+                }
+            }
+            if (vosLen == 0) {
+                return 5;
+            }
+        } else if (handler == 0x736F756E) {
+            if (hasAud != 0) {
+                return 5;
+            }
+            hasAud = 1;
+            self->audTrack64 = track;
+            if (((s32 (*)(void *, TrackInfo34D10 *))func_0002C500)(track, &trackInfo) != 0) {
+                return 1;
+            }
+            if (trackInfo.w8 != 1) {
+                return 5;
+            }
+            if (func_0002C780((s32)stsd, (s32)&audDesc) != 0) {
+                return 1;
+            }
+            if (audDesc.codec0 != 0x6D703461) {
+                return 5;
+            }
+            self->audCh88 = audDesc.ch8;
+            self->audRate8C = audDesc.rateC;
+            if (func_0002C804((s32)audDesc.esds4, (s32)&esdsFlag) != 0) {
+                return 1;
+            }
+            if (esdsFlag != 0) {
+                return 5;
+            }
+            if (((s32 (*)(void *, u32 *))func_0002C6FC)(self->audTrack64, &descCount) != 0) {
+                return 1;
+            }
+            if (descCount >= 2) {
+                return 5;
+            }
+            if (((s32 (*)(void *, u32 *))func_0002C6A4)(self->audTrack64, &self->audTimescale68) != 0) {
+                return 1;
+            }
+            if (func_0002C620((s32)self->audTrack64, (s32 *)&self->audSamples60) != 0) {
+                return 1;
+            }
+        }
+    }
+
+    return func_000367D8(0, self->timescale4, (s32)self->vidTrack1C, 0, (u32 *)self->pad24, 0, 0) != 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00034D10);
+#endif
 #endif
 
 #if FW_VERSION == 103

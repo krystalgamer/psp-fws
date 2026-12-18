@@ -2361,7 +2361,103 @@ extern "C" void func_000036BC(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+struct Alloc3764 {
+    ~Alloc3764() {}
+};
+struct StrWrap3764 {
+    Str_00001834 s;
+    s32 len;
+    s32 cap;
+    inline StrWrap3764(const Alloc3764 & = Alloc3764()) : len(0) {
+        s.buf = (char *) &PRX_ZERO;
+    }
+    inline StrWrap3764(const char *p, const Alloc3764 & = Alloc3764()) {
+        s.buf = (char *) &PRX_ZERO;
+        len = 0;
+        ((StrWrap3764 &(*)(StrWrap3764 *, const char *)) func_00004D84)(this, p);
+    }
+    inline StrWrap3764 &operator=(const char *p) {
+        ((StrWrap3764 &(*)(StrWrap3764 *, const char *)) func_00004D84)(this, p);
+        return *this;
+    }
+    inline StrWrap3764 &operator=(const StrWrap3764 &o) {
+        *(VStr *) this = *(const VStr *) &o;
+        return *this;
+    }
+};
+struct MapVal3764 {
+    VMapVal::Type type;
+    s32 val;
+    StrWrap3764 str;
+    inline MapVal3764(s32 v) : type(VMapVal::Int), val(v) {}
+};
+struct paf::View::InitParam {
+    StrWrap3764 name;
+    StrWrap3764 path;
+    void (*fn18)();
+    s32 f1C;
+    void (*fn20)();
+    StrWrap3764 rco;
+    s32 f30;
+    s32 f34;
+    s32 f38;
+    s32 f3C;
+    VMap map;
+    s32 f48;
+    s32 f4C;
+    InitParam();
+    inline ~InitParam() {
+        func_00001AFC((s32) &map);
+    }
+};
+
+extern "C" s32 sceVshCommonUtil_8727574A(void *, s32 *);
+extern "C" void *memset(void *, s32, u32);
+extern "C" VMapVal &func_00004DF0(VMap *, const VStr &);
+extern "C" s32 func_00002874(s32, char *, s32);
+extern "C" void func_0000464C(s32, s32, s32 *);
+extern "C" void func_00010768(void);
+extern "C" s32 func_00007F48(void);
+
+extern const char D_000025FC[];
+extern const char D_00002608[];
+
+extern "C" void func_00003764(s32 arg0) {
+    u8 buf[0x110];
+    char rcoPath[0x40];
+    s32 info;
+    s32 lang = 0x3030;
+
+    if (sceVshCommonUtil_8727574A(buf, &info) == 0) {
+        func_0000464C(info, (s32) &D_00002624, &lang);
+    }
+
+    memset(rcoPath, 0, sizeof(rcoPath));
+    if (func_00002874(lang, rcoPath, sizeof(rcoPath)) != 0) {
+        func_00002690();
+        return;
+    }
+
+    paf::View::InitParam param;
+    param.name = D_00040A4C;
+    param.path = D_00002584;
+    param.fn18 = (void (*)()) func_00010608;
+    param.fn20 = func_00010768;
+    param.rco = rcoPath;
+    param.f34 = 0x60;
+    param.f4C = 0xC;
+
+    ((MapVal3764 &(*)(VMap *, const StrWrap3764 &)) func_00004DF0)(&param.map, StrWrap3764(D_000025FC)) = MapVal3764(D_00045A34);
+    ((MapVal3764 &(*)(VMap *, const StrWrap3764 &)) func_00004DF0)(&param.map, StrWrap3764(D_00002608)) = MapVal3764((s32) D_00045A38[2]);
+    ((MapVal3764 &(*)(VMap *, const StrWrap3764 &)) func_00004DF0)(&param.map, StrWrap3764((const char *) &D_00002614)) = MapVal3764(func_00001008(D_00045A3C));
+    ((MapVal3764 &(*)(VMap *, const StrWrap3764 &)) func_00004DF0)(&param.map, StrWrap3764(D_000025EC)) = MapVal3764(arg0);
+
+    param.f38 = 0;
+    param.f3C = func_00007F48();
+    paf::View::Load(param, (void (*)(paf::View *)) func_0000363C);
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/video_plugin", func_00003764);
 #endif
 
