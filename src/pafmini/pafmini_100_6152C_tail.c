@@ -162,7 +162,104 @@ s32 paf::PhMenuList::SetSelected(int idx) {
 INCLUDE_ASM("nonmatchings/pafmini_100_6152C_tail", _ZN3paf10PhMenuList11SetSelectedEi);
 #endif
 
+#if FW_VERSION == 100
+struct PhMenuList_7B6E8 : public paf::PhWidget {
+    u8 f330;
+    u8 pad331[3];
+    float step334;
+    s32 count338;
+    s32 f33C;
+    s32 f340;
+    u8 pad344[8];
+    s32 top34C;
+    s32 f350;
+    float f354;
+    float f358;
+    float f35C;
+    u8 pad360[0x6B4 - 0x360];
+    void *scroll6B4;
+    u8 pad6B8[0x6C8 - 0x6B8];
+    bool dirty6C8;
+    s32 f6CC;
+    s32 sel6D0;
+    float curY;
+    float startY;
+    float endY;
+    float curW;
+    float startW;
+    float endW;
+    float curH;
+    float startH;
+    float endH;
+    float t0;
+    paf::PhWidget *cursor6FC;
+};
+
+struct Menu_7BD40;
+struct Timer_7BD40;
+extern "C" vec4 func_0007BBD4(PhMenuList100 *);
+extern "C" void func_0007BD40(Menu_7BD40 *, Timer_7BD40 *);
+extern "C" void func_000610A4(void *, void *);
+extern "C" void func_000679A4(void *, float, float, s32);
+
+extern "C" s32 func_0007B6E8(void *self_, s32 idx) {
+    PhMenuList_7B6E8 *self = (PhMenuList_7B6E8 *)self_;
+    float bottom = self->f354 + (float)(self->f33C - 1);
+    PhEvent_SS ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+    float fidx = (float)idx;
+    if (self->f330 == 0) {
+        return -1;
+    }
+    if (idx < 0 || idx >= self->count338) {
+        return -1;
+    }
+    if ((*(u32 *)((u8 *)self + 0x10) >> 4) & 1) {
+        func_0007BACC((PhMenuList100 *)self, idx, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    }
+    func_0007BACC((PhMenuList100 *)self, self->sel6D0, vec4(0.9f, 0.9f, 0.9f, 1.0f));
+    self->startY = self->curY;
+    self->endY = -self->step334 * fidx;
+    self->startW = self->curW;
+    self->startH = self->curH;
+    self->sel6D0 = idx;
+    vec4 sz = func_0007BBD4((PhMenuList100 *)self);
+    if (sz.x != 0.0f) {
+        self->dirty6C8 = false;
+        self->endW = sz.x;
+        self->endH = sz.y;
+    } else {
+        self->endW = self->curW;
+        self->endH = self->curH;
+        self->dirty6C8 = true;
+    }
+    self->t0 = 0.0f;
+    float t100 = 100.0f;
+    ((void (*)(void *, s32, float, float, s32, void *, s32))scePaf_DDA68BE8)(self, 0x100000C, t100, self->t0, 4, (void *)func_0007BD40, 0);
+    if ((u8)((paf::PhHandler *)self->cursor6FC)->IsTimerCB(0x1000002)) {
+        self->cursor6FC->SetAnim(0x1000002, t100, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    }
+    if (fidx < self->f354 || bottom < fidx) {
+        self->f358 = self->f354;
+        self->top34C = idx;
+        self->f35C = fidx;
+        if (bottom < fidx) {
+            self->top34C = idx - self->f33C + 1;
+            self->f35C = fidx - (float)(self->f33C - 1);
+        }
+        float t200 = 200.0f;
+        ((void (*)(void *, s32, float, float, s32, void *, s32))scePaf_DDA68BE8)(self, 0x100000A, t200, 0.0f, 4, (void *)func_000610A4, 0);
+        func_00079EC8(self);
+        if (self->scroll6B4 != 0) {
+            func_000679A4(self->scroll6B4, self->f35C, t200, 4);
+        }
+    }
+    ev.unkC = self->sel6D0;
+    ((paf::PhHandler *)self)->DoCallBack(0x80006, (paf::PhEvent *)&ev);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_6152C_tail", func_0007B6E8);
+#endif
 
 extern "C" void func_0007BA0C(PhMenuList100 *self, s32 from, s32 to) {
     func_000796DC(self, from, to);
