@@ -290,7 +290,30 @@ INCLUDE_RODATA("nonmatchings/paf_04A258", D_00126EC8);
 #endif
 
 #if FW_VERSION < 270 || FW_VERSION == 282
+#if FW_VERSION == 100
+extern "C" void func_0004B164(void *a0_p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) {
+    int a0 = (int)a0_p;
+    Rect_4A588 r;
+    func_00049F68(&r, a0);
+    Size_4A588 sz = func_00049EB8(a1, a2);
+    u16 *dst = (u16 *)t0;
+    u16 *dstEnd = dst + sz.w;
+    u16 *src = (u16 *)a3 + r.y * (func_0004A074(a0, a2) / 2) + r.x;
+    s32 dstPitch = func_0004A074(a1, a2) / 2;
+    s32 dstStep = dstPitch - sz.w;
+    s32 srcStep = func_0004A074(a0, a2) / 2 - sz.w;
+    for (s32 y = 0; y < sz.h; y++) {
+        while (dst < dstEnd) {
+            *dst++ = *src++;
+        }
+        dst += dstStep;
+        dstEnd += dstPitch;
+        src += srcStep;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004B164);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 270
@@ -298,7 +321,30 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_00042A48);
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+extern "C" void func_00039E6C(void *a0_p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) {
+    int a0 = (int)a0_p;
+    Rect_4A588 r;
+    func_00049F68(&r, a0);
+    Size_4A588 sz = func_00049EB8(a1, a2);
+    u32 *dst = (u32 *)t0;
+    u32 *dstEnd = dst + sz.w;
+    u32 *src = (u32 *)a3 + (r.y * func_0004A074(a0, a2)) / 4 + r.x;
+    s32 dstPitch = func_0004A074(a1, a2) / 4;
+    s32 dstStep = dstPitch - sz.w;
+    s32 srcStep = func_0004A074(a0, a2) / 4 - sz.w;
+    for (s32 y = 0; y < sz.h; y++) {
+        while (dst < dstEnd) {
+            *dst++ = *src++;
+        }
+        dst += dstStep;
+        dstEnd += dstPitch;
+        src += srcStep;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00039E6C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00039FBC);
 #endif
@@ -308,7 +354,30 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0004B2A8);
 #endif
 
 #if FW_VERSION < 270 || FW_VERSION == 282
+#if FW_VERSION == 100
+extern "C" void func_0004B440(void *a0_p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) {
+    int a0 = (int)a0_p;
+    Rect_4A588 r;
+    func_00049F68(&r, a0);
+    Size_4A588 sz = func_00049EB8(a1, a2);
+    u8 *dst = (u8 *)t0;
+    u8 *dstEnd = dst + sz.w;
+    u8 *src = (u8 *)a3 + r.y * func_0004A074(a0, a2) + r.x;
+    s32 dstPitch = func_0004A074(a1, a2);
+    s32 dstStep = dstPitch - sz.w;
+    s32 srcStep = func_0004A074(a0, a2) - sz.w;
+    for (s32 y = 0; y < sz.h; y++) {
+        while (dst < dstEnd) {
+            *dst++ = *src++;
+        }
+        dst += dstStep;
+        dstEnd += dstPitch;
+        src += srcStep;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004B440);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 270
