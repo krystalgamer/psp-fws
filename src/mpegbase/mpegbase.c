@@ -319,7 +319,108 @@ INCLUDE_ASM("nonmatchings/mpegbase", func_00001130);
 INCLUDE_ASM("nonmatchings/mpegbase", func_00000EA4);
 #endif
 
+#if FW_VERSION == 100
+typedef struct {
+    u32 src;
+    u32 dst;
+    u32 next;
+    u32 attr;
+} SceMpegBasePesLli;
+
+static inline s32 pesDynBufOk(u32 addr, u32 size) {
+    if (!k1IsUserMode())
+        return 1;
+    return ((addr | size | (addr + size)) >> 31) ^ 1;
+}
+
+static inline u32 pesToPhysAddr(u32 addr) {
+    if (k1IsUserMode())
+        return __builtin_allegrex_ins(0x40000000U, addr, 0, 29);
+    return __builtin_allegrex_ext(addr, 0, 29);
+}
+
+s32 sceMpegBasePESpacketCopy(SceMpegBasePesLli *src) {
+    u32 oldK1 = shiftK1Noreorder();
+    s32 ret;
+    SceMpegBasePesLli *lliBase;
+    SceMpegBasePesLli *lli;
+    SceMpegBasePesLli *pSrc;
+    u32 count;
+    u32 i;
+    u8 *p;
+
+    if (sceSysregGetTachyonVersion() <= 0x13FFFF) {
+        sceKernelDcacheWritebackAll();
+        ret = sceMeWrapper_driver_3D5F109C(7, src);
+        setK1(oldK1);
+        return ret;
+    }
+
+    {
+        s32 r = sceKernelWaitSema(D_00002710, 1, NULL);
+        if (r < 0) {
+            setK1(oldK1);
+            return r;
+        }
+    }
+
+    lliBase = (SceMpegBasePesLli *)(((((u32)(&D_00002710 + 1)) | 0x3FU) ^ 0x3FU) + 0x40U);
+    pSrc = src;
+    lli = lliBase;
+    count = 0;
+
+    do {
+        u32 size = pSrc->attr & 0xFFF;
+        u32 s = pSrc->src;
+        u32 d;
+        u32 attr;
+
+        if (!pesDynBufOk(s, size)) {
+            sceKernelSignalSema(D_00002710, 1);
+            setK1(oldK1);
+            return 0x80000023;
+        }
+        d = pSrc->dst;
+        if (k1IsUserMode() && (s32)(d | (d + size)) < 0) {
+            sceKernelSignalSema(D_00002710, 1);
+            setK1(oldK1);
+            return 0x80000023;
+        }
+        lli->src = pesToPhysAddr(s);
+        lli->dst = pesToPhysAddr(d);
+        attr = size | 0x0A909000U;
+        lli->attr = attr;
+        if (pSrc->next == 0) {
+            lli->attr = attr | 0x80000000U;
+            lli->next = 0;
+            break;
+        }
+        lli->next = __builtin_allegrex_ext((u32)(lli + 1), 0, 29);
+        pSrc++;
+        lli++;
+        count++;
+    } while (count < 100);
+
+    if (count >= 99 && lliBase[99].next != 0) {
+        sceKernelSignalSema(D_00002710, 1);
+        setK1(oldK1);
+        return 0x80000023;
+    }
+
+    for (i = 0, p = (u8 *)lliBase; i <= (count >> 2); i++, p += 0x40) {
+        __asm__ __volatile__("cache 0x1A, 0(%0)" : : "r"(p));
+    }
+
+    sceKernelDcacheWritebackInvalidateAll();
+    ret = sceDmacplusSc2MeLLI(lliBase);
+    sceDmacplusSc2MeSync(0, 0);
+    sceKernelSignalSema(D_00002710, 1);
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpegbase", sceMpegBasePESpacketCopy);
+#endif
 
 #if FW_VERSION == 100
 s32 func_000014C0(void) {
