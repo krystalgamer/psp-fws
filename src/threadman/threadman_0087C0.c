@@ -2822,7 +2822,126 @@ s32 sceKernelExitDeleteThread(s32 status) {
     func_000106E4(1, g_threadmanInfo.currentThread->exitStatus);
 }
 
-INCLUDE_ASM("nonmatchings/threadman_0087C0", func_000109C4);
+s32 func_000109C4(SceSysmemUidCB *cb, s32 deleteAfter, s32 intr) {
+    SceThread *th = UID_CB_TO_DATA(cb, g_threadmanInfo.uidThreadType, SceThread);
+    s32 isIntr = sceKernelIsIntrContext();
+    s32 ret = 0;
+
+    if (deleteAfter && isIntr) {
+        return 0x80020064;
+    }
+    if (!isIntr) {
+        if (g_threadmanInfo.currentThread->unk44 != 0) {
+            return 0x80020064;
+        }
+        if (th == g_threadmanInfo.currentThread) {
+            return 0x80020197;
+        }
+    }
+    if (th->status == 0) {
+        return 0x80020198;
+    }
+    if (th->status == 0x10 || th->status == 0x20) {
+        if (!deleteAfter) {
+            return 0x800201A2;
+        }
+        func_00001220(8, th, intr);
+        th->status = 0;
+        th->next->prev = th->prev;
+        th->prev->next = th->next;
+        threadmanAssert(sceKernelDeleteUID(th->uid) == 0, D_000150BC, "doTerminateDeleteThread", 0x590);
+        return 0;
+    }
+    if (isIntr && th == g_threadmanInfo.currentThread && g_threadmanInfo.dispatchDisabled != 0) {
+        g_threadmanInfo.dispatchDisabled = 3;
+        return 0;
+    }
+    if (th->unk44 & 0xC) {
+        if (!deleteAfter) {
+            return 0x800201A2;
+        }
+        th->unk44 |= 8;
+        return 0;
+    }
+    th->exitStatus = 0x800201AC;
+    if (g_threadmanInfo.dispatchDisabled != 0) {
+        g_threadmanInfo.dispatchDisabled = 0;
+        Kprintf("doTerminateDeleteThread: Thread dispatch is disabled!\n");
+    }
+    func_00001430(th);
+    func_0000233C(th);
+    if (func_0000E524(th) != 0 || func_000014BC(4, th) != 0) {
+        SceThreadContext *ctx;
+        if (th->status != 1 && th->status != 2) {
+            th->next->prev = th->prev;
+            th->prev->next = th->next;
+            if (th->status == 4 || th->status == 0xC) {
+                func_00000474(th);
+                if (th->waitObj != NULL) {
+                    func_00000524(th->waitObj);
+                }
+            }
+        }
+        func_00010CFC((u32 *)th->context);
+        ctx = th->context;
+        ctx->type = 4;
+        ctx->gpr[4 - 1] = 0;
+        ctx->gpr[5 - 1] = 0x800201AC;
+        if ((s32)th->attr < 0) {
+            ctx->gpr[29 - 1] = *(u32 *)th->unk104;
+        } else {
+            ctx->gpr[29 - 1] = th->stackTop;
+        }
+        ctx->gpr[30 - 1] = ctx->gpr[29 - 1];
+        ctx->gpr[31 - 1] = (u32)threadReturnStub;
+        ctx->gpr[28 - 1] = th->gpReg;
+        ctx->status = 0x20000003;
+        ctx->epc = (u32)func_000106E4;
+        if (th->status != 2) {
+            th->status = 2;
+            func_0000F034(th);
+            g_threadmanInfo.nextThread = NULL;
+        }
+        if (!isIntr) {
+            ret = func_000000B0(cb, 9, 0, NULL, NULL);
+            if (ret == (s32)0x800201AC) {
+                ret = 0;
+            }
+        }
+    } else {
+        SceThread *queue;
+        func_000003F0(cb, 0x800201AC);
+        func_000022E4(th);
+        if (isIntr && th == g_threadmanInfo.currentThread) {
+            g_threadmanInfo.nextThread = NULL;
+        } else if (th->status == 2) {
+            func_0000F0E4(th, th->currentPriority);
+        } else {
+            th->next->prev = th->prev;
+            th->prev->next = th->next;
+            if (th->status == 4 || th->status == 0xC) {
+                func_00000474(th);
+                if (th->waitObj != NULL) {
+                    func_00000524(th->waitObj);
+                }
+            }
+        }
+        queue = (SceThread *)&g_threadmanInfo.dormantThreads;
+        th->status = 0x10;
+        th->prev = queue->prev;
+        th->next = queue;
+        queue->prev = th;
+        th->prev->next = th;
+    }
+    if (deleteAfter) {
+        func_00001220(8, th, intr);
+        th->status = 0;
+        th->next->prev = th->prev;
+        th->prev->next = th->next;
+        threadmanAssert(sceKernelDeleteUID(th->uid) == 0, D_000150BC, "doTerminateDeleteThread", 0x60F);
+    }
+    return ret;
+}
 
 s32 sceKernelTerminateThread(SceUID thid)
 {
