@@ -2043,7 +2043,66 @@ extern "C" void func_00009070(s32 arg0, paf::PhHandler *h, s32 arg2, s32 arg3, v
 INCLUDE_ASM("nonmatchings/paf", func_00009070);
 #endif
 
+#if FW_VERSION == 100
+struct Alloc_90A8 { ~Alloc_90A8() {} };
+struct S2B94;
+extern "C" S2B94 *func_0000C5A4(S2B94 *, S2B94 *, int, int);
+extern "C" s32 sce_paf_private_strncmp(const char *, const char *, u32);
+extern "C" s32 func_0000C600(const S2B94 *, const char *, u32, u32);
+extern "C" char D_0016EAB0[], D_0016EAB8[], D_0016EABC[];
+
+struct Str_90A8 {
+    char *p;
+    u32 n;
+    u32 pad[2];
+    Str_90A8(const char *s, const Alloc_90A8 & = Alloc_90A8()) : p((char *)&D_001ABCF0), n(0) {
+        func_0000202C((s32)this, (s32)s);
+    }
+    ~Str_90A8() {
+        ((void (*)(void *))func_00001DB4)(this);
+    }
+    Str_90A8 &operator=(const Str_90A8 &o) {
+        func_00002AE4((s32)this, (s32)&o);
+        return *this;
+    }
+    s32 find(const char *s, u32 pos) const {
+        return func_0000C600((const S2B94 *)this, s, pos, sce_paf_private_strlen((s32)s));
+    }
+    Str_90A8 substr(u32 pos, u32 len) const {
+        return ((Str_90A8 (*)(const Str_90A8 *, u32, u32))func_0000C5A4)(this, pos, len);
+    }
+};
+
+extern "C" s32 func_000090A8(void *, const char *path, Str_90A8 *out1, Str_90A8 *out2) {
+    switch (path[0]) {
+    case 's':
+        if (sce_paf_private_strncmp(path, D_0016EAB0, 7) == 0) {
+            Str_90A8 s(path + 7);
+            if (s.p[0] != '/') {
+                return -1;
+            }
+            s32 pos = s.find(D_0016EAB8, 1);
+            *out1 = s.substr(1, pos - 1);
+            *out2 = s.substr(pos + 1, -1);
+            return 2;
+        }
+        break;
+    case 'n':
+        if (sce_paf_private_strncmp(path, D_0016EABC, 7) == 0) {
+            Str_90A8 s(path + 7);
+            if (s.p[0] != '/') {
+                return -1;
+            }
+            *out2 = s.substr(1, -1);
+            return 1;
+        }
+        break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_000090A8);
+#endif
 
 #if FW_VERSION == 100
 struct ViewNode {

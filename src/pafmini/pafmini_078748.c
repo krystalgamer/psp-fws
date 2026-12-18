@@ -1967,7 +1967,80 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009C550);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00082874);
 #endif
 
+#if FW_VERSION == 100
+struct Obj_082A28 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28(s32, s32, const vec4 &);
+    virtual void v2C();
+    virtual void v30();
+    virtual void v34();
+    virtual void v38();
+    virtual void v3C();
+    virtual void v40();
+    virtual void v44();
+    virtual s32 v48(s32, s32, const vec4 &);
+};
+
+struct Widget_082A28 {
+    u8 pad0[0x1E8];
+    Obj_082A28 *obj;
+};
+
+struct Data_082A28 {
+    u8 pad0[0x780];
+    float f780;
+    float f784;
+    float f788;
+    float f78C;
+    float f790;
+    float f794;
+};
+
+extern "C" const float D_000DA374;
+
+extern "C" void func_00082A28(Widget_082A28 *w, s32, s32, Data_082A28 *d) {
+    s32 n = (s32)d->f780;
+    s32 cols = (s32)d->f784;
+    s32 rows = n / cols;
+    if (n % cols != 0) {
+        rows++;
+    }
+    if (d->f794 >= d->f790) {
+        s32 cur = (s32)d->f788;
+        float ch = D_000DA374 / (float)cols;
+        float cw = D_000DA374 / (float)rows;
+        float u = cw * (float)(cur / cols);
+        float v = ch * (float)(cur % cols);
+        w->obj->v48(8, 0x17, vec4(u, v, cw, ch));
+        w->obj->v48(9, 0x17, vec4(u, v, cw, ch));
+        if (d->f78C < 0.0f) {
+            d->f788 -= D_000DA374;
+            if (d->f788 < 0.0f) {
+                d->f788 = d->f780 - D_000DA374;
+            }
+        } else {
+            d->f788 += D_000DA374;
+            if (d->f788 >= d->f780) {
+                d->f788 = 0.0f;
+            }
+        }
+        d->f794 = D_000DA374;
+    } else {
+        d->f794 += D_000DA374;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00082A28);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00082BE8);
