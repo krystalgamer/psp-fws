@@ -368,6 +368,53 @@ public:
 #endif
 
 #ifdef __cplusplus
+#if FW_VERSION == 100
+struct Del24_62608 {
+    virtual ~Del24_62608();
+};
+class Class_00062138_B : public Class_00062640 {
+public:
+    Class_00062138_B(s32 a1, s32 a2, s32 a3, s32 a4) : Class_00062640(a1, a2, a3, a4) {}
+    virtual ~Class_00062138_B() {}
+};
+/* vtable _ZTV14Class_00062608 is data (vptr = label - 8 + 8) */
+class Class_00062608 : public Class_00062138_B {
+public:
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s8 unk34;
+    s8 unk35;
+    u8 pad36[0x1A];
+    s32 unk50;
+    s32 unk54;
+    s8 unk58;
+    s8 unk59;
+    s8 unk5A;
+    s8 unk5B;
+    u8 pad5C[0x15C - 0x5C];
+    paf::SurfaceRCPtr<paf::Surface> rc15C;
+    paf::SurfaceRCPtr<paf::Surface> rc160;
+    paf::SurfaceRCPtr<paf::Surface> rc164;
+    paf::SurfaceRCPtr<paf::Surface> rc168;
+    paf::SurfaceRCPtr<paf::Surface> rc16C;
+    paf::SurfaceRCPtr<paf::Surface> rc170;
+    paf::SurfaceRCPtr<paf::Surface> rc174;
+    paf::SurfaceRCPtr<paf::Surface> rc178;
+    paf::SurfaceRCPtr<paf::Surface> rc17C;
+    paf::SurfaceRCPtr<paf::Surface> rc180;
+    paf::SurfaceRCPtr<paf::Surface> rc184;
+    paf::SurfaceRCPtr<paf::Surface> rc188;
+    paf::SurfaceRCPtr<paf::Surface> rc18C;
+    paf::SurfaceRCPtr<paf::Surface> rc190;
+    paf::SurfaceRCPtr<paf::Surface> rc194;
+    s32 unk198;
+    Class_00062608(s32 arg1, s32 arg2);
+    virtual ~Class_00062608();
+};
+#else
 /* vtable _ZTV14Class_00062608 is data (vptr = label - 8 + 8) */
 class Class_00062608 : public Class_00062640 {
 public:
@@ -388,6 +435,7 @@ public:
     Class_00062608(s32 arg1, s32 arg2);
     virtual ~Class_00062608();
 };
+#endif
 #endif
 
 #ifdef __cplusplus
