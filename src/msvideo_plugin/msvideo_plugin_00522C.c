@@ -2255,7 +2255,116 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00008CB4);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" {
+    void func_000005A4(void);
+    void func_00000718(void);
+    void func_000041B4(s32);
+    void func_00003CB8(s32);
+    void func_00003C18(s32);
+}
+
+struct Obj8CD8 {
+    u8 pad0[0x20];
+    s32 f20;
+    u8 pad24[0x10];
+    u32 f34;
+};
+
+extern "C" void func_00008CD8(s32 arg0, s32 *arg1) {
+    Obj8CD8 *g = (Obj8CD8 *) D_00065FC0;
+    if (g == NULL) {
+        return;
+    }
+    s32 p = g->f20;
+    if (p == 0) {
+        return;
+    }
+    switch (arg1[2]) {
+    case 3:
+        func_00000AD0();
+        func_00000480();
+        func_00000718();
+        func_000005A4();
+        break;
+    case 0:
+        func_00000480();
+        if (func_00004134((void *) p) == 0) {
+            func_000001DC(2);
+        } else {
+            func_00000AD0();
+            func_000005A4();
+            func_00001198();
+        }
+        break;
+    case 1:
+        func_00000AD0();
+        func_000041B4(p);
+        break;
+    case 2:
+        func_00000AD0();
+        func_00000480();
+        func_00000234();
+        break;
+    case 4:
+        func_00000480();
+        func_00000AD0();
+        func_0000464C(p);
+        break;
+    case 5:
+        func_00000AD0();
+        func_00004208(p, 0);
+        ((Obj8CD8 *) D_00065FC0)->f34 |= 2;
+        break;
+    case 6:
+        func_00000AD0();
+        func_00003684(p);
+        ((Obj8CD8 *) D_00065FC0)->f34 |= 1;
+        break;
+    case 7:
+        func_00000AD0();
+        func_00000480();
+        func_00003CB8(p);
+        break;
+    case 8:
+        func_00000AD0();
+        func_00000480();
+        func_00003C18(p);
+        break;
+    case 9:
+        func_00000AD0();
+        func_00000480();
+        func_00003194(p);
+        break;
+    case 10:
+        func_00000AD0();
+        func_00000480();
+        if (func_00004B24(p) == 2) {
+            func_00003194(p);
+        } else {
+            func_00003238(p);
+        }
+        break;
+    case 11:
+        func_00000AD0();
+        func_00000480();
+        func_00003EFC(p);
+        break;
+    case 12:
+        func_00000480();
+        func_00000AD0();
+        func_00005264((void *) p);
+        break;
+    case 13:
+        func_00000AD0();
+        func_00000480();
+        func_00005420(p);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00008CD8);
+#endif
 
 #if FW_VERSION == 100
 struct Ev8F8C { s32 w0, w4; u32 w8; };
