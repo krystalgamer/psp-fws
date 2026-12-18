@@ -969,7 +969,77 @@ extern "C" s32 func_0003CE2C(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4,
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003CE2C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0003D150(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, void *arg6, ChunkInfo3CE2C *arg7) {
+    u8 flags;
+    u32 desc;
+    u32 dur;
+    u32 sz;
+    s32 sync;
+    s32 dummy;
+    u32 i;
+    u8 *stbl = (u8 *)func_00042278(arg0, arg5) + 0x178;
+    M2C_FIELD(arg6, u32 *, 0) = 0x28;
+    M2C_FIELD(arg6, u32 *, 4) = 0x74666864;
+    M2C_FIELD(arg6, u8 *, 8) = 0;
+    flags = 0;
+    M2C_FIELD(arg6, u32 *, 0xC) = M2C_FIELD((void *)func_00042278(arg0, arg5), u32 *, 0x20);
+    u32 min_off = arg7[0].off;
+    for (i = 1; i <= arg4 - arg2; i++) {
+        if (arg7[i].off < min_off) {
+            min_off = arg7[i].off;
+        }
+    }
+    M2C_FIELD(arg6, u32 *, 0x14) = min_off;
+    M2C_FIELD(arg6, u32 *, 0x14) += M2C_FIELD((void *)func_00042278(arg0, arg5), u32 *, 0x2A0);
+    func_0004362C(&flags, 0, 1);
+    for (i = arg2; i <= arg4; i++) {
+        if (func_0004D784((s32)stbl, i, (s32)&desc, 0) != 0) {
+            return 0x101A;
+        }
+        if (desc != M2C_FIELD(((void **)((u8 *)M2C_FIELD(arg0, void **, 0x84) + 0x1C))[arg5], u32 *, 0x10)) {
+            if (func_0004D784((s32)stbl, arg2, (s32)((u8 *)arg6 + 0x18), 0) != 0) {
+                return 0x101A;
+            }
+            func_0004362C(&flags, 1, 1);
+            i = arg4 + 1;
+        }
+    }
+    for (i = arg1; i <= arg3; i++) {
+        if (func_0004B988((s32)stbl, i, (s32)&dur, 0) != 0) {
+            return 0x101A;
+        }
+        if (dur != M2C_FIELD(((void **)((u8 *)M2C_FIELD(arg0, void **, 0x84) + 0x1C))[arg5], u32 *, 0x14)) {
+            if (func_0004B988((s32)stbl, arg1, (s32)&dur, 0) != 0) {
+                return 0x101A;
+            }
+            M2C_FIELD(arg6, u32 *, 0x1C) = dur;
+            func_0004362C(&flags, 3, 1);
+            i = arg3 + 1;
+        }
+    }
+    for (i = arg1; i <= arg3; i++) {
+        func_0004D2A4(stbl, i, &sz);
+        if (sz != M2C_FIELD(((void **)((u8 *)M2C_FIELD(arg0, void **, 0x84) + 0x1C))[arg5], u32 *, 0x18)) {
+            func_0004D2A4(stbl, arg1, &sz);
+            M2C_FIELD(arg6, u32 *, 0x20) = sz;
+            func_0004362C(&flags, 4, 1);
+            i = arg3 + 1;
+        }
+    }
+    sync = 1;
+    func_0004D24C((s32)stbl, &sync, &dummy);
+    u32 sflags = (sync != 0) ? 0x10000 : 0;
+    if (sflags != M2C_FIELD(((void **)((u8 *)M2C_FIELD(arg0, void **, 0x84) + 0x1C))[arg5], u32 *, 0x20)) {
+        M2C_FIELD(arg6, u32 *, 0x24) = sflags;
+        func_0004362C(&flags, 5, 1);
+    }
+    M2C_FIELD(arg6, u8 *, 0xB) = flags;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003D150);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003D464);
 #endif
