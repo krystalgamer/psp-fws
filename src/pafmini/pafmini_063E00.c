@@ -326,7 +326,68 @@ void func_0004D604(void *arg0) {
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_0004D604);
 #endif
 
+#if FW_VERSION == 100
+struct Vec3_646A8 {
+    float x, y, z;
+};
+
+struct Item_646A8 {
+    void *tex;
+    float w;
+    float u;
+    float v;
+};
+
+struct Obj_646A8 {
+    u32 f00;
+    u32 count;
+    Item_646A8 *arr;
+    u32 f0C;
+    float sy;
+    float sz;
+    float f18;
+    float f1C;
+};
+
+extern "C" {
+void sceGumPushMatrix(void);
+void sceGumPopMatrix(void);
+void sceGumTranslate(const void *);
+void sceGumScale(const void *);
+s32 func_0008EC24(void *, float, float, float, float);
+}
+
+extern "C" s32 func_000646A8(Obj_646A8 *self, s32 vtype, s32 count, void *verts) {
+    ((void (*)(s32))sceGuEnable)(9);
+    for (u32 i = 0; i < self->count; i++) {
+        Item_646A8 *it = &self->arr[i];
+        if (it->tex == 0 || func_0008EC24(it->tex, it->u, self->f18, it->v, self->f1C) != 0) {
+            return 0;
+        }
+        Vec3_646A8 sc;
+        Vec3_646A8 tr;
+        if (it->w > 0.0f) {
+            sceGumPushMatrix();
+            tr.x = it->w;
+            tr.y = self->sy;
+            tr.z = self->sz;
+            sc = tr;
+            sceGumScale(&sc);
+            sceGumDrawArray(4, vtype, count, 0, verts);
+            sceGumPopMatrix();
+        }
+        if (i + 1 < self->count) {
+            tr.x = it->w;
+            tr.y = 0.0f;
+            tr.z = 0.0f;
+            sceGumTranslate(&tr);
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_000646A8);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_063E00", D_000D7C38);
 
@@ -620,7 +681,65 @@ extern "C" bool func_000663D0(TextLine100 *self, u32 start, u32 end, float *outX
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_000663D0);
 #endif
 
+#if FW_VERSION == 100
+struct Str16_4F6EC {
+    u16 *data;
+    const u16 &operator[](u32 i) const { return data[i]; }
+};
+
+template<typename T>
+struct Arr_4F6EC {
+    T *data;
+    T &operator[](u32 i) { return data[i]; }
+};
+
+struct Sub_4F6EC {
+    u8 pad[0x34];
+    Str16_4F6EC str34;
+    u8 pad38[0x40 - 0x38];
+    u8 f40[0x14];
+    float f54;
+    u8 pad58[0x68 - 0x58];
+    u8 f68[4];
+};
+
+struct Obj_4F6EC {
+    Sub_4F6EC *sub;
+    s32 state;
+    float f08;
+    u8 pad0C[0x14 - 0x0C];
+    s32 f14;
+    u8 pad18[0x24 - 0x18];
+    s32 f24;
+    Arr_4F6EC<s32> arr28;
+    u8 pad2C[0x3C - 0x2C];
+    u32 f3C;
+    u32 f40;
+};
+
+struct TextFont100;
+extern "C" s32 func_00068010(TextFont100 *, const float *, u16, u16);
+
+extern "C" s32 func_0004F6EC(Obj_4F6EC *self, u32 idx, float *out) {
+    if (self->f14 == 0 || self->state < 3) {
+        return 0;
+    }
+    if (idx < self->f3C || idx > self->f40 + 1) {
+        return 0;
+    }
+    s32 pos = self->f24 + self->arr28[idx - self->f3C];
+    if (idx > self->f3C) {
+        u16 c0 = self->sub->str34[idx - 1];
+        u16 c1 = self->sub->str34[idx];
+        s32 k = func_00068010((TextFont100 *)self->sub->f40, (const float *)self->sub->f68, c0, c1);
+        pos -= k / 2;
+    }
+    *out = (float)pos * 0.015625f * self->sub->f54 + self->f08;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_0004F6EC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00066598);
 
