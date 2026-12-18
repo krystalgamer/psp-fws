@@ -148,7 +148,187 @@ int paf::PhList::GetShowState(int v) {
     return *(s32 *) ((u8 *) this + 0x1EC);
 }
 
+#if FW_VERSION == 100
+struct ChildIt_8CE10 {
+    paf::PhWidget **p;
+    ChildIt_8CE10() {}
+    ChildIt_8CE10(paf::PhWidget **x) : p(x) {}
+    paf::PhWidget *operator*() const { return *p; }
+    ChildIt_8CE10 operator++(int) {
+        ChildIt_8CE10 tmp = *this;
+        p++;
+        return tmp;
+    }
+    bool operator!=(const ChildIt_8CE10 &o) const { return p != o.p; }
+} __attribute__((aligned(16)));
+
+struct ChildVec_8CE10 {
+    paf::PhWidget **data;
+    s32 count;
+    ChildIt_8CE10 begin() { return ChildIt_8CE10(data); }
+    ChildIt_8CE10 end() { return ChildIt_8CE10(data + count); }
+};
+
+struct Widget_8CE10 {
+    void **vtbl;
+    u8 pad4[0x1FA];
+    bool f1FE;
+    bool f1FF;
+    s32 IsInherit(const char *t) { return ((s32 (*)(Widget_8CE10 *, const char *))vtbl[0])(this, t); }
+    void SetScale(const vec4 &v) { ((void (*)(Widget_8CE10 *, const vec4 &))vtbl[0x50 / 4])(this, v); }
+    void SetAlpha(s32 a, float f) { ((void (*)(Widget_8CE10 *, s32, float))vtbl[0x54 / 4])(this, a, f); }
+    s32 SetShowState(s32 a) { return ((s32 (*)(Widget_8CE10 *, s32))vtbl[0x64 / 4])(this, a); }
+    void SetStyleI(s32 a, s32 b) { ((void (*)(Widget_8CE10 *, s32, s32))vtbl[0x6C / 4])(this, a, b); }
+    void SetStyleF(s32 a, float b) { ((void (*)(Widget_8CE10 *, s32, float))vtbl[0x70 / 4])(this, a, b); }
+    void SetStyleV(s32 a, const vec4 &b) { ((void (*)(Widget_8CE10 *, s32, const vec4 &))vtbl[0x74 / 4])(this, a, b); }
+    void Show() {
+        f1FE = 1;
+        f1FF = 1;
+        ((paf::PhWidget *)this)->UpdateCameras();
+    }
+    void Hide() {
+        f1FE = 0;
+        f1FF = 0;
+        ((paf::PhWidget *)this)->UpdateCameras();
+    }
+};
+
+extern "C" void _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE(void *, void *, void *);
+struct PhLabelText_8CE10 : public Widget_8CE10 {
+    u8 pad200[0x130];
+    inline PhLabelText_8CE10(void *parent, void *appear) {
+        _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE(this, parent, appear);
+    }
+};
+
+struct RowVec_8CE10 {
+    Widget_8CE10 **data;
+    s32 count;
+    s32 cap;
+    s32 unk;
+    Widget_8CE10 *&operator[](s32 i) { return data[i]; }
+};
+
+struct RowsVec_8CE10 {
+    RowVec_8CE10 *data;
+    s32 count;
+    s32 cap;
+    s32 unk;
+    RowVec_8CE10 &operator[](s32 i) { return data[i]; }
+};
+
+struct PhList_8CE10 {
+    u8 pad0[0x1D8];
+    ChildVec_8CE10 children;
+    u8 pad1E0[0x28];
+    float f208;
+    u8 pad20C[0x124];
+    bool inited;
+    u8 pad331[7];
+    s32 totalRows;
+    s32 visRows;
+    s32 maxVis;
+    s32 f344;
+    s32 f348;
+    s32 firstRow;
+    s32 cols;
+    float scrollPos;
+    u8 pad358[8];
+    s32 f360;
+    u8 pad364[0x1C];
+    vec4 color380;
+    u8 pad390[0x320];
+    paf::PhWidget *parent6B0;
+    Widget_8CE10 *scroll;
+    RowsVec_8CE10 rows;
+};
+
+struct Vec_8E09C;
+struct PhList_E8898;
+extern "C" {
+void func_0008A1D8(void *, s32);
+void func_0008E09C(Vec_8E09C *, s32);
+void func_00093450(void *, float);
+void func_00093514(void *, float);
+void func_000E8714(paf::PhWidget *);
+void func_000E8898(PhList_E8898 *);
+void func_0008DF84(void *);
+}
+
+extern "C" s32 func_0008CE10(PhList_8CE10 *self, s32 totalRows, s32 visRows, s32 firstRow, s32 cols) {
+    if (self->inited != 0) {
+        return -1;
+    }
+    if (visRows == 0) {
+        visRows = totalRows;
+    }
+    s32 maxVis = visRows;
+    if (totalRows < visRows) {
+        maxVis = totalRows;
+    }
+    if (totalRows < 0 || visRows < 0 || firstRow < 0 || (totalRows - maxVis) < firstRow || cols < 1) {
+        return -1;
+    }
+    self->f344 = 0x7FFFFFFF;
+    self->totalRows = totalRows;
+    self->visRows = visRows;
+    self->maxVis = maxVis;
+    self->f348 = 0;
+    self->firstRow = firstRow;
+    self->cols = cols;
+    self->inited = true;
+    self->scrollPos = (float)firstRow;
+
+    for (ChildIt_8CE10 it = self->children.begin(); it != self->children.end(); it++) {
+        Widget_8CE10 *w = (Widget_8CE10 *)(*it);
+        if (w->IsInherit((const char *)paf::PhScroll::WidgetType())) {
+            self->scroll = (Widget_8CE10 *)(*it);
+            func_00093450(self->scroll, (float)(totalRows - 1));
+            func_00093514(self->scroll, (float)(maxVis - 1));
+            ((void (*)(void *, float))func_000935D8)(self->scroll, (float)firstRow);
+            if (visRows < totalRows) {
+                self->scroll->Show();
+            } else {
+                self->scroll->Hide();
+            }
+            break;
+        }
+    }
+
+    s32 nRows = visRows + 1;
+    func_0008E09C((Vec_8E09C *)&self->rows, nRows);
+    for (s32 r = 0; r < nRows; r++) {
+        func_0008A1D8(&self->rows[r], cols);
+        for (s32 c = 0; c < cols; c++) {
+            self->rows[r][c] = new PhLabelText_8CE10(self->parent6B0, 0);
+            self->rows[r][c]->SetStyleI(0xE, (self->f360 & ~0xF0) | 0x30);
+            self->rows[r][c]->SetStyleI(0xF, 0x70);
+            self->rows[r][c]->SetStyleF(0x1B, 7.605f);
+            self->rows[r][c]->SetStyleV(0x25, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            self->rows[r][c]->SetStyleV(0x26, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            func_0008A8A8(self->rows[r][c], 0, (s32)&self->color380);
+            {
+                Widget_8CE10 *w = self->rows[r][c];
+                w->SetScale(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+                ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
+            }
+            {
+                Widget_8CE10 *w = self->rows[r][c];
+                w->SetAlpha(1, self->f208);
+                ((paf::PhHandler *)w)->KillTimerCB(0x1000003);
+            }
+            self->rows[r][c]->SetShowState(2);
+            self->rows[r][c]->Hide();
+        }
+    }
+    func_000E8714((paf::PhWidget *)self);
+    func_000E8898((PhList_E8898 *)self);
+    func_0008DF84(self);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_08C8F4", func_0008CE10);
+#endif
 
 extern "C" s32 func_000E700C(char *self, s32 idx) {
     if (*(u8 *) (self + 0x330) == 0) return -1;
