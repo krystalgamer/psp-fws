@@ -3482,7 +3482,86 @@ INCLUDE_ASM("nonmatchings/registry", func_000059A0);
 INCLUDE_ASM("nonmatchings/registry", func_00005284);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION == 100
+typedef struct __attribute__((packed)) {
+    u8 b[0x16];
+} SceRegCatHdr16;
+
+s32 func_00005340(SceRegCatData *d, SceRegKeyEntry *skip) {
+    SceRegCatData *tmp;
+    SceRegKeyEntry *src;
+    SceRegKeyEntry *dst;
+    s32 ret = 0x80082712;
+    s32 i;
+
+    tmp = regAlloc(0x800);
+    if (tmp == NULL) {
+        goto end;
+    }
+    memset(tmp, 0, 0x800);
+    *(SceRegCatHdr16 *)tmp = *(SceRegCatHdr16 *)d;
+    tmp->unk6 = d->lastEntry - 1;
+    tmp->numEntries = 1;
+    tmp->unkA = d->lastEntry - 1;
+    tmp->numKeys = 0;
+    tmp->bitmap[0] = 0x80;
+    tmp->bitmap[1] = 0;
+    tmp->bitmap[2] = 0;
+    tmp->bitmap[3] = 0;
+    tmp->bitmap[4] = 0;
+    tmp->bitmap[5] = 0;
+    tmp->bitmap[6] = 0;
+    tmp->bitmap[7] = 0;
+
+    src = (SceRegKeyEntry *)((u8 *)d + 0x20);
+    dst = (SceRegKeyEntry *)((u8 *)tmp + 0x20);
+    for (i = 0; i < (u16)d->numKeys; i++, src++) {
+        if (src == skip) {
+            continue;
+        }
+        *dst = *src;
+        switch (src->type) {
+        case 2:
+            func_00005F74(dst, &dst->value, src->name, &src->value, 4);
+        case 1:
+            tmp->bitmap[tmp->numEntries >> 3] |= (1 << (7 - (tmp->numEntries & 7)));
+            tmp->unk6--;
+            tmp->numEntries++;
+            break;
+        case 3:
+        case 4:
+        {
+            u8 *oldBuf = (u8 *)d + ((src->value >> 24) * 32);
+            u32 len = (src->value & 0xFF0000) >> 11;
+            s32 pos;
+            s32 blocks;
+            void *newBuf;
+
+            newBuf = func_000059A0(tmp, len, &pos, &blocks);
+            if (newBuf == NULL) {
+                ret = 0x80082721;
+                goto end;
+            }
+            dst->value = ((s8)pos << 24) | ((s32)((src->value & 0xFF0000) << 8) >> 8) | (src->value & 0xFFFF);
+            func_00005F74(dst, newBuf, src->name, oldBuf, len);
+            tmp->bitmap[tmp->numEntries >> 3] |= (1 << (7 - (tmp->numEntries & 7)));
+            tmp->unk6 -= (u16)blocks + 1;
+            tmp->numEntries++;
+            break;
+        }
+        }
+        dst++;
+        tmp->numKeys++;
+    }
+    memcpy(d, tmp, d->numBlocks << 9);
+    ret = 0;
+end:
+    if (tmp != NULL) {
+        regFree(tmp);
+    }
+    return ret;
+}
+#elif FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/registry", func_00005340);
 #endif
 
