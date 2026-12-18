@@ -2631,7 +2631,129 @@ extern "C" s32 func_0000A9FC(paf::View *self, const char *name) {
 INCLUDE_ASM("nonmatchings/paf", func_0000A9FC);
 #endif
 
+#if FW_VERSION == 100
+struct Alloc_AAB8 { Alloc_AAB8() {} ~Alloc_AAB8() {} };
+
+struct Str_AAB8 {
+    char *buf;
+    s32 len;
+    s32 cap;
+    const char *c_str() const { return buf; }
+    Str_AAB8(const Alloc_AAB8 & = Alloc_AAB8()) : buf((char *)&D_001ABCF0), len(0) {}
+    ~Str_AAB8() { ((void (*)(Str_AAB8 *))func_00001DB4)(this); }
+};
+
+struct Widget_AAB8 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2C();
+    virtual void v30();
+    virtual void v34();
+    virtual void v38();
+    virtual void v3C();
+    virtual void v40();
+    virtual void v44();
+    virtual void v48();
+    virtual void v4C();
+    virtual void v50();
+    virtual void v54();
+    virtual void v58();
+    virtual void v5C();
+    virtual void v60();
+    virtual void v64();
+    virtual void v68();
+    virtual void v6C();
+    virtual void v70();
+    virtual void v74();
+    virtual void v78();
+    virtual void v7C();
+    virtual void v80();
+    virtual void v84();
+    virtual void v88();
+    virtual void v8C();
+    virtual void v90();
+    virtual void v94();
+    virtual void v98();
+    virtual void v9C();
+    virtual void vA0();
+    virtual void vA4();
+    virtual void vA8();
+    virtual void vAC();
+    virtual void vB0();
+    virtual void vB4();
+    virtual void vB8(s32, s32);
+};
+
+struct Ev_AAB8 {
+    u8 pad0[0x1C];
+    void *f1C;
+};
+
+struct View_AAB8 {
+    u8 pad0[0x50];
+    void *f50;
+    u8 pad54[0x9C];
+    PSJSExec exec;
+};
+
+extern "C" void func_0000AAB8(View_AAB8 *self, Ev_AAB8 *ev, u8 *node) {
+    s32 tag = ((u32)node[1] << 8) | node[0];
+    switch (tag) {
+    case 0x400: {
+        void *ref;
+        ((void (*)(void *, u8 *, void **))func_00034954)(self->f50, node, &ref);
+        if (ref != 0) {
+            Str_AAB8 s1;
+            Str_AAB8 s2;
+            s32 m = ((s32 (*)(View_AAB8 *, void *, Str_AAB8 *, Str_AAB8 *))func_000090A8)(self, ref, &s1, &s2);
+            if (m == 1) {
+                void (*cb)(Ev_AAB8 *, s32, s32) = (void (*)(Ev_AAB8 *, s32, s32))((void *(*)(View_AAB8 *, const char *))func_0000A9FC)(self, s2.c_str());
+                cb(ev, 0, 0);
+            } else if (m == 2) {
+                void *w = ev->f1C;
+                s32 len = sce_paf_private_strlen(s2.c_str()) + 1;
+                char *cp = new char[len];
+                sce_paf_private_memcpy(cp, s2.c_str(), len);
+                self->exec.RegistExec((void (*)(void *, void *, void *, bool))func_0000A74C, cp, self, w, false);
+            }
+        }
+        break;
+    }
+    case 0x407: {
+        void *ref;
+        ((void (*)(void *, u8 *, void **))func_00034880)(self->f50, node, &ref);
+        if (ref != 0) {
+            Widget_AAB8 *w = *(Widget_AAB8 **)func_0003F340(ref);
+            if (w != 0) {
+                w->vB8(0, 0);
+            } else {
+                sce_paf_private_printf((const char *)&D_0016E6F4);
+            }
+        }
+        break;
+    }
+    case 0x408: {
+        void *ref;
+        ((void (*)(void *, u8 *, void **))func_00034880)(self->f50, node, &ref);
+        if (ref != 0) {
+            ((void (*)(View_AAB8 *, Ev_AAB8 *, void *))func_00005AF8)(self, ev, ref);
+        }
+        break;
+    }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000AAB8);
+#endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_0000AC38);
