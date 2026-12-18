@@ -1977,9 +1977,75 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_000448D8);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_000448E4);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00032390);
+struct Q32B88;
+struct P32;
+struct Q32;
+struct Obj32D44;
+extern "C" {
+extern s32 D_00045248;
+void func_00032B88(s32, void *, Q32B88 *);
+void func_00032C24(s32, P32 *, Q32 *);
+void func_00032CB0(void *, s32, void *);
+void func_00032D44(Obj32D44 *, s32, paf::PhHandler *);
+void func_00033C20(void *, s32, s32);
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00032710);
+namespace paf {
+class PhAppearBtnShadow : public PhAppear {
+public:
+    u8 pad_bs[0x1B0];
+    PhAppearBtnShadow(const PhWidget *);
+};
+}
+
+struct PhRender32710 {
+    void *vptr;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    PhRender32710() : vptr(&D_00044830), f4(1), f8(1), fC(0x01110140), f10(0) {}
+};
+
+struct PhAppear32710 : public paf::PhAppear {
+    void *vptr;
+    paf::PhWidget *owner;
+    PhRender32710 render;
+    u8 prim[0xE0 - 0x20];
+    PhAppear32710(paf::PhWidget *w) : owner(w), render() {
+        vptr = &D_00045248;
+        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(prim, &render);
+    }
+};
+
+Class_000449D8::Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear)
+    : PhWidget(parent, appear ? appear : new PhAppear32710(this)),
+      m4B0(0), m4B4(0.0f), m4B8(0.0f),
+      c4C0(1.0f, 1.0f, 1.0f, 1.0f),
+      c4D0(1.0f, 1.0f, 1.0f, 0.5f),
+      c4E0(0.5f, 0.5f, 0.5f, 1.0f),
+      c4F0(0.5f, 0.5f, 0.5f, 0.5f),
+      m500(0), m504(0), b508(true), b509(true), m50C(0), m510(0) {
+    flags |= 0x590;
+    for (s32 i = 0; i < 19; i++) {
+        Class_00044AA8 *btn = new Class_00044AA8(this, new paf::PhAppearBtnShadow(0), i);
+        btns[i] = btn;
+        btn->SetCallBack(0x80001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00032B88, this);
+        btns[i]->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00032BF4, this);
+        btns[i]->SetCallBack(0x10002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00032C24, this);
+        func_00033C20(this, i, 0);
+        btns[i]->SetCallBack(0x20001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00032CB0, this);
+        btns[i]->SetCallBack(0x20002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00032D44, this);
+        btns[i]->vfunc6C(0xF, 0xFF);
+    }
+    paf::PhText *txt = new (::operator new(0x340)) paf::PhText(this, 0);
+    label = txt;
+    txt->SetPos(vec4(0.0f, -64.0f, 0.0f, 1.0f));
+    label->vfunc6C(0xF, 0xFF);
+    label->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    label->vfunc70(0x1B, 8.19f);
+}
 
 extern "C" void func_phw_d2(void *a0) __asm__("_ZN3paf8PhWidgetD2Ev");
 
