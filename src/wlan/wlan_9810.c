@@ -116,9 +116,202 @@ s32 func_00009CB0(void *p, u8 a, u32 b, u32 c) {
 
 INCLUDE_ASM("nonmatchings/wlan_9810", func_0000BF78);
 
+#if FW_VERSION == 100
+static inline __attribute__((always_inline)) s32 check_st_9fa8(SceWlanBus *bus, u8 *st)
+{
+    if (func_000091D4((s32)bus, (s32)st) < 0)
+        return 6;
+    if (*st & 1)
+        return 6;
+    if (*st & 0x10)
+        return 2;
+    return ((*st & 0x60) == 0x60) ? 1 : 6;
+}
+
+static inline __attribute__((always_inline)) s32 wait_int_9fa8(SceWlanMac *mac, SceWlanBus *bus, u32 timeout)
+{
+    u32 intr;
+    u32 status;
+    u32 outBits;
+    s32 ret;
+
+    intr = sceKernelCpuSuspendIntr();
+    status = *bus->statusReg;
+    sceKernelCpuResumeIntrWithSync(intr);
+    if (!(status & 0x2000)) {
+        ret = sceKernelWaitEventFlag(bus->evf, 0x11, 1, &outBits, timeout != 0 ? &timeout : NULL);
+        sceKernelClearEventFlag(bus->evf, ~1);
+        if (__builtin_expect(outBits & 0x10, 0))
+            return 6;
+        if (ret == (s32)0x800201A8)
+            goto fail;
+    }
+    if (status & 0x100) {
+    fail:
+        return 6;
+    }
+    if (mac->flags & 1) {
+        intr = sceKernelCpuSuspendIntr();
+        status = *bus->statusReg;
+        sceKernelCpuResumeIntrWithSync(intr);
+        if (status & 1)
+            return 6;
+    }
+    return 5;
+}
+
+s32 func_00009FA8(SceWlanMac *mac, s32 addr, u16 len, void *buf)
+{
+    u8 cmd[8];
+    u8 st1;
+    u8 req[8];
+    u8 st5;
+    u8 st6;
+    u16 hi = (u32)addr >> 16;
+    SceWlanBus *bus = &mac->bus;
+    s32 state = 0;
+    s32 running = 1;
+    s32 done = 0;
+    s32 chunk;
+
+    cmd[0] = 0xB3;
+    cmd[1] = len >> 8;
+    cmd[2] = len;
+    cmd[3] = hi >> 8;
+    cmd[4] = hi;
+    cmd[5] = (u32)addr >> 8;
+    cmd[6] = addr;
+    cmd[7] = 0;
+    sceKernelWaitSema(mac->bus.sema, 1, NULL);
+    func_00008AF8(bus, cmd, 1000);
+    chunk = (len < 0x200) ? len : 0x200;
+    while (running) {
+        switch (state) {
+        case 0:
+            state = func_0000CBA4(mac);
+            break;
+        case 1:
+            state = check_st_9fa8(bus, &st1);
+            break;
+        case 2:
+            if (func_0000A6E0(mac, (u8 *)buf + done, chunk) < 0) {
+                state = 3;
+            } else {
+                done += chunk;
+                if ((s32)(len - done) < chunk) {
+                    chunk = len - done;
+                    state = 0;
+                } else {
+                    state = 0;
+                }
+            }
+            break;
+        case 3:
+            *(u32 *)&req[0] = 0;
+            *(u32 *)&req[4] = 0;
+            req[0] = 0x25;
+            func_00008AF8(bus, req, 1000);
+            state = 4;
+            break;
+        case 4:
+            state = wait_int_9fa8(mac, bus, 1000);
+            break;
+        case 5:
+            state = check_st_9fa8(bus, &st5);
+            break;
+        case 6:
+            running = 0;
+            break;
+        default:
+            state = 3;
+            break;
+        }
+    }
+    func_000091D4((s32)bus, (s32)&st6);
+    if (st6 & 8)
+        sceKernelSetEventFlag(mac->bus.evf, 1);
+    sceKernelSignalSema(mac->bus.sema, 1);
+    return done;
+}
+
+s32 func_0000A294(SceWlanMac *mac, s32 addr, u16 len, void *buf)
+{
+    u8 cmd[8];
+    u8 st1;
+    u8 req[8];
+    u8 st5;
+    u8 st6;
+    u16 hi = (u32)addr >> 16;
+    SceWlanBus *bus = &mac->bus;
+    s32 state = 0;
+    s32 running = 1;
+    s32 done = 0;
+    s32 chunk;
+
+    cmd[0] = 0xB4;
+    cmd[1] = len >> 8;
+    cmd[2] = len;
+    cmd[3] = hi >> 8;
+    cmd[4] = hi;
+    cmd[5] = (u32)addr >> 8;
+    cmd[6] = addr;
+    cmd[7] = 0;
+    sceKernelWaitSema(mac->bus.sema, 1, NULL);
+    func_00008AF8(bus, cmd, 1000);
+    chunk = (len < 0x200) ? len : 0x200;
+    while (running) {
+        switch (state) {
+        case 0:
+            state = func_0000CBA4(mac);
+            break;
+        case 1:
+            state = check_st_9fa8(bus, &st1);
+            break;
+        case 2:
+            if (func_0000A898(mac, (u8 *)buf + done, chunk) < 0) {
+                state = 3;
+            } else {
+                done += chunk;
+                if ((s32)(len - done) < chunk) {
+                    chunk = len - done;
+                    state = 0;
+                } else {
+                    state = 0;
+                }
+            }
+            break;
+        case 3:
+            *(u32 *)&req[0] = 0;
+            *(u32 *)&req[4] = 0;
+            req[0] = 0x25;
+            func_00008AF8(bus, req, 1000);
+            state = 4;
+            break;
+        case 4:
+            state = wait_int_9fa8(mac, bus, 1000);
+            break;
+        case 5:
+            state = check_st_9fa8(bus, &st5);
+            break;
+        case 6:
+            running = 0;
+            break;
+        default:
+            state = 3;
+            break;
+        }
+    }
+    func_000091D4((s32)bus, (s32)&st6);
+    if (st6 & 8)
+        sceKernelSetEventFlag(mac->bus.evf, 1);
+    sceKernelSignalSema(mac->bus.sema, 1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan_9810", func_00009FA8);
 
 INCLUDE_ASM("nonmatchings/wlan_9810", func_0000A294);
+#endif
 
 s32 func_0000A580(void *ctx)
 {
