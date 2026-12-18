@@ -9083,7 +9083,11 @@ M2C_UNK func_000CFB7C(s32);
 #if FW_VERSION == 100
 s32 func_000CFC48(void *arg0, u32 arg1);
 #endif
+#if FW_VERSION == 100
+void func_000CFE84(s32);
+#else
 M2C_UNK func_000CFE84(s32);
+#endif
 void func_000CFE98(void);
 s32 func_000CFEE8(void);
 void func_000CFEF8(void);

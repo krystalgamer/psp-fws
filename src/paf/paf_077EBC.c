@@ -310,7 +310,68 @@ s32 func_000D1D44(s32 arg0) {
     v->cnt = 0;
 }
 
+#if FW_VERSION == 100
+struct Vec3_78764 {
+    float x, y, z;
+};
+
+struct Item_78764 {
+    void *tex;
+    float w;
+    float u;
+    float v;
+};
+
+struct Obj_78764 {
+    u32 f00;
+    u32 count;
+    Item_78764 *arr;
+    u32 f0C;
+    float sy;
+    float sz;
+    float f18;
+    float f1C;
+};
+
+extern "C" {
+void sceGumPushMatrix(void);
+void sceGumPopMatrix(void);
+void sceGumTranslate(const void *);
+void sceGumScale(const void *);
+s32 func_0011D2A8(void *, float, float, float, float);
+}
+
+extern "C" s32 func_00078764(Obj_78764 *self, s32 vtype, s32 count, void *verts) {
+    ((void (*)(s32))sceGuEnable)(9);
+    for (u32 i = 0; i < self->count; i++) {
+        Item_78764 *it = &self->arr[i];
+        if (it->tex == 0 || func_0011D2A8(it->tex, it->u, self->f18, it->v, self->f1C) != 0) {
+            return 0;
+        }
+        Vec3_78764 sc;
+        Vec3_78764 tr;
+        if (it->w > 0.0f) {
+            sceGumPushMatrix();
+            tr.x = it->w;
+            tr.y = self->sy;
+            tr.z = self->sz;
+            sc = tr;
+            sceGumScale(&sc);
+            sceGumDrawArray(4, vtype, count, 0, verts);
+            sceGumPopMatrix();
+        }
+        if (i + 1 < self->count) {
+            tr.x = it->w;
+            tr.y = 0.0f;
+            tr.z = 0.0f;
+            sceGumTranslate(&tr);
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_00078764);
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_077EBC", D_001997D8);
 
@@ -444,9 +505,175 @@ extern "C" s32 func_000D2C4C(void *self, s32 a1, s32 a2, s32 a3, s32 a4) {
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_000D2C4C);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_077EBC", func_000795C0);
+#if FW_VERSION == 100
+struct Sub0_795C0 {
+    u8 pad[0x08];
+    float x;
+    float y;
+    float z;
+};
 
+struct Obj_795C0 {
+    Sub0_795C0 *sub;
+    u8 f04[0x0C];
+    float f10;
+    u8 f14[0x10];
+    u8 f24[0x10];
+};
+
+struct Cfg_795C0 {
+    u8 pad[0x14];
+    float f14;
+    u8 pad18[0x20 - 0x18];
+    u32 f20;
+    u8 pad24[0x3C - 0x24];
+    bool b3C;
+    bool b3D;
+    u8 pad3E[2];
+    s32 align;
+    u8 pad44[0xA0 - 0x44];
+    u8 bA0;
+};
+
+extern "C" s32 func_000795C0(Obj_795C0 *self, Cfg_795C0 *cfg, u32 width, float ofs) {
+    float f14 = cfg->f14;
+    float w = (float)width * f14;
+    Sub0_795C0 *s = self->sub;
+    s->y = 0.0f;
+    s->z = 0.0f;
+    switch (cfg->align) {
+    case 1:
+        if ((!cfg->b3C && !cfg->b3D) || !(s->y <= ofs)) {
+            s->x = -ofs;
+        } else {
+            s->x = s->y;
+        }
+        break;
+    case 0:
+        s->x = (w - self->f10) * 0.5f - ofs;
+        if (cfg->b3C || cfg->b3D) {
+            if (s->x < s->y) {
+                s->x = s->y;
+            } else if (w < s->x + self->f10) {
+                s->x = w - self->f10;
+            }
+        }
+        break;
+    case 2:
+        s->x = w - self->f10;
+        if ((!cfg->b3C && !cfg->b3D) || s->y < ofs) {
+            s->x -= ofs;
+        }
+        break;
+    }
+    if (!cfg->b3C && !cfg->b3D) {
+        if (cfg->bA0 != 0) {
+            float d = (float)(cfg->f20 - 0x40) * 0.015625f * f14;
+            func_00079054((Obj79054 *)self->f24, w + d, s->x, f14);
+        }
+        self->sub->x = func_00079054((Obj79054 *)self->f04, w, self->sub->x, f14);
+    }
+    return 1;
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_077EBC", func_000795C0);
+#endif
+
+#if FW_VERSION == 100
+struct SemaLock_D2F70 {
+    s32 *sema;
+    SemaLock_D2F70(s32 *s) : sema(s) { ((s32 (*)(s32, s32, s32))sceKernelWaitSema)(*sema, 1, 0); }
+    ~SemaLock_D2F70() { ((s32 (*)(s32, s32))sceKernelSignalSema)(*sema, 1); }
+};
+
+struct ItemData_D2F70 {
+    s32 id;
+    s32 f04;
+    s32 f08;
+};
+
+struct ListNode_D2F70 {
+    ListNode_D2F70 *prev;
+    ListNode_D2F70 *next;
+    ItemData_D2F70 *val;
+};
+
+struct ListIt_D2F70 {
+    ListNode_D2F70 *node;
+    ListIt_D2F70() {}
+    ListIt_D2F70(ListNode_D2F70 *n) : node(n) {}
+    ListIt_D2F70(const ListIt_D2F70 &o) : node(o.node) {}
+    ListIt_D2F70 operator++(int) { ListIt_D2F70 tmp(*this); node = node->next; return tmp; }
+    bool operator!=(const ListIt_D2F70 &o) const { return node != o.node; }
+    ItemData_D2F70 *operator*() const { return node->val; }
+};
+
+struct List_D2F70 {
+    ListNode_D2F70 *head;
+    ListIt_D2F70 begin() { return ListIt_D2F70(head->next); }
+    ListIt_D2F70 end() { return ListIt_D2F70(head); }
+};
+
+struct Owner_D2F70 {
+    u8 pad[0x178];
+    List_D2F70 list;
+    u8 pad17C[0x18C - 0x17C];
+    s32 sema;
+};
+
+struct Sub0_D2F70 {
+    u8 pad[0x2C];
+    s32 f2C;
+};
+
+struct Entry_D2F70 {
+    s32 id;
+    float x;
+    float w;
+};
+
+struct Obj_D2F70 {
+    Sub0_D2F70 *sub;
+    u8 pad04[0x10 - 0x04];
+    float f10;
+    u8 pad14[0x44 - 0x14];
+    u8 arr44[0x10];
+};
+
+struct TextLine100;
+struct Vec12_D4E20;
+struct V12_D4E20;
+extern "C" void func_0007B35C(s32 *);
+extern "C" bool func_0007A48C(TextLine100 *, u32, u32, float *, float *);
+extern "C" void func_000D4E20(Vec12_D4E20 *, V12_D4E20 *);
+
+extern "C" s32 func_000D2F70(Obj_D2F70 *self, Owner_D2F70 *owner) {
+    SemaLock_D2F70 lock(&owner->sema);
+    float *p10 = &self->f10;
+    ListIt_D2F70 it;
+    it = owner->list.begin();
+    func_0007B35C((s32 *)self->arr44);
+    if (self->sub->f2C == 0) {
+        return 0;
+    }
+    for (; it != owner->list.end(); it++) {
+        Entry_D2F70 e;
+        if (func_0007A48C((TextLine100 *)self->sub, (*it)->f04, (*it)->f08, &e.x, &e.w)) {
+            if (e.x < 0.0f) {
+                e.x = 0.0f;
+            }
+            if (e.x + e.w > *p10) {
+                e.w = *p10 - e.x;
+            }
+            e.id = (*it)->id;
+            func_000D4E20((Vec12_D4E20 *)self->arr44, (V12_D4E20 *)&e);
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_000D2F70);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_00079954);
 
@@ -486,7 +713,132 @@ INCLUDE_ASM("nonmatchings/paf_077EBC", func_000D3388);
 
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_00079CAC);
 
+#if FW_VERSION == 100
+struct Cfg_7A028 {
+    u8 pad[0x14];
+    float f14;
+    u8 pad18[0x3C - 0x18];
+    bool b3C;
+    bool b3D;
+    u8 pad3E[2];
+    s32 align;
+    u8 pad44[0xD0 - 0x44];
+    s32 fD0;
+};
+
+struct Owner_7A028 {
+    u8 pad[0x34];
+    u8 f34[0x0C];
+    Cfg_7A028 cfg;
+    u8 pad114[0x148 - 0x114];
+    float f148;
+    u8 pad14C[0x18C - 0x14C];
+    s32 sema;
+};
+
+template<typename T>
+struct Vec_7A028 {
+    T *data;
+    u32 count;
+    u32 cap;
+    u32 unk;
+    u32 size() const { return count; }
+    T &operator[](u32 i) { return data[i]; }
+};
+
+struct Obj_7A028 {
+    Owner_7A028 *owner;
+    u8 pad04[0x1C - 0x04];
+    u32 f1C;
+    u32 pad20;
+    s32 f24;
+    Vec_7A028<s32> arr28;
+    s32 f38;
+};
+
+extern "C" s32 func_000C5BB0(Cfg_7A028 *, s32, u32, s32, s32 *, s32 *);
+extern "C" s32 func_000D59E8(s32, const void *, s32, s32, Cfg_7A028 *, s32);
+extern s32 D_001A5BD0[];
+
+extern "C" s32 func_0007A028(Obj_7A028 *self, s32 arg1, u32 *outStart, u32 *outEnd) {
+    Owner_7A028 *owner = self->owner;
+    Cfg_7A028 *cfg = &owner->cfg;
+    s32 total = self->f38;
+    s32 orig = total;
+    s32 ofs = (s32)((owner->f148 / cfg->f14) * 64.0f);
+    if (cfg->b3C || cfg->b3D) {
+        arg1 <<= 6;
+        switch (owner->cfg.align) {
+        case 0:
+            ofs += (total - arg1) / 2;
+            break;
+        case 2:
+            ofs += total - arg1;
+            break;
+        }
+        if (arg1 < total - ofs) {
+            total = arg1 + ofs;
+        }
+        if (ofs > 0) {
+            total -= ofs;
+            self->f24 = -ofs;
+        } else {
+            self->f24 = 0;
+        }
+        if (total < 0) {
+            total = 0;
+        }
+    } else {
+        self->f24 = 0;
+    }
+
+    u32 i = 1;
+    while (i < self->arr28.size()) {
+        if (self->f24 + self->arr28[i] >= 0) {
+            break;
+        }
+        i++;
+    }
+    *outStart = self->f1C + i - 1;
+
+    i = self->arr28.size();
+    while (i-- > 1) {
+        if (self->f24 + self->arr28[i - 1] <= total) {
+            break;
+        }
+    }
+
+    if (!cfg->b3C && cfg->b3D && cfg->align == 1 && orig - ofs >= arg1) {
+        s32 ew = func_000D59E8(0, D_001A5BD0, 0, D_001A5BD0[1], cfg, 0);
+        while (i != 0) {
+            if (self->f24 + self->arr28[i] + ew <= total) {
+                break;
+            }
+            i--;
+        }
+    }
+
+    *outEnd = self->f1C + i;
+    if (cfg->fD0 != 0) {
+        u32 ch = 0;
+        if (*outEnd > self->f1C && func_000D196C((VecU16_000D196C *)self->owner->f34, *outEnd - 1, &self->owner->sema) == 0xA) {
+            ch = 0x21E9;
+        } else if (func_000D196C((VecU16_000D196C *)self->owner->f34, *outEnd, &self->owner->sema) == 0) {
+            ch = 0x25C1;
+        }
+        if (ch != 0) {
+            s32 a, b;
+            if (func_000C5BB0(cfg, 0, ch, 0, &a, &b) != 0) {
+                s32 m = (a > b) ? a : b;
+                total = self->f24 + self->arr28[i] + m;
+            }
+        }
+    }
+    return (total + 0x3F) >> 6;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_0007A028);
+#endif
 
 #if FW_VERSION == 100
 struct Vec28_7A2F8 {
@@ -598,15 +950,283 @@ extern "C" bool func_0007A48C(TextLine100 *self, u32 start, u32 end, float *outX
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_0007A48C);
 #endif
 
+#if FW_VERSION == 100
+struct Str16_D3E2C {
+    u16 *data;
+    const u16 &operator[](u32 i) const { return data[i]; }
+};
+
+template<typename T>
+struct Arr_D3E2C {
+    T *data;
+    T &operator[](u32 i) { return data[i]; }
+};
+
+struct Sub_D3E2C {
+    u8 pad[0x34];
+    Str16_D3E2C str34;
+    u8 pad38[0x40 - 0x38];
+    u8 f40[0x14];
+    float f54;
+    u8 pad58[0x68 - 0x58];
+    u8 f68[4];
+};
+
+struct Obj_D3E2C {
+    Sub_D3E2C *sub;
+    s32 state;
+    float f08;
+    u8 pad0C[0x14 - 0x0C];
+    s32 f14;
+    u8 pad18[0x24 - 0x18];
+    s32 f24;
+    Arr_D3E2C<s32> arr28;
+    u8 pad2C[0x3C - 0x2C];
+    u32 f3C;
+    u32 f40;
+};
+
+extern "C" s32 func_0007C0CC(void *, void *, u16, u16);
+
+extern "C" s32 func_000D3E2C(Obj_D3E2C *self, u32 idx, float *out) {
+    if (self->f14 == 0 || self->state < 3) {
+        return 0;
+    }
+    if (idx < self->f3C || idx > self->f40 + 1) {
+        return 0;
+    }
+    s32 pos = self->f24 + self->arr28[idx - self->f3C];
+    if (idx > self->f3C) {
+        u16 c0 = self->sub->str34[idx - 1];
+        u16 c1 = self->sub->str34[idx];
+        s32 k = func_0007C0CC(self->sub->f40, self->sub->f68, c0, c1);
+        pos -= k / 2;
+    }
+    *out = (float)pos * 0.015625f * self->sub->f54 + self->f08;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_000D3E2C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_0007A654);
 
+#if FW_VERSION == 100
+struct SemaLock_7A73C {
+    s32 *sema;
+    SemaLock_7A73C(s32 *s) : sema(s) { ((s32 (*)(s32, s32, s32))sceKernelWaitSema)(*sema, 1, 0); }
+    ~SemaLock_7A73C() { ((s32 (*)(s32, s32))sceKernelSignalSema)(*sema, 1); }
+};
+
+struct Vec_7B64C;
+extern "C" void func_000D2918(void *, void *);
+extern "C" void func_0007B64C(Vec_7B64C *, const Vec_7B64C *);
+
+struct SubBuf_7A73C {
+    u8 data[0x20];
+    SubBuf_7A73C() {}
+    SubBuf_7A73C(const SubBuf_7A73C &o) { ((void (*)(void *, const void *))func_000D1C10)(this, &o); }
+};
+
+struct SubArr_7A73C {
+    u8 data[0x10];
+    SubArr_7A73C() {}
+    SubArr_7A73C(const SubArr_7A73C &o) { ((void (*)(void *, const void *))func_0007B64C)(this, &o); }
+};
+
+struct CacheObj_7A73C {
+    void *f00;
+    SubBuf_7A73C f04;
+    SubBuf_7A73C f24;
+    SubArr_7A73C f44;
+    CacheObj_7A73C(void *owner) { ((void (*)(void *, void *))func_000D2918)(this, owner); }
+    CacheObj_7A73C(const CacheObj_7A73C &o) : f00(o.f00), f04(o.f04), f24(o.f24), f44(o.f44) {}
+};
+
+struct Owner_7A73C {
+    u8 pad[0x40];
+    u8 f40[0x1C];
+    s32 f5C;
+    u8 pad60[0x148 - 0x60];
+    float f148;
+    u8 pad14C[0x18C - 0x14C];
+    s32 sema;
+};
+
+struct Obj_7A73C {
+    Owner_7A73C *owner;
+    s32 state;
+    u8 pad08[0x14 - 0x08];
+    CacheObj_7A73C *f14;
+    CacheObj_7A73C *f18;
+    u8 pad1C[0x3C - 0x1C];
+    s32 f3C;
+    s32 f40;
+};
+
+extern "C" void func_0007A73C(Obj_7A73C *self, s32 arg1, bool flag) {
+    s32 res = func_0007A028((Obj_7A028 *)self, arg1, (u32 *)&self->f3C, (u32 *)&self->f40);
+    s32 f5C = self->owner->f5C;
+    if (flag) {
+        if (self->state < 4) {
+            if (self->f18 == 0) {
+                SemaLock_7A73C lock(&self->owner->sema);
+                if (self->f14 != 0 && self->state >= 2) {
+                    self->f18 = new CacheObj_7A73C(*self->f14);
+                } else {
+                    self->f18 = new CacheObj_7A73C(self);
+                }
+            }
+        }
+        if (self->f18 != 0) {
+            func_000D2BB0((s32 **)self->f18, res, f5C);
+            if (self->state < 2) {
+                func_000D2C4C(self->f18, res, f5C, self->f3C, self->f40);
+            }
+            if (self->state < 3) {
+                func_000795C0((Obj_795C0 *)self->f18, (Cfg_795C0 *)self->owner->f40, arg1, self->owner->f148);
+            }
+            if (self->state < 4) {
+                func_000D2F70((Obj_D2F70 *)self->f18, (Owner_D2F70 *)self->owner);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_0007A73C);
+#endif
 
+#if FW_VERSION == 100
+struct SemaLock_D4204 {
+    s32 *sema;
+    SemaLock_D4204(s32 *s) : sema(s) { ((s32 (*)(s32, s32, s32))sceKernelWaitSema)(*sema, 1, 0); }
+    ~SemaLock_D4204() { ((s32 (*)(s32, s32))sceKernelSignalSema)(*sema, 1); }
+};
+
+struct Owner_D4204 {
+    u8 pad[0x18C];
+    s32 sema;
+};
+
+struct Obj_D4204 {
+    Owner_D4204 *owner;
+    s32 state;
+    u8 pad08[0x14 - 0x08];
+    void *f14;
+    void *f18;
+    u8 pad1C[0x50 - 0x1C];
+    vec4 color50;
+    float f60;
+};
+
+struct Param_D4204 {
+    u8 pad[0x50];
+    vec4 color50;
+    vec4 color60;
+};
+
+extern "C" vec4 func_000BF5DC(const vec4 &, const vec4 &);
+extern "C" s32 func_00079210(void *, void *, u32, u32);
+
+extern "C" s32 func_000D4204(Obj_D4204 *self, void *arg1, const vec4 *arg2, Param_D4204 *arg3) {
+    SemaLock_D4204 lock(&self->owner->sema);
+    vec4 c1, c2, base;
+    base = func_000BF5DC(*arg2, self->color50);
+    c1 = func_000BF5DC(base, arg3->color50);
+    c1.w *= self->f60;
+    c2 = func_000BF5DC(base, arg3->color60);
+    c2.w *= self->f60;
+    if (c1.w < 0.03f && c2.w < 0.03f) {
+        return 1;
+    }
+    s32 ok = 0;
+    if (self->f14 != 0) {
+        u32 col1 = (u32)(s32)(c1.x * 255.0f);
+        col1 |= (u32)(s32)(c1.y * 255.0f) << 8;
+        col1 |= (u32)(s32)(c1.z * 255.0f) << 16;
+        col1 |= (u32)(s32)(c1.w * 255.0f) << 24;
+        u32 col2 = (u32)(s32)(c2.x * 255.0f);
+        col2 |= (u32)(s32)(c2.y * 255.0f) << 8;
+        col2 |= (u32)(s32)(c2.z * 255.0f) << 16;
+        col2 |= (u32)(s32)(c2.w * 255.0f) << 24;
+        ok = func_00079210(self->f14, arg1, col1, col2);
+    }
+    if (ok == 0) {
+        func_000D49D0((Unk_func_000D3D14_0 *)self, 1);
+    }
+    s32 ret = 0;
+    if (self->f18 != 0 || self->state == 5) {
+        ret = 1;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_000D4204);
+#endif
 
+#if FW_VERSION == 100
+struct SemaLock_D4488 {
+    s32 *sema;
+    SemaLock_D4488(s32 *s) : sema(s) { ((s32 (*)(s32, s32, s32))sceKernelWaitSema)(*sema, 1, 0); }
+    ~SemaLock_D4488() { ((s32 (*)(s32, s32))sceKernelSignalSema)(*sema, 1); }
+};
+
+struct Sub30_D4488 {
+    u8 pad[0x08];
+    u16 fmt;
+};
+
+struct Owner_D4488 {
+    u8 pad[0x30];
+    Sub30_D4488 *f30;
+    u8 pad34[0x18C - 0x34];
+    s32 sema;
+};
+
+struct Obj_D4488 {
+    Owner_D4488 *owner;
+    u8 pad04[0x14 - 0x04];
+    void *f14;
+    u8 pad18[0x5C - 0x18];
+    float f5C;
+    float f60;
+};
+
+struct Param_D4488 {
+    u8 pad[0x5C];
+    float f5C;
+    u8 pad60[0x6C - 0x60];
+    float f6C;
+    u8 pad70[0xC0 - 0x70];
+    vec4 color;
+};
+
+extern "C" s32 func_00079314(void *, void *, u32);
+
+extern "C" s32 func_000D4488(Obj_D4488 *self, void *arg1, Param_D4488 *arg2, float alpha) {
+    SemaLock_D4488 lock(&self->owner->sema);
+    if (self->f14 == 0) {
+        return 0;
+    }
+    vec4 c = arg2->color;
+    float a = self->f60 * alpha * self->f5C * (arg2->f5C + arg2->f6C) * 0.5f;
+    func_000BF7E4(&c, a);
+    if (c.w < 0.03f) {
+        return 1;
+    }
+    u16 fmt = self->owner->f30->fmt;
+    if (fmt == 3 || fmt == 9) {
+        func_000BF7E4(&c, c.w);
+    }
+    u32 col = (u32)(s32)(c.x * 255.0f);
+    col |= (u32)(s32)(c.y * 255.0f) << 8;
+    col |= (u32)(s32)(c.z * 255.0f) << 16;
+    col |= (u32)(s32)(c.w * 255.0f) << 24;
+    return func_00079314(self->f14, arg1, col);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_000D4488);
+#endif
 
 void func_000D4664(struct Unk_func_000D4664_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     if (M2C_FIELD(arg0, s32 *, 0x14) == 0) {

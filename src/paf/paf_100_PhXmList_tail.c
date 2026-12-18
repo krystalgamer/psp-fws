@@ -175,7 +175,71 @@ extern "C" void func_000F8940(paf::PhXmList *self, float t) {
     (*it)->SetAnim(0x1000001, t, 0.0f, 4, v);
 }
 
+#if FW_VERSION == 100
+struct XmNode_F8A70 {
+    XmNode_F8A70 *prev;
+    XmNode_F8A70 *next;
+    paf::PhWidget *val;
+};
+
+struct XmIt_F8A70 {
+    XmNode_F8A70 *node;
+    XmIt_F8A70(XmNode_F8A70 *n) : node(n) {}
+    XmIt_F8A70(const XmIt_F8A70 &o) : node(o.node) {}
+    XmIt_F8A70 operator--(int) { XmIt_F8A70 tmp(*this); node = node->prev; return tmp; }
+    paf::PhWidget *operator*() const { return node->val; }
+};
+
+struct XmList_F8A70 {
+    XmNode_F8A70 *head;
+    XmIt_F8A70 begin() { return XmIt_F8A70(head->next); }
+    XmIt_F8A70 end() { return XmIt_F8A70(head); }
+};
+
+struct PhXmList_F8A70 {
+    u8 pad[0x330];
+    s32 total;
+    s32 visibleCount;
+    s32 topIdx;
+    s32 curIdx;
+    s32 pad340;
+    s32 beforeCount;
+    s32 afterCount;
+    u8 pad34C[0x390 - 0x34C];
+    XmList_F8A70 items;
+};
+
+extern "C" void func_000F8BE8(void *);
+extern "C" void func_000F8CDC(paf::PhXmList *);
+
+extern "C" void func_000F8A70(paf::PhXmList *self_, paf::PhEvent *arg1) {
+    PhXmList_F8A70 *self = (PhXmList_F8A70 *)self_;
+    if (self->curIdx - self->beforeCount >= 0 && self->topIdx + self->afterCount < self->visibleCount - 1) {
+        func_000F8CDC(self_);
+        ((s32 (*)(void *, s32, s32, void *))func_000FBE1C)(self, 0x80005, self->curIdx + self->afterCount + 1, arg1);
+        XmIt_F8A70 it = self->items.begin();
+        paf::PhWidget *w = *it;
+        *((u8 *)w + 0x1FE) = 1;
+        *((u8 *)w + 0x1FF) = 1;
+        w->UpdateCameras();
+        self->topIdx++;
+        ((s32 (*)(void *, s32, s32, void *))func_000FBE1C)(self, 0x80004, self->curIdx - self->beforeCount, arg1);
+    } else if (self->curIdx + self->afterCount < self->total && self->topIdx - self->beforeCount > 0) {
+        func_000F8BE8(self);
+        ((s32 (*)(void *, s32, s32, void *))func_000FBE1C)(self, 0x80005, self->curIdx - self->beforeCount - 1, arg1);
+        XmIt_F8A70 it = self->items.end();
+        it--;
+        paf::PhWidget *w = *it;
+        *((u8 *)w + 0x1FE) = 1;
+        *((u8 *)w + 0x1FF) = 1;
+        w->UpdateCameras();
+        self->topIdx--;
+        ((s32 (*)(void *, s32, s32, void *))func_000FBE1C)(self, 0x80004, self->curIdx + self->afterCount, arg1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_PhXmList_tail", func_000F8A70);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_100_PhXmList_tail", func_000F8BE8);
 
@@ -364,9 +428,158 @@ extern "C" s32 func_000F95DC(paf::PhXmList *self, u32 a1, float val) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_PhXmList_tail", func_0009CAA0);
+#if FW_VERSION == 100
+struct Appear_9CAA0 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13();
+    virtual s32 v38(s32, const vec4 &);
+    virtual s32 v3C(s32, s32, bool);
+};
 
+struct ItemW_9CAA0 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28();
+    virtual s32 v74(s32, const vec4 &);
+    virtual s32 v78(s32, s32, bool);
+};
+
+struct XmNode_9CAA0 {
+    XmNode_9CAA0 *prev;
+    XmNode_9CAA0 *next;
+    ItemW_9CAA0 *val;
+};
+
+struct XmIt_9CAA0 {
+    XmNode_9CAA0 *node;
+    XmIt_9CAA0(XmNode_9CAA0 *n) : node(n) {}
+    XmIt_9CAA0(const XmIt_9CAA0 &o) : node(o.node) {}
+    XmIt_9CAA0 operator++(int) { XmIt_9CAA0 tmp(*this); node = node->next; return tmp; }
+    ItemW_9CAA0 *operator*() const { return node->val; }
+};
+
+struct XmList_9CAA0 {
+    XmNode_9CAA0 *head;
+    XmIt_9CAA0 begin() { return XmIt_9CAA0(head->next); }
+};
+
+struct PhXmList_9CAA0 : public paf::PhWidget {
+    u8 pad_w[0x334 - sizeof(paf::PhWidget)];
+    s32 visibleCount;
+    s32 topIdx;
+    s32 curIdx;
+    u8 pad340[0x354 - 0x340];
+    paf::PhWidget *w354;
+    u8 pad358[0x360 - 0x358];
+    vec4 v360;
+    vec4 v370;
+    u8 pad380[0x390 - 0x380];
+    XmList_9CAA0 items;
+    s32 GetPos(s32 idx) const {
+        s32 p = idx - (curIdx - topIdx);
+        return (p >= 0 && p < visibleCount) ? p : -1;
+    }
+};
+
+static inline void advance_9CAA0(XmIt_9CAA0 &it, s32 n) {
+    while (n > 0) {
+        it.node = it.node->next;
+        n--;
+    }
+}
+
+extern "C" s32 func_0009CAA0(PhXmList_9CAA0 *self, u32 arg1, const vec4 &arg2) {
+    s32 lo = arg1 & 0xFFFF;
+    s32 ret = 0;
+    if (lo == 0x49) {
+        Appear_9CAA0 *a = *(Appear_9CAA0 **)((u8 *)self + 0x1E8);
+        if (__builtin_expect(a == 0, 1)) {
+            goto done;
+        }
+        ret = a->v38(0x49, arg2);
+    } else if (lo == 0x4A) {
+        self->v360 = arg2;
+        ret = ((ItemW_9CAA0 *)self)->v74((s32)0xFFFF0037, arg2);
+    } else if (lo == 0x4B) {
+        self->v370 = arg2;
+        ret = ((ItemW_9CAA0 *)self)->v74((s32)0xFFFF0038, arg2);
+    } else if (lo < 0x2F) {
+        ret = ((s32 (*)(void *, s32, s32))_ZN3paf8PhWidget8SetStyleEii)(self, lo, lo);
+    } else if (lo < 0x3D) {
+        u32 hi = arg1 >> 16;
+        XmIt_9CAA0 it = self->items.begin();
+        if (hi == 0xFFFF) {
+            for (s32 i = 0; i < self->visibleCount; i++) {
+                ret |= (*it++)->v74(lo, arg2);
+            }
+        } else {
+            s32 pos = self->GetPos(hi);
+            if (pos < 0) {
+                ret = -1;
+            } else {
+                advance_9CAA0(it, pos);
+                ret = (*it)->v74(lo, arg2);
+            }
+        }
+    } else {
+        ret = -1;
+    }
+done:
+    return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_100_PhXmList_tail", func_0009CAA0);
+#endif
+
+#if FW_VERSION == 100
+extern "C" s32 func_000F9980(PhXmList_9CAA0 *self, u32 arg1, s32 arg2, bool arg3) {
+    s32 lo = arg1 & 0xFFFF;
+    s32 ret = 0;
+    if (lo < 0x19) {
+        u32 hi = arg1 >> 16;
+        XmIt_9CAA0 it = self->items.begin();
+        if (hi == 0xFFFF) {
+            for (s32 i = 0; i < self->visibleCount; i++) {
+                ret |= (*it++)->v78(lo, arg2, arg3);
+            }
+        } else {
+            s32 pos = self->GetPos(hi);
+            if (pos < 0) {
+                ret = -1;
+            } else {
+                advance_9CAA0(it, pos);
+                ret = (*it)->v78(lo, arg2, arg3);
+            }
+        }
+    } else if (lo == 0x1B) {
+        if (arg2 == 0xD) {
+            if (arg3 == true) {
+                paf::PhWidget *w = self->w354;
+                *((u8 *)w + 0x1FE) = arg3;
+                *((u8 *)w + 0x1FF) = arg3;
+                w->UpdateCameras();
+            } else {
+                paf::PhWidget *w = self->w354;
+                *((u8 *)w + 0x1FE) = 0;
+                *((u8 *)w + 0x1FF) = 0;
+                w->UpdateCameras();
+            }
+        } else {
+            ret = (*(Appear_9CAA0 **)((u8 *)self + 0x1E8))->v3C(arg1, arg2, arg3);
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_PhXmList_tail", func_000F9980);
+#endif
 
 extern "C" s32 func_000F9B30(paf::PhXmList *self, u32 a1, s32 a2, s32 a3) {
     s32 ret = 0;
