@@ -209,7 +209,79 @@ extern "C" void func_0000230C(s32 arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_0000230C);
 #endif
 
+#if FW_VERSION == 100
+struct VDel24A8 {
+    virtual ~VDel24A8();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual s32 v24();
+    virtual void v28();
+    u8 pad04[0xC];
+    bool f10;
+    u8 pad11[3];
+    s32 f14;
+    u8 f18;
+};
+extern "C" {
+    void func_000021FC(void);
+    void func_0000E914(void);
+    s32 func_0000EF10(void *);
+    VDel24A8 *func_0000EFE4(void *);
+    extern s32 D_00065DDC;
+}
+#define DEL_24A8(g) do { if (__builtin_expect((g) != 0, 0)) { delete (VDel24A8 *)(g); (g) = 0; } } while (0)
+
+extern "C" void func_000024A8(void) {
+    func_000021FC();
+    VDel24A8 *p = (VDel24A8 *) D_000496A4;
+    if (p != NULL) {
+        if (__builtin_expect(p->f10 != false, 0)) {
+            if (p->v24() != 0) {
+                p->v0C();
+                VDel24A8 *next = NULL;
+                if (p->f18 != 0 && func_0000EF10(p) == 0) {
+                    next = func_0000EFE4(p);
+                }
+                p->f10 = false;
+                p->f14 = 0;
+                if (next != NULL && func_0000EF10(next) == 0) {
+                    next->v28();
+                    next->v18();
+                }
+            }
+        }
+        if (__builtin_expect(D_000496A4 != 0, 0)) {
+            delete (VDel24A8 *) D_000496A4;
+        }
+        D_000496A4 = 0;
+    }
+    DEL_24A8(D_00065DE4);
+    DEL_24A8(D_00065DEC);
+    DEL_24A8(D_00065DF0);
+    DEL_24A8(D_00065DF4);
+    DEL_24A8(D_00065DFC);
+    DEL_24A8(D_00065DF8);
+    DEL_24A8(D_00065E00);
+    if (__builtin_expect(D_00065E04 != NULL, 0)) {
+        delete (VDel24A8 *) D_00065E04;
+        D_00065E04 = NULL;
+    }
+    DEL_24A8(D_00065E08);
+    DEL_24A8(D_00065E0C);
+    DEL_24A8(D_000496D0);
+    func_0000E914();
+    DEL_24A8(D_00065DE0);
+    D_00065DDC = 0;
+}
+#undef DEL_24A8
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000024A8);
+#endif
 
 void func_00002844(s32 arg0) {
     ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00065C8C));
