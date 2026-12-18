@@ -959,7 +959,36 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001A078);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+struct Obj1A0DC {
+    u8 pad0[0x34];
+    paf::PhWidget *w[11];
+};
+static inline void set_text_color_1a0dc(paf::PhWidget *w, const vec4 &c) {
+    if (__builtin_expect(w != 0, 1)) {
+        w->vfunc84(10, 37, c);
+        w->vfunc84(10, 38, c);
+    }
+}
+extern "C" void func_0001A0DC(void *p, float *a, float *b) {
+    Obj1A0DC *s = (Obj1A0DC *) p;
+    const vec4 &ca = *(const vec4 *) a;
+    const vec4 &cb = *(const vec4 *) b;
+    set_text_color_1a0dc(s->w[0], ca);
+    set_text_color_1a0dc(s->w[1], ca);
+    set_text_color_1a0dc(s->w[2], ca);
+    if (s->w[3] != 0) s->w[3]->SetColor(ca);
+    if (s->w[4] != 0) s->w[4]->SetColor(ca);
+    set_text_color_1a0dc(s->w[5], cb);
+    set_text_color_1a0dc(s->w[6], cb);
+    set_text_color_1a0dc(s->w[7], cb);
+    if (s->w[8] != 0) s->w[8]->SetColor(cb);
+    if (s->w[9] != 0) s->w[9]->SetColor(cb);
+    if (s->w[10] != 0) s->w[10]->SetColor(cb);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001A0DC);
+#endif
 
 #if FW_VERSION == 100
 struct V1A3A0 {

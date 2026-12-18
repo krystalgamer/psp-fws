@@ -97,7 +97,47 @@ extern "C" void func_000144B8(s32 self_) {
     }
 }
 
+#if FW_VERSION == 100
+struct Obj14684 {
+    u8 pad0[0x40];
+    paf::PhWidget *w40;
+    paf::PhWidget *w44;
+    paf::PhWidget *w48;
+    u8 pad4C[8];
+    paf::PhWidget *w54;
+    paf::PhWidget *w58;
+    paf::PhWidget *w5C;
+    paf::PhWidget *w60;
+    paf::PhWidget *w64;
+    paf::PhWidget *w68;
+    paf::PhWidget *w6C;
+    paf::PhWidget *w70;
+};
+static inline void set_text_color_14684(paf::PhWidget *w, const vec4 &c) {
+    if (__builtin_expect(w != 0, 1)) {
+        w->vfunc84(10, 37, c);
+        w->vfunc84(10, 38, c);
+    }
+}
+extern "C" void func_00014684(void *p, void *a, float *b) {
+    Obj14684 *s = (Obj14684 *) p;
+    const vec4 &ca = *(const vec4 *) a;
+    const vec4 &cb = *(const vec4 *) b;
+    set_text_color_14684(s->w40, ca);
+    set_text_color_14684(s->w44, ca);
+    set_text_color_14684(s->w48, ca);
+    if (s->w54 != 0) s->w54->SetColor(ca);
+    if (s->w58 != 0) s->w58->SetColor(ca);
+    set_text_color_14684(s->w5C, cb);
+    set_text_color_14684(s->w60, cb);
+    set_text_color_14684(s->w64, cb);
+    if (s->w68 != 0) s->w68->SetColor(cb);
+    if (s->w6C != 0) s->w6C->SetColor(cb);
+    if (s->w70 != 0) s->w70->SetColor(cb);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00014684);
+#endif
 
 struct PageCtl94 : PageCtl {
     u8 p24[0x94 - 0x24];
