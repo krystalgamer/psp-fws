@@ -2814,9 +2814,78 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DA514);
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+struct Item_86BC8 {
+    s32 row;
+    u32 id;
+    s32 unk8;
+};
+
+template<typename T>
+struct Vec_86BC8 {
+    T *data;
+    u32 count;
+    s32 unk8;
+    s32 unkC;
+    u32 size() const { return count; }
+    T &operator[](u32 i) { return data[i]; }
+};
+
+struct Obj_86BC8 {
+    u8 pad0[0x332];
+    u8 b332;
+    u8 pad333[0x360 - 0x333];
+    Vec_86BC8<Item_86BC8> items;
+    Vec_86BC8<Vec_86BC8<paf::PhHandler *> > vecs;
+};
+
+extern "C" void func_000873CC(void *, float *, void *, s32 *);
+extern "C" void func_00087408(void *, float *, void *, s32 *);
+
+extern "C" void func_00086BC8(Obj_86BC8 *self, s32 idx) {
+    u32 row = self->items[idx].row;
+    u32 id = self->items[idx].id;
+    if (self->b332 != 0) {
+        for (u32 i = 0; i < self->vecs[row].size(); i++) {
+            if (id < (u32)func_0008A898(self->vecs[row][i])) {
+                scePaf_DDA68BE8(self->vecs[row][i], id + 0x1000009, 100.0f, 0.0f, 0, (void *)func_000873CC, &self->items[idx]);
+            }
+        }
+    } else {
+        for (u32 i = 0; i < self->vecs[row].size(); i++) {
+            if (id < (u32)func_0008A898(self->vecs[row][i])) {
+                self->vecs[row][i]->KillTimerCB(id + 0x1000009);
+                vec4 one(1.0f, 1.0f, 1.0f, 1.0f);
+                func_0008A8A8(self->vecs[row][i], id, (s32)&one);
+            }
+        }
+    }
+}
+
+extern "C" void func_00086DC0(Obj_86BC8 *self, s32 idx) {
+    u32 row = self->items[idx].row;
+    u32 id = self->items[idx].id;
+    if (self->b332 != 0) {
+        for (u32 i = 0; i < self->vecs[row].size(); i++) {
+            if (id < (u32)func_0008A898(self->vecs[row][i])) {
+                scePaf_DDA68BE8(self->vecs[row][i], id + 0x1000009, 100.0f, 0.0f, 0, (void *)func_00087408, &self->items[idx]);
+            }
+        }
+    } else {
+        for (u32 i = 0; i < self->vecs[row].size(); i++) {
+            if (id < (u32)func_0008A898(self->vecs[row][i])) {
+                self->vecs[row][i]->KillTimerCB(id + 0x1000009);
+                vec4 color(1.0f, 1.0f, 1.0f, 0.0f);
+                func_0008A8A8(self->vecs[row][i], id, (s32)&color);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00086BC8);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00086DC0);
+#endif
 
 #if FW_VERSION == 100
 struct Layout_86FB8 {
