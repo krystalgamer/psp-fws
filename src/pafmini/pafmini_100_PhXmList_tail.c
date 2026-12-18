@@ -302,7 +302,122 @@ extern "C" void func_0006E8BC(paf::PhXmList *self) {
 INCLUDE_ASM("nonmatchings/pafmini_100_PhXmList_tail", func_0006E8BC);
 #endif
 
+#if FW_VERSION == 100
+struct Surf_6E9B4 {
+    u8 pad[0x18];
+    s32 w;
+    s32 h;
+};
+struct Appear_6E9B4 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17();
+    virtual s32 v48(s32, s32, const vec4 &);
+    virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();
+    virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26();
+    virtual void v27();
+    virtual s32 v70(Surf_6E9B4 **, s32);
+};
+struct ItemW_6E9B4 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41();
+    virtual s32 vA8(Surf_6E9B4 **, s32);
+};
+struct XmNode_6E9B4 {
+    XmNode_6E9B4 *prev;
+    XmNode_6E9B4 *next;
+    ItemW_6E9B4 *val;
+};
+struct XmIt_6E9B4 {
+    XmNode_6E9B4 *node;
+    XmIt_6E9B4() {}
+    XmIt_6E9B4(XmNode_6E9B4 *n) : node(n) {}
+    XmIt_6E9B4(const XmIt_6E9B4 &o) : node(o.node) {}
+    ItemW_6E9B4 *operator*() const { return node->val; }
+};
+struct XmList_6E9B4 {
+    XmNode_6E9B4 *head;
+};
+struct PhXmList_6E9B4 : public paf::PhWidget {
+    u8 pad_w[0x334 - sizeof(paf::PhWidget)];
+    s32 visibleCount;
+    s32 topIdx;
+    s32 curIdx;
+    u8 pad340[0x358 - 0x340];
+    s32 unk358;
+    u8 pad35C[0x380 - 0x35C];
+    void *tex380;
+    void *tex384;
+    void *tex388;
+    void *tex38C;
+    XmList_6E9B4 items;
+};
+static inline void advance_6E9B4(XmIt_6E9B4 &it, s32 n) {
+    while (n > 0) {
+        it.node = it.node->next;
+        n--;
+    }
+}
+
+extern "C" s32 func_0006E9B4(PhXmList_6E9B4 *self, Surf_6E9B4 **surf, u32 arg2) {
+    s32 ret = 0;
+    s32 lo = arg2 & 0xFFFF;
+    arg2 >>= 16;
+    if (self->unk358 >= 0 && (s32)arg2 >= self->unk358) {
+        arg2++;
+    }
+    s32 p = (s32)arg2 - (self->curIdx - self->topIdx);
+    s32 pos = (p >= 0 && p < self->visibleCount) ? p : -1;
+    if (lo < 0x19) {
+        if (pos < 0) {
+            return -1;
+        }
+        XmIt_6E9B4 it(self->items.head->next);
+        advance_6E9B4(it, pos);
+        ret = (*it)->vA8(surf, lo);
+    } else if (lo < 0x24) {
+        switch (lo) {
+        case 0x20:
+            ((void (*)(void *, void *))func_0000AC60)(&self->tex380, *surf);
+            break;
+        case 0x21:
+            ((void (*)(void *, void *))func_0000AC60)(&self->tex384, *surf);
+            break;
+        case 0x22:
+            ((void (*)(void *, void *))func_0000AC60)(&self->tex388, *surf);
+            break;
+        case 0x23:
+            ((void (*)(void *, void *))func_0000AC60)(&self->tex38C, *surf);
+            break;
+        default: {
+            Appear_6E9B4 *a = *(Appear_6E9B4 **)((u8 *)self + 0x1E8);
+            ret = a->v70(surf, lo);
+            if (*surf != 0) {
+                Surf_6E9B4 *s = *surf;
+                (*(Appear_6E9B4 **)((u8 *)self + 0x1E8))->v48(lo, 0x12, vec4((float)s->w, (float)s->h, 0.0f, 1.0f));
+            }
+            break;
+        }
+        }
+    } else {
+        ret = -1;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhXmList_tail", func_0006E9B4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_100_PhXmList_tail", func_0006EB84);
 

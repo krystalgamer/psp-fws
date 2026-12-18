@@ -535,7 +535,42 @@ int paf::PhXmItem::IconSize(vec4 const &v, float a, float b) {
     return SetAnim(0x1000016, a, b, 4, v);
 }
 
+#if FW_VERSION == 100
+struct Obj_515EE222 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32();
+    virtual s32 v84(s32, s32, const vec4 &);
+    u8 pad04[0x1E8 - 4];
+    void *appear;
+    u8 pad1EC[0x330 - 0x1EC];
+    void *f330;
+    void *f334;
+};
+
+extern "C" void scePaf_515EE222(Obj_515EE222 *self, void **s1, void **s2, const vec4 &v1, const vec4 &v2, s32 w, s32 h) {
+    ((s32 (*)(void *, void *))func_0000C8BC)(&self->f330, *s1);
+    ((s32 (*)(void *, void *))func_0000C8BC)(&self->f334, *s2);
+    if (v2.w != -1.0f) {
+        self->v84(8, 0x12, v2);
+        self->v84(9, 0x12, v2);
+    }
+    if (v1.w != -1.0f) {
+        self->v84(8, 0x10, v1);
+    }
+    if (self->appear != 0) {
+        ((void (*)(void *, const vec4 &))func_0010FA74)(self->appear, vec4((float)w, (float)h, 0.0f, 1.0f));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_979EC", scePaf_515EE222);
+#endif
 
 void paf::PhXmItem::AnimIconPlay(float t) {
     SetTexture(*(paf::SurfaceRCPtr<paf::Surface> *) &unk330, 8);
