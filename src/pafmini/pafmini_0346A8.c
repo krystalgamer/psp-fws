@@ -1590,7 +1590,76 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003DEDC);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003DF18);
 
+#if FW_VERSION == 100
+extern "C" {
+vec4 func_000A4B28(void *, vec4 *);
+void sceGumPushMatrix(void);
+void sceGumPopMatrix(void);
+}
+
+struct Tex_3E294 {
+    u8 pad0[8];
+    u16 mode;
+};
+
+struct Obj_3E294 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2C(void *);
+    u32 f04;
+    Tex_3E294 *tex;
+    u8 visible;
+    u8 pad0D[3];
+    float alpha;
+    u8 pad14[0x40 - 0x14];
+    vec4 col;
+    float f50[5];
+    void *f64[20];
+    u8 vtx0[0x100];
+    u8 vtx1[0x100];
+    u8 vtx2[0x100];
+};
+
+extern "C" s32 func_0003E294(void *self_, void *arg1, void *arg2) {
+    Obj_3E294 *self = (Obj_3E294 *) self_;
+    if (self->visible == 0) {
+        return 1;
+    }
+    vec4 col = func_000A4B28(arg2, &self->col);
+    col.w = col.w * self->alpha;
+    if (col.w < 0.03f) {
+        return 1;
+    }
+    u16 mode = self->tex->mode;
+    if (mode == 3 || mode == 9) {
+        func_000A4D30(&col, col.w);
+    }
+    u32 rgba = (s32) (col.x * 255.0f);
+    rgba |= (s32) (col.y * 255.0f) << 8;
+    rgba |= (s32) (col.z * 255.0f) << 16;
+    rgba |= (s32) (col.w * 255.0f) << 24;
+    func_000F6390(rgba);
+    func_000556C4((char *) self->tex, self->f64, self->f50);
+    sceGumPushMatrix();
+    self->v2C(arg1);
+    sceGumDrawArray(4, 0x1E3, 8, 0, self->vtx0);
+    sceGumDrawArray(4, 0x1E3, 8, 0, self->vtx1);
+    sceGumDrawArray(4, 0x1E3, 8, 0, self->vtx2);
+    sceGumPopMatrix();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003E294);
+#endif
 
 #if FW_VERSION == 100
 struct Vtx3E468 {
