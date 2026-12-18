@@ -65,7 +65,123 @@ extern "C" void *func_0003DA10(Obj3DA10 *a0, s32 a1) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003DA10", func_0003DB2C);
 
+#if FW_VERSION == 100
+struct S_3DDC0;
+extern "C" S_3DDC0 *func_00013858(void *);
+extern "C" s32 func_0003B014(void *);
+extern "C" s32 func_0003DDC0(S_3DDC0 *, s32, s32);
+extern "C" void func_00033734(void *, void *, void *, void *);
+extern "C" s32 func_0002185C(void *);
+extern "C" s32 func_00034608(const char *);
+
+struct Item3DBC0 {
+    void **vt;
+    s32 type4;
+    s32 f8;
+    void *fC;
+    const char *path10;
+    char path14[1];
+    const char *GetPath() const { return path10 != 0 ? path10 : path14; }
+    void Release() { ((void (*)(Item3DBC0 *)) vt[1])(this); }
+    s32 V10() { return ((s32 (*)(Item3DBC0 *)) vt[4])(this); }
+};
+struct Iter3DBC0 {
+    Item3DBC0 **p;
+    s32 pad[3];
+    Iter3DBC0() {}
+    Iter3DBC0(Item3DBC0 **q) : p(q) {}
+    Iter3DBC0(const Iter3DBC0 &o) : p(o.p) {}
+    bool operator!=(const Iter3DBC0 &o) const { return p != o.p; }
+    Iter3DBC0 &operator+=(s32 n) { p += n; return *this; }
+    Iter3DBC0 operator+(s32 n) const { Iter3DBC0 t(*this); return t += n; }
+    Iter3DBC0 operator++(int) { Iter3DBC0 t(*this); p++; return t; }
+    Item3DBC0 *operator*() const { return *p; }
+};
+struct Vec3DBC0 {
+    void *data;
+    s32 count;
+    Iter3DBC0 begin() { return Iter3DBC0((Item3DBC0 **) data); }
+    Iter3DBC0 end() { return Iter3DBC0((Item3DBC0 **) data + count); }
+    Iter3DBC0 Erase(Iter3DBC0 a, Iter3DBC0 b) {
+        Iter3DBC0 res;
+        func_00033734(&res, this, &a, &b);
+        return res;
+    }
+    Iter3DBC0 Erase(Iter3DBC0 pos) {
+        return Erase(pos, pos + 1);
+    }
+};
+struct Obj3DBC0 {
+    u8 pad0[0xC];
+    void *fC;
+    const char *path10;
+    char path14[0x58];
+    Vec3DBC0 vec;
+    const char *GetPath() const { return path10 != 0 ? path10 : path14; }
+};
+struct Pair3DBC0 {
+    const char *p;
+    s32 zero;
+};
+
+extern "C" s32 func_0003DBC0(s32 self_, s32 target_) {
+    Obj3DBC0 *self = (Obj3DBC0 *) self_;
+    Item3DBC0 *target = (Item3DBC0 *) target_;
+    s32 ret;
+    if (target == 0) {
+        ret = (s32) 0x80070057;
+    } else {
+        Obj3DBC0 *root = self->fC != 0 ? (Obj3DBC0 *) func_00013858(self->fC) : self;
+        if (root == 0) {
+            ret = (s32) 0x8000FFFF;
+        } else {
+            Item3DBC0 *found = 0;
+            Iter3DBC0 it = self->vec.begin();
+            for (; it != self->vec.end(); it++) {
+                if (*it == target) {
+                    found = *it;
+                    break;
+                }
+            }
+            if (found == 0) {
+                ret = (s32) 0x80070057;
+            } else if (found->type4 != 2) {
+                ret = (s32) 0x8000FFFF;
+            } else {
+                Pair3DBC0 pair;
+                pair.p = found->GetPath();
+                pair.zero = 0;
+                s32 id = func_0003B014(found);
+                s32 err = ((s32 (*)(void *, s32 *, s32)) func_0003DD94)(self, &id, 1);
+                if (err < 0) {
+                    ret = err;
+                } else {
+                    self->vec.Erase(it);
+                    err = func_0003DDC0((S_3DDC0 *) self, (s32) &id, 1);
+                    if (err >= 0) {
+                        s32 r = func_0002185C(&pair);
+                        if (r == 0) {
+                            err = found->V10();
+                        } else {
+                            err = r | (s32) 0x80040000;
+                        }
+                    }
+                    if (found != 0) {
+                        found->Release();
+                    }
+                    if (err >= 0) {
+                        func_00034608(root->GetPath());
+                    }
+                    ret = err;
+                }
+            }
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0003DA10", func_0003DBC0);
+#endif
 
 void func_0003DD94(void *arg0, s32 arg1, s32 arg2) {
     void *var_a0;
