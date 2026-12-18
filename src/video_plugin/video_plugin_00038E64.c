@@ -1373,7 +1373,111 @@ extern "C" s32 func_0003D9A4(Obj3D9A4 *self, Param3D9A4 *p) {
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003D9A4);
 #endif
 
+#if FW_VERSION == 100
+struct AudInfo3DB84 {
+    s32 f0;
+    s32 lang;
+    s32 f8;
+    s32 dupIdx;
+    u8 isAc3;
+    u8 pad11[3];
+};
+struct SubInfo3DB84 {
+    s32 lang;
+    s32 dupIdx;
+};
+struct TitleInfo3DB84 {
+    s32 f0;
+    s32 titleIdx;
+    u8 pad8[0x40];
+    s32 vidIds[9];
+    s32 audIds[8];
+    s32 subIds[32];
+    AudInfo3DB84 aud[8];
+    SubInfo3DB84 sub[32];
+};
+struct Obj3DB84 {
+    u8 pad0[0x94];
+    void *f94;
+};
+
+extern "C" s32 func_00022014(void *, s32, s32);
+extern "C" void func_000224F8(void *, s32, s32 *);
+extern "C" s32 func_00022204(void *, s32, u8 *);
+
+extern "C" void func_0003DB84(Obj3DB84 *self, TitleInfo3DB84 *info) {
+    u8 langBuf[0x10];
+    s32 n;
+
+    n = func_00022014(self->f94, info->titleIdx, 0x1B);
+    for (s32 i = 0; i < n; i++) {
+        ((s32 (*)(void *, s32, s32, s32 *)) func_000221DC)(self->f94, 0x1B, i, &info->vidIds[i]);
+    }
+    if (n < 9) {
+        info->vidIds[n] = 0;
+    }
+
+    n = func_00022014(self->f94, info->titleIdx, 0xA0);
+    s32 ac3Idx = 1;
+    for (s32 i = 0; i < n; i++) {
+        ((s32 (*)(void *, s32, s32, s32 *)) func_000221DC)(self->f94, 0xA0, i, &info->audIds[i]);
+        func_000224F8(self->f94, info->audIds[i], &info->aud[i].f0);
+        func_00022204(self->f94, info->audIds[i], langBuf);
+        info->aud[i].lang = (langBuf[0] << 8) + langBuf[1];
+        info->aud[i].isAc3 = (info->aud[i].f0 == 2);
+        if (info->aud[i].isAc3) {
+            info->aud[i].f8 = ac3Idx++;
+        }
+        info->aud[i].dupIdx = 1;
+        for (s32 j = 0; j < i; j++) {
+            if (info->aud[j].isAc3 && info->aud[i].lang == info->aud[j].lang) {
+                info->aud[i].dupIdx++;
+            }
+        }
+    }
+    for (s32 i = 0; i < n; i++) {
+        if (info->aud[i].dupIdx == 1) {
+            for (s32 j = i; j < n; j++) {
+                if (info->aud[i].lang == info->aud[j].lang) {
+                    info->aud[i].dupIdx = 0;
+                    break;
+                }
+            }
+        }
+    }
+    if (n < 8) {
+        info->audIds[n] = 0;
+    }
+
+    n = func_00022014(self->f94, info->titleIdx, 0xB1);
+    for (s32 i = 0; i < n; i++) {
+        ((s32 (*)(void *, s32, s32, s32 *)) func_000221DC)(self->f94, 0xB1, i, &info->subIds[i]);
+        func_00022204(self->f94, info->subIds[i], langBuf);
+        info->sub[i].dupIdx = 1;
+        info->sub[i].lang = (langBuf[0] << 8) + langBuf[1];
+        for (s32 j = 0; j < i; j++) {
+            if (info->sub[i].lang == info->sub[j].lang) {
+                info->sub[i].dupIdx++;
+            }
+        }
+    }
+    for (s32 i = 0; i < n; i++) {
+        if (info->sub[i].dupIdx == 1) {
+            for (s32 j = i; j < n; j++) {
+                if (info->sub[i].lang == info->sub[j].lang) {
+                    info->sub[i].dupIdx = 0;
+                    break;
+                }
+            }
+        }
+    }
+    if (n < 32) {
+        info->subIds[n] = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003DB84);
+#endif
 
 #if FW_VERSION == 100
 struct A3DF10 {
