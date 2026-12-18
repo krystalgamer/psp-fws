@@ -2313,7 +2313,110 @@ INCLUDE_RODATA("nonmatchings/pafmini", D_000D13E4);
 
 INCLUDE_RODATA("nonmatchings/pafmini", D_000D1410);
 
+#if FW_VERSION == 100
+struct View_86DC;
+struct Node_86DC;
+extern "C" {
+extern const char D_000D1484[];
+extern const char D_000D148C[];
+extern const char D_000D1498[];
+extern const char D_000D14A8[];
+extern const float D_000D1918;
+extern const float D_000D191C;
+void func_000086DC(View_86DC *, void *, void *, s32, void *, s32, Node_86DC *);
+void _ZN3paf7PhSceneC1EPNS_8PhWidgetEPNS_8PhAppearE(void *, void *, void *);
+void func_00056A48(void *, void *, void *);
+void func_000052B0(void *, void *, void *);
+void func_0000A25C(paf::View *, s32);
+void *PAF_Resource_DOMGetNodeData(void *);
+}
+
+struct PhScene_PO {
+    u8 pad0[0x1C];
+    void *f1C;
+    u8 pad20[0x310];
+    s32 f330;
+    s32 f334;
+    u8 pad338[0x560 - 0x338];
+    inline PhScene_PO(void *p, void *a) {
+        _ZN3paf7PhSceneC1EPNS_8PhWidgetEPNS_8PhAppearE(this, p, a);
+    }
+};
+
+struct CamSub_PO {
+    u8 pad0[0x10];
+    vec4 v10;
+    u8 pad20[4];
+    s32 x;
+    s32 y;
+    s32 w;
+    s32 h;
+};
+
+struct PhCamera_PO {
+    u8 pad0[0x420];
+    CamSub_PO sub;
+    u8 pad454[0x490 - 0x420 - sizeof(CamSub_PO)];
+    inline PhCamera_PO(void *p, void *a) {
+        func_00056A48(this, p, a);
+    }
+};
+
+int paf::View::PageOpen(void *node, int a1, int a2) {
+    if (*(u8 *)this == 0) {
+        sce_paf_private_printf("Error: Can't PageOpen while initializing.\n");
+        return;
+    }
+    if (*func_0000ED54((s32)node) != 0) {
+        return;
+    }
+    if (PAF_Resource_DOMGetNodeType((struct Unk_scePaf_D6CD39AF_0 *)node) != 0x801) {
+        sce_paf_private_printf("Error: not a page.\n");
+        return;
+    }
+    const char *id = (const char *)PAF_Resource_DOMGetNodeID(*(s32 *)((u8 *)this + 0x50), (s32)node);
+    PhScene_PO *scene = new PhScene_PO(0, 0);
+    *func_0000ED54((s32)node) = (s32)scene;
+    scene->f330 = a1;
+    scene->f334 = a2;
+    scene->f1C = node;
+    u8 *data = (u8 *)PAF_Resource_DOMGetNodeData(node);
+    func_000086DC((View_86DC *)this, node, scene, (s32)D_000D1484, (u8 *)this + 0x140, 0x2000A, (Node_86DC *)(data + 0x4));
+    func_000086DC((View_86DC *)this, node, scene, (s32)D_000D148C, (u8 *)this + 0x144, 0x80001, (Node_86DC *)(data + 0xC));
+    func_000086DC((View_86DC *)this, node, scene, (s32)D_000D1498, (u8 *)this + 0x188, 0x80002, (Node_86DC *)(data + 0x14));
+    func_000086DC((View_86DC *)this, node, scene, (s32)D_000D14A8, (u8 *)this + 0x168, 0x80003, (Node_86DC *)(data + 0x1C));
+    if (id != 0) {
+        func_00002464((s32)((u8 *)scene + 4), (s32)id);
+    }
+    PhCamera_PO *cam = new PhCamera_PO(scene, 0);
+    s32 w = 480;
+    s32 h = 272;
+    ((paf::PhWidget *)cam)->SetPos_ontimer(vec4(0.0f, 0.0f, D_000D1918, D_000D191C), 0);
+    ((paf::PhHandler *)cam)->KillTimerCB(0x1000001);
+    ((paf::PhWidget *)cam)->LookAt((paf::PhWidget *)scene, vec4(0.0f, 0.0f, 0.0f, 0.0f), 0, vec4(0.0f, 0.0f, 0.0f, 0.0f));
+    ((paf::PhCamera *)cam)->SetVirtualScreen((float)w, (float)h, D_000D1918);
+    CamSub_PO *sub = &cam->sub;
+    sub->v10 = vec4(0.0f, 0.0f, 0.0f, D_000D191C);
+    sub->w = w;
+    sub->h = h;
+    sub->y = 0;
+    sub->x = 0;
+    s32 child;
+    PAF_Resource_DOMGetNodeFirstChild((s32)node, &child);
+    while (child != 0) {
+        func_000052B0(this, (void *)child, scene);
+        PAF_Resource_DOMGetNodeNext(child, &child);
+    }
+    func_0000A25C(this, (s32)node);
+    func_000090CC(this, (s32)node, (void *)func_000055E8, 0);
+    void (*cb)(void *, void *) = *(void (**)(void *, void *))((u8 *)this + 0x1D4);
+    if (cb != 0) {
+        cb(this, node);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View8PageOpenEPvii);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View8PageOpenEPKcii);

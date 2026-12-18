@@ -33,7 +33,79 @@ INCLUDE_RODATA("nonmatchings/paf_0B8224", D_0019877C);
 
 INCLUDE_RODATA("nonmatchings/paf_0B8224", D_00198784);
 
+#if FW_VERSION == 100
+extern "C" {
+extern const u16 D_00198760[];
+extern const u16 D_00198768[];
+extern const u16 D_00198774[];
+extern const u16 D_0019877C[];
+extern const u16 D_00198784[];
+s32 sce_paf_private_swprintf(u16 *, u32, const u16 *, ...);
+}
+
+u32 paf::DateTime::Format(wchar_t *buf_, u32 size, const wchar_t *fmt_) {
+    u16 *buf = (u16 *)buf_;
+    const u16 *fmt = (const u16 *)fmt_;
+    u32 out = 0;
+    s32 inFmt = 0;
+    for (u32 i = 0; fmt[i] != 0 && out + 1 < size; i++) {
+        if (inFmt) {
+            switch (fmt[i]) {
+            case 'c':
+                out += Format((wchar_t *)&buf[out], size - out, *(const wchar_t **)&D_001A525C);
+                break;
+            case 'H':
+                out += sce_paf_private_swprintf(&buf[out], size - out, D_00198760, hour);
+                break;
+            case 'I':
+                out += sce_paf_private_swprintf(&buf[out], size - out, D_00198760, (hour - 1) % 12 + 1);
+                break;
+            case 'M':
+                out += sce_paf_private_swprintf(&buf[out], size - out, D_00198768, minute);
+                break;
+            case 'S':
+                out += sce_paf_private_swprintf(&buf[out], size - out, D_00198768, second);
+                break;
+            case 'X':
+                out += Format((wchar_t *)&buf[out], size - out, *(const wchar_t **)&D_001A5250);
+                break;
+            case 'Y':
+                out += sce_paf_private_swprintf(&buf[out], size - out, D_00198760, year);
+                break;
+            case 'd':
+                out += sce_paf_private_swprintf(&buf[out], size - out, D_00198760, day);
+                break;
+            case 'm':
+                out += sce_paf_private_swprintf(&buf[out], size - out, D_00198760, month);
+                break;
+            case 'p':
+                out += sce_paf_private_swprintf(&buf[out], size - out, D_00198784, (hour < 12) ? D_00198774 : D_0019877C);
+                break;
+            case 'x':
+                out += Format((wchar_t *)&buf[out], size - out, *(const wchar_t **)&D_001A5244);
+                break;
+            case 'y':
+                out += sce_paf_private_swprintf(&buf[out], size - out, D_00198768, (u16)(year % 100));
+                break;
+            case '%':
+                buf[out++] = '%';
+                break;
+            }
+            inFmt = 0;
+        } else {
+            if (fmt[i] == '%') {
+                inFmt = 1;
+            } else {
+                buf[out++] = fmt[i];
+            }
+        }
+    }
+    buf[out] = 0;
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B8224", _ZN3paf8DateTime6FormatEPwjPKw);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0B8224", func_00068E08);
