@@ -480,7 +480,89 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000153F8", D_00042A1C);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000153F8", D_00042A38);
 
+#if FW_VERSION == 100
+struct SubB4_160E0 {
+    s32 f0;
+    s32 f4;
+};
+struct Glob160E0 {
+    u8 pad0[0x20];
+    s32 f20;
+    paf::PhDispatcher *f24;
+    paf::PhDispatcher *f28;
+    u8 pad2C[0x88];
+    SubB4_160E0 *fB4;
+};
+struct Ev160E0 {
+    s32 f0;
+    s32 f4;
+    u32 f8;
+};
+
+extern "C" s32 func_00010E4C(s32);
+extern "C" void func_000022CC(s32);
+
+extern "C" void func_000160E0(void *arg0, Ev160E0 *ev) {
+    u32 code = ev->f8;
+    if ((code >> 8) & 0x80) {
+        return;
+    }
+    Glob160E0 *g = (Glob160E0 *)D_00045B60;
+    if (g == 0 || g->f20 == 0) {
+        return;
+    }
+    if (g->fB4 != 0 && func_00010E4C((s32)g->fB4) != 0) {
+        g = (Glob160E0 *)D_00045B60;
+        if ((g->fB4->f4 & 5) == 0) {
+            return;
+        }
+        if (g->f28 != 0) {
+            g->f28->SetEventIgnore(0x90, 0.0f, true);
+            g = (Glob160E0 *)D_00045B60;
+        }
+        if (g->f24 != 0) {
+            g->f24->SetEventIgnore(0x90, 0.0f, true);
+        }
+        return;
+    }
+    s32 p = ((Glob160E0 *)D_00045B60)->f20;
+    switch (ev->f8 & 0xFF) {
+    case 5:
+    case 6:
+        func_0001698C();
+        func_000022CC(1);
+        break;
+    case 7:
+        func_00011524();
+        if (func_0000D48C(p) == 0) {
+            if (func_0000E84C(p) == 0) {
+                func_0000D6FC(p);
+            } else {
+                func_0000D56C(p);
+            }
+            func_0000D4C8(p);
+        }
+        break;
+    case 29:
+        func_00011524();
+        if (func_0000FD34() != 0) {
+            func_0001698C();
+        }
+        break;
+    case 30:
+        func_00011524();
+        func_0000E170(p);
+        break;
+    case 31:
+        func_00011524();
+        func_0000E02C(p);
+        break;
+    }
+}
+extern const s32 pad_42AB4[3] = { 0, 0, 0 };
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000160E0);
+#endif
 
 #if FW_VERSION == 100
 struct Sub1629C {
