@@ -271,10 +271,42 @@ INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00034880);
 
 INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00034954);
 
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", PAF_Resource_ResolveRefString);
-
 static inline u16 mk2(u8 b0, u8 b1) {
     return (b1 << 8) | b0;
+}
+
+static inline u32 mk4_1230(u8 b1, u8 b2, u8 b3, u8 b0) {
+    return (b3 << 24) | ((b2 << 16) | ((b1 << 8) | b0));
+}
+
+extern "C" s32 func_00040670(s32, u16, u8 **);
+extern "C" s32 PAF_Resource_ResolveRefString(s32 res, const u8 *node, s32 lang, u16 *outType, void **outPtr, long *outLen) {
+    s32 r = -0x6B;
+    if (node == 0) goto err;
+    {
+        u32 type = mk2(node[0], node[1]);
+        if (type == 0xFFFF) { r = -0x6C; goto err; }
+        if (type != 0x401) { r = -0x72; goto err; }
+        u8 *tbl;
+        r = func_00040670(res, (u16)lang, &tbl);
+        if (r != 0) goto err;
+        s32 base = func_000354FC(res, 0xF001);
+        u32 idx = mk4(node[4], node[5], node[6], node[7]);
+        const u8 *e = tbl + idx * 12 + 0xC;
+        u32 len = mk4(e[0], e[1], e[2], e[3]);
+        u32 off = mk4_1230(e[5], e[6], e[7], e[4]);
+        *outLen = len;
+        void *ptr = (void *)(base + off);
+        u16 enc = mk2(tbl[2], tbl[3]);
+        *outPtr = ptr;
+        *outType = enc;
+        return 0;
+    }
+err:
+    *outType = 0;
+    *outPtr = 0;
+    *outLen = 0;
+    return r;
 }
 
 extern "C" s32 func_00034C1C(s32 res, const u8 *node, u16 *outType, void **outPtr, long *outLen) {
@@ -329,11 +361,9 @@ err:
     return r;
 }
 
-extern "C" s32 PAF_Resource_ResolveRefString(s32, s32, s32, u16 *, s32 *);
-
 extern "C" s32 PAF_Resource_ResolveRefWString(s32 a0, s32 a1, s32 a2, u16 *str, s32 *out, long *len) {
     s32 sp0;
-    s32 r = PAF_Resource_ResolveRefString(a0, a1, a2, str, &sp0);
+    s32 r = ((s32 (*)(s32, s32, s32, u16 *, s32 *))PAF_Resource_ResolveRefString)(a0, a1, a2, str, &sp0);
     s32 ret = 0;
     if (r == 0) {
         *out = sp0;
