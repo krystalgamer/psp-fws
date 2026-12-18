@@ -2114,7 +2114,78 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00007FA4);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00007FE0);
+struct Obj7FE0 {
+    u8 pad0[0x20];
+    s32 f20;
+    paf::PhWidget *f24;
+};
+extern const char D_00030620[];
+extern const char D_0003063C[];
+extern const char D_00030658[];
+extern s32 D_0002332C;
+extern s32 D_00023344;
+extern s32 D_000246F4;
+
+extern "C" void func_00007FE0(Obj7FE0 *self, s32 mode, bool dir) {
+    if (self->f24 != NULL) {
+        vec4 zero(0.0f, 0.0f, 0.0f, 1.0f);
+        vec4 dst;
+        dst.x = dir ? -530.0f : 530.0f;
+        dst.y = 0.0f;
+        dst.z = 0.0f;
+        dst.w = 1.0f;
+        self->f24->SetPos(zero);
+        self->f24->SetAnim(0x1000001, 500.0f, 0.0f, 4, dst);
+        if (D_000246F4 != 0) {
+            func_00027044(D_000246F4);
+            D_000246F4 = 0;
+        }
+        paf::PhWidget *c0 = self->f24->GetChild(0);
+        if (c0 != NULL) {
+            paf::PhWidget *c1 = c0->GetChild(1);
+            paf::PhWidget *c2 = c0->GetChild(2);
+            if (c1 != NULL && c2 != NULL) {
+                c1->SetTimeout(3, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *)) func_0001FF2C, NULL);
+                c2->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), 0);
+                ((u8 *) c2)[0x1FE] = 0;
+                ((u8 *) c2)[0x1FF] = 0;
+                c2->UpdateCameras();
+            }
+        }
+    }
+    paf::PhWidget *next;
+    if (mode == 0) {
+        paf::PhWidget *wa = ((paf::View *) D_00031B30)->FindWidget(D_00030620);
+        paf::PhWidget *wb = ((paf::View *) D_00031B30)->FindWidget(D_0003063C);
+        next = (self->f24 == wa) ? wb : wa;
+        if (next != NULL) {
+            paf::PhWidget *c0 = next->GetChild(0);
+            if (c0 != NULL) {
+                c0->SetPos(vec4(0.0f, 0.0f, 0.0f, 1.0f));
+                paf::PhWidget *c1 = c0->GetChild(1);
+                paf::PhWidget *c2 = c0->GetChild(2);
+                if (c1 != NULL && c2 != NULL) {
+                    c1->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), 0);
+                    c2->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), 0);
+                }
+            }
+        }
+        self->f20 = (next == wa) ? D_0002332C : D_00023344;
+    } else {
+        next = ((paf::View *) D_00031B30)->FindWidget(D_00030658);
+    }
+    if (next != NULL) {
+        vec4 src;
+        src.x = dir ? 530.0f : -530.0f;
+        src.y = 0.0f;
+        src.z = 0.0f;
+        src.w = 1.0f;
+        vec4 zero(0.0f, 0.0f, 0.0f, 1.0f);
+        next->SetPos(src);
+        next->SetAnim(0x1000001, 500.0f, 0.0f, 4, zero);
+        self->f24 = next;
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 350
