@@ -1509,7 +1509,80 @@ s32 func_000AAA94(s32 *self) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct Surf_AAB18 {
+    u8 pad0[0xC];
+    s32 bppShift;
+    u8 pad10[0x8];
+    s32 width;
+    s32 height;
+    s32 order;
+    u8 pad24[0x1C];
+    s32 size;
+    s32 pitch;
+};
+
+extern "C" void func_000AB080(void *, void *, void *, int);
+
+extern "C" s32 func_000AAB18(Surf_AAB18 *self, u8 *dst, u8 *src, s32 srcOrder, s32 srcPitch) {
+    s32 rowBytes = ((self->width << self->bppShift) + 7) >> 3;
+    if (self->order == 2) {
+        if (srcOrder == 1) {
+            for (s32 y = 0; y < self->height; y++) {
+                u8 *d = (u8 *)((((y & 7) << 4) + (y & ~7) * self->pitch) + (u32)dst);
+                u8 *s = src;
+                if (((u32)src & 3) != 0) {
+                    for (s32 x = 0; x < rowBytes; x += 16) {
+                        d[0] = s[0]; d[1] = s[1]; d[2] = s[2]; d[3] = s[3];
+                        d[4] = s[4]; d[5] = s[5]; d[6] = s[6]; d[7] = s[7];
+                        d[8] = s[8]; d[9] = s[9]; d[10] = s[10]; d[11] = s[11];
+                        d[12] = s[12]; d[13] = s[13]; d[14] = s[14]; d[15] = s[15];
+                        d += 0x80;
+                        s += 16;
+                    }
+                } else {
+                    for (s32 x = 0; x < rowBytes; x += 16) {
+                        ((u32 *)d)[0] = ((u32 *)s)[0];
+                        ((u32 *)d)[1] = ((u32 *)s)[1];
+                        ((u32 *)d)[2] = ((u32 *)s)[2];
+                        ((u32 *)d)[3] = ((u32 *)s)[3];
+                        d += 0x80;
+                        s += 16;
+                    }
+                }
+                src += srcPitch;
+            }
+        } else if (srcOrder == 2) {
+            if (srcPitch == self->pitch) {
+                func_000AB080(self, dst, src, self->size);
+            } else {
+                for (s32 y = 0; y < self->height; y += 8) {
+                    sce_paf_private_memcpy(dst, src, self->pitch << 3);
+                    dst += self->pitch << 3;
+                    src += srcPitch << 3;
+                }
+            }
+        }
+    } else if (self->order == 1 && srcOrder == 2) {
+        for (s32 y = 0; y < self->height; y++) {
+            u8 *s = (u8 *)((((y & 7) << 4) + (y & ~7) * srcPitch) + (u32)src);
+            u8 *d = dst;
+            for (s32 x = 0; x < rowBytes; x += 16) {
+                ((u32 *)d)[0] = ((u32 *)s)[0];
+                ((u32 *)d)[1] = ((u32 *)s)[1];
+                ((u32 *)d)[2] = ((u32 *)s)[2];
+                ((u32 *)d)[3] = ((u32 *)s)[3];
+                s += 0x80;
+                d += 16;
+            }
+            dst += self->pitch;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AAB18);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AADDC);
 
