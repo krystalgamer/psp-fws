@@ -692,7 +692,47 @@ INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00014994);
 Class_0005CDA0::~Class_0005CDA0() {
 }
 
+#if FW_VERSION == 100
+struct Obj15488;
+struct Ev15488;
+extern "C" void scePaf_DDA68BE8(void *, s32, f32, f32, s32, void *, void *);
+extern "C" void func_00015488(Obj15488 *, Ev15488 *, s32, paf::PhLabelText *);
+
+extern "C" s32 func_00014D7C(Class_0005CDA0 *self) {
+    if (self->unk330 != 0) {
+        paf::PhLabelText *l1 = (paf::PhLabelText *) self->unk338;
+        if (((*(u32 *) ((u8 *) l1 + 0x10) >> 12) & 1) == 0) {
+            paf::PhLabelText *l2 = (paf::PhLabelText *) self->unk33C;
+            if (((*(u32 *) ((u8 *) l2 + 0x10) >> 12) & 1) == 0) {
+                l1->SetAnim(0x1000002, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+                self->unk33C->SetAnim(0x1000002, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+                if (((paf::PhLabelText *) self->unk338)->GetTextWidth() > 395.0f &&
+                    ((paf::PhLabelText *) self->unk33C)->GetTextWidth() > 325.0f) {
+                    self->unk334 = ((paf::PhLabelText *) self->unk338)->GetTextWidth();
+                    if (self->unk334 < ((paf::PhLabelText *) self->unk33C)->GetTextWidth()) {
+                        self->unk334 = ((paf::PhLabelText *) self->unk33C)->GetTextWidth();
+                    }
+                    f32 dur = self->unk334 * 20.0f;
+                    scePaf_DDA68BE8(self, 0x100000A, dur, 500.0f, 0, (void *) func_00015488, self->unk338);
+                    scePaf_DDA68BE8(self, 0x100000B, dur, 500.0f, 0, (void *) func_00015488, self->unk33C);
+                } else if (((paf::PhLabelText *) self->unk338)->GetTextWidth() > 395.0f) {
+                    f32 w = ((paf::PhLabelText *) self->unk338)->GetTextWidth();
+                    self->unk334 = w;
+                    scePaf_DDA68BE8(self, 0x100000A, w * 20.0f, 500.0f, 0, (void *) func_00015488, self->unk338);
+                } else if (((paf::PhLabelText *) self->unk33C)->GetTextWidth() > 325.0f) {
+                    f32 w = ((paf::PhLabelText *) self->unk33C)->GetTextWidth();
+                    self->unk334 = w;
+                    scePaf_DDA68BE8(self, 0x100000B, w * 20.0f, 500.0f, 0, (void *) func_00015488, self->unk33C);
+                }
+                self->unk330 = 0;
+            }
+        }
+    }
+    return self->paf::PhWidget::UpdateState();
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00014D7C);
+#endif
 
 int Class_0005CDA0::SetStyle(int id, int style, bool value) {
     switch (id) {
