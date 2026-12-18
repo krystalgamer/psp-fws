@@ -1370,7 +1370,7 @@ void func_00030B7C(void *arg0) {
 
 #if FW_VERSION == 100
 extern "C" {
-    void func_00031094(void *, s32, s32);
+    void func_00031094(void *, s32, bool);
     void func_000312EC(void *, s32, s32, s32);
     void _ZN3paf7PhSPrim6RenderEPKNS_8PhWidgetERK4vec4(void *, void *, const vec4 *);
 }
@@ -1382,14 +1382,14 @@ void func_00030BD8(s32 a0, s32 a1_in) {
         if (self[0x414] != 0) {
             func_0002FFE0((s32)self);
         }
-        s32 odd = 0;
+        bool odd = false;
         for (s32 i = 0; i < *(s32 *)(self + 0x530); i++) {
             func_00031094(self, i, odd);
             if (i == *(s32 *)(self + 0x530) - 1) {
                 func_0003050C((s32 *)self);
             }
             func_000312EC(self, i, a1, odd);
-            odd ^= 1;
+            odd = !odd;
             if (i == *(s32 *)(self + 0x530) - 1) {
                 vec4 v;
                 v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; v.w = 1.0f;
@@ -1509,9 +1509,239 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030D98);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030E7C);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031094);
+#if FW_VERSION == 100
+extern "C" s32 sceMpegBaseCscAvc(void *, void *, s32, void *);
 
+struct Obj31094 {
+    u8 pad0[0x94];
+    paf::Surface *surf94;
+    u8 pad98[0x36C];
+    u32 h404;
+    u8 pad408[8];
+    u8 b410;
+    u8 pad411[0x11F];
+    s32 count530;
+    u32 avc534[4];
+    u32 dst544[8];
+    u32 src564[8];
+    u32 w584;
+    u32 w588;
+};
+
+extern "C" void func_00031094(void *self_v, s32 idx, bool odd) {
+    Obj31094 *self = (Obj31094 *)self_v;
+    if (self->count530 == 2) {
+        u32 d0 = self->w584;
+        u32 d1 = self->w588;
+        u32 a0, a1, a2, a3, b0, b1, b2, b3;
+        a0 = self->src564[0];
+        a1 = self->src564[1];
+        a2 = self->src564[2];
+        a3 = self->src564[3];
+        b0 = self->src564[4];
+        b1 = self->src564[5];
+        b2 = self->src564[6];
+        b3 = self->src564[7];
+        self->src564[0] = a0 + d0 * 5;
+        self->src564[1] = a1 + d0 * 5;
+        self->src564[2] = a2 + d1 * 5;
+        self->src564[3] = a3 + d1 * 5;
+        self->src564[4] = b0 + d0 * 5;
+        self->src564[5] = b1 + d0 * 5;
+        self->src564[6] = b2 + d1 * 5;
+        self->src564[7] = b3 + d1 * 5;
+        self->dst544[0] = a0;
+        self->dst544[2] = a1;
+        self->dst544[4] = a2;
+        self->dst544[6] = a3;
+        self->dst544[1] = b0;
+        self->dst544[3] = b1;
+        self->dst544[5] = b2;
+        self->dst544[7] = b3;
+    } else if (idx & 1) {
+        u32 d0 = self->w584;
+        u32 d1 = self->w588;
+        u32 a0, a1, a2, a3, b0, b1, b2, b3;
+        b0 = self->src564[0];
+        b1 = self->src564[1];
+        b2 = self->src564[2];
+        b3 = self->src564[3];
+        a0 = self->src564[4];
+        a1 = self->src564[5];
+        a2 = self->src564[6];
+        a3 = self->src564[7];
+        self->src564[0] = b0 + d0 * 5;
+        self->src564[1] = b1 + d0 * 5;
+        self->src564[2] = b2 + d1 * 5;
+        self->src564[3] = b3 + d1 * 5;
+        self->src564[4] = a0 + d0 * 6;
+        self->src564[5] = a1 + d0 * 6;
+        self->src564[6] = a2 + d1 * 6;
+        self->src564[7] = a3 + d1 * 6;
+        self->dst544[0] = a0;
+        self->dst544[2] = a1;
+        self->dst544[4] = a2;
+        self->dst544[6] = a3;
+        self->dst544[1] = b0;
+        self->dst544[3] = b1;
+        self->dst544[5] = b2;
+        self->dst544[7] = b3;
+    } else {
+        u32 d0 = self->w584;
+        u32 d1 = self->w588;
+        u32 a0, a1, a2, a3, b0, b1, b2, b3;
+        a0 = self->src564[0];
+        a1 = self->src564[1];
+        a2 = self->src564[2];
+        a3 = self->src564[3];
+        b0 = self->src564[4];
+        b1 = self->src564[5];
+        b2 = self->src564[6];
+        b3 = self->src564[7];
+        self->src564[0] = a0 + d0 * 6;
+        self->src564[1] = a1 + d0 * 6;
+        self->src564[2] = a2 + d1 * 6;
+        self->src564[3] = a3 + d1 * 6;
+        self->src564[4] = b0 + d0 * 5;
+        self->src564[5] = b1 + d0 * 5;
+        self->src564[6] = b2 + d1 * 5;
+        self->src564[7] = b3 + d1 * 5;
+        self->dst544[0] = a0;
+        self->dst544[2] = a1;
+        self->dst544[4] = a2;
+        self->dst544[6] = a3;
+        self->dst544[1] = b0;
+        self->dst544[3] = b1;
+        self->dst544[5] = b2;
+        self->dst544[7] = b3;
+    }
+    u8 *buf = (u8 *)self->surf94->Lock();
+    if (odd != 0) {
+        buf = buf + ((self->h404 >> 1) << 10) + 0x400;
+    }
+    u8 *buf2 = self->b410 ? buf : 0;
+    s32 r = sceMpegBaseCscAvc(buf, buf2, 0x100, self->avc534);
+    if (r != 0) {
+        static const char kEmFmt[16] = "em:%d\n";
+        sce_paf_private_printf(kEmFmt, r);
+    }
+    self->surf94->Unlock();
+}
+#else
+INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031094);
+#endif
+
+#if FW_VERSION == 100
+extern const f32 D_000446A8;
+
+extern "C" {
+void _ZN3paf9PhSRender8SetStyleEii(void *, s32, s32);
+void _ZN3paf7PhSPrim6SpriteEPKNS_8PhWidgetEiiRK4vec4(void *, const void *, s32, s32, const vec4 *);
+}
+
+struct Surf312EC {
+    u8 pad0[0x18];
+    s32 w18;
+    s32 h1C;
+};
+
+struct Widget312EC {
+    u8 pad0[0x208];
+    f32 alpha208;
+    u8 pad20C[4];
+    vec4 col210;
+};
+
+struct Obj312EC {
+    u32 w0;
+    Widget312EC *widget4;
+    u8 pad8[0x28];
+    u8 prim30[8];
+    void *render38;
+    u8 pad3C[0x44];
+    vec4 uv80;
+    u8 pad90[4];
+    Surf312EC *surf94;
+    u8 pad98[0x36C];
+    s32 h404;
+    u8 pad408[8];
+    u8 b410;
+    u8 pad411[2];
+    u8 b413;
+    u8 pad414[0x1C];
+    vec4 vec430[8];
+    vec4 vec4B0[8];
+    s32 count530;
+
+    inline void SetUV(f32 x, f32 y, s32 w, f32 h) {
+        vec4 *uv = &uv80;
+        f32 invW = D_000446A8 / (f32)surf94->w18;
+        f32 invH = D_000446A8 / (f32)surf94->h1C;
+        uv->x = x * invW;
+        uv->y = y * invH;
+        uv->z = invW * (f32)w;
+        uv->w = h * invH;
+    }
+
+    inline void Draw() {
+        if (b413 != 0) {
+            Widget312EC *w = widget4;
+            vec4 col = w->col210;
+            col.w *= w->alpha208;
+            _ZN3paf7PhSPrim6SpriteEPKNS_8PhWidgetEiiRK4vec4(prim30, w, 480, 272, &col);
+        } else {
+            Widget312EC *w = widget4;
+            vec4 col = w->col210;
+            col.w *= w->alpha208;
+            _ZN3paf7PhSPrim6RenderEPKNS_8PhWidgetERK4vec4(prim30, w, &col);
+        }
+    }
+};
+
+extern "C" void func_000312EC(void *self_v, s32 idx, s32 flag1_i, s32 odd_i) {
+    Obj312EC *self = (Obj312EC *)self_v;
+    u8 flag1 = (u8)flag1_i;
+    u8 odd = (u8)odd_i;
+    if (idx < 0 || idx >= self->count530) {
+        return;
+    }
+    s32 h = self->h404;
+    if (self->b410 != 0) {
+        h >>= 1;
+    }
+    _ZN3paf9PhSRender8SetStyleEii(self->render38, 7, 0x11);
+
+    s32 x;
+    if (self->count530 == 2) {
+        x = (idx != 0) ? 16 : 0;
+    } else {
+        x = 8;
+    }
+    s32 y = (odd != 0) ? (h + 1) : 0;
+
+    if (flag1 != 0) {
+        self->SetUV((f32)x, (f32)y, 0x58, (f32)h);
+        _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->prim30, 0x10, &self->vec4B0[idx * 2]);
+        self->Draw();
+
+        f32 fx2 = (f32)(x + 0x58);
+        self->SetUV(fx2, (f32)y, 0x58, (f32)h);
+        _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->prim30, 0x10, &self->vec4B0[idx * 2 + 1]);
+        self->Draw();
+    } else {
+        self->SetUV((f32)x, (f32)y, 0x58, (f32)h);
+        _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->prim30, 0x10, &self->vec430[idx * 2]);
+        self->Draw();
+
+        f32 fx2 = (f32)(x + 0x58);
+        self->SetUV(fx2, (f32)y, 0x58, (f32)h);
+        _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->prim30, 0x10, &self->vec430[idx * 2 + 1]);
+        self->Draw();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000312EC);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void *_ZNK3paf7PhScene9GetCameraEi(void *, s32);

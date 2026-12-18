@@ -467,7 +467,132 @@ s32 *func_00045C34(void) {
     return &D_0006312C;
 }
 
+#if FW_VERSION == 100
+struct Node45C40 {
+    virtual ~Node45C40();
+    virtual void SetListener(void *p);
+    virtual s32 Start();
+};
+
+struct Base0_45C40 {
+    virtual ~Base0_45C40();
+};
+
+struct Sink45C40 {
+    virtual ~Sink45C40();
+};
+
+struct Reader45C40 : Base0_45C40, Node45C40 {
+    Reader45C40(s32);
+    u8 pad8[0x6C];
+};
+
+struct Dec45C40 : Base0_45C40, Sink45C40, Node45C40 {
+    Dec45C40(s32);
+    u8 padC[0x4128];
+};
+
+struct Dec2_45C40 : Dec45C40 {
+    Dec2_45C40(s32);
+    u8 pad4134[0x4000];
+};
+
+struct Ring45C40 : Node45C40 {
+    Ring45C40(s32, s32, void *, void *);
+    u8 pad4[0x30];
+};
+
+struct Audio45C40 : Node45C40, Sink45C40 {
+    Audio45C40(s32, s32, void *, s32);
+    u8 pad8[0x12A8];
+};
+
+struct Pipe45C40 {
+    Pipe45C40(s32, void *, void *, void *, void *);
+    virtual ~Pipe45C40();
+    u8 pad4[0x154];
+};
+
+struct Factory45C40 {
+    u32 w0;
+    s32 mode;
+};
+
+extern "C" s32 func_00052EF8(void *);
+
+extern "C" s32 func_00045C40(s32 *self_v, s32 a1, s32 mode) {
+    Factory45C40 *self = (Factory45C40 *)self_v;
+    self->mode = mode;
+    Reader45C40 *reader = new Reader45C40(0x28);
+    Ring45C40 *ring = 0;
+    Audio45C40 *aud = 0;
+    Dec45C40 *dec = 0;
+
+    switch (self->mode) {
+    case 0:
+    case 2: {
+        if (self->mode == 2) {
+            dec = new Dec2_45C40(0x1E);
+        } else {
+            dec = new Dec45C40(0x1E);
+        }
+        ring = new Ring45C40(0x1000, 8, reader, (Sink45C40 *)dec);
+        aud = new Audio45C40(0x2000, 8, dec, a1);
+        if (reader != 0) {
+            func_0005090C(reader, (s32)ring);
+        }
+        if (dec != 0) {
+            func_000501CC(dec, (s32)ring);
+            func_000501D4(dec, (s32)(Sink45C40 *)aud);
+        }
+        break;
+    }
+    case 3: {
+        aud = new Audio45C40(0x1000, 0x10, reader, a1);
+        if (reader != 0) {
+            func_0005090C(reader, (s32)(Sink45C40 *)aud);
+        }
+        break;
+    }
+    }
+
+    Pipe45C40 *pipe = new Pipe45C40(0x14, reader, ring, dec, aud);
+
+    if (pipe == 0 || reader == 0 || aud == 0 || ((dec == 0 || ring == 0) && self->mode != 3)) {
+        delete pipe;
+        delete reader;
+        delete dec;
+        delete aud;
+        delete pipe;
+        return 0;
+    }
+
+    if (self->mode == 3) {
+        if (!func_00052EF8(pipe) || !reader->Start() || !aud->Start()) {
+            delete pipe;
+            delete reader;
+            delete aud;
+        }
+    } else {
+        if (!func_00052EF8(pipe) || !reader->Start() || !dec->Start() || !aud->Start() || !ring->Start()) {
+            delete pipe;
+            delete reader;
+            delete dec;
+            delete aud;
+            delete ring;
+        }
+    }
+
+    reader->SetListener(pipe);
+    if (dec != 0) {
+        dec->SetListener(pipe);
+    }
+    aud->SetListener(pipe);
+    return (s32)pipe;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00045C40);
+#endif
 
 #if FW_VERSION == 100
 struct Self460E0 {

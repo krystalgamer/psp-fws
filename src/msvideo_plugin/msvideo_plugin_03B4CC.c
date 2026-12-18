@@ -747,7 +747,68 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003C53C);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+struct Info3C704 {
+    u32 w0;
+    u32 w4;
+    u32 w8;
+    u32 wC;
+    u32 w10;
+    u32 w14;
+    u32 w18;
+    u32 w1C;
+    u32 w20;
+};
+
+extern "C" {
+s32 func_0003DF58(void *, u32, u32, Info3C704 *, u32);
+s32 func_00049814(void *, u32, u32, u32, u32, s32, u32, u32);
+s32 func_00049F08(void *, u32);
+}
+
+extern "C" s32 func_0003C704(void *src_v, void *dst_v, u32 count) {
+    u32 *src = (u32 *)src_v;
+    u32 *dst = (u32 *)dst_v;
+    dst[2] = src[2];
+    dst[3] = src[3];
+    dst[4] = src[4];
+    dst[5] = src[5];
+    dst[6] = src[6];
+    dst[7] = src[7];
+    dst[8] = src[8];
+
+    u32 idx = 0;
+    while (idx < count) {
+        Info3C704 info;
+        if (func_0003DF58(src, idx, 1, &info, 0) != 0) {
+            return 0x101A;
+        }
+        u32 n = info.w1C;
+        for (u32 j = 0; j < n; j++) {
+            u32 cur = idx++;
+            if (j != 0) {
+                if (func_0003DF58(src, cur, 0, &info, 1) != 0) {
+                    return 0x101A;
+                }
+            }
+            s32 flag;
+            if (info.wC == 1) {
+                flag = 0;
+            } else {
+                flag = 1;
+            }
+            s32 r = func_00049814(dst, 1, info.w8, info.w4, info.w0, flag, info.w10, info.w20);
+            if (r != 0) {
+                return r;
+            }
+        }
+        func_00049F08(dst, 0);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003C704);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -1749,7 +1810,156 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003EA58);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" s32 func_0003EC54(void *arg0, u32 arg1, void *arg2) {
+    while (arg1 >= 8) {
+        u32 sz = (u32)func_000590D0((s32 *)arg2);
+        if (sz < 8) {
+            func_0004912C(0x74726166, 1, arg2);
+            return 0;
+        }
+        u32 tag = (u32)func_000590D0((s32 *)arg2);
+        if (arg1 < sz) {
+            func_0004912C(tag, 1, arg2);
+            sz = arg1;
+        }
+        u32 endpos = (u32)func_000189C8(*(s32 *)arg2) + sz - 8;
+        u8 ver;
+        switch (tag) {
+        case 0x74666864: {
+            if (sz < 12) {
+                func_0004912C(0x74666864, 0x20000000, arg2);
+            } else {
+                func_00059210(&ver, 1, arg2);
+                if (ver != 0) {
+                    func_0004912C(0x74666864, 4, arg2);
+                    func_0003A1CC(*(s32 *)arg2, endpos);
+                } else if (sz < 16) {
+                    func_0004912C(0x74666864, 0x20000000, arg2);
+                } else if (M2C_FIELD(arg0, u32 *, 8) != 0) {
+                    func_0004912C(0x74666864, 8, arg2);
+                    func_0003A1CC(*(s32 *)arg2, endpos);
+                } else {
+                    M2C_FIELD(arg0, u8 *, 0x10) = ver;
+                    M2C_FIELD(arg0, u32 *, 8) = sz;
+                    M2C_FIELD(arg0, u32 *, 0xC) = tag;
+                    func_0003AB98(&D_00049194, (u8 *)arg0 + 0x11, 3, arg2);
+                    if (func_00043614(M2C_FIELD(arg0, u8 *, 0x13), 0) != 0) {
+                        M2C_FIELD(arg0, u32 *, 0x18) = (u32)func_000590D0((s32 *)arg2);
+                        M2C_FIELD(arg0, u32 *, 0x1C) = (u32)func_000590D0((s32 *)arg2);
+                    }
+                    if (func_00043614(M2C_FIELD(arg0, u8 *, 0x13), 1) != 0) {
+                        M2C_FIELD(arg0, u32 *, 0x20) = (u32)func_000590D0((s32 *)arg2);
+                    }
+                    if (func_00043614(M2C_FIELD(arg0, u8 *, 0x13), 3) != 0) {
+                        M2C_FIELD(arg0, u32 *, 0x24) = (u32)func_000590D0((s32 *)arg2);
+                    }
+                    if (func_00043614(M2C_FIELD(arg0, u8 *, 0x13), 4) != 0) {
+                        M2C_FIELD(arg0, u32 *, 0x28) = (u32)func_000590D0((s32 *)arg2);
+                    }
+                    if (func_00043614(M2C_FIELD(arg0, u8 *, 0x13), 5) != 0) {
+                        M2C_FIELD(arg0, u32 *, 0x2C) = (u32)func_000590D0((s32 *)arg2);
+                    }
+                    if ((u32)func_000189C8(*(s32 *)arg2) < endpos) {
+                        func_0004912C(tag, 0x20000000, arg2);
+                    }
+                }
+            }
+            break;
+        }
+        case 0x7472756E: {
+            if (sz < 12) {
+                func_0004912C(0x7472756E, 0x20000000, arg2);
+            } else {
+                func_00059210(&ver, 1, arg2);
+                if (ver != 0) {
+                    func_0004912C(0x7472756E, 4, arg2);
+                    func_0003A1CC(*(s32 *)arg2, endpos);
+                } else if (sz < 16) {
+                    func_0004912C(0x7472756E, 0x20000000, arg2);
+                } else {
+                    Trun3D464 *trun = (Trun3D464 *)func_00041908(0x28);
+                    if (trun == 0) {
+                        return 0x5001;
+                    }
+                    trun->size = sz;
+                    trun->type = tag;
+                    trun->version = ver;
+                    func_0003AB98(&D_00049194, &trun->pad9, 3, arg2);
+                    if (func_00043614(trun->flagsLo, 0) != 0) {
+                        trun->data_offset = (s32)func_000590D0((s32 *)arg2);
+                    }
+                    if (func_00043614(trun->flagsLo, 2) != 0) {
+                        trun->first_sample_flags = (u32)func_000590D0((s32 *)arg2);
+                    }
+                    if ((u32)func_000189C8(*(s32 *)arg2) > endpos) {
+                        func_0004912C(0x7472756E, 0x20000000, arg2);
+                        func_00033DBC(&trun, 0x7472756E);
+                    } else {
+                        if ((trun->flagsHi & 0xF) != 0) {
+                            u32 cnt = trun->sample_count;
+                            trun->sample_count = 0;
+                            for (u32 i = 0; i < cnt; i++) {
+                                u32 ent[4];
+                                ent[0] = 0;
+                                ent[1] = 0;
+                                ent[2] = 0;
+                                ent[3] = 0;
+                                if (func_00043614(trun->flagsHi, 0) != 0) {
+                                    ent[0] = (u32)func_000590D0((s32 *)arg2);
+                                }
+                                if (func_00043614(trun->flagsHi, 1) != 0) {
+                                    ent[1] = (u32)func_000590D0((s32 *)arg2);
+                                }
+                                if (func_00043614(trun->flagsHi, 2) != 0) {
+                                    ent[2] = (u32)func_000590D0((s32 *)arg2);
+                                }
+                                if (func_00043614(trun->flagsHi, 3) != 0) {
+                                    ent[3] = (u32)func_000590D0((s32 *)arg2);
+                                }
+                                if ((u32)func_000189C8(*(s32 *)arg2) > endpos) {
+                                    func_0003A1CC(*(s32 *)arg2, endpos);
+                                    i = cnt;
+                                    func_0004912C(tag, 1, arg2);
+                                } else {
+                                    if (func_0003FEF8((O3FEF8 *)trun, (M3FEF8 *)ent) != 0) {
+                                        return 0x5001;
+                                    }
+                                }
+                            }
+                        }
+                        if (func_000328C4(arg0, (s32)trun) != 0) {
+                            return 0x5001;
+                        }
+                        M2C_FIELD(arg0, u32 *, 0x40) += trun->sample_count;
+                    }
+                }
+            }
+            break;
+        }
+        case 0x75756964:
+        default:
+            func_0004912C(0x74726166, 4, arg2);
+            func_0003A1CC(*(s32 *)arg2, endpos);
+            break;
+        }
+        if ((M2C_FIELD(arg2, u32 *, 4) & 0xE0000000) != 0) {
+            return 0x5001;
+        }
+        if ((u32)func_000189C8(*(s32 *)arg2) < endpos) {
+            func_0004912C(tag, 1, arg2);
+            func_0003A1CC(*(s32 *)arg2, endpos);
+        }
+        arg1 -= sz;
+    }
+    if (arg1 != 0) {
+        func_0004912C(0x74726166, 1, arg2);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003EC54);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280

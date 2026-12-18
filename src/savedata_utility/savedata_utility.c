@@ -2126,7 +2126,137 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00007A68);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_utility", func_00001700);
+namespace vsh {
+int Infobar_Close();
+}
+extern "C" void func_00000D7C(void);
+extern "C" void _ZN3paf8PhXmList9HideItemsEff(void *, f32, f32);
+
+struct Sub1C_1700 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual paf::View *v24();
+};
+
+struct Sub54_1700 {
+    u8 pad0[0x1C];
+    s32 err1C;
+};
+
+struct Obj1700 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    u8 pad4[0x10];
+    void *m14;
+    void *m18;
+    Sub1C_1700 *m1C;
+    u8 pad20[0xC];
+    s32 m2C;
+    u8 pad30[8];
+    paf::PhXmList *list38;
+    u8 pad3C[0x18];
+    Sub54_1700 *m54;
+    s32 state58;
+};
+
+extern "C" void func_00001700(void *arg0, s32 *ev) {
+    static const char kPageListData[] = "page_listdata";
+    Obj1700 *self = (Obj1700 *)arg0;
+    if (self == 0) {
+        return;
+    }
+    switch (*ev) {
+        case (s32)0x80101001:
+        case (s32)0x80101003:
+            switch (self->state58) {
+                case 0:
+                    func_0000A190(self->m14, 0x80101001, (s32)func_00001438);
+                    break;
+                case 1:
+                    break;
+                case 2:
+                case 3:
+                case 4:
+                case 5: {
+                    func_000142C4(3, false);
+                    func_0000C824(self->m2C);
+                    paf::PhXmList *list = self->list38;
+                    ((u8 *)list)[0x1FE] = 0;
+                    ((u8 *)list)[0x1FF] = 0;
+                    ((paf::PhWidget *)list)->UpdateCameras();
+                    paf::PhWidget *root = (paf::PhWidget *)self->m1C->v24()->PageRoot(kPageListData);
+                    if (__builtin_expect(root != 0, 0)) {
+                        func_00004974(root, self, false);
+                        func_0000A940(root, self, (u8)0);
+                    }
+                    self->v0C();
+                    func_0000A190(self->m14, 0x80101003, (s32)func_00001438);
+                    if (self->state58 != 5) {
+                        self->state58 = 1;
+                    }
+                    break;
+                }
+                case 6: {
+                    s32 m = func_000008C0(self);
+                    if (m >= 2) {
+                        if (m < 6) {
+                            func_000142C4(2, false);
+                            vsh::Infobar_Close();
+                            paf::PhWidget *root = (paf::PhWidget *)self->m1C->v24()->PageRoot(kPageListData);
+                            if (__builtin_expect(root != 0, 0)) {
+                                func_00004974(root, self, false);
+                                func_0000A940(root, self, (u8)0);
+                            }
+                            s32 err = func_00001CA4(0, func_000008C0(self));
+                            self->m54->err1C = err;
+                            ((void (*)(void *, s32))func_000015C0)(self, 0);
+                        } else if (m < 8) {
+                            func_0000C824(self->m2C);
+                            func_0000A190(self->m14, 0x80101003, (s32)func_00001438);
+                            self->state58 = 1;
+                        }
+                    }
+                    break;
+                }
+                case 7: {
+                    func_0000C824(self->m2C);
+                    _ZN3paf8PhXmList9HideItemsEff(self->list38, 0.0f, 0.0f);
+                    paf::PhWidget *root = (paf::PhWidget *)self->m1C->v24()->PageRoot(kPageListData);
+                    if (root != 0) {
+                        func_0000A290((s32)root);
+                        func_00004974(root, self, false);
+                        func_0000A940(root, self, (u8)0);
+                    }
+                    func_0000A190(self->m14, 0x80101003, (s32)func_00001438);
+                    self->state58 = 1;
+                    break;
+                }
+            }
+            break;
+        case (s32)0x80101004:
+            if (self->state58 == 0) {
+                func_0000C824(self->m2C);
+                self->state58 = 0;
+                self->v0C();
+                func_00000D7C();
+            } else if (self->state58 == 1) {
+                func_0000C824(self->m2C);
+                self->state58 = 0;
+                self->v0C();
+                func_00000D7C();
+            }
+            break;
+    }
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -2188,9 +2318,117 @@ void func_00001438(void *arg0, u32 err) {
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00001438);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00001A98(s32 err) {
+    if ((err & 0x80100000) == 0x80100000) {
+        return err;
+    }
+    switch (err) {
+        case (s32)0x80000202:
+        case (s32)0x80010002:
+        case (s32)0x80082009:
+        case (s32)0x8008400B:
+            return 0x80102005;
+        case (s32)0x8000021C:
+            return 0x80101002;
+        case (s32)0x80020321:
+        case (s32)0x80020328:
+            return 0x80101001;
+        case 0:
+        case (s32)0x80081001:
+            return err;
+        case (s32)0x80081002:
+            return 0x80101002;
+        case (s32)0x80081003:
+            return 0x80101003;
+        case (s32)0x80081005:
+            return 0x80101005;
+        case (s32)0x80082001:
+        case (s32)0x80082002:
+        case (s32)0x8008200B:
+        case (s32)0x80082101:
+            return 0x80102000;
+        case (s32)0x80083001:
+        case (s32)0x80083002:
+        case (s32)0x80083003:
+        case (s32)0x80083004:
+        case (s32)0x8008300B:
+            return 0x80102006;
+        case (s32)0x80083014:
+        case (s32)0x80083015:
+        case (s32)0x8008400D:
+            return 0x80103008;
+        case (s32)0x800002FF:
+            return 0x8010300A;
+        case (s32)0x80000209:
+        case (s32)0x8000020D:
+        case (s32)0x80000211:
+        case (s32)0x80000216:
+        case (s32)0x80000218:
+        default:
+            return 0x8010300A;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00001A98);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00001CA4(u32 err, s32 mode) {
+    u32 ret = 0;
+    if (err == 0) {
+        return 0;
+    }
+    if (err == 0x8010300B) {
+        return 2;
+    }
+    if (mode == 1 || mode == 3 || mode == 5) {
+        switch (err) {
+            case 0x80101001: ret = 0x80110381; break;
+            case 0x80101003: ret = 0x80110382; break;
+            case 0x80101002: ret = 0x80110383; break;
+            case 0x80101005: ret = 0x80110384; break;
+            case 0x80101008:
+            case 0x80101009: ret = 0x80110385; break;
+            case 0x80103008: ret = 0x80110388; break;
+            case 0x80101081:
+            case 0x80101083:
+            case 0x8010108A: ret = 0x80110389; break;
+            case 0x80101088: ret = 0x8011038A; break;
+            case 0x80103009: ret = 1; break;
+            default: return 0x8011038B;
+        }
+    } else if (mode == 0 || mode == 2 || mode == 4) {
+        switch (err) {
+            case 0x80101001: ret = 0x80110301; break;
+            case 0x80101003: ret = 0x80110302; break;
+            case 0x80082101: ret = 0x80110305; break;
+            case 0x80102006: ret = 0x80110306; break;
+            case 0x80102005:
+            case 0x80102101: ret = 0x80110307; break;
+            case 0x80103008: ret = 0x80110308; break;
+            case 0x80103009: ret = 1; break;
+            default: return 0x8011030B;
+        }
+    } else if (mode == 6 || mode == 7) {
+        switch (err) {
+            case 0x80101001: ret = 0x80110341; break;
+            case 0x80101003: ret = 0x80110342; break;
+            case 0x80082101: ret = 0x80110345; break;
+            case 0x80101008:
+            case 0x80101009: ret = 0x80110345; break;
+            case 0x80102005:
+            case 0x80102101: ret = 0x80110347; break;
+            case 0x80103008: ret = 0x80110348; break;
+            case 0x80103009: ret = 1; break;
+            default: return 0x8011034B;
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00001CA4);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00001FF4(void *self) {

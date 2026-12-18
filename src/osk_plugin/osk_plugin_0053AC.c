@@ -779,7 +779,81 @@ void func_000089A4(OskSub *s)
     }
 }
 
+#if FW_VERSION == 100
+struct CandSlot8AE0 {
+    u16 pos;
+    u16 len;
+};
+
+struct Obj8AE0 {
+    u8 b0;
+    u8 pad1[3];
+    s32 cur4;
+    s32 count8;
+    CandSlot8AE0 slotsC[0x400];
+    char sjis100C[0x400];
+    struct { u8 pad0[0x68]; s32 (*fn68)(void *, s32, char *, s32 *); } *ime140C;
+    paf::PhText *text1410;
+};
+
+extern "C" void func_00008AE0(OskSub *self_v) {
+    Obj8AE0 *self = (Obj8AE0 *)self_v;
+    if (self->count8 >= 0) {
+        return;
+    }
+    if (self->ime140C == 0) {
+        return;
+    }
+    self->ime140C->fn68(self->ime140C, 0x400, self->sjis100C, &self->count8);
+    if (self->count8 == 0) {
+        self->b0 = 0;
+        return;
+    }
+    const char *p = self->sjis100C;
+    u32 lineLen = 0;
+    s32 len = self->text1410->GetTextLength();
+    self->text1410->EraseText(0, len);
+    s32 i = 0;
+    s32 pos = 0;
+    for (; i < self->count8; i++) {
+        u16 utf16[0x400];
+        sceCccSJIStoUTF16(utf16, 0x800, (const u8 *)p);
+        p += sce_paf_private_strlen(p) + 1;
+        VWStr s((const u16 *)D_00012390);
+        u16 tmp[0x40];
+        scePaf_D6CDB3BB(utf16, tmp, 0x40);
+        s.Assign(tmp);
+        if (lineLen + s.len + 1 >= 0x10) {
+            lineLen = 0;
+            VWStr nl((const u16 *)D_0001223C);
+            scePaf_1232B7A3(self->text1410, pos, &nl);
+            pos += nl.len;
+        }
+        s32 slen = s.len;
+        self->slotsC[i].pos = pos;
+        self->slotsC[i].len = slen + 2;
+        VWStr sp((const u16 *)D_00012238);
+        scePaf_1232B7A3(self->text1410, pos, &sp);
+        scePaf_1232B7A3(self->text1410, pos, &s);
+        lineLen += s.len;
+        scePaf_1232B7A3(self->text1410, pos, &sp);
+        lineLen += 1;
+        pos += s.len + 2;
+    }
+    self->b0 = 1;
+    if (self->count8 >= 2) {
+        self->cur4 = 1;
+    } else if (self->count8 > 0) {
+        self->cur4 = 0;
+    } else {
+        self->cur4 = -1;
+        self->b0 = 0;
+    }
+    func_000089A4(self_v);
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008AE0);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00008D44(OskEdit *o) {

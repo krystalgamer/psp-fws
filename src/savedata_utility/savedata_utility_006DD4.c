@@ -310,7 +310,173 @@ s32 func_0000A290(s32 arg0) {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+namespace vsh {
+void FormatFileSizeString(wchar_t *, int, unsigned int);
+}
+extern const char D_00024DB4[];
+extern const char D_00024DC4[];
+extern "C" void func_0000A82C(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
+
+struct Sub1C_4E20 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual paf::View *v24();
+};
+
+struct List38_4E20 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
+    virtual s32 vB0(void *, s32);
+    u8 pad4[0x32C];
+    s32 m330;
+    u8 pad334[8];
+    s32 m33C;
+};
+
+struct Info4E20 {
+    u8 pad0[0x10];
+    s32 type10;
+    u8 pad14[0x908];
+    u16 str91C[0x80];
+    s32 lenA1C;
+    u8 padA20[0x10];
+    u8 bA30;
+};
+
+struct Entry4E20 {
+    u8 pad0[0x10];
+    s32 idx10;
+    u8 pad14[8];
+    Info4E20 *info1C;
+};
+
+struct Sub50_4E20 {
+    u8 pad0[0x18];
+    u32 size18;
+};
+
+struct Mgr20_4E20 {
+    u8 pad0[0x50];
+    Sub50_4E20 *m50;
+    u8 pad54[8];
+    Entry4E20 *m5C;
+};
+
+struct Obj4E20 {
+    u8 pad0[0x1C];
+    Sub1C_4E20 *m1C;
+    Mgr20_4E20 *m20;
+    u8 pad24[4];
+    void *m28;
+    u8 pad2C[4];
+    SuKeyTable *m30;
+    u8 pad34[4];
+    List38_4E20 *list38;
+    u8 pad3C[0x14];
+    u8 b50;
+    u8 b51;
+};
+
+struct WStr4E20 {
+    u16 *ptr;
+    s32 len;
+    s32 pad[4];
+    WStr4E20() : ptr((u16 *)&PRX_ZERO), len(0) {}
+    WStr4E20(const u16 *s) : ptr((u16 *)&PRX_ZERO), len(0) {
+        ((VWStr *)this)->Assign(s);
+    }
+    ~WStr4E20() {
+        ((Str_000015CC *)this)->~Str_000015CC();
+    }
+};
+
+extern "C" void func_00004E20(paf::PhWidget *w, void *o_v) {
+    Obj4E20 *o = (Obj4E20 *)o_v;
+    if (o == 0) {
+        return;
+    }
+    if (o->b51 != 0) {
+        return;
+    }
+    Mgr20_4E20 *mgr = o->m20;
+    s32 idx = -1;
+    if (o->list38->m330 != 0) {
+        idx = o->list38->m33C;
+    }
+    Entry4E20 *ent = (Entry4E20 *)func_00016C7C((Class_00025348 *)mgr, idx);
+    Info4E20 *info = ent->info1C;
+    if (info == 0) {
+        return;
+    }
+    if (info->type10 == 3 && func_000008C0(o) != 3) {
+        info = o->m20->m5C->info1C;
+    }
+    List38_4E20 *c;
+    if (info->type10 == 2 || (o->b50 != 0 && info->bA30 != 0 && o->b50 < info->bA30)) {
+        WStr4E20 s((const u16 *)scePaf_BB3CBD19((s32)o->m1C->v24(), (M2C_UNK *)D_00024DB4, -1));
+        const char *n5 = (const char *)func_00013CDC(o->m30, 5);
+        if (n5 != 0) {
+            c = (List38_4E20 *)w->FindChild(n5, 0);
+            if (c != 0) {
+                c->vB0(&s, 0);
+            }
+        }
+        const char *n7 = (const char *)func_00013CDC(o->m30, 7);
+        if (n7 != 0) {
+            c = (List38_4E20 *)w->FindChild(n7, 0);
+            if (c != 0 && __builtin_expect(s.len != 0, 0)) {
+                c->vB0(&s, 0);
+            }
+        }
+    } else {
+        c = (List38_4E20 *)w->FindChild((const char *)func_00013CDC(o->m30, 5), 0);
+        if (info->lenA1C > 0) {
+            WStr4E20 s(info->str91C);
+            c->vB0(&s, 0);
+        }
+        WStr4E20 s;
+        if ((func_000008C0(o) == 3 && func_000008C0(o) == 5) || info->type10 == 3) {
+            ((VWStr *)&s)->Assign((const u16 *)scePaf_BB3CBD19((s32)o->m1C->v24(), (M2C_UNK *)D_00024DB4, -1));
+        } else {
+            const paf::DateTime *dt = (const paf::DateTime *)func_00008F18(o->m28, ent->idx10);
+            if (dt != 0) {
+                func_00014428(dt, scePaf_BB3CBD19((s32)o->m1C->v24(), (M2C_UNK *)D_00024DC4, -1), (VWStr *)&s);
+            }
+        }
+        const char *n7 = (const char *)func_00013CDC(o->m30, 7);
+        if (n7 != 0) {
+            c = (List38_4E20 *)w->FindChild(n7, 0);
+            if (c != 0 && __builtin_expect(s.len != 0, 0)) {
+                c->vB0(&s, 0);
+            }
+        }
+    }
+    u16 sizeBuf[0x100];
+    vsh::FormatFileSizeString((wchar_t *)sizeBuf, 0x100, o->m20->m50->size18);
+    const char *n6 = (const char *)func_00013CDC(o->m30, 6);
+    if (n6 != 0) {
+        c = (List38_4E20 *)w->FindChild(n6, 0);
+        if (c != 0) {
+            WStr4E20 s(sizeBuf);
+            c->vB0(&s, 0);
+        }
+    }
+    w->KillTimerCB(0xC9);
+    w->SetInterval(0xC9, 16.0f, func_0000A82C, o);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00004E20);
+#endif
 #endif
 
 #if FW_VERSION == 103

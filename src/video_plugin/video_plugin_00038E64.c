@@ -396,7 +396,170 @@ INCLUDE_RODATA("nonmatchings/video_plugin_00038E64", D_00045054);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_00038E64", D_0004505C);
 
+#if FW_VERSION == 100
+struct S3EE18;
+struct Obj3B394;
+struct Obj3C270;
+struct Mpeg3D8E0;
+extern "C" {
+s32 func_0003B394(Obj3B394 *, s32);
+void func_0003B624(void *);
+s32 func_0003BCA4(void *);
+s32 func_0003B8B0(void *);
+s32 func_0003C270(Obj3C270 *);
+s32 func_0003EDB8(s32, s32);
+void func_0002B164(void *, void *);
+s32 func_0003C674(s32, s32, s32);
+s32 func_0003CB64(s32, s32, s32);
+s32 func_0003C73C(s32, s32, s32);
+s32 func_0003EE18(S3EE18 *, u8);
+void func_0003B878(void *);
+s32 sceMpegFlushAllStream(s32);
+s32 func_0003D8E0(Mpeg3D8E0 *);
+}
+
+struct Msg3A110 { s32 a, b, c, d; };
+
+struct Obj3A110 {
+    u8 pad0[0x68];
+    u8 q68[0x2C];
+    void *p94;
+    u8 pad98[4];
+    u8 lock9C[0x30];
+    u8 lockCC[0x698];
+    u8 b764;
+    u8 pad765[7];
+    volatile s32 w76C;
+    u8 pad770[4];
+    volatile s32 w774;
+    volatile u32 w778;
+    s32 w77C;
+    volatile u32 w780;
+    u8 pad784[0x1BC];
+    void *mpeg940;
+    u8 pad944[0xD8];
+    u8 subA1C[4];
+};
+
+extern "C" s32 func_0003A110(s32 self_i, s32 cmd, s32 arg2, s32 arg3) {
+    Obj3A110 *self = (Obj3A110 *)self_i;
+    switch (cmd) {
+        case 0:
+        case 10:
+            break;
+        case 1: {
+            u8 *l9C = self->lock9C;
+            ((void (*)(void *))func_0002C600)(l9C);
+            u8 *lCC = self->lockCC;
+            ((void (*)(void *))func_0002C600)(lCC);
+            self->w778 = 0;
+            self->w780 = 0;
+            self->w76C = 0;
+            func_0003B394((Obj3B394 *)self, arg2);
+            ((void (*)(void *))func_0002C61C)(lCC);
+            ((void (*)(void *))func_0002C61C)(l9C);
+            break;
+        }
+        case 2: {
+            u8 *l9C = self->lock9C;
+            ((void (*)(void *))func_0002C600)(l9C);
+            self->w76C = 0;
+            func_0003B624(self);
+            ((void (*)(void *))func_0002C61C)(l9C);
+            break;
+        }
+        case 3: {
+            if (self->w77C != arg2) {
+                break;
+            }
+            u8 *l9C = self->lock9C;
+            ((void (*)(void *))func_0002C600)(l9C);
+            if (self->w774 == 2) {
+                ((void (*)(void *))func_0002C61C)(l9C);
+                break;
+            }
+            s32 r = func_0003BCA4(self);
+            ((void (*)(void *))func_0002C61C)(l9C);
+            if (r != 0) {
+                break;
+            }
+            ((void (*)(void *))func_0002C600)(l9C);
+            r = func_0003B8B0(self);
+            ((void (*)(void *))func_0002C61C)(l9C);
+            if (r != 0) {
+                break;
+            }
+            ((void (*)(void *))func_0002C600)(l9C);
+            r = func_0003C270((Obj3C270 *)self);
+            ((void (*)(void *))func_0002C61C)(l9C);
+            if (r != 0) {
+                break;
+            }
+            ((void (*)(void *))func_0002C600)(l9C);
+            if ((self->w778 & 0x11) == 0 || (self->w778 & 0x22) == 0 || (self->w778 & 0x44) == 0) {
+                func_0003EDB8((s32)self->subA1C, 0);
+                Msg3A110 msg;
+                s32 id = self->w77C;
+                msg.a = 3;
+                msg.b = id;
+                msg.c = 0;
+                msg.d = 0;
+                func_0002B164(self->q68, &msg);
+            }
+            ((void (*)(void *))func_0002C61C)(l9C);
+            break;
+        }
+        case 4: {
+            u8 *l9C = self->lock9C;
+            ((void (*)(void *))func_0002C600)(l9C);
+            switch (arg2) {
+                case 0:
+                    func_0003C674((s32)self, 0, arg3);
+                    break;
+                case 1:
+                    break;
+                case 2:
+                    func_0003CB64((s32)self, 2, arg3);
+                    break;
+                case 3:
+                    func_0003C73C((s32)self, 3, arg3);
+                    break;
+            }
+            ((void (*)(void *))func_0002C61C)(l9C);
+            break;
+        }
+        case 5:
+        case 6:
+        case 7:
+            func_00022110(self->p94, (u8)arg2, (u8)arg3);
+            break;
+        case 8:
+            self->w780 |= 1;
+            if (self->w780 == 3) {
+                func_0003EE18((S3EE18 *)self->subA1C, 1);
+                if (self->b764 != 0) {
+                    func_0003B878(self);
+                }
+            }
+            break;
+        case 9:
+            self->w780 |= 2;
+            if (self->w780 == 3) {
+                func_0003EE18((S3EE18 *)self->subA1C, 1);
+                if (self->b764 != 0) {
+                    func_0003B878(self);
+                } else {
+                    self->w774 = 0;
+                    sceMpegFlushAllStream((s32)self->mpeg940);
+                    func_0003D8E0((Mpeg3D8E0 *)self);
+                }
+            }
+            break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003A110);
+#endif
 
 #if FW_VERSION == 100
 struct Msg3A400 { s32 a, b, c, d; };

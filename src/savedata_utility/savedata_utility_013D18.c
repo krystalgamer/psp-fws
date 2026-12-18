@@ -154,15 +154,14 @@ void func_0000C784(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     M2C_FIELD(arg0, s32 *, (0xC + LAYOUT_103_P4)) = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 
-s32 func_0000C824(s32 arg0) {
+void func_0000C824(s32 arg0) {
     s32 var_v0;
 
     var_v0 = M2C_FIELD(arg0, s32 *, 0xC);
     if (var_v0 != 0) {
-        var_v0 = ((M2C_UNK) ((vsh::MessageDialog *) (var_v0))->vsh::MessageDialog::HideDelete());
+        ((vsh::MessageDialog *) (var_v0))->vsh::MessageDialog::HideDelete();
         M2C_FIELD(arg0, s32 *, 0xC) = 0;
     }
-    return var_v0;
 }
 
 void func_0000C860(void *arg0) {

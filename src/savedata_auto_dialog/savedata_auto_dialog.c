@@ -1783,7 +1783,140 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_000201C8_v102);
 #if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001F618);
 
+#if FW_VERSION == 100
+namespace vsh {
+int Infobar_Close();
+}
+extern "C" void func_00005F78(void);
+extern "C" void _ZN3paf8PhXmList9HideItemsEff(void *, f32, f32);
+
+struct Sub1C_1B9C {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual paf::View *v24();
+};
+
+struct Sub54_1B9C {
+    u8 pad0[0x1C];
+    s32 err1C;
+};
+
+struct Obj1B9C {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    u8 pad4[0x10];
+    void *m14;
+    void *m18;
+    Sub1C_1B9C *m1C;
+    u8 pad20[0xC];
+    s32 m2C;
+    u8 pad30[8];
+    paf::PhXmList *list38;
+    u8 pad3C[0x18];
+    Sub54_1B9C *m54;
+    s32 state58;
+};
+
+extern "C" void func_00001B9C(void *arg0, s32 *ev) {
+    Obj1B9C *self = (Obj1B9C *)arg0;
+    if (self == 0) {
+        return;
+    }
+    switch (*ev) {
+        case (s32)0x80101001:
+        case (s32)0x80101003:
+            switch (self->state58) {
+                case 0:
+                    func_0000A570(self->m14, 0x80101001, (s32)func_00001EC8);
+                    break;
+                case 1:
+                    break;
+                case 2:
+                case 3:
+                case 4:
+                case 5: {
+                    func_0000CAE4(3, false);
+                    func_0000CC04(self->m2C);
+                    paf::PhXmList *list = self->list38;
+                    ((u8 *)list)[0x1FE] = 0;
+                    ((u8 *)list)[0x1FF] = 0;
+                    ((paf::PhWidget *)list)->UpdateCameras();
+                    paf::PhWidget *root = (paf::PhWidget *)self->m1C->v24()->PageRoot("page_listdata");
+                    if (__builtin_expect(root != 0, 0)) {
+                        func_00002EE4(root, self, false);
+                        func_00003924(root, self, (u8)0);
+                    }
+                    self->v0C();
+                    func_0000A570(self->m14, 0x80101003, (s32)func_00001EC8);
+                    if (self->state58 != 5) {
+                        self->state58 = 1;
+                    }
+                    break;
+                }
+                case 6: {
+                    s32 m = func_00001870(self);
+                    if (m >= 2) {
+                        if (m < 6) {
+                            func_0000CAE4(2, false);
+                            vsh::Infobar_Close();
+                            paf::PhWidget *root = (paf::PhWidget *)self->m1C->v24()->PageRoot("page_listdata");
+                            if (__builtin_expect(root != 0, 0)) {
+                                func_00002EE4(root, self, false);
+                                func_00003924(root, self, (u8)0);
+                            }
+                            s32 err = func_00002140(0, func_00001870(self));
+                            self->m54->err1C = err;
+                            ((void (*)(void *, s32))func_00001EA4)(self, 0);
+                        } else if (m < 8) {
+                            func_0000CC04(self->m2C);
+                            func_0000A570(self->m14, 0x80101003, (s32)func_00001EC8);
+                            self->state58 = 1;
+                        }
+                    }
+                    break;
+                }
+                case 7: {
+                    func_0000CC04(self->m2C);
+                    _ZN3paf8PhXmList9HideItemsEff(self->list38, 0.0f, 0.0f);
+                    paf::PhWidget *root = (paf::PhWidget *)self->m1C->v24()->PageRoot("page_listdata");
+                    if (root != 0) {
+                        func_0000335C((s32)root);
+                        func_00002EE4(root, self, false);
+                        func_00003924(root, self, (u8)0);
+                    }
+                    func_0000A570(self->m14, 0x80101003, (s32)func_00001EC8);
+                    self->state58 = 1;
+                    break;
+                }
+            }
+            break;
+        case (s32)0x80101004:
+            if (self->state58 == 0) {
+                func_0000CC04(self->m2C);
+                self->state58 = 0;
+                self->v0C();
+                func_00005F78();
+            } else if (self->state58 == 1) {
+                func_0000CC04(self->m2C);
+                self->state58 = 0;
+                self->v0C();
+                func_00005F78();
+            }
+            break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001B9C);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1834,9 +1967,109 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002B4C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001F34);
+extern "C" s32 func_00001F34(s32 err) {
+    if ((err & 0x80100000) == 0x80100000) {
+        return err;
+    }
+    switch (err) {
+        case (s32)0x80000202:
+        case (s32)0x80010002:
+        case (s32)0x80082009:
+        case (s32)0x8008400B:
+            return 0x80102005;
+        case (s32)0x8000021C:
+            return 0x80101002;
+        case (s32)0x80020321:
+        case (s32)0x80020328:
+            return 0x80101001;
+        case 0:
+        case (s32)0x80081001:
+            return err;
+        case (s32)0x80081002:
+            return 0x80101002;
+        case (s32)0x80081003:
+            return 0x80101003;
+        case (s32)0x80081005:
+            return 0x80101005;
+        case (s32)0x80082001:
+        case (s32)0x80082002:
+        case (s32)0x8008200B:
+        case (s32)0x80082101:
+            return 0x80102000;
+        case (s32)0x80083001:
+        case (s32)0x80083002:
+        case (s32)0x80083003:
+        case (s32)0x80083004:
+        case (s32)0x8008300B:
+            return 0x80102006;
+        case (s32)0x80083014:
+        case (s32)0x80083015:
+        case (s32)0x8008400D:
+            return 0x80103008;
+        case (s32)0x800002FF:
+            return 0x8010300A;
+        case (s32)0x80000209:
+        case (s32)0x8000020D:
+        case (s32)0x80000211:
+        case (s32)0x80000216:
+        case (s32)0x80000218:
+        default:
+            return 0x8010300A;
+    }
+}
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002140);
+extern "C" s32 func_00002140(u32 err, s32 mode) {
+    u32 ret = 0;
+    if (err == 0) {
+        return 0;
+    }
+    if (err == 0x8010300B) {
+        return 2;
+    }
+    if (mode == 1 || mode == 3 || mode == 5) {
+        switch (err) {
+            case 0x80101001: ret = 0x80110381; break;
+            case 0x80101003: ret = 0x80110382; break;
+            case 0x80101002: ret = 0x80110383; break;
+            case 0x80101005: ret = 0x80110384; break;
+            case 0x80101008:
+            case 0x80101009: ret = 0x80110385; break;
+            case 0x80103008: ret = 0x80110388; break;
+            case 0x80101081:
+            case 0x80101083:
+            case 0x8010108A: ret = 0x80110389; break;
+            case 0x80101088: ret = 0x8011038A; break;
+            case 0x80103009: ret = 1; break;
+            default: return 0x8011038B;
+        }
+    } else if (mode == 0 || mode == 2 || mode == 4) {
+        switch (err) {
+            case 0x80101001: ret = 0x80110301; break;
+            case 0x80101003: ret = 0x80110302; break;
+            case 0x80082101: ret = 0x80110305; break;
+            case 0x80102006: ret = 0x80110306; break;
+            case 0x80102005:
+            case 0x80102101: ret = 0x80110307; break;
+            case 0x80103008: ret = 0x80110308; break;
+            case 0x80103009: ret = 1; break;
+            default: return 0x8011030B;
+        }
+    } else if (mode == 6 || mode == 7) {
+        switch (err) {
+            case 0x80101001: ret = 0x80110341; break;
+            case 0x80101003: ret = 0x80110342; break;
+            case 0x80082101: ret = 0x80110345; break;
+            case 0x80101008:
+            case 0x80101009: ret = 0x80110345; break;
+            case 0x80102005:
+            case 0x80102101: ret = 0x80110347; break;
+            case 0x80103008: ret = 0x80110348; break;
+            case 0x80103009: ret = 1; break;
+            default: return 0x8011034B;
+        }
+    }
+    return ret;
+}
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001F658);
 
@@ -2547,7 +2780,167 @@ void func_0000335C(s32 arg0) {
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_000206C4);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+extern "C" s32 sd_get_mode_3390(void *);
+namespace vsh {
+void FormatFileSizeString(wchar_t *, int, unsigned int);
+}
+extern const char D_0001F744[];
+extern const char D_0001F758[];
+extern "C" void func_00003820(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
+
+struct List38_3390 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
+    virtual s32 vB0(void *, s32);
+    u8 pad4[0x32C];
+    s32 m330;
+    u8 pad334[8];
+    s32 m33C;
+};
+
+struct Info3390 {
+    u8 pad0[0x10];
+    s32 type10;
+    u8 pad14[0x908];
+    u16 str91C[0x80];
+    s32 lenA1C;
+    u8 padA20[0x10];
+    u8 bA30;
+};
+
+struct Entry3390 {
+    u8 pad0[0x10];
+    s32 idx10;
+    u8 pad14[8];
+    Info3390 *info1C;
+};
+
+struct Sub50_3390 {
+    u8 pad0[0x18];
+    u32 size18;
+};
+
+struct Mgr20_3390 {
+    u8 pad0[0x50];
+    Sub50_3390 *m50;
+    u8 pad54[8];
+    Entry3390 *m5C;
+};
+
+struct Obj3390 {
+    u8 pad0[0x1C];
+    Sub1C_1B9C *m1C;
+    Mgr20_3390 *m20;
+    u8 pad24[4];
+    void *m28;
+    u8 pad2C[4];
+    SuKeyTable *m30;
+    u8 pad34[4];
+    List38_3390 *list38;
+    u8 pad3C[0x14];
+    u8 b50;
+    u8 b51;
+};
+
+struct WStr3390 {
+    u16 *ptr;
+    s32 len;
+    s32 pad[4];
+    WStr3390() : ptr((u16 *)&PRX_ZERO), len(0) {}
+    WStr3390(const u16 *s) : ptr((u16 *)&PRX_ZERO), len(0) {
+        ((VWStr *)this)->Assign(s);
+    }
+    ~WStr3390() {
+        ((Str_00003AAC *)this)->~Str_00003AAC();
+    }
+};
+
+extern "C" void func_00003390(void *w_v, void *o_v) {
+    paf::PhWidget *w = (paf::PhWidget *)w_v;
+    Obj3390 *o = (Obj3390 *)o_v;
+    if (o == 0) {
+        return;
+    }
+    if (o->b51 != 0) {
+        return;
+    }
+    Mgr20_3390 *mgr = o->m20;
+    s32 idx = -1;
+    if (o->list38->m330 != 0) {
+        idx = o->list38->m33C;
+    }
+    Entry3390 *ent = (Entry3390 *)func_0000FC80((Class_00020098Ex *)mgr, idx);
+    Info3390 *info = ent->info1C;
+    if (info == 0) {
+        return;
+    }
+    if (info->type10 == 3 && sd_get_mode_3390(o) != 3) {
+        info = o->m20->m5C->info1C;
+    }
+    List38_3390 *c;
+    if (info->type10 == 2 || (o->b50 != 0 && info->bA30 != 0 && o->b50 < info->bA30)) {
+        WStr3390 s((const u16 *)scePaf_BB3CBD19((s32)o->m1C->v24(), (M2C_UNK *)D_0001F744, -1));
+        const char *n5 = (const char *)func_0000C5D0(o->m30, 5);
+        if (n5 != 0) {
+            c = (List38_3390 *)w->FindChild(n5, 0);
+            if (c != 0) {
+                c->vB0(&s, 0);
+            }
+        }
+        const char *n7 = (const char *)func_0000C5D0(o->m30, 7);
+        if (n7 != 0) {
+            c = (List38_3390 *)w->FindChild(n7, 0);
+            if (c != 0 && __builtin_expect(s.len != 0, 0)) {
+                c->vB0(&s, 0);
+            }
+        }
+    } else {
+        c = (List38_3390 *)w->FindChild((const char *)func_0000C5D0(o->m30, 5), 0);
+        if (info->lenA1C > 0) {
+            WStr3390 s(info->str91C);
+            c->vB0(&s, 0);
+        }
+        WStr3390 s;
+        if ((sd_get_mode_3390(o) == 3 && sd_get_mode_3390(o) == 5) || info->type10 == 3) {
+            ((VWStr *)&s)->Assign((const u16 *)scePaf_BB3CBD19((s32)o->m1C->v24(), (M2C_UNK *)D_0001F744, -1));
+        } else {
+            const paf::DateTime *dt = (const paf::DateTime *)func_000092F8(o->m28, ent->idx10);
+            if (dt != 0) {
+                func_0000D694(dt, scePaf_BB3CBD19((s32)o->m1C->v24(), (M2C_UNK *)D_0001F758, -1), (VWStr *)&s);
+            }
+        }
+        const char *n7 = (const char *)func_0000C5D0(o->m30, 7);
+        if (n7 != 0) {
+            c = (List38_3390 *)w->FindChild(n7, 0);
+            if (c != 0 && __builtin_expect(s.len != 0, 0)) {
+                c->vB0(&s, 0);
+            }
+        }
+    }
+    u16 sizeBuf[0x100];
+    vsh::FormatFileSizeString((wchar_t *)sizeBuf, 0x100, o->m20->m50->size18);
+    const char *n6 = (const char *)func_0000C5D0(o->m30, 6);
+    if (n6 != 0) {
+        c = (List38_3390 *)w->FindChild(n6, 0);
+        if (c != 0) {
+            WStr3390 s(sizeBuf);
+            c->vB0(&s, 0);
+        }
+    }
+    w->KillTimerCB(0xC9);
+    w->SetInterval(0xC9, 16.0f, func_00003820, o);
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003390);
 #endif
 
@@ -4450,15 +4843,14 @@ void func_0000CB64(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     M2C_FIELD(arg0, s32 *, 0xC) = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 
-s32 func_0000CC04(s32 arg0) {
+void func_0000CC04(s32 arg0) {
     s32 var_v0;
 
     var_v0 = M2C_FIELD(arg0, s32 *, 0xC);
     if (var_v0 != 0) {
-        var_v0 = ((s32) ((vsh::MessageDialog *) (var_v0))->vsh::MessageDialog::HideDelete());
+        ((vsh::MessageDialog *) (var_v0))->vsh::MessageDialog::HideDelete();
         M2C_FIELD(arg0, s32 *, 0xC) = 0;
     }
-    return var_v0;
 }
 #endif
 
