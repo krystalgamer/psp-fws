@@ -665,7 +665,70 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000009EC);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+struct E12;
+struct Vec12;
+extern "C" void func_00004BBC(Vec12 *, E12 *);
+struct E12_A38 {
+    s32 cb;
+    s32 arg;
+    u8 flag;
+    u8 pad[3];
+};
+struct It_A38 {
+    E12_A38 *p;
+    It_A38() : p(0) {}
+    It_A38(E12_A38 *q) : p(q) {}
+    It_A38(const It_A38 &o) : p(o.p) {}
+    bool operator!=(const It_A38 &o) const { return p != o.p; }
+    It_A38 operator++(int) { It_A38 tmp(*this); p++; return tmp; }
+    E12_A38 *operator->() const { return p; }
+};
+struct Vec12_A38 {
+    E12_A38 *data;
+    s32 count;
+    s32 cap;
+    s32 pad;
+    It_A38 begin() { return It_A38(data); }
+    It_A38 end() { It_A38 r(data); r.p += count; return r; }
+};
+struct Obj_A38 {
+    u8 pad0[0x330];
+    Vec12_A38 v1;
+    Vec12_A38 v2;
+    bool flag350;
+};
+
+extern "C" void func_00000A38(Obj_A38 *self, s32 cb, s32 arg) {
+    bool found = false;
+    It_A38 it;
+    for (it = self->v1.begin(); it != self->v1.end(); it++) {
+        if (it->cb == cb && it->arg == arg) {
+            found = true;
+            break;
+        }
+    }
+    if (found) return;
+    for (it = self->v2.begin(); it != self->v2.end(); it++) {
+        if (it->cb == cb && it->arg == arg) {
+            found = true;
+            break;
+        }
+    }
+    if (found) return;
+    E12_A38 e;
+    e.cb = cb;
+    e.arg = arg;
+    e.flag = 0;
+    if (self->flag350 != 0) {
+        func_00004BBC((Vec12 *)&self->v2, (E12 *)&e);
+    } else {
+        func_00004BBC((Vec12 *)&self->v1, (E12 *)&e);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00000A38);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00000B40);
 
@@ -1072,6 +1135,18 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00001C94);
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+void func_00001CD4(void *arg0, s32 arg1, s32 arg2) {
+    s32 temp_v0;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0x2C);
+    if (temp_v0 == 0) {
+
+    } else {
+        func_00000A38((Obj_A38 *)temp_v0, arg1, arg2);
+    }
+}
+#else
 void func_00001CD4(void *arg0) {
     s32 temp_v0;
 
@@ -1082,6 +1157,7 @@ void func_00001CD4(void *arg0) {
         func_00000A38(temp_v0);
     }
 }
+#endif
 #endif
 
 #if FW_VERSION == 260
