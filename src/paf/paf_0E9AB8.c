@@ -3,6 +3,9 @@
 #include "common.h"
 #include "paf_decls.h"
 
+#if FW_VERSION == 100
+/* paf_100_PhMenuList.c holds func_000E9634..func_0008F4CC for FW 1.00 */
+#else
 #if FW_VERSION < 250 || FW_VERSION == 282
 Class_0019AA20::~Class_0019AA20() {
 }
@@ -774,6 +777,65 @@ extern "C" s32 func_000EAAE4(u8 *arg0, s32 arg1) {
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000EAAE4);
+#endif
+#endif
+
+#if FW_VERSION == 100
+struct PhMenuItemSlot {
+    struct PhMenuItemWidget **items;
+    u32 count;
+    u32 pad8;
+    u32 padC;
+    struct PhMenuItemWidget *&operator[](u32 i) { return items[i]; }
+};
+
+struct PhMenuSlotVec {
+    PhMenuItemSlot *data;
+    PhMenuItemSlot &operator[](s32 i) { return data[i]; }
+};
+
+struct PhMenuItemWidget {
+    void **vtable;
+    u8 pad4[0xC];
+    u32 flags;
+    u8 pad14[0x1D8];
+    s32 unk1EC;
+};
+
+struct PhMenuList100 {
+    u8 pad0[0x10];
+    u32 flags;
+    u8 pad14[0x30C];
+    float unk320;
+    u8 pad324[0xC];
+    u8 unk330;
+    u8 unk331;
+    u8 pad332[2];
+    float unk334;
+    s32 unk338;
+    s32 unk33C;
+    s32 unk340;
+    s32 unk344;
+    s32 unk348;
+    u8 pad34C[0x36C];
+    PhMenuSlotVec unk6B8;
+    u8 pad6BC[0xC];
+    bool unk6C8;
+    u8 pad6C9[7];
+    s32 unk6D0;
+    float unk6D4;
+    u8 pad6D8[8];
+    float unk6E0;
+    float unk6E4;
+    float unk6E8;
+    float unk6EC;
+    float unk6F0;
+    float unk6F4;
+    u8 pad6F8[4];
+    paf::PhWidget *unk6FC;
+};
+extern "C" void func_0008D798(PhMenuList100 *self, s32 a1, s32 a2);
+extern "C" void func_0008FB88(PhMenuList100 *self, s32 idx, vec4 col);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", _ZN3paf10PhMenuList11SetSelectedEi);

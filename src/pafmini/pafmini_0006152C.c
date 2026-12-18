@@ -159,6 +159,15 @@ void paf::PhMicon::GetTime() const {
     func_00074F54(arg0->unk1E8);
 }
 
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/pafmini_0006152C", D_000D8884);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0006152C", D_000D8898);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0006152C", D_000D8970);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0006152C", D_000D8990);
+#else
 s32 func_00061AC0(s32 arg0, s32 arg1) {
     s32 var_v0;
 
@@ -1080,5 +1089,6 @@ extern "C" void func_00065908(PhNumSpin_65908 *self) {
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_00065908);
+#endif
 #endif
 #endif
