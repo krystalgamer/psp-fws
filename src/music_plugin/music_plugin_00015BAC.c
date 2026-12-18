@@ -26,13 +26,126 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00015BAC", D_0005CDA0);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00015BAC", func_00015C1C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00015BAC", func_00016088);
+namespace paf {
+struct ImageExtent {
+    s32 w;
+    s32 h;
+};
+struct ImageSub4 {
+    s32 f0;
+    s32 f4;
+    ImageExtent f8;
+};
+struct ImageSub2C {
+    ImageExtent f0;
+    u8 pad8[0x38 - 8];
+    ImageMode mode;
+    ImageOrder order;
+};
+class SurfaceBase {
+public:
+    s32 PixelsToBytes(int) const;
+};
+class Image {
+public:
+    s32 f0;
+    ImageSub4 sub4;
+    u8 pad14[0x2C - 0x14];
+    ImageSub2C sub2c;
+    ~Image();
+};
+}
 
-extern "C" void func_00016088(s32, s32, void *, s32);
+struct V8_16088 {
+    const void *data;
+    s32 f8;
+};
+
+struct V16_16088 {
+    paf::Image *img;
+    V8_16088 v8;
+    s32 err;
+};
+
+struct Self16088 {
+    u8 pad0[0xC];
+    u8 map[0x82C - 0xC];
+    paf::SurfacePool *pool0;
+    paf::SurfacePool *pool1;
+};
+
+struct Surf16088 {
+    u8 pad0[0x58];
+    void *f58;
+    s32 f5C;
+    void *f60;
+    u8 pad64[0x78 - 0x64];
+};
+
+extern "C" s32 func_00017304(Self16088 *, s32, s32);
+
+extern "C" s32 func_00016088(Self16088 *self, s32 key, const V16_16088 &info_, u8 flag) {
+    V16_16088 info = info_;
+    s32 r = func_00016CEC((s32) self, key);
+    if (r != 0) {
+        return r;
+    }
+    s32 status = info.err;
+    paf::SurfaceRCPtr<paf::Surface> sp((paf::Surface *) 0);
+    paf::Image *img = info.img;
+    if (status > 0) {
+        V8_16088 v8 = info.v8;
+        paf::ImageSub2C *sub2c = &img->sub2c;
+        paf::ImageSub4 *sub4 = &img->sub4;
+        paf::ImageExtent sz1;
+        paf::ImageExtent sz2 = sub2c->f0;
+        sz1 = sz2;
+        s32 ok;
+        do {
+            paf::Surface *raw = (paf::Surface *) ::operator new(0x78);
+            paf::ImageExtent e1;
+            paf::ImageExtent e2 = sub4->f8;
+            e1 = e2;
+            ImageMode mode = sub2c->mode;
+            paf::SurfacePool *pool = flag ? self->pool1 : self->pool0;
+            ::new (raw) paf::Surface(pool, sz1.w, sz1.h, mode, (ImageOrder) 2, false, e1.h);
+            sp = raw;
+            ok = 0;
+            Surf16088 *s = (Surf16088 *) sp.ptr;
+            if (s->f58 != NULL || s->f60 != NULL) {
+                ok = 1;
+            }
+            if (ok) {
+                break;
+            }
+            sp = (paf::Surface *) 0;
+        } while (func_00017304(self, 1, flag) != 0);
+        if (ok) {
+            paf::Surface *s = sp.ptr;
+            ImageOrder ord = sub2c->order;
+            s32 stride = ((const paf::SurfaceBase *) s)->PixelsToBytes(sz1.w);
+            s->Copy(0, v8.data, ord, stride);
+        } else {
+            status = -6;
+        }
+    }
+    if (img != NULL) {
+        delete img;
+    }
+    if (flag) {
+        *(s32 *) (func_000183F0(self->map, &key) + 0x20) = status;
+        *(paf::SurfaceRCPtr<paf::Surface> *) (func_000183F0(self->map, &key) + 0x28) = sp.ptr;
+    } else {
+        *(s32 *) (func_000183F0(self->map, &key) + 0x1C) = status;
+        *(paf::SurfaceRCPtr<paf::Surface> *) (func_000183F0(self->map, &key) + 0x24) = sp.ptr;
+    }
+    return r;
+}
+
 extern "C" s32 *func_00016310(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
     if (func_00015BAC(arg1, arg2, arg3) == 0) {
         V16_15C1C obj = func_00015C1C(arg1, arg2, arg3, 0, arg4);
-        func_00016088(arg1, arg2, &obj, arg3);
+        func_00016088((Self16088 *) arg1, arg2, *(V16_16088 *) &obj, arg3);
     }
     s32 *src;
     if (arg3) {
