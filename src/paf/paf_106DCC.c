@@ -2234,9 +2234,73 @@ extern "C" void func_0011145C(Oo_145C *o, float *a, int, B_145C *b) {
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011145C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+extern const float D_0019C5D4;
+extern const float D_0019C5D8;
+extern const float D_0019C5DC;
+extern const float D_0019C5E0;
+}
+
+struct Data_1114FC {
+    u8 pad0[0x4C0];
+    vec4 v4C0, v4D0, v4E0, v4F0, v500, v510;
+    u8 pad520[0x20];
+    vec4 v540, v550, v560, v570, v580, v590, v5A0, v5B0, v5C0, v5D0, v5E0, v5F0;
+};
+
+extern "C" void func_001114FC(Obj_11129C *obj, Ev_11129C *ev, s32 arg2, Data_1114FC *d) {
+    float t = ev->f10;
+    float s = D_0019C5D4 - t;
+    vec4 *a = &d->v4C0;
+    vec4 *b = &d->v4D0;
+    vec4 c = (*a) * s + (*b) * t;
+    obj->GetAppear()->SetStyle(0, 0x12, (*a) * s + (*b) * t);
+    a = &d->v4E0;
+    b = &d->v4F0;
+    obj->GetAppear()->SetStyle(0xE, 0x12, (*a) * s + (*b) * t);
+    a = &d->v500;
+    b = &d->v510;
+    obj->GetAppear()->SetStyle(0x7, 0x12, (*a) * s + (*b) * t);
+    if (t == D_0019C5D4) {
+        *((u8 *)obj->GetAppear() + 0x1530) = 0;
+    }
+}
+
+extern "C" void func_001116D0(Obj_11129C *obj, Ev_11129C *ev, s32 arg2, Data_1114FC *d) {
+    float t = ev->f10;
+    float s = D_0019C5D8 - t;
+    vec4 *b = &d->v550;
+    vec4 c = d->v540 * s + (*b) * t;
+    obj->GetAppear()->SetStyle(0, 0x10, c);
+    b = &d->v5F0;
+    obj->GetAppear()->SetStyle(0xE, 0x10, c + vec4(D_0019C5DC, D_0019C5E0, 0.0f, D_0019C5D8));
+    obj->GetAppear()->SetStyle(0x7, 0x10, c);
+    c = d->v5E0 * s + (*b) * t;
+    obj->GetAppear()->SetStyle(0x8, 0x10, c);
+    b = &d->v570;
+    obj->GetAppear()->SetStyle(0x9, 0x10, c + vec4(D_0019C5DC, D_0019C5E0, 0.0f, D_0019C5D8));
+    obj->GetAppear()->SetStyle(0x1, 0x10, d->v560 * s + (*b) * t);
+    if (*(s32 *)((u8 *)obj->GetAppear() + 0x1538) == 4) {
+        b = &d->v590;
+        c = d->v580 * s + (*b) * t;
+        obj->GetAppear()->SetStyle(0x11, 0x10, c);
+        b = &d->v5B0;
+        obj->GetAppear()->SetStyle(0x14, 0x10, c + vec4(D_0019C5DC, D_0019C5E0, 0.0f, D_0019C5D8));
+        c = d->v5A0 * s + (*b) * t;
+        obj->GetAppear()->SetStyle(0x12, 0x10, c);
+        b = &d->v5D0;
+        obj->GetAppear()->SetStyle(0x15, 0x10, c + vec4(D_0019C5DC, D_0019C5E0, 0.0f, D_0019C5D8));
+        c = d->v5C0 * s + (*b) * t;
+        obj->GetAppear()->SetStyle(0x13, 0x10, c);
+        obj->GetAppear()->SetStyle(0x16, 0x10, c + vec4(D_0019C5DC, D_0019C5E0, 0.0f, D_0019C5D8));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_001114FC);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_001116D0);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00111B94);
