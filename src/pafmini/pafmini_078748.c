@@ -5301,7 +5301,136 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A2D4C);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A2F60);
 
+#if FW_VERSION == 100
+struct CacheVt_A3080 {
+    void *ctx;
+    u8 pad04[0x18 - 4];
+    s32 (*set)(void *, u32, void *, s32);
+    u8 pad1C[0x28 - 0x1C];
+    s32 (*get)(void *, u32, void *);
+};
+
+struct Stream_A3080 {
+    u8 pad0[8];
+    CacheVt_A3080 *cache;
+};
+
+struct Pair_A3080 {
+    s32 a;
+    s32 b;
+};
+
+struct Font_A3080 {
+    u8 pad0[0x40];
+    s32 f40;
+    u32 f44;
+    Stream_A3080 *stream;
+    u32 f4C;
+    s32 f50;
+    u8 pad54[0x1E0 - 0x54];
+    Pair_A3080 *tbl1E0;
+    Pair_A3080 *tbl1E4;
+    Pair_A3080 *tbl1E8;
+    Pair_A3080 *tbl1EC;
+};
+
+struct Glyph_A3080 {
+    u32 f00;
+    Font_A3080 *font;
+    u8 *buf;
+    u8 pad0C[0x20 - 0x0C];
+    s32 f20;
+    s32 f24;
+    s32 f28;
+    s32 f2C;
+    s32 f30;
+    s32 f34;
+    s32 f38;
+    s32 f3C;
+    s32 f40;
+    s32 f44;
+};
+
+extern "C" s32 func_000A3080(Glyph_A3080 *g, s32 size, u8 b0, u8 b1, u8 b2, u8 b3, s32 *outBits, u32 key, s32 useCache) {
+    s32 err;
+    s32 bitPos;
+    u8 *buf;
+    s32 hit = 0;
+    if (key != 0 && useCache != 0) {
+        CacheVt_A3080 *c = g->font->stream->cache;
+        if (c->get(c->ctx, key, g->buf) >= 0) {
+            hit = 1;
+        }
+    }
+    if (hit == 0) {
+        Font_A3080 *f = g->font;
+        if (func_000A44C8((Cb44C8 *)f->stream, f->f40, f->f50, g->buf, size, 1, &err) == 0) {
+            return 0x80460007;
+        }
+        if (err != 0) {
+            return 0x80460007;
+        }
+        if (key != 0 && useCache == 0) {
+            CacheVt_A3080 *c = g->font->stream->cache;
+            c->set(c->ctx, key, g->buf, size);
+        }
+    }
+    buf = g->buf;
+    if (b0 != 0) {
+        s32 idx = func_000A3794(buf, 0, 8);
+        bitPos = 8;
+        Pair_A3080 *p = (Pair_A3080 *)((idx << 3) + (u32)g->font->tbl1E0);
+        g->f20 = p->a;
+        g->f24 = p->b;
+    } else {
+        g->f20 = func_000A3794(buf, 0, 32);
+        g->f24 = func_000A3794(buf, 32, 32);
+        bitPos = 64;
+    }
+    if (b1 != 0) {
+        s32 idx = func_000A3794(buf, bitPos, 8);
+        bitPos += 8;
+        Pair_A3080 *p = (Pair_A3080 *)((idx << 3) + (u32)g->font->tbl1E4);
+        g->f30 = p->a;
+        g->f38 = p->b;
+    } else {
+        g->f30 = func_000A3794(buf, bitPos, 32);
+        bitPos += 32;
+        g->f38 = func_000A3794(buf, bitPos, 32);
+        bitPos += 32;
+    }
+    if (b2 != 0) {
+        s32 idx = func_000A3794(buf, bitPos, 8);
+        bitPos += 8;
+        Pair_A3080 *p = (Pair_A3080 *)((idx << 3) + (u32)g->font->tbl1E8);
+        g->f34 = p->a;
+        g->f3C = p->b;
+    } else {
+        bitPos += 32;
+        g->f34 = func_000A3794(buf, bitPos, 32);
+        bitPos += 32;
+        g->f3C = func_000A3794(buf, bitPos, 32);
+    }
+    if (b3 != 0) {
+        s32 idx = func_000A3794(buf, bitPos, 8);
+        bitPos += 8;
+        Pair_A3080 *p = (Pair_A3080 *)((idx << 3) + (u32)g->font->tbl1EC);
+        g->f40 = p->a;
+        g->f44 = p->b;
+    } else {
+        bitPos += 32;
+        g->f40 = func_000A3794(buf, bitPos, 32);
+        bitPos += 32;
+        g->f44 = func_000A3794(buf, bitPos, 32);
+    }
+    *outBits = bitPos;
+    g->f28 = g->f34;
+    g->f2C = g->f34 - g->f24;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3080);
+#endif
 
 #if FW_VERSION == 100
 extern "C" u32 func_000A3794(u8 *, s32, u32);
