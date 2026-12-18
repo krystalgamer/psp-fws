@@ -5299,7 +5299,68 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A2A20);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A2D4C);
 
+#if FW_VERSION == 100
+struct CacheVt_A2F60 {
+    void *ctx;
+    u8 pad04[0x20 - 4];
+    s32 (*set)(void *, u32, void *, s32);
+    u8 pad24[0x30 - 0x24];
+    s32 (*get)(void *, u32, void *);
+};
+
+struct Stream_A2F60 {
+    u8 pad0[8];
+    CacheVt_A2F60 *cache;
+};
+
+struct Font_A2F60 {
+    u8 pad0[0x40];
+    s32 f40;
+    u32 f44;
+    Stream_A2F60 *stream;
+    u32 f4C;
+    s32 f50;
+    u32 version;
+};
+
+struct Glyph_A2F60 {
+    u32 f00;
+    Font_A2F60 *font;
+};
+
+extern "C" s32 func_000A2F60(GlyphCtx_A1904 *a0, void *buf, s32 size, s32 key_s, s32 useCache) {
+    Glyph_A2F60 *g = (Glyph_A2F60 *)a0;
+    u32 key = (u32)key_s;
+    s32 err;
+    Font_A2F60 *f = g->font;
+    if (f->version < 2) {
+        return 0;
+    }
+    s32 hit = 0;
+    if (key != 0 && useCache != 0) {
+        CacheVt_A2F60 *c = f->stream->cache;
+        if (c->get(c->ctx, key, buf) >= 0) {
+            hit = 1;
+        }
+    }
+    if (hit == 0) {
+        Font_A2F60 *f2 = g->font;
+        if (func_000A44C8((Cb44C8 *)f2->stream, f2->f40, f2->f50, buf, size, 1, &err) == 0) {
+            return 0x80460007;
+        }
+        if (err != 0) {
+            return 0x80460007;
+        }
+        if (key != 0 && useCache == 0) {
+            CacheVt_A2F60 *c = g->font->stream->cache;
+            c->set(c->ctx, key, buf, size);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A2F60);
+#endif
 
 #if FW_VERSION == 100
 struct CacheVt_A3080 {

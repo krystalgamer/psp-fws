@@ -1259,7 +1259,68 @@ INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BD364);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BD418);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BD4D4);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BD800);
+#if FW_VERSION == 100
+struct CacheVt_BDA14 {
+    void *ctx;
+    u8 pad04[0x20 - 4];
+    s32 (*set)(void *, u32, void *, s32);
+    u8 pad24[0x30 - 0x24];
+    s32 (*get)(void *, u32, void *);
+};
+
+struct Stream_BDA14 {
+    u8 pad0[8];
+    CacheVt_BDA14 *cache;
+};
+
+struct Font_BDA14 {
+    u8 pad0[0x40];
+    s32 f40;
+    u32 f44;
+    Stream_BDA14 *stream;
+    u32 f4C;
+    s32 f50;
+    u32 version;
+};
+
+struct Glyph_BDA14 {
+    u32 f00;
+    Font_BDA14 *font;
+};
+
+extern "C" s32 func_000BDA14(GlyphCtx_BC3B8 *a0, void *buf, s32 size, s32 key_s, s32 useCache) {
+    Glyph_BDA14 *g = (Glyph_BDA14 *)a0;
+    u32 key = (u32)key_s;
+    s32 err;
+    Font_BDA14 *f = g->font;
+    if (f->version < 2) {
+        return 0;
+    }
+    s32 hit = 0;
+    if (key != 0 && useCache != 0) {
+        CacheVt_BDA14 *c = f->stream->cache;
+        if (c->get(c->ctx, key, buf) >= 0) {
+            hit = 1;
+        }
+    }
+    if (hit == 0) {
+        Font_BDA14 *f2 = g->font;
+        if (func_000BEF7C((Cb44C8 *)f2->stream, f2->f40, f2->f50, buf, size, 1, &err) == 0) {
+            return 0x80460007;
+        }
+        if (err != 0) {
+            return 0x80460007;
+        }
+        if (key != 0 && useCache == 0) {
+            CacheVt_BDA14 *c = g->font->stream->cache;
+            c->set(c->ctx, key, buf, size);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BDA14);
+#endif
 #if FW_VERSION == 100
 struct CacheVt_BDB34 {
     void *ctx;
