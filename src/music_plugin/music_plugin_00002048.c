@@ -2266,7 +2266,73 @@ extern "C" s32 func_00011CF4(s32 arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" {
+extern s32 D_00061E28;
+extern s32 D_000613D8;
+extern const char D_0005C0F4[];
+s32 sceKernelPowerTick(s32);
+}
+
+#define FIND_WIDGET_11D40(T, p, name) \
+    ((((paf::PhWidget *)(p))->FindChild((name), 0) && ((paf::PhWidget *)((paf::PhWidget *)(p))->FindChild((name), 0))->vIsInherit(T::WidgetType())) \
+        ? (T *)((paf::PhWidget *)(p))->FindChild((name), 0) : (T *)0)
+
+extern "C" s32 func_00011D40(s32 arg0) {
+    s32 total = D_00061E28;
+    s32 rem = total * 1000 - arg0;
+    f32 val, dur;
+    switch (D_000613D8) {
+        case 0:
+            if (rem > 1000) {
+                val = 0.0f;
+                if (total != 0) {
+                    val = ((f32) (arg0 + 1000) / 1000.0f) / (f32) total;
+                }
+                dur = 1000.0f;
+            } else {
+                val = 1.0f;
+                dur = (f32) rem;
+            }
+            break;
+        case 1:
+            if (rem > 1000) {
+                val = 0.0f;
+                if (total != 0) {
+                    val = ((f32) (arg0 + 1000) / 1000.0f) / (f32) total;
+                }
+                dur = 100.0f;
+            } else {
+                val = 1.0f;
+                dur = (f32) rem / 10.0f;
+            }
+            break;
+        case 2:
+            if (arg0 > 1000) {
+                val = 0.0f;
+                if (total != 0) {
+                    val = ((f32) (arg0 - 1000) / 1000.0f) / (f32) total;
+                }
+                dur = 100.0f;
+            } else {
+                val = 0.0f;
+                dur = (f32) arg0 / 10.0f;
+            }
+            break;
+        default:
+            return 0;
+    }
+    paf::PhProgress *prog = FIND_WIDGET_11D40(paf::PhProgress, D_00061E48, (const char *) &D_0005C7BC);
+    paf::PhNumSpin *spin = FIND_WIDGET_11D40(paf::PhNumSpin, D_00061E48, D_0005C0F4);
+    prog->ChangeValue(val, dur, 0);
+    spin->SetSelected(arg0 / 1000);
+    sceKernelPowerTick(1);
+    return 0;
+}
+#undef FIND_WIDGET_11D40
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011D40);
+#endif
 
 #if FW_VERSION == 100
 extern "C" {
