@@ -229,7 +229,58 @@ Class_001717B4_3::~Class_001717B4_3() {
 #endif
 
 #if FW_VERSION < 270 || FW_VERSION == 282
+#if FW_VERSION == 100
+struct Dim_4AF8C {
+    s32 w, h;
+    Dim_4AF8C() {}
+    Dim_4AF8C(s32 a, s32 b) : w(a), h(b) {}
+    bool operator==(const Dim_4AF8C &o) const {
+        if (w != o.w) return false;
+        if (h != o.h) return false;
+        return true;
+    }
+};
+struct Rect_4AF8C {
+    Dim_4AF8C pos;
+    Dim_4AF8C size;
+    Dim_4AF8C GetSize() const { return size; }
+};
+struct Img_4AF8C {
+    Dim_4AF8C ext;
+    Dim_4AF8C origExt;
+    Rect_4AF8C rect;
+    Rect_4AF8C subRect;
+    u32 f30;
+    void *f34;
+    s32 fmt;
+    s32 f3C;
+    Dim_4AF8C GetExt() const { return ext; }
+    Rect_4AF8C GetRect() const { return rect; }
+};
+struct Img_4426C;
+struct Rect_4426C;
+extern "C" s32 func_0004426C(void *, const Img_4426C *, const Rect_4426C *, const Rect_4426C *, Img_4426C *);
+extern "C" s32 func_000496E4(void *, s32, s32);
+
+static inline void SetExt_4AF8C(void *p, Dim_4AF8C d) {
+    func_000496E4(p, d.w, d.h);
+}
+
+extern "C" int func_0004AF8C(void *self, Img_4AF8C *a1, Rect_4AF8C *a2, Rect_4AF8C *a3, Img_4AF8C *t0, void *t1, void *t2) {
+    if (!func_0004426C(self, (const Img_4426C *)a1, (const Rect_4426C *)a2, (const Rect_4426C *)a3, (Img_4426C *)t0)) {
+        return 0;
+    }
+    if (a1->f3C != 2 || a1->GetExt() == a1->GetRect().size) {
+        t0->f34 = 0;
+        SetExt_4AF8C(t1, a2->GetSize());
+        SetExt_4AF8C(t2, a3->GetSize());
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004AF8C);
+#endif
 
 #if FW_VERSION == 100
 /* vtable header (offset, typeinfo) of D_00171640 */

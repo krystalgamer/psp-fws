@@ -293,7 +293,15 @@ extern "C" void func_0008B784(PhListView *self) {
     ((paf::PhWidget *) self)->paf::PhWidget::UpdateState();
 }
 
-INCLUDE_ASM("nonmatchings/paf_0E44A0", func_000E5390);
+extern "C" void func_000E5390(paf::PhWidget *self) {
+    vec4 col = *(vec4 *)((char *)self + 0x210);
+    col.w *= *(float *)((char *)self + 0x208);
+    ((paf::PhSPrim *)((char *)self + 0x470))->Render(self, col);
+    ((paf::PhSPrim *)((char *)self + 0x3B0))->Render(self, col);
+    ((paf::PhSPrim *)((char *)self + 0x5F0))->Render(self, col);
+    ((paf::PhSPrim *)((char *)self + 0x530))->Render(self, col);
+    self->paf::PhWidget::DrawThis();
+}
 
 extern "C" void func_000E8714(paf::PhWidget *);
 extern "C" void func_000E8898(paf::PhWidget *);

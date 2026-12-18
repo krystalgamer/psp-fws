@@ -218,7 +218,58 @@ Class_000FF78C_3::~Class_000FF78C_3() {
 }
 #endif
 
+#if FW_VERSION == 100
+struct Dim_1A404 {
+    s32 w, h;
+    Dim_1A404() {}
+    Dim_1A404(s32 a, s32 b) : w(a), h(b) {}
+    bool operator==(const Dim_1A404 &o) const {
+        if (w != o.w) return false;
+        if (h != o.h) return false;
+        return true;
+    }
+};
+struct Rect_1A404 {
+    Dim_1A404 pos;
+    Dim_1A404 size;
+    Dim_1A404 GetSize() const { return size; }
+};
+struct Img_1A404 {
+    Dim_1A404 ext;
+    Dim_1A404 origExt;
+    Rect_1A404 rect;
+    Rect_1A404 subRect;
+    u32 f30;
+    void *f34;
+    s32 fmt;
+    s32 f3C;
+    Dim_1A404 GetExt() const { return ext; }
+    Rect_1A404 GetRect() const { return rect; }
+};
+struct Img_13C80;
+struct Rect_13C80;
+extern "C" s32 func_00013C80(void *, const Img_13C80 *, const Rect_13C80 *, const Rect_13C80 *, Img_13C80 *);
+extern "C" s32 func_00018B5C(void *, s32, s32);
+
+static inline void SetExt_1A404(void *p, Dim_1A404 d) {
+    func_00018B5C(p, d.w, d.h);
+}
+
+extern "C" int func_0001A404(void *self, Img_1A404 *a1, Rect_1A404 *a2, Rect_1A404 *a3, Img_1A404 *t0, void *t1, void *t2) {
+    if (!func_00013C80(self, (const Img_13C80 *)a1, (const Rect_13C80 *)a2, (const Rect_13C80 *)a3, (Img_13C80 *)t0)) {
+        return 0;
+    }
+    if (a1->f3C != 2 || a1->GetExt() == a1->GetRect().size) {
+        t0->f34 = 0;
+        SetExt_1A404(t1, a2->GetSize());
+        SetExt_1A404(t2, a3->GetSize());
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001A404);
+#endif
 
 #if FW_VERSION == 100
 /* vtable header (offset, typeinfo) of D_000D1E30 */

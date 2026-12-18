@@ -435,7 +435,19 @@ extern "C" void func_00068CE0(u8 *self) {
 INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00068CE0);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_00068DC4(paf::PhWidget *self) {
+    vec4 col = *(vec4 *)((char *)self + 0x210);
+    col.w *= *(float *)((char *)self + 0x208);
+    ((paf::PhSPrim *)((char *)self + 0x430))->Render(self, col);
+    ((paf::PhSPrim *)((char *)self + 0x370))->Render(self, col);
+    ((paf::PhSPrim *)((char *)self + 0x5B0))->Render(self, col);
+    ((paf::PhSPrim *)((char *)self + 0x4F0))->Render(self, col);
+    self->paf::PhWidget::DrawThis();
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00068DC4);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_000805DC(u8 *self, s32 id) {

@@ -679,7 +679,7 @@ public:
     int SetStyle(int, vec4 const&);
     int GetStyle(int, int&) const;
     int SetStyle(int, int);
-    void Render(PhWidget const*, vec4 const&);
+    int Render(PhWidget const*, vec4 const&);
 };
 
 class PhSText {
