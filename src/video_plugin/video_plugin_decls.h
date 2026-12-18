@@ -1102,6 +1102,9 @@ public:
 /* vtable _ZTV14Class_00044DF0 is data (vptr = label - 8 + 8) */
 class Class_00044DF0 : public Class_00042AE0 {
 public:
+#if FW_VERSION == 100
+    paf::SurfaceRCPtr<paf::Surface> rc20;
+#endif
     virtual ~Class_00044DF0();
 };
 #endif

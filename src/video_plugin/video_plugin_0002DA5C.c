@@ -2643,11 +2643,29 @@ extern "C" void func_000346C4(s32 a0, s32 a1) {
     *(s32 *)(self + 0x24) = 0;
 }
 
+#if FW_VERSION == 100
+extern s32 D_00046374;
+
+static inline bool is_valid_44DF0(paf::Surface *p) {
+    return p != NULL;
+}
+
+Class_00044DF0::~Class_00044DF0() {
+    if (is_valid_44DF0(rc20.ptr)) {
+        if (--rc20.ptr->refCount <= 0) {
+            delete rc20.ptr;
+        }
+        func_00004FD4((s32)&rc20, 0);
+    }
+    D_00046374 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", _ZN14Class_00044DF0D2Ev);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", _ZN14Class_00044DF0D1Ev);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", _ZN14Class_00044DF0D0Ev);
+#endif
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_00044D80);
 
