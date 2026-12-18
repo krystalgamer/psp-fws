@@ -999,11 +999,149 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003B43C);
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000D1EB0);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+extern const float D_000FF668;
+extern const float D_000FF66C;
+extern const float D_000FF670;
+s32 func_000192D8(s32);
+}
+
+struct Info_3B548 {
+    s32 w;
+    u8 pad4[0x38 - 4];
+    s32 mode;
+};
+
+extern "C" void func_0003B548(Img_3B43C *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+    Info_3B548 *srcInfo = (Info_3B548 *)a0;
+    Info_3B548 *dstInfo = (Info_3B548 *)a1;
+    s32 arg2 = a2;
+    u16 *srcBuf = (u16 *)a3;
+    u16 *dstBuf = (u16 *)a4;
+    s32 *xMap = new s32[dstInfo->w];
+    Rect_19A00 srcRect;
+    ((void (*)(Rect_19A00 *, Info_3B548 *, s32))func_000193E0)(&srcRect, srcInfo, arg2);
+    Size_19A00 dstExt = func_00019330((s32)dstInfo, arg2);
+    float sx = (float)(srcRect.w - 1) / (float)(dstExt.w - 1);
+    float sy = (float)(srcRect.h - 1) / (float)(dstExt.h - 1);
+    u16 *dstEnd = dstBuf + dstExt.w;
+    s32 dstStride = func_000194EC((s32)dstInfo, arg2) / (func_000192D8(dstInfo->mode) / 8);
+    s32 srcStride = func_000194EC((s32)srcInfo, arg2) / (func_000192D8(srcInfo->mode) / 8);
+    s32 dstGap = dstStride - dstExt.w;
+    u16 *srcBase = (u16 *)(((srcRect.y * srcStride + srcRect.x) * 2) + (u32)srcBuf);
+    s32 rowBytes = dstExt.w * (func_000192D8(dstInfo->mode) / 8);
+    for (s32 x = 0; x < dstExt.w; x++) {
+        xMap[x] = (s32)((float)x * sx + D_000FF668);
+    }
+    s32 prevY = -1;
+    for (s32 y = 0; y < dstExt.h; y++) {
+        s32 syIdx = (s32)((float)y * sy + D_000FF668);
+        if (syIdx != prevY) {
+            u16 *srcRow = srcBase + syIdx * srcStride;
+            s32 *mp = xMap;
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = srcRow[*mp++];
+            }
+            dstBuf += dstGap;
+        } else {
+            sce_paf_private_memcpy(dstBuf, dstBuf - dstStride, rowBytes);
+            dstBuf += dstStride;
+        }
+        prevY = syIdx;
+        dstEnd += dstStride;
+    }
+    delete[] xMap;
+}
+
+extern "C" void func_0003B808(Img_3B43C *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+    Info_3B548 *srcInfo = (Info_3B548 *)a0;
+    Info_3B548 *dstInfo = (Info_3B548 *)a1;
+    s32 arg2 = a2;
+    u32 *srcBuf = (u32 *)a3;
+    u32 *dstBuf = (u32 *)a4;
+    s32 *xMap = new s32[dstInfo->w];
+    Rect_19A00 srcRect;
+    ((void (*)(Rect_19A00 *, Info_3B548 *, s32))func_000193E0)(&srcRect, srcInfo, arg2);
+    Size_19A00 dstExt = func_00019330((s32)dstInfo, arg2);
+    float sx = (float)(srcRect.w - 1) / (float)(dstExt.w - 1);
+    float sy = (float)(srcRect.h - 1) / (float)(dstExt.h - 1);
+    u32 *dstEnd = dstBuf + dstExt.w;
+    s32 dstStride = func_000194EC((s32)dstInfo, arg2) / (func_000192D8(dstInfo->mode) / 8);
+    s32 srcStride = func_000194EC((s32)srcInfo, arg2) / (func_000192D8(srcInfo->mode) / 8);
+    s32 dstGap = dstStride - dstExt.w;
+    u32 *srcBase = (u32 *)(((srcRect.y * srcStride + srcRect.x) * 4) + (u32)srcBuf);
+    s32 rowBytes = dstExt.w * (func_000192D8(dstInfo->mode) / 8);
+    for (s32 x = 0; x < dstExt.w; x++) {
+        xMap[x] = (s32)((float)x * sx + D_000FF66C);
+    }
+    s32 prevY = -1;
+    for (s32 y = 0; y < dstExt.h; y++) {
+        s32 syIdx = (s32)((float)y * sy + D_000FF66C);
+        if (syIdx != prevY) {
+            u32 *srcRow = srcBase + syIdx * srcStride;
+            s32 *mp = xMap;
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = srcRow[*mp++];
+            }
+            dstBuf += dstGap;
+        } else {
+            sce_paf_private_memcpy(dstBuf, dstBuf - dstStride, rowBytes);
+            dstBuf += dstStride;
+        }
+        prevY = syIdx;
+        dstEnd += dstStride;
+    }
+    delete[] xMap;
+}
+
+extern "C" void func_0003BAC8(Img_3B43C *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+    Info_3B548 *srcInfo = (Info_3B548 *)a0;
+    Info_3B548 *dstInfo = (Info_3B548 *)a1;
+    s32 arg2 = a2;
+    u8 *srcBuf = (u8 *)a3;
+    u8 *dstBuf = (u8 *)a4;
+    s32 *xMap = new s32[dstInfo->w];
+    Rect_19A00 srcRect;
+    ((void (*)(Rect_19A00 *, Info_3B548 *, s32))func_000193E0)(&srcRect, srcInfo, arg2);
+    Size_19A00 dstExt = func_00019330((s32)dstInfo, arg2);
+    float sx = (float)(srcRect.w - 1) / (float)(dstExt.w - 1);
+    float sy = (float)(srcRect.h - 1) / (float)(dstExt.h - 1);
+    u8 *dstEnd = dstBuf + dstExt.w;
+    s32 dstStride = func_000194EC((s32)dstInfo, arg2) / (func_000192D8(dstInfo->mode) / 8);
+    s32 srcStride = func_000194EC((s32)srcInfo, arg2) / (func_000192D8(srcInfo->mode) / 8);
+    s32 dstGap = dstStride - dstExt.w;
+    u8 *srcBase = srcBuf + srcRect.y * srcStride + srcRect.x;
+    s32 rowBytes = dstExt.w * (func_000192D8(dstInfo->mode) / 8);
+    for (s32 x = 0; x < dstExt.w; x++) {
+        xMap[x] = (s32)((float)x * sx + D_000FF670);
+    }
+    s32 prevY = -1;
+    for (s32 y = 0; y < dstExt.h; y++) {
+        s32 syIdx = (s32)((float)y * sy + D_000FF670);
+        if (syIdx != prevY) {
+            u8 *srcRow = srcBase + syIdx * srcStride;
+            s32 *mp = xMap;
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = srcRow[*mp++];
+            }
+            dstBuf += dstGap;
+        } else {
+            sce_paf_private_memcpy(dstBuf, dstBuf - dstStride, rowBytes);
+            dstBuf += dstStride;
+        }
+        prevY = syIdx;
+        dstEnd += dstStride;
+    }
+    delete[] xMap;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003B548);
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003B808);
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003BAC8);
+#endif
 #if FW_VERSION == 100
 extern const u32 k_vthdr_3B43C[2] = { 0, 0 };
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000D1EB0);
