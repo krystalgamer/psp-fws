@@ -295,9 +295,125 @@ INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_000347F0);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_000348C8);
 
+#if FW_VERSION == 100
+extern "C" const char *func_0001B66C(void *, const char *);
+extern "C" s32 func_0001B96C(s32);
+extern "C" s32 func_00033D30(const char *);
+extern char D_0005E6CC[];
+struct Magic4_34CA8 {
+    char b[4];
+};
+extern const Magic4_34CA8 D_0005E6EC;
+extern const Magic4_34CA8 D_0005E6F0;
+
+struct Item34CA8 {
+    u16 val;
+    u16 pad;
+};
+struct List34CA8 {
+    Item34CA8 *items;
+    u32 count;
+};
+struct Stat34CA8 {
+    u32 mode;
+    u32 attr;
+    u8 pad[0x50];
+};
+
+#define DEFINE_WRITE_34CA8(NAME, MAGIC)                                                         \
+extern "C" s32 NAME(const char *path, List34CA8 *data) {                                        \
+    if (path == NULL) {                                                                         \
+        return 0x80070057;                                                                      \
+    }                                                                                           \
+    Class_0005CFA0 p1((s32) path);                                                              \
+    const char *dir = (const char *) func_0001B96C((s32) &p1);                                  \
+    if (dir == NULL) {                                                                          \
+        return 0x8000FFFF;                                                                      \
+    }                                                                                           \
+    Class_0005CFA0 p2((s32) dir);                                                               \
+    char tmpName[0x20];                                                                         \
+    const char *tmpPath;                                                                        \
+    s32 fd;                                                                                     \
+    for (s32 i = 0; i < 100; i++) {                                                             \
+        sce_paf_private_sprintf(tmpName, D_0005E6CC, i);                                        \
+        tmpPath = (const char *) func_0001B66C(&p2, tmpName);                                   \
+        fd = sceIoOpen(tmpPath, 0xA03, 0x1B6);                                                  \
+        if (fd >= 0) {                                                                          \
+            break;                                                                              \
+        }                                                                                       \
+    }                                                                                           \
+    if (fd < 0) {                                                                               \
+        return 0x80070005;                                                                      \
+    }                                                                                           \
+    s32 ret = 0;                                                                                \
+    u8 *buf = (u8 *) sce_paf_private_memalign(0x40, 0x4000);                                    \
+    if (buf == NULL) {                                                                          \
+        ret = 0x8007000E;                                                                       \
+    } else {                                                                                    \
+        sce_paf_private_memset(buf, 0, 0x4000);                                                 \
+        u16 *arr = new u16[0x190];                                                              \
+        if (arr == NULL) {                                                                      \
+            ret = 0x8007000E;                                                                   \
+        } else {                                                                                \
+            sce_paf_private_memset(arr, 0, 0x320);                                              \
+            Magic4_34CA8 magic = MAGIC;                                                         \
+            sce_paf_private_memcpy(buf, magic.b, 4);                                            \
+            sce_paf_private_memcpy(buf + 0x3FF0, magic.b, 4);                                   \
+            u16 h0 = 0x23;                                                                      \
+            sce_paf_private_memcpy(buf + 6, &h0, 2);                                            \
+            sce_paf_private_memcpy(buf + 0x3FF6, &h0, 2);                                       \
+            u16 cnt = (u16) data->count;                                                        \
+            u16 h1 = (cnt << 8) | (cnt >> 8);                                                   \
+            sce_paf_private_memcpy(buf + 0x16, &h1, 2);                                         \
+            u16 h2 = 0x102;                                                                     \
+            sce_paf_private_memcpy(buf + 0x18, &h2, 2);                                         \
+            for (u32 j = 0; j < data->count; j++) {                                             \
+                u16 v = data->items[j].val;                                                     \
+                arr[j] = ((v << 8) & 0xFF00) | (v >> 8);                                        \
+            }                                                                                   \
+            sce_paf_private_memcpy(buf + 0x350, arr, 0x320);                                    \
+            s32 wr = sceIoWrite(fd, buf, 0x4000);                                               \
+            if (wr < 0) {                                                                       \
+                ret = (wr == (s32) 0x8001001C) ? (s32) 0x80040000 : (s32) 0x80070005;           \
+            }                                                                                   \
+            if (arr != NULL) {                                                                  \
+                delete[] arr;                                                                   \
+            }                                                                                   \
+        }                                                                                       \
+        sce_paf_private_free(buf);                                                              \
+    }                                                                                           \
+    sceIoClose(fd);                                                                             \
+    if (ret < 0) {                                                                              \
+        goto rm_tmp;                                                                            \
+    }                                                                                           \
+    func_00033D30(path);                                                                        \
+    sceIoRemove(path);                                                                          \
+    if (sceIoRename(tmpPath, path) < 0) {                                                       \
+        ret = 0x80070005;                                                                       \
+rm_tmp:                                                                                         \
+        sceIoRemove(tmpPath);                                                                   \
+    } else {                                                                                    \
+        Stat34CA8 st;                                                                           \
+        if (sceIoGetstat(path, (SceIoStat *) &st) < 0) {                                        \
+            ret = 0x80070005;                                                                   \
+        } else if (__builtin_expect((st.attr & 0x20) == 0, 1)) {                                \
+            st.attr |= 0x20;                                                                    \
+            if (sceIoChstat(path, (SceIoStat *) &st, 2) < 0) {                                  \
+                ret = 0x80070005;                                                               \
+            }                                                                                   \
+        }                                                                                       \
+    }                                                                                           \
+    return ret;                                                                                 \
+}
+
+DEFINE_WRITE_34CA8(func_00034CA8, D_0005E6EC)
+DEFINE_WRITE_34CA8(func_00035030, D_0005E6F0)
+#undef DEFINE_WRITE_34CA8
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00034CA8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00035030);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_000353B8);
 
