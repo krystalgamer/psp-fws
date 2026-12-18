@@ -866,7 +866,45 @@ extern "C" void func_0000773C(paf::PhWidget *arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000077B4);
 
+#if FW_VERSION == 100
+extern "C" {
+s32 func_00016850(s32, s32, s32);
+void func_0000E1A8(void *, s32);
+void func_0000DCFC(void *, s32);
+void func_0000DAB4(void *, s32);
+}
+
+struct Item7B24 {
+    s32 f0;
+    s32 type4;
+    u8 pad8[0x50];
+    s32 sub58;
+};
+
+extern "C" void func_00007B24(s32 arg0) {
+    Item7B24 *item = (Item7B24 *) func_00016850(D_00061E34, D_00061E14, D_00061E18);
+    switch (item->type4) {
+        case 1:
+            switch (item->sub58) {
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                    func_0000DAB4(item, arg0);
+                    break;
+                case 5:
+                    func_0000DCFC(item, arg0);
+                    break;
+            }
+            break;
+        case 2:
+            func_0000E1A8(item, arg0);
+            break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007B24);
+#endif
 
 s32 func_00007BC8(s32 *arg0) {
     s32 temp_v0;
