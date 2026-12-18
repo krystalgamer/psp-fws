@@ -3537,7 +3537,7 @@ public:
     paf::ImageExtent extent;
     paf::ImageExtent originalExtent;
     paf::ImageRect rect;
-    u8 unk4C[0x5C - 0x4C];
+    paf::ImageRect subRect;
     paf::OpResizeType resizeType;
     s32 format;
 #if FW_VERSION == 100
@@ -8594,7 +8594,11 @@ void func_000A4810(void *, s32, s32, s32);
 void func_000A46F8(void *, void *, void *);
 #endif
 #if (FW_VERSION == 100)
+#if FW_VERSION == 100
+float func_00051894(void *, float);
+#else
 void func_00051894(float);
+#endif
 #endif
 #if (FW_VERSION == 100)
 extern const float D_000D7EE0;
