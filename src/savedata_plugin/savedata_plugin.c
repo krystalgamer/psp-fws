@@ -440,7 +440,55 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN14Class_00020768D0Ev);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+struct Sd064C {
+    u8 pad0[4];
+    u8 f04[0x10];
+    void *f14;
+    void *f18;
+    u8 pad1C[4];
+    void *f20;
+    void *f24;
+    u8 pad28[4];
+    void *f2C;
+    u8 pad30[0x28];
+    void *f58;
+};
+
+extern "C" {
+s32 func_00011840(void *);
+void func_0001130C(void *, const char *);
+void _ZN14Class_00022508C1Eibb(void *, s32, bool, bool);
+void _ZN14Class_00020CB8C1Eii(void *, s32, s32);
+}
+
+extern "C" s32 func_0000064C(Sd064C *self) {
+    if (func_00011840(self) == 0) {
+        return 0;
+    }
+    self->f58 = vsh::FixedAlloc::Instance()->Lock(&D_00020748);
+    func_0001130C(self->f04, "plugin\0\0\0\0\0\0\0");
+    void *p = ::operator new(0x2C);
+    _ZN14Class_00022508C1Eibb(p, (s32)self, true, false);
+    self->f24 = p;
+    if (p == 0) return 0;
+    p = ::operator new(0x5C);
+    _ZN14Class_00020CB8C1Eii(p, (s32)self, 0);
+    self->f20 = p;
+    if (p == 0) return 0;
+    p = ::operator new(0x10);
+    _ZN14Class_00021E38C1Ei((s32)p, (s32)self);
+    self->f2C = p;
+    if (p == 0) return 0;
+    ((void (*)(s32))func_0000D6C8)(0);
+    p = ::operator new(0x3C);
+    ((void (*)(void *, s32, void *))_ZN14Class_00022070C1Ev)(p, (s32)self, self->f18);
+    self->f14 = p;
+    return p != 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000064C);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -1462,7 +1510,69 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002270);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+struct Sd1F34Page {
+    s32 f0;
+    const char *name;
+};
+struct Sd1F34Host {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14();
+    virtual Sd1F34Page *GetCurPage();
+};
+struct Sd1F34Sub20 {
+    s32 f0;
+    s32 f4;
+};
+struct Sd1F34 {
+    u8 pad0[0x1C];
+    Sd1F34Host *f1C;
+    Sd1F34Sub20 *f20;
+};
+
+extern "C" {
+s32 sce_paf_private_strncmp(const char *, const char *, s32);
+s32 func_00003C08(void *, u32);
+void func_00002EB0(void *, u32);
+}
+
+extern "C" void func_00001F34(void *self_v, u32 *errp) {
+    Sd1F34 *self = (Sd1F34 *)self_v;
+    if (self == 0) return;
+    Sd1F34Page *page = self->f1C->GetCurPage();
+    if (page == 0) return;
+    const char *name = page->name;
+    if (name == 0) return;
+    u32 err = *errp;
+    if (err == 0x80101003) {
+        self->f20->f4 = -1;
+    }
+    if (sce_paf_private_strncmp(name, "page_listdata", 0xE) == 0) {
+        if (func_0001125C(self->f1C) == 0) {
+            goto L_0b18;
+        }
+        func_0000283C(self, err);
+    L_0b18:
+        func_00000B18(self, (s32)err);
+    } else if (sce_paf_private_strncmp(name, "page_context_menu", 0x12) == 0) {
+        func_0000283C(self, err);
+        func_00000B18(self, (s32)err);
+    } else if (sce_paf_private_strncmp(name, "page_operate", 0xD) == 0) {
+        if (func_00003C08(self, err) != 0) {
+            func_0000283C(self, err);
+            func_00000B18(self, (s32)err);
+        }
+    } else if (sce_paf_private_strncmp(name, "page_info", 0xA) == 0) {
+        func_00002EB0(self, err);
+        func_0000283C(self, err);
+        func_00000B18(self, (s32)err);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001F34);
+#endif
 #endif
 
 #if FW_VERSION == 103
