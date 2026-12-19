@@ -450,7 +450,51 @@ extern "C" s32 func_00056908(void *self, Bmp_565E8 *arg1, void *arg2, Info_565E8
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00056B7C);
+extern "C" s32 func_00056B7C(void *self, Bmp_565E8 *arg1, void *arg2, Info_565E8 *arg3, s32 arg4, s32 arg5) {
+    Bmp_56908 *bmp = (Bmp_56908 *)arg1;
+    u8 *dst = (u8 *)arg2;
+    u8 *out;
+    Size_56908 *sz = (Size_56908 *)arg3;
+    s32 (*cb)(void *) = (s32 (*)(void *))arg4;
+    void *cbArg = (void *)arg5;
+    u32 w1 = sz->w + 1;
+    u32 h = sz->h;
+    s32 stride = func_0004A074(sz, 0);
+    u32 outRow = w1 >> 1;
+    s32 rowStep;
+    if (bmp->topDown != 0) {
+        out = dst;
+        rowStep = stride - outRow;
+    } else {
+        out = dst + (h - 1) * stride;
+        rowStep = -(stride + outRow);
+    }
+    u32 rowBytes = (outRow + 3) & ~3;
+    u8 *buf = (u8 *)sce_paf_private_malloc(rowBytes);
+    if (buf == NULL) {
+        return 0;
+    }
+    for (u32 y = 0; y < h; y++) {
+        if (__builtin_expect(cb != NULL, 1) && cb(cbArg) != 0) {
+            sce_paf_private_free(buf);
+            func_00037D88(7);
+            return 0;
+        }
+        if (__builtin_expect(!func_00058A64((s32)bmp, (s32)buf, rowBytes), 0)) {
+            sce_paf_private_free(buf);
+            return 0;
+        }
+        u8 *p = buf;
+        for (u32 x = 0; x < outRow; x++) {
+            u8 b = *p++;
+            *out = (b >> 4) | ((b << 4) & 0xF0);
+            out++;
+        }
+        out += rowStep;
+    }
+    sce_paf_private_free(buf);
+    return 1;
+}
 
 extern "C" s32 func_00056D04(void *self, Bmp_565E8 *bmp, void *dst_v, Info_565E8 *info, s32 cb_i, s32 cbArg_i) {
     u8 *dst = (u8 *)dst_v;
@@ -486,7 +530,56 @@ extern "C" s32 func_00056D04(void *self, Bmp_565E8 *bmp, void *dst_v, Info_565E8
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00056E58);
+extern "C" s32 func_00056E58(void *self, Bmp_565E8 *arg1, void *arg2, Info_565E8 *arg3, s32 arg4, s32 arg5) {
+    Bmp_56908 *bmp = (Bmp_56908 *)arg1;
+    u8 *dst = (u8 *)arg2;
+    u8 *out;
+    Size_56908 *sz = (Size_56908 *)arg3;
+    s32 (*cb)(void *) = (s32 (*)(void *))arg4;
+    void *cbArg = (void *)arg5;
+    u32 w = sz->w;
+    u32 h = sz->h;
+    s32 stride = func_0004A074(sz, 0);
+    s32 rowStep;
+    if (bmp->topDown != 0) {
+        out = dst;
+        rowStep = stride - w * 4;
+    } else {
+        out = dst + (h - 1) * stride;
+        rowStep = -(stride + w * 4);
+    }
+    u32 rowBytes = (w * 3 + 3) & ~3;
+    u8 *buf = (u8 *)sce_paf_private_malloc(rowBytes);
+    if (buf == NULL) {
+        return 0;
+    }
+    for (u32 y = 0; y < h; y++) {
+        if (__builtin_expect(cb != NULL, 1) && cb(cbArg) != 0) {
+            sce_paf_private_free(buf);
+            func_00037D88(7);
+            return 0;
+        }
+        if (__builtin_expect(!func_00058A64((s32)bmp, (s32)buf, rowBytes), 0)) {
+            sce_paf_private_free(buf);
+            return 0;
+        }
+        u8 *p = buf;
+        for (u32 x = 0; x < w; x++) {
+            *out = p[2];
+            out++;
+            *out = p[1];
+            out++;
+            *out = p[0];
+            out++;
+            *out = 0xFF;
+            out++;
+            p += 3;
+        }
+        out += rowStep;
+    }
+    sce_paf_private_free(buf);
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00057000);
 
