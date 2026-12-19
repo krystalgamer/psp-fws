@@ -2528,7 +2528,129 @@ s32 *func_000158A8(void) {
     return &D_000FDF6C;
 }
 
+#if FW_VERSION == 100
+struct DispatchLock_158B4 {
+    s32 st;
+    DispatchLock_158B4() { st = sceKernelSuspendDispatchThread(); }
+    ~DispatchLock_158B4() { sceKernelResumeDispatchThread(st); }
+};
+
+struct RcObj_158B4 {
+    virtual ~RcObj_158B4();
+    s32 refCount;
+};
+
+struct RcPtr_158B4 {
+    RcObj_158B4 *p;
+    RcPtr_158B4() { ((void (*)(s32 *, s32))func_0000A7CC)((s32 *)this, 0); }
+    ~RcPtr_158B4() {
+        if (p != 0 && --p->refCount <= 0) {
+            delete p;
+        }
+    }
+    bool IsValid() const { return p != 0; }
+};
+
+struct ValImpl_158B4 {
+    s32 ref;
+    s32 type;
+};
+
+struct Ctx_158B4 {
+    u8 pad00[0x50];
+    void *res50;
+    u8 pad54[0x148 - 0x54];
+    s32 n148;
+    s32 n14C;
+    s32 n150;
+    s32 n154;
+    s32 n158;
+    s32 n15C;
+    s32 n160;
+    s32 n164;
+};
+
+struct Widget_158B4 {
+    void **vtbl;
+    inline void GetTex(RcPtr_158B4 *out, s32 a) {
+        ((void (*)(Widget_158B4 *, RcPtr_158B4 *, s32))vtbl[0xAC / 4])(this, out, a);
+    }
+};
+
+struct Node_158B4 {
+    u8 pad00[0x1C];
+    void *dom1C;
+    Ctx_158B4 *ctx20;
+    u32 pad24;
+    PSJSValue v28;
+    PSJSValue v2C;
+    PSJSValue v30;
+    PSJSValue v34;
+    PSJSValue v38;
+    PSJSValue v3C;
+    PSJSValue v40;
+    PSJSValue v44;
+};
+
+extern "C" s32 func_000158B4(Node_158B4 *self, const psjsname &name, PSJSValue *out) {
+    Ctx_158B4 *ctx = self->ctx20;
+    s32 n = *(const s32 *)&name;
+    if (__builtin_expect(n == ctx->n148, 1)) {
+        if (out != 0) {
+            if (self->v44.impl != 0 && ((ValImpl_158B4 *)self->v44.impl)->type != 0) {
+                *out = self->v44;
+                return 1;
+            }
+            DispatchLock_158B4 lock;
+            Widget_158B4 *w = *(Widget_158B4 **)func_0000ED54(self->dom1C);
+            if (w != 0) {
+                RcPtr_158B4 surf;
+                w->GetTex(&surf, 0);
+                if (surf.IsValid()) {
+                    ((void (*)(void *))PAF_Resource_DOMGetNodeType)(self->dom1C);
+                    u8 *data = ((u8 *(*)(void *))PAF_Resource_DOMGetNodeData)(self->dom1C);
+                    s32 found;
+                    if (data != 0) {
+                        ((void (*)(void *, u8 *, s32 *))func_0003419C)(self->ctx20->res50, data + 0x40, &found);
+                    }
+                    if (found != 0) {
+                        *out = func_000090C0(self->ctx20, found);
+                    }
+                }
+            }
+            if (out->impl == 0 || ((ValImpl_158B4 *)out->impl)->type == 0) {
+                *out = self->v44;
+            }
+        }
+        return 1;
+    }
+    if (__builtin_expect(n == ctx->n14C, 1)) {
+        if (out != 0) *out = self->v28;
+        return 1;
+    } else if (__builtin_expect(n == ctx->n150, 1)) {
+        if (out != 0) *out = self->v2C;
+        return 1;
+    } else if (__builtin_expect(n == ctx->n154, 1)) {
+        if (out != 0) *out = self->v30;
+        return 1;
+    } else if (__builtin_expect(n == ctx->n158, 1)) {
+        if (out != 0) *out = self->v34;
+        return 1;
+    } else if (__builtin_expect(n == ctx->n15C, 1)) {
+        if (out != 0) *out = self->v38;
+        return 1;
+    } else if (__builtin_expect(n == ctx->n160, 1)) {
+        if (out != 0) *out = self->v3C;
+        return 1;
+    } else if (__builtin_expect(n == ctx->n164, 1)) {
+        if (out != 0) *out = self->v40;
+        return 1;
+    }
+    return ((s32 (*)(Node_158B4 *, const psjsname &, PSJSValue *))func_00014104)(self, name, out);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_000158B4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00015AE8);
 
