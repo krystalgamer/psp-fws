@@ -1151,7 +1151,58 @@ void func_00004440(s32 *a0, s32 a1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00004440);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_000044D4(s32 arg0, s32 arg1) {
+    Obj4208 *self = (Obj4208 *)arg0;
+    (void)arg1;
+    if (self->m8 != 0) {
+        s32 mode, speed;
+        if (self->m8->v80(&mode, &speed) == 0) {
+            bool valid = true;
+            switch (mode) {
+            case 3:
+                if (speed < 3) {
+                    speed++;
+                }
+                break;
+            case -3:
+            case 1:
+            case 2:
+                speed = 1;
+                break;
+            default:
+                valid = false;
+                break;
+            }
+            if (valid && self->m8->v7C(3, speed) == 0) {
+                s32 p5, p17;
+                switch (speed) {
+                case 2:
+                    p17 = 0x11;
+                    p5 = 4;
+                    break;
+                case 3:
+                    p17 = 0x12;
+                    p5 = 5;
+                    break;
+                case 1:
+                default:
+                    p17 = 0x10;
+                    p5 = 3;
+                    break;
+                }
+                if (self->m14 != 0) {
+                    func_0001CDA0(self->m14, p5);
+                }
+                self->m40 = 7;
+                func_0000412C((char *)self, p17);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000044D4);
+#endif
 
 #if FW_VERSION == 100
 void func_00004608(s32 a) {
