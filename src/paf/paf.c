@@ -246,9 +246,76 @@ void func_00000490(struct Unk_func_00000490_0 *arg0) {
     arg0->unk8 = 0;
 }
 
+#if FW_VERSION == 100
+extern "C" {
+void func_000B7A2C(s32);
+void func_0011C6C4(s32, s32);
+void func_00024E24(void);
+void func_000B882C(void);
+s32 func_000B8F38(void);
+void func_000CCC1C(s32, s32, s32, s32);
+void func_0006D25C(s32, s32, s32, s32);
+s32 func_00165520(void);
+s32 func_00165DC4(s32, s32);
+s32 func_0011EE60(s32);
+extern const char D_0016E50C[];
+extern const char D_0016E528[];
+extern const char D_0016E54C[];
+}
+
+namespace paf {
+inline Framework::Map00::Map00() {
+    Alloc1 a;
+    ((void (*)(void *, const void *))func_00001DE4)(this, &a);
+}
+inline Framework::Map10::Map10() {
+    Alloc2 a;
+    ((void (*)(void *, const void *))func_00001E34)(this, &a);
+}
+inline Framework::Vec28::Vec28() {
+    func_00000490((struct Unk_func_00000490_0 *)this);
+}
+
+Framework::Framework(const InitParam &param)
+    : surfBuf(0), surfPool(0), unk88(0), b8C(1), unk90(0) {
+    *(void **)&D_001A4E1C = this;
+    func_0001039C((void *)&param.unk34);
+    func_000B7A2C(param.unk0);
+    func_0011C6C4(param.unk18, param.unk1C);
+    s32 sz = param.unk8;
+    surfBuf = (void *)sce_paf_private_memalign(0x10, sz);
+    surfPool = new (operator new(0x1C)) SurfacePool(surfBuf, sz, NULL);
+    func_00024E24();
+    func_000B882C();
+    func_000B8F38();
+    bool hasFont = (param.unk20 != 0 || param.unk28 != 0);
+    s32 c = param.unkC;
+    func_0006D10C(param.unk30);
+    func_000CCC1C(param.unk10, param.unk4, c, param.unk14);
+    if (hasFont) {
+        func_0006D25C(param.unk20, param.unk24, param.unk28, param.unk2C);
+    }
+    s32 r = func_00165520();
+    if (r != 0) {
+        sce_paf_private_printf(D_0016E50C, r);
+    }
+    s32 r2 = func_00165DC4(0, 0x800);
+    r2 |= func_00165DC4(1, 0x800);
+    if (r2 != 0) {
+        sce_paf_private_printf(D_0016E528, r2);
+    }
+    s32 *ctx = ((s32 *(*)(void))func_000103D4)();
+    s32 r3 = func_0011EE60(ctx[4]);
+    if (r3 != 0) {
+        sce_paf_private_printf(D_0016E54C, r3);
+    }
+}
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_000004A0);
 
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf9FrameworkC1ERKNS0_9InitParamE);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf", func_000007CC);

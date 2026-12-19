@@ -896,6 +896,22 @@ public:
         s32 unk4C;
 #endif
     };
+#if FW_VERSION == 100
+    struct Alloc1 { u8 pad[16]; Alloc1() {} };
+    struct Alloc2 { u8 pad[16]; Alloc2() {} };
+    struct Map00 { u8 data[0x10]; Map00(); };
+    struct Map10 { u8 data[0x10]; Map10(); };
+    struct Vec28 { s32 a, b, c; Vec28(); };
+    Map00 m00;
+    Map10 m10;
+    void *surfBuf;
+    SurfacePool *surfPool;
+    Vec28 arr28[8];
+    s32 unk88;
+    u8 b8C;
+    s32 unk90;
+    Framework(const InitParam &);
+#endif
     s32 Instance();
     int Begin(int);
     int End(int);
