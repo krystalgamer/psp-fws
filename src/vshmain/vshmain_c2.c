@@ -41,9 +41,58 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A558);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A564);
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009128);
+extern "C" {
+extern const char D_0002A548[];
+extern const char D_0002A558[];
+extern const char D_0002A564[];
+void sceVshCommonUtil_741C9BE1(s32, void *, s32);
+void scePaf_04EF78CD(paf::PhXmBar *, s32, const paf::SurfaceRCPtr<paf::Surface> &, const paf::SurfaceRCPtr<paf::Surface> &, const vec4 &, const vec4 &, s32, s32);
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009630);
+Unk_D_0003089C::Unk_D_0003089C(paf::View *v, paf::PhXmBar *bar)
+    : slotCount(0),
+      unk48(0),
+      unk4C(1),
+      unk50(1),
+      unk54(0),
+      unk55(0),
+      unk56(0),
+      unk57(false),
+      unk58(0),
+      unk5C(0),
+      xmbar(bar),
+      unk68(0),
+      unk6C(0),
+      unk70(0),
+      unkB8(0),
+      unkBC(0),
+      unkC0(0),
+      view(v),
+      unk11C(0),
+      unk11D(0),
+      unk11E(0),
+      unk120(1),
+      unk124(0)
+{
+    sce_paf_private_memset(unk24, 0, 0x24);
+    sceVshCommonUtil_741C9BE1(9, &resume, sizeof(resume));
+    unk5C = paf::View::Find(D_0002A548);
+    if (unk5C != 0) {
+        scePaf_04EF78CD(xmbar, 1, unk5C->GetTexture(D_0002A558), unk5C->GetTexture(D_0002A564), vec4(-1.0f, -1.0f, -1.0f, -1.0f), vec4(-1.0f, -1.0f, -1.0f, -1.0f), 60, 30);
+        scePaf_04EF78CD(xmbar, 2, unk5C->GetTexture(D_0002A558), unk5C->GetTexture(D_0002A564), vec4(-1.0f, -1.0f, -1.0f, -1.0f), vec4(-1.0f, -1.0f, -1.0f, -1.0f), 60, 30);
+        scePaf_04EF78CD(xmbar, 3, unk5C->GetTexture(D_0002A558), unk5C->GetTexture(D_0002A564), vec4(-1.0f, -1.0f, -1.0f, -1.0f), vec4(-1.0f, -1.0f, -1.0f, -1.0f), 60, 30);
+        scePaf_04EF78CD(xmbar, 4, unk5C->GetTexture(D_0002A558), unk5C->GetTexture(D_0002A564), vec4(-1.0f, -1.0f, -1.0f, -1.0f), vec4(60.0f, 60.0f, 0.0f, 1.0f), 30, 30);
+    }
+    unkB8 = (VmMainIfaceB8 *)unk5C->GetInterface(1);
+    unkBC = (VmMainIfaceBC *)view->GetInterface(1);
+    func_0000CA04(this);
+    func_0000DC28(this, &disc);
+    func_0000DC08(this);
+    for (s32 i = 0; i < 4; i++) {
+        slots[i].unk0 = 0;
+        slots[i].state = 0;
+    }
+}
 
 Unk_D_0003089C::~Unk_D_0003089C() {
     this->unk68 = 0;
