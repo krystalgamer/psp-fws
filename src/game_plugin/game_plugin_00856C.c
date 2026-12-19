@@ -210,7 +210,100 @@ INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00008E14);
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00008FDC);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+extern "C" s32 sce_paf_private_strncmp(const char *, const char *, s32);
+
+extern "C" s32 func_00007EE4(s32 *outCount) {
+    SceIoDirent dir;
+    s32 ret = (s32)0x801085FE;
+    s32 dfd;
+    s32 cnt;
+
+    if (D_000116CC != 2) {
+        goto fail;
+    }
+    dfd = sceIoDopen(D_0001222C);
+    if (dfd < 0) {
+        ret = (s32)0x801085EC;
+        goto fail;
+    }
+    sce_paf_private_memset(&dir, 0, sizeof(dir));
+    cnt = 0;
+    while (sceIoDread(dfd, &dir) > 0) {
+        if ((dir.d_stat.st_mode & 0x1000) != 0 &&
+            sce_paf_private_strcmp(dir.d_name, D_0001223C) != 0 &&
+            sce_paf_private_strcmp(dir.d_name, D_00012240) != 0 &&
+            sce_paf_private_strncmp(dir.d_name, "__SCE", 5) != 0) {
+            if (cnt == 0x800) {
+                cnt = 0x7FF;
+                break;
+            }
+            GameItemInfo *ent = (GameItemInfo *)sce_paf_private_malloc(sizeof(GameItemInfo));
+            if (ent == 0) {
+                ret = (s32)0x801085DB;
+                goto fail;
+            }
+            sce_paf_private_memset(ent, 0, sizeof(GameItemInfo));
+            ((GameItemInfo **)D_000116D4)[cnt] = ent;
+            sce_paf_private_strcpy(ent->name, dir.d_name);
+            s32 type;
+            if (sce_paf_private_strcmp("UPDATE", dir.d_name) == 0) {
+                sce_paf_private_sprintf(((GameItemInfo **)D_000116D4)[cnt]->unk20, D_00012258, D_0001222C, dir.d_name, D_00012264);
+                type = 2;
+            } else if (dir.d_name[0] == '_') {
+                sce_paf_private_sprintf(((GameItemInfo **)D_000116D4)[cnt]->unk20, D_00012258, D_0001222C, dir.d_name, D_00012264);
+                type = 3;
+            } else {
+                sce_paf_private_sprintf(((GameItemInfo **)D_000116D4)[cnt]->unk20, D_00012258, D_0001222C, dir.d_name, D_00012264);
+                type = 1;
+            }
+            GameItemInfo *e = ((GameItemInfo **)D_000116D4)[cnt];
+            e->unk60 = type;
+            func_00008F5C(e);
+            cnt++;
+        }
+    }
+    D_000116D0 = cnt;
+    *outCount = cnt;
+    ret = sceIoDclose(dfd);
+    if (ret != 0) {
+        ret = (s32)0x801085E1;
+        goto fail;
+    }
+    D_000116D8_v100 = (GameItem **)sce_paf_private_malloc(D_000116D0 * 4);
+    if (D_000116D8_v100 == 0) {
+        ret = (s32)0x801085EB;
+        goto fail;
+    }
+    sce_paf_private_memset(D_000116D8_v100, 0, D_000116D0 * 4);
+    for (cnt = 0; cnt < D_000116D0; cnt++) {
+        GameItem *item = (GameItem *)sce_paf_private_malloc(sizeof(GameItem));
+        if (item == 0) {
+            ret = (s32)0x801085EB;
+            goto fail;
+        }
+        sce_paf_private_memset(item, 0, sizeof(GameItem));
+        item->info = ((GameItemInfo **)D_000116D4)[cnt];
+        D_000116D8_v100[cnt] = item;
+    }
+    return 0;
+
+fail:
+    *outCount = -1;
+    if (D_000116D8_v100 != 0) {
+        for (s32 i = 0; i < D_000116D0; i++) {
+            sce_paf_private_free(((GameItemInfo **)D_000116D4)[i]);
+            sce_paf_private_free(D_000116D8_v100[i]);
+        }
+    }
+    if (D_000116D8_v100 != 0) {
+        sce_paf_private_free(D_000116D8_v100);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00007EE4);
 #endif
 
