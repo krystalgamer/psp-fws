@@ -5333,7 +5333,9 @@ INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107F68);
 
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107F84);
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107F90);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
