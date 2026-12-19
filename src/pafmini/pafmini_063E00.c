@@ -697,7 +697,62 @@ draw:
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00065154);
 #endif
 
+#if FW_VERSION == 100
+struct Vec3_65258 { float x, y, z; };
+struct Off3_65258 { float x, y, z; };
+struct Pos3_65258 { float x, y, z; };
+struct Sub_65258 {
+    u8 pad0[0x14];
+    float f14;
+    u8 pad18[0x8];
+    u32 f20;
+    u32 f24;
+};
+struct Cfg_65258 {
+    u8 pad0[0x40];
+    Sub_65258 sub40;
+    u8 pad68[0xF0 - 0x68];
+    Off3_65258 offF0;
+};
+struct Owner_65258 {
+    Cfg_65258 *cfg;
+    s32 pad4;
+    float x, y, z;
+};
+struct Obj_65258 {
+    Owner_65258 *owner;
+    u8 pad4[0x20];
+    u8 sub24[0x20];
+};
+
+extern "C" s32 func_00065258(void *self_, void *pos_, u32 col) {
+    Obj_65258 *self = (Obj_65258 *)self_;
+    const Pos3_65258 *pos = (const Pos3_65258 *)pos_;
+    Owner_65258 *o = self->owner;
+    Cfg_65258 *c = o->cfg;
+    Sub_65258 *s = &c->sub40;
+    const Off3_65258 *off = &c->offF0;
+    float scale = s->f14;
+    Vec3_65258 tr;
+    float x = (pos->x + o->x) + off->x;
+    float dx = ((float)(s->f20 >> 1) * (1.0f / 64.0f)) * scale;
+    float y = pos->y + o->y;
+    tr.x = x - dx;
+    float y2 = y + off->y;
+    float dy = ((float)(s->f24 >> 1) * (1.0f / 64.0f)) * scale;
+    float z = pos->z + o->z;
+    tr.y = y2 + dy;
+    tr.z = z + off->z;
+    ((void (*)(u32))func_000F6390)(col);
+    sceGumPushMatrix();
+    sceGumTranslate(&tr);
+    func_000646A8((Obj_646A8 *)self->sub24, 0x1E3, 4, D_00104BB4);
+    sceGumPopMatrix();
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00065258);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_0004D818(void *, s32, s32, s32, s32, float);
