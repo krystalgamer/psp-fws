@@ -45,3 +45,4 @@ _ZTV12PhSlideView0 = 0x00023EB0;
 _ZN8PhIntMapC2ERK6VAlloc = func_0002CC40;
 _ZN8PhMapValD1Ev = func_0002CA60;
 _ZN8PhIntMapD2Ev = func_0002CC5C;
+_ZN8PhJobVec5eraseE10PhJobVecItS0_ = func_00012A88;
