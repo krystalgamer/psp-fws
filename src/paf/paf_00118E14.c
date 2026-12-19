@@ -633,7 +633,42 @@ extern "C" vec4 func_0011BAC4(vec4 const &axis, float ang) {
 
 INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011BB28);
 
+#if FW_VERSION == 100
+extern "C" float func_0014D5DC(float);
+extern "C" float sce_paf_private_atan2f(float, float);
+
+extern "C" vec4 func_0011BC8C(vec4 const &q) {
+    float x = q.x, y = q.y, z = q.z, w = q.w;
+    float w2 = w + w;
+    float y2 = y + y;
+    float s = w2 * x - y2 * z;
+    float ex, ay, ax, az, aw;
+    if (s <= 0.99995f && s >= -0.99995f) {
+        float x2 = x + x;
+        float z2 = z + z;
+        aw = 1.0f - x2 * x - z2 * z;
+        az = x2 * y + w2 * z;
+        ax = 1.0f - x2 * x - y2 * y;
+        ay = z2 * x + w2 * y;
+        ex = func_0014D5DC(s);
+    } else {
+        float x2 = x + x;
+        float xx = x2 * x;
+        float yy = y2 * y;
+        float one_yy = 1.0f - yy;
+        float z2 = z + z;
+        float zz = z2 * z;
+        ay = w2 * y - z2 * x;
+        ax = one_yy - zz;
+        az = 0.0f;
+        aw = 1.0f;
+        ex = sce_paf_private_atan2f(s, 1.0f - xx - zz);
+    }
+    return vec4(ex, sce_paf_private_atan2f(ay, ax), sce_paf_private_atan2f(az, aw), 1.0f);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011BC8C);
+#endif
 
 struct V4_11BDF0 {
     float x, y, z, w;
