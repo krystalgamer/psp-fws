@@ -1842,7 +1842,112 @@ extern "C" void func_00009180(void) {
     }
 }
 
+#if FW_VERSION == 100
+#define WIDGET_CAST_91C0(T, expr) \
+    ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(T::WidgetType()) ? (T *)(expr) : (T *)0)
+
+struct WgtVirt91C0 {
+    virtual void vp0(); virtual void vp1(); virtual void vp2(); virtual void vp3();
+    virtual void vp4(); virtual void vp5(); virtual void vp6(); virtual void vp7();
+    virtual void vp8(); virtual void vp9(); virtual void vp10(); virtual void vp11();
+    virtual void vp12(); virtual void vp13(); virtual void vp14(); virtual void vp15();
+    virtual void vp16(); virtual void vp17(); virtual void vp18(); virtual void vp19();
+    virtual void vp20();
+    virtual s32 v54(s32, float);
+    virtual void vp22(); virtual void vp23(); virtual void vp24(); virtual void vp25();
+    virtual void vp26();
+    virtual s32 v6C(s32, s32);
+    virtual void vp28(); virtual void vp29(); virtual void vp30(); virtual void vp31();
+    virtual s32 v80(s32, s32, float);
+    virtual s32 v84(s32, s32, const vec4 &);
+    virtual void vp34(); virtual void vp35(); virtual void vp36(); virtual void vp37();
+    virtual void vp38(); virtual void vp39(); virtual void vp40(); virtual void vp41();
+    virtual s32 SetTexture(const paf::SurfaceRCPtr<paf::Surface> &, s32);
+};
+
+struct Tbl91C0 {
+    s32 w[4];
+};
+
+struct Ops91C0 {
+    u8 pad0[0x14];
+    void (*fn14)(float *, float *, float *, s32);
+};
+
+extern "C" {
+extern const Tbl91C0 D_0005C0B4;
+extern const char D_0005C0C4[];
+extern const char D_0005C0DC[];
+extern const char D_0005C0F4[];
+extern const char D_0005C10C[];
+extern const char D_0005C124[];
+extern const char D_0005C140[];
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F8C;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F90;
+s32 func_0001C970(s32);
+s32 func_0001C7B4(s32);
+void func_000097F8(s32, u32 *);
+void func_00009A0C(paf::PhWidget *, paf::PhEvent *, void *);
+void func_00014994(void *, paf::PhWidget *, s32);
+void scePaf_515EE222(paf::PhXmItem *, const paf::SurfaceRCPtr<paf::Surface> &, const paf::SurfaceRCPtr<paf::Surface> &, const vec4 &, const vec4 &, s32, s32);
+void _ZN3paf9PhNumSpin14SetDigitMaxTblEPKi(paf::PhNumSpin *, const s32 *);
+}
+
+extern "C" void func_000091C0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
+    D_00061E48 = (s32)WIDGET_CAST_91C0(paf::PhScene, arg0);
+    func_00011228(func_0001C970(D_00061E1C));
+    func_00011290(func_0001C7B4(D_00061E1C));
+    func_000113E8(0);
+    arg0->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_000097F8, arg2);
+    arg0->SetCallBack(0x10002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00009A0C, arg2);
+
+    paf::PhWidget *w = (paf::PhWidget *)arg0->FindChild(D_0005C0C4, 0);
+    ((WgtVirt91C0 *)w)->v54(1, 0.0f);
+    w->KillTimerCB(0x1000003);
+
+    w = (paf::PhWidget *)arg0->FindChild(D_0005C0DC, 0);
+    ((WgtVirt91C0 *)w)->v54(1, 0.0f);
+    w->KillTimerCB(0x1000003);
+
+    Tbl91C0 tbl = D_0005C0B4;
+    paf::PhNumSpin *spin = WIDGET_CAST_91C0(paf::PhNumSpin, w->FindChild(D_0005C0F4, 0));
+    _ZN3paf9PhNumSpin14SetDigitMaxTblEPKi(spin, tbl.w);
+    ((WgtVirt91C0 *)spin)->v80(0x20009, 0x33, 16.0f);
+    ((WgtVirt91C0 *)spin)->v80(0xA, 0x1B, 8.775f);
+    ((WgtVirt91C0 *)spin)->v84(0xA, 0x25, vec4(0.1f, 0.3f, 0.9f, 1.0f));
+    ((WgtVirt91C0 *)spin)->v84(0xA, 0x26, vec4(0.1f, 0.3f, 0.9f, 1.0f));
+
+    spin = WIDGET_CAST_91C0(paf::PhNumSpin, w->FindChild(D_0005C10C, 0));
+    _ZN3paf9PhNumSpin14SetDigitMaxTblEPKi(spin, tbl.w);
+    ((WgtVirt91C0 *)spin)->v80(0x20009, 0x33, 14.0f);
+
+    paf::PhXmItem *xm = WIDGET_CAST_91C0(paf::PhXmItem, arg0->FindChild(D_0005C124, 0));
+    ((WgtVirt91C0 *)xm)->v6C(0x2F, 4);
+    ((WgtVirt91C0 *)xm)->SetTexture(D_00061F8C, 0xA);
+    ((WgtVirt91C0 *)xm)->SetTexture(D_00061F90, 0xB);
+    scePaf_515EE222(
+        xm,
+        ((paf::View *)D_00061E00)->GetTexture((const char *)&D_0000206C),
+        ((paf::View *)D_00061E00)->GetTexture((const char *)&D_000020AC),
+        vec4(-26.0f, 26.0f, 0.0f, 1.0f),
+        vec4(-1.0f, -1.0f, -1.0f, -1.0f),
+        0x3C, 0x1E
+    );
+
+    void *obj = operator new(0x340);
+    func_00014994(obj, arg0, 0);
+    func_00001340((s32)((u8 *)obj + 4), (s32)D_0005C140);
+
+    vec4 col(1.0f, 1.0f, 1.0f, 1.0f);
+    ((Ops91C0 *)D_00061E04)->fn14(&col.x, &col.y, &col.z, 0);
+    ((WgtVirt91C0 *)obj)->v84(1, 0x25, col);
+    ((WgtVirt91C0 *)obj)->v84(1, 0x26, col);
+
+    _ZN3paf4View8PageOpenEPKcii(D_00061DFC, (M2C_UNK *)&D_0005C15C, 0, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000091C0);
+#endif
 
 extern "C" void func_000097B4(paf::PhWidget *arg0) {
     arg0->KillTimerCB(4);
