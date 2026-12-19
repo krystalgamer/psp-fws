@@ -449,7 +449,87 @@ err_2002:
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_000158B8);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00015CE8(s32 fd, u8 *src, u32 size, void *macCtx, void *cipherCtx, s32 (*cb)(void *, f32), void *cbArg);
+extern "C" s32 func_00015EC0(void *a0, const char *entry);
+
+extern "C" s32 func_00015A90(SdReadObj *self, const char *filename, u8 *buf, u32 bufSize, s32 (*cb)(void *, f32), void *cbArg) {
+    char path[0x100];
+    u8 mac[0x10];
+    u8 entry[0x20];
+    u8 sdCtx[0x30];
+    u8 listCtx[0x20];
+    u8 hdr[0x10];
+    s32 fd;
+    s32 r;
+    s32 written;
+    s32 len;
+
+    if (self == 0) {
+        return (s32) 0x80082003;
+    }
+    r = ((s32 (*)(const char *)) func_00014A00)(filename);
+    if (r < 0) {
+        return (s32) 0x80083015;
+    }
+    sce_paf_private_sprintf(path, (void *) D_0001AF54, self->dir, filename);
+    fd = sceIoOpen(path, self->openFlags | 0x202, 0x1FF);
+    if (fd < 0) {
+        return fd;
+    }
+    sce_paf_private_memcpy(self->name, filename, 0xD);
+    sce_paf_private_memset(hdr, 0, 0x10);
+    r = sceSdCreateList(listCtx, 1, 1, hdr, 0);
+    if (r < 0) {
+        goto err_2003;
+    }
+    r = sceSdSetIndex(sdCtx, 1);
+    if (r < 0) {
+        goto err_2003;
+    }
+    if (sceSdRemoveValue(sdCtx, hdr, 0x10) < 0) {
+        return (s32) 0x80082003;
+    }
+    r = sceIoWrite(fd, hdr, 0x10);
+    if (r != 0x10) {
+        goto close_ret;
+    }
+    written = func_00015CE8(fd, buf, bufSize, sdCtx, listCtx, cb, cbArg);
+    if (written < 0) {
+        r = written;
+        goto close_ret;
+    }
+    r = sceSdCleanList(listCtx);
+    if (r < 0) {
+        goto err_2003;
+    }
+    sce_paf_private_memset(mac, 0, 0x10);
+    r = sceSdGetLastIndex(sdCtx, mac, 0);
+    if (r < 0) {
+        goto err_2003;
+    }
+    if (sceIoClose(fd) < 0) {
+        return fd;
+    }
+    len = sce_paf_private_strlen(self->name);
+    sce_paf_private_memset(entry, 0, 0x20);
+    sce_paf_private_memcpy(entry, self->name, len);
+    entry[len] = 0;
+    sce_paf_private_memcpy(entry + 0xD, mac, 0x10);
+    r = func_00015EC0(self, (const char *) entry);
+    if (r != 0) {
+        return (s32) 0x80082003;
+    }
+    return written;
+err_2003:
+    r = (s32) 0x80082003;
+close_ret:
+    sceIoClose(fd);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00015A90);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00015CE8(s32 fd, u8 *src, u32 size, void *macCtx, void *cipherCtx, s32 (*cb)(void *, f32), void *cbArg) {
