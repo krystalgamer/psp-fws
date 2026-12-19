@@ -1446,7 +1446,7 @@ extern const char D_0003048C[];
 extern const char D_000304A4[];
 extern s32 D_000246F0;
 Str_000038CC func_0000F110(PhNamedFile *f);
-void func_000061FC(void);
+void func_000061FC(s32, void *);
 }
 extern "C" void func_0001A988(Arg1A988 *arg0) {
     if (arg0->item->v10() != 1) {
@@ -1477,7 +1477,80 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000069D8);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+struct ImgAttrVal67FC {
+    s32 a;
+    s32 b;
+};
+
+struct ImgAttr67FC {
+    u8 pad[8];
+    ImgAttrVal67FC val;
+    ImgAttrVal67FC GetC() const { return val; }
+};
+
+struct ImgInfo67FC {
+    paf::ImageExtent ext;
+    u8 pad8[0x30];
+    ImageMode mode;
+    ImageOrder order;
+    paf::ImageExtent GetExt() const { return ext; }
+};
+
+struct ImgBuf67FC {
+    void *ptr;
+    s32 size;
+};
+
+struct Image67FC {
+    u8 pad0[4];
+    ImgAttr67FC attr4;
+    u8 pad14[0x18];
+    ImgInfo67FC info2C;
+    paf::ImageExtent GetSize() const {
+        paf::ImageExtent e = info2C.GetExt();
+        return e;
+    }
+    ImgAttrVal67FC GetAttr() const {
+        ImgAttrVal67FC e = attr4.GetC();
+        return e;
+    }
+};
+
+extern "C" ImgBuf67FC _ZN3paf5Image8ToBufferEb(void *, bool);
+extern "C" void _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
+    paf::Surface *, void *, int, int, ImageMode, ImageOrder, bool, int);
+extern "C" s32 _ZNK3paf11SurfaceBase13PixelsToBytesEi(const void *, int);
+extern "C" void _ZN3paf7Surface4CopyEiPKv10ImageOrderi(paf::Surface *, int, const void *, ImageOrder, int);
+
+extern const char D_000304B4[];
+
+extern "C" void func_000061FC(s32 status, void *img_) {
+    Image67FC *img = (Image67FC *) img_;
+    if (status == 0 && img != 0) {
+        paf::PhXmItem *xm = PHOTO_WIDGET_CAST(paf::PhXmItem, ((paf::View *) D_00031B30)->FindWidget(D_0003048C));
+        if (xm != 0) {
+            ImgBuf67FC ibuf = _ZN3paf5Image8ToBufferEb(img, true);
+
+            const ImgInfo67FC *info = &img->info2C;
+            paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
+            void *pool = *(void **) ((u8 *) D_00031B30 + 0x1B4);
+            paf::ImageExtent ext = info->ext;
+            _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
+                surf, pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
+
+            ImageOrder order = info->order;
+            s32 pitch = _ZNK3paf11SurfaceBase13PixelsToBytesEi(surf, img->GetSize().w);
+            _ZN3paf7Surface4CopyEiPKv10ImageOrderi(surf, 0, ibuf.ptr, order, pitch);
+
+            xm->SetTexture(paf::SurfaceRCPtr<paf::Surface>(surf), 1);
+            xm->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_000304B4), 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000061FC);
+#endif
 #endif
 
 #if FW_VERSION >= 150
@@ -1527,53 +1600,42 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B2F8);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000065C4);
+extern "C" s32 D_000246F4;
 
-#if FW_VERSION == 100
-struct ImgAttrVal67FC {
-    s32 a;
-    s32 b;
-};
+extern "C" void func_000065C4(s32 status, void *img_, void *w_) {
+    Image67FC *img = (Image67FC *) img_;
+    paf::PhWidget *parent = (paf::PhWidget *) w_;
+    if (status == 0 && img != 0) {
+        D_000246F4 = 0;
+        paf::PhWidget *c3 = parent->GetChild(3);
+        paf::PhWidget *c4 = parent->GetChild(4);
+        if (c3 != 0 && c4 != 0) {
+            ((u8 *) c3)[0x1FE] = 0;
+            ((u8 *) c3)[0x1FF] = 0;
+            c3->UpdateCameras();
+            ((u8 *) c4)[0x1FE] = 0;
+            ((u8 *) c4)[0x1FF] = 0;
+            c4->UpdateCameras();
+        }
+        paf::PhWidget *c1 = parent->GetChild(1);
+        ImgBuf67FC ibuf = _ZN3paf5Image8ToBufferEb(img, true);
 
-struct ImgAttr67FC {
-    u8 pad[8];
-    ImgAttrVal67FC val;
-    ImgAttrVal67FC GetC() const { return val; }
-};
+        const ImgInfo67FC *info = &img->info2C;
+        paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
+        void *pool = *(void **) ((u8 *) D_00031B30 + 0x1B4);
+        paf::ImageExtent ext = info->ext;
+        _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
+            surf, pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
 
-struct ImgInfo67FC {
-    paf::ImageExtent ext;
-    u8 pad8[0x30];
-    ImageMode mode;
-    ImageOrder order;
-    paf::ImageExtent GetExt() const { return ext; }
-};
+        ImageOrder order = info->order;
+        s32 pitch = _ZNK3paf11SurfaceBase13PixelsToBytesEi(surf, img->GetSize().w);
+        _ZN3paf7Surface4CopyEiPKv10ImageOrderi(surf, 0, ibuf.ptr, order, pitch);
 
-struct ImgBuf67FC {
-    void *ptr;
-    s32 size;
-};
-
-struct Image67FC {
-    u8 pad0[4];
-    ImgAttr67FC attr4;
-    u8 pad14[0x18];
-    ImgInfo67FC info2C;
-    paf::ImageExtent GetSize() const {
-        paf::ImageExtent e = info2C.GetExt();
-        return e;
+        c1->SetTexture(paf::SurfaceRCPtr<paf::Surface>(surf), 0);
+        c1->vfunc50(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        ((paf::PhHandler *) c1)->KillTimerCB(0x1000002);
     }
-    ImgAttrVal67FC GetAttr() const {
-        ImgAttrVal67FC e = attr4.GetC();
-        return e;
-    }
-};
-
-extern "C" ImgBuf67FC _ZN3paf5Image8ToBufferEb(void *, bool);
-extern "C" void _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
-    paf::Surface *, void *, int, int, ImageMode, ImageOrder, bool, int);
-extern "C" s32 _ZNK3paf11SurfaceBase13PixelsToBytesEi(const void *, int);
-extern "C" void _ZN3paf7Surface4CopyEiPKv10ImageOrderi(paf::Surface *, int, const void *, ImageOrder, int);
+}
 
 struct Arg67FC {
     paf::PhWidget *w0;
@@ -1644,9 +1706,6 @@ extern "C" void func_000067FC(s32 status, void *img_, void *arg_) {
         }
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000067FC);
-#endif
 #endif
 
 void func_0001B350(void) {
