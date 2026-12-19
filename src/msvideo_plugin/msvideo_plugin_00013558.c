@@ -37,6 +37,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00017E5C);
 #endif
 
 #if FW_VERSION == 100
+extern "C" void func_00015EF0(s32);
 void func_00017E5C(s32 arg0) {
     func_00015EF0(arg0 - 0x3C);
 }

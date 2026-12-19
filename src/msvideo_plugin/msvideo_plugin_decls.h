@@ -6311,7 +6311,9 @@ M2C_UNK func_00015CE8(s32);
 #endif
 s32 func_00015E20(s32 arg0);
 s32 func_00015EE8(s32 arg0);
+#if FW_VERSION != 100
 s32 func_00015EF0(s32 arg0);
+#endif
 s32 func_00015EF8(void);
 s32 func_00015F00(s32 arg0);
 M2C_UNK func_00015F20(s32);
@@ -6711,7 +6713,9 @@ void func_00020360(s32, s32, s32);
 #else
 M2C_UNK func_00020360(s32);
 #endif
+#if FW_VERSION != 100
 M2C_UNK func_000203F4(s32);
+#endif
 void func_000205C0(struct Unk_func_000205C0_0 *arg0);
 void func_000206C8(struct Unk_func_00008C7C_0 *arg0);
 s32 func_00020700(struct Unk_func_00008CB4_0 *arg0);
