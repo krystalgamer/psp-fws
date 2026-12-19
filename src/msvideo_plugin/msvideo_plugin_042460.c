@@ -2135,7 +2135,193 @@ extern "C" s32 func_00046510(Ftyp46510 *self, u32 *rem, u32 *boxSize, s32 *strea
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00046510);
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" s32 func_00041944(void *, u32, u32);
+
+struct Fprf46694 {
+    u32 size;
+    u32 tag;
+    u8 ver;
+    u8 pad9[0xB];
+};
+
+struct Aprf46694 {
+    u32 size;
+    u32 tag;
+    u8 ver;
+    u8 pad9[0x23];
+};
+
+struct Vprf46694 {
+    u32 size;
+    u32 tag;
+    u8 ver;
+    u8 pad9[0x2B];
+};
+
+struct Prof46694 {
+    u32 size;
+    u8 pad4[0x18];
+    u32 fprfCount;
+    u32 aprfCount;
+    u32 vprfCount;
+    Fprf46694 *fprf;
+    Aprf46694 *aprf;
+    Vprf46694 *vprf;
+};
+
+struct St46694 {
+    s32 fd;
+    u32 flags;
+};
+
+extern "C" s32 func_00046694(void *prof_, u32 count, void *st_) {
+    Prof46694 *prof = (Prof46694 *)prof_;
+    St46694 *st = (St46694 *)st_;
+    u32 rem = prof->size - 0x20;
+    u32 tag = 0x50524F46;
+    for (u32 i = 0; i < count; i++) {
+        if (rem < 8) {
+            func_0004912C(0x50524F46, 1, (s32)st);
+            return 0;
+        }
+        u32 sz = func_000590D0((s32)st);
+        tag = func_000590D0((s32)st);
+        if (rem < sz) {
+            func_0004912C(tag, 1, (s32)st);
+            sz = rem;
+        }
+        u32 endPos = func_000189C8(st->fd) + sz - 8;
+        u8 ver;
+        switch (tag) {
+        case 0x46505246:
+            if (sz < 0xC) {
+                func_0004912C(0x46505246, 0x20000000, (s32)st);
+                break;
+            }
+            func_00059210((s32)&ver, 1, (s32)st);
+            if (ver != 0) {
+                func_0004912C(0x46505246, 4, (s32)st);
+                func_0003A1CC(st->fd, endPos);
+                break;
+            }
+            if (sz < 0x14) {
+                func_0004912C(0x46505246, 0x20000000, (s32)st);
+                break;
+            }
+            if (prof->fprfCount != 0) {
+                func_0004912C(0x46505246, 2, (s32)st);
+                break;
+            }
+            {
+                Fprf46694 *e = (Fprf46694 *)func_00041908(sizeof(Fprf46694));
+                prof->fprf = e;
+                if (e == 0) {
+                    func_0004912C(0x46505246, 0x40000000, (s32)st);
+                    return 0x5001;
+                }
+                e->size = sz;
+                e->tag = tag;
+                e->ver = ver;
+                func_00046A68((struct Unk_func_00046A68_0 *)e, (s32)st);
+                prof->fprfCount++;
+            }
+            break;
+        case 0x41505246:
+            if (sz < 0xC) {
+                func_0004912C(0x41505246, 0x20000000, (s32)st);
+                break;
+            }
+            func_00059210((s32)&ver, 1, (s32)st);
+            if (ver != 0) {
+                func_0004912C(0x41505246, 4, (s32)st);
+                func_0003A1CC(st->fd, endPos);
+                break;
+            }
+            if (sz < 0x2C) {
+                func_0004912C(0x41505246, 0x20000000, (s32)st);
+                break;
+            }
+            {
+                Aprf46694 *e;
+                if (prof->aprfCount == 0) {
+                    prof->aprf = (Aprf46694 *)func_00041908(sizeof(Aprf46694));
+                    if (prof->aprf == 0) {
+                        func_0004912C(0x41505246, 0x40000000, (s32)st);
+                        return 0x5001;
+                    }
+                    e = prof->aprf;
+                } else {
+                    if (func_00041944(&prof->aprf, prof->aprfCount * sizeof(Aprf46694), (prof->aprfCount + 1) * sizeof(Aprf46694)) != 0) {
+                        func_0004912C(0x41505246, 0x40000000, (s32)st);
+                        return 0x5001;
+                    }
+                    e = &prof->aprf[prof->aprfCount];
+                }
+                e->size = sz;
+                e->tag = tag;
+                e->ver = ver;
+                func_00046ABC((struct Unk_func_00046ABC_0 *)e, (s32)st);
+                prof->aprfCount++;
+            }
+            break;
+        case 0x56505246:
+            if (sz < 0xC) {
+                func_0004912C(0x56505246, 0x20000000, (s32)st);
+                break;
+            }
+            func_00059210((s32)&ver, 1, (s32)st);
+            if (ver != 0) {
+                func_0004912C(0x56505246, 4, (s32)st);
+                func_0003A1CC(st->fd, endPos);
+                break;
+            }
+            if (sz < 0x34) {
+                func_0004912C(0x56505246, 0x20000000, (s32)st);
+                break;
+            }
+            {
+                Vprf46694 *e;
+                if (prof->vprfCount == 0) {
+                    prof->vprf = (Vprf46694 *)func_00041908(sizeof(Vprf46694));
+                    if (prof->vprf == 0) {
+                        return 1;
+                    }
+                    e = prof->vprf;
+                } else {
+                    if (func_00041944(&prof->vprf, prof->vprfCount * sizeof(Vprf46694), (prof->vprfCount + 1) * sizeof(Vprf46694)) != 0) {
+                        func_0004912C(0x56505246, 0x40000000, (s32)st);
+                        return 0x5001;
+                    }
+                    e = &prof->vprf[prof->vprfCount];
+                }
+                e->size = sz;
+                e->tag = tag;
+                e->ver = ver;
+                func_00046B58((struct Unk_func_00046B58_0 *)e, (s32)st);
+                prof->vprfCount++;
+            }
+            break;
+        default:
+            func_0004912C(0x736D666D, 4, (s32)st);
+            func_0003A1CC(st->fd, endPos);
+            break;
+        }
+        if (st->flags & 0xE0000000) {
+            return 0x5001;
+        }
+        if (func_000189C8(st->fd) < endPos) {
+            func_0004912C(tag, 1, (s32)st);
+            func_0003A1CC(st->fd, endPos);
+        }
+        rem -= sz;
+    }
+    if (rem != 0) {
+        func_0004912C(tag, 1, (s32)st);
+    }
+    return 0;
+}
+#elif FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00046694);
 #endif
 
