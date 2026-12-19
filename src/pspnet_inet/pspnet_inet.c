@@ -1424,7 +1424,266 @@ out:
 INCLUDE_ASM("nonmatchings/pspnet_inet", sosend);
 #endif
 
+#if FW_VERSION == 100
+s32 soreceive(struct socket *so, struct mbuf **paddr, struct uio *uio, struct mbuf **mp0, struct mbuf **controlp, s32 *flagsp) {
+    struct mbuf *m, **mp;
+    s32 flags, len, error, s, offset;
+    struct protosw *pr = so->so_proto;
+    struct mbuf *nextrecord;
+    s32 moff, type = 0;
+    s32 orig_resid = uio->uio_resid;
+    s32 can_drop = 0;
+
+    mp = mp0;
+    if (paddr)
+        *paddr = 0;
+    if (controlp)
+        *controlp = 0;
+    if (flagsp)
+        flags = *flagsp & ~0x8;
+    else
+        flags = 0;
+    if (flags & 0x1) {
+        m = sceNetMGet(M_WAITOK, MT_DATA);
+        if (m == 0)
+            return 0x69;
+        error = (*pr->pr_usrreq)(so, 13, m, (struct mbuf *)(flags & 0x2), (struct mbuf *)0);
+        if (error)
+            goto bad;
+        do {
+            error = _sce_pspnet_uiomove(mtod(m, void *),
+                (s32)ulmin_sosend((u32)uio->uio_resid, (u32)m->m_len), uio);
+            m = sceNetMFree(m);
+        } while (uio->uio_resid && error == 0 && m);
+    bad:
+        if (m)
+            sceNetMFreem(m);
+        return error;
+    }
+    if (mp)
+        *mp = (struct mbuf *)0;
+    if ((so->so_state & 0x200) && uio->uio_resid)
+        (*pr->pr_usrreq)(so, 8, (struct mbuf *)0, (struct mbuf *)0, (struct mbuf *)0);
+
+restart:
+    error = sblock(&so->so_rcv, (flags & 0x80) ? M_DONTWAIT : M_WAITOK);
+    if (error)
+        return error;
+    s = _sce_pspnet_spllock();
+
+    m = so->so_rcv.sb_mb;
+    if (m == 0 || (((flags & 0x80) == 0 &&
+        so->so_rcv.sb_cc < uio->uio_resid) &&
+        (so->so_rcv.sb_cc < so->so_rcv.sb_lowat ||
+        ((flags & 0x40) && uio->uio_resid <= so->so_rcv.sb_hiwat)) &&
+        m->m_nextpkt == 0 && (pr->pr_flags & 0x1) == 0)) {
+        if (so->so_error) {
+            if (m)
+                goto dontblock;
+            error = so->so_error;
+            if ((flags & 0x2) == 0)
+                so->so_error = 0;
+            goto release;
+        }
+        if (so->so_state & 0x20) {
+            if (m)
+                goto dontblock;
+            else
+                goto release;
+        }
+        for (; m; m = m->m_next)
+            if (m->m_type == 7 || (m->m_flags & 0x4)) {
+                m = so->so_rcv.sb_mb;
+                goto dontblock;
+            }
+        if ((so->so_state & (0x2 | 0x4)) == 0 && (so->so_proto->pr_flags & 0x4)) {
+            error = 0x80;
+            goto release;
+        }
+        if (uio->uio_resid == 0)
+            goto release;
+        if ((so->so_state & 0x80) || (flags & 0x80)) {
+            error = 0xB;
+            goto release;
+        }
+        sbunlock(&so->so_rcv);
+        error = func_0000590C(&so->so_rcv);
+        _sce_pspnet_splunlock(s);
+        if (error)
+            return error;
+        goto restart;
+    }
+
+dontblock:
+    nextrecord = m->m_nextpkt;
+    if (pr->pr_flags & 0x2) {
+        orig_resid = 0;
+        if (flags & 0x2) {
+            if (paddr)
+                *paddr = m_copy(m, 0, m->m_len);
+            m = m->m_next;
+        } else {
+            sbfree(&so->so_rcv, m);
+            can_drop = 1;
+            if (paddr) {
+                *paddr = m;
+                so->so_rcv.sb_mb = m->m_next;
+                m->m_next = 0;
+                m = so->so_rcv.sb_mb;
+            } else {
+                MFREE(m, so->so_rcv.sb_mb);
+                m = so->so_rcv.sb_mb;
+            }
+        }
+    }
+    while (m && m->m_type == 6 && error == 0) {
+        if (flags & 0x2) {
+            if (controlp)
+                *controlp = m_copy(m, 0, m->m_len);
+            m = m->m_next;
+        } else {
+            sbfree(&so->so_rcv, m);
+            can_drop = 1;
+            if (controlp) {
+                if (pr->pr_domain->dom_externalize &&
+                    mtod(m, struct cmsghdr *)->cmsg_type == 1)
+                    error = (*pr->pr_domain->dom_externalize)(m);
+                *controlp = m;
+                so->so_rcv.sb_mb = m->m_next;
+                m->m_next = 0;
+                m = so->so_rcv.sb_mb;
+            } else {
+                MFREE(m, so->so_rcv.sb_mb);
+                m = so->so_rcv.sb_mb;
+            }
+        }
+        if (controlp) {
+            orig_resid = 0;
+            controlp = &(*controlp)->m_next;
+        }
+    }
+    if (m) {
+        if ((flags & 0x2) == 0)
+            m->m_nextpkt = nextrecord;
+        type = m->m_type;
+        if (type == 7)
+            flags |= 0x1;
+    }
+    moff = 0;
+    offset = 0;
+    while (m && (u32)uio->uio_resid > 0 && error == 0) {
+        if (m->m_type == 7) {
+            if (type != 7)
+                break;
+        } else if (type == 7)
+            break;
+        so->so_state &= ~0x40;
+        len = uio->uio_resid;
+        if (so->so_oobmark && len > so->so_oobmark - offset)
+            len = so->so_oobmark - offset;
+        if (len > m->m_len - moff)
+            len = m->m_len - moff;
+        if (mp == 0) {
+            _sce_pspnet_splunlock(s);
+            error = _sce_pspnet_uiomove(mtod(m, u8 *) + moff, (s32)len, uio);
+            s = _sce_pspnet_spllock();
+            if (error) {
+                if (m && can_drop && (pr->pr_flags & 0x1))
+                    sbdroprecord(&so->so_rcv);
+                goto release;
+            }
+        } else
+            uio->uio_resid -= len;
+        if (len == m->m_len - moff) {
+            if (m->m_flags & 0x4)
+                flags |= 0x8;
+            if (flags & 0x2) {
+                m = m->m_next;
+                moff = 0;
+            } else {
+                nextrecord = m->m_nextpkt;
+                sbfree(&so->so_rcv, m);
+                if (mp) {
+                    *mp = m;
+                    mp = &m->m_next;
+                    so->so_rcv.sb_mb = m = m->m_next;
+                    *mp = (struct mbuf *)0;
+                } else {
+                    MFREE(m, so->so_rcv.sb_mb);
+                    m = so->so_rcv.sb_mb;
+                }
+                if (m)
+                    m->m_nextpkt = nextrecord;
+            }
+        } else {
+            if (flags & 0x2)
+                moff += len;
+            else {
+                if (mp)
+                    *mp = sceNetMCopym(m, 0, len, M_WAITOK);
+                m->m_data += len;
+                m->m_len -= len;
+                so->so_rcv.sb_cc -= len;
+            }
+        }
+        if (so->so_oobmark) {
+            if ((flags & 0x2) == 0) {
+                so->so_oobmark -= len;
+                if (so->so_oobmark == 0) {
+                    so->so_state |= 0x40;
+                    break;
+                }
+            } else {
+                offset += len;
+                if (offset == so->so_oobmark)
+                    break;
+            }
+        }
+        if (flags & 0x8)
+            break;
+        while ((flags & 0x40) && m == 0 && (u32)uio->uio_resid > 0 &&
+            !((so->so_proto->pr_flags & 0x1) || nextrecord)) {
+            if (so->so_error || (so->so_state & 0x20))
+                break;
+            error = func_0000590C(&so->so_rcv);
+            if (error) {
+                sbunlock(&so->so_rcv);
+                _sce_pspnet_splunlock(s);
+                return 0;
+            }
+            if ((m = so->so_rcv.sb_mb) != 0)
+                nextrecord = m->m_nextpkt;
+        }
+    }
+
+    if (m && (pr->pr_flags & 0x1)) {
+        flags |= 0x10;
+        if ((flags & 0x2) == 0)
+            sbdroprecord(&so->so_rcv);
+    }
+    if ((flags & 0x2) == 0) {
+        if (m == 0)
+            so->so_rcv.sb_mb = nextrecord;
+        if ((pr->pr_flags & 0x8) && so->so_pcb)
+            (*pr->pr_usrreq)(so, 8, (struct mbuf *)0, (struct mbuf *)flags, (struct mbuf *)0);
+    }
+    if (orig_resid == uio->uio_resid && orig_resid &&
+        (flags & 0x8) == 0 && (so->so_state & 0x20) == 0) {
+        sbunlock(&so->so_rcv);
+        _sce_pspnet_splunlock(s);
+        goto restart;
+    }
+
+    if (flagsp)
+        *flagsp |= flags;
+release:
+    sbunlock(&so->so_rcv);
+    _sce_pspnet_splunlock(s);
+    return error;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet", soreceive);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/pspnet_inet", func_00002684);
 

@@ -1901,7 +1901,328 @@ void ip_stripoptions(struct mbuf *m, struct mbuf *mopt) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", ip_stripoptions);
 #endif
 
+#if FW_VERSION == 100
+union mbuf_pkthdr_ipo {
+    struct {
+        struct ifnet *rcvif;
+        s32 len;
+        void *aux;
+    } pkthdr;
+    char databuf[16];
+};
+#define MPKTHDR_IPO(m) (((union mbuf_pkthdr_ipo *)&(m)->m_pkthdr)->pkthdr)
+#define MGETHDR_IPO(m, how, type) do { \
+    (m) = sceNetMallocInternal(MSIZE); \
+    if (m) { \
+        (m)->m_type = (type); \
+        (m)->m_data = (u8 *)&(m)->m_ext; \
+        (m)->m_next = NULL; \
+        (m)->m_nextpkt = NULL; \
+        (m)->m_flags = M_PKTHDR; \
+        MPKTHDR_IPO(m).aux = NULL; \
+    } \
+} while (0)
+
+struct ip_bf {
+    u8 ip_hl:4, ip_v:4;
+    u8 ip_tos;
+    s16 ip_len;
+    u16 ip_id;
+    s16 ip_off;
+    u8 ip_ttl;
+    u8 ip_p;
+    u16 ip_sum;
+    struct in_addr ip_src, ip_dst;
+} __attribute__((packed));
+
+s32 ip_output(struct mbuf *m0, ...) {
+    struct ip *ip, *mhip;
+    struct ifnet *ifp;
+    struct mbuf *m = m0;
+    s32 hlen = sizeof(struct ip);
+    s32 len, off, error = 0;
+    struct route iproute;
+    struct sockaddr_in *dst;
+    struct in_ifaddr *ia;
+    __builtin_va_list ap;
+    struct mbuf *opt;
+    struct route *ro;
+    s32 flags;
+    struct ip_moptions *imo;
+    s32 *mtu_p;
+    s32 mtu;
+
+    __builtin_va_start(ap, m0);
+    opt = __builtin_va_arg(ap, struct mbuf *);
+    ro = __builtin_va_arg(ap, struct route *);
+    flags = __builtin_va_arg(ap, s32);
+    imo = __builtin_va_arg(ap, struct ip_moptions *);
+    if (flags & 0x4)
+        mtu_p = __builtin_va_arg(ap, s32 *);
+    else
+        mtu_p = NULL;
+    __builtin_va_end(ap);
+
+    if (opt) {
+        m = ip_insertoptions(m, opt, &len);
+        hlen = len;
+    }
+    ip = mtod(m, struct ip *);
+
+    if ((flags & (0x1 | 0x2)) == 0) {
+        ((struct ip_bf *)ip)->ip_v = 4;
+        ip->ip_off &= 0x4000;
+        ip->ip_id = htons(ip_id_seq++);
+        ((struct ip_bf *)ip)->ip_hl = hlen >> 2;
+        D_0002D960.ips_localout++;
+    } else {
+        hlen = (ip->ip_hl_v & 0x0F) << 2;
+    }
+
+    if (ro == 0) {
+        ro = &iproute;
+        memset(ro, 0, sizeof(*ro));
+    }
+    dst = (struct sockaddr_in *)&ro->ro_dst;
+
+    if (ro->ro_rt && ((ro->ro_rt->rt_flags & RTF_UP) == 0 ||
+                      dst->sin_addr.s_addr != ip->ip_dst.s_addr)) {
+        RTFREE(ro->ro_rt);
+        ro->ro_rt = (struct rtentry *)0;
+    }
+    if (ro->ro_rt == 0) {
+        dst->sin_family = AF_INET;
+        dst->sin_len = sizeof(*dst);
+        dst->sin_addr = ip->ip_dst;
+    }
+
+    if (flags & 0x10) {
+        if ((ia = (struct in_ifaddr *)ifa_ifwithladdr((struct sockaddr *)dst)) == 0) {
+            D_0002D960.ips_noroute++;
+            error = 0x72;
+            goto bad;
+        }
+        ifp = ia->ia_ifa.ifa_ifp;
+        mtu = ifp->if_mtu;
+        ip->ip_ttl = 1;
+    } else {
+        if (ro->ro_rt == 0)
+            rtalloc(ro);
+        if (ro->ro_rt == 0) {
+            D_0002D960.ips_noroute++;
+            error = 0x76;
+            goto bad;
+        }
+        ia = (struct in_ifaddr *)ro->ro_rt->rt_ifa;
+        ifp = ro->ro_rt->rt_ifp;
+        if ((mtu = ro->ro_rt->rt_rmx.rmx_mtu) == 0)
+            mtu = ifp->if_mtu;
+        ro->ro_rt->rt_use++;
+        if (ro->ro_rt->rt_flags & RTF_GATEWAY)
+            dst = (struct sockaddr_in *)ro->ro_rt->rt_gateway;
+    }
+
+    if (((ip->ip_dst.s_addr & htonl(0xF0000000)) == htonl(0xE0000000)) ||
+        (ip->ip_dst.s_addr == htonl(0xFFFFFFFF))) {
+        struct in_multi *inm;
+
+        m->m_flags |= (ip->ip_dst.s_addr == htonl(0xFFFFFFFF)) ? 0x100 : 0x200;
+        dst = (struct sockaddr_in *)&ro->ro_dst;
+
+        if (imo != NULL) {
+            ip->ip_ttl = imo->imo_multicast_ttl;
+            if (imo->imo_multicast_ifp != NULL) {
+                ifp = imo->imo_multicast_ifp;
+                mtu = ifp->if_mtu;
+            }
+        } else {
+            ip->ip_ttl = 1;
+        }
+
+        if (((m->m_flags & 0x200) && (ifp->if_flags & IFF_MULTICAST) == 0) ||
+            ((m->m_flags & 0x100) && (ifp->if_flags & 0x2) == 0)) {
+            D_0002D960.ips_noroute++;
+            error = 0x72;
+            goto bad;
+        }
+
+        if (ip->ip_src.s_addr == htonl(0)) {
+            struct ifaddr *ifa;
+            for (ifa = ifp->if_addrlist.tqh_first; ifa && ifa->ifa_addr->sa_family != AF_INET; ifa = ifa->ifa_list.tqe_next)
+                continue;
+            if (ifa == NULL) {
+                error = 0x7D;
+                goto bad;
+            }
+            ip->ip_src = ((struct in_ifaddr *)ifa)->ia_addr.sin_addr;
+        }
+
+        {
+            struct in_ifaddr *ia;
+            IFP_TO_IA(ifp, ia);
+            if (ia == NULL)
+                inm = NULL;
+            else
+                for (inm = ia->ia_multiaddrs.lh_first;
+                     inm != NULL && inm->inm_addr.s_addr != ip->ip_dst.s_addr;
+                     inm = inm->inm_list.le_next)
+                    continue;
+        }
+        if (inm != NULL && (imo == NULL || imo->imo_multicast_loop)) {
+            ip_mloopback(ifp, m, dst);
+        }
+
+        if (ip->ip_ttl == 0 || (ifp->if_flags & 0x8) != 0)
+            goto bad;
+
+        goto sendit;
+    }
+
+    if (ip->ip_src.s_addr == htonl(0))
+        ip->ip_src = ia->ia_addr.sin_addr;
+
+    if ((ip->ip_src.s_addr & htonl(0xF0000000)) == htonl(0xE0000000)) {
+        D_0002D960.ips_odropped++;
+        error = 0x7D;
+        goto bad;
+    }
+
+    if (in_broadcast(dst->sin_addr, ifp)) {
+        if ((ifp->if_flags & 0x2) == 0) {
+            error = 0x7D;
+            goto bad;
+        }
+        if ((flags & 0x20) == 0) {
+            error = 0xD;
+            goto bad;
+        }
+        if ((u16)ip->ip_len > ifp->if_mtu) {
+            error = 0x7A;
+            goto bad;
+        }
+        m->m_flags |= 0x100;
+    } else {
+        m->m_flags &= ~0x100;
+    }
+
+sendit:
+    if ((flags & 0x400) && ro->ro_rt && (ro->ro_rt->rt_rmx.rmx_locks & 1) == 0)
+        ip->ip_off |= 0x4000;
+
+    if ((u16)ip->ip_len <= mtu) {
+        ip->ip_len = htons((u16)ip->ip_len);
+        ip->ip_off = htons((u16)ip->ip_off);
+        ip->ip_sum = 0;
+        ip->ip_sum = in_cksum(m, hlen);
+        error = (*ifp->if_output)(ifp, m, (struct sockaddr *)dst, ro->ro_rt);
+        goto done;
+    }
+
+    if (ip->ip_off & 0x4000) {
+        if (flags & 0x4)
+            *mtu_p = mtu;
+        error = 0x7A;
+        D_0002D960.ips_cantfrag++;
+        goto bad;
+    }
+
+    len = (mtu - hlen) & ~7;
+    if (len < 8) {
+        error = 0x7A;
+        goto bad;
+    }
+
+    {
+        s32 mhlen, firstlen = len;
+        struct mbuf **mnext = &m->m_nextpkt;
+        s32 nfrags = 0;
+
+        m0 = m;
+        mhlen = sizeof(struct ip);
+        for (off = hlen + len; off < (u16)ip->ip_len; off += len) {
+            s32 max_linkhdr;
+            MGETHDR_IPO(m, M_DONTWAIT, MT_HEADER);
+            if (m == 0) {
+                D_0002D960.ips_odropped++;
+                error = 0x69;
+                goto sendorfree;
+            }
+            *mnext = m;
+            mnext = &m->m_nextpkt;
+            sceNetIfhandle_lib_5FB31C72(&max_linkhdr, NULL, NULL, NULL);
+            m->m_data += max_linkhdr;
+            mhip = mtod(m, struct ip *);
+            memcpy(mhip, ip, sizeof(struct ip));
+            m->m_flags |= m0->m_flags & (0x100 | 0x200);
+            if (hlen > sizeof(struct ip)) {
+                mhlen = ip_optcopy(ip, mhip) + sizeof(struct ip);
+                ((struct ip_bf *)mhip)->ip_hl = mhlen >> 2;
+            }
+            m->m_len = mhlen;
+            mhip->ip_off = ((off - hlen) >> 3) + (ip->ip_off & ~0x2000);
+            if (ip->ip_off & 0x2000)
+                mhip->ip_off |= 0x2000;
+            if (off + len >= (u16)ip->ip_len)
+                len = (u16)ip->ip_len - off;
+            else
+                mhip->ip_off |= 0x2000;
+            mhip->ip_len = htons((u16)(len + mhlen));
+            m->m_next = sceNetMCopym(m0, off, len, M_DONTWAIT);
+            if (m->m_next == 0) {
+                D_0002D960.ips_odropped++;
+                error = 0x69;
+                goto sendorfree;
+            }
+            MPKTHDR_IPO(m).rcvif = (struct ifnet *)0;
+            MPKTHDR_IPO(m).len = mhlen + len;
+            mhip->ip_off = htons((u16)mhip->ip_off);
+            mhip->ip_sum = 0;
+            mhip->ip_sum = in_cksum(m, mhlen);
+            D_0002D960.ips_ofragments++;
+            nfrags++;
+        }
+
+        m = m0;
+        sceNetMAdj(m, hlen + firstlen - (u16)ip->ip_len);
+        MPKTHDR_IPO(m).len = hlen + firstlen;
+        ip->ip_len = htons((u16)MPKTHDR_IPO(m).len);
+        ip->ip_off = htons((u16)(ip->ip_off | 0x2000));
+        ip->ip_sum = 0;
+        ip->ip_sum = in_cksum(m, hlen);
+
+    sendorfree:
+        {
+            s32 s = _sce_pspnet_spllock();
+            if (ifp->if_snd.ifq_maxlen - ifp->if_snd.ifq_len < nfrags)
+                error = 0x69;
+            _sce_pspnet_splunlock(s);
+        }
+        for (m = m0; m; m = m0) {
+            m0 = m->m_nextpkt;
+            m->m_nextpkt = 0;
+            if (error == 0)
+                error = (*ifp->if_output)(ifp, m, (struct sockaddr *)dst, ro->ro_rt);
+            else
+                sceNetMFreem(m);
+        }
+        if (error == 0)
+            D_0002D960.ips_fragmented++;
+    }
+
+done:
+    if (ro == &iproute && (flags & 0x10) == 0 && ro->ro_rt) {
+        RTFREE(ro->ro_rt);
+        ro->ro_rt = 0;
+    }
+    return (error);
+
+bad:
+    sceNetMFreem(m);
+    goto done;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", ip_output);
+#endif
 
 #if FW_VERSION < 201
 struct mbuf *ip_insertoptions(struct mbuf *m, struct mbuf *opt, s32 *phlen) {

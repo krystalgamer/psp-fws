@@ -3658,7 +3658,99 @@ void func_00026F58(struct sppp *sp, struct mbuf *m) {
     }
 }
 
+#if FW_VERSION == 100
+union mbuf_pkthdr_auth {
+    struct {
+        struct ifnet *rcvif;
+        s32 len;
+        void *aux;
+    } pkthdr;
+    char databuf[16];
+};
+#define MPKTHDR_AUTH(m) (((union mbuf_pkthdr_auth *)&(m)->m_pkthdr)->pkthdr)
+
+void func_00026FF4(const struct cp *cp, struct sppp *sp, u32 type, u32 ident, ...) {
+    struct ifnet *ifp = (struct ifnet *)sp;
+    struct mbuf *m;
+    u8 *p;
+    u8 *lenp;
+    u32 hlen;
+    u32 len;
+    u32 mlen;
+    u16 nproto;
+    u16 nlen;
+    __builtin_va_list ap;
+
+    m = (struct mbuf *)sceNetMallocInternal(0x100);
+    if (m == NULL) {
+        return;
+    }
+    m->m_type = 1;
+    m->m_flags = 2;
+    *(u32 *)((u8 *)m + 0x1C) = 0;
+    *(u32 *)((u8 *)m + 0x14) = 0;
+    m->m_next = NULL;
+    m->m_nextpkt = NULL;
+    m->m_data = (u8 *)m + 0x30;
+
+    nproto = htons(cp->proto);
+    p = mtod(m, u8 *);
+    if (sp->pp_flags & 0x20) {
+        memcpy(p, &nproto, 2);
+        hlen = 2;
+    } else {
+        p[0] = 0xFF;
+        p[1] = 0x03;
+        memcpy(p + 2, &nproto, 2);
+        hlen = 4;
+    }
+    p += hlen;
+    p[0] = type;
+    p[1] = ident;
+    lenp = p + 2;
+    p += 4;
+    len = 0;
+    __builtin_stdarg_start(ap, ident);
+    while ((mlen = __builtin_va_arg(ap, u32)) != 0) {
+        void *data = __builtin_va_arg(ap, void *);
+        len += mlen;
+        if (len > 0xCC - hlen) {
+            sceNetMFreem(m);
+            __builtin_va_end(ap);
+            return;
+        }
+        func_0002C9B8(data, p, mlen);
+        p += mlen;
+    }
+    __builtin_va_end(ap);
+
+    MPKTHDR_AUTH(m).len = hlen + len + 4;
+    m->m_len = hlen + len + 4;
+    nlen = htons((u16)(len + 4));
+    memcpy(lenp, &nlen, 2);
+
+    if (sp->pp_cpq.ifq_len >= sp->pp_cpq.ifq_maxlen) {
+        sp->pp_fastq.ifq_drops++;
+        sceNetMFreem(m);
+        ifp->if_data.ifi_oerrors++;
+        return;
+    }
+    m->m_nextpkt = NULL;
+    if (sp->pp_cpq.ifq_tail == NULL) {
+        sp->pp_cpq.ifq_head = m;
+    } else {
+        sp->pp_cpq.ifq_tail->m_nextpkt = m;
+    }
+    sp->pp_cpq.ifq_tail = m;
+    sp->pp_cpq.ifq_len++;
+    if ((ifp->if_flags & 0x400) == 0) {
+        (*ifp->if_start)(ifp);
+    }
+    ifp->if_data.ifi_obytes += MPKTHDR_AUTH(m).len + 3;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00026FF4);
+#endif
 
 void func_00027260(void *dummy) {
     struct sppp *sp = dummy;

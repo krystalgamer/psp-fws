@@ -448,6 +448,7 @@ struct rtentry {
     struct rt_metrics rt_rmx;       /* 0x50 */
     struct rtentry *rt_gwroute;     /* 0x78 */
     struct rttimer *rt_timer;       /* 0x7C LIST_HEAD of rttimer */
+    struct rtentry *rt_parent;      /* 0x80 */
 };
 #define rt_key(r) ((struct sockaddr *)((r)->rt_nodes[0].rn_key))
 

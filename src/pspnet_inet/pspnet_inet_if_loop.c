@@ -608,7 +608,205 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00010874);
 #endif
 
 #if FW_VERSION < 151
+#if FW_VERSION == 100
+s32 func_0001184C(struct socket *so, u32 cmd, void *data, struct ifnet *ifp);
+void in_purgeaddr(struct ifaddr *ifa, struct ifnet *ifp);
+
+s32 in_control(struct socket *so, s32 cmd, void *data, struct ifnet *ifp) {
+    struct ifreq *ifr = (struct ifreq *)data;
+    struct in_ifaddr *ia = (struct in_ifaddr *)0;
+    struct in_aliasreq *ifra = (struct in_aliasreq *)data;
+    struct sockaddr_in oldaddr;
+    s32 error, hostIsNew, maskIsNew;
+
+    switch ((u32)cmd) {
+    case 0x8118691C:
+    case 0x8118691E:
+    case 0xC118691D:
+        if (!ifp)
+            return 0x16;
+        return func_0001184C(so, cmd, data, ifp);
+    }
+
+    if (ifp)
+        IFP_TO_IA(ifp, ia);
+
+    switch ((u32)cmd) {
+    case 0x8040691A:
+    case 0x80206919:
+    case 0xC040691B:
+        if (ifra->ifra_addr.sin_family == AF_INET) {
+            for (ia = in_ifaddrhashtbl[(u32)ifra->ifra_addr.sin_addr.s_addr % 509];
+                 ia != NULL;
+                 ia = ia->ia_hash.le_next) {
+                if (ia->ia_ifp == ifp &&
+                    ia->ia_addr.sin_addr.s_addr == ifra->ifra_addr.sin_addr.s_addr)
+                    break;
+            }
+        }
+        if ((u32)cmd == 0x80206919) {
+            if (ia == 0)
+                return 0x7D;
+            if (ifra->ifra_addr.sin_family == 0)
+                ifra->ifra_addr.sin_family = AF_INET;
+        }
+        /* FALLTHROUGH */
+    case 0x8020690C:
+    case 0x8020690E:
+        if (ifra->ifra_addr.sin_family != AF_INET)
+            return 0x6A;
+        /* FALLTHROUGH */
+    case 0x80206916:
+        if ((u32)cmd == 0xC040691B)
+            break;
+        if (ia == (struct in_ifaddr *)0) {
+            ia = (struct in_ifaddr *)sceNetMallocInternal(0x98);
+            if (ia == (struct in_ifaddr *)0)
+                return 0x69;
+            memset(ia, 0, 0x98);
+            TAILQ_INSERT_TAIL(&in_ifaddrhead, ia, ia_list);
+            TAILQ_INSERT_TAIL(&ifp->if_addrlist, (struct ifaddr *)ia, ifa_list);
+            ia->ia_ifa.ifa_refcnt += 2;
+            ia->ia_sockmask.sin_len = 8;
+            ia->ia_ifa.ifa_addr = (struct sockaddr *)&ia->ia_addr;
+            ia->ia_ifa.ifa_dstaddr = (struct sockaddr *)&ia->ia_dstaddr;
+            ia->ia_ifa.ifa_netmask = (struct sockaddr *)&ia->ia_sockmask;
+            if (ifp->if_flags & 0x2) {
+                ia->ia_broadaddr.sin_len = sizeof(ia->ia_addr);
+                ia->ia_broadaddr.sin_family = AF_INET;
+            }
+            ia->ia_ifp = ifp;
+            ia->ia_multiaddrs.lh_first = NULL;
+        }
+        break;
+
+    case 0xC0206921:
+    case 0xC0206922:
+    case 0xC0206923:
+    case 0xC0206925:
+    case 0x80206913:
+        if (ia == (struct in_ifaddr *)0)
+            return 0x7D;
+        break;
+    }
+
+    switch ((u32)cmd) {
+    case 0xC0206921:
+        *((struct sockaddr_in *)&ifr->ifr_addr) = ia->ia_addr;
+        break;
+
+    case 0xC0206923:
+        if ((ifp->if_flags & 0x2) == 0)
+            return 0x16;
+        *((struct sockaddr_in *)&ifr->ifr_addr) = ia->ia_dstaddr;
+        break;
+
+    case 0xC0206922:
+        if ((ifp->if_flags & 0x10) == 0)
+            return 0x16;
+        *((struct sockaddr_in *)&ifr->ifr_addr) = ia->ia_dstaddr;
+        break;
+
+    case 0xC0206925:
+        *((struct sockaddr_in *)&ifr->ifr_addr) = ia->ia_sockmask;
+        break;
+
+    case 0x8020690E:
+        if ((ifp->if_flags & 0x10) == 0)
+            return 0x16;
+        oldaddr = ia->ia_dstaddr;
+        ia->ia_dstaddr = *(struct sockaddr_in *)&ifr->ifr_addr;
+        if (ifp->if_ioctl && (error = (*ifp->if_ioctl)(ifp, 0x8020690E, (void *)ia))) {
+            ia->ia_dstaddr = oldaddr;
+            return error;
+        }
+        if (ia->ia_ifa.ifa_flags & 0x1) {
+            ia->ia_ifa.ifa_dstaddr = (struct sockaddr *)&oldaddr;
+            rtinit(&ia->ia_ifa, 2, RTF_HOST);
+            ia->ia_ifa.ifa_dstaddr = (struct sockaddr *)&ia->ia_dstaddr;
+            rtinit(&ia->ia_ifa, 1, RTF_HOST | RTF_UP);
+        }
+        break;
+
+    case 0x80206913:
+        if ((ifp->if_flags & 0x2) == 0)
+            return 0x16;
+        ia->ia_dstaddr = *(struct sockaddr_in *)&ifr->ifr_addr;
+        break;
+
+    case 0x8020690C:
+        return func_00011DC8(ifp, ia, (struct sockaddr_in *)&ifr->ifr_addr, 1);
+
+    case 0x80206916:
+        ia->ia_subnetmask = ia->ia_sockmask.sin_addr.s_addr =
+            ((struct sockaddr_in *)&ifr->ifr_addr)->sin_addr.s_addr;
+        break;
+
+    case 0x8040691A:
+        maskIsNew = 0;
+        hostIsNew = 1;
+        error = 0;
+        if (ia->ia_addr.sin_family == AF_INET) {
+            if (ifra->ifra_addr.sin_len == 0) {
+                ifra->ifra_addr = ia->ia_addr;
+                hostIsNew = 0;
+            } else if (ia->ia_addr.sin_addr.s_addr == ifra->ifra_addr.sin_addr.s_addr)
+                hostIsNew = 0;
+        }
+        if (ifra->ifra_mask.sin_len) {
+            func_00011D04((u8 *)ifp, (u8 *)ia);
+            ia->ia_sockmask = ifra->ifra_mask;
+            ia->ia_subnetmask = ia->ia_sockmask.sin_addr.s_addr;
+            maskIsNew = 1;
+        }
+        if ((ifp->if_flags & 0x10) && (ifra->ifra_broadaddr.sin_family == AF_INET)) {
+            func_00011D04((u8 *)ifp, (u8 *)ia);
+            ia->ia_dstaddr = ifra->ifra_broadaddr;
+            maskIsNew = 1;
+        }
+        if (ifra->ifra_addr.sin_family == AF_INET && (hostIsNew || maskIsNew))
+            error = func_00011DC8(ifp, ia, &ifra->ifra_addr, 0);
+        if ((ifp->if_flags & 0x2) && (ifra->ifra_broadaddr.sin_family == AF_INET))
+            ia->ia_broadaddr = ifra->ifra_broadaddr;
+        return error;
+
+    case 0xC040691B:
+        ifra->ifra_mask = ia->ia_sockmask;
+        if ((ifp->if_flags & 0x10) && (ia->ia_dstaddr.sin_family == AF_INET))
+            ifra->ifra_broadaddr = ia->ia_dstaddr;
+        else if ((ifp->if_flags & 0x2) && (ia->ia_broadaddr.sin_family == AF_INET))
+            ifra->ifra_broadaddr = ia->ia_broadaddr;
+        else
+            memset(&ifra->ifra_broadaddr, 0, sizeof(ifra->ifra_broadaddr));
+        return 0;
+
+    case 0x80206919:
+        in_purgeaddr(&ia->ia_ifa, ifp);
+        break;
+
+    default:
+        if (ifp == 0 || ifp->if_ioctl == 0)
+            return 0x5F;
+        error = (*ifp->if_ioctl)(ifp, cmd, data);
+        {
+            u32 maxmtu = 0;
+            struct in_ifaddr *ia2;
+            for (ia2 = in_ifaddrhead.tqh_first; ia2; ia2 = ia2->ia_list.tqe_next) {
+                struct ifnet *ifp2 = ia2->ia_ifp;
+                if (ifp2 && (ifp2->if_flags & (0x1 | 0x8)) == 0x1 &&
+                    ifp2->if_mtu > maxmtu)
+                    maxmtu = ifp2->if_mtu;
+            }
+            if (maxmtu)
+                in_maxmtu = maxmtu;
+        }
+        return error;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", in_control);
+#endif
 #endif
 
 #if FW_VERSION >= 282
