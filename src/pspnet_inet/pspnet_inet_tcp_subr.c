@@ -653,7 +653,61 @@ s32 tcp_freeq(struct tcpcb *tp) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00022F68);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION == 100
+void *func_00024C00(int cmd, struct sockaddr *sa, void *v)
+{
+    struct ip *ip = v;
+    struct tcphdr *th;
+    struct icmp *icp;
+    void (*notify)(struct inpcb *, int) = tcp_notify;
+    int err;
+    int nmatch;
+
+    if (sa->sa_family != AF_INET ||
+        sa->sa_len != sizeof(struct sockaddr_in))
+        return NULL;
+    if ((unsigned)cmd >= 21)
+        return NULL;
+    err = inetctlerrmap[cmd];
+    if (cmd == 4)
+        notify = tcp_quench;
+    else if ((unsigned)(cmd - 14) < 4)
+        notify = in_rtchange, ip = 0;
+    else if (cmd == 5 && ip && (ip->ip_hl_v & 0xF0) == 0x40) {
+        th = (struct tcphdr *)((u8 *)ip + ((ip->ip_hl_v & 0xF) << 2));
+        if (in_pcblookup_connect(&tcbtable, ip->ip_dst, th->th_dport,
+            ip->ip_src, th->th_sport) == NULL)
+            return NULL;
+
+        icp = (struct icmp *)((u8 *)ip - 8);
+        icmp_mtudisc(icp, ip->ip_dst);
+        return NULL;
+    } else if (cmd == 6)
+        ip = 0;
+    else if (err == 0)
+        return NULL;
+    if (ip && (ip->ip_hl_v & 0xF0) == 0x40 && sa->sa_family == AF_INET) {
+        th = (struct tcphdr *)((u8 *)ip + ((ip->ip_hl_v & 0xF) << 2));
+        nmatch = in_pcbnotify(&tcbtable, ((struct sockaddr_in *)sa)->sin_addr,
+            th->th_dport, ip->ip_src, th->th_sport, err, notify);
+        if (nmatch == 0 && syn_cache_count &&
+            (inetctlerrmap[cmd] == 0x76 ||
+            inetctlerrmap[cmd] == 0x72 ||
+            inetctlerrmap[cmd] == 0x75)) {
+            struct sockaddr_in sin;
+            memset(&sin, 0, sizeof(sin));
+            sin.sin_len = sizeof(sin);
+            sin.sin_family = AF_INET;
+            sin.sin_port = th->th_sport;
+            sin.sin_addr = ip->ip_src;
+            syn_cache_unreach((struct sockaddr *)&sin, sa, th);
+        }
+    } else
+        in_pcbnotifyall(&tcbtable, ((struct sockaddr_in *)sa)->sin_addr, err,
+            notify);
+    return NULL;
+}
+#elif FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00024C00);
 #endif
 
