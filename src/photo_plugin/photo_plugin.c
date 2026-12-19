@@ -1313,7 +1313,52 @@ void PhSetAlpha(const char *name, float alpha) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern const char D_0002E5DC[];
+extern const char D_0002E5FC[];
+extern const char D_00022D20[];
+extern u16 PRX_ZERO_W;
+
+struct VWAlloc24D4 {
+    ~VWAlloc24D4() {}
+};
+
+struct WStr24D4 {
+    u16 *buf;
+    s32 len;
+    VWAlloc24D4 alloc;
+    WStr24D4(const u16 *s, const VWAlloc24D4 &a = VWAlloc24D4()) : alloc(a) {
+        buf = &PRX_ZERO_W;
+        len = 0;
+        ((Str_000038CC *) this)->Assign(s);
+    }
+    ~WStr24D4() { ((Str_000038CC *) this)->~Str_000038CC(); }
+};
+
+static inline Str_0000389C Cat24D4(const Str_0000389C &a, const Str_0000389C &b) {
+    return Str_0000389C(a).Append(b.buf, b.len);
+}
+
+extern "C" void func_00001CC4(void *w_) {
+    paf::PhWidget *w = (paf::PhWidget *) w_;
+    w->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    func_00001BB0(*(s32 *) ((u8 *) w + 4), 1.0f);
+
+    paf::PhWidget *fw = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_0002E5DC);
+    paf::PhText *t = PHOTO_WIDGET_CAST(paf::PhText, fw);
+    if (t != 0) {
+        Str_0000389C name(*(const char **) ((u8 *) w + 4));
+        s32 pos = func_0000372C((const VStr *) &name, D_0002E5FC, 0, sce_paf_private_strlen((s32) D_0002E5FC));
+        Str_0000389C key = Cat24D4(Str_0000389C(D_00022D20), PhSub(&name, 0, pos));
+        WStr24D4 text(scePaf_BB3CBD19(D_00031B30, key.buf, -1));
+        t->vfuncB0(&text, 0);
+    }
+
+    if (D_00031B40 != 0) {
+        ((void (*)(void *, const char *)) func_0001D0BC)(D_00031B40, *(const char **) ((u8 *) w + 4));
+    }
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00001CC4);
 #else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00001F0C);
@@ -1454,29 +1499,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00002490);
 
 #if FW_VERSION == 100
 extern const char D_0002E604[];
-extern const char D_0002E5FC[];
-extern const char D_00022D20[];
-extern u16 PRX_ZERO_W;
-
-struct VWAlloc24D4 {
-    ~VWAlloc24D4() {}
-};
-
-struct WStr24D4 {
-    u16 *buf;
-    s32 len;
-    VWAlloc24D4 alloc;
-    WStr24D4(const u16 *s, const VWAlloc24D4 &a = VWAlloc24D4()) : alloc(a) {
-        buf = &PRX_ZERO_W;
-        len = 0;
-        ((Str_000038CC *) this)->Assign(s);
-    }
-    ~WStr24D4() { ((Str_000038CC *) this)->~Str_000038CC(); }
-};
-
-static inline Str_0000389C Cat24D4(const Str_0000389C &a, const Str_0000389C &b) {
-    return Str_0000389C(a).Append(b.buf, b.len);
-}
 
 extern "C" void func_000024D4(void *w_) {
     paf::PhWidget *w = (paf::PhWidget *) w_;
@@ -1709,7 +1731,54 @@ void func_00002B54(void) {
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002B54);
 #endif
 
+#if FW_VERSION == 100
+extern const char D_0002E690[];
+extern const char D_0002E6AC[];
+extern const char D_0002E6CC[];
+extern const char D_0002E6E8[];
+
+struct PhV94 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90();
+    virtual void v94(s32, vec4 &);
+};
+
+extern "C" void func_00002B98(void *arg0) {
+    vec4 v0;
+    ((PhV94 *) arg0)->v94(0x12, v0);
+
+    paf::PhWidget *w1 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_0002E690);
+    paf::PhWidget *w2 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_0002E6AC);
+    paf::PhWidget *w3 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_0002E6CC);
+    paf::PhWidget *w4 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_0002E6E8);
+
+    if (w1 != 0 && w2 != 0 && w3 != 0 && w4 != 0) {
+        vec4 *p1 = (vec4 *) ((u8 *) w1 + 0x320);
+        vec4 s1 = *p1;
+        float w = 237.0f - (v0.x + 4.0f);
+        w1->SetSize(vec4(w, s1.y, s1.z, 1.0f));
+
+        vec4 *p2 = (vec4 *) ((u8 *) w2 + 0x320);
+        vec4 s2 = *p2;
+        w2->SetSize(vec4(w + 10.0f, s2.y, s2.z, 1.0f));
+
+        vec4 pos = w3->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        float x = 40.0f - (v0.x + 4.0f);
+        w3->SetPos(vec4(x, pos.y, pos.z, 1.0f));
+        w4->SetPos(vec4(x + 8.0f, pos.y - 3.0f, pos.z, 1.0f));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002B98);
+#endif
 
 void func_00002E40(s32 arg0) {
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00002B98), (void*) (0));
