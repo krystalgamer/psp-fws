@@ -3833,7 +3833,94 @@ void func_0000DF48(void) {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+struct ObjDF58 {
+    virtual void v0();
+    virtual void v4();
+    virtual Str_0000389C GetName();   /* +0x08 */
+    virtual void vC();
+    virtual s32 v10();                /* +0x10 */
+    virtual s32 v14();                /* +0x14 */
+    virtual u32 v18();                /* +0x18 */
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual s32 v2C();                /* +0x2C */
+};
+
+extern const char D_00023E34[];
+extern const char D_00023E4C[];
+extern const char D_00023E60[];
+extern const char D_00023E74[];
+extern const char D_00023E88[];
+extern const char D_00023EA4[];
+extern const char D_00023EBC[];
+
+extern "C" M2C_UNK func_0000DF58(s32 arg_) {
+    PhListOwner2 *arg = (PhListOwner2 *) arg_;
+    PhListPage *p = (PhListPage *) func_00012D5C();
+    if (p != 0) {
+        PhListHide(p, false, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    }
+
+    ((paf::View *) D_00031B30)->PageOpen(D_00022E94, 0, 0);
+    vsh::ShowButtonNavigation_Enter(true);
+    vsh::ShowButtonNavigation_Back(true);
+
+    ObjDF58 *o = (ObjDF58 *) func_0000EE48(arg);
+    if (o != 0) {
+        Str_000038CC s1;
+        Str_000038CC s2;
+        Str_000038CC s3;
+        Str_000038CC msg;
+
+        if (o->v10() == 0) {
+            s1.Set(func_000101C4((const char *const *) &o->GetName().buf));
+            PhDateTime dt = ((PhDateTime (*)(void *)) func_0001A6C8)(o);
+            s2.Set(func_000205C0(&dt));
+            s3.Set(PhSizeString(o->v18()));
+
+            if (o->v14() == 2 && func_0001DC34((PhEntryUser *) o)) {
+                msg.Assign(scePaf_BB3CBD19(D_00031B30, D_00023E88, -1));
+            } else {
+                msg.Assign(scePaf_BB3CBD19(D_00031B30, D_00023E34, -1));
+            }
+        } else if (o->v10() == 1) {
+            s1.Set(func_0000F110((PhNamedFile *) o));
+            u32 total = 0;
+            for (u32 i = 0; i < o->v18(); i++) {
+                ObjDF58 *child = (ObjDF58 *) func_00007000((s32) o, i);
+                total += child->v18();
+            }
+            s2.Set(PhSizeString(total));
+
+            if (o->v2C() == 0) {
+                msg.Assign(scePaf_BB3CBD19(D_00031B30, D_00023EA4, -1));
+            } else if (o->v2C() == 1) {
+                msg.Assign(scePaf_BB3CBD19(D_00031B30, D_00023EBC, -1));
+            }
+        }
+
+        paf::PhWidget *w = ((paf::View *) D_00031B30)->FindWidget(D_00022E94);
+        paf::PhScene *scene = PHOTO_WIDGET_CAST(paf::PhScene, w);
+        if (scene != 0) {
+            sceVshCommonGui_1A6F3382(scene, &msg, 0, func_0000DE8C, 2, 1, 0);
+        }
+
+        paf::PhText *t1 = PHOTO_WIDGET_CAST(paf::PhText, ((paf::View *) D_00031B30)->FindWidget(D_00023E4C));
+        paf::PhText *t2 = PHOTO_WIDGET_CAST(paf::PhText, ((paf::View *) D_00031B30)->FindWidget(D_00023E60));
+        paf::PhText *t3 = PHOTO_WIDGET_CAST(paf::PhText, ((paf::View *) D_00031B30)->FindWidget(D_00023E74));
+        if (t1 != 0 && t2 != 0 && t3 != 0) {
+            t1->vfuncB0(&s1, 0);
+            t2->vfuncB0(&s2, 0);
+            t3->vfuncB0(&s3, 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000DF58);
+#endif
 
 #if FW_VERSION == 100
 extern "C" {
