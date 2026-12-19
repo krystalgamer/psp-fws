@@ -1805,7 +1805,53 @@ extern "C" void func_00007988(Obj7988 *arg0, Param7988 *arg1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00007988);
 #endif
 
+#if FW_VERSION == 100
+struct Sub7A00 {
+    u8 pad0[0x50];
+    s32 f50;
+};
+
+struct Glb7A00 {
+    s32 f0;
+    Sub7A00 *f4;
+};
+
+struct FwAE30;
+
+extern "C" {
+s32 func_00007ABC(void *, s32);
+s32 PAF_Resource_DOMGetNodeChildByPos(s32, s32, s32, void **);
+void *PAF_Resource_DOMGetNodeData(void *);
+s32 PAF_Resource_ResolveRefWString(s32, void *, s32, void *, const u16 **, s32 *);
+FwAE30 *_ZN3paf9Framework8InstanceEv(void);
+}
+
+extern "C" const u16 *func_00007A00(void *a0, s32 a1) {
+    Glb7A00 *g = (Glb7A00 *) D_00065FB8;
+    if (g == 0 || g->f4 == 0) {
+        return 0;
+    }
+    s32 res = g->f4->f50;
+    s16 work;
+    void *child;
+    const u16 *ret = 0;
+    s32 dummyC;
+    void *node = (void *) func_00007ABC(a0, res);
+    if (node != 0) {
+        PAF_Resource_DOMGetNodeChildByPos(res, (s32) node, a1, &child);
+        if (child != 0) {
+            void *data = PAF_Resource_DOMGetNodeData(child);
+            if (data != 0) {
+                s32 lang = *(s32 *) ((u8 *) _ZN3paf9Framework8InstanceEv() + 0x90);
+                PAF_Resource_ResolveRefWString(res, data, lang, &work, &ret, &dummyC);
+            }
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00007A00);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 PAF_Resource_GetPageNodeByID(s32, s32, s32 *);

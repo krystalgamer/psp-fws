@@ -614,7 +614,50 @@ extern "C" s32 func_00014300(void) {
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00014300);
 #endif
 
+#if FW_VERSION == 100
+struct LMOpt14448 {
+    s32 size;
+    s32 mpidtext;
+    s32 mpiddata;
+    s32 flags;
+    u8 position;
+    u8 access;
+    u8 pad[2];
+};
+
+extern "C" {
+s32 vshMeRpcLock(void);
+s32 vshMeRpcUnlock(void);
+s32 sceKernelLoadModuleByID(s32, s32, LMOpt14448 *);
+s32 sceKernelStartModule(s32, s32, void *, s32 *, void *);
+}
+
+extern "C" s32 func_00014448(void) {
+    s32 ret = (s32) 0x80004005;
+    s32 fd = sceIoOpen("flash0:/kd/mebooter_audio.prx", 1, 0);
+    if (fd >= 0) {
+        vshMeRpcLock();
+        LMOpt14448 opt;
+        opt.size = 0x14;
+        opt.mpidtext = 1;
+        opt.mpiddata = 1;
+        opt.position = 0;
+        opt.access = 1;
+        s32 modid = sceKernelLoadModuleByID(fd, 0, &opt);
+        sceIoClose(fd);
+        if (modid >= 0) {
+            s32 status;
+            if (sceKernelStartModule(modid, 0, 0, &status, 0) >= 0) {
+                ret = 0;
+            }
+        }
+        vshMeRpcUnlock();
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00014448);
+#endif
 
 void func_0001450C(void) {
     D_00061FBC = ((s32) ((vsh::FixedAlloc *) (((s32) vsh::FixedAlloc::Instance())))->vsh::FixedAlloc::Lock((char const*) (D_00061588)));
