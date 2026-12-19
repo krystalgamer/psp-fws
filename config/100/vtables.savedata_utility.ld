@@ -27,3 +27,5 @@ _ZN10ListElem12D1Ev = func_00012BB4;
 _ZTVN3paf7PhEventE = 0x0001F9D8;
 /* libgcc 64-bit signed division (savedata_utility_divdi3.c) under its libcall name */
 __divdi3 = func_0001E1FC;
+su_5e74 = func_00005E74;
+su_611c = func_0000611C;
