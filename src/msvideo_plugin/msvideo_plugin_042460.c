@@ -916,7 +916,82 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00043A14);
 #if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00043D74);
 
+#if FW_VERSION == 100
+extern "C" s32 func_000440BC(u32 *, u32 *, u32, u32);
+extern "C" s32 func_000440F8(u32 *, u32 *, u32, u32);
+
+extern "C" s32 func_00043E10(s32 hi_, s32 lo_, s32 div_, s32 *qHi_, s32 qLo_, s32 *rem_) {
+    u32 hi = (u32)hi_;
+    u32 lo = (u32)lo_;
+    u32 div = (u32)div_;
+    u32 *qHi = (u32 *)qHi_;
+    u32 *qLo = (u32 *)qLo_;
+    u32 *rem = (u32 *)rem_;
+    u32 divBit = 0;
+    u32 sub[2];
+    u32 bit[2];
+    bit[0] = 0;
+    bit[1] = 0;
+    if (div == 0) {
+        *rem = 0;
+        *qLo = 0;
+        *qHi = 0;
+        return 0x5001;
+    }
+    *qHi = 0;
+    *qLo = 0;
+    *rem = 0;
+    for (u32 i = 0; i < 32; i++) {
+        u32 t = div & (1U << i);
+        if (t) {
+            divBit = i;
+        }
+    }
+    for (;;) {
+        u32 curBit = 0;
+        for (u32 i = 0; i < 32; i++) {
+            u32 t = lo & (1U << i);
+            if (t) {
+                curBit = i;
+            }
+        }
+        for (u32 i = 0; i < 32; i++) {
+            u32 t = hi & (1U << i);
+            if (t) {
+                curBit = i + 32;
+            }
+        }
+        if (curBit > divBit) {
+            curBit -= divBit;
+            func_0004405C(div, curBit, &sub[0], &sub[1]);
+            func_0004405C(1, curBit, &bit[0], &bit[1]);
+            if (hi < sub[0] || (hi == sub[0] && lo < sub[1])) {
+                curBit--;
+                func_0004405C(div, curBit, &sub[0], &sub[1]);
+                func_0004405C(1, curBit, &bit[0], &bit[1]);
+            }
+            if (func_000440BC(&hi, &lo, sub[0], sub[1]) != 0) {
+                return 0x500D;
+            }
+            if (func_000440F8(qHi, qLo, bit[0], bit[1]) != 0) {
+                return 0x500E;
+            }
+        } else if (curBit == divBit && lo >= div) {
+            if (func_000440BC(&hi, &lo, 0, div) != 0) {
+                return 0x500D;
+            }
+            if (func_000440F8(qHi, qLo, 0, 1) != 0) {
+                return 0x500E;
+            }
+        } else {
+            *rem = lo;
+            return 0;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00043E10);
+#endif
 #endif
 
 #if FW_VERSION == 100
