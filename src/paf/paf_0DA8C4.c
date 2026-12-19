@@ -669,7 +669,98 @@ out:;
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB7F0);
 #endif
 
+#if FW_VERSION == 100
+struct DrawElem_DB934 {
+    void *widget;
+    u32 unk4;
+};
+
+struct VecIter_DB934 {
+    DrawElem_DB934 *p;
+    int pad[3];
+    VecIter_DB934() : p(0) {}
+    VecIter_DB934(DrawElem_DB934 *x) : p(x) {}
+    VecIter_DB934(const VecIter_DB934 &o) : p(o.p) {}
+    VecIter_DB934 &operator=(const VecIter_DB934 &o) { p = o.p; return *this; }
+    VecIter_DB934 operator++(int) {
+        VecIter_DB934 tmp(p);
+        p++;
+        return tmp;
+    }
+    bool operator!=(const VecIter_DB934 &o) const { return p != o.p; }
+    DrawElem_DB934 &operator*() const { return *p; }
+};
+
+extern "C" void func_000DBDF4(VecIter_DB934, VecIter_DB934);
+
+struct DrawVec_DB934 {
+    DrawElem_DB934 *data;
+    u32 count;
+    VecIter_DB934 begin() { return VecIter_DB934(data); }
+    VecIter_DB934 end() { return VecIter_DB934(data + count); }
+};
+
+struct ListNode_DB934 {
+    ListNode_DB934 *prev;
+    ListNode_DB934 *next;
+    DrawVec_DB934 vec;
+};
+
+struct ListIter_DB934 {
+    ListNode_DB934 *p;
+    int pad[3];
+    ListIter_DB934() : p(0) {}
+    ListIter_DB934(ListNode_DB934 *x) : p(x) {}
+    ListIter_DB934(const ListIter_DB934 &o) : p(o.p) {}
+    ListIter_DB934 &operator=(const ListIter_DB934 &o) { p = o.p; return *this; }
+    ListIter_DB934 operator++(int) {
+        ListIter_DB934 tmp(p);
+        p = p->next;
+        return tmp;
+    }
+    bool operator!=(const ListIter_DB934 &o) const { return p != o.p; }
+    DrawVec_DB934 &operator*() const { return p->vec; }
+};
+
+struct DrawList_DB934 {
+    ListNode_DB934 *head;
+    ListIter_DB934 begin() { return ListIter_DB934(head->next); }
+    ListIter_DB934 end() { return ListIter_DB934(head); }
+};
+
+struct PhScene_DB934 {
+    u8 pad0[0x410];
+    s32 unk410;
+    u8 pad414[0x4C];
+    DrawList_DB934 list;
+};
+
+struct Widget_DB934 {
+    void (**vtable)(Widget_DB934 *);
+    u8 pad[0x29C];
+    u8 mat[0x40];
+};
+
+extern "C" void func_000DB934(char *self_raw) {
+    PhScene_DB934 *self = (PhScene_DB934 *)self_raw;
+    ListIter_DB934 it;
+    for (it = self->list.begin(); it != self->list.end(); it++) {
+        DrawVec_DB934 &vec = *it;
+        if (self->unk410 == 0) {
+            func_000DBDF4(vec.begin(), vec.end());
+        }
+        VecIter_DB934 vit;
+        for (vit = vec.begin(); vit != vec.end(); vit++) {
+            Widget_DB934 *w = (Widget_DB934 *)(*vit).widget;
+            func_0011E438(2);
+            sceGumLoadMatrix(w->mat);
+            w->vtable[0x18](w);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB934);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_000DBA64(void *p);

@@ -2257,7 +2257,98 @@ out:;
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000570B0);
 #endif
 
+#if FW_VERSION == 100
+struct DrawElem_571F4 {
+    void *widget;
+    u32 unk4;
+};
+
+struct VecIter_571F4 {
+    DrawElem_571F4 *p;
+    int pad[3];
+    VecIter_571F4() : p(0) {}
+    VecIter_571F4(DrawElem_571F4 *x) : p(x) {}
+    VecIter_571F4(const VecIter_571F4 &o) : p(o.p) {}
+    VecIter_571F4 &operator=(const VecIter_571F4 &o) { p = o.p; return *this; }
+    VecIter_571F4 operator++(int) {
+        VecIter_571F4 tmp(p);
+        p++;
+        return tmp;
+    }
+    bool operator!=(const VecIter_571F4 &o) const { return p != o.p; }
+    DrawElem_571F4 &operator*() const { return *p; }
+};
+
+extern "C" void func_000576B4(VecIter_571F4, VecIter_571F4);
+
+struct DrawVec_571F4 {
+    DrawElem_571F4 *data;
+    u32 count;
+    VecIter_571F4 begin() { return VecIter_571F4(data); }
+    VecIter_571F4 end() { return VecIter_571F4(data + count); }
+};
+
+struct ListNode_571F4 {
+    ListNode_571F4 *prev;
+    ListNode_571F4 *next;
+    DrawVec_571F4 vec;
+};
+
+struct ListIter_571F4 {
+    ListNode_571F4 *p;
+    int pad[3];
+    ListIter_571F4() : p(0) {}
+    ListIter_571F4(ListNode_571F4 *x) : p(x) {}
+    ListIter_571F4(const ListIter_571F4 &o) : p(o.p) {}
+    ListIter_571F4 &operator=(const ListIter_571F4 &o) { p = o.p; return *this; }
+    ListIter_571F4 operator++(int) {
+        ListIter_571F4 tmp(p);
+        p = p->next;
+        return tmp;
+    }
+    bool operator!=(const ListIter_571F4 &o) const { return p != o.p; }
+    DrawVec_571F4 &operator*() const { return p->vec; }
+};
+
+struct DrawList_571F4 {
+    ListNode_571F4 *head;
+    ListIter_571F4 begin() { return ListIter_571F4(head->next); }
+    ListIter_571F4 end() { return ListIter_571F4(head); }
+};
+
+struct PhScene_571F4 {
+    u8 pad0[0x410];
+    s32 unk410;
+    u8 pad414[0x4C];
+    DrawList_571F4 list;
+};
+
+struct Widget_571F4 {
+    void (**vtable)(Widget_571F4 *);
+    u8 pad[0x29C];
+    u8 mat[0x40];
+};
+
+extern "C" void func_000571F4(char *self_raw) {
+    PhScene_571F4 *self = (PhScene_571F4 *)self_raw;
+    ListIter_571F4 it;
+    for (it = self->list.begin(); it != self->list.end(); it++) {
+        DrawVec_571F4 &vec = *it;
+        if (self->unk410 == 0) {
+            func_000576B4(vec.begin(), vec.end());
+        }
+        VecIter_571F4 vit;
+        for (vit = vec.begin(); vit != vec.end(); vit++) {
+            Widget_571F4 *w = (Widget_571F4 *)(*vit).widget;
+            func_000F865C(2);
+            sceGumLoadMatrix(w->mat);
+            w->vtable[0x18](w);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000571F4);
+#endif
 
 struct N_00057324 { N_00057324 *a; N_00057324 *b; };
 struct H_00057324 { N_00057324 *a; N_00057324 *b; };
