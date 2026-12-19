@@ -111,6 +111,7 @@ func_0004F59C = _ZThn4_N16Class_000609C0_2D1Ev;
 func_0005067C = _ZThn8_N14Class_00060B50D0Ev;
 func_00050644 = _ZThn8_N14Class_00060B50D1Ev;
 __divdi3 = func_00058090;
+__udivdi3 = func_00058090;
 __cmpdi2 = func_00058054;
 __muldf3 = func_00058AB0;
 __divdf3 = func_00058E28;

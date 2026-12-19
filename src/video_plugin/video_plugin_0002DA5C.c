@@ -1297,7 +1297,204 @@ extern "C" void func_0003050C(s32 *a0) {
     }
 }
 
+#if FW_VERSION == 100
+struct Item2C_3057C {
+    u8 data[0x2C];
+};
+
+struct Info_3057C {
+    u32 unk00;
+    u32 unk04;
+    u32 w;
+    u32 h;
+};
+
+struct Meta_3057C {
+    u8 unk00;
+    u8 unk01;
+    u8 pad02[0x0E];
+    u8 unk10;
+};
+
+struct Frame_3057C {
+    u8 pad00[0x10];
+    Info_3057C *info;
+    u8 pad14[0x18];
+    Item2C_3057C *arr2C;
+    Meta_3057C *meta30;
+};
+
+struct Sub_3057C {
+    Frame_3057C *frame;
+    s32 unk04;
+    s32 idx;
+    u32 state;
+};
+
+struct Widget_3057C {
+    u8 pad00[0x1D0];
+    paf::PhScene *scene;
+    u8 pad1D4[0x168];
+    s32 mode33C;
+    bool unk340;
+    u8 pad341[7];
+    bool unk348;
+};
+
+struct Obj_3057C {
+    u32 unk00;
+    Widget_3057C *w;
+    u8 pad08[0x8C];
+    u8 unk94[0x36C];
+    u32 width;          /* +0x400 */
+    u32 height;         /* +0x404 */
+    s32 ar;             /* +0x408 */
+    s32 unk40C;         /* +0x40C */
+    bool unk410;        /* +0x410 */
+    bool unk411;        /* +0x411 */
+    bool unk412;        /* +0x412 */
+    bool unk413;        /* +0x413 */
+    u32 unk414;         /* +0x414 */
+    float fw;           /* +0x418 */
+    float fh;           /* +0x41C */
+    s32 unk420;         /* +0x420 */
+    paf::SurfaceRCPtr<paf::Surface> surf424; /* +0x424 */
+    bool unk428;        /* +0x428 */
+    u8 pad429[0x10B];
+    u32 unk534;         /* +0x534 */
+    s32 unk538;         /* +0x538 */
+    s32 unk53C;         /* +0x53C */
+    s32 unk540;         /* +0x540 */
+};
+
+struct Yuv_30A50;
+struct Frame_30D98;
+extern "C" {
+s32 _ZNK3paf7Surface13GetActivePageENS0_8PageModeE(paf::Surface *, s32);
+void _ZN3paf7Surface4CopyEiRKNS_12SurfaceRCPtrIS0_EEi(paf::Surface *, s32, const paf::SurfaceRCPtr<paf::Surface> &, s32);
+s32 func_00031E38(u8);
+void func_00030D98(u8 *, Frame_30D98 *);
+void func_00030A50(Yuv_30A50 *, u32 *, bool);
+void func_00031740(u8 *);
+}
+
+extern "C" void func_0003057C(s32 a0, s32 a1) {
+    Obj_3057C *o = (Obj_3057C *)a0;
+    Sub_3057C *sub = (Sub_3057C *)a1;
+    Frame_3057C *f = sub->frame;
+    Widget_3057C *w = o->w;
+
+    o->unk413 = (o->unk412 && w->unk348);
+    u32 state = sub->state;
+    if (state == 3 || f == 0 || f->info == 0 || f->arr2C == 0) {
+        paf::SurfaceRCPtr<paf::Surface> &s424 = o->surf424;
+        if (s424.ptr != 0) {
+            if (o->unk410) {
+                func_00030B7C(o);
+            } else if (o->unk428) {
+                paf::SurfaceRCPtr<paf::Surface> s = ((paf::SurfaceRCPtr<paf::Surface> (*)(void *))func_00004B8C)((u8 *)w->scene->GetCamera(0) + 0x454);
+                paf::Surface *surf = s.ptr;
+                _ZN3paf7Surface4CopyEiRKNS_12SurfaceRCPtrIS0_EEi(surf, _ZNK3paf7Surface13GetActivePageENS0_8PageModeE(surf, 1), s424, 0);
+                func_0003050C((s32 *)o);
+            } else {
+                func_0003049C((C3049C *)o);
+            }
+        } else {
+            func_0003049C((C3049C *)o);
+        }
+        return;
+    }
+    if (state >= 2) {
+        func_0003049C((C3049C *)o);
+        return;
+    }
+    Item2C_3057C *item = &f->arr2C[sub->idx];
+    s32 ar = o->ar;
+    if (f->meta30 != 0) {
+        if (f->meta30->unk00 != 0) {
+            ar = f->meta30->unk01;
+        }
+        if (f->meta30->unk10 != o->unk40C) {
+            o->unk40C = f->meta30->unk10;
+            func_00031E38(o->unk40C);
+        }
+    }
+    func_00030D98((u8 *)o, (Frame_30D98 *)item);
+    if (f->info != 0) {
+        u32 nw = f->info->w;
+        bool changed = (nw != o->width || f->info->h != o->height);
+        if (w->unk340 || changed || ar != o->ar) {
+            o->width = nw;
+            o->height = f->info->h;
+            o->ar = ar;
+            ((void (*)(Widget_3057C *, u32, u32, s32))func_00009EA4)(w, nw, o->height, ar);
+            s32 a = o->ar;
+            s32 mode = w->mode33C;
+            if (a == 3 || a == 7) {
+                switch (mode) {
+                case 0:
+                default:
+                    o->fw = 360.0f;
+                    o->fh = 270.0f;
+                    break;
+                case 1:
+                    o->fw = 480.0f;
+                    o->fh = 360.0f;
+                    break;
+                case 2:
+                    o->fw = 480.0f;
+                    o->fh = 270.0f;
+                    break;
+                case 3:
+                    if (a == 3) {
+                        o->fw = (float)o->width * 10.0f / 11.0f;
+                    } else {
+                        o->fw = (float)o->width * 20.0f / 11.0f;
+                    }
+                    o->fh = (float)o->height;
+                    break;
+                }
+            } else if (a == 5 || a == 9) {
+                switch (mode) {
+                case 0:
+                case 1:
+                case 2:
+                default:
+                    o->fw = 480.0f;
+                    o->fh = 270.0f;
+                    break;
+                case 3:
+                    if (a == 5) {
+                        o->fw = (float)o->width * 40.0f / 33.0f;
+                    } else {
+                        o->fw = (float)o->width * 80.0f / 33.0f;
+                    }
+                    o->fh = (float)o->height;
+                    break;
+                }
+            }
+            func_00030E7C(o);
+        }
+    }
+    o->unk413 = (o->unk413 && (o->fw - (float)(s32)o->fw) == 0.0f);
+    o->unk538 = 0xC;
+    o->unk534 = o->height >> 4;
+    if (o->unk410) {
+        o->unk53C = 1;
+        o->unk540 = 1;
+    } else {
+        o->unk53C = 0;
+        o->unk540 = 0;
+    }
+    func_00004FD4((s32)o->unk94, o->unk420);
+    func_00030A50((Yuv_30A50 *)o, (u32 *)item, o->unk410 ? !o->unk411 : false);
+    if (!o->unk410) {
+        ((void (*)(Obj_3057C *, Sub_3057C *))func_00031740)(o, sub);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0003057C);
+#endif
 
 #if FW_VERSION == 100
 struct Yuv_30A50 {

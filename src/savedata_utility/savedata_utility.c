@@ -4287,7 +4287,152 @@ INCLUDE_RODATA("nonmatchings/savedata_utility", D_000217AC);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+struct ViewHost4528 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
+    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
+    virtual paf::View *GetView();
+};
+
+struct SdItem4528 {
+    u8 pad0[0x10];
+    s32 id;
+    s32 unk14;
+    u8 pad18[4];
+    void *info;
+};
+
+struct SdInfo4528 {
+    u8 pad0[0x10];
+    s32 type;
+    u16 title[0x80];
+    s32 titleLen;
+    u16 detail[0x400];
+    s32 detailLen;
+    u16 subTitle[0x80];
+    s32 subTitleLen;
+};
+
+struct SdMgr4528 {
+    u8 pad0[0x58];
+    SdItem4528 *defItem;
+};
+
+struct SdList4528 : public paf::PhXmList {
+    inline s32 GetFocus() const {
+        return M2C_FIELD(this, s32 *, 0x330) != 0 ? M2C_FIELD(this, s32 *, 0x33C) : -1;
+    }
+};
+
+struct SdCtx4528 {
+    u8 pad0[0x1C];
+    ViewHost4528 *host;
+    SdMgr4528 *mgr;
+    u8 pad24[0x0C];
+    SuKeyTable *keys;
+    u8 pad34[4];
+    SdList4528 *list;
+    u8 pad3C[0x15];
+    u8 unk51;
+};
+
+struct VAlloc4528 {
+    inline ~VAlloc4528() {}
+};
+
+struct WStr4528 {
+    u16 *buf;
+    s32 len;
+    s32 unk8;
+    inline WStr4528(const u16 *src, const VAlloc4528 &a = VAlloc4528()) {
+        buf = (u16 *)&PRX_ZERO;
+        len = 0;
+        ((VWStr *)this)->Assign(src);
+    }
+    inline ~WStr4528() {
+        ((Str_000015CC *)this)->~Str_000015CC();
+    }
+};
+
+extern "C" {
+extern const char D_0001F658[];
+s32 func_00014E34(void *, void *, s32);
+s32 func_0000DDA0(void *, void *, s32);
+}
+
+extern "C" s32 func_00004528(void *w_v, void *o_v) {
+    paf::PhWidget *w = (paf::PhWidget *)w_v;
+    SdCtx4528 *o = (SdCtx4528 *)o_v;
+    if (o == 0) return 0;
+    if (o->unk51 != 0) return 0;
+
+    SdMgr4528 *l = o->mgr;
+    s32 idx = o->list->GetFocus();
+    SdItem4528 *item = (SdItem4528 *)func_00016C7C((Class_00025348 *)l, idx);
+    SdInfo4528 *info = (SdInfo4528 *)item->info;
+    if (info == 0) return 0;
+
+    if (info->type == 3) {
+        SdItem4528 *def = o->mgr->defItem;
+        if (def == 0) return 1;
+        ((paf::PhWidget *)o->list)->vfunc6C((item->id << 16) | 0x30, 1);
+        const u16 *txt = ((SdInfo4528 *)def->info)->title;
+        if (txt != 0) {
+            paf::PhWidget *list = (paf::PhWidget *)o->list;
+            WStr4528 s(txt);
+            list->vfuncB0(&s, (item->id << 16) | 4);
+        } else {
+            paf::View *v = o->host->GetView();
+            paf::PhWidget *list = (paf::PhWidget *)o->list;
+            const u16 *t2 = (const u16 *)scePaf_BB3CBD19((s32)v, (M2C_UNK *)"msgsavedata_cmn_new", -1);
+            WStr4528 s(t2);
+            list->vfuncB0(&s, (item->id << 16) | 4);
+        }
+        func_00004974(w, o, true);
+        return 1;
+    }
+
+    if (func_00014E34(o, info, item->id) != 0 || func_0000DDA0(o, info, item->id) != 0) {
+        func_00004974(w, o, true);
+        return 1;
+    }
+
+    {
+        paf::PhWidget *c = (paf::PhWidget *)w->FindChild((const char *)func_00013CDC(o->keys, 2), 0);
+        if (c != 0 && info->subTitleLen > 0) {
+            WStr4528 s(info->subTitle);
+            c->vfuncB0(&s, 0);
+        }
+    }
+    {
+        paf::PhWidget *c = (paf::PhWidget *)w->FindChild((const char *)func_00013CDC(o->keys, 3), 0);
+        if (c != 0 && info->detailLen > 0) {
+            WStr4528 s(info->detail);
+            c->vfuncB0(&s, 0);
+        }
+    }
+    {
+        paf::SurfaceRCPtr<paf::Surface> tex = o->host->GetView()->GetTexture(D_0001F658);
+        bool has = tex.ptr != 0;
+        if (has) {
+            o->list->SetTexture(tex, (item->id << 16) | 0xA);
+        }
+    }
+    if (info->titleLen > 0) {
+        paf::PhWidget *list = (paf::PhWidget *)o->list;
+        WStr4528 s(info->title);
+        list->vfuncB0(&s, (item->id << 16) | 4);
+    }
+    w->KillTimerCB(0xC8);
+    {
+        float dt = D_00024E28;
+        w->SetInterval(0xC8, dt, func_00004898, o);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00004528);
+#endif
 
 #if FW_VERSION == 100
 void func_00004898(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {

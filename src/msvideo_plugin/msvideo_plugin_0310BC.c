@@ -1,8 +1,11 @@
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
 /* cflags[103]: -Os */
-/* cflags[100]: -Os -freorder-blocks */
+/* cflags[100]: -O2 */
 
+#if FW_VERSION == 100
+#define CLASS_00049058_DEFINED
+#endif
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -43,11 +46,100 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", func_00026E38);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", func_00027118);
 
+#if FW_VERSION == 100
+class Class_00064400_NV {
+public:
+    virtual void w0(); virtual void w1(); virtual void w2();
+    virtual void w3(); virtual void w4();
+    ~Class_00064400_NV();
+    u8 pad04[0x34];
+};
+
+class Class_00064420_NV {
+public:
+    virtual void z0(); virtual void z1(); virtual void z2();
+    ~Class_00064420_NV();
+    u32 unk04;
+};
+
+struct Mutex49058 {
+    Class_000644E8 m;
+    u8 pad04[0x08];
+};
+
+class Class_00049100 {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25();
+    virtual ~Class_00049100() {}
+    Cx_00064AD8 c04;
+    Cx_00064AD8 c18;
+    Cx_00064AD8 c2C;
+    Cx_00064AD8 c40;
+};
+
+struct SubBuf_49058 {
+    u8 *p00;
+    u8 pad04[0x0C];
+    Mutex49058 lock10;
+    u8 *p1C;
+    u8 pad20[0x180];
+    ~SubBuf_49058() {
+        if (p1C != 0) delete[] p1C;
+        if (p00 != 0) delete[] p00;
+    }
+};
+
+struct SubBuf2_49058 {
+    u8 *p00;
+    u8 pad04[0x0C];
+    Mutex49058 lock10;
+    u8 *p1C;
+    u8 pad20[0x130];
+    ~SubBuf2_49058() {
+        if (p1C != 0) delete[] p1C;
+        if (p00 != 0) delete[] p00;
+    }
+};
+
+class Class_00049058 : public Class_00049100, public Class_00064400_NV, public Class_00064420_NV {
+public:
+    virtual ~Class_00049058();
+    void *p94;              /* +0x94 */
+    u32 pad98;              /* +0x98 */
+    SubBuf_49058 buf9C;     /* +0x9C..+0x23C */
+    SubBuf2_49058 buf23C;   /* +0x23C..+0x38C */
+    u8 *p38C;               /* +0x38C */
+    u32 pad390;             /* +0x390 */
+    Mutex49058 lock394;     /* +0x394..+0x3A0 */
+    u8 pad3A0[0x08];
+    Cx_00064AD8 cond3A8;    /* +0x3A8..+0x3BC */
+};
+
+Class_00049058::~Class_00049058() {
+    func_000250D4((s32)&lock394);
+    func_00028B6C((s32)this);
+    if (p94 != 0) {
+        func_00028784(this);
+        func_0002952C(p94);
+    }
+    if (p38C != 0) {
+        delete[] p38C;
+    }
+    func_000250F0_a((s32)&lock394);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", _ZN14Class_00049058D2Ev);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", _ZN14Class_00049058D1Ev);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", _ZN14Class_00049058D0Ev);
+#endif
 
 struct S_2797C {
     u8 pad0[0x370];
@@ -107,7 +199,7 @@ class O284B4 {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6();
-    virtual void v7(s32, s32);
+    virtual s32 v7(s32, s32);
     u8 pad[0x368];
      s32 w36C;
     u8 pad370[0x21];

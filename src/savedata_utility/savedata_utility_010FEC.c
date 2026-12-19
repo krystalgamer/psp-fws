@@ -706,7 +706,80 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000AC34);
 #endif
 #endif
 
+#if FW_VERSION == 100
+struct SdEntry12714 {
+    s32 job;
+    s32 state;
+    void (*cb)(s32, s32);
+    s32 cbArg0;
+    s32 cbArg1;
+};
+
+struct SdNode12714 {
+    SdNode12714 *prev;
+    SdNode12714 *next;
+    SdEntry12714 val;
+};
+
+struct SdIter12714 {
+    SdNode12714 *p;
+    SdIter12714() : p(0) {}
+    SdIter12714(SdNode12714 *x) : p(x) {}
+    ~SdIter12714() {}
+    bool operator==(const SdIter12714 &o) const { return p == o.p; }
+    bool operator!=(const SdIter12714 &o) const { return p != o.p; }
+    SdIter12714 operator++(int) {
+        SdIter12714 t = *this;
+        p = p->next;
+        return t;
+    }
+    SdEntry12714 *operator->() const { return &p->val; }
+};
+
+struct SdList12714 {
+    SdNode12714 *head;
+    s32 count;
+    s32 unk8;
+    SdIter12714 begin() { return SdIter12714(head->next); }
+    SdIter12714 end() { return SdIter12714(head); }
+};
+
+struct SdVec12714 {
+    SdList12714 *lists;
+    s32 count;
+    inline s32 size() const { return count; }
+};
+
+struct SdMgr12714 {
+    u8 pad0[8];
+    SdVec12714 vec;
+};
+
+extern "C" void func_00012714(void *arg0, s32 job, s32 state) {
+    SdMgr12714 *mgr = (SdMgr12714 *)arg0;
+    SdIter12714 it;
+    for (s32 i = 0; i < mgr->vec.size(); i++) {
+        it = mgr->vec.lists[i].begin();
+        for (;;) {
+            SdIter12714 e = mgr->vec.lists[i].end();
+            if (it == e) break;
+            if (it->job == job) goto L_hit;
+            it++;
+            continue;
+        L_hit:
+            it->state = state;
+            if (it->state == 3 || it->state == 0) {
+                if (it->cb != 0) it->cb(it->cbArg0, it->cbArg1);
+                it = ((SdIter12714 (*)(SdList12714 *, SdIter12714))func_0000B360)(&mgr->vec.lists[i], it);
+            } else {
+                it++;
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012714);
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012E04);

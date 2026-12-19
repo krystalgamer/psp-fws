@@ -661,7 +661,9 @@ class VListIter {
 public:
     VListNode *node;
     VListIter(VListNode *n) : node(n) {}
+#if FW_VERSION != 100
     VListIter(const VListIter &o) : node(o.node) {}
+#endif
     ~VListIter() {}
     bool operator==(const VListIter &o) const { return node == o.node; }
     bool operator!=(const VListIter &o) const { return node != o.node; }
@@ -1327,6 +1329,7 @@ struct Unk_D_0003089C {
     u8 unk11E;
     s32 unk120;
     s32 unk124;
+    Unk_D_0003089C(paf::View *v, paf::PhXmBar *bar);
     ~Unk_D_0003089C();
     /* the item list of the focused bar column */
     VList &CurList() { return lists[xmbar->curList]; }
