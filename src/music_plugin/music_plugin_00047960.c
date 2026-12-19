@@ -13,12 +13,6 @@ extern "C" s32 func_00047960(s32 arg0, u32 arg1, s32 arg2, s32 *arg3) {
     return func_00047A00(arg0, __builtin_allegrex_max((s32)((f32)arg1 / M2C_VFIELD(arg0, f32, 0x8060)) - 1, 0), arg2, arg3);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_00047A00);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_00047B98);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FCC0);
-
 struct Oma47C28 {
     void *vptr;
     u8 base4[0x8034];
@@ -37,11 +31,65 @@ struct Oma47C28 {
     volatile s32 unk8068;
 };
 
+struct FrameOut47A00 {
+    u8 *buf;
+    u32 size;
+    u32 sampleRate;
+    u32 samplesPerFrame;
+    f32 msPerFrame;
+    u8 unk14;
+};
+
 extern "C" {
 u8 *func_000564A0(void *, u32, u32, u32, s32 *);
+s32 func_0004771C(void *, s32);
 s32 func_00047784(void *, s32);
 s32 func_00048124(void *);
 }
+
+extern "C" s32 func_00047A00(s32 arg0, s32 frameIdx, s32 arg2, s32 arg3) {
+    Oma47C28 *self = (Oma47C28 *)arg0;
+    FrameOut47A00 *out = (FrameOut47A00 *)arg2;
+    s32 *outErr = (s32 *)arg3;
+    s32 r = func_00047C28(arg0);
+    *outErr = func_000476D8(arg0, r);
+    if (r < 0) {
+        return 0;
+    }
+    if (frameIdx < 0 || frameIdx >= (s32)self->unk8054) {
+        *outErr = 5;
+        return 0;
+    }
+    u32 off = frameIdx * self->unk8048 + self->unk8038 + self->unk803C;
+    self->unk8068 = frameIdx;
+    s32 status;
+    u8 *src = func_000564A0(self->base4, off, self->unk8048, 0, &status);
+    if (status != 0x1000) {
+        *outErr = func_0004771C(self, status);
+        return 0;
+    }
+    if (self->unk8040 == 0x4002900) {
+        u8 *dst = out->buf;
+        for (u32 i = 0; i < self->unk8048; ) {
+            dst[i] = src[i + 1];
+            i++;
+            dst[i] = src[i - 1];
+            i++;
+        }
+    } else {
+        sce_paf_private_memcpy(out->buf, src, self->unk8048);
+    }
+    out->size = self->unk8048;
+    out->sampleRate = self->unk8044;
+    out->samplesPerFrame = self->unk8050;
+    out->msPerFrame = self->unk8060;
+    out->unk14 = 0;
+    return 1;
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_00047B98);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FCC0);
 
 extern "C" s32 func_00047C28(s32 arg0) {
     Oma47C28 *self = (Oma47C28 *)arg0;
