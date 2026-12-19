@@ -970,7 +970,48 @@ extern "C" void func_000542D4(Self542D4 *self, Msg542D4 msg) {
 INCLUDE_ASM("nonmatchings/music_plugin_052F7C", func_000542D4);
 #endif
 
+#if FW_VERSION == 100
+struct Self54508 {
+    u8 pad0[8];
+    Sub8_54160 *unk8;
+    ObjC542D4 *unkC;
+    Sub10_54160 *unk10;
+    Obj14542D4 *unk14;
+    Sub18_54160 *unk18;
+    Obj1C542D4 *unk1C;
+    long state20;
+    u8 pad24[0x118];
+    s32 unk13C;
+};
+
+extern "C" void func_00054508(Self54508 *self, Msg542D4 msg) {
+    switch (msg.type) {
+    case 0x20001:
+        self->state20 = 2;
+        if (self->unk1C != 0) {
+            self->unk1C->v14(0);
+        }
+        break;
+    case 0x20002:
+    case 0x20003:
+    case 0x20004:
+    case 0x20005:
+    case 0x20006:
+        break;
+    case 0xFFFFFFFFU:
+        self->unk18->v14();
+        if (self->unk10 != 0) {
+            self->unk10->Stop();
+        }
+        self->unk8->Stop();
+        self->unk13C = msg.arg4;
+        self->state20 = 0x1210;
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_052F7C", func_00054508);
+#endif
 
 #if FW_VERSION == 100
 extern u16 D_00061CCC;

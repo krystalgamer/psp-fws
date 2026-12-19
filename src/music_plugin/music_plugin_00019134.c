@@ -535,9 +535,66 @@ s32 func_0001A4DC(void **arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct Item1A51C {
+    virtual ~Item1A51C();
+};
+
+struct Obj1A51C {
+    u8 pad0[0x5C];
+    Arr_0001AEA8 arr5C;
+    u8 pad68[4];
+    Arr_0001AE54 arr6C;
+    u8 pad78[4];
+    u8 *buf7C;
+};
+
+extern "C" s32 func_0001A51C(Obj1A51C *self) {
+    Arr_0001AE54 *arr = &self->arr6C;
+    s32 n = arr->count;
+    if (n > 0) {
+        s32 i = 0;
+        do {
+            Item1A51C *p = *(Item1A51C **)((u8 *)self->arr6C.data + (i << 2));
+            if (p != 0) {
+                delete p;
+            }
+            i++;
+        } while (i < n);
+    }
+    arr->Clear();
+    if (self->buf7C != 0) {
+        delete[] self->buf7C;
+        self->buf7C = 0;
+    }
+    return 0;
+}
+
+extern "C" s32 func_0001A5C4(Obj1A51C *self) {
+    Arr_0001AEA8 *arr = &self->arr5C;
+    s32 n = arr->count;
+    if (n > 0) {
+        s32 i = 0;
+        do {
+            Item1A51C *p = *(Item1A51C **)((u8 *)self->arr5C.data + (i << 2));
+            if (p != 0) {
+                delete p;
+            }
+            i++;
+        } while (i < n);
+    }
+    arr->Clear();
+    if (self->buf7C != 0) {
+        delete[] self->buf7C;
+        self->buf7C = 0;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_0001A51C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_0001A5C4);
+#endif
 
 extern "C" void func_0001AEFC(void *arr, const s32 *v);
 extern "C" void func_0001AF70(void *arr, const s32 *v);
