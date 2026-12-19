@@ -3788,7 +3788,85 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc", func_00004DFC);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/pspnet_adhoc", func_00004C0C);
+struct PtpPcbC {
+    struct SceNetAdhocPtpPcb *next;
+    struct SceNetAdhocPtpPcb **prev;
+    struct SceNetAdhocPtpPcb *cnext;
+    struct SceNetAdhocPtpPcb **cprev;
+    SceNetAdhocPtpList clist;
+};
+
+static __inline s32 ptpAttach_in(SceNetAdhocDesc *d) {
+    SceNetAdhocPtpPcb *pcb;
+
+    pcb = (SceNetAdhocPtpPcb *)sceNetMallocInternal(sizeof(SceNetAdhocPtpPcb));
+    if (pcb == NULL)
+        return 0x80410001;
+    adhocMemset(pcb, 0, sizeof(SceNetAdhocPtpPcb));
+    pcb->cfirst = NULL;
+    pcb->clast = &pcb->cfirst;
+    _sce_pspnet_callout_init(&pcb->callout);
+    pcb->state = 0;
+    pcb->desc = d;
+    d->pcb = pcb;
+    pcb->next = NULL;
+    pcb->prev = g_ptpList.last;
+    *g_ptpList.last = pcb;
+    g_ptpList.last = &pcb->next;
+    return 0;
+}
+
+SceNetAdhocPtpPcb *func_00004C0C(SceNetAdhocPtpPcb *lpcb, const SceNetEtherAddr *paddr, u16 pport, u32 iss) {
+    SceNetAdhocDesc *d;
+    SceNetAdhocPtpPcb *cpcb;
+
+    if (adhocMemcmp(paddr, &D_000078AC, 6) == 0)
+        return NULL;
+    if (paddr->data[0] & 1) {
+        if (adhocMemcmp(paddr, &D_000078A4, 6) != 0)
+            return NULL;
+    }
+    if (pport == 0 || pport == 0xFFFF)
+        return NULL;
+    if (lpcb->nchildren >= lpcb->unkBC)
+        return NULL;
+    if (adhocDescAlloc(2, &d) < 0)
+        return NULL;
+    if (ptpAttach_in(d) < 0) {
+        adhocDescFree(d);
+        return NULL;
+    }
+
+    cpcb = (SceNetAdhocPtpPcb *)d->pcb;
+    cpcb->ifp = lpcb->ifp;
+    __builtin_memcpy(&cpcb->laddr, &lpcb->laddr, 6);
+    __builtin_memcpy(&cpcb->paddr, paddr, 6);
+    cpcb->lport = lpcb->lport;
+    cpcb->pport = pport;
+    cpcb->snd.lowat = lpcb->snd.lowat;
+    cpcb->snd.hiwat = lpcb->snd.hiwat;
+    cpcb->rcv.lowat = lpcb->rcv.lowat;
+    cpcb->rcv.hiwat = lpcb->rcv.hiwat;
+    cpcb->state = 3;
+    cpcb->mss = lpcb->mss;
+    cpcb->iss = iss;
+    cpcb->rexmt_int = lpcb->rexmt_int;
+    cpcb->rexmt_cnt = lpcb->rexmt_cnt;
+
+    d->sndchan = &cpcb->snd;
+    d->rcvchan = &cpcb->rcv;
+    d->selchan = &g_adhocSelChan;
+    d->flags |= 0x2000;
+
+    cpcb->cnext = NULL;
+    cpcb->cprev = ((struct PtpPcbC *)lpcb)->clist.last;
+    *((struct PtpPcbC *)lpcb)->clist.last = cpcb;
+    ((struct PtpPcbC *)lpcb)->clist.last = &cpcb->cnext;
+    lpcb->nchildren++;
+    cpcb->parent = lpcb;
+
+    return cpcb;
+}
 #endif
 
 #if FW_VERSION >= 282
