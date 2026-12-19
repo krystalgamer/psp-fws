@@ -2,7 +2,11 @@
 /* cflags[100]: -O2 -fno-exceptions -fno-rtti -fpermissive -fno-merge-constants */
 /* lang: c++ */
 #include "common.h"
+#define func_000D0888 func_000D0888_decls
+#define func_000D0A50 func_000D0A50_decls
 #include "paf_decls.h"
+#undef func_000D0888
+#undef func_000D0A50
 
 struct N88 { N88 *a; N88 *b; };
 struct Nd { Nd *a; Nd *b; s32 v; };
@@ -391,9 +395,145 @@ extern "C" void func_000D07D8(PhText100_D07D8 *self, u32 a1, u32 a2) {
 INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000D07D8);
 #endif
 
+#if FW_VERSION == 100
+struct SpanIt_D0888 {
+    SpanNode_76C80 *node;
+    SpanIt_D0888() {}
+    SpanIt_D0888(SpanNode_76C80 *n) : node(n) {}
+    ~SpanIt_D0888() {}
+    SpanIt_D0888 operator++(int) { SpanIt_D0888 tmp = *this; node = node->next; return tmp; }
+    bool operator!=(const SpanIt_D0888 &o) const { return node != o.node; }
+    bool operator==(const SpanIt_D0888 &o) const { return node == o.node; }
+    Span_76C80 *operator*() const { return node->val; }
+};
+
+struct SpanList_D0888 {
+    SpanNode_76C80 *head;
+    SpanIt_D0888 begin() { return SpanIt_D0888(head->next); }
+    SpanIt_D0888 end() { return SpanIt_D0888(head); }
+};
+
+struct Obj_D0888 {
+    u8 pad0[0x38];
+    u32 strLen;
+    u8 pad3C[0x178 - 0x3C];
+    SpanList_D0888 list178;
+    u8 pad17C[0x18C - 0x17C];
+    SceUID sema18C;
+};
+
+extern "C" void func_000D1800(SpanList_D0888 *, Span_76C80 **);
+extern "C" void func_000D1880(SpanIt_D0888 *, SpanList_D0888 *, SpanIt_D0888 *, Span_76C80 **);
+
+static inline SpanIt_D0888 erase_D0888(SpanList_D0888 *lst, SpanIt_D0888 it) {
+    SpanIt_D0888 ret;
+    ((void (*)(SpanIt_D0888 *, SpanList_D0888 *, SpanIt_D0888 *))func_000D1798)(&ret, lst, &it);
+    return ret;
+}
+
+static inline SpanIt_D0888 insert_D0888(SpanList_D0888 *lst, SpanIt_D0888 it, Span_76C80 * const &val) {
+    SpanIt_D0888 ret;
+    ((void (*)(SpanIt_D0888 *, SpanList_D0888 *, SpanIt_D0888 *, Span_76C80 **))func_000D1880)(&ret, lst, &it, (Span_76C80 **)&val);
+    return ret;
+}
+
+extern "C" s32 func_000D0888(void *self_p, u32 id, u32 start, u32 len) {
+    Obj_D0888 *self = (Obj_D0888 *)self_p;
+    SemaLock_D0130 lock(&self->sema18C);
+    u32 end = start + len;
+    if (start >= self->strLen) {
+        return 0;
+    }
+    if (end > self->strLen) {
+        end = self->strLen;
+    }
+    SpanIt_D0888 it = self->list178.begin();
+    while (it != self->list178.end()) {
+        Span_76C80 *sp = *it;
+        if (sp->id == id) {
+            if (end >= sp->start && start <= sp->end) {
+                if (sp->start < start) {
+                    start = sp->start;
+                }
+                if (end < sp->end) {
+                    end = sp->end;
+                }
+                sce_paf_private_free(sp);
+                it = erase_D0888(&self->list178, it);
+                continue;
+            }
+            if ((*it)->start < end) {
+                break;
+            }
+        }
+        it++;
+    }
+    Span_76C80 *ns = (Span_76C80 *)sce_paf_private_malloc(0xC);
+    if (ns == 0) {
+        return 0;
+    }
+    ns->id = id;
+    ns->start = start;
+    ns->end = end;
+    if (it == self->list178.end()) {
+        func_000D1800(&self->list178, &ns);
+    } else {
+        insert_D0888(&self->list178, it, ns);
+    }
+    func_000D07D8((PhText100_D07D8 *)self, start, end);
+    return 1;
+}
+
+extern "C" s32 func_000D0A50(void *self_p, u32 id, u32 start, u32 len) {
+    Obj_D0888 *self = (Obj_D0888 *)self_p;
+    SemaLock_D0130 lock(&self->sema18C);
+    u32 end = start + len;
+    if (start >= self->strLen) {
+        return 0;
+    }
+    if (end > self->strLen) {
+        end = self->strLen;
+    }
+    SpanIt_D0888 it = self->list178.begin();
+    while (it != self->list178.end()) {
+        Span_76C80 *sp = *it;
+        if (sp->id == id) {
+            if (sp->start < end && start < sp->end) {
+                if (sp->start >= start) {
+                    if (end < sp->end) {
+                        sp->start = end;
+                    } else {
+                        sce_paf_private_free(sp);
+                        it = erase_D0888(&self->list178, it);
+                        continue;
+                    }
+                } else {
+                    if (end < sp->end) {
+                        Span_76C80 *ns = (Span_76C80 *)sce_paf_private_malloc(0xC);
+                        if (ns == 0) {
+                            return 0;
+                        }
+                        ns->end = start;
+                        ns->id = id;
+                        ns->start = (*it)->start;
+                        (*it)->start = end;
+                        it = insert_D0888(&self->list178, it, ns);
+                    } else {
+                        sp->end = start;
+                    }
+                }
+            }
+        }
+        it++;
+    }
+    func_000D07D8((PhText100_D07D8 *)self, start, end);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000D0888);
 
 INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000D0A50);
+#endif
 
 #if FW_VERSION == 100
 struct SemaLock_D0C18 {
