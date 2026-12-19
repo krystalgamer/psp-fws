@@ -448,7 +448,108 @@ extern "C" void func_0000370C(paf::PhXmList *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+struct Track10C84;
+extern "C" {
+extern s32 g_cur_dir;
+extern s32 D_00061E24;
+extern const char *D_00061F98;
+extern const char *D_00061F9C;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F6C;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F70;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F74;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F78;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F7C;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F80;
+s32 func_000166C4(s32, s32);
+s32 func_0001415C(s32);
+s32 func_000140FC(Track10C84 *, s32);
+s32 func_00013EA0(s32);
+void _ZN3paf8PhXmList12AnimIconPlayEif(paf::PhXmList *, s32, float);
+}
+
+struct Alloc3784 { ~Alloc3784() {} };
+struct Str3784 {
+    char *p;
+    s32 len;
+    s32 pad;
+    inline Str3784(const void *s, const Alloc3784 & = Alloc3784()) : p(&PRX_ZERO), len(0) {
+        ((void *(*)(void *, const void *))func_000012F0)(this, s);
+    }
+    inline ~Str3784() {
+        ((Str_000012C0 *)this)->~Str_000012C0();
+    }
+};
+
+static inline void clearSubIcons3784(paf::PhXmList *arg0, s32 i) {
+    arg0->vfuncB0(&Str3784(D_000021EC), (i << 16) | 5);
+    arg0->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0), (i << 16) | 1);
+    arg0->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0), (i << 16) | 0x11);
+    arg0->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0), (i << 16) | 0x14);
+    arg0->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0), (i << 16) | 0x12);
+    arg0->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0), (i << 16) | 0x15);
+    arg0->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0), (i << 16) | 0x13);
+    arg0->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0), (i << 16) | 0x16);
+    arg0->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0), (i << 16) | 0xA);
+    arg0->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0), (i << 16) | 0xB);
+    arg0->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0), (i << 16) | 2);
+    arg0->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0), (i << 16) | 0xF);
+}
+
+extern "C" void func_00003784(paf::PhXmList *arg0) {
+    s32 count = func_000166C4(D_00061E34, g_cur_dir);
+    s32 v1 = M2C_FIELD(arg0, s32 *, 0x33C);
+    s32 a0 = M2C_FIELD(arg0, s32 *, 0x338);
+    s32 start = v1 - a0;
+    if (start < 0) {
+        start = 0;
+    } else if (start >= count) {
+        start = count - 1;
+    }
+    s32 end = v1 + (M2C_FIELD(arg0, s32 *, 0x334) - a0) - 1;
+    if (end < 0) {
+        end = 0;
+    } else if (end >= count) {
+        end = count - 1;
+    }
+
+    for (s32 i = start; i <= end; i++) {
+        void *item = (void *)func_00016850(D_00061E34, g_cur_dir, i);
+        s32 type = *(s32 *)((u8 *)item + 4);
+        if (type == 1) {
+            if (func_0001415C((s32)item) != 0) {
+                _ZN3paf8PhXmList12AnimIconPlayEif(arg0, i, 0.5f);
+            } else {
+                arg0->AnimIconStop(i);
+            }
+        } else if (type == 2) {
+            if (func_000140FC((Track10C84 *)item, D_00061E24) != 0) {
+                _ZN3paf8PhXmList12AnimIconPlayEif(arg0, i, 0.5f);
+                s32 state = func_00013EA0((s32)item);
+                if (state == 1) {
+                    arg0->vfunc6C((i << 16) | 0x30, 1);
+                    arg0->vfuncB0(&Str3784(D_00061F98), (i << 16) | 4);
+                    arg0->SetTexture(D_00061F6C, i << 16);
+                    arg0->SetTexture(D_00061F70, (i << 16) | 7);
+                    arg0->SetTexture(D_00061F74, (i << 16) | 0xE);
+                    clearSubIcons3784(arg0, i);
+                } else if (state == 2) {
+                    arg0->vfunc6C((i << 16) | 0x30, 1);
+                    arg0->vfuncB0(&Str3784(D_00061F9C), (i << 16) | 4);
+                    arg0->SetTexture(D_00061F78, i << 16);
+                    arg0->SetTexture(D_00061F7C, (i << 16) | 7);
+                    arg0->SetTexture(D_00061F80, (i << 16) | 0xE);
+                    clearSubIcons3784(arg0, i);
+                }
+            } else {
+                arg0->AnimIconStop(i);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003784);
+#endif
 
 s32 func_00003E74(s32 arg0) {
     register s32 r __asm__("$3") = 0;
