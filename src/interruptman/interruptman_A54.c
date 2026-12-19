@@ -252,7 +252,30 @@ badsub:
     goto end;
 }
 
-INCLUDE_ASM("nonmatchings/interruptman_A54", sceKernelCallSubIntrHandler);
+s32 sceKernelCallSubIntrHandler(s32 intrNum, s32 subIntrNum, s32 arg1, s32 arg2) {
+    Interrupt *intr = &g_intrInfo.intr[intrNum];
+    s32 h;
+    s32 (*fn)(s32, void *, s32);
+    s32 oldGp;
+    s32 ret;
+
+    intr = intr->subIntrs[subIntrNum];
+    h = intr->handler;
+    if (h != 0 && (h & 3) != 3) {
+        fn = (s32 (*)(s32, void *, s32))(h & ~3);
+        intr->unkC++;
+        __asm__ __volatile__("move %0, $28" : "=r"(oldGp));
+        __asm__ __volatile__("move $28, %0" : : "r"(intr->gp));
+        if ((s32)fn < 0) {
+            ret = fn(arg1, intr->arg, arg2);
+        } else {
+            ret = sceKernelCallUserIntrHandler(arg1, (s32)intr->arg, arg2, 0, (s32)fn, sceKernelGetUserIntrStack());
+        }
+        __asm__ __volatile__("move $28, %0" : : "r"(oldGp));
+        return ret;
+    }
+    return 0x80020068;
+}
 
 s32 sceKernelGetUserIntrStack(void) {
     u32 v;
@@ -365,7 +388,50 @@ s32 sceKernelRegisterSubIntrHandler(s32 intrNum, s32 subIntrNum, void *handler, 
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/interruptman_A54", sceKernelReleaseSubIntrHandler);
+s32 sceKernelReleaseSubIntrHandler(u32 intrNum, s32 subIntrNum) {
+    s32 ret = 0;
+    u32 oldK1;
+    s32 oldIntr;
+    Interrupt *intr;
+    Interrupt *subIntr;
+    s32 oldHandler;
+
+    if (intrNum >= 67) {
+        return 0x80020065;
+    }
+    oldK1 = shiftK1Noreorder();
+    oldIntr = sceKernelCpuSuspendIntr();
+    intr = &g_intrInfo.intr[intrNum];
+    if (intr->handler == 0) {
+        ret = 0x80020068;
+    } else if (subIntrNum < 0 || subIntrNum >= (s32)intr->numSubIntrs) {
+        ret = 0x80020065;
+    } else {
+        subIntr = intr->subIntrs[subIntrNum];
+        if (subIntr->handler == 0) {
+            ret = 0x80020068;
+        } else if (((u32)subIntr->handler >> 31) && k1IsUserMode()) {
+            ret = 0x80020068;
+        } else {
+            if (intr->cb != NULL && intr->cb->cbRelBefore != NULL) {
+                ret = intr->cb->cbRelBefore(intrNum, subIntrNum);
+            }
+            if (ret == 0) {
+                oldHandler = subIntr->handler;
+                subIntr->handler = 0;
+                if (intr->cb != NULL && intr->cb->cbRelAfter != NULL) {
+                    ret = intr->cb->cbRelAfter(intrNum, subIntrNum);
+                }
+                if (ret != 0) {
+                    subIntr->handler = oldHandler;
+                }
+            }
+        }
+    }
+    sceKernelCpuResumeIntr(oldIntr);
+    setK1(oldK1);
+    return ret;
+}
 
 s32 sceKernelEnableSubIntr(u32 intrNum, s32 subIntrNum) {
     s32 ret;
