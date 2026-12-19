@@ -250,7 +250,31 @@ extern "C" s32 func_00041ED0(void *self, void *surf, void *clut, Info_565E8 *inf
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00041FE0);
+struct Stream_41FE0 {
+    void *f0;
+    s32 f4;
+};
+
+struct BmpReader_41FE0 {
+    u8 err;
+    u8 pad[0x8F];
+    BmpReader_41FE0(void *p, s32 a, s32 b) { ((void (*)(void *, void *, s32, s32))func_000581E0)(this, p, a, b); }
+    ~BmpReader_41FE0() { func_00058420((Unk_func_00058420_0 *)this); }
+};
+
+extern "C" s32 func_00041FE0(void *self, void *surf, void *clut, Info_565E8 *info, Stream_41FE0 *st, s32 a5, s32 a6, s32 cb, s32 cbArg) {
+    if (st->f4 == 0 || ((surf == NULL) | (info == NULL))) {
+        return 0;
+    }
+    BmpReader_41FE0 obj(st->f0, a5, a6);
+    if (obj.err != 0) {
+        return 0;
+    }
+    if (func_000565E8(self, (Bmp_565E8 *)&obj, surf, clut, info, cb, cbArg) == 0) {
+        return 0;
+    }
+    return 1;
+}
 
 struct Pal_56708 {
     u16 n;
