@@ -448,7 +448,108 @@ extern "C" void func_0000370C(paf::PhXmList *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+struct Track10C84;
+extern "C" {
+extern s32 g_cur_dir;
+extern s32 D_00061E24;
+extern const char *D_00061F98;
+extern const char *D_00061F9C;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F6C;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F70;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F74;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F78;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F7C;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F80;
+s32 func_000166C4(s32, s32);
+s32 func_0001415C(s32);
+s32 func_000140FC(Track10C84 *, s32);
+s32 func_00013EA0(s32);
+void _ZN3paf8PhXmList12AnimIconPlayEif(paf::PhXmList *, s32, float);
+}
+
+struct Alloc3784 { ~Alloc3784() {} };
+struct Str3784 {
+    char *p;
+    s32 len;
+    s32 pad;
+    inline Str3784(const void *s, const Alloc3784 & = Alloc3784()) : p(&PRX_ZERO), len(0) {
+        ((void *(*)(void *, const void *))func_000012F0)(this, s);
+    }
+    inline ~Str3784() {
+        ((Str_000012C0 *)this)->~Str_000012C0();
+    }
+};
+
+static inline void clearSubIcons3784(paf::PhXmList *arg0, s32 i) {
+    arg0->vfuncB0(&Str3784(D_000021EC), (i << 16) | 5);
+    arg0->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0), (i << 16) | 1);
+    arg0->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0), (i << 16) | 0x11);
+    arg0->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0), (i << 16) | 0x14);
+    arg0->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0), (i << 16) | 0x12);
+    arg0->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0), (i << 16) | 0x15);
+    arg0->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0), (i << 16) | 0x13);
+    arg0->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0), (i << 16) | 0x16);
+    arg0->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0), (i << 16) | 0xA);
+    arg0->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0), (i << 16) | 0xB);
+    arg0->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0), (i << 16) | 2);
+    arg0->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0), (i << 16) | 0xF);
+}
+
+extern "C" void func_00003784(paf::PhXmList *arg0) {
+    s32 count = func_000166C4(D_00061E34, g_cur_dir);
+    s32 v1 = M2C_FIELD(arg0, s32 *, 0x33C);
+    s32 a0 = M2C_FIELD(arg0, s32 *, 0x338);
+    s32 start = v1 - a0;
+    if (start < 0) {
+        start = 0;
+    } else if (start >= count) {
+        start = count - 1;
+    }
+    s32 end = v1 + (M2C_FIELD(arg0, s32 *, 0x334) - a0) - 1;
+    if (end < 0) {
+        end = 0;
+    } else if (end >= count) {
+        end = count - 1;
+    }
+
+    for (s32 i = start; i <= end; i++) {
+        void *item = (void *)func_00016850(D_00061E34, g_cur_dir, i);
+        s32 type = *(s32 *)((u8 *)item + 4);
+        if (type == 1) {
+            if (func_0001415C((s32)item) != 0) {
+                _ZN3paf8PhXmList12AnimIconPlayEif(arg0, i, 0.5f);
+            } else {
+                arg0->AnimIconStop(i);
+            }
+        } else if (type == 2) {
+            if (func_000140FC((Track10C84 *)item, D_00061E24) != 0) {
+                _ZN3paf8PhXmList12AnimIconPlayEif(arg0, i, 0.5f);
+                s32 state = func_00013EA0((s32)item);
+                if (state == 1) {
+                    arg0->vfunc6C((i << 16) | 0x30, 1);
+                    arg0->vfuncB0(&Str3784(D_00061F98), (i << 16) | 4);
+                    arg0->SetTexture(D_00061F6C, i << 16);
+                    arg0->SetTexture(D_00061F70, (i << 16) | 7);
+                    arg0->SetTexture(D_00061F74, (i << 16) | 0xE);
+                    clearSubIcons3784(arg0, i);
+                } else if (state == 2) {
+                    arg0->vfunc6C((i << 16) | 0x30, 1);
+                    arg0->vfuncB0(&Str3784(D_00061F9C), (i << 16) | 4);
+                    arg0->SetTexture(D_00061F78, i << 16);
+                    arg0->SetTexture(D_00061F7C, (i << 16) | 7);
+                    arg0->SetTexture(D_00061F80, (i << 16) | 0xE);
+                    clearSubIcons3784(arg0, i);
+                }
+            } else {
+                arg0->AnimIconStop(i);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003784);
+#endif
 
 s32 func_00003E74(s32 arg0) {
     register s32 r __asm__("$3") = 0;
@@ -1281,7 +1382,209 @@ extern "C" void func_00007D04(void) {
     }
 }
 
+#if FW_VERSION == 100
+#define WIDGET_CAST_7D44(T, expr) \
+    ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(T::WidgetType()) ? (T *)(expr) : (T *)0)
+
+extern "C" {
+extern u8 D_00061E33;
+extern s32 D_00061E14;
+extern s32 D_00061E18;
+extern char D_0005BF50[];
+extern const char D_0005BF64[];
+extern const char D_0005BF7C[];
+extern const char D_0005BF94[];
+extern const char D_0005BFB0[];
+extern const u16 D_000021F0[];
+s32 func_000130D8(void *, const void *);
+s32 sce_paf_private_wcscmp(const u16 *, const u16 *);
+void func_000082F8();
+s32 _ZN3paf8DateTime6FormatEPwjPKw(void *, u16 *, u32, const u16 *);
+s32 sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
+void _ZN3vsh12BusyIcon_IncEv(void);
+void _ZN3vsh26ShowButtonNavigation_EnterEb(bool);
+void _ZN3vsh25ShowButtonNavigation_BackEb(bool);
+}
+
+struct Alloc7D44 { ~Alloc7D44() {} };
+
+struct WStr7D44 {
+    Str_000012C0 s;
+    s32 len;
+    s32 cap;
+    inline WStr7D44(const Alloc7D44 & = Alloc7D44()) {
+        s.buf = (char *)&PRX_ZERO;
+        len = 0;
+    }
+    inline WStr7D44(const u16 *p, const Alloc7D44 & = Alloc7D44()) {
+        s.buf = (char *)&PRX_ZERO;
+        len = 0;
+        ((void *(*)(void *, const u16 *))func_000012F0)(this, p);
+    }
+    inline WStr7D44(const WStr7D44 &o) {
+        s.buf = (char *)&PRX_ZERO;
+        len = 0;
+        func_000130D8(this, &o);
+    }
+    inline WStr7D44 &operator=(const WStr7D44 &o) {
+        func_000130D8(this, &o);
+        return *this;
+    }
+    inline void Assign(const u16 *p) {
+        ((void *(*)(void *, const u16 *))func_000012F0)(this, p);
+    }
+    inline bool operator==(const u16 *p) const {
+        const u16 *a = (const u16 *)s.buf;
+        return (*a == *p && sce_paf_private_wcscmp(a, p) == 0);
+    }
+    inline bool operator!=(const u16 *p) const {
+        return !(*this == p);
+    }
+};
+
+struct Entry7D44 {
+    s32 f00;
+    s32 type;
+    u8 pad08[0x50];
+    s32 f58;
+    u8 pad5C[0x28];
+    char *f84;
+};
+
+struct JobArg7D44 {
+    Entry7D44 *entry;
+    paf::PhWidget *w1;
+    s32 f08;
+};
+
+struct DateObj7D44 {
+    virtual ~DateObj7D44();
+    s32 f04;
+    s32 f08;
+    s32 year;
+    s32 month;
+    s32 day;
+    s32 hour;
+    s32 minute;
+    s32 second;
+};
+
+struct SizeObj7D44 {
+    virtual ~SizeObj7D44();
+    s32 f04;
+    s32 f08;
+    s32 f0C;
+    u64 size;
+};
+
+struct DateTime7D44 {
+    u16 year, month, day, hour, minute, second;
+    u32 microsecond;
+};
+
+struct WWidget7D44 {
+    virtual void vp0(); virtual void vp1(); virtual void vp2(); virtual void vp3();
+    virtual void vp4(); virtual void vp5(); virtual void vp6(); virtual void vp7();
+    virtual void vp8(); virtual void vp9(); virtual void vp10(); virtual void vp11();
+    virtual void vp12(); virtual void vp13(); virtual void vp14(); virtual void vp15();
+    virtual void vp16(); virtual void vp17(); virtual void vp18(); virtual void vp19();
+    virtual void vp20(); virtual void vp21(); virtual void vp22(); virtual void vp23();
+    virtual void vp24(); virtual void vp25(); virtual void vp26(); virtual void vp27();
+    virtual void vp28(); virtual void vp29(); virtual void vp30(); virtual void vp31();
+    virtual void vp32(); virtual void vp33(); virtual void vp34(); virtual void vp35();
+    virtual void vp36(); virtual void vp37(); virtual void vp38(); virtual void vp39();
+    virtual void vp40(); virtual void vp41(); virtual void vp42(); virtual void vp43();
+    virtual void SetText(const WStr7D44 &s, s32 n);
+};
+
+static inline void setLabel7D44(paf::PhWidget *w, const WStr7D44 &s) {
+    ((WWidget7D44 *)w)->SetText(s, 0);
+}
+
+extern "C" void func_00007D44(paf::PhWidget *arg0) {
+    paf::PhScene *scene = WIDGET_CAST_7D44(paf::PhScene, arg0);
+    scene->KillTimerCB(4);
+    paf::PhWidget *panel = scene->FindChild(D_0005BF50, 0);
+    const float t = 200.0f;
+    panel->SetAnim(0x1000003, t, t, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+    Entry7D44 *entry = (Entry7D44 *)func_00016850(D_00061E34, D_00061E14, D_00061E18);
+
+    u16 buf[0x32];
+    WStr7D44 title;
+    paf::PhWidget *w = panel->GetChild(0);
+    title = ((WStr7D44 (*)(s32, void *, s32, s32))func_00015A64)(D_00061E34, entry, 1, 0x80);
+    setLabel7D44(w, (title != ((const u16 *)D_000021EC)) ? WStr7D44(title) : WStr7D44((const u16 *)D_00061F94));
+
+    w = panel->GetChild(1);
+    bool isDir = (entry->type == 1);
+    if (isDir) {
+        _ZN3vsh12BusyIcon_IncEv();
+        JobArg7D44 *ja = new JobArg7D44;
+        ja->w1 = w;
+        ja->f08 = 0;
+        ja->entry = entry;
+        setLabel7D44(w, WStr7D44(((const u16 *)D_000021EC)));
+        func_00017DC0(D_00061E34, (s32)ja->entry);
+        D_00061DE4 = Job_Start(0, (s32 *)func_00007BC8, ja, -1, -1, (s32 *)func_00007C28);
+        w = panel->GetChild(2);
+        setLabel7D44(w, WStr7D44(((const u16 *)D_000021EC)));
+    } else {
+        DateObj7D44 *dtObj = (DateObj7D44 *)func_00015A00(D_00061E34, entry, 4, 0xC, 0);
+        if (dtObj != NULL) {
+            DateTime7D44 dt;
+            dt.year = dtObj->year;
+            dt.month = dtObj->month;
+            dt.day = dtObj->day;
+            dt.hour = dtObj->hour;
+            dt.minute = dtObj->minute;
+            dt.second = dtObj->second;
+            dt.microsecond = 0;
+            _ZN3paf8DateTime6FormatEPwjPKw(&dt, buf, 0x32, D_000021F0);
+            setLabel7D44(w, WStr7D44(buf));
+            delete dtObj;
+        } else {
+            setLabel7D44(w, WStr7D44((const u16 *)D_00061F94));
+        }
+
+        w = panel->GetChild(2);
+        SizeObj7D44 *szObj = (SizeObj7D44 *)func_00015A00(D_00061E34, entry, 1, 9, 0);
+        if (szObj != NULL) {
+            ((s32 (*)(u16 *, s32, u64))_ZN3vsh20FormatFileSizeStringEPwij)(buf, 0x32, szObj->size);
+            setLabel7D44(w, WStr7D44(buf));
+            delete szObj;
+        } else {
+            setLabel7D44(w, WStr7D44((const u16 *)D_00061F94));
+        }
+    }
+
+    WStr7D44 msg(((const u16 *)D_000021EC));
+    if (entry->type == 1) {
+        switch (entry->f58) {
+        case 1:
+        case 2:
+        case 3:
+            msg.Assign((const u16 *)scePaf_BB3CBD19(D_00061DFC, (void *)D_0005BFB0, -1));
+            break;
+        case 4:
+            if (entry->f84 != NULL && *entry->f84 != '\0') {
+                msg.Assign((const u16 *)scePaf_BB3CBD19(D_00061DFC, (void *)D_0005BF94, -1));
+            } else {
+                msg.Assign((const u16 *)scePaf_BB3CBD19(D_00061DFC, (void *)D_0005BF7C, -1));
+            }
+            break;
+        }
+    } else if (entry->type == 2) {
+        msg.Assign((const u16 *)scePaf_BB3CBD19(D_00061DFC, (void *)D_0005BF64, -1));
+    }
+
+    D_00061E33 = 0;
+    sceVshCommonGui_1A6F3382((s32)scene, (s32)&msg, 0, (s32)func_000082F8, 5, 1, (s32)scene);
+    _ZN3vsh26ShowButtonNavigation_EnterEb(true);
+    _ZN3vsh25ShowButtonNavigation_BackEb(true);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007D44);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000082F8);
 
@@ -1451,7 +1754,7 @@ extern char D_0005C060[];
 extern char D_0005C084[];
 extern char D_0005C0A0[];
 void sceKernelPowerUnlock(s32);
-void sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
+s32 sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
 s32 _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff(void *, s32, const vec4 &, float, float);
 void func_000088B8();
 void func_000082F8();
@@ -1539,7 +1842,112 @@ extern "C" void func_00009180(void) {
     }
 }
 
+#if FW_VERSION == 100
+#define WIDGET_CAST_91C0(T, expr) \
+    ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(T::WidgetType()) ? (T *)(expr) : (T *)0)
+
+struct WgtVirt91C0 {
+    virtual void vp0(); virtual void vp1(); virtual void vp2(); virtual void vp3();
+    virtual void vp4(); virtual void vp5(); virtual void vp6(); virtual void vp7();
+    virtual void vp8(); virtual void vp9(); virtual void vp10(); virtual void vp11();
+    virtual void vp12(); virtual void vp13(); virtual void vp14(); virtual void vp15();
+    virtual void vp16(); virtual void vp17(); virtual void vp18(); virtual void vp19();
+    virtual void vp20();
+    virtual s32 v54(s32, float);
+    virtual void vp22(); virtual void vp23(); virtual void vp24(); virtual void vp25();
+    virtual void vp26();
+    virtual s32 v6C(s32, s32);
+    virtual void vp28(); virtual void vp29(); virtual void vp30(); virtual void vp31();
+    virtual s32 v80(s32, s32, float);
+    virtual s32 v84(s32, s32, const vec4 &);
+    virtual void vp34(); virtual void vp35(); virtual void vp36(); virtual void vp37();
+    virtual void vp38(); virtual void vp39(); virtual void vp40(); virtual void vp41();
+    virtual s32 SetTexture(const paf::SurfaceRCPtr<paf::Surface> &, s32);
+};
+
+struct Tbl91C0 {
+    s32 w[4];
+};
+
+struct Ops91C0 {
+    u8 pad0[0x14];
+    void (*fn14)(float *, float *, float *, s32);
+};
+
+extern "C" {
+extern const Tbl91C0 D_0005C0B4;
+extern const char D_0005C0C4[];
+extern const char D_0005C0DC[];
+extern const char D_0005C0F4[];
+extern const char D_0005C10C[];
+extern const char D_0005C124[];
+extern const char D_0005C140[];
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F8C;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F90;
+s32 func_0001C970(s32);
+s32 func_0001C7B4(s32);
+void func_000097F8(s32, u32 *);
+void func_00009A0C(paf::PhWidget *, paf::PhEvent *, void *);
+void func_00014994(void *, paf::PhWidget *, s32);
+void scePaf_515EE222(paf::PhXmItem *, const paf::SurfaceRCPtr<paf::Surface> &, const paf::SurfaceRCPtr<paf::Surface> &, const vec4 &, const vec4 &, s32, s32);
+void _ZN3paf9PhNumSpin14SetDigitMaxTblEPKi(paf::PhNumSpin *, const s32 *);
+}
+
+extern "C" void func_000091C0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
+    D_00061E48 = (s32)WIDGET_CAST_91C0(paf::PhScene, arg0);
+    func_00011228(func_0001C970(D_00061E1C));
+    func_00011290(func_0001C7B4(D_00061E1C));
+    func_000113E8(0);
+    arg0->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_000097F8, arg2);
+    arg0->SetCallBack(0x10002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00009A0C, arg2);
+
+    paf::PhWidget *w = (paf::PhWidget *)arg0->FindChild(D_0005C0C4, 0);
+    ((WgtVirt91C0 *)w)->v54(1, 0.0f);
+    w->KillTimerCB(0x1000003);
+
+    w = (paf::PhWidget *)arg0->FindChild(D_0005C0DC, 0);
+    ((WgtVirt91C0 *)w)->v54(1, 0.0f);
+    w->KillTimerCB(0x1000003);
+
+    Tbl91C0 tbl = D_0005C0B4;
+    paf::PhNumSpin *spin = WIDGET_CAST_91C0(paf::PhNumSpin, w->FindChild(D_0005C0F4, 0));
+    _ZN3paf9PhNumSpin14SetDigitMaxTblEPKi(spin, tbl.w);
+    ((WgtVirt91C0 *)spin)->v80(0x20009, 0x33, 16.0f);
+    ((WgtVirt91C0 *)spin)->v80(0xA, 0x1B, 8.775f);
+    ((WgtVirt91C0 *)spin)->v84(0xA, 0x25, vec4(0.1f, 0.3f, 0.9f, 1.0f));
+    ((WgtVirt91C0 *)spin)->v84(0xA, 0x26, vec4(0.1f, 0.3f, 0.9f, 1.0f));
+
+    spin = WIDGET_CAST_91C0(paf::PhNumSpin, w->FindChild(D_0005C10C, 0));
+    _ZN3paf9PhNumSpin14SetDigitMaxTblEPKi(spin, tbl.w);
+    ((WgtVirt91C0 *)spin)->v80(0x20009, 0x33, 14.0f);
+
+    paf::PhXmItem *xm = WIDGET_CAST_91C0(paf::PhXmItem, arg0->FindChild(D_0005C124, 0));
+    ((WgtVirt91C0 *)xm)->v6C(0x2F, 4);
+    ((WgtVirt91C0 *)xm)->SetTexture(D_00061F8C, 0xA);
+    ((WgtVirt91C0 *)xm)->SetTexture(D_00061F90, 0xB);
+    scePaf_515EE222(
+        xm,
+        ((paf::View *)D_00061E00)->GetTexture((const char *)&D_0000206C),
+        ((paf::View *)D_00061E00)->GetTexture((const char *)&D_000020AC),
+        vec4(-26.0f, 26.0f, 0.0f, 1.0f),
+        vec4(-1.0f, -1.0f, -1.0f, -1.0f),
+        0x3C, 0x1E
+    );
+
+    void *obj = operator new(0x340);
+    func_00014994(obj, arg0, 0);
+    func_00001340((s32)((u8 *)obj + 4), (s32)D_0005C140);
+
+    vec4 col(1.0f, 1.0f, 1.0f, 1.0f);
+    ((Ops91C0 *)D_00061E04)->fn14(&col.x, &col.y, &col.z, 0);
+    ((WgtVirt91C0 *)obj)->v84(1, 0x25, col);
+    ((WgtVirt91C0 *)obj)->v84(1, 0x26, col);
+
+    _ZN3paf4View8PageOpenEPKcii(D_00061DFC, (M2C_UNK *)&D_0005C15C, 0, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000091C0);
+#endif
 
 extern "C" void func_000097B4(paf::PhWidget *arg0) {
     arg0->KillTimerCB(4);
