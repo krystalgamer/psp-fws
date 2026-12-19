@@ -262,11 +262,43 @@ s32 func_0001DFEC(s32 arg0) {
     return ((1 << arg0) - 1) & 0xFF;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0001E000(s32 arg0_) {
+    u8 *arg0 = (u8 *)arg0_;
+    s32 res = 0;
+    u8 i = 0;
+    for (i = 0; i < 4; i++) {
+        res = (res << 8) | (arg0[i] & func_0001DFEC(8));
+    }
+    return res;
+}
+
+extern "C" s32 func_0001E064(s32 arg0_) {
+    u8 *arg0 = (u8 *)arg0_;
+    s32 res = 0;
+    u8 i = 0;
+    for (i = 0; i < 3; i++) {
+        res = (res << 8) | (arg0[i] & func_0001DFEC(8));
+    }
+    return res;
+}
+
+extern "C" s32 func_0001E0C8(s32 arg0_) {
+    u8 *arg0 = (u8 *)arg0_;
+    s32 res = 0;
+    u8 i = 0;
+    for (i = 0; i < 2; i++) {
+        res = (res << 8) | (arg0[i] & func_0001DFEC(8));
+    }
+    return (u16)res;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0001D6A8", func_0001E000);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001D6A8", func_0001E064);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001D6A8", func_0001E0C8);
+#endif
 
 extern char D_0005D084[];
 extern char D_0005D0A4[];
