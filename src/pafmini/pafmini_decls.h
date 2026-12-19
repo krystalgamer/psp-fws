@@ -6932,7 +6932,11 @@ void func_000724F8(s32 arg0, M2C_UNK arg1);
 void func_0007286C(struct Unk_func_0007286C_0 *arg0);
 void func_00072EFC(char *);
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+void func_00073454(s32);
+#else
 s32 func_00073454(s32);
+#endif
 #endif
 void func_00073494(void *arg0);
 #if FW_VERSION == 100
@@ -7014,7 +7018,11 @@ void func_00075350(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00075460(struct Unk_func_00075460_0 *arg0, s32 arg1);
 void func_00075664(s32 arg0, M2C_UNK arg1);
 void func_0007610C(void *arg0);
+#if FW_VERSION == 100
+void func_00076214(s32, s32);
+#else
 s32 func_00076214(s32, s32);
+#endif
 void func_0007677C(s32 **arg0);
 void func_000767A4(s32 **arg0);
 s32 func_000767DC(void *arg0);

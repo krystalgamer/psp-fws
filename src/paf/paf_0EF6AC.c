@@ -623,7 +623,34 @@ extern "C" s32 func_000F0978(void *arg0, paf::PhEvent *ev) {
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0978);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000F0AC0(u8 *self, paf::PhEvent *ev, bool flag) {
+    if (self[0x331] == 0) {
+        ((s32 (*)(void *, s32)) (*(void ***) self)[0x64 / 4])(self, 5);
+    }
+    paf::PhWidget *w = *(paf::PhWidget **) (self + 0x670);
+    {
+        vec4 v;
+        v.x = 1.0f;
+        v.y = 1.0f;
+        v.z = 1.0f;
+        v.w = 0.0f;
+        ((void (*)(paf::PhWidget *, const vec4 &)) (*(void ***) w)[0x50 / 4])(w, v);
+    }
+    w->KillTimerCB(0x1000002);
+    {
+        vec4 v;
+        v.x = 1.0f;
+        v.y = 1.0f;
+        v.z = 1.0f;
+        v.w = 1.0f;
+        (*(paf::PhWidget **) (self + 0x670))->SetAnim(0x1000002, 600.0f, 0.0f, 0x400, v);
+    }
+    return ((paf::PhWidget *) self)->paf::PhWidget::SetFocus(ev, flag);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0AC0);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_000F0C3C(u8 *self) {
@@ -726,18 +753,18 @@ s32 hF0E94(char *o, s32 id, s32 v) {
     return (s32)(((paf::PhWidget *)(o))->SetStyle(id, v));
 }
 
-extern "C" s32 func_000F0EE4(u8 *self, s32 id, bool *out0);
-extern "C" s32 func_000F0EE4(u8 *self, s32 id, bool *out0) {
-    register bool *out __asm__("$6") = out0; /* stand-in */
-    register s32 r __asm__("$3") = 0; /* stand-in */
-    if (id == 0x30) {
-        *(u8 *)out = self[0x330];
-    } else if (id == 0x31) {
-        *(u8 *)out = self[0x331];
-    } else {
-        r = (s32) _ZN3paf8PhWidget8GetStyleEiRb(self, id, out);
+extern "C" s32 func_000F0EE4(u8 *self, s32 id, bool *out);
+extern "C" s32 func_000F0EE4(u8 *self, s32 id, bool *out) {
+    switch (id) {
+    case 0x30:
+        *(u8 *) out = self[0x330];
+        return 0;
+    case 0x31:
+        *(u8 *) out = self[0x331];
+        return 0;
+    default:
+        return (s32) _ZN3paf8PhWidget8GetStyleEiRb(self, id, out);
     }
-    return r;
 }
 
 s32 hF0F30(char *o, s32 id, s32 *out) __asm__("func_000F0F30");
