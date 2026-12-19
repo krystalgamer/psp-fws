@@ -1885,7 +1885,93 @@ void func_00036BB4(struct Unk_func_00036BB4_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+struct Ctx36BD4 {
+    u8 pad0[0x10];
+    u32 f10;
+};
+
+struct Trk36BD4 {
+    u32 f0;
+    u32 f4;
+    u32 f8;
+    u32 fC;
+    u32 f10;
+    u32 f14;
+    u32 f18;
+};
+
+extern "C" s32 func_00036BD4(s32 a0, s32 a1, s32 *outp) {
+    Ctx36BD4 *arg0 = (Ctx36BD4 *)a0;
+    Trk36BD4 *arg1 = (Trk36BD4 *)a1;
+    long *out = (long *)outp;
+    u32 info[12];
+    u32 delta;
+    u32 sample;
+    u32 flag;
+    u32 out3c;
+    u32 ts;
+    *out = 0;
+    sample = arg1->f14;
+    u32 cur_ts = arg1->f18;
+    if (arg1->f10 != arg1->f14) {
+        return 0;
+    }
+    while (sample < arg1->f14 + 5 && sample <= arg1->f8) {
+        s32 ret = func_00036EF0(arg1->f4, sample, 0, info);
+        if (ret != 0) {
+            return ret;
+        }
+        cur_ts += info[2];
+        sample++;
+    }
+    if (sample == arg1->f8) {
+        *out = 1;
+        return 0;
+    }
+    s32 ret = func_000361F4(arg0->f10, arg1->f0, &delta);
+    if (ret != 0) {
+        return ret;
+    }
+    cur_ts += delta;
+    u32 saved_sample = sample;
+    ret = func_00039020(arg1->f4, cur_ts, &sample, 0, &flag, &out3c);
+    if (ret == 0x2005) {
+        sample = arg1->f8;
+        ret = func_00036EF0(arg1->f4, sample, 0, info);
+        if (ret != 0) {
+            return ret;
+        }
+        flag = info[3];
+    }
+    if (ret != 0) {
+        return ret;
+    }
+    if (flag == 1) {
+        return 0;
+    }
+    ret = func_00036E44(arg1->f4, sample, 0, &ts, &out3c);
+    if (ret != 0) {
+        return ret;
+    }
+    if (saved_sample < ts) {
+        return 0;
+    }
+    if (sample == arg1->f8) {
+        *out = 1;
+        return 0;
+    }
+    ret = func_00036E44(arg1->f4, sample, 1, &ts, &out3c);
+    if (ret == 0x2008) {
+        *out = 1;
+        return 0;
+    }
+    if (ret != 0) {
+        return ret;
+    }
+    return 0;
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00036BD4);
 #endif
 
