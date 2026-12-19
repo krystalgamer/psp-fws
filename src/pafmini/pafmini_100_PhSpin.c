@@ -512,7 +512,22 @@ extern "C" s32 func_00068F38(u8 *self, s32 id, s32 v) {
 INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00068F38);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00068F88(u8 *self, s32 id, bool *out) {
+    switch (id) {
+    case 0x30:
+        *(u8 *) out = self[0x330];
+        return 0;
+    case 0x31:
+        *(u8 *) out = self[0x331];
+        return 0;
+    default:
+        return (s32) _ZN3paf8PhWidget8GetStyleEiRb(self, id, out);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00068F88);
+#endif
 
 #if FW_VERSION == 100
 extern "C" int func_00068FD4_s92(int *p, int a, int *b) {
