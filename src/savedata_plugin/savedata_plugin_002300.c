@@ -357,7 +357,7 @@ void func_0000328C(Class_00022578 *arg0, s32 arg1, s32 arg2) {
     func_0000F298(arg0, arg2, 1);
 }
 
-extern "C" void func_00004DE4(void);
+extern "C" s32 func_00004DE4(void *, s32);
 extern "C" void func_000036F8(void);
 
 extern "C" void func_000032B0(void *self, void *x, void *y, s32 z) {
@@ -378,11 +378,127 @@ extern "C" void func_000032B0(void *self, void *x, void *y, s32 z) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void *Heap_Alloc(s32, s32, u32);
+extern "C" s32 func_0000D894(void *, void *, void *, u32);
+
+struct Buf4DE4 {
+    u8 *buf;
+    u32 size;
+    u32 f08;
+    u32 f0C;
+};
+
+struct Micon4DE4 {
+    s32 *vt;
+    s32 ref;
+    u8 *buf;
+    u8 *f0C;
+    u32 size;
+    Micon4DE4(s32 *v, void *src, u32 sz) : vt(v), ref(0) {
+        size = sz;
+        buf = 0;
+        f0C = 0;
+        buf = (u8 *)Heap_Alloc(0, 0, sz);
+        if (buf != 0) {
+            sce_paf_private_memcpy(buf, src, size);
+        } else {
+            f0C = 0;
+            size = 0;
+        }
+    }
+};
+
+struct Obj4DE4 {
+    u32 f00;
+    void *f04;
+    u8 pad08[0x10];
+    const char *f18;
+    u32 f1C;
+    void *f20;
+    void *f24;
+    void *f28;
+    u32 f2C;
+    u32 f30;
+};
+
+extern "C" s32 func_00004DE4(void *self_, s32 job) {
+    Obj4DE4 *self = (Obj4DE4 *)self_;
+    Buf4DE4 tmp;
+    u32 iconSize;
+    if (self == 0) {
+        return 0;
+    }
+    iconSize = 0;
+    func_0000C9A4(self, 4);
+    if (Job_isCanceled(job) != 0) {
+        return -1;
+    }
+    if (self->f18 == 0) {
+        return -1;
+    }
+    sce_paf_private_memset(&tmp, 0, sizeof(tmp));
+    if (func_00012568(self->f18, 2, (s32 *)&iconSize) >= 0 && iconSize <= 0xF9FFF) {
+        tmp.size = iconSize;
+        tmp.buf = new u8[iconSize];
+        if (tmp.buf == 0) {
+            return -1;
+        }
+        if (func_00017FD4((s32)self->f18, &tmp, 2) <= 0) {
+            delete[] tmp.buf;
+            return -1;
+        }
+        if (func_0000D894(self->f04, &self->f20, tmp.buf, tmp.size) == 0) {
+            func_00005A64(&self->f20, 0);
+        }
+        delete[] tmp.buf;
+    }
+    if (Job_isCanceled(job) != 0) {
+        return -1;
+    }
+    func_00005ADC(&self->f24, 0);
+    self->f2C = 0;
+    sce_paf_private_memset(&tmp, 0, sizeof(tmp));
+    if (func_00012568(self->f18, 1, (s32 *)&self->f2C) >= 0 && iconSize <= 0x7CFFF && self->f2C <= 0x7CFFF) {
+        tmp.size = self->f2C;
+        tmp.buf = new u8[self->f2C];
+        if (tmp.buf == 0) {
+            return 0;
+        }
+        if (func_00017FD4((s32)self->f18, &tmp, 1) <= 0) {
+            delete[] tmp.buf;
+            return -1;
+        }
+        Micon4DE4 *m = new Micon4DE4(&D_00020A08, tmp.buf, tmp.size);
+        func_00005ADC(&self->f24, (s32)m);
+        delete[] tmp.buf;
+    }
+    func_00005B38(&self->f28, 0);
+    self->f30 = 0;
+    sce_paf_private_memset(&tmp, 0, sizeof(tmp));
+    if (func_00012568(self->f18, 3, (s32 *)&self->f30) >= 0 && self->f30 + self->f2C <= 0x7CFFF) {
+        tmp.size = self->f30;
+        tmp.buf = new u8[self->f30];
+        if (tmp.buf == 0) {
+            return 0;
+        }
+        if (func_00017FD4((s32)self->f18, &tmp, 3) <= 0) {
+            delete[] tmp.buf;
+            return -1;
+        }
+        Micon4DE4 *m = new Micon4DE4(&D_00021DC0, tmp.buf, tmp.size);
+        func_00005B38(&self->f28, (s32)m);
+        delete[] tmp.buf;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00004DE4);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_000036F8);
 
-extern "C" void func_00004DE4(void);
+extern "C" s32 func_00004DE4(void *, s32);
 extern "C" void func_000036F8(void);
 
 extern "C" s32 func_00003A40(void *self) {
