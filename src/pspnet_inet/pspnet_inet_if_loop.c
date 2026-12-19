@@ -6,7 +6,113 @@
 #include "common.h"
 #include "pspnet_inet_decls.h"
 
+#if FW_VERSION == 100
+struct pkthdr_lo_copy {
+    struct ifnet *rcvif;
+    s32 len;
+    void *aux;
+    u32 pad[4];
+};
+union mbuf_pkthdr_lo_u {
+    struct {
+        struct ifnet *rcvif;
+        s32 len;
+        void *aux;
+        u32 pad[4];
+    } pkthdr;
+    char databuf[28];
+};
+#define MPKTHDR_CP(m) (*(struct pkthdr_lo_copy *)&(m)->m_pkthdr)
+#define MPKTHDR_U(m) (((union mbuf_pkthdr_lo_u *)&(m)->m_pkthdr)->pkthdr)
+
+s32 looutput(struct ifnet *ifp, struct mbuf *m, struct sockaddr *dst, struct rtentry *rt) {
+    s32 s;
+    struct ifqueue *ifq;
+
+    MPKTHDR_U(m).rcvif = ifp;
+    if (rt != NULL && (rt->rt_flags & (0x8 | 0x1000))) {
+        sceNetMFreem(m);
+        return (rt->rt_flags & 0x1000) ? 0 : ((rt->rt_flags & 0x4) ? 0x76 : 0x72);
+    }
+    if (m->m_len != MPKTHDR_U(m).len) {
+        struct mbuf *n;
+        s32 maxlen;
+
+        n = sceNetMallocInternal(MSIZE);
+        if (n != NULL) {
+            n->m_data = (u8 *)&n->m_ext;
+            n->m_type = MT_HEADER;
+            n->m_flags = M_PKTHDR;
+            n->m_next = NULL;
+            n->m_nextpkt = NULL;
+            MPKTHDR_U(n).aux = NULL;
+        }
+        maxlen = 0xD0;
+        if (n != NULL) {
+            MPKTHDR_CP(n) = MPKTHDR_CP(m);
+            n->m_flags = m->m_flags & ~0x9;
+            n->m_data = (u8 *)n + 0x30;
+            MPKTHDR_U(m).aux = NULL;
+            if (MPKTHDR_U(m).len > maxlen) {
+                MCLGET(n, 0);
+                maxlen = 0x800;
+                if ((n->m_flags & 1) == 0) {
+                    sceNetMFree(n);
+                    n = NULL;
+                }
+            }
+        }
+        if (n == NULL) {
+            sceNetMFreem(m);
+            return 0x69;
+        }
+        if (MPKTHDR_U(m).len <= maxlen) {
+            sceNetMCopydata(m, 0, MPKTHDR_U(m).len, mtod(n, u8 *));
+            n->m_len = MPKTHDR_U(m).len;
+            n->m_next = NULL;
+            sceNetMFreem(m);
+        } else {
+            sceNetMCopydata(m, 0, maxlen, mtod(n, u8 *));
+            sceNetMAdj(m, maxlen);
+            n->m_len = maxlen;
+            m->m_flags &= ~2;
+            n->m_next = m;
+        }
+        m = n;
+    }
+    ifp->if_data.ifi_opackets++;
+    ifp->if_data.ifi_obytes += MPKTHDR_U(m).len;
+    if (dst->sa_family != 2) {
+        sceNetMFreem(m);
+        return 0x6A;
+    }
+    ifq = &ipintrq;
+    s = _sce_pspnet_spllock();
+    if (ifq->ifq_len >= ifq->ifq_maxlen) {
+        ifq->ifq_drops++;
+        sceNetMFreem(m);
+        _sce_pspnet_splunlock(s);
+        return 0x69;
+    }
+    m->m_nextpkt = NULL;
+    if (ifq->ifq_tail == NULL) {
+        ifq->ifq_head = m;
+    } else {
+        ifq->ifq_tail->m_nextpkt = m;
+    }
+    ifq->ifq_tail = m;
+    ifq->ifq_len++;
+    _sce_pspnet_schednetintr_with_evf(2);
+    ifp->if_data.ifi_ipackets++;
+    ifp->if_data.ifi_ibytes += MPKTHDR_U(m).len;
+    _sce_pspnet_splunlock(s);
+    return 0;
+}
+#undef MPKTHDR_CP
+#undef MPKTHDR_U
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", looutput);
+#endif
 
 s32 loioctl(struct ifnet *ifp, u32 cmd, void *data) {
     s32 error = 0;
