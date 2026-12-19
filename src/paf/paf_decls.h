@@ -8587,7 +8587,11 @@ s32 func_00085D9C(s32, s32, s32);
 s32 func_00085E94(s32, s32, s32);
 s32 func_0008620C(void *arg0, s32 *arg1, s32 *arg2);
 void func_00086FB8(char *);
+#if FW_VERSION == 100
+void func_00087510(s32);
+#else
 s32 func_00087510(s32);
+#endif
 void func_00087550(void *arg0);
 void func_00088810(void *);
 s32 func_0008887C(s32, s32);

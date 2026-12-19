@@ -1,0 +1,318 @@
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
+/* lang: c++ */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#include "common.h"
+#define PAF_PHEVENT_INLINE_DTOR 1
+#include "pafmini_decls.h"
+
+vec4 operator+(vec4 const &a, vec4 const &b);
+vec4 operator*(vec4 const &v, float f);
+
+INCLUDE_RODATA("nonmatchings/pafmini_100_PhClock", D_00105228);
+
+INCLUDE_RODATA("nonmatchings/pafmini_100_PhClock", D_0010522C);
+
+INCLUDE_RODATA("nonmatchings/pafmini_100_PhClock", D_00105230);
+
+#if FW_VERSION == 100
+extern "C" s32 func_0006F998(void *, s32, s32);
+struct Obj_6F864 {
+    u8 pad0[0x360];
+    s32 dirty360;
+    u8 pad364[0x18];
+    u16 year37C;
+    u8 month37E;
+    u8 day37F;
+    u8 hour380;
+    u8 min381;
+    u8 sec382;
+};
+extern "C" s32 func_0006F864(void *self_) {
+    Obj_6F864 *self = (Obj_6F864 *)self_;
+    s32 ret = 1;
+    if (self->year37C < 2000) {
+        self->year37C = 2000;
+        ret = 2;
+    } else if (self->year37C >= 2100) {
+        self->year37C = 2000;
+        ret = 2;
+    }
+    if (self->month37E >= 13) {
+        self->month37E = 12;
+        ret = 2;
+    } else if (self->month37E == 0) {
+        self->month37E = 1;
+        ret = 2;
+    }
+    s32 max_day = func_0006F998(self, self->year37C, self->month37E);
+    if (self->day37F > max_day) {
+        self->day37F = max_day;
+        ret = 2;
+    }
+    if (self->hour380 >= 24) { self->hour380 = 23; ret = 2; }
+    if (self->min381 >= 60) { self->min381 = 59; ret = 2; }
+    if (self->sec382 >= 60) { self->sec382 = 59; ret = 2; }
+    self->dirty360 = 1;
+    return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_100_PhClock", func_0006F864);
+#endif
+
+#if FW_VERSION == 100
+extern "C" s32 func_0006F998(void *a0, s32 year, s32 month);
+extern "C" s32 func_0006F998(void *a0, s32 year, s32 month) {
+    s32 days = 31;
+    if (month == 2) {
+        if (year % 400 == 0) days = 29;
+        else if (year % 100 == 0) days = 28;
+        else if (year % 4 == 0) days = 29;
+        else days = 28;
+    } else if (month == 4 || month == 6 || month == 9 || month == 11) {
+        days = 30;
+    }
+    return days;
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_100_PhClock", func_0006F998);
+#endif
+
+#if FW_VERSION == 100
+struct PhClockLayout_SDF {
+    u8 pad0[0x330];
+    s32 unk330;
+    s32 unk334;
+    s32 order0;
+    s32 order1;
+    s32 order2;
+    u8 pad344[0x354 - 0x344];
+    s32 dateFormat;
+    s32 unk358;
+    s32 unk35C;
+    s32 unk360;
+    u8 pad364[0x3CC - 0x364];
+    paf::PhWidget *sep0;
+    paf::PhWidget *sep1;
+    u8 pad3D4[0x3DC - 0x3D4];
+    paf::PhWidget *widgets[3];
+};
+
+static inline void setPosNow_SDF(paf::PhWidget *w, const vec4 &p) {
+    w->SetPos_ontimer(p, 0);
+    _ZN3paf9PhHandler11KillTimerCBEi((int)w, 0x1000001);
+}
+
+struct W3_SDF {
+    float v[3];
+};
+extern "C" const W3_SDF D_001051FC;
+
+int paf::PhClock::SetDateFormat(int fmt) {
+    PhClockLayout_SDF *self = (PhClockLayout_SDF *)this;
+    if (self->unk330 == 0) {
+        return -1;
+    }
+    if (self->dateFormat == fmt) {
+        return -1;
+    }
+    W3_SDF widths = D_001051FC;
+    self->dateFormat = fmt;
+    switch (fmt) {
+    case 0x10:
+        self->order0 = 0;
+        self->order1 = 1;
+        self->order2 = 2;
+        break;
+    case 0x40:
+        self->order0 = 1;
+        self->order1 = 2;
+        self->order2 = 0;
+        break;
+    case 0x20:
+        self->order0 = 2;
+        self->order1 = 1;
+        self->order2 = 0;
+        break;
+    default:
+        return -1;
+    }
+    vec4 pos;
+    pos.x = (widths.v[self->order0] * 0.5f + -5.0f) * 11.0f;
+    pos.y = 11.0f;
+    pos.z = 0.0f;
+    pos.w = 1.0f;
+    setPosNow_SDF(self->widgets[self->order0], pos);
+
+    pos.x += (widths.v[self->order0] + 0.5f) * 11.0f * 0.5f;
+    setPosNow_SDF(self->sep0, pos);
+
+    pos.x += (widths.v[self->order1] + 0.5f) * 11.0f * 0.5f;
+    setPosNow_SDF(self->widgets[self->order1], pos);
+
+    pos.x += (widths.v[self->order1] + 0.5f) * 11.0f * 0.5f;
+    setPosNow_SDF(self->sep1, pos);
+
+    pos.x += (widths.v[self->order2] + 0.5f) * 11.0f * 0.5f;
+    setPosNow_SDF(self->widgets[self->order2], pos);
+
+    self->unk360 = 1;
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_100_PhClock", _ZN3paf7PhClock13SetDateFormatEi);
+#endif
+
+INCLUDE_ASM("nonmatchings/pafmini_100_PhClock", scePaf_C6CF9352);
+
+#if FW_VERSION == 100
+extern "C" s32 scePaf_C6CF9352(void *, s32);
+extern "C" s32 func_0006FFE8(void *c, s32 a, s32 b) {
+    if (((paf::PhClock *)c)->SetDateFormat(a) < 0) {
+        return -1;
+    }
+    if (scePaf_C6CF9352(c, b) < 0) {
+        return -1;
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_100_PhClock", func_0006FFE8);
+#endif
+
+s32 func_0007003C(void *arg0, s32 *arg1, s32 *arg2) {
+    *arg1 = M2C_FIELD(arg0, s32 *, 0x354);
+    *arg2 = M2C_FIELD(arg0, s32 *, 0x358);
+    return 0;
+}
+
+void func_00070054(void *arg0) {
+    void **temp_v0;
+
+    temp_v0 = M2C_FIELD(arg0, void ***, (0x3C8 + LAYOUT_150_P4));
+    if (temp_v0 != NULL) {
+        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xB8)(temp_v0, 0, 0);
+    } else {
+        func_000706E4((s32) arg0, 1);
+    }
+}
+
+#if FW_VERSION == 100
+extern "C" s32 func_0007009C(char *o, bool b) {
+    if (*(s32 *)(o + 0x35C) != 0) {
+        func_000706E4(o, -1);
+    }
+    return (s32)(((paf::PhWidget *)(o))->paf::PhWidget::ReleaseFocus(b));
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_100_PhClock", func_0007009C);
+#endif
+
+#if FW_VERSION == 100
+vec4 clamp4(const vec4 &, float, float);
+struct Child_700F4 {
+    void **vt;
+    inline void setColor(const vec4 &v) {
+        ((void (*)(void *, const vec4 &))vt[0x50 / 4])(this, v);
+    }
+};
+struct Obj_700F4 {
+    u8 pad00[0x210];
+    vec4 v210;
+    u8 pad220[0x110];
+    s32 f330;
+    u8 pad334[0x98];
+    Child_700F4 *a3CC[4];
+    Child_700F4 *a3DC[6];
+    Child_700F4 *w3F4;
+};
+extern "C" void func_000700F4(Obj_700F4 *self, const vec4 &v) {
+    self->v210 = clamp4(v, 0.0f, 1.0f);
+    if (self->f330 != 0) {
+        for (int i = 0; i < 4; i++) {
+            self->a3CC[i]->setColor(v);
+        }
+        for (int i = 0; i < 6; i++) {
+            self->a3DC[i]->setColor(v);
+        }
+        self->w3F4->setColor(v);
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_100_PhClock", func_000700F4);
+#endif
+
+
+#if FW_VERSION == 100
+extern "C" s32 func_000701D8(char *self, paf::PhEvent *e) {
+    u8 dir = *((u8 *) e + 8);
+    s32 r;
+    if (dir == 3) {
+        if (*(s32 *) (self + 0x334) != 0) return 0;
+    } else if (dir != 4) {
+        goto call;
+    }
+    if (*(s32 *) (self + 0x334) != 5 && *(s32 *) (self + 0x358) == 1) return 0;
+    if (*(s32 *) (self + 0x334) != 6 && *(s32 *) (self + 0x358) == 2) return 0;
+call:
+    r = ((paf::PhWidget *) self)->paf::PhWidget::HandleFocusSwitchEvent(e);
+    return r;
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_100_PhClock", func_000701D8);
+#endif
+
+void func_00070260(s32 arg0) {
+    func_0007028C(arg0);
+    ((paf::PhWidget *) (arg0))->paf::PhWidget::UpdateState();
+}
+
+#if FW_VERSION == 100
+struct Obj_7028C {
+    u8 pad0[0x330];
+    s32 flag330;
+    u8 pad334[0x24];
+    s32 mode358;
+    s32 f35C;
+    s32 dirty360;
+    u8 pad364[0x18];
+    u16 year37C;
+    u8 month37E;
+    u8 day37F;
+    u8 hour380;
+    u8 min381;
+    u8 sec382;
+    u8 pad383[0x59];
+    paf::PhSpin *spins[6];
+    paf::PhSpin *ampm3F4;
+};
+extern "C" s32 func_0007028C(int self_) {
+    Obj_7028C *self = (Obj_7028C *)self_;
+    if (self->dirty360 == 0) return 0;
+    if (self->flag330 == 0) return -1;
+    if (self->f35C != 0) return -1;
+    self->spins[0]->SetSelected(self->year37C);
+    self->spins[1]->SetSelected(self->month37E);
+    self->spins[2]->SetSelected(self->day37F);
+    u8 h0 = self->hour380;
+    s32 hour = h0;
+    if (self->mode358 == 2) {
+        hour = hour % 12;
+        if (hour == 0) hour = 12;
+        if ((u32)h0 / 12 != 0) {
+            self->ampm3F4->SetSelected(0);
+        } else {
+            self->ampm3F4->SetSelected(1);
+        }
+    }
+    self->spins[3]->SetSelected(hour);
+    self->spins[4]->SetSelected(self->min381);
+    self->spins[5]->SetSelected(self->sec382);
+    self->dirty360 = 0;
+    return 1;
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_100_PhClock", func_0007028C);
+#endif
+
+
