@@ -32,7 +32,57 @@ Class_000250D0::~Class_000250D0() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_100_1FA64", func_0001FD28);
+extern "C" void func_0001FD28(PhLoadState *self_) {
+    Class_000250D0 *self = (Class_000250D0 *) self_;
+    void *fp = sce_paf_private_fopen(self->GetName().buf, "rb");
+    if (fp != NULL) {
+        u8 hdr[2];
+        sce_paf_private_fread(hdr, 2, 1, fp);
+        if (((hdr[0] << 8) | hdr[1]) != 0xFFD8) goto close_fp;
+        {
+            u8 seg[2];
+            for (;;) {
+                sce_paf_private_fread(seg, 2, 1, fp);
+                u32 marker = (seg[0] << 8) | seg[1];
+                sce_paf_private_fread(seg, 2, 1, fp);
+                u32 len = ((seg[0] << 8) | seg[1]) - 2;
+                if (marker == 0xFFE1) {
+                    s32 pos = sce_paf_private_ftell(fp);
+                    u8 *buf = new u8[len];
+                    sce_paf_private_fread(buf, len, 1, fp);
+                    self->unk10 = pos + 6;
+                    len = buf[6];
+                    len <<= 8;
+                    len |= buf[7];
+                    u8 big = (len == 0x4D4D);
+                    func_00020738(buf + 8, 2, big);
+                    u32 ifd0 = func_00020738(buf + 10, 4, big);
+                    PhOwnedMap *m0 = new PhOwnedMap();
+                    self->map0 = m0;
+                    u32 ifd1 = func_0001FFE4(m0, ifd0, buf + 6, big);
+                    PhMapVal *exif = PhMapGetI(self->map0, 0x8769);
+                    if (exif != NULL) {
+                        u32 exifOff = func_0002CAA8((struct Unk_func_0002CAA8_0 *) exif);
+                        PhOwnedMap *m2 = new PhOwnedMap();
+                        self->map2 = m2;
+                        func_0001FFE4(m2, exifOff, buf + 6, big);
+                    }
+                    if (ifd1 != 0) {
+                        PhOwnedMap *m1 = new PhOwnedMap();
+                        self->map1 = m1;
+                        func_0001FFE4(m1, ifd1, buf + 6, big);
+                    }
+                    delete[] buf;
+                    break;
+                }
+                sce_paf_private_fseek(fp, len, 1);
+                if (marker == 0xFFDA) break;
+            }
+        }
+    close_fp:
+        sce_paf_private_fclose(fp);
+    }
+}
 
 // symbol: func_0001FFE4
 u32 func_0001FFE4(PhOwnedMap *m, u32 off, const u8 *base, u8 big) {
