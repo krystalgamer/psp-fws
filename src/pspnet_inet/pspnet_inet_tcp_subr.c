@@ -305,7 +305,194 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", tcp_template);
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00022714);
 #endif
 
+#if FW_VERSION == 100
+struct tcphdr_bf {
+    u16 th_sport;
+    u16 th_dport;
+    u32 th_seq;
+    u32 th_ack;
+    u8 th_x2:4, th_off:4;
+    u8 th_flags;
+    u16 th_win;
+    u16 th_sum;
+    u16 th_urp;
+} __attribute__((packed));
+
+s32 tcp_respond(struct tcpcb *tp, struct mbuf *template, struct mbuf *m, struct tcphdr *th0, u32 ack, u32 seq, s32 flags) {
+    s32 tlen;
+    s32 win = 0;
+    struct route *ro;
+    s32 error = 0;
+    struct ip *ip;
+    struct tcphdr *th = NULL;
+    s32 family;
+    s32 max_linkhdr;
+    u32 thlen;
+    s32 hdrlen;
+    s32 iphlen = sizeof(struct ip);
+
+    sceNetIfhandle_lib_5FB31C72(&max_linkhdr, NULL, NULL, NULL);
+
+    if (tp && (flags & 4) == 0 && tp->t_inpcb != NULL) {
+        struct socket *so = tp->t_inpcb->inp_socket;
+        s32 a = so->so_rcv.sb_hiwat - so->so_rcv.sb_cc;
+        s32 b = so->so_rcv.sb_mbmax - so->so_rcv.sb_mbcnt;
+        win = a < b ? a : b;
+    }
+
+    if (m == NULL) {
+        if (template == NULL)
+            return 0x16;
+        switch (mtod(template, struct ip *)->ip_hl_v >> 4) {
+        case 4:
+            family = 2;
+            break;
+        default:
+            return 0x6A;
+        }
+        MGETHDR(m, M_DONTWAIT, MT_HEADER);
+        if (m != NULL) {
+            MCLGET(m, M_DONTWAIT);
+            if ((m->m_flags & M_EXT) == 0) {
+                sceNetMFree(m);
+                m = NULL;
+            }
+        }
+        if (m == NULL)
+            return 0x69;
+        m->m_data += max_linkhdr;
+        tlen = tcp_compat_42 ? 1 : 0;
+        flags = 0x10;
+        func_0002C9B8(mtod(template, void *), mtod(m, void *), template->m_len);
+        ip = mtod(m, struct ip *);
+        th = (struct tcphdr *)(ip + 1);
+    } else {
+        if ((m->m_flags & M_PKTHDR) == 0) {
+            sceNetMFreem(m);
+            return 0x16;
+        }
+        switch (mtod(m, struct ip *)->ip_hl_v >> 4) {
+        case 4:
+            family = 2;
+            break;
+        default:
+            sceNetMFreem(m);
+            return 0x6A;
+        }
+        ip = mtod(m, struct ip *);
+        {
+            u32 x;
+            if ((flags & 2) && (x = (th0->th_x2_off >> 4) << 2) >= sizeof(struct tcphdr))
+                thlen = x;
+            else
+                thlen = sizeof(struct tcphdr);
+        }
+        hdrlen = sizeof(struct ip) + thlen;
+        if (m->m_len > hdrlen && (m->m_flags & M_EXT) == 0 && (u8 *)ip + sizeof(struct ip) == (u8 *)th0) {
+            m->m_len = hdrlen;
+            sceNetMFreem(m->m_next);
+            m->m_next = NULL;
+        } else {
+            struct mbuf *n;
+            MGETHDR(n, M_DONTWAIT, MT_HEADER);
+            if (n == NULL) {
+                sceNetMFreem(m);
+                return 0x69;
+            }
+            if ((u32)((max_linkhdr + iphlen) + thlen) > 0xD0) {
+                MCLGET(n, M_DONTWAIT);
+                if ((n->m_flags & M_EXT) == 0) {
+                    sceNetMFreem(n);
+                    n = NULL;
+                }
+            }
+            if (n == NULL) {
+                sceNetMFreem(m);
+                return 0x69;
+            }
+            n->m_len = hdrlen;
+            n->m_data += max_linkhdr;
+            sceNetMCopyback(n, 0, sizeof(struct ip), mtod(m, void *));
+            sceNetMCopyback(n, sizeof(struct ip), thlen, th0);
+            sceNetMFreem(m);
+            m = n;
+        }
+        switch (family) {
+        case 2: {
+            struct in_addr tmp;
+            ip = mtod(m, struct ip *);
+            ip->ip_p = 6;
+            th = (struct tcphdr *)(ip + 1);
+            tmp = ip->ip_dst;
+            ip->ip_dst = ip->ip_src;
+            ip->ip_src = tmp;
+            ip->ip_p = 6;
+            break;
+        }
+        }
+        {
+            u16 x = th->th_dport;
+            th->th_dport = th->th_sport;
+            th->th_sport = x;
+        }
+        tlen = 0;
+    }
+
+    th->th_seq = htonl(seq);
+    th->th_ack = htonl(ack);
+    ((struct tcphdr_bf *)th)->th_x2 = 0;
+    if ((flags & 2) == 0) {
+        if (tp)
+            win >>= tp->rcv_scale;
+        if (win > 0xFFFF)
+            win = 0xFFFF;
+        th->th_win = htons((u16)win);
+        th->th_x2_off = 0x50;
+        tlen += sizeof(struct tcphdr);
+    } else {
+        tlen += ((struct tcphdr_bf *)th)->th_off << 2;
+    }
+
+    {
+        s32 len = tlen + sizeof(struct ip);
+        m->m_len = len;
+        m->m_pkthdr.len = len;
+        m->m_pkthdr.rcvif = NULL;
+        th->th_flags = flags;
+        th->th_urp = 0;
+
+        switch (family) {
+        case 2: {
+            struct ipovly *ipov = (struct ipovly *)ip;
+            memset(ipov->ih_x1, 0, sizeof(ipov->ih_x1));
+            ipov->ih_len = htons((u16)tlen);
+            th->th_sum = 0;
+            th->th_sum = in_cksum(m, len);
+            ip->ip_len = len;
+            ip->ip_ttl = D_0002E7B0;
+            break;
+        }
+        }
+    }
+
+    if (tp && tp->t_inpcb)
+        ro = &tp->t_inpcb->inp_route;
+    else
+        ro = NULL;
+
+    switch (family) {
+    case 2:
+        error = ip_output(m, NULL, ro, (tp && tp->t_mtudisc) ? 0x400 : 0, NULL);
+        break;
+    default:
+        error = 0x6A;
+        break;
+    }
+    return error;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", tcp_respond);
+#endif
 
 #if FW_VERSION < 201
 struct tcpcb *tcp_newtcpcb(s32 family, void *aux) {
