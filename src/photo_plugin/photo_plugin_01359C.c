@@ -681,7 +681,90 @@ s32 func_00022F88(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00013D8C);
 
+#if FW_VERSION == 100
+extern const char D_00030E64[];
+extern const char D_00030E80[];
+extern char D_00030E94[];
+extern const char D_00030EB0[];
+extern const char D_00030EF0[];
+extern const char D_00024820[];
+
+extern "C" Str_000038CC func_0000F110(void *);
+
+struct VAlloc15E {
+    ~VAlloc15E() {}
+};
+
+struct Str15E {
+    char *buf;
+    s32 len;
+    VAlloc15E alloc;
+    Str15E(const char *s, const VAlloc15E &a = VAlloc15E()) : alloc(a) {
+        buf = &PRX_ZERO;
+        len = 0;
+        ((Str_0000389C *) this)->Assign(s);
+    }
+    ~Str15E() { ((Str_0000389C *) this)->~Str_0000389C(); }
+};
+
+struct Item15E08 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual s32 v10();
+    virtual void v14();
+    virtual s32 v18();
+};
+
+struct Self15E08 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+};
+
+extern "C" void func_00015E08(void *self_, void *item_) {
+    Self15E08 *self = (Self15E08 *) self_;
+    Item15E08 *item = (Item15E08 *) item_;
+
+    paf::PhText *w = (paf::PhText *) ((paf::View *) D_00031B30)->FindWidget(D_00030E64);
+    if (w != 0) {
+        if (item->v10() == 1) {
+            Str_000038CC s = func_0000F110(item);
+            w->vfuncB0(&s, 0);
+        } else {
+            Str_000038CC s(scePaf_BB3CBD19(D_00031B30, D_00030E80, -1));
+            w->vfuncB0(&s, 0);
+        }
+    }
+
+    paf::PhText *w2 = (paf::PhText *) ((paf::View *) D_00031B30)->FindWidget(D_00030E94);
+    if (w2 != 0) {
+        s32 n;
+        if (item->v10() == 1) {
+            n = item->v18();
+        } else {
+            n = self->unkC - func_00022F88((s32) self, (s32) item) - 1;
+        }
+        if (n > 0) {
+            char buf[16];
+            sce_paf_private_sprintf(buf, D_00024820, n);
+            Str_000038CC s = func_000101C4((const char *const *) &Str15E(buf).buf);
+            const wchar_t *fmt;
+            if (n == 1) {
+                fmt = (const wchar_t *) scePaf_BB3CBD19(D_00031B30, D_00030EF0, -1);
+            } else {
+                fmt = (const wchar_t *) scePaf_BB3CBD19(D_00031B30, D_00030EB0, -1);
+            }
+            s.Set(paf::FormatString(fmt, (const wchar_t *) s.buf, 0, 0, 0, 0, 0, 0, 0, 0));
+            w2->vfuncB0(&s, 0);
+        } else {
+            Str_000038CC s((const u16 *) 0);
+            w2->vfuncB0(&s, 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00015E08);
+#endif
 
 #if FW_VERSION == 100
 static inline vec4 getSize320_23834(const paf::PhWidget *w) {
