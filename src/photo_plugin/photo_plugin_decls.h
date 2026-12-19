@@ -1897,7 +1897,7 @@ extern "C" void func_00010C18(s32 r, PhJobReq *q, s32 job, s32 arg);
 extern "C" s32 func_00011910(s32 a, s32 b, s32 c, Quad q, s32 d, void *cb, s32 x, bool f);
 extern "C" s32 func_000118C0(s32 a, s32 b, s32 c, Quad q, void *cb, s32 x, bool f);
 s32 PhAddItem(s32 a, s32 b, s32 c, Quad q, s32 x, bool f) __asm__("func_0001036C");
-extern "C" void func_000124CC(void);
+extern "C" void func_000124CC(s32, void *, void *);
 #endif
 
 #ifdef __cplusplus

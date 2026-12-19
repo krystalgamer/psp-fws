@@ -256,7 +256,80 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_00FC54", D_000245C0);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_00FC54", D_000245D0);
 
+#if FW_VERSION == 100
+struct ImgAttrVal124CC {
+    s32 a;
+    s32 b;
+};
+
+struct ImgAttr124CC {
+    u8 pad[8];
+    ImgAttrVal124CC val;
+    ImgAttrVal124CC GetC() const { return val; }
+};
+
+struct ImgInfo124CC {
+    paf::ImageExtent ext;
+    u8 pad8[0x30];
+    ImageMode mode;
+    ImageOrder order;
+    paf::ImageExtent GetExt() const { return ext; }
+};
+
+struct ImgBuf124CC {
+    void *ptr;
+    s32 size;
+};
+
+struct Image124CC {
+    u8 pad0[4];
+    ImgAttr124CC attr4;
+    u8 pad14[0x18];
+    ImgInfo124CC info2C;
+    paf::ImageExtent GetSize() const {
+        paf::ImageExtent e = info2C.GetExt();
+        return e;
+    }
+    ImgAttrVal124CC GetAttr() const {
+        ImgAttrVal124CC e = attr4.GetC();
+        return e;
+    }
+};
+
+extern "C" ImgBuf124CC _ZN3paf5Image8ToBufferEb(void *, bool);
+extern "C" void _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
+    paf::Surface *, void *, int, int, ImageMode, ImageOrder, bool, int);
+extern "C" s32 _ZNK3paf11SurfaceBase13PixelsToBytesEi(const void *, int);
+extern "C" void _ZN3paf7Surface4CopyEiPKv10ImageOrderi(paf::Surface *, int, const void *, ImageOrder, int);
+
+extern "C" void func_000124CC(s32 status, void *img_, void *w_) {
+    Image124CC *img = (Image124CC *) img_;
+    paf::PhWidget *w = (paf::PhWidget *) w_;
+    if (status != 0) {
+        return;
+    }
+    if (w != 0) {
+        ImgBuf124CC ibuf = _ZN3paf5Image8ToBufferEb(img, true);
+
+        const ImgInfo124CC *info = &img->info2C;
+        paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
+        void *pool = *(void **) ((u8 *) D_00031B30 + 0x1B4);
+        paf::ImageExtent ext = info->ext;
+        _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
+            surf, pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
+
+        ImageOrder order = info->order;
+        s32 pitch = _ZNK3paf11SurfaceBase13PixelsToBytesEi(surf, img->GetSize().w);
+        _ZN3paf7Surface4CopyEiPKv10ImageOrderi(surf, 0, ibuf.ptr, order, pitch);
+
+        w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(surf), 0);
+        ((void (*)(paf::PhWidget *, const vec4 &)) (*(void ***) w)[0x50 / 4])(w, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        ((paf::PhHandler *) w)->KillTimerCB(0x1000002);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_000124CC);
+#endif
 
 s32 func_00012680(void) {
     return Job_isCanceled() != 0;

@@ -1357,7 +1357,77 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000634C);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00004B2C);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00005350);
+struct ImgAttrVal67FC {
+    s32 a;
+    s32 b;
+};
+
+struct ImgAttr67FC {
+    u8 pad[8];
+    ImgAttrVal67FC val;
+    ImgAttrVal67FC GetC() const { return val; }
+};
+
+struct ImgInfo67FC {
+    paf::ImageExtent ext;
+    u8 pad8[0x30];
+    ImageMode mode;
+    ImageOrder order;
+    paf::ImageExtent GetExt() const { return ext; }
+};
+
+struct ImgBuf67FC {
+    void *ptr;
+    s32 size;
+};
+
+struct Image67FC {
+    u8 pad0[4];
+    ImgAttr67FC attr4;
+    u8 pad14[0x18];
+    ImgInfo67FC info2C;
+    paf::ImageExtent GetSize() const {
+        paf::ImageExtent e = info2C.GetExt();
+        return e;
+    }
+    ImgAttrVal67FC GetAttr() const {
+        ImgAttrVal67FC e = attr4.GetC();
+        return e;
+    }
+};
+
+extern "C" ImgBuf67FC _ZN3paf5Image8ToBufferEb(void *, bool);
+extern "C" void _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
+    paf::Surface *, void *, int, int, ImageMode, ImageOrder, bool, int);
+extern "C" s32 _ZNK3paf11SurfaceBase13PixelsToBytesEi(const void *, int);
+extern "C" void _ZN3paf7Surface4CopyEiPKv10ImageOrderi(paf::Surface *, int, const void *, ImageOrder, int);
+
+extern char D_0003033C[];
+
+extern "C" void func_00005350(s32 status, void *img_) {
+    Image67FC *img = (Image67FC *) img_;
+    if (status == 0 && img != 0) {
+        paf::PhWidget *w = ((paf::View *) D_00031B30)->FindWidget(D_0003033C);
+        if (w != 0) {
+            ImgBuf67FC ibuf = _ZN3paf5Image8ToBufferEb(img, true);
+
+            const ImgInfo67FC *info = &img->info2C;
+            paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
+            void *pool = *(void **) ((u8 *) D_00031B30 + 0x1B4);
+            paf::ImageExtent ext = info->ext;
+            _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
+                surf, pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
+
+            ImageOrder order = info->order;
+            s32 pitch = _ZNK3paf11SurfaceBase13PixelsToBytesEi(surf, img->GetSize().w);
+            _ZN3paf7Surface4CopyEiPKv10ImageOrderi(surf, 0, ibuf.ptr, order, pitch);
+
+            w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(surf), 0);
+            ((void (*)(paf::PhWidget *, const vec4 &)) (*(void ***) w)[0x50 / 4])(w, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            ((paf::PhHandler *) w)->KillTimerCB(0x1000002);
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00005534);
 #endif
@@ -1477,52 +1547,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000069D8);
 #endif
 
 #if FW_VERSION == 100
-#if FW_VERSION == 100
-struct ImgAttrVal67FC {
-    s32 a;
-    s32 b;
-};
-
-struct ImgAttr67FC {
-    u8 pad[8];
-    ImgAttrVal67FC val;
-    ImgAttrVal67FC GetC() const { return val; }
-};
-
-struct ImgInfo67FC {
-    paf::ImageExtent ext;
-    u8 pad8[0x30];
-    ImageMode mode;
-    ImageOrder order;
-    paf::ImageExtent GetExt() const { return ext; }
-};
-
-struct ImgBuf67FC {
-    void *ptr;
-    s32 size;
-};
-
-struct Image67FC {
-    u8 pad0[4];
-    ImgAttr67FC attr4;
-    u8 pad14[0x18];
-    ImgInfo67FC info2C;
-    paf::ImageExtent GetSize() const {
-        paf::ImageExtent e = info2C.GetExt();
-        return e;
-    }
-    ImgAttrVal67FC GetAttr() const {
-        ImgAttrVal67FC e = attr4.GetC();
-        return e;
-    }
-};
-
-extern "C" ImgBuf67FC _ZN3paf5Image8ToBufferEb(void *, bool);
-extern "C" void _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
-    paf::Surface *, void *, int, int, ImageMode, ImageOrder, bool, int);
-extern "C" s32 _ZNK3paf11SurfaceBase13PixelsToBytesEi(const void *, int);
-extern "C" void _ZN3paf7Surface4CopyEiPKv10ImageOrderi(paf::Surface *, int, const void *, ImageOrder, int);
-
 extern const char D_000304B4[];
 
 extern "C" void func_000061FC(s32 status, void *img_) {
@@ -1548,9 +1572,6 @@ extern "C" void func_000061FC(s32 status, void *img_) {
         }
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000061FC);
-#endif
 #endif
 
 #if FW_VERSION >= 150
