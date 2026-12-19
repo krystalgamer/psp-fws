@@ -772,8 +772,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_000297C0);
 
 INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_000297D8);
 
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", vsh_C0CCA5B1);
-
 struct VerLine5094;
 extern "C" {
 extern const char D_0002973C[];
@@ -787,6 +785,7 @@ extern const char D_0002979C[];
 extern const char D_000297AC[];
 extern const char D_000297C0[];
 extern const char D_000297D8[];
+s32 sceIoLseek(s32 fd, s64 offset, s32 whence);
 s32 sceSystemFileLoadAll(const char *, void **);
 s32 func_00005094(VerLine5094 *);
 void sceVshCommonUtil_2ACAD845(void *, const char *);
@@ -838,6 +837,133 @@ struct VerEntryEF3D {
 struct RegEF3D {
     u8 data[0x10];
 };
+
+struct PbpHdr {
+    u32 unk0;
+    u32 unk4;
+    u32 sfoOff;
+    u32 icon0Off;
+    u32 unk10[6];
+};
+
+extern "C" s32 vsh_C0CCA5B1(const char *path) {
+    PbpHdr pbpHdr;
+    s32 fd = sceIoOpen(path, 1, 0);
+    if (fd < 0) {
+        return 1;
+    }
+    GuardEF3D guardFd;
+    s32 err = sceIoRead(fd, &pbpHdr, sizeof(pbpHdr));
+    if (err != (s32)sizeof(pbpHdr)) {
+        return 1;
+    }
+    u32 sfoSize = pbpHdr.icon0Off - pbpHdr.sfoOff;
+    void *buf = sce_paf_private_malloc(sfoSize);
+    if (buf == 0) {
+        return 1;
+    }
+    GuardEF3D guardBuf;
+    if (sceIoLseek(fd, (s64)pbpHdr.sfoOff, 0) < 0) {
+        return 1;
+    }
+    if (sceIoRead(fd, buf, sfoSize) != (s32)sfoSize) {
+        return 1;
+    }
+    void *sfo;
+    err = sceSystemFileLoadAll((const char *)buf, &sfo);
+    if (err != 0) {
+        sce_paf_private_printf(D_00029580, err);
+        return 1;
+    }
+    GuardEF3D guardSfo;
+    s32 bootable;
+    if (func_00003CCC(sfo, D_0002973C, &bootable) != 0) {
+        return 1;
+    }
+    s32 parental;
+    if (func_00003CCC(sfo, D_00029744, &parental) != 0) {
+        return 1;
+    }
+    char cat[4];
+    if (func_0000CBFC(sfo, D_00029750, cat, 4) != 0) {
+        return 1;
+    }
+    if (cat[0] != 'M' || cat[1] != 'G' || cat[2] != '\0') {
+        sce_paf_private_printf("CATEGORY(%s) != 'MG'\n", cat);
+        return 1;
+    }
+    char ver[8];
+    err = func_0000CBFC(sfo, D_00029774, ver, 8);
+    if (err != 0) {
+        if (err != (s32)0x80120005) {
+            return 1;
+        }
+        sce_paf_private_strcpy(ver, D_00029784);
+    }
+    {
+        VerEntryEF3D entries[4];
+        func_00005094((VerLine5094 *)entries);
+        s32 i;
+        for (i = 0; i < 4; i++) {
+            if ((entries[i].a.buf[0] == D_00017708[0] && sce_paf_private_strcmp(entries[i].a.buf, D_00017708) == 0) & 1) {
+                break;
+            }
+        }
+        if (i >= 4) {
+            return 1;
+        }
+        VerStrEF3D sysVer;
+        sysVer = entries[i].b;
+        if ((u32)sysVer.len < 4) {
+            return 1;
+        }
+        const char *s = sysVer.buf;
+        if (s[0] < '0') goto L_badver;
+        if (s[0] > '9') goto L_badver;
+        if (s[1] != '.') goto L_badver;
+        if (s[2] < '0') goto L_badver;
+        if (s[2] > '9') goto L_badver;
+        if (s[3] < '0') goto L_badver;
+        if (s[3] > '9') goto L_badver;
+        {
+            s32 cur = (s[0] - '0') * 100 + (s[2] - '0') * 10 + (s[3] - '0');
+            s32 req = (ver[0] - '0') * 100 + (ver[2] - '0') * 10 + (ver[3] - '0');
+            if (cur < req) {
+                sce_paf_private_printf(D_0002978C);
+                return 2;
+            }
+        }
+        goto L_verok;
+    L_badver:
+        return 1;
+    L_verok:;
+    }
+    if (parental == 0) {
+        return 3;
+    }
+    s32 level;
+    err = func_00003CCC(sfo, D_0002979C, &level);
+    if (err != 0) {
+        if (err != (s32)0x80120005) {
+            return 1;
+        }
+        level = 0;
+    }
+    RegEF3D reg;
+    sceVshCommonUtil_2ACAD845(&reg, D_000297AC);
+    s32 sysLevel;
+    err = sceVshCommonUtil_63FFE887(&reg, D_000297C0, &sysLevel);
+    if (err != 0) {
+        sce_paf_private_printf(D_000297D8, err);
+        sysLevel = 0;
+    }
+    if (level > 0 && sysLevel > 0 && sysLevel < level) {
+        sceVshCommonUtil_98E57F6D(&reg);
+        return 4;
+    }
+    sceVshCommonUtil_98E57F6D(&reg);
+    return 0;
+}
 
 extern "C" s32 vsh_EF3DAF7D(const char *path, const char *expectedCat) {
     void *sfo;
