@@ -421,7 +421,54 @@ void func_00015014(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
+#if FW_VERSION == 100
+struct Wid15078 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual s32 v58(vec4 *); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70(); virtual s32 v74(s32, vec4 *); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual s32 v94(s32, vec4 *);
+    u8 pad4[0x320];
+    float unk324;
+};
+
+struct Mgr15078 {
+    u8 pad0[0x34];
+    Wid15078 *w34;
+    u8 pad38[0x4C];
+    Wid15078 *w84;
+    Wid15078 *w88;
+    u8 pad8C[0x18];
+    float fA4;
+};
+
+extern "C" void func_00015078(Wid15078 *w) {
+    vec4 v;
+    if (D_00045B60 == 0) return;
+    w->v94(0x12, &v);
+    Wid15078 *w34 = ((Mgr15078 *) D_00045B60)->w34;
+    if (w34 == 0) return;
+    v.y = ((Mgr15078 *) D_00045B60)->fA4;
+    v.x = v.x + 3.0f + 3.0f + 21.0f + 3.0f + 0.0f;
+    w34->v58(&v);
+    ((paf::PhHandler *) w34)->KillTimerCB(0x1000004);
+    if (((Mgr15078 *) D_00045B60)->w84 != 0) {
+        float nx = (v.x - 0.0f) + 30.0f;
+        if (((Mgr15078 *) D_00045B60)->w88 != 0) {
+            v.y = ((Mgr15078 *) D_00045B60)->w88->unk324;
+        }
+        v.x = nx;
+        ((Mgr15078 *) D_00045B60)->w84->v74(0x12, &v);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00015078);
+#endif
 
 #if FW_VERSION == 100
 struct Widget1518C {
