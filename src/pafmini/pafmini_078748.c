@@ -4361,7 +4361,133 @@ extern "C" s32 func_00088B74(S_88A00 *p, N_88B74 *n, s32 r) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00088B74);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+struct FontEnt_9EA14;
+extern "C" {
+extern const float D_00107FE0;
+char *sce_paf_private_strncat(char *, const char *, u32);
+s32 func_000A3AEC(void *, u32, u32 *, u32 *);
+s32 func_0009EE28(u8 *, s32 *);
+s32 func_0009EE88(u8 *, u8 *, s32);
+}
+
+struct FontParams_9EA14 {
+    void *userData;
+    u32 numFonts;
+    void *cache;
+    void *(*allocFn)(void *, u32);
+    void (*freeFn)(void *, void *);
+    void *f14;
+    void *f18;
+    void *f1C;
+    void *f20;
+    void *f24;
+    void *f28;
+};
+
+struct FontSlot_9EA14 {
+    u8 f00;
+    u8 pad01[3];
+    FontEnt_9EA14 *f04;
+    u8 pad08[0x44];
+};
+
+struct FontEnt_9EA14 {
+    u8 pad00[0x44];
+    u32 f44;
+    u8 pad48[4];
+    u8 f4C;
+    u8 f4D;
+    u8 pad4E[0x192];
+    void *f1E0[6];
+    void *f1F8;
+    u32 pad1FC;
+};
+
+struct FontLib_9EA14 {
+    FontParams_9EA14 params;
+    FontSlot_9EA14 *slots;
+    FontEnt_9EA14 *ents;
+    u16 f34;
+    u16 f36;
+    float hRes;
+    float vRes;
+    s32 numSysFonts;
+    void *sysFonts;
+    u16 f48;
+    u16 f4A;
+};
+
+extern "C" s32 func_0009EA14(s32 params_, s32 errOut_) {
+    const FontParams_9EA14 *params = (const FontParams_9EA14 *) params_;
+    u32 *errOut = (u32 *) errOut_;
+    u32 hRes = 0;
+    u32 vRes = 0;
+    if (((u8 *) &D_0010EF7C)[0] == 0) {
+        func_000A3AEC((char *) &D_0010EF7C, 0x40, &hRes, &vRes);
+        sce_paf_private_strncat((char *) &D_0010EF7C, "/", 1);
+    }
+    *errOut = 0;
+    if (params->allocFn == 0 || params->freeFn == 0) {
+        *errOut = 0x80460003;
+        return 0;
+    }
+    FontLib_9EA14 *lib = (FontLib_9EA14 *) params->allocFn(params->userData, sizeof(FontLib_9EA14));
+    if (lib == 0) {
+        *errOut = 0x80460001;
+        return 0;
+    }
+    lib->params = *params;
+    if (lib->params.numFonts >= 10) {
+        lib->params.numFonts = 9;
+    }
+    lib->hRes = (hRes != 0) ? (float) hRes : D_00107FE0;
+    lib->vRes = (vRes != 0) ? (float) vRes : D_00107FE0;
+    lib->f48 = 0x5F;
+    lib->slots = (FontSlot_9EA14 *) lib->params.allocFn(lib->params.userData, lib->params.numFonts * sizeof(FontSlot_9EA14));
+    if (__builtin_expect(lib->slots == 0, 0)) {
+        lib->params.freeFn(params->userData, lib);
+        *errOut = 0x80460001;
+        return 0;
+    }
+    lib->ents = (FontEnt_9EA14 *) lib->params.allocFn(lib->params.userData, lib->params.numFonts * sizeof(FontEnt_9EA14));
+    if (__builtin_expect(lib->ents == 0, 0)) {
+        lib->params.freeFn(params->userData, lib->slots);
+        lib->params.freeFn(params->userData, lib);
+        *errOut = 0x80460001;
+        return 0;
+    }
+    lib->numSysFonts = -1;
+    lib->f36 = 0;
+    lib->f34 = 0;
+    lib->sysFonts = 0;
+    func_0009EE28((u8 *) lib, (s32 *) errOut);
+    if (lib->numSysFonts > 0) {
+        lib->sysFonts = lib->params.allocFn(lib->params.userData, lib->numSysFonts * 0xA8);
+        if (__builtin_expect(lib->sysFonts == 0, 0)) {
+            *errOut = 0x80460001;
+            return 0;
+        }
+        *errOut = func_0009EE88((u8 *) lib, (u8 *) lib->sysFonts, lib->numSysFonts);
+    }
+    for (u32 i = 0; i < lib->params.numFonts; i++) {
+        FontSlot_9EA14 *sl = (FontSlot_9EA14 *) (i * sizeof(FontSlot_9EA14) + (u32) lib->slots);
+        sl->f00 = 0;
+        sl->f04 = 0;
+        lib->ents[i].f4C = 0;
+        lib->ents[i].f4D = 0;
+        lib->ents[i].f44 = 0;
+        lib->ents[i].f1E0[0] = 0;
+        lib->ents[i].f1E0[1] = 0;
+        lib->ents[i].f1E0[2] = 0;
+        lib->ents[i].f1E0[3] = 0;
+        lib->ents[i].f1E0[4] = 0;
+        lib->ents[i].f1E0[5] = 0;
+        lib->ents[i].f1F8 = 0;
+    }
+    return (s32) lib;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009EA14);
 #endif
 
@@ -4501,7 +4627,28 @@ extern "C" s32 func_0009ED68(Obj9ED68 *self, float f0, float f1) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009EE28);
+extern "C" s32 func_000A4078(void);
+struct Lib_9EE28 {
+    u8 pad00[0x40];
+    s32 num40;
+};
+extern "C" s32 func_0009EE28(u8 *lib_raw, s32 *err) {
+    Lib_9EE28 *lib = (Lib_9EE28 *)lib_raw;
+    s32 ret = 0;
+    *err = 0;
+    if (lib == 0) {
+        *err = 0x80460002;
+    } else {
+        s32 n = lib->num40;
+        if (n >= 0) {
+            ret = n;
+        } else {
+            lib->num40 = func_000A4078();
+            ret = lib->num40;
+        }
+    }
+    return ret;
+}
 
 struct ItemA8_DF0 {
     u32 w[0xA8 / 4];
@@ -5333,7 +5480,9 @@ INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107F68);
 
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107F84);
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107F90);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

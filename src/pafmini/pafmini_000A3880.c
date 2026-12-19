@@ -375,7 +375,115 @@ extern "C" s32 func_000A41B4(s32 a) {
     return (v[0] << 0x18) | (v[2] << 0x10) | (v[4] << 8) | v[6];
 }
 
+#if FW_VERSION == 100
+extern "C" s32 sceIoGetstat(const void *, void *);
+
+struct Stat_A41FC {
+    u32 mode;
+    u32 attr;
+    s64 size;
+    u8 pad10[0x50];
+};
+
+struct MemStream_A41FC {
+    u32 size00;
+    u32 pos04;
+    void *ptr08;
+};
+
+struct Lib_A41FC {
+    void *arg0;
+    u8 pad04[0x8];
+    void *(*alloc0C)(void *, u32);
+    void (*free10)(void *, void *);
+    void *(*open14)(void *, const char *, s32 *);
+};
+
+extern "C" void *func_000A41FC(Lib_A41FC *lib, u32 mode, const char *path, void *buf, u32 size, s32 *err) {
+    Stat_A41FC st;
+    void *ret;
+    switch (mode) {
+    case 4: {
+        MemStream_A41FC *m = (MemStream_A41FC *)lib->alloc0C(lib->arg0, 0xC);
+        if (m == 0) {
+            *err = 0x80460005;
+            return 0;
+        }
+        m->ptr08 = buf;
+        m->size00 = size;
+        m->pos04 = 0;
+        return m;
+    }
+    case 2: {
+        if (lib->open14 == 0) {
+            *err = 0x80460005;
+            return 0;
+        }
+        ret = lib->open14(lib->arg0, path, err);
+        break;
+    }
+    case 1:
+    case 3: {
+        s32 opened = 0;
+        *err = 0;
+        if (sceIoGetstat((void *)path, &st) != 0) {
+            *err = 0x80460005;
+            return 0;
+        }
+        MemStream_A41FC *m = (MemStream_A41FC *)lib->alloc0C(lib->arg0, (u32)st.size + 0xC);
+        if (m == 0) {
+            *err = 0x80460005;
+            return 0;
+        }
+        s32 fd = sceIoOpen((void *)path, 1, 0);
+        if (fd < 0) {
+            *err = 0x80460005;
+            ret = 0;
+        } else {
+            ret = (void *)fd;
+            opened = 1;
+        }
+        if (*err == 0) {
+            u32 n = (u32)sceIoRead((s32)ret, (u8 *)m + 0xC, (u32)st.size);
+            if ((s64)n < st.size) {
+                *err = 0x80460005;
+            } else {
+                *err = 0;
+            }
+        }
+        if (opened != 0) {
+            if (sceIoClose((s32)ret) < 0) {
+                *err = 0x80460005;
+            }
+        }
+        if (*err != 0) {
+            lib->free10(lib->arg0, m);
+            *err = 0x80460005;
+            return 0;
+        }
+        m->ptr08 = (u8 *)m + 0xC;
+        m->size00 = (u32)st.size;
+        m->pos04 = 0;
+        return m;
+    }
+    case 0:
+    default: {
+        s32 fd = sceIoOpen((void *)path, 1, 0);
+        if (fd < 0) {
+            *err = 0x80460005;
+            ret = 0;
+        } else {
+            *err = 0;
+            ret = (void *)fd;
+        }
+        break;
+    }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000A3880", func_000A41FC);
+#endif
 
 struct Cb4430 { s32 a0; char pad[0xC]; void (*f10)(s32, s32); s32 pad2; s32 (*f18)(s32, s32); };
 
