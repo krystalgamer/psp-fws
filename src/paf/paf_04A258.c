@@ -2401,16 +2401,39 @@ INCLUDE_RODATA("nonmatchings/paf_04A258", D_001716C0);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004CAB4);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_04A258", func_0004CB9C);
-
 #if FW_VERSION == 100
+extern "C" s32 func_00066EC8(void *, s32, void *, s32, s32 *);
+extern "C" void func_00037D88(s32);
 struct Decoder_4CCB0 {
-    virtual void unk0();
+    virtual s32 Open(s32, s32, s32, s32, s32, s32);
     virtual s32 Setup(s32, s32, s32, s32, s32);
     virtual void unk2();
     virtual void Destroy();
 };
 extern "C" Decoder_4CCB0 *func_0003DDD0(s32, s32, s32);
+
+extern "C" s32 func_0004CB9C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    u8 hdr[0x10];
+    s32 dummy;
+    void *p = *(void **)a0;
+    if (func_00066EC8(p, a1, hdr, 0x10, &dummy)) {
+        Decoder_4CCB0 *d = func_0003DDD0((s32)hdr, 0x10, a3);
+        if (d != 0) {
+            if (!d->Open(a0, a1, a2, a4, a5, a6)) {
+                d->Destroy();
+                d = 0;
+            }
+        }
+        return (s32)d;
+    }
+    func_00037D88(5);
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_04A258", func_0004CB9C);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_0004CCB0(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     Decoder_4CCB0 *dec = func_0003DDD0(a, b, c);
     if (dec != 0 && dec->Setup(a, b, d, e, f) == 0) {
