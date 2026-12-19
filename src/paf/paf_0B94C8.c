@@ -48,7 +48,32 @@ extern "C" s32 func_000B981C(ObjB981C *self, float f0, float f1) {
 #else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B981C);
 #endif
+#if FW_VERSION == 100
+extern "C" s32 func_000BEB2C(void);
+struct Lib_B98DC {
+    u8 pad00[0x40];
+    s32 num40;
+};
+extern "C" s32 func_000B98DC(u8 *lib_raw, s32 *err) {
+    Lib_B98DC *lib = (Lib_B98DC *)lib_raw;
+    s32 ret = 0;
+    *err = 0;
+    if (lib == 0) {
+        *err = 0x80460002;
+    } else {
+        s32 n = lib->num40;
+        if (n >= 0) {
+            ret = n;
+        } else {
+            lib->num40 = func_000BEB2C();
+            ret = lib->num40;
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B98DC);
+#endif
 #if FW_VERSION == 100
 struct ItemA8_BE8A4 {
     u32 w[0xA8 / 4];

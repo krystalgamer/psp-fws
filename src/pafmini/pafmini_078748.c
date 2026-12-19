@@ -4501,7 +4501,28 @@ extern "C" s32 func_0009ED68(Obj9ED68 *self, float f0, float f1) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009EE28);
+extern "C" s32 func_000A4078(void);
+struct Lib_9EE28 {
+    u8 pad00[0x40];
+    s32 num40;
+};
+extern "C" s32 func_0009EE28(u8 *lib_raw, s32 *err) {
+    Lib_9EE28 *lib = (Lib_9EE28 *)lib_raw;
+    s32 ret = 0;
+    *err = 0;
+    if (lib == 0) {
+        *err = 0x80460002;
+    } else {
+        s32 n = lib->num40;
+        if (n >= 0) {
+            ret = n;
+        } else {
+            lib->num40 = func_000A4078();
+            ret = lib->num40;
+        }
+    }
+    return ret;
+}
 
 struct ItemA8_DF0 {
     u32 w[0xA8 / 4];
