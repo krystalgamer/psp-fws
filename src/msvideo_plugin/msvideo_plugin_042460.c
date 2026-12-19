@@ -3039,7 +3039,156 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003A440);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_000484CC);
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" s32 func_00046694(void *, u32, void *);
+extern "C" void func_0005D5C4(void *);
+struct Top4878C {
+    u32 moovSize;
+    u32 moovType;
+    u32 m08;
+    u32 mvhdSize;
+    u8 pad10[0x7C];
+    void *moovSelf;
+    u32 m90;
+    void *usmt;
+    u32 profSize;
+    u32 profType;
+    u32 profUuid[4];
+    u8 profVer;
+    u8 profFlags[3];
+    u8 padB4[0x18];
+    u32 ftypSize;
+};
+struct Stream4878C {
+    s32 fd;
+    u32 err;
+};
+
+extern "C" s32 func_0004878C(s32 self_in, s32 flags_in, s32 st_in) {
+    Top4878C *self = (Top4878C *) self_in;
+    u32 flags = (u32) flags_in;
+    Stream4878C *st = (Stream4878C *) st_in;
+    u32 uuid[4];
+    u8 ver;
+    u32 rem = func_00018B7C(st->fd);
+    u32 boxSize;
+    u32 i;
+    s32 r;
+    while (rem >= 8) {
+        boxSize = func_000590D0((s32) st);
+        if (boxSize < 8) {
+            func_0004912C(0x736D666D, 1, (void *) st);
+            return 0;
+        }
+        u32 boxType = func_000590D0((s32) st);
+        if (rem < boxSize) {
+            func_0004912C(boxType, 1, (void *) st);
+            boxSize = rem;
+        }
+        u32 nextPos = func_000189C8(st->fd) + boxSize - 8;
+        switch (boxType) {
+        case 0x66747970:
+            if ((flags & 1) == 0) {
+                func_0003A1CC(st->fd, nextPos);
+                if (self->ftypSize != 0) {
+                    func_0004912C(0x66747970, 8, (void *) st);
+                }
+            } else if (boxSize < 16) {
+                func_0004912C(0x66747970, 0x20000000, (void *) st);
+            } else {
+                r = func_00046510((struct Ftyp46510 *) &self->ftypSize, &rem, &boxSize, (s32 *) st);
+                if (r != 0x5001) {
+                    flags -= 1;
+                }
+            }
+            break;
+        case 0x6D6F6F76:
+            if ((flags & 0xC) == 0) {
+                func_0003A1CC(st->fd, nextPos);
+                if (self->moovSize != 0) {
+                    func_0004912C(0x6D6F6F76, 8, (void *) st);
+                }
+            } else {
+                self->moovSize = boxSize;
+                self->moovType = boxType;
+                self->moovSelf = self;
+                r = func_00045164((Moov45164 *) self, boxSize - 8, flags & 0xC, (Stream45164 *) st);
+                if (r == 0x5001) {
+                    return 0x5001;
+                }
+                if (self->mvhdSize == 0 && self->usmt == NULL) {
+                    func_0005D5C4(self);
+                    self->moovSize = 0;
+                    self->moovType = 0;
+                    self->moovSelf = NULL;
+                }
+                flags &= ~0xCu;
+            }
+            break;
+        case 0x75756964:
+            if (boxSize < 24) {
+                func_0004912C(0x75756964, 0x20000000, (void *) st);
+                return 0;
+            }
+            for (i = 0; i < 4; i++) {
+                uuid[i] = func_000590D0((s32) st);
+            }
+            if (uuid[1] == 0x21D24FCE && uuid[2] == 0xBB88695C && uuid[3] == 0xFAC9C740 && uuid[0] == 0x50524F46) {
+                if ((flags & 2) == 0) {
+                    func_0003A1CC(st->fd, nextPos);
+                    if (self->profSize != 0) {
+                        func_0004912C(boxType, 8, (void *) st);
+                    }
+                } else if (boxSize < 12) {
+                    func_0004912C(boxType, 0x20000000, (void *) st);
+                } else {
+                    func_00059210((s32 *) &ver, 1, (s32) st);
+                    if (ver != 0) {
+                        func_0003A1CC(st->fd, nextPos);
+                    } else if (boxSize < 32) {
+                        func_0004912C(self->profType, 0x20000000, (void *) st);
+                        return 0;
+                    } else {
+                        self->profSize = boxSize;
+                        self->profType = boxType;
+                        for (i = 0; i < 4; i++) {
+                            self->profUuid[i] = uuid[i];
+                        }
+                        self->profVer = ver;
+                        func_00059210((s32 *) self->profFlags, 3, (s32) st);
+                        flags -= 2;
+                        u32 cnt = func_000590D0((s32) st);
+                        r = func_00046694(&self->profSize, cnt, st);
+                        st->err &= 0xE000000B;
+                        if (r != 0) {
+                            return 0x5001;
+                        }
+                    }
+                }
+            } else {
+                func_0003A1CC(st->fd, nextPos);
+            }
+            break;
+        default:
+            func_0003A1CC(st->fd, nextPos);
+            break;
+        }
+        if ((st->err & 0xE0000000) != 0) {
+            return 0x5001;
+        }
+        if (flags == 0) {
+            return 0;
+        }
+        r = func_000189C8(st->fd);
+        if ((u32) r < nextPos) {
+            func_0004912C(boxType, 1, (void *) st);
+            func_0003A1CC(st->fd, nextPos);
+        }
+        rem -= boxSize;
+    }
+    return 0;
+}
+#elif FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004878C);
 #endif
 
