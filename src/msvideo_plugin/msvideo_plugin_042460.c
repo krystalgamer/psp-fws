@@ -4823,7 +4823,83 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004CA9C);
 
 #if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004CB20);
+#endif
 
+#if FW_VERSION == 100
+struct Sub4CD8C {
+    u8 pad0[0x24];
+    u32 m24;
+    u32 m28;
+    u8 pad2C[0x8];
+    u32 m34;
+};
+struct Obj4CD8C {
+    u8 pad0[0x108];
+    Sub4CD8C *m108;
+};
+
+extern "C" s32 func_0004CD8C(Obj4CD8C *self, u32 sample, s32 dir, u32 *outSample, u32 *outDelta, u32 *a5) {
+    Sub4CD8C *sub = self->m108;
+    if (sub == NULL) {
+        return 7;
+    }
+    if (sample < sub->m34) {
+        return 0x2009;
+    }
+    if ((sample == 0) && (dir == 0)) {
+        return 0x100D;
+    }
+    if (sub->m24 == 1) {
+        if (sample + 1 > sub->m28) {
+            return 0x2009;
+        }
+    }
+    u32 t0, dur, isSync, t1;
+    s32 r = func_0004BFF4((s32) self, sample, (s32) &t0, (s32) &dur, 1);
+    if (r != 0) {
+        return r;
+    }
+    u32 i;
+    if (dir == 0) {
+        for (i = 0; i < sample; i++) {
+            u32 idx = sample - 1 - i;
+            r = func_0004CA9C((s32) self, idx, (s32) &isSync, (s32) a5);
+            if (r != 0) {
+                return r;
+            }
+            if (isSync == 1) {
+                *outSample = idx;
+                r = func_0004C088((s32) self, idx, (s32 *) &t1, (s32) &dur);
+                if (r != 0) {
+                    return r;
+                }
+                *outDelta = t0 - t1;
+                return 0;
+            }
+        }
+        return 0x2008;
+    } else {
+        for (i = sample + 1; ; i++) {
+            r = func_0004CA9C((s32) self, i, (s32) &isSync, (s32) a5);
+            if (r != 0) {
+                if (r == 0x2009) {
+                    return 0x2008;
+                }
+                return r;
+            }
+            if (isSync == 1) {
+                *outSample = i;
+                r = func_0004C088((s32) self, i, (s32 *) &t1, (s32) &dur);
+                if (r != 0) {
+                    return r;
+                }
+                *outDelta = t1 - t0;
+                return 0;
+            }
+        }
+    }
+}
+#elif FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004CD8C);
 #endif
 
