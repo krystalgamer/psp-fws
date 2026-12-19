@@ -499,7 +499,32 @@ extern "C" Mat4Persp func_0008C880(float t, float aspect, float a, float b) {
 }
 
 
+#if FW_VERSION == 100
+struct Mat4Frustum {
+    vec4 r0, r1, r2, r3;
+    Mat4Frustum(float m00, float m11, float m20, float m21, float m22, float m32)
+        : r0(m00, 0.0f, 0.0f, 0.0f),
+          r1(0.0f, m11, 0.0f, 0.0f),
+          r2(m20, m21, m22, -1.0f),
+          r3(0.0f, 0.0f, m32, 0.0f) {}
+};
+
+extern "C" Mat4Frustum func_0008C908(float l, float r, float b, float t, float n, float f) {
+    float ix = 1.0f / (r - l);
+    float iy = 1.0f / (t - b);
+    float iz = 1.0f / (f - n);
+    float m20 = (r + l) * ix;
+    float m21 = (t + b) * iy;
+    float m22 = -(f + n) * iz;
+    float m32 = (-2.0f * f * n) * iz;
+    float n2 = n + n;
+    float m00 = n2 * ix;
+    float m11 = n2 * iy;
+    return Mat4Frustum(m00, m11, m20, m21, m22, m32);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008C908);
+#endif
 
 struct Mat4Ortho {
     vec4 r0, r1, r2, r3;
