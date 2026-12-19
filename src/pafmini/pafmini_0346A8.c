@@ -1618,7 +1618,77 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000559E8);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhSPrim6RenderEPKNS_8PhWidgetERK4vec4);
 
+#if FW_VERSION == 100
+extern "C" {
+vec4 func_000A4B28(void *, vec4 *);
+void sceGumPushMatrix(void);
+void sceGumPopMatrix(void);
+void sceGumStoreMatrix(void *);
+void sceGuSpriteMode(s32, s32, s32, s32);
+void sceGuDrawSprite(s32, s32, s32, s32, s32, s32, s32);
+}
+
+struct Tex_SP {
+    u8 pad[0x18];
+    s32 w18;
+    s32 h1C;
+};
+
+struct SPrim_SP {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28();
+    virtual void v2C(const paf::PhWidget *);
+    u32 flags04;
+    void *render08;
+    u8 b0C;
+    u8 pad0D[3];
+    float alpha10;
+    u8 pad14[0x1C];
+    vec4 size30;
+    vec4 col40;
+    vec4 uv50;
+    u8 pad60[4];
+    Tex_SP *tex64;
+};
+
+extern "C" s32 _ZN3paf7PhSPrim6SpriteEPKNS_8PhWidgetEiiRK4vec4(SPrim_SP *self, const paf::PhWidget *w, s32 scrW, s32 scrH, const vec4 &inCol) {
+    if (!self->b0C) {
+        return 1;
+    }
+    vec4 col = func_000A4B28((void *)&inCol, &self->col40);
+    col.w *= self->alpha10;
+    if (col.w < 0.03f) {
+        return 1;
+    }
+    u32 abgr = (s32)(col.x * 255.0f);
+    abgr |= ((s32)(col.y * 255.0f) << 8);
+    abgr |= ((s32)(col.z * 255.0f) << 16);
+    abgr |= ((s32)(col.w * 255.0f) << 24);
+    func_000F6390(abgr);
+    if (((s32 (*)(void *, void *))func_0003D330)(self->render08, &self->tex64) == 0) {
+        return -1;
+    }
+    sceGumPushMatrix();
+    self->v2C(w);
+    float mat[16];
+    sceGumStoreMatrix(mat);
+    vec4 pt(-0.5f, 0.5f, 0.0f, 1.0f);
+    vec4 out;
+    ((void (*)(vec4 *, const void *, const vec4 *))func_0008B328)(&out, mat, &pt);
+    pt = out;
+    float tw = (float)self->tex64->w18;
+    float th = (float)self->tex64->h1C;
+    s32 u0 = (s32)(tw * self->uv50.x);
+    s32 v0 = (s32)(th * self->uv50.y);
+    sceGuSpriteMode((s32)(tw * self->uv50.z), (s32)(th * self->uv50.w), (s32)self->size30.x, (s32)self->size30.y);
+    sceGuDrawSprite((s32)pt.x + scrW / 2, (s32)(-pt.y) + scrH / 2, (s32)pt.z, u0, v0, 0, 0);
+    sceGumPopMatrix();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhSPrim6SpriteEPKNS_8PhWidgetEiiRK4vec4);
+#endif
 
 #if FW_VERSION == 100
 struct R0003DD14 { float a, b, c, d[3], pad[2]; };
