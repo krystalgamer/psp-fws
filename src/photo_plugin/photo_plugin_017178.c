@@ -3394,32 +3394,7 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023C40);
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023C50);
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023C68);
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023C84);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00022E70);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00022E94);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00022EA0);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00022EC0);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023CC4);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023CE0);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023CF8);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023D1C);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023D38);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023DE0);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E04);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E28);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E34);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E4C);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E60);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E74);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E88);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023EA4);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023EBC);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F0C);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F20);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F34);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F54);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F74);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F90);
-/* D_00023108 is emitted by func_0000E974 below; D_00023FA4..D_000308D0 follow it */
+/* D_00022E70 is emitted by func_0000BAA4 below; D_00022E94..D_00023F90 follow it */
 #else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000B154);
 #endif
@@ -3563,7 +3538,112 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000BE68);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000BAA4);
+struct SelfBAA4 {
+    s32 unk0;
+    s32 unk4;
+    ItemB154 *item;
+    paf::PhWidget *w;
+    s32 unk10;
+};
+
+extern "C" void func_0000BAA4(s32 status, void *img_, void *self_) {
+    Image67FC *img = (Image67FC *) img_;
+    SelfBAA4 *self = (SelfBAA4 *) self_;
+    if (status == 0 && img != 0) {
+        self->unk10 = 0;
+        ImgBuf67FC ibuf = _ZN3paf5Image8ToBufferEb(img, true);
+
+        const ImgInfo67FC *info = &img->info2C;
+        paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
+        void *pool = *(void **) ((u8 *) D_00031B30 + 0x1B4);
+        paf::ImageExtent ext = info->ext;
+        _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
+            surf, pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
+
+        ImageOrder order = info->order;
+        s32 pitch = _ZNK3paf11SurfaceBase13PixelsToBytesEi(surf, img->GetSize().w);
+        _ZN3paf7Surface4CopyEiPKv10ImageOrderi(surf, 0, ibuf.ptr, order, pitch);
+
+        s32 idx = func_0000B720(self);
+        {
+            paf::PhWidget *w = self->w;
+            w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(surf), (idx << 16) | 1);
+        }
+        {
+            paf::PhWidget *w = self->w;
+            w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_000304B4), idx << 16);
+        }
+
+        if (self->item != 0) {
+            vec4 v1;
+            vec4 v2;
+            switch (self->item->v20()) {
+            case 0:
+            case 1:
+            default:
+                v1 = vec4(0.0f, 0.0f, 1.0f, 1.0f);
+                v2.x = 0.0f; v2.y = 0.0f; v2.z = 0.0f; v2.w = 0.0f;
+                break;
+            case 3:
+                v1 = vec4(0.0f, 0.0f, 1.0f, 1.0f);
+                v2.x = 2.0f; v2.y = 2.0f; v2.z = 2.0f; v2.w = 2.0f;
+                break;
+            case 8:
+                v1 = vec4(0.0f, 0.0f, 1.0f, 1.0f);
+                v2.x = 3.0f; v2.y = 3.0f; v2.z = 3.0f; v2.w = 3.0f;
+                break;
+            case 2:
+                v1 = vec4(1.0f, 0.0f, -1.0f, 1.0f);
+                v2.x = 0.0f; v2.y = 0.0f; v2.z = 0.0f; v2.w = 0.0f;
+                break;
+            case 4:
+                v1 = vec4(1.0f, 0.0f, -1.0f, 1.0f);
+                v2.x = 2.0f; v2.y = 2.0f; v2.z = 2.0f; v2.w = 2.0f;
+                break;
+            case 5:
+                v1 = vec4(1.0f, 0.0f, -1.0f, 1.0f);
+                v2.x = 1.0f; v2.y = 1.0f; v2.z = 1.0f; v2.w = 1.0f;
+                break;
+            case 6:
+                v1 = vec4(0.0f, 0.0f, 1.0f, 1.0f);
+                v2.x = 1.0f; v2.y = 1.0f; v2.z = 1.0f; v2.w = 1.0f;
+                break;
+            case 7:
+                v1 = vec4(1.0f, 0.0f, -1.0f, 1.0f);
+                v2.x = 3.0f; v2.y = 3.0f; v2.z = 3.0f; v2.w = 3.0f;
+                break;
+            }
+            self->w->vfunc84(idx << 16, 0x17, v1);
+            self->w->vfunc84(idx << 16, 0x18, v2);
+        }
+    }
+}
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00022E94);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00022EA0);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00022EC0);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023CC4);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023CE0);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023CF8);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023D1C);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023D38);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023DE0);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E04);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E28);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E34);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E4C);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E60);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E74);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E88);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023EA4);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023EBC);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F0C);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F20);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F34);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F54);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F74);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F90);
+/* D_00023108 is emitted by func_0000E974 below; D_00023FA4..D_000308D0 follow it */
 
 // symbol: func_0000BEE8
 extern "C" void func_0000BEE8(void);

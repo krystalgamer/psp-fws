@@ -1195,8 +1195,7 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00031264);
 INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_0003128C);
 INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_000312B0);
 INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_000312DC);
-INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00023CFC);
-INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00031318);
+/* D_00023CFC is emitted by func_00016250 below; D_00031318 follows it */
 #else
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00025028);
 #endif
@@ -1299,7 +1298,90 @@ void PhPlaneListInit(PhPlaneList *o) {
     o->list = func_00027600(o->plane, 0x34, 0x34, 0, (void *) func_00016250, o, 1);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00016250);
+struct Self16250 {
+    s32 unk0;
+    s32 unk4;
+    Item25028 *item;
+    paf::PhWidget *w;
+    s32 idx;
+    s32 unk14;
+};
+
+extern const char D_000312DC[];
+
+extern "C" void func_00016250(s32 status, void *img_, void *self_) {
+    Image25028 *img = (Image25028 *) img_;
+    Self16250 *self = (Self16250 *) self_;
+    if (status == 0 && img != 0) {
+        self->unk14 = 0;
+        ImgBuf25028 ibuf = _ZN3paf5Image8ToBufferEb(img, true);
+
+        const ImgInfo25028 *info = &img->info2C;
+        paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
+        void *pool = *(void **) ((u8 *) D_00031B30 + 0x1B4);
+        paf::ImageExtent ext = info->ext;
+        _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
+            surf, pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
+
+        ImageOrder order = info->order;
+        s32 pitch = _ZNK3paf11SurfaceBase13PixelsToBytesEi(surf, img->GetSize().w);
+        _ZN3paf7Surface4CopyEiPKv10ImageOrderi(surf, 0, ibuf.ptr, order, pitch);
+
+        {
+            paf::PhWidget *w = self->w;
+            w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(surf), (self->idx << 16) | 1);
+        }
+        {
+            paf::PhWidget *w = self->w;
+            w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_000312DC), self->idx << 16);
+        }
+
+        if (self->item != 0) {
+            vec4 v1;
+            vec4 v2;
+            switch (self->item->v20()) {
+            case 0:
+            case 1:
+            default:
+                v1 = vec4(0.0f, 0.0f, 1.0f, 1.0f);
+                v2.x = 0.0f; v2.y = 0.0f; v2.z = 0.0f; v2.w = 0.0f;
+                break;
+            case 3:
+                v1 = vec4(0.0f, 0.0f, 1.0f, 1.0f);
+                v2.x = 2.0f; v2.y = 2.0f; v2.z = 2.0f; v2.w = 2.0f;
+                break;
+            case 8:
+                v1 = vec4(0.0f, 0.0f, 1.0f, 1.0f);
+                v2.x = 3.0f; v2.y = 3.0f; v2.z = 3.0f; v2.w = 3.0f;
+                break;
+            case 2:
+                v1 = vec4(1.0f, 0.0f, -1.0f, 1.0f);
+                v2.x = 0.0f; v2.y = 0.0f; v2.z = 0.0f; v2.w = 0.0f;
+                break;
+            case 4:
+                v1 = vec4(1.0f, 0.0f, -1.0f, 1.0f);
+                v2.x = 2.0f; v2.y = 2.0f; v2.z = 2.0f; v2.w = 2.0f;
+                break;
+            case 5:
+                v1 = vec4(1.0f, 0.0f, -1.0f, 1.0f);
+                v2.x = 1.0f; v2.y = 1.0f; v2.z = 1.0f; v2.w = 1.0f;
+                break;
+            case 6:
+                v1 = vec4(0.0f, 0.0f, 1.0f, 1.0f);
+                v2.x = 1.0f; v2.y = 1.0f; v2.z = 1.0f; v2.w = 1.0f;
+                break;
+            case 7:
+                v1 = vec4(1.0f, 0.0f, -1.0f, 1.0f);
+                v2.x = 3.0f; v2.y = 3.0f; v2.z = 3.0f; v2.w = 3.0f;
+                break;
+            }
+            self->w->vfunc84(self->idx << 16, 0x17, v1);
+            self->w->vfunc84(self->idx << 16, 0x18, v2);
+        }
+    }
+}
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00031318);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00025F14);
 

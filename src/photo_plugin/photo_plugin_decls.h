@@ -2153,7 +2153,7 @@ extern "C" s32 func_00027600(s32 plane, s32 w, s32 h, u8 d, void *cb, void *arg,
 #else
 extern "C" s32 func_00027600(s32 plane, s32 w, s32 h, s32 d, void *cb, void *arg, s32 f);
 #endif
-extern "C" void func_00016250(void);
+extern "C" void func_00016250(s32, void *, void *);
 struct PhPlaneList {
     s32 unk0;
     s32 unk4;
@@ -2752,7 +2752,7 @@ struct PhBrowse {
     s32 view;                   /* +0x10 */
 };
 void PhBrowseOpenFirst(PhBrowse *b) __asm__("func_0000BD04");
-void func_0000BAA4(void);
+void func_0000BAA4(s32, void *, void *);
 #endif
 
 #ifdef __cplusplus
