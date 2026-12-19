@@ -801,7 +801,171 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00063900);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00063930);
 
+#if FW_VERSION == 100
+struct Self195FC {
+    u8 pad0[0x14];
+    paf::PhWidget *f14;
+    u8 pad18[0x8];
+    s32 f20;
+    paf::PhWidget *f24;
+    paf::PhWidget *f28;
+    paf::PhWidget *f2C;
+    paf::PhWidget *f30;
+    paf::PhWidget *f34;
+    paf::PhWidget *f38;
+    paf::PhWidget *f3C;
+    paf::PhWidget *f40;
+    paf::PhWidget *f44;
+    paf::PhWidget *f48;
+    paf::PhWidget *f4C;
+    paf::PhWidget *f50;
+    paf::PhWidget *f54;
+    paf::PhWidget *f58;
+    paf::PhWidget *f5C;
+    paf::PhWidget *f60;
+    paf::PhWidget *f64;
+    paf::PhWidget *f68;
+    paf::PhWidget *f6C;
+    u8 f70;
+    u8 pad71[3];
+    s32 f74;
+    s32 f78;
+    s32 f7C;
+};
+
+struct WgtCam195FC {
+    u8 pad0[0x1FE];
+    u8 f1FE;
+    u8 f1FF;
+};
+
+extern "C" {
+extern const char D_00063988[];
+extern const char D_000639A4[];
+extern const char D_000639B8[];
+extern const char D_000639CC[];
+extern const char D_000639E0[];
+extern const char D_000639F4[];
+extern const char D_00063A08[];
+extern const char D_00063A20[];
+extern const char D_00063A3C[];
+extern const char D_00063A5C[];
+extern const char D_00063A7C[];
+extern const char D_00063A9C[];
+extern const char D_00063AB8[];
+extern const char D_00063AD4[];
+extern const u16 D_00063AE8[];
+extern const u16 D_00063AEC[];
+extern const char D_00063AF0[];
+extern const char D_00063B08[];
+
+void func_0001B0D4(paf::PhWidget *, paf::PhEvent *, void *);
+void func_0001B1F4(s32, s32);
+void func_0001A698(void *, void *, u8 *);
+void func_0001B3AC(void);
+void func_00019E54(void *);
+s32 _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(paf::PhHandler *, s32, void (*)(paf::PhWidget *, paf::PhEvent *, void *), void *);
+void _ZN3paf8PhWidget13UpdateCamerasEv(paf::PhWidget *);
+void _ZN3paf10PhProgress11SetMaxValueEf(paf::PhWidget *, float);
+void _ZN3paf10PhProgress8SetValueEf(paf::PhWidget *, float);
+const char *_ZN3paf9PhNumSpin10WidgetTypeEv(void);
+const char *_ZN3paf6PhText10WidgetTypeEv(void);
+const char *_ZN3paf10PhProgress10WidgetTypeEv(void);
+}
+
+#define CAST_TYPE_195FC(fn, expr) \
+    ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(fn()) ? (paf::PhWidget *)(expr) : (paf::PhWidget *)0)
+
+extern "C" void func_000195FC(Self195FC *self) {
+    if (self->f20 == 0) {
+        return;
+    }
+    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f14, 0x10001, func_0001B0D4, self);
+    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f14, 0x10002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0001B1F4, self);
+    self->f28 = self->f14->FindChild("msvideo_jump_total_time", 0);
+    self->f24 = self->f14->FindChild("msvideo_time_jump", 0);
+    self->f2C = self->f14->FindChild("msvideo_time_jump_plane", 0);
+    self->f30 = self->f14->FindChild(D_00063988, 0);
+
+    self->f34 = CAST_TYPE_195FC(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_000639A4, 0));
+    if (self->f34 != NULL) {
+        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f34, 0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0001A698, self);
+    }
+    self->f38 = CAST_TYPE_195FC(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_000639B8, 0));
+    if (self->f38 != NULL) {
+        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f38, 0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0001A698, self);
+    }
+    self->f3C = CAST_TYPE_195FC(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_000639CC, 0));
+    if (self->f3C != NULL) {
+        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f3C, 0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0001A698, self);
+    }
+
+    self->f40 = self->f14->FindChild(D_000639E0, 0);
+    if (self->f40 != NULL) {
+        VWStrLocal_13FB0 s;
+        s.str.Assign(D_00063AE8);
+        self->f40->vfuncB0(&s.str, 0);
+    }
+    self->f44 = self->f14->FindChild(D_000639F4, 0);
+    if (self->f44 != NULL) {
+        VWStrLocal_13FB0 s;
+        s.str.Assign(D_00063AE8);
+        self->f44->vfuncB0(&s.str, 0);
+    }
+
+    self->f60 = self->f14->FindChild(D_00063A08, 0);
+    self->f64 = CAST_TYPE_195FC(_ZN3paf6PhText10WidgetTypeEv, self->f14->FindChild(D_00063A20, 0));
+    float maxVal = (float)(u32)func_00003F78((void *)self->f20);
+    self->f48 = CAST_TYPE_195FC(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_00063A3C, 0));
+    self->f4C = CAST_TYPE_195FC(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_00063A5C, 0));
+    self->f50 = CAST_TYPE_195FC(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_00063A7C, 0));
+
+    self->f54 = self->f14->FindChild(D_00063A9C, 0);
+    self->f58 = self->f14->FindChild(D_00063AB8, 0);
+    self->f5C = self->f14->FindChild(D_00063AD4, 0);
+    if (self->f54 != NULL) {
+        VWStrLocal_13FB0 s;
+        s.str.Assign(D_00063AE8);
+        self->f54->vfuncB0(&s.str, 0);
+    }
+    if (self->f58 != NULL) {
+        VWStrLocal_13FB0 s;
+        s.str.Assign(D_00063AE8);
+        self->f58->vfuncB0(&s.str, 0);
+    }
+    if (self->f5C != NULL) {
+        VWStrLocal_13FB0 s;
+        s.str.Assign(D_00063AEC);
+        self->f5C->vfuncB0(&s.str, 0);
+    }
+
+    self->f68 = CAST_TYPE_195FC(_ZN3paf10PhProgress10WidgetTypeEv, self->f14->FindChild(D_00063AF0, 0));
+    if (self->f68 != NULL) {
+        float curVal = (float)(u32)func_00004D58(self->f20);
+        _ZN3paf10PhProgress11SetMaxValueEf(self->f68, maxVal);
+        if (maxVal < curVal) {
+            curVal = maxVal;
+        }
+        _ZN3paf10PhProgress8SetValueEf(self->f68, curVal);
+    }
+
+    self->f6C = self->f14->FindChild(D_00063B08, 0);
+    if (self->f6C != NULL) {
+        WgtCam195FC *cam = (WgtCam195FC *)self->f6C;
+        cam->f1FE = 0;
+        cam->f1FF = 0;
+        _ZN3paf8PhWidget13UpdateCamerasEv((paf::PhWidget *)cam);
+    }
+
+    func_0000015C((s32)func_0001B3AC, (s32)self);
+    func_00019E54(self);
+    self->f74 = -1;
+    self->f70 = 0;
+    self->f7C = ((s32 (*)(void))func_00019E2C)();
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000195FC);
+#endif
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00063988);
 
