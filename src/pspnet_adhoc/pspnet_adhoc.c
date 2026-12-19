@@ -3375,7 +3375,157 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc", func_00003BE8);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", func_00003D9C);
 #endif
 
+#if FW_VERSION == 100
+struct mbuf_adhoc_u {
+    struct mbuf *m_next;
+    struct mbuf *m_nextpkt;
+    u8 *m_data;
+    s32 m_len;
+    s16 m_type;
+    s16 m_flags;
+    union {
+        struct {
+            struct ifnet *rcvif;
+            s32 len;
+            u32 csum_flags;
+        } pkthdr;
+        char databuf[16];
+    } u;
+};
+
+s32 ptpSendData(SceNetAdhocDesc *d, const void *data, s32 *len, u32 timeout, s32 nonblock) {
+    SceNetAdhocPtpPcb *pcb = (SceNetAdhocPtpPcb *)d->pcb;
+    s32 err = 0;
+    s32 orig = *len;
+    s32 rem;
+    u64 start;
+
+    if (orig < 0 || (orig != 0 && data == NULL))
+        return 0x80410705;
+
+    start = 0;
+    rem = orig;
+    while (rem > 0) {
+        s32 free_space;
+
+        if (d->flags & 0x8000) {
+            err = 0x8041070C;
+            break;
+        }
+        if (d->flags & 0x10) {
+            err = 0x80410708;
+            break;
+        }
+
+        free_space = pcb->snd.hiwat - pcb->snd.cc;
+        if (free_space < rem && (u32)free_space < pcb->snd.lowat) {
+            u32 wait_us;
+
+            if (nonblock & 1) {
+                err = 0x80410709;
+                break;
+            }
+            if (timeout != 0) {
+                u64 now;
+                if (start == 0)
+                    start = sceNetGetSystemClockUsec();
+                now = sceNetGetSystemClockUsec();
+                if (now - start >= (u64)timeout) {
+                    err = 0x80410715;
+                    break;
+                }
+                wait_us = timeout - (u32)(now - start);
+            } else {
+                wait_us = 0;
+            }
+            pcb->snd.flags |= 1;
+            err = _sce_pspnet_tsleep_usec(&pcb->snd, wait_us);
+            if (d->flags & 0x10)
+                err = 5;
+            if (d->flags & 1)
+                err = 0x20;
+            if (err != 0) {
+                switch (err) {
+                case 0xB:
+                    err = 0x80410715;
+                    break;
+                case 4:
+                    err = 0x80410719;
+                    break;
+                case 5:
+                    err = 0x80410708;
+                    break;
+                case 0x20:
+                    err = 0x80410707;
+                    break;
+                default:
+                    err = 0x80410002;
+                    break;
+                }
+                break;
+            }
+        } else {
+            s32 chunk;
+            struct mbuf *m;
+            struct mbuf_adhoc_u *mu;
+
+            if (rem < free_space) {
+                if ((u32)pcb->mss < (u32)rem)
+                    chunk = pcb->mss;
+                else
+                    chunk = rem;
+            } else {
+                if ((u32)pcb->mss < (u32)free_space)
+                    chunk = pcb->mss;
+                else
+                    chunk = free_space;
+            }
+
+            m = (struct mbuf *)sceNetMallocInternal(0x100);
+            if (m == NULL) {
+                err = 0x80410001;
+                break;
+            }
+            mu = (struct mbuf_adhoc_u *)m;
+            m->m_type = MT_DATA;
+            m->m_data = m->m_dat;
+            m->m_flags = M_PKTHDR;
+            m->m_next = NULL;
+            m->m_nextpkt = NULL;
+            mu->u.pkthdr.csum_flags = 0;
+
+            if ((u32)chunk > sizeof(m->m_dat)) {
+                MCLGET(m);
+                if (!(m->m_flags & M_EXT)) {
+                    sceNetMFree(m);
+                    err = 0x80410001;
+                    break;
+                }
+            }
+
+            adhocMemcpy(m->m_data, (const u8 *)data + (*len - rem), chunk);
+            mu->u.pkthdr.len = chunk;
+            mu->u.pkthdr.rcvif = NULL;
+            m->m_nextpkt = NULL;
+            m->m_len = chunk;
+            if (pcb->snd.last == NULL)
+                pcb->snd.first = m;
+            else
+                pcb->snd.last->m_nextpkt = m;
+            pcb->snd.last = m;
+            rem -= chunk;
+            pcb->snd.cc += mu->u.pkthdr.len;
+            ptpOutput(pcb, 0);
+            pcb->nsent++;
+        }
+    }
+
+    *len -= rem;
+    return err;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", ptpSendData);
+#endif
 
 s32 ptpRecvData(SceNetAdhocDesc *d, void *buf, s32 *len, u32 timeout, s32 nonblock) {
     SceNetAdhocPtpPcb *pcb;
