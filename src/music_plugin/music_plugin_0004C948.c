@@ -75,7 +75,55 @@ extern "C" s32 func_0004C958(Obj4C958 *self, s32 a1, s32 *err) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004C948", func_0004CA9C);
+extern "C" s32 func_0004CA9C(Obj4C958 *self, s32 a1, s32 *outErr) {
+    struct Obj4CA9C {
+        u8 pad0[0xF];
+        u8 flagF;
+        u8 pad10[0xC];
+        s32 f1C;
+        s32 f20;
+        u8 *f24;
+        s32 f28;
+        s32 f2C;
+    };
+    Obj4CA9C *o = (Obj4CA9C *)self;
+    if (o->f28 == 0 || o->f2C == 0) {
+        *outErr = -1;
+        return 0;
+    }
+    if (o->f20 == 1) {
+        *outErr = 0x1000;
+        return 1;
+    }
+    if (o->f20 == 0) {
+        *outErr = 0x1008;
+        return 0;
+    }
+    if (func_0004C958(self, a1, outErr) == 0) {
+        return 0;
+    }
+    if (((o->flagF >> 2) & 1) == 0) {
+        *outErr = 0x1008;
+        return 0;
+    }
+    s32 off = o->f1C + 0x10;
+    if (off < 0) {
+        *outErr = 0x1006;
+        return 0;
+    }
+    void *buf = (void *)func_0004D020(o->f28, off, 0x64, 0, (s32)outErr);
+    if (buf == 0) {
+        return 0;
+    }
+    o->f24 = new u8[0x64];
+    if (o->f24 == 0) {
+        *outErr = 0x100A;
+        return 0;
+    }
+    sce_paf_private_memcpy(o->f24, buf, 0x64);
+    *outErr = 0x1000;
+    return 1;
+}
 
 s32 func_0004CBAC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x24);
