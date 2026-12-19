@@ -1529,7 +1529,124 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B2F8);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000065C4);
 
+#if FW_VERSION == 100
+struct ImgAttrVal67FC {
+    s32 a;
+    s32 b;
+};
+
+struct ImgAttr67FC {
+    u8 pad[8];
+    ImgAttrVal67FC val;
+    ImgAttrVal67FC GetC() const { return val; }
+};
+
+struct ImgInfo67FC {
+    paf::ImageExtent ext;
+    u8 pad8[0x30];
+    ImageMode mode;
+    ImageOrder order;
+    paf::ImageExtent GetExt() const { return ext; }
+};
+
+struct ImgBuf67FC {
+    void *ptr;
+    s32 size;
+};
+
+struct Image67FC {
+    u8 pad0[4];
+    ImgAttr67FC attr4;
+    u8 pad14[0x18];
+    ImgInfo67FC info2C;
+    paf::ImageExtent GetSize() const {
+        paf::ImageExtent e = info2C.GetExt();
+        return e;
+    }
+    ImgAttrVal67FC GetAttr() const {
+        ImgAttrVal67FC e = attr4.GetC();
+        return e;
+    }
+};
+
+extern "C" ImgBuf67FC _ZN3paf5Image8ToBufferEb(void *, bool);
+extern "C" void _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
+    paf::Surface *, void *, int, int, ImageMode, ImageOrder, bool, int);
+extern "C" s32 _ZNK3paf11SurfaceBase13PixelsToBytesEi(const void *, int);
+extern "C" void _ZN3paf7Surface4CopyEiPKv10ImageOrderi(paf::Surface *, int, const void *, ImageOrder, int);
+
+struct Arg67FC {
+    paf::PhWidget *w0;
+    paf::PhWidget *w4;
+    paf::PhWidget *w8;
+    s32 unkC;
+    vec4 vec10;
+};
+
+extern "C" void func_000067FC(s32 status, void *img_, void *arg_) {
+    Image67FC *img = (Image67FC *) img_;
+    Arg67FC *arg = (Arg67FC *) arg_;
+    if (status == 0 && img != 0) {
+        D_000246F0 = 0;
+        vec4 pos = arg->w4->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        const vec4 *scalePtr = (const vec4 *) ((u8 *) arg->w8 + 0x230);
+        vec4 scale = *scalePtr;
+
+        paf::SurfaceRCPtr<paf::Surface> sp(0);
+        typedef int (*GetTexFn)(paf::PhWidget *, paf::SurfaceRCPtr<paf::Surface> &, int);
+        ((GetTexFn *) *(void **) arg->w0)[0xAC / 4](arg->w0, sp, 0);
+        if (sp.ptr == 0) {
+            paf::PhWidget *w = arg->w0;
+            ((u8 *) w)[0x1FE] = 1;
+            ((u8 *) w)[0x1FF] = 1;
+            w->UpdateCameras();
+        }
+
+        {
+            paf::PhWidget *w = arg->w0;
+            w->SetPos_ontimer(vec4(-pos.x, -pos.y, 0.0f, 1.0f), 0);
+            ((paf::PhHandler *) w)->KillTimerCB(0x1000001);
+        }
+        {
+            paf::PhWidget *w = arg->w0;
+            w->vfunc58(arg->vec10);
+            ((paf::PhHandler *) w)->KillTimerCB(0x1000004);
+        }
+        {
+            paf::PhWidget *w = arg->w0;
+            w->SetScale_ontimer(vec4(1.0f / scale.x, 1.0f / scale.y, 1.0f, 1.0f));
+            ((paf::PhHandler *) w)->KillTimerCB(0x1000005);
+        }
+
+        ImgBuf67FC ibuf = _ZN3paf5Image8ToBufferEb(img, true);
+        const ImgInfo67FC *info = &img->info2C;
+        paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
+        void *pool = *(void **) ((u8 *) D_00031B30 + 0x1B4);
+        paf::ImageExtent ext = info->ext;
+        _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
+            surf, pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
+
+        ImageOrder order = info->order;
+        s32 pitch = _ZNK3paf11SurfaceBase13PixelsToBytesEi(surf, img->GetSize().w);
+        _ZN3paf7Surface4CopyEiPKv10ImageOrderi(surf, 0, ibuf.ptr, order, pitch);
+
+        arg->w0->SetTexture(paf::SurfaceRCPtr<paf::Surface>(surf), 0);
+
+        {
+            paf::PhWidget *w = arg->w0;
+            w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            ((paf::PhHandler *) w)->KillTimerCB(0x1000002);
+        }
+
+        delete arg;
+        if (D_00031B40 != 0) {
+            func_0001BDB4((Unk_func_0001BDB4_0 *) D_00031B40, (s32) img);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000067FC);
+#endif
 #endif
 
 void func_0001B350(void) {
@@ -3097,51 +3214,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000ABB4);
 #endif
 
 #if FW_VERSION == 100
-struct ImgAttrValB154 {
-    s32 a;
-    s32 b;
-};
-
-struct ImgAttrB154 {
-    u8 pad[8];
-    ImgAttrValB154 val;
-    ImgAttrValB154 GetC() const { return val; }
-};
-
-struct ImgInfoB154 {
-    paf::ImageExtent ext;
-    u8 pad8[0x30];
-    ImageMode mode;
-    ImageOrder order;
-    paf::ImageExtent GetExt() const { return ext; }
-};
-
-struct ImgBufB154 {
-    void *ptr;
-    s32 size;
-};
-
-struct ImageB154 {
-    u8 pad0[4];
-    ImgAttrB154 attr4;
-    u8 pad14[0x18];
-    ImgInfoB154 info2C;
-    paf::ImageExtent GetSize() const {
-        paf::ImageExtent e = info2C.GetExt();
-        return e;
-    }
-    ImgAttrValB154 GetAttr() const {
-        ImgAttrValB154 e = attr4.GetC();
-        return e;
-    }
-};
-
-extern "C" ImgBufB154 _ZN3paf5Image8ToBufferEb(void *, bool);
-extern "C" void _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
-    paf::Surface *, void *, int, int, ImageMode, ImageOrder, bool, int);
-extern "C" s32 _ZNK3paf11SurfaceBase13PixelsToBytesEi(const void *, int);
-extern "C" void _ZN3paf7Surface4CopyEiPKv10ImageOrderi(paf::Surface *, int, const void *, ImageOrder, int);
-
 struct ItemB154 {
     virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
@@ -3159,13 +3231,13 @@ extern const char D_00023BCC[];
 extern const char D_00023BDC[];
 
 extern "C" void func_0000B154(s32 status, void *img_, void *self_) {
-    ImageB154 *img = (ImageB154 *) img_;
+    Image67FC *img = (Image67FC *) img_;
     SelfB154 *self = (SelfB154 *) self_;
     if (status == 0 && img != 0) {
         self->unkC = 0;
-        ImgBufB154 ibuf = _ZN3paf5Image8ToBufferEb(img, true);
+        ImgBuf67FC ibuf = _ZN3paf5Image8ToBufferEb(img, true);
 
-        const ImgInfoB154 *info = &img->info2C;
+        const ImgInfo67FC *info = &img->info2C;
         paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
         void *pool = *(void **) ((u8 *) D_00031B30 + 0x1B4);
         paf::ImageExtent ext = info->ext;
