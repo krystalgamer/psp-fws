@@ -2051,16 +2051,39 @@ INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000D1EB0);
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001BF2C);
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001C014);
-
 #if FW_VERSION == 100
+extern "C" s32 func_00052E8C(void *, s32, void *, s32, s32 *);
+extern "C" void func_000376A4(s32);
 struct Decoder_1C128 {
-    virtual void unk0();
+    virtual s32 Open(s32, s32, s32, s32, s32, s32);
     virtual s32 Setup(s32, s32, s32, s32, s32);
     virtual void unk2();
     virtual void Destroy();
 };
 extern "C" Decoder_1C128 *func_0001C1F4(s32, s32, s32);
+
+extern "C" s32 func_0001C014(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    u8 hdr[0x10];
+    s32 dummy;
+    void *p = *(void **)a0;
+    if (func_00052E8C(p, a1, hdr, 0x10, &dummy)) {
+        Decoder_1C128 *d = func_0001C1F4((s32)hdr, 0x10, a3);
+        if (d != 0) {
+            if (!d->Open(a0, a1, a2, a4, a5, a6)) {
+                d->Destroy();
+                d = 0;
+            }
+        }
+        return (s32)d;
+    }
+    func_000376A4(5);
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001C014);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_0001C128(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     Decoder_1C128 *dec = func_0001C1F4(a, b, c);
     if (dec != 0 && dec->Setup(a, b, d, e, f) == 0) {
