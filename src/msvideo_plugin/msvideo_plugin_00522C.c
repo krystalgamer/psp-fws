@@ -4354,7 +4354,143 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000AF60);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B43C);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+struct ItemA2E4 {
+    s32 unk0;
+    const u16 *title;
+    s32 unk8;
+};
+struct ListA2E4 {
+    u8 p0[0xC];
+    ItemA2E4 *items;
+    s32 count;
+    const u16 *GetAt(s32 i) {
+        ItemA2E4 *p = items;
+        p += i;
+        return p->title;
+    }
+};
+struct JobA2E4 {
+    s32 idx;
+    char path[0x100];
+};
+struct ObjA2E4 {
+    u8 p0[4];
+    s32 view;
+    u8 p8[0x1C];
+    ListA2E4 *list;
+    paf::PhXmList *xmlist;
+    u8 p2C[4];
+    s32 focus;
+    u8 p34[0x28];
+    u16 buf5C[0x80];
+    s32 s15C;
+    s32 s160;
+    s32 s164;
+    s32 s168;
+    s32 s16C;
+    s32 s170;
+    u8 p174[0x10];
+    s32 s184;
+    s32 s188;
+    s32 s18C;
+    s32 s190;
+};
+struct EvA2E4 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 idx;
+};
+
+struct ArgB7C4;
+extern "C" {
+    extern const char D_000624A0[];
+    extern const char D_000624B8[];
+    extern const char D_000624CC[];
+    s32 func_000192F4(void *, s32);
+    void func_0000DAF4(void *);
+    void func_0000B7C4(void *, ArgB7C4 *, s32, s32);
+    void func_0000C6E4(void *, u16 *, s32, void *);
+}
+
+static inline s32 vcallA8_a2e4(void *o, void *a1, s32 a2) {
+    return ((s32 (*)(void *, void *, s32))(*(void ***)o)[0xA8 / 4])(o, a1, a2);
+}
+static inline void vcallB0_a2e4(void *o, void *a1, s32 a2) {
+    ((void (*)(void *, void *, s32))(*(void ***)o)[0xB0 / 4])(o, a1, a2);
+}
+static inline void vcall6C_a2e4(void *o, s32 a1, s32 a2) {
+    ((void (*)(void *, s32, s32))(*(void ***)o)[0x6C / 4])(o, a1, a2);
+}
+
+extern "C" M2C_UNK func_0000A2E4(s32 self_, s32 a1, s32 ev_, s32 a3) {
+    ObjA2E4 *self = (ObjA2E4 *) self_;
+    EvA2E4 *ev = (EvA2E4 *) ev_;
+    s32 idx = ev->idx;
+    ListA2E4 *list = self->list;
+    if (list != 0 && idx >= 0 && idx < list->count) {
+        switch (func_000192F4(list, idx)) {
+            case 0: {
+                s32 key = idx << 16;
+                vcallA8_a2e4(self->xmlist, &self->s184, key);
+                vcallA8_a2e4(self->xmlist, &self->s188, key | 0xE);
+                JobA2E4 *job = (JobA2E4 *) func_00008668();
+                if (job != 0) {
+                    job->idx = idx;
+                    {
+                        VStr6080 path = func_00019250(self->list, idx);
+                        sce_paf_private_strcpy(job->path, path.buf);
+                    }
+                    Job_Start(0, (s32) func_0000DAF4, (s32) job, -1, -1, (s32) func_0000B7C4);
+                }
+                ListA2E4 *l = self->list;
+                const u16 *title = (idx < 0 || idx >= l->count) ? (const u16 *) 0 : l->GetAt(idx);
+                {
+                    WStr6A14 s(title != 0 ? title : (const u16 *) scePaf_BB3CBD19(self->view, (M2C_UNK *) D_000624B8, -1), VAlloc7988());
+                    vcallB0_a2e4(self->xmlist, &s, key | 4);
+                }
+                s32 info[8];
+                func_00018EF0(self->list, idx, info);
+                func_0000C6E4(self, self->buf5C, 0x100, info);
+                {
+                    WStr6A14 s(self->buf5C, VAlloc7988());
+                    vcallB0_a2e4(self->xmlist, &s, key | 5);
+                }
+                vcallA8_a2e4(self->xmlist, &self->s18C, key | 0xA);
+                vcallA8_a2e4(self->xmlist, &self->s190, key | 0xB);
+                break;
+            }
+            case 1: {
+                s32 key = idx << 16;
+                vcallA8_a2e4(self->xmlist, &self->s15C, key);
+                vcallA8_a2e4(self->xmlist, &self->s160, key | 0xE);
+                vcallA8_a2e4(self->xmlist, &self->s164, key | 7);
+                vcall6C_a2e4(self->xmlist, key | 0x30, 1);
+                const u16 *msg = (const u16 *) scePaf_BB3CBD19(self->view, (M2C_UNK *) D_000624CC, -1);
+                WStr6A14 s(msg, VAlloc7988());
+                vcallB0_a2e4(self->xmlist, &s, key | 4);
+                break;
+            }
+            case 2:
+            default: {
+                s32 key = idx << 16;
+                vcallA8_a2e4(self->xmlist, &self->s168, key);
+                vcallA8_a2e4(self->xmlist, &self->s16C, key | 0xE);
+                vcallA8_a2e4(self->xmlist, &self->s170, key | 7);
+                vcall6C_a2e4(self->xmlist, key | 0x30, 1);
+                const u16 *msg = (const u16 *) scePaf_BB3CBD19(self->view, (M2C_UNK *) D_000624A0, -1);
+                WStr6A14 s(msg, VAlloc7988());
+                vcallB0_a2e4(self->xmlist, &s, key | 4);
+                break;
+            }
+        }
+        if (self->focus == idx) {
+            self->xmlist->AnimIconPlay(self->focus, 0.5f);
+        }
+    }
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000A2E4);
 #endif
 
