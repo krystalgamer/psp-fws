@@ -340,7 +340,58 @@ extern "C" void func_00016020(S_16020 *self) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_00016020);
 #endif
 
+#if FW_VERSION == 100
+struct Sub7C_1B0D4 {
+    u32 f00;
+    u32 f04;
+};
+
+struct Obj1B0D4 {
+    u8 pad0[0x20];
+    void *f20;
+    paf::PhDispatcher *f24;
+    u8 pad28[0x54];
+    Sub7C_1B0D4 *f7C;
+};
+
+extern "C" s32 func_0001F9F8(void *, void *);
+extern "C" void func_00000480(void);
+
+extern "C" void func_0001B0D4(void *widget, paf::PhEvent *ev) {
+    u32 v = ev->unk8;
+    if ((v >> 8) & 0x80) return;
+    Obj1B0D4 *g = (Obj1B0D4 *)D_0007E584;
+    if (g == 0 || g->f20 == 0) return;
+    if (g->f7C != 0 && func_0001F9F8(g->f7C, ev) != 0) {
+        Obj1B0D4 *g2 = (Obj1B0D4 *)D_0007E584;
+        if ((g2->f7C->f04 & 5) != 0 && g2->f24 != 0) {
+            g2->f24->SetEventIgnore(0x90, 0.0f, true);
+        }
+        return;
+    }
+    s32 p20 = (s32)((Obj1B0D4 *)D_0007E584)->f20;
+    switch (ev->unk8 & 0xFF) {
+    case 5:
+    case 6:
+        func_000014C0(true);
+        break;
+    case 7:
+        func_00000480();
+        if (func_00004B24(p20) == 0) {
+            func_00003238(p20);
+        } else {
+            func_00003194(p20);
+        }
+        break;
+    case 0x1E:
+        func_00000480();
+        func_0000464C(p20);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001B0D4);
+#endif
 
 extern "C" s32 func_0001FB04(s32 a, s32 b);
 extern "C" void q_sei(s32 t, s32 a, float f, s32 b) __asm__("_ZN3paf12PhDispatcher14SetEventIgnoreEifb");

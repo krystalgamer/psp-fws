@@ -3485,10 +3485,183 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004A290);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+struct Base4A75C {
+    u32 startSample;
+    u32 startChunk;
+    u32 startTime;
+    u32 totalTime;
+    u32 pad10;
+    u32 curSample14;
+    u32 pad18;
+    void *tbl1C;
+    u32 count20;
+};
+
+struct Track4A75C {
+    u8 pad0[0x24];
+    s32 stts24;
+    u8 pad28[0xC];
+    u32 sttsCount34;
+    void *sttsTbl38;
+    u32 sttsIdx3C;
+    u8 pad40[8];
+    s32 stss48;
+    u8 pad4C[0xC];
+    u32 stssCount58;
+    void *stssTbl5C;
+    u32 stssIdx60;
+    u8 pad64[8];
+    s32 stsc6C;
+    u8 pad70[0xC];
+    u32 stscCount7C;
+    void *stscTbl80;
+    u32 stscIdx84;
+    u8 pad88[8];
+    s32 stsz90;
+    u8 pad94[8];
+    s32 stszConst9C;
+    u32 totalSamplesA0;
+    void *stszTblA4;
+    u8 padA8[0xC];
+    s32 stcoB4;
+    u8 padB8[0xC];
+    u32 chunkCountC4;
+    void *stcoTblC8;
+    u8 padCC[0xC];
+    s32 cttsD8;
+    u8 padDC[0xC];
+    u32 cttsCountE8;
+    void *cttsTblEC;
+    u32 cttsIdxF0;
+    u8 padF4[0x14];
+    Base4A75C *base108;
+};
+
+extern "C" s32 func_0005CC0C(s32, u32, s32, s32 *);
+extern "C" s32 func_0005CCA4(s32, s32, s32, s32 *);
+extern "C" s32 func_0004AC04(s32, u32, s32 *, s32 *, s32 *);
+
+extern "C" s32 func_0004A75C(Obj49F08 *self_raw, s32 count_raw) {
+    Track4A75C *self = (Track4A75C *)self_raw;
+    u32 count = (u32)count_raw;
+    u32 chunk;
+    u32 sampleStart;
+    u32 sampleCnt;
+    u32 tmpC;
+    u32 sttsEnd;
+    u32 tmp14;
+    u32 cttsEnd;
+    u32 stscEnd;
+    u32 stssEnd;
+    u32 durSum = 0;
+
+    Base4A75C *base = self->base108;
+    if (base == 0) {
+        return 7;
+    }
+    if (count > base->count20) {
+        count = base->count20;
+    }
+    if (count == 0) {
+        return 0x100D;
+    }
+    u32 lastIdx = count - 1;
+    if (func_0005CFDC((s32)base->tbl1C, lastIdx, 0, (s32 *)&chunk) != 0) {
+        return 0x101A;
+    }
+    if (func_0004AC04((s32)self, chunk, (s32 *)&sampleStart, (s32 *)&sampleCnt, (s32 *)&tmpC) != 0) {
+        return 0x101A;
+    }
+    sampleStart += sampleCnt;
+    sampleCnt = sampleStart - self->base108->startSample;
+    sampleStart--;
+    if (self->stts24 == 0 || self->stsc6C == 0 || self->stsz90 == 0 || self->stcoB4 == 0) {
+        return 0x101A;
+    }
+    tmpC = sampleCnt;
+    if (func_0005CCA4((s32)self->sttsTbl38, (s32)&tmpC, 0, (s32 *)&sttsEnd) != 0) {
+        return 0x101A;
+    }
+    for (u32 i = 0; i <= sttsEnd; i++) {
+        func_0005CFDC((s32)self->sttsTbl38, i, 0, (s32 *)&tmpC);
+        func_0005CFDC((s32)self->sttsTbl38, i, 1, (s32 *)&tmp14);
+        durSum += tmpC * tmp14;
+    }
+    func_00043658((Node43658 **)&self->sttsTbl38, 0, sttsEnd, 2);
+    self->sttsCount34 = (self->sttsCount34 - sttsEnd) - 1;
+
+    cttsEnd = 0;
+    if (self->cttsD8 != 0) {
+        tmpC = sampleCnt;
+        if (func_0005CCA4((s32)self->cttsTblEC, (s32)&tmpC, 0, (s32 *)&cttsEnd) != 0) {
+            return 0x101A;
+        }
+        func_00043658((Node43658 **)&self->cttsTblEC, 0, cttsEnd, 2);
+        self->cttsCountE8 = (self->cttsCountE8 - cttsEnd) - 1;
+    }
+
+    if (func_0005CC0C((s32)self->stscTbl80, chunk + 1, 0, (s32 *)&stscEnd) != 0) {
+        return 0x101A;
+    }
+    func_00043658((Node43658 **)&self->stscTbl80, 0, stscEnd, 3);
+    self->stscCount7C = (self->stscCount7C - stscEnd) - 1;
+
+    if (self->stszConst9C == 0) {
+        func_00043658((Node43658 **)&self->stszTblA4, 0, sampleCnt - 1, 1);
+    }
+    self->totalSamplesA0 -= sampleCnt;
+
+    func_00043658((Node43658 **)&self->stcoTblC8, 0, chunk - self->base108->startChunk, 1);
+    stssEnd = 0;
+    self->chunkCountC4 = (self->chunkCountC4 + (self->base108->startChunk - chunk)) - 1;
+
+    if (self->stss48 != 0 && self->stssTbl5C != 0) {
+        if (func_0005CC0C((s32)self->stssTbl5C, sampleStart + 1, 0, (s32 *)&stssEnd) == 0) {
+            func_00043658((Node43658 **)&self->stssTbl5C, 0, stssEnd, 1);
+            self->stssCount58 = (self->stssCount58 - stssEnd) - 1;
+        }
+    }
+
+    Base4A75C *b = self->base108;
+    b->startChunk = chunk + 1;
+    b->startTime += durSum;
+    b->startSample = sampleStart + 1;
+    b->totalTime -= durSum;
+    b->count20 -= count;
+    func_00043658((Node43658 **)&b->tbl1C, 0, lastIdx, 1);
+
+    Base4A75C *b2 = self->base108;
+    if (b2->curSample14 < b2->startSample || b2->curSample14 > b2->startSample + self->totalSamplesA0) {
+        b2->curSample14 = b2->startSample;
+    }
+    if (self->sttsIdx3C > sttsEnd) {
+        self->sttsIdx3C = (self->sttsIdx3C - sttsEnd) - 1;
+    } else {
+        self->sttsIdx3C = 0;
+    }
+    if (self->stscIdx84 > stscEnd) {
+        self->stscIdx84 = (self->stscIdx84 - stscEnd) - 1;
+    } else {
+        self->stscIdx84 = 0;
+    }
+    if (self->stssIdx60 > stssEnd) {
+        self->stssIdx60 = (self->stssIdx60 - stssEnd) - 1;
+    } else {
+        self->stssIdx60 = 0;
+    }
+    if (self->cttsIdxF0 > cttsEnd) {
+        self->cttsIdxF0 = (self->cttsIdxF0 - cttsEnd) - 1;
+    } else {
+        self->cttsIdxF0 = 0;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004A75C);
+#endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0004AC04(...);
 struct O4AB74 { u8 pad[0x3C]; u32 f3C; };
 
 extern "C" s32 func_0004AB74(s32 self, u32 idx, s32 a2, s32 a3) {

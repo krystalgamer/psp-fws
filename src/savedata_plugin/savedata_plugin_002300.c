@@ -358,7 +358,7 @@ void func_0000328C(Class_00022578 *arg0, s32 arg1, s32 arg2) {
 }
 
 extern "C" s32 func_00004DE4(void *, s32);
-extern "C" void func_000036F8(void);
+extern "C" void func_000036F8(s32, void *, s32, s32);
 
 extern "C" void func_000032B0(void *self, void *x, void *y, s32 z) {
     void *p;
@@ -496,10 +496,150 @@ extern "C" s32 func_00004DE4(void *self_, s32 job) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00004DE4);
 #endif
 
+#if FW_VERSION == 100
+struct Sub1C_36F8 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20();
+    virtual paf::View *v24();
+};
+struct Sub58_36F8 {
+    u8 pad0[0x1C];
+    s32 f1C;
+};
+struct Sub20_36F8 {
+    u8 pad0[0x58];
+    Sub58_36F8 *f58;
+};
+struct Sub38_36F8 {
+    u8 pad0[0x330];
+    s32 f330;
+    u8 pad334[8];
+    s32 f33C;
+};
+struct Ctx36F8 {
+    u8 pad0[0x18];
+    void *f18;
+    Sub1C_36F8 *f1C;
+    Sub20_36F8 *f20;
+    u8 pad24[0x0C];
+    SuKeyTable *f30;
+    u8 pad34[4];
+    Sub38_36F8 *f38;
+    u8 pad3C[0x15];
+    u8 f51;
+};
+struct Icon36F8 {
+    u8 pad0[8];
+    s32 f08;
+};
+struct Obj36F8 {
+    s32 f00;
+    Ctx36F8 *f04;
+    u8 pad08[8];
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    s32 f1C;
+    u8 pad20[4];
+    paf::MiconRCPtr<Mp_00005B94> f24;
+    paf::MiconRCPtr<Mp_00005BC4> f28;
+    u32 f2C;
+    u32 f30;
+};
+
+static inline void set_icon_a_36F8(s32 gui, const paf::MiconRCPtr<Mp_00005B94> &m, s32 n) {
+    sceVshCommonGui_C4D809CB(gui, (paf::MiconRCPtr<Mp_00005B94> *)&m, n);
+}
+static inline void set_icon_b_36F8(s32 gui, const paf::MiconRCPtr<Mp_00005BC4> &m) {
+    sceVshCommonGui_72C75A14(gui, (paf::MiconRCPtr<Mp_00005BC4> *)&m);
+}
+
+extern "C" void func_000036F8(s32 arg0, void *arg1_v, s32 arg2, s32 arg3) {
+    Obj36F8 *arg1 = (Obj36F8 *)arg1_v;
+    func_0000E554(arg1->f04->f18, arg2, 3);
+    if (arg1->f04->f51 != 0) {
+        arg1->f14 = -1;
+        func_0000C9A4(arg1, 0x10);
+        return;
+    }
+    if (arg0 != 0) {
+        if (arg1->f14 == -1) {
+            set_icon_a_36F8(arg1->f04->f20->f58->f1C, paf::MiconRCPtr<Mp_00005B94>(0), 1);
+            set_icon_b_36F8(arg1->f04->f20->f58->f1C, paf::MiconRCPtr<Mp_00005BC4>(0));
+            func_0000F280((Class_00022578 *)arg1);
+            func_0000C9A4(arg1, 0x10);
+        } else {
+            func_0000C9A4(arg1, 1);
+        }
+        return;
+    }
+    if (arg1->f14 != -1) {
+        func_0000C9A4(arg1, 1);
+        return;
+    }
+    if (arg3 == 0) {
+        func_0000C9A4(arg1, 8);
+    } else {
+        func_0000C9A4(arg1, 0x10);
+    }
+    Sub38_36F8 *s38 = arg1->f04->f38;
+    s32 idx = s38->f330 != 0 ? s38->f33C : -1;
+    if (arg1->f10 == idx) {
+        paf::View *v = arg1->f04->f1C->v24();
+        paf::PhWidget *root = (paf::PhWidget *)v->PageRoot((const char *)func_0000FB1C(arg1->f04->f30, 0));
+        if (__builtin_expect(root != NULL, 0)) {
+            root->KillTimerCB(0xD3);
+            root->KillTimerCB(0xC8);
+            root->SetInterval(0xD3, 16.0f, func_000040B0, arg1->f04);
+        }
+        if (arg1->f30 != 0) {
+            if (arg1->f2C + arg1->f30 <= 0x7CFFFU) {
+                paf::MiconRCPtr<Mp_00005B94> *p24 = &arg1->f24;
+                if (p24->ptr != NULL && ((Icon36F8 *)p24->ptr)->f08 != 0) {
+                    sceVshCommonGui_C4D809CB(arg1->f1C, p24, 0);
+                }
+                if (arg1->f28.ptr != NULL) {
+                    if (arg1->f24.ptr == NULL) {
+                        paf::MiconRCPtr<Mp_00005B94> m(0);
+                        sceVshCommonGui_C4D809CB(arg1->f1C, &m, 0);
+                    }
+                    paf::MiconRCPtr<Mp_00005BC4> *p28 = &arg1->f28;
+                    if (((Icon36F8 *)p28->ptr)->f08 != 0) {
+                        sceVshCommonGui_72C75A14(arg1->f1C, p28);
+                    }
+                }
+                return;
+            }
+        } else if (arg1->f2C - 1 > 0x7CFFEU) {
+            {
+                paf::MiconRCPtr<Mp_00005B94> m(0);
+                sceVshCommonGui_C4D809CB(arg1->f1C, &m, 1);
+            }
+            {
+                paf::MiconRCPtr<Mp_00005BC4> m(0);
+                sceVshCommonGui_72C75A14(arg1->f1C, &m);
+            }
+            return;
+        }
+        paf::MiconRCPtr<Mp_00005B94> *p24 = &arg1->f24;
+        if (p24->ptr != NULL && ((Icon36F8 *)p24->ptr)->f08 != 0) {
+            sceVshCommonGui_C4D809CB(arg1->f1C, p24, 1);
+        }
+        {
+            paf::MiconRCPtr<Mp_00005BC4> m(0);
+            sceVshCommonGui_72C75A14(arg1->f1C, &m);
+        }
+    }
+}
+
+extern const u32 D_000209E0[2] = { 0, 0 };
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_000036F8);
+#endif
 
 extern "C" s32 func_00004DE4(void *, s32);
-extern "C" void func_000036F8(void);
+extern "C" void func_000036F8(s32, void *, s32, s32);
 
 extern "C" s32 func_00003A40(void *self) {
     void *p;
