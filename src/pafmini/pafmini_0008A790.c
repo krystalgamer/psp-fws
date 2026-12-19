@@ -283,7 +283,42 @@ extern "C" Mat4_8B988 func_0008B988(const Mat4_8B988 &self) {
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008B988);
 #endif
 
+#if FW_VERSION == 100
+extern "C" float __attribute__((pure)) func_0008A6D0(void *, void *);
+
+struct Mat4Inv8BC6C {
+    vec4 r0, r1, r2, r3;
+    Mat4Inv8BC6C(
+        float m00, float m01, float m02,
+        float m10, float m11, float m12,
+        float m20, float m21, float m22,
+        float tx, float ty, float tz)
+        : r0(m00, m01, m02, 0.0f),
+          r1(m10, m11, m12, 0.0f),
+          r2(m20, m21, m22, 0.0f),
+          r3(tx, ty, tz, 1.0f) {}
+};
+
+extern "C" Mat4Inv8BC6C func_0008BC6C(const Mat4Ops &m) {
+    float d0 = func_0008A6D0((void *)&m.r0, (void *)&m.r0);
+    float d1 = func_0008A6D0((void *)&m.r1, (void *)&m.r1);
+    float d2 = func_0008A6D0((void *)&m.r2, (void *)&m.r2);
+    float s0 = (d0 != 0.0f) ? (1.0f / d0) : 0.0f;
+    float s1 = (d1 != 0.0f) ? (1.0f / d1) : 0.0f;
+    float s2 = (d2 != 0.0f) ? (1.0f / d2) : 0.0f;
+    float tx = -m.r3.x, ty = -m.r3.y, tz = -m.r3.z;
+    return Mat4Inv8BC6C(
+        m.r0.x * s0, m.r1.x * s1, m.r2.x * s2,
+        m.r0.y * s0, m.r1.y * s1, m.r2.y * s2,
+        m.r0.z * s0, m.r1.z * s1, m.r2.z * s2,
+        (m.r0.x * tx + m.r0.y * ty + m.r0.z * tz) * s0,
+        (m.r1.x * tx + m.r1.y * ty + m.r1.z * tz) * s1,
+        (m.r2.x * tx + m.r2.y * ty + m.r2.z * tz) * s2
+    );
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008BC6C);
+#endif
 
 struct Mat4Inv {
     vec4 r0, r1, r2, r3;
