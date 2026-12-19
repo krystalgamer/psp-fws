@@ -91,7 +91,81 @@ s32 func_00032CEC(void) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00032CF8);
 
+#if FW_VERSION == 100
+extern "C" {
+void func_0001AFE4(void *, void *);
+void func_0001AEFC(void *, void *);
+void func_0001B074(void *, void *, void *, void *);
+}
+
+struct Item33488 {
+    u8 pad0[0x10];
+    const char *p10;
+    char buf14[0x44];
+    s32 f58;
+};
+
+struct Iter33488 {
+    Item33488 **p;
+    Iter33488() {}
+    Iter33488(Item33488 **x) : p(x) {}
+    ~Iter33488() {}
+    Iter33488 operator++(int) {
+        Iter33488 tmp = *this;
+        p++;
+        return tmp;
+    }
+    bool operator!=(const Iter33488 &o) const { return p != o.p; }
+};
+
+struct Arr33488 : public Arr_0001AEA8 {
+    Iter33488 begin() { return Iter33488((Item33488 **)data); }
+    Iter33488 end() { return Iter33488((Item33488 **)data + count); }
+};
+
+struct Self33488 {
+    u8 pad0[0x5C];
+    Arr33488 arr5C;
+};
+
+extern "C" s32 func_00033488(Self33488 *self) {
+    Arr33488 tmp;
+    func_0001AFE4(&tmp, &self->arr5C);
+    self->arr5C.Clear();
+    for (Iter33488 it = tmp.begin(); it != tmp.end(); it++) {
+        s32 inserted = 0;
+        if ((*it.p)->f58 == 4) {
+            for (Iter33488 it2 = self->arr5C.begin(); it2 != self->arr5C.end(); it2++) {
+                if ((*it2.p)->f58 == 4) {
+                    Item33488 *item = *it.p;
+                    Item33488 *cur = *it2.p;
+                    const char *s1 = (item->p10 != 0) ? item->p10 : item->buf14;
+                    const char *s2 = (cur->p10 != 0) ? cur->p10 : cur->buf14;
+                    s32 cmp = sce_paf_private_strcasecmp((s32)s1, (s32)s2);
+                    if (cmp == 0) {
+                        cmp = sce_paf_private_strcmp((s32)s1, (s32)s2);
+                    }
+                    if (cmp < 0) {
+                        Iter33488 ret;
+                        Iter33488 pos = it2;
+                        func_0001B074(&ret, &self->arr5C, &pos, it.p);
+                        inserted = 1;
+                        break;
+                    }
+                }
+            }
+        }
+        if (!inserted) {
+            func_0001AEFC(&self->arr5C, it.p);
+        }
+    }
+    func_0001AC18((s32)self);
+    func_0001ADC4((s32)&tmp);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00033488);
+#endif
 
 struct V_33734 { void **d; int n; int cap; };
 struct It_33734 { void **p; It_33734(void **q) : p(q) {} It_33734(const It_33734 &o) : p(o.p) {}
