@@ -1503,13 +1503,184 @@ INCLUDE_RODATA("nonmatchings/pafmini", D_000D129C);
 
 INCLUDE_RODATA("nonmatchings/pafmini", D_000D12B8);
 
+#if FW_VERSION == 100
+extern "C" {
+s32 func_000F89D0(s32, void *, s32, s32);
+s32 func_000F8CB8(s32, s32, s32);
+s32 func_000F93EC(s32);
+extern const char D_000D12B8[];
+extern const char D_000D130C[];
+}
+
+struct DispatchLock_1D1C {
+    s32 old;
+    DispatchLock_1D1C() { old = sceKernelSuspendDispatchThread(); }
+    ~DispatchLock_1D1C() { sceKernelResumeDispatchThread(old); }
+};
+
+enum SlotState_1D1C {
+    SLOT_FREE = 0,
+    SLOT_PLAYING = 1,
+    SLOT_STOPPING = 2,
+};
+
+struct Slot_1D1C {
+    SlotState_1D1C state;
+    s32 node;
+    u32 seq;
+};
+
+struct FW_1D1C {
+    u8 pad00[0x28];
+    Slot_1D1C slots[8];
+    u32 seqCounter;
+    u8 enabled;
+};
+
+extern "C" void func_00001D1C(void *self_, void *node_, u8 *data, s32 size) {
+    FW_1D1C *self = (FW_1D1C *)self_;
+    s32 node = (s32)node_;
+    if (!self->enabled) {
+        return;
+    }
+    if (data == NULL) {
+        return;
+    }
+    DispatchLock_1D1C lock;
+    s32 active = 0;
+    s32 oldestIdx = -1;
+    u32 oldestSeq = 0xFFFFFFFF;
+    for (s32 i = 0; i < 8; i++) {
+        if (self->slots[i].state == SLOT_PLAYING && __builtin_expect(self->slots[i].node == node, 0)) {
+            if (self->slots[i].seq <= oldestSeq) {
+                oldestSeq = self->slots[i].seq;
+                oldestIdx = i;
+            }
+            active++;
+        }
+    }
+    if (active >= 2) {
+        self->slots[oldestIdx].state = SLOT_STOPPING;
+        s32 err = func_000F93EC(oldestIdx);
+        if (err != 0) {
+            sce_paf_private_printf(D_000D130C, err);
+            return;
+        }
+    }
+    s32 i = 0;
+    Slot_1D1C *p = self->slots;
+    for (; i < 8; i++, p++) {
+        if (p->state == SLOT_FREE) {
+            self->slots[i].state = SLOT_PLAYING;
+            self->slots[i].seq = self->seqCounter++;
+            self->slots[i].node = node;
+            s32 err = func_000F89D0(i, data, size, 0);
+            if (err != 0) {
+                sce_paf_private_printf("sceWaveSetVoice failed - 0x%x\n", err);
+            } else {
+                err = func_000F8CB8(i, 0x7F, 0x7F);
+                if (err != 0) {
+                    sce_paf_private_printf("sceWavePlay failed - 0x%x\n", err);
+                }
+            }
+            return;
+        }
+    }
+    sce_paf_private_printf(D_000D12B8);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_00001D1C);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini", D_000D130C);
 
+#if FW_VERSION == 100
+struct Slot_1EC0 {
+    SlotState_1D1C state;
+    void *node;
+    u32 seq;
+};
+
+struct FW_1EC0 {
+    u8 pad00[0x28];
+    Slot_1EC0 slots[8];
+    u32 seqCounter;
+    u8 enabled;
+};
+
+extern "C" void func_00001EC0(void *self_, void *node_, u8 *dataL, s32 sizeL, u8 *dataR, s32 sizeR) {
+    FW_1EC0 *self = (FW_1EC0 *)self_;
+    void *node = node_;
+    if (!self->enabled) {
+        return;
+    }
+    s32 ch[2] = { -1, -1 };
+    if (dataL == NULL || dataR == NULL) {
+        return;
+    }
+    DispatchLock_1D1C lock;
+    s32 count = 0;
+    for (s32 i = 0; i < 8; i++) {
+        if (self->slots[i].state == SLOT_PLAYING && self->slots[i].node == node) {
+            self->slots[i].state = SLOT_STOPPING;
+            count++;
+            s32 err = func_000F93EC(i);
+            if (err != 0) {
+                sce_paf_private_printf(D_000D130C, err);
+                return;
+            }
+            if (count >= 2) {
+                break;
+            }
+        }
+    }
+    count = 0;
+    for (s32 i = 0; i < 8; i++) {
+        if (self->slots[i].state == SLOT_FREE) {
+            ch[count++] = i;
+            if (count >= 2) {
+                goto play;
+            }
+        }
+    }
+    sce_paf_private_printf(D_000D12B8);
+    return;
+
+play:
+    {
+        s32 c = ch[0];
+        self->slots[c].seq = self->seqCounter++;
+        self->slots[c].node = node;
+        self->slots[c].state = SLOT_PLAYING;
+    }
+    if (func_000F89D0(ch[0], dataL, sizeL, 0) != 0) {
+        sce_paf_private_printf("sceWaveSetVoice failed.\n");
+        return;
+    }
+    if (func_000F8CB8(ch[0], 0x7F, 0) != 0) {
+        sce_paf_private_printf("sceWavePlay failed.\n");
+        return;
+    }
+    {
+        s32 c = ch[1];
+        self->slots[c].seq = self->seqCounter++;
+        self->slots[c].node = node;
+        self->slots[c].state = SLOT_PLAYING;
+    }
+    if (func_000F89D0(ch[1], dataR, sizeR, 0) != 0) {
+        sce_paf_private_printf("sceWaveSetVoice failed.\n");
+        return;
+    }
+    if (func_000F8CB8(ch[1], 0, 0x7F) != 0) {
+        sce_paf_private_printf("sceWavePlay failed.\n");
+        return;
+    }
+}
+#else
 INCLUDE_RODATA("nonmatchings/pafmini", D_000D1328);
 
 INCLUDE_ASM("nonmatchings/pafmini", func_00001EC0);
+#endif
 
 #if FW_VERSION == 100
 extern const char D_000FD258[0x18] = "sceWaveStop failed.\n";

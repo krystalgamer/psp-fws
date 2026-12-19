@@ -250,7 +250,31 @@ extern "C" s32 func_00041ED0(void *self, void *surf, void *clut, Info_565E8 *inf
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00041FE0);
+struct Stream_41FE0 {
+    void *f0;
+    s32 f4;
+};
+
+struct BmpReader_41FE0 {
+    u8 err;
+    u8 pad[0x8F];
+    BmpReader_41FE0(void *p, s32 a, s32 b) { ((void (*)(void *, void *, s32, s32))func_000581E0)(this, p, a, b); }
+    ~BmpReader_41FE0() { func_00058420((Unk_func_00058420_0 *)this); }
+};
+
+extern "C" s32 func_00041FE0(void *self, void *surf, void *clut, Info_565E8 *info, Stream_41FE0 *st, s32 a5, s32 a6, s32 cb, s32 cbArg) {
+    if (st->f4 == 0 || ((surf == NULL) | (info == NULL))) {
+        return 0;
+    }
+    BmpReader_41FE0 obj(st->f0, a5, a6);
+    if (obj.err != 0) {
+        return 0;
+    }
+    if (func_000565E8(self, (Bmp_565E8 *)&obj, surf, clut, info, cb, cbArg) == 0) {
+        return 0;
+    }
+    return 1;
+}
 
 struct Pal_56708 {
     u16 n;
@@ -358,13 +382,142 @@ extern "C" s32 func_000567D4(void *self, Bmp_565E8 *bmp, void *dst, Info_565E8 *
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00056908);
-
-INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00056B7C);
-
 extern "C" {
 s32 func_0004A074(void *, s32);
 s32 func_00037D88(s32);
+}
+
+struct Bmp_56908 {
+    u8 f00;
+    u8 topDown;
+};
+
+struct Size_56908 {
+    u32 w;
+    u32 h;
+};
+
+static inline u8 test_bit_56908(u8 b, u8 mask) {
+    u8 r = 0;
+    if (b & mask) {
+        r = 1;
+    }
+    return r;
+}
+
+extern "C" s32 func_00056908(void *self, Bmp_565E8 *arg1, void *arg2, Info_565E8 *arg3, s32 arg4, s32 arg5) {
+    Bmp_56908 *bmp = (Bmp_56908 *)arg1;
+    u8 *dst = (u8 *)arg2;
+    u8 *out;
+    Size_56908 *sz = (Size_56908 *)arg3;
+    s32 (*cb)(void *) = (s32 (*)(void *))arg4;
+    void *cbArg = (void *)arg5;
+    u32 w = sz->w;
+    u32 h = sz->h;
+    s32 stride = func_0004A074(sz, 0);
+    u32 outRow = (w + 1) >> 1;
+    s32 rowStep;
+    if (bmp->topDown != 0) {
+        out = dst;
+        rowStep = stride - outRow;
+    } else {
+        out = dst + (h - 1) * stride;
+        rowStep = -(stride + outRow);
+    }
+    u32 rowBytes = (((w + 7) >> 3) + 3) & ~3;
+    u8 *buf = (u8 *)sce_paf_private_malloc(rowBytes);
+    if (buf == NULL) {
+        return 0;
+    }
+    u32 y = h;
+    while (y-- != 0) {
+        if (cb != NULL && cb(cbArg) != 0) {
+            sce_paf_private_free(buf);
+            func_00037D88(7);
+            return 0;
+        }
+        if (!func_00058A64((s32)bmp, (s32)buf, rowBytes)) {
+            sce_paf_private_free(buf);
+            return 0;
+        }
+        u32 x;
+        for (x = 0; x < (w >> 3); x++) {
+            *out = ((u32)(buf[x] & 0x80) >> 7) | (((u32)buf[x] >> 2) & 0x10);
+            out++;
+            *out = test_bit_56908(buf[x], 0x20) | (buf[x] & 0x10);
+            out++;
+            *out = test_bit_56908(buf[x], 0x08) | ((buf[x] << 2) & 0x10);
+            out++;
+            *out = test_bit_56908(buf[x], 0x02) | ((buf[x] & 0x01) << 4);
+            out++;
+        }
+        u32 rem = w & 7;
+        if (rem != 0) {
+            *out = ((u32)(buf[x] & 0x80) >> 7) | (((u32)buf[x] >> 2) & 0x10);
+            out++;
+            if (rem > 2) {
+                *out = test_bit_56908(buf[x], 0x20) | (buf[x] & 0x10);
+                out++;
+            }
+            if (rem > 4) {
+                *out = test_bit_56908(buf[x], 0x08) | ((buf[x] << 2) & 0x10);
+                out++;
+            }
+            if (rem > 6) {
+                *out = test_bit_56908(buf[x], 0x02) | ((buf[x] & 0x01) << 4);
+                out++;
+            }
+        }
+        out += rowStep;
+    }
+    sce_paf_private_free(buf);
+    return 1;
+}
+
+extern "C" s32 func_00056B7C(void *self, Bmp_565E8 *arg1, void *arg2, Info_565E8 *arg3, s32 arg4, s32 arg5) {
+    Bmp_56908 *bmp = (Bmp_56908 *)arg1;
+    u8 *dst = (u8 *)arg2;
+    u8 *out;
+    Size_56908 *sz = (Size_56908 *)arg3;
+    s32 (*cb)(void *) = (s32 (*)(void *))arg4;
+    void *cbArg = (void *)arg5;
+    u32 w1 = sz->w + 1;
+    u32 h = sz->h;
+    s32 stride = func_0004A074(sz, 0);
+    u32 outRow = w1 >> 1;
+    s32 rowStep;
+    if (bmp->topDown != 0) {
+        out = dst;
+        rowStep = stride - outRow;
+    } else {
+        out = dst + (h - 1) * stride;
+        rowStep = -(stride + outRow);
+    }
+    u32 rowBytes = (outRow + 3) & ~3;
+    u8 *buf = (u8 *)sce_paf_private_malloc(rowBytes);
+    if (buf == NULL) {
+        return 0;
+    }
+    for (u32 y = 0; y < h; y++) {
+        if (__builtin_expect(cb != NULL, 1) && cb(cbArg) != 0) {
+            sce_paf_private_free(buf);
+            func_00037D88(7);
+            return 0;
+        }
+        if (__builtin_expect(!func_00058A64((s32)bmp, (s32)buf, rowBytes), 0)) {
+            sce_paf_private_free(buf);
+            return 0;
+        }
+        u8 *p = buf;
+        for (u32 x = 0; x < outRow; x++) {
+            u8 b = *p++;
+            *out = (b >> 4) | ((b << 4) & 0xF0);
+            out++;
+        }
+        out += rowStep;
+    }
+    sce_paf_private_free(buf);
+    return 1;
 }
 
 extern "C" s32 func_00056D04(void *self, Bmp_565E8 *bmp, void *dst_v, Info_565E8 *info, s32 cb_i, s32 cbArg_i) {
@@ -401,7 +554,56 @@ extern "C" s32 func_00056D04(void *self, Bmp_565E8 *bmp, void *dst_v, Info_565E8
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00056E58);
+extern "C" s32 func_00056E58(void *self, Bmp_565E8 *arg1, void *arg2, Info_565E8 *arg3, s32 arg4, s32 arg5) {
+    Bmp_56908 *bmp = (Bmp_56908 *)arg1;
+    u8 *dst = (u8 *)arg2;
+    u8 *out;
+    Size_56908 *sz = (Size_56908 *)arg3;
+    s32 (*cb)(void *) = (s32 (*)(void *))arg4;
+    void *cbArg = (void *)arg5;
+    u32 w = sz->w;
+    u32 h = sz->h;
+    s32 stride = func_0004A074(sz, 0);
+    s32 rowStep;
+    if (bmp->topDown != 0) {
+        out = dst;
+        rowStep = stride - w * 4;
+    } else {
+        out = dst + (h - 1) * stride;
+        rowStep = -(stride + w * 4);
+    }
+    u32 rowBytes = (w * 3 + 3) & ~3;
+    u8 *buf = (u8 *)sce_paf_private_malloc(rowBytes);
+    if (buf == NULL) {
+        return 0;
+    }
+    for (u32 y = 0; y < h; y++) {
+        if (__builtin_expect(cb != NULL, 1) && cb(cbArg) != 0) {
+            sce_paf_private_free(buf);
+            func_00037D88(7);
+            return 0;
+        }
+        if (__builtin_expect(!func_00058A64((s32)bmp, (s32)buf, rowBytes), 0)) {
+            sce_paf_private_free(buf);
+            return 0;
+        }
+        u8 *p = buf;
+        for (u32 x = 0; x < w; x++) {
+            *out = p[2];
+            out++;
+            *out = p[1];
+            out++;
+            *out = p[0];
+            out++;
+            *out = 0xFF;
+            out++;
+            p += 3;
+        }
+        out += rowStep;
+    }
+    sce_paf_private_free(buf);
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00057000);
 
