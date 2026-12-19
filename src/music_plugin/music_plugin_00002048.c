@@ -34,7 +34,7 @@ struct ViewArg2048 {
 };
 extern "C" ViewArg2048 _ZNK3paf4View6GetArgEPKc(void *, const char *);
 extern "C" s32 _ZNK3paf4View8ArgumentcviEv(const ViewArg2048 *);
-extern "C" void func_00002840(s32);
+extern "C" s32 func_00002840(s32);
 extern "C" char D_0005B8AC[];
 extern "C" const char D_00002048[];
 
@@ -53,7 +53,177 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0000206C);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000020AC);
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B8F0);
+#endif
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000020C4);
+
+#if FW_VERSION == 100
+#define WIDGET_CAST_2840(T, expr) \
+    ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(T::WidgetType()) ? (T *)(expr) : (T *)0)
+
+struct Virt2840 {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    s32 f04;
+    s32 f08;
+};
+
+struct State2840 {
+    u8 pad0[0x14];
+    u8 f14;
+};
+
+struct PosEntryB3CC;
+struct Ops61E08;
+
+extern "C" {
+extern s32 D_00061DFC;
+extern s32 D_00061E00;
+extern Ops61E08 *D_00061E08;
+extern s32 D_00061E10;
+extern s32 D_00061E14;
+extern s32 D_00061E34;
+extern s32 D_00061E40;
+extern s32 D_00061E44;
+extern u8 D_000613D4;
+extern u8 D_000613D5;
+extern s32 D_00061358;
+extern s32 D_0006135C;
+extern PosEntryB3CC D_00061D20[];
+extern const char D_000020AC[];
+
+const u16 *_ZN3vsh15GetString_EnterE6Locale(s32);
+Str_000012C0 _ZN3vsh31SetButtonNavigationString_EnterEPKw(const u16 *);
+const u16 *_ZN3vsh14GetString_BackE6Locale(s32);
+Str_000012C0 _ZN3vsh30SetButtonNavigationString_BackEPKw(const u16 *);
+s32 *func_0001403C(s32);
+void func_00019808(s32, s32);
+void func_0001E324(s32);
+void func_000101A8(void);
+s32 func_00010C84(void);
+void func_00003E94(s32, s32);
+void func_000108B4(void);
+void *_ZN3paf9Framework8InstanceEv(void);
+void _ZN3paf8PhXmList11SetItemTypeEii(paf::PhXmList *, s32, s32);
+void scePaf_98A6C193(paf::PhXmList *, const paf::SurfaceRCPtr<paf::Surface> &, const paf::SurfaceRCPtr<paf::Surface> &, const vec4 &, const vec4 &, s32, s32);
+}
+
+extern "C" s32 func_00002840(s32 arg0) {
+    if (D_00061DFC == 0) return -1;
+    if (D_00061E08 == NULL) return -1;
+    if (D_00061E04 == NULL) return -1;
+    if (D_00061E10 == 0) return -1;
+    if (D_00061E34 == 0) return -1;
+    if (D_00061E1C == 0) return -1;
+    if (D_00061E40 == 0) return -1;
+    if (D_00061E44 == 0) return -1;
+
+    s32 mode = 0;
+    _ZN3vsh31SetButtonNavigationString_EnterEPKw(_ZN3vsh15GetString_EnterE6Locale(-1));
+    _ZN3vsh30SetButtonNavigationString_BackEPKw(_ZN3vsh14GetString_BackE6Locale(-1));
+
+    switch (arg0) {
+    case 0:
+    case 1:
+        if (D_000613D4 != 0) {
+            func_00019808(D_00061E10, 2);
+        }
+        mode = 2;
+        break;
+    case 2:
+    case 3:
+        if (D_000613D5 != 0) {
+            func_0001E324((s32)func_0001E318());
+            func_00019808(D_00061E10, 1);
+        }
+        mode = 1;
+        break;
+    case 4:
+        if (((State2840 *)D_00061E1C)->f14 == 0) {
+            return -1;
+        }
+        func_000101A8();
+        return 0;
+    }
+
+    Virt2840 *obj = (Virt2840 *)func_0001403C(mode);
+    paf::PhXmList *list = WIDGET_CAST_2840(paf::PhXmList, ((paf::PhWidget *)D_00061E44)->GetChild(1));
+
+    switch (mode) {
+    case 2:
+        if (D_000613D4 != 0) {
+            obj->v8();
+            D_000613D4 = 0;
+        }
+        _ZN3paf8PhXmList11SetItemTypeEii(list, 4, 0xFFFF);
+        scePaf_98A6C193(
+            list,
+            ((paf::View *)D_00061E00)->GetTexture((const char *)&D_0000206C),
+            ((paf::View *)D_00061E00)->GetTexture(D_000020AC),
+            vec4(-26.0f, 26.0f, 0.0f, 1.0f),
+            vec4(-1.0f, -1.0f, -1.0f, -1.0f),
+            0x3C, 0x1E
+        );
+        ((vec4 *)D_00061D20)[0] = vec4(-104.0f, 0.0f, 0.0f, 1.0f);
+        ((vec4 *)D_00061D20)[1] = vec4(-190.0f, 0.0f, 0.0f, 1.0f);
+        ((vec4 *)D_00061D20)[2] = vec4(-276.0f, 0.0f, 0.0f, 1.0f);
+        ((vec4 *)D_00061D20)[3] = vec4(-130.0f, 0.0f, 0.0f, 1.0f);
+        ((vec4 *)D_00061D20)[4] = vec4(-50.0f, 0.0f, 0.0f, 1.0f);
+        ((vec4 *)D_00061D20)[9] = vec4(-50.0f, 0.0f, 0.0f, 1.0f);
+        D_00061358 = 1;
+        D_0006135C = 6;
+        break;
+    case 1:
+        if (D_000613D5 != 0) {
+            obj->v8();
+            D_000613D5 = 0;
+        }
+        _ZN3paf8PhXmList11SetItemTypeEii(list, 5, 0xFFFF);
+        scePaf_98A6C193(
+            list,
+            ((paf::View *)D_00061E00)->GetTexture((const char *)&D_0000206C),
+            ((paf::View *)D_00061E00)->GetTexture(D_000020AC),
+            vec4(-26.0f, 46.0f, 0.0f, 1.0f),
+            vec4(-1.0f, -1.0f, -1.0f, -1.0f),
+            0x3C, 0x1E
+        );
+        ((vec4 *)D_00061D20)[0] = vec4(-154.0f, 0.0f, 0.0f, 1.0f);
+        ((vec4 *)D_00061D20)[1] = vec4(-184.0f, 0.0f, 0.0f, 1.0f);
+        ((vec4 *)D_00061D20)[2] = vec4(-280.0f, 0.0f, 0.0f, 1.0f);
+        ((vec4 *)D_00061D20)[3] = vec4(-150.0f, 0.0f, 0.0f, 1.0f);
+        ((vec4 *)D_00061D20)[4] = vec4(-47.0f, 0.0f, 0.0f, 1.0f);
+        ((vec4 *)D_00061D20)[9] = vec4(-17.0f, 0.0f, 0.0f, 1.0f);
+        D_00061358 = 2;
+        D_0006135C = 9;
+        break;
+    }
+
+    D_00061E14 = obj->f08;
+    switch (arg0) {
+    case 0:
+    case 2:
+        ((paf::View *)D_00061DFC)->PageActivate(D_0005B8AC);
+        func_000108B4();
+        break;
+    case 1:
+    case 3: {
+        s32 r = func_00010C84();
+        if (r == 0) {
+            M2C_FIELD(_ZN3paf9Framework8InstanceEv(), u8 *, 0x8C) = 0;
+        } else {
+            func_00003E94(D_00061E44, r);
+        }
+        break;
+    }
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00002840);
+#endif
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000020B8);
 
@@ -98,10 +268,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BAC8);
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BAE4);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BAFC);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000020C4);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00002840);
 
 extern "C" s32 func_00003000(void) {
     s32 var_s0 = 2;
