@@ -498,7 +498,99 @@ extern "C" void func_000046F8(paf::PhWidget *w, paf::PhEvent *ev, void *arg2) {
     D_00061E44 = w->vIsInherit(paf::PhScene::WidgetType()) ? (s32) w : 0;
 }
 
+#if FW_VERSION == 100
+struct PosEntryB3CC {
+    vec4 pos0;
+    vec4 pos1;
+    vec4 pos2;
+    vec4 pos3;
+    vec4 pos4;
+};
+struct Ops61E08 {
+    s32 (*fn0)(s32);
+    s32 f4, f8, fC, f10, f14;
+    void (*fn18)(s32);
+    void *f1C;
+    void (*fn20)(s32, s32, float);
+};
+
+struct List47AC : paf::PhXmList {
+    s32 GetFocus() {
+        return M2C_FIELD(this, s32 *, 0x330) != 0 ? M2C_FIELD(this, s32 *, 0x33C) : -1;
+    }
+};
+
+extern "C" {
+extern PosEntryB3CC D_00061D20[];
+extern s32 D_00061E00;
+extern s32 D_000613D0;
+extern s32 D_00061358;
+extern Ops61E08 *D_00061E08;
+extern s32 D_0005BD48;
+void _ZN3paf8PhXmList8FocusOutEf(paf::PhXmList *, float);
+void _ZN3paf8PhXmList7FocusInEf(paf::PhXmList *, float);
+void _ZN3paf8PhXmList11UpdateItemsEv(paf::PhXmList *);
+const char *_ZN3paf8PhXmList10WidgetTypeEv(void);
+void func_00017A80(s32, s32, s32);
+void func_00006764(void);
+void func_000063C4(void);
+s32 func_0001689C(s32, s32);
+void func_000046B8(void);
+void func_0000BBE4(void);
+s32 func_0001415C(s32);
+s32 func_00003E74(s32);
+}
+
+#define WCAST_47AC(T, expr) \
+    (((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(_ZN3paf8PhXmList10WidgetTypeEv())) ? (T *)(expr) : (T *)0)
+
+extern "C" void func_000047AC(paf::PhWidget *arg0, paf::PhEvent *e, void *arg2) {
+    if ((e->unk8 >> 8) & 0x80) {
+        return;
+    }
+    ((paf::View *) D_00061E00)->PlaySound((const char *) &D_0005BD48);
+    List47AC *list = WCAST_47AC(List47AC, ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 + 1));
+    func_00003600(list);
+    list->SetAnim(0x1000003, 100.0f, 0.0f, 4, vec4(0.0f, 0.0f, 0.0f, 0.0f));
+    _ZN3paf8PhXmList8FocusOutEf(list, 100.0f);
+    func_0000370C(list);
+    func_00017A80(D_00061E34, D_00061E14, list->GetFocus());
+    func_00006764();
+    func_000063C4();
+    if (D_000613D0 > 0) {
+        list = WCAST_47AC(List47AC, ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0));
+        list->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0 - 1].pos0);
+        ((void (*)(paf::PhXmList *, s32, s32)) (*(void ***) list)[0xB8 / 4])(list, 0, 0);
+        if (D_000613D0 >= 2) {
+            paf::PhWidget *prev2 = ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 - 1);
+            prev2->SetPos(D_00061D20[D_000613D0 - 2].pos2);
+            prev2->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0 - 2].pos1);
+        } else {
+            D_00061E08->fn18(D_00061358);
+        }
+        D_00061E14 = func_0001689C(D_00061E34, D_00061E14);
+        _ZN3paf8PhXmList11UpdateItemsEv(list);
+        _ZN3paf8PhXmList7FocusInEf(list, 0.0f);
+    } else {
+        func_000046B8();
+        func_0000BBE4();
+        list->KillTimerCB(0);
+        if (M2C_FIELD(D_00061E1C, u8 *, 0x14) != 0) {
+            D_00061E08->fn0(3);
+            if (func_0001415C(D_00061E14) != 0) {
+                s32 r = func_00003E74(func_00014020((void *) D_00061E14));
+                D_00061E08->fn20(2, r, 0.5f);
+            }
+        } else {
+            D_00061E08->fn0(2);
+        }
+        D_00061E14 = 0;
+    }
+    D_000613D0--;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000047AC);
+#endif
 
 extern "C" void func_00004B6C(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
     s32 a;
@@ -638,23 +730,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004F9C);
 #endif
 
 #if FW_VERSION == 100
-struct PosEntryB3CC {
-    vec4 pos0;
-    vec4 pos1;
-    vec4 pos2;
-    vec4 pos3;
-    vec4 pos4;
-};
-struct Ops61E08 {
-    s32 (*fn0)(s32);
-    s32 f4, f8, fC, f10, f14;
-    void (*fn18)(s32);
-};
 extern "C" {
-extern PosEntryB3CC D_00061D20[];
-extern s32 D_000613D0;
 extern s32 D_0006135C;
-extern Ops61E08 *D_00061E08;
 extern const char D_0005BD88[];
 extern const char D_0005BD9C[];
 extern const char D_0005BDB8[];
