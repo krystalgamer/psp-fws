@@ -2001,7 +2001,59 @@ extern "C" s32 func_0001C128(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001C128);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+void func_000376A4(s32);
+void _ZN14Class_000D1FB0C1Ev(void *);
+extern u8 D_000D1F40[];
+}
+
+struct BmpDec_1C1F4 {
+    void *vt;
+    BmpDec_1C1F4() : vt(D_000D1F40) {}
+};
+struct PngDec_1C1F4 {
+    u8 pad[0xC];
+    PngDec_1C1F4() { _ZN14Class_000D1FB0C1Ev(this); }
+};
+
+extern "C" Decoder_1C128 *func_0001C1F4(s32 stream, s32 size, s32 fmt) {
+    Decoder_1C128 *ret = NULL;
+    s32 err = 0;
+    if (fmt == 0) {
+        if (func_0001CA50((struct Unk_func_0001CA50_0 *)stream, (u32)size)) {
+            ret = (Decoder_1C128 *)new BmpDec_1C1F4();
+        } else if (func_0001D07C(stream, (u32)size)) {
+            ret = (Decoder_1C128 *)new PngDec_1C1F4();
+        } else {
+            func_000376A4(2);
+        }
+    } else {
+        switch (fmt) {
+        case 1:
+            if (func_0001D07C(stream, (u32)size)) {
+                ret = (Decoder_1C128 *)new PngDec_1C1F4();
+            }
+            break;
+        case 4:
+            if (func_0001CA50((struct Unk_func_0001CA50_0 *)stream, (u32)size)) {
+                ret = (Decoder_1C128 *)new BmpDec_1C1F4();
+            }
+            break;
+        default:
+            func_000376A4(2);
+            err = 1;
+            break;
+        }
+        if (ret == NULL && !err) {
+            func_000376A4(4);
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001C1F4);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D82C);

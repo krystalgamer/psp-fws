@@ -510,12 +510,49 @@ extern "C" Mat4Ortho func_0008C9C4(float l, float r, float b, float t, float n, 
     return Mat4Ortho(l, r, b, t, n, f);
 }
 
+#if FW_VERSION == 100
+extern "C" {
+vec4 _ZmiRK4vec4S1_(const vec4 &, const vec4 &);
+vec4 func_0008A790(const vec4 &);
+vec4 func_0008A700(const vec4 &, const vec4 &);
+}
+
+struct Mat4LookAt {
+    vec4 r0, r1, r2, r3;
+    Mat4LookAt(float m00, float m01, float m02, float m03,
+               float m10, float m11, float m12, float m13,
+               float m20, float m21, float m22, float m23,
+               float m30, float m31, float m32, float m33)
+        : r0(m00, m01, m02, m03), r1(m10, m11, m12, m13), r2(m20, m21, m22, m23), r3(m30, m31, m32, m33) {}
+};
+
+extern "C" Mat4LookAt func_0008CA74(vec4 const &eye, vec4 const &at, vec4 const &up) {
+    vec4 z = func_0008A790(_ZmiRK4vec4S1_(at, eye));
+    vec4 u = func_0008A790(up);
+    vec4 x = func_0008A790(func_0008A700(z, u));
+    u = func_0008A700(x, z);
+    return Mat4LookAt(
+        x.x, u.x, -z.x, 0.0f,
+        x.y, u.y, -z.y, 0.0f,
+        x.z, u.z, -z.z, 0.0f,
+        -func_0008A6D0((void *)&eye, (void *)&x),
+        -func_0008A6D0((void *)&eye, (void *)&u),
+        func_0008A6D0((void *)&eye, (void *)&z),
+        1.0f
+    );
+}
+
+extern "C" Mat4LookAt func_0008CC24(float ex, float ey, float ez, float cx, float cy, float cz, float ux, float uy, float uz) {
+    return func_0008CA74(vec4(ex, ey, ez, 1.0f), vec4(cx, cy, cz, 1.0f), vec4(ux, uy, uz, 1.0f));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008CA74);
 
 extern "C" Mat4Ops func_0008CA74(vec4 const &eye, vec4 const &at, vec4 const &up);
 extern "C" Mat4Ops func_0008CC24(float ex, float ey, float ez, float cx, float cy, float cz, float ux, float uy, float uz) {
     return func_0008CA74(vec4(ex, ey, ez, 1.0f), vec4(cx, cy, cz, 1.0f), vec4(ux, uy, uz, 1.0f));
 }
+#endif
 
 extern "C" Mat4Q func_0008CCCC(float x, float y, float z, float w);
 extern "C" Mat4Q func_0008CC94(float *v);
@@ -578,7 +615,31 @@ extern "C" void *func_0008CE5C(void *out_, const void *a_, float t, const void *
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008CE5C);
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008CFF0);
+struct Mat4_M2Q {
+    vec4 r0, r1, r2, r3;
+};
+
+extern "C" vec4 func_0008CFF0(const Mat4_M2Q &m) {
+    float t = m.r0.x + m.r1.y + m.r2.z + 1.0f;
+    if (t > 0.01f) {
+        float s = sce_paf_private_sqrtf(t) * 0.5f;
+        float inv = 0.25f / s;
+        return vec4((m.r1.z - m.r2.y) * inv, (m.r2.x - m.r0.z) * inv, (m.r0.y - m.r1.x) * inv, s);
+    } else if (m.r0.x > m.r1.y) {
+        if (m.r0.x > m.r2.z) {
+            float s = sce_paf_private_sqrtf(m.r0.x + 1.0f - m.r1.y - m.r2.z) * 0.5f;
+            float inv = 0.25f / s;
+            return vec4(s, (m.r1.x + m.r0.y) * inv, (m.r2.x + m.r0.z) * inv, (m.r1.z - m.r2.y) * inv);
+        }
+    } else if (m.r1.y > m.r2.z) {
+        float s = sce_paf_private_sqrtf(m.r1.y + 1.0f - m.r2.z - m.r0.x) * 0.5f;
+        float inv = 0.25f / s;
+        return vec4((m.r1.x + m.r0.y) * inv, s, (m.r2.y + m.r1.z) * inv, (m.r2.x - m.r0.z) * inv);
+    }
+    float s = sce_paf_private_sqrtf(m.r2.z + 1.0f - m.r0.x - m.r1.y) * 0.5f;
+    float inv = 0.25f / s;
+    return vec4((m.r2.x + m.r0.z) * inv, (m.r2.y + m.r1.z) * inv, s, (m.r0.y - m.r1.x) * inv);
+}
 
 struct Q_D21C { float x, y, z, w; };
 extern "C" Q_D21C *func_0008D21C(Q_D21C *r, float const *e);
