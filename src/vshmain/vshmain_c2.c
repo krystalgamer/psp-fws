@@ -433,25 +433,153 @@ extern "C" s32 func_00016208(Unk_D_0003089C *arg0, s32 key, s32 col) {
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016208);
 #endif
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A82C);
+struct VmLabelEntry {
+    char name[0x18];
+    s32 unk18;
+    s32 unk1C;
+};
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_000163A0);
+struct VmSubEntry {
+    char name[0x24];
+};
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016458);
+VmBarItem *func_0000A82C(Unk_D_0003089C *m) {
+    if (m->CurList().count == 0) {
+        return 0;
+    }
+    VListIter it = m->CurList().begin();
+    for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    }
+    return (VmBarItem *)(*it);
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016510);
+s32 func_000163A0(Unk_D_0003089C *m) {
+    if (m->CurList().count == 0) {
+        return -1;
+    }
+    VListIter it = m->CurList().begin();
+    for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    }
+    return ((VmBarItem *)(*it))->unk4;
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_000165C8);
+s32 func_00016458(s32 arg0) {
+    Unk_D_0003089C *m = (Unk_D_0003089C *)arg0;
+    if (m->CurList().count == 0) {
+        return -1;
+    }
+    VListIter it = m->CurList().begin();
+    for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    }
+    return ((VmBarItem *)(*it))->unk8;
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_000166FC);
+s32 func_00016510(Unk_D_0003089C *m) {
+    if (m->CurList().count == 0) {
+        return -1;
+    }
+    VListIter it = m->CurList().begin();
+    for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    }
+    return ((VmBarItem *)(*it))->unk14;
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016814);
+s32 func_000165C8(s32 arg0) {
+    Unk_D_0003089C *m = (Unk_D_0003089C *)arg0;
+    if (m->CurList().count == 0) {
+        return 0;
+    }
+    VListIter it = m->CurList().begin();
+    for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    }
+    VmLabelEntry *p = (VmLabelEntry *)((VmBarItem *)(*it))->labels;
+    if (p == 0) {
+        return 0;
+    }
+    s32 n = 0;
+    while (p->name[0] != 0) {
+        p++;
+        n++;
+    }
+    return n;
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0001692C);
+s32 func_000166FC(Unk_D_0003089C *m, s32 v) {
+    if (m->CurList().count == 0) {
+        return -1;
+    }
+    VListIter it = m->CurList().begin();
+    for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    }
+    VmLabelEntry *p = (VmLabelEntry *)((VmBarItem *)(*it))->labels;
+    if (p == 0) {
+        return -1;
+    }
+    for (s32 i = 0; i <= v; i++) {
+        if (p[i].unk1C == -1) {
+            return -1;
+        }
+    }
+    return ((VmLabelEntry *)((VmBarItem *)(*it))->labels)[v].unk1C;
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016A0C);
+s32 func_00016814(Unk_D_0003089C *m, s32 v) {
+    if (m->CurList().count == 0) {
+        return -1;
+    }
+    VListIter it = m->CurList().begin();
+    for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    }
+    VmLabelEntry *p = (VmLabelEntry *)((VmBarItem *)(*it))->labels;
+    if (p == 0) {
+        return -1;
+    }
+    for (s32 i = 0; i <= v; i++) {
+        if (p[i].unk1C == -1) {
+            return -1;
+        }
+    }
+    return ((VmLabelEntry *)((VmBarItem *)(*it))->labels)[v].unk18;
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016AC4);
+extern "C" s32 func_0001692C(Unk_D_0003089C *m) {
+    if (m->CurList().count == 0) {
+        return 0;
+    }
+    VListIter it = m->CurList().begin();
+    for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    }
+    VmSubEntry *p = (VmSubEntry *)((VmBarItem *)(*it))->unk10;
+    if (p == 0) {
+        return 0;
+    }
+    s32 n = 0;
+    while (p->name[0] != 0) {
+        p++;
+        n++;
+    }
+    return n;
+}
+
+VmItemLabel *func_00016A0C(Unk_D_0003089C *m) {
+    if (m->CurList().count == 0) {
+        return 0;
+    }
+    VListIter it = m->CurList().begin();
+    for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    }
+    return ((VmBarItem *)(*it))->labels;
+}
+
+extern "C" s32 func_00016AC4(Unk_D_0003089C *m) {
+    if (m->CurList().count == 0) {
+        return 0;
+    }
+    VListIter it = m->CurList().begin();
+    for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    }
+    return ((VmBarItem *)(*it))->unk10;
+}
 
 Str_00003E3C func_0000B058(Unk_D_0003089C *m, const char *name) {
     Str_00003E3C path;

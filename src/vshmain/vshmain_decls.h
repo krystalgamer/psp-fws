@@ -661,7 +661,9 @@ class VListIter {
 public:
     VListNode *node;
     VListIter(VListNode *n) : node(n) {}
+#if FW_VERSION != 100
     VListIter(const VListIter &o) : node(o.node) {}
+#endif
     ~VListIter() {}
     bool operator==(const VListIter &o) const { return node == o.node; }
     bool operator!=(const VListIter &o) const { return node != o.node; }
