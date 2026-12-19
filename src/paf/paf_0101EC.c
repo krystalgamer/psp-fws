@@ -2014,7 +2014,86 @@ M2C_UNK *func_00014F38(void) {
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00014F44);
 
+#if FW_VERSION == 100
+struct DispatchLock_153A8 {
+    s32 state;
+    DispatchLock_153A8() { state = sceKernelSuspendDispatchThread(); }
+    ~DispatchLock_153A8() { sceKernelResumeDispatchThread(state); }
+};
+
+struct Names_153A8 {
+    u8 pad0[0x134];
+    u32 f134;
+    u32 f138;
+    u32 f13C;
+    u32 f140;
+    u8 pad144[0x3C];
+    u32 f180;
+};
+
+struct Obj_153A8 {
+    u8 base[0x18];
+    void *f18;
+    void *f1C;
+    Names_153A8 *f20;
+    PSJSValue f24;
+};
+
+struct Widget_153A8 {
+    u8 pad0[0x1FE];
+    bool f1FE;
+    bool f1FF;
+    void SetCallBack(s32 id, void (*cb)(paf::PhWidget *, paf::PhEvent *, void *), void *arg) {
+        ((paf::PhHandler *)this)->SetCallBack(id, cb, arg);
+    }
+    void Show() {
+        f1FE = true;
+        f1FF = true;
+        ((paf::PhWidget *)this)->UpdateCameras();
+    }
+    void Hide() {
+        f1FE = false;
+        f1FF = false;
+        ((paf::PhWidget *)this)->UpdateCameras();
+    }
+};
+
+extern const u16 *PSJS_ClassType_ScriptFunc();
+extern const u16 *PSJS_ClassType_NativeFunc();
+
+extern "C" void func_000153A8(Obj_153A8 *self, const psjsname &name, const PSJSValue &val) {
+    Names_153A8 *n = self->f20;
+    u32 k = *(const u32 *)&name;
+    if (k == n->f134) {
+        DispatchLock_153A8 lk;
+        Widget_153A8 *w = *(Widget_153A8 **)func_0003F340(self->f1C);
+        if (w != 0) {
+            if (val.ToBool()) {
+                w->Show();
+            } else {
+                w->Hide();
+            }
+        }
+    } else if (k == n->f138 || k == n->f13C || k == n->f180) {
+        return;
+    } else if (k == n->f140) {
+        DispatchLock_153A8 lk;
+        self->f24.Assign(*(const PSJSContext *)self->f18, *(PSJSValueImpl * const *)&val);
+        Widget_153A8 *w = *(Widget_153A8 **)func_0003F340(self->f1C);
+        if (w != 0) {
+            if (val.IsClass(PSJS_ClassType_ScriptFunc()) || val.IsClass(PSJS_ClassType_NativeFunc())) {
+                w->SetCallBack(0x2000A, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00015614, self->f20);
+            } else {
+                w->SetCallBack(0x2000A, 0, 0);
+            }
+        }
+        return;
+    }
+    ((PSJSObject *)self)->PSJSObject::SetAttr(name, val);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_000153A8);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_00015538(char *p, int *n) {
@@ -2140,9 +2219,6 @@ struct Obj_1590C {
     PSJSValue cb28;
     PSJSValue cb2C;
 };
-struct Self_161B0;
-struct Val_161B0;
-extern "C" void func_000153A8(Self_161B0 *, void **, Val_161B0 *);
 extern "C" void func_0001590C(Obj_1590C *self, const psjsname &name, const PSJSValue &val) {
     CtxTbl_1590C *t = self->tbl20;
     s32 k = *(const s32 *)&name;
@@ -2169,7 +2245,7 @@ extern "C" void func_0001590C(Obj_1590C *self, const psjsname &name, const PSJSV
             }
         }
     } else {
-        func_000153A8((Self_161B0 *)self, (void **)&name, (Val_161B0 *)&val);
+        func_000153A8((Obj_153A8 *)self, name, val);
     }
 }
 #else

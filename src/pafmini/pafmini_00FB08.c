@@ -2037,7 +2037,86 @@ M2C_UNK *func_000140F8(void) {
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00014104);
 
+#if FW_VERSION == 100
+struct DispatchLock_14560 {
+    s32 state;
+    DispatchLock_14560() { state = sceKernelSuspendDispatchThread(); }
+    ~DispatchLock_14560() { sceKernelResumeDispatchThread(state); }
+};
+
+struct Names_14560 {
+    u8 pad0[0x134];
+    u32 f134;
+    u32 f138;
+    u32 f13C;
+    u32 f140;
+    u8 pad144[0x3C];
+    u32 f180;
+};
+
+struct Obj_14560 {
+    u8 base[0x18];
+    void *f18;
+    void *f1C;
+    Names_14560 *f20;
+    PSJSValue f24;
+};
+
+struct Widget_14560 {
+    u8 pad0[0x1FE];
+    bool f1FE;
+    bool f1FF;
+    void SetCallBack(s32 id, void (*cb)(paf::PhWidget *, paf::PhEvent *, void *), void *arg) {
+        ((paf::PhHandler *)this)->SetCallBack(id, cb, arg);
+    }
+    void Show() {
+        f1FE = true;
+        f1FF = true;
+        ((paf::PhWidget *)this)->UpdateCameras();
+    }
+    void Hide() {
+        f1FE = false;
+        f1FF = false;
+        ((paf::PhWidget *)this)->UpdateCameras();
+    }
+};
+
+extern const u16 *PSJS_ClassType_ScriptFunc();
+extern const u16 *PSJS_ClassType_NativeFunc();
+
+extern "C" void func_00014560(Obj_14560 *self, const psjsname &name, const PSJSValue &val) {
+    Names_14560 *n = self->f20;
+    u32 k = *(const u32 *)&name;
+    if (k == n->f134) {
+        DispatchLock_14560 lk;
+        Widget_14560 *w = *(Widget_14560 **)func_0000ED54(self->f1C);
+        if (w != 0) {
+            if (val.ToBool()) {
+                w->Show();
+            } else {
+                w->Hide();
+            }
+        }
+    } else if (k == n->f138 || k == n->f13C || k == n->f180) {
+        return;
+    } else if (k == n->f140) {
+        DispatchLock_14560 lk;
+        self->f24.Assign(*(const PSJSContext *)self->f18, *(PSJSValueImpl * const *)&val);
+        Widget_14560 *w = *(Widget_14560 **)func_0000ED54(self->f1C);
+        if (w != 0) {
+            if (val.IsClass(PSJS_ClassType_ScriptFunc()) || val.IsClass(PSJS_ClassType_NativeFunc())) {
+                w->SetCallBack(0x2000A, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_000147C4, self->f20);
+            } else {
+                w->SetCallBack(0x2000A, 0, 0);
+            }
+        }
+        return;
+    }
+    ((PSJSObject *)self)->PSJSObject::SetAttr(name, val);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00014560);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_00014700(char *p, int *n) {
@@ -2163,9 +2242,6 @@ struct Obj_14ABC {
     PSJSValue cb28;
     PSJSValue cb2C;
 };
-struct Self_1533C;
-struct Val_1533C;
-extern "C" void func_00014560(Self_1533C *, void **, Val_1533C *);
 extern "C" void func_00014D28(int *, int *, char *);
 extern "C" void func_00014D74(int *, int *, char *);
 extern "C" void func_00014ABC(Obj_14ABC *self, const psjsname &name, const PSJSValue &val) {
@@ -2194,7 +2270,7 @@ extern "C" void func_00014ABC(Obj_14ABC *self, const psjsname &name, const PSJSV
             }
         }
     } else {
-        func_00014560((Self_1533C *)self, (void **)&name, (Val_1533C *)&val);
+        func_00014560((Obj_14560 *)self, name, val);
     }
 }
 #else
@@ -2434,7 +2510,6 @@ struct Self_1533C {
     Val_1533C val28;
 };
 struct W_1533C { void **vt; };
-extern "C" void func_00014560(Self_1533C *, void **, Val_1533C *);
 extern "C" void func_0001533C(Self_1533C *self, void **name, Val_1533C *val) {
     if (__builtin_expect(*name == self->tbl20->sym148, 1)) {
         Lock_1533C lk;
@@ -2457,7 +2532,7 @@ extern "C" void func_0001533C(Self_1533C *self, void **name, Val_1533C *val) {
             }
         }
     } else {
-        func_00014560(self, name, val);
+        func_00014560((Obj_14560 *)self, *(const psjsname *)name, *(const PSJSValue *)val);
     }
 }
 #else
