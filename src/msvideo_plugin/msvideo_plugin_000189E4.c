@@ -32,7 +32,46 @@ void func_00018A14(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 8) = arg1;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00018A1C);
+struct Elem18A1C {
+    s32 f0;
+    u8 *f4;
+    s32 f8;
+};
+struct Iter18A1C {
+    Elem18A1C *p;
+    Iter18A1C() {}
+    Iter18A1C(Elem18A1C *x) : p(x) {}
+    ~Iter18A1C() {}
+    Iter18A1C operator++(int) {
+        Iter18A1C tmp = *this;
+        p++;
+        return tmp;
+    }
+    bool operator==(const Iter18A1C &o) const { return p == o.p; }
+    bool operator!=(const Iter18A1C &o) const { return p != o.p; }
+};
+struct Arr18A1C : public Arr_00019454 {
+    Iter18A1C begin() { return Iter18A1C((Elem18A1C *)data); }
+    Iter18A1C end() { return Iter18A1C((Elem18A1C *)data + count); }
+};
+struct Obj18A1C {
+    u8 pad0[0xC];
+    Arr18A1C arr;
+};
+
+extern "C" void func_00018A1C(Obj18A1C *self) {
+    Iter18A1C it;
+    it = self->arr.begin();
+    for (;;) {
+        Iter18A1C end = self->arr.end();
+        if (it == end) break;
+        if (it.p->f4 != 0) {
+            delete[] it.p->f4;
+        }
+        it++;
+    }
+    self->arr.Clear();
+}
 
 #if FW_VERSION == 100
 extern char D_0004DFCC[0x400];
