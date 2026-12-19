@@ -2021,7 +2021,31 @@ extern "C" void func_0000F5F8(ObjF5F8 *self) {
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000F5F8);
 #endif
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000F728);
+extern char D_00041D58[];
+extern char D_00041D7C[];
+extern char D_00041D98[];
+
+extern "C" void func_0000F728(ObjF5F8 *self) {
+    s32 s;
+    switch (func_0000F5B8((s32) self)) {
+    case 0:
+        s = scePaf_BB3CBD19(M2C_FIELD(self, s32 *, 4), (M2C_UNK *) D_00041D7C, -1);
+        break;
+    case 1:
+        s = scePaf_BB3CBD19(M2C_FIELD(self, s32 *, 4), (M2C_UNK *) D_00041D98, -1);
+        break;
+    case 2:
+        s = scePaf_BB3CBD19(M2C_FIELD(self, s32 *, 4), (M2C_UNK *) D_00041D58, -1);
+        break;
+    default:
+        s = 0;
+        break;
+    }
+    s32 w = M2C_FIELD(self, s32 *, 0x14);
+    if ((w != 0) & (s != 0)) {
+        ((void (*)(s32, s32, s32)) func_0000AC14)(w, 4, s);
+    }
+}
 
 extern "C" void func_0000F7D8(u8 *a0);
 
@@ -2355,7 +2379,36 @@ s32 func_00010034(void *arg0) {
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010074);
+struct Mgr10074 {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14();
+    paf::View *view;
+    s32 unk8;
+    void *page;
+};
+
+extern "C" void func_00010074(s32 a0, s32 a1) {
+    s32 *obj = (s32 *) func_00010DB8(a0);
+    if (obj != 0) {
+        if (func_00010F58((s32) obj, a1) != 0) {
+            if ((obj[1] & 5) == 0) {
+                Mgr10074 *m = (Mgr10074 *) D_00045A90;
+                if (__builtin_expect(m != 0, 0)) {
+                    if (func_000171C8((s32) m) == 0) {
+                        m->v14();
+                        if (m->view != 0 && m->page != 0) {
+                            m->view->PageActivate(m->page);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
 
 void func_00010128(void) {
     if (D_00045A88 == 0) {
