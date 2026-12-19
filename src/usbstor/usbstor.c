@@ -431,7 +431,189 @@ INCLUDE_ASM("nonmatchings/usbstor", func_000008BC);
 INCLUDE_ASM("nonmatchings/usbstor", func_00000EB8);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION == 100
+s32 func_00000EDC(s32 lun, u8 *cdb);
+s32 sceUsbstorSendData(void *buf, u32 size, u32 timeout);
+s32 sceUsbstorRecvData(void *buf, u32 size, u32 timeout);
+s32 sceUsbbdStall(void *ep);
+
+s32 func_000008E4(void) {
+    u32 dlen;
+    u32 lun;
+    s32 ret = -1;
+    s32 i;
+
+    if (ST->req4.recvsize != 0x1F || *(u32 *)&ST->cbw->data[0] != 0x43425355) {
+        Kprintf("%serror - receive invalid CBW\n", (char *)&D_00002724);
+        ST->errFlags |= 0xC;
+        sceUsbbdStall(&D_00002BCC[0]);
+        sceUsbbdStall(&D_00002BCC[0xC]);
+        return 0x80243101;
+    }
+
+    ST->sendReq.size = 0;
+    ST->unk68 = 0;
+    ST->pad6C = 0;
+    ST->unk64 = ((s8)ST->cbw->data[0xC] < 0) ? 2 : 1;
+    {
+        u8 b = ST->cbw->data[0xD];
+        dlen = *(u32 *)&ST->cbw->data[8];
+        lun = (b != 0) ? b : (ST->cbw->data[0x10] >> 5);
+    }
+    if (lun >= 8) {
+        lun = 7;
+    } else {
+        if (ST->cbw->data[0xF] == 3) {
+            s32 idx = ST->unk30[lun];
+            if (idx >= 0 && ST->handlers[idx]->pad1 != 0 && ST->handlers[idx]->fn4 != NULL) {
+                UsbStorSense dummy;
+                ret = ((s32 (*)(s32, u8 *, UsbStorSense *))ST->handlers[idx]->fn4)(lun, &ST->cbw->data[0xF], &dummy);
+            } else {
+                ret = -3;
+                for (i = 0; i < ST->numHandlers; i++) {
+                    if (ST->handlers[i]->lun == 0xFF || ST->handlers[i]->lun == lun) {
+                        ret = func_00000EDC(lun, &ST->cbw->data[0xF]);
+                        break;
+                    }
+                }
+            }
+        } else {
+            __builtin_memset(&ST->sense[lun], 0, 8);
+            ret = -3;
+            for (i = 0; i < ST->numHandlers; i++) {
+                UsbStorHandler *h = ST->handlers[i];
+                if (h->fn4 != NULL && (h->lun == 0xFF || h->lun == lun)) {
+                    ret = ((s32 (*)(s32, u8 *, UsbStorSense *))h->fn4)(lun, &ST->cbw->data[0xF], &ST->sense[lun]);
+                    if (ret != -3) {
+                        ST->unk30[lun] = i;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    if (ret == -3) {
+        {
+            UsbStorSense *s = &ST->sense[lun];
+            s->key = 5;
+            s->asc = 0x20;
+            s->ascq = 0;
+        }
+        ret = -1;
+        ST->unk30[lun] = -1;
+    }
+
+    if ((ST->flags & 5) != 1 || (ST->errFlags & 2) != 0) {
+        goto abort_err;
+    }
+    {
+        if (dlen == 0) {
+            if (ST->unk68 != 0) {
+                ret = -2;
+            }
+        } else if ((s32)(ST->cbw->data[0xC] & 0x80) > 0) {
+            if (ST->unk64 == 1) {
+                ret = -2;
+            } else if (dlen < ST->unk68) {
+                ret = -2;
+            } else if ((ST->errFlags & 1) != 0) {
+                ret = -2;
+            } else if (dlen != ST->unk68) {
+                if (ST->unk68 < dlen) {
+                    u32 rem = dlen - ST->unk68;
+                    ST->pad6C = rem;
+                    while (rem != 0) {
+                        u32 chunk = (rem > 0x200) ? 0x200 : rem;
+                        if (sceUsbstorSendData(ST->unk78, chunk, 1000000) < 0) {
+                            ret = -2;
+                            break;
+                        }
+                        rem -= chunk;
+                    }
+                }
+            }
+            if ((u32)ST->sendReq.size > 0 && ret != -2) {
+                if (func_00001758(1000000) < 0) {
+                    ret = -2;
+                }
+            }
+        } else {
+            if (ST->unk64 == 2) {
+                ST->errFlags |= 8;
+                ret = -2;
+            } else if ((ST->errFlags & 1) != 0) {
+                ST->errFlags |= 8;
+            } else if (dlen != ST->unk68) {
+                if (ST->unk68 < dlen) {
+                    u32 rem = dlen - ST->unk68;
+                    ST->pad6C = rem;
+                    while (rem != 0) {
+                        u32 chunk = (rem > 0x200) ? 0x200 : rem;
+                        if (sceUsbstorRecvData(ST->unk7C, chunk, 1000000) < 0) {
+                            ST->errFlags |= 8;
+                            break;
+                        }
+                        rem -= chunk;
+                    }
+                } else if (dlen < ST->unk68) {
+                    ret = -2;
+                }
+            }
+        }
+    }
+
+    if ((ST->flags & 5) != 1 || (ST->errFlags & 2) != 0) {
+        goto abort_err;
+    }
+
+    if ((ST->errFlags & 1) != 0) {
+        UsbStorCtx *st = ST;
+        UsbStorSense *base = st->sense;
+        UsbStorSense *s = &base[lun];
+        s->key = 2;
+        s->asc = 0x54;
+        s->ascq = 0;
+        st->unk30[lun] = -1;
+        st->errFlags &= ~1;
+    }
+
+    *(u32 *)&ST->csw->data[0] = 0x53425355;
+    *(u32 *)&ST->csw->data[4] = *(u32 *)&ST->cbw->data[4];
+    *(u32 *)&ST->csw->data[8] = ST->pad6C;
+    switch (ret) {
+    case 0:
+        ST->csw->data[0xC] = 0;
+        break;
+    case -1:
+        ST->csw->data[0xC] = 1;
+        break;
+    case -2:
+    default:
+        ST->csw->data[0xC] = 2;
+        ST->errFlags |= 4;
+        break;
+    }
+
+    if ((ST->errFlags & 4) != 0) {
+        sceUsbbdStall(&D_00002BCC[0]);
+    }
+    if ((ST->errFlags & 8) != 0) {
+        sceUsbbdStall(&D_00002BD8[0]);
+    }
+    return 0;
+abort_err:
+    {
+        UsbStorSense *s = &ST->sense[lun];
+        s->key = 2;
+        s->asc = 0x54;
+        s->ascq = 0;
+    }
+    ST->unk30[lun] = -1;
+    ST->errFlags &= ~2;
+    return 0x80243109;
+}
+#elif FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/usbstor", func_000008E4);
 #endif
 
