@@ -295,7 +295,34 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F3180);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F3218);
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+struct PhXmChild_96C98 {
+    void **vt;
+};
+struct PhXmBar_96C98 {
+    u8 pad0[0x334];
+    s32 count334;
+    u8 pad338[0x360 - 0x338];
+    PhXmChild_96C98 **arr360;
+};
+
+extern "C" s32 func_00096C98(PhXmBar_96C98 *self, void *arg1, u32 id) {
+    s32 idx = id >> 24;
+    s32 lo = id & 0xFFFF;
+    if (idx < 0 || idx >= self->count334) {
+        return -1;
+    }
+    if (__builtin_expect(lo < 0x26, 1)) {
+        PhXmChild_96C98 *c = *(PhXmChild_96C98 **)((u8 *) self->arr360 + (idx << 2));
+        return ((s32 (*)(PhXmChild_96C98 *, void *, u32)) c->vt[0xB0 / 4])(c, arg1, id & 0xFFFFFF);
+    }
+    if (__builtin_expect(lo == 0x27, 0)) {
+        PhXmChild_96C98 *c = *(PhXmChild_96C98 **)((u8 *) self->arr360 + (idx << 2));
+        return ((s32 (*)(PhXmChild_96C98 *, void *, u32)) c->vt[0xB0 / 4])(c, arg1, 0x1A);
+    }
+    return -1;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00096C98);
 #else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F32B0);
