@@ -258,7 +258,47 @@ extern "C" s32 func_00040F30(s32 self_, s32 outVal_, s32 outErr_) {
 INCLUDE_ASM("nonmatchings/music_plugin_00040640", func_00040F30);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000410C8(s32 self_, s32 outVal_, s32 outErr_) {
+    Self40F30 *self = (Self40F30 *) self_;
+    u32 *outVal = (u32 *) outVal_;
+    s32 *outErr = (s32 *) outErr_;
+    if (func_0004CFF8(self->sub8) == 0) {
+        *outErr = 0x1005;
+        return 0;
+    }
+    if (self->fileSize < 0) {
+        if (func_00041260((s32) self, (s32) outErr) == 0) {
+            return 0;
+        }
+    }
+    if (func_0004BD18((s32) self->sub40F0, self->fileSize, (s32) outErr) == 0) {
+        if (*outErr == 0x1008) {
+            *outErr = 0x1006;
+        }
+        return 0;
+    }
+    if (func_0004C958(self->sub4110, self->fileSize, outErr) != 0) {
+        if ((((u8 *) func_0004C950((s32) self->sub4110))[7] >> 1) & 1) {
+            u8 *p = (u8 *) func_0004C950((s32) self->sub4110);
+            *outVal = ((u32) p[0xC] << 24) | ((u32) p[0xD] << 16) | ((u32) p[0xE] << 8) | p[0xF];
+            *outErr = 0x1000;
+            return 1;
+        }
+    }
+    if (func_0004C38C(self->sub4148, self->fileSize, outErr) != 0) {
+        *outVal = ((u32 (*)(s32)) func_00041DA8)(func_0004C384((s32) self->sub4148));
+        *outErr = 0x1000;
+        return 1;
+    }
+    u32 rem = (u32) self->fileSize - *(u32 *) func_0004BD08((s32) self->sub40F0);
+    *outErr = 0x1000;
+    *outVal = rem;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00040640", func_000410C8);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00049C90(s32, s32, s32);
