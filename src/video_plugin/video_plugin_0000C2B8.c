@@ -128,14 +128,6 @@ s32 func_0000C7A0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, (0x4C + LAYOUT_150_P4));
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000C7A8);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041910);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041928);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041940);
-
 #if FW_VERSION == 100
 struct S28_C8A8 { s32 w[10]; };
 struct VideoCoreC8A8 {
@@ -146,6 +138,15 @@ struct VideoCoreC8A8 {
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
     virtual void v20(); virtual void v21(); virtual void v22();
     virtual s32 v23(s32, s32, s32, s32, S28_C8A8 *); /* +0x5C */
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28();
+    virtual s32 v29(s32); /* +0x74 */
+    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33();
+    virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37();
+    virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41();
+    virtual void v42();
+    virtual s32 v43(); /* +0xAC */
+    virtual s32 v44(); /* +0xB0 */
 };
 struct ObjC8A8 {
     s32 m0, m4;
@@ -161,7 +162,28 @@ extern "C" s32 D_00045684[2][2][2];
 extern "C" s32 D_000456A4[2][2][2];
 extern "C" const char D_00041928[];
 extern "C" const char D_00041940[];
+extern "C" s32 func_0000C8A8(ObjC8A8 *self, s32 a1, s32 a2, s32 a3, s32 a4, S28_C8A8 s, bool flag);
 
+extern "C" s32 func_0000C7A8(ObjC8A8 *self, s32 a1, s32 a2, s32 a3, s32 a4, S28_C8A8 s, bool flag) {
+    if (self->m8 != 0) {
+        if (self->m8->v43() == 0) {
+            func_0000C8A8(self, a1, a2, a3, a4, s, flag);
+            self->m8->v44();
+        }
+    }
+    return 2;
+}
+#else
+INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000C7A8);
+#endif
+
+INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041910);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041928);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041940);
+
+#if FW_VERSION == 100
 extern "C" s32 func_0000C8A8(ObjC8A8 *self, s32 a1, s32 a2, s32 a3, s32 a4, S28_C8A8 s, bool flag) {
     s32 ret = 2;
     if (a3 == -1) a3 = self->m4C;
@@ -188,11 +210,38 @@ extern "C" s32 func_0000C8A8(ObjC8A8 *self, s32 a1, s32 a2, s32 a3, s32 a4, S28_
     }
     return ret;
 }
+
+extern "C" s32 func_0000CA70(s32 arg0, s32 arg1) {
+    ObjC8A8 *self = (ObjC8A8 *)arg0;
+    s32 ret = 2;
+    if (arg1 == -1) {
+        arg1 = self->m4C;
+    }
+    if (self->m14 != 0) {
+        func_0000B240(self->m14);
+        self->m40 = 0;
+    }
+    if (self->m8 != 0) {
+        if (self->m8->v43() == 0) {
+            s32 mode = func_0000E84C((s32)self);
+            if (mode != 1) {
+                mode = 0;
+            }
+            s32 val = D_00045684[arg1][self->m4C][mode];
+            ret = self->m8->v29(val);
+            if (ret == 0) {
+                func_0000C780(self, arg1);
+            }
+            self->m8->v44();
+        }
+    }
+    return ret;
+}
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000C8A8);
-#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000CA70);
+#endif
 
 #if FW_VERSION == 100
 struct PlayerCB8C {

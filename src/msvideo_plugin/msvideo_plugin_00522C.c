@@ -2121,7 +2121,77 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00061C78);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00061C94);
 
+#if FW_VERSION == 100
+struct Info8238 {
+    u32 unk0;
+    u16 year;
+    u16 unk6;
+    u8 month;
+    u8 day;
+    u8 hour;
+    u8 min;
+    u8 padC[0x14];
+};
+struct Entry8238 {
+    s32 unk0;
+    const u16 *title;
+    s32 unk8;
+};
+struct List8238 {
+    u8 pad0[0xC];
+    Entry8238 *items;
+    s32 count;
+    const u16 *GetAt(s32 i) {
+        Entry8238 *p = items;
+        p += i;
+        return p->title;
+    }
+};
+struct Global8238 {
+    u8 pad0[0x24];
+    List8238 *list;
+    s32 unk28;
+    s32 idx;
+};
+struct Obj8238 {
+    s32 unk0;
+    paf::View *view;
+    u8 pad8[0x1C];
+    s32 unk24;
+};
+
+extern "C" {
+    void sceVshCommonGui_D4353F96(void *, const u16 *, const u16 *);
+    extern const u16 D_00061C94[];
+}
+
+extern "C" void func_00008238(Obj8238 *self) {
+    Global8238 *g = (Global8238 *)D_000663E8;
+    if (g != 0) {
+        List8238 *list = g->list;
+        s32 idx = g->idx;
+        if (list != 0) {
+            u16 wbuf[0x100];
+            Info8238 info;
+            func_00018EF0(list, idx, &info);
+            DateTime5A70 dt(info.year, info.month, info.day, info.hour, info.min, 0, 0);
+            _ZN3paf8DateTime6FormatEPwjPKw(&dt, wbuf, 0x100, D_00061C94);
+            const u16 *title = (idx >= 0 && idx < list->count) ? list->GetAt(idx) : 0;
+            paf::SurfaceRCPtr<paf::Surface> tex = self->view->GetTexture("title_icon");
+            const u16 *msg = title ? title : (const u16 *)scePaf_BB3CBD19((s32)self->view, (s32)"msgshare_info_none", -1);
+            sceVshCommonGui_D4353F96(&tex, msg, wbuf);
+        }
+    }
+    if (self->unk24 != 0) {
+        func_0001CDA0(self->unk24, -1);
+    }
+    func_000011CC();
+}
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_000465DC);
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00008238);
+#endif
 #endif
 
 #if FW_VERSION < 201

@@ -987,7 +987,94 @@ extern "C" void func_0000412C(char *self, s32 code) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_0000412C);
 #endif
 
+#if FW_VERSION == 100
+struct Core4208 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30();
+    virtual s32 v7C(s32, s32);
+    virtual s32 v80(s32 *, s32 *);
+    virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36();
+    virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40();
+    virtual void v41(); virtual void v42();
+    virtual s32 vAC();
+    virtual s32 vB0();
+};
+struct Obj4208 {
+    s32 m0, m4;
+    Core4208 *m8;
+    s32 mC, m10;
+    s32 m14;
+    s32 m18;
+    s32 m1C;
+    u8 p20[0x20];
+    s32 m40;
+};
+
+extern "C" void func_00004208(s32 arg0, s32 arg1) {
+    Obj4208 *self = (Obj4208 *)arg0;
+    (void)arg1;
+    if (self->m8 != 0) {
+        self->m8->vAC();
+        s32 mode, speed;
+        if (self->m8->v80(&mode, &speed) == 0) {
+            bool valid = true;
+            switch (mode) {
+            case -3:
+                if (speed < 3) {
+                    speed++;
+                }
+                break;
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+                speed = 1;
+                break;
+            default:
+                valid = false;
+                break;
+            }
+            if (valid) {
+                if (self->m8->v7C(-3, speed) == 0) {
+                    if (self->m14 != 0) {
+                        s32 p5, p17;
+                        switch (speed) {
+                        case 2:
+                            p17 = 0x21;
+                            p5 = 7;
+                            break;
+                        case 3:
+                            p17 = 0x22;
+                            p5 = 8;
+                            break;
+                        case 1:
+                        default:
+                            p17 = 0x20;
+                            p5 = 6;
+                            break;
+                        }
+                        if (self->m14 != 0) {
+                            func_0001CDA0(self->m14, p5);
+                        }
+                        self->m40 = 8;
+                        func_0000412C((char *)self, p17);
+                    }
+                }
+                self->m1C = (mode == 0) ? 2 : 0;
+            }
+        }
+        self->m8->vB0();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00004208);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -1064,7 +1151,58 @@ void func_00004440(s32 *a0, s32 a1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00004440);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_000044D4(s32 arg0, s32 arg1) {
+    Obj4208 *self = (Obj4208 *)arg0;
+    (void)arg1;
+    if (self->m8 != 0) {
+        s32 mode, speed;
+        if (self->m8->v80(&mode, &speed) == 0) {
+            bool valid = true;
+            switch (mode) {
+            case 3:
+                if (speed < 3) {
+                    speed++;
+                }
+                break;
+            case -3:
+            case 1:
+            case 2:
+                speed = 1;
+                break;
+            default:
+                valid = false;
+                break;
+            }
+            if (valid && self->m8->v7C(3, speed) == 0) {
+                s32 p5, p17;
+                switch (speed) {
+                case 2:
+                    p17 = 0x11;
+                    p5 = 4;
+                    break;
+                case 3:
+                    p17 = 0x12;
+                    p5 = 5;
+                    break;
+                case 1:
+                default:
+                    p17 = 0x10;
+                    p5 = 3;
+                    break;
+                }
+                if (self->m14 != 0) {
+                    func_0001CDA0(self->m14, p5);
+                }
+                self->m40 = 7;
+                func_0000412C((char *)self, p17);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000044D4);
+#endif
 
 #if FW_VERSION == 100
 void func_00004608(s32 a) {
