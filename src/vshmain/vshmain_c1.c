@@ -175,46 +175,6 @@ void func_0000FE28(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
     }
 }
 
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C3C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017938);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C40);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C44);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C4C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C50);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C54);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C5C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C60);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C64);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001795C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C68);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017964);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C6C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C70);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017970);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C74);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C80);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C84);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C8C);
-
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C94);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C98);
@@ -1020,7 +980,101 @@ s32 func_0000837C(s32 kind) {
     return -1;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000840C);
+namespace paf {
+struct PhXmList840C : public PhXmList {
+    void ArrowMove(const vec4 &, f32, f32);
+    void SetArrowAlpha(f32, f32, f32);
+};
+struct PhXmBar840C {
+    u8 pad0[0x338];
+    s32 curList;
+    u8 pad33C[0x360 - 0x33C];
+    PhXmList840C **lists;
+    inline PhXmList840C *CurList() {
+        return *(PhXmList840C **)((char *)lists + (curList << 2));
+    }
+};
+}
+
+extern "C" void func_0000840C(s32 mode) {
+    switch (mode) {
+    case 0:
+        D_0003089C->xmbar->SetTopLabelAlpha(1.0f, 200.0f, 0.0f);
+        D_0003089C->xmbar->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-130.0f, 0.0f, 0.0f, 1.0f));
+        D_0003089C->xmbar->SelectOut(200.0f);
+        D_0003089C->xmbar->IconMove(vec4(0.0f, 0.0f, 0.0f, 1.0f), 100.0f, 0.0f, false);
+        break;
+    case 1:
+        D_0003089C->xmbar->SetTopLabelAlpha(1.0f, 200.0f, 0.0f);
+        D_0003089C->xmbar->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-190.0f, 0.0f, 0.0f, 1.0f));
+        D_0003089C->xmbar->SelectIn(200.0f, 48.0f, 0.0f);
+        D_0003089C->xmbar->IconMove(vec4(0.0f, 0.0f, 0.0f, 1.0f), 100.0f, 0.0f, false);
+        ((paf::PhXmBar840C *)D_0003089C->xmbar)->CurList()->ArrowMove(vec4(48.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+        break;
+    case 2:
+        D_0003089C->xmbar->SetTopLabelAlpha(0.0f, 200.0f, 0.0f);
+        D_0003089C->xmbar->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-240.0f, 0.0f, 0.0f, 1.0f));
+        D_0003089C->xmbar->SelectIn(200.0f, 48.0f, 0.0f);
+        break;
+    case 3:
+        func_0000840C(2);
+        D_0003089C->xmbar->SetTopLabelAlpha(0.0f, 160.0f, 40.0f);
+        D_0003089C->xmbar->IconMove(vec4(-40.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f, false);
+        ((paf::PhXmBar840C *)D_0003089C->xmbar)->CurList()->ArrowMove(vec4(-10.0f, 0.0f, 0.0f, 1.0f), 0.0f, 0.0f);
+        ((paf::PhXmBar840C *)D_0003089C->xmbar)->CurList()->ArrowMove(vec4(8.0f, 0.0f, 0.0f, 1.0f), 200.0f, 80.0f);
+        break;
+    case 4:
+        D_0003089C->xmbar->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-280.0f, 0.0f, 0.0f, 1.0f));
+        break;
+    case 5:
+        ((paf::PhXmBar840C *)D_0003089C->xmbar)->CurList()->BlinkEnd(10.0f);
+        D_0003089C->xmbar->SetOtherTopAlpha(0.5f, 200.0f, 0.0f);
+        D_0003089C->xmbar->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
+        D_0003089C->xmbar->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-165.0f, 0.0f, 0.0f, 1.0f));
+        break;
+    case 6:
+        D_0003089C->xmbar->SetTopLabelAlpha(0.0f, 160.0f, 40.0f);
+        D_0003089C->xmbar->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-240.0f, 0.0f, 0.0f, 1.0f));
+        break;
+    case 7:
+        D_0003089C->xmbar->SetTopLabelAlpha(0.0f, 160.0f, 40.0f);
+        D_0003089C->xmbar->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-280.0f, 0.0f, 0.0f, 1.0f));
+        break;
+    case 8:
+        D_0003089C->xmbar->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-260.0f, 0.0f, 0.0f, 1.0f));
+        break;
+    case 9:
+        D_0003089C->xmbar->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-330.0f, 0.0f, 0.0f, 1.0f));
+        break;
+    case 10:
+        D_0003089C->xmbar->ShowFade(200.0f, 0.0f);
+        if (D_0003089C->unk48 != 0) {
+            ((paf::PhXmBar840C *)D_0003089C->xmbar)->CurList()->SetArrowAlpha(1.0f, 200.0f, 0.0f);
+            if (D_0003089C->unk48 == 3) {
+                func_0000840C(3);
+            }
+        }
+        return;
+    case 11:
+        D_0003089C->xmbar->HideFade(200.0f, 0.0f);
+        if (D_0003089C->unk48 != 0) {
+            ((paf::PhXmBar840C *)D_0003089C->xmbar)->CurList()->SetArrowAlpha(0.0f, 200.0f, 0.0f);
+        }
+        return;
+    case 12:
+        D_0003089C->xmbar->SetFade(0.2f, 200.0f, 0.0f);
+        if (D_0003089C->unk48 != 0) {
+            ((paf::PhXmBar840C *)D_0003089C->xmbar)->CurList()->SetArrowAlpha(0.0f, 200.0f, 0.0f);
+        }
+        return;
+    case 13:
+        D_0003089C->xmbar->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
+        return;
+    default:
+        return;
+    }
+    D_0003089C->unk48 = mode;
+}
 
 s32 func_00013780(void) {
     return M2C_FIELD(D_0003089C, s32 *, (0x48 + LAYOUT_150_P12));
