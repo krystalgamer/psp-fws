@@ -1417,7 +1417,28 @@ s32 func_0000D93C(Unk_D_0003089C *m, VmDiscInfo *out, Str_00003E3C pathArg) {
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D93C);
 #endif
 
+#if FW_VERSION == 100
+s32 func_0000DB34(Unk_D_0003089C *m, VmDiscInfo *d, const char **path) {
+    u16 buf[0x40];
+    VmSfo *sfo = (VmSfo *)operator new(0x10);
+    sceVshCommonUtil_9E7D761E(sfo, *path);
+    if (*(u8 *)sfo != 0) {
+        if (sceVshCommonUtil_3088B748(sfo, D_000184BC, buf, 0x80) == 0) {
+            d->title = buf;
+        } else {
+            Str_0000F020 *t = &d->title;
+            const u16 *s = scePaf_BB3CBD19(m->view, D_0002AA00, -1);
+            *t = s;
+            d->unk1 = 1;
+        }
+    }
+    sceVshCommonUtil_0F553311(sfo);
+    operator delete(sfo);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DB34);
+#endif
 
 void func_0000DC08(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x11E) = 0;
