@@ -1118,11 +1118,11 @@ s32 func_00039C98(s32 arg0, s32 arg1) {
 
 #if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_00039CC4);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_00039FE8);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 280
+INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_00039FE8);
+
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0003A1CC);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0003A288);
