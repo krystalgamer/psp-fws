@@ -731,9 +731,69 @@ INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000D0FC4);
 INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000D1098);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_00077998);
+extern "C" void func_000C5950(void *);
+extern "C" void func_000C5E5C(void *, float);
 
-INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000D1390);
+struct Rect_77998 {
+    float l, t, r, b;
+    Rect_77998() {}
+    Rect_77998(float a, float b_, float c, float d) : l(a), t(b_), r(c), b(d) {}
+};
+
+struct Vec4_77998 {
+    float x, y, z, w;
+    Vec4_77998() {}
+    Vec4_77998(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+};
+
+struct FontBase_77998 {
+    u8 pad[0x28];
+    FontBase_77998() { func_000C5950(this); }
+};
+
+struct PhSTextStyle_Ctor : FontBase_77998 {
+    Rect_77998 margin;
+    float lineSpace;
+    bool b3C;
+    bool b3D;
+    bool b3E;
+    u8 pad3F;
+    s32 i40;
+    u8 pad44[0xC];
+    Vec4_77998 col50;
+    Vec4_77998 col60;
+    bool b70;
+    u8 pad71[0xF];
+    Vec4_77998 col80;
+    Vec4_77998 col90;
+    bool bA0;
+    u8 padA1[0xF];
+    Vec4_77998 shadowOff;
+    Vec4_77998 shadowCol;
+    s32 iD0;
+
+    PhSTextStyle_Ctor(float size);
+};
+
+PhSTextStyle_Ctor::PhSTextStyle_Ctor(float size)
+    : margin(0.0f, 0.0f, 0.0f, 0.0f),
+      lineSpace(0.0f),
+      b3C(false), b3D(false), b3E(true),
+      i40(0),
+      col50(1.0f, 1.0f, 1.0f, 1.0f),
+      col60(1.0f, 1.0f, 1.0f, 1.0f),
+      b70(false),
+      col80(0.0f, 0.5f, 0.7f, 1.0f),
+      col90(1.0f, 1.0f, 1.0f, 1.0f),
+      bA0(true),
+      shadowOff(2.0f, -2.5f, 0.0f, 1.0f),
+      shadowCol(0.3f, 0.3f, 0.3f, 1.0f),
+      iD0(0)
+{
+    func_000C5E5C(this, size);
+}
+/* vtable header (offset, typeinfo) preceding D_001997D8 */
+extern const u32 k_vthdr_D1390[2] = { 0, 0 };
 
 void *m000D14B0_(u32) __asm__("sce_paf_private_malloc2");
 extern "C" void func_000D14B0(void **a);

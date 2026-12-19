@@ -254,3 +254,5 @@ func_000F2A5C = _ZN12PhXmBar_CtorC2EPN3paf8PhWidgetEPNS0_8PhAppearE;
 func_000F2B94 = _ZN12PhXmBar_CtorC1EPN3paf8PhWidgetEPNS0_8PhAppearE;
 D_0019B504 = 0x0012F9DC;
 _ZTV9Obj_C3E80 = D_00199160 - 8;
+func_00077998 = _ZN17PhSTextStyle_CtorC2Ef;
+func_000D1390 = _ZN17PhSTextStyle_CtorC1Ef;
