@@ -17,7 +17,8 @@ struct DirEntry40F20 {
     u16 dir_num;
     u16 idx;
     u16 num;
-    u8 pad[0x14];
+    u32 unk8;
+    u8 pad[0x10];
     u32 unk1C;
 };
 
@@ -276,7 +277,22 @@ extern "C" s32 func_0005A878(O5A878 *o, u32 idx, s32 *h, s32 *m, s32 *s, u32 *ts
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0005A1D0_n", func_0005A878);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00041828(DirCtx40F20 *self, u32 idx, u32 *out) {
+    if (idx < self->count) {
+        DirEntry40F20 *e = (DirEntry40F20 *)((idx << 5) + (u32)self->entries);
+        if ((e->unk1C & 1) != 0) {
+            if (out != 0) {
+                *out = e->unk8;
+            }
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0005A1D0_n", func_00041828);
+#endif
 
 void func_00041874(void *arg0) {
     M2C_FIELD(arg0, s32 **, 0) = &D_00065A58;
