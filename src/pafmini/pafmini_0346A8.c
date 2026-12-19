@@ -241,7 +241,49 @@ void paf::SetFormatStringCallback(wchar_t const *(*arg0)(wchar_t)) {
     D_000E1688 = (s32) arg0;
 }
 
+#if FW_VERSION == 100
+struct Vec_35168;
+extern "C" {
+void func_0003504C(Vec_35168 *);
+void func_0000A9DC(void *, const void *, u32, u32);
+u32 func_0000AA38(const void *, const char *, u32, u32);
+}
+
+struct Str_8D3B {
+    const char *data;
+    u32 len;
+    Str_8D3B() {}
+    ~Str_8D3B() { ((void (*)(void *))func_000021EC)(this); }
+};
+
+struct VecStr_8D3B {
+    void *data;
+    u32 size;
+};
+
+extern "C" void scePaf_8D3B3587(VecStr_8D3B *out, const Str_8D3B *src, const Str_8D3B *delim, u32 maxParts) {
+    func_0003504C((Vec_35168 *)out);
+    u32 pos = 0;
+    u32 cur = 0;
+    u32 found;
+    while (out->size + 1 < maxParts && (found = func_0000AA38(src, delim->data, cur, delim->len)) != (u32)-1) {
+        {
+            Str_8D3B sub;
+            func_0000A9DC(&sub, src, pos, found - pos);
+            ((void (*)(void *, const void *))func_000350D4)(out, &sub);
+        }
+        pos = found + delim->len;
+        cur = pos;
+    }
+    {
+        Str_8D3B sub;
+        func_0000A9DC(&sub, src, pos, src->len - pos);
+        ((void (*)(void *, const void *))func_000350D4)(out, &sub);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", scePaf_8D3B3587);
+#endif
 
 #if FW_VERSION == 100
 struct Ss_34EA4 { u16 *d; s32 n; };
