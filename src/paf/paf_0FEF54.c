@@ -1,4 +1,7 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -fno-exceptions -fno-rtti -fpermissive */
+/* cst[100]: unmerged */
 #include "common.h"
 #include "paf_decls.h"
 
@@ -720,7 +723,6 @@ s32 func_00100D40(struct Unk_func_00100D40_0 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-extern const u32 D_001302A0[1] = {0x47AFC800};
 extern "C" float c100D54(char *p) __asm__("func_00100D54");
 extern "C" float c100D54(char *p) {
     float r = 0.0f;
@@ -728,7 +730,7 @@ extern "C" float c100D54(char *p) {
         u32 a = *(u32 *)(p + 0x8C);
         if (a != 0) {
             u32 d = a - *(u32 *)(p + 0xE0);
-            r = (float)d / (*(const float*)D_001302A0);
+            r = (float)d / 90000.0f;
         }
     }
     return r;
@@ -738,7 +740,57 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100D54);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" {
+void func_00167DA0(void *, u32 *);
+void func_00167DF8(void *, u32 *);
+void func_001683E0(void *, s32, void *);
+}
+
+struct MpegObj_A4058 {
+    u8 pad[0x94];
+    u32 unk94;
+    u32 unk98;
+    u32 unk9C;
+    u8 padA0[0x10];
+    u8 epB0[4];
+};
+
+struct EpEnt_A4058 {
+    u32 pts;
+    u32 pos;
+};
+
+extern "C" s32 func_000A4058(void *self_v, float sec) {
+    MpegObj_A4058 *self = (MpegObj_A4058 *)self_v;
+    if (self == NULL) {
+        return 0;
+    }
+    u32 curOff = self->unk98 - self->unk94;
+    u32 bestPos = curOff + (self->unk9C << 11);
+    u32 startPts, curPts;
+    void *ep = self->epB0;
+    func_00167DA0(ep, &startPts);
+    func_00167DF8(ep, &curPts);
+    u32 targetPts = startPts + (s32)(sec * 90000.0f);
+    u32 bestDiff = (curPts >= targetPts) ? (curPts - targetPts) : (targetPts - curPts);
+    u32 bestSector = (bestPos - curOff) >> 11;
+    s32 n = func_00168290((s32 *)ep);
+    for (s32 i = 0; i < n; ) {
+        EpEnt_A4058 ent;
+        func_001683E0(ep, i, &ent);
+        i++;
+        u32 diff = (ent.pts >= targetPts) ? (ent.pts - targetPts) : (targetPts - ent.pts);
+        if (diff < bestDiff) {
+            bestDiff = diff;
+            bestSector = ent.pos >> 11;
+        }
+    }
+    return bestSector << 11;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A4058);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A4180);
 #else
