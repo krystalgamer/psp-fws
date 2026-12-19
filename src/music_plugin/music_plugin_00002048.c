@@ -3520,7 +3520,115 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000C63C);
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000CC24);
 #endif
 
+#if FW_VERSION == 100
+struct Job24D0C8 {
+    void *item;
+    void *icon;
+    s32 f08;
+    s32 f0C;
+    s32 f10;
+    s32 f14;
+    Job24D0C8() : f08(0), f0C(0), f10(0), f14(0) {}
+};
+
+struct ListNode24D0C8 {
+    ListNode24D0C8 *next;
+    ListNode24D0C8 *prev;
+    Job24D0C8 *val;
+};
+
+struct List24D0C8 {
+    ListNode24D0C8 *head;
+    u32 size;
+};
+
+extern "C" {
+extern s32 D_00061DF4;
+extern const char D_0005C140[];
+void func_0001346C(List24D0C8 *);
+void func_000134C8(List24D0C8 *, Job24D0C8 **);
+void func_00009CDC(void *);
+}
+
+extern "C" void func_0000D0C8(s32 item, WgtVirtC63C *icon, s32 trackNum) {
+    WStrC63C str;
+    paf::SurfaceRCPtr<paf::Surface> surf((paf::Surface *)NULL);
+    WgtVirtC63C *text = (WgtVirtC63C *)((paf::PhWidget *)D_00061E48)->FindChild(D_0005C140, 0);
+
+    icon->v7C(7, 0x19, 0);
+    icon->v7C(0xE, 0x19, 0);
+    icon->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 1);
+    icon->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 0x11);
+    icon->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 0x14);
+    icon->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 0x12);
+    icon->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 0x15);
+    icon->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 0x13);
+    icon->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 0x16);
+
+    if (func_00013EA0(item) == 3) {
+        func_0000B7E8(func_00014020((void *)item));
+        return;
+    }
+
+    s32 rating = func_00013A50(item);
+    str = func_00015ACC(D_00061E34, item);
+    text->vB0((str != (const u16 *)D_000021EC) ? WStrC63C(str) : WStrC63C((const u16 *)D_00061F94), 1);
+    str = func_00015B3C(D_00061E34, item);
+    text->vB0((str != (const u16 *)D_000021EC) ? WStrC63C(str) : WStrC63C((const u16 *)D_00061F94), 2);
+
+    if (func_00015BAC(D_00061E34, item, 0) == 0) {
+        Job24D0C8 *job;
+        if (((List24D0C8 *)&D_00061DD8)->size < 5) {
+            job = new Job24D0C8();
+        } else {
+            job = ((List24D0C8 *)&D_00061DD8)->head->prev->val;
+            func_0001346C((List24D0C8 *)&D_00061DD8);
+            func_00017D58(D_00061E34, (s32)job->item, 0);
+        }
+        job->item = (void *)item;
+        job->icon = icon;
+        func_00017D28(D_00061E34, item, 0);
+        if (D_00061DF4 == 0) {
+            D_00061DF4 = Job_Start(0, (void *)func_00009C78, job, -1, -1, (void *)func_00009CDC);
+        } else {
+            func_000134C8((List24D0C8 *)&D_00061DD8, &job);
+        }
+    } else {
+        surf = func_00016310(D_00061E34, (void *)item, 0, 0x40).ptr;
+    }
+
+    if (surf.ptr != NULL) {
+        icon->v7C(7, 0x19, 3);
+        icon->v7C(0xE, 0x19, 3);
+        icon->vA8(surf, 0);
+        icon->vA8(D_00061F84, 7);
+        icon->vA8(D_00061F88, 0xE);
+    } else {
+        icon->vA8(D_00061F3C, 0);
+        icon->vA8(D_00061F40, 1);
+        icon->vA8(D_00061F44, 7);
+        icon->vA8(D_00061F48, 0xE);
+        s32 d = trackNum % 10;
+        icon->vA8(D_00061E4C[d], 0x11);
+        icon->vA8(D_00061E74[d], 0x14);
+        d = (trackNum / 10) % 10;
+        icon->vA8(D_00061E4C[d], 0x12);
+        icon->vA8(D_00061E74[d], 0x15);
+        d = (trackNum / 100) % 10;
+        icon->vA8(D_00061E4C[d], 0x13);
+        icon->vA8(D_00061E74[d], 0x16);
+        s32 n = func_000141BC(trackNum);
+        s32 k = 3;
+        k <?= n;
+        icon->v6C(0x31, k);
+    }
+
+    icon->vA8((rating < 20) ? D_00061E9C[rating] : paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 2);
+    icon->vA8((rating < 20) ? D_00061EEC[rating] : paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 0xF);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000D0C8);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_000130D8(void *, const void *);
