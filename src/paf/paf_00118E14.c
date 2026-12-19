@@ -647,7 +647,31 @@ extern "C" vec4 *func_0011B4E0(vec4 *out, const vec4 *a, float t, const vec4 *b)
 INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011B4E0);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011B674);
+struct Mat4_M2Q {
+    vec4 r0, r1, r2, r3;
+};
+
+extern "C" vec4 func_0011B674(const Mat4_M2Q &m) {
+    float t = m.r0.x + m.r1.y + m.r2.z + 1.0f;
+    if (t > 0.01f) {
+        float s = sce_paf_private_sqrtf(t) * 0.5f;
+        float inv = 0.25f / s;
+        return vec4((m.r1.z - m.r2.y) * inv, (m.r2.x - m.r0.z) * inv, (m.r0.y - m.r1.x) * inv, s);
+    } else if (m.r0.x > m.r1.y) {
+        if (m.r0.x > m.r2.z) {
+            float s = sce_paf_private_sqrtf(m.r0.x + 1.0f - m.r1.y - m.r2.z) * 0.5f;
+            float inv = 0.25f / s;
+            return vec4(s, (m.r1.x + m.r0.y) * inv, (m.r2.x + m.r0.z) * inv, (m.r1.z - m.r2.y) * inv);
+        }
+    } else if (m.r1.y > m.r2.z) {
+        float s = sce_paf_private_sqrtf(m.r1.y + 1.0f - m.r2.z - m.r0.x) * 0.5f;
+        float inv = 0.25f / s;
+        return vec4((m.r1.x + m.r0.y) * inv, s, (m.r2.y + m.r1.z) * inv, (m.r2.x - m.r0.z) * inv);
+    }
+    float s = sce_paf_private_sqrtf(m.r2.z + 1.0f - m.r0.x - m.r1.y) * 0.5f;
+    float inv = 0.25f / s;
+    return vec4((m.r2.x + m.r0.z) * inv, (m.r2.y + m.r1.z) * inv, s, (m.r0.y - m.r1.x) * inv);
+}
 
 struct Q_D21C { float x, y, z, w; };
 extern "C" Q_D21C *func_0011B8A0(Q_D21C *r, float const *e);
