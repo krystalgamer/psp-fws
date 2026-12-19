@@ -857,7 +857,93 @@ void func_00024208(void *ret, Quad a, Quad b) {
 #endif
 }
 
+#if FW_VERSION == 100
+extern const char D_00030E64[];
+extern const char D_0003104C[];
+extern const char D_00031064[];
+extern float D_00024780;
+
+struct PhW24298 {
+    u8 pad[0x1FE];
+    u8 f1FE;
+    u8 f1FF;
+    u8 pad2[0x320 - 0x200];
+    vec4 v320;
+};
+
+extern "C" void func_00024298(void) {
+    paf::PhWidget *w1 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030F18);
+    paf::PhWidget *w2 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030F2C);
+    paf::PhWidget *w3 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030F44);
+    if (w1 != 0 && w2 != 0 && w3 != 0) {
+        float y = w1->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)).y;
+        switch (D_000248B4) {
+        case 0: {
+            w1->SetPos(vec4(97.0f, y, 0.0f, 1.0f));
+            w2->SetPos(vec4(137.0f, y, 0.0f, 1.0f));
+            w3->SetPos(vec4(159.0f, y, 0.0f, 1.0f));
+            paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00031064);
+            if (w != 0) {
+                ((PhW24298 *) w)->f1FE = 0;
+                ((PhW24298 *) w)->f1FF = 0;
+                w->UpdateCameras();
+            }
+            break;
+        }
+        case 1: {
+            w2->SetPos(vec4(97.0f, y, 0.0f, 1.0f));
+            w3->SetPos(vec4(119.0f, y, 0.0f, 1.0f));
+            w1->SetPos(vec4(141.0f, y, 0.0f, 1.0f));
+            paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_0003104C);
+            if (w != 0) {
+                ((PhW24298 *) w)->f1FE = 0;
+                ((PhW24298 *) w)->f1FF = 0;
+                w->UpdateCameras();
+            }
+            break;
+        }
+        case 2: {
+            w3->SetPos(vec4(97.0f, y, 0.0f, 1.0f));
+            w2->SetPos(vec4(119.0f, y, 0.0f, 1.0f));
+            w1->SetPos(vec4(141.0f, y, 0.0f, 1.0f));
+            paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_0003104C);
+            if (w != 0) {
+                ((PhW24298 *) w)->f1FE = 0;
+                ((PhW24298 *) w)->f1FF = 0;
+                w->UpdateCameras();
+            }
+            break;
+        }
+        }
+    }
+
+    paf::PhWidget *w4 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030F6C);
+    if (w4 != 0) {
+        if (D_000256E8 == 1) {
+            ((PhW24298 *) w4)->f1FE = 1;
+            ((PhW24298 *) w4)->f1FF = 1;
+            w4->UpdateCameras();
+        } else {
+            ((PhW24298 *) w4)->f1FE = 0;
+            ((PhW24298 *) w4)->f1FF = 0;
+            w4->UpdateCameras();
+        }
+    }
+
+    paf::PhWidget *w5 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030E64);
+    if (w5 != 0) {
+        vec4 *p320 = &((PhW24298 *) w5)->v320;
+        vec4 p = *p320;
+        if (D_000256E8 == 1) {
+            w5->SetSize(vec4(145.0f, p.y, p.z, 1.0f));
+        } else {
+            w5->SetSize(vec4(145.0f - D_00024780, p.y, p.z, 1.0f));
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00024298);
+#endif
 
 void func_00024760(void) {
     void *p = (void *)D_00031DE0;
