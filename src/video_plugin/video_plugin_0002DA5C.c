@@ -811,7 +811,68 @@ s32 func_0002EFB8(s32 arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0002EBD0(void *, s32 *);
+
+struct Out2EFD8 {
+    s32 id;
+    void *buf;
+    s32 count;
+};
+
+extern "C" s32 func_0002EFD8(void *a0, s32 idx, u8 *base, s32 baseOff, void *fp, Out2EFD8 *out) {
+    u8 *entry = base + idx * 10;
+    func_0002E0F4((s32 *) out, entry);
+    s32 type;
+    s32 nread;
+    s32 r = func_0002EBD0(out, &type);
+    if (r != 0) {
+        goto done;
+    }
+    out->count = func_0002F2E0((s32) (entry + 2));
+    {
+        s32 off = baseOff + func_0002F2E0((s32) (entry + 6)) + 6;
+        if (((s32 (*)(void *, s32, s32)) func_0002E03C)(fp, off, 0) != 0) {
+            r = 0xA;
+            goto done;
+        }
+    }
+    if (type == 0x1B) {
+        void *buf = ((void *(*)(u32)) func_0002F30C)(out->count * 10 + 0x10);
+        out->buf = buf;
+        nread = ((s32 (*)(void *, s32, s32, void *)) func_0002E020)(buf, 1, out->count * 10, fp);
+        if (nread != out->count * 10) {
+            goto err_free;
+        }
+    } else if (type == 0xB1) {
+        out->buf = ((void *(*)(u32)) func_0002F30C)(0x3F8);
+        s32 n = 0;
+        for (s32 i = 0; i < out->count; i++) {
+            u8 tmp[10];
+            nread = ((s32 (*)(void *, s32, s32, void *)) func_0002E020)(tmp, 1, 10, fp);
+            if (nread != 10) {
+                goto err_free;
+            }
+            if ((tmp[0] >> 7) == 1) {
+                __builtin_memcpy((u8 *) out->buf + n * 10, tmp, 10);
+                n++;
+            }
+        }
+        out->count = n;
+    } else {
+        out->count = 0;
+        out->buf = 0;
+    }
+done:
+    return r;
+err_free:
+    ((void (*)(void *)) func_0002F328)(out->buf);
+    r = 0xA;
+    goto done;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002EFD8);
+#endif
 
 s32 func_0002F224(void *arg0, s32 arg1) {
     return M2C_FIELD(arg0, s32 *, 4) + (arg1 * 0xA);
