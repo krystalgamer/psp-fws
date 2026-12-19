@@ -344,7 +344,45 @@ INCLUDE_RODATA("nonmatchings/pafmini_02C5D0", D_000FF168);
 
 INCLUDE_RODATA("nonmatchings/pafmini_02C5D0", D_000FF198);
 
+#if FW_VERSION == 100
+extern "C" PSJSValue func_00031BC4(const PSJSValue *, const PSJSContext &);
+struct ValImpl_2D394 {
+    s32 ref;
+    s32 type;
+    s32 ival;
+};
+extern "C" s32 func_0002D394(const PSJSContext *ctx, const PSJSValue *thisVal, s32 arg2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
+    psjsstring s = thisVal->ToString();
+    const u16 *str = s.c_str();
+    PSJSValue idxVal((PSJSValueImpl *) 0);
+    if (argc > 0) {
+        idxVal = func_00031BC4(&argv[0], *ctx);
+    } else {
+        idxVal = (PSJSValueImpl *) PSJSValueImpl::NewFromPool(*ctx, 0);
+    }
+    ValImpl_2D394 *vi = (ValImpl_2D394 *) idxVal.impl;
+    if (vi == 0 || vi->type != 3) {
+        psjsstring empty((const u16 *) 0);
+        *ret = (PSJSValueImpl *) PSJSValueImpl::NewFromPool(*ctx, empty);
+        return 1;
+    }
+    s32 idx = vi->ival;
+    if (idx >= 0 && idx < func_0002F038((u16 *) str)) {
+        u16 buf[2];
+        buf[0] = str[idx];
+        buf[1] = 0;
+        psjsstring ch(buf);
+        *ret = (PSJSValueImpl *) PSJSValueImpl::NewFromPool(*ctx, ch);
+        return 1;
+    } else {
+        psjsstring empty((const u16 *) 0);
+        *ret = (PSJSValueImpl *) PSJSValueImpl::NewFromPool(*ctx, empty);
+        return 1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002D394);
+#endif
 
 struct WStr2EED4;
 extern "C" PSJSValue func_00031BC4(const PSJSValue *, const PSJSContext &);
