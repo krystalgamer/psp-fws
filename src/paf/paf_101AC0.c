@@ -186,7 +186,7 @@ struct Q50F0 { u8 b0; char pad[3]; s32 f4; s32 f8; s32 fC; s32 f10; s32 f14; s32
 extern const char D_0019BD1C[], D_0019BD2C[], D_0019BD3C[];
 extern "C" s32 sceKernelCreateThread(const char *, void *, s32, s32, u32, void *);
 extern "C" s32 sceKernelStartThread(s32, s32, void *);
-extern "C" void func_00102298(void);
+extern "C" s32 func_00102298(s32 args, void *argp);
 extern "C" void func_000A50F0(Q50F0 *p, s32 cnt, s32 a2);
 void func_000A50F0(Q50F0 *p, s32 cnt, s32 a2) {
     Q50F0 *arg;
@@ -399,7 +399,50 @@ extern "C" void d102278(char *p, float f) {
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102278);
 #endif
 
+#if FW_VERSION == 100
+struct AudioThr_102298 {
+    u8 running0;
+    u8 pad1[3];
+    s32 ch4;
+    s32 pad8;
+    s32 semaC;
+    s32 sema10;
+    u8 *buf14;
+    s32 stride18;
+    s32 idx1C;
+    s32 pad20;
+    s32 vol24;
+};
+extern "C" void func_00165E34(s32, s32, s32);
+extern "C" s32 func_00165F04(s32, s32, s32, void *);
+extern "C" void sceKernelExitDeleteThread(s32);
+
+extern "C" s32 func_00102298(s32 args, void *argp) {
+    AudioThr_102298 *self = *(AudioThr_102298 **) argp;
+    u8 *buf = self->buf14;
+    s32 stride = self->stride18;
+    while (self->running0 != 0) {
+        if (sceKernelWaitSema(self->sema10, 1, 0) < 0) {
+            break;
+        }
+        func_00165F04(self->ch4, self->vol24, self->vol24, buf + stride * (self->idx1C & 3));
+        self->idx1C++;
+        sceKernelSignalSema(self->semaC, 1);
+    }
+    for (s32 vol = self->vol24; vol > 0; vol -= 0x800) {
+        func_00165E34(self->ch4, vol, vol);
+        sceKernelDelayThread(2500);
+    }
+    func_00165E34(self->ch4, 0, 0);
+    func_00165F04(self->ch4, 0, 0, 0);
+    func_00102094((Unk_func_00102094_0 *) self);
+    _ZdlPv(self);
+    sceKernelExitDeleteThread(0);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102298);
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_101AC0", D_0019BCDC);
 
