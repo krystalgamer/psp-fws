@@ -3824,10 +3824,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000177DC);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00017988);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 103 && FW_VERSION < 271
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062340);
 #endif
 
+#if FW_VERSION != 100
 #if FW_VERSION < 280
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062484);
 
@@ -3901,6 +3902,7 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062594);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062598);
 #endif
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000A7E0);
@@ -3913,6 +3915,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000ACDC);
 #if FW_VERSION == 100
 extern "C" void _ZN3paf8PhXmList6RedrawEi(void *, s32);
 extern "C" void func_0000BD10(void *, f32);
+namespace {
+extern const f32 k_9c08_200f;
+extern const f32 k_bb50_0p5f;
+extern const f32 k_be28_30f;
+extern const f32 k_be28_1f;
+extern const f32 k_be28_170f;
+extern const f32 k_be28_200f;
+}
 
 struct Obj9C08 {
     virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
@@ -3945,7 +3955,7 @@ extern "C" void func_00009C08(s32 self_) {
     if (self->list28 != 0 && self->b34) {
         _ZN3paf8PhXmList6RedrawEi(self->list28, self->w30);
     }
-    func_0000BD10(self, 200.0f);
+    func_0000BD10(self, k_9c08_200f);
 }
 #endif
 
@@ -3989,7 +3999,8 @@ extern "C" void func_0000BB50(ObjBB50 *arg0, u8 arg1) {
     if (arg0->unk28 != 0) {
         arg0->unk28->Redraw(arg0->unk30);
         if (arg1 != 0) {
-            arg0->unk28->AnimIconPlay(arg0->unk30, 0.5f);
+            f32 dur = k_bb50_0p5f;
+            arg0->unk28->AnimIconPlay(arg0->unk30, dur);
         } else {
             arg0->unk28->AnimIconStop(arg0->unk30);
             arg0->unk30 = -1;
@@ -4111,12 +4122,12 @@ extern "C" void func_0000BE28(void *a0, float f) {
     vec4 pos = (*(vec4 (**)(s32))((u8 *)iface + 0x24))(3);
     if (f != 0.0f) {
         vec4 p2;
-        p2.x = pos.x - 30.0f;
+        p2.x = pos.x - k_be28_30f;
         p2.y = pos.y;
         p2.z = pos.z;
-        p2.w = 1.0f;
+        p2.w = k_be28_1f;
         self->m28->SetPos(p2);
-        self->m28->SetAnim(0x1000001, (f * 170.0f) / 200.0f, (f * 30.0f) / 200.0f, 4, pos);
+        self->m28->SetAnim(0x1000001, (f * k_be28_170f) / k_be28_200f, (f * k_be28_30f) / k_be28_200f, 4, pos);
     } else {
         self->m28->SetPos(pos);
     }
@@ -4126,7 +4137,91 @@ extern "C" void func_0000BE28(void *a0, float f) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000BE28);
 #endif
 
+#if FW_VERSION == 100
+struct Ev0BFB4 {
+    s32 f0;
+    u32 f4;
+    u32 f8;
+};
+
+struct Mgr0BFB4 {
+    u8 pad0[0x34];
+    u8 f34;
+};
+
+extern "C" void func_0000BFB4(void *arg0, Ev0BFB4 *ev) {
+    u32 code = ev->f8;
+    if ((code >> 8) & 0x80) {
+        return;
+    }
+    switch (code & 0xFF) {
+    case 4:
+    case 7:
+    case 80:
+        if (D_000663E8 != 0) {
+            func_0000C9E8((s32) D_000663E8, 1);
+        }
+        break;
+    case 5:
+    case 6:
+        if (D_000663E8 != 0 && ((Mgr0BFB4 *) D_000663E8)->f34 != 0) {
+            func_0000C9E8((s32) D_000663E8, 2);
+        }
+        break;
+    case 1:
+    case 2:
+        break;
+    case 0:
+    case 3:
+    default:
+        ev->f4 = (ev->f4 & 0xFFF0FFFF) | 0x40000;
+        break;
+    }
+}
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062484);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062494);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_000624A0);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_000624B8);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_000624CC);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062504);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_0006250C);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00046D64);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062510);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062528);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062550);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062578);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_0006258C);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062590);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062594);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062598);
+
+namespace {
+const f32 k_9c08_200f = 200.0f;
+const f32 k_bb50_0p5f = 0.5f;
+const f32 k_be28_30f = 30.0f;
+const f32 k_be28_1f = 1.0f;
+const f32 k_be28_170f = 170.0f;
+const f32 k_be28_200f = 200.0f;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000BFB4);
+#endif
 #endif
 
 #if FW_VERSION == 271
