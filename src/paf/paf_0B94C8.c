@@ -319,7 +319,168 @@ extern "C" s32 func_000BA36C(struct Obj_BA36C *o) {
     }
     return r;
 }
+#if FW_VERSION == 100
+struct S_BE0F4_In;
+extern "C" void func_000BE0F4(float *, const S_BE0F4_In *);
+
+struct SceFontStyle_BA {
+    float f00;
+    u16 h04;
+    u16 h06;
+    u16 h08;
+    u16 h0A;
+    u16 h0C;
+    u16 h0E;
+    char name10[0x40];
+    char file50[0x40];
+    u32 w90;
+    u32 w94;
+};
+
+struct FontEntry_BA3D0 {
+    u8 pad00[0x10];
+    SceFontStyle_BA st;
+};
+
+struct FontLib_BA3D0 {
+    u8 pad00[0x40];
+    s32 numFonts40;
+    FontEntry_BA3D0 *styles44;
+};
+
+struct FontPgf_BA3D0 {
+    u8 pad00[0x14];
+    u32 w14;
+    u8 pad18[0xA];
+    u8 b22;
+    u8 pad23;
+    u32 u24;
+    u32 u28;
+    u32 u2C;
+    u32 u30;
+    u8 pad34[0xA0];
+    u32 wD4;
+    u32 wD8;
+    u32 wDC;
+    u32 wE0;
+    u32 wE4;
+    u32 wE8;
+    u32 wEC;
+    u32 wF0;
+    u32 wF4;
+    u32 wF8;
+    u16 hFC;
+    u16 hFE;
+};
+
+struct FontObj_BA3D0 {
+    u8 pad00[0x40];
+    u32 kind40;
+    s32 idx44;
+    FontLib_BA3D0 *lib48;
+    u8 pad4C[0xC];
+    FontPgf_BA3D0 pgf58;
+};
+
+struct FontHandle_BA3D0 {
+    u32 pad00;
+    FontObj_BA3D0 *obj04;
+};
+
+struct FontInfo_BA3D0 {
+    u32 w00;
+    u32 w04;
+    u32 w08;
+    u32 w0C;
+    u32 w10;
+    u32 w14;
+    u32 w18;
+    u32 w1C;
+    u32 w20;
+    u32 w24;
+    u8 pad28[0x28];
+    u16 h50;
+    u16 h52;
+    u32 w54;
+    u32 w58;
+    float f5C;
+    float f60;
+    float f64;
+    float f68;
+    SceFontStyle_BA st;
+    u8 b104;
+};
+
+extern "C" s32 func_000BA3D0(FontHandle_BA3D0 *font, FontInfo_BA3D0 *info) {
+    if (font == 0) {
+        return 0x80460003;
+    }
+    if (info == 0) {
+        return 0x80460003;
+    }
+    FontObj_BA3D0 *obj = font->obj04;
+    if (obj == 0) {
+        return 0x8046000B;
+    }
+    FontPgf_BA3D0 *pgf = &obj->pgf58;
+    info->w00 = pgf->wF4;
+    info->w04 = pgf->wF8;
+    info->w08 = pgf->wD4;
+    info->w0C = pgf->wD8;
+    info->w10 = pgf->wDC;
+    info->w14 = pgf->wE0;
+    info->w18 = pgf->wE4;
+    info->w1C = pgf->wE8;
+    info->w20 = pgf->wEC;
+    info->w24 = pgf->wF0;
+    func_000BE0F4((float *)info->pad28, (const S_BE0F4_In *)info);
+    info->h50 = pgf->hFC;
+    info->w54 = pgf->w14;
+    info->h52 = pgf->hFE;
+    info->f5C = (float)pgf->u24 * 0.015625f;
+    info->f60 = (float)pgf->u28 * 0.015625f;
+    info->f64 = (float)pgf->u2C * 0.015625f;
+    info->f68 = (float)pgf->u30 * 0.015625f;
+    info->b104 = pgf->b22;
+    info->w58 = 0;
+    if (font->obj04->kind40 >= 2) {
+        if (font->obj04->kind40 < 5) {
+            info->st.f00 = 0.0f;
+            info->st.h04 = 0;
+            info->st.h06 = 0;
+            info->st.h08 = 0;
+            info->st.h0A = 0;
+            info->st.h0C = 0;
+            info->st.h0E = 0;
+            info->st.name10[0] = 0;
+            info->st.file50[0] = 0;
+            info->st.w90 = 0;
+            info->st.w94 = 0;
+        }
+    } else {
+        FontLib_BA3D0 *lib = font->obj04->lib48;
+        s32 idx = font->obj04->idx44;
+        if (idx >= lib->numFonts40) {
+            return 0x80460003;
+        }
+        FontEntry_BA3D0 *e = &lib->styles44[idx];
+        info->st.f00 = e->st.f00;
+        info->st.h04 = e->st.h04;
+        info->st.h06 = e->st.h06;
+        info->st.h08 = e->st.h08;
+        info->st.h0A = e->st.h0A;
+        info->st.h0C = e->st.h0C;
+        info->st.h0E = e->st.h0E;
+        sce_paf_private_memcpy(info->st.name10, e->st.name10, 0x40);
+        sce_paf_private_memcpy(info->st.file50, e->st.file50, 0x40);
+        info->st.w90 = e->st.w90;
+        info->st.w94 = e->st.w94;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA3D0);
+#endif
 struct ObjBA8C0 {
     char pad0[0xC];
     s32 f0C;
