@@ -72,7 +72,20 @@ void paf::PhXmBar::CloseOff(int i, int j, float a, float b) {
     (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->CloseOff(j, a, b);
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_979EC", _ZN3paf7PhXmBar8IconMoveERK4vec4ffb);
+void paf::PhXmBar::IconMove(vec4 const &pos, float a, float b, bool flag) {
+    vec4 base;
+    if (flag) {
+        base = ((paf::PhWidget *) this)->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    } else {
+        base.x = 0.0f;
+        base.y = 0.0f;
+        base.z = 0.0f;
+        base.w = 0.0f;
+    }
+    paf::PhXmList *list = (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[*(s32 *) ((u8 *) this + 0x338)];
+    s32 idx = (*(s32 *) ((u8 *) list + 0x330) != 0) ? *(s32 *) ((u8 *) list + 0x33C) : -1;
+    list->IconMove(idx, pos - base, a, b, false);
+}
 
 void paf::PhXmBar::IconSize(int i, int j, vec4 const &v, float a, float b) {
     if (*(s32 *) ((u8 *) this + 0x334) - 1 < i || i < 0) {
