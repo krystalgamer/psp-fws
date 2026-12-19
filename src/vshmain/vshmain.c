@@ -1408,7 +1408,30 @@ void func_00000640(s32 arg0, s32 arg1) {
     }
 }
 
+#if FW_VERSION == 100
+void func_00000700(paf::View *view) {
+    D_0001A80C = view;
+    VmOpeningIface *iface = (VmOpeningIface *) view->GetInterface(1);
+    if (iface != NULL) {
+        iface->unk4((void (*)(s32, s32)) func_00000640);
+    }
+    VArrIter<VOpenArg> it;
+    it = D_0003030C.begin();
+    while (1) {
+        VArrIter<VOpenArg> end = D_0003030C.end();
+        if (it == end) {
+            D_0003030C.Clear();
+            return;
+        }
+        if (iface != NULL) {
+            iface->unk0(*it);
+        }
+        it++;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_00000700);
+#endif
 
 #if FW_VERSION == 100
 extern "C" {
