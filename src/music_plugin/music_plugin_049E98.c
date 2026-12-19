@@ -23,8 +23,29 @@ s32 func_0004B2E0(s32, s32, u8 *);
 s32 func_0004B3F8(s32, s32, u8 *);
 s32 func_0004B504(s32, s32, u8 *);
 s32 func_0004B57C(s32, s32, s32 *);
+s32 func_0004B650(u8 *, s32, s32, s32, s32 *, void *);
 s32 func_0004D1E4(s32, s32, s32, s32, u8 *, s32 *);
+const char *func_0004ADA8(s32 id, u16 ver);
 }
+
+struct VAlloc4A3A8 {
+    inline ~VAlloc4A3A8() {}
+};
+
+struct VStr4A3A8 {
+    char *buf;
+    s32 len;
+    s32 unk8;
+    inline VStr4A3A8(const VAlloc4A3A8 &a = VAlloc4A3A8()) : buf(&PRX_ZERO), len(0) {}
+    inline ~VStr4A3A8() { ((MuBuf_00001290 *)this)->~MuBuf_00001290(); }
+};
+
+struct TextOut4A9E0 {
+    u8 pad0[4];
+    s32 encoding;   /* +0x04 */
+    s32 bufSize;    /* +0x08 */
+    void *buf;      /* +0x0C */
+};
 
 struct ApicOut49E98 {
     u8 pad0[8];
@@ -213,7 +234,152 @@ extern "C" s32 func_00049E98(Class_00060578 *self, s32 arg1, ApicOut49E98 *out, 
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_049E98", func_0004A3A8);
+extern "C" s32 func_0004A3A8(Class_00060578 *self, s32 arg1, s32 *outOff, s32 *outSize, s32 *outErr) {
+    if (self->unk4 == 0 || self->unk8 == 0 || self->unkC == 0) {
+        *outErr = -1;
+        return 0;
+    }
+    if (!func_000493F8((void *)self->unkC, outErr)) {
+        *outErr = 0x1006;
+        return 0;
+    }
+    const char *tag = func_0004AF78(func_0004B9C0((void *)func_000499D4(self->unk8)));
+    if (tag == 0) {
+        *outErr = 0x10FF;
+        return 0;
+    }
+    if (!func_00049504((S_49504 *)self->unkC, (s32)tag, outErr)) {
+        return 0;
+    }
+    s32 frameSize = 0;
+    if (!func_0004B244((void *)func_000493E8(self->unkC), func_0004B9C0((void *)func_000499D4(self->unk8)), &frameSize)) {
+        *outErr = 0x1006;
+        return 0;
+    }
+    u8 extra = 0;
+    u16 flags = (((u8 *)func_000493E8(self->unkC))[8] << 8) + ((u8 *)func_000493E8(self->unkC))[9];
+    u8 flag = 0;
+    if (!func_0004B2E0(flags, func_0004B9C0((void *)func_000499D4(self->unk8)), &flag)) {
+        *outErr = 0x1006;
+        return 0;
+    }
+    if (flag != 0) {
+        extra = 1;
+    }
+    if (!func_0004B3F8(flags, func_0004B9C0((void *)func_000499D4(self->unk8)), &flag)) {
+        *outErr = 0x1006;
+        return 0;
+    }
+    if (flag != 0) {
+        extra += 1;
+    }
+    if (!func_0004B504(flags, func_0004B9C0((void *)func_000499D4(self->unk8)), &flag)) {
+        *outErr = 0x1006;
+        return 0;
+    }
+    if (flag != 0) {
+        extra += 4;
+    }
+    s32 off = func_000493F0((void *)self->unkC) + func_0004BAC8((void *)func_000499D4(self->unk8)) + extra;
+    u8 *enc = (u8 *)func_0004D020(self->unk4, off, 1, 0, outErr);
+    if (enc == 0) {
+        return 0;
+    }
+    s32 encoding = 0xFF;
+    if (!func_0004B57C(*enc, func_0004B9C0((void *)func_000499D4(self->unk8)), &encoding)) {
+        *outErr = 0x1006;
+        return 0;
+    }
+    s32 rem = frameSize - extra - 1;
+    off++;
+    VStr4A3A8 mime;
+    s32 ver = (s32)func_0004B098(func_0004B9C0((void *)func_000499D4(self->unk8)));
+    s32 len = 0;
+    u8 *p;
+    switch (ver) {
+    case 2: {
+        p = (u8 *)func_0004D020(self->unk4, off, 3, 0, outErr);
+        if (p == 0) {
+            return 0;
+        }
+        if (sce_paf_private_memcmp((s32)p, (s32)D_00060548, 3) == 0) {
+            func_00001340((s32)&mime, (s32)D_0006054C);
+        } else if (sce_paf_private_memcmp((s32)p, (s32)D_00060558, 3) == 0) {
+            func_00001340((s32)&mime, (s32)D_0006055C);
+        } else {
+            func_00001340((s32)&mime, (s32)D_00060568);
+            ((VStr *)&mime)->Append((const char *)p, 3);
+        }
+        rem -= 3;
+        off += 3;
+        break;
+    }
+    case 3:
+    case 4: {
+        char *ch = 0;
+        while (rem != 0) {
+            ch = (char *)func_0004D020(self->unk4, off + len, 1, 0, outErr);
+            if (ch == 0) {
+                return 0;
+            }
+            len++;
+            if ((u8)*ch == 0) {
+                break;
+            }
+        }
+        if (*ch != 0) {
+            *outErr = 0x1006;
+            return 0;
+        }
+        p = (u8 *)func_0004D020(self->unk4, off, len, 0, outErr);
+        if (p == 0) {
+            return 0;
+        }
+        func_00001340((s32)&mime, (s32)p);
+        rem -= len;
+        off += len;
+        break;
+    }
+    default:
+        *outErr = 0x10FF;
+        return 0;
+    }
+    u8 *pt = (u8 *)func_0004D020(self->unk4, off, 1, 0, outErr);
+    if (pt == 0) {
+        return 0;
+    }
+    s32 picType = 0xFF;
+    if (!func_0004B640(*pt, &picType)) {
+        *outErr = 0x1006;
+        return 0;
+    }
+    rem--;
+    off++;
+    {
+        s32 dlen = 0;
+        char *ch = 0;
+        while (rem != 0) {
+            ch = (char *)func_0004D020(self->unk4, off, 1, 0, outErr);
+            if (ch == 0) {
+                return 0;
+            }
+            rem--;
+            dlen++;
+            if ((u8)*ch == 0) {
+                break;
+            }
+        }
+        if (*ch != 0) {
+            *outErr = 0x1006;
+            return 0;
+        }
+        off += dlen;
+        *outOff = off;
+        *outSize = rem;
+        *outErr = 0x1000;
+        return 1;
+    }
+}
 
 VStr &VStr::Append(const char *s, s32 n) {
     char *p = (char *) sce_paf_private_malloc2(this->len + n + 1);
