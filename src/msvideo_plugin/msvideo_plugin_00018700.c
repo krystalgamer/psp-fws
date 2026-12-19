@@ -1083,7 +1083,54 @@ void func_0001A504(struct Unk_func_0001A504_0 *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+struct VObj34_1A564 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
+    virtual void vB0(); virtual void vB4();
+    virtual s32 vB8(s32, s32);
+};
+
+struct Obj1A564 {
+    u8 pad0[0x34];
+    VObj34_1A564 *w34;
+    u8 pad38[0x34];
+    paf::PhWidget *w6C;
+    u8 f70;
+};
+
+extern "C" void func_0001A698(void *, void *, u8 *);
+
+static inline void SetWidgetFlags_1A564(paf::PhWidget *w, u8 v) {
+    ((u8 *)w)[0x1FE] = v;
+    ((u8 *)w)[0x1FF] = v;
+    w->UpdateCameras();
+}
+
+extern "C" void func_0001A564(Obj1A564 *self) {
+    func_0001A0DC((void *)self, (f32 *)&D_0004DF90, (f32 *)&D_0004DF90);
+    self->f70 = 1;
+    if (self->w6C != 0) {
+        SetWidgetFlags_1A564(self->w6C, 1);
+    }
+    if (self->w34 != 0) {
+        self->w34->vB8(0, 0);
+        paf::PhEvent ev;
+        func_0001A698((void *)self->w34, (void *)&ev, (u8 *)self);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001A564);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_00019FCC(void *);

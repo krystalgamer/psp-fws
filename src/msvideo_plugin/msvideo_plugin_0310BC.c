@@ -182,7 +182,47 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0310BC", D_00065090);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", func_00027A40);
 
+#if FW_VERSION == 100
+struct Obj283D8 {
+    u8 pad0[0x90];
+    s32 f90;
+    s32 f94;
+    u8 pad98[0x2D4];
+    s32 f36C;
+    u8 pad370[0x24];
+    u8 mtx394[0x20];
+};
+
+extern "C" s32 func_00034A3C(s32, const char *);
+extern "C" void func_00033944(Obj283D8 *);
+
+extern "C" s32 func_000283D8(Obj283D8 *self, const char *str) {
+    func_000250D4((s32)&self->mtx394);
+    if (sce_paf_private_strlen((s32)str) == 0) {
+        func_000250F0((s32)&self->mtx394);
+        return -1;
+    }
+    if (self->f90 == 0) {
+        func_000250F0((s32)&self->mtx394);
+        return -1;
+    }
+    if (func_000294D8((s32 **)&self->f94) != 0) {
+        func_000250F0((s32)&self->mtx394);
+        return -1;
+    }
+    if (func_00034A3C(self->f94, str) != 0) {
+        func_000250F0((s32)&self->mtx394);
+        return -1;
+    }
+    func_000287A4((void *)self, 0, 1);
+    self->f36C = 1;
+    func_00033944(self);
+    func_000250F0((s32)&self->mtx394);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", func_000283D8);
+#endif
 
 s32 func_00028498(void *arg0, s32 arg1) {
     s32 var_v1;
