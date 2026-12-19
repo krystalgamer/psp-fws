@@ -938,24 +938,7 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_000311EC);
 INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00031200);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00031218);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00023C14);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00023C38);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00031254);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00031264);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_0003128C);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_000312B0);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_000312DC);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00023CFC);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00031318);
+/* D_00023C14 and D_00023C38 are emitted by func_00025028 below; D_00031254..D_00031318 follow it */
 #else
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00015358);
 #endif
@@ -1073,7 +1056,150 @@ s32 func_00024FC4(s32 arg0, s32 arg1) {
     return temp_v0;
 }
 
+#if FW_VERSION == 100
+struct ImgAttrVal25028 {
+    s32 a;
+    s32 b;
+};
+
+struct ImgAttr25028 {
+    u8 pad[8];
+    ImgAttrVal25028 val;
+    ImgAttrVal25028 GetC() const { return val; }
+};
+
+struct ImgInfo25028 {
+    paf::ImageExtent ext;
+    u8 pad8[0x30];
+    ImageMode mode;
+    ImageOrder order;
+    paf::ImageExtent GetExt() const { return ext; }
+};
+
+struct ImgBuf25028 {
+    void *ptr;
+    s32 size;
+};
+
+struct Image25028 {
+    u8 pad0[4];
+    ImgAttr25028 attr4;
+    u8 pad14[0x18];
+    ImgInfo25028 info2C;
+    paf::ImageExtent GetSize() const {
+        paf::ImageExtent e = info2C.GetExt();
+        return e;
+    }
+    ImgAttrVal25028 GetAttr() const {
+        ImgAttrVal25028 e = attr4.GetC();
+        return e;
+    }
+};
+
+extern "C" ImgBuf25028 _ZN3paf5Image8ToBufferEb(void *, bool);
+extern "C" void _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
+    paf::Surface *, void *, int, int, ImageMode, ImageOrder, bool, int);
+extern "C" s32 _ZNK3paf11SurfaceBase13PixelsToBytesEi(const void *, int);
+extern "C" void _ZN3paf7Surface4CopyEiPKv10ImageOrderi(paf::Surface *, int, const void *, ImageOrder, int);
+
+struct Item25028 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual s32 v20();
+};
+
+struct Self25028 {
+    s32 unk0;
+    Item25028 *item;
+    paf::PhWidget *w;
+    s32 idx;
+    s32 unk10;
+};
+
+extern const char D_00031218[];
+
+extern "C" void func_00025028(s32 status, void *img_, void *self_) {
+    Image25028 *img = (Image25028 *) img_;
+    Self25028 *self = (Self25028 *) self_;
+    if (status == 0 && img != 0) {
+        self->unk10 = 0;
+        ImgBuf25028 ibuf = _ZN3paf5Image8ToBufferEb(img, true);
+
+        const ImgInfo25028 *info = &img->info2C;
+        paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
+        void *pool = *(void **) ((u8 *) D_00031B30 + 0x1B4);
+        paf::ImageExtent ext = info->ext;
+        _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
+            surf, pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
+
+        ImageOrder order = info->order;
+        s32 pitch = _ZNK3paf11SurfaceBase13PixelsToBytesEi(surf, img->GetSize().w);
+        _ZN3paf7Surface4CopyEiPKv10ImageOrderi(surf, 0, ibuf.ptr, order, pitch);
+
+        {
+            paf::PhWidget *w = self->w;
+            w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(surf), self->idx << 16);
+        }
+
+        typedef int (*VFunc7C)(paf::PhWidget *, int, int, int);
+        ((VFunc7C *) *(void **) self->w)[0x7C / 4](self->w, (self->idx << 16) | 0xE, 0x19, 3);
+
+        {
+            paf::PhWidget *w = self->w;
+            w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00031218), (self->idx << 16) | 0xE);
+        }
+
+        s32 orient = self->item->v20();
+        switch (orient) {
+        case 0:
+        case 1:
+        case 3:
+        case 6:
+        case 8:
+        default:
+            self->w->vfunc84(self->idx << 16, 0x17, vec4(0.0f, 0.0f, 1.0f, 1.0f));
+            break;
+        case 2:
+        case 4:
+        case 5:
+        case 7:
+            self->w->vfunc84(self->idx << 16, 0x17, vec4(1.0f, 0.0f, -1.0f, 1.0f));
+            break;
+        }
+
+        switch (orient) {
+        case 0:
+        case 1:
+        case 2:
+        default:
+            ((VFunc7C *) *(void **) self->w)[0x7C / 4](self->w, self->idx << 16, 0x18, 0);
+            break;
+        case 3:
+        case 4:
+            ((VFunc7C *) *(void **) self->w)[0x7C / 4](self->w, self->idx << 16, 0x18, 2);
+            break;
+        case 5:
+        case 6:
+            ((VFunc7C *) *(void **) self->w)[0x7C / 4](self->w, self->idx << 16, 0x18, 1);
+            break;
+        case 7:
+        case 8:
+            ((VFunc7C *) *(void **) self->w)[0x7C / 4](self->w, self->idx << 16, 0x18, 3);
+            break;
+        }
+    }
+}
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00031254);
+INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00031264);
+INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_0003128C);
+INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_000312B0);
+INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_000312DC);
+INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00023CFC);
+INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00031318);
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00025028);
+#endif
 
 void func_0002550C(struct Unk_func_0002550C_0 *arg0, struct Unk_vt_func_0002550C_arg1 **arg1) {
     s32 temp_v0;

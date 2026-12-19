@@ -3694,7 +3694,7 @@ extern M2C_UNK func_0000F304;
 extern M2C_UNK func_00011470;
 extern s32 func_0001AD40;
 extern s32 func_0001C96C;
-extern M2C_UNK func_00025028;
+void func_00025028(s32, void *, void *);
 extern M2C_UNK func_00026590;
 
 s32 Heap_Create(M2C_UNK, s32, s32);
