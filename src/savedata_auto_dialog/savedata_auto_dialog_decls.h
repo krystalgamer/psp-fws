@@ -1979,7 +1979,9 @@ s32 func_00009020(s32 h, void *buf);
 void func_00009204(s32);
 s32 func_00009220(s32 arg0);
 s32 func_00009278(void *sfo, const char *key, void **val, s32 *len);
+#if FW_VERSION != 100
 s32 func_0000927C(s32);
+#endif
 s32 func_000092F0(void *arg0);
 s32 func_000092F8(void *arg0, s32 arg1);
 s32 func_00009330(const char *path);

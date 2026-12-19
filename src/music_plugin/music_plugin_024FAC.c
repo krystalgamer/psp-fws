@@ -86,5 +86,54 @@ s32 func_000253BC(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_024FAC", func_00025404);
 
-INCLUDE_ASM("nonmatchings/music_plugin_024FAC", func_00025518);
+extern char D_0005D7E0[];
+extern "C" s32 func_0002A5E4(s32, s32, M2C_UNK *, s32);
+
+extern "C" s32 func_00025518(char *a0, s32 mode1, s32 mode2, s32 val, u8 *outFlag, u32 *outCount) {
+    u8 *buf;
+    s32 sz = 0x4000;
+    s32 ret = func_0002A5E4((s32) &buf, 0x4000, (M2C_UNK *) D_0005D7E0, 0x1FC);
+    if (ret != 0) {
+        return ret;
+    }
+    sce_paf_private_memset(buf, 0, 0x4000);
+    ret = func_0002519C(a0, (s32) buf, (s32) &sz);
+    if (ret == 0) {
+        u8 *p = buf;
+        u8 *p6 = p + 6;
+        u8 *pC = p + 0xC;
+        if (outFlag != 0) {
+            *outFlag = p[0xB];
+        }
+        if (outCount != 0) {
+            *outCount = ((u32) p[0xC] << 24) | ((u32) pC[1] << 16) | ((u32) pC[2] << 8) | pC[3];
+        }
+        if ((mode1 | mode2) != 0) {
+            p[6] = 0x23;
+            p6[1] = 0;
+            if (mode1 == 1) {
+                p[0xB] |= 0x40;
+            } else if (mode1 == 2) {
+                p[0xB] &= 0xBF;
+            }
+            if (mode2 == 3) {
+                s32 cur = ((s32) pC[0] << 24) | ((s32) pC[1] << 16) | ((s32) pC[2] << 8) | pC[3];
+                cur += val;
+                if (cur < 0) cur = 0;
+                pC[0] = cur >> 24;
+                pC[1] = cur >> 16;
+                pC[2] = cur >> 8;
+                pC[3] = cur;
+            } else if (mode2 == 4) {
+                pC[0] = val >> 24;
+                pC[1] = val >> 16;
+                pC[2] = val >> 8;
+                pC[3] = val;
+            }
+            ret = func_00025348(a0, (s32) buf, sz);
+        }
+    }
+    func_0002A6A8((s32) buf, (M2C_UNK *) D_0005D7E0, 0x221);
+    return ret;
+}
 #endif

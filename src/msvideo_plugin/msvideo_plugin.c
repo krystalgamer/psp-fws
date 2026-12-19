@@ -839,7 +839,43 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000007FC);
 #endif
 
 #if FW_VERSION < 300
+#if FW_VERSION == 100
+struct Layer0890 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual s32 v24(); virtual void v28();
+    u8 pad4[0xC];
+    u8 unk10;
+    u8 pad11[3];
+    s32 unk14;
+    u8 unk18;
+};
+
+extern "C" void func_00000890(void) {
+    Layer0890 *p = (Layer0890 *) D_00065DF8;
+    if (p != 0 && p->unk10 != 0 && p->v24() != 0) {
+        p->vC();
+        Layer0890 *next = 0;
+        if (p->unk18 != 0) {
+            if (func_0000EF10((s32) p) == 0) {
+                next = (Layer0890 *) func_0000EFE4((s32) p);
+            }
+        }
+        p->unk10 = 0;
+        p->unk14 = 0;
+        if (next != 0 && func_0000EF10((s32) next) == 0) {
+            next->v28();
+            next->v18();
+        }
+    }
+    func_00000380();
+    if (D_00065DE0 != 0) {
+        func_00003E9C((s32) D_00065DE0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000890);
+#endif
 
 #if FW_VERSION == 100
 extern void **D_00065DF8_o __asm__("D_00065DF8");

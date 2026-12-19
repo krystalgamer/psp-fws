@@ -2724,7 +2724,11 @@ extern M2C_UNK func_00001888;
 extern M2C_UNK func_00001B80;
 extern s32 func_00004268;
 extern s32 func_000045E0;
+#if FW_VERSION == 100
+void func_00010074(s32 arg0, s32 arg1);
+#else
 extern s32 func_00010074;
+#endif
 extern M2C_UNK func_00012734;
 extern s32 func_000127BC;
 void func_00012CA0(s32 a0, void *a1);

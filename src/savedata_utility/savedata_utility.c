@@ -3094,6 +3094,7 @@ has_root:
 }
 #endif
 
+#if FW_VERSION != 100
 #if FW_VERSION < 250 || FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/savedata_utility", D_0002458C);
 
@@ -4499,4 +4500,6 @@ s32 func_0000671C(struct Unk_vt_func_0000671C_arg0 **arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00006784);
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00006880);
+#endif
+
 #endif

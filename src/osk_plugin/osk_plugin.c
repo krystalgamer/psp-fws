@@ -2278,7 +2278,37 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011D50);
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011D54);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION == 100
+struct Wid0500 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual s32 v6C(s32, s32);
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual s32 v94(s32, void *); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
+    virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC();
+    virtual void vC0(); virtual s32 vC4(s32, s32, const vec4 &, float, float);
+};
+
+extern "C" void func_00000500(paf::PhWidget *, paf::PhEvent *, void *) {
+    ((Wid0500 *) D_0000F2B0)->v94(0x12, &D_0000F320);
+    float s = (float) (220.0 / (double) *(float *) &D_0000F320);
+    ((Wid0500 *) D_0000F2B0)->v6C(0xE, 2);
+    if ((double) s > 1.0) {
+        s = 1.0f;
+        ((Wid0500 *) D_0000F2B0)->v6C(0xE, 2);
+    }
+    paf::PhWidget *w = (paf::PhWidget *) D_0000F2B0;
+    w->SetScale_ontimer(vec4(s, 1.0f, 1.0f, 1.0f));
+    w->KillTimerCB(0x1000005);
+    ((Wid0500 *) D_0000F2B0)->vC4(0x1000002, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f), 300.0f, 0.0f);
+}
+#elif FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00000500);
 #endif
 
@@ -2352,10 +2382,6 @@ void func_00000914(void)
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00000914);
 #endif
 
-#if FW_VERSION == 100
-/* the double constants of func_00000500 (220.0, 1.0), in .rodata.cst8 (func_00000A98's follow it) */
-__asm__(".pushsection .rodata.cst8,\"aM\",@progbits,8\n.globl D_000121C0\n.globl D_000121C4\nD_000121C0: .word 0x00000000\nD_000121C4: .word 0x406B8000\n.globl D_000121C8\n.globl D_000121CC\nD_000121C8: .word 0x00000000\nD_000121CC: .word 0x3FF00000\n.popsection");
-#endif
 
 #if FW_VERSION == 100
 void func_00000A98(s32 n)

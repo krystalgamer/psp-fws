@@ -977,7 +977,52 @@ void func_00007254(void *arg0) {
     M2C_FIELD(*(void **)(temp_v0), M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, M2C_UNK), 0x7C)(temp_v0, 3, 0x18, 1);
 }
 
+#if FW_VERSION == 100
+struct PhMenuList72C0 {
+    virtual s32 IsWidgetType(s32);
+    virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual s32 v80(s32, float, s32);
+};
+
+extern "C" {
+s32 func_000175A0(s32, s32);
+s32 _ZN3paf10PhMenuList10WidgetTypeEv(void);
+void _ZN3paf6PhList10SetItemNumEi(void *, s32);
+void _ZN3paf6PhList12SetShowStateEii(void *, s32, s32);
+}
+
+static inline PhMenuList72C0 *cast_menu_list_72C0(paf::PhWidget *w) {
+    if (w != 0 && ((PhMenuList72C0 *) w)->IsWidgetType(_ZN3paf10PhMenuList10WidgetTypeEv())) {
+        return (PhMenuList72C0 *) w;
+    }
+    return 0;
+}
+
+extern "C" void func_000072C0(paf::PhWidget *w) {
+    s32 idx = func_00016850(D_00061E34, D_00061E14, D_00061E18);
+    s32 n = func_000175A0(D_00061E34, idx);
+    if (n > 0) {
+        PhMenuList72C0 *ml = cast_menu_list_72C0(w);
+        _ZN3paf6PhList10SetItemNumEi(ml, n);
+        ml->v80(3, 7.02f, 0x1B);
+    } else {
+        paf::PhWidget *parent = w->unk1D0;
+        paf::PhWidget *ml = (parent->FindChild((const char *) &D_0005BE58, 0) != 0 &&
+                             ((PhMenuList72C0 *) parent->FindChild((const char *) &D_0005BE58, 0))->IsWidgetType(_ZN3paf10PhMenuList10WidgetTypeEv()))
+                            ? parent->FindChild((const char *) &D_0005BE58, 0) : 0;
+        _ZN3paf6PhList12SetShowStateEii(ml, 0x100C8, 1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000072C0);
+#endif
 
 #if FW_VERSION == 100
 extern "C" {
