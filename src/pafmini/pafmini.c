@@ -744,13 +744,13 @@ void *PSJSValue::operator new(unsigned int, void *) {
 void PSJS_Free(void* cxxp1) {
 }
 
-void PSJS_ExecFunc(PSJSContext const& cxxp1, PSJSValue const& cxxp2, PSJSValue& cxxp3, int cxxp4, PSJSValue* cxxp5, PSJSValue* cxxp6) {
+int PSJS_ExecFunc(PSJSContext const& cxxp1, PSJSValue const& cxxp2, PSJSValue& cxxp3, int cxxp4, PSJSValue* cxxp5, PSJSValue* cxxp6) {
 }
 
 unsigned short const * PSJS_ClassType_Array() {
 }
 
-void PSJS_InternalExecFunc(PSJSContext const& cxxp1, PSJSValue const& cxxp2, PSJSValue& cxxp3, int cxxp4, PSJSValue* cxxp5, PSJSValue* cxxp6) {
+int PSJS_InternalExecFunc(PSJSContext const& cxxp1, PSJSValue const& cxxp2, PSJSValue& cxxp3, int cxxp4, PSJSValue* cxxp5, PSJSValue* cxxp6) {
 }
 
 PSJSValueImpl *PSJS_BuildValueImpl_Array(PSJSContext const& cxxp1, int cxxp2, PSJSValue* cxxp3) {
@@ -1186,6 +1186,65 @@ void func_00000960(struct Unk_func_00000960_0 *arg0) {
     arg0->unk8 = 0;
 }
 
+#if FW_VERSION == 100
+extern "C" {
+void func_00033320(s32);
+void func_0008E040(s32, s32);
+void func_0001ECFC(void);
+void func_00034170(void);
+s32 func_0003483C(void);
+void func_0004851C(s32, s32, s32, s32);
+void func_000591E0(s32, s32, s32, s32);
+s32 func_000F8F1C(void);
+s32 func_000F8FDC(s32);
+extern const char D_000D124C[];
+extern const char D_000D1268[];
+}
+
+namespace paf {
+inline Framework::Map00::Map00() {
+    Alloc1 a;
+    ((void (*)(void *, const void *))func_0000221C)(this, &a);
+}
+inline Framework::Map10::Map10() {
+    Alloc2 a;
+    ((void (*)(void *, const void *))func_0000226C)(this, &a);
+}
+inline Framework::Vec28::Vec28() {
+    func_00000960((struct Unk_func_00000960_0 *)this);
+}
+
+Framework::Framework(const InitParam &param)
+    : surfBuf(0), surfPool(0), unk88(0), b8C(1), unk90(0) {
+    *(void **)&D_000E15A8 = this;
+    ((void (*)(const void *))func_0000FCB8)(&param.unk34);
+    func_00033320(param.unk0);
+    func_0008E040(param.unk18, param.unk1C);
+    s32 sz = param.unk8;
+    surfBuf = (void *)sce_paf_private_memalign(0x10, sz);
+    surfPool = new (operator new(0x1C)) SurfacePool(surfBuf, sz, NULL);
+    func_0001ECFC();
+    func_00034170();
+    func_0003483C();
+    bool hasFont = (param.unk20 != 0 || param.unk28 != 0);
+    s32 c = param.unkC;
+    ((void (*)(s32))func_00059090)(param.unk30);
+    func_0004851C(param.unk10, param.unk4, c, param.unk14);
+    if (hasFont) {
+        func_000591E0(param.unk20, param.unk24, param.unk28, param.unk2C);
+    }
+    s32 r = func_000F8F1C();
+    if (r != 0) {
+        sce_paf_private_printf(D_000D124C, r);
+    }
+    s32 *ctx = ((s32 *(*)(void))func_0000FCF0)();
+    s32 r3 = func_000F8FDC(ctx[4]);
+    if (r3 != 0) {
+        sce_paf_private_printf(D_000D1268, r3);
+    }
+}
+}
+#else
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", func_0000055C);
 #else
@@ -1193,6 +1252,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00000970);
 #endif
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf9FrameworkC1ERKNS0_9InitParamE);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini", func_000008CC);

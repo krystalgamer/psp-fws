@@ -689,7 +689,74 @@ void func_00102B34(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+void *func_00153134(void *, u32);
+void *func_0015A4BC(s32);
+void sceGimPictureReallocImage(void *, s32, s32, s32, s32, s32, void *);
+s32 func_000A66F0(void *, s32, s32);
+void sceGimPictureSetImageCrop(void *, void *);
+}
+
+struct Surf102B50 {
+    u8 pad00[8];
+    s32 mode08;
+    s32 bppShift0C;
+    u8 pad10[8];
+    s32 w18;
+    s32 h1C;
+    s32 order20;
+    u8 pad24[0x20];
+    s32 stride44;
+};
+
+struct Model102B50 {
+    u8 pad00[0x1C];
+    void *gmo1C;
+    u8 pad20[8];
+    void *tex28[32];
+};
+
+extern "C" s32 func_00102B50(void *self_v, void *surfPtr_v, u32 idx) {
+    Model102B50 *self = (Model102B50 *)self_v;
+    Surf102B50 **surfPtr = (Surf102B50 **)surfPtr_v;
+    if (idx >= 32) {
+        return 0;
+    }
+    func_0000C8BC((s32)&self->tex28[idx], (s32)*surfPtr);
+    void *tex = func_00153134(self->gmo1C, idx);
+    if (*surfPtr == NULL) {
+        func_0015836C((struct Unk_func_0015836C_0 *)tex, 0, 0);
+        return 0;
+    }
+    void *pic = (void *)func_001583CC((struct Unk_func_001583CC_0 *)tex);
+    if (pic == NULL) {
+        pic = func_0015A4BC(0);
+        if (pic == NULL) {
+            return 0;
+        }
+        func_0015836C((struct Unk_func_0015836C_0 *)tex, (s32)pic, 0);
+        func_0015A5E4((s32)pic);
+    }
+    Surf102B50 *s = *surfPtr;
+    s32 mode = s->mode08;
+    s32 pitch = (s->stride44 * 8) / (1 << s->bppShift0C);
+    s32 h = s->h1C;
+    s32 w = s->w18;
+    void *pixels = (void *)((paf::Surface *)s)->Lock();
+    ((paf::Surface *)(*surfPtr))->Unlock();
+    sceGimPictureReallocImage(pic, mode, pitch, h, 1, 1, pixels);
+    u16 *img = (u16 *)sceGimPictureGetImage((struct Unk_func_0015AC44_0 *)pic);
+    img[3] = ((*surfPtr)->order20 == 2);
+    float crop[4];
+    if (func_000A66F0(crop, w, h) != 0) {
+        sceGimPictureSetImageCrop(pic, crop);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102B50);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00102CFC(void *self, void *a1, u32 idx) {
@@ -804,7 +871,115 @@ void func_00103208(u8 *p, int v) { *(int *) (p + 0x24) = v; }
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103208);
 #endif
 
+#if FW_VERSION == 100
+struct PalAnim_103494 {
+    float cur;
+    float dur;
+    u32 *src;
+    u32 *dst;
+};
+
+extern "C" {
+PalAnim_103494 *func_00103494(PalAnim_103494 *, void *);
+void func_0011C0B0(s32, s32);
+void sceGuFrontFace(s32);
+void sceGuDepthFunc(s32);
+void func_0011CBF4(s32, s32, s32);
+void sceGumStoreMatrix(void *);
+void func_00152E28(void *, void *);
+void func_00152C00(void *, float);
+void func_00152CB8(void *);
+vec4 func_000BF5DC(const vec4 &, const vec4 &);
+void func_00152ED4(void *, void *);
+void func_00152D54(void *);
+void sceGuDisable(s32);
+void sceGuDepthMask(s32);
+extern u8 D_00138B90[];
+}
+
+struct GmoMat_103210 {
+    u8 pad[0x10];
+    float r, g, b, a;
+};
+
+struct Widget103210 {
+    u8 pad[0x208];
+    float alpha208;
+    u8 pad20C[4];
+    vec4 col210;
+};
+
+struct Model103210 {
+    u8 pad00[4];
+    Widget103210 *w04;
+    u8 pad08[0x14];
+    void *gmo1C;
+    u8 pad20[4];
+    s32 div24;
+    u8 pad28[0x100];
+    PalAnim_103494 *palAnim128[32];
+    float palTime1A8;
+};
+
+static inline vec4 ScaleAlpha_103210(Widget103210 *w) {
+    vec4 c = w->col210;
+    c.w *= w->alpha208;
+    return c;
+}
+
+extern "C" void func_00103210(Model103210 *self) {
+    if (self->w04 == NULL) {
+        return;
+    }
+    if (self->palTime1A8 > 0.0f) {
+        self->palTime1A8 -= (1.0f / 60.0f);
+        for (s32 i = 0; i < 32; i++) {
+            PalAnim_103494 *pa = self->palAnim128[i];
+            if (pa != NULL) {
+                void *tex = func_00153134(self->gmo1C, i);
+                s32 pic = func_001583CC((struct Unk_func_001583CC_0 *)tex);
+                self->palAnim128[i] = func_00103494(pa, (void *)pic);
+            }
+        }
+    }
+    s32 d = self->div24;
+    func_0011C0B0(d, d);
+    ((void (*)(s32))sceGuEnable)(5);
+    sceGuFrontFace(1);
+    sceGuDepthFunc(7);
+    func_0011CBF4(7, 0, 0xFF);
+    float mat[16];
+    sceGumStoreMatrix(mat);
+    void *gmo = self->gmo1C;
+    func_00152E28(gmo, mat);
+    func_00152C00(gmo, 1.0f / 60.0f);
+    func_00152CB8(gmo);
+    Widget103210 *w = self->w04;
+    vec4 col = func_000BF5DC(w->col210, ScaleAlpha_103210(w));
+    if (col.w > 0.01f) {
+        void *ov = NULL;
+        if (col.x < 0.99f || col.y < 0.99f || col.z < 0.99f || col.w < 0.99f) {
+            GmoMat_103210 *m = (GmoMat_103210 *)D_00138B90;
+            m->r = col.x;
+            m->g = col.y;
+            m->b = col.z;
+            m->a = col.w;
+            ov = m;
+        }
+        func_00152ED4(gmo, ov);
+        func_00152D54(gmo);
+    }
+    sceGuDisable(10);
+    sceGuDisable(7);
+    sceGuDisable(5);
+    sceGuDisable(1);
+    sceGuDepthMask(0);
+    sceGuDisable(0);
+    sceGuPixelMask(0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103210);
+#endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001025B8);
@@ -818,7 +993,43 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A66F0);
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103440);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void *func_0015AD70(void *, s32, s32);
+
+extern "C" PalAnim_103494 *func_00103494(PalAnim_103494 *self, void *pic) {
+    float cur = self->cur - (1.0f / 60.0f);
+    float dur = self->dur;
+    if (cur < 0.0f) cur = 0.0f;
+    self->cur = cur;
+    s32 ratio = (s32)(cur * 4096.0f / dur);
+    u32 *src = self->src;
+    u32 *dst = self->dst;
+    u16 *pal = (u16 *)sceGimPictureGetPalette((struct Unk_func_0015ACD0_0 *)pic);
+    u32 *out = (u32 *)func_0015AD70(pic, 0, 0);
+    s32 n = pal[4];
+    for (s32 i = 0; i < n; i++) {
+        u32 a = src[i];
+        u32 b = dst[i];
+        s32 a3 = (a >> 24), b3 = (b >> 24);
+        s32 a2 = (a >> 16) & 0xFF, b2 = (b >> 16) & 0xFF;
+        s32 a1 = (a >> 8) & 0xFF, b1 = (b >> 8) & 0xFF;
+        s32 a0 = a & 0xFF, b0 = b & 0xFF;
+        u32 c = (u32)(b3 + ((a3 - b3) * ratio) / 4096);
+        c = (c << 8) | (u32)(b2 + ((a2 - b2) * ratio) / 4096);
+        c = (c << 8) | (u32)(b1 + ((a1 - b1) * ratio) / 4096);
+        c = (c << 8) | (u32)(b0 + ((a0 - b0) * ratio) / 4096);
+        out[i] = c;
+    }
+    if (ratio == 0) {
+        sce_paf_private_free(self);
+        self = NULL;
+    }
+    return self;
+}
+extern const u32 k_pad_13040C[3] = { 0, 0, 0 };
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103494);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_000FC5F4);
