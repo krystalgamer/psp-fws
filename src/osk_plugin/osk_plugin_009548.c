@@ -280,7 +280,26 @@ void func_00009C14(void) {
     func_00009F7C();
 }
 
+#if FW_VERSION == 100
+const char *func_0000E0B8(const char *s_) {
+    const u8 *s = (const u8 *) s_;
+    const u8 *ret;
+    if (*s == 0) {
+        ret = s;
+        goto done;
+    }
+    do {
+        u8 c = *s;
+        s += ((c >= 0x81 && c <= 0x9F) | (c >= 0xE0 && c <= 0xFC));
+        s++;
+        ret = s + 1;
+    } while (*s != 0);
+done:
+    return (const char *) ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000E0B8);
+#endif
 
 #define SJIS_LEAD(c) (((u8) ((c) + 0x7F) < 0x1F) | ((u8) ((c) + 0x20) < 0x1D))
 s32 func_00009C7C(OskStrList *l)
