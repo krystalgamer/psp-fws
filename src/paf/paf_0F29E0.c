@@ -334,7 +334,49 @@ void paf::PhXmBar::UpdateItems(int i) {
     }
 }
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+struct PhXmChild_977A8 {
+    void **vt;
+};
+struct PhXmBar_977A8 {
+    u8 pad[0x360];
+    PhXmChild_977A8 **arr360;
+};
+
+extern "C" s32 func_000977A8(PhXmBar_977A8 *self, u32 style, s32 v) {
+    u32 lo = style & 0xFFFF;
+    if ((s32) lo < 0x2F) {
+        return ((paf::PhWidget *) self)->paf::PhWidget::SetStyle(lo, v);
+    }
+    if ((s32) lo < 0x4F) {
+        u32 hi = style >> 24;
+        u32 mid = (style >> 16) & 0xFF;
+        if (mid == 0xFF) {
+            mid = 0xFFFF;
+        }
+        PhXmChild_977A8 *c = *(PhXmChild_977A8 **)((u8 *) self->arr360 + (hi << 2));
+        return ((s32 (*)(PhXmChild_977A8 *, u32, s32)) c->vt[0x6C / 4])(c, (mid << 16) | lo, v);
+    }
+    return -1;
+}
+
+extern "C" s32 func_00097834(PhXmBar_977A8 *self, u32 style, vec4 const &v) {
+    u32 lo = style & 0xFFFF;
+    if ((s32) lo < 0x2F) {
+        return ((paf::PhWidget *) self)->paf::PhWidget::SetStyle(lo, v);
+    }
+    if ((s32) lo < 0x4F) {
+        u32 hi = style >> 24;
+        u32 mid = (style >> 16) & 0xFF;
+        if (mid == 0xFF) {
+            mid = 0xFFFF;
+        }
+        PhXmChild_977A8 *c = *(PhXmChild_977A8 **)((u8 *) self->arr360 + (hi << 2));
+        return ((s32 (*)(PhXmChild_977A8 *, u32, vec4 const &)) c->vt[0x74 / 4])(c, (mid << 16) | lo, v);
+    }
+    return -1;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000977A8);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00097834);
