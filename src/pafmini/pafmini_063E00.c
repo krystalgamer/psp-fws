@@ -649,7 +649,53 @@ INCLUDE_ASM("nonmatchings/pafmini_063E00", func_0004E188);
 
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_0004E1D8);
 
+#if FW_VERSION == 100
+struct Vec3_65154 { float x, y, z; };
+struct Pos3_65154 { float x, y, z; };
+struct Owner_65154 { s32 pad[2]; Vec3_65154 off; };
+struct Obj_65154 { Owner_65154 *owner; u8 sub[0x20]; };
+
+extern "C" {
+extern u8 D_00104BB4[];
+}
+
+extern "C" s32 func_00065154(void *self_, void *pos_, u32 col1, u32 col2) {
+    Obj_65154 *self = (Obj_65154 *)self_;
+    const Pos3_65154 *pos = (const Pos3_65154 *)pos_;
+    float px = pos->x, py = pos->y, pz = pos->z;
+    float ox = self->owner->off.x, oy = self->owner->off.y, oz = self->owner->off.z;
+    Vec3_65154 tr;
+    tr.x = px + ox;
+    tr.y = py + oy;
+    tr.z = pz + oz;
+    s32 vtype;
+    s32 count;
+    void *verts;
+    if (col1 == col2) {
+        ((void (*)(u32))func_000F6390)(col2);
+        verts = D_00104BB4;
+        vtype = 0x1E3;
+        count = 4;
+    } else {
+        ((void (*)(u32))func_000F6390)(-1);
+        if (D_0010FA70 != 0) {
+            verts = func_0006416C((VtxPool_6416C *)D_0010FA70, col1, col2, &vtype, &count);
+            if (verts != 0) {
+                goto draw;
+            }
+        }
+        return 0;
+    }
+draw:
+    sceGumPushMatrix();
+    sceGumTranslate(&tr);
+    func_000646A8((Obj_646A8 *)self->sub, vtype, count, verts);
+    sceGumPopMatrix();
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00065154);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00065258);
 
