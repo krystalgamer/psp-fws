@@ -509,11 +509,10 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023B3C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00022D98);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00022DBC);
+/* D_00022D98 and D_00022DBC are emitted by func_0000B154 below */
 #endif
 
+#if FW_VERSION != 100
 #if FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023BEC);
 #endif
@@ -836,6 +835,7 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00031F64);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00031F88);
 #endif
+#endif /* FW_VERSION != 100 */
 
 #if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000241CC);
@@ -3054,7 +3054,7 @@ extern const char D_00023B78[];
 extern const char D_00023B98[];
 extern const char D_00023BB4[];
 
-extern "C" void func_0000B154(void);
+extern "C" void func_0000B154(s32, void *, void *);
 
 extern "C" s32 func_0000ABB4(s32 arg0_, s32 arg1) {
     SelfABB4 *self = (SelfABB4 *) arg0_;
@@ -3096,7 +3096,189 @@ extern "C" s32 func_0000ABB4(s32 arg0_, s32 arg1) {
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000ABB4);
 #endif
 
+#if FW_VERSION == 100
+struct ImgAttrValB154 {
+    s32 a;
+    s32 b;
+};
+
+struct ImgAttrB154 {
+    u8 pad[8];
+    ImgAttrValB154 val;
+    ImgAttrValB154 GetC() const { return val; }
+};
+
+struct ImgInfoB154 {
+    paf::ImageExtent ext;
+    u8 pad8[0x30];
+    ImageMode mode;
+    ImageOrder order;
+    paf::ImageExtent GetExt() const { return ext; }
+};
+
+struct ImgBufB154 {
+    void *ptr;
+    s32 size;
+};
+
+struct ImageB154 {
+    u8 pad0[4];
+    ImgAttrB154 attr4;
+    u8 pad14[0x18];
+    ImgInfoB154 info2C;
+    paf::ImageExtent GetSize() const {
+        paf::ImageExtent e = info2C.GetExt();
+        return e;
+    }
+    ImgAttrValB154 GetAttr() const {
+        ImgAttrValB154 e = attr4.GetC();
+        return e;
+    }
+};
+
+extern "C" ImgBufB154 _ZN3paf5Image8ToBufferEb(void *, bool);
+extern "C" void _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
+    paf::Surface *, void *, int, int, ImageMode, ImageOrder, bool, int);
+extern "C" s32 _ZNK3paf11SurfaceBase13PixelsToBytesEi(const void *, int);
+extern "C" void _ZN3paf7Surface4CopyEiPKv10ImageOrderi(paf::Surface *, int, const void *, ImageOrder, int);
+
+struct ItemB154 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual s32 v20();
+};
+
+struct SelfB154 {
+    s32 unk0;
+    ItemB154 *item;
+    paf::PhWidget *w;
+    s32 unkC;
+};
+
+extern const char D_00023BCC[];
+extern const char D_00023BDC[];
+
+extern "C" void func_0000B154(s32 status, void *img_, void *self_) {
+    ImageB154 *img = (ImageB154 *) img_;
+    SelfB154 *self = (SelfB154 *) self_;
+    if (status == 0 && img != 0) {
+        self->unkC = 0;
+        ImgBufB154 ibuf = _ZN3paf5Image8ToBufferEb(img, true);
+
+        const ImgInfoB154 *info = &img->info2C;
+        paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
+        void *pool = *(void **) ((u8 *) D_00031B30 + 0x1B4);
+        paf::ImageExtent ext = info->ext;
+        _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
+            surf, pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
+
+        ImageOrder order = info->order;
+        s32 pitch = _ZNK3paf11SurfaceBase13PixelsToBytesEi(surf, img->GetSize().w);
+        _ZN3paf7Surface4CopyEiPKv10ImageOrderi(surf, 0, ibuf.ptr, order, pitch);
+
+        s32 idx = func_0000A960(self);
+        {
+            paf::PhWidget *w = self->w;
+            w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(surf), idx << 16);
+        }
+
+        typedef int (*VFunc7C)(paf::PhWidget *, int, int, int);
+        ((VFunc7C *) *(void **) self->w)[0x7C / 4](self->w, (idx << 16) | 7, 0x19, 3);
+        ((VFunc7C *) *(void **) self->w)[0x7C / 4](self->w, (idx << 16) | 0xE, 0x19, 3);
+
+        {
+            paf::PhWidget *w = self->w;
+            w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00023BCC), (idx << 16) | 7);
+        }
+        {
+            paf::PhWidget *w = self->w;
+            w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00023BDC), (idx << 16) | 0xE);
+        }
+
+        s32 orient = self->item->v20();
+        switch (orient) {
+        case 0:
+        case 1:
+        case 3:
+        case 6:
+        case 8:
+        default:
+            self->w->vfunc84(idx << 16, 0x17, vec4(0.0f, 0.0f, 1.0f, 1.0f));
+            break;
+        case 2:
+        case 4:
+        case 5:
+        case 7:
+            self->w->vfunc84(idx << 16, 0x17, vec4(1.0f, 0.0f, -1.0f, 1.0f));
+            break;
+        }
+
+        switch (orient) {
+        case 0:
+        case 1:
+        case 2:
+        default:
+            ((VFunc7C *) *(void **) self->w)[0x7C / 4](self->w, idx << 16, 0x18, 0);
+            break;
+        case 3:
+        case 4:
+            ((VFunc7C *) *(void **) self->w)[0x7C / 4](self->w, idx << 16, 0x18, 2);
+            break;
+        case 5:
+        case 6:
+            ((VFunc7C *) *(void **) self->w)[0x7C / 4](self->w, idx << 16, 0x18, 1);
+            break;
+        case 7:
+        case 8:
+            ((VFunc7C *) *(void **) self->w)[0x7C / 4](self->w, idx << 16, 0x18, 3);
+            break;
+        }
+    }
+}
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023C10);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023C28);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023C40);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023C50);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023C68);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023C84);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00022E70);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00022E94);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00022EA0);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00022EC0);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023CC4);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023CE0);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023CF8);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023D1C);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023D38);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023DE0);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E04);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E28);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E34);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E4C);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E60);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E74);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E88);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023EA4);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023EBC);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F0C);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F20);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F34);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F54);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F74);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F90);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023108);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FA4);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FB8);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FC4);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FD4);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FE0);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308A4);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308B8);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308D0);
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000B154);
+#endif
 
 void func_0000B664(void *arg0, void **arg1) {
     s32 temp_v0;
