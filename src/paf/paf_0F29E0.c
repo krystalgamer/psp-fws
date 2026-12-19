@@ -215,7 +215,57 @@ int func_000F2D88(char *self, char *ev) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F2D88);
 #endif
 
+#if FW_VERSION == 100
+extern const float D_0012F9D8;
+extern "C" void func_000F64EC(void *, void *, void *);
+extern "C" void func_000F4D70(void *, void *);
+extern "C" void func_000F4A98(paf::PhWidget *, paf::PhEvent *, void *);
+extern "C" void func_000F4AFC(paf::PhWidget *, paf::PhEvent *, void *);
+extern "C" void func_000F4B60(paf::PhWidget *, paf::PhEvent *, void *);
+extern "C" void func_000F4BD4(paf::PhWidget *, paf::PhEvent *, void *);
+extern "C" void func_000F4C38(paf::PhWidget *, paf::PhEvent *, void *);
+
+typedef void (*XmCB_SetListNum)(paf::PhWidget *, paf::PhEvent *, void *);
+
+void paf::PhXmBar::SetListNum(int num) {
+    if (num < 0) {
+        return;
+    }
+    s32 cur = *(s32 *) ((u8 *) this + 0x334);
+    if (cur < num) {
+        for (s32 i = cur; i < num; i++) {
+            paf::PhXmList *tmp = (paf::PhXmList *) _Znwj(0x3C0);
+            func_000F64EC(tmp, *(void **) ((u8 *) this + 0x330), 0);
+            paf::PhXmList *l = tmp;
+            func_000F4D70((u8 *) this + 0x360, &l);
+            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80001, func_000F4A98, this);
+            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80002, func_000F4AFC, this);
+            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80003, func_000F4B60, this);
+            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80004, func_000F4BD4, this);
+            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80005, func_000F4C38, this);
+            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80006, (XmCB_SetListNum) func_000F4C9C, this);
+            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80007, (XmCB_SetListNum) func_000F4CC8, this);
+            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80008, (XmCB_SetListNum) func_000F4CF4, this);
+        }
+    } else {
+        for (s32 i = cur - 1; i >= num; i--) {
+            if (*(s32 *) ((u8 *) this + 0x338) > num - 1) {
+                ScrollLeft(D_0012F9D8, 0);
+            }
+            paf::PhXmList *l = (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i];
+            *((u8 *) l + 0x1FE) = 0;
+            *((u8 *) l + 0x1FF) = 0;
+            ((paf::PhWidget *) l)->UpdateCameras();
+        }
+    }
+    *(s32 *) ((u8 *) this + 0x334) = num;
+    paf::PhXmList *c = (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[*(s32 *) ((u8 *) this + 0x338)];
+    s32 item = (*(s32 *) ((u8 *) c + 0x330) != 0) ? *(s32 *) ((u8 *) c + 0x33C) : -1;
+    Redraw(*(s32 *) ((u8 *) this + 0x338), item);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar10SetListNumEi);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_000F3100(char *self, s32 i, s32 n);
