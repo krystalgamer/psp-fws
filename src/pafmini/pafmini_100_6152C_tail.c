@@ -718,7 +718,86 @@ INCLUDE_ASM("nonmatchings/pafmini_100_6152C_tail", func_00064D3C);
 INCLUDE_ASM("nonmatchings/pafmini_100_6152C_tail", func_00064E20);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00069238(void *, u32, s32, float);
+
+struct Child_64F08 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70();
+    virtual s32 SetStyle74(s32, const vec4 &);
+};
+
+struct FloatArr_64F08 {
+    float *data;
+    s32 count;
+    inline float &operator[](s32 i) { return *(data + i); }
+};
+
+struct NumSpin_64F08 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
+    virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC();
+    virtual void vC0(); virtual void vC4();
+    virtual void vC8();
+    u8 pad04[0x31C];
+    float sizeX320;
+    u8 pad324[0x30];
+    float totalW354;
+    u8 pad358[0x318];
+    Child_64F08 *child670;
+    u8 pad674[0x18];
+    s32 texts68C[10];
+    FloatArr_64F08 widths6B4;
+};
+
+extern "C" s32 func_00064F08(NumSpin_64F08 *self, u32 key, s32 prop, float val) {
+    u16 cmd = (u16)(key & 0xFFFF);
+    s32 r = 0;
+    s32 idx = (s32)(key >> 16);
+    if (prop == 0x33) {
+        if (idx < 0 || idx >= self->widths6B4.count) return 0;
+        self->widths6B4[idx] = val;
+        self->totalW354 = 0.0f;
+        for (u32 i = 0; i < (u32)self->widths6B4.count; i++) {
+            self->totalW354 += self->widths6B4[i];
+        }
+        if (self->sizeX320 == 0.0f) {
+            vec4 v(self->totalW354 + 44.0f, 0.0f, 0.0f, 1.0f);
+            self->child670->SetStyle74(0x12, v);
+        }
+        self->vC8();
+        return 0;
+    }
+    if (idx < 0 || idx >= 10) return func_00069238(self, key, prop, val);
+    switch (cmd) {
+        case 9:
+            return ((s32 (*)(s32, s32, float))func_0004A184)(self->texts68C[idx], prop, val);
+        case 10:
+            for (s32 i = 0; i < 10; i++) {
+                r |= ((s32 (*)(s32, s32, float))func_0004A184)(self->texts68C[i], prop, val);
+            }
+            return r;
+    }
+    return func_00069238(self, key, prop, val);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_6152C_tail", func_00064F08);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_000650BC(PhNumSpin_64D3C *self, u32 key, s32 prop, const vec4 &val) {
