@@ -4118,7 +4118,202 @@ void func_0003BB58(s32 arg0) {
     func_0003BB74(arg0);
 }
 
+#if FW_VERSION == 100
+struct Obj3DF58;
+struct Out3DF58;
+
+struct Cfg3BB74 {
+    u8 pad0[0xC];
+    u32 maxChunksC;
+    s32 enabled10;
+};
+
+struct Base3BB74 {
+    u32 startSample0;
+    u32 startChunk4;
+    u32 startTime8;
+    u32 totalTimeC;
+    u32 ready10;
+    u8 pad14[4];
+    void *curFrag18;
+    void *tbl1C;
+    u32 count20;
+    u32 eof24;
+    u32 endSample28;
+    u32 endTime2C;
+    Cfg3BB74 *cfg30;
+};
+
+struct ParentSub3BB74 {
+    u8 pad0[0x88];
+    void *firstFrag88;
+    void *fragList8C;
+};
+
+struct Parent3BB74 {
+    u8 pad0[0x294];
+    ParentSub3BB74 *sub294;
+};
+
+struct SrcTrack3BB74 {
+    u8 pad0[0x24];
+    void *stts24;
+    u8 pad28[0x44];
+    void *stsc6C;
+    u8 pad70[0x20];
+    void *stsz90;
+    u8 pad94[0x20];
+    void *stcoB4;
+};
+
+struct Track3BB74 {
+    u8 pad0[0xA0];
+    u32 totalSamplesA0;
+    u8 padA4[0x20];
+    u32 chunkCountC4;
+    u8 padC8[0x34];
+    u8 flagFC;
+    u8 padFD[7];
+    Parent3BB74 *parent104;
+    Base3BB74 *base108;
+};
+
+struct SampleInfo3BB74 {
+    u32 w0;
+    u32 w4;
+    u32 w8;
+    u32 wC;
+    u32 w10;
+    u8 pad14[0x8];
+    u32 w1C;
+    u32 w20;
+    u8 pad24[0xC];
+};
+
+extern "C" s32 func_0003E654(SrcTrack3BB74 *, u32 *, s32);
+extern "C" s32 func_0003DF58(Obj3DF58 *, u32, s32, Out3DF58 *, s32);
+extern "C" s32 func_000311A4(void *, Cfg3BB74 *, void *, void **, void **);
+extern "C" s32 func_00030BF0(void *, u32, void **);
+extern "C" s32 func_000422D4(void *, void **);
+extern "C" s32 func_00040B3C(void *, u32, u32 *);
+extern "C" s32 func_00040898(void *, void *, u32, SampleInfo3BB74 *, u32 *);
+
+extern "C" s32 func_0003BB74(s32 self_raw) {
+    Track3BB74 *self = (Track3BB74 *)self_raw;
+    SampleInfo3BB74 fragSample;
+    u32 endChunkVal[4];
+    SampleInfo3BB74 moovSample;
+    SrcTrack3BB74 *srcTrack;
+    u32 sampleCount;
+    void *moof;
+    void *nextFrag;
+    u32 trackId;
+    void *traf;
+    void *stream;
+    u32 sampleOff;
+    u32 idx;
+
+    if (self == 0 || self->base108 == 0) {
+        return 7;
+    }
+    Base3BB74 *base = self->base108;
+    if (base->cfg30->enabled10 == 0) {
+        return 0x5010;
+    }
+    if (base->curFrag18 == 0) {
+        func_00035204(self->parent104, (s32 *)&srcTrack);
+        if (srcTrack == 0 || srcTrack->stts24 == 0 || srcTrack->stsc6C == 0 || srcTrack->stsz90 == 0 || srcTrack->stcoB4 == 0) {
+            return 0x2003;
+        }
+        if (func_0003E654(srcTrack, &sampleCount, 0) != 0) {
+            return 0x2003;
+        }
+        idx = 0;
+        while (idx < sampleCount) {
+            if (func_0003DF58((Obj3DF58 *)srcTrack, idx, 1, (Out3DF58 *)&moovSample, 0) != 0) {
+                return 0x2003;
+            }
+            u32 runLen = moovSample.w1C;
+            for (u32 k = 0; k < runLen; k++) {
+                u32 curIdx = idx++;
+                if (k != 0) {
+                    if (func_0003DF58((Obj3DF58 *)srcTrack, curIdx, 0, (Out3DF58 *)&moovSample, 0) != 0) {
+                        return 0x2003;
+                    }
+                }
+                s32 flag; if (moovSample.wC == 1) flag = 0; else flag = 1;
+                s32 r = func_000498A4((s32)self, 1, moovSample.w8, moovSample.w4, moovSample.w0, flag, moovSample.w10, moovSample.w20);
+                if (r != 0) {
+                    return r;
+                }
+            }
+            func_00049F08((Obj49F08 *)self, 0);
+        }
+        self->base108->curFrag18 = self->parent104->sub294->firstFrag88;
+    } else {
+        s32 r;
+        r = func_00040B88((s32)self->parent104->sub294->fragList8C, (s32)base->curFrag18, (s32 *)&moof, (s32 *)&nextFrag);
+        if (r == 0x2002) {
+            r = func_000311A4(self->parent104->sub294->fragList8C, self->base108->cfg30, self->base108->curFrag18, &moof, &nextFrag);
+            if (r != 0) {
+                if (r == 0x5010) {
+                    Base3BB74 *b = self->base108;
+                    b->endSample28 = b->startSample0 + self->totalSamplesA0;
+                    b->endTime2C = b->startTime8 + b->totalTimeC;
+                    b->eof24 = 1;
+                }
+                if (r == 0x5010 || r == 1) {
+                    return r;
+                }
+                return 2;
+            }
+        }
+        if (self->base108->count20 == self->base108->cfg30->maxChunksC) {
+            func_0004A75C((Obj49F08 *)self, 1);
+        }
+        func_00034724(self->parent104, (s32 *)&trackId);
+        if (func_00030BF0(moof, trackId, &traf) != 0) {
+            self->base108->curFrag18 = nextFrag;
+            return 0;
+        }
+        func_000422D4(self->parent104, &stream);
+        func_00033CE8(traf, (s32)(self->base108->startSample0 + self->totalSamplesA0));
+        u32 runIdx = 0;
+        idx = 0;
+        while (func_00040B3C(traf, runIdx, &sampleCount) == 0) {
+            for (u32 k = 0; k < sampleCount; k++) {
+                r = func_00040898(traf, stream, idx, &fragSample, &sampleOff);
+                idx++;
+                if (r != 0) {
+                    func_0003AF68((Obj3AF68 *)self);
+                    if (r == 8) return 0x1018;
+                    else if (r != 0x100D) return 0x2003;
+                    return r;
+                }
+                s32 flag; if (fragSample.wC == 1) flag = 0; else flag = 1;
+                r = func_000498A4((s32)self, 1, fragSample.w8, fragSample.w4, fragSample.w0, flag, fragSample.w10, sampleOff);
+                if (r != 0) {
+                    func_0003AF68((Obj3AF68 *)self);
+                    return r;
+                }
+            }
+            func_00049F08((Obj49F08 *)self, 0);
+            runIdx++;
+        }
+        self->base108->curFrag18 = nextFrag;
+    }
+
+    Base3BB74 *b = self->base108;
+    b->ready10 = 1;
+    self->flagFC = 1;
+    b->count20++;
+    endChunkVal[0] = self->chunkCountC4 + b->startChunk4 - 1;
+    func_0005CD48((s32)&b->tbl1C, 1, (s32)endChunkVal, 2);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003BB74);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
