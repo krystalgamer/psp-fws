@@ -2303,7 +2303,82 @@ INCLUDE_RODATA("nonmatchings/paf_04A258", D_00171704);
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+extern "C" {
+void func_00037D88(s32);
+void _ZN14Class_001718F0C1Ev(void *);
+void _ZN14Class_00171880C1Ev(void *);
+extern u8 D_0012713C[];
+}
+
+struct BmpDec_3DDD0 {
+    void *vt;
+    BmpDec_3DDD0() : vt(D_0012713C) {}
+};
+struct TgaDec_3DDD0 {
+    u8 pad[4];
+    TgaDec_3DDD0() { func_00053690((s32 **)this); }
+};
+struct PngDec_3DDD0 {
+    u8 pad[0xC];
+    PngDec_3DDD0() { _ZN14Class_001718F0C1Ev(this); }
+};
+struct JpgDec_3DDD0 {
+    u8 pad[0x658];
+    JpgDec_3DDD0() { _ZN14Class_00171880C1Ev(this); }
+};
+
+extern "C" Decoder_4CCB0 *func_0003DDD0(s32 stream, s32 size, s32 fmt) {
+    Decoder_4CCB0 *ret = NULL;
+    s32 err = 0;
+    if (fmt == 0) {
+        if (func_0004E790((struct Unk_func_0004E790_0 *)stream, (u32)size)) {
+            ret = (Decoder_4CCB0 *)new BmpDec_3DDD0();
+        } else if (func_00055D34((void *)stream, (u32)size)) {
+            ret = (Decoder_4CCB0 *)new TgaDec_3DDD0();
+        } else if (func_0004EE30((void *)stream, (u32)size)) {
+            ret = (Decoder_4CCB0 *)new JpgDec_3DDD0();
+        } else if (func_00051360(stream, (u32)size)) {
+            ret = (Decoder_4CCB0 *)new PngDec_3DDD0();
+        } else {
+            func_00037D88(2);
+        }
+    } else {
+        switch (fmt) {
+        case 1:
+            if (func_00051360(stream, (u32)size)) {
+                ret = (Decoder_4CCB0 *)new PngDec_3DDD0();
+            }
+            break;
+        case 2:
+            if (func_0004EE30((void *)stream, (u32)size)) {
+                ret = (Decoder_4CCB0 *)new JpgDec_3DDD0();
+            }
+            break;
+        case 3:
+            if (func_00055D34((void *)stream, (u32)size)) {
+                ret = (Decoder_4CCB0 *)new TgaDec_3DDD0();
+            }
+            break;
+        case 4:
+            if (func_0004E790((struct Unk_func_0004E790_0 *)stream, (u32)size)) {
+                ret = (Decoder_4CCB0 *)new BmpDec_3DDD0();
+            }
+            break;
+        default:
+            func_00037D88(2);
+            err = 1;
+            break;
+        }
+        if (ret == NULL && !err) {
+            func_00037D88(4);
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003DDD0);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
