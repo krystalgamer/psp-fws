@@ -356,7 +356,12 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000042C);
 INCLUDE_ASM("nonmatchings/vshmain", func_00000378);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 201
+#if FW_VERSION == 100
+extern const char s_bootup_file[] = "bootup.cpp";
+extern const char s_trace_fmt[] = "TRACE : %s - %d\n";
+#define D_00027848 s_bootup_file
+#define D_00027854 s_trace_fmt
+#elif FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/vshmain", D_00027848);
 
 INCLUDE_RODATA("nonmatchings/vshmain", D_00027854);
@@ -1408,7 +1413,30 @@ void func_00000640(s32 arg0, s32 arg1) {
     }
 }
 
+#if FW_VERSION == 100
+void func_00000700(paf::View *view) {
+    D_0001A80C = view;
+    VmOpeningIface *iface = (VmOpeningIface *) view->GetInterface(1);
+    if (iface != NULL) {
+        iface->unk4((void (*)(s32, s32)) func_00000640);
+    }
+    VArrIter<VOpenArg> it;
+    it = D_0003030C.begin();
+    while (1) {
+        VArrIter<VOpenArg> end = D_0003030C.end();
+        if (it == end) {
+            D_0003030C.Clear();
+            return;
+        }
+        if (iface != NULL) {
+            iface->unk0(*it);
+        }
+        it++;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_00000700);
+#endif
 
 #if FW_VERSION == 100
 extern "C" {
@@ -2055,7 +2083,35 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000155C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain", func_0000166C);
+extern "C" void func_00004024(void *, void *);
+void func_0000166C(void) {
+    sce_paf_private_printf(s_trace_fmt, s_bootup_file, 0x2B5);
+    s32 r = func_00003E7C();
+    switch (r) {
+    case 0:
+        sce_paf_private_printf(s_trace_fmt, s_bootup_file, 0x2BC);
+        func_00001798();
+        break;
+    case 1:
+    case 2:
+    case 3:
+        func_00000458(r);
+        func_00000DE4(8);
+        break;
+    case 4:
+        sce_paf_private_printf(s_trace_fmt, s_bootup_file, 0x2CA);
+        func_00000DE4(0x40);
+        D_0001A864 |= 2;
+        if (D_0001A860 == 0) {
+            func_000013C8();
+        } else {
+            void (*fn)(void) = func_000013C8;
+            func_00004024(&D_0003031C, &fn);
+        }
+        break;
+    }
+    sce_paf_private_printf(s_trace_fmt, s_bootup_file, 0x2DE);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

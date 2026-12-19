@@ -786,8 +786,13 @@ extern "C++" {
 template <class T> class VArrIter {
 public:
     T *p;
+#if FW_VERSION == 100
+    VArrIter() {}
+#endif
     VArrIter(T *q) : p(q) {}
+#if FW_VERSION != 100
     VArrIter(const VArrIter &o) : p(o.p) {}
+#endif
     ~VArrIter() {}
     bool operator==(const VArrIter &o) const { return p == o.p; }
     bool operator!=(const VArrIter &o) const { return p != o.p; }
