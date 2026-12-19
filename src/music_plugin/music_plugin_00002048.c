@@ -1281,7 +1281,209 @@ extern "C" void func_00007D04(void) {
     }
 }
 
+#if FW_VERSION == 100
+#define WIDGET_CAST_7D44(T, expr) \
+    ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(T::WidgetType()) ? (T *)(expr) : (T *)0)
+
+extern "C" {
+extern u8 D_00061E33;
+extern s32 D_00061E14;
+extern s32 D_00061E18;
+extern char D_0005BF50[];
+extern const char D_0005BF64[];
+extern const char D_0005BF7C[];
+extern const char D_0005BF94[];
+extern const char D_0005BFB0[];
+extern const u16 D_000021F0[];
+s32 func_000130D8(void *, const void *);
+s32 sce_paf_private_wcscmp(const u16 *, const u16 *);
+void func_000082F8();
+s32 _ZN3paf8DateTime6FormatEPwjPKw(void *, u16 *, u32, const u16 *);
+s32 sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
+void _ZN3vsh12BusyIcon_IncEv(void);
+void _ZN3vsh26ShowButtonNavigation_EnterEb(bool);
+void _ZN3vsh25ShowButtonNavigation_BackEb(bool);
+}
+
+struct Alloc7D44 { ~Alloc7D44() {} };
+
+struct WStr7D44 {
+    Str_000012C0 s;
+    s32 len;
+    s32 cap;
+    inline WStr7D44(const Alloc7D44 & = Alloc7D44()) {
+        s.buf = (char *)&PRX_ZERO;
+        len = 0;
+    }
+    inline WStr7D44(const u16 *p, const Alloc7D44 & = Alloc7D44()) {
+        s.buf = (char *)&PRX_ZERO;
+        len = 0;
+        ((void *(*)(void *, const u16 *))func_000012F0)(this, p);
+    }
+    inline WStr7D44(const WStr7D44 &o) {
+        s.buf = (char *)&PRX_ZERO;
+        len = 0;
+        func_000130D8(this, &o);
+    }
+    inline WStr7D44 &operator=(const WStr7D44 &o) {
+        func_000130D8(this, &o);
+        return *this;
+    }
+    inline void Assign(const u16 *p) {
+        ((void *(*)(void *, const u16 *))func_000012F0)(this, p);
+    }
+    inline bool operator==(const u16 *p) const {
+        const u16 *a = (const u16 *)s.buf;
+        return (*a == *p && sce_paf_private_wcscmp(a, p) == 0);
+    }
+    inline bool operator!=(const u16 *p) const {
+        return !(*this == p);
+    }
+};
+
+struct Entry7D44 {
+    s32 f00;
+    s32 type;
+    u8 pad08[0x50];
+    s32 f58;
+    u8 pad5C[0x28];
+    char *f84;
+};
+
+struct JobArg7D44 {
+    Entry7D44 *entry;
+    paf::PhWidget *w1;
+    s32 f08;
+};
+
+struct DateObj7D44 {
+    virtual ~DateObj7D44();
+    s32 f04;
+    s32 f08;
+    s32 year;
+    s32 month;
+    s32 day;
+    s32 hour;
+    s32 minute;
+    s32 second;
+};
+
+struct SizeObj7D44 {
+    virtual ~SizeObj7D44();
+    s32 f04;
+    s32 f08;
+    s32 f0C;
+    u64 size;
+};
+
+struct DateTime7D44 {
+    u16 year, month, day, hour, minute, second;
+    u32 microsecond;
+};
+
+struct WWidget7D44 {
+    virtual void vp0(); virtual void vp1(); virtual void vp2(); virtual void vp3();
+    virtual void vp4(); virtual void vp5(); virtual void vp6(); virtual void vp7();
+    virtual void vp8(); virtual void vp9(); virtual void vp10(); virtual void vp11();
+    virtual void vp12(); virtual void vp13(); virtual void vp14(); virtual void vp15();
+    virtual void vp16(); virtual void vp17(); virtual void vp18(); virtual void vp19();
+    virtual void vp20(); virtual void vp21(); virtual void vp22(); virtual void vp23();
+    virtual void vp24(); virtual void vp25(); virtual void vp26(); virtual void vp27();
+    virtual void vp28(); virtual void vp29(); virtual void vp30(); virtual void vp31();
+    virtual void vp32(); virtual void vp33(); virtual void vp34(); virtual void vp35();
+    virtual void vp36(); virtual void vp37(); virtual void vp38(); virtual void vp39();
+    virtual void vp40(); virtual void vp41(); virtual void vp42(); virtual void vp43();
+    virtual void SetText(const WStr7D44 &s, s32 n);
+};
+
+static inline void setLabel7D44(paf::PhWidget *w, const WStr7D44 &s) {
+    ((WWidget7D44 *)w)->SetText(s, 0);
+}
+
+extern "C" void func_00007D44(paf::PhWidget *arg0) {
+    paf::PhScene *scene = WIDGET_CAST_7D44(paf::PhScene, arg0);
+    scene->KillTimerCB(4);
+    paf::PhWidget *panel = scene->FindChild(D_0005BF50, 0);
+    const float t = 200.0f;
+    panel->SetAnim(0x1000003, t, t, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+    Entry7D44 *entry = (Entry7D44 *)func_00016850(D_00061E34, D_00061E14, D_00061E18);
+
+    u16 buf[0x32];
+    WStr7D44 title;
+    paf::PhWidget *w = panel->GetChild(0);
+    title = ((WStr7D44 (*)(s32, void *, s32, s32))func_00015A64)(D_00061E34, entry, 1, 0x80);
+    setLabel7D44(w, (title != ((const u16 *)D_000021EC)) ? WStr7D44(title) : WStr7D44((const u16 *)D_00061F94));
+
+    w = panel->GetChild(1);
+    bool isDir = (entry->type == 1);
+    if (isDir) {
+        _ZN3vsh12BusyIcon_IncEv();
+        JobArg7D44 *ja = new JobArg7D44;
+        ja->w1 = w;
+        ja->f08 = 0;
+        ja->entry = entry;
+        setLabel7D44(w, WStr7D44(((const u16 *)D_000021EC)));
+        func_00017DC0(D_00061E34, (s32)ja->entry);
+        D_00061DE4 = Job_Start(0, (s32 *)func_00007BC8, ja, -1, -1, (s32 *)func_00007C28);
+        w = panel->GetChild(2);
+        setLabel7D44(w, WStr7D44(((const u16 *)D_000021EC)));
+    } else {
+        DateObj7D44 *dtObj = (DateObj7D44 *)func_00015A00(D_00061E34, entry, 4, 0xC, 0);
+        if (dtObj != NULL) {
+            DateTime7D44 dt;
+            dt.year = dtObj->year;
+            dt.month = dtObj->month;
+            dt.day = dtObj->day;
+            dt.hour = dtObj->hour;
+            dt.minute = dtObj->minute;
+            dt.second = dtObj->second;
+            dt.microsecond = 0;
+            _ZN3paf8DateTime6FormatEPwjPKw(&dt, buf, 0x32, D_000021F0);
+            setLabel7D44(w, WStr7D44(buf));
+            delete dtObj;
+        } else {
+            setLabel7D44(w, WStr7D44((const u16 *)D_00061F94));
+        }
+
+        w = panel->GetChild(2);
+        SizeObj7D44 *szObj = (SizeObj7D44 *)func_00015A00(D_00061E34, entry, 1, 9, 0);
+        if (szObj != NULL) {
+            ((s32 (*)(u16 *, s32, u64))_ZN3vsh20FormatFileSizeStringEPwij)(buf, 0x32, szObj->size);
+            setLabel7D44(w, WStr7D44(buf));
+            delete szObj;
+        } else {
+            setLabel7D44(w, WStr7D44((const u16 *)D_00061F94));
+        }
+    }
+
+    WStr7D44 msg(((const u16 *)D_000021EC));
+    if (entry->type == 1) {
+        switch (entry->f58) {
+        case 1:
+        case 2:
+        case 3:
+            msg.Assign((const u16 *)scePaf_BB3CBD19(D_00061DFC, (void *)D_0005BFB0, -1));
+            break;
+        case 4:
+            if (entry->f84 != NULL && *entry->f84 != '\0') {
+                msg.Assign((const u16 *)scePaf_BB3CBD19(D_00061DFC, (void *)D_0005BF94, -1));
+            } else {
+                msg.Assign((const u16 *)scePaf_BB3CBD19(D_00061DFC, (void *)D_0005BF7C, -1));
+            }
+            break;
+        }
+    } else if (entry->type == 2) {
+        msg.Assign((const u16 *)scePaf_BB3CBD19(D_00061DFC, (void *)D_0005BF64, -1));
+    }
+
+    D_00061E33 = 0;
+    sceVshCommonGui_1A6F3382((s32)scene, (s32)&msg, 0, (s32)func_000082F8, 5, 1, (s32)scene);
+    _ZN3vsh26ShowButtonNavigation_EnterEb(true);
+    _ZN3vsh25ShowButtonNavigation_BackEb(true);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007D44);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000082F8);
 
@@ -1451,7 +1653,7 @@ extern char D_0005C060[];
 extern char D_0005C084[];
 extern char D_0005C0A0[];
 void sceKernelPowerUnlock(s32);
-void sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
+s32 sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
 s32 _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff(void *, s32, const vec4 &, float, float);
 void func_000088B8();
 void func_000082F8();
