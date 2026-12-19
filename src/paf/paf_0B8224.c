@@ -528,7 +528,103 @@ extern "C" s32 func_000B8F38(void) {
 INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B8F38);
 #endif
 
+#if FW_VERSION == 100
+struct HprmMap_B8F94 {
+    s32 a;
+    s32 b;
+};
+
+extern s32 D_001A52D4;
+extern HprmMap_B8F94 D_00138118[6];
+extern s32 D_0013814C[4];
+extern float D_00138148;
+
+extern "C" s32 func_000B8F94(s32 *arg0) {
+    if (D_001A52FC != 0) {
+        return 1;
+    }
+    u32 mods = 0;
+    u32 buttons = 0;
+    u32 i;
+    if (D_001A52D4 != 0) {
+        buttons = ((u32 (*)(void))D_001A52D4)();
+    }
+    D_001A52DC = buttons;
+    if (arg0 != 0 && *arg0 == 0) {
+        return 1;
+    }
+    for (i = 0; i < 6; i++) {
+        u32 m = (u32)D_00138118[i].b;
+        if (buttons & m) {
+            for (u32 j = 0; j < 4; j++) {
+                if (D_00138118[i].a == D_0013814C[j]) {
+                    mods |= (1 << j);
+                    buttons &= ~m;
+                    break;
+                }
+            }
+        }
+    }
+    {
+        u32 rel, press, held, mask;
+        rel = ~buttons & D_001A52E0;
+        if (rel != 0) {
+            for (i = 0; i < 6; i++) {
+                mask = (u32)D_00138118[i].b;
+                if (rel & mask) {
+                    func_000CD048(0x12, 0, 2, mods, (u32)D_00138118[i].a);
+                    D_001A52E0 &= ~mask;
+                    ((float *)D_001A52E4)[i] = 0.0f;
+                    goto key_sent;
+                }
+            }
+        }
+        press = buttons & ~D_001A52E0;
+        if (press != 0) {
+            for (i = 0; i < 6; i++) {
+                mask = (u32)D_00138118[i].b;
+                if (press & mask) {
+                    func_000CD048(0x11, 0, 2, mods, (u32)D_00138118[i].a);
+                    D_001A52E0 |= mask;
+                    ((float *)D_001A52E4)[i] = -1.0f;
+                    goto key_sent;
+                }
+            }
+        }
+        held = buttons & D_001A52E0;
+        if (held != 0) {
+            for (i = 0; i < 6; i++) {
+                if (held & (u32)D_00138118[i].b) {
+                    if (((float *)D_001A52E4)[i] < 0.0f) {
+                        ((float *)D_001A52E4)[i] -= D_00138148;
+                        if (((float *)D_001A52E4)[i] <= -200.0f) {
+                            func_000CD048(0x11, 0, 2, mods | 0x80, (u32)D_00138118[i].a);
+                            ((float *)D_001A52E4)[i] = 0.0f;
+                            goto key_sent;
+                        }
+                    } else {
+                        ((float *)D_001A52E4)[i] += D_00138148;
+                        if (((float *)D_001A52E4)[i] >= 49.9f) {
+                            func_000CD048(0x11, 0, 2, mods | 0x80, (u32)D_00138118[i].a);
+                            ((float *)D_001A52E4)[i] = 0.0f;
+                            goto key_sent;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    goto done;
+key_sent:
+    if (arg0 != 0) {
+        *arg0 = 0;
+    }
+done:
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B8F94);
+#endif
 
 s32 func_000B9280(void) {
     return 1;
