@@ -1115,7 +1115,198 @@ extern "C" void func_0000680C(void *arg0, void *arg1) {
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000680C);
 #endif
 
+#if FW_VERSION == 100
+#define WIDGET_CAST_68D4(T, expr) \
+    ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(T::WidgetType()) ? (T *)(expr) : (T *)0)
+
+struct Surf68D4 {
+    u8 pad0[0x18];
+    s32 w;
+    s32 h;
+};
+
+struct Item68D4 {
+    s32 f00;
+    s32 type;
+    u8 pad08[0x50];
+    s32 f58;
+    u8 pad5C[0x28];
+    char *f84;
+};
+
+struct Ev68D4 {
+    s32 f00;
+    s32 f04;
+    u32 f08;
+};
+
+struct MenuVirt68D4 {
+    virtual void vp0(); virtual void vp1(); virtual void vp2(); virtual void vp3();
+    virtual void vp4(); virtual void vp5(); virtual void vp6(); virtual void vp7();
+    virtual void vp8(); virtual void vp9(); virtual void vp10(); virtual void vp11();
+    virtual void vp12(); virtual void vp13(); virtual void vp14(); virtual void vp15();
+    virtual void vp16(); virtual void vp17(); virtual void vp18(); virtual void vp19();
+    virtual void vp20(); virtual void vp21(); virtual void vp22(); virtual void vp23();
+    virtual void vp24(); virtual void vp25(); virtual void vp26(); virtual void vp27();
+    virtual void vp28(); virtual void vp29(); virtual void vp30(); virtual void vp31();
+    virtual void vp32(); virtual void vp33(); virtual void vp34(); virtual void vp35();
+    virtual void vp36(); virtual void vp37(); virtual void vp38(); virtual void vp39();
+    virtual void vp40(); virtual void vp41(); virtual void vp42(); virtual void vp43();
+    virtual void vp44(); virtual void vp45();
+    virtual s32 vB8(s32, s32);
+};
+
+extern "C" {
+extern s32 D_00061E00;
+extern s32 D_00061E14;
+extern s32 D_00061E18;
+extern s32 D_000613D0;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F68;
+extern const char D_0005BE74[];
+extern const char D_0005BE7C[];
+extern const char D_0005BE84[];
+extern const char D_0005BE8C[];
+extern const char D_0005BE94[];
+extern const char D_0005BEB4[];
+extern const char D_0005BED4[];
+extern const char D_0005BEF4[];
+extern const char D_0005BF18[];
+s32 PAF_Resource_DOMGetNodeChildByPos(s32, s32, s32, s32 *);
+s32 PAF_Resource_DOMGetNodeID(s32, s32);
+s32 _ZN3paf6PhList12GetShowStateEi(paf::PhMenuList *, s32);
+void _ZN3paf10PhMenuList11SetSelectedEi(paf::PhMenuList *, s32);
+s32 func_000179E4(s32, s32);
+void sceVshCommonGui_ADB52779(s32);
+s32 func_00014020(void *);
+void _ZN3vsh10OptionMenu4HideEv(void);
+void _ZN3paf8PhXmList17SetOtherItemAlphaEfff(paf::PhXmList *, float, float, float);
+void _ZN3paf8PhXmList13SetLabelAlphaEfff(paf::PhXmList *, float, float, float);
+void _ZN3paf8PhXmList8IconMoveEiRK4vec4ffb(paf::PhXmList *, s32, const vec4 &, float, float, bool);
+void _ZN3paf8PhXmList8IconSizeEiRK4vec4ff(paf::PhXmList *, s32, const vec4 &, float, float);
+paf::SurfaceRCPtr<paf::Surface> func_00016310(s32, void *, s32, s32);
+void func_0000ECC8(void *, s32, s32, paf::SurfaceRCPtr<paf::Surface>);
+s32 func_00010C84(void);
+void *_ZN3paf9Framework8InstanceEv(void);
+void _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_(paf::View *, const char *, const char *);
+}
+
+extern "C" void func_000068D4(paf::PhWidget *arg0, Ev68D4 *arg1, s32 arg2) {
+    if (((arg1->f08 >> 8) & 0x80) != 0) {
+        return;
+    }
+    paf::PhMenuList *menu = WIDGET_CAST_68D4(paf::PhMenuList, arg0);
+    s32 sel = M2C_FIELD(menu, s32 *, 0x6D0);
+    if (_ZN3paf6PhList12GetShowStateEi(menu, (sel << 16) | 0xC8) == 1) {
+        return;
+    }
+    void *res = M2C_FIELD((void *)D_00061DFC, void **, 0x50);
+    s32 node;
+    PAF_Resource_DOMGetNodeChildByPos((s32)res, arg2, sel, &node);
+    const char *id = (const char *)PAF_Resource_DOMGetNodeID((s32)res, node);
+    paf::PhWidget *parent = M2C_FIELD(arg0, paf::PhWidget **, 0x1D0);
+    Item68D4 *item = (Item68D4 *)func_00016850(D_00061E34, D_00061E14, D_00061E18);
+
+    if (sce_paf_private_strncmp(id, D_0005BE74, 4) == 0) {
+        if ((u8)arg1->f08 == 0x1A) {
+            s32 r = func_00010C84();
+            if (r == 0) {
+                ((paf::View *)D_00061E00)->PlaySound((const char *)&D_0005BD54);
+                M2C_FIELD(_ZN3paf9Framework8InstanceEv(), u8 *, 0x8C) = 0;
+                const char *pname = M2C_FIELD(parent, const char **, 4);
+                _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_((paf::View *)D_00061DFC, pname, NULL);
+            } else {
+                func_00003E94((s32)parent, r);
+            }
+            return;
+        }
+    }
+    if (sce_paf_private_strncmp(id, D_0005BE7C, 4) == 0) {
+        if ((u8)arg1->f08 == 0x1A) {
+            _ZN3vsh10OptionMenu4HideEv();
+            func_0000321C((s32)&D_0005B8AC, D_000613D0);
+            paf::PhXmList *list = WIDGET_CAST_68D4(paf::PhXmList, ((paf::PhWidget *)D_00061E44)->GetChild(D_000613D0 + 1));
+            _ZN3paf8PhXmList17SetOtherItemAlphaEfff(list, 0.0f, 200.0f, 0.0f);
+            _ZN3paf8PhXmList13SetLabelAlphaEfff(list, 0.0f, 200.0f, 0.0f);
+            if (func_00013EA0((s32)item) == 0) {
+                paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, 0x40);
+                func_0000ECC8(item, (s32)list, D_00061E18, surf);
+                bool hasSurf = (surf.ptr != NULL);
+                if (hasSurf) {
+                    Surf68D4 *sp = (Surf68D4 *)surf.ptr;
+                    _ZN3paf8PhXmList8IconSizeEiRK4vec4ff(list, D_00061E18, vec4((float)sp->w, (float)sp->h, 0.0f, 1.0f), 200.0f, 0.0f);
+                }
+            }
+            D_00061E08->fn18(0xB);
+            _ZN3paf4View8PageOpenEPKcii(D_00061DFC, (M2C_UNK *)D_0005BF18, 0, 0);
+            ((paf::View *)D_00061DFC)->PageActivate(D_0005BF18);
+            return;
+        }
+    }
+    if (sce_paf_private_strncmp(id, D_0005BE84, 4) == 0) {
+        ((paf::View *)D_00061E00)->PlaySound((const char *)&D_0005BD54);
+        paf::PhMenuList *sub = WIDGET_CAST_68D4(paf::PhMenuList, parent->FindChild((const char *)&D_0005BE3C, 0));
+        _ZN3paf10PhMenuList11SetSelectedEi(sub, func_000179E4(D_00061E34, (s32)item));
+        ((MenuVirt68D4 *)sub)->vB8(0, 0);
+        sceVshCommonGui_ADB52779(2);
+    } else if (sce_paf_private_strncmp(id, D_0005BE8C, 4) == 0) {
+        if ((u8)arg1->f08 == 0x1A) {
+            ((paf::View *)D_00061E00)->PlaySound((const char *)&D_0005BD54);
+            char pageName[0x40];
+            s32 mode = func_00014020(item);
+            if (item->type == 1) {
+                switch (item->f58) {
+                case 1:
+                case 2:
+                case 3:
+                case 5:
+                    func_000033C8(pageName, (char *)D_0005BEB4, mode);
+                    break;
+                case 4:
+                    if (item->f84 != NULL && *item->f84 != '\0') {
+                        func_000033C8(pageName, (char *)D_0005BEF4, mode);
+                    } else {
+                        func_000033C8(pageName, (char *)D_0005BED4, mode);
+                    }
+                    break;
+                }
+            } else if (item->type == 2) {
+                func_000033C8(pageName, (char *)D_0005BE94, mode);
+            }
+            _ZN3vsh10OptionMenu4HideEv();
+            func_0000321C((s32)&D_0005B8AC, D_000613D0);
+            paf::PhXmList *list = WIDGET_CAST_68D4(paf::PhXmList, ((paf::PhWidget *)D_00061E44)->GetChild(D_000613D0 + 1));
+            _ZN3paf8PhXmList17SetOtherItemAlphaEfff(list, 0.0f, 200.0f, 0.0f);
+            _ZN3paf8PhXmList13SetLabelAlphaEfff(list, 0.0f, 200.0f, 0.0f);
+            bool isDir = (item->type == 1);
+            if (isDir && item->f58 == 5) {
+                paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, 0x50);
+                func_0000ECC8(item, (s32)list, D_00061E18, surf);
+                if (surf.ptr != NULL) {
+                    Surf68D4 *sp = (Surf68D4 *)surf.ptr;
+                    _ZN3paf8PhXmList8IconSizeEiRK4vec4ff(list, D_00061E18, vec4((float)sp->w * 0.8f, (float)sp->h * 0.8f, 0.0f, 1.0f), 200.0f, 0.0f);
+                } else {
+                    Surf68D4 *sp = (Surf68D4 *)D_00061F68.ptr;
+                    _ZN3paf8PhXmList8IconSizeEiRK4vec4ff(list, D_00061E18, vec4((float)sp->w * 0.8f, (float)sp->h * 0.8f, 0.0f, 1.0f), 200.0f, 0.0f);
+                }
+            } else if (func_00013EA0((s32)item) == 0) {
+                paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, 0x40);
+                func_0000ECC8(item, (s32)list, D_00061E18, surf);
+                bool hasSurf = (surf.ptr != NULL);
+                if (hasSurf) {
+                    Surf68D4 *sp = (Surf68D4 *)surf.ptr;
+                    _ZN3paf8PhXmList8IconSizeEiRK4vec4ff(list, D_00061E18, vec4((float)sp->w, (float)sp->h, 0.0f, 1.0f), 200.0f, 0.0f);
+                }
+            }
+            _ZN3paf8PhXmList8IconMoveEiRK4vec4ffb(list, D_00061E18, vec4(-80.0f, 85.0f, 0.0f, 1.0f), 200.0f, 0.0f, true);
+            D_00061E08->fn18(0xB);
+            _ZN3paf4View8PageOpenEPKcii(D_00061DFC, (M2C_UNK *)pageName, 0, 0);
+            ((paf::View *)D_00061DFC)->PageActivate(pageName);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000068D4);
+#endif
 
 #if FW_VERSION == 100
 extern "C" {
