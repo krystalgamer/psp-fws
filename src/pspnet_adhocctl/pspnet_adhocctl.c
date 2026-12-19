@@ -1166,23 +1166,23 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00001498);
 #endif
 
 #if FW_VERSION == 100
-void func_0000155C(s32 arg0, s32 arg1) {
+s32 func_0000155C(s32 arg0, s32 arg1) {
     func_00004A64(arg1, 0, 0x21);
-    func_000015AC(arg0, arg1, 0x47, arg0 + 0x24);
+    return func_000015AC(arg0, arg1, 0x47, arg0 + 0x24);
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-void func_0000155C(s32 arg0, s32 arg1) {
+s32 func_0000155C(s32 arg0, s32 arg1) {
     func_00004A64(arg1, 0, 0x21);
-    func_000015AC(arg0, arg1, 0x47, arg0 + 0x28);
+    return func_000015AC(arg0, arg1, 0x47, arg0 + 0x28);
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-void func_0000155C(s32 arg0, s32 arg1) {
+s32 func_0000155C(s32 arg0, s32 arg1) {
     sceNetMemset(arg1, 0, 0x21);
-    func_00001BD4(arg0, arg1, 0x47, arg0 + 0x24);
+    return func_00001BD4(arg0, arg1, 0x47, arg0 + 0x24);
 }
 #endif
 
