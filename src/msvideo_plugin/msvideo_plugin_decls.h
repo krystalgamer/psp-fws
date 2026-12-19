@@ -6311,7 +6311,9 @@ M2C_UNK func_00015CE8(s32);
 #endif
 s32 func_00015E20(s32 arg0);
 s32 func_00015EE8(s32 arg0);
+#if FW_VERSION != 100
 s32 func_00015EF0(s32 arg0);
+#endif
 s32 func_00015EF8(void);
 s32 func_00015F00(s32 arg0);
 M2C_UNK func_00015F20(s32);

@@ -139,7 +139,62 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00014914);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00015EF0);
+struct Listener15EF0 {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual s32 vC(void *);
+};
+
+struct Obj15EF0 {
+    u8 pad0[0x14];
+    u8 f14[0x7A4];
+    volatile s32 f7B8;
+    u8 pad7BC[0x1BC];
+    Listener15EF0 *f978;
+};
+
+extern "C" void func_00023ED0(void *, void *);
+
+extern "C" void func_00015EF0(Obj15EF0 *self, s32 a1, s32 a2, s32 a3) {
+    switch (a2) {
+    case 0:
+        switch (a3) {
+        case 0:
+            self->f7B8 = 2;
+            break;
+        case 1:
+            break;
+        case 2:
+        case 3:
+            self->f7B8 = 0;
+            break;
+        }
+        break;
+    case 1: {
+        u32 msg[4];
+        if (a3 == 0) {
+            msg[0] = 1;
+        } else if (a3 == 1) {
+            msg[0] = 2;
+        }
+        msg[1] = 0;
+        msg[2] = 0;
+        msg[3] = 0;
+        func_00023ED0(self->f14, msg);
+        break;
+    }
+    case 2:
+        if (*(s32 *)a3 == 6) {
+            u32 ev[8];
+            ev[5] = 5;
+            if (self->f978 != 0) {
+                self->f978->vC(&ev);
+            }
+        }
+        break;
+    }
+}
 #endif
 
 #if FW_VERSION == 100
