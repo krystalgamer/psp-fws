@@ -5,61 +5,6 @@
 #include "photo_plugin_decls.h"
 
 #if FW_VERSION == 100
-/* the base dtor is out of line in another TU and inline here */
-inline Class_00024EC8::~Class_00024EC8() {
-}
-
-// symbol: func_0001FA64_v100
-Str_0000389C func_0001FA64_v100(PhImgItem *it) {
-    if (it->entry != 0 && it->entry->unk20 == 0) {
-        return it->entry->GetName();
-    }
-    if (it->nobjs != 0) {
-        return it->objs[0]->GetName();
-    }
-    return Str_0000389C("NO IMAGE");
-}
-
-Class_000250D0::~Class_000250D0() {
-    delete this->map0;
-    if (this->map1 != NULL) {
-        delete this->map1;
-        this->map1 = NULL;
-    }
-    if (this->map2 != NULL) {
-        delete this->map2;
-        this->map2 = NULL;
-    }
-}
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01FA64", func_0001FD28);
-
-// symbol: func_0001FFE4
-u32 func_0001FFE4(PhOwnedMap *m, u32 off, const u8 *base, u8 big) {
-    const u8 *p = base + off;
-    s32 n = func_00020738(p, 2, big);
-    s32 i;
-
-    p += 2;
-    for (i = 0; i < n; i++) {
-        u32 tag = func_00020738(p, 2, big);
-        p += 2;
-        s32 type = func_00020738(p, 2, big);
-        p += 2;
-        s32 count = func_00020738(p, 4, big);
-        p += 4;
-        PhMapVal *v = new PhMapVal(type, count, p, base, big);
-        func_000177B4(m, tag) = v;
-        p += 4;
-    }
-    return func_00020738(p, 2, big);
-}
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01FA64", func_0002010C);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01FA64", func_00020378);
-
-__asm__(".globl _ZN8PhMapValD1Ev\n_ZN8PhMapValD1Ev = func_0002CA60\n_ZN8PhIntMapD2Ev = func_0002CC5C\n");
 /* the D2/D1 pair */
 PhOwnedMap::~PhOwnedMap() {
     PhMapIt it((PhIntMapNode *) func_0002CCEC((void **) this));
