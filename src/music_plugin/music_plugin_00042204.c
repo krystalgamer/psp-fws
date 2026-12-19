@@ -516,7 +516,94 @@ s32 *func_0004312C(void) {
     return &D_000630FC;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00052EF8(void *);
+
+struct BaseA43138 {
+    virtual ~BaseA43138();
+};
+
+struct BaseI43138 {
+    virtual ~BaseI43138();
+    virtual void v8(void *);
+    virtual s32 vC();
+};
+
+struct Base4_43138 {
+    virtual ~Base4_43138();
+};
+
+struct ObjA43138 : public BaseA43138, public BaseI43138 {
+    u8 pad8[0x5C];
+    ObjA43138(s32);
+};
+
+struct ObjB43138 : public BaseA43138, public Base4_43138, public BaseI43138 {
+    u8 padC[0x4128];
+    ObjB43138(s32);
+};
+
+struct ObjC43138 : public BaseI43138 {
+    u8 pad4[0x30];
+    ObjC43138(s32, s32, ObjA43138 *, Base4_43138 *);
+};
+
+struct ObjD43138 : public BaseI43138, public Base4_43138 {
+    u8 pad8[0x12A8];
+    ObjD43138(s32, s32, ObjB43138 *, s32);
+};
+
+struct ObjE43138 : public BaseA43138 {
+    u8 pad4[0x154];
+    ObjE43138(s32, ObjA43138 *, ObjC43138 *, ObjB43138 *, ObjD43138 *);
+};
+
+extern "C" s32 func_00043138(s32 *arg0, s32 arg1) {
+    ObjA43138 *a = new ObjA43138(0x1E);
+    ObjB43138 *b = new ObjB43138(0x28);
+    ObjC43138 *c = new ObjC43138(0x5A1, 6, a, b);
+    ObjD43138 *d = new ObjD43138(0x1200, 6, b, arg1);
+
+    if (a != NULL) {
+        func_0005090C(a, (s32)c);
+    }
+    if (b != NULL) {
+        func_000501CC(b, (s32)c);
+        func_000501D4(b, (s32)(Base4_43138 *)d);
+    }
+
+    ObjE43138 *e = new ObjE43138(0x14, a, c, b, d);
+
+    if (e == NULL || a == NULL || b == NULL || d == NULL || c == NULL) {
+        delete e;
+        delete a;
+        delete b;
+        delete d;
+        delete e;
+        return 0;
+    }
+
+    if (!func_00052EF8(e)) {
+        goto err;
+    }
+    if (a->vC() && b->vC() && d->vC() && c->vC()) {
+        a->v8(e);
+        b->v8(e);
+        d->v8(e);
+        return (s32)e;
+    }
+
+err:
+    delete e;
+    delete a;
+    delete b;
+    delete d;
+    delete c;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00042204", func_00043138);
+#endif
 
 extern "C" s32 func_00043470(void *arg0, void **arg1) {
     s32 var_v0;
