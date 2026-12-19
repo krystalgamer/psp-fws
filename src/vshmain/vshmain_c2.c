@@ -31,6 +31,7 @@ template <> paf::SurfaceRCPtr<Rc_0000F510>::SurfaceRCPtr(Rc_0000F510 *p);
 #if FW_VERSION == 100
 /* the module's instance of the paf smart pointer for paf::Surface (textures; explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
 #endif
 
@@ -1174,7 +1175,143 @@ void func_0000CABC(void *arg0) {
     func_0000CAFC((s32) arg0);
 }
 
+#if FW_VERSION == 100
+struct MiconACAFC {
+    void *ptr;
+    MiconACAFC(s32 p) { func_0000EFE0((s32 *)this, p); }
+    ~MiconACAFC() {
+        if (ptr != NULL) {
+            ((paf::MiconPointee *)ptr)->Release();
+        }
+    }
+};
+
+struct MiconBCAFC {
+    void *ptr;
+    MiconBCAFC(s32 p) { func_0000F000((s32 *)this, p); }
+    ~MiconBCAFC() {
+        if (ptr != NULL) {
+            ((paf::MiconPointee *)ptr)->Release();
+        }
+    }
+};
+
+struct C0CAFC {
+    u8 pad0[0x18];
+    paf::SurfaceRCPtr<paf::Surface> f18;
+    paf::SurfaceRCPtr<paf::Surface> f1C;
+    paf::SurfaceRCPtr<paf::Surface> f20;
+    MiconACAFC f24;
+    MiconBCAFC f28;
+};
+
+struct BCCAFC {
+    u8 pad0[0x28];
+    Str_0000F020 (*f28)(void);
+};
+
+struct ContentCAFC {
+    u8 pad0[0x24];
+    s32 f24;
+    s32 f28;
+};
+
+namespace vsh {
+struct ContentInfo {
+    void InitPos();
+};
+}
+
+extern "C" {
+extern char D_0002A688[];
+extern char D_0002A694[];
+extern const char D_0002A960[];
+extern const char D_0002A970[];
+extern const char D_0002A980[];
+extern const char D_0002A990[];
+extern const char D_00018430[];
+extern const char D_00018444[];
+extern const char D_00018458[];
+
+void sceVshCommonGui_C4D809CB(void *, const MiconACAFC &, s32);
+void sceVshCommonGui_72C75A14(void *, const MiconBCAFC &);
+void sceVshCommonGui_566AA22F(void *, const paf::SurfaceRCPtr<paf::Surface> &, s32);
+void sceVshCommonGui_B97EAE7A(void *, const Str_0000F020 &, s32);
+void scePaf_78192717(void *, s32, s32, s32, float, float);
+}
+
+void func_0000CAFC(Unk_D_0003089C *m) {
+    func_0000CA04(m);
+    if (m->unk70 != NULL) {
+        ((vsh::ContentInfo *)m->unk70)->InitPos();
+    }
+    s32 a0 = *(s32 *)((u8 *)m + 0xA0);
+    s32 a4 = *(s32 *)((u8 *)m + 0xA4);
+    s32 lim = a0;
+    lim <?= a4;
+    s32 ver;
+    sceVshCommonUtil_5A3449D5(&ver);
+    if (ver < lim && ver != 0) {
+        sceVshCommonGui_C4D809CB(m->unk70, MiconACAFC(0), 0);
+        sceVshCommonGui_72C75A14(m->unk70, MiconBCAFC(0));
+        sceVshCommonGui_566AA22F(m->unk70, paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 0);
+        sceVshCommonGui_566AA22F(m->unk70, paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 1);
+        sceVshCommonGui_566AA22F(m->unk70, m->view->GetTexture(D_0002A990), 2);
+        sceVshCommonGui_566AA22F(m->unk70, m->view->GetTexture(D_00018430), 3);
+        sceVshCommonGui_566AA22F(m->unk70, m->view->GetTexture(D_00018444), 5);
+        sceVshCommonGui_566AA22F(m->unk70, m->unk5C->GetTexture(D_0002A688), 6);
+        sceVshCommonGui_566AA22F(m->unk70, m->unk5C->GetTexture(D_0002A694), 7);
+        sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020(scePaf_BB3CBD19(m->view, D_00018458, -1)), 8);
+        sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020(scePaf_BB3CBD19(m->view, D_0002A980, -1)), 9);
+    } else {
+        switch (m->unk34) {
+        case 0:
+            sceVshCommonGui_C4D809CB(m->unk70, ((C0CAFC *)m->unkC0)->f24, 1);
+            sceVshCommonGui_72C75A14(m->unk70, ((C0CAFC *)m->unkC0)->f28);
+            break;
+        case 2:
+            sceVshCommonGui_C4D809CB(m->unk70, ((C0CAFC *)m->unkC0)->f24, 0);
+            sceVshCommonGui_72C75A14(m->unk70, ((C0CAFC *)m->unkC0)->f28);
+            break;
+        case 1:
+        default:
+            sceVshCommonGui_C4D809CB(m->unk70, MiconACAFC(0), 0);
+            sceVshCommonGui_72C75A14(m->unk70, MiconBCAFC(0));
+            break;
+        }
+        sceVshCommonGui_566AA22F(m->unk70, ((C0CAFC *)m->unkC0)->f18, 0);
+        sceVshCommonGui_566AA22F(m->unk70, ((C0CAFC *)m->unkC0)->f1C, 1);
+        sceVshCommonGui_566AA22F(m->unk70, ((C0CAFC *)m->unkC0)->f20, 2);
+        sceVshCommonGui_566AA22F(m->unk70, m->unk5C->GetTexture(D_0002A960), 3);
+        sceVshCommonGui_566AA22F(m->unk70, m->unk5C->GetTexture(D_0002A970), 5);
+        if (((C0CAFC *)m->unkC0)->f1C.ptr == NULL && ((C0CAFC *)m->unkC0)->f18.ptr == NULL) {
+            sceVshCommonGui_566AA22F(m->unk70, m->unk5C->GetTexture(D_0002A688), 6);
+            sceVshCommonGui_566AA22F(m->unk70, m->unk5C->GetTexture(D_0002A694), 7);
+            sceVshCommonGui_B97EAE7A(m->unk70, ((BCCAFC *)m->unkBC)->f28(), 8);
+            sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020(scePaf_BB3CBD19(m->view, D_0002A980, -1)), 9);
+        } else {
+            sceVshCommonGui_566AA22F(m->unk70, paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 6);
+            sceVshCommonGui_566AA22F(m->unk70, paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 7);
+            sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020((const u16 *)NULL), 8);
+            sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020((const u16 *)NULL), 9);
+        }
+    }
+    sceVshCommonGui_1BCCB74A(m->unk70, 150.0f, 0.0f);
+    ContentCAFC *c = (ContentCAFC *)m->unk70;
+    if (c->f28 == 2 || c->f24 == 0x1000) {
+        s32 col = m->xmbar->curList;
+        s32 item = m->xmbar->GetFocusedItemIndex(-1);
+        scePaf_78192717(m->xmbar, col, item, 0, 200.0f, 0.0f);
+    } else {
+        s32 col = m->xmbar->curList;
+        s32 item = m->xmbar->GetFocusedItemIndex(-1);
+        scePaf_78192717(m->xmbar, col, item, 1, 200.0f, 0.0f);
+    }
+    m->unk11C = 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CAFC);
+#endif
 
 #if FW_VERSION == 100
 extern char D_0002A9A4[];

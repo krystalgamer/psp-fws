@@ -2445,7 +2445,7 @@ void func_0000CABC(void *arg0);
 #endif
 s32 func_0000CAC4(void);
 #if FW_VERSION == 100
-s32 func_0000CAFC(Unk_D_0003089C *m);
+void func_0000CAFC(Unk_D_0003089C *m);
 #endif
 s32 func_0000CBFC(void *sf, const char *key, void *value, u32 bufsize);
 M2C_UNK func_0000CD00(...);
