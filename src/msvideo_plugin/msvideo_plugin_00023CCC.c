@@ -97,7 +97,7 @@ public:
     virtual void v19();
     virtual void v20();
     virtual void v21();
-    virtual void Put(MsvItem *it);
+    virtual s32 Put(MsvItem *it);
 };
 
 class MsvPlayer {
@@ -139,7 +139,141 @@ public:
     MsvQueue q;
 };
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00023CCC", func_00023CE0);
+extern "C" s32 func_0002487C(MsvPlayer *, s32);
+
+extern "C" void func_00023CE0(MsvPlayer *self, u32 cmd, s32 a2, s32 a3, MsvItem *item) {
+    switch (cmd) {
+    case 4: {
+        ((CMutex *)self->m44)->Lock();
+        if ((a2 | a3) != 0) {
+            if (a2 != 0) {
+                self->mF0 = a2 * 2;
+            } else {
+                self->mF0 = 0;
+            }
+            if (a3 != 0) {
+                self->mF4 = a3 * 2;
+            } else {
+                self->mF4 = 0;
+            }
+            self->mF8 = item;
+            self->mFC = item->m10;
+        }
+        if (self->b7D != 0 && !item->b1) {
+            ((CMutex *)self->m44)->Unlock();
+            return;
+        }
+        if (item->b1) {
+            if (self->m50 == 0) {
+                self->m50 = 1;
+                MsvQueue *q0 = &self->q;
+                q0->count = 0;
+            }
+        } else if (self->m50 == 0) {
+            ((CMutex *)self->m44)->Unlock();
+            return;
+        }
+        MsvQueue *q = &self->q;
+        if (!q->Full() && self->head == 0 && item->b1 && self->m70 == 0) {
+            self->info.m28 = item->m28;
+            self->Start(&self->m6C);
+            u32 f = item->flags;
+            self->m70 = self->m6C;
+            item->flags = f | 1;
+        } else {
+            item->flags &= ~1;
+        }
+        if (q->Full()) {
+            *self->tail = item;
+            self->tail = &item->next;
+            item->next = 0;
+        } else if (self->m70 > 0) {
+            *self->tail = item;
+            self->tail = &item->next;
+            item->next = 0;
+            do {
+                if (q->Full()) {
+                    break;
+                }
+                s32 n = self->Next();
+                if (n == 0) {
+                    break;
+                }
+                func_0002487C(self, n);
+                if (self->m50 == 0) {
+                    self->Start(0);
+                }
+            } while (self->m70 > 0);
+        } else {
+            if (self->mF8 == item && self->mFC == item->m10) {
+                self->m60 = self->mF0;
+                self->m68 = self->mF4;
+                self->mF8 = 0;
+            }
+            if (!self->Accept(item)) {
+                self->sink->Put(item);
+            }
+        }
+        ((CMutex *)self->m44)->Unlock();
+        break;
+    }
+    case 5: {
+        ((CMutex *)self->m44)->Lock();
+        MsvQueue *q = &self->q;
+        self->q.mtx.Lock();
+        q->Remove(a2);
+        q->mtx.Unlock();
+        while (1) {
+            MsvItem *it = self->head;
+            if (it != 0 && it->NotDone() && it->b1) {
+                self->Start(&self->m6C);
+                it = self->head;
+                s32 v = self->m6C;
+                u32 f = it->flags;
+                self->m70 = v;
+                it->flags = f | 1;
+            }
+            if (q->Full()) {
+                break;
+            }
+            if (self->m70 > 0) {
+                s32 n = self->Next();
+                if (n != 0) {
+                    func_0002487C(self, n);
+                    if (self->m50 == 0) {
+                        self->Start(0);
+                    }
+                }
+                break;
+            }
+            if (it == 0) {
+                break;
+            }
+            self->head = it->next;
+            if (self->head == 0) {
+                self->tail = &self->head;
+            }
+            if (self->b7D != 0 && !it->b1) {
+                self->sink->Put(it);
+            } else {
+                if (self->mF8 == it && self->mFC == it->m10) {
+                    self->m60 = self->mF0;
+                    self->m68 = self->mF4;
+                    self->mF8 = 0;
+                }
+                if (!self->Accept(it)) {
+                    self->sink->Put(it);
+                }
+            }
+        }
+        ((CMutex *)self->m44)->Unlock();
+        break;
+    }
+    case 0:
+    default:
+        break;
+    }
+}
 
 void func_0002415C(s32 a, s32 b, s32 c, s32 *d) {
     func_000242AC(a, d[0], d[1], d[2]);
