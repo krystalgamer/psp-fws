@@ -158,11 +158,13 @@ public:
 #endif
 
 #ifdef __cplusplus
+#ifndef CLASS_00049058_DEFINED
 /* vtable _ZTV14Class_00049058 is data (vptr = label - 8 + 8) */
 class Class_00049058 {
 public:
     virtual ~Class_00049058();
 };
+#endif
 #endif
 
 #ifdef __cplusplus
