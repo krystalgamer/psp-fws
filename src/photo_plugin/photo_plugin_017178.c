@@ -3267,15 +3267,7 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F34);
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F54);
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F74);
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F90);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023108);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FA4);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FB8);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FC4);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FD4);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FE0);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308A4);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308B8);
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308D0);
+/* D_00023108 is emitted by func_0000E974 below; D_00023FA4..D_000308D0 follow it */
 #else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000B154);
 #endif
@@ -4175,12 +4167,12 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000DF58);
 extern "C" {
 extern char D_00022E94[];
 extern char D_00022EA0[];
-void func_0000E974(void);
+void func_0000E974(s32, void *);
 void _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff(void *, s32, const vec4 &, float, float);
 }
 struct ObjDA8C {
     virtual void v0(); virtual void v1(); virtual void v2();
-    virtual void vfuncC(void (*)(void), void *);
+    virtual void vfuncC(void (*)(s32, void *), void *);
     virtual s32 vfunc10();
 };
 struct XmListDA8C {
@@ -4242,7 +4234,91 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000E66C);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct NodeE974 {
+    XmListDA8C *list;
+    s32 status;
+};
+
+extern const char D_00023F0C[];
+extern const char D_00023F20[];
+extern const char D_00023F34[];
+extern const char D_00023F54[];
+extern const char D_00023F74[];
+extern const char D_00023F90[];
+extern const char D_000304A4[];
+
+extern "C" void func_0000E974(s32 status, void *node_) {
+    NodeDA8C *node = (NodeDA8C *) node_;
+    vsh::BusyIcon_Dec();
+    if (node->dlg != 0) {
+        ((vsh::MessageDialog *) node->dlg)->HideDelete();
+    }
+
+    paf::PhScene *scene = PHOTO_WIDGET_CAST(paf::PhScene, ((paf::View *) D_00031B30)->FindWidget(D_00022E94));
+    if (scene != 0) {
+        Str_000038CC msg;
+        switch (status) {
+        case 0: {
+            msg.Assign(scePaf_BB3CBD19(D_00031B30, D_00023F0C, -1));
+            s32 focused = (node->list->count != 0) ? node->list->focused : -1;
+            _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff(node->list, focused, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+            paf::PhWidget *w = ((paf::View *) D_00031B30)->FindWidget(D_00023F20);
+            if (w != 0) {
+                w->HideFade(200.0f, true, 0);
+            }
+            break;
+        }
+        case 1: {
+            msg.Assign(scePaf_BB3CBD19(D_00031B30, D_00023F34, -1));
+            s32 focused = (node->list->count != 0) ? node->list->focused : -1;
+            _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff(node->list, focused, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
+            break;
+        }
+        case 2: {
+            msg.Assign(scePaf_BB3CBD19(D_00031B30, D_00023F54, -1));
+            s32 focused = (node->list->count != 0) ? node->list->focused : -1;
+            _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff(node->list, focused, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
+            break;
+        }
+        case 3: {
+            s32 focused = (node->list->count != 0) ? node->list->focused : -1;
+            ((paf::PhWidget *) node->list)->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (focused << 16) | 1);
+            ((paf::PhWidget *) node->list)->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_000304A4), focused << 16);
+            msg.Assign(scePaf_BB3CBD19(D_00031B30, D_00023F74, -1));
+            _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff(node->list, focused, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
+            break;
+        }
+        case 4:
+        default: {
+            msg.Assign(scePaf_BB3CBD19(D_00031B30, D_00023F90, -1));
+            s32 focused = (node->list->count != 0) ? node->list->focused : -1;
+            _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff(node->list, focused, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
+            break;
+        }
+        }
+
+        NodeE974 *n = new NodeE974;
+        n->list = node->list;
+        n->status = status;
+        sceVshCommonGui_1A6F3382(scene, &msg, 2, (void (*)(s32)) func_0000ED4C, 2, 0, (s32) n);
+        vsh::ShowButtonNavigation_Back(true);
+    }
+
+    delete node;
+}
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FA4);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FB8);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FC4);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FD4);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FE0);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308A4);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308B8);
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308D0);
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000E974);
+#endif
 #endif
 
 #if FW_VERSION == 100
