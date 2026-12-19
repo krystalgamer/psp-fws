@@ -2783,7 +2783,134 @@ extern "C" void func_000108B4(void) {
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000108B4);
 #endif
 
+#if FW_VERSION == 100
+struct Track10C84 {
+    s32 unk0;
+    s32 type4;
+};
+
+struct Info10C84 {
+    virtual void v0();
+    virtual void v4();
+    u8 pad4[0xC];
+    u64 unk10;
+    u64 Get() const { return unk10; }
+};
+
+struct Param10C84 {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+};
+
+extern "C" {
+extern u8 D_00061E2E;
+extern s32 D_00061E20;
+extern s32 D_00061E24;
+extern s32 D_00061E28;
+extern M2C_UNK D_0005C7BC;
+extern const char D_0005C0F4[];
+extern const char D_0005C10C[];
+void func_0001BD04(s32);
+s32 func_000140FC(Track10C84 *, s32);
+s32 func_0001BE08(s32, s32, Param10C84 *, s32, s32, s32);
+void func_000101A8(void);
+s32 func_00016774(s32, s32, s32);
+const char *_ZN3paf10PhProgress10WidgetTypeEv(void);
+const char *_ZN3paf9PhNumSpin10WidgetTypeEv(void);
+s32 _ZN3paf10PhProgress8SetValueEf(void *, float);
+void _ZN3paf6PhSpin11SetSelectedEi(void *, s32);
+}
+
+#define WCAST_10C84(typefn, expr) \
+    (((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(typefn())) ? (paf::PhWidget *)(expr) : (paf::PhWidget *)0)
+
+extern "C" s32 func_00010C84(void) {
+    Track10C84 *tr;
+    if (D_000613D0 >= 0) {
+        tr = (Track10C84 *) func_00016850(D_00061E34, D_00061E14, D_00061E18);
+    } else {
+        tr = (Track10C84 *) D_00061E14;
+    }
+    s32 r = func_00017BA8(D_00061E34, (s32) tr);
+    if (r != 0) {
+        return r;
+    }
+    if (M2C_FIELD(D_00061E1C, u8 *, 0x14) == 0) {
+        func_0001BD04(D_00061E1C);
+        u8 *fw = (u8 *) paf::Framework::Instance();
+        u8 prev = fw[0x8C];
+        fw[0x8C] = 0;
+        *(u8 *) &D_00061E32 = prev;
+        ((u8 *) paf::Framework::Instance())[0x8C] = *(u8 *) &D_00061E32;
+    }
+    Param10C84 p;
+    p.f0 = 0;
+    p.f4 = 0;
+    p.f8 = 5;
+    switch (tr->type4) {
+    case 1:
+        if (func_0001415C((s32) tr) == 0) {
+            r = func_0001BE08(D_00061E1C, (s32) tr, &p, 0, 0, 1);
+            s32 idx = func_0001C370((void *) D_00061E1C);
+            D_00061E20 = idx;
+            if (r != 0) {
+                if (idx == 0) {
+                    func_0000166C((void *) D_00061E1C);
+                }
+                return r;
+            }
+            D_00061E24 = p.f0;
+            D_00061E2E = 1;
+            p.f4 = 0;
+        }
+        break;
+    case 2:
+        if (func_000140FC(tr, D_00061E24) == 0) {
+            r = func_0001BE08(D_00061E1C, D_00061E14, &p, 1, (s32) tr, 1);
+            s32 idx = func_0001C370((void *) D_00061E1C);
+            D_00061E20 = idx;
+            if (r != 0) {
+                if (idx == 0) {
+                    func_0000166C((void *) D_00061E1C);
+                }
+                return r;
+            }
+            D_00061E24 = p.f0;
+            D_00061E2E = 1;
+        }
+        break;
+    }
+    func_000101A8();
+    if (D_00061E2E != 0) {
+        s32 item = func_00016774(D_00061E34, D_00061E20, D_00061E24);
+        Info10C84 *info = (Info10C84 *) func_00015A00(D_00061E34, item, 1, 0xD, 0);
+        if (info != 0) {
+            s32 total = (s32) info->Get();
+            D_00061E28 = total;
+            float frac = 0.0f;
+            if (total != 0) {
+                frac = ((float) p.f4 / 1000.0f) / (float) total;
+            }
+            paf::PhWidget *prog = WCAST_10C84(_ZN3paf10PhProgress10WidgetTypeEv, ((paf::PhWidget *) D_00061E48)->FindChild((const char *) &D_0005C7BC, 0));
+            paf::PhWidget *spin = WCAST_10C84(_ZN3paf9PhNumSpin10WidgetTypeEv, ((paf::PhWidget *) D_00061E48)->FindChild(D_0005C0F4, 0));
+            _ZN3paf10PhProgress8SetValueEf(prog, frac);
+            _ZN3paf6PhSpin11SetSelectedEi(spin, p.f4 / 1000);
+            spin = WCAST_10C84(_ZN3paf9PhNumSpin10WidgetTypeEv, ((paf::PhWidget *) D_00061E48)->FindChild(D_0005C10C, 0));
+            _ZN3paf6PhSpin11SetSelectedEi(spin, D_00061E28);
+            if (info != 0) {
+                info->v4();
+            }
+        }
+        ((paf::PhWidget *) D_00061E48)->SetTimeout(1, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000011A0, 0);
+    } else {
+        func_0001C410((void *) D_00061E1C);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00010C84);
+#endif
 
 extern "C" void func_000110CC(void) {
     if (D_00061E2D != 0) {
