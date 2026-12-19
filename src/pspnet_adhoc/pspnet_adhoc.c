@@ -3484,7 +3484,111 @@ s32 ptpConnectWait(SceNetAdhocDesc *d, u32 timeout, s32 nonblock) {
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", ptpConnectWait);
 #endif
 
+#if FW_VERSION < 150
+struct PtpPcbC {
+    struct SceNetAdhocPtpPcb *next;
+    struct SceNetAdhocPtpPcb **prev;
+    struct SceNetAdhocPtpPcb *cnext;
+    struct SceNetAdhocPtpPcb **cprev;
+    SceNetAdhocPtpList clist;
+};
+#endif
+
+#if FW_VERSION == 100
+s32 ptpAcceptWait(SceNetAdhocDesc *d, SceNetEtherAddr *addr, u16 *port, u32 timeout, s32 nonblock) {
+    SceNetAdhocPtpPcb *pcb = (SceNetAdhocPtpPcb *)d->pcb;
+    u64 start = 0;
+
+    for (;;) {
+        SceNetAdhocPtpPcb *c;
+        u32 wait_us;
+        s32 err;
+
+        if (d->flags & 0x8000)
+            return 0x8041070C;
+        if (d->flags & 0x100)
+            return 0x80410708;
+        if (!(d->flags & 0x1000))
+            return 0x8040070E;
+
+        for (c = pcb->cfirst; c != NULL; c = c->cnext) {
+            SceNetAdhocDesc *cd = c->desc;
+            if (cd->flags & 0x4000) {
+                s32 id = adhocDescAllocId();
+                if (id < 0)
+                    return 0x8041070F;
+                if (c->cnext != NULL)
+                    c->cnext->cprev = c->cprev;
+                else
+                    ((struct PtpPcbC *)pcb)->clist.last = c->cprev;
+                *c->cprev = c->cnext;
+                pcb->nchildren--;
+                c->parent = NULL;
+                if (addr != NULL)
+                    __builtin_memcpy(addr, &c->paddr, 6);
+                if (port != NULL)
+                    *port = c->pport;
+                cd->id = id;
+                return id;
+            }
+            if (cd->flags & 0x8000) {
+                if (c->cnext != NULL)
+                    c->cnext->cprev = c->cprev;
+                else
+                    ((struct PtpPcbC *)pcb)->clist.last = c->cprev;
+                *c->cprev = c->cnext;
+                pcb->nchildren--;
+                ptpDetach(cd);
+                adhocDescFree(cd);
+            }
+        }
+
+        if (nonblock & 1)
+            return 0x80410709;
+
+        if (timeout != 0) {
+            u64 now;
+            if (start == 0)
+                start = sceNetGetSystemClockUsec();
+            now = sceNetGetSystemClockUsec();
+            if (now - start >= (u64)timeout)
+                return 0x80410715;
+            wait_us = timeout - (u32)(now - start);
+        } else {
+            wait_us = 0;
+        }
+
+        pcb->rcv.flags |= 1;
+        err = _sce_pspnet_tsleep_usec(&pcb->rcv, wait_us);
+        if (d->flags & 0x100)
+            err = 5;
+        if (d->flags & 1)
+            err = 0x20;
+        if (err != 0) {
+            switch (err) {
+            case 0xB:
+                err = 0x80410715;
+                break;
+            case 4:
+                err = 0x80410719;
+                break;
+            case 5:
+                err = 0x80410708;
+                break;
+            case 0x20:
+                err = 0x80410707;
+                break;
+            default:
+                err = 0x80410002;
+                break;
+            }
+            return err;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", ptpAcceptWait);
+#endif
 #endif
 
 #if FW_VERSION >= 282
@@ -4045,14 +4149,6 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc", func_00004DFC);
 #endif
 
 #if FW_VERSION < 150
-struct PtpPcbC {
-    struct SceNetAdhocPtpPcb *next;
-    struct SceNetAdhocPtpPcb **prev;
-    struct SceNetAdhocPtpPcb *cnext;
-    struct SceNetAdhocPtpPcb **cprev;
-    SceNetAdhocPtpList clist;
-};
-
 static __inline s32 ptpAttach_in(SceNetAdhocDesc *d) {
     SceNetAdhocPtpPcb *pcb;
 
