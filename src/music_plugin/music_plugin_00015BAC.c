@@ -24,9 +24,9 @@ extern "C" s32 func_00015BAC(s32 arg0, s32 arg1, u8 arg2) {
 INCLUDE_RODATA("nonmatchings/music_plugin_00015BAC", D_0005CDA0);
 
 
-INCLUDE_ASM("nonmatchings/music_plugin_00015BAC", func_00015C1C);
-
 namespace paf {
+enum ImageFormat {};
+enum OpResizeType {};
 struct ImageExtent {
     s32 w;
     s32 h;
@@ -46,6 +46,10 @@ class SurfaceBase {
 public:
     s32 PixelsToBytes(int) const;
 };
+struct ImageBuf {
+    const void *data;
+    s32 size;
+};
 class Image {
 public:
     s32 f0;
@@ -53,7 +57,203 @@ public:
     u8 pad14[0x2C - 0x14];
     ImageSub2C sub2c;
     ~Image();
+    static Image *Open(void *, unsigned int, void *, ImageFormat);
+    static Image *Open(const char *, void *, ImageFormat, unsigned int, unsigned int);
+    void SetExtent(const ImageExtent &, OpResizeType);
+    void SetCancelFunc(bool (*)(void *), void *);
+    ImageBuf ToBuffer(bool);
+    Image *Convert32();
 };
+}
+
+extern "C" {
+s32 _ZN3paf7Surface11GetPageSizeEii9ImageMode10ImageOrder(s32, s32, ImageMode, ImageOrder);
+void scePaf_891B7F7F(paf::Image *);
+s32 func_000163DC(s32, s32);
+void func_000195E0(s32);
+s32 func_0001421C(s32, const char *);
+s32 func_0001924C(s32, s32);
+s32 func_0001934C(s32, const char *);
+}
+
+struct Conv15C1C {
+    void *vt;
+    u8 pad[0x800];
+    s32 size;
+    Conv15C1C() : vt(&D_0005CE78), size(0x90) {}
+    ~Conv15C1C() { vt = &D_0005CE78; }
+};
+
+struct Meta15C1C {
+    void (**vt)(Meta15C1C *);
+    u8 pad4[0x8];
+    const char *path;
+    u8 pad10[4];
+    s32 encoding;
+    u8 pad18[4];
+    u32 offset;
+    u32 length;
+};
+
+struct Item15C1C {
+    Meta15C1C *(**vt)(Item15C1C *, s32, s32, s32);
+    u8 pad4[0xC];
+    const char *str10;
+    char str14[4];
+};
+
+struct Self15C1C {
+    u8 pad0[0x83C];
+    s32 defMax;
+    s32 thumbW;
+    s32 thumbH;
+    u8 pad848[8];
+    s32 maxAllowed;
+};
+
+struct Mp3Reader15C1C {
+    u8 pad[0x14];
+    inline Mp3Reader15C1C() { func_00019200(this); }
+    inline ~Mp3Reader15C1C() { func_00019230((s32)this); }
+};
+
+static inline void decodeImage15C1C(paf::Image *img, void *job, u8 flag, paf::ImageBuf &buf) {
+    if (job != NULL) {
+        img->SetCancelFunc((bool (*)(void *))func_000155C8, job);
+    }
+    buf = img->ToBuffer(true);
+    if (buf.data != NULL) {
+        if (!flag) {
+            scePaf_891B7F7F(img);
+        }
+    }
+}
+
+extern "C" V16_15C1C func_00015C1C(s32 self_, s32 item_, s32 flag_, void *job, s32 maxDim) {
+    Self15C1C *self = (Self15C1C *)self_;
+    Item15C1C *item = (Item15C1C *)item_;
+    u8 flag = (u8)flag_;
+
+    paf::Image *img = NULL;
+    paf::ImageBuf buf = { NULL, 0 };
+    s32 err = -1;
+
+    Meta15C1C *meta = item->vt[3](item, 6, flag ? 15 : 8, 0);
+    if (meta != NULL) {
+        char pathBuf[0x105];
+        const char *path;
+        if (meta->encoding == 0x90) {
+            path = meta->path;
+        } else {
+            Conv15C1C conv;
+            func_00017F3C((s32)&conv, (s32)meta, pathBuf, 0x105);
+            path = pathBuf;
+        }
+
+        Mp3Reader15C1C *reader = NULL;
+        if (func_0001421C((s32)path, "MSS") != 0) {
+            reader = new Mp3Reader15C1C();
+            const char *name = item->str10 ? item->str10 : item->str14;
+            if (func_0001924C((s32)reader, (s32)name) == 0 && func_0001934C((s32)reader, path) == 0) {
+                void *data = (void *)func_00019648((s32)reader);
+                u32 sz = (u32)func_00019650((s32)reader);
+                img = paf::Image::Open(data, sz, NULL, (paf::ImageFormat)0);
+            } else {
+                img = NULL;
+            }
+        } else {
+            if (func_000163DC((s32)self, (s32)item) != 0) {
+                func_0001E42C(func_0001E318());
+            }
+            img = paf::Image::Open(path, NULL, (paf::ImageFormat)0, meta->offset, meta->length);
+        }
+
+        if (img != NULL) {
+            s32 maxA = self->maxAllowed;
+            paf::ImageSub2C *sub2c = &img->sub2c;
+            paf::ImageExtent ext;
+            paf::ImageExtent orig = sub2c->f0;
+            ext = orig;
+            if (maxA < orig.w || maxA < orig.h) {
+                err = -2;
+            } else {
+                s32 dim = maxDim;
+                if (dim == 0) {
+                    dim = self->defMax;
+                }
+                if (!flag) {
+                    if (orig.w > dim || orig.h > dim) {
+                        if (orig.w > orig.h) {
+                            float fw = (float)orig.w;
+                            float r = (float)dim / fw;
+                            ext.w = dim;
+                            ext.h = (s32)((float)orig.h * r);
+                        } else {
+                            float fh = (float)orig.h;
+                            float r = (float)dim / fh;
+                            ext.h = dim;
+                            ext.w = (s32)((float)orig.w * r);
+                        }
+                        img->SetExtent(ext, (paf::OpResizeType)0);
+                    }
+                } else {
+                    s32 tw = self->thumbW;
+                    s32 th = self->thumbH;
+                    ext.h = th;
+                    ext.w = tw;
+                }
+
+                ImageMode mode = sub2c->mode;
+                if (mode < 4) {
+                    decodeImage15C1C(img, job, flag, buf);
+                } else if (mode < 6) {
+                    paf::Image *old = img;
+                    img = old->Convert32();
+                    decodeImage15C1C(img, job, flag, buf);
+                    if (old != NULL) {
+                        delete old;
+                    }
+                } else if (mode < 8) {
+                    if (img != NULL) {
+                        delete img;
+                    }
+                    img = NULL;
+                    buf.data = NULL;
+                } else {
+                    decodeImage15C1C(img, job, flag, buf);
+                }
+
+                if (buf.data != NULL) {
+                    ImageMode m = img->sub2c.mode;
+                    err = _ZN3paf7Surface11GetPageSizeEii9ImageMode10ImageOrder(ext.w, ext.h, m, (ImageOrder)2);
+                } else {
+                    if (Job_isCanceled((s32)job) != 0) {
+                        err = 0;
+                    } else {
+                        err = -5;
+                    }
+                }
+            }
+        } else {
+            err = -3;
+        }
+
+        if (reader != NULL) {
+            func_000195E0((s32)reader);
+            func_00019230((s32)reader);
+            ::operator delete(reader);
+        }
+        if (meta != NULL) {
+            meta->vt[1](meta);
+        }
+    }
+
+    V16_15C1C r;
+    r.a = (s32)img;
+    r.b = (s32)buf.data;
+    r.c = buf.size;
+    r.d = err;
+    return r;
 }
 
 struct V8_16088 {
