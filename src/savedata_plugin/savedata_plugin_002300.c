@@ -357,7 +357,7 @@ void func_0000328C(Class_00022578 *arg0, s32 arg1, s32 arg2) {
     func_0000F298(arg0, arg2, 1);
 }
 
-extern "C" void func_00004DE4(void);
+extern "C" s32 func_00004DE4(void *, s32);
 extern "C" void func_000036F8(void);
 
 extern "C" void func_000032B0(void *self, void *x, void *y, s32 z) {
@@ -378,11 +378,127 @@ extern "C" void func_000032B0(void *self, void *x, void *y, s32 z) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void *Heap_Alloc(s32, s32, u32);
+extern "C" s32 func_0000D894(void *, void *, void *, u32);
+
+struct Buf4DE4 {
+    u8 *buf;
+    u32 size;
+    u32 f08;
+    u32 f0C;
+};
+
+struct Micon4DE4 {
+    s32 *vt;
+    s32 ref;
+    u8 *buf;
+    u8 *f0C;
+    u32 size;
+    Micon4DE4(s32 *v, void *src, u32 sz) : vt(v), ref(0) {
+        size = sz;
+        buf = 0;
+        f0C = 0;
+        buf = (u8 *)Heap_Alloc(0, 0, sz);
+        if (buf != 0) {
+            sce_paf_private_memcpy(buf, src, size);
+        } else {
+            f0C = 0;
+            size = 0;
+        }
+    }
+};
+
+struct Obj4DE4 {
+    u32 f00;
+    void *f04;
+    u8 pad08[0x10];
+    const char *f18;
+    u32 f1C;
+    void *f20;
+    void *f24;
+    void *f28;
+    u32 f2C;
+    u32 f30;
+};
+
+extern "C" s32 func_00004DE4(void *self_, s32 job) {
+    Obj4DE4 *self = (Obj4DE4 *)self_;
+    Buf4DE4 tmp;
+    u32 iconSize;
+    if (self == 0) {
+        return 0;
+    }
+    iconSize = 0;
+    func_0000C9A4(self, 4);
+    if (Job_isCanceled(job) != 0) {
+        return -1;
+    }
+    if (self->f18 == 0) {
+        return -1;
+    }
+    sce_paf_private_memset(&tmp, 0, sizeof(tmp));
+    if (func_00012568(self->f18, 2, (s32 *)&iconSize) >= 0 && iconSize <= 0xF9FFF) {
+        tmp.size = iconSize;
+        tmp.buf = new u8[iconSize];
+        if (tmp.buf == 0) {
+            return -1;
+        }
+        if (func_00017FD4((s32)self->f18, &tmp, 2) <= 0) {
+            delete[] tmp.buf;
+            return -1;
+        }
+        if (func_0000D894(self->f04, &self->f20, tmp.buf, tmp.size) == 0) {
+            func_00005A64(&self->f20, 0);
+        }
+        delete[] tmp.buf;
+    }
+    if (Job_isCanceled(job) != 0) {
+        return -1;
+    }
+    func_00005ADC(&self->f24, 0);
+    self->f2C = 0;
+    sce_paf_private_memset(&tmp, 0, sizeof(tmp));
+    if (func_00012568(self->f18, 1, (s32 *)&self->f2C) >= 0 && iconSize <= 0x7CFFF && self->f2C <= 0x7CFFF) {
+        tmp.size = self->f2C;
+        tmp.buf = new u8[self->f2C];
+        if (tmp.buf == 0) {
+            return 0;
+        }
+        if (func_00017FD4((s32)self->f18, &tmp, 1) <= 0) {
+            delete[] tmp.buf;
+            return -1;
+        }
+        Micon4DE4 *m = new Micon4DE4(&D_00020A08, tmp.buf, tmp.size);
+        func_00005ADC(&self->f24, (s32)m);
+        delete[] tmp.buf;
+    }
+    func_00005B38(&self->f28, 0);
+    self->f30 = 0;
+    sce_paf_private_memset(&tmp, 0, sizeof(tmp));
+    if (func_00012568(self->f18, 3, (s32 *)&self->f30) >= 0 && self->f30 + self->f2C <= 0x7CFFF) {
+        tmp.size = self->f30;
+        tmp.buf = new u8[self->f30];
+        if (tmp.buf == 0) {
+            return 0;
+        }
+        if (func_00017FD4((s32)self->f18, &tmp, 3) <= 0) {
+            delete[] tmp.buf;
+            return -1;
+        }
+        Micon4DE4 *m = new Micon4DE4(&D_00021DC0, tmp.buf, tmp.size);
+        func_00005B38(&self->f28, (s32)m);
+        delete[] tmp.buf;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00004DE4);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_000036F8);
 
-extern "C" void func_00004DE4(void);
+extern "C" s32 func_00004DE4(void *, s32);
 extern "C" void func_000036F8(void);
 
 extern "C" s32 func_00003A40(void *self) {
@@ -810,5 +926,150 @@ extern "C" void func_00004DB8(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o)
     func_00004E58(w, o);
 }
 
+#if FW_VERSION == 100
+struct VWStr4E58_Big : public VWStr {
+    u8 pad[0x18];
+    VWStr4E58_Big() {
+        buf = (u16 *)&PRX_ZERO;
+        len = 0;
+    }
+    ~VWStr4E58_Big() { _ZN12Str_000020C4D1Ev(this); }
+};
+
+struct VWStr4E58 : public VWStr {
+    VWStr4E58(const u16 *s) {
+        buf = (u16 *)&PRX_ZERO;
+        len = 0;
+        Assign(s);
+    }
+    ~VWStr4E58() { _ZN12Str_000020C4D1Ev(this); }
+};
+
+struct Host4E58 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20();
+    virtual s32 GetResource();
+};
+
+struct List4E58 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
+    virtual s32 SetTextV(const VWStr &, s32);
+};
+
+struct Info4E58 {
+    u8 pad0[0x10];
+    s32 type10;
+    u16 str14[0x80];
+    s32 len114;
+    u16 str118[0x400];
+    s32 len918;
+    u16 str91C[0x80];
+    s32 lenA1C;
+    u8 padA20[0x10];
+    u8 fA30;
+};
+
+struct Item4E58 {
+    u8 pad0[0x10];
+    s32 f10;
+    u8 pad14[8];
+    Info4E58 *f1C;
+};
+
+struct Obj4E58 {
+    u8 pad0[0x1C];
+    Host4E58 *host1C;
+    Class_000227B8Ex *f20;
+    u8 pad24[4];
+    void *f28;
+    u8 pad2C[0xC];
+    paf::PhXmList *list38;
+    u8 pad3C[0x14];
+    u8 f50;
+    u8 f51;
+};
+
+extern char D_00020A64[];
+extern char D_00020A70[];
+extern char D_00020A84[];
+extern char D_00020A98[];
+extern "C" Item4E58 *func_00012D18(void *);
+extern "C" void func_00006080(const u16 *, VWStr *, u8);
+extern "C" void func_000052DC(paf::PhWidget *, paf::PhTimer *, s32, void *);
+extern "C" void func_00005464(paf::PhWidget *, paf::PhTimer *, s32, void *);
+
+extern "C" void func_00004E58(paf::PhWidget *w, void *o_) {
+    Obj4E58 *o = (Obj4E58 *)o_;
+    if (o == 0 || o->f51 != 0) {
+        return;
+    }
+    Info4E58 *info = func_00012D18(o->f20)->f1C;
+    s32 res = o->host1C->GetResource();
+    VWStr4E58_Big str;
+    List4E58 *list = (List4E58 *)w->FindChild(D_00020A64, 0);
+    if (list == 0) {
+        w->KillTimerCB(0xD2);
+        return;
+    }
+    if (info->type10 == 2) {
+        list->SetTextV(VWStr4E58((const u16 *)scePaf_BB3CBD19(res, (M2C_UNK *)D_00020A70, -1)), 0xC9);
+    } else {
+        u8 lvl = info->fA30;
+        if (o->f50 != 0 && o->f50 < lvl) {
+            if (info->fA30 != 0) {
+                list->SetTextV(VWStr4E58((const u16 *)scePaf_BB3CBD19(res, (M2C_UNK *)D_00020A70, -1)), 0xC9);
+                func_00006080((const u16 *)scePaf_BB3CBD19(res, (M2C_UNK *)D_00020A84, -1), &str, info->fA30);
+                if (str.len != 0) {
+                    list->SetTextV(str, 0x100C9);
+                }
+                goto after_text;
+            }
+            list->SetTextV(VWStr4E58((const u16 *)scePaf_BB3CBD19(res, (M2C_UNK *)D_00020A70, -1)), 0x100C9);
+        }
+        if (info->len114 > 0) {
+            list->SetTextV(VWStr4E58(info->str14), 0xC9);
+        }
+        func_00006080((const u16 *)scePaf_BB3CBD19(res, (M2C_UNK *)D_00020A84, -1), &str, info->fA30);
+        if (str.len != 0) {
+            list->SetTextV(str, 0x100C9);
+        }
+        if (info->lenA1C > 0) {
+            list->SetTextV(VWStr4E58(info->str91C), 0x200C9);
+        }
+        if (info->len918 > 0) {
+            list->SetTextV(VWStr4E58(info->str118), 0x300C9);
+        }
+    }
+after_text:
+    if (info->type10 != 2) {
+        Class_000227B8Ex *tbl = o->f20;
+        Item4E58 *e = (Item4E58 *)func_00012CB4(tbl, o->list38->GetFocus());
+        const paf::DateTime *entry = 0;
+        if (e != 0) {
+            entry = (const paf::DateTime *)func_00009FB4(o->f28, e->f10);
+        }
+        if (entry != 0) {
+            func_00010268(entry, scePaf_BB3CBD19(res, (M2C_UNK *)D_00020A98, -1), &str);
+            list->SetTextV(str, 0x400C9);
+        } else {
+            list->SetTextV(VWStr4E58((const u16 *)scePaf_BB3CBD19(res, (M2C_UNK *)D_00020A70, -1)), 0x400C9);
+        }
+    }
+    w->SetInterval(0xCB, 16.0f, func_000052DC, o);
+    w->SetInterval(0xD2, 16.0f, func_00005464, o);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00004E58);
+#endif
 #endif
