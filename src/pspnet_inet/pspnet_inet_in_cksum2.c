@@ -861,7 +861,199 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", ip_init);
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000145F4);
 #endif
 
+#if FW_VERSION == 100
+struct ipq_100 {
+    struct { struct ipq_100 *le_next; struct ipq_100 **le_prev; } ipq_q;
+    u8 ipq_ttl;
+    u8 ipq_p;
+    u16 ipq_id;
+    void *ipq_fragq;
+    struct in_addr ipq_src, ipq_dst;
+};
+
+s32 func_00015ADC(struct mbuf *m);
+void func_000161A0(struct mbuf *m, s32 srcrt);
+struct mbuf *func_000150C8(struct ipqent *ipqe, struct ipq_100 *fp);
+
+void ip_input(struct mbuf *m) {
+    struct ip *ip;
+    struct ipq_100 *fp;
+    struct in_ifaddr *ia;
+    struct ifaddr *ifa;
+    struct ipqent *ipqe;
+    s32 hlen, mff;
+    s32 downmatch;
+
+    if (in_ifaddrhead.tqh_first == NULL)
+        goto bad;
+    D_0002D960.ips_total++;
+    if (m->m_len < sizeof(struct ip) && (m = sceNetMPullup(m, sizeof(struct ip))) == NULL) {
+        D_0002D960.ips_toosmall++;
+        return;
+    }
+    ip = mtod(m, struct ip *);
+    if ((ip->ip_hl_v & 0xF0) != 0x40) {
+        D_0002D960.ips_badvers++;
+        goto bad;
+    }
+    hlen = (ip->ip_hl_v & 0xF) << 2;
+    if (hlen < sizeof(struct ip)) {
+        D_0002D960.ips_badhlen++;
+        goto bad;
+    }
+    if (hlen > m->m_len) {
+        if ((m = sceNetMPullup(m, hlen)) == NULL) {
+            D_0002D960.ips_badhlen++;
+            return;
+        }
+        ip = mtod(m, struct ip *);
+    }
+    if (IN_MULTICAST(ip->ip_src.s_addr)) {
+        goto bad;
+    }
+    if (in_cksum(m, hlen) != 0) {
+        D_0002D960.ips_badsum++;
+        goto bad;
+    }
+    ip->ip_len = ntohs(ip->ip_len);
+    ip->ip_off = ntohs(ip->ip_off);
+    if (ip->ip_len < hlen) {
+        D_0002D960.ips_badlen++;
+        goto bad;
+    }
+    if (m->m_pkthdr.len < ip->ip_len) {
+        D_0002D960.ips_tooshort++;
+        goto bad;
+    }
+    if (m->m_pkthdr.len > ip->ip_len) {
+        if (m->m_len == m->m_pkthdr.len) {
+            m->m_pkthdr.len = m->m_len = ip->ip_len;
+        } else {
+            sceNetMAdj(m, ip->ip_len - m->m_pkthdr.len);
+        }
+    }
+    m->m_flags |= 0x400;
+    ip_nhops = 0;
+    if (hlen > sizeof(struct ip) && func_00015ADC(m))
+        return;
+
+    downmatch = 0;
+    for (ia = in_ifaddrhashtbl[ip->ip_dst.s_addr % 509]; ia != NULL; ia = ia->ia_hash.le_next) {
+        if (ia->ia_addr.sin_addr.s_addr == ip->ip_dst.s_addr) {
+            if ((ia->ia_ifp->if_flags & 1) != 0)
+                break;
+            else
+                downmatch++;
+        }
+    }
+    if (ia != NULL)
+        goto ours;
+    if (m->m_pkthdr.rcvif->if_flags & 2) {
+        for (ifa = m->m_pkthdr.rcvif->if_addrlist.tqh_first; ifa != NULL; ifa = ifa->ifa_list.tqe_next) {
+            if (ifa->ifa_addr->sa_family != AF_INET)
+                continue;
+            ia = ifatoia(ifa);
+            if (ip->ip_dst.s_addr == ia->ia_broadaddr.sin_addr.s_addr ||
+                ip->ip_dst.s_addr == ia->ia_netbroadcast.s_addr ||
+                ip->ip_dst.s_addr == ia->ia_subnet ||
+                ip->ip_dst.s_addr == ia->ia_net)
+                goto ours;
+            if (ia->ia_addr.sin_addr.s_addr == htonl(0))
+                goto ours;
+        }
+    }
+    if (IN_MULTICAST(ip->ip_dst.s_addr)) {
+        struct in_multi *inm;
+        struct in_ifaddr *mia;
+        IFP_TO_IA(m->m_pkthdr.rcvif, mia);
+        if (mia == NULL) {
+            inm = NULL;
+        } else {
+            for (inm = mia->ia_multiaddrs.lh_first; inm != NULL && inm->inm_addr.s_addr != ip->ip_dst.s_addr; inm = inm->inm_list.le_next)
+                continue;
+        }
+        if (inm == NULL) {
+            D_0002D960.ips_cantforward++;
+            sceNetMFreem(m);
+            return;
+        }
+        goto ours;
+    }
+    if (ip->ip_dst.s_addr == htonl(0xFFFFFFFF) || ip->ip_dst.s_addr == htonl(0))
+        goto ours;
+
+    if (D_0002EBC0 == 0) {
+        D_0002D960.ips_cantforward++;
+        sceNetMFreem(m);
+    } else {
+        if (downmatch) {
+            icmp_error(m, ICMP_UNREACH, 1, 0, 0);
+            D_0002D960.ips_cantforward++;
+            return;
+        }
+        func_000161A0(m, 0);
+    }
+    return;
+
+ours:
+    if (ip->ip_off & ~0xC000) {
+        ipq_lock_try();
+        for (fp = (struct ipq_100 *)D_0002DA48.lh_first; fp != NULL; fp = fp->ipq_q.le_next) {
+            if (ip->ip_id == fp->ipq_id &&
+                ip->ip_src.s_addr == fp->ipq_src.s_addr &&
+                ip->ip_dst.s_addr == fp->ipq_dst.s_addr &&
+                ip->ip_p == fp->ipq_p)
+                goto found;
+        }
+        fp = NULL;
+found:
+        ip->ip_len -= hlen;
+        mff = (ip->ip_off & 0x2000) != 0;
+        if (mff) {
+            if (ip->ip_len == 0 || (ip->ip_len & 0x7) != 0) {
+                D_0002D960.ips_badfrags++;
+                ipq_unlock();
+                goto bad;
+            }
+        }
+        ip->ip_off <<= 3;
+        if (mff || ip->ip_off != 0) {
+            D_0002D960.ips_fragments++;
+            ipqe = sceNetMallocInternal(sizeof(struct ipqent));
+            if (ipqe == NULL) {
+                D_0002D960.ips_rcvmemdrop++;
+                ipq_unlock();
+                goto bad;
+            }
+            ipqe->ipqe_mff = mff;
+            ipqe->ipqe_m = m;
+            ipqe->ipqe_ip = ip;
+            m = func_000150C8(ipqe, fp);
+            if (m == NULL) {
+                ipq_unlock();
+                return;
+            }
+            D_0002D960.ips_reassembled++;
+            ip = mtod(m, struct ip *);
+            hlen = (ip->ip_hl_v & 0xF) << 2;
+            ip->ip_len += hlen;
+        } else {
+            if (fp)
+                ip_freef((struct Unk_func_00015654_0 *)fp);
+        }
+        ipq_unlock();
+    }
+
+    D_0002D960.ips_delivered++;
+    (*inetsw[ip_protox[ip->ip_p]].pr_input)(m, hlen, ip->ip_p);
+    return;
+
+bad:
+    sceNetMFreem(m);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", ip_input);
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000150C8);
 
