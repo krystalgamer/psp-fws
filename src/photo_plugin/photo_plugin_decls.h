@@ -1894,7 +1894,7 @@ extern "C" void func_00010C18(s32 r, PhJobReq *q, s32 job, s32 arg);
 
 #ifdef __cplusplus
 /* 1.00 list-item adders: forwarders with a by-value Quad; the callee's int result passes through */
-extern "C" s32 func_00011910(s32 a, s32 b, s32 c, Quad q, s32 d, void *cb, s32 x, bool f);
+extern "C" s32 func_00011910(s32 a, s32 b, s32 c, const Quad &q, bool d, void *cb, s32 x, bool f);
 extern "C" s32 func_000118C0(s32 a, s32 b, s32 c, Quad q, void *cb, s32 x, bool f);
 s32 PhAddItem(s32 a, s32 b, s32 c, Quad q, s32 x, bool f) __asm__("func_0001036C");
 extern "C" void func_000124CC(s32, void *, void *);
@@ -2149,7 +2149,7 @@ extern "C" void func_0001FBB0(paf::PhWidget *w);
 #ifdef __cplusplus
 s32 PhGetPlane(s32 a, s32 b) __asm__("func_00007000");
 #if FW_VERSION == 100
-extern "C" s32 func_00027600(s32 plane, s32 w, s32 h, u8 d, void *cb, void *arg, bool f);
+extern "C" s32 func_00027600(s32 plane, s32 w, s32 h, bool d, void *cb, void *arg, bool f);
 #else
 extern "C" s32 func_00027600(s32 plane, s32 w, s32 h, s32 d, void *cb, void *arg, s32 f);
 #endif
