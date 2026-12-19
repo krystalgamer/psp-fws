@@ -142,7 +142,60 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00014914);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00015EF0);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+struct V12994_Obj {
+    virtual s32 v0(); virtual s32 v1(); virtual s32 v2(); virtual s32 v3();
+    virtual s32 v4(); virtual s32 v5(); virtual s32 v6(); virtual s32 v7();
+    virtual s32 v8(); virtual s32 v9(void *);
+};
+struct S12994_Out {
+    s32 f0, f4, f8, fC, f10, f14, f18, f1C, f20, f24, f28, f2C;
+    u8 valid;
+    u8 pad31[3];
+};
+struct S12994_In {
+    s32 f0, f4, f8, fC, f10, f14;
+};
+struct MvPlayer12994 {
+    u8 pad0[0x40];
+    u8 m40[0x72C];
+    V12994_Obj *m76C;
+    u8 pad770[0x48];
+    volatile s32 m7B8;
+    u8 pad7BC[0x28];
+    S12994_Out m7E4;
+};
+
+extern "C" s32 func_00012994(MvPlayer12994 *self) {
+    S12994_Out out;
+    S12994_In in;
+    if (func_0001FFF4(self->m40, &out.f2C) == 0) {
+        s32 r = self->m76C->v9(&in);
+        if (r == 0) {
+            out.f8 = in.f0;
+            out.fC = in.f4;
+            out.f10 = in.f8;
+            out.f14 = in.fC;
+            out.f24 = in.f14;
+            out.f18 = (in.f8 != 0);
+            out.f1C = 2;
+            out.f20 = in.f10;
+            out.f28 = (in.f10 != 0);
+        }
+        if (r == 0) {
+            r = func_00020064(self->m40, &out.f0);
+            if (r == 0) {
+                out.f4 = (self->m7B8 != 0) ? 2 : self->m7B8;
+            }
+            if (r == 0) {
+                self->m7E4 = out;
+                self->m7E4.valid = 1;
+            }
+        }
+    }
+    return 0;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00012994);
 #endif
 
