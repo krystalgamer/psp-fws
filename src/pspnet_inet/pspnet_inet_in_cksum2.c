@@ -1055,7 +1055,162 @@ bad:
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", ip_input);
 #endif
 
+#if FW_VERSION == 100
+struct ipq_reass {
+    struct { struct ipq_reass *le_next; u8 *le_prev; } ipq_q;
+    u8 ipq_ttl;
+    u8 ipq_p;
+    u16 ipq_id;
+    struct { u8 *lh_first; } ipq_fragq;
+    struct in_addr ipq_src;
+    struct in_addr ipq_dst;
+};
+
+struct ipqent_reass {
+    struct { u8 *le_next; u8 **le_prev; } ipqe_q;
+    u8 *ipqe_ip;
+    struct mbuf *ipqe_m;
+    u8 ipqe_mff;
+};
+
+struct mbuf *func_000150C8(struct ipqent *ipqe_arg, struct ipq_100 *fp_arg) {
+    struct ipqent_reass *ipqe = (struct ipqent_reass *)ipqe_arg;
+    struct ipq_reass *fp = (struct ipq_reass *)fp_arg;
+    struct mbuf *m = ipqe->ipqe_m;
+    struct ipqent_reass *nq, *p, *q;
+    struct ip *ip;
+    struct mbuf *t;
+    int hlen = (((struct ip *)ipqe->ipqe_ip)->ip_hl_v & 0xF) << 2;
+    int i, next;
+
+    m->m_data += hlen;
+    m->m_len -= hlen;
+
+    if (fp == NULL) {
+        if (D_0002C208 < 0)
+            ;
+        else if (D_0002C57C >= D_0002C208)
+            goto dropfrag;
+        D_0002C57C++;
+        fp = (struct ipq_reass *)sceNetMallocInternal(sizeof(struct ipq_reass));
+        if (fp == NULL)
+            goto dropfrag;
+        if ((fp->ipq_q.le_next = *(struct ipq_reass **)&D_0002DA48.lh_first) != NULL)
+            (*(struct ipq_reass **)&D_0002DA48.lh_first)->ipq_q.le_prev = (u8 *)&fp->ipq_q.le_next;
+        *(struct ipq_reass **)&D_0002DA48.lh_first = fp;
+        fp->ipq_q.le_prev = (u8 *)&D_0002DA48.lh_first;
+        fp->ipq_ttl = 60;
+        fp->ipq_p = ((struct ip *)ipqe->ipqe_ip)->ip_p;
+        fp->ipq_id = ((struct ip *)ipqe->ipqe_ip)->ip_id;
+        fp->ipq_fragq.lh_first = NULL;
+        memcpy(&fp->ipq_src, &((struct ip *)ipqe->ipqe_ip)->ip_src, 4);
+        memcpy(&fp->ipq_dst, &((struct ip *)ipqe->ipqe_ip)->ip_dst, 4);
+        p = NULL;
+        goto insert;
+    }
+
+    for (p = NULL, q = (struct ipqent_reass *)fp->ipq_fragq.lh_first; q != NULL;
+         p = q, q = (struct ipqent_reass *)q->ipqe_q.le_next)
+        if (((struct ip *)q->ipqe_ip)->ip_off > ((struct ip *)ipqe->ipqe_ip)->ip_off)
+            break;
+
+    if (p != NULL) {
+        i = ((struct ip *)p->ipqe_ip)->ip_off + ((struct ip *)p->ipqe_ip)->ip_len - ((struct ip *)ipqe->ipqe_ip)->ip_off;
+        if (i > 0) {
+            if (i >= ((struct ip *)ipqe->ipqe_ip)->ip_len)
+                goto dropfrag;
+            sceNetMAdj(ipqe->ipqe_m, i);
+            ((struct ip *)ipqe->ipqe_ip)->ip_off += i;
+            ((struct ip *)ipqe->ipqe_ip)->ip_len -= i;
+        }
+    }
+
+    for (; q != NULL && ((struct ip *)ipqe->ipqe_ip)->ip_off + ((struct ip *)ipqe->ipqe_ip)->ip_len > ((struct ip *)q->ipqe_ip)->ip_off; q = nq) {
+        i = (((struct ip *)ipqe->ipqe_ip)->ip_off + ((struct ip *)ipqe->ipqe_ip)->ip_len) - ((struct ip *)q->ipqe_ip)->ip_off;
+        if (i < ((struct ip *)q->ipqe_ip)->ip_len) {
+            ((struct ip *)q->ipqe_ip)->ip_len -= i;
+            ((struct ip *)q->ipqe_ip)->ip_off += i;
+            sceNetMAdj(q->ipqe_m, i);
+            break;
+        }
+        nq = (struct ipqent_reass *)q->ipqe_q.le_next;
+        sceNetMFreem(q->ipqe_m);
+        if ((struct ipqent_reass *)q->ipqe_q.le_next != NULL)
+            ((struct ipqent_reass *)q->ipqe_q.le_next)->ipqe_q.le_prev = q->ipqe_q.le_prev;
+        *q->ipqe_q.le_prev = q->ipqe_q.le_next;
+        sceNetFreeInternal(q);
+    }
+
+insert:
+    if (p == NULL) {
+        if ((ipqe->ipqe_q.le_next = (u8 *)fp->ipq_fragq.lh_first) != NULL)
+            ((struct ipqent_reass *)fp->ipq_fragq.lh_first)->ipqe_q.le_prev = &ipqe->ipqe_q.le_next;
+        ipqe->ipqe_q.le_prev = &fp->ipq_fragq.lh_first;
+        fp->ipq_fragq.lh_first = (u8 *)ipqe;
+    } else {
+        if ((ipqe->ipqe_q.le_next = p->ipqe_q.le_next) != NULL)
+            ((struct ipqent_reass *)p->ipqe_q.le_next)->ipqe_q.le_prev = &ipqe->ipqe_q.le_next;
+        p->ipqe_q.le_next = (u8 *)ipqe;
+        ipqe->ipqe_q.le_prev = &p->ipqe_q.le_next;
+    }
+
+    next = 0;
+    for (p = NULL, q = (struct ipqent_reass *)fp->ipq_fragq.lh_first; q != NULL;
+         p = q, q = (struct ipqent_reass *)q->ipqe_q.le_next) {
+        if (((struct ip *)q->ipqe_ip)->ip_off != next)
+            return NULL;
+        next += ((struct ip *)q->ipqe_ip)->ip_len;
+    }
+    if (p->ipqe_mff)
+        return NULL;
+
+    q = (struct ipqent_reass *)fp->ipq_fragq.lh_first;
+    ip = (struct ip *)q->ipqe_ip;
+    if ((next + ((ip->ip_hl_v & 0xF) << 2)) > 65535) {
+        D_0002D960.ips_toolong++;
+        ip_freef((struct Unk_func_00015654_0 *)fp);
+        return NULL;
+    }
+    m = q->ipqe_m;
+    t = m->m_next;
+    m->m_next = NULL;
+    sceNetMCat(m, t);
+    nq = (struct ipqent_reass *)q->ipqe_q.le_next;
+    sceNetFreeInternal(q);
+    for (q = nq; q != NULL; q = nq) {
+        t = q->ipqe_m;
+        nq = (struct ipqent_reass *)q->ipqe_q.le_next;
+        sceNetFreeInternal(q);
+        sceNetMCat(m, t);
+    }
+
+    ip->ip_len = next;
+    ip->ip_src = fp->ipq_src;
+    ip->ip_dst = fp->ipq_dst;
+    if (fp->ipq_q.le_next != NULL)
+        fp->ipq_q.le_next->ipq_q.le_prev = fp->ipq_q.le_prev;
+    *(struct ipq_reass **)fp->ipq_q.le_prev = fp->ipq_q.le_next;
+    sceNetFreeInternal(fp);
+    D_0002C57C--;
+    m->m_len += ((ip->ip_hl_v & 0xF) << 2);
+    m->m_data -= ((ip->ip_hl_v & 0xF) << 2);
+    if (m->m_flags & 2) {
+        int plen = 0;
+        for (t = m; t; t = t->m_next)
+            plen += t->m_len;
+        m->m_pkthdr.len = plen;
+    }
+    return m;
+
+dropfrag:
+    D_0002D960.ips_fragdropped++;
+    sceNetMFreem(m);
+    sceNetFreeInternal(ipqe);
+    return NULL;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000150C8);
+#endif
 
 #if FW_VERSION < 282
 void ip_freef(struct Unk_func_00015654_0 *arg0) {
