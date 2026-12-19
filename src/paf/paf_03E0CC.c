@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -ffunction-sections */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -555,7 +557,47 @@ INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0003F0E8);
 
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0003F4E4);
 
+#if FW_VERSION == 100
+extern "C" float func_0010A634(float);
+
+struct Size3FC04 {
+    s32 w;
+    s32 h;
+    Size3FC04() : w(0), h(0) {}
+};
+
+struct Obj3FC04 {
+    u8 pad[0x654];
+    s32 scale654;
+};
+
+extern "C" Size3FC04 func_0003FC04(Obj3FC04 *self, const Size3FC04 *src, const Size3FC04 *dst) {
+    Size3FC04 res;
+    if (src->w < dst->w || src->h < dst->h) {
+        return *src;
+    }
+    s32 sx = 1;
+    do {
+        if (src->w / (sx * 2) < dst->w) break;
+        sx *= 2;
+    } while (sx <= 8);
+    if (sx > 8) sx = 8;
+
+    s32 sy = 1;
+    do {
+        if (src->h / (sy * 2) < dst->h) break;
+        sy *= 2;
+    } while (sy <= 8);
+    if (sy > 8) sy = 8;
+
+    self->scale654 = (sx < sy) ? sx : sy;
+    res.w = (s32)func_0010A634((float)src->w / (float)self->scale654);
+    res.h = (s32)func_0010A634((float)src->h / (float)self->scale654);
+    return res;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0003FC04);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0003FD54);
 
