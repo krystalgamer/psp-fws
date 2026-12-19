@@ -804,7 +804,116 @@ void func_00103208(u8 *p, int v) { *(int *) (p + 0x24) = v; }
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103208);
 #endif
 
+#if FW_VERSION == 100
+struct PalAnim_103494 {
+    float cur;
+    float dur;
+    u32 *src;
+    u32 *dst;
+};
+
+extern "C" {
+void *func_00153134(void *, s32);
+PalAnim_103494 *func_00103494(PalAnim_103494 *, void *);
+void func_0011C0B0(s32, s32);
+void sceGuFrontFace(s32);
+void sceGuDepthFunc(s32);
+void func_0011CBF4(s32, s32, s32);
+void sceGumStoreMatrix(void *);
+void func_00152E28(void *, void *);
+void func_00152C00(void *, float);
+void func_00152CB8(void *);
+vec4 func_000BF5DC(const vec4 &, const vec4 &);
+void func_00152ED4(void *, void *);
+void func_00152D54(void *);
+void sceGuDisable(s32);
+void sceGuDepthMask(s32);
+extern u8 D_00138B90[];
+}
+
+struct GmoMat_103210 {
+    u8 pad[0x10];
+    float r, g, b, a;
+};
+
+struct Widget103210 {
+    u8 pad[0x208];
+    float alpha208;
+    u8 pad20C[4];
+    vec4 col210;
+};
+
+struct Model103210 {
+    u8 pad00[4];
+    Widget103210 *w04;
+    u8 pad08[0x14];
+    void *gmo1C;
+    u8 pad20[4];
+    s32 div24;
+    u8 pad28[0x100];
+    PalAnim_103494 *palAnim128[32];
+    float palTime1A8;
+};
+
+static inline vec4 ScaleAlpha_103210(Widget103210 *w) {
+    vec4 c = w->col210;
+    c.w *= w->alpha208;
+    return c;
+}
+
+extern "C" void func_00103210(Model103210 *self) {
+    if (self->w04 == NULL) {
+        return;
+    }
+    if (self->palTime1A8 > 0.0f) {
+        self->palTime1A8 -= (1.0f / 60.0f);
+        for (s32 i = 0; i < 32; i++) {
+            PalAnim_103494 *pa = self->palAnim128[i];
+            if (pa != NULL) {
+                void *tex = func_00153134(self->gmo1C, i);
+                s32 pic = func_001583CC((struct Unk_func_001583CC_0 *)tex);
+                self->palAnim128[i] = func_00103494(pa, (void *)pic);
+            }
+        }
+    }
+    s32 d = self->div24;
+    func_0011C0B0(d, d);
+    ((void (*)(s32))sceGuEnable)(5);
+    sceGuFrontFace(1);
+    sceGuDepthFunc(7);
+    func_0011CBF4(7, 0, 0xFF);
+    float mat[16];
+    sceGumStoreMatrix(mat);
+    void *gmo = self->gmo1C;
+    func_00152E28(gmo, mat);
+    func_00152C00(gmo, 1.0f / 60.0f);
+    func_00152CB8(gmo);
+    Widget103210 *w = self->w04;
+    vec4 col = func_000BF5DC(w->col210, ScaleAlpha_103210(w));
+    if (col.w > 0.01f) {
+        void *ov = NULL;
+        if (col.x < 0.99f || col.y < 0.99f || col.z < 0.99f || col.w < 0.99f) {
+            GmoMat_103210 *m = (GmoMat_103210 *)D_00138B90;
+            m->r = col.x;
+            m->g = col.y;
+            m->b = col.z;
+            m->a = col.w;
+            ov = m;
+        }
+        func_00152ED4(gmo, ov);
+        func_00152D54(gmo);
+    }
+    sceGuDisable(10);
+    sceGuDisable(7);
+    sceGuDisable(5);
+    sceGuDisable(1);
+    sceGuDepthMask(0);
+    sceGuDisable(0);
+    sceGuPixelMask(0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103210);
+#endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001025B8);
@@ -820,13 +929,6 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103440);
 
 #if FW_VERSION == 100
 extern "C" void *func_0015AD70(void *, s32, s32);
-
-struct PalAnim_103494 {
-    float cur;
-    float dur;
-    u32 *src;
-    u32 *dst;
-};
 
 extern "C" PalAnim_103494 *func_00103494(PalAnim_103494 *self, void *pic) {
     float cur = self->cur - (1.0f / 60.0f);
