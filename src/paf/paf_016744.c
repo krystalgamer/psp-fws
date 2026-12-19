@@ -6,7 +6,136 @@
 #include "common.h"
 #include "paf_decls.h"
 
+#if FW_VERSION == 100
+struct DispatchLock_16744 {
+    s32 st;
+    DispatchLock_16744() { st = sceKernelSuspendDispatchThread(); }
+    ~DispatchLock_16744() { sceKernelResumeDispatchThread(st); }
+};
+
+struct RcObj_16744 {
+    virtual ~RcObj_16744();
+    s32 refCount;
+};
+
+struct RcPtr_16744 {
+    RcObj_16744 *p;
+    RcPtr_16744() { ((void (*)(s32 *, s32))func_0000C344)((s32 *)this, 0); }
+    ~RcPtr_16744() {
+        if (p != 0 && --p->refCount <= 0) {
+            delete p;
+        }
+    }
+    bool IsValid() const { return p != 0; }
+};
+
+struct ValImpl_16744 {
+    s32 ref;
+    s32 type;
+};
+
+struct Ctx_16744 {
+    u8 pad00[0x50];
+    void *res50;
+    u8 pad54[0x148 - 0x54];
+    s32 n148;
+    s32 n14C;
+    s32 n150;
+    s32 n154;
+    s32 n158;
+    s32 n15C;
+    s32 n160;
+    s32 n164;
+};
+
+struct Widget_16744 {
+    void **vtbl;
+    inline void GetTex(RcPtr_16744 *out, s32 a) {
+        ((void (*)(Widget_16744 *, RcPtr_16744 *, s32))vtbl[0xAC / 4])(this, out, a);
+    }
+};
+
+struct Node_16744 {
+    u8 pad00[0x1C];
+    void *dom1C;
+    Ctx_16744 *ctx20;
+    u32 pad24;
+    PSJSValue v28;
+    PSJSValue v2C;
+    PSJSValue v30;
+    PSJSValue v34;
+    PSJSValue v38;
+    PSJSValue v3C;
+    PSJSValue v40;
+    PSJSValue v44;
+};
+
+extern "C" {
+PSJSValue func_000097F8(Ctx_16744 *, void *);
+u8 *PAF_Resource_DOMGetNodeData(void *);
+void func_00034880(void *, u8 *, void **);
+s32 func_00014F44(Node_16744 *, const psjsname &, PSJSValue *);
+}
+
+extern "C" s32 func_00016744(Node_16744 *self, const psjsname &name, PSJSValue *out) {
+    Ctx_16744 *ctx = self->ctx20;
+    s32 n = *(const s32 *)&name;
+    if (__builtin_expect(n == ctx->n148, 1)) {
+        if (out != 0) {
+            if (self->v44.impl != 0 && ((ValImpl_16744 *)self->v44.impl)->type != 0) {
+                *out = self->v44;
+                return 1;
+            }
+            DispatchLock_16744 lock;
+            Widget_16744 *w = *(Widget_16744 **)func_0003F340(self->dom1C);
+            if (w != 0) {
+                RcPtr_16744 surf;
+                w->GetTex(&surf, 0);
+                if (surf.IsValid()) {
+                    ((void (*)(void *))PAF_Resource_DOMGetNodeType)(self->dom1C);
+                    u8 *data = ((u8 *(*)(void *))PAF_Resource_DOMGetNodeData)(self->dom1C);
+                    void *found;
+                    if (data != 0) {
+                        ((void (*)(void *, u8 *, void **))func_00034880)(self->ctx20->res50, data + 0x40, &found);
+                    }
+                    if (found != 0) {
+                        *out = func_000097F8(self->ctx20, found);
+                    }
+                }
+            }
+            if (out->impl == 0 || ((ValImpl_16744 *)out->impl)->type == 0) {
+                *out = self->v44;
+            }
+        }
+        return 1;
+    }
+    if (__builtin_expect(n == ctx->n14C, 1)) {
+        if (out != 0) *out = self->v28;
+        return 1;
+    } else if (__builtin_expect(n == ctx->n150, 1)) {
+        if (out != 0) *out = self->v2C;
+        return 1;
+    } else if (__builtin_expect(n == ctx->n154, 1)) {
+        if (out != 0) *out = self->v30;
+        return 1;
+    } else if (__builtin_expect(n == ctx->n158, 1)) {
+        if (out != 0) *out = self->v34;
+        return 1;
+    } else if (__builtin_expect(n == ctx->n15C, 1)) {
+        if (out != 0) *out = self->v38;
+        return 1;
+    } else if (__builtin_expect(n == ctx->n160, 1)) {
+        if (out != 0) *out = self->v3C;
+        return 1;
+    } else if (__builtin_expect(n == ctx->n164, 1)) {
+        if (out != 0) *out = self->v40;
+        return 1;
+    }
+    return ((s32 (*)(Node_16744 *, const psjsname &, PSJSValue *))func_00014F44)(self, name, out);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_016744", func_00016744);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001697C);
 
