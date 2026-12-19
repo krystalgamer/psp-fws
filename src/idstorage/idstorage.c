@@ -445,7 +445,162 @@ s32 sceIdStorageWriteLeaf(u16 key, void *buf) {
 INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageWriteLeaf);
 #endif
 
+#if FW_VERSION == 100
+extern u16 D_00002230[512] __attribute__((aligned(4)));
+extern u8 D_00002630[0x4000];
+void *memset(void *, s32, u32);
+s32 Kprintf(const char *, ...);
+s32 sceNandReadBlockWithRetry(u32, void *, void *);
+s32 sceNandWriteBlockWithVerify(u32, void *, void *);
+
+s32 sceIdStorageFlush(void) {
+    u8 spare[0x200];
+    u8 extra[32][12];
+    s32 newIdxPos;
+    s32 ret;
+    s32 i, j;
+
+    if (!D_00006630.formatted) {
+        return 0x80000108;
+    }
+    ret = _sceIdStorageLockMutex();
+    if (ret < 0) {
+        return ret;
+    }
+    ret = sceNandLock(1);
+    if (ret < 0) {
+        _sceIdStorageUnlockMutex();
+        return ret;
+    }
+    sceKernelPowerLock(0);
+    __builtin_memcpy(D_00002230, D_00006630.index, 0x400);
+    for (i = 0; i < 32; i++) {
+        if (D_00006630.store[i].state == 3) {
+            u32 blk = D_00006630.store[i].keyId & -D_00006630.pagesPerBlock;
+            sceNandReadBlockWithRetry(0x600 + blk, D_00002630, spare);
+            for (j = 0; j < 32; j++) {
+                u32 id = D_00006630.store[j].keyId;
+                u8 st = D_00006630.store[j].state;
+                u32 end = blk + D_00006630.pagesPerBlock;
+                if (((st == 3) & (id >= blk)) && id < end) {
+                    __builtin_memcpy(
+                        D_00002630 + (D_00006630.store[j].keyId - blk) * 512,
+                        (u8 *)D_00006630.pool + j * 512,
+                        512);
+                    D_00006630.store[j].state = 4;
+                }
+            }
+            do {
+                s32 dstBlk;
+                ret = func_00001CA0();
+                if (ret < 0) {
+                    Kprintf("ID Storeage update failure\n");
+                    break;
+                }
+                dstBlk = ret;
+                for (j = 0; j < D_00006630.pagesPerBlock; j++) {
+                    D_00002230[dstBlk + j] = D_00006630.index[blk + j];
+                    D_00002230[blk + j] = 0xFFFF;
+                    D_00006630.index[dstBlk + j] = 0xFFF4;
+                }
+                ret = sceNandWriteBlockWithVerify(0x600 + dstBlk, D_00002630, spare);
+                if (ret < 0) {
+                    for (j = 0; j < D_00006630.pagesPerBlock; j++) {
+                        D_00002230[dstBlk + j] = 0xFFF0;
+                    }
+                }
+            } while (ret < 0);
+            D_00006630.dirty = 1;
+        }
+    }
+    if (ret < 0) {
+        for (i = 0; i < 512; i++) {
+            if (D_00006630.index[i] == 0xFFF4) {
+                D_00006630.index[i] = 0xFFFF;
+            }
+        }
+        for (i = 0; i < 32; i++) {
+            if (D_00006630.store[i].state == 4) {
+                D_00006630.store[i].state = 3;
+            }
+        }
+        sceKernelPowerUnlock(0);
+        sceNandUnlock();
+        _sceIdStorageUnlockMutex();
+        return ret;
+    }
+    if (D_00006630.dirty) {
+        u32 oldIdxPos = (u16)D_00006630.indexPos;
+        memset(extra, 0xFF, sizeof(extra));
+        for (i = 0; i < D_00006630.pagesPerBlock; i++) {
+            extra[i][2] = 0x73;
+            extra[i][3] = 1;
+            extra[i][4] = 1;
+            extra[i][5] = 1;
+        }
+        do {
+            s32 tries;
+            ret = func_00001CA0();
+            if (ret < 0) {
+                Kprintf("ID storage Index update failure\n");
+                break;
+            }
+            newIdxPos = ret;
+            for (i = 0; i < D_00006630.pagesPerBlock; i++) {
+                D_00002230[newIdxPos + i] = 0xFFF5;
+                D_00002230[oldIdxPos + i] = 0xFFFF;
+            }
+            tries = 0;
+            do {
+                ret = sceNandEraseBlock(0x600 + newIdxPos);
+                if (ret >= 0) {
+                    ret = sceNandWritePages(0x600 + newIdxPos, D_00002230, extra, 2);
+                    if (ret >= 0) {
+                        break;
+                    }
+                }
+                tries++;
+                if (tries >= 4) {
+                    for (i = 0; i < D_00006630.pagesPerBlock; i++) {
+                        D_00002230[newIdxPos + i] = 0xFFF0;
+                        D_00006630.index[newIdxPos + i] = 0xFFF0;
+                    }
+                    sceNandDoMarkAsBadBlock(0x600 + newIdxPos);
+                    break;
+                }
+            } while (ret < 0);
+        } while (ret < 0);
+        if (ret < 0) {
+            sceKernelPowerUnlock(0);
+            sceNandUnlock();
+            _sceIdStorageUnlockMutex();
+            return ret;
+        }
+        __builtin_memcpy(D_00006630.index, D_00002230, 0x400);
+        D_00006630.indexPos = newIdxPos;
+        D_00006630.dirty = 0;
+        for (i = 0; i < 32; i++) {
+            D_00006630.store[i].state = 0;
+        }
+        ret = sceNandEraseBlock(0x600 + oldIdxPos);
+        if (ret < 0) {
+            for (i = 0; i < D_00006630.pagesPerBlock; i++) {
+                D_00006630.index[oldIdxPos + i] = 0xFFF0;
+            }
+        }
+    } else {
+        for (i = 0; i < 32; i++) {
+            D_00006630.store[i].state = 0;
+        }
+    }
+    sceKernelPowerUnlock(0);
+    sceNandUnlock();
+    _sceIdStorageUnlockMutex();
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageFlush);
+#endif
 
 #if FW_VERSION < 271
 s32 sceIdStorageGetFreeLeaves(void) {
