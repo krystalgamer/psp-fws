@@ -752,9 +752,145 @@ s32 func_000439BC(struct Unk_func_000439BC_0 *arg0, s32 *arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION < 280
-INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00043A14);
+#if FW_VERSION == 100
+typedef struct Track43A14 {
+    u8 pad0[0xB4];
+    u32 timescale;
+    u8 padB8[0x178 - 0xB8];
+    u8 stbl[4];
+} Track43A14;
 
+typedef struct Sub84_43A14 {
+    u32 f00;
+    u32 f04;
+    u32 f08;
+    u32 f0C;
+    u32 f10;
+    u32 f14;
+} Sub84_43A14;
+
+typedef struct Ctx43A14 {
+    u32 f00;
+    u32 f04;
+    u32 trackCount;
+    u32 f0C;
+    u8 pad10[0x10];
+    u32 timescale;
+    u32 duration;
+    u8 pad28[0x84 - 0x28];
+    Sub84_43A14 *f84;
+} Ctx43A14;
+
+s32 func_00043A14(s32 ctx_, s32 outDur_, s32 waitFlag) {
+    Ctx43A14 *ctx = (Ctx43A14 *) ctx_;
+    u32 *outDur = (u32 *) outDur_;
+    s32 t[4];
+    s32 dur;
+    u32 *pending;
+    u32 pendingCount;
+    u32 *durs;
+    u32 i;
+    s32 ret;
+
+    if (ctx->f0C == 0) {
+        return 0x2003;
+    }
+    if (ctx->f84 == NULL) {
+        *outDur = ctx->duration;
+        return 0;
+    }
+    if (ctx->f84->f08 != 0) {
+        *outDur = ctx->f84->f14;
+        return 0;
+    }
+    if (ctx->trackCount == 0) {
+        *outDur = 0;
+        return 0;
+    }
+    durs = (u32 *) func_00041908(ctx->trackCount * 4);
+    if (durs == NULL) {
+        return 1;
+    }
+    pending = (u32 *) func_00041908(ctx->trackCount * 4);
+    if (pending == NULL) {
+        func_00041C08(durs);
+        return 1;
+    }
+    pendingCount = 0;
+    for (i = 0; i < ctx->trackCount; i++) {
+        Track43A14 *trk = (Track43A14 *) func_00042278((s32) ctx, i);
+        if (trk != NULL) {
+            ret = func_0003E6F4((s32) trk->stbl, &dur, 0);
+            if (ret == 0) {
+                func_00043D74(dur, ctx->timescale, &t[0], &t[1]);
+                func_00043E10(t[0], t[1], trk->timescale, &t[2], (s32) &durs[i], &t[3]);
+                if (t[2] != 0) {
+                    func_00041C08(durs);
+                    func_00041C08(pending);
+                    return 0x1019;
+                }
+            } else if (ret == 2) {
+                pending[pendingCount++] = i;
+            } else {
+                func_00041C08(durs);
+                func_00041C08(pending);
+                return ret;
+            }
+        }
+    }
+    if (pendingCount != 0 && waitFlag == 0) {
+        func_00041C08(durs);
+        func_00041C08(pending);
+        return 2;
+    }
+    if (pendingCount != 0) {
+        s32 done;
+        do {
+            done = 1;
+            for (i = 0; i < pendingCount; i++) {
+                ret = ((s32 (*)(void *)) func_0003BB58)(((Track43A14 *) func_00042278((s32) ctx, pending[i]))->stbl);
+                if (ret != 0 && ret != 0x5010) {
+                    func_00041C08(durs);
+                    func_00041C08(pending);
+                    return ret;
+                }
+                if (ret == 0) {
+                    done = 0;
+                }
+            }
+        } while (!done);
+        for (i = 0; i < pendingCount; i++) {
+            Track43A14 *trk = (Track43A14 *) func_00042278((s32) ctx, pending[i]);
+            ret = func_0003E6F4((s32) trk->stbl, &dur, 0);
+            if (ret != 0) {
+                func_00041C08(durs);
+                func_00041C08(pending);
+                return ret;
+            }
+            func_00043D74(dur, ctx->timescale, &t[0], &t[1]);
+            func_00043E10(t[0], t[1], trk->timescale, &t[2], (s32) &durs[pending[i]], &t[3]);
+            if (t[2] != 0) {
+                func_00041C08(durs);
+                func_00041C08(pending);
+                return 0x1019;
+            }
+        }
+    }
+    *outDur = durs[0];
+    for (i = 1; i < ctx->trackCount; i++) {
+        if (*outDur < durs[i]) {
+            *outDur = durs[i];
+        }
+    }
+    func_00041C08(durs);
+    func_00041C08(pending);
+    return 0;
+}
+#elif FW_VERSION < 280
+INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00043A14);
+#endif
+
+#if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00043D74);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00043E10);
