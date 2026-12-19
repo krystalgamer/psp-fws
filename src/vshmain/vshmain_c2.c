@@ -245,9 +245,34 @@ void func_00015950(Unk_D_0003089C *m) {
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015950);
 #endif
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015A70);
+s32 func_00015A70(s32 arg0) {
+    Unk_D_0003089C *m = (Unk_D_0003089C *)arg0;
+    s32 col = m->xmbar->curList;
+    if ((*(VList *)((char *)m->lists + ((col * 3) << 2))).count == 0) {
+        return 0;
+    }
+    VListIter it = (*(VList *)((char *)m->lists + ((col * 3) << 2))).begin();
+    for (s32 i = 0; it != (*(VList *)((char *)m->lists + ((col * 3) << 2))).end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    }
+    if (it == (*(VList *)((char *)m->lists + ((col * 3) << 2))).end()) {
+        return 0;
+    }
+    return ((VmBarItem *)(*it))->labels != 0;
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015B4C);
+s32 func_00015B4C(Unk_D_0003089C *m) {
+    s32 col = m->xmbar->curList;
+    if ((*(VList *)((char *)m->lists + ((col * 3) << 2))).count == 0) {
+        return 0;
+    }
+    VListIter it = (*(VList *)((char *)m->lists + ((col * 3) << 2))).begin();
+    for (s32 i = 0; it != (*(VList *)((char *)m->lists + ((col * 3) << 2))).end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    }
+    if (it == (*(VList *)((char *)m->lists + ((col * 3) << 2))).end()) {
+        return 0;
+    }
+    return ((VmBarItem *)(*it))->unk19;
+}
 
 s32 func_00015C24(Unk_D_0003089C *m, s32 col, s32 n) {
     if ((*(VList *) ((char *) m->lists + ((col * 3) << 2))).count == 0) {
