@@ -1,0 +1,187 @@
+/* cflags: -O2 */
+/* cst[100]: unmerged */
+/* lang: c++ */
+#include "common.h"
+#include "music_plugin_decls.h"
+
+#if FW_VERSION == 100
+Class_00061148::Class_00061148() {
+    M2C_FIELD(this, s32 *, 4) = 0;
+    M2C_FIELD(this, s32 *, 8) = 0;
+    M2C_FIELD(this, s32 *, 0xC) = 0;
+}
+
+Class_00061148::Class_00061148(s32 arg1, s32 arg2, s32 arg3) {
+    M2C_FIELD(this, s32 *, 4) = arg1;
+    M2C_FIELD(this, s32 *, 8) = arg2;
+    M2C_FIELD(this, s32 *, 0xC) = arg3;
+}
+
+Class_00061148::~Class_00061148() {
+}
+
+INCLUDE_RODATA("nonmatchings/music_plugin_000574C4", D_00061128);
+
+#if FW_VERSION == 100
+struct Obj5757C {
+    void *vt;
+    void *f04;
+    void *f08;
+    void *f0C;
+};
+extern "C" {
+s32 func_0004CA9C(void *, s32, s32 *);
+s32 func_0004BF64(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+}
+
+extern "C" s32 func_0005757C(void *self_, s32 ms_, s32 a2, s32 *a3, s32 *a4, s32 *err) {
+    Obj5757C *self = (Obj5757C *) self_;
+    u32 ms = (u32) ms_;
+    if (self->f04 == 0 || self->f08 == 0 || self->f0C == 0) {
+        *err = -1;
+        return 0;
+    }
+    if (!func_0004CA9C(self->f08, a2, err)) {
+        if (*err == 0x1007) {
+            *err = 0x1008;
+        }
+        return 0;
+    }
+    if (((((u8 *) func_0004C950((s32) self->f08))[7] >> 1) & 1) == 0 ||
+        (((u8 *) func_0004C950((s32) self->f08))[7] & 1) == 0 ||
+        ((((u8 *) func_0004C950((s32) self->f08))[7] >> 2) & 1) == 0) {
+        *err = 0x1008;
+        return 0;
+    }
+    u8 *p = (u8 *) func_0004C950((s32) self->f08);
+    u32 frames = ((u32) p[8] << 24) | ((u32) p[9] << 16) | ((u32) p[10] << 8) | p[11];
+    float f = (float) frames;
+    float spf = (float) (u16) func_0004178C(*(u32 *) func_0004BD10((s32) self->f04));
+    float total_ms = ((f * spf) / (float) ((s32 (*)(s32)) func_00041B00)(func_0004BD10((s32) self->f04))) * 1000.0f;
+    if ((u32) total_ms < ms) {
+        *err = 0x1007;
+        return 0;
+    }
+    u8 pct = (u8) (u32) (((float) ms / total_ms) * 100.0f);
+    float rem_ms = (float) ms - (total_ms * (float) pct) / 100.0f;
+    float interp = 0.0f;
+    if (pct < 99) {
+        s32 d = (s32) ((u8 *) func_0004CBAC(self->f08))[pct + 1] - (s32) ((u8 *) func_0004CBAC(self->f08))[pct];
+        interp = rem_ms * ((float) d / (total_ms / 100.0f));
+    }
+    float toc_val = (float) ((u8 *) func_0004CBAC(self->f08))[pct] + interp;
+    u8 *p2 = (u8 *) func_0004C950((s32) self->f08);
+    u32 bytes = ((u32) p2[0xC] << 24) | ((u32) p2[0xD] << 16) | ((u32) p2[0xE] << 8) | p2[0xF];
+    s32 off = (s32) ((toc_val * (float) bytes) * 0.00390625f);
+    s32 dummy = 0;
+    void *hdr = (void *) func_0004BD10((s32) self->f04);
+    if (!func_0004BF64((s32) self->f0C, off, off + 0x5A1, (s32) hdr, 3, a2, (s32) a3, (s32) a4, (s32) &dummy, (s32) err)) {
+        *a3 = -1;
+        return 0;
+    }
+    *err = 0x1000;
+    return 1;
+}
+#else
+INCLUDE_ASM("nonmatchings/music_plugin_000574C4", func_0005757C);
+#endif
+
+Class_00061158::Class_00061158() {
+    M2C_FIELD(this, s32 *, 4) = 0;
+}
+
+Class_00061158::Class_00061158(s32 arg1) {
+    M2C_FIELD(this, s32 *, 4) = arg1;
+}
+
+Class_00061158::~Class_00061158() {
+}
+
+#if FW_VERSION == 100
+struct Obj57A14 { s32 f0; s32 f4; };
+struct Out57A14 { void *buf; s32 cap; u32 f8; u32 fC; u8 f10; };
+extern "C" void *func_0004D020(s32, s32, s32, s32, s32 *);
+
+extern "C" s32 func_00057A14(Obj57A14 *self, s32 a1, s32 a2, u16 a3, u16 a4, u8 a5, Out57A14 *out, s32 *err) {
+    if (self->f4 == 0) {
+        *err = -1;
+        return 0;
+    }
+    if (out->buf == 0) {
+        *err = 0x10FF;
+        return 0;
+    }
+    if (out->cap < a2) {
+        *err = 0x100B;
+        return 0;
+    }
+    if (a1 < 0) {
+        *err = 0x1006;
+        return 0;
+    }
+    void *src = func_0004D020(self->f4, a1, a2, 0, err);
+    if (src == 0) return 0;
+    sce_paf_private_memcpy(out->buf, src, a2);
+    out->f10 = a5;
+    *err = 0x1000;
+    out->f8 = a3;
+    out->fC = a4;
+    out->cap = a2;
+    return 1;
+}
+#else
+INCLUDE_ASM("nonmatchings/music_plugin_000574C4", func_00057A14);
+#endif
+
+Class_00061168::Class_00061168() {
+}
+
+Class_00061168::~Class_00061168() {
+}
+
+Class_00061188::Class_00061188() {
+    M2C_FIELD(this, s32 *, 4) = 0;
+}
+
+Class_00061188::Class_00061188(s32 arg1) {
+    M2C_FIELD(this, s32 *, 4) = arg1;
+}
+
+Class_00061188::~Class_00061188() {
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_000574C4", func_00057C04);
+
+void func_00057D04(s32 *arg0) {
+    func_0004FF48(arg0);
+    arg0[0] = (s32) D_00061198;
+    arg0[1] = (s32) (D_00061198 + 0x34);
+    arg0[2] = (s32) (D_00061198 + 0x4C);
+}
+
+void func_00057D44(s32 *arg0) {
+    func_0004FF48(arg0);
+    arg0[0] = (s32) D_00061198;
+    arg0[1] = (s32) (D_00061198 + 0x34);
+    arg0[2] = (s32) (D_00061198 + 0x4C);
+}
+
+extern "C" void func_0004FFF8(void *);
+
+extern "C" void func_00057D84(s32 *arg0) {
+    func_0004FFF8(arg0);
+    arg0[0] = (s32) D_00061198;
+    arg0[1] = (s32) (D_00061198 + 0x34);
+    arg0[2] = (s32) (D_00061198 + 0x4C);
+}
+
+extern "C" void func_00057DC4(s32 *arg0) {
+    func_0004FFF8(arg0);
+    arg0[0] = (s32) D_00061198;
+    arg0[1] = (s32) (D_00061198 + 0x34);
+    arg0[2] = (s32) (D_00061198 + 0x4C);
+}
+
+Class_00061198::~Class_00061198() {
+}
+#endif

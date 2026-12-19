@@ -902,7 +902,52 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00007570);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00061AA8);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+struct S_B0AC;
+extern "C" void func_0000B0AC(S_B0AC *);
+struct Dlg6628 {
+    void **vt;
+    u8 p4[0xC];
+    bool unk10;
+    u8 p11[3];
+    s32 unk14;
+    u8 unk18;
+};
+
+#define CLOSE_DLG_6628(ptr) do { \
+    Dlg6628 *d = (Dlg6628 *)(ptr); \
+    if (d != 0 && d->unk10 != 0) { \
+        typedef s32 (*Fn24)(Dlg6628 *); \
+        typedef void (*Fn0C)(Dlg6628 *); \
+        typedef void (*Fn28)(Dlg6628 *); \
+        typedef void (*Fn18)(Dlg6628 *); \
+        if (((Fn24)d->vt[0x24 / 4])(d) != 0) { \
+            ((Fn0C)d->vt[0x0C / 4])(d); \
+            Dlg6628 *next = 0; \
+            if (d->unk18 != 0) { \
+                if (func_0000EF10((PageItemEFE4 *)d) == 0) { \
+                    next = (Dlg6628 *)func_0000EFE4((PageItemEFE4 *)d); \
+                } \
+            } \
+            d->unk10 = 0; \
+            d->unk14 = 0; \
+            if (next != 0 && func_0000EF10((PageItemEFE4 *)next) == 0) { \
+                ((Fn28)next->vt[0x28 / 4])(next); \
+                ((Fn18)next->vt[0x18 / 4])(next); \
+            } \
+        } \
+    } \
+} while (0)
+
+extern "C" void func_00006628(void) {
+    CLOSE_DLG_6628(D_00065FB8);
+    if (__builtin_expect(D_000663E8 != 0, 1)) {
+        func_0000B0AC((S_B0AC *)D_000663E8);
+    }
+    CLOSE_DLG_6628(D_00065FB0);
+}
+#undef CLOSE_DLG_6628
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006628);
 #endif
 
