@@ -4005,7 +4005,11 @@ void func_0000BCCC(s32 arg0, s32 arg1, s32 arg2);
 void func_0000BCE8(s32 arg0);
 s32 func_0000BD04(s32);
 void func_0000BFBC(s32 arg0, void *arg1);
+#if FW_VERSION == 100
+s32 func_0000C2A8(void *, bool, bool, s32);
+#else
 s32 func_0000C2A8(s32, s32, s32, s32);
+#endif
 void func_0000C3E0(struct Unk_func_0000C3E0_0 *arg0);
 void func_0000C450(struct Unk_func_0000C450_0 *arg0);
 void func_0000C488(void *);

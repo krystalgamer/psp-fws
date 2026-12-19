@@ -3676,7 +3676,101 @@ void func_0000BFBC(s32 arg0, void *arg1) {
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000BDE0);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+struct DirC2A8 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual s32 v10();
+    virtual u32 v14();
+    virtual void v18();
+    virtual void *v1C(u32);
+};
+
+struct ItemC2A8 {
+    u8 pad0[0x10];
+    DirC2A8 *parent;
+};
+
+struct IfaceC2A8 {
+    u8 pad0[0x2C];
+    void (*fn2C)(s32, float);
+    s32 unk30;
+    void (*fn34)(s32, float);
+};
+
+struct PhListView;
+struct PhListOwner2;
+struct PhAsyncLoader;
+
+extern "C" {
+void func_0000CFF4(PhListView *v, u32 n, bool focus);
+void func_0000E2CC(PhListOwner2 *o, PhAsyncLoader *items, bool slide);
+void func_0000E7CC(PhListOwner2 *o, PhAsyncLoader *items, bool slide);
+}
+
+class PhMainList : public Class_00024550_2 {
+public:
+    PhMainList(s32 owner) : Class_00024550_2(owner) {}
+    virtual void v0();
+    void Init(PhotoTask *t, bool b) { func_0000E7CC((PhListOwner2 *) this, (PhAsyncLoader *) t, b); }
+};
+
+class PhSubListC2A8 : public Class_00024550_2 {
+public:
+    PhSubListC2A8(s32 owner) : Class_00024550_2(owner) {}
+    virtual void v0();
+};
+
+extern "C" s32 func_0000C2A8(void *item_, bool a1, bool a2, s32 a3) {
+    ItemC2A8 *item = (ItemC2A8 *) item_;
+    func_00010BC8(0xA);
+    if (D_00031B38 == 0) {
+        PhMainList *p = new PhMainList(0);
+        D_00031B38 = p;
+        p->Init(D_000248E8, a1);
+    }
+
+    if (item != 0) {
+        if (item->parent->v10() == 1) {
+            DirC2A8 *parent = item->parent;
+            if (D_00031B3C == 0) {
+                PhSubListC2A8 *p = new PhSubListC2A8((s32) D_00031B38);
+                D_00031B3C = p;
+                func_0000E2CC((PhListOwner2 *) p, (PhAsyncLoader *) parent, a1);
+            }
+            for (u32 i = 0; i < ((DirC2A8 *) D_000248E8)->v14(); i++) {
+                if (((DirC2A8 *) D_000248E8)->v1C(i) == parent) {
+                    func_0000CFF4((PhListView *) D_00031B38, i, false);
+                    break;
+                }
+            }
+            for (u32 i = 0; i < parent->v14(); i++) {
+                if (parent->v1C(i) == item) {
+                    func_0000CFF4((PhListView *) D_00031B3C, i, true);
+                    break;
+                }
+            }
+        } else {
+            for (u32 i = 0; i < item->parent->v14(); i++) {
+                if (item->parent->v1C(i) == item) {
+                    func_0000CFF4((PhListView *) D_00031B38, i, true);
+                    break;
+                }
+            }
+        }
+    }
+
+    if (a2) {
+        paf::View *v = paf::View::Find((const char *) &D_000301E8);
+        if (v != 0) {
+            IfaceC2A8 *iface = (IfaceC2A8 *) v->GetInterface(1);
+            if (iface != 0) {
+                iface->fn34(1, 200.0f);
+                iface->fn2C(1, 200.0f);
+            }
+        }
+    }
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C2A8);
 #endif
 
