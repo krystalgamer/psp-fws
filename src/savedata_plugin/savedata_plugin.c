@@ -1151,7 +1151,137 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001610);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001258);
+extern "C" void _ZN12Str_000020C4D1Ev(void *);
+extern "C" void _ZN3paf8PhXmList13SetLabelAlphaEfff(paf::PhXmList *, float, float, float);
+extern "C" void func_000040D0(void *);
+extern "C" void func_0000FE74(void *, paf::PhWidget *);
+extern "C" void func_0000FC10(void *, paf::PhWidget *);
+extern "C" void func_000022C8(s32);
+
+struct SurfRC1258 {
+    paf::Surface *ptr;
+    SurfRC1258(paf::Surface *p) {
+        _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_((s32 *)this, (s32)p);
+    }
+    ~SurfRC1258() {
+        if (ptr != 0) {
+            if (--((s32 *)ptr)[1] <= 0) {
+                ((void (*)(void *))(*(void ***)ptr)[1])(ptr);
+            }
+        }
+    }
+};
+
+struct VWStr1258 : public VWStr {
+    u8 pad[0x18];
+    VWStr1258() {
+        buf = (u16 *)&PRX_ZERO;
+        len = 0;
+    }
+    VWStr1258(const u16 *s) {
+        buf = (u16 *)&PRX_ZERO;
+        len = 0;
+        Assign(s);
+    }
+    ~VWStr1258() { _ZN12Str_000020C4D1Ev(this); }
+};
+
+struct Host1258 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20();
+    virtual paf::View *GetView();
+};
+
+struct XmListVt1258 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68();
+    virtual s32 SetStyleV(s32, s32);
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4();
+    virtual s32 SetTexV(const SurfRC1258 &, s32);
+    virtual void vAC();
+    virtual s32 SetTextV(const VWStr &, s32);
+};
+
+struct Sub20_1258 {
+    u8 pad0[0x58];
+    void *f58;
+};
+
+struct Obj1258 {
+    u8 pad0[0x1C];
+    Host1258 *host1C;
+    Sub20_1258 *f20;
+    u8 pad24[8];
+    void *f2C;
+    u8 pad30[8];
+    paf::PhXmList *list38;
+};
+
+extern char D_00021A2C[];
+extern char D_00021A30[];
+extern char D_00020800[];
+extern const float kFade_1258;
+
+extern "C" void func_00001258(void *self_, s32 err) {
+    Obj1258 *self = (Obj1258 *)self_;
+    self->list38->SetItemType(7, 0xFFFF);
+    paf::PhXmList *l = self->list38;
+    l->vfunc54(1, 0.0f);
+    l->KillTimerCB(0x1000003);
+    self->list38->SetItemNum(1);
+    ((XmListVt1258 *)self->list38)->SetStyleV(0x30, 4);
+    l = self->list38;
+    vec4 pos(-58.0f, 0.0f, 0.0f, 1.0f);
+    l->SetPos_ontimer(pos, 0);
+    l->KillTimerCB(0x1000001);
+    _ZN3paf8PhXmList13SetLabelAlphaEfff(self->list38, 1.0f, kFade_1258, 0.0f);
+    for (s32 i = self->list38->unk33C - M2C_FIELD(self->list38, s32 *, 0x338); i < self->list38->unk330; i++) {
+        sce_paf_private_printf(D_00021A2C, i);
+        s32 hi = i << 16;
+        XmListVt1258 *w;
+        w = (XmListVt1258 *)self->list38;
+        w->SetTexV(SurfRC1258(0), hi);
+        w = (XmListVt1258 *)self->list38;
+        w->SetTexV(SurfRC1258(0), hi | 1);
+        w = (XmListVt1258 *)self->list38;
+        w->SetTexV(SurfRC1258(0), hi | 7);
+        w = (XmListVt1258 *)self->list38;
+        w->SetTexV(SurfRC1258(0), hi | 0xE);
+        w = (XmListVt1258 *)self->list38;
+        w->SetTexV(SurfRC1258(0), hi | 0xA);
+        w = (XmListVt1258 *)self->list38;
+        w->SetTextV(VWStr1258(0), hi | 4);
+        w = (XmListVt1258 *)self->list38;
+        w->SetTextV(VWStr1258(0), hi | 5);
+    }
+    func_000040D0(self->f20->f58);
+    paf::PhWidget *page = (paf::PhWidget *)self->host1C->GetView()->PageRoot((const char *)&D_0002197C);
+    if (__builtin_expect(page != 0, 0)) {
+        func_0000FE74(self->f2C, page);
+        func_0000FC10(self->f2C, page);
+    }
+    func_000022C8(1);
+    VWStr1258 str;
+    if (err == (s32)0x80101001) {
+        str.Assign((const u16 *)scePaf_BB3CBD19((s32)self->host1C->GetView(), (M2C_UNK *)D_00021A30, -1));
+    } else if (err == (s32)0x80102101) {
+        str.Assign((const u16 *)scePaf_BB3CBD19((s32)self->host1C->GetView(), (M2C_UNK *)D_00020800, -1));
+    }
+    if (str.len != 0) {
+        ((XmListVt1258 *)self->list38)->SetTextV(str, 4);
+    }
+    self->list38->ShowFade(kFade_1258, true, 0);
+}
+const float kFade_1258 = 200.0f;
 #endif
 
 #if FW_VERSION >= 282
