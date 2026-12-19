@@ -396,7 +396,78 @@ extern "C" void func_00021A70(void *s) {
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00021A70);
 #endif
 
+#if FW_VERSION == 100
+extern const char D_00030D94[];
+extern const char D_00030DBC[];
+
+struct View21B78 {
+    virtual void v0(void *);
+};
+
+struct Item21B78 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual s32 v10();
+    u8 pad[0x10];
+    View21B78 *view14;
+};
+
+struct Self21B78 {
+    u8 pad[8];
+    Item21B78 **items;
+    u8 pad2[0x14];
+    paf::PhWidget *w20;
+};
+
+class PhSlideView0 {
+public:
+    virtual void v0(void *);
+    s32 unk4;
+    paf::PhWidget *w;
+    s32 idx;
+    s32 unk10;
+    PhSlideView0(paf::PhWidget *w_, s32 idx_) : unk4(0), w(w_), idx(idx_), unk10(0) {}
+};
+
+class PhSlideView1 {
+public:
+    virtual void v0(void *);
+    s32 unk4;
+    s32 unk8;
+    paf::PhWidget *w;
+    s32 idx;
+    s32 unk14;
+    PhSlideView1(paf::PhWidget *w_, s32 idx_) : unk4(0), unk8(0), w(w_), idx(idx_), unk14(0) {}
+};
+
+extern "C" void func_00021B78(s32 self_, s32 idx) {
+    Self21B78 *self = (Self21B78 *) self_;
+    if (self->w20 == 0) return;
+
+    Item21B78 *it = *(Item21B78 **) ((u8 *) self->items + (idx << 2));
+    s32 type = it->v10();
+    if (type == 2) {
+        self->w20->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00030D94), idx << 16);
+        self->w20->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00030DBC), (idx << 16) | 0xE);
+        self->w20->vfunc84((idx << 16) | 0xE, 0x10, vec4(2.0f, -2.0f, 0.0f, 1.0f));
+        self->w20->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00030D94), (idx << 16) | 3);
+        self->w20->vfunc84((idx << 16) | 3, 0x10, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        return;
+    }
+
+    View21B78 *view = it->view14;
+    if (view == 0) {
+        void *v = 0;
+        if (type == 0) v = new PhSlideView0(self->w20, idx);
+        else if (type == 1) v = new PhSlideView1(self->w20, idx);
+        func_0001A2C0(it, (s32) v);
+        view = it->view14;
+        if (view == 0) return;
+    }
+    view->v0(it);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00021B78);
+#endif
 
 void func_00021E58(s32 arg0, s32 arg1) {
     PhListModel *m = (PhListModel *) arg0;
