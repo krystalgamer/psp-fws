@@ -3275,7 +3275,11 @@ void func_00015934_a(s32, s32, s32, s32) __asm__("func_00015934");
 M2C_UNK func_00015950(s32, s32, void *, M2C_UNK);
 void func_00015B74(s32 arg0);
 void func_00015B74_a(s32, s32, s32, s32) __asm__("func_00015B74");
+#if FW_VERSION == 100
+void func_00015B90(s32, s32, M2C_UNK, M2C_UNK);
+#else
 M2C_UNK func_00015B90(s32, s32, M2C_UNK, M2C_UNK);
+#endif
 #if FW_VERSION == 100
 void func_00015D6C(s32, s32, M2C_UNK, M2C_UNK);
 #else
