@@ -196,7 +196,219 @@ INCLUDE_RODATA("nonmatchings/pspnet_inet_rtsub", D_0002B798);
 INCLUDE_RODATA("nonmatchings/pspnet_inet_rtsub", D_0002B7DC);
 #endif
 
+#if FW_VERSION == 100
+#define dst info.rti_info[0]
+#define gate info.rti_info[1]
+#define netmask info.rti_info[2]
+#define genmask info.rti_info[3]
+#define ifpaddr info.rti_info[4]
+#define ifaaddr info.rti_info[5]
+#define brdaddr info.rti_info[7]
+#define senderr(e) do { error = (e); goto flush; } while (0)
+
+void func_0000DD34(s32 arg0, void *arg1, void *arg2);
+
+s32 func_0000D6D0(struct mbuf *m, ...) {
+    struct rt_msghdr *rtm = 0;
+    struct radix_node *rn = 0;
+    struct rtentry *rt = 0;
+    struct rtentry *saved_nrt = 0;
+    struct radix_node_head *rnh;
+    struct rt_addrinfo info;
+    s32 len, error = 0;
+    struct ifnet *ifp = 0;
+    struct ifaddr *ifa = 0;
+    struct socket *so;
+    va_list ap;
+
+    va_start(ap, m);
+    so = va_arg(ap, struct socket *);
+    va_end(ap);
+
+    memset(&info, 0, sizeof(info));
+    if (m == 0 || ((m->m_len < sizeof(s32)) && (m = sceNetMPullup(m, sizeof(s32))) == 0))
+        return 0x69;
+    len = m->m_pkthdr.len;
+    if (len < sizeof(*rtm) || len != mtod(m, struct rt_msghdr *)->rtm_msglen) {
+        dst = 0;
+        senderr(0x16);
+    }
+    rtm = (struct rt_msghdr *)sceNetMallocInternal(len);
+    if (rtm == 0) {
+        dst = 0;
+        senderr(0x69);
+    }
+    sceNetMCopydata(m, 0, len, (char *)rtm);
+    if (rtm->rtm_version != RTM_VERSION) {
+        dst = 0;
+        senderr(0x7B);
+    }
+    rtm->rtm_pid = sceKernelGetThreadId();
+    info.rti_addrs = rtm->rtm_addrs;
+    rt_xaddrs((u8 *)(rtm + 1), len + (u8 *)rtm, &info);
+    if (dst == 0 || dst->sa_family >= 31)
+        senderr(0x16);
+    if (gate != 0 && gate->sa_family >= 31)
+        senderr(0x16);
+    if (genmask) {
+        struct radix_node *t;
+        t = func_0000A61C((void *)genmask, 0, 1);
+        if (t && func_0002C978((char *)genmask, (char *)t->rn_key, *(u8 *)genmask) == 0)
+            genmask = (struct sockaddr *)(t->rn_key);
+        else
+            senderr(0x69);
+    }
+    switch (rtm->rtm_type) {
+    case 1: /* RTM_ADD */
+        if (gate == 0)
+            senderr(0x16);
+        error = rtrequest(1, dst, gate, netmask, rtm->rtm_flags, &saved_nrt);
+        if (error == 0 && saved_nrt) {
+            func_0000DD34(rtm->rtm_inits, &rtm->rtm_rmx, &saved_nrt->rt_rmx);
+            saved_nrt->rt_refcnt--;
+            saved_nrt->rt_genmask = genmask;
+        }
+        break;
+
+    case 2: /* RTM_DELETE */
+        error = rtrequest(2, dst, gate, netmask, rtm->rtm_flags, &saved_nrt);
+        if (error == 0) {
+            (rt = saved_nrt)->rt_refcnt++;
+            goto report;
+        }
+        break;
+
+    case 4: /* RTM_GET */
+    case 3: /* RTM_CHANGE */
+    case 8: /* RTM_LOCK */
+        if ((rnh = rt_tables[dst->sa_family]) == 0) {
+            senderr(0x6A);
+        }
+        rn = rnh->rnh_lookup(dst, netmask, rnh);
+        if (rn == NULL || (rn->rn_flags & 2) != 0) {
+            senderr(3);
+        }
+        rt = (struct rtentry *)rn;
+        rt->rt_refcnt++;
+        switch (rtm->rtm_type) {
+        case 4: /* RTM_GET */
+        report:
+            dst = rt_key(rt);
+            gate = rt->rt_gateway;
+            netmask = rt_mask(rt);
+            genmask = rt->rt_genmask;
+            if (rtm->rtm_addrs & (0x10 | 0x20)) {
+                if ((ifp = rt->rt_ifp) != NULL) {
+                    ifpaddr = ifp->if_addrlist.tqh_first->ifa_addr;
+                    ifaaddr = rt->rt_ifa->ifa_addr;
+                    if (ifp->if_flags & IFF_POINTOPOINT)
+                        brdaddr = rt->rt_ifa->ifa_dstaddr;
+                    else
+                        brdaddr = 0;
+                    rtm->rtm_index = ifp->if_index;
+                } else {
+                    ifpaddr = 0;
+                    ifaaddr = 0;
+                }
+            }
+            (void)func_0000DF08(rtm->rtm_type, &info, (char *)0, (struct walkarg *)0, &len);
+            if (len > rtm->rtm_msglen) {
+                struct rt_msghdr *new_rtm;
+                new_rtm = (struct rt_msghdr *)sceNetMallocInternal(len);
+                if (new_rtm == 0)
+                    senderr(0x69);
+                bcopy(rtm, new_rtm, rtm->rtm_msglen);
+                sceNetFreeInternal(rtm);
+                rtm = new_rtm;
+            }
+            (void)func_0000DF08(rtm->rtm_type, &info, (char *)rtm, (struct walkarg *)0, 0);
+            rtm->rtm_flags = rt->rt_flags;
+            rtm->rtm_rmx = rt->rt_rmx;
+            rtm->rtm_addrs = info.rti_addrs;
+            break;
+
+        case 3: /* RTM_CHANGE */
+            if (gate && rt_setgate(rt, rt_key(rt), gate))
+                senderr(0x84);
+            if (ifpaddr && (ifa = ifa_ifwithnet(ifpaddr)) && (ifp = ifa->ifa_ifp) && (ifaaddr || gate))
+                ifa = ifaof_ifpforaddr(ifaaddr ? ifaaddr : gate, ifp);
+            else if ((ifaaddr && (ifa = ifa_ifwithaddr(ifaaddr))) ||
+                     (gate && (ifa = ifa_ifwithroute(rt->rt_flags, rt_key(rt), gate))))
+                ifp = ifa->ifa_ifp;
+            if (ifa) {
+                struct ifaddr *oifa = rt->rt_ifa;
+                if (oifa != ifa) {
+                    if (oifa && oifa->ifa_rtrequest)
+                        oifa->ifa_rtrequest(2, rt, gate);
+                    if (--rt->rt_ifa->ifa_refcnt == 0)
+                        _sce_pspnet_ifafree(rt->rt_ifa);
+                    rt->rt_ifa = ifa;
+                    rt->rt_ifa->ifa_refcnt++;
+                    rt->rt_ifp = ifp;
+                }
+            }
+            func_0000DD34(rtm->rtm_inits, &rtm->rtm_rmx, &rt->rt_rmx);
+            if (rt->rt_ifa && rt->rt_ifa->ifa_rtrequest)
+                rt->rt_ifa->ifa_rtrequest(1, rt, gate);
+            if (genmask)
+                rt->rt_genmask = genmask;
+            /* fall through */
+        case 8: /* RTM_LOCK */
+            rt->rt_rmx.rmx_locks &= ~(*(unsigned long *)&rtm->rtm_inits);
+            rt->rt_rmx.rmx_locks |= (*(unsigned long *)&rtm->rtm_inits & rtm->rtm_rmx.rmx_locks);
+            break;
+        }
+        break;
+
+    default:
+        senderr(0x5F);
+    }
+
+flush:
+    if (rtm) {
+        if (error)
+            rtm->rtm_errno = error;
+        else
+            rtm->rtm_flags |= 0x40;
+    }
+    if (rt)
+        rtfree(rt);
+    {
+        struct rawcb *rp = 0;
+        if ((so->so_options & SO_USELOOPBACK) == 0) {
+            if (route_cb.any_count <= 1) {
+                if (rtm)
+                    sceNetFreeInternal(rtm);
+                sceNetMFreem(m);
+                return error;
+            }
+            rp = (struct rawcb *)so->so_pcb;
+        }
+        if (rtm) {
+            sceNetMCopyback(m, 0, rtm->rtm_msglen, (char *)rtm);
+            sceNetFreeInternal(rtm);
+        }
+        if (rp)
+            rp->rcb_proto.sp_family = 0;
+        if (dst)
+            route_proto.sp_protocol = dst->sa_family;
+        func_0000EE68(m, &route_proto, &route_src, &route_dst);
+        if (rp)
+            rp->rcb_proto.sp_family = 17;
+    }
+    return error;
+}
+#undef dst
+#undef gate
+#undef netmask
+#undef genmask
+#undef ifpaddr
+#undef ifaaddr
+#undef brdaddr
+#undef senderr
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", func_0000D6D0);
+#endif
 
 #if FW_VERSION < 282
 void func_0000DD34(s32 arg0, void *arg1, void *arg2) {
