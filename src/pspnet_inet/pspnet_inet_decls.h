@@ -448,6 +448,7 @@ struct rtentry {
     struct rt_metrics rt_rmx;       /* 0x50 */
     struct rtentry *rt_gwroute;     /* 0x78 */
     struct rttimer *rt_timer;       /* 0x7C LIST_HEAD of rttimer */
+    struct rtentry *rt_parent;      /* 0x80 */
 };
 #define rt_key(r) ((struct sockaddr *)((r)->rt_nodes[0].rn_key))
 
@@ -1831,9 +1832,9 @@ struct ipoption {
     if (m) { \
         (m)->m_type = (type); \
         (m)->m_data = (u8 *)&(m)->m_ext; \
-        (m)->m_flags = M_PKTHDR; \
         (m)->m_next = NULL; \
         (m)->m_nextpkt = NULL; \
+        (m)->m_flags = M_PKTHDR; \
         (m)->m_pkthdr.aux = NULL; \
     } \
 } while (0)
