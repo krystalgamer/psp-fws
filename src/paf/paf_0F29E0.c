@@ -318,7 +318,54 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar10ScrollLeftEfPNS_7PhEvent
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar11ScrollRightEfPNS_7PhEventE);
 
+#if FW_VERSION == 100
+extern const float D_0012F9F0;
+
+void paf::PhXmBar::Redraw(int idx, int itemIdx) {
+    s32 all = 0;
+    if (idx == -1) {
+        all = 1;
+    }
+    if (idx < 0) {
+        idx = *(s32 *) ((u8 *) this + 0x338);
+    } else if (idx > *(s32 *) ((u8 *) this + 0x334) - 1) {
+        idx = *(s32 *) ((u8 *) this + 0x334) - 1;
+    }
+    paf::PhWidget *bar = *(paf::PhWidget **) ((u8 *) this + 0x330);
+    vec4 pos;
+    pos.x = 0.0f - (float) idx * *(float *) ((u8 *) this + 0x33C);
+    pos.y = 0.0f;
+    pos.z = 0.0f;
+    pos.w = D_0012F9F0;
+    bar->SetPos_ontimer(pos, 0);
+    bar->KillTimerCB(0x1000001);
+    pos.y = 0.0f;
+    *(s32 *) ((u8 *) this + 0x338) = idx;
+    for (s32 i = 0; i < *(s32 *) ((u8 *) this + 0x334); i++) {
+        s32 cur = *(s32 *) ((u8 *) this + 0x338);
+        float pitch = *(float *) ((u8 *) this + 0x33C);
+        pos.x = (float) cur * pitch - (float) (cur - i) * pitch;
+        if (i < cur) {
+            pos.x -= *(float *) ((u8 *) this + 0x340);
+        } else if (i > cur) {
+            pos.x += *(float *) ((u8 *) this + 0x344);
+        }
+        paf::PhXmList *list = (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i];
+        list->SetPos_ontimer(pos, 0);
+        list->KillTimerCB(0x1000001);
+        (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->FocusOut(0.0f);
+        (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->HideItems(0.0f, 0.0f);
+        if (all == 1 && i != *(s32 *) ((u8 *) this + 0x338)) {
+            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->UpdateItems();
+        }
+    }
+    SetFocusIndex(*(s32 *) ((u8 *) this + 0x338), itemIdx);
+    (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[*(s32 *) ((u8 *) this + 0x338)]->FocusIn(0.0f);
+    (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[*(s32 *) ((u8 *) this + 0x338)]->ShowItems(0.0f, 0.0f);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar6RedrawEii);
+#endif
 
 void paf::PhXmBar::UpdateItems(int i) {
     int j;
