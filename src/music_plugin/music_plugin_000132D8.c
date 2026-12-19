@@ -568,7 +568,31 @@ s32 func_000141F0(s32 arg0) {
     return (s32) var_v1;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_0001421C);
+extern "C" s32 sce_paf_private_toupper(s32);
+
+extern "C" s32 func_0001421C(s32 a0, const char *ext) {
+    s32 len = 1;
+    const u8 *p = (const u8 *)ext + 1;
+    if (*ext != '\0') {
+        do {
+            len++;
+        } while (*p++ != '\0');
+    }
+    char buf[len];
+    const char *s = (const char *)func_000141F0(a0);
+    if (s == 0) {
+        return 0;
+    }
+    char *dst = buf;
+    for (s32 i = 0; i < len; i++) {
+        *dst = sce_paf_private_toupper(*s++);
+        dst++;
+    }
+    if (sce_paf_private_strcmp(buf, ext) == 0) {
+        return 1;
+    }
+    return 0;
+}
 
 #if FW_VERSION == 100
 extern "C" s32 sceIoDevctl(const char *, u32, void *, s32, void *, s32);
