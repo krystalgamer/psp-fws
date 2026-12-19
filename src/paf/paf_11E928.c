@@ -125,8 +125,78 @@ char *func_000C516C(u32 x) { return D_0013BA64 + ((x >> 4) & 0x3C); }
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C516C);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+struct Surf_C5184 {
+    void *vt;
+    s32 f04;
+    s32 mode8;
+    u32 bppShift;
+    u8 pad10[0x10];
+    s32 order20;
+    u8 pad24[0xC];
+    s32 texW;
+    s32 texH;
+    float scaleX;
+    float scaleY;
+    s32 f40;
+    s32 f44;
+    s32 f48;
+    s32 f4C;
+    u8 pad50[0x8];
+    u8 *buf58;
+    s32 f5C;
+    u8 *buf60;
+    u8 pad64[0xC];
+    void *clut70;
+};
+extern "C" s32 func_000C5548(s32 *);
+extern "C" s32 func_000C61B4(s32 *);
+extern "C" void sceGuTexMode(s32, s32, s32, s32);
+extern "C" void sceGuTexOffset(float, float);
+extern "C" void sceGuTexScale(float, float);
+extern "C" void sceGuTexImage(s32, s32, s32, s32, const void *);
+
+extern "C" s32 func_000C5184(Surf_C5184 *self, float ox, float oy, float sx, float sy) {
+    u8 *buf;
+    if (self->buf60 != 0) {
+        buf = self->buf60;
+    } else if (self->buf58 != 0) {
+        buf = self->buf58;
+    } else {
+        return 0x64;
+    }
+    buf += self->f40 * self->f4C;
+    switch (self->mode8) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+        break;
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+        if (self->clut70 == 0) {
+            return 0x66;
+        }
+        func_000C5548((s32 *) self->clut70);
+        break;
+    default:
+        return 0x65;
+    }
+    s32 swizzled = (self->order20 == 2);
+    s32 guMode = func_000C61B4((s32 *) self);
+    sceGuTexMode(guMode, 0, 0, swizzled);
+    sceGuTexOffset(self->scaleX * ox, self->scaleY * oy);
+    sceGuTexScale(self->scaleX * sx, self->scaleY * sy);
+    sceGuTexImage(0, self->texW, self->texH, (self->f44 << 3) >> self->bppShift, buf);
+    return 0;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5184);
+#endif
+
+#if FW_VERSION < 282
 
 #if FW_VERSION == 100
 extern "C" void sceGuDrawBuffer(s32, s32, s32);

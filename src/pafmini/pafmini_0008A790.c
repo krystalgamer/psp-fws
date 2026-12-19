@@ -1612,7 +1612,77 @@ Class_000DB140::~Class_000DB140() {
 extern "C" u8 *func_000AA6B8(u32 a);
 extern "C" u8 *func_000AA6B8(u32 a) { return D_0010FC74 + ((a >> 4) & 0x3C); }
 
+#if FW_VERSION == 100
+struct Surf_AA6D0 {
+    void *vt;
+    s32 f04;
+    s32 mode8;
+    u32 bppShift;
+    u8 pad10[0x10];
+    s32 order20;
+    u8 pad24[0xC];
+    s32 texW;
+    s32 texH;
+    float scaleX;
+    float scaleY;
+    s32 f40;
+    s32 f44;
+    s32 f48;
+    s32 f4C;
+    u8 pad50[0x8];
+    u8 *buf58;
+    s32 f5C;
+    u8 *buf60;
+    u8 pad64[0xC];
+    void *clut70;
+};
+extern "C" s32 func_000AAA94(s32 *);
+extern "C" s32 func_000AB700(s32 *);
+extern "C" void sceGuTexMode(s32, s32, s32, s32);
+extern "C" void sceGuTexOffset(float, float);
+extern "C" void sceGuTexScale(float, float);
+extern "C" void sceGuTexImage(s32, s32, s32, s32, const void *);
+
+extern "C" s32 func_000AA6D0(void *self_, float ox, float oy, float sx, float sy) {
+    Surf_AA6D0 *self = (Surf_AA6D0 *) self_;
+    u8 *buf;
+    if (self->buf60 != 0) {
+        buf = self->buf60;
+    } else if (self->buf58 != 0) {
+        buf = self->buf58;
+    } else {
+        return 0x64;
+    }
+    buf += self->f40 * self->f4C;
+    switch (self->mode8) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+        break;
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+        if (self->clut70 == 0) {
+            return 0x66;
+        }
+        func_000AAA94((s32 *) self->clut70);
+        break;
+    default:
+        return 0x65;
+    }
+    s32 swizzled = (self->order20 == 2);
+    s32 guMode = func_000AB700((s32 *) self);
+    sceGuTexMode(guMode, 0, 0, swizzled);
+    sceGuTexOffset(self->scaleX * ox, self->scaleY * oy);
+    sceGuTexScale(self->scaleX * sx, self->scaleY * sy);
+    sceGuTexImage(0, self->texW, self->texH, (self->f44 << 3) >> self->bppShift, buf);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AA6D0);
+#endif
 
 extern "C" void sceGuDrawBuffer(s32, s32, s32);
 extern "C" s32 func_000AA814(s32 *self);
