@@ -15,8 +15,6 @@ void func_000062B8(void *arg0, void *arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062B8", func_000062B8);
 #endif
 
-INCLUDE_RODATA("nonmatchings/savedata_plugin_0062B8", D_00020CFC);
-
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0062B8", D_00021FAC);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0062B8", D_00022088);

@@ -945,6 +945,10 @@ public:
     u16 *buf;
     s32 len;
     VAlloc alloc;               /* (12 bytes in all) */
+    Str_000038CC(const VAlloc &a = VAlloc()) : alloc(a) {
+        buf = (u16 *) &PRX_ZERO;
+        len = 0;
+    }
     Str_000038CC(const u16 *s, const VAlloc &a = VAlloc()) {
         buf = (u16 *) &PRX_ZERO;
         len = 0;
