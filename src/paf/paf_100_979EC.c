@@ -7,7 +7,30 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_100_979EC", func_000979EC);
+struct PhXmChild_979EC {
+    void **vt;
+};
+struct PhXmBar_979EC {
+    u8 pad[0x360];
+    PhXmChild_979EC **arr360;
+};
+
+extern "C" s32 func_000979EC(PhXmBar_979EC *self, u32 style, float v) {
+    u32 lo = style & 0xFFFF;
+    if ((s32) lo < 0x2F) {
+        return ((paf::PhWidget *) self)->paf::PhWidget::SetStyle(lo, (s32) lo);
+    }
+    if ((s32) lo < 0x4F) {
+        u32 hi = style >> 24;
+        u32 mid = (style >> 16) & 0xFF;
+        if (mid == 0xFF) {
+            mid = 0xFFFF;
+        }
+        PhXmChild_979EC *c = *(PhXmChild_979EC **)((u8 *) self->arr360 + (hi << 2));
+        return ((s32 (*)(PhXmChild_979EC *, u32, float)) c->vt[0x70 / 4])(c, (mid << 16) | lo, v);
+    }
+    return -1;
+}
 
 void paf::PhXmBar::SelectIn(float a, float b, float c) {
     int i;
@@ -49,7 +72,20 @@ void paf::PhXmBar::CloseOff(int i, int j, float a, float b) {
     (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->CloseOff(j, a, b);
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_979EC", _ZN3paf7PhXmBar8IconMoveERK4vec4ffb);
+void paf::PhXmBar::IconMove(vec4 const &pos, float a, float b, bool flag) {
+    vec4 base;
+    if (flag) {
+        base = ((paf::PhWidget *) this)->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    } else {
+        base.x = 0.0f;
+        base.y = 0.0f;
+        base.z = 0.0f;
+        base.w = 0.0f;
+    }
+    paf::PhXmList *list = (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[*(s32 *) ((u8 *) this + 0x338)];
+    s32 idx = (*(s32 *) ((u8 *) list + 0x330) != 0) ? *(s32 *) ((u8 *) list + 0x33C) : -1;
+    list->IconMove(idx, pos - base, a, b, false);
+}
 
 void paf::PhXmBar::IconSize(int i, int j, vec4 const &v, float a, float b) {
     if (*(s32 *) ((u8 *) this + 0x334) - 1 < i || i < 0) {
