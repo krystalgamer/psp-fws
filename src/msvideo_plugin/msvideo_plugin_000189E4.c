@@ -310,7 +310,36 @@ extern "C" bool func_00018EF0(Obj18EF0 *self, s32 idx, Out18EF0 *out) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00018EF0);
 #endif
 
+#if FW_VERSION == 100
+struct Item1E474 { s32 w0, w4, w8; };
+struct Sub1E474 {
+    s32 w0;
+    VStr18AAC dir;
+    VStr18AAC getDir() const { return dir; }
+};
+struct Vec1E474 {
+    Item1E474 *begin;
+    s32 count;
+    Item1E474 &operator[](s32 i) { return *(begin + i); }
+};
+struct Obj1E474 {
+    u8 pad0[0xC];
+    Vec1E474 vec;
+    s32 m14, m18;
+    Sub1E474 *m1C;
+};
+extern "C" char D_0004DFCC[];
+
+extern "C" VStr18AAC func_0001E474(Obj1E474 *self, s32 idx) {
+    if (idx >= 0 && idx < self->vec.count) {
+        func_000413A8((s32)self->m1C, self->vec[idx].w8, D_0004DFCC, 0x400);
+        return self->m1C->getDir() + D_00063EF0 + VStr18AAC(D_0004DFCC) + D_00063EF4;
+    }
+    return VStr18AAC((const char *)0);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001E474);
+#endif
 
 #if FW_VERSION == 100
 struct Item_19250 { s32 a, b, f8; };
