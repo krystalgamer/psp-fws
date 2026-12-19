@@ -497,7 +497,59 @@ extern "C" s32 func_0004F270(char *a0, void *a1, s32 a2, struct ImgInfo_4F270 *a
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0004F4A0);
+extern "C" s32 func_0004F4A0(char *a0, void *a1, s32 a2, struct ImgInfo_4F270 *a3, Path_4EFA0 *p, s32 off, s32 a6, s32 a7, s32 a8) {
+    SemaLock_4EE70 lock(&D_00138F60);
+    if (p->len == 0) {
+        return 0;
+    }
+    if (__builtin_expect(a1 == 0 || a3 == 0, 1)) {
+        return 0;
+    }
+    void *f = sce_paf_private_fopen(p->path, D_0012715C);
+    if (f == 0) {
+        func_00037D88(5);
+        return 0;
+    }
+    if (off != 0 && sce_paf_private_fseek(f, off, 0) != 0) {
+        sce_paf_private_fclose(f);
+        func_00037D88(6);
+        return 0;
+    }
+    if (func_0003EB5C(a0, 0, a1, a2, 0, f) == 0) {
+        func_0004F234(a0, f);
+        return 0;
+    }
+    struct S20_4F270 s20;
+    s20.f00 = a3->f20;
+    s20.f04 = a3->f24;
+    s20.f08 = a3->f28;
+    s20.f0C = a3->f2C;
+    s20.f10 = 0;
+    s20.f14 = 0;
+    if (s20.f00 == 0 && s20.f04 == 0) {
+        struct S20_4F270 s40;
+        s40.f00 = 0;
+        s40.f04 = 0;
+        s40.f08 = s20.f08;
+        s40.f0C = s20.f0C;
+        s40.f10 = a3->f08;
+        s40.f14 = a3->f0C;
+        if (s40.f08 == s40.f10 && s40.f0C == s40.f14) {
+            if (func_0003F0E8(a0, a1, a2, a3, a7, a8) != 0) {
+                func_0004F234(a0, f);
+                return 1;
+            }
+            func_0004F234(a0, f);
+            return 0;
+        }
+    }
+    if (func_0003F4E4(a0, a1, a2, a3, a7, a8) != 0) {
+        func_0004F234(a0, f);
+        return 1;
+    }
+    func_0004F234(a0, f);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0003F0E8);
 
