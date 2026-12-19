@@ -2498,7 +2498,52 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005839C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00057268);
+struct Iter_57268 {
+    void **p;
+    Iter_57268() {}
+    Iter_57268(void **q) : p(q) {}
+    Iter_57268(const Iter_57268 &o) : p(o.p) {}
+    ~Iter_57268() {}
+    Iter_57268 operator++(int) { Iter_57268 t(*this); p++; return t; }
+    bool operator==(const Iter_57268 &o) const { return p == o.p; }
+    void *operator*() const { return *p; }
+};
+struct Vec_57268 {
+    void **data;
+    s32 size;
+    Iter_57268 begin() { return Iter_57268(data); }
+    Iter_57268 end() { return Iter_57268(data + size); }
+};
+
+struct SceneVec_3F07C;
+struct T_0003F458;
+struct S_0003F944;
+struct RInsVec_3F998;
+struct RInsIt_3F998;
+extern T_0003F458 D_000E1764;
+extern "C" {
+extern SceneVec_3F07C D_000E1774;
+void func_0003F944(S_0003F944 *);
+void func_0003F998(RInsVec_3F998 *, const RInsIt_3F998 &, RInsIt_3F998, RInsIt_3F998);
+void func_00053194(void *);
+}
+
+extern "C" void func_00057268(s32) {
+    ((void (*)(Vec_57268 *))func_0003F944)((Vec_57268 *)&D_000E1774);
+    ((void (*)(Vec_57268 *, Iter_57268, Iter_57268, Iter_57268))func_0003F998)(
+        (Vec_57268 *)&D_000E1774,
+        ((Vec_57268 *)&D_000E1774)->begin(),
+        ((Vec_57268 *)&D_000E1764)->begin(),
+        ((Vec_57268 *)&D_000E1764)->end());
+    for (Iter_57268 it = ((Vec_57268 *)&D_000E1774)->begin(); !(it == ((Vec_57268 *)&D_000E1774)->end()); it++) {
+        func_00053194(*it);
+    }
+    for (Iter_57268 it = ((Vec_57268 *)&D_000E1774)->begin(); !(it == ((Vec_57268 *)&D_000E1774)->end()); it++) {
+        func_000F865C(2);
+        func_000F7A30();
+        func_00066E74((Unk_vt_func_00066E74_arg0 **)(*it));
+    }
+}
 #endif
 
 #if FW_VERSION == 282

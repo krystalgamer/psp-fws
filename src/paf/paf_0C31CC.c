@@ -276,7 +276,50 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_0006C5BC);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_0C31CC", func_0006B2E4);
+struct Iter_6B2E4 {
+    void **p;
+    Iter_6B2E4() {}
+    Iter_6B2E4(void **q) : p(q) {}
+    Iter_6B2E4(const Iter_6B2E4 &o) : p(o.p) {}
+    ~Iter_6B2E4() {}
+    Iter_6B2E4 operator++(int) { Iter_6B2E4 t(*this); p++; return t; }
+    bool operator==(const Iter_6B2E4 &o) const { return p == o.p; }
+    void *operator*() const { return *p; }
+};
+struct Vec_6B2E4 {
+    void **data;
+    s32 size;
+    Iter_6B2E4 begin() { return Iter_6B2E4(data); }
+    Iter_6B2E4 end() { return Iter_6B2E4(data + size); }
+};
+
+struct SceneVec_C3778;
+struct RInsVec_C4094;
+struct RInsIt_C4094;
+extern s32 *D_001A53DC[2];
+extern "C" {
+extern SceneVec_C3778 D_001A53EC;
+void func_000C4040(s32 *);
+void func_000C4094(RInsVec_C4094 *, const RInsIt_C4094 &, RInsIt_C4094, RInsIt_C4094);
+void func_000D78D4(void *);
+}
+
+extern "C" void func_0006B2E4(void) {
+    ((void (*)(Vec_6B2E4 *))func_000C4040)((Vec_6B2E4 *)&D_001A53EC);
+    ((void (*)(Vec_6B2E4 *, Iter_6B2E4, Iter_6B2E4, Iter_6B2E4))func_000C4094)(
+        (Vec_6B2E4 *)&D_001A53EC,
+        ((Vec_6B2E4 *)&D_001A53EC)->begin(),
+        ((Vec_6B2E4 *)D_001A53DC)->begin(),
+        ((Vec_6B2E4 *)D_001A53DC)->end());
+    for (Iter_6B2E4 it = ((Vec_6B2E4 *)&D_001A53EC)->begin(); !(it == ((Vec_6B2E4 *)&D_001A53EC)->end()); it++) {
+        func_000D78D4(*it);
+    }
+    for (Iter_6B2E4 it = ((Vec_6B2E4 *)&D_001A53EC)->begin(); !(it == ((Vec_6B2E4 *)&D_001A53EC)->end()); it++) {
+        ((void (*)(s32))func_0011E438)(2);
+        ((void (*)(void))func_0011D80C)();
+        func_000EEDD0((Unk_vt_func_000EEDD0_arg0 **)(*it));
+    }
+}
 #endif
 
 #if FW_VERSION == 282
