@@ -75,7 +75,8 @@ segments:
       - [0x1DFDC, c, photo_plugin_01DF5C]
       - [0x1ED38, c, photo_plugin_01ECB8]
       - [0x1F6BC, c, photo_plugin_01F63C]
-      - [0x1FAE4, c, photo_plugin_01FA64]
+      - [0x1FAE4, c, photo_plugin_100_1FA64]
+      - [0x206A0, c, photo_plugin_01FA64]
       - [0x20944, c, photo_plugin_0208C4]
       - [0x20FD8, c, photo_plugin_crtend]
       - { start: 0x21030, type: asm, name: fini, linker_section: .fini }
@@ -124,7 +125,8 @@ segments:
       - [0x24220, .rodata, photo_plugin_01DF5C]
       - [0x24298, .rodata, photo_plugin_01ECB8]
       - [0x242A0, .rodata, photo_plugin_01F63C]
-      - [0x242B0, .rodata, photo_plugin_01FA64]
+      - [0x242B0, .rodata, photo_plugin_100_1FA64]
+      - [0x242C0, .rodata, photo_plugin_01FA64]
       - [0x242D8, .rodata, photo_plugin_crtend]
   - name: photo_plugin_seg1
     type: code

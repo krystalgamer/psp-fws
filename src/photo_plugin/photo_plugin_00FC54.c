@@ -108,7 +108,74 @@ s32 func_000118C0(s32 a, s32 b, s32 c, Quad q, void *cb, s32 x, bool f) {
     return func_00011910(a, b, c, q, 0, cb, x, f);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011910);
+struct Rect11910 {
+    s32 x, y, w, h;
+    Rect11910() : x(0), y(0), w(0), h(0) {}
+};
+struct Key11910 {
+    char *path;
+    Rect11910 q;
+    s32 a1;
+    s32 a2;
+    bool a4;
+    Key11910() : path(NULL), q(), a1(0), a2(0), a4(0) {}
+};
+struct MapNode11910 {
+    u8 pad[0x2C];
+    paf::Image *val;
+};
+struct MapIt11910 {
+    MapNode11910 *n;
+    MapIt11910(MapNode11910 *p) : n(p) {}
+    MapIt11910(const MapIt11910 &o) : n(o.n) {}
+    bool operator==(const MapIt11910 &o) const { return n == o.n; }
+    bool operator!=(const MapIt11910 &o) const { return n != o.n; }
+    paf::Image *Value() const { return n->val; }
+};
+struct JobArg11910 {
+    Key11910 *key;
+    void (*cb)(s32, paf::Image *, void *);
+    s32 unk8;
+    void *cbArg;
+    u8 a7;
+};
+extern "C" {
+extern s32 D_0002554C;
+extern s32 D_00025558;
+}
+
+extern "C" s32 func_00011910(s32 path_, s32 a1, s32 a2, const Quad &q, bool a4, void *cb_, s32 cbArg_, bool a7) {
+    const char *path = (const char *) path_;
+    void (*cb)(s32, paf::Image *, void *) = (void (*)(s32, paf::Image *, void *)) cb_;
+    void *cbArg = (void *) cbArg_;
+
+    Key11910 *key = new Key11910();
+    key->path = new char[sce_paf_private_strlen((s32) path) + 1];
+    ((char *(*)(char *, const char *)) sce_paf_private_strcpy)(key->path, path);
+    key->q = *(const Rect11910 *) &q;
+    key->a4 = a4;
+    key->a1 = a1;
+    key->a2 = a2;
+    MapIt11910 it = ((MapIt11910 (*)(void *, Key11910 *)) func_00012CB4)(&D_0002554C, key);
+    if (it != MapIt11910((MapNode11910 *) 0)) goto found;
+    {
+        JobArg11910 *ja = new JobArg11910;
+        ja->unk8 = 0;
+        ja->cbArg = cbArg;
+        ja->cb = cb;
+        ja->key = key;
+        ja->a7 = a7;
+        s32 job = (s32) Job_Start(0, (void (*)(void ***)) func_00012230, ja, -1, -1, (M2C_UNK *) func_00010C18);
+        ((void (*)(void *, const s32 *)) func_00012CEC)(&D_00025558, &job);
+        return job;
+    }
+found:
+    paf::Image *img = it.Value();
+    if (cb != NULL) {
+        cb(0, img, cbArg);
+    }
+    return 0;
+}
 
 // symbol: func_0001036C
 
@@ -135,7 +202,7 @@ static inline Quad ZeroQuad2() {
     return q;
 }
 
-extern "C" s32 func_00027600(s32 o_, s32 w, s32 h, u8 a3, void *cb, void *x_, bool f) {
+extern "C" s32 func_00027600(s32 o_, s32 w, s32 h, bool a3, void *cb, void *x_, bool f) {
     Holder27600 *o = (Holder27600 *)o_;
     paf::ImageExtent sz = func_0001A430(o);
     if (sz.w <= 0) {
