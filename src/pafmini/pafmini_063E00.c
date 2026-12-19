@@ -1356,7 +1356,55 @@ extern "C" s32 func_0004F6EC(Obj_4F6EC *self, u32 idx, float *out) {
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_0004F6EC);
 #endif
 
+#if FW_VERSION == 100
+struct Inner66598 {
+    u8 pad[0x54];
+    float f54;
+};
+struct Vec66598 {
+    s32 *data;
+    u32 count;
+    u32 size() const { return count; }
+    s32 &operator[](u32 i) { return data[i]; }
+};
+struct Obj66598 {
+    Inner66598 *f00;
+    s32 f04;
+    float f08;
+    u8 pad0C[0x10];
+    s32 f1C;
+    s32 f20;
+    s32 f24;
+    Vec66598 vec;
+};
+static inline s32 diff_abs_66598(s32 a, s32 b) {
+    return (a >= b) ? (a - b) : (b - a);
+}
+extern "C" s32 func_00066598(void *self_, void *outIdx_, float x) {
+    Obj66598 *self = (Obj66598 *)self_;
+    s32 *outIdx = (s32 *)outIdx_;
+    if (self->f04 >= 3) {
+        if (self->vec.size() != 0) {
+            float scale = self->f00->f54;
+            if (scale > 0.0f) {
+                s32 target = (s32)(((x - self->f08) / scale) * 64.0f) - self->f24;
+                s32 best = diff_abs_66598(target, self->vec[0]);
+                u32 i;
+                for (i = 1; i < self->vec.size(); i++) {
+                    s32 d = diff_abs_66598(target, self->vec[i]);
+                    if (d >= best) break;
+                    best = d;
+                }
+                *outIdx = self->f1C + i - 1;
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00066598);
+#endif
 
 #if FW_VERSION == 100
 struct SemaLock_66680 {
