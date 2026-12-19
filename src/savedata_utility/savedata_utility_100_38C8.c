@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -193,7 +194,61 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_0000808C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00003B24);
+extern const char D_0001F5DC[];
+
+struct V1C_3B24 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20();
+    virtual paf::View *v24();
+};
+struct Sub2C_3B24 {
+    u8 pad[0x10];
+    bool unk10;
+};
+struct Obj3B24 {
+    u8 pad0[0x1C];
+    V1C_3B24 *unk1C;
+    u8 pad20[0xC];
+    Sub2C_3B24 *unk2C;
+    u8 pad30[0x8];
+    paf::PhXmList *unk38;
+};
+
+extern "C" void _ZN3paf8PhXmList8BlinkEndEf(void *, float);
+extern "C" void func_0000A720(paf::PhWidget *, paf::PhTimer *, s32, void *);
+extern "C" void func_00003DF0(void *);
+
+void func_00003B24(void *self_, u32 mode) {
+    Obj3B24 *self = (Obj3B24 *) self_;
+    paf::PhWidget *root = (paf::PhWidget *) self->unk1C->v24()->PageRoot(D_0001F5DC);
+    if (root != NULL) {
+        func_00004974(root, self, 0);
+    }
+    paf::PhXmList *l = self->unk38;
+    float t = 200.0f;
+    self->unk2C->unk10 = false;
+    l->SetOtherItemAlpha(0.0f, t, 0.0f);
+    _ZN3paf8PhXmList8BlinkEndEf(self->unk38, 10.0f);
+    if (root != NULL) {
+        root->KillTimerCB(0xCA);
+        root->SetInterval(0xCA, 16.0f, func_0000A720, self);
+    }
+    switch (mode) {
+    case 4:
+        func_00001D3C((s32) self);
+        break;
+    case 5:
+        func_00003DF0(self);
+        break;
+    case 6:
+        func_00003EEC((s32) self);
+        break;
+    case 7:
+        func_00003F08((s32) self);
+        break;
+    }
+}
 #endif
 
 #if FW_VERSION == 100
