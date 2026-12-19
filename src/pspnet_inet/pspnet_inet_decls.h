@@ -1831,9 +1831,9 @@ struct ipoption {
     if (m) { \
         (m)->m_type = (type); \
         (m)->m_data = (u8 *)&(m)->m_ext; \
-        (m)->m_flags = M_PKTHDR; \
         (m)->m_next = NULL; \
         (m)->m_nextpkt = NULL; \
+        (m)->m_flags = M_PKTHDR; \
         (m)->m_pkthdr.aux = NULL; \
     } \
 } while (0)
