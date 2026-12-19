@@ -4479,7 +4479,7 @@ extern "C" {
     extern const char D_000624B8[];
     extern const char D_000624CC[];
     s32 func_000192F4(void *, s32);
-    void func_0000DAF4(void *);
+    s32 func_0000DAF4(void *);
     void func_0000B7C4(void *, ArgB7C4 *, s32, s32);
     void func_0000C6E4(void *, u16 *, s32, void *);
 }
@@ -5478,7 +5478,31 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000EC7C);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000ED74);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+extern char D_00062578[];
+extern "C" void *func_0001A300(const char *, s32, s32);
+
+struct ObjDAF4 {
+    s32 f00;
+    char name[0x14];
+    void *f18;
+};
+
+extern "C" s32 func_0000DAF4(void *self_) {
+    ObjDAF4 *self = (ObjDAF4 *) self_;
+    if (D_000663E8 != NULL && self != NULL) {
+        if (sce_paf_private_strlen(self->name) != 0) {
+            char buf[0x400];
+            sce_paf_private_sprintf(buf, D_00062578, self->name);
+            self->f18 = func_0001A300(buf, 0x48, 0x36);
+            if (self->f18 != NULL) {
+                return 0;
+            }
+        }
+    }
+    return -1;
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000DAF4);
 #endif
 
