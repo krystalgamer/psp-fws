@@ -593,7 +593,39 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00042FEC);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+struct Entry4351C {
+    u32 key;
+    s32 val;
+};
+
+extern "C" s32 func_0004351C(s32 arr_, s32 maxLen, u32 key, s32 val) {
+    Entry4351C *arr = (Entry4351C *)arr_;
+    s32 pos = 0;
+    s32 last = 0;
+    s32 j;
+    while (arr[pos].val != 0 && arr[pos].key <= key) {
+        if (arr[pos].val == val && arr[pos].key == key) {
+            return 0;
+        }
+        pos++;
+        if (pos == maxLen) {
+            return 0x5001;
+        }
+    }
+    for (j = pos; arr[j].val != 0; j++) {
+        last = j;
+    }
+    for (j = last; j >= pos; j--) {
+        arr[j + 1] = arr[j];
+    }
+    arr[pos].key = key;
+    arr[pos].val = val;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004351C);
+#endif
 
 s32 func_00043614(u8 arg0, s32 arg1) {
     return (s32) (arg0 & 0xFF & (1 << arg1)) >> arg1;
