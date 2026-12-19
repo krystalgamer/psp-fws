@@ -2472,7 +2472,133 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000049B0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin", func_00003A6C);
+struct ResumeHdr3A6C {
+    s32 unk0;
+    u8 id[0x14];
+    s32 unk18;
+    u8 valid;
+    u8 pad[3];
+};
+
+struct ResumeBuf3_3A6C {
+    u8 data[0x30];
+    u8 flag;
+    u8 pad[3];
+};
+
+extern "C" void sceVshCommonUtil_3E95607D(s32, s32);
+extern "C" void sceVshCommonUtil_741C9BE1(s32, void *, s32);
+extern "C" s32 sce_paf_private_memcmp(const void *, const void *, u32);
+extern "C" s32 func_00001F68(s32, s32, s32);
+extern "C" void func_0000D404(void **, s32);
+
+extern const char D_00040C20[];
+extern const char D_00040C40[];
+extern const char D_00040C60[];
+extern const char D_00040C80[];
+extern const char D_00040C98[];
+extern const char D_00040CB4[];
+extern const char D_00040CEC[];
+extern const char D_00040D24[];
+
+extern "C" MapVal3764 _ZNK3paf4View6GetArgEPKc(paf::View *, const char *);
+extern "C" s32 _ZNK3paf4View8ArgumentcviEv(const MapVal3764 &);
+
+extern "C" void func_00003A6C(paf::View *view) {
+    s32 arg0 = _ZNK3paf4View8ArgumentcviEv(_ZNK3paf4View6GetArgEPKc(view, D_000025EC));
+
+    u8 regBuf[0x110];
+    u8 discId[0x20];
+    char rcoPath[0x40];
+    ResumeHdr3A6C resumeHdr;
+    ResumeBuf3_3A6C buf3;
+    u8 buf4[0x40];
+    u8 buf5[0x40];
+    u8 buf6[0x40];
+    u8 buf7[0x40];
+
+    s32 info;
+    s32 lang1 = 0x3030;
+    s32 lang2 = 0x3030;
+    s32 lang3 = 0x3030;
+    s32 flag = 0;
+
+    s32 r = sceVshCommonUtil_8727574A(regBuf, &info);
+    if (r == 0) {
+        func_0000464C(info, (s32) &D_00002624, &lang1);
+        func_0000464C(info, (s32) D_00040C20, &lang2);
+        func_0000464C(info, (s32) D_00040C40, &lang3);
+        sceVshCommonUtil_53CF01CA(info, (s32) D_00040C60, 2, 4, &flag);
+        sceVshCommonUtil_3E95607D(info, 0);
+    } else {
+        sce_paf_private_printf(D_00040C80, D_00040C98, 0xA70);
+        sce_paf_private_printf(D_00040D24, r);
+    }
+
+    if (func_0000281C((s32) discId, 0x11) != 0) {
+        func_00002690();
+        return;
+    }
+
+    memset(rcoPath, 0, sizeof(rcoPath));
+    if (func_00002874(lang1, rcoPath, sizeof(rcoPath)) != 0) {
+        func_00002690();
+        return;
+    }
+
+    if (func_00001F68(lang1, lang2, lang3) != 0) {
+        func_00002690();
+        return;
+    }
+
+    sceVshCommonUtil_741C9BE1(2, &resumeHdr, sizeof(resumeHdr));
+    if (resumeHdr.valid == 1) {
+        func_0000D404(D_00045A38, resumeHdr.unk0);
+        if (sce_paf_private_memcmp(discId, resumeHdr.id, 0x11) == 0) {
+            s32 unk18 = resumeHdr.unk18;
+            sceVshCommonUtil_741C9BE1(3, &buf3, sizeof(buf3));
+            sceVshCommonUtil_741C9BE1(4, buf4, sizeof(buf4));
+            sceVshCommonUtil_741C9BE1(5, buf5, sizeof(buf5));
+            sceVshCommonUtil_741C9BE1(6, buf6, sizeof(buf6));
+            sceVshCommonUtil_741C9BE1(7, buf7, sizeof(buf7));
+            buf3.flag = 1;
+            r = ((s32 (*)(void **, void *)) func_0000D348)(D_00045A38, &buf3);
+            if (r != 0) {
+                sce_paf_private_printf(D_00040C80, D_00040C98, 0xABC);
+                sce_paf_private_printf(D_00040CB4, r);
+            } else {
+                r = ((s32 (*)(void **, void *, s32)) func_0000D3C0)(D_00045A38, buf4, unk18);
+                if (r != 0) {
+                    sce_paf_private_printf(D_00040C80, D_00040C98, 0xAC3);
+                    sce_paf_private_printf(D_00040CEC, r);
+                    buf3.flag = 0;
+                    ((s32 (*)(void **, void *)) func_0000D348)(D_00045A38, &buf3);
+                }
+            }
+        }
+    }
+
+    func_0000D464((s32) D_00045A38, (s32) discId);
+
+    paf::View::InitParam param;
+
+    param.name = D_00040A4C;
+    param.path = D_00002584;
+    param.fn18 = (void (*)()) func_00010608;
+    param.fn20 = func_00010768;
+    param.rco = rcoPath;
+    param.f34 = 0x60;
+    param.f4C = 0xC;
+
+    ((MapVal3764 &(*)(VMap *, const StrWrap3764 &)) func_00004DF0)(&param.map, StrWrap3764(D_000025FC)) = MapVal3764(D_00045A34);
+    ((MapVal3764 &(*)(VMap *, const StrWrap3764 &)) func_00004DF0)(&param.map, StrWrap3764(D_00002608)) = MapVal3764((s32) D_00045A38[2]);
+    ((MapVal3764 &(*)(VMap *, const StrWrap3764 &)) func_00004DF0)(&param.map, StrWrap3764((const char *) &D_00002614)) = MapVal3764(func_00001008(D_00045A3C));
+    ((MapVal3764 &(*)(VMap *, const StrWrap3764 &)) func_00004DF0)(&param.map, StrWrap3764(D_000025EC)) = MapVal3764(arg0);
+
+    param.f38 = 0;
+    param.f3C = func_00007F48();
+    paf::View::Load(param, (void (*)(paf::View *)) func_0000363C);
+}
 #endif
 
 #if FW_VERSION < 271
