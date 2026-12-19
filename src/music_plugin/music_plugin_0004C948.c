@@ -81,5 +81,44 @@ s32 func_0004CBAC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x24);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004C948", func_0004CBB4);
+extern "C" s32 func_0004CBB4(Obj4C958 *self, s32 a1, s32 *outErr) {
+    struct Obj4CBB4 {
+        u8 pad0[0x1C];
+        s32 f1C;
+        u8 pad20[8];
+        s32 f28;
+        s32 f2C;
+        s32 f30;
+        s32 f34;
+    };
+    Obj4CBB4 *o = (Obj4CBB4 *)self;
+    if (o->f28 == 0 || o->f2C == 0) {
+        *outErr = -1;
+        return 0;
+    }
+    if (o->f30 >= 0 || o->f34 >= 0) {
+        *outErr = 0x1000;
+        return 1;
+    }
+    if (func_0004C958(self, a1, outErr) == 0) {
+        return 0;
+    }
+    s32 off = o->f1C + 0x8D;
+    if (off < 0) {
+        *outErr = 0x1006;
+        return 0;
+    }
+    u8 *buf = (u8 *)func_0004D020(o->f28, off, 3, 0, (s32)outErr);
+    if (buf == 0) {
+        *outErr = 0x1008;
+        o->f30 = 0;
+        o->f34 = 0;
+        return 0;
+    }
+    o->f30 = (buf[0] << 4) + (buf[1] >> 4);
+    s32 v34 = ((buf[1] & 0xF) << 8) + buf[2];
+    *outErr = 0x1000;
+    o->f34 = v34;
+    return 1;
+}
 #endif
