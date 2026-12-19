@@ -291,9 +291,57 @@ int paf::PhXmBar::GetFocusedItemIndex(int i) {
     return (*(s32 *) ((u8 *) list + 0x330) != 0) ? *(s32 *) ((u8 *) list + 0x33C) : -1;
 }
 
+#if FW_VERSION == 100
+struct Obj_F3180 {
+    void **vtbl;
+    s32 CallA8(s32 a1, s32 a2) { return ((s32 (*)(void *, s32, s32))vtbl[0xA8 / 4])(this, a1, a2); }
+    s32 CallC8(s32 a1, s32 a2) { return ((s32 (*)(void *, s32, s32))vtbl[0xC8 / 4])(this, a1, a2); }
+};
+struct List_F3180 {
+    u8 pad0[0x334];
+    s32 f334;
+    u8 pad338[0x360 - 0x338];
+    PafArray<Obj_F3180 *> arr360;
+};
+
+extern "C" s32 func_000F3180(List_F3180 *self, s32 arg1, u32 arg2) {
+    s32 idx = arg2 >> 24;
+    s32 lo = arg2 & 0xFFFF;
+    if (idx >= 0 && idx < self->f334) {
+        if (lo < 0x26) {
+            return self->arr360[idx]->CallA8(arg1, arg2 & 0xFFFFFF);
+        }
+        switch (lo) {
+        case 0x26:
+            return self->arr360[idx]->CallA8(arg1, 0x19);
+        case 0x27:
+            return self->arr360[idx]->CallA8(arg1, 0x1A);
+        }
+    }
+    return -1;
+}
+
+extern "C" s32 func_000F3218(List_F3180 *self, s32 arg1, u32 arg2) {
+    s32 idx = arg2 >> 24;
+    s32 lo = arg2 & 0xFFFF;
+    if (idx >= 0 && idx < self->f334) {
+        if (lo < 0x26) {
+            return self->arr360[idx]->CallC8(arg1, arg2 & 0xFFFFFF);
+        }
+        switch (lo) {
+        case 0x26:
+            return self->arr360[idx]->CallC8(arg1, 0x19);
+        case 0x27:
+            return self->arr360[idx]->CallC8(arg1, 0x1A);
+        }
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F3180);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F3218);
+#endif
 
 #if FW_VERSION == 100
 struct PhXmChild_96C98 {
