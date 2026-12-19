@@ -4354,7 +4354,54 @@ INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0001ED90);
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", _Z13PSJS_ExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_);
 
+#if FW_VERSION == 100
+struct PSJSNativeObj;
+extern "C" s32 func_0002A834(PSJSNativeObj *self, const PSJSContext &ctx, s32 a2, s32 a3, s32 a4, s32 a5, PSJSValue &ret);
+
+struct PSJSObjV_Exec {
+    void **vtable;
+    u8 pad[0x18];
+    s32 unk1C;
+    s32 IsKindOf(void *rtti) {
+        typedef s32 (*Fn)(void *, void *);
+        return ((Fn)vtable[3])(this, rtti);
+    }
+};
+
+struct PSJSStack_Exec {
+    PSJSValue *data;
+    s32 count;
+};
+
+int PSJS_InternalExecFunc(const PSJSContext &ctx, const PSJSValue &fn, PSJSValue &self, int argc, PSJSValue *argv, PSJSValue *ret) {
+    if (*(void **)&ctx != NULL && fn.impl != NULL && fn.impl->type == 9) {
+        PSJSObjV_Exec *obj = (PSJSObjV_Exec *)fn.impl->obj;
+        PSJSObjV_Exec *fobj = (obj && obj->IsKindOf(&D_000FEF60)) ? obj : NULL;
+        if (fobj != NULL) {
+            s32 code = fobj->unk1C;
+            s32 env = func_0001A7E4(*(CtxImpl_1A7E4 **)&ctx, ctx, argc, argv, fn, (ScriptFunc_1A7E4 *)fobj);
+            s32 ok = func_0001B804(&ctx, env, &self, code);
+            char *cimpl = *(char **)&ctx;
+            PSJSStack_Exec *stk = (PSJSStack_Exec *)(cimpl + 0x44);
+            *ret = stk->data[stk->count - 1];
+            func_000212DC((V212 *)stk);
+            func_0001AA40(*(u8 **)&ctx, env);
+            if (ok) return 0;
+            return -1;
+        }
+        PSJSObjV_Exec *nobj = (obj && obj->IsKindOf(&D_000FEDB8)) ? obj : NULL;
+        if (nobj != NULL) {
+            s32 mode = (self.impl && self.impl->type == 9) ? 2 : 1;
+            if (func_0002A834((PSJSNativeObj *)nobj, ctx, (s32)&self, mode, argc, (s32)argv, *ret)) return 0;
+            return -1;
+        }
+    }
+    *ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)0, "Scriptfunc exec error");
+    return -4;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", _Z21PSJS_InternalExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_);
+#endif
 
 extern "C" void func_0001F1E0(void);
 extern "C" void func_0001F1E0(void) { sceKernelWaitSema(*D_0010F1B8, 1, 0); }
