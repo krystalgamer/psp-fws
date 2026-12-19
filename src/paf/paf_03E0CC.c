@@ -422,7 +422,80 @@ s32 func_0004F234(char *p, void *f) {
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0004F270);
+struct ImgInfo_4F270 {
+    s32 f00;
+    s32 f04;
+    s32 f08;
+    s32 f0C;
+    u8 pad10[0x10];
+    s32 f20;
+    s32 f24;
+    s32 f28;
+    s32 f2C;
+};
+struct S10_4F270 {
+    s32 f00;
+    s32 f04;
+    s32 f08;
+};
+struct S20_4F270 {
+    s32 f00;
+    s32 f04;
+    s32 f08;
+    s32 f0C;
+    s32 f10;
+    s32 f14;
+};
+
+extern "C" {
+s32 func_0003F0E8(void *, void *, s32, void *, s32, s32);
+s32 func_0003F4E4(void *, void *, s32, void *, s32, s32);
+}
+
+extern "C" s32 func_0004F270(char *a0, void *a1, s32 a2, struct ImgInfo_4F270 *a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+    SemaLock_4EE70 lock(&D_00138F60);
+    if (a4 == 0 || a5 == 0 || a1 == 0 || a3 == 0) {
+        return 0;
+    }
+    struct S10_4F270 s10;
+    s10.f00 = a4;
+    s10.f04 = a5;
+    s10.f08 = 0;
+    if (func_0003EB5C(a0, &s10, a1, a2, 0, 0) == 0) {
+        func_0004F234(a0, 0);
+        return 0;
+    }
+    struct S20_4F270 s20;
+    s20.f00 = a3->f20;
+    s20.f04 = a3->f24;
+    s20.f08 = a3->f28;
+    s20.f0C = a3->f2C;
+    s20.f10 = 0;
+    s20.f14 = 0;
+    if (s20.f00 == 0 && s20.f04 == 0) {
+        struct S20_4F270 s40;
+        s40.f00 = 0;
+        s40.f04 = 0;
+        s40.f08 = s20.f08;
+        s40.f0C = s20.f0C;
+        s40.f10 = a3->f08;
+        s40.f14 = a3->f0C;
+        if (s40.f08 == s40.f10 && s40.f0C == s40.f14) {
+            if (func_0003F0E8(a0, a1, a2, a3, a6, a7) != 0) {
+                func_0004F234(a0, 0);
+                return 1;
+            }
+            func_0004F234(a0, 0);
+            return 0;
+        }
+    }
+    if (func_0003F4E4(a0, a1, a2, a3, a6, a7) != 0) {
+        func_0004F234(a0, 0);
+        return 1;
+    }
+    func_0004F234(a0, 0);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0004F4A0);
 
