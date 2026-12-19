@@ -1940,7 +1940,7 @@ void func_0000809C(s32 a0, void *arg1);
 M2C_UNK func_000080B4(...);
 void func_0000817C(s32);
 void func_00008274(void *arg0);
-s32 func_000082F8(void *g, s32 a);
+void func_000082F8(void *g, s32 a);
 #if FW_VERSION == 100
 void func_00008434(s32);
 #else

@@ -113,7 +113,61 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FD88);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FDA4);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_000082F8);
+extern const char D_0001FD5C[];
+
+struct V1C_82F8 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20();
+    virtual paf::View *v24();
+};
+struct Sub2C_82F8 {
+    u8 pad[0x10];
+    bool unk10;
+};
+struct Obj82F8 {
+    u8 pad0[0x1C];
+    V1C_82F8 *unk1C;
+    u8 pad20[0xC];
+    Sub2C_82F8 *unk2C;
+    u8 pad30[0x8];
+    paf::PhXmList *unk38;
+};
+
+extern "C" void _ZN3paf8PhXmList8BlinkEndEf(void *, float);
+extern "C" void func_0000372C(paf::PhWidget *, paf::PhTimer *, s32, void *);
+extern "C" void func_000085C4(void *);
+
+void func_000082F8(void *self_, s32 mode) {
+    Obj82F8 *self = (Obj82F8 *) self_;
+    paf::PhWidget *root = (paf::PhWidget *) self->unk1C->v24()->PageRoot(D_0001FD5C);
+    if (root != NULL) {
+        func_00002EE4(root, self, 0);
+    }
+    paf::PhXmList *l = self->unk38;
+    float t = 200.0f;
+    self->unk2C->unk10 = false;
+    l->SetOtherItemAlpha(0.0f, t, 0.0f);
+    _ZN3paf8PhXmList8BlinkEndEf(self->unk38, 10.0f);
+    if (root != NULL) {
+        root->KillTimerCB(0xCA);
+        root->SetInterval(0xCA, 16.0f, func_0000372C, self);
+    }
+    switch ((u32) mode) {
+    case 4:
+        func_00004D94((s32) self);
+        break;
+    case 5:
+        func_000085C4(self);
+        break;
+    case 6:
+        func_00004DD8((s32) self);
+        break;
+    case 7:
+        func_000086DC((s32) self);
+        break;
+    }
+}
 
 extern "C" void func_00008814(s32 arg0, void *arg1, s32 arg2, s32 arg3);
 extern M2C_UNK D_0001FD6C;
