@@ -925,7 +925,199 @@ struct in_ifaddr *ip_rtaddr(struct in_addr dst) {
 #endif
 
 #if FW_VERSION < 151
+#if FW_VERSION == 100
+extern struct sockaddr_in D_0002E7CC __attribute__((aligned(4)));
+void func_000161A0(struct mbuf *m, s32 srcrt);
+
+struct ip_timestamp_15adc {
+    u8 ipt_code;
+    u8 ipt_len;
+    u8 ipt_ptr;
+    u32 ipt_flg:4,
+        ipt_oflw:4;
+} __attribute__((packed));
+
+union mbuf_dat_15adc {
+    struct {
+        struct ifnet *rcvif;
+    } pkthdr;
+    char databuf[16];
+};
+
+s32 func_00015ADC(struct mbuf *m) {
+    struct ip *ip = mtod(m, struct ip *);
+    u8 *cp, *cp0;
+    struct ip_timestamp_15adc *ipt;
+    struct in_ifaddr *ia;
+    s32 opt, optlen, cnt, off, code, type = ICMP_PARAMPROB, forward = 0;
+    struct in_addr dst;
+    u32 ntime;
+
+    dst = ip->ip_dst;
+    cp = (u8 *)(ip + 1);
+    cnt = ((ip->ip_hl_v & 0xF) << 2) - sizeof(struct ip);
+    for (; cnt > 0; cnt -= optlen, cp += optlen) {
+        opt = cp[IPOPT_OPTVAL];
+        if (opt == IPOPT_EOL)
+            break;
+        if (opt == IPOPT_NOP)
+            optlen = 1;
+        else {
+            if (cnt < IPOPT_OLEN + sizeof(*cp)) {
+                code = &cp[IPOPT_OLEN] - (u8 *)ip;
+                goto bad;
+            }
+            optlen = cp[IPOPT_OLEN];
+            if (optlen < IPOPT_OLEN + sizeof(*cp) || optlen > cnt) {
+                code = &cp[IPOPT_OLEN] - (u8 *)ip;
+                goto bad;
+            }
+        }
+        switch (opt) {
+        default:
+            break;
+
+        case 131: /* IPOPT_LSRR */
+        case 137: /* IPOPT_SSRR */
+            if (D_0002E7B8 == 0) {
+                type = ICMP_UNREACH;
+                code = 9; /* ICMP_UNREACH_NET_PROHIB */
+                goto bad;
+            }
+            if (optlen < 2 + sizeof(*cp)) {
+                code = &cp[IPOPT_OLEN] - (u8 *)ip;
+                goto bad;
+            }
+            if ((off = cp[2]) < 4) {
+                code = &cp[2] - (u8 *)ip;
+                goto bad;
+            }
+            D_0002E7CC.sin_addr = ip->ip_dst;
+            ia = ifatoia(ifa_ifwithaddr((struct sockaddr *)&D_0002E7CC));
+            if (ia == 0) {
+                if (opt == 137) {
+                    type = ICMP_UNREACH;
+                    code = 5; /* ICMP_UNREACH_SRCFAIL */
+                    goto bad;
+                }
+                break;
+            }
+            off--;
+            if ((off + sizeof(struct in_addr)) > (u32)optlen) {
+                save_rte(cp, ip->ip_src);
+                break;
+            }
+            bcopy((void *)(cp + off), (void *)&D_0002E7CC.sin_addr, sizeof(D_0002E7CC.sin_addr));
+            if (opt == 137)
+                ia = ifatoia(ifa_ifwithaddr((struct sockaddr *)&D_0002E7CC));
+            else
+                ia = ip_rtaddr(D_0002E7CC.sin_addr);
+            if (ia == 0) {
+                type = ICMP_UNREACH;
+                code = 5;
+                goto bad;
+            }
+            ip->ip_dst = D_0002E7CC.sin_addr;
+            bcopy((void *)&ia->ia_addr.sin_addr, (void *)(cp + off), sizeof(struct in_addr));
+            cp[2] += sizeof(struct in_addr);
+            forward = !IN_MULTICAST(ip->ip_dst.s_addr);
+            break;
+
+        case IPOPT_RR:
+            if (optlen < 2 + sizeof(*cp)) {
+                code = &cp[IPOPT_OLEN] - (u8 *)ip;
+                goto bad;
+            }
+            if ((off = cp[2]) < 4) {
+                code = &cp[2] - (u8 *)ip;
+                goto bad;
+            }
+            off--;
+            if ((off + sizeof(struct in_addr)) > (u32)optlen)
+                break;
+            bcopy((void *)&ip->ip_dst, (void *)&D_0002E7CC.sin_addr, sizeof(D_0002E7CC.sin_addr));
+            if ((ia = ifatoia(ifa_ifwithaddr((struct sockaddr *)&D_0002E7CC))) == NULL &&
+                (ia = ip_rtaddr(D_0002E7CC.sin_addr)) == NULL) {
+                type = ICMP_UNREACH;
+                code = 1; /* ICMP_UNREACH_HOST */
+                goto bad;
+            }
+            bcopy((void *)&ia->ia_addr.sin_addr, (void *)(cp + off), sizeof(struct in_addr));
+            cp[2] += sizeof(struct in_addr);
+            break;
+
+        case IPOPT_TS:
+            code = cp - (u8 *)ip;
+            ipt = (struct ip_timestamp_15adc *)cp;
+            if (ipt->ipt_len < 4 || ipt->ipt_len > 40) {
+                code = (u8 *)&ipt->ipt_len - (u8 *)ip;
+                goto bad;
+            }
+            if (ipt->ipt_ptr < 5) {
+                code = (u8 *)&ipt->ipt_ptr - (u8 *)ip;
+                goto bad;
+            }
+            if (ipt->ipt_ptr > ipt->ipt_len - sizeof(s32)) {
+                if (++ipt->ipt_oflw == 0) {
+                    code = (u8 *)&ipt->ipt_ptr - (u8 *)ip;
+                    goto bad;
+                }
+                break;
+            }
+            cp0 = (cp + ipt->ipt_ptr - 1);
+            switch (ipt->ipt_flg) {
+            case 0:
+                break;
+            case 1:
+                if (ipt->ipt_ptr - 1 + sizeof(u32) + sizeof(struct in_addr) > ipt->ipt_len) {
+                    code = (u8 *)&ipt->ipt_ptr - (u8 *)ip;
+                    goto bad;
+                }
+                D_0002E7CC.sin_addr = dst;
+                ia = ifatoia(ifaof_ifpforaddr((struct sockaddr *)&D_0002E7CC, ((union mbuf_dat_15adc *)&m->m_pkthdr)->pkthdr.rcvif));
+                if (ia == 0)
+                    continue;
+                bcopy(&ia->ia_addr.sin_addr, cp0, sizeof(struct in_addr));
+                ipt->ipt_ptr += sizeof(struct in_addr);
+                break;
+            case 3:
+                if (ipt->ipt_ptr - 1 + sizeof(u32) + sizeof(struct in_addr) > ipt->ipt_len) {
+                    code = (u8 *)&ipt->ipt_ptr - (u8 *)ip;
+                    goto bad;
+                }
+                bcopy(cp0, &D_0002E7CC.sin_addr, sizeof(struct in_addr));
+                if (ifatoia(ifa_ifwithaddr((struct sockaddr *)&D_0002E7CC)) == NULL)
+                    continue;
+                ipt->ipt_ptr += sizeof(struct in_addr);
+                break;
+            default:
+                code = (u8 *)&ipt->ipt_ptr - (u8 *)ip + 1;
+                goto bad;
+            }
+            ntime = iptime();
+            cp0 = (u8 *)&ntime;
+            bcopy(cp0, (void *)((u8 *)cp + ipt->ipt_ptr - 1), sizeof(u32));
+            ipt->ipt_ptr += sizeof(u32);
+        }
+    }
+    if (forward) {
+        if (D_0002E7B4 == 0) {
+            type = ICMP_UNREACH;
+            code = 5;
+            goto bad;
+        }
+        func_000161A0(m, 1);
+        return 1;
+    }
+    return 0;
+bad:
+    icmp_error(m, type, code, 0, 0);
+    D_0002D960.ips_badoptions++;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00015ADC);
+#endif
 
 struct in_ifaddr *ip_rtaddr(struct in_addr dst) {
     struct sockaddr_in *sin;

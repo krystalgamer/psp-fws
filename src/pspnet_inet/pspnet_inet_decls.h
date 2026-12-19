@@ -3218,7 +3218,7 @@ struct ifqueue *sceNetInet_lib_D7928A6D(void);
 void sceNetMAdj(struct mbuf *mp, s32 req_len);
 void sceNetMCat(struct mbuf *m, struct mbuf *n);
 void sceNetMCopyback(struct mbuf *m0, s32 off, s32 len, char *cp);
-s32 sceNetMCopydata(struct mbuf *m, s32 off, s32 len, void *cp);
+void sceNetMCopydata(struct mbuf *m, s32 off, s32 len, void *cp);
 struct mbuf *sceNetMCopym(struct mbuf *m, s32 off, s32 len, s32 wait);
 struct mbuf *sceNetMFree(struct mbuf *m);
 void sceNetMFreem(struct mbuf *m);
