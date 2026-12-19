@@ -247,7 +247,74 @@ extern "C" Mat4T func_00119F78(const Mat4Ops &m) {
     return Mat4T(m.r0.x, m.r1.x, m.r2.x, m.r3.x, m.r0.y, m.r1.y, m.r2.y, m.r3.y, m.r0.z, m.r1.z, m.r2.z, m.r3.z, m.r0.w, m.r1.w, m.r2.w, m.r3.w);
 }
 
+#if FW_VERSION == 100
+struct Row4_11A00C {
+    float x, y, z, w;
+    inline float &operator[](s32 j) { return (&x)[j]; }
+    inline const float &operator[](s32 j) const { return (&x)[j]; }
+};
+
+struct Mat4_11A00C {
+    Row4_11A00C r[4];
+    inline Row4_11A00C &operator[](s32 i) { return r[i]; }
+    inline const Row4_11A00C &operator[](s32 i) const { return r[i]; }
+};
+
+extern "C" Mat4_11A00C func_0011A00C(const Mat4_11A00C &self) {
+    float a[4][4];
+    float inv[4][4];
+    float pivot = 0.0f;
+    s32 i, j, k;
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            a[i][j] = self[i][j];
+            inv[i][j] = (i == j) ? 1.0f : 0.0f;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        for (j = i; j < 4; j++) {
+            pivot = a[j][i];
+            if (pivot != 0.0f) break;
+        }
+        if (j == 4) {
+            return *(const Mat4_11A00C *)func_0011A570();
+        }
+        if (j != i) {
+            for (k = 0; k < 4; k++) {
+                float t = a[i][k];
+                a[i][k] = a[j][k];
+                a[j][k] = t;
+                t = inv[i][k];
+                inv[i][k] = inv[j][k];
+                inv[j][k] = t;
+            }
+        }
+        for (j = 0; j < 4; j++) {
+            if (j == i) a[i][j] = 1.0f;
+            if (j > i) a[i][j] /= pivot;
+            inv[i][j] /= pivot;
+        }
+        for (j = 0; j < 4; j++) {
+            if (j == i) continue;
+            pivot = a[j][i];
+            for (k = 0; k < 4; k++) {
+                if (k == i) a[j][k] = 0.0f;
+                if (k > i) a[j][k] -= a[i][k] * pivot;
+                inv[j][k] -= inv[i][k] * pivot;
+            }
+        }
+    }
+    Mat4_11A00C out;
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            out[i][j] = inv[i][j];
+        }
+    }
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011A00C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011A2F0);
 
