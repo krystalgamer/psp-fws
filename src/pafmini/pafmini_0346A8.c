@@ -137,7 +137,103 @@ extern "C" s32 func_0003483C(void) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003483C);
 #endif
 
+#if FW_VERSION == 100
+struct HprmMap_34898 {
+    s32 a;
+    s32 b;
+};
+
+extern HprmMap_34898 D_0010E5E8[6];
+extern s32 D_0010E61C[4];
+extern float D_0010E618;
+extern "C" void func_00048908(s32, s32, s32, u32, u32);
+
+extern "C" s32 func_00034898(s32 *arg0) {
+    if (D_000E1684 != 0) {
+        return 1;
+    }
+    u32 mods = 0;
+    u32 buttons = 0;
+    u32 i;
+    if (D_000E165C != 0) {
+        buttons = ((u32 (*)(void))D_000E165C)();
+    }
+    D_000E1664 = buttons;
+    if (arg0 != 0 && *arg0 == 0) {
+        return 1;
+    }
+    for (i = 0; i < 6; i++) {
+        u32 m = (u32)D_0010E5E8[i].b;
+        if (buttons & m) {
+            for (u32 j = 0; j < 4; j++) {
+                if (D_0010E5E8[i].a == D_0010E61C[j]) {
+                    mods |= (1 << j);
+                    buttons &= ~m;
+                    break;
+                }
+            }
+        }
+    }
+    {
+        u32 rel, press, held, mask;
+        rel = ~buttons & D_000E1668;
+        if (rel != 0) {
+            for (i = 0; i < 6; i++) {
+                mask = (u32)D_0010E5E8[i].b;
+                if (rel & mask) {
+                    func_00048908(0x12, 0, 2, mods, (u32)D_0010E5E8[i].a);
+                    D_000E1668 &= ~mask;
+                    ((float *)D_000E166C)[i] = 0.0f;
+                    goto key_sent;
+                }
+            }
+        }
+        press = buttons & ~D_000E1668;
+        if (press != 0) {
+            for (i = 0; i < 6; i++) {
+                mask = (u32)D_0010E5E8[i].b;
+                if (press & mask) {
+                    func_00048908(0x11, 0, 2, mods, (u32)D_0010E5E8[i].a);
+                    D_000E1668 |= mask;
+                    ((float *)D_000E166C)[i] = -1.0f;
+                    goto key_sent;
+                }
+            }
+        }
+        held = buttons & D_000E1668;
+        if (held != 0) {
+            for (i = 0; i < 6; i++) {
+                if (held & (u32)D_0010E5E8[i].b) {
+                    if (((float *)D_000E166C)[i] < 0.0f) {
+                        ((float *)D_000E166C)[i] -= D_0010E618;
+                        if (((float *)D_000E166C)[i] <= -200.0f) {
+                            func_00048908(0x11, 0, 2, mods | 0x80, (u32)D_0010E5E8[i].a);
+                            ((float *)D_000E166C)[i] = 0.0f;
+                            goto key_sent;
+                        }
+                    } else {
+                        ((float *)D_000E166C)[i] += D_0010E618;
+                        if (((float *)D_000E166C)[i] >= 49.9f) {
+                            func_00048908(0x11, 0, 2, mods | 0x80, (u32)D_0010E5E8[i].a);
+                            ((float *)D_000E166C)[i] = 0.0f;
+                            goto key_sent;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    goto done;
+key_sent:
+    if (arg0 != 0) {
+        *arg0 = 0;
+    }
+done:
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00034898);
+#endif
 
 s32 func_00034B84(void) {
     return 1;
@@ -241,7 +337,49 @@ void paf::SetFormatStringCallback(wchar_t const *(*arg0)(wchar_t)) {
     D_000E1688 = (s32) arg0;
 }
 
+#if FW_VERSION == 100
+struct Vec_35168;
+extern "C" {
+void func_0003504C(Vec_35168 *);
+void func_0000A9DC(void *, const void *, u32, u32);
+u32 func_0000AA38(const void *, const char *, u32, u32);
+}
+
+struct Str_8D3B {
+    const char *data;
+    u32 len;
+    Str_8D3B() {}
+    ~Str_8D3B() { ((void (*)(void *))func_000021EC)(this); }
+};
+
+struct VecStr_8D3B {
+    void *data;
+    u32 size;
+};
+
+extern "C" void scePaf_8D3B3587(VecStr_8D3B *out, const Str_8D3B *src, const Str_8D3B *delim, u32 maxParts) {
+    func_0003504C((Vec_35168 *)out);
+    u32 pos = 0;
+    u32 cur = 0;
+    u32 found;
+    while (out->size + 1 < maxParts && (found = func_0000AA38(src, delim->data, cur, delim->len)) != (u32)-1) {
+        {
+            Str_8D3B sub;
+            func_0000A9DC(&sub, src, pos, found - pos);
+            ((void (*)(void *, const void *))func_000350D4)(out, &sub);
+        }
+        pos = found + delim->len;
+        cur = pos;
+    }
+    {
+        Str_8D3B sub;
+        func_0000A9DC(&sub, src, pos, src->len - pos);
+        ((void (*)(void *, const void *))func_000350D4)(out, &sub);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", scePaf_8D3B3587);
+#endif
 
 #if FW_VERSION == 100
 struct Ss_34EA4 { u16 *d; s32 n; };
@@ -1480,7 +1618,77 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000559E8);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhSPrim6RenderEPKNS_8PhWidgetERK4vec4);
 
+#if FW_VERSION == 100
+extern "C" {
+vec4 func_000A4B28(void *, vec4 *);
+void sceGumPushMatrix(void);
+void sceGumPopMatrix(void);
+void sceGumStoreMatrix(void *);
+void sceGuSpriteMode(s32, s32, s32, s32);
+void sceGuDrawSprite(s32, s32, s32, s32, s32, s32, s32);
+}
+
+struct Tex_SP {
+    u8 pad[0x18];
+    s32 w18;
+    s32 h1C;
+};
+
+struct SPrim_SP {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28();
+    virtual void v2C(const paf::PhWidget *);
+    u32 flags04;
+    void *render08;
+    u8 b0C;
+    u8 pad0D[3];
+    float alpha10;
+    u8 pad14[0x1C];
+    vec4 size30;
+    vec4 col40;
+    vec4 uv50;
+    u8 pad60[4];
+    Tex_SP *tex64;
+};
+
+extern "C" s32 _ZN3paf7PhSPrim6SpriteEPKNS_8PhWidgetEiiRK4vec4(SPrim_SP *self, const paf::PhWidget *w, s32 scrW, s32 scrH, const vec4 &inCol) {
+    if (!self->b0C) {
+        return 1;
+    }
+    vec4 col = func_000A4B28((void *)&inCol, &self->col40);
+    col.w *= self->alpha10;
+    if (col.w < 0.03f) {
+        return 1;
+    }
+    u32 abgr = (s32)(col.x * 255.0f);
+    abgr |= ((s32)(col.y * 255.0f) << 8);
+    abgr |= ((s32)(col.z * 255.0f) << 16);
+    abgr |= ((s32)(col.w * 255.0f) << 24);
+    func_000F6390(abgr);
+    if (((s32 (*)(void *, void *))func_0003D330)(self->render08, &self->tex64) == 0) {
+        return -1;
+    }
+    sceGumPushMatrix();
+    self->v2C(w);
+    float mat[16];
+    sceGumStoreMatrix(mat);
+    vec4 pt(-0.5f, 0.5f, 0.0f, 1.0f);
+    vec4 out;
+    ((void (*)(vec4 *, const void *, const vec4 *))func_0008B328)(&out, mat, &pt);
+    pt = out;
+    float tw = (float)self->tex64->w18;
+    float th = (float)self->tex64->h1C;
+    s32 u0 = (s32)(tw * self->uv50.x);
+    s32 v0 = (s32)(th * self->uv50.y);
+    sceGuSpriteMode((s32)(tw * self->uv50.z), (s32)(th * self->uv50.w), (s32)self->size30.x, (s32)self->size30.y);
+    sceGuDrawSprite((s32)pt.x + scrW / 2, (s32)(-pt.y) + scrH / 2, (s32)pt.z, u0, v0, 0, 0);
+    sceGumPopMatrix();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhSPrim6SpriteEPKNS_8PhWidgetEiiRK4vec4);
+#endif
 
 #if FW_VERSION == 100
 struct R0003DD14 { float a, b, c, d[3], pad[2]; };

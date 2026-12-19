@@ -1,3 +1,4 @@
+/* compiler[100]: 1.5.1 */
 /* cflags[100]: -O2 -fno-exceptions -fno-rtti -fpermissive -fno-merge-constants */
 /* lang: c++ */
 #include "common.h"
@@ -17,7 +18,115 @@ s32 func_000CEE18(struct PafDequeOwner *p, s32 idx, s32 a) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_CEE18", func_000CEF14);
+extern "C" float func_0010A634(float);
+extern "C" float sce_paf_private_floorf(float);
+extern "C" u32 func_00079CAC(void *, u32, u32, u32 *);
+extern "C" void func_0007A73C(void *, u32, s32);
+
+struct WStr_CEF {
+    u16 *p;
+    u32 len;
+    inline const u16 &at(u32 i) const { return p[i]; }
+    inline u32 size() const { return len; }
+};
+
+struct Deq_CEF {
+    u32 count;
+    u32 unk4;
+    u8 **blocks;
+    inline void *at(s32 idx) {
+        return (void *)(blocks[idx >> 3] + (idx & 7) * 0x70);
+    }
+    inline u32 size() const { return count; }
+};
+
+struct Text_CEF14 {
+    u8 pad00[0x34];
+    WStr_CEF str;
+    u8 pad3C[0x18];
+    float f54;
+    u8 pad58[0x20];
+    float f78;
+    u8 pad7C[0xA4];
+    float f120;
+    u8 pad124[0xC];
+    float f130;
+    float f134;
+    u8 pad138[0xA];
+    s16 f142;
+    u8 pad144[0x8];
+    float f14C;
+    float f150;
+    float f154;
+    u8 pad158[0x14];
+    Deq_CEF dq;
+    u8 pad178[0xC];
+    u32 f184;
+    u8 f188;
+};
+
+extern "C" void func_000CEF14(Text_CEF14 *self) {
+    float scale = self->f54;
+    if (0.0f < scale) {
+        if (self->f184 & 1) {
+            u32 maxW = (u32)func_0010A634(self->f120 / scale);
+            s16 attr = self->f142;
+            u32 pos = 0;
+            u32 maxLineW = 0;
+            u32 flags = (u8)attr;
+            u32 lineW = (attr & 0x10) ? 0 : maxW;
+            self->f134 = 0.0f;
+
+            s32 lineIdx = 0;
+            do {
+                if (self->dq.size() < (u32)(lineIdx + 1)) {
+                    func_000D1098((PafDequeRef *)&self->dq, lineIdx + 1, (PafDequeOwner *)self);
+                }
+                u32 outW;
+                u32 nextPos = func_00079CAC(self->dq.at(lineIdx), pos, lineW, &outW);
+                if (nextPos == pos && pos != 0 && self->str.at(pos - 1) != 0x0A) {
+                    break;
+                }
+                lineIdx++;
+                self->f134 += self->f154;
+                if (maxLineW < outW) {
+                    maxLineW = outW;
+                }
+                if (nextPos == pos) {
+                    break;
+                }
+                if (self->f188 != 0) {
+                    break;
+                }
+                pos = nextPos;
+            } while (pos <= self->str.size());
+
+            func_000D1098((PafDequeRef *)&self->dq, lineIdx, (PafDequeOwner *)self);
+            self->f130 = (float)maxLineW * 0.015625f * scale;
+            if (self->dq.size() >= 2) {
+                self->f134 += (float)(self->dq.size() - 1) * self->f78;
+            }
+            if (flags & 0x10) {
+                maxW = (maxLineW + 0x3F) >> 6;
+            }
+            if (flags & 0x20) {
+                for (u32 i = 0; self->f188 == 0 && i < self->dq.size(); i++) {
+                    func_0007A73C(self->dq.at(i), maxW, 1);
+                }
+            } else {
+                u32 first = (u32)sce_paf_private_floorf(self->f14C);
+                u32 vis = (u32)func_0010A634(self->f150);
+                u32 endLine = first + vis;
+                if (endLine > self->dq.size()) {
+                    endLine = self->dq.size();
+                }
+                for (u32 i = 0; self->f188 == 0 && i < self->dq.size(); i++) {
+                    func_0007A73C(self->dq.at(i), maxW, ((float)i >= self->f14C) & (i < endLine));
+                }
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_CEE18", func_000CF368);
 

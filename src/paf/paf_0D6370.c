@@ -439,11 +439,39 @@ extern "C" void *_ZN3paf8PhWidget9FindChildEPKci(void *self_raw, const char *nam
     }
     return 0;
 }
+
+extern "C" paf::PhWidget *func_000D71B8(paf::PhWidget *self_raw, paf::PhWidget *target, s32 mode) {
+    Widget_FC *self = (Widget_FC *)self_raw;
+    WIter_FC it = self->children1D8.begin();
+    if (mode == 2) {
+        for (; it != self->children1D8.end(); it++) {
+            if ((void *)*it == (void *)target && (*it)->f1FC == 0) {
+                return (paf::PhWidget *)*it;
+            }
+        }
+        return 0;
+    }
+    for (; it != self->children1D8.end(); it++) {
+        if ((*it)->f1FC != 0) {
+            continue;
+        }
+        if ((void *)*it == (void *)target) {
+            return (paf::PhWidget *)*it;
+        }
+        paf::PhWidget *res = func_000D71B8((paf::PhWidget *)*it, target, mode);
+        if (res != 0) {
+            if (mode == 0) {
+                return res;
+            }
+            return (paf::PhWidget *)*it;
+        }
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget9FindChildEPKci);
-#endif
-
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D71B8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget15ReorderChildrenEPKS0_S2_i);
 

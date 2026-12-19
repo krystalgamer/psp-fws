@@ -528,7 +528,103 @@ extern "C" s32 func_000B8F38(void) {
 INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B8F38);
 #endif
 
+#if FW_VERSION == 100
+struct HprmMap_B8F94 {
+    s32 a;
+    s32 b;
+};
+
+extern s32 D_001A52D4;
+extern HprmMap_B8F94 D_00138118[6];
+extern s32 D_0013814C[4];
+extern float D_00138148;
+
+extern "C" s32 func_000B8F94(s32 *arg0) {
+    if (D_001A52FC != 0) {
+        return 1;
+    }
+    u32 mods = 0;
+    u32 buttons = 0;
+    u32 i;
+    if (D_001A52D4 != 0) {
+        buttons = ((u32 (*)(void))D_001A52D4)();
+    }
+    D_001A52DC = buttons;
+    if (arg0 != 0 && *arg0 == 0) {
+        return 1;
+    }
+    for (i = 0; i < 6; i++) {
+        u32 m = (u32)D_00138118[i].b;
+        if (buttons & m) {
+            for (u32 j = 0; j < 4; j++) {
+                if (D_00138118[i].a == D_0013814C[j]) {
+                    mods |= (1 << j);
+                    buttons &= ~m;
+                    break;
+                }
+            }
+        }
+    }
+    {
+        u32 rel, press, held, mask;
+        rel = ~buttons & D_001A52E0;
+        if (rel != 0) {
+            for (i = 0; i < 6; i++) {
+                mask = (u32)D_00138118[i].b;
+                if (rel & mask) {
+                    func_000CD048(0x12, 0, 2, mods, (u32)D_00138118[i].a);
+                    D_001A52E0 &= ~mask;
+                    ((float *)D_001A52E4)[i] = 0.0f;
+                    goto key_sent;
+                }
+            }
+        }
+        press = buttons & ~D_001A52E0;
+        if (press != 0) {
+            for (i = 0; i < 6; i++) {
+                mask = (u32)D_00138118[i].b;
+                if (press & mask) {
+                    func_000CD048(0x11, 0, 2, mods, (u32)D_00138118[i].a);
+                    D_001A52E0 |= mask;
+                    ((float *)D_001A52E4)[i] = -1.0f;
+                    goto key_sent;
+                }
+            }
+        }
+        held = buttons & D_001A52E0;
+        if (held != 0) {
+            for (i = 0; i < 6; i++) {
+                if (held & (u32)D_00138118[i].b) {
+                    if (((float *)D_001A52E4)[i] < 0.0f) {
+                        ((float *)D_001A52E4)[i] -= D_00138148;
+                        if (((float *)D_001A52E4)[i] <= -200.0f) {
+                            func_000CD048(0x11, 0, 2, mods | 0x80, (u32)D_00138118[i].a);
+                            ((float *)D_001A52E4)[i] = 0.0f;
+                            goto key_sent;
+                        }
+                    } else {
+                        ((float *)D_001A52E4)[i] += D_00138148;
+                        if (((float *)D_001A52E4)[i] >= 49.9f) {
+                            func_000CD048(0x11, 0, 2, mods | 0x80, (u32)D_00138118[i].a);
+                            ((float *)D_001A52E4)[i] = 0.0f;
+                            goto key_sent;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    goto done;
+key_sent:
+    if (arg0 != 0) {
+        *arg0 = 0;
+    }
+done:
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B8F94);
+#endif
 
 s32 func_000B9280(void) {
     return 1;
@@ -632,7 +728,49 @@ void paf::SetFormatStringCallback(wchar_t const *(*arg0)(wchar_t)) {
     D_001A5300 = (s32) arg0;
 }
 
+#if FW_VERSION == 100
+struct VecClr_B9748;
+extern "C" {
+void func_000B9748(VecClr_B9748 *);
+void func_0000C5A4(void *, const void *, u32, u32);
+u32 func_0000C600(const void *, const char *, u32, u32);
+}
+
+struct Str_8D3B {
+    const char *data;
+    u32 len;
+    Str_8D3B() {}
+    ~Str_8D3B() { ((void (*)(void *))func_00001DB4)(this); }
+};
+
+struct VecStr_8D3B {
+    void *data;
+    u32 size;
+};
+
+extern "C" void scePaf_8D3B3587(VecStr_8D3B *out, const Str_8D3B *src, const Str_8D3B *delim, u32 maxParts) {
+    func_000B9748((VecClr_B9748 *)out);
+    u32 pos = 0;
+    u32 cur = 0;
+    u32 found;
+    while (out->size + 1 < maxParts && (found = func_0000C600(src, delim->data, cur, delim->len)) != (u32)-1) {
+        {
+            Str_8D3B sub;
+            func_0000C5A4(&sub, src, pos, found - pos);
+            ((void (*)(void *, const void *))func_000B97D0)(out, &sub);
+        }
+        pos = found + delim->len;
+        cur = pos;
+    }
+    {
+        Str_8D3B sub;
+        func_0000C5A4(&sub, src, pos, src->len - pos);
+        ((void (*)(void *, const void *))func_000B97D0)(out, &sub);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B8224", scePaf_8D3B3587);
+#endif
 
 #if FW_VERSION == 100
 struct Ss_B95A0 { u16 *d; s32 n; };
