@@ -216,7 +216,48 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004298C);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_000429D4);
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION == 100
+struct Sub84_42AF8 {
+    u8 pad0[0x1C];
+    s32 entries[1];
+};
+
+struct Obj42AF8 {
+    u8 pad0[0xC];
+    s32 f0C;
+    u8 pad10[0x74];
+    Sub84_42AF8 *f84;
+};
+
+extern "C" s32 func_00042C0C(s32, u32, u32 = 0);
+
+extern "C" s32 func_00042AF8(s32 a0, u32 tag, s32 idx) {
+    Obj42AF8 *self = (Obj42AF8 *)a0;
+    if (self == 0) {
+        return 0x5001;
+    }
+    switch (tag) {
+    case 0x6D766864:
+        if (self->f0C != 0) return 0;
+        break;
+    case 0x6D766578:
+        if (self->f84 != 0) return 0;
+        break;
+    case 0x7472616B:
+        if (func_00042278((s32)self, idx) != 0) return 0;
+        break;
+    case 0x74726578:
+        if (self->f84 != 0 && self->f84->entries[idx] != 0) return 0;
+        break;
+    default:
+        if (func_00042278((s32)self, idx) != 0) {
+            if (func_00042C0C(func_00042278((s32)self, idx), tag, idx) == 0) return 0;
+        }
+        break;
+    }
+    return 0x5001;
+}
+#elif FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00042AF8);
 #endif
 
@@ -228,7 +269,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0002BAAC);
 #if FW_VERSION == 100
 extern "C" s32 func_00042CD8(s32, u32);
 
-extern "C" s32 func_00042C0C(s32 a0, u32 a1) {
+extern "C" s32 func_00042C0C(s32 a0, u32 a1, u32 a2) {
     s32 v;
     s32 r;
     switch (a1) {
@@ -300,7 +341,7 @@ extern "C" s32 func_00042CD8(s32 a0, u32 a1) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_000350F8(s32, u32);
+extern "C" s32 func_000350F8(s32, u32, u32);
 
 struct Obj42D58 {
     u8 pad0[8];
@@ -341,7 +382,7 @@ extern "C" s32 func_00042D58(s32 a0_, s32 a1_) {
         goto blk;
     default:
         r = 0;
-        v = func_000350F8((s32)&a0->stbl, a1);
+        v = ((s32 (*)(s32, u32))func_000350F8)((s32)&a0->stbl, a1);
         if (v != 0) r = 0x5001;
         break;
     }
@@ -352,7 +393,65 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00042D58);
 #endif
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+struct Entry350F8 {
+    s32 f00;
+    u32 f04;
+    u8 pad08[0x2C];
+};
+
+struct Obj350F8 {
+    u8 pad0[8];
+    s32 f08;
+    u8 padC[8];
+    u32 f14;
+    s32 pad18;
+    Entry350F8 *f1C;
+    s32 pad20;
+    s32 f24;
+    u8 pad28[0x20];
+    s32 f48;
+    u8 pad4C[0x20];
+    s32 f6C;
+    u8 pad70[0x24];
+    u32 f94;
+    u8 pad98[0x1C];
+    s32 fB4;
+    u8 padB8[0x20];
+    s32 fD8;
+};
+
+extern "C" s32 func_000350F8(s32 a0, u32 tag, u32 idx) {
+    Obj350F8 *self = (Obj350F8 *)a0;
+    switch (tag) {
+    case 0x63747473:
+        if (self->fD8 != 0) return 0;
+        break;
+    case 0x6D703476:
+        if (idx < self->f14 && self->f1C[idx].f04 == tag) return 0;
+        break;
+    case 0x7374636F:
+        if (self->fB4 != 0) return 0;
+        break;
+    case 0x73747363:
+        if (self->f6C != 0) return 0;
+        break;
+    case 0x73747364:
+        if (self->f08 != 0) return 0;
+        break;
+    case 0x73747373:
+        if (self->f48 != 0) return 0;
+        break;
+    case 0x7374737A:
+        if (self->f94 == tag) return 0;
+        break;
+    case 0x73747473:
+        if (self->f24 != 0) return 0;
+        break;
+    }
+    return 0x5001;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_000350F8);
 #endif
 
