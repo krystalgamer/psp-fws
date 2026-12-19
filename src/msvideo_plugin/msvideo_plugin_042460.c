@@ -4651,7 +4651,72 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004ECE0);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+struct Out4EEB4 {
+    s32 f00;
+    s32 f04;
+    s32 err8;
+};
+
+struct Obj4EEB4 {
+    s32 f00;
+    s32 f04;
+    u32 numTracks8;
+    s32 f0C;
+    u8 pad10[0x74];
+    s32 f84;
+    u8 pad88[0xC];
+    s32 f94;
+};
+
+struct Ctx4F16C;
+extern "C" void func_0004F16C(s32 *, Ctx4F16C *);
+extern "C" s32 func_0003F238(s32, s32);
+extern "C" s32 func_000505B0(s32 *, void *);
+
+extern "C" s32 func_0004EEB4(s32 a0, s32 a1) {
+    Obj4EEB4 *self = (Obj4EEB4 *)a0;
+    Out4EEB4 *out = (Out4EEB4 *)a1;
+    out->err8 = 0;
+    if (self == 0) {
+        return 0x5001;
+    }
+    func_00059318(self->f00, (s32)out);
+    func_00059318(self->f04, (s32)out);
+    if (self->f0C != 0) {
+        func_0004EFEC((s32)&self->f0C, (s32)out);
+        if (out->err8 != 0) {
+            return 0x5001;
+        }
+    }
+    for (u32 i = 0; i < self->numTracks8; i++) {
+        if (func_00042278((s32)self, i) != 0) {
+            func_0004F16C((s32 *)func_00042278((s32)self, i), (Ctx4F16C *)out);
+            if (out->err8 != 0) {
+                return 0x5001;
+            }
+        }
+    }
+    if (self->f84 != 0) {
+        func_0003F238(self->f84, (s32)out);
+        if (out->err8 != 0) {
+            return 0x5001;
+        }
+    }
+    if (self->f94 != 0) {
+        func_000505B0((s32 *)self->f94, (void *)out);
+        if (out->err8 != 0) {
+            return 0x5001;
+        }
+    }
+    if (out->err8 != 0) {
+        return 0x5001;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004EEB4);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
