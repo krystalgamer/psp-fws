@@ -3934,7 +3934,57 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004BBA8);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004BC84);
 
+#if FW_VERSION == 100
+struct Sub108_4BD80 {
+    u32 f00;
+    u32 f04;
+};
+
+struct Obj4BD80 {
+    u8 pad0[0xC4];
+    u32 fC4;
+    u8 padC8[0x40];
+    Sub108_4BD80 *f108;
+};
+
+extern "C" s32 func_0004BD80(s32 a0, s32 a1, s32 a2) {
+    Obj4BD80 *self = (Obj4BD80 *)a0;
+    u32 pos = (u32)a1;
+    s32 allowSeek = a2;
+    Sub108_4BD80 *s = self->f108;
+    if (s == 0) {
+        return 7;
+    }
+    u32 start = s->f04;
+    u32 end = start + self->fC4;
+    if ((pos >= start) & (pos < end)) {
+        return 0;
+    }
+    if (allowSeek == 0) {
+        return 2;
+    }
+    if (pos < start) {
+        func_0003AF68((Obj3AF68 *)self);
+    }
+    while (1) {
+        s = self->f108;
+        start = s->f04;
+        end = start + self->fC4;
+        if ((pos >= start) & (pos < end)) {
+            return 0;
+        }
+        s32 r = func_0003BB74((s32)self);
+        if (r != 0) {
+            if (r == 0x5010) {
+                return 0x100E;
+            }
+            return r;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004BD80);
+#endif
 
 #if FW_VERSION == 100
 struct Sub108_4BE54 {
