@@ -577,7 +577,89 @@ done:
     return error;
 }
 
+#if FW_VERSION == 100
+union mbuf_pkthdr_bpf {
+    struct {
+        struct ifnet *rcvif;
+        s32 len;
+        void *aux;
+    } pkthdr;
+    char databuf[16];
+};
+#define MPKTHDR_BPF(m) (((union mbuf_pkthdr_bpf *)&(m)->m_pkthdr)->pkthdr)
+
+s32 bpfwrite(s32 minor, struct uio *uio) {
+    struct bpf_d *d = &D_0000BC14[minor];
+    struct ifnet *ifp;
+    struct mbuf *m;
+    s32 error, s;
+    u32 len;
+
+    if (d->bd_bif == NULL) {
+        return 6;
+    }
+    ifp = d->bd_bif->bif_ifp;
+    len = uio->uio_resid;
+    if (len == 0) {
+        return 0;
+    }
+    m = sceNetMallocInternal(0x100);
+    if (m == NULL) {
+        return 0x69;
+    }
+    m->m_type = 1;
+    m->m_data = (u8 *)&m->m_ext;
+    m->m_flags = M_PKTHDR;
+    m->m_next = NULL;
+    m->m_nextpkt = NULL;
+    MPKTHDR_BPF(m).aux = NULL;
+    MPKTHDR_BPF(m).rcvif = NULL;
+    MPKTHDR_BPF(m).len = len;
+    if (len > 0xD0) {
+        m->m_ext.ext_buf = sceNetMallocInternal(MCLBYTES);
+        if (m->m_ext.ext_buf == NULL) {
+            m->m_ext.ext_buf = sceNetMallocInternal(MCLBYTES);
+        }
+        if (m->m_ext.ext_buf != NULL) {
+            m->m_data = m->m_ext.ext_buf;
+            m->m_flags |= (M_EXT | 8);
+            m->m_ext.ext_size = MCLBYTES;
+            m->m_ext.ext_free = NULL;
+            m->m_ext.ext_arg = NULL;
+            m->m_ext.ext_prevref = m;
+            m->m_ext.ext_nextref = m;
+        }
+        if (!(m->m_flags & M_EXT)) {
+            error = 0x69;
+            goto bad;
+        }
+    }
+    error = _sce_pspnet_uiomove(m->m_data, len, uio);
+    if (error != 0) {
+        goto bad;
+    }
+    m->m_len = len;
+    s = _sce_pspnet_spllock();
+    if (IF_QFULL(&ifp->if_snd)) {
+        error = 0x69;
+        _sce_pspnet_splunlock(s);
+        goto bad;
+    }
+    ifp->if_obytes += MPKTHDR_BPF(m).len;
+    IF_ENQUEUE(&ifp->if_snd, m);
+    if (!(ifp->if_flags & IFF_OACTIVE)) {
+        (*ifp->if_start)(ifp);
+    }
+    _sce_pspnet_splunlock(s);
+    return 0;
+bad:
+    sceNetMFreem(m);
+    return error;
+}
+#undef MPKTHDR_BPF
+#else
 INCLUDE_ASM("nonmatchings/pspnet_bpf", bpfwrite);
+#endif
 
 s32 bpfioctl(s32 minor, u32 cmd, void *addr) {
     struct bpf_d *d = &D_0000BC14[minor];
