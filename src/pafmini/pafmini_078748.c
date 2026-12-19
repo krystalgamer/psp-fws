@@ -1857,14 +1857,169 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00098A18);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007EE24);
 #endif
 
+#if FW_VERSION == 100
+struct Obj_7EEE4 {
+    void **vt;
+    paf::PhWidget *widget;
+    u8 pad8[0xD68];
+    u8 unkD70[0x7C0];
+    u8 flag1530;
+    u8 pad1531[3];
+    s32 flag1534;
+};
+
+extern "C" const float D_00107444;
+extern "C" const float D_000DA310;
+struct Self_815B0; struct State_815B0;
+struct O_81810; struct B_81810;
+struct Obj_81944; struct Ev_81944; struct Data_81944; struct Data_81FCC;
+struct W_AnimApp; struct A1_AnimT; struct A3_826B8; struct A3_8275C;
+struct Widget_082A28; struct Data_082A28;
+struct Obj_82C18; struct Ev_82C18; struct Data_82C18; struct Data_82E78;
+struct Oo_2DD8; struct B_2DD8;
+struct Oo_3948; struct B_3948;
+struct Oo_39E8; struct B_39E8;
+struct Oo_3A88; struct B_3A88;
+struct Oo_3B28; struct B_3B28;
+struct Obj_99C88; struct Ev_99C88;
+extern "C" {
+void func_000815B0(Self_815B0 *, s32, s32, State_815B0 *);
+void func_00081810(O_81810 *, float *, s32, B_81810 *);
+void func_00081944(Obj_81944 *, Ev_81944 *, s32, Data_81944 *);
+void func_00081FCC(Obj_81944 *, Ev_81944 *, s32, Data_81FCC *);
+void func_00082654(void *, void *, s32, vec4 *);
+void func_000826B8(W_AnimApp *, A1_AnimT *, s32, A3_826B8 *);
+void func_0008275C(W_AnimApp *, A1_AnimT *, s32, A3_8275C *);
+void func_00082A28(Widget_082A28 *, s32, s32, Data_082A28 *);
+void func_00082C18(Obj_82C18 *, Ev_82C18 *, s32, Data_82C18 *);
+void func_00082DD8(Oo_2DD8 *, float *, int, B_2DD8 *);
+void func_00082E78(Obj_82C18 *, Ev_82C18 *, s32, Data_82E78 *);
+void func_0008304C(Obj_82C18 *, Ev_82C18 *, s32, Data_82E78 *);
+void func_00083560(void *, void *, s32, void *);
+void func_00083754(void *, void *, s32, void *);
+void func_00083948(Oo_3948 *, float *, int, B_3948 *);
+void func_000839E8(Oo_39E8 *, float *, int, B_39E8 *);
+void func_00083A88(Oo_3A88 *, float *, int, B_3A88 *);
+void func_00083B28(Oo_3B28 *, float *, int, B_3B28 *);
+void func_00099C88(Obj_99C88 *, Ev_99C88 *);
+void func_00099E84(Obj_99C88 *, Ev_99C88 *);
+}
+
+#define DO_ANIM_7EEE4(CASE_ID, TID, KTID, CB) \
+    case CASE_ID: \
+        if (delay == 0.0f && duration == 0.0f) { \
+            self->widget->KillTimerCB(KTID); \
+            paf::PhTimer t; \
+            func_000515D4(&t, 0, 0.0f, 0.0f); \
+            func_00051894(&t, D_000DA310); \
+            ((void (*)(void *, paf::PhTimer *, s32, void *))CB)(self->widget, &t, 0, self->unkD70); \
+        } else { \
+            scePaf_DDA68BE8(self->widget, TID, delay, duration, curve, (void *)CB, self->unkD70); \
+        } \
+        return 0;
+
+extern "C" s32 func_0007EEE4(Obj_7EEE4 *self, s32 id, float delay, float duration, s32 curve, const vec4 &val) {
+    if (((s32 (*)(Obj_7EEE4 *, s32, void *))self->vt[0x90 / 4])(self, id, self->unkD70) == -1) {
+        return -1;
+    }
+    switch (id) {
+    case 0x100000A:
+        self->flag1534 = 1;
+        scePaf_DDA68BE8(self->widget, 0x1000009, delay, duration, curve, (void *)func_00081944, self->unkD70);
+        return 0;
+    case 0x100000B:
+        self->flag1534 = 0;
+        scePaf_DDA68BE8(self->widget, 0x1000009, delay, duration, curve, (void *)func_00081FCC, self->unkD70);
+        return 0;
+    DO_ANIM_7EEE4(0x100000C, 0x100000C, 0x100000C, func_00083510)
+    case 0x100000E:
+        scePaf_DDA68BE8(self->widget, 0x100000D, D_00107444, duration, 0x400, (void *)func_00082654, self->unkD70);
+        return 0;
+    case 0x100000F:
+        if (delay == 0.0f && duration == 0.0f) {
+            self->widget->KillTimerCB(0x100000D);
+            paf::PhTimer t;
+            func_000515D4(&t, 0, 0.0f, 0.0f);
+            func_00051894(&t, D_000DA310);
+            ((void (*)(void *, paf::PhTimer *, s32, void *))func_000826B8)(self->widget, &t, 0, self->unkD70);
+        } else {
+            scePaf_DDA68BE8(self->widget, 0x100000D, delay, duration, 0, (void *)func_000826B8, self->unkD70);
+        }
+        return 0;
+    DO_ANIM_7EEE4(0x1000010, 0x1000010, 0x1000010, func_00082DD8)
+    DO_ANIM_7EEE4(0x1000011, 0x1000011, 0x1000011, func_00082C18)
+    DO_ANIM_7EEE4(0x1000012, 0x1000012, 0x1000012, func_00082D88)
+    DO_ANIM_7EEE4(0x1000014, 0x1000013, 0x1000013, func_00083560)
+    DO_ANIM_7EEE4(0x1000015, 0x1000013, 0x1000013, func_00083754)
+    case 0x1000016:
+        self->flag1530 = 1;
+        if (delay == 0.0f && duration == 0.0f) {
+            self->widget->KillTimerCB(0x1000016);
+            paf::PhTimer t;
+            func_000515D4(&t, 0, 0.0f, 0.0f);
+            func_00051894(&t, D_000DA310);
+            ((void (*)(void *, paf::PhTimer *, s32, void *))func_00082E78)(self->widget, &t, 0, self->unkD70);
+        } else {
+            scePaf_DDA68BE8(self->widget, 0x1000016, delay, duration, curve, (void *)func_00082E78, self->unkD70);
+        }
+        return 0;
+    DO_ANIM_7EEE4(0x1000017, 0x1000017, 0x1000017, func_0008304C)
+    DO_ANIM_7EEE4(0x1000018, 0x1000018, 0x1000018, func_0008275C)
+    case 0x100001A:
+        if (delay == 0.0f && duration == 0.0f) {
+            self->widget->KillTimerCB(0x1000019);
+            paf::PhTimer t;
+            func_000515D4(&t, 0, 0.0f, 0.0f);
+            func_00051894(&t, D_000DA310);
+            ((void (*)(void *, paf::PhTimer *, s32, void *))func_00082A28)(self->widget, &t, 0, self->unkD70);
+        } else {
+            scePaf_DDA68BE8(self->widget, 0x1000019, delay, duration, curve | 0x100, (void *)func_00082A28, self->unkD70);
+        }
+        return 0;
+    case 0x100001B:
+        if (delay == 0.0f && duration == 0.0f) {
+            self->widget->KillTimerCB(0x1000019);
+            paf::PhTimer t;
+            func_000515D4(&t, 0, 0.0f, 0.0f);
+            func_00051894(&t, D_000DA310);
+            ((void (*)(void *, paf::PhTimer *, s32, void *))func_00082BE8)(self->widget, &t, 0, self->unkD70);
+        } else {
+            self->widget->SetTimeout(0x1000019, delay, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00082BE8, self->unkD70);
+        }
+        return 0;
+    DO_ANIM_7EEE4(0x100001D, 0x100001C, 0x100001C, func_00081810)
+    case 0x100001E:
+        if (delay == 0.0f) {
+            self->widget->KillTimerCB(0x100001C);
+            ((void (*)(void *, s32, float))func_00081414)(self, 4, val.x);
+            ((void (*)(void *, s32, float))func_00081414)(self, 5, val.y);
+        } else {
+            self->widget->SetInterval(0x100001C, delay, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_000815B0, self->unkD70);
+        }
+        return 0;
+    DO_ANIM_7EEE4(0x100001F, 0x100001F, 0x100001F, func_00083948)
+    DO_ANIM_7EEE4(0x1000020, 0x1000020, 0x1000020, func_000839E8)
+    DO_ANIM_7EEE4(0x1000021, 0x1000021, 0x1000021, func_00083A88)
+    DO_ANIM_7EEE4(0x1000022, 0x1000022, 0x1000022, func_00083B28)
+    DO_ANIM_7EEE4(0x1000024, 0x1000023, 0x1000024, func_00099C88)
+    DO_ANIM_7EEE4(0x1000025, 0x1000023, 0x1000025, func_00099E84)
+    default:
+        return -1;
+    }
+}
+#undef DO_ANIM_7EEE4
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007EEE4);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000999B8);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00095F70);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009600C);
 #endif
@@ -3624,7 +3779,59 @@ extern "C" void func_00087880(Oo_7880 *o, float *a, int, B_7880 *b) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00087880);
 #endif
 
+#if FW_VERSION == 100
+struct Obj_87920 {
+    void **vt;
+    paf::PhHandler *widget;
+    u8 pad8[0x408];
+    u8 unk410[0x740];
+    u8 flagB50;
+};
+
+extern "C" const float D_000DAA94;
+
+#define DO_ANIM_87920(ID, CB) \
+    case ID: \
+        if (delay == 0.0f && duration == 0.0f) { \
+            self->widget->KillTimerCB(ID); \
+            paf::PhTimer t; \
+            func_000515D4(&t, 0, 0.0f, 0.0f); \
+            func_00051894(&t, D_000DAA94); \
+            ((void (*)(void *, paf::PhTimer *, s32, void *))CB)(self->widget, &t, 0, self->unk410); \
+        } else { \
+            scePaf_DDA68BE8(self->widget, ID, delay, duration, curve, (void *)CB, self->unk410); \
+        } \
+        return 0;
+
+extern "C" s32 func_00087920(Obj_87920 *self, s32 id, float delay, float duration, s32 curve) {
+    if (((s32 (*)(Obj_87920 *, s32, void *))self->vt[0x90 / 4])(self, id, self->unk410) == -1) {
+        return -1;
+    }
+    switch (id) {
+    case 0x100000A:
+        self->flagB50 = 1;
+        scePaf_DDA68BE8(self->widget, 0x1000009, delay, duration, curve, (void *)func_00086B18, self->unk410);
+        return 0;
+    case 0x100000B:
+        self->flagB50 = 0;
+        scePaf_DDA68BE8(self->widget, 0x1000009, delay, duration, curve, (void *)func_00086F48, self->unk410);
+        return 0;
+    DO_ANIM_87920(0x100000C, func_0008737C)
+    DO_ANIM_87920(0x100000D, func_00087494)
+    DO_ANIM_87920(0x100000F, func_00087574)
+    DO_ANIM_87920(0x1000010, func_00087740)
+    DO_ANIM_87920(0x1000011, func_000877E0)
+    DO_ANIM_87920(0x100000E, func_00087880)
+    default:
+        return -1;
+    }
+}
+#undef DO_ANIM_87920
+
+extern const u32 k_pad_107CDC[3] = { 0, 0, 0 };
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00087920);
+#endif
 
 #if FW_VERSION == 250
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000D9150_v250);
@@ -3646,6 +3853,7 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00087A88);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00087B28);
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00087BCC);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00087C70);
@@ -3655,6 +3863,7 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00087D14);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00087DB8);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00087E5C);
+#endif
 
 #if FW_VERSION == 100
 struct PhPrimV8 {

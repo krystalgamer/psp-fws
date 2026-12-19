@@ -413,7 +413,34 @@ extern "C" s32 func_00068A1C(void *arg0, paf::PhEvent *ev) {
 INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00068A1C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00068B64(u8 *self, paf::PhEvent *ev, bool flag) {
+    if (self[0x331] == 0) {
+        ((s32 (*)(void *, s32)) (*(void ***) self)[0x64 / 4])(self, 5);
+    }
+    paf::PhWidget *w = *(paf::PhWidget **) (self + 0x670);
+    {
+        vec4 v;
+        v.x = 1.0f;
+        v.y = 1.0f;
+        v.z = 1.0f;
+        v.w = 0.0f;
+        ((void (*)(paf::PhWidget *, const vec4 &)) (*(void ***) w)[0x50 / 4])(w, v);
+    }
+    w->KillTimerCB(0x1000002);
+    {
+        vec4 v;
+        v.x = 1.0f;
+        v.y = 1.0f;
+        v.z = 1.0f;
+        v.w = 1.0f;
+        (*(paf::PhWidget **) (self + 0x670))->SetAnim(0x1000002, 600.0f, 0.0f, 0x400, v);
+    }
+    return ((paf::PhWidget *) self)->paf::PhWidget::SetFocus(ev, flag);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00068B64);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_00068CE0(u8 *self) {
@@ -512,7 +539,22 @@ extern "C" s32 func_00068F38(u8 *self, s32 id, s32 v) {
 INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00068F38);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00068F88(u8 *self, s32 id, bool *out) {
+    switch (id) {
+    case 0x30:
+        *(u8 *) out = self[0x330];
+        return 0;
+    case 0x31:
+        *(u8 *) out = self[0x331];
+        return 0;
+    default:
+        return (s32) _ZN3paf8PhWidget8GetStyleEiRb(self, id, out);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00068F88);
+#endif
 
 #if FW_VERSION == 100
 extern "C" int func_00068FD4_s92(int *p, int a, int *b) {
@@ -700,9 +742,49 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00080BC4);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/pafmini_100_PhSpin", D_00106378);
-#endif
-
+struct FlagComp_69454 { s32 f0; unsigned long f4; };
+extern "C" s32 _ZN3paf8PhWidget10SetTextureERKNS_12SurfaceRCPtrINS_7SurfaceEEEi(u8 *, s32 *, s32);
+extern "C" s32 func_00069454(u8 *self, s32 *v, s32 id) {
+    switch ((u16) id) {
+    case 2:
+        { FlagComp_69454 *c = (FlagComp_69454 *) (self + 0x370); c->f4 |= 0x8000; }
+        func_0000AC60((s32) (self + 0x3D4), *v);
+        { FlagComp_69454 *c = (FlagComp_69454 *) (self + 0x4F0); c->f4 |= 0x8000; }
+        func_0000AC60((s32) (self + 0x554), *v);
+        return 0;
+    case 0:
+    case 1:
+    default:
+        return _ZN3paf8PhWidget10SetTextureERKNS_12SurfaceRCPtrINS_7SurfaceEEEi(self, v, id);
+    case 3:
+        { FlagComp_69454 *c = (FlagComp_69454 *) (self + 0x430); c->f4 |= 0x8000; }
+        func_0000AC60((s32) (self + 0x494), *v);
+        { FlagComp_69454 *c = (FlagComp_69454 *) (self + 0x5B0); c->f4 |= 0x8000; }
+        func_0000AC60((s32) (self + 0x614), *v);
+        return 0;
+    case 4:
+        { FlagComp_69454 *c = (FlagComp_69454 *) (self + 0x370); c->f4 |= 0x8000; }
+        func_0000AC60((s32) (self + 0x3D4), *v);
+        return 0;
+    case 5:
+        { FlagComp_69454 *c = (FlagComp_69454 *) (self + 0x430); c->f4 |= 0x8000; }
+        func_0000AC60((s32) (self + 0x494), *v);
+        return 0;
+    case 6:
+        { FlagComp_69454 *c = (FlagComp_69454 *) (self + 0x4F0); c->f4 |= 0x8000; }
+        func_0000AC60((s32) (self + 0x554), *v);
+        return 0;
+    case 7:
+        { FlagComp_69454 *c = (FlagComp_69454 *) (self + 0x5B0); c->f4 |= 0x8000; }
+        func_0000AC60((s32) (self + 0x614), *v);
+        return 0;
+    case 8: {
+        void *o = *(void **) (self + 0x670);
+        return (*(s32 (***)(void *, s32 *, s32)) o)[0xA8 / 4](o, v, 0);
+    }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00069454);
 
 #if FW_VERSION < 201
@@ -717,6 +799,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00080CEC);
 INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00080D00);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00080D14);
+#endif
 #endif
 
 #if FW_VERSION == 100

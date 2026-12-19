@@ -1359,6 +1359,7 @@ INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_0018D910);
 INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_0011BE38);
 #endif
 
+#if FW_VERSION != 100
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_0012E4C8);
 #endif
@@ -4383,4 +4384,5 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_0008923C);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E31D4);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E320C);
+#endif
 #endif
