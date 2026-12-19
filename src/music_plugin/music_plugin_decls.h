@@ -6474,7 +6474,7 @@ extern "C" void func_00004200(s32 arg0, s32 arg1);
 extern "C" s32 func_0001D94C(s32 arg0);
 extern u8 D_00061E31;
 struct V16_15C1C { s32 a, b, c, d; };
-V16_15C1C func_00015C1C(s32, s32, s32, s32, s32);
+V16_15C1C func_00015C1C(s32, s32, s32, void *, s32);
 extern "C" void func_00005824(paf::PhWidget *arg0, void *arg1);
 extern "C" void func_0000BC90(void *arg0);
 extern "C" void func_00009ABC(paf::PhWidget *, paf::PhTimer *, int, void *);

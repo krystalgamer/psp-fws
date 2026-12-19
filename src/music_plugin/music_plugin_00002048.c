@@ -470,7 +470,7 @@ extern "C" void func_00004408(paf::PhWidget *arg0) {
 
 #if FW_VERSION == 100
 extern "C" s32 func_00004478(s32 *arg0, s32 arg1) {
-    *(V16_15C1C *)(arg0 + 1) = func_00015C1C(D_00061E34, arg0[0], 1, arg1, 0);
+    *(V16_15C1C *)(arg0 + 1) = func_00015C1C(D_00061E34, arg0[0], 1, (void *)arg1, 0);
     return 0;
 }
 #else
@@ -882,7 +882,7 @@ extern "C" void func_000063C4(void) {
 }
 
 extern "C" s32 func_00006450(s32 *arg0, s32 arg1) {
-    *(V16_15C1C *) (arg0 + 4) = func_00015C1C(D_00061E34, arg0[0], 0, arg1, arg0[3]);
+    *(V16_15C1C *) (arg0 + 4) = func_00015C1C(D_00061E34, arg0[0], 0, (void *)arg1, arg0[3]);
     return 0;
 }
 
@@ -1769,7 +1769,7 @@ extern "C" void func_00009BA8(paf::PhWidget *a0, s32 a1, s32 a2, paf::PhXmList *
 }
 
 extern "C" s32 func_00009C78(s32 *arg0, s32 arg1) {
-    *(V16_15C1C *) (arg0 + 2) = func_00015C1C(D_00061E34, arg0[0], 0, arg1, 0x40);
+    *(V16_15C1C *) (arg0 + 2) = func_00015C1C(D_00061E34, arg0[0], 0, (void *)arg1, 0x40);
     return 0;
 }
 
