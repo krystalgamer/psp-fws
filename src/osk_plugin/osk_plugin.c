@@ -2758,8 +2758,53 @@ void func_0000192C(paf::PhWidget *root, const char *name, const VWStr *text)
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000192C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_00001988(SceUtilityOskParams *param, u32 idx) {
+    func_000013F4(0);
+    if (idx >= param->dataCount || param->data == 0) {
+        return;
+    }
+    s32 maxLen = D_0000F168->data[idx].outTextLimit;
+    if (maxLen < 0) maxLen = 0;
+    s32 bufLen = D_0000F168->data[idx].outTextLength;
+    if (bufLen < 0) bufLen = 0;
+    if (maxLen == 0) {
+        s32 m = bufLen - 1;
+        maxLen = 0x800;
+        if (m < 0x800) {
+            maxLen = m;
+        }
+    } else {
+        if (maxLen > bufLen - 1) maxLen = bufLen - 1;
+    }
+    D_0000F144->unk480 = maxLen;
+    if (__builtin_expect(param->data[idx].inText != 0, 0)) {
+        u16 *inText = param->data[idx].inText;
+        VWStrLocal s;
+        s.str.Assign(inText);
+        func_0000A064(D_0000F144, &s.str);
+    }
+    if (param->data[idx].desc != 0) {
+        func_000006D8(param->data[idx].desc);
+    }
+    OskEdit *edit = D_0000F144;
+    edit->unk434 = D_0000F168->data[idx].inputType;
+    func_000064E0(edit);
+    func_00009C14();
+    s32 r = func_00008210(edit, -1);
+    func_00005684(edit, r);
+    D_0000F144->unk478 = (D_0000F168->data[idx].lines < 2);
+    if (__builtin_expect((D_0000F168->data[idx].unk00 & 1) != 0, 0)) {
+        D_0000F144->unk47C = 1;
+    } else {
+        D_0000F144->unk47C = 0;
+    }
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00001988);
+#endif
+
+#if FW_VERSION < 150
 
 void func_00001B34(void) {
     sce_paf_private_strcmp();
