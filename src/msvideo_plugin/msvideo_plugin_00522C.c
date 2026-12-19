@@ -3475,7 +3475,92 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_000621A8);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_000621C8);
 
+#if FW_VERSION == 100
+struct SurfPtrAD88 {
+    paf::Surface *ptr;
+    SurfPtrAD88 &operator=(const paf::SurfaceRCPtr<paf::Surface> &o) {
+        func_0000E7B0((s32)this, (s32)o.ptr);
+        return *this;
+    }
+};
+
+struct SelfAD88 {
+    u8 pad0[0x4];
+    paf::View *view;
+    u8 pad8[0xC];
+    paf::PhWidget *f14;
+    u8 pad18[0xC];
+    s32 f24;
+    paf::PhWidget *f28;
+    u8 pad2C[0x2F];
+    u8 f5B;
+    u8 pad5C[0x100];
+    SurfPtrAD88 tex[15];
+};
+
+struct EvB9D4;
+struct Ev0BFB4;
+
+extern "C" {
+extern const f32 D_0006258C;
+extern const f32 D_00062590;
+extern const f32 D_00062594;
+extern const f32 D_00062598;
+s32 _Znwj(u32);
+const char *_ZN3paf8PhXmList10WidgetTypeEv(void);
+void func_0001D9C0(s32, paf::View *);
+void func_00018AAC(s32);
+void func_0000B9D4(void *, EvB9D4 *);
+void func_0000BFB4(void *, Ev0BFB4 *);
+void _ZN3paf8PhXmList11SetItemTypeEii(paf::PhWidget *, s32, s32);
+s32 _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(paf::PhHandler *, s32, void (*)(paf::PhWidget *, paf::PhEvent *, void *), void *);
+void scePaf_98A6C193(paf::PhWidget *, const SurfPtrAD88 &, const SurfPtrAD88 &, const vec4 &, const vec4 &, s32, s32);
+}
+
+#define WIDGET_CAST_AD88(expr) \
+    ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(_ZN3paf8PhXmList10WidgetTypeEv()) ? (paf::PhWidget *)(expr) : (paf::PhWidget *)0)
+
+extern "C" void func_0000AD88(SelfAD88 *self) {
+    self->tex[0] = self->view->GetTexture("tex_unknown");
+    self->tex[1] = self->view->GetTexture("tex_unknown_shadow");
+    self->tex[2] = self->view->GetTexture("tex_unknown_focus");
+    self->tex[3] = self->view->GetTexture("tex_broken");
+    self->tex[4] = self->view->GetTexture("tex_broken_shadow");
+    self->tex[5] = self->view->GetTexture("tex_broken_focus");
+    self->tex[6] = self->view->GetTexture("tex_playing");
+    self->tex[7] = self->view->GetTexture("tex_playing_shadow");
+    self->tex[8] = self->view->GetTexture("tex_focus");
+    self->tex[9] = self->view->GetTexture("tex_shadow");
+    self->tex[10] = self->view->GetTexture("tex_loading");
+    self->tex[11] = self->view->GetTexture("tex_loading_shadow");
+    self->tex[12] = self->view->GetTexture("tex_focus_line");
+    self->tex[13] = self->view->GetTexture("tex_focus_line_shadow");
+    self->tex[14] = self->view->GetTexture("tex_default_thumb");
+
+    if (self->f14 != NULL) {
+        self->f28 = WIDGET_CAST_AD88(self->f14->FindChild("msvideo_list", 0));
+        if (self->f28 != NULL) {
+            _ZN3paf8PhXmList11SetItemTypeEii(self->f28, 6, 0xFFFF);
+            _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f28, 0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000BFB4, NULL);
+            vec4 pos(D_0006258C, D_00062590, 0.0f, D_00062594);
+            vec4 col(D_00062598, D_00062598, D_00062598, D_00062598);
+            scePaf_98A6C193(self->f28, self->tex[6], self->tex[7], pos, col, 0x3C, 0x1E);
+        }
+        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f14, 0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000B9D4, NULL);
+    }
+
+    s32 p = _Znwj(0x20);
+    func_0001D9C0(p, self->view);
+    self->f24 = p;
+    if (p != 0) {
+        func_00018A14((void *)p, (s32)self);
+        func_00018AAC(self->f24);
+    }
+    self->f5B = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000AD88);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
