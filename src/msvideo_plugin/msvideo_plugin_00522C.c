@@ -4596,7 +4596,34 @@ void func_0000A7B4(void) {
 }
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION == 100
+struct ObjC83C {
+    u8 pad0[0x24];
+    void *f24;
+    paf::PhXmList *f28;
+    u8 pad2C[0x2C];
+    u8 f58;
+};
+
+extern "C" s32 func_0000C83C(void *self_) {
+    ObjC83C *self = (ObjC83C *) self_;
+    if (self->f58 != 0) {
+        return 0;
+    }
+    if (self->f24 == NULL) {
+        return 0;
+    }
+    if (self->f28 != NULL) {
+        s32 idx = self->f28->GetFocus();
+        if (idx >= 0) {
+            if (func_000192F4(self->f24, idx) == 0) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+#elif FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000C83C);
 #endif
 
