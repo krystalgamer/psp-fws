@@ -3624,7 +3624,59 @@ extern "C" void func_00087880(Oo_7880 *o, float *a, int, B_7880 *b) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00087880);
 #endif
 
+#if FW_VERSION == 100
+struct Obj_87920 {
+    void **vt;
+    paf::PhHandler *widget;
+    u8 pad8[0x408];
+    u8 unk410[0x740];
+    u8 flagB50;
+};
+
+extern "C" const float D_000DAA94;
+
+#define DO_ANIM_87920(ID, CB) \
+    case ID: \
+        if (delay == 0.0f && duration == 0.0f) { \
+            self->widget->KillTimerCB(ID); \
+            paf::PhTimer t; \
+            func_000515D4(&t, 0, 0.0f, 0.0f); \
+            func_00051894(&t, D_000DAA94); \
+            ((void (*)(void *, paf::PhTimer *, s32, void *))CB)(self->widget, &t, 0, self->unk410); \
+        } else { \
+            scePaf_DDA68BE8(self->widget, ID, delay, duration, curve, (void *)CB, self->unk410); \
+        } \
+        return 0;
+
+extern "C" s32 func_00087920(Obj_87920 *self, s32 id, float delay, float duration, s32 curve) {
+    if (((s32 (*)(Obj_87920 *, s32, void *))self->vt[0x90 / 4])(self, id, self->unk410) == -1) {
+        return -1;
+    }
+    switch (id) {
+    case 0x100000A:
+        self->flagB50 = 1;
+        scePaf_DDA68BE8(self->widget, 0x1000009, delay, duration, curve, (void *)func_00086B18, self->unk410);
+        return 0;
+    case 0x100000B:
+        self->flagB50 = 0;
+        scePaf_DDA68BE8(self->widget, 0x1000009, delay, duration, curve, (void *)func_00086F48, self->unk410);
+        return 0;
+    DO_ANIM_87920(0x100000C, func_0008737C)
+    DO_ANIM_87920(0x100000D, func_00087494)
+    DO_ANIM_87920(0x100000F, func_00087574)
+    DO_ANIM_87920(0x1000010, func_00087740)
+    DO_ANIM_87920(0x1000011, func_000877E0)
+    DO_ANIM_87920(0x100000E, func_00087880)
+    default:
+        return -1;
+    }
+}
+#undef DO_ANIM_87920
+
+extern const u32 k_pad_107CDC[3] = { 0, 0, 0 };
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00087920);
+#endif
 
 #if FW_VERSION == 250
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000D9150_v250);
@@ -3646,6 +3698,7 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00087A88);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00087B28);
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00087BCC);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00087C70);
@@ -3655,6 +3708,7 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00087D14);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00087DB8);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00087E5C);
+#endif
 
 #if FW_VERSION == 100
 struct PhPrimV8 {
