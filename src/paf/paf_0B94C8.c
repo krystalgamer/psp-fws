@@ -48,7 +48,32 @@ extern "C" s32 func_000B981C(ObjB981C *self, float f0, float f1) {
 #else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B981C);
 #endif
+#if FW_VERSION == 100
+extern "C" s32 func_000BEB2C(void);
+struct Lib_B98DC {
+    u8 pad00[0x40];
+    s32 num40;
+};
+extern "C" s32 func_000B98DC(u8 *lib_raw, s32 *err) {
+    Lib_B98DC *lib = (Lib_B98DC *)lib_raw;
+    s32 ret = 0;
+    *err = 0;
+    if (lib == 0) {
+        *err = 0x80460002;
+    } else {
+        s32 n = lib->num40;
+        if (n >= 0) {
+            ret = n;
+        } else {
+            lib->num40 = func_000BEB2C();
+            ret = lib->num40;
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B98DC);
+#endif
 #if FW_VERSION == 100
 struct ItemA8_BE8A4 {
     u32 w[0xA8 / 4];
@@ -755,7 +780,9 @@ INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_00131620);
 INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_00131634);
 INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_00131640);
 INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_0013165C);
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_00131668);
+#endif
 #if FW_VERSION == 100
 extern "C" s32 func_000BE488(float, float);
 struct Obj_BBAAC { u8 pad[0x38]; float f38; float f3C; };
@@ -2519,7 +2546,115 @@ u32 func_000BEC68(void *a) {
     func_00167500(a, 0x10, b);
     return b[0] << 24 | b[2] << 16 | b[4] << 8 | b[6];
 }
+#if FW_VERSION == 100
+extern "C" s32 sceIoGetstat(const void *, void *);
+
+struct Stat_BECB0 {
+    u32 mode;
+    u32 attr;
+    s64 size;
+    u8 pad10[0x50];
+};
+
+struct MemStream_BECB0 {
+    u32 size00;
+    u32 pos04;
+    void *ptr08;
+};
+
+struct Lib_BECB0 {
+    void *arg0;
+    u8 pad04[0x8];
+    void *(*alloc0C)(void *, u32);
+    void (*free10)(void *, void *);
+    void *(*open14)(void *, const char *, s32 *);
+};
+
+extern "C" void *func_000BECB0(Lib_BECB0 *lib, u32 mode, const char *path, void *buf, u32 size, s32 *err) {
+    Stat_BECB0 st;
+    void *ret;
+    switch (mode) {
+    case 4: {
+        MemStream_BECB0 *m = (MemStream_BECB0 *)lib->alloc0C(lib->arg0, 0xC);
+        if (m == 0) {
+            *err = 0x80460005;
+            return 0;
+        }
+        m->ptr08 = buf;
+        m->size00 = size;
+        m->pos04 = 0;
+        return m;
+    }
+    case 2: {
+        if (lib->open14 == 0) {
+            *err = 0x80460005;
+            return 0;
+        }
+        ret = lib->open14(lib->arg0, path, err);
+        break;
+    }
+    case 1:
+    case 3: {
+        s32 opened = 0;
+        *err = 0;
+        if (sceIoGetstat((void *)path, &st) != 0) {
+            *err = 0x80460005;
+            return 0;
+        }
+        MemStream_BECB0 *m = (MemStream_BECB0 *)lib->alloc0C(lib->arg0, (u32)st.size + 0xC);
+        if (m == 0) {
+            *err = 0x80460005;
+            return 0;
+        }
+        s32 fd = sceIoOpen((void *)path, 1, 0);
+        if (fd < 0) {
+            *err = 0x80460005;
+            ret = 0;
+        } else {
+            ret = (void *)fd;
+            opened = 1;
+        }
+        if (*err == 0) {
+            u32 n = (u32)sceIoRead((s32)ret, (u8 *)m + 0xC, (u32)st.size);
+            if ((s64)n < st.size) {
+                *err = 0x80460005;
+            } else {
+                *err = 0;
+            }
+        }
+        if (opened != 0) {
+            if (sceIoClose((s32)ret) < 0) {
+                *err = 0x80460005;
+            }
+        }
+        if (*err != 0) {
+            lib->free10(lib->arg0, m);
+            *err = 0x80460005;
+            return 0;
+        }
+        m->ptr08 = (u8 *)m + 0xC;
+        m->size00 = (u32)st.size;
+        m->pos04 = 0;
+        return m;
+    }
+    case 0:
+    default: {
+        s32 fd = sceIoOpen((void *)path, 1, 0);
+        if (fd < 0) {
+            *err = 0x80460005;
+            ret = 0;
+        } else {
+            *err = 0;
+            ret = (void *)fd;
+        }
+        break;
+    }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BECB0);
+#endif
 struct Cb4430 { s32 a0; char pad[0xC]; void (*f10)(s32, s32); s32 pad2; s32 (*f18)(s32, s32); };
 extern "C" s32 func_000BEEE4(Cb4430 *o, u32 kind, s32 fd);
 s32 func_000BEEE4(Cb4430 *o, u32 kind, s32 fd) {
