@@ -3837,13 +3837,8 @@ class PSJSValue;
 class PSJSContext;
 class vec4;
 extern "C++" {
-#if FW_VERSION == 100
 int PSJS_ExecFunc(PSJSContext const&, PSJSValue const&, PSJSValue&, int, PSJSValue*, PSJSValue*);
 int PSJS_InternalExecFunc(PSJSContext const&, PSJSValue const&, PSJSValue&, int, PSJSValue*, PSJSValue*);
-#else
-void PSJS_ExecFunc(PSJSContext const&, PSJSValue const&, PSJSValue&, int, PSJSValue*, PSJSValue*);
-void PSJS_InternalExecFunc(PSJSContext const&, PSJSValue const&, PSJSValue&, int, PSJSValue*, PSJSValue*);
-#endif
 PSJSValueImpl *PSJS_BuildValueImpl_Array(PSJSContext const&, int, PSJSValue*);
 PSJSValueImpl *PSJS_BuildValueImpl_Error(PSJSContext const&, PSJS_EXCEPTION_TYPE, char const*);
 PSJSValueImpl *PSJS_BuildValueImpl_Object(PSJSContext const&);
