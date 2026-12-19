@@ -15,7 +15,79 @@ Class_001717B4_2::~Class_001717B4_2() {
 #endif
 
 #if FW_VERSION < 270 || FW_VERSION == 282
+#if FW_VERSION == 100
+struct Vec2_4A2E0 {
+    s32 x, y;
+};
+struct Rect_4A2E0 {
+    Vec2_4A2E0 pos;
+    Vec2_4A2E0 size;
+};
+struct Obj4A2E0 {
+    Vec2_4A2E0 f00;
+    s32 pad08[2];
+    Rect_4A2E0 f10;
+    s32 pad20[5];
+    s32 f34;
+    s32 f38;
+    s32 f3C;
+    s32 pad40[3];
+    s32 f4C;
+    s32 f50;
+};
+struct Img_4426C;
+struct Rect_4426C;
+extern "C" s32 func_0004426C(void *, const Img_4426C *, const Rect_4426C *, const Rect_4426C *, Img_4426C *);
+extern "C" s32 func_000496E4(void *, s32, s32);
+
+extern "C" s32 func_0004A2E0(void *a0, Obj4A2E0 *a1, Rect_4A2E0 *a2, const Rect_4426C *a3, Obj4A2E0 *a4, void *a5) {
+    if (func_0004426C(a0, (const Img_4426C *)a1, (const Rect_4426C *)a2, a3, (Img_4426C *)a4) == 0) {
+        return 0;
+    }
+    Vec2_4A2E0 v0;
+    v0.x = a2->size.x;
+    v0.y = a2->size.y;
+    Vec2_4A2E0 v1;
+    v1.x = 0;
+    v1.y = 0;
+    if (v0.x == 0 && v0.y == 0) {
+        return 0;
+    }
+    if (a1->f38 == 6)
+        goto ret0;
+    if (a1->f38 == 7)
+        goto ret0;
+    if (a1->f38 == 5) {
+        if (a1->f4C != 0x100 || a1->f50 != 3) {
+            return 0;
+        }
+    }
+    if (a1->f38 == 4) {
+        if (a1->f4C != 0x10 || a1->f50 != 3) {
+            return 0;
+        }
+    }
+    if (a1->f3C == 2) {
+        Vec2_4A2E0 sz = a1->f00;
+        Rect_4A2E0 rc = a1->f10;
+        if (sz.x != rc.size.x || sz.y != rc.size.y) {
+            return 0;
+        }
+    }
+    a4->f4C = 0;
+    v1.x = a2->size.x;
+    v1.y = a2->size.y;
+    a4->f50 = -1;
+    a4->f38 = 3;
+    a4->f34 = 0;
+    func_000496E4(a5, v1.x, v1.y);
+    return 1;
+ret0:
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004A2E0);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_0004A588(int, int, int, int, int, int);
@@ -816,7 +888,62 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_000446B4);
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+struct Op3AA18 {
+    s32 pad00[2];
+    Vec2_4A2E0 f08;
+    s32 f10;
+};
+
+struct Out3AA18 {
+    Vec2_4A2E0 f00;
+    Vec2_4A2E0 f08;
+    Rect_4A2E0 f10;
+    Rect_4A2E0 f20;
+};
+
+extern "C" s32 func_0003AA18(Op3AA18 *a0, Obj4A2E0 *a1, Rect_4A2E0 *a2, Rect_4A2E0 *a3, Out3AA18 *a4, void *a5, void *a6) {
+    if (func_0004426C(a0, (const Img_4426C *)a1, (const Rect_4426C *)a2, (const Rect_4426C *)a3, (Img_4426C *)a4) == 0) {
+        return 0;
+    }
+    Vec2_4A2E0 v0;
+    v0.x = a2->size.x;
+    v0.y = a2->size.y;
+    Vec2_4A2E0 v1;
+    v1.x = 0;
+    v1.y = 0;
+    if (v0.x == 0 && v0.y == 0) {
+        return 0;
+    }
+    if (a1->f38 == 4) {
+        return 0;
+    }
+    if (a1->f3C == 2) {
+        Vec2_4A2E0 sz = a1->f00;
+        Rect_4A2E0 rc = a1->f10;
+        if (sz.x != rc.size.x || sz.y != rc.size.y) {
+            return 0;
+        }
+    }
+    if (a0->f10 == 1 && a1->f38 != 3) {
+        return 0;
+    }
+    a4->f00 = a4->f08 = a0->f08;
+    Rect_4A2E0 rc2;
+    rc2.pos.x = 0;
+    rc2.pos.y = 0;
+    rc2.size = a0->f08;
+    a4->f20 = rc2;
+    a4->f10 = rc2;
+    v1 = a2->size;
+    func_000496E4(a5, v1.x, v1.y);
+    v1 = a3->size;
+    func_000496E4(a6, v1.x, v1.y);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003AA18);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -2274,16 +2401,39 @@ INCLUDE_RODATA("nonmatchings/paf_04A258", D_001716C0);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004CAB4);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_04A258", func_0004CB9C);
-
 #if FW_VERSION == 100
+extern "C" s32 func_00066EC8(void *, s32, void *, s32, s32 *);
+extern "C" void func_00037D88(s32);
 struct Decoder_4CCB0 {
-    virtual void unk0();
+    virtual s32 Open(s32, s32, s32, s32, s32, s32);
     virtual s32 Setup(s32, s32, s32, s32, s32);
     virtual void unk2();
     virtual void Destroy();
 };
 extern "C" Decoder_4CCB0 *func_0003DDD0(s32, s32, s32);
+
+extern "C" s32 func_0004CB9C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    u8 hdr[0x10];
+    s32 dummy;
+    void *p = *(void **)a0;
+    if (func_00066EC8(p, a1, hdr, 0x10, &dummy)) {
+        Decoder_4CCB0 *d = func_0003DDD0((s32)hdr, 0x10, a3);
+        if (d != 0) {
+            if (!d->Open(a0, a1, a2, a4, a5, a6)) {
+                d->Destroy();
+                d = 0;
+            }
+        }
+        return (s32)d;
+    }
+    func_00037D88(5);
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_04A258", func_0004CB9C);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_0004CCB0(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     Decoder_4CCB0 *dec = func_0003DDD0(a, b, c);
     if (dec != 0 && dec->Setup(a, b, d, e, f) == 0) {
