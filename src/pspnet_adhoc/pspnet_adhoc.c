@@ -1116,7 +1116,131 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc", func_000016B4);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", pdpOutput);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+struct mbuf_adhoc_u {
+    struct mbuf *m_next;
+    struct mbuf *m_nextpkt;
+    u8 *m_data;
+    s32 m_len;
+    s16 m_type;
+    s16 m_flags;
+    union {
+        struct {
+            struct ifnet *rcvif;
+            s32 len;
+            u32 csum_flags;
+            s16 unk20;
+            s16 unk22;
+        } pkthdr;
+        char databuf[20];
+    } u;
+};
+
+static __inline u16 ntohs_adhoc(u16 x) {
+    return (u16)__builtin_allegrex_wsbh(x);
+}
+
+s32 pdpRecvWait(SceNetAdhocDesc *d, SceNetEtherAddr *addr, u16 *port, void *buf, s32 *len, u32 timeout, s32 nonblock, SceNetAdhocPdpRfInfo *rfinfo) {
+    SceNetAdhocPdpPcb *pcb = (SceNetAdhocPdpPcb *)d->pcb;
+    u64 start = 0;
+    struct mbuf *m = NULL;
+    struct mbuf_adhoc_u *mu;
+    u8 *hdr;
+    u16 tmp16;
+    s32 dlen;
+
+    for (;;) {
+        u32 wait_us;
+        s32 err;
+
+        if (d->flags & 0x20)
+            return 0x80410708;
+        m = pcb->rcvq_first;
+        if (m != NULL)
+            break;
+        if (nonblock & 1)
+            return 0x80410709;
+        if (timeout != 0) {
+            u64 now;
+            if (start == 0)
+                start = sceNetGetSystemClockUsec();
+            now = sceNetGetSystemClockUsec();
+            if (now - start >= (u64)timeout) {
+                sceNetMFreem(m);
+                return 0x80410715;
+            }
+            wait_us = timeout - (u32)(now - start);
+        } else {
+            wait_us = 0;
+        }
+
+        pcb->flags |= 1;
+        err = _sce_pspnet_tsleep_usec(&pcb->rcvq_first, wait_us);
+        if (d->flags & 0x20)
+            err = 5;
+        if (d->flags & 1)
+            err = 0x20;
+        if (err != 0) {
+            switch (err) {
+            case 0xB:
+                err = 0x80410715;
+                break;
+            case 4:
+                err = 0x80410719;
+                break;
+            case 5:
+                err = 0x80410708;
+                break;
+            case 0x20:
+                err = 0x80410707;
+                break;
+            default:
+                err = 0x80410002;
+                break;
+            }
+            return err;
+        }
+    }
+
+    pcb->rcvq_first = m->m_nextpkt;
+    if (pcb->rcvq_first == NULL)
+        pcb->rcvq_last = NULL;
+    mu = (struct mbuf_adhoc_u *)m;
+    {
+        s32 plen = mu->u.pkthdr.len;
+        m->m_nextpkt = NULL;
+        pcb->rcvcc -= plen - 0x3C;
+    }
+
+    hdr = m->m_data;
+    if (addr != NULL)
+        __builtin_memcpy(addr, hdr + 6, 6);
+    hdr = m->m_data;
+    __builtin_memcpy(&tmp16, hdr + 0x34, 2);
+    if (port != NULL)
+        *port = ntohs_adhoc(tmp16);
+    __builtin_memcpy(&tmp16, hdr + 0x32, 2);
+    dlen = ntohs_adhoc(tmp16) - 12;
+    if (*len < dlen) {
+        m->m_nextpkt = pcb->rcvq_first;
+        if (pcb->rcvq_last == NULL)
+            pcb->rcvq_last = m;
+        pcb->rcvq_first = m;
+        pcb->rcvcc += mu->u.pkthdr.len - 0x3C;
+        *len = dlen;
+        return 0x80400706;
+    }
+    *len = dlen;
+    if (dlen > 0)
+        sceNetMCopydata(m, 0x3C, dlen, buf);
+    if (rfinfo != NULL) {
+        rfinfo->unk0 = mu->u.pkthdr.unk20;
+        rfinfo->unk4 = mu->u.pkthdr.unk22;
+    }
+    sceNetMFreem(m);
+    return 0;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", pdpRecvWait);
 #else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", func_00001600);
@@ -3376,23 +3500,6 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc", func_00003D9C);
 #endif
 
 #if FW_VERSION == 100
-struct mbuf_adhoc_u {
-    struct mbuf *m_next;
-    struct mbuf *m_nextpkt;
-    u8 *m_data;
-    s32 m_len;
-    s16 m_type;
-    s16 m_flags;
-    union {
-        struct {
-            struct ifnet *rcvif;
-            s32 len;
-            u32 csum_flags;
-        } pkthdr;
-        char databuf[16];
-    } u;
-};
-
 s32 ptpSendData(SceNetAdhocDesc *d, const void *data, s32 *len, u32 timeout, s32 nonblock) {
     SceNetAdhocPtpPcb *pcb = (SceNetAdhocPtpPcb *)d->pcb;
     s32 err = 0;
