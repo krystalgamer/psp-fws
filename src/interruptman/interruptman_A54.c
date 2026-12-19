@@ -2,6 +2,7 @@
 /* compiler[271]: 1.9.2 */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 #include "common.h"
+#include "k1.h"
 #include "interruptman_decls.h"
 
 #if FW_VERSION == 100
@@ -295,7 +296,74 @@ s32 sceKernelCallUserIntrHandler(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, u32 sp)
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/interruptman_A54", sceKernelRegisterSubIntrHandler);
+s32 sceKernelRegisterSubIntrHandler(s32 intrNum, s32 subIntrNum, void *handler, void *arg) {
+    s32 ret = 0;
+    u32 oldK1;
+    s32 oldIntr;
+    s32 isUser;
+    Interrupt *intr;
+    Interrupt *subIntr;
+    SceModule *mod;
+
+    isUser = ((u32)handler >> 31) == 0;
+    if ((u32)intrNum >= 67) {
+        return 0x80020065;
+    }
+    oldK1 = shiftK1Noreorder();
+    oldIntr = sceKernelCpuSuspendIntr();
+    intr = &g_intrInfo.intr[intrNum];
+    if (intr->handler == 0) {
+        ret = 0x80020068;
+    } else {
+        if (isUser) {
+            if (*(s32 *)&g_intrInfo.userIntrStack == 0) {
+                return 0x80020065;
+            }
+            if (intr->hasUserSub == 0) {
+                ret = 0x80020065;
+            } else {
+                goto check_sub;
+            }
+        } else if (k1IsUserMode()) {
+            ret = 0x80020065;
+        } else {
+        check_sub:
+            if (subIntrNum < 0 || subIntrNum >= (s32)intr->numSubIntrs) {
+                ret = 0x80020065;
+            } else {
+                subIntr = intr->subIntrs[subIntrNum];
+                if (subIntr->handler != 0) {
+                    ret = 0x80020067;
+                } else if (isUser && subIntr->userAcceptable == 0) {
+                    ret = 0x80020065;
+                } else {
+                    if (intr->cb != NULL && intr->cb->cbRegBefore != NULL) {
+                        ret = intr->cb->cbRegBefore(intrNum, subIntrNum, handler, arg);
+                    }
+                    if (ret == 0) {
+                        subIntr->handler = (s32)handler | 2;
+                        mod = sceKernelFindModuleByAddress(handler);
+                        subIntr->gp = (mod != NULL) ? mod->gpValue : 0;
+                        subIntr->numSubIntrs = 0;
+                        subIntr->noLogging = 0;
+                        subIntr->level = 3;
+                        subIntr->isSubIntr = 1;
+                        subIntr->arg = arg;
+                        if (intr->cb != NULL && intr->cb->cbRegAfter != NULL) {
+                            ret = intr->cb->cbRegAfter(intrNum, subIntrNum, handler, arg);
+                        }
+                        if (ret != 0) {
+                            subIntr->handler = 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    sceKernelCpuResumeIntr(oldIntr);
+    setK1(oldK1);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/interruptman_A54", sceKernelReleaseSubIntrHandler);
 
