@@ -3709,7 +3709,238 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000197EC);
 #endif
 
 #if FW_VERSION < 151
+#if FW_VERSION == 100
+#define IN_LOCAL_GROUP_100(i) (((u32)(i) & __builtin_allegrex_wsbw(0xffffff00)) == __builtin_allegrex_wsbw(0xe0000000))
+#define INADDR_ALLHOSTS_100 __builtin_allegrex_wsbw(0xe0000001)
+#define IN_CLASSA_NET_100 __builtin_allegrex_wsbw(0xff000000)
+
+union mbuf_dat_1a5a4 {
+    struct {
+        struct ifnet *rcvif;
+    } pkthdr;
+    char databuf[16];
+};
+
+static __inline struct router_info *rti_find_100(struct ifnet *ifp) {
+    struct router_info *rti;
+    for (rti = rti_head; rti != NULL; rti = rti->rti_next) {
+        if (rti->rti_ifp == ifp)
+            return rti;
+    }
+    rti = (struct router_info *)sceNetMallocInternal(sizeof(struct router_info));
+    if (rti == NULL)
+        return NULL;
+    rti->rti_ifp = ifp;
+    rti->rti_type = 2;
+    rti->rti_next = rti_head;
+    rti_head = rti;
+    return rti;
+}
+
+void func_0001A5A4(struct mbuf *m, ...) {
+    s32 proto;
+    s32 iphlen;
+    struct ifnet *ifp = ((union mbuf_dat_1a5a4 *)&m->m_pkthdr)->pkthdr.rcvif;
+    struct ip *ip = mtod(m, struct ip *);
+    struct igmp *igmp;
+    s32 minlen;
+    struct in_multi *inm;
+    struct in_multistep step;
+    struct router_info *rti;
+    struct in_ifaddr *ia;
+    u32 timer;
+    va_list ap;
+
+    va_start(ap, m);
+    iphlen = va_arg(ap, s32);
+    proto = va_arg(ap, s32);
+    va_end(ap);
+
+    ++igmp_stat.igps_rcv_total;
+
+    minlen = iphlen + 8;
+    if (ip->ip_len < minlen) {
+        ++igmp_stat.igps_rcv_tooshort;
+        sceNetMFreem(m);
+        return;
+    }
+    if (((m->m_flags & 1) && (ip->ip_src.s_addr & IN_CLASSA_NET_100) == 0) ||
+        m->m_len < minlen) {
+        if ((m = sceNetMPullup(m, minlen)) == 0) {
+            ++igmp_stat.igps_rcv_tooshort;
+            return;
+        }
+        ip = mtod(m, struct ip *);
+    }
+
+    m->m_data += iphlen;
+    m->m_len -= iphlen;
+    igmp = mtod(m, struct igmp *);
+    if (in_cksum(m, ip->ip_len - iphlen)) {
+        ++igmp_stat.igps_rcv_badsum;
+        sceNetMFreem(m);
+        return;
+    }
+    m->m_data -= iphlen;
+    m->m_len += iphlen;
+
+    switch (igmp->igmp_type) {
+    case 0x11:
+        ++igmp_stat.igps_rcv_queries;
+        if (ifp->if_flags & IFF_LOOPBACK)
+            break;
+        if (igmp->igmp_code == 0) {
+            rti = rti_find_100(ifp);
+            if (rti == NULL) {
+                sceNetMFreem(m);
+                return;
+            }
+            rti->rti_type = 1;
+            rti->rti_age = 0;
+
+            if (ip->ip_dst.s_addr != INADDR_ALLHOSTS_100) {
+                ++igmp_stat.igps_rcv_badqueries;
+                sceNetMFreem(m);
+                return;
+            }
+            IN_FIRST_MULTI(step, inm);
+            while (inm != NULL) {
+                if (inm->inm_ifp == ifp &&
+                    inm->inm_timer == 0 &&
+                    !IN_LOCAL_GROUP_100(inm->inm_addr.s_addr)) {
+                    inm->inm_state = 1;
+                    inm->inm_timer = sceNetRand() % (10 * 5) + 1;
+                    igmp_timers_are_running = 1;
+                }
+                IN_NEXT_MULTI(step, inm);
+            }
+        } else {
+            if (!IN_MULTICAST(ip->ip_dst.s_addr)) {
+                ++igmp_stat.igps_rcv_badqueries;
+                sceNetMFreem(m);
+                return;
+            }
+            timer = igmp->igmp_code * 5 / 10;
+            if (timer == 0)
+                timer = 1;
+
+            IN_FIRST_MULTI(step, inm);
+            while (inm != NULL) {
+                if (inm->inm_ifp == ifp &&
+                    !IN_LOCAL_GROUP_100(inm->inm_addr.s_addr) &&
+                    (ip->ip_dst.s_addr == INADDR_ALLHOSTS_100 ||
+                     ip->ip_dst.s_addr == inm->inm_addr.s_addr)) {
+                    switch ((u32)inm->inm_state) {
+                    case 1:
+                        if (inm->inm_timer <= timer)
+                            break;
+                    case 2:
+                    case 3:
+                    case 5:
+                        inm->inm_state = 1;
+                        inm->inm_timer = sceNetRand() % timer + 1;
+                        igmp_timers_are_running = 1;
+                        break;
+                    case 4:
+                        inm->inm_state = 5;
+                        break;
+                    }
+                }
+                IN_NEXT_MULTI(step, inm);
+            }
+        }
+        break;
+
+    case 0x12:
+        ++igmp_stat.igps_rcv_reports;
+        if (ifp->if_flags & IFF_LOOPBACK)
+            break;
+        if (!IN_MULTICAST(igmp->igmp_group.s_addr) ||
+            igmp->igmp_group.s_addr != ip->ip_dst.s_addr) {
+            ++igmp_stat.igps_rcv_badreports;
+            sceNetMFreem(m);
+            return;
+        }
+        if ((ip->ip_src.s_addr & IN_CLASSA_NET_100) == 0) {
+            IFP_TO_IA(ifp, ia);
+            if (ia)
+                ip->ip_src.s_addr = ia->ia_subnet;
+        }
+        {
+            struct in_ifaddr *mia;
+            IFP_TO_IA(ifp, mia);
+            if (mia == NULL)
+                inm = NULL;
+            else
+                for (inm = mia->ia_multiaddrs.lh_first; inm != NULL && inm->inm_addr.s_addr != igmp->igmp_group.s_addr; inm = inm->inm_list.le_next)
+                    continue;
+        }
+        if (inm != NULL) {
+            inm->inm_timer = 0;
+            ++igmp_stat.igps_rcv_ourreports;
+            switch ((u32)inm->inm_state) {
+            case 2:
+            case 3:
+            case 5:
+            case 4:
+                inm->inm_state = 4;
+                break;
+            case 1:
+                if (inm->inm_rti->rti_type == 1)
+                    inm->inm_state = 3;
+                else
+                    inm->inm_state = 4;
+                break;
+            }
+        }
+        break;
+
+    case 0x16:
+        ++igmp_stat.igps_rcv_reports;
+        if (ifp->if_flags & IFF_LOOPBACK)
+            break;
+        if (!IN_MULTICAST(igmp->igmp_group.s_addr) ||
+            igmp->igmp_group.s_addr != ip->ip_dst.s_addr) {
+            ++igmp_stat.igps_rcv_badreports;
+            sceNetMFreem(m);
+            return;
+        }
+        if ((ip->ip_src.s_addr & IN_CLASSA_NET_100) == 0) {
+            IFP_TO_IA(ifp, ia);
+            if (ia)
+                ip->ip_src.s_addr = ia->ia_subnet;
+        }
+        {
+            struct in_ifaddr *mia;
+            IFP_TO_IA(ifp, mia);
+            if (mia == NULL)
+                inm = NULL;
+            else
+                for (inm = mia->ia_multiaddrs.lh_first; inm != NULL && inm->inm_addr.s_addr != igmp->igmp_group.s_addr; inm = inm->inm_list.le_next)
+                    continue;
+        }
+        if (inm != NULL) {
+            inm->inm_timer = 0;
+            ++igmp_stat.igps_rcv_ourreports;
+            switch ((u32)inm->inm_state) {
+            case 1:
+            case 2:
+            case 5:
+                inm->inm_state = 3;
+                break;
+            case 3:
+            case 4:
+                break;
+            }
+        }
+        break;
+    }
+
+    rip_input(m, iphlen, proto);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_0001A5A4);
+#endif
 #endif
 
 #if FW_VERSION >= 282
