@@ -679,7 +679,95 @@ s32 func_00022F88(s32 arg0, s32 arg1) {
     return -1;
 }
 
+#if FW_VERSION == 100
+extern const char D_00030E34[];
+extern const char D_00030E4C[];
+extern const char D_00030E64[];
+
+struct DateTime13D8C {
+    u16 year;
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 minute;
+    u16 second;
+    u32 microsecond;
+    DateTime13D8C() : year(0), month(0), day(0), hour(0), minute(0), second(0), microsecond(0) {}
+};
+
+struct Item13D8C {
+    virtual void v0();
+    virtual void v4();
+    virtual Str_0000389C GetName();
+};
+
+struct Self13D8C {
+    u8 pad[0x1C];
+    s32 unk1C;
+};
+
+extern "C" void func_00013D8C(void *self_, void *prev_, void *cur_) {
+    Self13D8C *self = (Self13D8C *) self_;
+    Item13D8C *prev = (Item13D8C *) prev_;
+    Item13D8C *cur = (Item13D8C *) cur_;
+    if (self->unk1C == 0) return;
+    if (cur == 0) return;
+
+    DateTime13D8C tPrev;
+    if (prev != 0) {
+        *(Quad *) &tPrev = func_0001A6C8(prev);
+    }
+    Quad qCur = func_0001A6C8(cur);
+    DateTime13D8C &tCur = *(DateTime13D8C *) &qCur;
+
+    paf::PhWidget *wMin = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030E34);
+    paf::PhWidget *wHour = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030E4C);
+    if (wMin != 0 && wHour != 0) {
+        if (prev != 0) {
+            s32 dy = tCur.year - tPrev.year;
+            s32 dmo = tCur.month - tPrev.month;
+            s32 dd = tCur.day - tPrev.day;
+            s32 dh = tCur.hour - tPrev.hour;
+            s32 dmi = tCur.minute - tPrev.minute;
+            s32 diffMin = (((dy * 12 + dmo) * 31 + dd) * 24 + dh) * 60 + dmi;
+            s32 dm720 = diffMin - (diffMin / 720) * 720;
+            if (diffMin < 0) dm720 -= 720;
+            s32 dm60 = dm720 - (dm720 / 60) * 60;
+            if (dm720 < 0) dm60 -= 60;
+
+            vec4 rMin = wMin->GetRot(0, vec4(0.0f, 0.0f, 0.0f, 1.0f), 0);
+            vec4 rHour = wHour->GetRot(0, vec4(0.0f, 0.0f, 0.0f, 1.0f), 0);
+
+            float zMin = -((float) dm60 * 3.141592741f / 30.0f - rMin.z);
+            float zHour = -((float) dm720 * 3.141592741f / 360.0f - rHour.z);
+
+            wMin->SetAnim(0x1000006, 500.0f, 0.0f, 0, vec4(0.0f, 0.0f, zMin, 1.0f));
+            wHour->SetAnim(0x1000006, 500.0f, 0.0f, 0, vec4(0.0f, 0.0f, zHour, 1.0f));
+            func_000248FC(tCur.month, 500.0f / 3.0f);
+            ((void (*)(void *, const DateTime13D8C *, const DateTime13D8C *)) func_00024208)(self, &tPrev, &tCur);
+        } else {
+            u16 h = tCur.hour % 12;
+            u16 m = tCur.minute % 60;
+            float zMin = -((float) m * 3.141592741f) / 30.0f;
+            float zHour = -((float) (h * 60 + tCur.minute) * 3.141592741f) / 360.0f;
+
+            wMin->SetRot_ontimer(vec4(0.0f, 0.0f, zMin, 1.0f), 0, 0);
+            ((paf::PhHandler *) wMin)->KillTimerCB(0x1000006);
+            wHour->SetRot_ontimer(vec4(0.0f, 0.0f, zHour, 1.0f), 0, 0);
+            ((paf::PhHandler *) wHour)->KillTimerCB(0x1000006);
+            func_000248FC(tCur.month, 0.0f);
+            ((void (*)(void *, const DateTime13D8C *, s32)) func_00024004)(self, &tCur, 0);
+        }
+    }
+
+    paf::PhText *wTitle = (paf::PhText *) ((paf::View *) D_00031B30)->FindWidget(D_00030E64);
+    if (wTitle != 0) {
+        wTitle->vfuncB0(&func_000101C4((const char *const *) &cur->GetName().buf), 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00013D8C);
+#endif
 
 #if FW_VERSION == 100
 extern const char D_00030E64[];
