@@ -2845,8 +2845,6 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011920);
 
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011F64);
 
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C3F8);
-
 #endif
 #else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00001B50);
@@ -3355,7 +3353,111 @@ s32 func_000035CC(OskWidget *w, s32 key, void *arg) {
     return func_0000664C(D_0000F144, key);
 }
 
+#if FW_VERSION == 100
+struct OskPal35EC {
+    vec4 v[10];
+};
+
+static inline void osk_set_color_35ec(s8 i, float r, float g, float b, float a) {
+    OskKeyDef *k = &D_0000D528[i + func_00002FA8(D_0000D528[i].kind)];
+    paf::PhWidget *btn = (paf::PhWidget *) D_0000F140->FindWidget(k->base);
+    btn->SetColor(vec4(r, g, b, a));
+}
+
+void func_000035EC(void *w_) {
+    OskWidget *w = (OskWidget *) w_;
+    float a = 1.0f;
+    s8 kind = func_00004FB4(w->name);
+    s32 done = 0;
+    s8 i;
+
+    for (i = 0; i < 0x50; i++) {
+        if (func_00004FE8(kind, D_0000D528[i].fcs) == 0) {
+            sce_paf_private_strcpy(D_0000F158, w->name);
+            float r, g, b;
+            switch (D_0000D528[i].index) {
+            case 0:
+            case 1:
+            case 10:
+            case 11: {
+                OskPal35EC *p = (OskPal35EC *) &D_0000F0B0;
+                r = p->v[2].x - 0.25f; if (r < 0.0f) r = 0.0f;
+                g = p->v[2].y - 0.20f; if (g < 0.0f) g = 0.0f;
+                b = p->v[2].z - 0.0f;  if (b < 0.0f) b = 0.0f;
+                osk_set_color_35ec(i, r, g, b, a);
+                break;
+            }
+            case 2:
+            case 3:
+            case 4:
+            case 5: {
+                OskPal35EC *p = (OskPal35EC *) &D_0000F0B0;
+                r = p->v[8].x - 0.20f; if (r < 0.0f) r = 0.0f;
+                g = p->v[8].y - 0.10f; if (g < 0.0f) g = 0.0f;
+                b = p->v[8].z - 0.20f; if (b < 0.0f) b = 0.0f;
+                osk_set_color_35ec(i, r, g, b, a);
+                break;
+            }
+            case 6:
+            case 7:
+            case 8:
+            case 9: {
+                OskPal35EC *p = (OskPal35EC *) &D_0000F0B0;
+                r = p->v[3].x - 0.15f; if (r < 0.0f) r = 0.0f;
+                g = p->v[3].y - 0.15f; if (g < 0.0f) g = 0.0f;
+                b = p->v[3].z - 0.0f;  if (b < 0.0f) b = 0.0f;
+                osk_set_color_35ec(i, r, g, b, a);
+                break;
+            }
+            case 66:
+            case 67:
+            case 68:
+            case 69:
+            case 70:
+            case 71: {
+                if (D_0000F178 == 4 || D_0000F178 == 5) {
+                    OskPal35EC *p = (OskPal35EC *) &D_0000F0B0;
+                    r = p->v[2].x - 0.10f; if (r < 0.0f) r = 0.0f;
+                    g = p->v[2].y - 0.10f; if (g < 0.0f) g = 0.0f;
+                    b = p->v[2].z - 0.0f;  if (b < 0.0f) b = 0.0f;
+                } else {
+                    OskPal35EC *p = (OskPal35EC *) &D_0000F0B0;
+                    r = p->v[2].x - 0.25f; if (r < 0.0f) r = 0.0f;
+                    g = p->v[2].y - 0.20f; if (g < 0.0f) g = 0.0f;
+                    b = p->v[2].z - 0.0f;  if (b < 0.0f) b = 0.0f;
+                }
+                osk_set_color_35ec(i, r, g, b, a);
+                break;
+            }
+            case 78:
+                if (D_0000F291 == 1) {
+                    OskPal35EC *p = (OskPal35EC *) &D_0000F0B0;
+                    r = p->v[2].x - 0.25f; if (r < 0.0f) r = 0.0f;
+                    g = p->v[2].y - 0.20f; if (g < 0.0f) g = 0.0f;
+                    b = p->v[2].z - 0.0f;  if (b < 0.0f) b = 0.0f;
+                    osk_set_color_35ec(i, r, g, b, a);
+                    break;
+                }
+            case 79:
+            default: {
+                OskPal35EC *p = (OskPal35EC *) &D_0000F0B0;
+                r = p->v[4].x - 0.10f; if (r < 0.0f) r = 0.0f;
+                g = p->v[4].y - 0.10f; if (g < 0.0f) g = 0.0f;
+                b = p->v[4].z - 0.0f;  if (b < 0.0f) b = 0.0f;
+                osk_set_color_35ec(i, r, g, b, a);
+                break;
+            }
+            }
+            done = 1;
+        }
+        if (done == 1) {
+            break;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000035EC);
+#endif
 #endif
 
 #if FW_VERSION == 100
