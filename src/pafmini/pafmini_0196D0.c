@@ -12,7 +12,79 @@ Class_000FF78C_2::~Class_000FF78C_2() {
 }
 #endif
 
+#if FW_VERSION == 100
+struct Vec2_19758 {
+    s32 x, y;
+};
+struct Rect_19758 {
+    Vec2_19758 pos;
+    Vec2_19758 size;
+};
+struct Obj19758 {
+    Vec2_19758 f00;
+    s32 pad08[2];
+    Rect_19758 f10;
+    s32 pad20[5];
+    s32 f34;
+    s32 f38;
+    s32 f3C;
+    s32 pad40[3];
+    s32 f4C;
+    s32 f50;
+};
+struct Img_13C80;
+struct Rect_13C80;
+extern "C" s32 func_00013C80(void *, const Img_13C80 *, const Rect_13C80 *, const Rect_13C80 *, Img_13C80 *);
+extern "C" s32 func_00018B5C(void *, s32, s32);
+
+extern "C" s32 func_00019758(void *a0, Obj19758 *a1, Rect_19758 *a2, const Rect_13C80 *a3, Obj19758 *a4, void *a5) {
+    if (func_00013C80(a0, (const Img_13C80 *)a1, (const Rect_13C80 *)a2, a3, (Img_13C80 *)a4) == 0) {
+        return 0;
+    }
+    Vec2_19758 v0;
+    v0.x = a2->size.x;
+    v0.y = a2->size.y;
+    Vec2_19758 v1;
+    v1.x = 0;
+    v1.y = 0;
+    if (v0.x == 0 && v0.y == 0) {
+        return 0;
+    }
+    if (a1->f38 == 6)
+        goto ret0;
+    if (a1->f38 == 7)
+        goto ret0;
+    if (a1->f38 == 5) {
+        if (a1->f4C != 0x100 || a1->f50 != 3) {
+            return 0;
+        }
+    }
+    if (a1->f38 == 4) {
+        if (a1->f4C != 0x10 || a1->f50 != 3) {
+            return 0;
+        }
+    }
+    if (a1->f3C == 2) {
+        Vec2_19758 sz = a1->f00;
+        Rect_19758 rc = a1->f10;
+        if (sz.x != rc.size.x || sz.y != rc.size.y) {
+            return 0;
+        }
+    }
+    a4->f4C = 0;
+    v1.x = a2->size.x;
+    v1.y = a2->size.y;
+    a4->f50 = -1;
+    a4->f38 = 3;
+    a4->f34 = 0;
+    func_00018B5C(a5, v1.x, v1.y);
+    return 1;
+ret0:
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00019758);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_00019A00(int, int, int, int, int, int);
