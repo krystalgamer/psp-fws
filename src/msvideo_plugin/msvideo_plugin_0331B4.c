@@ -1743,7 +1743,113 @@ extern "C" s32 func_00036254(s32 a0, s32 *o, s32 n) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00036254);
 #endif
 
+#if FW_VERSION == 100
+struct Ctx36294 {
+    u8 pad0[0x10];
+    u32 f10;
+};
+
+struct Trk36294 {
+    u32 f0;
+    void *f4;
+    u32 f8;
+    u32 fC;
+    u32 f10;
+    u32 f14;
+    u32 f18;
+    u32 f1C;
+    u32 f20;
+    u32 f24;
+    u32 f28;
+    u32 f2C;
+    u32 f30;
+    u16 f34;
+};
+
+extern "C" s32 func_00036294(s32 a0, s32 a1, s32 a2) {
+    Ctx36294 *arg0 = (Ctx36294 *)a0;
+    Trk36294 *arg1 = (Trk36294 *)a1;
+    u32 info[12];
+    u32 delta;
+    u32 sample;
+    u32 flag;
+    u32 out3c;
+    u32 total_dur;
+    u32 sync_sample;
+    u32 sync_off;
+
+    if (arg1->f34 == 0 && arg1->f30 == 0) {
+        s32 ret = func_000361F4(arg0->f10, arg1->f0, &delta);
+        if (ret != 0) {
+            return ret;
+        }
+        arg1->f34 = 5;
+        u32 cur_ts = arg1->f18 + delta;
+        u32 saved_f14 = arg1->f14;
+        ret = func_00039020((s32)arg1->f4, cur_ts, &sample, 0, &flag, &out3c);
+        if (ret != 0) {
+            if (ret != 0x2004 && ret != 0x2005) {
+                return ret;
+            }
+            sample = arg1->f8;
+            ret = func_00036EF0((s32)arg1->f4, sample, 0, info);
+            if (ret != 0) {
+                return ret;
+            }
+            flag = info[3];
+            ret = ((s32 (*)(void *, u32 *))func_0002C64C)(arg1->f4, &total_dur);
+            if (ret != 0) {
+                return ret;
+            }
+            out3c = 0;
+            cur_ts = total_dur - info[2];
+        }
+        cur_ts -= out3c;
+        if (flag != 0) {
+            arg1->f28 = 0;
+            arg1->f1C = sample;
+            arg1->f20 = sample;
+        } else {
+            ret = func_00036E44((s32)arg1->f4, sample, 0, &sync_sample, &sync_off);
+            if (ret != 0) {
+                return ret;
+            }
+            if (saved_f14 >= sync_sample) {
+                if (sample == arg1->f8) {
+                    arg1->f30 = 1;
+                    func_00036254(a0, a1, a2);
+                    return 0;
+                }
+                ret = func_00036E44((s32)arg1->f4, sample, 1, &sync_sample, &sync_off);
+                if (ret == 0x2008) {
+                    arg1->f30 = 1;
+                    func_00036254(a0, a1, a2);
+                    return 0;
+                }
+                if (ret != 0) {
+                    return ret;
+                }
+                cur_ts += sync_off;
+            } else {
+                cur_ts -= sync_off;
+            }
+            arg1->f20 = sync_sample;
+            arg1->f1C = sync_sample;
+            arg1->f28 = 0;
+        }
+        arg1->f24 = cur_ts;
+        arg1->f34--;
+    } else {
+        func_00036254(a0, a1, a2);
+        if (arg1->f30 == 0 && arg1->f1C <= arg1->f20) {
+            arg1->f34--;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00036294);
+#endif
 #endif
 
 #if FW_VERSION == 103
