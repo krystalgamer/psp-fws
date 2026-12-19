@@ -1902,14 +1902,170 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B36D8);
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010D4A8);
 #endif
 
+#if FW_VERSION == 100
+struct Obj_10D568 {
+    void **vt;
+    paf::PhWidget *widget;
+    u8 pad8[0xD68];
+    u8 unkD70[0x7C0];
+    u8 flag1530;
+    u8 pad1531[3];
+    s32 flag1534;
+};
+
+extern "C" const float D_00130B1C;
+extern "C" const float D_0019C560;
+extern "C" float func_000D5FD4(void *, float);
+struct Self_10FC34; struct State_10FC34;
+struct O_10FE94; struct B_10FE94;
+struct Obj_10FFC8; struct Ev_10FFC8; struct Data_10FFC8; struct Data_110650;
+struct W_AnimApp; struct A1_AnimT; struct A3_110D3C; struct A3_110DE0;
+struct Widget_1110AC; struct Data_1110AC;
+struct Obj_11129C; struct Ev_11129C; struct Data_11129C; struct Data_1114FC;
+struct Oo_145C; struct B_145C;
+struct Oo_1FCC; struct B_1FCC;
+struct Oo_206C; struct B_206C;
+struct Oo_210C; struct B_210C;
+struct Oo_21AC; struct B_21AC;
+struct Obj_B473C; struct Ev_B473C;
+extern "C" {
+void func_0010FC34(Self_10FC34 *, s32, s32, State_10FC34 *);
+void func_0010FE94(O_10FE94 *, float *, s32, B_10FE94 *);
+void func_0010FFC8(Obj_10FFC8 *, Ev_10FFC8 *, s32, Data_10FFC8 *);
+void func_00110650(Obj_10FFC8 *, Ev_10FFC8 *, s32, Data_110650 *);
+void func_00110CD8(void *, void *, s32, vec4 *);
+void func_00110D3C(W_AnimApp *, A1_AnimT *, s32, A3_110D3C *);
+void func_00110DE0(W_AnimApp *, A1_AnimT *, s32, A3_110DE0 *);
+void func_001110AC(Widget_1110AC *, s32, s32, Data_1110AC *);
+void func_0011129C(Obj_11129C *, Ev_11129C *, s32, Data_11129C *);
+void func_0011145C(Oo_145C *, float *, int, B_145C *);
+void func_001114FC(Obj_11129C *, Ev_11129C *, s32, Data_1114FC *);
+void func_001116D0(Obj_11129C *, Ev_11129C *, s32, Data_1114FC *);
+void func_00111BE4(void *, void *, s32, void *);
+void func_00111DD8(void *, void *, s32, void *);
+void func_00111FCC(Oo_1FCC *, float *, int, B_1FCC *);
+void func_0011206C(Oo_206C *, float *, int, B_206C *);
+void func_0011210C(Oo_210C *, float *, int, B_210C *);
+void func_001121AC(Oo_21AC *, float *, int, B_21AC *);
+void func_000B473C(Obj_B473C *, Ev_B473C *);
+void func_000B4938(Obj_B473C *, Ev_B473C *);
+}
+
+#define DO_ANIM_10D568(CASE_ID, TID, KTID, CB) \
+    case CASE_ID: \
+        if (delay == 0.0f && duration == 0.0f) { \
+            self->widget->KillTimerCB(KTID); \
+            paf::PhTimer t; \
+            func_000D5D14(&t, 0, 0.0f, 0.0f); \
+            func_000D5FD4(&t, D_0019C560); \
+            ((void (*)(void *, paf::PhTimer *, s32, void *))CB)(self->widget, &t, 0, self->unkD70); \
+        } else { \
+            scePaf_DDA68BE8(self->widget, TID, delay, duration, curve, (void *)CB, self->unkD70); \
+        } \
+        return 0;
+
+extern "C" s32 func_0010D568(Obj_10D568 *self, s32 id, float delay, float duration, s32 curve, const vec4 &val) {
+    if (((s32 (*)(Obj_10D568 *, s32, void *))self->vt[0x90 / 4])(self, id, self->unkD70) == -1) {
+        return -1;
+    }
+    switch (id) {
+    case 0x100000A:
+        self->flag1534 = 1;
+        scePaf_DDA68BE8(self->widget, 0x1000009, delay, duration, curve, (void *)func_0010FFC8, self->unkD70);
+        return 0;
+    case 0x100000B:
+        self->flag1534 = 0;
+        scePaf_DDA68BE8(self->widget, 0x1000009, delay, duration, curve, (void *)func_00110650, self->unkD70);
+        return 0;
+    DO_ANIM_10D568(0x100000C, 0x100000C, 0x100000C, func_00111B94)
+    case 0x100000E:
+        scePaf_DDA68BE8(self->widget, 0x100000D, D_00130B1C, duration, 0x400, (void *)func_00110CD8, self->unkD70);
+        return 0;
+    case 0x100000F:
+        if (delay == 0.0f && duration == 0.0f) {
+            self->widget->KillTimerCB(0x100000D);
+            paf::PhTimer t;
+            func_000D5D14(&t, 0, 0.0f, 0.0f);
+            func_000D5FD4(&t, D_0019C560);
+            ((void (*)(void *, paf::PhTimer *, s32, void *))func_00110D3C)(self->widget, &t, 0, self->unkD70);
+        } else {
+            scePaf_DDA68BE8(self->widget, 0x100000D, delay, duration, 0, (void *)func_00110D3C, self->unkD70);
+        }
+        return 0;
+    DO_ANIM_10D568(0x1000010, 0x1000010, 0x1000010, func_0011145C)
+    DO_ANIM_10D568(0x1000011, 0x1000011, 0x1000011, func_0011129C)
+    DO_ANIM_10D568(0x1000012, 0x1000012, 0x1000012, func_0011140C)
+    DO_ANIM_10D568(0x1000014, 0x1000013, 0x1000013, func_00111BE4)
+    DO_ANIM_10D568(0x1000015, 0x1000013, 0x1000013, func_00111DD8)
+    case 0x1000016:
+        self->flag1530 = 1;
+        if (delay == 0.0f && duration == 0.0f) {
+            self->widget->KillTimerCB(0x1000016);
+            paf::PhTimer t;
+            func_000D5D14(&t, 0, 0.0f, 0.0f);
+            func_000D5FD4(&t, D_0019C560);
+            ((void (*)(void *, paf::PhTimer *, s32, void *))func_001114FC)(self->widget, &t, 0, self->unkD70);
+        } else {
+            scePaf_DDA68BE8(self->widget, 0x1000016, delay, duration, curve, (void *)func_001114FC, self->unkD70);
+        }
+        return 0;
+    DO_ANIM_10D568(0x1000017, 0x1000017, 0x1000017, func_001116D0)
+    DO_ANIM_10D568(0x1000018, 0x1000018, 0x1000018, func_00110DE0)
+    case 0x100001A:
+        if (delay == 0.0f && duration == 0.0f) {
+            self->widget->KillTimerCB(0x1000019);
+            paf::PhTimer t;
+            func_000D5D14(&t, 0, 0.0f, 0.0f);
+            func_000D5FD4(&t, D_0019C560);
+            ((void (*)(void *, paf::PhTimer *, s32, void *))func_001110AC)(self->widget, &t, 0, self->unkD70);
+        } else {
+            scePaf_DDA68BE8(self->widget, 0x1000019, delay, duration, curve | 0x100, (void *)func_001110AC, self->unkD70);
+        }
+        return 0;
+    case 0x100001B:
+        if (delay == 0.0f && duration == 0.0f) {
+            self->widget->KillTimerCB(0x1000019);
+            paf::PhTimer t;
+            func_000D5D14(&t, 0, 0.0f, 0.0f);
+            func_000D5FD4(&t, D_0019C560);
+            ((void (*)(void *, paf::PhTimer *, s32, void *))func_0011126C)(self->widget, &t, 0, self->unkD70);
+        } else {
+            self->widget->SetTimeout(0x1000019, delay, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0011126C, self->unkD70);
+        }
+        return 0;
+    DO_ANIM_10D568(0x100001D, 0x100001C, 0x100001C, func_0010FE94)
+    case 0x100001E:
+        if (delay == 0.0f) {
+            self->widget->KillTimerCB(0x100001C);
+            ((void (*)(void *, s32, float))func_0010FA98)(self, 4, val.x);
+            ((void (*)(void *, s32, float))func_0010FA98)(self, 5, val.y);
+        } else {
+            self->widget->SetInterval(0x100001C, delay, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0010FC34, self->unkD70);
+        }
+        return 0;
+    DO_ANIM_10D568(0x100001F, 0x100001F, 0x100001F, func_00111FCC)
+    DO_ANIM_10D568(0x1000020, 0x1000020, 0x1000020, func_0011206C)
+    DO_ANIM_10D568(0x1000021, 0x1000021, 0x1000021, func_0011210C)
+    DO_ANIM_10D568(0x1000022, 0x1000022, 0x1000022, func_001121AC)
+    DO_ANIM_10D568(0x1000024, 0x1000023, 0x1000024, func_000B473C)
+    DO_ANIM_10D568(0x1000025, 0x1000023, 0x1000025, func_000B4938)
+    default:
+        return -1;
+    }
+}
+#undef DO_ANIM_10D568
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010D568);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B4678);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B0A24);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B0AC0);
 #endif
