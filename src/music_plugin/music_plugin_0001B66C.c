@@ -1,4 +1,5 @@
 /* cflags: -O2 -fno-reorder-blocks -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -9,5 +10,41 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_0001B66C", func_0001B66C);
+struct Path1B66C {
+    u32 vptr;
+    char buf[0x401];
+};
+
+extern "C" char *func_0001B66C(Path1B66C *self, const char *sub) {
+    if (sub == 0) {
+        return 0;
+    }
+    if (sce_paf_private_strrchr((s32)sub, ':') == 0) {
+        goto rel_path;
+    }
+    func_0001BAB8((s32)self, (s32)self->buf, 0x401, (s32)sub);
+    return self->buf;
+
+rel_path:
+    const char *p = sub;
+    if (*sub == '/') {
+        p = sub + 1;
+    }
+    u32 curLen = sce_paf_private_strlen((s32)self->buf);
+    u32 subLen = sce_paf_private_strlen((s32)p);
+    s8 *slash = sce_paf_private_strrchr((s32)self->buf, '/');
+    if (slash == 0 || slash[1] != '\0') {
+        if (curLen + subLen + 1 >= 0x401) {
+            return 0;
+        }
+        self->buf[curLen] = '/';
+        self->buf[curLen + 1] = '\0';
+    } else {
+        if (curLen + subLen >= 0x401) {
+            return 0;
+        }
+    }
+    sce_paf_private_strcat(self->buf, p);
+    return self->buf;
+}
 #endif
