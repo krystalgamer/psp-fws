@@ -267,7 +267,57 @@ s32 func_0003411C(s32 res, s32 pos, s32 out) {
     return r;
 }
 
+#if FW_VERSION == 100
+static inline u32 mk32_3419C(u8 b0, u8 b1, u8 b2, u8 b3) {
+    return ((u32)b3 << 24) | (((u32)b2 << 16) | (((u32)b1 << 8) | (u32)b0));
+}
+static inline u16 mk16_3419C(u8 b0, u8 b1) {
+    return ((u16)b1 << 8) | (u16)b0;
+}
+extern "C" s32 func_0003419C(s32 arg0_, s32 arg1_, s32 *out_) {
+    u8 *arg0 = (u8 *)arg0_;
+    u8 *arg1 = (u8 *)arg1_;
+    u32 *out = (u32 *)out_;
+    s32 ret;
+    if (arg1 == 0) {
+        ret = -0x6B;
+        goto err;
+    }
+    if (mk32_3419C(arg1[4], arg1[5], arg1[6], arg1[7]) == 0xFFFFFFFF) {
+        ret = -0x6C;
+        goto err;
+    }
+    switch (mk16_3419C(arg1[0], arg1[1])) {
+    case 0x400:
+        ret = -0x6F;
+        goto err;
+    case 0x405:
+    case 0x406:
+    default:
+        ret = -0x3E7;
+        goto err;
+    case 0x401:
+    case 0x402:
+    case 0x403:
+    case 0x404:
+    case 0x407:
+    case 0x408:
+    case 0x409: {
+        u8 v0 = arg1[4];
+        u8 v1 = arg1[5];
+        u32 a = ((u32)v1 << 8) | v0;
+        u32 b = ((u32)arg1[6] << 16) | a;
+        *out = *(u32 *)(arg0 + 0xC) + (((u32)arg1[7] << 24) | b);
+        return 0;
+    }
+    }
+err:
+    *out = 0;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_0003419C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00034270);
 
