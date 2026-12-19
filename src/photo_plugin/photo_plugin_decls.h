@@ -2153,7 +2153,7 @@ extern "C" s32 func_00027600(s32 plane, s32 w, s32 h, u8 d, void *cb, void *arg,
 #else
 extern "C" s32 func_00027600(s32 plane, s32 w, s32 h, s32 d, void *cb, void *arg, s32 f);
 #endif
-extern "C" void func_00016250(void);
+extern "C" void func_00016250(s32, void *, void *);
 struct PhPlaneList {
     s32 unk0;
     s32 unk4;
@@ -2752,7 +2752,7 @@ struct PhBrowse {
     s32 view;                   /* +0x10 */
 };
 void PhBrowseOpenFirst(PhBrowse *b) __asm__("func_0000BD04");
-void func_0000BAA4(void);
+void func_0000BAA4(s32, void *, void *);
 #endif
 
 #ifdef __cplusplus
@@ -3685,7 +3685,11 @@ extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-b
 extern M2C_UNK func_00000180;
 extern M2C_UNK func_00000B78;
 extern M2C_UNK func_00000D80;
+#if FW_VERSION == 100
+void func_00002B98(void *);
+#else
 extern M2C_UNK func_00002B98;
+#endif
 extern M2C_UNK func_00004B04;
 extern s32 func_00006C34;
 extern s32 func_0000738C;
@@ -4005,7 +4009,11 @@ void func_0000BCCC(s32 arg0, s32 arg1, s32 arg2);
 void func_0000BCE8(s32 arg0);
 s32 func_0000BD04(s32);
 void func_0000BFBC(s32 arg0, void *arg1);
+#if FW_VERSION == 100
+s32 func_0000C2A8(void *, bool, bool, s32);
+#else
 s32 func_0000C2A8(s32, s32, s32, s32);
+#endif
 void func_0000C3E0(struct Unk_func_0000C3E0_0 *arg0);
 void func_0000C450(struct Unk_func_0000C450_0 *arg0);
 void func_0000C488(void *);

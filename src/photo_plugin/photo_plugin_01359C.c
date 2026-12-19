@@ -396,7 +396,78 @@ extern "C" void func_00021A70(void *s) {
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00021A70);
 #endif
 
+#if FW_VERSION == 100
+extern const char D_00030D94[];
+extern const char D_00030DBC[];
+
+struct View21B78 {
+    virtual void v0(void *);
+};
+
+struct Item21B78 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual s32 v10();
+    u8 pad[0x10];
+    View21B78 *view14;
+};
+
+struct Self21B78 {
+    u8 pad[8];
+    Item21B78 **items;
+    u8 pad2[0x14];
+    paf::PhWidget *w20;
+};
+
+class PhSlideView0 {
+public:
+    virtual void v0(void *);
+    s32 unk4;
+    paf::PhWidget *w;
+    s32 idx;
+    s32 unk10;
+    PhSlideView0(paf::PhWidget *w_, s32 idx_) : unk4(0), w(w_), idx(idx_), unk10(0) {}
+};
+
+class PhSlideView1 {
+public:
+    virtual void v0(void *);
+    s32 unk4;
+    s32 unk8;
+    paf::PhWidget *w;
+    s32 idx;
+    s32 unk14;
+    PhSlideView1(paf::PhWidget *w_, s32 idx_) : unk4(0), unk8(0), w(w_), idx(idx_), unk14(0) {}
+};
+
+extern "C" void func_00021B78(s32 self_, s32 idx) {
+    Self21B78 *self = (Self21B78 *) self_;
+    if (self->w20 == 0) return;
+
+    Item21B78 *it = *(Item21B78 **) ((u8 *) self->items + (idx << 2));
+    s32 type = it->v10();
+    if (type == 2) {
+        self->w20->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00030D94), idx << 16);
+        self->w20->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00030DBC), (idx << 16) | 0xE);
+        self->w20->vfunc84((idx << 16) | 0xE, 0x10, vec4(2.0f, -2.0f, 0.0f, 1.0f));
+        self->w20->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00030D94), (idx << 16) | 3);
+        self->w20->vfunc84((idx << 16) | 3, 0x10, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        return;
+    }
+
+    View21B78 *view = it->view14;
+    if (view == 0) {
+        void *v = 0;
+        if (type == 0) v = new PhSlideView0(self->w20, idx);
+        else if (type == 1) v = new PhSlideView1(self->w20, idx);
+        func_0001A2C0(it, (s32) v);
+        view = it->view14;
+        if (view == 0) return;
+    }
+    view->v0(it);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00021B78);
+#endif
 
 void func_00021E58(s32 arg0, s32 arg1) {
     PhListModel *m = (PhListModel *) arg0;
@@ -679,9 +750,180 @@ s32 func_00022F88(s32 arg0, s32 arg1) {
     return -1;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00013D8C);
+#if FW_VERSION == 100
+extern const char D_00030E34[];
+extern const char D_00030E4C[];
+extern const char D_00030E64[];
 
+struct DateTime13D8C {
+    u16 year;
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 minute;
+    u16 second;
+    u32 microsecond;
+    DateTime13D8C() : year(0), month(0), day(0), hour(0), minute(0), second(0), microsecond(0) {}
+};
+
+struct Item13D8C {
+    virtual void v0();
+    virtual void v4();
+    virtual Str_0000389C GetName();
+};
+
+struct Self13D8C {
+    u8 pad[0x1C];
+    s32 unk1C;
+};
+
+extern "C" void func_00013D8C(void *self_, void *prev_, void *cur_) {
+    Self13D8C *self = (Self13D8C *) self_;
+    Item13D8C *prev = (Item13D8C *) prev_;
+    Item13D8C *cur = (Item13D8C *) cur_;
+    if (self->unk1C == 0) return;
+    if (cur == 0) return;
+
+    DateTime13D8C tPrev;
+    if (prev != 0) {
+        *(Quad *) &tPrev = func_0001A6C8(prev);
+    }
+    Quad qCur = func_0001A6C8(cur);
+    DateTime13D8C &tCur = *(DateTime13D8C *) &qCur;
+
+    paf::PhWidget *wMin = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030E34);
+    paf::PhWidget *wHour = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030E4C);
+    if (wMin != 0 && wHour != 0) {
+        if (prev != 0) {
+            s32 dy = tCur.year - tPrev.year;
+            s32 dmo = tCur.month - tPrev.month;
+            s32 dd = tCur.day - tPrev.day;
+            s32 dh = tCur.hour - tPrev.hour;
+            s32 dmi = tCur.minute - tPrev.minute;
+            s32 diffMin = (((dy * 12 + dmo) * 31 + dd) * 24 + dh) * 60 + dmi;
+            s32 dm720 = diffMin - (diffMin / 720) * 720;
+            if (diffMin < 0) dm720 -= 720;
+            s32 dm60 = dm720 - (dm720 / 60) * 60;
+            if (dm720 < 0) dm60 -= 60;
+
+            vec4 rMin = wMin->GetRot(0, vec4(0.0f, 0.0f, 0.0f, 1.0f), 0);
+            vec4 rHour = wHour->GetRot(0, vec4(0.0f, 0.0f, 0.0f, 1.0f), 0);
+
+            float zMin = -((float) dm60 * 3.141592741f / 30.0f - rMin.z);
+            float zHour = -((float) dm720 * 3.141592741f / 360.0f - rHour.z);
+
+            wMin->SetAnim(0x1000006, 500.0f, 0.0f, 0, vec4(0.0f, 0.0f, zMin, 1.0f));
+            wHour->SetAnim(0x1000006, 500.0f, 0.0f, 0, vec4(0.0f, 0.0f, zHour, 1.0f));
+            func_000248FC(tCur.month, 500.0f / 3.0f);
+            ((void (*)(void *, const DateTime13D8C *, const DateTime13D8C *)) func_00024208)(self, &tPrev, &tCur);
+        } else {
+            u16 h = tCur.hour % 12;
+            u16 m = tCur.minute % 60;
+            float zMin = -((float) m * 3.141592741f) / 30.0f;
+            float zHour = -((float) (h * 60 + tCur.minute) * 3.141592741f) / 360.0f;
+
+            wMin->SetRot_ontimer(vec4(0.0f, 0.0f, zMin, 1.0f), 0, 0);
+            ((paf::PhHandler *) wMin)->KillTimerCB(0x1000006);
+            wHour->SetRot_ontimer(vec4(0.0f, 0.0f, zHour, 1.0f), 0, 0);
+            ((paf::PhHandler *) wHour)->KillTimerCB(0x1000006);
+            func_000248FC(tCur.month, 0.0f);
+            ((void (*)(void *, const DateTime13D8C *, s32)) func_00024004)(self, &tCur, 0);
+        }
+    }
+
+    paf::PhText *wTitle = (paf::PhText *) ((paf::View *) D_00031B30)->FindWidget(D_00030E64);
+    if (wTitle != 0) {
+        wTitle->vfuncB0(&func_000101C4((const char *const *) &cur->GetName().buf), 0);
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00013D8C);
+#endif
+
+#if FW_VERSION == 100
+extern const char D_00030E64[];
+extern const char D_00030E80[];
+extern char D_00030E94[];
+extern const char D_00030EB0[];
+extern const char D_00030EF0[];
+extern const char D_00024820[];
+
+extern "C" Str_000038CC func_0000F110(void *);
+
+struct VAlloc15E {
+    ~VAlloc15E() {}
+};
+
+struct Str15E {
+    char *buf;
+    s32 len;
+    VAlloc15E alloc;
+    Str15E(const char *s, const VAlloc15E &a = VAlloc15E()) : alloc(a) {
+        buf = &PRX_ZERO;
+        len = 0;
+        ((Str_0000389C *) this)->Assign(s);
+    }
+    ~Str15E() { ((Str_0000389C *) this)->~Str_0000389C(); }
+};
+
+struct Item15E08 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual s32 v10();
+    virtual void v14();
+    virtual s32 v18();
+};
+
+struct Self15E08 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+};
+
+extern "C" void func_00015E08(void *self_, void *item_) {
+    Self15E08 *self = (Self15E08 *) self_;
+    Item15E08 *item = (Item15E08 *) item_;
+
+    paf::PhText *w = (paf::PhText *) ((paf::View *) D_00031B30)->FindWidget(D_00030E64);
+    if (w != 0) {
+        if (item->v10() == 1) {
+            Str_000038CC s = func_0000F110(item);
+            w->vfuncB0(&s, 0);
+        } else {
+            Str_000038CC s(scePaf_BB3CBD19(D_00031B30, D_00030E80, -1));
+            w->vfuncB0(&s, 0);
+        }
+    }
+
+    paf::PhText *w2 = (paf::PhText *) ((paf::View *) D_00031B30)->FindWidget(D_00030E94);
+    if (w2 != 0) {
+        s32 n;
+        if (item->v10() == 1) {
+            n = item->v18();
+        } else {
+            n = self->unkC - func_00022F88((s32) self, (s32) item) - 1;
+        }
+        if (n > 0) {
+            char buf[16];
+            sce_paf_private_sprintf(buf, D_00024820, n);
+            Str_000038CC s = func_000101C4((const char *const *) &Str15E(buf).buf);
+            const wchar_t *fmt;
+            if (n == 1) {
+                fmt = (const wchar_t *) scePaf_BB3CBD19(D_00031B30, D_00030EF0, -1);
+            } else {
+                fmt = (const wchar_t *) scePaf_BB3CBD19(D_00031B30, D_00030EB0, -1);
+            }
+            s.Set(paf::FormatString(fmt, (const wchar_t *) s.buf, 0, 0, 0, 0, 0, 0, 0, 0));
+            w2->vfuncB0(&s, 0);
+        } else {
+            Str_000038CC s((const u16 *) 0);
+            w2->vfuncB0(&s, 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00015E08);
+#endif
 
 #if FW_VERSION == 100
 static inline vec4 getSize320_23834(const paf::PhWidget *w) {
@@ -857,7 +1099,93 @@ void func_00024208(void *ret, Quad a, Quad b) {
 #endif
 }
 
+#if FW_VERSION == 100
+extern const char D_00030E64[];
+extern const char D_0003104C[];
+extern const char D_00031064[];
+extern float D_00024780;
+
+struct PhW24298 {
+    u8 pad[0x1FE];
+    u8 f1FE;
+    u8 f1FF;
+    u8 pad2[0x320 - 0x200];
+    vec4 v320;
+};
+
+extern "C" void func_00024298(void) {
+    paf::PhWidget *w1 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030F18);
+    paf::PhWidget *w2 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030F2C);
+    paf::PhWidget *w3 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030F44);
+    if (w1 != 0 && w2 != 0 && w3 != 0) {
+        float y = w1->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)).y;
+        switch (D_000248B4) {
+        case 0: {
+            w1->SetPos(vec4(97.0f, y, 0.0f, 1.0f));
+            w2->SetPos(vec4(137.0f, y, 0.0f, 1.0f));
+            w3->SetPos(vec4(159.0f, y, 0.0f, 1.0f));
+            paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00031064);
+            if (w != 0) {
+                ((PhW24298 *) w)->f1FE = 0;
+                ((PhW24298 *) w)->f1FF = 0;
+                w->UpdateCameras();
+            }
+            break;
+        }
+        case 1: {
+            w2->SetPos(vec4(97.0f, y, 0.0f, 1.0f));
+            w3->SetPos(vec4(119.0f, y, 0.0f, 1.0f));
+            w1->SetPos(vec4(141.0f, y, 0.0f, 1.0f));
+            paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_0003104C);
+            if (w != 0) {
+                ((PhW24298 *) w)->f1FE = 0;
+                ((PhW24298 *) w)->f1FF = 0;
+                w->UpdateCameras();
+            }
+            break;
+        }
+        case 2: {
+            w3->SetPos(vec4(97.0f, y, 0.0f, 1.0f));
+            w2->SetPos(vec4(119.0f, y, 0.0f, 1.0f));
+            w1->SetPos(vec4(141.0f, y, 0.0f, 1.0f));
+            paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_0003104C);
+            if (w != 0) {
+                ((PhW24298 *) w)->f1FE = 0;
+                ((PhW24298 *) w)->f1FF = 0;
+                w->UpdateCameras();
+            }
+            break;
+        }
+        }
+    }
+
+    paf::PhWidget *w4 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030F6C);
+    if (w4 != 0) {
+        if (D_000256E8 == 1) {
+            ((PhW24298 *) w4)->f1FE = 1;
+            ((PhW24298 *) w4)->f1FF = 1;
+            w4->UpdateCameras();
+        } else {
+            ((PhW24298 *) w4)->f1FE = 0;
+            ((PhW24298 *) w4)->f1FF = 0;
+            w4->UpdateCameras();
+        }
+    }
+
+    paf::PhWidget *w5 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030E64);
+    if (w5 != 0) {
+        vec4 *p320 = &((PhW24298 *) w5)->v320;
+        vec4 p = *p320;
+        if (D_000256E8 == 1) {
+            w5->SetSize(vec4(145.0f, p.y, p.z, 1.0f));
+        } else {
+            w5->SetSize(vec4(145.0f - D_00024780, p.y, p.z, 1.0f));
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00024298);
+#endif
 
 void func_00024760(void) {
     void *p = (void *)D_00031DE0;
@@ -1195,8 +1523,7 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00031264);
 INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_0003128C);
 INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_000312B0);
 INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_000312DC);
-INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00023CFC);
-INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00031318);
+/* D_00023CFC is emitted by func_00016250 below; D_00031318 follows it */
 #else
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00025028);
 #endif
@@ -1299,7 +1626,90 @@ void PhPlaneListInit(PhPlaneList *o) {
     o->list = func_00027600(o->plane, 0x34, 0x34, 0, (void *) func_00016250, o, 1);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00016250);
+struct Self16250 {
+    s32 unk0;
+    s32 unk4;
+    Item25028 *item;
+    paf::PhWidget *w;
+    s32 idx;
+    s32 unk14;
+};
+
+extern const char D_000312DC[];
+
+extern "C" void func_00016250(s32 status, void *img_, void *self_) {
+    Image25028 *img = (Image25028 *) img_;
+    Self16250 *self = (Self16250 *) self_;
+    if (status == 0 && img != 0) {
+        self->unk14 = 0;
+        ImgBuf25028 ibuf = _ZN3paf5Image8ToBufferEb(img, true);
+
+        const ImgInfo25028 *info = &img->info2C;
+        paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
+        void *pool = *(void **) ((u8 *) D_00031B30 + 0x1B4);
+        paf::ImageExtent ext = info->ext;
+        _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
+            surf, pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
+
+        ImageOrder order = info->order;
+        s32 pitch = _ZNK3paf11SurfaceBase13PixelsToBytesEi(surf, img->GetSize().w);
+        _ZN3paf7Surface4CopyEiPKv10ImageOrderi(surf, 0, ibuf.ptr, order, pitch);
+
+        {
+            paf::PhWidget *w = self->w;
+            w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(surf), (self->idx << 16) | 1);
+        }
+        {
+            paf::PhWidget *w = self->w;
+            w->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_000312DC), self->idx << 16);
+        }
+
+        if (self->item != 0) {
+            vec4 v1;
+            vec4 v2;
+            switch (self->item->v20()) {
+            case 0:
+            case 1:
+            default:
+                v1 = vec4(0.0f, 0.0f, 1.0f, 1.0f);
+                v2.x = 0.0f; v2.y = 0.0f; v2.z = 0.0f; v2.w = 0.0f;
+                break;
+            case 3:
+                v1 = vec4(0.0f, 0.0f, 1.0f, 1.0f);
+                v2.x = 2.0f; v2.y = 2.0f; v2.z = 2.0f; v2.w = 2.0f;
+                break;
+            case 8:
+                v1 = vec4(0.0f, 0.0f, 1.0f, 1.0f);
+                v2.x = 3.0f; v2.y = 3.0f; v2.z = 3.0f; v2.w = 3.0f;
+                break;
+            case 2:
+                v1 = vec4(1.0f, 0.0f, -1.0f, 1.0f);
+                v2.x = 0.0f; v2.y = 0.0f; v2.z = 0.0f; v2.w = 0.0f;
+                break;
+            case 4:
+                v1 = vec4(1.0f, 0.0f, -1.0f, 1.0f);
+                v2.x = 2.0f; v2.y = 2.0f; v2.z = 2.0f; v2.w = 2.0f;
+                break;
+            case 5:
+                v1 = vec4(1.0f, 0.0f, -1.0f, 1.0f);
+                v2.x = 1.0f; v2.y = 1.0f; v2.z = 1.0f; v2.w = 1.0f;
+                break;
+            case 6:
+                v1 = vec4(0.0f, 0.0f, 1.0f, 1.0f);
+                v2.x = 1.0f; v2.y = 1.0f; v2.z = 1.0f; v2.w = 1.0f;
+                break;
+            case 7:
+                v1 = vec4(1.0f, 0.0f, -1.0f, 1.0f);
+                v2.x = 3.0f; v2.y = 3.0f; v2.z = 3.0f; v2.w = 3.0f;
+                break;
+            }
+            self->w->vfunc84(self->idx << 16, 0x17, v1);
+            self->w->vfunc84(self->idx << 16, 0x18, v2);
+        }
+    }
+}
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00031318);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00025F14);
 
