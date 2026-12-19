@@ -167,7 +167,162 @@ struct ifaddr *ifa_ifwithroute(s32 flags, struct sockaddr *dst, struct sockaddr 
     return (ifa);
 }
 
+#if FW_VERSION == 100
+#define RTF_CLONED 0x2000
+#define RTM_RESOLVE 11
+#define rt_mask(r) ((struct sockaddr *)((r)->rt_nodes[0].rn_mask))
+#define RTFREE(rt) do { \
+    if ((rt)->rt_refcnt <= 1) \
+        rtfree(rt); \
+    else \
+        (rt)->rt_refcnt--; \
+} while (0)
+#define IFAFREE(ifa) do { \
+    if (--(ifa)->ifa_refcnt == 0) \
+        _sce_pspnet_ifafree(ifa); \
+} while (0)
+#define senderr(x) { error = (x); goto bad; }
+
+s32 rtrequest(s32 req, struct sockaddr *dst, struct sockaddr *gateway, struct sockaddr *netmask, s32 flags, struct rtentry **ret_nrt) {
+    s32 error = 0;
+    s32 s = _sce_pspnet_spllock();
+    struct rtentry *rt;
+    struct radix_node *rn;
+    struct radix_node_head *rnh;
+    struct ifaddr *ifa;
+    struct sockaddr *ndst;
+
+    if ((rnh = rt_tables[dst->sa_family]) == NULL)
+        senderr(3);
+    if (flags & RTF_HOST)
+        netmask = NULL;
+    switch (req) {
+    case RTM_DELETE:
+        if ((rn = rnh->rnh_lookup(dst, netmask, rnh)) == NULL)
+            senderr(3);
+        rt = (struct rtentry *)rn;
+        if ((rt->rt_flags & RTF_CLONING) != 0)
+            rnh->rnh_walktree(rnh, func_0000D264, rt);
+        if ((rn = rnh->rnh_deladdr(dst, netmask, rnh)) == NULL)
+            senderr(3);
+        rt = (struct rtentry *)rn;
+        if (rt->rt_gwroute) {
+            rt = rt->rt_gwroute;
+            RTFREE(rt);
+            (rt = (struct rtentry *)rn)->rt_gwroute = NULL;
+        }
+        if (rt->rt_parent) {
+            rt->rt_parent->rt_refcnt--;
+            rt->rt_parent = NULL;
+        }
+        rt->rt_flags &= ~RTF_UP;
+        if ((ifa = rt->rt_ifa) && ifa->ifa_rtrequest)
+            ifa->ifa_rtrequest(RTM_DELETE, rt, NULL);
+        rttrash++;
+        if (ret_nrt)
+            *ret_nrt = rt;
+        else if (rt->rt_refcnt <= 0) {
+            rt->rt_refcnt++;
+            rtfree(rt);
+        }
+        break;
+
+    case RTM_RESOLVE:
+        if (ret_nrt == NULL || (rt = *ret_nrt) == NULL)
+            senderr(0x16);
+        if ((rt->rt_flags & RTF_CLONING) == 0)
+            senderr(0x16);
+        ifa = rt->rt_ifa;
+        flags = rt->rt_flags & ~(RTF_CLONING | RTF_STATIC);
+        flags |= RTF_CLONED;
+        gateway = rt->rt_gateway;
+        if ((netmask = rt->rt_genmask) == NULL)
+            flags |= RTF_HOST;
+        goto makeroute;
+
+    case RTM_ADD:
+        if ((ifa = ifa_ifwithroute(flags, dst, gateway)) == NULL)
+            senderr(0x72);
+    makeroute:
+        rt = sceNetMallocInternal(sizeof(struct rtentry));
+        if (rt == NULL)
+            senderr(0x69);
+        memset(rt, 0, sizeof(struct rtentry));
+        rt->rt_flags = RTF_UP | flags;
+        rt->rt_timer = NULL;
+        if (rt_setgate(rt, dst, gateway)) {
+            sceNetFreeInternal(rt);
+            senderr(0x69);
+        }
+        ndst = rt_key(rt);
+        if (netmask) {
+            rt_maskedcopy(dst, ndst, netmask);
+        } else {
+            func_0002C9B8(dst, ndst, dst->sa_len);
+        }
+        ifa->ifa_refcnt++;
+        rt->rt_ifa = ifa;
+        rt->rt_ifp = ifa->ifa_ifp;
+        if (req == RTM_RESOLVE) {
+            rt->rt_rmx = (*ret_nrt)->rt_rmx;
+            rt->rt_parent = *ret_nrt;
+            rt->rt_parent->rt_refcnt++;
+        } else if (rt->rt_rmx.rmx_mtu == 0 && !(rt->rt_rmx.rmx_locks & 1)) {
+            if (rt->rt_gwroute)
+                rt->rt_rmx.rmx_mtu = rt->rt_gwroute->rt_rmx.rmx_mtu;
+            else
+                rt->rt_rmx.rmx_mtu = ifa->ifa_ifp->if_mtu;
+        }
+        rn = rnh->rnh_addaddr(ndst, netmask, rnh, rt->rt_nodes);
+        if (rn == NULL) {
+            struct rtentry *crt = rtalloc1(ndst, 0);
+            if (crt != NULL) {
+                if (crt->rt_flags & RTF_CLONED) {
+                    struct rt_addrinfo info;
+                    struct rtentry *nrt = crt;
+                    s32 err;
+                    bzero_i((char *)&info, sizeof(info));
+                    info.rti_info[0] = rt_key(crt);
+                    info.rti_info[2] = rt_mask(crt);
+                    info.rti_info[1] = crt->rt_gateway;
+                    err = rtrequest(RTM_DELETE, rt_key(crt), crt->rt_gateway, rt_mask(crt), crt->rt_flags, &nrt);
+                    rt_missmsg(RTM_DELETE, &info, nrt->rt_flags, err);
+                    if (err == 0 && nrt->rt_refcnt <= 0) {
+                        nrt->rt_refcnt++;
+                        rtfree(nrt);
+                    }
+                    rn = rnh->rnh_addaddr(ndst, netmask, rnh, rt->rt_nodes);
+                }
+                RTFREE(crt);
+            }
+        }
+        if (rn == NULL) {
+            IFAFREE(ifa);
+            if ((rt->rt_flags & RTF_CLONED) && rt->rt_parent)
+                rtfree(rt->rt_parent);
+            if (rt->rt_gwroute)
+                rtfree(rt->rt_gwroute);
+            sceNetFreeInternal(rt_key(rt));
+            sceNetFreeInternal(rt);
+            senderr(0x11);
+        }
+        if (ifa->ifa_rtrequest)
+            ifa->ifa_rtrequest(req, rt, ret_nrt ? *ret_nrt : NULL);
+        if (ret_nrt) {
+            *ret_nrt = rt;
+            rt->rt_refcnt++;
+        }
+        if ((rt->rt_flags & RTF_CLONING) != 0)
+            rnh->rnh_walktree(rnh, func_0000D264, rt);
+        break;
+    }
+bad:
+    _sce_pspnet_splunlock(s);
+    return error;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_route", rtrequest);
+#endif
 
 #if FW_VERSION < 201
 s32 rt_setgate(struct rtentry *rt0, struct sockaddr *dst, struct sockaddr *gate) {
