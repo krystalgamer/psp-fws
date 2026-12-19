@@ -197,7 +197,83 @@ extern "C" s32 func_00047C28(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_00048124);
+extern "C" {
+s32 func_0004839C(void *, const u8 *, s32, const char *, s32);
+s32 func_00048568(void *, void *, s32, s32);
+s32 func_00055150(void *);
+}
+
+struct Parser48124 {
+    u32 d[4];
+    Parser48124(void *p, s32 len) {
+        func_00055134(this, (s32)p, len);
+    }
+    ~Parser48124() {
+        func_00055148((s32)this);
+    }
+};
+
+extern "C" s32 func_00048124(void *selfp) {
+    Oma47C28 *self = (Oma47C28 *)selfp;
+    s32 status = 0x1000;
+    s32 rem = self->unk8038;
+    s32 pos = 10;
+
+    while (rem > 0) {
+        u8 *buf = func_000564A0(self->base4, pos, 10, 0, &status);
+        if (status != 0x1000) {
+            self->unk8064 = func_00047784(self, status);
+            return self->unk8064;
+        }
+        u32 tag = func_0001E000((s32)buf);
+        s32 size = func_0001E000((s32)(buf + 4));
+        if (tag == 0x54585858) {
+            if (size <= 0x7FFF) {
+                buf = func_000564A0(self->base4, pos + 10, size, 0, &status);
+                if (status != 0x1000) {
+                    self->unk8064 = func_00047784(self, status);
+                    return self->unk8064;
+                }
+                u8 enc = buf[0];
+                buf++;
+                s32 n = func_0004839C(self, buf, size - 1, "OMG_TENTM", enc);
+                if (n >= 0) {
+                    s32 v = func_00048568(self, buf + n, (size - n) - 1, enc);
+                    self->unk8058 = v > 0 ? v : 0;
+                }
+            }
+        } else if (tag == 0x47454F42) {
+            if (size <= 0x7FFF) {
+                buf = func_000564A0(self->base4, pos + 10, size, 0, &status);
+                if (status != 0x1000) {
+                    self->unk8064 = func_00047784(self, status);
+                    return self->unk8064;
+                }
+                u8 enc = buf[0];
+                buf++;
+                s32 n = func_0004839C(self, buf, size - 1, "binary", 0);
+                if (n >= 0) {
+                    s32 skip = (enc == 0) ? (n + 1) : (n + 2);
+                    buf += skip;
+                    s32 left = (size - skip) - 1;
+                    s32 n2 = func_0004839C(self, buf, left, "OMG_ULINF", enc);
+                    if (n2 >= 0) {
+                        buf += n2;
+                        left -= n2;
+                        Parser48124 parser(buf, left);
+                        if (func_00055150(&parser) != 0) {
+                            return 0x800496C4;
+                        }
+                    }
+                }
+            }
+        }
+        size += 10;
+        rem -= size;
+        pos += size;
+    }
+    return 0;
+}
 
 extern "C" s32 func_0004839C(void *self, const u8 *buf, s32 maxLen, const char *str, s32 enc) {
     s32 matched = 1;
