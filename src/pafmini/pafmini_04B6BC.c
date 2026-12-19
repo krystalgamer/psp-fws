@@ -4,7 +4,15 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#if FW_VERSION == 100
+#define func_0004C148 func_0004C148_decls
+#define func_0004C310 func_0004C310_decls
+#endif
 #include "pafmini_decls.h"
+#if FW_VERSION == 100
+#undef func_0004C148
+#undef func_0004C310
+#endif
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
@@ -353,9 +361,145 @@ extern "C" void func_0004C098(PhText100_4C098 *self, u32 a1, u32 a2) {
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004C098);
 #endif
 
+#if FW_VERSION == 100
+struct SpanIt_4C148 {
+    SpanNode_62BC4 *node;
+    SpanIt_4C148() {}
+    SpanIt_4C148(SpanNode_62BC4 *n) : node(n) {}
+    ~SpanIt_4C148() {}
+    SpanIt_4C148 operator++(int) { SpanIt_4C148 tmp = *this; node = node->next; return tmp; }
+    bool operator!=(const SpanIt_4C148 &o) const { return node != o.node; }
+    bool operator==(const SpanIt_4C148 &o) const { return node == o.node; }
+    Span_62BC4 *operator*() const { return node->val; }
+};
+
+struct SpanList_4C148 {
+    SpanNode_62BC4 *head;
+    SpanIt_4C148 begin() { return SpanIt_4C148(head->next); }
+    SpanIt_4C148 end() { return SpanIt_4C148(head); }
+};
+
+struct Obj_4C148 {
+    u8 pad0[0x38];
+    u32 strLen;
+    u8 pad3C[0x178 - 0x3C];
+    SpanList_4C148 list178;
+    u8 pad17C[0x18C - 0x17C];
+    SceUID sema18C;
+};
+
+extern "C" void func_0004D0C0(SpanList_4C148 *, Span_62BC4 **);
+extern "C" void func_0004D140(SpanIt_4C148 *, SpanList_4C148 *, SpanIt_4C148 *, Span_62BC4 **);
+
+static inline SpanIt_4C148 erase_4C148(SpanList_4C148 *lst, SpanIt_4C148 it) {
+    SpanIt_4C148 ret;
+    ((void (*)(SpanIt_4C148 *, SpanList_4C148 *, SpanIt_4C148 *))func_0004D058)(&ret, lst, &it);
+    return ret;
+}
+
+static inline SpanIt_4C148 insert_4C148(SpanList_4C148 *lst, SpanIt_4C148 it, Span_62BC4 * const &val) {
+    SpanIt_4C148 ret;
+    ((void (*)(SpanIt_4C148 *, SpanList_4C148 *, SpanIt_4C148 *, Span_62BC4 **))func_0004D140)(&ret, lst, &it, (Span_62BC4 **)&val);
+    return ret;
+}
+
+extern "C" s32 func_0004C148(void *self_p, u32 id, u32 start, u32 len) {
+    Obj_4C148 *self = (Obj_4C148 *)self_p;
+    SemaLock_4B9F0 lock(&self->sema18C);
+    u32 end = start + len;
+    if (start >= self->strLen) {
+        return 0;
+    }
+    if (end > self->strLen) {
+        end = self->strLen;
+    }
+    SpanIt_4C148 it = self->list178.begin();
+    while (it != self->list178.end()) {
+        Span_62BC4 *sp = *it;
+        if (sp->id == id) {
+            if (end >= sp->start && start <= sp->end) {
+                if (sp->start < start) {
+                    start = sp->start;
+                }
+                if (end < sp->end) {
+                    end = sp->end;
+                }
+                sce_paf_private_free(sp);
+                it = erase_4C148(&self->list178, it);
+                continue;
+            }
+            if ((*it)->start < end) {
+                break;
+            }
+        }
+        it++;
+    }
+    Span_62BC4 *ns = (Span_62BC4 *)sce_paf_private_malloc(0xC);
+    if (ns == 0) {
+        return 0;
+    }
+    ns->id = id;
+    ns->start = start;
+    ns->end = end;
+    if (it == self->list178.end()) {
+        func_0004D0C0(&self->list178, &ns);
+    } else {
+        insert_4C148(&self->list178, it, ns);
+    }
+    func_0004C098((PhText100_4C098 *)self, start, end);
+    return 1;
+}
+
+extern "C" s32 func_0004C310(void *self_p, u32 id, u32 start, u32 len) {
+    Obj_4C148 *self = (Obj_4C148 *)self_p;
+    SemaLock_4B9F0 lock(&self->sema18C);
+    u32 end = start + len;
+    if (start >= self->strLen) {
+        return 0;
+    }
+    if (end > self->strLen) {
+        end = self->strLen;
+    }
+    SpanIt_4C148 it = self->list178.begin();
+    while (it != self->list178.end()) {
+        Span_62BC4 *sp = *it;
+        if (sp->id == id) {
+            if (sp->start < end && start < sp->end) {
+                if (sp->start >= start) {
+                    if (end < sp->end) {
+                        sp->start = end;
+                    } else {
+                        sce_paf_private_free(sp);
+                        it = erase_4C148(&self->list178, it);
+                        continue;
+                    }
+                } else {
+                    if (end < sp->end) {
+                        Span_62BC4 *ns = (Span_62BC4 *)sce_paf_private_malloc(0xC);
+                        if (ns == 0) {
+                            return 0;
+                        }
+                        ns->end = start;
+                        ns->id = id;
+                        ns->start = (*it)->start;
+                        (*it)->start = end;
+                        it = insert_4C148(&self->list178, it, ns);
+                    } else {
+                        sp->end = start;
+                    }
+                }
+            }
+        }
+        it++;
+    }
+    func_0004C098((PhText100_4C098 *)self, start, end);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004C148);
 
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004C310);
+#endif
 
 #if FW_VERSION == 100
 struct SemaLock_4C4D8 {

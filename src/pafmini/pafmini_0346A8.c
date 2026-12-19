@@ -1588,7 +1588,131 @@ extern "C" int func_0003DEDC_s92(int *p, int a, int *b) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003DEDC);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+void sceKernelDcacheWritebackAll(void);
+vec4 _ZdvRK4vec4f(const vec4 &, float);
+}
+
+struct Tex_3DF18 {
+    u8 pad00[0x18];
+    s32 w18;
+    s32 h1C;
+};
+
+struct Vert_3DF18 {
+    u32 f00;
+    u32 f04;
+    float x;
+    float y;
+    float z;
+    u32 f14;
+    u32 f18;
+    u32 f1C;
+};
+
+struct Prim_3DF18 {
+    u32 f00;
+    u32 flags04;
+    u8 pad08[0x18];
+    vec4 pos20;
+    vec4 size30;
+    u8 pad40[0x20];
+    union { u32 w60; struct { u16 align60; s16 h62; }; };
+    Tex_3DF18 *tex64;
+    u32 flags68;
+    u32 f6C;
+    u8 mat70[0x40];
+    s32 rotB0;
+    u8 padB4[0x0C];
+    Vert_3DF18 v[24];
+};
+
+struct Ctx_3DF18 {
+    u8 pad00[0x204];
+    u32 flags204;
+};
+
+extern "C" s32 func_0003DF18(Prim_3DF18 *self, Ctx_3DF18 *ctx) {
+    if ((self->flags04 & 0x0205C000) == 0 && (ctx->flags204 & 7) == 0) {
+        sceGumLoadMatrix(&self->mat70);
+        return 0;
+    }
+    vec4 sz = self->size30;
+    if (self->tex64 != 0) {
+        s32 f = self->h62;
+        if (f & 0x10) {
+            sz.x = (float)self->tex64->w18;
+        }
+        if (f & 0x20) {
+            sz.y = (float)self->tex64->h1C;
+        }
+    }
+    if (self->rotB0 != 0 && self->rotB0 != 2) {
+        float t = sz.x;
+        sz.x = sz.y;
+        sz.y = t;
+    }
+    vec4 half = _ZdvRK4vec4f(sz, 2.0f);
+    vec4 border;
+    border.x = 0.0f;
+    border.y = 0.0f;
+    border.z = 0.0f;
+    border.w = 1.0f;
+    if (self->tex64 != 0) {
+        if (self->flags68 & 1) {
+            border.x = (float)(self->tex64->w18 / 3);
+            if (half.x < border.x) {
+                border.x = half.x;
+            }
+        }
+        if (self->flags68 & 2) {
+            border.y = (float)(self->tex64->h1C / 3);
+            if (half.y < border.y) {
+                border.y = half.y;
+            }
+        }
+    }
+    self->v[0].x = self->v[1].x = self->v[8].x = self->v[9].x = self->v[16].x = self->v[17].x = -half.x;
+    self->v[2].x = self->v[3].x = self->v[10].x = self->v[11].x = self->v[18].x = self->v[19].x = border.x - half.x;
+    self->v[4].x = self->v[5].x = self->v[12].x = self->v[13].x = self->v[20].x = self->v[21].x = half.x - border.x;
+    self->v[6].x = self->v[7].x = self->v[14].x = self->v[15].x = self->v[22].x = self->v[23].x = half.x;
+
+    self->v[0].y = self->v[2].y = self->v[4].y = self->v[6].y = half.y;
+    self->v[1].y = self->v[3].y = self->v[5].y = self->v[7].y =
+    self->v[8].y = self->v[10].y = self->v[12].y = self->v[14].y = half.y - border.y;
+    self->v[9].y = self->v[11].y = self->v[13].y = self->v[15].y =
+    self->v[16].y = self->v[18].y = self->v[20].y = self->v[22].y = border.y - half.y;
+    self->v[17].y = self->v[19].y = self->v[21].y = self->v[23].y = -half.y;
+
+    sceKernelDcacheWritebackAll();
+
+    vec4 pos = self->pos20;
+    u32 w60 = self->w60;
+    u16 align = (u16)w60;
+    if (w60 & 1) {
+        pos.x += half.x;
+    } else if (w60 & 2) {
+        pos.x -= half.x;
+    }
+    if (align & 0x20) {
+        pos.y += half.y;
+    } else if (align & 0x10) {
+        pos.y -= half.y;
+    }
+    if (align & 0x200) {
+        pos.z += half.z;
+    } else if (align & 0x100) {
+        pos.z -= half.z;
+    }
+    sceGumTranslate(&pos);
+    sceGumStoreMatrix(&self->mat70);
+    self->flags04 &= ~0x0205C000;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003DF18);
+#endif
 
 #if FW_VERSION == 100
 extern "C" {
@@ -2173,7 +2297,137 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00057268);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003EFF4);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+void _ZN3paf13PhApplication13StartDispListEv(void);
+void _ZN3paf13PhApplication14FinishDispListEv(void);
+void sceGuDrawBuffer(s32, void *, s32);
+void sceGuOffset(s32, s32);
+void sceGuViewport(s32, s32, s32, s32);
+void sceGuDepthRange(u32, s32);
+void sceGuClearDepth(u32);
+void sceGuClearStencil(u32);
+void sceGuClearColor(u32);
+void sceGuClear(s32);
+void sceGuShadeModel(s32);
+void sceGuTexFilter(s32, s32);
+void sceGuTexWrap(s32, s32);
+void sceGuTexFunc(s32, s32);
+void sceGuTexMapMode(s32, s32, s32);
+void func_00066EB4(void *);
+}
+
+struct Hook_3F07C {
+    void **vtbl;
+    inline void v10() { ((void (*)(Hook_3F07C *))vtbl[0x10 / 4])(this); }
+    inline void v14() { ((void (*)(Hook_3F07C *))vtbl[0x14 / 4])(this); }
+};
+
+struct Scene_3F07C {
+    u8 pad0[0x330];
+    u32 f330;
+    u32 f334;
+};
+
+struct SceneIter_3F07C {
+    Scene_3F07C **p;
+    inline SceneIter_3F07C() {}
+    inline SceneIter_3F07C(Scene_3F07C **q) : p(q) {}
+    inline ~SceneIter_3F07C() {}
+    inline SceneIter_3F07C operator++(int) { SceneIter_3F07C t = *this; p++; return t; }
+    inline SceneIter_3F07C operator--(int) { SceneIter_3F07C t = *this; p--; return t; }
+    inline Scene_3F07C *operator*() const { return *p; }
+};
+
+static inline SceneIter_3F07C operator-(const SceneIter_3F07C &a, s32 n) { return SceneIter_3F07C(a.p - n); }
+static inline bool operator!=(const SceneIter_3F07C &a, const SceneIter_3F07C &b) { return a.p != b.p; }
+static inline bool operator==(const SceneIter_3F07C &a, const SceneIter_3F07C &b) { return a.p == b.p; }
+
+struct SceneVec_3F07C {
+    Scene_3F07C **data;
+    s32 size;
+    inline SceneIter_3F07C begin() { return SceneIter_3F07C(data); }
+    inline SceneIter_3F07C end() { return SceneIter_3F07C(data + size); }
+};
+extern "C" SceneVec_3F07C D_000E1774;
+
+extern "C" void func_0003F07C(s32) {
+    if (D_0010F2E8 == 0) {
+        return;
+    }
+    if (D_0010ED2C & 0x1000) {
+        return;
+    }
+    if (D_0010ED2C & 0x10) {
+        ((void (*)(void))sceGuInit)();
+        func_000F7738(D_0010F2F8, 6, 6, 12, 4);
+        if ((D_0010ED2C & 2) != 0) {
+            _ZN3paf13PhApplication13StartDispListEv();
+            sceGuDrawBuffer(3, 0, 0);
+            _ZN3paf13PhApplication14FinishDispListEv();
+        }
+        D_0010ED2C &= ~0x10;
+    }
+    _ZN3paf13PhApplication13StartDispListEv();
+    sceGuOffset(0x710, 0x778);
+    sceGuViewport(0x800, 0x800, 480, 272);
+    sceGuDepthRange(50000, 10000);
+    if ((D_0010ED2C & 2) == 0) {
+        sceGuClearDepth(0);
+        sceGuClearStencil(0);
+        sceGuClearColor(0);
+        if (D_0010ED30 == 7) {
+            sceGuClear(7);
+        } else {
+            if (D_0010ED30 & 1) {
+                sceGuClear(1);
+            }
+            if (D_0010ED30 & 2) {
+                sceGuClear(4);
+            }
+            if (D_0010ED30 & 4) {
+                sceGuClear(2);
+            }
+        }
+    }
+    sceGuDisable(6);
+    sceGuDisable(15);
+    sceGuDisable(5);
+    sceGuDisable(0);
+    sceGuDisable(3);
+    sceGuDisable(17);
+    sceGuShadeModel(1);
+    ((void (*)(s32))sceGuEnable)(9);
+    sceGuTexFilter(1, 1);
+    sceGuTexFunc(0, 1);
+    sceGuTexWrap(1, 1);
+    sceGuTexMapMode(0, 0, 1);
+    ((void (*)(s32))sceGuEnable)(4);
+    sceGuBlendFunc(0, 2, 3, 0, 0);
+    if (D_000E17B4 != 0) {
+        ((Hook_3F07C *)D_000E17B4)->v10();
+    }
+    for (SceneIter_3F07C it = D_000E1774.begin(); ; it++) {
+        SceneIter_3F07C end = D_000E1774.end();
+        if (it == end) break;
+        u32 mask = 0;
+        SceneIter_3F07C r;
+        SceneIter_3F07C e = D_000E1774.end();
+        for (r = e - 1; r != it; r--) {
+            mask |= (*r)->f334;
+        }
+        if ((mask & (*it)->f330) == 0) {
+            func_00066EB4(*it);
+        }
+    }
+    _ZN3paf13PhApplication14FinishDispListEv();
+    if (D_000E17B4 != 0) {
+        ((Hook_3F07C *)D_000E17B4)->v14();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003F07C);
+#endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00056B48);
@@ -2385,7 +2639,6 @@ struct Obj_3F784 {
 struct S_0003FF08;
 extern "C" void func_0003FF08(S_0003FF08 *);
 extern "C" void func_00048AB8(void *, s32);
-extern "C" u8 D_000E1774[];
 
 extern "C" void func_0003F784(int init, int prio) {
     if (prio == 0xFFFF && init == 1) {

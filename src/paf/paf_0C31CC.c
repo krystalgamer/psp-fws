@@ -283,7 +283,138 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_0006B2E4);
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C36F0);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+void _ZN3paf13PhApplication13StartDispListEv(void);
+void _ZN3paf13PhApplication14FinishDispListEv(void);
+void sceGuDrawBuffer(s32, void *, s32);
+void func_0011C074(s32, s32);
+void func_0011BECC(s32, s32, s32, s32);
+void func_0011BF60(u32, s32);
+void sceGuClearDepth(u32);
+void sceGuClearStencil(u32);
+void sceGuClearColor(u32);
+void sceGuClear(s32);
+void sceGuDisable(s32);
+void sceGuShadeModel(s32);
+void func_0011C6E4(s32, s32);
+void func_0011C708(s32, s32);
+void func_0011C784(s32, s32);
+void sceGuTexMapMode(s32, s32, s32);
+void func_000EEE10(void *);
+}
+
+struct Hook_C3778 {
+    void **vtbl;
+    inline void v10() { ((void (*)(Hook_C3778 *))vtbl[0x10 / 4])(this); }
+    inline void v14() { ((void (*)(Hook_C3778 *))vtbl[0x14 / 4])(this); }
+};
+
+struct Scene_C3778 {
+    u8 pad0[0x330];
+    u32 f330;
+    u32 f334;
+};
+
+struct SceneIter_C3778 {
+    Scene_C3778 **p;
+    inline SceneIter_C3778() {}
+    inline SceneIter_C3778(Scene_C3778 **q) : p(q) {}
+    inline ~SceneIter_C3778() {}
+    inline SceneIter_C3778 operator++(int) { SceneIter_C3778 t = *this; p++; return t; }
+    inline SceneIter_C3778 operator--(int) { SceneIter_C3778 t = *this; p--; return t; }
+    inline Scene_C3778 *operator*() const { return *p; }
+};
+
+static inline SceneIter_C3778 operator-(const SceneIter_C3778 &a, s32 n) { return SceneIter_C3778(a.p - n); }
+static inline bool operator!=(const SceneIter_C3778 &a, const SceneIter_C3778 &b) { return a.p != b.p; }
+static inline bool operator==(const SceneIter_C3778 &a, const SceneIter_C3778 &b) { return a.p == b.p; }
+
+struct SceneVec_C3778 {
+    Scene_C3778 **data;
+    s32 size;
+    inline SceneIter_C3778 begin() { return SceneIter_C3778(data); }
+    inline SceneIter_C3778 end() { return SceneIter_C3778(data + size); }
+};
+extern "C" SceneVec_C3778 D_001A53EC;
+
+extern "C" void func_000C3778(void) {
+    if (D_0013907C == 0) {
+        return;
+    }
+    if (D_0013885C & 0x1000) {
+        return;
+    }
+    if (D_0013885C & 0x10) {
+        sceGuInit();
+        ((void (*)(void *, s32, s32, s32, s32))sceGumSetMatrixStack)(D_0013908C, 6, 6, 12, 4);
+        if ((D_0013885C & 2) != 0) {
+            _ZN3paf13PhApplication13StartDispListEv();
+            sceGuDrawBuffer(3, 0, 0);
+            _ZN3paf13PhApplication14FinishDispListEv();
+        }
+        D_0013885C &= ~0x10;
+    }
+    _ZN3paf13PhApplication13StartDispListEv();
+    func_0011C074(0x710, 0x778);
+    func_0011BECC(0x800, 0x800, 480, 272);
+    func_0011BF60(50000, 10000);
+    if ((D_0013885C & 2) == 0) {
+        sceGuClearDepth(0);
+        sceGuClearStencil(0);
+        sceGuClearColor(0);
+        if (D_00138860 == 7) {
+            sceGuClear(7);
+        } else {
+            if (D_00138860 & 1) {
+                sceGuClear(1);
+            }
+            if (D_00138860 & 2) {
+                sceGuClear(4);
+            }
+            if (D_00138860 & 4) {
+                sceGuClear(2);
+            }
+        }
+    }
+    sceGuDisable(6);
+    sceGuDisable(15);
+    sceGuDisable(5);
+    sceGuDisable(0);
+    sceGuDisable(3);
+    sceGuDisable(17);
+    sceGuShadeModel(1);
+    ((void (*)(s32))sceGuEnable)(9);
+    func_0011C6E4(1, 1);
+    func_0011C708(0, 1);
+    func_0011C784(1, 1);
+    sceGuTexMapMode(0, 0, 1);
+    ((void (*)(s32))sceGuEnable)(4);
+    sceGuBlendFunc(0, 2, 3, 0, 0);
+    if (D_001A542C != 0) {
+        ((Hook_C3778 *)D_001A542C)->v10();
+    }
+    for (SceneIter_C3778 it = D_001A53EC.begin(); ; it++) {
+        SceneIter_C3778 end = D_001A53EC.end();
+        if (it == end) break;
+        u32 mask = 0;
+        SceneIter_C3778 r;
+        SceneIter_C3778 e = D_001A53EC.end();
+        for (r = e - 1; r != it; r--) {
+            mask |= (*r)->f334;
+        }
+        if ((mask & (*it)->f330) == 0) {
+            func_000EEE10(*it);
+        }
+    }
+    _ZN3paf13PhApplication14FinishDispListEv();
+    if (D_001A542C != 0) {
+        ((Hook_C3778 *)D_001A542C)->v14();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3778);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_0006C964);
@@ -492,7 +623,6 @@ struct Obj_C3E80 {
 struct PafPtrArray;
 extern "C" void func_000C4604(PafPtrArray *);
 extern "C" void func_000CD1F8(void *, s32);
-extern "C" u8 D_001A53EC[];
 
 extern "C" void func_000C3E80(int init, int prio) {
     if (prio == 0xFFFF && init == 1) {
