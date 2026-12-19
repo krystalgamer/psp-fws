@@ -548,14 +548,44 @@ extern "C" Mat4Ortho func_0011B048(float l, float r, float b, float t, float n, 
     return Mat4Ortho(l, r, b, t, n, f);
 }
 
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011B0F8);
-
 #if FW_VERSION == 100
-extern "C" Mat4Ops func_0011B0F8(vec4 const &eye, vec4 const &at, vec4 const &up);
-extern "C" Mat4Ops func_0011B2A8(float ex, float ey, float ez, float cx, float cy, float cz, float ux, float uy, float uz) {
+extern "C" {
+vec4 _ZmiRK4vec4S1_(const vec4 &, const vec4 &);
+vec4 func_00118E14(const vec4 &);
+vec4 func_00118D84(const vec4 &, const vec4 &);
+}
+
+struct Mat4LookAt {
+    vec4 r0, r1, r2, r3;
+    Mat4LookAt(float m00, float m01, float m02, float m03,
+               float m10, float m11, float m12, float m13,
+               float m20, float m21, float m22, float m23,
+               float m30, float m31, float m32, float m33)
+        : r0(m00, m01, m02, m03), r1(m10, m11, m12, m13), r2(m20, m21, m22, m23), r3(m30, m31, m32, m33) {}
+};
+
+extern "C" Mat4LookAt func_0011B0F8(vec4 const &eye, vec4 const &at, vec4 const &up) {
+    vec4 z = func_00118E14(_ZmiRK4vec4S1_(at, eye));
+    vec4 u = func_00118E14(up);
+    vec4 x = func_00118E14(func_00118D84(z, u));
+    u = func_00118D84(x, z);
+    return Mat4LookAt(
+        x.x, u.x, -z.x, 0.0f,
+        x.y, u.y, -z.y, 0.0f,
+        x.z, u.z, -z.z, 0.0f,
+        -func_00118D54((void *)&eye, (void *)&x),
+        -func_00118D54((void *)&eye, (void *)&u),
+        func_00118D54((void *)&eye, (void *)&z),
+        1.0f
+    );
+}
+
+extern "C" Mat4LookAt func_0011B2A8(float ex, float ey, float ez, float cx, float cy, float cz, float ux, float uy, float uz) {
     return func_0011B0F8(vec4(ex, ey, ez, 1.0f), vec4(cx, cy, cz, 1.0f), vec4(ux, uy, uz, 1.0f));
 }
 #else
+INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011B0F8);
+
 INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011B2A8);
 #endif
 
