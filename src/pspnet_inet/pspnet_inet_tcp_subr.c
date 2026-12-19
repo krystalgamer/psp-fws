@@ -2737,7 +2737,285 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_0002590C);
 INCLUDE_RODATA("nonmatchings/pspnet_inet_tcp_subr", D_0002DFB4);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+struct lcp_hdr_27304 {
+    u8 type;
+    u8 ident;
+    u16 len;
+} __attribute__((packed));
+
+void func_00027304(const struct cp *cp, struct sppp *sp, struct mbuf *m) {
+    struct ifnet *ifp = (struct ifnet *)sp;
+    struct lcp_hdr_27304 *h;
+    int len = m->m_pkthdr.len;
+    int rv;
+    int htype;
+    u8 ident;
+    u8 *p;
+    u32 magic;
+
+    if (len < 4) {
+        return;
+    }
+    h = (struct lcp_hdr_27304 *)m->m_data;
+    if (len > ((u16)((((u8 *)h)[2] << 8) + ((u8 *)h)[3]))) {
+        len = ((u16)((((u8 *)h)[2] << 8) + ((u8 *)h)[3]));
+    }
+    htype = h->type;
+    ident = h->ident;
+    p = (u8 *)(h + 1);
+    switch (htype) {
+    case 1:
+        if (len < 4) {
+            ++ifp->if_data.ifi_ierrors;
+            break;
+        }
+        switch (sp->state[cp->protoidx]) {
+        case STATE_CLOSING:
+        case STATE_STOPPING:
+            return;
+        case STATE_CLOSED:
+            func_00025638(sp, cp->proto, 6, ident, 0, 0);
+            return;
+        }
+        rv = (cp->RCR)(sp, h, len);
+        switch (sp->state[cp->protoidx]) {
+        case STATE_OPENED:
+            (cp->tld)(sp);
+            (cp->scr)(sp);
+        case STATE_ACK_SENT:
+        case STATE_REQ_SENT:
+            sppp_cp_change_state(cp, sp, rv ? STATE_ACK_SENT : STATE_REQ_SENT);
+            break;
+        case STATE_STOPPED:
+            sp->rst_counter[cp->protoidx] = sp->lcp_max_configure;
+            (cp->scr)(sp);
+            sppp_cp_change_state(cp, sp, rv ? STATE_ACK_SENT : STATE_REQ_SENT);
+            break;
+        case STATE_ACK_RCVD:
+            if (rv) {
+                sppp_cp_change_state(cp, sp, STATE_OPENED);
+                (cp->tlu)(sp);
+            } else {
+                sppp_cp_change_state(cp, sp, STATE_ACK_RCVD);
+            }
+            break;
+        default:
+            ++ifp->if_data.ifi_ierrors;
+        }
+        break;
+    case 2:
+        if (ident != sp->confid[cp->protoidx]) {
+            ++ifp->if_data.ifi_ierrors;
+            break;
+        }
+        switch (sp->state[cp->protoidx]) {
+        case STATE_CLOSED:
+        case STATE_STOPPED:
+            func_00025638(sp, cp->proto, 6, ident, 0, 0);
+            break;
+        case STATE_CLOSING:
+        case STATE_STOPPING:
+            break;
+        case STATE_REQ_SENT:
+            sp->rst_counter[cp->protoidx] = sp->lcp_max_configure;
+            sppp_cp_change_state(cp, sp, STATE_ACK_RCVD);
+            break;
+        case STATE_OPENED:
+            (cp->tld)(sp);
+        case STATE_ACK_RCVD:
+            (cp->scr)(sp);
+            sppp_cp_change_state(cp, sp, STATE_REQ_SENT);
+            break;
+        case STATE_ACK_SENT:
+            sp->rst_counter[cp->protoidx] = sp->lcp_max_configure;
+            sppp_cp_change_state(cp, sp, STATE_OPENED);
+            (cp->tlu)(sp);
+            break;
+        default:
+            ++ifp->if_data.ifi_ierrors;
+        }
+        break;
+    case 3:
+    case 4:
+        if (ident != sp->confid[cp->protoidx]) {
+            ++ifp->if_data.ifi_ierrors;
+            break;
+        }
+        if (htype == 3)
+            (cp->RCN_nak)(sp, h, len);
+        else
+            (cp->RCN_rej)(sp, h, len);
+        switch (sp->state[cp->protoidx]) {
+        case STATE_CLOSED:
+        case STATE_STOPPED:
+            func_00025638(sp, cp->proto, 6, ident, 0, 0);
+            break;
+        case STATE_REQ_SENT:
+        case STATE_ACK_SENT:
+            sp->rst_counter[cp->protoidx] = sp->lcp_max_configure;
+            (cp->scr)(sp);
+            break;
+        case STATE_OPENED:
+            (cp->tld)(sp);
+        case STATE_ACK_RCVD:
+            sppp_cp_change_state(cp, sp, STATE_ACK_SENT);
+            (cp->scr)(sp);
+            break;
+        case STATE_CLOSING:
+        case STATE_STOPPING:
+            break;
+        default:
+            ++ifp->if_data.ifi_ierrors;
+        }
+        break;
+    case 5:
+        switch (sp->state[cp->protoidx]) {
+        case STATE_ACK_RCVD:
+        case STATE_ACK_SENT:
+            sppp_cp_change_state(cp, sp, STATE_REQ_SENT);
+        case STATE_CLOSED:
+        case STATE_STOPPED:
+        case STATE_CLOSING:
+        case STATE_STOPPING:
+        case STATE_REQ_SENT:
+        sta:
+            func_00025638(sp, cp->proto, 6, ident, 0, 0);
+            break;
+        case STATE_OPENED:
+            (cp->tld)(sp);
+            sp->rst_counter[cp->protoidx] = 0;
+            sppp_cp_change_state(cp, sp, STATE_STOPPING);
+            goto sta;
+        default:
+            ++ifp->if_data.ifi_ierrors;
+        }
+        break;
+    case 6:
+        switch (sp->state[cp->protoidx]) {
+        case STATE_CLOSED:
+        case STATE_STOPPED:
+        case STATE_REQ_SENT:
+        case STATE_ACK_SENT:
+            break;
+        case STATE_CLOSING:
+            (cp->tlf)(sp);
+            sppp_cp_change_state(cp, sp, STATE_CLOSED);
+            sppp_lcp_check_and_close(sp);
+            break;
+        case STATE_STOPPING:
+            (cp->tlf)(sp);
+            sppp_cp_change_state(cp, sp, STATE_STOPPED);
+            sppp_lcp_check_and_close(sp);
+            break;
+        case STATE_ACK_RCVD:
+            sppp_cp_change_state(cp, sp, STATE_REQ_SENT);
+            break;
+        case STATE_OPENED:
+            (cp->tld)(sp);
+            (cp->scr)(sp);
+            sppp_cp_change_state(cp, sp, STATE_ACK_RCVD);
+            break;
+        default:
+            ++ifp->if_data.ifi_ierrors;
+        }
+        break;
+    case 7:
+        switch (sp->state[cp->protoidx]) {
+        case STATE_CLOSED:
+        case STATE_STOPPED:
+        case STATE_REQ_SENT:
+        case STATE_ACK_SENT:
+        case STATE_CLOSING:
+        case STATE_STOPPING:
+        case STATE_OPENED:
+            break;
+        case STATE_ACK_RCVD:
+            sppp_cp_change_state(cp, sp, STATE_REQ_SENT);
+            break;
+        default:
+            ++ifp->if_data.ifi_ierrors;
+        }
+        break;
+    case 8:
+        {
+            int catastrophic = 0;
+            const struct cp *upper = NULL;
+            int i;
+            u16 proto = (p[0] << 8) | p[1];
+            for (i = 0; i < IDX_COUNT; i++) {
+                if (cps[i]->proto == proto) {
+                    upper = cps[i];
+                    break;
+                }
+            }
+            if (upper == NULL)
+                catastrophic++;
+            if (upper && !catastrophic) {
+                if (sp->state[upper->protoidx] == STATE_REQ_SENT) {
+                    upper->Close(sp);
+                    break;
+                }
+            }
+            switch (sp->state[cp->protoidx]) {
+            case STATE_CLOSED:
+            case STATE_STOPPED:
+            case STATE_REQ_SENT:
+            case STATE_ACK_SENT:
+            case STATE_CLOSING:
+            case STATE_STOPPING:
+            case STATE_OPENED:
+                break;
+            case STATE_ACK_RCVD:
+                sppp_cp_change_state(cp, sp, STATE_REQ_SENT);
+                break;
+            default:
+                ++ifp->if_data.ifi_ierrors;
+            }
+            break;
+        }
+    case 11:
+        if (cp->proto != 0xC021)
+            goto illegal;
+        break;
+    case 9:
+        if (cp->proto != 0xC021)
+            goto illegal;
+        if (sp->state[cp->protoidx] != STATE_OPENED) {
+            ++ifp->if_data.ifi_ierrors;
+            break;
+        }
+        if (len < 8)
+            break;
+        memcpy(&magic, h + 1, sizeof magic);
+        if (ntohl(magic) == sp->lcp_magic) {
+            break;
+        }
+        magic = htonl(sp->lcp_magic);
+        memcpy(h + 1, &magic, sizeof magic);
+        func_00025638(sp, 0xC021, 10, ident, len - 4, h + 1);
+        break;
+    case 10:
+        if (cp->proto != 0xC021)
+            goto illegal;
+        if (ident != sp->lcp_echoid) {
+            ++ifp->if_data.ifi_ierrors;
+            break;
+        }
+        if (len < 8)
+            break;
+        memcpy(&magic, h + 1, sizeof magic);
+        if (ntohl(magic) != sp->lcp_magic)
+            sp->pp_alivecnt = 0;
+        break;
+    default:
+    illegal:
+        func_00025638(sp, cp->proto, 7, ++sp->pp_seq[cp->protoidx], m->m_pkthdr.len, h);
+        ++ifp->if_data.ifi_ierrors;
+        break;
+    }
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00027304);
 #endif
 
