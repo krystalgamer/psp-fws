@@ -689,7 +689,74 @@ void func_00102B34(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+void *func_00153134(void *, u32);
+void *func_0015A4BC(s32);
+void sceGimPictureReallocImage(void *, s32, s32, s32, s32, s32, void *);
+s32 func_000A66F0(void *, s32, s32);
+void sceGimPictureSetImageCrop(void *, void *);
+}
+
+struct Surf102B50 {
+    u8 pad00[8];
+    s32 mode08;
+    s32 bppShift0C;
+    u8 pad10[8];
+    s32 w18;
+    s32 h1C;
+    s32 order20;
+    u8 pad24[0x20];
+    s32 stride44;
+};
+
+struct Model102B50 {
+    u8 pad00[0x1C];
+    void *gmo1C;
+    u8 pad20[8];
+    void *tex28[32];
+};
+
+extern "C" s32 func_00102B50(void *self_v, void *surfPtr_v, u32 idx) {
+    Model102B50 *self = (Model102B50 *)self_v;
+    Surf102B50 **surfPtr = (Surf102B50 **)surfPtr_v;
+    if (idx >= 32) {
+        return 0;
+    }
+    func_0000C8BC((s32)&self->tex28[idx], (s32)*surfPtr);
+    void *tex = func_00153134(self->gmo1C, idx);
+    if (*surfPtr == NULL) {
+        func_0015836C((struct Unk_func_0015836C_0 *)tex, 0, 0);
+        return 0;
+    }
+    void *pic = (void *)func_001583CC((struct Unk_func_001583CC_0 *)tex);
+    if (pic == NULL) {
+        pic = func_0015A4BC(0);
+        if (pic == NULL) {
+            return 0;
+        }
+        func_0015836C((struct Unk_func_0015836C_0 *)tex, (s32)pic, 0);
+        func_0015A5E4((s32)pic);
+    }
+    Surf102B50 *s = *surfPtr;
+    s32 mode = s->mode08;
+    s32 pitch = (s->stride44 * 8) / (1 << s->bppShift0C);
+    s32 h = s->h1C;
+    s32 w = s->w18;
+    void *pixels = (void *)((paf::Surface *)s)->Lock();
+    ((paf::Surface *)(*surfPtr))->Unlock();
+    sceGimPictureReallocImage(pic, mode, pitch, h, 1, 1, pixels);
+    u16 *img = (u16 *)sceGimPictureGetImage((struct Unk_func_0015AC44_0 *)pic);
+    img[3] = ((*surfPtr)->order20 == 2);
+    float crop[4];
+    if (func_000A66F0(crop, w, h) != 0) {
+        sceGimPictureSetImageCrop(pic, crop);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102B50);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00102CFC(void *self, void *a1, u32 idx) {
@@ -813,7 +880,6 @@ struct PalAnim_103494 {
 };
 
 extern "C" {
-void *func_00153134(void *, s32);
 PalAnim_103494 *func_00103494(PalAnim_103494 *, void *);
 void func_0011C0B0(s32, s32);
 void sceGuFrontFace(s32);

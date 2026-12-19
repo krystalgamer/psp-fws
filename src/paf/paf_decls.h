@@ -10017,7 +10017,11 @@ void func_00102B34(void *arg0, void *arg1, u32 arg2);
 #else
 void func_00102B34(s32 arg0);
 #endif
+#if FW_VERSION == 100
+s32 func_00102B50(void *, void *, u32);
+#else
 M2C_UNK func_00102B50(s32);
+#endif
 #if FW_VERSION == 100
 s32 func_00102CFC(void *self, void *a1, u32 idx);
 #else

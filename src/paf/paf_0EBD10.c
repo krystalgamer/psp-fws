@@ -10,7 +10,11 @@ Class_0019AB08::~Class_0019AB08() {
 
 void paf::PhModel::SetTextureImage(paf::SurfaceRCPtr<paf::Surface> const& cxxp1, int cxxp2) {
     struct Unk_scePaf_22B0D7D8_0 *arg0 = (struct Unk_scePaf_22B0D7D8_0 *) this;
+#if FW_VERSION == 100
+    func_00102B50((void *) arg0->unk1E8, (void *) &cxxp1, (u32) cxxp2);
+#else
     func_00102B50(arg0->unk1E8);
+#endif
 }
 
 void paf::PhModel::GetTextureImage(paf::SurfaceRCPtr<paf::Surface>& cxxp1, int cxxp2) const {
