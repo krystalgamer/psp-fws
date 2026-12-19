@@ -2311,7 +2311,76 @@ void func_0000B014(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_0000B7EC(&((Vec12 *) ((u8 *) arg0 + 8))->back(), &t);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_0000B084);
+struct SdEntryB084 {
+    s32 job;
+    s32 state;
+    void (*cb)(s32, s32);
+    s32 cbArg0;
+    s32 cbArg1;
+};
+
+struct SdNodeB084 {
+    SdNodeB084 *prev;
+    SdNodeB084 *next;
+    SdEntryB084 val;
+};
+
+struct SdIterB084 {
+    SdNodeB084 *p;
+    SdIterB084() : p(0) {}
+    SdIterB084(SdNodeB084 *x) : p(x) {}
+    ~SdIterB084() {}
+    bool operator==(const SdIterB084 &o) const { return p == o.p; }
+    bool operator!=(const SdIterB084 &o) const { return p != o.p; }
+    SdIterB084 operator++(int) {
+        SdIterB084 t = *this;
+        p = p->next;
+        return t;
+    }
+    SdEntryB084 *operator->() const { return &p->val; }
+};
+
+struct SdListB084 {
+    SdNodeB084 *head;
+    s32 count;
+    s32 unk8;
+    SdIterB084 begin() { return SdIterB084(head->next); }
+    SdIterB084 end() { return SdIterB084(head); }
+};
+
+struct SdVecB084 {
+    SdListB084 *lists;
+    s32 count;
+    inline s32 size() const { return count; }
+};
+
+struct SdMgrB084 {
+    u8 pad0[8];
+    SdVecB084 vec;
+};
+
+extern "C" void func_0000B084(void *arg0, s32 job, s32 state) {
+    SdMgrB084 *mgr = (SdMgrB084 *)arg0;
+    SdIterB084 it;
+    for (s32 i = 0; i < mgr->vec.size(); i++) {
+        it = mgr->vec.lists[i].begin();
+        for (;;) {
+            SdIterB084 e = mgr->vec.lists[i].end();
+            if (it == e) break;
+            if (it->job == job) goto L_hit;
+            it++;
+            continue;
+        L_hit:
+            it->state = state;
+            if (it->state == 3 || it->state == 0) {
+                if (it->cb != 0) it->cb(it->cbArg0, it->cbArg1);
+                it = ((SdIterB084 (*)(SdListB084 *, SdIterB084))func_0000B740)(&mgr->vec.lists[i], it);
+            } else {
+                it++;
+            }
+        }
+    }
+}
 
 void func_0000B1A4(void *o, void (*fn)(void *, void *), void *a, void *b) {
     Vec12 *v = (Vec12 *) ((u8 *) o + 0x28);

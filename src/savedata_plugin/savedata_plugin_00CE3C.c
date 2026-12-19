@@ -1976,7 +1976,80 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000BC60);
 #endif
 #endif
 
+#if FW_VERSION == 100
+struct SdEntryE554 {
+    s32 job;
+    s32 state;
+    void (*cb)(s32, s32);
+    s32 cbArg0;
+    s32 cbArg1;
+};
+
+struct SdNodeE554 {
+    SdNodeE554 *prev;
+    SdNodeE554 *next;
+    SdEntryE554 val;
+};
+
+struct SdIterE554 {
+    SdNodeE554 *p;
+    SdIterE554() : p(0) {}
+    SdIterE554(SdNodeE554 *x) : p(x) {}
+    ~SdIterE554() {}
+    bool operator==(const SdIterE554 &o) const { return p == o.p; }
+    bool operator!=(const SdIterE554 &o) const { return p != o.p; }
+    SdIterE554 operator++(int) {
+        SdIterE554 t = *this;
+        p = p->next;
+        return t;
+    }
+    SdEntryE554 *operator->() const { return &p->val; }
+};
+
+struct SdListE554 {
+    SdNodeE554 *head;
+    s32 count;
+    s32 unk8;
+    SdIterE554 begin() { return SdIterE554(head->next); }
+    SdIterE554 end() { return SdIterE554(head); }
+};
+
+struct SdVecE554 {
+    SdListE554 *lists;
+    s32 count;
+    inline s32 size() const { return count; }
+};
+
+struct SdMgrE554 {
+    u8 pad0[8];
+    SdVecE554 vec;
+};
+
+extern "C" void func_0000E554(void *arg0, s32 job, s32 state) {
+    SdMgrE554 *mgr = (SdMgrE554 *)arg0;
+    SdIterE554 it;
+    for (s32 i = 0; i < mgr->vec.size(); i++) {
+        it = mgr->vec.lists[i].begin();
+        for (;;) {
+            SdIterE554 e = mgr->vec.lists[i].end();
+            if (it == e) break;
+            if (it->job == job) goto L_hit;
+            it++;
+            continue;
+        L_hit:
+            it->state = state;
+            if (it->state == 3 || it->state == 0) {
+                if (it->cb != 0) it->cb(it->cbArg0, it->cbArg1);
+                it = ((SdIterE554 (*)(SdListE554 *, SdIterE554))func_0000C38C)(&mgr->vec.lists[i], it);
+            } else {
+                it++;
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E554);
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000CA64);
