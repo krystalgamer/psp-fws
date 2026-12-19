@@ -4854,7 +4854,167 @@ extern "C" s32 func_0009F8B8(struct Obj_9F8B8 *o) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F8B8);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern const float D_00107FE8;
+struct S_A3640_In;
+extern "C" void func_000A3640(float *, const S_A3640_In *);
+
+struct SceFontStyle_9F91C {
+    float f00;
+    u16 h04;
+    u16 h06;
+    u16 h08;
+    u16 h0A;
+    u16 h0C;
+    u16 h0E;
+    char name10[0x40];
+    char file50[0x40];
+    u32 w90;
+    u32 w94;
+};
+
+struct FontEntry_9F91C {
+    u8 pad00[0x10];
+    SceFontStyle_9F91C st;
+};
+
+struct FontLib_9F91C {
+    u8 pad00[0x40];
+    s32 numFonts40;
+    FontEntry_9F91C *styles44;
+};
+
+struct FontPgf_9F91C {
+    u8 pad00[0x14];
+    u32 w14;
+    u8 pad18[0xA];
+    u8 b22;
+    u8 pad23;
+    u32 u24;
+    u32 u28;
+    u32 u2C;
+    u32 u30;
+    u8 pad34[0xA0];
+    u32 wD4;
+    u32 wD8;
+    u32 wDC;
+    u32 wE0;
+    u32 wE4;
+    u32 wE8;
+    u32 wEC;
+    u32 wF0;
+    u32 wF4;
+    u32 wF8;
+    u16 hFC;
+    u16 hFE;
+};
+
+struct FontObj_9F91C {
+    u8 pad00[0x40];
+    u32 kind40;
+    s32 idx44;
+    FontLib_9F91C *lib48;
+    u8 pad4C[0xC];
+    FontPgf_9F91C pgf58;
+};
+
+struct FontHandle_9F91C {
+    u32 pad00;
+    FontObj_9F91C *obj04;
+};
+
+struct FontInfo_9F91C {
+    u32 w00;
+    u32 w04;
+    u32 w08;
+    u32 w0C;
+    u32 w10;
+    u32 w14;
+    u32 w18;
+    u32 w1C;
+    u32 w20;
+    u32 w24;
+    u8 pad28[0x28];
+    u16 h50;
+    u16 h52;
+    u32 w54;
+    u32 w58;
+    float f5C;
+    float f60;
+    float f64;
+    float f68;
+    SceFontStyle_9F91C st;
+    u8 b104;
+};
+
+extern "C" s32 func_0009F91C(FontHandle_9F91C *font, FontInfo_9F91C *info) {
+    if (font == 0) {
+        return 0x80460003;
+    }
+    if (info == 0) {
+        return 0x80460003;
+    }
+    FontObj_9F91C *obj = font->obj04;
+    if (obj == 0) {
+        return 0x8046000B;
+    }
+    FontPgf_9F91C *pgf = &obj->pgf58;
+    info->w00 = pgf->wF4;
+    info->w04 = pgf->wF8;
+    info->w08 = pgf->wD4;
+    info->w0C = pgf->wD8;
+    info->w10 = pgf->wDC;
+    info->w14 = pgf->wE0;
+    info->w18 = pgf->wE4;
+    info->w1C = pgf->wE8;
+    info->w20 = pgf->wEC;
+    info->w24 = pgf->wF0;
+    func_000A3640((float *)info->pad28, (const S_A3640_In *)info);
+    info->h50 = pgf->hFC;
+    info->w54 = pgf->w14;
+    info->h52 = pgf->hFE;
+    info->f5C = (float)pgf->u24 * D_00107FE8;
+    info->f60 = (float)pgf->u28 * D_00107FE8;
+    info->f64 = (float)pgf->u2C * D_00107FE8;
+    info->f68 = (float)pgf->u30 * D_00107FE8;
+    info->b104 = pgf->b22;
+    info->w58 = 0;
+    if (font->obj04->kind40 >= 2) {
+        if (font->obj04->kind40 < 5) {
+            info->st.f00 = 0.0f;
+            info->st.h04 = 0;
+            info->st.h06 = 0;
+            info->st.h08 = 0;
+            info->st.h0A = 0;
+            info->st.h0C = 0;
+            info->st.h0E = 0;
+            info->st.name10[0] = 0;
+            info->st.file50[0] = 0;
+            info->st.w90 = 0;
+            info->st.w94 = 0;
+        }
+    } else {
+        FontLib_9F91C *lib = font->obj04->lib48;
+        s32 idx = font->obj04->idx44;
+        if (idx >= lib->numFonts40) {
+            return 0x80460003;
+        }
+        FontEntry_9F91C *e = &lib->styles44[idx];
+        info->st.f00 = e->st.f00;
+        info->st.h04 = e->st.h04;
+        info->st.h06 = e->st.h06;
+        info->st.h08 = e->st.h08;
+        info->st.h0A = e->st.h0A;
+        info->st.h0C = e->st.h0C;
+        info->st.h0E = e->st.h0E;
+        sce_paf_private_memcpy(info->st.name10, e->st.name10, 0x40);
+        sce_paf_private_memcpy(info->st.file50, e->st.file50, 0x40);
+        info->st.w90 = e->st.w90;
+        info->st.w94 = e->st.w94;
+    }
+    return 0;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F91C);
 #endif
 
