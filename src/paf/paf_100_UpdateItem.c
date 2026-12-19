@@ -1562,7 +1562,70 @@ void fde34_DE34(ADE34 *a, void *v) {
     if (a->x1c) ce9d0_DE34(a->x1c, 0x12, v);
 }
 
+#if FW_VERSION == 100
+struct Prim_FDEC8 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08(void *, const vec4 &);
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18(s32, const vec4 &);
+    u32 flags04;
+    u8 pad08[0x28];
+    vec4 v30;
+};
+struct Widget_FDEC8 {
+    u8 pad00[0x10];
+    u32 flags10;
+    u8 pad14[0x208 - 0x14];
+    float f208;
+    u32 pad20C;
+    vec4 v210;
+    u8 pad220[0x320 - 0x220];
+    vec4 v320;
+};
+struct Appear_FDEC8 {
+    void **vtbl;
+    Widget_FDEC8 *w04;
+    u8 pad08[0x14];
+    Prim_FDEC8 *p1C;
+    Prim_FDEC8 *p20;
+    Prim_FDEC8 *p24;
+};
+
+extern "C" void func_000FDEC8(Appear_FDEC8 *self) {
+    if (self->w04 == 0) {
+        return;
+    }
+    if (((self->w04->flags10 >> 12) & 1) == 0) {
+        vec4 *p320 = &self->w04->v320;
+        vec4 sz = *p320;
+        if (sz.x == 0.0f && sz.y == 0.0f) {
+            if (self->p20 != 0 && self->p1C != 0) {
+                ((void (*)(void *, s32, void *)) func_000CE5EC)(self->p1C, 0x12, &self->p20->v30);
+                self->p20->flags04 |= 0x40000;
+                if (self->p20->v30.x != 0.0f || self->p20->v30.y != 0.0f) {
+                    vec4 nv = self->p20->v30 + vec4(40.0f, 0.0f, 0.0f, 1.0f);
+                    self->p20->v18(0x12, nv);
+                }
+            }
+        }
+    }
+    vec4 col = self->w04->v210;
+    col.w *= self->w04->f208;
+    if (self->p20 != 0) {
+        self->p20->v08(self->w04, col);
+    }
+    self->p24->v08(self->w04, col);
+    if (self->p1C != 0) {
+        self->p1C->v08(self->w04, col);
+    }
+}
+extern const u32 k_vthdr_130004[3] = { 0, 0, 0 };
+#else
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FDEC8);
+#endif
 
 #if FW_VERSION == 100
 struct StyleTargetHost {

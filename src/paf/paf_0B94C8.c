@@ -6,7 +6,136 @@
 #include "paf_decls.h"
 
 /* 1.00: one object from func_000B94C8 to the 1188C8 unit (the former units paf_117408/paf_1175E0 are merged in) */
+#if FW_VERSION == 100
+struct FontEnt_B94C8;
+extern "C" {
+extern u8 D_00138BB0[];
+extern const float D_001316B8;
+char *sce_paf_private_strncat(char *, const char *, u32);
+s32 func_000BE5A0(void *, u32, u32 *, u32 *);
+s32 func_000B98DC(u8 *, s32 *);
+s32 func_000B993C(u8 *, u8 *, s32);
+}
+
+struct FontParams_B94C8 {
+    void *userData;
+    u32 numFonts;
+    void *cache;
+    void *(*allocFn)(void *, u32);
+    void (*freeFn)(void *, void *);
+    void *f14;
+    void *f18;
+    void *f1C;
+    void *f20;
+    void *f24;
+    void *f28;
+};
+
+struct FontSlot_B94C8 {
+    u8 f00;
+    u8 pad01[3];
+    FontEnt_B94C8 *f04;
+    u8 pad08[0x44];
+};
+
+struct FontEnt_B94C8 {
+    u8 pad00[0x44];
+    u32 f44;
+    u8 pad48[4];
+    u8 f4C;
+    u8 f4D;
+    u8 pad4E[0x192];
+    void *f1E0[6];
+    void *f1F8;
+    u32 pad1FC;
+};
+
+struct FontLib_B94C8 {
+    FontParams_B94C8 params;
+    FontSlot_B94C8 *slots;
+    FontEnt_B94C8 *ents;
+    u16 f34;
+    u16 f36;
+    float hRes;
+    float vRes;
+    s32 numSysFonts;
+    void *sysFonts;
+    u16 f48;
+    u16 f4A;
+};
+
+extern "C" s32 func_000B94C8(s32 params_, s32 errOut_) {
+    const FontParams_B94C8 *params = (const FontParams_B94C8 *) params_;
+    u32 *errOut = (u32 *) errOut_;
+    u32 hRes = 0;
+    u32 vRes = 0;
+    if (D_00138BB0[0] == 0) {
+        func_000BE5A0((char *) D_00138BB0, 0x40, &hRes, &vRes);
+        sce_paf_private_strncat((char *) D_00138BB0, "/", 1);
+    }
+    *errOut = 0;
+    if (params->allocFn == 0 || params->freeFn == 0) {
+        *errOut = 0x80460003;
+        return 0;
+    }
+    FontLib_B94C8 *lib = (FontLib_B94C8 *) params->allocFn(params->userData, sizeof(FontLib_B94C8));
+    if (lib == 0) {
+        *errOut = 0x80460001;
+        return 0;
+    }
+    lib->params = *params;
+    if (lib->params.numFonts >= 10) {
+        lib->params.numFonts = 9;
+    }
+    lib->hRes = (hRes != 0) ? (float) hRes : D_001316B8;
+    lib->vRes = (vRes != 0) ? (float) vRes : D_001316B8;
+    lib->f48 = 0x5F;
+    lib->slots = (FontSlot_B94C8 *) lib->params.allocFn(lib->params.userData, lib->params.numFonts * sizeof(FontSlot_B94C8));
+    if (__builtin_expect(lib->slots == 0, 0)) {
+        lib->params.freeFn(params->userData, lib);
+        *errOut = 0x80460001;
+        return 0;
+    }
+    lib->ents = (FontEnt_B94C8 *) lib->params.allocFn(lib->params.userData, lib->params.numFonts * sizeof(FontEnt_B94C8));
+    if (__builtin_expect(lib->ents == 0, 0)) {
+        lib->params.freeFn(params->userData, lib->slots);
+        lib->params.freeFn(params->userData, lib);
+        *errOut = 0x80460001;
+        return 0;
+    }
+    lib->numSysFonts = -1;
+    lib->f36 = 0;
+    lib->f34 = 0;
+    lib->sysFonts = 0;
+    func_000B98DC((u8 *) lib, (s32 *) errOut);
+    if (lib->numSysFonts > 0) {
+        lib->sysFonts = lib->params.allocFn(lib->params.userData, lib->numSysFonts * 0xA8);
+        if (__builtin_expect(lib->sysFonts == 0, 0)) {
+            *errOut = 0x80460001;
+            return 0;
+        }
+        *errOut = func_000B993C((u8 *) lib, (u8 *) lib->sysFonts, lib->numSysFonts);
+    }
+    for (u32 i = 0; i < lib->params.numFonts; i++) {
+        FontSlot_B94C8 *sl = (FontSlot_B94C8 *) (i * sizeof(FontSlot_B94C8) + (u32) lib->slots);
+        sl->f00 = 0;
+        sl->f04 = 0;
+        lib->ents[i].f4C = 0;
+        lib->ents[i].f4D = 0;
+        lib->ents[i].f44 = 0;
+        lib->ents[i].f1E0[0] = 0;
+        lib->ents[i].f1E0[1] = 0;
+        lib->ents[i].f1E0[2] = 0;
+        lib->ents[i].f1E0[3] = 0;
+        lib->ents[i].f1E0[4] = 0;
+        lib->ents[i].f1E0[5] = 0;
+        lib->ents[i].f1F8 = 0;
+    }
+    return (s32) lib;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B94C8);
+#endif
 struct Obj_B97C0 {
     void *arg;
     char pad[0xC];
