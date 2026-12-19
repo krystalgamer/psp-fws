@@ -1149,7 +1149,51 @@ extern "C" void func_00020360(s32 arg0, s32 a, s32 b) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00020360);
 #endif
 
+#if FW_VERSION == 100
+struct E_205D0 { void *a[2]; ~E_205D0() {} };
+struct V_205D0 { E_205D0 *d; int n; int cap; };
+struct It_2064C {
+    E_205D0 *p;
+    It_2064C() {}
+    It_2064C(E_205D0 *q) : p(q) {}
+    It_2064C(const It_2064C &o) : p(o.p) {}
+    ~It_2064C() {}
+    E_205D0 &operator*() const { return *p; }
+    bool operator!=(const It_2064C &o) const { return p != o.p; }
+    It_2064C &operator++() { p++; return *this; }
+    It_2064C operator++(int) { It_2064C t; t = *this; p++; return t; }
+    int operator-(const It_2064C &o) const { return p - o.p; }
+    It_2064C operator+(int n) const { return It_2064C(p + n); }
+};
+extern "C" It_2064C func_0002064C(V_205D0 *a, It_2064C first, It_2064C last);
+struct Arr203F4 {
+    E_205D0 *data;
+    s32 count;
+    s32 cap;
+    It_2064C begin() { return It_2064C(data); }
+    It_2064C end() { return It_2064C(data + count); }
+    It_2064C erase(It_2064C pos) {
+        return func_0002064C((V_205D0 *)this, pos, ++It_2064C(pos));
+    }
+};
+struct Obj203F4 {
+    u8 pad0[0x330];
+    Arr203F4 arr;
+};
+extern "C" void func_000203F4(Obj203F4 *self, void *a1, void *a2) {
+    It_2064C it;
+    it = self->arr.begin();
+    while (it != self->arr.end()) {
+        if ((*it).a[0] == a1 && (*it).a[1] == a2) {
+            it = self->arr.erase(it);
+        } else {
+            it++;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000203F4);
+#endif
 
 #if FW_VERSION == 100
 typedef void (*Cb204D0)(void *, s32);
@@ -1210,8 +1254,6 @@ void func_0001AA28(void *arg0) {
 }
 
 #if FW_VERSION == 100
-struct E_205D0 { void *a[2]; ~E_205D0() {} };
-struct V_205D0 { E_205D0 *d; int n; int cap; };
 extern "C" void func_00020740(V_205D0 *, int);
 extern "C" void func_000205D0(V_205D0 *v, E_205D0 *x) {
     if (__builtin_expect(v->cap < v->n + 1, 1)) func_00020740(v, v->cap + 10);
@@ -1224,14 +1266,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000205D0);
 #endif
 
 #if FW_VERSION == 100
-struct It_2064C {
-    E_205D0 *p;
-    It_2064C(E_205D0 *q) : p(q) {}
-    It_2064C(const It_2064C &o) : p(o.p) {}
-    int operator-(const It_2064C &o) const { return p - o.p; }
-    It_2064C operator+(int n) const { return It_2064C(p + n); }
-};
-extern "C" It_2064C func_0002064C(V_205D0 *a, const It_2064C &first, const It_2064C &last) {
+extern "C" It_2064C func_0002064C(V_205D0 *a, It_2064C first, It_2064C last) {
     typedef E_205D0 T;
     It_2064C b(a->d);
     int l = last - b;

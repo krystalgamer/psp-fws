@@ -6672,6 +6672,9 @@ void func_0000B6AC(struct Unk_func_0000B6AC_0 *arg0, s32 a1, s32 a2) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" M2C_UNK func_000203F4(s32);
+#endif
 void func_0000B6DC(struct Unk_func_0000B6DC_0 *arg0) {
     s32 temp_v0;
 
