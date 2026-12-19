@@ -319,7 +319,65 @@ INCLUDE_RODATA("nonmatchings/game_plugin_00856C", D_00011A2C);
 INCLUDE_RODATA("nonmatchings/game_plugin_00856C", D_00011A34);
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 282)
+#if FW_VERSION == 100
+extern "C" s32 func_0000968C(s32, u32, u32, s32 *, void **);
+
+extern "C" s32 func_00008284(s32 idx, GameSfoInfo *out) {
+    SceIoStat st;
+    s32 sfoHandle;
+    s32 sfoBuf = 0;
+    s32 ret = func_00008940(idx);
+    if (ret != 0) {
+        goto err;
+    }
+    {
+        const char *path = D_000116D8_v100[idx]->info->unk20;
+        ret = sceIoGetstat(path, &st);
+        if (ret != 0) {
+            ret = 0x801085EA;
+            goto err;
+        }
+        s32 fd = sceIoOpen(path, 1, 0);
+        if (fd < 0) {
+            ret = 0x801085EA;
+            goto close_err;
+        }
+        ret = sceIoRead(fd, D_000116D8_v100[idx], 0x28);
+        if (ret != 0x28) {
+            ret = 0x801085E9;
+            goto close_err;
+        }
+        {
+            GameItem *e = D_000116D8_v100[idx];
+            ret = func_0000968C(fd, e->offsets[0], e->offsets[1] - e->offsets[0], &sfoHandle, (void **)&sfoBuf);
+            if (ret != 0) {
+                goto close_err;
+            }
+        }
+        ret = func_0000799C(sfoHandle, &D_000116D8_v100[idx]->sfo);
+        if (ret != 0) {
+            goto close_err;
+        }
+        *out = D_000116D8_v100[idx]->sfo;
+        sce_paf_private_free((void *)sfoBuf);
+        func_0000D184((void *)sfoHandle);
+        if (fd >= 0) {
+            sceIoClose(fd);
+        }
+        return 0;
+    close_err:
+        if (fd >= 0) {
+            sceIoClose(fd);
+        }
+    }
+err:
+    if (sfoBuf != 0) {
+        sce_paf_private_free((void *)sfoBuf);
+        func_0000D184((void *)sfoHandle);
+    }
+    return ret;
+}
+#elif FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00008284);
 #endif
 
