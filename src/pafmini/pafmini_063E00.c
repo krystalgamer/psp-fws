@@ -859,7 +859,63 @@ extern "C" s32 func_0004E830(Obj_4E830 *self, Owner_4E830 *owner) {
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_0004E830);
 #endif
 
+#if FW_VERSION == 100
+struct Vec3_65898 {
+    float x, y, z;
+};
+struct Pos3_65898 {
+    float x, y, z;
+};
+struct Entry_65898 {
+    s32 key;
+    float x;
+    float sx;
+};
+struct Vec_65898 {
+    Entry_65898 *data;
+    u32 count;
+    u32 size() const { return count; }
+};
+struct Owner_65898 {
+    s32 pad0[2];
+    float x, y, z;
+};
+struct Obj_65898 {
+    Owner_65898 *owner;
+    s32 pad4[3];
+    Vec3_65898 scale;
+    u8 pad1C[0x28];
+    Vec_65898 vec;
+};
+
+static inline void copy_vec3_65898(Vec3_65898 *dst, const Vec3_65898 *src) {
+    *dst = *src;
+}
+
+extern "C" void func_00065898(Obj_65898 *self, s32 key, const Pos3_65898 *pos, s32 prim, s32 count, void *verts) {
+    Vec3_65898 scale;
+    copy_vec3_65898(&scale, &self->scale);
+    Vec3_65898 trans;
+    float ty = self->owner->y + pos->y;
+    float tz = self->owner->z + pos->z;
+    trans.y = ty;
+    trans.z = tz;
+    for (u32 i = 0; i < self->vec.size(); i++) {
+        Entry_65898 *e = &self->vec.data[i];
+        if (e->key == key) {
+            trans.x = (self->owner->x + pos->x) + e->x;
+            scale.x = e->sx;
+            sceGumPushMatrix();
+            sceGumTranslate(&trans);
+            sceGumScale(&scale);
+            sceGumDrawArray(prim, 0x1E0, count, NULL, verts);
+            sceGumPopMatrix();
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00065898);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_000659E8);
 

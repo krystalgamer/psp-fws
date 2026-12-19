@@ -6757,7 +6757,9 @@ void func_00064100(void *);
 void func_00064084(void *arg0);
 void func_000645FC(void *);
 s32 func_00065238(s32, s32);
+#if FW_VERSION != 100
 s32 func_00065898(s32, s32, s32, s32, s32, s32);
+#endif
 void func_0006598C(struct Unk_func_0006598C_0 *arg0);
 void func_000659DC(struct Unk_func_000659DC_0 *arg0);
 void func_00065A2C(struct Unk_func_00065A2C_0 *arg0);

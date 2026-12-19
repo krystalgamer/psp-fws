@@ -8548,7 +8548,9 @@ void func_00078130(void *arg0);
 void func_00078140(s32 arg0);
 s32 func_000786B8(u32 arg0);
 s32 func_0007949C(s32, s32);
+#if FW_VERSION != 100
 s32 func_00079954(s32, s32, s32, s32, s32, s32);
+#endif
 void func_00079E14(void);
 u32 func_00079E90(u32 arg0, s32 arg1);
 void func_0007A538(struct Unk_func_0007A538_0 *arg0);
