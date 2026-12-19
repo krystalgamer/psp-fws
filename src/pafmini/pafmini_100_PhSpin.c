@@ -700,9 +700,49 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00080BC4);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/pafmini_100_PhSpin", D_00106378);
-#endif
-
+struct FlagComp_69454 { s32 f0; unsigned long f4; };
+extern "C" s32 _ZN3paf8PhWidget10SetTextureERKNS_12SurfaceRCPtrINS_7SurfaceEEEi(u8 *, s32 *, s32);
+extern "C" s32 func_00069454(u8 *self, s32 *v, s32 id) {
+    switch ((u16) id) {
+    case 2:
+        { FlagComp_69454 *c = (FlagComp_69454 *) (self + 0x370); c->f4 |= 0x8000; }
+        func_0000AC60((s32) (self + 0x3D4), *v);
+        { FlagComp_69454 *c = (FlagComp_69454 *) (self + 0x4F0); c->f4 |= 0x8000; }
+        func_0000AC60((s32) (self + 0x554), *v);
+        return 0;
+    case 0:
+    case 1:
+    default:
+        return _ZN3paf8PhWidget10SetTextureERKNS_12SurfaceRCPtrINS_7SurfaceEEEi(self, v, id);
+    case 3:
+        { FlagComp_69454 *c = (FlagComp_69454 *) (self + 0x430); c->f4 |= 0x8000; }
+        func_0000AC60((s32) (self + 0x494), *v);
+        { FlagComp_69454 *c = (FlagComp_69454 *) (self + 0x5B0); c->f4 |= 0x8000; }
+        func_0000AC60((s32) (self + 0x614), *v);
+        return 0;
+    case 4:
+        { FlagComp_69454 *c = (FlagComp_69454 *) (self + 0x370); c->f4 |= 0x8000; }
+        func_0000AC60((s32) (self + 0x3D4), *v);
+        return 0;
+    case 5:
+        { FlagComp_69454 *c = (FlagComp_69454 *) (self + 0x430); c->f4 |= 0x8000; }
+        func_0000AC60((s32) (self + 0x494), *v);
+        return 0;
+    case 6:
+        { FlagComp_69454 *c = (FlagComp_69454 *) (self + 0x4F0); c->f4 |= 0x8000; }
+        func_0000AC60((s32) (self + 0x554), *v);
+        return 0;
+    case 7:
+        { FlagComp_69454 *c = (FlagComp_69454 *) (self + 0x5B0); c->f4 |= 0x8000; }
+        func_0000AC60((s32) (self + 0x614), *v);
+        return 0;
+    case 8: {
+        void *o = *(void **) (self + 0x670);
+        return (*(s32 (***)(void *, s32 *, s32)) o)[0xA8 / 4](o, v, 0);
+    }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00069454);
 
 #if FW_VERSION < 201
@@ -717,6 +757,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00080CEC);
 INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00080D00);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00080D14);
+#endif
 #endif
 
 #if FW_VERSION == 100
