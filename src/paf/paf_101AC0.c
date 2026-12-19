@@ -818,7 +818,50 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A66F0);
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103440);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void *func_0015AD70(void *, s32, s32);
+
+struct PalAnim_103494 {
+    float cur;
+    float dur;
+    u32 *src;
+    u32 *dst;
+};
+
+extern "C" PalAnim_103494 *func_00103494(PalAnim_103494 *self, void *pic) {
+    float cur = self->cur - (1.0f / 60.0f);
+    float dur = self->dur;
+    if (cur < 0.0f) cur = 0.0f;
+    self->cur = cur;
+    s32 ratio = (s32)(cur * 4096.0f / dur);
+    u32 *src = self->src;
+    u32 *dst = self->dst;
+    u16 *pal = (u16 *)sceGimPictureGetPalette((struct Unk_func_0015ACD0_0 *)pic);
+    u32 *out = (u32 *)func_0015AD70(pic, 0, 0);
+    s32 n = pal[4];
+    for (s32 i = 0; i < n; i++) {
+        u32 a = src[i];
+        u32 b = dst[i];
+        s32 a3 = (a >> 24), b3 = (b >> 24);
+        s32 a2 = (a >> 16) & 0xFF, b2 = (b >> 16) & 0xFF;
+        s32 a1 = (a >> 8) & 0xFF, b1 = (b >> 8) & 0xFF;
+        s32 a0 = a & 0xFF, b0 = b & 0xFF;
+        u32 c = (u32)(b3 + ((a3 - b3) * ratio) / 4096);
+        c = (c << 8) | (u32)(b2 + ((a2 - b2) * ratio) / 4096);
+        c = (c << 8) | (u32)(b1 + ((a1 - b1) * ratio) / 4096);
+        c = (c << 8) | (u32)(b0 + ((a0 - b0) * ratio) / 4096);
+        out[i] = c;
+    }
+    if (ratio == 0) {
+        sce_paf_private_free(self);
+        self = NULL;
+    }
+    return self;
+}
+extern const u32 k_pad_13040C[3] = { 0, 0, 0 };
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103494);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_000FC5F4);
