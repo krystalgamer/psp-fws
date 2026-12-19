@@ -4132,7 +4132,185 @@ INCLUDE_ASM("nonmatchings/mscm", func_00006630);
 INCLUDE_ASM("nonmatchings/mscm", func_000057F8);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+#include "k1.h"
+
+typedef struct {
+    u32 pad0;
+    s32 i_unit;
+} MScmIob;
+
+typedef struct {
+    u8 pad0[0x16];
+    u16 attr;
+} MScmUidCB;
+
+static inline void mscmIomanAssert(s32 ok, const char *file, const char *func, s32 line) {
+    if (!ok) {
+        Kprintf(D_00007300, file, func, line);
+        sceKernelAssert(ok, 0);
+    }
+}
+
+static inline u8 mscmUidOk(MScmUidCB *cb) {
+    s32 ok;
+    if (__builtin_expect(k1IsUserMode(), 0)) {
+        ok = 0;
+        if (cb->attr & 2) {
+            ok = 1;
+        }
+    } else {
+        ok = 1;
+    }
+    return ok;
+}
+
+static inline s32 mscmCheckUid(SceUID uid) {
+    MScmUidCB *cb;
+    if (sceKernelGetUIDcontrolBlock(uid, &cb) != 0)
+        return 0;
+    return mscmUidOk(cb);
+}
+
+s32 _sceMScmIomanDevctl(MScmIob *iob, const char *devname, s32 cmd, void *indata, u32 inlen, void *outdata, u32 outlen) {
+    s32 unit;
+    s32 i;
+    s32 oldDisp;
+
+    unit = iob->i_unit;
+    mscmIomanAssert(iob != NULL, D_00006950, "_sceMScmIomanDevctl", 0x96);
+    if (unit != 0) {
+        return 0x80220081;
+    }
+    switch (cmd) {
+    case 0x02025801:
+        if (outlen < 4 || outdata == NULL) {
+            return 0x80220081;
+        }
+        if (__builtin_expect(k1IsUserMode(), 0) && (s32)outdata < 0) {
+            return 0x80220081;
+        }
+        return sceMScmQueryMSCMStatus(unit, outdata);
+    case 0x02025806:
+        if (outlen < 4 || outdata == NULL) {
+            return 0x80220081;
+        }
+        if (__builtin_expect(k1IsUserMode(), 0) && (s32)outdata < 0) {
+            return 0x80220081;
+        }
+        return sceMScmGetSlotState(&D_00006F14[unit], outdata);
+    case 0x0203D802:
+        if (__builtin_expect(k1IsUserMode(), 0)) {
+            Kprintf("!!\n");
+            return 0x80220081;
+        }
+        if (inlen < 4 || indata == NULL) {
+            return 0x80220081;
+        }
+        if (outlen < 4 || outdata == NULL) {
+            return 0x80220081;
+        }
+        if (__builtin_expect(k1IsUserMode(), 0) && (s32)indata < 0) {
+            return 0x80220081;
+        }
+        if (__builtin_expect(k1IsUserMode(), 0) && (s32)outdata < 0) {
+            return 0x80220081;
+        }
+        if (!mscmCheckUid(*(SceUID *)indata)) {
+            return 0x80220081;
+        }
+        oldDisp = sceKernelSuspendDispatchThread();
+        for (i = 0; i < 32; i++) {
+            if (g_notifyEvf[unit][i] == 0) {
+                SceUID evf = *(SceUID *)indata;
+                g_notifyEvf[unit][i] = evf;
+                if (D_00006ED4[unit] == 5) {
+                    sceKernelSetEventFlag(evf, 1);
+                }
+                break;
+            }
+        }
+        sceKernelResumeDispatchThread(oldDisp);
+        if (i >= 32) {
+            return 0x80220082;
+        }
+        *(s32 *)outdata = i;
+        return 0;
+    case 0x0201D803:
+        if (__builtin_expect(k1IsUserMode(), 0)) {
+            return 0x80220081;
+        }
+        if (inlen < 4 || indata == NULL) {
+            return 0x80220081;
+        }
+        if (*(u32 *)indata > 32) {
+            return 0x80220081;
+        }
+        if (__builtin_expect(k1IsUserMode(), 0) && (s32)indata < 0) {
+            return 0x80220081;
+        }
+        if (!mscmCheckUid(g_notifyEvf[unit][*(u32 *)indata])) {
+            return 0x80220081;
+        }
+        g_notifyEvf[unit][*(u32 *)indata] = 0;
+        return 0;
+    case 0x02015804:
+        if (inlen < 4 || indata == NULL) {
+            return 0x80220081;
+        }
+        if (outdata != NULL) {
+            return 0x80220081;
+        }
+        if (__builtin_expect(k1IsUserMode(), 0) && (s32)indata < 0) {
+            return 0x80220081;
+        }
+        if (!mscmCheckUid(*(SceUID *)indata)) {
+            return 0x80220081;
+        }
+        oldDisp = sceKernelSuspendDispatchThread();
+        for (i = 0; i < 32; i++) {
+            if (g_notifyCb[unit][i] == 0) {
+                SceUID cbid = *(SceUID *)indata;
+                g_notifyCb[unit][i] = cbid;
+                if (D_00006ED4[unit] == 5) {
+                    if (sceKernelNotifyCallback(cbid, 1) == (s32)0x800201A1) {
+                        g_notifyCb[unit][i] = 0;
+                    }
+                }
+                break;
+            }
+        }
+        sceKernelResumeDispatchThread(oldDisp);
+        if (i < 32) return 0;
+        return 0x80220082;
+    case 0x02015805:
+        if (inlen < 4 || indata == NULL) {
+            return 0x80220081;
+        }
+        if (outdata != NULL) {
+            return 0x80220081;
+        }
+        if (__builtin_expect(k1IsUserMode(), 0) && (s32)indata < 0) {
+            return 0x80220081;
+        }
+        if (!mscmCheckUid(*(SceUID *)indata)) {
+            return 0x80220081;
+        }
+        oldDisp = sceKernelSuspendDispatchThread();
+        for (i = 0; i < 32; i++) {
+            if (g_notifyCb[unit][i] == *(SceUID *)indata) {
+                g_notifyCb[unit][i] = 0;
+                break;
+            }
+        }
+        sceKernelResumeDispatchThread(oldDisp);
+        if (i < 32) return 0;
+        return 0x80220081;
+    default:
+        return 0x80220081;
+    }
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/mscm", _sceMScmIomanDevctl);
 #endif
 
