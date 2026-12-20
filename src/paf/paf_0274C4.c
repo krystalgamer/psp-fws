@@ -3742,9 +3742,26 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002C63C);
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002C790);
 #endif
 
+#if FW_VERSION == 100
+struct Str_2C8C4 {
+    s32 ref;
+    s32 len;
+    u16 *buf;
+    s32 &ctx;
+    Str_2C8C4(s32 &c, const u16 *s, s32 n);
+};
+Str_2C8C4::Str_2C8C4(s32 &c, const u16 *s, s32 n) : ref(0), len(n), ctx(c) {
+    buf = (u16 *)PSJS_Malloc(n * 2 + 2);
+    if (buf != NULL) {
+        sce_paf_private_memcpy(buf, s, len * 2);
+        buf[len] = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002C8C4);
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002C93C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_0002A3BC(void *o0) {
