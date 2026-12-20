@@ -328,7 +328,52 @@ INCLUDE_ASM("nonmatchings/music_plugin_000375A8", func_00037F98);
 INCLUDE_ASM("nonmatchings/music_plugin_000375A8", func_00038078);
 #endif
 
+#if FW_VERSION == 100
+struct Dev38158 {
+    u8 pad0[0x1C];
+    s32 (*v1C)(s32 *);
+};
+
+extern "C" s32 func_00038158(s32 a0, s32 a1, s32 *a2, s32 a3) {
+    s32 cur;
+    *a2 = 0;
+    s32 lo = D_00063070.unkC;
+    if (((Dev38158 *) D_0006306C)->v1C(&cur) != 0) {
+        cur = D_00063070.unk8;
+    }
+    s32 r = 0x5011;
+    if (lo != cur) {
+        s32 st = 1;
+        s32 w4 = D_00063070.unk4;
+        if (cur < lo) {
+            s32 tmp = lo;
+            lo = cur;
+            cur = tmp;
+        }
+        r = func_00039228(0, w4, st, lo, cur, 1);
+        if (r == 0) {
+            D_00063070.unk18 = st;
+            D_00063070.unkC = lo;
+            D_00063070.unk10 = cur;
+            D_00063070.unk8 = cur;
+            D_00063070.unk24 = lo;
+            D_00063070.unk28 = cur;
+            *a2 = 1;
+        } else {
+            D_00063070.unk24 = -1;
+            D_00063070.unk28 = -1;
+            D_00063070.unkC = -1;
+            D_00063070.unk10 = -1;
+            D_00063070.unk18 = st;
+            *a2 = 2;
+        }
+    }
+    func_00038F5C(a3, r);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000375A8", func_00038158);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00038264(s32 a0, s32 a1, s32 *a2, s32 a3) {
