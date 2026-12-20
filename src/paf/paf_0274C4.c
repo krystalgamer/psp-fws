@@ -3223,7 +3223,131 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002BB10);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" float sce_paf_private_powf(float, float);
+
+static inline bool pow_is_odd_int(float f) {
+    s32 n = (s32)f;
+    return (f - (float)n == 0.0f) && (n & 1);
+}
+
+extern "C" s32 func_0002973C(const PSJSContext &ctx, void *arg1, s32 arg2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
+    PSJSValue x((PSJSValueImpl *)0);
+    PSJSValue y((PSJSValueImpl *)0);
+
+    if (argc >= 2) {
+        x = func_00032134(argv[0], ctx);
+        y = func_00032134(argv[1], ctx);
+    } else if (argc == 1) {
+        x = func_00032134(argv[0], ctx);
+        y = (PSJSValueImpl *)func_00030334((s32 *)&ctx, 5);
+    } else {
+        x = (PSJSValueImpl *)func_00030334((s32 *)&ctx, 5);
+        y = (PSJSValueImpl *)func_00030334((s32 *)&ctx, 5);
+    }
+
+    if ((psjs_is_int(x) || psjs_is_float(x)) && (psjs_is_int(y) || psjs_is_float(y))) {
+        float fx = x.ToFloat();
+        float fy = y.ToFloat();
+        if (fx > 0.0f) {
+            *ret = ((PSJSValueImpl *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, sce_paf_private_powf(fx, fy));
+        } else if (a2_f2u(fx) == 0) {
+            if (fy > 0.0f) {
+                *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 0);
+            } else if (fy < 0.0f) {
+                *ret = (PSJSValueImpl *)func_00030334((s32 *)&ctx, 6);
+            } else {
+                *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 1);
+            }
+        } else if (a2_f2u(fx) == 0x80000000) {
+            if (fy > 0.0f) {
+                if (pow_is_odd_int(fy)) {
+                    *ret = ((PSJSValueImpl *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, -0.0f);
+                } else {
+                    *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 0);
+                }
+            } else if (fy < 0.0f) {
+                if (pow_is_odd_int(fy)) {
+                    *ret = (PSJSValueImpl *)func_00030334((s32 *)&ctx, 7);
+                } else {
+                    *ret = (PSJSValueImpl *)func_00030334((s32 *)&ctx, 6);
+                }
+            } else {
+                *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 1);
+            }
+        } else {
+            if (fy - (float)(s32)fy != 0.0f) {
+                *ret = (PSJSValueImpl *)func_00030334((s32 *)&ctx, 5);
+            } else {
+                *ret = ((PSJSValueImpl *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, sce_paf_private_powf(fx, fy));
+            }
+        }
+    } else if (psjs_is_nan(y)) {
+        *ret = (PSJSValueImpl *)func_00030334((s32 *)&ctx, 5);
+    } else if (psjs_is_nan(x)) {
+        if (y.ToFloat() == 0.0f) {
+            *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 1);
+        } else {
+            *ret = (PSJSValueImpl *)func_00030334((s32 *)&ctx, 5);
+        }
+    } else if (psjs_is_posinf(x) && psjs_is_posinf(y)) {
+        *ret = (PSJSValueImpl *)func_00030334((s32 *)&ctx, 6);
+    } else if (psjs_is_posinf(x) && psjs_is_neginf(y)) {
+        *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 0);
+    } else if (psjs_is_neginf(x) && psjs_is_posinf(y)) {
+        *ret = (PSJSValueImpl *)func_00030334((s32 *)&ctx, 6);
+    } else if (psjs_is_neginf(x) && psjs_is_neginf(y)) {
+        *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 0);
+    } else if (psjs_is_posinf(x)) {
+        float fy = y.ToFloat();
+        if (fy > 0.0f) {
+            *ret = (PSJSValueImpl *)func_00030334((s32 *)&ctx, 6);
+        } else if (fy < 0.0f) {
+            *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 0);
+        } else {
+            *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 1);
+        }
+    } else if (psjs_is_neginf(x)) {
+        float fy = y.ToFloat();
+        if (fy > 0.0f) {
+            if (pow_is_odd_int(fy)) {
+                *ret = (PSJSValueImpl *)func_00030334((s32 *)&ctx, 7);
+            } else {
+                *ret = (PSJSValueImpl *)func_00030334((s32 *)&ctx, 6);
+            }
+        } else if (fy < 0.0f) {
+            if (pow_is_odd_int(fy)) {
+                *ret = ((PSJSValueImpl *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, -0.0f);
+            } else {
+                *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 0);
+            }
+        } else {
+            *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 1);
+        }
+    } else if (psjs_is_posinf(y)) {
+        float fx = x.ToFloat();
+        if (fx > 1.0f || fx < -1.0f) {
+            *ret = (PSJSValueImpl *)func_00030334((s32 *)&ctx, 6);
+        } else if (fx == 1.0f || fx == -1.0f) {
+            *ret = (PSJSValueImpl *)func_00030334((s32 *)&ctx, 5);
+        } else {
+            *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 0);
+        }
+    } else if (psjs_is_neginf(y)) {
+        float fx = x.ToFloat();
+        if (fx > 1.0f || fx < -1.0f) {
+            *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 0);
+        } else if (fx == 1.0f || fx == -1.0f) {
+            *ret = (PSJSValueImpl *)func_00030334((s32 *)&ctx, 5);
+        } else {
+            *ret = (PSJSValueImpl *)func_00030334((s32 *)&ctx, 6);
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002973C);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002BCBC);
 #endif
