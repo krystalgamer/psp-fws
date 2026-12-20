@@ -1023,7 +1023,102 @@ extern "C" void *func_0001A300(const char *arg0, s32 w, s32 h) {
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_000481D0);
 
 
+#if FW_VERSION == 100
+struct Ext1A384 {
+    s32 w;
+    s32 h;
+};
+
+struct Info1A384 {
+    Ext1A384 ext;
+    u8 pad8[0x30];
+    ImageMode mode;
+    ImageOrder order;
+    Ext1A384 GetExt() const { return ext; }
+};
+
+struct Buf1A384 {
+    void *ptr;
+    u32 size;
+};
+
+struct Image1A384 {
+    u8 pad0[0x2C];
+    Info1A384 info2C;
+    Ext1A384 GetSize() const {
+        Ext1A384 e = info2C.GetExt();
+        return e;
+    }
+};
+
+struct Surf1A384 {
+    virtual void v0();
+    virtual void v4();
+    s32 refcnt;
+    u8 pad8[0x50];
+    s32 mem58;
+    s32 unk5C;
+    s32 mem60;
+};
+
+struct SurfRC1A384 {
+    Surf1A384 *ptr;
+    SurfRC1A384(Surf1A384 *p) { func_00002868((s32 *) this, (s32) p); }
+    SurfRC1A384(const SurfRC1A384 &o) { func_0000D428((s32 *) this, (s32 *) &o); }
+    ~SurfRC1A384() {
+        if (ptr != 0 && --ptr->refcnt <= 0) {
+            ptr->v4();
+        }
+    }
+    SurfRC1A384 &operator=(Surf1A384 *p) {
+        func_0000E7B0((s32) this, (s32) p);
+        return *this;
+    }
+};
+
+extern "C" Buf1A384 _ZN3paf5Image8ToBufferEb(void *, bool);
+extern "C" void _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
+    void *, void *, int, int, ImageMode, ImageOrder, bool, int);
+extern "C" s32 _ZNK3paf11SurfaceBase13PixelsToBytesEi(const void *, int);
+extern "C" s32 _ZN3paf7Surface4CopyEiPKv10ImageOrderi(void *, int, const void *, ImageOrder, int);
+struct Img200C0;
+extern "C" void func_000200C0(void *, void **, Img200C0 *);
+
+extern "C" SurfRC1A384 func_0001A384(void *view, Image1A384 *img) {
+    SurfRC1A384 res(0);
+    if (view != 0 && img != 0) {
+        void *pool = *(void **) ((u8 *) view + 0x1B4);
+        Surf1A384 *surf = (Surf1A384 *) ::operator new(0x78);
+        const Info1A384 *info = &img->info2C;
+        Ext1A384 ext = info->ext;
+        _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
+            surf, pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 1, false, 1);
+        res = surf;
+
+        Surf1A384 *s = res.ptr;
+        if (s == 0) {
+            return res;
+        }
+        if (s->mem58 == 0 && s->mem60 == 0) {
+            ((void (*)(const char *)) sce_paf_private_printf)("Failed to allocate surface.\n");
+            return res;
+        }
+        Buf1A384 ibuf = _ZN3paf5Image8ToBufferEb(img, true);
+        ImageOrder order = info->order;
+        s32 pitch = _ZNK3paf11SurfaceBase13PixelsToBytesEi(res.ptr, img->GetSize().w);
+        _ZN3paf7Surface4CopyEiPKv10ImageOrderi(s, 0, ibuf.ptr, order, pitch);
+
+        if (__builtin_expect(info->mode >= 4 && info->mode <= 7, 0)) {
+            SurfRC1A384 copy(res);
+            func_000200C0(pool, (void **)&copy, (Img200C0 *)img);
+        }
+    }
+
+    return res;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001A384);
+#endif
 
 #if FW_VERSION == 100
 struct Buf200C0 { void *ptr; u32 size; };
