@@ -323,10 +323,101 @@ INCLUDE_ASM("nonmatchings/paf", func_000007CC);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf", func_000007BC);
-#endif
+extern "C" {
+extern char D_0016E568[];
+extern char D_0016E580[];
+s32 func_000B7EB0(void);
+s32 func_000B7EBC(s32);
+void func_000B7CAC(void);
+void func_0011F3BC(void);
+s32 func_0011EF4C(void);
+s32 func_0011F04C(void);
+void func_000CCF44(void);
+void func_00024E74(void);
+void func_000B7AE4(void);
+}
 
+struct FwView_7BC {
+    ~FwView_7BC();
+};
+
+struct FwIt_7BC {
+    FwView_7BC **p;
+    FwIt_7BC(FwView_7BC **p_) : p(p_) {}
+    ~FwIt_7BC() {}
+    FwIt_7BC operator+(s32 n) const {
+        FwIt_7BC r(*this);
+        r.p += n;
+        return FwIt_7BC(r);
+    }
+};
+
+struct FwVec_7BC {
+    FwView_7BC **data;
+    s32 count;
+    s32 cap;
+    s32 unkC;
+    ~FwVec_7BC();
+    FwIt_7BC begin() { return FwIt_7BC(data); }
+    FwIt_7BC erase(FwIt_7BC first, FwIt_7BC last);
+    FwIt_7BC erase(FwIt_7BC it) {
+        return erase(it, it + 1);
+    }
+};
+
+struct FwMem10_7BC {
+    u8 data[0x10];
+    ~FwMem10_7BC();
+};
+
+struct FwVirt_7BC {
+    virtual void v00();
+    virtual void v04();
+};
+
+struct Fw_7BC {
+    FwVec_7BC views;
+    FwMem10_7BC mem10;
+    void *f20;
+    FwVirt_7BC *f24;
+    ~Fw_7BC();
+};
+
+Fw_7BC::~Fw_7BC() {
+    s32 n = func_000B7EB0();
+    for (s32 i = 0; i < n; i++) {
+        while (func_000B7EBC(i) > 0) {
+            func_000B7CAC();
+        }
+    }
+    while (views.count != 0) {
+        FwIt_7BC it = views.begin();
+        ((void (*)(void *))func_0000515C)(*it.p);
+        delete *it.p;
+        views.erase(it);
+    }
+    func_0011F3BC();
+    s32 r1 = func_0011EF4C();
+    if (r1 != 0) {
+        sce_paf_private_printf(D_0016E568, r1);
+    }
+    s32 r2 = func_0011F04C();
+    if (r2 != 0) {
+        sce_paf_private_printf(D_0016E580, r2);
+    }
+    func_000CCF44();
+    func_000B8C4C();
+    func_000B9280();
+    func_00024E74();
+    if (f24 != NULL) {
+        f24->v04();
+    }
+    sce_paf_private_free(f20);
+    func_000B7AE4();
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf9FrameworkD1Ev);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_00000CE0);

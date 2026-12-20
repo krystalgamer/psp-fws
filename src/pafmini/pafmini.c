@@ -1260,10 +1260,101 @@ INCLUDE_ASM("nonmatchings/pafmini", func_000008CC);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini", func_000008BC);
-#endif
+extern "C" {
+extern char D_000D1284[];
+extern char D_000D129C[];
+s32 func_000337A4(void);
+s32 func_000337B0(s32);
+void func_000335A0(void);
+void func_000F951C(void);
+s32 func_000F90D8(void);
+s32 func_000F91D8(void);
+void func_00048804(void);
+void func_0001ED4C(void);
+void func_000333D8(void);
+}
 
+struct FwView_8BC {
+    ~FwView_8BC();
+};
+
+struct FwIt_8BC {
+    FwView_8BC **p;
+    FwIt_8BC(FwView_8BC **p_) : p(p_) {}
+    ~FwIt_8BC() {}
+    FwIt_8BC operator+(s32 n) const {
+        FwIt_8BC r(*this);
+        r.p += n;
+        return FwIt_8BC(r);
+    }
+};
+
+struct FwVec_8BC {
+    FwView_8BC **data;
+    s32 count;
+    s32 cap;
+    s32 unkC;
+    ~FwVec_8BC();
+    FwIt_8BC begin() { return FwIt_8BC(data); }
+    FwIt_8BC erase(FwIt_8BC first, FwIt_8BC last);
+    FwIt_8BC erase(FwIt_8BC it) {
+        return erase(it, it + 1);
+    }
+};
+
+struct FwMem10_8BC {
+    u8 data[0x10];
+    ~FwMem10_8BC();
+};
+
+struct FwVirt_8BC {
+    virtual void v00();
+    virtual void v04();
+};
+
+struct Fw_8BC {
+    FwVec_8BC views;
+    FwMem10_8BC mem10;
+    void *f20;
+    FwVirt_8BC *f24;
+    ~Fw_8BC();
+};
+
+Fw_8BC::~Fw_8BC() {
+    s32 n = func_000337A4();
+    for (s32 i = 0; i < n; i++) {
+        while (func_000337B0(i) > 0) {
+            func_000335A0();
+        }
+    }
+    while (views.count != 0) {
+        FwIt_8BC it = views.begin();
+        ((void (*)(void *))func_000053E4)(*it.p);
+        delete *it.p;
+        views.erase(it);
+    }
+    func_000F951C();
+    s32 r1 = func_000F90D8();
+    if (r1 != 0) {
+        sce_paf_private_printf(D_000D1284, r1);
+    }
+    s32 r2 = func_000F91D8();
+    if (r2 != 0) {
+        sce_paf_private_printf(D_000D129C, r2);
+    }
+    func_00048804();
+    func_00034590();
+    func_00034B84();
+    func_0001ED4C();
+    if (f24 != NULL) {
+        f24->v04();
+    }
+    sce_paf_private_free(f20);
+    func_000333D8();
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf9FrameworkD1Ev);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", func_00001118);
