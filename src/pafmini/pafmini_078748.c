@@ -7020,7 +7020,135 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A28B0);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A2964);
 
+#if FW_VERSION == 100
+extern "C" s32 func_000A3738(u8 *, s32, s32);
+
+struct CacheVt_A2A20 {
+    void *ctx00;
+    u8 pad04[0x10];
+    s32 (*put14)(void *, void *, u8 *, s32);
+    u8 pad18[0x0C];
+    s32 (*get24)(void *, void *, u8 *);
+};
+
+struct Lib_A2A20 {
+    u8 pad00[0x08];
+    CacheVt_A2A20 *cache8;
+};
+
+struct Font_A2A20 {
+    u8 pad00[0x40];
+    s32 f40;
+    u8 pad44[0x04];
+    Lib_A2A20 *lib48;
+    u8 pad4C[0x04];
+    s32 f50;
+    u32 ver;
+};
+
+struct Glyph_A2A20 {
+    s32 w;
+    s32 h;
+    s32 left;
+    s32 top;
+    u8 pad10[0x28];
+    u8 flags38;
+    u8 f39;
+    u16 f3A;
+};
+
+struct Obj_A2A20 {
+    u32 f00;
+    Font_A2A20 *font;
+    u32 f08;
+    u32 f0C;
+    Glyph_A2A20 glyph;
+};
+
+extern "C" s32 func_000A2A20(void *o_v, s32 *p1, s32 *p2, s32 *p3, s32 *p4, s32 *p5, s32 *p6, void *cache, s32 hit) {
+    Obj_A2A20 *o = (Obj_A2A20 *)o_v;
+    u8 buf6[6];
+    u8 buf8[8];
+    s32 readErr;
+    u8 *buf;
+    s32 len;
+    Glyph_A2A20 *g = &o->glyph;
+    s32 f0, f1, f2, f3;
+    s32 v3C, v40, v44, v48, v4C, v50, v54, b1, b2, b3;
+
+    if (o->font->ver < 2) {
+        buf = buf6;
+        len = 6;
+    } else {
+        buf = buf8;
+        len = 8;
+    }
+
+    s32 got = 0;
+    if (cache != NULL && hit != 0) {
+        if (o->font->lib48->cache8->get24(o->font->lib48->cache8->ctx00, cache, buf) >= 0) {
+            got = 1;
+        }
+    }
+    if (!got) {
+        if (((s32 (*)(void *, s32, s32, u8 *, s32, s32, s32 *))func_000A44C8)(o->font->lib48, o->font->f40, o->font->f50, buf, len, 1, &readErr) == 0) {
+            return (s32)0x80460007;
+        }
+        if (readErr != 0) {
+            return (s32)0x80460007;
+        }
+        if (cache != NULL && hit == 0) {
+            o->font->lib48->cache8->put14(o->font->lib48->cache8->ctx00, cache, buf, len);
+        }
+    }
+
+    v3C = func_000A3794(buf, 0, 14);
+    v40 = func_000A3794(buf, 14, 7);
+    v44 = func_000A3794(buf, 21, 7);
+    v48 = func_000A3738(buf, 28, 7);
+    v4C = func_000A3738(buf, 35, 7);
+    v50 = func_000A3794(buf, 42, 2);
+    v54 = func_000A3794(buf, 44, 1);
+    b1 = func_000A3794(buf, 45, 1);
+    b2 = func_000A3794(buf, 46, 1);
+    b3 = func_000A3794(buf, 47, 1);
+
+    if (o->font->ver >= 2) {
+        f0 = func_000A3794(buf, 48, 2);
+        f1 = func_000A3794(buf, 50, 2);
+        f2 = func_000A3794(buf, 52, 3);
+        f3 = func_000A3794(buf, 55, 9);
+    } else {
+        f3 = 0;
+        f2 = 0;
+        f1 = 0;
+        f0 = 0;
+    }
+
+    g->w = v40;
+    g->h = v44;
+    g->left = v48;
+    g->top = v4C;
+    *p1 = v54;
+    *p2 = b1;
+    *p3 = b2;
+    *p4 = b3;
+    *p5 = v50;
+    *p6 = v3C;
+
+    if (o->font->ver < 2) {
+        g->flags38 = 0;
+        g->f3A = 0;
+    } else {
+        g->f3A = (u16)f3;
+        g->flags38 = (u8)((f0 << 5) | (f1 << 3) | f2);
+    }
+    g->f39 = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A2A20);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A2D4C);
 
