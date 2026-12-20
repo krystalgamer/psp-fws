@@ -2038,7 +2038,7 @@ extern const char D_0005BFB0[];
 extern const u16 D_000021F0[];
 s32 func_000130D8(void *, const void *);
 s32 sce_paf_private_wcscmp(const u16 *, const u16 *);
-void func_000082F8();
+void func_000082F8(s32, paf::PhWidget *);
 s32 _ZN3paf8DateTime6FormatEPwjPKw(void *, u16 *, u32, const u16 *);
 s32 sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
 void _ZN3vsh12BusyIcon_IncEv(void);
@@ -2226,7 +2226,85 @@ extern "C" void func_00007D44(paf::PhWidget *arg0) {
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007D44);
 #endif
 
+#if FW_VERSION == 100
+static inline bool rc_ok_82f8(const paf::SurfaceRCPtr<paf::Surface> &r) { return r.ptr != 0; }
+#define WCAST_82F8(T, expr) \
+    ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(T::WidgetType()) ? (T *)(expr) : (T *)0)
+
+struct Surf82F8 {
+    u8 pad0[0x18];
+    s32 w;
+    s32 h;
+};
+
+struct Obj82F8_1C {
+    u8 pad0[0x14];
+    u8 f14;
+};
+
+struct Ops82F8_08 {
+    u8 pad0[0x18];
+    void (*fn18)(s32);
+};
+
+extern "C" {
+extern const char D_0005BF18[];
+extern const char D_000021F4[];
+void func_00007D04(void);
+void _ZN3paf4View12PageActivateEPv(paf::View *, void *);
+void _ZN3vsh10OptionMenu4ShowEv(void);
+s32 func_00013EA0(s32);
+void _ZN3paf8PhXmList13SetLabelAlphaEfff(paf::PhXmList *, float, float, float);
+void _ZN3paf8PhXmList17SetOtherItemAlphaEfff(paf::PhXmList *, float, float, float);
+void _ZN3paf8PhXmList8IconSizeEiRK4vec4ff(paf::PhXmList *, s32, const vec4 &, float, float);
+void func_0000166C(void *);
+void sceKernelPowerLock(s32);
+s32 func_00008B9C(void);
+void func_00008D10(s32, paf::PhWidget *, s32, s32);
+}
+
+extern "C" void func_000082F8(s32 arg0, paf::PhWidget *arg1) {
+    func_00007D04();
+    switch (arg0) {
+    case 0: {
+        Obj82F8_1C *o = (Obj82F8_1C *)D_00061E1C;
+        if (o->f14 != 0) {
+            func_0000166C(o);
+        }
+        D_00061E38 = sceVshCommonGui_1A6F3382((s32)arg1, (s32)&WStr4200((const char *)scePaf_BB3CBD19(D_00061DFC, (void *)D_000021F4, -1)), 3, 0, 2, 0, (s32)arg1);
+        _ZN3vsh12BusyIcon_IncEv();
+        sceKernelPowerLock(0);
+        D_00061DF8 = Job_Start(0, (M2C_UNK *)func_00008B9C, (M2C_UNK *)arg1, -1, -1, (M2C_UNK *)func_00008D10);
+        break;
+    }
+    case -1:
+    case 1: {
+        arg1->SetTimeout(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0000B2E0, ((paf::View *)D_00061DFC)->GetPage(D_0005BF18));
+        ((paf::PhWidget *)arg1->FindChild(D_0005BF50, 0))->SetAnim(0x1000003, 200.0f, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        s32 item = func_00016850(D_00061E34, D_00061E14, D_00061E18);
+        _ZN3paf4View12PageActivateEPv((paf::View *)D_00061DFC, ((paf::View *)D_00061DFC)->GetTopPage());
+        _ZN3vsh10OptionMenu4ShowEv();
+        func_0000314C((s32)D_0005B8AC, D_000613D0);
+        paf::PhXmList *list = WCAST_82F8(paf::PhXmList, ((paf::PhWidget *)D_00061E44)->GetChild(D_000613D0 + 1));
+        if (func_00013EA0(item) == 0) {
+            paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, (void *)item, 0, 0x40);
+            if (rc_ok_82f8(surf)) {
+                Surf82F8 *sp = (Surf82F8 *)surf.ptr;
+                _ZN3paf8PhXmList8IconSizeEiRK4vec4ff(list, D_00061E18, vec4((float)sp->w * 0.53125f, (float)sp->h * 0.53125f, 0.0f, 1.0f), 200.0f, 0.0f);
+            }
+        }
+        _ZN3paf8PhXmList13SetLabelAlphaEfff(list, 1.0f, 200.0f, 200.0f);
+        _ZN3paf8PhXmList17SetOtherItemAlphaEfff(list, 0.5f, 200.0f, 200.0f);
+        ((Ops82F8_08 *)D_00061E08)->fn18(0xA);
+        break;
+    }
+    }
+    _ZN3vsh26ShowButtonNavigation_EnterEb(false);
+    _ZN3vsh25ShowButtonNavigation_BackEb(false);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000082F8);
+#endif
 
 #if FW_VERSION == 100
 #define WIDGET_CAST_8698(T, expr) \
@@ -2430,7 +2508,7 @@ extern char D_0005C0A0[];
 void sceKernelPowerUnlock(s32);
 s32 sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
 s32 _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff(void *, s32, const vec4 &, float, float);
-void func_000082F8();
+void func_000082F8(s32, paf::PhWidget *);
 }
 
 static inline void SetAlpha8D10(paf::PhWidget *w, float a, float dur, float delay) {
