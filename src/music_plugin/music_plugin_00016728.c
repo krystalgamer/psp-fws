@@ -85,10 +85,4 @@ s32 func_0001689C(s32 arg0, s32 arg1) {
     }
     return var_v0;
 }
-
-INCLUDE_ASM("nonmatchings/music_plugin_00016728", func_000168F8);
-
-s32 func_00016CEC(s32 arg0, s32 arg1) {
-    return func_000168F8(arg0, arg1, 0x80040A06);
-}
 #endif
