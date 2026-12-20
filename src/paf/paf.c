@@ -1757,12 +1757,186 @@ INCLUDE_ASM("nonmatchings/paf", func_0000377C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf", func_000034E8);
+extern "C" {
+extern char D_0016E6C8[];
+void _ZN3paf4View12PageCloseAllEv(void *);
+s32 func_00035EB8(void *);
+s32 func_00035DEC(void *);
+}
+
+struct VirtObj_34E8 {
+    virtual ~VirtObj_34E8();
+};
+
+struct RCObj_34E8 {
+    virtual ~RCObj_34E8();
+    s32 ref;
+};
+
+struct RCPtr_34E8 {
+    RCObj_34E8 *p;
+    ~RCPtr_34E8() {
+        if (p != NULL && --p->ref <= 0) {
+            delete p;
+        }
+    }
+};
+
+struct JsVal_34E8 {
+    PSJSValueImpl *p;
+    ~JsVal_34E8() {
+        if (p != NULL) {
+            p->DecRef();
+        }
+    }
+};
+
+struct JsName_34E8 {
+    psjsname_impl *p;
+    ~JsName_34E8() {
+        if (p != NULL) {
+            p->DecRef();
+        }
+    }
+};
+
+struct VirtPtr_34E8 {
+    VirtObj_34E8 *p;
+    ~VirtPtr_34E8() {
+        if (p != NULL) {
+            delete p;
+        }
+    }
+};
+
+struct Str_34E8 {
+    u32 d[3];
+    ~Str_34E8() { ((void (*)(void *))func_00001DB4)(this); }
+};
+
+struct WStr_34E8 {
+    u32 d[3];
+    ~WStr_34E8() { ((void (*)(void *))func_00001FE4)(this); }
+};
+
+struct Map2C_34E8 {
+    u32 d[3];
+    ~Map2C_34E8() { ((void (*)(void *))func_0000C2B8)(this); }
+};
+
+struct Map38_34E8 {
+    u32 d[3];
+    ~Map38_34E8() { ((void (*)(void *))func_0000C2F0)(this); }
+};
+
+struct Map44_34E8 {
+    u32 d[3];
+    ~Map44_34E8() { ((void (*)(void *))func_0000C328)(this); }
+};
+
+struct List_34E8 {
+    u32 d[3];
+    ~List_34E8() { ((void (*)(void *))func_0000BEDC)(this); }
+};
+
+struct JsE8_34E8 {
+    u32 d;
+    ~JsE8_34E8() { ((void (*)(void *))func_0001B2F8)(this); }
+};
+
+struct View_34E8 {
+    u8 f00;
+    u8 pad01[3];
+    Str_34E8 f04;
+    Str_34E8 f10;
+    u32 f1C, f20, f24;
+    void *f28;
+    Map2C_34E8 f2C;
+    Map38_34E8 f38;
+    Map44_34E8 f44;
+    void *res;
+    u32 f54, f58, f5C;
+    RCPtr_34E8 f60_0, f60_1, f60_2, f60_3, f60_4, f60_5;
+    RCPtr_34E8 f60_6, f60_7, f60_8, f60_9, f60_10, f60_11;
+    u32 f90[22];
+    JsE8_34E8 fE8;
+    JsVal_34E8 fEC;
+    VirtPtr_34E8 fF0;
+    u32 fF4;
+    JsVal_34E8 fF8_0, fF8_1, fF8_2, fF8_3, fF8_4;
+    JsVal_34E8 fF8_5, fF8_6, fF8_7, fF8_8, fF8_9;
+    JsVal_34E8 fF8_10, fF8_11, fF8_12, fF8_13, fF8_14;
+    JsName_34E8 f134_0, f134_1, f134_2, f134_3, f134_4, f134_5;
+    JsName_34E8 f134_6, f134_7, f134_8, f134_9, f134_10, f134_11;
+    JsName_34E8 f134_12, f134_13, f134_14, f134_15, f134_16, f134_17;
+    JsName_34E8 f134_18, f134_19, f134_20, f134_21;
+    List_34E8 f18C;
+    List_34E8 f198;
+    List_34E8 f1A4;
+    void *poolMem;
+    VirtObj_34E8 *pool;
+    WStr_34E8 f1B8;
+    u32 f1C4;
+    void *f1C8;
+    u32 f1CC;
+    u8 f1D0;
+    u8 pad1D1[3];
+    void *f1D4, *f1D8, *f1DC;
+    void *f1E0;
+
+    ~View_34E8();
+};
+
+View_34E8::~View_34E8() {
+    if (res != NULL) {
+        _ZN3paf4View12PageCloseAllEv(this);
+        s32 tbl;
+        if (PAF_Resource_DOMGetNodeTable((s32)res, 0x400, &tbl) == 0) {
+            s32 node;
+            PAF_Resource_DOMGetNodeFirstChild(tbl, (s32)&node);
+            while (node != 0) {
+                RCObj_34E8 *s = *(RCObj_34E8 **)func_0003F340(node);
+                if (s != NULL && --s->ref <= 0) {
+                    delete s;
+                }
+                PAF_Resource_DOMGetNodeNext(node, &node);
+            }
+        }
+        s32 tbl2;
+        if (PAF_Resource_DOMGetNodeTable((s32)res, 0x500, &tbl2) == 0) {
+            s32 node;
+            PAF_Resource_DOMGetNodeFirstChild(tbl2, (s32)&node);
+            while (node != 0) {
+                void *s = *(void **)func_0003F340(node);
+                if (s != NULL) {
+                    ((void (*)(void *))func_00152108)(s);
+                }
+                PAF_Resource_DOMGetNodeNext(node, &node);
+            }
+        }
+        ((void (*)(void *))func_0000C248)(this);
+        s32 err;
+        if (f1E0 != NULL) {
+            err = func_00035EB8(res);
+        } else {
+            err = func_00035DEC(res);
+        }
+        if (err != 0) {
+            sce_paf_private_printf(D_0016E6C8, err);
+        }
+    }
+    if (poolMem != NULL) {
+        if (pool != NULL) {
+            delete pool;
+        }
+        sce_paf_private_free(poolMem);
+    }
+}
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_00003D94);
-#else
+#elif FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/paf", func_00002FC8);
 
 INCLUDE_ASM("nonmatchings/paf", func_00003724);
