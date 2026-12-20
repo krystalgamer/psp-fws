@@ -4155,7 +4155,37 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_000426C8);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_000426CC);
 
+#if FW_VERSION == 100
+struct Vec4Init13000 {
+    float x, y, z, w;
+    void init(float a, float b, float c, float d) {
+        x = a;
+        y = b;
+        z = c;
+        w = d;
+    }
+};
+
+s32 func_00013000(s32 init, s32 prio) {
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init13000 *) &D_00045AC0)->init(1.0f, 1.0f, 1.0f, 1.0f);
+    }
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init13000 *) &D_00045AD0)->init(1.0f, 1.0f, 1.0f, 0.5f);
+    }
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init13000 *) &D_00045AE0)->init(0.2f, 0.2f, 0.2f, 1.0f);
+    }
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init13000 *) &D_00045AF0)->init(0.2f, 0.2f, 0.2f, 0.5f);
+    }
+}
+
+/* 3 zero words (pad + vtable header before D_000426E8 at 0x426E8, KEY-1) */
+extern const u32 D_000426DC_v100[3] = { 0, 0, 0 };
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00013000);
+#endif
 
 void func_00013098(void) {
     func_00013000(1, 0xFFFF);

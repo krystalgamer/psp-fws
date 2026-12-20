@@ -3181,7 +3181,38 @@ extern "C" s32 func_00033DF8(paf::PhWidget *self, s32 style, s32 a2, s32 a3) {
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00033DF8);
 #endif
 
+#if FW_VERSION == 100
+struct Vec4Init33EE0 {
+    float x, y, z, w;
+    void init(float a, float b, float c, float d) {
+        x = a;
+        y = b;
+        z = c;
+        w = d;
+    }
+};
+
+extern vec4 D_00046340;
+extern vec4 D_00046350;
+extern vec4 D_00046360;
+
+s32 func_00033EE0(s32 init, s32 prio) {
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init33EE0 *) &D_00046340)->init(288.0f, 100.0f, 0.0f, 1.0f);
+    }
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init33EE0 *) &D_00046350)->init(1.0f, 1.0f, 1.0f, 1.0f);
+    }
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init33EE0 *) &D_00046360)->init(0.5f, 0.5f, 0.5f, 1.0f);
+    }
+}
+
+/* 1.0f + 2 zero words (rest of D_000449C8 after 0.5f emitted by func_00033EE0) */
+extern const u32 D_000449CC_v100[3] = { 0x3F800000, 0, 0 };
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00033EE0);
+#endif
 
 void func_00033F68(void) {
     func_00033EE0(1, 0xFFFF);
@@ -3284,7 +3315,9 @@ void func_00034218(s32 a, s32 b) {
 
 extern "C" void func_0003425C(u8 *a) { s32 v = D_00045A78; *(s32 *)(a + 0x20) = v; func_00034080((s32)a, v); }
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_000449C8);
+#endif
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_000449D8);
 

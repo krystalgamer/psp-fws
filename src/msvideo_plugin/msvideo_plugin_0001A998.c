@@ -455,7 +455,34 @@ extern "C" void func_0001B3AC(s32 a0, s32 a1) {
     }
 }
 
+#if FW_VERSION == 100
+struct Vec4Init163EC {
+    float x, y, z, w;
+    void init(float a, float b, float c, float d) {
+        x = a;
+        y = b;
+        z = c;
+        w = d;
+    }
+};
+
+extern vec4 D_0004DF90;
+extern vec4 D_0004DFA0;
+
+void func_000163EC(s32 init, s32 prio) {
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init163EC *) &D_0004DF90)->init(1.0f, 1.0f, 1.0f, 1.0f);
+    }
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init163EC *) &D_0004DFA0)->init(0.5f, 0.5f, 0.5f, 1.0f);
+    }
+}
+
+/* 3 zero words (pad + vtable header before D_00063B68 at 0x47E20, KEY-1) */
+extern const u32 D_00047E14_v100[3] = { 0, 0, 0 };
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_000163EC);
+#endif
 
 void func_0001644C(void) {
     func_000163EC(1, 0xFFFF);
