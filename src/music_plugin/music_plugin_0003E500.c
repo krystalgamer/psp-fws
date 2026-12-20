@@ -62,16 +62,140 @@ s32 func_0003E61C(void) {
     return 0x8000FFFF;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003E500", func_0003E628);
+struct Item3E628 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual s32 v10();
+    s32 type04;
+    u8 pad08[8];
+    const char *path10;
+    char path14[1];
+    const char *GetPath() const { return path10 != 0 ? path10 : path14; }
+};
+struct Iter3E628 {
+    Item3E628 **p;
+    s32 pad[2];
+    Iter3E628() {}
+    Iter3E628(Item3E628 **q) : p(q) {}
+    Iter3E628(const Iter3E628 &o) : p(o.p) {}
+    bool operator!=(const Iter3E628 &o) const { return p != o.p; }
+    Iter3E628 operator++(int) { Iter3E628 t(*this); p++; return t; }
+    Item3E628 *operator*() const { return *p; }
+};
+struct Vec3E628;
+extern "C" {
+void func_00033734(Iter3E628 *ret, Vec3E628 *v, const Iter3E628 &first, const Iter3E628 &last);
+void *func_00013858(void *);
+s32 func_000347F0(const char *);
+s32 func_0003B014(Item3E628 *);
+s32 func_0002185C(void *);
+void func_00034608(const char *);
+s32 func_000348C8(const char *);
+}
+struct Vec3E628 {
+    Item3E628 **data;
+    s32 count;
+    Iter3E628 begin() { return Iter3E628(data); }
+    Iter3E628 end() { return Iter3E628(data + count); }
+    Iter3E628 erase(Iter3E628 pos) {
+        Iter3E628 a(pos);
+        Iter3E628 b;
+        Iter3E628 c;
+        c.p = pos.p + 1;
+        b.p = pos.p + 1;
+        Iter3E628 ret;
+        func_00033734(&ret, this, a, b);
+        return ret;
+    }
+};
+struct Obj3E628 {
+    u8 pad0[0xC];
+    void *f0C;
+    const char *path10;
+    char path14[0x58];
+    Vec3E628 vec;
+    const char *GetPath() const { return path10 != 0 ? path10 : path14; }
+};
+struct PathArg3E628 {
+    const char *s;
+    s32 zero;
+};
 
-void func_0003E844(void *arg0, s32 arg1, s32 arg2) {
+extern "C" s32 func_0003E628(Obj3E628 *self, Item3E628 *target, u8 flag) {
+    s32 err = 0;
+    if (target == 0) {
+        return (s32)0x80070057;
+    }
+    Item3E628 *found = 0;
+    Iter3E628 it = self->vec.begin();
+    for (; it != self->vec.end(); it++) {
+        if (*it == target) {
+            found = *it;
+            break;
+        }
+    }
+    if (found == 0) {
+        return (s32)0x80070057;
+    }
+    if (__builtin_expect(found->type04 == 2, 0)) {
+        Obj3E628 *parent = self;
+        if (self->f0C != 0) {
+            parent = (Obj3E628 *)func_00013858(self->f0C);
+        }
+        if (__builtin_expect(parent == 0, 0)) {
+            return (s32)0x8000FFFF;
+        }
+        if (__builtin_expect(flag == 0, 1)) {
+            err = func_000347F0(parent->GetPath());
+            if (__builtin_expect(err < 0, 0)) {
+                return err;
+            }
+            if (__builtin_expect(err != 0, 0)) {
+                return (s32)0x80040002;
+            }
+        }
+        s32 id = func_0003B014(found);
+        err = func_0003E844(self, (s32)&id, 1);
+        if (__builtin_expect(err < 0, 0)) {
+            return err;
+        }
+        self->vec.erase(it);
+        PathArg3E628 pa;
+        pa.s = found->GetPath();
+        pa.zero = 0;
+        s32 r2 = func_0002185C(&pa);
+        if (r2 != 0) {
+            err = r2 | (s32)0x80040000;
+        } else {
+            err = found->v10();
+        }
+        if (found != 0) {
+            found->v04();
+        }
+        if (__builtin_expect(err < 0, 0)) {
+            return err;
+        }
+        if (__builtin_expect(parent != 0, 1)) {
+            func_00034608(parent->GetPath());
+        }
+        if (__builtin_expect(flag != 0, 1)) {
+            err = func_000348C8(parent->GetPath());
+        }
+        return err;
+    }
+    return (s32)0x8000FFFF;
+}
+
+s32 func_0003E844(void *arg0, s32 arg1, s32 arg2) {
     void *var_a0;
 
     var_a0 = M2C_FIELD(arg0, void **, 0x10);
     if (var_a0 == NULL) {
         var_a0 = arg0 + 0x14;
     }
-    func_00033DB0((s32) var_a0, arg1, arg2);
+    return func_00033DB0((s32) var_a0, arg1, arg2);
 }
 
 s32 func_0003E870(const char *arg0) {

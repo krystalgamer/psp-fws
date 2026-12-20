@@ -75,7 +75,81 @@ INCLUDE_ASM("nonmatchings/music_plugin_00028484", func_00028484);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00028484", func_000285F8);
 
+#if FW_VERSION == 100
+union Msg28654 {
+    struct {
+        u8 pad0[0x24];
+        s32 f24;
+        s32 f28;
+        s32 f2C;
+        s32 f30;
+    };
+    s16 h[32];
+};
+struct State28654 {
+    u8 pad0[0x122];
+    s16 f122;
+    u8 pad124[4];
+    s32 f128;
+    u8 f12C;
+    u8 pad12D[0xB];
+    s32 f138;
+    u8 pad13C[0x18];
+    s32 f154;
+    u8 pad158[4];
+    u16 f15C;
+};
+extern "C" {
+extern char D_0005DAD0[];
+extern s32 D_000617D8;
+s32 func_000285F8(s32 *, s32 *, s32);
+s32 func_0002A5E4(Msg28654 **, s32, const char *, s32);
+void func_00024D58(const char *, s32, const char *, const char *);
+s32 func_000265D8(s32, u8 *, s32, s32, s32, s32 *, u8 *, u8 *);
+s32 func_00024970(s32);
+s32 func_00022368(void);
+s32 func_000266EC(s32, s32, s32, s32, Msg28654 *);
+}
+
+extern "C" s32 func_00028654(void *a0_, void *a1_) {
+    State28654 *a0 = (State28654 *)a0_;
+    u8 *p10 = (u8 *)a1_ + 0x10;
+    a1_ = (u8 *)a1_ + a0->f128;
+    s32 sp0;
+    s32 sp4;
+    s32 ret = func_000285F8(&sp0, &sp4, 0x800);
+    if (__builtin_expect(ret == 0, 1)) {
+        Msg28654 *msg;
+        ret = func_0002A5E4(&msg, 0x44, D_0005D9C8, 0x460);
+        if (ret == 0) {
+            msg->f24 = a0->f12C;
+            msg->f2C = sp4;
+            msg->f28 = sp0;
+            msg->f30 = a0->f122;
+            ret = func_00024970(func_000265D8(a0->f138, (u8 *)a1_, sp4, a0->f122, 1, &a0->f154, (u8 *)a1_ - 8, p10));
+            if (ret == 0) {
+                if ((a0->f15C & 0x20) != 0) {
+                    func_00022368();
+                    a0->f15C &= (u16)~0x20;
+                }
+                ret = func_000266EC(0xC018, D_000617D8, 1, 0, msg);
+                a0->f15C |= 0x20;
+            } else {
+                func_0002A6A8((s32)msg, (M2C_UNK *)D_0005D9C8, 0x49C);
+                func_0002A6A8(sp0, (M2C_UNK *)D_0005D9C8, 0x49D);
+            }
+        } else {
+            func_0002A6A8(sp0, (M2C_UNK *)D_0005D9C8, 0x4A1);
+            func_00024D58(D_0005D9C8, 0x4A3, "acf_play_decrypt_exe", "A_PLAY09");
+        }
+    } else {
+        func_00024D58(D_0005D9C8, 0x4A6, "acf_play_decrypt_exe", D_0005DAD0);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00028484", func_00028654);
+#endif
 
 struct S_28814 {
     s32 w0;
