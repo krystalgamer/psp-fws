@@ -651,7 +651,7 @@ struct Page5E30 {
 };
 
 struct PageItemEFE4;
-extern "C" void func_0000D888(Unk_D_000663E8 *o, s32 a, float t);
+extern "C" void func_0000D888(Unk_D_000663E8 *o, bool a, float t);
 extern "C" PageItemEFE4 *func_0000EFE4(PageItemEFE4 *);
 
 extern "C" void func_00005E30(s32 a0) {
@@ -1618,7 +1618,7 @@ struct S762C {
     u8 p11[7];
     u8 f18;
 };
-extern "C" void func_0000D888(Unk_D_000663E8 *o, s32 a, float t);
+extern "C" void func_0000D888(Unk_D_000663E8 *o, bool a, float t);
 extern "C" s32 func_0000EF10(void *);
 
 /* leave the page: hide the back button, close the panel and resume the page below */
@@ -5593,7 +5593,36 @@ extern "C" void func_0000D820(O0D820 *o, float f) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D820);
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" {
+void _ZN3paf8PhXmList13SetLabelAlphaEfff(void *, float, float, float);
+void _ZN3paf8PhXmList17SetOtherItemAlphaEfff(void *, float, float, float);
+}
+struct ListD888 {
+    u8 pad0[0x330];
+    s32 m330;
+    u8 pad334[8];
+    s32 m33C;
+    inline s32 GetIdx() const { return m330 ? m33C : -1; }
+};
+struct ObjD888 {
+    u8 pad0[0x28];
+    ListD888 *m28;
+};
+extern "C" void func_0000D888(Unk_D_000663E8 *self_, bool arg1, float t) {
+    ObjD888 *self = (ObjD888 *)self_;
+    ListD888 *m28 = self->m28;
+    if (m28 != 0) {
+        if (arg1) {
+            _ZN3paf8PhXmList8IconMoveEiRK4vec4ffb(self->m28, m28->GetIdx(), Vec4_B3E0(0.0f, 0.0f, 0.0f, 1.0f), t, 0.0f, false);
+            m28 = self->m28;
+        }
+        _ZN3paf8PhXmList13SetLabelAlphaEfff(m28, 1.0f, t, t);
+        _ZN3paf8PhXmList17SetOtherItemAlphaEfff(self->m28, 0.5f, t, t);
+    }
+}
+extern const s32 kVtblHdr_46E5C[3] = { 0, 0, 0 };
+#elif FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D888);
 #endif
 

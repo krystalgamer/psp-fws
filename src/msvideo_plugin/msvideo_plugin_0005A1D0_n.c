@@ -82,7 +82,103 @@ extern "C" s32 func_00040F20(DirCtx40F20 *self, s32 dir_num, u32 skip) {
     return count;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0005A1D0_n", func_0004105C);
+struct Ver412E8;
+extern char PRX_ZERO;
+extern char D_0005315C[];
+extern "C" s32 func_00040C6C(void *);
+extern "C" s32 func_000412E8(Ver412E8 *, Ver412E8 *);
+extern "C" s32 sceIoGetstat(const char *, void *);
+extern "C" void sce_paf_private_qsort(void *, u32, u32, s32 (*)(void *, void *));
+
+struct VAlloc4105C {
+    ~VAlloc4105C() {}
+};
+
+struct Str4105C {
+    char *buf;
+    s32 len;
+    Str4105C(const VAlloc4105C & = VAlloc4105C()) : buf(&PRX_ZERO), len(0) {}
+    Str4105C(const Str4105C &o) : buf(&PRX_ZERO), len(0) {
+        *(VStr *)this = *(const VStr *)&o;
+    }
+    ~Str4105C() {
+        ((Str_000069E4 *)this)->~Str_000069E4();
+    }
+    Str4105C &operator=(const Str4105C &o) {
+        *(VStr *)this = *(const VStr *)&o;
+        return *this;
+    }
+    Str4105C &Append(const char *s) {
+        return *(Str4105C *)&((VStr *)this)->Append(s, sce_paf_private_strlen(s));
+    }
+    Str4105C operator+(const char *s) const {
+        return Str4105C(*this).Append(s);
+    }
+};
+
+struct Entry4105C {
+    u8 b0;
+    u8 ch1;
+    u16 dir2;
+    u16 pad4;
+    u16 file6;
+    u8 pad8[0x18];
+};
+
+struct Obj4105C {
+    u32 pad0;
+    Str4105C baseStr4;
+    u8 padC[4];
+    s32 bitmap10[0x2AA];
+    Entry4105C *entriesAB8;
+    u32 padABC;
+    u32 wAC0;
+    u32 countAC4;
+};
+
+struct IoStat4105C {
+    u32 mode;
+    u32 attr;
+    s32 size_lo;
+    s32 size_hi;
+    u8 pad10[0x20];
+    u16 m_year;
+    u16 m_month;
+    u16 m_day;
+    u16 m_hour;
+    u16 m_min;
+    u8 pad3A[0x26];
+};
+
+extern "C" void func_0004105C(void *self_v) {
+    Obj4105C *self = (Obj4105C *)self_v;
+    func_00040C6C(self);
+    self->wAC0 = 0;
+    self->countAC4 = 0;
+    for (u32 d = 100; d < 1000; d++) {
+        u32 bit = d - 100;
+        u32 mask = 1u << (bit & 31);
+        if ((self->bitmap10[bit >> 5] & mask) != 0) {
+            self->countAC4 += func_00040F20((DirCtx40F20 *)self, d, 0);
+        }
+    }
+    Str4105C path;
+    u32 i = 0;
+    s32 fileSize = 0;
+    if (self->countAC4 > 0) {
+        do {
+            sce_paf_private_sprintf(D_0005315C, "%03dMNV01/M4V%c%04d.MP4", self->entriesAB8[i].dir2, self->entriesAB8[i].ch1, self->entriesAB8[i].file6);
+            path = (Str4105C(self->baseStr4) + "/") + D_0005315C;
+            IoStat4105C st;
+            if (sceIoGetstat(path.buf, &st) == 0) {
+                fileSize = st.size_lo;
+                func_000415B4((u8 *)self, i, st.m_year, st.m_month, st.m_day, st.m_hour, st.m_min);
+            }
+            func_000416AC(self, i, fileSize);
+        } while (++i < self->countAC4);
+    }
+    sce_paf_private_qsort(self->entriesAB8, self->countAC4, 0x20, (s32 (*)(void *, void *))func_000412E8);
+}
 
 struct Ver412E8 { u8 p[0x14]; u16 major; u8 b16, b17, b18, b19; };
 
