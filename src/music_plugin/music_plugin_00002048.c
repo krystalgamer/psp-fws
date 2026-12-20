@@ -4750,7 +4750,90 @@ extern "C" void func_000113E8(s32 arg0) {
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000113E8);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+extern u8 D_00061E30;
+extern s32 D_000613D8;
+extern const char D_0005C124[];
+
+void func_0000F150(s32);
+
+const char *_ZN3paf8PhXmItem10WidgetTypeEv(void);
+void _ZN3paf8PhXmItem11PlayerStartEff(void *, float, float);
+}
+
+extern "C" s32 func_00011558(Param10C84 p) {
+    if (D_00061E2E != 0) {
+        D_00061E2E = 0;
+        return 0;
+    }
+    s32 prev20 = D_00061E20;
+    *(void **)&D_00061E20 = (void *)func_0001C370((void *) D_00061E1C);
+    D_00061E24 = p.f0;
+    if (p.f8 != 5) {
+        D_000613D8 = p.f8;
+    }
+    if (D_00061E2F != 0) {
+        if (D_00061E20 != prev20) {
+            func_0000BC90((void *) D_00061E20);
+        }
+    } else {
+        if (func_00014020((void *) D_00061E14) == func_00014020((void *) D_00061E20)) {
+            s32 first = 1;
+            s32 saved = D_00061E14;
+            for (s32 i = D_000613D0; i >= 0; i--) {
+                paf::PhXmList *list = WCAST_47AC(paf::PhXmList, ((paf::PhWidget *) D_00061E44)->GetChild(i + 1));
+                if (first && func_0001415C(D_00061E14) != 0) {
+                    func_00003784((paf::PhXmList *)list);
+                    first = 0;
+                } else {
+                    func_0000370C(list);
+                }
+                D_00061E14 = func_0001689C(D_00061E34, D_00061E14);
+            }
+            D_00061E14 = saved;
+        }
+    }
+    s32 item = func_00016774(D_00061E34, D_00061E20, D_00061E24);
+    if (func_00017BA8(D_00061E34, item) != 0) {
+        return 0;
+    }
+    if (D_00061E2F != 0) {
+        paf::PhWidget *xm = WCAST_10C84(_ZN3paf8PhXmItem10WidgetTypeEv, ((paf::PhWidget *) D_00061E48)->FindChild(D_0005C124, 0));
+        func_0000D0C8(item, (WgtVirtC63C *)xm, D_00061E24 + 1);
+        _ZN3paf8PhXmItem11PlayerStartEff(xm, 0.0f, 0.0f);
+        if (D_00061E2D != 0 && D_00061E30 == 0) {
+            func_0000F150(item);
+        }
+    }
+    Info10C84 *info = (Info10C84 *) func_00015A00(D_00061E34, item, 1, 0xD, 0);
+    if (info != 0) {
+        s32 total = (s32) info->Get();
+        D_00061E28 = total;
+        float frac = 0.0f;
+        if (total != 0) {
+            frac = ((float) p.f4 / 1000.0f) / (float) total;
+        }
+        paf::PhWidget *prog = WCAST_10C84(_ZN3paf10PhProgress10WidgetTypeEv, ((paf::PhWidget *) D_00061E48)->FindChild((const char *) &D_0005C7BC, 0));
+        paf::PhWidget *spin = WCAST_10C84(_ZN3paf9PhNumSpin10WidgetTypeEv, ((paf::PhWidget *) D_00061E48)->FindChild(D_0005C0F4, 0));
+        if (D_000613D8 == 2 && p.f4 == 0) {
+            _ZN3paf10PhProgress8SetValueEf(prog, 1.0f);
+            _ZN3paf6PhSpin11SetSelectedEi(spin, D_00061E28);
+        } else {
+            _ZN3paf10PhProgress8SetValueEf(prog, frac);
+            _ZN3paf6PhSpin11SetSelectedEi(spin, p.f4 / 1000);
+        }
+        spin = WCAST_10C84(_ZN3paf9PhNumSpin10WidgetTypeEv, ((paf::PhWidget *) D_00061E48)->FindChild(D_0005C10C, 0));
+        _ZN3paf6PhSpin11SetSelectedEi(spin, D_00061E28);
+        if (info != 0) {
+            info->v4();
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011558);
+#endif
 
 extern s32 D_000613D8;
 extern M2C_UNK D_0005C7BC;
