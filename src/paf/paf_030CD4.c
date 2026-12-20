@@ -1,3 +1,4 @@
+/* compiler[100]: 1.5.1 */
 /* cst[100]: unmerged */
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
@@ -6,7 +7,167 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_030CD4", func_00033468);
+static inline const u16 *str_c_str_33468(const PSJSValueImpl *impl) {
+    void **sp = (void **)impl->obj;
+    void *s = *sp;
+    if (s == NULL) {
+        return D_00170848;
+    }
+    return *(const u16 **)((const u8 *)s + 8);
+}
+
+extern "C" int func_00033468(const PSJSValue *self, int *outInt, float *outFloat) {
+    const PSJSValueImpl *impl = self->impl;
+    if (impl == NULL) {
+        return 0;
+    }
+    if (impl->type != 8) {
+        return impl->type;
+    }
+    int val = 0;
+    int sign = 0;
+    const u16 *p = str_c_str_33468(impl);
+    while (*p == 0x20 || *p == 0x09 || *p == 0x0D || *p == 0x0A || *p == 0x0B || *p == 0x0C) {
+        p++;
+    }
+    if (*p == 0) {
+        *outInt = 0;
+        return 3;
+    }
+    if (*p == '-') {
+        sign = -1;
+        p++;
+    } else if (*p == '+') {
+        sign = 1;
+        p++;
+    }
+    switch (*p) {
+        case '0':
+            p++;
+            if (sign == 0 && (*p == 'x' || *p == 'X')) {
+                p++;
+                if (((u16)(*p - '0') < 10 || (u16)(*p - 'a') < 6) || (u16)(*p - 'A') < 6) {
+                    while (1) {
+                        if ((u16)(*p - '0') < 10) {
+                            val = val * 16 + (*p - '0');
+                        } else if ((u16)(*p - 'a') < 6) {
+                            val = val * 16 + (*p - 'a' + 10);
+                        } else if ((u16)(*p - 'A') < 6) {
+                            val = val * 16 + (*p - 'A' + 10);
+                        } else {
+                            break;
+                        }
+                        p++;
+                    }
+                    while (*p == 0x20 || *p == 0x09 || *p == 0x0D || *p == 0x0A || *p == 0x0B || *p == 0x0C) {
+                        p++;
+                    }
+                    if (*p == 0) {
+                        *outInt = val;
+                        return 3;
+                    }
+                }
+                return 8;
+            }
+            break;
+        case 'I':
+            if (p[1] == 'n' && p[2] == 'f' && p[3] == 'i' && p[4] == 'n' && p[5] == 'i' && p[6] == 't' && p[7] == 'y' && p[8] == 0) {
+                if (sign >= 0) {
+                    return 6;
+                }
+                return 7;
+            }
+            return 8;
+        case 0:
+            return 8;
+        case '.':
+            break;
+        default:
+            if ((u16)(*p - '0') >= 10) {
+                return 8;
+            }
+            break;
+    }
+    if (sign == 0) {
+        sign = 1;
+    }
+    while ((u16)(*p - '0') < 10) {
+        val = val * 10 + (*p - '0');
+        p++;
+    }
+    if (*p != '.' && *p != 'e' && *p != 'E') {
+        while (*p == 0x20 || *p == 0x09 || *p == 0x0D || *p == 0x0A || *p == 0x0B || *p == 0x0C) {
+            p++;
+        }
+        if (*p != 0) {
+            return 8;
+        }
+        if (val == 0 && sign == -1) {
+            *outFloat = -0.0f;
+            return 4;
+        }
+        *outInt = val * sign;
+        return 3;
+    }
+    if (*p == '.') {
+        p++;
+    }
+    float fval = (float)val;
+    int frac = 0;
+    while ((u16)(*p - '0') < 10) {
+        fval = fval * 10.0f + (float)(*p - '0');
+        p++;
+        frac++;
+    }
+    fval *= (float)sign;
+    if (*p == 'E' || *p == 'e') {
+        p++;
+        sign = (*p == '-') ? -1 : 1;
+        if (*p == '+' || *p == '-') {
+            p++;
+        }
+        if ((u16)(*p - '0') >= 10) {
+            return 8;
+        }
+        int expVal = 0;
+        while ((u16)(*p - '0') < 10) {
+            expVal = expVal * 10 + (*p - '0');
+            p++;
+        }
+        if (sign == 1) {
+            while (expVal-- > 0) {
+                frac--;
+            }
+        } else {
+            while (expVal-- > 0) {
+                frac++;
+            }
+        }
+    }
+    if (frac > 0) {
+        float scale = 1.0f;
+        while (frac > 0) {
+            scale *= 10.0f;
+            frac--;
+        }
+        fval /= scale;
+    } else if (frac < 0) {
+        float scale = 1.0f;
+        while (frac < 0) {
+            scale *= 10.0f;
+            frac++;
+        }
+        fval *= scale;
+    }
+    while (*p == 0x20 || *p == 0x09 || *p == 0x0D || *p == 0x0A || *p == 0x0B || *p == 0x0C) {
+        p++;
+    }
+    if (*p != 0) {
+        return 8;
+    }
+    *outFloat = fval;
+    return 4;
+}
 
 #if FW_VERSION == 100
 struct PSJSObjV_33A88 {
@@ -676,11 +837,13 @@ void PSJSValue::Assign(PSJSContext const &ctx, PSJSValueImpl *src) {
     src->DecRef();
 }
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/paf_030CD4", D_00126D30);
 
 INCLUDE_RODATA("nonmatchings/paf_030CD4", D_00126D34);
 
 INCLUDE_RODATA("nonmatchings/paf_030CD4", D_00126D38);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00035FFC(u32 arg0) {
