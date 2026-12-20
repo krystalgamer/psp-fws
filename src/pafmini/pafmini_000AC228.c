@@ -1328,7 +1328,52 @@ extern "C" s32 func_000ADC08(const u8 *src, u8 *dst, u8 repl) {
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000ADC08);
 #endif
 
+#if FW_VERSION == 100
+extern "C" int func_000939B8(char *s, int maxBytes) {
+    u8 *str = (u8 *)s;
+    s32 len = 0;
+    s32 rem = maxBytes;
+    if (str == 0) {
+        return 0;
+    }
+    u32 b = *str;
+    if (b != 0) for (;;) {
+        s32 lead = (((u8)b >= 0x81 && (u8)b <= 0x9F) || ((u8)b >= 0xE0 && (u8)b <= 0xEF));
+        if (maxBytes > 0) {
+            rem--;
+            if (rem < 0) {
+                return len;
+            }
+        }
+        if (lead) {
+            u8 c2;
+            str++;
+            c2 = *str;
+            if (c2 == 0) {
+                return len;
+            }
+            if (c2 < 0x40 || c2 > 0xFC || c2 == 0x7F) {
+                return len;
+            }
+            if (maxBytes > 0) {
+                rem--;
+                if (rem < 0) {
+                    return len;
+                }
+            }
+        }
+        str++;
+        len++;
+        if (*str == 0) {
+            break;
+        }
+        b = *str;
+    }
+    return len;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000939B8);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00093A74(u8 *s) {
