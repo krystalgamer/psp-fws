@@ -265,7 +265,160 @@ s32 func_00011C94(PhNamedHolder *o, void *cb, s32 x, bool f) {
     return func_000118C0((s32) o->Entry()->GetName().buf, w, h, ZeroQuad(), cb, x, f);
 }
 
+#if FW_VERSION == 100
+struct ImgBuf124CC {
+    void *ptr;
+    s32 size;
+};
+
+struct ImageRect11E20 {
+    s32 x, y, w, h;
+    inline ImageRect11E20(s32 a, s32 b, s32 c, s32 d) : x(a), y(b), w(c), h(d) {}
+};
+
+extern s32 D_00024668;
+extern "C" {
+void _ZN3paf5Image10SetSubRectERKNS_9ImageRectE(paf::Image *, const ImageRect11E20 &);
+void _ZN3paf5Image13SetCancelFuncEPFbPvES1_(paf::Image *, bool (*)(void *), void *);
+ImgBuf124CC _ZN3paf5Image8ToBufferEb(void *, bool);
+void scePaf_891B7F7F(paf::Image *);
+}
+
+struct PhNode11E20 {
+    u8 pad0[0xC];
+    u8 key[0x20];
+    paf::Image *img;
+};
+
+struct PhMapIter11E20 {
+    PhNode11E20 *node;
+    inline PhMapIter11E20() {}
+    inline PhMapIter11E20(PhNode11E20 *n) : node(n) {}
+    inline PhMapIter11E20(const PhMapIter11E20 &o) : node(o.node) {}
+};
+
+struct VMapPair {
+    PhFileEntry entry;
+    paf::Image *img;
+    inline VMapPair(const PhFileEntry &e, paf::Image *i) : entry(e), img(i) {}
+    inline ~VMapPair() { func_000127FC((s32 *)&entry); }
+};
+
+struct PhEntry11E20 {
+    const char *name;
+    s32 w0, w1, w2, w3;
+    long unk14;
+    long unk18;
+    u8 unk1C;
+    u8 pad[3];
+};
+
+extern "C" s32 func_00011E20(s32 arg0, s32 arg1, s32 arg2) {
+    const PhEntry11E20 *entry = (const PhEntry11E20 *)arg0;
+    u8 cache = (u8)arg1;
+    void *job = (void *)arg2;
+
+    PhMapIter11E20 it;
+    ((void (*)(PhMapIter11E20 *, VMap *, const PhEntry11E20 *))func_00012CB4)(&it, (VMap *)&D_0002554C, entry);
+    PhMapIter11E20 end(0);
+    if (it.node != end.node) {
+        return (s32)it.node->img;
+    }
+
+    paf::Image *img = paf::Image::Open(entry->name, D_00024738, (paf::ImageFormat)0, 0, 0);
+    PhExif *exif = func_0002BF84(entry->name);
+    if (exif != NULL) {
+        void *tagOff = (void *)func_0001722C((s32)exif, 0x201);
+        void *tagLen = (void *)func_0001722C((s32)exif, 0x202);
+        if (tagOff != NULL && tagLen != NULL) {
+            u32 off = (u32)func_0002CAA8((Unk_func_0002CAA8_0 *)tagOff);
+            u32 len = (u32)func_0002CAA8((Unk_func_0002CAA8_0 *)tagLen);
+            if (exif->tiffPos != 0) {
+                paf::Image *thumb = paf::Image::Open(entry->name, D_00024738, (paf::ImageFormat)0, exif->tiffPos + off, len);
+                if (thumb != NULL) {
+                    paf::ImageExtent te = thumb->GetOriginalExtent();
+                    if (te.w >= entry->unk14 && te.h >= entry->unk18) {
+                        if (__builtin_expect(img != NULL, 0)) {
+                            paf::ImageExtent ie = img->GetOriginalExtent();
+                            if (te.w * ie.h == te.h * ie.w && (te.w < ie.w || te.h < ie.h)) {
+                                img->~Image();
+                                ::operator delete(img);
+                                img = thumb;
+                            }
+                        }
+                    }
+                    if (img != thumb) {
+                        delete thumb;
+                    }
+                }
+            }
+        }
+        delete exif;
+    }
+
+    if (img != NULL) {
+        if (entry->w2 > 0 && entry->w3 > 0) {
+            _ZN3paf5Image10SetSubRectERKNS_9ImageRectE(img, ImageRect11E20(entry->w0, entry->w1, entry->w2, entry->w3));
+        }
+
+        s32 ew = entry->unk14;
+        if (__builtin_expect(entry->unk1C != 0, 1)) {
+            ew += 2;
+        }
+        s32 eh = entry->unk18;
+        if (__builtin_expect(entry->unk1C != 0, 1)) {
+            eh += 2;
+        }
+        img->SetExtent(paf::ImageExtent(ew, eh), (paf::OpResizeType)0);
+        _ZN3paf5Image13SetCancelFuncEPFbPvES1_(img, (bool (*)(void *))func_00012680, job);
+        img->Load(false);
+        s32 imgSize = _ZN3paf5Image8ToBufferEb(img, true).size;
+        if (Job_isCanceled((s32)job)) {
+            goto canceled;
+        }
+        if (entry->unk1C) {
+            scePaf_891B7F7F(img);
+        }
+
+        {
+            s32 total = 0;
+            PhMapIter11E20 cur((PhNode11E20 *)func_00012B74((void **)&D_0002554C));
+            PhMapIter11E20 tmp;
+            if (__builtin_expect(cur.node != (end.node = 0, end.node), 0)) {
+                do {
+                    total += _ZN3paf5Image8ToBufferEb(cur.node->img, true).size;
+                    tmp = cur;
+                    cur.node = (PhNode11E20 *)func_00012BAC((PhIntMapNode *)tmp.node);
+                } while (cur.node != (end.node = 0, end.node));
+            }
+
+            while (D_00024668 - imgSize < total) {
+                end.node = (PhNode11E20 *)func_00012B74((void **)&D_0002554C);
+                tmp = end;
+                if (end.node->img != NULL) {
+                    total -= _ZN3paf5Image8ToBufferEb(end.node->img, true).size;
+                    delete tmp.node->img;
+                }
+                ((void (*)(VMap *, void *))func_00012D60)((VMap *)&D_0002554C, tmp.node->key);
+            }
+        }
+
+        if (cache) {
+            ((VMap *)&D_0002554C)->Insert(VMapPair(*(const PhFileEntry *)entry, img));
+        }
+    }
+    return (s32)img;
+
+canceled:
+    if (__builtin_expect(img != NULL, 0)) {
+        img->~Image();
+        ::operator delete(img);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011E20);
+#endif
 
 // symbol: func_00012168
 extern "C" paf::ImageExtent func_00012168(paf::ImageExtent src, paf::ImageExtent dst, bool fit);
@@ -341,11 +494,6 @@ struct ImgInfo124CC {
     ImageMode mode;
     ImageOrder order;
     paf::ImageExtent GetExt() const { return ext; }
-};
-
-struct ImgBuf124CC {
-    void *ptr;
-    s32 size;
 };
 
 struct Image124CC {
