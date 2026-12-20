@@ -54,12 +54,51 @@ extern "C" Class_000250E8 *func_0001EDA4(PhEntryOwner *o, s32 a) {
     return ne;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01ECB8", _ZN8PhDcfDirC2E12Str_0000389C);
+extern "C" Str_0000389C func_0001FCCC(const char *dir, const char *name);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01ECB8", _ZN8PhDcfDirC1E12Str_0000389C);
+static inline const char *PhStrCStr(const Str_0000389C &s) {
+    return s.buf;
+}
 
-INCLUDE_RODATA("nonmatchings/photo_plugin_01ECB8", D_000250A0);
+static inline void PhAddItem(Class_000250E8 *e, Class_00024EC8 *v) {
+    func_000217D0((PArr_00018B30 *) &e->items, (const s32 *) &v);
+}
 
-INCLUDE_RODATA("nonmatchings/photo_plugin_01ECB8", D_000250A4);
+PhDcfDir::PhDcfDir(Str_0000389C p) : PhDirBase(p) {
+    PhIoDirent dent;
+    PhIoStat st;
+    u8 priv[0x110];
+    PhIoDirent *pd = &dent;
+    s32 dfd;
+
+    dent.d_private = priv;
+    dfd = sceIoDopen(PhStrCStr(p));
+    if (dfd < 0) {
+        goto done;
+    }
+    while (sceIoDread(dfd, pd) > 0) {
+        Str_0000389C full = func_0001FCCC(PhStrCStr(p), pd->d_name);
+        st = pd->d_stat;
+        if ((st.st_mode & 0x2000) != 0) {
+            const char *shortName = (const char *) pd->d_private;
+            Class_000250E8 *e = func_0001EDA4((PhEntryOwner *) this, (s32) shortName);
+            if (e != NULL) {
+                const char *ext = shortName + 9;
+                if (sce_paf_private_strncmp(ext, "JPG", 3) == 0) {
+                    Class_00025130 *c = new Class_00025130(full);
+                    e->child = (PhOwned *) c;
+                } else if (sce_paf_private_strncmp(ext, "THM", 3) == 0) {
+                    Class_00025118 *c = new Class_00025118(full);
+                    e->child = (PhOwned *) c;
+                } else {
+                    Class_00025100 *o = new Class_00025100(full);
+                    PhAddItem(e, o);
+                }
+            }
+        }
+    }
+    sceIoDclose(dfd);
+done:;
+}
 
 #endif
