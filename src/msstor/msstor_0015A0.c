@@ -487,7 +487,133 @@ s32 func_00001BF0(SceMSstorDev *dev) {
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00001BF0);
 #endif
 
+#if FW_VERSION == 100
+typedef struct {
+    s32 v[6];
+} MsFatSectors;
+
+typedef struct {
+    u8 v[6][16];
+} MsPartTable;
+
+extern const MsFatSectors D_00009194;
+extern const MsPartTable D_000091AC;
+
+#define MS_LE16(p) ((p)[0] | ((p)[1] << 8))
+#define MS_LE32(p) ((p)[0] | ((p)[1] << 8) | ((p)[2] << 16) | ((p)[3] << 24))
+
+s32 func_00001F78(SceMSstorDev *dev) {
+    MsFatSectors fatSec = D_00009194;
+    MsPartTable partTbl = D_000091AC;
+    s32 numBlocks;
+    s32 blockSize;
+    s32 idx;
+    u8 *buf;
+    s32 ret;
+    s32 partStart;
+    s32 partSize;
+
+    numBlocks = (dev->boot[0x1A4] << 8) | dev->boot[0x1A5];
+    blockSize = (dev->boot[0x1A2] << 8) | dev->boot[0x1A3];
+    dev->partStart = 0;
+    dev->unk4E64 = 0;
+    buf = (u8 *)dev->workArea;
+
+    numBlocks >>= 10;
+    idx = 0;
+    while (numBlocks != 0) {
+        numBlocks >>= 1;
+        idx++;
+    }
+    idx += (blockSize == 0x10);
+
+    ret = func_00003CA4(dev, 0, 1, buf);
+    if (ret != 0) {
+        return ret;
+    }
+
+    if (buf[0x1FE] != 0x55 || buf[0x1FF] != 0xAA) {
+        return -15;
+    }
+
+    partStart = MS_LE32(buf + 0x1C6);
+    if (partStart < 2 || partStart >= (s32)func_00003298(dev)) {
+        return -15;
+    }
+
+    partSize = MS_LE32(buf + 0x1CA);
+    if (partStart + partSize > (s32)func_00003298(dev) || partStart >= partSize) {
+        return -15;
+    }
+
+    dev->unk4E64 |= 7;
+
+    if (partTbl.v[idx][0] != buf[0x1BE]) dev->unk4E64 &= ~4;
+    if (partTbl.v[idx][1] != buf[0x1BF]) dev->unk4E64 &= ~4;
+    if (partTbl.v[idx][2] != buf[0x1C0]) dev->unk4E64 &= ~4;
+    if (partTbl.v[idx][3] != buf[0x1C1]) dev->unk4E64 &= ~4;
+    if (partTbl.v[idx][4] != buf[0x1C2]) dev->unk4E64 &= ~4;
+    if (partTbl.v[idx][5] != buf[0x1C3]) dev->unk4E64 &= ~4;
+    if (partTbl.v[idx][6] != buf[0x1C4]) dev->unk4E64 &= ~4;
+    if (partTbl.v[idx][7] != buf[0x1C5]) dev->unk4E64 &= ~4;
+
+    if (MS_LE32(partTbl.v[idx] + 8) != (partStart = MS_LE32(buf + 0x1C6))) dev->unk4E64 &= ~4;
+    if (MS_LE32(partTbl.v[idx] + 12) != (partSize = MS_LE32(buf + 0x1CA))) dev->unk4E64 &= ~4;
+
+    if (buf[0x1FE] != 0x55 || buf[0x1FF] != 0xAA) {
+        dev->unk4E64 &= ~4;
+    }
+
+    if (func_00003CA4(dev, partStart, 1, buf) != 0) {
+        dev->unk4E64 &= ~4;
+        return -15;
+    }
+
+    dev->partStart = partStart;
+    dev->unk4E64 |= 8;
+
+    if (MS_LE16(buf + 0xB) != 0x200) dev->unk4E64 &= ~8;
+    if ((blockSize << 1) != buf[0xD]) dev->unk4E64 &= ~8;
+    if (MS_LE16(buf + 0xE) != 1) dev->unk4E64 &= ~8;
+    if (buf[0x10] != 2) dev->unk4E64 &= ~8;
+    if (MS_LE16(buf + 0x11) != 0x200) dev->unk4E64 &= ~8;
+
+    {
+        s32 val = MS_LE16(buf + 0x13);
+        s32 expected = 0;
+        if (idx < 4) {
+            expected = MS_LE32(partTbl.v[idx] + 12);
+        }
+        if (expected != val) dev->unk4E64 &= ~8;
+    }
+
+    if (buf[0x15] != 0xF8) dev->unk4E64 &= ~8;
+    {
+        s32 val = MS_LE16(buf + 0x16);
+        if (fatSec.v[idx] != val) dev->unk4E64 &= ~8;
+    }
+    if (MS_LE32(partTbl.v[idx] + 8) != MS_LE32(buf + 0x1C)) dev->unk4E64 &= ~8;
+
+    {
+        s32 val = MS_LE32(buf + 0x20);
+        s32 expected = 0;
+        if (idx >= 4) {
+            expected = MS_LE32(partTbl.v[idx] + 12);
+        }
+        if (expected != val) dev->unk4E64 &= ~8;
+    }
+
+    if (buf[0x1FE] != 0x55 || buf[0x1FF] != 0xAA) {
+        dev->unk4E64 &= ~8;
+    }
+
+    return 0;
+}
+#undef MS_LE16
+#undef MS_LE32
+#else
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00001F78);
+#endif
 
 s32 func_0000263C(SceMSstorDev *dev, u32 block) {
     s32 n;
