@@ -897,16 +897,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00060948 is data (vptr = label - 8 + 8) */
-class Class_00060948 {
-public:
-    virtual ~Class_00060948();
-    u8 pad4[0x404C];
-    MuBuf_00001290 unk4050;
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_00060B30 is data (vptr = label - 8 + 8) */
 class Class_00060B30 {
 public:
@@ -1276,6 +1266,20 @@ struct MuStr610E0 {
         func_0003F9D8((VStr *)this, &s);
     }
 };
+/* vtable _ZTV14Class_00060948 is data (vptr = label - 8 + 8) */
+class Class_00060948 {
+public:
+    Class_00060948();
+    Class_00060948(const VStr &s);
+    virtual ~Class_00060948();
+    void *f4;
+    u8 buf[0x4040];
+    s32 f4048;
+    volatile s32 f404C;
+    MuStr610E0 unk4050;
+    volatile s32 f405C;
+    volatile s32 f4060;
+};
 class Class_000610E0 {
 public:
     Class_000610E0();
@@ -1294,6 +1298,12 @@ public:
     volatile s32 unk8030;
 };
 #else
+class Class_00060948 {
+public:
+    virtual ~Class_00060948();
+    u8 pad4[0x404C];
+    MuBuf_00001290 unk4050;
+};
 class Class_000610E0 {
 public:
     virtual ~Class_000610E0();

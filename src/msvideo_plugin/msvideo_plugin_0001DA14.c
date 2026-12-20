@@ -1023,9 +1023,43 @@ extern "C" s32 func_000267E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_0001F1E8);
+extern "C" {
+extern const char D_00064968[];
+extern const char D_00064978[];
+extern const char D_00064988[];
+extern const char D_00064994[];
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_0001F328);
+Class_00064AA0::Class_00064AA0()
+    : Class_00064400((M2C_UNK)D_00064978, (M2C_UNK)D_00064968),
+      m58(D_00064994), m110(D_00064988), m124(D_00064988) {
+    f60 = 3;
+    f78 = 1;
+    f7C = 0;
+    f80 = 0;
+    f68 = 0;
+    fE0 = 0x7FFFFFFF;
+    f6C = 0;
+    f74 = 0xF00;
+    f70 = 0;
+    f64 = 0;
+    fC8 = 0;
+    f50 = 0;
+    fCC = 0;
+    f54 = 0;
+    fDC = 0;
+    f82 = 0;
+    f10C = 0;
+    f81 = 0;
+    fE5 = 0;
+    f3C = 0;
+    fD4 = 0;
+    fF8 = 0;
+    f108 = 0;
+    fE8 = 0;
+    sce_paf_private_memset(m88, 0, 8);
+    sce_paf_private_memset(m90, 0, 0x38);
+}
 
 
 #endif

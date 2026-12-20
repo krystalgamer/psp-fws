@@ -814,7 +814,108 @@ extern "C" void func_0000DAD0(char *self, s32 code) {
     if (h != 0 && r != 0) func_0000AC14(h, 6);
 }
 
+#if FW_VERSION == 100
+struct CoreDBAC {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30();
+    virtual s32 v7C(s32, s32);
+    virtual s32 v80(s32 *, s32 *);
+    virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36();
+    virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40();
+    virtual void v41(); virtual void v42();
+    virtual s32 vAC();
+    virtual s32 vB0();
+    virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48();
+    virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52();
+    virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56();
+    virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60();
+    virtual void v61(); virtual void v62();
+    virtual s32 vFC(s32 *);
+    virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67();
+    virtual void v68(); virtual void v69();
+    virtual s32 v118(s32, s32 *);
+};
+struct ObjDBAC {
+    s32 m0, m4;
+    CoreDBAC *m8;
+    s32 mC, m10;
+    s32 m14;
+    u8 p18[0xC];
+    s32 m24;
+    u8 p28[0x18];
+    s32 m40;
+    s32 m44, m48;
+    s32 m4C;
+};
+
+extern "C" void func_000001DC(s32);
+
+extern "C" void func_0000DBAC(s32 arg0, s32 arg1) {
+    ObjDBAC *self = (ObjDBAC *)arg0;
+    (void)arg1;
+    s32 defSpeed = 1;
+    if (self->m8 != 0 && self->m8->vAC() == 0) {
+        do {
+            struct { s32 v0; s32 v4; s32 mode; s32 speed; } st;
+            st.v4 = 0;
+            if (self->m8->vFC(&st.v0) != 0) break;
+            if (self->m8->v118(st.v0, &st.v4) != 0) break;
+            if (st.v4 == 1 || self->m4C != 0) {
+                func_000001DC(2);
+                break;
+            }
+            if (self->m8->v80(&st.mode, &st.speed) != 0) break;
+            bool doSet = true;
+            bool ok = true;
+            switch (st.mode) {
+            case -3:
+                if (st.speed < 3) {
+                    st.speed++;
+                } else {
+                    doSet = false;
+                }
+                break;
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+                st.speed = defSpeed;
+                break;
+            default:
+                ok = false;
+                break;
+            }
+            if (!ok) break;
+            if (!doSet || self->m8->v7C(-3, st.speed) == 0) {
+                if (self->m14 != 0) {
+                    s32 p5, p17;
+                    switch (st.speed) {
+                    case 2: p17 = 0x21; p5 = 7; break;
+                    case 3: p17 = 0x22; p5 = 8; break;
+                    case 1:
+                    default: p17 = 0x20; p5 = 6; break;
+                    }
+                    if (self->m14 != 0) {
+                        func_0000B160(self->m14, p5);
+                    }
+                    self->m40 = 7;
+                    func_0000DAD0((char *)self, p17);
+                }
+            }
+            self->m24 = (st.mode == 0) ? 2 : 0;
+        } while (0);
+        self->m8->vB0();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000DBAC);
+#endif
 
 typedef s32 (*VFAC_DD80)(void *);
 typedef void (*VFB0_DD80)(void *);

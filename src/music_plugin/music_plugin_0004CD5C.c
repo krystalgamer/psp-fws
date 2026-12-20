@@ -4,13 +4,13 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_0004CD5C", func_0004CD5C);
+Class_00060948::Class_00060948()
+    : f4(0), f4048(-1), f404C(0), unk4050(), f405C(-1), f4060(-1) {}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004CD5C", func_0004CD9C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004CD5C", func_0004CDDC);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004CD5C", func_0004CE58);
+Class_00060948::Class_00060948(const VStr &s)
+    : f4(0), f4048(-1), f404C(-1), unk4050(s), f405C(-1), f4060(-1) {
+    f4 = (void *)(((u32)buf + 0x3F) & ~0x3F);
+}
 
 Class_00060948::~Class_00060948() {
 }
