@@ -1,3 +1,4 @@
+/* cst[100]: unmerged */
 /* cflags: -O2 */
 /* lang: c++ */
 #include "common.h"
@@ -660,6 +661,13 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00042204", D_0005FA90);
 INCLUDE_RODATA("nonmatchings/music_plugin_00042204", D_0005FAC0);
 
 
+#if FW_VERSION == 100
+Class_0005FB00::Class_0005FB00()
+    : speed(0), startMs(-1), endMs(-1), curSpeed(-1), curTime(-1.0f), unk54(0), unk58(0), unk5C(0), unk60(1) {}
+
+Class_0005FB00::Class_0005FB00(s32 arg)
+    : Class_00060C48(arg), speed(0), startMs(-1), endMs(-1), curSpeed(-1), curTime(-1.0f), unk54(0), unk58(0), unk5C(0), unk60(1) {}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00042204", func_000435E8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00042204", func_00043654);
@@ -667,4 +675,5 @@ INCLUDE_ASM("nonmatchings/music_plugin_00042204", func_00043654);
 INCLUDE_ASM("nonmatchings/music_plugin_00042204", func_000436C0);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00042204", func_0004372C);
+#endif
 #endif

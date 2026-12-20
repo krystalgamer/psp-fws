@@ -661,6 +661,13 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00044BE4", D_0005FC48);
 INCLUDE_RODATA("nonmatchings/music_plugin_00044BE4", D_0005FC88);
 
 
+#if FW_VERSION == 100
+Class_0005FCC0::Class_0005FCC0()
+    : speed(0), startMs(-1), endMs(-1), curSpeed(0), curTime(-1.0f), unk64(0), unk68(0), unk6C(0) {}
+
+Class_0005FCC0::Class_0005FCC0(s32 arg)
+    : Class_00060C48(arg), speed(0), startMs(-1), endMs(-1), curSpeed(0), curTime(-1.0f), unk64(0), unk68(0), unk6C(0) {}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_0004629C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00046310);
@@ -668,6 +675,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00046310);
 INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00046384);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_000463F8);
+#endif
 
 Class_0005FCC0::~Class_0005FCC0() {
     if (unk68 != 0) {

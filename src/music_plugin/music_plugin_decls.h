@@ -1053,6 +1053,10 @@ public:
 /* vtable _ZTV14Class_00060C48 is data (vptr = label - 8 + 8) */
 class Class_00060C48 : public Class_00060BC0 {
 public:
+#if FW_VERSION == 100
+    Class_00060C48();
+    Class_00060C48(s32);
+#endif
     virtual ~Class_00060C48();
     virtual void c20();
     virtual void c24();
@@ -1072,10 +1076,28 @@ public:
 /* vtable _ZTV14Class_0005FB00 is data (vptr = label - 8 + 8) */
 class Class_0005FB00 : public Class_00060C48 {
 public:
+#if FW_VERSION == 100
+    Class_0005FB00();
+    Class_0005FB00(s32 arg);
+#endif
     virtual ~Class_0005FB00();
+#if FW_VERSION == 100
+    u8 pad8[0x34];
+    volatile s32 speed;
+    volatile s32 startMs;
+    volatile s32 endMs;
+    s32 curSpeed;
+    volatile float curTime;
+    float step;
+    s32 unk54;
+    Class_00060D70 *unk58;
+    Class_00060D70 *unk5C;
+    u8 unk60;
+#else
     u8 pad8[0x50];
     Class_00060D70 *unk58;
     Class_00060D70 *unk5C;
+#endif
 };
 #endif
 
@@ -1091,13 +1113,41 @@ public:
 #endif
 
 #ifdef __cplusplus
+struct MuVAlloc5FCC0 {
+    ~MuVAlloc5FCC0() {}
+};
+struct MuStr5FCC0 {
+    MuBuf_00001290 b;
+    s32 len;
+    MuVAlloc5FCC0 alloc;
+    MuStr5FCC0(const MuVAlloc5FCC0 &a = MuVAlloc5FCC0()) : alloc(a) {
+        b.buf = &PRX_ZERO;
+        len = 0;
+    }
+};
 /* vtable _ZTV14Class_0005FCC0 is data (vptr = label - 8 + 8) */
 class Class_0005FCC0 : public Class_00060C48 {
 public:
+#if FW_VERSION == 100
+    Class_0005FCC0();
+    Class_0005FCC0(s32 arg);
+#endif
     virtual ~Class_0005FCC0();
     u8 pad8[0x34];
+#if FW_VERSION == 100
+    MuStr5FCC0 unk3C;
+    volatile s32 speed;
+    volatile s32 startMs;
+    volatile s32 endMs;
+    s32 duration;
+    s32 curSpeed;
+    volatile float curTime;
+    float step;
+    s32 unk64;
+#else
     MuBuf_00001290 unk3C;
     u8 pad40[0x28];
+#endif
     Class_00060D70 *unk68;
     Class_00060D70 *unk6C;
 };
