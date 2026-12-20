@@ -731,7 +731,11 @@ extern "C" void _ZN3vsh12BusyIcon_IncEv();
 struct O0D820;
 extern "C" void func_0000D820(O0D820 *, f32);
 extern "C" void func_0000B950(void *, s32);
+#if FW_VERSION == 100
+extern "C" s32 func_000051E0(const char *);
+#else
 extern "C" void func_000051E0();
+#endif
 extern "C" void _ZN12Str_000069E4D1Ev(void *);
 extern "C" void _ZN4VStr6AssignEPKc(void *, const char *);
 extern "C" void _ZN4VStraSERKS_(void *, const void *);
@@ -811,7 +815,61 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005C64);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+struct Alloc51E0 { ~Alloc51E0() {} };
+extern const char D_00061A24[];
+extern "C" s32 sceIoRemove(const char *);
+extern "C" s32 sceIoOpen(const char *, s32, s32);
+extern "C" s32 sceIoClose(s32);
+
+struct Str51E0 {
+    char *buf;
+    s32 len;
+    void init() { buf = (char *)&PRX_ZERO; len = 0; }
+    Str51E0(const Alloc51E0 & = Alloc51E0()) { init(); }
+    Str51E0(const char *s, const Alloc51E0 & = Alloc51E0()) : buf((char *)&PRX_ZERO), len(0) {
+        ((void *(*)(void *, const char *))_ZN4VStr6AssignEPKc)(this, s);
+    }
+    Str51E0(const Str51E0 &o) : buf((char *)&PRX_ZERO), len(0) {
+        ((void *(*)(void *, const void *))_ZN4VStraSERKS_)(this, &o);
+    }
+    ~Str51E0() {
+        _ZN12Str_000069E4D1Ev(this);
+    }
+    Str51E0 &operator=(const Str51E0 &o) {
+        ((void *(*)(void *, const void *))_ZN4VStraSERKS_)(this, &o);
+        return *this;
+    }
+    Str51E0 &append(const char *b) {
+        return *(Str51E0 *)_ZN4VStr6AppendEPKci(this, b, sce_paf_private_strlen((s32)b));
+    }
+    Str51E0 operator+(const char *b) const {
+        return Str51E0(*this).append(b);
+    }
+};
+
+extern "C" s32 func_000051E0(const char *path) {
+    if (path == NULL || path[0] == '\0') {
+        return 0;
+    }
+    Str51E0 s;
+    s = Str51E0(path) + D_00061A1C;
+    if (sceIoRemove(s.buf) != 0) {
+        return -1;
+    }
+    s = Str51E0(path) + D_00061A24;
+    s32 fd = sceIoOpen(s.buf, 1, 0);
+    if (fd >= 0) {
+        sceIoClose(fd);
+        if (sceIoRemove(s.buf) != 0) {
+            return -1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000051E0);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 300
