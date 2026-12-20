@@ -1,5 +1,6 @@
 /* compiler[100]: 1.5.1 */
-/* cflags[100]: -O2 -fno-merge-constants */
+/* cflags[100]: -O2 */
+/* cst[100]: unmerged */
 /* lang: c++ */
 #include "common.h"
 #include "paf_decls.h"
@@ -104,6 +105,7 @@ INCLUDE_ASM("nonmatchings/paf_01C97C", func_00024B9C);
 
 #if FW_VERSION == 100
 extern "C" void func_00024E24();
+
 void func_00024E24() {
     s32 *p = (s32 *)operator new(4);
     s32 s = sceKernelCreateSema("ScePafMutex", 0x100, 1, 1, 0);
@@ -130,7 +132,8 @@ INCLUDE_ASM("nonmatchings/paf_01C97C", func_00024E74);
 INCLUDE_ASM("nonmatchings/paf_01C97C", _Z9PSJS_ExecRK11PSJSContext);
 
 INCLUDE_ASM("nonmatchings/paf_01C97C", _Z9PSJS_ExecRK11PSJSContextP9PSJSValue);
-#else
+#endif
+
 #if FW_VERSION == 100
 extern "C" s32 func_0001BEE8(const PSJSContext *, s32, PSJSValue *, s32);
 extern "C" void func_00027854(void *);
@@ -147,9 +150,10 @@ extern "C" s32 func_0001F474(int ctx_) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_01C97C", func_0001F474);
 #endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_01C97C", func_0001F474);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_01C97C", _Z13PSJS_ExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_);
@@ -258,6 +262,7 @@ static inline bool is_nan_val(const PSJSValue &v) {
     PSJSValueImpl *p = *(PSJSValueImpl *const *)&v;
     return p != NULL && *(s32 *)((u8 *)p + 4) == 5;
 }
+
 extern "C" s32 func_000256E4(const PSJSContext &ctx, s32 a1, s32 a2, s32 argc, const PSJSValue *argv, PSJSValue &ret) {
     if (argc > 0) {
         if (is_nan_val(func_00032134(argv[0], ctx))) {
@@ -299,6 +304,7 @@ INCLUDE_ASM("nonmatchings/paf_01C97C", func_000257A4);
 
 #if FW_VERSION == 100
 extern const float D_00126000;
+
 extern "C" s32 func_00025874(const PSJSContext &ctx, s32 a1, s32 a2, s32 argc, const PSJSValue *argv, PSJSValue &ret) {
     if (argc <= 0) {
         ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, "parseInt()");
@@ -365,7 +371,93 @@ extern "C" s32 func_00025874(const PSJSContext &ctx, s32 a1, s32 a2, s32 argc, c
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_00025874);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00025B20(const PSJSContext &ctx, s32 a1, s32 a2, s32 argc, const PSJSValue *argv, PSJSValue &ret) {
+    if (argc <= 0) {
+        ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)5, "parseFloat()");
+        return 0;
+    }
+    psjsstring s = argv[0].ToString();
+    const u16 *p = s.c_str();
+    while (*p == 0x20 || *p == 0x09 || *p == 0x0D || *p == 0x0A || *p == 0x0B || *p == 0x0C) {
+        p++;
+    }
+    s32 sign = (*p == '-') ? -1 : 1;
+    if (*p == '+' || *p == '-') {
+        p++;
+    }
+    if (p[0] == 'I' && p[1] == 'n' && p[2] == 'f' && p[3] == 'i' && p[4] == 'n' && p[5] == 'i' && p[6] == 't' && p[7] == 'y') {
+        if (sign >= 0) {
+            ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))func_00030334)(ctx, 6);
+        } else {
+            ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))func_00030334)(ctx, 7);
+        }
+        return 1;
+    }
+    s32 hasDigit = 0;
+    float val = 0.0f;
+    while ((u16)(*p - '0') < 10) {
+        val = val * 10.0f + (float)(*p - '0');
+        p++;
+        hasDigit = 1;
+    }
+    if (*p == '.') {
+        p++;
+    }
+    s32 frac = 0;
+    while ((u16)(*p - '0') < 10) {
+        val = val * 10.0f + (float)(*p - '0');
+        p++;
+        frac++;
+        hasDigit = 1;
+    }
+    val *= (float)sign;
+    if (*p == 'E' || *p == 'e') {
+        p++;
+        sign = (*p == '-') ? -1 : 1;
+        if (*p == '+' || *p == '-') {
+            p++;
+        }
+        s32 expVal = 0;
+        while ((u16)(*p - '0') < 10) {
+            expVal = expVal * 10 + (*p - '0');
+            p++;
+        }
+        if (sign >= 0) {
+            while (expVal-- > 0) {
+                frac--;
+            }
+        } else {
+            while (expVal-- > 0) {
+                frac++;
+            }
+        }
+    }
+    if (frac > 0) {
+        float scale = 1.0f;
+        while (frac > 0) {
+            scale *= 10.0f;
+            frac--;
+        }
+        val /= scale;
+    } else if (frac < 0) {
+        float scale = 1.0f;
+        while (frac < 0) {
+            scale *= 10.0f;
+            frac++;
+        }
+        val *= scale;
+    }
+    if (hasDigit) {
+        ret = PSJSValueImpl::NewFromPool(ctx, val);
+    } else {
+        ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))func_00030334)(ctx, 5);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_00025B20);
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_01C97C", D_0016FAC8);
 
@@ -397,43 +489,8 @@ INCLUDE_RODATA("nonmatchings/paf_01C97C", D_00125FF8);
 INCLUDE_RODATA("nonmatchings/paf_01C97C", D_00125FFC);
 
 INCLUDE_RODATA("nonmatchings/paf_01C97C", D_00126000);
-
-INCLUDE_RODATA("nonmatchings/paf_01C97C", D_00126004);
-
-INCLUDE_RODATA("nonmatchings/paf_01C97C", D_00126008);
-
-INCLUDE_RODATA("nonmatchings/paf_01C97C", D_0012600C);
-
-INCLUDE_RODATA("nonmatchings/paf_01C97C", D_00126028);
-
-INCLUDE_RODATA("nonmatchings/paf_01C97C", D_00170F78);
-
-INCLUDE_RODATA("nonmatchings/paf_01C97C", D_00126064);
-#endif
-
-#if FW_VERSION == 100
-struct SI_ayD1Ev;
-struct Arr_ayD1Ev { SI_ayD1Ev **p; s32 n; };
-extern "C" void fn_ayD1Ev(Arr_ayD1Ev *a) __asm__("_ZN14PSJSValueArrayD1Ev");
-extern "C" void fn_ayD1Ev(Arr_ayD1Ev *a) {
-    SI_ayD1Ev **p = a->p;
-    if (p) {
-        s32 i = a->n - 1;
-        s32 o = i * 4;
-        if (i >= 0) {
-            do {
-                SI_ayD1Ev *s = *(SI_ayD1Ev **)((u8 *)p + o);
-                i--;
-                if (__builtin_expect(s != 0, 0)) { ((PSJSValueImpl *)(s))->DecRef(); p = a->p; }
-                o = i * 4;
-            } while (i >= 0);
-        }
-        PSJSHeap::private_free((void *)(p));
-    }
-}
 #else
 INCLUDE_ASM("nonmatchings/paf_01C97C", _ZN14PSJSValueArrayD1Ev);
-#endif
 
 void func_000272A0(struct Unk_func_000272A0_0 *arg0) {
     arg0->unk0 = 0;
@@ -441,29 +498,7 @@ void func_000272A0(struct Unk_func_000272A0_0 *arg0) {
     arg0->unk8 = 0;
 }
 
-#if FW_VERSION == 100
-struct SI_020D38;
-struct Arr_020D38 { SI_020D38 **p; s32 n; };
-extern "C" void func_000272B0(Arr_020D38 *a);
-extern "C" void func_000272B0(Arr_020D38 *a) {
-    SI_020D38 **p = a->p;
-    if (p) {
-        s32 i = a->n - 1;
-        s32 o = i * 4;
-        if (i >= 0) {
-            do {
-                SI_020D38 *s = *(SI_020D38 **)((u8 *)p + o);
-                i--;
-                if (__builtin_expect(s != 0, 0)) { ((psjsstring_impl *)(s))->DecRef(); p = a->p; }
-                o = i * 4;
-            } while (i >= 0);
-        }
-        PSJSHeap::private_free((void *)(p));
-    }
-}
-#else
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_000272B0);
-#endif
 
 void func_00027324(struct Unk_func_00027324_0 *arg0) {
     arg0->unk0 = 0;
@@ -471,29 +506,7 @@ void func_00027324(struct Unk_func_00027324_0 *arg0) {
     arg0->unk8 = 0;
 }
 
-#if FW_VERSION == 100
-struct SI_020DBC;
-struct Arr_020DBC { SI_020DBC **p; s32 n; };
-extern "C" void func_00027334(Arr_020DBC *a);
-extern "C" void func_00027334(Arr_020DBC *a) {
-    SI_020DBC **p = a->p;
-    if (p) {
-        s32 i = a->n - 1;
-        s32 o = i * 4;
-        if (i >= 0) {
-            do {
-                SI_020DBC *s = *(SI_020DBC **)((u8 *)p + o);
-                i--;
-                if (__builtin_expect(s != 0, 0)) { ((psjsname_impl *)(s))->DecRef(); p = a->p; }
-                o = i * 4;
-            } while (i >= 0);
-        }
-        PSJSHeap::private_free((void *)(p));
-    }
-}
-#else
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_00027334);
-#endif
 
 void func_000273A8(struct Unk_func_000273A8_0 *arg0) {
     arg0->unk0 = 0;
@@ -501,26 +514,5 @@ void func_000273A8(struct Unk_func_000273A8_0 *arg0) {
     arg0->unk8 = 0;
 }
 
-#if FW_VERSION == 100
-struct SI_020E40;
-struct E_020E40 { s32 a; SI_020E40 *s; }; struct Arr_020E40 { E_020E40 *p; s32 n; };
-extern "C" void fn_020E40(Arr_020E40 *a) __asm__("func_000273B8");
-extern "C" void fn_020E40(Arr_020E40 *a) {
-    E_020E40 *p = a->p;
-    if (p) {
-        s32 i = a->n - 1;
-        s32 o = i * 8;
-        if (i >= 0) {
-            do {
-                SI_020E40 *s = ((E_020E40 *)((u8 *)p + o))->s;
-                i--;
-                if (__builtin_expect(s != 0, 0)) { ((PSJSValueImpl *)(s))->DecRef(); p = a->p; }
-                o = i * 8;
-            } while (i >= 0);
-        }
-        PSJSHeap::private_free((void *)(p));
-    }
-}
-#else
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_000273B8);
 #endif
