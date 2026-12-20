@@ -1549,7 +1549,7 @@ struct Glyph_BDB34;
 extern "C" {
 extern u8 D_0013B910[];
 s32 func_000BD364(u8 *);
-void func_000BD418(void *);
+s32 func_000BD418(void *);
 u32 func_000BEC68(void *);
 s32 func_000BD4D4(void *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, void *, s32);
 s32 func_000BDB34(Glyph_BDB34 *, s32, u8, u8, u8, u8, s32 *, u32, s32);
@@ -1730,7 +1730,7 @@ struct Glyph_BDB34;
 extern "C" {
 extern u8 D_0013B914[];
 s32 func_000BD364(u8 *);
-void func_000BD418(void *);
+s32 func_000BD418(void *);
 u32 func_000BEC68(void *);
 s32 func_000BD4D4(void *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, void *, s32);
 s32 func_000BDB34(Glyph_BDB34 *, s32, u8, u8, u8, u8, s32 *, u32, s32);
@@ -1946,7 +1946,79 @@ extern "C" s32 func_000BD364(u8 *self) {
 #else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BD364);
 #endif
+#if FW_VERSION == 100
+struct Lib_BD418 {
+    void *ctx00;
+    u8 pad04[0x0C];
+    void (*free10)(void *, void *);
+};
+
+struct Font_BD418 {
+    u8 pad00[0x48];
+    Lib_BD418 *lib48;
+};
+
+struct Glyph_BD418 {
+    s32 w;
+    s32 h;
+    s32 left;
+    s32 top;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    s32 f1C;
+    s32 f20;
+    s32 f24;
+    s32 f28;
+    s32 f2C;
+    s32 f30;
+    s32 f34;
+    u8 f38;
+    u8 f39;
+    u16 f3A;
+};
+
+struct Obj_BD418 {
+    u32 f00;
+    Font_BD418 *font;
+    void *buf08;
+    void *buf0C;
+    Glyph_BD418 glyph;
+};
+
+extern "C" s32 func_000BD418(void *o_v) {
+    Obj_BD418 *o = (Obj_BD418 *)o_v;
+    Glyph_BD418 *g = &o->glyph;
+    g->w = 0;
+    g->h = 0;
+    g->left = 0;
+    g->top = 0;
+    g->f10 = 0;
+    g->f14 = 0;
+    g->f20 = 0;
+    g->f24 = 0;
+    g->f28 = 0;
+    g->f2C = 0;
+    g->f30 = 0;
+    g->f34 = 0;
+    g->f18 = 0;
+    g->f1C = 0;
+    g->f3A = 0;
+    g->f39 = 0;
+    g->f38 = 0;
+    if (o->buf08 != NULL) {
+        o->font->lib48->free10(o->font->lib48->ctx00, o->buf08);
+        o->buf08 = NULL;
+    }
+    if (o->buf0C != NULL) {
+        o->font->lib48->free10(o->font->lib48->ctx00, o->buf0C);
+        o->buf0C = NULL;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BD418);
+#endif
 #if FW_VERSION == 100
 extern "C" s32 func_000BE1EC(u8 *, s32, s32);
 
