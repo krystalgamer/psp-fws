@@ -17,7 +17,92 @@ Class_0005FB00::~Class_0005FB00() {
     }
 }
 
+#if FW_VERSION == 100
+struct Sub4392C {
+    virtual ~Sub4392C();
+    u8 pad4[0x418C];
+};
+struct Self4392C {
+    u8 pad0[0x14];
+    s32 lock14[3];
+    s32 state20;
+    u8 pad24[0x24];
+    s32 unk48;
+    volatile float unk4C;
+    u8 pad50[0x8];
+    Sub4392C *unk58;
+    Sub4392C *unk5C;
+};
+struct Alloc4392C {
+    ~Alloc4392C() {}
+};
+struct Str4392C {
+    char *buf;
+    s32 len;
+    Str4392C(const char *s, const Alloc4392C &a = Alloc4392C()) : buf(&PRX_ZERO), len(0) {
+        func_00001340((s32) this, (s32) s);
+    }
+    ~Str4392C() {
+        ((MuBuf_00001290 *) this)->~MuBuf_00001290();
+    }
+};
+extern "C" void func_0004D6E0(Sub4392C *, Str4392C *);
+
+extern "C" s32 func_0004392C(Self4392C *self, const char *path) {
+    if (path == 0) {
+        return 0xF1;
+    }
+    func_0002DC5C((volatile s32 *) self->lock14);
+    if (self->state20 != 2) {
+        func_0002DC98((s32) self->lock14);
+        return 0x21;
+    }
+    if (self->unk58 != 0) {
+        const char **s = ((const char **(*)(Sub4392C *)) func_0004DA94)(self->unk58);
+        s32 cmp;
+        {
+            Str4392C tmp(path);
+            cmp = sce_paf_private_strcmp(*s, tmp.buf);
+        }
+        if (cmp == 0) {
+            func_0002DC98((s32) self->lock14);
+            return 0;
+        }
+        delete self->unk58;
+        self->unk58 = 0;
+    }
+    self->unk4C = -1.0f;
+    if (self->unk5C != 0) {
+        const char **s = ((const char **(*)(Sub4392C *)) func_0004DA94)(self->unk5C);
+        s32 cmp;
+        {
+            Str4392C tmp(path);
+            cmp = sce_paf_private_strcmp(*s, tmp.buf);
+        }
+        if (cmp == 0) {
+            self->unk58 = self->unk5C;
+            self->unk5C = 0;
+            func_0002DC98((s32) self->lock14);
+            return 0;
+        }
+        delete self->unk5C;
+        self->unk5C = 0;
+    }
+    Str4392C tmp(path);
+    Sub4392C *obj = (Sub4392C *) operator new(0x4190);
+    func_0004D6E0(obj, &tmp);
+    self->unk58 = obj;
+    if (obj == 0) {
+        func_0002DC98((s32) self->lock14);
+        return 4;
+    }
+    self->unk48 = -1;
+    func_0002DC98((s32) self->lock14);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_0004392C);
+#endif
 
 #if FW_VERSION == 100
 struct VStrAlloc43B24 {
