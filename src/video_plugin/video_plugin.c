@@ -2396,11 +2396,221 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00003988);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin", func_00002CFC);
+struct Fw2CFC {
+    u8 pad0[0x8C];
+    bool b8C;
+};
+
+struct Wid2CFC : public paf::PhWidget {
+    void Show() {
+        unk1FE = 1;
+        unk1FF = 1;
+        UpdateCameras();
+    }
+};
+
+struct PageCtl2CFC {
+    void **vt;
+    paf::View *view;
+    s32 f08;
+    void *page;
+    bool opened;
+    u8 pad11[3];
+    Wid2CFC *w14;
+    bool b18;
+
+    void Activate() {
+        if (func_000171C8((s32)this) == 0) {
+            ((void (*)(PageCtl2CFC *))vt[5])(this);
+            if (view != 0 && page != 0) {
+                view->PageActivate(page);
+            }
+        }
+    }
+
+    void Open() {
+        if (!opened) {
+            if (view != 0 && page != 0) {
+                view->PageOpen(page, 0, 0);
+            }
+            opened = true;
+            ((void (*)(PageCtl2CFC *))vt[3])(this);
+        }
+        if (b18) {
+            Activate();
+        }
+    }
+
+    void Show() {
+        if (opened) {
+            Wid2CFC *w = w14;
+            if (__builtin_expect(w != 0, 0)) {
+                w->Show();
+                if (b18) {
+                    Activate();
+                }
+            }
+        }
+    }
+};
+
+extern s32 D_00045A1C;
+extern u8 D_00045A20;
+extern s32 D_00045A24;
+extern const char D_000025F4[];
+extern const char D_00040A4C[];
+
+extern "C" {
+void func_00003764(s32);
+void func_00002BAC(void);
+void func_000036BC(void);
+void func_0000C780(void *, s32);
+void *_ZN3paf9Framework8InstanceEv(void);
+void *_ZN3paf4View4FindEPKc(const char *);
+void _ZN3paf4View18PsjsCompleteResumeEPvS1_S1_b(void *, void *, void *, bool);
+void _ZN8PSJSExec6ResumeEPFvPvS0_S0_bES0_S0_S0_(void *, void (*)(void *, void *, void *, bool), void *, void *, void *);
+void func_0000C38C(void *);
+void func_0000C3CC(void *);
+void func_0000D8C0(void *);
+void func_0000D8D4(void *);
+}
+
+extern "C" s32 func_00002CFC(s32 mode) {
+    switch (D_00045A1C) {
+    case 0:
+    default:
+        func_00002690();
+        break;
+    case 1: {
+        if (D_00045A20 != 0) {
+            if (mode == 1) {
+                D_00045A20 = 0;
+                func_000036BC();
+                func_00002CFC(1);
+                return 0;
+            }
+        }
+        if (D_00045A38 != 0) {
+            if (D_00045A20 == 0) {
+                func_0000C780(D_00045A38, 1);
+            }
+        }
+        PageCtl2CFC *p74 = (PageCtl2CFC *)D_00045A74;
+        Fw2CFC *fw = (Fw2CFC *)_ZN3paf9Framework8InstanceEv();
+        bool old8C = fw->b8C;
+        fw->b8C = false;
+        *(bool *)&D_00045A22 = old8C;
+        void *core = ((void **)D_00045A38)[2];
+        s32 v = ((s32 (*)(void *))(*(void ***)core)[0xE4 / 4])(core);
+        sce_paf_private_printf(D_000025F4, v);
+        _ZN3paf8PhAppear12ShadowRenderEv()->GetStyle(6, D_00045A24);
+        _ZN3paf8PhAppear12ShadowRenderEv()->SetStyle(6, 3);
+        void *view = _ZN3paf4View4FindEPKc(D_00040A4C);
+        if (view != 0) {
+            _ZN8PSJSExec6ResumeEPFvPvS0_S0_bES0_S0_S0_((u8 *)view + 0xF0, _ZN3paf4View18PsjsCompleteResumeEPvS1_S1_b, view, 0, 0);
+        }
+        ((void (*)(void))func_0000A3EC)();
+        switch (mode) {
+        case 0:
+            if (D_00045A20 != 0) {
+                func_000024EC(1);
+                if (D_00045A38 != 0) {
+                    func_0000D8C0(D_00045A38);
+                }
+                if (D_00045A3C != 0) {
+                    ((PageCtl2CFC *)D_00045A3C)->Activate();
+                    func_00001D88(D_00045A3C, 0);
+                }
+                if (p74 != 0) {
+                    p74->Open();
+                }
+                if (D_00045A38 != 0) {
+                    func_0000D650((s32)D_00045A38);
+                }
+                D_00045A20 = 0;
+                break;
+            }
+            {
+                void *c = ((void **)D_00045A38)[2];
+                if (((s32 (*)(void *))(*(void ***)c)[0xC4 / 4])(c) != 0) {
+                    func_000024EC(1);
+                    func_0000260C();
+                    if (D_00045A38 != 0) {
+                        func_0000C38C(D_00045A38);
+                        func_0000D8C0(D_00045A38);
+                    }
+                    if (D_00045A3C != 0) {
+                        ((PageCtl2CFC *)D_00045A3C)->Open();
+                        ((PageCtl2CFC *)D_00045A3C)->Show();
+                        func_00001D88(D_00045A3C, 0);
+                    }
+                    if (p74 != 0) {
+                        p74->Open();
+                    }
+                    if (func_000183E0((void *)D_00045A34, 2) != 0) {
+                        func_00018454((void *)D_00045A34, 2, 0);
+                    } else if (D_00045A38 != 0) {
+                        func_0000CE60((s32)D_00045A38, 0);
+                    }
+                    break;
+                }
+            }
+        case 1:
+            func_000024EC(1);
+            func_0000260C();
+            if (D_00045A38 != 0) {
+                if (D_00045A20 != 0) {
+                    func_0000C3CC(D_00045A38);
+                } else {
+                    func_0000C38C(D_00045A38);
+                }
+                func_0000D8C0(D_00045A38);
+            }
+            if (D_00045A3C != 0) {
+                ((PageCtl2CFC *)D_00045A3C)->Open();
+                ((PageCtl2CFC *)D_00045A3C)->Show();
+                func_00001D88(D_00045A3C, 0);
+            }
+            if (p74 != 0) {
+                p74->Open();
+            }
+            if (func_000183E0((void *)D_00045A34, 1) != 0) {
+                func_00018454((void *)D_00045A34, 1, 0);
+            }
+            D_00045A20 = 0;
+            break;
+        case 5:
+            func_000024EC(1);
+            if (D_00045A38 != 0) {
+                func_0000D8C0(D_00045A38);
+            }
+            if (D_00045A3C != 0) {
+                ((PageCtl2CFC *)D_00045A3C)->Activate();
+                func_00001D88(D_00045A3C, 0);
+            }
+            if (p74 != 0) {
+                p74->Open();
+            }
+            if (D_00045A38 != 0) {
+                func_0000D8D4(D_00045A38);
+            }
+            D_00045A20 = 0;
+            break;
+        }
+        break;
+    }
+    case 2:
+        ((void (*)(void))func_00003764)();
+        break;
+    case 3:
+        func_00002BAC();
+        break;
+    }
+    return 0;
+}
 
 extern const char D_000025EC[];
 extern "C" s32 func_0000808C(void);
-extern "C" void func_00002CFC(s32);
 
 extern "C" void func_0000363C(paf::View *v) {
     if (*(s32 *)((char *)v + 0xE8) != 0 && func_0000808C() != 0) {
