@@ -270,7 +270,38 @@ end:
     return func_00005834(ret);
 }
 
+#if FW_VERSION == 100
+s32 func_00006B3C(s32 fd) {
+    s32 out[8];
+    u8 buf[0x10];
+    s32 retry = 64;
+    s32 ret;
+
+    buf[0] = 0x7F;
+retry_loop:
+    out[0] = -1;
+    ret = sceIoIoctl(fd, 0x0212D021, NULL, 0, out, 0x20);
+    if (ret < 0) {
+        return func_00005834(ret);
+    }
+    ret = func_00006A20(fd, out[0], buf);
+    {
+        s32 r = retry--;
+        if (ret < 0) {
+            if (ret == (s32)0x80505003) {
+                if (r > 0) {
+                    goto retry_loop;
+                }
+                ret = 0x80504003;
+            }
+            return ret;
+        }
+    }
+    return out[0];
+}
+#else
 INCLUDE_ASM("nonmatchings/mgr_seed_6300", func_00006B3C);
+#endif
 
 s32 func_000053B0(s32 fd, u8 *buf, s32 mode) {
     return func_00005834(sceIoIoctl(fd, (mode == 0) ? 0x2125803 : 0x213D020, &mode, 4, (mode != 0) ? buf : buf + 0x1A0, 0x200));
