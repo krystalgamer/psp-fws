@@ -370,7 +370,26 @@ extern "C" s32 func_00033AA8(void *root, void *outList_v, s32 *outTotal) {
 INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00033AA8);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00033D30(const char *path) {
+    u32 st[24];
+    s32 r = sceIoGetstat(path, (SceIoStat *)st);
+    if (r < 0) {
+        return (s32)0x80070005;
+    }
+    if ((st[1] & 1) == 0) {
+        return 0;
+    }
+    st[1] &= ~1U;
+    r = sceIoChstat(path, (SceIoStat *)st, 2);
+    if (r < 0) {
+        return (s32)0x80070005;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00033D30);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00033DB0);
 
