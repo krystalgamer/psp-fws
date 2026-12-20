@@ -8060,7 +8060,100 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_0000AA60);
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000A7C4);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 250) || (FW_VERSION >= 282 && FW_VERSION < 310)
+#if FW_VERSION == 100
+extern char D_0000E5D8[];
+extern char D_0000E5F8[];
+s32 ReadPhysicalPageExtraOnly(LFlashDev *dev, s32 ppn, void *extra);
+
+static __inline__ u16 SegmentGetPbn(LFlashSegment *seg, u32 lbn) {
+    if (seg == NULL) {
+        Kprintf(D_0000E5D8, D_0000E5F8, 0);
+        return 0xFFFF;
+    }
+    return seg->lpTable[lbn - seg->firstLbn];
+}
+
+static __inline__ s32 SegmentIsInvalidLbn(LFlashSegment *seg, u32 lbn) {
+    if (lbn < seg->firstLbn) {
+        return 1;
+    }
+    if (lbn >= seg->maxLbn) {
+        return 1;
+    }
+    return 0;
+}
+
+s32 SegmentCreateLpt(LFlashDev *dev, u32 idx, LFlashSegment *seg) {
+    u8 extra[0x10];
+    u8 extra2[0x10];
+    u16 pbn;
+    s32 lbn;
+    u16 prevPbn;
+
+    SegmentInit(seg, idx);
+    for (pbn = seg->firstPbn; pbn < seg->maxPbn; pbn++) {
+        if (IsBadBlock(dev, pbn) != 0) {
+            continue;
+        }
+        if (ReadPhysicalPageExtraOnly(dev, pbn * dev->pagesPerBlock, extra) == (s32)0x80230003) {
+            EraseAndFreeBlock(dev, seg, pbn);
+            continue;
+        }
+        {
+            u32 st = extra[10];
+            if ((st & 0x80) == 0) {
+                Kprintf("lflash.c:%s:BlockStatus %d[0x%x] is NG, %02X %02X %02X %02X\n",
+                        "SegmentCreateLpt", pbn, pbn, extra[2], extra[3], extra[4], extra[5]);
+                continue;
+            }
+            if ((st & 0x60) != 0x60) {
+                Kprintf("lflash.c:%s:PS for pbn(%d,0x%x, %02X %02X %02X %02X is not OK\n",
+                        "SegmentCreateLpt", pbn, pbn, extra[2], extra[3], extra[4], extra[5]);
+                Kprintf(D_0000D874, D_0000C56C, "SegmentCreateLpt", 0x73B);
+                sceKernelAssert(0, 0);
+                continue;
+            }
+        }
+        lbn = func_00007F58(extra);
+        if (lbn == 0xFFFF) {
+            EraseAndFreeBlock(dev, seg, pbn);
+            continue;
+        }
+        if (SegmentIsInvalidLbn(seg, lbn)) {
+            Kprintf("lflash.c:%s:invalid LBN 0x%04x (first 0x%04x, max 0x%04x)\n",
+                    "SegmentCreateLpt", lbn, seg->firstLbn, seg->maxLbn);
+            EraseAndFreeBlock(dev, seg, pbn);
+            continue;
+        }
+        prevPbn = SegmentGetPbn(seg, lbn);
+        if (prevPbn == 0xFFFF) {
+            SegmentSetLPEntry(seg, lbn, pbn);
+        } else {
+            ReadPhysicalPageExtraOnly(dev, prevPbn * dev->pagesPerBlock, extra2);
+            if ((extra[10] & 0x10) != (extra2[10] & 0x10)) {
+                if (pbn < prevPbn) {
+                    EraseAndFreeBlock(dev, seg, pbn);
+                } else {
+                    Kprintf("lflash.c:%s:->EraseAndFreBlock: 0x%x\n",
+                            "SegmentCreateLpt", prevPbn);
+                    EraseAndFreeBlock(dev, seg, prevPbn);
+                    SegmentSetLPEntry(seg, lbn, pbn);
+                }
+            } else if ((extra[10] & 0x10) != 0) {
+                Kprintf("lflash.c:%s:%04d:->EraseAndFreBlock: X=0x%x\n",
+                        "SegmentCreateLpt", 0x764, pbn);
+                EraseAndFreeBlock(dev, seg, pbn);
+            } else {
+                Kprintf("lflash.c:%s:%04d:->EraseAndFreBlock: pbn_d=0x%x\n",
+                        "SegmentCreateLpt", 0x768, prevPbn);
+                EraseAndFreeBlock(dev, seg, prevPbn);
+                SegmentSetLPEntry(seg, lbn, pbn);
+            }
+        }
+    }
+    return 0;
+}
+#elif (FW_VERSION >= 150 && FW_VERSION < 250) || (FW_VERSION >= 282 && FW_VERSION < 310)
 INCLUDE_ASM("nonmatchings/lfatfs", SegmentCreateLpt);
 #endif
 

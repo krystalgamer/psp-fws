@@ -979,6 +979,27 @@ typedef struct {
 } UmdManBuf8410;
 
 void sceAta_driver_F61EAFC0(void);
+void func_00009998(s64 arg);
+
+typedef struct {
+    s64 id;
+    u8 key[0x10];
+} SceUmdDiscKeyEnt;
+
+typedef struct {
+    u8 *p0;
+    u8 *p1;
+    u8 *p2;
+    u8 *p3;
+    u8 *p4;
+    u8 *p5;
+    u32 len0;
+    u32 len1;
+    u32 len2;
+    u32 len3;
+    u32 len4;
+    u32 len5;
+} SceUmdKeyPair;
 #endif
 
 #endif

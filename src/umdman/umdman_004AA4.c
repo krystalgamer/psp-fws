@@ -2091,7 +2091,68 @@ s32 func_000091F8(SceUmdSpkParam *param) {
 
 INCLUDE_ASM("nonmatchings/umdman_004AA4", func_000092A4);
 
-INCLUDE_ASM("nonmatchings/umdman_004AA4", func_00009370);
+s32 func_00009370(u8 *discBuf, u32 numDisc, u8 *devBuf, u32 numDev, SceUmdKeyPair *out) {
+    SceUmdDiscKeyEnt *discEnt = (SceUmdDiscKeyEnt *)(discBuf + 0x10);
+    s64 *devIds = (s64 *)(devBuf + 8);
+    u8 *devKeys = (u8 *)(devIds + numDev);
+    u32 i, j;
+
+    devKeys += 0x10;
+
+    out->p5 = NULL;
+    out->p3 = NULL;
+    out->p2 = NULL;
+    out->p1 = NULL;
+
+    for (i = 0; i < numDisc; i++) {
+        s64 id = discEnt[i].id;
+        u8 *discKey;
+
+        func_00009998(id);
+        discKey = discEnt[i].key;
+        if (id < 0 && out->p1 == NULL && out->p3 == NULL) {
+            for (j = 0; j < numDev; j++) {
+                s64 did = devIds[j];
+                if (did < 0) {
+                    if (out->p1 == NULL) {
+                        if (out->p3 == NULL && did == id) {
+                            out->p1 = devKeys + j * 0x10;
+                            out->len1 = 0x10;
+                            out->len3 = 0x10;
+                            out->p3 = discKey;
+                            break;
+                        }
+                    }
+                }
+            }
+        } else if (id >= 0 && out->p2 == NULL && out->p5 == NULL) {
+            for (j = 0; j < numDev; j++) {
+                s64 did = devIds[j];
+                if (did >= 0) {
+                    if (out->p2 == NULL) {
+                        if (out->p5 == NULL && did == id) {
+                            out->p2 = devKeys + j * 0x10;
+                            out->len2 = 0x10;
+                            out->len5 = 0x10;
+                            out->p5 = discKey;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        if (out->p0 != NULL && out->p1 != NULL && out->p2 != NULL &&
+            out->p3 != NULL && out->p4 != NULL && out->p5 != NULL) {
+            break;
+        }
+    }
+
+    if (out->p0 == NULL || out->p1 == NULL || out->p2 == NULL ||
+        out->p3 == NULL || out->p4 == NULL || out->p5 == NULL) {
+        return 0xC021A006;
+    }
+    return 0;
+}
 
 s32 sceUmdManSPKStartStep2(void) {
     u8 buf[0x20];
