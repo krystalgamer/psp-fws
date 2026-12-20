@@ -4,6 +4,9 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
+/* 8-byte header (offset-to-top, RTTI) of the vtable at D_0005FCC0 */
+extern const u32 D_0005FCB8[2] = { 0, 0 };
+
 s32 func_000477E0(s32 arg0, s32 *arg1, s32 *arg2) {
     s32 temp_v0;
     s32 var_v1;

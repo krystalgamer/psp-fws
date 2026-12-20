@@ -539,7 +539,188 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002DA8);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_0000299C);
+struct S3C18;
+extern "C" {
+s32 func_00009870(s32, s32);
+s32 func_00009908(s32, s32);
+s32 sceKernelPowerTick(s32);
+void func_00003C18(S3C18 *);
+void func_00003CB8(void *);
+void func_00004440(s32 *, s32);
+}
+
+struct Ui299C {
+    u8 pad0[0x10];
+    u8 f10;
+    u8 pad11[0x5F];
+    s32 f70;
+    u8 pad74[0x7C];
+    s32 fF0;
+};
+
+struct Obj299C {
+    u8 pad0[0xC];
+    void *f0C;
+    u8 pad10[4];
+    Ui299C *f14;
+    u8 pad18[8];
+    u8 f20;
+    u8 f21;
+    u8 pad22[0x16];
+    s32 f38;
+    u8 pad3C[4];
+    s32 f40;
+    s32 f44;
+    u8 pad48[4];
+    u8 f4C;
+    u8 f4D;
+    u8 pad4E[0x47C - 0x4E];
+    void (*f47C)(void);
+};
+
+struct EvA299C {
+    s32 type;
+    s32 f04;
+    s32 f08;
+    s32 f0C;
+    s32 sub;
+    s32 err;
+    s32 f18;
+    s32 f1C;
+};
+
+struct EvB299C {
+    s32 f00;
+    s32 f04;
+    s32 f08;
+    s32 f0C;
+};
+
+extern "C" s32 func_0000299C(Obj299C *self) {
+    s32 ret = 0;
+    if (self->f0C != 0) {
+        EvA299C evA;
+        EvB299C evB;
+        s32 hasA = func_00009870((s32)self->f0C, (s32)&evA);
+        s32 hasB = func_00009908((s32)self->f0C, (s32)&evB);
+        s32 st = self->f40;
+        s32 needUpdate = 0;
+        if (st != 0xB && st != 1) {
+            if (self->f21 == 0 && self->f20 != 0) {
+                needUpdate = 1;
+            }
+        }
+        if (hasA != 0 || (hasB != 0 || self->f21 == 0)) {
+            s32 clearState = 0;
+            s32 evType = evA.type;
+            if (hasA != 0) {
+                if (evA.err != 0) {
+                    func_00005794((s32)self);
+                    self->f40 = 0;
+                    func_00003EFC((s32)self);
+                    self->f4C = 1;
+                    return 0;
+                }
+                if (evA.sub == 1) {
+                    func_00002F8C((s32)self);
+                    st = self->f40;
+                } else if (evA.sub == 0) {
+                    self->f4D = 0;
+                    func_00002F58((s32)self);
+                    st = self->f40;
+                } else {
+                    self->f4D = 0;
+                }
+                if (st == 0xB) {
+                    func_00005794((s32)self);
+                    clearState = 1;
+                } else if (st == 4) {
+                    func_00005794((s32)self);
+                    if (self->f47C != 0) {
+                        self->f47C();
+                        self->f47C = 0;
+                    }
+                    clearState = 1;
+                } else if (st == 0xA) {
+                    func_00005794((s32)self);
+                    switch (self->f44) {
+                    case 1:
+                        func_00003194((s32)self);
+                        break;
+                    case 5:
+                        func_00003C18((S3C18 *)self);
+                        break;
+                    case 6:
+                        func_00003CB8(self);
+                        break;
+                    case 7:
+                        func_00004440((s32 *)self, 0);
+                        break;
+                    }
+                    self->f44 = 0;
+                    clearState = 1;
+                }
+            }
+            if (evType == 3 && self->f40 == 3) {
+                if (self->f4C != 0) {
+                    self->f4C = 0;
+                    ret = 2;
+                } else {
+                    ret = 1;
+                }
+            }
+            if (self->f20 != 0 && self->f14 != 0) {
+                if (hasA != 0) {
+                    if (evA.type == 2) {
+                        if (evA.sub == 0) {
+                            func_0001CDA0((s32)self->f14, 2);
+                            self->f40 = 0;
+                        } else if (evA.sub == 1) {
+                            func_0001CE70((s32)self->f14);
+                            self->f40 = 0;
+                        } else if (self->f40 != 2 && self->f40 != 0) {
+                            func_0001CDA0((s32)self->f14, 2);
+                        }
+                    } else if (evA.type == 1) {
+                        if (evA.sub == 2 || evA.sub == 5) {
+                            if (self->f14->fF0 != -1 && self->f14->fF0 != 0) {
+                                func_0001CDA0((s32)self->f14, 0);
+                            }
+                            self->f40 = 0;
+                        } else if (evA.sub == 3 || evA.sub == 4) {
+                            func_0001CDA0((s32)self->f14, 0);
+                            self->f40 = 0;
+                        } else if (self->f40 == 4 || self->f40 == 0xB) {
+                            func_0001CDA0((s32)self->f14, 0);
+                        } else if (self->f40 == 1) {
+                            if (self->f14->fF0 != -1 && self->f14->fF0 != 0) {
+                                func_0001CDA0((s32)self->f14, 0);
+                            }
+                        }
+                    }
+                }
+                if (hasB != 0 && evB.f00 == 0 && self->f38 != 0) {
+                    self->f38 = 0;
+                    func_0001CDA0((s32)self->f14, -1);
+                }
+                if (self->f14->f10 != 0 && self->f14->f70 == 6) {
+                    if ((u32)(evType - 0x10) >= 3 && (u32)(evType - 0x20) >= 3) {
+                        func_0001CBB4((s32)self->f14);
+                    }
+                }
+                if (needUpdate != 0) {
+                    func_0001CDA0((s32)self->f14, -1);
+                }
+            }
+            if (clearState != 0) {
+                self->f40 = 0;
+            }
+        }
+    }
+    self->f21 = self->f20;
+    sceKernelPowerTick(0);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 300

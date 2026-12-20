@@ -47,7 +47,227 @@ s32 func_00013B44(s32 arg0) {
     return var_v0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00013BA8);
+struct Vec4_13BA8 {
+    float x, y, z, w;
+};
+
+struct WgtPos13BA8 {
+    u8 pad0[0x320];
+    Vec4_13BA8 pos;
+    const Vec4_13BA8 &getPos() const { return pos; }
+};
+
+struct Self13BA8 {
+    u8 pad0[0x14];
+    paf::PhWidget *f14;
+    u8 pad18[0x8];
+    s32 f20;
+    paf::PhWidget *f24;
+    paf::PhWidget *f28;
+    paf::PhWidget *f2C;
+    paf::PhWidget *f30;
+    paf::PhWidget *f34;
+    paf::PhWidget *f38;
+    paf::PhWidget *f3C;
+    paf::PhWidget *f40;
+    paf::PhWidget *f44;
+    paf::PhWidget *f48;
+    paf::PhWidget *f4C;
+    paf::PhWidget *f50;
+    paf::PhWidget *f54;
+    paf::PhWidget *f58;
+    paf::PhWidget *f5C;
+    paf::PhWidget *f60;
+    paf::PhWidget *f64;
+    paf::PhWidget *f68;
+    paf::PhWidget *f6C;
+    paf::PhWidget *f70;
+    paf::PhWidget *f74;
+    paf::PhWidget *f78;
+    paf::PhWidget *f7C;
+    paf::PhWidget *f80;
+    paf::PhWidget *f84;
+    paf::PhWidget *f88;
+    u8 f8C;
+    u8 pad8D[3];
+    s32 f90;
+    u8 pad94[0xC];
+    Vec4_13BA8 fA0;
+    s32 fB0;
+    s32 fB4;
+};
+
+extern "C" {
+void _ZN5VWStrD1Ev(VWStr *);
+void func_0000BDFC(s32, s32);
+s32 _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(paf::PhHandler *, s32, void (*)(paf::PhWidget *, paf::PhEvent *, void *), void *);
+}
+
+struct WAlloc13BA8 {
+    ~WAlloc13BA8() {}
+};
+
+struct VWStr13BA8 {
+    u16 *buf;
+    s32 len;
+    VWStr13BA8(const WAlloc13BA8 &a = WAlloc13BA8()) : buf((u16 *)&PRX_ZERO), len(0) {
+        (void)a;
+    }
+    ~VWStr13BA8() { _ZN5VWStrD1Ev((VWStr *)this); }
+    void Assign(const u16 *s) { ((void *(*)(void *, const u16 *))func_0000BDFC)(this, s); }
+};
+
+extern "C" {
+extern const char D_000427D0[];
+extern const char D_000427E8[];
+extern const char D_000427F8[];
+extern const char D_00042810[];
+extern const char D_00042828[];
+extern const char D_00042840[];
+extern const char D_0004284C[];
+extern const char D_00042858[];
+extern const char D_00042864[];
+extern const char D_00042878[];
+extern const char D_00042894[];
+extern const char D_000428B0[];
+extern const char D_000428CC[];
+extern const char D_000428DC[];
+extern const char D_000428F0[];
+extern const char D_0004290C[];
+extern const char D_0004291C[];
+extern const char D_00042934[];
+extern const char D_00042944[];
+extern const char D_00042950[];
+extern const char D_0004295C[];
+extern const char D_00042978[];
+extern const char D_00042998[];
+extern const char D_000429B8[];
+extern const char D_000429D4[];
+extern const char D_000429F0[];
+extern const u16 D_00042A04[];
+extern const u16 D_00042A08[];
+extern const char D_00042A0C[];
+extern const char D_00042A1C[];
+
+struct Obj14E68;
+struct Wid15078;
+void func_000160E0(paf::PhWidget *, paf::PhEvent *, void *);
+void func_0001629C(paf::PhWidget *, paf::PhEvent *, void *);
+void func_00014E68(void *, void *, Obj14E68 *);
+void func_00015078(Wid15078 *);
+void func_0000015C(s32, s32);
+void func_000144B8(s32);
+void *_ZN3paf4View4FindEPKc(const char *);
+const char *_ZN3paf9PhNumSpin10WidgetTypeEv(void);
+const char *_ZN3paf6PhText10WidgetTypeEv(void);
+const char *_ZN3paf10PhProgress10WidgetTypeEv(void);
+}
+
+#define CAST_TYPE_13BA8(fn, expr) \
+    ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(fn()) ? (paf::PhWidget *)(expr) : (paf::PhWidget *)0)
+
+extern "C" void func_00013BA8(Self13BA8 *self) {
+    self->f20 = D_00045A78;
+    if (__builtin_expect(self->f20 == 0, 0)) {
+        return;
+    }
+    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f14, 0x10001, func_000160E0, self);
+    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f14, 0x10002, func_0001629C, self);
+
+    self->f2C = (paf::PhWidget *)self->f14->FindChild(D_000427D0, 0);
+    self->f24 = (paf::PhWidget *)self->f14->FindChild(D_000427E8, 0);
+    self->f30 = (paf::PhWidget *)self->f14->FindChild(D_000427F8, 0);
+    self->f88 = (paf::PhWidget *)self->f14->FindChild(D_00042810, 0);
+    self->f38 = (paf::PhWidget *)self->f14->FindChild(D_00042828, 0);
+
+    self->f40 = CAST_TYPE_13BA8(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_00042840, 0));
+    if (self->f40 != 0) {
+        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f40, 0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00014E68, self);
+    }
+    self->f44 = CAST_TYPE_13BA8(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_0004284C, 0));
+    if (self->f44 != 0) {
+        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f44, 0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00014E68, self);
+    }
+    self->f48 = CAST_TYPE_13BA8(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_00042858, 0));
+    if (self->f48 != 0) {
+        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f48, 0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00014E68, self);
+    }
+
+    self->f28 = (paf::PhWidget *)self->f14->FindChild(D_00042864, 0);
+    self->f34 = (paf::PhWidget *)self->f14->FindChild(D_00042878, 0);
+    if (self->f34 != 0) {
+        const Vec4_13BA8 &p = ((WgtPos13BA8 *)self->f34)->getPos();
+        self->fA0 = p;
+    }
+
+    self->f84 = (paf::PhWidget *)self->f14->FindChild(D_00042894, 0);
+    self->f3C = (paf::PhWidget *)self->f14->FindChild(D_000428B0, 0);
+
+    self->f4C = CAST_TYPE_13BA8(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_000428CC, 0));
+    if (self->f4C != 0) {
+        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f4C, 0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00015014, self);
+    }
+
+    self->f74 = (paf::PhWidget *)self->f14->FindChild(D_000428DC, 0);
+    self->f78 = CAST_TYPE_13BA8(_ZN3paf6PhText10WidgetTypeEv, self->f14->FindChild(D_000428F0, 0));
+    self->f7C = CAST_TYPE_13BA8(_ZN3paf10PhProgress10WidgetTypeEv, self->f14->FindChild(D_0004290C, 0));
+    self->f80 = (paf::PhWidget *)self->f14->FindChild(D_0004291C, 0);
+    self->f90 = -1;
+    self->f8C = 0;
+
+    self->f50 = (paf::PhWidget *)self->f14->FindChild(D_00042934, 0);
+    if (self->f50 != 0) {
+        void *v = _ZN3paf4View4FindEPKc(D_00042A0C);
+        if (v != 0) {
+            const u16 *txt = (const u16 *)scePaf_BB3CBD19((s32)v, (M2C_UNK *)D_00042A1C, -1);
+            VWStr13BA8 s;
+            s.Assign(txt);
+            self->f50->vfuncB0((VWStr *)&s, 0);
+        }
+        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f50, 0x2000C, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00015078, self);
+    }
+
+    self->f54 = (paf::PhWidget *)self->f14->FindChild(D_00042944, 0);
+    if (self->f54 != 0) {
+        VWStr13BA8 s;
+        s.Assign(D_00042A04);
+        self->f54->vfuncB0((VWStr *)&s, 0);
+    }
+    self->f58 = (paf::PhWidget *)self->f14->FindChild(D_00042950, 0);
+    if (self->f58 != 0) {
+        VWStr13BA8 s;
+        s.Assign(D_00042A04);
+        self->f58->vfuncB0((VWStr *)&s, 0);
+    }
+
+    self->f5C = CAST_TYPE_13BA8(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_0004295C, 0));
+    self->f60 = CAST_TYPE_13BA8(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_00042978, 0));
+    self->f64 = CAST_TYPE_13BA8(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_00042998, 0));
+
+    self->f68 = (paf::PhWidget *)self->f14->FindChild(D_000429B8, 0);
+    self->f6C = (paf::PhWidget *)self->f14->FindChild(D_000429D4, 0);
+    self->f70 = (paf::PhWidget *)self->f14->FindChild(D_000429F0, 0);
+    if (self->f68 != 0) {
+        VWStr13BA8 s;
+        s.Assign(D_00042A04);
+        self->f68->vfuncB0((VWStr *)&s, 0);
+    }
+    if (self->f6C != 0) {
+        VWStr13BA8 s;
+        s.Assign(D_00042A04);
+        self->f6C->vfuncB0((VWStr *)&s, 0);
+    }
+    if (self->f70 != 0) {
+        VWStr13BA8 s;
+        s.Assign(D_00042A08);
+        self->f70->vfuncB0((VWStr *)&s, 0);
+    }
+
+    func_0000015C((s32)func_00016890, (s32)self);
+    func_000159E0((s32)self);
+    func_000144B8((s32)self);
+    self->fB4 = ((s32 (*)(void))func_00010DB8)();
+}
 
 struct Ui144B8 {
     u8 pad0[0x14];

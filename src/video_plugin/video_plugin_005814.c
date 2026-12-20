@@ -103,9 +103,214 @@ Arr_00005A44::~Arr_00005A44() {
     }
 }
 
+#if FW_VERSION == 100
+struct A2_5A84;
+struct A4_5A84;
+
+extern "C" {
+void _ZN11PSJSContext22SetHeapIsEmptyCallbackEPFvPvES0_(void *, void (*)(void *), void *);
+void *_Z26PSJS_BuildValueImpl_ObjectRK11PSJSContext(const void *);
+void _ZN9PSJSValueaSEP13PSJSValueImpl(void *, void *);
+void _ZN8psjsnameC1ERK11PSJSContextPKti(void *, const void *, const u16 *, s32);
+void _ZN13psjsname_impl6DecRefEv(void *);
+void scePaf_DBD69B7B(void *, void *, const void *);
+void *_ZN10PSJSObjectnwEj(u32);
+void *_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextP10PSJSObject(const void *, void *);
+void _ZN11PSJSContext12RegistGlobalEPKcP13PSJSValueImpl(void *, const char *, void *);
+s32 _ZN11PSJSContext11SetUserDataEPv(void *, void *);
+void _ZNK9PSJSValue7GetAttrERK11PSJSContextRK8psjsnamePS_(const void *, const void *, const void *, void *);
+void func_00018A64(void *, void *, void *, void *, void *, void *);
+void func_000083B8(void *, void *, void *, void *, void *);
+
+extern const u16 D_00040FA0[];
+extern const u16 D_00040FD0[];
+extern const u16 D_00040FEC[];
+extern const u16 D_00041008[];
+extern const u16 D_0004102C[];
+extern const u16 D_00041058[];
+extern const u16 D_00041078[];
+extern const u16 D_00041094[];
+extern const u16 D_000410AC[];
+extern const u16 D_000410C4[];
+extern const u16 D_000410E4[];
+extern const u16 D_00041100[];
+extern const u16 D_00041114[];
+extern const u16 D_00041130[];
+extern const u16 D_00041148[];
+extern const u16 D_0004115C[];
+extern const u16 D_00041170[];
+extern const u16 D_00041180[];
+extern const u16 D_00041194[];
+extern const u16 D_000411A8[];
+extern const u16 D_000411C4[];
+extern const u16 D_000411D4[];
+extern const u16 D_000411F0[];
+extern const u16 D_00041204[];
+extern const u16 D_00041214[];
+extern const u16 D_0004122C[];
+extern const u16 D_0004124C[];
+extern const u16 D_00041268[];
+extern const u16 D_00041284[];
+extern const u16 D_000412A8[];
+extern const u16 D_000412B8[];
+extern const char D_000412DC[];
+extern const char D_000412E8[];
+extern u8 D_00045840[];
+extern u8 D_00045358[];
+}
+
+struct NameEntry5A84 {
+    const u16 *str;
+    s32 len;
+    s32 f08;
+    s32 f0C;
+};
+extern "C" NameEntry5A84 D_00045318[];
+
+struct PsjsNameImpl5A84 {
+    s32 ref;
+    void DecRef() { _ZN13psjsname_impl6DecRefEv(this); }
+};
+
+struct PsjsName5A84 {
+    PsjsNameImpl5A84 *p;
+    PsjsName5A84() : p(0) {}
+    PsjsName5A84(const void *ctx, const u16 *s, s32 len) {
+        _ZN8psjsnameC1ERK11PSJSContextPKti(this, ctx, s, len);
+    }
+    ~PsjsName5A84() {
+        if (p != 0) {
+            p->DecRef();
+        }
+    }
+    PsjsName5A84 &operator=(const PsjsName5A84 &o) {
+        if (p != o.p) {
+            if (p != 0) {
+                p->DecRef();
+            }
+            p = o.p;
+            if (p != 0) {
+                p->ref++;
+            }
+        }
+        return *this;
+    }
+};
+
+struct PsjsVal5A84 {
+    void *p;
+    PsjsVal5A84() : p(0) {}
+    void operator=(void *imp) { _ZN9PSJSValueaSEP13PSJSValueImpl(this, imp); }
+    void GetAttr(const void *ctx, const PsjsName5A84 &n, PsjsVal5A84 *out) const {
+        _ZNK9PSJSValue7GetAttrERK11PSJSContextRK8psjsnamePS_(this, ctx, &n, out);
+    }
+};
+
+struct View5A84 {
+    u8 pad0[0xE8];
+    void *ctx;
+    u8 padEC[0x2C];
+    PsjsVal5A84 global;
+};
+
+struct Obj5A84 {
+    PsjsVal5A84 v00;
+    PsjsVal5A84 v04;
+    PsjsVal5A84 v08;
+    PsjsVal5A84 v0C;
+    PsjsVal5A84 v10;
+    PsjsVal5A84 v14;
+    PsjsVal5A84 v18;
+    PsjsName5A84 n0;  PsjsName5A84 n1;  PsjsName5A84 n2;  PsjsName5A84 n3;
+    PsjsName5A84 n4;  PsjsName5A84 n5;  PsjsName5A84 n6;  PsjsName5A84 n7;
+    PsjsName5A84 n8;  PsjsName5A84 n9;  PsjsName5A84 n10; PsjsName5A84 n11;
+    PsjsName5A84 n12; PsjsName5A84 n13; PsjsName5A84 n14; PsjsName5A84 n15;
+    PsjsName5A84 n16; PsjsName5A84 n17; PsjsName5A84 n18; PsjsName5A84 n19;
+    PsjsName5A84 n20; PsjsName5A84 n21; PsjsName5A84 n22; PsjsName5A84 n23;
+    PsjsName5A84 n24; PsjsName5A84 n25; PsjsName5A84 n26; PsjsName5A84 n27;
+    PsjsName5A84 n28; PsjsName5A84 n29; PsjsName5A84 n30;
+    A2_5A84 *f98;
+    View5A84 *f9C;
+    A4_5A84 *fA0;
+    s32 fA4;
+    s32 fA8;
+    bool fAC;
+
+    Obj5A84(View5A84 *view, A2_5A84 *a2, void *a3, A4_5A84 *a4);
+};
+
+Obj5A84::Obj5A84(View5A84 *view, A2_5A84 *a2, void *a3, A4_5A84 *a4)
+    : f98(a2), f9C(view), fA0(a4), fA4(0x343), fA8(0x1E4), fAC(false)
+{
+    PsjsVal5A84 *pv0C = &v0C;
+    PsjsVal5A84 *pv14 = &v14;
+    void *ctx = &view->ctx;
+    if (view->ctx == 0) {
+        return;
+    }
+    _ZN11PSJSContext22SetHeapIsEmptyCallbackEPFvPvES0_(ctx, (void (*)(void *))func_00007EDC, a2);
+    *pv0C = _Z26PSJS_BuildValueImpl_ObjectRK11PSJSContext(ctx);
+    *pv14 = _Z26PSJS_BuildValueImpl_ObjectRK11PSJSContext(ctx);
+
+    n0  = PsjsName5A84(ctx, D_00040FA0, 0x16);
+    n1  = PsjsName5A84(ctx, D_00040FD0, 0x0D);
+    n2  = PsjsName5A84(ctx, D_00040FEC, 0x0C);
+    n3  = PsjsName5A84(ctx, D_00041008, 0x11);
+    n4  = PsjsName5A84(ctx, D_0004102C, 0x14);
+    n5  = PsjsName5A84(ctx, D_00041058, 0x0E);
+    n6  = PsjsName5A84(ctx, D_00041078, 0x0D);
+    n7  = PsjsName5A84(ctx, D_00041094, 0x0B);
+    n8  = PsjsName5A84(ctx, D_000410AC, 0x0B);
+    n9  = PsjsName5A84(ctx, D_000410C4, 0x0E);
+    n10 = PsjsName5A84(ctx, D_000410E4, 0x0C);
+    n11 = PsjsName5A84(ctx, D_00041100, 0x09);
+    n12 = PsjsName5A84(ctx, D_00041114, 0x0C);
+    n13 = PsjsName5A84(ctx, D_00041130, 0x0A);
+    n14 = PsjsName5A84(ctx, D_00041148, 0x09);
+    n15 = PsjsName5A84(ctx, D_0004115C, 0x08);
+    n16 = PsjsName5A84(ctx, D_00041170, 0x06);
+    n17 = PsjsName5A84(ctx, D_00041180, 0x09);
+    n18 = PsjsName5A84(ctx, D_00041194, 0x09);
+    n19 = PsjsName5A84(ctx, D_000411A8, 0x0C);
+    n20 = PsjsName5A84(ctx, D_000411C4, 0x06);
+    n21 = PsjsName5A84(ctx, D_000411D4, 0x0D);
+    n22 = PsjsName5A84(ctx, D_000411F0, 0x09);
+    n23 = PsjsName5A84(ctx, D_00041204, 0x06);
+    n24 = PsjsName5A84(ctx, D_00041214, 0x0A);
+    n25 = PsjsName5A84(ctx, D_0004122C, 0x0E);
+    n26 = PsjsName5A84(ctx, D_0004124C, 0x0D);
+    n27 = PsjsName5A84(ctx, D_00041268, 0x0D);
+    n28 = PsjsName5A84(ctx, D_00041284, 0x10);
+    n29 = PsjsName5A84(ctx, D_000412A8, 0x06);
+    n30 = PsjsName5A84(ctx, D_000412B8, 0x10);
+
+    scePaf_DBD69B7B(ctx, pv0C, D_00045840);
+    scePaf_DBD69B7B(ctx, pv14, D_00045358);
+
+    void *o1 = _ZN10PSJSObjectnwEj(0x4C);
+    func_00018A64(o1, view, a3, this, a2, a4);
+    void *imp1 = _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextP10PSJSObject(ctx, o1);
+    v10 = imp1;
+    _ZN11PSJSContext12RegistGlobalEPKcP13PSJSValueImpl(ctx, D_000412DC, imp1);
+
+    void *o2 = _ZN10PSJSObjectnwEj(0x40);
+    func_000083B8(o2, view, this, a2, a4);
+    void *imp2 = _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextP10PSJSObject(ctx, o2);
+    v18 = imp2;
+    _ZN11PSJSContext12RegistGlobalEPKcP13PSJSValueImpl(ctx, D_000412E8, imp2);
+
+    _ZN11PSJSContext11SetUserDataEPv(ctx, this);
+
+    view->global.GetAttr(ctx, PsjsName5A84(ctx, D_00045318[0].str, D_00045318[0].len), &v00);
+    view->global.GetAttr(ctx, PsjsName5A84(ctx, D_00045318[1].str, D_00045318[1].len), &v04);
+    view->global.GetAttr(ctx, PsjsName5A84(ctx, D_00045318[2].str, D_00045318[2].len), &v08);
+    scePaf_DBD69B7B(ctx, &view->global, D_00045318);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00005A84);
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00006AD4);
+#endif
 
 extern "C" {
 s32 PAF_Resource_DOMGetNodeTable(void *, s32, void **);
