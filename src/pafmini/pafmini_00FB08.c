@@ -6973,7 +6973,97 @@ INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00027E84);
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00027FDC);
 #endif
 
+#if FW_VERSION == 100
+extern "C" PSJSValue func_00031A50(const PSJSValue &, const PSJSContext &);
+extern "C" float sce_paf_private_atan2f(float, float);
+
+static inline bool a2_is_int(const PSJSValue &v) { return v.impl != 0 && v.impl->type == 3; }
+static inline bool a2_is_float(const PSJSValue &v) { return v.impl != 0 && v.impl->type == 4; }
+static inline bool a2_is_nan(const PSJSValue &v) { return v.impl != 0 && v.impl->type == 5; }
+static inline bool a2_is_posinf(const PSJSValue &v) { return v.impl != 0 && v.impl->type == 6; }
+static inline bool a2_is_neginf(const PSJSValue &v) { return v.impl != 0 && v.impl->type == 7; }
+
+static inline u32 a2_f2u(float f) {
+    union { float f; u32 u; } u;
+    u.f = f;
+    return u.u;
+}
+
+extern "C" s32 func_0002812C(const PSJSContext &ctx, void *arg1, s32 arg2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
+    PSJSValue x((PSJSValueImpl *)0);
+    PSJSValue y((PSJSValueImpl *)0);
+
+    if (argc >= 2) {
+        y = func_00031A50(argv[0], ctx);
+        x = func_00031A50(argv[1], ctx);
+    } else if (argc == 1) {
+        y = func_00031A50(argv[0], ctx);
+        x = (PSJSValueImpl *)func_0002FC50((s32 *)&ctx, 5);
+    } else {
+        y = (PSJSValueImpl *)func_0002FC50((s32 *)&ctx, 5);
+        x = (PSJSValueImpl *)func_0002FC50((s32 *)&ctx, 5);
+    }
+
+    if ((a2_is_int(y) || a2_is_float(y)) && (a2_is_int(x) || a2_is_float(x))) {
+        float fy = y.ToFloat();
+        float fx = x.ToFloat();
+        float res;
+        if (fy > 0.0f && fx == 0.0f) {
+            res = 1.570796f;
+        } else if (fy < 0.0f && fx == 0.0f) {
+            res = -1.570796f;
+        } else if (a2_f2u(fy) == 0) {
+            if (!(fx > 0.0f) && a2_f2u(fx) != 0) {
+                res = 3.141593f;
+            } else {
+                res = 0.0f;
+            }
+        } else if (a2_f2u(fy) == 0x80000000) {
+            if (fx > 0.0f || a2_f2u(fx) == 0) {
+                res = -0.0f;
+            } else {
+                res = -3.141593f;
+            }
+        } else {
+            res = sce_paf_private_atan2f(fy, fx);
+        }
+        *ret = ((PSJSValueImpl *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, res);
+    } else if (a2_is_posinf(y) && a2_is_posinf(x)) {
+        *ret = ((PSJSValueImpl *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, 0.785398f);
+    } else if (a2_is_posinf(y) && a2_is_neginf(x)) {
+        *ret = ((PSJSValueImpl *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, 2.356194f);
+    } else if (a2_is_neginf(y) && a2_is_posinf(x)) {
+        *ret = ((PSJSValueImpl *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, -0.785398f);
+    } else if (a2_is_neginf(y) && a2_is_neginf(x)) {
+        *ret = ((PSJSValueImpl *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, -2.356194f);
+    } else if (a2_is_nan(y) || a2_is_nan(x)) {
+        *ret = (PSJSValueImpl *)func_0002FC50((s32 *)&ctx, 5);
+    } else if (a2_is_posinf(x)) {
+        float fy = y.ToFloat();
+        if (fy > 0.0f || a2_f2u(fy) == 0) {
+            *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 0);
+        } else {
+            *ret = ((PSJSValueImpl *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, -0.0f);
+        }
+    } else if (a2_is_neginf(x)) {
+        float fy = y.ToFloat();
+        float r;
+        if (fy > 0.0f || a2_f2u(fy) == 0) {
+            r = 3.141593f;
+        } else {
+            r = -3.141593f;
+        }
+        *ret = ((PSJSValueImpl *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, r);
+    } else if (a2_is_posinf(y)) {
+        *ret = ((PSJSValueImpl *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, 1.570796f);
+    } else if (a2_is_neginf(y)) {
+        *ret = ((PSJSValueImpl *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, -1.570796f);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0002812C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_000285E8(const PSJSContext &ctx, void *self_v, s32 a2, s32 argc, PSJSValue *argv, PSJSMathVal *ret_v) {
