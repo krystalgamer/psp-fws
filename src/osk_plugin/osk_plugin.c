@@ -3747,7 +3747,194 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_000059C8);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00005114);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+static inline void HideWidget4118(paf::View *v, const char *name) {
+    paf::PhWidget *w = (paf::PhWidget *)v->FindWidget(name);
+    if (w != 0) {
+        M2C_FIELD(w, s8 *, 0x1FE) = 0;
+        M2C_FIELD(w, s8 *, 0x1FF) = 0;
+        w->UpdateCameras();
+    }
+}
+
+static inline void ShowWidget4118(paf::View *v, const char *name) {
+    paf::PhWidget *w = (paf::PhWidget *)v->FindWidget(name);
+    if (w != 0) {
+        w->ShowFade(100.0f, true, 0);
+    }
+}
+
+static inline void ShowWidget4118(const char *name) {
+    paf::PhWidget *w = (paf::PhWidget *)D_0000F140->FindWidget(name);
+    if (w != 0) {
+        w->ShowFade(100.0f, true, 0);
+    }
+}
+
+extern "C" void func_00004118(s32 arg0, s32 page, s32 a, s32 b, s32 c) {
+    s32 changed = 0;
+    if (D_0000F178 != page) {
+        changed = 1;
+        func_00001B50();
+        D_0000F140->PlaySound((const char *)&D_000118C0);
+        switch (D_0000F17C) {
+        case 0:
+            HideWidget4118(D_0000F140, (const char *)D_0000C050);
+            break;
+        case 1:
+            HideWidget4118(D_0000F140, (const char *)D_0000C0B8);
+            break;
+        default:
+            HideWidget4118(D_0000F140, (const char *)D_0000C050);
+            break;
+        }
+        if (D_0000F291 != 0) {
+            HideWidget4118(D_0000F140, (const char *)D_0000C070);
+        } else {
+            HideWidget4118(D_0000F140, (const char *)D_0000C0AC);
+        }
+        switch (D_0000F178) {
+        case 0:
+            HideWidget4118(D_0000F140, (const char *)D_0000C07C);
+        hide_064:
+            HideWidget4118(D_0000F140, (const char *)D_0000C064);
+            break;
+        case 1:
+            HideWidget4118(D_0000F140, (const char *)D_0000C0E4);
+            goto hide_064;
+        case 2:
+            HideWidget4118(D_0000F140, (const char *)D_0000C0F4);
+        hide_0cc:
+            HideWidget4118(D_0000F140, (const char *)D_0000C0CC);
+            break;
+        case 3:
+            HideWidget4118(D_0000F140, (const char *)D_0000C100);
+            goto hide_0cc;
+        case 4:
+            HideWidget4118(D_0000F140, (const char *)D_0000C110);
+        hide_0d8:
+            HideWidget4118(D_0000F140, (const char *)D_0000C0D8);
+            break;
+        case 5:
+            HideWidget4118(D_0000F140, (const char *)D_0000C118);
+            goto hide_0d8;
+        case 100:
+            HideWidget4118(D_0000F140, (const char *)D_0000C128);
+            func_000012F4();
+            break;
+        case 101:
+            HideWidget4118(D_0000F140, (const char *)D_0000C128);
+            func_000012F4();
+            break;
+        }
+    }
+    func_000017EC();
+    D_0000F178 = page;
+    if (D_0000F290 == 0) {
+        func_000035EC(D_0000F140->FindWidget((const char *)D_0000F158));
+    }
+    switch (D_0000F17C) {
+    case 0:
+        ShowWidget4118(D_0000F140, (const char *)D_0000C050);
+        break;
+    case 1:
+        ShowWidget4118(D_0000F140, (const char *)D_0000C0B8);
+        break;
+    default:
+        ShowWidget4118(D_0000F140, (const char *)D_0000C050);
+        break;
+    }
+    if (D_0000F291 != 0) {
+        ShowWidget4118((const char *)D_0000C070);
+    } else {
+        ShowWidget4118((const char *)D_0000C0AC);
+    }
+    switch (D_0000F178) {
+    case 0:
+        if (changed != 0) {
+            ShowWidget4118((const char *)D_0000C07C);
+            ShowWidget4118((const char *)D_0000C064);
+        }
+        if (a != 0) {
+            ShowWidget4118((const char *)D_0000C08C);
+            ShowWidget4118((const char *)D_0000C09C);
+        }
+        if (b != 0) {
+            ShowWidget4118((const char *)D_0000C1A0);
+        }
+        break;
+    case 1:
+        if (changed != 0) {
+            ShowWidget4118((const char *)D_0000C0E4);
+            ShowWidget4118((const char *)D_0000C064);
+        }
+        if (a != 0) {
+            ShowWidget4118((const char *)D_0000C138);
+            ShowWidget4118((const char *)D_0000C09C);
+        }
+        if (b != 0) {
+            ShowWidget4118((const char *)D_0000C1A0);
+        }
+        break;
+    case 2:
+        if (changed != 0) {
+            ShowWidget4118((const char *)D_0000C0F4);
+            ShowWidget4118((const char *)D_0000C0CC);
+        }
+        if (a != 0) {
+            if (c != 0) {
+                ShowWidget4118((const char *)D_0000C148);
+                ShowWidget4118((const char *)D_0000C09C);
+            } else {
+                ShowWidget4118((const char *)D_0000C170);
+                ShowWidget4118((const char *)D_0000C09C);
+            }
+        }
+        break;
+    case 3:
+        if (changed != 0) {
+            ShowWidget4118((const char *)D_0000C100);
+            ShowWidget4118((const char *)D_0000C0CC);
+        }
+        if (b != 0) {
+            if (c != 0) {
+                ShowWidget4118((const char *)D_0000C15C);
+                ShowWidget4118((const char *)D_0000C1A0);
+            } else {
+                ShowWidget4118((const char *)D_0000C188);
+                ShowWidget4118((const char *)D_0000C1A0);
+            }
+        }
+        break;
+    case 4:
+        if (changed != 0) {
+            ShowWidget4118((const char *)D_0000C110);
+            ShowWidget4118((const char *)D_0000C0D8);
+        }
+        if (a != 0) {
+            ShowWidget4118((const char *)D_0000C09C);
+        }
+        break;
+    case 5:
+        if (changed != 0) {
+            ShowWidget4118((const char *)D_0000C118);
+            ShowWidget4118((const char *)D_0000C0D8);
+        }
+        if (b != 0) {
+            ShowWidget4118((const char *)D_0000C1A0);
+        }
+        break;
+    case 100:
+        ShowWidget4118((const char *)D_0000C128);
+        func_000010E4();
+        break;
+    case 101:
+        ShowWidget4118((const char *)D_0000C128);
+        func_000010E4();
+        break;
+    }
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00004118);
 #endif
 
