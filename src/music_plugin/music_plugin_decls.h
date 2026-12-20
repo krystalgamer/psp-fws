@@ -954,10 +954,21 @@ public:
 #if FW_VERSION == 100
 class Class_000609C0_2 : public Class_00060B30, public Class_00060D20 {
 public:
-    char pad8[0x2C];
+    s32 f08;
+    s32 f0C;
+    s32 f10;
+    u8 *f14;
+    void *f18;
+    volatile s32 f1C;
+    volatile s32 f20;
+    s32 f24;
+    s32 f28;
+    s32 f2C;
+    s32 f30;
     Class_0005E098 unk34;
     char pad3C[4];
     Class_00060C38 unk40;
+    Class_000609C0_2();
     virtual ~Class_000609C0_2();
     virtual void v0();
     virtual void v1();
