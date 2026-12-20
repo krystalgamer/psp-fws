@@ -1947,8 +1947,230 @@ extern "C" s32 func_000BD364(u8 *self) {
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BD364);
 #endif
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BD418);
+#if FW_VERSION == 100
+extern "C" s32 func_000BE1EC(u8 *, s32, s32);
+
+struct CacheVt_BD4D4 {
+    void *ctx00;
+    u8 pad04[0x10];
+    s32 (*put14)(void *, void *, u8 *, s32);
+    u8 pad18[0x0C];
+    s32 (*get24)(void *, void *, u8 *);
+};
+
+struct Lib_BD4D4 {
+    u8 pad00[0x08];
+    CacheVt_BD4D4 *cache8;
+};
+
+struct Font_BD4D4 {
+    u8 pad00[0x40];
+    s32 f40;
+    u8 pad44[0x04];
+    Lib_BD4D4 *lib48;
+    u8 pad4C[0x04];
+    s32 f50;
+    u32 ver;
+};
+
+struct Glyph_BD4D4 {
+    s32 w;
+    s32 h;
+    s32 left;
+    s32 top;
+    u8 pad10[0x28];
+    u8 flags38;
+    u8 f39;
+    u16 f3A;
+};
+
+struct Obj_BD4D4 {
+    u32 f00;
+    Font_BD4D4 *font;
+    u32 f08;
+    u32 f0C;
+    Glyph_BD4D4 glyph;
+};
+
+extern "C" s32 func_000BD4D4(void *o_v, s32 *p1, s32 *p2, s32 *p3, s32 *p4, s32 *p5, s32 *p6, void *cache, s32 hit) {
+    Obj_BD4D4 *o = (Obj_BD4D4 *)o_v;
+    u8 buf6[6];
+    u8 buf8[8];
+    s32 readErr;
+    u8 *buf;
+    s32 len;
+    Glyph_BD4D4 *g = &o->glyph;
+    s32 f0, f1, f2, f3;
+    s32 v3C, v40, v44, v48, v4C, v50, v54, b1, b2, b3;
+
+    if (o->font->ver < 2) {
+        buf = buf6;
+        len = 6;
+    } else {
+        buf = buf8;
+        len = 8;
+    }
+
+    s32 got = 0;
+    if (cache != NULL && hit != 0) {
+        if (o->font->lib48->cache8->get24(o->font->lib48->cache8->ctx00, cache, buf) >= 0) {
+            got = 1;
+        }
+    }
+    if (!got) {
+        if (((s32 (*)(void *, s32, s32, u8 *, s32, s32, s32 *))func_000BEF7C)(o->font->lib48, o->font->f40, o->font->f50, buf, len, 1, &readErr) == 0) {
+            return (s32)0x80460007;
+        }
+        if (readErr != 0) {
+            return (s32)0x80460007;
+        }
+        if (cache != NULL && hit == 0) {
+            o->font->lib48->cache8->put14(o->font->lib48->cache8->ctx00, cache, buf, len);
+        }
+    }
+
+    v3C = func_000BE248(buf, 0, 14);
+    v40 = func_000BE248(buf, 14, 7);
+    v44 = func_000BE248(buf, 21, 7);
+    v48 = func_000BE1EC(buf, 28, 7);
+    v4C = func_000BE1EC(buf, 35, 7);
+    v50 = func_000BE248(buf, 42, 2);
+    v54 = func_000BE248(buf, 44, 1);
+    b1 = func_000BE248(buf, 45, 1);
+    b2 = func_000BE248(buf, 46, 1);
+    b3 = func_000BE248(buf, 47, 1);
+
+    if (o->font->ver >= 2) {
+        f0 = func_000BE248(buf, 48, 2);
+        f1 = func_000BE248(buf, 50, 2);
+        f2 = func_000BE248(buf, 52, 3);
+        f3 = func_000BE248(buf, 55, 9);
+    } else {
+        f3 = 0;
+        f2 = 0;
+        f1 = 0;
+        f0 = 0;
+    }
+
+    g->w = v40;
+    g->h = v44;
+    g->left = v48;
+    g->top = v4C;
+    *p1 = v54;
+    *p2 = b1;
+    *p3 = b2;
+    *p4 = b3;
+    *p5 = v50;
+    *p6 = v3C;
+
+    if (o->font->ver < 2) {
+        g->flags38 = 0;
+        g->f3A = 0;
+    } else {
+        g->f3A = (u16)f3;
+        g->flags38 = (u8)((f0 << 5) | (f1 << 3) | f2);
+    }
+    g->f39 = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BD4D4);
+#endif
+#if FW_VERSION == 100
+struct CacheVt_BD800 {
+    void *ctx00;
+    u8 pad04[0x18];
+    s32 (*put1C)(void *, void *, u8 *, s32);
+    u8 pad20[0x0C];
+    s32 (*get2C)(void *, void *, u8 *);
+};
+
+struct Lib_BD800 {
+    u8 pad00[0x08];
+    CacheVt_BD800 *cache8;
+};
+
+struct Font_BD800 {
+    u8 pad00[0x40];
+    s32 f40;
+    u8 pad44[0x04];
+    Lib_BD800 *lib48;
+    u8 pad4C[0x04];
+    s32 f50;
+    u32 ver;
+};
+
+struct ShadowGlyph_BD800 {
+    s32 w;
+    s32 h;
+    s32 left;
+    s32 top;
+};
+
+struct Obj_BD800 {
+    u32 f00;
+    Font_BD800 *font;
+    u32 f08;
+    u32 f0C;
+    ShadowGlyph_BD800 glyph;
+};
+
+extern "C" s32 func_000BD800(GlyphCtx_BC3B8 *o_v, s32 *p1, s32 *p2, s32 *p3, s32 *p4, s32 *p5, s32 *p6, s32 cache, s32 hit) {
+    Obj_BD800 *o = (Obj_BD800 *)o_v;
+    u8 buf[6];
+    s32 readErr;
+    ShadowGlyph_BD800 *g = &o->glyph;
+
+    if (o->font->ver < 2) {
+        *p6 = 0;
+        *p5 = 0;
+        *p4 = 0;
+        *p3 = 0;
+        *p2 = 0;
+        *p1 = 0;
+        return 0;
+    }
+
+    s32 got = 0;
+    if (cache != 0 && hit != 0) {
+        if (o->font->lib48->cache8->get2C(o->font->lib48->cache8->ctx00, (void *)cache, buf) >= 0) {
+            got = 1;
+        }
+    }
+    if (!got) {
+        if (((s32 (*)(void *, s32, s32, u8 *, s32, s32, s32 *))func_000BEF7C)(o->font->lib48, o->font->f40, o->font->f50, buf, 6, 1, &readErr) == 0) {
+            return (s32)0x80460007;
+        }
+        if (readErr != 0) {
+            return (s32)0x80460007;
+        }
+        if (cache != 0 && hit == 0) {
+            o->font->lib48->cache8->put1C(o->font->lib48->cache8->ctx00, (void *)cache, buf, 6);
+        }
+    }
+
+    s32 v0 = func_000BE248(buf, 0, 14);
+    s32 v1 = func_000BE248(buf, 14, 7);
+    s32 v2 = func_000BE248(buf, 21, 7);
+    s32 v3 = func_000BE1EC(buf, 28, 7);
+    s32 v4 = func_000BE1EC(buf, 35, 7);
+    s32 v5 = func_000BE248(buf, 42, 2);
+
+    *p1 = v1;
+    g->w = v1;
+    *p2 = v2;
+    g->h = v2;
+    *p3 = v3;
+    g->left = v3;
+    *p4 = v4;
+    g->top = v4;
+    *p5 = v5;
+    *p6 = v0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BD800);
+#endif
 #if FW_VERSION == 100
 struct CacheVt_BDA14 {
     void *ctx;

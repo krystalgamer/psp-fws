@@ -1,5 +1,6 @@
 /* lang: c++ */
 /* compiler[100]: 1.5.1 */
+/* cst[100]: unmerged */
 /* cflags[100]: -O2 -ffunction-sections */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -2554,7 +2555,38 @@ INCLUDE_RODATA("nonmatchings/paf", D_0016EE44);
 INCLUDE_ASM("nonmatchings/paf", func_00008214);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION == 100
+struct __attribute__((packed)) Packed8658 {
+    float pos[3];
+    float col[4];
+    float sz[3];
+    float sc[3];
+    s16 style;
+    u8 pad36[2];
+    u8 rest[4];
+};
+
+extern "C" void func_00008658(void *a0, void *a1, paf::PhWidget *w, const Packed8658 *d, void *a4) {
+    if (a4 != NULL) {
+        ((void (*)(s32, s32))func_0000202C)((s32)((u8 *)w + 4), (s32)a4);
+    }
+
+    w->SetPos_ontimer(vec4(d->pos[0], d->pos[1], d->pos[2], 1.0f), (paf::PhWidget *)NULL);
+    w->KillTimerCB(0x1000001);
+
+    w->vfunc50(vec4(d->col[0], d->col[1], d->col[2], d->col[3]));
+    w->KillTimerCB(0x1000002);
+
+    w->vfunc58(vec4(d->sz[0], d->sz[1], d->sz[2], 1.0f));
+    w->KillTimerCB(0x1000004);
+
+    w->SetScale_ontimer(vec4(d->sc[0], d->sc[1], d->sc[2], 1.0f));
+    w->KillTimerCB(0x1000005);
+
+    w->vfunc6C(0xE, d->style);
+    ((void (*)(void *, void *, void *, const char *, void *, s32, const void *))func_00008E6C)(a0, a1, w, D_0016E768, (u8 *)a0 + 0x140, 0x2000A, d->rest);
+}
+#elif FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/paf", func_00008658);
 #endif
 
