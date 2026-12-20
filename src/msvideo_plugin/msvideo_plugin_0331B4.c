@@ -718,7 +718,61 @@ extern "C" void func_000344E8(Pool344E8 *self, s32 count, s32 stride) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_000344E8);
 #endif
 
+#if FW_VERSION == 100
+struct Node345E4 {
+    void *next;
+    void *m04;
+    void *m08;
+    u32 m0C;
+    void *m10;
+    void *m14;
+    void *m18;
+    void *m1C;
+    void *m20;
+};
+struct Q345E4 {
+    u32 m00;
+    Node345E4 *used;
+    Node345E4 *free;
+    u32 m0C;
+    u32 lock;
+};
+
+extern "C" s32 func_000345E4(Q345E4 *self, u32 a1, u32 a2, u32 a3, u32 a4, void **out5, void **out6, void **out7) {
+    func_000250D4((s32) &self->lock);
+    Node345E4 *n = self->free;
+    if (n == NULL) {
+        func_000250F0((s32) &self->lock);
+        return 1;
+    }
+    self->free = (Node345E4 *) n->next;
+    if (self->used == NULL) {
+        self->used = n;
+    } else {
+        Node345E4 *cur = self->used;
+        while (cur->next != NULL) {
+            cur = (Node345E4 *) cur->next;
+        }
+        cur->next = n;
+    }
+    u32 base = n->m0C;
+    void *v20 = n->m20;
+    void *v04 = n->m04;
+    *out6 = (void *) base;
+    n->m08 = (void *) 1;
+    *out5 = v04;
+    *out7 = v20;
+    n->m10 = (void *) a1;
+    n->m14 = (void *) (base + a2);
+    n->m18 = (void *) a3;
+    n->m1C = (void *) a4;
+    n->next = NULL;
+    func_000250F0((s32) &self->lock);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_000345E4);
+#endif
 
 #if FW_VERSION == 100
 struct Node3470C {
