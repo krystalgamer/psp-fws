@@ -156,8 +156,6 @@ extern "C" s32 func_0001F474(int ctx_) {
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_0001F474);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_01C97C", _Z13PSJS_ExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_);
-
 #if FW_VERSION == 100
 extern "C" void *func_0001B870(void *, const PSJSContext *, int, PSJSValue *, const PSJSValue *, void *);
 extern "C" void func_0001BACC(void *, void *);
@@ -177,6 +175,38 @@ struct PSJSStack_Exec {
     PSJSValue *data;
     s32 count;
 };
+
+int PSJS_ExecFunc(const PSJSContext &ctx, const PSJSValue &fn, PSJSValue &self, int argc, PSJSValue *argv, PSJSValue *ret) {
+    if (*(void **)&ctx != NULL) {
+        int rc = -4;
+        if (fn.impl != NULL && fn.impl->type == 9) {
+            PSJSObjV_Exec *obj = (PSJSObjV_Exec *)fn.impl->obj;
+            PSJSObjV_Exec *fobj = (obj && obj->IsKindOf(&D_001704F0)) ? obj : NULL;
+            if (fobj != NULL) {
+                s32 code = fobj->unk1C;
+                void *env = func_0001B870(*(void **)&ctx, &ctx, argc, argv, &fn, fobj);
+                s32 ok = func_0001BEE8(&ctx, (s32)env, &self, code);
+                char *cimpl = *(char **)&ctx;
+                PSJSStack_Exec *stk = (PSJSStack_Exec *)(cimpl + 0x44);
+                *ret = stk->data[stk->count - 1];
+                func_00027854(stk);
+                func_0001BACC(*(void **)&ctx, env);
+                if (ok) return 0;
+                return -1;
+            }
+            PSJSObjV_Exec *nobj = (obj && obj->IsKindOf(&D_001702B8)) ? obj : NULL;
+            if (nobj != NULL) {
+                s32 mode = (self.impl && self.impl->type == 9) ? 2 : 1;
+                if (func_0002D478(nobj, &ctx, &self, mode, argc, argv, ret)) return 0;
+                return -1;
+            }
+            *ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)0, "function exec error(illegal function value)");
+        }
+        return rc;
+    }
+    *ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)0, "function exec error(illegal context)");
+    return -4;
+}
 
 int PSJS_InternalExecFunc(const PSJSContext &ctx, const PSJSValue &fn, PSJSValue &self, int argc, PSJSValue *argv, PSJSValue *ret) {
     if (*(void **)&ctx != NULL && fn.impl != NULL && fn.impl->type == 9) {
@@ -205,6 +235,7 @@ int PSJS_InternalExecFunc(const PSJSContext &ctx, const PSJSValue &fn, PSJSValue
     return -4;
 }
 #else
+INCLUDE_ASM("nonmatchings/paf_01C97C", _Z13PSJS_ExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_);
 INCLUDE_ASM("nonmatchings/paf_01C97C", _Z21PSJS_InternalExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_);
 #endif
 
