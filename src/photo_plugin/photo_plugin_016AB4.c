@@ -5,6 +5,9 @@
 #include "photo_plugin_decls.h"
 
 #if FW_VERSION == 100
+/* vtable header (2 zero words) of PhSlideView1 at 0x23E98 (KEY-1) */
+extern const u32 D_00023E98_v100[2] = { 0, 0 };
+
 Arr_0000970C::Arr_0000970C(const Arr_0000970CAlloc &a) : alloc(a) {
     data = NULL;
     count = 0;

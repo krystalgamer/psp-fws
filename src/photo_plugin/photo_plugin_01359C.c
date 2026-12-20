@@ -1834,7 +1834,98 @@ extern "C" void func_00016250(s32 status, void *img_, void *self_) {
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00031318);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00025F14);
+extern Str_0000389C D_00024740;
+extern const char D_00031318[];
+extern vec4 D_00024760;
+extern vec4 D_00024770;
+extern vec4 D_00024780;
+extern vec4 D_00024790;
+extern vec4 D_000247A0;
+extern vec4 D_000247B0;
+extern vec4 D_000247C0;
+extern vec4 D_000247D0;
+extern vec4 D_000247E0;
+
+struct Vec4Init25F14 {
+    float x, y, z, w;
+    void init(float a, float b, float c, float d) {
+        x = a;
+        y = b;
+        z = c;
+        w = d;
+    }
+};
+
+static inline void InitStr25F14(Str_0000389C *s, const char *p, const VAlloc &a = VAlloc()) {
+    s->buf = &PRX_ZERO;
+    s->len = 0;
+    ((VStr *) s)->Assign(p);
+}
+
+M2C_UNK func_00025F14(s32 init, s32 prio) {
+    if (prio == 0xFFFF && init == 1) {
+        InitStr25F14(&D_00024740, D_00031318);
+    }
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init25F14 *) &D_00024750)->init(0.5f, 0.5f, 0.5f, 1.0f);
+    }
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init25F14 *) &D_00024760)->init(200.0f, -118.0f, 0.0f, 1.0f);
+    }
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init25F14 *) &D_00024770)->init(0.0f, -118.0f, 0.0f, 1.0f);
+    }
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init25F14 *) &D_00024780)->init(22.0f, -118.0f, 0.0f, 1.0f);
+    }
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init25F14 *) &D_00024790)->init(0.0f, -61.0f, 0.0f, 1.0f);
+    }
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init25F14 *) &D_000247A0)->init(22.0f, -61.0f, 0.0f, 1.0f);
+    }
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init25F14 *) &D_000247B0)->init(200.0f, -61.0f, 0.0f, 1.0f);
+    }
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init25F14 *) &D_000247C0)->init(0.0f, -162.0f, 0.0f, 1.0f);
+    }
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init25F14 *) &D_000247D0)->init(0.0f, -105.0f, 0.0f, 1.0f);
+    }
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init25F14 *) &D_000247E0)->init(0.0f, -170.0f, 0.0f, 1.0f);
+        Vec4Init25F14 *base = (Vec4Init25F14 *) D_00025620;
+        Vec4Init25F14 *p = base;
+        p->init(0.20f, 0.78f, 0.84f, 0.80f);
+        p++;
+        p->init(0.11f, 0.80f, 0.47f, 0.80f);
+        p++;
+        p->init(0.47f, 0.82f, 0.05f, 0.80f);
+        p++;
+        p->init(0.96f, 0.45f, 0.56f, 0.80f);
+        p++;
+        p->init(0.06f, 0.62f, 0.06f, 0.80f);
+        p++;
+        p->init(0.69f, 0.24f, 0.91f, 0.80f);
+        p++;
+        p->init(0.08f, 0.77f, 0.85f, 0.80f);
+        p++;
+        p->init(0.04f, 0.39f, 0.80f, 0.80f);
+        p++;
+        p->init(0.80f, 0.76f, 0.00f, 0.80f);
+        p++;
+        p->init(0.93f, 0.42f, 0.01f, 0.80f);
+        p++;
+        p->init(0.60f, 0.27f, 0.03f, 0.80f);
+        p++;
+        p->init(0.31f, 0.65f, 0.66f, 0.80f);
+        p++;
+    }
+    if (prio == 0xFFFF && init == 0) {
+        D_00024740.~Str_0000389C();
+    }
+}
 
 void func_000262E4(void) {
     func_00025F14(1, 0xFFFF);
