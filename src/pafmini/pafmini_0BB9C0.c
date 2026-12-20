@@ -1562,7 +1562,107 @@ void func_000BE764(s32 arg0, s32 arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BE764);
 #endif
 
+#if FW_VERSION == 100
+struct MState_ia {
+    u32 pad00;
+    u32 max_fast;
+    u8 pad08[0x358 - 8];
+    u32 mmap_threshold;
+};
+
+#define req2sz_ia(req) (((u32)((req) + 11) < 16) ? 16U : (((u32)((req) + 11)) & ~7U))
+
+extern "C" s32 func_000BE784(s32 n_elements_s, s32 *sizes_s, s32 opts, s32 chunks_s) {
+    u32 n_elements = (u32)n_elements_s;
+    u32 *sizes = (u32 *)sizes_s;
+    void **chunks = (void **)chunks_s;
+    MState_ia *av = (MState_ia *)D_000E6040;
+    u32 element_size;
+    u32 contents_size;
+    u32 array_size;
+    void *mem;
+    MChunk_dl *p;
+    u32 remainder_size;
+    void **marray;
+    MChunk_dl *array_chunk;
+    s32 mmx;
+    u32 size;
+
+    if (av->max_fast == 0) {
+        func_000BE184((s32)av);
+    }
+
+    if (chunks != 0) {
+        if (n_elements == 0) {
+            return (s32)chunks;
+        }
+        marray = chunks;
+        array_size = 0;
+    } else {
+        if (n_elements == 0) {
+            return (s32)func_000BDB9C(0);
+        }
+        marray = 0;
+        array_size = req2sz_ia(n_elements * sizeof(void *));
+    }
+
+    if (opts & 1) {
+        element_size = req2sz_ia(*sizes);
+        contents_size = n_elements * element_size;
+    } else {
+        element_size = 0;
+        contents_size = 0;
+        for (u32 i = 0; i != n_elements; ++i) {
+            contents_size += req2sz_ia(sizes[i]);
+        }
+    }
+
+    size = contents_size + array_size - 7;
+    mmx = av->mmap_threshold;
+    av->mmap_threshold = 0;
+    mem = func_000BDB9C(size);
+    av->mmap_threshold = mmx;
+    if (mem == 0) {
+        return 0;
+    }
+
+    p = (MChunk_dl *)((u8 *)mem - 8);
+    remainder_size = p->size & ~3;
+
+    if (opts & 2) {
+        sce_paf_private_memset(mem, 0, remainder_size - array_size - 4);
+    }
+
+    if (marray == 0) {
+        array_chunk = (MChunk_dl *)((u8 *)p + contents_size);
+        marray = (void **)((u8 *)array_chunk + 8);
+        array_chunk->size = (remainder_size - contents_size) | 1;
+        remainder_size = contents_size;
+    }
+
+    for (u32 i = 0; ; ++i) {
+        marray[i] = (void *)((u8 *)p + 8);
+        if (i != n_elements - 1) {
+            if (element_size != 0) {
+                size = element_size;
+            } else {
+                size = req2sz_ia(sizes[i]);
+            }
+            remainder_size -= size;
+            p->size = size | 1;
+            p = (MChunk_dl *)((u8 *)p + size);
+        } else {
+            p->size = remainder_size | 1;
+            break;
+        }
+    }
+
+    return (s32)marray;
+}
+#undef req2sz_ia
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BE784);
+#endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000D9FBC);
