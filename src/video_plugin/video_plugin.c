@@ -2505,7 +2505,74 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000033B4);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+extern char PRX_ZERO;
+extern const char D_00040B74[];
+extern const char D_000025EC[];
+extern "C" void func_000043BC();
+extern "C" void _ZN3paf4View9InitParamC1Ev(void *);
+extern "C" void _ZN12Str_00001834D1Ev(void *);
+extern "C" void _ZN4VStraSERKS_(void *, const void *);
+
+struct Alloc2BAC { Alloc2BAC() {} ~Alloc2BAC() {} };
+struct StrRaw {
+    char *buf;
+    s32 len;
+    s32 unk8;
+    void Assign(const void *s) { ((void *(*)(void *, const void *))func_00004D84)(this, s); }
+    ~StrRaw() { _ZN12Str_00001834D1Ev(this); }
+};
+struct Str2BAC {
+    char *buf;
+    s32 len;
+    s32 unk8;
+    Str2BAC(const Alloc2BAC &a = Alloc2BAC()) : buf(&PRX_ZERO), len(0) {}
+    Str2BAC(const char *s, const Alloc2BAC &a = Alloc2BAC()) : buf(&PRX_ZERO), len(0) { ((void *(*)(void *, const void *))func_00004D84)(this, s); }
+    ~Str2BAC() { _ZN12Str_00001834D1Ev(this); }
+    Str2BAC &operator=(const Str2BAC &o) { ((void *(*)(void *, const void *))_ZN4VStraSERKS_)(this, &o); return *this; }
+};
+struct Val2BAC {
+    enum Type { Int, Float, String };
+    Type f0;
+    s32 f4;
+    Str2BAC str;
+    Val2BAC(s32 v) : f0(Int), f4(v) {}
+};
+struct Map2BAC {
+    s32 f0, f4, f8, fC;
+    ~Map2BAC() { func_00001AFC((s32)this); }
+};
+extern "C" VMapVal &func_00004DF0(VMap *, const VStr &);
+
+struct InitParam2BAC {
+    StrRaw s0;
+    StrRaw sC;
+    void *cb18;
+    s32 f1C;
+    void *cb20;
+    StrRaw s24;
+    u8 pad30[8];
+    s32 f38;
+    s32 f3C;
+    Map2BAC map40;
+    InitParam2BAC() { _ZN3paf4View9InitParamC1Ev(this); }
+};
+
+extern "C" void func_00002BAC(s32 arg0) {
+    InitParam2BAC param;
+    param.s0.Assign(D_00002584);
+    param.sC.Assign(&D_0004095C);
+    param.cb18 = (void *)func_00003FA4;
+    param.cb20 = (void *)func_000043BC;
+    param.s24.Assign(D_00040B74);
+    param.map40.fC = 0xC;
+    ((Val2BAC &(*)(Map2BAC *, const Str2BAC &)) func_00004DF0)(&param.map40, Str2BAC(D_000025EC)) = Val2BAC(arg0);
+    param.f38 = 0x100000;
+    paf::View::Load(*(paf::View::InitParam *)&param, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00002BAC);
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -2589,7 +2656,7 @@ extern const char D_00040A4C[];
 
 extern "C" {
 void func_00003764(s32);
-void func_00002BAC(void);
+void func_00002BAC(s32);
 void func_000036BC(void);
 void func_0000C780(void *, s32);
 void *_ZN3paf9Framework8InstanceEv(void);
@@ -2730,7 +2797,7 @@ extern "C" s32 func_00002CFC(s32 mode) {
         ((void (*)(void))func_00003764)();
         break;
     case 3:
-        func_00002BAC();
+        ((void (*)(void))func_00002BAC)();
         break;
     }
     return 0;
