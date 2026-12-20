@@ -1,4 +1,4 @@
-/* cflags[100]: -O2 -g */
+/* cflags[100]: -O2 -g -fno-builtin-strcpy */
 /* cflags: -O2 */
 /* compiler[270,271]: 1.9.2 */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
@@ -2569,7 +2569,237 @@ void func_0000F880(SceThread *thread) {
     g_threadmanInfo.vfpuSwitchCount++;
 }
 
+#if FW_VERSION == 100
+typedef struct {
+    u32 size;
+    u32 unk4;
+    u32 unk8;
+    u32 attr;
+} SceMemPartInfo;
+
+typedef struct {
+    u32 size;
+    u32 align;
+} SceHeapAllocOpt;
+
+typedef struct {
+    u32 size;
+    SceUID stackMpid;
+} SceThreadCreateOpt;
+
+SceUID sceKernelCreateThread(const char *name, void *entry, s32 initPriority, u32 stackSize, u32 attr, SceThreadCreateOpt *option) {
+    SceSysmemUidCB *cb;
+    s32 intr;
+    SceUID uid;
+    void *ra;
+    u32 oldK1;
+    SceThread *th;
+    s32 ret;
+    SceUID mpid;
+    SceUID blockId;
+    u32 uidAttr;
+
+    ra = getRa();
+    oldK1 = shiftK1Noreorder();
+
+    if ((k1IsUserMode() && IS_USER_ADDR(name) == 0)
+        || (k1IsUserMode() && IS_USER_ADDR(entry) == 0)
+        || (k1IsUserMode() && ((u32)option | ((u32)option + 8)) >> 31)) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (g_threadmanInfo.currentThread->unk44 != 0) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+
+    if ((attr & 0x0FCFBF00) != 0) {
+        setK1(oldK1);
+        return 0x80020191;
+    }
+
+    if (k1IsUserMode()) {
+        attr &= 0x0FFFFFFF;
+        attr |= g_threadmanInfo.currentThread->attr & 0xF0000000;
+    }
+
+    if ((u32)(initPriority - 1) >= 0x7E) {
+        setK1(oldK1);
+        return 0x80020193;
+    }
+    if (__builtin_expect((s32)attr < 0, 0)) {
+        if ((u32)(initPriority - 8) >= 0x70) {
+            setK1(oldK1);
+            return 0x80020193;
+        }
+        attr |= 0xFF;
+    }
+
+    if (((u32)entry & 3) != 0) {
+        setK1(oldK1);
+        return 0x80020192;
+    }
+
+    if (stackSize < 0x200) {
+        setK1(oldK1);
+        return 0x80020194;
+    }
+
+    memset(&g_threadmanInfo.tmpInfo.buf[0x18], 0, sizeof(SceThreadCreateOpt));
+    if (option != NULL) {
+        u32 cp = option->size;
+        if (cp > sizeof(SceThreadCreateOpt)) {
+            cp = sizeof(SceThreadCreateOpt);
+        }
+        memcpy(&g_threadmanInfo.tmpInfo.buf[0x18], option, cp);
+    }
+
+    intr = sceKernelCpuSuspendIntr();
+    if (k1IsUserMode()) {
+        uidAttr = 0xFF;
+    } else {
+        uidAttr = attr & 0xFF;
+    }
+    ret = sceKernelCreateUID(g_threadmanInfo.uidThreadType, name, uidAttr, &cb);
+    if (ret != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return ret;
+    }
+
+    th = UID_CB_TO_DATA(cb, g_threadmanInfo.uidThreadType, SceThread);
+    uid = cb->uid;
+    th->initPriority = initPriority;
+    *(SceThreadCreateOpt **)&th->unkE0[0] = option;
+    th->attr = attr;
+    *(u32 *)&th->unkD4[0] = attr;
+    th->entry = entry;
+    th->gpReg = (u32)getGp();
+
+    strcpy((char *)&g_threadmanInfo.tmpInfo.buf[0x20], "stack:");
+    strncpy((char *)&g_threadmanInfo.tmpInfo.buf[0x26], name, 0x19);
+    g_threadmanInfo.tmpInfo.buf[0x3F] = '\0';
+
+    stackSize = (stackSize + 0xFF) & ~0xFF;
+    mpid = ((SceThreadCreateOpt *)&g_threadmanInfo.tmpInfo.buf[0x18])->stackMpid;
+    if (mpid == 0) {
+        mpid = ((s32)th->attr < 0) ? 2 : 1;
+    }
+
+    ((SceMemPartInfo *)&g_threadmanInfo.tmpInfo.buf[0x00])->size = 0x10;
+    ret = sceKernelQueryMemoryPartitionInfo(mpid, &g_threadmanInfo.tmpInfo.buf[0x00]);
+    if (ret != 0) {
+        threadmanAssert(sceKernelDeleteUID(uid) == 0, D_000150BC, __FUNCTION__, 0x371);
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return ret;
+    }
+
+    if ((s32)th->attr < 0 && (((SceMemPartInfo *)&g_threadmanInfo.tmpInfo.buf[0x00])->attr & 3) != 3) {
+        threadmanAssert(sceKernelDeleteUID(uid) == 0, D_000150BC, __FUNCTION__, 0x379);
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+
+    blockId = sceKernelAllocPartitionMemory(mpid, (char *)&g_threadmanInfo.tmpInfo.buf[0x20], 1, stackSize, NULL);
+    if (blockId <= 0) {
+        threadmanAssert(sceKernelDeleteUID(uid) == 0, D_000150BC, __FUNCTION__, 0x381);
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020190;
+    }
+
+    th->stackSize = stackSize;
+    th->stack = sceKernelGetBlockHeadAddr(blockId);
+
+    if ((s32)th->attr < 0) {
+        char *kstackName = (char *)&g_threadmanInfo.tmpInfo.buf[0x20];
+        strcpy(kstackName, "kstack:");
+        strncpy(kstackName + 7, name, 0x18);
+        kstackName[0x1F] = '\0';
+
+        blockId = sceKernelAllocPartitionMemory(1, kstackName, 1, 0x800, NULL);
+        if (blockId <= 0) {
+            threadmanAssert(sceKernelDeleteUID(uid) == 0, D_000150BC, __FUNCTION__, 0x391);
+            sceKernelCpuResumeIntr(intr);
+            setK1(oldK1);
+            return 0x80020190;
+        }
+        th->kStackSize = 0x800;
+        th->kStack = sceKernelGetBlockHeadAddr(blockId);
+
+        if (g_threadmanInfo.profilerMode == 1) {
+            th->profiler = sceKernelAllocHeapMemory(g_threadmanInfo.heapId, 0x54);
+            if (th->profiler == NULL) {
+                threadmanAssert(sceKernelDeleteUID(uid) == 0, D_000150BC, __FUNCTION__, 0x39D);
+                sceKernelCpuResumeIntr(intr);
+                setK1(oldK1);
+                return 0x80020190;
+            }
+            memset(th->profiler, 0, 0x54);
+        }
+    }
+
+    ((SceHeapAllocOpt *)&g_threadmanInfo.tmpInfo.buf[0x10])->size = 8;
+    ((SceHeapAllocOpt *)&g_threadmanInfo.tmpInfo.buf[0x10])->align = 0x40;
+    th->context = sceKernelAllocHeapMemoryWithOption(g_threadmanInfo.heapId, 0x120, &g_threadmanInfo.tmpInfo.buf[0x10]);
+    if (th->context == NULL) {
+        threadmanAssert(sceKernelDeleteUID(uid) == 0, D_000150BC, __FUNCTION__, 0x3AC);
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020190;
+    }
+
+    if ((attr & 0x4000) != 0) {
+        ((SceHeapAllocOpt *)&g_threadmanInfo.tmpInfo.buf[0x10])->size = 8;
+        ((SceHeapAllocOpt *)&g_threadmanInfo.tmpInfo.buf[0x10])->align = 0x40;
+        th->vfpuContext = sceKernelAllocHeapMemoryWithOption(g_threadmanInfo.heapId, 0x240, &g_threadmanInfo.tmpInfo.buf[0x10]);
+        if (th->vfpuContext == NULL) {
+            threadmanAssert(sceKernelDeleteUID(uid) == 0, D_000150BC, __FUNCTION__, 0x3B9);
+            sceKernelCpuResumeIntr(intr);
+            setK1(oldK1);
+            return 0x80020190;
+        }
+    }
+
+    {
+        SceThreadLink *dormantHead = (SceThreadLink *)&g_threadmanInfo.dormantThreads;
+        SceThreadLink *node = (SceThreadLink *)th;
+        node->prev = dormantHead->prev;
+        node->next = dormantHead;
+        dormantHead->prev = node;
+        node->prev->next = node;
+    }
+    th->exitStatus = 0x800201A2;
+    th->status = 0x10;
+
+    sceKernelCpuResumeIntr(intr);
+
+    if ((attr & 0x100000) == 0) {
+        memset(th->stack, 0xFF, th->stackSize);
+        if ((s32)th->attr < 0) {
+            memset(th->kStack, 0xFF, th->kStackSize);
+        }
+    }
+
+    intr = sceKernelCpuSuspendIntr();
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x10, ra, 2, entry, uid);
+    }
+    func_00001220(1, th, intr);
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return uid;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelCreateThread);
+#endif
 
 s32 sceKernelDeleteThread(SceUID thid) {
     SceSysmemUidCB *cb;
