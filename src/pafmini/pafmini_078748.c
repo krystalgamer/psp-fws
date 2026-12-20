@@ -544,7 +544,202 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007AACC);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007AD9C);
 #endif
 
+#if FW_VERSION == 100
+struct Prim_7B040 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v10(s32, s32);
+    virtual void v14();
+    virtual void v18(s32, const vec4 &);
+    u32 flags4;
+    u32 pad8;
+    bool bC;
+    u8 padD[0x20 - 0xD];
+    vec4 v20;
+    vec4 v30;
+    vec4 v40;
+    u8 pad50[0x10];
+    u32 f60;
+};
+
+struct Obj_7B040 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual int v30(s32, s32);
+    u32 pad4;
+    paf::PhSRender render8;
+    u8 pad8[0xE0 - 8 - sizeof(paf::PhSRender)];
+    Prim_7B040 *pE0;
+    u8 padE4[0xF0 - 0xE4];
+    Prim_7B040 sF0;
+    u8 pad154[0x1CC - 0x154];
+    u8 b1CC;
+    u8 pad1CD[0x280 - 0x1CD];
+    Sub_7A5D0 *p280;
+    Sub_7A5D0 *p284;
+    Sub_7A5D0 *p288;
+    u8 pad28C[0x2A0 - 0x28C];
+    paf::PhSRender render2A0;
+    u8 pad2A0[0x2C0 - 0x2A0 - sizeof(paf::PhSRender)];
+    u8 s2C0[0x680 - 0x2C0];
+    Prim_7B040 s680;
+    u8 pad6E4[0x75C - 0x6E4];
+    u8 b75C;
+    u8 pad75D[0x8D0 - 0x75D];
+    u8 s8D0[0xCB0 - 0x8D0];
+    vec4 vCB0;
+    u8 padCC0[0xCF0 - 0xCC0];
+    u32 fCF0;
+    u8 padCF4[0xD54 - 0xCF4];
+    Prim_7B040 *pD54;
+    Prim_7B040 *pD58;
+    Prim_7B040 *pD5C;
+    Prim_7B040 *pD60;
+    Prim_7B040 *pD64;
+    Prim_7B040 *pD68;
+    Prim_7B040 *pD6C;
+    u8 padD70[0x1538 - 0xD70];
+    s32 f1538;
+    s32 f153C;
+    u8 pad1540[8];
+    s32 f1548;
+    s32 f154C;
+    u32 pad1550;
+    float f1554;
+    float f1558;
+    u8 pad155C[0x15B0 - 0x155C];
+    vec4 v15B0;
+};
+
+extern "C" void func_0007B040(void *self_p, s32 unused) {
+    Obj_7B040 *self = (Obj_7B040 *)self_p;
+    float one = 1.0f;
+    self->f1538 = 4;
+    self->f1548 = 2;
+    self->f154C = 0x30000;
+    self->v15B0 = vec4(3.0f, -3.0f, 0.0f, one);
+    self->f1554 = one;
+    self->f1558 = one;
+    if (self->p280 != 0) {
+        vec4 v(305.0f, 0.0f, 0.0f, one);
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p280, 0x12, v);
+    }
+    if (self->p284 != 0) {
+        vec4 v(233.0f, 0.0f, 0.0f, one);
+        ((void (*)(void *, s32, const vec4 &))func_0004A290)(self->p284, 0x12, v);
+    }
+    func_0007BE90(self, self->f1548 | self->f154C);
+
+    if (self->pE0 == 0) {
+        Prim_7B040 *m = (Prim_7B040 *)::operator new(0xC0);
+        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(m, &self->render2A0);
+        self->pE0 = m;
+    }
+    if (self->pE0 != 0) {
+        Prim_7B040 *p = self->pE0;
+        vec4 *pv = &p->v20;
+        pv->x = 0.0f;
+        pv->y = 0.0f;
+        pv->z = 0.0f;
+        pv->w = 0.0f;
+        p->v40 = vec4(one, one, one, one);
+        p->bC = 0;
+        p->flags4 |= 0x10000;
+    }
+
+    if (self->pD54 == 0) {
+        Prim_7B040 *m = (Prim_7B040 *)::operator new(0xC0);
+        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(m, &self->render8);
+        self->pD54 = m;
+    }
+    if (self->pD54 != 0) {
+        Prim_7B040 *p = self->pD54;
+        p->v20 = self->vCB0;
+        p->f60 = self->fCF0;
+        p->v20.y += one;
+        p->v30 = vec4(0.0f, one, 0.0f, one);
+        p->v40 = vec4(0.0f, 0.0f, one, one);
+        p->flags4 |= 0x14000;
+        p->flags4 |= 0x40000;
+    }
+
+    if (self->pD58 == 0) {
+        Prim_7B040 *m = (Prim_7B040 *)::operator new(0xC0);
+        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(m, &self->render8);
+        self->pD58 = m;
+        if (m != 0) {
+            m->bC = 0;
+            m->v10(0xE, 2);
+        }
+    }
+    if (self->pD5C == 0) {
+        Prim_7B040 *m = (Prim_7B040 *)::operator new(0xC0);
+        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(m, &self->render8);
+        self->pD5C = m;
+        if (m != 0) {
+            m->bC = 0;
+            m->v10(0xE, 2);
+        }
+    }
+    if (self->pD60 == 0) {
+        Prim_7B040 *m = (Prim_7B040 *)::operator new(0xC0);
+        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(m, &self->render8);
+        self->pD60 = m;
+        if (m != 0) {
+            m->bC = 0;
+            m->v10(0xE, 2);
+        }
+    }
+    if (self->pD64 == 0) {
+        Prim_7B040 *m = (Prim_7B040 *)::operator new(0xC0);
+        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(m, &D_000E1750);
+        self->pD64 = m;
+        if (m != 0) {
+            m->bC = 0;
+            m->v10(0xE, 2);
+        }
+    }
+    if (self->pD68 == 0) {
+        Prim_7B040 *m = (Prim_7B040 *)::operator new(0xC0);
+        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(m, &D_000E1750);
+        self->pD68 = m;
+        if (m != 0) {
+            m->bC = 0;
+            m->v10(0xE, 2);
+        }
+    }
+    if (self->pD6C == 0) {
+        Prim_7B040 *m = (Prim_7B040 *)::operator new(0xC0);
+        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(m, &D_000E1750);
+        self->pD6C = m;
+        if (m != 0) {
+            m->bC = 0;
+            m->v10(0xE, 2);
+        }
+    }
+
+    self->v30(0x31, 1);
+    Prim_7B040 *p0 = &self->sF0;
+    func_000550F4((s32)p0, 0xE, 2);
+    Prim_7B040 *p1 = &self->s680;
+    func_000550F4((s32)p1, 0xE, 2);
+    self->sF0.v20 = vec4(345.0f, (self->vCB0.y - 5.0f) - 3.215f, 0.0f, 1.0f);
+    vec4 v = self->sF0.v20 + self->v15B0;
+    p0->flags4 |= 0x10000;
+    p1->flags4 |= 0x10000;
+    self->s680.v20 = v;
+    self->f153C = 0;
+    func_0003DE84((s32)self->s2C0, 0x19, 0);
+    func_0003DE84((s32)self->s8D0, 0x19, self->f153C);
+    self->b1CC = 0;
+    self->b75C = 0;
+    if (self->p288 != 0) {
+        self->p288->bC = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007B040);
+#endif
 
 #if FW_VERSION == 100
 struct Prim_7B4FC {
