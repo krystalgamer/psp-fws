@@ -1,6 +1,6 @@
 /* compiler[100]: 1.5.1 */
 /* data-align: 16 */
-/* cflags[100]: -O2 -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -203,7 +203,162 @@ extern "C" int func_0000ECBC(int *t, int a1) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" {
+void *PAF_Resource_DOMGetNodeData(s32);
+void func_0000AAB8(void *, paf::PhWidget *, void *);
+}
+
+struct __attribute__((packed)) ActionData_ED28 {
+    u32 f00;
+    u32 f04;
+    float dur;
+    u32 mode;
+    float x;
+    float y;
+    float z;
+    float w;
+};
+
+struct __attribute__((packed)) DelayData_ED28 {
+    float delay;
+};
+
+struct Action_ED28 {
+    void *view;
+    paf::PhWidget *root;
+    u32 pad08;
+    s32 node;
+    bool done;
+    bool running;
+    u8 pad12[2];
+    s32 lockCount;
+};
+
+static inline paf::PhWidget *find_w_ED28(Action_ED28 *self, void *d) {
+    return (paf::PhWidget *)func_0000ECBC((int *)self, (int)d);
+}
+
+extern const float kOne_ED28;
+
+extern "C" void func_0000ED28(void *self_v) {
+    Action_ED28 *self = (Action_ED28 *)self_v;
+    self->running = true;
+    while (self->node != 0) {
+        switch (PAF_Resource_DOMGetNodeType(self->node)) {
+        case 0x907: {
+            DelayData_ED28 *d = (DelayData_ED28 *)PAF_Resource_DOMGetNodeData(self->node);
+            self->root->SetTimeout(0x3039, d->delay, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0000F23C, self);
+            PAF_Resource_DOMGetNodeNext(self->node, &self->node);
+            self->running = false;
+            return;
+        }
+        case 0x902: {
+            ActionData_ED28 *d = (ActionData_ED28 *)PAF_Resource_DOMGetNodeData(self->node);
+            paf::PhWidget *w = find_w_ED28(self, d);
+            if (w != NULL) {
+                float dur = d->dur;
+                s32 mode = func_0000EC48(d->mode);
+                vec4 v(d->x, d->y, d->z, kOne_ED28);
+                w->SetAnim(0x1000001, dur, 0.0f, mode, v);
+            }
+            break;
+        }
+        case 0x903: {
+            ActionData_ED28 *d = (ActionData_ED28 *)PAF_Resource_DOMGetNodeData(self->node);
+            paf::PhWidget *w = find_w_ED28(self, d);
+            if (w != NULL) {
+                float dur = d->dur;
+                s32 mode = func_0000EC48(d->mode);
+                vec4 v(d->x, d->y, d->z, d->w);
+                w->SetAnim(0x1000002, dur, 0.0f, mode, v);
+            }
+            break;
+        }
+        case 0x904: {
+            ActionData_ED28 *d = (ActionData_ED28 *)PAF_Resource_DOMGetNodeData(self->node);
+            paf::PhWidget *w = find_w_ED28(self, d);
+            if (w != NULL) {
+                float dur = d->dur;
+                s32 mode = func_0000EC48(d->mode);
+                vec4 v(d->x, d->y, d->z, kOne_ED28);
+                w->SetAnim(0x1000006, dur, 0.0f, mode, v);
+            }
+            break;
+        }
+        case 0x905: {
+            ActionData_ED28 *d = (ActionData_ED28 *)PAF_Resource_DOMGetNodeData(self->node);
+            paf::PhWidget *w = find_w_ED28(self, d);
+            if (w != NULL) {
+                float dur = d->dur;
+                s32 mode = func_0000EC48(d->mode);
+                vec4 v(d->x, d->y, d->z, kOne_ED28);
+                w->SetAnim(0x1000005, dur, 0.0f, mode, v);
+            }
+            break;
+        }
+        case 0x906: {
+            ActionData_ED28 *d = (ActionData_ED28 *)PAF_Resource_DOMGetNodeData(self->node);
+            paf::PhWidget *w = find_w_ED28(self, d);
+            if (w != NULL) {
+                float dur = d->dur;
+                s32 mode = func_0000EC48(d->mode);
+                vec4 v(d->x, 0.0f, 0.0f, kOne_ED28);
+                w->SetAnim(0x1000003, dur, 0.0f, mode, v);
+            }
+            break;
+        }
+        case 0x908: {
+            void *d = PAF_Resource_DOMGetNodeData(self->node);
+            func_0000AAB8(self->view, self->root, d);
+            break;
+        }
+        case 0x909:
+            InputDevice_PspPad_Lock();
+            self->lockCount++;
+            break;
+        case 0x90A:
+            if (self->lockCount > 0) {
+                InputDevice_PspPad_Unlock();
+                self->lockCount--;
+            }
+            break;
+        case 0x90B: {
+            ActionData_ED28 *d = (ActionData_ED28 *)PAF_Resource_DOMGetNodeData(self->node);
+            paf::PhWidget *w = find_w_ED28(self, d);
+            if (w != NULL) {
+                float dur = d->dur;
+                s32 mode = func_0000EC48(d->mode);
+                vec4 v(d->x, d->y, d->z, d->w);
+                w->SetAnim(0x1000008, dur, 0.0f, mode, v);
+            }
+            break;
+        }
+        default:
+            sce_paf_private_printf("unknown action type.\n");
+            break;
+        }
+        if (self->done) {
+            if (self != NULL) {
+                func_0000EAD4(self);
+                operator delete(self);
+            }
+            return;
+        }
+        PAF_Resource_DOMGetNodeNext(self->node, &self->node);
+    }
+    ((void (*)(void *, paf::PhWidget *))func_0000519C)(self->view, self->root);
+    if (self->done) {
+        func_0000EAD4(self);
+        operator delete(self);
+        return;
+    }
+    self->running = false;
+}
+const float kOne_ED28 = 1.0f;
+#else
 INCLUDE_ASM("nonmatchings/paf_00E344", func_0000ED28);
+#endif
 
 void func_0000F23C(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     func_0000ED28(arg3);

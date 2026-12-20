@@ -2073,7 +2073,101 @@ s32 func_000B2CB8(void *arg0, s16 arg1) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AE420);
+extern "C" {
+void func_000AE670();
+void func_000AEB68();
+void func_000AEBE0();
+void func_00096C4C();
+void func_00096E18();
+void func_000AE58C();
+void func_0009674C();
+void func_000AE6DC();
+}
+
+struct Ctx_AE420 {
+    u8 pad[0xDB4];
+    s32 fDB4;
+    s32 fDB8;
+};
+
+struct Ops_AE420 {
+    s32 f00;
+    void *f04;
+    void *f08;
+    void *f0C;
+    void *f10;
+    void *f14;
+    void *f18;
+    void *f1C;
+    void *f20;
+    void *f24;
+    void *f28;
+    void *f2C;
+    void *f30;
+    void *f34;
+    void *f38;
+    void *f3C;
+    void *f40;
+    void *f44;
+    void *f48;
+    void *f4C;
+    void *f50;
+    void *f54;
+    void *f58;
+    void *f5C;
+    void *f60;
+    void *f64;
+    void *f68;
+    void *f6C;
+    void *f70;
+    void *f74;
+    void *f78;
+    void *f7C;
+    void *f80;
+    void *f84;
+};
+
+extern "C" s32 func_000AE420(void *ctx_v, void *ops_v) {
+    struct Ctx_AE420 *ctx = (struct Ctx_AE420 *)ctx_v;
+    struct Ops_AE420 *ops = (struct Ops_AE420 *)ops_v;
+    ops->f0C = (void *)func_000AE58C;
+    ops->f10 = (void *)func_000AE670;
+    ops->f1C = (void *)func_00096654;
+    ops->f20 = (void *)func_000AE7C0;
+    ops->f24 = (void *)func_000AE7F4;
+    ops->f28 = (void *)func_0009665C;
+    ops->f2C = (void *)func_000966A4;
+    ops->f30 = (void *)func_000966EC;
+    ops->f34 = (void *)func_0009671C;
+    ops->f38 = (void *)func_00096888;
+    ops->f3C = (void *)func_00096890;
+    ops->f40 = (void *)func_00096898;
+    ops->f44 = (void *)func_000968A0;
+    ops->f48 = (void *)func_000968B0;
+    ops->f4C = (void *)func_000968E0;
+    ops->f50 = (void *)func_00096910;
+    ops->f54 = (void *)func_00096940;
+    ops->f58 = (void *)func_000AEB68;
+    ops->f5C = (void *)func_000AEBE0;
+    ops->f60 = (void *)func_00096C4C;
+    ops->f64 = (void *)func_00096E18;
+    ops->f68 = (void *)func_00096970;
+    ops->f6C = (void *)func_000969A0;
+    ops->f04 = 0;
+    ops->f08 = 0;
+    ops->f78 = 0;
+    ops->f7C = 0;
+    ops->f80 = 0;
+    ops->f84 = 0;
+    ops->f14 = (void *)func_000AE6DC;
+    ops->f18 = (void *)func_000AE6DC;
+    ops->f70 = (void *)func_0009674C;
+    ops->f74 = (void *)func_00096834;
+    ops->f00 = 1;
+    ctx->fDB4 = 0;
+    ctx->fDB8 = 0;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AE58C);
 #endif
