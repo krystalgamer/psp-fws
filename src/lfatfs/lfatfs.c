@@ -8383,7 +8383,34 @@ s32 SegmentSetLPEntry(LFlashSegment *seg, u32 lbn, u32 pbn) {
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000A308);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 100
+s32 SegmentGetFreeBlock(LFlashSegment *seg) {
+    LFlashFreeBlock *blk;
+    u16 pbn;
+    s32 *hp;
+
+    if (seg->nFree == 0) {
+        Kprintf("lflash.c:%s:No free block. segno %d\n", __FUNCTION__, seg->segno);
+        lflashAssert(0, D_0000C56C, __FUNCTION__, 0x440);
+        return 1;
+    }
+    blk = seg->freeHead;
+    pbn = blk->pbn;
+    lflashAssert(blk != 0, D_0000C56C, __FUNCTION__, 0x446);
+    if (seg->freeHead->next != 0) {
+        seg->freeHead->next->prev = 0;
+    }
+    seg->nFree--;
+    seg->freeHead = seg->freeHead->next;
+    if (seg->nFree == 0) {
+        seg->freeHead = 0;
+        seg->freeTail = 0;
+    }
+    hp = &D_0000D984;
+    sceKernelFreeHeapMemory(*hp, blk);
+    return pbn;
+}
+#elif FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/lfatfs", SegmentGetFreeBlock);
 #endif
 
