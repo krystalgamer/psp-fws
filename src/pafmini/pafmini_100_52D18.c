@@ -318,7 +318,39 @@ extern "C" s32 func_000335A0(void) {
 INCLUDE_ASM("nonmatchings/pafmini_100_52D18", func_000335A0);
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_100_52D18", Job_Start);
+struct JobItem_JS {
+    void *fn;
+    void *arg;
+    s32 f08;
+    s32 f0C;
+    s32 f10;
+    void *cb;
+    s32 f18;
+};
+struct JobNode_JS {
+    void *prev;
+    void *next;
+    JobItem_JS item;
+};
+extern "C" void *Job_Start(s32 id, void *fn, void *arg, s32 a3, s32 a4, void *cb) {
+    void *ret = 0;
+    if (!((s32 (*)(s32))func_000330B8)(id)) return ret;
+    if (fn == 0 || a3 >= 0x14) return ret;
+    if (cb == 0) return ret;
+    JobNode_JS *node = (JobNode_JS *)sce_paf_private_malloc(0x28);
+    if (node == 0) return ret;
+    JobItem_JS *item = &node->item;
+    item->fn = fn;
+    item->arg = arg;
+    item->f08 = a3;
+    item->f0C = a4;
+    item->cb = cb;
+    item->f18 = 0;
+    ((void (*)(void *, void *))func_00033AC0)(node, item);
+    ((void (*)(void *, void *))func_00033A88)((u8 *)D_000E15C4 + id * 8, node);
+    if (!((s32 (*)(s32))func_0003316C)(id)) return 0;
+    return item;
+}
 
 s32 func_000337A4(void) {
     return D_000E15C8;
