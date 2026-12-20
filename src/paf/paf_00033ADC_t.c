@@ -316,7 +316,67 @@ err:
 INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00034880);
 #endif
 
+#if FW_VERSION == 100
+struct Res_34954 {
+    u8 pad00[0x0C];
+    u8 *base0C;
+};
+struct ResHdr_34954 {
+    u8 pad00[0x38];
+    u32 dataOff38;
+} __attribute__((packed));
+struct Node_34954 {
+    u16 type00;
+    u16 pad02;
+    u32 off04;
+} __attribute__((packed));
+struct Entry_34954 {
+    u8 pad00[0x08];
+    u32 off08;
+} __attribute__((packed));
+
+extern "C" s32 func_00034954(Res_34954 *res, Node_34954 *node, void **out) {
+    u8 *base = res->base0C;
+    u8 *hdr = base + 0x10;
+    u8 *dataBase = base + ((ResHdr_34954 *)hdr)->dataOff38;
+    s32 ret;
+    if (node == NULL) {
+        ret = -0x6B;
+        goto err;
+    }
+    if (node->off04 == 0xFFFFFFFF) {
+        ret = -0x6C;
+        goto err;
+    }
+    switch (node->type00) {
+    case 0x400:
+        *out = dataBase + node->off04;
+        break;
+    case 0x401:
+    case 0x405:
+    case 0x406:
+    default:
+        ret = -0x3E7;
+        goto err;
+    case 0x402:
+    case 0x403:
+    case 0x404:
+    case 0x407:
+    case 0x408:
+    case 0x409: {
+        u8 *p = base + node->off04;
+        *out = p + ((Entry_34954 *)p)->off08;
+        break;
+    }
+    }
+    return 0;
+err:
+    *out = NULL;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00034954);
+#endif
 
 static inline u16 mk2(u8 b0, u8 b1) {
     return (b1 << 8) | b0;
@@ -470,7 +530,50 @@ extern "C" s32 func_00035188(s32 a0, u8 *base, const u8 *node, u16 *outType, u8 
 
 INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_0004051C);
 
+#if FW_VERSION == 100
+struct Node_40670 {
+    u16 id00;
+    u8 pad02[6];
+    u32 off08;
+    u8 pad0C[8];
+    u32 next14;
+} __attribute__((packed));
+
+extern "C" s32 func_00040670(s32 res, u16 id, u8 **out) {
+    s32 node;
+    s32 r = PAF_Resource_DOMGetNodeTable(res, 0x300, &node);
+    s32 n = node;
+    if (r != 0) {
+        r = -0x66;
+    L_err:
+        *out = NULL;
+        return r;
+    }
+    r = PAF_Resource_DOMGetNodeFirstChild(n, &node);
+    if (r != 0) {
+        r = -0x69;
+        goto L_err;
+    }
+    {
+        u8 *p = (u8 *)node;
+        while (1) {
+            u8 *data = p + ((Node_40670 *)p)->off08;
+            if (((Node_40670 *)data)->id00 == id) {
+                *out = data;
+                return 0;
+            }
+            u32 next = ((Node_40670 *)p)->next14;
+            if (next == 0) {
+                r = -0x70;
+                goto L_err;
+            }
+            p += next;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00040670);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_000354FC);
 
