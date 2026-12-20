@@ -112,7 +112,106 @@ extern "C" s32 func_0004DE70(u8 *self, u16 *out, s32 *err) {
 INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004DE70);
 #endif
 
+#if FW_VERSION == 100
+struct Tmp4DF4C {
+    s32 unk0;
+    u8 unk4;
+    Tmp4DF4C();
+    ~Tmp4DF4C() { func_00041A80((s32) this); }
+    s32 GetSR() { return ((s32 (*)(void *)) func_00041B00)(this); }
+};
+struct Out4DF4C {
+    u8 pad0[0x12];
+    u16 f12;
+    u16 f14;
+};
+struct Obj4DF4C {
+    u8 pad0[8];
+    s32 f8;
+    s32 fC;
+    u8 f10;
+    u8 pad11[3];
+    u8 f14[0x409C];
+    u8 f40B0[4];
+    u8 f40B4[0x34];
+    u8 f40E8[0x48];
+    u8 f4130[0x54];
+    u8 f4184[8];
+    s32 f418C;
+};
+extern "C" {
+s32 func_0004C958(void *, s32, s32 *);
+s32 func_0004BF64(void *, s32, s32, Tmp4DF4C *, s32, s32, s32 *, Tmp4DF4C *, s32 *, s32 *);
+u32 func_0004CCBC(void *, s32);
+s32 func_0004C38C(void *, s32, s32 *);
+s32 func_00057A14(void *, s32, s32, s32, u32, u32, void *, s32 *);
+}
+
+extern "C" s32 func_0004DF4C(Obj4DF4C *self, Out4DF4C *out, s32 *outErr) {
+    if (!func_0004CFF8((void *) self->f14)) {
+        *outErr = 0x1005;
+        return 0;
+    }
+    if (self->f418C < 0 && !func_0004E628((s32) self, (s32) outErr)) {
+        return 0;
+    }
+    if (!func_0004BD18((s32) self->f40B4, self->f418C, (s32) outErr)) {
+        return 0;
+    }
+    s32 *pPos = (s32 *) func_0004BD08((s32) self->f40B4);
+    Tmp4DF4C *pHdr = (Tmp4DF4C *) func_0004BD10((s32) self->f40B4);
+    s32 pos = -1;
+    Tmp4DF4C hdr;
+    s32 cnt = 0;
+    u32 delay;
+    if (func_0004C958(self->f40E8, self->f418C, outErr)) {
+        s32 start = *pPos + func_00041800(pHdr->unk0);
+        s32 end = *pPos + func_00041800(pHdr->unk0) + 0x5A1;
+        if (!func_0004BF64(
+                self->f40B0, start, end,
+                (Tmp4DF4C *) func_0004BD10((s32) self->f40B4),
+                3, self->f418C, &pos, &hdr, &cnt, outErr)) {
+            return 0;
+        }
+        delay = func_0004CCBC(self->f40E8, self->f418C);
+        if ((u16) func_0004178C(hdr.unk0) < delay) {
+            delay = (u16) func_0004178C(hdr.unk0);
+        }
+        if (delay == 0) {
+            delay = (u16) func_0004178C(hdr.unk0) >> 1;
+        }
+    } else if (func_0004C38C(self->f4130, self->f418C, outErr)) {
+        s32 start = *pPos + func_00041800(pHdr->unk0);
+        s32 end = *pPos + func_00041800(pHdr->unk0) + 0x5A1;
+        if (!func_0004BF64(
+                self->f40B0, start, end,
+                (Tmp4DF4C *) func_0004BD10((s32) self->f40B4),
+                3, self->f418C, &pos, &hdr, &cnt, outErr)) {
+            return 0;
+        }
+        delay = (u16) func_0004178C(hdr.unk0) >> 1;
+    } else {
+        pos = *(s32 *) func_0004BD08((s32) self->f40B4);
+        hdr = *(Tmp4DF4C *) func_0004BD10((s32) self->f40B4);
+        delay = (u16) func_0004178C(hdr.unk0) >> 1;
+    }
+    s32 frameSize = func_00041800(hdr.unk0);
+    s32 sampleRate = hdr.GetSR();
+    u16 spf = func_0004178C(hdr.unk0);
+    if (!func_00057A14(
+            self->f4184, pos, frameSize, sampleRate, spf, ((u8 *) &hdr)[0] & 3, out, outErr)) {
+        return 0;
+    }
+    out->f12 = delay;
+    self->fC = hdr.unk0;
+    self->f10 = hdr.unk4;
+    self->f8 = pos;
+    out->f14 = 0;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004DF4C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" {
