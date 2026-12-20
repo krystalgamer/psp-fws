@@ -1915,7 +1915,109 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_0002DF94);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_0002AC40);
+struct A2AC40 {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+};
+
+struct B2AC40 {
+    s32 f0;
+    void *f4;
+    s32 f8;
+    u32 fC;
+    u32 f10;
+    u32 f14;
+    u32 f18;
+    u32 f1C;
+    u32 f20;
+    u32 f24;
+    s32 f28;
+    s32 f2C;
+    s32 f30;
+    u16 h34;
+};
+
+extern "C" s32 func_0002AC40(A2AC40 *a, B2AC40 *b, s32 arg2) {
+    if (b->h34 != 0) {
+        if (b->fC == b->f14) {
+            b->f2C = 0;
+            return 0;
+        }
+        func_00036254((s32)a, (s32 *)b, arg2);
+        if (b->f2C == 0) {
+            b->f2C = 1;
+            b->h34 = 0;
+            return func_0002AC40(a, b, arg2);
+        }
+        if (b->f1C <= b->f20) {
+            b->h34--;
+        }
+    } else {
+        u32 step;
+        u32 nextSample;
+        u32 isSync;
+        u32 delta;
+        u32 targetTime;
+        u32 syncSample;
+        u32 syncDelta;
+        s32 r1 = func_000361F4(a->f10, b->f0, (s32)&step);
+        if (r1 != 0) {
+            return r1;
+        }
+        targetTime = b->f18 - step;
+        u32 lim = (b->f10 + 4 < b->f14) ? (b->f14 - 4) : b->f10;
+        b->h34 = 5;
+        s32 r2 = func_00039020((s32)b->f4, targetTime, (s32)&nextSample, 1, (s32)&isSync, (s32)&delta);
+        if (r2 == 0) {
+            targetTime -= delta;
+        } else if (r2 == 0x2004 || r2 == 0x2005) {
+            r2 = func_000367D8(0, a->f4, (s32)b->f4, 0, &nextSample, &targetTime, &isSync);
+            if (r2 != 0) {
+                return r2;
+            }
+        } else {
+            return r2;
+        }
+        if (isSync != 0) {
+            b->f28 = 0;
+            b->f1C = nextSample;
+            b->f20 = nextSample;
+        } else {
+            s32 r4 = func_00036E44((s32)b->f4, nextSample, 1, (s32)&syncSample, (s32)&syncDelta);
+            if (r4 == 0x2008) {
+                syncSample = lim;
+            } else if (r4 != 0) {
+                return r4;
+            }
+            if (syncSample >= lim) {
+                if (b->fC == nextSample) {
+                    b->f2C = 0;
+                    return 0;
+                }
+                s32 r5 = func_00036E44((s32)b->f4, nextSample, 0, (s32)&syncSample, (s32)&syncDelta);
+                if (r5 == 0x2008) {
+                    b->f2C = 0;
+                    return 0;
+                }
+                if (r5 != 0) {
+                    return r5;
+                }
+                targetTime -= syncDelta;
+            } else {
+                targetTime += syncDelta;
+            }
+            b->f20 = syncSample;
+            b->f1C = syncSample;
+            b->f28 = 0;
+        }
+        b->f24 = targetTime;
+        b->h34--;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 201
