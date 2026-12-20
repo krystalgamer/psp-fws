@@ -1011,7 +1011,51 @@ extern "C" s32 func_00009290(const PSJSContext &ctx, const Val9290 &selfVal, s32
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009290);
 #endif
 
+#if FW_VERSION == 100
+extern char PRX_ZERO;
+struct psjsstring_impl {
+    s32 refCount;
+    s32 len;
+    const u16 *str;
+    void DecRef();
+};
+struct psjsstring {
+    psjsstring_impl *impl;
+    ~psjsstring() { if (impl) impl->DecRef(); }
+    s32 length() const { return impl ? impl->len : 0; }
+    const u16 *c_str() const { return impl ? impl->str : (const u16 *)&PRX_ZERO; }
+};
+extern "C" psjsstring _ZNK9PSJSValue8ToStringEv(const void *);
+
+extern "C" s32 func_00009360(const PSJSContext &ctx, const Val9290 &selfVal, s32 a2, s32 argc, Val9290 *argv, void *retVal) {
+    if (!_ZNK9PSJSValue7IsClassEPKt(&selfVal, (const u16 *)&D_00041338)) {
+        _ZN9PSJSValueaSEP13PSJSValueImpl(retVal, _Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc(ctx, PSJS_EX_5, "Controller.prototype.changeResource()"));
+        return 0;
+    }
+    Obj9290 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+    if (obj->p20->bAC) {
+        _ZN9PSJSValueaSEP13PSJSValueImpl(retVal, _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextb(ctx, false));
+        return 1;
+    }
+    bool res = false;
+    if (argc > 0) {
+        psjsstring s = _ZNK9PSJSValue8ToStringEv(&argv[0]);
+        if (s.length() == 8) {
+            char buf[9];
+            const u16 *src = s.c_str();
+            for (s32 i = 0; i < 8; i++) {
+                buf[i] = (char)src[i];
+            }
+            buf[8] = 0;
+            res = ((bool (*)(void *, const char *))func_00007BDC)(obj->p20, buf);
+        }
+    }
+    _ZN9PSJSValueaSEP13PSJSValueImpl(retVal, _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextb(ctx, res));
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009360);
+#endif
 
 extern "C" void _ZN13PSJSValueImpl6DecRefEv(s32);
 extern "C" void _ZN10PSJSObjectdlEPv(void *);
