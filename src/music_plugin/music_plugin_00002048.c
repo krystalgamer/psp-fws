@@ -1792,7 +1792,30 @@ extern "C" void func_00007408(paf::PhWidget *w, paf::PhEvent *ev) {
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007408);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+s32 func_00016850(s32, s32, s32);
+s32 func_000177DC(s32, void *, s32);
+s32 func_000140C0(s32);
+}
+
+extern "C" void func_000075C0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
+    s32 idx = M2C_FIELD(arg1, s32 *, 0xC);
+    paf::PhMenuList *list = (arg0 != NULL && arg0->vIsInherit(paf::PhMenuList::WidgetType())) ? (paf::PhMenuList *) arg0 : (paf::PhMenuList *) 0;
+    s32 folder = func_00016850(D_00061E34, D_00061E14, D_00061E18);
+    s32 item = func_000177DC(D_00061E34, (void *)folder, idx);
+    const char *label = ((const char *(*)(s32)) func_00003434)(item);
+    list->vfuncB0(&WStr4200(label), (idx << 16) | 0xC8);
+    s32 id = (idx << 16) | 0xC8;
+    if (func_000140C0(item) != 0) {
+        list->SetShowState(id, 2);
+    } else {
+        list->SetShowState(id, 1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000075C0);
+#endif
 
 void func_000076D0(void *arg0) {
     void **temp_v0;
