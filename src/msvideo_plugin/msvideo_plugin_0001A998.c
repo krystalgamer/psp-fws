@@ -732,7 +732,86 @@ extern "C" void func_0001BC68(s32 a0, s32 *a1) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void _ZN12Str_00006A14D1Ev(void *);
+extern "C" void *_ZN5VWStr6AssignEPKt(void *, const u16 *);
+
+struct StrAlloc1BCA0 {
+    ~StrAlloc1BCA0() {}
+};
+
+struct VWStr1BCA0 {
+    void *ptr;
+    s32 len;
+    VWStr1BCA0(const u16 *p, const StrAlloc1BCA0 &a = StrAlloc1BCA0()) : ptr(&PRX_ZERO), len(0) {
+        _ZN5VWStr6AssignEPKt(this, p);
+    }
+    ~VWStr1BCA0() { _ZN12Str_00006A14D1Ev(this); }
+};
+
+struct Dlg1BCA0 {
+    u8 pad0[0x10];
+    bool active;
+    u8 pad11[3];
+    paf::PhWidget *scene;
+    u8 pad18[8];
+    s32 cb;
+    paf::PhWidget *w24;
+    s32 dlg;
+    s32 res;
+    bool b30;
+};
+
+extern "C" s32 sceVshCommonGui_1A6F3382(paf::PhWidget *, const VWStr1BCA0 &, s32, void (*)(s32, s32 *), s32, s32, Dlg1BCA0 *);
+
+extern "C" void func_0001BCA0(Dlg1BCA0 *self, const u16 *text, u32 flags, s32 cb) {
+    if (!self->active) {
+        return;
+    }
+    s32 type;
+    switch (flags & 0xF0) {
+    case 0x10:
+        type = 4;
+        break;
+    case 0x20:
+        type = 0;
+        break;
+    default:
+        type = ((flags & 1) != 0) ? 2 : 3;
+        break;
+    }
+    s32 opt1 = ((flags & 8) != 0) ? 5 : 4;
+    s32 opt2 = 0;
+    if ((flags & 0x100) != 0) {
+        opt2 = 1;
+    }
+    if (self->w24 != 0) {
+        paf::PhWidget *w = self->w24;
+        if ((flags & 0x200) != 0) {
+            ((u8 *)w)[0x1FE] = 1;
+            ((u8 *)w)[0x1FF] = 1;
+            w->UpdateCameras();
+        } else {
+            ((u8 *)w)[0x1FE] = 0;
+            ((u8 *)w)[0x1FF] = 0;
+            w->UpdateCameras();
+        }
+    }
+    paf::PhWidget *scene = (self->scene != 0 && self->scene->vIsInherit(paf::PhScene::WidgetType())) ? self->scene : 0;
+    self->dlg = sceVshCommonGui_1A6F3382(scene, VWStr1BCA0(text), type, func_0001BC68, opt1, opt2, self);
+    if ((flags & 1) != 0) {
+        vsh::ShowButtonNavigation_Back(true);
+    }
+    if ((flags & 2) != 0) {
+        vsh::ShowButtonNavigation_Enter(true);
+    }
+    self->res = -1;
+    self->cb = cb;
+    self->b30 = true;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001BCA0);
+#endif
 
 void func_00016E14(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0x10) == 0) {

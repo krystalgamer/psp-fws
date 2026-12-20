@@ -3652,7 +3652,70 @@ extern "C" void func_00034EE8(s32 a0, s32 *a1) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void _ZN5VWStrD1Ev(void *);
+
+struct StrAlloc34F20 {
+    ~StrAlloc34F20() {}
+};
+
+struct VWStr34F20 {
+    void *ptr;
+    s32 len;
+    VWStr34F20(const u16 *p, const StrAlloc34F20 &a = StrAlloc34F20()) : ptr(&PRX_ZERO), len(0) {
+        ((void *(*)(void *, const u16 *))func_0000BDFC)(this, p);
+    }
+    ~VWStr34F20() { _ZN5VWStrD1Ev(this); }
+};
+
+struct Dlg34F20 {
+    u8 pad0[0x10];
+    bool active;
+    u8 pad11[3];
+    paf::PhWidget *scene;
+    u8 pad18[8];
+    void *cb;
+    s32 dlg;
+    s32 res;
+};
+
+extern "C" s32 sceVshCommonGui_1A6F3382(paf::PhWidget *, const VWStr34F20 &, s32, void (*)(s32, s32 *), s32, s32, Dlg34F20 *);
+
+extern "C" void func_00034F20(Dlg34F20 *self, const u16 *text, u32 flags, void *cb) {
+    if (!self->active) {
+        return;
+    }
+    s32 type;
+    switch (flags & 0xF0) {
+    case 0x10:
+        type = 4;
+        break;
+    case 0x20:
+        type = 0;
+        break;
+    default:
+        type = ((flags & 1) != 0) ? 2 : 3;
+        break;
+    }
+    s32 opt1 = ((flags & 8) != 0) ? 2 : 0;
+    s32 opt2 = 0;
+    if ((flags & 0x100) != 0) {
+        opt2 = 1;
+    }
+    paf::PhWidget *scene = (self->scene != 0 && self->scene->vIsInherit(paf::PhScene::WidgetType())) ? self->scene : 0;
+    self->dlg = sceVshCommonGui_1A6F3382(scene, VWStr34F20(text), type, func_00034EE8, opt1, opt2, self);
+    if ((flags & 1) != 0) {
+        vsh::ShowButtonNavigation_Back(true);
+    }
+    if ((flags & 2) != 0) {
+        vsh::ShowButtonNavigation_Enter(true);
+    }
+    self->res = -1;
+    self->cb = cb;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00034F20);
+#endif
 
 void func_000350A0(u8 *arg0) {
     if (arg0[0x10] != 0) {
