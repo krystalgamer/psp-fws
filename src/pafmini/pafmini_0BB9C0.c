@@ -985,7 +985,245 @@ extern "C" void *func_000BD890(u32 nb, MState_sys *av) {
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BD890);
 #endif
 
+#if FW_VERSION == 100
+struct MChunk_ma {
+    u32 prev_size;
+    u32 size;
+    MChunk_ma *fd;
+    MChunk_ma *bk;
+};
+
+struct MState_ma {
+    u32 pad00;
+    u32 max_fast;
+    MChunk_ma *fastbins[10];
+    MChunk_ma *top;
+    MChunk_ma *last_remainder;
+    MChunk_ma *bins[192];
+    u32 binmap[3];
+};
+
+#define MA_BIN_AT(av, i) ((MChunk_ma *)((u8 *)&((av)->bins[(i) * 2]) - 8))
+#define MA_UNSORTED(av) MA_BIN_AT(av, 1)
+#define MA_CHUNK_AT(p, s) ((MChunk_ma *)((u8 *)(p) + (s)))
+#define MA_MARK_BIN(av, i) ((av)->binmap[(i) >> 5] |= (1U << ((i) & 31)))
+
+extern "C" void *func_000BDB9C(u32 bytes) {
+    MState_ma *av = (MState_ma *)D_000E6040;
+    u32 nb;
+    u32 idx;
+    MChunk_ma *bin;
+    MChunk_ma **fb;
+    MChunk_ma *victim;
+    u32 size;
+    s32 victim_index;
+    MChunk_ma *remainder;
+    u32 remainder_size;
+    u32 block;
+    u32 bit;
+    u32 map;
+    MChunk_ma *fwd;
+    MChunk_ma *bck;
+
+    if (bytes >= (u32)-0x20) {
+        return 0;
+    }
+    {
+        u32 req = bytes + 11;
+        nb = (req < 16) ? 16 : (req & ~7);
+    }
+
+    if ((av->max_fast & 1) == 0) {
+        if (av->max_fast == 0) {
+            func_000BE184((s32)av);
+        }
+        goto use_top;
+    }
+
+    if (nb <= av->max_fast) {
+        fb = &av->fastbins[(nb >> 3) - 2];
+        if ((victim = *fb) != 0) {
+            *fb = victim->fd;
+            return (void *)((u8 *)victim + 8);
+        }
+    }
+
+    if (nb < 0x100) {
+        idx = nb >> 3;
+        bin = MA_BIN_AT(av, idx);
+        if ((victim = bin->bk) != bin) {
+            bck = victim->bk;
+            MA_CHUNK_AT(victim, nb)->size |= 1;
+            bin->bk = bck;
+            bck->fd = bin;
+            return (void *)((u8 *)victim + 8);
+        }
+    } else {
+        idx = func_000BD54C(nb);
+        if (av->max_fast & 2) {
+            func_000BE184((s32)av);
+        }
+    }
+
+    while ((victim = MA_UNSORTED(av)->bk) != MA_UNSORTED(av)) {
+        bck = victim->bk;
+        size = victim->size & ~3;
+
+        if (nb < 0x100 &&
+            bck == MA_UNSORTED(av) &&
+            victim == av->last_remainder &&
+            size > nb + 16) {
+            remainder_size = size - nb;
+            remainder = MA_CHUNK_AT(victim, nb);
+            MA_UNSORTED(av)->bk = MA_UNSORTED(av)->fd = remainder;
+            av->last_remainder = remainder;
+            remainder->bk = remainder->fd = MA_UNSORTED(av);
+            victim->size = nb | 1;
+            remainder->size = remainder_size | 1;
+            MA_CHUNK_AT(remainder, remainder_size)->prev_size = remainder_size;
+            return (void *)((u8 *)victim + 8);
+        }
+
+        MA_UNSORTED(av)->bk = bck;
+        bck->fd = MA_UNSORTED(av);
+
+        if (size == nb) {
+            MA_CHUNK_AT(victim, nb)->size |= 1;
+            return (void *)((u8 *)victim + 8);
+        }
+
+        {
+            s32 is_small = (size < 0x100);
+            if (is_small) {
+                victim_index = size >> 3;
+                bck = MA_BIN_AT(av, victim_index);
+                fwd = bck->fd;
+            } else {
+                victim_index = func_000BD54C(size);
+                bck = MA_BIN_AT(av, victim_index);
+                fwd = bck->fd;
+                if (fwd != bck) {
+                    if (size < bck->bk->size) {
+                        fwd = bck;
+                        bck = bck->bk;
+                    } else if (!is_small) {
+                        size |= 1;
+                        while (size < fwd->size) {
+                            fwd = fwd->fd;
+                        }
+                        bck = fwd->bk;
+                    }
+                }
+            }
+        }
+
+        MA_MARK_BIN(av, victim_index);
+        victim->bk = bck;
+        victim->fd = fwd;
+        fwd->bk = victim;
+        bck->fd = victim;
+    }
+
+    if (nb >= 0x100) {
+        bin = MA_BIN_AT(av, idx);
+        for (victim = bin->bk; victim != bin; victim = victim->bk) {
+            size = victim->size & ~3;
+            if (size >= nb) {
+                fwd = victim->fd;
+                bck = victim->bk;
+                fwd->bk = bck;
+                bck->fd = fwd;
+                remainder_size = size - nb;
+                if (remainder_size < 16) {
+                    MA_CHUNK_AT(victim, size)->size |= 1;
+                    return (void *)((u8 *)victim + 8);
+                } else {
+                    remainder = MA_CHUNK_AT(victim, nb);
+                    MA_UNSORTED(av)->bk = MA_UNSORTED(av)->fd = remainder;
+                    remainder->bk = remainder->fd = MA_UNSORTED(av);
+                    victim->size = nb | 1;
+                    remainder->size = remainder_size | 1;
+                    MA_CHUNK_AT(remainder, remainder_size)->prev_size = remainder_size;
+                    return (void *)((u8 *)victim + 8);
+                }
+            }
+        }
+    }
+
+    ++idx;
+    bin = MA_BIN_AT(av, idx);
+    block = idx >> 5;
+    map = av->binmap[block];
+    bit = 1U << (idx & 31);
+
+    for (;;) {
+        if (bit > map || bit == 0) {
+            do {
+                if (++block >= 3) {
+                    goto use_top;
+                }
+            } while ((map = av->binmap[block]) == 0);
+            bin = MA_BIN_AT(av, (block << 5));
+            bit = 1;
+        }
+
+        while ((bit & map) == 0) {
+            bin = (MChunk_ma *)((u8 *)bin + 8);
+            bit <<= 1;
+        }
+
+        victim = bin->bk;
+        if (victim == bin) {
+            av->binmap[block] = map &= ~bit;
+            bin = (MChunk_ma *)((u8 *)bin + 8);
+            bit <<= 1;
+        } else {
+            size = victim->size & ~3;
+            bck = victim->bk;
+            bin->bk = bck;
+            bck->fd = bin;
+
+            remainder_size = size - nb;
+            if (remainder_size >= 16) {
+                remainder = MA_CHUNK_AT(victim, nb);
+                MA_UNSORTED(av)->fd = remainder;
+                MA_UNSORTED(av)->bk = remainder;
+                remainder->fd = MA_UNSORTED(av);
+                remainder->bk = MA_UNSORTED(av);
+                if (nb < 0x100) {
+                    av->last_remainder = remainder;
+                }
+                victim->size = nb | 1;
+                remainder->size = remainder_size | 1;
+                MA_CHUNK_AT(remainder, remainder_size)->prev_size = remainder_size;
+                return (void *)((u8 *)victim + 8);
+            } else {
+                MA_CHUNK_AT(victim, size)->size |= 1;
+                return (void *)((u8 *)victim + 8);
+            }
+        }
+    }
+
+use_top:
+    victim = av->top;
+    size = victim->size & ~3;
+    if (size >= nb + 16) {
+        remainder_size = size - nb;
+        remainder = MA_CHUNK_AT(victim, nb);
+        av->top = remainder;
+        victim->size = nb | 1;
+        remainder->size = remainder_size | 1;
+        return (void *)((u8 *)victim + 8);
+    }
+    return func_000BD890(nb, (MState_sys *)av);
+}
+#undef MA_BIN_AT
+#undef MA_UNSORTED
+#undef MA_CHUNK_AT
+#undef MA_MARK_BIN
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BDB9C);
+#endif
 
 #if FW_VERSION == 100
 struct MChunk_dl {
@@ -1324,7 +1562,107 @@ void func_000BE764(s32 arg0, s32 arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BE764);
 #endif
 
+#if FW_VERSION == 100
+struct MState_ia {
+    u32 pad00;
+    u32 max_fast;
+    u8 pad08[0x358 - 8];
+    u32 mmap_threshold;
+};
+
+#define req2sz_ia(req) (((u32)((req) + 11) < 16) ? 16U : (((u32)((req) + 11)) & ~7U))
+
+extern "C" s32 func_000BE784(s32 n_elements_s, s32 *sizes_s, s32 opts, s32 chunks_s) {
+    u32 n_elements = (u32)n_elements_s;
+    u32 *sizes = (u32 *)sizes_s;
+    void **chunks = (void **)chunks_s;
+    MState_ia *av = (MState_ia *)D_000E6040;
+    u32 element_size;
+    u32 contents_size;
+    u32 array_size;
+    void *mem;
+    MChunk_dl *p;
+    u32 remainder_size;
+    void **marray;
+    MChunk_dl *array_chunk;
+    s32 mmx;
+    u32 size;
+
+    if (av->max_fast == 0) {
+        func_000BE184((s32)av);
+    }
+
+    if (chunks != 0) {
+        if (n_elements == 0) {
+            return (s32)chunks;
+        }
+        marray = chunks;
+        array_size = 0;
+    } else {
+        if (n_elements == 0) {
+            return (s32)func_000BDB9C(0);
+        }
+        marray = 0;
+        array_size = req2sz_ia(n_elements * sizeof(void *));
+    }
+
+    if (opts & 1) {
+        element_size = req2sz_ia(*sizes);
+        contents_size = n_elements * element_size;
+    } else {
+        element_size = 0;
+        contents_size = 0;
+        for (u32 i = 0; i != n_elements; ++i) {
+            contents_size += req2sz_ia(sizes[i]);
+        }
+    }
+
+    size = contents_size + array_size - 7;
+    mmx = av->mmap_threshold;
+    av->mmap_threshold = 0;
+    mem = func_000BDB9C(size);
+    av->mmap_threshold = mmx;
+    if (mem == 0) {
+        return 0;
+    }
+
+    p = (MChunk_dl *)((u8 *)mem - 8);
+    remainder_size = p->size & ~3;
+
+    if (opts & 2) {
+        sce_paf_private_memset(mem, 0, remainder_size - array_size - 4);
+    }
+
+    if (marray == 0) {
+        array_chunk = (MChunk_dl *)((u8 *)p + contents_size);
+        marray = (void **)((u8 *)array_chunk + 8);
+        array_chunk->size = (remainder_size - contents_size) | 1;
+        remainder_size = contents_size;
+    }
+
+    for (u32 i = 0; ; ++i) {
+        marray[i] = (void *)((u8 *)p + 8);
+        if (i != n_elements - 1) {
+            if (element_size != 0) {
+                size = element_size;
+            } else {
+                size = req2sz_ia(sizes[i]);
+            }
+            remainder_size -= size;
+            p->size = size | 1;
+            p = (MChunk_dl *)((u8 *)p + size);
+        } else {
+            p->size = remainder_size | 1;
+            break;
+        }
+    }
+
+    return (s32)marray;
+}
+#undef req2sz_ia
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BE784);
+#endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000D9FBC);
