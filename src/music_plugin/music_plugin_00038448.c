@@ -1,3 +1,4 @@
+/* cflags[100]: -O2 -ffunction-sections */
 /* cflags: -O2 -fno-reorder-blocks -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -45,7 +46,52 @@ extern "C" s32 func_00038448(s32 a0, s32 a1, s32 *out_changed, s32 a3) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00038448", func_00038528);
+struct State38528 {
+    s32 unk0;
+    s32 unk4;
+    volatile s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    volatile s32 unk24;
+    volatile s32 unk28;
+};
+extern "C" s32 func_00039228(s32, s32, s32, s32, s32, s32);
+#define ST38528 (*(State38528 *) &D_00063070)
+
+extern "C" s32 func_00038528(MusicCmd *arg0, s32 arg1, s32 *arg2, MusicCmd *arg3) {
+    *arg2 = 0;
+    s32 a = ST38528.unk18;
+    s32 b, c;
+    if (a > 0) {
+        b = arg0->unk10;
+        c = -1;
+    } else {
+        b = -1;
+        c = arg0->unk10;
+    }
+    s32 res = func_00039228(0, ST38528.unk4, a, b, c, 1);
+    if (res == 0) {
+        s32 t = arg0->unk10;
+        ST38528.unk18 = a;
+        ST38528.unk8 = t;
+        ST38528.unk24 = b;
+        ST38528.unk28 = c;
+        *arg2 = 1;
+    } else {
+        s32 t = arg0->unk10;
+        ST38528.unk18 = a;
+        ST38528.unk8 = t;
+        ST38528.unk28 = -1;
+        ST38528.unk24 = -1;
+    }
+    func_00038F5C((s32) arg3, res);
+    ((s32 *) arg3)[0x2C / 4] = 0;
+    return 0;
+}
 
 extern "C" s32 func_00038618(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     *arg2 = 0;
