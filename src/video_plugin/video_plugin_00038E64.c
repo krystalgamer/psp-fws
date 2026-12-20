@@ -3303,7 +3303,93 @@ void func_0003EA2C(s32 arg0) {
     D_000463BC = arg0;
 }
 
+#if FW_VERSION == 100
+struct Msg3EA38 {
+    Msg3EA38() {}
+    Msg3EA38(s32 a) : m0(a), m4(0), m8(0), mC(0) {}
+    s32 m0, m4, m8, mC;
+};
+struct Obj3EA38 {
+    u8 pad0[0x14];
+    u8 m14[0x28];
+    u8 m3C[0x10];
+    u8 m4C[8];
+    s32 m54;
+    s32 m58;
+    u8 m5C[0x14];
+    s32 m70;
+    bool m74;
+    u8 pad75[3];
+    s32 m78;
+    u32 m7C;
+    u32 m80;
+    s32 m84;
+};
+extern "C" s32 sceMpegRingbufferAvailableSize(s32);
+extern "C" s32 sceMpegRingbufferPut(s32, u32, s32);
+extern "C" s64 sceIoLseek(s32, s64, s32);
+
+
+extern "C" void func_0003EA38(Obj3EA38 *self, s32 cmd, u32 a2, u32 a3, s32 a4) {
+    s32 avail = sceMpegRingbufferAvailableSize(self->m54);
+    ((void (*)(void *))func_0002C600)(&self->m3C);
+    if (self->m74) {
+        self->m70 = 0;
+        self->m74 = false;
+        ((void (*)(void *))func_0002C61C)(&self->m3C);
+        func_0003F110(&self->m4C, 1);
+        return;
+    }
+    if (cmd == 1) {
+        self->m7C = a2;
+        self->m84 = a4;
+        if (a3 != 0) {
+            self->m80 = a3;
+        }
+        self->m70 = cmd;
+        ((void (*)(void *))func_0002C61C)(&self->m3C);
+        sceIoLseek(self->m78, (u64)(self->m7C << 11), 0);
+    } else if (cmd == 2) {
+        if (self->m70 == 0) {
+            ((void (*)(void *))func_0002C61C)(&self->m3C);
+            return;
+        }
+        if (a2 != 0) {
+            self->m80 = a2;
+        }
+        ((void (*)(void *))func_0002C61C)(&self->m3C);
+    } else {
+        ((void (*)(void *))func_0002C61C)(&self->m3C);
+        return;
+    }
+    u32 to_put = self->m80;
+    if (to_put > 0x20) to_put = 0x20;
+    if (avail >= (s32)to_put) {
+        s32 put = sceMpegRingbufferPut(self->m54, to_put, avail);
+        if (put != 0) {
+            self->m80 -= put;
+            self->m7C += put;
+            if (self->m80 != 0) {
+                ((void (*)(void *, s32))func_0002BF9C)(&self->m5C, 0);
+                ((s32 (*)(void *, const Msg3EA38 &))func_0002B164)(&self->m14, Msg3EA38(2));
+            } else {
+                self->m70 = 0;
+                func_0002BF9C((s32)&self->m5C, 3);
+                if (self->m84 != -1) {
+                    sceIoLseek(self->m78, (u64)((u32)self->m84 << 11), 0);
+                }
+            }
+        } else {
+            self->m70 = 0;
+            func_0002BF9C((s32)&self->m5C, 3);
+        }
+    } else {
+        func_0002BF9C((s32)&self->m5C, 1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EA38);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 sceIoRead(s32, void *, s32);
