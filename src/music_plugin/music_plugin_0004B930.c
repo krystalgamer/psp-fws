@@ -99,7 +99,92 @@ s32 func_0004BD10(s32 arg0) {
     return arg0 + 0xC;
 }
 
+#if FW_VERSION == 100
+enum Mp3SyncState { MP3_SYNC_NONE = 0, MP3_SYNC_OK = 1 };
+
+extern "C" {
+s32 func_000499B4(void *);
+s32 func_000499F4(void *, s32, s32 *);
+void func_0004B918(void *);
+void *func_0004D020(void *, s32, s32, s32, s32 *);
+s32 func_0004BF64(void *, s32, s32, void *, s32, s32, s32 *, void *, s32 *, s32 *);
+}
+
+struct Mp3Sync4BD18 {
+    s32 f0;
+    Mp3SyncState f4;
+    s32 f8;
+    u8 hdrC[8];
+    void *f14;
+    void *f18;
+    void *f1C;
+};
+
+extern "C" s32 func_0004BD18(Mp3Sync4BD18 *self, s32 limit, long *outErr) {
+    if (self->f14 == 0 || self->f18 == 0 || self->f1C == 0) {
+        *outErr = -1;
+        return 0;
+    }
+    if (self->f4 == MP3_SYNC_NONE) {
+        *outErr = 0x1008;
+        return 0;
+    }
+    if (self->f4 == MP3_SYNC_OK) {
+        *outErr = 0x1000;
+        return 1;
+    }
+    if (func_000499B4(self->f18) == 0) {
+        if (func_000499F4(self->f18, 1, (s32 *)outErr) == 0) {
+            if (*outErr != 0x1006) {
+                if (*outErr != 0x1008) {
+                    return 0;
+                }
+            }
+        }
+    }
+    s32 basePos = -1;
+    s32 outPos = basePos;
+    if (*(s32 *)func_000499EC((s32)self->f18) == 1) {
+        basePos = func_0004B9F8(func_000499D4((s32)self->f18)) + 10;
+    } else {
+        basePos = 0;
+    }
+    u8 id3[0x10];
+    func_0004B918(id3);
+    for (s32 i = 0; i < 0x80; i++) {
+        s32 p = basePos + i;
+        if (p < 0) {
+            *outErr = 0x1006;
+            func_0004B928((s32)id3);
+            return 0;
+        }
+        void *buf = func_0004D020(self->f14, p, 10, 0, (s32 *)outErr);
+        if (buf == 0) {
+            *outErr = 0x1008;
+            func_0004B928((s32)id3);
+            return 0;
+        }
+        if (func_0004B930(id3, (s32)buf) == 1) {
+            basePos += func_0004B9F8((s32)id3);
+            i = 0;
+        }
+    }
+    s32 cnt = 0;
+    if (func_0004BF64(self->f1C, basePos, basePos + 0x5A1, 0, 0, limit, &outPos, self->hdrC, &cnt, (s32 *)outErr) == 0) {
+        *outErr = 0x1008;
+        self->f4 = MP3_SYNC_NONE;
+        func_0004B928((s32)id3);
+        return 0;
+    }
+    self->f8 = outPos;
+    self->f4 = MP3_SYNC_OK;
+    *outErr = 0x1000;
+    func_0004B928((s32)id3);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0004B930", func_0004BD18);
+#endif
 
 void func_0004BF34(s32 *arg0) {
     *arg0 = 0;
