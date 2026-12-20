@@ -3820,7 +3820,95 @@ paf::SurfaceRCPtr<paf::Surface> paf::View::GetTexture(const char *name) const {
 INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View10GetTextureEPKc);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+extern char D_0016ED2C[];
+s32 func_0003FC88(s32, s32, void **, s32 *);
+s32 func_00035188(s32, s32, s32, u16 *, void **, s32 *);
+s32 func_00036828(s32, s32, void **, u16 *, void **, s32 *);
+void func_0000ADD8(void *);
+s32 func_0004222C(void *, u32, void *, s32);
+void *func_00151EE4(s32);
+void func_00152608(void *, void *, s32, s32);
+}
+
+struct Guard_B5AC {
+    void (*fn)(void *);
+    void *arg;
+    Guard_B5AC() : fn(0), arg(0) {}
+    ~Guard_B5AC() {
+        if (fn != 0) {
+            fn(arg);
+        }
+    }
+};
+
+extern "C" s32 func_0000B5AC(void *self_p, s32 node) {
+    char *self = (char *) self_p;
+    if (__builtin_expect(PAF_Resource_DOMGetNodeType(node) != 0x501, 0)) {
+        return 0;
+    }
+    s32 model = *func_0003F340(node);
+    if (__builtin_expect(model != 0, 1)) {
+        return model;
+    }
+    u8 *meta = (u8 *) PAF_Resource_DOMGetNodeData(node);
+    if (meta == 0) {
+        return 0;
+    }
+    Guard_B5AC g1;
+    u16 t10, t12;
+    void *data;
+    s32 size;
+    void *handle;
+    if (*(void **) (self + 0x1E0) != 0) {
+        func_0003FC88(*(s32 *) (self + 0x50), node, &data, &size);
+    } else if (*(void **) (self + 0x58) != 0) {
+        func_00035188(*(s32 *) (self + 0x50), *(s32 *) (self + 0x58), node, &t10, &data, &size);
+    } else {
+        func_00036828(*(s32 *) (self + 0x50), node, &handle, &t12, &data, &size);
+        g1.fn = (void (*)(void *)) func_0000ADB8;
+        g1.arg = handle;
+    }
+    if (data == 0) {
+        return 0;
+    }
+    u32 fmt = ((u32) meta[1] << 8) | meta[0];
+    if (fmt != 0) {
+        sce_paf_private_printf(D_0016ED2C);
+        return 0;
+    }
+    {
+        u32 comp = ((u32) meta[3] << 8) | meta[2];
+        Guard_B5AC g2;
+        void *modelBuf;
+        s32 modelSize;
+        if (comp == 1) {
+            u32 uncompSize = ((u32) meta[0xF] << 24) | (((u32) meta[0xE] << 16) | (((u32) meta[0xD] << 8) | meta[0xC]));
+            modelBuf = sce_paf_private_memalign(0x10, uncompSize);
+            if (modelBuf == 0) {
+                return 0;
+            }
+            g2.fn = func_0000ADD8;
+            g2.arg = modelBuf;
+            s32 decSize = func_0004222C(modelBuf, uncompSize, data, size);
+            if (decSize < 0) {
+                return 0;
+            }
+            modelSize = decSize;
+        } else {
+            modelBuf = data;
+            modelSize = size;
+        }
+        model = (s32) func_00151EE4(0);
+        func_00152608((void *) model, modelBuf, modelSize, 0);
+    }
+    *func_0003F340(node) = model;
+    return model;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000B5AC);
+#endif
 
 #if FW_VERSION == 100
 extern char D_0016ED74[];
