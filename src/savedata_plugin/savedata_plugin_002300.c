@@ -829,7 +829,205 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A08);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00021DD0);
 
+#if FW_VERSION == 100
+extern "C" void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1ERKS2_(s32 *, s32 *);
+extern "C" void _ZN12Str_000020C4D1Ev(void *);
+extern "C" void _ZN3paf8PhXmList13SetLabelAlphaEfff(paf::PhXmList *, float, float, float);
+extern "C" s32 func_00010C74(void *, void *, s32);
+extern "C" s32 func_0000EDCC(void *, void *, s32);
+extern "C" void func_000040D0(void *);
+extern "C" void func_0000459C(paf::PhWidget *, paf::PhTimer *, s32, void *);
+
+struct SurfRC4158 {
+    paf::Surface *ptr;
+    bool ok() const { return ptr != 0; }
+    SurfRC4158() {}
+    SurfRC4158(paf::Surface *p) {
+        _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_((s32 *)this, (s32)p);
+    }
+    SurfRC4158(const SurfRC4158 &o) {
+        _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1ERKS2_((s32 *)this, (s32 *)&o);
+    }
+    ~SurfRC4158() {
+        if (ptr != 0) {
+            if (--((s32 *)ptr)[1] <= 0) {
+                ((void (*)(void *))(*(void ***)ptr)[1])(ptr);
+            }
+        }
+    }
+};
+
+struct VWStr4158 : public VWStr {
+    u8 pad[0x18];
+    VWStr4158(const u16 *s) {
+        buf = (u16 *)&PRX_ZERO;
+        len = 0;
+        Assign(s);
+    }
+    ~VWStr4158() { _ZN12Str_000020C4D1Ev(this); }
+};
+
+struct Host4158 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20();
+    virtual paf::View *GetView();
+};
+
+struct XmListVt4158 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4();
+    virtual s32 SetTexV(const SurfRC4158 &, s32);
+    virtual void vAC();
+    virtual s32 SetTextV(const VWStr &, s32);
+};
+
+struct Sub58_4158 {
+    u8 pad0[0x10];
+    s32 idx10;
+    u8 pad14[8];
+    void *gui1C;
+    SurfRC4158 surf20;
+};
+
+struct Sub20_4158 {
+    u8 pad0[0x58];
+    Sub58_4158 *f58;
+};
+
+struct Sub2C_4158 {
+    u32 f00;
+    struct {
+        u8 pad0[0x30];
+        s32 id30;
+    } *f04;
+};
+
+struct Info4158 {
+    u8 pad0[0x14];
+    u16 str14[0x80];
+    s32 len114;
+    u16 str118[0x400];
+    s32 len918;
+    u16 str91C[0x80];
+    s32 lenA1C;
+};
+
+struct Item4158 {
+    u8 pad0[0x10];
+    s32 idx10;
+    u8 pad14[8];
+    Info4158 *f1C;
+};
+
+struct Obj4158 {
+    u8 pad0[0x1C];
+    Host4158 *host1C;
+    Sub20_4158 *f20;
+    u8 pad24[8];
+    Sub2C_4158 *f2C;
+    s32 id30;
+    u8 pad34[4];
+    paf::PhXmList *list38;
+    u8 pad3C[0x15];
+    u8 f51;
+};
+
+extern char D_00020A40[];
+extern const float D_00020AC4;
+extern const float D_00020AC8;
+extern const float D_00020ACC;
+
+extern "C" s32 func_00004158(paf::PhWidget *w, void *o_) {
+    Obj4158 *o = (Obj4158 *)o_;
+    if (o == 0) {
+        return 0;
+    }
+    if (o->f51 != 0) {
+        return 0;
+    }
+    Sub58_4158 *s58 = o->f20->f58;
+    Sub2C_4158 *s2C = o->f2C;
+    if (s58 == 0) {
+        return 0;
+    }
+    if (func_0000CA3C(s58) == 0) {
+        return 0;
+    }
+    Class_000227B8Ex *tbl = (Class_000227B8Ex *)o->f20;
+    Item4158 *item = (Item4158 *)func_00012CB4(tbl, o->list38->GetFocus());
+    if (item == 0) {
+        w->KillTimerCB(0xC8);
+        return 0;
+    }
+    Sub58_4158 *p58 = o->f20->f58;
+    if (p58 == 0) {
+        return 0;
+    }
+    s32 f58_idx = p58->idx10;
+    if (f58_idx != o->list38->GetFocus()) {
+        s32 d1 = o->f20->f58->idx10;
+        s32 d2 = o->list38->GetFocus();
+        sce_paf_private_printf("different focus item = %d, %d\n", d1, d2);
+        w->KillTimerCB(0xC8);
+        return 0;
+    }
+    Info4158 *info = item->f1C;
+    if (info == 0) {
+        return 0;
+    }
+    if (func_00010C74(o, info, item->idx10) != 0 || func_0000EDCC(o, info, item->idx10) != 0) {
+        if (__builtin_expect(o->f20->f58 != 0, 1)) {
+            func_000040D0(o->f20->f58);
+        }
+        _ZN3paf8PhXmList13SetLabelAlphaEfff(o->list38, D_00020AC8, D_00020AC4, 0.0f);
+        XmListVt4158 *lw = (XmListVt4158 *)o->list38;
+        lw->SetTexV(SurfRC4158(0), (item->idx10 << 16) | 0xA);
+        return 1;
+    }
+    {
+        void *gui = o->f20->f58->gui1C;
+        SurfRC4158 tmp(s58->surf20);
+        sceVshCommonGui_566AA22F((s32)gui, (paf::SurfaceRCPtr<paf::Surface> *)&tmp, 0);
+    }
+    XmListVt4158 *tw = (XmListVt4158 *)w->FindChild((const char *)func_0000FB1C(s2C->f04->id30, 2), 0);
+    if (info->lenA1C > 0) {
+        tw->SetTextV(VWStr4158(info->str91C), 0);
+    }
+    tw = (XmListVt4158 *)w->FindChild((const char *)func_0000FB1C(o->id30, 3), 0);
+    if (tw != 0 && info->len918 > 0) {
+        tw->SetTextV(VWStr4158(info->str118), 0);
+    }
+    {
+        SurfRC4158 tex;
+        _ZNK3paf4View10GetTextureEPKc((s32 *)&tex, (s32)o->host1C->GetView(), D_00020A40);
+        if (tex.ok()) {
+            ((XmListVt4158 *)o->list38)->SetTexV(tex, (item->idx10 << 16) | 0xA);
+        }
+    }
+    if (info->len114 > 0) {
+        XmListVt4158 *lw = (XmListVt4158 *)o->list38;
+        lw->SetTextV(VWStr4158(info->str14), (item->idx10 << 16) | 4);
+    }
+    s32 idx58 = s58->idx10;
+    if (idx58 == o->list38->GetFocus()) {
+        w->SetInterval(0xC8, D_00020ACC, func_0000459C, o);
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00004158);
+#endif
 
 extern "C" s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
 extern "C" void func_00004670(paf::PhWidget *w, void *o, s32 x);
