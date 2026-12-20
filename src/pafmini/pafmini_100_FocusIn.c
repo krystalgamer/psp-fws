@@ -53,7 +53,87 @@ void func_0006FFF4(void* arg0) {
     ((paf::PhWidget *) (arg0))->paf::PhWidget::UpdateState();
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", _ZN3paf8PhXmList7FocusInEf);
+extern "C" {
+void _ZN3paf8PhXmList13SetArrowAlphaEfff(void *, float, float, float);
+void _ZN3paf8PhXmList9ArrowMoveERK4vec4ff(void *, const vec4 &, float, float);
+void _ZN3paf8PhXmList10FocusLocalEf(void *, float);
+void _ZN3paf8PhXmList17SetOtherItemAlphaEfff(void *, float, float, float);
+void func_0006B610(void *, const vec4 &, float, float, s32);
+void _ZN3paf8PhXmItem10BlinkStartEf(void *, float);
+}
+
+struct Node_FI {
+    Node_FI *prev;
+    Node_FI *next;
+    void *val;
+};
+
+struct Iter_FI {
+    Node_FI *p;
+};
+
+static inline vec4 mkv_FI(float x, float y, float z, float w) {
+    vec4 v;
+    v.x = x;
+    v.y = y;
+    v.z = z;
+    v.w = w;
+    return v;
+}
+
+struct XmList_FI {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
+    virtual void v48();
+    virtual s32 v49_SetAnim(s32, float, float, s32, const vec4 &);
+
+    u8 pad04[0x32C];
+    s32 f330;
+    s32 f334;
+    s32 f338;
+    u8 pad33C[0x54];
+    Node_FI *f390;
+    u8 pad394[0x15];
+    u8 f3A9;
+};
+
+void paf::PhXmList::FocusIn(float dur) {
+    XmList_FI *self = (XmList_FI *)this;
+    self->v49_SetAnim(0x0100000A, dur, 0.0f, 4, mkv_FI(1.0f, 1.0f, 1.0f, 1.0f));
+    _ZN3paf8PhXmList13SetArrowAlphaEfff(self, 0.0f, dur, 0.0f);
+    _ZN3paf8PhXmList9ArrowMoveERK4vec4ff(self, mkv_FI(10.0f, 0.0f, 0.0f, 1.0f), dur, 0.0f);
+    _ZN3paf8PhXmList10FocusLocalEf(self, dur);
+    _ZN3paf8PhXmList17SetOtherItemAlphaEfff(self, 1.0f, dur, 0.0f);
+    self->f3A9 = 1;
+    if (self->f330 > 0) {
+        Iter_FI it;
+        it.p = self->f390->next;
+        Iter_FI *ip = &it;
+        for (s32 n = self->f338; n > 0; n--) {
+            ip->p = ip->p->next;
+        }
+        void *w = it.p->val;
+        vec4 z;
+        z.x = 0.0f;
+        z.y = 0.0f;
+        z.z = 0.0f;
+        z.w = 1.0f;
+        func_0006B610(w, z, dur, 0.0f, 0);
+        if (self->f3A9 != 0) {
+            _ZN3paf8PhXmItem10BlinkStartEf(it.p->val, dur);
+        }
+    }
+}
 
 void paf::PhXmList::FocusOut(float t) {
     SetAnim(0x100000B, t, 0.0f, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
