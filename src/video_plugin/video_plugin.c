@@ -732,7 +732,93 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00000A38);
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00000B40);
 
+#if FW_VERSION == 100
+extern u8 D_00045A28;
+extern s32 D_00045A2C;
+extern "C" s32 func_0000C40C(void *);
+extern "C" void func_0000236C(void);
+
+struct It_CEC {
+    E12_A38 *p;
+    It_CEC() : p(0) {}
+    It_CEC(E12_A38 *q) : p(q) {}
+    ~It_CEC() {}
+    bool operator!=(const It_CEC &o) const { return p != o.p; }
+    It_CEC operator++(int) { It_CEC tmp(*this); p++; return tmp; }
+    It_CEC &operator+=(s32 n) { p += n; return *this; }
+    It_CEC operator+(s32 n) const { It_CEC tmp(*this); return tmp += n; }
+    E12_A38 *operator->() const { return p; }
+    E12_A38 &operator*() const { return *p; }
+};
+
+struct V12_4C48;
+struct It_4C48;
+extern "C" It_4C48 func_00004C48(V12_4C48 *, const It_4C48 &, const It_4C48 &);
+
+struct Vec12_CEC {
+    E12_A38 *data;
+    s32 count;
+    s32 cap;
+    s32 pad;
+    s32 size() const { return count; }
+    bool empty() const { return count == 0; }
+    It_CEC begin() { return It_CEC(data); }
+    It_CEC end() { It_CEC r(data); r.p += count; return r; }
+    It_CEC erase(It_CEC it) {
+        return ((It_CEC (*)(Vec12_CEC *, It_CEC, It_CEC))func_00004C48)(this, it, it + 1);
+    }
+};
+
+struct Obj_CEC {
+    u8 pad0[0x330];
+    Vec12_CEC v1;
+    Vec12_CEC v2;
+    bool flag350;
+};
+
+extern "C" void func_00000CEC(Obj_CEC *self) {
+    if (D_00045A38 == 0) {
+        return;
+    }
+    s32 st = func_0000C40C(D_00045A38);
+    if (!self->v1.empty()) {
+        s32 ev[8];
+        if (func_0000C6DC(D_00045A38, ev) != 0) {
+            self->flag350 = true;
+            It_CEC it;
+            for (it = self->v1.begin(); it != self->v1.end(); ) {
+                if (it->flag == 0 && it->cb != 0) {
+                    ((void (*)(void *, s32))it->cb)(ev, it->arg);
+                    if (it->flag != 0) {
+                        it = self->v1.erase(it);
+                        continue;
+                    }
+                }
+                it++;
+            }
+            while (!self->v2.empty()) {
+                it = self->v2.begin();
+                func_00004BBC((Vec12 *)&self->v1, (E12 *)&(*it));
+                self->v2.erase(it);
+            }
+            self->flag350 = false;
+        }
+    }
+    if (st == 0 && D_00045A28 != 0) {
+        if (D_00045A2C <= 0) {
+            func_0000A3EC();
+            D_00045A28 = 0;
+            func_0000236C();
+        }
+        D_00045A2C--;
+    }
+    if (st == 1 || st == 2) {
+        func_00002188(1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00000CEC);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
