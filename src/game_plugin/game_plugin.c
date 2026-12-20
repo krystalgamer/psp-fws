@@ -45,7 +45,119 @@ s32 module_stop(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+void sceVshCommonUtil_5A3449D5(void *);
+s32 func_000078EC(s32);
+s32 func_00007EE4(void *);
+s32 func_000095DC(s32);
+void func_00000D9C(void *, void *);
+void *memset(void *, int, u32);
+}
+
+extern s32 D_000115CC;
+extern s32 D_000115D0;
+extern s32 D_000115D4;
+
+struct VAlloc015C { ~VAlloc015C() {} };
+struct VStr015C {
+    char *buf;
+    s32 len;
+    VAlloc015C alloc;
+    VStr015C(const char *s, const VAlloc015C &a = VAlloc015C()) : buf(&PRX_ZERO), len(0), alloc(a) {
+        ((VStr *) this)->Assign(s);
+    }
+};
+
+struct Class_00011890 {
+    virtual ~Class_00011890() {}
+};
+
+struct GameThumb : public Class_00011890 {
+    virtual ~GameThumb();
+    s32 unk04;
+    long unk08;
+    paf::SurfaceRCPtr<paf::Surface> tex;
+    GameThumb() : unk04(0), unk08(0), tex(0) {}
+};
+
+struct Class_00011870 : public Class_00011890 {
+    virtual ~Class_00011870();
+    s32 unk04;
+    s32 unk08;
+    s32 unk0C;
+    paf::MiconRCPtr<Mp_00000A78> icon0;
+    paf::MiconRCPtr<Mp_00000AA8> icon1;
+    paf::SurfaceRCPtr<paf::Surface> tex0;
+    paf::SurfaceRCPtr<paf::Surface> tex1;
+    Class_00011870() : unk04(0), unk08(0), unk0C(0), icon0(0), icon1(0), tex0(0), tex1(0) {}
+};
+
+struct GameInfo {
+    virtual ~GameInfo();
+    s32 id;
+    s32 unk08;
+    GameThumb a;
+    Class_00011870 b;
+    VStr015C name;
+    u8 buf48[0x58];
+    u8 bufA0[0xF8];
+    GameInfo(s32 i, const char *s) : id(i), unk08(0), a(), b(), name(s) {
+        memset(buf48, 0, 0x58);
+        memset(bufA0, 0, 0xF8);
+    }
+};
+
+struct PageCb015C {
+    u8 pad[0x5C];
+    s32 (*fn5C)(void);
+    s32 unk60;
+    s32 (*fn64)(void);
+};
+
+extern "C" s32 func_0000015C(void *arg) {
+    s32 *out = (s32 *) arg;
+    sceVshCommonUtil_5A3449D5(&D_000115CC);
+    if (D_000115D4 != 0) {
+        if (D_000115D0 == ((PageCb015C *) D_0001157C.unk10)->fn64() && D_000115B0.unk04 == 2) {
+            *out = D_000115B0.unk08;
+            return 0;
+        }
+    } else {
+        D_000115D4 = 1;
+    }
+    D_000115D0 = ((PageCb015C *) D_0001157C.unk10)->fn64();
+    D_000115B0.Reset();
+    D_000115B0.unk04 = 1;
+    if (((PageCb015C *) D_0001157C.unk10)->fn5C() == 0) {
+        *out = 0;
+        return 0;
+    }
+    if (func_000078EC(2) != 0) {
+        *out = 0;
+        return 0;
+    }
+    if (func_00007EE4(out) != 0) {
+        return -1;
+    }
+    if (*out == 0) {
+        return 0;
+    }
+    if (func_000095DC(1) != 0) {
+        return -2;
+    }
+    for (s32 i = 0; i < *out; i++) {
+        void *str = 0;
+        func_000093B4(i, &str);
+        GameInfo *item = new GameInfo(i, (const char *) str);
+        Class_00011F38 *mgr = &D_000115B0;
+        func_00000D9C(&mgr->list, &item);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin", func_0000015C);
+#endif
 
 #if FW_VERSION == 100
 void func_000003DC(s32 err, void *arg, s32 a2, s32 cancelled)
