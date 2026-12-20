@@ -2028,7 +2028,205 @@ void func_00031804(s32 arg0) {
     paf::PhApplication::StartDispList();
 }
 
+#if FW_VERSION == 100
+extern "C" {
+extern const f32 D_000446AC;
+extern const f32 D_000446B0;
+extern const f32 D_000446B4;
+extern const f32 D_000446B8;
+s32 func_00004F5C(void *, void *);
+void _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(void *, void *, s32, s32, s32, s32, bool, s32);
+void _ZN3paf7Surface4CopyEiPKv10ImageOrderi(void *, s32, const void *, s32, s32);
+void _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(void *, void *, s32, s32);
+void _ZN3paf11SurfaceCLUT4CopyEPv(void *, void *);
+void _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE(void *, void *);
+void _ZN3paf9PhSRender8SetStyleEii(void *, s32, s32);
+void *_ZN3paf9Framework8InstanceEv(void);
+void _ZN3paf7PhSPrim6SpriteEPKNS_8PhWidgetEiiRK4vec4(void *, const void *, s32, s32, const vec4 *);
+}
+
+struct RcObj31828 {
+    virtual void v0();
+    virtual void v4();
+    s32 ref;
+};
+
+struct SurfPtr31828 {
+    RcObj31828 *ptr;
+    u32 pad[3];
+    SurfPtr31828(void *p) { func_00004D64((s32 *)this, (s32)p); }
+    ~SurfPtr31828() {
+        if (ptr != 0) {
+            if (--ptr->ref <= 0) {
+                ptr->v4();
+            }
+        }
+    }
+    void operator=(void *p) { func_00004FD4((s32)this, (s32)p); }
+};
+
+struct ClutPtr31828 {
+    RcObj31828 *ptr;
+    u32 pad[3];
+    ClutPtr31828(void *p) { func_00004F3C((s32 *)this, (s32)p); }
+    ~ClutPtr31828() {
+        if (ptr != 0) {
+            if (--ptr->ref <= 0) {
+                ptr->v4();
+            }
+        }
+    }
+    void operator=(void *p) { func_00004F5C(this, p); }
+};
+
+struct Pos31828 {
+    s16 x;
+    s16 y;
+};
+
+struct Img31828 {
+    u32 w;
+    u32 h;
+    u8 pad8[4];
+    u8 clut[0x40];
+    u8 *data;
+};
+
+struct SubData31828 {
+    u8 pad0[0xC];
+    Pos31828 pos;
+    Img31828 img;
+};
+
+struct SubWrap31828 {
+    u32 f0;
+    SubData31828 *data;
+};
+
+struct Render31828 {
+    u8 pad0[0x4];
+    void *widget4;
+    u8 pad8[0x1B8];
+    u8 prim1C0[8];
+    void *render1C8;
+    u8 pad1CC[0x58];
+    void *surf224;
+};
+
+extern "C" void func_00031828(s32 self_, s32 wrap_) {
+    Render31828 *self = (Render31828 *)self_;
+    SubWrap31828 *wrap = (SubWrap31828 *)wrap_;
+    s32 split = 0;
+    SurfPtr31828 surf1(0);
+    ClutPtr31828 clut1(0);
+    SurfPtr31828 surf2(0);
+    ClutPtr31828 clut2(0);
+    vec4 pos;
+    vec4 size;
+
+    SubData31828 *sub = wrap->data;
+    if (sub == 0) {
+        return;
+    }
+    Pos31828 *pPos = &sub->pos;
+    if (pPos == 0) {
+        return;
+    }
+    Img31828 *img = &sub->img;
+    if (img == 0) {
+        return;
+    }
+    s32 w = (s32)sub->img.w;
+    if ((u32)w > 720) {
+        return;
+    }
+    if (img->h > 480) {
+        return;
+    }
+    s32 w1 = w;
+    s32 w2 = 0;
+    if (w > 512) {
+        w2 = w - 484;
+        split = 1;
+        w1 = 484;
+    }
+
+    void *s1 = operator new(0x78);
+    _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
+        s1, *(void **)((u8 *)_ZN3paf9Framework8InstanceEv() + 0x24),
+        w1, (s32)img->h, 4, 2, false, 1);
+    surf1 = s1;
+
+    if (split != 0) {
+        void *s2 = operator new(0x78);
+        _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
+            s2, *(void **)((u8 *)_ZN3paf9Framework8InstanceEv() + 0x24),
+            w2, (s32)img->h, 4, 2, false, 1);
+        surf2 = s2;
+    }
+
+    if (surf1.ptr != 0) {
+        _ZN3paf7Surface4CopyEiPKv10ImageOrderi(surf1.ptr, 0, img->data, 1, (s32)((sub->img.w + 1) >> 1));
+
+        void *c1 = operator new(0x28);
+        void *pool = *(void **)((u8 *)_ZN3paf9Framework8InstanceEv() + 0x24);
+        _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(c1, pool, 3, 16);
+        clut1 = c1;
+
+        if (clut1.ptr != 0) {
+            _ZN3paf11SurfaceCLUT4CopyEPv(clut1.ptr, sub->img.clut);
+            _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE(surf1.ptr, &clut1);
+        }
+    } else {
+        return;
+    }
+
+    if (split != 0) {
+        if (surf2.ptr == 0) {
+            return;
+        }
+        _ZN3paf7Surface4CopyEiPKv10ImageOrderi(surf2.ptr, 0, img->data + 0xF2, 1, (s32)((img->w + 1) >> 1));
+        if (clut1.ptr != 0) {
+            _ZN3paf11SurfaceCLUT4CopyEPv(clut1.ptr, img->clut);
+            _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE(surf2.ptr, &clut1);
+        }
+    }
+
+    _ZN3paf9PhSRender8SetStyleEii(self->render1C8, 7, 0);
+    size.x = (f32)w1 * D_000446AC / D_000446B0;
+    size.y = (f32)img->h * D_000446B4 / D_000446AC;
+    size.z = 0.0f;
+    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->prim1C0, 0x12, &size);
+
+    pos.x = (f32)(((pPos->x + w1 / 2) * 480 - 172800) / 720);
+    pos.y = (f32)(((-pPos->y - (s32)img->h / 2) * 270 + 64800) / 480);
+    pos.z = 0.0f;
+    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->prim1C0, 0x10, &pos);
+
+    func_00004FD4((s32)&self->surf224, (s32)surf1.ptr);
+    {
+        vec4 col(D_000446B8, D_000446B8, D_000446B8, D_000446B8);
+        _ZN3paf7PhSPrim6SpriteEPKNS_8PhWidgetEiiRK4vec4(self->prim1C0, self->widget4, 480, 272, &col);
+    }
+
+    if (split != 0) {
+        func_00031804((s32)self);
+        size.x = (f32)w2 * D_000446AC / D_000446B0;
+        _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->prim1C0, 0x12, &size);
+
+        pos.x = (f32)(((pPos->x + w2 / 2) * 480 + 59520) / 720);
+        _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->prim1C0, 0x10, &pos);
+
+        func_00004FD4((s32)&self->surf224, (s32)surf2.ptr);
+        {
+            vec4 col(D_000446B8, D_000446B8, D_000446B8, D_000446B8);
+            _ZN3paf7PhSPrim6SpriteEPKNS_8PhWidgetEiiRK4vec4(self->prim1C0, self->widget4, 480, 272, &col);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031828);
+#endif
 
 extern "C" s32 func_00031E38(u8 a0);
 
