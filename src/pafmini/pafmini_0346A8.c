@@ -2436,7 +2436,75 @@ void paf::PhApplication::SetRootSurfaceClearPolicy(int cxxp1) {
 }
 #endif
 
+#if FW_VERSION == 100
+struct Target_3ECA4 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual s32 v10(void *);
+    virtual s32 v14(void *);
+};
+
+struct Ev_3ECA4 {
+    virtual void key();
+    virtual ~Ev_3ECA4() {}
+    u32 flags;
+    u32 f08;
+    s32 f0C[4];
+    s32 target;
+};
+
+struct It_3ECA4 {
+    Target_3ECA4 **p;
+    It_3ECA4(Target_3ECA4 **p_) : p(p_) {}
+    ~It_3ECA4() {}
+    It_3ECA4 operator++(int) {
+        It_3ECA4 tmp = *this;
+        p++;
+        return tmp;
+    }
+    bool operator==(const It_3ECA4 &o) const { return p == o.p; }
+};
+
+struct Vec_3ECA4 {
+    Target_3ECA4 **data;
+    u32 count;
+    It_3ECA4 begin() { return It_3ECA4(data); }
+    It_3ECA4 end() { return It_3ECA4(data + count); }
+};
+
+struct SceneVec_3F07C;
+extern "C" {
+extern SceneVec_3F07C D_000E1774;
+extern s32 D_000E1788;
+}
+
+extern "C" s32 func_0003ECA4(void *ev_v) {
+    Ev_3ECA4 *ev = (Ev_3ECA4 *) ev_v;
+    if (ev == NULL) {
+        return -1;
+    }
+    s32 ret = -1;
+    if (((ev->flags >> 20) & 1) && D_000E1788 != 0) {
+        ret = ((Target_3ECA4 *)D_000E1784)->v10(ev);
+    } else if ((ev->flags >> 21) & 1) {
+        for (It_3ECA4 it = ((Vec_3ECA4 *)&D_000E1774)->begin(); !(it == ((Vec_3ECA4 *)&D_000E1774)->end()); it++) {
+            Ev_3ECA4 copy(*ev);
+            (*it.p)->v14(&copy);
+            ret++;
+        }
+    } else {
+        Target_3ECA4 *t = (Target_3ECA4 *)ev->target;
+        if (t != NULL) {
+            ret = t->v14(ev);
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003ECA4);
+#endif
 
 #if FW_VERSION == 100
 extern char D_000E1790[];
