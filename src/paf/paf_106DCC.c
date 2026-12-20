@@ -129,9 +129,238 @@ INCLUDE_RODATA("nonmatchings/paf_106DCC", D_0019C1F8);
 
 INCLUDE_RODATA("nonmatchings/paf_106DCC", D_0019C290);
 
+#if FW_VERSION == 100
+extern "C" {
+void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *, void *);
+void func_00074818(void *, void *, s32);
+void func_000C24C8(void *, void *);
+}
+
+vec4 operator+(const vec4 &, const vec4 &);
+vec4 operator*(const vec4 &, const vec4 &);
+void xmitem_init_108C54(void *, s32);
+
+static inline vec4 mkv_106F7C(float a, float b, float c, float d) {
+    vec4 v;
+    v.x = a;
+    v.y = b;
+    v.z = c;
+    v.w = d;
+    return v;
+}
+
+static inline void set_vec4_106F7C(vec4 &v, float a, float b, float c, float d) {
+    v.x = a;
+    v.y = b;
+    v.z = c;
+    v.w = d;
+}
+
+struct Vec4_106F7C : public vec4 {
+    Vec4_106F7C() {}
+    Vec4_106F7C(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+};
+
+struct PhSRender_106F7C {
+    void *vt;
+    s32 f4;
+    s32 f8;
+    u32 fC;
+    s32 f10;
+    PhSRender_106F7C() : vt(&D_0016EE58), f4(1), f8(1), fC(0x01110140), f10(0) {}
+    void SetStyle(s32 a, s32 b) { ((void (*)(void *, s32, s32))_ZN3paf9PhSRender8SetStyleEii)(this, a, b); }
+};
+
+struct PhSText_106F7C {
+    u8 p0[0xC];
+    bool f0C;
+    u8 pD[0x190 - 0xD];
+    static void *operator new(u32 sz) { return (void *)_Znwj(sz); }
+    PhSText_106F7C(void *sr, s32 a) { func_00074818(this, sr, a); }
+};
+
+struct PhSPrim_106F7C {
+    u8 p0[0xC];
+    bool f0C;
+    u8 pD[0x13];
+    vec4 f20;
+    vec4 f30;
+    vec4 f40;
+    u8 p50[0xC0 - 0x50];
+    PhSPrim_106F7C(void *sr) { _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(this, sr); }
+    void SetStyle(s32 k, const vec4 &v) { _ZN3paf7PhSPrim8SetStyleEiRK4vec4(this, k, (void *)&v); }
+    void SetStyleI(s32 k, s32 v) { func_00069170((s32)this, k, v); }
+};
+
+struct PhSPrimExt_106F7C {
+    u8 p0[0xC];
+    bool f0C;
+    u8 pD[3];
+    s32 f10;
+    u8 p14[0x2C];
+    vec4 f40;
+    u8 p50[0x3C0 - 0x50];
+    PhSPrimExt_106F7C(void *sr) { func_000C24C8(this, sr); }
+    void SetStyle(s32 k, const vec4 &v) { _ZN3paf7PhSPrim8SetStyleEiRK4vec4(this, k, (void *)&v); }
+};
+
+struct PhAppear_106F7C {
+    void *owner;
+    PhSRender_106F7C sr;
+    u8 pad1C[4];
+    PhAppear_106F7C(void *own) : owner(own), sr() {}
+    virtual void key_anchor();
+};
+
+struct PhAppearXmItem_Ctor : public PhAppear_106F7C {
+    PhSPrim_106F7C p20;
+    void *pE0;
+    u8 padE4[0xC];
+    PhSPrim_106F7C pF0;
+    void *p1B0;
+    u8 pad1B4[0xC];
+    PhSPrim_106F7C p1C0;
+    PhSText_106F7C *p280;
+    PhSText_106F7C *p284;
+    PhSText_106F7C *p288;
+    PhSRender_106F7C sr28C;
+    PhSRender_106F7C sr2A0;
+    u8 pad2B4[0xC];
+    PhSPrimExt_106F7C p2C0;
+    PhSPrim_106F7C p680;
+    void *p740;
+    u8 pad744[0xC];
+    PhSPrim_106F7C p750;
+    PhSPrim_106F7C p810;
+    PhSPrimExt_106F7C p8D0;
+    PhSPrim_106F7C pC90;
+    void *pD50_0, *pD50_1, *pD50_2, *pD50_3, *pD50_4, *pD50_5, *pD50_6, *pD50_7;
+    u8 pD70[0x7C0];
+    bool f1530;
+    u8 pad1531[3];
+    s32 f1534;
+    s32 f1538;
+    s32 f153C;
+    s32 f1540;
+    s32 f1544;
+    s32 f1548;
+    s32 f154C;
+    s32 f1550;
+    float f1554;
+    float f1558;
+    s32 f155C;
+    Vec4_106F7C f1560;
+    Vec4_106F7C f1570;
+    Vec4_106F7C f1580;
+    Vec4_106F7C f1590;
+    Vec4_106F7C f15A0;
+    Vec4_106F7C f15B0;
+    Vec4_106F7C f15C0;
+    Vec4_106F7C f15D0;
+    Vec4_106F7C f15E0;
+    Vec4_106F7C f15F0;
+
+    PhAppearXmItem_Ctor(void *own);
+    virtual void key_anchor();
+};
+
+PhAppearXmItem_Ctor::PhAppearXmItem_Ctor(void *own)
+    : PhAppear_106F7C(own),
+      p20(&sr),
+      pE0(0),
+      pF0(&sr),
+      p1B0(0),
+      p1C0(&sr),
+      p280(new PhSText_106F7C(&sr, 0)),
+      p284(new PhSText_106F7C(&sr, 0)),
+      p288(0),
+      sr28C(),
+      sr2A0(),
+      p2C0(&D_001A53C8),
+      p680(&D_001A53C8),
+      p740(0),
+      p750(&D_001A53C8),
+      p810(&D_001A53C8),
+      p8D0(&sr),
+      pC90(&sr),
+      pD50_0(0), pD50_1(0), pD50_2(0), pD50_3(0), pD50_4(0), pD50_5(0), pD50_6(0), pD50_7(0),
+      f1530(false), f1534(0), f1538(0), f153C(0),
+      f1548(2),
+      f154C(0x10000),
+      f1550(0),
+      f1554(1.0f),
+      f1558(1.0f),
+      f1560(1.0f, 1.0f, 1.0f, 1.0f),
+      f1570(1.0f, 1.0f, 1.0f, 1.0f),
+      f1580(1.0f, 1.0f, 1.0f, 1.0f),
+      f1590(1.0f, 1.0f, 1.0f, 1.0f),
+      f15A0(1.0f, 1.0f, 1.0f, 1.0f),
+      f15B0(3.0f, -3.0f, 0.0f, 1.0f),
+      f15C0(-28.0f, 15.0f, 0.0f, 1.0f),
+      f15D0(16.0f, 16.0f, 0.0f, 1.0f),
+      f15E0(40.0f, 40.0f, 0.0f, 1.0f),
+      f15F0(1.0f, 1.0f, 1.0f, 1.0f)
+{
+    sce_paf_private_memset(pD70, 0, 0x7C0);
+    p1C0.SetStyle(0x12, mkv_106F7C(17.0f, 17.0f, 0.0f, 1.0f));
+    p1C0.SetStyle(0x10, f15C0);
+    set_vec4_106F7C(p1C0.f40, 1.0f, 1.0f, 1.0f, 0.0f);
+    p750.SetStyle(0x12, p1C0.f30);
+    p750.SetStyle(0x10, p1C0.f20 + mkv_106F7C(2.0f, -2.0f, 0.0f, 1.0f));
+    p750.f40 = p1C0.f40;
+    p2C0.SetStyle(0x10, p20.f20 + f15B0);
+    p2C0.f40 = p20.f40 * mkv_106F7C(0.5f, 0.5f, 0.5f, 1.0f);
+    p8D0.SetStyle(0x10, p20.f20);
+    p8D0.f10 = 0;
+    p680.SetStyle(0x10, pF0.f20 + f15B0);
+    p680.f40 = pF0.f40 * mkv_106F7C(0.5f, 0.5f, 0.5f, 1.0f);
+    if (p280) {
+        ((s32 (*)(void *, s32, float))func_000CE8C4)(p280, 0x1B, 8.19f);
+        ((s32 (*)(void *, s32, const void *))func_000CE9D0)(p280, 0x25, &D_001A7CC0);
+        ((s32 (*)(void *, s32, const void *))func_000CE9D0)(p280, 0x26, &D_001A7CC0);
+        ((s32 (*)(void *, s32, s32))func_000CE7E4)(p280, 0x24, 1);
+        ((s32 (*)(void *, s32, s32))func_000CE7E4)(p280, 0xF, 0x20);
+        ((s32 (*)(void *, s32, s32))func_000CE7E4)(p280, 0x22, 1);
+        ((s32 (*)(void *, s32, s32))func_000CE7E4)(p280, 0xE, 0x41);
+    }
+    if (p284) {
+        ((s32 (*)(void *, s32, float))func_000CE8C4)(p284, 0x1B, 6.43f);
+        ((s32 (*)(void *, s32, const vec4 &))func_000CE9D0)(p284, 0x25, f15F0);
+        ((s32 (*)(void *, s32, const vec4 &))func_000CE9D0)(p284, 0x26, f15F0);
+        ((s32 (*)(void *, s32, s32))func_000CE7E4)(p284, 0x24, 1);
+        ((s32 (*)(void *, s32, s32))func_000CE7E4)(p284, 0xF, 0x20);
+        ((s32 (*)(void *, s32, s32))func_000CE7E4)(p284, 0x22, 1);
+        ((s32 (*)(void *, s32, s32))func_000CE7E4)(p284, 0xE, 0x11);
+    }
+    pC90.SetStyleI(0xE, 1);
+    pC90.SetStyleI(0xF, 0);
+    pC90.SetStyle(0x10, mkv_106F7C(0.0f, 0.0f, 0.0f, 1.0f));
+    pC90.SetStyle(0x12, mkv_106F7C(1.0f, 4.0f, 0.0f, 1.0f));
+    p810.SetStyleI(0xE, 1);
+    p810.SetStyleI(0xF, 0);
+    p810.SetStyle(0x10, pC90.f20 + mkv_106F7C(-11.0f, -2.0f, 0.0f, 1.0f));
+    p810.SetStyle(0x12, pC90.f30 + mkv_106F7C(26.0f, 16.0f, 0.0f, 1.0f));
+    p20.f0C = 0;
+    pF0.f0C = 0;
+    p1C0.f0C = 0;
+    p750.f0C = 0;
+    if (p280) p280->f0C = 0;
+    if (p284) p284->f0C = 0;
+    if (p288) p288->f0C = 0;
+    p8D0.f0C = 0;
+    pC90.f0C = 0;
+    p810.f0C = 0;
+    p2C0.f0C = 0;
+    p680.f0C = 0;
+    sr28C.SetStyle(6, 9);
+    sr2A0.SetStyle(6, 3);
+    xmitem_init_108C54(this, 1);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00106F7C);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010770C);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000AE4CC);
@@ -2212,7 +2441,204 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010CA10);
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010CB68);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+void func_0010A514(void *, s32);
+extern const float D_0019C544;
+extern const float D_0019C548;
+extern const float D_0019C54C;
+extern const float D_0019C550;
+extern const float D_0019C554;
+extern const float D_0019C558;
+extern const float D_0019C55C;
+}
+
+struct PrimV_10CCBC {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual s32 SetStyleI(s32, s32);
+    virtual void v5();
+    virtual s32 SetStyleV(s32, const vec4 &);
+    u8 p4[8];
+    bool f0C;
+    u8 pD[0x13];
+    vec4 f20;
+    u8 p30[0x34];
+    u32 f64;
+};
+
+struct XmItemV_10CCBC {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual s32 SetStyleI(s32, s32);
+    u8 p4[0x3C];
+    vec4 f40;
+    u8 p50[0x23C];
+    u8 sr28C[0x14];
+    u8 p2A0[0xAB0];
+    PrimV_10CCBC *pD50;
+    PrimV_10CCBC *pD54;
+    PrimV_10CCBC *pD58;
+    PrimV_10CCBC *pD5C;
+    PrimV_10CCBC *pD60;
+    PrimV_10CCBC *pD64;
+    PrimV_10CCBC *pD68;
+    PrimV_10CCBC *pD6C;
+    u8 pD70[0x7E0];
+    s32 f1550;
+};
+
+static inline vec4 mkv_10CCBC(float a, float b, float c, float d) {
+    vec4 v;
+    v.x = a;
+    v.y = b;
+    v.z = c;
+    v.w = d;
+    return v;
+}
+
+extern "C" s32 func_0010CCBC(XmItemV_10CCBC *self, s32 style, s32 val) {
+    switch (style) {
+    case 0x2F:
+        switch (val) {
+        case 0:
+            ((void (*)(void *, s32))func_00108C54)(self, val);
+            return 0;
+        case 1:
+            ((void (*)(void *, s32))func_00108D98)(self, val);
+            return 0;
+        case 2:
+            ((void (*)(void *, s32))func_00108EF0)(self, val);
+            return 0;
+        case 3:
+            ((void (*)(void *, s32))func_00109150)(self, val);
+            return 0;
+        case 4:
+            ((void (*)(void *, s32))func_001096C4)(self, val);
+            return 0;
+        case 5:
+            ((void (*)(void *, s32))func_00109B80)(self, val);
+            return 0;
+        case 6:
+            ((void (*)(void *, s32))func_00109E9C)(self, val);
+            return 0;
+        case 7:
+            ((void (*)(void *, s32))func_0010A1B8)(self, val);
+            return 0;
+        case 8:
+            ((void (*)(void *, s32))func_00109420)(self, val);
+            return 0;
+        case 9:
+            ((void (*)(void *, s32))func_0010A3C8)(self, val);
+            return 0;
+        case 10:
+            ((void (*)(void *, s32))func_00109DAC)(self, val);
+            return 0;
+        default:
+            return -1;
+        }
+    case 0x30:
+        func_0010A514(self, val);
+        return 0;
+    case 0x31:
+        self->f1550 = val;
+        switch (val) {
+        case 1:
+            if (self->pD58) {
+                self->pD58->SetStyleI(0xE, 0);
+                self->pD58->SetStyleV(0x10, mkv_10CCBC(0.0f, 0.0f, 0.0f, D_0019C544));
+            }
+            if (self->pD64) {
+                self->pD64->SetStyleI(0xE, 0);
+                self->pD64->SetStyleV(0x10, self->pD58->f20 + mkv_10CCBC(D_0019C548, D_0019C54C, 0.0f, D_0019C544));
+            }
+            if (self->pD5C) {
+                func_0000C8BC((s32)&self->pD5C->f64, 0);
+                self->pD5C->f0C = 0;
+            }
+            if (self->pD60) {
+                func_0000C8BC((s32)&self->pD60->f64, 0);
+                self->pD60->f0C = 0;
+            }
+            if (self->pD68) {
+                func_0000C8BC((s32)&self->pD68->f64, 0);
+                self->pD68->f0C = 0;
+            }
+            if (self->pD6C) {
+                func_0000C8BC((s32)&self->pD6C->f64, 0);
+                self->pD6C->f0C = 0;
+            }
+            break;
+        case 2:
+            if (self->pD58) {
+                self->pD58->SetStyleI(0xE, 0);
+                self->pD58->SetStyleV(0x10, self->f40 + mkv_10CCBC(D_0019C550, 0.0f, 0.0f, D_0019C544));
+            }
+            if (self->pD64) {
+                self->pD64->SetStyleI(0xE, 0);
+                self->pD64->SetStyleV(0x10, self->pD58->f20 + mkv_10CCBC(D_0019C548, D_0019C54C, 0.0f, D_0019C544));
+            }
+            if (self->pD5C) {
+                self->pD5C->SetStyleI(0xE, 0);
+                self->pD5C->SetStyleV(0x10, self->f40 + mkv_10CCBC(D_0019C554, 0.0f, 0.0f, D_0019C544));
+            }
+            if (self->pD68) {
+                self->pD68->SetStyleI(0xE, 0);
+                self->pD68->SetStyleV(0x10, self->pD5C->f20 + mkv_10CCBC(D_0019C548, D_0019C54C, 0.0f, D_0019C544));
+            }
+            if (self->pD60) {
+                func_0000C8BC((s32)&self->pD60->f64, 0);
+                self->pD60->f0C = 0;
+            }
+            if (self->pD6C) {
+                func_0000C8BC((s32)&self->pD6C->f64, 0);
+                self->pD6C->f0C = 0;
+            }
+            break;
+        case 3:
+            if (self->pD58) {
+                self->pD58->SetStyleI(0xE, 0);
+                self->pD58->SetStyleV(0x10, self->f40 + mkv_10CCBC(D_0019C558, 0.0f, 0.0f, D_0019C544));
+            }
+            if (self->pD64) {
+                self->pD64->SetStyleI(0xE, 0);
+                self->pD64->SetStyleV(0x10, self->pD58->f20 + mkv_10CCBC(D_0019C548, D_0019C54C, 0.0f, D_0019C544));
+            }
+            if (self->pD5C) {
+                self->pD5C->SetStyleI(0xE, 0);
+                self->pD5C->SetStyleV(0x10, self->f40 + mkv_10CCBC(0.0f, 0.0f, 0.0f, D_0019C544));
+            }
+            if (self->pD68) {
+                self->pD68->SetStyleI(0xE, 0);
+                self->pD68->SetStyleV(0x10, self->pD5C->f20 + mkv_10CCBC(D_0019C548, D_0019C54C, 0.0f, D_0019C544));
+            }
+            if (self->pD60) {
+                self->pD60->SetStyleI(0xE, 0);
+                self->pD60->SetStyleV(0x10, self->f40 + mkv_10CCBC(D_0019C55C, 0.0f, 0.0f, D_0019C544));
+            }
+            if (self->pD6C) {
+                self->pD6C->SetStyleI(0xE, 0);
+                self->pD6C->SetStyleV(0x10, self->pD60->f20 + mkv_10CCBC(D_0019C548, D_0019C54C, 0.0f, D_0019C544));
+            }
+            break;
+        default:
+            self->f1550 = 0;
+            break;
+        }
+        break;
+    case 0x39:
+        ((void (*)(void *, s32, s32))_ZN3paf9PhSRender8SetStyleEii)(self->sr28C, 6, val);
+        return 0;
+    }
+    return self->SetStyleI(style, val);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010CCBC);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B36D8);
