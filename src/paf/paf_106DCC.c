@@ -2441,7 +2441,204 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010CA10);
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010CB68);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+void func_0010A514(void *, s32);
+extern const float D_0019C544;
+extern const float D_0019C548;
+extern const float D_0019C54C;
+extern const float D_0019C550;
+extern const float D_0019C554;
+extern const float D_0019C558;
+extern const float D_0019C55C;
+}
+
+struct PrimV_10CCBC {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual s32 SetStyleI(s32, s32);
+    virtual void v5();
+    virtual s32 SetStyleV(s32, const vec4 &);
+    u8 p4[8];
+    bool f0C;
+    u8 pD[0x13];
+    vec4 f20;
+    u8 p30[0x34];
+    u32 f64;
+};
+
+struct XmItemV_10CCBC {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual s32 SetStyleI(s32, s32);
+    u8 p4[0x3C];
+    vec4 f40;
+    u8 p50[0x23C];
+    u8 sr28C[0x14];
+    u8 p2A0[0xAB0];
+    PrimV_10CCBC *pD50;
+    PrimV_10CCBC *pD54;
+    PrimV_10CCBC *pD58;
+    PrimV_10CCBC *pD5C;
+    PrimV_10CCBC *pD60;
+    PrimV_10CCBC *pD64;
+    PrimV_10CCBC *pD68;
+    PrimV_10CCBC *pD6C;
+    u8 pD70[0x7E0];
+    s32 f1550;
+};
+
+static inline vec4 mkv_10CCBC(float a, float b, float c, float d) {
+    vec4 v;
+    v.x = a;
+    v.y = b;
+    v.z = c;
+    v.w = d;
+    return v;
+}
+
+extern "C" s32 func_0010CCBC(XmItemV_10CCBC *self, s32 style, s32 val) {
+    switch (style) {
+    case 0x2F:
+        switch (val) {
+        case 0:
+            ((void (*)(void *, s32))func_00108C54)(self, val);
+            return 0;
+        case 1:
+            ((void (*)(void *, s32))func_00108D98)(self, val);
+            return 0;
+        case 2:
+            ((void (*)(void *, s32))func_00108EF0)(self, val);
+            return 0;
+        case 3:
+            ((void (*)(void *, s32))func_00109150)(self, val);
+            return 0;
+        case 4:
+            ((void (*)(void *, s32))func_001096C4)(self, val);
+            return 0;
+        case 5:
+            ((void (*)(void *, s32))func_00109B80)(self, val);
+            return 0;
+        case 6:
+            ((void (*)(void *, s32))func_00109E9C)(self, val);
+            return 0;
+        case 7:
+            ((void (*)(void *, s32))func_0010A1B8)(self, val);
+            return 0;
+        case 8:
+            ((void (*)(void *, s32))func_00109420)(self, val);
+            return 0;
+        case 9:
+            ((void (*)(void *, s32))func_0010A3C8)(self, val);
+            return 0;
+        case 10:
+            ((void (*)(void *, s32))func_00109DAC)(self, val);
+            return 0;
+        default:
+            return -1;
+        }
+    case 0x30:
+        func_0010A514(self, val);
+        return 0;
+    case 0x31:
+        self->f1550 = val;
+        switch (val) {
+        case 1:
+            if (self->pD58) {
+                self->pD58->SetStyleI(0xE, 0);
+                self->pD58->SetStyleV(0x10, mkv_10CCBC(0.0f, 0.0f, 0.0f, D_0019C544));
+            }
+            if (self->pD64) {
+                self->pD64->SetStyleI(0xE, 0);
+                self->pD64->SetStyleV(0x10, self->pD58->f20 + mkv_10CCBC(D_0019C548, D_0019C54C, 0.0f, D_0019C544));
+            }
+            if (self->pD5C) {
+                func_0000C8BC((s32)&self->pD5C->f64, 0);
+                self->pD5C->f0C = 0;
+            }
+            if (self->pD60) {
+                func_0000C8BC((s32)&self->pD60->f64, 0);
+                self->pD60->f0C = 0;
+            }
+            if (self->pD68) {
+                func_0000C8BC((s32)&self->pD68->f64, 0);
+                self->pD68->f0C = 0;
+            }
+            if (self->pD6C) {
+                func_0000C8BC((s32)&self->pD6C->f64, 0);
+                self->pD6C->f0C = 0;
+            }
+            break;
+        case 2:
+            if (self->pD58) {
+                self->pD58->SetStyleI(0xE, 0);
+                self->pD58->SetStyleV(0x10, self->f40 + mkv_10CCBC(D_0019C550, 0.0f, 0.0f, D_0019C544));
+            }
+            if (self->pD64) {
+                self->pD64->SetStyleI(0xE, 0);
+                self->pD64->SetStyleV(0x10, self->pD58->f20 + mkv_10CCBC(D_0019C548, D_0019C54C, 0.0f, D_0019C544));
+            }
+            if (self->pD5C) {
+                self->pD5C->SetStyleI(0xE, 0);
+                self->pD5C->SetStyleV(0x10, self->f40 + mkv_10CCBC(D_0019C554, 0.0f, 0.0f, D_0019C544));
+            }
+            if (self->pD68) {
+                self->pD68->SetStyleI(0xE, 0);
+                self->pD68->SetStyleV(0x10, self->pD5C->f20 + mkv_10CCBC(D_0019C548, D_0019C54C, 0.0f, D_0019C544));
+            }
+            if (self->pD60) {
+                func_0000C8BC((s32)&self->pD60->f64, 0);
+                self->pD60->f0C = 0;
+            }
+            if (self->pD6C) {
+                func_0000C8BC((s32)&self->pD6C->f64, 0);
+                self->pD6C->f0C = 0;
+            }
+            break;
+        case 3:
+            if (self->pD58) {
+                self->pD58->SetStyleI(0xE, 0);
+                self->pD58->SetStyleV(0x10, self->f40 + mkv_10CCBC(D_0019C558, 0.0f, 0.0f, D_0019C544));
+            }
+            if (self->pD64) {
+                self->pD64->SetStyleI(0xE, 0);
+                self->pD64->SetStyleV(0x10, self->pD58->f20 + mkv_10CCBC(D_0019C548, D_0019C54C, 0.0f, D_0019C544));
+            }
+            if (self->pD5C) {
+                self->pD5C->SetStyleI(0xE, 0);
+                self->pD5C->SetStyleV(0x10, self->f40 + mkv_10CCBC(0.0f, 0.0f, 0.0f, D_0019C544));
+            }
+            if (self->pD68) {
+                self->pD68->SetStyleI(0xE, 0);
+                self->pD68->SetStyleV(0x10, self->pD5C->f20 + mkv_10CCBC(D_0019C548, D_0019C54C, 0.0f, D_0019C544));
+            }
+            if (self->pD60) {
+                self->pD60->SetStyleI(0xE, 0);
+                self->pD60->SetStyleV(0x10, self->f40 + mkv_10CCBC(D_0019C55C, 0.0f, 0.0f, D_0019C544));
+            }
+            if (self->pD6C) {
+                self->pD6C->SetStyleI(0xE, 0);
+                self->pD6C->SetStyleV(0x10, self->pD60->f20 + mkv_10CCBC(D_0019C548, D_0019C54C, 0.0f, D_0019C544));
+            }
+            break;
+        default:
+            self->f1550 = 0;
+            break;
+        }
+        break;
+    case 0x39:
+        ((void (*)(void *, s32, s32))_ZN3paf9PhSRender8SetStyleEii)(self->sr28C, 6, val);
+        return 0;
+    }
+    return self->SetStyleI(style, val);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010CCBC);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B36D8);
