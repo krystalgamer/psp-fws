@@ -567,7 +567,7 @@ void func_00101F40(void *, s32, s32);
 void *func_0015A4BC(s32);
 s32 sceGimPictureReallocImage(void *, s32, s32, s32, s32, s32, void *);
 void sceGimPictureSetImageCrop(void *, float *);
-void func_000A4180(void);
+s32 func_000A4180(s32, void **);
 void func_001024B4(void *, void *);
 s32 sceKernelCreateThread(const char *, void *, s32, s32, u32, void *);
 }
@@ -1138,7 +1138,157 @@ extern "C" s32 func_000A4058(void *self_v, float sec) {
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A4058);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+extern u8 D_00139900[];
+void *func_00101CE8(void *);
+u8 *func_001021CC(void *);
+s32 sceMpegRingbufferAvailableSize(void *);
+s32 sceMpegRingbufferPut(void *, s32, s32);
+s32 sceMpegGetAvcAu(void *, void *, void *, s32 *);
+s32 sceMpegGetAtracAu(void *, void *, void *, s32 *);
+s32 sceMpegAvcDecode(void *, void *, s32, void **, s32 *);
+s32 sceMpegAtracDecode(void *, void *, void *, s32);
+void sceKernelExitDeleteThread(s32);
+}
+
+extern "C" s32 func_000A4180(s32 args, void **argp) {
+    VidPlayer_FFD38 *self = (VidPlayer_FFD38 *) *argp;
+    s32 mask = 0;
+    s32 width = self->fD8;
+    if (((s32 (*)(void *)) func_00101CB8)(self->f64) != 0) {
+        mask = 1;
+    }
+    if (((s32 (*)(void *)) func_0010219C)(self->f68) != 0) {
+        mask |= 2;
+    }
+    s32 ready = 0;
+    u32 lastVidPts = 0;
+    u32 lastAudPts = 0;
+    s32 frameCnt = 0;
+    s32 syncFlags = 0;
+    s32 syncBase = 0;
+    s32 prevDiff = 0xFFFF;
+    s32 avcAttr;
+    s32 atracAttr;
+    void *picBuf;
+    s32 picNum;
+
+    while (self->f00 != 0) {
+        s32 avail = sceMpegRingbufferAvailableSize(self->f0C);
+        if (avail > 0) {
+            sceMpegRingbufferPut(self->f0C, 0x20, avail);
+        }
+        if ((ready ^ 1) & 1) {
+            if (sceMpegGetAvcAu(self->f08, self->f10, self->f18, &avcAttr) == 0) {
+                ready |= 1;
+                u32 pts = self->f18[1];
+                if (pts == 0xFFFFFFFF || pts == lastVidPts) {
+                    self->f8C += 0xBBB;
+                } else {
+                    self->f8C = pts;
+                    if (pts < lastVidPts && mask == 3) {
+                        syncFlags |= 1;
+                        self->f84 = frameCnt;
+                        frameCnt = 0;
+                        self->f7C |= 1;
+                        if (syncFlags == 3) {
+                            syncFlags = 0;
+                            s32 diff = syncBase - self->f74;
+                            if (prevDiff != 0xFFFF) {
+                                if (diff >= -6) {
+                                    self->f80 += ((diff - prevDiff) * 255) / 256 + diff / 4;
+                                } else {
+                                    self->f80 += diff * 2 - prevDiff;
+                                }
+                            }
+                            prevDiff = diff;
+                        }
+                        syncBase = self->f74;
+                    }
+                    lastVidPts = pts;
+                }
+                frameCnt++;
+            }
+        }
+        if ((ready & 2) == 0) {
+            if (sceMpegGetAtracAu(self->f08, self->f14, self->f30, &atracAttr) == 0) {
+                ready |= 2;
+                u32 pts = self->f30[1];
+                if (pts == 0xFFFFFFFF || pts == lastAudPts) {
+                } else {
+                    if (pts < lastAudPts && mask == 3) {
+                        syncFlags |= 2;
+                        self->f60 = 1;
+                        self->f7C |= 2;
+                        if (syncFlags == 3) {
+                            syncFlags = 0;
+                            s32 diff = self->f74 - syncBase;
+                            if (prevDiff != 0xFFFF) {
+                                if (diff < 7) {
+                                    self->f80 += ((diff - prevDiff) * 255) / 256 + diff / 4;
+                                } else {
+                                    self->f80 += diff * 2 - prevDiff;
+                                }
+                            }
+                            prevDiff = diff;
+                        }
+                        syncBase = self->f74;
+                    }
+                    lastAudPts = pts;
+                }
+            }
+        }
+        s32 sel = mask & ready;
+        if (sel == 3) {
+            sel = (((s32 (*)(void *)) func_00101CCC)(self->f64) * 33 < ((s32 (*)(void *)) func_001021B0)(self->f68) * 46) ? 1 : 2;
+        }
+        switch (sel) {
+        case 0:
+            sceKernelDelayThread(1000);
+            break;
+        case 1:
+            ready &= ~1;
+            picBuf = ((void *(*)(void *)) func_00101CE8)(self->f64);
+            if (picBuf == 0) {
+                goto done;
+            }
+            sceMpegAvcDecode(self->f08, self->f18, width, &picBuf, &picNum);
+            ((void (*)(void *)) func_00101D50)(self->f64);
+            if ((mask & 2) == 0) {
+                while (sceMpegGetAtracAu(self->f08, self->f14, self->f30, &atracAttr) == 0) {
+                }
+            }
+            break;
+        case 2:
+            ready &= ~2;
+            if (self->f60 != 0) {
+                sceMpegAtracDecode(self->f08, self->f30, D_00139900, self->f60);
+                self->f60 = 0;
+            } else {
+                void *abuf = ((void *(*)(void *)) func_001021CC)(self->f68);
+                if (abuf == 0) {
+                    goto done;
+                }
+                sceMpegAtracDecode(self->f08, self->f30, abuf, 0);
+                ((void (*)(void *)) func_00102234)(self->f68);
+            }
+            if ((mask ^ 1) & 1) {
+                while (sceMpegGetAvcAu(self->f08, self->f10, self->f18, &avcAttr) == 0) {
+                }
+            }
+            break;
+        }
+    }
+done:
+    ((void (*)(void *)) func_00100918)(self);
+    ::operator delete(self);
+    sceKernelExitDeleteThread(0);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A4180);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100DB0);
 
