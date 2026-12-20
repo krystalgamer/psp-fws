@@ -46,7 +46,69 @@ s32 func_000147C0(s32 arg0) {
     return __builtin_allegrex_max(func_00011AB8(0, 0, arg0, 0, 0), -1);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_000147F4);
+struct DbgVtbl147F4 {
+    void *f0, *f4, *f8;
+    s32 (*log)(const char *, ...);
+};
+
+extern "C" s32 func_000147F4(s32 a0, s32 a1, s32 a2, s32 outSize) {
+    const u8 *titleId = (const u8 *) a0;
+    const char *saveName = (const char *) a1;
+    char *outBuf = (char *) a2;
+
+    if (titleId == NULL || saveName == NULL || outBuf == NULL || outSize < 0x20) {
+        return 0x80084002;
+    }
+    sce_paf_private_memset((s32) outBuf, 0, outSize);
+    if ((u32) (sce_paf_private_strlen((s32) titleId) + 1) >= 14) {
+        return 0x80083014;
+    }
+    s32 outLen = 0;
+    for (s32 i = 0; i < 13; i++) {
+        if ((titleId[i] >= 'A' && titleId[i] <= 'Z') || (titleId[i] >= '0' && titleId[i] <= '9')) {
+            outBuf[i] = titleId[i];
+            outLen++;
+        } else {
+            if (i > 0) {
+                if (titleId[i] == '\0') {
+                    break;
+                }
+            }
+            sce_paf_private_memset((s32) outBuf, 0, outSize);
+            ((DbgVtbl147F4 *) &D_00047D24)->log("error title id\n");
+            return 0x80083014;
+        }
+    }
+    if ((u32) (sce_paf_private_strlen((s32) saveName) + 1) >= 21) {
+        sce_paf_private_memset((s32) outBuf, 0, outSize);
+        return 0x80083014;
+    }
+    s32 j;
+    for (j = 0; j < 20; j++) {
+        if (j > 0) {
+            if (saveName[j] == '\0') {
+                outBuf[outLen + j] = '\0';
+                return j;
+            }
+        }
+        u8 uc = (u8) saveName[j];
+        char c = (char) uc;
+        s32 ok = (c != '\\' && c != '/');
+        if (!ok) {
+            sce_paf_private_memset((s32) outBuf, 0, outSize);
+            return 0x80083014;
+        }
+        if (c == ':') { sce_paf_private_memset((s32) outBuf, 0, outSize); return 0x80083014; }
+        if (c == '*') { sce_paf_private_memset((s32) outBuf, 0, outSize); return 0x80083014; }
+        if (c == '?') { sce_paf_private_memset((s32) outBuf, 0, outSize); return 0x80083014; }
+        if (c == '"') { sce_paf_private_memset((s32) outBuf, 0, outSize); return 0x80083014; }
+        if (c == '<') { sce_paf_private_memset((s32) outBuf, 0, outSize); return 0x80083014; }
+        if (c == '>') { sce_paf_private_memset((s32) outBuf, 0, outSize); return 0x80083014; }
+        if (c == '|') { sce_paf_private_memset((s32) outBuf, 0, outSize); return 0x80083014; }
+        outBuf[outLen + j] = uc;
+    }
+    return j;
+}
 
 #if FW_VERSION == 100
 struct DbgVtbl14A00 {
