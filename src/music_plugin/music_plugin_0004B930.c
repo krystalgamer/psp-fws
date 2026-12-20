@@ -210,7 +210,88 @@ void func_0004BF5C(s32 arg0) {
 
 }
 
+#if FW_VERSION == 100
+extern "C" {
+s32 func_000414F0(s32, u32 *);
+s32 func_00041A88(void *, s32);
+s32 func_00041A1C(s32, s32);
+s32 func_00041800(s32);
+}
+
+extern "C" s32 func_0004BF64(void *self_, s32 start, s32 end, void *refHdr_, s32 depth, s32 limit, s32 *outPos, void *outHdr, s32 *outCount, s32 *outErr) {
+    s32 *self = (s32 *)self_;
+    s32 *refHdr = (s32 *)refHdr_;
+    if (*self == 0) {
+        *outErr = -1;
+        return 0;
+    }
+    u32 mask = 0xFFFF;
+    if (start < 0 || end < 0) {
+        *outErr = 0x10FF;
+        return 0;
+    }
+    s32 pos = start;
+    s32 found = 0;
+    s32 hdr = 0;
+    while (pos <= end) {
+        if (pos >= limit) {
+            *outErr = 0x1007;
+            *outCount = 0;
+            return 0;
+        }
+        void *p = func_0004D020((void *)*self, pos, 4, 0, outErr);
+        if (p == 0) {
+            return 0;
+        }
+        hdr = func_0001E000((s32) p);
+        if (func_000414F0(hdr, &mask) == 0) {
+            pos++;
+            continue;
+        }
+        if (refHdr != 0) {
+            if ((u8) func_00041A1C(hdr, *refHdr) == 0) {
+                pos++;
+                continue;
+            }
+        }
+        s32 nextPos = pos + func_00041800(hdr);
+        s32 dummyPos = 0;
+        if (depth == 0) {
+            found = 1;
+            break;
+        }
+        if (func_0004BF64(self, nextPos, nextPos, refHdr, depth - 1, limit, &dummyPos, 0, outCount, outErr) != 0) {
+            (*outCount)++;
+            found = 1;
+            break;
+        }
+        if (*outErr == 0x1007) {
+            found = 1;
+            break;
+        }
+        if (*outErr != 0x1008) {
+            return 0;
+        }
+        pos++;
+        continue;
+    }
+    if (!found) {
+        *outErr = 0x1008;
+        return 0;
+    }
+    if (outHdr != 0) {
+        if (func_00041A88(outHdr, hdr) == 0) {
+            *outErr = -1;
+            return 0;
+        }
+    }
+    *outPos = pos;
+    *outErr = 0x1000;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0004B930", func_0004BF64);
+#endif
 
 Class_00060900::Class_00060900() {
 }
