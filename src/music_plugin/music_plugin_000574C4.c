@@ -150,7 +150,39 @@ Class_00061188::Class_00061188(s32 arg1) {
 Class_00061188::~Class_00061188() {
 }
 
+#if FW_VERSION == 100
+struct Obj57C04 {
+    void *vptr;
+    void *f4;
+};
+struct Cur57C04 {
+    void *vptr;
+    s32 pos;
+    u32 hdr;
+};
+
+extern "C" s32 func_00057C04(Obj57C04 *self, Cur57C04 *cur, s32 fileSize, s32 *outPos, void *outHdr, s32 *outMode, long *outErr) {
+    if (self->f4 == 0) {
+        *outErr = -1;
+        return 0;
+    }
+    if (cur->pos < 0) {
+        *outErr = 0x1009;
+        return 0;
+    }
+    u32 *pHdr = &cur->hdr;
+    s32 start = cur->pos + func_00041800(*pHdr);
+    s32 pos = -1;
+    if (!func_0004BF64((s32) self->f4, start, start + 0xB41, (s32) pHdr, 2, fileSize, (s32) &pos, (s32) outHdr, (s32) outMode, (s32) outErr)) {
+        return 0;
+    }
+    *outErr = 0x1000;
+    *outPos = pos;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000574C4", func_00057C04);
+#endif
 
 void func_00057D04(s32 *arg0) {
     func_0004FF48(arg0);
