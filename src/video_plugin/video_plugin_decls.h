@@ -3103,7 +3103,11 @@ void func_00009C0C(s32 **arg0);
 void func_00009C5C(s32 **arg0);
 void func_00009E84(void *arg0, s32 arg1);
 void func_00009E8C(void *arg0, s32 arg1);
+#if FW_VERSION == 100
+void func_00009EA4(void *, u32, u32, u32);
+#else
 s32 func_00009EA4(s32);
+#endif
 s32 func_0000A21C(void *arg0);
 void func_0000A340(s32 **arg0);
 void func_0000A350(s32 **arg0);

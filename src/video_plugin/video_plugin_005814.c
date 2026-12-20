@@ -1398,7 +1398,94 @@ void func_00009E8C(void *arg0, s32 arg1) {
     }
 }
 
+#if FW_VERSION == 100
+struct Obj9EA4 : public paf::PhHandler {
+    u8 pad[0x1D0 - sizeof(paf::PhHandler)];
+    paf::PhScene *scene;
+    u8 pad2[0x33C - 0x1D4];
+    s32 mode;
+    u8 flag340;
+    u8 pad3[3];
+    s32 unk344;
+};
+
+extern "C" void func_00009EA4(void *self_, u32 w_in, u32 h_in, u32 aspect) {
+    Obj9EA4 *self = (Obj9EA4 *)self_;
+    u32 w = 0;
+    u32 h = 0;
+    switch (aspect) {
+        case 3:
+            if (h_in == 480 && w_in == 720) {
+                w = 360; h = 270; self->unk344 = 0;
+            } else if (h_in == 240 && w_in == 352) {
+                w = 360; h = 270; self->unk344 = 1;
+            } else {
+                self->mode = 0;
+            }
+            break;
+        case 5:
+            if (__builtin_expect(h_in == 480 && w_in == 720, 1)) {
+                w = 480; h = 270; self->unk344 = 2;
+            } else if (h_in == 240 && w_in == 352) {
+                w = 480; h = 270; self->unk344 = 3;
+            } else {
+                self->mode = 0;
+            }
+            break;
+        case 7:
+            if (h_in == 480 && w_in == 352) {
+                w = 360; h = 270; self->unk344 = 0;
+            } else {
+                self->mode = 0;
+            }
+            break;
+        case 9:
+            if (h_in == 480 && w_in == 352) {
+                w = 480; h = 270; self->unk344 = 2;
+            } else {
+                self->mode = 0;
+            }
+            break;
+        default:
+            self->mode = 0;
+            break;
+    }
+    float vw, vh;
+    switch (self->mode) {
+        case 1:
+            vw = (float)(w * 480) / 480.0f;
+            vh = (float)(w * 272) / 480.0f;
+            break;
+        case 2:
+            vw = (float)(w * 480) / 480.0f;
+            vh = 272.0f;
+            break;
+        case 3:
+            if (h >= h_in) {
+                vw = (float)(h * 480) / (float)h_in;
+                vh = (float)(h * 272) / (float)h_in;
+            } else {
+                vw = 480.0f; vh = 272.0f;
+            }
+            break;
+        case 0:
+        default:
+            vw = 480.0f; vh = 272.0f;
+            break;
+    }
+    paf::PhCamera *cam = (paf::PhCamera *)self->scene->GetCamera(0);
+    if (__builtin_expect(cam != 0, 1)) {
+        cam->SetVirtualScreen(vw, vh, -1.0f);
+        paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+        *(s32 *)((u8 *)&ev + 0xC) = (s32)vw;
+        *(s32 *)((u8 *)&ev + 0x10) = (s32)vh;
+        self->DoCallBack(0x80004, &ev);
+    }
+    self->flag340 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009EA4);
+#endif
 
 s32 func_0000A21C(void *arg0) {
     s32 temp_a1;
