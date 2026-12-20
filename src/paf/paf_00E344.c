@@ -1,4 +1,5 @@
 /* compiler[100]: 1.5.1 */
+/* data-align: 16 */
 /* cflags[100]: -O2 -ffunction-sections */
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
