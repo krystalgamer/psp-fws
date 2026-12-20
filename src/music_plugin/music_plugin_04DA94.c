@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags[100]: -O2 */
+/* cflags[100]: -O2 -fno-merge-constants */
 /* cflags: -O2 -fno-reorder-blocks */
 #include "common.h"
 #include "music_plugin_decls.h"
@@ -53,7 +53,76 @@ INCLUDE_RODATA("nonmatchings/music_plugin_04DA94", D_00060938);
 INCLUDE_RODATA("nonmatchings/music_plugin_04DA94", D_00060948);
 
 
+#if FW_VERSION == 100
+struct Obj4DAB0 {
+    u8 pad0[0x14];
+    u8 f14[0x40A0];
+    u8 f40B4[0x34];
+    u8 f40E8[0x48];
+    u8 f4130[0x5C];
+    s32 f418C;
+};
+extern "C" {
+s32 func_0004E628(s32, s32);
+s32 func_0004BD18(s32, s32, s32);
+s32 func_0004C958(void *, s32, s32 *);
+s32 func_0004C38C(void *, s32, s32 *);
+}
+typedef u32 (*fn_u32_s32_4dab0)(s32);
+typedef s32 (*fn_s32_s32_4dab0)(s32);
+
+extern "C" s32 func_0004DAB0(s32 self_, s32 *out_, s32 *err) {
+    Obj4DAB0 *self = (Obj4DAB0 *)self_;
+    float sec;
+    u32 *out = (u32 *)out_;
+    if (!func_0004CFF8(self->f14)) {
+        *err = 0x1005;
+        return 0;
+    }
+    if (self->f418C < 0) {
+        if (!func_0004E628((s32)self, (s32)err)) {
+            return 0;
+        }
+    }
+    if (!func_0004BD18((s32)self->f40B4, self->f418C, (s32)err)) {
+        if (*err == 0x1008) {
+            *err = 0x1006;
+        }
+        return 0;
+    }
+    if (func_0004C958(self->f40E8, self->f418C, err)) {
+        if (((((u8 *)func_0004C950((s32)self->f40E8))[7] >> 1) & 1) &&
+            (((u8 *)func_0004C950((s32)self->f40E8))[7] & 1)) {
+            u8 *p = (u8 *)func_0004C950((s32)self->f40E8);
+            u32 frames = ((u32)p[8] << 24) | ((u32)p[9] << 16) | ((u32)p[10] << 8) | p[11];
+            float f = (float)frames;
+            float s = (float)(u16)func_0004178C(*(u32 *)func_0004BD10((s32)self->f40B4));
+            sec = (f * s) / (float)((fn_s32_s32_4dab0)func_00041B00)(func_0004BD10((s32)self->f40B4));
+            *out = (u32)(sec * 1000.0f);
+            *err = 0x1000;
+            return 1;
+        }
+    }
+    if (func_0004C38C(self->f4130, self->f418C, err)) {
+        u32 frames = ((fn_u32_s32_4dab0)func_00041DC4)(func_0004C384((s32)self->f4130));
+        float f = (float)frames;
+        float s = (float)(u16)func_0004178C(*(u32 *)func_0004BD10((s32)self->f40B4));
+        sec = (f * s) / (float)((fn_s32_s32_4dab0)func_00041B00)(func_0004BD10((s32)self->f40B4));
+        *out = (u32)(sec * 1000.0f);
+        *err = 0x1000;
+        return 1;
+    }
+    s32 rem = self->f418C - *(s32 *)func_0004BD08((s32)self->f40B4);
+    float bits = (float)rem * 8.0f;
+    sec = bits / (float)((fn_u32_s32_4dab0)func_00041AE4)(func_0004BD10((s32)self->f40B4));
+    *out = (u32)(sec * 1000.0f);
+    *err = 0x1000;
+    return 1;
+}
+extern const s32 kVtblHdr_6095C[3] = { 0, 0, 0 };
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004DAB0);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0004E628(s32, s32);
