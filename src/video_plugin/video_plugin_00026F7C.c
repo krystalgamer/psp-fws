@@ -187,5 +187,130 @@ s32 func_000272A4(void *arg0, s32 arg1) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_000272D0);
+struct Pool272D0 {
+    void **items;
+    u32 f04;
+    u32 used;
+    u32 cap;
+    u8 pad10[8];
+    s32 lock;
+};
+
+struct Obj272D0 {
+    u8 pad0[0x1E0];
+    Pool272D0 pool;
+    u8 pad1FC[4];
+    s32 q200;
+};
+
+struct Sub272D0 {
+    u8 pad0[0x10];
+    u8 *f10;
+};
+
+struct Req272D0 {
+    u32 f00;
+    u32 f04;
+    u32 f08;
+    Sub272D0 *f0C;
+};
+
+struct Item272D0 {
+    u32 f00;
+    u32 f04;
+    s32 f08;
+    u16 f0C;
+    u16 f0E;
+    u32 f10;
+    u32 f14;
+    u32 f18;
+    u8 f1C[0x40];
+    void *f5C;
+    u32 f60;
+    u16 f64;
+    u16 f66;
+    u32 f68;
+    u32 f6C;
+    u32 f70;
+    u8 f74[0x40];
+    void *fB4;
+    u32 fB8;
+    u32 fBC;
+};
+
+extern "C" {
+s32 func_0002F3C8(void *, void *, u32, void *);
+void sceMpeg_988E9E12(s32, void *, void *);
+void func_0002BF9C(s32, s32);
+}
+
+extern "C" s32 func_000272D0(Obj26F90 *self_v, Node50_26F90 *req_v) {
+    Obj272D0 *self = (Obj272D0 *)self_v;
+    Req272D0 *req = (Req272D0 *)req_v;
+    u8 *clut = 0;
+    Item272D0 *item;
+    Pool272D0 *pool = &self->pool;
+    Sub272D0 *sub = req->f0C;
+    u8 *p = sub->f10;
+
+    ((void (*)(void *))func_0002C600)(&pool->lock);
+    if (pool->used < pool->cap) {
+        item = (Item272D0 *)pool->items[pool->used++];
+    } else {
+        item = 0;
+    }
+    func_0002C61C((s32)&pool->lock);
+
+    item->f00 = req->f00;
+    item->f04 = req->f04;
+    item->fBC = req->f08;
+
+    u8 b = p[0xD];
+    s32 mode = (b & 2) ? 2 : 1;
+    item->f08 = mode;
+    s32 hasClut = b & 1;
+    u32 hi = p[0xD] >> 4;
+    p += 0xE;
+    item->f70 = hi;
+    item->f18 = hi;
+
+    item->f0C = (p[0] << 8) + p[1];
+    item->f0E = (p[2] << 8) + p[3];
+    p += 4;
+
+    u8 *p2;
+    if (mode == 2) {
+        item->f64 = (p[0] << 8) + p[1];
+        item->f66 = (p[2] << 8) + p[3];
+        p += 4;
+        p2 = sub->f10 + ((p[0] << 8) + p[1]);
+        p += 2;
+    } else {
+        item->f64 = 0;
+        p += 2;
+        p2 = 0;
+        item->f66 = 0;
+    }
+
+    if (hasClut != 0) {
+        clut = p;
+        p += 0x40;
+    }
+
+    s32 ret = func_0002F3C8(p, item->f5C, 0x29220, &item->f10);
+    if (ret == 0 && item->f08 == 2) {
+        ret = func_0002F3C8(p2, item->fB4, 0x29220, &item->f68);
+    }
+
+    if (hasClut != 0) {
+        sceMpeg_988E9E12(0x10, clut, item->f1C);
+        if (item->f08 == 2) {
+            sce_paf_private_memcpy(item->f74, item->f1C, 0x40);
+        }
+    }
+
+    for (s32 i = 0; i < 16; i++) {}
+    func_0002BF9C((s32)&self->q200, (s32)item);
+    return ret;
+}
 #endif
