@@ -89,7 +89,132 @@ void func_0000C3CC(void *arg0) {
     M2C_FIELD(arg0, s8 *, (0x44 + LAYOUT_150_P4)) = 0;
 }
 
+#if FW_VERSION == 100
+extern "C" {
+bool func_000135F0(s32, void *);
+bool func_0001366C(s32, void *);
+s32 sceKernelPowerTick(s32);
+}
+struct Msg1_C40C {
+    s32 f0;
+    u8 pad4[0xC];
+    s32 f10;
+    s32 f14;
+    u8 pad18[8];
+};
+struct Msg2_C40C {
+    s32 f0;
+    u8 pad4[0xC];
+};
+struct Sub14_C40C {
+    u8 pad0[0x10];
+    bool f10;
+    u8 pad11[0x5F];
+    s32 f70;
+    u8 pad74[0x88];
+    s32 fFC;
+};
+struct ObjC40C {
+    u8 pad0[0xC];
+    s32 f0C;
+    s32 pad10;
+    Sub14_C40C *f14;
+    u8 pad18[0x10];
+    bool f28;
+    bool f29;
+    u8 pad2A[0xE];
+    s32 f38;
+    s32 pad3C;
+    s32 f40;
+    bool f44;
+    u8 pad45[3];
+    void (*f48)(void);
+};
+
+extern "C" s32 func_0000C40C(ObjC40C *self) {
+    s32 ret = 0;
+    if (self->f0C != 0) {
+        Msg1_C40C msg1;
+        Msg2_C40C msg2;
+        s32 has1 = func_000135F0(self->f0C, &msg1);
+        s32 has2 = func_0001366C(self->f0C, &msg2);
+        bool edge = (!self->f29 && self->f28);
+        if (has1) goto run;
+        if (has2) goto run;
+        if (edge) goto run;
+        goto tick;
+        run:
+        {
+            s32 type = msg1.f0;
+            if (has1 != 0 && msg1.f14 != 0) {
+                self->f40 = 0;
+                func_0000D980((void **)self, 0);
+                self->f44 = true;
+                return 0;
+            }
+            if (self->f28 && self->f14 != 0) {
+                if (has1 != 0) {
+                    if (type == 2) {
+                        if (msg1.f10 == 0) {
+                            func_0000B160((s32)self->f14, 2);
+                        } else if (msg1.f10 == 1) {
+                            func_0000B240((s32)self->f14);
+                        } else if (self->f40 != 2 && self->f40 != 0) {
+                            func_0000B160((s32)self->f14, 2);
+                        }
+                    } else if (type == 1) {
+                        s32 sub = msg1.f10;
+                        if (sub == 2 || sub == 5) {
+                            if (self->f14->fFC != -1 && self->f14->fFC != 0) {
+                                func_0000B160((s32)self->f14, 0);
+                            }
+                        } else if (sub == 0 || sub == 3 || sub == 4 || self->f40 == 4) {
+                            func_0000B160((s32)self->f14, 0);
+                        }
+                    }
+                }
+                if (has2 != 0 && msg2.f0 == 0) {
+                    if (self->f38 != 0) {
+                        self->f38 = 0;
+                        func_0000B160((s32)self->f14, -1);
+                    }
+                }
+                if (self->f14->f10 && self->f14->f70 == 6) {
+                    if ((u32)(type - 0x10) >= 3 && (u32)(type - 0x20) >= 3) {
+                        func_0000AF6C((char *)self->f14);
+                    }
+                }
+                if (edge) {
+                    func_0000B160((s32)self->f14, -1);
+                }
+            }
+            if (has1 != 0) {
+                if (self->f40 == 4 && self->f48 != 0) {
+                    self->f48();
+                    self->f48 = 0;
+                }
+            }
+            if (type == 3 && self->f40 == 3) {
+                if (self->f44) {
+                    self->f44 = false;
+                    ret = 2;
+                } else {
+                    ret = 1;
+                }
+            }
+            if (has1 != 0) {
+                self->f40 = 0;
+            }
+        }
+    }
+    tick:
+    self->f29 = self->f28;
+    sceKernelPowerTick(0);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000C40C);
+#endif
 
 s32 func_0000C6DC(void *arg0, s32 *arg1) {
     s32 temp_v0;
