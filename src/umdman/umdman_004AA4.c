@@ -2627,7 +2627,52 @@ void func_0000A364(void) {
     sceKernelSignalSema(D_00012C10, 1);
 }
 
+#if FW_VERSION == 100
+typedef struct {
+    u32 *f00[6];
+    u32 f18;
+    u32 f1C[5];
+    u32 *f30[4];
+    u32 f40;
+    u32 f44[3];
+} SceUmdManSpkInit;
+
+s32 func_00007CF4(s32 arg0) {
+    u32 *p1 = (u32 *)func_00006D6C();
+    u32 *p2 = (u32 *)func_0000995C();
+    SceUmdManSpkInit st;
+    s32 ret;
+
+    st.f00[0] = p1++;
+    st.f00[1] = p1++;
+    st.f00[2] = p1++;
+    st.f00[3] = p1++;
+    st.f00[4] = p1++;
+    st.f00[5] = p1;
+    st.f18 = 0x1C;
+    st.f1C[0] = 0;
+    st.f1C[1] = 0;
+    st.f1C[2] = 0;
+    st.f1C[3] = 0;
+    st.f1C[4] = 0;
+    st.f30[0] = p2++;
+    st.f30[1] = p2++;
+    st.f30[2] = p2++;
+    st.f30[3] = p2;
+    st.f40 = 0x1C;
+    st.f44[0] = 0;
+    st.f44[1] = 0;
+    st.f44[2] = 0;
+
+    ret = func_00005BE8(arg0);
+    if (ret < 0) {
+        return ret;
+    }
+    return func_000081EC(&st);
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman_004AA4", func_00007CF4);
+#endif
 
 s32 func_00007DC0(s32 arg0) {
     sceSysregAtaBusClockEnable();
