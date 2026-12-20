@@ -2851,7 +2851,239 @@ float func_0001F424(void *arg0, void *arg1) {
 }
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+struct Vec2_1F444 {
+    float x, y;
+    Vec2_1F444() {}
+    Vec2_1F444(float x_, float y_) : x(x_), y(y_) {}
+};
+
+struct Ev1F444 {
+    u8 pad0[0xC];
+    s32 x;
+    s32 y;
+};
+
+struct Group1F444 {
+    u8 pad0[0xC];
+    s32 w;
+    s32 h;
+    s32 rot;
+    u8 pad18[0x8];
+    const char *name;
+    u8 pad24[0x18];
+    u8 f3C;
+};
+
+extern "C" {
+extern u8 D_0002470D;
+extern PhVec2f D_00024700;
+extern float D_00024708;
+extern char D_000226AC[];
+extern char D_00022664[];
+}
+
+static inline vec4 GetScale1F444(paf::PhWidget *w) {
+    vec4 *p = (vec4 *)((u8 *)w + 0x230);
+    return *p;
+}
+
+extern "C" void func_0001F444(paf::PhWidget *w, paf::PhEvent *ev_, void *arg2) {
+    Ev1F444 *ev = (Ev1F444 *)ev_;
+    if (*(u8 *)&D_0002470C == 0) {
+        u8 m = ((Group1F444 *)D_00031B40)->f3C;
+        *(u8 *)&D_0002470C = 1;
+        D_0002470D = m;
+    }
+
+    if ((u8)w->IsTimerCB(1)) {
+        w->KillTimerCB(1);
+    }
+
+    if (D_000246F0 != 0) {
+        func_00027044(D_000246F0);
+        D_000246F0 = 0;
+    }
+
+    float x = (float)ev->x;
+    float y0 = (float)ev->y;
+    if (x > 0.0f) {
+        x += 1.0f;
+    }
+    float y = (y0 > 0.0f) ? -(y0 + 1.0f) : -y0;
+
+    Vec2_1F444 v(x, y);
+
+    float len = func_0001F3EC((const f32 *)&v, 128.0f);
+    float prevLen = func_0001F3EC((const f32 *)&D_00024700, 128.0f);
+    float cosVal = 0.0f;
+    if (len > 0.0f && prevLen > 0.0f) {
+        cosVal = func_0001F424(&v, &D_00024700) / (func_0001F3A8((const f32 *)&v) * func_0001F3A8((const f32 *)&D_00024700));
+    }
+
+    float diff = (len > prevLen) ? (len - prevLen) : (prevLen - len);
+
+    if (prevLen == 0.0f || diff > 10.0f || cosVal < D_00024708) {
+        if (D_0002470D != 0) {
+            Vec2_1F444 minSz(40.0f, 30.0f);
+            Vec2_1F444 maxSz(2560.0f, 1920.0f);
+            float dy;
+            if (v.y > 24.0f) {
+                dy = v.y - 24.0f;
+            } else if (v.y < -24.0f) {
+                dy = v.y + 24.0f;
+            } else {
+                dy = 0.0f;
+            }
+            if (dy == 0.0f) {
+                return;
+            }
+            float spd = ((maxSz.x - minSz.x) / 21632000.0f) * dy * dy;
+            if (!(v.y > 0.0f)) {
+                spd = -spd;
+            }
+            vec4 tgt;
+            float dur;
+            if (v.y > 0.0f) {
+                tgt = vec4(maxSz.x, maxSz.y, 0.0f, 1.0f);
+                dur = (maxSz.x - (float)((Group1F444 *)D_00031B40)->w) / spd;
+            } else {
+                tgt = vec4(minSz.x, minSz.y, 0.0f, 1.0f);
+                dur = ((float)((Group1F444 *)D_00031B40)->w - minSz.x) / (-spd);
+            }
+            char buf[0x20];
+            PhotoStrcpy(buf, ((Group1F444 *)D_00031B40)->name);
+            sce_paf_private_strcat(buf, D_000226AC);
+            paf::PhWidget *cw = (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(buf);
+            if (cw != 0) {
+                float s = tgt.x / (float)((Group1F444 *)D_00031B40)->w;
+                cw->SetAnim(0x1000005, dur, 0.0f, 0, vec4(s, s, 1.0f, 1.0f));
+            }
+        } else {
+            Group1F444 *g = (Group1F444 *)D_00031B40;
+            PhSizeC imgSz = *(PhSizeC *)&g->w;
+            PhSizeC scrSz = func_0001B2F8(g);
+            if (imgSz.w <= scrSz.w && imgSz.h <= scrSz.h) {
+                return;
+            }
+            char buf[0x20];
+            PhotoStrcpy(buf, g->name);
+            sce_paf_private_strcat(buf, D_00022664);
+            paf::PhWidget *pw = (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(buf);
+            if (pw != 0) {
+                switch (((Group1F444 *)D_00031B40)->rot) {
+                case 1: {
+                    vec4 tmp(-v.y, v.x, 0.0f, 1.0f);
+                    v.x = tmp.x;
+                    v.y = tmp.y;
+                    break;
+                }
+                case 2: {
+                    vec4 tmp(-v.x, -v.y, 0.0f, 1.0f);
+                    v.x = tmp.x;
+                    v.y = tmp.y;
+                    break;
+                }
+                case 3: {
+                    vec4 tmp(v.y, -v.x, 0.0f, 1.0f);
+                    v.x = tmp.x;
+                    v.y = tmp.y;
+                    break;
+                }
+                }
+                float scale = 1.0f;
+                char buf2[0x20];
+                PhotoStrcpy(buf2, ((Group1F444 *)D_00031B40)->name);
+                sce_paf_private_strcat(buf2, D_000226AC);
+                paf::PhWidget *sw = (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(buf2);
+                if (sw != 0) {
+                    vec4 sv = GetScale1F444(sw);
+                    scale = sv.x;
+                }
+                float dxLim = (float)(imgSz.w - scrSz.w) / scale;
+                if (dxLim < 0.0f) dxLim = 0.0f;
+                float dyLim = (float)(imgSz.h - scrSz.h) / scale;
+                if (dyLim < 0.0f) dyLim = 0.0f;
+                Vec2_1F444 minP(-dxLim * 0.5f, -dyLim * 0.5f);
+                Vec2_1F444 maxP(dxLim * 0.5f, dyLim * 0.5f);
+                vec4 curPos = pw->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+                float ax;
+                if (v.x > 24.0f) {
+                    ax = v.x - 24.0f;
+                } else if (v.x < -24.0f) {
+                    ax = v.x + 24.0f;
+                } else {
+                    ax = 0.0f;
+                }
+                float ay;
+                if (v.y > 24.0f) {
+                    ay = v.y - 24.0f;
+                } else if (v.y < -24.0f) {
+                    ay = v.y + 24.0f;
+                } else {
+                    ay = 0.0f;
+                }
+                float k = ((float)imgSz.w / scale) / 10816000.0f;
+                float vx = k * ax * ax;
+                if (!(v.x > 0.0f)) vx = -vx;
+                float vy = k * ay * ay;
+                if (!(v.y > 0.0f)) vy = -vy;
+
+                vec4 dst(0.0f, 0.0f, 0.0f, 1.0f);
+                float cx = curPos.x;
+                float cy = curPos.y;
+                float tx;
+                if (vx == 0.0f) {
+                    dst.x = cx;
+                    tx = 0.0f;
+                } else if (vx > 0.0f) {
+                    dst.x = minP.x;
+                    tx = (cx - minP.x) / vx;
+                } else {
+                    dst.x = maxP.x;
+                    tx = (maxP.x - cx) / (-vx);
+                }
+                float ty;
+                if (vy == 0.0f) {
+                    dst.y = cy;
+                    ty = 0.0f;
+                } else if (vy > 0.0f) {
+                    dst.y = minP.y;
+                    ty = (cy - minP.y) / vy;
+                } else {
+                    dst.y = maxP.y;
+                    ty = (maxP.y - cy) / (-vy);
+                }
+
+                float t;
+                if (tx == 0.0f) {
+                    t = ty;
+                } else if (ty == 0.0f) {
+                    t = tx;
+                } else if (tx < ty) {
+                    t = tx;
+                    dst.y = cy - vy * tx;
+                } else {
+                    t = ty;
+                    dst.x = cx - vx * ty;
+                }
+                if (t > 0.0f) {
+                    pw->SetAnim(0x1000001, t, 0.0f, 0, dst);
+                }
+            }
+        }
+        *(Vec2_1F444 *)&D_00024700 = v;
+    }
+
+    if (D_00031B40 != 0) {
+        const char *msg = 0;
+        if (D_0002470D != 0) {
+            msg = (((Vec2_1F444 *)&D_00024700)->y > 0.0f) ? D_00030214 : D_00030224;
+        }
+        func_00004B2C(D_00031B40, msg);
+    }
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001F444);
 #endif
 
