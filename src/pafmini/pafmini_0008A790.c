@@ -961,16 +961,20 @@ struct SurfObj_8E13C : public SurfBase_8E13C, public SurfLink_8E13C {
     bool swizzled;
     u8 pad25[3];
     s32 flags;
-    u8 pad2C[0x48 - 0x2C];
+    u8 pad2C[0x40 - 0x2C];
+    s32 f40;
+    u8 pad44[4];
     s32 numBuf;
     u8 pad4C[0x58 - 0x4C];
     void *buf;
-    u8 pad5C[0x6C - 0x5C];
+    s32 f5C;
+    u8 pad60[0x6C - 0x60];
     SurfClutPtr_8E13C f6C;
     SurfClutPtr2_8E13C f70;
     void *pool;
     virtual ~SurfObj_8E13C();
     SurfObj_8E13C(s32 w_, s32 h_, ImageMode_8E13C mode_, ImageOrder_8E13C order_, bool swizzled_, s32 numBuf_, void *buf_, s32 stride_);
+    SurfObj_8E13C(void *pool_, s32 w_, s32 h_, ImageMode_8E13C mode_, ImageOrder_8E13C order_, bool swizzled_, s32 numBuf_);
 };
 
 SurfObj_8E13C::SurfObj_8E13C(s32 w_, s32 h_, ImageMode_8E13C mode_, ImageOrder_8E13C order_, bool swizzled_, s32 numBuf_, void *buf_, s32 stride_)
@@ -994,15 +998,43 @@ SurfObj_8E13C::SurfObj_8E13C(s32 w_, s32 h_, ImageMode_8E13C mode_, ImageOrder_8
         func_0008F824((Unk_func_0008F824_0 *)this);
     }
 }
+
+extern const char D_00108118[];
+extern "C" void *func_00090714(u8 *, s32, s32);
+
+SurfObj_8E13C::SurfObj_8E13C(void *pool_, s32 w_, s32 h_, ImageMode_8E13C mode_, ImageOrder_8E13C order_, bool swizzled_, s32 numBuf_)
+    : SurfBase_8E13C(mode_),
+      SurfLink_8E13C(),
+      w(w_),
+      h(h_),
+      order(order_),
+      swizzled(swizzled_),
+      flags(2),
+      numBuf(numBuf_),
+      f6C(),
+      f70(),
+      pool(pool_)
+{
+    SemaLk_A8484 lk(&D_0010FC40);
+    func_000A8A98((Surf_A8A98 *)this, 0);
+    if (pool_ != NULL) {
+        buf = func_00090714((u8 *)pool_, 1 << f5C, f40 * numBuf_);
+        if (buf == NULL) {
+            sce_paf_private_printf(D_00108118, this, f40 * numBuf_, w_, h_, mode_);
+        }
+    } else {
+        buf = NULL;
+    }
+}
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008E13C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN3paf7SurfaceC1Eii9ImageMode10ImageOrderbiPvi);
-#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A8798);
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi);
+#endif
 
 #if FW_VERSION == 100
 struct Node_A8A98 {
