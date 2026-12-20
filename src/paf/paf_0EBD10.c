@@ -272,7 +272,169 @@ INCLUDE_RODATA("nonmatchings/paf_0EBD10", D_0019A814);
 INCLUDE_RODATA("nonmatchings/paf_0EBD10", D_0019AC04);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+void func_000F0C3C(void *);
+void _ZN3paf8PhWidget14SetPos_ontimerERK4vec4PS0_(void *, const vec4 &, void *);
+vec4 _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(void *, void *, const vec4 &);
+}
+
+static inline vec4 mkv_EC398(float a, float b, float c, float d) {
+    vec4 v;
+    v.x = a;
+    v.y = b;
+    v.z = c;
+    v.w = d;
+    return v;
+}
+
+struct LblV_EC398 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual s32 v20(const vec4 &);
+    virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28();
+    virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32();
+    virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36();
+    virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40();
+    virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
+    virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48();
+    virtual s32 SetAnim(s32 id, float dur, float delay, s32 ease, const vec4 &val);
+
+    void SetPos(const vec4 &p, void *parent) {
+        _ZN3paf8PhWidget14SetPos_ontimerERK4vec4PS0_(this, p, parent);
+        ((s32 (*)(void *, s32))_ZN3paf9PhHandler11KillTimerCBEi)(this, 0x01000001);
+    }
+    void SetColor(const vec4 &c) {
+        v20(c);
+        ((s32 (*)(void *, s32))_ZN3paf9PhHandler11KillTimerCBEi)(this, 0x01000002);
+    }
+};
+
+template <typename T>
+struct Arr_EC398 {
+    T *data;
+    u32 count;
+    u32 cap;
+    u32 pad;
+    T &operator[](u32 i) { return data[i]; }
+    u32 size() const { return count; }
+};
+
+struct PhNumSpin_EC398 {
+    u8 p0[0x333];
+    u8 f333;
+    u8 p334[4];
+    s32 f338;
+    u8 p33C[8];
+    s32 f344;
+    s32 f348;
+    s8 f34C;
+    u8 p34D[3];
+    u32 f350;
+    float f354;
+    float f358;
+    u8 p35C[0x319];
+    bool f675;
+    u8 p676[0x16];
+    void *f68C[10];
+    Arr_EC398<float> f6B4;
+    Arr_EC398<u8> f6C4;
+    Arr_EC398<u8> f6D4;
+    Arr_EC398<LblV_EC398 *> f6E4[2];
+};
+
+extern "C" void func_000EC398(PhNumSpin_EC398 *self) {
+    if (self->f348 != self->f344) {
+        s32 prevVal = self->f348;
+        if (prevVal == -1) {
+            prevVal = self->f338;
+        }
+        s32 curVal = self->f344;
+        u32 prevDigits = self->f6E4[0].size();
+        u32 curDigits = self->f6E4[0].size();
+        float totalWidth = self->f354;
+        if (self->f675) {
+            prevDigits = 0;
+            {
+                s32 v = self->f348;
+                for (u32 i = 0; i < self->f6B4.size(); i++) {
+                    v /= 10;
+                    prevDigits++;
+                    if (v == 0) {
+                        break;
+                    }
+                }
+            }
+            curDigits = 0;
+            totalWidth = 0.0f;
+            {
+                s32 v = self->f344;
+                for (u32 i = 0; i < self->f6B4.size(); i++) {
+                    v /= 10;
+                    totalWidth += self->f6B4[i];
+                    curDigits++;
+                    if (v == 0) {
+                        break;
+                    }
+                }
+            }
+        }
+        float x;
+        if (self->f350 & 1) {
+            x = totalWidth;
+        } else if (self->f350 & 2) {
+            x = 0.0f;
+        } else {
+            x = totalWidth * 0.5f;
+        }
+        for (u32 i = 0; i < self->f6E4[0].size(); i++) {
+            u8 base = self->f6C4[i];
+            u8 prevD = prevVal % base;
+            u8 curD = curVal % base;
+            x -= self->f6B4[i];
+            if (prevD != curD || i >= prevDigits || self->f348 == -1) {
+                u8 oldSlot = self->f6D4[i];
+                u8 newSlot = self->f6D4[i] ^ 1;
+                ((void (*)(void *, s32))func_0008A928)(self->f6E4[newSlot][i], (s32)self->f68C[curD]);
+                if (self->f333 != 0) {
+                    vec4 pos = _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(self->f6E4[oldSlot][i], 0, mkv_EC398(0.0f, 0.0f, 0.0f, 1.0f));
+                    pos.y = 0.0f;
+                    self->f6E4[oldSlot][i]->SetPos(pos, 0);
+                    pos.y = 10.0f * (float)self->f34C;
+                    self->f6E4[oldSlot][i]->SetAnim(0x01000001, self->f358, 0.0f, 4, pos);
+                    self->f6E4[newSlot][i]->SetPos(mkv_EC398(x, -10.0f * (float)self->f34C, 0.0f, 1.0f), 0);
+                    self->f6E4[newSlot][i]->SetAnim(0x01000001, self->f358, 0.0f, 4, mkv_EC398(x, 0.0f, 0.0f, 1.0f));
+                    self->f6E4[oldSlot][i]->SetAnim(0x01000002, self->f358, 0.0f, 4, mkv_EC398(1.0f, 1.0f, 1.0f, 0.0f));
+                    self->f6E4[newSlot][i]->SetColor(mkv_EC398(1.0f, 1.0f, 1.0f, 0.0f));
+                    self->f6E4[newSlot][i]->SetAnim(0x01000002, self->f358, 0.0f, 4, mkv_EC398(1.0f, 1.0f, 1.0f, 1.0f));
+                } else {
+                    self->f6E4[newSlot][i]->SetPos(mkv_EC398(x, 0.0f, 0.0f, 1.0f), 0);
+                    self->f6E4[oldSlot][i]->SetColor(mkv_EC398(1.0f, 1.0f, 1.0f, 0.0f));
+                    self->f6E4[newSlot][i]->SetColor(mkv_EC398(1.0f, 1.0f, 1.0f, 1.0f));
+                }
+                self->f6D4[i] = newSlot;
+            } else {
+                if (prevDigits != curDigits) {
+                    self->f6E4[self->f6D4[i]][i]->SetPos(mkv_EC398(x, 0.0f, 0.0f, 1.0f), 0);
+                }
+            }
+            if (i >= curDigits) {
+                self->f6E4[self->f6D4[i]][i]->SetColor(mkv_EC398(1.0f, 1.0f, 1.0f, 0.0f));
+            }
+            u8 b2 = self->f6C4[i];
+            prevVal /= b2;
+            curVal /= b2;
+        }
+    }
+    func_000F0C3C(self);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000EC398);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void sceGumPushMatrix(void);
