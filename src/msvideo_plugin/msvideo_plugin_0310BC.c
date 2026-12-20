@@ -42,15 +42,18 @@ s32 func_00026E18(s32 *arg0) {
     return func_000330CC(*arg0) != 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", func_00026E38);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", func_00027118);
-
 #if FW_VERSION == 100
+extern "C" {
+extern char D_00065078[];
+extern char D_00065084[];
+extern char D_00065090[];
+}
+
 class Class_00064400_NV {
 public:
     virtual void w0(); virtual void w1(); virtual void w2();
     virtual void w3(); virtual void w4();
+    Class_00064400_NV(s32, s32);
     ~Class_00064400_NV();
     u8 pad04[0x34];
 };
@@ -59,12 +62,43 @@ class Class_00064420_NV {
 public:
     virtual void z0(); virtual void z1(); virtual void z2();
     ~Class_00064420_NV();
-    u32 unk04;
+    void *p90;              /* +0x90 */
 };
 
 struct Mutex49058 {
     Class_000644E8 m;
-    u8 pad04[0x08];
+    u32 pad04;
+    void Lock() { func_000250D4((s32)this); }
+    void Unlock() { func_000250F0((s32)this); }
+};
+
+struct QSlot_49058 {
+    u32 f00;
+    void *f04;
+    u8 pad08[0x18];
+    void *f20;
+};
+
+struct Item1_49058 {
+    u8 pad00[0x24];
+    void *f24;
+    void *f28;
+    u8 pad2C[0x0C];
+};
+
+struct Sub1_49058 {
+    u8 pad00[0x18];
+};
+
+struct Meta_49058 {
+    u8 pad00[0x10];
+};
+
+struct Item2_49058 {
+    u8 pad00[0x10];
+    void *f10;
+    void *f14;
+    u8 pad18[0x04];
 };
 
 class Class_00049100 {
@@ -81,45 +115,107 @@ public:
     Cx_00064AD8 c18;
     Cx_00064AD8 c2C;
     Cx_00064AD8 c40;
+    Class_00049100() : c04(D_00065078), c18(D_00065078), c2C(D_00065078), c40(D_00065078) {}
 };
 
-struct SubBuf_49058 {
-    u8 *p00;
-    u8 pad04[0x0C];
+struct QBuf_49058 {
+    QSlot_49058 *p00;
+    u32 f04;
+    u32 f08;
+    s32 f0C;
     Mutex49058 lock10;
+    u32 pad18;
     u8 *p1C;
-    u8 pad20[0x180];
-    ~SubBuf_49058() {
+    QBuf_49058(s32 n, s32 sz);
+    void SetMax(s32 v) { f0C = v; }
+    ~QBuf_49058() {
         if (p1C != 0) delete[] p1C;
-        if (p00 != 0) delete[] p00;
-    }
-};
-
-struct SubBuf2_49058 {
-    u8 *p00;
-    u8 pad04[0x0C];
-    Mutex49058 lock10;
-    u8 *p1C;
-    u8 pad20[0x130];
-    ~SubBuf2_49058() {
-        if (p1C != 0) delete[] p1C;
-        if (p00 != 0) delete[] p00;
+        if (p00 != 0) delete[] (u8 *)p00;
     }
 };
 
 class Class_00049058 : public Class_00049100, public Class_00064400_NV, public Class_00064420_NV {
 public:
     virtual ~Class_00049058();
+    Class_00049058();
     void *p94;              /* +0x94 */
     u32 pad98;              /* +0x98 */
-    SubBuf_49058 buf9C;     /* +0x9C..+0x23C */
-    SubBuf2_49058 buf23C;   /* +0x23C..+0x38C */
+    QBuf_49058 buf9C;       /* +0x9C..+0xBC */
+    Item1_49058 items1[4];  /* +0xBC..+0x19C */
+    Sub1_49058 subs1[4];    /* +0x19C..+0x1FC */
+    Meta_49058 metas1[4];   /* +0x1FC..+0x23C */
+    QBuf_49058 buf23C;      /* +0x23C..+0x25C */
+    Item2_49058 items2[4];  /* +0x25C..+0x2CC */
+    Sub1_49058 subs2[4];    /* +0x2CC..+0x32C */
+    Meta_49058 metas2[4];   /* +0x32C..+0x36C */
+    s32 state36C;           /* +0x36C */
+    u8 f370[0x1C];          /* +0x370..+0x38C */
     u8 *p38C;               /* +0x38C */
-    u32 pad390;             /* +0x390 */
-    Mutex49058 lock394;     /* +0x394..+0x3A0 */
-    u8 pad3A0[0x08];
+    u8 f390;                /* +0x390 */
+    bool f391;              /* +0x391 */
+    u8 pad392[2];
+    Mutex49058 lock394;     /* +0x394..+0x39C */
+    s32 f39C;               /* +0x39C */
+    s32 f3A0;               /* +0x3A0 */
+    u32 pad3A4;
     Cx_00064AD8 cond3A8;    /* +0x3A8..+0x3BC */
 };
+
+Class_00049058::Class_00049058()
+    : Class_00049100(),
+      Class_00064400_NV((s32)D_00065084, (s32)D_00065090),
+      buf9C(4, 0x18000),
+      buf23C(4, 0x800),
+      lock394(),
+      cond3A8(D_00065078) {
+    f390 = 1;
+    state36C = 0;
+    p90 = 0;
+    p94 = 0;
+    f391 = 0;
+    p38C = 0;
+    sce_paf_private_memset(&f39C, 0xFF, 4);
+    sce_paf_private_memset(&f3A0, 0xFF, 4);
+    s32 i;
+    for (i = 0; i < 4; i++) {
+        void *p1 = &items1[i];
+        buf9C.lock10.Lock();
+        if (i >= 0) {
+            buf9C.p00[i].f04 = p1;
+            buf9C.lock10.Unlock();
+        }
+        void *m1 = &metas1[i];
+        buf9C.lock10.Lock();
+        if (i < 0) {
+            buf9C.lock10.Unlock();
+        } else {
+            buf9C.p00[i].f20 = m1;
+            buf9C.lock10.Unlock();
+        }
+        items1[i].f24 = &subs1[i];
+        items1[i].f28 = f370;
+    }
+    for (i = 0; i < 4; i++) {
+        void *p2 = &items2[i];
+        buf23C.lock10.Lock();
+        if (i >= 0) {
+            buf23C.p00[i].f04 = p2;
+            buf23C.lock10.Unlock();
+        }
+        void *m2 = &metas2[i];
+        buf23C.lock10.Lock();
+        if (i < 0) {
+            buf23C.lock10.Unlock();
+        } else {
+            buf23C.p00[i].f20 = m2;
+            buf23C.lock10.Unlock();
+        }
+        items2[i].f10 = &subs2[i];
+        items2[i].f14 = 0;
+    }
+    buf9C.SetMax(3);
+    buf23C.SetMax(3);
+}
 
 Class_00049058::~Class_00049058() {
     func_000250D4((s32)&lock394);
