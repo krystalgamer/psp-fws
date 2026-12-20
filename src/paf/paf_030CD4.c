@@ -939,7 +939,33 @@ s32 PAF_Resource_DOMGetNodeFirstChild(u8 *p, u8 **out) {
     return -0x67;
 }
 
+#if FW_VERSION == 100
+struct __attribute__((packed)) DomNode_336BC {
+    u8 pad0[0xC];
+    u32 firstChild;
+    u32 pad10;
+    u32 next;
+};
+
+extern "C" s32 func_000336BC(s32 p_i, s32 *out) {
+    u8 *p = (u8 *)p_i;
+    DomNode_336BC *n = (DomNode_336BC *)p;
+    if (n->firstChild != 0) {
+        u8 *cur = p + n->firstChild;
+        n = (DomNode_336BC *)cur;
+        while (n->next != 0) {
+            cur += n->next;
+            n = (DomNode_336BC *)cur;
+        }
+        *out = (s32)cur;
+        return 0;
+    }
+    *out = 0;
+    return -0x67;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_030CD4", func_000336BC);
+#endif
 
 s32 PAF_Resource_DOMGetNodeNext(u8 *p, u8 **out) __asm__("PAF_Resource_DOMGetNodeNext");
 

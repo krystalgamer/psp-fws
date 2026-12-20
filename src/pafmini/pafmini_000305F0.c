@@ -931,7 +931,33 @@ extern "C" s32 dFC(u8 *p, s32 *out) {
     return -0x67;
 }
 
+#if FW_VERSION == 100
+struct __attribute__((packed)) DomNode_32FD8 {
+    u8 pad0[0xC];
+    u32 firstChild;
+    u32 pad10;
+    u32 next;
+};
+
+extern "C" s32 func_00032FD8(s32 p_i, s32 *out) {
+    u8 *p = (u8 *)p_i;
+    DomNode_32FD8 *n = (DomNode_32FD8 *)p;
+    if (n->firstChild != 0) {
+        u8 *cur = p + n->firstChild;
+        n = (DomNode_32FD8 *)cur;
+        while (n->next != 0) {
+            cur += n->next;
+            n = (DomNode_32FD8 *)cur;
+        }
+        *out = (s32)cur;
+        return 0;
+    }
+    *out = 0;
+    return -0x67;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000305F0", func_00032FD8);
+#endif
 
 extern "C" s32 dNX(u8 *p, s32 *out) __asm__("PAF_Resource_DOMGetNodeNext");
 
