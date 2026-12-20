@@ -3696,9 +3696,217 @@ Class_000FE160::~Class_000FE160() {
 Class_000FE128::~Class_000FE128() {
 }
 
+#if FW_VERSION == 100
+struct V_00020F80;
+struct R_00020F80;
+struct V_1040;
+struct R_1040;
+struct Vec_21100;
+struct PSJSVal_21100;
+extern "C" {
+extern u16 D_000FE238[];
+extern u16 D_000FE24C[];
+extern u16 D_000FE25C[];
+extern u16 D_000FE26C[];
+extern u16 D_000FE284[];
+extern u16 D_000FE294[];
+extern u16 D_000FE2A0[];
+extern u16 D_000FE2B4[];
+void func_000274CC();
+void func_00020F80(V_00020F80 *, R_00020F80 **);
+void func_00021040(V_1040 *, R_1040 **);
+void func_00021100(Vec_21100 *, const PSJSVal_21100 *);
+}
+
+template <class T>
+struct Alloc18D88 {
+    Alloc18D88() {}
+    ~Alloc18D88() {}
+};
+
+struct Pair18D88 {
+    const char *name;
+    PSJSValueImpl *val;
+    Pair18D88(const char *s, PSJSValueImpl *v) : name(s), val(v) {
+        if (val != NULL) {
+            val->refCount++;
+        }
+    }
+    ~Pair18D88() {
+        if (val != NULL) {
+            val->DecRef();
+        }
+    }
+};
+
+struct NameHandle18D88 {
+    psjsname_impl *impl;
+    void operator=(const psjsname &o) {
+        if (impl != o.impl) {
+            if (impl != NULL) {
+                impl->DecRef();
+            }
+            impl = o.impl;
+            if (impl != NULL) {
+                impl->refCount++;
+            }
+        }
+    }
+};
+
+struct BinHdr18D88 {
+    u32 f00;
+    u32 f04;
+    u32 codeOff;
+    u32 f0C;
+    u32 strOff;
+    u32 strSize;
+    u32 strCnt;
+    u32 nameOff;
+    u32 nameSize;
+    u32 nameCnt;
+    u32 symOff;
+    u32 symSize;
+    u32 symCnt;
+};
+
+struct Val18D88 {
+    PSJSValueImpl *impl;
+};
+
+struct Field08_18D88 {
+    u32 a;
+    u32 b;
+    Field08_18D88() : a(0), b(0) {}
+};
+
+struct CtxImpl18D88 {
+    s32 refCount;
+    u32 f04;
+    u8 f08[8];
+    u8 *codePtr;
+    u8 f14[0x10];
+    u8 f24[0x10];
+    u8 f34[0x10];
+    u8 f44[0x10];
+    u8 f54[0x10];
+    u8 f64[0x10];
+    u8 f74[0x10];
+    u8 f84[0x10];
+    u8 f94[0x10];
+    s32 fA4;
+    u8 padA8[8];
+    NameHandle18D88 nB0, nB4, nB8, nBC, nC0, nC4, nC8, nCC;
+    Val18D88 vD0, vD4, vD8, vDC, vE0, vE4, vE8, vEC, vF0, vF4, vF8, vFC, v100, v104, v108;
+    s32 f10C;
+    u8 s110[4];
+    s32 f114;
+
+    CtxImpl18D88(void *a1, BinHdr18D88 *hdr);
+};
+
+static inline psjsname make_name1_18D88(void *tbl, const u16 *p) {
+    psjsname nm;
+    func_00029F04((s32)&nm, (s32)tbl, (s32)p);
+    return nm;
+}
+
+static inline psjsname make_name2_18D88(void *tbl, const u16 *p, int len) {
+    psjsname nm;
+    func_00029FB4((s32)&nm, (s32)tbl, (s32)p, len);
+    return nm;
+}
+
+CtxImpl18D88::CtxImpl18D88(void *a1, BinHdr18D88 *hdr) {
+    refCount = 0;
+    ((void (*)(void *, void *))func_000274CC)(&f04, a1);
+    new (&f08) Field08_18D88();
+    codePtr = NULL;
+    ((void (*)(void *, const Alloc18D88<psjsstring> &))func_00020D28)(&f14, Alloc18D88<psjsstring>());
+    ((void (*)(void *, const Alloc18D88<psjsname> &))func_00020DAC)(&f24, Alloc18D88<psjsname>());
+    ((void (*)(void *, const Alloc18D88<Pair18D88> &))func_00020E30)(&f34, Alloc18D88<Pair18D88>());
+    ((void (*)(void *, const Alloc18D88<PSJSValue> &))func_00020EB4)(&f44, Alloc18D88<PSJSValue>());
+    ((void (*)(void *, const Alloc18D88<s32> &))func_00020EC4)(&f54, Alloc18D88<s32>());
+    ((void (*)(void *, const Alloc18D88<u16> &))func_00020F14)(&f64, Alloc18D88<u16>());
+    ((void (*)(void *, const Alloc18D88<PSJSValue> &))func_00020EB4)(&f74, Alloc18D88<PSJSValue>());
+    ((void (*)(void *, const Alloc18D88<PSJSValue> &))func_00020EB4)(&f84, Alloc18D88<PSJSValue>());
+    ((void (*)(void *, const Alloc18D88<PSJSValue> &))func_00020EB4)(&f94, Alloc18D88<PSJSValue>());
+    fA4 = 0;
+    nB0.impl = NULL;
+    nB4.impl = NULL;
+    nB8.impl = NULL;
+    nBC.impl = NULL;
+    nC0.impl = NULL;
+    nC4.impl = NULL;
+    nC8.impl = NULL;
+    nCC.impl = NULL;
+    vD0.impl = NULL;
+    vD4.impl = NULL;
+    vD8.impl = NULL;
+    vDC.impl = NULL;
+    vE0.impl = NULL;
+    vE4.impl = NULL;
+    vE8.impl = NULL;
+    vEC.impl = NULL;
+    vF0.impl = NULL;
+    vF4.impl = NULL;
+    vF8.impl = NULL;
+    vFC.impl = NULL;
+    v100.impl = NULL;
+    v104.impl = NULL;
+    v108.impl = NULL;
+    f10C = 0;
+    new (&s110) psjsstring((const u16 *)NULL);
+    f114 = -1;
+
+    codePtr = (u8 *)hdr + hdr->codeOff;
+
+    func_00020F4C_v100(&f14, hdr->strCnt);
+    u32 strLen = hdr->strSize >> 1;
+    const u16 *strBase = (const u16 *)((u8 *)hdr + hdr->strOff);
+    for (u32 i = 0; i < strLen; ) {
+        const u16 *p = strBase + i;
+        ((void (*)(void *, const psjsstring &))func_00020F80)(&f14, psjsstring(p));
+        i += func_0002F038((u16 *)p) + 1;
+    }
+
+    func_0002100C_v100(&f24, hdr->nameCnt);
+    u32 nameLen = hdr->nameSize >> 1;
+    const u16 *nameBase = (const u16 *)((u8 *)hdr + hdr->nameOff);
+    for (u32 i = 0; i < nameLen; ) {
+        const u16 *p = nameBase + i;
+        ((void (*)(void *, const psjsname &))func_00021040)(&f24, make_name1_18D88(&f64, p));
+        i += func_0002F038((u16 *)p) + 1;
+    }
+
+    func_000210CC(&f34, hdr->symCnt);
+    const char *symBase = (const char *)((u8 *)hdr + hdr->symOff);
+    for (u32 i = 0; i < hdr->symSize; ) {
+        const char *p = symBase + i;
+        PSJSValueImpl *val = ((PSJSValueImpl *(*)(void *))func_0000E824)(&f08);
+        ((void (*)(void *, const void *))func_00021100)(&f34, &Pair18D88(p, val));
+        i += sce_paf_private_strlen(p) + 1;
+    }
+
+    nB0 = make_name2_18D88(&f64, D_000FE238, 9);
+    nB4 = make_name2_18D88(&f64, D_000FE24C, 6);
+    nB8 = make_name2_18D88(&f64, D_000FE25C, 6);
+    nBC = make_name2_18D88(&f64, D_000FE26C, 11);
+    nC0 = make_name2_18D88(&f64, D_000FE284, 7);
+    nC4 = make_name2_18D88(&f64, D_000FE294, 4);
+    nC8 = make_name2_18D88(&f64, D_000FE2A0, 8);
+    nCC = make_name2_18D88(&f64, D_000FE2B4, 7);
+
+    func_00021194(&f44, 30);
+    func_00021194(&f74, 100);
+    func_00021194(&f84, 5);
+    func_00021194(&f94, 5);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00018D88);
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00019468);
+#endif
 
 #if FW_VERSION == 100
 struct CtxImpl_19B48 {

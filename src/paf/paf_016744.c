@@ -1261,11 +1261,216 @@ Class_0016F5D8::~Class_0016F5D8() {
 INCLUDE_ASM("nonmatchings/paf_016744", func_00019B74);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+extern u16 D_0016F6E8[];
+extern u16 D_0016F6FC[];
+extern u16 D_0016F70C[];
+extern u16 D_0016F71C[];
+extern u16 D_0016F734[];
+extern u16 D_0016F744[];
+extern u16 D_0016F750[];
+extern u16 D_0016F764[];
+void func_00027BB0(void *, void *);
+void func_000274F8(void *, const psjsstring &);
+void func_000275B8(void *, const psjsname &);
+void func_00027678(void *, const void *);
+void func_0002CBE0(s32, s32, s32);
+void func_0002CC90(s32, s32, s32, s32);
+s32 func_00031DB0(u16 *);
+}
+
+template <class T>
+struct Alloc1946C {
+    Alloc1946C() {}
+    ~Alloc1946C() {}
+};
+
+struct Pair1946C {
+    const char *name;
+    PSJSValueImpl *val;
+    Pair1946C(const char *s, PSJSValueImpl *v) : name(s), val(v) {
+        if (val != NULL) {
+            val->refCount++;
+        }
+    }
+    ~Pair1946C() {
+        if (val != NULL) {
+            val->DecRef();
+        }
+    }
+};
+
+struct NameHandle1946C {
+    psjsname_impl *impl;
+    void operator=(const psjsname &o) {
+        if (impl != o.impl) {
+            if (impl != NULL) {
+                impl->DecRef();
+            }
+            impl = o.impl;
+            if (impl != NULL) {
+                impl->refCount++;
+            }
+        }
+    }
+};
+
+struct BinHdr1946C {
+    u32 f00;
+    u32 f04;
+    u32 codeOff;
+    u32 f0C;
+    u32 strOff;
+    u32 strSize;
+    u32 strCnt;
+    u32 nameOff;
+    u32 nameSize;
+    u32 nameCnt;
+    u32 symOff;
+    u32 symSize;
+    u32 symCnt;
+};
+
+struct Val1946C {
+    PSJSValueImpl *impl;
+};
+
+struct Field08_1946C {
+    u32 a;
+    u32 b;
+    Field08_1946C() : a(0), b(0) {}
+};
+
+struct CtxImpl1946C {
+    s32 refCount;
+    u32 f04;
+    u8 f08[8];
+    u8 *codePtr;
+    u8 f14[0x10];
+    u8 f24[0x10];
+    u8 f34[0x10];
+    u8 f44[0x10];
+    u8 f54[0x10];
+    u8 f64[0x10];
+    u8 f74[0x10];
+    u8 f84[0x10];
+    u8 f94[0x10];
+    s32 fA4;
+    u8 padA8[8];
+    NameHandle1946C nB0, nB4, nB8, nBC, nC0, nC4, nC8, nCC;
+    Val1946C vD0, vD4, vD8, vDC, vE0, vE4, vE8, vEC, vF0, vF4, vF8, vFC, v100, v104, v108;
+    s32 f10C;
+    u8 s110[4];
+    s32 f114;
+
+    CtxImpl1946C(void *a1, BinHdr1946C *hdr);
+};
+
+static inline psjsname make_name1_1946C(void *tbl, const u16 *p) {
+    psjsname nm;
+    func_0002CBE0((s32)&nm, (s32)tbl, (s32)p);
+    return nm;
+}
+
+static inline psjsname make_name2_1946C(void *tbl, const u16 *p, int len) {
+    psjsname nm;
+    func_0002CC90((s32)&nm, (s32)tbl, (s32)p, len);
+    return nm;
+}
+
+CtxImpl1946C::CtxImpl1946C(void *a1, BinHdr1946C *hdr) {
+    refCount = 0;
+    func_00027BB0(&f04, a1);
+    new (&f08) Field08_1946C();
+    codePtr = NULL;
+    ((void (*)(void *, const Alloc1946C<psjsstring> &))func_000272A0)(&f14, Alloc1946C<psjsstring>());
+    ((void (*)(void *, const Alloc1946C<psjsname> &))func_00027324)(&f24, Alloc1946C<psjsname>());
+    ((void (*)(void *, const Alloc1946C<Pair1946C> &))func_000273A8)(&f34, Alloc1946C<Pair1946C>());
+    ((void (*)(void *, const Alloc1946C<PSJSValue> &))func_0002742C)(&f44, Alloc1946C<PSJSValue>());
+    ((void (*)(void *, const Alloc1946C<s32> &))func_0002743C)(&f54, Alloc1946C<s32>());
+    ((void (*)(void *, const Alloc1946C<u16> &))func_0002748C)(&f64, Alloc1946C<u16>());
+    ((void (*)(void *, const Alloc1946C<PSJSValue> &))func_0002742C)(&f74, Alloc1946C<PSJSValue>());
+    ((void (*)(void *, const Alloc1946C<PSJSValue> &))func_0002742C)(&f84, Alloc1946C<PSJSValue>());
+    ((void (*)(void *, const Alloc1946C<PSJSValue> &))func_0002742C)(&f94, Alloc1946C<PSJSValue>());
+    fA4 = 0;
+    nB0.impl = NULL;
+    nB4.impl = NULL;
+    nB8.impl = NULL;
+    nBC.impl = NULL;
+    nC0.impl = NULL;
+    nC4.impl = NULL;
+    nC8.impl = NULL;
+    nCC.impl = NULL;
+    vD0.impl = NULL;
+    vD4.impl = NULL;
+    vD8.impl = NULL;
+    vDC.impl = NULL;
+    vE0.impl = NULL;
+    vE4.impl = NULL;
+    vE8.impl = NULL;
+    vEC.impl = NULL;
+    vF0.impl = NULL;
+    vF4.impl = NULL;
+    vF8.impl = NULL;
+    vFC.impl = NULL;
+    v100.impl = NULL;
+    v104.impl = NULL;
+    v108.impl = NULL;
+    f10C = 0;
+    new (&s110) psjsstring((const u16 *)NULL);
+    f114 = -1;
+
+    codePtr = (u8 *)hdr + hdr->codeOff;
+
+    ((void (*)(void *, s32))func_000274C4)(&f14, hdr->strCnt);
+    u32 strLen = hdr->strSize >> 1;
+    const u16 *strBase = (const u16 *)((u8 *)hdr + hdr->strOff);
+    for (u32 i = 0; i < strLen; ) {
+        const u16 *p = strBase + i;
+        func_000274F8(&f14, psjsstring(p));
+        i += func_00031DB0((u16 *)p) + 1;
+    }
+
+    ((void (*)(void *, s32))func_00027584)(&f24, hdr->nameCnt);
+    u32 nameLen = hdr->nameSize >> 1;
+    const u16 *nameBase = (const u16 *)((u8 *)hdr + hdr->nameOff);
+    for (u32 i = 0; i < nameLen; ) {
+        const u16 *p = nameBase + i;
+        func_000275B8(&f24, make_name1_1946C(&f64, p));
+        i += func_00031DB0((u16 *)p) + 1;
+    }
+
+    ((void (*)(void *, s32))func_00027644)(&f34, hdr->symCnt);
+    const char *symBase = (const char *)((u8 *)hdr + hdr->symOff);
+    for (u32 i = 0; i < hdr->symSize; ) {
+        const char *p = symBase + i;
+        PSJSValueImpl *val = ((PSJSValueImpl *(*)(void *))func_00032A0C)(&f08);
+        func_00027678(&f34, &Pair1946C(p, val));
+        i += sce_paf_private_strlen(p) + 1;
+    }
+
+    nB0 = make_name2_1946C(&f64, D_0016F6E8, 9);
+    nB4 = make_name2_1946C(&f64, D_0016F6FC, 6);
+    nB8 = make_name2_1946C(&f64, D_0016F70C, 6);
+    nBC = make_name2_1946C(&f64, D_0016F71C, 11);
+    nC0 = make_name2_1946C(&f64, D_0016F734, 7);
+    nC4 = make_name2_1946C(&f64, D_0016F744, 4);
+    nC8 = make_name2_1946C(&f64, D_0016F750, 8);
+    nCC = make_name2_1946C(&f64, D_0016F764, 7);
+
+    ((void (*)(void *, s32))func_0002770C)(&f44, 30);
+    ((void (*)(void *, s32))func_0002770C)(&f74, 100);
+    ((void (*)(void *, s32))func_0002770C)(&f84, 5);
+    ((void (*)(void *, s32))func_0002770C)(&f94, 5);
+}
+#else
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001946C);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001A3E4);
+#endif
 
 #if FW_VERSION == 100
 struct CtxImpl_1A22C {
