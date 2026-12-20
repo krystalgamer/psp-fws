@@ -6145,7 +6145,11 @@ s32 func_00036B8C(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3);
 #if FW_VERSION == 100
 s32 func_000370F0(s32 arg0, s32 arg1, s32 *arg2, s32 arg3);
 #endif
+#if FW_VERSION == 100
+s32 func_00037354(MusicCmd *, s32, s32 *, s32 *);
+#else
 s32 func_00037354(s32, s32);
+#endif
 #if FW_VERSION == 100
 s32 func_000374D4(s32 arg0, s32 arg1, s32 *arg2, s32 arg3);
 #endif
