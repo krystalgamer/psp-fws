@@ -77,6 +77,7 @@ extern "C" s32 func_00032C5C(s32 arg0, s32 arg1, s32 arg2) {
 INCLUDE_RODATA("nonmatchings/music_plugin_000325F8", D_0005E5E4);
 
 extern const char D_0005E5F8[4] = "/";
+extern const char D_0005E5FC[20] = "/HIFI/GPLIST.MSF";
 extern "C" s32 func_00032C90(s32 arg0, s32 arg1) {
     s32 r = 0;
     if (arg1 == 2) {
@@ -89,7 +90,278 @@ s32 func_00032CEC(void) {
     return 0x8000FFFF;
 }
 
+#if FW_VERSION == 100
+struct Item32CF8 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual s32 v10();
+    virtual s32 v14(s32);
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual Item32CF8 *v24(s32);
+    virtual s32 v28();
+    u8 pad04[0xC];
+    const char *p10;
+    char buf14[0x44];
+    s32 f58;
+    u8 pad5C[0x24];
+    s32 f80;
+    const char *f84;
+    const char *path() const { return p10 != NULL ? p10 : buf14; }
+};
+
+struct Iter32CF8 {
+    Item32CF8 **p;
+    Iter32CF8() {}
+    Iter32CF8(Item32CF8 **x) : p(x) {}
+    Iter32CF8(const Iter32CF8 &o) : p(o.p) {}
+    ~Iter32CF8() {}
+    Iter32CF8 operator++(int) {
+        Iter32CF8 tmp = *this;
+        p++;
+        return tmp;
+    }
+    bool operator!=(const Iter32CF8 &o) const { return p != o.p; }
+    Iter32CF8 operator+(s32 n) const { Iter32CF8 t(p + n); return Iter32CF8(t); }
+};
+
+struct Arr32CF8 : public Arr_0001AEA8 {
+    Iter32CF8 begin() { return Iter32CF8((Item32CF8 **)data); }
+    Iter32CF8 end() { return Iter32CF8((Item32CF8 **)data + count); }
+};
+
+struct Iter6C {
+    Item32CF8 **p;
+    Iter6C() {}
+    Iter6C(Item32CF8 **x) : p(x) {}
+    Iter6C(const Iter6C &o) : p(o.p) {}
+    ~Iter6C() {}
+    Iter6C operator++(int) {
+        Iter6C tmp = *this;
+        p++;
+        return tmp;
+    }
+    bool operator!=(const Iter6C &o) const { return p != o.p; }
+    Iter6C operator+(s32 n) const { Iter6C t(p + n); return Iter6C(t); }
+};
+
+struct Arr6C : public Arr_0001AEA8 {
+    Iter6C begin() { return Iter6C((Item32CF8 **)data); }
+    Iter6C end() { return Iter6C((Item32CF8 **)data + count); }
+};
+
+struct Self32CF8 {
+    u8 pad0[0x10];
+    const char *p10;
+    char buf14[0x48];
+    Arr32CF8 arr5C;
+    u8 pad68[4];
+    Arr6C arr6C;
+    const char *path() const { return p10 != NULL ? p10 : buf14; }
+};
+
+struct V_33734;
+struct It_33734;
+extern "C" {
+It_33734 func_00033648(V_33734 *, const It_33734 &, const It_33734 &);
+It_33734 func_00033734(V_33734 *, const It_33734 &, const It_33734 &);
+extern const char D_0005E5E4[];
+void _ZN14Class_0005CFA0D1Ev(void *);
+const char *func_0001B66C(void *, const char *);
+s32 func_0003B014(Item32CF8 *);
+s32 func_0003DE7C(Item32CF8 *);
+s32 func_0002185C(const char **);
+s32 func_00034608(const char *);
+s32 func_000347F0(void *);
+s32 func_00034274(const char *);
+s32 func_000348C8(const char *);
+s32 func_0003D3B0(Item32CF8 *);
+}
+
+static inline Iter32CF8 erase5C(Arr32CF8 *a, Iter32CF8 it) {
+    return ((Iter32CF8 (*)(Arr32CF8 *, Iter32CF8, Iter32CF8))func_00033648)(a, it, it + 1);
+}
+
+static inline Iter6C erase6C(Arr6C *a, Iter6C it) {
+    return ((Iter6C (*)(Arr6C *, Iter6C, Iter6C))func_00033734)(a, it, it + 1);
+}
+
+struct Mgr32CF8 {
+    u8 buf[0x410];
+    Mgr32CF8(const char *p) { func_0001B518(this, (s32)p); }
+    ~Mgr32CF8() { _ZN14Class_0005CFA0D1Ev(this); }
+};
+
+extern "C" s32 func_00032CF8(Self32CF8 *self, Item32CF8 *child, u8 force) {
+    if (child == NULL) {
+        return 0x80070057;
+    }
+
+    Iter32CF8 it = self->arr5C.begin();
+    for (; it != self->arr5C.end(); it++) {
+        if (*it.p == child) {
+            s32 n;
+            switch (child->f58) {
+            case 2: {
+                child->v14(-1);
+                s32 ids[0x190];
+                const char *paths[0x191];
+                s32 cnt = 0;
+                sce_paf_private_memset(ids, 0, sizeof(ids));
+                sce_paf_private_memset(paths, 0, sizeof(paths));
+                s32 n = child->v28();
+                for (s32 i = 0; i < n; i++) {
+                    Item32CF8 *sub = child->v24(i);
+                    if (sub != NULL && sub->f58 == 2) {
+                        ids[cnt] = func_0003B014(sub);
+                        paths[cnt] = sub->path();
+                        cnt++;
+                    }
+                }
+                paths[cnt] = NULL;
+                const char *p1 = self->path();
+                Mgr32CF8 mgr(p1);
+                const char *f = func_0001B66C(&mgr, D_0005E5FC);
+                if (f == NULL) {
+                    return 0x8000FFFF;
+                }
+                s32 id = func_0003DE7C(child);
+                s32 r = func_00033DB0((s32)f, (s32)&id, 1);
+                if (r >= 0) {
+                    erase5C(&self->arr5C, it);
+                    r = child->v10();
+                    if (r >= 0) {
+                        if (cnt > 0) {
+                            const char *p2 = self->path();
+                            Mgr32CF8 mgr2(p2);
+                            const char *f2 = func_0001B66C(&mgr2, D_0005E5E4);
+                            if (f2 != NULL) {
+                                r = func_00033DB0((s32)f2, (s32)ids, cnt);
+                                if (r >= 0) {
+                                    s32 err = func_0002185C(paths);
+                                    if (err == 0) {
+                                        s32 n2 = child->v28();
+                                        for (s32 i = 0; i < n2; i++) {
+                                            Item32CF8 *sub = child->v24(i);
+                                            if (sub != NULL && sub->f58 == 2) {
+                                                r = sub->v10();
+                                                if (r < 0) break;
+                                            }
+                                        }
+                                    } else {
+                                        r = err | 0x80040000;
+                                    }
+                                }
+                            } else {
+                                r = 0x8000FFFF;
+                            }
+                        }
+                    }
+                    child->v04();
+                    if (r >= 0) {
+                        func_00034608(self->path());
+                    }
+                }
+                return r;
+            }
+            case 3: {
+                if (force == 0) {
+                    s32 r = func_000347F0((void *)self->path());
+                    if (r < 0) return r;
+                    if (r != 0) return 0x80040002;
+                }
+                child->v14(-1);
+                s32 ids[0x190];
+                const char *paths[0x191];
+                s32 cnt = 0;
+                sce_paf_private_memset(ids, 0, sizeof(ids));
+                sce_paf_private_memset(paths, 0, sizeof(paths));
+                n = child->v28();
+                for (s32 i = 0; i < n; i++) {
+                    Item32CF8 *sub = child->v24(i);
+                    if (sub != NULL && sub->f58 == 2) {
+                        ids[cnt] = func_0003B014(sub);
+                        paths[cnt] = sub->path();
+                        cnt++;
+                    }
+                }
+                paths[cnt] = NULL;
+                s32 r = func_00034274(child->path());
+                if (r >= 0) {
+                    if (cnt > 0) {
+                        s32 err = func_0002185C(paths);
+                        if (err == 0) {
+                            s32 n2 = child->v28();
+                            for (n = 0; n < n2; n++) {
+                                Item32CF8 *sub = child->v24(n);
+                                if (sub != NULL && sub->f58 == 2) {
+                                    r = sub->v10();
+                                    if (r < 0) goto done3;
+                                }
+                            }
+                        } else {
+                            r = err | 0x80040000;
+                        }
+                    }
+                    if (r >= 0) {
+                        func_00034608(self->path());
+                        if (force != 0) {
+                            r = func_000348C8(self->path());
+                        }
+                    }
+                }
+            done3:
+                child->v14(-1);
+                return r;
+            }
+            case 4: {
+                child->v14(-1);
+                if (child->f80 == 1 && child->f84 != NULL && *child->f84 != '\0') {
+                    s32 r = func_0003D3B0(child);
+                    if (r < 0) return r;
+                }
+                s32 n4 = child->v28();
+                for (s32 i = 0; i < n4; i++) {
+                    Item32CF8 *sub = child->v24(i);
+                    if (sub != NULL && sub->f58 == 1) {
+                        s32 r = sub->v10();
+                        if (r < 0) {
+                            child->v14(-1);
+                            return r;
+                        }
+                    }
+                }
+                s32 r = child->v10();
+                if (r < 0) return r;
+                erase5C(&self->arr5C, it);
+                child->v04();
+                return r;
+            }
+            default:
+                return 0x8000FFFF;
+            }
+        }
+    }
+
+    Iter6C it2 = self->arr6C.begin();
+    for (; it2 != self->arr6C.end(); it2++) {
+        if (*it2.p == child) {
+            s32 r = child->v10();
+            if (r >= 0) {
+                erase6C(&self->arr6C, it2);
+                child->v04();
+            }
+            return r;
+        }
+    }
+    return 0x80004005;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00032CF8);
+#endif
 
 #if FW_VERSION == 100
 extern "C" {
@@ -229,6 +501,7 @@ Class_0005E708::Class_0005E708() {
 Class_0005E708::~Class_0005E708() {
 }
 
+extern const s32 kVtblHdr_5E618[2] = { 0, 0 };
 INCLUDE_RODATA("nonmatchings/music_plugin_000325F8", D_0005E618);
 
 
