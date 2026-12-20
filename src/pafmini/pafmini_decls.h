@@ -8580,7 +8580,11 @@ s32 func_0001ED90(s32 arg0);
 void func_0000FFCC(void *arg0, s32 arg1, s32 arg2);
 s32 *func_0000C560(s32 *arg0, s32 arg1, s32 *arg2);
 s32 *func_0000C1D4(s32 *arg0, s32 arg1, s32 *arg2);
+#if FW_VERSION == 100
+s32 func_00032FD8(s32 arg0, s32 *arg1);
+#else
 void func_00032FD8(s32 arg0, s32 *arg1);
+#endif
 #if (FW_VERSION >= 201 && FW_VERSION < 282) && (FW_VERSION == 100)
 void func_000117E0(void *);
 #endif
