@@ -273,7 +273,29 @@ extern "C" void func_0006E650(paf::PhXmList *self_, paf::PhEvent *arg1) {
 INCLUDE_ASM("nonmatchings/pafmini_100_PhXmList_tail", func_0006E650);
 #endif
 
+#if FW_VERSION == 100
+struct Vec3_6E7C8 {
+    float x, y, z;
+    Vec3_6E7C8(float a, float b, float c) : x(a), y(b), z(c) {}
+};
+extern "C" void func_00071718(paf::PhXmList *, s32);
+extern "C" void func_0006E7C8(void *self_) {
+    paf::PhXmList *self = (paf::PhXmList *)self_;
+    Vec3_6E7C8 pos(0.0f, 0.0f - (float)(self->unk33C + self->unk348) * *(float *)((u8 *)self + 0x340), 0.0f);
+    if (self->unk348 != 0) {
+        pos.y -= *(float *)((u8 *)self + 0x350);
+    }
+    XmIt_6E650 it = ((PhXmList_6E650 *)self)->items.begin();
+    paf::PhWidget *item = *it;
+    item->SetPos_ontimer(vec4(pos.x, pos.y, pos.z, 1.0f), 0);
+    ((paf::PhHandler *)item)->KillTimerCB(0x1000001);
+    scePaf_F577BC82((s32)*it);
+    func_0006AF3C((void ***)*it, 0.0f, 0.0f);
+    func_00071718(self, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhXmList_tail", func_0006E7C8);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_00071794(paf::PhXmList *, s32);
