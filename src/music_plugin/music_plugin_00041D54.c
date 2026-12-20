@@ -50,9 +50,19 @@ void func_00041E34(s32 arg0) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_00041D54", _ZN14Class_0005FA90C2Ei);
+extern const char D_0005F9C0[];
+extern const char D_0005F9DC[];
+extern const char D_0005F9F4[];
+extern const char D_0005FA18[];
+extern const char D_0005FA38[];
+extern "C" s32 func_0002DCD4(const char *, s32 *, s32 (*)(s32, void *), s32, void *, s32, s32);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00041D54", _ZN14Class_0005FA90C1Ei);
+Class_0005FA90::Class_0005FA90(s32 prio)
+    : evf((void *)D_0005F9C0), sema(D_0005F9DC), m18(0), m1C(0), m20(-1),
+      evf2((void *)D_0005F9F4), sema2(D_0005FA18), m34(0) {
+    Class_0005FA90 *self = this;
+    func_0002DCD4(D_0005FA38, &thid, (s32 (*)(s32, void *))func_00042288, 4, &self, prio, 0x10000);
+}
 #elif FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_00041E50);
 

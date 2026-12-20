@@ -20,9 +20,9 @@ Class_0005FD60::Class_0005FD60() : base4() {
     s32 unused[2];
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", _ZN14Class_0005FD60C2ERK4VStr);
-
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", _ZN14Class_0005FD60C1ERK4VStr);
+Class_0005FD60::Class_0005FD60(const VStr &s)
+    : base4(s), unk8038(0), unk803C(0), unk8040(0xF0000000), unk8044(0), unk8048(0), unk804C(0),
+      unk8054(0), unk8058(0), unk8060(0), unk8064(0) {}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
