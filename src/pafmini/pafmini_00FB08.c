@@ -5986,7 +5986,123 @@ extern "C" int func_00023F24(const PSJSContext &ctx, const PSJSValue &self, int,
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00023F24);
 #endif
 
+#if FW_VERSION == 100
+extern "C" int func_0002EED4(psjsstring *, psjsstring *);
+
+extern "C" bool func_000242CC(const PSJSContext &ctx, PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+    ret = self;
+    if (self.IsClass((const unsigned short *)&D_000FE768)) {
+        ArrObj_22C60 *arr = (ArrObj_22C60 *)self.GetObject();
+        s32 len = arr->vec.size;
+        if (len >= 2) {
+            len--;
+            PSJSValue pair[2];
+            pair[0].impl = 0;
+            pair[1].impl = 0;
+            PSJSValue cmpRes;
+            cmpRes.impl = 0;
+            for (s32 i = 0; i < len; i++) {
+                s32 minIdx = i;
+                PSJSValue orig(arr->vec[i]);
+                pair[0] = orig;
+                for (s32 j = i + 1; j <= len; j++) {
+                    pair[1] = arr->vec[j];
+                    s32 cmp;
+                    if (pair[0].impl != 0 && pair[0].impl->type != 0 && pair[1].impl != 0 && pair[1].impl->type != 0) {
+                        if (argc > 0) {
+                            if (PSJS_InternalExecFunc(ctx, argv[0], self, 2, pair, &cmpRes) != 0) {
+                                ret = cmpRes;
+                                return false;
+                            }
+                            cmp = cmpRes.ToInt32();
+                        } else {
+                            psjsstring s0 = pair[0].ToString();
+                            psjsstring s1 = pair[1].ToString();
+                            cmp = func_0002EED4(&s0, &s1);
+                        }
+                    } else if (pair[0].impl == 0 || pair[0].impl->type == 0) {
+                        cmp = 1;
+                    } else {
+                        cmp = -1;
+                    }
+                    if (cmp > 0) {
+                        minIdx = j;
+                        pair[0] = pair[1];
+                    }
+                }
+                if (minIdx != i) {
+                    arr->vec[i] = pair[0];
+                    arr->vec[minIdx] = orig;
+                }
+            }
+        }
+    } else {
+        if (self.impl != 0 && self.impl->type == 9) {
+            PSJSObject *obj = self.impl->obj;
+            PSJSValue tmp;
+            tmp.impl = 0;
+            obj->GetAttr(*(const psjsname *)(*(u8 **)&ctx + 0xB4), &tmp);
+            s32 len = tmp.ToUint32();
+            if (len >= 2) {
+                len--;
+                PSJSValue pair[2];
+                pair[0].impl = 0;
+                pair[1].impl = 0;
+                PSJSValue cmpRes;
+                cmpRes.impl = 0;
+                for (s32 i = 0; i < len; i++) {
+                    s32 minIdx = i;
+                    s32 hasI = obj->GetAttr(i, &tmp);
+                    s32 hasMin = hasI;
+                    pair[0].Assign(ctx, tmp.impl);
+                    for (s32 j = i + 1; j <= len; j++) {
+                        s32 hasJ = obj->GetAttr(j, &pair[1]);
+                        s32 cmp;
+                        if (pair[0].impl != 0 && pair[0].impl->type != 0 && pair[1].impl != 0 && pair[1].impl->type != 0) {
+                            if (argc > 0) {
+                                if (PSJS_InternalExecFunc(ctx, argv[0], self, 2, pair, &cmpRes) != 0) {
+                                    ret = cmpRes;
+                                    return false;
+                                }
+                                cmp = cmpRes.ToInt32();
+                            } else {
+                                psjsstring s0 = pair[0].ToString();
+                                psjsstring s1 = pair[1].ToString();
+                                cmp = func_0002EED4(&s0, &s1);
+                            }
+                        } else if (pair[0].impl == 0 || pair[0].impl->type == 0) {
+                            cmp = 1;
+                        } else {
+                            cmp = -1;
+                        }
+                        if (cmp > 0) {
+                            hasMin = hasJ;
+                            minIdx = j;
+                            pair[0].Assign(ctx, pair[1].impl);
+                        }
+                    }
+                    if (minIdx != i) {
+                        if (hasMin != 0) {
+                            tmp = PSJSValue(CopyVal_Arr(ctx, tmp));
+                            obj->SetAttr(i, pair[0]);
+                        } else {
+                            obj->DelAttr(i);
+                        }
+                        if (hasI != 0) {
+                            obj->SetAttr(minIdx, tmp);
+                        } else {
+                            obj->DelAttr(minIdx);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return true;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_000242CC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00024994);
 
