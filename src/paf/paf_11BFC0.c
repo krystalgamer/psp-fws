@@ -1178,7 +1178,7 @@ extern Node_11E6FC D_0013BA3C;
 struct ClutNode_C48D8 {
     ClutNode_C48D8 *next;
     ClutNode_C48D8 *prev;
-    ClutNode_C48D8() { next = this; prev = this; }
+    ClutNode_C48D8() { prev = this; next = this; }
     void LinkBefore(ClutNode_C48D8 *head) {
         next = head;
         prev = head->prev;
@@ -1188,11 +1188,12 @@ struct ClutNode_C48D8 {
 };
 struct ClutObj_C48D8 : public SurfBase_11C7C0, public ClutNode_C48D8 {
     s32 count;
-    s32 f1C;
+    void *f1C;
     void *buf;
     s32 f24;
     virtual ~ClutObj_C48D8();
     ClutObj_C48D8(ImageMode_11C7C0 m, void *b, s32 n);
+    ClutObj_C48D8(void *pool_, ImageMode_11C7C0 m, s32 n);
 };
 ClutObj_C48D8::ClutObj_C48D8(ImageMode_11C7C0 m, void *b, s32 n)
     : SurfBase_11C7C0(m), ClutNode_C48D8(), count(n), f1C(0), buf(b) {
@@ -1200,11 +1201,25 @@ ClutObj_C48D8::ClutObj_C48D8(ImageMode_11C7C0 m, void *b, s32 n)
     SemaLk_11C7C0 lk(&D_0013BA44);
     LinkBefore((ClutNode_C48D8 *)&D_0013BA3C);
 }
+extern const char D_00131834[];
+extern "C" void *func_0011ED98(u8 *, s32, s32);
+ClutObj_C48D8::ClutObj_C48D8(void *pool_, ImageMode_11C7C0 m, s32 n)
+    : SurfBase_11C7C0(m), ClutNode_C48D8(), count(n), f1C(pool_) {
+    f24 = func_000C5524(this);
+    SemaLk_11C7C0 lk(&D_0013BA44);
+    if (pool_ != NULL) {
+        buf = func_0011ED98((u8 *)pool_, 0x10, f24);
+        if (buf == NULL) {
+            sce_paf_private_printf(D_00131834, this, f24, n, m);
+        }
+    }
+    LinkBefore((ClutNode_C48D8 *)&D_0013BA3C);
+}
 #elif FW_VERSION < 270 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf11SurfaceCLUTC1E9ImageModePvi);
 #endif
 
-#if FW_VERSION < 270
+#if FW_VERSION >= 150 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C4A90);
 #endif
 
@@ -1220,7 +1235,7 @@ void func_0011E2A8(void *arg0, void *arg1) {
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011E2C4);
 #endif
 
-#if FW_VERSION < 270 || FW_VERSION == 282
+#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei);
 #endif
 

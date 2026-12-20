@@ -1717,7 +1717,7 @@ extern Node_90078 D_0010FC4C;
 struct ClutNode_A9E24 {
     ClutNode_A9E24 *next;
     ClutNode_A9E24 *prev;
-    ClutNode_A9E24() { next = this; prev = this; }
+    ClutNode_A9E24() { prev = this; next = this; }
     void LinkBefore(ClutNode_A9E24 *head) {
         next = head;
         prev = head->prev;
@@ -1727,11 +1727,12 @@ struct ClutNode_A9E24 {
 };
 struct ClutObj_A9E24 : public SurfBase_8E13C, public ClutNode_A9E24 {
     s32 count;
-    s32 f1C;
+    void *f1C;
     void *buf;
     s32 f24;
     virtual ~ClutObj_A9E24();
     ClutObj_A9E24(ImageMode_8E13C m, void *b, s32 n);
+    ClutObj_A9E24(void *pool_, ImageMode_8E13C m, s32 n);
 };
 ClutObj_A9E24::ClutObj_A9E24(ImageMode_8E13C m, void *b, s32 n)
     : SurfBase_8E13C(m), ClutNode_A9E24(), count(n), f1C(0), buf(b) {
@@ -1739,15 +1740,29 @@ ClutObj_A9E24::ClutObj_A9E24(ImageMode_8E13C m, void *b, s32 n)
     SemaLk_A8484 lk(&D_0010FC54);
     LinkBefore((ClutNode_A9E24 *)&D_0010FC4C);
 }
+extern const char D_0010815C[];
+extern "C" void *func_00090714(u8 *, s32, s32);
+ClutObj_A9E24::ClutObj_A9E24(void *pool_, ImageMode_8E13C m, s32 n)
+    : SurfBase_8E13C(m), ClutNode_A9E24(), count(n), f1C(pool_) {
+    f24 = func_000AAA70(this);
+    SemaLk_A8484 lk(&D_0010FC54);
+    if (pool_ != NULL) {
+        buf = func_00090714((u8 *)pool_, 0x10, f24);
+        if (buf == NULL) {
+            sce_paf_private_printf(D_0010815C, this, f24, n, m);
+        }
+    }
+    LinkBefore((ClutNode_A9E24 *)&D_0010FC4C);
+}
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A9E24);
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN3paf11SurfaceCLUTC1E9ImageModePvi);
-#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A9FDC);
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei);
+#endif
 
 #if FW_VERSION == 100
 extern "C" {
