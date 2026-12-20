@@ -641,7 +641,113 @@ extern "C" s32 func_00056E58(void *self, Bmp_565E8 *arg1, void *arg2, Info_565E8
     return 1;
 }
 
+#if FW_VERSION == 100
+static inline u16 mk16_57000(const u8 *q) {
+    return q[0] | ((q[1] << 8) & 0xFFFFFF00);
+}
+struct Chan_57000 {
+    u32 mask;
+    u32 shift;
+    u32 f8;
+    u32 fC;
+};
+struct Bmp_57000 {
+    u8 pad0;
+    u8 topDown;
+    u8 pad2[0x5A];
+    Chan_57000 ch[3];
+};
+struct Info_57000 {
+    u32 w;
+    u32 h;
+    u8 pad8[0x30];
+    s32 format;
+};
+extern "C" s32 func_00057000(void *self, Bmp_565E8 *arg1, void *arg2, Info_565E8 *arg3, s32 arg4, s32 arg5) {
+    Bmp_57000 *bmp = (Bmp_57000 *)arg1;
+    u8 *dst = (u8 *)arg2;
+    u8 *out;
+    Info_57000 *info = (Info_57000 *)arg3;
+    s32 (*cb)(void *) = (s32 (*)(void *))arg4;
+    void *cbArg = (void *)arg5;
+    u32 w = info->w;
+    u32 h = info->h;
+    u32 x, y;
+    u8 *p;
+    u16 px;
+    s32 stride = func_0004A074((Size_56908 *)info, 0);
+    s32 rowStep;
+    Chan_57000 *ch = bmp->ch;
+    if (bmp->topDown != 0) {
+        out = dst;
+        if (info->format != 3) {
+            rowStep = stride - w * 2;
+        } else {
+            rowStep = stride - w * 4;
+        }
+    } else {
+        out = dst + (h - 1) * stride;
+        if (info->format != 3) {
+            rowStep = -(stride + w * 2);
+        } else {
+            rowStep = -(stride + w * 4);
+        }
+    }
+    u32 rowBytes = (w * 2 + 3) & ~3U;
+    u8 *buf = (u8 *)sce_paf_private_malloc(rowBytes);
+    if (buf == NULL) {
+        return 0;
+    }
+    if (info->format != 3) {
+        for (y = 0; y < h; y++) {
+            if (cb != NULL && cb(cbArg) != 0) {
+                sce_paf_private_free(buf);
+                func_00037D88(7);
+                return 0;
+            }
+            if (!func_00058A64((s32)bmp, (s32)buf, rowBytes)) {
+                sce_paf_private_free(buf);
+                return 0;
+            }
+            p = buf;
+            for (x = 0; x < w; x++) {
+                px = mk16_57000(p);
+                u16 dstPx = (u16)(((px & ch[0].mask) >> ch[0].shift) | (px & (u16)ch[1].mask) | ((px & ch[2].mask) << ch[0].shift));
+                *out++ = dstPx;
+                *out++ = dstPx >> 8;
+                p += 2;
+            }
+            out += rowStep;
+        }
+    } else {
+        for (y = 0; y < h; y++) {
+            if (cb != NULL && cb(cbArg) != 0) {
+                sce_paf_private_free(buf);
+                func_00037D88(7);
+                return 0;
+            }
+            if (!func_00058A64((s32)bmp, (s32)buf, rowBytes)) {
+                sce_paf_private_free(buf);
+                return 0;
+            }
+            p = buf;
+            for (x = 0; x < w; x++) {
+                px = mk16_57000(p);
+                *out++ = func_00043228((s32)self, (px & ch[0].mask) >> ch[0].shift, ch[0].f8, ch[0].fC, 8);
+                *out++ = func_00043228((s32)self, (px & ch[1].mask) >> ch[1].shift, ch[1].f8, ch[0].fC, 8);
+                *out++ = func_00043228((s32)self, (px & ch[2].mask) >> ch[2].shift, ch[2].f8, ch[0].fC, 8);
+                *out++ = 0xFF;
+                p += 2;
+            }
+            out += rowStep;
+        }
+    }
+    sce_paf_private_free(buf);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00057000);
+#endif
 
 #if FW_VERSION == 100
 struct Chan_57358 {
