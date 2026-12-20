@@ -1593,8 +1593,6 @@ s32 VidQueOwner_68::Post_0003B878() {
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003B8B0);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003BCA4);
-
 #if FW_VERSION == 100
 struct Pool3C270 {
     void **arr;
@@ -1644,6 +1642,192 @@ struct Au3C270 {
     s32 w14;
 };
 
+
+struct Elem3BCA4 {
+    bool b0;
+    u8 pad1[3];
+    unsigned long pts4;
+    s32 gen8;
+    s32 wC;
+    Au3C270 *au10;
+};
+
+struct Msg3BCA4 {
+    unsigned long skip0;
+    unsigned long diff4;
+    Elem3BCA4 *elem8;
+};
+
+struct Obj3BCA4 {
+    u8 pad0[0x2C];
+    u8 que2C[0xBC];
+    s32 wE8;
+    u8 padEC[0x1C];
+    unsigned long w108;
+    u8 pad10C[0x281];
+    bool b38D;
+    u8 pad38E[2];
+    u32 w390;
+    u8 pad394[0x10];
+    u32 w3A4;
+    u8 pad3A8[0x24];
+    s32 audIdx3CC;
+    u8 pad3D0[0x3A8];
+    volatile u32 w778;
+    s32 w77C;
+    u8 pad780[0x18];
+    Elem3BCA4 *p798;
+    u8 pad79C[0x13C];
+    Pool3C270 pool8D8;
+    u8 pad8F8[0x48];
+    void *mpeg940;
+    u8 pad944[0x38];
+    void *streams97C[8];
+};
+
+extern "C" s32 sceMpegGetAtracAu(void *, void *, Au3C270 *, s32);
+extern "C" s32 sceMpegInitAu(void *, s32, Au3C270 *);
+extern "C" s32 func_0002BF9C(s32, s32);
+
+extern "C" s32 func_0003BCA4(void *self_v) {
+    Obj3BCA4 *self = (Obj3BCA4 *)self_v;
+    Au3C270 dummyAu;
+    Msg3BCA4 msg;
+    s32 ret;
+
+    if (self->w778 & 2) {
+        return 0;
+    }
+    if (self->w778 & 0x20) {
+        return 0;
+    }
+    if (self->audIdx3CC == -1) {
+        if (self->streams97C[0] == 0) {
+            self->w778 |= 2;
+            return 0;
+        }
+        sceMpegInitAu(self->mpeg940, 0, &dummyAu);
+        ret = (s32)0x80618001;
+        for (s32 i = 0; i < 8; i++) {
+            void *st = self->streams97C[i];
+            if (st == 0) {
+                break;
+            }
+            if ((u32) sceMpegGetAtracAu(self->mpeg940, st, &dummyAu, 0) != 0x80618001) {
+                ret = 0;
+            }
+        }
+        if ((u32)ret == 0x80618001) {
+            self->w778 |= 0x220;
+        }
+        return 0;
+    }
+
+    if (self->w108 & 2) {
+        if (self->p798 != 0) {
+            self->pool8D8.release(self->p798);
+            self->p798 = 0;
+            self->w778 &= ~0x200;
+        }
+        if (self->wE8 != 0) {
+            self->w778 |= 2;
+            return 0;
+        }
+    }
+
+    Elem3BCA4 *elem;
+    if (self->w778 & 0x200) {
+        elem = self->p798;
+    } else {
+        if (self->pool8D8.isFull()) {
+            self->w778 |= 2;
+            return 0;
+        }
+        elem = (Elem3BCA4 *) self->pool8D8.acquire();
+    }
+
+    Au3C270 *au = elem->au10;
+    ret = sceMpegGetAtracAu(self->mpeg940, self->streams97C[self->audIdx3CC], au, 0);
+    if (ret == 0) {
+        if (self->wE8 != 0) {
+            self->pool8D8.release(elem);
+            sceMpegInitAu(self->mpeg940, 0, &dummyAu);
+            for (u32 i = 0; i < 8; i++) {
+                void *st = self->streams97C[i];
+                if (st == 0) {
+                    break;
+                }
+                if ((s32) i != self->audIdx3CC) {
+                    sceMpegGetAtracAu(self->mpeg940, st, &dummyAu, 0);
+                }
+            }
+            self->p798 = 0;
+            self->w778 &= ~0x200;
+            return 0;
+        }
+        msg.skip0 = 0;
+        msg.diff4 = 0;
+        msg.elem8 = elem;
+        elem->gen8 = self->w77C;
+        elem->wC = 0;
+        elem->pts4 = au->pts4;
+        if (self->b38D) {
+            elem->b0 = 1;
+            self->b38D = 0;
+            u32 pts;
+            if (self->w108 & 2) {
+                self->w108 &= ~2;
+                pts = elem->pts4;
+            } else {
+                pts = elem->pts4;
+                if (pts < self->w390) {
+                    msg.skip0 = self->w390 - pts;
+                }
+            }
+            u32 diff = self->w3A4 - pts - msg.skip0;
+            msg.diff4 = diff;
+            if (diff > 0xF00) {
+                msg.diff4 = diff - 0xF00;
+            }
+        } else {
+            elem->b0 = 0;
+            msg.diff4 = 0;
+            msg.skip0 = 0;
+        }
+        sceMpegInitAu(self->mpeg940, 0, &dummyAu);
+        for (u32 i = 0; i < 8; i++) {
+            void *st = self->streams97C[i];
+            if (st == 0) {
+                break;
+            }
+            if ((s32) i != self->audIdx3CC) {
+                sceMpegGetAtracAu(self->mpeg940, st, &dummyAu, 0);
+            }
+        }
+        self->p798 = elem;
+        self->w778 &= ~0x200;
+        func_0002BF9C((s32) self->que2C, (s32) &msg);
+    } else if ((u32) ret == 0x80618001) {
+        if (self->wE8 != 0) {
+            self->p798 = 0;
+            self->w778 &= ~0x200;
+            self->w778 |= 2;
+            self->pool8D8.release(elem);
+        } else {
+            self->p798 = elem;
+            self->w778 |= 0x220;
+        }
+    } else {
+        self->w778 |= 2;
+        self->pool8D8.release(elem);
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003BCA4);
+#endif
+
+#if FW_VERSION == 100
 struct Elem3C270 {
     u32 pts0;
     u32 end4;
