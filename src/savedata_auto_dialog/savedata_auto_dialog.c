@@ -1266,7 +1266,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000C48);
 #if FW_VERSION == 100
 s32 func_00000A2C(void *self, void *p)
 {
-    s32 r = func_00000FCC(M2C_FIELD(self, s32 *, 4));
+    s32 r = ((s32 (*)(s32)) func_00000FCC)(M2C_FIELD(self, s32 *, 4));
 
     if (r != 0) {
         goto err;
@@ -1552,7 +1552,143 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000015B0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000FCC);
+extern "C" s32 func_00014714(long *, long *, u32 *, s32 *);
+extern "C" s32 func_00011834(const char *, s32, const char *, u16);
+extern "C" s32 func_00015A90(s32, const char *, void *, u32, s32, s32);
+
+s32 func_00000FCC(const char *dirName, u8 *param, s32 *outNeeded) {
+    char tmpDir[0x20];
+    u32 secSize;
+    u32 secPerClust;
+    u32 freeClust;
+    u32 totalClust;
+    u32 mask;
+    s32 fd = 0;
+    s32 r;
+    s32 ret = 0;
+    u32 sfoSz;
+
+    if (param == NULL || dirName == NULL) {
+        return -1;
+    }
+    if (outNeeded != NULL) {
+        *outNeeded = 0;
+    }
+    func_00014714((long *) &secSize, (long *) &secPerClust, &freeClust, (s32 *) &totalClust);
+    u32 clustSize = secSize * secPerClust;
+    freeClust -= 2;
+    sce_paf_private_memset(tmpDir, 0, 0x20);
+    if (func_00014554((s32) dirName) != 0) {
+        s32 need;
+        mask = 0;
+        if (*(s32 *) (param + 0x38) == 0) {
+            need = func_00000A9C((s32) dirName, param, clustSize, &mask);
+        } else {
+            need = func_00000BC0((s32) dirName, param, clustSize, &mask);
+        }
+        sfoSz = func_00012FC0();
+        need += (sfoSz + clustSize - 1) / clustSize;
+        need += (*(u32 *) (param + 0x7C) + clustSize - 1) / clustSize;
+        if (need > 0 && freeClust < (u32) need) {
+            if (outNeeded != NULL) {
+                *outNeeded = need - freeClust;
+            }
+            ret = (s32) 0x80101002;
+        } else {
+            r = func_00013C3C((s32) tmpDir, 0x20);
+            if (r != 0) {
+                return (s32) 0x80102003;
+            }
+            r = func_0001400C(dirName, tmpDir);
+            if (r != 0) {
+                goto err;
+            }
+            func_00013D1C(tmpDir, "PARAM.SFO");
+            func_00013D1C(tmpDir, (const char *) (param + 0x64));
+            if (mask & 1) {
+                func_00000F60(tmpDir, (s32 *) (param + 0x584), 0);
+            }
+            if (mask & 2) {
+                func_00000F60(tmpDir, (s32 *) (param + 0x594), 1);
+            }
+            if (mask & 4) {
+                func_00000F60(tmpDir, (s32 *) (param + 0x5A4), 2);
+            }
+            if (mask & 8) {
+                func_00000F60(tmpDir, (s32 *) (param + 0x5B4), 3);
+            }
+            r = func_00011834(tmpDir, (s32) dirName, (const char *) (param + 0x80), 0x200);
+            fd = r;
+            if (r < 0) {
+                return r;
+            }
+            if (r == 0) {
+                return -1;
+            }
+            s32 w = func_00015A90(r, (const char *) (param + 0x64), *(void **) (param + 0x74), *(u32 *) (param + 0x7C), 0, 0);
+            if (w < 0) {
+                r = w;
+                goto err;
+            }
+            func_0000A734(r);
+            s32 r2 = func_0001400C(tmpDir, dirName);
+            if (r2 != 0) {
+                r = r2;
+                goto err;
+            }
+            return 0;
+        }
+    } else {
+        r = func_0001232C((SdSaveParam *) param, clustSize, 1);
+        if (r < 0) {
+            return -1;
+        }
+        if (r == 0) {
+            r = 1;
+        }
+        if (freeClust < (u32) r / clustSize) {
+            if (outNeeded != NULL) {
+                *outNeeded = (u32) r / clustSize - freeClust;
+            }
+            ret = (s32) 0x80101002;
+        } else {
+            r = func_00013BDC((s32) tmpDir, 0x20);
+            if (r != 0) {
+                return -1;
+            }
+            r = func_00011834(tmpDir, (s32) dirName, (const char *) (param + 0x80), 0x200);
+            fd = r;
+            if (r < 0) {
+                return r;
+            }
+            if (r == 0) {
+                return -1;
+            }
+            func_00000F60(tmpDir, (s32 *) (param + 0x584), 0);
+            func_00000F60(tmpDir, (s32 *) (param + 0x594), 1);
+            func_00000F60(tmpDir, (s32 *) (param + 0x5A4), 2);
+            func_00000F60(tmpDir, (s32 *) (param + 0x5B4), 3);
+            r = func_00015A90(r, (const char *) (param + 0x64), *(void **) (param + 0x74), *(u32 *) (param + 0x7C), 0, 0);
+            if (r < 0) {
+                goto err;
+            }
+            func_0000A734(fd);
+            s32 r2 = func_0001400C(tmpDir, dirName);
+            if (r2 != 0) {
+                r = r2;
+                goto err;
+            }
+            return 0;
+        }
+    }
+    return ret;
+err:
+    func_0000A734(fd);
+    if (r == (s32) 0x80083015) {
+        return (s32) 0x80103008;
+    }
+    return (s32) 0x80102003;
+}
 #endif
 
 #if FW_VERSION < 150

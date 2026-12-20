@@ -1786,7 +1786,11 @@ void func_00000A5C(void);
 void func_00000A64(void);
 s32 func_00000AD8(void);
 u32 func_00000CE4(s32 arg0, void *arg1, u32 arg2);
+#if FW_VERSION == 100
+s32 func_00000FCC(const char *dirName, u8 *param, s32 *outNeeded);
+#else
 s32 func_00000FCC(s32 arg0);
+#endif
 s32 func_000013A8(void *arg0, u16 *dst, u16 *src, u32 size);
 s32 func_00001414(s32 arg0);
 void func_0000143C(void *arg0);

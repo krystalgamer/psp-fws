@@ -2828,7 +2828,11 @@ s32 func_000064D0(s32 a, void *b, s32 type, u32 d, s32 *out);
 void func_0000644C(s32 arg0, s32 arg1);
 void func_00006484(M2C_UNK **arg0);
 s32 func_00006650(void *a, s32 *b, s32 c);
+#if FW_VERSION == 100
+s32 func_000066BC(const char *dirName, u8 *param, s32 *outNeeded);
+#else
 s32 func_000066BC(s32 arg0);
+#endif
 s32 func_0000671C(struct Unk_vt_func_0000671C_arg0 **arg0, s32 arg1);
 s32 func_000068E4(s32, s32);
 s32 func_00006934(s32);
