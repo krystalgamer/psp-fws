@@ -209,7 +209,90 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C2F38);
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011C6FC);
 #endif
 
-#if FW_VERSION < 270 || FW_VERSION == 282
+#if FW_VERSION == 100
+extern "C" s32 func_000C6134(s32) __attribute__((pure));
+struct Surf_C354C;
+extern "C" void func_000C354C(Surf_C354C *, s32);
+struct LinkNode_BA20;
+extern "C" void func_000C4758(s32, LinkNode_BA20 *);
+extern s32 D_0013BA30;
+
+enum ImageMode_11C7C0 { IM_11C7C0_0 = 0 };
+enum ImageOrder_11C7C0 { IO_11C7C0_0 = 0 };
+
+struct SemaLk_11C7C0 {
+    s32 *s;
+    SemaLk_11C7C0(s32 *p) : s(p) { sceKernelWaitSema(*s, 1, 0); }
+    ~SemaLk_11C7C0() { sceKernelSignalSema(*s, 1); }
+};
+
+struct SurfLink_11C7C0 {
+    SurfLink_11C7C0 *a;
+    SurfLink_11C7C0 *b;
+    SurfLink_11C7C0() { b = this; a = this; }
+};
+
+struct SurfClutPtr_11C7C0 {
+    s32 p;
+    SurfClutPtr_11C7C0() { ((void (*)(s32 *, s32))func_0000C344)(&p, 0); }
+};
+
+struct SurfClutPtr2_11C7C0 {
+    s32 p;
+    SurfClutPtr2_11C7C0() { ((void (*)(s32 *, s32))func_0000C89C)(&p, 0); }
+};
+
+struct SurfBase_11C7C0 {
+    s32 refCount;
+    const ImageMode_11C7C0 mode;
+    s32 bpp;
+    virtual ~SurfBase_11C7C0();
+    SurfBase_11C7C0(ImageMode_11C7C0 m) : refCount(0), mode(m) {
+        bpp = func_000C6134(m);
+    }
+};
+
+struct SurfObj_11C7C0 : public SurfBase_11C7C0, public SurfLink_11C7C0 {
+    s32 w;
+    s32 h;
+    ImageOrder_11C7C0 order;
+    bool swizzled;
+    u8 pad25[3];
+    s32 flags;
+    u8 pad2C[0x48 - 0x2C];
+    s32 numBuf;
+    u8 pad4C[0x58 - 0x4C];
+    void *buf;
+    u8 pad5C[0x6C - 0x5C];
+    SurfClutPtr_11C7C0 f6C;
+    SurfClutPtr2_11C7C0 f70;
+    void *pool;
+    virtual ~SurfObj_11C7C0();
+    SurfObj_11C7C0(s32 w_, s32 h_, ImageMode_11C7C0 mode_, ImageOrder_11C7C0 order_, bool swizzled_, s32 numBuf_, void *buf_, s32 stride_);
+};
+
+SurfObj_11C7C0::SurfObj_11C7C0(s32 w_, s32 h_, ImageMode_11C7C0 mode_, ImageOrder_11C7C0 order_, bool swizzled_, s32 numBuf_, void *buf_, s32 stride_)
+    : SurfBase_11C7C0(mode_),
+      SurfLink_11C7C0(),
+      w(w_),
+      h(h_),
+      order(order_),
+      swizzled(swizzled_),
+      flags((buf_ != 0) ? 2 : 0),
+      numBuf(numBuf_),
+      f6C(),
+      f70(),
+      pool(0)
+{
+    SemaLk_11C7C0 lk(&D_0013BA30);
+    func_000C354C((Surf_C354C *)this, stride_);
+    buf = buf_;
+    if (buf_ == 0) {
+        func_000C4758(1, 0);
+        func_0011DEA8((Unk_func_0011DEA8_0 *)this);
+    }
+}
+#elif FW_VERSION < 270 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011C7C0);
 
 INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf7SurfaceC1Eii9ImageMode10ImageOrderbiPvi);
@@ -1088,10 +1171,36 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C8ED0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C48D8);
-#endif
-
-#if FW_VERSION < 270 || FW_VERSION == 282
+extern "C" s32 func_000C5524(void *);
+extern s32 D_0013BA44;
+struct Node_11E6FC;
+extern Node_11E6FC D_0013BA3C;
+struct ClutNode_C48D8 {
+    ClutNode_C48D8 *next;
+    ClutNode_C48D8 *prev;
+    ClutNode_C48D8() { next = this; prev = this; }
+    void LinkBefore(ClutNode_C48D8 *head) {
+        next = head;
+        prev = head->prev;
+        head->prev->next = this;
+        head->prev = this;
+    }
+};
+struct ClutObj_C48D8 : public SurfBase_11C7C0, public ClutNode_C48D8 {
+    s32 count;
+    s32 f1C;
+    void *buf;
+    s32 f24;
+    virtual ~ClutObj_C48D8();
+    ClutObj_C48D8(ImageMode_11C7C0 m, void *b, s32 n);
+};
+ClutObj_C48D8::ClutObj_C48D8(ImageMode_11C7C0 m, void *b, s32 n)
+    : SurfBase_11C7C0(m), ClutNode_C48D8(), count(n), f1C(0), buf(b) {
+    f24 = func_000C5524(this);
+    SemaLk_11C7C0 lk(&D_0013BA44);
+    LinkBefore((ClutNode_C48D8 *)&D_0013BA3C);
+}
+#elif FW_VERSION < 270 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf11SurfaceCLUTC1E9ImageModePvi);
 #endif
 
