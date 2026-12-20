@@ -1962,7 +1962,120 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00061C48);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00099C68);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+struct Ev7B78 {
+    u32 unk0;
+    u32 unk4;
+    u32 unk8;
+    s32 unkC;
+};
+struct Dlg7B78 {
+    void **vt;
+    void *unk4;
+    u8 p8[8];
+    bool unk10;
+    u8 p11[3];
+    s32 unk14;
+    u8 unk18;
+    u8 p19[7];
+    void *unk20;
+};
+struct S_B3E0;
+extern "C" {
+void func_00007B40(void);
+void func_0000B3E0(S_B3E0 *, float);
+s32 func_0000C83C(void *);
+}
+
+#define VCALL_7B78(obj, off) (((void (*)(void *))(obj)->vt[(off) / 4])(obj))
+#define VCALL_R_7B78(obj, off) (((s32 (*)(void *))(obj)->vt[(off) / 4])(obj))
+
+#define OPEN_DLG_7B78(ptr) do { \
+    Dlg7B78 *p = (Dlg7B78 *)(ptr); \
+    if (p != 0) { \
+        if (p->unk10 == 0) { \
+            VCALL_7B78(p, 0x08); \
+            p->unk10 = 1; \
+            VCALL_7B78(p, 0x20); \
+        } \
+        if (p->unk18 != 0 && func_0000EF10((PageItemEFE4 *)p) == 0) { \
+            VCALL_7B78(p, 0x28); \
+            VCALL_7B78(p, 0x18); \
+        } \
+    } \
+} while (0)
+
+#define PAUSE_DLG_7B78(ptr) do { \
+    Dlg7B78 *p = (Dlg7B78 *)(ptr); \
+    if (p->unk10 != 0) { \
+        VCALL_7B78(p, 0x14); \
+        if (p->unk18 != 0 && func_0000EF10((PageItemEFE4 *)p) == 0) { \
+            Dlg7B78 *n = (Dlg7B78 *)func_0000EFE4((PageItemEFE4 *)p); \
+            if (n != 0 && func_0000EF10((PageItemEFE4 *)n) == 0) { \
+                VCALL_7B78(n, 0x28); \
+                VCALL_7B78(n, 0x18); \
+            } \
+        } \
+    } \
+} while (0)
+
+#define CLOSE_DLG_7B78(ptr) do { \
+    Dlg7B78 *p = (Dlg7B78 *)(ptr); \
+    if (p->unk10 != 0 && VCALL_R_7B78(p, 0x24) != 0) { \
+        VCALL_7B78(p, 0x0C); \
+        Dlg7B78 *n = 0; \
+        if (p->unk18 != 0 && func_0000EF10((PageItemEFE4 *)p) == 0) { \
+            n = (Dlg7B78 *)func_0000EFE4((PageItemEFE4 *)p); \
+        } \
+        p->unk10 = 0; \
+        p->unk14 = 0; \
+        if (n != 0 && func_0000EF10((PageItemEFE4 *)n) == 0) { \
+            VCALL_7B78(n, 0x28); \
+            VCALL_7B78(n, 0x18); \
+        } \
+    } \
+} while (0)
+
+extern "C" void func_00007B78(void *a0, Ev7B78 *ev) {
+    if (((ev->unk8 >> 8) & 0x80) != 0) {
+        return;
+    }
+    s32 code = ev->unkC;
+    if (D_00065FB8 == 0 || ((Dlg7B78 *)D_00065FB8)->unk4 == 0) {
+        return;
+    }
+    switch (code) {
+        case 0:
+            if (((Dlg7B78 *)D_00065FB8)->unk20 != 0) {
+                if (func_0000C83C(((Dlg7B78 *)D_00065FB8)->unk20) != 0) {
+                    CLOSE_DLG_7B78(D_00065FB8);
+                }
+                func_0000C9E8((s32)((Dlg7B78 *)D_00065FB8)->unk20, 1);
+            }
+            break;
+        case 1:
+            PAUSE_DLG_7B78(D_00065FB8);
+            func_00001ED0(0);
+            OPEN_DLG_7B78(D_00065FB0);
+            break;
+        case 2:
+            func_00007B40();
+            OPEN_DLG_7B78(D_00065FB4);
+            PAUSE_DLG_7B78(D_00065FB8);
+            func_00001ED0(0);
+            if (((Dlg7B78 *)D_00065FB8)->unk20 != 0) {
+                func_0000B3E0((S_B3E0 *)((Dlg7B78 *)D_00065FB8)->unk20, 200.0f);
+            }
+            break;
+    }
+}
+extern const s32 kVtblHdr_46560[2] = { 0, 0 };
+#undef VCALL_7B78
+#undef VCALL_R_7B78
+#undef OPEN_DLG_7B78
+#undef PAUSE_DLG_7B78
+#undef CLOSE_DLG_7B78
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00007B78);
 #endif
 
@@ -6514,7 +6627,143 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062640);
 #if FW_VERSION < 300
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062670);
 
+#if FW_VERSION == 100
+struct SurfObjF630 {
+    virtual void v00();
+    virtual void v04();
+    s32 refcnt;
+    s32 mode08;
+    u8 pad0C[0xC];
+    s32 w18;
+    s32 h1C;
+    s32 order20;
+};
+struct RCPtrF630 {
+    bool ok() const { return p != 0; }
+    SurfObjF630 *p;
+    RCPtrF630(SurfObjF630 *q) { func_00002868((s32 *)this, (s32)q); }
+    RCPtrF630(s32 *src) { func_0000D428((s32 *)this, src); }
+    ~RCPtrF630() {
+        if (p != 0) {
+            if (--p->refcnt <= 0) {
+                p->v04();
+            }
+        }
+    }
+};
+struct ViewF630 {
+    u8 pad0[0x1B4];
+    paf::SurfacePool *pool1B4;
+};
+struct WidgetF630 : public paf::PhWidget {
+    void SetSize(const vec4 &sz) {
+        ((void (*)(paf::PhWidget *, const vec4 &))(*(void ***)this)[0x58 / 4])(this, sz);
+    }
+    void SetTex(const RCPtrF630 &rc, s32 slot) {
+        ((void (*)(paf::PhWidget *, const RCPtrF630 &, s32))(*(void ***)this)[0xA8 / 4])(this, rc, slot);
+    }
+};
+struct SelfF630 {
+    u8 pad0[4];
+    ViewF630 *view04;
+    u8 pad8[0xC];
+    paf::PhWidget *root14;
+    u8 pad18[8];
+    s32 f20;
+    WidgetF630 *plane24;
+    paf::PhWidget *degrade28;
+    void *obj2C;
+    void *obj30;
+    bool b34;
+    bool b35;
+    bool b36;
+    bool b37;
+    bool b38;
+};
+struct EvF82C;
+struct EvF9D4;
+struct WidgetD448;
+extern "C" {
+extern const float D_00062728;
+extern const float D_0006272C;
+extern const float D_00062730;
+void func_0000D518(WidgetD448 *, paf::PhWidget *, paf::PhAppear *);
+void func_0002031C(s32, s32, s32);
+void *func_00019DB8(s32, s32);
+void func_0000F82C(void *, EvF82C *);
+void func_0000F9D4(void *, EvF9D4 *);
+void func_0000D200(void);
+void func_0000D2A4(void);
+}
+
+extern const char kVideoPlaneDegrade_F630[] = "video_plane_degrade";
+extern const char kVideoPlane_F630[] = "videoPlane";
+
+extern "C" void func_0000F630(SelfF630 *self) {
+    self->b34 = false;
+    self->b35 = false;
+    self->b36 = false;
+    self->b37 = false;
+    self->b38 = false;
+    WidgetF630 *plane = (WidgetF630 *)operator new(0x350);
+    func_0000D518((WidgetD448 *)plane, self->root14, 0);
+    self->plane24 = plane;
+    if (__builtin_expect(plane != 0, 0)) {
+        ((VStr *)((u8 *)plane + 4))->Assign(kVideoPlane_F630);
+        vec4 sz;
+        sz.x = D_00062728;
+        sz.y = D_0006272C;
+        sz.z = 0.0f;
+        sz.w = D_00062730;
+        WidgetF630 *p = self->plane24;
+        p->SetSize(sz);
+        p->KillTimerCB(0x1000004);
+        self->plane24->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000F82C, self);
+        self->plane24->SetCallBack(0x10002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000F9D4, self);
+        self->plane24->SetCallBack(0x80001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000FB04, self);
+        self->plane24->SetCallBack(0x80002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000D200, self);
+        self->plane24->SetCallBack(0x80003, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000D2A4, self);
+        {
+            RCPtrF630 nullRc((SurfObjF630 *)0);
+            self->plane24->SetTex(nullRc, 1);
+        }
+        paf::PhScene *scene = (self->root14 != 0 && self->root14->vIsInherit(paf::PhScene::WidgetType())) ? (paf::PhScene *)self->root14 : 0;
+        if (scene != 0) {
+            void *cam = scene->GetCamera(0);
+            RCPtrF630 camSurf((s32 *)((u8 *)cam + 0x454));
+            if (camSurf.ok()) {
+                paf::Surface *s = (paf::Surface *)operator new(0x78);
+                ::new (s) paf::Surface(self->view04->pool1B4, camSurf.p->w18, camSurf.p->h1C, (ImageMode)camSurf.p->mode08, (ImageOrder)camSurf.p->order20, true, 1);
+                RCPtrF630 rc((SurfObjF630 *)s);
+                self->plane24->SetTex(rc, 2);
+            }
+        }
+    }
+    void *obj2C = operator new(0x350);
+    func_0002031C((s32)obj2C, (s32)self->root14, 0);
+    self->obj2C = obj2C;
+    if (obj2C != 0) {
+        *(s32 *)((u8 *)obj2C + 0x344) = self->f20;
+    }
+    paf::PhWidget *deg = self->root14->FindChild(kVideoPlaneDegrade_F630, 0);
+    self->degrade28 = deg;
+    if (__builtin_expect(deg != 0, 0)) {
+        (*(paf::PhWidget **)((u8 *)deg + 0x1CC))->ReorderChildren(deg, 0, 0x20);
+        paf::PhWidget *d = self->degrade28;
+        *((u8 *)d + 0x1FE) = 0;
+        *((u8 *)d + 0x1FF) = 0;
+        d->UpdateCameras();
+    }
+    func_0000D3AC((Obj0D3AC *)self, 0);
+    if (self->f20 != 0) {
+        self->obj30 = func_00019DB8((s32)self->root14, self->f20);
+    } else {
+        self->obj30 = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000F630);
+#endif
 
 #if FW_VERSION == 100
 struct EvF82C { s32 w0; u32 w4; u8 b8; u8 b9; u8 bA; u8 bB; };

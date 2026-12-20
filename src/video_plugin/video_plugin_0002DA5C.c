@@ -3583,7 +3583,91 @@ s32 func_000349A0(void *arg0) {
     return 1;
 }
 
+#if FW_VERSION == 100
+struct RCPtr349AC {
+    bool ok() const { return ptr != 0; }
+    paf::Surface *ptr;
+    ~RCPtr349AC() {
+        if (ptr != 0) {
+            if (--((s32 *)ptr)[1] <= 0) {
+                ((void (*)(void *))(*(void ***)ptr)[1])(ptr);
+            }
+        }
+    }
+};
+
+struct PoolHost349AC {
+    u8 pad0[0x1B4];
+    paf::SurfacePool *pool1B4;
+};
+
+struct PlaneVt349AC {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68();
+    virtual s32 v6C(s32, s32);
+    virtual s32 v70(s32, float);
+    virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4();
+    virtual s32 vA8(void *, s32);
+};
+
+struct Obj349AC {
+    void *vt;
+    PoolHost349AC *f04;
+    u8 pad08[0xC];
+    paf::PhWidget *w14;
+    u8 pad18[8];
+    RCPtr349AC surf20;
+};
+
+extern "C" void *_Znwj(u32);
+
+extern "C" void func_000349AC(Obj349AC *self) {
+    paf::PhScene *scene = (self->w14 != 0 && ((s32 (*)(void *, const char *))(*(void ***)self->w14)[0])(self->w14, paf::PhScene::WidgetType()))
+                          ? (paf::PhScene *)self->w14 : 0;
+    if (scene == 0) {
+        return;
+    }
+    void *cam = scene->GetCamera(0);
+    RCPtr349AC surf;
+    func_00004B8C((s32 *)&surf, (s32 *)((char *)cam + 0x454));
+    RCPtr349AC *rc = &self->surf20;
+    if (!rc->ok()) {
+        paf::Surface *ns = (paf::Surface *)_Znwj(0x78);
+        _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
+            ns,
+            self->f04->pool1B4,
+            ((s32 *)surf.ptr)[6],
+            ((s32 *)surf.ptr)[7],
+            ((s32 *)surf.ptr)[2],
+            2,
+            true,
+            1
+        );
+        func_00004FD4((s32)rc, (s32)ns);
+    }
+    paf::Surface *s = rc->ptr;
+    if (rc->ok() && surf.ptr != 0) {
+        s->Copy(0, *(const paf::SurfaceRCPtr<paf::Surface> *)&surf, surf.ptr->GetActivePage((paf::Surface::PageMode)0));
+    }
+    PlaneVt349AC *plane = (PlaneVt349AC *)self->w14->FindChild("video_screen_capture_plane", 0);
+    if (plane != 0 && self->surf20.ok()) {
+        plane->vA8(rc, 0);
+        plane->v6C(7, 0x10);
+        plane->v70(0x14, 0.3f);
+    }
+}
+extern const s32 kVtblHdr_44DE8[2] = { 0, 0 };
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000349AC);
+#endif
 
 extern "C" void func_00034B74(s32 a0) {
     s32 *o = (s32 *)D_00046374;
@@ -3779,7 +3863,25 @@ Class_00044E58::~Class_00044E58() {
     D_0004637C = 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000351A8);
+extern "C" {
+extern const char D_00044E70[];
+extern const char D_00044E80[];
+extern const char D_00044E90[];
+extern const char D_00044EA0[];
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000352C8);
+Class_00044EB8::Class_00044EB8()
+    : Class_00043FD0((M2C_UNK)D_00044E80, (M2C_UNK)D_00044E70),
+      m44(D_00044E90), m108((void *)m68, 4, 0x28), m128(D_00044EA0) {
+    f5C = 1;
+    f64 = &f60;
+    f4C = 0;
+    f50 = 0;
+    f54 = 0;
+    f3C = 0;
+    f60 = 0;
+    for (s32 i = 0; i < 4; i++) {
+        m68[i].f10 = 0;
+    }
+}
 #endif

@@ -2907,10 +2907,62 @@ void func_000105D0(void) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" {
+extern paf::View *D_00045A7C;
+void func_00006AD4(void *, void *, void *, s32, s32);
+}
+
+struct Obj6AD4 {
+    u8 pad[0xB0];
+    Obj6AD4(paf::View *v, void *player, s32 plane, s32 core) {
+        func_00006AD4(this, v, player, plane, core);
+    }
+};
+
+extern const char kFailed10608[0x24];
+
+extern "C" s32 func_00010608(s32 arg0) {
+    paf::View *view = (paf::View *)arg0;
+    D_00045A7C = view;
+    if (M2C_FIELD(view, s32 *, 0x50) != 0) {
+        M2C_FIELD(view, void **, 0x1D4) = (void *)func_000103C8;
+        M2C_FIELD(view, void **, 0x1D8) = (void *)func_00010550;
+        M2C_FIELD(view, void **, 0x1DC) = (void *)func_000105D0;
+        D_00045A80 = (void *)func_0000FE78(arg0);
+        s32 v;
+        {
+            paf::View::Argument a = view->GetArg("video_player");
+            v = a;
+            ((Str_00001834 *)a.str)->~Str_00001834();
+        }
+        D_00045A84 = (void *)v;
+        s32 core;
+        {
+            paf::View::Argument a = view->GetArg("video_core");
+            v = a;
+            ((Str_00001834 *)a.str)->~Str_00001834();
+        }
+        core = v;
+        {
+            paf::View::Argument a = view->GetArg("video_plane");
+            v = a;
+            ((Str_00001834 *)a.str)->~Str_00001834();
+        }
+        D_00045A8C = (s32)new Obj6AD4(view, D_00045A84, v, core);
+        D_00045A88 = D_00045A78;
+        D_00045A94 = 0;
+    } else {
+        sce_paf_private_printf(kFailed10608);
+    }
+}
+extern const char kFailed10608[0x24] = "Failed to load resource!!\n";
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010608);
+extern s32 D_00045A7C;
+#endif
 
 extern "C" void func_000107FC(s32);
-extern s32 D_00045A7C;
 struct VX107 { virtual ~VX107(); };
 
 extern "C" void func_00010768(void) {

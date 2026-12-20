@@ -1011,7 +1011,51 @@ extern "C" s32 func_00009290(const PSJSContext &ctx, const Val9290 &selfVal, s32
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009290);
 #endif
 
+#if FW_VERSION == 100
+extern char PRX_ZERO;
+struct psjsstring_impl {
+    s32 refCount;
+    s32 len;
+    const u16 *str;
+    void DecRef();
+};
+struct psjsstring {
+    psjsstring_impl *impl;
+    ~psjsstring() { if (impl) impl->DecRef(); }
+    s32 length() const { return impl ? impl->len : 0; }
+    const u16 *c_str() const { return impl ? impl->str : (const u16 *)&PRX_ZERO; }
+};
+extern "C" psjsstring _ZNK9PSJSValue8ToStringEv(const void *);
+
+extern "C" s32 func_00009360(const PSJSContext &ctx, const Val9290 &selfVal, s32 a2, s32 argc, Val9290 *argv, void *retVal) {
+    if (!_ZNK9PSJSValue7IsClassEPKt(&selfVal, (const u16 *)&D_00041338)) {
+        _ZN9PSJSValueaSEP13PSJSValueImpl(retVal, _Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc(ctx, PSJS_EX_5, "Controller.prototype.changeResource()"));
+        return 0;
+    }
+    Obj9290 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+    if (obj->p20->bAC) {
+        _ZN9PSJSValueaSEP13PSJSValueImpl(retVal, _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextb(ctx, false));
+        return 1;
+    }
+    bool res = false;
+    if (argc > 0) {
+        psjsstring s = _ZNK9PSJSValue8ToStringEv(&argv[0]);
+        if (s.length() == 8) {
+            char buf[9];
+            const u16 *src = s.c_str();
+            for (s32 i = 0; i < 8; i++) {
+                buf[i] = (char)src[i];
+            }
+            buf[8] = 0;
+            res = ((bool (*)(void *, const char *))func_00007BDC)(obj->p20, buf);
+        }
+    }
+    _ZN9PSJSValueaSEP13PSJSValueImpl(retVal, _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextb(ctx, res));
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009360);
+#endif
 
 extern "C" void _ZN13PSJSValueImpl6DecRefEv(s32);
 extern "C" void _ZN10PSJSObjectdlEPv(void *);
@@ -1354,7 +1398,94 @@ void func_00009E8C(void *arg0, s32 arg1) {
     }
 }
 
+#if FW_VERSION == 100
+struct Obj9EA4 : public paf::PhHandler {
+    u8 pad[0x1D0 - sizeof(paf::PhHandler)];
+    paf::PhScene *scene;
+    u8 pad2[0x33C - 0x1D4];
+    s32 mode;
+    u8 flag340;
+    u8 pad3[3];
+    s32 unk344;
+};
+
+extern "C" void func_00009EA4(void *self_, u32 w_in, u32 h_in, u32 aspect) {
+    Obj9EA4 *self = (Obj9EA4 *)self_;
+    u32 w = 0;
+    u32 h = 0;
+    switch (aspect) {
+        case 3:
+            if (h_in == 480 && w_in == 720) {
+                w = 360; h = 270; self->unk344 = 0;
+            } else if (h_in == 240 && w_in == 352) {
+                w = 360; h = 270; self->unk344 = 1;
+            } else {
+                self->mode = 0;
+            }
+            break;
+        case 5:
+            if (__builtin_expect(h_in == 480 && w_in == 720, 1)) {
+                w = 480; h = 270; self->unk344 = 2;
+            } else if (h_in == 240 && w_in == 352) {
+                w = 480; h = 270; self->unk344 = 3;
+            } else {
+                self->mode = 0;
+            }
+            break;
+        case 7:
+            if (h_in == 480 && w_in == 352) {
+                w = 360; h = 270; self->unk344 = 0;
+            } else {
+                self->mode = 0;
+            }
+            break;
+        case 9:
+            if (h_in == 480 && w_in == 352) {
+                w = 480; h = 270; self->unk344 = 2;
+            } else {
+                self->mode = 0;
+            }
+            break;
+        default:
+            self->mode = 0;
+            break;
+    }
+    float vw, vh;
+    switch (self->mode) {
+        case 1:
+            vw = (float)(w * 480) / 480.0f;
+            vh = (float)(w * 272) / 480.0f;
+            break;
+        case 2:
+            vw = (float)(w * 480) / 480.0f;
+            vh = 272.0f;
+            break;
+        case 3:
+            if (h >= h_in) {
+                vw = (float)(h * 480) / (float)h_in;
+                vh = (float)(h * 272) / (float)h_in;
+            } else {
+                vw = 480.0f; vh = 272.0f;
+            }
+            break;
+        case 0:
+        default:
+            vw = 480.0f; vh = 272.0f;
+            break;
+    }
+    paf::PhCamera *cam = (paf::PhCamera *)self->scene->GetCamera(0);
+    if (__builtin_expect(cam != 0, 1)) {
+        cam->SetVirtualScreen(vw, vh, -1.0f);
+        paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+        *(s32 *)((u8 *)&ev + 0xC) = (s32)vw;
+        *(s32 *)((u8 *)&ev + 0x10) = (s32)vh;
+        self->DoCallBack(0x80004, &ev);
+    }
+    self->flag340 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009EA4);
+#endif
 
 s32 func_0000A21C(void *arg0) {
     s32 temp_a1;

@@ -680,6 +680,16 @@ public:
     Class_00044158 m18;
     s32 pad1C;
     Cp_paf() {}
+    Cp_paf(void *b, u32 n, s32 sz) {
+        char *c = (char *)b;
+        base = c;
+        char **arr = (char **) sce_paf_private_malloc(n * 4);
+        p = arr;
+        for (u32 i = 0; i < n; i++) { arr[i] = c; c += sz; }
+        e8 = 0;
+        eC = n;
+        e14 = sz;
+    }
     Cp_paf(char *b, u32 n, s32 sz) {
         base = b;
         char **arr = (char **) sce_paf_private_malloc(n * 4);
@@ -716,15 +726,33 @@ public:
 
 class Class_00044EB8 : public Class_00043FD0, public Class_00043FF0 {
 public:
-    u8 pad3C[8];
+    struct Slot {
+        u8 pad0[0x10];
+        s32 f10;
+        u8 pad14[0x14];
+    };
+    s32 f3C;
+    s32 pad40;
     struct W8 {
         Class_00044158 b;
         s32 p;
+        W8() {}
+        W8(const char *s) : b(s) {}
     };
     W8 m44;
-    u8 pad4C[0x108 - 0x4C];
+    bool f4C;
+    u8 pad4D[3];
+    s32 f50;
+    s32 f54;
+    s32 pad58;
+    bool f5C;
+    u8 pad5D[3];
+    s32 f60;
+    s32 *f64;
+    Slot m68[4];
     Cp_paf m108;
     Cx_00043A98 m128;
+    Class_00044EB8();
     virtual ~Class_00044EB8();
     virtual void v5();
     virtual void v6();
@@ -3103,7 +3131,11 @@ void func_00009C0C(s32 **arg0);
 void func_00009C5C(s32 **arg0);
 void func_00009E84(void *arg0, s32 arg1);
 void func_00009E8C(void *arg0, s32 arg1);
+#if FW_VERSION == 100
+void func_00009EA4(void *, u32, u32, u32);
+#else
 s32 func_00009EA4(s32);
+#endif
 s32 func_0000A21C(void *arg0);
 void func_0000A340(s32 **arg0);
 void func_0000A350(s32 **arg0);
