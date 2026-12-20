@@ -1491,6 +1491,249 @@ int paf::View::Find(char const *name) {
 INCLUDE_ASM("nonmatchings/paf", func_00002F54);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+extern char D_0016E664[];
+extern char D_0016E66C[];
+extern char D_0016E69C[];
+s32 func_00033C8C(void *, const char *, void **, u32 *);
+s32 func_00009768(void *, void *, u32);
+void func_0000BD1C(char *);
+void func_0000BCAC(char *);
+void func_0000BC3C(char *);
+s32 func_0000B5AC(void *, s32);
+s32 func_00035D24(void *, s32, s32, void **, u32 *);
+s32 func_00035E4C(void *, void **);
+paf::SurfaceRCPtr<paf::Surface> func_0000AA2C(const paf::View *, s32);
+}
+
+template <class T>
+struct Alloc2890 {
+    Alloc2890() {}
+    ~Alloc2890() {}
+};
+
+struct ViewArg_2890 {
+    u8 f00[0x0C];
+    u8 f0C[0x0C];
+    u32 f18;
+    u32 f1C;
+    u32 f20;
+    void *f24;
+    s32 f28;
+    u32 f2C;
+    void *f30;
+    u32 f34;
+    s32 f38;
+    paf::SurfacePool *f3C;
+    u8 f40[0x0C];
+    u32 f4C;
+};
+
+struct Str_2890 {
+    void *vt;
+    u32 f04;
+    u32 f08;
+    Str_2890(const void *src) : vt(&D_001ABCF0), f04(0) {
+        ((s32 (*)(s32, s32))func_00002AE4)((s32)this, (s32)src);
+    }
+};
+
+struct View_2890 {
+    u8 f00;
+    u8 pad01[3];
+    u8 f04[0x0C];
+    u8 f10[0x0C];
+    u32 cb1C;
+    u32 f20;
+    u32 f24;
+    void *f28;
+    u8 f2C[0x0C];
+    u8 f38[0x0C];
+    u8 f44[0x0C];
+    void *res;
+    u32 f54, f58, f5C;
+    u32 f60[12];
+    u32 f90[22];
+    u32 fE8;
+    u32 fEC, fF0, fF4;
+    u32 fF8[37];
+    u8 f18C[0x0C];
+    u8 f198[0x0C];
+    u8 f1A4[0x0C];
+    void *poolMem;
+    paf::SurfacePool *pool;
+    u8 f1B8[0x0C];
+    u32 f1C4;
+    void *f1C8;
+    u32 f1CC;
+    u8 f1D0;
+    u8 pad1D1[3];
+    void *f1D4, *f1D8, *f1DC;
+    void *f1E0;
+
+    View_2890(const ViewArg_2890 *arg);
+};
+
+View_2890::View_2890(const ViewArg_2890 *arg) {
+    f00 = 0;
+    new (&f04) Str_2890(&arg->f00);
+    new (&f10) Str_2890(&arg->f0C);
+    f28 = NULL;
+    cb1C = arg->f18;
+    f20 = arg->f1C;
+    f24 = arg->f20;
+    ((void (*)(void *, const Alloc2890<int> &))func_0000C29C)(&f2C, Alloc2890<int>());
+    ((void (*)(void *, const Alloc2890<short> &))func_0000C2D4)(&f38, Alloc2890<short>());
+    ((void (*)(void *, const Alloc2890<char> &))func_0000C30C)(&f44, Alloc2890<char>());
+    res = NULL;
+    f54 = 0;
+    f58 = 0;
+    f5C = 0;
+    ((void (*)(void *, s32))func_0000C344)(&f60[0], 0);
+    ((void (*)(void *, s32))func_0000C344)(&f60[1], 0);
+    ((void (*)(void *, s32))func_0000C344)(&f60[2], 0);
+    ((void (*)(void *, s32))func_0000C344)(&f60[3], 0);
+    ((void (*)(void *, s32))func_0000C344)(&f60[4], 0);
+    ((void (*)(void *, s32))func_0000C344)(&f60[5], 0);
+    ((void (*)(void *, s32))func_0000C344)(&f60[6], 0);
+    ((void (*)(void *, s32))func_0000C344)(&f60[7], 0);
+    ((void (*)(void *, s32))func_0000C344)(&f60[8], 0);
+    ((void (*)(void *, s32))func_0000C344)(&f60[9], 0);
+    ((void (*)(void *, s32))func_0000C344)(&f60[10], 0);
+    ((void (*)(void *, s32))func_0000C344)(&f60[11], 0);
+    f90[0] = 0; f90[1] = 0; f90[2] = 0; f90[3] = 0;
+    f90[4] = 0; f90[5] = 0; f90[6] = 0; f90[7] = 0;
+    f90[8] = 0; f90[9] = 0; f90[10] = 0; f90[11] = 0;
+    f90[12] = 0; f90[13] = 0; f90[14] = 0; f90[15] = 0;
+    f90[16] = 0; f90[17] = 0; f90[18] = 0; f90[19] = 0;
+    f90[20] = 0; f90[21] = 0;
+    ((void (*)(void *))func_0001B1D4)(&fE8);
+    fEC = 0;
+    fF0 = 0;
+    fF8[0] = 0; fF8[1] = 0; fF8[2] = 0; fF8[3] = 0;
+    fF8[4] = 0; fF8[5] = 0; fF8[6] = 0; fF8[7] = 0;
+    fF8[8] = 0; fF8[9] = 0; fF8[10] = 0; fF8[11] = 0;
+    fF8[12] = 0; fF8[13] = 0; fF8[14] = 0; fF8[15] = 0;
+    fF8[16] = 0; fF8[17] = 0; fF8[18] = 0; fF8[19] = 0;
+    fF8[20] = 0; fF8[21] = 0; fF8[22] = 0; fF8[23] = 0;
+    fF8[24] = 0; fF8[25] = 0; fF8[26] = 0; fF8[27] = 0;
+    fF8[28] = 0; fF8[29] = 0; fF8[30] = 0; fF8[31] = 0;
+    fF8[32] = 0; fF8[33] = 0; fF8[34] = 0; fF8[35] = 0;
+    fF8[36] = 0;
+    ((void (*)(void *, const Alloc2890<long> &))func_0000C364)(&f18C, Alloc2890<long>());
+    ((void (*)(void *, const Alloc2890<long> &))func_0000C364)(&f198, Alloc2890<long>());
+    ((void (*)(void *, const Alloc2890<long> &))func_0000C364)(&f1A4, Alloc2890<long>());
+    poolMem = NULL;
+    pool = NULL;
+    ((void (*)(void *, const void *))func_00001BE0)(&f1B8, &arg->f40);
+    f1C4 = arg->f4C;
+    f1E0 = arg->f30;
+    f1C8 = NULL;
+    f1CC = arg->f34;
+    f1D0 = 1;
+    f1D4 = 0;
+    f1D8 = 0;
+    f1DC = 0;
+
+    s32 poolSize = arg->f38;
+    if (poolSize != 0) {
+        poolMem = sce_paf_private_memalign(16, poolSize);
+        paf::SurfacePool *sp = (paf::SurfacePool *)::operator new(0x1C);
+        new (sp) paf::SurfacePool(poolMem, poolSize, NULL);
+        pool = sp;
+    } else if (arg->f3C != NULL) {
+        pool = arg->f3C;
+    } else {
+        pool = *(paf::SurfacePool **)((u8 *)D_001A4E1C + 0x24);
+    }
+
+    if (f1E0 != NULL) {
+        s32 err = func_00035E4C(f1E0, &res);
+        if (err != 0) {
+            sce_paf_private_printf(D_0016E69C, err);
+        }
+    } else if (arg->f28 != 0) {
+        u32 tmp50;
+        s32 err = func_00035D24(arg->f24, 1, 0, &res, &tmp50);
+        if (err != 0) {
+            sce_paf_private_printf(D_0016E66C, arg->f24, err);
+        }
+    }
+
+    if (res != NULL) {
+        func_0000BD1C((char *)this);
+        if (res != NULL) {
+            func_0000BCAC((char *)this);
+            void *tbl;
+            if (PAF_Resource_DOMGetNodeTable((s32)res, 0x500, (s32 *)&tbl) == 0) {
+                void *nd;
+                PAF_Resource_DOMGetNodeFirstChild((s32)tbl, (s32)&nd);
+                while (nd != NULL) {
+                    func_0000B5AC(this, (s32)nd);
+                    PAF_Resource_DOMGetNodeNext((s32)nd, (s32 *)&nd);
+                }
+            }
+            ((void (*)(void *))func_0000C174)(this);
+        }
+        if (res != NULL && (f1C4 & 0xC) == 0xC) {
+            func_0000BC3C((char *)this);
+            void *tbl;
+            if (PAF_Resource_DOMGetNodeTable((s32)res, 0x400, (s32 *)&tbl) == 0) {
+                void *nd;
+                PAF_Resource_DOMGetNodeFirstChild((s32)tbl, (s32)&nd);
+                while (nd != NULL) {
+                    func_0000AA2C((const paf::View *)this, (s32)nd);
+                    PAF_Resource_DOMGetNodeNext((s32)nd, (s32 *)&nd);
+                }
+            }
+            ((void (*)(void *))func_0000C0A0)(this);
+            ((void (*)(void *))func_00041424)(res);
+        }
+        if (res != NULL) {
+            void *tbl;
+            if (PAF_Resource_DOMGetNodeTable((s32)res, 0x600, (s32 *)&tbl) == 0) {
+                void *nd;
+                PAF_Resource_DOMGetNodeFirstChild((s32)tbl, (s32)&nd);
+                PAF_Resource_DOMGetNodeFirstChild((s32)tbl, (s32)&nd);
+                while (nd != NULL) {
+                    *(void **)func_0003F340(nd) = this;
+                    PAF_Resource_DOMGetNodeNext((s32)nd, (s32 *)&nd);
+                }
+            }
+        }
+        if (res != NULL) {
+            void *tbl;
+            if (PAF_Resource_DOMGetNodeTable((s32)res, 0x900, (s32 *)&tbl) == 0) {
+                void *nd;
+                PAF_Resource_DOMGetNodeFirstChild((s32)tbl, (s32)&nd);
+                while (nd != NULL) {
+                    *(void **)func_0003F340(nd) = this;
+                    PAF_Resource_DOMGetNodeNext((s32)nd, (s32 *)&nd);
+                }
+            }
+        }
+    }
+
+    int hasJs = 0;
+    if (res != NULL) {
+        void *jsData;
+        u32 jsSize;
+        if (func_00033C8C(res, D_0016E664, &jsData, &jsSize) == 0) {
+            if (func_00009768(this, jsData, jsSize) != 0) {
+                hasJs = 1;
+            }
+        }
+    }
+    if (cb1C != 0) {
+        ((void (*)(void *))cb1C)(this);
+    }
+    if (hasJs) {
+        ((void (*)(void *))func_0000A6DC)(this);
+    }
+    f00 = 1;
+}
+#else
 #if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf", func_00002890);
 #endif
@@ -1501,6 +1744,7 @@ INCLUDE_ASM("nonmatchings/paf", func_000031F4);
 
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf", func_00002EBC);
+#endif
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
