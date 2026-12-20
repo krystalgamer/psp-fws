@@ -487,7 +487,133 @@ s32 func_00001BF0(SceMSstorDev *dev) {
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00001BF0);
 #endif
 
+#if FW_VERSION == 100
+typedef struct {
+    s32 v[6];
+} MsFatSectors;
+
+typedef struct {
+    u8 v[6][16];
+} MsPartTable;
+
+extern const MsFatSectors D_00009194;
+extern const MsPartTable D_000091AC;
+
+#define MS_LE16(p) ((p)[0] | ((p)[1] << 8))
+#define MS_LE32(p) ((p)[0] | ((p)[1] << 8) | ((p)[2] << 16) | ((p)[3] << 24))
+
+s32 func_00001F78(SceMSstorDev *dev) {
+    MsFatSectors fatSec = D_00009194;
+    MsPartTable partTbl = D_000091AC;
+    s32 numBlocks;
+    s32 blockSize;
+    s32 idx;
+    u8 *buf;
+    s32 ret;
+    s32 partStart;
+    s32 partSize;
+
+    numBlocks = (dev->boot[0x1A4] << 8) | dev->boot[0x1A5];
+    blockSize = (dev->boot[0x1A2] << 8) | dev->boot[0x1A3];
+    dev->partStart = 0;
+    dev->unk4E64 = 0;
+    buf = (u8 *)dev->workArea;
+
+    numBlocks >>= 10;
+    idx = 0;
+    while (numBlocks != 0) {
+        numBlocks >>= 1;
+        idx++;
+    }
+    idx += (blockSize == 0x10);
+
+    ret = func_00003CA4(dev, 0, 1, buf);
+    if (ret != 0) {
+        return ret;
+    }
+
+    if (buf[0x1FE] != 0x55 || buf[0x1FF] != 0xAA) {
+        return -15;
+    }
+
+    partStart = MS_LE32(buf + 0x1C6);
+    if (partStart < 2 || partStart >= (s32)func_00003298(dev)) {
+        return -15;
+    }
+
+    partSize = MS_LE32(buf + 0x1CA);
+    if (partStart + partSize > (s32)func_00003298(dev) || partStart >= partSize) {
+        return -15;
+    }
+
+    dev->unk4E64 |= 7;
+
+    if (partTbl.v[idx][0] != buf[0x1BE]) dev->unk4E64 &= ~4;
+    if (partTbl.v[idx][1] != buf[0x1BF]) dev->unk4E64 &= ~4;
+    if (partTbl.v[idx][2] != buf[0x1C0]) dev->unk4E64 &= ~4;
+    if (partTbl.v[idx][3] != buf[0x1C1]) dev->unk4E64 &= ~4;
+    if (partTbl.v[idx][4] != buf[0x1C2]) dev->unk4E64 &= ~4;
+    if (partTbl.v[idx][5] != buf[0x1C3]) dev->unk4E64 &= ~4;
+    if (partTbl.v[idx][6] != buf[0x1C4]) dev->unk4E64 &= ~4;
+    if (partTbl.v[idx][7] != buf[0x1C5]) dev->unk4E64 &= ~4;
+
+    if (MS_LE32(partTbl.v[idx] + 8) != (partStart = MS_LE32(buf + 0x1C6))) dev->unk4E64 &= ~4;
+    if (MS_LE32(partTbl.v[idx] + 12) != (partSize = MS_LE32(buf + 0x1CA))) dev->unk4E64 &= ~4;
+
+    if (buf[0x1FE] != 0x55 || buf[0x1FF] != 0xAA) {
+        dev->unk4E64 &= ~4;
+    }
+
+    if (func_00003CA4(dev, partStart, 1, buf) != 0) {
+        dev->unk4E64 &= ~4;
+        return -15;
+    }
+
+    dev->partStart = partStart;
+    dev->unk4E64 |= 8;
+
+    if (MS_LE16(buf + 0xB) != 0x200) dev->unk4E64 &= ~8;
+    if ((blockSize << 1) != buf[0xD]) dev->unk4E64 &= ~8;
+    if (MS_LE16(buf + 0xE) != 1) dev->unk4E64 &= ~8;
+    if (buf[0x10] != 2) dev->unk4E64 &= ~8;
+    if (MS_LE16(buf + 0x11) != 0x200) dev->unk4E64 &= ~8;
+
+    {
+        s32 val = MS_LE16(buf + 0x13);
+        s32 expected = 0;
+        if (idx < 4) {
+            expected = MS_LE32(partTbl.v[idx] + 12);
+        }
+        if (expected != val) dev->unk4E64 &= ~8;
+    }
+
+    if (buf[0x15] != 0xF8) dev->unk4E64 &= ~8;
+    {
+        s32 val = MS_LE16(buf + 0x16);
+        if (fatSec.v[idx] != val) dev->unk4E64 &= ~8;
+    }
+    if (MS_LE32(partTbl.v[idx] + 8) != MS_LE32(buf + 0x1C)) dev->unk4E64 &= ~8;
+
+    {
+        s32 val = MS_LE32(buf + 0x20);
+        s32 expected = 0;
+        if (idx >= 4) {
+            expected = MS_LE32(partTbl.v[idx] + 12);
+        }
+        if (expected != val) dev->unk4E64 &= ~8;
+    }
+
+    if (buf[0x1FE] != 0x55 || buf[0x1FF] != 0xAA) {
+        dev->unk4E64 &= ~8;
+    }
+
+    return 0;
+}
+#undef MS_LE16
+#undef MS_LE32
+#else
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00001F78);
+#endif
 
 s32 func_0000263C(SceMSstorDev *dev, u32 block) {
     s32 n;
@@ -664,7 +790,262 @@ INCLUDE_RODATA("nonmatchings/msstor_0015A0", D_0000920C);
 INCLUDE_RODATA("nonmatchings/msstor_0015A0", D_00009214);
 #endif
 
+#if FW_VERSION == 100
+typedef struct {
+    u8 v[6];
+} MsByte6;
+
+extern const MsByte6 D_00008170;
+extern const MsByte6 D_00008178;
+
+s32 func_00002A54(SceMSstorDev *dev, s32 fullFormat) {
+    MsPartTable partTbl = D_000091AC;
+    MsByte6 fatSecTbl;
+    MsByte6 headTbl;
+    u8 extra[4];
+    u8 badFlag;
+    s32 numBlocks;
+    s32 blockSize;
+    s32 partStart;
+    u8 *buf;
+    s32 numSegs;
+    s32 ret;
+    s32 i, j;
+    s32 idx;
+    s32 isFat12;
+    s32 secPerFat;
+    s32 numFats;
+
+    numBlocks = (dev->boot[0x1A4] << 8) | dev->boot[0x1A5];
+    fatSecTbl = D_00008170;
+    blockSize = (dev->boot[0x1A2] << 8) | dev->boot[0x1A3];
+    buf = dev->unk4460 + 0x200;
+    headTbl = D_00008178;
+
+    dev->unk4E74 = 3;
+    numSegs = numBlocks >> 9;
+    dev->unk4E70 = 0;
+
+    if (fullFormat == 1) {
+        s32 startBlk = dev->unkC;
+        s32 blk;
+        u32 lbn;
+        u32 maxLbn;
+        s32 seg;
+
+        {
+            s32 fallback = dev->unk8;
+            if (startBlk == -1) {
+                startBlk = fallback;
+            }
+        }
+        extra[0] = 0xFF;
+        extra[1] = 0xFF;
+        blk = startBlk + 1;
+        lbn = 0;
+        dev->unk4E74 = numSegs + 3;
+        maxLbn = 0x1ED;
+        seg = 0;
+
+        while (seg < numSegs) {
+            for (;;) {
+                if (func_0000263C(dev, blk) == 0) {
+                    ret = func_00003BD4(dev, blk, 0, extra);
+                    if (ret != 0) {
+                        if ((u32)(ret + 9) >= 2) {
+                            return ret;
+                        }
+                        badFlag = 0x7F;
+                        ret = func_0000366C(dev, blk, 0, &badFlag);
+                        if (ret != 0) {
+                            return ret;
+                        }
+                    } else {
+                        badFlag = extra[0];
+                        if ((s8)badFlag < 0) {
+                            ret = ((s32 (*)(SceMSstorDev *, s32))func_0000299C)(dev, blk);
+                            if (ret != 0) {
+                                if (__builtin_expect(ret != -11, 1)) {
+                                    return ret;
+                                }
+                                goto next_blk;
+                            }
+                            if (lbn <= maxLbn) {
+                                extra[2] = lbn >> 8;
+                                extra[3] = lbn;
+                                ret = func_0000413C(dev, blk, 0, extra);
+                                if (ret != 0) {
+                                    if (__builtin_expect(ret != -10, 1)) {
+                                        return ret;
+                                    }
+                                    goto next_blk;
+                                }
+                                lbn = (lbn + 1) & 0xFFFF;
+                            }
+                        }
+                    }
+                }
+next_blk:
+                blk++;
+                if ((blk & 0x1FF) == 0) {
+                    break;
+                }
+            }
+            seg++;
+            dev->unk4E70++;
+            maxLbn = (maxLbn + 0x1F0) & 0xFFFF;
+        }
+
+        ret = func_00004664(dev);
+        if (ret < 0) {
+            return ret;
+        }
+        ret = func_000080E4(dev);
+        if (ret == 0) {
+            dev->unk4E70++;
+            ret = func_000032A4(dev);
+        }
+        func_000046FC(dev);
+        if (ret != 0) {
+            return ret;
+        }
+        dev->unk4E70++;
+    } else {
+        dev->unk4E70 = 2;
+    }
+
+    func_00004300(buf, 0, 0x200);
+    numSegs >>= 1;
+    idx = 0;
+    while (numSegs != 0) {
+        numSegs >>= 1;
+        idx++;
+    }
+    idx += (blockSize == 0x10);
+
+    for (i = 0; i < 0x10; i++) {
+        buf[0x1BE + i] = partTbl.v[idx][i];
+    }
+    buf[0x1FE] = 0x55;
+    buf[0x1FF] = 0xAA;
+
+    ret = func_00004204(dev, 0, 1, buf);
+    if (ret != 0) {
+        return ret;
+    }
+
+    func_00004300(buf, 0, 0x200);
+    buf[0] = 0xE9;
+    func_00004300(buf + 3, 0x20, 8);
+    buf[0xD] = blockSize << 1;
+    buf[0xE] = 1;
+    isFat12 = (numBlocks < 0x1001);
+    buf[0xC] = 2;
+    buf[0x10] = 2;
+    buf[0x12] = 2;
+    if (partTbl.v[idx][0xE] == 0) {
+        buf[0x13] = partTbl.v[idx][0xC];
+        buf[0x14] = partTbl.v[idx][0xD];
+    } else {
+        buf[0x20] = partTbl.v[idx][0xC];
+        buf[0x21] = partTbl.v[idx][0xD];
+        buf[0x22] = partTbl.v[idx][0xE];
+        buf[0x23] = partTbl.v[idx][0xF];
+    }
+    buf[0x15] = 0xF8;
+    buf[0x16] = fatSecTbl.v[idx];
+    buf[0x18] = 0x10;
+    buf[0x1A] = headTbl.v[idx];
+    buf[0x1C] = partTbl.v[idx][8];
+    buf[0x1D] = partTbl.v[idx][9];
+    buf[0x1E] = partTbl.v[idx][0xA];
+    buf[0x1F] = partTbl.v[idx][0xB];
+    buf[0x26] = 0x29;
+    {
+        const char *fsType = (!isFat12) ? "FAT16   " : "FAT12   ";
+        func_0000432C(buf + 0x36, fsType, 8);
+    }
+
+    {
+        s32 lba = partTbl.v[idx][8] | (partTbl.v[idx][9] << 8) | (partTbl.v[idx][0xA] << 16) | (partTbl.v[idx][0xB] << 24);
+        buf[0x1FE] = 0x55;
+        buf[0x1FF] = 0xAA;
+        dev->partStart = lba;
+        ret = func_00004204(dev, lba, 1, buf);
+        if (ret != 0) {
+            return ret;
+        }
+    }
+
+    partStart = dev->partStart;
+    secPerFat = buf[0x16] | (buf[0x17] << 8);
+    numFats = buf[0x10];
+    func_00004300(buf, 0, 0x200);
+    buf[0] = 0xF8;
+    buf[1] = 0xFF;
+    buf[2] = 0xFF;
+    if (!isFat12) {
+        buf[3] = 0xFF;
+    }
+
+    for (i = 0; i < numFats; i++) {
+        ret = func_00004204(dev, partStart + 1 + i * secPerFat, 1, buf);
+        if (ret != 0) {
+            return ret;
+        }
+    }
+
+    buf[0] = 0;
+    buf[1] = 0;
+    buf[2] = 0;
+    buf[3] = 0;
+    for (i = 0; i < numFats; i++) {
+        for (j = 1; j < secPerFat; j++) {
+            ret = func_00004204(dev, partStart + 1 + i * secPerFat + j, 1, buf);
+            if (ret != 0) {
+                return ret;
+            }
+        }
+    }
+
+    buf[0] = 'M';
+    buf[1] = 'E';
+    buf[2] = 'M';
+    buf[3] = 'S';
+    buf[4] = 'T';
+    buf[5] = 'I';
+    buf[6] = 'C';
+    buf[7] = 'K';
+    buf[8] = 'I';
+    buf[9] = 'N';
+    buf[10] = 'D';
+    buf[11] = 3;
+    buf[0x16] = (dev->boot[0x1B3] >> 1) | (dev->boot[0x1B2] << 5);
+    buf[0x17] = (dev->boot[0x1B2] >> 3) | (dev->boot[0x1B1] << 3);
+    {
+        s32 year = (dev->boot[0x1AD] << 8) | dev->boot[0x1AE];
+        buf[0x18] = dev->boot[0x1B0] | (dev->boot[0x1AF] << 5);
+        buf[0x19] = (dev->boot[0x1AF] >> 3) | ((year - 1980) << 1);
+    }
+
+    if (func_00004204(dev, partStart + 1 + secPerFat * numFats, 1, buf) != 0) {
+        return 0;
+    }
+
+    func_00004300(buf, 0, 0x200);
+    for (i = 1; i < 0x20; i++) {
+        ret = func_00004204(dev, partStart + 1 + secPerFat * numFats + i, 1, buf);
+        if (ret != 0) {
+            return ret;
+        }
+    }
+
+    dev->unk4E70++;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00002A54);
+#endif
 
 s32 func_000031EC(SceMSstorDev *dev, s32 *blk, s32 seg) {
     u16 *list;
