@@ -3863,7 +3863,25 @@ Class_00044E58::~Class_00044E58() {
     D_0004637C = 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000351A8);
+extern "C" {
+extern const char D_00044E70[];
+extern const char D_00044E80[];
+extern const char D_00044E90[];
+extern const char D_00044EA0[];
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000352C8);
+Class_00044EB8::Class_00044EB8()
+    : Class_00043FD0((M2C_UNK)D_00044E80, (M2C_UNK)D_00044E70),
+      m44(D_00044E90), m108((void *)m68, 4, 0x28), m128(D_00044EA0) {
+    f5C = 1;
+    f64 = &f60;
+    f4C = 0;
+    f50 = 0;
+    f54 = 0;
+    f3C = 0;
+    f60 = 0;
+    for (s32 i = 0; i < 4; i++) {
+        m68[i].f10 = 0;
+    }
+}
 #endif
