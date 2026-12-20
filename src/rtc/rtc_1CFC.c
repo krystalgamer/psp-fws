@@ -356,7 +356,72 @@ s32 func_00002D34(char *buf, const u64 *srcTick) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern const char D_000044F4[];
+extern const char D_0000450C[];
+
+s32 sceRtcFormatRFC2822(char *pszDateTime, const u64 *pUtc, s32 iTimeZoneMinutes) {
+    pspTime t;
+    u64 tick;
+    u32 oldK1 = shiftK1();
+    s32 dow;
+    char *p = pszDateTime;
+    s32 tz;
+
+    if ((k1IsUserMode() && IS_USER_ADDR(pszDateTime) == 0) || (k1IsUserMode() && (s32)pUtc < 0)) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+
+    sceRtcTickAddMinutes(&tick, pUtc, iTimeZoneMinutes);
+    sceRtcSetTick(&t, &tick);
+    dow = sceRtcGetDayOfWeek(t.year, t.month, t.day);
+
+    {
+        const char *d = &D_000044F4[dow * 3];
+        u8 c0 = d[0], c1 = d[1], c2 = d[2];
+        *p++ = c0;
+        *p++ = c1;
+        *p++ = c2;
+    }
+    *p++ = ',';
+    *p++ = ' ';
+    if (t.day < 10) {
+        *p++ = '0';
+        *p++ = t.day + '0';
+    } else {
+        *p++ = (t.day / 10) + '0';
+        *p++ = (t.day % 10) + '0';
+    }
+    *p++ = ' ';
+    *p++ = D_0000450C[(t.month - 1) * 3 + 0];
+    *p++ = D_0000450C[(t.month - 1) * 3 + 1];
+    *p++ = D_0000450C[(t.month - 1) * 3 + 2];
+    *p++ = ' ';
+    p = formatDigits4(p, t.year);
+    *p++ = ' ';
+    p = formatDigits2(p, t.hour);
+    *p++ = ':';
+    p = formatDigits2(p, t.minutes);
+    *p++ = ':';
+    p = formatDigits2(p, t.seconds);
+    *p++ = ' ';
+    if (iTimeZoneMinutes < 0) {
+        iTimeZoneMinutes = -iTimeZoneMinutes;
+        *p++ = '-';
+    } else {
+        *p++ = '+';
+    }
+    tz = iTimeZoneMinutes / 60;
+    p = formatDigits2(p, tz);
+    p = formatDigits2(p, iTimeZoneMinutes - tz * 60);
+    *p = '\0';
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rtc_1CFC", sceRtcFormatRFC2822);
+#endif
 
 INCLUDE_ASM("nonmatchings/rtc_1CFC", sceRtcFormatRFC3339);
 
