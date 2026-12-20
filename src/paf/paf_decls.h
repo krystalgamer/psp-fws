@@ -7738,7 +7738,7 @@ void func_0000EB14(struct Unk_func_0000EB14_0 *arg0);
 void func_0000EB48(struct Unk_func_0000EB48_0 *arg0);
 void func_0000EBA4(struct Unk_func_0000EBA4_0 *arg0);
 void func_0000EBF8(struct Unk_func_0000EBF8_0 *arg0);
-M2C_UNK func_0000ED28(void *);
+void func_0000ED28(void *);
 void func_0000F23C(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 void func_0000F5B0(void *);
 void func_0000FBD4(u32 a, u32 b);

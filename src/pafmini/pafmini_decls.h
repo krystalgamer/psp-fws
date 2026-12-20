@@ -5675,7 +5675,7 @@ void func_0000CC38(void *arg0, void *arg1);
 void func_0000CC38(struct Unk_func_0000CC38_0 *arg0);
 #endif
 void func_0000CC8C(struct Unk_func_0000CC8C_0 *arg0);
-M2C_UNK func_0000CDBC(void *);
+void func_0000CDBC(void *);
 s32 func_0000D108(s32 *arg0);
 void *func_0000D140(void **arg0);
 void *func_0000D178(void **arg0);
