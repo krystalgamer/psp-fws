@@ -3193,8 +3193,19 @@ INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_001316A4);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BF0B4);
 #endif
 INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_001316B8);
+#if FW_VERSION == 100
+struct Evf_BF170 {
+    s32 &f0;
+    s32 evf;
+    Evf_BF170(s32 &a1, const char *name);
+};
+Evf_BF170::Evf_BF170(s32 &a1, const char *name) : f0(a1) {
+    evf = sceKernelCreateEventFlag(name, 0x200, 0, NULL);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BF170);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BF1AC);
+#endif
 void func_00117F74(struct Unk_func_00117F74_0 *arg0) {
     sceKernelDeleteEventFlag(arg0->unk4);
 }
