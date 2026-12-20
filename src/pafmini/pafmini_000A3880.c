@@ -619,9 +619,20 @@ INCLUDE_RODATA("nonmatchings/pafmini_000A3880", D_00107FF8);
 INCLUDE_ASM("nonmatchings/pafmini_000A3880", func_000A4600);
 #endif
 
+#if FW_VERSION == 100
+struct Evf_A46BC {
+    s32 &f0;
+    s32 evf;
+    Evf_A46BC(s32 &a1, const char *name);
+};
+Evf_A46BC::Evf_A46BC(s32 &a1, const char *name) : f0(a1) {
+    evf = sceKernelCreateEventFlag(name, 0x200, 0, NULL);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000A3880", func_000A46BC);
 
 INCLUDE_ASM("nonmatchings/pafmini_000A3880", func_000A46F8);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_000A3880", D_00107FFC);
 

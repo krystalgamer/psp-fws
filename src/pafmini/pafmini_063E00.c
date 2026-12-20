@@ -645,9 +645,29 @@ extern "C" float func_00064F98(struct Obj79054 *self, float arg1, float arg2, fl
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00064F98);
 #endif
 
+#if FW_VERSION == 100
+struct EmptyAlloc_4E188 {};
+struct Sub_4E188 {
+    u8 data[0x20];
+    Sub_4E188(s32 v) { ((void (*)(void *, s32))func_0004D3C4)(this, v); }
+};
+struct Vec_4E188 {
+    u8 data[0x10];
+    Vec_4E188() { EmptyAlloc_4E188 al; ((void (*)(void *, void *))func_0005059C)(this, &al); }
+};
+struct Obj_4E188 {
+    s32 &f0;
+    Sub_4E188 m04;
+    Sub_4E188 m24;
+    Vec_4E188 m44;
+    Obj_4E188(s32 &a1);
+};
+Obj_4E188::Obj_4E188(s32 &a1) : f0(a1), m04(0), m24(1), m44() {}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_0004E188);
 
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_0004E1D8);
+#endif
 
 #if FW_VERSION == 100
 struct Vec3_65154 { float x, y, z; };
@@ -1018,9 +1038,30 @@ extern "C" void func_00065898(Obj_65898 *self, s32 key, const Pos3_65898 *pos, s
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00065898);
 #endif
 
+#if FW_VERSION == 100
+struct EmptyAlloc_659E8 {};
+struct List_659E8 {
+    u8 data[0x10];
+    List_659E8() { EmptyAlloc_659E8 al; ((void (*)(void *, void *))func_00067380)(this, &al); }
+};
+struct Obj_659E8 {
+    s32 &f00;
+    s32 f04;
+    u8 pad08[0xC];
+    s32 f14, f18, f1C, f20;
+    u8 pad24[4];
+    List_659E8 m28;
+    s32 f38, f3C, f40;
+    u8 pad44[0xC];
+    vec4 f50;
+    Obj_659E8(s32 &a1);
+};
+Obj_659E8::Obj_659E8(s32 &a1) : f00(a1), f04(0), f14(0), f18(0), f1C(0), f20(0), m28(), f38(0), f3C(0), f40(0), f50(1.0f, 1.0f, 1.0f, 1.0f) {}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_000659E8);
 
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00065A54);
+#endif
 
 #if FW_VERSION == 100
 struct S_000505AC { void *p; s32 n; };

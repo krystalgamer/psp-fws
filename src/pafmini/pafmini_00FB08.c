@@ -8261,9 +8261,26 @@ INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00029970);
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00029ABC);
 #endif
 
+#if FW_VERSION == 100
+struct Str_29BE8 {
+    s32 ref;
+    s32 len;
+    u16 *buf;
+    s32 &ctx;
+    Str_29BE8(s32 &c, const u16 *s, s32 n);
+};
+Str_29BE8::Str_29BE8(s32 &c, const u16 *s, s32 n) : ref(0), len(n), ctx(c) {
+    buf = (u16 *)PSJS_Malloc(n * 2 + 2);
+    if (buf != NULL) {
+        sce_paf_private_memcpy(buf, s, len * 2);
+        buf[len] = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00029BE8);
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00029C60);
+#endif
 
 extern "C" void hB29CD8(int, void *) __asm__("func_0002A1F4");
 
