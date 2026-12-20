@@ -1444,7 +1444,66 @@ void paf::Framework::SetLocale(Locale cxxp1) {
 }
 #endif
 
+#if FW_VERSION == 100
+struct Entry_1930 {
+    void *f00;
+    paf::PhWidget *w;
+    s32 pri;
+    s32 sub;
+    Entry_1930(void *a, paf::PhWidget *w_, s32 p, s32 s) : f00(a), w(w_), pri(p), sub(s) {}
+};
+
+struct It_1930 {
+    Entry_1930 *p;
+    It_1930(Entry_1930 *p_) : p(p_) {}
+    ~It_1930() {}
+    It_1930 operator++(int) {
+        It_1930 tmp = *this;
+        p++;
+        return tmp;
+    }
+    bool operator!=(const It_1930 &o) const { return p != o.p; }
+};
+
+struct Vec_24B4;
+struct VecIter_24B4;
+struct Elem16_24B4;
+struct V_2630;
+struct E_2630;
+extern "C" {
+VecIter_24B4 func_000024B4(Vec_24B4 *, VecIter_24B4, const Elem16_24B4 &);
+void func_00002630(V_2630 *, E_2630 *);
+}
+
+struct Vec_1930 {
+    Entry_1930 *data;
+    u32 count;
+    It_1930 begin() { return It_1930(data); }
+    It_1930 end() { return It_1930(data + count); }
+};
+
+struct Fw_1930 {
+    u8 pad00[0x10];
+    Vec_1930 vec;
+};
+
+extern "C" void func_00001930(struct Unk_D_000E15A8 *self_v, paf::View *a1, void *w_v, s32 pri, s32 sub) {
+    Fw_1930 *self = (Fw_1930 *)self_v;
+    paf::PhWidget *w = (paf::PhWidget *)w_v;
+    for (It_1930 it = self->vec.begin(); it != self->vec.end(); it++) {
+        if (it.p->pri < pri || (it.p->pri == pri && it.p->sub < sub)) {
+            paf::PhWidget *ref = it.p->w;
+            paf::PhWidget *parent = *(paf::PhWidget **)((u8 *)w + 0x1CC);
+            parent->ReorderChildren(w, ref, 0x10);
+            ((It_1930 (*)(Vec_1930 *, It_1930, const Entry_1930 &))func_000024B4)(&self->vec, it, Entry_1930(a1, w, pri, sub));
+            return;
+        }
+    }
+    ((void (*)(Vec_1930 *, const Entry_1930 &))func_00002630)(&self->vec, Entry_1930(a1, w, pri, sub));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_00001930);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini", func_00001A4C);
 

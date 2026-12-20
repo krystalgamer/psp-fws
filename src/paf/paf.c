@@ -537,7 +537,66 @@ void paf::Framework::SetLocale(Locale cxxp1) {
 }
 #endif
 
+#if FW_VERSION == 100
+struct Entry_14F8 {
+    void *f00;
+    paf::PhWidget *w;
+    s32 pri;
+    s32 sub;
+    Entry_14F8(void *a, paf::PhWidget *w_, s32 p, s32 s) : f00(a), w(w_), pri(p), sub(s) {}
+};
+
+struct It_14F8 {
+    Entry_14F8 *p;
+    It_14F8(Entry_14F8 *p_) : p(p_) {}
+    ~It_14F8() {}
+    It_14F8 operator++(int) {
+        It_14F8 tmp = *this;
+        p++;
+        return tmp;
+    }
+    bool operator!=(const It_14F8 &o) const { return p != o.p; }
+};
+
+struct Vec_207C;
+struct VecIter_207C;
+struct Elem16_207C;
+struct V_21F8;
+struct E_21F8;
+extern "C" {
+VecIter_207C func_0000207C(Vec_207C *, VecIter_207C, const Elem16_207C &);
+void func_000021F8(V_21F8 *, E_21F8 *);
+}
+
+struct Vec_14F8 {
+    Entry_14F8 *data;
+    u32 count;
+    It_14F8 begin() { return It_14F8(data); }
+    It_14F8 end() { return It_14F8(data + count); }
+};
+
+struct Fw_14F8 {
+    u8 pad00[0x10];
+    Vec_14F8 vec;
+};
+
+extern "C" void func_000014F8(struct Unk_D_001A4E1C *self_v, paf::View *a1, void *w_v, s32 pri, s32 sub) {
+    Fw_14F8 *self = (Fw_14F8 *)self_v;
+    paf::PhWidget *w = (paf::PhWidget *)w_v;
+    for (It_14F8 it = self->vec.begin(); it != self->vec.end(); it++) {
+        if (it.p->pri < pri || (it.p->pri == pri && it.p->sub < sub)) {
+            paf::PhWidget *ref = it.p->w;
+            paf::PhWidget *parent = *(paf::PhWidget **)((u8 *)w + 0x1CC);
+            parent->ReorderChildren(w, ref, 0x10);
+            ((It_14F8 (*)(Vec_14F8 *, It_14F8, const Entry_14F8 &))func_0000207C)(&self->vec, it, Entry_14F8(a1, w, pri, sub));
+            return;
+        }
+    }
+    ((void (*)(Vec_14F8 *, const Entry_14F8 &))func_000021F8)(&self->vec, Entry_14F8(a1, w, pri, sub));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_000014F8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf", func_00001614);
 
