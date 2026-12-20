@@ -2697,7 +2697,77 @@ void func_00003FA4(paf::View *view) {
 INCLUDE_ASM("nonmatchings/video_plugin", func_00003FA4);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+extern "C" {
+extern char D_00040B44[];
+extern char D_00040D58[];
+extern char D_00040D70[];
+extern const char D_00040D90[];
+s32 sce_paf_private_snprintf(char *, u32, const char *, ...);
+void func_000097DC(void);
+void func_0000A3B0(void);
+void func_00012E14(void);
+void func_00003A6C(paf::View *);
+}
+
+extern "C" void func_0000407C(paf::View *view) {
+    s32 arg = _ZNK3paf4View8ArgumentcviEv(_ZNK3paf4View6GetArgEPKc(view, D_000025EC));
+    func_000097DC();
+    func_0000A3B0();
+    func_000024EC(0);
+    ((void (*)(void))func_000025A0)();
+    func_00001F04((s32)view);
+
+    Obj2188 *p = (Obj2188 *)D_00045A3C;
+    if (p != 0) {
+        if (!p->b10) {
+            if (p->view != 0 && p->page != 0) {
+                p->view->PageOpen(p->page, 0, 0);
+            }
+            p->b10 = 1;
+            p->v3();
+        }
+        if (p->b18 && func_000171C8((s32)p) == 0) {
+            p->v5();
+            if (p->view != 0 && p->page != 0) {
+                p->view->PageActivate(p->page);
+            }
+        }
+        Obj2188 *p2 = (Obj2188 *)D_00045A3C;
+        if (p2->b10 && p2->w14 != 0) {
+            p2->w14->SetVis(false);
+            if (p2->b18 && func_000171C8((s32)p2) == 0) {
+                Obj2188 *q = (Obj2188 *)func_0001729C(p2);
+                if (q != 0 && func_000171C8((s32)q) == 0) {
+                    q->v5();
+                    if (q->view != 0 && q->page != 0) {
+                        q->view->PageActivate(q->page);
+                    }
+                }
+            }
+        }
+    }
+
+    char rcoPath[0x40];
+    memset(rcoPath, 0, sizeof(rcoPath));
+    sce_paf_private_snprintf(rcoPath, sizeof(rcoPath), D_00040B44, D_00040D58, D_00040D70);
+    rcoPath[0x3F] = 0;
+
+    paf::View::InitParam param;
+    param.name = D_00040D90;
+    param.path = D_00002584;
+    param.fn18 = (void (*)()) func_00012D1C;
+    param.fn20 = (void (*)()) func_00012E14;
+    param.rco = rcoPath;
+    param.f34 = 0x5F;
+    param.f4C = 0xC;
+    param.f38 = 0x100000;
+    ((MapVal3764 &(*)(VMap *, const StrWrap3764 &)) func_00004DF0)(&param.map, StrWrap3764(D_000025EC)) = MapVal3764(arg);
+    paf::View::Load(param, (void (*)(paf::View *)) func_00003A6C);
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000407C);
 #endif
 
