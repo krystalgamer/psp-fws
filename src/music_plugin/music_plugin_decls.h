@@ -952,13 +952,26 @@ public:
 #ifdef __cplusplus
 /* vtable _ZTV16Class_000609C0_2 is data (vptr = label - 8 + 8) */
 #if FW_VERSION == 100
+struct RingEntry4E7BC {
+    u8 *buf;
+    s32 size;
+    s32 f08;
+    float f0C;
+    float f10;
+    s32 f14;
+    s32 f18;
+    s32 f1C;
+    s32 f20;
+    s32 f24;
+};
+
 class Class_000609C0_2 : public Class_00060B30, public Class_00060D20 {
 public:
     s32 f08;
     s32 f0C;
     s32 f10;
     u8 *f14;
-    void *f18;
+    RingEntry4E7BC *f18;
     volatile s32 f1C;
     volatile s32 f20;
     s32 f24;
@@ -968,7 +981,11 @@ public:
     Class_0005E098 unk34;
     char pad3C[4];
     Class_00060C38 unk40;
+    u8 pad48[0x44];
+    u8 f88[0x1200];
+    RingEntry4E7BC f1288;
     Class_000609C0_2();
+    Class_000609C0_2(s32 a1, s32 a2, s32 a3, s32 a4);
     virtual ~Class_000609C0_2();
     virtual void v0();
     virtual void v1();
