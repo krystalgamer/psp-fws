@@ -1297,14 +1297,29 @@ public:
 #if defined(__cplusplus) && FW_VERSION == 100
 class Class_00044F70 : public Class_00043FD0, public Class_00043FF0 {
 public:
-    u8 pad3C[8];
+    u32 m3C;
+    u32 m40;
     Class_00044158 m44;
     s32 pad48;
     Class_00044158 m4C;
     s32 pad50;
     Class_00045238 m54;
-    u8 pad58[0x88 - 0x54 - sizeof(Class_00045238)];
+    u8 pad58[0x5C - 0x54 - sizeof(Class_00045238)];
+    volatile u8 m5C;
+    u8 m5D;
+    u8 pad5E[2];
+    u32 m60;
+    u32 m64;
+    u32 m68;
+    volatile s32 m6C;
+    volatile u32 m70;
+    volatile u32 m74;
+    volatile u32 m78;
+    u32 m7C;
+    u32 m80;
+    u32 *m84;
     Cx_00043A98 m88;
+    Class_00044F70();
     virtual ~Class_00044F70();
     virtual void v4();
     virtual void v2();

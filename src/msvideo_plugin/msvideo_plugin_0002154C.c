@@ -24,9 +24,29 @@ void func_00029D78(s32 **arg0) {
     _ZN14Class_000644E8D2Ev((s32) arg0);
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_000215E8);
+extern u8 D_00064AE0[];
+extern u8 D_00064AF0[];
+extern u8 D_00064B00[];
+extern u8 D_00064B10[];
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_000216C0);
+Class_00064B30::Class_00064B30()
+    : Class_00064400((s32)D_00064AF0, (s32)D_00064AE0),
+      m44((const char *)D_00064B00),
+      m88((const char *)D_00064B10) {
+    m6C = -1;
+    m5C = 0;
+    m70 = 0x8000;
+    m84 = &m80;
+    m74 = 0x8000;
+    m64 = 2;
+    m78 = 0x8000;
+    m5D = 0;
+    m3C = 0;
+    m60 = 0;
+    m80 = 0;
+    m7C = 0;
+    ((void (*)(s32, s32))func_00022190)((s32)this, 0x800);
+}
 
 
 #endif

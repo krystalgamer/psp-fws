@@ -187,6 +187,7 @@ public:
 /* vtable _ZTV14Class_000493E0 is data (vptr = label - 8 + 8) */
 class Class_000493E0 {
 public:
+    Class_000493E0();
     virtual ~Class_000493E0();
 };
 #endif
@@ -875,16 +876,29 @@ public:
 
 class Class_00064B30 : public Class_00064400, public Class_00064420 {
 public:
-    u8 pad3C[8];
-    struct W8 {
-        Class_000644E8 b;
-        s32 p;
-    };
-    W8 m44;
-    W8 m4C;
+    u32 m3C;
+    u32 m40;
+    Class_000644E8 m44;
+    s32 pad48;
+    Class_000644E8 m4C;
+    s32 pad50;
     Class_000493E0 m54;
-    u8 pad58[0x88 - 0x58];
+    u8 pad58[4];
+    volatile u8 m5C;
+    u8 m5D;
+    u8 pad5E[2];
+    u32 m60;
+    u32 m64;
+    u32 m68;
+    volatile s32 m6C;
+    volatile u32 m70;
+    volatile u32 m74;
+    volatile u32 m78;
+    u32 m7C;
+    u32 m80;
+    u32 *m84;
     Cx_00064AD8 m88;
+    Class_00064B30();
     virtual ~Class_00064B30();
     virtual void vf5();
 };
