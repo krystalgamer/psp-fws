@@ -530,9 +530,216 @@ s32 func_000FFD1C(s32 arg0) {
     return func_00100D54(M2C_FIELD(arg0, s32 *, 0x1C));
 }
 
+#if FW_VERSION == 100
+struct VidSrc_FFD38 {
+    u32 f00;
+    u32 f04;
+    u8 *data8;
+};
+
+struct BufRef_FFD38 {
+    VidSrc_FFD38 *ptr;
+    BufRef_FFD38() {
+        ((void (*)(void *, void *)) func_00102474)(this, 0);
+    }
+};
+
+struct Obj_101370;
+extern "C" {
+extern char D_0019BCDC[];
+s32 func_00120A50(void *, u8 *);
+s32 func_001213A0(void *, s32, s32);
+s32 func_00167DA0(void *, u32 *);
+s32 func_00167DF8(void *, u32 *);
+s32 func_001682E4(void *, s32 *);
+s32 sceMpegQueryStreamSize(u8 *, void *);
+s32 sceMpegQueryStreamOffset(void *, u8 *, s32 *);
+s32 sceMpegRingbufferQueryMemSize(u32);
+s32 sceMpegRingbufferConstruct(void *, u32, void *, s32, void *, void *);
+s32 sceMpegQueryMemSize(s32);
+s32 sceMpegCreate(void *, void *, s32, void *, s32, s32, s32);
+void *sceMpegRegistStream(void *, s32, s32);
+void *sceMpegMallocAvcEsBuf(void *);
+s32 sceMpegInitAu(void *, void *, void *);
+s32 sceMpegQueryAtracEsSize(void *, s32 *, s32 *);
+s32 func_00101370(u8 *, s32, Obj_101370 *);
+void func_00101F40(void *, s32, s32);
+void *func_0015A4BC(s32);
+s32 sceGimPictureReallocImage(void *, s32, s32, s32, s32, s32, void *);
+void sceGimPictureSetImageCrop(void *, float *);
+void func_000A4180(void);
+void func_001024B4(void *, void *);
+s32 sceKernelCreateThread(const char *, void *, s32, s32, u32, void *);
+}
+
+struct VidPlayer_FFD38 {
+    bool f00;
+    u8 pad01[3];
+    s32 f04;
+    void *f08;
+    void *f0C;
+    void *f10;
+    void *f14;
+    u32 f18[6];
+    u32 f30[6];
+    void *f48;
+    void *f4C;
+    void *f50;
+    void *f54;
+    s32 f58;
+    s32 f5C;
+    s32 f60;
+    void *f64;
+    void *f68;
+    void *f6C;
+    u32 f70;
+    u32 f74;
+    u32 f78;
+    u32 f7C;
+    s32 f80;
+    s32 f84;
+    u32 f88;
+    u32 f8C;
+    BufRef_FFD38 f90;
+    void *f94;
+    void *f98;
+    s32 f9C;
+    s32 fA0;
+    s32 fA4;
+    u32 fA8;
+    u32 fAC;
+    u8 fB0[0x28];
+    s32 fD8;
+    s32 fDC;
+    u32 fE0;
+    u32 fE4;
+
+    VidPlayer_FFD38(VidSrc_FFD38 **src, s32 flags);
+};
+
+VidPlayer_FFD38::VidPlayer_FFD38(VidSrc_FFD38 **src, s32 flags) {
+    VidSrc_FFD38 *vsrc = *src;
+    f80 = 4;
+    f84 = 0x12C;
+    f00 = 0;
+    f04 = 0;
+    f08 = 0;
+    f0C = 0;
+    f10 = 0;
+    f14 = 0;
+    f48 = 0;
+    f4C = 0;
+    f50 = 0;
+    f54 = 0;
+    f58 = 0;
+    f5C = 0;
+    f60 = 0;
+    f64 = 0;
+    f68 = 0;
+    f6C = 0;
+    f70 = 0;
+    f74 = 0;
+    f78 = 0;
+    f7C = 0;
+    f88 = 0;
+    f8C = 0;
+    ((void (*)(void *, void *)) func_001024B4)(&f90, vsrc);
+    u8 *srcData = (*src)->data8;
+    fA4 = 1;
+    f94 = 0;
+    f98 = 0;
+    f9C = 0;
+    fA0 = 0;
+    fA8 = 0;
+    fAC = 0;
+    fD8 = 0;
+    fDC = 0;
+    fE0 = 0;
+    fE4 = 0;
+    if (func_00120A50(fB0, srcData) != 0) return;
+    if (func_001213A0(fB0, 0, 0) != 0) return;
+    if (func_00167DA0(fB0, &fE0) != 0) return;
+    if (func_00167DF8(fB0, &fE4) != 0) return;
+    s32 dim[2];
+    if (func_001682E4(fB0, dim) != 0) return;
+    fD8 = dim[0];
+    fDC = dim[1];
+    f84 = (s32) ((float) (u32) (fE4 - fE0) * 0.000333f + 0.5f);
+    s32 w = fD8;
+    s32 h = fDC;
+    if (w == 0 || h == 0) return;
+    u32 pkts;
+    sceMpegQueryStreamSize((*src)->data8, &pkts);
+    pkts = (pkts + 0x7FF) >> 11;
+    if (pkts >= 0x264) pkts = 0x263;
+    s32 rbMem = sceMpegRingbufferQueryMemSize(pkts);
+    f4C = sce_paf_private_malloc(rbMem);
+    if (f4C == 0) return;
+    f0C = sce_paf_private_malloc(0x2C);
+    if (f0C == 0) return;
+    sceMpegRingbufferConstruct(f0C, pkts, f4C, rbMem, (void *) func_00101370, this);
+    s32 mpMem = sceMpegQueryMemSize(0);
+    f48 = sce_paf_private_malloc(mpMem);
+    if (f48 == 0) return;
+    f08 = sce_paf_private_malloc(4);
+    if (f08 == 0) return;
+    sceMpegCreate(f08, f48, mpMem, f0C, w, 0, 0);
+    f10 = sceMpegRegistStream(f08, 0, 0);
+    if (f10 == 0) return;
+    f14 = sceMpegRegistStream(f08, 1, 0);
+    if (f14 == 0) return;
+    f50 = sceMpegMallocAvcEsBuf(f08);
+    if (f50 == 0) return;
+    sceMpegInitAu(f08, f50, f18);
+    sceMpegQueryAtracEsSize(f08, &f58, &f5C);
+    f54 = sce_paf_private_memalign(0x40, f58);
+    if (f54 == 0) return;
+    sceMpegInitAu(f08, f54, f30);
+    f60 = 1;
+    if (flags & 1) {
+        void *x = ::operator new(0x24);
+        ((void (*)(void *, s32, s32)) func_00101AC0)(x, w, h);
+        f64 = x;
+        if (__builtin_expect(x == 0, 1)) return;
+    }
+    if (flags & 0x10) {
+        void *x = ::operator new(0x28);
+        func_00101F40(x, f5C, 0);
+        f68 = x;
+        if (x == 0) return;
+    }
+    f6C = func_0015A4BC(0);
+    if (f6C == 0) return;
+    if (sceGimPictureReallocImage(f6C, 3, w, h, 1, 1, (void *) 0x04000000) == 0) return;
+    float *crop = ((float *(*)(void *)) sceGimPictureGetImageCrop)(f6C);
+    if (crop != 0) {
+        float dx = 1.0f / (float) w;
+        float dy = 1.0f / (float) h;
+        float nc[4];
+        nc[0] = dx * 0.5f;
+        nc[1] = dy * 0.5f;
+        nc[2] = crop[2] - dx;
+        nc[3] = crop[3] - dy;
+        sceGimPictureSetImageCrop(f6C, nc);
+    }
+    u8 *data = f90.ptr->data8;
+    s32 off;
+    sceMpegQueryStreamOffset(f08, data, &off);
+    sceMpegQueryStreamSize(data, &f9C);
+    f94 = data;
+    f9C /= 2048;
+    f98 = data + off;
+    fA0 = 0;
+    f04 = sceKernelCreateThread(D_0019BCDC, (void *) func_000A4180, 0x1F, 0x4000, 0, 0);
+    if (f04 <= 0) return;
+    f00 = 1;
+    D_001A5C84 = 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFD38);
 
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_0010028C);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A72FC);
@@ -881,8 +1088,8 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100D54);
 #if FW_VERSION < 282
 #if FW_VERSION == 100
 extern "C" {
-void func_00167DA0(void *, u32 *);
-void func_00167DF8(void *, u32 *);
+s32 func_00167DA0(void *, u32 *);
+s32 func_00167DF8(void *, u32 *);
 void func_001683E0(void *, s32, void *);
 }
 
