@@ -601,7 +601,11 @@ s32 func_00004398(s32, s32);
 s32 func_00004458(s32, s32, s32);
 s32 func_00004510(s32, s32, s32);
 s32 func_000045C8(s32);
+#if FW_VERSION == 100
+s32 func_0000464C(SceIoIob *, const char *, SceIoStat *, s32);
+#else
 s32 func_0000464C(s32, s32, s32, s32);
+#endif
 s32 func_0000466C(s32, s32, s32);
 s32 func_000047E4(UFatUnit *unit);
 s32 func_00004874(UFatUnit *unit);

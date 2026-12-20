@@ -297,7 +297,106 @@ s32 func_00009160(struct Unk_func_00009160_0 *arg0, s32 arg1, u8 *arg2) {
 
 INCLUDE_ASM("nonmatchings/wlan_00006B04", func_000091D4);
 
+#if FW_VERSION == 100
+static inline void bus_wait_evf4_9468(SceWlanBus *bus, u32 timeout) {
+    u32 bits;
+    s32 intr;
+    u32 st;
+
+    intr = sceKernelCpuSuspendIntr();
+    st = *(u32 *)bus->statusReg;
+    sceKernelCpuResumeIntrWithSync(intr);
+    if ((st & 0x4000) == 0) {
+        sceKernelWaitEventFlag(bus->evf, 4, 1, &bits, (timeout != 0) ? &timeout : NULL);
+        sceKernelClearEventFlag(bus->evf, ~4);
+    }
+}
+
+static inline s32 bus_wait_evf2_9468(SceWlanBus *bus, u32 timeout) {
+    u32 bits;
+    s32 intr;
+    u32 st;
+    s32 ret;
+
+    intr = sceKernelCpuSuspendIntr();
+    st = *(u32 *)bus->statusReg;
+    sceKernelCpuResumeIntrWithSync(intr);
+    if ((st & 0x1000) == 0) {
+        ret = sceKernelWaitEventFlag(bus->evf, 2, 1, &bits, (timeout != 0) ? &timeout : NULL);
+        sceKernelClearEventFlag(bus->evf, ~2);
+        if (ret == (s32)0x800201A8)
+            return -1;
+        intr = sceKernelCpuSuspendIntr();
+        st = *bus->statusReg;
+        sceKernelCpuResumeIntrWithSync(intr);
+    }
+    if (st & 0x200)
+        return -2;
+    if (st & 0x100)
+        return -1;
+    return 0;
+}
+
+s32 func_00009468(SceWlanBus *bus, u8 *a1, u8 *a2, u8 *a3, u8 *a4) {
+    u8 pkt[16];
+    s32 ret = 0;
+    s32 intr;
+    u32 st;
+    s32 r;
+
+    intr = sceKernelCpuSuspendIntr();
+    *(u32 *)bus->reg |= 0xA00;
+    sceKernelCpuResumeIntrWithSync(intr);
+
+    for (;;) {
+        intr = sceKernelCpuSuspendIntr();
+        st = *(u32 *)bus->reg;
+        sceKernelCpuResumeIntrWithSync(intr);
+        if (!(st & 0x200))
+            break;
+        sceKernelDelayThread(10000);
+    }
+
+    intr = sceKernelCpuSuspendIntr();
+    *(u32 *)bus->reg |= 0x100;
+    sceKernelCpuResumeIntrWithSync(intr);
+
+    pkt[0] = (a1 != NULL) ? *a1 : 0;
+    pkt[1] = (a2 != NULL) ? *a2 : 0;
+    pkt[2] = (a3 != NULL) ? *a3 : 0;
+    pkt[3] = (a4 != NULL) ? *a4 : 0;
+
+    intr = sceKernelCpuSuspendIntr();
+    *(u32 *)bus->cmdReg = 0x8004;
+    sceKernelCpuResumeIntrWithSync(intr);
+    bus_wait_evf4_9468(bus, 1000);
+
+    {
+        u32 w = *(u32 *)pkt;
+        intr = sceKernelCpuSuspendIntr();
+        *(u32 *)bus->reg10 = w;
+        sceKernelCpuResumeIntrWithSync(intr);
+    }
+    bus_wait_evf4_9468(bus, 1000);
+
+    intr = sceKernelCpuSuspendIntr();
+    *(u32 *)bus->reg10 = 0;
+    sceKernelCpuResumeIntrWithSync(intr);
+
+    r = bus_wait_evf2_9468(bus, 1000);
+    if (r != 0) {
+        if (r == -2) {
+            return ret;
+        }
+        if (r == -1) {
+            ret = -1;
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan_00006B04", func_00009468);
+#endif
 
 INCLUDE_ASM("nonmatchings/wlan_00006B04", func_000097DC);
 
