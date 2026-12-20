@@ -1444,7 +1444,66 @@ void paf::Framework::SetLocale(Locale cxxp1) {
 }
 #endif
 
+#if FW_VERSION == 100
+struct Entry_1930 {
+    void *f00;
+    paf::PhWidget *w;
+    s32 pri;
+    s32 sub;
+    Entry_1930(void *a, paf::PhWidget *w_, s32 p, s32 s) : f00(a), w(w_), pri(p), sub(s) {}
+};
+
+struct It_1930 {
+    Entry_1930 *p;
+    It_1930(Entry_1930 *p_) : p(p_) {}
+    ~It_1930() {}
+    It_1930 operator++(int) {
+        It_1930 tmp = *this;
+        p++;
+        return tmp;
+    }
+    bool operator!=(const It_1930 &o) const { return p != o.p; }
+};
+
+struct Vec_24B4;
+struct VecIter_24B4;
+struct Elem16_24B4;
+struct V_2630;
+struct E_2630;
+extern "C" {
+VecIter_24B4 func_000024B4(Vec_24B4 *, VecIter_24B4, const Elem16_24B4 &);
+void func_00002630(V_2630 *, E_2630 *);
+}
+
+struct Vec_1930 {
+    Entry_1930 *data;
+    u32 count;
+    It_1930 begin() { return It_1930(data); }
+    It_1930 end() { return It_1930(data + count); }
+};
+
+struct Fw_1930 {
+    u8 pad00[0x10];
+    Vec_1930 vec;
+};
+
+extern "C" void func_00001930(struct Unk_D_000E15A8 *self_v, paf::View *a1, void *w_v, s32 pri, s32 sub) {
+    Fw_1930 *self = (Fw_1930 *)self_v;
+    paf::PhWidget *w = (paf::PhWidget *)w_v;
+    for (It_1930 it = self->vec.begin(); it != self->vec.end(); it++) {
+        if (it.p->pri < pri || (it.p->pri == pri && it.p->sub < sub)) {
+            paf::PhWidget *ref = it.p->w;
+            paf::PhWidget *parent = *(paf::PhWidget **)((u8 *)w + 0x1CC);
+            parent->ReorderChildren(w, ref, 0x10);
+            ((It_1930 (*)(Vec_1930 *, It_1930, const Entry_1930 &))func_000024B4)(&self->vec, it, Entry_1930(a1, w, pri, sub));
+            return;
+        }
+    }
+    ((void (*)(Vec_1930 *, const Entry_1930 &))func_00002630)(&self->vec, Entry_1930(a1, w, pri, sub));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_00001930);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini", func_00001A4C);
 
@@ -2615,12 +2674,174 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000379C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini", func_00003508);
+extern "C" {
+extern char D_000D13E4[];
+void _ZN3paf4View12PageCloseAllEv(void *);
+s32 func_000357D4(void *);
+s32 func_00035708(void *);
+}
+
+struct VirtObj_3508 {
+    virtual ~VirtObj_3508();
+};
+
+struct RCObj_3508 {
+    virtual ~RCObj_3508();
+    s32 ref;
+};
+
+struct RCPtr_3508 {
+    RCObj_3508 *p;
+    ~RCPtr_3508() {
+        if (p != NULL && --p->ref <= 0) {
+            delete p;
+        }
+    }
+};
+
+struct JsVal_3508 {
+    PSJSValueImpl *p;
+    ~JsVal_3508() {
+        if (p != NULL) {
+            p->DecRef();
+        }
+    }
+};
+
+struct JsName_3508 {
+    psjsname_impl *p;
+    ~JsName_3508() {
+        if (p != NULL) {
+            p->DecRef();
+        }
+    }
+};
+
+struct VirtPtr_3508 {
+    VirtObj_3508 *p;
+    ~VirtPtr_3508() {
+        if (p != NULL) {
+            delete p;
+        }
+    }
+};
+
+struct Str_3508 {
+    u32 d[3];
+    ~Str_3508() { ((void (*)(void *))func_000021EC)(this); }
+};
+
+struct WStr_3508 {
+    u32 d[3];
+    ~WStr_3508() { ((void (*)(void *))func_0000241C)(this); }
+};
+
+struct Map2C_3508 {
+    u32 d[3];
+    ~Map2C_3508() { ((void (*)(void *))func_0000A740)(this); }
+};
+
+struct Map38_3508 {
+    u32 d[3];
+    ~Map38_3508() { ((void (*)(void *))func_0000A778)(this); }
+};
+
+struct Map44_3508 {
+    u32 d[3];
+    ~Map44_3508() { ((void (*)(void *))func_0000A7B0)(this); }
+};
+
+struct List_3508 {
+    u32 d[3];
+    ~List_3508() { ((void (*)(void *))func_0000B7F8)(this); }
+};
+
+struct JsE8_3508 {
+    u32 d;
+    ~JsE8_3508() { ((void (*)(void *))func_0001AC14)(this); }
+};
+
+struct View_3508 {
+    u8 f00;
+    u8 pad01[3];
+    Str_3508 f04;
+    Str_3508 f10;
+    u32 f1C, f20, f24;
+    void *f28;
+    Map2C_3508 f2C;
+    Map38_3508 f38;
+    Map44_3508 f44;
+    void *res;
+    u32 f54, f58, f5C;
+    RCPtr_3508 f60_0, f60_1, f60_2, f60_3, f60_4, f60_5;
+    RCPtr_3508 f60_6, f60_7, f60_8, f60_9, f60_10, f60_11;
+    u32 f90[22];
+    JsE8_3508 fE8;
+    JsVal_3508 fEC;
+    VirtPtr_3508 fF0;
+    u32 fF4;
+    JsVal_3508 fF8_0, fF8_1, fF8_2, fF8_3, fF8_4;
+    JsVal_3508 fF8_5, fF8_6, fF8_7, fF8_8, fF8_9;
+    JsVal_3508 fF8_10, fF8_11, fF8_12, fF8_13, fF8_14;
+    JsName_3508 f134_0, f134_1, f134_2, f134_3, f134_4, f134_5;
+    JsName_3508 f134_6, f134_7, f134_8, f134_9, f134_10, f134_11;
+    JsName_3508 f134_12, f134_13, f134_14, f134_15, f134_16, f134_17;
+    JsName_3508 f134_18, f134_19, f134_20, f134_21;
+    List_3508 f18C;
+    List_3508 f198;
+    List_3508 f1A4;
+    void *poolMem;
+    VirtObj_3508 *pool;
+    WStr_3508 f1B8;
+    u32 f1C4;
+    void *f1C8;
+    u32 f1CC;
+    u8 f1D0;
+    u8 pad1D1[3];
+    void *f1D4, *f1D8, *f1DC;
+    void *f1E0;
+
+    ~View_3508();
+};
+
+View_3508::~View_3508() {
+    if (res != NULL) {
+        _ZN3paf4View12PageCloseAllEv(this);
+        s32 tbl;
+        if (PAF_Resource_DOMGetNodeTable((s32)res, 0x400, &tbl) == 0) {
+            s32 node;
+            PAF_Resource_DOMGetNodeFirstChild(tbl, (s32)&node);
+            while (node != 0) {
+                RCObj_3508 *s = *(RCObj_3508 **)func_0000ED54(node);
+                if (s != NULL && --s->ref <= 0) {
+                    delete s;
+                }
+                PAF_Resource_DOMGetNodeNext(node, &node);
+            }
+        }
+        ((void (*)(void *))func_0000A6D0)(this);
+        s32 err;
+        if (f1E0 != NULL) {
+            err = func_000357D4(res);
+        } else {
+            err = func_00035708(res);
+        }
+        if (err != 0) {
+            sce_paf_private_printf(D_000D13E4, err);
+        }
+    }
+    if (poolMem != NULL) {
+        if (pool != NULL) {
+            delete pool;
+        }
+        sce_paf_private_free(poolMem);
+    }
+}
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", func_00003D4C);
-#else
+#elif FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pafmini", func_00003400);
 
 INCLUDE_ASM("nonmatchings/pafmini", func_00003AEC);
