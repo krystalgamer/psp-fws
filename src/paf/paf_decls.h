@@ -7910,7 +7910,7 @@ void func_00027644(struct Unk_func_00027644_0 *arg0, s32 arg1);
 void func_0002770C(struct Unk_func_0002770C_0 *arg0, s32 arg1);
 void func_000277C8(void *, void *);
 void func_00027854(void *);
-M2C_UNK func_000278D0(void *, s32);
+void func_000278D0(void *, s32);
 void func_00027A24(struct Unk_func_00027A24_0 *arg0);
 #ifdef __cplusplus
 M2C_UNK func_00027AE4(...);
