@@ -1066,37 +1066,37 @@ public:
 /* vtable _ZTV14Class_00064AA0 is data (vptr = label - 8 + 8) */
 class Class_00064AA0 : public Class_00064400, public Class_00064420 {
 public:
-    s32 f3C;
+    volatile s32 f3C;
     u8 pad40[0x10];
-    s32 f50, f54;
+    volatile s32 f50, f54;
     struct W8 {
         Class_000644E8 b;
         s32 p;
         W8(const char *s) : b(s) {}
     };
     W8 m58;
-    s32 f60, f64, f68, f6C, f70, f74;
-    bool f78;
-    s32 f7C;
-    bool f80, f81, f82;
+    volatile s32 f60, f64, f68, f6C, f70, f74;
+    volatile bool f78;
+    volatile s32 f7C;
+    volatile bool f80, f81, f82;
     u8 pad83[5];
     u8 m88[8];
     u8 m90[0x38];
-    s32 fC8, fCC;
+    volatile s32 fC8, fCC;
     u8 padD0[4];
-    s32 fD4;
+    volatile s32 fD4;
     u8 padD8[4];
-    s32 fDC, fE0;
+    volatile s32 fDC, fE0;
     u8 padE4;
-    bool fE5;
+    volatile bool fE5;
     u8 padE6[2];
-    s32 fE8;
+    volatile s32 fE8;
     u8 padEC[0xC];
-    bool fF8;
+    volatile bool fF8;
     u8 padF9[0xF];
-    bool f108;
+    volatile bool f108;
     u8 pad109[3];
-    s32 f10C;
+    volatile s32 f10C;
     Cx_00064AD8 m110, m124;
     Class_00064AA0();
     virtual ~Class_00064AA0();
