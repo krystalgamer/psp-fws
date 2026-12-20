@@ -2076,7 +2076,101 @@ extern "C" s32 func_000BD4D4(void *o_v, s32 *p1, s32 *p2, s32 *p3, s32 *p4, s32 
 #else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BD4D4);
 #endif
+#if FW_VERSION == 100
+struct CacheVt_BD800 {
+    void *ctx00;
+    u8 pad04[0x18];
+    s32 (*put1C)(void *, void *, u8 *, s32);
+    u8 pad20[0x0C];
+    s32 (*get2C)(void *, void *, u8 *);
+};
+
+struct Lib_BD800 {
+    u8 pad00[0x08];
+    CacheVt_BD800 *cache8;
+};
+
+struct Font_BD800 {
+    u8 pad00[0x40];
+    s32 f40;
+    u8 pad44[0x04];
+    Lib_BD800 *lib48;
+    u8 pad4C[0x04];
+    s32 f50;
+    u32 ver;
+};
+
+struct ShadowGlyph_BD800 {
+    s32 w;
+    s32 h;
+    s32 left;
+    s32 top;
+};
+
+struct Obj_BD800 {
+    u32 f00;
+    Font_BD800 *font;
+    u32 f08;
+    u32 f0C;
+    ShadowGlyph_BD800 glyph;
+};
+
+extern "C" s32 func_000BD800(GlyphCtx_BC3B8 *o_v, s32 *p1, s32 *p2, s32 *p3, s32 *p4, s32 *p5, s32 *p6, s32 cache, s32 hit) {
+    Obj_BD800 *o = (Obj_BD800 *)o_v;
+    u8 buf[6];
+    s32 readErr;
+    ShadowGlyph_BD800 *g = &o->glyph;
+
+    if (o->font->ver < 2) {
+        *p6 = 0;
+        *p5 = 0;
+        *p4 = 0;
+        *p3 = 0;
+        *p2 = 0;
+        *p1 = 0;
+        return 0;
+    }
+
+    s32 got = 0;
+    if (cache != 0 && hit != 0) {
+        if (o->font->lib48->cache8->get2C(o->font->lib48->cache8->ctx00, (void *)cache, buf) >= 0) {
+            got = 1;
+        }
+    }
+    if (!got) {
+        if (((s32 (*)(void *, s32, s32, u8 *, s32, s32, s32 *))func_000BEF7C)(o->font->lib48, o->font->f40, o->font->f50, buf, 6, 1, &readErr) == 0) {
+            return (s32)0x80460007;
+        }
+        if (readErr != 0) {
+            return (s32)0x80460007;
+        }
+        if (cache != 0 && hit == 0) {
+            o->font->lib48->cache8->put1C(o->font->lib48->cache8->ctx00, (void *)cache, buf, 6);
+        }
+    }
+
+    s32 v0 = func_000BE248(buf, 0, 14);
+    s32 v1 = func_000BE248(buf, 14, 7);
+    s32 v2 = func_000BE248(buf, 21, 7);
+    s32 v3 = func_000BE1EC(buf, 28, 7);
+    s32 v4 = func_000BE1EC(buf, 35, 7);
+    s32 v5 = func_000BE248(buf, 42, 2);
+
+    *p1 = v1;
+    g->w = v1;
+    *p2 = v2;
+    g->h = v2;
+    *p3 = v3;
+    g->left = v3;
+    *p4 = v4;
+    g->top = v4;
+    *p5 = v5;
+    *p6 = v0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BD800);
+#endif
 #if FW_VERSION == 100
 struct CacheVt_BDA14 {
     void *ctx;
