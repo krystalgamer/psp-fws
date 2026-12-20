@@ -1210,7 +1210,17 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007BD44);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007BE90);
 
+#if FW_VERSION == 100
+struct K_7C2D8 { float v; };
+extern const K_7C2D8 k_7C2D8_1_0 = { 1.0f };
+extern const K_7C2D8 k_7C2D8_30_0 = { 30.0f };
+extern const K_7C2D8 k_7C2D8_24_0 = { 24.0f };
+extern const K_7C2D8 k_7C2D8_56_0 = { 56.0f };
+extern const K_7C2D8 k_7C2D8_m20_0 = { -20.0f };
+extern const K_7C2D8 k_7C2D8_66_0 = { 66.0f };
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007C2D8);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000DA2EC);
 
@@ -1491,7 +1501,199 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00096A1C);
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107540);
 
-INCLUDE_RODATA("nonmatchings/pafmini_078748", D_0010756C);
+static inline vec4 mkv_7C2D8(float a, float b, float c, float d) {
+    vec4 v;
+    v.x = a;
+    v.y = b;
+    v.z = c;
+    v.w = d;
+    return v;
+}
+
+struct Surf_7C2D8 {
+    u8 pad0[0x18];
+    s32 w;
+    s32 h;
+};
+
+
+struct TexPtr_7C2D8 {
+    Surf_7C2D8 *p;
+    Surf_7C2D8 *get() const { return p; }
+    Surf_7C2D8 *operator->() const { return p; }
+    operator bool() const { return p != 0; }
+};
+
+struct SPrim_7C2D8 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual s32 v8_GetStyle(s32 id, s32 &out);
+    u32 flags;
+    u8 pad08[4];
+    bool hasTex;
+    u8 pad0D[0x57];
+    Surf_7C2D8 *tex;
+    u8 pad68[0x58];
+
+    void SetTex(Surf_7C2D8 *t) {
+        flags |= 0x8000;
+        ((void (*)(void *, void *))func_0000AC60)(&tex, t);
+    }
+};
+
+struct XmItem_7C2D8 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17();
+    virtual s32 v18_SetStyleVec(s32 part, s32 style, const vec4 &val);
+
+    u8 pad04[0x1C];
+    SPrim_7C2D8 p020;       // +0x020..0x0E0
+    SPrim_7C2D8 *p0E0;      // +0x0E0
+    u8 pad0E4[0x0C];
+    SPrim_7C2D8 p0F0;       // +0x0F0..0x1B0
+    SPrim_7C2D8 *p1B0;      // +0x1B0
+    u8 pad1B4[0x0C];
+    SPrim_7C2D8 p1C0;       // +0x1C0..0x280
+    u8 pad280[0x40];
+    SPrim_7C2D8 p2C0;       // +0x2C0..0x380
+    u8 pad380[0x300];
+    SPrim_7C2D8 p680;       // +0x680..0x740
+    SPrim_7C2D8 *p740;      // +0x740
+    u8 pad744[0x0C];
+    SPrim_7C2D8 p750;       // +0x750..0x810
+    SPrim_7C2D8 p810;       // +0x810..0x8D0
+    SPrim_7C2D8 p8D0;       // +0x8D0..0x990
+    u8 pad990[0x300];
+    SPrim_7C2D8 pC90;       // +0xC90..0xD50
+    SPrim_7C2D8 *pD50;      // +0xD50
+    SPrim_7C2D8 *pD54;      // +0xD54
+    SPrim_7C2D8 *pD58;      // +0xD58
+    SPrim_7C2D8 *pD5C;      // +0xD5C
+    SPrim_7C2D8 *pD60;      // +0xD60
+    SPrim_7C2D8 *pD64;      // +0xD64
+    SPrim_7C2D8 *pD68;      // +0xD68
+    SPrim_7C2D8 *pD6C;      // +0xD6C
+    u8 padD70[0x7C8];
+    s32 f1538;              // +0x1538
+    u8 pad153C[0x74];
+    vec4 f15B0;             // +0x15B0
+    u8 pad15C0[0x10];
+    vec4 f15D0;             // +0x15D0
+    vec4 f15E0;             // +0x15E0
+};
+
+#define SET_M_7C2D8(obj) do { (obj).SetTex(tex.get()); (obj).hasTex = (tex.get() != 0); } while (0)
+#define SET_P_7C2D8(ptr) do { if (ptr) { (ptr)->SetTex(tex.get()); (ptr)->hasTex = (tex.get() != 0); } } while (0)
+
+extern "C" s32 func_0007C2D8(XmItem_7C2D8 *self, const TexPtr_7C2D8 &tex, s32 idx) {
+    switch (idx) {
+        case 0:  SET_M_7C2D8(self->p020); break;
+        case 1:  SET_P_7C2D8(self->p0E0); break;
+        case 2:  SET_M_7C2D8(self->p0F0); break;
+        case 3:  SET_P_7C2D8(self->p1B0); break;
+        case 7:  SET_M_7C2D8(self->p8D0); break;
+        case 8:  SET_M_7C2D8(self->p1C0); break;
+        case 9:  SET_M_7C2D8(self->p750); break;
+        case 10: SET_M_7C2D8(self->pC90); break;
+        case 11: SET_M_7C2D8(self->p810); break;
+        case 12: SET_P_7C2D8(self->pD50); break;
+        case 13: SET_P_7C2D8(self->pD54); break;
+        case 14: SET_M_7C2D8(self->p2C0); break;
+        case 15: SET_M_7C2D8(self->p680); break;
+        case 16: SET_P_7C2D8(self->p740); break;
+        case 17: SET_P_7C2D8(self->pD58); break;
+        case 18: SET_P_7C2D8(self->pD5C); break;
+        case 19: SET_P_7C2D8(self->pD60); break;
+        case 20: SET_P_7C2D8(self->pD64); break;
+        case 21: SET_P_7C2D8(self->pD68); break;
+        case 22: SET_P_7C2D8(self->pD6C); break;
+        default: return -1;
+    }
+
+    if ((bool)tex && idx != 8 && idx != 9 && idx != 10 && idx != 11 && idx != 13) {
+            self->v18_SetStyleVec(idx, 0x12, mkv_7C2D8((float)tex->w, (float)tex->h, 0.0f, k_7C2D8_1_0.v));
+    }
+
+    s32 stE, st7, st3, st10;
+    if ((bool)tex && idx == 0x0E) {
+            if (self->p020.tex != 0) {
+                ((void (*)(void *, s32, s32 *))func_0003DEDC)(&self->p2C0, 0x19, &stE);
+                if (stE == 3) {
+                    vec4 v;
+                    v = mkv_7C2D8((float)self->p020.tex->w, (float)self->p020.tex->h, 0.0f, k_7C2D8_1_0.v) + self->f15D0;
+                    self->v18_SetStyleVec(0x0E, 0x12, v);
+                }
+                return 0;
+            }
+    }
+
+    if ((bool)tex && idx == 7) {
+            if (self->p020.tex != 0) {
+                ((void (*)(void *, s32, s32 *))func_0003DEDC)(&self->p8D0, 0x19, &st7);
+                if (st7 == 3) {
+                    vec4 v;
+                    v = mkv_7C2D8((float)self->p020.tex->w, (float)self->p020.tex->h, 0.0f, k_7C2D8_1_0.v) + self->f15E0;
+                    self->v18_SetStyleVec(7, 0x12, v);
+                }
+                return 0;
+            }
+    }
+
+    if ((bool)tex && idx == 1) {
+            if (self->f1538 != 4) {
+                if (self->f1538 != 7) {
+                self->v18_SetStyleVec(1, 0x12, mkv_7C2D8(k_7C2D8_30_0.v, k_7C2D8_24_0.v, 0.0f, k_7C2D8_1_0.v));
+                return 0;
+                }
+            }
+    }
+
+    if ((bool)tex && idx == 3) {
+            if (self->f1538 == 8) {
+                if (self->p1B0 != 0) {
+                    self->p1B0->v8_GetStyle(0x19, st3);
+                    if (st3 == 3) {
+                        self->v18_SetStyleVec(3, 0x10, mkv_7C2D8(0.0f, 0.0f, 0.0f, k_7C2D8_1_0.v));
+                        self->v18_SetStyleVec(3, 0x12, mkv_7C2D8(k_7C2D8_56_0.v, k_7C2D8_56_0.v, 0.0f, k_7C2D8_1_0.v));
+                    } else {
+                        self->v18_SetStyleVec(3, 0x10, mkv_7C2D8(k_7C2D8_m20_0.v, 0.0f, 0.0f, k_7C2D8_1_0.v));
+                        if (self->pD50 != 0) {
+                            self->pD50->hasTex = false;
+                        }
+                    }
+                }
+                return 0;
+            }
+    }
+
+    if ((bool)tex && idx == 0x10) {
+            if (self->f1538 == 8) {
+                if (self->p740 != 0) {
+                    st10 = 0;
+                    self->p740->v8_GetStyle(0x19, st10);
+                    if (st10 == 3) {
+                        self->v18_SetStyleVec(0x10, 0x10, mkv_7C2D8(0.0f, 0.0f, 0.0f, k_7C2D8_1_0.v) + self->f15B0);
+                        self->v18_SetStyleVec(0x10, 0x12, mkv_7C2D8(k_7C2D8_66_0.v, k_7C2D8_66_0.v, 0.0f, k_7C2D8_1_0.v));
+                    } else {
+                        self->v18_SetStyleVec(0x10, 0x10, mkv_7C2D8(k_7C2D8_m20_0.v, 0.0f, 0.0f, k_7C2D8_1_0.v) + self->f15B0);
+                        if (self->pD50 != 0) {
+                            self->pD50->hasTex = false;
+                        }
+                    }
+                }
+                return 0;
+            }
+    }
+
+    return 0;
+}
+
+#undef SET_M_7C2D8
+#undef SET_P_7C2D8
+
 
 extern "C" s32 func_0009339C(u8 *arg0, s32 out, u32 sel) {
     s32 *p;
