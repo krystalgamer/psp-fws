@@ -58,7 +58,17 @@ s32 func_0004EF08(void *arg0) {
     return M2C_FIELD(arg0, s32 *, (0x30 + LAYOUT_152_P12));
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004EE10", func_0004EF10);
+extern "C" void func_00030618(s32);
+
+s32 func_0004EF10(s32 self_) {
+    Class_000609C0_2 *self = (Class_000609C0_2 *)self_;
+    func_0002DC5C((volatile s32 *)&self->unk34);
+    self->f30 = -1;
+    self->f20 = 0;
+    self->f1C = -1;
+    func_00030618(self->f28);
+    func_0002DC98((s32)&self->unk34);
+}
 
 s32 func_0004EF64(s32 arg0) {
     return (s32) ((u32) ~M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_150_P4)) >> 0x1F);
