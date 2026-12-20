@@ -20,9 +20,231 @@ s32 func_00038E80(s32 arg0) {
     return D_000463B8;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00038E8C);
+struct Au3C270;
+extern "C" {
+extern char D_00045018[], D_00045024[], D_00045030[], D_0004503C[], D_00045048[], D_00045054[], D_0004505C[];
+extern u8 *D_00045A6C;
+extern s32 D_000463A8;
+extern u8 *D_000463AC[3];
+void func_0003E79C(char *);
+void func_0003EED8(char *);
+s32 sceMpegQueryMemSize(s32);
+s32 sceMpegCreate(void *, void *, s32, void *, s32, s32, s32);
+s32 sceMpegInitAu(void *, s32, Au3C270 *);
+s32 sceMpeg_11CAB459(void *, s32 *, s32 *);
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003936C);
+struct Base45158 {
+    Cx_00043A98 m04; u8 pad10[8];
+    Cx_00043A98 m18; u8 pad24[8];
+    Cx_00043A98 m2C; u8 pad38[8];
+    Cx_00043A98 m40; u8 pad4C[8];
+    Base45158() : m04(D_00045018), m18(D_00045018), m2C(D_00045018), m40(D_00045018) {}
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
+    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(); virtual void v19();
+};
+
+struct AvcBuf38E8C {
+    u8 pad0[0x14];
+    s32 f14;
+    u8 pad18[0xC];
+    void *au;
+    s32 mpeg;
+    u8 pad2C[0xC];
+};
+
+struct AtracBuf38E8C {
+    u8 pad0[0xC];
+    s32 fC;
+    void *au;
+    u8 pad14[8];
+};
+
+struct PcmBuf38E8C {
+    u8 pad0[0xC];
+    void *au;
+    s32 pad10;
+};
+
+struct Au38E8C {
+    u8 data[0x18];
+};
+
+struct Thread38E8C : public CThread {
+    u8 pad_t[0x54 - sizeof(CThread)];
+    void *ringbuf54;
+    u8 pad58[4];
+    u8 obj5C[0x10];
+    Thread38E8C() { func_0003E79C((char *)this); }
+    void *GetRingBuf() { return ringbuf54; }
+};
+
+struct FixedPoolAvc {
+    AvcBuf38E8C buf[3];
+    Cp_paf pool;
+    FixedPoolAvc() : pool((void *)buf, 3, sizeof(AvcBuf38E8C)) {}
+};
+struct FixedPoolAtrac {
+    AtracBuf38E8C buf[4];
+    Cp_paf pool;
+    FixedPoolAtrac() : pool((void *)buf, 4, sizeof(AtracBuf38E8C)) {}
+};
+struct FixedPoolPcm {
+    PcmBuf38E8C buf[2];
+    Cp_paf pool;
+    FixedPoolPcm() : pool((void *)buf, 2, sizeof(PcmBuf38E8C)) {}
+};
+
+class Class_000450B0 : public Base45158, public Class_00043FD0, public Class_00043FF0 {
+public:
+    s32 state90;
+    s32 pad94;
+    s32 pad98;
+    Class_00044158 m9C;
+    s32 padA0;
+    u8 bufA4[0x28];
+    Class_00044158 mCC;
+    s32 padD0;
+    u8 padD4[0xC];
+    u8 bufE0[0x344];
+    u8 buf424[0x344];
+    s32 pad768;
+    s32 m76C;
+    s32 m770;
+    s32 m774;
+    s32 pad778;
+    s32 m77C;
+    s32 pad780;
+    s32 pad784;
+    s32 idx788[3];
+    u8 pad794[0xC];
+    FixedPoolAvc avcPool;
+    FixedPoolAtrac atracPool;
+    FixedPoolPcm pcmPool;
+    void *mpeg940;
+    u8 *mpegBuf944;
+    s32 mpegMemSize948;
+    u8 *ddrTop94C;
+    s32 pad950;
+    void *ringbuf954;
+    u8 buf958[0x24];
+    u8 buf97C[0x20];
+    u8 buf99C[0x80];
+    Thread38E8C thread;
+    Class_000450B0();
+};
+
+Class_000450B0::Class_000450B0()
+    : Base45158(),
+      Class_00043FD0((M2C_UNK)D_00045030, (M2C_UNK)D_00045024),
+      Class_00043FF0(),
+      m9C(D_0004503C),
+      mCC(D_00045048),
+      avcPool(),
+      atracPool(),
+      pcmPool(),
+      thread() {
+    ((void (*)(void *, const char *))func_0002C764)(&m9C, D_00045054);
+    D_000463A8 = 0;
+    m770 = 0;
+    m76C = 0;
+    m77C = 0;
+    state90 = 0;
+    m774 = 0;
+    sce_paf_private_memset(bufE0, 0, 0x344);
+    sce_paf_private_memset(buf424, 0, 0x344);
+    sce_paf_private_memset(bufA4, 0, 0x28);
+    sce_paf_private_memset(buf958, 0, 0x24);
+    sce_paf_private_memset(buf97C, 0, 0x20);
+    sce_paf_private_memset(buf99C, 0, 0x80);
+    for (s32 i = 0; i < 3; i++) {
+        idx788[i] = i;
+    }
+    func_0002B9C0((s32)(Class_00043FF0 *)this, (s32)thread.obj5C, (s32)this);
+    func_0003EED8((char *)&thread);
+    mpeg940 = new s32;
+    ddrTop94C = D_00045A6C;
+    D_000463AC[0] = ddrTop94C + 0x10000;
+    D_000463AC[1] = ddrTop94C + 0x30000;
+    D_000463AC[2] = ddrTop94C + 0x50000;
+    if (ddrTop94C == 0) {
+        state90 = 7;
+        return;
+    }
+    ringbuf954 = thread.GetRingBuf();
+    D_000463B8 = (s32)mpeg940;
+    mpegMemSize948 = sceMpegQueryMemSize(3);
+    mpegBuf944 = new u8[mpegMemSize948];
+    if (sceMpegCreate(mpeg940, mpegBuf944, mpegMemSize948, ringbuf954, 0x300, 3, (s32)ddrTop94C) != 0) {
+        state90 = 4;
+        return;
+    }
+    for (s32 i = 0; i < 3; i++) {
+        Au38E8C *au = new Au38E8C;
+        avcPool.buf[i].au = au;
+        if (au == 0) {
+            state90 = 7;
+            return;
+        }
+        avcPool.buf[i].f14 = 0;
+        avcPool.buf[i].mpeg = (s32)mpeg940;
+        if (sceMpegInitAu(mpeg940, (s32)D_000463AC[i], (Au3C270 *)au) != 0) {
+            state90 = 4;
+            return;
+        }
+    }
+    s32 esSize, outSize;
+    for (s32 i = 0; i < 4; i++) {
+        Au38E8C *au = new Au38E8C;
+        atracPool.buf[i].au = au;
+        if (au == 0) {
+            state90 = 7;
+            return;
+        }
+        atracPool.buf[i].fC = 0;
+        if (sceMpegQueryAtracEsSize((s32)mpeg940, &esSize, &outSize) != 0) {
+            state90 = 4;
+            return;
+        }
+        void *es = sce_paf_private_memalign(0x40, esSize);
+        if (es == 0) {
+            state90 = 7;
+            return;
+        }
+        if (sceMpegInitAu(mpeg940, (s32)es, (Au3C270 *)atracPool.buf[i].au) != 0) {
+            state90 = 4;
+            return;
+        }
+    }
+    for (s32 i = 0; i < 2; i++) {
+        Au38E8C *au = new Au38E8C;
+        pcmPool.buf[i].au = au;
+        if (au == 0) {
+            state90 = 7;
+            return;
+        }
+        if (sceMpeg_11CAB459(mpeg940, &esSize, &outSize) != 0) {
+            state90 = 4;
+            return;
+        }
+        void *es = sce_paf_private_memalign(0x40, esSize);
+        if (es == 0) {
+            state90 = 7;
+            return;
+        }
+        if (sceMpegInitAu(mpeg940, (s32)es, (Au3C270 *)pcmPool.buf[i].au) != 0) {
+            state90 = 4;
+            return;
+        }
+    }
+    thread.Start(D_0004505C, 0x8000);
+    func_0002C3C8(&thread, 0x23);
+}
 
 extern "C" s32 sceMpegUnRegistStream(...);
 extern "C" void sceMpegAvcDecodeStop(...);
