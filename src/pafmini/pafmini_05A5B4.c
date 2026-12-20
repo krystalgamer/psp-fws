@@ -571,7 +571,113 @@ int paf::PhHandler::SetCallBack(int id, void (*cb)(paf::PhWidget *, paf::PhEvent
     return found != 0;
 }
 
+#if FW_VERSION == 100
+struct Ev_DC {
+    virtual void key();
+    virtual ~Ev_DC() {}
+    u32 type;
+    u32 unk8;
+    s32 unkC[4];
+    s32 unk1C;
+};
+
+struct CbEnt_DC {
+    u32 id;
+    void (*fn)(void *, Ev_DC *, void *);
+    void *arg;
+    bool disabled;
+    u8 padD[3];
+};
+
+struct CbIt_DC {
+    CbEnt_DC *p;
+    CbIt_DC() {}
+    CbIt_DC(CbEnt_DC *p_) : p(p_) {}
+    ~CbIt_DC() {}
+    bool operator==(const CbIt_DC &o) const { return p == o.p; }
+    CbIt_DC operator++(int) {
+        CbIt_DC tmp(*this);
+        p++;
+        return tmp;
+    }
+    CbIt_DC operator+(s32 n) const {
+        CbIt_DC r(*this);
+        r.p += n;
+        return CbIt_DC(r);
+    }
+};
+
+struct CbVec_DC {
+    CbEnt_DC *data;
+    s32 count;
+    s32 cap;
+    s32 unkC;
+    s32 size() const { return count; }
+    CbIt_DC begin() { return CbIt_DC(data); }
+    CbIt_DC erase(CbIt_DC first, CbIt_DC last);
+    CbIt_DC erase(CbIt_DC it) {
+        return erase(it, it + 1);
+    }
+};
+
+struct PhH_DC {
+    virtual s32 IsType(s32);
+    u8 pad04[0x14];
+    bool inCb18;
+    u8 pad19[0x150 - 0x19];
+    CbVec_DC v150;
+    CbVec_DC v160;
+    CbVec_DC v170;
+    CbVec_DC v180;
+    CbVec_DC v190;
+};
+
+s32 paf::PhHandler::DoCallBack(int id, paf::PhEvent *ev_p) {
+    PhH_DC *self = (PhH_DC *)this;
+    if (!self->IsType(paf::PhWidget::WidgetType())) {
+        return -5;
+    }
+    self->inCb18 = 1;
+    CbIt_DC it(0);
+    CbIt_DC end(0);
+    if (func_00043550(self, id, &it, &end) < 0) {
+        return -1;
+    }
+    for (; !(it == end); it++) {
+        u32 cid = it.p->id;
+        if (cid == (u32)id || cid == ((u32)id | 0x100000) || cid == ((u32)id | 0x200000)) {
+            CbEnt_DC *e = it.p;
+            Ev_DC copy(*(Ev_DC *)ev_p);
+            if (!e->disabled) {
+                if (e->fn != NULL) {
+                    e->fn(self, &copy, e->arg);
+                }
+            }
+            if (it.p->id == (u32)id && ((copy.type >> 18) & 1) == 0) {
+                ((Ev_DC *)ev_p)->type = (((Ev_DC *)ev_p)->type & 0xFFF0FFFF) | 0x20000;
+            }
+        }
+    }
+    self->inCb18 = 0;
+    while (self->v190.size() != 0) {
+        it = self->v190.begin();
+        u32 cid = it.p->id;
+        if (cid & 0x10000) {
+            func_00044604((V_4604 *)&self->v150, (E_4604 *)it.p);
+        } else if (cid & 0x20000) {
+            func_00044604((V_4604 *)&self->v160, (E_4604 *)it.p);
+        } else if (cid & 0x80000) {
+            func_00044604((V_4604 *)&self->v170, (E_4604 *)it.p);
+        } else if (cid & 0x100000) {
+            func_00044604((V_4604 *)&self->v180, (E_4604 *)it.p);
+        }
+        self->v190.erase(it);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_05A5B4", _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE);
+#endif
 
 #if FW_VERSION == 100
 extern "C" PafCallBackIter func_00044698(void *, PafCallBackIter, PafCallBackIter);
