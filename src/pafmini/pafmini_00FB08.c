@@ -3696,9 +3696,217 @@ Class_000FE160::~Class_000FE160() {
 Class_000FE128::~Class_000FE128() {
 }
 
+#if FW_VERSION == 100
+struct V_00020F80;
+struct R_00020F80;
+struct V_1040;
+struct R_1040;
+struct Vec_21100;
+struct PSJSVal_21100;
+extern "C" {
+extern u16 D_000FE238[];
+extern u16 D_000FE24C[];
+extern u16 D_000FE25C[];
+extern u16 D_000FE26C[];
+extern u16 D_000FE284[];
+extern u16 D_000FE294[];
+extern u16 D_000FE2A0[];
+extern u16 D_000FE2B4[];
+void func_000274CC();
+void func_00020F80(V_00020F80 *, R_00020F80 **);
+void func_00021040(V_1040 *, R_1040 **);
+void func_00021100(Vec_21100 *, const PSJSVal_21100 *);
+}
+
+template <class T>
+struct Alloc18D88 {
+    Alloc18D88() {}
+    ~Alloc18D88() {}
+};
+
+struct Pair18D88 {
+    const char *name;
+    PSJSValueImpl *val;
+    Pair18D88(const char *s, PSJSValueImpl *v) : name(s), val(v) {
+        if (val != NULL) {
+            val->refCount++;
+        }
+    }
+    ~Pair18D88() {
+        if (val != NULL) {
+            val->DecRef();
+        }
+    }
+};
+
+struct NameHandle18D88 {
+    psjsname_impl *impl;
+    void operator=(const psjsname &o) {
+        if (impl != o.impl) {
+            if (impl != NULL) {
+                impl->DecRef();
+            }
+            impl = o.impl;
+            if (impl != NULL) {
+                impl->refCount++;
+            }
+        }
+    }
+};
+
+struct BinHdr18D88 {
+    u32 f00;
+    u32 f04;
+    u32 codeOff;
+    u32 f0C;
+    u32 strOff;
+    u32 strSize;
+    u32 strCnt;
+    u32 nameOff;
+    u32 nameSize;
+    u32 nameCnt;
+    u32 symOff;
+    u32 symSize;
+    u32 symCnt;
+};
+
+struct Val18D88 {
+    PSJSValueImpl *impl;
+};
+
+struct Field08_18D88 {
+    u32 a;
+    u32 b;
+    Field08_18D88() : a(0), b(0) {}
+};
+
+struct CtxImpl18D88 {
+    s32 refCount;
+    u32 f04;
+    u8 f08[8];
+    u8 *codePtr;
+    u8 f14[0x10];
+    u8 f24[0x10];
+    u8 f34[0x10];
+    u8 f44[0x10];
+    u8 f54[0x10];
+    u8 f64[0x10];
+    u8 f74[0x10];
+    u8 f84[0x10];
+    u8 f94[0x10];
+    s32 fA4;
+    u8 padA8[8];
+    NameHandle18D88 nB0, nB4, nB8, nBC, nC0, nC4, nC8, nCC;
+    Val18D88 vD0, vD4, vD8, vDC, vE0, vE4, vE8, vEC, vF0, vF4, vF8, vFC, v100, v104, v108;
+    s32 f10C;
+    u8 s110[4];
+    s32 f114;
+
+    CtxImpl18D88(void *a1, BinHdr18D88 *hdr);
+};
+
+static inline psjsname make_name1_18D88(void *tbl, const u16 *p) {
+    psjsname nm;
+    func_00029F04((s32)&nm, (s32)tbl, (s32)p);
+    return nm;
+}
+
+static inline psjsname make_name2_18D88(void *tbl, const u16 *p, int len) {
+    psjsname nm;
+    func_00029FB4((s32)&nm, (s32)tbl, (s32)p, len);
+    return nm;
+}
+
+CtxImpl18D88::CtxImpl18D88(void *a1, BinHdr18D88 *hdr) {
+    refCount = 0;
+    ((void (*)(void *, void *))func_000274CC)(&f04, a1);
+    new (&f08) Field08_18D88();
+    codePtr = NULL;
+    ((void (*)(void *, const Alloc18D88<psjsstring> &))func_00020D28)(&f14, Alloc18D88<psjsstring>());
+    ((void (*)(void *, const Alloc18D88<psjsname> &))func_00020DAC)(&f24, Alloc18D88<psjsname>());
+    ((void (*)(void *, const Alloc18D88<Pair18D88> &))func_00020E30)(&f34, Alloc18D88<Pair18D88>());
+    ((void (*)(void *, const Alloc18D88<PSJSValue> &))func_00020EB4)(&f44, Alloc18D88<PSJSValue>());
+    ((void (*)(void *, const Alloc18D88<s32> &))func_00020EC4)(&f54, Alloc18D88<s32>());
+    ((void (*)(void *, const Alloc18D88<u16> &))func_00020F14)(&f64, Alloc18D88<u16>());
+    ((void (*)(void *, const Alloc18D88<PSJSValue> &))func_00020EB4)(&f74, Alloc18D88<PSJSValue>());
+    ((void (*)(void *, const Alloc18D88<PSJSValue> &))func_00020EB4)(&f84, Alloc18D88<PSJSValue>());
+    ((void (*)(void *, const Alloc18D88<PSJSValue> &))func_00020EB4)(&f94, Alloc18D88<PSJSValue>());
+    fA4 = 0;
+    nB0.impl = NULL;
+    nB4.impl = NULL;
+    nB8.impl = NULL;
+    nBC.impl = NULL;
+    nC0.impl = NULL;
+    nC4.impl = NULL;
+    nC8.impl = NULL;
+    nCC.impl = NULL;
+    vD0.impl = NULL;
+    vD4.impl = NULL;
+    vD8.impl = NULL;
+    vDC.impl = NULL;
+    vE0.impl = NULL;
+    vE4.impl = NULL;
+    vE8.impl = NULL;
+    vEC.impl = NULL;
+    vF0.impl = NULL;
+    vF4.impl = NULL;
+    vF8.impl = NULL;
+    vFC.impl = NULL;
+    v100.impl = NULL;
+    v104.impl = NULL;
+    v108.impl = NULL;
+    f10C = 0;
+    new (&s110) psjsstring((const u16 *)NULL);
+    f114 = -1;
+
+    codePtr = (u8 *)hdr + hdr->codeOff;
+
+    func_00020F4C_v100(&f14, hdr->strCnt);
+    u32 strLen = hdr->strSize >> 1;
+    const u16 *strBase = (const u16 *)((u8 *)hdr + hdr->strOff);
+    for (u32 i = 0; i < strLen; ) {
+        const u16 *p = strBase + i;
+        ((void (*)(void *, const psjsstring &))func_00020F80)(&f14, psjsstring(p));
+        i += func_0002F038((u16 *)p) + 1;
+    }
+
+    func_0002100C_v100(&f24, hdr->nameCnt);
+    u32 nameLen = hdr->nameSize >> 1;
+    const u16 *nameBase = (const u16 *)((u8 *)hdr + hdr->nameOff);
+    for (u32 i = 0; i < nameLen; ) {
+        const u16 *p = nameBase + i;
+        ((void (*)(void *, const psjsname &))func_00021040)(&f24, make_name1_18D88(&f64, p));
+        i += func_0002F038((u16 *)p) + 1;
+    }
+
+    func_000210CC(&f34, hdr->symCnt);
+    const char *symBase = (const char *)((u8 *)hdr + hdr->symOff);
+    for (u32 i = 0; i < hdr->symSize; ) {
+        const char *p = symBase + i;
+        PSJSValueImpl *val = ((PSJSValueImpl *(*)(void *))func_0000E824)(&f08);
+        ((void (*)(void *, const void *))func_00021100)(&f34, &Pair18D88(p, val));
+        i += sce_paf_private_strlen(p) + 1;
+    }
+
+    nB0 = make_name2_18D88(&f64, D_000FE238, 9);
+    nB4 = make_name2_18D88(&f64, D_000FE24C, 6);
+    nB8 = make_name2_18D88(&f64, D_000FE25C, 6);
+    nBC = make_name2_18D88(&f64, D_000FE26C, 11);
+    nC0 = make_name2_18D88(&f64, D_000FE284, 7);
+    nC4 = make_name2_18D88(&f64, D_000FE294, 4);
+    nC8 = make_name2_18D88(&f64, D_000FE2A0, 8);
+    nCC = make_name2_18D88(&f64, D_000FE2B4, 7);
+
+    func_00021194(&f44, 30);
+    func_00021194(&f74, 100);
+    func_00021194(&f84, 5);
+    func_00021194(&f94, 5);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00018D88);
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00019468);
+#endif
 
 #if FW_VERSION == 100
 struct CtxImpl_19B48 {
@@ -4624,7 +4832,205 @@ INCLUDE_RODATA("nonmatchings/pafmini_00FB08", D_000FE600);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00FB08", D_000FE614);
 
+#if FW_VERSION == 100
+struct Val_22940;
+extern "C" {
+extern u16 D_000FE574[];
+extern u16 D_000FE590[];
+extern u16 D_000FE59C[];
+extern u16 D_000FE5B0[];
+extern u16 D_000FE5C8[];
+extern u16 D_000FE5E8[];
+extern u16 D_000FE600[];
+extern u16 D_000FE614[];
+extern PSJSAPIEntry D_0010DC6C[];
+extern PSJSAPIEntry D_0010DD3C[];
+extern PSJSAPIEntry D_0010DD6C[];
+extern PSJSAPIEntry D_0010DDAC[];
+extern PSJSAPIEntry D_0010DDF0[];
+extern PSJSAPIEntry D_0010DF20[];
+extern PSJSAPIEntry D_0010DF50[];
+extern PSJSAPIEntry D_0010DFB0[];
+extern PSJSAPIEntry D_0010DFE0[];
+void func_00031D44(PSJSValue *, const PSJSValue &);
+void func_00026E08(const PSJSContext &, PSJSValue &);
+void func_00026464(const PSJSContext &, PSJSValue &);
+void func_00027758(const PSJSContext &, PSJSValue &);
+void func_0001F67C();
+s32 func_0002B5FC(const PSJSContext &, void *, int, int, PSJSValue *, PSJSValue *);
+s32 func_00022940(void *, void *, s32, s32, Val_22940 *, void *);
+void func_0002D044();
+void func_0002E8A0();
+s32 func_000256DC(const PSJSContext &, void *, s32, s32, PSJSValue *, PSJSValue *);
+int func_00026B9C(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+int func_0002621C(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+int func_00025ADC(void *, int, int, int, void *, void *);
+int func_00025B78(void *, int, int, int, void *, void *);
+int func_00025C14(void *, int, int, int, void *, void *);
+int func_00025CB0(void *, int, int, int, void *, void *);
+int func_00025D4C(void *, int, int, int, void *, void *);
+int func_00025DE8(void *, int, int, int, void *, void *);
+int func_00025E84(void *, int, int, int, void *, void *);
+}
+
+struct CtxImpl_1FA58 {
+    u8 pad00[0xB0];
+    psjsname nProto;   /* 0xB0 */
+    u8 padB4[0x0C];
+    psjsname nMsg;     /* 0xC0 */
+    psjsname nName;    /* 0xC4 */
+    u8 padC8[0x08];
+    PSJSValue protos[15]; /* 0xD0..0x108 */
+};
+
+extern "C" void func_0001FA58(PSJSContext *ctx) {
+    CtxImpl_1FA58 **cptr = (CtxImpl_1FA58 **)ctx;
+    (*cptr)->protos[0] = PSJS_BuildValueImpl_Object(*ctx);
+    (*cptr)->protos[1] = PSJS_BuildValueImpl_Object(*ctx);
+    (*cptr)->protos[2] = PSJS_BuildValueImpl_Object(*ctx);
+    (*cptr)->protos[3] = PSJS_BuildValueImpl_Object(*ctx);
+    (*cptr)->protos[4] = PSJS_BuildValueImpl_Object(*ctx);
+    (*cptr)->protos[5] = PSJS_BuildValueImpl_Object(*ctx);
+    (*cptr)->protos[6] = PSJS_BuildValueImpl_Object(*ctx);
+    (*cptr)->protos[7] = PSJS_BuildValueImpl_Object(*ctx);
+    (*cptr)->protos[8] = PSJS_BuildValueImpl_Object(*ctx);
+    (*cptr)->protos[9] = PSJS_BuildValueImpl_Object(*ctx);
+    (*cptr)->protos[10] = PSJS_BuildValueImpl_Object(*ctx);
+    (*cptr)->protos[11] = PSJS_BuildValueImpl_Object(*ctx);
+    (*cptr)->protos[12] = PSJS_BuildValueImpl_Object(*ctx);
+    (*cptr)->protos[13] = PSJS_BuildValueImpl_Object(*ctx);
+    (*cptr)->protos[14] = PSJS_BuildValueImpl_Object(*ctx);
+
+    func_00031D44(&(*cptr)->protos[0], PSJSValue((PSJSValueImpl *)NULL));
+    func_00031D44(&(*cptr)->protos[1], (*cptr)->protos[0]);
+    func_00031D44(&(*cptr)->protos[2], (*cptr)->protos[0]);
+    func_00031D44(&(*cptr)->protos[3], (*cptr)->protos[0]);
+    func_00031D44(&(*cptr)->protos[4], (*cptr)->protos[0]);
+    func_00031D44(&(*cptr)->protos[5], (*cptr)->protos[0]);
+    func_00031D44(&(*cptr)->protos[6], (*cptr)->protos[0]);
+    func_00031D44(&(*cptr)->protos[7], (*cptr)->protos[0]);
+    func_00031D44(&(*cptr)->protos[8], (*cptr)->protos[0]);
+    func_00031D44(&(*cptr)->protos[9], (*cptr)->protos[0]);
+    func_00031D44(&(*cptr)->protos[10], (*cptr)->protos[0]);
+    func_00031D44(&(*cptr)->protos[11], (*cptr)->protos[0]);
+    func_00031D44(&(*cptr)->protos[12], (*cptr)->protos[0]);
+    func_00031D44(&(*cptr)->protos[13], (*cptr)->protos[0]);
+    func_00031D44(&(*cptr)->protos[14], (*cptr)->protos[0]);
+
+    ((void (*)(PSJSContext *, PSJSValue &, const PSJSAPIEntry *))scePaf_DBD69B7B)(ctx, (*cptr)->protos[6], D_0010DD3C);  /* 0xE8 Boolean */
+    ((void (*)(PSJSContext *, PSJSValue &, const PSJSAPIEntry *))scePaf_DBD69B7B)(ctx, (*cptr)->protos[3], D_0010DDAC);  /* 0xDC Int */
+    ((void (*)(PSJSContext *, PSJSValue &, const PSJSAPIEntry *))scePaf_DBD69B7B)(ctx, (*cptr)->protos[4], D_0010DD6C);  /* 0xE0 Float */
+    ((void (*)(PSJSContext *, PSJSValue &, const PSJSAPIEntry *))scePaf_DBD69B7B)(ctx, (*cptr)->protos[0], D_0010DF50);  /* 0xD0 Object */
+    ((void (*)(PSJSContext *, PSJSValue &, const PSJSAPIEntry *))scePaf_DBD69B7B)(ctx, (*cptr)->protos[7], D_0010DC6C);  /* 0xEC Array */
+    ((void (*)(PSJSContext *, PSJSValue &, const PSJSAPIEntry *))scePaf_DBD69B7B)(ctx, (*cptr)->protos[5], D_0010DFE0);  /* 0xE4 String */
+    ((void (*)(PSJSContext *, PSJSValue &, const PSJSAPIEntry *))scePaf_DBD69B7B)(ctx, (*cptr)->protos[1], D_0010DFB0);  /* 0xD4 Function */
+    ((void (*)(PSJSContext *, PSJSValue &, const PSJSAPIEntry *))scePaf_DBD69B7B)(ctx, (*cptr)->protos[2], D_0010DF20);  /* 0xD8 Error? */
+
+    ctx->RegistGlobal("write", ((PSJSValueImpl *(*)(const PSJSContext &, void *, u8))func_0001B4D0)(*ctx, (void *)func_0001F234, 1));
+    ctx->RegistGlobal("writeln", ((PSJSValueImpl *(*)(const PSJSContext &, void *, u8))func_0001B4D0)(*ctx, (void *)func_0001F23C, 1));
+    ctx->RegistGlobal("parseInt", ((PSJSValueImpl *(*)(const PSJSContext &, void *, u8))func_0001B4D0)(*ctx, (void *)func_0001F3D4, 2));
+    ctx->RegistGlobal("parseFloat", ((PSJSValueImpl *(*)(const PSJSContext &, void *, u8))func_0001B4D0)(*ctx, (void *)func_0001F67C, 1));
+    ctx->RegistGlobal("isNaN", ((PSJSValueImpl *(*)(const PSJSContext &, void *, u8))func_0001B4D0)(*ctx, (void *)func_0001F244, 1));
+    ctx->RegistGlobal("isFinite", ((PSJSValueImpl *(*)(const PSJSContext &, void *, u8))func_0001B4D0)(*ctx, (void *)func_0001F304, 1));
+
+    PSJSValueImpl *vObj_imp = ((PSJSValueImpl *(*)(const PSJSContext &, void *, u8))func_0001B4D0)(*ctx, (void *)func_0002B5FC, 1);
+    PSJSValue vObj(vObj_imp);
+    ctx->RegistGlobal("Object", vObj_imp);
+    vObj.SetAttr((*cptr)->nProto, (*cptr)->protos[0]);
+
+    PSJSValueImpl *vArr_imp = ((PSJSValueImpl *(*)(const PSJSContext &, void *, u8))func_0001B4D0)(*ctx, (void *)func_00022940, 1);
+    PSJSValue vArr(vArr_imp);
+    ctx->RegistGlobal("Array", vArr_imp);
+    vArr.SetAttr((*cptr)->nProto, (*cptr)->protos[7]);
+
+    PSJSValueImpl *vStr_imp = ((PSJSValueImpl *(*)(const PSJSContext &, void *, u8))func_0001B4D0)(*ctx, (void *)func_0002D044, 1);
+    PSJSValue vStr(vStr_imp);
+    ctx->RegistGlobal("String", vStr_imp);
+    vStr.SetAttr((*cptr)->nProto, (*cptr)->protos[5]);
+
+    PSJSValue vFromCC(((PSJSValueImpl *(*)(const PSJSContext &, void *, u8))func_0001B4D0)(*ctx, (void *)func_0002E8A0, 1));
+    vStr.SetAttr(psjsname(*ctx, D_000FE574, 12), vFromCC);
+
+    PSJSValueImpl *vBool_imp = ((PSJSValueImpl *(*)(const PSJSContext &, void *, u8))func_0001B4D0)(*ctx, (void *)func_000256DC, 1);
+    PSJSValue vBool(vBool_imp);
+    ctx->RegistGlobal("Boolean", vBool_imp);
+    vBool.SetAttr((*cptr)->nProto, (*cptr)->protos[6]);
+
+    PSJSValueImpl *vInt_imp = ((PSJSValueImpl *(*)(const PSJSContext &, void *, u8))func_0001B4D0)(*ctx, (void *)func_00026B9C, 1);
+    PSJSValue vInt(vInt_imp);
+    ctx->RegistGlobal("Int", vInt_imp);
+    vInt.SetAttr((*cptr)->nProto, (*cptr)->protos[3]);
+    func_00026E08(*ctx, vInt);
+
+    PSJSValueImpl *vFlt_imp = ((PSJSValueImpl *(*)(const PSJSContext &, void *, u8))func_0001B4D0)(*ctx, (void *)func_0002621C, 1);
+    PSJSValue vFlt(vFlt_imp);
+    ctx->RegistGlobal("Float", vFlt_imp);
+    vFlt.SetAttr((*cptr)->nProto, (*cptr)->protos[4]);
+    func_00026464(*ctx, vFlt);
+
+    PSJSValueImpl *vErr_imp = ((PSJSValueImpl *(*)(const PSJSContext &, void *, u8))func_0001B4D0)(*ctx, (void *)func_00025ADC, 1);
+    PSJSValue vErr(vErr_imp);
+    ctx->RegistGlobal("Error", vErr_imp);
+    vErr.SetAttr((*cptr)->nProto, (*cptr)->protos[8]);
+    (*cptr)->protos[8].SetAttr((*cptr)->nName, PSJSValue(PSJSValueImpl::NewFromPool(*ctx, psjsstring(D_000FE590))));
+    (*cptr)->protos[8].SetAttr((*cptr)->nMsg, PSJSValue(PSJSValueImpl::NewFromPool(*ctx, psjsstring((const u16 *)NULL))));
+
+    PSJSValueImpl *vEvalErr_imp = ((PSJSValueImpl *(*)(const PSJSContext &, void *, u8))func_0001B4D0)(*ctx, (void *)func_00025B78, 1);
+    PSJSValue vEvalErr(vEvalErr_imp);
+    ctx->RegistGlobal("EvalError", vEvalErr_imp);
+    vEvalErr.SetAttr((*cptr)->nProto, (*cptr)->protos[9]);
+    (*cptr)->protos[9].SetAttr((*cptr)->nName, PSJSValue(PSJSValueImpl::NewFromPool(*ctx, psjsstring(D_000FE59C))));
+    (*cptr)->protos[9].SetAttr((*cptr)->nMsg, PSJSValue(PSJSValueImpl::NewFromPool(*ctx, psjsstring((const u16 *)NULL))));
+
+    PSJSValueImpl *vRangeErr_imp = ((PSJSValueImpl *(*)(const PSJSContext &, void *, u8))func_0001B4D0)(*ctx, (void *)func_00025C14, 1);
+    PSJSValue vRangeErr(vRangeErr_imp);
+    ctx->RegistGlobal("RangeError", vRangeErr_imp);
+    vRangeErr.SetAttr((*cptr)->nProto, (*cptr)->protos[10]);
+    (*cptr)->protos[10].SetAttr((*cptr)->nName, PSJSValue(PSJSValueImpl::NewFromPool(*ctx, psjsstring(D_000FE5B0))));
+    (*cptr)->protos[10].SetAttr((*cptr)->nMsg, PSJSValue(PSJSValueImpl::NewFromPool(*ctx, psjsstring((const u16 *)NULL))));
+
+    PSJSValueImpl *vRefErr_imp = ((PSJSValueImpl *(*)(const PSJSContext &, void *, u8))func_0001B4D0)(*ctx, (void *)func_00025CB0, 1);
+    PSJSValue vRefErr(vRefErr_imp);
+    ctx->RegistGlobal("ReferenceError", vRefErr_imp);
+    vRefErr.SetAttr((*cptr)->nProto, (*cptr)->protos[11]);
+    (*cptr)->protos[11].SetAttr((*cptr)->nName, PSJSValue(PSJSValueImpl::NewFromPool(*ctx, psjsstring(D_000FE5C8))));
+    (*cptr)->protos[11].SetAttr((*cptr)->nMsg, PSJSValue(PSJSValueImpl::NewFromPool(*ctx, psjsstring((const u16 *)NULL))));
+
+    PSJSValueImpl *vSynErr_imp = ((PSJSValueImpl *(*)(const PSJSContext &, void *, u8))func_0001B4D0)(*ctx, (void *)func_00025D4C, 1);
+    PSJSValue vSynErr(vSynErr_imp);
+    ctx->RegistGlobal("SyntaxError", vSynErr_imp);
+    vSynErr.SetAttr((*cptr)->nProto, (*cptr)->protos[12]);
+    (*cptr)->protos[12].SetAttr((*cptr)->nName, PSJSValue(PSJSValueImpl::NewFromPool(*ctx, psjsstring(D_000FE5E8))));
+    (*cptr)->protos[12].SetAttr((*cptr)->nMsg, PSJSValue(PSJSValueImpl::NewFromPool(*ctx, psjsstring((const u16 *)NULL))));
+
+    PSJSValueImpl *vTypeErr_imp = ((PSJSValueImpl *(*)(const PSJSContext &, void *, u8))func_0001B4D0)(*ctx, (void *)func_00025DE8, 1);
+    PSJSValue vTypeErr(vTypeErr_imp);
+    ctx->RegistGlobal("TypeError", vTypeErr_imp);
+    vTypeErr.SetAttr((*cptr)->nProto, (*cptr)->protos[13]);
+    (*cptr)->protos[13].SetAttr((*cptr)->nName, PSJSValue(PSJSValueImpl::NewFromPool(*ctx, psjsstring(D_000FE600))));
+    (*cptr)->protos[13].SetAttr((*cptr)->nMsg, PSJSValue(PSJSValueImpl::NewFromPool(*ctx, psjsstring((const u16 *)NULL))));
+
+    PSJSValueImpl *vURIErr_imp = ((PSJSValueImpl *(*)(const PSJSContext &, void *, u8))func_0001B4D0)(*ctx, (void *)func_00025E84, 1);
+    PSJSValue vURIErr(vURIErr_imp);
+    ctx->RegistGlobal("URIError", vURIErr_imp);
+    vURIErr.SetAttr((*cptr)->nProto, (*cptr)->protos[14]);
+    (*cptr)->protos[14].SetAttr((*cptr)->nName, PSJSValue(PSJSValueImpl::NewFromPool(*ctx, psjsstring(D_000FE614))));
+    (*cptr)->protos[14].SetAttr((*cptr)->nMsg, PSJSValue(PSJSValueImpl::NewFromPool(*ctx, psjsstring((const u16 *)NULL))));
+
+    PSJSValueImpl *vMath_imp = PSJS_BuildValueImpl_Object(*ctx);
+    PSJSValue vMath(vMath_imp);
+    if (ctx->RegistGlobal("Math", vMath_imp)) {
+        ((void (*)(PSJSContext *, PSJSValue &, const PSJSAPIEntry *))scePaf_DBD69B7B)(ctx, vMath, D_0010DDF0);
+        func_00027758(*ctx, vMath);
+    }
+
+    ctx->RegistGlobal("undefined", PSJSValueImpl::NewFromPool(*ctx));
+    ctx->RegistGlobal("NaN", ((PSJSValueImpl *(*)(const PSJSContext &, s32))func_0002FC50)(*ctx, 5));
+    ctx->RegistGlobal("Infinity", ((PSJSValueImpl *(*)(const PSJSContext &, s32))func_0002FC50)(*ctx, 6));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0001FA58);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_00FB08", D_000FE708);
 
