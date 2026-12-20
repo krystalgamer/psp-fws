@@ -171,12 +171,48 @@ block_2:
     return var_a2;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00041BAC);
-
+struct MemStream_5765C;
 extern "C" {
+s32 func_000575B0(void *, void *, u32);
+s32 func_0005765C(MemStream_5765C *, s32, s32);
 void func_000581E0(void *, void *);
 s32 func_00041D40(void *, void *, s32, s32, s32);
 }
+
+#if FW_VERSION == 100
+struct MemBuf_41BAC {
+    void *ptr;
+    u32 size;
+    u32 pos;
+};
+struct Ctx_41BAC {
+    u8 err;
+    u8 pad[0x8F];
+};
+extern "C" s32 func_00041BAC(void *a0, void *a1, u32 a2, void *a3, void *a4, void *a5) {
+    if (a1 == NULL || a2 == 0 || a5 == NULL) {
+        return 0;
+    }
+    MemBuf_41BAC buf;
+    Ctx_41BAC ctx;
+    buf.ptr = a1;
+    buf.size = a2;
+    buf.pos = 0;
+    func_000580D8((Unk_func_000580D8_0 *)&ctx, (s32)&buf, (s32)func_000575B0, (s32)func_0005765C);
+    if (ctx.err != 0) {
+        func_00058420((Unk_func_00058420_0 *)&ctx);
+        return 0;
+    }
+    if (func_00041D40(a0, &ctx, (s32)a3, (s32)a4, (s32)a5) == 0) {
+        func_00058420((Unk_func_00058420_0 *)&ctx);
+        return 0;
+    }
+    func_00058420((Unk_func_00058420_0 *)&ctx);
+    return 1;
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00041BAC);
+#endif
 
 struct Obj_41C90 {
     u8 err;
