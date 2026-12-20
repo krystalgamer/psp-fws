@@ -7919,7 +7919,7 @@ void func_000BE184(s32);
 s32 func_000BE184(s32);
 #endif
 void func_000BE764(s32 arg0, s32 arg1, s32 arg2);
-void func_000BE784(int, int *, int, int);
+s32 func_000BE784(s32, s32 *, s32, s32);
 s32 func_000BEA5C(void);
 s32 func_000BF6A0(u8 *arg0, s16 arg1);
 void func_000BF800(s32 arg0);
