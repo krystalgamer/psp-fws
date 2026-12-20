@@ -6613,7 +6613,7 @@ struct Glyph_A3080;
 extern "C" {
 extern u8 D_0010FB20[];
 s32 func_000A28B0(u8 *);
-void func_000A2964(void *);
+s32 func_000A2964(void *);
 s32 func_000A2A20(void *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, void *, s32);
 s32 func_000A3080(Glyph_A3080 *, s32, u8, u8, u8, u8, s32 *, u32, s32);
 }
@@ -6794,7 +6794,7 @@ struct Glyph_A3080;
 extern "C" {
 extern u8 D_0010FB24[];
 s32 func_000A28B0(u8 *);
-void func_000A2964(void *);
+s32 func_000A2964(void *);
 s32 func_000A2A20(void *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, void *, s32);
 s32 func_000A3080(Glyph_A3080 *, s32, u8, u8, u8, u8, s32 *, u32, s32);
 u32 func_000A3794(u8 *, s32, u32);
@@ -7018,7 +7018,79 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A28B0);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct Lib_A2964 {
+    void *ctx00;
+    u8 pad04[0x0C];
+    void (*free10)(void *, void *);
+};
+
+struct Font_A2964 {
+    u8 pad00[0x48];
+    Lib_A2964 *lib48;
+};
+
+struct Glyph_A2964 {
+    s32 w;
+    s32 h;
+    s32 left;
+    s32 top;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    s32 f1C;
+    s32 f20;
+    s32 f24;
+    s32 f28;
+    s32 f2C;
+    s32 f30;
+    s32 f34;
+    u8 f38;
+    u8 f39;
+    u16 f3A;
+};
+
+struct Obj_A2964 {
+    u32 f00;
+    Font_A2964 *font;
+    void *buf08;
+    void *buf0C;
+    Glyph_A2964 glyph;
+};
+
+extern "C" s32 func_000A2964(void *o_v) {
+    Obj_A2964 *o = (Obj_A2964 *)o_v;
+    Glyph_A2964 *g = &o->glyph;
+    g->w = 0;
+    g->h = 0;
+    g->left = 0;
+    g->top = 0;
+    g->f10 = 0;
+    g->f14 = 0;
+    g->f20 = 0;
+    g->f24 = 0;
+    g->f28 = 0;
+    g->f2C = 0;
+    g->f30 = 0;
+    g->f34 = 0;
+    g->f18 = 0;
+    g->f1C = 0;
+    g->f3A = 0;
+    g->f39 = 0;
+    g->f38 = 0;
+    if (o->buf08 != NULL) {
+        o->font->lib48->free10(o->font->lib48->ctx00, o->buf08);
+        o->buf08 = NULL;
+    }
+    if (o->buf0C != NULL) {
+        o->font->lib48->free10(o->font->lib48->ctx00, o->buf0C);
+        o->buf0C = NULL;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A2964);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_000A3738(u8 *, s32, s32);
