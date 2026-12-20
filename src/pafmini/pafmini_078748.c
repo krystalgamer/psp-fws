@@ -4216,7 +4216,187 @@ extern "C" s32 func_00086008(u8 *arg0, s32 sel, s32 v, s32 w) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00086008);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+extern const float D_000DAA40;
+extern const float D_000DAA44;
+extern const float D_000DAA48;
+extern const float D_000DAA4C;
+extern const float D_000DAA50;
+extern const float D_000DAA54;
+extern const float D_000DAA5C;
+extern const float D_000DAA60;
+extern const float D_000DAA64;
+extern const float D_000DAA68;
+extern const float D_000DAA6C;
+extern const float D_00107B48;
+extern const float D_00107B64;
+extern const float D_00107B68;
+}
+
+vec4 operator*(const vec4 &, float);
+
+struct Surf_860B4 {
+    u8 p0[0x18];
+    s32 w;
+    s32 h;
+};
+
+struct Text_860B4 {
+    u8 p0[0x10];
+    float f10;
+};
+
+struct Obj_860B4 {
+    u8 p0[0x30];
+    float f030;
+    u8 p34[0xC];
+    vec4 v040;
+    vec4 v050;
+    vec4 v060;
+    u8 p70[0x14];
+    Surf_860B4 *p084;
+    u8 p88[0x58];
+    Text_860B4 *p0E0;
+    u8 pE4[0x1C];
+    float f100;
+    u8 p104[0xC];
+    vec4 v110;
+    u8 p120[0xC0];
+    float f1E0;
+    u8 p1E4[0xC];
+    vec4 v1F0;
+    vec4 v200;
+    vec4 v210;
+    u8 p220[0x80];
+    float f2A0;
+    u8 p2A4[0x1C];
+    vec4 v2C0;
+    vec4 v2D0;
+    u8 p2E0[0x880];
+    vec4 vB60;
+    vec4 vB70;
+    vec4 vB80;
+    u8 pB90[0x10];
+    vec4 vBA0;
+};
+
+struct Out_860B4 {
+    vec4 v[0x3A];
+};
+
+static inline vec4 mkv_860B4(float a, float b, float c, float d) {
+    vec4 v;
+    v.x = a;
+    v.y = b;
+    v.z = c;
+    v.w = d;
+    return v;
+}
+
+static inline void set4_860B4(vec4 &v, float a) {
+    v.x = a;
+    v.y = a;
+    v.z = a;
+    v.w = a;
+}
+
+extern "C" s32 func_000860B4(Obj_860B4 *self, s32 cmd, Out_860B4 *out, const vec4 &arg) {
+    switch (cmd) {
+    case 0x0100000A:
+        out->v[0x00] = self->v050;
+        if (!self->p084) {
+            out->v[0x01] = mkv_860B4(D_000DAA40, D_000DAA40, 0.0f, D_000DAA44) * D_000DAA44;
+        } else {
+            out->v[0x01] = mkv_860B4((float)self->p084->w, (float)self->p084->h, 0.0f, D_000DAA44) * D_000DAA44;
+        }
+        out->v[0x02] = self->v040;
+        out->v[0x03] = mkv_860B4(0.0f, D_00107B48, D_000DAA44, D_000DAA44);
+        out->v[0x04] = self->v060;
+        out->v[0x05] = mkv_860B4(D_000DAA44, D_000DAA44, D_000DAA44, D_000DAA44);
+        out->v[0x08] = self->v200;
+        out->v[0x09] = mkv_860B4(D_000DAA48, D_000DAA48, 0.0f, D_000DAA44) * D_000DAA44;
+        out->v[0x06] = self->v1F0;
+        out->v[0x07] = mkv_860B4(0.0f, D_00107B48, D_000DAA44, D_000DAA44) + mkv_860B4(D_000DAA4C, D_000DAA50, 0.0f, D_000DAA44);
+        out->v[0x0C] = self->v2C0;
+        out->v[0x0D] = mkv_860B4(D_000DAA48, D_000DAA48, 0.0f, D_000DAA44) * D_000DAA44;
+        out->v[0x0A] = self->v210;
+        out->v[0x0B] = mkv_860B4(D_000DAA44, D_000DAA44, D_000DAA44, D_000DAA44) * mkv_860B4(D_000DAA54, D_000DAA54, D_000DAA54, D_000DAA44);
+        out->v[0x0E] = self->v2D0;
+        out->v[0x0F] = mkv_860B4(D_000DAA44, D_000DAA44, D_000DAA44, 0.0f) * mkv_860B4(D_000DAA44, D_000DAA44, D_000DAA44, D_000DAA44);
+        if (self->p0E0) {
+            ((s32 (*)(void *, s32, void *))func_00049EAC)(self->p0E0, 0x25, &out->v[0x12]);
+            out->v[0x13] = self->vBA0;
+            out->v[0x13].w = D_000DAA44;
+        }
+        break;
+    case 0x0100000B:
+        out->v[0x14] = self->v050;
+        if (!self->p084) {
+            out->v[0x15] = mkv_860B4(D_000DAA5C, D_000DAA5C, 0.0f, D_000DAA44) * D_000DAA44;
+        } else {
+            out->v[0x15] = mkv_860B4((float)self->p084->w * D_000DAA60, (float)self->p084->h * D_000DAA60, 0.0f, D_000DAA44) * D_000DAA44;
+        }
+        out->v[0x16] = self->v040;
+        out->v[0x17] = mkv_860B4(0.0f, D_00107B64, D_000DAA44, D_000DAA44);
+        out->v[0x18] = self->v060;
+        out->v[0x19] = mkv_860B4(D_000DAA44, D_000DAA44, D_000DAA44, D_00107B68);
+        out->v[0x1C] = self->v200;
+        out->v[0x1D] = mkv_860B4(D_000DAA64, D_000DAA64, 0.0f, D_000DAA44);
+        out->v[0x1A] = self->v1F0;
+        out->v[0x1B] = mkv_860B4(0.0f, D_00107B64, D_000DAA44, D_000DAA44) + mkv_860B4(D_000DAA68, D_000DAA6C, 0.0f, D_000DAA44);
+        out->v[0x20] = self->v2C0;
+        out->v[0x21] = mkv_860B4(D_000DAA64, D_000DAA64, 0.0f, D_000DAA44) * D_000DAA60;
+        out->v[0x1E] = self->v210;
+        out->v[0x1F] = mkv_860B4(D_000DAA44, D_000DAA44, D_000DAA44, 0.0f) * mkv_860B4(D_000DAA54, D_000DAA54, D_000DAA54, D_000DAA44);
+        out->v[0x22] = self->v2D0;
+        out->v[0x23] = mkv_860B4(D_000DAA44, D_000DAA44, D_000DAA44, D_000DAA44) * mkv_860B4(D_000DAA44, D_000DAA44, D_000DAA44, D_000DAA44);
+        if (self->p0E0) {
+            ((s32 (*)(void *, s32, void *))func_00049EAC)(self->p0E0, 0x25, &out->v[0x26]);
+            out->v[0x27] = self->vBA0;
+            out->v[0x27].w = 0.0f;
+        }
+        break;
+    case 0x0100000C:
+        set4_860B4(out->v[0x28], self->f100);
+        out->v[0x29] = arg;
+        break;
+    case 0x0100000D:
+        out->v[0x2A] = self->v110;
+        out->v[0x2B] = arg;
+        break;
+    case 0x0100000E:
+        out->v[0x34] = self->vB80;
+        out->v[0x35] = arg;
+        break;
+    case 0x0100000F:
+        set4_860B4(out->v[0x2C], self->f030);
+        out->v[0x2D] = arg;
+        if (self->p0E0) {
+            set4_860B4(out->v[0x32], self->p0E0->f10);
+            out->v[0x33] = arg;
+        }
+        set4_860B4(out->v[0x2E], self->f1E0);
+        out->v[0x2F] = arg;
+        set4_860B4(out->v[0x30], self->f2A0);
+        out->v[0x31] = arg;
+        break;
+    case 0x01000010:
+        out->v[0x36] = self->vB60;
+        out->v[0x37] = arg;
+        break;
+    case 0x01000011:
+        out->v[0x38] = self->vB70;
+        out->v[0x39] = arg;
+        break;
+    default:
+        return -1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000860B4);
+#endif
 
 #if FW_VERSION == 100
 extern "C" {
