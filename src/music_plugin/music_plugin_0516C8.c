@@ -1,5 +1,7 @@
 /* lang: c++ */
+/* cst[100]: unmerged */
 /* cflags: -O2 -fno-reorder-blocks */
+/* cflags[100]: -O2 */
 #include "common.h"
 #include "music_plugin_decls.h"
 
@@ -67,9 +69,38 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0516C8", D_00060C48);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0516C8", D_00060CB8);
 
+#if FW_VERSION == 100
+Class_00060CE8_2::Class_00060CE8_2(s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+    : f04(arg1), f08(arg2), f14(-1), f18(-1), f1C(arg3), f20(arg4), f24(0), f28(-1), unk2C(D_00060CB8) {
+    f0C = new u8[(arg1 + 0x40) * arg2];
+    f10 = new RingEntry51918[arg2];
+    if (f0C == NULL || f10 == NULL) {
+        if (f0C == NULL) {
+            delete f0C;
+        }
+        if (f10 == NULL) {
+            delete f10;
+        }
+        return;
+    }
+    for (s32 i = 0; i < arg2; i++) {
+        f10[i].f00 = (u8 *)(((u32)(f0C + i * (arg1 + 0x40)) + 0x3F) & ~0x3F);
+        f10[i].f04 = arg1;
+        f10[i].f08 = -1;
+        f10[i].f0C = -1.0f;
+        f10[i].f10 = -1.0f;
+        f10[i].f14 = -1;
+        f10[i].f1C = 0xFF;
+        f10[i].f20 = false;
+    }
+    f18 = 0;
+    f14 = -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0516C8", func_00051790);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0516C8", func_00051918);
+#endif
 #endif
 
 #if FW_VERSION == 152
