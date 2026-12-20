@@ -2222,9 +2222,32 @@ void func_000AB280(void) {
     func_000AB14C(0, 0xFFFF);
 }
 
+#if FW_VERSION == 100
+extern "C" extern const char D_0010824C[];
+struct Node_AB2A0 {
+    s32 pad;
+    Node_AB2A0 *next;
+    Node_AB2A0 *prev;
+};
+struct Obj_AB2A0 {
+    const s32 max_cnt;
+    s32 pad4;
+    Node_AB2A0 head;
+    s32 count;
+    s32 sema;
+    Obj_AB2A0(s32 maxCnt);
+};
+Obj_AB2A0::Obj_AB2A0(s32 maxCnt) : max_cnt(maxCnt) {
+    sema = sceKernelCreateSema((void *)D_0010824C, 0x100, 1, 1, 0);
+    head.next = &head;
+    head.prev = &head;
+    count = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB2A0);
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB2F4);
+#endif
 
 void func_000AB348(void *arg0) {
     sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, (0x18 + LAYOUT_150_P8)));
