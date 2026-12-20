@@ -64,7 +64,53 @@ extern "C" s32 func_00026A6C(s32 arg0, s32 val) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00020400(s32 *);
+extern "C" void *func_0002703C(u32);
+extern "C" s32 func_00026B20(u32 mask, u32 *outMask, void **outMsg) {
+    s32 tid;
+    void *mbx;
+    u32 pat;
+    MusicRpcMsg *msg;
+    if (func_00020400(&tid) != 0) {
+        func_00024D58(D_0005D81C, 0x10D, "ms_au_rcv_msg", "A_MSG10");
+    }
+    u32 bit = func_00026F98(tid, &mbx);
+    s32 ret;
+    s32 cont;
+    do {
+        cont = 0;
+        ret = func_00020564((s32 *)&pat, D_000617F0, mask, 1, -1);
+        pat &= mask;
+        if (ret != 0) {
+            *outMsg = 0;
+            pat = 0;
+            func_00024D58(D_0005D81C, 0x122, "ms_au_rcv_msg", "A_MSG11");
+        }
+        if (pat & bit) {
+            ret = func_00020CF8(&msg, (s32)mbx);
+            if (ret == 0) {
+                *outMsg = msg;
+            } else {
+                *outMsg = 0;
+            }
+            if (ret == (s32)0x800201A8) {
+                ret = func_00020528(D_000617F0, ~bit);
+                if (ret != 0) {
+                    func_00024D58(D_0005D81C, 0x139, "ms_au_rcv_msg", "A_MSG12");
+                }
+                cont = 1;
+            }
+        } else {
+            *outMsg = func_0002703C(pat);
+        }
+    } while (cont);
+    *outMask = pat & mask;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00026998", func_00026B20);
+#endif
 
 extern "C" s32 func_00020400(s32 *);
 extern "C" void *func_0002703C(u32);
