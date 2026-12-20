@@ -1208,7 +1208,36 @@ extern "C" void func_0007BD44(Obj_7A5D0 *self) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007BD44);
 #endif
 
+#if FW_VERSION == 100
+struct K_7BE90 { float v; };
+extern const K_7BE90 k_7BE90_31_0 = { 31.0f };
+extern const K_7BE90 k_7BE90_336_0 = { 336.0f };
+extern const K_7BE90 k_7BE90_39_0 = { 39.0f };
+extern const K_7BE90 k_7BE90_327_0 = { 327.0f };
+extern const K_7BE90 k_7BE90_22_0 = { 22.0f };
+extern const K_7BE90 k_7BE90_324_0 = { 324.0f };
+extern const K_7BE90 k_7BE90_43_0 = { 43.0f };
+extern const K_7BE90 k_7BE90_287_0 = { 287.0f };
+extern const K_7BE90 k_7BE90_35_0 = { 35.0f };
+extern const K_7BE90 k_7BE90_305_0 = { 305.0f };
+extern const K_7BE90 k_7BE90_55_0 = { 55.0f };
+extern const K_7BE90 k_7BE90_335_0 = { 335.0f };
+extern const K_7BE90 k_7BE90_82_0 = { 82.0f };
+extern const K_7BE90 k_7BE90_302_0 = { 302.0f };
+extern const K_7BE90 k_7BE90_322_0 = { 322.0f };
+extern const K_7BE90 k_7BE90_26_0 = { 26.0f };
+extern const K_7BE90 k_7BE90_16_0 = { 16.0f };
+extern const K_7BE90 k_7BE90_1_0 = { 1.0f };
+extern const K_7BE90 k_7BE90_8_0 = { 8.0f };
+extern const K_7BE90 k_7BE90_m11_0 = { -11.0f };
+extern const K_7BE90 k_7BE90_m2_0 = { -2.0f };
+extern const K_7BE90 k_7BE90_m90_0 = { -90.0f };
+extern const K_7BE90 k_7BE90_m1_0 = { -1.0f };
+extern const K_7BE90 k_7BE90_4_0 = { 4.0f };
+extern const K_7BE90 k_7BE90_5_0 = { 5.0f };
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007BE90);
+#endif
 
 #if FW_VERSION == 100
 struct K_7C2D8 { float v; };
@@ -1499,7 +1528,115 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00096A1C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107540);
+static inline vec4 mkv_7BE90(float a, float b, float c, float d) {
+    vec4 v;
+    v.x = a;
+    v.y = b;
+    v.z = c;
+    v.w = d;
+    return v;
+}
+
+struct SPrim_7BE90 {
+    void *vt;
+    u32 flags;
+    u8 pad08[0x18];
+    vec4 f20;
+    vec4 f30;
+    u8 pad40[0x80];
+
+    void MarkSize() { flags |= 0x40000; }
+    void MarkPos() { flags |= 0x10000; }
+};
+
+struct XmItem_7BE90 {
+    u8 pad0[0x280];
+    void *f280;
+    void *f284;
+    u8 pad288[0x588];
+    SPrim_7BE90 p810;
+    u8 pad8D0[0x3C0];
+    SPrim_7BE90 pC90;
+    u8 padD50[0x7E8];
+    s32 f1538;
+    u8 pad153C[4];
+    s32 f1540;
+    s32 f1544;
+};
+
+extern "C" void func_0007BE90(void *self_p, s32 mode) {
+    XmItem_7BE90 *self = (XmItem_7BE90 *)self_p;
+    s32 hi = mode & 0xFFFF0000;
+    s32 lo = mode & 0xFFFF;
+    float x = self->pC90.f20.x;
+    if (lo != 0) {
+        switch (self->f1538) {
+            case 0:  x = k_7BE90_31_0.v; self->pC90.f30.x = k_7BE90_336_0.v; break;
+            case 1:  x = k_7BE90_39_0.v; self->pC90.f30.x = k_7BE90_327_0.v; break;
+            case 2:  x = k_7BE90_22_0.v; self->pC90.f30.x = k_7BE90_324_0.v; break;
+            case 3:
+            case 8:  x = k_7BE90_43_0.v; self->pC90.f30.x = k_7BE90_287_0.v; break;
+            case 4:  x = k_7BE90_35_0.v; self->pC90.f30.x = k_7BE90_305_0.v; break;
+            case 5:  x = k_7BE90_55_0.v; self->pC90.f30.x = k_7BE90_335_0.v; break;
+            case 6:  x = k_7BE90_43_0.v; self->pC90.f30.x = k_7BE90_287_0.v; break;
+            case 7:  x = k_7BE90_82_0.v; self->pC90.f30.x = k_7BE90_302_0.v; break;
+            case 9:  x = k_7BE90_82_0.v; self->pC90.f30.x = k_7BE90_322_0.v; break;
+            case 10: x = k_7BE90_35_0.v; self->pC90.f30.x = k_7BE90_305_0.v; break;
+        }
+        self->p810.f30 = self->pC90.f30 + mkv_7BE90(k_7BE90_26_0.v, k_7BE90_16_0.v, 0.0f, k_7BE90_1_0.v);
+        self->pC90.MarkSize();
+        self->p810.MarkSize();
+
+        switch (lo) {
+            case 4:
+                x = k_7BE90_8_0.v - x;
+            case 1:
+            case 2:
+                self->f1540 = lo;
+                self->pC90.f20.x = x;
+                self->pC90.f20.y = 0.0f;
+                break;
+            case 3:
+                self->f1540 = lo;
+                self->pC90.f20.x = x;
+                self->pC90.f20.y = k_7BE90_m11_0.v;
+                break;
+        }
+
+        self->pC90.MarkPos();
+        ((s32 (*)(void *, s32, const vec4 &))_ZN3paf7PhSPrim8SetStyleEiRK4vec4)(
+            &self->p810, 0x10, self->pC90.f20 + mkv_7BE90(k_7BE90_m11_0.v, k_7BE90_m2_0.v, 0.0f, k_7BE90_1_0.v));
+
+        vec4 pos = self->pC90.f20;
+        if (self->f1538 == 10) {
+            pos.x += k_7BE90_m90_0.v;
+        }
+        if (self->f1540 == 1 || self->f1540 == 4) {
+            if (self->f280 != 0) {
+                ((void (*)(void *, s32, s32))func_0004A0A4)(self->f280, 0x0E, 1);
+                ((void (*)(void *, s32, const vec4 &))func_0004A290)(
+                    self->f280, 0x10, pos + mkv_7BE90(0.0f, k_7BE90_m1_0.v, 0.0f, k_7BE90_1_0.v));
+            }
+        } else {
+            if (self->f280 != 0) {
+                ((void (*)(void *, s32, s32))func_0004A0A4)(self->f280, 0x0E, 0x41);
+                ((void (*)(void *, s32, const vec4 &))func_0004A290)(
+                    self->f280, 0x10, mkv_7BE90(pos.x, pos.y + k_7BE90_4_0.v, pos.z, k_7BE90_1_0.v));
+            }
+        }
+        if (self->f284 != 0) {
+            ((void (*)(void *, s32, const vec4 &))func_0004A290)(
+                self->f284, 0x10, mkv_7BE90(pos.x, pos.y - k_7BE90_5_0.v, pos.z, k_7BE90_1_0.v));
+        }
+    }
+    switch (hi) {
+        case 0x00010000:
+        case 0x00020000:
+        case 0x00030000:
+            self->f1544 = hi;
+            break;
+    }
+}
 
 static inline vec4 mkv_7C2D8(float a, float b, float c, float d) {
     vec4 v;
