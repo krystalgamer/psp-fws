@@ -3,6 +3,9 @@
 /* cflags[100]: -O2 -fno-exceptions -fno-rtti -fpermissive */
 /* cst[100]: unmerged */
 #include "common.h"
+#if FW_VERSION == 100
+#define PAF_PHEVENT_INLINE_DTOR 1
+#endif
 #include "paf_decls.h"
 
 #if FW_VERSION < 282
@@ -151,7 +154,143 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF2E4);
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF3A8);
 #endif
 
+#if FW_VERSION == 100
+struct VidObj_100AF4;
+struct Obj_A4700;
+struct Buf_A4700;
+extern "C" {
+extern u8 D_001A5C84;
+extern u8 D_001A5C85;
+extern u32 D_00138AB4;
+extern u8 D_00138AB8[];
+u32 sceKernelGetSystemTimeLow(void);
+void *func_00100AF4(VidObj_100AF4 *, s32);
+paf::SurfaceRCPtr<paf::Surface> func_0000C4D0(void *);
+void func_0011B718(s32, s32, s32, s32, s32, s32, void *, s32, s32, s32, void *);
+void func_000BF5DC(vec4 *, vec4 *, vec4 *);
+void func_0011C708(s32, s32);
+void func_00118C7C(vec4 *, vec4 *);
+void func_0011C0B0(s32, s32);
+void func_0010028C(void *, void **, s32);
+void func_00100CC0(char *, float, float);
+void func_00100A50(s32 *);
+void func_00101578(Obj_A4700 *, Buf_A4700 **, u32);
+void func_0010177C(s32 *);
+void sceGumScale(void *);
+void sceGuTexOffset(float, float);
+void sceGuTexScale(float, float);
+}
+
+struct MovieAppear_FF474 {
+    void *vt0;
+    paf::PhWidget *widget;
+    void *vt8;
+    u32 f0C[4];
+    void *player;
+    void *audioPlayer;
+    u8 active;
+    u8 pad25[3];
+    s32 f28;
+    s32 f2C;
+    float f30;
+    float f34;
+    float f38;
+    u32 flags;
+    u32 lastTime;
+    void *fallbackSurf;
+    void *videoSrc;
+    void *audioSrc;
+    vec4 fallbackColor;
+    void *curFrame;
+};
+
+extern "C" void func_000FF474(MovieAppear_FF474 *self) {
+    if (self->widget == 0) {
+        return;
+    }
+    s32 step = 1;
+    if (self->flags & 2) {
+        u32 now = sceKernelGetSystemTimeLow();
+        if (self->lastTime != 0 && (s32) (now - self->lastTime) >= 25001) {
+            step = 2;
+        }
+        self->lastTime = now;
+    }
+    if (self->active != 0) {
+        if (self->player == 0) {
+            void **vp = &self->videoSrc;
+            if (*vp != 0 && D_001A5C84 == 0) {
+                void *p = ::operator new(0xE8);
+                func_0010028C(p, vp, self->f28);
+                self->player = p;
+                ((void (*)(void *, s32)) func_00100C90)(p, self->f2C);
+                ((void (*)(void *, float)) func_00100CA0)(p, self->f30);
+                func_00100CC0((char *) p, self->f34, self->f38);
+                func_00100A50((s32 *) p);
+                self->curFrame = 0;
+            }
+        }
+        if (self->audioPlayer == 0) {
+            void **ap_src = &self->audioSrc;
+            if (*ap_src != 0 && D_001A5C85 == 0) {
+                void *ap = ::operator new(0x20);
+                func_00101578((Obj_A4700 *) ap, (Buf_A4700 **) ap_src, self->f28);
+                self->audioPlayer = ap;
+                ((void (*)(void *, s32)) func_00101850)(ap, self->f2C);
+                ((void (*)(void *, float)) func_0010187C)(ap, self->f30);
+                func_0010177C((s32 *) ap);
+            }
+        }
+    }
+    void *player = self->player;
+    void *frame = func_00100AF4((VidObj_100AF4 *) player, step);
+    if (self->curFrame == 0 && frame != 0) {
+        paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+        self->widget->DoCallBack(0x80001, &ev);
+    }
+    self->curFrame = frame;
+    if (self->flags & 1) {
+        if (frame == 0) {
+            return;
+        }
+        paf::SurfaceRCPtr<paf::Surface> surf = func_0000C4D0(((void *(*)(void)) func_0006B024)());
+        void *vram = (void *) ((surf.ptr->GetActivePage((paf::Surface::PageMode) 1) == 0) ? 0x04000000 : 0x04088000);
+        s32 w = ((s32 (*)(void *)) func_00100D2C)(player);
+        s32 h = ((s32 (*)(void *)) func_00100D40)(player);
+        func_0011B718(3, 0, 0, w, h, w, frame, 0, 0, 0x200, vram);
+    } else {
+        paf::PhWidget *w = self->widget;
+        vec4 col;
+        vec4 tmp = *(vec4 *) ((u8 *) w + 0x210);
+        tmp.w *= *(float *) ((u8 *) w + 0x208);
+        func_000BF5DC(&col, (vec4 *) ((u8 *) w + 0x210), &tmp);
+        if (frame != 0) {
+            ((void (*)(s32)) sceGuEnable)(9);
+            func_0011C708(0, 0);
+        } else if (self->fallbackSurf != 0) {
+            func_0011D2A8(self->fallbackSurf, 0.0f, 0.0f, 1.0f, 1.0f);
+            ((void (*)(s32)) sceGuEnable)(9);
+            func_0011C708(0, 1);
+        } else {
+            ((void (*)(s32)) sceGuDisable)(9);
+            func_00118C7C(&col, &self->fallbackColor);
+        }
+        u32 rgba = (s32) (col.x * 255.0f);
+        rgba |= (s32) (col.y * 255.0f) << 8;
+        rgba |= (s32) (col.z * 255.0f) << 16;
+        rgba |= (s32) (col.w * 255.0f) << 24;
+        ((void (*)(s32, u32)) sceGuMaterial)(1, rgba);
+        func_0011C0B0(8, 8);
+        sceGumScale((void *) ((u8 *) self->widget + 0x320));
+        ((void (*)(u32, s32, s32, void *, void *)) sceGumDrawBezier)(D_00138AB4, 4, 4, 0, D_00138AB8);
+        func_0011C708(0, 1);
+        sceGuTexOffset(0.0f, 0.0f);
+        sceGuTexScale(1.0f, 1.0f);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF474);
+#endif
 
 s32 func_000FF900(s32 arg0, s32 *arg1) {
     func_0000C8BC(arg0 + 0x44, *arg1);
