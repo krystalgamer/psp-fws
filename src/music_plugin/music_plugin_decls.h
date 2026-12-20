@@ -1174,12 +1174,12 @@ public:
     Class_0005E088 evf;
     Class_0005E098 sema;
     s32 thid;
-    u8 m18;
-    s32 m1C;
-    s32 m20;
+    volatile u8 m18;
+    volatile s32 m1C;
+    volatile s32 m20;
     Class_0005E088 evf2;
     Class_0005E098 sema2;
-    u8 m34;
+    volatile u8 m34;
 #endif
 };
 #endif
@@ -1188,30 +1188,58 @@ public:
 /* vtable _ZTV14Class_0005FC48 is data (vptr = label - 8 + 8) */
 class Class_0005FC48 : public Class_00060D88 {
 public:
+#if FW_VERSION == 100
+    Class_0005FC48(s32 prio);
+#endif
     virtual ~Class_0005FC48();
+#if FW_VERSION == 100
+    Class_0005E088 evf;
+    Class_0005E098 sema;
+    s32 thid;
+    volatile u8 m18;
+    volatile s32 m1C;
+    volatile s32 m20;
+    Class_0005E088 evf2;
+    Class_0005E098 sema2;
+    volatile u8 m34;
+#endif
 };
 #endif
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_000610E0 is data (vptr = label - 8 + 8) */
 #if FW_VERSION == 100
+extern "C" VStr *func_0003F9D8(VStr *, const VStr *);
+struct MuStr610E0 {
+    MuBuf_00001290 b;
+    s32 len;
+    MuVAlloc5FCC0 alloc;
+    MuStr610E0(const MuVAlloc5FCC0 &a = MuVAlloc5FCC0()) : alloc(a) {
+        b.buf = &PRX_ZERO;
+        len = 0;
+    }
+    MuStr610E0(const VStr &s) {
+        b.buf = &PRX_ZERO;
+        len = 0;
+        func_0003F9D8((VStr *)this, &s);
+    }
+};
 class Class_000610E0 {
 public:
     Class_000610E0();
     Class_000610E0(const VStr &s);
     virtual ~Class_000610E0();
     u8 pad4[0x8000];
-    s32 unk8004;
-    s32 unk8008;
-    MuStr name;
-    s32 unk8014;
-    s32 unk8018;
-    s32 unk801C;
-    s32 unk8020;
-    s32 unk8024;
-    s32 unk8028;
-    s32 unk802C;
-    s32 unk8030;
+    volatile s32 unk8004;
+    volatile s32 unk8008;
+    MuStr610E0 name;
+    volatile s32 unk8018;
+    volatile s32 unk801C;
+    volatile s32 unk8020;
+    volatile s32 unk8024;
+    volatile s32 unk8028;
+    volatile s32 unk802C;
+    volatile s32 unk8030;
 };
 #else
 class Class_000610E0 {
@@ -1228,18 +1256,18 @@ public:
     Class_0005FD60(const VStr &s);
     virtual ~Class_0005FD60();
     Class_000610E0 base4;
-    s32 unk8038;
-    s32 unk803C;
-    s32 unk8040;
-    s32 unk8044;
-    s32 unk8048;
-    s32 unk804C;
+    volatile s32 unk8038;
+    volatile s32 unk803C;
+    volatile u32 unk8040;
+    volatile s32 unk8044;
+    volatile s32 unk8048;
+    volatile s32 unk804C;
     s32 unk8050;
-    s32 unk8054;
-    s32 unk8058;
+    volatile s32 unk8054;
+    volatile s32 unk8058;
     s32 unk805C;
-    s32 unk8060;
-    s32 unk8064;
+    volatile s32 unk8060;
+    volatile s32 unk8064;
     s32 unk8068;
 };
 #endif
