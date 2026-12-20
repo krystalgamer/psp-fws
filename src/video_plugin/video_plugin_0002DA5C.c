@@ -662,7 +662,25 @@ s32 func_0002EBC0(void *arg0, s32 *arg1) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0002EBD0(void *arg0, s32 *out) {
+    u32 *in = (u32 *)arg0;
+    if ((*in & 0xFF00) >= 0xE000 && (*in & 0xFF00) <= 0xE800) {
+        *out = 0x1B;
+    } else if ((*in & 0xFF00) == 0xBD00 && (*in & 0xFF) < 8) {
+        *out = 0xA0;
+    } else if ((*in & 0xFF00) == 0xBD00 && (*in & 0xFF) >= 0x10 && (*in & 0xFF) < 0x18) {
+        *out = 0x10;
+    } else if ((*in & 0xFF00) == 0xBD00 && (*in & 0xFF) >= 0x80 && (*in & 0xFF) < 0xA0) {
+        *out = 0xB1;
+    } else {
+        return 6;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002EBD0);
+#endif
 
 #if FW_VERSION == 100
 struct StreamInfo_2EC84 {
