@@ -263,3 +263,8 @@ _ZN8CbVec_DC5eraseE7CbIt_DCS0_ = func_00044698;
 
 _ZN9Img_12214C1Ei = func_00011DF0;
 _ZN9Img_12214D1Ev = _ZN3paf5ImageD1Ev;
+_ZTV19PhAppearXmItem_Ctor = D_000DA930 - 8;
+func_000788F8 = _ZN19PhAppearXmItem_CtorC2EPv;
+func_00079088 = _ZN19PhAppearXmItem_CtorC1EPv;
+_ZmlRK4vec4S1_ = func_000A4B28;
+_Z17xmitem_init_7A5D0Pvi = func_0007A5D0;
