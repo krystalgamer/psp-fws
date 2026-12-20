@@ -421,35 +421,263 @@ INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017DA0);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A0A4);
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00006764);
+struct Alloc6764 { ~Alloc6764() {} };
+struct Arg6764 {
+    enum Type { Int = 0, String = 2 };
+    Type type;
+    s32 ival;
+    Str_00003E3C sval;
+    Arg6764(s32 v, const Alloc6764 &a = Alloc6764()) : type(Int), ival(v) {}
+    Arg6764(const char *s, const Alloc6764 &a = Alloc6764()) : type(String) { sval = s; }
+};
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_000067BC);
+struct Iface6764 {
+    void (*f0)(s32);
+    void (*f4)(s32);
+    void (*f8)(s32);
+    void (*fC)(s32);
+};
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00006808);
+struct B8_6764 {
+    u8 pad0[0x54];
+    void (*f54)(void);
+};
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00006848);
+extern "C" {
+extern const char D_000179DC[];
+extern const char D_00017A24[];
+extern const char D_00017A4C[];
+extern const char D_00017A64[];
+extern const char D_00017A78[];
+extern const char D_00017AD8[];
+extern const char D_00017B38[];
+extern const char D_00017B94[];
+extern const char D_00017BF0[];
+extern const char D_00017C70[];
+extern const char D_00017CD0[];
+extern const char D_00017D3C[];
+extern const char D_00017DA0[];
+extern const char D_00029E30[];
+extern const char D_00029E40[];
+extern const char D_00029EA8[];
+extern const char D_00029EB8[];
+extern const char D_00029EE0[];
+extern const char D_00029EF0[];
+extern const char D_00029F18[];
+extern const char D_00029F28[];
+extern const char D_00029F50[];
+extern const char D_00029F60[];
+extern const char D_00029F88[];
+extern const char D_00029F98[];
+extern const char D_00029FC0[];
+extern const char D_00029FCC[];
+extern const char D_00029FE4[];
+extern const char D_00029FF4[];
+extern const char D_0002A01C[];
+extern const char D_0002A02C[];
+extern const char D_0002A058[];
+extern const char D_0002A070[];
+extern const char D_0002A098[];
+extern const char D_0002A0A4[];
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_000068A8);
+Arg6764 *func_00003E88(VMap *, const Str_00003E3C *);
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00006A0C);
+static inline void setArgInt6764(VMap &m, const char *key, s32 v) {
+    Str_00003E3C k;
+    k = key;
+    Arg6764 *dst = func_00003E88(&m, &k);
+    *dst = Arg6764(v);
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00006B90);
+static inline void setArgStr6764(VMap &m, const char *key, const char *s) {
+    Str_00003E3C k;
+    k = key;
+    Arg6764 *dst = func_00003E88(&m, &k);
+    *dst = Arg6764(s);
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00006B94);
+static inline paf::View *FindView6764(const char *name) {
+    return (paf::View *)paf::View::Find(name);
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00006CA4);
+static inline void activatePlugin0(const char *name, s32 arg1) {
+    paf::View *v = FindView6764(name);
+    if (v != NULL) {
+        Iface6764 *iface = (Iface6764 *)v->GetInterface(1);
+        if (iface != NULL) {
+            iface->f0(arg1);
+        }
+        B8_6764 *b8 = (B8_6764 *)D_0003089C->unkB8;
+        if (__builtin_expect(b8 != NULL, 0)) {
+            b8->f54();
+        }
+        InputDevice_PspPad_Unlock();
+    }
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00006D64);
+static inline void activatePluginC(const char *name, s32 arg1) {
+    paf::View *v = FindView6764(name);
+    if (v != NULL) {
+        Iface6764 *iface = (Iface6764 *)v->GetInterface(1);
+        if (iface != NULL) {
+            iface->fC(arg1);
+        }
+        B8_6764 *b8 = (B8_6764 *)D_0003089C->unkB8;
+        if (__builtin_expect(b8 != NULL, 0)) {
+            b8->f54();
+        }
+        InputDevice_PspPad_Unlock();
+    }
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00006E20);
+#define LOAD_PLUGIN_6764(name_, prx_, rco_, arg1_, prio_, heap_, flag4C_) do { \
+    paf::Module mod(prx_, 0, 0); \
+    VmViewCallbacks *iface = (VmViewCallbacks *)mod.GetInterface(1); \
+    paf::View::InitParam param; \
+    param.name = name_; \
+    param.module = D_000179DC; \
+    param.callbacks = *iface; \
+    param.rco = rco_; \
+    if (heap_ != 0) param.unk38 = heap_; \
+    if (prio_ != 0) param.unk34 = prio_; \
+    setArgInt6764(param.map, D_00017A4C, arg1_); \
+    param.unk4C = flag4C_; \
+    paf::View::Load(param, (void (*)(paf::View *))func_0000722C); \
+} while (0)
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00006FD0);
-
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000708C);
-
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000712C);
-
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_000071AC);
+void func_00006764(s32 id_, s32 arg1) {
+    u32 id = (u32)id_;
+    const char *name;
+    switch (id) {
+    case 0:
+    case 12:
+    default:
+        return;
+    case 1:
+        activatePlugin0(D_000179DC, arg1);
+        return;
+    case 2:
+        name = D_00029E30;
+        if (FindView6764(name) != NULL) {
+            activatePlugin0(name, arg1);
+        } else {
+            LOAD_PLUGIN_6764(name, D_00029E40, D_00017A24, arg1, 0x63, 0x100000, 0xC);
+        }
+        break;
+    case 3:
+        name = D_00029EA8;
+        if (FindView6764(name) != NULL) {
+            activatePluginC(name, arg1);
+        } else {
+            paf::Module *mod = new paf::Module(D_00017A78, D_00017A64, 1);
+            VmViewCallbacks *iface = (VmViewCallbacks *)mod->GetInterface(1);
+            paf::View::InitParam param;
+            param.name = name;
+            param.module = D_000179DC;
+            param.callbacks = *iface;
+            param.rco = D_00029EB8;
+            param.unk34 = 0x62;
+            setArgInt6764(param.map, D_00017A4C, arg1);
+            param.unk4C = 0xD;
+            paf::View::Load(param, (void (*)(paf::View *))func_0000722C);
+        }
+        break;
+    case 4:
+        name = D_00029EE0;
+        if (FindView6764(name) != NULL) {
+            activatePlugin0(name, arg1);
+        } else {
+            LOAD_PLUGIN_6764(name, D_00017AD8, D_00029EF0, arg1, 0, 0, 0xF);
+        }
+        break;
+    case 5:
+        name = D_00029F18;
+        if (FindView6764(name) != NULL) {
+            activatePlugin0(name, arg1);
+        } else {
+            LOAD_PLUGIN_6764(name, D_00017B38, D_00029F28, arg1, 0, 0x300000, 0xC);
+        }
+        break;
+    case 6:
+        name = D_00029F50;
+        if (FindView6764(name) != NULL) {
+            activatePlugin0(name, arg1);
+        } else {
+            LOAD_PLUGIN_6764(name, D_00017B94, D_00029F60, arg1, 0, 0x100000, 0xC);
+        }
+        break;
+    case 7:
+        name = D_00029F88;
+        if (FindView6764(name) != NULL) {
+            activatePlugin0(name, arg1);
+        } else {
+            paf::Module mod(D_00017BF0, 0, 0);
+            VmViewCallbacks *iface = (VmViewCallbacks *)mod.GetInterface(1);
+            paf::View::InitParam param;
+            param.name = name;
+            param.module = D_000179DC;
+            ((void **)&param.callbacks)[0] = ((void **)iface)[0];
+            ((void **)&param.callbacks)[2] = ((void **)iface)[2];
+            ((void **)&param.callbacks)[1] = ((void **)iface)[1];
+            param.rco = D_00029F98;
+            param.unk38 = 0x100000;
+            setArgInt6764(param.map, D_00017A4C, arg1);
+            setArgStr6764(param.map, D_00029FC0, D_00029FCC);
+            param.unk4C = 0xC;
+            paf::View::Load(param, (void (*)(paf::View *))func_0000722C);
+        }
+        break;
+    case 8:
+        name = D_00029FE4;
+        if (FindView6764(name) != NULL) {
+            activatePlugin0(name, arg1);
+        } else {
+            paf::Module mod(D_00017C70, 0, 0);
+            VmViewCallbacks *iface = (VmViewCallbacks *)mod.GetInterface(1);
+            paf::View::InitParam param;
+            param.name = name;
+            param.module = D_000179DC;
+            ((void **)&param.callbacks)[0] = ((void **)iface)[0];
+            ((void **)&param.callbacks)[2] = ((void **)iface)[2];
+            ((void **)&param.callbacks)[1] = ((void **)iface)[1];
+            param.rco = D_00029FF4;
+            param.unk38 = 0x200000;
+            setArgInt6764(param.map, D_00017A4C, arg1);
+            param.unk4C = 0xC;
+            paf::View::Load(param, (void (*)(paf::View *))func_0000722C);
+        }
+        break;
+    case 9:
+        name = D_0002A01C;
+        if (FindView6764(name) != NULL) {
+            activatePluginC(name, arg1);
+        } else {
+            LOAD_PLUGIN_6764(name, D_00017CD0, D_0002A02C, arg1, 0, 0x200000, 0xC);
+        }
+        break;
+    case 10:
+        name = D_0002A058;
+        if (FindView6764(name) != NULL) {
+            activatePluginC(name, arg1);
+        } else {
+            LOAD_PLUGIN_6764(name, D_00017D3C, D_0002A070, arg1, 0, 0x200000, 0xC);
+        }
+        break;
+    case 11:
+        break;
+    case 13:
+        name = D_0002A098;
+        if (FindView6764(name) != NULL) {
+            activatePlugin0(name, arg1);
+        } else {
+            LOAD_PLUGIN_6764(name, D_00017DA0, D_0002A0A4, arg1, 0, 0x300000, 0xC);
+        }
+        break;
+    }
+    D_0003089C->unk4C = id;
+}
+#undef LOAD_PLUGIN_6764
 
 void func_0000722C(void) {
     if (D_0003089C->unkB8 != 0) {
