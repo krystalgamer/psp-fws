@@ -112,7 +112,69 @@ extern "C" void *func_0003AEB0(u8 *arg0, s32 arg1) {
     return r;
 }
 
+#if FW_VERSION == 100
+extern "C" {
+char *sce_paf_private_strstr(const char *, const char *);
+s32 func_0003E870(const char *);
+s32 func_00033D30(const char *);
+void func_000357DC(const char *, s32);
+}
+
+struct Sub78_3AF1C {
+    u8 pad0[0xC];
+    const char *strC;
+    u8 pad10[4];
+    s32 type14;
+};
+
+struct Obj3AF1C {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14();
+    u8 pad4[0xC];
+    const char *path10;
+    char pathBuf14[0x64];
+    Sub78_3AF1C *sub78;
+};
+
+extern "C" s32 func_0003AF1C(Obj3AF1C *self) {
+    const char *path = self->path10;
+    if (path == 0) {
+        path = self->pathBuf14;
+        if (path == 0) {
+            return (s32)0x8000FFFF;
+        }
+    }
+    if (func_0003E870(path) == 0) {
+        return 0;
+    }
+    if (self->sub78 == 0) {
+        self->v14();
+    }
+    Sub78_3AF1C *sub = self->sub78;
+    if (sub != 0 && sub->type14 == 0x90) {
+        const char *s = sub->strC;
+        if (s != 0 && sce_paf_private_strstr(s, "/CONTROL/PACKAGES") != 0) {
+            func_000357DC(s, 3);
+        }
+    }
+    if (func_00033D30(path) < 0) {
+        return (s32)0x80070005;
+    }
+    s32 r = sceIoRemove((void *)path);
+    if (r < 0) {
+        r = (s32)0x80004005;
+    } else {
+        r = 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0003A9E8", func_0003AF1C);
+#endif
 
 struct Path3B014 {
     u8 pad0[0x10];
