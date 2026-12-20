@@ -267,7 +267,59 @@ const char *func_000097DC(void) {
     return D_0000F388;
 }
 
+#if FW_VERSION == 100
+void func_000097E8(const char *str) {
+    s32 found = 0;
+    if (str == 0) {
+        return;
+    }
+    char buf[0x20];
+    if (D_0000F364.cb20 != 0) {
+        func_0000ED64(buf, 0x20, (s32)str);
+        str = buf;
+    }
+    s32 len = sce_paf_private_strlen(str);
+    for (s32 t = 0; !found; t++) {
+        OskKeyChars *table = D_0000F05C[t];
+        for (s32 i = 0; i < D_0000F3A0[t] && !found; i++) {
+            if (table[i].chars != 0) {
+                for (s32 j = 0; j < table[i].count; j++) {
+                    const char *s = table[i].chars[j];
+                    if (s != 0 && sce_paf_private_strncmp(s, str, len) == 0) {
+                        D_0000F388 = s;
+                        found = 1;
+                        D_0000F398 = t;
+                        D_0000F3B8 = D_0000F05C[t];
+                        D_0000E480 = i;
+                        break;
+                    }
+                }
+            }
+            if (!found) {
+                if (table[i].alt == 0) continue;
+                for (s32 j = 0; j < table[i].altCount && !found; j++) {
+                    const char *s = table[i].alt[j];
+                    if (s != 0) {
+                        while (*(const u8 *)s != 0) {
+                            if (sce_paf_private_strncmp(s, str, len) == 0) {
+                                D_0000F388 = s;
+                                found = 1;
+                                D_0000F398 = t;
+                                D_0000F3B8 = D_0000F05C[t];
+                                D_0000E480 = i;
+                                break;
+                            }
+                            s = func_0000E0B8(s);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_000097E8);
+#endif
 
 INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_00009A70);
 
