@@ -4309,6 +4309,86 @@ extern "C" s32 func_0001358C(void *arg0) {
     return r;
 }
 
+#if FW_VERSION == 100
+struct VpSemaLock1366C {
+    s32 *sema;
+    VpSemaLock1366C(s32 *s) : sema(s) {
+        sceKernelWaitSema(*s, 1, 0);
+    }
+    ~VpSemaLock1366C() {
+        sceKernelSignalSema(*sema, 1);
+    }
+};
+
+struct VpMbox1366C {
+    u8 pad0[0x8];
+    volatile s32 val08;
+    volatile bool flag0C;
+    u8 pad0D[3];
+    u8 buf10[0x18];
+    volatile bool flag28;
+    u8 pad29[3];
+    volatile s32 val2C;
+    volatile bool flag30;
+    u8 pad31[3];
+    volatile s32 val34;
+    volatile bool flag38;
+    u8 pad39[3];
+    volatile s32 val3C;
+    volatile bool flag40;
+    u8 pad41[3];
+    s32 sema44;
+};
+
+extern "C" bool func_000135F0(s32 self_, void *out) {
+    VpMbox1366C *self = (VpMbox1366C *)self_;
+    VpSemaLock1366C lock(&self->sema44);
+    bool ret = self->flag28;
+    sce_paf_private_memcpy(out, self->buf10, 0x18);
+    self->flag28 = false;
+    return ret;
+}
+
+extern "C" bool func_0001366C(s32 self_, void *out_) {
+    VpMbox1366C *self = (VpMbox1366C *)self_;
+    long *out = (long *)out_;
+    VpSemaLock1366C lock(&self->sema44);
+    bool ret = self->flag30;
+    *out = self->val2C;
+    self->flag30 = false;
+    return ret;
+}
+
+extern "C" bool func_000136E0(s32 self_, void *out_) {
+    VpMbox1366C *self = (VpMbox1366C *)self_;
+    s32 *out = (s32 *)out_;
+    VpSemaLock1366C lock(&self->sema44);
+    bool ret = self->flag38;
+    *out = self->val34;
+    self->flag38 = false;
+    return ret;
+}
+
+extern "C" bool func_00013754(s32 self_, void *out_) {
+    VpMbox1366C *self = (VpMbox1366C *)self_;
+    s32 *out = (s32 *)out_;
+    VpSemaLock1366C lock(&self->sema44);
+    bool ret = self->flag40;
+    *out = self->val3C;
+    self->flag40 = false;
+    return ret;
+}
+
+extern "C" bool func_000137C8(s32 self_, void *out_) {
+    VpMbox1366C *self = (VpMbox1366C *)self_;
+    s32 *out = (s32 *)out_;
+    VpSemaLock1366C lock(&self->sema44);
+    bool ret = self->flag0C;
+    *out = self->val08;
+    self->flag0C = false;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000135F0);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001366C);
@@ -4318,6 +4398,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000136E0);
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00013754);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000137C8);
+#endif
 
 Class_00042760::~Class_00042760() {
 }

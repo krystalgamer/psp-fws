@@ -3230,9 +3230,15 @@ void func_00013298(void *arg0);
 void func_000132D8(void *arg0);
 void func_00013318(void *arg0);
 s32 func_00013398(s32);
+#if FW_VERSION == 100 && defined(__cplusplus)
+bool func_000136E0(s32, void *);
+bool func_00013754(s32, void *);
+bool func_000137C8(s32, void *);
+#else
 s32 func_000136E0(s32, s32);
 s32 func_00013754(s32, void *);
 s32 func_000137C8(s32, void *);
+#endif
 void func_0001383C(s32 **arg0);
 void func_0001384C(s32 **arg0);
 s32 func_00013874(void);
