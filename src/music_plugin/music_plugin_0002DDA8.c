@@ -1075,7 +1075,43 @@ s32 func_0002FBC4(void) {
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0002DDA8", D_0005E2F8);
 
+#if FW_VERSION == 100
+struct Ctx2FBCC {
+    u8 pad[0x100];
+    u8 eof;
+};
+
+extern M2C_UNK D_0005E328;
+extern "C" {
+extern const char D_0005E340[];
+extern const char D_0005E348[];
+extern const char D_0005E380[];
+s32 func_0002FCE0(s32);
+s32 func_00026B20(s32, s32 *, s32 *);
+}
+
+extern "C" s32 func_0002FBCC(s32 arg0) {
+    s32 msg0;
+    s32 msg1;
+    ((Ctx2FBCC *)&D_00062F20)->eof = 0;
+    s32 r = func_0002FCE0(arg0);
+    if (r == 0) {
+        do {
+            if (func_00026B20((((Ctx2FBCC *)&D_00062F20)->eof == 0) ? 0x104 : 4, &msg0, &msg1) == 0) {
+                r = func_0002488C(msg1, D_0005E380);
+                if (func_0002A6A8(msg1, &D_0005E328, 0x70) != 0) {
+                    func_00024D58(&D_0005E328, 0x72, "ms_au_read_main", D_0005E340);
+                }
+            } else {
+                func_00024D58(&D_0005E328, 0x7C, "ms_au_read_main", D_0005E348);
+            }
+        } while (r == 0);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002FBCC);
+#endif
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0002DDA8", D_0005E328);
 
