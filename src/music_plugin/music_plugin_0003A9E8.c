@@ -52,7 +52,48 @@ extern "C" void *func_0003AB78(u8 *arg0, s32 arg1) {
     return r;
 }
 
+#if FW_VERSION == 100
+extern "C" void _ZN14Class_0005E548C1Eiii(void *, s32, s32, s32);
+
+struct Track3ABD8 {
+    u8 pad0[0x84];
+    s32 dur84;
+
+    __attribute__((always_inline)) inline void *FormatDuration(s32 type) {
+        s32 sec = dur84;
+        if (sec >= 0) {
+            switch (type) {
+            case 1: {
+                void *r = operator new(0x18);
+                func_00031E7C(r, (s64)dur84);
+                return r;
+            }
+            case 2: {
+                char buf[0x80];
+                s32 h = sec / 3600;
+                s32 rem = sec - h * 3600;
+                s32 m = rem / 60;
+                s32 s = rem - m * 60;
+                sce_paf_private_sprintf(buf, "%02d:%02d:%02d", h, m, s);
+                void *r = operator new(0x1C);
+                _ZN14Class_0005E548C1Eiii(r, (s32)buf, 8, 1);
+                return r;
+            }
+            }
+        }
+        return 0;
+    }
+};
+
+extern "C" void *func_0003ABD8(Track3ABD8 *self, s32 type) {
+    if (self->dur84 < 0) {
+        return 0;
+    }
+    return self->FormatDuration(type);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0003A9E8", func_0003ABD8);
+#endif
 
 extern "C" void *func_0003ACE8(u8 *arg0, s32 arg1) {
     void *r = 0;
