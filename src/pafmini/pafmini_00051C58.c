@@ -692,7 +692,22 @@ void paf::PhWidget::SetRot_ontimer(const vec4 &rot, paf::PhWidget *base, int mod
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget14SetRot_ontimerERK4vec4PS0_i);
 #endif
 
+#if FW_VERSION == 100
+struct Obj53B60;
+extern "C" vec4 *func_00053B60(vec4 *, Obj53B60 *, Obj53B60 *);
+extern "C" void func_000539F8(s32 *self_, s32 *v_, s32 ref_) {
+    const vec4 &v = *(const vec4 *)v_;
+    void *ref = (void *)ref_;
+    if (ref != 0) {
+        *(vec4 *)((u8 *)self_ + 0x240) = ((vec4 (*)(void *, void *, const vec4 &))func_00053B60)(ref, *(void **)((u8 *)self_ + 0x1CC), v);
+    } else {
+        *(vec4 *)((u8 *)self_ + 0x240) = ((vec4 (*)(const vec4 &))func_0008CD8C)(v);
+    }
+    func_00054270((s32)self_, 1);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000539F8);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_0008A400(vec4 *, void *);

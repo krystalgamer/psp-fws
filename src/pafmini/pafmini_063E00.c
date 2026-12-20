@@ -2393,7 +2393,94 @@ extern "C" s32 func_000512A8(s32 a0, const void *str_p, s32 start_s, s32 end_s, 
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_000512A8);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+s32 func_000413B4(void *, void *, u16, void *);
+void func_00041604(void *, void *, u16, void *);
+}
+struct Surf_681A8 {
+    u8 pad0[0x18];
+    s32 w;
+    s32 h;
+    u8 pad20[0x24];
+    s32 stride;
+    void *Lock() { return ((void *(*)(Surf_681A8 *))_ZN3paf7Surface4LockEv)(this); }
+    void Unlock() { ((void (*)(Surf_681A8 *))_ZN3paf7Surface6UnlockEv)(this); }
+};
+struct RCPtr_681A8 {
+    Surf_681A8 *p;
+    Surf_681A8 *operator->() { return p; }
+};
+struct Font_681A8 {
+    u8 pad0[0x18];
+    s32 ascender;
+};
+struct Glyph_681A8 {
+    s32 w;
+    s32 h;
+    s32 left;
+    s32 top;
+    u8 pad10[0x20];
+    s32 advance;
+    u8 pad34[0x0C];
+};
+struct DrawCtx_681A8 {
+    s32 f00;
+    s32 x;
+    s32 y;
+    u16 w;
+    u16 h;
+    u16 stride;
+    u16 pad52;
+    void *buf;
+};
+extern "C" s32 func_000681A8(void *a0, void *surfPtr_, s32 x, s32 y, const void *str_, u32 len, void *font_, void *kernCtx) {
+    RCPtr_681A8 &surfPtr = *(RCPtr_681A8 *)surfPtr_;
+    const u16 *str = (const u16 *)str_;
+    Glyph_681A8 g;
+    DrawCtx_681A8 dc;
+    void *buf = surfPtr->Lock();
+    if (buf != 0) {
+        dc.buf = buf;
+        Surf_681A8 *s = surfPtr.p;
+        s32 sw = s->w;
+        s32 sh = s->h;
+        s32 ss = s->stride;
+        dc.f00 = 0;
+        dc.w = sw;
+        dc.h = sh;
+        dc.stride = ss;
+        Font_681A8 *font = (Font_681A8 *)font_;
+        s32 asc = font->ascender;
+        if (len != 0) {
+            s32 cy = y + asc;
+            u32 n = len;
+            for (; n != 0; n--, str++) {
+                if (func_000413B4(font, a0, *str, &g) != 0) {
+                    if (g.w != 0) {
+                        s32 gx = x + (g.left << 6);
+                        s32 gy = cy - (g.top << 6);
+                        dc.y = gy;
+                        dc.x = gx;
+                        if (gx > ((s32)dc.w << 6)) goto skip_blit;
+                        if ((gx + (g.w << 6)) < 0) goto skip_blit;
+                        func_00041604(font, a0, *str, &dc);
+                    skip_blit:;
+                    }
+                    x += g.advance;
+                    if (n > 1) {
+                        x += ((s32 (*)(Font_681A8 *, void *, u16, u16))func_00068010)(font, kernCtx, str[0], str[1]);
+                    }
+                }
+            }
+        }
+        surfPtr->Unlock();
+    }
+    return x;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_000681A8);
+#endif
 
 extern const u32 D_000D7E84[1] = {0x3A83126F};
 extern const u32 D_000D7E88[1] = {0x3F800000};
