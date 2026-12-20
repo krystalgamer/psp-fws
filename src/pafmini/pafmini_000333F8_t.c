@@ -1251,7 +1251,56 @@ void paf::Image::OpenGIM(void* cxxp1, unsigned int cxxp2) {
     func_00012214((s32) temp_v0, 0, 4);
 }
 
+#if FW_VERSION == 100
+struct Pt_12214 {
+    s32 x, y;
+    Pt_12214(s32 x_, s32 y_) : x(x_), y(y_) {}
+    ~Pt_12214() {}
+};
+struct Ext_12214 {
+    s32 w, h;
+    ~Ext_12214() {}
+};
+struct Rc_12214 {
+    Pt_12214 pos;
+    Ext_12214 size;
+    Rc_12214(Pt_12214 p, Ext_12214 e) : pos(p), size(e) {}
+};
+struct Loader_12214 {
+    virtual s32 Load(s32, void *, void *, Ext_12214 *);
+};
+struct Img_12214 {
+    Loader_12214 *loader;
+    u8 f04[0x14];
+    u8 f18[0x14];
+    Ext_12214 extent;
+    Ext_12214 origExtent;
+    Rc_12214 clip;
+    Rc_12214 subRect;
+    u8 pad5C[0xA8 - 0x5C];
+    Img_12214(s32);
+    ~Img_12214();
+    static Ext_12214 CopyExt(const Ext_12214 &e) { Ext_12214 r = e; return Ext_12214(r); }
+};
+
+extern "C" s32 func_00012214(s32 loader_, s32 a1, s32 a2) {
+    Loader_12214 *loader = (Loader_12214 *)loader_;
+    Img_12214 *img = new Img_12214(a1);
+    img->loader = loader;
+    Ext_12214 *ext = &img->extent;
+    if (loader->Load(a2, img->f04, img->f18, ext) != 0) {
+        Rc_12214 rc(Pt_12214(0, 0), Img_12214::CopyExt(*ext));
+        img->origExtent = rc.size;
+        img->clip = rc;
+        img->subRect = rc;
+        return (s32)img;
+    }
+    delete img;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00012214);
+#endif
 
 #if FW_VERSION == 100
 struct ImgDecoder_Load {
