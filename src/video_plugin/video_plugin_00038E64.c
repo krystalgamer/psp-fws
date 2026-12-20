@@ -1878,7 +1878,197 @@ extern "C" s32 func_0003D2A0(s32 self_raw) {
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003D2A0);
 #endif
 
+#if FW_VERSION == 100
+struct Dev3D364 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual s32 v0C(u8);
+    virtual void v10();
+    virtual void v14();
+    virtual void v18(u32);
+    virtual void v1C(u32 *);
+    virtual void v20();
+    virtual void v24(u32, u32 *, u32 *);
+    virtual void v28(u32, s32, void *);
+    virtual void v2C(s32, void *);
+    virtual void v30();
+    virtual s32 v34(s32, u32 *, u32 *);
+    virtual s32 v38();
+};
+struct Obj3D364 {
+    u8 pad0[0x94];
+    Dev3D364 *m94;
+    const char *m98;
+    u8 pad9C[0x768 - 0x9C];
+    u32 m768;
+};
+struct Req3D364 {
+    union {
+        u8 b0;
+        u32 w0;
+    };
+    u32 w4;
+    u8 pad8[0x1C];
+    bool b24;
+};
+struct Out3D364 {
+    u32 w0;
+    u32 w4;
+    u32 w8;
+    u32 wC;
+    u32 w10;
+    u32 w14;
+    u8 pad18[0x14];
+    u32 w2C;
+    u32 w30;
+    bool b34;
+    u8 pad35[3];
+    u32 w38;
+    u32 w3C;
+    bool b40;
+    u8 pad41[0x2AC - 0x41];
+    bool b2AC;
+    bool b2AD;
+    bool b2AE;
+    u8 pad2AF;
+    u32 w2B0;
+    u32 w2B4;
+    u32 w2B8;
+    u32 w2BC;
+    bool b2C0;
+    bool b2C1;
+    bool b2C2;
+    u8 pad2C3;
+    s32 w2C4;
+    u32 w2C8;
+    u32 w2CC;
+    u32 w2D0;
+    u32 w2D4;
+    u32 w2D8;
+    u32 w2DC;
+    u8 pad2E0[8];
+    u32 w2E8;
+    u8 pad2EC[8];
+    u32 w2F4;
+    u8 pad2F8[8];
+    char path300[0x40];
+    bool b340;
+};
+struct Obj3DB84;
+struct TitleInfo3DB84;
+struct A3DF10;
+struct B3DF10;
+struct C3DF10;
+struct A3E018;
+struct B3E018;
+struct C3E018;
+struct A3E2BC;
+struct B3E2BC;
+struct C3E2BC;
+extern "C" {
+s32 sce_paf_private_sprintf(char *, const char *, ...);
+void func_0003DB84(Obj3DB84 *, TitleInfo3DB84 *);
+void func_0003DF10(A3DF10 *, B3DF10 *, C3DF10 *);
+void func_0003E018(A3E018 *, B3E018 *, C3E018 *);
+void func_0003E2BC(A3E2BC *, B3E2BC *, C3E2BC *);
+void func_000230C8(void *, u32, u32 *);
+}
+
+extern const char kMpsFmt_3D364[0x1C] = "%s/STREAM/%s.MPS";
+
+extern "C" s32 func_0003D364(void *self_, void *req_, void *out_) {
+    Obj3D364 *self = (Obj3D364 *)self_;
+    Req3D364 *req = (Req3D364 *)req_;
+    Out3D364 *out = (Out3D364 *)out_;
+    if (self->m94->v0C(req->b0) != 0) {
+        return -1;
+    }
+    out->w0 = req->w0;
+    u32 sp10, sp14, sp18;
+    self->m94->v1C(&sp10);
+    if (sp10 < req->w4) {
+        req->w4 = sp10 - 0xBBB;
+    }
+    self->m94->v24(req->w4, &sp14, &sp18);
+    self->m94->v18(sp14);
+    out->w4 = sp14;
+    const char *name = ((const char *(*)(void *))func_00021EB4)(self->m94);
+    sce_paf_private_sprintf(out->path300, kMpsFmt_3D364, self->m98, name);
+    self->m768 = req->w4;
+    func_0003DB84((Obj3DB84 *)self, (TitleInfo3DB84 *)out);
+    func_0003DF10((A3DF10 *)self, (B3DF10 *)req, (C3DF10 *)out);
+    func_0003E018((A3E018 *)self, (B3E018 *)req, (C3E018 *)out);
+    func_0003E2BC((A3E2BC *)self, (B3E2BC *)req, (C3E2BC *)out);
+    func_000220E8(self->m94, out->w2DC);
+    if (out->w2E8 != 0) {
+        func_000220E8(self->m94, out->w2E8);
+    }
+    if (out->w2F4 != 0) {
+        func_000220E8(self->m94, out->w2F4);
+    }
+    func_000230C8(self->m94, sp18, &out->w2B8);
+    s32 n = ((s32 (*)(void *))func_00021F2C)(self->m94);
+    u32 sp1C;
+    func_00022C18((s32)self->m94, n - 1, (s32)&sp1C);
+    func_00022C18((s32)self->m94, 0, (s32)&out->w10);
+    out->w14 = sp1C;
+    func_00022B38((s32)self->m94, sp1C, (s32)&out->w2CC);
+    if (out->w2CC < out->w2B8) {
+        out->w2B8 = out->w2CC;
+        out->w2BC = out->w2D0;
+    }
+    func_00022A54(self->m94);
+    volatile u32 sp0[2];
+    sp0[0] = 0;
+    sp0[1] = 0;
+    func_00022B38((s32)self->m94, sp1C + 2, (s32)sp0);
+    out->w2D4 = sp0[0];
+    if (req->b24 != 0) {
+        s32 ch = 1;
+        s32 cnt = self->m94->v38();
+        for (s32 i = cnt; i > 0; i--) {
+            u32 sp20;
+            self->m94->v34(i, &sp20, &out->w30);
+            if (sp20 == sp14 && out->w30 <= sp18) {
+                ch = i;
+                func_00022C18((s32)self->m94, out->w30, (s32)&out->w2C);
+                break;
+            }
+        }
+        out->b34 = 1;
+        if (ch == self->m94->v38()) {
+            out->w38 = ((u32 (*)(void *))func_00022A54)(self->m94) - 1;
+        } else {
+            u32 sp24;
+            self->m94->v34(ch + 1, &sp24, &out->w3C);
+            out->w3C -= 0xBBC;
+            func_00022C18((s32)self->m94, out->w3C, (s32)&out->w38);
+        }
+        out->b40 = 1;
+    } else {
+        out->b34 = 0;
+        out->b40 = 0;
+    }
+    out->w2B0 = sp18;
+    out->b2AC = 1;
+    out->w2B4 = req->w4;
+    out->b2AD = 1;
+    out->b2AE = 1;
+    out->w2C4 = n;
+    self->m94->v28(sp14, n, &out->w2C8);
+    out->b2C0 = 1;
+    out->b2C1 = 1;
+    out->b2C2 = 1;
+    out->w8 = 0;
+    out->wC = 1;
+    self->m94->v2C(n, &out->w2D8);
+    out->b340 = 1;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003D364);
+#endif
 
 #if FW_VERSION == 100
 struct Param3D714 {
