@@ -909,7 +909,241 @@ extern "C" s32 func_00046C20(void *arg0) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00046C64);
+extern "C" {
+extern s32 D_00061CA8;
+extern s32 func_000475F4(void *, s32, s32, s32);
+extern s32 func_00047960(void *, s32, void *, s32 *);
+}
+
+struct Self46C64 {
+    u8 pad0[0x14];
+    s32 lock;                // 0x14
+    u8 pad18[0x30];
+    volatile s32 speed;      // 0x48
+    volatile s32 startMs;    // 0x4C
+    volatile s32 endMs;      // 0x50
+    s32 duration;            // 0x54
+    s32 curSpeed;            // 0x58
+    volatile float curTime;  // 0x5C
+    float step;              // 0x60
+    u8 pad64[0x4];
+    void *reader;            // 0x68
+    u8 pad6C[0x4];
+    s32 skipCount;           // 0x70
+};
+
+struct Out46C64 {
+    s32 f0;
+    s32 f4;
+    s32 outSize;    // 0x08
+    float outTime;  // 0x0C
+    float outDur;   // 0x10
+    u32 outRate;    // 0x14
+    s32 outCh;      // 0x18
+    s32 outFlag;    // 0x1C
+};
+
+struct Pkt46C64 {
+    s32 f0;         // 0x00
+    s32 f4;         // 0x04
+    u32 rate;       // 0x08
+    u32 samples;    // 0x0C
+    float frameMs;  // 0x10
+    u8 chMode;      // 0x14
+    u8 pad15[0xB];
+};
+
+extern "C" s32 func_00046C64(Self46C64 *self, Out46C64 *out) {
+    if (self->reader == 0) {
+        return 4;
+    }
+    if (out == 0) {
+        return 0xF1;
+    }
+
+    func_0002DC5C(&self->lock);
+    if (self->speed == 0) {
+        func_0002DC98((s32)&self->lock);
+        return 0xF1;
+    }
+    if (self->speed != self->curSpeed) {
+        if (self->speed == 1) {
+            func_000475F4(self->reader, 0, 0, 0);
+        } else if (self->speed > 0) {
+            func_000475F4(self->reader, 1, (self->speed - 1) * D_00061CA8, D_00061CA8);
+        } else if (self->speed < 0) {
+            func_000475F4(self->reader, 2, (self->speed - 1) * D_00061CA8, D_00061CA8);
+        }
+        self->curSpeed = self->speed;
+    }
+    func_0002DC98((s32)&self->lock);
+
+    Pkt46C64 pkt;
+    s32 err = -1;
+    pkt.f0 = out->f0;
+    pkt.f4 = out->f4;
+    s32 ok;
+
+    if (self->curTime < 0.0f) {
+        if (func_000477E0((s32)self->reader, &self->duration, &err) == 0) {
+            return err;
+        }
+        if (self->duration < 0) {
+            return 0x52;
+        }
+        if (self->curSpeed > 0) {
+            if (self->startMs >= 0) {
+                ok = func_00047960(self->reader, self->startMs, &pkt, &err);
+                if (ok != 0) {
+                    self->curTime = (float)self->startMs;
+                    self->step = pkt.frameMs;
+                    self->skipCount = 1;
+                }
+            } else {
+                ok = ((s32 (*)(void *, void *, s32 *))func_000478CC)(self->reader, &pkt, &err);
+                if (ok != 0) {
+                    self->curTime = 0.0f;
+                    self->step = pkt.frameMs;
+                }
+            }
+        } else {
+            if (self->endMs < 0) {
+                float f24 = 0.0f;
+                if (((s32 (*)(void *, float *, s32 *))func_00047858)(self->reader, &f24, &err) == 0) {
+                    return err;
+                }
+                u32 seekPos = (u32)((float)(u32)self->duration - (float)D_00061CA8 * f24);
+                ok = func_00047960(self->reader, (s32)seekPos, &pkt, &err);
+                if (ok != 0) {
+                    self->curTime = (float)(u32)self->duration - f24;
+                    self->step = pkt.frameMs;
+                    self->skipCount = 1;
+                }
+            } else {
+                if ((float)self->duration * 1000.0f < (float)self->endMs) {
+                    out->outSize = 0;
+                    out->outFlag = 2;
+                    return 5;
+                }
+                ok = func_00047960(self->reader, self->endMs, &pkt, &err);
+                if (ok != 0) {
+                    self->curTime = (float)self->endMs;
+                    self->step = pkt.frameMs;
+                    self->skipCount = 1;
+                }
+            }
+        }
+    } else {
+        if (self->curSpeed > 0) {
+            if (self->endMs >= 0 && (s32)self->curTime >= self->endMs) {
+                out->outSize = 0;
+                out->outFlag = 2;
+                return 5;
+            }
+        } else {
+            if ((s32)self->curTime <= self->startMs) {
+                out->outSize = 0;
+                out->outFlag = 2;
+                return 5;
+            }
+        }
+
+        if (self->curSpeed == 1) {
+            ok = ((s32 (*)(void *, void *, s32 *))func_000478F0)(self->reader, &pkt, &err);
+            if (ok != 0) {
+                self->curTime += self->step;
+            }
+        } else {
+            s32 nextTime = -1;
+            if (self->skipCount < D_00061CA8) {
+                if (self->curSpeed > 0) {
+                    nextTime = (s32)(self->curTime + (float)self->curSpeed * self->step);
+                    if (self->endMs >= 0 && nextTime >= self->endMs) {
+                        out->outSize = 0;
+                        out->outFlag = 2;
+                        return 5;
+                    }
+                } else if (self->curSpeed < 0) {
+                    nextTime = (s32)(self->curTime + (float)self->curSpeed * self->step);
+                    if (nextTime <= self->startMs) {
+                        out->outSize = 0;
+                        out->outFlag = 2;
+                        return 5;
+                    }
+                }
+                ok = ((s32 (*)(void *, void *, s32 *))func_000478F0)(self->reader, &pkt, &err);
+                if (ok != 0) {
+                    self->curTime = (float)nextTime;
+                    if (self->curTime < 0.0f) {
+                        self->curTime = 0.0f;
+                    }
+                    self->skipCount++;
+                }
+            } else {
+                if (self->curSpeed > 0) {
+                    nextTime = (s32)(self->curTime + (float)self->curSpeed * self->step);
+                    if (self->endMs >= 0 && nextTime >= self->endMs) {
+                        out->outSize = 0;
+                        out->outFlag = 2;
+                        return 5;
+                    }
+                }
+                if (self->curSpeed < 0) {
+                    nextTime = (s32)(self->curTime + (float)self->curSpeed * self->step);
+                    if (nextTime <= self->startMs) {
+                        out->outSize = 0;
+                        out->outFlag = 2;
+                        return 5;
+                    }
+                }
+                ok = func_00047960(self->reader, nextTime, &pkt, &err);
+                if (ok != 0) {
+                    self->curTime = (float)nextTime;
+                    if (self->curTime < 0.0f) {
+                        self->curTime = 0.0f;
+                    }
+                    self->skipCount = 1;
+                }
+            }
+        }
+    }
+
+    if (ok == 0) {
+        if (err == 5) {
+            out->outSize = 0;
+            out->outFlag = 2;
+            return 5;
+        }
+        return err;
+    }
+
+    out->outRate = pkt.rate;
+    out->outSize = pkt.f4;
+    out->outTime = self->curTime;
+    out->outDur = (float)pkt.samples * 1000.0f / (float)pkt.rate;
+    switch (pkt.chMode) {
+    case 0:
+        out->outCh = 0;
+        break;
+    case 1:
+        out->outCh = 1;
+        break;
+    case 2:
+        out->outCh = 2;
+        break;
+    case 3:
+        out->outCh = 2;
+        break;
+    default:
+        return -1;
+    }
+    if (self->curSpeed == 1) {
+        out->outFlag = 0;
+    } else {
+        out->outFlag = 1;
+    }
+    return 0;
+}
 
 s32 func_000472B4(void *arg0, s32 arg1) {
     s32 temp_s1;
