@@ -3764,7 +3764,211 @@ extern "C" void func_0000DCFC(void *item, s32 widget_) {
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000DCFC);
 #endif
 
+#if FW_VERSION == 100
+struct WStrE1A8 {
+    char *ptr;
+    s32 len;
+    WStrE1A8(const StrAlloc3600 &a = StrAlloc3600()) { ptr = (char *)&PRX_ZERO; len = 0; }
+    WStrE1A8(const u16 *p, const StrAlloc3600 &a = StrAlloc3600()) { ptr = (char *)&PRX_ZERO; len = 0; ((void *(*)(void *, const u16 *))func_000012F0)(this, p); }
+    WStrE1A8(const WStrE1A8 &o) { ptr = (char *)&PRX_ZERO; len = 0; func_000130D8(this, &o); }
+    ~WStrE1A8() { _ZN12Str_000012C0D1Ev(this); }
+    WStrE1A8 &operator=(const WStrE1A8 &o) { func_000130D8(this, &o); return *this; }
+    bool operator==(const u16 *p) const {
+        const u16 *a = (const u16 *)ptr;
+        return (*a == *p && sce_paf_private_wcscmp(a, p) == 0);
+    }
+    bool operator!=(const u16 *p) const { return !(*this == p); }
+};
+
+struct WgtVirtE1A8 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
+    virtual s32 vB0(const WStrE1A8 &, s32);
+};
+
+struct PropE1A8 {
+    virtual void v00();
+    virtual s32 v04();
+    u8 pad04[8];
+    u16 f0C;
+    u16 pad0E;
+    union {
+        s32 i32;
+        u64 u64v;
+        struct {
+            u16 f10; u16 p12;
+            u16 f14; u16 p16;
+            u16 f18; u16 p1A;
+            u16 f1C; u16 p1E;
+            u16 f20; u16 p22;
+        } dt;
+    } val;
+};
+
+namespace paf {
+struct DateTime {
+    u16 year;
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 min;
+    u16 sec;
+    u32 usec;
+    DateTime(u16 y, u16 mo, u16 d, u16 h, u16 mi, u16 s, u32 us = 0)
+        : year(y), month(mo), day(d), hour(h), min(mi), sec(s), usec(us) {}
+};
+}
+
+extern "C" {
+extern const char D_0005C6D0[];
+extern const char D_0005C6E4[];
+extern const char D_0005C6FC[];
+extern const char D_0005C714[];
+extern const u16 D_0005C730[];
+extern const char D_0005C754[];
+extern const u16 D_0005C76C[];
+extern const u16 D_0005C780[];
+extern const u16 D_000021F0[];
+extern const u16 D_000021F8[];
+
+WStrE1A8 _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *);
+}
+
+static inline WStrE1A8 call15A64(s32 a, void *b, s32 c, s32 d) {
+    return ((WStrE1A8 (*)(s32, void *, s32, s32))func_00015A64)(a, b, c, d);
+}
+
+static inline const u16 *call3434(s32 codec) {
+    return ((const u16 *(*)(s32))func_00003434)(codec);
+}
+
+extern "C" void func_0000E1A8(void *item, s32 list_) {
+    WgtVirtE1A8 *list = (WgtVirtE1A8 *)list_;
+    u16 buf[0x32];
+    WStrE1A8 str;
+    PropE1A8 *prop = NULL;
+    s32 kind = func_00014020(item);
+
+    s32 row = 0;
+    str = call15A64(D_00061E34, item, 1, 0x80);
+    list->vB0((str != (const u16 *)D_000021EC) ? WStrE1A8(str) : WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
+    row++;
+
+    str = call15A64(D_00061E34, item, 3, 0x80);
+    list->vB0((str != (const u16 *)D_000021EC) ? WStrE1A8(str) : WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
+
+    if (kind == 2) {
+        str = call15A64(D_00061E34, item, 2, 0x80);
+        row++;
+        list->vB0((str != (const u16 *)D_000021EC) ? WStrE1A8(str) : WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
+    }
+
+    str = call15A64(D_00061E34, item, 4, 0x80);
+    row++;
+    list->vB0((str != (const u16 *)D_000021EC) ? WStrE1A8(str) : WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
+
+    if (kind == 2) {
+        prop = (PropE1A8 *)func_00015A00(D_00061E34, (s32)item, 1, 9, 0);
+        row++;
+        if (prop != NULL) {
+            ((s32 (*)(u16 *, s32, u64))_ZN3vsh20FormatFileSizeStringEPwij)(buf, 0x32, prop->val.u64v);
+            list->vB0(WStrE1A8(buf), (row << 16) | 0xC9);
+            prop->v04();
+        } else {
+            list->vB0(WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
+        }
+
+        prop = (PropE1A8 *)func_00015A00(D_00061E34, (s32)item, 4, 0xC, 0);
+        row++;
+        if (prop != NULL) {
+            paf::DateTime dt(prop->f0C, prop->val.dt.f10, prop->val.dt.f14, prop->val.dt.f18, prop->val.dt.f1C, prop->val.dt.f20);
+            _ZN3paf8DateTime6FormatEPwjPKw(&dt, buf, 0x32, D_000021F0);
+            list->vB0(WStrE1A8(buf), (row << 16) | 0xC9);
+            prop->v04();
+        } else {
+            list->vB0(WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
+        }
+    }
+
+    {
+        prop = (PropE1A8 *)func_00015A00(D_00061E34, (s32)item, 1, 0xD, 0);
+        row++;
+        if (prop != NULL) {
+            s32 total = prop->val.i32;
+            s32 min = (total / 60) % 60;
+            s32 hr = total / 3600;
+            s32 sec = total % 60;
+            if (hr > 0) {
+                const u16 *sH = scePaf_BB3CBD19(D_00061DFC, D_0005C6E4, -1);
+                const u16 *sM = scePaf_BB3CBD19(D_00061DFC, D_0005C6FC, -1);
+                const u16 *sS = scePaf_BB3CBD19(D_00061DFC, D_0005C714, -1);
+                sce_paf_private_swprintf(buf, 0x32, D_0005C730, hr, sH, min, sM, sec, sS);
+            } else {
+                const u16 *sM = scePaf_BB3CBD19(D_00061DFC, D_0005C6FC, -1);
+                const u16 *sS = scePaf_BB3CBD19(D_00061DFC, D_0005C714, -1);
+                sce_paf_private_swprintf(buf, 0x32, D_0005C780, min, sM, sec, sS);
+            }
+            list->vB0(WStrE1A8(buf), (row << 16) | 0xC9);
+            if (prop != NULL) {
+                prop->v04();
+            }
+        } else {
+            list->vB0(WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
+        }
+    }
+
+    {
+        prop = (PropE1A8 *)func_00015A00(D_00061E34, (s32)item, 1, 0xE, 0);
+        row++;
+        if (prop != NULL) {
+            s32 br = prop->val.i32;
+            const u16 *sep = scePaf_BB3CBD19(D_00061DFC, D_0005C754, -1);
+            sce_paf_private_swprintf(buf, 0x32, D_0005C76C, br / 1000, sep, br % 1000);
+            str = _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(
+                scePaf_BB3CBD19(D_00061DFC, D_0005C6D0, -1), buf,
+                (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0,
+                (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0);
+            list->vB0(str, (row << 16) | 0xC9);
+            prop->v04();
+        } else {
+            list->vB0(WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
+        }
+    }
+
+    {
+        s32 codec = func_00013A50((s32)item);
+        row++;
+        if (codec == 0x13) {
+            prop = (PropE1A8 *)func_00015A00(D_00061E34, (s32)item, 1, 0xA, 0);
+            if (prop != NULL) {
+                sce_paf_private_swprintf(buf, 0x32, D_000021F8, prop->val.i32 / 1000);
+                str = _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(
+                    call3434(0x13), buf,
+                    (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0,
+                    (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0);
+                list->vB0(str, (row << 16) | 0xC9);
+                prop->v04();
+            } else {
+                list->vB0(WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
+            }
+        } else {
+            func_000012F0((s32)&str, (s32)call3434(codec));
+            list->vB0(str, (row << 16) | 0xC9);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000E1A8);
+#endif
 
 #if FW_VERSION == 100
 struct ItemECC8 {
