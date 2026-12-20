@@ -8594,7 +8594,7 @@ void func_00003D4C(s32 *);
 s32 func_000F93EC(s32);
 #endif
 #if (FW_VERSION == 100)
-void func_0003ECA4(void *);
+s32 func_0003ECA4(void *);
 #endif
 #if (FW_VERSION < 201) && (FW_VERSION == 100)
 void func_000118A0(void *, char *, s32, s32);

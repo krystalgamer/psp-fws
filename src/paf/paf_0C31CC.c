@@ -213,7 +213,75 @@ void paf::PhApplication::SetRootSurfaceClearPolicy(int cxxp1) {
 }
 #endif
 
+#if FW_VERSION == 100
+struct Target_C33A0 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual s32 v10(void *);
+    virtual s32 v14(void *);
+};
+
+struct Ev_C33A0 {
+    virtual void key();
+    virtual ~Ev_C33A0() {}
+    u32 flags;
+    u32 f08;
+    s32 f0C[4];
+    s32 target;
+};
+
+struct It_C33A0 {
+    Target_C33A0 **p;
+    It_C33A0(Target_C33A0 **p_) : p(p_) {}
+    ~It_C33A0() {}
+    It_C33A0 operator++(int) {
+        It_C33A0 tmp = *this;
+        p++;
+        return tmp;
+    }
+    bool operator==(const It_C33A0 &o) const { return p == o.p; }
+};
+
+struct Vec_C33A0 {
+    Target_C33A0 **data;
+    u32 count;
+    It_C33A0 begin() { return It_C33A0(data); }
+    It_C33A0 end() { return It_C33A0(data + count); }
+};
+
+struct SceneVec_C3778;
+extern "C" {
+extern SceneVec_C3778 D_001A53EC;
+extern s32 D_001A5400;
+}
+
+extern "C" s32 func_000C33A0(void *ev_v) {
+    Ev_C33A0 *ev = (Ev_C33A0 *) ev_v;
+    if (ev == NULL) {
+        return -1;
+    }
+    s32 ret = -1;
+    if (((ev->flags >> 20) & 1) && D_001A5400 != 0) {
+        ret = ((Target_C33A0 *)D_001A53FC)->v10(ev);
+    } else if ((ev->flags >> 21) & 1) {
+        for (It_C33A0 it = ((Vec_C33A0 *)&D_001A53EC)->begin(); !(it == ((Vec_C33A0 *)&D_001A53EC)->end()); it++) {
+            Ev_C33A0 copy(*ev);
+            (*it.p)->v14(&copy);
+            ret++;
+        }
+    } else {
+        Target_C33A0 *t = (Target_C33A0 *)ev->target;
+        if (t != NULL) {
+            ret = t->v14(ev);
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C33A0);
+#endif
 
 #if FW_VERSION == 100
 extern char D_001A5408[];
@@ -257,7 +325,7 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_0006C4B8);
 
 #if FW_VERSION == 100
 extern char D_001A5408[];
-extern "C" void func_000C33A0(void *);
+extern "C" s32 func_000C33A0(void *);
 extern "C" s32 func_000CD2B0(void *, void *);
 extern "C" s32 func_000C36A0() {
     char ev[sizeof(paf::PhEvent)];
