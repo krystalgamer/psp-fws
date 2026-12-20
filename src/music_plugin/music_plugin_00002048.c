@@ -1626,7 +1626,81 @@ extern "C" void func_0000773C(paf::PhWidget *arg0) {
     vsh::ShowButtonNavigation_Back(true);
 }
 
+#if FW_VERSION == 100
+struct Ev77B4 {
+    u32 f00;
+    u32 f04;
+    u32 f08;
+};
+struct Item77B4 {
+    u32 f00;
+    s32 type;
+    u8 pad08[0x50];
+    s32 f58;
+};
+struct Wgt77B4 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
+    virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC();
+    virtual void vC0();
+    virtual s32 SetAnim(s32, s32, const vec4 &, float, float);
+};
+
+extern "C" {
+void func_00007D04();
+void *_ZNK3paf4View10GetTopPageEv(paf::View *);
+void _ZN3paf8PhXmList8IconMoveEiRK4vec4ffb(paf::PhXmList *, s32, const vec4 &, float, float, bool);
+void _ZN3vsh25ShowButtonNavigation_BackEb(bool);
+}
+
+extern "C" void func_000077B4(paf::PhWidget *wgt, Ev77B4 *ev, void *arg2) {
+    if (((ev->f08 >> 8) & 0x80) != 0) {
+        return;
+    }
+    func_00007D04();
+    wgt->SetTimeout(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000B2E0, arg2);
+    ((Wgt77B4 *) wgt)->SetAnim(0x1000003, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+    Item77B4 *item = (Item77B4 *) func_00016850(D_00061E34, D_00061E14, D_00061E18);
+    ((paf::View *) D_00061DFC)->PageActivate(_ZNK3paf4View10GetTopPageEv((paf::View *) D_00061DFC));
+    vsh::OptionMenu::Show();
+    func_0000314C((s32) D_0005B8AC, D_000613D0);
+    paf::PhXmList *list = WIDGET_CAST_68D4(paf::PhXmList, ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 + 1));
+    bool isDir = (item->type == 1);
+    if (isDir && item->f58 == 5) {
+        paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, 0x50);
+        if (surf.ptr != NULL) {
+            Surf68D4 *sp = (Surf68D4 *) surf.ptr;
+            _ZN3paf8PhXmList8IconSizeEiRK4vec4ff(list, D_00061E18, vec4((float) sp->w, (float) sp->h, 0.0f, 1.0f), 200.0f, 0.0f);
+        } else {
+            Surf68D4 *sp = (Surf68D4 *) D_00061F68.ptr;
+            _ZN3paf8PhXmList8IconSizeEiRK4vec4ff(list, D_00061E18, vec4((float) sp->w, (float) sp->h, 0.0f, 1.0f), 200.0f, 0.0f);
+        }
+    } else if (func_00013EA0((s32) item) == 0) {
+        paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, 0x40);
+        bool hasSurf = (surf.ptr != NULL);
+        if (hasSurf) {
+            Surf68D4 *sp = (Surf68D4 *) surf.ptr;
+            _ZN3paf8PhXmList8IconSizeEiRK4vec4ff(list, D_00061E18, vec4((float) sp->w * 0.53125f, (float) sp->h * 0.53125f, 0.0f, 1.0f), 200.0f, 0.0f);
+        }
+    }
+    _ZN3paf8PhXmList8IconMoveEiRK4vec4ffb(list, D_00061E18, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f, false);
+    _ZN3paf8PhXmList13SetLabelAlphaEfff(list, 1.0f, 200.0f, 200.0f);
+    _ZN3paf8PhXmList17SetOtherItemAlphaEfff(list, 0.5f, 200.0f, 200.0f);
+    D_00061E08->fn18(0xA);
+    _ZN3vsh25ShowButtonNavigation_BackEb(false);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000077B4);
+#endif
 
 #if FW_VERSION == 100
 extern "C" {
@@ -2012,7 +2086,41 @@ extern "C" void func_00008698(s32 result, paf::PhWidget *w) {
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00008698);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_000088B8(s32 code, paf::PhWidget *wgt) {
+    if (code == -1) {
+        void *page = _ZNK3paf4View7GetPageEPKc((paf::View *) D_00061DFC, D_0005BF18);
+        wgt->SetTimeout(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000B2E0, page);
+        Wgt77B4 *child = (Wgt77B4 *) wgt->FindChild(D_0005BF50, 0);
+        child->SetAnim(0x1000003, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+        s32 item = func_00016850(D_00061E34, D_00061E14, D_00061E18);
+        ((paf::View *) D_00061DFC)->PageActivate(_ZNK3paf4View10GetTopPageEv((paf::View *) D_00061DFC));
+        vsh::OptionMenu::Show();
+        func_0000314C((s32) D_0005B8AC, D_000613D0);
+        paf::PhXmList *list = WIDGET_CAST_8698(paf::PhXmList, ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 + 1));
+        _ZN3paf8PhXmList10UpdateItemEi(list, D_00061E18);
+        if (func_00013EA0(item) == 0) {
+            paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, (void *) item, 0, 0x40);
+            bool hasSurf = (surf.ptr != NULL);
+            if (hasSurf) {
+                Surf68D4 *sp = (Surf68D4 *) surf.ptr;
+                float w = (float) sp->w;
+                float h = (float) sp->h;
+                vec4 sz1(w, h, 0.0f, 1.0f);
+                vec4 sz2(w * 0.53125f, h * 0.53125f, 0.0f, 1.0f);
+                _ZN3paf8PhXmList8IconSizeEiRK4vec4ff(list, D_00061E18, sz1, 0.0f, 0.0f);
+                _ZN3paf8PhXmList8IconSizeEiRK4vec4ff(list, D_00061E18, sz2, 200.0f, 0.0f);
+            }
+        }
+        _ZN3paf8PhXmList13SetLabelAlphaEfff(list, 1.0f, 200.0f, 0.0f);
+        _ZN3paf8PhXmList17SetOtherItemAlphaEfff(list, 0.5f, 200.0f, 0.0f);
+        D_00061E08->fn18(0xA);
+    }
+    _ZN3vsh25ShowButtonNavigation_BackEb(false);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000088B8);
+#endif
 
 #if FW_VERSION == 100
 struct Obj8B9C {
@@ -2116,7 +2224,6 @@ extern char D_0005C0A0[];
 void sceKernelPowerUnlock(s32);
 s32 sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
 s32 _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff(void *, s32, const vec4 &, float, float);
-void func_000088B8();
 void func_000082F8();
 }
 
