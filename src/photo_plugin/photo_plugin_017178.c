@@ -1355,7 +1355,217 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000634C);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" {
+extern const u16 PRX_ZERO_W;
+extern char D_00022620[];
+extern char D_000302D8[];
+extern char D_000302EC[];
+extern char D_000302FC[];
+extern char D_000303AC[];
+extern u16 D_00030318[];
+extern char D_0003031C[];
+extern char D_00030324[];
+extern char D_000227AC[];
+extern char D_0003033C[];
+extern char D_00030354[];
+extern char D_00030374[];
+extern char D_0003038C[];
+extern void *_ZN5VWStr6AssignEPKt(void *, const u16 *);
+extern void *_ZN5VWStraSERKS_(void *, const void *);
+extern void *_ZN5VWStr6AppendEPKti(void *, const u16 *, s32);
+extern void _ZN12Str_000038CCD1Ev(void *);
+extern void *_ZN4VStr6AssignEPKc(void *, const char *);
+extern void _ZN12Str_0000389CD1Ev(void *);
+extern s32 sce_paf_private_sprintf(char *, const char *, ...);
+extern paf::ImageExtent func_000104AC(s32 w, s32 h, s32 W, s32 H, bool fill);
+extern void _ZN3paf8PhWidget14SetRot_ontimerERK4vec4PS0_i(paf::PhWidget *, const vec4 &, paf::PhWidget *, s32);
+extern void func_00005350(s32, void *);
+extern s32 _ZN3paf6PhText10WidgetTypeEv();
+}
+
+struct Item4B2C {
+    void **vt;
+    s32 v10() { return ((s32 (*)(Item4B2C *))vt[4])(this); }
+    void *v24() { return ((void *(*)(Item4B2C *))vt[9])(this); }
+};
+
+struct FileObj4B2C {
+    void **vt;
+};
+
+struct Self4B2C {
+    u8 pad0[4];
+    Item4B2C *item;     // 0x04
+    u8 pad8[0xC];
+    s32 rot;            // 0x14
+    u8 pad18[0xC];
+    paf::PhWidget *w24; // 0x24
+};
+
+struct VWAlloc4B2C {
+    ~VWAlloc4B2C() {}
+};
+
+struct VWStr4B2C {
+    const u16 *buf;
+    s32 len;
+    VWStr4B2C(const VWAlloc4B2C &a = VWAlloc4B2C()) : buf(&PRX_ZERO_W), len(0) {}
+    VWStr4B2C(const u16 *s, const VWAlloc4B2C &a = VWAlloc4B2C()) : buf(&PRX_ZERO_W), len(0) {
+        _ZN5VWStr6AssignEPKt(this, s);
+    }
+    ~VWStr4B2C() {
+        _ZN12Str_000038CCD1Ev(this);
+    }
+    VWStr4B2C &operator=(const VWStr4B2C &o) {
+        _ZN5VWStraSERKS_(this, &o);
+        return *this;
+    }
+    void Append(const u16 *s, s32 n) {
+        _ZN5VWStr6AppendEPKti(this, s, n);
+    }
+};
+
+struct VStr4B2C {
+    const char *buf;
+    s32 len;
+    VStr4B2C() {}
+    VStr4B2C(const char *s, const VStrAlloc183B8 &a = VStrAlloc183B8()) : buf(&PRX_ZERO), len(0) {
+        _ZN4VStr6AssignEPKc(this, s);
+    }
+    ~VStr4B2C() {
+        _ZN12Str_0000389CD1Ev(this);
+    }
+};
+
+static inline Str_000038CC FormatPct4B2C(float scale) {
+    char pctBuf[0x10];
+    sce_paf_private_sprintf(pctBuf, D_0003031C, (s32)(scale * 100.0f));
+    return func_000101C4(&VStr4B2C(pctBuf).buf);
+}
+
+static inline paf::PhWidget *FindText4B2C(const char *name) {
+    if (((paf::View *)D_00031B30)->FindWidget(name) != 0) {
+        paf::PhWidget *w = (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(name);
+        if (((s32 (*)(paf::PhWidget *, s32))(*(void ***)w)[0])(w, _ZN3paf6PhText10WidgetTypeEv()) != 0) {
+            return (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(name);
+        }
+    }
+    return 0;
+}
+
+extern "C" void func_00004B2C(void *self_, const char *texName) {
+    Self4B2C *self = (Self4B2C *)self_;
+    if (self->item->v10() != 0) {
+        return;
+    }
+
+    Item4B2C *item = self->item;
+    ((paf::View *)D_00031B30)->PageOpen(D_00022620, 0, 0);
+
+    float scale = *(float *)((u8 *)self->w24 + 0x230);
+    paf::PhWidget *guide = (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(D_000302D8);
+    if (guide != 0 && texName != 0) {
+        *((u8 *)guide + 0x1FE) = 1;
+        *((u8 *)guide + 0x1FF) = 1;
+        guide->UpdateCameras();
+        paf::PhWidget *txt = FindText4B2C(D_000302EC);
+        if (txt != 0) {
+            VWStr4B2C full;
+            if (sce_paf_private_strcmp((s32 *)texName, (M2C_UNK *)D_00030234) == 0) {
+                if (D_000246FC != 0) {
+                    full = VWStr4B2C((const u16 *)((s32 (*)(paf::View *, const char *, s32))scePaf_BB3CBD19)((paf::View *)D_00031B30, D_000302FC, -1));
+                } else {
+                    full = VWStr4B2C((const u16 *)((s32 (*)(paf::View *, const char *, s32))scePaf_BB3CBD19)((paf::View *)D_00031B30, D_000303AC, -1));
+                }
+                full.Append(D_00030318, sce_paf_private_wcslen((s32)D_00030318));
+            }
+            char pctBuf[0x10];
+            sce_paf_private_sprintf(pctBuf, D_0003031C, (s32)(scale * 100.0f));
+            VWStr4B2C pctW = ((VWStr4B2C (*)(const char *const *))func_000101C4)(&VStr4B2C(pctBuf).buf);
+            full.Append(pctW.buf, pctW.len);
+            ((void (*)(paf::PhWidget *, const VWStr4B2C &, s32))(*(void ***)txt)[0xB0 / 4])(txt, VWStr4B2C(full.buf), 0);
+            paf::PhWidget *icon = (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(D_00030324);
+            if (icon != 0) {
+                icon->SetTexture(((paf::View *)D_00031B30)->GetTexture(texName), 0);
+            }
+        }
+    } else {
+        *((u8 *)guide + 0x1FE) = 0;
+        *((u8 *)guide + 0x1FF) = 0;
+        guide->UpdateCameras();
+    }
+
+    ((paf::View *)D_00031B30)->FindWidget(D_000227AC);
+    paf::ImageExtent imgSz = func_0001A430(item);
+    PhSizeC scaledSz(0, 0);
+    if ((self->rot & 1) == 0) {
+        scaledSz = PhSizeC((s32)((float)imgSz.w * scale), (s32)((float)imgSz.h * scale));
+    } else {
+        scaledSz = PhSizeC((s32)((float)imgSz.h * scale), (s32)((float)imgSz.w * scale));
+    }
+
+    paf::PhWidget *wThumb = (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(D_0003033C);
+    paf::PhWidget *wFrame = (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(D_00030354);
+    paf::PhWidget *wBox   = (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(D_00030374);
+    paf::PhWidget *wShad  = (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(D_0003038C);
+
+    if (wThumb != 0 && wFrame != 0 && wBox != 0 && wShad != 0) {
+        paf::ImageExtent thumbSz = func_000104AC(imgSz.w, imgSz.h, 0x48, 0x48, false);
+        float ratio = (float)thumbSz.w / ((float)imgSz.w * scale);
+        float scrW = 480.0f;
+        float bw = ratio * scrW + 2.0f;
+        float scrH = 272.0f;
+        float bh = ratio * scrH + 2.0f;
+        float fitScale = 1.0f;
+        if (bw > 72.0f) {
+            fitScale = 72.0f / bw;
+            bw = 72.0f;
+            bh = (bw * scrH) / scrW;
+        }
+        wBox->SetSize(vec4(bw, bh, 0.0f, 1.0f));
+        wShad->SetSize(vec4(bw + 10.0f, bh + 10.0f, 0.0f, 1.0f));
+
+        vec4 pos = func_000045F4((const PhNamedGroup *)self);
+        vec4 boxPos((-ratio) * pos.x * scale, (-ratio) * pos.y * scale, 0.0f, 1.0f);
+        wBox->SetPos_ontimer(boxPos, 0);
+        wBox->KillTimerCB(0x1000001);
+        wShad->SetPos_ontimer(vec4(boxPos.x + 1.0f, boxPos.y - 1.0f, 0.0f, 1.0f), 0);
+        wShad->KillTimerCB(0x1000001);
+
+        vec4 thumbVec((float)thumbSz.w * fitScale, (float)thumbSz.h * fitScale, 0.0f, 1.0f);
+        wThumb->SetSize(thumbVec);
+        _ZN3paf8PhWidget14SetRot_ontimerERK4vec4PS0_i(wThumb, vec4(0.0f, 0.0f, (float)self->rot * -3.141592741f * 0.5f, 1.0f), 0, 0);
+        wThumb->KillTimerCB(0x1000006);
+
+        {
+            VStr4B2C path;
+            FileObj4B2C *fo = (FileObj4B2C *)item->v24();
+            ((void (*)(VStr4B2C *, FileObj4B2C *))fo->vt[2])(&path, fo);
+            Quad rc = { 0, 0, 0, 0 };
+            func_000118C0((s32)path.buf, thumbSz.w, thumbSz.h, rc, (void *)func_00005350, 0, true);
+        }
+
+        wFrame->SetSize(vec4(thumbVec.x + 20.0f, thumbVec.y + 20.0f, 0.0f, 1.0f));
+        _ZN3paf8PhWidget14SetRot_ontimerERK4vec4PS0_i(wFrame, vec4(0.0f, 0.0f, (float)self->rot * -3.141592741f * 0.5f, 1.0f), 0, 0);
+        wFrame->KillTimerCB(0x1000006);
+    }
+
+    paf::PhWidget *page = (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(D_00022620);
+    if (page != 0) {
+        if (!(u8)page->IsTimerCB(1)) {
+            ((void (*)(paf::PhWidget *, s32, float))(*(void ***)page)[0x54 / 4])(page, 1, 0.0f);
+            page->KillTimerCB(0x1000003);
+            page->ShowFade(100.0f, true, 0);
+        } else {
+            page->KillTimerCB(1);
+        }
+        page->SetTimeout(1, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00008CA8, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00004B2C);
+#endif
 
 struct ImgAttrVal67FC {
     s32 a;
