@@ -276,7 +276,99 @@ extern "C" s32 func_00033988(void *arg0, void *arg1) {
 INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00033988);
 #endif
 
+#if FW_VERSION == 100
+extern char D_0005E6A4[], D_0005E6B8[];
+struct Arr33AA8 {
+    u32 *data;
+    u32 count;
+    u32 cap;
+    u32 &operator[](u32 i) { return data[i]; }
+};
+struct Alloc33AA8 { ~Alloc33AA8() {} };
+struct Tracks33AA8 {
+    u32 *data;
+    u32 count;
+    u32 cap;
+    Tracks33AA8(const Alloc33AA8 &a = Alloc33AA8()) {
+        ((void (*)(void *, const Alloc33AA8 &)) func_00013548)(this, a);
+    }
+    ~Tracks33AA8() {
+        ((Arr_00013558 *) this)->~Arr_00013558();
+    }
+};
+
+struct Arr_00035FC8;
+extern "C" {
+s32 func_000361BC(Class_0005E718 *, Arr_00035FC8 *);
+s32 func_00035EF0(Class_0005E718 *, Arr_00035FC8 *);
+}
+
+extern "C" s32 func_00033AA8(void *root, void *outList_v, s32 *outTotal) {
+    Arr33AA8 *outList = (Arr33AA8 *) outList_v;
+    Class_0005CFA0 path((s32) root);
+    const char *p = func_0001B66C(&path, D_0005E6A4);
+    if (p == NULL) {
+        return 0x8000FFFF;
+    }
+    SceIoStat st;
+    if (sceIoGetstat(p, &st) != 0) {
+        return 0x80070005;
+    }
+    if (st.size != 0x4000) {
+        return 1;
+    }
+    Class_0005E768 f;
+    s32 ret = f.Open(p);
+    s32 done = 0;
+    if (ret < 0) {
+        return ret;
+    }
+    ret = f.Class_0005E768::Load();
+    if (ret >= 0) {
+        ret = func_000361BC(&f, (Arr_00035FC8 *) outList);
+        f.Close();
+        if (ret >= 0) {
+            Class_0005CFA0 dir((s32) root);
+            const char *fmt = func_0001B66C(&dir, D_0005E6B8);
+            if (fmt != NULL) {
+                u32 ok = 0;
+                s32 total = 0;
+                for (u32 i = 0; i < outList->count; i++) {
+                    char buf[0x410];
+                    sce_paf_private_sprintf(buf, fmt, (*outList)[i]);
+                    Class_0005E738 pl;
+                    ret = pl.Open(buf);
+                    if (ret >= 0) {
+                        ret = pl.Class_0005E738::Load();
+                        if (ret >= 0) {
+                            Tracks33AA8 tracks;
+                            ret = func_00035EF0(&pl, (Arr_00035FC8 *) &tracks);
+                            if (ret >= 0) {
+                                ok++;
+                                total += tracks.count;
+                            }
+                        }
+                        pl.Close();
+                        if (ok == outList->count) {
+                            done = 1;
+                            if (outTotal != NULL) {
+                                *outTotal = total;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    f.Close();
+    if (ret < 0) {
+        return ret;
+    }
+    return (done == 0) ? 1 : 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00033AA8);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00033D30);
 
