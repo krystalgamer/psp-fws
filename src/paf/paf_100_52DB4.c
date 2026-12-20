@@ -172,11 +172,45 @@ block_2:
 }
 
 struct MemStream_5765C;
+#if FW_VERSION == 100
+struct BmpDec_41D40 {
+    u8 pad0[0x30];
+    s32 w;
+    s32 h;
+    u16 planes;
+    u16 bpp;
+};
+
+struct Rect_41D40 {
+    s32 x, y, w, h;
+};
+
+struct ImgAttr_41D40 {
+    s32 w;
+    s32 h;
+    u8 pad8[8];
+    Rect_41D40 rc;
+    u8 pad20[0x14];
+    long f34;
+    long f38;
+    s32 f3C;
+    long f40;
+    s32 f44;
+    u16 f48;
+    u16 f4A;
+    s32 f4C;
+    long f50;
+};
+#endif
 extern "C" {
 s32 func_000575B0(void *, void *, u32);
 s32 func_0005765C(MemStream_5765C *, s32, s32);
 void func_000581E0(void *, void *);
+#if FW_VERSION == 100
+s32 func_00041D40(void *, BmpDec_41D40 *, void *, void *, ImgAttr_41D40 *);
+#else
 s32 func_00041D40(void *, void *, s32, s32, s32);
+#endif
 }
 
 #if FW_VERSION == 100
@@ -203,7 +237,7 @@ extern "C" s32 func_00041BAC(void *a0, void *a1, u32 a2, void *a3, void *a4, voi
         func_00058420((Unk_func_00058420_0 *)&ctx);
         return 0;
     }
-    if (func_00041D40(a0, &ctx, (s32)a3, (s32)a4, (s32)a5) == 0) {
+    if (func_00041D40(a0, (BmpDec_41D40 *)&ctx, a3, a4, (ImgAttr_41D40 *)a5) == 0) {
         func_00058420((Unk_func_00058420_0 *)&ctx);
         return 0;
     }
@@ -237,13 +271,101 @@ extern "C" s32 func_00041C90(void *self, Arg_41C90 *a1, s32 a2, s32 a3, s32 a4, 
     if (obj.err != 0) {
         return 0;
     }
+#if FW_VERSION == 100
+    if (func_00041D40(self, (BmpDec_41D40 *)&obj, (void *)a4, (void *)a5, (ImgAttr_41D40 *)a6) == 0) {
+#else
     if (func_00041D40(self, &obj, a4, a5, a6) == 0) {
+#endif
         return 0;
     }
     return 1;
 }
 
+#if FW_VERSION == 100
+struct Bmp_565E8;
+extern "C" {
+s32 func_000584B8(Bmp_565E8 *);
+s32 func_000584E4(Bmp_565E8 *);
+s32 func_000586C0(Bmp_565E8 *);
+s32 func_000496E4(void *, s32, s32);
+}
+
+static inline Rect_41D40 make_rect_41D40(s32 x, s32 y, s32 w, s32 h) {
+    Rect_41D40 r;
+    r.x = x;
+    r.y = y;
+    r.w = w;
+    r.h = h;
+    return r;
+}
+
+extern "C" s32 func_00041D40(void *a0, BmpDec_41D40 *dec, void *a2, void *a3, ImgAttr_41D40 *info) {
+    if (func_000584B8((Bmp_565E8 *)dec) == 0) {
+        return 0;
+    }
+    if (func_000584E4((Bmp_565E8 *)dec) == 0) {
+        return 0;
+    }
+    s32 w = dec->w;
+    u16 bpp = dec->bpp;
+    s32 h;
+    info->w = w;
+    h = dec->h;
+    info->h = h;
+    info->rc = make_rect_41D40(0, 0, w, h);
+    info->f34 = 3;
+    info->f3C = 1;
+    info->f40 = 2;
+    info->f44 = 1;
+    info->f48 = 1;
+    info->f4A = 1;
+    info->f4C = 0;
+    info->f50 = -1;
+    switch (bpp) {
+    case 1:
+    case 4:
+        info->f38 = 4;
+        info->f4C = 0x10;
+        break;
+    case 8:
+        info->f38 = 5;
+        info->f4C = 0x100;
+        break;
+    case 16: {
+        s32 fmt = func_000586C0((Bmp_565E8 *)dec);
+        if (fmt == 1) {
+            info->f38 = 1;
+        } else if (fmt == 0) {
+            info->f38 = 3;
+        } else if (fmt == 2) {
+            info->f38 = 0;
+        } else if (fmt == 3) {
+            info->f38 = 2;
+        } else {
+            goto fail;
+        }
+        break;
+    }
+    case 24:
+    case 32:
+        info->f38 = 3;
+        break;
+    default:
+    fail:
+        return 0;
+    }
+    func_000496E4(a2, 1, 1);
+    if (info->f4C > 0) {
+        func_000496E4(a3, 1, 1);
+        info->f50 = 3;
+    }
+    return 1;
+}
+/* vtable header (offset, typeinfo) following D_001271F0 */
+extern const u32 k_vthdr_41D40[2] = { 0, 0 };
+#else
 INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00041D40);
+#endif
 
 struct Bmp_565E8;
 struct Info_565E8;

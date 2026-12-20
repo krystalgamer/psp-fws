@@ -874,7 +874,75 @@ s32 func_00012710(s32 mode) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_00012788(void) {
+    char shortName[0x10];
+    char *name;
+    char *p;
+    char *q;
+    s32 i;
+    s32 mb;
+
+    p = (char *)&D_000193FE;
+    name = D_00027B98;
+    q = D_00027804;
+    if (D_00027B98[0] == '\0') {
+        func_000117FC(shortName, (const char *)&D_00027934);
+        name = shortName;
+    }
+    for (i = 0; i < 11; i++) {
+        mb = 0;
+        while (1) {
+            if ((s8)D_000193FC != (s8)D_000193F8 && i == 0) {
+                break;
+            }
+            if (*p++ != '\\') {
+                break;
+            }
+            if (*q++ != '\\') {
+                break;
+            }
+            if (*q == '\0') {
+                q = name;
+            }
+            if (*p == '\0') {
+                break;
+            }
+            while (1) {
+                if (mb == 0) {
+                    if (func_0000A7C0((const u8 *)p) != 0) {
+                        mb = 1;
+                    } else if (*p == '\\') {
+                        if (*q == '\0') {
+                            return 1;
+                        }
+                        break;
+                    }
+                } else {
+                    mb = 0;
+                }
+                if (*p != *q && *q != 5) {
+                    break;
+                }
+                p++;
+                q++;
+            }
+        }
+        while (i < 10) {
+            PfFile *f = &D_0001BEFC[i];
+            if ((s8)f->unk54 != 0 && (s8)D_000193F8 == f->drive) {
+                p = (char *)f + 0x15C;
+                q = D_00027804;
+                break;
+            }
+            i++;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_tail", func_00012788);
+#endif
 
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_tail", func_00012964);
 
