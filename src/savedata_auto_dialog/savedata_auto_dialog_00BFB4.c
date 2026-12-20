@@ -154,5 +154,46 @@ Class_0001FFD8::~Class_0001FFD8() {
     func_0000E264(temp_s0);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C524);
+extern "C" void func_0000E348(void *, void *);
+
+struct Ent16_C524 {
+    s32 id;
+    Str_0000053C s;
+};
+
+struct Ent16Raw_C524 {
+    s32 id;
+    u8 pad4[0xC];
+};
+
+struct Vec_C524 {
+    Ent16Raw_C524 *data;
+    s32 count;
+    s32 size() const { return count; }
+    Ent16Raw_C524 &operator[](s32 i) { return data[i]; }
+    void push_back(void *e) { func_0000E348(this, e); }
+};
+
+struct Sd_C524 {
+    u8 pad0[4];
+    Vec_C524 arr;
+};
+
+extern "C" s32 func_0000C524(s32 self_, s32 id, s32 str_) {
+    Sd_C524 *self = (Sd_C524 *)self_;
+    const char *str = (const char *)str_;
+    if (id >= 9) {
+        return 0;
+    }
+    for (s32 i = 0; i < self->arr.size(); i++) {
+        if (self->arr[i].id == id) {
+            return 0;
+        }
+    }
+    Ent16_C524 e;
+    e.id = id;
+    ((VStr *)&e.s)->Assign(str);
+    self->arr.push_back(&e);
+    return 1;
+}
 #endif

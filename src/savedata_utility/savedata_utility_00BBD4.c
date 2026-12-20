@@ -160,5 +160,43 @@ Class_000252A0::~Class_000252A0() {
     func_00015320(temp_s0);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013C30);
+struct Ent16_13C30 {
+    s32 id;
+    SuMem_00000464 s;
+};
+
+struct Ent16Raw_13C30 {
+    s32 id;
+    u8 pad4[0xC];
+};
+
+struct Vec_13C30 {
+    Ent16Raw_13C30 *data;
+    s32 count;
+    s32 size() const { return count; }
+    Ent16Raw_13C30 &operator[](s32 i) { return data[i]; }
+    void push_back(void *e) { func_00015404((Arr_00015310 *)this, (SuNamedStr *)e); }
+};
+
+struct Sd_13C30 {
+    u8 pad0[4];
+    Vec_13C30 arr;
+};
+
+extern "C" s32 func_00013C30(void *self_, s32 id, const char *str) {
+    Sd_13C30 *self = (Sd_13C30 *)self_;
+    if (id >= 9) {
+        return 0;
+    }
+    for (s32 i = 0; i < self->arr.size(); i++) {
+        if (self->arr[i].id == id) {
+            return 0;
+        }
+    }
+    Ent16_13C30 e;
+    e.id = id;
+    ((VStr *)&e.s)->Assign(str);
+    self->arr.push_back(&e);
+    return 1;
+}
 #endif
