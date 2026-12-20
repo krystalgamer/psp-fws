@@ -729,9 +729,192 @@ s32 func_00003E74(s32 arg0) {
     return r;
 }
 
+#if FW_VERSION == 100
+struct StrAlloc3E94 { ~StrAlloc3E94() {} };
+extern "C" void _ZN12Str_000012C0D1Ev(void *);
+struct WStr3E94 {
+    u16 *buf;
+    s32 len;
+    WStr3E94(const u16 *s, const StrAlloc3E94 & = StrAlloc3E94()) : buf((u16 *) &PRX_ZERO), len(0) { ((void *(*)(void *, const void *))func_000012F0)(this, s); }
+    ~WStr3E94() { _ZN12Str_000012C0D1Ev(this); }
+    void Assign(const u16 *s) { ((void *(*)(void *, const void *))func_000012F0)(this, s); }
+};
+struct Ops3E94 {
+    s32 (*fn0)(s32);
+    s32 f4, f8, fC, f10, f14;
+    void (*fn18)(s32);
+};
+extern "C" {
+    extern const char D_0005BB70[];
+    extern const char D_0005BB88[];
+    extern const char D_0005BBB0[];
+    extern const char D_0005BBD4[];
+    extern const char D_0005BBF4[];
+    extern const char D_0005BC18[];
+    extern const char D_0005BC3C[];
+    extern const char D_0005BC5C[];
+    extern const char D_0005BC84[];
+    extern const char D_0005BCA0[];
+    extern const char D_0005BCCC[];
+    extern const char D_0005BCEC[];
+    extern s32 D_000613D0;
+    extern s32 D_00061E14;
+    
+    extern s32 D_00061E38;
+    struct ArgB304;
+void func_0000B304(s32, ArgB304 *);
+    void func_0000B7E8(s32);
+    s32 sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
+    void _ZN3vsh25ShowButtonNavigation_BackEb(bool);
+    void _ZN3vsh13MessageDialog10HideDeleteEv(void *);
+}
+
+extern "C" void func_00003E94(s32 arg0, s32 arg1) {
+    WStr3E94 msg((const u16 *) D_000021EC);
+    switch (arg1) {
+    case (s32) 0x80040004:
+    case 0x96C2:
+    case 0x96C3:
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, D_0005BB70, -1));
+        break;
+    case (s32) 0x8000FFFF:
+    case (s32) 0x80041006:
+    case (s32) 0x80041007:
+    case (s32) 0x80070057:
+    case 0x9609:
+    case 0x9620:
+    case 0x96B2:
+    case 0x96B3:
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, D_0005BB88, -1));
+        break;
+    case (s32) 0x80041001:
+    case 0x960A:
+    case 0x9617:
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, D_0005BBB0, -1));
+        break;
+    case (s32) 0x80040A04:
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, D_0005BBD4, -1));
+        break;
+    case (s32) 0x80040A03:
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, D_0005BBF4, -1));
+        break;
+    case (s32) 0x80070005:
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, D_0005BC18, -1));
+        break;
+    case (s32) 0x800496C4:
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, D_0005BC3C, -1));
+        break;
+    case 0x9621:
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, D_0005BC5C, -1));
+        break;
+    case 0x96A7:
+    case 0x96B1:
+    case 0x96C0:
+    case 0x96C1:
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, D_0005BC84, -1));
+        break;
+    case 0x9625:
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, D_0005BCA0, -1));
+        break;
+    case 0x96B7:
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, D_0005BCCC, -1));
+        break;
+    case 0x96B4:
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, D_0005BCEC, -1));
+        break;
+    default:
+        func_0000B7E8(func_00014020(D_00061E14));
+        return;
+    }
+    func_000032EC(*(s32 *) (arg0 + 4), 1, 0.3f);
+    func_000032EC((s32) D_0005B8AC, D_000613D0 + 1, 0.3f);
+    ((Ops3E94 *)D_00061E08)->fn18(0xC);
+    if (D_00061E38 != 0) {
+        _ZN3vsh13MessageDialog10HideDeleteEv((void *) D_00061E38);
+    }
+    D_00061E38 = sceVshCommonGui_1A6F3382(arg0, (s32)&msg, 2, (s32)func_0000B304, 7, 0, arg0);
+    _ZN3vsh25ShowButtonNavigation_BackEb(true);
+}
+
+struct Alloc4200 { ~Alloc4200() {} };
+struct WStr4200 {
+    char *buf;
+    s32 len;
+    WStr4200(const char *s, const Alloc4200 &a = Alloc4200()) : buf(&PRX_ZERO), len(0) {
+        ((void *(*)(void *, const void *))func_000012F0)(this, s);
+    }
+    ~WStr4200() {
+        ((Str_000012C0 *) this)->~Str_000012C0();
+    }
+    void Assign(const u16 *s) {
+        ((void *(*)(void *, const void *))func_000012F0)(this, s);
+    }
+};
+extern "C" {
+extern bool D_00061E2F;
+extern u8 D_00061E31;
+extern s32 D_00061E20;
+extern const char D_0005BD10[];
+extern const char D_0005BD2C[];
+s32 sceVshCommonGui_FE305D6D(s32, WStr4200 *, s32, void (*)(void), s32);
+void func_0000B3C0(void);
+void func_0000B7E8(s32);
+}
+extern "C" void func_00004200(s32 arg0, s32 err) {
+    WStr4200 msg(D_000021EC);
+    switch (err) {
+    case 0x5009:
+        msg.Assign(scePaf_BB3CBD19(D_00061DFC, D_0005BD2C, -1));
+        if (D_00061E3C != 0) {
+            ((vsh::MessageDialog *) D_00061E3C)->HideDelete();
+        }
+        D_00061E3C = sceVshCommonGui_FE305D6D(arg0, &msg, 1, func_0000B3C0, 0);
+        break;
+    case 0x500A:
+        msg.Assign(scePaf_BB3CBD19(D_00061DFC, D_0005BD10, -1));
+        if (D_00061E3C != 0) {
+            ((vsh::MessageDialog *) D_00061E3C)->HideDelete();
+        }
+        D_00061E3C = sceVshCommonGui_FE305D6D(arg0, &msg, 1, func_0000B3C0, 0);
+        break;
+    case 0x960A:
+        D_00061E31 = 1;
+        D_00061E2F = 0;
+        break;
+    case (s32) 0x8000FFFF:
+    case (s32) 0x80040004:
+    case (s32) 0x80041001:
+    case (s32) 0x80041006:
+    case (s32) 0x80041007:
+    case (s32) 0x800496C4:
+    case (s32) 0x80070005:
+    case (s32) 0x80070057:
+    case 0x9609:
+    case 0x9617:
+    case 0x9620:
+    case 0x9621:
+    case 0x9625:
+    case 0x96A7:
+    case 0x96B1:
+    case 0x96B2:
+    case 0x96B3:
+    case 0x96B4:
+    case 0x96B7:
+    case 0x96C0:
+    case 0x96C1:
+    case 0x96C2:
+    case 0x96C3:
+        break;
+    default:
+        func_0000B7E8(func_00014020((void *) D_00061E20));
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003E94);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004200);
+#endif
 
 extern "C" void func_00004408(paf::PhWidget *arg0) {
     arg0->SetVisible(1, 0.0f);
