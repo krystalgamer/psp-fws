@@ -960,7 +960,134 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_00040978);
 
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00040988);
 
+#if FW_VERSION == 100
+struct SurfObj119C {
+    virtual void v00();
+    virtual void v04();
+    s32 refcnt;
+    s32 mode08;
+    u8 pad0C[0xC];
+    s32 w18;
+    s32 h1C;
+    s32 order20;
+};
+struct RCPtr119C {
+    SurfObj119C *p;
+    RCPtr119C(SurfObj119C *q) { func_00004D64((s32 *)this, (s32)q); }
+    RCPtr119C(s32 *src) { func_00004B8C((s32 *)this, src); }
+    ~RCPtr119C() {
+        if (p != 0) {
+            if (--p->refcnt <= 0) {
+                p->v04();
+            }
+        }
+    }
+};
+struct View119C {
+    u8 pad0[0x1B4];
+    paf::SurfacePool *pool1B4;
+};
+struct Widget119C : public paf::PhWidget {
+    void SetSize(const vec4 &sz) {
+        ((void (*)(paf::PhWidget *, const vec4 &))(*(void ***)this)[0x58 / 4])(this, sz);
+    }
+    void SetTex(const RCPtr119C &rc, s32 slot) {
+        ((void (*)(paf::PhWidget *, const RCPtr119C &, s32))(*(void ***)this)[0xA8 / 4])(this, rc, slot);
+    }
+};
+struct Self119C {
+    u8 pad0[4];
+    View119C *view04;
+    u8 pad8[0xC];
+    paf::PhWidget *root14;
+    u8 pad18[8];
+    s32 f20;
+    Widget119C *plane24;
+    paf::PhWidget *degrade28;
+    void *obj2C;
+    void *obj30;
+    bool b34;
+    bool b35;
+    bool b36;
+    bool b37;
+    bool b38;
+};
+struct Evt156C;
+extern "C" {
+extern const float D_00040E68;
+extern const float D_00040E6C;
+extern const float D_00040E70;
+void func_0000156C(void *, Evt156C *);
+void func_00001B98(void);
+void func_00009AD4(s32, s32, s32);
+void func_00001D88(void *, s32);
+}
+
+extern const char kVideoPlaneDegrade_119C[] = "video_plane_degrade";
+extern const char kVideoPlane_119C[] = "videoPlane";
+
+extern "C" void func_0000119C(Self119C *self) {
+    self->b34 = false;
+    self->f20 = D_00045A78;
+    self->b35 = false;
+    self->b36 = false;
+    self->b37 = false;
+    self->b38 = false;
+    Widget119C *plane = (Widget119C *)operator new(0x360);
+    func_00009AD4((s32)plane, (s32)self->root14, 0);
+    self->plane24 = plane;
+    if (__builtin_expect(plane != 0, 0)) {
+        func_00004D84((s32)((u8 *)plane + 4), (s32)kVideoPlane_119C);
+        vec4 sz;
+        sz.x = D_00040E68;
+        sz.y = D_00040E6C;
+        sz.z = 0.0f;
+        sz.w = D_00040E70;
+        Widget119C *p = self->plane24;
+        p->SetSize(sz);
+        p->KillTimerCB(0x1000004);
+        self->plane24->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000156C, self);
+        self->plane24->SetCallBack(0x10002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00001814, self);
+        self->plane24->SetCallBack(0x80001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00001984, self);
+        self->plane24->SetCallBack(0x80002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00001B98, self);
+        self->plane24->SetCallBack(0x80003, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00001C30, self);
+        self->plane24->SetCallBack(0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00001C70, self);
+        self->plane24->SetCallBack(0x80005, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00001C94, self);
+        self->plane24->SetCallBack(0x20002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00001A60_v100, self);
+        paf::PhScene *scene = (self->root14 != 0 && self->root14->vIsInherit(paf::PhScene::WidgetType())) ? (paf::PhScene *)self->root14 : 0;
+        if (scene != 0) {
+            void *cam = scene->GetCamera(0);
+            RCPtr119C camSurf((s32 *)((u8 *)cam + 0x454));
+            if (camSurf.p != 0) {
+                paf::Surface *s = (paf::Surface *)operator new(0x78);
+                ::new (s) paf::Surface(self->view04->pool1B4, camSurf.p->w18, camSurf.p->h1C, (ImageMode)camSurf.p->mode08, (ImageOrder)camSurf.p->order20, true, 1);
+                RCPtr119C rc((SurfObj119C *)s);
+                self->plane24->SetTex(rc, 2);
+            }
+        }
+        RCPtr119C nullRc((SurfObj119C *)0);
+        self->plane24->SetTex(nullRc, 1);
+    }
+    void *obj2C = operator new(0x360);
+    func_000009EC((s32)obj2C, (s32)self->root14, 0);
+    self->obj2C = obj2C;
+    paf::PhWidget *deg = self->root14->FindChild(kVideoPlaneDegrade_119C, 0);
+    self->degrade28 = deg;
+    if (__builtin_expect(deg != 0, 0)) {
+        (*(paf::PhWidget **)((u8 *)deg + 0x1CC))->ReorderChildren(deg, 0, 0x20);
+    }
+    func_00001D88(self, 0);
+    if (self->obj30 == 0) {
+        if (self->f20 != 0) {
+            self->obj30 = (void *)func_00010D44((s32)self->root14, self->f20);
+        } else {
+            self->obj30 = 0;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000119C);
+#endif
 #endif
 
 #if FW_VERSION == 103
