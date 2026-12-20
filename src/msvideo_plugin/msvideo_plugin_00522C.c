@@ -1962,7 +1962,120 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00061C48);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00099C68);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+struct Ev7B78 {
+    u32 unk0;
+    u32 unk4;
+    u32 unk8;
+    s32 unkC;
+};
+struct Dlg7B78 {
+    void **vt;
+    void *unk4;
+    u8 p8[8];
+    bool unk10;
+    u8 p11[3];
+    s32 unk14;
+    u8 unk18;
+    u8 p19[7];
+    void *unk20;
+};
+struct S_B3E0;
+extern "C" {
+void func_00007B40(void);
+void func_0000B3E0(S_B3E0 *, float);
+s32 func_0000C83C(void *);
+}
+
+#define VCALL_7B78(obj, off) (((void (*)(void *))(obj)->vt[(off) / 4])(obj))
+#define VCALL_R_7B78(obj, off) (((s32 (*)(void *))(obj)->vt[(off) / 4])(obj))
+
+#define OPEN_DLG_7B78(ptr) do { \
+    Dlg7B78 *p = (Dlg7B78 *)(ptr); \
+    if (p != 0) { \
+        if (p->unk10 == 0) { \
+            VCALL_7B78(p, 0x08); \
+            p->unk10 = 1; \
+            VCALL_7B78(p, 0x20); \
+        } \
+        if (p->unk18 != 0 && func_0000EF10((PageItemEFE4 *)p) == 0) { \
+            VCALL_7B78(p, 0x28); \
+            VCALL_7B78(p, 0x18); \
+        } \
+    } \
+} while (0)
+
+#define PAUSE_DLG_7B78(ptr) do { \
+    Dlg7B78 *p = (Dlg7B78 *)(ptr); \
+    if (p->unk10 != 0) { \
+        VCALL_7B78(p, 0x14); \
+        if (p->unk18 != 0 && func_0000EF10((PageItemEFE4 *)p) == 0) { \
+            Dlg7B78 *n = (Dlg7B78 *)func_0000EFE4((PageItemEFE4 *)p); \
+            if (n != 0 && func_0000EF10((PageItemEFE4 *)n) == 0) { \
+                VCALL_7B78(n, 0x28); \
+                VCALL_7B78(n, 0x18); \
+            } \
+        } \
+    } \
+} while (0)
+
+#define CLOSE_DLG_7B78(ptr) do { \
+    Dlg7B78 *p = (Dlg7B78 *)(ptr); \
+    if (p->unk10 != 0 && VCALL_R_7B78(p, 0x24) != 0) { \
+        VCALL_7B78(p, 0x0C); \
+        Dlg7B78 *n = 0; \
+        if (p->unk18 != 0 && func_0000EF10((PageItemEFE4 *)p) == 0) { \
+            n = (Dlg7B78 *)func_0000EFE4((PageItemEFE4 *)p); \
+        } \
+        p->unk10 = 0; \
+        p->unk14 = 0; \
+        if (n != 0 && func_0000EF10((PageItemEFE4 *)n) == 0) { \
+            VCALL_7B78(n, 0x28); \
+            VCALL_7B78(n, 0x18); \
+        } \
+    } \
+} while (0)
+
+extern "C" void func_00007B78(void *a0, Ev7B78 *ev) {
+    if (((ev->unk8 >> 8) & 0x80) != 0) {
+        return;
+    }
+    s32 code = ev->unkC;
+    if (D_00065FB8 == 0 || ((Dlg7B78 *)D_00065FB8)->unk4 == 0) {
+        return;
+    }
+    switch (code) {
+        case 0:
+            if (((Dlg7B78 *)D_00065FB8)->unk20 != 0) {
+                if (func_0000C83C(((Dlg7B78 *)D_00065FB8)->unk20) != 0) {
+                    CLOSE_DLG_7B78(D_00065FB8);
+                }
+                func_0000C9E8((s32)((Dlg7B78 *)D_00065FB8)->unk20, 1);
+            }
+            break;
+        case 1:
+            PAUSE_DLG_7B78(D_00065FB8);
+            func_00001ED0(0);
+            OPEN_DLG_7B78(D_00065FB0);
+            break;
+        case 2:
+            func_00007B40();
+            OPEN_DLG_7B78(D_00065FB4);
+            PAUSE_DLG_7B78(D_00065FB8);
+            func_00001ED0(0);
+            if (((Dlg7B78 *)D_00065FB8)->unk20 != 0) {
+                func_0000B3E0((S_B3E0 *)((Dlg7B78 *)D_00065FB8)->unk20, 200.0f);
+            }
+            break;
+    }
+}
+extern const s32 kVtblHdr_46560[2] = { 0, 0 };
+#undef VCALL_7B78
+#undef VCALL_R_7B78
+#undef OPEN_DLG_7B78
+#undef PAUSE_DLG_7B78
+#undef CLOSE_DLG_7B78
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00007B78);
 #endif
 
