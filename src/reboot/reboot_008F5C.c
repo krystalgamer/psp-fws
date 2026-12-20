@@ -1596,7 +1596,122 @@ s32 func_0000B148(s32 a0, s32 a1, s32 a2) {
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000B148);
 #endif
 
+#if FW_VERSION == 100
+static inline void dt_to_tm(const ScePspDateTime *dt, u8 *tm) {
+    tm[0] = (dt->microsecond <= 999999) ? (dt->microsecond / 10000) : 0;
+    tm[1] = (dt->second < 60) ? (u8)dt->second : 0;
+    tm[2] = (dt->minute < 60) ? (u8)dt->minute : 0;
+    tm[3] = (dt->hour < 24) ? (u8)dt->hour : 0;
+    tm[4] = ((u16)(dt->day - 1) < 31) ? (u8)dt->day : 1;
+    tm[5] = ((u16)(dt->month - 1) < 12) ? (u8)dt->month : 1;
+    tm[6] = ((u16)(dt->year - 1980) < 128) ? (u8)dt->year : (u8)1980;
+}
+
+static inline u16 tm_to_fat_date(const u8 *tm) {
+    return (u16)((((tm[6] | (tm[7] << 8)) - 1980) << 9) | ((tm[5] << 5) & 0x1E0) | (tm[4] & 0x1F));
+}
+
+static inline u16 tm_to_fat_time(const u8 *tm) {
+    return (u16)((tm[3] << 11) | ((tm[2] << 5) & 0x7F0) | ((tm[1] >> 1) & 0x1F));
+}
+
+s32 func_0000B284(SceIoIob *iob, const char *path, SceIoStat *stat, s32 bits) {
+    u8 ent[0x20];
+    u8 tm[0x10];
+    UFatNode *node = NULL;
+    UFatUnit *unit = NULL;
+    s32 ret;
+
+    if (stat == NULL) {
+        return 0x80010016;
+    }
+    ret = iob2unit_dopen(iob, &unit);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = func_00009D98(&node, unit, path, 0);
+    if (ret < 0) {
+        return ret;
+    }
+    if ((node->dirent.attr & 0x10) && node->startCluster == 0) {
+        ret = 0;
+        goto detach;
+    }
+    ret = func_0000983C(unit, *(u32 *)&node->pad44[0], *(u32 *)&node->pad44[4], ent, 0x20);
+    if (ret < 0) {
+        goto detach;
+    }
+    if (bits & 1) {
+        ent[0xB] &= ~1;
+        if (!(stat->st_mode & 0x80)) {
+            ent[0xB] |= 1;
+        }
+    }
+    if (bits & 2) {
+        ent[0xB] = (ent[0xB] & 0xD8) | (stat->st_attr & 0x27);
+    }
+    if (bits & 8) {
+        u8 *p = tm;
+        u16 d, t;
+        dt_to_tm(&stat->st_ctime, p);
+        d = tm_to_fat_date(p);
+        ent[0x11] = d >> 8;
+        ent[0x10] = d;
+        t = tm_to_fat_time(p);
+        ent[0x0F] = t >> 8;
+        ent[0x0E] = t;
+        ent[0x0D] = p[0];
+    }
+    if (bits & 0x10) {
+        u8 *p = tm;
+        u16 d;
+        dt_to_tm(&stat->st_atime, p);
+        d = tm_to_fat_date(p);
+        ent[0x13] = d >> 8;
+        ent[0x12] = d;
+    }
+    if (bits & 0x20) {
+        u8 *p = tm;
+        u16 d, t;
+        dt_to_tm(&stat->st_mtime, p);
+        d = tm_to_fat_date(p);
+        ent[0x19] = d >> 8;
+        ent[0x18] = d;
+        t = tm_to_fat_time(p);
+        ent[0x17] = t >> 8;
+        ent[0x16] = t;
+    }
+    ret = func_0000BDB0(unit, *(u32 *)&node->pad44[0], *(u32 *)&node->pad44[4], ent, 0x20);
+    if (ret < 0) {
+        goto detach;
+    }
+    ret = 0;
+detach:
+    if (node != NULL) {
+        void *owner = node->unit;
+        void *next = node->next;
+        void **prev = (void **)node->prev;
+        void **prev2;
+        ((UFatUnit *)owner)->nodeCount--;
+        if (next != NULL) {
+            ((void ***)next)[1] = prev;
+        } else {
+            D_00017348 = prev;
+        }
+        prev2 = (void **)node->prev;
+        if (prev2 != NULL) {
+            *prev2 = next;
+        } else {
+            D_00017344 = next;
+        }
+        *(void **)node = D_0001734C;
+        D_0001734C = node;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000B284);
+#endif
 
 s32 func_0000B874(UFatUnit *unit, void *buf, s32 sector, s32 count) {
     s32 ret;

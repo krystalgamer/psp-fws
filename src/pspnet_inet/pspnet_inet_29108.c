@@ -542,7 +542,114 @@ void sceNetInetInetAton(s32 arg0, s32 arg1) {
     func_0002C4CC(arg0, arg1, 0);
 }
 
+#if FW_VERSION == 100
+#define INET_ISDIGIT(c)  (((const u8 *)&D_0002EAB1)[c] & 0x04)
+#define INET_ISSPACE(c)  (((const u8 *)&D_0002EAB1)[c] & 0x08)
+
+s32 func_0002C4CC(s32 cp_arg, s32 addr_arg, s32 strict) {
+    const u8 *cp = (const u8 *)cp_arg;
+    u8 *addr = (u8 *)addr_arg;
+    u32 parts[4];
+    u32 val;
+    u32 *pp = parts;
+    u32 c;
+    u32 base;
+    s32 n;
+
+    c = *cp;
+    for (;;) {
+        if (!INET_ISDIGIT(c)) {
+            return 0;
+        }
+        val = 0;
+        base = 10;
+        if (c == '0') {
+            c = *++cp;
+            if (c == 'x' || c == 'X') {
+                base = 16;
+                c = *++cp;
+            } else if (INET_ISDIGIT(c) && c != '9') {
+                base = 8;
+            }
+        }
+        if (strict && base != 10) {
+            return 0;
+        }
+        inner: {
+            u32 ch = ((const u8 *)&D_0002EAB1)[c];
+            if (ch & 0x04) {
+                ch = c - '0';
+                if (ch >= base) {
+                    goto after_inner;
+                }
+                val = (val * base) + ch;
+                c = *++cp;
+                goto inner;
+            } else if (base == 16 && (ch & 0x44)) {
+                if (ch & 0x02) {
+                    ch = c - 0x57;
+                } else {
+                    ch = c - 0x37;
+                }
+                if (ch >= 16) {
+                    goto after_inner;
+                }
+                val = (val << 4) | ch;
+                c = *++cp;
+                goto inner;
+            }
+        }
+        after_inner:
+        if (c == '.') {
+            if (pp >= parts + 3) {
+                return 0;
+            }
+            *pp++ = val;
+            c = *++cp;
+        } else {
+            break;
+        }
+    }
+    if (c != '\0' && !INET_ISSPACE(c)) {
+        return 0;
+    }
+    n = (pp - parts) + 1;
+    if (strict && n != 4) {
+        return 0;
+    }
+    switch (n) {
+    case 0:
+        return 0;
+    case 1:
+        break;
+    case 2:
+        if (parts[0] > 0xFF || val > 0xFFFFFF) {
+            return 0;
+        }
+        val |= parts[0] << 24;
+        break;
+    case 3:
+        if ((parts[0] | parts[1]) > 0xFF || val > 0xFFFF) {
+            return 0;
+        }
+        val |= (parts[0] << 24) | (parts[1] << 16);
+        break;
+    case 4:
+        if ((parts[0] | parts[1] | parts[2] | val) > 0xFF) {
+            return 0;
+        }
+        val |= (parts[0] << 24) | (parts[1] << 16) | (parts[2] << 8);
+        break;
+    }
+    if (__builtin_expect(addr != NULL, 1)) {
+        val = __builtin_allegrex_wsbw(val);
+        __builtin_memcpy(addr, &val, 4);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_29108", func_0002C4CC);
+#endif
 
 s32 module_start(void) {
     return 0;
