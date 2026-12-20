@@ -2996,7 +2996,138 @@ extern "C" s32 func_00040864(u8 *a0, u8 *a1, s32 *a2) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00040864);
 #endif
 
+#if FW_VERSION == 100
+struct Trun40898 {
+    u8 pad0[0xA];
+    u8 flagsA;
+    u8 padB;
+    u32 countC;
+    u8 pad10[0x14];
+    s32 baseOff24;
+};
+
+struct Tfhd40898 {
+    u8 pad0[0x8];
+    u8 sub8[0x40];
+    Trun40898 *trun48;
+    u32 idx4C;
+    u32 sample50;
+    u32 pos54;
+};
+
+struct Out40898 {
+    s32 f0;
+    u32 pos4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+};
+
+extern "C" s32 func_000440BC(u32 *, u32 *, u32, u32);
+
+extern "C" s32 func_00040898(Tfhd40898 *tfhd, TrexBox4026C *trex, u32 sample, Out40898 *out, s32 *out2) {
+    s32 idx = 0;
+    Trun40898 *trun = 0;
+    u32 pos;
+    s32 r;
+
+    Trun40898 *cur = tfhd->trun48;
+    s32 d;
+    if (cur == 0) {
+    slow_label:
+        u32 f10;
+        if (func_000403A0((s32 *)tfhd, sample, &f10, (u32 *)&idx, (s32 **)&trun) != 0) {
+            return 0x100D;
+        }
+        if (trun->baseOff24 == -1) {
+            return 8;
+        }
+        pos = trun->baseOff24;
+        if (idx != 0) {
+            u32 delta1;
+            if (func_0004026C(trex, (TfhdBox4026C *)tfhd, (TrunBox4026C *)trun, 0, idx - 1, &delta1) != 0) {
+                return 8;
+            }
+            if (func_00036458(&pos, delta1) != 0) {
+                return 8;
+            }
+        }
+    } else {
+        d = (s32)(sample - tfhd->sample50) + (s32)tfhd->idx4C;
+        if (d < 0 || (u32)d >= cur->countC) {
+            goto slow_label;
+        }
+        idx = d;
+        trun = cur;
+        if (cur->baseOff24 == -1) {
+            return 8;
+        }
+        if ((u32)d == tfhd->idx4C) {
+            pos = tfhd->pos54;
+        } else {
+            u32 delta2;
+            pos = tfhd->pos54;
+            if ((u32)d < tfhd->idx4C) {
+                r = func_0004026C(trex, (TfhdBox4026C *)tfhd, (TrunBox4026C *)cur, d, tfhd->idx4C - 1, &delta2);
+                if (r != 0) {
+                    return r;
+                }
+                u32 hi = 0;
+                u32 lo = pos;
+                if (func_000440BC(&hi, &lo, 0, delta2) != 0) {
+                    return 0x2003;
+                }
+                pos = lo;
+            } else if (tfhd->idx4C < (u32)d) {
+                r = func_0004026C(trex, (TfhdBox4026C *)tfhd, (TrunBox4026C *)cur, tfhd->idx4C, d - 1, &delta2);
+                if (r != 0) {
+                    return r;
+                }
+                if (func_00036458(&pos, delta2) != 0) {
+                    return 8;
+                }
+            }
+        }
+    }
+
+    tfhd->trun48 = trun;
+    tfhd->sample50 = sample;
+    tfhd->idx4C = idx;
+    tfhd->pos54 = pos;
+    out->pos4 = pos;
+
+    if (trun->flagsA & 8) {
+        s32 tmp[4];
+        tmp[0] = 0;
+        tmp[1] = 0;
+        tmp[2] = 0;
+        tmp[3] = 0;
+        if (func_00040068(trun, idx, tmp) != 0) {
+            return 0x100D;
+        }
+        out->f10 = tmp[3];
+    } else {
+        out->f10 = 0;
+    }
+
+    u8 *sub = tfhd->sub8;
+    r = func_000407D4((O407D4 *)trun, idx, (P407D4 *)sub, (Q407D4 *)trex, &out->f0);
+    if (r != 0) {
+        return r;
+    }
+    r = func_00040418((MsvA40418 *)trun, idx, (MsvC40418 *)sub, (MsvD40418 *)trex, &out->f8);
+    if (r != 0) {
+        return r;
+    }
+    r = func_000404B0((MsvA404B0 *)trun, idx, (MsvC404B0 *)sub, (MsvD404B0 *)trex, &out->fC);
+    if (r != 0) {
+        return r;
+    }
+    return func_00040864(sub, (u8 *)trex, out2);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00040898);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00040B3C(void *a, u32 b, s32 *out) {
