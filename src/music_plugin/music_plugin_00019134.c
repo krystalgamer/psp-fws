@@ -202,7 +202,60 @@ s32 func_0001992C(void *arg0) {
     return func_00019948(arg0, -1);
 }
 
+struct V_19B2C;
+struct It_19B2C {
+    void **p;
+    It_19B2C(void **q) : p(q) {}
+    ~It_19B2C() {}
+    It_19B2C operator++(int) { It_19B2C t(*this); p++; return t; }
+    int operator-(const It_19B2C &o) const { return p - o.p; }
+    It_19B2C operator+(int n) const { It_19B2C t(*this); t.p += n; return It_19B2C(t); }
+    bool operator!=(const It_19B2C &o) const { return p != o.p; }
+    void *operator*() const { return *p; }
+};
+extern "C" It_19B2C func_00019B2C(V_19B2C *a, It_19B2C first, It_19B2C last);
+struct V_19B2C {
+    void **d;
+    int n;
+    int cap;
+    int size() const { return n; }
+    It_19B2C begin() { return It_19B2C(d); }
+    It_19B2C end() { return It_19B2C(d + n); }
+    inline It_19B2C erase(It_19B2C it) { return func_00019B2C(this, it, it + 1); }
+};
+
+#if FW_VERSION == 100
+struct Elem19948 {
+    virtual ~Elem19948();
+    s32 type;
+};
+
+struct Self19948 {
+    u8 pad[0x808];
+    V_19B2C v;
+};
+
+extern "C" s32 func_00019948(void *self_, s32 mask) {
+    Self19948 *self = (Self19948 *)self_;
+    if (self->v.size() > 0) {
+        It_19B2C it = self->v.begin();
+        while (it != self->v.end()) {
+            Elem19948 *e = (Elem19948 *)*it;
+            if (e != NULL) {
+                if (((mask & 1) != 0 && e->type == 1) || ((mask & 2) != 0 && e->type == 2)) {
+                    it = self->v.erase(it);
+                    delete e;
+                } else {
+                    it++;
+                }
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_00019948);
+#endif
 
 s32 func_00019A84(s32 arg0, s32 arg1) {
     return arg1 != 0;
@@ -240,12 +293,7 @@ Arr_00019AEC::~Arr_00019AEC() {
 }
 
 extern "C" void func_00019C8C(void *, s32);
-struct V_19B2C { void **d; int n; int cap; };
-struct It_19B2C { void **p; It_19B2C(void **q) : p(q) {} It_19B2C(const It_19B2C &o) : p(o.p) {}
-    int operator-(const It_19B2C &o) const { return p - o.p; }
-    It_19B2C operator+(int n) const { return It_19B2C(p + n); } };
-extern "C" It_19B2C func_00019B2C(V_19B2C *a, const It_19B2C &first, const It_19B2C &last);
-extern "C" It_19B2C func_00019B2C(V_19B2C *a, const It_19B2C &first, const It_19B2C &last) {
+extern "C" It_19B2C func_00019B2C(V_19B2C *a, It_19B2C first, It_19B2C last) {
     typedef void *T;
     It_19B2C b(a->d);
     int l = last - b;
@@ -261,7 +309,8 @@ extern "C" It_19B2C func_00019B2C(V_19B2C *a, const It_19B2C &first, const It_19
     if (a->n < a->cap - 20) {
         func_00019C8C(a, a->cap - 10);
     }
-    return It_19B2C(a->d) + f;
+    It_19B2C r(a->d);
+    return It_19B2C(r.p + f);
 }
 
 extern "C" void func_00019C8C(void *, s32);
