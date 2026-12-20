@@ -257,7 +257,7 @@ s32 sceMpegInit(void)
 }
 #endif
 
-#if FW_VERSION > 152 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegInit);
 #endif
 
@@ -531,7 +531,6 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00000D20);
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00000F14);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 271)
 #if FW_VERSION == 100
 typedef struct AvcCscParam {
     u32 height;
@@ -606,9 +605,10 @@ s32 sceMpegAvcDecode(void *_p0, void *_p1, s32 iFrameWidth, void *_ppBuffer, voi
     }
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcDecode);
 #endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcDecode);
 #endif
 
 #if FW_VERSION == 100
@@ -659,11 +659,11 @@ s32 sceMpegAvcDecodeStop(void *_mp, s32 width, void *_bufs, void *_num)
 	}
 	return ret;
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcDecodeStop);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcDecodeStop);
+
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcDecodeFlush);
 
 s32 sceMpegAvcDecodeDetail(void *arg0, void *arg1) {
@@ -1270,6 +1270,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegRingbufferPut);
 
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00003B90);
+#endif
 
 #if FW_VERSION == 100
 s32 sceMpegRingbufferAvailableSize(void *_rb) {
@@ -1317,9 +1318,10 @@ s32 sceMpegRingbufferAvailableSize(void *_rb) {
     func_00007A68(sys->sema);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegRingbufferAvailableSize);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegRingbufferAvailableSize);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
@@ -1549,7 +1551,9 @@ s32 sceMpegGetPcmAu(void *_p0, void *_p1, void *_p2, void *_p3) {
     func_00007A68(sys->sema);
     return ret;
 }
-#elif FW_VERSION < 271
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegGetPcmAu);
 #endif
 
@@ -1672,7 +1676,9 @@ s32 sceMpeg_D4DD6E75(void *_p0, void *_p1, void *_p2, void *_p3) {
     }
     return ret;
 }
-#elif FW_VERSION < 250
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpeg_D4DD6E75);
 #endif
 
@@ -1830,7 +1836,9 @@ s32 sceMpegGetAtracAu(void *_p0, void *_p1, void *_p2, void *_p3) {
     }
     return ret;
 }
-#elif FW_VERSION < 271
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegGetAtracAu);
 #endif
 
@@ -2072,7 +2080,9 @@ finish:
     au->iEsSize += copied;
     return ret;
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 260
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00004D2C);
 #endif
 
@@ -2267,7 +2277,9 @@ s32 sceMpeg_988E9E12(s32 count, s32 src_arg, s32 dst_arg) {
     }
     return 0;
 }
-#elif FW_VERSION < 271
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpeg_988E9E12);
 #endif
 
@@ -2701,15 +2713,15 @@ s32 sceMpegNextAvcRpAu(void *arg0, void *arg1) {
     func_00007A68(sys->sema);
     return ret;
 }
-#elif FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegNextAvcRpAu);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 102 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegNextAvcRpAu);
+
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpeg_B27711A8);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceMpegChangeGetAvcAuMode(s32 _p0, s32 _p1, s32 _p2)
 {
 	SceMpeg * mp = (SceMpeg *)_p0;
@@ -2762,7 +2774,7 @@ s32 sceMpegChangeGetAvcAuMode(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceMpegChangeGetAuMode(void * _p0, void * _p1, s32 _p2)
 {
 	SceMpeg * mp = (SceMpeg *)_p0;
@@ -3157,7 +3169,7 @@ s32 sceMpeg_988E9E12(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION < 152
 s32 func_00005CC4(s32 arg0, s32 arg1, void *arg2, s32 *arg3) {
     s32 temp_v0;
     s32 var_v1;
@@ -3182,7 +3194,7 @@ s32 func_00005CC4(s32 arg0, s32 arg1, void *arg2, s32 *arg3) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION < 152
 s32 func_00005D1C(s32 arg0) {
     s32 var_v1;
 
@@ -3200,7 +3212,7 @@ s32 func_00005D1C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION < 152
 s32 func_000079D8(s32 arg0) {
     s32 var_v1;
 
