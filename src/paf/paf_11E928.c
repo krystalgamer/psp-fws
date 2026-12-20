@@ -491,9 +491,32 @@ void func_000C5D34(void) {
     func_000C5C00(0, 0xFFFF);
 }
 
+#if FW_VERSION == 100
+extern "C" extern const char D_00131924[];
+struct Node_C5D54 {
+    s32 pad;
+    Node_C5D54 *next;
+    Node_C5D54 *prev;
+};
+struct Obj_C5D54 {
+    const s32 max_cnt;
+    s32 pad4;
+    Node_C5D54 head;
+    s32 count;
+    s32 sema;
+    Obj_C5D54(s32 maxCnt);
+};
+Obj_C5D54::Obj_C5D54(s32 maxCnt) : max_cnt(maxCnt) {
+    sema = sceKernelCreateSema((void *)D_00131924, 0x100, 1, 1, 0);
+    head.next = &head;
+    head.prev = &head;
+    count = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5D54);
 
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5DA8);
+#endif
 #endif
 
 #if FW_VERSION < 250

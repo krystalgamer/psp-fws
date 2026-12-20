@@ -71,9 +71,67 @@ INCLUDE_RODATA("nonmatchings/paf_0FEF54", D_0019BC08);
 
 INCLUDE_RODATA("nonmatchings/paf_0FEF54", D_0019BC18);
 
+#if FW_VERSION == 100
+struct PhSRender_FF070 {
+    virtual void key_anchor();
+    s32 f4;
+    s32 f8;
+    u32 fC;
+    s32 f10;
+    PhSRender_FF070() : f4(1), f8(1), fC(0x1110140), f10(0) {}
+};
+struct PhAppear_FF070 {
+    void *id;
+    PhSRender_FF070 r;
+    virtual void key_anchor();
+    PhAppear_FF070(void *a1) : id(a1), r() {}
+};
+struct Ref44_FF070 { s32 p; Ref44_FF070() { func_0000C344(&p, 0); } };
+struct Ref48_FF070 { s32 p; Ref48_FF070() { func_00102474(&p, 0); } };
+struct Ref4C_FF070 { s32 p; Ref4C_FF070() { func_00102494(&p, 0); } };
+struct Vec4_FF070 {
+    float x, y, z, w;
+    Vec4_FF070() {}
+    void Set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+};
+struct Appear_FF070 : public PhAppear_FF070 {
+    s32 f1C;
+    s32 f20;
+    bool f24;
+    s32 f28;
+    s32 f2C;
+    float f30;
+    float f34;
+    float f38;
+    s32 f3C;
+    s32 f40;
+    Ref44_FF070 f44;
+    Ref48_FF070 f48;
+    Ref4C_FF070 f4C;
+    Vec4_FF070 f50;
+    s32 f60;
+    virtual void key_anchor();
+    Appear_FF070(void *a1);
+};
+Appear_FF070::Appear_FF070(void *a1) : PhAppear_FF070(a1) {
+    f1C = 0;
+    f20 = 0;
+    f24 = false;
+    f28 = 0xFFFF;
+    f2C = 1;
+    f30 = 1.0f;
+    f34 = 0.0f;
+    f38 = 0.0f;
+    f3C = 0;
+    f40 = 0;
+    f50.Set(0.0f, 0.0f, 0.0f, 0.0f);
+    f60 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF070);
 
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF148);
+#endif
 
 #if FW_VERSION == 100
 extern "C" extern u8 D_0019BD60[];
