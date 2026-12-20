@@ -763,5 +763,85 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00038A9C);
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00038BE8);
 #endif
 
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00038CFC);
+struct Cb_38CFC {
+    void (*fn)(s32, s32, void *);
+    s32 a4;
+    s32 a8;
+};
+
+struct Dev_38CFC {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9();
+    virtual s32 v28(s32, s32, s32 *);
+};
+
+struct Arg_38CFC {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    char name[0x18];
+};
+
+struct Obj_38CFC {
+    u8 pad0[0x4C];
+    Dev_38CFC *f4C;
+    void *f50;
+    Cb_38CFC *f54;
+    u8 pad58[8];
+    volatile long st60;
+};
+
+struct Out_38CFC {
+    long f0;
+    s32 f4;
+    char name[0x18];
+    s32 f20;
+    s32 f24;
+    s32 f28;
+    s32 f2C;
+};
+
+extern "C" s32 func_000378D4(void *);
+extern "C" s32 D_000459E8[];
+
+extern "C" void func_00038CFC(void *self_, void *arg_) {
+    Obj_38CFC *self = (Obj_38CFC *)self_;
+    Arg_38CFC *arg = (Arg_38CFC *)arg_;
+    Cb_38CFC *cb = &self->f54[2];
+    if (cb->fn == 0) {
+        return;
+    }
+    Out_38CFC out;
+    out.f0 = arg->f18;
+    self->f4C->v28(arg->f8, arg->f10, &out.f4);
+    sce_paf_private_strncpy((s32)out.name, (s32)arg->name, arg->f4);
+    if (arg->f4 < 0x18) {
+        out.name[arg->f4] = 0;
+    }
+    s32 f14 = arg->f14;
+    out.f20 = ((u8 *)&arg->f14)[1];
+    out.f24 = f14 & 0xFF;
+    out.f28 = (self->st60 == 2);
+    switch (self->st60) {
+        case 0:
+            out.f2C = D_000459E8[func_000378D4(self)];
+            break;
+        case 1:
+            out.f2C = 1;
+            break;
+        case 2:
+        case 3:
+            out.f2C = 0;
+            break;
+        default:
+            out.f2C = 2;
+            break;
+    }
+    cb->fn(cb->a4, cb->a8, &out);
+}
 #endif

@@ -807,5 +807,86 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_00021184);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_000212D0);
 #endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_000213E4);
+struct Cb_213E4 {
+    void (*fn)(s32, s32, void *);
+    s32 a4;
+    s32 a8;
+};
+
+struct Dev_213E4 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9();
+    virtual s32 v28(s32, s32, s32 *);
+};
+
+struct Arg_213E4 {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    char name[0x18];
+};
+
+struct Obj_213E4 {
+    u8 pad0[0x4C];
+    Dev_213E4 *f4C;
+    void *f50;
+    Cb_213E4 *f54;
+    u8 pad58[8];
+    volatile long st60;
+};
+
+struct Out_213E4 {
+    long f0;
+    s32 f4;
+    char name[0x18];
+    s32 f20;
+    s32 f24;
+    s32 f28;
+    s32 f2C;
+};
+
+extern "C" s32 func_0001FFBC(void *);
+extern "C" s32 D_00049668[];
+extern "C" void sce_paf_private_strncpy(char *, const char *, s32);
+
+extern "C" void func_000213E4(void *self_, void *arg_) {
+    Obj_213E4 *self = (Obj_213E4 *)self_;
+    Arg_213E4 *arg = (Arg_213E4 *)arg_;
+    Cb_213E4 *cb = &self->f54[2];
+    if (cb->fn == 0) {
+        return;
+    }
+    Out_213E4 out;
+    out.f0 = arg->f18;
+    self->f4C->v28(arg->f8, arg->f10, &out.f4);
+    sce_paf_private_strncpy(out.name, arg->name, arg->f4);
+    if (arg->f4 < 0x18) {
+        out.name[arg->f4] = 0;
+    }
+    s32 f14 = arg->f14;
+    out.f20 = ((u8 *)&arg->f14)[1];
+    out.f24 = f14 & 0xFF;
+    out.f28 = (self->st60 == 2);
+    switch (self->st60) {
+        case 0:
+            out.f2C = D_00049668[func_0001FFBC(self)];
+            break;
+        case 1:
+            out.f2C = 1;
+            break;
+        case 2:
+        case 3:
+            out.f2C = 0;
+            break;
+        default:
+            out.f2C = 2;
+            break;
+    }
+    cb->fn(cb->a4, cb->a8, &out);
+}
 #endif
