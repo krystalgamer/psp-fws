@@ -34,7 +34,7 @@ struct Obj493F8 {
     s32 f14;
     void *f18;
 };
-extern "C" s32 func_000499F4(void *, s32, s32 *);
+extern "C" s32 func_000499F4(void *, u8, s32 *);
 extern "C" s32 func_00049B30(void *, s32 *);
 
 extern "C" s32 func_000493F8(void *self_v, s32 *err) {
@@ -210,7 +210,83 @@ s32 func_000499EC(s32 arg0) {
     return arg0 + 0x10;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0004B930(void *, void *);
+struct Obj499F4 {
+    s32 unk0;
+    u8 unk4[0xC];
+    s32 unk10;
+    u8 pad14[8];
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+};
+extern "C" s32 func_000499F4(void *self_, u8 flag, s32 *out) {
+    Obj499F4 *self = (Obj499F4 *) self_;
+    s32 h = self->unk28;
+    if (h == 0) {
+        *out = -1;
+        return 0;
+    }
+    void *p;
+    if (flag != 0) {
+        if (self->unk20 == 0) {
+            *out = 0x1008;
+            return 0;
+        }
+        if (self->unk20 == 1) {
+            *out = 0x1000;
+            return 1;
+        }
+        p = func_0004D020(h, 0, 10, 0, out);
+    } else {
+        if (self->unk24 == 0) {
+            *out = 0x1008;
+            return 0;
+        }
+        if (self->unk24 == 1) {
+            *out = 0x1000;
+            return 1;
+        }
+        p = func_0004D020(h, 10, 10, 1, out);
+    }
+    if (p == 0) {
+        if (*out != 0x1007) {
+            return 0;
+        }
+        if (flag != 0) {
+            self->unk20 = 0;
+        } else {
+            self->unk24 = 0;
+        }
+        *out = 0x1006;
+        return 0;
+    }
+    if (func_0004B930(self->unk4, p) == 0) {
+        if (flag != 0) {
+            self->unk20 = 0;
+        } else {
+            self->unk24 = 0;
+        }
+        *out = 0x1006;
+        return 0;
+    }
+    if (flag != 0) {
+        self->unk20 = 1;
+        self->unk10 = 1;
+        self->unk1C = 0;
+    } else {
+        self->unk24 = 1;
+        self->unk10 = 2;
+        self->unk1C = func_0004D008((void *)self->unk28) - 0x14;
+    }
+    *out = 0x1000;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0492F0", func_000499F4);
+#endif
 
 struct Obj49B30 {
     s32 unk0;
