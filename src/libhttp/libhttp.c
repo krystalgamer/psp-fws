@@ -3214,7 +3214,167 @@ void func_00005798(SceHttpTmpl *tmpl) {
     }
 }
 
+#if FW_VERSION == 100
+#define BUILD_HDR_SET_LIT(s) do { \
+    total = sizeof(s) - 1; \
+    if (!calc_only) { \
+        func_0000BBF8(header, (s)); \
+    } \
+} while (0)
+
+#define BUILD_HDR_ADD_LIT(s) do { \
+    total += sizeof(s) - 1; \
+    if (!calc_only) { \
+        func_0000BBF8(header, (s)); \
+    } \
+} while (0)
+
+#define BUILD_HDR_ADD_DYN(s) do { \
+    total += func_0000BE38(s); \
+    if (!calc_only) { \
+        func_0000BBF8(header, (s)); \
+    } \
+} while (0)
+
+SceSize BuildHttpHeader(SceHttpReq *req, char *header, unsigned short calc_only) {
+    SceSize total;
+    SceHttpConn *conn;
+    _SceHttpReqHeaderList *hdr;
+
+    if (req->redirect_con != NULL) {
+        conn = req->redirect_con;
+    } else {
+        conn = req->connection;
+    }
+
+    switch (req->unk14) {
+    case 0:
+        BUILD_HDR_SET_LIT("GET");
+        break;
+    case 7:
+        BUILD_HDR_SET_LIT("CONNECT");
+        break;
+    case 5:
+        BUILD_HDR_SET_LIT("DELETE");
+        break;
+    case 2:
+        BUILD_HDR_SET_LIT("HEAD");
+        break;
+    case 3:
+        BUILD_HDR_SET_LIT("OPTIONS");
+        break;
+    case 1:
+        BUILD_HDR_SET_LIT("POST");
+        break;
+    case 4:
+        BUILD_HDR_SET_LIT("PUT");
+        break;
+    case 6:
+        BUILD_HDR_SET_LIT("TRACE");
+        break;
+    default:
+        total = 0;
+        goto done;
+    }
+
+    BUILD_HDR_ADD_LIT(" ");
+
+    if (conn->tmpl.proxy_status == 1 && conn->tmpl.proxy_host != NULL) {
+        if (conn->protocol == 0) {
+            BUILD_HDR_ADD_LIT("http://");
+        } else {
+            BUILD_HDR_ADD_LIT("https://");
+        }
+        BUILD_HDR_ADD_DYN(conn->hostname);
+    }
+
+    if (*(u8 *)req->path == 0) {
+        BUILD_HDR_ADD_LIT("/");
+    } else {
+        BUILD_HDR_ADD_DYN(req->path);
+    }
+
+    if (req->query != NULL && req->query[0] != '\0') {
+        BUILD_HDR_ADD_DYN(req->query);
+    }
+
+    if (req->fragment != NULL && req->fragment[0] != '\0') {
+        BUILD_HDR_ADD_DYN(req->fragment);
+    }
+
+    BUILD_HDR_ADD_LIT(" ");
+
+    total += 8;
+    if (!calc_only) {
+        if (conn->tmpl.http_ver == 0) {
+            func_0000BBF8(header, "HTTP/1.0");
+        } else {
+            func_0000BBF8(header, "HTTP/1.1");
+        }
+    }
+
+    BUILD_HDR_ADD_LIT("\r\n");
+
+    for (hdr = req->tmpl.header_list; hdr != NULL; hdr = hdr->next) {
+        BUILD_HDR_ADD_DYN((const char *)hdr->field_name);
+        BUILD_HDR_ADD_LIT(": ");
+        if (hdr->field_value != NULL) {
+            BUILD_HDR_ADD_DYN((const char *)hdr->field_value);
+        }
+        BUILD_HDR_ADD_LIT("\r\n");
+    }
+
+    if (*(s32 *)((u8 *)req + 0x50) != 0) {
+        BUILD_HDR_ADD_DYN(*(const char **)((u8 *)req + 0x60));
+        BUILD_HDR_ADD_LIT("\r\n");
+    }
+
+    if (*(s32 *)((u8 *)req + 0x4C) != 0) {
+        BUILD_HDR_ADD_LIT("Cookie: ");
+        BUILD_HDR_ADD_DYN(*(const char **)((u8 *)req + 0x64));
+        BUILD_HDR_ADD_LIT("\r\n");
+    }
+
+    if (req->connection->tmpl.keep_alive != 0) {
+        if (req->connection->tmpl.proxy_host != NULL) {
+            BUILD_HDR_ADD_LIT("Proxy-Connection: Keep-Alive");
+        } else {
+            BUILD_HDR_ADD_LIT("Connection: Keep-Alive");
+        }
+    } else {
+        if (req->connection->tmpl.proxy_host != NULL) {
+            BUILD_HDR_ADD_LIT("Proxy-Connection: close");
+        } else {
+            BUILD_HDR_ADD_LIT("Connection: close");
+        }
+    }
+
+    BUILD_HDR_ADD_LIT("\r\n");
+
+    if (req->unk14 == 1 || req->unk14 == 4) {
+        char len_buf[21];
+        BUILD_HDR_ADD_LIT("Content-Length: ");
+        memset(len_buf, 0, sizeof(len_buf));
+        _HttpI64toa(len_buf, *(SceUInt64 *)((u8 *)req + 0x00));
+        BUILD_HDR_ADD_DYN(len_buf);
+        BUILD_HDR_ADD_LIT("\r\n");
+    }
+
+    total += 3;
+    if (!calc_only) {
+        func_0000BBF8(header, "\r\n");
+    }
+
+done:
+    return total;
+}
+
+#undef BUILD_HDR_SET_LIT
+#undef BUILD_HDR_ADD_LIT
+#undef BUILD_HDR_ADD_DYN
+#else
 INCLUDE_ASM("nonmatchings/libhttp", BuildHttpHeader);
+#endif
 
 u32 func_00005DE0(u32 size) {
     u32 freed = 0;

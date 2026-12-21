@@ -62,7 +62,151 @@ s32 func_0000004C(s32 a0) {
 INCLUDE_ASM("nonmatchings/rebooti", func_0000004C);
 #endif
 
+#if FW_VERSION == 100
+typedef struct RebootArg {
+    u32 unk0;
+    u32 unk4;
+    u32 unk8;
+    char *strC;   /* 0x0C */
+    u32 unk10;
+    u32 unk14;
+    char *str18;  /* 0x18 */
+    char *str1C;  /* 0x1C */
+    u32 flags;    /* 0x20 */
+} RebootArg;
+
+typedef struct RebootState {
+    RebootArg arg;       /* 0x000 */
+    char bufC[0x100];    /* 0x024 */
+    char buf18[0x100];   /* 0x124 */
+    char buf1C[0x100];   /* 0x224 */
+} RebootState;
+
+typedef struct RebootEntry {
+    u32 unk0[5];
+    u32 unk14;
+    u32 unk18[2];
+} RebootEntry;
+
+typedef struct RebootParam {
+    u32 unk0;
+    u32 unk4;
+    u32 unk8;
+    u32 count;          /* 0x0C */
+    RebootEntry *list;  /* 0x10 */
+    u32 unk14;          /* 0x14 */
+    u32 unk18[5];
+    u32 unk2C;          /* 0x2C */
+    u32 unk30;
+    u32 unk34;
+    char *unk38;        /* 0x38 */
+} RebootParam;
+
+extern RebootState D_00016D04;
+
+void func_000034F8(void);
+s32 func_00000D40(u32 *, char *, char *, char *);
+void func_000010E4(RebootParam *);
+char *strncpy(char *, const char *, u32);
+
+#define REBOOT_DEBUG_LED(code) do { \
+    u32 _cpuid; \
+    __asm__ volatile("mfc0 %0, $22" : "=r"(_cpuid)); \
+    if (_cpuid == 0) { \
+        *(volatile u32 *)0xB0000000 = (code); \
+    } else { \
+        *(volatile u32 *)0xBFC00400 = (code); \
+    } \
+} while (0)
+
+static inline void rebootClearStatusLow(void) {
+    u32 sr;
+    __asm__ volatile("mfc0 %0, $12" : "=r"(sr));
+    sr &= ~0x1F;
+    __asm__ volatile("mtc0 %0, $12" : : "r"(sr));
+}
+
+s32 sceKernelReboot(RebootParam *param, RebootArg *arg, u32 unk2) {
+    u32 p2c;
+
+    REBOOT_DEBUG_LED(0x01300000);
+    rebootClearStatusLow();
+    REBOOT_DEBUG_LED(0x01300001);
+
+    p2c = param->unk2C;
+    if (p2c & 0x40000000) {
+        func_00001B7C(p2c, 0);
+    } else {
+        func_00001B7C(0, 0);
+    }
+    func_00003174();
+    func_0000129C(func_000034F8);
+    func_00001B10(func_000034A8);
+    func_00001B50(func_000034C8);
+    func_00001B6C(1);
+    if (func_00001B94(0x1E) == 1) {
+        func_00001BCC(0xC);
+    }
+
+    REBOOT_DEBUG_LED(0x01300002);
+    REBOOT_DEBUG_LED(0x01300003);
+    memset(&D_00016D04.arg, 0, sizeof(RebootArg));
+    memcpy(&D_00016D04.arg, arg, sizeof(RebootArg));
+    REBOOT_DEBUG_LED(0x01300004);
+    REBOOT_DEBUG_LED(0x01300005);
+    REBOOT_DEBUG_LED(0x01300006);
+
+    if (arg->strC != NULL) {
+        strncpy(D_00016D04.bufC, arg->strC, 0x100);
+        D_00016D04.arg.strC = D_00016D04.bufC;
+    } else {
+        D_00016D04.arg.strC = NULL;
+    }
+    if (arg->str18 != NULL) {
+        strncpy(D_00016D04.buf18, arg->str18, 0x100);
+        D_00016D04.arg.str18 = D_00016D04.buf18;
+    } else {
+        D_00016D04.arg.str18 = NULL;
+    }
+    if (arg->str1C != NULL) {
+        strncpy(D_00016D04.buf1C, arg->str1C, 0x100);
+        D_00016D04.arg.str1C = D_00016D04.buf1C;
+    } else {
+        D_00016D04.arg.str1C = NULL;
+    }
+
+    arg = &D_00016D04.arg;
+    if (D_00016D04.arg.flags & 0x10000) {
+        const char *s1 = NULL;
+        const char *s2 = NULL;
+        if (&D_00016D04.arg != NULL) {
+            if (D_00016D04.arg.strC != NULL) {
+                s1 = D_00016D04.arg.strC;
+            }
+            if (arg != NULL && arg->str18 != NULL) {
+                s2 = arg->str18;
+            }
+        }
+        if (s2 == NULL && s1 == NULL) {
+            s1 = "game";
+        }
+        param->unk14 = 0x89000000;
+        func_00000D40(param, s1, s2, D_00016D04.arg.str1C);
+        {
+            RebootEntry *e = param->list;
+            e += param->count;
+            e[-1].unk14 = unk2;
+        }
+    } else {
+        param->unk38 = D_00016D04.arg.str1C;
+    }
+
+    func_000010E4(param);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti", sceKernelReboot);
+#endif
 
 s32 module_bootstart(void) {
     return 0;
