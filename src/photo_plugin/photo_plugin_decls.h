@@ -67,13 +67,23 @@ struct ImageExtent {
 };
 enum ImageFormat {};
 enum OpResizeType {};
+class ImageRect {
+public:
+    s32 x, y, w, h;
+    ImageRect() {}
+    ImageRect(s32 x_, s32 y_, s32 w_, s32 h_) : x(x_), y(y_), w(w_), h(h_) {}
+};
 class Image {
 public:
+    struct ImageBuffer { void *ptr; s32 size; };
     static Image *Open(const char *path, void *buf, ImageFormat fmt, unsigned int a, unsigned int b);
     ImageExtent GetOriginalExtent() const;
     int SetExtent(const ImageExtent &e, OpResizeType t);
+    int SetSubRect(const ImageRect &r);
+    int SetCancelFunc(bool (*)(void *), void *);
     Image *Rotation90(int n);
     int Load(bool b);
+    ImageBuffer ToBuffer(bool b);
     static int GetErrorType();
     int UnLoad();
     ~Image();
@@ -3766,7 +3776,6 @@ void _ZN16Class_000316C0_2D0Ev(M2C_UNK **arg0);
 void _ZN16Class_000316C0_2D1Ev(M2C_UNK **arg0);
 void _ZN16Class_000316C0_3D0Ev(M2C_UNK **arg0);
 void _ZN16Class_000316C0_3D1Ev(M2C_UNK **arg0);
-s32 _ZN3paf5Image4OpenEPKcPvNS_11ImageFormatEjj(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK _ZN3vsh10OptionMenu8SetAlphaEf(f32);
 void _ZN6Class_D0Ev(M2C_UNK **arg0);
 void _ZN6Class_D1Ev(M2C_UNK **arg0);

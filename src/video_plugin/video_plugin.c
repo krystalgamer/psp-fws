@@ -3423,7 +3423,6 @@ struct Img46D0 {
     u8 pad0[0x7C];
     s32 mode;
 };
-extern "C" Buf46D0 _ZN3paf5Image12ToCLUTBufferEb(Img46D0 *, bool);
 extern "C" void _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(void *, void *, s32, s32);
 extern "C" void _ZN3paf11SurfaceCLUT4CopyEPv(void *, void *);
 extern "C" void _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE(void *, void *);
@@ -3453,7 +3452,7 @@ struct Obj46D0 {
 };
 
 extern "C" void func_000046D0(Obj46D0 *self, void **surfPtr, Img46D0 *img) {
-    Buf46D0 buf = _ZN3paf5Image12ToCLUTBufferEb(img, true);
+    paf::Image::ImageBuffer buf = ((paf::Image *)img)->ToCLUTBuffer(true);
     if (buf.ptr == 0) return;
     RCPtr46D0 clut(0);
     switch (img->mode) {

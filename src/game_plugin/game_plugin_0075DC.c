@@ -388,12 +388,6 @@ struct Global7AF4 {
     struct { u8 pad0[0x1B4]; void *pool1B4; } *fw4;
 };
 
-extern "C" Img7AF4 *_ZN3paf5Image4OpenEPvjS1_NS_11ImageFormatE(void *, u32, void *, s32);
-extern "C" void _ZN3paf5Image4LoadEb(Img7AF4 *, bool);
-extern "C" void _ZN3paf5Image6UnLoadEv(Img7AF4 *);
-extern "C" void _ZN3paf5ImageD1Ev(Img7AF4 *);
-extern "C" Buf7AF4 _ZN3paf5Image8ToBufferEb(Img7AF4 *, bool);
-extern "C" Buf7AF4 _ZN3paf5Image12ToCLUTBufferEb(Img7AF4 *, bool);
 extern "C" void _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(void *, void *, s32, s32, s32, s32, bool, s32);
 extern "C" s32 _ZNK3paf11SurfaceBase13PixelsToBytesEi(void *, s32);
 extern "C" void _ZN3paf7Surface4CopyEiPKv10ImageOrderi(void *, s32, const void *, s32, s32);
@@ -426,16 +420,16 @@ struct ClutPtr7AF4 {
 
 extern "C" s32 func_00007AF4(void *outSurf_v, void *buf, u32 size) {
     paf::SurfaceRCPtr<paf::Surface> *outSurf = (paf::SurfaceRCPtr<paf::Surface> *)outSurf_v;
-    Img7AF4 *img = _ZN3paf5Image4OpenEPvjS1_NS_11ImageFormatE(buf, size, 0, 1);
+    Img7AF4 *img = (Img7AF4 *)paf::Image::Open(buf, size, 0, (paf::ImageFormat)1);
     if (img == 0) {
         *outSurf = 0;
         return -1;
     }
-    _ZN3paf5Image4LoadEb(img, true);
+    ((paf::Image *)img)->Load(true);
     ImgAttr7AF4 *attr = &img->attr2C;
     ImgExt7AF4 ext;
     { ImgExt7AF4 t = attr->ext; ext = t; }
-    Buf7AF4 b = _ZN3paf5Image8ToBufferEb(img, true);
+    paf::Image::ImageBuffer b = ((paf::Image *)img)->ToBuffer(true);
     u16 align = attr->align48;
     paf::Surface *surf = (paf::Surface *)operator new(0x78);
     ImgRect7AF4 *sub4 = &img->rect4;
@@ -467,7 +461,7 @@ extern "C" s32 func_00007AF4(void *outSurf_v, void *buf, u32 size) {
         _ZN3paf7Surface4CopyEiPKv10ImageOrderi(s, 0, b.ptr, order, pitch);
     }
     if ((u32)(attr->mode38 - 4) < 4) {
-        Buf7AF4 cb = _ZN3paf5Image12ToCLUTBufferEb(img, true);
+        paf::Image::ImageBuffer cb = ((paf::Image *)img)->ToCLUTBuffer(true);
         if (cb.ptr != 0) {
             ClutPtr7AF4 clut(0);
             switch (img->clutMode7C) {
@@ -493,8 +487,8 @@ extern "C" s32 func_00007AF4(void *outSurf_v, void *buf, u32 size) {
         }
     }
     if (img != 0) {
-        _ZN3paf5Image6UnLoadEv(img);
-        _ZN3paf5ImageD1Ev(img);
+        ((paf::Image *)img)->UnLoad();
+        ((paf::Image *)img)->~Image();
         operator delete(img);
     }
     return 0;

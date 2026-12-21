@@ -278,9 +278,6 @@ struct ImageRect11E20 {
 
 extern s32 D_00024668;
 extern "C" {
-void _ZN3paf5Image10SetSubRectERKNS_9ImageRectE(paf::Image *, const ImageRect11E20 &);
-void _ZN3paf5Image13SetCancelFuncEPFbPvES1_(paf::Image *, bool (*)(void *), void *);
-ImgBuf124CC _ZN3paf5Image8ToBufferEb(void *, bool);
 void scePaf_891B7F7F(paf::Image *);
 }
 
@@ -358,7 +355,7 @@ extern "C" s32 func_00011E20(s32 arg0, s32 arg1, s32 arg2) {
 
     if (img != NULL) {
         if (entry->w2 > 0 && entry->w3 > 0) {
-            _ZN3paf5Image10SetSubRectERKNS_9ImageRectE(img, ImageRect11E20(entry->w0, entry->w1, entry->w2, entry->w3));
+            img->SetSubRect(paf::ImageRect(entry->w0, entry->w1, entry->w2, entry->w3));
         }
 
         s32 ew = entry->unk14;
@@ -370,9 +367,9 @@ extern "C" s32 func_00011E20(s32 arg0, s32 arg1, s32 arg2) {
             eh += 2;
         }
         img->SetExtent(paf::ImageExtent(ew, eh), (paf::OpResizeType)0);
-        _ZN3paf5Image13SetCancelFuncEPFbPvES1_(img, (bool (*)(void *))func_00012680, job);
+        img->SetCancelFunc((bool (*)(void *))func_00012680, job);
         img->Load(false);
-        s32 imgSize = _ZN3paf5Image8ToBufferEb(img, true).size;
+        s32 imgSize = ((paf::Image *)img)->ToBuffer(true).size;
         if (Job_isCanceled((s32)job)) {
             goto canceled;
         }
@@ -386,7 +383,7 @@ extern "C" s32 func_00011E20(s32 arg0, s32 arg1, s32 arg2) {
             PhMapIter11E20 tmp;
             if (__builtin_expect(cur.node != (end.node = 0, end.node), 0)) {
                 do {
-                    total += _ZN3paf5Image8ToBufferEb(cur.node->img, true).size;
+                    total += ((paf::Image *)cur.node->img)->ToBuffer(true).size;
                     tmp = cur;
                     cur.node = (PhNode11E20 *)func_00012BAC((PhIntMapNode *)tmp.node);
                 } while (cur.node != (end.node = 0, end.node));
@@ -396,7 +393,7 @@ extern "C" s32 func_00011E20(s32 arg0, s32 arg1, s32 arg2) {
                 end.node = (PhNode11E20 *)func_00012B74((void **)&D_0002554C);
                 tmp = end;
                 if (end.node->img != NULL) {
-                    total -= _ZN3paf5Image8ToBufferEb(end.node->img, true).size;
+                    total -= ((paf::Image *)end.node->img)->ToBuffer(true).size;
                     delete tmp.node->img;
                 }
                 ((void (*)(VMap *, void *))func_00012D60)((VMap *)&D_0002554C, tmp.node->key);
@@ -511,7 +508,6 @@ struct Image124CC {
     }
 };
 
-extern "C" ImgBuf124CC _ZN3paf5Image8ToBufferEb(void *, bool);
 extern "C" void _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
     paf::Surface *, void *, int, int, ImageMode, ImageOrder, bool, int);
 extern "C" s32 _ZNK3paf11SurfaceBase13PixelsToBytesEi(const void *, int);
@@ -524,7 +520,7 @@ extern "C" void func_000124CC(s32 status, void *img_, void *w_) {
         return;
     }
     if (w != 0) {
-        ImgBuf124CC ibuf = _ZN3paf5Image8ToBufferEb(img, true);
+        paf::Image::ImageBuffer ibuf = ((paf::Image *)img)->ToBuffer(true);
 
         const ImgInfo124CC *info = &img->info2C;
         paf::Surface *surf = (paf::Surface *) ::operator new(0x78);

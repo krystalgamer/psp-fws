@@ -944,7 +944,11 @@ struct ImgOpVector {
 class Image {
 public:
     ~Image();
+#if FW_VERSION == 100
+    static Image *Open(void*, unsigned int, void*, paf::ImageFormat);
+#else
     static void Open(void*, unsigned int, void*, paf::ImageFormat);
+#endif
     static Image *Open(const char*, void*, ImageFormat, unsigned int, unsigned int);
     s32 Convert32();
     s32 Copy();
@@ -963,7 +967,11 @@ public:
     ImageBuffer ToBuffer(bool);
     ImageBuffer ToCLUTBuffer(bool);
 #endif
+#if FW_VERSION == 100
+    static Image *OpenGIM(void*, unsigned int);
+#else
     static void OpenGIM(void*, unsigned int);
+#endif
     int SetExtent(paf::ImageExtent const&, paf::OpResizeType);
     int SetClip(paf::ImageRect const&);
     int SetSubRect(paf::ImageRect const&);
@@ -7388,14 +7396,6 @@ void _ZN3paf4View9PageCloseEPKc(Unk_scePaf_3481F595_0 *arg0, s32 arg1);
 #endif
 s32 _ZN3paf4View9PageCloseEPv(s32, s32);
 void _ZN3paf4View9PlaySoundEPKc(struct Unk_scePaf_49CE42F7_0 *arg0, char* arg1);
-s32 _ZN3paf5Image12CopyWithEdgeEv(s32 arg0);
-s32 _ZN3paf5Image12GetErrorTypeEv(void);
-s32 _ZN3paf5Image13SetCancelFuncEPFbPvES1_(struct Unk_scePaf_87E5F9C7_0 *arg0, s32 arg1, s32 arg2);
-s32 _ZN3paf5Image4CopyEv(s32 arg0);
-s32 _ZN3paf5Image6MirrorEv(s32 arg0);
-s32 _ZN3paf5Image6ResizeERKNS_11ImageExtentENS_12OpResizeTypeE(s32 arg0, s32 arg1, s32 arg2);
-void _ZN3paf5Image7OpenGIMEPvj(s32 arg0, s32 arg1);
-s32 _ZN3paf5Image9Convert32Ev(s32 arg0);
 void _ZN3paf5SleepEi(s32 arg0);
 s32 _ZN3paf6PhList10SetItemNumEi(void *self, s32);
 void _ZN3paf6PhList6RedrawEv(struct Unk_scePaf_44EB8C62_0 *arg0);

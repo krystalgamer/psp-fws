@@ -127,6 +127,11 @@ unsigned short const *PSJS_ClassType_NativeFunc();
 unsigned short const *PSJS_ClassType_ScriptFunc();
 }
 namespace paf {
+class Image {
+public:
+    struct ImageBuffer { void *ptr; u32 size; };
+    ImageBuffer ToCLUTBuffer(bool);
+};
 }
 extern "C++" {
 namespace vsh {

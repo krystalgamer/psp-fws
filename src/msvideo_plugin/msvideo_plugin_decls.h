@@ -42,6 +42,19 @@ public:
     s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
 #endif
 };
+enum ImageFormat {};
+enum OpResizeType {};
+class ImageExtent { public: s32 w; s32 h; };
+class Image {
+public:
+    struct ImageBuffer { void *ptr; u32 size; };
+    ~Image();
+    static Image *Open(const char *, void *, ImageFormat, unsigned int, unsigned int);
+    int SetExtent(const ImageExtent &, OpResizeType);
+    int Load(bool);
+    ImageBuffer ToBuffer(bool);
+    ImageBuffer ToCLUTBuffer(bool);
+};
 }
 class vec4;
 enum Locale {};

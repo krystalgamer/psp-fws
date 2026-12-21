@@ -1671,7 +1671,6 @@ struct Image25028 {
     }
 };
 
-extern "C" ImgBuf25028 _ZN3paf5Image8ToBufferEb(void *, bool);
 extern "C" void _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
     paf::Surface *, void *, int, int, ImageMode, ImageOrder, bool, int);
 extern "C" s32 _ZNK3paf11SurfaceBase13PixelsToBytesEi(const void *, int);
@@ -1698,7 +1697,7 @@ extern "C" void func_00025028(s32 status, void *img_, void *self_) {
     Self25028 *self = (Self25028 *) self_;
     if (status == 0 && img != 0) {
         self->unk10 = 0;
-        ImgBuf25028 ibuf = _ZN3paf5Image8ToBufferEb(img, true);
+        paf::Image::ImageBuffer ibuf = ((paf::Image *)img)->ToBuffer(true);
 
         const ImgInfo25028 *info = &img->info2C;
         paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
@@ -1889,7 +1888,7 @@ extern "C" void func_00016250(s32 status, void *img_, void *self_) {
     Self16250 *self = (Self16250 *) self_;
     if (status == 0 && img != 0) {
         self->unk14 = 0;
-        ImgBuf25028 ibuf = _ZN3paf5Image8ToBufferEb(img, true);
+        paf::Image::ImageBuffer ibuf = ((paf::Image *)img)->ToBuffer(true);
 
         const ImgInfo25028 *info = &img->info2C;
         paf::Surface *surf = (paf::Surface *) ::operator new(0x78);

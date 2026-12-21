@@ -3527,7 +3527,11 @@ public:
     int SetClip(const paf::ImageRect &);
     int SetSubRect(const paf::ImageRect &);
 #endif
+#if FW_VERSION == 100
+    static Image *Open(void*, unsigned int, void*, paf::ImageFormat);
+#else
     static void Open(void*, unsigned int, void*, paf::ImageFormat);
+#endif
     static Image *Open(const char*, void*, ImageFormat, unsigned int, unsigned int);
     s32 Convert32();
     s32 Copy();
@@ -3541,7 +3545,11 @@ public:
 #endif
     int SetExtent(paf::ImageExtent const&, paf::OpResizeType);
     s32 Rotation90(int);
+#if FW_VERSION == 100
+    static Image *OpenGIM(void*, unsigned int);
+#else
     static void OpenGIM(void*, unsigned int);
+#endif
     paf::ImageExtent GetOriginalExtent() const;
 #if FW_VERSION == 100
     ImgStreamObj *stream;
@@ -5279,13 +5287,6 @@ void _ZN3paf4View8PageOpenEPvii(s32, s32, s32, s32);
 void _ZN3paf4View9PageCloseEPKc(struct Unk_scePaf_3481F595_0 *arg0, s32 arg1);
 s32 _ZN3paf4View9PageCloseEPv(s32, s32);
 void _ZN3paf4View9PlaySoundEPKc(struct Unk_scePaf_49CE42F7_0 *arg0, char* arg1);
-s32 _ZN3paf5Image12CopyWithEdgeEv(s32 arg0);
-s32 _ZN3paf5Image12GetErrorTypeEv(void);
-s32 _ZN3paf5Image13SetCancelFuncEPFbPvES1_(struct Unk_scePaf_87E5F9C7_0 *arg0, s32 arg1, s32 arg2);
-s32 _ZN3paf5Image4CopyEv(s32 arg0);
-s32 _ZN3paf5Image6MirrorEv(s32 arg0);
-void _ZN3paf5Image7OpenGIMEPvj(s32 arg0, s32 arg1);
-s32 _ZN3paf5Image9Convert32Ev(s32 arg0);
 void _ZN3paf5SleepEi(s32 arg0);
 s32 _ZN3paf6PhList10SetItemNumEi(void *self, s32);
 s32 _ZN3paf6PhList22HandleFocusSwitchEventEPNS_7PhEventE(struct Unk_func_0005D398_0 *arg0, struct Unk_func_0005D398_1 *arg1);

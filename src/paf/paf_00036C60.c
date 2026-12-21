@@ -108,7 +108,7 @@ paf::Image *paf::Image::Open(const char *path, void *buf, paf::ImageFormat fmt, 
     return r;
 }
 
-void paf::Image::Open(void *cxxp1, unsigned int cxxp2, void *cxxp3, paf::ImageFormat cxxp4) {
+paf::Image *paf::Image::Open(void *cxxp1, unsigned int cxxp2, void *cxxp3, paf::ImageFormat cxxp4) {
     s32 arg0 = (s32) cxxp1;
     s32 arg1 = (s32) cxxp2;
     s32 arg2 = (s32) cxxp3;
@@ -121,16 +121,16 @@ void paf::Image::Open(void *cxxp1, unsigned int cxxp2, void *cxxp3, paf::ImageFo
     temp_v0 = ((s32) operator new((unsigned int) (0x10)));
     func_00048064(temp_v0, arg0, arg1);
 #endif
-    func_00042800((s32) temp_v0, arg2, arg3);
+    return (paf::Image *)func_00042800((s32) temp_v0, arg2, arg3);
 }
 
-void paf::Image::OpenGIM(void* cxxp1, unsigned int cxxp2) {
+paf::Image *paf::Image::OpenGIM(void* cxxp1, unsigned int cxxp2) {
     s32 arg0 = (s32) cxxp1;
     s32 arg1 = (s32) cxxp2;
     void *temp_v0;
 
     temp_v0 = new Class_001270A0(arg0, arg1);
-    func_00042800((s32) temp_v0, 0, 4);
+    return (paf::Image *)func_00042800((s32) temp_v0, 0, 4);
 }
 
 #if FW_VERSION == 100

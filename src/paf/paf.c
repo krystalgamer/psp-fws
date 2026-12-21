@@ -4280,10 +4280,6 @@ void func_00034F6C(s32, s32, s32, void *, void **, u32 *);
 void func_0003FBFC(s32, s32, void **, u32 *);
 s32 func_00041A04(s32 *, s32, s32, s32, s32, s32);
 s32 func_0004222C(void *, u32, void *, s32);
-Img_A614 *_ZN3paf5Image4OpenEPvjS1_NS_11ImageFormatE(void *, u32, void *, s32);
-ImgBufPair_A614 _ZN3paf5Image8ToBufferEb(Img_A614 *, bool);
-ImgBufPair_A614 _ZN3paf5Image12ToCLUTBufferEb(Img_A614 *, bool);
-void _ZN3paf5ImageD1Ev(Img_A614 *);
 void _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(void *, paf::SurfacePool *, s32, s32, ImageMode, s32, bool, s32);
 s32 _ZN3paf7Surface4CopyEiPKv10ImageOrderi(void *, s32, const void *, s32, s32);
 s32 _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE(void *, const void *);
@@ -4322,7 +4318,7 @@ struct View_A614 {
 #define LOAD_IMG_BODY(self, img, tex) do { \
     ImgExt_A614 ext; ImgExt_A614 ext_tmp = (img)->GetExtent(); ext = ext_tmp; \
     ImgAttr_A614 *attr = &(img)->attr; \
-    ImgBufPair_A614 ib = _ZN3paf5Image8ToBufferEb((img), true); \
+    paf::Image::ImageBuffer ib = ((paf::Image *)(img))->ToBuffer(true); \
     u16 align = attr->align48; \
     void *mem = operator new(0x78); \
     ImageMode mode = attr->mode38; \
@@ -4334,29 +4330,29 @@ struct View_A614 {
     s32 order = attr->order3C; \
     s32 rowBytes = ((s32 (*)(void *, s32))_ZNK3paf11SurfaceBase13PixelsToBytesEi)(s, ext.w); \
     s32 pitch = ((rowBytes + align - 1) / align) * align; \
-    _ZN3paf7Surface4CopyEiPKv10ImageOrderi(s, 0, ib.buf, order, pitch); \
+    _ZN3paf7Surface4CopyEiPKv10ImageOrderi(s, 0, ib.a, order, pitch); \
     if ((u32)(attr->mode38 - 4) < 4) { \
-        ImgBufPair_A614 cb = _ZN3paf5Image12ToCLUTBufferEb((img), true); \
-        if (cb.buf != 0) { \
+        paf::Image::ImageBuffer cb = ((paf::Image *)(img))->ToCLUTBuffer(true); \
+        if (cb.a != 0) { \
             ClutRC_A614 clut(0); \
             switch ((img)->GetCLUTMode()) { \
             case 0: \
             case 1: \
             case 2: \
-                { void *cmem = operator new(0x28); _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(cmem, (self)->pool1B4, (img)->GetCLUTMode(), cb.size >> 1); clut = (Clut_A614 *)cmem; } \
+                { void *cmem = operator new(0x28); _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(cmem, (self)->pool1B4, (img)->GetCLUTMode(), (u32)cb.b >> 1); clut = (Clut_A614 *)cmem; } \
                 break; \
             case 3: \
-                { void *cmem = operator new(0x28); _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(cmem, (self)->pool1B4, (img)->GetCLUTMode(), cb.size >> 2); clut = (Clut_A614 *)cmem; } \
+                { void *cmem = operator new(0x28); _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(cmem, (self)->pool1B4, (img)->GetCLUTMode(), (u32)cb.b >> 2); clut = (Clut_A614 *)cmem; } \
                 break; \
             } \
             if (clut.ptr != 0) { \
-                _ZN3paf11SurfaceCLUT4CopyEPv(clut.ptr, cb.buf); \
+                _ZN3paf11SurfaceCLUT4CopyEPv(clut.ptr, cb.a); \
             } \
             _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE((tex).ptr, &clut); \
         } \
     } \
     if ((img) != 0) { \
-        _ZN3paf5ImageD1Ev((img)); \
+        ((paf::Image *)(img))->~Image(); \
         operator delete((img)); \
     } \
 } while (0)
@@ -4364,7 +4360,7 @@ struct View_A614 {
 #define LOAD_IMG_BODY5(self, img, tex) do { \
     ImgExt_A614 ext; ImgExt_A614 ext_tmp = (img)->GetExtent(); ext = ext_tmp; \
     ImgAttr_A614 *attr = &(img)->attr; \
-    ImgBufPair_A614 ib = _ZN3paf5Image8ToBufferEb((img), true); \
+    paf::Image::ImageBuffer ib = ((paf::Image *)(img))->ToBuffer(true); \
     u16 align = attr->align48; \
     void *mem = operator new(0x78); \
     ImageMode mode = attr->mode38; \
@@ -4376,21 +4372,21 @@ struct View_A614 {
     s32 order = attr->order3C; \
     s32 rowBytes = ((s32 (*)(void *, s32))_ZNK3paf11SurfaceBase13PixelsToBytesEi)(s, ext.w); \
     s32 pitch = ((rowBytes + align - 1) / align) * align; \
-    _ZN3paf7Surface4CopyEiPKv10ImageOrderi(s, 0, ib.buf, order, pitch); \
+    _ZN3paf7Surface4CopyEiPKv10ImageOrderi(s, 0, ib.a, order, pitch); \
     if ((u32)(attr->mode38 - 4) < 4) { \
-        ImgBufPair_A614 cb = _ZN3paf5Image12ToCLUTBufferEb((img), true); \
-        if (cb.buf != 0) { \
+        paf::Image::ImageBuffer cb = ((paf::Image *)(img))->ToCLUTBuffer(true); \
+        if (cb.a != 0) { \
             ClutRC_A614 clut(0); \
             switch ((img)->GetCLUTMode()) { \
             case 0: \
             case 1: \
             case 2: \
-                { void *cmem = operator new(0x28); _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(cmem, (self)->pool1B4, (img)->GetCLUTMode(), cb.size >> 1); clut = (Clut_A614 *)cmem; } \
-                if (clut.ptr != 0) _ZN3paf11SurfaceCLUT4CopyEPv(clut.ptr, cb.buf); \
+                { void *cmem = operator new(0x28); _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(cmem, (self)->pool1B4, (img)->GetCLUTMode(), (u32)cb.b >> 1); clut = (Clut_A614 *)cmem; } \
+                if (clut.ptr != 0) _ZN3paf11SurfaceCLUT4CopyEPv(clut.ptr, cb.a); \
                 break; \
             case 3: \
-                { void *cmem = operator new(0x28); _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(cmem, (self)->pool1B4, (img)->GetCLUTMode(), cb.size >> 2); clut = (Clut_A614 *)cmem; } \
-                if (clut.ptr != 0) _ZN3paf11SurfaceCLUT4CopyEPv(clut.ptr, cb.buf); \
+                { void *cmem = operator new(0x28); _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(cmem, (self)->pool1B4, (img)->GetCLUTMode(), (u32)cb.b >> 2); clut = (Clut_A614 *)cmem; } \
+                if (clut.ptr != 0) _ZN3paf11SurfaceCLUT4CopyEPv(clut.ptr, cb.a); \
                 break; \
             } \
  \
@@ -4398,7 +4394,7 @@ struct View_A614 {
         } \
     } \
     if ((img) != 0) { \
-        _ZN3paf5ImageD1Ev((img)); \
+        ((paf::Image *)(img))->~Image(); \
         operator delete((img)); \
     } \
 } while (0)
@@ -4439,7 +4435,7 @@ extern "C" paf::SurfaceRCPtr<paf::Surface> func_0000AA2C(const paf::View *self_v
     case 0:
     case 1:
     case 4: {
-        Img_A614 *img = _ZN3paf5Image4OpenEPvjS1_NS_11ImageFormatE(buf, size, 0, func_0000A9A8(data->fmt));
+        Img_A614 *img = (Img_A614 *)paf::Image::Open(buf, size, 0, (paf::ImageFormat)func_0000A9A8(data->fmt));
         LOAD_IMG_BODY(self, img, tex);
         break;
     }
@@ -4465,7 +4461,7 @@ extern "C" paf::SurfaceRCPtr<paf::Surface> func_0000AA2C(const paf::View *self_v
             gimBuf = buf;
             gimSize = size;
         }
-        Img_A614 *img = ((Img_A614 *(*)(void *, u32))_ZN3paf5Image7OpenGIMEPvj)(gimBuf, gimSize);
+        Img_A614 *img = (Img_A614 *)paf::Image::OpenGIM(gimBuf, gimSize);
         LOAD_IMG_BODY5(self, img, tex);
         break;
     }

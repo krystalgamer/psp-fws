@@ -5757,7 +5757,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000DAF4);
 
 #if FW_VERSION < 201
 #if FW_VERSION == 100
-namespace paf { class Image { public: ~Image(); }; }
 struct ArgB7C4 {
     s32 idx;
     u8 pad4[0x14];

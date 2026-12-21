@@ -1002,19 +1002,16 @@ void func_0001FDA8(void *arg0) {
     }
 }
 
-extern "C" void *q_Open(const char *p, void *a, s32 f, u32 b, u32 c) __asm__("_ZN3paf5Image4OpenEPKcPvNS_11ImageFormatEjj");
-extern "C" void q_SetExtent(void *o, s32 *e, s32 t) __asm__("_ZN3paf5Image9SetExtentERKNS_11ImageExtentENS_12OpResizeTypeE");
-extern "C" void q_Load(void *o, s32 b) __asm__("_ZN3paf5Image4LoadEb");
 extern "C" void *func_0001A300(const char *arg0, s32 w, s32 h) {
-    void *o = 0;
+    paf::Image *o = 0;
     if (arg0) {
-        o = q_Open(arg0, 0, 0, 0, 0);
+        o = paf::Image::Open(arg0, 0, (paf::ImageFormat)0, 0, 0);
         if (o) {
-            s32 e[2];
-            e[0] = w;
-            e[1] = h;
-            q_SetExtent(o, e, 0);
-            q_Load(o, 1);
+            paf::ImageExtent e;
+            e.w = w;
+            e.h = h;
+            o->SetExtent(e, (paf::OpResizeType)0);
+            o->Load(true);
         }
     }
     return o;
@@ -1076,7 +1073,6 @@ struct SurfRC1A384 {
     }
 };
 
-extern "C" Buf1A384 _ZN3paf5Image8ToBufferEb(void *, bool);
 extern "C" void _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
     void *, void *, int, int, ImageMode, ImageOrder, bool, int);
 extern "C" s32 _ZNK3paf11SurfaceBase13PixelsToBytesEi(const void *, int);
@@ -1103,7 +1099,7 @@ extern "C" SurfRC1A384 func_0001A384(void *view, Image1A384 *img) {
             ((void (*)(const char *)) sce_paf_private_printf)("Failed to allocate surface.\n");
             return res;
         }
-        Buf1A384 ibuf = _ZN3paf5Image8ToBufferEb(img, true);
+        paf::Image::ImageBuffer ibuf = ((paf::Image *)img)->ToBuffer(true);
         ImageOrder order = info->order;
         s32 pitch = _ZNK3paf11SurfaceBase13PixelsToBytesEi(res.ptr, img->GetSize().w);
         _ZN3paf7Surface4CopyEiPKv10ImageOrderi(s, 0, ibuf.ptr, order, pitch);
@@ -1126,7 +1122,6 @@ struct Img200C0 {
     u8 pad0[0x7C];
     s32 mode;
 };
-extern "C" Buf200C0 _ZN3paf5Image12ToCLUTBufferEb(Img200C0 *, bool);
 extern "C" void _ZN3paf12SurfaceRCPtrI11Rc_000202B8EC1EPS1_(void *, void *);
 extern "C" void _ZN3paf12SurfaceRCPtrI11Rc_000202B8EaSEPS1_(void *, void *);
 extern "C" void _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(void *, void *, s32, s32);
@@ -1152,7 +1147,7 @@ struct RCPtr200C0 {
 };
 
 extern "C" void func_000200C0(void *pool, void **surfPtr, Img200C0 *img) {
-    Buf200C0 buf = _ZN3paf5Image12ToCLUTBufferEb(img, true);
+    paf::Image::ImageBuffer buf = ((paf::Image *)img)->ToCLUTBuffer(true);
     if (buf.ptr == 0) return;
     RCPtr200C0 clut(0);
     switch (img->mode) {
