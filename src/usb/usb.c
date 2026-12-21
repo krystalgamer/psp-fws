@@ -7,7 +7,120 @@
 #include "k1.h"
 #include "usb_decls.h"
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_0000305C(void);
+extern char D_000095E4[];
+extern char D_00009630[];
+
+s32 sceUsbActivate(u32 pid) {
+    u32 timeout = 1000000;
+    u32 oldK1 = shiftK1Noreorder();
+    s32 ret;
+    s32 intr;
+
+    if (sceKernelIsIntrContext()) {
+        Kprintf(D_00009664);
+        setK1(oldK1);
+        return (s32)0x80020064;
+    }
+    ret = sceKernelWaitSema(g_usbbd.sema, 1, &timeout);
+    if (ret < 0) {
+        Kprintf(D_00009630, ret);
+        setK1(oldK1);
+        return ret;
+    }
+    if (g_usbbd.started == 0) {
+        Kprintf(D_00009608);
+        ret = (s32)0x80243007;
+        goto out;
+    }
+    {
+        u32 act = 0x200;
+        if (g_usbbd.actState == act) {
+            Kprintf(D_000095E4);
+            ret = (s32)0x80243001;
+            goto out;
+        }
+        if (g_usbbd.drivers == NULL) {
+            Kprintf("usbbd ERROR : no registered protocol driver\n");
+            ret = (s32)0x80243005;
+            goto out;
+        }
+        if (func_000006D4() < 0) {
+            ret = (s32)0x80243002;
+            goto out;
+        }
+        if (g_usbbd.numInterfaces > 8 || g_usbbd.numEndpoints > 9) {
+            Kprintf("usbbd ERROR : number of interfaces %d(max = %d) or\n number of endpoints %d(max = %d) is over limitation\n",
+                    g_usbbd.numInterfaces, 8, g_usbbd.numEndpoints, 9);
+            ret = (s32)0x80243003;
+            goto out;
+        }
+        if (func_0000073C() < 0) {
+            ret = (s32)0x80243002;
+            goto out;
+        }
+        func_000009AC();
+        if (func_000033F8() < 0) {
+            ret = (s32)0x80243004;
+            goto out;
+        }
+        if (func_00000A38(pid) != 0) {
+            ret = (s32)0x80243004;
+            goto out;
+        }
+        if (func_00001790() < 0) {
+            ret = (s32)0x80243004;
+            goto err_fpl;
+        }
+
+        {
+            SceUsbdDeviceReq *req = &g_usbbd.ep0Req;
+            req->endpoint = &g_usbbd.ep0;
+            req->isControlRequest = 1;
+            req->data = NULL;
+            req->size = 0;
+            req->onComplete = NULL;
+            req->next = NULL;
+            req->unpackedArg = NULL;
+            req->transmittedBytes = 0;
+            req->returnCode = 0;
+        }
+        ret = func_0000305C();
+        if (ret < 0) {
+            goto err_fpl180;
+        }
+
+        g_usbbd.actState = act;
+        func_00000688();
+        intr = sceKernelCpuSuspendIntr();
+        if (g_usbbd.cableState == 0x20 && g_usbbd.unkE4 == 0x10) {
+            func_00005B1C();
+        }
+        sceKernelCpuResumeIntr(intr);
+        sceKernelSignalSema(g_usbbd.sema, 1);
+        setK1(oldK1);
+        return 0;
+    }
+
+err_fpl180:
+    if (sceKernelDeleteFpl(g_usbbd.unk180) < 0)
+        Kprintf(D_00009520);
+err_fpl:
+    if (sceKernelDeleteFpl(g_usbbd.unk174) < 0)
+        Kprintf(D_00009550);
+    if (sceKernelDeleteFpl(g_usbbd.unk178) < 0)
+        Kprintf(D_00009584);
+    if (g_usbbd.unk100 != NULL) {
+        if (sceKernelDeleteFpl(g_usbbd.unk17C) < 0)
+            Kprintf(D_000095B4);
+    }
+out:
+    sceKernelSignalSema(g_usbbd.sema, 1);
+    setK1(oldK1);
+    return ret;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usb", sceUsbActivate);
 #else
 INCLUDE_ASM("nonmatchings/usb", sceUsbActivateWithCharging);
