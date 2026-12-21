@@ -3976,7 +3976,10 @@ struct Stbl498A4 {
     u8 pad5C[0x10];
     u8 stsc[0x10];      /* +0x6C */
     u32 stscCnt;        /* +0x7C */
-    u8 pad80[0x10];
+    u32 pad80;          /* +0x80 */
+    u32 stscIdx;        /* +0x84 */
+    u32 stscSample;     /* +0x88 */
+    u32 pad8C;          /* +0x8C */
     u32 stszSize;       /* +0x90 */
     u32 stszType;       /* +0x94 */
     u8 pad98[0x8];
@@ -4262,7 +4265,7 @@ struct Obj4A140 {
     u8 padA4[0x64];
     Sub4A140 *m108;
 };
-extern "C" s32 func_0004B068(...);
+extern "C" s32 func_0004B068(s32, u32, u32 *, u32 *);
 
 extern "C" s32 func_0004A140(s32 arg0) {
     Obj4A140 *self = (Obj4A140 *)arg0;
@@ -4277,7 +4280,7 @@ extern "C" s32 func_0004A140(s32 arg0) {
         if (sub->m14 == sub->m00 + self->mA0) {
             count = sub->m20;
         } else {
-            func_0004B068(self, sub->m14, &sp0, &sp4);
+            func_0004B068((s32)self, sub->m14, &sp0, &sp4);
             count = 0;
             for (u32 i = 0; i < self->m108->m20; i++) {
                 func_0005CFDC(self->m108->m1C, i, 0, (s32)&sp4);
@@ -4717,7 +4720,87 @@ extern "C" s32 func_0004AB74(s32 self, u32 idx, s32 a2, s32 a3) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004AB74);
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" s32 func_0004AC04(s32 self_in, u32 chunk, s32 *outSample, s32 *outCount, s32 *outDesc) {
+    Stbl498A4 *self = (Stbl498A4 *)self_in;
+    if (chunk >= self->f108->f4 + self->stcoCnt || chunk < self->f108->f4) {
+        return 0x100E;
+    }
+    if (self->stscCnt == 0) {
+        return 0x100E;
+    }
+    if (self->stscIdx == 0) {
+        self->stscSample = self->f108->f0;
+    }
+    u32 first;
+    u32 nextFirst;
+    u32 curFirst = func_0004B538((s32)self->stsc, self->stscIdx, 0) - 1;
+    if (chunk < curFirst) {
+        if (chunk - self->f108->f4 < curFirst - chunk) {
+            self->stscIdx = 0;
+            self->stscSample = self->f108->f0;
+        }
+    } else if (curFirst < chunk) {
+        if (self->stscIdx != self->stscCnt - 1) {
+            if ((self->f108->f4 + self->stcoCnt) - chunk < chunk - curFirst) {
+                self->stscIdx = self->stscCnt - 1;
+                nextFirst = self->f108->f4 + self->stcoCnt + 1;
+                first = func_0004B538((s32)self->stsc, self->stscIdx, 0);
+                u32 lastSpc = func_0004B538((s32)self->stsc, self->stscCnt - 1, 1);
+                self->stscSample = (self->f108->f0 + self->fA0) - (nextFirst - first) * lastSpc;
+            }
+        }
+    }
+    curFirst = func_0004B538((s32)self->stsc, self->stscIdx, 0) - 1;
+    u32 sample;
+    u32 i;
+    if (chunk >= curFirst) {
+        first = curFirst;
+        i = self->stscIdx;
+        sample = self->stscSample;
+        for (; i < self->stscCnt; i++) {
+            if (i == self->stscCnt - 1) {
+                nextFirst = self->f108->f4 + self->stcoCnt;
+            } else {
+                nextFirst = func_0004B538((s32)self->stsc, i + 1, 0) - 1;
+            }
+            u32 spc = func_0004B538((s32)self->stsc, i, 1);
+            if (chunk < nextFirst) {
+                *outSample = sample + (chunk - first) * spc;
+                *outCount = spc;
+                *outDesc = func_0004B538((s32)self->stsc, i, 2);
+                self->stscIdx = i;
+                self->stscSample = sample;
+                return 0;
+            }
+            sample += (nextFirst - first) * spc;
+            first = nextFirst;
+        }
+        return 0x2003;
+    } else {
+        first = curFirst;
+        sample = self->stscSample;
+        for (i = 0; i < self->stscIdx; i++) {
+            u32 idx = (self->stscIdx - i) - 1;
+            nextFirst = func_0004B538((s32)self->stsc, idx, 0) - 1;
+            u32 spc = func_0004B538((s32)self->stsc, idx, 1);
+            sample -= (first - nextFirst) * spc;
+            first = nextFirst;
+            if (chunk >= nextFirst) {
+                *outSample = sample + (chunk - nextFirst) * spc;
+                *outCount = spc;
+                *outDesc = func_0004B538((s32)self->stsc, idx, 2);
+                self->stscIdx = idx;
+                self->stscSample = sample;
+                return 0;
+            }
+        }
+    }
+    return 0x2003;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004AC04);
 #endif
 
@@ -4739,16 +4822,15 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004AF50);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0004B068(...);
 struct O4AFE0 { u8 pad[0x34]; u32 f34; };
 
 extern "C" s32 func_0004AFE0(s32 self, u32 idx, s32 a2, s32 a3) {
     O4AFE0 *o = *(O4AFE0 **) (self + 0x108);
-    s32 sp0;
+    u32 sp0;
     if (o == 0) return 7;
     if (idx < o->f34) return 0x2009;
     if (func_0004BE54(self, idx, a3) != 0) return 0x2009;
-    return func_0004B068(self, idx, a2, &sp0);
+    return func_0004B068(self, idx, (u32 *)a2, &sp0);
 }
 #endif
 
