@@ -4279,11 +4279,6 @@ void func_00034F6C(s32, s32, s32, void *, void **, u32 *);
 void func_0003FBFC(s32, s32, void **, u32 *);
 s32 func_00041A04(s32 *, s32, s32, s32, s32, s32);
 s32 func_0004222C(void *, u32, void *, s32);
-void _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(void *, paf::SurfacePool *, s32, s32, ImageMode, s32, bool, s32);
-s32 _ZN3paf7Surface4CopyEiPKv10ImageOrderi(void *, s32, const void *, s32, s32);
-s32 _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE(void *, const void *);
-void _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(void *, void *, s32, s32);
-void _ZN3paf11SurfaceCLUT4CopyEPv(void *, void *);
 }
 
 struct ClutRC_A614 {
@@ -4322,14 +4317,14 @@ struct View_A614 {
     void *mem = operator new(0x78); \
     ImageMode mode = attr->mode38; \
     ImgBufExt_A614 bext = (img)->GetBufExt(); \
-    _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi( \
-        mem, (self)->pool1B4, ext.w, ext.h, mode, 2, false, bext.h); \
+    new (mem) paf::Surface( \
+        (self)->pool1B4, ext.w, ext.h, mode, (ImageOrder)2, false, bext.h); \
     ((void (*)(void *, paf::Surface *))func_0000C8BC)(&(tex), (paf::Surface *)mem); \
     paf::Surface *s = (tex).ptr; \
     s32 order = attr->order3C; \
-    s32 rowBytes = ((s32 (*)(void *, s32))_ZNK3paf11SurfaceBase13PixelsToBytesEi)(s, ext.w); \
+    s32 rowBytes = s->PixelsToBytes(ext.w); \
     s32 pitch = ((rowBytes + align - 1) / align) * align; \
-    _ZN3paf7Surface4CopyEiPKv10ImageOrderi(s, 0, ib.a, order, pitch); \
+    s->Copy(0, ib.a, (ImageOrder)order, pitch); \
     if ((u32)(attr->mode38 - 4) < 4) { \
         paf::Image::ImageBuffer cb = ((paf::Image *)(img))->ToCLUTBuffer(true); \
         if (cb.a != 0) { \
@@ -4338,16 +4333,16 @@ struct View_A614 {
             case 0: \
             case 1: \
             case 2: \
-                { void *cmem = operator new(0x28); _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(cmem, (self)->pool1B4, (img)->GetCLUTMode(), (u32)cb.b >> 1); clut = (Clut_A614 *)cmem; } \
+                { void *cmem = operator new(0x28); new (cmem) paf::SurfaceCLUT((self)->pool1B4, (ImageMode)(img)->GetCLUTMode(), (u32)cb.b >> 1); clut = (Clut_A614 *)cmem; } \
                 break; \
             case 3: \
-                { void *cmem = operator new(0x28); _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(cmem, (self)->pool1B4, (img)->GetCLUTMode(), (u32)cb.b >> 2); clut = (Clut_A614 *)cmem; } \
+                { void *cmem = operator new(0x28); new (cmem) paf::SurfaceCLUT((self)->pool1B4, (ImageMode)(img)->GetCLUTMode(), (u32)cb.b >> 2); clut = (Clut_A614 *)cmem; } \
                 break; \
             } \
             if (clut.ptr != 0) { \
-                _ZN3paf11SurfaceCLUT4CopyEPv(clut.ptr, cb.a); \
+                ((paf::SurfaceCLUT *)clut.ptr)->Copy(cb.a); \
             } \
-            _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE((tex).ptr, &clut); \
+            (tex).ptr->AttachCLUT(*(const paf::SurfaceRCPtr<paf::SurfaceCLUT> *)&clut); \
         } \
     } \
     if ((img) != 0) { \
@@ -4364,14 +4359,14 @@ struct View_A614 {
     void *mem = operator new(0x78); \
     ImageMode mode = attr->mode38; \
     ImgBufExt_A614 bext = (img)->GetBufExt(); \
-    _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi( \
-        mem, (self)->pool1B4, ext.w, ext.h, mode, 2, false, bext.h); \
+    new (mem) paf::Surface( \
+        (self)->pool1B4, ext.w, ext.h, mode, (ImageOrder)2, false, bext.h); \
     ((void (*)(void *, paf::Surface *))func_0000C8BC)(&(tex), (paf::Surface *)mem); \
     paf::Surface *s = (tex).ptr; \
     s32 order = attr->order3C; \
-    s32 rowBytes = ((s32 (*)(void *, s32))_ZNK3paf11SurfaceBase13PixelsToBytesEi)(s, ext.w); \
+    s32 rowBytes = s->PixelsToBytes(ext.w); \
     s32 pitch = ((rowBytes + align - 1) / align) * align; \
-    _ZN3paf7Surface4CopyEiPKv10ImageOrderi(s, 0, ib.a, order, pitch); \
+    s->Copy(0, ib.a, (ImageOrder)order, pitch); \
     if ((u32)(attr->mode38 - 4) < 4) { \
         paf::Image::ImageBuffer cb = ((paf::Image *)(img))->ToCLUTBuffer(true); \
         if (cb.a != 0) { \
@@ -4380,16 +4375,16 @@ struct View_A614 {
             case 0: \
             case 1: \
             case 2: \
-                { void *cmem = operator new(0x28); _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(cmem, (self)->pool1B4, (img)->GetCLUTMode(), (u32)cb.b >> 1); clut = (Clut_A614 *)cmem; } \
-                if (clut.ptr != 0) _ZN3paf11SurfaceCLUT4CopyEPv(clut.ptr, cb.a); \
+                { void *cmem = operator new(0x28); new (cmem) paf::SurfaceCLUT((self)->pool1B4, (ImageMode)(img)->GetCLUTMode(), (u32)cb.b >> 1); clut = (Clut_A614 *)cmem; } \
+                if (clut.ptr != 0) ((paf::SurfaceCLUT *)clut.ptr)->Copy(cb.a); \
                 break; \
             case 3: \
-                { void *cmem = operator new(0x28); _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(cmem, (self)->pool1B4, (img)->GetCLUTMode(), (u32)cb.b >> 2); clut = (Clut_A614 *)cmem; } \
-                if (clut.ptr != 0) _ZN3paf11SurfaceCLUT4CopyEPv(clut.ptr, cb.a); \
+                { void *cmem = operator new(0x28); new (cmem) paf::SurfaceCLUT((self)->pool1B4, (ImageMode)(img)->GetCLUTMode(), (u32)cb.b >> 2); clut = (Clut_A614 *)cmem; } \
+                if (clut.ptr != 0) ((paf::SurfaceCLUT *)clut.ptr)->Copy(cb.a); \
                 break; \
             } \
  \
-            _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE((tex).ptr, &clut); \
+            (tex).ptr->AttachCLUT(*(const paf::SurfaceRCPtr<paf::SurfaceCLUT> *)&clut); \
         } \
     } \
     if ((img) != 0) { \

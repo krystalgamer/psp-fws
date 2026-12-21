@@ -42,10 +42,6 @@ struct ImageSub2C {
     ImageMode mode;
     ImageOrder order;
 };
-class SurfaceBase {
-public:
-    s32 PixelsToBytes(int) const;
-};
 struct ImageBuf {
     const void *data;
     s32 size;
@@ -67,7 +63,6 @@ public:
 }
 
 extern "C" {
-s32 _ZN3paf7Surface11GetPageSizeEii9ImageMode10ImageOrder(s32, s32, ImageMode, ImageOrder);
 void scePaf_891B7F7F(paf::Image *);
 s32 func_000163DC(s32, s32);
 void func_000195E0(s32);
@@ -225,7 +220,7 @@ extern "C" V16_15C1C func_00015C1C(s32 self_, s32 item_, s32 flag_, void *job, s
 
                 if (buf.data != NULL) {
                     ImageMode m = img->sub2c.mode;
-                    err = _ZN3paf7Surface11GetPageSizeEii9ImageMode10ImageOrder(ext.w, ext.h, m, (ImageOrder)2);
+                    err = paf::Surface::GetPageSize(ext.w, ext.h, m, (ImageOrder)2);
                 } else {
                     if (Job_isCanceled((s32)job) != 0) {
                         err = 0;

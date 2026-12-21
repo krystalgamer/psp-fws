@@ -419,10 +419,6 @@ public:
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
-class SurfaceBase {
-public:
-    int PixelsToBytes(int) const;
-};
 struct ImageBuffer {
     void *pixels;
     s32 unk4;

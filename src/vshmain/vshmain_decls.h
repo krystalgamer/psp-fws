@@ -1411,10 +1411,6 @@ struct ImageAttr {
     u8 pad2[0x8];
     u16 align;         /* +0x48 */
 };
-class SurfaceBase {
-public:
-    int PixelsToBytes(int) const;
-};
 class Image {
 public:
     ~Image();

@@ -856,7 +856,6 @@ extern "C" void func_0011BEFC(void *p) {
 
 extern "C" s32 func_0011D1FC(void *, s32, s32);
 extern "C" s32 func_0011D414(void *, const paf::SurfaceRCPtr<paf::Surface> &);
-extern "C" void _ZN3paf7SurfaceC1Eii9ImageMode10ImageOrderbiPvi(void *, s32, s32, s32, s32, bool, s32, void *, s32);
 
 static inline __attribute__((always_inline)) void init_C2A6C(u8 *self, s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 unk78) {
     func_0011C7C0(self, w, h, mode, 1, 1, numBuf, 0, 0);
@@ -866,7 +865,7 @@ static inline __attribute__((always_inline)) void init_C2A6C(u8 *self, s32 w, s3
         func_0011D1FC(self, 1, 1);
     }
     void *surf = operator new(0x78);
-    _ZN3paf7SurfaceC1Eii9ImageMode10ImageOrderbiPvi(surf, w, h, depthMode, 1, true, 1, 0, 0);
+    new (surf) paf::Surface(w, h, (ImageMode)depthMode, (ImageOrder)1, true, 1, 0, 0);
     func_0011D414(self, paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)surf));
 }
 

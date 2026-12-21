@@ -199,18 +199,6 @@ struct C868Obj {
 namespace paf {
 enum ImageFormat {};
 
-class SurfaceBase {
-public:
-    s32 PixelsToBytes(int) const;
-};
-
-class SurfaceCLUT {
-public:
-    u8 pad[0x28];
-    SurfaceCLUT(SurfacePool *, ImageMode, int);
-    int Copy(void *);
-};
-
 class Image {
 public:
     u8 pad0[4];

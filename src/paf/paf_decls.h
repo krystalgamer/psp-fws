@@ -669,22 +669,6 @@ struct PhWidgetFade {
     s32 unk18;
     bool flag;
 };
-namespace paf {
-/* colour lookup table surface (layout checked for 1.00 only) */
-class SurfaceCLUT {
-public:
-    virtual ~SurfaceCLUT();
-    static void *operator new(unsigned int);
-    s32 refCount;       /* 0x04 */
-    u8 unk8[4];
-    int Copy(void*);
-    s32 bitsPerEntry;   /* 0x0C: log2 */
-    u8 unk10[0x18 - 0x10];
-    s32 count;          /* 0x18 */
-    s32 unk1C;
-    void *data;         /* 0x20 */
-};
-}
 /* the comparator object passed to paf's map constructors */
 struct PafLess {
     PafLess() {}
@@ -1169,12 +1153,6 @@ public:
     void SetOtherLabelAlpha(float, float, float);
     void FocusOut(float);
     int CreateExtendedItemPtr(int);
-};
-}
-namespace paf {
-class SurfaceBase {
-public:
-    s32 PixelsToBytes(int) const;
 };
 }
 namespace paf {
@@ -7460,7 +7438,6 @@ s32 _ZNK11PSJSContext11GetUserDataEv(void **arg0);
 #if FW_VERSION == 100
 float _ZNK3paf11PhLabelText12GetTextWidthEv(void *arg0);
 #endif
-s32 _ZNK3paf11SurfaceBase13PixelsToBytesEi(struct Unk_scePaf_08DD2D50_0 *arg0, s32 arg1);
 void _ZNK3paf6PhText12GetFirstLineEv(struct Unk_scePaf_FA758B05_0 *arg0);
 s32 _ZNK3paf6PhText12GetLineCountEv(struct Unk_scePaf_FA87D725_0 *arg0);
 s32 _ZNK3paf6PhText13GetCurrentPosEv(struct Unk_scePaf_409E25A3_0 *arg0);
