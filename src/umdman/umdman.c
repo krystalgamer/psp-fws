@@ -2532,7 +2532,102 @@ s32 func_00004084(u32 driveNo) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/umdman", func_000041E0);
+s32 func_000041E0(void) {
+    SceUmdDrive *drv;
+    s8 unit = -1;
+    s32 ret = 0;
+
+    sceKernelWaitSema(D_0000EB40, 1, NULL);
+    if (func_00001968() == 1) {
+        set_umd_err_3188(0);
+        goto cleanup;
+    }
+    drv = sceUmdManStart(0);
+    if (drv == NULL) {
+        ret = 0x8021100B;
+        set_umd_err_3188(ret);
+        goto cleanup;
+    }
+    sceAtaScanDevice(drv->ataDrive);
+    sceAtaSelectDevice(drv->ataDrive->driveId);
+    ret = sceUmdManSPKStartStep0();
+    if (ret != 0) {
+        set_umd_err_3188(0xC021A007);
+        goto cleanup;
+    }
+    sceAta_driver_C144826E(sceUmdManRandTranslationReply);
+    drv = sceUmdManGetUmdDrive(0);
+    ret = func_00003800(0);
+    if (ret != 0) {
+        set_umd_err_3188(ret);
+        goto cleanup;
+    }
+    sceUmdManLPNSetVersion(drv);
+    func_000019DC(1);
+    unit = drv->ataDrive->driveId;
+    sceAtaClearDriveStat(unit, 0x10);
+    sceAtaSetDriveStat(unit, 0x40);
+    sceAtaSetIntrFlag(1);
+    if (func_0000222C() != 0) {
+        ((u32 *)drv)[4] = 0x10;
+        ((u32 *)drv)[3] = 0x20;
+        while (sceUmdManLPNAssertWakeup() != 0) {
+        }
+    } else {
+        ((u32 *)drv)[4] = 0x20;
+        ret = 0x802110A0;
+        set_umd_err_3188(ret);
+        while (sceUmdManLPNNegateWakeup() != 0) {
+        }
+        goto cleanup;
+    }
+    if (((u32 *)drv)[4] == 0x20) {
+        ret = 0x802110A0;
+        set_umd_err_3188(ret);
+        goto cleanup;
+    }
+    ret = func_00003994();
+    if (ret != 0) {
+        set_umd_err_3188(ret);
+        goto cleanup;
+    }
+    ret = sceUmdManSPKStartStep1();
+    if (ret != 0) {
+        set_umd_err_3188(ret);
+        goto cleanup;
+    }
+    ret = sceUmdManSPKStartStep2();
+    if (ret != 0) {
+        set_umd_err_3188(ret);
+        goto cleanup;
+    }
+    ret = sceUmdManSPKStartStep3();
+    if (ret != 0) {
+        set_umd_err_3188(ret);
+        goto cleanup;
+    }
+    ret = sceUmdManSPKStartStep4(sceUmdManGetUmdDrive(0), 0, 2, 1, 0x16, 0);
+    if (ret != 0) {
+        set_umd_err_3188(ret);
+        goto cleanup;
+    }
+    ret = sceUmdManSPKStartStep5();
+    if (ret != 0) {
+        set_umd_err_3188(ret);
+        goto cleanup;
+    }
+    func_00002D1C();
+    ret = func_00001564(sceUmdManGetUmdDrive(0));
+    set_umd_err_3188(ret);
+    func_000019DC(1);
+
+cleanup:
+    sceAtaClearDriveStat(unit, 0x40);
+    sceAtaSetDriveStat(unit, 0x10);
+    sceUmdMan_driver_7E2A680C(2);
+    sceKernelSignalSema(D_0000EB40, 1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150
