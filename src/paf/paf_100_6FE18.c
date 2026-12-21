@@ -352,7 +352,29 @@ void func_000C9810(char *p) {
     ((void(*)(char *))func_0000C450)(p + 0xA0);
 }
 
+#if FW_VERSION == 100
+struct Vec_C9898 {
+    s32 *items;
+    s32 count;
+    inline s32 size() const { return count; }
+    inline s32 &operator[](s32 i) { return items[i]; }
+};
+struct Obj_C9898 {
+    u8 pad[0xB8];
+    Vec_C9898 vec;
+};
+extern "C" s32 func_000C9898(char *self_, s32 target) {
+    Obj_C9898 *self = (Obj_C9898 *)self_;
+    for (s32 i = 0; i < self->vec.size(); i++) {
+        if (self->vec[i] == target) {
+            return i;
+        }
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_6FE18", func_000C9898);
+#endif
 
 extern "C" int func_000C98D8(void *, void *);
 

@@ -342,7 +342,29 @@ extern "C" void func_00045110(char *o) {
     ((void(*)(char *))func_0000A8F8)(o + 0xA0);
 }
 
+#if FW_VERSION == 100
+struct Vec_45198 {
+    s32 *items;
+    s32 count;
+    inline s32 size() const { return count; }
+    inline s32 &operator[](s32 i) { return items[i]; }
+};
+struct Obj_45198 {
+    u8 pad[0xB8];
+    Vec_45198 vec;
+};
+extern "C" s32 func_00045198(char *self_, s32 target) {
+    Obj_45198 *self = (Obj_45198 *)self_;
+    for (s32 i = 0; i < self->vec.size(); i++) {
+        if (self->vec[i] == target) {
+            return i;
+        }
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_5BD9C", func_00045198);
+#endif
 
 struct T_000451D8; struct W_000451D8;
 extern "C" void func_000451D8_s92(char *o, void *a) __asm__("func_000451D8");
