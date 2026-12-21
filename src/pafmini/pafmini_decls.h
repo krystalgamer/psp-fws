@@ -8757,7 +8757,7 @@ void func_0001A8B8(void *, s32, s32, s32, s32, s32);
 void func_00039788(void *, s32, s32, s32, s32, s32);
 #endif
 #if (FW_VERSION == 100)
-int func_0003A7E0(void *, float);
+s32 func_0003A7E0(void *, s32, s32, s32, u8 *, u8 *, float (*)(float), float);
 #endif
 #if (FW_VERSION == 100)
 float func_0003A56C(float);
