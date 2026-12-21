@@ -1036,13 +1036,6 @@ extern "C" float func_0002F194(void) {
     return (float) sce_paf_private_rand() / 32767.0f;
 }
 
-INCLUDE_RODATA("nonmatchings/pafmini_02C5D0", D_000FF1A0);
-
-INCLUDE_RODATA("nonmatchings/pafmini_02C5D0", D_000FF1A4);
-
-INCLUDE_RODATA("nonmatchings/pafmini_02C5D0", D_000FF1A8);
-
-INCLUDE_RODATA("nonmatchings/pafmini_02C5D0", D_000FF1AC);
 
 extern "C" unsigned short *func_0002F1C4(const char *s) {
     int n = sce_paf_private_strlen(s) + 1;
@@ -1059,13 +1052,204 @@ extern "C" char *func_0002F22C(u16 *s) {
     return d;
 }
 
+extern const char s_fmt_2F294[];
+
 extern "C" void func_0002F294(s32 arg0) {
     char *s = func_0002F22C((u16 *) arg0);
-    sce_paf_private_printf("%s", s);
+    sce_paf_private_printf(s_fmt_2F294, s);
     ::PSJS_Free(s);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002F2D0);
+extern "C" float D_0010E0D0[];
+extern "C" u32 D_0010E204[];
+#define PUTC_2F2D0(c) do { if (pos < bufSize) buf[pos++] = (c); } while (0)
+extern "C" void func_0002F2D0(u8 *buf, int bufSize, float val) {
+    union {
+        float f;
+        u32 u;
+    } fb;
+    fb.f = val;
+    u32 bits = fb.u;
+
+    u32 pos = 0;
+    if (bufSize == 0) {
+        return;
+    }
+    bufSize--;
+    if ((bits & 0x7FFFFFFF) == 0) {
+        PUTC_2F2D0('0');
+    } else if ((bits & 0x7F800000) == 0x7F800000) {
+        if ((bits & 0x7FFFFF) == 0) {
+            if ((s32)bits < 0) {
+                PUTC_2F2D0('-');
+            }
+            PUTC_2F2D0('I');
+            PUTC_2F2D0('n');
+            PUTC_2F2D0('f');
+            PUTC_2F2D0('i');
+            PUTC_2F2D0('n');
+            PUTC_2F2D0('i');
+            PUTC_2F2D0('t');
+            PUTC_2F2D0('y');
+        } else {
+            PUTC_2F2D0('N');
+            PUTC_2F2D0('a');
+            PUTC_2F2D0('N');
+        }
+    } else {
+        if ((s32)bits < 0) {
+            val = -val;
+            PUTC_2F2D0('-');
+        }
+
+        int exp;
+        if ((bits & 0x7F800000) != 0) {
+            exp = 38;
+            if (val < D_0010E0D0[76]) {
+                int lo = 0;
+                int hi = 76;
+                do {
+                    int mid = (hi + lo) >> 1;
+                    if (val < D_0010E0D0[mid]) {
+                        hi = mid;
+                    } else {
+                        lo = mid;
+                    }
+                } while (hi - lo >= 2);
+                exp = lo - 38;
+            }
+            val /= D_0010E0D0[exp + 38];
+            val *= 1000000.0f;
+            exp -= 6;
+        } else {
+            u32 mant = bits & 0x7FFFFF;
+            float v = (float)mant * 1.401298523f;
+            int lo = 38;
+            int hi = 45;
+            do {
+                int mid = (hi + lo) >> 1;
+                if (v < D_0010E0D0[mid]) {
+                    hi = mid;
+                } else {
+                    lo = mid;
+                }
+            } while (hi - lo >= 2);
+            val = v * D_0010E0D0[82 - lo];
+            exp = lo - 89;
+        }
+
+        u32 n = (u32)(val + 0.5f);
+        while (n > 9999999) {
+            n = (n + 5) / 10;
+            exp++;
+        }
+        while (n <= 999999) {
+            n *= 10;
+            exp--;
+        }
+        while (n % 10 == 0) {
+            n /= 10;
+            exp++;
+        }
+
+        u32 orig = n;
+        int k = 0;
+        while (n != 0) {
+            n /= 10;
+            k++;
+        }
+
+        int d = exp + k;
+        u32 div = D_0010E204[k];
+        if (d >= k && d <= 21) {
+            for (int i = k; i > 0; i--) {
+                u32 q = orig / div;
+                PUTC_2F2D0('0' + q);
+                orig -= q * div;
+                div /= 10;
+            }
+            for (int i = d - k; i > 0; i--) {
+                PUTC_2F2D0('0');
+            }
+        } else if (d >= 1 && d <= 21) {
+            for (int i = d; i > 0; i--) {
+                u32 q = orig / div;
+                PUTC_2F2D0('0' + q);
+                orig -= q * div;
+                div /= 10;
+            }
+            PUTC_2F2D0('.');
+            for (int i = k - d; i > 0; i--) {
+                u32 q = orig / div;
+                PUTC_2F2D0('0' + q);
+                orig -= q * div;
+                div /= 10;
+            }
+        } else if (d >= -5 && d <= 0) {
+            PUTC_2F2D0('0');
+            PUTC_2F2D0('.');
+            for (int i = -d; i > 0; i--) {
+                PUTC_2F2D0('0');
+            }
+            for (int i = k; i > 0; i--) {
+                u32 q = orig / div;
+                PUTC_2F2D0('0' + q);
+                orig -= q * div;
+                div /= 10;
+            }
+        } else if (k == 1) {
+            PUTC_2F2D0('0' + orig);
+            PUTC_2F2D0('e');
+            d = exp;
+            if (d >= 0) {
+                PUTC_2F2D0('+');
+            } else {
+                PUTC_2F2D0('-');
+                d = -d;
+            }
+            if (d < 10) {
+                PUTC_2F2D0('0' + d);
+            } else {
+                int q = d / 10;
+                PUTC_2F2D0('0' + q);
+                d -= q * 10;
+                PUTC_2F2D0('0' + d);
+            }
+        } else {
+            int q = orig / div;
+            PUTC_2F2D0('0' + q);
+            orig -= q * div;
+            div /= 10;
+            PUTC_2F2D0('.');
+            for (int i = k - 1; i > 0; i--) {
+                q = orig / div;
+                PUTC_2F2D0('0' + q);
+                orig -= q * div;
+                div /= 10;
+            }
+            PUTC_2F2D0('e');
+            d = d - 1;
+            if (d >= 0) {
+                PUTC_2F2D0('+');
+            } else {
+                PUTC_2F2D0('-');
+                d = -d;
+            }
+            if (d < 10) {
+                PUTC_2F2D0('0' + d);
+            } else {
+                q = d / 10;
+                PUTC_2F2D0('0' + q);
+                d -= q * 10;
+                PUTC_2F2D0('0' + d);
+            }
+        }
+    }
+    buf[pos] = '\0';
+}
+#undef PUTC_2F2D0
+
+const char s_fmt_2F294[] = "%s";
 
 void *PSJS_Malloc(unsigned int size) {
     return func_0002767C(size);
