@@ -297,3 +297,4 @@ on_spin_down = func_0005C460;
 on_spin_focus_in = func_0005C4D4;
 on_spin_focus_out = func_0005C55C;
 on_spin_change = func_0005C5C8;
+_ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1ERKS2_ = func_0000A8D8;
