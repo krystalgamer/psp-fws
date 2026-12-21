@@ -403,7 +403,29 @@ INCLUDE_RODATA("nonmatchings/pafmini_063E00", D_000D7D38);
 
 INCLUDE_RODATA("nonmatchings/pafmini_063E00", D_00104BB4);
 
+#if FW_VERSION == 100
+struct Font_D1F58 {
+    u8 pad0[0xC];
+    float f0C;
+    float f10;
+    float f14;
+    float f18;
+    float f1C;
+};
+extern "C" void func_0004D818(void *self_, u32 x, u32 y, u32 w, u32 h, float scale) {
+    Font_D1F58 *self = (Font_D1F58 *)self_;
+    x = x + ((w + 0x3F) >> 6) - 1;
+    y = y + ((h + 0x3F) >> 6) - 1;
+    self->f0C = (float)x * scale;
+    self->f10 = (float)y * scale;
+    self->f14 = 1.0f;
+    float inv = 1.0f / (float)(y + 2);
+    self->f18 = inv;
+    self->f1C = 1.0f - (inv + inv);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_0004D818);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_000648F8);
 
@@ -775,7 +797,6 @@ INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00065258);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0004D818(void *, s32, s32, s32, s32, float);
 extern "C" void func_0004E470(s32 **self, s32 a, s32 b) {
     u8 *cfg = (u8 *) **self + 0x40;
     float v = *(float *) (cfg + 0x14);
