@@ -6333,9 +6333,15 @@ s32 func_000412A0(void *arg0);
 void func_0004175C(void *arg0, float fparg0);
 #endif
 void func_0004177C(struct Unk_func_0004177C_0 *arg0, struct Unk_func_0004177C_1 *arg1);
+#if FW_VERSION != 100 || !defined(PAFMINI_0346A8C_OWN)
 s32 func_000417AC(s32);
+#endif
 s32 func_00041838(s32, s32);
+#if FW_VERSION != 100
 s32 func_00041A98(s32);
+#else
+void func_00041A98(s32);
+#endif
 #ifdef __cplusplus
 M2C_UNK func_00041BE0(...);
 #endif
@@ -6344,11 +6350,17 @@ float func_00041E00(float arg0);
 s32 func_00041E6C(s32 arg0);
 s32 func_00041E8C(s32);
 s32 func_00042048(void *arg0);
+#if FW_VERSION != 100 || !defined(PAFMINI_0346A8C_OWN)
 M2C_UNK func_00042054(M2C_UNK, M2C_UNK);
+#endif
 void func_00042100(void);
 void func_00042120(void);
 s32 *func_00042140(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
+#if FW_VERSION != 100
 void func_000421A8(s32 arg0, s32 arg1);
+#else
+void func_000421A8(void *t, const char *s);
+#endif
 s32 func_000421EC(M2C_UNK, M2C_UNK);
 M2C_UNK func_000423B4(s32, void *);
 void func_00042A08(s32 *arg0);
@@ -6419,17 +6431,25 @@ void func_00048DF8(struct Unk_func_00048DF8_0 *arg0, s32 arg1);
 s32 func_0004922C(s32, s32);
 void func_000494B8(void *, int);
 void func_00049968(void *);
+#if FW_VERSION != 100 || !defined(PAFMINI_00049D40_OWN)
 M2C_UNK func_00049D40(s32);
 M2C_UNK func_00049DA4(s32);
 M2C_UNK func_00049E08(s32);
 M2C_UNK func_00049EAC(s32);
+#endif
 #ifdef __cplusplus
+#if FW_VERSION != 100 || !defined(PAFMINI_00049D40_OWN)
 void func_00049FE8(s32 arg0, s32 arg1, bool arg2);
 #endif
+#endif
+#if FW_VERSION != 100 || !defined(PAFMINI_00049D40_OWN)
 M2C_UNK func_0004A0A4(s32);
 M2C_UNK func_0004A184(s32);
 M2C_UNK func_0004A290(s32);
+#endif
+#if FW_VERSION != 100 || !defined(PAFMINI_00049D40_OWN)
 s32 func_0004A54C(s32);
+#endif
 s32 func_0004A5A4(s32, ...);
 s32 func_0004A65C(s32, s32, s32, s32);
 #if FW_VERSION == 100
@@ -7841,7 +7861,11 @@ void func_000B6348(struct Unk_func_000B6348_0 *arg0);
 void func_000B66EC(u8 arg0);
 void func_000B67F8(u8 arg0);
 void func_000B6E30(void);
+#if FW_VERSION != 100
 void func_000B6E4C(s32 arg0);
+#else
+void func_000B6E4C();
+#endif
 s16 func_000B701C(void);
 s16 func_000B70DC(void);
 s32 func_000B7250(void);
@@ -8148,7 +8172,9 @@ s32 func_000CDB6C(s16 arg0);
 s32 func_000CDBFC(s32);
 void func_000CDCA0(u16 arg0);
 void func_000CDCD0(u16 arg0);
+#if FW_VERSION != 100
 void func_000CDD4C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#endif
 void func_000CDE30(void);
 void func_000CDEFC(void);
 void func_000CDF84(void);
@@ -8205,7 +8231,9 @@ s32 func_000D435C(s32, s32, s32);
 void func_000D4BD0(void);
 s32 func_000D5558(s32);
 s32 func_000D5660(void *arg0);
+#if FW_VERSION != 100
 s32 func_000D5AD4(s32, s32, s32);
+#endif
 s32 func_000D60CC(void);
 s32 func_000D60D4(void);
 s32 func_000D60DC(void);
@@ -8640,7 +8668,9 @@ void func_0008D820(void *p);
 void func_0008D878(void *p);
 void func_0004CDAC(void *);
 void func_0004C884(void *);
+#if FW_VERSION != 100 || !defined(PAFMINI_0346A8C_OWN)
 void func_0004132C(void *);
+#endif
 void func_000608A8(void *p);
 extern s32 D_0010F070[];
 s32 func_000AB700(s32 *arg0);
@@ -9024,9 +9054,17 @@ extern u8 D_00136C63;
 extern u8 D_00135E2E[];
 void func_000D7DE8(void);
 void func_000D68A8(s16, s16);
+#if FW_VERSION != 100
 s32 func_000DA8CC(s32, s32);
+#else
+s32 func_000DA8CC(u8 a, u8 b);
+#endif
+#if FW_VERSION != 100
 s32 func_000DA96C(s32);
+#endif
+#if FW_VERSION != 100
 s32 func_000DA9D8(s32);
+#endif
 s32 func_000E0828(s32);
 extern s16 D_001360C6;
 extern s16 D_001360C8;
@@ -9772,19 +9810,43 @@ extern s32 func_0008EC24(void *, float, float, float, float);
 extern void func_0008EC24(void);
 #endif
 extern s32 func_0003E294(void *, void *, void *);
+#if FW_VERSION != 100
 extern void func_000D666C(s32);
+#endif
+#if FW_VERSION != 100
 extern s32 func_000D6090(void);
+#else
+s16 func_000D6090(void);
+#endif
+#if FW_VERSION != 100
 extern s16 func_000D65B0(s32);
+#else
+s16 func_000D65B0(s16);
+#endif
 #if FW_VERSION == 100
 extern void func_000CFFD8(s16, s16);
 #else
 extern void func_000CFFD8(s32, s32);
 #endif
+#if FW_VERSION != 100
 extern s16 func_000D6518(s32);
+#else
+s16 func_000D6518(s16);
+#endif
+#if FW_VERSION != 100
 extern void func_000D4A24(s32);
+#endif
+#if FW_VERSION != 100
 extern s32 func_000DAA94(u16);
+#else
+u16 func_000DAA94(u16);
+#endif
 extern s32 func_000DD3F8(s16, u8 *, void *, s16);
+#if FW_VERSION != 100
 extern s16 func_000DD38C(s32, u8 *);
+#else
+s16 func_000DD38C(s16, s32);
+#endif
 extern u8 func_000D11CC[];
 extern u8 func_000CFA38[];
 extern u8 func_000CFC04[];

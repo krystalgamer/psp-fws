@@ -4,6 +4,7 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#define PAFMINI_0346A8C_OWN 1
 #include "pafmini_decls.h"
 
 extern "C" s32 func_0003EFA4();
@@ -111,9 +112,8 @@ extern "C" void func_000412A4(s32 *p) {
     func_00041A98(p[0]);
 }
 
-extern "C" void dB2(s32 *p) __asm__("func_0004132C");
 
-extern "C" void dB2(s32 *p) {
+extern "C" void func_0004132C(s32 *p) {
     PafSemaLock lock(&D_000E1ED0);
     func_00041A98(p[1]);
     func_00041A98(p[0]);
@@ -206,9 +206,8 @@ void func_0004177C(struct Unk_func_0004177C_0 *arg0, struct Unk_func_0004177C_1 
     func_00059A5C((s32) arg0);
 }
 
-extern "C" s32 func_000417AC_s209(void *arg0, s32 arg1) __asm__("func_000417AC");
 
-extern "C" s32 func_000417AC_s209(void *arg0, s32 arg1) {
+extern "C" s32 func_000417AC(void *arg0, s32 arg1) {
     s32 *var_a0;
     s32 var_v0;
 
@@ -277,19 +276,17 @@ extern "C" void func_00059784(FontSlot_59784 **self, s32 idx, float sz) {
 }
 
 struct R_41A98 { int *p; int q; int cnt; };
-void a_41A98(void *, void *) __asm__("func_000421A8");
-void f_41A98(void *) __asm__("sce_paf_private_free");
-void func_00041A98_s(R_41A98 *o) __asm__("func_00041A98");
 
-void func_00041A98_s(R_41A98 *o) {
+extern "C" void func_00041A98(s32 o_) {
+    R_41A98 *o = (R_41A98 *)o_;
     if (o) {
         if (--o->cnt <= 0) {
             if (o->p) {
                 ((void(*)(void *))func_0009F8B8)(o->p);
             }
             int t = o->q;
-            a_41A98(&D_000E1EC0, &t);
-            f_41A98(o);
+            ((void (*)(void *, void *))func_000421A8)(&D_000E1EC0, &t);
+            sce_paf_private_free(o);
         }
     }
 }
@@ -443,9 +440,8 @@ extern "C" float func_00041DD0(void) {
 }
 
 extern "C" float func_000374C8(s32, s32 *);
-extern "C" float dE00(void) __asm__("func_00041E00");
 
-extern "C" float dE00(void) {
+extern "C" float func_00041E00(float) {
     s32 x;
     float r = func_000374C8(D_000E1EBC, &x);
     if (x != 0) r = 0.0f;
@@ -461,18 +457,16 @@ extern "C" float func_00041E30(void) {
     return r;
 }
 
-extern "C" s32 x42054c(const char *, s32, s32, s32, s32) __asm__("sceKernelCreateSema");
-extern "C" s32 x42054d(s32) __asm__("sceKernelDeleteSema");
-extern "C" void x42054x(u32 a, u32 b) __asm__("func_00042054");
+extern "C" s32 sceKernelCreateSema(const char *, s32, s32, s32, s32);
 
-extern "C" void x42054x(u32 a, u32 b) {
+extern "C" void func_00042054(u32 a, u32 b) {
     char t[16];
     if (b == 0xFFFF && a == 1) {
         ((void(*)(void *,void *))func_00042A08)(((char*)&D_000E1EC0), t);
-        D_000E1ED0 = x42054c(D_000D7634, 0x100, 1, 1, 0);
+        D_000E1ED0 = sceKernelCreateSema(D_000D7634, 0x100, 1, 1, 0);
     }
     if (b == 0xFFFF && a == 0) {
-        x42054d(D_000E1ED0);
+        sceKernelDeleteSema(D_000E1ED0);
         func_00042A7C(((char*)&D_000E1EC0));
     }
 }
@@ -511,8 +505,7 @@ extern "C" char *func_00059DF0(void *self, const s32 *key) {
     return it.n + 0x10;
 }
 
-extern "C" void func_000421A8_s92(void *t, const char *s) __asm__("func_000421A8");
-extern "C" void func_000421A8_s92(void *t, const char *s) { void *r = func_000421EC(t, s); if (r) func_00059F30(t, r); }
+extern "C" void func_000421A8(void *t, const char *s) { void *r = func_000421EC(t, s); if (r) func_00059F30(t, r); }
 
 extern "C" s32 func_000421EC(s32 arg0, s32 arg1) {
     void *n = *(void **) arg0;
@@ -536,11 +529,11 @@ extern "C" s32 func_000421EC(s32 arg0, s32 arg1) {
     return 0;
 }
 
-extern "C" void *ins_00059EEC(void *, void *, bool *) __asm__("func_0005A080");
+extern "C" void *func_0005A080(void *, const void *, bool *);
 
 extern "C" Pr_00059EEC func_00059EEC(void *t, void *k) {
     bool b;
-    It_00059EEC it(ins_00059EEC(t, k, &b));
+    It_00059EEC it(func_0005A080(t, k, &b));
     return Pr_00059EEC(it, b);
 }
 

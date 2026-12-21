@@ -3,6 +3,13 @@
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
+extern void func_000D85C8(void);
+extern u16 D_0013490C;
+extern s16 D_00136286;
+extern u16 D_000DEB90[];
+extern s16 D_00138090;
+extern u8 *D_0013629C;
+extern u16 D_001360F0;
 struct S_AA284 { u16 a; u16 b; union { u16 c; s16 cs; u8 c8; }; u16 d; u16 e; u16 f[3]; u16 g; u8 _x[0x2A]; u16 h3C; u16 h3E; };
 extern struct S_AA284 *D_001362B8;
 extern u8 D_00134918[], D_0013491C[], D_00134920[];
@@ -62,7 +69,6 @@ void func_000C75EC(void) {
 
 extern s16 D_00135D94;
 extern u16 D_00135D54;
-extern u16 D_0013490C_u __asm__("D_0013490C");
 extern u8 D_00135D56;
 extern u8 D_00134924;
 extern u8 D_0013499E;
@@ -71,7 +77,7 @@ extern u8 D_00134A18;
 void func_000C77A8(void) {
     switch (D_00135D94) {
     case 0:
-        D_00135D54 = D_0013490C_u;
+        D_00135D54 = (*(u16 *)&D_0013490C);
         func_000AF5F4((s32)&D_00135D56, (s32)&D_00134924);
         break;
     case 1:
@@ -1211,7 +1217,6 @@ s32 func_000CBC14(u16 arg0) {
 
 struct SBF78 { u8 _0[2]; s16 h2; u8 _4[0x14]; u16 h18; u8 _1a[6]; u16 h20; u8 _22[0xE]; s16 h30; s16 h32; u8 _34[4]; u16 h38; u16 h3A; u8 _3c[2]; u16 h3E; };
 extern u8 D_00138082;
-extern u16 Q_BF78_286 __asm__("D_00136286");
 extern s16 D_00138080;
 extern void func_000CBF78(void);
 
@@ -1221,7 +1226,7 @@ void func_000CBF78(void) {
     (*(struct SBF78 **)&D_001362B8)->h3A = (*(u16*)&D_001360D2);
     (*(struct SBF78 **)&D_001362B8)->h38 = D_00138082;
     if (!(D_00136118 & 0x100)) return;
-    (*(struct SBF78 **)&D_001362B8)->h18 = Q_BF78_286;
+    (*(struct SBF78 **)&D_001362B8)->h18 = (*(u16 *)&D_00136286);
     (*(u8 **)D_001362A4) = D_001362BC;
     (*(u8 **)D_001362A8) = D_00136324;
     if (D_001360D2 >= 2 && (*(struct SBF78 **)&D_001362B8)->h2 != 0x10D) {
@@ -1456,8 +1461,6 @@ void func_000CC8EC(void) {
     (*(struct S_362B8 **)&D_001362B8)->e = 0;
 }
 
-extern s16 D_000DEB90_s[] __asm__("D_000DEB90");
-extern u16 D_000DEB90_u[] __asm__("D_000DEB90");
 
 void func_000CC990(void) {
     s16 i;
@@ -1466,7 +1469,7 @@ void func_000CC990(void) {
         n = 6;
         i = 0;
         do {
-            if (D_000DEB90_s[i] == (*(s16*)&D_0013808A)) {
+            if (((s16 *)&D_000DEB90)[i] == (*(s16*)&D_0013808A)) {
                 break;
             }
             i += 2;
@@ -1477,7 +1480,7 @@ void func_000CC990(void) {
         if (D_001362B8->cs == 0 || (u16)D_001362B8->cs >= 6) {
             D_001362B8->e = -1;
         } else {
-            D_0013808A = D_000DEB90_u[D_001362B8->cs];
+            D_0013808A = ((u16 *)&D_000DEB90)[D_001362B8->cs];
         }
     }
 }
@@ -1551,13 +1554,12 @@ void func_000A9C20(void) {
 }
 
 struct SCD54 { u8 _0[2]; u16 h; };
-extern u16 Q_CD54_90u __asm__("D_00138090");
 extern void func_000CCD54(void);
 
 void func_000CCD54(void) {
     s16 a;
-    a = Q_CD54_90u;
-    Q_CD54_90u = 0;
+    a = (*(u16 *)&D_00138090);
+    (*(u16 *)&D_00138090) = 0;
     if (a != 5) {
         if (D_00138080 <= 0) { func_000CD124(); goto end; }
         if (a != 2 && a != 5) {
@@ -1667,7 +1669,6 @@ void func_000CD124(void) {
 }
 
 struct S198 { u8 _0[4]; union { s16 s4; u8 b4; }; u8 _6[4]; s16 hA; u8 _c[4]; s16 h10; };
-extern u8 *Q_D198_9C __asm__("D_0013629C");
 extern void func_000CD198(void);
 
 void func_000CD198(void) {
@@ -1687,7 +1688,7 @@ void func_000CD198(void) {
         D_001360B2 = 0;
         (*(struct S198 **)&D_001362B8)->hA = 0;
     }
-    Q_D198_9C = &D_001360B2;
+    (*(u8 **)&D_0013629C) = &D_001360B2;
     (*(struct S198 **)&D_001362B8)->h10 = 0, func_000CD124();
 }
 
@@ -1697,7 +1698,6 @@ extern u8 D_001364F8[];
 extern u8 *D_0013629C;
 extern u8 *D_001362A0;
 extern u8 D_00136361[];
-extern s16 D_001360F0_s __asm__("D_001360F0");
 
 void func_000CD2D8(void) {
     u8 c;
@@ -1718,7 +1718,7 @@ void func_000CD2D8(void) {
     }
     D_001362B8->g = (*(u16*)&D_001360C2);
     D_001362A0 = D_00136361;
-    func_000CD4B8(D_001360F0_s);
+    func_000CD4B8((*(s16 *)&D_001360F0));
 }
 
 extern u8 D_001364F8[];
@@ -1835,17 +1835,6 @@ void func_000AA924(void) {
     D_00138090 = 0;
 }
 
-extern u8 Q88_B3690[] __asm__("func_000B3690");
-extern u8 Q88_AB068[] __asm__("func_000AB068");
-extern u8 Q88_AB084[] __asm__("func_000AB084");
-extern u8 Q88_CE248[] __asm__("func_000CE248");
-extern u8 Q88_AD548[] __asm__("func_000AD548");
-extern u8 Q88_AB0A0[] __asm__("func_000AB0A0");
-extern u8 Q88_CE2F4[] __asm__("func_000CE2F4");
-extern u8 Q88_ACED4[] __asm__("func_000ACED4");
-extern u8 Q88_ACEF0[] __asm__("func_000ACEF0");
-extern u8 Q88_D85C8[] __asm__("func_000D85C8");
-extern u8 Q88_B36AC[] __asm__("func_000B36AC");
 extern s32 func_000CD88C(void);
 
 s32 func_000CD88C(void) {
@@ -1859,22 +1848,22 @@ s32 func_000CD88C(void) {
     case 24: fn = (void (*)(void))func_000D0310; break;
     case 17: fn = (void (*)(void))func_000D02BC; break;
     case 0: fn = (void (*)(void))func_000D11CC; break;
-    case 1: fn = (void (*)(void))Q88_B3690; break;
-    case 23: fn = (void (*)(void))Q88_B36AC; break;
+    case 1: fn = (void (*)(void))((u8 *)func_000B3690); break;
+    case 23: fn = (void (*)(void))((u8 *)func_000B36AC); break;
     case 2: fn = (void (*)(void))func_000CFA38; break;
     case 3: fn = (void (*)(void))func_000CFC04; break;
-    case 4: fn = (void (*)(void))Q88_AB068; break;
-    case 5: fn = (void (*)(void))Q88_AB084; break;
-    case 6: fn = (void (*)(void))Q88_CE248; break;
+    case 4: fn = (void (*)(void))((u8 *)func_000AB068); break;
+    case 5: fn = (void (*)(void))((u8 *)func_000AB084); break;
+    case 6: fn = (void (*)(void))((u8 *)func_000CE248); break;
     case 7: fn = (void (*)(void))func_000CF9A0; break;
-    case 8: fn = (void (*)(void))Q88_AD548; break;
-    case 9: fn = (void (*)(void))Q88_AB0A0; break;
-    case 10: fn = (void (*)(void))Q88_CE2F4; break;
-    case 11: fn = (void (*)(void))Q88_ACED4; break;
-    case 12: fn = (void (*)(void))Q88_ACEF0; break;
+    case 8: fn = (void (*)(void))((u8 *)func_000AD548); break;
+    case 9: fn = (void (*)(void))((u8 *)func_000AB0A0); break;
+    case 10: fn = (void (*)(void))((u8 *)func_000CE2F4); break;
+    case 11: fn = (void (*)(void))((u8 *)func_000ACED4); break;
+    case 12: fn = (void (*)(void))((u8 *)func_000ACEF0); break;
     case 13: fn = (void (*)(void))func_000CE38C; break;
     case 14: fn = (void (*)(void))func_000CE844; break;
-    case 16: fn = (void (*)(void))Q88_D85C8; break;
+    case 16: fn = (void (*)(void))((u8 *)func_000D85C8); break;
     case 21: fn = (void (*)(void))func_000D0BE4; break;
     case 22: fn = (void (*)(void))func_000D0364; break;
     default: return 0;
@@ -1941,9 +1930,8 @@ void func_000CDCD0(u16 arg0) {
 
 extern u8 D_001364F8[];
 extern u16 D_001360C0, D_001360F0;
-extern void func_000CDD4C_v100(u8 arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4) __asm__("func_000CDD4C");
 
-void func_000CDD4C_v100(u8 arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4) {
+void func_000CDD4C(u8 arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4) {
     D_001364F8[arg2++] = arg0;
     D_001364F8[arg2] = arg1;
     D_001360C0 = arg3;
