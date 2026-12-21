@@ -2401,7 +2401,216 @@ s32 df_umount(SceIoIob *iob) {
 INCLUDE_ASM("nonmatchings/fatmsmod", df_umount);
 #endif
 
+#if FW_VERSION == 100
+typedef struct {
+    u8 pad[0x16];
+    u16 attr;
+} FatmsUidCb;
+
+s32 sceKernelGetUIDcontrolBlock(SceUID uid, FatmsUidCb **cb);
+s32 func_00004B88();
+s32 func_00005068();
+s32 func_000050E4();
+s32 func_00005124();
+
+static inline s32 checkMsInserted(void) {
+    s32 devStat;
+    s32 r = sceIoDevctl("mscmhc0:", 0x02025801, NULL, 0, &devStat, 4);
+    if (r < 0) {
+        return r;
+    }
+    return (devStat == 4);
+}
+
+static inline u8 checkUidAttr(FatmsUidCb *cb) {
+    s32 ok;
+
+    if (k1IsUserMode()) {
+        ok = 0;
+        if (cb->attr & 2) {
+            ok = 1;
+        }
+    } else {
+        ok = 1;
+    }
+    return ok;
+}
+
+static inline s32 k1PtrOk(const void *p) {
+    if (!k1IsUserMode()) {
+        return 1;
+    }
+    return (s32)p >= 0;
+}
+
+s32 func_000022B8(SceIoIob *iob, const char *devname, s32 cmd, void *indata, u32 inlen, void *outdata) {
+    s32 heapId;
+    FatmsUidCb *uidCb;
+    FatmsUidCb *uidCb2;
+    char *buf;
+    s32 ret = 0;
+    s32 oldDisp;
+    s32 i;
+
+    if (check_reload_status(((cmd == 0x02415821 || cmd == 0x02415822 || cmd == 0x0241D813) ? 1 : 0) == 0, 0) < 0) {
+        Kprintf(D_00023B8C, "df_devctl");
+        return 0x80010013;
+    }
+    buf = get_heap(&heapId, 0x540);
+    if (buf == NULL) {
+        return 0x8001000C;
+    }
+    switch (cmd) {
+    case 0x0240D81E:
+    {
+        s32 intr = sceKernelCpuSuspendIntr();
+        sceKernelSetEventFlag(D_0001A040, 2);
+        sceKernelSetEventFlag(D_0001A040, 1);
+        sceKernelCpuResumeIntr(intr);
+        break;
+    }
+    case 0x0240D81B:
+        if (add_drive_name(buf, "\\", iob->i_unit) < 0) {
+            free_heap(heapId, buf);
+            return 0x80010016;
+        }
+        ret = func_000051F8(buf[0]);
+        break;
+    case 0x02415821:
+    {
+        free_heap(heapId, buf);
+        if (inlen < 4 || indata == NULL) {
+            return 0x80010016;
+        }
+        if (outdata != NULL) {
+            return 0x80010016;
+        }
+        if (!k1PtrOk(indata)) {
+            return 0x80010016;
+        }
+        if (sceKernelGetUIDcontrolBlock(*(SceUID *)indata, &uidCb) != 0 || !checkUidAttr(uidCb)) {
+            return 0x80010016;
+        }
+        if (iob->i_unit > 0) {
+            return 0x80010016;
+        }
+        oldDisp = sceKernelSuspendDispatchThread();
+        for (i = 0; i < 32; i++) {
+            if (D_0002BA10[iob->i_unit][i] == 0) {
+                D_0002BA10[iob->i_unit][i] = *(SceUID *)indata;
+                if (D_0002BA90[iob->i_unit] == 0x1020) {
+                    if (sceKernelNotifyCallback(D_0002BA10[iob->i_unit][i], 1) == (s32)0x800201A1) {
+                        D_0002BA10[iob->i_unit][i] = 0;
+                    }
+                    break;
+                } else {
+                    if (checkMsInserted() != 0 && g_autoAssignRes != 0) {
+                        if (sceKernelNotifyCallback(D_0002BA10[iob->i_unit][i], g_autoAssignRes) == (s32)0x800201A1) {
+                            D_0002BA10[iob->i_unit][i] = 0;
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+        sceKernelResumeDispatchThread(oldDisp);
+        return 0;
+    }
+    case 0x02415822:
+    {
+        free_heap(heapId, buf);
+        if (inlen < 4 || indata == NULL) {
+            return 0x80010016;
+        }
+        if (outdata != NULL) {
+            return 0x80010016;
+        }
+        if (!k1PtrOk(indata)) {
+            return 0x80010016;
+        }
+        if (sceKernelGetUIDcontrolBlock(*(SceUID *)indata, &uidCb2) != 0 || !checkUidAttr(uidCb2)) {
+            return 0x80010016;
+        }
+        if (iob->i_unit > 0) {
+            return 0x80010016;
+        }
+        oldDisp = sceKernelSuspendDispatchThread();
+        for (i = 0; i < 32; i++) {
+            if (D_0002BA10[iob->i_unit][i] == *(SceUID *)indata) {
+                D_0002BA10[iob->i_unit][i] = 0;
+                break;
+            }
+        }
+        sceKernelResumeDispatchThread(oldDisp);
+        if (i < 32) return 0; else return 0x80010016;
+    }
+    case 0x0241D813:
+        D_00019508 = -0xF;
+        if (D_0002BA90[0] == 0x1020) {
+            if (add_drive_name(buf, "\\", iob->i_unit) < 0) {
+                free_heap(heapId, buf);
+                D_00019508 = 0;
+                return 0x80010016;
+            }
+            ret = func_00004C58(buf[0], *(s32 *)indata);
+        } else {
+            ret = func_00005D18(*(s32 **)indata);
+            if (ret < 0) {
+                Kprintf("prfile_mod.c:%s:Format failed, res(0x%x)\n", "df_devctl", ret);
+                free_heap(heapId, buf);
+                D_00019508 = 0;
+                return ret;
+            }
+        }
+        D_00019508 = 0;
+        break;
+    case 0x0241D814:
+        if (add_drive_name(buf, "\\", iob->i_unit) < 0) {
+            free_heap(heapId, buf);
+            return 0x80010016;
+        }
+        ret = func_00004B88(buf[0], *(s32 *)indata);
+        break;
+    case 0x0241D819:
+        if (add_drive_name(buf, "\\", iob->i_unit) < 0) {
+            free_heap(heapId, buf);
+            return 0x80010016;
+        }
+        ret = func_00005238(buf[0], *(s32 *)indata);
+        break;
+    case 0x0241D81D:
+        ret = func_00002D24(*(s32 *)indata);
+        break;
+    case 0x02425818:
+        if (add_drive_name(buf, "\\", iob->i_unit) < 0) {
+            free_heap(heapId, buf);
+            return 0x80010016;
+        }
+        ret = func_00005068(buf[0], *(s32 *)indata);
+        break;
+    case 0x0242D81A:
+        if (add_drive_name(buf, "\\", iob->i_unit) < 0) {
+            free_heap(heapId, buf);
+            return 0x80010016;
+        }
+        ret = func_00005124(buf[0], *(s32 *)indata);
+        break;
+    case 0x0242D81C:
+        ret = func_000050E4(*(s32 *)indata);
+        break;
+    default:
+        free_heap(heapId, buf);
+        return 0x80020325;
+    }
+    free_heap(heapId, buf);
+    if (ret < 0) {
+        return prErr(stub_pf_errnum());
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod", func_000022B8);
+#endif
 #endif
 
 #if FW_VERSION >= 282
