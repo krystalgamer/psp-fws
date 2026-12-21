@@ -160,9 +160,13 @@ s32 func_000584B8(u8 *p) { return func_00058B68(p, p, p + 0x1C, 0xE) == 0xE; }
 INCLUDE_ASM("nonmatchings/paf_058100", func_000584B8);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_058100", func_000584E4);
-
 #if FW_VERSION == 100
+struct BmpInfo_58760;
+extern "C" {
+s32 func_00058760(BmpInfo_58760 *);
+s32 func_000588B4(BmpInfo_58760 *);
+}
+
 struct Bmp_585F0 {
     u8 err;
     u8 topDown;
@@ -186,6 +190,37 @@ struct Bmp_585F0 {
     u16 pad56;
     void *palData;
 };
+
+extern "C" s32 func_000584E4(Bmp_585F0 *self) {
+    if (func_00058B68(self, self, &self->biSize, 0x28) != 0x28) {
+        return 0;
+    }
+    if (self->biPlanes != 1) {
+        return 0;
+    }
+    if (self->biHeight < 0) {
+        self->biHeight = -self->biHeight;
+        self->topDown = 1;
+    }
+    if (self->biCompression == 0 || self->biCompression == 3) {
+        u32 stride = (self->biWidth * self->biBitCount + 7) / 8;
+        stride = (stride + 3) & ~3;
+        self->biSizeImage = stride * self->biHeight;
+    }
+    if (self->biBitCount == 16 || self->biBitCount == 32) {
+        if (self->biCompression == 3) {
+            func_00058760((BmpInfo_58760 *)self);
+        } else {
+            func_000588B4((BmpInfo_58760 *)self);
+        }
+    }
+    return 1;
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_058100", func_000584E4);
+#endif
+
+#if FW_VERSION == 100
 
 extern "C" void *func_000585F0(Bmp_585F0 *self) {
     if (self->biCompression == 0 && self->biBitCount <= 8) {
