@@ -147,6 +147,11 @@ public:
     int SetItemNum(int);
     void SetOtherItemAlpha(float, float, float);
     void SetLabelAlpha(float alpha, float time, float delay);
+    void FocusIn(float);
+    void BlinkStart(float);
+    void BlinkEnd(float);
+    void DeleteItem(int, float);
+    void HideItems(float, float);
     void ItemScale(int, const vec4 &, float, float);
 };
 }

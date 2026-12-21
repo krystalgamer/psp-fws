@@ -100,8 +100,6 @@ extern "C" {
 extern char D_00011990[];
 extern char D_000119A0[];
 void sceVshCommonGui_35D57A35(void *, void *, s32, s32);
-void _ZN3paf8PhXmList6RedrawEi(paf::PhXmList *, s32);
-s32 _ZN3paf8PhXmList11SetItemTypeEii(paf::PhXmList *, s32, s32);
 }
 
 struct Sub115B0_2E24 {
@@ -118,7 +116,7 @@ extern "C" void func_00002E24(paf::PhWidget *handler) {
     void *obj = ::operator new(0x60);
     sceVshCommonGui_35D57A35(obj, handler, 0, 0x10);
     D_00011678 = (s32)obj;
-    _ZN3paf8PhXmList11SetItemTypeEii(D_00011674_v100, 7, 0xFFFF);
+    ((paf::PhXmList *)(D_00011674_v100))->SetItemType(7, 0xFFFF);
     D_00011674_v100->HideFade(0.0f, true, 0);
     Sub115B0_2E24 *m = (Sub115B0_2E24 *)&D_000115B0;
     s32 cnt = m->cnt;
@@ -138,7 +136,7 @@ extern "C" void func_00002E24(paf::PhWidget *handler) {
         D_00011674_v100->SetFocus(0, false);
         D_00011674_v100->FocusIn(200.0f);
         if (m->cur >= 0) {
-            _ZN3paf8PhXmList6RedrawEi(D_00011674_v100, m->cur);
+            ((paf::PhXmList *)(D_00011674_v100))->Redraw(m->cur);
         }
         D_00011674_v100->BlinkStart(0.0f);
         D_00011674_v100->SetTimeout(0x10000000, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_000026F0, 0);
@@ -1185,7 +1183,6 @@ extern char D_00010D8C[];
 extern wchar_t D_00011C58[];
 extern wchar_t D_00011C74[];
 extern char D_00011C7C[];
-void _ZN3paf8PhXmList8BlinkEndEf(void *, float);
 s32 sce_paf_private_swprintf(u16 *, s32, const wchar_t *, ...);
 }
 
@@ -1201,7 +1198,7 @@ extern "C" void func_00004FE8(paf::PhWidget *w) {
     D_0001169C_v100 = (s32)WCAST_4FE8(paf::PhXmItem, D_0001157C.view->FindWidget(D_00010D60_str));
     D_000116A0 = WCAST_4FE8(paf::PhInfoList, D_0001157C.view->FindWidget(D_00010D74_str));
     ((paf::PhWidget *)D_0001169C_v100)->vfunc6C(0x2F, 7);
-    _ZN3paf8PhXmList8BlinkEndEf(D_00011674_v100, 200.0f);
+    ((paf::PhXmList *)(D_00011674_v100))->BlinkEnd(200.0f);
     D_00011674_v100->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
     {
         float z = 0.0f;

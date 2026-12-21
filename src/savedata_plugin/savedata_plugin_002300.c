@@ -832,7 +832,6 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00021DD0);
 #if FW_VERSION == 100
 extern "C" void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1ERKS2_(s32 *, s32 *);
 extern "C" void _ZN12Str_000020C4D1Ev(void *);
-extern "C" void _ZN3paf8PhXmList13SetLabelAlphaEfff(paf::PhXmList *, float, float, float);
 extern "C" s32 func_00010C74(void *, void *, s32);
 extern "C" s32 func_0000EDCC(void *, void *, s32);
 extern "C" void func_000040D0(void *);
@@ -989,7 +988,7 @@ extern "C" s32 func_00004158(paf::PhWidget *w, void *o_) {
         if (__builtin_expect(o->f20->f58 != 0, 1)) {
             func_000040D0(o->f20->f58);
         }
-        _ZN3paf8PhXmList13SetLabelAlphaEfff(o->list38, D_00020AC8, D_00020AC4, 0.0f);
+        ((paf::PhXmList *)(o->list38))->SetLabelAlpha(D_00020AC8, D_00020AC4, 0.0f);
         XmListVt4158 *lw = (XmListVt4158 *)o->list38;
         lw->SetTexV(SurfRC4158(0), (item->idx10 << 16) | 0xA);
         return 1;
@@ -1087,7 +1086,6 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020ACC);
 
 #if FW_VERSION == 100
 static inline bool rc_ok_4670(const paf::SurfaceRCPtr<paf::Surface> &t) { return t.ptr != NULL; }
-extern "C" void _ZN3paf8PhXmList13SetLabelAlphaEfff(paf::PhXmList *, float, float, float);
 extern char D_00020A40[];
 extern "C" void sceVshCommonGui_9C50A821(void *, float, float);
 extern "C" void sceVshCommonGui_4016357A(void *, float, float);
@@ -1166,7 +1164,7 @@ extern "C" void func_00004670(paf::PhWidget *w, void *o_, s32 mode) {
         if (p1c != NULL) {
             if (p1c->f10 != 1 || (o->b50 != 0 && p1c->bA30 != 0 && o->b50 < p1c->bA30)) {
                 if (mode == 0) {
-                    _ZN3paf8PhXmList13SetLabelAlphaEfff(xl, kF1_4670.v, kF200_4670.v, 0.0f);
+                    ((paf::PhXmList *)(xl))->SetLabelAlpha(kF1_4670.v, kF200_4670.v, 0.0f);
                     ((PhXmListV4670 *) o->xl)->SetTexA8(paf::SurfaceRCPtr<paf::Surface>(NULL), 10);
                     void *c = o->p20->p58->p1C;
                     if (c != NULL) {
@@ -1188,7 +1186,7 @@ extern "C" void func_00004670(paf::PhWidget *w, void *o_, s32 mode) {
         }
     }
     if (mode == 0) {
-        _ZN3paf8PhXmList13SetLabelAlphaEfff(o->xl, kF1_4670.v, kF200_4670.v, 0.0f);
+        ((paf::PhXmList *)(o->xl))->SetLabelAlpha(kF1_4670.v, kF200_4670.v, 0.0f);
         paf::SurfaceRCPtr<paf::Surface> tex = o->host->GetView()->GetTexture(D_00020A40);
         if (rc_ok_4670(tex)) {
             ((PhXmListV4670 *) o->xl)->SetTexA8(tex, 10);
@@ -1196,7 +1194,7 @@ extern "C" void func_00004670(paf::PhWidget *w, void *o_, s32 mode) {
         return;
     } else {
         func_000049E4(w, o, 0);
-        _ZN3paf8PhXmList13SetLabelAlphaEfff(o->xl, 0.0f, kF200_4670.v, 0.0f);
+        ((paf::PhXmList *)(o->xl))->SetLabelAlpha(0.0f, kF200_4670.v, 0.0f);
         ((PhXmListV4670 *) o->xl)->SetTexA8(paf::SurfaceRCPtr<paf::Surface>(NULL), 10);
     }
 }

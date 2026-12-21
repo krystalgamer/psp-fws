@@ -13,9 +13,6 @@ class ContentInfo;
 }
 
 extern "C" {
-void _ZN3paf8PhXmList10DeleteItemEif(void *, s32, float);
-void _ZN3paf8PhXmList9ShowItemsEff(void *, float, float);
-void _ZN3paf8PhXmList17SetOtherItemAlphaEfff(void *, float, float, float);
 void sceVshCommonGui_01B60A5C(void *, float, float);
 void sceVshCommonGui_4016357A(vsh::ContentInfo *, float, float);
 s32 func_00009FAC(void *);
@@ -38,9 +35,9 @@ struct Sd91A4List {
     s32 unk330;
     u8 pad334[8];
     s32 unk33C;
-    inline void DeleteItem(s32 idx, float t) { _ZN3paf8PhXmList10DeleteItemEif(this, idx, t); }
-    inline void ShowItems(float t, float d) { _ZN3paf8PhXmList9ShowItemsEff(this, t, d); }
-    inline void SetOtherItemAlpha(float a, float t, float d) { _ZN3paf8PhXmList17SetOtherItemAlphaEfff(this, a, t, d); }
+    inline void DeleteItem(s32 idx, float t) { ((paf::PhXmList *)(this))->DeleteItem(idx, t); }
+    inline void ShowItems(float t, float d) { ((paf::PhXmList *)(this))->ShowItems(t, d); }
+    inline void SetOtherItemAlpha(float a, float t, float d) { ((paf::PhXmList *)(this))->SetOtherItemAlpha(a, t, d); }
 };
 
 struct Sd91A4Sub58 {

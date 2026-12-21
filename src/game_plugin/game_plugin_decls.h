@@ -635,8 +635,11 @@ public:
     void FocusIn(float time);
     void DeleteItem(int item, float time);
     void SetItemNum(int n);
+    s32 SetItemType(int type, int idx);
+    void Redraw(int);
     void ShowItems(float time, float delay);
     void BlinkStart(float delay);
+    void BlinkEnd(float delay);
     void IconMove(int item, const vec4 &pos, float time, float delay, bool flag);
     void IconSize(int item, const vec4 &size, float time, float delay);
     /* the focused item, -1 when the list is empty */
