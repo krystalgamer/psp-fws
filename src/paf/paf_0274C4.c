@@ -552,7 +552,28 @@ extern "C" int func_00022458(int *p, int *n, void *out) {
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022458);
 #endif
 
+#if FW_VERSION == 100
+static inline bool eq_224E8(const psjsname &a, const psjsname &b) {
+    return *(const int *)&a == *(const int *)&b;
+}
+extern "C" void func_000224E8(char *p, const psjsname &n, const PSJSValue &val) {
+    if (eq_224E8(n, *(const psjsname *)(**(char ***)(p + 0x18) + 0xB4))) {
+        s32 len = val.ToInt32();
+        if (len >= 0) {
+            char *arr = p + 0x20;
+            if (len != *(s32 *)(arr + 4)) {
+                func_000278D0(arr, len);
+            }
+        }
+    } else if (eq_224E8(n, *(const psjsname *)(**(char ***)(p + 0x18) + 0xB8))) {
+        ((PSJSValue *)(p + 0x1C))->Assign(**(const PSJSContext **)(p + 0x18), *(PSJSValueImpl *const *)&val);
+    } else {
+        ((PSJSObject *)p)->PSJSObject::SetAttr(n, val);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000224E8);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_0002257C(int *p, int *n) {

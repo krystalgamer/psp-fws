@@ -725,7 +725,33 @@ M2C_UNK *func_00011D68(void) {
     return &D_0016EFE0;
 }
 
+#if FW_VERSION == 100
+static inline bool eq_11D74(const psjsname &a, const psjsname &b) {
+    return *(const int *)&a == *(const int *)&b;
+}
+extern "C" int func_00011D74(char *p, const psjsname &n, PSJSValue *out) {
+    char *tbl = *(char **)(p + 0x1C);
+    if (eq_11D74(n, *(const psjsname *)(tbl + 0x170))) {
+        if (out) *out = *(PSJSValue *)(p + 0x24);
+        return 1;
+    }
+    if (eq_11D74(n, *(const psjsname *)(tbl + 0x174))) {
+        if (out) *out = *(PSJSValue *)(p + 0x28);
+        return 1;
+    }
+    if (eq_11D74(n, *(const psjsname *)(tbl + 0x178))) {
+        if (out) *out = *(PSJSValue *)(p + 0x30);
+        return 1;
+    }
+    if (eq_11D74(n, *(const psjsname *)(tbl + 0x17C))) {
+        if (out) *out = *(PSJSValue *)(p + 0x2C);
+        return 1;
+    }
+    return ((PSJSObject *)p)->PSJSObject::GetAttr(n, out);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00011D74);
+#endif
 
 extern "C" void func_00011E00(PSJSObject *self, psjsname const *n, PSJSValue const *v);
 

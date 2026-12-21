@@ -623,7 +623,21 @@ extern "C" int func_00021D74(int *p, const psjsname &n, PSJSValue *out) {
     return ((PSJSObject *)p)->PSJSObject::GetAttr(n, out);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00021E04);
+extern "C" void func_00021E04(char *p, const psjsname &n, const PSJSValue &val) {
+    if (eq_21D74(n, *(const psjsname *)(**(char ***)(p + 0x18) + 0xB4))) {
+        s32 len = val.ToInt32();
+        if (len >= 0) {
+            char *arr = p + 0x20;
+            if (len != *(s32 *)(arr + 4)) {
+                func_00021358(arr, len);
+            }
+        }
+    } else if (eq_21D74(n, *(const psjsname *)(**(char ***)(p + 0x18) + 0xB8))) {
+        ((PSJSValue *)(p + 0x1C))->Assign(**(const PSJSContext **)(p + 0x18), *(PSJSValueImpl *const *)&val);
+    } else {
+        ((PSJSObject *)p)->PSJSObject::SetAttr(n, val);
+    }
+}
 
 extern "C" void func_00021E98(int *p, int *n) {
     int *k = *(int **)p[6];
