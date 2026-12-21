@@ -1243,7 +1243,151 @@ s32 func_000086E8(u32 cl, u32 *next) {
 
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00008878);
 
+#if FW_VERSION == 100
+s32 func_00008954(u32 cl, u32 value) {
+    u32 off;
+    u32 sector;
+    u8 *buf;
+    u32 savedVal;
+    u32 oldVal;
+    s32 i;
+    u32 maxClus;
+
+    if (D_000276E4->flags & 0x8000) {
+        cl &= 0xFFFF;
+        value &= 0xFFFF;
+    } else if (!(D_000276E4->flags & 0x1000)) {
+        cl &= 0xFFF;
+        value &= 0xFFF;
+    }
+
+    if (cl > D_0001BCC4.clusterCount) {
+        D_00019E04 = 0x1C;
+        return -1;
+    }
+    if (func_00008314(cl, &off, &sector) == -1) {
+        return -1;
+    }
+
+    if (D_00019E14[(s8)D_00019E0C - 'A'] < 0) {
+        savedVal = value;
+        oldVal = 0;
+    }
+
+    if (!(D_000276E4->flags & 0x9000)) {
+        if (cl & 1) {
+            value <<= 4;
+        }
+    }
+
+    buf = D_000276E4->fatBuf;
+    if (off != D_0002790C.bytesPerSector * D_0001BCC4.cacheSectors - 1) {
+        if (D_000276E4->flags & 0x1000) {
+            if (D_00019E14[(s8)D_00019E0C - 'A'] < 0) {
+                oldVal = buf[off + 2] << 16;
+                oldVal |= buf[off + 3] << 24;
+            }
+            buf[off + 2] = value >> 16;
+            buf[off + 3] = value >> 24;
+        } else if (!(D_000276E4->flags & 0x8000)) {
+            u32 cur = (buf[off + 1] << 8) + buf[off];
+            if (D_00019E14[(s8)D_00019E0C - 'A'] < 0) {
+                if (cl & 1) {
+                    oldVal = cur >> 4;
+                } else {
+                    oldVal = cur;
+                }
+                oldVal &= 0xFFF;
+            }
+            if (cl & 1) {
+                value |= cur & 0xF;
+            } else {
+                value |= cur & 0xF000;
+            }
+        }
+        if (D_00019E14[(s8)D_00019E0C - 'A'] < 0 && (D_000276E4->flags & 0x9000)) {
+            oldVal |= buf[off];
+            oldVal |= buf[off + 1] << 8;
+        }
+        buf[off] = value;
+        buf[off + 1] = value >> 8;
+    } else {
+        s32 b0;
+
+        if (D_00019E14[(s8)D_00019E0C - 'A'] < 0) {
+            oldVal = buf[off];
+            if (cl & 1) {
+                oldVal >>= 4;
+            }
+        }
+        b0 = (s8)value;
+        if (cl & 1) {
+            b0 = (s8)(b0 | (buf[off] & 0xF));
+        }
+        {
+            u32 diff = sector - D_000276E4->fatBufSector;
+            D_00019E20[diff >> 5] |= 1 << (diff & 0x1F);
+        }
+        D_000276E4->flags |= 4;
+        buf[off] = b0;
+        if (__builtin_expect(func_00009BF0() == -1, 0)) {
+            return -1;
+        }
+        sector++;
+        if (func_000085D4(sector, &buf) == -1) {
+            return -1;
+        }
+        if (D_00019E14[(s8)D_00019E0C - 'A'] < 0) {
+            if (cl & 1) {
+                oldVal |= buf[0] << 4;
+            } else {
+                oldVal |= (buf[0] & 0xF) << 8;
+            }
+        }
+        b0 = (s8)(value >> 8);
+        if (!(cl & 1)) {
+            b0 |= ((s8 *)buf)[0] & 0xFFFFFFF0U;
+        }
+        buf[0] = b0;
+    }
+
+    D_000276E4->flags |= 4;
+    off++;
+    for (i = 0; i < 2; i++) {
+        u32 diff = sector - D_000276E4->fatBufSector;
+        D_00019E20[diff >> 5] |= 1 << (diff & 0x1F);
+        if (off % D_0002790C.bytesPerSector != 0 || off == D_0001BCC4.cacheSectors * D_0002790C.bytesPerSector) {
+            break;
+        }
+        sector++;
+    }
+
+    if (D_00019E14[(s8)D_00019E0C - 'A'] < 0) {
+        if (savedVal != 0 && oldVal == 0) {
+            D_00019E14[(s8)D_00019E0C - 'A']--;
+            if (func_00008878(buf, off) != 0) {
+                u16 u18 = D_0002790C.unk18;
+                maxClus = (D_0001BCC4.clusterCount / u18) * u18;
+                if (cl < maxClus) {
+                    D_00019E18[(s8)D_00019E0C - 'A'] -= u18;
+                }
+            }
+        } else if (savedVal == 0 && oldVal != 0) {
+            D_00019E14[(s8)D_00019E0C - 'A']++;
+            if (func_00008878(buf, off) != 0) {
+                u16 u18 = D_0002790C.unk18;
+                maxClus = (D_0001BCC4.clusterCount / u18) * u18;
+                if (cl < maxClus) {
+                    D_00019E18[(s8)D_00019E0C - 'A'] += u18;
+                }
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00008954);
+#endif
 #endif
 
 #if FW_VERSION < 201
