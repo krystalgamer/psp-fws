@@ -915,6 +915,7 @@ public:
     s32 Instance();
     int Begin(int);
     int End(int);
+    int Run(int);
     void SetLocale(Locale);
 };
 }
@@ -964,6 +965,8 @@ public:
 #endif
     static void OpenGIM(void*, unsigned int);
     int SetExtent(paf::ImageExtent const&, paf::OpResizeType);
+    int SetClip(paf::ImageRect const&);
+    int SetSubRect(paf::ImageRect const&);
     paf::ImageExtent GetOriginalExtent() const;
     s32 Rotation90(int);
 #if FW_VERSION == 100
@@ -7593,12 +7596,16 @@ void func_00000490(struct Unk_func_00000490_0 *arg0);
 s32 func_00000CE0(struct Unk_func_00000CE0_0 *arg0);
 s32 func_00000DF4(struct Unk_func_00000DF4_0 *arg0);
 void func_00000F2C(struct Unk_D_001A4E1C *, void *, void (*)(char const *));
+#if FW_VERSION != 100
 s32 func_000010AC(s32, s32, s32);
+#endif
 s32 func_00001114(s32, s32, s32, s32);
 s32 func_00001174(s32, s32, s32, s32);
 s32 func_00001228(s32, s32);
 M2C_UNK func_00001288(s32, s32);
+#if FW_VERSION != 100
 s32 func_00001358(s32, s32);
+#endif
 void func_00001614(struct Unk_D_001A4E1C *, void *, int);
 void func_00001BE0(void *arg0, void *arg1);
 void func_00001DB4(void **arg0, void *arg1);
