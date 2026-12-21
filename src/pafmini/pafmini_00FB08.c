@@ -4476,7 +4476,9 @@ PSJSValueImpl *PSJS_BuildValueImpl_Error(PSJSContext const &ctx, PSJS_EXCEPTION_
     return r;
 }
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/pafmini_00FB08", D_000FE2FC);
+#endif
 
 extern "C" void func_0001B4D0(PSJSContext const &ctx, int x, u8 f);
 
@@ -4562,6 +4564,7 @@ s32 *func_0001B6FC(void) {
     return &D_000FE970;
 }
 
+#if FW_VERSION != 100
 #if FW_VERSION == 100
 struct Vec_1B708 {
     s32 *data;
@@ -9546,4 +9549,6 @@ extern "C" void func_0002C278(RbTree_2C278 *tree, RbNode_2C278 *x, RbNode_2C278 
         x->color = 0;
     }
 }
+#endif
+
 #endif
