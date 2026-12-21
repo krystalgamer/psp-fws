@@ -7516,7 +7516,9 @@ s32 func_0003AF58(void **arg0, s32 arg1, s32 *arg2);
 s32 func_0003AFC4(s32);
 s32 func_0003B020(s32);
 s32 func_0003B13C(s32);
+#if !defined(MSVIDEO_3B180_IMPL)
 s32 func_0003B180(s32);
+#endif
 s32 func_0003B214(struct Unk_func_00039644_0 *arg0, s32 *arg1);
 s32 func_0003B240(s32, s32, s32, s32, s32);
 s32 func_0003B314(struct Unk_func_0003969C_0 *arg0, s32 *arg1);

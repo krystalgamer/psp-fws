@@ -52,6 +52,7 @@ extern const float D_00020FA0;
 extern const float D_00020FA4;
 extern const float D_00020FA8;
 extern "C" void func_00004670(void *pg, void *o, s32 z);
+
 extern "C" void func_00009E30(void *o, u8 flag) {
     void **v;
     void *pg;
@@ -96,7 +97,6 @@ s32 func_00009F20(s32 arg0, void *arg1, s32 arg2) {
     return var_v1;
 }
 
-#if FW_VERSION == 100
 extern "C" const char D_000223D8[];
 extern "C" const char D_000223E8[];
 extern "C" const char D_00022420[];
@@ -109,6 +109,7 @@ extern "C" void sceVshCommonGui_61A1FA3A(void *gui, float time, float delay);
 namespace vsh { void BusyIcon_Inc(); }
 
 /* answer of the delete-ask dialog: start the delete job, or go back to the list */
+
 extern "C" void func_00009FA8(s32 cancel, u8 *ctx) {
     if (ctx == 0) {
         return;
@@ -155,11 +156,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00020FAC);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00020FB0);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00020FB4);
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_00009FA8);
-#endif
 
-#if FW_VERSION == 100
 /* media state bits (byte at +0x1C of the plugin state) */
 struct SdMediaFlags {
     u8 unk00[0x1C];
@@ -171,6 +168,7 @@ extern "C" s32 func_00012AB0(void *list, s32 idx);
 namespace paf { void Sleep(int ms); }
 
 /* the delete job: wait until the item and both list icons are loaded, then delete the focused save */
+
 extern "C" s32 func_00008C80(u8 *ctx, s32 job) {
     if (ctx == 0) {
         return -1;
@@ -217,11 +215,7 @@ extern "C" s32 func_00008C80(u8 *ctx, s32 job) {
     }
     return -1;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_00008C80);
-#endif
 
-#if FW_VERSION == 100
 namespace vsh {
 void BusyIcon_Dec();
 class ContentInfo {
@@ -231,7 +225,7 @@ public:
 }
 extern "C" void InputDevice_PspPad_Unlock(void);
 extern "C" void sceVshCommonGui_4016357A(vsh::ContentInfo *info, float time, float delay);
-extern "C" void func_000091A4(void);
+extern "C" void func_000091A4(s32, void *);
 extern "C" void func_0000932C(void *o);
 extern "C" s32 func_00003F78(void *o, void *item);
 extern "C" void func_00010C74(void *o, void *sub, s32 id);
@@ -248,6 +242,7 @@ struct SdDelItem {
 };
 
 /* end of the delete job: refresh the list, or report the error */
+
 extern "C" void func_00008E44(s32 err, u8 *ctx, s32 job, s32 result) {
     if (ctx == 0) {
         return;
@@ -331,135 +326,4 @@ extern "C" void func_00008E44(s32 err, u8 *ctx, s32 job, s32 result) {
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00020FB8);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00020FBC);
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_00008E44);
-#endif
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_000091A4);
-
-extern char D_000223B4[];
-extern char D_000223C8[];
-extern const float D_00020FC8;
-extern "C" void func_00004670(void *pg, void *o, s32 z);
-extern "C" void func_0000932C(void *o) {
-    void **v;
-    void *pg;
-    if (o == 0) return;
-    func_00010260(M2C_FIELD(o, void **, 0x2C));
-    func_00010104(2, 0);
-    v = M2C_FIELD(o, void ***, 0x1C);
-    M2C_FIELD(*v, void (**)(void **), 0x1C)(v);
-    func_000111EC(M2C_FIELD(o, s32 *, 0x1C));
-    v = M2C_FIELD(o, void ***, 0x1C);
-    ((paf::View *) (M2C_FIELD(*v, void *(**)(void **), 0x24)(v)))->PageActivate(D_000223B4);
-    ((paf::PhWidget *) M2C_FIELD(o, void **, 0x38))->ShowFade(D_00020FC8, 1, 0);
-    v = M2C_FIELD(o, void ***, 0x1C);
-    pg = ((paf::View *) (M2C_FIELD(*v, void *(**)(void **), 0x24)(v)))->PageRoot(D_000223C8);
-    if (__builtin_expect(pg != 0, 0)) {
-        func_00004670(pg, o, 0);
-    }
-    func_00001E10(1);
-}
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00020FC8);
-
-Class_00022488::Class_00022488() {
-    Init();
-}
-
-Class_00022488::~Class_00022488() {
-    func_0000ABCC((s32) this);
-}
-
-void func_0000ABBC(struct Unk_func_0000ABBC_0 *arg0) {
-    M2C_FIELD(arg0, s32 *, 0xA38) = 0;
-    M2C_FIELD(arg0, s32 *, 0xA3C) = 0;
-    M2C_FIELD(arg0, s32 *, 0xA40) = 0;
-}
-
-s32 func_0000ABCC(s32 arg0) {
-    s32 var_v0;
-
-    var_v0 = M2C_FIELD(arg0, s32 *, (0xA38 + LAYOUT_102_P16));
-    if (var_v0 != 0) {
-        var_v0 = func_00013E50(var_v0);
-        M2C_FIELD(arg0, s32 *, (0xA38 + LAYOUT_102_P16)) = 0;
-    }
-    return var_v0;
-}
-
-s32 func_00009574(void *a0) {
-    s32 r;
-    M2C_FIELD(a0, s32 *, 0x10) = 2;
-    r = func_0000F4BC(a0);
-    if (r < 0) {
-        s32 t = M2C_FIELD(a0, s32 *, 0xA34);
-        if (t != 0) {
-            func_0001646C(t);
-            M2C_FIELD(a0, s32 *, 0xA34) = 0;
-        }
-        return r;
-    }
-    func_0001646C(M2C_FIELD(a0, s32 *, 0xA34));
-    M2C_FIELD(a0, s32 *, 0xA34) = 0;
-    return 0;
-}
-
-s32 func_000095E4(void *arg0) {
-    s32 out = 0;
-
-    func_00012568(M2C_FIELD(arg0, s32 *, 4), 2, &out);
-    return out;
-}
-
-s32 func_0000B0FC(void *arg0, s32 arg1) {
-    return (func_00017FD4(M2C_FIELD(arg0, s32 *, 4), arg1, 2) > 0) - 1;
-}
-
-struct Sd0B124 {
-    u8 pad[4];
-    const char *unk4;
-    u8 pad8[0xA30];
-    s32 unkA38;
-    s32 unkA3C;
-    s32 unkA40;
-};
-extern "C" s32 func_0000B124(Sd0B124 *o, s32 a, s32 b) {
-    o->unkA3C = a;
-    const char *n = o->unk4;
-    o->unkA40 = b;
-    s32 r = func_00013554(n, b);
-    if (r > 0) {
-        o->unkA38 = r;
-        return 0;
-    }
-    return r;
-}
-
-#if FW_VERSION == 100
-s32 func_00009680(void *arg0) {
-    s32 r;
-
-    if ((r = func_00013B3C(M2C_FIELD(arg0, s32 *, 0xA38))) <= 0) {
-        return 0x80101010;
-    }
-    r = func_00013630(M2C_FIELD(arg0, s32 *, 0xA38), M2C_FIELD(arg0, s32 *, 0xA3C), 0, 0);
-    return (r < 0) ? r : 0;
-}
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_00009680);
-#endif
-
-#if FW_VERSION == 100
-s32 func_000096D8(void *arg0) {
-    s32 r;
-
-    if ((r = func_00013B3C(M2C_FIELD(arg0, s32 *, 0xA38))) <= 0) {
-        return 0x80101011;
-    }
-    r = func_0001378C((SuRdr *) M2C_FIELD(arg0, s32 *, 0xA38), (void *) M2C_FIELD(arg0, s32 *, 0xA3C), 0, 0);
-    return (r < 0) ? r : 0;
-}
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_000096D8);
-#endif
 #endif

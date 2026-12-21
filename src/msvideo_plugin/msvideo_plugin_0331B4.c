@@ -1343,7 +1343,127 @@ extern "C" s32 func_00029B9C(Obj29B9C *self, u32 ts) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00029D80);
+struct A2AC40;
+struct B2AC40;
+
+extern "C" {
+s32 func_0002AC40(A2AC40 *, B2AC40 *, s32);
+s32 func_00036294(s32, s32, s32);
+s32 func_000368D4(s32, s32, s32, s32, s32 *, s32 *);
+}
+
+extern "C" s32 func_00029D80(s32 self_, s32 mode, s32 arg2_) {
+    Obj29B9C *self = (Obj29B9C *)self_;
+    u32 arg2 = (u32)arg2_;
+    if (self == NULL) {
+        return 1;
+    }
+    if (self->fd < 0) {
+        return 1;
+    }
+    if (__builtin_expect((s32)self->b18.w[3] == mode, 0)) {
+        if (self->b18.w[4] == arg2) {
+            return 0;
+        }
+        self->b18.w[4] = arg2;
+        return 0;
+    }
+    u32 info[12];
+    Blk18_29B9C s18;
+    Blk48_29B9C s48;
+    Blk30_29B9C s30;
+    sce_paf_private_memcpy(&s18, &self->b18, sizeof(s18));
+    sce_paf_private_memcpy(&s48, &self->b48, sizeof(s48));
+    sce_paf_private_memcpy(&s30, &self->b30, sizeof(s30));
+    s32 r = func_00036EF0(s48.w[1], s48.w[5], 0, (s32)info);
+    if (r != 0) {
+        return 1;
+    }
+    s32 oldMode = (s32)self->b18.w[3];
+    s18.w[4] = arg2;
+    s48.h34 = 0;
+    s48.w[12] = 0;
+    s18.w[3] = mode;
+    switch (oldMode) {
+    case 0:
+        switch (mode) {
+        case 0:
+            break;
+        case 2:
+            if (func_00036294((s32)&s18, (s32)&s48, (s32)info[2]) != 0) {
+                return 1;
+            }
+            break;
+        case 3:
+            s48.w[11] = 1;
+            s30.w[9] = 1;
+            if (func_0002AC40((A2AC40 *)&s18, (B2AC40 *)&s48, (s32)info[2]) != 0) {
+                return 1;
+            }
+            break;
+        }
+        break;
+    case 2:
+        switch (mode) {
+        case 0: {
+            r = func_000368D4((s32)s48.w[5], (s32)s48.w[6], (s32)s48.w[1], 1, (s32 *)&s48.w[7], (s32 *)&s48.w[9]);
+            if (r == 0x2008) {
+                r = func_000368D4((s32)s48.w[5], (s32)s48.w[6], (s32)s48.w[1], 0, (s32 *)&s48.w[7], (s32 *)&s48.w[9]);
+            }
+            if (r != 0) {
+                return 1;
+            }
+            if (func_0002B070(s48.w[9], s48.w[0], s18.w[1], s30.w[1], s30.w[0], &s30.w[6], &s30.w[8]) != 0) {
+                return 1;
+            }
+            s48.w[8] = s48.w[7];
+            s30.w[7] = s30.w[6];
+            break;
+        }
+        case 2:
+            break;
+        case 3:
+            s48.w[11] = 1;
+            s30.w[9] = 1;
+            if (func_0002AC40((A2AC40 *)&s18, (B2AC40 *)&s48, (s32)info[2]) != 0) {
+                return 1;
+            }
+            break;
+        }
+        break;
+    case 3:
+        switch (mode) {
+        case 0:
+            s48.w[11] = 1;
+            s30.w[9] = 1;
+            r = func_000368D4((s32)s48.w[5], (s32)s48.w[6], (s32)s48.w[1], 1, (s32 *)&s48.w[7], (s32 *)&s48.w[9]);
+            if (r != 0) {
+                return 1;
+            }
+            if (func_0002B070(s48.w[9], s48.w[0], s18.w[1], s30.w[1], s30.w[0], &s30.w[6], &s30.w[8]) != 0) {
+                return 1;
+            }
+            s48.w[8] = s48.w[7];
+            s30.w[7] = s30.w[6];
+            break;
+        case 2:
+            s48.w[11] = 1;
+            s30.w[9] = 1;
+            if (func_00036294((s32)&s18, (s32)&s48, (s32)info[2]) != 0) {
+                return 1;
+            }
+            break;
+        case 3:
+            break;
+        }
+        break;
+    }
+    func_0002B158((s32 *)&s18, (s32 *)&s48);
+    sce_paf_private_memcpy(&self->b18, &s18, sizeof(s18));
+    sce_paf_private_memcpy(&self->b48, &s48, sizeof(s48));
+    sce_paf_private_memcpy(&self->b30, &s30, sizeof(s30));
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 201
