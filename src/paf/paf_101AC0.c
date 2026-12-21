@@ -985,7 +985,27 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103210);
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001025B8);
 #endif
 
-#if FW_VERSION < 270
+#if FW_VERSION == 100
+extern "C" s32 func_000A66F0(void *out_, s32 w, s32 h) {
+    u32 *out = (u32 *)out_;
+    union {
+        float f;
+        u32 u;
+    } uw, uh;
+    uw.f = (float)w;
+    uh.f = (float)h;
+    out[0] = 0;
+    out[1] = 0;
+    uw.u &= 0x7FFFFF;
+    uh.u &= 0x7FFFFF;
+    if ((uw.u | uh.u) == 0) {
+        return 0;
+    }
+    out[2] = uw.u | 0x3F000000;
+    out[3] = uh.u | 0x3F000000;
+    return 1;
+}
+#elif FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A66F0);
 #endif
 
