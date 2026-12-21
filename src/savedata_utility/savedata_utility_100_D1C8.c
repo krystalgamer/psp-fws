@@ -7,7 +7,7 @@
 #if FW_VERSION == 100
 void func_0000D1C8(s32 *arg0, s32 *arg1) {
     *arg0 = *arg1;
-    _ZN3paf12SurfaceRCPtrINS_7SurfaceEE6AddRefEv(arg0);
+    ((paf::SurfaceRCPtr<paf::Surface> *)arg0)->AddRef();
 }
 
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {

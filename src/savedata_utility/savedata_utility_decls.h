@@ -2635,8 +2635,6 @@ void _ZN16Class_00027328_8D0Ev(M2C_UNK **arg0);
 void _ZN16Class_00027328_8D1Ev(M2C_UNK **arg0);
 void _ZN17Class_00024D50_10D0Ev(M2C_UNK **arg0);
 void _ZN17Class_00024D50_11D0Ev(M2C_UNK **arg0);
-void _ZN3paf12SurfaceRCPtrINS_7SurfaceEE6AddRefEv(void *self);
-void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(void *self, void *p);
 M2C_UNK _ZdaPv(s32);
 M2C_UNK func_00000000(...);
 void func_0000015C(void);

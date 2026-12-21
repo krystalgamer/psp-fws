@@ -1718,7 +1718,6 @@ void _ZN16Class_000201C8_2D0Ev(s32 **arg0);
 void _ZN16Class_000201C8_2D1Ev(s32 **arg0);
 void _ZN19Class_000201C8_v102C1Ev(void *arg0);
 void _ZN19Class_000201C8_v102C2Ev(void *arg0);
-void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(s32 *arg0, s32 arg1);
 M2C_UNK _ZdaPv(s32);
 s32 _ZdlPv(s32);
 M2C_UNK func_00000000(...);
