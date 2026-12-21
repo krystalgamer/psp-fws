@@ -689,14 +689,174 @@ extern "C" s32 func_0003F0E8(void *self_, void *bufInfo_, s32 a2, void *attr_, s
     func_0008A588((s32)&self->err4);
     return 1;
 }
+extern "C" float func_0010A634(float);
+
+struct Attr_3F4E4 {
+    paf::ImageExtent ext;
+    paf::ImageExtent orig;
+    paf::ImageRect clip;
+    paf::ImageRect sub;
+};
+
+extern "C" s32 func_0003F4E4(void *self_, void *bufInfo_, s32 a2, void *attr_, s32 cancelCb_, s32 cancelArg_) {
+    JpegDec_3F0E8 *self = (JpegDec_3F0E8 *)self_;
+    BufInfo_3F0E8 *bufInfo = (BufInfo_3F0E8 *)bufInfo_;
+    Attr_3F4E4 *attr = (Attr_3F4E4 *)attr_;
+    bool (*cancelCb)(void *) = (bool (*)(void *))cancelCb_;
+    void *cancelArg = (void *)cancelArg_;
+    func_00037D88(1);
+    s32 jmp = sce_paf_private_setjmp((s32)self->jmpbuf);
+    if (jmp != 0) {
+        if (jmp == 0x3C || jmp == 0x20 || jmp == 0x44) {
+            func_00037D88(2);
+        } else {
+            func_00037D88(3);
+        }
+        return 0;
+    }
+    if (bufInfo->f8 * bufInfo->fC != 1) {
+        return 0;
+    }
+    BufData_3F0E8 *bd = (BufData_3F0E8 *)((void *(*)(void *))func_000498D8)(bufInfo);
+    u8 *dst = bd->ptr;
+    if ((bd->size < attr->ext.w * attr->ext.h * 4) | (dst == 0)) {
+        return 0;
+    }
+    self->scale_num = 1;
+    self->scale_denom = self->scale654;
+    paf::ImageRect sub = attr->sub;
+    if (sub.w <= 0 || sub.h <= 0) {
+        return 0;
+    }
+    paf::ImageRect sr;
+    sr.x = (s32)func_0010A634((float)sub.x / (float)self->scale_denom);
+    sr.y = (s32)func_0010A634((float)sub.y / (float)self->scale_denom);
+    sr.w = (s32)func_0010A634((float)sub.w / (float)self->scale_denom);
+    sr.h = (s32)func_0010A634((float)sub.h / (float)self->scale_denom);
+    func_0008EBBC(&self->err4);
+    func_0008A69C((s32)&self->err4);
+    u32 row_stride = self->output_width * self->output_components;
+    u8 **rowbuf = self->mem->alloc_sarray(&self->err4, 1, row_stride, 1);
+    s32 pad = func_0004A074(attr, 0) - sr.w * 4;
+    u32 endY = sr.y + sr.h;
+    s32 x;
+    u8 *src;
+    if (self->output_components == 3) {
+        while (self->output_scanline < (u32)sr.y) {
+            if (cancelCb != 0 && cancelCb(cancelArg)) {
+                func_00037D88(7);
+                return 0;
+            }
+            func_00044724(&self->err4, rowbuf, 1);
+        }
+        while (self->output_scanline < endY) {
+            if (cancelCb != 0 && cancelCb(cancelArg)) {
+                func_00037D88(7);
+                return 0;
+            }
+            func_00044724(&self->err4, rowbuf, 1);
+            src = rowbuf[0];
+            for (x = 0; x < sr.x; x++) {
+                src += 3;
+            }
+            for (x = 0; x < sr.w; x++) {
+                *dst++ = src[0];
+                *dst++ = src[1];
+                *dst++ = src[2];
+                *dst++ = 0xFF;
+                src += 3;
+            }
+            dst += pad;
+        }
+        while (self->output_scanline < self->output_height) {
+            if (cancelCb != 0 && cancelCb(cancelArg)) {
+                func_00037D88(7);
+                return 0;
+            }
+            func_00044724(&self->err4, rowbuf, 1);
+        }
+    } else if (self->output_components == 1) {
+        while (self->output_scanline < (u32)sr.y) {
+            if (cancelCb != 0 && cancelCb(cancelArg)) {
+                func_00037D88(7);
+                return 0;
+            }
+            func_00044724(&self->err4, rowbuf, 1);
+        }
+        while (self->output_scanline < endY) {
+            if (cancelCb != 0 && cancelCb(cancelArg)) {
+                func_00037D88(7);
+                return 0;
+            }
+            func_00044724(&self->err4, rowbuf, 1);
+            src = rowbuf[0];
+            for (x = 0; x < sr.x; x++) {
+                src++;
+            }
+            for (x = 0; x < sr.w; x++) {
+                *dst++ = src[0];
+                *dst++ = src[0];
+                *dst++ = src[0];
+                *dst++ = 0xFF;
+                src++;
+            }
+            dst += pad;
+        }
+        while (self->output_scanline < self->output_height) {
+            if (cancelCb != 0 && cancelCb(cancelArg)) {
+                func_00037D88(7);
+                return 0;
+            }
+            func_00044724(&self->err4, rowbuf, 1);
+        }
+    } else if (self->output_components == 4) {
+        while (self->output_scanline < (u32)sr.y) {
+            if (cancelCb != 0 && cancelCb(cancelArg)) {
+                func_00037D88(7);
+                return 0;
+            }
+            func_00044724(&self->err4, rowbuf, 1);
+        }
+        while (self->output_scanline < endY) {
+            if (cancelCb != 0 && cancelCb(cancelArg)) {
+                func_00037D88(7);
+                return 0;
+            }
+            func_00044724(&self->err4, rowbuf, 1);
+            src = rowbuf[0];
+            for (x = 0; x < sr.x; x++) {
+                src += 4;
+            }
+            for (x = 0; x < sr.w; x++) {
+                *dst++ = (src[0] * src[3]) / 255;
+                *dst++ = (src[1] * src[3]) / 255;
+                *dst++ = (src[2] * src[3]) / 255;
+                *dst++ = 0xFF;
+                src += 4;
+            }
+            dst += pad;
+        }
+        while (self->output_scanline < self->output_height) {
+            if (cancelCb != 0 && cancelCb(cancelArg)) {
+                func_00037D88(7);
+                return 0;
+            }
+            func_00044724(&self->err4, rowbuf, 1);
+        }
+    } else {
+        func_00037D88(2);
+        return 0;
+    }
+    func_0008A588((s32)&self->err4);
+    return 1;
+}
 #else
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0003F0E8);
-#endif
 
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0003F4E4);
+#endif
 
 #if FW_VERSION == 100
-extern "C" float func_0010A634(float);
 
 struct Pt3FD54 {
     s32 x, y;
