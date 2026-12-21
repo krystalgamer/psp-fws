@@ -5627,7 +5627,113 @@ s32 func_0004CA9C(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004CA9C);
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION == 100
+struct Tbl4CB20 {
+    u32 f00;
+    u32 f04;
+    u32 f08;
+    u32 f0C;
+    u32 count;
+    u32 f14;
+    u32 curIdx;
+    u32 curSample;
+};
+
+struct Stbl4CB20 {
+    u8 pad00[0x48];
+    Tbl4CB20 stss;
+    u8 pad68[0x38];
+    u32 fA0;
+    u8 padA4[0x64];
+    Sub108_498A4 *f108;
+};
+
+extern "C" s32 func_0004CB20(s32 self_in, s32 sample_in, s32 out_in) {
+    Stbl4CB20 *self = (Stbl4CB20 *)self_in;
+    u32 sample = (u32)sample_in;
+    u32 *out = (u32 *)out_in;
+    if (sample >= self->f108->f0 + self->fA0 || sample < self->f108->f0) {
+        return 0x2009;
+    }
+    Tbl4CB20 *tbl = &self->stss;
+    if (tbl->f00 == 0) {
+        *out = 1;
+        return 0;
+    }
+    if (tbl->count == 0) {
+        *out = 0;
+        return 0;
+    }
+    if (tbl->curIdx == 0) {
+        tbl->curSample = func_0004B5EC((s32)tbl, 0) - 1;
+    }
+    if (sample < tbl->curSample && tbl->curIdx != 0) {
+        if (sample - self->f108->f0 < tbl->curSample - sample) {
+            tbl->curIdx = 0;
+            tbl->curSample = func_0004B5EC((s32)tbl, 0) - 1;
+        }
+    } else if (tbl->curSample < sample) {
+        if (tbl->curIdx != tbl->count - 1) {
+            if ((self->f108->f0 + self->fA0) - sample < sample - tbl->curSample) {
+                tbl->curIdx = tbl->count - 1;
+                tbl->curSample = func_0004B5EC((s32)tbl, tbl->curIdx) - 1;
+            }
+        }
+    }
+    u32 i = 0;
+    u32 val;
+    if (sample < tbl->curSample) {
+        if (tbl->curIdx == 0) {
+            goto out_zero;
+        }
+        {
+            u32 startIdx = tbl->curIdx - 1;
+            for (; i <= startIdx; i++) {
+                u32 idx = startIdx - i;
+                val = func_0004B5EC((s32)tbl, idx) - 1;
+                if (val == sample) {
+                    *out = 1;
+                    tbl->curIdx = idx;
+                    tbl->curSample = val;
+                    return 0;
+                }
+                if (val < sample) {
+                    *out = 0;
+                    return 0;
+                }
+                tbl->curIdx = idx;
+                tbl->curSample = val;
+            }
+        }
+    out_zero:
+        *out = 0;
+        return 0;
+    } else if (tbl->curSample == sample) {
+        *out = 1;
+        return 0;
+    } else {
+        for (i = tbl->curIdx + 1; i < tbl->count; i++) {
+            val = func_0004B5EC((s32)tbl, i) - 1;
+            if (val == sample) {
+                *out = 1;
+                tbl->curIdx = i;
+                tbl->curSample = val;
+                return 0;
+            }
+            if (sample < val) {
+                *out = 0;
+                return 0;
+            }
+            tbl->curIdx = i;
+            tbl->curSample = val;
+        }
+        *out = 0;
+        return 0;
+    }
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004CB20);
 #endif
 
