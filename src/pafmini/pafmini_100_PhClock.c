@@ -9,12 +9,6 @@
 vec4 operator+(vec4 const &a, vec4 const &b);
 vec4 operator*(vec4 const &v, float f);
 
-INCLUDE_RODATA("nonmatchings/pafmini_100_PhClock", D_00105228);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_PhClock", D_0010522C);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_PhClock", D_00105230);
-
 #if FW_VERSION == 100
 extern "C" s32 func_0006F998(void *, s32, s32);
 struct Obj_6F864 {

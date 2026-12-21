@@ -8402,7 +8402,9 @@ void scePaf_04EF78CD(void);
 void scePaf_09AC6844(void *arg0, float fparg0);
 #endif
 s32 scePaf_1232B7A3(struct Unk_scePaf_1232B7A3_0 *arg0, s32 arg1, s32 arg2);
+#if FW_VERSION != 100
 void scePaf_16033F84(void);
+#endif
 void scePaf_17BC4F41(s32 arg0);
 void scePaf_1BD0E905(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 M2C_UNK scePaf_462E5873(s32);

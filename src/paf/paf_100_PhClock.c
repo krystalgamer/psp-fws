@@ -11,10 +11,6 @@
 INCLUDE_RODATA("nonmatchings/paf_100_PhClock", D_00199F90);
 #endif
 
-INCLUDE_RODATA("nonmatchings/paf_100_PhClock", D_00199FA8);
-
-INCLUDE_RODATA("nonmatchings/paf_100_PhClock", D_00199FAC);
-
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/paf_100_PhClock", D_0011BE58);
 #endif
@@ -22,8 +18,6 @@ INCLUDE_RODATA("nonmatchings/paf_100_PhClock", D_0011BE58);
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/paf_100_PhClock", D_00199FB0);
 #endif
-
-INCLUDE_RODATA("nonmatchings/paf_100_PhClock", D_00199FB4);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/paf_100_PhClock", D_0011BE60);
