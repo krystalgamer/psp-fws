@@ -5331,10 +5331,6 @@ void _ZN3paf7PhModel8SetFrameEf(void);
 void _ZN3paf7PhModel8SetModelEPvi(void);
 void _ZN3paf7PhModelC1EPNS_8PhWidgetEPNS_8PhAppearE(void);
 s32 _ZN3paf7PhPlane10WidgetTypeEv(void);
-M2C_UNK _ZN3paf7PhSPrim8SetStyleEiRK4vec4(void *self, s32, void *);
-M2C_UNK _ZN3paf7PhSPrim8SetStyleEib(s32, M2C_UNK, s32);
-M2C_UNK _ZN3paf7PhSPrim8SetStyleEif(void *self, s32, float);
-M2C_UNK _ZN3paf7PhSPrim8SetStyleEii(s32);
 M2C_UNK _ZN3paf7PhSText15SetColumnOffsetEf(s32);
 s32 _ZN3paf7PhScene10WidgetTypeEv(void);
 void _ZN3paf7PhXmBar10DeleteItemEiif(void);
@@ -5451,12 +5447,8 @@ void _ZNK3paf7PhModel15GetTextureImageERNS_12SurfaceRCPtrINS_7SurfaceEEEi(void);
 void _ZNK3paf7PhModel16GetCurrentMotionEv(void);
 void _ZNK3paf7PhModel17GetTexturePaletteERNS_12SurfaceRCPtrINS_7SurfaceEEEi(void);
 void _ZNK3paf7PhModel8GetFrameEv(void);
-M2C_UNK _ZNK3paf7PhSPrim8GetStyleEiR4vec4(void *self, s32, void *);
 #ifdef __cplusplus
-M2C_UNK _ZNK3paf7PhSPrim8GetStyleEiRb(void *self, s32, bool *);
 #endif
-M2C_UNK _ZNK3paf7PhSPrim8GetStyleEiRf(void *self, s32, float *);
-M2C_UNK _ZNK3paf7PhSPrim8GetStyleEiRi(s32);
 s32 _ZNK3paf8PhButton9IsInheritEPKc(s32 arg0, s32 arg1);
 s32 _ZNK3paf9PhSRender8GetStyleEiR4vec4(void);
 s32 _ZNK3paf9PhSRender8GetStyleEiRb(void);
@@ -6239,7 +6231,11 @@ M2C_UNK func_0003DEDC(s32);
 M2C_UNK func_0003E584(M2C_UNK, M2C_UNK);
 void func_0003E5F0(void);
 void func_0003E610(void);
+#if defined(__cplusplus) && FW_VERSION >= 150
+void func_0003E7F0(s32 arg0, s32 arg1, bool arg2);
+#else
 void func_0003E7F0(s32 arg0, s32 arg1, s32 arg2);
+#endif
 void func_0003E80C(void*arg0, s32 arg1, float arg2);
 void func_0003E828(void* arg0, s32 arg1, void* arg2);
 #ifdef __cplusplus

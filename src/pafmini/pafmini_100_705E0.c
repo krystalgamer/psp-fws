@@ -3021,7 +3021,6 @@ s32 func_0005C62C(void) {
 #if FW_VERSION == 100
 extern "C" {
 extern char D_00106B70[];
-void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *, void *);
 }
 struct SRender_5C638 {
     void *vt;
@@ -3045,7 +3044,7 @@ struct App_5C638 {
     u8 sprim[0xC0];
     inline App_5C638(void *w) : owner(w) {
         vt = D_00106B70;
-        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(sprim, &sr);
+        new ((void *)(sprim)) paf::PhSPrim(*(paf::PhSRender *)(&sr));
     }
 };
 struct W_5C638 {

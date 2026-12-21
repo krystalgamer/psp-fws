@@ -131,7 +131,6 @@ INCLUDE_RODATA("nonmatchings/paf_106DCC", D_0019C290);
 
 #if FW_VERSION == 100
 extern "C" {
-void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *, void *);
 void func_00074818(void *, void *, s32);
 void func_000C24C8(void *, void *);
 }
@@ -187,8 +186,8 @@ struct PhSPrim_106F7C {
     vec4 f30;
     vec4 f40;
     u8 p50[0xC0 - 0x50];
-    PhSPrim_106F7C(void *sr) { _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(this, sr); }
-    void SetStyle(s32 k, const vec4 &v) { _ZN3paf7PhSPrim8SetStyleEiRK4vec4(this, k, (void *)&v); }
+    PhSPrim_106F7C(void *sr) { new ((void *)(this)) paf::PhSPrim(*(paf::PhSRender *)(sr)); }
+    void SetStyle(s32 k, const vec4 &v) { ((paf::PhSPrim *)(this))->SetStyle(k, *(const vec4 *)(&v)); }
     void SetStyleI(s32 k, s32 v) { func_00069170((s32)this, k, v); }
 };
 
@@ -201,7 +200,7 @@ struct PhSPrimExt_106F7C {
     vec4 f40;
     u8 p50[0x3C0 - 0x50];
     PhSPrimExt_106F7C(void *sr) { func_000C24C8(this, sr); }
-    void SetStyle(s32 k, const vec4 &v) { _ZN3paf7PhSPrim8SetStyleEiRK4vec4(this, k, (void *)&v); }
+    void SetStyle(s32 k, const vec4 &v) { ((paf::PhSPrim *)(this))->SetStyle(k, *(const vec4 *)(&v)); }
 };
 
 struct PhAppear_106F7C {
@@ -617,7 +616,6 @@ struct Obj_108EF0 {
 extern vec4 operator-(const vec4 &, const vec4 &);
 extern "C" void func_00074818(void *, void *, s32);
 extern "C" void func_000C24C8(void *, void *);
-extern "C" void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *, void *);
 
 extern "C" void func_00108EF0(Obj_108EF0 *self) {
     float one = 1.0f;
@@ -699,7 +697,7 @@ extern "C" void func_00109150(Obj_108EF0 *self) {
     }
     if (self->pE0 == 0) {
         Prim_108EF0 *m = (Prim_108EF0 *)::operator new(0xC0);
-        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(m, &self->render8);
+        new ((void *)(m)) paf::PhSPrim(*(paf::PhSRender *)(&self->render8));
         self->pE0 = m;
     }
     if (self->pE0 != 0) {
@@ -752,7 +750,7 @@ extern "C" void func_00109420(Obj_108EF0 *self) {
     }
     if (self->pD50 == 0) {
         Prim_108EF0 *m = (Prim_108EF0 *)::operator new(0xC0);
-        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(m, &self->render8);
+        new ((void *)(m)) paf::PhSPrim(*(paf::PhSRender *)(&self->render8));
         self->pD50 = m;
     }
     if (self->pD50 != 0) {
@@ -858,7 +856,7 @@ extern "C" void func_001096C4(void *self_p, s32 unused) {
 
     if (self->pE0 == 0) {
         Prim_1096C4 *m = (Prim_1096C4 *)::operator new(0xC0);
-        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(m, &self->render2A0);
+        new ((void *)(m)) paf::PhSPrim(*(paf::PhSRender *)(&self->render2A0));
         self->pE0 = m;
     }
     if (self->pE0 != 0) {
@@ -875,7 +873,7 @@ extern "C" void func_001096C4(void *self_p, s32 unused) {
 
     if (self->pD54 == 0) {
         Prim_1096C4 *m = (Prim_1096C4 *)::operator new(0xC0);
-        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(m, &self->render8);
+        new ((void *)(m)) paf::PhSPrim(*(paf::PhSRender *)(&self->render8));
         self->pD54 = m;
     }
     if (self->pD54 != 0) {
@@ -891,7 +889,7 @@ extern "C" void func_001096C4(void *self_p, s32 unused) {
 
     if (self->pD58 == 0) {
         Prim_1096C4 *m = (Prim_1096C4 *)::operator new(0xC0);
-        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(m, &self->render8);
+        new ((void *)(m)) paf::PhSPrim(*(paf::PhSRender *)(&self->render8));
         self->pD58 = m;
         if (m != 0) {
             m->bC = 0;
@@ -900,7 +898,7 @@ extern "C" void func_001096C4(void *self_p, s32 unused) {
     }
     if (self->pD5C == 0) {
         Prim_1096C4 *m = (Prim_1096C4 *)::operator new(0xC0);
-        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(m, &self->render8);
+        new ((void *)(m)) paf::PhSPrim(*(paf::PhSRender *)(&self->render8));
         self->pD5C = m;
         if (m != 0) {
             m->bC = 0;
@@ -909,7 +907,7 @@ extern "C" void func_001096C4(void *self_p, s32 unused) {
     }
     if (self->pD60 == 0) {
         Prim_1096C4 *m = (Prim_1096C4 *)::operator new(0xC0);
-        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(m, &self->render8);
+        new ((void *)(m)) paf::PhSPrim(*(paf::PhSRender *)(&self->render8));
         self->pD60 = m;
         if (m != 0) {
             m->bC = 0;
@@ -918,7 +916,7 @@ extern "C" void func_001096C4(void *self_p, s32 unused) {
     }
     if (self->pD64 == 0) {
         Prim_1096C4 *m = (Prim_1096C4 *)::operator new(0xC0);
-        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(m, &D_001A53C8);
+        new ((void *)(m)) paf::PhSPrim(*(paf::PhSRender *)(&D_001A53C8));
         self->pD64 = m;
         if (m != 0) {
             m->bC = 0;
@@ -927,7 +925,7 @@ extern "C" void func_001096C4(void *self_p, s32 unused) {
     }
     if (self->pD68 == 0) {
         Prim_1096C4 *m = (Prim_1096C4 *)::operator new(0xC0);
-        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(m, &D_001A53C8);
+        new ((void *)(m)) paf::PhSPrim(*(paf::PhSRender *)(&D_001A53C8));
         self->pD68 = m;
         if (m != 0) {
             m->bC = 0;
@@ -936,7 +934,7 @@ extern "C" void func_001096C4(void *self_p, s32 unused) {
     }
     if (self->pD6C == 0) {
         Prim_1096C4 *m = (Prim_1096C4 *)::operator new(0xC0);
-        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(m, &D_001A53C8);
+        new ((void *)(m)) paf::PhSPrim(*(paf::PhSRender *)(&D_001A53C8));
         self->pD6C = m;
         if (m != 0) {
             m->bC = 0;
@@ -1013,7 +1011,6 @@ struct Obj_109B80 {
     vec4 v15B0;
 };
 
-extern "C" void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *, void *);
 
 extern "C" void func_00109B80(Obj_109B80 *self) {
     float one = 1.0f;
@@ -1163,7 +1160,7 @@ extern "C" void func_0010A1B8(Obj_109B80 *self) {
     func_000C2580((s32)self->s8D0, 0x19, self->f153C);
     if (self->pE0 == 0) {
         Prim_109B80 *m = (Prim_109B80 *)::operator new(0xC0);
-        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(m, &self->render8);
+        new ((void *)(m)) paf::PhSPrim(*(paf::PhSRender *)(&self->render8));
         self->pE0 = m;
     }
     if (self->pE0 != 0) {
@@ -1616,8 +1613,7 @@ extern "C" void func_0010A514(void *self_p, s32 mode) {
         }
 
         self->pC90.MarkPos();
-        ((s32 (*)(void *, s32, const vec4 &))_ZN3paf7PhSPrim8SetStyleEiRK4vec4)(
-            &self->p810, 0x10, self->pC90.f20 + mkv_10A514(k_10A514_m11_0.v, k_10A514_m2_0.v, 0.0f, k_10A514_1_0.v));
+        ((paf::PhSPrim *)(&self->p810))->SetStyle(0x10, self->pC90.f20 + mkv_10A514(k_10A514_m11_0.v, k_10A514_m2_0.v, 0.0f, k_10A514_1_0.v));
 
         vec4 pos = self->pC90.f20;
         if (self->f1538 == 10) {
@@ -4247,7 +4243,7 @@ struct PhSPrim_112B60 {
     u8 pad64[0x5C];
 
     PhSPrim_112B60(PhSRender_112B60 *r) {
-        ((void (*)(void *, void *))_ZN3paf7PhSPrimC1ERNS_9PhSRenderE)(this, r);
+        new ((void *)(this)) paf::PhSPrim(*(paf::PhSRender *)(r));
     }
     inline void SetDirty(u32 m) { ((u32 *)this)[1] |= m; }
 };

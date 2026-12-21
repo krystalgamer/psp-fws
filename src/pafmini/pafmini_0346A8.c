@@ -2167,8 +2167,8 @@ void func_0003E7F0(s32 arg0, s32 arg1, s32 arg2) {
     func_000551B8(arg0, arg1, arg2 & 0xFF);
 }
 #else
-void func_0003E7F0(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf7PhSPrim8SetStyleEib(arg0, arg1, arg2 & 0xFF);
+void func_0003E7F0(s32 arg0, s32 arg1, bool arg2) {
+    ((paf::PhSPrim *)(arg0))->SetStyle(arg1, arg2);
 }
 #endif
 

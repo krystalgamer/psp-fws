@@ -83,7 +83,6 @@ INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0019B478);
 
 #if FW_VERSION == 100
 extern "C" const char D_0019B470[];
-extern "C" void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(paf::PhSPrim *, paf::PhSRender *);
 extern "C" void _ZN3paf7PhXmBar10SetListNumEi(void *, s32);
 
 struct PhXmBar_Vec {
@@ -111,7 +110,7 @@ struct PhSRender_XB {
 struct PhSPrim_XB {
     u8 raw[0xC0];
     PhSPrim_XB(PhSRender_XB *r) {
-        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE((paf::PhSPrim *) this, (paf::PhSRender *) r);
+        new ((void *)(this)) paf::PhSPrim(*(paf::PhSRender *)(r));
     }
 };
 

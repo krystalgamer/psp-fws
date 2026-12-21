@@ -1175,8 +1175,8 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2E78);
 
 #endif
 #if FW_VERSION >= 150
-void func_000C2EEC(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf7PhSPrim8SetStyleEib(arg0, arg1, arg2 & 0xFF);
+void func_000C2EEC(s32 arg0, s32 arg1, bool arg2) {
+    ((paf::PhSPrim *)(arg0))->SetStyle(arg1, arg2);
 }
 #else
 void func_000C2EEC(s32 arg0, s32 arg1, s32 arg2) {

@@ -1469,7 +1469,6 @@ Arr_000208C0::~Arr_000208C0() {
 
 #if FW_VERSION == 100
 extern char D_00048360[];
-extern "C" void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *, void *);
 extern "C" void _ZN3paf7SurfaceC1Eii9ImageMode10ImageOrderbiPvi(void *, s32, s32, s32, s32, bool, s32, void *, s32);
 struct Obj1B7A4;
 extern "C" s32 func_0001B7A4(Obj1B7A4 *);
@@ -1508,12 +1507,12 @@ static inline __attribute__((always_inline)) void init_1AD68(Obj1AD68 *self, s32
     r->unk8 = 1;
     r->unk10 = 0;
     self->vt0 = &D_00048360;
-    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim[0], r);
-    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim[1], r);
-    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim[2], r);
-    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim[3], r);
-    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim[4], r);
-    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim[5], r);
+    new ((void *)(&self->prim[0])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[1])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[2])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[3])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[4])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[5])) paf::PhSPrim(*(paf::PhSRender *)(r));
     self->unk4C0 = 0;
     self->unk4C4 = 0;
     self->unk4C8 = 0;

@@ -7556,7 +7556,6 @@ struct Ctx_10814;
 struct Obj108D0;
 extern "C" {
 extern s32 D_00064080;
-void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *, void *);
 void func_00010734(s32, void *, Q10734 *);
 void func_000107A0(s32, E107A0 *, O107A0 *);
 void func_00010814(W_10814 *, s32, Ctx_10814 *);
@@ -7588,7 +7587,7 @@ struct PhAppear1028C : public paf::PhAppear {
     u8 prim[0xE0 - 0x20];
     PhAppear1028C(paf::PhWidget *w) : owner(w), render() {
         vptr = &D_00064080;
-        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(prim, &render);
+        new ((void *)(prim)) paf::PhSPrim(*(paf::PhSRender *)(&render));
     }
 };
 

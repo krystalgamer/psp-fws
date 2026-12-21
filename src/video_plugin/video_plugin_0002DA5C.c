@@ -1072,7 +1072,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002F3C8);
 
 #if FW_VERSION == 100
 extern char D_000446E8[];
-extern "C" void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *, void *);
 extern "C" s32 func_00030040(void *);
 
 struct Vec4_2F654 {
@@ -1140,12 +1139,12 @@ static inline __attribute__((always_inline)) void init_2F654(Obj2F654 *self, voi
     c->z = 1.0f;
     c->w = 1.0f;
     self->vt0 = &D_000446E8;
-    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim0, r);
+    new ((void *)(&self->prim0)) paf::PhSPrim(*(paf::PhSRender *)(r));
     func_00004D64(&self->rcF0, 0);
-    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim[0], r);
-    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim[1], r);
-    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim[2], r);
-    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(&self->prim[3], r);
+    new ((void *)(&self->prim[0])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[1])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[2])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[3])) paf::PhSPrim(*(paf::PhSRender *)(r));
     self->unk400 = 0;
     self->unk404 = 0;
     self->unk408 = 0;
@@ -1249,7 +1248,6 @@ extern "C" void func_0002FFE0(s32 a0) {
 extern "C" {
     void _ZN3paf7SurfaceC1Eii9ImageMode10ImageOrderbiPvi(void *, s32, s32, s32, s32, bool, s32, void *, s32);
     s32 sceMpegBaseCscInit(s32);
-    s32 _ZN3paf7PhSPrim8SetStyleEiRK4vec4(void *, s32, const vec4 *);
 }
 
 extern "C" s32 func_00030040(void *arg0) {
@@ -1267,15 +1265,15 @@ extern "C" s32 func_00030040(void *arg0) {
     f32 h = 135.0f;
     f32 o = 1.0f;
     p->x = z; p->y = h; p->z = z; p->w = o;
-    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x280, 0x10, p);
+    ((paf::PhSPrim *)(self + 0x280))->SetStyle(0x10, *(const vec4 *)(p));
     f32 w = 480.0f;
     f32 t = 2.0f;
     p->x = w; p->y = t; p->z = z; p->w = o;
-    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x280, 0x12, p);
+    ((paf::PhSPrim *)(self + 0x280))->SetStyle(0x12, *(const vec4 *)(p));
     p->x = z; p->y = -135.0f; p->z = z; p->w = o;
-    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x340, 0x10, p);
+    ((paf::PhSPrim *)(self + 0x340))->SetStyle(0x10, *(const vec4 *)(p));
     p->x = w; p->y = t; p->z = z; p->w = o;
-    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x340, 0x12, p);
+    ((paf::PhSPrim *)(self + 0x340))->SetStyle(0x12, *(const vec4 *)(p));
     return 1;
 }
 #else
@@ -1637,7 +1635,6 @@ void func_00030B7C(void *arg0) {
 extern "C" {
     void func_00031094(void *, s32, bool);
     void func_000312EC(void *, s32, s32, s32);
-    void _ZN3paf7PhSPrim6RenderEPKNS_8PhWidgetERK4vec4(void *, void *, const vec4 *);
 }
 
 void func_00030BD8(s32 a0, s32 a1_in) {
@@ -1658,9 +1655,9 @@ void func_00030BD8(s32 a0, s32 a1_in) {
             if (i == *(s32 *)(self + 0x530) - 1) {
                 vec4 v;
                 v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; v.w = 1.0f;
-                _ZN3paf7PhSPrim6RenderEPKNS_8PhWidgetERK4vec4(self + 0x280, *(void **)(self + 4), &v);
+                ((paf::PhSPrim *)(self + 0x280))->Render((const paf::PhWidget *)(*(void **)(self + 4)), *(const vec4 *)(&v));
                 v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; v.w = 1.0f;
-                _ZN3paf7PhSPrim6RenderEPKNS_8PhWidgetERK4vec4(self + 0x340, *(void **)(self + 4), &v);
+                ((paf::PhSPrim *)(self + 0x340))->Render((const paf::PhWidget *)(*(void **)(self + 4)), *(const vec4 *)(&v));
             }
             if (i == *(s32 *)(self + 0x530) - 1 || (i & 1) != 0) {
                 func_00031804((s32)self);
@@ -1901,7 +1898,6 @@ extern const f32 D_000446A8;
 
 extern "C" {
 void _ZN3paf9PhSRender8SetStyleEii(void *, s32, s32);
-void _ZN3paf7PhSPrim6SpriteEPKNS_8PhWidgetEiiRK4vec4(void *, const void *, s32, s32, const vec4 *);
 }
 
 struct Surf312EC {
@@ -1953,12 +1949,12 @@ struct Obj312EC {
             Widget312EC *w = widget4;
             vec4 col = w->col210;
             col.w *= w->alpha208;
-            _ZN3paf7PhSPrim6SpriteEPKNS_8PhWidgetEiiRK4vec4(prim30, w, 480, 272, &col);
+            ((paf::PhSPrim *)(prim30))->Sprite((const paf::PhWidget *)(w), 480, 272, *(const vec4 *)(&col));
         } else {
             Widget312EC *w = widget4;
             vec4 col = w->col210;
             col.w *= w->alpha208;
-            _ZN3paf7PhSPrim6RenderEPKNS_8PhWidgetERK4vec4(prim30, w, &col);
+            ((paf::PhSPrim *)(prim30))->Render((const paf::PhWidget *)(w), *(const vec4 *)(&col));
         }
     }
 };
@@ -1986,21 +1982,21 @@ extern "C" void func_000312EC(void *self_v, s32 idx, s32 flag1_i, s32 odd_i) {
 
     if (flag1 != 0) {
         self->SetUV((f32)x, (f32)y, 0x58, (f32)h);
-        _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->prim30, 0x10, &self->vec4B0[idx * 2]);
+        ((paf::PhSPrim *)(self->prim30))->SetStyle(0x10, *(const vec4 *)(&self->vec4B0[idx * 2]));
         self->Draw();
 
         f32 fx2 = (f32)(x + 0x58);
         self->SetUV(fx2, (f32)y, 0x58, (f32)h);
-        _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->prim30, 0x10, &self->vec4B0[idx * 2 + 1]);
+        ((paf::PhSPrim *)(self->prim30))->SetStyle(0x10, *(const vec4 *)(&self->vec4B0[idx * 2 + 1]));
         self->Draw();
     } else {
         self->SetUV((f32)x, (f32)y, 0x58, (f32)h);
-        _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->prim30, 0x10, &self->vec430[idx * 2]);
+        ((paf::PhSPrim *)(self->prim30))->SetStyle(0x10, *(const vec4 *)(&self->vec430[idx * 2]));
         self->Draw();
 
         f32 fx2 = (f32)(x + 0x58);
         self->SetUV(fx2, (f32)y, 0x58, (f32)h);
-        _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->prim30, 0x10, &self->vec430[idx * 2 + 1]);
+        ((paf::PhSPrim *)(self->prim30))->SetStyle(0x10, *(const vec4 *)(&self->vec430[idx * 2 + 1]));
         self->Draw();
     }
 }
@@ -2049,7 +2045,6 @@ void _ZN3paf11SurfaceCLUT4CopyEPv(void *, void *);
 void _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE(void *, void *);
 void _ZN3paf9PhSRender8SetStyleEii(void *, s32, s32);
 void *_ZN3paf9Framework8InstanceEv(void);
-void _ZN3paf7PhSPrim6SpriteEPKNS_8PhWidgetEiiRK4vec4(void *, const void *, s32, s32, const vec4 *);
 }
 
 struct RcObj31828 {
@@ -2203,31 +2198,31 @@ extern "C" void func_00031828(s32 self_, s32 wrap_) {
     size.x = (f32)w1 * D_000446AC / D_000446B0;
     size.y = (f32)img->h * D_000446B4 / D_000446AC;
     size.z = 0.0f;
-    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->prim1C0, 0x12, &size);
+    ((paf::PhSPrim *)(self->prim1C0))->SetStyle(0x12, *(const vec4 *)(&size));
 
     pos.x = (f32)(((pPos->x + w1 / 2) * 480 - 172800) / 720);
     pos.y = (f32)(((-pPos->y - (s32)img->h / 2) * 270 + 64800) / 480);
     pos.z = 0.0f;
-    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->prim1C0, 0x10, &pos);
+    ((paf::PhSPrim *)(self->prim1C0))->SetStyle(0x10, *(const vec4 *)(&pos));
 
     func_00004FD4((s32)&self->surf224, (s32)surf1.ptr);
     {
         vec4 col(D_000446B8, D_000446B8, D_000446B8, D_000446B8);
-        _ZN3paf7PhSPrim6SpriteEPKNS_8PhWidgetEiiRK4vec4(self->prim1C0, self->widget4, 480, 272, &col);
+        ((paf::PhSPrim *)(self->prim1C0))->Sprite((const paf::PhWidget *)(self->widget4), 480, 272, *(const vec4 *)(&col));
     }
 
     if (split != 0) {
         func_00031804((s32)self);
         size.x = (f32)w2 * D_000446AC / D_000446B0;
-        _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->prim1C0, 0x12, &size);
+        ((paf::PhSPrim *)(self->prim1C0))->SetStyle(0x12, *(const vec4 *)(&size));
 
         pos.x = (f32)(((pPos->x + w2 / 2) * 480 + 59520) / 720);
-        _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->prim1C0, 0x10, &pos);
+        ((paf::PhSPrim *)(self->prim1C0))->SetStyle(0x10, *(const vec4 *)(&pos));
 
         func_00004FD4((s32)&self->surf224, (s32)surf2.ptr);
         {
             vec4 col(D_000446B8, D_000446B8, D_000446B8, D_000446B8);
-            _ZN3paf7PhSPrim6SpriteEPKNS_8PhWidgetEiiRK4vec4(self->prim1C0, self->widget4, 480, 272, &col);
+            ((paf::PhSPrim *)(self->prim1C0))->Sprite((const paf::PhWidget *)(self->widget4), 480, 272, *(const vec4 *)(&col));
         }
     }
 }
@@ -2478,7 +2473,7 @@ struct PhAppear32710 : public paf::PhAppear {
     u8 prim[0xE0 - 0x20];
     PhAppear32710(paf::PhWidget *w) : owner(w), render() {
         vptr = &D_00045248;
-        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(prim, &render);
+        new ((void *)(prim)) paf::PhSPrim(*(paf::PhSRender *)(&render));
     }
 };
 

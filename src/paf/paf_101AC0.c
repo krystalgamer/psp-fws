@@ -1665,10 +1665,10 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_001049D8);
 extern "C" void func_000A7A94(void *);
 extern "C" s32 func_00104D9C(s32);
 extern "C" void func_00104AE8(char *self, vec4 *v) {
-    ((int (*)(void *, int, void *)) _ZN3paf7PhSPrim8SetStyleEiRK4vec4)(self + 0x20, 0x12, v);
+    ((paf::PhSPrim *)(self + 0x20))->SetStyle(0x12, *(const vec4 *)(v));
     char *q = self + 0x3E0;
     vec4 r = *v + vec4(9.0f, 0.0f, 0.0f, 1.0f);
-    ((int (*)(void *, int, void *)) _ZN3paf7PhSPrim8SetStyleEiRK4vec4)(q, 0x12, &r);
+    ((paf::PhSPrim *)(q))->SetStyle(0x12, *(const vec4 *)(&r));
     func_000A7A94(self);
     func_00104D9C((s32) self);
 }
@@ -1733,12 +1733,12 @@ extern "C" s32 func_00104D9C(s32 s) {
     vec4 v;
     ((int (*)(void *, int, void *)) func_000694FC)(self + 0x20, 0x12, &v);
     vec4 a(v.x * (*(float *) (self + 0xB60) * D_001305FC.v - D_001305FC.v), 0.0f, 0.0f, D_00130600.v);
-    ((int (*)(void *, int, void *)) _ZN3paf7PhSPrim8SetStyleEiRK4vec4)(self + 0x7A0, 0x10, &a);
+    ((paf::PhSPrim *)(self + 0x7A0))->SetStyle(0x10, *(const vec4 *)(&a));
     a.x = v.x * *(float *) (self + 0xB60);
     a.y = v.y;
     a.z = v.z;
     a.w = D_00130600.v;
-    ((int (*)(void *, int, void *)) _ZN3paf7PhSPrim8SetStyleEiRK4vec4)(self + 0x7A0, 0x12, &a);
+    ((paf::PhSPrim *)(self + 0x7A0))->SetStyle(0x12, *(const vec4 *)(&a));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104D9C);
@@ -2181,9 +2181,9 @@ extern "C" s32 func_00106380(s32 self_i) {
     ((s32 (*)(void *, s32, vec4 *)) func_000694FC)(self->unk20, 0x12, &sz);
     vec4 v;
     set_v4_106380(v, 0.0f, sz.y * ((D_001306D4 - self->unkE60) - self->unkE64 * D_001306D4), 0.0f, D_0019C11C);
-    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->unk7A0, 0x10, &v);
+    ((paf::PhSPrim *)(self->unk7A0))->SetStyle(0x10, *(const vec4 *)(&v));
     set_v4_106380(v, sz.x, sz.y * self->unkE64, sz.z, D_0019C11C);
-    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->unk7A0, 0x12, &v);
+    ((paf::PhSPrim *)(self->unk7A0))->SetStyle(0x12, *(const vec4 *)(&v));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106380);

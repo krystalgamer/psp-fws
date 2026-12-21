@@ -672,14 +672,19 @@ public:
 
 class PhSPrim {
 public:
+    PhSPrim() {}
+    PhSPrim(PhSRender &);
     int GetStyle(int, bool&) const;
     int GetStyle(int, float&) const;
     int GetStyle(int, vec4&) const;
+    int SetStyle(int, bool);
     int SetStyle(int, float);
     int SetStyle(int, vec4 const&);
     int GetStyle(int, int&) const;
     int SetStyle(int, int);
     int Render(PhWidget const*, vec4 const&);
+    int Sprite(PhWidget const*, int, int, vec4 const&);
+    void SetupMatrix(PhWidget const*);
 };
 
 class PhSText {

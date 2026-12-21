@@ -28,7 +28,6 @@ const char *paf::PhPlane::WidgetType() {
 }
 
 #if FW_VERSION == 100
-extern "C" void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *, void *);
 struct SRender_65FC4 {
     void *vt;
     s32 f4;
@@ -51,7 +50,7 @@ struct App_65FC4 {
     u8 sprim[0xC0];
     inline App_65FC4(void *w) : owner(w) {
         vt = &D_000D9C98;
-        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(sprim, &sr);
+        new ((void *)(sprim)) paf::PhSPrim(*(paf::PhSRender *)(&sr));
     }
 };
 struct W_65FC4 {
@@ -1404,13 +1403,13 @@ extern "C" s32 func_000805DC(u8 *self, s32 id) {
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000805DC);
 #else
 s32 func_00068E5C(struct Unk_func_00068E5C_0 *arg0, s32 arg1) {
-    s32 temp_s0;
+    bool temp_s0;
 
     temp_s0 = arg1 == 5;
-    _ZN3paf7PhSPrim8SetStyleEib((u8 *)arg0 + 0x370, 0xD, temp_s0);
-    _ZN3paf7PhSPrim8SetStyleEib((u8 *)arg0 + 0x430, 0xD, temp_s0);
-    _ZN3paf7PhSPrim8SetStyleEib((u8 *)arg0 + 0x4F0, 0xD, temp_s0);
-    _ZN3paf7PhSPrim8SetStyleEib((u8 *)arg0 + 0x5B0, 0xD, temp_s0);
+    ((paf::PhSPrim *)((u8 *)arg0 + 0x370))->SetStyle(0xD, temp_s0);
+    ((paf::PhSPrim *)((u8 *)arg0 + 0x430))->SetStyle(0xD, temp_s0);
+    ((paf::PhSPrim *)((u8 *)arg0 + 0x4F0))->SetStyle(0xD, temp_s0);
+    ((paf::PhSPrim *)((u8 *)arg0 + 0x5B0))->SetStyle(0xD, temp_s0);
     arg0->unk1EC = arg1;
     return 0;
 }
@@ -1614,19 +1613,19 @@ extern "C" s32 func_00069340(u8 *self, s32 id, s32 v, void *vec) {
     s32 r;
     switch ((u16) id) {
     case 2:
-        r = _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x370, v, vec);
-        return r | _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x4f0, v, vec);
+        r = ((paf::PhSPrim *)(self + 0x370))->SetStyle(v, *(const vec4 *)(vec));
+        return r | ((paf::PhSPrim *)(self + 0x4f0))->SetStyle(v, *(const vec4 *)(vec));
     case 3:
-        r = _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x430, v, vec);
-        return r | _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x5b0, v, vec);
+        r = ((paf::PhSPrim *)(self + 0x430))->SetStyle(v, *(const vec4 *)(vec));
+        return r | ((paf::PhSPrim *)(self + 0x5b0))->SetStyle(v, *(const vec4 *)(vec));
     case 4:
-        return _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x370, v, vec);
+        return ((paf::PhSPrim *)(self + 0x370))->SetStyle(v, *(const vec4 *)(vec));
     case 5:
-        return _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x430, v, vec);
+        return ((paf::PhSPrim *)(self + 0x430))->SetStyle(v, *(const vec4 *)(vec));
     case 6:
-        return _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x4f0, v, vec);
+        return ((paf::PhSPrim *)(self + 0x4f0))->SetStyle(v, *(const vec4 *)(vec));
     case 7:
-        return _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x5b0, v, vec);
+        return ((paf::PhSPrim *)(self + 0x5b0))->SetStyle(v, *(const vec4 *)(vec));
     case 8: {
         void *o = *(void **) (self + 0x670);
         return (*(s32 (***)(void *, s32, void *)) o)[0x74 / 4](o, v, vec);
