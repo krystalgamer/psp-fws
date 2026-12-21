@@ -3292,3 +3292,4 @@ _ZN14Class_000FE128C1EPci = 0x00015714; // type:func
 _ZN3paf6PhTextC2EPNS_8PhWidgetEPNS_8PhAppearE = 0x000813F8; // type:func
 _ZN3paf8PhXmItemC2EPNS_8PhWidgetEPNS_8PhAppearE = 0x00081F80; // type:func
 _ZN10psjsstringC2EPKt = 0x0002EC34; // type:func
+D_000FE2FC = 0x000FE2FC; // rom:0xFE37C
