@@ -197,7 +197,28 @@ void func_000CD1F8(char *p, char *q) {
     ((void(*)(char *,char *))func_000CD538)(r, q);
 }
 
+#if FW_VERSION == 100
+struct Vec_CD248 {
+    paf::PhEvent *d;
+    s32 n;
+    inline s32 size() const { return n; }
+};
+struct Obj_CD248 {
+    s32 f0;
+    Vec_CD248 vec;
+};
+extern "C" s32 func_000CD248(void *self_, void *out_, s32 idx) {
+    Obj_CD248 *self = (Obj_CD248 *)self_;
+    paf::PhEvent *out = (paf::PhEvent *)out_;
+    if (idx >= self->vec.size() || idx < 0) {
+        return 0;
+    }
+    *out = self->vec.d[idx];
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_73760", func_000CD248);
+#endif
 
 template<class T> struct IterCD {
     T *p;

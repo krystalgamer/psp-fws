@@ -166,7 +166,28 @@ extern "C" void func_00048A68(int *r, void *a) { int t[2]; r[0] = (int)((char*)&
 extern "C" void func_00048AB8(int *r, void *a);
 extern "C" void func_00048AB8(int *r, void *a) { int t[2]; r[0] = (int)((char*)&D_000D75C0); ((void(*)(int *,void *))func_00048DE8)(r + 1, t); ((void(*)(int *,void *))func_00048DF8)(r + 1, a); }
 
+#if FW_VERSION == 100
+struct Vec_48B08 {
+    paf::PhEvent *d;
+    s32 n;
+    inline s32 size() const { return n; }
+};
+struct Obj_48B08 {
+    s32 f0;
+    Vec_48B08 vec;
+};
+extern "C" s32 func_00048B08(void *self_, void *out_, s32 idx) {
+    Obj_48B08 *self = (Obj_48B08 *)self_;
+    paf::PhEvent *out = (paf::PhEvent *)out_;
+    if (idx >= self->vec.size() || idx < 0) {
+        return 0;
+    }
+    *out = self->vec.d[idx];
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_5F6E4", func_00048B08);
+#endif
 
 template<class T> struct Iter48 {
     T *p;
