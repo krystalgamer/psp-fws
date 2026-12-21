@@ -2660,8 +2660,6 @@ void func_00002BAC(s32);
 void func_000036BC(void);
 void func_0000C780(void *, s32);
 void *_ZN3paf9Framework8InstanceEv(void);
-void *_ZN3paf4View4FindEPKc(const char *);
-void _ZN3paf4View18PsjsCompleteResumeEPvS1_S1_b(void *, void *, void *, bool);
 void func_0000C38C(void *);
 void func_0000C3CC(void *);
 void func_0000D8C0(void *);
@@ -2698,9 +2696,9 @@ extern "C" s32 func_00002CFC(s32 mode) {
         sce_paf_private_printf(D_000025F4, v);
         _ZN3paf8PhAppear12ShadowRenderEv()->GetStyle(6, D_00045A24);
         _ZN3paf8PhAppear12ShadowRenderEv()->SetStyle(6, 3);
-        void *view = _ZN3paf4View4FindEPKc(D_00040A4C);
+        void *view = (void *)paf::View::Find(D_00040A4C);
         if (view != 0) {
-            ((PSJSExec *)((u8 *)view + 0xF0))->Resume((void (*)(void*, void*, void*, bool))(_ZN3paf4View18PsjsCompleteResumeEPvS1_S1_b), (void *)(view), (void *)(0), (void *)(0));
+            ((PSJSExec *)((u8 *)view + 0xF0))->Resume(&paf::View::PsjsCompleteResume, (void *)(view), (void *)(0), (void *)(0));
         }
         ((void (*)(void))func_0000A3EC)();
         switch (mode) {
@@ -3423,7 +3421,6 @@ struct Img46D0 {
     u8 pad0[0x7C];
     s32 mode;
 };
-extern "C" Buf46D0 _ZN3paf5Image12ToCLUTBufferEb(Img46D0 *, bool);
 extern "C" void _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(void *, void *, s32, s32);
 extern "C" void _ZN3paf11SurfaceCLUT4CopyEPv(void *, void *);
 extern "C" void _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE(void *, void *);
@@ -3453,7 +3450,7 @@ struct Obj46D0 {
 };
 
 extern "C" void func_000046D0(Obj46D0 *self, void **surfPtr, Img46D0 *img) {
-    Buf46D0 buf = _ZN3paf5Image12ToCLUTBufferEb(img, true);
+    paf::Image::ImageBuffer buf = ((paf::Image *)img)->ToCLUTBuffer(true);
     if (buf.ptr == 0) return;
     RCPtr46D0 clut(0);
     switch (img->mode) {
@@ -3711,7 +3708,7 @@ void func_00001B24(void) {
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_00002624)));
     if (temp_v0 != 0) {
-        _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0, &func_00001B80);
+        paf::View::Unload((paf::View *)temp_v0, (void (*)(const char *))&func_00001B80);
         func_00001678(0x10, 0);
         func_00001678(0x20, 1);
         func_00001830(0x10, 1);

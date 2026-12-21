@@ -3375,7 +3375,6 @@ extern "C" {
     extern const char D_00044D54[];
     extern const char D_00044D20[];
     extern const char D_00044B88[];
-    void _ZN3paf4View19PsjsCompleteSuspendEPvS1_S1_b(void *, void *, void *, bool);
     void func_0000029C(void);
     void func_000116B4(void);
     void func_0000B240(s32);
@@ -3388,7 +3387,7 @@ extern "C" {
 extern "C" void func_00034280(u8 *o) {
     paf::View *v = (paf::View *)paf::View::Find(D_00044D3C);
     if (v != 0) {
-        ((PSJSExec *)((u8 *)v + 0xF0))->Suspend((void (*)(void*, void*, void*, bool))(_ZN3paf4View19PsjsCompleteSuspendEPvS1_S1_b), (void *)(v), (void *)(0), (void *)(0));
+        ((PSJSExec *)((u8 *)v + 0xF0))->Suspend(&paf::View::PsjsCompleteSuspend, (void *)(v), (void *)(0), (void *)(0));
     }
     func_0000029C();
     s32 p20 = *(s32 *)(o + 0x20);
@@ -3432,7 +3431,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00034280);
 extern "C" {
     extern const char D_00044D3C[];
     extern const char D_00044D54[];
-    void _ZN3paf4View18PsjsCompleteResumeEPvS1_S1_b(void *, void *, void *, bool);
     void _ZN3vsh25ShowButtonNavigation_BackEb(bool);
     void _ZN3vsh13Infobar_CloseEv(void);
 }
@@ -3440,7 +3438,7 @@ extern "C" {
 extern "C" s32 func_00034424(void) {
     paf::View *v = (paf::View *)paf::View::Find(D_00044D3C);
     if (v != 0) {
-        ((PSJSExec *)((u8 *)v + 0xF0))->Resume((void (*)(void*, void*, void*, bool))(_ZN3paf4View18PsjsCompleteResumeEPvS1_S1_b), (void *)(v), (void *)(0), (void *)(0));
+        ((PSJSExec *)((u8 *)v + 0xF0))->Resume(&paf::View::PsjsCompleteResume, (void *)(v), (void *)(0), (void *)(0));
     }
     _ZN3vsh25ShowButtonNavigation_BackEb(false);
     _ZN3vsh13Infobar_CloseEv();

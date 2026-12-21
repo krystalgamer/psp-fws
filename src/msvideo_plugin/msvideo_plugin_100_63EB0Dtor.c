@@ -396,7 +396,6 @@ void func_0001CE70(s32 arg0) {
 }
 
 extern "C" void *_ZN3paf8PhButton10WidgetTypeEv();
-extern "C" RCPtrCE9C _ZNK3paf4View10GetTextureEPKc(void *, const char *);
 extern "C" s32 sce_paf_private_sprintf(char *, const char *, ...);
 extern "C" const char D_00063D9C[];
 extern "C" const char D_00063DB4[];
@@ -423,14 +422,14 @@ extern "C" void func_0001CE9C(ObjCE9C *self, WidC5D0 *parent) {
     if (self->view == 0) return;
     for (int i = 0; i < 13; i++) {
         {
-            RCPtrCE9C t = _ZNK3paf4View10GetTextureEPKc(self->view, names.n[i]);
-            func_0000E7B0((s32)&self->texA[i], (s32)t.p);
+            paf::SurfaceRCPtr<paf::Surface> t = ((paf::View *)self->view)->GetTexture(names.n[i]);
+            func_0000E7B0((s32)&self->texA[i], (s32)t.ptr);
         }
         char buf[32];
         sce_paf_private_sprintf(buf, D_00063DC8, names.n[i]);
         {
-            RCPtrCE9C t = _ZNK3paf4View10GetTextureEPKc(self->view, buf);
-            func_0000E7B0((s32)&self->texB[i], (s32)t.p);
+            paf::SurfaceRCPtr<paf::Surface> t = ((paf::View *)self->view)->GetTexture(buf);
+            func_0000E7B0((s32)&self->texB[i], (s32)t.ptr);
         }
     }
 }

@@ -1607,7 +1607,6 @@ struct Image67FC {
     }
 };
 
-extern "C" ImgBuf67FC _ZN3paf5Image8ToBufferEb(void *, bool);
 extern "C" void _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
     paf::Surface *, void *, int, int, ImageMode, ImageOrder, bool, int);
 extern "C" s32 _ZNK3paf11SurfaceBase13PixelsToBytesEi(const void *, int);
@@ -1620,7 +1619,7 @@ extern "C" void func_00005350(s32 status, void *img_) {
     if (status == 0 && img != 0) {
         paf::PhWidget *w = ((paf::View *) D_00031B30)->FindWidget(D_0003033C);
         if (w != 0) {
-            ImgBuf67FC ibuf = _ZN3paf5Image8ToBufferEb(img, true);
+            paf::Image::ImageBuffer ibuf = ((paf::Image *)img)->ToBuffer(true);
 
             const ImgInfo67FC *info = &img->info2C;
             paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
@@ -2075,7 +2074,7 @@ extern "C" void func_000061FC(s32 status, void *img_) {
     if (status == 0 && img != 0) {
         paf::PhXmItem *xm = PHOTO_WIDGET_CAST(paf::PhXmItem, ((paf::View *) D_00031B30)->FindWidget(D_0003048C));
         if (xm != 0) {
-            ImgBuf67FC ibuf = _ZN3paf5Image8ToBufferEb(img, true);
+            paf::Image::ImageBuffer ibuf = ((paf::Image *)img)->ToBuffer(true);
 
             const ImgInfo67FC *info = &img->info2C;
             paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
@@ -2160,7 +2159,7 @@ extern "C" void func_000065C4(s32 status, void *img_, void *w_) {
             c4->UpdateCameras();
         }
         paf::PhWidget *c1 = parent->GetChild(1);
-        ImgBuf67FC ibuf = _ZN3paf5Image8ToBufferEb(img, true);
+        paf::Image::ImageBuffer ibuf = ((paf::Image *)img)->ToBuffer(true);
 
         const ImgInfo67FC *info = &img->info2C;
         paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
@@ -2222,7 +2221,7 @@ extern "C" void func_000067FC(s32 status, void *img_, void *arg_) {
             ((paf::PhHandler *) w)->KillTimerCB(0x1000005);
         }
 
-        ImgBuf67FC ibuf = _ZN3paf5Image8ToBufferEb(img, true);
+        paf::Image::ImageBuffer ibuf = ((paf::Image *)img)->ToBuffer(true);
         const ImgInfo67FC *info = &img->info2C;
         paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
         void *pool = *(void **) ((u8 *) D_00031B30 + 0x1B4);
@@ -4146,7 +4145,7 @@ extern "C" void func_0000B154(s32 status, void *img_, void *self_) {
     SelfB154 *self = (SelfB154 *) self_;
     if (status == 0 && img != 0) {
         self->unkC = 0;
-        ImgBuf67FC ibuf = _ZN3paf5Image8ToBufferEb(img, true);
+        paf::Image::ImageBuffer ibuf = ((paf::Image *)img)->ToBuffer(true);
 
         const ImgInfo67FC *info = &img->info2C;
         paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
@@ -4381,7 +4380,7 @@ extern "C" void func_0000BAA4(s32 status, void *img_, void *self_) {
     SelfBAA4 *self = (SelfBAA4 *) self_;
     if (status == 0 && img != 0) {
         self->unk10 = 0;
-        ImgBuf67FC ibuf = _ZN3paf5Image8ToBufferEb(img, true);
+        paf::Image::ImageBuffer ibuf = ((paf::Image *)img)->ToBuffer(true);
 
         const ImgInfo67FC *info = &img->info2C;
         paf::Surface *surf = (paf::Surface *) ::operator new(0x78);

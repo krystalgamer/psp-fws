@@ -156,7 +156,6 @@ void func_00014E68(void *, void *, Obj14E68 *);
 void func_00015078(Wid15078 *);
 void func_0000015C(s32, s32);
 void func_000144B8(s32);
-void *_ZN3paf4View4FindEPKc(const char *);
 const char *_ZN3paf9PhNumSpin10WidgetTypeEv(void);
 const char *_ZN3paf6PhText10WidgetTypeEv(void);
 const char *_ZN3paf10PhProgress10WidgetTypeEv(void);
@@ -216,7 +215,7 @@ extern "C" void func_00013BA8(Self13BA8 *self) {
 
     self->f50 = (paf::PhWidget *)self->f14->FindChild(D_00042934, 0);
     if (self->f50 != 0) {
-        void *v = _ZN3paf4View4FindEPKc(D_00042A0C);
+        void *v = (void *)paf::View::Find(D_00042A0C);
         if (v != 0) {
             const u16 *txt = (const u16 *)scePaf_BB3CBD19((s32)v, (M2C_UNK *)D_00042A1C, -1);
             VWStr13BA8 s;

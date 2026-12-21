@@ -651,6 +651,17 @@ public:
     s32 unk338;             /* +0x338 focus row within the view */
     s32 unk33C;             /* +0x33C focused item */
 };
+enum ImageFormat {};
+class Image {
+public:
+    struct ImageBuffer { void *ptr; u32 size; };
+    static Image *Open(void *, unsigned int, void *, ImageFormat);
+    int Load(bool);
+    int UnLoad();
+    ~Image();
+    ImageBuffer ToBuffer(bool);
+    ImageBuffer ToCLUTBuffer(bool);
+};
 }
 }
 #endif
