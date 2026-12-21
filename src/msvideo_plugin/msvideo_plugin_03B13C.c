@@ -1,7 +1,9 @@
+/* cflags[100]: -O2 */
 /* cflags: -Os */
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
 #include "common.h"
+#define MSVIDEO_3B180_IMPL 1
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION == 100
@@ -11,7 +13,7 @@ s32 func_0003B13C_v100(s32 a0, s32 a1, u32 *a2) {
     s32 r = 0x2002;
     s32 p = *(s32 *)(a0 + 0x28C);
     if (p != 0) {
-        if (a1 == 0x73796E63) {
+        if (__builtin_expect(a1 == 0x73796E63, 1)) {
             s32 q = *(s32 *)(p + 8);
             if (q != 0) {
                 r = 0;
@@ -22,7 +24,58 @@ s32 func_0003B13C_v100(s32 a0, s32 a1, u32 *a2) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03B13C", func_0003B180);
+struct S3_3B180 {
+    u8 pad0[8];
+    u16 cnt;
+    u16 padA;
+    void **arr;
+};
+
+struct S2_3B180 {
+    u8 pad0[8];
+    S3_3B180 *m08;
+};
+
+struct S1_3B180 {
+    u8 pad0[0x28C];
+    S2_3B180 *m28C;
+    u32 pad290;
+    void *m294;
+};
+
+extern "C" s32 func_00042330(void *, void *, void *);
+
+extern "C" s32 func_0003B180(s32 a0_, u32 tag, u32 idx, void *a3) {
+    S1_3B180 *a0 = (S1_3B180 *)a0_;
+    void *p = a0->m294;
+    if (p == NULL) {
+        return 4;
+    }
+    S2_3B180 *q = a0->m28C;
+    if (q == NULL) {
+        return 0x2002;
+    }
+    if (idx == 0) {
+        return 6;
+    }
+    if (__builtin_expect(tag == 0x73796E63, 0)) {
+        S3_3B180 *r = q->m08;
+        if (r == NULL) {
+            return 0x2002;
+        }
+        if (r->cnt < idx) {
+            return 0x2002;
+        }
+        void *entry = r->arr[idx - 1];
+        if (entry != NULL) {
+            if (func_00042330(p, entry, a3) != 0) {
+                return 0x2003;
+            }
+            return 0;
+        }
+    }
+    return 0x2002;
+}
 
 s32 func_0002E310(struct Unk_func_00039644_0 *arg0, s32 *arg1) {
     s32 var_v1;
