@@ -302,3 +302,4 @@ _ZTV15PhSRender_844DC = D_000D1930 - 8;
 _ZTV12Appear_844DC = D_00107CE8 - 8;
 func_000844DC = _ZN12Appear_844DCC2EPN3paf8PhWidgetE;
 func_00084A54 = _ZN12Appear_844DCC1EPN3paf8PhWidgetE;
+_ZN3paf8PhXmList16DeleteItem_timerEi = func_0008422C;

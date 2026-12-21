@@ -318,3 +318,4 @@ _ZTV16PhSRender_112B60 = D_0016EE58 - 8;
 _ZTV13Appear_112B60 = D_0019CE48 - 8;
 func_00112B60 = _ZN13Appear_112B60C2EPN3paf8PhWidgetE;
 func_001130D8 = _ZN13Appear_112B60C1EPN3paf8PhWidgetE;
+_ZN3paf8PhXmList16DeleteItem_timerEi = func_0009ABBC;
