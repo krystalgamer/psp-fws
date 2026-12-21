@@ -7236,7 +7236,6 @@ void _TIFFsetShortArray(s32 arg0, s32 arg1, s32 arg2);
 void _TIFFsetString(s32 arg0, M2C_UNK arg1);
 M2C_UNK _Z11PSJS_Mallocj(u32 arg0);
 s32 _Z9PSJS_ExecRK11PSJSContext(s32);
-M2C_UNK _Z9PSJS_FreePv(void *arg0);
 #if FW_VERSION == 100
 s32 _ZN10PSJSObjectC2ERK11PSJSContext(s32, s32);
 #endif
@@ -7251,8 +7250,6 @@ void _ZN11PSJSContextD1Ev(s32 **arg0);
 void _ZN13PSJSPageTable12PageCloseAllEPN3paf4ViewE(s32 arg0);
 s32 _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext13PSJSValueType(s32 *arg0, s32 arg1);
 s32 _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextRK10psjsvector(s32 *arg0, M2C_UNK arg1);
-s32 _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti(s32 *arg0, s32 arg1);
-M2C_UNK _ZN13PSJSValueImpl6DecRefEv(s32);
 void _ZN14Class_00126EC8D0Ev(struct Unk_func_000441A4_0 *arg0);
 void _ZN14Class_00126EC8D1Ev(struct Unk_func_00044190_0 *arg0);
 s32 _ZN14Class_00126EC8D2Ev(s32 arg0);
@@ -7484,14 +7481,9 @@ s32 _ZN3paf9PhSRender8SetStyleEiRK4vec4(void);
 s32 _ZN3paf9PhSRender8SetStyleEib(void);
 s32 _ZN3paf9PhSRender8SetStyleEif(void);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEii(s32);
-s32 _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(s32, s32, s32, s32, s32, s32);
 s32 _ZN8PSJSExec21RegistExecTopPriorityEPFvPvS0_S0_bES0_S0_S0_b(s32, s32, s32, s32, s32, s32);
-s32 _ZN8PSJSExec7SuspendEPFvPvS0_S0_bES0_S0_S0_(s32 *arg0);
-M2C_UNK _ZN8PSJSHeap12private_freeEPv(void *);
 void _ZN8PSJSHeapD1Ev(void);
 void _ZN8psjsnameC1ERK11PSJSContextPKti(s32 arg0, s32 *arg1, s32 arg2, s32 arg3);
-M2C_UNK _ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl(s32, s32, s32);
-s32 _ZN9PSJSValueaSERKS_(s32, s32);
 s32 _ZNK11PSJSContext11GetUserDataEv(void **arg0);
 #if FW_VERSION == 100
 float _ZNK3paf11PhLabelText12GetTextWidthEv(void *arg0);

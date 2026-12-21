@@ -426,17 +426,12 @@ struct PSJSWidgetValImpl {
     s32 type;
     PSJSWidgetObj *ptr;
 };
-extern "C" float _ZNK9PSJSValue7ToFloatEv(const void *);
-extern "C" void _ZN9PSJSValueaSEP13PSJSValueImpl(void *, void *);
-extern "C" void *_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext(void *);
-extern "C" void *_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(void *, float);
-extern "C" void *_Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue(void *, s32, void *);
 extern "C" void func_000D8738(paf::PhWidget *, const vec4 &, const vec4 &, s32);
 struct PSJSWidgetVal {
     PSJSWidgetValImpl *p;
     PSJSWidgetVal(PSJSWidgetValImpl *x) : p(x) { if (p) p->refcnt++; }
-    ~PSJSWidgetVal() { if (p) ((void (*)(void *))_ZN13PSJSValueImpl6DecRefEv)(p); }
-    float ToFloat() const { return _ZNK9PSJSValue7ToFloatEv(this); }
+    ~PSJSWidgetVal() { if (p) ((PSJSValueImpl *)(p))->DecRef(); }
+    float ToFloat() const { return ((const PSJSValue *)(this))->ToFloat(); }
     PSJSWidgetObj *ToObj() const {
         if (p != 0 && p->type == 9) return p->ptr;
         return 0;
@@ -476,7 +471,7 @@ extern "C" s32 func_00017AA4(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc,
             ((paf::PhHandler *)w)->KillTimerCB(0x1000001);
         }
     }
-    ((void (*)(void *, void *))_ZN9PSJSValueaSERKS_)(ret_v, self_v);
+    (*(PSJSValue *)(ret_v) = *(const PSJSValue *)(self_v));
     return 1;
 }
 
@@ -510,7 +505,7 @@ extern "C" s32 func_00017BD4(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc,
             func_000D8738(w, v1, v2, 0);
         }
     }
-    ((void (*)(void *, void *))_ZN9PSJSValueaSERKS_)(ret_v, self_v);
+    (*(PSJSValue *)(ret_v) = *(const PSJSValue *)(self_v));
     return 1;
 }
 
@@ -536,7 +531,7 @@ extern "C" s32 func_00017D14(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc,
             ((paf::PhHandler *)w)->KillTimerCB(0x1000004);
         }
     }
-    ((void (*)(void *, void *))_ZN9PSJSValueaSERKS_)(ret_v, self_v);
+    (*(PSJSValue *)(ret_v) = *(const PSJSValue *)(self_v));
     return 1;
 }
 
@@ -562,7 +557,7 @@ extern "C" s32 func_00017E48(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc,
             ((paf::PhHandler *)w)->KillTimerCB(0x1000005);
         }
     }
-    ((void (*)(void *, void *))_ZN9PSJSValueaSERKS_)(ret_v, self_v);
+    (*(PSJSValue *)(ret_v) = *(const PSJSValue *)(self_v));
     return 1;
 }
 
@@ -591,7 +586,7 @@ extern "C" s32 func_00017F74(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc,
             ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
         }
     }
-    ((void (*)(void *, void *))_ZN9PSJSValueaSERKS_)(ret_v, self_v);
+    (*(PSJSValue *)(ret_v) = *(const PSJSValue *)(self_v));
     return 1;
 }
 
@@ -617,7 +612,7 @@ extern "C" s32 func_000180C4(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc,
             ((paf::PhHandler *)w)->KillTimerCB(0x1000006);
         }
     }
-    ((void (*)(void *, void *))_ZN9PSJSValueaSERKS_)(ret_v, self_v);
+    (*(PSJSValue *)(ret_v) = *(const PSJSValue *)(self_v));
     return 1;
 }
 #else
@@ -769,15 +764,15 @@ extern "C" s32 func_00018510(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc,
     }
     if (w != 0) {
         PSJSWidgetVal arr[3] = {
-            PSJSWidgetVal((PSJSWidgetValImpl *)_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(ctx, pos.x)),
-            PSJSWidgetVal((PSJSWidgetValImpl *)_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(ctx, pos.y)),
-            PSJSWidgetVal((PSJSWidgetValImpl *)_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(ctx, pos.z))
+            PSJSWidgetVal((PSJSWidgetValImpl *)PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx), pos.x)),
+            PSJSWidgetVal((PSJSWidgetValImpl *)PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx), pos.y)),
+            PSJSWidgetVal((PSJSWidgetValImpl *)PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx), pos.z))
         };
-        void *a = _Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue(ctx, 3, arr);
-        _ZN9PSJSValueaSEP13PSJSValueImpl(ret_v, a);
+        void *a = PSJS_BuildValueImpl_Array(*(const PSJSContext *)(ctx), 3, (PSJSValue *)(arr));
+        *(PSJSValue *)(ret_v) = (PSJSValueImpl *)(a);
     } else {
-        void *u = _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext(ctx);
-        _ZN9PSJSValueaSEP13PSJSValueImpl(ret_v, u);
+        void *u = PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx));
+        *(PSJSValue *)(ret_v) = (PSJSValueImpl *)(u);
     }
     return 1;
 }
@@ -873,16 +868,16 @@ extern "C" s32 func_000189AC(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc,
     }
     if (w != 0) {
         PSJSWidgetVal arr[4] = {
-            PSJSWidgetVal((PSJSWidgetValImpl *)_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(ctx, col.x)),
-            PSJSWidgetVal((PSJSWidgetValImpl *)_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(ctx, col.y)),
-            PSJSWidgetVal((PSJSWidgetValImpl *)_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(ctx, col.z)),
-            PSJSWidgetVal((PSJSWidgetValImpl *)_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(ctx, col.w))
+            PSJSWidgetVal((PSJSWidgetValImpl *)PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx), col.x)),
+            PSJSWidgetVal((PSJSWidgetValImpl *)PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx), col.y)),
+            PSJSWidgetVal((PSJSWidgetValImpl *)PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx), col.z)),
+            PSJSWidgetVal((PSJSWidgetValImpl *)PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx), col.w))
         };
-        void *a = _Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue(ctx, 4, arr);
-        _ZN9PSJSValueaSEP13PSJSValueImpl(ret_v, a);
+        void *a = PSJS_BuildValueImpl_Array(*(const PSJSContext *)(ctx), 4, (PSJSValue *)(arr));
+        *(PSJSValue *)(ret_v) = (PSJSValueImpl *)(a);
     } else {
-        void *u = _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext(ctx);
-        _ZN9PSJSValueaSEP13PSJSValueImpl(ret_v, u);
+        void *u = PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx));
+        *(PSJSValue *)(ret_v) = (PSJSValueImpl *)(u);
     }
     return 1;
 }
@@ -900,15 +895,15 @@ extern "C" s32 func_00018B4C(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc,
     }
     if (w != 0) {
         PSJSWidgetVal arr[3] = {
-            PSJSWidgetVal((PSJSWidgetValImpl *)_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(ctx, rot.x)),
-            PSJSWidgetVal((PSJSWidgetValImpl *)_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(ctx, rot.y)),
-            PSJSWidgetVal((PSJSWidgetValImpl *)_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf(ctx, rot.z))
+            PSJSWidgetVal((PSJSWidgetValImpl *)PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx), rot.x)),
+            PSJSWidgetVal((PSJSWidgetValImpl *)PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx), rot.y)),
+            PSJSWidgetVal((PSJSWidgetValImpl *)PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx), rot.z))
         };
-        void *a = _Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue(ctx, 3, arr);
-        _ZN9PSJSValueaSEP13PSJSValueImpl(ret_v, a);
+        void *a = PSJS_BuildValueImpl_Array(*(const PSJSContext *)(ctx), 3, (PSJSValue *)(arr));
+        *(PSJSValue *)(ret_v) = (PSJSValueImpl *)(a);
     } else {
-        void *u = _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext(ctx);
-        _ZN9PSJSValueaSEP13PSJSValueImpl(ret_v, u);
+        void *u = PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx));
+        *(PSJSValue *)(ret_v) = (PSJSValueImpl *)(u);
     }
     return 1;
 }
@@ -1070,7 +1065,7 @@ extern "C" s32 func_00019130(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc,
             w->SetAnim(0x1000002, t, 0.0f, 0, v);
         }
     }
-    ((void (*)(void *, void *))_ZN9PSJSValueaSERKS_)(ret_v, self_v);
+    (*(PSJSValue *)(ret_v) = *(const PSJSValue *)(self_v));
     return 1;
 }
 #else
@@ -1938,12 +1933,11 @@ struct PSJSValueImpl_DBD69B7B {
     s32 refcnt;
 };
 extern "C" void _ZN13psjsname_impl6DecRefEv(void *);
-extern "C" void _ZN9PSJSValue7SetAttrERK8psjsnameRKS_(void *, const void *, const void *);
 extern "C" PSJSValueImpl_DBD69B7B *func_0001BBB4(const void *, void *, u8);
 struct Val_DBD69B7B {
     PSJSValueImpl_DBD69B7B *p;
     Val_DBD69B7B(PSJSValueImpl_DBD69B7B *x) : p(x) { if (p) p->refcnt++; }
-    ~Val_DBD69B7B() { if (p) ((void (*)(PSJSValueImpl_DBD69B7B *))_ZN13PSJSValueImpl6DecRefEv)(p); }
+    ~Val_DBD69B7B() { if (p) ((PSJSValueImpl *)(p))->DecRef(); }
 };
 struct Name_DBD69B7B {
     void *p;
@@ -1957,6 +1951,7 @@ struct Entry_DBD69B7B {
     u8 b0C;
     u8 pad[3];
 };
+extern "C" void _ZN9PSJSValue7SetAttrERK8psjsnameRKS_(void *, const void *, const void *);
 extern "C" void scePaf_DBD69B7B(const void *ctx, void *obj, const Entry_DBD69B7B *tbl) {
     for (s32 i = 0; tbl[i].name != 0 && tbl[i].fn != 0; i++) {
         Val_DBD69B7B val(func_0001BBB4(ctx, tbl[i].fn, tbl[i].b0C));

@@ -122,7 +122,6 @@ extern "C" void func_0002F680(PSJSObject *self, psjsname const *n) {
 }
 
 extern "C" PSJSValue func_00031F70(const PSJSValue *, const PSJSContext &);
-extern "C" int _Z21PSJS_InternalExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_(const PSJSContext &, const PSJSValue &, PSJSValue &, int, PSJSValue *, PSJSValue *);
 extern "C" int func_0002F6C0(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     int n = 0;
     PSJSValue *args = 0;
@@ -138,7 +137,7 @@ extern "C" int func_0002F6C0(const PSJSContext &ctx, const PSJSValue &self, int,
         n = argc - 1;
         args = &argv[1];
     }
-    if (_Z21PSJS_InternalExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_(ctx, self, thisVal, n, args, &ret) != 0) {
+    if (PSJS_InternalExecFunc(ctx, self, thisVal, n, args, &ret) != 0) {
         res = 0;
     }
     return res;
@@ -199,7 +198,7 @@ extern "C" int func_0002F7FC(const PSJSContext &ctx, const PSJSValue &self, int,
         }
     }
     if (res) {
-        if (((int (*)(const PSJSContext &, const PSJSValue &, PSJSValue &, int, PSJSValue *, PSJSValue *))_Z21PSJS_InternalExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_)(ctx, self, thisVal, n, args, &ret) != 0) {
+        if (PSJS_InternalExecFunc(ctx, self, thisVal, n, args, &ret) != 0) {
             res = 0;
         }
         if (args != 0) {
@@ -780,7 +779,7 @@ void func_00031784(void *arg0) {
     }
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
     if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
-        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x14));
+        ((PSJSValueImpl *)(M2C_FIELD(arg0, s32 *, 0x14)))->DecRef();
     }
     ((PSJSAttrMap *)(arg0 + 8))->~PSJSAttrMap();
     PSJSObject::operator delete((void *) arg0);
@@ -1288,8 +1287,8 @@ s32 _Z11PSJS_Mallocj(u32 arg0) {
     return func_00027D60((s32) arg0);
 }
 
-s32 _Z9PSJS_FreePv(void *arg0) {
-    return _ZN8PSJSHeap12private_freeEPv(arg0);
+int PSJS_Free(void *arg0) {
+    PSJSHeap::private_free(arg0);
 }
 
 void func_00032A0C(s32 arg0) {

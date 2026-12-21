@@ -649,12 +649,12 @@ void func_000117C0(void **arg0) {
     if (var_v0 != var_a0) {
         do {
             temp_s0 = var_v0->unk4;
-            _ZN8PSJSHeap12private_freeEPv(var_v0);
+            PSJSHeap::private_free((void *)(var_v0));
             var_a0 = *arg0;
             var_v0 = temp_s0;
         } while (temp_s0 != var_a0);
     }
-    _ZN8PSJSHeap12private_freeEPv(var_a0);
+    PSJSHeap::private_free((void *)(var_a0));
 }
 
 struct N10B74 { N10B74 *next; N10B74 *prev; };
@@ -1085,8 +1085,6 @@ struct ValImpl_12820 {
 struct Val_12820 {
     ValImpl_12820 *p;
 };
-extern "C" void *_Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc(void *, s32, const char *);
-extern "C" void _ZN9PSJSValueaSEP13PSJSValueImpl(void *, void *);
 extern "C" s32 func_00012A94(s32);
 extern "C" s32 func_00012820(void *ctx, Val_12820 *self_v, s32 a2, s32 a3, s32 a4, void *ret_v) {
     ValImpl_12820 *impl = self_v->p;
@@ -1103,14 +1101,14 @@ extern "C" s32 func_00012820(void *ctx, Val_12820 *self_v, s32 a2, s32 a3, s32 a
             pg->view->count += wc;
             if (pg->view->count > 0x110) {
                 pg->view->count -= wc;
-                void *err = ((void *(*)(void *, s32, const char *))_Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc)(ctx, 0, "number of widgets reached to limit.");
-                ((void (*)(void *, void *))_ZN9PSJSValueaSEP13PSJSValueImpl)(ret_v, err);
+                void *err = PSJS_BuildValueImpl_Error(*(const PSJSContext *)(ctx), (PSJS_EXCEPTION_TYPE)(0), "number of widgets reached to limit.");
+                (*(PSJSValue *)(ret_v) = (PSJSValueImpl *)(err));
                 return 0;
             }
             _ZN3paf4View8PageOpenEPvii((s32)pg->view, (s32)pg->page, 0, 0);
         }
     }
-    ((void (*)(void *, void *))_ZN9PSJSValueaSERKS_)(ret_v, self_v);
+    (*(PSJSValue *)(ret_v) = *(const PSJSValue *)(self_v));
     return 1;
 }
 #else
@@ -1457,7 +1455,7 @@ void func_00013698(void *arg0) {
     }
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
     if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
-        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x14));
+        ((PSJSValueImpl *)(M2C_FIELD(arg0, s32 *, 0x14)))->DecRef();
     }
     ((PSJSAttrMap *)(arg0 + 8))->~PSJSAttrMap();
 }
@@ -1480,7 +1478,7 @@ void func_00013728(void *arg0) {
     }
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
     if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
-        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x14));
+        ((PSJSValueImpl *)(M2C_FIELD(arg0, s32 *, 0x14)))->DecRef();
     }
     ((PSJSAttrMap *)(arg0 + 8))->~PSJSAttrMap();
     PSJSObject::operator delete((void *) arg0);
@@ -1608,7 +1606,7 @@ struct Impl_13E1C { s32 ref; };
 struct Val_13E1C {
     Impl_13E1C *p;
     Val_13E1C(Impl_13E1C *x) : p(x) { if (p) p->ref++; }
-    ~Val_13E1C() { if (p) ((void (*)(Impl_13E1C *))_ZN13PSJSValueImpl6DecRefEv)(p); }
+    ~Val_13E1C() { if (p) ((PSJSValueImpl *)(p))->DecRef(); }
 };
 struct Sub_13E1C { u8 pad00[0xE8]; s32 ctx; };
 struct Mgr_13E1C { u8 pad00[0x1C]; Sub_13E1C *sub; s32 list20; };
@@ -1617,16 +1615,14 @@ struct L13D30;
 struct V13D30;
 extern "C" void *func_00014624(void *, Sub_13E1C *, void *, float, void *, void *, void *);
 extern "C" void func_00014B70(L13D30 *, V13D30 **);
-extern "C" void *_ZN10PSJSObjectnwEj(u32);
-extern "C" Impl_13E1C *_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextP10PSJSObject(void *, void *);
 extern "C" Val_13E1C func_00013E1C(Mgr_13E1C *self, void *a1, void *a2, s32 a3, void *a4, void *a5) {
-    void *obj = _ZN10PSJSObjectnwEj(0x38);
+    void *obj = PSJSObject::operator new(0x38);
     func_00014624(obj, self->sub, a1, (float)a3 / D_00137278, a2, a4, a5);
     void *ctx = &self->sub->ctx;
-    Impl_13E1C *impl = _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextP10PSJSObject(ctx, obj);
+    Impl_13E1C *impl = (Impl_13E1C *)PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx), (PSJSObject *)(obj));
     {
         Lock_13E1C lk;
-        Val_13E1C tmp(_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextP10PSJSObject(ctx, obj));
+        Val_13E1C tmp((Impl_13E1C *)PSJSValueImpl::NewFromPool(*(const PSJSContext *)(ctx), (PSJSObject *)(obj)));
         func_00014B70((L13D30 *)&self->list20, (V13D30 **)&tmp);
     }
     return Val_13E1C(impl);
@@ -1845,10 +1841,9 @@ struct List_14378 {
     PafListIter<Val_14378> end() { return PafListIter<Val_14378>(head); }
 };
 struct Mgr_14378 { u8 pad00[0x20]; List_14378 list; };
-extern "C" s32 _ZNK9PSJSValue7IsClassEPKt(Val_14378 *, const void *);
 extern "C" s32 func_00014378(void *ctx, Val_14378 *self_v, s32 a2, s32 argc, Val_14378 *argv, void *ret_v) {
     Mgr_14378 *mgr = (Mgr_14378 *)self_v->ToObj();
-    if (argc > 0 && _ZNK9PSJSValue7IsClassEPKt(&argv[0], &D_0016F328) != 0) {
+    if (argc > 0 && ((const PSJSValue *)(&argv[0]))->IsClass((const unsigned short *)(&D_0016F328)) != 0) {
         Timer_14378 *t = (Timer_14378 *)argv[0].ToObj();
         Lock_14378 lk;
         PafListIter<Val_14378> it;
@@ -1862,8 +1857,8 @@ extern "C" s32 func_00014378(void *ctx, Val_14378 *self_v, s32 a2, s32 argc, Val
         }
         return 1;
     }
-    void *err = _Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc(ctx, 5, "Timer.clearInterval()");
-    _ZN9PSJSValueaSEP13PSJSValueImpl(ret_v, err);
+    void *err = PSJS_BuildValueImpl_Error(*(const PSJSContext *)(ctx), (PSJS_EXCEPTION_TYPE)(5), "Timer.clearInterval()");
+    *(PSJSValue *)(ret_v) = (PSJSValueImpl *)(err);
     return 0;
 }
 #else
@@ -2017,7 +2012,7 @@ void ***func_00014C08(void ***arg0, struct Unk_func_00014C08_1 *arg1, void **arg
     if (temp_v1 != 0) {
         ((PSJSValueImpl *) (temp_v1))->PSJSValueImpl::DecRef();
     }
-    _ZN8PSJSHeap12private_freeEPv(temp_s0);
+    PSJSHeap::private_free((void *)(temp_s0));
     *arg0 = temp_s1;
     arg1->unk4 = (s32) (arg1->unk4 - 1);
     return arg0;
