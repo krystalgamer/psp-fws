@@ -204,7 +204,7 @@ public:
     s32 HandleFocusSwitchEvent(paf::PhEvent*);
     void UpdateCameras();
     void * FindChild(char const*, int);
-    int UpdateState();
+    void UpdateState();
     int GetChild(int) const;
     void DestroyWidget();
     void LookAt(paf::PhWidget *target, vec4 const &offset, paf::PhWidget *up, vec4 const &upOffset);

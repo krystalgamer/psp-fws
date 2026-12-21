@@ -1411,7 +1411,7 @@ struct Obj_6840 {
 
 extern "C" s32 scePaf_6840D208(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, float f12, s32 a9) {
     void *w = ::operator new(0x330);
-    _ZN3paf8PhWidgetC1EPS0_PNS_8PhAppearE((s32)w, a0, 0);
+    new ((void *)w) paf::PhWidget((paf::PhWidget *)a0, (paf::PhAppear *)0);
     if (w == 0) return 0;
     func_00002464((s32)((u8 *)w + 4), (s32)D_000D7724);
     Obj_6840 *mb = new Obj_6840(w, (void *)a4, (void *)a5, a6, (void *)a9);
@@ -1489,7 +1489,7 @@ static inline void set_v50_47880(void *w, vec4 const &v) {
 }
 extern "C" void *func_00047880(paf::PhWidget *parent, void *a1, s32 a2, void *a3, void *a4) {
     void *w = ::operator new(0x330);
-    _ZN3paf8PhWidgetC1EPS0_PNS_8PhAppearE((s32) w, (s32) parent, 0);
+    new ((void *)w) paf::PhWidget((paf::PhWidget *)parent, (paf::PhAppear *)0);
     if (w == 0) return 0;
     func_00002464((s32) ((u8 *) w + 4), (s32) D_000D7724);
     set_v50_47880(w, vec4(0.1f, 0.1f, 0.1f, 0.7f));

@@ -2232,7 +2232,7 @@ extern "C" void func_000DE558(W_DE558 *self, paf::PhWidget *parent, paf::PhAppea
     self->f350 = 0;
     self->f354 = 0;
     void *w = operator new(0x330);
-    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC1EPS0_PNS_8PhAppearE)(w, (paf::PhWidget *) self, 0);
+    new (w) paf::PhWidget((paf::PhWidget *)(paf::PhWidget *) self, (paf::PhAppear *)0);
     self->f358 = w;
     self->f35C = 0;
     Alloc_DE558_1 a1;
@@ -2258,7 +2258,7 @@ extern "C" void func_00084DE8(W_DE558 *self, paf::PhWidget *parent, paf::PhAppea
     self->f350 = 0;
     self->f354 = 0;
     void *w = operator new(0x330);
-    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC1EPS0_PNS_8PhAppearE)(w, (paf::PhWidget *) self, 0);
+    new (w) paf::PhWidget((paf::PhWidget *)(paf::PhWidget *) self, (paf::PhAppear *)0);
     self->f358 = w;
     self->f35C = 0;
     Alloc_DE558_1 a1;
@@ -2563,7 +2563,7 @@ extern "C" s32 func_000DEEF0(char *self, s32 id, s32 val, u8 b) {
         }
         return ret;
     }
-    return _ZN3paf8PhWidget8SetStyleEiib((u8 *) self, id, val, b);
+    return ((paf::PhWidget *)self)->paf::PhWidget::SetStyle(id, val, (bool)(b));
 }
 
 extern "C" s32 func_000DF0E8(char *self, s32 id, s32 val, s32 b) {
@@ -2597,7 +2597,7 @@ extern "C" s32 func_000DF0E8(char *self, s32 id, s32 val, s32 b) {
         }
         return ret;
     }
-    return _ZN3paf8PhWidget8SetStyleEiii(self, id, val, b);
+    return ((paf::PhWidget *)self)->paf::PhWidget::SetStyle(id, val, (int)(b));
 }
 
 extern "C" s32 func_000DF2E0(char *self, s32 id, s32 val, float b) {
@@ -2631,7 +2631,7 @@ extern "C" s32 func_000DF2E0(char *self, s32 id, s32 val, float b) {
         }
         return ret;
     }
-    return _ZN3paf8PhWidget8SetStyleEiif(self, id, val, b);
+    return ((paf::PhWidget *)self)->paf::PhWidget::SetStyle(id, val, (float)(b));
 }
 
 extern "C" s32 func_000DF4D4(char *self, s32 id, s32 val, void *b) {
@@ -2665,7 +2665,7 @@ extern "C" s32 func_000DF4D4(char *self, s32 id, s32 val, void *b) {
         }
         return ret;
     }
-    return _ZN3paf8PhWidget8SetStyleEiiRK4vec4(self, id, val, b);
+    return ((paf::PhWidget *)self)->paf::PhWidget::SetStyle(id, val, *(const vec4 *)(b));
 }
 
 extern "C" s32 func_000DF6CC(char *self, s32 *val, s32 id) {
@@ -2699,7 +2699,7 @@ extern "C" s32 func_000DF6CC(char *self, s32 *val, s32 id) {
         }
         return ret;
     }
-    return _ZN3paf8PhWidget10SetTextureERKNS_12SurfaceRCPtrINS_7SurfaceEEEi((u8 *) self, val, id);
+    return ((paf::PhWidget *)self)->paf::PhWidget::SetTexture(*(const paf::SurfaceRCPtr<paf::Surface> *)(val), id);
 }
 
 #undef PHL_GR

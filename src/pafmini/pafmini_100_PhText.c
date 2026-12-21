@@ -68,7 +68,7 @@ extern "C" void func_0007EFAC(void *, float);
 extern "C" void func_0007F070(void *, float);
 
 extern "C" void func_00069E74(Obj69E74 *self) {
-    ((void (*)(void *)) _ZN3paf8PhWidget11UpdateStateEv)(self);
+    ((paf::PhWidget *)self)->UpdateState();
     if (self->vscroll == 0) {
         return;
     }

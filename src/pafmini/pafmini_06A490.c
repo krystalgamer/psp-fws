@@ -1459,7 +1459,7 @@ extern "C" s32 func_0006EFA8(paf::PhXmList *self, u32 a1, s32 a2) {
     s32 ret = 0;
     s32 style = a1 & 0xFFFF;
     if (style < 0x2F) {
-        ret = _ZN3paf8PhWidget8SetStyleEii(self, style, style);
+        ret = ((paf::PhWidget *)self)->paf::PhWidget::SetStyle(style, style);
     } else if (style < 0x3D) {
         PafListIter<paf::PhXmItem *> it(self->items->next);
         u32 hi = a1 >> 16;
@@ -1513,7 +1513,7 @@ extern "C" s32 func_0006EFA8(paf::PhXmList *self, u32 a1, s32 a2) {
 extern "C" s32 func_0006F1BC(paf::PhXmList *self, u32 a1, float val) {
     s32 style = a1 & 0xFFFF;
     if (style < 0x2F) {
-        _ZN3paf8PhWidget8SetStyleEii(self, style, style);
+        ((paf::PhWidget *)self)->paf::PhWidget::SetStyle(style, style);
         return 0;
     }
     if (style < 0x3D) {

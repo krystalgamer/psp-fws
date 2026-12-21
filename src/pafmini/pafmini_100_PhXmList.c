@@ -30,7 +30,6 @@ INCLUDE_RODATA("nonmatchings/pafmini_100_PhXmList", D_000D96C4);
 extern char D_000D96C4[];
 
 extern "C" {
-void _ZN3paf8PhWidget13UpdateCamerasEv(void *);
 s32 _ZN3paf8PhXmList11SetItemTypeEii(void *, s32, s32);
 void func_00084A54(void *, void *);
 void func_00071C4C(void *, void *);
@@ -47,7 +46,7 @@ struct Appear_Xm {
 
 struct W_Xm {
     u8 raw[0x330];
-    inline W_Xm(void *p, void *a) { _ZN3paf8PhWidgetC1EPS0_PNS_8PhAppearE((s32)this, (s32)p, (s32)a); }
+    inline W_Xm(void *p, void *a) { new ((void *)this) paf::PhWidget((paf::PhWidget *)p, (paf::PhAppear *)a); }
 };
 
 struct RC_Xm {
@@ -150,7 +149,7 @@ PhXmList_Ctor::PhXmList_Ctor(paf::PhWidget *parent, paf::PhAppear *appear)
     f354 = w;
     func_00002464((s32)((char *)w + 4), (s32)D_000D96C4);
     f1FD = 0;
-    _ZN3paf8PhWidget13UpdateCamerasEv(this);
+    ((paf::PhWidget *)this)->UpdateCameras();
     _ZN3paf8PhXmList11SetItemTypeEii(this, 0, 0xFFFF);
     flags14 |= 0x590;
 }
@@ -1192,7 +1191,7 @@ extern "C" s32 func_0006EFA8(paf::PhXmList *self, u32 a1, s32 a2) {
     s32 ret = 0;
     s32 style = a1 & 0xFFFF;
     if (style < 0x2F) {
-        ret = _ZN3paf8PhWidget8SetStyleEii(self, style, style);
+        ret = ((paf::PhWidget *)self)->paf::PhWidget::SetStyle(style, style);
     } else if (style < 0x3D) {
         PafListIter<paf::PhXmItem *> it(self->items->next);
         u32 hi = a1 >> 16;
@@ -1246,7 +1245,7 @@ extern "C" s32 func_0006EFA8(paf::PhXmList *self, u32 a1, s32 a2) {
 extern "C" s32 func_0006F1BC(paf::PhXmList *self, u32 a1, float val) {
     s32 style = a1 & 0xFFFF;
     if (style < 0x2F) {
-        _ZN3paf8PhWidget8SetStyleEii(self, style, style);
+        ((paf::PhWidget *)self)->paf::PhWidget::SetStyle(style, style);
         return 0;
     }
     if (style < 0x3D) {
@@ -1377,7 +1376,7 @@ extern "C" s32 func_00086110(PhXmList_86110 *self, u32 arg1, const vec4 &arg2) {
         self->v370 = arg2;
         ret = ((ItemW_86110 *)self)->v74((s32)0xFFFF0038, arg2);
     } else if (lo < 0x2F) {
-        ret = ((s32 (*)(void *, s32, s32))_ZN3paf8PhWidget8SetStyleEii)(self, lo, lo);
+        ret = ((paf::PhWidget *)self)->paf::PhWidget::SetStyle(lo, lo);
     } else if (lo < 0x3D) {
         u32 hi = arg1 >> 16;
         XmIt_86110 it = self->items.begin();
@@ -1566,7 +1565,6 @@ struct XmList_6FB54 {
     float f3AC;
     float f3B0;
 };
-extern "C" void _ZN3paf8PhWidget13UpdateCamerasEv(void *);
 extern "C" void _ZN3paf8PhXmItem8BlinkEndEf(void *, float);
 extern "C" void _ZN3paf8PhXmItem7FocusInEff(void *, float, float);
 extern "C" void _ZN3paf8PhXmItem10BlinkStartEf(void *, float);
@@ -1591,7 +1589,7 @@ extern "C" void func_0006FB54(void *self_p, float arg1) {
             u8 *item = (u8 *) *it;
             item[0x1FE] = 1;
             item[0x1FF] = 1;
-            _ZN3paf8PhWidget13UpdateCamerasEv(item);
+            ((paf::PhWidget *)item)->UpdateCameras();
             if (i == self->f338) {
                 _ZN3paf8PhXmItem7FocusInEff(*it, arg1, 0.0f);
                 if (self->f3A9) {
@@ -1608,7 +1606,7 @@ extern "C" void func_0006FB54(void *self_p, float arg1) {
             u8 *item = (u8 *) *it;
             item[0x1FE] = 0;
             item[0x1FF] = 0;
-            _ZN3paf8PhWidget13UpdateCamerasEv(item);
+            ((paf::PhWidget *)item)->UpdateCameras();
         }
     }
 }

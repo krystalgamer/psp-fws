@@ -2946,11 +2946,7 @@ struct PSJSWidgetVt {
     vec4 col;
     const vec4 &GetColor() const { return col; }
 };
-extern "C" void _ZN3paf8PhWidget14SetPos_ontimerERK4vec4PS0_(paf::PhWidget *, const vec4 &, vec4 *);
 extern "C" void func_00053FF8(paf::PhWidget *, const vec4 &, const vec4 &, s32);
-extern "C" void _ZN3paf8PhWidget14SetRot_ontimerERK4vec4PS0_i(paf::PhWidget *, const vec4 &, vec4 *, s32);
-extern "C" PSJSWidgetVec4 _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(paf::PhWidget *, paf::PhWidget *, const PSJSWidgetVec4 &);
-extern "C" PSJSWidgetVec4 _ZN3paf8PhWidget6GetRotEPS0_RK4vec4i(paf::PhWidget *, paf::PhWidget *, const PSJSWidgetVec4 &, s32);
 
 extern "C" s32 func_00016BD8(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSWidgetVal *argv, void *ret_v) {
     float x = 0.0f, y = 0.0f, z = 0.0f;
@@ -2970,7 +2966,7 @@ extern "C" s32 func_00016BD8(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc,
         if (w != 0) {
             vec4 v;
             v.x = x; v.y = y; v.z = z; v.w = 1.0f;
-            _ZN3paf8PhWidget14SetPos_ontimerERK4vec4PS0_(w, v, 0);
+            ((paf::PhWidget *)w)->SetPos_ontimer(v, (paf::PhWidget *)0);
             ((paf::PhHandler *)w)->KillTimerCB(0x1000001);
         }
     }
@@ -3056,7 +3052,7 @@ extern "C" s32 func_00016F70(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc,
         if (w != 0) {
             vec4 v;
             v.x = x; v.y = y; v.z = z; v.w = 1.0f;
-            ((void (*)(paf::PhWidget *, const vec4 &))_ZN3paf8PhWidget16SetScale_ontimerERK4vec4)(w, v);
+            ((paf::PhWidget *)w)->SetScale_ontimer(v);
             ((paf::PhHandler *)w)->KillTimerCB(0x1000005);
         }
     }
@@ -3111,7 +3107,7 @@ extern "C" s32 func_000171E4(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc,
         if (w != 0) {
             vec4 v;
             v.x = x; v.y = y; v.z = z; v.w = 1.0f;
-            _ZN3paf8PhWidget14SetRot_ontimerERK4vec4PS0_i(w, v, 0, 0);
+            ((paf::PhWidget *)w)->SetRot_ontimer(v, (paf::PhWidget *)0, 0);
             ((paf::PhHandler *)w)->KillTimerCB(0x1000006);
         }
     }
@@ -3244,13 +3240,13 @@ INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_000174E0);
 #if FW_VERSION == 100
 extern "C" s32 func_000175F0(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSWidgetVal *argv, void *ret_v) {
     PSJSWidgetObj *obj = self_v->ToObj();
-    PSJSWidgetVec4 pos;
+    vec4 pos;
     paf::PhWidget *w;
     {
         PSJSWidgetLock lock;
         w = *(paf::PhWidget **)func_0000ED54(obj->f1C);
         if (w != 0) {
-            pos = _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(w, 0, PSJSWidgetVec4(0.0f, 0.0f, 0.0f, 1.0f));
+            pos = w->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
         }
     }
     if (w != 0) {
@@ -3375,13 +3371,13 @@ extern "C" s32 func_00017A80(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc,
 
 extern "C" s32 func_00017C1C(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSWidgetVal *argv, void *ret_v) {
     PSJSWidgetObj *obj = self_v->ToObj();
-    PSJSWidgetVec4 rot;
+    vec4 rot;
     paf::PhWidget *w;
     {
         PSJSWidgetLock lock;
         w = *(paf::PhWidget **)func_0000ED54(obj->f1C);
         if (w != 0) {
-            rot = _ZN3paf8PhWidget6GetRotEPS0_RK4vec4i(w, 0, PSJSWidgetVec4(0.0f, 0.0f, 0.0f, 1.0f), 0);
+            rot = w->GetRot(0, vec4(0.0f, 0.0f, 0.0f, 1.0f), 0);
         }
     }
     if (w != 0) {

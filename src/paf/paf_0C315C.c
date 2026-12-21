@@ -10,7 +10,7 @@ extern "C" void func_000C315C(void) {
     s32 temp_v0;
 
     temp_v0 = _Znwj(0x330);
-    _ZN3paf8PhWidgetC1EPS0_PNS_8PhAppearE(temp_v0, 0, 0);
+    new ((void *)temp_v0) paf::PhWidget((paf::PhWidget *)0, (paf::PhAppear *)0);
     D_001A53FC = temp_v0;
     func_0000202C(temp_v0 + 4, D_00199138);
 }

@@ -353,8 +353,8 @@ struct Widget_FC {
     u8 f1FC;
 };
 
-extern "C" void *_ZN3paf8PhWidget9FindChildEPKci(void *self_raw, const char *name, s32 mode) {
-    Widget_FC *self = (Widget_FC *)self_raw;
+void *paf::PhWidget::FindChild(char const *name, int mode) {
+    Widget_FC *self = (Widget_FC *)this;
     WIter_FC it = self->children1D8.begin();
     if (mode == 2) {
         for (; it != self->children1D8.end(); it++) {
@@ -369,7 +369,7 @@ extern "C" void *_ZN3paf8PhWidget9FindChildEPKci(void *self_raw, const char *nam
             if (sce_paf_private_strcmp((*it)->name04, Str_FC(name).p) == 0) {
                 return *it;
             }
-            void *res = _ZN3paf8PhWidget9FindChildEPKci(*it, name, mode);
+            void *res = ((paf::PhWidget *)(*it))->FindChild(name, mode);
             if (res != 0) {
                 if (mode == 0) {
                     return res;
@@ -473,7 +473,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_00052F88);
 #endif
 
 #if FW_VERSION == 100
-int paf::PhWidget::UpdateState() {
+void paf::PhWidget::UpdateState() {
     func_00043A40(this);
     func_00052F88(this);
     func_00054334(this);

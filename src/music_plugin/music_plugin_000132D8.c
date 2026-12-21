@@ -800,7 +800,7 @@ struct Ev15488;
 extern "C" void scePaf_DDA68BE8(void *, s32, f32, f32, s32, void *, void *);
 extern "C" void func_00015488(Obj15488 *, Ev15488 *, s32, paf::PhLabelText *);
 
-extern "C" s32 func_00014D7C(Class_0005CDA0 *self) {
+extern "C" void func_00014D7C(Class_0005CDA0 *self) {
     if (self->unk330 != 0) {
         paf::PhLabelText *l1 = (paf::PhLabelText *) self->unk338;
         if (((*(u32 *) ((u8 *) l1 + 0x10) >> 12) & 1) == 0) {
@@ -830,7 +830,7 @@ extern "C" s32 func_00014D7C(Class_0005CDA0 *self) {
             }
         }
     }
-    return self->paf::PhWidget::UpdateState();
+    self->paf::PhWidget::UpdateState();
 }
 #else
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00014D7C);

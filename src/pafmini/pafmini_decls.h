@@ -5393,31 +5393,10 @@ void _ZN3paf8PhCamera16SetVirtualScreenEfff(void *arg0, float fparg0, float fpar
 s32 _ZN3paf8PhIPAddr10WidgetTypeEv(void);
 s32 _ZN3paf8PhScroll10WidgetTypeEv(void);
 void _ZN3paf8PhScroll15SetShadowRenderEPNS_9PhSRenderE(struct Unk_scePaf_C07B7162_0 *arg0);
-s32 _ZN3paf8PhWidget10WidgetTypeEv(void);
-M2C_UNK _ZN3paf8PhWidget11UpdateStateEv(void *self);
-s32 _ZN3paf8PhWidget13DestroyWidgetEv(s32);
-void _ZN3paf8PhWidget16SetScale_ontimerERK4vec4(struct Unk_scePaf_58BFC2AC_0 *arg0, struct Unk_scePaf_58BFC2AC_1 *arg1);
-s32 _ZN3paf8PhWidget7SetAnimEiffiRK4vec4(void *self, s32, float, float, s32, void *);
-M2C_UNK _ZN3paf8PhWidget8GetStyleEiR4vec4(void *self, s32, void *);
 #ifdef __cplusplus
-M2C_UNK _ZN3paf8PhWidget8GetStyleEiRb(void *self, s32, bool *);
 #endif
-M2C_UNK _ZN3paf8PhWidget8GetStyleEiRf(void *self, s32, float *);
-M2C_UNK _ZN3paf8PhWidget8GetStyleEiRi(void *self, s32, s32 *);
-M2C_UNK _ZN3paf8PhWidget8GetStyleEiiR4vec4(void *self, s32, s32, void *);
 #ifdef __cplusplus
-M2C_UNK _ZN3paf8PhWidget8GetStyleEiiRb(void *self, s32, s32, bool *);
 #endif
-M2C_UNK _ZN3paf8PhWidget8GetStyleEiiRf(void *self, s32, s32, float *);
-M2C_UNK _ZN3paf8PhWidget8GetStyleEiiRi(void *self, s32, s32, s32 *);
-s32 _ZN3paf8PhWidget8SetStyleEiRK4vec4(s32 self);
-s32 _ZN3paf8PhWidget8SetStyleEib(s32, s32, s32);
-s32 _ZN3paf8PhWidget8SetStyleEif(s32 self);
-M2C_UNK _ZN3paf8PhWidget8SetStyleEii(void * self, s32 a1, s32 a2);
-M2C_UNK _ZN3paf8PhWidget8SetStyleEiiRK4vec4(void *self, s32, s32, void *);
-M2C_UNK _ZN3paf8PhWidget8SetStyleEiif(void *self, s32, s32, float);
-M2C_UNK _ZN3paf8PhWidget8SetStyleEiii(void * self, s32 a1, s32 a2, s32 a3);
-s32 _ZN3paf8PhWidgetC1EPS0_PNS_8PhAppearE(s32, s32, s32);
 s32 _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(s32, s32, s32);
 s32 _ZN3paf8PhWidgetD2Ev(s32);
 s32 _ZN3paf8PhXmItem10WidgetTypeEv(void);
@@ -5500,7 +5479,6 @@ M2C_UNK _ZNK3paf7PhSPrim8GetStyleEiRb(void *self, s32, bool *);
 M2C_UNK _ZNK3paf7PhSPrim8GetStyleEiRf(void *self, s32, float *);
 M2C_UNK _ZNK3paf7PhSPrim8GetStyleEiRi(s32);
 s32 _ZNK3paf8PhButton9IsInheritEPKc(s32 arg0, s32 arg1);
-s32 _ZNK3paf8PhWidget10GetTextureERNS_12SurfaceRCPtrINS_7SurfaceEEEi(Class_000D8898 *arg0);
 s32 _ZNK3paf9PhSRender8GetStyleEiR4vec4(void);
 s32 _ZNK3paf9PhSRender8GetStyleEiRb(void);
 s32 _ZNK3paf9PhSRender8GetStyleEiRf(void);
@@ -9901,9 +9879,7 @@ extern void func_00050A30(void *);
 extern int func_0004B5D0(void *);
 extern void func_000C1D84(int, int, const u16 *, __builtin_va_list);
 extern u8 D_00138148[];
-s32 _ZN3paf8PhWidget8SetStyleEiib(u8 *self, s32 id, s32 v, u8 b);
 
-s32 _ZN3paf8PhWidget10SetTextureERKNS_12SurfaceRCPtrINS_7SurfaceEEEi(u8 *self, s32 *tex, s32 id);
 
 #ifdef __cplusplus
 }

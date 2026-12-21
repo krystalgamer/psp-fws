@@ -275,8 +275,6 @@ INCLUDE_RODATA("nonmatchings/paf_0EBD10", D_0019AC04);
 #if FW_VERSION == 100
 extern "C" {
 void func_000F0C3C(void *);
-void _ZN3paf8PhWidget14SetPos_ontimerERK4vec4PS0_(void *, const vec4 &, void *);
-vec4 _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(void *, void *, const vec4 &);
 }
 
 static inline vec4 mkv_EC398(float a, float b, float c, float d) {
@@ -305,7 +303,7 @@ struct LblV_EC398 {
     virtual s32 SetAnim(s32 id, float dur, float delay, s32 ease, const vec4 &val);
 
     void SetPos(const vec4 &p, void *parent) {
-        _ZN3paf8PhWidget14SetPos_ontimerERK4vec4PS0_(this, p, parent);
+        ((paf::PhWidget *)this)->SetPos_ontimer(p, (paf::PhWidget *)parent);
         ((paf::PhHandler *)this)->KillTimerCB(0x01000001);
     }
     void SetColor(const vec4 &c) {
@@ -401,7 +399,7 @@ extern "C" void func_000EC398(PhNumSpin_EC398 *self) {
                 u8 newSlot = self->f6D4[i] ^ 1;
                 ((void (*)(void *, s32))func_0008A928)(self->f6E4[newSlot][i], (s32)self->f68C[curD]);
                 if (self->f333 != 0) {
-                    vec4 pos = _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(self->f6E4[oldSlot][i], 0, mkv_EC398(0.0f, 0.0f, 0.0f, 1.0f));
+                    vec4 pos = ((paf::PhWidget *)self->f6E4[oldSlot][i])->GetPos((paf::PhWidget *)0, mkv_EC398(0.0f, 0.0f, 0.0f, 1.0f));
                     pos.y = 0.0f;
                     self->f6E4[oldSlot][i]->SetPos(pos, 0);
                     pos.y = 10.0f * (float)self->f34C;

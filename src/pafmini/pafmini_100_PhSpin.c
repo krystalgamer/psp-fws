@@ -517,7 +517,7 @@ extern "C" s32 func_00068EE0(s32 a0_, s32 a1, bool a2) {
         a0[0x331] = a2;
         return 0;
     default:
-        return _ZN3paf8PhWidget8SetStyleEib((s32)a0, a1, a2);
+        return ((paf::PhWidget *)a0)->paf::PhWidget::SetStyle(a1, (bool)(a2));
     }
 }
 #else
@@ -549,7 +549,7 @@ extern "C" s32 func_00068F88(u8 *self, s32 id, bool *out) {
         *(u8 *) out = self[0x331];
         return 0;
     default:
-        return (s32) _ZN3paf8PhWidget8GetStyleEiRb(self, id, out);
+        return (s32) ((paf::PhWidget *)self)->paf::PhWidget::GetStyle(id, *(bool *)(out));
     }
 }
 #else
@@ -588,7 +588,7 @@ extern "C" s32 func_00069010(u8 *self, s32 id, s32 v, bool b) {
         return (*(s32 (***)(void *, s32, s32)) o)[0x68 / 4](o, v, b);
     }
     default:
-        return _ZN3paf8PhWidget8SetStyleEiib(self, id, v, b);
+        return ((paf::PhWidget *)self)->paf::PhWidget::SetStyle(id, v, (bool)(b));
     }
 }
 #else
@@ -632,7 +632,7 @@ extern "C" s32 func_00069124(u8 *self, s32 id, s32 v, s32 w) {
         return (*(s32 (***)(void *, s32, s32)) o)[0x6c / 4](o, v, w);
     }
     default:
-        return _ZN3paf8PhWidget8SetStyleEiii(self, id, v, w);
+        return ((paf::PhWidget *)self)->paf::PhWidget::SetStyle(id, v, (int)(w));
     }
 }
 #else
@@ -676,7 +676,7 @@ extern "C" s32 func_00069238(u8 *self, s32 id, s32 v, float f) {
         return (*(s32 (***)(void *, s32, float)) o)[0x70 / 4](o, v, f);
     }
     default:
-        return _ZN3paf8PhWidget8SetStyleEiif(self, id, v, f);
+        return ((paf::PhWidget *)self)->paf::PhWidget::SetStyle(id, v, (float)(f));
     }
 }
 #else
@@ -720,7 +720,7 @@ extern "C" s32 func_00069340(u8 *self, s32 id, s32 v, void *vec) {
         return (*(s32 (***)(void *, s32, void *)) o)[0x74 / 4](o, v, vec);
     }
     default:
-        return _ZN3paf8PhWidget8SetStyleEiiRK4vec4(self, id, v, vec);
+        return ((paf::PhWidget *)self)->paf::PhWidget::SetStyle(id, v, *(const vec4 *)(vec));
     }
 }
 #else
@@ -743,7 +743,6 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhSpin", func_00080BC4);
 
 #if FW_VERSION == 100
 struct FlagComp_69454 { s32 f0; unsigned long f4; };
-extern "C" s32 _ZN3paf8PhWidget10SetTextureERKNS_12SurfaceRCPtrINS_7SurfaceEEEi(u8 *, s32 *, s32);
 extern "C" s32 func_00069454(u8 *self, s32 *v, s32 id) {
     switch ((u16) id) {
     case 2:
@@ -755,7 +754,7 @@ extern "C" s32 func_00069454(u8 *self, s32 *v, s32 id) {
     case 0:
     case 1:
     default:
-        return _ZN3paf8PhWidget10SetTextureERKNS_12SurfaceRCPtrINS_7SurfaceEEEi(self, v, id);
+        return ((paf::PhWidget *)self)->paf::PhWidget::SetTexture(*(const paf::SurfaceRCPtr<paf::Surface> *)(v), id);
     case 3:
         { FlagComp_69454 *c = (FlagComp_69454 *) (self + 0x430); c->f4 |= 0x8000; }
         func_0000AC60((s32) (self + 0x494), *v);
