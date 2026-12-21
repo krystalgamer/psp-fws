@@ -96,8 +96,6 @@ struct ObjCE9C {
 };
 extern "C" void *_ZN3paf7PhPlane10WidgetTypeEv();
 extern "C" void *_ZN3paf6PhText10WidgetTypeEv();
-extern "C" vec4 _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(WidC5D0 *, WidC5D0 *, const vec4 &);
-extern "C" void _ZN3paf8PhWidget13UpdateCamerasEv(void *);
 struct Wid_1CCA0;
 struct S_1CCA0;
 extern "C" void func_0001CCA0(Wid_1CCA0 *, s32, S_1CCA0 *);
@@ -119,22 +117,22 @@ extern "C" void func_0001C5D0(ObjC5D0 *self) {
     self->m70 = 0;
     if (__builtin_expect(self->m28 != 0, 0)) {
         ((paf::PhHandler *)self->m28)->SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001CCA0, (void *)self);
-        self->pos40 = _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(self->m28, 0, vec4(0.0f, 0.0f, 0.0f, D_00063E7C));
+        self->pos40 = ((paf::PhWidget *)self->m28)->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_00063E7C));
         self->m28->m1FE = false;
         self->m28->m1FF = false;
-        _ZN3paf8PhWidget13UpdateCamerasEv(self->m28);
+        ((paf::PhWidget *)self->m28)->UpdateCameras();
     }
     if (__builtin_expect(self->m24 != 0, 0)) {
         self->pos30 = self->m24->getPos320();
         self->m24->m1FE = false;
         self->m24->m1FF = false;
-        _ZN3paf8PhWidget13UpdateCamerasEv(self->m24);
+        ((paf::PhWidget *)self->m24)->UpdateCameras();
     }
     if (__builtin_expect(self->m50 != 0, 0)) {
-        self->pos60 = _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(self->m50, 0, vec4(0.0f, 0.0f, 0.0f, D_00063E7C));
+        self->pos60 = ((paf::PhWidget *)self->m50)->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_00063E7C));
         self->m50->m1FE = false;
         self->m50->m1FF = false;
-        _ZN3paf8PhWidget13UpdateCamerasEv(self->m50);
+        ((paf::PhWidget *)self->m50)->UpdateCameras();
     }
     func_0001CE9C((ObjCE9C *)self, self->m14);
     func_0001D61C(self, self->m14);
@@ -229,26 +227,25 @@ extern "C" void func_0001C8A4(ObjC8A4 *self, s32 mode, const u16 *text) {
     }
 }
 
-extern "C" void UpdCam(void *) __asm__("_ZN3paf8PhWidget13UpdateCamerasEv");
 
 extern "C" void func_0001CBB4(char *a) {
     char *o = *(char **)(a + 0x24);
     if (__builtin_expect(o != 0, 0)) {
         o[0x1FE] = 0;
         o[0x1FF] = 0;
-        UpdCam(o);
+        ((paf::PhWidget *)o)->UpdateCameras();
     }
     o = *(char **)(a + 0x28);
     if (__builtin_expect(o != 0, 0)) {
         o[0x1FE] = 0;
         o[0x1FF] = 0;
-        UpdCam(o);
+        ((paf::PhWidget *)o)->UpdateCameras();
     }
     o = *(char **)(a + 0x50);
     if (__builtin_expect(o != 0, 0)) {
         o[0x1FE] = 0;
         o[0x1FF] = 0;
-        UpdCam(o);
+        ((paf::PhWidget *)o)->UpdateCameras();
     }
     o = *(char **)(a + 0x14);
     if (__builtin_expect(o != 0, 0)) ((paf::PhHandler *)o)->KillTimerCB(0x3000002);
@@ -296,7 +293,6 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_100_63EB0Dtor", D_00063DB4);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_100_63EB0Dtor", D_00063DC8);
 
-extern "C" void _ZN3paf8PhWidget13UpdateCamerasEv(void *);
 extern "C" const float D_00048138;
 extern "C" const float D_0004813C;
 struct Wid_1CCA0 {
@@ -345,7 +341,7 @@ extern "C" void func_0001CCA0(Wid_1CCA0 *w, s32 a1, S_1CCA0 *ctx) {
     dst->SetStyle74(0x12, &v);
     ctx->p24->b1FE = true;
     ctx->p24->b1FF = true;
-    _ZN3paf8PhWidget13UpdateCamerasEv(ctx->p24);
+    ((paf::PhWidget *)ctx->p24)->UpdateCameras();
 }
 
 s32 func_0001CD74(void *arg0) {
@@ -399,7 +395,6 @@ void func_0001CE70(s32 arg0) {
     func_0001D8E4(arg0);
 }
 
-extern "C" s32 _ZN3paf8PhWidget15ReorderChildrenEPKS0_S2_i(WidC5D0 *, WidC5D0 *, WidC5D0 *, s32);
 extern "C" void *_ZN3paf8PhButton10WidgetTypeEv();
 extern "C" RCPtrCE9C _ZNK3paf4View10GetTextureEPKc(void *, const char *);
 extern "C" s32 sce_paf_private_sprintf(char *, const char *, ...);
@@ -420,10 +415,10 @@ extern "C" void func_0001CE9C(ObjCE9C *self, WidC5D0 *parent) {
     self->m74 = btn;
     if (__builtin_expect(btn != 0, 0)) {
         btn->flags &= 0xFFFF000F;
-        self->pos100 = _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(btn, 0, vec4(0.0f, 0.0f, 0.0f, D_00048144));
+        self->pos100 = ((paf::PhWidget *)btn)->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_00048144));
     }
     func_0001D38C((s32)self);
-    _ZN3paf8PhWidget15ReorderChildrenEPKS0_S2_i(w->parent, w, 0, 0x20);
+    ((paf::PhWidget *)w->parent)->ReorderChildren((const paf::PhWidget *)w, (const paf::PhWidget *)0, 0x20);
     NamesCE9C names = *(const NamesCE9C *)D_00063D68;
     if (self->view == 0) return;
     for (int i = 0; i < 13; i++) {
@@ -534,7 +529,6 @@ void func_00018294(s32 arg0) {
 
 }
 
-extern "C" void UpdCam(void *) __asm__("_ZN3paf8PhWidget13UpdateCamerasEv");
 extern "C" void func_0001D38C_x(void *arg0) __asm__("func_0001D38C");
 
 void func_0001D38C_x(void *arg0) {
@@ -542,7 +536,7 @@ void func_0001D38C_x(void *arg0) {
     if (__builtin_expect(temp_v0 != NULL, 0)) {
         M2C_FIELD(temp_v0, s8 *, 0x1FE) = 0;
         M2C_FIELD(temp_v0, s8 *, 0x1FF) = 0;
-        UpdCam(temp_v0);
+        ((paf::PhWidget *)temp_v0)->UpdateCameras();
     }
     M2C_FIELD(arg0, s32 *, 0xF0) = -1;
 }
@@ -581,7 +575,7 @@ extern "C" void func_0001D61C(void *arg0, WidC5D0 *parent) {
     }
     FIND_BTN_1D61C(f80, D_00063E44);
     FIND_BTN_1D61C(f84, D_00063E60);
-    _ZN3paf8PhWidget15ReorderChildrenEPKS0_S2_i(*(WidC5D0 **) ((u8 *) self->f78 + 0x1CC), (WidC5D0 *) self->f78, NULL, 0x20);
+    ((paf::PhWidget *)*(WidC5D0 **) ((u8 *) self->f78 + 0x1CC))->ReorderChildren((const paf::PhWidget *)(WidC5D0 *) self->f78, (const paf::PhWidget *)NULL, 0x20);
     func_0001D8E4((s32) self);
 }
 #undef FIND_BTN_1D61C
@@ -606,7 +600,6 @@ void func_0001D894(void *arg0, void *arg1) {
     }
 }
 
-extern "C" void UpdCam(void *) __asm__("_ZN3paf8PhWidget13UpdateCamerasEv");
 
 extern "C" M2C_UNK func_0001D8E4(s32 a0_) {
     char *a0 = (char *)a0_;
@@ -614,7 +607,7 @@ extern "C" M2C_UNK func_0001D8E4(s32 a0_) {
     if (__builtin_expect(o != 0, 0)) {
         o[0x1FE] = 0;
         o[0x1FF] = 0;
-        UpdCam(o);
+        ((paf::PhWidget *)o)->UpdateCameras();
         char *t = *(char **)(a0 + 0x84);
         if (t) ((paf::PhHandler *)t)->KillTimerCB(0x3000005);
     }

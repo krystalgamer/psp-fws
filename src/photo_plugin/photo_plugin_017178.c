@@ -1381,7 +1381,6 @@ extern void *_ZN4VStr6AssignEPKc(void *, const char *);
 extern void _ZN12Str_0000389CD1Ev(void *);
 extern s32 sce_paf_private_sprintf(char *, const char *, ...);
 extern paf::ImageExtent func_000104AC(s32 w, s32 h, s32 W, s32 H, bool fill);
-extern void _ZN3paf8PhWidget14SetRot_ontimerERK4vec4PS0_i(paf::PhWidget *, const vec4 &, paf::PhWidget *, s32);
 extern void func_00005350(s32, void *);
 extern s32 _ZN3paf6PhText10WidgetTypeEv();
 }
@@ -1537,7 +1536,7 @@ extern "C" void func_00004B2C(void *self_, const char *texName) {
 
         vec4 thumbVec((float)thumbSz.w * fitScale, (float)thumbSz.h * fitScale, 0.0f, 1.0f);
         wThumb->SetSize(thumbVec);
-        _ZN3paf8PhWidget14SetRot_ontimerERK4vec4PS0_i(wThumb, vec4(0.0f, 0.0f, (float)self->rot * -3.141592741f * 0.5f, 1.0f), 0, 0);
+        ((paf::PhWidget *)wThumb)->SetRot_ontimer(vec4(0.0f, 0.0f, (float)self->rot * -3.141592741f * 0.5f, 1.0f), (paf::PhWidget *)0, 0);
         wThumb->KillTimerCB(0x1000006);
 
         {
@@ -1549,7 +1548,7 @@ extern "C" void func_00004B2C(void *self_, const char *texName) {
         }
 
         wFrame->SetSize(vec4(thumbVec.x + 20.0f, thumbVec.y + 20.0f, 0.0f, 1.0f));
-        _ZN3paf8PhWidget14SetRot_ontimerERK4vec4PS0_i(wFrame, vec4(0.0f, 0.0f, (float)self->rot * -3.141592741f * 0.5f, 1.0f), 0, 0);
+        ((paf::PhWidget *)wFrame)->SetRot_ontimer(vec4(0.0f, 0.0f, (float)self->rot * -3.141592741f * 0.5f, 1.0f), (paf::PhWidget *)0, 0);
         wFrame->KillTimerCB(0x1000006);
     }
 
@@ -2614,8 +2613,6 @@ struct Obj1BE10 {
 };
 extern const char D_0002298C[];
 extern const char D_000229A8[];
-extern "C" void _ZN3paf8PhWidget14SetRot_ontimerERK4vec4PS0_i(paf::PhWidget *, const vec4 &, paf::PhWidget *, s32);
-extern "C" vec4 _ZN3paf8PhWidget6GetRotEPS0_RK4vec4i(paf::PhWidget *, paf::PhWidget *, const vec4 &, s32);
 
 struct PhW1BE10 {
     u8 pad[0x1FE];
@@ -2649,8 +2646,8 @@ extern "C" s32 func_0001BE10(s32 arg0_) {
                 box = vec4(80.0f, 141.0f, 0.0f, 1.0f);
             }
             float ang = (float) rotIdx * -3.141592741f * 0.5f;
-            vec4 rot = _ZN3paf8PhWidget6GetRotEPS0_RK4vec4i(w3, NULL, vec4(0.0f, 0.0f, 0.0f, 1.0f), 0);
-            _ZN3paf8PhWidget14SetRot_ontimerERK4vec4PS0_i(w1, vec4(0.0f, rot.y, ang, 1.0f), NULL, 0);
+            vec4 rot = ((paf::PhWidget *)w3)->GetRot((paf::PhWidget *)NULL, vec4(0.0f, 0.0f, 0.0f, 1.0f), 0);
+            ((paf::PhWidget *)w1)->SetRot_ontimer(vec4(0.0f, rot.y, ang, 1.0f), (paf::PhWidget *)NULL, 0);
             w1->KillTimerCB(0x1000006);
             const vec4 *p320 = (const vec4 *) ((const char *) w3 + 0x320);
             vec4 s320 = *p320;

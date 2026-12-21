@@ -1252,14 +1252,13 @@ void func_00006E28(struct Unk_func_00006E28_0 *arg0) {
 #endif
 
 #if FW_VERSION < 201
-extern "C" void n1_a(void *) __asm__("_ZN3paf8PhWidget13UpdateCamerasEv");
 
 extern "C" void func_00006E68(void *a0) {
     void *t = M2C_FIELD(a0, void **, 0x14);
     if (__builtin_expect(t != 0, 0)) {
         M2C_FIELD(t, s8 *, 0x1FE) = 1;
         M2C_FIELD(t, s8 *, 0x1FF) = 1;
-        n1_a(t);
+        ((paf::PhWidget *)t)->UpdateCameras();
     }
 }
 #endif
@@ -1281,14 +1280,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0001B628);
 #endif
 
 #if FW_VERSION < 201
-extern "C" void m3_a(void *) __asm__("_ZN3paf8PhWidget13UpdateCamerasEv");
 
 extern "C" void func_00006EA0(void *a0) {
     void *t = M2C_FIELD(a0, void **, 0x14);
     if (__builtin_expect(t != 0, 0)) {
         M2C_FIELD(t, s8 *, 0x1FE) = 0;
         M2C_FIELD(t, s8 *, 0x1FF) = 0;
-        m3_a(t);
+        ((paf::PhWidget *)t)->UpdateCameras();
     }
 }
 #endif
@@ -4437,7 +4435,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000C4B4);
 #if FW_VERSION < 280
 #if FW_VERSION == 100
 extern "C" void _ZN3paf8PhXmList7FocusInEf(paf::PhXmList *, float);
-extern "C" void _ZN3paf8PhWidget8ShowFadeEfbi(paf::PhWidget *, float, bool, s32);
 extern "C" void func_0000BE28(void *, float);
 struct ObjBD10 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -4467,7 +4464,7 @@ extern "C" void func_0000BD10(void *a0, float f) {
             w->vfunc54(1, 0.0f);
             w->KillTimerCB(0x1000003);
         }
-        _ZN3paf8PhWidget8ShowFadeEfbi((paf::PhWidget *)self->m28, f, true, 0);
+        ((paf::PhWidget *)(paf::PhWidget *)self->m28)->ShowFade(f, true, 0);
     }
     func_0000BE28(self, f);
 }

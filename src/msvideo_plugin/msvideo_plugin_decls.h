@@ -5638,7 +5638,6 @@ M2C_UNK _ZN17Class_00048EF0_b2D1Ev(s32);
 s32 _ZN3paf7Surface4LockEv(void *);
 M2C_UNK _ZN3paf7Surface6UnlockEv(void *);
 M2C_UNK _ZN3paf8PhButtonD2Ev(M2C_UNK **);
-s32 _ZN3paf8PhWidget9FindChildEPKci(s32, M2C_UNK *, M2C_UNK);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(M2C_UNK **);
 s32 _ZN3vsh15GetString_EnterE6Locale(M2C_UNK);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);

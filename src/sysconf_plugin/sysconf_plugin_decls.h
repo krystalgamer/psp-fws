@@ -1170,7 +1170,6 @@ M2C_UNK _ZN3paf4View12PageActivateEPKc(void *self, char *);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK *);
 M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK _ZN3paf4View9PageCloseEPKc(void *self, char *);
-M2C_UNK _ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_(f32, M2C_UNK, M2C_UNK, void (*)(), M2C_UNK);
 M2C_UNK func_00000000(...);
 void func_0000015C(void);
 void func_00000178(s32 a, s32 b, s32 c, s32 d);

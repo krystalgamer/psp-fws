@@ -1714,7 +1714,6 @@ void _ZN16Class_000201C8_2D1Ev(s32 **arg0);
 void _ZN19Class_000201C8_v102C1Ev(void *arg0);
 void _ZN19Class_000201C8_v102C2Ev(void *arg0);
 void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(s32 *arg0, s32 arg1);
-s32 _ZN3paf8PhWidget11SetIntervalEifPFvPS0_PNS_7PhTimerEiPvES4_(f32, s32, M2C_UNK, M2C_UNK *, s32);
 M2C_UNK _ZNK3paf4View10GetTextureEPKc(s32 *, s32, M2C_UNK *);
 s32 _ZNK3paf4View8PageRootEPKc(s32, s32 *);
 M2C_UNK _ZdaPv(s32);

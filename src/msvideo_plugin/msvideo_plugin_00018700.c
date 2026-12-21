@@ -864,7 +864,6 @@ void func_0001B1F4(s32, s32);
 void func_0001A698(void *, void *, u8 *);
 void func_0001B3AC(void);
 void func_00019E54(void *);
-void _ZN3paf8PhWidget13UpdateCamerasEv(paf::PhWidget *);
 void _ZN3paf10PhProgress11SetMaxValueEf(paf::PhWidget *, float);
 void _ZN3paf10PhProgress8SetValueEf(paf::PhWidget *, float);
 const char *_ZN3paf9PhNumSpin10WidgetTypeEv(void);
@@ -953,7 +952,7 @@ extern "C" void func_000195FC(Self195FC *self) {
         WgtCam195FC *cam = (WgtCam195FC *)self->f6C;
         cam->f1FE = 0;
         cam->f1FF = 0;
-        _ZN3paf8PhWidget13UpdateCamerasEv((paf::PhWidget *)cam);
+        ((paf::PhWidget *)(paf::PhWidget *)cam)->UpdateCameras();
     }
 
     func_0000015C((s32)func_0001B3AC, (s32)self);

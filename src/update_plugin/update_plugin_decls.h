@@ -742,7 +742,6 @@ UpdWStrLocal UpdSetBackStringL(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavi
 bool UpdShowBack(bool b) __asm__("_ZN3vsh25ShowButtonNavigation_BackEb");
 bool UpdShowEnter(bool b) __asm__("_ZN3vsh26ShowButtonNavigation_EnterEb");
 extern "C" void func_00000A78(paf::PhWidget *w);
-M2C_UNK _ZN3paf8PhWidget8HideFadeEfbi(f32, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
 s32 func_00000180(void);

@@ -295,7 +295,6 @@ extern "C" void func_00015F8C(Obj15F8C *arg0) {
 }
 
 #if FW_VERSION == 100
-extern "C" void _ZN3paf8PhWidget13UpdateCamerasEv(void *);
 struct Wid_16020 {
     void **vt;
     u8 pad4[0x1FA];
@@ -317,22 +316,22 @@ extern "C" void func_00016020(S_16020 *self) {
     if (self->p24 != 0) {
         self->p24->b1FE = true;
         self->p24->b1FF = true;
-        _ZN3paf8PhWidget13UpdateCamerasEv(self->p24);
+        ((paf::PhWidget *)self->p24)->UpdateCameras();
     }
     if (self->p28 != 0) {
         self->p28->b1FE = true;
         self->p28->b1FF = true;
-        _ZN3paf8PhWidget13UpdateCamerasEv(self->p28);
+        ((paf::PhWidget *)self->p28)->UpdateCameras();
     }
     if (self->p60 != 0) {
         self->p60->b1FE = true;
         self->p60->b1FF = true;
-        _ZN3paf8PhWidget13UpdateCamerasEv(self->p60);
+        ((paf::PhWidget *)self->p60)->UpdateCameras();
     }
     if (self->p6C != 0) {
         self->p6C->b1FE = false;
         self->p6C->b1FF = false;
-        _ZN3paf8PhWidget13UpdateCamerasEv(self->p6C);
+        ((paf::PhWidget *)self->p6C)->UpdateCameras();
     }
     self->b70 = false;
 }

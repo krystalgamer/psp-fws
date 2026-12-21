@@ -5317,7 +5317,6 @@ s32 _ZN23Class_0005FCC0_b2_b2_b2D1Ev(s32);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK);
 M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
 void _ZN3paf4View9PageCloseEPv(s32, s32);
-void _ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_(float, s32, M2C_UNK, M2C_UNK *, s32);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(void *self);
 #if FW_VERSION == 100
 M2C_UNK _ZdlPv(M2C_UNK **);

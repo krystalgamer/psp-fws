@@ -914,7 +914,6 @@ void _ZN16Class_0000E6C0_2D0Ev(s32 **arg0);
 void _ZN16Class_0000E6C0_2D1Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 void _ZN3paf4View12PageCloseAllEv(s32);
-M2C_UNK _ZN3paf8PhWidget8ShowFadeEfbi(f32, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK func_00000000(...);

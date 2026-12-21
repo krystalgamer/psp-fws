@@ -296,7 +296,6 @@ extern const vec4 D_00045B10;
 extern const float D_000427A0;
 extern const float D_000427A4;
 void func_00014684(void *, void *, float *);
-void _ZN3paf8PhWidget13UpdateCamerasEv(Wgt15B90 *);
 }
 
 extern "C" void func_00015B90(s32 self_, s32 arg1_, M2C_UNK, M2C_UNK) {
@@ -309,7 +308,7 @@ extern "C" void func_00015B90(s32 self_, s32 arg1_, M2C_UNK, M2C_UNK) {
             Wgt15B90 *w88 = self->f88;
             w88->f1FE = 1;
             w88->f1FF = 1;
-            _ZN3paf8PhWidget13UpdateCamerasEv(w88);
+            ((paf::PhWidget *)w88)->UpdateCameras();
             w88 = self->f88;
             float a = D_000427A0;
             w88->v54(1, a);
@@ -332,7 +331,7 @@ extern "C" void func_00015B90(s32 self_, s32 arg1_, M2C_UNK, M2C_UNK) {
             Wgt15B90 *w84 = self->f84;
             w84->f1FE = 1;
             w84->f1FF = 1;
-            _ZN3paf8PhWidget13UpdateCamerasEv(w84);
+            ((paf::PhWidget *)w84)->UpdateCameras();
             w84 = self->f84;
             float a = D_000427A0;
             w84->v54(1, a);

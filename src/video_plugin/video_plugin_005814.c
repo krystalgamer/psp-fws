@@ -1692,11 +1692,8 @@ struct ObjA934 {
 };
 struct ObjB26C;
 struct ObjBA7C;
-extern "C" WidA934 *_ZN3paf8PhWidget9FindChildEPKci(WidA934 *, const char *, s32);
 extern "C" void *_ZN3paf7PhPlane10WidgetTypeEv();
 extern "C" void *_ZN3paf6PhText10WidgetTypeEv();
-extern "C" vec4 _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(WidA934 *, WidA934 *, const vec4 &);
-extern "C" void _ZN3paf8PhWidget13UpdateCamerasEv(WidA934 *);
 struct ObjB050;
 extern "C" void func_0000B050(void *, s32, ObjB050 *);
 extern "C" void func_0000B26C(ObjB26C *, WidA934 *);
@@ -1705,9 +1702,9 @@ extern "C" const f32 D_000418D8;
 
 #define FIND_TYPE_A934(field, name, typefn) do { \
     const char *_nm = name; \
-    self->field = (_ZN3paf8PhWidget9FindChildEPKci(self->m14, _nm, 0) != 0 && \
-                   _ZN3paf8PhWidget9FindChildEPKci(self->m14, _nm, 0)->IsType(typefn()) != 0) \
-                  ? _ZN3paf8PhWidget9FindChildEPKci(self->m14, _nm, 0) : 0; \
+    self->field = (((WidA934 *)((paf::PhWidget *)self->m14)->FindChild(_nm, 0)) != 0 && \
+                   ((WidA934 *)((paf::PhWidget *)self->m14)->FindChild(_nm, 0))->IsType(typefn()) != 0) \
+                  ? ((WidA934 *)((paf::PhWidget *)self->m14)->FindChild(_nm, 0)) : 0; \
 } while (0)
 
 extern "C" void func_0000A934(ObjA934 *self) {
@@ -1718,22 +1715,22 @@ extern "C" void func_0000A934(ObjA934 *self) {
     self->m70 = 0;
     if (__builtin_expect(self->m28 != 0, 0)) {
         ((paf::PhHandler *)self->m28)->SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000B050, (void *)self);
-        self->pos40 = _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(self->m28, 0, vec4(0.0f, 0.0f, 0.0f, D_000418D8));
+        self->pos40 = ((paf::PhWidget *)self->m28)->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_000418D8));
         self->m28->m1FE = false;
         self->m28->m1FF = false;
-        _ZN3paf8PhWidget13UpdateCamerasEv(self->m28);
+        ((paf::PhWidget *)self->m28)->UpdateCameras();
     }
     if (__builtin_expect(self->m24 != 0, 0)) {
         self->pos30 = self->m24->getPos320();
         self->m24->m1FE = false;
         self->m24->m1FF = false;
-        _ZN3paf8PhWidget13UpdateCamerasEv(self->m24);
+        ((paf::PhWidget *)self->m24)->UpdateCameras();
     }
     if (__builtin_expect(self->m50 != 0, 0)) {
-        self->pos60 = _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(self->m50, 0, vec4(0.0f, 0.0f, 0.0f, D_000418D8));
+        self->pos60 = ((paf::PhWidget *)self->m50)->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_000418D8));
         self->m50->m1FE = false;
         self->m50->m1FF = false;
-        _ZN3paf8PhWidget13UpdateCamerasEv(self->m50);
+        ((paf::PhWidget *)self->m50)->UpdateCameras();
     }
     func_0000B26C((ObjB26C *)self, self->m14);
     func_0000BA7C((ObjBA7C *)self, self->m14);
@@ -1822,7 +1819,7 @@ extern "C" void func_0000AC14(ObjAC14 *self, s32 mode, const u16 *text) {
     if (__builtin_expect(self->m24 != NULL, 0)) {
         self->m24->m1FE = false;
         self->m24->m1FF = false;
-        _ZN3paf8PhWidget13UpdateCamerasEv(self->m24);
+        ((paf::PhWidget *)self->m24)->UpdateCameras();
     }
     if (__builtin_expect(self->m28 != NULL, 0)) {
         {
@@ -1831,7 +1828,7 @@ extern "C" void func_0000AC14(ObjAC14 *self, s32 mode, const u16 *text) {
         }
         self->m28->m1FE = true;
         self->m28->m1FF = true;
-        _ZN3paf8PhWidget13UpdateCamerasEv(self->m28);
+        ((paf::PhWidget *)self->m28)->UpdateCameras();
         {
             WStrAC14 ws(text);
             self->m28->SetText(ws, 0);
@@ -1870,7 +1867,7 @@ extern "C" void func_0000AC14(ObjAC14 *self, s32 mode, const u16 *text) {
     if (tex.ptr != NULL) {
         self->m50->m1FE = true;
         self->m50->m1FF = true;
-        _ZN3paf8PhWidget13UpdateCamerasEv(self->m50);
+        ((paf::PhWidget *)self->m50)->UpdateCameras();
         self->m50->SetTex(tex, 0);
         paf::PhWidget *w50 = (paf::PhWidget *)self->m50;
         w50->SetPos_ontimer(self->pos60 + vec4(-z, z, z, D_000418E4), NULL);
@@ -1882,7 +1879,7 @@ extern "C" void func_0000AC14(ObjAC14 *self, s32 mode, const u16 *text) {
     } else {
         self->m50->m1FE = false;
         self->m50->m1FF = false;
-        _ZN3paf8PhWidget13UpdateCamerasEv(self->m50);
+        ((paf::PhWidget *)self->m50)->UpdateCameras();
         paf::PhWidget *w28 = (paf::PhWidget *)self->m28;
         w28->SetPos_ontimer(self->pos40, NULL);
         w28->KillTimerCB(0x1000001);
@@ -1892,26 +1889,25 @@ extern "C" void func_0000AC14(ObjAC14 *self, s32 mode, const u16 *text) {
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000AC14);
 #endif
 
-extern "C" void UpdCam_AF6C(void *) __asm__("_ZN3paf8PhWidget13UpdateCamerasEv");
 
 extern "C" void func_0000AF6C(char *a) {
     char *o = *(char **)(a + 0x24);
     if (__builtin_expect(o != 0, 0)) {
         o[0x1FE] = 0;
         o[0x1FF] = 0;
-        UpdCam_AF6C(o);
+        ((paf::PhWidget *)o)->UpdateCameras();
     }
     o = *(char **)(a + 0x28);
     if (__builtin_expect(o != 0, 0)) {
         o[0x1FE] = 0;
         o[0x1FF] = 0;
-        UpdCam_AF6C(o);
+        ((paf::PhWidget *)o)->UpdateCameras();
     }
     o = *(char **)(a + 0x50);
     if (__builtin_expect(o != 0, 0)) {
         o[0x1FE] = 0;
         o[0x1FF] = 0;
-        UpdCam_AF6C(o);
+        ((paf::PhWidget *)o)->UpdateCameras();
     }
     o = *(char **)(a + 0x14);
     if (__builtin_expect(o != 0, 0)) ((paf::PhHandler *)o)->KillTimerCB(0x3000002);
@@ -2077,7 +2073,6 @@ struct ObjB26C {
     u8 padFC[4];
     vec4 pos100;
 };
-extern "C" s32 _ZN3paf8PhWidget15ReorderChildrenEPKS0_S2_i(WidA934 *, WidA934 *, WidA934 *, s32);
 extern "C" void *_ZN3paf8PhButton10WidgetTypeEv();
 extern "C" RCPtrB26C _ZNK3paf4View10GetTextureEPKc(void *, const char *);
 extern "C" s32 sce_paf_private_sprintf(char *, const char *, ...);
@@ -2090,18 +2085,18 @@ extern "C" const f32 D_000418F4;
 struct NamesB26C { const char *n[14]; };
 
 extern "C" void func_0000B26C(ObjB26C *self, WidA934 *parent) {
-    WidA934 *w = _ZN3paf8PhWidget9FindChildEPKci(parent, D_000417F4, 0);
+    WidA934 *w = ((WidA934 *)((paf::PhWidget *)parent)->FindChild(D_000417F4, 0));
     if (w == 0) return;
-    WidA934 *btn = (_ZN3paf8PhWidget9FindChildEPKci(w, D_00041800, 0) != 0 &&
-                    _ZN3paf8PhWidget9FindChildEPKci(w, D_00041800, 0)->IsType(_ZN3paf8PhButton10WidgetTypeEv()) != 0)
-                   ? _ZN3paf8PhWidget9FindChildEPKci(w, D_00041800, 0) : 0;
+    WidA934 *btn = (((WidA934 *)((paf::PhWidget *)w)->FindChild(D_00041800, 0)) != 0 &&
+                    ((WidA934 *)((paf::PhWidget *)w)->FindChild(D_00041800, 0))->IsType(_ZN3paf8PhButton10WidgetTypeEv()) != 0)
+                   ? ((WidA934 *)((paf::PhWidget *)w)->FindChild(D_00041800, 0)) : 0;
     self->m74 = btn;
     if (__builtin_expect(btn != 0, 0)) {
         btn->flags &= 0xFFFF000F;
-        self->pos100 = _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(btn, 0, vec4(0.0f, 0.0f, 0.0f, D_000418F4));
+        self->pos100 = ((paf::PhWidget *)btn)->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_000418F4));
     }
     func_0000B744((s32)self);
-    _ZN3paf8PhWidget15ReorderChildrenEPKS0_S2_i(w->parent, w, 0, 0x20);
+    ((paf::PhWidget *)w->parent)->ReorderChildren((const paf::PhWidget *)w, (const paf::PhWidget *)0, 0x20);
     NamesB26C names = *(const NamesB26C *)D_000417BC;
     if (self->view == 0) return;
     for (int i = 0; i < 14; i++) {
@@ -2208,7 +2203,6 @@ void func_0000B73C(void) {
 
 }
 
-extern "C" void k2_a(void *) __asm__("_ZN3paf8PhWidget13UpdateCamerasEv");
 
 extern "C" void func_0000B744(s32 b0) {
     void *a0 = (void *)b0;
@@ -2216,7 +2210,7 @@ extern "C" void func_0000B744(s32 b0) {
     if (__builtin_expect(t != 0, 0)) {
         M2C_FIELD(t, s8 *, 0x1FE) = 0;
         M2C_FIELD(t, s8 *, 0x1FF) = 0;
-        k2_a(t);
+        ((paf::PhWidget *)t)->UpdateCameras();
     }
     M2C_FIELD(a0, s32 *, 0xFC) = -1;
 }
@@ -2239,20 +2233,20 @@ extern "C" const char D_000418A8[];
 extern "C" const char D_000418C0[];
 
 #define FIND_BTN_BA7C(field, name) do { \
-    self->field = (_ZN3paf8PhWidget9FindChildEPKci(self->m78, name, 0) != 0 && \
-                   _ZN3paf8PhWidget9FindChildEPKci(self->m78, name, 0)->IsType(_ZN3paf8PhButton10WidgetTypeEv()) != 0) \
-                  ? _ZN3paf8PhWidget9FindChildEPKci(self->m78, name, 0) : 0; \
+    self->field = (((WidA934 *)((paf::PhWidget *)self->m78)->FindChild(name, 0)) != 0 && \
+                   ((WidA934 *)((paf::PhWidget *)self->m78)->FindChild(name, 0))->IsType(_ZN3paf8PhButton10WidgetTypeEv()) != 0) \
+                  ? ((WidA934 *)((paf::PhWidget *)self->m78)->FindChild(name, 0)) : 0; \
     if (self->field != 0) self->field->flags &= 0xFFFF000F; \
 } while (0)
 
 extern "C" void func_0000BA7C(ObjBA7C *self, WidA934 *parent) {
-    self->m78 = _ZN3paf8PhWidget9FindChildEPKci(parent, D_00041850, 0);
+    self->m78 = ((WidA934 *)((paf::PhWidget *)parent)->FindChild(D_00041850, 0));
     if (self->m78 == 0) return;
     FIND_BTN_BA7C(m7C, D_00041868);
     FIND_BTN_BA7C(m80, D_00041888);
     FIND_BTN_BA7C(m84, D_000418A8);
     FIND_BTN_BA7C(m88, D_000418C0);
-    _ZN3paf8PhWidget15ReorderChildrenEPKS0_S2_i(self->m78->parent, self->m78, 0, 0x20);
+    ((paf::PhWidget *)self->m78->parent)->ReorderChildren((const paf::PhWidget *)self->m78, (const paf::PhWidget *)0, 0x20);
     func_0000BDA0((s32)self);
 }
 #else
@@ -2283,7 +2277,6 @@ void func_0000BD50(void *arg0, void *arg1) {
     }
 }
 
-extern "C" void UpdCam(void *) __asm__("_ZN3paf8PhWidget13UpdateCamerasEv");
 
 extern "C" s32 func_0000BDA0(s32 a0_) {
     char *a0 = (char *)a0_;
@@ -2291,7 +2284,7 @@ extern "C" s32 func_0000BDA0(s32 a0_) {
     if (__builtin_expect(o != 0, 0)) {
         o[0x1FE] = 0;
         o[0x1FF] = 0;
-        UpdCam(o);
+        ((paf::PhWidget *)o)->UpdateCameras();
         char *t = *(char **)(a0 + 0x88);
         if (t) ((paf::PhHandler *)t)->KillTimerCB(0x3000005);
     }
