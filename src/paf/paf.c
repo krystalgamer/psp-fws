@@ -842,7 +842,99 @@ extern "C" void func_000014F8(struct Unk_D_001A4E1C *self_v, paf::View *a1, void
 INCLUDE_ASM("nonmatchings/paf", func_000014F8);
 #endif
 
+#if FW_VERSION == 100
+struct Alloc_1614 {
+    Alloc_1614() {}
+    ~Alloc_1614() {}
+};
+
+struct Entry_1614 {
+    void *f00;
+    paf::PhWidget *w;
+    s32 pri;
+    s32 sub;
+};
+
+struct It_1614 {
+    Entry_1614 *p;
+    It_1614() {}
+    It_1614(Entry_1614 *p_) : p(p_) {}
+    ~It_1614() {}
+    It_1614 operator++(int) {
+        It_1614 tmp = *this;
+        p++;
+        return tmp;
+    }
+    It_1614 &operator+=(s32 n) { p += n; return *this; }
+    It_1614 operator+(s32 n) const { It_1614 t(*this); return t += n; }
+    bool operator!=(const It_1614 &o) const { return p != o.p; }
+    bool operator==(const It_1614 &o) const { return p == o.p; }
+};
+
+struct V1E44;
+struct It_24B8;
+struct V_21F8;
+struct RInsVec_228C;
+struct RInsIt_228C;
+extern "C" void func_00001E44(V1E44 *);
+extern "C" It_24B8 func_000024B8(V_21F8 *, const It_24B8 &, const It_24B8 &);
+extern "C" void func_0000228C(RInsVec_228C *, const RInsIt_228C &, RInsIt_228C, RInsIt_228C);
+
+struct Vec_1614 {
+    Entry_1614 *data;
+    u32 count;
+    u32 cap;
+    Vec_1614(const Alloc_1614 &a = Alloc_1614()) { ((void (*)(Vec_1614 *, const Alloc_1614 &))func_00001E34)(this, a); }
+    ~Vec_1614() { ((void (*)(Vec_1614 *))func_00001E44)(this); }
+    It_1614 begin() { return It_1614(data); }
+    It_1614 end() { return It_1614(data + count); }
+    It_1614 erase(It_1614 pos) {
+        return ((It_1614 (*)(Vec_1614 *, It_1614, It_1614))func_000024B8)(this, pos, pos + 1);
+    }
+};
+
+struct Fw_1614 {
+    u8 pad00[0x10];
+    Vec_1614 vec;
+};
+
+extern "C" void func_00001614(Unk_D_001A4E1C *self_v, void *view, s32 pri) {
+    Fw_1614 *self = (Fw_1614 *)self_v;
+    Vec_1614 tmp;
+    It_1614 it;
+    for (it = self->vec.begin(); it != self->vec.end(); ) {
+        if (it.p->f00 == view) {
+            ((void (*)(Vec_1614 *, const Entry_1614 &))func_000021F8)(&tmp, *it.p);
+            it = self->vec.erase(it);
+        } else {
+            it++;
+        }
+    }
+    if (tmp.count != 0) {
+        for (it = tmp.begin(); it != tmp.end(); it++) {
+            it.p->pri = pri;
+        }
+        It_1614 pos = self->vec.begin();
+        for (; pos != self->vec.end(); pos++) {
+            if (pos.p->pri < pri) {
+                break;
+            }
+        }
+        for (it = tmp.begin(); it != tmp.end(); it++) {
+            if (pos != self->vec.end()) {
+                paf::PhWidget *w = it.p->w;
+                (*(paf::PhWidget **)((u8 *)w + 0x1CC))->ReorderChildren(w, pos.p->w, 0x10);
+            } else {
+                paf::PhWidget *w = it.p->w;
+                (*(paf::PhWidget **)((u8 *)w + 0x1CC))->ReorderChildren(w, 0, 0x10);
+            }
+        }
+        ((void (*)(Vec_1614 *, It_1614, It_1614, It_1614))func_0000228C)(&self->vec, pos, tmp.begin(), tmp.end());
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00001614);
+#endif
 
 #if FW_VERSION == 100
 struct Entry_184C { s32 f0, f4, f8, fC; };
