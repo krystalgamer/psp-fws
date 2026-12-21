@@ -560,10 +560,24 @@ INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0003F4E4);
 #if FW_VERSION == 100
 extern "C" float func_0010A634(float);
 
+struct Pt3FD54 {
+    s32 x, y;
+    Pt3FD54(s32 x_, s32 y_) : x(x_), y(y_) {}
+    bool operator==(const Pt3FD54 &o) const { return x == o.x && y == o.y; }
+};
+
 struct Size3FC04 {
     s32 w;
     s32 h;
-    Size3FC04() : w(0), h(0) {}
+    Size3FC04() {}
+    Size3FC04(s32 w_, s32 h_) : w(w_), h(h_) {}
+    bool isValid() const { return w > 0 && h > 0; }
+    bool operator==(const Size3FC04 &o) const { return w == o.w && h == o.h; }
+};
+
+struct Rect3FD54 {
+    Pt3FD54 pos;
+    Size3FC04 ext;
 };
 
 struct Obj3FC04 {
@@ -572,7 +586,7 @@ struct Obj3FC04 {
 };
 
 extern "C" Size3FC04 func_0003FC04(Obj3FC04 *self, const Size3FC04 *src, const Size3FC04 *dst) {
-    Size3FC04 res;
+    Size3FC04 res(0, 0);
     if (src->w < dst->w || src->h < dst->h) {
         return *src;
     }
@@ -595,11 +609,55 @@ extern "C" Size3FC04 func_0003FC04(Obj3FC04 *self, const Size3FC04 *src, const S
     res.h = (s32)func_0010A634((float)src->h / (float)self->scale654);
     return res;
 }
+
+extern "C" s32 func_0003FD54(Obj3FC04 *self, const Size3FC04 *orig, const Rect3FD54 *sub, const Size3FC04 *dst, Size3FC04 *out) {
+    if (!orig->isValid() || !dst->isValid() || !sub->ext.isValid()) {
+        return 0;
+    }
+    if (sub->pos == Pt3FD54(0, 0) && sub->ext == *orig) {
+        if (*orig == *dst) {
+            *out = *orig;
+            self->scale654 = 1;
+            return 1;
+        }
+        *out = func_0003FC04(self, orig, dst);
+        return 1;
+    }
+    if (sub->ext.w < dst->w || sub->ext.h < dst->h) {
+        *out = sub->ext;
+        self->scale654 = 1;
+        return 1;
+    }
+    float rx = (float)dst->w / (float)sub->ext.w;
+    float ry = (float)dst->h / (float)sub->ext.h;
+    Size3FC04 scaled;
+    scaled.w = (s32)func_0010A634((float)orig->w * rx);
+    scaled.h = (s32)func_0010A634((float)orig->h * ry);
+
+    s32 sx = 1;
+    do {
+        if (orig->w / (sx * 2) < scaled.w) break;
+        sx *= 2;
+    } while (sx <= 8);
+    if (sx > 8) sx = 8;
+
+    s32 sy = 1;
+    do {
+        if (orig->h / (sy * 2) < scaled.h) break;
+        sy *= 2;
+    } while (sy <= 8);
+    if (sy > 8) sy = 8;
+
+    self->scale654 = (sx < sy) ? sx : sy;
+    out->w = (s32)func_0010A634((float)sub->ext.w / (float)self->scale654);
+    out->h = (s32)func_0010A634((float)sub->ext.h / (float)self->scale654);
+    return 1;
+}
 #else
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0003FC04);
-#endif
 
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0003FD54);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0005073C);
 
