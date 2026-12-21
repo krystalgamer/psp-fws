@@ -163,10 +163,93 @@ int paf::PhClock::SetDateFormat(int fmt) {
 INCLUDE_ASM("nonmatchings/pafmini_100_PhClock", _ZN3paf7PhClock13SetDateFormatEi);
 #endif
 
+#if FW_VERSION == 100
+struct PhClock_TF {
+    u8 pad0[0x330];
+    s32 unk330;
+    s32 focusIdx;
+    s32 order[7];
+    u8 pad354[4];
+    s32 timeFormat;
+    s32 f35C;
+    s32 dirty360;
+    u8 pad364[0x3D4 - 0x364];
+    paf::PhWidget *sep3D4;
+    paf::PhWidget *sep3D8;
+    paf::PhSpin *spins[6];
+    paf::PhSpin *ampm;
+};
+
+static inline void setDisp_TF(paf::PhWidget *w, bool on) {
+    if (on) {
+        w->unk1FE = 1;
+        w->unk1FF = 1;
+    } else {
+        w->unk1FE = 0;
+        w->unk1FF = 0;
+    }
+    w->UpdateCameras();
+}
+
+extern "C" s32 scePaf_C6CF9352(void *self_, s32 fmt) {
+    PhClock_TF *self = (PhClock_TF *)self_;
+    if (self->unk330 == 0) return -1;
+    if (self->timeFormat == fmt) return -1;
+    self->timeFormat = fmt;
+    vec4 pos;
+    pos.x = -44.0f;
+    pos.y = -11.0f;
+    pos.z = 0.0f;
+    pos.w = 1.0f;
+    s32 hour = *(s32 *)((u8 *)self->spins[3] + 0x344);
+    if (fmt != 1) {
+        if (fmt != 2) return -1;
+        pos.x = -44.0f;
+        if (hour / 12 != 0) {
+            self->ampm->SetSelected(0);
+        } else {
+            self->ampm->SetSelected(1);
+        }
+        hour %= 12;
+        if (hour == 0) hour = 12;
+        self->spins[3]->SetSelected(hour);
+        setDisp_TF(self->ampm, true);
+    } else {
+        if (hour == 12) hour = 0;
+        pos.x = -33.0f;
+        pos.y = -11.0f;
+        pos.z = 0.0f;
+        pos.w = 1.0f;
+        if (*(s32 *)((u8 *)self->ampm + 0x344) == 0) {
+            hour += 12;
+        }
+        self->spins[3]->SetSelected(hour);
+        if (self->order[self->focusIdx] == 6) {
+            self->focusIdx--;
+            paf::PhWidget *w = self->spins[self->order[self->focusIdx]];
+            ((void (*)(paf::PhWidget *, s32, s32)) (*(void ***) w)[0xB8 / 4])(w, 0, 0);
+        }
+        setDisp_TF(self->ampm, false);
+    }
+    setPosNow_SDF(self->spins[3], pos);
+    pos.x += 1.15f * 11.0f;
+    setPosNow_SDF(self->sep3D4, pos);
+    pos.x += 1.15f * 11.0f;
+    setPosNow_SDF(self->spins[4], pos);
+    pos.x += 1.15f * 11.0f;
+    setPosNow_SDF(self->sep3D8, pos);
+    pos.x += 1.15f * 11.0f;
+    setPosNow_SDF(self->spins[5], pos);
+    pos.x += 2.15f * 11.0f;
+    setPosNow_SDF(self->ampm, pos);
+    self->dirty360 = 1;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhClock", scePaf_C6CF9352);
+#endif
 
 #if FW_VERSION == 100
-extern "C" s32 scePaf_C6CF9352(void *, s32);
 extern "C" s32 func_0006FFE8(void *c, s32 a, s32 b) {
     if (((paf::PhClock *)c)->SetDateFormat(a) < 0) {
         return -1;
