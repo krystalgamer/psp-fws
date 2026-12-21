@@ -1895,7 +1895,234 @@ INCLUDE_RODATA("nonmatchings/pafmini_100_705E0", D_000D8450);
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_705E0", D_000D8520);
 
+#if FW_VERSION == 100
+struct V4_7502C;
+struct Obj_74CF0;
+struct W_5C638;
+extern "C" {
+void on_spin_up(paf::PhWidget *, paf::PhEvent *, void *);
+void on_spin_down(paf::PhWidget *, paf::PhEvent *, void *);
+void on_spin_focus_in(paf::PhWidget *, paf::PhEvent *, void *);
+void on_spin_focus_out(paf::PhWidget *, paf::PhEvent *, void *);
+void on_spin_change(paf::PhWidget *, paf::PhEvent *, void *);
+void func_0003DDCC(void *, void *);
+void func_0006075C(void *, void *, void *);
+void func_000763DC(W_5C638 *, paf::PhWidget *, paf::PhAppear *);
+void func_0006CDC0(void *, void *, void *);
+void func_00074BF8(void *, paf::PhEvent *, paf::PhHandler *);
+void func_00074CF0(void *, paf::PhEvent *, Obj_74CF0 *);
+void func_00074754(void *);
+extern char D_00106C08[];
+extern char D_00106CA8[];
+extern const float D_000D854C;
+extern const float D_000D8550;
+extern const float D_000D8568;
+extern const float D_000D856C;
+extern V4_7502C D_0010FAD0;
+extern V4_7502C D_0010FAE0;
+}
+
+typedef void (*CbFn_73CE8)(paf::PhWidget *, paf::PhEvent *, void *);
+
+struct Str_73CE8 {
+    void *p0;
+    s32 p4;
+    u8 pad8[0x18];
+    inline Str_73CE8(const char *s) : p0(&D_000E6034), p4(0) {
+        ((s32 (*)(void *, const char *))func_000340C4)(this, s);
+    }
+    inline ~Str_73CE8() {
+        ((void (*)(void *))func_0000A8F8)(this);
+    }
+};
+
+struct SRender_D {
+    virtual ~SRender_D();
+    s32 f4; s32 f8; s32 fC; void *f10;
+    inline SRender_D() : f4(1), f8(1), fC(0x01110140), f10(0) {}
+};
+struct AppearBase_D {
+    virtual ~AppearBase_D();
+    void *f4;
+    SRender_D sr;
+    inline AppearBase_D() : f4(0) {}
+};
+struct AppearBg_87DA4 : public AppearBase_D {
+    virtual ~AppearBg_87DA4();
+    u8 pad1C[0x3E0 - 0x1C];
+    inline AppearBg_87DA4() {
+        func_0003DDCC((u8 *)this + 0x20, &sr);
+    }
+};
+
+struct AppearBase_NV {
+    void *vt;
+    void *f4;
+    SRender_D sr;
+    inline AppearBase_NV() : f4(0), sr() {}
+};
+
+struct AppearDot_73CE8 : AppearBase_NV {
+    paf::PhSText *stext;
+    bool owned;
+    u8 pad21[3];
+    inline AppearDot_73CE8(paf::PhSText *st) : AppearBase_NV() {
+        vt = D_00106CA8;
+        paf::PhSText *t;
+        if (st != 0) {
+            t = st;
+        } else {
+            paf::PhSText *n = (paf::PhSText *)::operator new(0x190);
+            func_0006075C(n, &sr, 0);
+            t = n;
+        }
+        stext = t;
+        owned = (st == 0);
+    }
+};
+
+struct WidgetV_73CE8 : public paf::PhWidget {
+    void call68(s32 a, s32 b) {
+        typedef void (*Fn)(void *, s32, s32);
+        (*(Fn **)((u8 *)this))[0x68 / 4](this, a, b);
+    }
+    void call6C(s32 a, s32 b) {
+        typedef void (*Fn)(void *, s32, s32);
+        (*(Fn **)((u8 *)this))[0x6C / 4](this, a, b);
+    }
+    void call74(s32 a, const vec4 &v) {
+        typedef void (*Fn)(void *, s32, const vec4 &);
+        (*(Fn **)((u8 *)this))[0x74 / 4](this, a, v);
+    }
+    void call80(s32 a, s32 b, float c) {
+        typedef void (*Fn)(void *, s32, s32, float);
+        (*(Fn **)((u8 *)this))[0x80 / 4](this, a, b, c);
+    }
+    inline void SetDisp(u8 a, u8 b) {
+        ((u8 *)this)[0x1FE] = a;
+        ((u8 *)this)[0x1FF] = b;
+        UpdateCameras();
+    }
+};
+
+struct PhIPAddr_73CE8 {
+    u8 pad0[0x208];
+    float unk208;
+    u8 pad20C[4];
+    vec4 color210;
+    u8 pad220[0x348 - 0x220];
+    SRender_5AFB0 sr;
+    paf::PhSText *digits[10];
+    paf::PhSText *dotTex;
+    WidgetV_73CE8 *bg;
+    WidgetV_73CE8 *focus;
+    paf::PhNumSpin *spins[4];
+    WidgetV_73CE8 *dots[3];
+};
+
+extern "C" s32 func_00073CE8(void *self_) {
+    PhIPAddr_73CE8 *self = (PhIPAddr_73CE8 *)self_;
+    WidgetV_73CE8 *bg = (WidgetV_73CE8 *)::operator new(0x330);
+    AppearBg_87DA4 *app = new AppearBg_87DA4();
+    func_000763DC((W_5C638 *)bg, (paf::PhWidget *)self, (paf::PhAppear *)app);
+    self->bg = bg;
+    bg->call6C(0xF, 0x20);
+    self->bg->call6C(0x19, 1);
+    self->bg->SetColor(self->color210);
+    self->bg->SetVisible(1, self->unk208);
+    self->bg->SetDisp(0, 0);
+
+    WidgetV_73CE8 *focus = (WidgetV_73CE8 *)::operator new(0x340);
+    func_0006CDC0(focus, self, 0);
+    self->focus = focus;
+    focus->SetCallBack(0x80001, (CbFn_73CE8)func_0005C1A8, self);
+    self->focus->SetCallBack(0x180004, (CbFn_73CE8)func_0005C234, self);
+    self->focus->SetCallBack(0x180005, (CbFn_73CE8)func_0005C260, self);
+    self->focus->SetCallBack(0x20001, (CbFn_73CE8)func_00074BF8, self);
+    self->focus->SetCallBack(0x20002, (CbFn_73CE8)func_00074CF0, self);
+    self->focus->SetCallBack(0x20003, (CbFn_73CE8)func_0005C33C, self);
+    self->focus->SetCallBack(0x20004, (CbFn_73CE8)func_0005C368, self);
+    self->focus->SetCallBack(0x20005, (CbFn_73CE8)func_0005C394, self);
+    self->focus->SetCallBack(0x20006, (CbFn_73CE8)func_0005C3C0, self);
+
+    paf::PhSText *dotTex = (paf::PhSText *)::operator new(0x190);
+    func_0006075C(dotTex, &self->sr, 0);
+    self->dotTex = dotTex;
+    ((void (*)(void *, s32, float))func_0004A184)(dotTex, 0x1B, D_000D854C);
+    ((void (*)(void *, s32, s32))func_0004A0A4)(self->dotTex, 0xF, 0x70);
+    ((void (*)(void *, s32, s32))func_0004A0A4)(self->dotTex, 0xE, 0x30);
+    {
+        Str_73CE8 s(".");
+        ((s32 (*)(void *, void *))func_0004A5A4)(self->dotTex, &s);
+    }
+
+    for (s32 i = 0; i < 3; i++) {
+        WidgetV_73CE8 *dot = (WidgetV_73CE8 *)::operator new(0x330);
+        AppearDot_73CE8 *da = new AppearDot_73CE8(self->dotTex);
+        new (dot) paf::PhLabelText((paf::PhWidget *)self, (paf::PhAppear *)da);
+        self->dots[i] = dot;
+        dot->SetColor(self->color210);
+        self->dots[i]->SetVisible(1, self->unk208);
+    }
+
+    for (s32 i = 0; i < 10; i++) {
+        paf::PhSText *t = (paf::PhSText *)::operator new(0x190);
+        func_0006075C(t, &self->sr, 0);
+        self->digits[i] = t;
+    }
+
+    for (s32 i = 0; i < 4; i++) {
+        paf::PhNumSpin *sp = new paf::PhNumSpin((paf::PhWidget *)self, 0);
+        self->spins[i] = sp;
+        sp->Create(0, 255, true, 3, self->digits, 0);
+        ((WidgetV_73CE8 *)self->spins[i])->call80(10, 0x1B, D_000D854C);
+        ((WidgetV_73CE8 *)self->spins[i])->call68(0x32, 1);
+    }
+
+    vec4 pos;
+    pos.w = D_000D8550;
+    pos.y = 0.0f;
+    pos.z = 0.0f;
+    pos.x = D_000D8568;
+    self->spins[0]->SetPos(pos);
+    pos.x += D_000D8568;
+    pos.x += D_000D856C;
+    self->dots[0]->SetPos(pos);
+    pos.x += D_000D856C;
+    pos.x += D_000D8568;
+    self->spins[1]->SetPos(pos);
+    pos.x += D_000D8568;
+    pos.x += D_000D856C;
+    self->dots[1]->SetPos(pos);
+    pos.x += D_000D856C;
+    pos.x += D_000D8568;
+    self->spins[2]->SetPos(pos);
+    pos.x += D_000D8568;
+    pos.x += D_000D856C;
+    self->dots[2]->SetPos(pos);
+    pos.x += D_000D856C;
+    pos.x += D_000D8568;
+    self->spins[3]->SetPos(pos);
+
+    self->focus->SetPos(*(const vec4 *)&D_0010FAE0);
+    self->focus->SetSize(*(const vec4 *)&D_0010FAD0);
+    self->bg->SetPos(*(const vec4 *)&D_0010FAE0);
+    self->bg->call74(0x12, *(const vec4 *)&D_0010FAD0);
+
+    for (s32 i = 0; i < 4; i++) {
+        self->spins[i]->SetCallBack(0x20005, (CbFn_73CE8)on_spin_up, self);
+        self->spins[i]->SetCallBack(0x20006, (CbFn_73CE8)on_spin_down, self);
+        self->spins[i]->SetCallBack(0x80002, (CbFn_73CE8)on_spin_focus_in, self);
+        self->spins[i]->SetCallBack(0x80003, (CbFn_73CE8)on_spin_focus_out, self);
+        self->spins[i]->SetCallBack(0x180009, (CbFn_73CE8)on_spin_change, self);
+    }
+
+    func_00074754(self);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_00073CE8);
+#endif
 
 #if FW_VERSION == 100
 int paf::PhIPAddr::SetValue(unsigned char *s) {
