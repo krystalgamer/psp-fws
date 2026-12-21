@@ -99,7 +99,109 @@ INCLUDE_ASM("nonmatchings/usbstorms", func_00000000_v282);
 INCLUDE_ASM("nonmatchings/usbstorms", func_00000000_v280);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00000924(u8 *);
+s32 func_00000A9C(u8 *);
+s32 func_00000CA8(u8 *);
+s32 func_00001058(void);
+s32 func_00001104(u8 *);
+s32 func_000011F0(u8 *);
+s32 func_00001264(u8 *);
+s32 func_000014E0(u8 *);
+s32 func_00001914(u8 *);
+s32 func_00001A84(u8 *);
+s32 func_00001B54(u8 *);
+
+static inline s32 cmd_test_unit_ready(void) {
+    if (!(D_00002D20.flags & 1)) {
+        msSetSense(2, 0x3A, 0);
+        return -1;
+    }
+    return 0;
+}
+
+static inline s32 cmd_prevent_allow(u8 *cmd) {
+    switch (cmd[4] & 1) {
+    case 1:
+        msSetSense(5, 0x24, 0);
+        return -1;
+    }
+    return 0;
+}
+
+s32 func_00000000(s32 arg0, u8 *cmd) {
+    sceKernelWaitSema(D_00002D20.unk48, 1, NULL);
+    if (D_00002D20.flags & 0x30) {
+        s32 buf[2];
+        s32 shift = 0;
+        u32 progress = 0;
+
+        sceIoDevctl(D_00003424, 0x0212D815, NULL, 0, buf, 8);
+        if (buf[0] > 0) {
+            if (buf[0] == buf[1]) {
+                progress = 0xFFFF;
+            } else {
+                while (buf[0] > 0x10000) {
+                    buf[0] >>= 1;
+                    shift++;
+                }
+                progress = ((buf[1] << (16 - shift)) / buf[0]) & 0xFFFF;
+            }
+        }
+        msSetSense(2, 4, 4);
+        D_00002D20.unk5C[0] = -0x80;
+        D_00002D20.unk5C[1] = progress >> 8;
+        D_00002D20.unk5C[2] = progress;
+        if (cmd[0] != 0x12 && cmd[0] != 3) {
+            sceKernelSignalSema(D_00002D20.unk48, 1);
+            return -1;
+        }
+    }
+    sceKernelSignalSema(D_00002D20.unk48, 1);
+
+    if (cmd[0] == 3) {
+        return func_00001B54(cmd);
+    }
+    __builtin_memset(D_00002D20.sense, 0, 8);
+    if (cmd[0] != 0x12 && (D_00002D20.flags & 2)) {
+        D_00002D20.flags &= ~2;
+        msSetSense(6, 0x28, 0);
+        return -1;
+    }
+
+    switch (cmd[0]) {
+    case 0x12:
+        D_00002D20.flags &= ~2;
+        return func_00000924(cmd);
+    case 0x1B:
+        return func_000011F0(cmd);
+    case 0x1E:
+        return cmd_prevent_allow(cmd);
+    case 0x23:
+        return func_00001104(cmd);
+    case 0x25:
+        return func_00001058();
+    case 0x28:
+        return func_00000CA8(cmd);
+    case 0x2A:
+        return func_000014E0(cmd);
+    case 0x2F:
+        return func_00001264(cmd);
+    case 0x5A:
+        return func_00000A9C(cmd);
+    case 0xFA:
+        return func_00001914(cmd);
+    case 0xFB:
+        return func_00001A84(cmd);
+    case 0x00:
+        return cmd_test_unit_ready();
+    default:
+        return -3;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstorms", func_00000000);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/usbstorms", func_00000374_v102);
