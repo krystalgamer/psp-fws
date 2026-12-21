@@ -96,7 +96,6 @@ struct ObjCE9C {
 };
 extern "C" void *_ZN3paf7PhPlane10WidgetTypeEv();
 extern "C" void *_ZN3paf6PhText10WidgetTypeEv();
-extern "C" void _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(WidC5D0 *, s32, void *, void *);
 extern "C" vec4 _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(WidC5D0 *, WidC5D0 *, const vec4 &);
 extern "C" void _ZN3paf8PhWidget13UpdateCamerasEv(void *);
 struct Wid_1CCA0;
@@ -119,7 +118,7 @@ extern "C" void func_0001C5D0(ObjC5D0 *self) {
     FIND_TYPE_C5D0(m50, "msvideo_mode_info_icon", _ZN3paf7PhPlane10WidgetTypeEv);
     self->m70 = 0;
     if (__builtin_expect(self->m28 != 0, 0)) {
-        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->m28, 0x2000C, (void *)func_0001CCA0, self);
+        ((paf::PhHandler *)self->m28)->SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001CCA0, (void *)self);
         self->pos40 = _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(self->m28, 0, vec4(0.0f, 0.0f, 0.0f, D_00063E7C));
         self->m28->m1FE = false;
         self->m28->m1FF = false;
@@ -231,7 +230,6 @@ extern "C" void func_0001C8A4(ObjC8A4 *self, s32 mode, const u16 *text) {
 }
 
 extern "C" void UpdCam(void *) __asm__("_ZN3paf8PhWidget13UpdateCamerasEv");
-extern "C" void KillT(void *, int) __asm__("_ZN3paf9PhHandler11KillTimerCBEi");
 
 extern "C" void func_0001CBB4(char *a) {
     char *o = *(char **)(a + 0x24);
@@ -253,7 +251,7 @@ extern "C" void func_0001CBB4(char *a) {
         UpdCam(o);
     }
     o = *(char **)(a + 0x14);
-    if (__builtin_expect(o != 0, 0)) KillT(o, 0x3000002);
+    if (__builtin_expect(o != 0, 0)) ((paf::PhHandler *)o)->KillTimerCB(0x3000002);
 }
 
 void func_0001CC60(s32 arg0, void *arg1) {
@@ -609,7 +607,6 @@ void func_0001D894(void *arg0, void *arg1) {
 }
 
 extern "C" void UpdCam(void *) __asm__("_ZN3paf8PhWidget13UpdateCamerasEv");
-extern "C" void KillT(void *, int) __asm__("_ZN3paf9PhHandler11KillTimerCBEi");
 
 extern "C" M2C_UNK func_0001D8E4(s32 a0_) {
     char *a0 = (char *)a0_;
@@ -619,7 +616,7 @@ extern "C" M2C_UNK func_0001D8E4(s32 a0_) {
         o[0x1FF] = 0;
         UpdCam(o);
         char *t = *(char **)(a0 + 0x84);
-        if (t) KillT(t, 0x3000005);
+        if (t) ((paf::PhHandler *)t)->KillTimerCB(0x3000005);
     }
 }
 

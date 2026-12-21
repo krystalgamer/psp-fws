@@ -97,7 +97,7 @@ void func_0000B478(s32 arg0) {
     if (temp_v0 >= 0) {
 
     } else if (D_00013198 == 0) {
-        _ZN3paf9PhHandler11KillTimerCBEi(arg0, 1);
+        ((paf::PhHandler *)arg0)->KillTimerCB(1);
         func_0000B2CC(0);
         D_00013198 = temp_v0;
         func_0000DBB0((const char *) &D_00012030, 200.0f);

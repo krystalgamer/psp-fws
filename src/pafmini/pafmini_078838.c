@@ -497,7 +497,7 @@ extern "C" s32 func_000794FC(PhListLayout_794FC *self, s32 idx) {
         return -1;
     }
     self->topIdx = idx;
-    _ZN3paf9PhHandler11KillTimerCBEi((int)self, 0x100000A);
+    ((paf::PhHandler *)self)->KillTimerCB(0x100000A);
     self->scrollPos = (float)idx;
     func_00060BA0(self);
     func_00079EC8(self);
@@ -572,8 +572,6 @@ void paf::PhList::Redraw() {
 }
 
 #if FW_VERSION == 100
-extern "C" void _ZN3paf7PhEventC1Ejjjiiii(void *, u32, u32, u32, int, int, int, int);
-
 struct PhListRow_796DC {
     paf::PhWidget **data;
     u32 count;
@@ -600,20 +598,6 @@ struct PhListLayout_796DC {
     PhListVec_796DC rows;
 };
 
-struct EvBox_796DC {
-    void *vptr;
-    u32 f4;
-    u32 f8;
-    s32 fC;
-    u32 f10, f14, f18, f1C;
-    EvBox_796DC(u32 a, u32 b, u32 c, int d, int e, int f, int g) {
-        _ZN3paf7PhEventC1Ejjjiiii(this, a, b, c, d, e, f, g);
-    }
-    ~EvBox_796DC() {
-        vptr = &D_000D1940;
-    }
-};
-
 extern "C" void func_000796DC(PhListLayout_796DC *self, s32 from, s32 to) {
     for (s32 i = from; i <= to; i++) {
         if (i < 0 || i >= self->itemNum) {
@@ -621,7 +605,7 @@ extern "C" void func_000796DC(PhListLayout_796DC *self, s32 from, s32 to) {
         }
         s32 row = i % (self->maxShow + 1);
         float y = -self->rowH * (float)i;
-        EvBox_796DC ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+        paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
         for (u32 j = 0; j < self->rows[row].count; j++) {
             paf::PhWidget *w = self->rows[row][j];
             vec4 pos;
@@ -630,14 +614,14 @@ extern "C" void func_000796DC(PhListLayout_796DC *self, s32 from, s32 to) {
             pos.z = 0.0f;
             pos.w = 1.0f;
             w->SetPos_ontimer(pos, 0);
-            _ZN3paf9PhHandler11KillTimerCBEi((int)w, 0x1000001);
+            ((paf::PhHandler *)w)->KillTimerCB(0x1000001);
             paf::PhWidget *w2 = self->rows[row][j];
             *(u8 *)((char *)w2 + 0x1FE) = 1;
             *(u8 *)((char *)w2 + 0x1FF) = 1;
             w2->UpdateCameras();
         }
-        ev.fC = i;
-        ((paf::PhHandler *)self)->DoCallBack(0x80001, (paf::PhEvent *)&ev);
+        ev.unkC = i;
+        ((paf::PhHandler *)self)->DoCallBack(0x80001, &ev);
     }
 }
 #else
@@ -704,7 +688,7 @@ extern "C" void func_000798A0(PhListLayout_798A0 *self, s32 from, s32 to) {
             continue;
         }
         s32 row = i % (self->maxShow + 1);
-        EvBox_796DC ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+        paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
         for (u32 j = 0; j < self->rows[row].count; j++) {
             PhLabel_798A0 *w = self->rows[row][j];
             *(u8 *)((char *)w + 0x1FE) = 0;
@@ -724,8 +708,8 @@ extern "C" void func_000798A0(PhListLayout_798A0 *self, s32 from, s32 to) {
             }
             _ZN3paf11PhLabelText14ReleaseSurfaceEv((Unk_scePaf_6E1B5B50_0 *)self->rows[row][j]);
         }
-        ev.fC = i;
-        ((paf::PhHandler *)self)->DoCallBack(0x80002, (paf::PhEvent *)&ev);
+        ev.unkC = i;
+        ((paf::PhHandler *)self)->DoCallBack(0x80002, &ev);
     }
 }
 #else
@@ -815,7 +799,7 @@ extern "C" void func_00060BA0(void *arg0) {
     pos.z = 0.0f;
     pos.w = 1.0f;
     w->SetPos_ontimer(pos, 0);
-    _ZN3paf9PhHandler11KillTimerCBEi((int)w, 0x1000001);
+    ((paf::PhHandler *)w)->KillTimerCB(0x1000001);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_078838", func_00060BA0);

@@ -882,7 +882,6 @@ s32 Job_Start(s32 a, void *job, void *arg, s32 b, s32 c, void *done);
 M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);
 M2C_UNK _ZN3paf4View16PlayAnimSequenceEPNS_8PhWidgetEPKc(s32, s32, M2C_UNK *);
 M2C_UNK _ZN3paf8PhWidget8HideFadeEfbi(f32, s32, M2C_UNK, M2C_UNK);
-M2C_UNK _ZN3paf9PhHandler11KillTimerCBEi(s32, M2C_UNK);
 s32 _ZNK3paf4View10FindWidgetEPKc(s32, M2C_UNK *);
 s32 _ZNK3paf4View8PageRootEPKc(s32, M2C_UNK *);
 M2C_UNK func_00000000(...);

@@ -532,14 +532,14 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_00092E9C);
 struct EvEF18C { u32 f0; u16 f4; u16 f6; u8 f8; };
 extern "C" s32 func_000EF18C(void *a0, EvEF18C *a1);
 extern "C" s32 func_000EF18C(void *a0, EvEF18C *a1) {
-    ((void (*)(void *, void *))_ZN3paf9PhHandler18HandleKeycodeEventEPNS_7PhEventE)(a0, a1);
+    ((paf::PhHandler *)a0)->HandleKeycodeEvent((paf::PhEvent *)a1);
     if (a1->f4 == 0x11) {
         switch (a1->f8) {
         case 0x1B:
-            ((void (*)(void *, s32, void *))_ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE)(a0, 0x80001, a1);
+            ((paf::PhHandler *)a0)->DoCallBack(0x80001, (paf::PhEvent *)a1);
             break;
         case 0x1C:
-            ((void (*)(void *, s32, void *))_ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE)(a0, 0x80002, a1);
+            ((paf::PhHandler *)a0)->DoCallBack(0x80002, (paf::PhEvent *)a1);
             break;
         }
     }

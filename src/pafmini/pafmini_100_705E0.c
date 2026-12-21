@@ -1352,7 +1352,7 @@ extern "C" void func_00072EFC(char *arg0) {
     pos.z = 0.0f;
     pos.w = 1.0f;
     w->SetPos_ontimer(pos, 0);
-    _ZN3paf9PhHandler11KillTimerCBEi((int)w, 0x1000001);
+    ((paf::PhHandler *)w)->KillTimerCB(0x1000001);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_00072EFC);

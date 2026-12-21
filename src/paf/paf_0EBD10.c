@@ -306,11 +306,11 @@ struct LblV_EC398 {
 
     void SetPos(const vec4 &p, void *parent) {
         _ZN3paf8PhWidget14SetPos_ontimerERK4vec4PS0_(this, p, parent);
-        ((s32 (*)(void *, s32))_ZN3paf9PhHandler11KillTimerCBEi)(this, 0x01000001);
+        ((paf::PhHandler *)this)->KillTimerCB(0x01000001);
     }
     void SetColor(const vec4 &c) {
         v20(c);
-        ((s32 (*)(void *, s32))_ZN3paf9PhHandler11KillTimerCBEi)(this, 0x01000002);
+        ((paf::PhHandler *)this)->KillTimerCB(0x01000002);
     }
 };
 

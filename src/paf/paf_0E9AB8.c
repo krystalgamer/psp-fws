@@ -1,6 +1,7 @@
 /* cflags[100]: -O2 -fno-merge-constants */
 /* lang: c++ */
 #include "common.h"
+#define PAF_PHEVENT_INLINE_DTOR 1
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
@@ -291,7 +292,6 @@ vec4 func_0008FC90(PhMenuList100 *self);
 s32 func_0008CE10(PhMenuList100 *self, s32 a1, s32 a2, s32 a3);
 void func_0008D798(PhMenuList100 *self, s32 a1, s32 a2);
 void func_0008FB88(PhMenuList100 *self, s32 idx, vec4 col);
-s32 _ZN3paf9PhHandler9IsTimerCBEi(void *self, s32 id);
 }
 
 extern "C" void func_0008EDEC(PhMenuList100 *self, paf::PhEvent *ev) {
@@ -302,7 +302,7 @@ extern "C" void func_0008EDEC(PhMenuList100 *self, paf::PhEvent *ev) {
     col.w = 0.0f;
     self->unk6FC->SetAnim(0x1000002, 100.0f, 0.0f, 0, col);
     if (self->unk330 != 0 && self->unk331 != 0) {
-        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE((s32)self, 0x80008, (s32)ev);
+        ((paf::PhHandler *)self)->DoCallBack(0x80008, (paf::PhEvent *)ev);
         col.x = 0.9f;
         col.y = 0.9f;
         col.z = 0.9f;
@@ -376,7 +376,7 @@ s32 func_00091BD4(s32 arg0, s32 arg1, s32 arg2) {
 extern "C" void func_0008EFCC(PhMenuList100 *self) {
     func_0008B784(self);
     if (self->unk6C8 != 0) {
-        if (!_ZN3paf9PhHandler9IsTimerCBEi(self, 0x100000C)) {
+        if (!((paf::PhHandler *)self)->IsTimerCB(0x100000C)) {
             vec4 sz = func_0008FC90(self);
             if (sz.x != 0.0f) {
                 self->unk6E0 = sz.x;
@@ -839,23 +839,6 @@ extern "C" void func_0008FB88(PhMenuList100 *self, s32 idx, vec4 col);
 #endif
 
 #if FW_VERSION == 100
-extern M2C_UNK D_0016EE68;
-extern "C" void _ZN3paf7PhEventC1Ejjjiiii(void *, u32, u32, u32, s32, s32, s32, s32);
-struct PhEvent_SS {
-    void *vt;
-    u32 type;
-    u32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    PhEvent_SS(u32 a, u32 b, u32 c, s32 d, s32 e, s32 f, s32 g) {
-        _ZN3paf7PhEventC1Ejjjiiii(this, a, b, c, d, e, f, g);
-    }
-    ~PhEvent_SS() { vt = &D_0016EE68; }
-};
-
 struct PhMenuList_SS : public paf::PhWidget {
     u8 f330;
     u8 pad331[3];
@@ -885,7 +868,7 @@ extern "C" void func_0008DF84(void *);
 
 s32 paf::PhMenuList::SetSelected(int idx) {
     PhMenuList_SS *self = (PhMenuList_SS *)this;
-    PhEvent_SS ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+    paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
     if (self->f330 == 0) {
         return -1;
     }
@@ -1004,7 +987,7 @@ extern "C" void func_000EF900(void *, float, float, s32);
 extern "C" s32 func_0008F7A4(void *self_, s32 idx) {
     PhMenuList_8F7A4 *self = (PhMenuList_8F7A4 *)self_;
     float bottom = self->f354 + (float)(self->f33C - 1);
-    PhEvent_SS ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+    paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
     float fidx = (float)idx;
     if (self->f330 == 0) {
         return -1;

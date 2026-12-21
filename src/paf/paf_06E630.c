@@ -2,6 +2,7 @@
 /* cflags: -O2 -fno-exceptions -fno-rtti -fpermissive -fno-merge-constants */
 /* lang: c++ */
 #include "common.h"
+#define PAF_PHEVENT_INLINE_DTOR 1
 #define func_000C7708 _decl_func_000C7708
 #include "paf_decls.h"
 #undef func_000C7708
@@ -318,38 +319,30 @@ int paf::PhHandler::HandleFocusOutEvent(paf::PhEvent *e) {
     return r;
 }
 
-struct PhEvent_C786C {
-    void *vtbl;
-    u32 flags;
-    u32 pad[6];
-    ~PhEvent_C786C() { vtbl = &D_0016EE68; }
-};
 struct PhHandler_C786C : paf::PhHandler {
     virtual int vIsInherit(const char *) const;
     virtual void v04();
     virtual void v08();
     virtual void v0C();
     virtual void v10();
-    virtual int v14(PhEvent_C786C *);
+    virtual int v14(paf::PhEvent *);
 };
-extern "C" void _ZN3paf7PhEventC1Ejjjiiii(PhEvent_C786C *, u32, u32, u32, s32, s32, s32, s32);
 
-extern "C" s32 func_000C786C(PhHandler_C786C *self, PhEvent_C786C *ev) {
+extern "C" s32 func_000C786C(PhHandler_C786C *self, paf::PhEvent *ev) {
     PhHandler_C786C *cur = (PhHandler_C786C *)D_001A5400;
-    ev->flags = (ev->flags & 0xFFF0FFFF) | 0x20000;
+    ev->type = (ev->type & 0xFFF0FFFF) | 0x20000;
     if (self == cur && (*(u32 *)((char *)self + 0x10) & 0x10)) {
         return 0;
     }
     if (cur != 0) {
-        PhEvent_C786C e;
-        _ZN3paf7PhEventC1Ejjjiiii(&e, 0x82, 0x100000, 0, 0, 0, 0, 0);
+        paf::PhEvent e(0x82, 0x100000, 0, 0, 0, 0, 0);
         if (cur->v14(&e) < 0) return -1;
     }
     if (self->vIsInherit((const char *)paf::PhWidget::WidgetType())) {
         func_000C3D20((s32)self);
     }
     *(u32 *)((char *)self + 0x10) |= 0x10;
-    self->DoCallBack(0x20001, (paf::PhEvent *)ev);
+    self->DoCallBack(0x20001, ev);
     return 1;
 }
 
@@ -447,7 +440,7 @@ int paf::PhHandler::HandleSystemEvent(paf::PhEvent* cxxp1) {
     void *arg1 = (void *) cxxp1;
     u32 temp_a0;
 
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE((s32) self, 0x20000, (s32) arg1);
+    ((paf::PhHandler *)self)->DoCallBack(0x20000, (paf::PhEvent *)arg1);
     temp_a0 = M2C_FIELD(arg1, u32 *, 4);
     if ((temp_a0 >> 0x10) & 1) {
         M2C_FIELD(arg1, u32 *, 4) = (u32) ((temp_a0 & 0xFFF0FFFF) | 0x20000);

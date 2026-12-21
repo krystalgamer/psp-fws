@@ -1285,28 +1285,17 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030040);
 #if FW_VERSION == 100
 extern "C" {
     void func_00030E7C(void *);
-    void _ZN3paf7PhEventC1Ejjjiiii(void *, u32, u32, u32, s32, s32, s32, s32);
-    s32 _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(void *, s32, paf::PhEvent *);
 }
-
-struct PhEvent301A4 {
-    void *vt;
-    s32 f4, f8, fC, f10, f14, f18, f1C;
-    inline PhEvent301A4(u32 a, u32 b, u32 c, s32 d, s32 e, s32 f, s32 g) {
-        _ZN3paf7PhEventC1Ejjjiiii(this, a, b, c, d, e, f, g);
-    }
-    inline ~PhEvent301A4() { vt = &D_00041668; }
-};
 
 extern "C" void func_000301A4(u8 *self, vec4 *v) {
     *(vec4 *)(self + 0x20) = *v;
     bool full = (v->x == 480.0f && v->y == 272.0f);
     self[0x412] = full;
-    void *h = *(void **)(self + 4);
+    paf::PhHandler *h = *(paf::PhHandler **)(self + 4);
     if (__builtin_expect(h != 0, 0)) {
-        PhEvent301A4 ev(0x200, 0x100000, 0, 0, 0, 0, 0);
-        ev.fC = (self[0x412] != 0);
-        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(h, 0x80005, (paf::PhEvent *)&ev);
+        paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+        ev.unkC = (self[0x412] != 0);
+        h->DoCallBack(0x80005, &ev);
     }
     func_00030E7C(self);
 }
@@ -1341,7 +1330,7 @@ extern "C" void func_00030378(u8 *o) {
     if (((s32 (*)(paf::PhWidget *, s32))(*(void ***)w)[0])(w, D_000453A8)) {
         paf::PhWidget *w2 = *(paf::PhWidget **)(o + 4);
         paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
-        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(w2, 0x80002, &ev);
+        w2->DoCallBack(0x80002, &ev);
         u8 *sub = (u8 *)w2 + 0x34C;
         if (sub != 0 && *(s32 *)(sub + 0xC) != 2) {
             func_0003057C((s32)o, (s32)sub);

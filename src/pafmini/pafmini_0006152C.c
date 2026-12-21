@@ -336,7 +336,6 @@ vec4 func_0007BBD4(PhMenuList100 *self);
 s32 func_00078D54(PhMenuList100 *self, s32 a1, s32 a2, s32 a3);
 void func_000796DC(PhMenuList100 *self, s32 a1, s32 a2);
 void func_0007BACC(PhMenuList100 *self, s32 idx, vec4 col);
-s32 _ZN3paf9PhHandler9IsTimerCBEi(void *self, s32 id);
 }
 
 extern "C" void func_0007AD30(PhMenuList100 *self, paf::PhEvent *ev) {
@@ -347,7 +346,7 @@ extern "C" void func_0007AD30(PhMenuList100 *self, paf::PhEvent *ev) {
     col.w = 0.0f;
     self->unk6FC->SetAnim(0x1000002, 100.0f, 0.0f, 0, col);
     if (self->unk330 != 0 && self->unk331 != 0) {
-        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE((s32)self, 0x80008, (s32)ev);
+        ((paf::PhHandler *)self)->DoCallBack(0x80008, (paf::PhEvent *)ev);
         col.x = 0.9f;
         col.y = 0.9f;
         col.z = 0.9f;
@@ -384,7 +383,7 @@ extern "C" void func_00062364(PhMenuList100 *self, s32 a1, u8 a2) {
 extern "C" void func_0007AF10(PhMenuList100 *self) {
     func_000776C8(self);
     if (self->unk6C8 != 0) {
-        if (!_ZN3paf9PhHandler9IsTimerCBEi(self, 0x100000C)) {
+        if (!((paf::PhHandler *)self)->IsTimerCB(0x100000C)) {
             vec4 sz = func_0007BBD4(self);
             if (sz.x != 0.0f) {
                 self->unk6E0 = sz.x;

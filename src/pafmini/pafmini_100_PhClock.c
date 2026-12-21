@@ -94,7 +94,7 @@ struct PhClockLayout_SDF {
 
 static inline void setPosNow_SDF(paf::PhWidget *w, const vec4 &p) {
     w->SetPos_ontimer(p, 0);
-    _ZN3paf9PhHandler11KillTimerCBEi((int)w, 0x1000001);
+    ((paf::PhHandler *)w)->KillTimerCB(0x1000001);
 }
 
 struct W3_SDF {

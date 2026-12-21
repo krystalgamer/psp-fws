@@ -737,13 +737,11 @@ void func_0000B47C(Unk_D_0003089C *m) {
 }
 
 #if FW_VERSION == 100
-struct PhEv2 { void *vptr; u8 pad[0x1C]; };
 extern "C" void func_0000BEB0(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *);
-void evinit(PhEv2 *) __asm__("_ZN3paf7PhEventC1Ev");
 namespace paf { class PhXmBar2 : public PhXmBar { public: void IconSize(int, int, const vec4 &, float, float) __asm__("_ZN3paf7PhXmBar8IconSizeEiiRK4vec4ff"); }; }
 extern "C" s32 func_0000D60C(void);
-void gFE40(paf::PhWidget *, PhEv2 *, s32) __asm__("func_0000FE40");
-void gEA7C(paf::PhWidget *, PhEv2 *, s32) __asm__("func_0001EA7C");
+void gFE40(paf::PhWidget *, paf::PhEvent *, s32) __asm__("func_0000FE40");
+void gEA7C(paf::PhWidget *, paf::PhEvent *, s32) __asm__("func_0001EA7C");
 extern "C" void func_0000B860(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *);
 struct CInfo { void DeleteMotion(float, float) __asm__("_ZN3vsh11ContentInfo12DeleteMotionEff"); };
 void func_0000B560(Unk_D_0003089C *m) {
@@ -756,8 +754,7 @@ void func_0000B560(Unk_D_0003089C *m) {
         return;
     }
     m->disc.unk0 = 0;
-    PhEv2 ev;
-    evinit(&ev);
+    paf::PhEvent ev;
     if (m->unk70) {
         ((CInfo *) m->unk70)->DeleteMotion(200.0f, 0.0f);
     }
@@ -788,7 +785,6 @@ void func_0000B560(Unk_D_0003089C *m) {
     ((paf::PhXmBar2 *) m->xmbar)->IconSize(4, func_00016208(m, 0x14, 4), vec4(0, 0, 0, 0), 200.0f, 0.0f);
     int r = ((int (*)(s32)) ((struct { void *pad[11]; void (*f)(s32); } *) m->unkBC)->f)(1);
     m->xmbar->SetTimeout(0x72, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000B860, m);
-    ev.vptr = &D_0002A540;
 }
 #else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000B560);
@@ -826,8 +822,7 @@ void func_0000BCA8(Unk_D_0003089C *m) {
         return;
     }
     *(u8 *) &m->unk74 = 0;
-    PhEv2 ev;
-    evinit(&ev);
+    paf::PhEvent ev;
     w = (paf::PhWidget *) m->view->PageRoot(D_0002A66C);
     if (w && *(s32 *) m->unk24 == 1) {
         gFE40(w, &ev, 0);
@@ -849,7 +844,6 @@ void func_0000BCA8(Unk_D_0003089C *m) {
     }
     m->xmbar->SetTimeout(0x73, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000BEB0, m);
     m->unk11E = 0;
-    ev.vptr = &D_0002A540;
 }
 #else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000BCA8);

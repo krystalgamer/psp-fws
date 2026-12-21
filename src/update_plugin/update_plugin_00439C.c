@@ -122,7 +122,7 @@ void func_00004740(UpdApp *app, void (*cb)(s32, s32, s32, void *), vec4 pos, voi
     }
     VStr *top = app->unk4.data + app->unk4.count;
     paf::PhWidget *w = (paf::PhWidget *) func_00004A80((s32) app, (paf::PhWidget *) app->unk0->PageRoot(top[-1].buf));
-    if ((u8) UpdIsTimerCB(w, 1)) {
+    if ((u8) w->IsTimerCB(1)) {
         return;
     }
     app->unk20 = t;

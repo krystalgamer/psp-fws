@@ -77,13 +77,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000153F8);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void _ZN3paf7PhEventC1Ev(void *);
-struct Ev155BC {
-    void *vt;
-    u8 pad[0x1C];
-    Ev155BC() { _ZN3paf7PhEventC1Ev(this); }
-    ~Ev155BC() { vt = &D_00041668; }
-};
 struct W155BC : paf::PhWidget {
     void SetVis(bool v) {
         *((bool *)this + 0x1FE) = v;
@@ -124,7 +117,7 @@ extern "C" void func_000155BC(s32 a0, s32 a1, void *a2, M2C_UNK a3) {
     if (self->p80 != 0) self->p80->SetVis(true);
     if (self->p40 != 0) {
         ((void (*)(void *, s32, s32))(*(void ***)self->p40)[0xB8 / 4])(self->p40, 0, 0);
-        Ev155BC ev;
+        paf::PhEvent ev;
         func_00014E68(self->p40, &ev, self);
     }
 }
@@ -142,7 +135,7 @@ extern "C" void func_000156E0(s32 a0, s32 a1, void *a2, M2C_UNK a3) {
     if (self->p80 != 0) self->p80->SetVis(true);
     if (self->p4C != 0) {
         ((void (*)(void *, s32, s32))(*(void ***)self->p4C)[0xB8 / 4])(self->p4C, 0, 0);
-        Ev155BC ev;
+        paf::PhEvent ev;
         func_00015014((s32)self->p4C, (s32)&ev, (s32)self);
     }
 }
@@ -304,7 +297,6 @@ extern const float D_000427A0;
 extern const float D_000427A4;
 void func_00014684(void *, void *, float *);
 void _ZN3paf8PhWidget13UpdateCamerasEv(Wgt15B90 *);
-void _ZN3paf9PhHandler11KillTimerCBEi(Wgt15B90 *, s32);
 }
 
 extern "C" void func_00015B90(s32 self_, s32 arg1_, M2C_UNK, M2C_UNK) {
@@ -321,7 +313,7 @@ extern "C" void func_00015B90(s32 self_, s32 arg1_, M2C_UNK, M2C_UNK) {
             w88 = self->f88;
             float a = D_000427A0;
             w88->v54(1, a);
-            _ZN3paf9PhHandler11KillTimerCBEi(w88, 0x1000003);
+            ((paf::PhHandler *)w88)->KillTimerCB(0x1000003);
             float dur = D_000427A4;
             self->f88->vC4(0x1000003, dur, 0x403, 0.0f, vec4(0.0f, 0.0f, 0.0f, a));
         }
@@ -334,7 +326,7 @@ extern "C" void func_00015B90(s32 self_, s32 arg1_, M2C_UNK, M2C_UNK) {
         if (__builtin_expect(self->f50 != 0, 0)) {
             Wgt15B90 *w50 = self->f50;
             w50->v50(D_00045B10);
-            _ZN3paf9PhHandler11KillTimerCBEi(w50, 0x1000002);
+            ((paf::PhHandler *)w50)->KillTimerCB(0x1000002);
         }
         if (__builtin_expect(self->f84 != 0, 0)) {
             Wgt15B90 *w84 = self->f84;
@@ -344,7 +336,7 @@ extern "C" void func_00015B90(s32 self_, s32 arg1_, M2C_UNK, M2C_UNK) {
             w84 = self->f84;
             float a = D_000427A0;
             w84->v54(1, a);
-            _ZN3paf9PhHandler11KillTimerCBEi(w84, 0x1000003);
+            ((paf::PhHandler *)w84)->KillTimerCB(0x1000003);
             float dur = D_000427A4;
             self->f84->vC4(0x1000003, dur, 0x403, 0.0f, vec4(0.0f, 0.0f, 0.0f, a));
         }

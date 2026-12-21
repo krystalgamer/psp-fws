@@ -100,7 +100,6 @@ struct Self13BA8 {
 extern "C" {
 void _ZN5VWStrD1Ev(VWStr *);
 void func_0000BDFC(s32, s32);
-s32 _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(paf::PhHandler *, s32, void (*)(paf::PhWidget *, paf::PhEvent *, void *), void *);
 }
 
 struct WAlloc13BA8 {
@@ -171,8 +170,8 @@ extern "C" void func_00013BA8(Self13BA8 *self) {
     if (__builtin_expect(self->f20 == 0, 0)) {
         return;
     }
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f14, 0x10001, func_000160E0, self);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f14, 0x10002, func_0001629C, self);
+    ((paf::PhHandler *)self->f14)->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_000160E0, (void *)self);
+    ((paf::PhHandler *)self->f14)->SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001629C, (void *)self);
 
     self->f2C = (paf::PhWidget *)self->f14->FindChild(D_000427D0, 0);
     self->f24 = (paf::PhWidget *)self->f14->FindChild(D_000427E8, 0);
@@ -182,15 +181,15 @@ extern "C" void func_00013BA8(Self13BA8 *self) {
 
     self->f40 = CAST_TYPE_13BA8(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_00042840, 0));
     if (self->f40 != 0) {
-        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f40, 0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00014E68, self);
+        ((paf::PhHandler *)self->f40)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00014E68, (void *)self);
     }
     self->f44 = CAST_TYPE_13BA8(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_0004284C, 0));
     if (self->f44 != 0) {
-        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f44, 0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00014E68, self);
+        ((paf::PhHandler *)self->f44)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00014E68, (void *)self);
     }
     self->f48 = CAST_TYPE_13BA8(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_00042858, 0));
     if (self->f48 != 0) {
-        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f48, 0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00014E68, self);
+        ((paf::PhHandler *)self->f48)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00014E68, (void *)self);
     }
 
     self->f28 = (paf::PhWidget *)self->f14->FindChild(D_00042864, 0);
@@ -205,7 +204,7 @@ extern "C" void func_00013BA8(Self13BA8 *self) {
 
     self->f4C = CAST_TYPE_13BA8(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_000428CC, 0));
     if (self->f4C != 0) {
-        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f4C, 0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00015014, self);
+        ((paf::PhHandler *)self->f4C)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00015014, (void *)self);
     }
 
     self->f74 = (paf::PhWidget *)self->f14->FindChild(D_000428DC, 0);
@@ -224,7 +223,7 @@ extern "C" void func_00013BA8(Self13BA8 *self) {
             s.Assign(txt);
             self->f50->vfuncB0((VWStr *)&s, 0);
         }
-        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f50, 0x2000C, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00015078, self);
+        ((paf::PhHandler *)self->f50)->SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00015078, (void *)self);
     }
 
     self->f54 = (paf::PhWidget *)self->f14->FindChild(D_00042944, 0);
@@ -385,7 +384,6 @@ extern "C" void func_00014948(s32 a0) {
 
 #if FW_VERSION == 100
 extern "C" const float D_0004278C;
-extern "C" s32 _ZN3paf9PhHandler9IsTimerCBEi(paf::PhWidget *, s32);
 struct W14A1C {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -430,7 +428,7 @@ extern "C" void func_00014A1C(PageCtl *a0) {
         *(bool *)((u8 *)self->m88 + 0x1FE) = false;
         *(bool *)((u8 *)self->m88 + 0x1FF) = false;
         self->m88->UpdateCameras();
-        if ((u8)_ZN3paf9PhHandler9IsTimerCBEi(self->m88, 0x1000003) != 0) {
+        if ((u8)((paf::PhHandler *)self->m88)->IsTimerCB(0x1000003) != 0) {
             self->m88->KillTimerCB(0x1000003);
         }
     }
@@ -438,7 +436,7 @@ extern "C" void func_00014A1C(PageCtl *a0) {
         *(bool *)((u8 *)self->m84 + 0x1FE) = false;
         *(bool *)((u8 *)self->m84 + 0x1FF) = false;
         self->m84->UpdateCameras();
-        if ((u8)_ZN3paf9PhHandler9IsTimerCBEi(self->m84, 0x1000003) != 0) {
+        if ((u8)((paf::PhHandler *)self->m84)->IsTimerCB(0x1000003) != 0) {
             self->m84->KillTimerCB(0x1000003);
         }
     }

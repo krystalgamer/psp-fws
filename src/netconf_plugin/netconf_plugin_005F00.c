@@ -261,9 +261,9 @@ void func_000067E0_v100(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 
 void func_000068D0(void **arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(*arg0, M2C_UNK (**)(void *, s32, s32), 0x68)(arg0, 0x31, 1);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x20003, func_00006964, arg2);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x20004, func_000069AC, arg2);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80001, (void (*)(void *)) func_000069F4, arg2);
+    ((paf::PhHandler *)arg0)->SetCallBack(0x20003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00006964, (void *)arg2);
+    ((paf::PhHandler *)arg0)->SetCallBack(0x20004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_000069AC, (void *)arg2);
+    ((paf::PhHandler *)arg0)->SetCallBack(0x80001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_000069F4, (void *)arg2);
 }
 
 void func_00006964(void *arg0) {
