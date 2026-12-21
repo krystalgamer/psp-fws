@@ -1099,7 +1099,27 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005298);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005264);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+#define WCAST_4D78(T, expr) (__builtin_expect((expr) != 0, 1) && ((paf::PhWidget *)(expr))->vIsInherit(T::WidgetType()) ? (T *)(expr) : (T *)0)
+extern "C" void func_00004D78(paf::PhMenuList *w) {
+    if (D_0001157C.unk10->unk5C(w) != 0) {
+        w->SetCallBack(0x80004, func_00004C10, 0);
+        GameEntry *e = (GameEntry *)D_000115B0.Find(D_000115B0.unk0C);
+        if (e != 0) {
+            D_00011688_v100 = WCAST_4D78(paf::PhText, D_0001157C.view->FindWidget(D_00011BA0));
+            D_0001168C = WCAST_4D78(paf::PhText, D_0001157C.view->FindWidget(D_00011BBC));
+            D_00011690 = WCAST_4D78(paf::PhText, D_0001157C.view->FindWidget(D_00011BD8));
+            func_00004C54(D_00011688_v100, e);
+            func_00004D08(D_00011690, e);
+            func_00004C18(D_0001168C, (const GameItemInfo *)e);
+            func_00004EB0(w->unk1D0);
+            return;
+        }
+    }
+    func_00002ADC(w, 1);
+}
+#undef WCAST_4D78
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004D78);
 #endif
 

@@ -481,7 +481,66 @@ extern "C" s32 func_0000CCD8(ObjCCD8 *self, s32 a1, s32 a2, s32 a3, s32 a4, S28_
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000CCD8);
 #endif
 
+#if FW_VERSION == 100
+struct SubCE60 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42();
+    virtual s32 vAC();  /* +0xAC (43) */
+    virtual void vB0(); /* +0xB0 (44) */
+    virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48();
+    virtual void v49();
+    virtual s32 vC8(void *); /* +0xC8 (50) */
+    virtual s32 vCC(void *); /* +0xCC (51) */
+};
+struct ObjCE60 {
+    s32 w0, w4;
+    SubCE60 *m8;
+};
+struct InfoCE60 {
+    s32 w0;
+    s32 w4;
+    S28_C8A8 buf;
+    s32 pad[4];
+};
+extern "C" s32 func_0000FB88(s32, s32);
+
+extern "C" s32 func_0000CE60(s32 a0, s32 a1) {
+    ObjCE60 *self = (ObjCE60 *)a0;
+    u8 flag = (u8)a1;
+    bool arg6 = true;
+    s32 ret = 2;
+    if (self->m8 != 0 && self->m8->vAC() == 0) {
+        InfoCE60 info;
+        ret = self->m8->vC8(&info);
+        if (ret != 0) {
+            self->m8->vB0();
+            return ret;
+        }
+        info.w4 = 2;
+        self->m8->vCC(&info);
+        if (!flag) {
+            if (func_0000FB88((s32)self, info.w0) == 1) {
+                info.buf.w[9] = 0;
+                arg6 = false;
+            }
+        }
+        ret = func_0000C8A8((ObjC8A8 *)self, info.w0, info.buf.w[9], 0, 0, info.buf, arg6);
+        self->m8->vB0();
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000CE60);
+#endif
 
 struct VO { void **vt; };
 struct CF { u8 pad0[8]; VO *m8; u8 padC[8]; s32 m14; u8 pad18[0x28]; s32 m40; };
