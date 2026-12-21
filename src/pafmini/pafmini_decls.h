@@ -8298,7 +8298,11 @@ s32 sceCccDecodeUTF16(const u16 **str);
 s32 sceCccDecodeUTF8(const u8 **str);
 u32 sceCccIsValidUCS4(s32 arg0);
 #ifdef __cplusplus
+#if FW_VERSION == 100
+void sceCccSetCTable(s32 a, s32 b);
+#else
 M2C_UNK sceCccSetCTable(...);
+#endif
 #endif
 #ifdef __cplusplus
 #if FW_VERSION == 100
@@ -9734,7 +9738,11 @@ void *func_000EA2F4(void *, u32, u32);
 extern void func_000EA2F4(void);
 #endif
 extern void func_000A49CC(char *);
+#if FW_VERSION == 100
+extern void *func_0008B328(void *);
+#else
 extern void func_0008B328(void);
+#endif
 extern void sce_paf_private_snprintf(void);
 extern void func_000509A0(void *, void *);
 extern void func_00050A30(void *);

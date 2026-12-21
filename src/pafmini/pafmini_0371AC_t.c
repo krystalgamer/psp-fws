@@ -144,12 +144,11 @@ s32 paf::Image::Copy() {
     return var_v0;
 }
 
-void ct_375A0(void *, int, int) __asm__("func_0001A9F8");
 int func_000375A0(void *self, int a, int b);
 
 int func_000375A0(void *self, int a, int b) {
     void *o = (void *)(::operator new((unsigned int)(0x14)));
-    ct_375A0(o, a, b);
+    ((void (*)(void *, int, int))func_0001A9F8)(o, a, b);
     if (o) {
         return func_00012684(self, o);
     }
@@ -274,7 +273,6 @@ struct V_310C { void **d; int n; int cap; };
 struct It_310C { void **p; It_310C(void **q) : p(q) {} It_310C(const It_310C &o) : p(o.p) {}
     int operator-(const It_310C &o) const { return p - o.p; }
     It_310C operator+(int n) const { return It_310C(p + n); } };
-extern "C" void gr_310C(V_310C *, int) __asm__("func_000131F8");
 extern "C" It_310C func_0001310C(V_310C *a, const It_310C &first, const It_310C &last);
 
 extern "C" It_310C func_0001310C(V_310C *a, const It_310C &first, const It_310C &last) {
@@ -291,7 +289,7 @@ extern "C" It_310C func_0001310C(V_310C *a, const It_310C &first, const It_310C 
     }
     a->n -= n;
     if (a->n < a->cap - 20) {
-        gr_310C(a, a->cap - 10);
+        func_000131F8((V_000131F8 *)a, a->cap - 10);
     }
     return It_310C(a->d) + f;
 }
@@ -325,9 +323,9 @@ extern "C" void func_000131F8(V_000131F8 *a, int n) {
 }
 
 struct C0_00037A9C { int a, b, c, d; char e, f; };
-extern "C" void f_37A9C(C0_00037A9C *o) __asm__("func_00037A9C");
 
-extern "C" void f_37A9C(C0_00037A9C *o) {
+extern "C" void func_00037A9C(void *o_) {
+    C0_00037A9C *o = (C0_00037A9C *)o_;
     o->a = 0; o->b = 0; o->c = 0; o->d = 0; o->e = 0; o->f = 1;
 }
 #endif

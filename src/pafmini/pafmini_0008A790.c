@@ -137,16 +137,15 @@ extern "C" Mat4Ops func_0008B1D8(const Mat4Ops &a, float f) {
 }
 
 extern "C" vec4 func_0008B54C(const Mat4Ops &m, const float *v, float w);
-extern "C" void *func_0008B328_s92(void *o) __asm__("func_0008B328");
-extern "C" void *func_0008B328_s92(void *o) { ((void(*)(float))func_0008B54C)(1.0f); return o; }
+extern "C" void *func_0008B328(void *o) { ((void(*)(float))func_0008B54C)(1.0f); return o; }
 
-extern "C" void g_0008B358(char *, char *) __asm__("func_0008A568");
+extern "C" void func_0008A568(char *, char *);
 extern "C" char *func_0008B358(char *d, char *s);
-extern "C" char *func_0008B358(char *d, char *s) { g_0008B358(d, s); g_0008B358(d + 0x10, s + 0x10); g_0008B358(d + 0x20, s + 0x20); g_0008B358(d + 0x30, s + 0x30); return d; }
+extern "C" char *func_0008B358(char *d, char *s) { func_0008A568(d, s); func_0008A568(d + 0x10, s + 0x10); func_0008A568(d + 0x20, s + 0x20); func_0008A568(d + 0x30, s + 0x30); return d; }
 
-extern "C" void g_0008B3B4(char *, char *) __asm__("func_0008A5B0");
+extern "C" void func_0008A5B0(char *, char *);
 extern "C" char *func_0008B3B4(char *d, char *s);
-extern "C" char *func_0008B3B4(char *d, char *s) { g_0008B3B4(d, s); g_0008B3B4(d + 0x10, s + 0x10); g_0008B3B4(d + 0x20, s + 0x20); g_0008B3B4(d + 0x30, s + 0x30); return d; }
+extern "C" char *func_0008B3B4(char *d, char *s) { func_0008A5B0(d, s); func_0008A5B0(d + 0x10, s + 0x10); func_0008A5B0(d + 0x20, s + 0x20); func_0008A5B0(d + 0x30, s + 0x30); return d; }
 
 extern "C" Mat4Ops *func_0008B410(Mat4Ops *self, const Mat4Ops *x);
 
@@ -2722,10 +2721,9 @@ void scePaf_C8E7B03F(s32 arg0) {
     D_000E2120 = arg0;
 }
 
-extern "C" void g_15939BB8() __asm__("scePaf_15939BB8");
-extern "C" void g_8D736C8F(s32) __asm__("scePaf_8D736C8F");
-extern "C" void sceCccSetCTable_s203(s32 a, s32 b) __asm__("sceCccSetCTable");
-extern "C" void sceCccSetCTable_s203(s32 a, s32 b) { g_15939BB8(); g_8D736C8F(b); }
+extern "C" void scePaf_15939BB8(u16 *);
+extern "C" void scePaf_8D736C8F(u16 *);
+extern "C" void sceCccSetCTable(s32 a, s32 b) { ((void (*)())scePaf_15939BB8)(); ((void (*)(s32))scePaf_8D736C8F)(b); }
 
 extern u16 *D_000E2128;
 extern u16 *D_000E212C;
