@@ -577,7 +577,28 @@ void *mymemset(void *dst, u8 c, s32 n) {
 
 INCLUDE_ASM("nonmatchings/interruptman_A54", IntrDisableLevels);
 
+#if FW_VERSION == 100
+void IntrEnableLevels(s32 intrNum) {
+    u64 m = 1;
+    union {
+        u64 v;
+        u32 w[2];
+    } mask;
+    s32 i;
+
+    m <<= intrNum;
+    mask.v = m;
+    for (i = g_intrInfo.intr[intrNum].level; i < 4; i++) {
+        u32 *p = (u32 *)&g_intrInfo.levelMasks[i];
+        u32 lo = p[0] | mask.w[0];
+        u32 hi = p[1] | mask.w[1];
+        p[1] = hi;
+        p[0] = lo;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/interruptman_A54", IntrEnableLevels);
+#endif
 
 INCLUDE_ASM("nonmatchings/interruptman_A54", IntrIsEnabled);
 
