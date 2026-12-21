@@ -2116,7 +2116,70 @@ out:
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/wlan_9810", func_000104E4);
+static inline s32 wait_tx_ready_104e4(SceWlanMac *mac, s32 ms) {
+    u32 timeout = ms * 1000;
+    u32 outBits;
+    SceWlanMlmeSync *sync = mac->sync;
+
+    if (sceKernelWaitEventFlag(sync->evf34, 1, 1, &outBits, (timeout != 0) ? &timeout : NULL) < 0)
+        return -1;
+    sceKernelClearEventFlag(sync->evf34, ~1);
+    return 0;
+}
+
+s32 func_000104E4(SceWlanMac *mac, void *data, u32 len) {
+    SceWlanRateTbl rates;
+    u32 rawLen;
+    u32 total;
+    u8 *f;
+    u8 *dst;
+    SceWlanSoftc *sc;
+    u32 w;
+    u16 l;
+    s32 i;
+    s32 waitErr;
+
+    rates = D_000190F8;
+    total = (len + 0x1B) & ~3;
+    rawLen = len + 0x18;
+    f = mac->sync->unk54;
+    sc = mac->sc;
+    dst = f + 0x18;
+    memset(f, 0, total);
+    f[0] = 1;
+    f[1] = 0;
+    f[2] = 0;
+    f[3] = 0;
+    l = len;
+    w = ((sc->unk98 == 1) << 16) | ((sc->unk184 & 0xF) << 12) | (u8)rates.r[sc->unk9C];
+    f[4] = w;
+    f[5] = w >> 8;
+    f[6] = w >> 16;
+    f[7] = w >> 24;
+    f[8] = 0x18;
+    f[9] = 0;
+    f[10] = 0;
+    f[11] = 0;
+    f[0xC] = l;
+    f[0xD] = l >> 8;
+    *(SceWlanEtherAddr *)&f[0xE] = *(SceWlanEtherAddr *)data;
+    memcpy(dst, data, len);
+
+    for (i = 0; i < 10; i++) {
+        waitErr = wait_tx_ready_104e4(mac, 10);
+        if (waitErr == 0)
+            break;
+        if (__builtin_expect(mac->unk168 == 1, 0))
+            return -1;
+    }
+    if (waitErr != 0)
+        return -1;
+    if (mac->unk168 == 1)
+        return -1;
+    func_0000B194(f, total);
+    func_00013620(mac, f, rawLen);
+    return 0;
+}
 
 s32 func_00010720(SceWlanMac *mac, s32 unused, void *data, u32 len) {
     SceWlanMlmeSync *sync = mac->sync;
