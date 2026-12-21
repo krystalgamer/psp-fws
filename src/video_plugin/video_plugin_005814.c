@@ -986,7 +986,73 @@ extern "C" s32 func_00008EC4(const PSJSContext &ctx, const Val8EC4 &selfVal, s32
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008EC4);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+void *_ZN9PSJSValuenaEj(unsigned int);
+void _ZN9PSJSValuedaEPv(void *);
+PSJSValueImpl *_Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue(const PSJSContext &, int, PSJSValue *);
+}
+
+struct PSJSValueArr90C0 {
+    PSJSValueImpl *impl;
+    PSJSValueArr90C0() : impl(0) {}
+    ~PSJSValueArr90C0() { if (impl) impl->DecRef(); }
+    static void *operator new[](unsigned int sz) { return _ZN9PSJSValuenaEj(sz); }
+    static void operator delete[](void *p) { _ZN9PSJSValuedaEPv(p); }
+};
+
+struct Sub90C0 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
+    virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC();
+    virtual s32 vC0(s32 *buf, u32 *len);
+};
+
+struct Obj90C0 {
+    u8 pad0[0x18];
+    PSJSContext *ctx18;
+    u8 pad1C[0xC];
+    Sub90C0 *p28;
+};
+
+struct Impl90C0 { s32 w0; s32 type; Obj90C0 *obj; };
+struct Val90C0 { Impl90C0 *impl; };
+
+extern "C" s32 func_000090C0(const PSJSContext &ctx, const Val90C0 &selfVal, s32 a2, s32 a3, s32 a4, void *retVal) {
+    if (!_ZNK9PSJSValue7IsClassEPKt(&selfVal, (const u16 *)&D_00041338)) {
+        _ZN9PSJSValueaSEP13PSJSValueImpl(retVal, _Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc(ctx, PSJS_EX_5, "Controller.prototype.getUserData()"));
+        return 0;
+    }
+    Obj90C0 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+    s32 buf[64];
+    u32 len;
+    if (obj->p28->vC0(buf, &len) != 0) {
+        len = 0;
+    }
+    if (len == 0) {
+        _ZN9PSJSValueaSEP13PSJSValueImpl(retVal, _Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue(*obj->ctx18, 0, 0));
+    } else {
+        PSJSValueArr90C0 *arr = new PSJSValueArr90C0[len];
+        for (u32 i = 0; i < len; i++) {
+            _ZN9PSJSValueaSEP13PSJSValueImpl(&arr[i], _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti(ctx, buf[i]));
+        }
+        _ZN9PSJSValueaSEP13PSJSValueImpl(retVal, _Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue(*obj->ctx18, len, (PSJSValue *)arr));
+        delete[] arr;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000090C0);
+#endif
 
 #if FW_VERSION == 100
 struct Sub9290 { u8 pad[0xAC]; u8 bAC; };
