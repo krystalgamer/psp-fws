@@ -563,7 +563,185 @@ s32 func_00000A38(s32 arg0) {
 INCLUDE_ASM("nonmatchings/usb", func_00000A38);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+extern u8 D_0000A9FC[];
+
+typedef struct UsbbdDevDesc0C90 {
+    u8 bLength;
+    u8 bDescriptorType;
+    u16 bcdUSB;
+    u8 bDeviceClass;
+    u8 bDeviceSubClass;
+    u8 bDeviceProtocol;
+    u8 bMaxPacketSize0;
+    u16 idVendor;
+    u16 idProduct;
+    u16 bcdDevice;
+    u8 iManufacturer;
+    u8 iProduct;
+    u8 iSerialNumber;
+    u8 bNumConfigurations;
+} UsbbdDevDesc0C90;
+
+typedef struct UsbbdStrBuf0C90 {
+    s32 id;
+    u8 data[0x40];
+    u8 pad[0xC];
+} UsbbdStrBuf0C90;
+
+s32 func_00000C90(s32 pid, s32 *strCounts) {
+    UsbbdStrBuf0C90 str1;
+    UsbbdStrBuf0C90 str2;
+    void *buf;
+    s32 vendorId;
+    SceUsbdDriver *drv;
+    u8 *p;
+    s32 speed = 2;
+    s32 bcdUsb = 0;
+    u32 maxPkt = 0;
+    s32 idx = 0;
+    u32 size;
+
+    strCounts[8] = 0;
+    for (drv = g_usbbd.drivers; drv != NULL; drv = drv->link, idx++) {
+        if (drv->descriptorHi == NULL || drv->configHi == NULL) {
+            speed = 1;
+        }
+        if (idx == 0) {
+            UsbbdDevDesc0C90 *d = (UsbbdDevDesc0C90 *)drv->descriptor;
+            bcdUsb = d->bcdUSB;
+            maxPkt = d->bMaxPacketSize0;
+        } else {
+            UsbbdDevDesc0C90 *d = (UsbbdDevDesc0C90 *)drv->descriptor;
+            u8 m = d->bMaxPacketSize0;
+            u16 b = d->bcdUSB;
+            if (b < bcdUsb) {
+                bcdUsb = b;
+            }
+            if (m < maxPkt) {
+                maxPkt = m;
+            }
+        }
+        p = (u8 *)drv->stringDescriptor;
+        strCounts[idx] = 0;
+        if (p != NULL) {
+            while (*p != 0) {
+                strCounts[idx]++;
+                p += 0x40;
+            }
+        }
+        strCounts[8] += strCounts[idx];
+    }
+    if (bcdUsb < 0x200) {
+        speed = 1;
+    }
+
+    size = func_000017B8(pid, &str1, &str2);
+    if (size < 0x80) {
+        g_usbbd.unk128 = NULL;
+        str2.id = -1;
+    }
+    if (size < 0x40) {
+        vendorId = 0x54C;
+        g_usbbd.unk124 = NULL;
+        str1.id = -1;
+    } else {
+        vendorId = str1.id;
+    }
+
+    if (speed == 2) {
+        size += 0x28;
+    } else {
+        g_usbbd.unkFC = NULL;
+        g_usbbd.unk100 = NULL;
+        size += 0x14;
+    }
+    size += (strCounts[8] << 6) + 0x40;
+
+    g_usbbd.unk174 = sceKernelCreateFpl("SceUsbDevDesc", 1, 0x100, size, 1, NULL);
+    if ((s32)g_usbbd.unk174 < 0) {
+        Kprintf("usbbd ERROR : cannot create FPL to device desc\n");
+        return -1;
+    }
+    if (sceKernelTryAllocateFpl(g_usbbd.unk174, &buf) < 0) {
+        Kprintf("usbbd ERROR : cannot allocate memory to device desc\n");
+        if (sceKernelDeleteFpl(g_usbbd.unk174) < 0) {
+            Kprintf(D_00009550);
+        }
+        return -1;
+    }
+
+    g_usbbd.unk104 = buf;
+    buf = (u8 *)buf + 0x14;
+    func_000005E4(g_usbbd.unk104, g_usbbd.drivers->descriptor, 0x14);
+    {
+        UsbbdDevDesc0C90 *d = (UsbbdDevDesc0C90 *)g_usbbd.unk104;
+        d->bMaxPacketSize0 = maxPkt;
+        d->bcdUSB = bcdUsb;
+    }
+    if (speed == 2) {
+        drv = g_usbbd.drivers;
+        g_usbbd.unkFC = buf;
+        buf = (u8 *)buf + 0x14;
+        func_000005E4(g_usbbd.unkFC, drv->descriptorHi, 0x14);
+        for (drv = drv->link; drv != NULL; drv = drv->link) {
+            if (((UsbbdDevDesc0C90 *)drv->descriptorHi)->bcdUSB < ((UsbbdDevDesc0C90 *)g_usbbd.unkFC)->bcdUSB) {
+                ((UsbbdDevDesc0C90 *)g_usbbd.unkFC)->bcdUSB = ((UsbbdDevDesc0C90 *)drv->descriptorHi)->bcdUSB;
+            }
+        }
+    }
+
+    g_usbbd.unk12C = 0;
+    ((UsbbdDevDesc0C90 *)g_usbbd.unk104)->idVendor = vendorId;
+    ((UsbbdDevDesc0C90 *)g_usbbd.unk104)->idProduct = pid;
+    if (str1.id >= 0) {
+        g_usbbd.unk12C = 1;
+        g_usbbd.unk124 = buf;
+        buf = (u8 *)buf + 0x40;
+        ((UsbbdDevDesc0C90 *)g_usbbd.unk104)->iManufacturer = 1;
+        memcpy(g_usbbd.unk124, str1.data, 0x40);
+    } else {
+        ((UsbbdDevDesc0C90 *)g_usbbd.unk104)->iManufacturer = 0;
+    }
+    if (str2.id < 0) {
+        ((UsbbdDevDesc0C90 *)g_usbbd.unk104)->iProduct = 0;
+    } else {
+        g_usbbd.unk128 = buf;
+        buf = (u8 *)buf + 0x40;
+        ((UsbbdDevDesc0C90 *)g_usbbd.unk104)->iProduct = ++g_usbbd.unk12C;
+        memcpy(g_usbbd.unk128, str2.data, 0x40);
+    }
+    ((UsbbdDevDesc0C90 *)g_usbbd.unk104)->iSerialNumber = 0;
+    if (speed == 2) {
+        ((UsbbdDevDesc0C90 *)g_usbbd.unkFC)->idVendor = vendorId;
+        ((UsbbdDevDesc0C90 *)g_usbbd.unkFC)->idProduct = pid;
+        ((UsbbdDevDesc0C90 *)g_usbbd.unkFC)->iManufacturer = ((UsbbdDevDesc0C90 *)g_usbbd.unk104)->iManufacturer;
+        ((UsbbdDevDesc0C90 *)g_usbbd.unkFC)->iProduct = ((UsbbdDevDesc0C90 *)g_usbbd.unk104)->iProduct;
+        ((UsbbdDevDesc0C90 *)g_usbbd.unkFC)->iSerialNumber = 0;
+    }
+
+    if (strCounts[8] != 0) {
+        g_usbbd.unk10C = buf;
+        p = g_usbbd.unk10C;
+        for (drv = g_usbbd.drivers, idx = 0; drv != NULL; drv = drv->link, idx++) {
+            if (strCounts[idx] != 0) {
+                func_000005E4(p, drv->stringDescriptor, strCounts[idx] << 6);
+                p += strCounts[idx] << 6;
+            }
+        }
+        *p = 0;
+    } else {
+        g_usbbd.unk10C = NULL;
+    }
+    if (g_usbbd.unk124 == NULL && g_usbbd.unk128 == NULL && g_usbbd.unk10C == NULL) {
+        g_usbbd.unk120 = NULL;
+    } else {
+        g_usbbd.unk120 = D_0000A9FC;
+    }
+    sceKernelDcacheWritebackRange(g_usbbd.unk104, size);
+    return 0;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usb", func_00000C90);
 #endif
 
