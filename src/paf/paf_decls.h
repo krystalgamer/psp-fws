@@ -7377,25 +7377,6 @@ void _ZN3paf23SetFormatStringCallbackEPFPKwwE(s32 arg0);
 s32 _ZN3paf4Cond4WaitEv(struct Unk_scePaf_0B0959FC_0 *arg0);
 void _ZN3paf4Cond6NotifyEv(struct Unk_scePaf_CA5EF446_0 *arg0);
 void _ZN3paf4CondD1Ev(struct Unk_scePaf_1B043852_0 *arg0);
-#ifdef __cplusplus
-void _ZN3paf4View12PageActivateEPKc(Unk_scePaf_CAF05F1D_0 *arg0, s32 arg1);
-#endif
-s32 _ZN3paf4View12PageActivateEPv(s32, s32);
-#ifdef __cplusplus
-void _ZN3paf4View14PageInactivateEPKc(Unk_scePaf_5470B915_0 *arg0, s32 arg1);
-#endif
-s32 _ZN3paf4View14PageInactivateEPv(s32, s32);
-void _ZN3paf4View6UnloadEPS0_PFvPKcE(s32 arg0, s32 arg1);
-s32 _ZN3paf4View8GetSoundEPKc(void *self, char *);
-#ifdef __cplusplus
-void _ZN3paf4View8PageOpenEPKcii(Unk_scePaf_F609FA81_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
-#endif
-void _ZN3paf4View8PageOpenEPvii(s32, s32, s32, s32);
-#ifdef __cplusplus
-void _ZN3paf4View9PageCloseEPKc(Unk_scePaf_3481F595_0 *arg0, s32 arg1);
-#endif
-s32 _ZN3paf4View9PageCloseEPv(s32, s32);
-void _ZN3paf4View9PlaySoundEPKc(struct Unk_scePaf_49CE42F7_0 *arg0, char* arg1);
 void _ZN3paf5SleepEi(s32 arg0);
 s32 _ZN3paf6PhList10SetItemNumEi(void *self, s32);
 void _ZN3paf6PhList6RedrawEv(struct Unk_scePaf_44EB8C62_0 *arg0);
@@ -7480,8 +7461,6 @@ s32 _ZNK11PSJSContext11GetUserDataEv(void **arg0);
 float _ZNK3paf11PhLabelText12GetTextWidthEv(void *arg0);
 #endif
 s32 _ZNK3paf11SurfaceBase13PixelsToBytesEi(struct Unk_scePaf_08DD2D50_0 *arg0, s32 arg1);
-s32 _ZNK3paf4View8PageRootEPv(s32 arg0, s32 arg1);
-s32 _ZNK3paf4View9GetWidgetEPv(s32 arg0, s32 arg1);
 void _ZNK3paf6PhText12GetFirstLineEv(struct Unk_scePaf_FA758B05_0 *arg0);
 s32 _ZNK3paf6PhText12GetLineCountEv(struct Unk_scePaf_FA87D725_0 *arg0);
 s32 _ZNK3paf6PhText13GetCurrentPosEv(struct Unk_scePaf_409E25A3_0 *arg0);

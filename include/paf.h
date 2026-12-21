@@ -563,7 +563,7 @@ public:
     void * FindWidget(char const*) const;
     void PageActivate(void*);
     void PageClose(void*);
-    int PageOpen(void*, int, int);
+    void PageOpen(void*, int, int);
     int PageRoot(char const*) const;
     static int Find(char const*);
     static void PsjsCompleteSuspend(void*, void*, void*, bool);
@@ -610,6 +610,7 @@ public:
     void (*pageActivated)(View *, void *);  /* 0x1D8 (1.00): called after PageActivate */
     void (*pageClosed)(View *, void *);     /* 0x1DC (1.00): called after PageClose */
     static void Unload(paf::View*, void (*)(char const*));
+    static void Unload(char const*, void (*)(char const*));
     void PlayAnimSequence(paf::PhWidget*, char const*);
     void SetVirtualScreenSize(void*, int, int);
     void SetVirtualScreenSize(char const*, int, int);

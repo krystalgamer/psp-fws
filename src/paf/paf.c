@@ -2202,7 +2202,6 @@ INCLUDE_ASM("nonmatchings/paf", func_0000377C);
 #if FW_VERSION == 100
 extern "C" {
 extern char D_0016E6C8[];
-void _ZN3paf4View12PageCloseAllEv(void *);
 s32 func_00035EB8(void *);
 s32 func_00035DEC(void *);
 }
@@ -2332,7 +2331,7 @@ struct View_34E8 {
 
 View_34E8::~View_34E8() {
     if (res != NULL) {
-        _ZN3paf4View12PageCloseAllEv(this);
+        ((paf::View *)this)->PageCloseAll();
         s32 tbl;
         if (PAF_Resource_DOMGetNodeTable((s32)res, 0x400, &tbl) == 0) {
             s32 node;
@@ -2393,8 +2392,8 @@ extern "C" void func_000050B0(char *t) {
     if (*(s32 *)(t + 0x50) != 0 && (*(u32 *)(t + 0x1C4) & 1)) {
         if (!PAF_Resource_DOMGetNodeTable(*(s32 *)(t + 0x50), 0x800, &sp[0])) {
             if (!PAF_Resource_DOMGetNodeFirstChild(sp[0], (s32)&sp[1])) {
-                _ZN3paf4View8PageOpenEPvii((s32)t, sp[1], 0, 0);
-                if (*(u32 *)(t + 0x1C4) & 2) _ZN3paf4View12PageActivateEPv((s32)t, sp[1]);
+                ((paf::View *)t)->PageOpen((void *)sp[1], 0, 0);
+                if (*(u32 *)(t + 0x1C4) & 2) ((paf::View *)t)->PageActivate((void *)sp[1]);
             }
         }
     }
@@ -2580,7 +2579,7 @@ struct PhCamera_PO {
     }
 };
 
-int paf::View::PageOpen(void *node, int a1, int a2) {
+void paf::View::PageOpen(void *node, int a1, int a2) {
     if (*(u8 *)this == 0) {
         sce_paf_private_printf("Error: Can't PageOpen while initializing.\n");
         return;

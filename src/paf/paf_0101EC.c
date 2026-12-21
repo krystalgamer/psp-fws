@@ -1105,7 +1105,7 @@ extern "C" s32 func_00012820(void *ctx, Val_12820 *self_v, s32 a2, s32 a3, s32 a
                 (*(PSJSValue *)(ret_v) = (PSJSValueImpl *)(err));
                 return 0;
             }
-            _ZN3paf4View8PageOpenEPvii((s32)pg->view, (s32)pg->page, 0, 0);
+            ((paf::View *)pg->view)->PageOpen((void *)pg->page, 0, 0);
         }
     }
     (*(PSJSValue *)(ret_v) = *(const PSJSValue *)(self_v));
@@ -1132,7 +1132,7 @@ extern "C" s32 func_000122CC(PSJSContext const *ctx, PSJSValue *self, int ct, in
         LkPageActivate lock(t0);
         s32 *r = (s32 *) func_0003F340(k);
         if (*r != 0) {
-            _ZN3paf4View9PageCloseEPv(*(s32 *) (o + 0x1C), *(s32 *) (o + 0x24));
+            ((paf::View *)*(s32 *) (o + 0x1C))->PageClose((void *)*(s32 *) (o + 0x24));
             s32 *v = *(s32 **) (o + 0x1C);
             v[0xF4 / 4] -= *(s32 *) (o + 0x28);
         }
@@ -1158,7 +1158,7 @@ extern "C" s32 func_00012374(PSJSContext const *ctx, PSJSValue *self, int ct, in
         s32 b = *(s32 *) (o + 0x24);
         s32 a = *(s32 *) (o + 0x1C);
         LkPageActivate lock(t0);
-        _ZN3paf4View12PageActivateEPv(a, b);
+        ((paf::View *)a)->PageActivate((void *)b);
     }
     *ret = *self;
     return 1;
