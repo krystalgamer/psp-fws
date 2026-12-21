@@ -698,60 +698,6 @@ extern "C" s32 func_000A0198(Obj9FE0C *o, u16 id, Par9FE0C *p, s32 x, s32 y, s32
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107E10);
 
-INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107E14);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107E28);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107E3C);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107E50);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107E64);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107E70);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107E7C);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107E94);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107EA0);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107EAC);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107EB4);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107EBC);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107ECC);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107EDC);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107EE4);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107EF0);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107EF8);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107F04);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107F14);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107F20);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107F30);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107F3C);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107F48);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107F5C);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107F68);
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107F84);
-
-#if FW_VERSION != 100
-INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107F90);
 #endif
 #endif
 
@@ -1081,7 +1027,249 @@ INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_000A08A8);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_000A092C);
+extern "C" { char *sce_paf_private_strncat(char *, const char *, u32); }
+struct FontHandle_A092C {
+    u32 f00;
+    u32 f04;
+    void *memAddr08;
+};
+
+struct FontSlot_A092C {
+    char name00[0x40];
+    s32 mode40;
+    s32 fontIdx44;
+    void *lib48;
+    u8 used4C;
+    u8 refCnt4D;
+    u8 f4E;
+    u8 pad4F;
+    FontHandle_A092C *handle50;
+    u32 f54;
+    u8 pad58[8];
+    u16 h60;
+    u8 pad62[0x1E0 - 0x62];
+    u32 f1E0[8];
+};
+
+struct FontLib_A092C {
+    u32 f00;
+    s32 maxFonts04;
+    u8 pad08[0x28];
+    FontSlot_A092C *slots30;
+    u16 numOpen34;
+    u16 numOpen36;
+};
+
+struct S_A0D64;
+struct Slot_A1250;
+struct Slot_A15E4;
+struct Lib_A41FC;
+extern "C" {
+s32 func_000A0D64(S_A0D64 *);
+s32 func_000A1250(Slot_A1250 *);
+s32 func_000A15E4(Slot_A15E4 *);
+void *func_000A41FC(Lib_A41FC *, u32, const char *, void *, u32, s32 *);
+}
+
+extern "C" void *func_000A092C(void *lib_, s32 fontIdx, s32 fileName_, void *memAddr, void *memSize_, s32 mode, u32 *outErr) {
+    FontLib_A092C *lib = (FontLib_A092C *)lib_;
+    const char *fileName = (const char *)fileName_;
+    u32 memSize = (u32)memSize_;
+    char pathBuf[0x80];
+    FontSlot_A092C *slot = 0;
+
+    *outErr = 0;
+    if ((u32)lib->numOpen34 >= (u32)lib->maxFonts04) {
+        *outErr = 0x80460009;
+        return 0;
+    }
+
+    switch (mode) {
+    case 4:
+        if (memAddr == 0 || memSize == 0) {
+            *outErr = 0x80460003;
+            return 0;
+        }
+        break;
+    case 2:
+    case 3:
+        if (fileName == 0) {
+            *outErr = 0x80460003;
+            return 0;
+        }
+        break;
+    case 0:
+    case 1:
+    default:
+        if (fontIdx < 0) {
+            *outErr = 0x80460003;
+            return 0;
+        }
+        if (fontIdx >= func_0009EE28((u8 *)lib, (s32 *)outErr)) {
+            if (*outErr == 0) {
+                *outErr = 0x80460003;
+            }
+            return 0;
+        }
+        break;
+    }
+
+    if (*outErr != 0) {
+        return 0;
+    }
+
+    for (s32 i = 0; i < lib->maxFonts04; i++) {
+        if (lib->slots30[i].used4C == 0) continue;
+            if (mode != lib->slots30[i].mode40) continue;
+            { {
+                s32 matched = 0;
+                switch (mode) {
+                case 4:
+                    if (lib->slots30[i].handle50->memAddr08 == memAddr) matched = 1;
+                    break;
+                case 2:
+                case 3:
+                    if (sce_paf_private_strncmp(fileName, lib->slots30[i].name00, 0x40) == 0) matched = 1;
+                    break;
+                case 0:
+                case 1:
+                default:
+                    if (fontIdx == lib->slots30[i].fontIdx44) matched = 1;
+                    break;
+                }
+                if (matched) {
+                    if (lib->slots30[i].refCnt4D != 0xFF) {
+                        lib->slots30[i].refCnt4D++;
+                        return &lib->slots30[i];
+                    }
+                }
+            }
+        }
+    }
+
+    for (s32 i = 0; i < lib->maxFonts04; i++) {
+        if (lib->slots30[i].used4C == 0) {
+            slot = &lib->slots30[i];
+            break;
+        }
+    }
+    if (slot == 0) {
+        *outErr = 0x80460009;
+        return 0;
+    }
+
+    switch (mode) {
+    case 2:
+    case 3:
+        sce_paf_private_strncpy(pathBuf, fileName, 0x40);
+        break;
+    case 4:
+        break;
+    case 0:
+    case 1:
+    default: {
+        u32 len1 = (u32)sce_paf_private_strlen((const char *)&D_0010EF7C);
+        u32 len2 = (u32)sce_paf_private_strlen((const char *)func_000A08A8((u8 *)lib, fontIdx, (s32 *)outErr));
+        if (len1 + len2 >= 0x40) {
+            *outErr = 0x80460004;
+            return 0;
+        }
+        if (*outErr != 0) return 0;
+        sce_paf_private_strncpy(pathBuf, (const char *)&D_0010EF7C, 0x3F);
+        pathBuf[0x7F] = 0;
+        sce_paf_private_strncat(pathBuf, (const char *)func_000A08A8((u8 *)lib, fontIdx, (s32 *)outErr), 0x3F);
+        if (*outErr != 0) return 0;
+        break;
+    }
+    }
+
+    pathBuf[0x7F] = 0;
+    FontHandle_A092C *h = ((FontHandle_A092C *(*)(void *, s32, char *, void *, u32, u32 *))func_000A41FC)(lib, mode, pathBuf, memAddr, memSize, outErr);
+    if (*outErr != 0) {
+        *outErr = 0x80460005;
+        return 0;
+    }
+
+    slot->mode40 = mode;
+    switch (mode) {
+    case 2:
+    case 3:
+        sce_paf_private_strncpy(slot->name00, fileName, 0x40);
+        slot->fontIdx44 = 0;
+        break;
+    case 4:
+        slot->name00[0] = 0;
+        slot->fontIdx44 = 0;
+        break;
+    case 0:
+    case 1:
+        slot->name00[0] = 0;
+        slot->fontIdx44 = fontIdx;
+        break;
+    default:
+        slot->name00[0] = 0;
+        slot->fontIdx44 = fontIdx;
+        break;
+    }
+
+    slot->handle50 = h;
+    slot->lib48 = lib;
+    slot->f54 = 0;
+    slot->f4E = 0;
+    slot->f1E0[0] = 0;
+    slot->f1E0[1] = 0;
+    slot->f1E0[2] = 0;
+    slot->f1E0[3] = 0;
+    slot->f1E0[4] = 0;
+    slot->f1E0[5] = 0;
+    slot->f1E0[6] = 0;
+    slot->f1E0[7] = 0;
+
+    u32 err = ((u32 (*)(void *))func_000A0D64)(slot);
+    if (err != 0) {
+        *outErr = err;
+        return 0;
+    }
+    slot->f54 = slot->h60;
+    err = ((u32 (*)(void *))func_000A1250)(slot);
+    if (err != 0) {
+        *outErr = err;
+        return 0;
+    }
+    err = ((u32 (*)(void *))func_000A15E4)(slot);
+    if (err != 0) {
+        *outErr = err;
+        return 0;
+    }
+    slot->used4C = 1;
+    slot->refCnt4D++;
+    slot->f4E = 1;
+    lib->numOpen36++;
+    return slot;
+}
+
+INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107E64);
+INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107E70);
+INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107E7C);
+INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107E94);
+INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107EA0);
+INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107EAC);
+INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107EB4);
+INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107EBC);
+INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107ECC);
+INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107EDC);
+INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107EE4);
+INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107EF0);
+INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107EF8);
+INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107F04);
+INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107F14);
+INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107F20);
+INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107F30);
+INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107F3C);
+INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107F48);
+INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107F5C);
+INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107F68);
+INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107F84);
 #endif
 
 #if FW_VERSION == 100
