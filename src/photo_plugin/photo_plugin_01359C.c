@@ -825,7 +825,131 @@ void PhSlideStop(PhListModel *s, s32 item) {
     }
 }
 
+#if FW_VERSION == 100
+extern u16 PRX_ZERO_W;
+struct VWAlloc136B8 { ~VWAlloc136B8() {} };
+struct WStr136B8 {
+    u16 *buf; s32 len; VWAlloc136B8 alloc;
+    WStr136B8(const u16 *s, const VWAlloc136B8 &a = VWAlloc136B8()) : alloc(a) {
+        buf = &PRX_ZERO_W; len = 0; ((Str_000038CC *) this)->Assign(s);
+    }
+    ~WStr136B8() { ((Str_000038CC *) this)->~Str_000038CC(); }
+};
+extern char D_00030C74[];
+extern char D_00030DF4[];
+extern char D_00030E04[];
+extern char D_00030E1C[];
+extern "C" s32 func_00011C94(void *, void *, s32, s32);
+
+struct Self136B8 {
+    s32 unk0;
+    Item214B8 *prev4;
+    struct Vec136B8 : Arr214B8 { Item214B8 *&operator[](u32 n) { return data[n]; } } arr;
+    u8 pad10[8];
+    u8 unk18;
+    u8 pad19[7];
+    paf::PhXmList *list20;
+};
+
+extern "C" bool func_000136B8(s32 self_, s32 dir, bool wrapOrAuto) {
+    Self136B8 *self = (Self136B8 *) self_;
+    if (dir != -1 && dir != 1) {
+        return false;
+    }
+
+    Item214B8 *cur = (Item214B8 *) D_00031B40->unk4;
+    if (cur == 0) {
+        return false;
+    }
+
+    s32 curIdx = func_00022F88((s32) self, (s32) cur);
+    s32 nextIdx = curIdx + dir;
+    s32 lastIdx = self->arr.Size() - 1;
+    Item214B8 *next = 0;
+
+    if (curIdx != -1 && nextIdx >= 0 && nextIdx <= lastIdx) {
+        next = *(Item214B8 **) ((u8 *) self->arr.data + (nextIdx << 2));
+    }
+    if (next == 0) {
+        if (self->unk18 != 0) {
+            if (nextIdx < 0) {
+                nextIdx = lastIdx;
+                next = *(Item214B8 **) ((u8 *) self->arr.data + (lastIdx << 2));
+            } else if (nextIdx >= (s32) self->arr.Size()) {
+                nextIdx = 0;
+                next = self->arr.data[0];
+            }
+        }
+    }
+
+    if (next == 0) {
+        if (wrapOrAuto) {
+            Item214B8 *found;
+            u32 i = 0;
+            do {
+                found = self->arr[i++];
+                if (found->v10() == 0) break;
+            } while (i < self->arr.Size());
+            func_00020F80((s32) found);
+        } else {
+            paf::PhScene *sc = PHOTO_WIDGET_CAST(paf::PhScene, ((paf::View *) D_00031B30)->FindWidget(D_00030C74));
+            if (sc != 0) {
+                if (D_00031DEC != 0) {
+                    ((vsh::MessageDialog *) D_00031DEC)->HideDelete();
+                }
+                WStr136B8 s((dir > 0) ? scePaf_BB3CBD19(D_00031B30, D_00030E04, -1) : scePaf_BB3CBD19(D_00031B30, D_00030E1C, -1));
+                D_00031DEC = sceVshCommonGui_FE305D6D(sc, (Str_000038CC *) &s, 2, func_00024BD0, 0);
+            }
+        }
+        return false;
+    }
+
+    if ((dir == -1 && nextIdx == lastIdx) || (dir == 1 && nextIdx == 0)) {
+        if (self->list20 != 0) {
+            for (u32 i = 0; i < self->arr.Size(); i++) {
+                View214B8 *v = (*(Item214B8 **) ((u8 *) self->arr.data + (i << 2)))->view14;
+                if (v != 0) v->v4();
+            }
+            self->list20->Redraw(nextIdx);
+        }
+    } else if (dir == -1) {
+        func_00021EC4((PhListOwner *) self);
+    } else if (dir == 1) {
+        func_00012D9C((PhListOwner *) self);
+    }
+
+    if (cur->v10() != 0 && next->v10() == 0) {
+        ((void (*)(void *)) func_00023F14)(self);
+        func_00013D8C(self, self->prev4, next);
+    } else if (cur->v10() == 0 && next->v10() != 0) {
+        ((void (*)(void *)) func_00023E24)(self);
+        func_00015E08(self, next);
+        self->prev4 = cur;
+    } else if (cur->v10() == 0 && next->v10() == 0) {
+        func_00013D8C(self, cur, next);
+    }
+
+    ((void (*)(s32, s32, s32)) func_00003F04)((s32) D_00031B40, (s32) next, dir > 0);
+    ((paf::View *) D_00031B30)->PlaySound(D_00030DF4);
+    if (func_000120D0((s32) self) != 0) {
+        func_00022E30((s32) self);
+    }
+
+    if (dir == 1 && nextIdx + 1 < (s32) self->arr.Size()) {
+        Item214B8 *preload = *(Item214B8 **) ((u8 *) self->arr.data + ((nextIdx + 1) << 2));
+        if (preload->v10() == 0) {
+            if (D_000248C0 != 0) {
+                func_00027044(D_000248C0);
+            }
+            D_000248C0 = func_00011C94(preload, (void *) func_00015624, 0, 1);
+        }
+    }
+
+    return true;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_000136B8);
+#endif
 
 void func_00013BA8(s32 arg0) {
     if (func_000136B8(arg0, 1, 1) != 0) {

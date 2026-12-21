@@ -4199,7 +4199,7 @@ void func_0001366C(s32 arg0);
 void func_00013688(s32 arg0);
 void func_00013694(s32 arg0);
 s32 func_000136B0(void);
-s32 func_000136B8(s32 a, s32 b, s32 c);
+bool func_000136B8(s32 a, s32 b, bool c);
 void func_00013BA8(s32 arg0);
 void func_00014AE8(void);
 void func_00015390(void);
