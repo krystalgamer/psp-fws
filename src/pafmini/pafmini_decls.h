@@ -3848,7 +3848,9 @@ PSJSValue PSJS_BuildValue_TemporaryObject(PSJSContext const&);
 #else
 void PSJS_BuildValue_TemporaryObject(PSJSContext const&);
 #endif
+#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
 extern "C" s32 func_00008E10(void *, void *, PSJSValue *);
+#endif
 void PSJS_RecycleValue_TemporaryObject(PSJSContext const&, PSJSValue&);
 void PSJS_Exec(PSJSContext const&);
 void PSJS_Exec(PSJSContext const&, PSJSValue*);
@@ -5566,12 +5568,18 @@ void func_0000226C(struct Unk_func_0000226C_0 *arg0);
 s32 func_000023F0(s32, s32, s32);
 void func_0000241C(void);
 void func_00002438(void);
+#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
 s32 func_00002464(s32, s32);
+#endif
+#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
 void func_000024F0(void);
+#endif
 void func_000025CC(void *arg0, void *arg1);
 void *func_00002678(void **arg0);
 s32 func_000026BC(s32, s32, s32);
+#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
 s32 func_00002F1C(s32, s32);
+#endif
 s32 func_00002F4C(s32, s32);
 s32 func_000030C8(void);
 #ifdef __cplusplus
@@ -5580,18 +5588,26 @@ void func_00001C84(struct Unk_D_000E15A8 *, paf::PhWidget *);
 s32 func_0000355C(s32, s32);
 M2C_UNK func_00003AEC(s32, s32);
 void func_00004EC0(s32, s32);
+#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
 s32 func_000050EC(s32, s32);
+#endif
+#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
 s32 func_000053E4(s32);
+#endif
 void func_00005570(s32 arg0, s32 arg1, s32 arg2);
 void func_000055A4(s32 arg0, s32 arg1, s32 arg2);
+#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
 s32 func_00005D80(s32, s32, s32);
+#endif
 void func_00005E10(s32 arg0, s32 arg1, s32 arg2);
 void func_000087DC(void);
 void func_00008D54(void);
 void func_00008E14(void);
 s32 func_00008EB8(void);
 s32 func_00008EC0(void);
+#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
 int func_000090CC(void const *, s32, void *, void *);
+#endif
 void func_00009424(struct Unk_func_00009424_0 *arg0, s32 arg1);
 void func_00009554(void);
 void func_00009A44(void *arg0, s32 arg1);
@@ -5634,9 +5650,13 @@ void func_0000AEFC(void *arg0);
 void func_0000AF54(void);
 void func_0000AF80(void *arg0);
 #ifdef __cplusplus
+#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
 M2C_UNK func_0000AFD8(...);
 #endif
+#endif
+#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
 void func_0000B004(void *arg0);
+#endif
 void func_0000B024(void *arg0);
 s32 func_0000B050(M2C_UNK, M2C_UNK);
 int func_0000B0CC(int arg0, int arg1);
@@ -5644,11 +5664,17 @@ int func_0000B0CC(int arg0, int arg1);
 s32 func_0000B0EC(s32 arg0, s32 *arg1);
 #endif
 s32 func_0000B298(M2C_UNK, M2C_UNK);
+#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
 void func_0000B2F0(s32 arg0, s32 arg1);
+#endif
 s32 func_0000B334(M2C_UNK, M2C_UNK);
+#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
 void func_0000B38C(s32 arg0, s32 arg1);
+#endif
 s32 func_0000B3D0(M2C_UNK, M2C_UNK);
+#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
 void func_0000B4A8(void *arg0);
+#endif
 void func_0000B590(struct Unk_func_0000C0A0_0 *arg0);
 void func_0000B600(struct Unk_func_0000C174_0 *arg0);
 s32 func_0000B6B8(M2C_UNK, M2C_UNK);
@@ -5661,9 +5687,15 @@ s32 func_0000C314(s32, s32);
 s32 func_0000C45C(s32 *arg0, s32 arg1, s32 arg2);
 s32 *func_0000C528(s32 *arg0, s32 arg1, s32 arg2);
 s32 func_0000C540(s32, s32);
+#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
 void func_0000C5A4(void);
+#endif
+#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
 void func_0000C63C(void);
+#endif
+#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
 void func_0000C74C(void);
+#endif
 void func_0000CA68(M2C_UNK **arg0);
 void func_0000CA78(M2C_UNK **arg0);
 void func_0000CAA0(M2C_UNK **arg0);
@@ -8691,8 +8723,12 @@ char *PAF_Resource_DOMGetNodeID(s32 arg0, s32 arg1);
 int sce_paf_private_strcmp(const char *a, const char *b);
 s32 func_0001ED90(s32 arg0);
 void func_0000FFCC(void *arg0, s32 arg1, s32 arg2);
+#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
 s32 *func_0000C560(s32 *arg0, s32 arg1, s32 *arg2);
+#endif
+#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
 s32 *func_0000C1D4(s32 *arg0, s32 arg1, s32 *arg2);
+#endif
 #if FW_VERSION == 100
 s32 func_00032FD8(s32 arg0, s32 *arg1);
 #else

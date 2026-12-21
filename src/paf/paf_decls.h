@@ -1401,7 +1401,9 @@ enum PSJS_EXCEPTION_TYPE {};
 PSJSValueImpl *PSJS_BuildValueImpl_Error(PSJSContext const&, PSJS_EXCEPTION_TYPE, char const*);
 PSJSValueImpl *PSJS_BuildValueImpl_Array(PSJSContext const&, int, PSJSValue*);
 PSJSValue PSJS_BuildValue_TemporaryObject(PSJSContext const&);
+#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 extern "C" s32 func_00009228(void *, void *, PSJSValue *);
+#endif
 int PSJS_ExecFunc(PSJSContext const&, PSJSValue const&, PSJSValue&, int, PSJSValue*, PSJSValue*);
 int PSJS_InternalExecFunc(PSJSContext const&, PSJSValue const&, PSJSValue&, int, PSJSValue*, PSJSValue*);
 void PSJS_RecycleValue_TemporaryObject(PSJSContext const&, PSJSValue&);
@@ -7620,7 +7622,9 @@ s32 func_000022F0(s32, s32, s32);
 void func_000024CC(void *arg0, void *arg1);
 void *func_00002578(void **arg0);
 s32 func_000025BC(s32, s32, s32);
+#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 s32 func_00002AE4(s32, s32);
+#endif
 s32 func_00002C90(void);
 #ifdef __cplusplus
 void func_0000184C(struct Unk_D_001A4E1C *, paf::PhWidget *);
@@ -7629,14 +7633,22 @@ s32 func_00002EBC(s32, s32);
 s32 func_000031F4(s32, s32);
 M2C_UNK func_00003724(s32, s32);
 void func_00004F70(s32, s32);
+#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 s32 func_0000515C(s32);
+#endif
+#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 s32 func_0000519C(s32, s32);
+#endif
 void func_000052E8(s32 arg0, s32 arg1, s32 arg2);
 void func_0000531C(s32 arg0, s32 arg1, s32 arg2);
+#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 s32 func_00005AF8(s32, s32, s32);
+#endif
 void func_00005B88(s32 arg0, s32 arg1, s32 arg2);
 s32 func_0000A6DC(struct Unk_func_0000A6DC_0 *arg0);
+#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 int func_0000A950(void const *, s32, void *, void *);
+#endif
 void func_0000ACA8(struct Unk_func_0000ACA8_0 *arg0, s32 arg1);
 void func_0000ADD8(void *);
 s32 func_0000B7B0(s32 arg0, s32 arg1);
@@ -7680,33 +7692,45 @@ M2C_UNK func_0000C934(s32, M2C_UNK);
 s32 *func_0000CA14(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 void **func_0000CA4C(void *, int *);
 #ifdef __cplusplus
+#if FW_VERSION >= 260 || !defined(PAF_MAIN_OWN)
 M2C_UNK func_0000CA7C(...);
 #endif
+#endif
 #ifdef __cplusplus
+#if FW_VERSION >= 260 || !defined(PAF_MAIN_OWN)
 M2C_UNK func_0000CAD4(...);
+#endif
 #endif
 #ifdef __cplusplus
 void func_0000CB2C(void);
 #endif
 s32 func_0000CB40(s32 *arg0, s32 arg1, s32 arg2);
 #ifdef __cplusplus
+#if FW_VERSION >= 260 || !defined(PAF_MAIN_OWN)
 M2C_UNK func_0000CB58(...);
+#endif
 #endif
 #ifdef __cplusplus
 void func_0000CBB0(void);
 #endif
 #ifdef __cplusplus
+#if FW_VERSION >= 260 || !defined(PAF_MAIN_OWN)
 M2C_UNK func_0000CBDC(...);
+#endif
 #endif
 s32 *func_0000CC0C(s32 *arg0, s32 arg1, s32 arg2);
 #ifdef __cplusplus
 void func_0000CC34(void);
 #endif
 #ifdef __cplusplus
+#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 M2C_UNK func_0000CC60(...);
 #endif
+#endif
 #ifdef __cplusplus
+#if FW_VERSION >= 260 || !defined(PAF_MAIN_OWN)
 M2C_UNK func_0000CC80(...);
+#endif
 #endif
 s32 func_0000CCAC(M2C_UNK, M2C_UNK);
 s32 func_0000CEF4(M2C_UNK, M2C_UNK);
@@ -7718,7 +7742,9 @@ M2C_UNK func_0000D168(...);
 void func_0000D1C0(s32 arg0, s32 arg1);
 s32 func_0000D204(M2C_UNK, M2C_UNK);
 #ifdef __cplusplus
+#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 M2C_UNK func_0000D2DC(...);
+#endif
 #endif
 s32 func_0000D4EC(M2C_UNK, M2C_UNK);
 s32 func_0000D7EC(s32 *arg0);
@@ -7765,7 +7791,9 @@ s32 *func_000103D4(s32 arg0);
 s32 func_00010420(s32, s32, s32, s32, s32, s32);
 void func_00010700(void);
 #ifdef __cplusplus
+#if FW_VERSION >= 260 || !defined(PAF_MAIN_OWN)
 M2C_UNK func_0001071C(...);
+#endif
 #endif
 void func_00010774(void *arg0);
 #ifdef __cplusplus
@@ -11332,7 +11360,9 @@ void func_00096D6C(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 void func_0010E36C(s32 arg0, s32 arg1);
 void func_0010E3D8(void);
 void func_0010E3F8(void);
+#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 void func_00001CF0(s32);
+#endif
 void func_0000BAC8(void);
 s32 func_00124EB8(void *p, char *dst, s32 max);
 void func_0011BEA4(void *p);
@@ -11369,11 +11399,17 @@ void func_000C543C(s32 *arg0, s32 arg1);
 extern char D_0016E6F4[];
 extern s32 D_001A5B48;
 char *PAF_Resource_DOMGetNodeID(s32 arg0, s32 arg1);
+#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 s32 *func_0000C8B8(s32 *arg0, s32 arg1, s32 *arg2);
+#endif
+#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 s32 *func_0000CC44(s32 *arg0, s32 arg1, s32 *arg2);
+#endif
 s32 *func_0006DF68(s32 *arg0, s32 arg1, s32 *arg2);
 s32 *func_0002AA78(s32 *arg0, s32 arg1, s32 *arg2);
+#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 void func_0000CE30(void);
+#endif
 #ifdef __cplusplus
 extern "C" PSJSValueImpl *func_0001C3F8(PSJSContext const &, int, psjsstring const &);
 #else
