@@ -8,6 +8,19 @@
 /* 1.00: one object from func_000B94C8 to the 1188C8 unit (the former units paf_117408/paf_1175E0 are merged in) */
 #if FW_VERSION == 100
 struct FontEnt_B94C8;
+struct ItemA8_BE8A4 { u32 w[0xA8 / 4]; };
+extern "C" {
+extern u8 D_00138BB0[];
+extern const float D_001316B8;
+char *sce_paf_private_strncat(char *, const char *, u32);
+s32 func_000BE5A0(void *, u32, u32 *, u32 *);
+s32 func_000B98DC(u8 *, s32 *);
+s32 func_000B993C(u8 *, u8 *, s32);
+}
+#endif
+#if FW_VERSION != 100
+#if FW_VERSION == 100
+struct FontEnt_B94C8;
 extern "C" {
 extern u8 D_00138BB0[];
 extern const float D_001316B8;
@@ -248,6 +261,7 @@ INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B993C);
 #endif
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_0011744C);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B9A44);
+#endif
 #if FW_VERSION == 100
 struct FontStyle_B9D98 {
     float f00;
@@ -3193,6 +3207,9 @@ INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_001316A4);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BF0B4);
 #endif
 INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_001316B8);
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_001316BC);
+#endif
 #if FW_VERSION == 100
 struct Evf_BF170 {
     s32 &f0;
