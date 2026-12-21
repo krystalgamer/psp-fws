@@ -3579,7 +3579,47 @@ extern "C" s32 func_0004077C(Obj4077C *a0, s32 a1) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004077C);
 #endif
 
+#if FW_VERSION == 100
+struct VecIter_40808 {
+    void **p;
+    VecIter_40808() {}
+    VecIter_40808(void **p_) : p(p_) {}
+    ~VecIter_40808() {}
+    VecIter_40808 operator++(int) { VecIter_40808 t(*this); ++p; return t; }
+    VecIter_40808 &operator+=(s32 n) { p += n; return *this; }
+    VecIter_40808 operator+(s32 n) const { VecIter_40808 t(*this); return t += n; }
+    bool operator!=(const VecIter_40808 &o) const { return p != o.p; }
+    void *operator*() const { return *p; }
+};
+struct Vec_40808 {
+    void **data;
+    u32 size;
+    VecIter_40808 begin() { return VecIter_40808(data); }
+    VecIter_40808 end() { return VecIter_40808(data + size); }
+    VecIter_40808 erase(VecIter_40808 pos) {
+        return ((VecIter_40808 (*)(Vec_40808 *, VecIter_40808, VecIter_40808))func_00040920)(this, pos, pos + 1);
+    }
+};
+struct Obj_40808 {
+    u8 pad0[0x1B0];
+    void *cur;
+    Vec_40808 vec;
+};
+extern "C" s32 func_00040808(Obj_40808 *self, void *arg1) {
+    for (VecIter_40808 it = self->vec.begin(); it != self->vec.end(); it++) {
+        if (*it == arg1) {
+            if (*it == self->cur) {
+                self->cur = 0;
+            }
+            self->vec.erase(it);
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040808);
+#endif
 
 #if FW_VERSION == 100
 void func_000408AC(void *arg0, s32 arg1) {

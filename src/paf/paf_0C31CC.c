@@ -1356,7 +1356,47 @@ extern "C" s32 func_000C4E78(ObjC4E78 *a0, s32 a1) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4E78);
 #endif
 
+#if FW_VERSION == 100
+struct VecIter_C4F04 {
+    void **p;
+    VecIter_C4F04() {}
+    VecIter_C4F04(void **p_) : p(p_) {}
+    ~VecIter_C4F04() {}
+    VecIter_C4F04 operator++(int) { VecIter_C4F04 t(*this); ++p; return t; }
+    VecIter_C4F04 &operator+=(s32 n) { p += n; return *this; }
+    VecIter_C4F04 operator+(s32 n) const { VecIter_C4F04 t(*this); return t += n; }
+    bool operator!=(const VecIter_C4F04 &o) const { return p != o.p; }
+    void *operator*() const { return *p; }
+};
+struct Vec_C4F04 {
+    void **data;
+    u32 size;
+    VecIter_C4F04 begin() { return VecIter_C4F04(data); }
+    VecIter_C4F04 end() { return VecIter_C4F04(data + size); }
+    VecIter_C4F04 erase(VecIter_C4F04 pos) {
+        return ((VecIter_C4F04 (*)(Vec_C4F04 *, VecIter_C4F04, VecIter_C4F04))func_000C501C)(this, pos, pos + 1);
+    }
+};
+struct Obj_C4F04 {
+    u8 pad0[0x1B0];
+    void *cur;
+    Vec_C4F04 vec;
+};
+extern "C" s32 func_000C4F04(Obj_C4F04 *self, void *arg1) {
+    for (VecIter_C4F04 it = self->vec.begin(); it != self->vec.end(); it++) {
+        if (*it == arg1) {
+            if (*it == self->cur) {
+                self->cur = 0;
+            }
+            self->vec.erase(it);
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4F04);
+#endif
 
 void func_000C4FA8(void *arg0, s32 arg1) {
     func_000C5108((char *) arg0 + 0x1B4, &arg1);

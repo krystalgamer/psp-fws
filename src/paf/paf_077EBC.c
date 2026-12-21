@@ -2254,7 +2254,59 @@ extern "C" int func_000D5494(Obj_000D5494 *p, int v) {
     return 1;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_00074AF8(void *);
+struct Item_D5528 {
+    virtual ~Item_D5528();
+    u8 pad4[0x188 - 4];
+    u8 f188;
+};
+struct Node_D5528 {
+    Node_D5528 *prev;
+    Node_D5528 *next;
+    Item_D5528 *val;
+};
+struct ListIter_D5528 {
+    Node_D5528 *node;
+    ListIter_D5528() {}
+    ListIter_D5528(Node_D5528 *n) : node(n) {}
+    ~ListIter_D5528() {}
+    ListIter_D5528 operator++(int) { ListIter_D5528 t(*this); node = node->next; return t; }
+    bool operator!=(const ListIter_D5528 &o) const { return node != o.node; }
+    Item_D5528 *operator*() const { return node->val; }
+};
+struct List_D5528 {
+    Node_D5528 *head;
+    ListIter_D5528 begin() { return ListIter_D5528(head->next); }
+    ListIter_D5528 end() { return ListIter_D5528(head); }
+};
+struct Mgr_D5528 {
+    u8 pad0[0x14];
+    List_D5528 list;
+    u8 pad18[0x20 - 0x18];
+    Item_D5528 *cur;
+    s32 sema;
+};
+extern "C" void func_000D5528(Mgr_D5528 *self) {
+    PafSemaLock lock(&self->sema);
+    ListIter_D5528 it = self->list.begin();
+    while (it != self->list.end()) {
+        Item_D5528 *item = *it;
+        if (self->cur != item) {
+            if (item->f188 != 0) {
+                delete item;
+            } else {
+                func_00074AF8(item);
+            }
+            it = ((ListIter_D5528 (*)(List_D5528 *, ListIter_D5528))func_000D57AC)(&self->list, it);
+        } else {
+            it++;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_000D5528);
+#endif
 
 extern "C" void func_000D5608(void *p) {
     struct LN { LN *next; LN *prev; };

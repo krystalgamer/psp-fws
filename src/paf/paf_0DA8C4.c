@@ -691,7 +691,8 @@ struct VecIter_DB934 {
     DrawElem_DB934 &operator*() const { return *p; }
 };
 
-extern "C" void func_000DBDF4(VecIter_DB934, VecIter_DB934);
+struct VecIter_DBDF4;
+extern "C" void func_000DBDF4(VecIter_DBDF4, VecIter_DBDF4);
 
 struct DrawVec_DB934 {
     DrawElem_DB934 *data;
@@ -747,7 +748,7 @@ extern "C" void func_000DB934(char *self_raw) {
     for (it = self->list.begin(); it != self->list.end(); it++) {
         DrawVec_DB934 &vec = *it;
         if (self->unk410 == 0) {
-            func_000DBDF4(vec.begin(), vec.end());
+            ((void (*)(VecIter_DB934, VecIter_DB934))func_000DBDF4)(vec.begin(), vec.end());
         }
         VecIter_DB934 vit;
         for (vit = vec.begin(); vit != vec.end(); vit++) {
@@ -927,7 +928,67 @@ extern "C" It_BD58 *func_000DBD58(It_BD58 *out, Ls_BD58 *l, It_BD58 *pos, void *
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBD58);
 #endif
 
+#if FW_VERSION == 100
+struct DrawElem_DBDF4 {
+    u32 unk0;
+    float unk4;
+};
+
+struct VecIter_DBDF4 {
+    DrawElem_DBDF4 *p;
+    VecIter_DBDF4() {}
+    VecIter_DBDF4(DrawElem_DBDF4 *q) : p(q) {}
+    ~VecIter_DBDF4() {}
+    VecIter_DBDF4 &operator++() { p++; return *this; }
+    VecIter_DBDF4 &operator--() { p--; return *this; }
+    VecIter_DBDF4 operator++(int) { VecIter_DBDF4 t(*this); p++; return t; }
+    VecIter_DBDF4 operator--(int) { VecIter_DBDF4 t(*this); p--; return t; }
+    VecIter_DBDF4 &operator+=(s32 n) { p += n; return *this; }
+    VecIter_DBDF4 &operator-=(s32 n) { p -= n; return *this; }
+    VecIter_DBDF4 operator+(s32 n) const { VecIter_DBDF4 t(*this); return t += n; }
+    VecIter_DBDF4 operator-(s32 n) const { VecIter_DBDF4 t(*this); return t -= n; }
+    bool operator<(const VecIter_DBDF4 &o) const { return p < o.p; }
+    bool operator>=(const VecIter_DBDF4 &o) const { return !(p < o.p); }
+    DrawElem_DBDF4 &operator*() const { return *p; }
+};
+
+static inline bool cmp_DBDF4(const DrawElem_DBDF4 &a, const DrawElem_DBDF4 &b) {
+    return a.unk4 < b.unk4;
+}
+
+extern "C" void func_000DBDF4(VecIter_DBDF4 first, VecIter_DBDF4 last) {
+    --last;
+    VecIter_DBDF4 i;
+    VecIter_DBDF4 j;
+    VecIter_DBDF4 pivot(first);
+    i = first;
+    j = last;
+    for (;;) {
+        while (cmp_DBDF4(*i, *pivot)) {
+            i++;
+        }
+        while (cmp_DBDF4(*pivot, *j)) {
+            j--;
+        }
+        if (i >= j) {
+            break;
+        }
+        DrawElem_DBDF4 tmp = *i;
+        *i = *j;
+        *j = tmp;
+        i++;
+        j--;
+    }
+    if (first < i - 1) {
+        func_000DBDF4(first, i);
+    }
+    if (j + 1 < last) {
+        func_000DBDF4(j + 1, last + 1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBDF4);
+#endif
 
 #if FW_VERSION == 100
 struct PushArr_DBF58 { s32 *data; s32 count; s32 capacity; };
