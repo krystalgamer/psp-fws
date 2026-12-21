@@ -1797,7 +1797,8 @@ typedef struct {
     UsbbdEpRec *rec;
     u32 maxPacketSize;
     u32 b0 : 1;
-    u32 b1 : 2;
+    u32 b1 : 1;
+    u32 b2 : 1;
     u32 b3 : 1;
     u32 b4 : 1;
     u32 b5 : 1;
@@ -3131,7 +3132,141 @@ finish:
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/usb", func_00006694);
+s32 func_00006694(UsbbdHwEp *hw_) {
+    UsbbdHwEpBf *hw = (UsbbdHwEpBf *)hw_;
+    UsbbdEpRec *rec = hw->rec;
+    s32 ep = rec->endpoint->busEndpointNumber;
+    UsbbdDmaDesc *desc = hw->desc[hw->unk18];
+    SceUsbdDeviceReq *req = rec->head;
+    u32 bytes;
+
+    hw->b10 = 0;
+    if (desc->bs != 2) {
+        UsbbdDmaDesc *other = hw->desc[hw->unk18 == 0];
+        s32 ret = -1;
+        if (other->bs == 2) {
+            if (desc->bs == 0) {
+                desc->bs = 0;
+                desc->rxsts = 0;
+                desc->length = 0;
+                desc->last = 1;
+                (void)*(volatile u32 *)desc;
+                ((volatile u32 *)0xBD800214)[ep * 8] = __builtin_allegrex_ext((u32)desc, 0, 29);
+                hw->b10 = 1;
+            }
+            ret = 0;
+        } else {
+            if (desc->bs == 1 && desc->rxsts == 0) {
+                Kprintf("usbbd ERROR : EP %d Invalid Rx DMA COMP interrupt. DMA is Busy\n", ep);
+            } else {
+                Kprintf("usbbd ERROR : EP%d Rx DMA is not done : bs=%d, s=%d\n", ep, desc->bs, desc->rxsts);
+            }
+        }
+        return ret;
+    }
+
+    if (desc->rxsts == 0) {
+        desc->bs = 3;
+        if (((g_usbbdHw.unk21C | g_usbbdHw.unk21E) >> ep) & 1) {
+            func_000048A4(hw_, 1);
+            return 0;
+        }
+        if (hw->b6 || hw->b7) {
+            if (hw->b9) {
+                func_000026E8(ep);
+            }
+            if (hw->b6) {
+                func_00003A10(ep);
+            } else {
+                func_00003C34(ep);
+            }
+            return 0;
+        }
+        if (hw->b4) {
+            UsbbdHwUnk14 *fifo = &g_usbbdHw.unk168[ep];
+            UsbbdFifoEnt *ent = &((UsbbdFifoEnt *)fifo->unk10)[fifo->unk8];
+            ent->size = desc->length;
+            fifo->unk8++;
+            if ((s32)fifo->unk8 < 16) {
+                ent[1].buf = ent->buf + (((ent->size - 1) | 3) + 1);
+            }
+            if (req != NULL) {
+                if (hw->b9) {
+                    func_000026E8(ep);
+                } else if (hw->b8) {
+                    sceUsbbdReqCancel(rec->head);
+                } else if (func_00004258(ep) != 0) {
+                    func_00004100(ep);
+                }
+            }
+            return 0;
+        }
+
+        if (ep == 0 && hw->b2) {
+            func_00002808(rec, 0);
+            hw->b2 = 0;
+            return 0;
+        }
+        bytes = desc->length;
+        if (!hw->b8 && !hw->b9) {
+            if (req == NULL) {
+                return -1;
+            }
+            if (bytes > rec->maxPacketSize) {
+                Kprintf("usbbd ERROR : Caution!!! recevied data size is over packet size\n");
+            }
+            req->transmittedBytes += bytes;
+        }
+    } else {
+        if (desc->rxsts == 1) {
+            if (hw->b6 || hw->b7) {
+                desc->bs = 3;
+                desc->last = 1;
+                return 0;
+            }
+            if (req == NULL) {
+                hw->b3 = 0;
+                ((volatile u32 *)0xBD800200)[ep * 8] |= 0x80;
+                if (rec->type == 1) {
+                    func_000048A4(hw_, 1);
+                } else {
+                    hw->b4 = 1;
+                    func_000048A4(hw_, 0);
+                }
+                return 0;
+            }
+            Kprintf("usbbd ERROR : EP%d descriptor error\n", ep);
+        } else {
+            Kprintf("usbbd ERROR : EP%d buffer error\n", ep);
+        }
+        desc->bs = 3;
+        bytes = rec->maxPacketSize;
+    }
+
+    if (hw->b9) {
+        func_000026E8(ep);
+        return 0;
+    }
+    if (hw->b8) {
+        sceUsbbdReqCancel(rec->head);
+        return 0;
+    }
+    if (bytes < rec->maxPacketSize || (u32)req->size < (u32)req->transmittedBytes ||
+        ((u32)req->size == (u32)req->transmittedBytes && req->isControlRequest == 0)) {
+        func_00002808(rec, 0);
+        if (ep == 0) {
+            hw->b3 = 1;
+            *(volatile u32 *)0xBD800000 |= 0x100;
+            if (*(volatile u32 *)0xBD800000 & 0x40) {
+                func_00003E5C();
+                g_usbbdHw.unk220 = 2;
+            }
+        }
+        return 0;
+    }
+    func_000044AC(hw_);
+    return 0;
+}
 #elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/usb", func_00006414);
 
