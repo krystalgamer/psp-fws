@@ -83,7 +83,153 @@ extern "C" void func_000F7408(paf::PhXmList *self) {
 
 INCLUDE_ASM("nonmatchings/paf_100_PhXmList_tail", _ZN3paf8PhXmList16DeleteItem_timerEi);
 
+#if FW_VERSION == 100
+struct DelList_InsertItem {
+    PafListNode<int> *head;
+    s32 count;
+    inline PafListIter<int> begin() {
+        PafListIter<int> it;
+        it.node = head->next;
+        return it;
+    }
+    inline s32 size() const { return count; }
+};
+
+struct PhXmList_InsertItemDel {
+    u8 pad0[0x39C];
+    DelList_InsertItem delList;
+};
+
+extern "C" s32 func_000FBC30(paf::PhXmList *, s32, s32);
+
+static inline void setPosNow_XI(paf::PhWidget *w, const vec4 &p) {
+    w->SetPos_ontimer(p, 0);
+    _ZN3paf9PhHandler11KillTimerCBEi((int)w, 0x1000001);
+}
+
+#define PLACE_INSERTED_ITEM(slot, idx) do { \
+    int fi = focusIndex; \
+    int cur = unk33C; \
+    float pitch = *(float *)((u8 *)this + 0x340); \
+    pos.x = 0.0f; \
+    pos.y = (float)(fi - (slot)) * pitch - (float)cur * pitch; \
+    pos.z = 0.0f; \
+    pos.w = 1.0f; \
+    if ((slot) < fi) { \
+        pos.y += unk34C + labelOffset; \
+    } else if ((slot) > fi) { \
+        pos.y -= *(float *)((u8 *)this + 0x350) + labelOffset; \
+    } \
+    if ((slot) == fi + 1) { \
+        pos.y -= *(float *)((u8 *)this + 0x3B0); \
+    } \
+    itemIt.node = items->next; \
+    PafListAdvance(itemIt.node, ItemIndex(idx)); \
+    func_000F535C((void ***)itemIt.node->value, 0.0f, 0.0f); \
+    itemIt.node->value->IconSize(vec4(0.0f, 0.0f, 0.0f, 1.0f), 0.0f, 0.0f); \
+    setPosNow_XI(itemIt.node->value, pos); \
+} while (0)
+
+void paf::PhXmList::InsertItem(int idx) {
+    if (idx < 0 || idx > unk330) {
+        return;
+    }
+    if (idx == 0 && unk330 == 0) {
+        paf::PhWidget *w354 = *(paf::PhWidget **)((u8 *)this + 0x354);
+        vec4 zero(0.0f, 0.0f, 0.0f, 1.0f);
+        setPosNow_XI(w354, zero);
+        focusIndex = 0;
+        unk330++;
+        unk33C = 0;
+        ((s32 (*)(void *, s32, s32, void *))func_000FBE1C)(this, 0x80004, 0, 0);
+        PafListIter<paf::PhXmItem *> itemIt;
+        itemIt.node = items->next;
+        func_000F535C((void ***)itemIt.node->value, 0.0f, 0.0f);
+        itemIt.node->value->IconSize(vec4(0.0f, 0.0f, 0.0f, 1.0f), 0.0f, 0.0f);
+        setPosNow_XI(itemIt.node->value, zero);
+    } else {
+        PafListIter<paf::PhXmItem *> itemIt;
+        vec4 pos;
+        if (idx < unk33C) {
+            if (focusIndex >= unk344 && idx <= unk33C - focusIndex) {
+                unk33C++;
+                unk330++;
+            } else {
+                int lastVis;
+                if (focusIndex < unk344 && (lastVis = unk33C + (itemCount - focusIndex) - 1) - unk33C > unk348) {
+                    if (lastVis < unk330) {
+                        ((s32 (*)(void *, s32, s32, void *))func_000FBE1C)(this, 0x80005, lastVis, 0);
+                    }
+                    int slot = ItemIndex(idx);
+                    func_000FBC30(this, itemCount - 1, slot);
+                    focusIndex++;
+                    unk33C++;
+                    unk330++;
+                    ((s32 (*)(void *, s32, s32, void *))func_000FBE1C)(this, 0x80004, idx, 0);
+                    PLACE_INSERTED_ITEM(slot, idx);
+                } else {
+                    int firstVis = unk33C - focusIndex;
+                    if (firstVis >= 0) {
+                        ((s32 (*)(void *, s32, s32, void *))func_000FBE1C)(this, 0x80005, firstVis, 0);
+                    }
+                    int slot = ItemIndex(idx);
+                    func_000FBC30(this, 0, slot);
+                    unk33C++;
+                    unk330++;
+                    ((s32 (*)(void *, s32, s32, void *))func_000FBE1C)(this, 0x80004, idx, 0);
+                    PLACE_INSERTED_ITEM(slot, idx);
+                }
+            }
+        } else {
+            if (focusIndex <= itemCount - unk348 - 1 && idx > unk33C + (itemCount - focusIndex) - 1) {
+                unk330++;
+                return;
+            }
+            int lastVis = unk33C + (itemCount - focusIndex) - 1;
+            if (lastVis - unk33C < unk348) {
+                int firstVis = unk33C - focusIndex;
+                if (firstVis >= 0) {
+                    ((s32 (*)(void *, s32, s32, void *))func_000FBE1C)(this, 0x80005, firstVis, 0);
+                }
+                int slot;
+                if (idx == unk330) {
+                    slot = itemCount;
+                } else {
+                    slot = ItemIndex(idx);
+                }
+                func_000FBC30(this, 0, slot);
+                focusIndex--;
+                unk330++;
+                ((s32 (*)(void *, s32, s32, void *))func_000FBE1C)(this, 0x80004, idx, 0);
+                PLACE_INSERTED_ITEM(slot, idx);
+            } else {
+                if (lastVis < unk330) {
+                    ((s32 (*)(void *, s32, s32, void *))func_000FBE1C)(this, 0x80005, lastVis, 0);
+                }
+                int slot = ItemIndex(idx);
+                func_000FBC30(this, itemCount - 1, slot);
+                unk330++;
+                ((s32 (*)(void *, s32, s32, void *))func_000FBE1C)(this, 0x80004, idx, 0);
+                PLACE_INSERTED_ITEM(slot, idx);
+            }
+        }
+    }
+
+    PhXmList_InsertItemDel *dl = (PhXmList_InsertItemDel *)this;
+    PafListIter<int> it = dl->delList.begin();
+    for (int i = 0; i < dl->delList.size(); i++) {
+        if (it.node->value >= idx) {
+            PafListIter<int> cur = it++;
+            cur.node->value++;
+        }
+    }
+    func_000F9F74(this, 200.0f);
+}
+
+#undef PLACE_INSERTED_ITEM
+#else
 INCLUDE_ASM("nonmatchings/paf_100_PhXmList_tail", _ZN3paf8PhXmList10InsertItemEi);
+#endif
 
 extern "C" void func_000F8A70(paf::PhXmList *self, paf::PhEvent *ev);
 extern "C" void func_000F8810(paf::PhXmList *self, float t);
