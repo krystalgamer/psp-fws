@@ -2837,10 +2837,9 @@ extern "C" s32 func_000698E4(void *, s32, s32, bool);
 struct Vec_7611C;
 extern "C" void func_0007611C(Vec_7611C *, s32);
 extern "C" void func_0006998C(void *);
-extern "C" void _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE(void *, void *, void *);
 struct Lbl_75E44 {
     u8 raw[0x330];
-    Lbl_75E44(void *p, void *a) { _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE(this, p, a); }
+    Lbl_75E44(void *p, void *a) { new (this) paf::PhLabelText((paf::PhWidget *)p, (paf::PhAppear *)a); }
 };
 extern "C" s32 func_00075E44(Obj_75E44 *self, s32 count, bool flag) {
     s32 ret = func_000698E4(self, 0, count - 1, flag);

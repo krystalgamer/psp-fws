@@ -193,11 +193,10 @@ struct Widget_8CE10 {
     }
 };
 
-extern "C" void _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE(void *, void *, void *);
 struct PhLabelText_8CE10 : public Widget_8CE10 {
     u8 pad200[0x130];
     inline PhLabelText_8CE10(void *parent, void *appear) {
-        _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE(this, parent, appear);
+        new (this) paf::PhLabelText((paf::PhWidget *)parent, (paf::PhAppear *)appear);
     }
 };
 
@@ -706,7 +705,7 @@ extern "C" void func_0008D95C(PhListLayout_8D95C *self, s32 from, s32 to) {
                 WStr_8D95C empty(&D_0019A61C);
                 w3->vptr->vB0(w3, &empty, 0);
             }
-            ((void (*)(void *))_ZN3paf11PhLabelText14ReleaseSurfaceEv)(self->rows[row][j]);
+            ((paf::PhLabelText *)self->rows[row][j])->ReleaseSurface();
         }
         ev.unkC = i;
         ((paf::PhHandler *)self)->DoCallBack(0x80002, &ev);

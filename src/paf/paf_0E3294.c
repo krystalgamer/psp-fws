@@ -404,10 +404,9 @@ extern "C" s32 func_000F1840(void *, s32, s32, bool);
 struct Vec_8A1D8;
 extern "C" void func_0008A1D8(Vec_8A1D8 *, s32);
 extern "C" void func_000F18E8(void *);
-extern "C" void _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE(void *, void *, void *);
 struct Lbl_89F00 {
     u8 raw[0x330];
-    Lbl_89F00(void *p, void *a) { _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE(this, p, a); }
+    Lbl_89F00(void *p, void *a) { new (this) paf::PhLabelText((paf::PhWidget *)p, (paf::PhAppear *)a); }
 };
 extern "C" s32 func_00089F00(Obj_89F00 *self, s32 count, bool flag) {
     s32 ret = func_000F1840(self, 0, count - 1, flag);

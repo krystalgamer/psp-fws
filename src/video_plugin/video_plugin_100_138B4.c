@@ -157,7 +157,6 @@ void func_00015078(Wid15078 *);
 void func_0000015C(s32, s32);
 void func_000144B8(s32);
 const char *_ZN3paf9PhNumSpin10WidgetTypeEv(void);
-const char *_ZN3paf6PhText10WidgetTypeEv(void);
 const char *_ZN3paf10PhProgress10WidgetTypeEv(void);
 }
 
@@ -207,7 +206,7 @@ extern "C" void func_00013BA8(Self13BA8 *self) {
     }
 
     self->f74 = (paf::PhWidget *)self->f14->FindChild(D_000428DC, 0);
-    self->f78 = CAST_TYPE_13BA8(_ZN3paf6PhText10WidgetTypeEv, self->f14->FindChild(D_000428F0, 0));
+    self->f78 = CAST_TYPE_13BA8(paf::PhText::WidgetType, self->f14->FindChild(D_000428F0, 0));
     self->f7C = CAST_TYPE_13BA8(_ZN3paf10PhProgress10WidgetTypeEv, self->f14->FindChild(D_0004290C, 0));
     self->f80 = (paf::PhWidget *)self->f14->FindChild(D_0004291C, 0);
     self->f90 = -1;

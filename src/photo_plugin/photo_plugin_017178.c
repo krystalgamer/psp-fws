@@ -1382,7 +1382,6 @@ extern void _ZN12Str_0000389CD1Ev(void *);
 extern s32 sce_paf_private_sprintf(char *, const char *, ...);
 extern paf::ImageExtent func_000104AC(s32 w, s32 h, s32 W, s32 H, bool fill);
 extern void func_00005350(s32, void *);
-extern s32 _ZN3paf6PhText10WidgetTypeEv();
 }
 
 struct Item4B2C {
@@ -1448,7 +1447,7 @@ static inline Str_000038CC FormatPct4B2C(float scale) {
 static inline paf::PhWidget *FindText4B2C(const char *name) {
     if (((paf::View *)D_00031B30)->FindWidget(name) != 0) {
         paf::PhWidget *w = (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(name);
-        if (((s32 (*)(paf::PhWidget *, s32))(*(void ***)w)[0])(w, _ZN3paf6PhText10WidgetTypeEv()) != 0) {
+        if (((s32 (*)(paf::PhWidget *, const char *))(*(void ***)w)[0])(w, paf::PhText::WidgetType()) != 0) {
             return (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(name);
         }
     }

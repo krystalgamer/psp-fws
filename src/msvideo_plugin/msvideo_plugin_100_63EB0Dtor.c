@@ -95,7 +95,6 @@ struct ObjCE9C {
     vec4 pos100;
 };
 extern "C" void *_ZN3paf7PhPlane10WidgetTypeEv();
-extern "C" void *_ZN3paf6PhText10WidgetTypeEv();
 struct Wid_1CCA0;
 struct S_1CCA0;
 extern "C" void func_0001CCA0(Wid_1CCA0 *, s32, S_1CCA0 *);
@@ -112,7 +111,7 @@ extern "C" const f32 D_00063E7C;
 
 extern "C" void func_0001C5D0(ObjC5D0 *self) {
     FIND_TYPE_C5D0(m24, "msvideo_mode_info_base", _ZN3paf7PhPlane10WidgetTypeEv);
-    FIND_TYPE_C5D0(m28, "msvideo_mode_info_text", _ZN3paf6PhText10WidgetTypeEv);
+    FIND_TYPE_C5D0(m28, "msvideo_mode_info_text", paf::PhText::WidgetType);
     FIND_TYPE_C5D0(m50, "msvideo_mode_info_icon", _ZN3paf7PhPlane10WidgetTypeEv);
     self->m70 = 0;
     if (__builtin_expect(self->m28 != 0, 0)) {

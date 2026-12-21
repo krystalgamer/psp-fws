@@ -753,17 +753,15 @@ INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005CD1C);
 INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005CD2C);
 
 #if FW_VERSION == 100
-extern "C" void _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE(void *, paf::PhWidget *, paf::PhAppear *);
-
 Class_0005CDA0::Class_0005CDA0(paf::PhWidget *parent, paf::PhAppear *appear)
     : paf::PhWidget(parent, appear) {
     unk334 = 0.0f;
     unk330 = 0;
     paf::PhWidget *l1 = (paf::PhWidget *) operator new(0x330);
-    _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE(l1, this, NULL);
+    new (l1) paf::PhLabelText(this, NULL);
     unk338 = l1;
     paf::PhWidget *l2 = (paf::PhWidget *) operator new(0x330);
-    _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE(l2, this, NULL);
+    new (l2) paf::PhLabelText(this, NULL);
     unk33C = l2;
     *(u32 *) ((u8 *) this + 0x14) |= 0x100;
     unk338->vfunc74(0x10, vec4(-159.0f, 4.0f, 0.0f, 1.0f));
