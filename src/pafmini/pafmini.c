@@ -4242,7 +4242,128 @@ extern "C" s32 **func_00009268(s32 **out, char *self, s32 key) {
 INCLUDE_ASM("nonmatchings/pafmini", func_00009268);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" {
+void func_0001AC68(PSJSContext *, void *, u32);
+void func_00031D44(PSJSValue *, PSJSValue *);
+void func_0001FA58(PSJSContext *);
+void scePaf_DBD69B7B(PSJSContext *, PSJSValue *, const void *);
+extern const u16 D_000FD6D4[], D_000FD6E4[], D_000FD6F4[], D_000FD708[], D_000FD718[],
+    D_000FD72C[], D_000FD73C[], D_000FD74C[], D_000FD760[], D_000FD778[], D_000FD790[],
+    D_000FD7AC[], D_000FD7C0[], D_000FD7D8[], D_000FD7F0[], D_000FD808[], D_000FD824[],
+    D_000FD838[], D_000FD84C[], D_000FD864[], D_000FD870[];
+extern const char D_000FD87C[], D_000FD884[];
+extern const char D_0010D77C[], D_0010D8CC[], D_0010D9DC[], D_0010DB1C[],
+    D_0010D6C8[], D_0010D708[], D_0010D728[], D_0010D74C[];
+}
+
+struct View_9350 {
+    u8 pad0[0x50];
+    s32 f50;
+    u8 pad54[0xE8 - 0x54];
+    PSJSContext ctx;
+    PSJSValue fEC;
+    u8 padF0[4];
+    s32 fF4;
+    PSJSValue fF8;
+    PSJSValue fFC;
+    PSJSValue f100;
+    PSJSValue f104;
+    PSJSValue f108;
+    PSJSValue f10C;
+    PSJSValue f110;
+    PSJSValue f114;
+    PSJSValue f118;
+    PSJSValue f11C;
+    PSJSValue f120;
+    PSJSValue f124;
+    PSJSValue f128;
+    PSJSValue f12C;
+    PSJSValue f130;
+    psjsname names[21];
+};
+
+static inline void assign_name_9350(psjsname &dst, const psjsname &src) {
+    if (dst.impl != src.impl) {
+        if (dst.impl != 0) {
+            dst.impl->DecRef();
+        }
+        dst.impl = src.impl;
+        if (dst.impl != 0) {
+            *(s32 *)dst.impl += 1;
+        }
+    }
+}
+
+extern "C" s32 func_00009350(void *self_, void *a1, u32 a2) {
+    View_9350 *self = (View_9350 *)self_;
+    func_0001AC68(&self->ctx, a1, a2);
+    if (*(void **)&self->ctx == 0) {
+        return 0;
+    }
+    self->fF8 = PSJS_BuildValueImpl_Object(self->ctx);
+    self->fFC = PSJS_BuildValueImpl_Object(self->ctx);
+    func_00031D44(&self->fFC, &self->fF8);
+    self->f100 = PSJS_BuildValueImpl_Object(self->ctx);
+    func_00031D44(&self->f100, &self->fF8);
+    self->f104 = PSJS_BuildValueImpl_Object(self->ctx);
+    func_00031D44(&self->f104, &self->fF8);
+    self->f108 = PSJS_BuildValueImpl_Object(self->ctx);
+    self->f10C = PSJS_BuildValueImpl_Object(self->ctx);
+    self->f110 = PSJS_BuildValueImpl_Object(self->ctx);
+    self->f114 = PSJS_BuildValueImpl_Object(self->ctx);
+    self->f118 = PSJS_BuildValueImpl_Object(self->ctx);
+    self->f11C = PSJS_BuildValueImpl_Object(self->ctx);
+    self->f120 = PSJS_BuildValueImpl_Object(self->ctx);
+    self->f124 = PSJS_BuildValueImpl_Object(self->ctx);
+    self->f128 = PSJS_BuildValueImpl_Object(self->ctx);
+    self->f12C = PSJS_BuildValueImpl_Object(self->ctx);
+    self->f130 = PSJS_BuildValueImpl_Object(self->ctx);
+
+    assign_name_9350(self->names[0], psjsname(self->ctx, D_000FD6D4, 7));
+    assign_name_9350(self->names[1], psjsname(self->ctx, D_000FD6E4, 6));
+    assign_name_9350(self->names[2], psjsname(self->ctx, D_000FD6F4, 8));
+    assign_name_9350(self->names[3], psjsname(self->ctx, D_000FD708, 6));
+    assign_name_9350(self->names[4], psjsname(self->ctx, D_000FD718, 8));
+    assign_name_9350(self->names[5], psjsname(self->ctx, D_000FD72C, 7));
+    assign_name_9350(self->names[6], psjsname(self->ctx, D_000FD73C, 6));
+    assign_name_9350(self->names[7], psjsname(self->ctx, D_000FD74C, 9));
+    assign_name_9350(self->names[8], psjsname(self->ctx, D_000FD760, 10));
+    assign_name_9350(self->names[9], psjsname(self->ctx, D_000FD778, 11));
+    assign_name_9350(self->names[10], psjsname(self->ctx, D_000FD790, 12));
+    assign_name_9350(self->names[11], psjsname(self->ctx, D_000FD7AC, 9));
+    assign_name_9350(self->names[12], psjsname(self->ctx, D_000FD7C0, 11));
+    assign_name_9350(self->names[13], psjsname(self->ctx, D_000FD7D8, 10));
+    assign_name_9350(self->names[14], psjsname(self->ctx, D_000FD7F0, 11));
+    assign_name_9350(self->names[15], psjsname(self->ctx, D_000FD808, 12));
+    assign_name_9350(self->names[16], psjsname(self->ctx, D_000FD824, 9));
+    assign_name_9350(self->names[17], psjsname(self->ctx, D_000FD838, 9));
+    assign_name_9350(self->names[18], psjsname(self->ctx, D_000FD84C, 10));
+    assign_name_9350(self->names[19], psjsname(self->ctx, D_000FD864, 4));
+    assign_name_9350(self->names[20], psjsname(self->ctx, D_000FD870, 4));
+
+    func_0001FA58(&self->ctx);
+    scePaf_DBD69B7B(&self->ctx, &self->fF8, D_0010D77C);
+    scePaf_DBD69B7B(&self->ctx, &self->fFC, D_0010D8CC);
+    scePaf_DBD69B7B(&self->ctx, &self->f100, D_0010D9DC);
+    scePaf_DBD69B7B(&self->ctx, &self->f104, D_0010DB1C);
+    scePaf_DBD69B7B(&self->ctx, &self->f118, D_0010D6C8);
+    scePaf_DBD69B7B(&self->ctx, &self->f120, D_0010D708);
+    scePaf_DBD69B7B(&self->ctx, &self->f128, D_0010D728);
+    scePaf_DBD69B7B(&self->ctx, &self->f130, D_0010D74C);
+
+    if (self->f50 != 0) {
+        Class_000FDE10 *obj = new Class_000FDE10((char *)self, self->f50);
+        self->ctx.RegistGlobal(D_000FD884, PSJSValueImpl::NewFromPool(self->ctx, obj));
+    }
+    Class_000FDF08 *obj2 = new Class_000FDF08((char *)self);
+    PSJSValueImpl *val = PSJSValueImpl::NewFromPool(self->ctx, obj2);
+    self->fEC = val;
+    self->ctx.RegistGlobal(D_000FD87C, val);
+    self->fF4 = 0;
+    return 1;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini", func_00009350);
 #endif
 
