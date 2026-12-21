@@ -6071,6 +6071,7 @@ void func_00088DBC(struct Unk_func_00088DBC_0 *arg0, s32 arg1) {
 }
 #endif
 
+#if FW_VERSION != 100
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00088DC8);
 #endif
@@ -10377,4 +10378,5 @@ s32 func_000AC184(u32 arg0) {
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AC194);
+#endif
 #endif
