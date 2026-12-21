@@ -3682,6 +3682,7 @@ public:
     int ArrowMove(vec4 const&, float, float);
     void DeleteItem(int, float);
     void DeleteItem_timer(int);
+    void InsertItem(int);
     void UpdateItems();
     void ShowItems(float, float);
     void HideItems(float, float);
