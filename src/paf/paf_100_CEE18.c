@@ -128,7 +128,14 @@ extern "C" void func_000CEF14(Text_CEF14 *self) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_CEE18", func_000CF368);
+extern "C" {
+void func_000D53C8(void *, void *);
+float func_0014DE90(float);
+void func_000D470C(void *, const vec4 *, const void *, float);
+s32 func_000D4488(void *, const vec4 *, const void *, float);
+s32 func_000D4204(void *, const vec4 *, const vec4 *, const void *);
+void func_000D47C8(void *, const vec4 *, const void *, float);
+}
 
 struct V3_CFA94 {
     float x, y, z;
@@ -140,6 +147,222 @@ struct Obj_CFA94 {
     s32 f164;
     float f168;
 };
+extern "C" void func_000CFA94(Obj_CFA94 *self, const vec4 *pos, s32);
+
+struct Style_CF368 {
+    u8 pad00[0x14];
+    float f14;
+    s32 f18;
+    u8 pad1C[0x1C];
+    float f38;
+    inline float getAscent() const {
+        return (float)f18 * 0.015625f * f14;
+    }
+};
+
+struct Line_CF368 {
+    u8 pad00[0x60];
+    float f60;
+    u8 pad64[0xC];
+};
+
+struct Deq_CF368 {
+    u32 count;
+    u32 unk4;
+    u8 **blocks;
+    inline Line_CF368 *at(u32 idx) {
+        return (Line_CF368 *)(blocks[(s32)idx >> 3] + (idx & 7) * 0x70);
+    }
+    inline u32 size() const { return count; }
+};
+
+struct Extra_CF368 {
+    u32 f00;
+    u32 f04;
+    inline u32 size() const { return f04; }
+};
+
+struct Text_CF368 {
+    u8 pad00[0x8];
+    s32 f08;
+    u8 f0C;
+    u8 pad0D[0x3];
+    float f10;
+    u8 pad14[0xC];
+    vec4 f20;
+    s32 f30;
+    u8 pad34[0xC];
+    Style_CF368 f40;
+    u8 pad7C[0x34];
+    u8 fB0;
+    u8 padB1[0x2F];
+    u8 fE0;
+    u8 padE1[0x3F];
+    float f120;
+    float f124;
+    float f128;
+    u8 pad12C[0x4];
+    float f130;
+    u8 pad134[0xC];
+    u16 f140;
+    u8 pad142[0x2];
+    u32 f144;
+    u8 pad148[0x4];
+    float f14C;
+    float f150;
+    float f154;
+    s32 f158;
+    u32 f15C;
+    u8 f160;
+    u8 pad161[0xB];
+    Deq_CF368 dq;
+    Extra_CF368 extra;
+    u8 pad180[0x4];
+    u32 f184;
+};
+
+extern "C" s32 func_000CF368(Text_CF368 *self, s32 unused, const vec4 *inCol) {
+    if (self->f0C == 0) {
+        return -1;
+    }
+
+    vec4 col;
+    col = *inCol;
+    col.w *= self->f10;
+
+    if (self->f144 != 0 && col.w >= 0.03f && self->f154 > 0.0f) {
+        u16 align = self->f140;
+        u32 startLine = (u32)sce_paf_private_floorf(self->f14C);
+        float frac = self->f14C - (float)startLine;
+        u32 endLine = (u32)func_0010A634(self->f14C + self->f150);
+        if (endLine > self->f144) {
+            endLine = self->f144;
+        }
+
+        vec4 pos = self->f20;
+        switch (align & 0xF) {
+        case 2:
+            pos.x -= self->f120;
+            break;
+        case 3:
+            if (self->f120 > self->f130) {
+                pos.x -= func_0014DE90(self->f130 * 0.5f);
+                break;
+            }
+        case 0:
+            pos.x -= func_0014DE90(self->f120 * 0.5f);
+            break;
+        }
+
+        switch (align & 0xF0) {
+        case 0:
+            pos.y += func_0014DE90(self->f124 * 0.5f);
+            break;
+        case 0x20:
+            pos.y += self->f124;
+            break;
+        case 0x40:
+            if (startLine < endLine) {
+                pos.y += (float)(endLine - startLine - 1) * (self->f154 + self->f40.f38);
+            }
+        case 0x30:
+            pos.y += func_0014DE90(self->f40.getAscent());
+            break;
+        }
+
+        switch (align & 0xF00) {
+        case 0x100:
+            pos.z -= self->f128 * 0.5f;
+            break;
+        case 0x200:
+            pos.z += self->f128 * 0.5f;
+            break;
+        }
+
+        float baseY = pos.y;
+        s32 hasCaretPos = 0;
+        float bottomY = baseY - self->f124;
+        float scrollOff = 0.0f;
+        if (startLine < self->f144) {
+            scrollOff = frac * self->f154;
+        }
+
+        ((void (*)(s32))func_00069608)(self->f08);
+
+        u32 i;
+        float yOff = 0.0f;
+        for (i = startLine; i < endLine; i++) {
+            float y = baseY + scrollOff + yOff;
+            pos.y = y;
+            float alpha;
+            if (y < bottomY + self->f154) {
+                alpha = (y - bottomY) / self->f154;
+            } else if (y > baseY) {
+                alpha = 1.0f - (y - baseY) / self->f154;
+            } else {
+                alpha = 1.0f;
+            }
+            Line_CF368 *ln = self->dq.at(i);
+            ln->f60 = alpha;
+            if (self->extra.size() != 0) {
+                func_000D470C(ln, &pos, &self->f40, col.w);
+            }
+            yOff -= self->f154 + self->f40.f38;
+        }
+
+        if (self->fE0 != 0) {
+            if (self->f30 != 0) {
+                ((void (*)(s32))func_00069608)(self->f30);
+            }
+            float yOff2 = 0.0f;
+            for (i = startLine; i < endLine; i++) {
+                pos.y = baseY + scrollOff + yOff2;
+                func_000D4488(self->dq.at(i), &pos, &self->f40, col.w);
+                yOff2 -= self->f154 + self->f40.f38;
+            }
+        }
+        if (self->fE0 != 0 && self->f30 != 0) {
+            ((void (*)(s32))func_00069608)(self->f08);
+        }
+
+        vec4 caretPos;
+        float yOff3 = 0.0f;
+        for (i = startLine; i < endLine; i++) {
+            pos.y = baseY + scrollOff + yOff3;
+            if (func_000D4204(self->dq.at(i), &pos, &col, &self->f40) == 0) {
+                if (func_000D0574((struct Unk_func_000D0574_0 *)self) != 0) {
+                    self->f184 |= 0x8001;
+                }
+            }
+            if (self->extra.size() != 0) {
+                func_000D47C8(self->dq.at(i), &pos, &self->f40, col.w);
+            }
+            yOff3 -= self->f154 + self->f40.f38;
+            if (i == self->f15C) {
+                hasCaretPos = 1;
+                caretPos = pos;
+            }
+        }
+
+        if (self->f160 != 0) {
+            if (self->fB0 != 0) {
+                if (hasCaretPos != 0 && func_000D0574((struct Unk_func_000D0574_0 *)self) != 0) {
+                    func_000CFA94((Obj_CFA94 *)self, &caretPos, self->f158);
+                }
+            }
+        }
+    }
+
+    if (self->f184 & 0x8000) {
+        if (D_001397E4 != 0) {
+            func_000D53C8(D_001397E4, self);
+        }
+        self->f184 &= ~0x8000;
+    }
+
+    return 0;
+}
+
 extern u8 D_001996F8[];
 extern u32 D_00138918;
 extern "C" void sceGumPushMatrix(void);
@@ -147,7 +370,7 @@ extern "C" void sceGumTranslate(const V3_CFA94 *);
 extern "C" void sceGumScale(const V3_CFA94 *);
 extern "C" void sceGumPopMatrix(void);
 
-extern "C" void func_000CFA94(Obj_CFA94 *self, const vec4 *pos) {
+extern "C" void func_000CFA94(Obj_CFA94 *self, const vec4 *pos, s32) {
     if ((u32)D_001397E8 < (u32)D_00138918) {
         V3_CFA94 t;
         V3_CFA94 s;
