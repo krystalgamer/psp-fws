@@ -9893,7 +9893,11 @@ void func_000FB818(s32 arg0);
 void func_000FB850(s32 arg0);
 void func_000FB92C(void *arg0);
 void func_000FB974(u8 *, s32, s32);
+#if FW_VERSION == 100
+s32 func_000FBE1C(void *, int, int, void *);
+#else
 void func_000FBE1C(void *, int, int, void *);
+#endif
 void func_000FC010(void);
 s32 func_000FC018(struct Unk_func_000FC018_0 *arg0, s32 arg1, float arg2, float arg3, s32 arg4, void* arg5);
 void ***func_000FC294(void ***arg0, struct Unk_func_000FC294_1 *arg1, void **arg2);
