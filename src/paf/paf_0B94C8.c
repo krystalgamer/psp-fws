@@ -261,7 +261,6 @@ INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B993C);
 #endif
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_0011744C);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B9A44);
-#endif
 #if FW_VERSION == 100
 struct FontStyle_B9D98 {
     float f00;
@@ -2862,6 +2861,7 @@ extern "C" u32 func_000BE248(u8 *buf, s32 pos, u32 n) {
     return ret;
 }
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE2C0);
+#endif
 extern "C" s32 func_000BE2C0(u8);
 
 extern "C" void func_000BE334(u8 flag, u8 *out, u32 val) {
@@ -3456,6 +3456,14 @@ INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BF0B4);
 INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_001316B8);
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_001316BC);
+extern "C" {
+extern const float D_001316C0 = 0.015625f;
+extern const float D_001316C4 = 72.0f;
+extern const float D_001316C8 = 72.0f;
+extern const float D_001316CC = 0.013888889f;
+extern const float D_001316D0 = 0.013888889f;
+extern const float D_001316D4 = 0.015625f;
+}
 #endif
 #if FW_VERSION == 100
 struct Evf_BF170 {
