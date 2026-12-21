@@ -120,7 +120,7 @@ Class_000212C0_2::Class_000212C0_2(s32 arg1, s32 arg2) : Class_00022578(arg1), t
 void func_0000F86C(s32 arg0, s32 arg1, s32 arg2) {
     func_0000F1A0(arg0, arg1);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000212C0;
-    _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(arg0 + 0x24, 0);
+    new ((void *)(arg0 + 0x24)) paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0);
     M2C_FIELD(arg0, s32 *, 0x28) = arg2;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     func_00011ED4(arg0);
@@ -129,7 +129,7 @@ void func_0000F86C(s32 arg0, s32 arg1, s32 arg2) {
 void func_0000F8C4(s32 arg0, s32 arg1, s32 arg2) {
     func_0000F1A0(arg0, arg1);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000212C0;
-    _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(arg0 + 0x24, 0);
+    new ((void *)(arg0 + 0x24)) paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0);
     M2C_FIELD(arg0, s32 *, 0x28) = arg2;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     func_00011ED4(arg0);

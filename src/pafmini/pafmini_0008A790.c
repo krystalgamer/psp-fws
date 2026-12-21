@@ -824,7 +824,6 @@ struct S_8ED90;
 struct Clut_8ED90;
 extern "C" s32 func_0008EB78(Surf8EB78 *, s32, s32);
 extern "C" s32 func_0008ED90(S_8ED90 *, Clut_8ED90 **);
-extern "C" void _ZN3paf7SurfaceC1Eii9ImageMode10ImageOrderbiPvi(void *, s32, s32, s32, s32, bool, s32, void *, s32);
 
 static inline __attribute__((always_inline)) void init_A7FB8(u8 *self, s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 unk78) {
     func_0008E13C(self, w, h, mode, 1, 1, numBuf, 0, 0);
@@ -834,7 +833,7 @@ static inline __attribute__((always_inline)) void init_A7FB8(u8 *self, s32 w, s3
         func_0008EB78((Surf8EB78 *)self, 1, 1);
     }
     void *surf = operator new(0x78);
-    _ZN3paf7SurfaceC1Eii9ImageMode10ImageOrderbiPvi(surf, w, h, depthMode, 1, true, 1, 0, 0);
+    new (surf) paf::Surface(w, h, (ImageMode)depthMode, (ImageOrder)1, true, 1, 0, 0);
     paf::SurfaceRCPtr<paf::Surface> tmp((paf::Surface *)surf);
     func_0008ED90((S_8ED90 *)self, (Clut_8ED90 **)&tmp);
 }

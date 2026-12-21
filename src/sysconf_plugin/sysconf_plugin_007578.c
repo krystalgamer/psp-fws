@@ -1191,7 +1191,7 @@ void func_0000ACD8(paf::PhWidget *w) {
         break;
     }
     case 5:
-        D_0001524C = WIDGET_CAST_LIKELY(paf::PhText, SysconfFindWidget(D_0001F31C.view, D_0001C56C));
+        D_0001524C = WIDGET_CAST_LIKELY(paf::PhText, (paf::PhWidget *)D_0001F31C.view->FindWidget(D_0001C56C));
         D_0001524C->SetVisible(1, 0.0f);
         w->SetCallBack(0x10001, func_0000A750, 0);
         w->SetCallBack(0x10002, func_0000F450, 0);
@@ -1205,7 +1205,7 @@ void func_0000ACD8(paf::PhWidget *w) {
         SysconfSetBackString(vsh::GetString_Back((Locale)-1));
         vsh::ShowButtonNavigation_Back(true);
         func_0000E098();
-        D_00015214 = (__builtin_expect(SysconfFindWidget(D_0001F31C.view, D_0001C5BC) != 0, 1) && __builtin_expect(((paf::PhWidget *)SysconfFindWidget(D_0001F31C.view, D_0001C5BC))->vIsInherit(paf::PhInfoList::WidgetType()), 0) ? (paf::PhInfoList *)SysconfFindWidget(D_0001F31C.view, D_0001C5BC) : (paf::PhInfoList *)0);
+        D_00015214 = (__builtin_expect(D_0001F31C.view->FindWidget(D_0001C5BC) != 0, 1) && __builtin_expect(((paf::PhWidget *)D_0001F31C.view->FindWidget(D_0001C5BC))->vIsInherit(paf::PhInfoList::WidgetType()), 0) ? (paf::PhInfoList *)D_0001F31C.view->FindWidget(D_0001C5BC) : (paf::PhInfoList *)0);
         D_00015214->vfunc84(0x65, 0x12, vec4(230.0f, 0.0f, 0.0f, 1.0f));
         func_00008418(D_00015214);
         break;
@@ -1216,12 +1216,12 @@ void func_0000ACD8(paf::PhWidget *w) {
         SysconfSetBackString(vsh::GetString_Back((Locale)-1));
         vsh::ShowButtonNavigation_Back(true);
         func_0000E098();
-        D_0001F5CC = WIDGET_CAST_LIKELY(paf::PhInfoList, SysconfFindWidget(D_0001F31C.view, D_0001C4FC));
+        D_0001F5CC = WIDGET_CAST_LIKELY(paf::PhInfoList, (paf::PhWidget *)D_0001F31C.view->FindWidget(D_0001C4FC));
         func_0000C49C(D_0001F5CC);
         w->SetInterval(8, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *))func_0000C970, 0);
         break;
     case 6:
-        D_00015224 = WIDGET_CAST_LIKELY(paf::PhPlane, SysconfFindWidget(D_0001F31C.view, D_0001C5DC));
+        D_00015224 = WIDGET_CAST_LIKELY(paf::PhPlane, (paf::PhWidget *)D_0001F31C.view->FindWidget(D_0001C5DC));
         D_00015224->SetVisible(1, 0.0f);
         func_0000E0F8(0.0f);
         vsh::BusyIcon_Inc();

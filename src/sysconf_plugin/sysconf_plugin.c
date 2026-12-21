@@ -2830,7 +2830,7 @@ void func_00005734(void) {
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_00015A9C)));
     if (temp_v0 != 0) {
-        _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0, &func_0000576C);
+        paf::View::Unload((paf::View *)temp_v0, (void (*)(const char *))&func_0000576C);
     }
 }
 
@@ -3043,9 +3043,9 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000056B4);
 
 #if FW_VERSION >= 350
 void func_000056B4(void) {
-    _ZN3paf4View9PageCloseEPKc(M2C_VFIELD(&D_0001F31C, s32, 4), (char*) &D_0001AEE0);
-    _ZN3paf4View8PageOpenEPKcii(M2C_VFIELD(&D_0001F31C, s32, 4), &D_0001AEFC, 0, 0);
-    _ZN3paf4View12PageActivateEPKc(M2C_VFIELD(&D_0001F31C, s32, 4), (char*) &D_0001AEFC);
+    D_0001F31C.view->PageClose((const char *)&D_0001AEE0);
+    D_0001F31C.view->PageOpen((const char *)&D_0001AEFC, 0, 0);
+    D_0001F31C.view->PageActivate((const char *)&D_0001AEFC);
 }
 #endif
 
@@ -3775,7 +3775,7 @@ void func_00009718(void) {
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_00019830)));
     if (temp_v0 != 0) {
-        _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0, &func_00009750);
+        paf::View::Unload((paf::View *)temp_v0, (void (*)(const char *))&func_00009750);
     }
 }
 
@@ -3936,7 +3936,7 @@ void func_00009AC8(void) {
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_0001B730)));
     if (temp_v0 != 0) {
-        _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0, &func_00009B00);
+        paf::View::Unload((paf::View *)temp_v0, (void (*)(const char *))&func_00009B00);
     }
 }
 #endif
@@ -7271,9 +7271,9 @@ void func_00017668(struct Unk_func_00017668_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 102
-s32 func_00017694(s32 arg0, s32 arg1) {
+void func_00017694(s32 arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x30) = arg1;
-    return _ZN3paf4View8PageOpenEPKcii(M2C_FIELD(arg0, s32 *, 4), &D_0001EE04, 0, 0);
+    ((paf::View *)M2C_FIELD(arg0, s32 *, 4))->PageOpen((const char *)&D_0001EE04, 0, 0);
 }
 #endif
 

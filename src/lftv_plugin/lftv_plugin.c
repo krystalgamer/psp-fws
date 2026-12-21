@@ -406,7 +406,7 @@ void func_0000186C(void) {
     }
     temp_v0_3 = ((s32) paf::View::Find((char const*) (&D_0000329C)));
     if (temp_v0_3 != 0) {
-        _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0_3, &func_000018E0);
+        paf::View::Unload((paf::View *)temp_v0_3, (void (*)(const char *))&func_000018E0);
     }
 }
 #endif
@@ -427,7 +427,7 @@ void func_0000186C(void) {
     temp_v0_3 = ((s32) paf::View::Find((char const*) (&D_0000329C)));
     if (temp_v0_3 != 0) {
         D_000033F9 = 1;
-        _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0_3, &func_000018E0);
+        paf::View::Unload((paf::View *)temp_v0_3, (void (*)(const char *))&func_000018E0);
     }
 }
 #endif

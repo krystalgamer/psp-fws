@@ -3808,8 +3808,6 @@ void _ZN17Class_0005BCC0_b2D0Ev(M2C_UNK **arg0);
 void _ZN17Class_0005BCC0_b2D1Ev(M2C_UNK **arg0);
 void _ZN17Class_0005BCC0_b2D2Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf10PhMenuListD2Ev(void *self);
-M2C_UNK _ZN3paf4View6UnloadEPKcPFvS2_E(M2C_UNK *, M2C_UNK);
-M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK);
 s32 _ZN3paf8PhWidget13UpdateCamerasEv(void *);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(void *self);
 M2C_UNK func_00000000(...);

@@ -909,8 +909,6 @@ void _ZN17Class_0002CD10_b2D2Ev(M2C_UNK **arg0);
 void _ZN17Class_0002CEA0_b2D0Ev(M2C_UNK **arg0);
 void _ZN17Class_0002CEA0_b2D1Ev(M2C_UNK **arg0);
 void _ZN17Class_0002CEA0_b2D2Ev(M2C_UNK **arg0);
-M2C_UNK _ZN3paf4View12SetInterfaceEiPv(s32, M2C_UNK, M2C_UNK *);
-M2C_UNK _ZN3paf4View15SetEventHandlerEPKNS_18EventFunctionEntryE(s32, M2C_UNK *);
 M2C_UNK func_00000000(...);
 void func_00000164(void);
 void func_000001C4(void);

@@ -1160,7 +1160,7 @@ extern "C" void func_000022C8(s32);
 struct SurfRC1258 {
     paf::Surface *ptr;
     SurfRC1258(paf::Surface *p) {
-        _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_((s32 *)this, (s32)p);
+        new (this) paf::SurfaceRCPtr<paf::Surface>(p);
     }
     ~SurfRC1258() {
         if (ptr != 0) {
@@ -1482,7 +1482,7 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) : ptr
     AddRef();
 }
 #else
-void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(s32 *arg0, s32 arg1) {
+extern "C" void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
     func_00002144();
 }

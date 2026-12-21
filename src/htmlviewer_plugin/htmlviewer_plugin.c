@@ -1063,7 +1063,7 @@ void func_00000C10(s32 arg0) {
         temp_v0 = ((s32) paf::View::Find((char const*) (&D_00008CC4)));
         if (temp_v0 != 0) {
             sceKernelSetEventFlag(D_0000C9F4, 1U);
-            _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0, 0);
+            paf::View::Unload((paf::View *)temp_v0, 0);
         }
     }
 }
@@ -1080,7 +1080,7 @@ void func_00000C10(s32 arg0) {
         temp_v0 = ((s32) paf::View::Find((char const*) (&D_00008CC4)));
         if (temp_v0 != 0) {
             sceKernelSetEventFlag(D_0000A360, 1U);
-            _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0, NULL);
+            paf::View::Unload((paf::View *)temp_v0, NULL);
         }
     }
 }

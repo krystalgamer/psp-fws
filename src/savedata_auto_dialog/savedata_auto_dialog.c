@@ -3404,7 +3404,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000042A8);
 #endif
 
 #if FW_VERSION < 150
-void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(s32 *arg0, s32 arg1) {
+extern "C" void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
     ((paf::SurfaceRCPtr<Rc_00003B4C> *) arg0)->AddRef();
 }
@@ -5656,7 +5656,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00007824);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000EC00);
 
 Class_000200B8::Class_000200B8(s32 arg1, s32 arg2) : Class_0001FEA0((int) (arg1)) {
-    _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_((s32*) ((u8 *) this + 0x24), 0);
+    new ((u8 *) this + 0x24) paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0);
     M2C_FIELD(this, s32 *, 0x28) = arg2;
     M2C_FIELD(this, s32 *, 0x1C) = 0;
     func_0000EE7C((s32) this);

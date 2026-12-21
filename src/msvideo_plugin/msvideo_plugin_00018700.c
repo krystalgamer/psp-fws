@@ -867,7 +867,6 @@ void func_00019E54(void *);
 void _ZN3paf10PhProgress11SetMaxValueEf(paf::PhWidget *, float);
 void _ZN3paf10PhProgress8SetValueEf(paf::PhWidget *, float);
 const char *_ZN3paf9PhNumSpin10WidgetTypeEv(void);
-const char *_ZN3paf6PhText10WidgetTypeEv(void);
 const char *_ZN3paf10PhProgress10WidgetTypeEv(void);
 }
 
@@ -912,7 +911,7 @@ extern "C" void func_000195FC(Self195FC *self) {
     }
 
     self->f60 = self->f14->FindChild(D_00063A08, 0);
-    self->f64 = CAST_TYPE_195FC(_ZN3paf6PhText10WidgetTypeEv, self->f14->FindChild(D_00063A20, 0));
+    self->f64 = CAST_TYPE_195FC(paf::PhText::WidgetType, self->f14->FindChild(D_00063A20, 0));
     float maxVal = (float)(u32)func_00003F78((void *)self->f20);
     self->f48 = CAST_TYPE_195FC(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_00063A3C, 0));
     self->f4C = CAST_TYPE_195FC(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_00063A5C, 0));

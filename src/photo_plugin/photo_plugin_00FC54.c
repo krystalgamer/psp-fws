@@ -508,11 +508,6 @@ struct Image124CC {
     }
 };
 
-extern "C" void _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
-    paf::Surface *, void *, int, int, ImageMode, ImageOrder, bool, int);
-extern "C" s32 _ZNK3paf11SurfaceBase13PixelsToBytesEi(const void *, int);
-extern "C" void _ZN3paf7Surface4CopyEiPKv10ImageOrderi(paf::Surface *, int, const void *, ImageOrder, int);
-
 extern "C" void func_000124CC(s32 status, void *img_, void *w_) {
     Image124CC *img = (Image124CC *) img_;
     paf::PhWidget *w = (paf::PhWidget *) w_;
@@ -526,12 +521,12 @@ extern "C" void func_000124CC(s32 status, void *img_, void *w_) {
         paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
         void *pool = *(void **) ((u8 *) D_00031B30 + 0x1B4);
         paf::ImageExtent ext = info->ext;
-        _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
-            surf, pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
+        new (surf) paf::Surface(
+            (paf::SurfacePool *)pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
 
         ImageOrder order = info->order;
-        s32 pitch = _ZNK3paf11SurfaceBase13PixelsToBytesEi(surf, img->GetSize().w);
-        _ZN3paf7Surface4CopyEiPKv10ImageOrderi(surf, 0, ibuf.ptr, order, pitch);
+        s32 pitch = surf->PixelsToBytes(img->GetSize().w);
+        surf->Copy(0, ibuf.ptr, order, pitch);
 
         w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(surf), 0);
         ((void (*)(paf::PhWidget *, const vec4 &)) (*(void ***) w)[0x50 / 4])(w, vec4(1.0f, 1.0f, 1.0f, 1.0f));

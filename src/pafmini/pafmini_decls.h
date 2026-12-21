@@ -3087,22 +3087,6 @@ public:
     s32 h;
 };
 }
-namespace paf {
-/* colour lookup table surface (layout checked for 1.00 only) */
-class SurfaceCLUT {
-public:
-    virtual ~SurfaceCLUT();
-    static void *operator new(unsigned int);
-    s32 refCount;       /* 0x04 */
-    u8 unk8[4];
-    int Copy(void*);
-    s32 bitsPerEntry;   /* 0x0C: log2 */
-    u8 unk10[0x18 - 0x10];
-    s32 count;          /* 0x18 */
-    s32 unk1C;
-    void *data;         /* 0x20 */
-};
-}
 /* the comparator object passed to paf's map constructors */
 struct PafLess {
     PafLess() {}
@@ -3746,12 +3730,6 @@ public:
     void SelectIn(float, float, float);
     void SelectOut(float);
     int CreateExtendedItemPtr(int);
-};
-}
-namespace paf {
-class SurfaceBase {
-public:
-    s32 PixelsToBytes(int) const;
 };
 }
 namespace paf {
@@ -5257,9 +5235,6 @@ void _ZN3paf10PhMenuList8SetStyleEiii(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void _ZN3paf10PhMenuListD2Ev(M2C_UNK **arg0);
 s32 _ZN3paf10PhProgress10WidgetTypeEv(void);
 void _ZN3paf10PhProgress15SetShadowRenderEPNS_9PhSRenderE(struct Unk_scePaf_2A5DDF04_0 *arg0, s32 arg1);
-void _ZN3paf11PhLabelText14ReleaseSurfaceEv(struct Unk_scePaf_6E1B5B50_0 *arg0);
-void _ZN3paf11PhLabelText15SetColumnOffsetEf(struct Unk_scePaf_BFFAEE83_0 *arg0);
-void _ZN3paf11PhLabelText21SetPrivateSurfacePoolEPNS_11SurfacePoolE(struct Unk_scePaf_7116224C_0 *arg0, s32 arg1);
 void _ZN3paf12MiconPointee6AddRefEv(void);
 void _ZN3paf12MiconPointee7ReleaseEv(void);
 void _ZN3paf13PhApplication13StartDispListEv(void);
@@ -5285,18 +5260,6 @@ s32 _ZN3paf6PhSpin10WidgetTypeEv(void);
 s32 _ZN3paf6PhSpin11SetAnimTimeEf(void *arg0, float fparg0);
 #endif
 s32 _ZN3paf6PhSpin11SetSelectedEi(s32, s32);
-s32 _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(struct Unk_scePaf_AEEF2A7C_0 *arg0);
-s32 _ZN3paf6PhText10WidgetTypeEv(void);
-s32 _ZN3paf6PhText13SetCurrentPosEj(struct Unk_scePaf_79F4AE65_0 *arg0);
-void _ZN3paf6PhText14ReleaseSurfaceEv(struct Unk_scePaf_A574DB92_0 *arg0);
-void _ZN3paf6PhText14RemoveAllAttrsEv(struct Unk_func_0006BE14_0 *arg0);
-void _ZN3paf6PhText21SetPrivateSurfacePoolEPNS_11SurfacePoolE(struct Unk_scePaf_F639E5E1_0 *arg0);
-s32 _ZN3paf6PhText6LineUpEj(struct Unk_scePaf_4D810FDC_0 *arg0);
-s32 _ZN3paf6PhText7AddAttrENS_14PhTextAttrTypeEjj(struct Unk_scePaf_55CC4749_0 *arg0);
-s32 _ZN3paf6PhText8CharLeftEj(struct Unk_scePaf_B6F52424_0 *arg0);
-s32 _ZN3paf6PhText8LineDownEj(struct Unk_scePaf_ABCBC1C5_0 *arg0);
-s32 _ZN3paf6PhText9CharRightEj(struct Unk_scePaf_BA6B8B02_0 *arg0);
-s32 _ZN3paf6PhText9EraseTextEi(struct Unk_scePaf_B9BE69FD_0 *arg0, s32 arg1);
 void _ZN3paf6Thread4JoinEv(struct Unk_scePaf_5775283A_0 *arg0);
 s32 _ZN3paf6ThreadD2Ev(s32);
 void _ZN3paf7PhClock10WidgetTypeEv(void);
@@ -5404,14 +5367,6 @@ void _ZNK11PSJSContext11GetUserDataEv(void);
 void _ZNK15psjsstring_impl7compareEPKS_(void);
 s32 _ZNK3paf10PhMenuList13GetWidgetTypeEv(void);
 s32 _ZNK3paf10PhMenuList9IsInheritEPKc(s32 arg0, s32 arg1);
-#if FW_VERSION == 100
-float _ZNK3paf11PhLabelText12GetTextWidthEv(void *arg0);
-#endif
-s32 _ZNK3paf11SurfaceBase13PixelsToBytesEi(struct Unk_scePaf_08DD2D50_0 *arg0, s32 arg1);
-void _ZNK3paf6PhText12GetFirstLineEv(struct Unk_scePaf_FA758B05_0 *arg0);
-s32 _ZNK3paf6PhText12GetLineCountEv(struct Unk_scePaf_FA87D725_0 *arg0);
-s32 _ZNK3paf6PhText13GetCurrentPosEv(struct Unk_scePaf_409E25A3_0 *arg0);
-s32 _ZNK3paf6PhText13GetTextLengthEv(struct Unk_scePaf_DC8B0309_0 *arg0);
 void _ZNK3paf7PhMicon10GetBGColorEv(struct Unk_scePaf_86A5AE7D_0 *arg0);
 void _ZNK3paf7PhMicon11GetChannelsEv(struct Unk_scePaf_05073826_0 *arg0);
 void _ZNK3paf7PhMicon7GetLoopEv(struct Unk_scePaf_DE75C2BA_0 *arg0);

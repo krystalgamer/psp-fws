@@ -48,7 +48,6 @@ extern s32 func_00001F04;
 extern M2C_UNK func_00003164;
 
 M2C_UNK Job_Start(M2C_UNK, s32 (*)(), M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *);
-M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK *);
 void func_0000015C(s32 arg0);
 s32 func_00000AB0(s32 arg0);
 s32 func_00000AC0(s32 arg0);

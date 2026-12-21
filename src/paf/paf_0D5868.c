@@ -171,8 +171,6 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000CF1C0);
 
 #if FW_VERSION == 100
 extern "C" {
-void *_ZN3paf7Surface4LockEv(void *);
-s32 _ZN3paf7Surface6UnlockEv(void *);
 s32 func_000C5AB4(void *, void *, u16, void *);
 void func_000C5D04(void *, void *, u16, void *);
 }
@@ -182,8 +180,8 @@ struct Surf_7C264 {
     s32 h;
     u8 pad20[0x24];
     s32 stride;
-    void *Lock() { return ((void *(*)(Surf_7C264 *))_ZN3paf7Surface4LockEv)(this); }
-    void Unlock() { ((void (*)(Surf_7C264 *))_ZN3paf7Surface6UnlockEv)(this); }
+    void *Lock() { return (void *)((paf::Surface *)this)->Lock(); }
+    void Unlock() { ((paf::Surface *)this)->Unlock(); }
 };
 struct RCPtr_7C264 {
     Surf_7C264 *p;

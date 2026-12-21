@@ -270,7 +270,6 @@ struct MsgDlg_C9540 {
 struct ObjCAC78;
 extern "C" void func_000CAC78(void *, void *, ObjCAC78 *);
 extern "C" void _ZN3paf7PhPlaneC1EPNS_8PhWidgetEPNS_8PhAppearE(void *, paf::PhWidget *, void *);
-extern "C" void _ZN3paf6PhTextC1EPNS_8PhWidgetEPNS_8PhAppearE(void *, paf::PhWidget *, void *);
 
 static inline void set_v58_C9540(void *w, vec4 const &v) {
     ((void (*)(void *, vec4 const &))(*(void ***)w)[0x58 / 4])(w, v);
@@ -310,7 +309,7 @@ static inline __attribute__((always_inline)) void init_MsgDlg_C9540(MsgDlg_C9540
         paf::PhWidget *w = new paf::PhWidget(parent, 0);
         self->w84 = w;
         paf::PhText *t = (paf::PhText *)::operator new(0x340);
-        _ZN3paf6PhTextC1EPNS_8PhWidgetEPNS_8PhAppearE(t, self->w84, 0);
+        new (t) paf::PhText(self->w84, 0);
         self->w8C = t;
         *((u8 *)parent + 0x1FE) = 0;
         *((u8 *)parent + 0x1FF) = 0;
@@ -1158,7 +1157,7 @@ struct PhText_CB458 {
     void **vtbl;
     u8 pad[0x33C];
     inline PhText_CB458(void *parent, void *appear) {
-        _ZN3paf6PhTextC1EPNS_8PhWidgetEPNS_8PhAppearE(this, (paf::PhWidget *)parent, appear);
+        new (this) paf::PhText((paf::PhWidget *)parent, (paf::PhAppear *)appear);
     }
 };
 

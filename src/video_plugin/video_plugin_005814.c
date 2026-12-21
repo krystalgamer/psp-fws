@@ -1633,7 +1633,6 @@ struct ObjA934 {
 struct ObjB26C;
 struct ObjBA7C;
 extern "C" void *_ZN3paf7PhPlane10WidgetTypeEv();
-extern "C" void *_ZN3paf6PhText10WidgetTypeEv();
 struct ObjB050;
 extern "C" void func_0000B050(void *, s32, ObjB050 *);
 extern "C" void func_0000B26C(ObjB26C *, WidA934 *);
@@ -1650,7 +1649,7 @@ extern "C" const f32 D_000418D8;
 extern "C" void func_0000A934(ObjA934 *self) {
     self->m20 = D_00045A78;
     FIND_TYPE_A934(m24, "ModeInfoBase", _ZN3paf7PhPlane10WidgetTypeEv);
-    FIND_TYPE_A934(m28, "ModeInfoLabel", _ZN3paf6PhText10WidgetTypeEv);
+    FIND_TYPE_A934(m28, "ModeInfoLabel", paf::PhText::WidgetType);
     FIND_TYPE_A934(m50, "ModeInfoIcon", _ZN3paf7PhPlane10WidgetTypeEv);
     self->m70 = 0;
     if (__builtin_expect(self->m28 != 0, 0)) {

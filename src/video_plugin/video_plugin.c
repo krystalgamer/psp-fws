@@ -3421,9 +3421,6 @@ struct Img46D0 {
     u8 pad0[0x7C];
     s32 mode;
 };
-extern "C" void _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(void *, void *, s32, s32);
-extern "C" void _ZN3paf11SurfaceCLUT4CopyEPv(void *, void *);
-extern "C" void _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE(void *, void *);
 extern "C" s32 func_00004F5C(s32, s32);
 
 struct Rc46D0 {
@@ -3458,21 +3455,21 @@ extern "C" void func_000046D0(Obj46D0 *self, void **surfPtr, Img46D0 *img) {
     case 1:
     case 2: {
         Rc46D0 *c = (Rc46D0 *)operator new(0x28);
-        _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(c, self->pool, img->mode, buf.size >> 1);
+        new (c) paf::SurfaceCLUT((paf::SurfacePool *)self->pool, (ImageMode)img->mode, buf.size >> 1);
         clut = c;
         break;
     }
     case 3: {
         Rc46D0 *c = (Rc46D0 *)operator new(0x28);
-        _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(c, self->pool, img->mode, buf.size >> 2);
+        new (c) paf::SurfaceCLUT((paf::SurfacePool *)self->pool, (ImageMode)img->mode, buf.size >> 2);
         clut = c;
         break;
     }
     }
     if (clut.p != 0) {
-        _ZN3paf11SurfaceCLUT4CopyEPv(clut.p, buf.ptr);
+        ((paf::SurfaceCLUT *)clut.p)->Copy(buf.ptr);
     }
-    _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE(*surfPtr, &clut);
+    ((paf::Surface *)*surfPtr)->AttachCLUT(*(const paf::SurfaceRCPtr<paf::SurfaceCLUT> *)&clut);
 }
 #elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin", func_000046D0);

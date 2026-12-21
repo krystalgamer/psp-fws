@@ -646,9 +646,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN3paf12SurfaceRCPtrINS_7Su
    template instance (.gnu.linkonce.t) emitted at the end of its TU; a plain function
    with the mangled name until the build places linkonce sections */
 
-void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(void *self, void *p) {
+extern "C" void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(void *self, void *p) {
     *(void **)self = p;
-    _ZN3paf12SurfaceRCPtrINS_7SurfaceEE6AddRefEv(self);
+    ((paf::SurfaceRCPtr<paf::Surface> *)self)->AddRef();
 }
 #endif
 
@@ -681,9 +681,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000AAC8);
    template instance (.gnu.linkonce.t) emitted at the end of its TU; a plain function
    with the mangled name until the build places linkonce sections */
 
-void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(void *self, void *p) {
+extern "C" void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(void *self, void *p) {
     *(void **)self = p;
-    _ZN3paf12SurfaceRCPtrINS_7SurfaceEE6AddRefEv(self);
+    ((paf::SurfaceRCPtr<paf::Surface> *)self)->AddRef();
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000AC6C);
@@ -2617,7 +2617,7 @@ s32 func_0000CFD4(struct Unk_func_0000CFD4_0 *arg0) {
 #if FW_VERSION >= 310
 void func_0000D1C8(s32 *arg0, s32 *arg1) {
     *arg0 = *arg1;
-    _ZN3paf12SurfaceRCPtrINS_7SurfaceEE6AddRefEv(arg0);
+    ((paf::SurfaceRCPtr<paf::Surface> *)arg0)->AddRef();
 }
 #endif
 
@@ -2634,7 +2634,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000D108);
 #if FW_VERSION >= 102 && FW_VERSION < 310
 void func_0000D1C8(s32 *arg0, s32 *arg1) {
     *arg0 = *arg1;
-    _ZN3paf12SurfaceRCPtrINS_7SurfaceEE6AddRefEv(arg0);
+    ((paf::SurfaceRCPtr<paf::Surface> *)arg0)->AddRef();
 }
 #endif
 

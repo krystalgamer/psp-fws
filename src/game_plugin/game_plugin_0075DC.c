@@ -388,13 +388,6 @@ struct Global7AF4 {
     struct { u8 pad0[0x1B4]; void *pool1B4; } *fw4;
 };
 
-extern "C" void _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(void *, void *, s32, s32, s32, s32, bool, s32);
-extern "C" s32 _ZNK3paf11SurfaceBase13PixelsToBytesEi(void *, s32);
-extern "C" void _ZN3paf7Surface4CopyEiPKv10ImageOrderi(void *, s32, const void *, s32, s32);
-extern "C" void _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(void *, void *, s32, s32);
-extern "C" void _ZN3paf11SurfaceCLUT4CopyEPv(void *, void *);
-extern "C" void _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE(void *, void *);
-
 struct Rc7AF4 {
     virtual void v0();
     virtual void v4();
@@ -443,22 +436,21 @@ extern "C" s32 func_00007AF4(void *outSurf_v, void *buf, u32 size) {
     mode = attr->mode38;
     h2 = attr->ext; h1 = h2;
     r2.w = sub4->w; r2.h = sub4->h; r1 = r2;
-    _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
-        surf,
-        pool,
+    new (surf) paf::Surface(
+        (paf::SurfacePool *)pool,
         w1.w,
         h1.h,
-        (s32)mode,
-        2,
+        mode,
+        (ImageOrder)2,
         false,
         r1.h);
     *outSurf = surf;
     paf::Surface *s = *(paf::Surface **)outSurf;
     if (__builtin_expect(s != 0, 0)) {
         s32 order = attr->order3C;
-        s32 rowBytes = _ZNK3paf11SurfaceBase13PixelsToBytesEi(s, ext.w);
+        s32 rowBytes = s->PixelsToBytes(ext.w);
         s32 pitch = ((rowBytes + align - 1) / align) * align;
-        _ZN3paf7Surface4CopyEiPKv10ImageOrderi(s, 0, b.ptr, order, pitch);
+        s->Copy(0, b.ptr, (ImageOrder)order, pitch);
     }
     if ((u32)(attr->mode38 - 4) < 4) {
         paf::Image::ImageBuffer cb = ((paf::Image *)img)->ToCLUTBuffer(true);
@@ -469,21 +461,21 @@ extern "C" s32 func_00007AF4(void *outSurf_v, void *buf, u32 size) {
                 case 1:
                 case 2: {
                     Rc_00008020 *c = (Rc_00008020 *)operator new(0x28);
-                    _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(c, ((Global7AF4 *)&D_0001157C)->fw4->pool1B4, img->clutMode7C, cb.size >> 1);
+                    new (c) paf::SurfaceCLUT((paf::SurfacePool *)((Global7AF4 *)&D_0001157C)->fw4->pool1B4, (ImageMode)img->clutMode7C, cb.size >> 1);
                     clut = c;
                     break;
                 }
                 case 3: {
                     Rc_00008020 *c = (Rc_00008020 *)operator new(0x28);
-                    _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(c, ((Global7AF4 *)&D_0001157C)->fw4->pool1B4, img->clutMode7C, cb.size >> 2);
+                    new (c) paf::SurfaceCLUT((paf::SurfacePool *)((Global7AF4 *)&D_0001157C)->fw4->pool1B4, (ImageMode)img->clutMode7C, cb.size >> 2);
                     clut = c;
                     break;
                 }
             }
             if (clut.p != 0) {
-                _ZN3paf11SurfaceCLUT4CopyEPv(clut.p, cb.ptr);
+                ((paf::SurfaceCLUT *)clut.p)->Copy(cb.ptr);
             }
-            _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE(*(void **)outSurf, &clut);
+            (*(paf::Surface **)outSurf)->AttachCLUT(*(const paf::SurfaceRCPtr<paf::SurfaceCLUT> *)&clut);
         }
     }
     if (img != 0) {

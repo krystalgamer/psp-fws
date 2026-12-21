@@ -45,17 +45,43 @@ vec4 operator+(vec4 const &, vec4 const &);
 
 namespace paf {
 
-class SurfaceCLUT;
 class SurfacePool;
 template <class T> class SurfaceRCPtr;
 
+class SurfaceBase {
+public:
+    virtual ~SurfaceBase();
+    s32 refCount;       /* 0x04 */
+    s32 PixelsToBytes(int) const;
+};
+
+/* colour lookup table surface (layout checked for 1.00 only) */
+class SurfaceCLUT : public SurfaceBase {
+public:
+    SurfaceCLUT(SurfacePool *, ImageMode, int);
+    SurfaceCLUT(ImageMode, void *, int);
+    virtual ~SurfaceCLUT();
+#if FW_VERSION >= 270
+    static void *operator new(unsigned int);
+    static void *operator new(unsigned int, void *p) { return p; }
+#endif
+    int Copy(void *);
+    u8 unk8[4];
+    s32 bitsPerEntry;   /* 0x0C: log2 */
+    u8 unk10[0x18 - 0x10];
+    s32 count;          /* 0x18 */
+    s32 unk1C;
+    void *data;         /* 0x20 */
+    u8 unk24[4];        /* 0x24: sizeof == 0x28 */
+};
+
 /* reference-counted surface (texture image): refCount at +4, virtual dtor */
-class Surface {
+class Surface : public SurfaceBase {
 public:
     Surface(SurfacePool *, int, int, ImageMode, ImageOrder, bool, int);
+    Surface(int, int, ImageMode, ImageOrder, bool, int, void *, int);
     virtual ~Surface();
 
-    s32 refCount;
     int Lock(int);
     int Unlock();
     int Copy(int, const void *, ImageOrder, int);
@@ -64,6 +90,7 @@ public:
     s32 GetActivePage(paf::Surface::PageMode) const;
     static int GetPageSize(int, int, ImageMode, ImageOrder);
     static void *operator new(unsigned int);
+    static void *operator new(unsigned int, void *p) { return p; }
     int AttachCLUT(paf::SurfaceRCPtr<paf::SurfaceCLUT> const&);
     int Lock();
 };

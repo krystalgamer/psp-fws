@@ -463,7 +463,7 @@ void func_000003E4(void) {
         if (temp_v0 != NULL) {
             ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (M2C_FIELD(temp_v0, s32 *, (0x1C8 + LAYOUT_103_P4))));
         }
-        _ZN3paf4View6UnloadEPS0_PFvPKcE((void *) D_0000F140, 0);
+        paf::View::Unload((paf::View *) D_0000F140, 0);
     }
 }
 #endif
@@ -483,7 +483,7 @@ void func_000003E4(void) {
         if (temp_v0 != NULL) {
             ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (M2C_FIELD(temp_v0, s32 *, (0x1D0 + LAYOUT_250_P8))));
         }
-        _ZN3paf4View6UnloadEPS0_PFvPKcE((void *) D_0000F140, 0);
+        paf::View::Unload((paf::View *) D_0000F140, 0);
     }
 }
 #endif
@@ -499,7 +499,7 @@ void func_000003E4(void) {
         if (temp_v0 != NULL) {
             ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (M2C_FIELD(temp_v0, s32 *, 0x1CC)));
         }
-        _ZN3paf4View6UnloadEPS0_PFvPKcE((void *) D_0000F140, 0);
+        paf::View::Unload((paf::View *) D_0000F140, 0);
     }
 }
 #endif
@@ -1883,7 +1883,7 @@ void func_00005E8C(void) {
         if (temp_v0 != NULL) {
             ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (M2C_FIELD(temp_v0, s32 *, 0x1B8)));
         }
-        _ZN3paf4View6UnloadEPS0_PFvPKcE((void *) D_0000F140, 0);
+        paf::View::Unload((paf::View *) D_0000F140, 0);
     }
 }
 
@@ -2153,7 +2153,7 @@ void func_00006344(void) {
         if (temp_v0 != NULL) {
             ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (M2C_FIELD(temp_v0, s32 *, 0x1B8)));
         }
-        _ZN3paf4View6UnloadEPS0_PFvPKcE(D_0001D580, 0);
+        paf::View::Unload((paf::View *) D_0001D580, 0);
     }
 }
 #endif
@@ -2169,7 +2169,7 @@ void func_00006344(void) {
         if (temp_v0 != NULL) {
             ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (temp_v0->unk1B8));
         }
-        _ZN3paf4View6UnloadEPS0_PFvPKcE(D_0001D580, 0);
+        paf::View::Unload((paf::View *) D_0001D580, 0);
     }
 }
 #endif

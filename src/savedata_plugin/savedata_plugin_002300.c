@@ -830,7 +830,6 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A08);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00021DD0);
 
 #if FW_VERSION == 100
-extern "C" void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1ERKS2_(s32 *, s32 *);
 extern "C" void _ZN12Str_000020C4D1Ev(void *);
 extern "C" s32 func_00010C74(void *, void *, s32);
 extern "C" s32 func_0000EDCC(void *, void *, s32);
@@ -842,10 +841,10 @@ struct SurfRC4158 {
     bool ok() const { return ptr != 0; }
     SurfRC4158() {}
     SurfRC4158(paf::Surface *p) {
-        _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_((s32 *)this, (s32)p);
+        new (this) paf::SurfaceRCPtr<paf::Surface>(p);
     }
     SurfRC4158(const SurfRC4158 &o) {
-        _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1ERKS2_((s32 *)this, (s32 *)&o);
+        new (this) paf::SurfaceRCPtr<paf::Surface>(*(const paf::SurfaceRCPtr<paf::Surface> *)&o);
     }
     ~SurfRC4158() {
         if (ptr != 0) {

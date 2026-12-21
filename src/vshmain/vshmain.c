@@ -6556,7 +6556,7 @@ void func_00007E44(s32 arg0) {
 
     temp_v0 = func_000120FC(arg0);
     if (temp_v0 != 0) {
-        _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0, &func_00007E94);
+        paf::View::Unload((paf::View *)temp_v0, (void (*)(const char *))&func_00007E94);
     } else {
         func_00007EC4(M2C_FIELD(D_0003089C, s32 *, (0x38C + LAYOUT_152_P4)), M2C_FIELD(D_0003089C, s32 *, (0x390 + LAYOUT_152_P4)));
     }

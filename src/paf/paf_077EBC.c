@@ -421,12 +421,6 @@ extern RcObj *D_001A5BCC;
 extern s32 D_001A5BD0[];
 extern u8 D_00138920[];
 extern u8 D_00138940[];
-void _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(void *, void *, s32, s32, s32, s32, bool, s32);
-void _ZN3paf11SurfaceCLUTC1E9ImageModePvi(void *, s32, void *, s32);
-void *_ZN3paf7Surface4LockEv(void *);
-s32 _ZN3paf7Surface6UnlockEv(void *);
-s32 _ZN3paf7Surface4CopyEiRKNS_12SurfaceRCPtrIS0_EEi(void *, s32, const void *, s32);
-s32 _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE(void *, const void *);
 s32 func_0007C264(void *, void *, s32, s32, const void *, u32, void *, void *);
 }
 
@@ -440,15 +434,15 @@ struct Surf_78B4C {
     u32 size40;
     u8 pad44[0x78 - 0x44];
     inline Surf_78B4C(void *pool, s32 w, s32 h, s32 mode, s32 order, bool b, s32 a) {
-        _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(this, pool, w, h, mode, order, b, a);
+        new (this) paf::Surface((paf::SurfacePool *)pool, w, h, (ImageMode)mode, (ImageOrder)order, b, a);
     }
-    inline s32 AttachCLUT(const void *c) { return _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE(this, c); }
+    inline s32 AttachCLUT(const void *c) { return ((paf::Surface *)this)->AttachCLUT(*(const paf::SurfaceRCPtr<paf::SurfaceCLUT> *)c); }
 };
 
 struct Clut_78B4C {
     u8 raw[0x28];
     inline Clut_78B4C(s32 mode, void *buf, s32 n) {
-        _ZN3paf11SurfaceCLUTC1E9ImageModePvi(this, mode, buf, n);
+        new (this) paf::SurfaceCLUT((ImageMode)mode, buf, n);
     }
 };
 
@@ -520,10 +514,10 @@ extern "C" s32 func_00078B4C(void **a0, Line_78B4C *line, Out_78B4C *out, s32 xO
         if (D_001A5BCC == 0) {
             ((s32 (*)(void *, void *))func_0000C934)(&D_001A5BCC, new Clut_78B4C(2, D_00138940, 16));
         }
-        void *buf = _ZN3paf7Surface4LockEv(tmp.p);
+        void *buf = (void *)((paf::Surface *)tmp.p)->Lock();
         if (buf != 0) {
             sce_paf_private_memset(buf, 0, tmp.p->size40);
-            _ZN3paf7Surface6UnlockEv(tmp.p);
+            ((paf::Surface *)tmp.p)->Unlock();
         }
         s32 curX = xOff + line->offs28[startIdx - line->first1C] + 0x40;
         s32 curY = yOff + 0x40;
@@ -564,7 +558,7 @@ extern "C" s32 func_00078B4C(void **a0, Line_78B4C *line, Out_78B4C *out, s32 xO
         skip_ellip:
         ((s32 (*)(void *, void *))func_0000C8BC)(out, new Surf_78B4C((*(void **)D_00139800), tmp.p->w18, tmp.p->h1C, 4, 2, false, 1));
         if (out->surf != 0) {
-        _ZN3paf7Surface4CopyEiRKNS_12SurfaceRCPtrIS0_EEi(out->surf, 0, &tmp, 0);
+        ((paf::Surface *)out->surf)->Copy(0, *(const paf::SurfaceRCPtr<paf::Surface> *)&tmp, 0);
         out->surf->AttachCLUT((*a0 == 0) ? &D_001A5BC8 : &D_001A5BCC);
         out->f04 = (float)w * st->f14;
         float invW = 1.0f / (float)out->surf->w18;

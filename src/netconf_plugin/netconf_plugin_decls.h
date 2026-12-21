@@ -1615,7 +1615,6 @@ void _Z23netconf_set_apcnf_entryiP23SceUtilityNetParamEntry(void);
 void _Z29netconf_clear_temporary_apcnfv(void);
 void _Z33netconf_set_temporary_apcnf_entryiP23SceUtilityNetParamEntry(void);
 M2C_UNK _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
-M2C_UNK _ZN3paf4View4FindEPKc(M2C_UNK *);
 #if FW_VERSION == 100
 #endif
 #if FW_VERSION == 100
