@@ -3042,12 +3042,6 @@ extern "C" void func_00010768(void) {
 }
 
 #if FW_VERSION == 100
-struct PSJSValueImpl {
-    void DecRef();
-};
-struct psjsname_impl {
-    void DecRef();
-};
 struct PSJSGlobals107FC {
     PSJSValueImpl *v[7];
     psjsname_impl *n[31];

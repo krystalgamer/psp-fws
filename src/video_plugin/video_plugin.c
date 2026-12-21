@@ -2662,7 +2662,6 @@ void func_0000C780(void *, s32);
 void *_ZN3paf9Framework8InstanceEv(void);
 void *_ZN3paf4View4FindEPKc(const char *);
 void _ZN3paf4View18PsjsCompleteResumeEPvS1_S1_b(void *, void *, void *, bool);
-void _ZN8PSJSExec6ResumeEPFvPvS0_S0_bES0_S0_S0_(void *, void (*)(void *, void *, void *, bool), void *, void *, void *);
 void func_0000C38C(void *);
 void func_0000C3CC(void *);
 void func_0000D8C0(void *);
@@ -2701,7 +2700,7 @@ extern "C" s32 func_00002CFC(s32 mode) {
         _ZN3paf8PhAppear12ShadowRenderEv()->SetStyle(6, 3);
         void *view = _ZN3paf4View4FindEPKc(D_00040A4C);
         if (view != 0) {
-            _ZN8PSJSExec6ResumeEPFvPvS0_S0_bES0_S0_S0_((u8 *)view + 0xF0, _ZN3paf4View18PsjsCompleteResumeEPvS1_S1_b, view, 0, 0);
+            ((PSJSExec *)((u8 *)view + 0xF0))->Resume((void (*)(void*, void*, void*, bool))(_ZN3paf4View18PsjsCompleteResumeEPvS1_S1_b), (void *)(view), (void *)(0), (void *)(0));
         }
         ((void (*)(void))func_0000A3EC)();
         switch (mode) {
