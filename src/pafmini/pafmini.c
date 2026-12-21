@@ -3330,13 +3330,13 @@ void func_000055A4(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #if FW_VERSION == 100
-extern "C" void _ZN3paf7PhEventC1Eji(void *, u32, s32);
+extern "C" void ph55(void *, u32, s32) __asm__("_ZN3paf7PhEventC1Eji");
 
 extern "C" s32 func_000055E8(s32 a) {
     s32 *p = (s32 *) *func_0000ED54(a);
     u32 ev[8];
     if (p != 0) {
-        _ZN3paf7PhEventC1Eji(ev, 0x103, (s32) p);
+        ph55(ev, 0x103, (s32) p);
         func_0003ECA4(ev);
         register void *vt __asm__("$3") = &D_000D1940; /* stand-in */
         *(void **) ev = vt;
