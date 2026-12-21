@@ -2818,6 +2818,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_000D82D0);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_001051B8);
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", scePaf_16033F84);
 
 #if FW_VERSION == 100
@@ -2991,5 +2992,6 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006F7E0);
 #endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_001051FC);
+#endif
 
 #endif
