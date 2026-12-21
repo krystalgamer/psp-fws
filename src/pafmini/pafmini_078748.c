@@ -2301,7 +2301,132 @@ extern "C" s32 func_00093D20(u8 *arg0, s32 sel, s32 v, float f) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" const float D_000DA2F0;
+vec4 operator*(const vec4 &a, float f);
+vec4 operator+(const vec4 &a, const vec4 &b);
+
+extern "C" s32 func_00093E78(u8 *arg0, s32 sel, s32 v, const vec4 &vec) {
+    if (v == 0x12) {
+        switch (sel) {
+        case 0: {
+            *(vec4 *) (arg0 + 0xDC0) = vec * *(float *) (arg0 + 0x1554);
+            *(vec4 *) (arg0 + 0xFA0) = vec * *(float *) (arg0 + 0x1558);
+            s32 st;
+            ((s32 (*)(void *, s32, s32 *)) func_0003DEDC)(arg0 + 0x2C0, 0x19, &st);
+            if (st == 3) {
+                vec4 tmp = vec + *(const vec4 *) (arg0 + 0x15D0);
+                (*(s32 (**)(u8 *, s32, s32, const vec4 &)) (*(u8 **) arg0 + 0x48))(arg0, 0xE, 0x12, tmp);
+            }
+            ((s32 (*)(void *, s32, s32 *)) func_0003DEDC)(arg0 + 0x8D0, 0x19, &st);
+            if (st == 3) {
+                vec4 tmp = vec + *(const vec4 *) (arg0 + 0x15E0);
+                (*(s32 (**)(u8 *, s32, s32, const vec4 &)) (*(u8 **) arg0 + 0x48))(arg0, 7, 0x12, tmp);
+            }
+            if (*(s32 *) (arg0 + 0x1534) == 0 && *(u8 *) (arg0 + 0x1530) == 0) {
+                ((paf::PhSPrim *) (arg0 + 0x20))->SetStyle(0x12, *(const vec4 *) (arg0 + 0xFA0));
+                return 0;
+            }
+            break;
+        }
+        case 1:
+            *(vec4 *) (arg0 + 0xE40) = vec * *(float *) (arg0 + 0x1554);
+            *(vec4 *) (arg0 + 0x1020) = vec * *(float *) (arg0 + 0x1558);
+            if (*(s32 *) (arg0 + 0x1534) == 0 && *(u8 *) (arg0 + 0x1530) == 0) {
+                s32 p = *(s32 *) (arg0 + 0xE0);
+                if (p != 0) {
+                    (*(s32 (**)(s32, s32, const vec4 &)) (*(u8 **) p + 0x18))(p, 0x12, *(const vec4 *) (arg0 + 0x1020));
+                    return 0;
+                }
+            }
+            break;
+        case 7:
+            *(vec4 *) (arg0 + 0xE20) = vec * *(float *) (arg0 + 0x1554);
+            *(vec4 *) (arg0 + 0x1000) = vec * *(float *) (arg0 + 0x1558);
+            if (*(s32 *) (arg0 + 0x1534) == 0 && *(u8 *) (arg0 + 0x1530) == 0) {
+                ((paf::PhSPrim *) (arg0 + 0x8D0))->SetStyle(0x12, *(const vec4 *) (arg0 + 0x1000));
+                return 0;
+            }
+            break;
+        case 14:
+            *(vec4 *) (arg0 + 0xE60) = vec * *(float *) (arg0 + 0x1554);
+            *(vec4 *) (arg0 + 0x1040) = vec * *(float *) (arg0 + 0x1558);
+            if (*(s32 *) (arg0 + 0x1534) == 0 && *(u8 *) (arg0 + 0x1530) == 0) {
+                ((paf::PhSPrim *) (arg0 + 0x2C0))->SetStyle(0x12, *(const vec4 *) (arg0 + 0x1040));
+                return 0;
+            }
+            break;
+        }
+    } else if (v == 0x13 && sel == 12) {
+        if (*(s32 *) (arg0 + 0xD50) != 0) {
+            *(vec4 *) (arg0 + 0xF80) = vec;
+            *(vec4 *) (arg0 + 0x11A0) = vec;
+            *(float *) (arg0 + 0xF8C) = *(const float *) &D_000DA2F0;
+            *(float *) (arg0 + 0x11AC) = 0.0f;
+        }
+    } else if (v == 0x10 && sel == 8) {
+        *(vec4 *) (arg0 + 0x15C0) = vec;
+    }
+
+    switch (sel) {
+    case 0: ((paf::PhSPrim *) (arg0 + 0x20))->SetStyle(v, vec); break;
+    case 1:
+        if (*(s32 *) (arg0 + 0xE0) != 0) (*(s32 (**)(s32, s32, const vec4 &)) (**(u8 ***) (arg0 + 0xE0) + 0x18))(*(s32 *) (arg0 + 0xE0), v, vec);
+        break;
+    case 2: ((paf::PhSPrim *) (arg0 + 0xF0))->SetStyle(v, vec); break;
+    case 3:
+        if (*(s32 *) (arg0 + 0x1B0) != 0) (*(s32 (**)(s32, s32, const vec4 &)) (**(u8 ***) (arg0 + 0x1B0) + 0x18))(*(s32 *) (arg0 + 0x1B0), v, vec);
+        break;
+    case 4:
+        if (*(s32 *) (arg0 + 0x280) != 0) ((s32 (*)(s32, s32, const vec4 &)) func_0004A290)(*(s32 *) (arg0 + 0x280), v, vec);
+        break;
+    case 5:
+        if (*(s32 *) (arg0 + 0x284) != 0) ((s32 (*)(s32, s32, const vec4 &)) func_0004A290)(*(s32 *) (arg0 + 0x284), v, vec);
+        break;
+    case 6:
+        if (*(s32 *) (arg0 + 0x288) != 0) ((s32 (*)(s32, s32, const vec4 &)) func_0004A290)(*(s32 *) (arg0 + 0x288), v, vec);
+        break;
+    case 7: ((paf::PhSPrim *) (arg0 + 0x8D0))->SetStyle(v, vec); break;
+    case 8: ((paf::PhSPrim *) (arg0 + 0x1C0))->SetStyle(v, vec); break;
+    case 9: ((paf::PhSPrim *) (arg0 + 0x750))->SetStyle(v, vec); break;
+    case 10: ((paf::PhSPrim *) (arg0 + 0xC90))->SetStyle(v, vec); break;
+    case 11: ((paf::PhSPrim *) (arg0 + 0x810))->SetStyle(v, vec); break;
+    case 12:
+        if (*(s32 *) (arg0 + 0xD50) != 0) (*(s32 (**)(s32, s32, const vec4 &)) (**(u8 ***) (arg0 + 0xD50) + 0x18))(*(s32 *) (arg0 + 0xD50), v, vec);
+        break;
+    case 13:
+        if (*(s32 *) (arg0 + 0xD54) != 0) (*(s32 (**)(s32, s32, const vec4 &)) (**(u8 ***) (arg0 + 0xD54) + 0x18))(*(s32 *) (arg0 + 0xD54), v, vec);
+        break;
+    case 14: ((paf::PhSPrim *) (arg0 + 0x2C0))->SetStyle(v, vec); break;
+    case 15: ((paf::PhSPrim *) (arg0 + 0x680))->SetStyle(v, vec); break;
+    case 16:
+        if (*(s32 *) (arg0 + 0x740) != 0) (*(s32 (**)(s32, s32, const vec4 &)) (**(u8 ***) (arg0 + 0x740) + 0x18))(*(s32 *) (arg0 + 0x740), v, vec);
+        break;
+    case 17:
+        if (*(s32 *) (arg0 + 0xD58) != 0) (*(s32 (**)(s32, s32, const vec4 &)) (**(u8 ***) (arg0 + 0xD58) + 0x18))(*(s32 *) (arg0 + 0xD58), v, vec);
+        break;
+    case 18:
+        if (*(s32 *) (arg0 + 0xD5C) != 0) (*(s32 (**)(s32, s32, const vec4 &)) (**(u8 ***) (arg0 + 0xD5C) + 0x18))(*(s32 *) (arg0 + 0xD5C), v, vec);
+        break;
+    case 19:
+        if (*(s32 *) (arg0 + 0xD60) != 0) (*(s32 (**)(s32, s32, const vec4 &)) (**(u8 ***) (arg0 + 0xD60) + 0x18))(*(s32 *) (arg0 + 0xD60), v, vec);
+        break;
+    case 20:
+        if (*(s32 *) (arg0 + 0xD64) != 0) (*(s32 (**)(s32, s32, const vec4 &)) (**(u8 ***) (arg0 + 0xD64) + 0x18))(*(s32 *) (arg0 + 0xD64), v, vec);
+        break;
+    case 21:
+        if (*(s32 *) (arg0 + 0xD68) != 0) (*(s32 (**)(s32, s32, const vec4 &)) (**(u8 ***) (arg0 + 0xD68) + 0x18))(*(s32 *) (arg0 + 0xD68), v, vec);
+        break;
+    case 22:
+        if (*(s32 *) (arg0 + 0xD6C) != 0) (*(s32 (**)(s32, s32, const vec4 &)) (**(u8 ***) (arg0 + 0xD6C) + 0x18))(*(s32 *) (arg0 + 0xD6C), v, vec);
+        break;
+    default: return (*(s32 (**)(u8 *, s32, s32, const vec4 &)) (*(u8 **) arg0 + 0x28))(arg0, sel, v, vec);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00093E78);
+#endif
 
 extern "C" s32 func_0009439C(u8 *arg0, s32 sel, s32 v, bool w) {
     switch (sel) {
