@@ -108,7 +108,27 @@ int paf::Image::SetClip(const paf::ImageRect &r) {
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0371AC_t", _ZN3paf5Image10SetSubRectERKNS_9ImageRectE);
+int paf::Image::SetSubRect(const paf::ImageRect &r) {
+    if (format == 0) goto fail;
+    if (format == 4) goto fail;
+    if (format != 2) return 0;
+    {
+        paf::ImageRect_sc sub;
+        paf::ImageExtent ext = GetOriginalExtent();
+        sub.pos.x = 0;
+        sub.pos.y = 0;
+        sub.ext.w = ext.w;
+        sub.ext.h = ext.h;
+        if (paf::Intersect_sc(sub, *(const paf::ImageRect_sc *)&r)) {
+            *(paf::ImageRect_sc *)&subRect = sub;
+            goto ok;
+        }
+    }
+fail:
+    return 0;
+ok:
+    return 1;
+}
 
 s32 paf::Image::Copy() {
     s32 arg0 = (s32) this;
