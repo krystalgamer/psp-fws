@@ -2441,7 +2441,87 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00007B90);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00007BF0);
+extern const char D_000229E4[];
+extern const char D_00030604[];
+
+struct VWAlloc7BF0 {
+    ~VWAlloc7BF0() {}
+};
+
+struct WStr7BF0 {
+    u16 *buf;
+    s32 len;
+    VWAlloc7BF0 alloc;
+    WStr7BF0(const VWAlloc7BF0 &a = VWAlloc7BF0()) : alloc(a) {
+        buf = (u16 *) &PRX_ZERO_W;
+        len = 0;
+    }
+    WStr7BF0(const WStr7BF0 &o) {
+        buf = (u16 *) &PRX_ZERO_W;
+        len = 0;
+        ((Str_000038CC *) this)->Set(*(const Str_000038CC *) &o);
+    }
+    ~WStr7BF0() { ((Str_000038CC *) this)->~Str_000038CC(); }
+    WStr7BF0 &operator=(const WStr7BF0 &o) {
+        ((Str_000038CC *) this)->Set(*(const Str_000038CC *) &o);
+        return *this;
+    }
+    WStr7BF0 &Append(const WStr7BF0 &b) {
+        return *(WStr7BF0 *) _ZN5VWStr6AppendEPKti(this, b.buf, b.len);
+    }
+};
+
+struct Parent7BF0 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14();
+    virtual s32 v18();
+};
+
+struct Item7BF0 {
+    virtual void v0(); virtual void v4();
+    virtual Str_0000389C GetName();
+    virtual void vC();
+    virtual s32 v10();
+    u8 pad[0xC];
+    Parent7BF0 *parent10;
+};
+
+struct Self7BF0 {
+    s32 unk0;
+    Item7BF0 *item4;
+    u8 pad[0x15];
+    u8 unk1D;
+};
+
+static inline WStr7BF0 operator+(const WStr7BF0 &a, const WStr7BF0 &b) {
+    return WStr7BF0(a).Append(b);
+}
+
+static inline WStr7BF0 DateStr7BF0(Item7BF0 *it) {
+    return ((WStr7BF0 (*)(Quad)) func_000205C0)(func_0001A6C8(it));
+}
+
+extern "C" void func_00007BF0(void *self_) {
+    Self7BF0 *self = (Self7BF0 *) self_;
+    if (self->unk1D == 0 || self->item4 == 0) return;
+
+    WStr7BF0 s1;
+    WStr7BF0 s2;
+    s32 type = self->item4->v10();
+    if (__builtin_expect(type == 0 && self->item4->parent10 != 0, 1)) {
+        Item7BF0 *it = self->item4;
+        s1 = ((WStr7BF0 (*)(const char *const *)) func_000101C4)((const char *const *) &it->GetName().buf);
+        s32 idx = func_0001C4F4((s32) it) + 1;
+        s32 total = it->parent10->v18();
+        char buf[16];
+        sce_paf_private_sprintf(buf, D_000229E4, idx, total);
+        s2 = ((WStr7BF0 (*)(const char *const *)) func_000101C4)((const char *const *) &Str_0000389C(buf).buf) + DateStr7BF0(it);
+    } else if (type == 1) {
+        s1 = ((WStr7BF0 (*)(PhNamedFile *)) func_0000F110)((PhNamedFile *) self->item4);
+    }
+
+    sceVshCommonGui_D4353F96(((paf::View *) D_00031B30)->GetTexture(D_00030604), s1.buf, s2.buf);
+}
 #endif
 
 #if FW_VERSION >= 150
