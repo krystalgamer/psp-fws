@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
 #include "common.h"
 #include "paf_decls.h"
 
@@ -78,7 +79,7 @@ void func_000C961C();
 void func_000C9694();
 void func_001252D0();
 void func_0012549C();
-void func_000C9040();
+extern "C" s32 func_000C9040(void *);
 void func_00124DD0();
 void func_000C9190();
 }
@@ -168,7 +169,80 @@ extern "C" s32 func_000C8ED4(void *ctx_v, void *ops_v) {
     return 0;
 }
 
+#if FW_VERSION == 100
+union PtrS16_C9040 { u8 *p; s16 h; };
+struct Buf_C9040 {
+    s16 f00[5];
+    s16 f0A;
+    PtrS16_C9040 f0C;
+    s16 f10;
+    s16 pad12;
+    PtrS16_C9040 f14;
+    s16 f18;
+    s16 pad1A;
+    u8 *f1C;
+    s16 f20;
+    s16 pad22;
+    PtrS16_C9040 f24;
+    s16 f28;
+    s16 pad2A;
+    Buf_C9040 *f2C;
+    s16 f30[9];
+    s16 f42;
+};
+struct Ctx_C9040 {
+    u8 pad00[0xCC];
+    void *(*alloc)(void *, s32);
+    u8 padD0[0xCE4];
+    Buf_C9040 *fDB4;
+    s32 fDB8;
+};
+extern "C" void func_000C9AA0(void *);
+extern "C" s32 func_000C9040(void *ctx_v) {
+    Ctx_C9040 *ctx = (Ctx_C9040 *)ctx_v;
+    Buf_C9040 *p;
+    if (D_001A7EE0 == 0) {
+        D_001A7EE0 = (struct Unk_D_001A7EE0 *)ctx;
+    }
+    p = (Buf_C9040 *)ctx->alloc(ctx, 0x3C8);
+    ctx->fDB4 = p;
+    if (p != 0) goto ok;
+    ctx->fDB8 = 0;
+    return 1;
+ok:
+    p->f2C = 0;
+    ctx->fDB8 = 0x3C8;
+    s16 *q = (s16 *)ctx->fDB4;
+    p->f1C = (u8 *)p + 0x44;
+    p->f0C.p = (u8 *)p + 0x144;
+    p->f14.p = (u8 *)p + 0x2C4;
+    p->f24.p = (u8 *)p + 0x244;
+    q[0x42 / 2] = 0;
+    p->f0A = 0;
+    p->f10 = 0;
+    p->f20 = 0;
+    p->f00[0] = 0;
+    p->f00[1] = 0;
+    p->f00[2] = 0;
+    p->f00[3] = 0;
+    p->f00[4] = 0;
+    p->f28 = 0;
+    p->f18 = 0;
+    q[0x32 / 2] = 0;
+    q[0x34 / 2] = 0;
+    q[0x36 / 2] = 0;
+    q[0x38 / 2] = 0;
+    q[0x3A / 2] = 0;
+    q[0x3C / 2] = 0;
+    q[0x3E / 2] = 0;
+    q[0x40 / 2] = 0;
+    q[0x30 / 2] = 0;
+    func_000C9AA0(ctx);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000C9040);
+#endif
 #endif
 
 #if FW_VERSION == 282

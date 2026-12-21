@@ -705,7 +705,33 @@ s32 *func_00011028(void) {
     return &D_000FDB38;
 }
 
+#if FW_VERSION == 100
+static inline bool eq_11034(const psjsname &a, const psjsname &b) {
+    return *(const int *)&a == *(const int *)&b;
+}
+extern "C" int func_00011034(char *p, const psjsname &n, PSJSValue *out) {
+    char *tbl = *(char **)(p + 0x1C);
+    if (eq_11034(n, *(const psjsname *)(tbl + 0x170))) {
+        if (out) *out = *(PSJSValue *)(p + 0x24);
+        return 1;
+    }
+    if (eq_11034(n, *(const psjsname *)(tbl + 0x174))) {
+        if (out) *out = *(PSJSValue *)(p + 0x28);
+        return 1;
+    }
+    if (eq_11034(n, *(const psjsname *)(tbl + 0x178))) {
+        if (out) *out = *(PSJSValue *)(p + 0x30);
+        return 1;
+    }
+    if (eq_11034(n, *(const psjsname *)(tbl + 0x17C))) {
+        if (out) *out = *(PSJSValue *)(p + 0x2C);
+        return 1;
+    }
+    return ((PSJSObject *)p)->PSJSObject::GetAttr(n, out);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00011034);
+#endif
 
 extern "C" void func_000110C0(int *p, int *n, void *v);
 
@@ -4476,7 +4502,9 @@ PSJSValueImpl *PSJS_BuildValueImpl_Error(PSJSContext const &ctx, PSJS_EXCEPTION_
     return r;
 }
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/pafmini_00FB08", D_000FE2FC);
+#endif
 
 extern "C" void func_0001B4D0(PSJSContext const &ctx, int x, u8 f);
 
@@ -4562,6 +4590,7 @@ s32 *func_0001B6FC(void) {
     return &D_000FE970;
 }
 
+#if FW_VERSION != 100
 #if FW_VERSION == 100
 struct Vec_1B708 {
     s32 *data;
@@ -9546,4 +9575,6 @@ extern "C" void func_0002C278(RbTree_2C278 *tree, RbNode_2C278 *x, RbNode_2C278 
         x->color = 0;
     }
 }
+#endif
+
 #endif

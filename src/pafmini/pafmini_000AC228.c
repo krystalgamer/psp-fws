@@ -2124,7 +2124,7 @@ void func_000AEB68();
 void func_000AEBE0();
 void func_00096C4C();
 void func_00096E18();
-void func_000AE58C();
+extern "C" s32 func_000AE58C(void *);
 void func_0009674C();
 void func_000AE6DC();
 }
@@ -2214,7 +2214,80 @@ extern "C" s32 func_000AE420(void *ctx_v, void *ops_v) {
     return 0;
 }
 
+#if FW_VERSION == 100
+union PtrS16_AE58C { u8 *p; s16 h; };
+struct Buf_AE58C {
+    s16 f00[5];
+    s16 f0A;
+    PtrS16_AE58C f0C;
+    s16 f10;
+    s16 pad12;
+    PtrS16_AE58C f14;
+    s16 f18;
+    s16 pad1A;
+    u8 *f1C;
+    s16 f20;
+    s16 pad22;
+    PtrS16_AE58C f24;
+    s16 f28;
+    s16 pad2A;
+    Buf_AE58C *f2C;
+    s16 f30[9];
+    s16 f42;
+};
+struct Ctx_AE58C {
+    u8 pad00[0xCC];
+    void *(*alloc)(void *, s32);
+    u8 padD0[0xCE4];
+    Buf_AE58C *fDB4;
+    s32 fDB8;
+};
+extern "C" void func_000AEFEC(void *);
+extern "C" s32 func_000AE58C(void *ctx_v) {
+    Ctx_AE58C *ctx = (Ctx_AE58C *)ctx_v;
+    Buf_AE58C *p;
+    if (D_000E2220 == 0) {
+        D_000E2220 = (struct Unk_D_000E2220 *)ctx;
+    }
+    p = (Buf_AE58C *)ctx->alloc(ctx, 0x3C8);
+    ctx->fDB4 = p;
+    if (p != 0) goto ok;
+    ctx->fDB8 = 0;
+    return 1;
+ok:
+    p->f2C = 0;
+    ctx->fDB8 = 0x3C8;
+    s16 *q = (s16 *)ctx->fDB4;
+    p->f1C = (u8 *)p + 0x44;
+    p->f0C.p = (u8 *)p + 0x144;
+    p->f14.p = (u8 *)p + 0x2C4;
+    p->f24.p = (u8 *)p + 0x244;
+    q[0x42 / 2] = 0;
+    p->f0A = 0;
+    p->f10 = 0;
+    p->f20 = 0;
+    p->f00[0] = 0;
+    p->f00[1] = 0;
+    p->f00[2] = 0;
+    p->f00[3] = 0;
+    p->f00[4] = 0;
+    p->f28 = 0;
+    p->f18 = 0;
+    q[0x32 / 2] = 0;
+    q[0x34 / 2] = 0;
+    q[0x36 / 2] = 0;
+    q[0x38 / 2] = 0;
+    q[0x3A / 2] = 0;
+    q[0x3C / 2] = 0;
+    q[0x3E / 2] = 0;
+    q[0x40 / 2] = 0;
+    q[0x30 / 2] = 0;
+    func_000AEFEC(ctx);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AE58C);
+#endif
 #endif
 
 #if FW_VERSION == 282
