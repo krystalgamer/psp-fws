@@ -8,6 +8,19 @@
 /* 1.00: one object from func_000B94C8 to the 1188C8 unit (the former units paf_117408/paf_1175E0 are merged in) */
 #if FW_VERSION == 100
 struct FontEnt_B94C8;
+struct ItemA8_BE8A4 { u32 w[0xA8 / 4]; };
+extern "C" {
+extern u8 D_00138BB0[];
+extern const float D_001316B8;
+char *sce_paf_private_strncat(char *, const char *, u32);
+s32 func_000BE5A0(void *, u32, u32 *, u32 *);
+s32 func_000B98DC(u8 *, s32 *);
+s32 func_000B993C(u8 *, u8 *, s32);
+}
+#endif
+#if FW_VERSION != 100
+#if FW_VERSION == 100
+struct FontEnt_B94C8;
 extern "C" {
 extern u8 D_00138BB0[];
 extern const float D_001316B8;
@@ -248,6 +261,7 @@ INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B993C);
 #endif
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_0011744C);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B9A44);
+#endif
 #if FW_VERSION == 100
 struct FontStyle_B9D98 {
     float f00;
@@ -883,6 +897,7 @@ extern "C" s32 func_000BAC4C(ObjBA8C0 *o, u16 id, ParBA8C0 *p, s32 x, s32 y, s32
     return ret;
 }
 INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_001314E8);
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_001314EC);
 INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_00131500);
 INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_00131514);
@@ -911,6 +926,7 @@ INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_00131640);
 INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_0013165C);
 #if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_00131668);
+#endif
 #endif
 #if FW_VERSION == 100
 extern "C" s32 func_000BE488(float, float);
@@ -1171,7 +1187,252 @@ u8 *func_000BB35C(u8 *self, s32 idx, s32 *out) {
     }
     return *(u8 **)(self + 0x44) + idx * 0xA8 + 0x60;
 }
+#if FW_VERSION == 100
+struct FontHandle_BB3E0 {
+    u32 f00;
+    u32 f04;
+    void *memAddr08;
+};
+
+struct FontSlot_BB3E0 {
+    char name00[0x40];
+    s32 mode40;
+    s32 fontIdx44;
+    void *lib48;
+    u8 used4C;
+    u8 refCnt4D;
+    u8 f4E;
+    u8 pad4F;
+    FontHandle_BB3E0 *handle50;
+    u32 f54;
+    u8 pad58[8];
+    u16 h60;
+    u8 pad62[0x1E0 - 0x62];
+    u32 f1E0[8];
+};
+
+struct FontLib_BB3E0 {
+    u32 f00;
+    s32 maxFonts04;
+    u8 pad08[0x28];
+    FontSlot_BB3E0 *slots30;
+    u16 numOpen34;
+    u16 numOpen36;
+};
+
+struct S_BB818;
+struct Slot_BBD04;
+struct Slot_BC098;
+struct Lib_BECB0;
+extern "C" {
+s32 func_000BB818(S_BB818 *);
+s32 func_000BBD04(Slot_BBD04 *);
+s32 func_000BC098(Slot_BC098 *);
+void *func_000BECB0(Lib_BECB0 *, u32, const char *, void *, u32, s32 *);
+}
+
+extern "C" void *func_000BB3E0(void *lib_, s32 fontIdx, s32 fileName_, void *memAddr, void *memSize_, s32 mode, u32 *outErr) {
+    FontLib_BB3E0 *lib = (FontLib_BB3E0 *)lib_;
+    const char *fileName = (const char *)fileName_;
+    u32 memSize = (u32)memSize_;
+    char pathBuf[0x80];
+    FontSlot_BB3E0 *slot = 0;
+
+    *outErr = 0;
+    if ((u32)lib->numOpen34 >= (u32)lib->maxFonts04) {
+        *outErr = 0x80460009;
+        return 0;
+    }
+
+    switch (mode) {
+    case 4:
+        if (memAddr == 0 || memSize == 0) {
+            *outErr = 0x80460003;
+            return 0;
+        }
+        break;
+    case 2:
+    case 3:
+        if (fileName == 0) {
+            *outErr = 0x80460003;
+            return 0;
+        }
+        break;
+    case 0:
+    case 1:
+    default:
+        if (fontIdx < 0) {
+            *outErr = 0x80460003;
+            return 0;
+        }
+        if (fontIdx >= func_000B98DC((u8 *)lib, (s32 *)outErr)) {
+            if (*outErr == 0) {
+                *outErr = 0x80460003;
+            }
+            return 0;
+        }
+        break;
+    }
+
+    if (*outErr != 0) {
+        return 0;
+    }
+
+    for (s32 i = 0; i < lib->maxFonts04; i++) {
+        if (lib->slots30[i].used4C == 0) continue;
+            if (mode != lib->slots30[i].mode40) continue;
+            { {
+                s32 matched = 0;
+                switch (mode) {
+                case 4:
+                    if (lib->slots30[i].handle50->memAddr08 == memAddr) matched = 1;
+                    break;
+                case 2:
+                case 3:
+                    if (sce_paf_private_strncmp(fileName, lib->slots30[i].name00, 0x40) == 0) matched = 1;
+                    break;
+                case 0:
+                case 1:
+                default:
+                    if (fontIdx == lib->slots30[i].fontIdx44) matched = 1;
+                    break;
+                }
+                if (matched) {
+                    if (lib->slots30[i].refCnt4D != 0xFF) {
+                        lib->slots30[i].refCnt4D++;
+                        return &lib->slots30[i];
+                    }
+                }
+            }
+        }
+    }
+
+    for (s32 i = 0; i < lib->maxFonts04; i++) {
+        if (lib->slots30[i].used4C == 0) {
+            slot = &lib->slots30[i];
+            break;
+        }
+    }
+    if (slot == 0) {
+        *outErr = 0x80460009;
+        return 0;
+    }
+
+    switch (mode) {
+    case 2:
+    case 3:
+        sce_paf_private_strncpy(pathBuf, fileName, 0x40);
+        break;
+    case 4:
+        break;
+    case 0:
+    case 1:
+    default: {
+        u32 len1 = (u32)sce_paf_private_strlen((const char *)D_00138BB0);
+        u32 len2 = (u32)sce_paf_private_strlen((const char *)func_000BB35C((u8 *)lib, fontIdx, (s32 *)outErr));
+        if (len1 + len2 >= 0x40) {
+            *outErr = 0x80460004;
+            return 0;
+        }
+        if (*outErr != 0) return 0;
+        sce_paf_private_strncpy(pathBuf, (const char *)D_00138BB0, 0x3F);
+        pathBuf[0x7F] = 0;
+        sce_paf_private_strncat(pathBuf, (const char *)func_000BB35C((u8 *)lib, fontIdx, (s32 *)outErr), 0x3F);
+        if (*outErr != 0) return 0;
+        break;
+    }
+    }
+
+    pathBuf[0x7F] = 0;
+    FontHandle_BB3E0 *h = ((FontHandle_BB3E0 *(*)(void *, s32, char *, void *, u32, u32 *))func_000BECB0)(lib, mode, pathBuf, memAddr, memSize, outErr);
+    if (*outErr != 0) {
+        *outErr = 0x80460005;
+        return 0;
+    }
+
+    slot->mode40 = mode;
+    switch (mode) {
+    case 2:
+    case 3:
+        sce_paf_private_strncpy(slot->name00, fileName, 0x40);
+        slot->fontIdx44 = 0;
+        break;
+    case 4:
+        slot->name00[0] = 0;
+        slot->fontIdx44 = 0;
+        break;
+    case 0:
+    case 1:
+        slot->name00[0] = 0;
+        slot->fontIdx44 = fontIdx;
+        break;
+    default:
+        slot->name00[0] = 0;
+        slot->fontIdx44 = fontIdx;
+        break;
+    }
+
+    slot->handle50 = h;
+    slot->lib48 = lib;
+    slot->f54 = 0;
+    slot->f4E = 0;
+    slot->f1E0[0] = 0;
+    slot->f1E0[1] = 0;
+    slot->f1E0[2] = 0;
+    slot->f1E0[3] = 0;
+    slot->f1E0[4] = 0;
+    slot->f1E0[5] = 0;
+    slot->f1E0[6] = 0;
+    slot->f1E0[7] = 0;
+
+    u32 err = ((u32 (*)(void *))func_000BB818)(slot);
+    if (err != 0) {
+        *outErr = err;
+        return 0;
+    }
+    slot->f54 = slot->h60;
+    err = ((u32 (*)(void *))func_000BBD04)(slot);
+    if (err != 0) {
+        *outErr = err;
+        return 0;
+    }
+    err = ((u32 (*)(void *))func_000BC098)(slot);
+    if (err != 0) {
+        *outErr = err;
+        return 0;
+    }
+    slot->used4C = 1;
+    slot->refCnt4D++;
+    slot->f4E = 1;
+    lib->numOpen36++;
+    return slot;
+}
+
+INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_0013153C);
+INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_00131548);
+INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_00131554);
+INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_0013156C);
+INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_00131578);
+INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_00131584);
+INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_0013158C);
+INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_00131594);
+INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_001315A4);
+INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_001315B4);
+INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_001315BC);
+INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_001315C8);
+INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_001315D0);
+INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_001315DC);
+INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_001315EC);
+INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_001315F8);
+INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_00131608);
+INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_00131614);
+INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_00131620);
+INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_00131634);
+INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_00131640);
+INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_0013165C);
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BB3E0);
+#endif
 #if FW_VERSION == 100
 struct Cb44C8;
 struct S_BB818 { u8 pad[0x40]; u32 f40; s32 f44; Cb44C8 *f48; s32 f4C; s32 f50; s32 f54; u8 f58[0x188]; };
@@ -3193,6 +3454,9 @@ INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_001316A4);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BF0B4);
 #endif
 INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_001316B8);
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_001316BC);
+#endif
 #if FW_VERSION == 100
 struct Evf_BF170 {
     s32 &f0;
