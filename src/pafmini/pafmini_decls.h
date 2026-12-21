@@ -5548,12 +5548,16 @@ void func_00000960(struct Unk_func_00000960_0 *arg0);
 void func_0000102C(struct Unk_D_000E15A8 *, void *, void (*)(char const *));
 s32 func_00001118(struct Unk_func_00001118_0 *arg0);
 s32 func_0000122C(struct Unk_func_0000122C_0 *arg0);
+#if FW_VERSION != 100
 s32 func_000014E4(s32, s32, s32);
+#endif
 s32 func_000014EC(s32, s32, s32, s32);
 s32 func_000015AC(s32, s32, s32, s32);
 s32 func_00001600(s32, s32);
 M2C_UNK func_000016C0(s32, s32);
+#if FW_VERSION != 100
 s32 func_00001790(s32, s32);
+#endif
 void func_00001A4C(struct Unk_D_000E15A8 *, void *, int);
 void func_00001CE0(void *arg0, void *arg1);
 void func_000021EC(void **arg0, void *arg1);

@@ -524,7 +524,63 @@ extern "C" void func_00000E94(s32 *a0, s32 *a1) {
 INCLUDE_ASM("nonmatchings/paf", func_00000E94);
 #endif
 
+#if FW_VERSION == 100
+struct It_Run {
+    void **p;
+    It_Run() {}
+    It_Run(void **p_) : p(p_) {}
+    ~It_Run() {}
+    inline void *&operator*() const { return *p; }
+    inline It_Run operator++(int) { It_Run t = *this; p++; return t; }
+    inline bool operator!=(const It_Run &o) const { return p != o.p; }
+};
+
+struct Slot_Run {
+    s32 active;
+    s32 f4;
+    s32 f8;
+};
+
+struct Fw_Run {
+    void **data;
+    u32 size;
+    u8 pad08[0x28 - 0x08];
+    Slot_Run slots[8];
+    inline It_Run begin() { return It_Run(data); }
+    inline It_Run end() { return It_Run(data + size); }
+};
+
+struct ViewNodeHolder;
+extern "C" {
+void func_000094E4(ViewNodeHolder *, float);
+s32 func_000B8888(s32 *, float);
+void func_000B8F94(float, s32 *);
+void func_000CCE94(float);
+s32 func_0011EBC8(s32);
+}
+
+int paf::Framework::Run(int t) {
+    Fw_Run *self = (Fw_Run *)this;
+    ((s32 (*)(void))func_000B7CAC)();
+    for (It_Run it = self->begin(); it != self->end(); it++) {
+        ((void (*)(void *, float))func_000094E4)(*it, (float)t);
+    }
+    s32 tmp = -1;
+    func_000B8888(&tmp, (float)t);
+    func_000B8F94((float)t, &tmp);
+    func_000CCE94((float)t);
+    for (s32 i = 0; i < 8; i++) {
+        if (self->slots[i].active != 0) {
+            if (func_0011EBC8(i) == 0) {
+                self->slots[i].active = 0;
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf9Framework3RunEi);
+#endif
 
 int paf::Framework::Begin(int t) {
     func_000CCE8C((float) t);
@@ -536,7 +592,62 @@ int paf::Framework::End(int t) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct DispLock_10AC {
+    s32 state;
+    inline DispLock_10AC() : state(sceKernelSuspendDispatchThread()) {}
+    inline ~DispLock_10AC() { sceKernelResumeDispatchThread(state); }
+};
+
+struct Str_10AC {
+    void *ptr;
+    u32 len;
+    u32 cap;
+    inline Str_10AC(const Str_10AC &o) : ptr(&D_001ABCF0), len(0) {
+        ((Str_10AC *(*)(Str_10AC *, const Str_10AC *))func_00002AE4)(this, &o);
+    }
+};
+
+struct Sub40_10AC {
+    u8 d[0x0C];
+    inline Sub40_10AC(const Sub40_10AC &o) {
+        ((void (*)(void *, const void *))func_00001BE0)(this, &o);
+    }
+};
+
+struct Param_10AC {
+    Str_10AC s0;
+    Str_10AC s1;
+    s32 f18, f1C, f20;
+    Str_10AC s2;
+    s32 f30, f34, f38, f3C;
+    Sub40_10AC sub40;
+    s32 f4C;
+};
+
+struct JobArg_10AC {
+    void *self;
+    void *unk4;
+    Param_10AC *param;
+    void *cb;
+};
+
+extern "C" void InputDevice_PspPad_Lock(void);
+extern "C" void Job_Start(s32, void *, void *, s32, s32, void *);
+
+extern "C" void func_000010AC(void *self, const Param_10AC *param, void *cb) {
+    DispLock_10AC lock;
+    InputDevice_PspPad_Lock();
+    JobArg_10AC *arg = (JobArg_10AC *)::operator new(0x10);
+    arg->self = self;
+    arg->unk4 = 0;
+    arg->param = new Param_10AC(*param);
+    arg->cb = cb;
+    ((s32 (*)(s32, void *, void *, s32, s32, void *))Job_Start)(0, (void *)func_00000CE0, arg, -1, -1, (void *)func_00000D28);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_000010AC);
+#endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_00001114);
@@ -607,7 +718,49 @@ INCLUDE_ASM("nonmatchings/paf", func_00001174);
 INCLUDE_ASM("nonmatchings/paf", func_00001288);
 #endif
 
-#if FW_VERSION < 260 || FW_VERSION == 282
+#if FW_VERSION == 100
+struct Item_1358 {
+    s32 unk0;
+    const char *name;
+};
+
+struct It_1358 {
+    Item_1358 **p;
+    It_1358() {}
+    It_1358(Item_1358 **p_) : p(p_) {}
+    ~It_1358() {}
+    inline Item_1358 *&operator*() const { return *p; }
+    inline It_1358 operator++(int) { It_1358 t = *this; p++; return t; }
+    inline bool operator!=(const It_1358 &o) const { return p != o.p; }
+};
+
+struct Vec_1358 {
+    Item_1358 **data;
+    u32 size;
+    inline It_1358 begin() { return It_1358(data); }
+    inline It_1358 end() { return It_1358(data + size); }
+};
+
+static inline bool fast_streq_1358(const char *a, const char *b) {
+    bool r = false;
+    if (a[0] == b[0]) {
+        if (sce_paf_private_strcmp(a, b) == 0) {
+            r = true;
+        }
+    }
+    return r != 0;
+}
+
+extern "C" Item_1358 *func_00001358(Vec_1358 *vec, const char *name) {
+    DispLock_10AC lock;
+    for (It_1358 it = vec->begin(); it != vec->end(); it++) {
+        if (fast_streq_1358(name, (*it)->name)) {
+            return *it;
+        }
+    }
+    return 0;
+}
+#elif FW_VERSION < 260 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf", func_00001358);
 #endif
 
@@ -1606,7 +1759,11 @@ INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View9InitParamC1Ev);
 #endif
 
 void paf::View::Load(const paf::View::InitParam &param, void (*cb)(paf::View *)) {
+#if FW_VERSION == 100
+    func_000010AC(D_001A4E1C, (const Param_10AC *) &param, (void *) cb);
+#else
     func_000010AC(D_001A4E1C, (s32) &param, (s32) cb);
+#endif
 }
 
 #if FW_VERSION < 260
@@ -1635,7 +1792,11 @@ INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View6UnloadEPKcPFvS2_E);
 #endif
 
 int paf::View::Find(char const *name) {
+#if FW_VERSION == 100
+    return (int) func_00001358((Vec_1358 *) D_001A4E1C, name);
+#else
     return func_00001358((s32) D_001A4E1C, (s32) name);
+#endif
 }
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
