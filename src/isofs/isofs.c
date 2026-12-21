@@ -3045,7 +3045,116 @@ INCLUDE_ASM("nonmatchings/isofs", func_00005440);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 isofs_mount(SceIoIob *iob, const char *fs, const char *blockDev, s32 mode, void *arg, s32 argLen) {
+    u32 req[8];
+    s32 ret;
+    s32 startMode;
+    s32 unitNum;
+    volatile IsofsUnit *unit;
+    s32 devIdx;
+    IsofsBlkDevData *blkDev;
+
+    unitNum = 0;
+    ret = 0;
+    isofsAssert(iob != NULL, D_00006200, "isofs_mount", 0x1B1);
+    isofsAssert(fs != NULL, D_00006200, "isofs_mount", 0x1B2);
+    isofsAssert(blockDev != NULL, D_00006200, "isofs_mount", 0x1B3);
+    ret = sceKernelWaitSema(g_isofsMgr.semaId, 1, NULL);
+    if (ret < 0) {
+        return ret;
+    }
+    if (iob == NULL || blockDev == NULL || fs == NULL) {
+        ret = 0x80010016;
+        goto out_unlock;
+    }
+    if (iob->i_unit < 0) {
+        ret = 0x8001B002;
+        goto out_unlock;
+    }
+    if (arg != NULL && argLen >= 4) {
+        startMode = *(s32 *)arg;
+    } else {
+        startMode = 2;
+    }
+    unit = (volatile IsofsUnit *)sceIsofsGetFileSystem(iob->i_unit);
+    ret = func_00004024((IsofsUnit *)unit, iob->i_unit);
+    if (ret != 0) {
+        goto out_unlock;
+    }
+    ret = func_0000664C(mode);
+    if (ret != 0) {
+        goto out_unlock;
+    }
+    devIdx = sceBLKInvalidateDeviceName(blockDev);
+    if (devIdx < 0) {
+        ret = devIdx;
+        goto out_unlock;
+    }
+    unitNum = sceBLKGetUnitNum(blockDev);
+    if (unitNum < 0) {
+        ret = unitNum;
+        goto out_unlock;
+    }
+    blkDev = sceBLKGetDeviceData(blockDev, unitNum, &ret);
+    if (blkDev == NULL) {
+        goto out_unlock;
+    }
+    unit->unitNum = iob->i_unit;
+    unit->unk44 = devIdx;
+    unit->blkDev = blkDev;
+    unit->mountFlags |= 0x10;
+    memcpy((void *)unit->blockDev, blockDev, strlen(blockDev));
+    if (strlen(blockDev) >= 0x20) {
+        ret = 0x80010024;
+        goto out_unlock;
+    }
+    unit->blockDev[strlen(blockDev)] = '\0';
+    if (startMode == 2) {
+        ret = sceBLKStart(blockDev, unitNum, &startMode, 4, &unitNum, 4);
+        if (ret != 0) {
+            goto err_release;
+        }
+        if (g_isofsMgr.driveType == 2) {
+            func_000050CC((void *)unit);
+        }
+        req[0] = 1;
+        req[1] = 1;
+        ret = isofs_get_pvd(blkDev, blockDev, iob->i_unit, req);
+        if (ret != 0) {
+            goto err_release;
+        }
+        ret = isofs_get_umdpfi(blkDev, blockDev, iob->i_unit);
+        if (ret != 0) {
+            goto err_release;
+        }
+        req[0] = 1;
+        req[1] = 1;
+        ret = sceIsofsGetPathTable((IsofsUnit *)unit, req);
+        if (ret != 0) {
+            goto err_release;
+        }
+        unit->mountState = 2;
+    } else {
+        unit->mountState = 1;
+        ret = 0;
+    }
+    ret = func_00007FC0((s32)unit);
+    if (ret != 0) {
+        func_00000494((IsofsUnit *)unit, g_isofsMgr.maxFiles);
+        goto err_release;
+    }
+    ret = sceKernelSignalSema(g_isofsMgr.semaId, 1);
+    return ret;
+err_release:
+    isofs_release_blkdev((char *)unit->blkDev, (s16)unit->unitNum);
+out_unlock:
+    sceKernelSignalSema(g_isofsMgr.semaId, 1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/isofs", isofs_mount);
+#endif
 
 s32 isofs_release_blkdev(char *blkDev, s32 unitNum) {
     s32 n = g_isofsMgr.maxUnits;
