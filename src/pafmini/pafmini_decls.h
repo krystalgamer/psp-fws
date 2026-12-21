@@ -7459,7 +7459,11 @@ M2C_UNK func_00095890(M2C_UNK, s32, M2C_UNK, M2C_UNK);
 M2C_UNK func_00095974(M2C_UNK, s32, M2C_UNK, M2C_UNK);
 M2C_UNK func_00095A28(M2C_UNK, s32, M2C_UNK, M2C_UNK);
 s32 func_00095D98(struct Unk_func_00095D98_0 *arg0);
+#if FW_VERSION == 100
+s32 func_00095DE8(void **);
+#else
 M2C_UNK func_00095DE8(s32);
+#endif
 s32 func_00095E08(void **arg0);
 s32 func_00095E5C(void);
 s32 func_00095E64(void);
