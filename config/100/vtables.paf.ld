@@ -314,3 +314,7 @@ on_spin_focus_in = func_000E3070;
 on_spin_focus_out = func_000E30F8;
 on_spin_change = func_000E3164;
 _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1ERKS2_ = func_0000C4D0;
+_ZTV16PhSRender_112B60 = D_0016EE58 - 8;
+_ZTV13Appear_112B60 = D_0019CE48 - 8;
+func_00112B60 = _ZN13Appear_112B60C2EPN3paf8PhWidgetE;
+func_001130D8 = _ZN13Appear_112B60C1EPN3paf8PhWidgetE;
