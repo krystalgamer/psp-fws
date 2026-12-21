@@ -460,7 +460,93 @@ s32 func_00009468(SceWlanBus *bus, u8 *a1, u8 *a2, u8 *a3, u8 *a4) {
 INCLUDE_ASM("nonmatchings/wlan_00006B04", func_00009468);
 #endif
 
+#if FW_VERSION == 100
+static inline s32 bus_wait_evf2_97dc(SceWlanBus *bus, u32 timeout) {
+    u32 bits;
+    s32 intr;
+    u32 st;
+    s32 ret;
+
+    intr = sceKernelCpuSuspendIntr();
+    st = *bus->statusReg;
+    sceKernelCpuResumeIntrWithSync(intr);
+    if ((st & 0x1000) == 0) {
+        ret = sceKernelWaitEventFlag(bus->evf, 2, 1, &bits, (timeout != 0) ? &timeout : NULL);
+        sceKernelClearEventFlag(bus->evf, ~2);
+        if (ret == (s32)0x800201A8)
+            return -1;
+        intr = sceKernelCpuSuspendIntr();
+        st = *(u32 *)bus->statusReg;
+        sceKernelCpuResumeIntrWithSync(intr);
+    }
+    if (st & 0x200)
+        return -2;
+    if (st & 0x100)
+        return -1;
+    return 0;
+}
+
+s32 func_000097DC(SceWlanBus *bus, u32 *out, u32 cmd) {
+    s32 ret = 0;
+    s32 intr;
+    u32 st;
+    u32 d0, d1;
+    s32 r;
+
+    intr = sceKernelCpuSuspendIntr();
+    *(u32 *)bus->reg |= 0xA00;
+    sceKernelCpuResumeIntrWithSync(intr);
+
+    while (1) {
+        intr = sceKernelCpuSuspendIntr();
+        st = *(u32 *)bus->reg;
+        sceKernelCpuResumeIntrWithSync(intr);
+        if ((st & 0x200) == 0)
+            break;
+        sceKernelDelayThread(10000);
+    }
+
+    intr = sceKernelCpuSuspendIntr();
+    *(u32 *)bus->reg = *(volatile u32 *)bus->reg & ~0x100;
+    sceKernelCpuResumeIntrWithSync(intr);
+
+    {
+        u32 w = cmd | 0x4000;
+        intr = sceKernelCpuSuspendIntr();
+        *(u32 *)bus->cmdReg = w;
+        sceKernelCpuResumeIntrWithSync(intr);
+    }
+    bus_wait_evf4_9468(bus, 1000);
+
+    intr = sceKernelCpuSuspendIntr();
+    d0 = *(u32 *)bus->reg10;
+    sceKernelCpuResumeIntrWithSync(intr);
+    out[0] = d0;
+    bus_wait_evf4_9468(bus, 1000);
+
+    intr = sceKernelCpuSuspendIntr();
+    d1 = *(u32 *)bus->reg10;
+    sceKernelCpuResumeIntrWithSync(intr);
+    out[1] = d1;
+
+    r = bus_wait_evf2_97dc(bus, 1000);
+    if (r != 0) {
+        if (r == -2) {
+            return ret;
+        }
+        if (r == -1) {
+            ret = -1;
+        }
+    }
+
+    intr = sceKernelCpuSuspendIntr();
+    *(u32 *)bus->reg |= 0x800;
+    sceKernelCpuResumeIntrWithSync(intr);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan_00006B04", func_000097DC);
+#endif
 
 INCLUDE_ASM("nonmatchings/wlan_00006B04", func_00007C78);
 #endif
