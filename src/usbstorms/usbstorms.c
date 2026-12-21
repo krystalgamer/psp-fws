@@ -1087,7 +1087,41 @@ s32 func_00002084(void) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/usbstorms", func_00002138);
+void func_00002138(void) {
+    if (D_00002D20.unk4 == 2) {
+        if (D_00002D20.unk18 & 0x20) {
+            D_00002D20.unk2C = 0x40;
+            D_00002D20.unk30 = 0x80;
+        } else {
+            D_00002D20.unk2C = 0x20;
+            D_00002D20.unk30 = 0x80;
+        }
+    } else {
+        if (D_00002D20.unk18 & 0x20) {
+            D_00002D20.unk2C = 0x10;
+            D_00002D20.unk30 = 0x80;
+        } else {
+            D_00002D20.unk2C = 0x10;
+            D_00002D20.unk30 = 0x20;
+        }
+    }
+    if ((u32)D_00002D20.unk2C > 0x80) {
+        D_00002D20.unk2C = 0x80;
+    }
+    if ((u32)D_00002D20.unk30 > 0x80) {
+        D_00002D20.unk30 = 0x80;
+    }
+    if ((u32)D_00002D20.unk2C > 0x40) {
+        D_00002D20.unk34 &= ~1;
+    } else {
+        D_00002D20.unk34 |= 1;
+    }
+    if ((u32)D_00002D20.unk30 > 0x40) {
+        D_00002D20.unk34 &= ~2;
+    } else {
+        D_00002D20.unk34 |= 2;
+    }
+}
 #endif
 
 #if FW_VERSION == 100
