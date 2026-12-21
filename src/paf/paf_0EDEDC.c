@@ -22,7 +22,6 @@ const char *paf::PhPlane::WidgetType() {
 
 #if FW_VERSION == 100
 extern "C" {
-void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *, void *);
 extern void *D_0019BEE8[];
 }
 struct SRender_EDF20 {
@@ -47,7 +46,7 @@ struct App_EDF20 {
     u8 sprim[0xC0];
     inline App_EDF20(void *w) : owner(w) {
         vt = D_0019BEE8;
-        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(sprim, &sr);
+        new ((void *)(sprim)) paf::PhSPrim(*(paf::PhSRender *)(&sr));
     }
 };
 struct W_EDF20 {

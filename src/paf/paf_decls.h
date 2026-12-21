@@ -1095,6 +1095,7 @@ namespace paf {
 class PhXmList : public PhWidget {
 public:
     s32 WidgetType();
+    s32 SetItemType(int, int);
     void DeleteItem_timer(int);
     s32 SetItemNum(int);
     s32 SetKeyMask(int);
@@ -7440,10 +7441,6 @@ void _ZN3paf7PhModel8SetFrameEf(struct Unk_scePaf_CFAF88AB_0 *arg0);
 void _ZN3paf7PhModel8SetModelEPvi(struct Unk_scePaf_E15A64EA_0 *arg0);
 void _ZN3paf7PhModelC1EPNS_8PhWidgetEPNS_8PhAppearE(struct Unk_func_000EBBB8_0 *arg0, s32 arg1, s32 arg2);
 s32 _ZN3paf7PhPlane10WidgetTypeEv(void);
-M2C_UNK _ZN3paf7PhSPrim8SetStyleEiRK4vec4(void *self, s32, void *);
-M2C_UNK _ZN3paf7PhSPrim8SetStyleEib(s32, M2C_UNK, s32);
-M2C_UNK _ZN3paf7PhSPrim8SetStyleEif(void *self, s32, float);
-M2C_UNK _ZN3paf7PhSPrim8SetStyleEii(s32);
 M2C_UNK _ZN3paf7PhSText15SetColumnOffsetEf(s32);
 s32 _ZN3paf7PhScene10WidgetTypeEv(void);
 s32 _ZN3paf7PhXmBar10WidgetTypeEv(void);
@@ -7467,12 +7464,6 @@ void _ZN3paf8PhScroll15SetShadowRenderEPNS_9PhSRenderE(struct Unk_scePaf_C07B716
 s32 _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(s32, s32, s32);
 s32 _ZN3paf8PhWidgetD2Ev(s32);
 s32 _ZN3paf8PhXmItem10WidgetTypeEv(void);
-s32 _ZN3paf8PhXmList10SetItemNumEi(struct Unk_scePaf_4FC2470C_0 *arg0, s32 arg1);
-s32 _ZN3paf8PhXmList10SetKeyMaskEi(struct Unk_scePaf_C933B3C5_0 *arg0, s32 arg1);
-s32 _ZN3paf8PhXmList10WidgetTypeEv(void);
-s32 _ZN3paf8PhXmList6RedrawEi(s32, s32);
-M2C_UNK _ZN3paf8PhXmList7FocusInEf(void *self, float);
-void _ZN3paf8PhXmList9SelectOutEf(void* arg0, float arg1);
 s32 _ZN3paf8SyncCall4CallEPFiPvES1_(struct Unk_scePaf_EB346F51_0 *arg0, s32 arg1, s32 arg2);
 s32 _ZN3paf9Framework8InstanceEv(void);
 void _ZN3paf9Framework9SetLocaleE6Locale(struct Unk_scePaf_6C6979F0_0 *arg0, s32 arg1);
@@ -7512,12 +7503,8 @@ void _ZNK3paf7PhModel15GetTextureImageERNS_12SurfaceRCPtrINS_7SurfaceEEEi(struct
 void _ZNK3paf7PhModel16GetCurrentMotionEv(struct Unk_scePaf_8CDEDC6F_0 *arg0);
 void _ZNK3paf7PhModel17GetTexturePaletteERNS_12SurfaceRCPtrINS_7SurfaceEEEi(struct Unk_scePaf_EE10AEF1_0 *arg0);
 void _ZNK3paf7PhModel8GetFrameEv(struct Unk_scePaf_DFB912CB_0 *arg0);
-M2C_UNK _ZNK3paf7PhSPrim8GetStyleEiR4vec4(void *self, s32, void *);
 #ifdef __cplusplus
-M2C_UNK _ZNK3paf7PhSPrim8GetStyleEiRb(void *self, s32, bool *);
 #endif
-M2C_UNK _ZNK3paf7PhSPrim8GetStyleEiRf(void *self, s32, float *);
-M2C_UNK _ZNK3paf7PhSPrim8GetStyleEiRi(s32);
 s32 _ZNK3paf8PhButton9IsInheritEPKc(s32 arg0, s32 arg1);
 s32 _ZNK3paf9PhSRender8GetStyleEiR4vec4(void);
 s32 _ZNK3paf9PhSRender8GetStyleEiRb(void);
@@ -8903,7 +8890,11 @@ void func_000C2D0C(void);
 #if FW_VERSION == 100
 void func_000C2D68(void *arg0);
 #endif
+#if defined(__cplusplus) && FW_VERSION >= 150
+void func_000C2EEC(s32 arg0, s32 arg1, bool arg2);
+#else
 void func_000C2EEC(s32 arg0, s32 arg1, s32 arg2);
+#endif
 void func_000C2F08(void* arg0, s32 arg1, float arg2);
 void func_000C2F24(void* arg0, s32 arg1, void* arg2);
 #ifdef __cplusplus

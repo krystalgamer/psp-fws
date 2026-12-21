@@ -4296,7 +4296,6 @@ extern const char D_00023C50[];
 extern const char D_00023B44[];
 extern const char D_00023B50[];
 extern "C" void func_0001B280(void *, void (*)(s32, s32, s32), void *);
-extern "C" void _ZN3paf8PhXmList12AnimIconPlayEif(paf::PhXmList *, s32, float);
 
 extern "C" s32 func_0000B73C(s32 arg0, s32 arg1) {
     ObjB73C *self = (ObjB73C *) arg0;
@@ -4316,7 +4315,7 @@ extern "C" s32 func_0000B73C(s32 arg0, s32 arg1) {
         Glob31B40_B73C *g = (Glob31B40_B73C *) D_00031B40;
         if (g != NULL && g->f1C == 0 && g->f4->f10 == item) {
             if ((M2C_FIELD(self->w, u32 *, 0x10) >> 4) & 1) {
-                _ZN3paf8PhXmList12AnimIconPlayEif(self->w, idx, 0.5f);
+                ((paf::PhXmList *)(self->w))->AnimIconPlay(idx, 0.5f);
             }
         }
         self->w->vfuncB0(&func_0000F110((PhNamedFile *) item), (idx << 16) | 4);
@@ -5325,7 +5324,6 @@ extern "C" {
 extern char D_00022E94[];
 extern char D_00022EA0[];
 void func_0000E974(s32, void *);
-void _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff(void *, s32, const vec4 &, float, float);
 }
 struct ObjDA8C {
     virtual void v0(); virtual void v1(); virtual void v2();
@@ -5359,7 +5357,7 @@ extern "C" void func_0000DA8C(s32 arg_) {
         vsh::OptionMenu::Close((paf::View *)D_00031B30, (const char *)&D_00023A2C, 0);
     }
     s32 focused = (arg->list->count != 0) ? arg->list->focused : -1;
-    _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff(arg->list, focused, vec4(0.5f, 0.5f, 0.0f, 1.0f), 200.0f, 0.0f);
+    ((paf::PhXmList *)(arg->list))->ItemScale(focused, vec4(0.5f, 0.5f, 0.0f, 1.0f), 200.0f, 0.0f);
     void *dlg = 0;
     paf::PhScene *scene = PHOTO_WIDGET_CAST(paf::PhScene, ((paf::View *)D_00031B30)->FindWidget(D_00022E94));
     if (scene != 0) {
@@ -5419,7 +5417,7 @@ extern "C" void func_0000E974(s32 status, void *node_) {
         case 0: {
             msg.Assign(scePaf_BB3CBD19(D_00031B30, D_00023F0C, -1));
             s32 focused = (node->list->count != 0) ? node->list->focused : -1;
-            _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff(node->list, focused, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+            ((paf::PhXmList *)(node->list))->ItemScale(focused, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f);
             paf::PhWidget *w = ((paf::View *) D_00031B30)->FindWidget(D_00023F20);
             if (w != 0) {
                 w->HideFade(200.0f, true, 0);
@@ -5429,13 +5427,13 @@ extern "C" void func_0000E974(s32 status, void *node_) {
         case 1: {
             msg.Assign(scePaf_BB3CBD19(D_00031B30, D_00023F34, -1));
             s32 focused = (node->list->count != 0) ? node->list->focused : -1;
-            _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff(node->list, focused, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
+            ((paf::PhXmList *)(node->list))->ItemScale(focused, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
             break;
         }
         case 2: {
             msg.Assign(scePaf_BB3CBD19(D_00031B30, D_00023F54, -1));
             s32 focused = (node->list->count != 0) ? node->list->focused : -1;
-            _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff(node->list, focused, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
+            ((paf::PhXmList *)(node->list))->ItemScale(focused, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
             break;
         }
         case 3: {
@@ -5443,14 +5441,14 @@ extern "C" void func_0000E974(s32 status, void *node_) {
             ((paf::PhWidget *) node->list)->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (focused << 16) | 1);
             ((paf::PhWidget *) node->list)->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_000304A4), focused << 16);
             msg.Assign(scePaf_BB3CBD19(D_00031B30, D_00023F74, -1));
-            _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff(node->list, focused, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
+            ((paf::PhXmList *)(node->list))->ItemScale(focused, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
             break;
         }
         case 4:
         default: {
             msg.Assign(scePaf_BB3CBD19(D_00031B30, D_00023F90, -1));
             s32 focused = (node->list->count != 0) ? node->list->focused : -1;
-            _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff(node->list, focused, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
+            ((paf::PhXmList *)(node->list))->ItemScale(focused, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
             break;
         }
         }

@@ -1152,7 +1152,6 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001610);
 
 #if FW_VERSION == 100
 extern "C" void _ZN12Str_000020C4D1Ev(void *);
-extern "C" void _ZN3paf8PhXmList13SetLabelAlphaEfff(paf::PhXmList *, float, float, float);
 extern "C" void func_000040D0(void *);
 extern "C" void func_0000FE74(void *, paf::PhWidget *);
 extern "C" void func_0000FC10(void *, paf::PhWidget *);
@@ -1243,7 +1242,7 @@ extern "C" void func_00001258(void *self_, s32 err) {
     vec4 pos(-58.0f, 0.0f, 0.0f, 1.0f);
     l->SetPos_ontimer(pos, 0);
     l->KillTimerCB(0x1000001);
-    _ZN3paf8PhXmList13SetLabelAlphaEfff(self->list38, 1.0f, kFade_1258, 0.0f);
+    ((paf::PhXmList *)(self->list38))->SetLabelAlpha(1.0f, kFade_1258, 0.0f);
     for (s32 i = self->list38->unk33C - M2C_FIELD(self->list38, s32 *, 0x338); i < self->list38->unk330; i++) {
         sce_paf_private_printf(D_00021A2C, i);
         s32 hi = i << 16;

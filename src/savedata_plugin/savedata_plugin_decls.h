@@ -165,7 +165,9 @@ public:
     void SetOtherItemAlpha(float, float, float);
     void BlinkStart(float);
     void BlinkEnd(float);
+    void DeleteItem(int, float);
     void ShowItems(float, float);
+    void SetLabelAlpha(float alpha, float time, float delay);
     void InfoEnter(float time, float delay);
     void FocusIn(float time);
     void InfoExit(float time, float delay);

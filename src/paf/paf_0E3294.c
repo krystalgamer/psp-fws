@@ -630,7 +630,6 @@ extern "C" {
 extern M2C_UNK D_0016EE58;
 extern char D_001300B0[];
 extern char D_0019A4A0[];
-void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *, void *);
 }
 struct SRender_E41AC {
     void *vt;
@@ -654,7 +653,7 @@ struct App_E41AC {
     u8 sprim[0xC0];
     inline App_E41AC(void *w) : owner(w) {
         vt = D_001300B0;
-        _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(sprim, &sr);
+        new ((void *)(sprim)) paf::PhSPrim(*(paf::PhSRender *)(&sr));
     }
 };
 struct W_E41AC {

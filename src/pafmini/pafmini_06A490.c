@@ -1452,7 +1452,6 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006EE30);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 _ZN3paf8PhXmList11SetItemTypeEii(void *, s32, s32);
 extern "C" void func_0006FB54(void *, float);
 
 extern "C" s32 func_0006EFA8(paf::PhXmList *self, u32 a1, s32 a2) {
@@ -1491,7 +1490,7 @@ extern "C" s32 func_0006EFA8(paf::PhXmList *self, u32 a1, s32 a2) {
             *(s32 *)((u8 *)self + 0x338) = a2;
             break;
         case 0x43:
-            ret = _ZN3paf8PhXmList11SetItemTypeEii(self, a2, a1 >> 16);
+            ret = ((paf::PhXmList *)(self))->SetItemType(a2, a1 >> 16);
             break;
         case 0x4C: {
             *(s32 *)((u8 *)self + 0x35C) = a2;

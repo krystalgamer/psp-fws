@@ -561,12 +561,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_5C50", D_0001FC18);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_5C50", D_0001FC1C);
 
-struct XmL2738 : paf::PhWidget {
-    void SetItemType(int, int) __asm__("_ZN3paf8PhXmList11SetItemTypeEii");
-    void SetItemNum(int) __asm__("_ZN3paf8PhXmList10SetItemNumEi");
-    void FocusIn(float) __asm__("_ZN3paf8PhXmList7FocusInEf");
-    void BlinkStart(float) __asm__("_ZN3paf8PhXmList10BlinkStartEf");
-};
+typedef paf::PhXmList XmL2738;
 struct Sd2738 { u8 pad[0x1C]; paf::View *unk1C; void *unk20; u8 pad24[4]; void *unk28; u8 pad2C[0xC]; XmL2738 *unk38; u8 pad3C[0x1C]; s32 unk58; };
 
 s32 func_00006F0C(s32 a) {

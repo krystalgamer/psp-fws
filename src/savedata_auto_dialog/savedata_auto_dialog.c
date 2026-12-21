@@ -1924,7 +1924,6 @@ namespace vsh {
 int Infobar_Close();
 }
 extern "C" void func_00005F78(void);
-extern "C" void _ZN3paf8PhXmList9HideItemsEff(void *, f32, f32);
 
 struct Sub1C_1B9C {
     virtual void v00();
@@ -2022,7 +2021,7 @@ extern "C" void func_00001B9C(void *arg0, s32 *ev) {
                 }
                 case 7: {
                     func_0000CC04(self->m2C);
-                    _ZN3paf8PhXmList9HideItemsEff(self->list38, 0.0f, 0.0f);
+                    ((paf::PhXmList *)(self->list38))->HideItems(0.0f, 0.0f);
                     paf::PhWidget *root = (paf::PhWidget *)self->m1C->v24()->PageRoot("page_listdata");
                     if (root != 0) {
                         func_0000335C((s32)root);

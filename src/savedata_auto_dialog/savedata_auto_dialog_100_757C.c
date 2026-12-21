@@ -195,9 +195,6 @@ extern char D_0001FCEC[];
 extern char D_0001FD04[];
 s32 InputDevice_PspPad_Unlock(void);
 void _ZN3vsh12BusyIcon_DecEv(void);
-void _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff(void *, s32, const vec4 &, float, float);
-void _ZN3paf8PhXmList10DeleteItemEif(void *, s32, float);
-void _ZN3paf8PhXmList9HideItemsEff(void *, float, float);
 void *func_0000FCE4(void *);
 void func_00003390(void *, void *);
 void func_0000E0B4(void *, void *, s32);
@@ -277,7 +274,7 @@ extern "C" void func_00007C6C(s32 a0, void *obj_, s32 job, s32 res) {
         case 7: {
             List38_7C6C *l = obj->list38;
             s32 idx = (l->unk330 != 0) ? l->unk33C : -1;
-            _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff(l, idx, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
+            ((paf::PhXmList *)(l))->ItemScale(idx, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
             if (res != (s32) 0x80101005 && res != (s32) 0x80101008 && res != (s32) 0x80101009) {
                 Item7C6C *it = (Item7C6C *) func_0000FCE4(obj->unk20);
                 if (it == 0) return;
@@ -335,8 +332,8 @@ extern "C" void func_00007C6C(s32 a0, void *obj_, s32 job, s32 res) {
         msg.Assign((const u16 *) scePaf_BB3CBD19((s32) obj->unk1C->GetView(), (M2C_UNK *) &D_0001FD04, -1));
         List38_7C6C *l = obj->list38;
         s32 idx = (l->unk330 != 0) ? l->unk33C : -1;
-        _ZN3paf8PhXmList10DeleteItemEif(l, idx, 15.0f);
-        _ZN3paf8PhXmList9HideItemsEff(obj->list38, 0.0f, 0.0f);
+        ((paf::PhXmList *)(l))->DeleteItem(idx, 15.0f);
+        ((paf::PhXmList *)(obj->list38))->HideItems(0.0f, 0.0f);
         ((u8 *) obj->unk2C)[0x10] = 0;
         if (root == 0) return;
         func_0000D534((s32) root, obj, 0);

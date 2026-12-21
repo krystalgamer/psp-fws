@@ -52,8 +52,27 @@ namespace paf {
 class PhXmList : public PhWidget {
 public:
     static const char *WidgetType();
+    void AnimIconPlay(int, float);
     void AnimIconStop(int);
+    void DeleteItem(int, float);
+    void FocusIn(float);
+    void FocusOut(float);
+    void IconMove(int, vec4 const &, float, float, bool);
+    void IconSize(int, vec4 const &, float, float);
+    void ItemScale(int, vec4 const &, float, float);
+    void PlayerStart(float);
     void PlayerEnd(float);
+    int Redraw(int);
+    void ReleaseLabel(int, int);
+    void SelectIn(float, float, float);
+    void SetInfoImageAlpha(float, float, float);
+    void SetItemNum(int);
+    void SetItemType(int, int);
+    void SetLabelAlpha(float, float, float);
+    void SetOtherItemAlpha(float, float, float);
+    void SetOtherLabelAlpha(float, float, float);
+    void UpdateItem(int);
+    void UpdateItems();
 };
 }
 #endif

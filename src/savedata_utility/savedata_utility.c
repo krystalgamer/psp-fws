@@ -2130,7 +2130,6 @@ namespace vsh {
 int Infobar_Close();
 }
 extern "C" void func_00000D7C(void);
-extern "C" void _ZN3paf8PhXmList9HideItemsEff(void *, f32, f32);
 
 struct Sub1C_1700 {
     virtual void v00();
@@ -2229,7 +2228,7 @@ extern "C" void func_00001700(void *arg0, s32 *ev) {
                 }
                 case 7: {
                     func_0000C824(self->m2C);
-                    _ZN3paf8PhXmList9HideItemsEff(self->list38, 0.0f, 0.0f);
+                    ((paf::PhXmList *)(self->list38))->HideItems(0.0f, 0.0f);
                     paf::PhWidget *root = (paf::PhWidget *)self->m1C->v24()->PageRoot(kPageListData);
                     if (root != 0) {
                         func_0000A290((s32)root);
@@ -2813,12 +2812,7 @@ INCLUDE_RODATA("nonmatchings/savedata_utility", D_0002456C);
 #if FW_VERSION == 100
 extern M2C_UNK D_0001F4A0;
 INCLUDE_RODATA("nonmatchings/savedata_utility", D_0001F4A0);
-struct XmL2738 : paf::PhWidget {
-    void SetItemType(int, int) __asm__("_ZN3paf8PhXmList11SetItemTypeEii");
-    void SetItemNum(int) __asm__("_ZN3paf8PhXmList10SetItemNumEi");
-    void FocusIn(float) __asm__("_ZN3paf8PhXmList7FocusInEf");
-    void BlinkStart(float) __asm__("_ZN3paf8PhXmList10BlinkStartEf");
-};
+typedef paf::PhXmList XmL2738;
 struct Sd2738 { u8 pad[0x1C]; paf::View *unk1C; void *unk20; u8 pad24[4]; void *unk28; u8 pad2C[0xC]; XmL2738 *unk38; u8 pad3C[0x1C]; s32 unk58; };
 s32 func_00002738(s32 a) {
     Sd2738 *o = (Sd2738 *) a;

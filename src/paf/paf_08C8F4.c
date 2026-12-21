@@ -823,7 +823,7 @@ static inline Vec4_E8898 operator+(const Vec4_E8898 &a, const Vec4_E8898 &b) {
 struct Prim_E8898 {
     u8 pad[0xC0];
     void SetStyle(s32 id, const Vec4_E8898 &v) {
-        _ZN3paf7PhSPrim8SetStyleEiRK4vec4(this, id, (void *)&v);
+        ((paf::PhSPrim *)(this))->SetStyle(id, *(const vec4 *)(&v));
     }
 };
 

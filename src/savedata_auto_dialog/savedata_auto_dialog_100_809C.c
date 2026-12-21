@@ -7,12 +7,10 @@
 #if FW_VERSION == 100
 extern "C" s32 func_00002988(void *o, u8 flag);
 extern "C" s32 func_00001870(void *arg0) __attribute__((pure));
-extern "C" void _ZN3paf8PhXmList7FocusInEf(void *, float);
-extern "C" void _ZN3paf8PhXmList10BlinkStartEf(void *, float);
 
 struct XmL2738 : paf::PhWidget {
-    void FocusIn(float t) { _ZN3paf8PhXmList7FocusInEf(this, t); }
-    void BlinkStart(float t) { _ZN3paf8PhXmList10BlinkStartEf(this, t); }
+    void FocusIn(float t) { ((paf::PhXmList *)(this))->FocusIn(t); }
+    void BlinkStart(float t) { ((paf::PhXmList *)(this))->BlinkStart(t); }
 };
 
 namespace vsh {
@@ -134,7 +132,6 @@ struct Obj82F8 {
     paf::PhXmList *unk38;
 };
 
-extern "C" void _ZN3paf8PhXmList8BlinkEndEf(void *, float);
 extern "C" void func_0000372C(paf::PhWidget *, paf::PhTimer *, s32, void *);
 extern "C" void func_000085C4(void *);
 
@@ -148,7 +145,7 @@ void func_000082F8(void *self_, s32 mode) {
     float t = 200.0f;
     self->unk2C->unk10 = false;
     l->SetOtherItemAlpha(0.0f, t, 0.0f);
-    _ZN3paf8PhXmList8BlinkEndEf(self->unk38, 10.0f);
+    ((paf::PhXmList *)(self->unk38))->BlinkEnd(10.0f);
     if (root != NULL) {
         root->KillTimerCB(0xCA);
         root->SetInterval(0xCA, 16.0f, func_0000372C, self);

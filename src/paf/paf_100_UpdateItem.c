@@ -279,12 +279,11 @@ s32 func_000FC758(char *p, s32 x, s32 k) {
 struct PrimFC870 { void **vt; u8 pad[8]; u8 fC; u8 pad2[0xB0]; };
 struct SubFC870 { u8 pad[0x30]; u8 f30[0x30]; s32 f60; };
 struct ObjFC870 { u8 pad[8]; u8 f8[0x18]; PrimFC870 *f20; SubFC870 *f24; };
-extern "C" void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *, void *);
 extern "C" s32 func_000FC870(ObjFC870 *a0);
 extern "C" s32 func_000FC870(ObjFC870 *a0) {
     if (a0->f20 != 0) return 0;
     PrimFC870 *p = (PrimFC870 *)::operator new(0xC0);
-    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(p, a0->f8);
+    new ((void *)(p)) paf::PhSPrim(*(paf::PhSRender *)(a0->f8));
     a0->f20 = p;
     if (p == 0) return -1;
     ((void (*)(PrimFC870 *, s32, void *))p->vt[0x18 / 4])(p, 0x12, a0->f24->f30);

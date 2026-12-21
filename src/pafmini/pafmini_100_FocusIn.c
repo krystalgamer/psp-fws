@@ -281,12 +281,11 @@ s32 func_00072338(char *p, s32 x, s32 k) {
 struct Prim72450 { void **vt; u8 pad[8]; u8 fC; u8 pad2[0xB0]; };
 struct Sub72450 { u8 pad[0x30]; u8 f30[0x30]; s32 f60; };
 struct Obj72450 { u8 pad[8]; u8 f8[0x18]; Prim72450 *f20; Sub72450 *f24; };
-extern "C" void _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(void *, void *);
 extern "C" s32 func_00072450(Obj72450 *a0);
 extern "C" s32 func_00072450(Obj72450 *a0) {
     if (a0->f20 != 0) return 0;
     Prim72450 *p = (Prim72450 *)::operator new(0xC0);
-    _ZN3paf7PhSPrimC1ERNS_9PhSRenderE(p, a0->f8);
+    new ((void *)(p)) paf::PhSPrim(*(paf::PhSRender *)(a0->f8));
     a0->f20 = p;
     if (p == 0) return -1;
     ((void (*)(Prim72450 *, s32, void *))p->vt[0x18 / 4])(p, 0x12, a0->f24->f30);
@@ -2293,10 +2292,10 @@ INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_0008CE0C);
 extern "C" void func_0008CFE0(char *);
 
 extern "C" void func_0008CE94(char *self, vec4 *v) {
-    ((int (*)(void *, int, void *)) _ZN3paf7PhSPrim8SetStyleEiRK4vec4)(self + 0x20, 0x12, v);
+    ((paf::PhSPrim *)(self + 0x20))->SetStyle(0x12, *(const vec4 *)(v));
     char *q = self + 0x3E0;
     vec4 r = *v + vec4(9.0f, 0.0f, 0.0f, 1.0f);
-    ((int (*)(void *, int, void *)) _ZN3paf7PhSPrim8SetStyleEiRK4vec4)(q, 0x12, &r);
+    ((paf::PhSPrim *)(q))->SetStyle(0x12, *(const vec4 *)(&r));
     func_0008CFE0(self);
     func_0008D0B8((s32) self);
 }
@@ -2342,12 +2341,12 @@ extern "C" s32 func_0008D0B8(s32 s) {
     vec4 v;
     ((int (*)(void *, int, void *)) func_00055480)(self + 0x20, 0x12, &v);
     vec4 a(v.x * (*(float *) (self + 0xB60) * D_00106F24.v - D_00106F24.v), 0.0f, 0.0f, D_00106F28.v);
-    ((int (*)(void *, int, void *)) _ZN3paf7PhSPrim8SetStyleEiRK4vec4)(self + 0x7A0, 0x10, &a);
+    ((paf::PhSPrim *)(self + 0x7A0))->SetStyle(0x10, *(const vec4 *)(&a));
     a.x = v.x * *(float *) (self + 0xB60);
     a.y = v.y;
     a.z = v.z;
     a.w = D_00106F28.v;
-    ((int (*)(void *, int, void *)) _ZN3paf7PhSPrim8SetStyleEiRK4vec4)(self + 0x7A0, 0x12, &a);
+    ((paf::PhSPrim *)(self + 0x7A0))->SetStyle(0x12, *(const vec4 *)(&a));
 }
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_FocusIn", D_00106F38);
@@ -2718,9 +2717,9 @@ extern "C" s32 func_00077CFC(s32 self_i) {
     ((s32 (*)(void *, s32, vec4 *)) func_00055480)(self->unk20, 0x12, &sz);
     vec4 v;
     set_v4_77CFC(v, 0.0f, sz.y * ((D_00106FFC - self->unkE60) - self->unkE64 * D_00106FFC), 0.0f, D_000D9ECC);
-    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->unk7A0, 0x10, &v);
+    ((paf::PhSPrim *)(self->unk7A0))->SetStyle(0x10, *(const vec4 *)(&v));
     set_v4_77CFC(v, sz.x, sz.y * self->unkE64, sz.z, D_000D9ECC);
-    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self->unk7A0, 0x12, &v);
+    ((paf::PhSPrim *)(self->unk7A0))->SetStyle(0x12, *(const vec4 *)(&v));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00077CFC);

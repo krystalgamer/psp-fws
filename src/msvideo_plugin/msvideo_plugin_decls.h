@@ -19,8 +19,29 @@ namespace vsh {
 }
 }
 namespace paf {
-}
-namespace paf {
+class PhXmList : public PhWidget {
+public:
+    static const char *WidgetType();
+    void Redraw(int);
+    void AnimIconPlay(int, float);
+    void AnimIconStop(int);
+    void DeleteItem_timer(int);
+    s32 SetItemNum(int);
+    void SetItemType(int, int);
+    void SetLabelAlpha(float, float, float);
+    void SetOtherItemAlpha(float, float, float);
+    void FocusIn(float);
+    void FocusOut(float);
+    void IconMove(int, vec4 const &, float, float, bool);
+    void ItemScale(int, vec4 const &, float, float);
+#if FW_VERSION == 100
+    u8 pad[0x330 - sizeof(PhWidget)];
+    s32 unk330;
+    u8 pad2[8];
+    s32 unk33C;
+    s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
+#endif
+};
 }
 class vec4;
 enum Locale {};
