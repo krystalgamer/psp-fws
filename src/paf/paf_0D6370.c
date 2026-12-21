@@ -1,5 +1,6 @@
 /* compiler[100]: 1.5.1 */
-/* cflags[100]: -O2 -fno-merge-constants */
+/* cflags[100]: -O2 */
+/* cst[100]: unmerged */
 /* lang: c++ */
 /* cflags: -O2 -fno-merge-constants */
 #include "common.h"
@@ -82,10 +83,6 @@ INCLUDE_RODATA("nonmatchings/paf_0D6370", D_00119B60);
 
 #if FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/paf_0D6370", D_0011B9E0);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/paf_0D6370", D_0012E070);
 #endif
 
 #if FW_VERSION == 282
@@ -615,13 +612,10 @@ void paf::PhWidget::StartAnim(bool recurse) {
 }
 
 #if FW_VERSION == 100
-struct PafOneMA { float v; };
-extern "C" const PafOneMA D_0012E098 = {1.0f};
-
 void paf::PhWidget::SetMetaAlpha_ontimer(float a, bool recurse) {
     float c = a < 0.0f ? 0.0f : a;
     *(float *) ((u8 *) this + 0x208) = c;
-    c = D_0012E098.v < c ? D_0012E098.v : c;
+    c = 1.0f < c ? 1.0f : c;
     *(float *) ((u8 *) this + 0x208) = c;
     if (recurse) {
         PafArray<paf::PhWidget *> &children = *(PafArray<paf::PhWidget *> *) ((u8 *) this + 0x1D8);
@@ -692,8 +686,6 @@ void paf::PhWidget::SetPos_ontimer(vec4 const &pos, paf::PhWidget *rel) {
 #if FW_VERSION == 100
 struct PafMat4 { vec4 r0, r1, r2, r3; };
 extern "C" vec4 func_00119BD0(const PafMat4 &m, const float *v, float w);
-struct PafOne { float v; };
-extern "C" const PafOne D_0012E0A4 = {1.0f};
 
 vec4 paf::PhWidget::GetPos(paf::PhWidget *rel, vec4 const &pos) {
     if (rel == 0) {
@@ -708,7 +700,7 @@ vec4 paf::PhWidget::GetPos(paf::PhWidget *rel, vec4 const &pos) {
     if (fl & 2) y = -y;
     float z = pos.z;
     if (fl & 4) z = -z;
-    float w = D_0012E0A4.v;
+    float w = 1.0f;
     vec4 v;
     v.z = z;
     v.x = x;
@@ -1004,7 +996,91 @@ void func_000D89B0(void *p, s32 flag) {
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D89B0);
 #endif
 
+#if FW_VERSION == 100
+struct Mat4_D8A74 {
+    float m[4][4];
+    inline void SetIdentity() {
+        m[0][0] = 1.0f; m[0][1] = 0.0f; m[0][2] = 0.0f; m[0][3] = 0.0f;
+        m[1][0] = 0.0f; m[1][1] = 1.0f; m[1][2] = 0.0f; m[1][3] = 0.0f;
+        m[2][0] = 0.0f; m[2][1] = 0.0f; m[2][2] = 1.0f; m[2][3] = 0.0f;
+        m[3][0] = 0.0f; m[3][1] = 0.0f; m[3][2] = 0.0f; m[3][3] = 1.0f;
+    }
+};
+
+extern "C" {
+extern u32 D_0013980C;
+extern u32 D_00139810;
+Mat4_D8A74 func_0011A57C(const vec4 &);
+Mat4_D8A74 *func_00119A94(Mat4_D8A74 *, const Mat4_D8A74 &);
+Mat4_D8A74 func_0011AD08(const vec4 &);
+Mat4_D8A74 func_0011A2F0(const Mat4_D8A74 &);
+}
+
+struct Widget_D8A74 {
+    u8 pad00[0x1CC];
+    Widget_D8A74 *parent1CC;
+    Widget_D8A74 *root1D0;
+    u8 pad1D4[0x2C];
+    u32 flags200;
+    s32 dirty204;
+    u8 pad208[0x18];
+    vec4 pos220;
+    vec4 scale230;
+    vec4 quat240;
+    vec4 worldQuat250;
+    Mat4_D8A74 localMat260;
+    Mat4_D8A74 worldMat2A0;
+    Mat4_D8A74 invWorldMat2E0;
+};
+
+extern "C" s32 func_000D8A74(paf::PhWidget *self_) {
+    Widget_D8A74 *self = (Widget_D8A74 *)self_;
+    if (self->dirty204 & 1) {
+        D_0013980C++;
+        u32 fl = self->flags200;
+        float x = self->pos220.x;
+        if (fl & 1) x = -x;
+        float y = self->pos220.y;
+        if (fl & 2) y = -y;
+        float z = self->pos220.z;
+        if (fl & 4) z = -z;
+        vec4 p;
+        p.x = x;
+        p.y = y;
+        p.z = z;
+        p.w = 1.0f;
+
+        self->localMat260 = func_0011A57C(p);
+        self->quat240 = ((vec4 (*)(const vec4 &))func_0011B410)(self->quat240);
+        func_00119A94(&self->localMat260, ((Mat4_D8A74 (*)(const vec4 &))func_0011B318)(self->quat240));
+        func_00119A94(&self->localMat260, func_0011AD08(self->scale230));
+        self->dirty204 &= ~1;
+        self->dirty204 |= 4;
+    }
+
+    if (self->dirty204 & 2) {
+        D_00139810++;
+        Mat4_D8A74 pmat;
+        pmat.SetIdentity();
+        vec4 pquat;
+        pquat.x = 1.0f; pquat.y = 1.0f; pquat.z = 1.0f; pquat.w = 1.0f;
+
+        if (self->root1D0 != 0 && self != self->root1D0) {
+            pmat = *(Mat4_D8A74 *)func_000D8A74((paf::PhWidget *)self->parent1CC);
+            pquat = self->parent1CC->worldQuat250;
+        }
+        self->worldMat2A0 = ((Mat4_D8A74 (*)(const Mat4_D8A74 &, const Mat4_D8A74 &))func_00119634)(pmat, self->localMat260);
+        self->invWorldMat2E0 = func_0011A2F0(self->worldMat2A0);
+        self->worldQuat250 = ((vec4 (*)(const vec4 &, const vec4 &))func_0011B438)(pquat, self->quat240);
+        self->dirty204 &= ~2;
+        self->dirty204 |= 4;
+    }
+
+    return (s32)&self->worldMat2A0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D8A74);
+#endif
 
 s32 paf::PhWidget::HandleFocusSwitchEvent(paf::PhEvent* cxxp1) {
     struct Unk_func_000E4F0C_0 *arg0 = (struct Unk_func_000E4F0C_0 *) this;
@@ -1179,12 +1255,11 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D9404);
 #endif
 
 #if FW_VERSION == 100
-extern const u32 D_0012E0D0[1] = {0x3F800000};
 extern "C" void pF2(char **o, float *p, s32 unused, float *v) __asm__("func_000D9498");
 extern "C" void pF2(char **o, float *p, s32 unused, float *v) {
     float t = p[4];
     typedef void (*Fn)(void *, float, s32);
-    ((Fn) * (void **)(*(char **)o + 0x54))(o, v[0] * ((*(const float*)D_0012E0D0) - t) + v[4] * t, 1);
+    ((Fn) * (void **)(*(char **)o + 0x54))(o, v[0] * (1.0f - t) + v[4] * t, 1);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D9498);
@@ -1279,7 +1354,120 @@ int paf::PhWidget::HideFade(float t, bool b, int n) {
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget8HideFadeEfbi);
 #endif
 
+#if FW_VERSION == 100
+struct WSetAnim {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(const vec4 &);
+    virtual void v21(int, float);
+    virtual void v22(const vec4 &);
+    virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26();
+    virtual void v27(); virtual void v28();
+    virtual int v29(int, const vec4 &);
+    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33();
+    virtual void v34(); virtual void v35(); virtual void v36();
+    virtual int v37(int, vec4 &);
+};
+
+typedef vec4 (*GetSizeFn)(paf::PhWidget *, paf::PhWidget *, const vec4 &);
+
+static inline const vec4 &vec4_at(const void *p, int off) {
+    return *(const vec4 *)((const u8 *)p + off);
+}
+
+int paf::PhWidget::SetAnim(int animId, float duration, float delay, int ease, const vec4 &target) {
+    bool immediate = false;
+    if (delay <= 0.0f && duration <= 0.0f) {
+        immediate = true;
+    }
+
+    vec4 *slot = (vec4 *)((u8 *)this + 0x30 + ((animId & 0xFFFF) << 5));
+    slot[1] = target;
+
+    void *cb;
+    switch (animId) {
+    case 0x1000001:
+        if (immediate) {
+            SetPos(target);
+            return 0;
+        }
+        slot[0] = GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        cb = (void *)func_000D913C;
+        break;
+    case 0x1000002:
+        if (immediate) {
+            SetColor(target);
+            return 0;
+        }
+        slot[0] = vec4_at(this, 0x210);
+        cb = (void *)func_000D91D4;
+        break;
+    case 0x1000003:
+        if (immediate) {
+            SetVisible(1, target.x);
+            return 0;
+        }
+        slot[0].x = *(float *)((u8 *)this + 0x208);
+        cb = (void *)func_000D9498;
+        break;
+    case 0x1000004:
+        if (immediate) {
+            SetSize(target);
+            return 0;
+        }
+        slot[0] = vec4_at(this, 0x320);
+        cb = (void *)func_000D9368;
+        break;
+    case 0x1000005:
+        if (immediate) {
+            SetScale(target);
+            return 0;
+        }
+        slot[0] = vec4_at(this, 0x230);
+        cb = (void *)func_000D9404;
+        break;
+    case 0x1000006:
+        if (immediate) {
+            SetRot_ontimer(target, 0, 0);
+            KillTimerCB(0x1000006);
+            return 0;
+        }
+        slot[0] = GetRot(0, vec4(0.0f, 0.0f, 0.0f, 1.0f), 0);
+        cb = (void *)func_000D9270;
+        break;
+    case 0x1000007:
+        if (immediate) {
+            func_000D8138((s32 *)this, (s32 *)&target, 0);
+            KillTimerCB(0x1000007);
+            return 0;
+        }
+        slot[0] = ((GetSizeFn)func_000D82A0)(this, 0, vec4(0.0f, 0.0f, 0.0f, 0.0f));
+        cb = (void *)func_000D930C;
+        break;
+    case 0x1000008:
+        if (immediate) {
+            ((WSetAnim *)this)->v29(0x17, target);
+            return 0;
+        }
+        {
+            vec4 v;
+            ((WSetAnim *)this)->v37(0x17, v);
+            slot[0] = v;
+            cb = (void *)func_000D94E0;
+        }
+        break;
+    default:
+        return -1;
+    }
+
+    return scePaf_DDA68BE8(this, animId, duration, delay, ease, cb, slot);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget7SetAnimEiffiRK4vec4);
+#endif
 
 int paf::PhWidget::SetInterval(int id, float t, void (*cb)(paf::PhWidget*, paf::PhTimer*, int, void*), void *data) {
     paf::PhTimer timer;
@@ -1612,11 +1800,11 @@ s32 func_000DA1CC(struct Unk_func_000DA1CC_0 *arg0) {
 }
 
 #if FW_VERSION == 100
-extern const u32 D_00199B94[3] = {0x3F800000, 0, 0};
+extern const u32 paf_0d6370_rodata_pad[2] __attribute__((section(".rodata.cst8"))) = {0, 0};
 vec4 clamp4(const vec4 &, float, float);
 extern "C" void func_000DA1D4(char *self, const vec4 *v);
 extern "C" void func_000DA1D4(char *self, const vec4 *v) {
-    *(vec4 *)(self + 0x210) = clamp4(*v, 0.0f, (*(const float*)D_00199B94));
+    *(vec4 *)(self + 0x210) = clamp4(*v, 0.0f, 1.0f);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA1D4);

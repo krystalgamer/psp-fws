@@ -916,7 +916,91 @@ void func_00054270(void *p, s32 flag) {
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00054270);
 #endif
 
+#if FW_VERSION == 100
+struct Mat4_54334 {
+    float m[4][4];
+    inline void SetIdentity() {
+        m[0][0] = 1.0f; m[0][1] = 0.0f; m[0][2] = 0.0f; m[0][3] = 0.0f;
+        m[1][0] = 0.0f; m[1][1] = 1.0f; m[1][2] = 0.0f; m[1][3] = 0.0f;
+        m[2][0] = 0.0f; m[2][1] = 0.0f; m[2][2] = 1.0f; m[2][3] = 0.0f;
+        m[3][0] = 0.0f; m[3][1] = 0.0f; m[3][2] = 0.0f; m[3][3] = 1.0f;
+    }
+};
+
+extern "C" {
+extern u32 D_0010FA78;
+extern u32 D_0010FA7C;
+Mat4_54334 func_0008BEF8(const vec4 &);
+Mat4_54334 *func_0008B410(Mat4_54334 *, const Mat4_54334 &);
+Mat4_54334 func_0008C684(const vec4 &);
+Mat4_54334 func_0008BC6C(const Mat4_54334 &);
+}
+
+struct Widget_54334 {
+    u8 pad00[0x1CC];
+    Widget_54334 *parent1CC;
+    Widget_54334 *root1D0;
+    u8 pad1D4[0x2C];
+    u32 flags200;
+    s32 dirty204;
+    u8 pad208[0x18];
+    vec4 pos220;
+    vec4 scale230;
+    vec4 quat240;
+    vec4 worldQuat250;
+    Mat4_54334 localMat260;
+    Mat4_54334 worldMat2A0;
+    Mat4_54334 invWorldMat2E0;
+};
+
+extern "C" s32 func_00054334(paf::PhWidget *self_) {
+    Widget_54334 *self = (Widget_54334 *)self_;
+    if (self->dirty204 & 1) {
+        D_0010FA78++;
+        u32 fl = self->flags200;
+        float x = self->pos220.x;
+        if (fl & 1) x = -x;
+        float y = self->pos220.y;
+        if (fl & 2) y = -y;
+        float z = self->pos220.z;
+        if (fl & 4) z = -z;
+        vec4 p;
+        p.x = x;
+        p.y = y;
+        p.z = z;
+        p.w = 1.0f;
+
+        self->localMat260 = func_0008BEF8(p);
+        self->quat240 = ((vec4 (*)(const vec4 &))func_0008CD8C)(self->quat240);
+        func_0008B410(&self->localMat260, ((Mat4_54334 (*)(const vec4 &))func_0008CC94)(self->quat240));
+        func_0008B410(&self->localMat260, func_0008C684(self->scale230));
+        self->dirty204 &= ~1;
+        self->dirty204 |= 4;
+    }
+
+    if (self->dirty204 & 2) {
+        D_0010FA7C++;
+        Mat4_54334 pmat;
+        pmat.SetIdentity();
+        vec4 pquat;
+        pquat.x = 1.0f; pquat.y = 1.0f; pquat.z = 1.0f; pquat.w = 1.0f;
+
+        if (self->root1D0 != 0 && self != self->root1D0) {
+            pmat = *(Mat4_54334 *)func_00054334((paf::PhWidget *)self->parent1CC);
+            pquat = self->parent1CC->worldQuat250;
+        }
+        self->worldMat2A0 = ((Mat4_54334 (*)(const Mat4_54334 &, const Mat4_54334 &))func_0008AFB0)(pmat, self->localMat260);
+        self->invWorldMat2E0 = func_0008BC6C(self->worldMat2A0);
+        self->worldQuat250 = ((vec4 (*)(const vec4 &, const vec4 &))func_0008CDB4)(pquat, self->quat240);
+        self->dirty204 &= ~2;
+        self->dirty204 |= 4;
+    }
+
+    return (s32)&self->worldMat2A0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00054334);
+#endif
 
 s32 paf::PhWidget::HandleFocusSwitchEvent(paf::PhEvent* cxxp1) {
     struct Unk_func_0005D398_0 *arg0 = (struct Unk_func_0005D398_0 *) this;
