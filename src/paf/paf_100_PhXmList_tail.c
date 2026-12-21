@@ -552,7 +552,35 @@ extern "C" s32 func_000F8DD4(PhXmList_F8DD4 *self, Surf_F8DD4 **surf, u32 arg2) 
 INCLUDE_ASM("nonmatchings/paf_100_PhXmList_tail", func_000F8DD4);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000F8FA4(PhXmList_F8DD4 *self, void *arg1, u32 arg2) {
+    s32 ret = 0;
+    u32 hi = arg2 >> 16;
+    s32 lo = arg2 & 0xFFFF;
+    if (self->unk358 >= 0 && (s32)hi >= self->unk358) {
+        hi++;
+    }
+    s32 p = (s32)hi - (self->curIdx - self->topIdx);
+    s32 pos = (p >= 0 && p < self->visibleCount) ? p : -1;
+    if (lo < 0x19) {
+        if (pos < 0) {
+            return -1;
+        }
+        XmIt_F8DD4 it(self->items.head->next);
+        advance_F8DD4(it, pos);
+        void *item = *it;
+        ret = ((s32 (*)(void *, void *, s32))(*(void ***)item)[0xAC / 4])(item, arg1, lo);
+    } else if (lo < 0x24) {
+        void *a = *(void **)((u8 *)self + 0x1E8);
+        ret = ((s32 (*)(void *, void *, s32))(*(void ***)a)[0x74 / 4])(a, arg1, lo);
+    } else {
+        ret = -1;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_PhXmList_tail", func_000F8FA4);
+#endif
 
 void paf::PhXmList::ReleaseLabel(int idx, int arg) {
     if (idx == 0xFFFF) {
@@ -577,7 +605,35 @@ void paf::PhXmList::ReleaseLabel(int idx, int arg) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_000F9174(PhXmList_F8DD4 *self, void *arg1, u32 arg2) {
+    s32 ret = 0;
+    u32 hi = arg2 >> 16;
+    s32 lo = arg2 & 0xFFFF;
+    if (self->unk358 >= 0 && (s32)hi >= self->unk358) {
+        hi++;
+    }
+    s32 p = (s32)hi - (self->curIdx - self->topIdx);
+    s32 pos = (p >= 0 && p < self->visibleCount) ? p : -1;
+    if (lo < 0x19) {
+        if (pos < 0) {
+            return -1;
+        }
+        XmIt_F8DD4 it(self->items.head->next);
+        advance_F8DD4(it, pos);
+        void *item = *it;
+        ret = ((s32 (*)(void *, void *, s32))(*(void ***)item)[0xB0 / 4])(item, arg1, lo);
+    } else if (lo == 0x1A) {
+        void *a = *(void **)((u8 *)self + 0x1E8);
+        ret = ((s32 (*)(void *, void *, s32))(*(void ***)a)[0x78 / 4])(a, arg1, lo);
+    } else {
+        ret = -1;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_PhXmList_tail", func_000F9174);
+#endif
 
 extern "C" s32 func_000F9250(paf::PhXmList *self, u32 a1, bool a2) {
     s32 ret = 0;
