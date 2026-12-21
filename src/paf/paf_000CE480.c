@@ -3,6 +3,7 @@
 /* cflags[100]: -O2 -fno-exceptions -fno-rtti -fpermissive -fno-merge-constants */
 #include "common.h"
 #define func_000CECE4 _decl_func_000CECE4
+#define PAF_000CE480_OWN 1
 #include "paf_decls.h"
 #undef func_000CECE4
 
@@ -11,9 +12,8 @@ struct Nd { Nd *a; Nd *b; s32 v; };
 struct Hd { Nd *h; s32 c; };
 
 #if FW_VERSION == 100
-extern "C" int g_CE480(unsigned char *p, int k, unsigned char *out) __asm__("func_000CE480");
 
-extern "C" int g_CE480(unsigned char *p, int k, unsigned char *out) {
+extern "C" int func_000CE480(unsigned char *p, int k, unsigned char *out) {
     register unsigned char v asm("$2");
     switch (k) {
     case 13: v = p[0xC]; break;
@@ -27,9 +27,8 @@ extern "C" int g_CE480(unsigned char *p, int k, unsigned char *out) {
     return 0;
 }
 
-extern "C" int g_CE4E4(unsigned char *p, int k, int *out) __asm__("func_000CE4E4");
 
-extern "C" int g_CE4E4(unsigned char *p, int k, int *out) {
+extern "C" int func_000CE4E4(unsigned char *p, int k, int *out) {
     register int v asm("$2");
     switch (k) {
     case 14: v = *(unsigned short *)(p + 0x140); break;
@@ -45,9 +44,8 @@ extern "C" int g_CE4E4(unsigned char *p, int k, int *out) {
 
 extern "C" float func_000C64A0(float);
 extern "C" float func_000C64D0(float);
-extern "C" int g_CE548(unsigned char *p, int k, float *out) __asm__("func_000CE548");
 
-extern "C" int g_CE548(unsigned char *p, int k, float *out) {
+extern "C" int func_000CE548(unsigned char *p, int k, float *out) {
     float v;
     switch (k) {
     case 20: v = *(float *)(p + 0x10); break;
@@ -64,9 +62,8 @@ extern "C" int g_CE548(unsigned char *p, int k, float *out) {
 }
 
 struct V4 { int a, b, c, d; };
-extern "C" int g_CE5EC(unsigned char *p, int k, V4 *out) __asm__("func_000CE5EC");
 
-extern "C" int g_CE5EC(unsigned char *p, int k, V4 *out) {
+extern "C" int func_000CE5EC(unsigned char *p, int k, V4 *out) {
     switch (k) {
     case 16: *out = *(V4 *)(p + 0x20); break;
     case 18: *out = *(V4 *)(p + 0x120); break;
@@ -103,9 +100,8 @@ extern "C" int func_000CE728(unsigned char *p, int k, unsigned char v) {
     return 0;
 }
 
-extern "C" int g_CE7E4(unsigned char *p, int k, int v) __asm__("func_000CE7E4");
 
-extern "C" int g_CE7E4(unsigned char *p, int k, int v) {
+extern "C" int func_000CE7E4(unsigned char *p, int k, int v) {
     switch (k) {
     case 14: *(unsigned *)(p + 0x140) = (*(unsigned *)(p + 0x140) & 0xFFFF0000) | v; break;
     case 15: *(unsigned *)(p + 0x140) = (*(unsigned *)(p + 0x140) & 0xFF00FFFF) | (v << 16); ((void(*)(unsigned char *,int))func_000CDBF8)(p, 0); break;
@@ -124,21 +120,20 @@ extern "C" int g_CE7E4(unsigned char *p, int k, int v) {
     return 0;
 }
 
-extern "C" float g_C6480(unsigned char *) __asm__("func_000C6480");
-extern "C" void g_D0CD4(unsigned char *) __asm__("func_000D0CD4");
+extern "C" float func_000C6480(void *);
+extern "C" void func_000D0CD4(void *);
 extern "C" float func_000C6500(float);
 extern "C" float func_000C6530(float);
-extern "C" int g_CE8C4(unsigned char *p, int k, float v) __asm__("func_000CE8C4");
 
-extern "C" int g_CE8C4(unsigned char *p, int k, float v) {
+extern "C" int func_000CE8C4(unsigned char *p, int k, float v) {
     switch (k) {
     case 20: *(float *)(p + 0x10) = v; break;
     case 27: {
         unsigned char *s = p + 0x40;
         if (*(float *)(s + 0x10) != v) {
             func_000C5E5C(s, v);
-            *(float *)(p + 0x154) = g_C6480(s);
-            g_D0CD4(p);
+            *(float *)(p + 0x154) = func_000C6480(s);
+            func_000D0CD4(p);
             ((void(*)(unsigned char *,int))func_000CDBF8)(p, 0);
         }
         break;
@@ -147,7 +142,7 @@ extern "C" int g_CE8C4(unsigned char *p, int k, float v) {
     case 29: *(float *)(p + 0x6C) = func_000C6500(v); ((void(*)(unsigned char *,int))func_000CDBF8)(p, 0); break;
     case 30: *(float *)(p + 0x70) = func_000C6500(v); ((void(*)(unsigned char *,int))func_000CDBF8)(p, 0); break;
     case 31: *(float *)(p + 0x74) = func_000C6500(v); ((void(*)(unsigned char *,int))func_000CDBF8)(p, 0); break;
-    case 32: *(float *)(p + 0x78) = func_000C6530(v); g_D0CD4(p); ((void(*)(unsigned char *,int))func_000CDBF8)(p, 2); break;
+    case 32: *(float *)(p + 0x78) = func_000C6530(v); func_000D0CD4(p); ((void(*)(unsigned char *,int))func_000CDBF8)(p, 2); break;
     default: return -1;
     }
     return 0;
@@ -156,15 +151,14 @@ extern "C" int g_CE8C4(unsigned char *p, int k, float v) {
 vec4 clamp4(const vec4 &, float, float);
 extern const float D_0012DCD0;
 extern const float D_0012DCD4;
-extern "C" int g_CE9D0(unsigned char *p, int k, vec4 *in) __asm__("func_000CE9D0");
 
-extern "C" int g_CE9D0(unsigned char *p, int k, vec4 *in) {
+extern "C" int func_000CE9D0(unsigned char *p, int k, vec4 *in) {
     switch (k) {
     case 16: *(V4 *)(p + 0x20) = *(V4 *)in; break;
     case 18: {
         if (*(float *)(p + 0x120) != in->x || *(float *)(p + 0x124) != in->y) ((void(*)(unsigned char *,int))func_000CDBF8)(p, 0);
         *(V4 *)(p + 0x120) = *(V4 *)in;
-        g_D0CD4(p);
+        func_000D0CD4(p);
         break;
     }
     case 37: *(vec4 *)(p + 0x90) = clamp4(*in, 0.0f, D_0012DCD0); break;
@@ -195,15 +189,12 @@ INCLUDE_RODATA("nonmatchings/paf_000CE480", D_0012DCD0);
 
 INCLUDE_RODATA("nonmatchings/paf_000CE480", D_0012DCD4);
 
-extern "C" float xCEC8C_b(char *) __asm__("func_000C6480");
-extern "C" void xCEC8C_c(char *) __asm__("func_000D0CD4");
-s32 hCEC8C(char *o) __asm__("func_000CEC8C");
 
-s32 hCEC8C(char *o) {
+extern "C" s32 func_000CEC8C(char *o) {
     char *p = o + 0x40;
     ((void(*)(char *))func_000C5E7C)(p);
-    *(float *)(o + 0x154) = xCEC8C_b(p);
-    xCEC8C_c(o);
+    *(float *)(o + 0x154) = func_000C6480(p);
+    func_000D0CD4(o);
     ((void(*)(char *,s32))func_000CDBF8)(o, 0);
     return 0;
 }
