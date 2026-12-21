@@ -103,5 +103,71 @@ fail:
 INCLUDE_ASM("nonmatchings/paf_00033ADC", func_00033C8C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+s32 func_00040670(void *, u16, void *);
+u8 *func_000354FC(void *, u32);
+s32 func_00035B2C(void *, s32, const char *, u8 *, void *);
+}
+struct __attribute__((packed)) Ent33D50 {
+    u32 name_off;
+    u32 len;
+    u32 data_off;
+};
+struct __attribute__((packed)) Tbl33D50 {
+    u16 unk0;
+    u16 type;
+    u32 count;
+    Ent33D50 ents[1];
+};
+struct __attribute__((packed)) Val33D50 {
+    u32 len;
+    u32 data_off;
+};
+
+extern "C" s32 func_00033D50(void *a0, s32 a1, const char *a2, u16 *out_type, u8 **out_data, u32 *out_len) {
+    Tbl33D50 *tbl;
+    Ent33D50 *ent;
+    Val33D50 *val = 0;
+    s32 err = func_00040670(a0, (u16)a1, &tbl);
+    if (err != 0) {
+        goto fail;
+    }
+    {
+        u8 *strtbl = func_000354FC(a0, 0xF002);
+        if (func_00035B2C(a0, a1, a2, strtbl, &ent) == 0) {
+            val = (Val33D50 *)&ent->len;
+        }
+        if (val == 0) {
+            for (u32 i = 0; i < tbl->count; i++) {
+                ent = &tbl->ents[i];
+                if (((s32 (*)(const char *, const char *))sce_paf_private_strcmp)(a2, (const char *)(strtbl + ent->name_off)) == 0) {
+                    val = (Val33D50 *)&ent->len;
+                    break;
+                }
+            }
+            if (val == 0) {
+                err = -0x69;
+                goto fail;
+            }
+        }
+        {
+            u8 *base = func_000354FC(a0, 0xF001);
+            u32 off = val->data_off;
+            u32 len = val->len;
+            *out_len = len;
+            *out_data = base + off;
+            *out_type = tbl->type;
+        }
+    }
+    return 0;
+fail:
+    *out_data = 0;
+    *out_len = 0;
+    *out_type = 0;
+    return err;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00033ADC", func_00033D50);
+#endif
 #endif
