@@ -3,6 +3,7 @@
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#define PAF_PHEVENT_INLINE_DTOR 1
 #include "pafmini_decls.h"
 
 struct PhMenuItemSlot {
@@ -71,23 +72,6 @@ s32 _ZN3paf9PhHandler9IsTimerCBEi(void *self, s32 id);
 }
 
 #if FW_VERSION == 100
-extern M2C_UNK D_000D1940;
-extern "C" void _ZN3paf7PhEventC1Ejjjiiii(void *, u32, u32, u32, s32, s32, s32, s32);
-struct PhEvent_SS {
-    void *vt;
-    u32 type;
-    u32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    PhEvent_SS(u32 a, u32 b, u32 c, s32 d, s32 e, s32 f, s32 g) {
-        _ZN3paf7PhEventC1Ejjjiiii(this, a, b, c, d, e, f, g);
-    }
-    ~PhEvent_SS() { vt = &D_000D1940; }
-};
-
 struct PhMenuList_SS : public paf::PhWidget {
     u8 f330;
     u8 pad331[3];
@@ -117,7 +101,7 @@ extern "C" void func_00079EC8(void *);
 
 s32 paf::PhMenuList::SetSelected(int idx) {
     PhMenuList_SS *self = (PhMenuList_SS *)this;
-    PhEvent_SS ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+    paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
     if (self->f330 == 0) {
         return -1;
     }
@@ -205,7 +189,7 @@ extern "C" void func_000679A4(void *, float, float, s32);
 extern "C" s32 func_0007B6E8(void *self_, s32 idx) {
     PhMenuList_7B6E8 *self = (PhMenuList_7B6E8 *)self_;
     float bottom = self->f354 + (float)(self->f33C - 1);
-    PhEvent_SS ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+    paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
     float fidx = (float)idx;
     if (self->f330 == 0) {
         return -1;

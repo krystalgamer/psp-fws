@@ -3,6 +3,7 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#define PAF_PHEVENT_INLINE_DTOR 1
 #define func_00043008 _decl_func_00043008
 #include "pafmini_decls.h"
 #undef func_00043008
@@ -321,38 +322,30 @@ int paf::PhHandler::HandleFocusOutEvent(paf::PhEvent *e) {
     return r;
 }
 
-struct PhEvent_4316C {
-    void *vtbl;
-    u32 flags;
-    u32 pad[6];
-    ~PhEvent_4316C() { vtbl = &D_000D1940; }
-};
 struct PhHandler_4316C : paf::PhHandler {
     virtual int vIsInherit(const char *) const;
     virtual void v04();
     virtual void v08();
     virtual void v0C();
     virtual void v10();
-    virtual int v14(PhEvent_4316C *);
+    virtual int v14(paf::PhEvent *);
 };
-extern "C" void _ZN3paf7PhEventC1Ejjjiiii(PhEvent_4316C *, u32, u32, u32, s32, s32, s32, s32);
 
-extern "C" s32 func_0004316C(PhHandler_4316C *self, PhEvent_4316C *ev) {
+extern "C" s32 func_0004316C(PhHandler_4316C *self, paf::PhEvent *ev) {
     PhHandler_4316C *cur = (PhHandler_4316C *)D_000E1788;
-    ev->flags = (ev->flags & 0xFFF0FFFF) | 0x20000;
+    ev->type = (ev->type & 0xFFF0FFFF) | 0x20000;
     if (self == cur && (*(u32 *)((char *)self + 0x10) & 0x10)) {
         return 0;
     }
     if (cur != 0) {
-        PhEvent_4316C e;
-        _ZN3paf7PhEventC1Ejjjiiii(&e, 0x82, 0x100000, 0, 0, 0, 0, 0);
+        paf::PhEvent e(0x82, 0x100000, 0, 0, 0, 0, 0);
         if (cur->v14(&e) < 0) return -1;
     }
     if (self->vIsInherit((const char *)paf::PhWidget::WidgetType())) {
         func_0003F624((s32)self);
     }
     *(u32 *)((char *)self + 0x10) |= 0x10;
-    self->DoCallBack(0x20001, (paf::PhEvent *)ev);
+    self->DoCallBack(0x20001, ev);
     return 1;
 }
 

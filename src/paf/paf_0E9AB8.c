@@ -1,6 +1,7 @@
 /* cflags[100]: -O2 -fno-merge-constants */
 /* lang: c++ */
 #include "common.h"
+#define PAF_PHEVENT_INLINE_DTOR 1
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
@@ -839,23 +840,6 @@ extern "C" void func_0008FB88(PhMenuList100 *self, s32 idx, vec4 col);
 #endif
 
 #if FW_VERSION == 100
-extern M2C_UNK D_0016EE68;
-extern "C" void _ZN3paf7PhEventC1Ejjjiiii(void *, u32, u32, u32, s32, s32, s32, s32);
-struct PhEvent_SS {
-    void *vt;
-    u32 type;
-    u32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    PhEvent_SS(u32 a, u32 b, u32 c, s32 d, s32 e, s32 f, s32 g) {
-        _ZN3paf7PhEventC1Ejjjiiii(this, a, b, c, d, e, f, g);
-    }
-    ~PhEvent_SS() { vt = &D_0016EE68; }
-};
-
 struct PhMenuList_SS : public paf::PhWidget {
     u8 f330;
     u8 pad331[3];
@@ -885,7 +869,7 @@ extern "C" void func_0008DF84(void *);
 
 s32 paf::PhMenuList::SetSelected(int idx) {
     PhMenuList_SS *self = (PhMenuList_SS *)this;
-    PhEvent_SS ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+    paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
     if (self->f330 == 0) {
         return -1;
     }
@@ -1004,7 +988,7 @@ extern "C" void func_000EF900(void *, float, float, s32);
 extern "C" s32 func_0008F7A4(void *self_, s32 idx) {
     PhMenuList_8F7A4 *self = (PhMenuList_8F7A4 *)self_;
     float bottom = self->f354 + (float)(self->f33C - 1);
-    PhEvent_SS ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+    paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
     float fidx = (float)idx;
     if (self->f330 == 0) {
         return -1;

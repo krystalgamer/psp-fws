@@ -77,13 +77,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000153F8);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void _ZN3paf7PhEventC1Ev(void *);
-struct Ev155BC {
-    void *vt;
-    u8 pad[0x1C];
-    Ev155BC() { _ZN3paf7PhEventC1Ev(this); }
-    ~Ev155BC() { vt = &D_00041668; }
-};
 struct W155BC : paf::PhWidget {
     void SetVis(bool v) {
         *((bool *)this + 0x1FE) = v;
@@ -124,7 +117,7 @@ extern "C" void func_000155BC(s32 a0, s32 a1, void *a2, M2C_UNK a3) {
     if (self->p80 != 0) self->p80->SetVis(true);
     if (self->p40 != 0) {
         ((void (*)(void *, s32, s32))(*(void ***)self->p40)[0xB8 / 4])(self->p40, 0, 0);
-        Ev155BC ev;
+        paf::PhEvent ev;
         func_00014E68(self->p40, &ev, self);
     }
 }
@@ -142,7 +135,7 @@ extern "C" void func_000156E0(s32 a0, s32 a1, void *a2, M2C_UNK a3) {
     if (self->p80 != 0) self->p80->SetVis(true);
     if (self->p4C != 0) {
         ((void (*)(void *, s32, s32))(*(void ***)self->p4C)[0xB8 / 4])(self->p4C, 0, 0);
-        Ev155BC ev;
+        paf::PhEvent ev;
         func_00015014((s32)self->p4C, (s32)&ev, (s32)self);
     }
 }

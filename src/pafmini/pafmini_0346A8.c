@@ -4,6 +4,7 @@
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#define PAF_PHEVENT_INLINE_DTOR 1
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
@@ -3454,7 +3455,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf12PhDispatcher9EventExecEPNS_7
 #endif
 
 #if FW_VERSION == 100
-extern "C" void _ZN3paf7PhEventC1Ejjjiiii(void *, u32, u32, u32, s32, s32, s32, s32);
 struct FocusObj_403DC {
     virtual void v0();
     virtual void v1();
@@ -3462,15 +3462,6 @@ struct FocusObj_403DC {
     virtual void v3();
     virtual void v4();
     virtual s32 v5(void *);
-};
-struct PhEvent_403DC {
-    void *vt;
-    u32 id;
-    u8 pad[0x18];
-    PhEvent_403DC(u32 a, u32 b, u32 c, s32 d, s32 e, s32 f, s32 g) {
-        _ZN3paf7PhEventC1Ejjjiiii(this, a, b, c, d, e, f, g);
-    }
-    ~PhEvent_403DC() { vt = &D_000D1940; }
 };
 struct It_403DC {
     void **p;
@@ -3513,11 +3504,11 @@ extern "C" s32 func_000403DC(void *self_, void *w_) {
     if (it == self->list.end()) {
         return 0;
     }
-    PhEvent_403DC ev(0x102, 0x100000, 0, 0, 0, 0, 0);
+    paf::PhEvent ev(0x102, 0x100000, 0, 0, 0, 0, 0);
     if (self->focus != 0) {
         self->focus->v5(&ev);
     }
-    ev.id = 0x110101;
+    ev.type = 0x110101;
     self->focus = w;
     w->v5(&ev);
     return 1;
