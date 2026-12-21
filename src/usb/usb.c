@@ -3057,7 +3057,82 @@ INCLUDE_ASM("nonmatchings/usb", func_00006334);
 INCLUDE_ASM("nonmatchings/usb", func_000062BC);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+s32 func_00006414(UsbbdHwEp *hw) {
+    UsbbdEpRec *rec = hw->rec;
+    UsbbdDmaDesc *desc = (UsbbdDmaDesc *)hw->unk10;
+    SceUsbdDeviceReq *req = rec->head;
+    s32 ep = rec->endpoint->busEndpointNumber;
+    u32 flags = hw->flags;
+    u32 status;
+
+    hw->flags = flags & ~0x400;
+    if (req == NULL) {
+        if (g_usbbd.actState == 0x200 && g_usbbd.cableState == 0x20 && g_usbbd.connState != 4) {
+            Kprintf("usbbd ERROR : EP%d no request\n", ep);
+        }
+        return -1;
+    }
+
+    status = *(u32 *)desc;
+    if ((status & 0xF0000000) == 0x40000000) {
+        Kprintf("usbbd ERROR : IN : invalid Tx DMA COMP interrupt. DMA is busy\n");
+        return 0;
+    }
+    if ((status & 0xF0000000) != 0x80000000) {
+        Kprintf("usbbd ERROR : IN : invalid descriptor's status bs=%d, stat=%d\n", status >> 30, (status >> 28) & 3);
+    } else {
+        if ((flags & 0x300) == 0) {
+            req->transmittedBytes += desc->length;
+        }
+    }
+
+    *(u32 *)desc |= 0xC0000000;
+
+    if (hw->flags & 0xC0) {
+        if (((UsbbdHwEpBf *)hw)->b9) {
+            func_000026E8(ep);
+        }
+        if (((UsbbdHwEpBf *)hw)->b6) {
+            func_00003A10(ep);
+        } else {
+            func_00003C34(ep);
+        }
+        return 0;
+    }
+    if (((UsbbdHwEpBf *)hw)->b9) {
+        func_000026E8(ep);
+        return 0;
+    }
+    if (((UsbbdHwEpBf *)hw)->b8) {
+        sceUsbbdReqCancel(rec->head);
+        return 0;
+    }
+    if ((u32)req->size >= (u32)req->transmittedBytes) {
+        if ((u32)req->size == (u32)req->transmittedBytes) {
+            if (((u32)req->size % rec->maxPacketSize) != 0 ||
+                req->isControlRequest == 0 ||
+                ((hw->flags >> 1) & 1) != 0) {
+                goto finish;
+            }
+        }
+        func_000062BC(hw);
+        return 0;
+    }
+finish:
+    if (ep != 0) {
+        func_00002808(rec, 0);
+        return 0;
+    }
+    if (g_usbbdHw.unk21E == 0 && g_usbbdHw.unk220 == 0) {
+        g_usbbdHw.eps[0].flags |= 8;
+        *(volatile u32 *)0xBD800200 |= 0x100;
+    }
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/usb", func_00006694);
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/usb", func_00006414);
 
 INCLUDE_ASM("nonmatchings/usb", func_00006694);

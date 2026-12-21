@@ -144,7 +144,69 @@ s32 func_00006D74(SceWlanMac *mac) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_00006DFC(SceWlanMac *mac) {
+    u8 *buf;
+    s32 i;
+
+    buf = (u8 *)func_0000840C(mac->sc, 0x40);
+    memset(buf, 0, 0x40);
+    func_0000BF78(mac, 0, 0x40, buf);
+
+    *(SceWlanBytes2 *)&mac->chip.id[0] = *(SceWlanBytes2 *)&buf[0];
+    mac->chip.id[0] = __builtin_allegrex_wsbh(mac->chip.id[0]);
+    *(SceWlanBytes2 *)&mac->chip.id[1] = *(SceWlanBytes2 *)&buf[2];
+    mac->chip.id[1] = __builtin_allegrex_wsbh(mac->chip.id[1]);
+    *(SceWlanBytes2 *)&mac->chip.id[2] = *(SceWlanBytes2 *)&buf[4];
+    mac->chip.id[2] = __builtin_allegrex_wsbh(mac->chip.id[2]);
+
+    for (i = 0; i < 7; i++) {
+        *(SceWlanBytes2 *)&mac->chip.ent[i].type = *(SceWlanBytes2 *)&buf[8 + i * 8];
+        mac->chip.ent[i].type = __builtin_allegrex_wsbh(mac->chip.ent[i].type);
+        *(SceWlanBytes2 *)&mac->chip.ent[i].off = *(SceWlanBytes2 *)&buf[10 + i * 8];
+        mac->chip.ent[i].off = __builtin_allegrex_wsbh(mac->chip.ent[i].off);
+        *(SceWlanBytes2 *)&mac->chip.ent[i].len = *(SceWlanBytes2 *)&buf[12 + i * 8];
+        mac->chip.ent[i].len = __builtin_allegrex_wsbh(mac->chip.ent[i].len);
+    }
+
+    for (i = 0; i < 7; i++) {
+        if ((u16)(mac->chip.ent[i].type - 1) < 8) {
+            u8 *cis = (u8 *)func_0000840C(mac->sc, mac->chip.ent[i].len);
+            if (cis != NULL) {
+                u16 len = mac->chip.ent[i].len;
+                u8 *p;
+                u16 pos;
+                func_0000BF78(mac, mac->chip.ent[i].off, len, cis);
+                p = cis;
+                pos = 0;
+                while (pos < len) {
+                    SceWlanCisTupleHdr hdr;
+                    hdr = *(SceWlanCisTupleHdr *)p;
+                    if (hdr.code == 0x15) {
+                        s32 j = 0;
+                        while (j < hdr.len) {
+                            while (p[j + 4] != 0) {
+                                j++;
+                            }
+                            j++;
+                        }
+                    }
+                    if (hdr.code == 0xFF) {
+                        break;
+                    }
+                    p += hdr.len + 2;
+                    pos += hdr.len + 2;
+                }
+                func_000067B8(mac->sc, cis);
+            }
+        }
+    }
+    func_000067B8(mac->sc, buf);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan_00006B04", func_00006DFC);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00007060(SceWlanMac *mac, s32 dir, void *buf, s32 len) {

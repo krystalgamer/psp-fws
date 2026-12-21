@@ -191,9 +191,26 @@ typedef struct {
 } SceWlanBssEnt;
 
 typedef struct {
+    u16 type;                   /* 0x00 */
+    u16 off;                    /* 0x02 */
+    u16 len;                    /* 0x04 */
+    u16 pad;                    /* 0x06 */
+} SceWlanCisEnt;
+
+typedef struct {
     u16 id[3];                  /* 0x00 */
-    u8 unk6[0x3E - 6];
+    SceWlanCisEnt ent[7];       /* 0x06 */
 } SceWlanChipInfo;
+typedef char chk_SceWlanChipInfo[(sizeof(SceWlanChipInfo) == 0x3E) ? 1 : -1];
+
+typedef struct {
+    u8 b[2];
+} SceWlanBytes2;
+
+typedef struct {
+    u8 code;
+    u8 len;
+} SceWlanCisTupleHdr;
 
 /* HAL request block passed to func_0000A98C */
 typedef struct {
