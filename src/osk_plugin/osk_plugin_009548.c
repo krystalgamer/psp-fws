@@ -321,7 +321,104 @@ void func_000097E8(const char *str) {
 INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_000097E8);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0000A310(s32);
+
+extern "C" void func_00009A70(s32 key) {
+    s32 f_digit = 0;
+    s32 f_confirm = 0;
+    s32 f_cancel = 0;
+    s32 f_delete = 0;
+    s32 mode = 1;
+
+    switch (key) {
+    case 6:
+        mode = 1;
+    case 2:
+    do_mode:
+        func_00009FD8();
+        if (mode == 1) {
+            func_00009F7C();
+            D_0000E480 = -1;
+        }
+        func_0000E8C4(mode, 1);
+        func_00009F7C();
+        D_0000E480 = -1;
+        return;
+    case 0:
+        f_cancel = 1;
+        break;
+    case 3:
+        mode = 0;
+        goto do_mode;
+    case 4:
+        mode = 2;
+        goto do_mode;
+    case 5:
+        mode = 3;
+        goto do_mode;
+    case 1:
+    case 7:
+    case 8:
+    default:
+        func_00009FD8();
+        func_00009F7C();
+        D_0000E480 = -1;
+        return;
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+    case 14:
+    case 15:
+    case 16:
+    case 17:
+        f_digit = 1;
+        break;
+    case 18:
+        f_confirm = 1;
+        break;
+    case 19:
+        f_digit = 1;
+        break;
+    case 20:
+        f_delete = 1;
+        break;
+    }
+
+    if (f_digit) {
+        if (func_0000A478(key, D_0000E480) != 0) {
+            D_0000E480 = key;
+        } else {
+            D_0000E480 = -1;
+        }
+    } else if (f_confirm) {
+        if (D_0000E480 >= 0) {
+            func_0000A310(D_0000E480);
+            if (func_0000A1B8() != 0) {
+                D_0000F38C = 1;
+            }
+        }
+    } else if (f_cancel) {
+        func_00009FD8();
+        func_0000EAD8(1);
+        func_0000E8C4(1, 1);
+        func_00009F7C();
+        D_0000E480 = -1;
+    } else if (f_delete) {
+        func_00009FD8();
+        func_0000EBB8();
+        func_0000E8C4(1, 1);
+        func_00009F7C();
+        D_0000E480 = -1;
+    }
+}
+extern const u32 osk_9a70_rodata_pad;
+const u32 osk_9a70_rodata_pad = 0;
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_00009A70);
+#endif
 
 void func_00009C00(s32 arg0, s32 arg1) {
     D_0000F390 = arg0;

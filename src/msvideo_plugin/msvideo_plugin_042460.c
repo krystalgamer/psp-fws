@@ -1342,7 +1342,253 @@ extern "C" s32 func_0004461C(s32 a0, s32 *a1, s32 a2) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004461C);
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION == 100
+struct Track446CC {
+    u8 pad0[0x08];
+    Track446CC *next;     /* +0x08 */
+    u8 padC[0x5C];
+    u32 f68;              /* +0x68 */
+    u8 pad6C[0x10C];
+    u8 f178[0x10C];       /* +0x178 */
+    void *f284;           /* +0x284 */
+};
+
+struct Moof446CC {
+    u32 size;             /* +0x00 */
+    u32 type;             /* +0x04 */
+    u8 pad8[0x10];
+    u32 trafCount;        /* +0x18 */
+    void *trafs[128];     /* +0x1C .. +0x21B */
+    u8 pad21C[4];
+    u32 offset220;        /* +0x220 */
+    u32 pad224;
+    u32 end228;           /* +0x228 */
+};
+
+struct Top446CC {
+    u32 moovSize;         /* +0x00 */
+    u32 moovType;         /* +0x04 */
+    u32 trackCount;       /* +0x08 */
+    u8 padC[0x14];
+    u32 mvhd20;           /* +0x20 */
+    u8 pad24[0x5C];
+    Track446CC *firstTrk; /* +0x80 */
+    u32 pad84;
+    u32 f88;              /* +0x88 */
+    Top446CC *moovSelf;   /* +0x8C */
+    u32 f90;              /* +0x90 */
+    u32 pad94;
+    u32 profSize;         /* +0x98 */
+    u32 profType;         /* +0x9C */
+    u32 profUuid[4];      /* +0xA0 */
+    u8 profVer;           /* +0xB0 */
+    u8 profFlags[3];      /* +0xB1 */
+    u8 padB4[0x18];
+    u32 ftypSize;         /* +0xCC */
+    u8 padD0[0x24];
+    u32 fF4;              /* +0xF4 */
+};
+
+struct Stream446CC {
+    s32 fd;               /* +0x00 */
+    u32 err;              /* +0x04 */
+    u32 f8;               /* +0x08 */
+    u32 fC;               /* +0x0C */
+    u32 f10;              /* +0x10 */
+};
+
+struct Moov44CFC;
+struct Stream44CFC;
+struct Ftyp46510;
+
+extern "C" {
+s32 func_0003A1CC(s32, s32);
+s32 func_00044CFC(Moov44CFC *, u32, Stream44CFC *);
+s32 func_00046510(Ftyp46510 *, u32 *, u32 *, s32 *);
+s32 func_00046694(void *, u32, void *);
+s32 func_00049140(void **, s32, s32, s32, s32 *);
+s32 func_0003E728(Moof446CC *, u32, Stream446CC *);
+void func_0003FF80(Top446CC *, Moof446CC *);
+void func_0004056C(void *, Moof446CC *, void *);
+}
+
+extern "C" s32 func_000446CC(s32 self_in, s32 rem, s32 *st_in, s32 mode) {
+    Top446CC *self = (Top446CC *) self_in;
+    Stream446CC *st = (Stream446CC *) st_in;
+    u32 uuid[4];
+    u8 ver;
+    u32 totalSize = (u32) rem;
+    u32 boxSize;
+    Moof446CC *moof = NULL;
+    u16 moofCount = 0;
+    Moof446CC *prevMoof = NULL;
+    u32 i;
+    u32 boxType;
+
+    while ((u32) rem >= 8) {
+        boxSize = func_000590D0((s32) st);
+        if (boxSize < 8) {
+            func_0004912C(0x736D666D, 1, (void *) st);
+            return 0;
+        }
+        boxType = func_000590D0((s32) st);
+        if ((u32) rem < boxSize) {
+            func_0004912C(boxType, 1, (void *) st);
+            boxSize = (u32) rem;
+        }
+        u32 nextPos = func_000189C8(st->fd) + boxSize - 8;
+        switch (boxType) {
+        case 0x66747970: /* 'ftyp' */
+            if (boxSize < 16) {
+                func_0004912C(0x66747970, 0x20000000, (void *) st);
+            } else if (self->ftypSize != 0) {
+                func_0004912C(0x66747970, 8, (void *) st);
+                func_0003A1CC(st->fd, nextPos);
+            } else {
+                func_00046510((Ftyp46510 *) &self->ftypSize, (u32 *) &rem, &boxSize, (s32 *) st);
+            }
+            break;
+        case 0x6D6F6F76: /* 'moov' */
+            if (self->moovSize == 0) {
+                self->moovSize = boxSize;
+                self->moovType = boxType;
+                self->moovSelf = self;
+                if (func_00044CFC((Moov44CFC *) self, boxSize - 8, (Stream44CFC *) st) == 0x5001) {
+                    return 0x5001;
+                }
+                for (i = 0; i < self->trackCount; i++) {
+                    Track446CC *tr = (Track446CC *) func_00042278((s32) self, i);
+                    tr->f68 = self->mvhd20;
+                }
+                self->f88 = totalSize;
+                self->f90 = nextPos - boxSize;
+                if (mode != 0) {
+                    Track446CC *tr = self->firstTrk;
+                    for (i = 0; i < self->trackCount && tr != NULL; i++) {
+                        tr->f284 = tr->f178;
+                        tr = tr->next;
+                    }
+                    self->fF4 = 1;
+                }
+            } else {
+                func_0004912C(0x6D6F6F76, 8, (void *) st);
+                func_0003A1CC(st->fd, nextPos);
+            }
+            break;
+        case 0x6D6F6F66: /* 'moof' */
+            if (moofCount == 0) {
+                self->f88 = nextPos - boxSize;
+                st->f10 = 1;
+            } else if (prevMoof != NULL) {
+                prevMoof->end228 = nextPos - boxSize;
+            }
+            if (mode == 1) {
+                if (func_00049140((void **) &moof, (s32) boxType, 0x22C, (s32) nextPos, (s32 *) st) != 0x5001) {
+                    moof->size = boxSize;
+                    moof->type = boxType;
+                    if (func_0003E728(moof, boxSize - 8, st) == 0x5001) {
+                        for (u8 j = 0; j < moof->trafCount; j++) {
+                            func_0003F9E8((struct Unk_func_0003F9E8_0 *) moof->trafs[j]);
+                            moof->trafs[j] = NULL;
+                        }
+                        moof->trafCount = 0;
+                    }
+                    func_0003FF80(self, moof);
+                    moof->offset220 = nextPos - boxSize;
+                    if (moof->trafCount != 0) {
+                        void *prevTraf = NULL;
+                        for (u32 k = 0; k < moof->trafCount; k++) {
+                            func_0004056C(prevTraf, moof, moof->trafs[k]);
+                            prevTraf = moof->trafs[k];
+                        }
+                    }
+                    moofCount++;
+                    prevMoof = moof;
+                    moof = NULL;
+                    prevMoof->end228 = totalSize;
+                }
+            } else if (mode == 2) {
+                moofCount++;
+                func_0003A1CC(st->fd, nextPos);
+            } else {
+                func_0004912C(0x736D666D, 4, (void *) st);
+                func_0003A1CC(st->fd, nextPos);
+            }
+            break;
+        case 0x75756964: /* 'uuid' */
+            if (boxSize < 24) {
+                func_0004912C(0x75756964, 0x20000000, (void *) st);
+                return 0;
+            }
+            for (i = 0; i < 4; i++) {
+                uuid[i] = func_000590D0((s32) st);
+            }
+            if (uuid[1] == 0x21D24FCE && uuid[2] == 0xBB88695C && uuid[3] == 0xFAC9C740) {
+                if (uuid[0] != 0x50524F46) {
+                    func_0004912C(0x736D666D, 4, (void *) st);
+                    func_0003A1CC(st->fd, nextPos);
+                } else if (boxSize < 12) {
+                    func_0004912C(boxType, 0x20000000, (void *) st);
+                } else {
+                    func_00059210((s32 *) &ver, 1, (s32) st);
+                    if (ver != 0) {
+                        func_0004912C(boxType, 4, (void *) st);
+                        func_0003A1CC(st->fd, nextPos);
+                    } else if (boxSize < 32) {
+                        func_0004912C(self->profType, 0x20000000, (void *) st);
+                        return 0;
+                    } else if (self->profSize == 0) {
+                        self->profSize = boxSize;
+                        self->profType = boxType;
+                        for (i = 0; i < 4; i++) {
+                            self->profUuid[i] = uuid[i];
+                        }
+                        self->profVer = ver;
+                        func_00059210((s32 *) self->profFlags, 3, (s32) st);
+                        u32 cnt = func_000590D0((s32) st);
+                        if (func_00046694(&self->profSize, cnt, st) != 0) {
+                            return 0x5001;
+                        }
+                    } else {
+                        func_0004912C(boxType, 8, (void *) st);
+                        func_0003A1CC(st->fd, nextPos);
+                    }
+                }
+            } else {
+                func_0004912C(boxType, 4, (void *) st);
+                func_0003A1CC(st->fd, nextPos);
+            }
+            break;
+        case 0x66726565: /* 'free' */
+            func_0003A1CC(st->fd, nextPos);
+            break;
+        case 0x6D646174: /* 'mdat' */
+            func_0003A1CC(st->fd, nextPos);
+            break;
+        case 0x77696465: /* 'wide' */
+        default:
+            func_0004912C(0x736D666D, 4, (void *) st);
+            func_0003A1CC(st->fd, nextPos);
+            break;
+        }
+        if ((st->err & 0xE0000000) != 0) {
+            return 0x5001;
+        }
+        if (func_000189C8(st->fd) < nextPos) {
+            func_0004912C(boxType, 1, (void *) st);
+            func_0003A1CC(st->fd, nextPos);
+        }
+        rem -= boxSize;
+    }
+    if (rem != 0) {
+        func_0004912C(0x736D666D, 1, (void *) st);
+    }
+    if (mode == 1 && self->moovSize == 0) {
+        return 0x200F;
+    }
+    return 0;
+}
+#elif FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_000446CC);
 #endif
 
@@ -3976,7 +4222,10 @@ struct Stbl498A4 {
     u8 pad5C[0x10];
     u8 stsc[0x10];      /* +0x6C */
     u32 stscCnt;        /* +0x7C */
-    u8 pad80[0x10];
+    u32 pad80;          /* +0x80 */
+    u32 stscIdx;        /* +0x84 */
+    u32 stscSample;     /* +0x88 */
+    u32 pad8C;          /* +0x8C */
     u32 stszSize;       /* +0x90 */
     u32 stszType;       /* +0x94 */
     u8 pad98[0x8];
@@ -4262,7 +4511,7 @@ struct Obj4A140 {
     u8 padA4[0x64];
     Sub4A140 *m108;
 };
-extern "C" s32 func_0004B068(...);
+extern "C" s32 func_0004B068(s32, u32, u32 *, u32 *);
 
 extern "C" s32 func_0004A140(s32 arg0) {
     Obj4A140 *self = (Obj4A140 *)arg0;
@@ -4277,7 +4526,7 @@ extern "C" s32 func_0004A140(s32 arg0) {
         if (sub->m14 == sub->m00 + self->mA0) {
             count = sub->m20;
         } else {
-            func_0004B068(self, sub->m14, &sp0, &sp4);
+            func_0004B068((s32)self, sub->m14, &sp0, &sp4);
             count = 0;
             for (u32 i = 0; i < self->m108->m20; i++) {
                 func_0005CFDC(self->m108->m1C, i, 0, (s32)&sp4);
@@ -4717,7 +4966,87 @@ extern "C" s32 func_0004AB74(s32 self, u32 idx, s32 a2, s32 a3) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004AB74);
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" s32 func_0004AC04(s32 self_in, u32 chunk, s32 *outSample, s32 *outCount, s32 *outDesc) {
+    Stbl498A4 *self = (Stbl498A4 *)self_in;
+    if (chunk >= self->f108->f4 + self->stcoCnt || chunk < self->f108->f4) {
+        return 0x100E;
+    }
+    if (self->stscCnt == 0) {
+        return 0x100E;
+    }
+    if (self->stscIdx == 0) {
+        self->stscSample = self->f108->f0;
+    }
+    u32 first;
+    u32 nextFirst;
+    u32 curFirst = func_0004B538((s32)self->stsc, self->stscIdx, 0) - 1;
+    if (chunk < curFirst) {
+        if (chunk - self->f108->f4 < curFirst - chunk) {
+            self->stscIdx = 0;
+            self->stscSample = self->f108->f0;
+        }
+    } else if (curFirst < chunk) {
+        if (self->stscIdx != self->stscCnt - 1) {
+            if ((self->f108->f4 + self->stcoCnt) - chunk < chunk - curFirst) {
+                self->stscIdx = self->stscCnt - 1;
+                nextFirst = self->f108->f4 + self->stcoCnt + 1;
+                first = func_0004B538((s32)self->stsc, self->stscIdx, 0);
+                u32 lastSpc = func_0004B538((s32)self->stsc, self->stscCnt - 1, 1);
+                self->stscSample = (self->f108->f0 + self->fA0) - (nextFirst - first) * lastSpc;
+            }
+        }
+    }
+    curFirst = func_0004B538((s32)self->stsc, self->stscIdx, 0) - 1;
+    u32 sample;
+    u32 i;
+    if (chunk >= curFirst) {
+        first = curFirst;
+        i = self->stscIdx;
+        sample = self->stscSample;
+        for (; i < self->stscCnt; i++) {
+            if (i == self->stscCnt - 1) {
+                nextFirst = self->f108->f4 + self->stcoCnt;
+            } else {
+                nextFirst = func_0004B538((s32)self->stsc, i + 1, 0) - 1;
+            }
+            u32 spc = func_0004B538((s32)self->stsc, i, 1);
+            if (chunk < nextFirst) {
+                *outSample = sample + (chunk - first) * spc;
+                *outCount = spc;
+                *outDesc = func_0004B538((s32)self->stsc, i, 2);
+                self->stscIdx = i;
+                self->stscSample = sample;
+                return 0;
+            }
+            sample += (nextFirst - first) * spc;
+            first = nextFirst;
+        }
+        return 0x2003;
+    } else {
+        first = curFirst;
+        sample = self->stscSample;
+        for (i = 0; i < self->stscIdx; i++) {
+            u32 idx = (self->stscIdx - i) - 1;
+            nextFirst = func_0004B538((s32)self->stsc, idx, 0) - 1;
+            u32 spc = func_0004B538((s32)self->stsc, idx, 1);
+            sample -= (first - nextFirst) * spc;
+            first = nextFirst;
+            if (chunk >= nextFirst) {
+                *outSample = sample + (chunk - nextFirst) * spc;
+                *outCount = spc;
+                *outDesc = func_0004B538((s32)self->stsc, idx, 2);
+                self->stscIdx = idx;
+                self->stscSample = sample;
+                return 0;
+            }
+        }
+    }
+    return 0x2003;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004AC04);
 #endif
 
@@ -4739,16 +5068,15 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004AF50);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0004B068(...);
 struct O4AFE0 { u8 pad[0x34]; u32 f34; };
 
 extern "C" s32 func_0004AFE0(s32 self, u32 idx, s32 a2, s32 a3) {
     O4AFE0 *o = *(O4AFE0 **) (self + 0x108);
-    s32 sp0;
+    u32 sp0;
     if (o == 0) return 7;
     if (idx < o->f34) return 0x2009;
     if (func_0004BE54(self, idx, a3) != 0) return 0x2009;
-    return func_0004B068(self, idx, a2, &sp0);
+    return func_0004B068(self, idx, (u32 *)a2, &sp0);
 }
 #endif
 
@@ -5545,7 +5873,113 @@ s32 func_0004CA9C(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004CA9C);
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION == 100
+struct Tbl4CB20 {
+    u32 f00;
+    u32 f04;
+    u32 f08;
+    u32 f0C;
+    u32 count;
+    u32 f14;
+    u32 curIdx;
+    u32 curSample;
+};
+
+struct Stbl4CB20 {
+    u8 pad00[0x48];
+    Tbl4CB20 stss;
+    u8 pad68[0x38];
+    u32 fA0;
+    u8 padA4[0x64];
+    Sub108_498A4 *f108;
+};
+
+extern "C" s32 func_0004CB20(s32 self_in, s32 sample_in, s32 out_in) {
+    Stbl4CB20 *self = (Stbl4CB20 *)self_in;
+    u32 sample = (u32)sample_in;
+    u32 *out = (u32 *)out_in;
+    if (sample >= self->f108->f0 + self->fA0 || sample < self->f108->f0) {
+        return 0x2009;
+    }
+    Tbl4CB20 *tbl = &self->stss;
+    if (tbl->f00 == 0) {
+        *out = 1;
+        return 0;
+    }
+    if (tbl->count == 0) {
+        *out = 0;
+        return 0;
+    }
+    if (tbl->curIdx == 0) {
+        tbl->curSample = func_0004B5EC((s32)tbl, 0) - 1;
+    }
+    if (sample < tbl->curSample && tbl->curIdx != 0) {
+        if (sample - self->f108->f0 < tbl->curSample - sample) {
+            tbl->curIdx = 0;
+            tbl->curSample = func_0004B5EC((s32)tbl, 0) - 1;
+        }
+    } else if (tbl->curSample < sample) {
+        if (tbl->curIdx != tbl->count - 1) {
+            if ((self->f108->f0 + self->fA0) - sample < sample - tbl->curSample) {
+                tbl->curIdx = tbl->count - 1;
+                tbl->curSample = func_0004B5EC((s32)tbl, tbl->curIdx) - 1;
+            }
+        }
+    }
+    u32 i = 0;
+    u32 val;
+    if (sample < tbl->curSample) {
+        if (tbl->curIdx == 0) {
+            goto out_zero;
+        }
+        {
+            u32 startIdx = tbl->curIdx - 1;
+            for (; i <= startIdx; i++) {
+                u32 idx = startIdx - i;
+                val = func_0004B5EC((s32)tbl, idx) - 1;
+                if (val == sample) {
+                    *out = 1;
+                    tbl->curIdx = idx;
+                    tbl->curSample = val;
+                    return 0;
+                }
+                if (val < sample) {
+                    *out = 0;
+                    return 0;
+                }
+                tbl->curIdx = idx;
+                tbl->curSample = val;
+            }
+        }
+    out_zero:
+        *out = 0;
+        return 0;
+    } else if (tbl->curSample == sample) {
+        *out = 1;
+        return 0;
+    } else {
+        for (i = tbl->curIdx + 1; i < tbl->count; i++) {
+            val = func_0004B5EC((s32)tbl, i) - 1;
+            if (val == sample) {
+                *out = 1;
+                tbl->curIdx = i;
+                tbl->curSample = val;
+                return 0;
+            }
+            if (sample < val) {
+                *out = 0;
+                return 0;
+            }
+            tbl->curIdx = i;
+            tbl->curSample = val;
+        }
+        *out = 0;
+        return 0;
+    }
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004CB20);
 #endif
 
