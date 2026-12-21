@@ -1401,7 +1401,9 @@ enum PSJS_EXCEPTION_TYPE {};
 PSJSValueImpl *PSJS_BuildValueImpl_Error(PSJSContext const&, PSJS_EXCEPTION_TYPE, char const*);
 PSJSValueImpl *PSJS_BuildValueImpl_Array(PSJSContext const&, int, PSJSValue*);
 PSJSValue PSJS_BuildValue_TemporaryObject(PSJSContext const&);
+#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 extern "C" s32 func_00009228(void *, void *, PSJSValue *);
+#endif
 int PSJS_ExecFunc(PSJSContext const&, PSJSValue const&, PSJSValue&, int, PSJSValue*, PSJSValue*);
 int PSJS_InternalExecFunc(PSJSContext const&, PSJSValue const&, PSJSValue&, int, PSJSValue*, PSJSValue*);
 void PSJS_RecycleValue_TemporaryObject(PSJSContext const&, PSJSValue&);
@@ -7620,7 +7622,9 @@ s32 func_000022F0(s32, s32, s32);
 void func_000024CC(void *arg0, void *arg1);
 void *func_00002578(void **arg0);
 s32 func_000025BC(s32, s32, s32);
+#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 s32 func_00002AE4(s32, s32);
+#endif
 s32 func_00002C90(void);
 #ifdef __cplusplus
 void func_0000184C(struct Unk_D_001A4E1C *, paf::PhWidget *);
@@ -7629,14 +7633,22 @@ s32 func_00002EBC(s32, s32);
 s32 func_000031F4(s32, s32);
 M2C_UNK func_00003724(s32, s32);
 void func_00004F70(s32, s32);
+#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 s32 func_0000515C(s32);
+#endif
+#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 s32 func_0000519C(s32, s32);
+#endif
 void func_000052E8(s32 arg0, s32 arg1, s32 arg2);
 void func_0000531C(s32 arg0, s32 arg1, s32 arg2);
+#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 s32 func_00005AF8(s32, s32, s32);
+#endif
 void func_00005B88(s32 arg0, s32 arg1, s32 arg2);
 s32 func_0000A6DC(struct Unk_func_0000A6DC_0 *arg0);
+#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 int func_0000A950(void const *, s32, void *, void *);
+#endif
 void func_0000ACA8(struct Unk_func_0000ACA8_0 *arg0, s32 arg1);
 void func_0000ADD8(void *);
 s32 func_0000B7B0(s32 arg0, s32 arg1);
@@ -7680,33 +7692,45 @@ M2C_UNK func_0000C934(s32, M2C_UNK);
 s32 *func_0000CA14(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 void **func_0000CA4C(void *, int *);
 #ifdef __cplusplus
+#if FW_VERSION >= 260 || !defined(PAF_MAIN_OWN)
 M2C_UNK func_0000CA7C(...);
 #endif
+#endif
 #ifdef __cplusplus
+#if FW_VERSION >= 260 || !defined(PAF_MAIN_OWN)
 M2C_UNK func_0000CAD4(...);
+#endif
 #endif
 #ifdef __cplusplus
 void func_0000CB2C(void);
 #endif
 s32 func_0000CB40(s32 *arg0, s32 arg1, s32 arg2);
 #ifdef __cplusplus
+#if FW_VERSION >= 260 || !defined(PAF_MAIN_OWN)
 M2C_UNK func_0000CB58(...);
+#endif
 #endif
 #ifdef __cplusplus
 void func_0000CBB0(void);
 #endif
 #ifdef __cplusplus
+#if FW_VERSION >= 260 || !defined(PAF_MAIN_OWN)
 M2C_UNK func_0000CBDC(...);
+#endif
 #endif
 s32 *func_0000CC0C(s32 *arg0, s32 arg1, s32 arg2);
 #ifdef __cplusplus
 void func_0000CC34(void);
 #endif
 #ifdef __cplusplus
+#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 M2C_UNK func_0000CC60(...);
 #endif
+#endif
 #ifdef __cplusplus
+#if FW_VERSION >= 260 || !defined(PAF_MAIN_OWN)
 M2C_UNK func_0000CC80(...);
+#endif
 #endif
 s32 func_0000CCAC(M2C_UNK, M2C_UNK);
 s32 func_0000CEF4(M2C_UNK, M2C_UNK);
@@ -7718,7 +7742,9 @@ M2C_UNK func_0000D168(...);
 void func_0000D1C0(s32 arg0, s32 arg1);
 s32 func_0000D204(M2C_UNK, M2C_UNK);
 #ifdef __cplusplus
+#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 M2C_UNK func_0000D2DC(...);
+#endif
 #endif
 s32 func_0000D4EC(M2C_UNK, M2C_UNK);
 s32 func_0000D7EC(s32 *arg0);
@@ -7765,7 +7791,9 @@ s32 *func_000103D4(s32 arg0);
 s32 func_00010420(s32, s32, s32, s32, s32, s32);
 void func_00010700(void);
 #ifdef __cplusplus
+#if FW_VERSION >= 260 || !defined(PAF_MAIN_OWN)
 M2C_UNK func_0001071C(...);
+#endif
 #endif
 void func_00010774(void *arg0);
 #ifdef __cplusplus
@@ -9050,7 +9078,11 @@ void func_000CA168(u8 *arg0, s16 arg1, u8 arg2);
 #if FW_VERSION == 100
 void func_000CA290(s32 arg0, s16 arg1);
 #endif
+#if FW_VERSION != 100
 void func_000CA2D4(s32, s32, s32);
+#else
+void func_000CA2D4(s32 arg0, u8 *arg1, u8 *arg2);
+#endif
 void func_000CA3D0(void *arg0, void *arg1);
 s32 func_000CA40C(u8 *arg0, u8 *arg1);
 s32 func_000CA4D0(u8 *arg0, u8 *arg1, s16 arg2);
@@ -9080,7 +9112,9 @@ void func_000CC2B4(s32 arg0);
 void func_000CC2D8(struct Unk_func_000CC2D8_0 *arg0, M2C_UNK *arg1);
 void func_000CC600(s32, s32);
 void func_000CC63C(void);
+#if FW_VERSION != 100
 void func_000CC658(s32, s32, void *);
+#endif
 void func_000CC680(void);
 void func_000CC6A0(void);
 void func_000CC6C0(struct Unk_func_000CC6C0_0 *arg0);
@@ -9104,19 +9138,35 @@ s32 func_000CD978(void *arg0, s16 arg1);
 void func_000CDBF8(void *, int);
 s32 func_000CDC00(void);
 void func_000CE0A8(void *);
+#if FW_VERSION != 100 || !defined(PAF_000CE480_OWN)
 M2C_UNK func_000CE480(s32);
+#endif
 s32 func_000CE4C4(s32, s32, s32, s32);
+#if FW_VERSION != 100 || !defined(PAF_000CE480_OWN)
 M2C_UNK func_000CE4E4(s32);
+#endif
+#if FW_VERSION != 100 || !defined(PAF_000CE480_OWN)
 M2C_UNK func_000CE548(s32);
+#endif
+#if FW_VERSION != 100 || !defined(PAF_000CE480_OWN)
 M2C_UNK func_000CE5EC(s32);
+#endif
+#if FW_VERSION != 100 || !defined(PAF_000CE480_OWN)
 M2C_UNK func_000CE7E4(s32);
+#endif
+#if FW_VERSION != 100 || !defined(PAF_000CE480_OWN)
 M2C_UNK func_000CE8C4(s32);
+#endif
 s16 func_000CE918(u8 *arg0);
 void func_000CE940(s32 arg0, s32 arg1);
 s32 func_000CE95C(s32, s32, s32);
+#if FW_VERSION != 100 || !defined(PAF_000CE480_OWN)
 M2C_UNK func_000CE9D0(s32);
+#endif
 s32 func_000CEA28(s32, s32);
+#if FW_VERSION != 100 || !defined(PAF_000CE480_OWN)
 s32 func_000CEC8C(s32);
+#endif
 s32 func_000CECE4(s32, ...);
 s32 func_000CECF8(s32, s32, s32, s32, s32);
 s32 func_000CED9C(s32, s32, s32, s32);
@@ -9366,7 +9416,11 @@ void func_000E0D78(void);
 void func_000E0EEC(void);
 s32 func_000E0F68(void);
 #if FW_VERSION == 100
+#if FW_VERSION != 100
 s32 func_000E126C(s32);
+#else
+void func_000E126C(s16 arg0);
+#endif
 #endif
 void func_000E13F0(void);
 void func_000E143C(void);
@@ -9951,28 +10005,52 @@ s32 func_000FF044(void);
 s32 func_000FF148(s32, s32);
 s32 func_000FF900(s32 arg0, s32 *arg1);
 s32 func_000FF924(struct Unk_func_000FF924_0 *arg0, s32 arg1);
+#if FW_VERSION != 100 || !defined(PAF_0FEF54_OWN)
 M2C_UNK func_000FF94C(s32);
+#endif
+#if FW_VERSION != 100 || !defined(PAF_0FEF54_OWN)
 M2C_UNK func_000FF9BC(s32);
+#endif
+#if FW_VERSION != 100 || !defined(PAF_0FEF54_OWN)
 M2C_UNK func_000FF9E4(s32);
+#endif
+#if FW_VERSION != 100 || !defined(PAF_0FEF54_OWN)
 M2C_UNK func_000FFA54(s32);
+#endif
+#ifndef PAF_0FEF54_OWN
 M2C_UNK func_000FFA7C(s32);
+#endif
 s32 func_000FFAA0(s32 arg0);
+#if FW_VERSION != 100 || !defined(PAF_0FEF54_OWN)
 M2C_UNK func_000FFAA8(s32);
+#endif
 void func_000FFB04(s32);
 M2C_UNK func_000FFB44(s32);
+#ifndef PAF_0FEF54_OWN
 M2C_UNK func_000FFB80(s32);
+#endif
 s32 func_000FFB88(s32 arg0);
+#if FW_VERSION != 100 || !defined(PAF_0FEF54_OWN)
 M2C_UNK func_000FFB90(s32);
+#endif
 s32 func_000FFBEC(s32 arg0);
+#if FW_VERSION != 100 || !defined(PAF_0FEF54_OWN)
 M2C_UNK func_000FFBF4(s32);
+#endif
 float func_000FFC50(u8 *p);
+#if FW_VERSION != 100 || !defined(PAF_0FEF54_OWN)
 M2C_UNK func_000FFC58(s32);
+#endif
 void *func_000FFC8C(char *p);
 void func_000FFCB0(struct Unk_func_000FFCB0_0 *arg0, s32 arg1, s32 arg2);
+#if FW_VERSION != 100 || !defined(PAF_0FEF54_OWN)
 M2C_UNK func_000FFCD8(s32);
+#endif
 s32 func_000FFCE4(s32 arg0);
 s32 func_000FFD00(s32 arg0);
+#if FW_VERSION != 100 || !defined(PAF_0FEF54_OWN)
 s32 func_000FFD1C(s32 arg0);
+#endif
 void func_001003B8(void *arg0);
 s32 func_0010042C(void *arg0, s32 arg1, s32 arg2);
 s32 func_001004B4(void *arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -9991,7 +10069,9 @@ void func_00100C90(struct Unk_func_00100C90_0 *arg0, s32 arg1);
 void func_00100CA0(struct Unk_func_00100CA0_0 *arg0);
 s32 func_00100D2C(struct Unk_func_00100D2C_0 *arg0);
 s32 func_00100D40(struct Unk_func_00100D40_0 *arg0);
+#if FW_VERSION != 100 || !defined(PAF_0FEF54_OWN)
 s32 func_00100D54(s32);
+#endif
 #if FW_VERSION == 100
 struct Ctx_100D80;
 struct Arg_100D80;
@@ -10000,7 +10080,9 @@ void func_00100D80(struct Ctx_100D80 *, struct Arg_100D80 *);
 void func_00100D80(s32, void *);
 #endif
 u16 func_0010164C(u32);
+#if FW_VERSION != 100 || !defined(PAF_0FEF54_OWN)
 M2C_UNK func_00101718(void *);
+#endif
 void func_001017B4(struct Unk_func_001017B4_0 *arg0);
 u8 func_00101818(struct Unk_func_00101818_0 *arg0, s32 arg1);
 void func_00101850(struct Unk_func_00101850_0 *arg0, s32 arg1);
@@ -11278,7 +11360,9 @@ void func_00096D6C(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 void func_0010E36C(s32 arg0, s32 arg1);
 void func_0010E3D8(void);
 void func_0010E3F8(void);
+#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 void func_00001CF0(s32);
+#endif
 void func_0000BAC8(void);
 s32 func_00124EB8(void *p, char *dst, s32 max);
 void func_0011BEA4(void *p);
@@ -11315,11 +11399,17 @@ void func_000C543C(s32 *arg0, s32 arg1);
 extern char D_0016E6F4[];
 extern s32 D_001A5B48;
 char *PAF_Resource_DOMGetNodeID(s32 arg0, s32 arg1);
+#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 s32 *func_0000C8B8(s32 *arg0, s32 arg1, s32 *arg2);
+#endif
+#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 s32 *func_0000CC44(s32 *arg0, s32 arg1, s32 *arg2);
+#endif
 s32 *func_0006DF68(s32 *arg0, s32 arg1, s32 *arg2);
 s32 *func_0002AA78(s32 *arg0, s32 arg1, s32 *arg2);
+#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 void func_0000CE30(void);
+#endif
 #ifdef __cplusplus
 extern "C" PSJSValueImpl *func_0001C3F8(PSJSContext const &, int, psjsstring const &);
 #else

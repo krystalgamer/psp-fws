@@ -5,7 +5,44 @@
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#define PAFMINI_MAIN_OWN 1
 #include "pafmini_decls.h"
+#if FW_VERSION == 100
+struct V_23A8; struct E_23A8; struct Ss_2F1C; struct V_000029F8; struct N24F0; struct NC74C; struct TTree_C63C;
+struct Pr_0000C1D4; struct Pr_0000C560;
+extern "C" {
+void func_000023A8(V_23A8 *, E_23A8 *);
+s32 func_00002464(s32, s32);
+void func_000024F0(N24F0 **);
+void func_000029F8(V_000029F8 *, int);
+struct S2B94; S2B94 *func_00002B94(S2B94 *, const char *, int);
+Ss_2F1C *func_00002F1C(Ss_2F1C *, Ss_2F1C *);
+void func_000050EC(s32, s32);
+void func_00005338(char *);
+void func_000053E4(int *);
+void func_00005D80(s32, s32, s32);
+int func_000090CC(void *, void *, int (*)(void *, void *), void *);
+void func_0000AFD8(void);
+void func_0000B004(void *);
+void func_0000B2F0(void *, const char *);
+void func_0000B38C(void *, const char *);
+void func_0000B4A8(void *);
+s32 func_0000B84C(s32, s32 *);
+Pr_0000C1D4 func_0000C1D4(void *, void *);
+Pr_0000C560 func_0000C560(void *, void *);
+struct Pr_0000C2F0; struct Pr_0000C494;
+Pr_0000C2F0 func_0000C2F0(void *, void *);
+Pr_0000C494 func_0000C494(void *, void *);
+void func_0000C6C4(TTree_C63C *);
+void *func_0000C7F8(void *, void *, bool *);
+void *func_0000CAB4(void *, void *, bool *);
+void *func_0000CDA4(void *, void *, bool *);
+void *func_0000CF9C(void *, void *, bool *);
+void func_0000C5A4(s32 *);
+void func_0000C63C(TTree_C63C *);
+void func_0000C74C(NC74C **);
+}
+#endif
 
 #if FW_VERSION == 100
 extern "C" void *__deregister_frame_info(const void *begin) __attribute__((weak));
@@ -1395,13 +1432,11 @@ s32 func_00001118(struct Unk_func_00001118_0 *arg0) {
 
 #if FW_VERSION == 100
 struct O1160 { s32 a; s32 b; void *x; void (*cb)(s32); };
-extern "C" void p1160(s32, void *) __asm__("func_000023A8");
-extern "C" void q1160(s32) __asm__("func_00005338");
 extern "C" void func_00001160(s32 a, O1160 *o);
 
 extern "C" void func_00001160(s32 a, O1160 *o) {
-    p1160(o->a, &o->b);
-    q1160(o->b);
+    ((void (*)(s32, void *))func_000023A8)(o->a, &o->b);
+    ((void (*)(s32))func_00005338)(o->b);
     if (__builtin_expect(o->cb != 0, 0)) o->cb(o->b);
     char *x = (char *)o->x;
     if (__builtin_expect(x != 0, 0)) {
@@ -2160,7 +2195,6 @@ struct V_22BC { void **d; int n; int cap; };
 struct It_22BC { void **p; It_22BC(void **q) : p(q) {} It_22BC(const It_22BC &o) : p(o.p) {}
     int operator-(const It_22BC &o) const { return p - o.p; }
     It_22BC operator+(int n) const { return It_22BC(p + n); } };
-extern "C" void gr_22BC(V_22BC *, int) __asm__("func_000029F8");
 extern "C" It_22BC func_000022BC(V_22BC *a, const It_22BC &first, const It_22BC &last);
 
 extern "C" It_22BC func_000022BC(V_22BC *a, const It_22BC &first, const It_22BC &last) {
@@ -2177,7 +2211,7 @@ extern "C" It_22BC func_000022BC(V_22BC *a, const It_22BC &first, const It_22BC 
     }
     a->n -= n;
     if (a->n < a->cap - 20) {
-        gr_22BC(a, a->cap - 10);
+        ((void (*)(V_22BC *, int))func_000029F8)(a, a->cap - 10);
     }
     return It_22BC(a->d) + f;
 }
@@ -2188,10 +2222,9 @@ INCLUDE_ASM("nonmatchings/pafmini", func_000022BC);
 #if FW_VERSION == 100
 struct E_23A8 { void *a; };
 struct V_23A8 { E_23A8 *d; int n; int cap; };
-extern "C" void gr_23A8(V_23A8 *, int) __asm__("func_000029F8");
 
 extern "C" void func_000023A8(V_23A8 *v, E_23A8 *x) {
-    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_23A8(v, v->cap + 10);
+    if (__builtin_expect(v->cap < v->n + 1, 1)) ((void (*)(V_23A8 *, int))func_000029F8)(v, v->cap + 10);
     E_23A8 *p = v->d + v->n;
     if (p) *p = *x;
     v->n = v->n + 1;
@@ -2218,7 +2251,7 @@ void func_00001CE0(void *arg0, void *arg1) {
 }
 
 void func_00002438(void) {
-    func_000024F0();
+    ((void (*)())func_000024F0)();
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_00002438);
@@ -2230,9 +2263,9 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00002464);
 
 #if FW_VERSION == 100
 struct Ss_2F1C { char *d; int n; };
-extern "C" Ss_2F1C *fz_2F1C(Ss_2F1C *t, Ss_2F1C *o) __asm__("func_00002F1C");
+extern "C" Ss_2F1C *func_00002F1C(Ss_2F1C *t, Ss_2F1C *o);
 
-extern "C" Ss_2F1C *fz_2F1C(Ss_2F1C *t, Ss_2F1C *o) {
+extern "C" Ss_2F1C *func_00002F1C(Ss_2F1C *t, Ss_2F1C *o) {
     if (t->d != (char*)&D_000E6030) sce_paf_private_free2(t->d);
     int n = o->n;
     if (n == 0) {
@@ -2305,11 +2338,10 @@ INCLUDE_ASM("nonmatchings/pafmini", func_000024B4);
 #if FW_VERSION == 100
 struct E_2630 { int a[4]; };
 struct V_2630 { E_2630 *d; int n; int cap; };
-extern "C" void gr_2630(V_2630 *, int) __asm__("func_00002C40");
 extern "C" void func_00002630(V_2630 *v, E_2630 *x);
 
 extern "C" void func_00002630(V_2630 *v, E_2630 *x) {
-    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_2630(v, v->cap + 10);
+    if (__builtin_expect(v->cap < v->n + 1, 1)) ((void (*)(V_2630 *, int))func_00002C40)(v, v->cap + 10);
     E_2630 *p = v->d + v->n;
     if (p) *p = *x;
     v->n = v->n + 1;
@@ -2498,9 +2530,9 @@ extern "C" s32 func_000023F0(s32 a, s32 color, s32 srcp) {
 }
 
 struct N24F0 { N24F0 *p; N24F0 *l; N24F0 *r; };
-extern "C" void f24f0(N24F0 **t) __asm__("func_000024F0");
+extern "C" void func_000024F0(N24F0 **t);
 
-extern "C" void f24f0(N24F0 **t) {
+extern "C" void func_000024F0(N24F0 **t) {
     N24F0 *n = ((N24F0 *(*)(void *))func_00002678)(t);
     while (n) {
         if (n->l) {
@@ -3218,9 +3250,9 @@ INCLUDE_ASM("nonmatchings/pafmini", func_000048D0);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_000053E4_s92(int *p) __asm__("func_000053E4");
+extern "C" void func_000053E4(int *p);
 
-extern "C" void func_000053E4_s92(int *p) {
+extern "C" void func_000053E4(int *p) {
     void (*fn)(int *) = (void (*)(int *))p[9];
     if (__builtin_expect(fn != 0, 0)) fn(p);
 }
@@ -3695,10 +3727,9 @@ void paf::View::PageInactivate(char const* cxxp1) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 *hB84C(s32, s32 *) __asm__("func_0000B84C");
-extern "C" void d5D80(s32 a0, s32 a1, s32 a2) __asm__("func_00005D80");
+extern "C" void func_00005D80(s32 a0, s32 a1, s32 a2);
 
-extern "C" void d5D80(s32 a0, s32 a1, s32 a2) {
+extern "C" void func_00005D80(s32 a0, s32 a1, s32 a2) {
     s32 sp0;
     s32 *o;
     s32 *r;
@@ -3706,7 +3737,7 @@ extern "C" void d5D80(s32 a0, s32 a1, s32 a2) {
     func_000050EC(a0, a1);
     o = (s32 *) operator new(0x18);
     func_0000CB00(o, a0, sp0, a2);
-    r = hB84C(a0 + 0x44, &sp0);
+    r = ((s32 * (*)(s32, s32 *))func_0000B84C)(a0 + 0x44, &sp0);
     *r = (s32) o;
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(sp0, 0x100004, (s32) func_00005E10, a0);
     ((void(*)(s32 *))func_0000CBA8)(o);
@@ -3746,9 +3777,9 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View16PlayAnimSequenceEPNS_8PhWidget
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View16StopAnimSequenceEPNS_8PhWidgetE);
 #else
-extern "C" void f50EC(s32 a0, s32 a1) __asm__("func_000050EC");
+extern "C" void func_000050EC(s32 a0, s32 a1);
 
-extern "C" void f50EC(s32 a0, s32 a1) {
+extern "C" void func_000050EC(s32 a0, s32 a1) {
     s32 sp0[4];
     s32 sp10[4];
     s32 sp20[4];
@@ -4260,9 +4291,10 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00008DCC);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 f8E10(char *self, s32 key, void *out) __asm__("func_00008E10");
+extern "C" s32 func_00008E10(void *self, s32 key, void *out);
 
-extern "C" s32 f8E10(char *self, s32 key, void *out) {
+extern "C" s32 func_00008E10(void *self_, s32 key, void *out) {
+    char *self = (char *)self_;
     s32 sp0[4];
     s32 sp10[4];
     s32 r;
@@ -4462,7 +4494,6 @@ INCLUDE_ASM("nonmatchings/pafmini", func_000090C0);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 *p9268(char *, s32 *) __asm__("func_0000BBF8");
 extern "C" s32 **func_00009268(s32 **out, char *self, s32 key);
 
 extern "C" s32 **func_00009268(s32 **out, char *self, s32 key) {
@@ -4485,7 +4516,7 @@ extern "C" s32 **func_00009268(s32 **out, char *self, s32 key) {
         func_000118A0(o, self, *(s32 *)(self + 0x50), key);
 #endif
         s32 *v = (s32 *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(self + 0xE8), (PSJSObject *)(o)));
-        ((PSJSValue *)(p9268(self + 0x198, &key)))->operator=((PSJSValueImpl *)(v));
+        ((PSJSValue *)(((s32 * (*)(char *, s32 *))func_0000BBF8)(self + 0x198, &key)))->operator=((PSJSValueImpl *)(v));
         out[0] = v;
         if (v) v[0]++;
     }
@@ -4713,15 +4744,15 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000A164);
 #endif
 
 #if FW_VERSION == 100
-extern "C" int f90cc(void *self, void *node, int (*cb)(void *, void *), void *arg) __asm__("func_000090CC");
+extern "C" int func_000090CC(void *self, void *node, int (*cb)(void *, void *), void *arg);
 
-extern "C" int f90cc(void *self, void *node, int (*cb)(void *, void *), void *arg) {
+extern "C" int func_000090CC(void *self, void *node, int (*cb)(void *, void *), void *arg) {
     s32 c;
     if (!cb(node, arg)) return 0;
     PAF_Resource_DOMGetNodeFirstChild((s32)node, (s32)&c);
     if (!c) return 1;
     do {
-        if (!f90cc(self, (void *)c, cb, arg)) return 0;
+        if (!func_000090CC(self, (void *)c, cb, arg)) return 0;
         PAF_Resource_DOMGetNodeNext(c, &c);
     } while (c);
     return 1;
@@ -5703,13 +5734,11 @@ void func_0000A6D0(struct Unk_func_0000A6D0_0 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" void c2464(void *, const char *, int) __asm__("func_00002B94");
-extern "C" void x2464(void *t, const char *s) __asm__("func_00002464");
-
-extern "C" void x2464(void *t, const char *s) {
+extern "C" s32 func_00002464(s32 t, s32 s_) {
+    const char *s = (const char *)s_;
     int n = 0;
     if (s) n = sce_paf_private_strlen(s);
-    c2464(t, s, n);
+    return ((s32 (*)(s32, const char *, int))func_00002B94)(t, s, n);
 }
 #endif
 
@@ -5779,7 +5808,7 @@ extern "C" s32 func_0000B84C(s32 arg0, s32 *key) {
     r = t + 0x10;
     if (t == 0) {
         sp20[0] = key[0];
-        func_0000C1D4(sp30, arg0, sp20);
+        ((void (*)(s32 *, s32, s32 *))func_0000C1D4)(sp30, arg0, sp20);
         t = sp30[0];
         r = t + 0x10;
     }
@@ -5957,7 +5986,6 @@ s32 *func_0000BBC0(s32 *arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" void hC2F0(s32 *, s32, s32 *) __asm__("func_0000C2F0");
 
 extern "C" s32 func_0000BBF8(s32 a0, s32 *key) {
     s32 sp0[4];
@@ -5973,7 +6001,7 @@ extern "C" s32 func_0000BBF8(s32 a0, s32 *key) {
     if (t == 0) {
         sp20[0] = key[0];
         sp20[1] = 0;
-        hC2F0(sp30, a0, sp20);
+        ((void (*)(s32 *, s32, s32 *))func_0000C2F0)(sp30, a0, sp20);
         s32 q;
         s32 u = sp20[1];
         q = sp30[0] + 0x10;
@@ -6049,7 +6077,6 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000ACD8);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void hC494(s32 *, s32, s32 *) __asm__("func_0000C494");
 extern "C" s32 func_0000BE40(s32 a0, s32 a1);
 
 extern "C" s32 func_0000BE40(s32 a0, s32 a1) {
@@ -6066,8 +6093,8 @@ extern "C" s32 func_0000BE40(s32 a0, s32 a1) {
     if (t == 0) {
         sp20[0] = (s32) &D_000E6030;
         sp20[1] = 0;
-        func_00002F1C(sp20, a1);
-        hC494(sp40, a0, sp20);
+        ((void (*)(s32 *, s32 *))func_00002F1C)(sp20, a1);
+        ((void (*)(s32 *, s32, s32 *))func_0000C494)(sp40, a0, sp20);
         q = sp40[0] + 0x18;
         ((void(*)(s32 *))func_000021EC)(sp20);
     }
@@ -6103,7 +6130,7 @@ extern "C" void **func_0000ADF0(void *a0, int *key) {
     r = t + 0x10;
     if (t == 0) {
         sp20[0] = key[0];
-        func_0000C560(sp30, arg0, sp20);
+        ((void (*)(s32 *, s32, s32 *))func_0000C560)(sp30, arg0, sp20);
         t = sp30[0];
         r = t + 0x10;
     }
@@ -6153,7 +6180,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000AE78);
 
 #if FW_VERSION == 100
 void func_0000AED0(void) {
-    func_0000C5A4();
+    ((void (*)())func_0000C5A4)();
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000AED0);
@@ -6170,7 +6197,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000AEFC);
 
 #if FW_VERSION == 100
 void func_0000AF54(void) {
-    func_0000C63C();
+    ((void (*)())func_0000C63C)();
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000AF54);
@@ -6186,17 +6213,17 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000AF80);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void c6c4_0000AFD8(void) __asm__("func_0000C6C4");
-extern "C" void func_0000AFD8_s92(void) __asm__("func_0000AFD8");
-extern "C" void func_0000AFD8_s92(void) { c6c4_0000AFD8(); }
+extern "C" void func_0000AFD8(void);
+extern "C" void func_0000AFD8(void) { ((void (*)(void))func_0000C6C4)(); }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000AFD8);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0000B004_s92(int **p) __asm__("func_0000B004");
+extern "C" void func_0000B004(void *p);
 
-extern "C" void func_0000B004_s92(int **p) {
+extern "C" void func_0000B004(void *p_) {
+    int **p = (int **)p_;
     int *q = *p;
     if (q) q[1] = q[1] + 1;
 }
@@ -6215,7 +6242,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000B024);
 
 #if FW_VERSION == 100
 void func_0000C0E8(void) {
-    func_0000C74C();
+    ((void (*)())func_0000C74C)();
 }
 #endif
 
@@ -6283,12 +6310,11 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000B248);
 #if FW_VERSION == 100
 struct It_0000C1D4 { void *n; It_0000C1D4(void *p) : n(p) {} It_0000C1D4(const It_0000C1D4 &o) : n(o.n) {} };
 struct Pr_0000C1D4 { It_0000C1D4 first; bool second; Pr_0000C1D4(const It_0000C1D4 &a, const bool &b) : first(a), second(b) {} Pr_0000C1D4(const Pr_0000C1D4 &o) : first(o.first), second(o.second) {} };
-extern "C" void *ins_0000C1D4(void *, void *, bool *) __asm__("func_0000C7F8");
-extern "C" Pr_0000C1D4 f_0000C1D4(void *t, void *k) __asm__("func_0000C1D4");
+extern "C" Pr_0000C1D4 func_0000C1D4(void *t, void *k);
 
-extern "C" Pr_0000C1D4 f_0000C1D4(void *t, void *k) {
+extern "C" Pr_0000C1D4 func_0000C1D4(void *t, void *k) {
     bool b;
-    It_0000C1D4 it(ins_0000C1D4(t, k, &b));
+    It_0000C1D4 it(((void * (*)(void *, void *, bool *))func_0000C7F8)(t, k, &b));
     return Pr_0000C1D4(it, b);
 }
 #endif
@@ -6328,8 +6354,8 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000B298);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0000B2F0_s92(void *t, const char *s) __asm__("func_0000B2F0");
-extern "C" void func_0000B2F0_s92(void *t, const char *s) { void *r = func_0000B298(t, s); if (r) func_0000C964(t, r); }
+extern "C" void func_0000B2F0(void *t, const char *s);
+extern "C" void func_0000B2F0(void *t, const char *s) { void *r = func_0000B298(t, s); if (r) func_0000C964(t, r); }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -6337,7 +6363,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000B2F0);
 #endif
 
 #if FW_VERSION == 282
-void func_0000B2F0(s32 arg0, s32 arg1) {
+extern "C" void func_0000B2F0(s32 arg0, s32 arg1) {
     struct Unk_func_0000B2F0_temp_v0 *temp_v0;
 
     temp_v0 = func_0000B298(arg0, arg1);
@@ -6378,11 +6404,10 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000B334);
 #if FW_VERSION == 100
 struct It_0000C2F0 { void *n; It_0000C2F0(void *p) : n(p) {} It_0000C2F0(const It_0000C2F0 &o) : n(o.n) {} };
 struct Pr_0000C2F0 { It_0000C2F0 first; bool second; Pr_0000C2F0(const It_0000C2F0 &a, const bool &b) : first(a), second(b) {} Pr_0000C2F0(const Pr_0000C2F0 &o) : first(o.first), second(o.second) {} };
-extern "C" void *ins_0000C2F0(void *, void *, bool *) __asm__("func_0000CAB4");
 
 extern "C" Pr_0000C2F0 func_0000C2F0(void *t, void *k) {
     bool b;
-    It_0000C2F0 it(ins_0000C2F0(t, k, &b));
+    It_0000C2F0 it(((void * (*)(void *, void *, bool *))func_0000CAB4)(t, k, &b));
     return Pr_0000C2F0(it, b);
 }
 #endif
@@ -6392,8 +6417,8 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000C2F0);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0000B38C_s92(void *t, const char *s) __asm__("func_0000B38C");
-extern "C" void func_0000B38C_s92(void *t, const char *s) { void *r = func_0000B334(t, s); if (r) ((void(*)(void *,void *))func_0000CC38)(t, r); }
+extern "C" void func_0000B38C(void *t, const char *s);
+extern "C" void func_0000B38C(void *t, const char *s) { void *r = func_0000B334(t, s); if (r) ((void(*)(void *,void *))func_0000CC38)(t, r); }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -6401,7 +6426,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000B38C);
 #endif
 
 #if FW_VERSION == 282
-void func_0000B38C(s32 arg0, s32 arg1) {
+extern "C" void func_0000B38C(s32 arg0, s32 arg1) {
     struct Unk_func_0000B38C_temp_v0 *temp_v0;
 
     temp_v0 = func_0000B334(arg0, arg1);
@@ -6436,9 +6461,10 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000B3D0);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0000B4A8_s92(int **p) __asm__("func_0000B4A8");
+extern "C" void func_0000B4A8(void *p);
 
-extern "C" void func_0000B4A8_s92(int **p) {
+extern "C" void func_0000B4A8(void *p_) {
+    int **p = (int **)p_;
     int *q = *p;
     if (q) q[1] = q[1] + 1;
 }
@@ -6460,11 +6486,10 @@ s32 func_0000C45C(s32 *arg0, s32 arg1, s32 arg2) {
 #if FW_VERSION == 100
 struct It_0000C494 { void *n; It_0000C494(void *p) : n(p) {} It_0000C494(const It_0000C494 &o) : n(o.n) {} };
 struct Pr_0000C494 { It_0000C494 first; bool second; Pr_0000C494(const It_0000C494 &a, const bool &b) : first(a), second(b) {} Pr_0000C494(const Pr_0000C494 &o) : first(o.first), second(o.second) {} };
-extern "C" void *ins_0000C494(void *, void *, bool *) __asm__("func_0000CDA4");
 
 extern "C" Pr_0000C494 func_0000C494(void *t, void *k) {
     bool b;
-    It_0000C494 it(ins_0000C494(t, k, &b));
+    It_0000C494 it(((void * (*)(void *, void *, bool *))func_0000CDA4)(t, k, &b));
     return Pr_0000C494(it, b);
 }
 #endif
@@ -6515,12 +6540,11 @@ s32 *func_0000C528(s32 *arg0, s32 arg1, s32 arg2) {
 #if FW_VERSION == 100
 struct It_0000C560 { void *n; It_0000C560(void *p) : n(p) {} It_0000C560(const It_0000C560 &o) : n(o.n) {} };
 struct Pr_0000C560 { It_0000C560 first; bool second; Pr_0000C560(const It_0000C560 &a, const bool &b) : first(a), second(b) {} Pr_0000C560(const Pr_0000C560 &o) : first(o.first), second(o.second) {} };
-extern "C" void *ins_0000C560(void *, void *, bool *) __asm__("func_0000CF9C");
-extern "C" Pr_0000C560 f_0000C560(void *t, void *k) __asm__("func_0000C560");
+extern "C" Pr_0000C560 func_0000C560(void *t, void *k);
 
-extern "C" Pr_0000C560 f_0000C560(void *t, void *k) {
+extern "C" Pr_0000C560 func_0000C560(void *t, void *k) {
     bool b;
-    It_0000C560 it(ins_0000C560(t, k, &b));
+    It_0000C560 it(((void * (*)(void *, void *, bool *))func_0000CF9C)(t, k, &b));
     return Pr_0000C560(it, b);
 }
 #endif
@@ -6530,9 +6554,9 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000C560);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void dC5A4(s32 *a0) __asm__("func_0000C5A4");
+extern "C" void func_0000C5A4(s32 *a0);
 
-extern "C" void dC5A4(s32 *a0) {
+extern "C" void func_0000C5A4(s32 *a0) {
     s32 *n = (s32 *) func_0000D108(a0);
     s32 *p;
     while (n != 0) {
@@ -6563,9 +6587,9 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000C5A4);
 #if FW_VERSION == 100
 struct TNode_C63C { TNode_C63C *parent; TNode_C63C *left; TNode_C63C *right; };
 struct TTree_C63C { TNode_C63C *first; TNode_C63C *last; };
-extern "C" void tclr_C63C(TTree_C63C *t) __asm__("func_0000C63C");
+extern "C" void func_0000C63C(TTree_C63C *t);
 
-extern "C" void tclr_C63C(TTree_C63C *t) {
+extern "C" void func_0000C63C(TTree_C63C *t) {
     TNode_C63C *n = (TNode_C63C *) func_0000D140((void **) t);
     while (n) {
         if (n->left) n = n->left;
@@ -6616,9 +6640,9 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000C6C4);
 
 #if FW_VERSION == 100
 struct NC74C { NC74C *p; NC74C *l; NC74C *r; int a; PSJSValueImpl *v; };
-extern "C" void fC74C(NC74C **t) __asm__("func_0000C74C");
+extern "C" void func_0000C74C(NC74C **t);
 
-extern "C" void fC74C(NC74C **t) {
+extern "C" void func_0000C74C(NC74C **t) {
     NC74C *n = ((NC74C *(*)(void *))func_0000D1B0)(t);
     while (n) {
         if (n->l) {

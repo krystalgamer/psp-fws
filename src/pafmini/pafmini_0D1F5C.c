@@ -4,6 +4,7 @@
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
+s32 func_000DA75C(s16 a);
 s32 func_000D1F5C(u8 arg0) {
     s32 sp4;
 
@@ -927,9 +928,8 @@ skip_trunc:;
 
 
 extern s16 D_001360BC;
-extern void func_000D4A24_v100(s16) __asm__("func_000D4A24");
 
-void func_000D4A24_v100(s16 a) {
+void func_000D4A24(s16 a) {
     s16 b;
     if ((*(s16*)&D_001360BA) < 0x15) a = 0;
     if (a != 0) {
@@ -1181,9 +1181,8 @@ void func_000D5A34(s16 a, s16 b, s16 c) {
     ((void(*)(s32,u8 *,u8 *))func_000AF820)(c * 2, D_00137C56 + b * 2, D_00137C56 + a * 2);
 }
 
-extern void func_000D5AD4_v100(s16, s16, s16) __asm__("func_000D5AD4");
 
-void func_000D5AD4_v100(s16 a, s16 b, s16 c) {
+void func_000D5AD4(s16 a, s16 b, s16 c) {
     ((void(*)(s32,u8 *,u8 *))func_000AF820)(c, D_00136A90 + b, D_00136A90 + a);
     ((void(*)(s32,u8 *,u8 *))func_000AF820)(c * 2, D_00136AF6 + b * 2, D_00136AF6 + a * 2);
 }
@@ -1289,9 +1288,8 @@ end:
 }
 
 
-extern s16 func_000D6090_v100(void) __asm__("func_000D6090");
 
-s16 func_000D6090_v100(void) {
+s16 func_000D6090(void) {
     s16 r;
     u8 c;
     u16 s;
@@ -1395,9 +1393,8 @@ void func_000B6E30(void) {
 
 }
 
-extern void func_000B6E4C_v100() __asm__("func_000B6E4C");
 
-void func_000B6E4C_v100() {
+void func_000B6E4C() {
 }
 
 void func_000D64DC(void) {
@@ -1407,9 +1404,8 @@ void func_000D64DC(void) {
 }
 
 typedef struct W69_6518 W69_6518; struct W69_6518 { s16 p[5]; s16 f; };
-extern s16 func_000D6518_v100(s16) __asm__("func_000D6518");
 
-s16 func_000D6518_v100(s16 a) {
+s16 func_000D6518(s16 a) {
     s16 i;
     i = a;
     if (i > 0) {
@@ -1425,9 +1421,8 @@ s16 func_000D6518_v100(s16 a) {
 }
 
 typedef struct W69_65B0 W69_65B0; struct W69_65B0 { s16 p[5]; s16 f; };
-extern s16 func_000D65B0_v100(s16) __asm__("func_000D65B0");
 
-s16 func_000D65B0_v100(s16 a) {
+s16 func_000D65B0(s16 a) {
     s16 i;
     i = a;
     if (i < (*(s16*)&D_00137E22)) {
@@ -1453,9 +1448,8 @@ extern u16 D_00135EBE;
 extern s16 D_001360F0;
 extern s32 D_0013E7EC;
 extern s16 D_00137D22;
-extern void func_000D666C_v100(s16 n) __asm__("func_000D666C");
 
-void func_000D666C_v100(s16 n) {
+void func_000D666C(s16 n) {
     ((void(*)(s32,u8 *,u8 *))func_000AF820)(n < 0x3D ? n : 0x3C, D_00137BF0, D_00136361);
     D_001360C2 = n;
     D_00135E8A = D_001360C2 < 0x3D ? (*(u8*)&D_001360C2) : 0x3C;
@@ -2187,7 +2181,6 @@ void func_000D9154(s16 a, s16 b) {
 }
 
 typedef struct W72_C W72_C; struct W72_C { u8 p[0xC]; u16 f; };
-extern s32 w72_A75C(s16) __asm__("func_000DA75C");
 extern void func_000D9294(void);
 
 void func_000D9294(void) {
@@ -2196,7 +2189,7 @@ void func_000D9294(void) {
     i = 0;
     n = 0;
     do {
-        if (w72_A75C(D_00136560[i] << 8) != 0) {
+        if (((s32 (*)(s16))func_000DA75C)(D_00136560[i] << 8) != 0) {
             i++;
             n++;
         }
@@ -2632,9 +2625,8 @@ s32 func_000DA83C(s16 a, u8 b, u8 c) {
     return r;
 }
 
-extern s32 func_000DA8CC_v100(u8, u8) __asm__("func_000DA8CC");
 
-s32 func_000DA8CC_v100(u8 a, u8 b) {
+s32 func_000DA8CC(u8 a, u8 b) {
     s32 r;
     if (b == 0xDE && func_000DA96C(a)) {
         r = 1;
@@ -2646,9 +2638,8 @@ s32 func_000DA8CC_v100(u8 a, u8 b) {
     return r;
 }
 
-extern s32 func_000DA96C_v100(u8) __asm__("func_000DA96C");
 
-s32 func_000DA96C_v100(u8 a) {
+s32 func_000DA96C(u8 a) {
     s32 r;
     if (a >= 0xB6 && a < 0xC5) {
         r = 1;
@@ -2658,9 +2649,8 @@ s32 func_000DA96C_v100(u8 a) {
     return r;
 }
 
-extern s32 func_000DA9D8_v100(u8) __asm__("func_000DA9D8");
 
-s32 func_000DA9D8_v100(u8 a) {
+s32 func_000DA9D8(u8 a) {
     s32 r;
     if (a >= 0xCA && a < 0xCF) {
         r = 1;
@@ -2684,9 +2674,8 @@ s32 func_000DAA30(s16 a) {
     return r;
 }
 
-extern u16 func_000DAA94_v100(u16) __asm__("func_000DAA94");
 
-u16 func_000DAA94_v100(u16 a) {
+u16 func_000DAA94(u16 a) {
     u16 t;
     if (a > 0x9FFF) {
         a = a - (u16)0xB100;
@@ -3652,9 +3641,8 @@ s32 func_000DD26C() {
     return (*(u32*)&D_0013ABC0) - (*(u32*)&D_0013ABC8);
 }
 
-extern s16 func_000DD38C_v100(s16, s32) __asm__("func_000DD38C");
 
-s16 func_000DD38C_v100(s16 a, s32 b) {
+s16 func_000DD38C(s16 a, s32 b) {
     s16 r;
     r = -1;
     if ((*(s32*)D_0013ABBC)) {
