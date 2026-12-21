@@ -809,7 +809,8 @@ struct VecIter_571F4 {
     DrawElem_571F4 &operator*() const { return *p; }
 };
 
-extern "C" void func_000576B4(VecIter_571F4, VecIter_571F4);
+struct VecIter_576B4;
+extern "C" void func_000576B4(VecIter_576B4, VecIter_576B4);
 
 struct DrawVec_571F4 {
     DrawElem_571F4 *data;
@@ -865,7 +866,7 @@ extern "C" void func_000571F4(char *self_raw) {
     for (it = self->list.begin(); it != self->list.end(); it++) {
         DrawVec_571F4 &vec = *it;
         if (self->unk410 == 0) {
-            func_000576B4(vec.begin(), vec.end());
+            ((void (*)(VecIter_571F4, VecIter_571F4))func_000576B4)(vec.begin(), vec.end());
         }
         VecIter_571F4 vit;
         for (vit = vec.begin(); vit != vec.end(); vit++) {
@@ -998,7 +999,67 @@ extern "C" It_7618 *func_00057618(It_7618 *out, Ls_7618 *l, It_7618 *pos, void *
     return out;
 }
 
+#if FW_VERSION == 100
+struct DrawElem_576B4 {
+    u32 unk0;
+    float unk4;
+};
+
+struct VecIter_576B4 {
+    DrawElem_576B4 *p;
+    VecIter_576B4() {}
+    VecIter_576B4(DrawElem_576B4 *q) : p(q) {}
+    ~VecIter_576B4() {}
+    VecIter_576B4 &operator++() { p++; return *this; }
+    VecIter_576B4 &operator--() { p--; return *this; }
+    VecIter_576B4 operator++(int) { VecIter_576B4 t(*this); p++; return t; }
+    VecIter_576B4 operator--(int) { VecIter_576B4 t(*this); p--; return t; }
+    VecIter_576B4 &operator+=(s32 n) { p += n; return *this; }
+    VecIter_576B4 &operator-=(s32 n) { p -= n; return *this; }
+    VecIter_576B4 operator+(s32 n) const { VecIter_576B4 t(*this); return t += n; }
+    VecIter_576B4 operator-(s32 n) const { VecIter_576B4 t(*this); return t -= n; }
+    bool operator<(const VecIter_576B4 &o) const { return p < o.p; }
+    bool operator>=(const VecIter_576B4 &o) const { return !(p < o.p); }
+    DrawElem_576B4 &operator*() const { return *p; }
+};
+
+static inline bool cmp_576B4(const DrawElem_576B4 &a, const DrawElem_576B4 &b) {
+    return a.unk4 < b.unk4;
+}
+
+extern "C" void func_000576B4(VecIter_576B4 first, VecIter_576B4 last) {
+    --last;
+    VecIter_576B4 i;
+    VecIter_576B4 j;
+    VecIter_576B4 pivot(first);
+    i = first;
+    j = last;
+    for (;;) {
+        while (cmp_576B4(*i, *pivot)) {
+            i++;
+        }
+        while (cmp_576B4(*pivot, *j)) {
+            j--;
+        }
+        if (i >= j) {
+            break;
+        }
+        DrawElem_576B4 tmp = *i;
+        *i = *j;
+        *j = tmp;
+        i++;
+        j--;
+    }
+    if (first < i - 1) {
+        func_000576B4(first, i);
+    }
+    if (j + 1 < last) {
+        func_000576B4(j + 1, last + 1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000576B4);
+#endif
 
 #if FW_VERSION == 100
 struct PushArr_57818 { s32 *data; s32 count; s32 capacity; };
