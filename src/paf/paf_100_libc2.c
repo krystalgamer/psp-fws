@@ -1,4 +1,4 @@
-/* compiler[100]: 1.3.1 */
+/* compiler[100]: 1.5.1 */
 /* cflags[100]: -O2 */
 /* lang: c++ */
 #include "common.h"
@@ -100,7 +100,62 @@ void func_0014E438(void) {
     sce_paf_private_memset(&D_001AF50C, 0, 0x2020);
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_libc2", sce_paf_private_fopen);
+struct PafFile_100 {
+    u32 flags;
+    s32 fd;
+    s32 unk8;
+    s32 unkC;
+    u8 buf[0x2010];
+};
+extern "C" s32 D_0016B14C;
+static inline s32 paf_is_empty_mode(const char *mode) {
+    return mode == NULL || *mode == '\0';
+}
+extern "C" void *sce_paf_private_fopen(const char *path, const char *mode) {
+    s32 i, ioFlags, rw, fflags;
+    struct PafFile_100 *fp;
+    if (path == NULL || mode == NULL) return NULL;
+    D_0016B14C = sceKernelSuspendDispatchThread();
+    for (i = 0; i < 20; i++) {
+        if ((((struct PafFile_100 *)&D_001AF50C)[i].flags & 0xFF) == 0) break;
+    }
+    if (i >= 20) {
+        sceKernelResumeDispatchThread(D_0016B14C);
+        return NULL;
+    }
+    ioFlags = 0;
+    if (paf_is_empty_mode(mode)) {
+        sceKernelResumeDispatchThread(D_0016B14C);
+        return NULL;
+    }
+    while (sce_paf_private_tolower(*mode) == 'b') mode++;
+    switch (sce_paf_private_tolower(*mode)) {
+    case 'r': rw = 1; fflags = 0x8000; break;
+    case 'w': rw = 2; ioFlags = 0x600; fflags = 0x4000; break;
+    case 'a': rw = 2; ioFlags = 0x300; fflags = 0x6000; break;
+    default: sceKernelResumeDispatchThread(D_0016B14C); return NULL;
+    }
+    mode++;
+    while (sce_paf_private_tolower(*mode) == 'b') mode++;
+    if (*mode == '+') { rw |= 3; fflags |= 0xC000; }
+    if (rw == 3) ioFlags |= 3;
+    else if (rw == 2) ioFlags |= 2;
+    else ioFlags |= 1;
+    ((struct PafFile_100 *)&D_001AF50C)[i].flags = fflags | 1;
+    sceKernelResumeDispatchThread(D_0016B14C);
+    ((struct PafFile_100 *)&D_001AF50C)[i].unk8 = 0;
+    ((struct PafFile_100 *)&D_001AF50C)[i].fd = sceIoOpen((void *)path, ioFlags, 0x180);
+    ((struct PafFile_100 *)&D_001AF50C)[i].unkC = -1;
+    if (((struct PafFile_100 *)&D_001AF50C)[i].flags & 0x2000) sce_paf_private_fseek((s32)&((struct PafFile_100 *)&D_001AF50C)[i], 0, 2);
+    else sce_paf_private_fseek((s32)&((struct PafFile_100 *)&D_001AF50C)[i], 0, 0);
+    fp = &((struct PafFile_100 *)&D_001AF50C)[i];
+    if (fp->fd < 0) {
+        sce_paf_private_printf("fopen failed : %s - 0x%x\n", path, fp->fd);
+        fp->flags = 0;
+        return NULL;
+    }
+    return fp;
+}
 
 s32 func_0010AF3C(void) {
     return 0;

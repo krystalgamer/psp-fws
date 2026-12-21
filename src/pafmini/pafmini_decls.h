@@ -6940,7 +6940,11 @@ void func_00070C04(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00070C30(s32 arg0, s32 arg1);
 s32 func_00070C5C(void);
 s32 func_0007136C(void *arg0, s32 arg1, s32 arg2);
+#if FW_VERSION == 100
+s32 func_000719FC(void *, int, int, void *);
+#else
 void func_000719FC(void *, int, int, void *);
+#endif
 void func_00071BF0(void);
 s32 func_00071BF8(struct Unk_func_00071BF8_0 *arg0, s32 arg1, float arg2, float arg3, s32 arg4, void* arg5);
 void ***func_00071E74(void ***arg0, struct Unk_func_00071E74_1 *arg1, void **arg2);
@@ -8473,7 +8477,11 @@ s32 sce_paf_private_fflush(void);
 #ifdef __cplusplus
 float sce_paf_private_floorf(float);
 #endif
+#if FW_VERSION == 100
+void *sce_paf_private_fopen(const char *, const char *);
+#else
 M2C_UNK sce_paf_private_fopen(s32);
+#endif
 #ifdef PAF_MALLOC_IMPL
 void sce_paf_private_free(void *);
 void sce_paf_private_free2(void *);
