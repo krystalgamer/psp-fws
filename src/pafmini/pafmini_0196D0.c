@@ -155,7 +155,34 @@ extern "C" void func_00019A00(int a0, int a1, int a2, int a3, int t0, int t1) {
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00019A00);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_00019B78(int a0, int a1, int a2, int a3, int t0, int t1) {
+    Rect_19A00 r;
+    func_000193E0(&r, a0);
+    Size_19A00 sz = func_00019330(a1, a2);
+    u32 dst = (u32)t0;
+    u32 dstEnd = dst + sz.w * 4;
+    u16 *src = (u16 *)a3 + r.y * (func_000194EC(a0, a2) / 2) + r.x;
+    s32 dstPitch = func_000194EC(a1, a2);
+    s32 dstStep = dstPitch - sz.w * 4;
+    s32 srcStep = func_000194EC(a0, a2) / 2 - sz.w;
+    for (s32 y = 0; y < sz.h; y++) {
+        while (dst < dstEnd) {
+            ((u8 *)dst)[0] = ((*src << 3) & 0xF8) | ((*src >> 2) & 7);
+            ((u8 *)dst)[1] = ((*src >> 2) & 0xF8) | ((*src >> 7) & 7);
+            ((u8 *)dst)[2] = ((*src >> 7) & 0xF8) | ((*src >> 12) & 7);
+            ((u8 *)dst)[3] = (*(s16 *)src < 0) ? 0xFF : 0;
+            dst += 4;
+            src++;
+        }
+        dst += dstStep;
+        dstEnd += dstPitch;
+        src += srcStep;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00019B78);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_00019D04(int a0, int a1, int a2, int a3, int t0, int t1) {
@@ -1589,7 +1616,70 @@ Class_000FF78C_3::~Class_000FF78C_3() {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+struct DimL_3BEA8 {
+    long w, h;
+    DimL_3BEA8(long a, long b) : w(a), h(b) {}
+};
+struct Self_3BEA8 {
+    u32 pad0[2];
+    s32 rot;
+};
+
+extern "C" s32 func_0003BEA8(Self_3BEA8 *self, const Img_13C80 *src, const Rect_13C80 *r1, const Rect_13C80 *r2, Img_13C80 *dst, void *t1, void *t2) {
+    if (!func_00013C80(self, src, r1, r2, dst)) {
+        return 0;
+    }
+    Dim_13C80 s0;
+    s0.w = r1->size.w;
+    s0.h = r1->size.h;
+    DimL_3BEA8 d(0, 0);
+    if (s0.w == 0 && s0.h == 0) {
+        return 0;
+    }
+    if (src->fmt == 4) {
+        return 0;
+    }
+    if (((const Img_1A404 *)src)->f3C == 2) {
+        Dim_13C80 ext = src->ext;
+        Rect_13C80 rc = src->rect;
+        if (ext.w != rc.size.w || ext.h != rc.size.h) {
+            return 0;
+        }
+    }
+    switch (self->rot) {
+    case -3:
+    case -1:
+    case 1:
+    case 3: {
+        s32 tmp = dst->ext.w;
+        dst->ext.w = dst->ext.h;
+        dst->ext.h = tmp;
+        break;
+    }
+    case -2:
+    case 0:
+    case 2:
+    default:
+        break;
+    }
+    Dim_13C80 ex = dst->ext;
+    Rect_13C80 zr;
+    zr.pos.w = 0; zr.pos.h = 0;
+    zr.size = ex;
+    dst->rect.size = ex;
+    dst->subRect = zr;
+    dst->rect.pos = zr.pos;
+    d.w = r1->size.w;
+    d.h = r1->size.h;
+    dst->origExt = ex;
+    func_00018B5C(t1, d.w, d.h);
+    d.w = r2->size.w;
+    d.h = r2->size.h;
+    func_00018B5C(t2, d.w, d.h);
+    return 1;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003BEA8);
 #endif
 
