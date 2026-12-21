@@ -29,11 +29,11 @@ s32 func_000210E0(s32 arg0) {
 void func_00021104(void) {
 
 }
-
-INCLUDE_ASM("nonmatchings/music_plugin_021094", func_0002110C);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/music_plugin_021094", func_0002110C);
+
 INCLUDE_ASM("nonmatchings/music_plugin_021094", func_0002126C);
 #endif
 
