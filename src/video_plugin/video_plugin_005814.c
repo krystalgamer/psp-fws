@@ -1695,7 +1695,6 @@ struct ObjBA7C;
 extern "C" WidA934 *_ZN3paf8PhWidget9FindChildEPKci(WidA934 *, const char *, s32);
 extern "C" void *_ZN3paf7PhPlane10WidgetTypeEv();
 extern "C" void *_ZN3paf6PhText10WidgetTypeEv();
-extern "C" void _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(WidA934 *, s32, void *, void *);
 extern "C" vec4 _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(WidA934 *, WidA934 *, const vec4 &);
 extern "C" void _ZN3paf8PhWidget13UpdateCamerasEv(WidA934 *);
 struct ObjB050;
@@ -1718,7 +1717,7 @@ extern "C" void func_0000A934(ObjA934 *self) {
     FIND_TYPE_A934(m50, "ModeInfoIcon", _ZN3paf7PhPlane10WidgetTypeEv);
     self->m70 = 0;
     if (__builtin_expect(self->m28 != 0, 0)) {
-        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->m28, 0x2000C, (void *)func_0000B050, self);
+        ((paf::PhHandler *)self->m28)->SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000B050, (void *)self);
         self->pos40 = _ZN3paf8PhWidget6GetPosEPS0_RK4vec4(self->m28, 0, vec4(0.0f, 0.0f, 0.0f, D_000418D8));
         self->m28->m1FE = false;
         self->m28->m1FF = false;
@@ -1894,7 +1893,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000AC14);
 #endif
 
 extern "C" void UpdCam_AF6C(void *) __asm__("_ZN3paf8PhWidget13UpdateCamerasEv");
-extern "C" void KillT_AF6C(void *, int) __asm__("_ZN3paf9PhHandler11KillTimerCBEi");
 
 extern "C" void func_0000AF6C(char *a) {
     char *o = *(char **)(a + 0x24);
@@ -1916,7 +1914,7 @@ extern "C" void func_0000AF6C(char *a) {
         UpdCam_AF6C(o);
     }
     o = *(char **)(a + 0x14);
-    if (__builtin_expect(o != 0, 0)) KillT_AF6C(o, 0x3000002);
+    if (__builtin_expect(o != 0, 0)) ((paf::PhHandler *)o)->KillTimerCB(0x3000002);
 }
 
 void func_0000B010(s32 arg0, void *arg1) {
@@ -2286,7 +2284,6 @@ void func_0000BD50(void *arg0, void *arg1) {
 }
 
 extern "C" void UpdCam(void *) __asm__("_ZN3paf8PhWidget13UpdateCamerasEv");
-extern "C" void KillT(void *, int) __asm__("_ZN3paf9PhHandler11KillTimerCBEi");
 
 extern "C" s32 func_0000BDA0(s32 a0_) {
     char *a0 = (char *)a0_;
@@ -2296,7 +2293,7 @@ extern "C" s32 func_0000BDA0(s32 a0_) {
         o[0x1FF] = 0;
         UpdCam(o);
         char *t = *(char **)(a0 + 0x88);
-        if (t) KillT(t, 0x3000005);
+        if (t) ((paf::PhHandler *)t)->KillTimerCB(0x3000005);
     }
 }
 

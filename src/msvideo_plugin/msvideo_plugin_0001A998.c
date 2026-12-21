@@ -201,23 +201,23 @@ M2C_UNK func_0001ACD8(s32 a0, s32 a1, s32 a2, s32 a3) {
         W1ACD8 *w;
         if (__builtin_expect((w = self->w34) != 0, 0)) {
             w->vt[0x14](w, &D_0004DF90);
-            _ZN3paf9PhHandler11KillTimerCBEi((void **)w, 0x1000002);
+            ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
         }
         if (__builtin_expect((w = self->w38) != 0, 0)) {
             w->vt[0x14](w, &D_0004DF90);
-            _ZN3paf9PhHandler11KillTimerCBEi((void **)w, 0x1000002);
+            ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
         }
         if (__builtin_expect((w = self->w3C) != 0, 0)) {
             w->vt[0x14](w, &D_0004DF90);
-            _ZN3paf9PhHandler11KillTimerCBEi((void **)w, 0x1000002);
+            ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
         }
         if (__builtin_expect((w = self->w40) != 0, 0)) {
             w->vt[0x14](w, &D_0004DF90);
-            _ZN3paf9PhHandler11KillTimerCBEi((void **)w, 0x1000002);
+            ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
         }
         if (__builtin_expect((w = self->w44) != 0, 0)) {
             w->vt[0x14](w, &D_0004DF90);
-            _ZN3paf9PhHandler11KillTimerCBEi((void **)w, 0x1000002);
+            ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
         }
     }
 }
@@ -229,23 +229,23 @@ M2C_UNK func_0001AE34(s32 a0, s32 a1, M2C_UNK a2, M2C_UNK a3) {
         W1ACD8 *w;
         if (__builtin_expect((w = self->w34) != 0, 0)) {
             w->vt[0x14](w, &D_0004DFA0);
-            _ZN3paf9PhHandler11KillTimerCBEi((void **)w, 0x1000002);
+            ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
         }
         if (__builtin_expect((w = self->w38) != 0, 0)) {
             w->vt[0x14](w, &D_0004DFA0);
-            _ZN3paf9PhHandler11KillTimerCBEi((void **)w, 0x1000002);
+            ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
         }
         if (__builtin_expect((w = self->w3C) != 0, 0)) {
             w->vt[0x14](w, &D_0004DFA0);
-            _ZN3paf9PhHandler11KillTimerCBEi((void **)w, 0x1000002);
+            ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
         }
         if (__builtin_expect((w = self->w40) != 0, 0)) {
             w->vt[0x14](w, &D_0004DFA0);
-            _ZN3paf9PhHandler11KillTimerCBEi((void **)w, 0x1000002);
+            ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
         }
         if (__builtin_expect((w = self->w44) != 0, 0)) {
             w->vt[0x14](w, &D_0004DFA0);
-            _ZN3paf9PhHandler11KillTimerCBEi((void **)w, 0x1000002);
+            ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
         }
     }
 }

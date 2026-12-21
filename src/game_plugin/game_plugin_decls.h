@@ -1093,8 +1093,6 @@ static inline void GameHideLabel(paf::PhWidget *w)
 }
 #endif
 #ifdef __cplusplus
-/* paf::PhHandler::KillTimerCB called as a free function (argument order differs from the member call) */
-int GameKillTimer(paf::PhWidget *w, int id) __asm__("_ZN3paf9PhHandler11KillTimerCBEi");
 #endif
 /* func_00005F40: the callback registered with View::GetInterface(1) (1.00); func_00006030 takes its address as data */
 void GameOnInterfaceEvent(s32 ev) __asm__("func_00005F40");

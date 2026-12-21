@@ -864,7 +864,6 @@ void func_0001B1F4(s32, s32);
 void func_0001A698(void *, void *, u8 *);
 void func_0001B3AC(void);
 void func_00019E54(void *);
-s32 _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(paf::PhHandler *, s32, void (*)(paf::PhWidget *, paf::PhEvent *, void *), void *);
 void _ZN3paf8PhWidget13UpdateCamerasEv(paf::PhWidget *);
 void _ZN3paf10PhProgress11SetMaxValueEf(paf::PhWidget *, float);
 void _ZN3paf10PhProgress8SetValueEf(paf::PhWidget *, float);
@@ -880,8 +879,8 @@ extern "C" void func_000195FC(Self195FC *self) {
     if (self->f20 == 0) {
         return;
     }
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f14, 0x10001, func_0001B0D4, self);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f14, 0x10002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0001B1F4, self);
+    ((paf::PhHandler *)self->f14)->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001B0D4, (void *)self);
+    ((paf::PhHandler *)self->f14)->SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001B1F4, (void *)self);
     self->f28 = self->f14->FindChild("msvideo_jump_total_time", 0);
     self->f24 = self->f14->FindChild("msvideo_time_jump", 0);
     self->f2C = self->f14->FindChild("msvideo_time_jump_plane", 0);
@@ -889,15 +888,15 @@ extern "C" void func_000195FC(Self195FC *self) {
 
     self->f34 = CAST_TYPE_195FC(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_000639A4, 0));
     if (self->f34 != NULL) {
-        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f34, 0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0001A698, self);
+        ((paf::PhHandler *)self->f34)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001A698, (void *)self);
     }
     self->f38 = CAST_TYPE_195FC(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_000639B8, 0));
     if (self->f38 != NULL) {
-        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f38, 0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0001A698, self);
+        ((paf::PhHandler *)self->f38)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001A698, (void *)self);
     }
     self->f3C = CAST_TYPE_195FC(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_000639CC, 0));
     if (self->f3C != NULL) {
-        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f3C, 0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0001A698, self);
+        ((paf::PhHandler *)self->f3C)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001A698, (void *)self);
     }
 
     self->f40 = self->f14->FindChild(D_000639E0, 0);

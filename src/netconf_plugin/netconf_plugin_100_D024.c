@@ -146,7 +146,7 @@ void func_0000D3B4(NetconfFade *f, void *cb)
     paf::PhWidget *root = (paf::PhWidget *) D_000131C0->PageRoot(D_000131C4.top().name);
     paf::PhWidget *plane = func_0000D2EC(root);
 
-    if (plane == 0 || (u8) NetconfIsTimerCB(plane, 0x3000000)) {
+    if (plane == 0 || (u8) plane->IsTimerCB(0x3000000)) {
         return;
     }
     D_000131C0->PageInactivate(D_000131C4.top().name);
@@ -172,7 +172,7 @@ void func_0000D5B4(NetconfFade *f, void *cb)
     }
     paf::PhWidget *p = func_0000D2EC((paf::PhWidget *) D_000131C0->PageRoot(D_000131C4.top().name));
 
-    if (p == 0 || (u8) NetconfIsTimerCB(p, 0x3000000)) {
+    if (p == 0 || (u8) p->IsTimerCB(0x3000000)) {
         return;
     }
     D_000131C0->PageInactivate(D_000131C4.top().name);

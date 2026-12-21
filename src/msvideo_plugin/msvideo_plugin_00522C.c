@@ -2542,7 +2542,7 @@ s32 func_000086E4(void *arg0) {
     Infobar_Close_();
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
     if (temp_v0 != 0) {
-        _ZN3paf9PhHandler11KillTimerCBEi((void **)temp_v0, 0x03000007);
+        ((paf::PhHandler *)temp_v0)->KillTimerCB(0x03000007);
     }
     func_00001200();
     return 1;
@@ -3684,7 +3684,6 @@ void func_00018AAC(s32);
 void func_0000B9D4(void *, EvB9D4 *);
 void func_0000BFB4(void *, Ev0BFB4 *);
 void _ZN3paf8PhXmList11SetItemTypeEii(paf::PhWidget *, s32, s32);
-s32 _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(paf::PhHandler *, s32, void (*)(paf::PhWidget *, paf::PhEvent *, void *), void *);
 void scePaf_98A6C193(paf::PhWidget *, const SurfPtrAD88 &, const SurfPtrAD88 &, const vec4 &, const vec4 &, s32, s32);
 }
 
@@ -3712,12 +3711,12 @@ extern "C" void func_0000AD88(SelfAD88 *self) {
         self->f28 = WIDGET_CAST_AD88(self->f14->FindChild("msvideo_list", 0));
         if (self->f28 != NULL) {
             _ZN3paf8PhXmList11SetItemTypeEii(self->f28, 6, 0xFFFF);
-            _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f28, 0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000BFB4, NULL);
+            ((paf::PhHandler *)self->f28)->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000BFB4, NULL);
             vec4 pos(D_0006258C, D_00062590, 0.0f, D_00062594);
             vec4 col(D_00062598, D_00062598, D_00062598, D_00062598);
             scePaf_98A6C193(self->f28, self->tex[6], self->tex[7], pos, col, 0x3C, 0x1E);
         }
-        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(self->f14, 0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000B9D4, NULL);
+        ((paf::PhHandler *)self->f14)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000B9D4, NULL);
     }
 
     s32 p = _Znwj(0x20);
@@ -7653,8 +7652,8 @@ extern "C" void func_0000E200(void **);
 
 void func_0000E200(void **arg0) {
     *arg0 = &D_000628C0;
-    _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0x01000009);
-    _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0x0100000A);
+    ((paf::PhHandler *)arg0)->KillTimerCB(0x01000009);
+    ((paf::PhHandler *)arg0)->KillTimerCB(0x0100000A);
     _ZN3paf8PhWidgetD2Ev(arg0);
 }
 #endif

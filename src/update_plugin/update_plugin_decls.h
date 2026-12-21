@@ -729,7 +729,6 @@ void UpdErrorDialog(const char *msg, s32 err, s32 flag) __asm__("func_000019CC")
 VWStr UpdFormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *a2, const wchar_t *a3, const wchar_t *a4, const wchar_t *a5, const wchar_t *a6, const wchar_t *a7, const wchar_t *a8, const wchar_t *a9) __asm__("_ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_");
 s32 UpdGetState(UpdApp *app) __asm__("func_00004010");
 #if defined(__cplusplus) && FW_VERSION == 100
-int UpdIsTimerCB(paf::PhWidget *w, int id) __asm__("_ZN3paf9PhHandler9IsTimerCBEi");
 #endif
 void UpdLoadNetconfDone(paf::View *view) __asm__("func_000018C0");
 void UpdOnDlError(s32 a0, s32 a1, s32 a2, s32 err) __asm__("func_00001040");

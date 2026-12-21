@@ -498,8 +498,6 @@ template <class T> inline T *WidgetCast(PhWidget *w) {
 #endif
 
 #ifdef __cplusplus
-/* paf::PhHandler::IsTimerCB on a widget (the callers test the low byte of its result) */
-int NetconfIsTimerCB(paf::PhWidget *w, int id) __asm__("_ZN3paf9PhHandler9IsTimerCBEi");
 #endif
 
 #ifdef __cplusplus
@@ -1619,10 +1617,8 @@ void _Z33netconf_set_temporary_apcnf_entryiP23SceUtilityNetParamEntry(void);
 M2C_UNK _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 M2C_UNK _ZN3paf4View4FindEPKc(M2C_UNK *);
 #if FW_VERSION == 100
-s32 _ZN3paf9PhHandler11KillTimerCBEi(s32, s32);
 #endif
 #if FW_VERSION == 100
-void _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(void **, M2C_UNK, void (*)(void *), s32);
 #endif
 #if FW_VERSION == 100
 M2C_UNK _ZN3vsh12BusyIcon_IncEv();

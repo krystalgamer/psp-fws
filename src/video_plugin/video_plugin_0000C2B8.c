@@ -4883,7 +4883,6 @@ extern "C" void func_00014948(s32 a0) {
 
 #if FW_VERSION == 100
 extern "C" const float D_0004278C;
-extern "C" s32 _ZN3paf9PhHandler9IsTimerCBEi(paf::PhWidget *, s32);
 struct W14A1C {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -4928,7 +4927,7 @@ extern "C" void func_00014A1C(PageCtl *a0) {
         *(bool *)((u8 *)self->m88 + 0x1FE) = false;
         *(bool *)((u8 *)self->m88 + 0x1FF) = false;
         self->m88->UpdateCameras();
-        if ((u8)_ZN3paf9PhHandler9IsTimerCBEi(self->m88, 0x1000003) != 0) {
+        if ((u8)((paf::PhHandler *)self->m88)->IsTimerCB(0x1000003) != 0) {
             self->m88->KillTimerCB(0x1000003);
         }
     }
@@ -4936,7 +4935,7 @@ extern "C" void func_00014A1C(PageCtl *a0) {
         *(bool *)((u8 *)self->m84 + 0x1FE) = false;
         *(bool *)((u8 *)self->m84 + 0x1FF) = false;
         self->m84->UpdateCameras();
-        if ((u8)_ZN3paf9PhHandler9IsTimerCBEi(self->m84, 0x1000003) != 0) {
+        if ((u8)((paf::PhHandler *)self->m84)->IsTimerCB(0x1000003) != 0) {
             self->m84->KillTimerCB(0x1000003);
         }
     }
