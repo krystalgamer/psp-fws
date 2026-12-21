@@ -579,7 +579,56 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_0011FECC);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+struct SemaLockC5EC0 {
+    s32 *p;
+    SemaLockC5EC0(s32 *s) : p(s) { sceKernelWaitSema(*p, 1, 0); }
+    ~SemaLockC5EC0() { sceKernelSignalSema(*p, 1); }
+};
+struct FreeNodeC5EC0 { u32 pad0; FreeNodeC5EC0 *prev; FreeNodeC5EC0 *next; u32 size; };
+struct AllocC5EC0 { u32 align; u32 pad4; FreeNodeC5EC0 head; s32 sema; };
+extern "C" s32 func_000C5EC0(s32 self_, s32 align_, s32 size_) {
+    AllocC5EC0 *self = (AllocC5EC0 *)self_;
+    SemaLockC5EC0 lock(&self->sema);
+    if ((u32)size_ == 0) return 0;
+    u32 minAlign = self->align;
+    FreeNodeC5EC0 *p = self->head.next;
+    size_ = ((u32)size_ + minAlign - 1) & -minAlign;
+    if ((u32)align_ < minAlign) align_ = minAlign;
+    FreeNodeC5EC0 *head = &self->head;
+    u32 mask = -(u32)align_;
+    for (; p != head; p = p->next) {
+        if (p->size >= (u32)size_) {
+            FreeNodeC5EC0 *aligned = (FreeNodeC5EC0 *)(((u32)p + (u32)align_ - 1) & mask);
+            u32 pad = (u32)(aligned - p);
+            if (p->size >= (u32)size_ + pad) {
+                if (pad == 0) {
+                    if (p->size > (u32)size_) {
+                        FreeNodeC5EC0 *rem = (FreeNodeC5EC0 *)((u8 *)p + (u32)size_);
+                        rem->prev = p->prev; rem->next = p->next;
+                        p->prev->next = rem; p->next->prev = rem;
+                        rem->size = p->size - (u32)size_;
+                    } else {
+                        p->prev->next = p->next; p->next->prev = p->prev;
+                    }
+                } else {
+                    if (p->size > (u32)size_ + pad) {
+                        FreeNodeC5EC0 *rem = (FreeNodeC5EC0 *)((u8 *)aligned + (u32)size_);
+                        rem->next = p->next; rem->prev = p;
+                        rem->size = p->size - ((u32)size_ + pad);
+                        p->next->prev = rem; p->next = rem;
+                    }
+                    p->size = pad;
+                }
+                return (s32)aligned;
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5EC0);
+#endif
 
 #if FW_VERSION == 100
 struct FreeNodeC6034 {

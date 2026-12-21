@@ -2326,7 +2326,56 @@ extern "C" s32 func_00091848(s32 arg0, s32 arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_00091848);
 #endif
 
+#if FW_VERSION == 100
+struct SemaLockAB40C {
+    s32 *p;
+    SemaLockAB40C(s32 *s) : p(s) { sceKernelWaitSema(*p, 1, 0); }
+    ~SemaLockAB40C() { sceKernelSignalSema(*p, 1); }
+};
+struct FreeNodeAB40C { u32 pad0; FreeNodeAB40C *prev; FreeNodeAB40C *next; u32 size; };
+struct AllocAB40C { u32 align; u32 pad4; FreeNodeAB40C head; s32 sema; };
+extern "C" s32 func_000AB40C(s32 self_, s32 align_, s32 size_) {
+    AllocAB40C *self = (AllocAB40C *)self_;
+    SemaLockAB40C lock(&self->sema);
+    if ((u32)size_ == 0) return 0;
+    u32 minAlign = self->align;
+    FreeNodeAB40C *p = self->head.next;
+    size_ = ((u32)size_ + minAlign - 1) & -minAlign;
+    if ((u32)align_ < minAlign) align_ = minAlign;
+    FreeNodeAB40C *head = &self->head;
+    u32 mask = -(u32)align_;
+    for (; p != head; p = p->next) {
+        if (p->size >= (u32)size_) {
+            FreeNodeAB40C *aligned = (FreeNodeAB40C *)(((u32)p + (u32)align_ - 1) & mask);
+            u32 pad = (u32)(aligned - p);
+            if (p->size >= (u32)size_ + pad) {
+                if (pad == 0) {
+                    if (p->size > (u32)size_) {
+                        FreeNodeAB40C *rem = (FreeNodeAB40C *)((u8 *)p + (u32)size_);
+                        rem->prev = p->prev; rem->next = p->next;
+                        p->prev->next = rem; p->next->prev = rem;
+                        rem->size = p->size - (u32)size_;
+                    } else {
+                        p->prev->next = p->next; p->next->prev = p->prev;
+                    }
+                } else {
+                    if (p->size > (u32)size_ + pad) {
+                        FreeNodeAB40C *rem = (FreeNodeAB40C *)((u8 *)aligned + (u32)size_);
+                        rem->next = p->next; rem->prev = p;
+                        rem->size = p->size - ((u32)size_ + pad);
+                        p->next->prev = rem; p->next = rem;
+                    }
+                    p->size = pad;
+                }
+                return (s32)aligned;
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB40C);
+#endif
 
 #if FW_VERSION == 100
 struct FreeNodeAB580 {
