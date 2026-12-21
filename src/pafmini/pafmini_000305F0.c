@@ -702,7 +702,172 @@ INCLUDE_ASM("nonmatchings/pafmini_000305F0", func_00031FA8);
 INCLUDE_ASM("nonmatchings/pafmini_000305F0", func_00031FEC);
 #endif
 
+#if FW_VERSION == 100
+static inline bool isUndef(const PSJSValue &v) { return v.impl == 0 || v.impl->type == 0; }
+static inline bool isNull(const PSJSValue &v) { return v.impl != 0 && v.impl->type == 1; }
+extern "C" s32 func_0002EED4(void *, void *);
+static inline __attribute__((always_inline)) bool IsNumOrStr_32030(const PSJSValue &v) {
+    if (v.impl != 0) {
+        s32 t = v.impl->type;
+        if (t == 3) return true;
+        if (t == 4) return true;
+        if (t == 6) return true;
+        if (t == 7) return true;
+        if (t == 8) return true;
+    }
+    return false;
+}
+
+struct StrWrap_32030 {
+    struct Impl {
+        s32 refCount;
+        s32 len;
+    } *impl;
+    s32 Len() const { return impl ? impl->len : 0; }
+};
+
+extern "C" bool func_00032030(const PSJSContext &ctx, const PSJSValue &a, const PSJSValue &b) {
+    s32 ta = a.impl ? a.impl->type : 0;
+    s32 tb = b.impl ? b.impl->type : 0;
+    if (ta == tb) {
+        if (a.impl != 0 && a.impl->type == 5) {
+            return false;
+        }
+        if (a.impl != 0 && a.impl->type == 3) {
+            return a.impl->i == b.impl->i;
+        }
+        if (a.impl != 0 && a.impl->type == 4) {
+            return a.impl->f == b.impl->f;
+        }
+        if (a.impl != 0 && a.impl->type == 8) {
+            if (((StrWrap_32030 *)a.impl->obj)->Len() != ((StrWrap_32030 *)b.impl->obj)->Len()) {
+                return false;
+            }
+            return func_0002EED4(a.impl->obj, b.impl->obj) == 0;
+        }
+        if (a.impl != 0 && a.impl->type == 2) {
+            if (*(u8 *)&a.impl->i && *(u8 *)&b.impl->i) {
+                return true;
+            }
+            if (!*(u8 *)&a.impl->i && !*(u8 *)&b.impl->i) {
+                return true;
+            }
+            return false;
+        }
+        if (a.impl != 0 && a.impl->type == 9) {
+            return a.impl->obj == b.impl->obj;
+        }
+        return true;
+    }
+
+    if ((isNull(a) && isUndef(b)) || (isUndef(a) && isNull(b))) return true;
+
+    if (a.impl != 0 && a.impl->type == 3 && b.impl != 0 && b.impl->type == 4) {
+        return (float)a.impl->i == b.impl->f;
+    }
+    if (a.impl != 0 && a.impl->type == 4 && b.impl != 0 && b.impl->type == 3) {
+        return a.impl->f == (float)b.impl->i;
+    }
+
+    if (a.impl != 0 && a.impl->type == 3 && b.impl != 0 && b.impl->type == 8) {
+        int iv;
+        float fv;
+        int k = func_000305F0(&b, &iv, &fv);
+        if (k == 3) {
+            return a.impl->i == iv;
+        }
+        if (k == 4) {
+            if ((float)a.impl->i == fv) return true;
+            return false;
+        }
+        return false;
+    }
+    if (a.impl != 0 && a.impl->type == 4 && b.impl != 0 && b.impl->type == 8) {
+        int iv;
+        float fv;
+        int k = func_000305F0(&b, &iv, &fv);
+        if (k == 3) {
+            if ((float)iv == a.impl->f) return true;
+            return false;
+        }
+        if (k == 4) {
+            if (fv == a.impl->f) return true;
+            return false;
+        }
+        return false;
+    }
+    if (a.impl != 0 && a.impl->type == 8 && b.impl != 0 && b.impl->type == 3) {
+        int iv;
+        float fv;
+        int k = func_000305F0(&a, &iv, &fv);
+        if (k == 3) {
+            return iv == b.impl->i;
+        }
+        if (k == 4) {
+            if ((float)b.impl->i == fv) return true;
+            return false;
+        }
+        return false;
+    }
+    if (a.impl != 0 && a.impl->type == 8 && b.impl != 0 && b.impl->type == 4) {
+        int iv;
+        float fv;
+        int k = func_000305F0(&a, &iv, &fv);
+        if (k == 3) {
+            if ((float)iv == b.impl->f) return true;
+            return false;
+        }
+        if (k == 4) {
+            if (fv == b.impl->f) return true;
+            return false;
+        }
+        return false;
+    }
+
+    if (a.impl != 0 && a.impl->type == 6 && b.impl != 0 && b.impl->type == 8) {
+        int iv;
+        float fv;
+        return func_000305F0(&b, &iv, &fv) == 6;
+    }
+    if (a.impl != 0 && a.impl->type == 7 && b.impl != 0 && b.impl->type == 8) {
+        int iv;
+        float fv;
+        return func_000305F0(&b, &iv, &fv) == 7;
+    }
+    if (a.impl != 0 && a.impl->type == 8 && b.impl != 0 && b.impl->type == 6) {
+        int iv;
+        float fv;
+        return func_000305F0(&a, &iv, &fv) == 6;
+    }
+    if (a.impl != 0 && a.impl->type == 8 && b.impl != 0 && b.impl->type == 7) {
+        int iv;
+        float fv;
+        return func_000305F0(&a, &iv, &fv) == 7;
+    }
+
+    if (a.impl != 0 && a.impl->type == 2) {
+        PSJSValue t = func_00031A50(&a, ctx);
+        return func_00032030(ctx, t, b);
+    }
+    if (b.impl != 0 && b.impl->type == 2) {
+        PSJSValue t = func_00031A50(&b, ctx);
+        return func_00032030(ctx, a, t);
+    }
+
+    if (IsNumOrStr_32030(a) && b.impl != 0 && b.impl->type == 9) {
+        PSJSValue t = func_00030E88(&b);
+        return func_00032030(ctx, a, t);
+    }
+    if (a.impl != 0 && a.impl->type == 9 && IsNumOrStr_32030(b)) {
+        PSJSValue t = func_00030E88(&a);
+        return func_00032030(ctx, t, b);
+    }
+
+    return false;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000305F0", func_00032030);
+#endif
 
 #if FW_VERSION == 100
 struct StrImpl_32668 {
