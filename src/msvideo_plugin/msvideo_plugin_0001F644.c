@@ -48,7 +48,8 @@ struct V50_26E08 {
 };
 
 struct Sub88_26E08 {
-    u8 pad0[0x18];
+    u8 pad0[0x14];
+    s32 f14;
     s32 f18;
     s32 f1C;
 };
@@ -67,7 +68,9 @@ struct Obj26E08 {
     volatile u8 f80;
     u8 pad81[7];
     Sub88_26E08 *f88;
-    u8 pad8C[0xC8 - 0x8C];
+    u8 pad8C[0xA4 - 0x8C];
+    s32 fA4;
+    u8 padA8[0xC8 - 0xA8];
     volatile s32 fC8;
     volatile u32 fCC;
     volatile s32 fD0;
@@ -482,7 +485,29 @@ s32 func_0001FFF4(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_0001FFF4);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00020064(Obj26E08 *self, s32 *out) {
+    s32 ret = 0;
+    if (self->f60 == 3 || out == NULL) {
+        ret = 1;
+    } else if (self->f88 != NULL) {
+        *out = self->f88->f14;
+    } else {
+        *out = self->fA4;
+        if (*out == 0) {
+            self->f4C->v5C();
+            *out = 1;
+            self->f4C->v60();
+        }
+    }
+    if (*out == 0) {
+        ret = 6;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_00020064);
+#endif
 
 s32 func_0002011C(void *arg0, s32 *arg1) {
     if (arg1 != NULL) {

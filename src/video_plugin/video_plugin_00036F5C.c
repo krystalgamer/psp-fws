@@ -50,7 +50,8 @@ struct V50_36F70 {
 };
 
 struct Sub88_36F70 {
-    u8 pad0[0x18];
+    u8 pad0[0x14];
+    s32 f14;
     s32 f18;
     s32 f1C;
 };
@@ -69,7 +70,9 @@ struct Obj36F70 {
     volatile u8 f80;
     u8 pad81[7];
     Sub88_36F70 *f88;
-    u8 pad8C[0xC8 - 0x8C];
+    u8 pad8C[0xA4 - 0x8C];
+    s32 fA4;
+    u8 padA8[0xC8 - 0xA8];
     volatile s32 fC8;
     volatile u32 fCC;
     volatile s32 fD0;
@@ -453,7 +456,30 @@ extern "C" s32 func_0003790C(Class_00043250_Sub *o, s32 *out) {
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003790C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0003797C(Class_00043250_Sub *self_, s32 *out) {
+    Obj36F70 *self = (Obj36F70 *) self_;
+    s32 ret = 0;
+    if (self->f60 == 3 || out == NULL) {
+        ret = 1;
+    } else if (self->f88 != NULL) {
+        *out = self->f88->f14;
+    } else {
+        *out = self->fA4;
+        if (*out == 0) {
+            self->f4C->v5C();
+            *out = 1;
+            self->f4C->v60();
+        }
+    }
+    if (*out == 0) {
+        ret = 6;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003797C);
+#endif
 
 s32 func_00037A34(void *arg0, s32 *arg1) {
     if (arg1 != NULL) {
