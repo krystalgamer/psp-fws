@@ -2604,7 +2604,6 @@ void func_000097F8(s32, u32 *);
 void func_00009A0C(paf::PhWidget *, paf::PhEvent *, void *);
 void func_00014994(void *, paf::PhWidget *, s32);
 void scePaf_515EE222(paf::PhXmItem *, const paf::SurfaceRCPtr<paf::Surface> &, const paf::SurfaceRCPtr<paf::Surface> &, const vec4 &, const vec4 &, s32, s32);
-void _ZN3paf9PhNumSpin14SetDigitMaxTblEPKi(paf::PhNumSpin *, const s32 *);
 }
 
 extern "C" void func_000091C0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
@@ -2625,14 +2624,14 @@ extern "C" void func_000091C0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
 
     Tbl91C0 tbl = D_0005C0B4;
     paf::PhNumSpin *spin = WIDGET_CAST_91C0(paf::PhNumSpin, w->FindChild(D_0005C0F4, 0));
-    _ZN3paf9PhNumSpin14SetDigitMaxTblEPKi(spin, tbl.w);
+    spin->SetDigitMaxTbl(tbl.w);
     ((WgtVirt91C0 *)spin)->v80(0x20009, 0x33, 16.0f);
     ((WgtVirt91C0 *)spin)->v80(0xA, 0x1B, 8.775f);
     ((WgtVirt91C0 *)spin)->v84(0xA, 0x25, vec4(0.1f, 0.3f, 0.9f, 1.0f));
     ((WgtVirt91C0 *)spin)->v84(0xA, 0x26, vec4(0.1f, 0.3f, 0.9f, 1.0f));
 
     spin = WIDGET_CAST_91C0(paf::PhNumSpin, w->FindChild(D_0005C10C, 0));
-    _ZN3paf9PhNumSpin14SetDigitMaxTblEPKi(spin, tbl.w);
+    spin->SetDigitMaxTbl(tbl.w);
     ((WgtVirt91C0 *)spin)->v80(0x20009, 0x33, 14.0f);
 
     paf::PhXmItem *xm = WIDGET_CAST_91C0(paf::PhXmItem, arg0->FindChild(D_0005C124, 0));
@@ -4714,9 +4713,6 @@ s32 func_000140FC(Track10C84 *, s32);
 s32 func_0001BE08(s32, s32, Param10C84 *, s32, s32, s32);
 void func_000101A8(void);
 s32 func_00016774(s32, s32, s32);
-const char *_ZN3paf10PhProgress10WidgetTypeEv(void);
-const char *_ZN3paf9PhNumSpin10WidgetTypeEv(void);
-s32 _ZN3paf10PhProgress8SetValueEf(void *, float);
 void _ZN3paf6PhSpin11SetSelectedEi(void *, s32);
 }
 
@@ -4790,11 +4786,11 @@ extern "C" s32 func_00010C84(void) {
             if (total != 0) {
                 frac = ((float) p.f4 / 1000.0f) / (float) total;
             }
-            paf::PhWidget *prog = WCAST_10C84(_ZN3paf10PhProgress10WidgetTypeEv, ((paf::PhWidget *) D_00061E48)->FindChild((const char *) &D_0005C7BC, 0));
-            paf::PhWidget *spin = WCAST_10C84(_ZN3paf9PhNumSpin10WidgetTypeEv, ((paf::PhWidget *) D_00061E48)->FindChild(D_0005C0F4, 0));
-            _ZN3paf10PhProgress8SetValueEf(prog, frac);
+            paf::PhWidget *prog = WCAST_10C84(paf::PhProgress::WidgetType, ((paf::PhWidget *) D_00061E48)->FindChild((const char *) &D_0005C7BC, 0));
+            paf::PhWidget *spin = WCAST_10C84(paf::PhNumSpin::WidgetType, ((paf::PhWidget *) D_00061E48)->FindChild(D_0005C0F4, 0));
+            ((paf::PhProgress *)prog)->SetValue(frac);
             _ZN3paf6PhSpin11SetSelectedEi(spin, p.f4 / 1000);
-            spin = WCAST_10C84(_ZN3paf9PhNumSpin10WidgetTypeEv, ((paf::PhWidget *) D_00061E48)->FindChild(D_0005C10C, 0));
+            spin = WCAST_10C84(paf::PhNumSpin::WidgetType, ((paf::PhWidget *) D_00061E48)->FindChild(D_0005C10C, 0));
             _ZN3paf6PhSpin11SetSelectedEi(spin, D_00061E28);
             if (info != 0) {
                 info->v4();
@@ -5050,16 +5046,16 @@ extern "C" s32 func_00011558(Param10C84 p) {
         if (total != 0) {
             frac = ((float) p.f4 / 1000.0f) / (float) total;
         }
-        paf::PhWidget *prog = WCAST_10C84(_ZN3paf10PhProgress10WidgetTypeEv, ((paf::PhWidget *) D_00061E48)->FindChild((const char *) &D_0005C7BC, 0));
-        paf::PhWidget *spin = WCAST_10C84(_ZN3paf9PhNumSpin10WidgetTypeEv, ((paf::PhWidget *) D_00061E48)->FindChild(D_0005C0F4, 0));
+        paf::PhWidget *prog = WCAST_10C84(paf::PhProgress::WidgetType, ((paf::PhWidget *) D_00061E48)->FindChild((const char *) &D_0005C7BC, 0));
+        paf::PhWidget *spin = WCAST_10C84(paf::PhNumSpin::WidgetType, ((paf::PhWidget *) D_00061E48)->FindChild(D_0005C0F4, 0));
         if (D_000613D8 == 2 && p.f4 == 0) {
-            _ZN3paf10PhProgress8SetValueEf(prog, 1.0f);
+            ((paf::PhProgress *)prog)->SetValue(1.0f);
             _ZN3paf6PhSpin11SetSelectedEi(spin, D_00061E28);
         } else {
-            _ZN3paf10PhProgress8SetValueEf(prog, frac);
+            ((paf::PhProgress *)prog)->SetValue(frac);
             _ZN3paf6PhSpin11SetSelectedEi(spin, p.f4 / 1000);
         }
-        spin = WCAST_10C84(_ZN3paf9PhNumSpin10WidgetTypeEv, ((paf::PhWidget *) D_00061E48)->FindChild(D_0005C10C, 0));
+        spin = WCAST_10C84(paf::PhNumSpin::WidgetType, ((paf::PhWidget *) D_00061E48)->FindChild(D_0005C10C, 0));
         _ZN3paf6PhSpin11SetSelectedEi(spin, D_00061E28);
         if (info != 0) {
             info->v4();

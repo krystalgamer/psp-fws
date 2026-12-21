@@ -156,8 +156,6 @@ void func_00014E68(void *, void *, Obj14E68 *);
 void func_00015078(Wid15078 *);
 void func_0000015C(s32, s32);
 void func_000144B8(s32);
-const char *_ZN3paf9PhNumSpin10WidgetTypeEv(void);
-const char *_ZN3paf10PhProgress10WidgetTypeEv(void);
 }
 
 #define CAST_TYPE_13BA8(fn, expr) \
@@ -177,15 +175,15 @@ extern "C" void func_00013BA8(Self13BA8 *self) {
     self->f88 = (paf::PhWidget *)self->f14->FindChild(D_00042810, 0);
     self->f38 = (paf::PhWidget *)self->f14->FindChild(D_00042828, 0);
 
-    self->f40 = CAST_TYPE_13BA8(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_00042840, 0));
+    self->f40 = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_00042840, 0));
     if (self->f40 != 0) {
         ((paf::PhHandler *)self->f40)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00014E68, (void *)self);
     }
-    self->f44 = CAST_TYPE_13BA8(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_0004284C, 0));
+    self->f44 = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_0004284C, 0));
     if (self->f44 != 0) {
         ((paf::PhHandler *)self->f44)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00014E68, (void *)self);
     }
-    self->f48 = CAST_TYPE_13BA8(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_00042858, 0));
+    self->f48 = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_00042858, 0));
     if (self->f48 != 0) {
         ((paf::PhHandler *)self->f48)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00014E68, (void *)self);
     }
@@ -200,14 +198,14 @@ extern "C" void func_00013BA8(Self13BA8 *self) {
     self->f84 = (paf::PhWidget *)self->f14->FindChild(D_00042894, 0);
     self->f3C = (paf::PhWidget *)self->f14->FindChild(D_000428B0, 0);
 
-    self->f4C = CAST_TYPE_13BA8(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_000428CC, 0));
+    self->f4C = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_000428CC, 0));
     if (self->f4C != 0) {
         ((paf::PhHandler *)self->f4C)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00015014, (void *)self);
     }
 
     self->f74 = (paf::PhWidget *)self->f14->FindChild(D_000428DC, 0);
     self->f78 = CAST_TYPE_13BA8(paf::PhText::WidgetType, self->f14->FindChild(D_000428F0, 0));
-    self->f7C = CAST_TYPE_13BA8(_ZN3paf10PhProgress10WidgetTypeEv, self->f14->FindChild(D_0004290C, 0));
+    self->f7C = CAST_TYPE_13BA8(paf::PhProgress::WidgetType, self->f14->FindChild(D_0004290C, 0));
     self->f80 = (paf::PhWidget *)self->f14->FindChild(D_0004291C, 0);
     self->f90 = -1;
     self->f8C = 0;
@@ -237,9 +235,9 @@ extern "C" void func_00013BA8(Self13BA8 *self) {
         self->f58->vfuncB0((VWStr *)&s, 0);
     }
 
-    self->f5C = CAST_TYPE_13BA8(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_0004295C, 0));
-    self->f60 = CAST_TYPE_13BA8(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_00042978, 0));
-    self->f64 = CAST_TYPE_13BA8(_ZN3paf9PhNumSpin10WidgetTypeEv, self->f14->FindChild(D_00042998, 0));
+    self->f5C = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_0004295C, 0));
+    self->f60 = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_00042978, 0));
+    self->f64 = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, self->f14->FindChild(D_00042998, 0));
 
     self->f68 = (paf::PhWidget *)self->f14->FindChild(D_000429B8, 0);
     self->f6C = (paf::PhWidget *)self->f14->FindChild(D_000429D4, 0);

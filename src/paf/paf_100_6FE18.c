@@ -269,7 +269,6 @@ struct MsgDlg_C9540 {
 
 struct ObjCAC78;
 extern "C" void func_000CAC78(void *, void *, ObjCAC78 *);
-extern "C" void _ZN3paf7PhPlaneC1EPNS_8PhWidgetEPNS_8PhAppearE(void *, paf::PhWidget *, void *);
 
 static inline void set_v58_C9540(void *w, vec4 const &v) {
     ((void (*)(void *, vec4 const &))(*(void ***)w)[0x58 / 4])(w, v);
@@ -303,7 +302,7 @@ static inline __attribute__((always_inline)) void init_MsgDlg_C9540(MsgDlg_C9540
     if (parent != 0) {
         ((paf::PhHandler *)parent)->SetCallBack(0x100001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_000CAC78, self);
         paf::PhPlane *plane = (paf::PhPlane *)::operator new(0x330);
-        _ZN3paf7PhPlaneC1EPNS_8PhWidgetEPNS_8PhAppearE(plane, parent, 0);
+        new (plane) paf::PhPlane(parent, 0);
         self->w88 = plane;
         set_v58_C9540(plane, vec4(480.0f, 272.0f, 0.0f, 1.0f));
         paf::PhWidget *w = new paf::PhWidget(parent, 0);
@@ -1026,7 +1025,6 @@ INCLUDE_ASM("nonmatchings/paf_100_6FE18", func_000CAF88);
 extern const char D_001992A0[];
 struct VP000CC83C;
 extern "C" void func_000CC83C(VP000CC83C *, s32 *);
-extern "C" void _ZN3paf7PhPlaneC1EPNS_8PhWidgetEPNS_8PhAppearE(void *, paf::PhWidget *, void *);
 struct Vec_CB0D4 {
     void **data;
     s32 size;
@@ -1041,7 +1039,7 @@ extern "C" s32 func_000CB0D4(Obj_CB0D4 *self, void *tex) {
     Vec_CB0D4 *v = &self->vecC8;
     if (self->unk80 == 0 || v->size >= 2) return 0;
     void *q = ::operator new(0x330);
-    _ZN3paf7PhPlaneC1EPNS_8PhWidgetEPNS_8PhAppearE(q, self->unk80, 0);
+    new (q) paf::PhPlane(self->unk80, 0);
     void *p = q;
     if (p == 0) return 0;
     ((s32 (*)(void *, s32, s32)) (*(void ***) p)[0x6C / 4])(p, 0xF, 0x70);
@@ -1086,7 +1084,7 @@ extern "C" s32 func_000CB2F0(Obj_CB0D4 *self) {
     Vec_CB0D4 *v = &self->vecC8;
     if (self->unk80 == 0 || v->size >= 2) return 0;
     void *q = ::operator new(0x330);
-    _ZN3paf7PhPlaneC1EPNS_8PhWidgetEPNS_8PhAppearE(q, self->unk80, 0);
+    new (q) paf::PhPlane(self->unk80, 0);
     void *p = q;
     if (p == 0) return 0;
     set_v50_CB2F0(p, vec4(1.0f, 1.0f, 1.0f, 1.0f));

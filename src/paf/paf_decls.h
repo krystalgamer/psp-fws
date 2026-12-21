@@ -7335,8 +7335,6 @@ s32 _ZN3paf10PhInfoList10WidgetTypeEv(void);
 s32 _ZN3paf10PhItemSpin10WidgetTypeEv(void);
 s32 _ZN3paf10PhMenuList10SetItemNumEi(s32 arg0, s32 arg1);
 s32 _ZN3paf10PhMenuList10WidgetTypeEv(void);
-s32 _ZN3paf10PhProgress10WidgetTypeEv(void);
-void _ZN3paf10PhProgress15SetShadowRenderEPNS_9PhSRenderE(struct Unk_scePaf_2A5DDF04_0 *arg0, s32 arg1);
 void _ZN3paf12MiconPointee6AddRefEv(void *arg0);
 void _ZN3paf13PhApplication13StartDispListEv(void);
 void _ZN3paf13PhApplication14FinishDispListEv(void);
@@ -7385,7 +7383,6 @@ void _ZN3paf7PhModel17SetTexturePaletteERKNS_12SurfaceRCPtrINS_7SurfaceEEEif(str
 void _ZN3paf7PhModel8SetFrameEf(struct Unk_scePaf_CFAF88AB_0 *arg0);
 void _ZN3paf7PhModel8SetModelEPvi(struct Unk_scePaf_E15A64EA_0 *arg0);
 void _ZN3paf7PhModelC1EPNS_8PhWidgetEPNS_8PhAppearE(struct Unk_func_000EBBB8_0 *arg0, s32 arg1, s32 arg2);
-s32 _ZN3paf7PhPlane10WidgetTypeEv(void);
 M2C_UNK _ZN3paf7PhSText15SetColumnOffsetEf(s32);
 s32 _ZN3paf7PhScene10WidgetTypeEv(void);
 s32 _ZN3paf7PhXmBar10WidgetTypeEv(void);
@@ -7394,7 +7391,6 @@ void _ZN3paf8DateTime13SetTimeFormatEPKw(s32 arg0);
 void _ZN3paf8DateTime17SetDateTimeFormatEPKw(s32 arg0);
 M2C_UNK *_ZN3paf8PhAppear12ShadowRenderEv(void);
 s32 _ZN3paf8PhAppear18SetShadowBlendModeEi(s32 arg0);
-s32 _ZN3paf8PhButton10WidgetTypeEv(void);
 void _ZN3paf8PhButtonD2Ev(M2C_UNK **arg0);
 #if FW_VERSION == 100
 void _ZN3paf8PhCamera16SetVirtualScreenEfff(void *arg0, float fparg0, float fparg1, float fparg2);
@@ -7412,7 +7408,6 @@ s32 _ZN3paf8PhXmItem10WidgetTypeEv(void);
 s32 _ZN3paf8SyncCall4CallEPFiPvES1_(struct Unk_scePaf_EB346F51_0 *arg0, s32 arg1, s32 arg2);
 s32 _ZN3paf9Framework8InstanceEv(void);
 void _ZN3paf9Framework9SetLocaleE6Locale(struct Unk_scePaf_6C6979F0_0 *arg0, s32 arg1);
-s32 _ZN3paf9PhNumSpin10WidgetTypeEv(void);
 s32 _ZN3paf9PhSRender8SetStyleEiRK4vec4(void);
 s32 _ZN3paf9PhSRender8SetStyleEib(void);
 s32 _ZN3paf9PhSRender8SetStyleEif(void);
@@ -7440,7 +7435,6 @@ void _ZNK3paf7PhModel17GetTexturePaletteERNS_12SurfaceRCPtrINS_7SurfaceEEEi(stru
 void _ZNK3paf7PhModel8GetFrameEv(struct Unk_scePaf_DFB912CB_0 *arg0);
 #ifdef __cplusplus
 #endif
-s32 _ZNK3paf8PhButton9IsInheritEPKc(s32 arg0, s32 arg1);
 s32 _ZNK3paf9PhSRender8GetStyleEiR4vec4(void);
 s32 _ZNK3paf9PhSRender8GetStyleEiRb(void);
 s32 _ZNK3paf9PhSRender8GetStyleEiRf(void);

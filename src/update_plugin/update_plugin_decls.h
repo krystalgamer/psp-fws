@@ -724,7 +724,6 @@ M2C_UNK InputDevice_PspPad_Unlock(...);
 s32 Job_Start(s32 a, void *job, void *arg, s32 b, s32 c, void *done);
 void UpdAbortDl(void) __asm__("sceUpdateDownloadAbort");
 extern "C" void func_000003D4(s32 arg);
-int UpdChangeValue(paf::PhWidget *bar, float v, float t, int a) __asm__("_ZN3paf10PhProgress11ChangeValueEffi");
 void UpdErrorDialog(const char *msg, s32 err, s32 flag) __asm__("func_000019CC");
 VWStr UpdFormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *a2, const wchar_t *a3, const wchar_t *a4, const wchar_t *a5, const wchar_t *a6, const wchar_t *a7, const wchar_t *a8, const wchar_t *a9) __asm__("_ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_");
 s32 UpdGetState(UpdApp *app) __asm__("func_00004010");

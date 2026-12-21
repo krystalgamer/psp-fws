@@ -1632,7 +1632,6 @@ struct ObjA934 {
 };
 struct ObjB26C;
 struct ObjBA7C;
-extern "C" void *_ZN3paf7PhPlane10WidgetTypeEv();
 struct ObjB050;
 extern "C" void func_0000B050(void *, s32, ObjB050 *);
 extern "C" void func_0000B26C(ObjB26C *, WidA934 *);
@@ -1648,9 +1647,9 @@ extern "C" const f32 D_000418D8;
 
 extern "C" void func_0000A934(ObjA934 *self) {
     self->m20 = D_00045A78;
-    FIND_TYPE_A934(m24, "ModeInfoBase", _ZN3paf7PhPlane10WidgetTypeEv);
+    FIND_TYPE_A934(m24, "ModeInfoBase", paf::PhPlane::WidgetType);
     FIND_TYPE_A934(m28, "ModeInfoLabel", paf::PhText::WidgetType);
-    FIND_TYPE_A934(m50, "ModeInfoIcon", _ZN3paf7PhPlane10WidgetTypeEv);
+    FIND_TYPE_A934(m50, "ModeInfoIcon", paf::PhPlane::WidgetType);
     self->m70 = 0;
     if (__builtin_expect(self->m28 != 0, 0)) {
         ((paf::PhHandler *)self->m28)->SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000B050, (void *)self);
@@ -2012,7 +2011,6 @@ struct ObjB26C {
     u8 padFC[4];
     vec4 pos100;
 };
-extern "C" void *_ZN3paf8PhButton10WidgetTypeEv();
 extern "C" s32 sce_paf_private_sprintf(char *, const char *, ...);
 extern "C" const char D_000417F4[];
 extern "C" const char D_00041800[];
@@ -2026,7 +2024,7 @@ extern "C" void func_0000B26C(ObjB26C *self, WidA934 *parent) {
     WidA934 *w = ((WidA934 *)((paf::PhWidget *)parent)->FindChild(D_000417F4, 0));
     if (w == 0) return;
     WidA934 *btn = (((WidA934 *)((paf::PhWidget *)w)->FindChild(D_00041800, 0)) != 0 &&
-                    ((WidA934 *)((paf::PhWidget *)w)->FindChild(D_00041800, 0))->IsType(_ZN3paf8PhButton10WidgetTypeEv()) != 0)
+                    ((WidA934 *)((paf::PhWidget *)w)->FindChild(D_00041800, 0))->IsType((void *)paf::PhButton::WidgetType()) != 0)
                    ? ((WidA934 *)((paf::PhWidget *)w)->FindChild(D_00041800, 0)) : 0;
     self->m74 = btn;
     if (__builtin_expect(btn != 0, 0)) {
@@ -2172,7 +2170,7 @@ extern "C" const char D_000418C0[];
 
 #define FIND_BTN_BA7C(field, name) do { \
     self->field = (((WidA934 *)((paf::PhWidget *)self->m78)->FindChild(name, 0)) != 0 && \
-                   ((WidA934 *)((paf::PhWidget *)self->m78)->FindChild(name, 0))->IsType(_ZN3paf8PhButton10WidgetTypeEv()) != 0) \
+                   ((WidA934 *)((paf::PhWidget *)self->m78)->FindChild(name, 0))->IsType((void *)paf::PhButton::WidgetType()) != 0) \
                   ? ((WidA934 *)((paf::PhWidget *)self->m78)->FindChild(name, 0)) : 0; \
     if (self->field != 0) self->field->flags &= 0xFFFF000F; \
 } while (0)

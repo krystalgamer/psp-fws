@@ -2732,7 +2732,6 @@ void _ZN17Class_00051998_b2D2Ev(struct Unk_func_00032A24_0 *arg0);
 void _ZN19Class_00051D30_v271D0Ev(M2C_UNK **arg0);
 void _ZN19Class_00051D30_v271D1Ev(M2C_UNK **arg0);
 void _ZN19Class_00051D30_v271D2Ev(M2C_UNK **arg0);
-M2C_UNK _ZN3paf8PhButtonD2Ev(M2C_UNK **);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(M2C_UNK **);
 M2C_UNK func_00000000(...);
 s32 func_00000178_v330(void);

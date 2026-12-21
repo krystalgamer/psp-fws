@@ -639,7 +639,6 @@ namespace paf {
 }
 extern paf::PhProgress *D_00006CE0;
 extern paf::PhText *D_00006CE4;
-int NcpChangeValue(paf::PhProgress *bar, float v, float t, int a) __asm__("_ZN3paf10PhProgress11ChangeValueEffi");
 extern "C" void func_000036E8(paf::PhWidget *w);
 extern "C" void func_00000F40(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg);
 #endif

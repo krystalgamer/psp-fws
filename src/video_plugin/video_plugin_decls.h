@@ -3056,7 +3056,6 @@ s32 _ZN16Class_00045158_5D1Ev(s32);
 s32 _ZN16Class_00045218_4D0Ev(s32);
 s32 _ZN16Class_00045218_4D1Ev(s32);
 M2C_UNK _ZN3paf7PhSPrimC2ERNS_9PhSRenderE(void *self, void *);
-M2C_UNK _ZN3paf8PhButtonD2Ev(M2C_UNK **);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(M2C_UNK **);
 M2C_UNK _ZdlPv(void *);
 M2C_UNK func_00000000(...);

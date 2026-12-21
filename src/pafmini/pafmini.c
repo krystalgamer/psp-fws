@@ -4333,8 +4333,6 @@ extern "C" void _ZN14Class_000FE160C1EPci(void *, void *, void *);
 extern "C" void _ZN14Class_000FE198C1EPci(void *, void *, void *);
 extern "C" s32 func_0000BBF8(s32, s32 *);
 extern "C" s32 _ZN3paf7PhScene10WidgetTypeEv(void);
-extern "C" s32 _ZN3paf8PhButton10WidgetTypeEv(void);
-extern "C" s32 _ZN3paf7PhPlane10WidgetTypeEv(void);
 extern "C" void func_0000A164(s32 *, s32, s32);
 
 struct Widget_8E78 : public paf::PhHandler {
@@ -4369,12 +4367,12 @@ extern "C" PSJSValue func_00008E78(void *self_p, void *key) {
             obj = PSJSObject::operator new(0x30);
             _ZN14Class_000FE1D0C1EPci(obj, self, key);
         } else {
-            t = _ZN3paf8PhButton10WidgetTypeEv();
+            t = (s32)paf::PhButton::WidgetType();
             if (__builtin_expect(w->GetWidgetType() == t, 1)) {
                 obj = PSJSObject::operator new(0x48);
                 _ZN14Class_000FE128C1EPci(obj, self, key);
             } else {
-                t = _ZN3paf7PhPlane10WidgetTypeEv();
+                t = (s32)paf::PhPlane::WidgetType();
                 if (__builtin_expect(w->GetWidgetType() == t, 1)) {
                     obj = PSJSObject::operator new(0x2C);
                     _ZN14Class_000FE160C1EPci(obj, self, key);

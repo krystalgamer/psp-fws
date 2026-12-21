@@ -264,7 +264,6 @@ struct MsgDlg_44E40 {
 
 struct Obj46578;
 extern "C" void func_00046578(void *, void *, Obj46578 *);
-extern "C" void _ZN3paf7PhPlaneC1EPNS_8PhWidgetEPNS_8PhAppearE(void *, paf::PhWidget *, void *);
 
 static inline void set_v58_44E40(void *w, vec4 const &v) {
     ((void (*)(void *, vec4 const &))(*(void ***)w)[0x58 / 4])(w, v);
@@ -298,7 +297,7 @@ static inline __attribute__((always_inline)) void init_MsgDlg_44E40(MsgDlg_44E40
     if (parent != 0) {
         ((paf::PhHandler *)parent)->SetCallBack(0x100001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00046578, self);
         paf::PhPlane *plane = (paf::PhPlane *)::operator new(0x330);
-        _ZN3paf7PhPlaneC1EPNS_8PhWidgetEPNS_8PhAppearE(plane, parent, 0);
+        new (plane) paf::PhPlane(parent, 0);
         self->w88 = plane;
         set_v58_44E40(plane, vec4(480.0f, 272.0f, 0.0f, 1.0f));
         paf::PhWidget *w = new paf::PhWidget(parent, 0);
@@ -1009,7 +1008,6 @@ extern const char D_000D7700[];
 struct V_813C;
 struct E_813C;
 extern "C" void func_0004813C(V_813C *v, E_813C *x);
-extern "C" void _ZN3paf7PhPlaneC1EPNS_8PhWidgetEPNS_8PhAppearE(void *, paf::PhWidget *, void *);
 struct Vec_469D4 {
     void **data;
     s32 size;
@@ -1024,7 +1022,7 @@ extern "C" s32 func_000469D4(Obj_469D4 *self, void *tex) {
     Vec_469D4 *v = &self->vecC8;
     if (self->unk80 == 0 || v->size >= 2) return 0;
     void *q = ::operator new(0x330);
-    _ZN3paf7PhPlaneC1EPNS_8PhWidgetEPNS_8PhAppearE(q, self->unk80, 0);
+    new (q) paf::PhPlane(self->unk80, 0);
     void *p = q;
     if (p == 0) return 0;
     ((s32 (*)(void *, s32, s32)) (*(void ***) p)[0x6C / 4])(p, 0xF, 0x70);
@@ -1069,7 +1067,7 @@ extern "C" s32 func_00046BF0(Obj_469D4 *self) {
     Vec_469D4 *v = &self->vecC8;
     if (self->unk80 == 0 || v->size >= 2) return 0;
     void *q = ::operator new(0x330);
-    _ZN3paf7PhPlaneC1EPNS_8PhWidgetEPNS_8PhAppearE(q, self->unk80, 0);
+    new (q) paf::PhPlane(self->unk80, 0);
     void *p = q;
     if (p == 0) return 0;
     set_v50_46BF0(p, vec4(1.0f, 1.0f, 1.0f, 1.0f));
