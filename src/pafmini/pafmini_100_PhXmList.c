@@ -30,7 +30,6 @@ INCLUDE_RODATA("nonmatchings/pafmini_100_PhXmList", D_000D96C4);
 extern char D_000D96C4[];
 
 extern "C" {
-s32 _ZN3paf8PhXmList11SetItemTypeEii(void *, s32, s32);
 void func_00084A54(void *, void *);
 void func_00071C4C(void *, void *);
 void func_00071CE0(void *, void *);
@@ -150,7 +149,7 @@ PhXmList_Ctor::PhXmList_Ctor(paf::PhWidget *parent, paf::PhAppear *appear)
     func_00002464((s32)((char *)w + 4), (s32)D_000D96C4);
     f1FD = 0;
     ((paf::PhWidget *)this)->UpdateCameras();
-    _ZN3paf8PhXmList11SetItemTypeEii(this, 0, 0xFFFF);
+    ((paf::PhXmList *)(this))->SetItemType(0, 0xFFFF);
     flags14 |= 0x590;
 }
 
@@ -1184,7 +1183,6 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhXmList", func_0006EE30);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 _ZN3paf8PhXmList11SetItemTypeEii(void *, s32, s32);
 extern "C" void func_0006FB54(void *, float);
 
 extern "C" s32 func_0006EFA8(paf::PhXmList *self, u32 a1, s32 a2) {
@@ -1223,7 +1221,7 @@ extern "C" s32 func_0006EFA8(paf::PhXmList *self, u32 a1, s32 a2) {
             *(s32 *)((u8 *)self + 0x338) = a2;
             break;
         case 0x43:
-            ret = _ZN3paf8PhXmList11SetItemTypeEii(self, a2, a1 >> 16);
+            ret = ((paf::PhXmList *)(self))->SetItemType(a2, a1 >> 16);
             break;
         case 0x4C: {
             *(s32 *)((u8 *)self + 0x35C) = a2;
@@ -1689,10 +1687,6 @@ void func_0006FFF4(void* arg0) {
 }
 
 extern "C" {
-void _ZN3paf8PhXmList13SetArrowAlphaEfff(void *, float, float, float);
-void _ZN3paf8PhXmList9ArrowMoveERK4vec4ff(void *, const vec4 &, float, float);
-void _ZN3paf8PhXmList10FocusLocalEf(void *, float);
-void _ZN3paf8PhXmList17SetOtherItemAlphaEfff(void *, float, float, float);
 void func_0006B610(void *, const vec4 &, float, float, s32);
 void _ZN3paf8PhXmItem10BlinkStartEf(void *, float);
 }
@@ -1742,13 +1736,14 @@ struct XmList_FI {
     u8 f3A9;
 };
 
+extern "C" void _ZN3paf8PhXmList9ArrowMoveERK4vec4ff(void *, const vec4 &, float, float);
 void paf::PhXmList::FocusIn(float dur) {
     XmList_FI *self = (XmList_FI *)this;
     self->v49_SetAnim(0x0100000A, dur, 0.0f, 4, mkv_FI(1.0f, 1.0f, 1.0f, 1.0f));
-    _ZN3paf8PhXmList13SetArrowAlphaEfff(self, 0.0f, dur, 0.0f);
+    ((paf::PhXmList *)(self))->SetArrowAlpha(0.0f, dur, 0.0f);
     _ZN3paf8PhXmList9ArrowMoveERK4vec4ff(self, mkv_FI(10.0f, 0.0f, 0.0f, 1.0f), dur, 0.0f);
-    _ZN3paf8PhXmList10FocusLocalEf(self, dur);
-    _ZN3paf8PhXmList17SetOtherItemAlphaEfff(self, 1.0f, dur, 0.0f);
+    ((paf::PhXmList *)(self))->FocusLocal(dur);
+    ((paf::PhXmList *)(self))->SetOtherItemAlpha(1.0f, dur, 0.0f);
     self->f3A9 = 1;
     if (self->f330 > 0) {
         Iter_FI it;

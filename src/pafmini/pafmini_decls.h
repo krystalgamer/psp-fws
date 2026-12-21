@@ -3672,6 +3672,7 @@ namespace paf {
 class PhXmList : public PhWidget {
 public:
     s32 WidgetType();
+    s32 SetItemType(int, int);
     s32 SetItemNum(int);
     void ScrollUp(float, paf::PhEvent*);
     void ScrollDown(float, paf::PhEvent*);
@@ -5383,12 +5384,6 @@ void _ZN3paf8PhScroll15SetShadowRenderEPNS_9PhSRenderE(struct Unk_scePaf_C07B716
 s32 _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(s32, s32, s32);
 s32 _ZN3paf8PhWidgetD2Ev(s32);
 s32 _ZN3paf8PhXmItem10WidgetTypeEv(void);
-s32 _ZN3paf8PhXmList10SetItemNumEi(struct Unk_scePaf_4FC2470C_0 *arg0, s32 arg1);
-s32 _ZN3paf8PhXmList10SetKeyMaskEi(struct Unk_scePaf_C933B3C5_0 *arg0, s32 arg1);
-s32 _ZN3paf8PhXmList10WidgetTypeEv(void);
-s32 _ZN3paf8PhXmList6RedrawEi(s32, s32);
-M2C_UNK _ZN3paf8PhXmList7FocusInEf(void *self, float);
-void _ZN3paf8PhXmList9SelectOutEf(void* arg0, float arg1);
 s32 _ZN3paf8SyncCall4CallEPFiPvES1_(struct Unk_scePaf_EB346F51_0 *arg0, s32 arg1, s32 arg2);
 s32 _ZN3paf9Framework8InstanceEv(void);
 void _ZN3paf9Framework9SetLocaleE6Locale(struct Unk_scePaf_6C6979F0_0 *arg0, s32 arg1);

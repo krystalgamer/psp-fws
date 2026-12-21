@@ -3676,17 +3676,15 @@ extern const f32 D_00062590;
 extern const f32 D_00062594;
 extern const f32 D_00062598;
 s32 _Znwj(u32);
-const char *_ZN3paf8PhXmList10WidgetTypeEv(void);
 void func_0001D9C0(s32, paf::View *);
 void func_00018AAC(s32);
 void func_0000B9D4(void *, EvB9D4 *);
 void func_0000BFB4(void *, Ev0BFB4 *);
-void _ZN3paf8PhXmList11SetItemTypeEii(paf::PhWidget *, s32, s32);
 void scePaf_98A6C193(paf::PhWidget *, const SurfPtrAD88 &, const SurfPtrAD88 &, const vec4 &, const vec4 &, s32, s32);
 }
 
 #define WIDGET_CAST_AD88(expr) \
-    ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(_ZN3paf8PhXmList10WidgetTypeEv()) ? (paf::PhWidget *)(expr) : (paf::PhWidget *)0)
+    ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(paf::PhXmList::WidgetType()) ? (paf::PhWidget *)(expr) : (paf::PhWidget *)0)
 
 extern "C" void func_0000AD88(SelfAD88 *self) {
     self->tex[0] = self->view->GetTexture("tex_unknown");
@@ -3708,7 +3706,7 @@ extern "C" void func_0000AD88(SelfAD88 *self) {
     if (self->f14 != NULL) {
         self->f28 = WIDGET_CAST_AD88(self->f14->FindChild("msvideo_list", 0));
         if (self->f28 != NULL) {
-            _ZN3paf8PhXmList11SetItemTypeEii(self->f28, 6, 0xFFFF);
+            ((paf::PhXmList *)(self->f28))->SetItemType(6, 0xFFFF);
             ((paf::PhHandler *)self->f28)->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000BFB4, NULL);
             vec4 pos(D_0006258C, D_00062590, 0.0f, D_00062594);
             vec4 col(D_00062598, D_00062598, D_00062598, D_00062598);
@@ -4281,7 +4279,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000ACDC);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void _ZN3paf8PhXmList6RedrawEi(void *, s32);
 extern "C" void func_0000BD10(void *, f32);
 namespace {
 extern const f32 k_9c08_200f;
@@ -4321,7 +4318,7 @@ extern "C" void func_00009C08(s32 self_) {
         }
     }
     if (self->list28 != 0 && self->b34) {
-        _ZN3paf8PhXmList6RedrawEi(self->list28, self->w30);
+        ((paf::PhXmList *)(self->list28))->Redraw(self->w30);
     }
     func_0000BD10(self, k_9c08_200f);
 }
@@ -4337,23 +4334,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000BA60);
 
 #if FW_VERSION < 280
 #if FW_VERSION == 100
-namespace paf {
-class PhXmList : public PhWidget {
-public:
-    void Redraw(int);
-    void AnimIconPlay(int, float);
-    void AnimIconStop(int);
-    void SetLabelAlpha(float, float, float);
-    void SetOtherItemAlpha(float, float, float);
-    void FocusIn(float);
-    void ItemScale(int, vec4 const &, float, float);
-    u8 pad[0x330 - sizeof(PhWidget)];
-    s32 unk330;
-    u8 pad2[8];
-    s32 unk33C;
-    s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
-};
-}
 extern "C" void func_0000BD10(void *, f32);
 struct ObjBB50 {
     u8 pad0[0x28];
@@ -4401,13 +4381,12 @@ struct PageBC20 {
 };
 struct PageItemEFE4;
 extern "C" PageItemEFE4 *func_0000EFE4(PageItemEFE4 *);
-extern "C" void _ZN3paf8PhXmList8FocusOutEf(paf::PhXmList *, float);
 
 extern "C" M2C_UNK func_0000BC20(float f, s32 a0) {
     PageBC20 *self = (PageBC20 *)a0;
     if (self->f10 != 0) {
         if (self->list != 0) {
-            _ZN3paf8PhXmList8FocusOutEf(self->list, 0.0f);
+            ((paf::PhXmList *)(self->list))->FocusOut(0.0f);
             self->list->HideFade(f, true, 0);
         }
         if (self->f10 != 0) {
@@ -4434,7 +4413,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000C4B4);
 
 #if FW_VERSION < 280
 #if FW_VERSION == 100
-extern "C" void _ZN3paf8PhXmList7FocusInEf(paf::PhXmList *, float);
 extern "C" void func_0000BE28(void *, float);
 struct ObjBD10 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -4458,7 +4436,7 @@ extern "C" void func_0000BD10(void *a0, float f) {
         }
     }
     if (self->m28 != 0) {
-        _ZN3paf8PhXmList7FocusInEf(self->m28, 0.0f);
+        ((paf::PhXmList *)(self->m28))->FocusIn(0.0f);
         if (f != 0.0f) {
             paf::PhWidget *w = (paf::PhWidget *)self->m28;
             w->vfunc54(1, 0.0f);
@@ -5314,8 +5292,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000AE30);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void _ZN3paf8PhXmList12AnimIconStopEi(void *, s32);
-extern "C" void _ZN3paf8PhXmList16DeleteItem_timerEi(void *, s32);
 struct PhXmList_B0AC {
     u8 pad0[0x330];
     s32 w330;
@@ -5339,7 +5315,7 @@ extern "C" void func_0000B0AC(S_B0AC *self) {
     }
     s32 idx = self->list28->GetCurIdx();
     if (idx == self->w30) {
-        _ZN3paf8PhXmList12AnimIconStopEi(self->list28, idx);
+        ((paf::PhXmList *)(self->list28))->AnimIconStop(idx);
         if (self->b34 != 0) {
             paf::View *v = paf::View::Find(D_00062484);
             if (v != 0) {
@@ -5351,7 +5327,7 @@ extern "C" void func_0000B0AC(S_B0AC *self) {
         }
         self->w30 = -1;
     }
-    _ZN3paf8PhXmList16DeleteItem_timerEi(self->list28, idx);
+    ((paf::PhXmList *)(self->list28))->DeleteItem_timer(idx);
     if (self->p24 != 0) {
         func_00018D88(self->p24, idx);
     }
@@ -5364,7 +5340,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B0AC);
 #if FW_VERSION < 201
 #if FW_VERSION == 100
 extern char D_00046D64[];
-extern "C" s32 _ZN3paf8PhXmList10SetItemNumEi(void *, s32);
 class ListB178 {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -5394,10 +5369,10 @@ struct ObjB178 {
 extern "C" void func_0000B178(s32 arg0) {
     ObjB178 *a = (ObjB178 *)arg0;
     if (a->list == 0 || a->p24 == 0) return;
-    _ZN3paf8PhXmList10SetItemNumEi(a->list, a->p24->w10);
+    ((paf::PhXmList *)(a->list))->SetItemNum(a->p24->w10);
     if (a->p24->w10 == 0) {
         if (a->list != 0) {
-            _ZN3paf8PhXmList10SetItemNumEi(a->list, 1);
+            ((paf::PhXmList *)(a->list))->SetItemNum(1);
             a->list->v6C(0x30, 4);
             a->list->vB0(WStr6A14((const u16 *)scePaf_BB3CBD19(a->view, (s32)D_00046D64, -1)), 4);
         }
@@ -5522,7 +5497,7 @@ static inline vec4 mkvec4_D59C(float x, float y, float z, float w) {
 extern "C" M2C_UNK func_0000D59C(s32 a0) {
     ObjD59C *self = (ObjD59C *)a0;
     if (__builtin_expect(self->m28 != 0, 0)) {
-        _ZN3paf8PhXmList8FocusOutEf(self->m28, 0.0f);
+        ((paf::PhXmList *)(self->m28))->FocusOut(0.0f);
         self->m28->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
         vec4 pos = ((paf::PhWidget *)self->m28)->GetPos(0, mkvec4_D59C(0.0f, 0.0f, 0.0f, 1.0f));
         pos.x = -144.0f;
@@ -5577,9 +5552,6 @@ struct Vec4_B3E0 {
     float x, y, z, w;
     Vec4_B3E0(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
 };
-extern "C" void _ZN3paf8PhXmList17SetOtherItemAlphaEfff(void *, float, float, float);
-extern "C" void _ZN3paf8PhXmList13SetLabelAlphaEfff(void *, float, float, float);
-extern "C" void _ZN3paf8PhXmList8IconMoveEiRK4vec4ffb(void *, s32, const Vec4_B3E0 &, float, float, bool);
 struct PhXmList_B3E0 {
     u8 pad0[0x330];
     s32 w330;
@@ -5595,11 +5567,11 @@ extern "C" void func_0000B3E0(S_B3E0 *self, float f) {
     if (self->list28 == 0) {
         return;
     }
-    _ZN3paf8PhXmList17SetOtherItemAlphaEfff(self->list28, 0.0f, f, 0.0f);
-    _ZN3paf8PhXmList13SetLabelAlphaEfff(self->list28, 0.0f, f, 0.0f);
+    ((paf::PhXmList *)(self->list28))->SetOtherItemAlpha(0.0f, f, 0.0f);
+    ((paf::PhXmList *)(self->list28))->SetLabelAlpha(0.0f, f, 0.0f);
     s32 idx = self->list28->GetCurIdx();
     Vec4_B3E0 v(-97.0f, 83.0f, 0.0f, 1.0f);
-    _ZN3paf8PhXmList8IconMoveEiRK4vec4ffb(self->list28, idx, v, f, v.z, true);
+    ((paf::PhXmList *)self->list28)->IconMove(idx, *(const vec4 *)&v, f, v.z, true);
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B3E0);
@@ -5611,8 +5583,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D720);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void SetOther_(s32, f32, f32, f32) __asm__("_ZN3paf8PhXmList17SetOtherItemAlphaEfff");
-extern "C" void SetLabel_(s32, f32, f32, f32) __asm__("_ZN3paf8PhXmList13SetLabelAlphaEfff");
 extern "C" void func_0000D7B8(void *arg0, f32 fparg0);
 
 void func_0000D7B8(void *arg0, f32 fparg0) {
@@ -5622,8 +5592,8 @@ void func_0000D7B8(void *arg0, f32 fparg0) {
     if (temp_v0 == 0) {
 
     } else {
-        SetOther_(temp_v0, 0, fparg0, 0);
-        SetLabel_(M2C_FIELD(arg0, s32 *, 0x28), 0, fparg0, 0);
+        ((paf::PhXmList *)temp_v0)->SetOtherItemAlpha(0.0f, fparg0, 0.0f);
+        ((paf::PhXmList *)M2C_FIELD(arg0, s32 *, 0x28))->SetLabelAlpha(0.0f, fparg0, 0.0f);
     }
 }
 #endif
@@ -5649,8 +5619,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D820);
 
 #if FW_VERSION == 100
 extern "C" {
-void _ZN3paf8PhXmList13SetLabelAlphaEfff(void *, float, float, float);
-void _ZN3paf8PhXmList17SetOtherItemAlphaEfff(void *, float, float, float);
 }
 struct ListD888 {
     u8 pad0[0x330];
@@ -5668,11 +5636,11 @@ extern "C" void func_0000D888(Unk_D_000663E8 *self_, bool arg1, float t) {
     ListD888 *m28 = self->m28;
     if (m28 != 0) {
         if (arg1) {
-            _ZN3paf8PhXmList8IconMoveEiRK4vec4ffb(self->m28, m28->GetIdx(), Vec4_B3E0(0.0f, 0.0f, 0.0f, 1.0f), t, 0.0f, false);
+            ((paf::PhXmList *)self->m28)->IconMove(m28->GetIdx(), vec4(0.0f, 0.0f, 0.0f, 1.0f), t, 0.0f, false);
             m28 = self->m28;
         }
-        _ZN3paf8PhXmList13SetLabelAlphaEfff(m28, 1.0f, t, t);
-        _ZN3paf8PhXmList17SetOtherItemAlphaEfff(self->m28, 0.5f, t, t);
+        ((paf::PhXmList *)(m28))->SetLabelAlpha(1.0f, t, t);
+        ((paf::PhXmList *)(self->m28))->SetOtherItemAlpha(0.5f, t, t);
     }
 }
 extern const s32 kVtblHdr_46E5C[3] = { 0, 0, 0 };
