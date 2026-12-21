@@ -52,7 +52,7 @@ struct MsvItem {
 struct MsvQueue {
     s32 *data;
     u8 pad4[4];
-    volatile u32 count;
+    volatile unsigned long count;
     volatile u32 cap;
     s32 m10;
     u8 pad14[4];
@@ -115,17 +115,19 @@ public:
     MsvSink *sink;
     u8 m44[0xC];
     s32 m50;
-    u8 pad54[0xC];
+    s32 m54;
+    s32 m58;
+    s32 m5C;
     u32 m60;
     u8 b64;
     u8 pad64b[3];
     s32 m68;
     s32 m6C;
     s32 m70;
-    u8 pad74[4];
+    s32 m74;
     u32 m78;
-    u8 b7C;
-    u8 b7D;
+    bool b7C;
+    bool b7D;
     u8 pad7E[2];
     MsvInfo cur;
     MsvInfo info;
@@ -287,7 +289,30 @@ s32 func_00024184(s32 a0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_000241CC(MsvPlayer *self) {
+    ((CMutex *)self->m44)->Lock();
+    self->b7D = true;
+    self->m78 = 0xBBB;
+    self->m74 = 4;
+    self->tail = &self->head;
+    MsvQueue *q = &self->q;
+    q->count = 0;
+    self->m50 = 0;
+    self->b7C = false;
+    self->m60 = 0;
+    self->m68 = 0;
+    self->m54 = 0;
+    self->m58 = 0;
+    self->m70 = 0;
+    self->head = 0;
+    self->Start(0);
+    ((CMutex *)self->m44)->Unlock();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00023CCC", func_000241CC);
+#endif
 
 s32 func_00024268(void *arg0) {
     void *temp_s1;
