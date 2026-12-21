@@ -12,7 +12,6 @@ extern "C" int func_00033468(const PSJSValue *, int *, float *);
 extern "C" int func_0002F5B8(psjsstring *, psjsstring *);
 extern "C" void func_00034394(psjsstring *, int);
 extern "C" void func_0002CB34(int, s32 *, int);
-extern "C" PSJSValueImpl *_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextb(const PSJSContext &, int);
 
 static inline const u16 *str_cstr_2e484(const psjsstring &s) {
     const u16 *p = D_00170848;
@@ -20,6 +19,7 @@ static inline const u16 *str_cstr_2e484(const psjsstring &s) {
     return p;
 }
 
+extern "C" PSJSValueImpl *_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextb(const PSJSContext &, int);
 extern "C" int func_0002E484(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     int found = 0;
     if (argc > 0) {

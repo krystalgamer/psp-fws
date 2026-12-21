@@ -929,25 +929,25 @@ extern "C" s32 func_00022940(void *ctx, void *self_v, s32 a2, s32 argc, Val_2294
         if (t == 3) goto is_num;
         if (t == 4) {
         is_num:
-            s32 n = ((s32 (*)(Val_22940 *))_ZNK9PSJSValue7ToInt32Ev)(&argv[0]);
+            s32 n = ((const PSJSValue *)(&argv[0]))->ToInt32();
             if (n < 0 || (argv[0].p != 0 && argv[0].p->type == 4 && argv[0].p->f08 != (float)n)) {
                 goto range_err;
             }
-            void *arr = ((void *(*)(void *, s32, Val_22940 *))_Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue)(ctx, n, 0);
-            ((void (*)(void *, void *))_ZN9PSJSValueaSEP13PSJSValueImpl)(ret_v, arr);
+            void *arr = PSJS_BuildValueImpl_Array(*(const PSJSContext *)(ctx), n, (PSJSValue *)(0));
+            (*(PSJSValue *)(ret_v) = (PSJSValueImpl *)(arr));
             return 1;
         }
         if (t == 5) goto range_err;
         if (t == 6) goto range_err;
         if (t == 7) {
         range_err:
-            void *err = ((void *(*)(void *, s32, const char *))_Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc)(ctx, 2, "Array()");
-            ((void (*)(void *, void *))_ZN9PSJSValueaSEP13PSJSValueImpl)(ret_v, err);
+            void *err = PSJS_BuildValueImpl_Error(*(const PSJSContext *)(ctx), (PSJS_EXCEPTION_TYPE)(2), "Array()");
+            (*(PSJSValue *)(ret_v) = (PSJSValueImpl *)(err));
             return 0;
         }
     }
-    void *arr = ((void *(*)(void *, s32, Val_22940 *))_Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue)(ctx, argc, argv);
-    ((void (*)(void *, void *))_ZN9PSJSValueaSEP13PSJSValueImpl)(ret_v, arr);
+    void *arr = PSJS_BuildValueImpl_Array(*(const PSJSContext *)(ctx), argc, (PSJSValue *)(argv));
+    (*(PSJSValue *)(ret_v) = (PSJSValueImpl *)(arr));
     return 1;
 }
 #else
@@ -2483,11 +2483,11 @@ struct PSJSMathImpl {
 struct PSJSMathVal {
     PSJSMathImpl *p;
     PSJSMathVal() : p(0) {}
-    ~PSJSMathVal() { if (p) ((void (*)(PSJSMathImpl *))_ZN13PSJSValueImpl6DecRefEv)(p); }
-    void operator=(const PSJSValue &o) { ((void (*)(PSJSMathVal *, const PSJSValue &))_ZN9PSJSValueaSERKS_)(this, o); }
-    void operator=(s32 x) { ((void (*)(PSJSMathVal *, s32))_ZN9PSJSValueaSEP13PSJSValueImpl)(this, x); }
-    void operator=(void *x) { ((void (*)(PSJSMathVal *, void *))_ZN9PSJSValueaSEP13PSJSValueImpl)(this, x); }
-    float ToFloat() const { return ((float (*)(const PSJSMathVal *))_ZNK9PSJSValue7ToFloatEv)(this); }
+    ~PSJSMathVal() { if (p) ((PSJSValueImpl *)(p))->DecRef(); }
+    void operator=(const PSJSValue &o) { (*(PSJSValue *)(this) = o); }
+    void operator=(s32 x) { (*(PSJSValue *)(this) = (PSJSValueImpl *)(x)); }
+    void operator=(void *x) { (*(PSJSValue *)(this) = (PSJSValueImpl *)(x)); }
+    float ToFloat() const { return ((const PSJSValue *)(this))->ToFloat(); }
     bool IsNum() const {
         if (p == 0) return false;
         if (p->type == 3) return true;
@@ -2520,13 +2520,13 @@ extern "C" s32 func_00027BD0(const PSJSContext &ctx, void *self_v, s32 a2, s32 a
                 u.fv = f;
                 if (u.uv == 0x80000000U) f = -f;
             }
-            *ret_v = ((void *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, f);
+            *ret_v = PSJSValueImpl::NewFromPool(ctx, f);
             return 1;
         }
         if (t == 3) {
             s32 n = v.p->i;
             if (n < 0) n = -n;
-            *ret_v = ((void *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, n);
+            *ret_v = (PSJSValueImpl *)PSJSValueImpl::NewFromPool(ctx, (int)(n));
             return 1;
         }
         if (t == 5) {
@@ -2548,9 +2548,9 @@ extern "C" s32 func_00027D24(const PSJSContext &ctx, void *self_v, s32 a2, s32 a
     if (v.IsNum()) {
         float f = v.ToFloat();
         if (f < 1.0f && f >= -1.0f) {
-            *ret_v = ((void *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, sce_paf_private_acosf(f));
+            *ret_v = PSJSValueImpl::NewFromPool(ctx, sce_paf_private_acosf(f));
         } else if (f == 1.0f) {
-            *ret_v = ((void *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 0);
+            *ret_v = (PSJSValueImpl *)PSJSValueImpl::NewFromPool(ctx, (int)(0));
         } else {
             *ret_v = func_0002FC50((s32 *)&ctx, 5);
         }
@@ -2570,9 +2570,9 @@ extern "C" s32 func_00027E84(const PSJSContext &ctx, void *self_v, s32 a2, s32 a
     if (v.IsNum()) {
         float f = v.ToFloat();
         if (f == 0.0f) {
-            *ret_v = ((void *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, f);
+            *ret_v = PSJSValueImpl::NewFromPool(ctx, f);
         } else if (f <= 1.0f && f >= -1.0f) {
-            *ret_v = ((void *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, func_000BEF58(f));
+            *ret_v = PSJSValueImpl::NewFromPool(ctx, func_000BEF58(f));
         } else {
             *ret_v = func_0002FC50((s32 *)&ctx, 5);
         }
@@ -2598,15 +2598,15 @@ extern "C" s32 func_00027FDC(const PSJSContext &ctx, void *self_v, s32 a2, s32 a
             if (f != 0.0f) {
                 f = func_000BF0D0(f);
             }
-            *ret_v = ((void *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, f);
+            *ret_v = PSJSValueImpl::NewFromPool(ctx, f);
             return 1;
         }
         if (t == 6) {
-            *ret_v = ((void *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, 1.570796013f);
+            *ret_v = PSJSValueImpl::NewFromPool(ctx, 1.570796013f);
             return 1;
         }
         if (t == 7) {
-            *ret_v = ((void *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, -1.570796013f);
+            *ret_v = PSJSValueImpl::NewFromPool(ctx, -1.570796013f);
             return 1;
         }
     }
@@ -2677,23 +2677,23 @@ extern "C" s32 func_0002812C(const PSJSContext &ctx, void *arg1, s32 arg2, s32 a
         } else {
             res = sce_paf_private_atan2f(fy, fx);
         }
-        *ret = ((PSJSValueImpl *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, res);
+        *ret = PSJSValueImpl::NewFromPool(ctx, res);
     } else if (a2_is_posinf(y) && a2_is_posinf(x)) {
-        *ret = ((PSJSValueImpl *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, 0.785398f);
+        *ret = PSJSValueImpl::NewFromPool(ctx, 0.785398f);
     } else if (a2_is_posinf(y) && a2_is_neginf(x)) {
-        *ret = ((PSJSValueImpl *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, 2.356194f);
+        *ret = PSJSValueImpl::NewFromPool(ctx, 2.356194f);
     } else if (a2_is_neginf(y) && a2_is_posinf(x)) {
-        *ret = ((PSJSValueImpl *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, -0.785398f);
+        *ret = PSJSValueImpl::NewFromPool(ctx, -0.785398f);
     } else if (a2_is_neginf(y) && a2_is_neginf(x)) {
-        *ret = ((PSJSValueImpl *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, -2.356194f);
+        *ret = PSJSValueImpl::NewFromPool(ctx, -2.356194f);
     } else if (a2_is_nan(y) || a2_is_nan(x)) {
         *ret = (PSJSValueImpl *)func_0002FC50((s32 *)&ctx, 5);
     } else if (a2_is_posinf(x)) {
         float fy = y.ToFloat();
         if (fy > 0.0f || a2_f2u(fy) == 0) {
-            *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 0);
+            *ret = (PSJSValueImpl *)PSJSValueImpl::NewFromPool(ctx, (int)(0));
         } else {
-            *ret = ((PSJSValueImpl *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, -0.0f);
+            *ret = PSJSValueImpl::NewFromPool(ctx, -0.0f);
         }
     } else if (a2_is_neginf(x)) {
         float fy = y.ToFloat();
@@ -2703,11 +2703,11 @@ extern "C" s32 func_0002812C(const PSJSContext &ctx, void *arg1, s32 arg2, s32 a
         } else {
             r = -3.141593f;
         }
-        *ret = ((PSJSValueImpl *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, r);
+        *ret = PSJSValueImpl::NewFromPool(ctx, r);
     } else if (a2_is_posinf(y)) {
-        *ret = ((PSJSValueImpl *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, 1.570796f);
+        *ret = PSJSValueImpl::NewFromPool(ctx, 1.570796f);
     } else if (a2_is_neginf(y)) {
-        *ret = ((PSJSValueImpl *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, -1.570796f);
+        *ret = PSJSValueImpl::NewFromPool(ctx, -1.570796f);
     }
     return 1;
 }
@@ -2730,11 +2730,11 @@ extern "C" s32 func_000285E8(const PSJSContext &ctx, void *self_v, s32 a2, s32 a
         } else if (f != 0.0f) {
             f = func_000EFB84(f);
         }
-        *ret_v = ((void *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, f);
+        *ret_v = PSJSValueImpl::NewFromPool(ctx, f);
     } else if (v.p != 0) {
         s32 t = v.p->type;
         if (t == 3) {
-            *ret_v = ((void *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, v.p->i);
+            *ret_v = (PSJSValueImpl *)PSJSValueImpl::NewFromPool(ctx, (int)(v.p->i));
         } else if (t == 5) {
             *ret_v = func_0002FC50((s32 *)&ctx, 5);
         } else if (t == 6) {
@@ -2821,7 +2821,7 @@ extern "C" s32 func_00028A20(const PSJSContext &ctx, void *self_v, s32 a2, s32 a
         v = func_0002FC50((s32 *)&ctx, 5);
     }
     if (v.p != 0 && v.p->type == 3) {
-        *ret_v = ((void *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, v.p->i);
+        *ret_v = (PSJSValueImpl *)PSJSValueImpl::NewFromPool(ctx, (int)(v.p->i));
     } else if (v.p != 0) {
         s32 t = v.p->type;
         if (t == 4) {
@@ -2831,7 +2831,7 @@ extern "C" s32 func_00028A20(const PSJSContext &ctx, void *self_v, s32 a2, s32 a
             } else if (f != 0.0f) {
                 f = sce_paf_private_floorf(f);
             }
-            *ret_v = ((void *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, f);
+            *ret_v = PSJSValueImpl::NewFromPool(ctx, f);
         } else if (t == 5) {
             *ret_v = func_0002FC50((s32 *)&ctx, 5);
         } else if (t == 6) {
@@ -2865,10 +2865,10 @@ extern "C" s32 func_00028BC4(const PSJSContext &ctx, void *self_v, s32 a2, s32 a
                 return 1;
             }
             if (f == 1.0f) {
-                *ret_v = ((void *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 0);
+                *ret_v = (PSJSValueImpl *)PSJSValueImpl::NewFromPool(ctx, (int)(0));
                 return 1;
             }
-            *ret_v = ((void *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, func_000EFAF4(f));
+            *ret_v = PSJSValueImpl::NewFromPool(ctx, func_000EFAF4(f));
             return 1;
         }
         if (t == 6) {
@@ -2994,21 +2994,21 @@ extern "C" s32 func_00029058(const PSJSContext &ctx, void *arg1, s32 arg2, s32 a
         float fx = x.ToFloat();
         float fy = y.ToFloat();
         if (fx > 0.0f) {
-            *ret = ((PSJSValueImpl *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, sce_paf_private_powf(fx, fy));
+            *ret = PSJSValueImpl::NewFromPool(ctx, sce_paf_private_powf(fx, fy));
         } else if (a2_f2u(fx) == 0) {
             if (fy > 0.0f) {
-                *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 0);
+                *ret = (PSJSValueImpl *)PSJSValueImpl::NewFromPool(ctx, (int)(0));
             } else if (fy < 0.0f) {
                 *ret = (PSJSValueImpl *)func_0002FC50((s32 *)&ctx, 6);
             } else {
-                *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 1);
+                *ret = (PSJSValueImpl *)PSJSValueImpl::NewFromPool(ctx, (int)(1));
             }
         } else if (a2_f2u(fx) == 0x80000000) {
             if (fy > 0.0f) {
                 if (pow_is_odd_int(fy)) {
-                    *ret = ((PSJSValueImpl *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, -0.0f);
+                    *ret = PSJSValueImpl::NewFromPool(ctx, -0.0f);
                 } else {
-                    *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 0);
+                    *ret = (PSJSValueImpl *)PSJSValueImpl::NewFromPool(ctx, (int)(0));
                 }
             } else if (fy < 0.0f) {
                 if (pow_is_odd_int(fy)) {
@@ -3017,39 +3017,39 @@ extern "C" s32 func_00029058(const PSJSContext &ctx, void *arg1, s32 arg2, s32 a
                     *ret = (PSJSValueImpl *)func_0002FC50((s32 *)&ctx, 6);
                 }
             } else {
-                *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 1);
+                *ret = (PSJSValueImpl *)PSJSValueImpl::NewFromPool(ctx, (int)(1));
             }
         } else {
             if (fy - (float)(s32)fy != 0.0f) {
                 *ret = (PSJSValueImpl *)func_0002FC50((s32 *)&ctx, 5);
             } else {
-                *ret = ((PSJSValueImpl *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, sce_paf_private_powf(fx, fy));
+                *ret = PSJSValueImpl::NewFromPool(ctx, sce_paf_private_powf(fx, fy));
             }
         }
     } else if (psjs_is_nan(y)) {
         *ret = (PSJSValueImpl *)func_0002FC50((s32 *)&ctx, 5);
     } else if (psjs_is_nan(x)) {
         if (y.ToFloat() == 0.0f) {
-            *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 1);
+            *ret = (PSJSValueImpl *)PSJSValueImpl::NewFromPool(ctx, (int)(1));
         } else {
             *ret = (PSJSValueImpl *)func_0002FC50((s32 *)&ctx, 5);
         }
     } else if (psjs_is_posinf(x) && psjs_is_posinf(y)) {
         *ret = (PSJSValueImpl *)func_0002FC50((s32 *)&ctx, 6);
     } else if (psjs_is_posinf(x) && psjs_is_neginf(y)) {
-        *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 0);
+        *ret = (PSJSValueImpl *)PSJSValueImpl::NewFromPool(ctx, (int)(0));
     } else if (psjs_is_neginf(x) && psjs_is_posinf(y)) {
         *ret = (PSJSValueImpl *)func_0002FC50((s32 *)&ctx, 6);
     } else if (psjs_is_neginf(x) && psjs_is_neginf(y)) {
-        *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 0);
+        *ret = (PSJSValueImpl *)PSJSValueImpl::NewFromPool(ctx, (int)(0));
     } else if (psjs_is_posinf(x)) {
         float fy = y.ToFloat();
         if (fy > 0.0f) {
             *ret = (PSJSValueImpl *)func_0002FC50((s32 *)&ctx, 6);
         } else if (fy < 0.0f) {
-            *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 0);
+            *ret = (PSJSValueImpl *)PSJSValueImpl::NewFromPool(ctx, (int)(0));
         } else {
-            *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 1);
+            *ret = (PSJSValueImpl *)PSJSValueImpl::NewFromPool(ctx, (int)(1));
         }
     } else if (psjs_is_neginf(x)) {
         float fy = y.ToFloat();
@@ -3061,12 +3061,12 @@ extern "C" s32 func_00029058(const PSJSContext &ctx, void *arg1, s32 arg2, s32 a
             }
         } else if (fy < 0.0f) {
             if (pow_is_odd_int(fy)) {
-                *ret = ((PSJSValueImpl *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, -0.0f);
+                *ret = PSJSValueImpl::NewFromPool(ctx, -0.0f);
             } else {
-                *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 0);
+                *ret = (PSJSValueImpl *)PSJSValueImpl::NewFromPool(ctx, (int)(0));
             }
         } else {
-            *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 1);
+            *ret = (PSJSValueImpl *)PSJSValueImpl::NewFromPool(ctx, (int)(1));
         }
     } else if (psjs_is_posinf(y)) {
         float fx = x.ToFloat();
@@ -3075,12 +3075,12 @@ extern "C" s32 func_00029058(const PSJSContext &ctx, void *arg1, s32 arg2, s32 a
         } else if (fx == 1.0f || fx == -1.0f) {
             *ret = (PSJSValueImpl *)func_0002FC50((s32 *)&ctx, 5);
         } else {
-            *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 0);
+            *ret = (PSJSValueImpl *)PSJSValueImpl::NewFromPool(ctx, (int)(0));
         }
     } else if (psjs_is_neginf(y)) {
         float fx = x.ToFloat();
         if (fx > 1.0f || fx < -1.0f) {
-            *ret = ((PSJSValueImpl *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, 0);
+            *ret = (PSJSValueImpl *)PSJSValueImpl::NewFromPool(ctx, (int)(0));
         } else if (fx == 1.0f || fx == -1.0f) {
             *ret = (PSJSValueImpl *)func_0002FC50((s32 *)&ctx, 5);
         } else {
@@ -3113,7 +3113,7 @@ extern "C" s32 func_00029688(const PSJSContext &ctx, void *self_v, s32 a2, s32 a
     if (v.p != 0) {
         s32 t = v.p->type;
         if (t == 3) {
-            *ret_v = ((void *(*)(const PSJSContext &, s32))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti)(ctx, v.p->i);
+            *ret_v = (PSJSValueImpl *)PSJSValueImpl::NewFromPool(ctx, (int)(v.p->i));
             return 1;
         }
         if (t == 4) {
@@ -3125,7 +3125,7 @@ extern "C" s32 func_00029688(const PSJSContext &ctx, void *self_v, s32 a2, s32 a
             } else if (f != 0.0f) {
                 f = func_000BF80C(f);
             }
-            *ret_v = ((void *(*)(const PSJSContext &, float))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf)(ctx, f);
+            *ret_v = PSJSValueImpl::NewFromPool(ctx, f);
             return 1;
         }
         if (t == 6) {
@@ -3965,6 +3965,7 @@ extern "C" int func_0002B774(void *c, int **v, int a2, int a3, int a4, void *out
 #if FW_VERSION == 100
 extern "C" int func_000305F0(const PSJSValue *, int *, float *);
 extern "C" int func_0002EED4(psjsstring *, psjsstring *);
+extern "C" PSJSValueImpl *_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextb(const PSJSContext &, int);
 
 extern "C" int func_0002B814(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     int found = 0;

@@ -137,7 +137,7 @@ extern "C" int func_0002C924(const PSJSContext &ctx, const PSJSValue &self, int,
         n = argc - 1;
         args = &argv[1];
     }
-    if (((int (*)(const PSJSContext &, const PSJSValue &, PSJSValue &, int, PSJSValue *, PSJSValue *))_Z21PSJS_InternalExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_)(ctx, self, thisVal, n, args, &ret) != 0) {
+    if (PSJS_InternalExecFunc(ctx, self, thisVal, n, args, &ret) != 0) {
         res = 0;
     }
     return res;
@@ -182,7 +182,7 @@ extern "C" int func_0002CA68(const PSJSContext &ctx, const PSJSValue &self, int,
         }
     }
     if (res) {
-        if (((int (*)(const PSJSContext &, const PSJSValue &, PSJSValue &, int, PSJSValue *, PSJSValue *))_Z21PSJS_InternalExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_)(ctx, self, thisVal, n, args, &ret) != 0) {
+        if (PSJS_InternalExecFunc(ctx, self, thisVal, n, args, &ret) != 0) {
             res = 0;
         }
         if (args != 0) {
@@ -1255,8 +1255,8 @@ void *PSJS_Malloc(unsigned int size) {
     return func_0002767C(size);
 }
 
-void _Z9PSJS_FreePv(void) {
-    _ZN8PSJSHeap12private_freeEPv();
+void PSJS_Free(void *p) {
+    PSJSHeap::private_free(p);
 }
 
 extern "C" void func_0000E824_s92(void) __asm__("func_0000E824");

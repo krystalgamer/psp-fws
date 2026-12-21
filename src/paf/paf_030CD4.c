@@ -176,7 +176,6 @@ struct PSJSObjV_33A88 {
     const PSJSContext *ctx;
 };
 
-extern "C" int _Z21PSJS_InternalExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_(const PSJSContext &, const PSJSValue &, PSJSValue &, int, PSJSValue *, PSJSValue *);
 
 extern "C" PSJSValue func_00033A88(const PSJSValue *self) {
     const PSJSContext *ctx = ((PSJSObjV_33A88 *)self->impl->obj)->ctx;
@@ -186,7 +185,7 @@ extern "C" PSJSValue func_00033A88(const PSJSValue *self) {
         PSJSValue res;
         res.impl = 0;
         PSJSValue thisVal(*self);
-        if (_Z21PSJS_InternalExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_(*ctx, fn, thisVal, 0, 0, &res) == 0) {
+        if (PSJS_InternalExecFunc(*ctx, fn, thisVal, 0, 0, &res) == 0) {
             if (res.impl->type != 9 || res.impl->obj != self->impl->obj) {
                 return res;
             }
@@ -196,7 +195,7 @@ extern "C" PSJSValue func_00033A88(const PSJSValue *self) {
         PSJSValue res;
         res.impl = 0;
         PSJSValue thisVal(*self);
-        if (_Z21PSJS_InternalExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_(*ctx, fn, thisVal, 0, 0, &res) == 0) {
+        if (PSJS_InternalExecFunc(*ctx, fn, thisVal, 0, 0, &res) == 0) {
             if (res.impl->type != 9 || res.impl->obj != self->impl->obj) {
                 return res;
             }
@@ -213,7 +212,7 @@ extern "C" PSJSValue func_00033CF8(const PSJSValue *self) {
     fn.impl = 0;
     if (self->GetAttr(*ctx, *(const psjsname *)(*(const char **)ctx + 0xCC), &fn)) {
         PSJSValue thisVal(*self);
-        if (_Z21PSJS_InternalExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_(*ctx, fn, thisVal, 0, 0, &ret) == 0) {
+        if (PSJS_InternalExecFunc(*ctx, fn, thisVal, 0, 0, &ret) == 0) {
             if (ret.impl->type != 9 || ret.impl->obj != self->impl->obj) {
                 return ret;
             }
@@ -221,7 +220,7 @@ extern "C" PSJSValue func_00033CF8(const PSJSValue *self) {
     }
     if (self->GetAttr(*ctx, *(const psjsname *)(*(const char **)ctx + 0xC8), &fn)) {
         PSJSValue thisVal(*self);
-        if (_Z21PSJS_InternalExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_(*ctx, fn, thisVal, 0, 0, &ret) == 0) {
+        if (PSJS_InternalExecFunc(*ctx, fn, thisVal, 0, 0, &ret) == 0) {
             if (ret.impl->type != 9 || ret.impl->obj != self->impl->obj) {
                 return ret;
             }

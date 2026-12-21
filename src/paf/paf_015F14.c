@@ -17,7 +17,7 @@ void func_00015F14(struct Unk_func_00015F14_0 *arg0, s32 arg1, s32 arg2) {
     func_00014DE0(arg0, arg1, arg2);
     arg0->unk0 = &D_0016F610;
     arg0->unk28 = 0;
-    _ZN9PSJSValueaSERKS_((u8 *)arg0 + 0x14, arg1 + 0x108);
+    *(PSJSValue *)((u8 *)arg0 + 0x14) = *(const PSJSValue *)(arg1 + 0x108);
 }
 #endif
 
@@ -30,7 +30,7 @@ void func_00015F64(struct Unk_func_00015F64_0 *arg0, s32 arg1, s32 arg2) {
     func_00014DE0(arg0, arg1, arg2);
     arg0->unk0 = &D_0016F610;
     arg0->unk28 = 0;
-    _ZN9PSJSValueaSERKS_((u8 *)arg0 + 0x14, arg1 + 0x108);
+    *(PSJSValue *)((u8 *)arg0 + 0x14) = *(const PSJSValue *)(arg1 + 0x108);
 }
 #endif
 
@@ -171,8 +171,6 @@ struct Self_161B0 {
 };
 struct W_161B0 { void **vt; };
 extern "C" void func_000153A8(Self_161B0 *, void **, Val_161B0 *);
-extern "C" void *_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext(void *);
-extern "C" void _ZN9PSJSValueaSEP13PSJSValueImpl(Val_161B0 *, void *);
 extern "C" void func_000161B0(Self_161B0 *self, void **name, Val_161B0 *val) {
     if (__builtin_expect(*name == self->tbl20->sym148, 1)) {
         Lock_161B0 lk;
@@ -184,14 +182,14 @@ extern "C" void func_000161B0(Self_161B0 *self, void **name, Val_161B0 *val) {
                     RcPtr_161B0 tex(obj->f1C);
                     ((void (*)(W_161B0 *, RcPtr_161B0 &, s32))w->vt[0xA8 / 4])(w, tex, 0);
                 }
-                ((void (*)(Val_161B0 *, void *, ValImpl_161B0 *))_ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl)(&self->val28, self->ctx18, val->p);
+                ((PSJSValue *)(&self->val28))->Assign(*(const PSJSContext *)(self->ctx18), (PSJSValueImpl *)(val->p));
             } else {
                 {
                     RcPtr_161B0 tex(0);
                     ((void (*)(W_161B0 *, RcPtr_161B0 &, s32))w->vt[0xA8 / 4])(w, tex, 0);
                 }
-                void *u = _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext(self->ctx18);
-                _ZN9PSJSValueaSEP13PSJSValueImpl(&self->val28, u);
+                void *u = PSJSValueImpl::NewFromPool(*(const PSJSContext *)(self->ctx18));
+                *(PSJSValue *)(&self->val28) = (PSJSValueImpl *)(u);
             }
         }
     } else {

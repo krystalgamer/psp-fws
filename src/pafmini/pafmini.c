@@ -4118,7 +4118,7 @@ extern "C" void func_000086DC(View_86DC *self, void *a1, void *a2, s32 a3, void 
             } else if (kind == 2) {
                 PSJSValue v0 = func_00008E78(self, a1);
                 PSJSValue v1 = func_0001ADF8(&self->fE8, (void *)s1.data);
-                ((void (*)(PSJSValue *, void *, const PSJSValue *))_ZN9PSJSValue7SetAttrERK8psjsnameRKS_)(&v0, a4, &v1);
+                ((PSJSValue *)(&v0))->SetAttr(*(const psjsname *)(a4), *(const PSJSValue *)(&v1));
             }
         }
         break;
@@ -4328,7 +4328,6 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00008F64);
 
 #if FW_VERSION < 201
 #if FW_VERSION == 100
-extern "C" void *_ZN10PSJSObjectnwEj(u32);
 extern "C" void _ZN14Class_000FE1D0C1EPci(void *, void *, void *);
 extern "C" void _ZN14Class_000FE128C1EPci(void *, void *, void *);
 extern "C" void _ZN14Class_000FE160C1EPci(void *, void *, void *);
@@ -4368,22 +4367,22 @@ extern "C" PSJSValue func_00008E78(void *self_p, void *key) {
         s32 t;
         t = _ZN3paf7PhScene10WidgetTypeEv();
         if (__builtin_expect(w->GetWidgetType() == t, 1)) {
-            obj = _ZN10PSJSObjectnwEj(0x30);
+            obj = PSJSObject::operator new(0x30);
             _ZN14Class_000FE1D0C1EPci(obj, self, key);
         } else {
             t = _ZN3paf8PhButton10WidgetTypeEv();
             if (__builtin_expect(w->GetWidgetType() == t, 1)) {
-                obj = _ZN10PSJSObjectnwEj(0x48);
+                obj = PSJSObject::operator new(0x48);
                 _ZN14Class_000FE128C1EPci(obj, self, key);
             } else {
                 t = _ZN3paf7PhPlane10WidgetTypeEv();
                 if (__builtin_expect(w->GetWidgetType() == t, 1)) {
-                    obj = _ZN10PSJSObjectnwEj(0x2C);
+                    obj = PSJSObject::operator new(0x2C);
                     _ZN14Class_000FE160C1EPci(obj, self, key);
                 } else {
                     t = paf::PhWidget::WidgetType();
                     if (__builtin_expect(w->GetWidgetType() == t, 1)) {
-                        obj = _ZN10PSJSObjectnwEj(0x28);
+                        obj = PSJSObject::operator new(0x28);
                         _ZN14Class_000FE198C1EPci(obj, self, key);
                     } else {
                         goto ret_undef;
@@ -4391,13 +4390,13 @@ extern "C" PSJSValue func_00008E78(void *self_p, void *key) {
                 }
             }
         }
-        PSJSValueImpl *impl = ((PSJSValueImpl *(*)(void *, void *))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextP10PSJSObject)(self->ctx, obj);
+        PSJSValueImpl *impl = PSJSValueImpl::NewFromPool(*(const PSJSContext *)(self->ctx), (PSJSObject *)(obj));
         *((PSJSValue *(*)(void *, void *))func_0000BBF8)(self->map, &key) = impl;
         w->SetCallBack(0x100003, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000A164, self);
         return PSJSValue(impl);
     }
 ret_undef:
-    return PSJSValue(((PSJSValueImpl *(*)(void *))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext)(self->ctx));
+    return PSJSValue(PSJSValueImpl::NewFromPool(*(const PSJSContext *)(self->ctx)));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_00008E78);
@@ -4473,17 +4472,17 @@ extern "C" Val_90C0 func_000090C0(Self_90C0 *self, s32 key) {
     RCPtr_90C0 rc;
     ((void (*)(RCPtr_90C0 *, Self_90C0 *, s32))func_0000A614)(&rc, self, key);
     if (rc.ptr != 0) {
-        void *obj = _ZN10PSJSObjectnwEj(0x20);
+        void *obj = PSJSObject::operator new(0x20);
         {
             RCPtr_90C0 tmp;
             ((void (*)(RCPtr_90C0 *, RCPtr_90C0 *))func_0000A8D8)(&tmp, &rc);
             _ZN14Class_000FDDA0C1EPcPi(obj, self, &tmp);
         }
-        PSJSValueImpl *impl = ((PSJSValueImpl *(*)(void *, void *))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextP10PSJSObject)(self->ctx, obj);
+        PSJSValueImpl *impl = PSJSValueImpl::NewFromPool(*(const PSJSContext *)(self->ctx), (PSJSObject *)(obj));
         *((PSJSValue *(*)(void *, void *))func_0000BBF8)(self->map, &key) = impl;
         return Val_90C0((s32 *)impl);
     }
-    return Val_90C0((s32 *)((PSJSValueImpl *(*)(void *))_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext)(self->ctx));
+    return Val_90C0((s32 *)PSJSValueImpl::NewFromPool(*(const PSJSContext *)(self->ctx)));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_000090C0);

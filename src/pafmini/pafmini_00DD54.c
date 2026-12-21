@@ -3142,8 +3142,8 @@ void _Z11PSJS_Mallocj(void) {
     _ZN8PSJSHeap14private_mallocEj();
 }
 
-void _Z9PSJS_FreePv(void) {
-    _ZN8PSJSHeap12private_freeEPv();
+void PSJS_Free(void *p) {
+    PSJSHeap::private_free(p);
 }
 #endif
 

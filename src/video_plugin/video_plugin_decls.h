@@ -31,12 +31,101 @@ namespace paf {
 class PSJSExec {
 public:
     int FinalizeExecSync();
+    int RegistExec(void (*)(void *, void *, void *, bool), void *, void *, void *, bool);
+    int RegistFinalExecWithClearSync(void (*)(void *, void *, void *, bool), void *, void *, void *);
+    int Resume(void (*)(void *, void *, void *, bool), void *, void *, void *);
     void Suspend(void (*)(void *, void *, void *, bool), void *, void *, void *);
 };
 class PSJSHeap {
 public:
     static int private_free(void*);
 };
+class PSJSContext;
+class PSJSObject;
+class PSJSPage {
+public:
+    int IsOpen() const;
+};
+class psjsname_impl {
+public:
+    void DecRef();
+};
+class psjsname {
+public:
+    s32 impl;
+    psjsname() {}
+    psjsname(PSJSContext const &, unsigned short const *, int);
+};
+extern "C" char PRX_ZERO;
+class psjsstring_impl {
+public:
+    s32 refCount;
+    s32 len;
+    const u16 *str;
+    void DecRef();
+};
+class psjsstring {
+public:
+    psjsstring_impl *impl;
+    psjsstring() {}
+    psjsstring(const unsigned short *);
+    ~psjsstring() { if (impl) impl->DecRef(); }
+    s32 length() const { return impl ? impl->len : 0; }
+    const u16 *c_str() const { return impl ? impl->str : (const u16 *)&PRX_ZERO; }
+};
+class PSJSValueImpl {
+public:
+    int DecRef();
+    static PSJSValueImpl *NewFromPool(PSJSContext const &);
+    static PSJSValueImpl *NewFromPool(PSJSContext const &, bool);
+    static PSJSValueImpl *NewFromPool(PSJSContext const &, int);
+    static PSJSValueImpl *NewFromPool(PSJSContext const &, float);
+    static PSJSValueImpl *NewFromPool(PSJSContext const &, PSJSObject *);
+    static PSJSValueImpl *NewFromPool(PSJSContext const &, psjsstring const &);
+    s32 refCount;
+    s32 type;
+    PSJSPage *obj;
+};
+class PSJSValue {
+public:
+    PSJSValueImpl *impl;
+    static void *operator new[](unsigned int);
+    static void operator delete[](void *);
+    ~PSJSValue() { if (impl) impl->DecRef(); }
+    PSJSValue() {}
+    PSJSValue(PSJSValueImpl *p) : impl(p) { if (p) p->refCount++; }
+    PSJSValue(PSJSValue const &o) : impl(o.impl) { if (impl) impl->refCount++; }
+    void operator=(PSJSValue const &);
+    void operator=(PSJSValueImpl *);
+    void Assign(PSJSContext const &, PSJSValueImpl *);
+    int IsClass(unsigned short const *) const;
+    int ToInt32() const;
+    float ToFloat() const;
+    bool ToBool() const;
+    psjsstring ToString() const;
+    int GetAttr(PSJSContext const &, psjsname const &, PSJSValue *) const;
+    void SetAttr(psjsname const &, PSJSValue const &);
+};
+class PSJSContext {
+public:
+    s32 GetUserData() const;
+    int SetUserData(void *);
+    void RegistGlobal(char const *, PSJSValueImpl *);
+    void SetHeapIsEmptyCallback(void (*)(void *), void *);
+};
+enum PSJS_EXCEPTION_TYPE { PSJS_EX_5 = 5 };
+extern "C++" {
+PSJSValueImpl *PSJS_BuildValueImpl_Object(PSJSContext const &);
+PSJSValueImpl *PSJS_BuildValueImpl_Error(PSJSContext const &, PSJS_EXCEPTION_TYPE, char const *);
+PSJSValueImpl *PSJS_BuildValueImpl_Array(PSJSContext const &, int, PSJSValue *);
+PSJSValue PSJS_BuildValue_TemporaryObject(PSJSContext const &);
+void PSJS_ExecFunc(PSJSContext const &, PSJSValue const &, PSJSValue &, int, PSJSValue *, PSJSValue *);
+int PSJS_InternalExecFunc(PSJSContext const &, PSJSValue const &, PSJSValue &, int, PSJSValue *, PSJSValue *);
+void PSJS_RecycleValue_TemporaryObject(PSJSContext const &, PSJSValue &);
+unsigned short const *PSJS_ClassType_Array();
+unsigned short const *PSJS_ClassType_NativeFunc();
+unsigned short const *PSJS_ClassType_ScriptFunc();
+}
 namespace paf {
 }
 extern "C++" {
@@ -1864,13 +1953,10 @@ typedef void (*func_ptr)(void);
 extern "C" s32 func_00010F58(s32, s32);
 
 extern "C" void func_000350D0(s32);
-class psjsname;
-class PSJSValue;
 #if FW_VERSION == 100
-class PSJSContext;
-class PSJSObject { public: PSJSObject(PSJSContext const &); virtual ~PSJSObject(); int IsSubClass(const unsigned short *) const; int GetAttr(psjsname const &, PSJSValue *) const; void DelAttr(psjsname const &); };
+class PSJSObject { public: PSJSObject(PSJSContext const &); virtual ~PSJSObject(); static void *operator new(unsigned int); static void operator delete(void *); int IsSubClass(const unsigned short *) const; int GetAttr(psjsname const &, PSJSValue *) const; void SetAttr(psjsname const &, PSJSValue const &); void DelAttr(psjsname const &); };
 #else
-class PSJSObject { public: int IsSubClass(const unsigned short *) const; int GetAttr(psjsname const &, PSJSValue *) const; void DelAttr(psjsname const &); };
+class PSJSObject { public: static void *operator new(unsigned int); static void operator delete(void *); int IsSubClass(const unsigned short *) const; int GetAttr(psjsname const &, PSJSValue *) const; void SetAttr(psjsname const &, PSJSValue const &); void DelAttr(psjsname const &); };
 #endif
 
 extern "C" void func_000096DC(void *);

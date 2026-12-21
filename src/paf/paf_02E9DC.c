@@ -983,8 +983,8 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00032048);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _Z11PSJS_Mallocj);
 
-s32 _Z9PSJS_FreePv(void *arg0) {
-    return _ZN8PSJSHeap12private_freeEPv(arg0);
+int PSJS_Free(void *arg0) {
+    PSJSHeap::private_free(arg0);
 }
 
 void func_00032A0C(s32 arg0) {
