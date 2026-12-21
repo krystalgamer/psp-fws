@@ -96,7 +96,33 @@ fail:
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00120A50);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+s32 func_00120F20(s32 *, s32 *);
+s32 func_00120F78(s32 *, s32 *);
+s32 func_0016AE0C(void *, s32, s32);
+}
+
+extern "C" s32 func_00120B18(s32 *arg0, void *arg1, s32 arg2) {
+    s32 a, b, c;
+    s32 ret = func_00120F20(arg0, &a);
+    if (ret != 0) {
+        return ret;
+    }
+    ret = func_00120F78(arg0, &b);
+    if (ret != 0) {
+        return ret;
+    }
+    func_0016888C(a, b, &c);
+    ret = func_0016AE0C(arg1, arg2, c);
+    if (ret < 0) {
+        return (s32)0x806151FE;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00120B18);
+#endif
 #endif
 
 #if FW_VERSION == 282

@@ -528,7 +528,80 @@ extern "C" s32 func_00035188(s32 a0, u8 *base, const u8 *node, u16 *outType, u8 
     return ret;
 }
 
+#if FW_VERSION == 100
+struct ResObj_3594C;
+struct ResNode_3594C;
+extern "C" s32 func_0003594C(ResObj_3594C *, char *, u8 *, ResNode_3594C **, u32);
+struct __attribute__((packed)) Hdr4051C {
+    u8 pad[0x30];
+    u32 str_off;
+};
+struct __attribute__((packed)) Node4051C {
+    u32 unk0;
+    u32 name_off;
+    u32 data_off;
+    u32 unkC;
+    u32 unk10;
+    u32 next_off;
+};
+struct Obj4051C {
+    u8 pad[0xC];
+    u8 *base;
+};
+
+extern "C" s32 func_0004051C(s32 a0_, s32 name_, s32 tableId, s32 out_node_, s32 out_data_) {
+    Obj4051C *a0 = (Obj4051C *)a0_;
+    const char *name = (const char *)name_;
+    void **out_node = (void **)out_node_;
+    void **out_data = (void **)out_data_;
+    u8 *tbl;
+    Node4051C *cur = 0;
+    s32 err;
+    s32 r = PAF_Resource_DOMGetNodeTable((s32)a0, (s32)tableId, (s32)&tbl);
+    u8 *t = tbl;
+    if (r != 0) {
+        err = -0x66;
+    fail:
+        if (out_node != 0) {
+            *out_node = 0;
+        }
+        if (out_data != 0) {
+            *out_data = 0;
+        }
+        return err;
+    }
+    if (PAF_Resource_DOMGetNodeFirstChild((s32)t, (s32)&tbl) == 0) {
+        u8 *base = a0->base;
+        Hdr4051C *hdr = (Hdr4051C *)(base + 0x10);
+        u8 *strtbl = base + hdr->str_off;
+        cur = (Node4051C *)tbl;
+        if (((s32 (*)(void *, const char *, u8 *, void *, u32))func_0003594C)(a0, name, strtbl, &cur, tableId) != 0) {
+            for (;;) {
+                if (((s32 (*)(const char *, const char *))sce_paf_private_strcmp)((const char *)(strtbl + cur->name_off), name) == 0) {
+                    break;
+                }
+                u32 next = cur->next_off;
+                if (next == 0) {
+                    goto not_found;
+                }
+                cur = (Node4051C *)((u8 *)cur + next);
+            }
+        }
+        if (out_node != 0) {
+            *out_node = cur;
+        }
+        if (out_data != 0) {
+            *out_data = (u8 *)cur + cur->data_off;
+        }
+        return 0;
+    }
+not_found:
+    err = -0x69;
+    goto fail;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_0004051C);
+#endif
 
 #if FW_VERSION == 100
 struct Node_40670 {
