@@ -3142,7 +3142,158 @@ INCLUDE_ASM("nonmatchings/usb", func_00006694);
 INCLUDE_ASM("nonmatchings/usb", func_00006B6C);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern void func_00007354(void);
+
+s32 func_00006B4C(void) {
+    u32 sts = *(volatile u32 *)0xBD80040C;
+
+    if (sts != 0) {
+        s32 intr = sceKernelCpuSuspendIntr();
+        s32 i;
+
+        if (sts & 0x8) {
+            if (g_usbbd.connState == 2) {
+                SceUsbdDriver *drv;
+                for (drv = g_usbbd.drivers; drv != NULL; drv = drv->link) {
+                    if (drv->detach != NULL) {
+                        drv->detach();
+                    }
+                }
+                for (i = 0; i < g_usbbd.numEndpoints; i++) {
+                    func_00002E80(i);
+                }
+                g_usbbd.connState = 1;
+                func_00000688();
+            } else {
+                func_00002E80(0);
+            }
+            for (i = 0; i < 10; i++) {
+                g_usbbdHw.eps[i].flags = 0;
+                g_usbbdHw.eps[i].rec->address = 0xFF;
+                g_usbbdHw.eps[i].unkC = 0;
+            }
+            g_usbbdHw.unk222 = 0;
+            g_usbbdHw.unk21C = 0;
+            g_usbbdHw.unk21E = 0;
+            g_usbbdHw.unk220 = 0;
+            for (i = 0; i < g_usbbd.numEndpoints; i++) {
+                func_00003A10(i);
+            }
+            if (g_usbbd.unkFC == NULL) {
+                func_00005CD0(1);
+            } else {
+                *(volatile u32 *)0xBD800410 = ~0x48;
+            }
+            *(volatile u32 *)0xBD80040C = 0x8;
+        }
+
+        if (sts & 0x40) {
+            s32 speed;
+            *(volatile u32 *)0xBD80040C = 0x40;
+            speed = ((*(volatile u32 *)0xBD800408 & 0x6000) == 0) ? 2 : 1;
+            if (g_usbbd.speed != speed) {
+                func_00005CD0(speed);
+            } else {
+                *(volatile u32 *)0xBD800410 = ~0x5B;
+            }
+        }
+
+        if (sts & 0x20) {
+            u16 mask = g_usbbdHw.unk222;
+            if (mask != 0) {
+                u32 m = mask >> 1;
+                for (i = 1; i < g_usbbd.numEndpoints; i++) {
+                    if ((m & 1) && ((g_usbbdHw.eps[i].flags >> 10) & 1) == 0) {
+                        func_000062BC(&g_usbbdHw.eps[i]);
+                        *(volatile u32 *)0xBD800410 |= 0x20;
+                    }
+                    m >>= 1;
+                }
+            }
+            *(volatile u32 *)0xBD80040C = 0x20;
+        }
+
+        if (sts & 0x4) {
+            func_00007354();
+            *(volatile u32 *)0xBD80040C = 0x4;
+        }
+
+        if (sts & 0x10) {
+            func_00007354();
+            *(volatile u32 *)0xBD80040C = 0x10;
+        }
+
+        if (sts & 0x2) {
+            u32 iface = (*(volatile u32 *)0xBD800408 & 0xF0) >> 4;
+            u32 alt = (*(volatile u32 *)0xBD800408 & 0xF00) >> 8;
+            SceUsbdDriver *drv;
+            if (g_usbbd.speed == 2) {
+                func_00001E20(iface, alt, (UsbbdConfig *)g_usbbd.unk100->desc);
+            } else {
+                func_00001E20(iface, alt, (UsbbdConfig *)g_usbbd.unk108->desc);
+            }
+            for (drv = g_usbbd.drivers; drv != NULL; drv = drv->link) {
+                SceUsbdInterface *intf = drv->interface;
+                if ((s32)iface < intf->unk4 + intf->numInterfaces) {
+                    if (drv->chFunc != NULL) {
+                        ((s32 (*)(s32, s32))drv->chFunc)(iface - intf->unk4, alt);
+                    }
+                    break;
+                }
+            }
+            func_00001D94();
+            *(volatile u32 *)0xBD80040C = 0x2;
+        }
+
+        if (sts & 0x1) {
+            if (*(volatile u32 *)0xBD800408 & 0xF) {
+                SceUsbdDriver *drv;
+                if (g_usbbd.speed == 2) {
+                    func_00002DC8(g_usbbd.unk100->desc);
+                } else {
+                    func_00002DC8(g_usbbd.unk108->desc);
+                }
+                g_usbbd.connState = 2;
+                func_00000688();
+                for (drv = g_usbbd.drivers; drv != NULL; drv = drv->link) {
+                    if (drv->attach != NULL) {
+                        drv->attach(g_usbbd.speed);
+                    }
+                }
+            } else if (g_usbbd.connState == 2) {
+                SceUsbdDriver *drv;
+                for (drv = g_usbbd.drivers; drv != NULL; drv = drv->link) {
+                    if (drv->detach != NULL) {
+                        drv->detach();
+                    }
+                }
+                g_usbbd.connState = 1;
+                func_00000688();
+                for (i = 0; i < 10; i++) {
+                    g_usbbdHw.eps[i].flags = 0;
+                    g_usbbdHw.eps[i].rec->address = 0xFF;
+                    g_usbbdHw.eps[i].unkC = 0;
+                }
+                g_usbbdHw.unk222 = 0;
+                g_usbbdHw.unk21C = 0;
+                g_usbbdHw.unk21E = 0;
+                g_usbbdHw.unk220 = 0;
+                for (i = 0; i < g_usbbd.numEndpoints; i++) {
+                    func_000026E8(i);
+                    func_00003A10(i);
+                }
+            }
+            *(volatile u32 *)0xBD80040C = 0x1;
+        }
+
+        sceKernelCpuResumeIntr(intr);
+    }
+
+    func_000047AC();
+    return -1;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/usb", func_00006B4C);
 #endif
 
