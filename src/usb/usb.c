@@ -2348,7 +2348,118 @@ INCLUDE_ASM("nonmatchings/usb", func_000048A4);
 INCLUDE_ASM("nonmatchings/usb", func_00004908);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern s32 func_00004F58(void *arg);
+extern s32 func_0000526C(s32 ep);
+extern s32 func_00005400(s32 ep);
+
+void func_000047AC(void) {
+    u32 epIntr = *(volatile u32 *)0xBD800414;
+    u32 epMask = *(volatile u32 *)0xBD800418;
+    s32 intr;
+    s32 i;
+    UsbbdHwEpBf *hw;
+
+    if (epIntr == 0) {
+        return;
+    }
+
+    intr = sceKernelCpuSuspendIntr();
+    *(volatile u32 *)0xBD800414 = epIntr;
+
+    for (i = 0; i < g_usbbd.numEndpoints; i++) {
+        u32 sts = ((volatile u32 *)0xBD800004)[i * 8];
+        if (i == 0) {
+            hw = (UsbbdHwEpBf *)&g_usbbdHw.eps[9];
+        } else {
+            hw = (UsbbdHwEpBf *)&g_usbbdHw.eps[i];
+        }
+        if (epIntr & (1 << i)) {
+            if (sts & 0x40) {
+                func_0000526C(i);
+            } else if (sts & 0x680) {
+                u32 bs = hw->desc[0]->bs;
+                if (bs == 2) {
+                    func_0000526C(i);
+                } else if (!(((volatile u32 *)0xBD800000)[i * 8] & 8)) {
+                    if (bs == 1) {
+                        *(volatile u32 *)0xBD000004 |= 1;
+                        while (*(volatile u32 *)0xBD000004 & 1) {
+                        }
+                        if (hw->desc[0]->bs == 2) {
+                            func_0000526C(i);
+                        }
+                    }
+                }
+            }
+        } else if (!(epMask & (1 << i))) {
+            u32 ctrl = ((volatile u32 *)0xBD800000)[i * 8];
+            if (sts & 0x680) {
+                if (hw->desc[0]->bs == 2 && !(ctrl & 8)) {
+                    if (!((*(volatile u32 *)0xBD800414 >> i) & 1)) {
+                        func_0000526C(i);
+                    }
+                } else {
+                    s32 aid = sceKernelSetAlarm(500, func_00004E94, hw);
+                    hw->unk20 = aid;
+                    if (aid <= 0) {
+                        Kprintf("usbbd ERROR : EP%d IN cannot set alarm handler : 0x%08x\n", i, hw);
+                    }
+                }
+            }
+        }
+    }
+
+    if (epIntr & 0xFFFF0000) {
+        for (i = 0; i < g_usbbd.numEndpoints; i++) {
+            if (epIntr & (1 << (i + 16))) {
+                hw = (UsbbdHwEpBf *)&g_usbbdHw.eps[i];
+                s32 cur = hw->unk18;
+                if (hw->desc[cur]->bs == 2 || (i == 0 && ((UsbbdDmaDesc *)g_usbbdHw.unk22C)->bs == 2) || hw->desc[cur == 0]->bs == 2) {
+                    func_00005400(i);
+                } else if (!(*(volatile u32 *)0xBD800404 & 4)) {
+                    *(volatile u32 *)0xBD000004 |= 1;
+                    while (*(volatile u32 *)0xBD000004 & 1) {
+                    }
+                    if (hw->desc[0]->bs == 2 || (i == 0 && ((UsbbdDmaDesc *)g_usbbdHw.unk22C)->bs == 2) || hw->desc[1]->bs == 2) {
+                        func_00005400(i);
+                    }
+                }
+            }
+        }
+    } else {
+        for (i = 0; i < g_usbbd.numEndpoints; i++) {
+            if (!(epMask & (1 << (i + 16)))) {
+                u32 sts = ((volatile u32 *)0xBD800204)[i * 8];
+                u32 ctrl = *(volatile u32 *)0xBD800404;
+                if (sts & 0x2B0) {
+                    hw = (UsbbdHwEpBf *)&g_usbbdHw.eps[i];
+                    s32 cur = hw->unk18;
+                    if ((hw->desc[cur]->bs == 2 || (i == 0 && ((UsbbdDmaDesc *)g_usbbdHw.unk22C)->bs == 2) || hw->desc[cur == 0]->bs == 2) && !(ctrl & 4)) {
+                        if (!((*(volatile u32 *)0xBD800414 >> (i + 16)) & 1)) {
+                            func_00005400(i);
+                            epIntr |= 1 << (i + 16);
+                        }
+                    } else {
+                        s32 aid = sceKernelSetAlarm(500, func_00004F58, hw);
+                        hw->unk20 = aid;
+                        if (aid <= 0) {
+                            Kprintf("usbbd ERROR : EP%d OUT cannot set alarm handler : 0x%08x\n", i, hw);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    sceKernelCpuResumeIntr(intr);
+    if (epIntr & 0xFFFF0000) {
+        *(volatile u32 *)0xBD800404 |= 4;
+        __builtin_allegrex_sync();
+        func_000061EC();
+    }
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/usb", func_000047AC);
 #endif
 
