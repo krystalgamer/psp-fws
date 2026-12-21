@@ -2142,8 +2142,6 @@ void _ZN14Class_0002ABF0D0Ev(M2C_UNK **arg0);
 #if FW_VERSION == 100
 void _ZN14Class_0002ABF0D1Ev(M2C_UNK **arg0);
 #endif
-M2C_UNK _ZN3paf4View16PlayAnimSequenceEPNS_8PhWidgetEPKc(s32, s32, M2C_UNK *);
-M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK *);
 M2C_UNK _ZN3paf7PhXmBar6RedrawEii(s32, s32, M2C_UNK, s32);
 void _ZN3paf9FrameworkD1Ev(void *arg0);
 void _ZN3vsh10FixedAlloc6UnlockEPKc(struct Unk_vsh_6286E89D_0 *arg0);
@@ -2152,8 +2150,6 @@ void _ZN3vsh11ContentInfo13SetOnplayFuncEPFvPvES1_(struct Unk_vsh_FA1DE461_0 *ar
 void _ZN3vsh15RaiseFatalErrorENS_14FatalErrorTypeE(s32 arg0);
 void _ZN3vsh15RaiseFatalErrorEj(s32 arg0);
 M2C_UNK _ZN3vsh9PowerLockD1Ev(void *);
-s32 _ZNK3paf4View10FindWidgetEPKc(s32, M2C_UNK *);
-s32 _ZNK3paf4View8PageRootEPKc(s32, M2C_UNK *);
 M2C_UNK func_00000000(...);
 void func_0000010C(s32 arg);
 s32 func_000002B4(void);

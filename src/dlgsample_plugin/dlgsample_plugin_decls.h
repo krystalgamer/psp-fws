@@ -48,8 +48,6 @@ extern char _ZNSbIwSt11char_traitsIwESaIwEE4_Rep20_S_empty_rep_storageE[] __attr
 extern void __deregister_frame_info(const void *begin) __attribute__((weak));
 extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));
 
-s32 _ZN3paf4View12SetInterfaceEiPv(s32 view, s32 id, void *iface);
-s32 _ZN3paf4View15SetEventHandlerEPKNS_18EventFunctionEntryE(s32 view, const void *entries);
 M2C_UNK func_00000000(...);
 void func_00000024(void);
 void func_000000AC(void);

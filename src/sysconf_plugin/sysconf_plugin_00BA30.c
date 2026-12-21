@@ -963,9 +963,9 @@ void func_0000E6A4(void *arg0) {
     ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageOpen((char const*) (&D_0001EE04), 0, 0);
 }
 
-s32 func_00017694(s32 arg0, s32 arg1) {
+void func_00017694(s32 arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x30) = arg1;
-    return _ZN3paf4View8PageOpenEPKcii(M2C_FIELD(arg0, s32 *, 4), &D_0001EE04, 0, 0);
+    ((paf::View *)M2C_FIELD(arg0, s32 *, 4))->PageOpen((const char *)&D_0001EE04, 0, 0);
 }
 
 void func_0000E700(SysconfPageMgr *mgr)

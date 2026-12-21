@@ -217,8 +217,6 @@ M2C_UNK InputDevice_PspPad_EnableAnalogThreshold(M2C_UNK);
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *);
-M2C_UNK _ZN3paf4View6UnloadEPKcPFvS2_E(s32, void (*)());
-M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, void (*)());
 M2C_UNK _ZN3paf6ThreadD2Ev(void *);
 void func_0000010C(void);
 void func_0000010C_v270(void);

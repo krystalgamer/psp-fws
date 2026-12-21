@@ -671,9 +671,8 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002CE1C);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002CEF4);
 
-s32 func_0002CF88(s32 arg0, void *arg1) {
-    _ZNK3paf4View10GetTextureEPKc(arg0, M2C_FIELD(arg1, s32 *, 4));
-    return arg0;
+paf::SurfaceRCPtr<paf::Surface> func_0002CF88(void *arg1, const char *arg2) {
+    return ((paf::View *)M2C_FIELD(arg1, s32 *, 4))->GetTexture(arg2);
 }
 
 void func_0002CFB4(void *arg0, s32 arg1) {

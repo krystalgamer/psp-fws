@@ -13,9 +13,9 @@ s32 func_000022E8(s32 arg0, s32 arg1, s32 arg2) {
     }
     if (arg2 == 0) {
         if (arg0 != 0) {
-            _ZN3paf4View6UnloadEPS0_PFvPKcE(arg0, func_0000280C);
+            paf::View::Unload((paf::View *)arg0, (void (*)(const char *))func_0000280C);
         } else {
-            _ZN3paf4View6UnloadEPKcPFvS2_E(arg1, func_0000280C);
+            paf::View::Unload((const char *)arg1, (void (*)(const char *))func_0000280C);
         }
     }
     return 0;
@@ -35,9 +35,9 @@ s32 func_00002930(s32 arg0, s32 arg1, s32 arg2) {
     }
     if (arg2 == 0) {
         if (arg0 != 0) {
-            _ZN3paf4View6UnloadEPS0_PFvPKcE(arg0, func_0000280C);
+            paf::View::Unload((paf::View *)arg0, (void (*)(const char *))func_0000280C);
         } else {
-            _ZN3paf4View6UnloadEPKcPFvS2_E(arg1, func_0000280C);
+            paf::View::Unload((const char *)arg1, (void (*)(const char *))func_0000280C);
         }
     }
     return 0;

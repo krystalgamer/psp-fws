@@ -1150,11 +1150,6 @@ s32 PAF_Resource_DOMGetNodeNext(s32 node, s32 *next);
 s32 PAF_Resource_GetPageNodeByID(s32 res, s32 id, s32 *node);
 s32 PAF_Resource_ResolveRefWString(s32 res, s32 data, s32 lang, void *work, const u16 **str, s32 *len);
 #ifdef __cplusplus
-/* paf::View::FindWidget returning the widget type, or (the null test of WIDGET_CAST) an int */
-extern "C++" paf::PhWidget *SysconfFindWidget(const paf::View *view, const char *name) __asm__("_ZNK3paf4View10FindWidgetEPKc");
-extern "C++" s32 SysconfFindWidgetI(const paf::View *view, const char *name) __asm__("_ZNK3paf4View10FindWidgetEPKc");
-#endif
-#ifdef __cplusplus
 /* func_00004E4C: the child widget (its second argument is unused) */
 paf::PhWidget *SysconfGetChild(paf::PhWidget *w, s32 id) __asm__("func_00004E4C");
 #endif
@@ -1166,10 +1161,6 @@ void _ZN14Class_000187C8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000187C8D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0001A668D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0001A668D1Ev(M2C_UNK **arg0);
-M2C_UNK _ZN3paf4View12PageActivateEPKc(void *self, char *);
-M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK *);
-M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
-M2C_UNK _ZN3paf4View9PageCloseEPKc(void *self, char *);
 M2C_UNK func_00000000(...);
 void func_0000015C(void);
 void func_00000178(s32 a, s32 b, s32 c, s32 d);
@@ -1833,7 +1824,7 @@ M2C_UNK func_00017560(...);
 void func_00017644(SysconfPageMgr *mgr);
 #endif
 void func_00017668(struct Unk_func_00017668_0 *arg0);
-s32 func_00017694(s32 arg0, s32 arg1);
+void func_00017694(s32 arg0, s32 arg1);
 #ifdef __cplusplus
 void func_000176C4(SysconfPageMgr *mgr);
 #endif
