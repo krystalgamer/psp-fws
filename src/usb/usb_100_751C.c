@@ -231,7 +231,96 @@ INCLUDE_RODATA("nonmatchings/usb_100_751C", D_0000A5A4);
 
 INCLUDE_RODATA("nonmatchings/usb_100_751C", D_0000A5D4);
 
+#if FW_VERSION == 100
+s32 sceUsbStop(const char *driverName, s32 size, void *args) {
+    u32 timeout = 1000000;
+    u32 oldK1;
+    s32 ret;
+    u32 len;
+
+    if (driverName == NULL) {
+        Kprintf(D_0000A5D4);
+        return (s32)0x80000103;
+    }
+    oldK1 = shiftK1Noreorder();
+    if (sceKernelIsIntrContext()) {
+        Kprintf(D_0000A46C);
+        setK1(oldK1);
+        return (s32)0x80000030;
+    }
+    len = strlen(driverName);
+    if (!k1RangeOk(driverName, len) || !k1RangeOk(args, (u32)size)) {
+        Kprintf(D_0000A48C, driverName, args);
+        setK1(oldK1);
+        return (s32)0x80000103;
+    }
+    ret = sceKernelWaitSema(g_usbbd.sema, 1, &timeout);
+    if (ret < 0) {
+        Kprintf("usbbd ERROR : Stop() wait semaphore : 0x%08x\n", ret);
+        setK1(oldK1);
+        return ret;
+    }
+    if (g_usbbd.actState == 0x200) {
+        Kprintf(D_0000A500);
+        ret = (s32)0x80243006;
+        goto out;
+    }
+    if (strncmp(driverName, D_0000A4C0, 12) == 0) {
+        if (g_usbbd.started == 0) {
+            Kprintf("usbbd ERROR : bus driver is already stopped\n");
+            ret = (s32)0x80243001;
+            goto out;
+        }
+        ret = g_usbbd.stop(size, args);
+        if (ret < 0) {
+            goto out;
+        }
+        g_usbbd.started = 0;
+    } else {
+        SceUsbdDriver *prev;
+        SceUsbdDriver *drv;
+
+        if (g_usbbd.started == 0) {
+            Kprintf(D_0000A578);
+            ret = (s32)0x80243007;
+            goto out;
+        }
+        drv = func_000082A4(g_usbbd.drivers, &prev, driverName);
+        if (drv == NULL) {
+            drv = func_00008244(g_usbbdRegistered, driverName);
+            if (drv != NULL) {
+                Kprintf("usbbd ERROR : already stopped %s\n", drv->name);
+                ret = (s32)0x80243001;
+                goto out;
+            }
+            Kprintf(D_0000A024);
+            ret = (s32)0x80243005;
+            goto out;
+        }
+        ret = drv->stop(size, args);
+        if (ret < 0) {
+            goto out;
+        }
+        if (prev != NULL) {
+            prev->link = drv->link;
+        } else {
+            g_usbbd.drivers = drv->link;
+        }
+        if (func_00008334(g_usbbdRegistered, drv) == 0) {
+            g_usbbdRegistered = drv;
+        }
+        g_usbbd.numEndpoints -= drv->numEndpoints - 1;
+        g_usbbd.numInterfaces -= drv->interface->numInterfaces;
+    }
+    ret = 0;
+out:
+    sceKernelSignalSema(g_usbbd.sema, 1);
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/usb_100_751C", sceUsbStop);
+#endif
 
 typedef struct SceUsbDrvList {
     u32 size;
