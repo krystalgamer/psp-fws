@@ -497,7 +497,49 @@ extern "C" void func_00039E6C(void *a0_p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00039E6C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_00039FBC(void *a0_p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) {
+    int a0 = (int)a0_p;
+    Rect_4A588 r;
+    func_00049F68(&r, a0);
+    u8 *dst = (u8 *)t0;
+    Size_4A588 sz = func_00049EB8(a1, a2);
+    s32 copyBytes;
+    if (r.x & 1) {
+        copyBytes = ((sz.w & 1) ? (sz.w + 1) : (sz.w + 2)) / 2;
+    } else {
+        copyBytes = (sz.w + 1) / 2;
+    }
+    u8 *src = (u8 *)a3 + r.y * func_0004A074(a0, a2) + r.x / 2;
+    s32 dstPitch = func_0004A074(a1, a2);
+    s32 srcPitch = func_0004A074(a0, a2);
+    s32 srcStep = srcPitch - copyBytes;
+    s32 dstStep = dstPitch - copyBytes;
+    u8 *dstEnd = (u8 *)t0 + copyBytes;
+    if (r.x & 1) {
+        for (s32 y = 0; y < sz.h; y++) {
+            while (dst < dstEnd) {
+                *dst++ = (src[0] >> 4) | (src[1] << 4);
+                src++;
+            }
+            dst += dstStep;
+            dstEnd += dstPitch;
+            src += srcStep;
+        }
+    } else {
+        for (s32 y = 0; y < sz.h; y++) {
+            while (dst < dstEnd) {
+                *dst++ = *src++;
+            }
+            dst += dstStep;
+            dstEnd += dstPitch;
+            src += srcStep;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00039FBC);
+#endif
 #endif
 
 #if FW_VERSION == 282
