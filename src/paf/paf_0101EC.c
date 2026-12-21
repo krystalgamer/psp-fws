@@ -824,9 +824,17 @@ extern "C" s32 func_00011FFC(Obj_11FFC *self, const psjsname &name, PSJSValue *o
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00011FFC);
 #endif
 
+#if FW_VERSION == 100
+void func_00012138(void) {
+}
+
+void func_00012140(void) {
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00012138);
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00012140);
+#endif
 
 extern "C" void func_0000C4D0(s32 *, s32 *);
 
@@ -909,9 +917,17 @@ extern "C" s32 func_000123B0(Obj_11FFC *self, const psjsname &name, PSJSValue *o
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_000123B0);
 #endif
 
+#if FW_VERSION == 100
+void func_000124EC(void) {
+}
+
+void func_000124F4(void) {
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_000124EC);
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_000124F4);
+#endif
 
 void PSJSPageTable::PageCloseAll(paf::View *) {
     func_00010420((s32) this + 0xF0, (s32) &func_00012530, (s32) this, 0, 0, 0);
@@ -1208,9 +1224,17 @@ extern "C" s32 func_00012C30(Obj_12C30 *self, const Name_12C30 &name, PSJSValue 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00012C30);
 #endif
 
+#if FW_VERSION == 100
+void func_00012D54(void) {
+}
+
+void func_00012D5C(void) {
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00012D54);
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00012D5C);
+#endif
 
 Class_0016F170::Class_0016F170(char *c, int x, int y) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
     unk20 = x;
@@ -1322,9 +1346,17 @@ extern "C" s32 func_000130E0(Obj_12C30 *self, const Name_12C30 &name, PSJSValue 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_000130E0);
 #endif
 
+#if FW_VERSION == 100
+void func_00013204(void) {
+}
+
+void func_0001320C(void) {
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00013204);
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_0001320C);
+#endif
 
 Class_0016F100::Class_0016F100(char *c, int x, int y) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
     unk20 = x;
