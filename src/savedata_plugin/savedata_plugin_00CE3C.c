@@ -110,7 +110,26 @@ s32 func_00009804(void *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009804);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+struct Obj9838 {
+    u8 pad0[0xA38];
+    s32 fA38;
+};
+
+extern "C" s32 func_00009838(Obj9838 *self) {
+    s32 a = 0;
+    s32 b = 0;
+    s32 r = func_00013E84(self->fA38, &a, &b);
+    if (r != 0) {
+        return 0;
+    }
+    r = func_00013B3C(self->fA38);
+    if (r == -1 || ((b & 1) && r == 1)) {
+        return 1;
+    }
+    return 0;
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009838);
 #endif
 
