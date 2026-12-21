@@ -21,7 +21,42 @@ s32 Class_0005E798::Load() {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000363AC", _ZN14Class_0005E7989FindEntryEi);
+Class_0005F7B8 *Class_0005E798::FindEntry(s32 type) {
+    if (unkC == 0) {
+        return 0;
+    }
+    if (unk10 < 0x4000) {
+        return 0;
+    }
+    s32 off = 0x670;
+    s32 rem = 0x3980;
+    while (rem > 0) {
+        if (GetU8(off) != 'i') {
+            return 0;
+        }
+        s32 sz = GetU16(off + 4);
+        if (sz < 0x10 || sz > 0x3980 || (sz & 3) != 0) {
+            return 0;
+        }
+        if (GetU8(off + 2) == type) {
+            Class_0005F7B8 *e = new Class_0005F7B8();
+            if (e != 0) {
+                e->unk4 = type;
+                e->unk8 = sz;
+                e->unkC = GetU16(off + 6);
+                e->unk10 = GetU16(off + 8);
+                if (e->Init(((u8 * const &) unkC) + off, sz) == 0) {
+                    return e;
+                }
+                delete e;
+            }
+            return 0;
+        }
+        off += sz;
+        rem -= sz;
+    }
+    return 0;
+}
 
 s32 Class_0005E798::GetString(s32 which, char *buf, s32 len) {
     char *base = (char *)unkC;
