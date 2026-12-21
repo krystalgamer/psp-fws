@@ -2490,7 +2490,36 @@ s32 func_00004E94(UsbbdHwEp *ep) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_00004F58(void *arg) {
+    UsbbdHwEpBf *hw = (UsbbdHwEpBf *)arg;
+    s32 n = hw->rec->endpoint->busEndpointNumber;
+    u32 sts = *(volatile u32 *)(0xBD800204 + n * 32);
+    u32 ctrl = *(volatile u32 *)0xBD800404;
+
+    if (sts & 0x2B0) {
+        s32 cur = hw->unk18;
+        if ((hw->desc[cur]->bs == 2 || (n == 0 && ((UsbbdDmaDesc *)g_usbbdHw.unk22C)->bs == 2) || hw->desc[cur ? 0 : 1]->bs == 2) && !(ctrl & 4)) {
+            if (((*(volatile u32 *)0xBD800414 >> (n + 16)) & 1) == 0) {
+                hw->unk20 = 0;
+                func_00005400(n);
+                *(volatile u32 *)0xBD800404 |= 4;
+                __builtin_allegrex_sync();
+                func_000061EC();
+            }
+        } else {
+            return 500;
+        }
+    } else {
+        Kprintf("usbbd ERROR : EP%d OUT field is not set\n", n);
+        hw->unk20 = 0;
+        return 0;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/usb", func_00004F58);
+#endif
 
 #if FW_VERSION == 100
 typedef struct {
