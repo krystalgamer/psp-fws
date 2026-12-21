@@ -1342,7 +1342,253 @@ extern "C" s32 func_0004461C(s32 a0, s32 *a1, s32 a2) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004461C);
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION == 100
+struct Track446CC {
+    u8 pad0[0x08];
+    Track446CC *next;     /* +0x08 */
+    u8 padC[0x5C];
+    u32 f68;              /* +0x68 */
+    u8 pad6C[0x10C];
+    u8 f178[0x10C];       /* +0x178 */
+    void *f284;           /* +0x284 */
+};
+
+struct Moof446CC {
+    u32 size;             /* +0x00 */
+    u32 type;             /* +0x04 */
+    u8 pad8[0x10];
+    u32 trafCount;        /* +0x18 */
+    void *trafs[128];     /* +0x1C .. +0x21B */
+    u8 pad21C[4];
+    u32 offset220;        /* +0x220 */
+    u32 pad224;
+    u32 end228;           /* +0x228 */
+};
+
+struct Top446CC {
+    u32 moovSize;         /* +0x00 */
+    u32 moovType;         /* +0x04 */
+    u32 trackCount;       /* +0x08 */
+    u8 padC[0x14];
+    u32 mvhd20;           /* +0x20 */
+    u8 pad24[0x5C];
+    Track446CC *firstTrk; /* +0x80 */
+    u32 pad84;
+    u32 f88;              /* +0x88 */
+    Top446CC *moovSelf;   /* +0x8C */
+    u32 f90;              /* +0x90 */
+    u32 pad94;
+    u32 profSize;         /* +0x98 */
+    u32 profType;         /* +0x9C */
+    u32 profUuid[4];      /* +0xA0 */
+    u8 profVer;           /* +0xB0 */
+    u8 profFlags[3];      /* +0xB1 */
+    u8 padB4[0x18];
+    u32 ftypSize;         /* +0xCC */
+    u8 padD0[0x24];
+    u32 fF4;              /* +0xF4 */
+};
+
+struct Stream446CC {
+    s32 fd;               /* +0x00 */
+    u32 err;              /* +0x04 */
+    u32 f8;               /* +0x08 */
+    u32 fC;               /* +0x0C */
+    u32 f10;              /* +0x10 */
+};
+
+struct Moov44CFC;
+struct Stream44CFC;
+struct Ftyp46510;
+
+extern "C" {
+s32 func_0003A1CC(s32, s32);
+s32 func_00044CFC(Moov44CFC *, u32, Stream44CFC *);
+s32 func_00046510(Ftyp46510 *, u32 *, u32 *, s32 *);
+s32 func_00046694(void *, u32, void *);
+s32 func_00049140(void **, s32, s32, s32, s32 *);
+s32 func_0003E728(Moof446CC *, u32, Stream446CC *);
+void func_0003FF80(Top446CC *, Moof446CC *);
+void func_0004056C(void *, Moof446CC *, void *);
+}
+
+extern "C" s32 func_000446CC(s32 self_in, s32 rem, s32 *st_in, s32 mode) {
+    Top446CC *self = (Top446CC *) self_in;
+    Stream446CC *st = (Stream446CC *) st_in;
+    u32 uuid[4];
+    u8 ver;
+    u32 totalSize = (u32) rem;
+    u32 boxSize;
+    Moof446CC *moof = NULL;
+    u16 moofCount = 0;
+    Moof446CC *prevMoof = NULL;
+    u32 i;
+    u32 boxType;
+
+    while ((u32) rem >= 8) {
+        boxSize = func_000590D0((s32) st);
+        if (boxSize < 8) {
+            func_0004912C(0x736D666D, 1, (void *) st);
+            return 0;
+        }
+        boxType = func_000590D0((s32) st);
+        if ((u32) rem < boxSize) {
+            func_0004912C(boxType, 1, (void *) st);
+            boxSize = (u32) rem;
+        }
+        u32 nextPos = func_000189C8(st->fd) + boxSize - 8;
+        switch (boxType) {
+        case 0x66747970: /* 'ftyp' */
+            if (boxSize < 16) {
+                func_0004912C(0x66747970, 0x20000000, (void *) st);
+            } else if (self->ftypSize != 0) {
+                func_0004912C(0x66747970, 8, (void *) st);
+                func_0003A1CC(st->fd, nextPos);
+            } else {
+                func_00046510((Ftyp46510 *) &self->ftypSize, (u32 *) &rem, &boxSize, (s32 *) st);
+            }
+            break;
+        case 0x6D6F6F76: /* 'moov' */
+            if (self->moovSize == 0) {
+                self->moovSize = boxSize;
+                self->moovType = boxType;
+                self->moovSelf = self;
+                if (func_00044CFC((Moov44CFC *) self, boxSize - 8, (Stream44CFC *) st) == 0x5001) {
+                    return 0x5001;
+                }
+                for (i = 0; i < self->trackCount; i++) {
+                    Track446CC *tr = (Track446CC *) func_00042278((s32) self, i);
+                    tr->f68 = self->mvhd20;
+                }
+                self->f88 = totalSize;
+                self->f90 = nextPos - boxSize;
+                if (mode != 0) {
+                    Track446CC *tr = self->firstTrk;
+                    for (i = 0; i < self->trackCount && tr != NULL; i++) {
+                        tr->f284 = tr->f178;
+                        tr = tr->next;
+                    }
+                    self->fF4 = 1;
+                }
+            } else {
+                func_0004912C(0x6D6F6F76, 8, (void *) st);
+                func_0003A1CC(st->fd, nextPos);
+            }
+            break;
+        case 0x6D6F6F66: /* 'moof' */
+            if (moofCount == 0) {
+                self->f88 = nextPos - boxSize;
+                st->f10 = 1;
+            } else if (prevMoof != NULL) {
+                prevMoof->end228 = nextPos - boxSize;
+            }
+            if (mode == 1) {
+                if (func_00049140((void **) &moof, (s32) boxType, 0x22C, (s32) nextPos, (s32 *) st) != 0x5001) {
+                    moof->size = boxSize;
+                    moof->type = boxType;
+                    if (func_0003E728(moof, boxSize - 8, st) == 0x5001) {
+                        for (u8 j = 0; j < moof->trafCount; j++) {
+                            func_0003F9E8((struct Unk_func_0003F9E8_0 *) moof->trafs[j]);
+                            moof->trafs[j] = NULL;
+                        }
+                        moof->trafCount = 0;
+                    }
+                    func_0003FF80(self, moof);
+                    moof->offset220 = nextPos - boxSize;
+                    if (moof->trafCount != 0) {
+                        void *prevTraf = NULL;
+                        for (u32 k = 0; k < moof->trafCount; k++) {
+                            func_0004056C(prevTraf, moof, moof->trafs[k]);
+                            prevTraf = moof->trafs[k];
+                        }
+                    }
+                    moofCount++;
+                    prevMoof = moof;
+                    moof = NULL;
+                    prevMoof->end228 = totalSize;
+                }
+            } else if (mode == 2) {
+                moofCount++;
+                func_0003A1CC(st->fd, nextPos);
+            } else {
+                func_0004912C(0x736D666D, 4, (void *) st);
+                func_0003A1CC(st->fd, nextPos);
+            }
+            break;
+        case 0x75756964: /* 'uuid' */
+            if (boxSize < 24) {
+                func_0004912C(0x75756964, 0x20000000, (void *) st);
+                return 0;
+            }
+            for (i = 0; i < 4; i++) {
+                uuid[i] = func_000590D0((s32) st);
+            }
+            if (uuid[1] == 0x21D24FCE && uuid[2] == 0xBB88695C && uuid[3] == 0xFAC9C740) {
+                if (uuid[0] != 0x50524F46) {
+                    func_0004912C(0x736D666D, 4, (void *) st);
+                    func_0003A1CC(st->fd, nextPos);
+                } else if (boxSize < 12) {
+                    func_0004912C(boxType, 0x20000000, (void *) st);
+                } else {
+                    func_00059210((s32 *) &ver, 1, (s32) st);
+                    if (ver != 0) {
+                        func_0004912C(boxType, 4, (void *) st);
+                        func_0003A1CC(st->fd, nextPos);
+                    } else if (boxSize < 32) {
+                        func_0004912C(self->profType, 0x20000000, (void *) st);
+                        return 0;
+                    } else if (self->profSize == 0) {
+                        self->profSize = boxSize;
+                        self->profType = boxType;
+                        for (i = 0; i < 4; i++) {
+                            self->profUuid[i] = uuid[i];
+                        }
+                        self->profVer = ver;
+                        func_00059210((s32 *) self->profFlags, 3, (s32) st);
+                        u32 cnt = func_000590D0((s32) st);
+                        if (func_00046694(&self->profSize, cnt, st) != 0) {
+                            return 0x5001;
+                        }
+                    } else {
+                        func_0004912C(boxType, 8, (void *) st);
+                        func_0003A1CC(st->fd, nextPos);
+                    }
+                }
+            } else {
+                func_0004912C(boxType, 4, (void *) st);
+                func_0003A1CC(st->fd, nextPos);
+            }
+            break;
+        case 0x66726565: /* 'free' */
+            func_0003A1CC(st->fd, nextPos);
+            break;
+        case 0x6D646174: /* 'mdat' */
+            func_0003A1CC(st->fd, nextPos);
+            break;
+        case 0x77696465: /* 'wide' */
+        default:
+            func_0004912C(0x736D666D, 4, (void *) st);
+            func_0003A1CC(st->fd, nextPos);
+            break;
+        }
+        if ((st->err & 0xE0000000) != 0) {
+            return 0x5001;
+        }
+        if (func_000189C8(st->fd) < nextPos) {
+            func_0004912C(boxType, 1, (void *) st);
+            func_0003A1CC(st->fd, nextPos);
+        }
+        rem -= boxSize;
+    }
+    if (rem != 0) {
+        func_0004912C(0x736D666D, 1, (void *) st);
+    }
+    if (mode == 1 && self->moovSize == 0) {
+        return 0x200F;
+    }
+    return 0;
+}
+#elif FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_000446CC);
 #endif
 
