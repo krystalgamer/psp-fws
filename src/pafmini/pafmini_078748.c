@@ -4174,9 +4174,148 @@ void func_000844BC(void) {
 
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000DA930);
 
+#if FW_VERSION == 100
+static inline void vec4_set_844DC(vec4 &v, float a, float b, float c, float d) { v.x = a; v.y = b; v.z = c; v.w = d; }
+
+struct PhSRender_844DC {
+    virtual void key_anchor();
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    PhSRender_844DC() : f4(1), f8(1), fC(0x01110140), f10(0) {}
+    inline void SetStyle(s32 a, s32 b) { ((paf::PhSRender *)this)->SetStyle(a, b); }
+};
+
+struct PhSPrim_844DC {
+    u32 f00;
+    u32 flags04;
+    u32 f08;
+    u8 b0C;
+    u8 pad0D[3];
+    float f10;
+    u8 pad14[0xC];
+    vec4 pos20;
+    vec4 size30;
+    vec4 col40;
+    u8 pad50[0x10];
+    s32 f60;
+    u8 pad64[0x5C];
+
+    PhSPrim_844DC(PhSRender_844DC *r) {
+        ((void (*)(void *, void *))_ZN3paf7PhSPrimC1ERNS_9PhSRenderE)(this, r);
+    }
+    inline void SetDirty(u32 m) { ((u32 *)this)[1] |= m; }
+};
+
+struct PhSText_844DC {
+    u8 pad00[0xC];
+    u8 b0C;
+    u8 pad0D[0x190 - 0xD];
+    PhSText_844DC(PhSRender_844DC *r, s32 a) { ((void (*)(void *, void *, s32))func_0006075C)(this, r, a); }
+};
+
+struct PhAppearBase_844DC {
+    paf::PhWidget *widget;
+    PhSRender_844DC render;
+    u8 pad1C[4];
+    virtual void key_anchor();
+    PhAppearBase_844DC(paf::PhWidget *w) : widget(w), render() {}
+};
+
+struct Appear_844DC : public PhAppearBase_844DC {
+    PhSPrim_844DC prim20;
+    PhSText_844DC *txtE0;
+    u8 padE4[0xC];
+    PhSPrim_844DC primF0;
+    PhSRender_844DC render1B0;
+    u8 pad1C4[0xC];
+    PhSPrim_844DC prim1D0;
+    PhSPrim_844DC prim290;
+    PhSPrim_844DC prim350;
+    u8 buf410[0x740];
+    bool bB50;
+    u8 padB51[0xF];
+    vec4 vB60;
+    vec4 vB70;
+    vec4 vB80;
+    s32 iB90;
+    u8 padB94[0xC];
+    vec4 vBA0;
+
+    virtual void key_anchor();
+    Appear_844DC(paf::PhWidget *w);
+};
+
+Appear_844DC::Appear_844DC(paf::PhWidget *w)
+    : PhAppearBase_844DC(w),
+      prim20(&render),
+      txtE0(new PhSText_844DC(&render, 0)),
+      primF0(&render),
+      render1B0(),
+      prim1D0((PhSRender_844DC *)&D_000E1750),
+      prim290((PhSRender_844DC *)&D_000E1750),
+      prim350((PhSRender_844DC *)&D_000E1750),
+      bB50(false),
+      vB60(1.0f, 1.0f, 1.0f, 1.0f),
+      vB70(1.0f, 1.0f, 1.0f, 1.0f),
+      vB80(1.0f, 1.0f, 1.0f, 1.0f),
+      iB90(9),
+      vBA0(1.0f, 1.0f, 1.0f, 1.0f)
+{
+    sce_paf_private_memset(buf410, 0, 0x3A0);
+    prim20.pos20 = vec4(0.0f, 66.0f, 1.0f, 1.0f);
+    vec4_set_844DC(prim20.size30, 90.0f, 90.0f, 0.0f, 1.0f);
+    prim20.SetDirty(0x10000);
+    prim20.SetDirty(0x40000);
+    primF0.f60 = 0;
+    primF0.pos20 = vec4(48.0f, 0.0f, 0.0f, 1.0f);
+    primF0.SetDirty(0x4000);
+    primF0.SetDirty(0x10000);
+    vec4_set_844DC(primF0.col40, 1.0f, 1.0f, 1.0f, 1.0f);
+    primF0.f10 = 0.0f;
+    prim350.pos20 = vec4(48.0f, 0.0f, 0.0f, 1.0f);
+    prim350.pos20.x += 3.0f;
+    prim350.pos20.y -= 3.0f;
+    prim350.f60 = primF0.f60;
+    prim350.SetDirty(0x4000);
+    prim350.SetDirty(0x10000);
+    vec4_set_844DC(prim350.col40, 1.0f, 1.0f, 1.0f, 1.0f);
+    prim350.f10 = primF0.f10;
+    vec4 shPos = prim20.pos20 + vec4(4.0f, -4.0f, 0.0f, 1.0f);
+    prim1D0.pos20 = shPos;
+    prim1D0.size30 = vec4(82.0f, 82.0f, 0.0f, 1.0f);
+    prim1D0.col40 = vec4(1.0f, 1.0f, 1.0f, 0.45f);
+    prim1D0.SetDirty(0x10000);
+    prim1D0.SetDirty(0x40000);
+    prim290.pos20 = shPos;
+    prim290.size30 = vec4(72.0f, 72.0f, 0.0f, 1.0f);
+    prim290.col40 = vec4(1.0f, 1.0f, 1.0f, 0.35f);
+    prim290.SetDirty(0x10000);
+    prim290.SetDirty(0x40000);
+    if (txtE0 != 0) {
+        ((void (*)(void *, s32, float))func_0004A184)(txtE0, 0x1B, 6.43f);
+        ((s32 (*)(void *, s32, const vec4 *))func_0004A290)(txtE0, 0x25, &vBA0);
+        ((s32 (*)(void *, s32, const vec4 *))func_0004A290)(txtE0, 0x26, &vBA0);
+        ((void (*)(void *, s32, s32))func_0004A0A4)(txtE0, 0x24, 1);
+        ((void (*)(void *, s32, s32))func_0004A0A4)(txtE0, 0x0E, 0x30);
+        ((void (*)(void *, s32, s32))func_0004A0A4)(txtE0, 0x0F, 0x30);
+        vec4 tpos(0.0f, 33.0f, 0.0f, 1.0f);
+        ((s32 (*)(void *, s32, const vec4 *))func_0004A290)(txtE0, 0x10, &tpos);
+        txtE0->b0C = 0;
+    }
+    render1B0.SetStyle(6, iB90);
+    prim20.b0C = 0;
+    prim1D0.b0C = 0;
+    prim290.b0C = 0;
+    primF0.b0C = 0;
+    prim350.b0C = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000844DC);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00084A54);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009EB70);
