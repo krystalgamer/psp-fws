@@ -332,7 +332,70 @@ extern "C" s32 func_0004839C(void *self, const u8 *buf, s32 maxLen, const char *
     return matched ? pos : -1;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_00048568);
+extern "C" s32 func_00048568(void *self, void *arg1, s32 maxLen, s32 enc) {
+    const u8 *buf = (const u8 *)arg1;
+    s32 matched = 1;
+    s32 pos = 0;
+    s32 val = 0;
+
+    switch (enc) {
+    case 0:
+        while (pos < maxLen && matched == 1) {
+            if (*buf != 0) {
+                matched = 0;
+            }
+            buf++;
+            if (*buf == 0) {
+                break;
+            }
+            if (*buf < '0' || *buf > '9') {
+                matched = 0;
+            }
+            val = val * 10 + (*buf - '0');
+            buf++;
+            pos++;
+        }
+        break;
+    case 1:
+        while (pos < maxLen && matched == 1) {
+            if (*buf < '0' || *buf > '9') {
+                matched = 0;
+            }
+            if (*buf == 0 && buf[1] == 0) {
+                break;
+            }
+            s32 prev = *buf;
+            buf++;
+            val = val * 10 + (*buf - '0');
+            if (prev != 0) {
+                matched = 0;
+            }
+            buf++;
+            pos += 2;
+        }
+        break;
+    case 2:
+        while (pos < maxLen && matched == 1) {
+            if (*buf != 0) {
+                matched = 0;
+            }
+            buf++;
+            if (*buf == 0) {
+                break;
+            }
+            if (*buf < '0' || *buf > '9') {
+                matched = 0;
+            }
+            val = val * 10 + (*buf - '0');
+            buf++;
+            pos += 2;
+        }
+        break;
+    default:
+        break;
+    }
+    return matched ? val : -1;
+}
 
 extern "C" s32 func_0004870C(s32 self, s32 *out) {
     *out = 0;
