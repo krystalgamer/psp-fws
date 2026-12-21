@@ -1184,7 +1184,7 @@ extern "C" s32 func_00046D58(Self_46D58 *self) {
         }
         Vec4_46D58 v(self->fEC->f50, self->fEC->f54, self->fEC->f58, 1.0f);
         ((void (*)(Widget_46D58 *, const Vec4_46D58 *))w->vtbl[0x58 / 4])(w, &v);
-        _ZN3paf9PhHandler11KillTimerCBEi((int)w, 0x1000004);
+        ((paf::PhHandler *)w)->KillTimerCB(0x1000004);
         ((void (*)(Widget_46D58 *, SurfPtr_46D58 *, s32))self->f98->vtbl[0xA8 / 4])(self->f98, &pk.s0, 1);
         ((void (*)(Widget_46D58 *, SurfPtr_46D58 *, s32))self->f98->vtbl[0xA8 / 4])(self->f98, &pk.s1, 2);
         ((void (*)(Widget_46D58 *, SurfPtr_46D58 *, s32))self->f98->vtbl[0xA8 / 4])(self->f98, &pk.s2, 3);

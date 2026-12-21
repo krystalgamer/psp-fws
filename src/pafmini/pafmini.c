@@ -3737,7 +3737,7 @@ extern "C" void func_00005D80(s32 a0, s32 a1, s32 a2) {
     func_0000CB00(o, a0, sp0, a2);
     r = ((s32 * (*)(s32, s32 *))func_0000B84C)(a0 + 0x44, &sp0);
     *r = (s32) o;
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(sp0, 0x100004, (s32) func_00005E10, a0);
+    ((paf::PhHandler *)sp0)->SetCallBack(0x100004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00005E10, (void *)a0);
     ((void(*)(s32 *))func_0000CBA8)(o);
 }
 #else
@@ -3784,7 +3784,7 @@ extern "C" void func_000050EC(s32 a0, s32 a1) {
     func_0000A870(sp0, a0 + 0x44, (s32) &a1);
     sp10[0] = 0;
     if (sp0[0] != 0) {
-        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(a1, 0x100004, 0, 0);
+        ((paf::PhHandler *)a1)->SetCallBack(0x100004, 0, 0);
         func_0000CBDC((struct Unk_func_0000CBDC_0 *) *(s32 *) (sp0[0] + 0x10));
         sp20[0] = sp0[0];
         func_0000A8A8(a0 + 0x44, sp20);
@@ -4114,7 +4114,7 @@ extern "C" void func_000086DC(View_86DC *self, void *a1, void *a2, s32 a3, void 
             s32 kind = func_00008918(self, (const char *)str, (Str_8918 *)&s0, (Str_8918 *)&s1);
             if (kind == 1) {
                 s32 cb = func_00009178((paf::View *)self, s1.data);
-                _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_((s32)a2, a5, cb, (s32)a1);
+                ((paf::PhHandler *)a2)->SetCallBack(a5, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))cb, (void *)a1);
             } else if (kind == 2) {
                 PSJSValue v0 = func_00008E78(self, a1);
                 PSJSValue v1 = func_0001ADF8(&self->fE8, (void *)s1.data);
@@ -4127,7 +4127,7 @@ extern "C" void func_000086DC(View_86DC *self, void *a1, void *a2, s32 a3, void 
         s32 val;
         func_0003419C((s32)self->f50, (s32)a6, &val);
         if (val != 0) {
-            _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_((s32)a2, a5, (s32)func_00005518, val);
+            ((paf::PhHandler *)a2)->SetCallBack(a5, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00005518, (void *)val);
         }
         break;
     }
@@ -4135,7 +4135,7 @@ extern "C" void func_000086DC(View_86DC *self, void *a1, void *a2, s32 a3, void 
         s32 val;
         func_0003419C((s32)self->f50, (s32)a6, &val);
         if (val != 0) {
-            _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_((s32)a2, a5, (s32)func_000055A4, val);
+            ((paf::PhHandler *)a2)->SetCallBack(a5, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_000055A4, (void *)val);
         }
         break;
     }

@@ -497,7 +497,7 @@ extern "C" s32 func_0008D5B8(PhListLayout_8D5B8 *self, s32 idx) {
         return -1;
     }
     self->topIdx = idx;
-    _ZN3paf9PhHandler11KillTimerCBEi((int)self, 0x100000A);
+    ((paf::PhHandler *)self)->KillTimerCB(0x100000A);
     self->scrollPos = (float)idx;
     func_000E8714((paf::PhWidget *)self);
     func_0008DF84(self);
@@ -614,7 +614,7 @@ extern "C" void func_0008D798(PhListLayout_8D798 *self, s32 from, s32 to) {
             pos.z = 0.0f;
             pos.w = 1.0f;
             w->SetPos_ontimer(pos, 0);
-            _ZN3paf9PhHandler11KillTimerCBEi((int)w, 0x1000001);
+            ((paf::PhHandler *)w)->KillTimerCB(0x1000001);
             paf::PhWidget *w2 = self->rows[row][j];
             *(u8 *)((char *)w2 + 0x1FE) = 1;
             *(u8 *)((char *)w2 + 0x1FF) = 1;
@@ -799,7 +799,7 @@ extern "C" void func_000E8714(paf::PhWidget *arg0) {
     pos.z = 0.0f;
     pos.w = 1.0f;
     w->SetPos_ontimer(pos, 0);
-    _ZN3paf9PhHandler11KillTimerCBEi((int)w, 0x1000001);
+    ((paf::PhHandler *)w)->KillTimerCB(0x1000001);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_08C8F4", func_000E8714);

@@ -597,7 +597,7 @@ extern "C" s32 func_00071810(paf::PhXmList *, s32, s32);
 
 static inline void setPosNow_XI(paf::PhWidget *w, const vec4 &p) {
     w->SetPos_ontimer(p, 0);
-    _ZN3paf9PhHandler11KillTimerCBEi((int)w, 0x1000001);
+    ((paf::PhHandler *)w)->KillTimerCB(0x1000001);
 }
 
 #define PLACE_INSERTED_ITEM(slot, idx) do { \

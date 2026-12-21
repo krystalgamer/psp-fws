@@ -2971,7 +2971,7 @@ extern "C" s32 func_00016BD8(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc,
             vec4 v;
             v.x = x; v.y = y; v.z = z; v.w = 1.0f;
             _ZN3paf8PhWidget14SetPos_ontimerERK4vec4PS0_(w, v, 0);
-            ((void (*)(paf::PhWidget *, s32))_ZN3paf9PhHandler11KillTimerCBEi)(w, 0x1000001);
+            ((paf::PhHandler *)w)->KillTimerCB(0x1000001);
         }
     }
     ((void (*)(void *, void *))_ZN9PSJSValueaSERKS_)(ret_v, self_v);
@@ -3031,7 +3031,7 @@ extern "C" s32 func_00016E40(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc,
             vec4 v;
             v.x = x; v.y = y; v.z = z; v.w = 1.0f;
             ((void (*)(PSJSWidgetVt *, const vec4 &))w->vt[0x58 / 4])(w, v);
-            ((void (*)(PSJSWidgetVt *, s32))_ZN3paf9PhHandler11KillTimerCBEi)(w, 0x1000004);
+            ((paf::PhHandler *)w)->KillTimerCB(0x1000004);
         }
     }
     ((void (*)(void *, void *))_ZN9PSJSValueaSERKS_)(ret_v, self_v);
@@ -3057,7 +3057,7 @@ extern "C" s32 func_00016F70(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc,
             vec4 v;
             v.x = x; v.y = y; v.z = z; v.w = 1.0f;
             ((void (*)(paf::PhWidget *, const vec4 &))_ZN3paf8PhWidget16SetScale_ontimerERK4vec4)(w, v);
-            ((void (*)(paf::PhWidget *, s32))_ZN3paf9PhHandler11KillTimerCBEi)(w, 0x1000005);
+            ((paf::PhHandler *)w)->KillTimerCB(0x1000005);
         }
     }
     ((void (*)(void *, void *))_ZN9PSJSValueaSERKS_)(ret_v, self_v);
@@ -3086,7 +3086,7 @@ extern "C" s32 func_00017098(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc,
             vec4 v;
             v.x = r; v.y = g; v.z = b; v.w = a;
             ((void (*)(PSJSWidgetVt *, const vec4 &))w->vt[0x50 / 4])(w, v);
-            ((void (*)(PSJSWidgetVt *, s32))_ZN3paf9PhHandler11KillTimerCBEi)(w, 0x1000002);
+            ((paf::PhHandler *)w)->KillTimerCB(0x1000002);
         }
     }
     ((void (*)(void *, void *))_ZN9PSJSValueaSERKS_)(ret_v, self_v);
@@ -3112,7 +3112,7 @@ extern "C" s32 func_000171E4(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc,
             vec4 v;
             v.x = x; v.y = y; v.z = z; v.w = 1.0f;
             _ZN3paf8PhWidget14SetRot_ontimerERK4vec4PS0_i(w, v, 0, 0);
-            ((void (*)(paf::PhWidget *, s32))_ZN3paf9PhHandler11KillTimerCBEi)(w, 0x1000006);
+            ((paf::PhHandler *)w)->KillTimerCB(0x1000006);
         }
     }
     ((void (*)(void *, void *))_ZN9PSJSValueaSERKS_)(ret_v, self_v);

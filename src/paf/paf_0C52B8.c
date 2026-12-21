@@ -748,7 +748,7 @@ int paf::PhHandler::HandleSystemEvent(paf::PhEvent* cxxp1) {
     void *arg1 = (void *) cxxp1;
     u32 temp_a0;
 
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE((s32) self, 0x20000, (s32) arg1);
+    ((paf::PhHandler *)self)->DoCallBack(0x20000, (paf::PhEvent *)arg1);
     temp_a0 = M2C_FIELD(arg1, u32 *, 4);
     if ((temp_a0 >> 0x10) & 1) {
         M2C_FIELD(arg1, u32 *, 4) = (u32) ((temp_a0 & 0xFFF0FFFF) | 0x20000);

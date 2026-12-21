@@ -68,7 +68,6 @@ vec4 func_0007BBD4(PhMenuList100 *self);
 s32 func_00078D54(PhMenuList100 *self, s32 a1, s32 a2, s32 a3);
 void func_000796DC(PhMenuList100 *self, s32 a1, s32 a2);
 void func_0007BACC(PhMenuList100 *self, s32 idx, vec4 col);
-s32 _ZN3paf9PhHandler9IsTimerCBEi(void *self, s32 id);
 }
 
 #if FW_VERSION == 100
@@ -566,11 +565,11 @@ struct LblV_6443C {
 
     void SetPos(const vec4 &p, void *parent) {
         _ZN3paf8PhWidget14SetPos_ontimerERK4vec4PS0_(this, p, parent);
-        ((s32 (*)(void *, s32))_ZN3paf9PhHandler11KillTimerCBEi)(this, 0x01000001);
+        ((paf::PhHandler *)this)->KillTimerCB(0x01000001);
     }
     void SetColor(const vec4 &c) {
         v20(c);
-        ((s32 (*)(void *, s32))_ZN3paf9PhHandler11KillTimerCBEi)(this, 0x01000002);
+        ((paf::PhHandler *)this)->KillTimerCB(0x01000002);
     }
 };
 
