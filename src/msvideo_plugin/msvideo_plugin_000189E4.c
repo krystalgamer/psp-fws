@@ -1073,10 +1073,6 @@ struct SurfRC1A384 {
     }
 };
 
-extern "C" void _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
-    void *, void *, int, int, ImageMode, ImageOrder, bool, int);
-extern "C" s32 _ZNK3paf11SurfaceBase13PixelsToBytesEi(const void *, int);
-extern "C" s32 _ZN3paf7Surface4CopyEiPKv10ImageOrderi(void *, int, const void *, ImageOrder, int);
 struct Img200C0;
 extern "C" void func_000200C0(void *, void **, Img200C0 *);
 
@@ -1087,8 +1083,8 @@ extern "C" SurfRC1A384 func_0001A384(void *view, Image1A384 *img) {
         Surf1A384 *surf = (Surf1A384 *) ::operator new(0x78);
         const Info1A384 *info = &img->info2C;
         Ext1A384 ext = info->ext;
-        _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi(
-            surf, pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 1, false, 1);
+        new (surf) paf::Surface(
+            (paf::SurfacePool *)pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 1, false, 1);
         res = surf;
 
         Surf1A384 *s = res.ptr;
@@ -1101,8 +1097,8 @@ extern "C" SurfRC1A384 func_0001A384(void *view, Image1A384 *img) {
         }
         paf::Image::ImageBuffer ibuf = ((paf::Image *)img)->ToBuffer(true);
         ImageOrder order = info->order;
-        s32 pitch = _ZNK3paf11SurfaceBase13PixelsToBytesEi(res.ptr, img->GetSize().w);
-        _ZN3paf7Surface4CopyEiPKv10ImageOrderi(s, 0, ibuf.ptr, order, pitch);
+        s32 pitch = ((paf::SurfaceBase *)res.ptr)->PixelsToBytes(img->GetSize().w);
+        ((paf::Surface *)s)->Copy(0, ibuf.ptr, order, pitch);
 
         if (__builtin_expect(info->mode >= 4 && info->mode <= 7, 0)) {
             SurfRC1A384 copy(res);
@@ -1122,11 +1118,6 @@ struct Img200C0 {
     u8 pad0[0x7C];
     s32 mode;
 };
-extern "C" void _ZN3paf12SurfaceRCPtrI11Rc_000202B8EC1EPS1_(void *, void *);
-extern "C" void _ZN3paf12SurfaceRCPtrI11Rc_000202B8EaSEPS1_(void *, void *);
-extern "C" void _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(void *, void *, s32, s32);
-extern "C" void _ZN3paf11SurfaceCLUT4CopyEPv(void *, void *);
-extern "C" void _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE(void *, void *);
 
 struct Rc200C0 {
     virtual void v0();
@@ -1135,7 +1126,7 @@ struct Rc200C0 {
 };
 struct RCPtr200C0 {
     Rc200C0 *p;
-    RCPtr200C0(Rc200C0 *x) { _ZN3paf12SurfaceRCPtrI11Rc_000202B8EC1EPS1_(this, x); }
+    RCPtr200C0(Rc200C0 *x) { new (this) paf::SurfaceRCPtr<Rc_000202B8>((Rc_000202B8 *)x); }
     ~RCPtr200C0() {
         if (p != 0) {
             if (--p->ref <= 0) {
@@ -1143,7 +1134,7 @@ struct RCPtr200C0 {
             }
         }
     }
-    void operator=(Rc200C0 *x) { _ZN3paf12SurfaceRCPtrI11Rc_000202B8EaSEPS1_(this, x); }
+    void operator=(Rc200C0 *x) { *(paf::SurfaceRCPtr<Rc_000202B8> *)this = (Rc_000202B8 *)x; }
 };
 
 extern "C" void func_000200C0(void *pool, void **surfPtr, Img200C0 *img) {
@@ -1155,21 +1146,21 @@ extern "C" void func_000200C0(void *pool, void **surfPtr, Img200C0 *img) {
     case 1:
     case 2: {
         Rc200C0 *c = (Rc200C0 *)operator new(0x28);
-        _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(c, pool, img->mode, buf.size >> 1);
+        new (c) paf::SurfaceCLUT((paf::SurfacePool *)pool, (ImageMode)img->mode, buf.size >> 1);
         clut = c;
         break;
     }
     case 3: {
         Rc200C0 *c = (Rc200C0 *)operator new(0x28);
-        _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei(c, pool, img->mode, buf.size >> 2);
+        new (c) paf::SurfaceCLUT((paf::SurfacePool *)pool, (ImageMode)img->mode, buf.size >> 2);
         clut = c;
         break;
     }
     }
     if (clut.p != 0) {
-        _ZN3paf11SurfaceCLUT4CopyEPv(clut.p, buf.ptr);
+        ((paf::SurfaceCLUT *)clut.p)->Copy(buf.ptr);
     }
-    _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE(*surfPtr, &clut);
+    ((paf::Surface *)*surfPtr)->AttachCLUT(*(const paf::SurfaceRCPtr<paf::SurfaceCLUT> *)&clut);
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000200C0);
@@ -1464,7 +1455,6 @@ Arr_000208C0::~Arr_000208C0() {
 
 #if FW_VERSION == 100
 extern char D_00048360[];
-extern "C" void _ZN3paf7SurfaceC1Eii9ImageMode10ImageOrderbiPvi(void *, s32, s32, s32, s32, bool, s32, void *, s32);
 struct Obj1B7A4;
 extern "C" s32 func_0001B7A4(Obj1B7A4 *);
 extern "C" void sceMpegBaseCscInit(s32);
@@ -1517,7 +1507,7 @@ static inline __attribute__((always_inline)) void init_1AD68(Obj1AD68 *self, s32
     func_00002868(&self->rc4D8, 0);
     func_0001B7A4((Obj1B7A4 *)self);
     void *surf = operator new(0x78);
-    _ZN3paf7SurfaceC1Eii9ImageMode10ImageOrderbiPvi(surf, 0x200, 0xF0, 3, 1, false, 1, 0, 0);
+    new (surf) paf::Surface(0x200, 0xF0, (ImageMode)3, (ImageOrder)1, false, 1, 0, 0);
     func_0000E7B0((s32)&self->rc4CC, (s32)surf);
     sceMpegBaseCscInit(0x200);
 }
