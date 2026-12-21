@@ -2436,7 +2436,7 @@ void func_000D9D0C(s16 a0) {
 INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000D9D0C);
 #endif
 
-extern void func_000AF820(s32, s32, s32);
+extern void func_000AF820(s32, u8 *, u8 *);
 extern void func_000D9F9C();
 
 void func_000D9F9C() {
