@@ -10492,7 +10492,11 @@ s32 func_001247E4(s32 arg0);
 s32 func_00124804(void);
 s32 func_0012480C(struct Unk_func_0012480C_0 *arg0);
 s32 func_00124828(s32 arg0);
+#if FW_VERSION == 100
+s32 func_00124830(char *, char *);
+#else
 M2C_UNK func_00124830(s32);
+#endif
 s32 func_00124B74(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00124BD8(void);
 s32 func_00124BE0(struct Unk_func_00124BE0_0 *arg0);

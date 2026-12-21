@@ -7459,7 +7459,11 @@ M2C_UNK func_00095890(M2C_UNK, s32, M2C_UNK, M2C_UNK);
 M2C_UNK func_00095974(M2C_UNK, s32, M2C_UNK, M2C_UNK);
 M2C_UNK func_00095A28(M2C_UNK, s32, M2C_UNK, M2C_UNK);
 s32 func_00095D98(struct Unk_func_00095D98_0 *arg0);
+#if FW_VERSION == 100
+s32 func_00095DE8(void **);
+#else
 M2C_UNK func_00095DE8(s32);
+#endif
 s32 func_00095E08(void **arg0);
 s32 func_00095E5C(void);
 s32 func_00095E64(void);
@@ -8298,7 +8302,11 @@ s32 sceCccDecodeUTF16(const u16 **str);
 s32 sceCccDecodeUTF8(const u8 **str);
 u32 sceCccIsValidUCS4(s32 arg0);
 #ifdef __cplusplus
+#if FW_VERSION == 100
+void sceCccSetCTable(s32 a, s32 b);
+#else
 M2C_UNK sceCccSetCTable(...);
+#endif
 #endif
 #ifdef __cplusplus
 #if FW_VERSION == 100
@@ -9734,7 +9742,11 @@ void *func_000EA2F4(void *, u32, u32);
 extern void func_000EA2F4(void);
 #endif
 extern void func_000A49CC(char *);
+#if FW_VERSION == 100
+extern void *func_0008B328(void *);
+#else
 extern void func_0008B328(void);
+#endif
 extern void sce_paf_private_snprintf(void);
 extern void func_000509A0(void *, void *);
 extern void func_00050A30(void *);

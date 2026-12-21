@@ -200,7 +200,7 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5184);
 
 #if FW_VERSION == 100
 extern "C" void sceGuDrawBuffer(s32, s32, s32);
-extern "C" s32 func_000C61B4(s32 *) __asm__("func_000C61B4");
+extern "C" s32 func_000C61B4(s32 *);
 extern "C" s32 func_000C52C8(s32 *self);
 s32 func_000C52C8(s32 *self) {
     s32 p = self[0x18];
@@ -579,7 +579,56 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_0011FECC);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+struct SemaLockC5EC0 {
+    s32 *p;
+    SemaLockC5EC0(s32 *s) : p(s) { sceKernelWaitSema(*p, 1, 0); }
+    ~SemaLockC5EC0() { sceKernelSignalSema(*p, 1); }
+};
+struct FreeNodeC5EC0 { u32 pad0; FreeNodeC5EC0 *prev; FreeNodeC5EC0 *next; u32 size; };
+struct AllocC5EC0 { u32 align; u32 pad4; FreeNodeC5EC0 head; s32 sema; };
+extern "C" s32 func_000C5EC0(s32 self_, s32 align_, s32 size_) {
+    AllocC5EC0 *self = (AllocC5EC0 *)self_;
+    SemaLockC5EC0 lock(&self->sema);
+    if ((u32)size_ == 0) return 0;
+    u32 minAlign = self->align;
+    FreeNodeC5EC0 *p = self->head.next;
+    size_ = ((u32)size_ + minAlign - 1) & -minAlign;
+    if ((u32)align_ < minAlign) align_ = minAlign;
+    FreeNodeC5EC0 *head = &self->head;
+    u32 mask = -(u32)align_;
+    for (; p != head; p = p->next) {
+        if (p->size >= (u32)size_) {
+            FreeNodeC5EC0 *aligned = (FreeNodeC5EC0 *)(((u32)p + (u32)align_ - 1) & mask);
+            u32 pad = (u32)(aligned - p);
+            if (p->size >= (u32)size_ + pad) {
+                if (pad == 0) {
+                    if (p->size > (u32)size_) {
+                        FreeNodeC5EC0 *rem = (FreeNodeC5EC0 *)((u8 *)p + (u32)size_);
+                        rem->prev = p->prev; rem->next = p->next;
+                        p->prev->next = rem; p->next->prev = rem;
+                        rem->size = p->size - (u32)size_;
+                    } else {
+                        p->prev->next = p->next; p->next->prev = p->prev;
+                    }
+                } else {
+                    if (p->size > (u32)size_ + pad) {
+                        FreeNodeC5EC0 *rem = (FreeNodeC5EC0 *)((u8 *)aligned + (u32)size_);
+                        rem->next = p->next; rem->prev = p;
+                        rem->size = p->size - ((u32)size_ + pad);
+                        p->next->prev = rem; p->next = rem;
+                    }
+                    p->size = pad;
+                }
+                return (s32)aligned;
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5EC0);
+#endif
 
 #if FW_VERSION == 100
 struct FreeNodeC6034 {
@@ -662,8 +711,7 @@ s32 paf::SurfaceBase::PixelsToBytes(int cxxp1) const {
 #if FW_VERSION < 282
 #if FW_VERSION == 100
 extern s32 D_00138CA4[];
-s32 func_000C61B4(u8 *p) __asm__("func_000C61B4");
-s32 func_000C61B4(u8 *p) { u32 i = *(u32 *) (p + 8); if (i < 8) return D_00138CA4[i]; return -1; }
+extern "C" s32 func_000C61B4(s32 *p) { u32 i = *(u32 *) ((u8 *) p + 8); if (i < 8) return D_00138CA4[i]; return -1; }
 #else
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C61B4);
 #endif
@@ -864,19 +912,19 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_0011EEFC);
 extern char D_001A7D98[];
 extern s32 D_001A7DA4;
 extern char D_0019D3A4[];
-extern "C" void x0011EF90a(void *, void *) __asm__("func_0011F1F0");
-extern "C" void x0011EF90b(void *) __asm__("func_0011F22C");
+extern "C" void func_0011F1F0(void *);
+extern "C" void func_0011F22C(void **);
 extern "C" s32 sceKernelDeleteSema(s32);
 extern "C" void func_0011EF90(u32 a, u32 b);
 extern "C" void func_0011EF90(u32 a, u32 b) {
     char t[16];
     if (b == 0xFFFF && a == 1) {
-        x0011EF90a(D_001A7D98, t);
+        ((void (*)(void *, void *))func_0011F1F0)(D_001A7D98, t);
         D_001A7DA4 = ((s32(*)(const char *,s32,s32,s32,s32))sceKernelCreateSema)(D_0019D3A4, 0x100, 1, 1, 0);
     }
     if (b == 0xFFFF && a == 0) {
         sceKernelDeleteSema(D_001A7DA4);
-        x0011EF90b(D_001A7D98);
+        func_0011F22C((void **)D_001A7D98);
     }
 }
 #else
@@ -969,7 +1017,6 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_0011F1F0);
 #endif
 
 #if FW_VERSION == 100
-s32 a_sce_paf_private_free2(...) __asm__("sce_paf_private_free2");
 extern "C" void func_0011F22C(void **arg0) {
     void *temp_s0;
     void *var_a0;
@@ -980,12 +1027,12 @@ extern "C" void func_0011F22C(void **arg0) {
     if (var_v0 != var_a0) {
         do {
             temp_s0 = M2C_FIELD(var_v0, void **, 4);
-            a_sce_paf_private_free2(var_v0);
+            sce_paf_private_free2(var_v0);
             var_a0 = *arg0;
             var_v0 = temp_s0;
         } while (temp_s0 != var_a0);
     }
-    a_sce_paf_private_free2(var_a0);
+    sce_paf_private_free2(var_a0);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_11E928", func_0011F22C);

@@ -1065,12 +1065,13 @@ s32 func_000935E4(struct Unk_func_000935E4_0 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" void g_00093604(int, int, int, int *, int, int) __asm__("func_00095E30");
+struct V_00095E30;
+extern "C" int func_00095E30(V_00095E30 **, int, int, int, int, int);
 extern "C" void func_00093604(int *p, int a, int b, int c, int d);
 
 extern "C" void func_00093604(int *p, int a, int b, int c, int d) {
     int t;
-    g_00093604(p[0x78 / 4], a, b, &t, c, d);
+    ((void (*)(int, int, int, int *, int, int))func_00095E30)(p[0x78 / 4], a, b, &t, c, d);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00093604);
@@ -1780,9 +1781,8 @@ s32 func_00095D98(struct Unk_func_00095D98_0 *arg0) {
 }
 
 #if FW_VERSION == 100
-extern "C" void c_00095DE8(void *) __asm__("func_00095FD4");
-extern "C" s32 func_00095DE8_s92(void **p) __asm__("func_00095DE8");
-extern "C" s32 func_00095DE8_s92(void **p) { c_00095DE8(p[0]); return 0; }
+extern "C" s32 func_00095FD4(u8 *);
+extern "C" s32 func_00095DE8(void **p) { func_00095FD4((u8 *)p[0]); return 0; }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00095DE8);
 #endif
@@ -1879,13 +1879,13 @@ s32 func_00095FCC(void) {
 
 #if FW_VERSION == 100
 struct X95FD4Ev { u16 type; u16 s; s32 a; s32 b; };
-extern "C" s32 x95fd4pop(void *, X95FD4Ev *) __asm__("func_0009621C");
+extern "C" s32 func_0009621C(s32 *, s32 *);
 
 extern "C" s32 func_00095FD4(u8 *self) {
     s32 i, r;
     X95FD4Ev raw, ev;
     for (i = 0; i < 100; i++) {
-        r = x95fd4pop(self + 0x100, &raw);
+        r = func_0009621C((s32 *)(self + 0x100), (s32 *)&raw);
         if (r != 0) break;
         ev = raw;
         switch (ev.type) {

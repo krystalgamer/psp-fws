@@ -1825,9 +1825,9 @@ s32 func_0012441C(struct Unk_func_0012441C_0 *arg0) {
 }
 
 #if FW_VERSION == 100
-void func_00124658(void *) __asm__("func_00124658");
+extern "C" s32 func_00124658(u8 *);
 extern "C" s32 func_0012446C(void **p);
-s32 func_0012446C(void **p) { func_00124658(*p); return 0; }
+s32 func_0012446C(void **p) { func_00124658((u8 *)*p); return 0; }
 #else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_0012446C);
 #endif
@@ -1928,12 +1928,12 @@ s32 func_00124650(void) {
 
 #if FW_VERSION == 100
 struct X24658Ev { u16 type; u16 s; s32 a; s32 b; };
-extern "C" s32 x24658pop(void *, X24658Ev *) __asm__("func_001248A0");
+extern "C" s32 func_001248A0(s32 *, s32 *);
 extern "C" s32 func_00124658(u8 *self) {
     s32 i, r;
     X24658Ev raw, ev;
     for (i = 0; i < 100; i++) {
-        r = x24658pop(self + 0x100, &raw);
+        r = func_001248A0((s32 *)(self + 0x100), (s32 *)&raw);
         if (r != 0) break;
         ev = raw;
         switch (ev.type) {
@@ -2006,7 +2006,7 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00124658);
 #endif
 
 s32 func_001247E4(s32 arg0) {
-    func_00124830(arg0 + 0x100);
+    ((s32 (*)(s32))func_00124830)(arg0 + 0x100);
     return 0;
 }
 
@@ -2027,8 +2027,7 @@ s32 func_00124828(s32 arg0) {
 }
 
 #if FW_VERSION == 100
-s32 h124830(char *arg0, char *arg1) __asm__("func_00124830");
-s32 h124830(char *arg0, char *arg1) {
+extern "C" s32 func_00124830(char *arg0, char *arg1) {
     s32 a = *(s32 *)(arg0 + 0x608);
     s32 b = *(s32 *)(arg0 + 0x60C);
     s32 r = 2;

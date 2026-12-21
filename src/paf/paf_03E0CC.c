@@ -1475,24 +1475,24 @@ void func_000524AC(struct Unk_func_000524AC_0 *arg0) {
 }
 
 struct S08_000524D8 { unsigned char b; char p[0x13]; int a; int c; int d; };
-extern "C" void g2_524D8(S08_000524D8 *, int, int) __asm__("func_00052930");
+struct S0_1E64C;
+extern "C" s32 func_00052930(S0_1E64C *, int, int);
 extern "C" void func_000524D8(S08_000524D8 *o, int x, int y);
 
 extern "C" void func_000524D8(S08_000524D8 *o, int x, int y) {
     int *q = &o->a;
     q[2] = 0; o->a = 0; q[1] = 0;
     ((void(*)(S08_000524D8 *,int))func_000523A0)(o, x);
-    if (__builtin_expect(!o->b, 0)) g2_524D8(o, x, y);
+    if (__builtin_expect(!o->b, 0)) ((void(*)(S08_000524D8 *,int,int))func_00052930)(o, x, y);
 }
 
-extern "C" void g2_52548(S08_00052548 *, int, int) __asm__("func_00052930");
 extern "C" void func_00052548(S08_00052548 *o, int x, int y);
 
 extern "C" void func_00052548(S08_00052548 *o, int x, int y) {
     int *q = &o->a;
     q[2] = 0; o->a = 0; q[1] = 0;
     ((void(*)(S08_00052548 *,int))func_000523A0)(o, x);
-    if (__builtin_expect(!o->b, 0)) g2_52548(o, x, y);
+    if (__builtin_expect(!o->b, 0)) ((void(*)(S08_00052548 *,int,int))func_00052930)(o, x, y);
 }
 
 struct S08_00040E20 { unsigned char b; char p[0x13]; int a; int c; int d; };
