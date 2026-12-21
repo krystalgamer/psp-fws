@@ -30,22 +30,16 @@ extern Slot6Obj *D_00061E04;
 
 #if FW_VERSION == 100
 extern "C" void _ZN14MuBuf_00001290D1Ev(void *);
-struct ViewArg2048 {
-    s32 w0, w4;
-    s32 buf[4];
-    ~ViewArg2048() { _ZN14MuBuf_00001290D1Ev(buf); }
-};
-extern "C" ViewArg2048 _ZNK3paf4View6GetArgEPKc(void *, const char *);
-extern "C" s32 _ZNK3paf4View8ArgumentcviEv(const ViewArg2048 *);
 extern "C" s32 func_00002840(s32);
 extern "C" char D_0005B8AC[];
 extern "C" const char D_00002048[];
 
 extern "C" void func_00002048() {
-    _ZN3paf4View8PageOpenEPKcii((s32)D_00061DFC, (M2C_UNK *)"music_page_background", 0, 0);
-    _ZN3paf4View8PageOpenEPKcii((s32)D_00061DFC, (M2C_UNK *)D_0005B8AC, 0, 0);
-    ViewArg2048 arg = _ZNK3paf4View6GetArgEPKc((void *)D_00061DFC, D_00002048);
-    func_00002840(_ZNK3paf4View8ArgumentcviEv(&arg));
+    ((paf::View *)D_00061DFC)->PageOpen("music_page_background", 0, 0);
+    ((paf::View *)D_00061DFC)->PageOpen(D_0005B8AC, 0, 0);
+    paf::View::Argument arg = ((paf::View *)D_00061DFC)->GetArg(D_00002048);
+    func_00002840((int)arg);
+    _ZN14MuBuf_00001290D1Ev(arg.str);
 }
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B8AC);
@@ -1573,7 +1567,7 @@ extern "C" void func_000068D4(paf::PhWidget *arg0, Ev68D4 *arg1, s32 arg2) {
                 }
             }
             D_00061E08->fn18(0xB);
-            _ZN3paf4View8PageOpenEPKcii(D_00061DFC, (M2C_UNK *)D_0005BF18, 0, 0);
+            ((paf::View *)D_00061DFC)->PageOpen(D_0005BF18, 0, 0);
             ((paf::View *)D_00061DFC)->PageActivate(D_0005BF18);
             return;
         }
@@ -1635,7 +1629,7 @@ extern "C" void func_000068D4(paf::PhWidget *arg0, Ev68D4 *arg1, s32 arg2) {
             }
             ((paf::PhXmList *)(list))->IconMove(D_00061E18, vec4(-80.0f, 85.0f, 0.0f, 1.0f), 200.0f, 0.0f, true);
             D_00061E08->fn18(0xB);
-            _ZN3paf4View8PageOpenEPKcii(D_00061DFC, (M2C_UNK *)pageName, 0, 0);
+            ((paf::View *)D_00061DFC)->PageOpen(pageName, 0, 0);
             ((paf::View *)D_00061DFC)->PageActivate(pageName);
         }
     }
@@ -1846,7 +1840,6 @@ struct Wgt77B4 {
 
 extern "C" {
 void func_00007D04();
-void *_ZNK3paf4View10GetTopPageEv(paf::View *);
 void _ZN3vsh25ShowButtonNavigation_BackEb(bool);
 }
 
@@ -1858,7 +1851,7 @@ extern "C" void func_000077B4(paf::PhWidget *wgt, Ev77B4 *ev, void *arg2) {
     wgt->SetTimeout(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000B2E0, arg2);
     ((Wgt77B4 *) wgt)->SetAnim(0x1000003, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f);
     Item77B4 *item = (Item77B4 *) func_00016850(D_00061E34, D_00061E14, D_00061E18);
-    ((paf::View *) D_00061DFC)->PageActivate(_ZNK3paf4View10GetTopPageEv((paf::View *) D_00061DFC));
+    ((paf::View *) D_00061DFC)->PageActivate((void *) ((paf::View *) D_00061DFC)->GetTopPage());
     vsh::OptionMenu::Show();
     func_0000314C((s32) D_0005B8AC, D_000613D0);
     paf::PhXmList *list = WIDGET_CAST_68D4(paf::PhXmList, ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 + 1));
@@ -2233,7 +2226,6 @@ extern "C" {
 extern const char D_0005BF18[];
 extern const char D_000021F4[];
 void func_00007D04(void);
-void _ZN3paf4View12PageActivateEPv(paf::View *, void *);
 void _ZN3vsh10OptionMenu4ShowEv(void);
 s32 func_00013EA0(s32);
 void func_0000166C(void *);
@@ -2261,7 +2253,7 @@ extern "C" void func_000082F8(s32 arg0, paf::PhWidget *arg1) {
         arg1->SetTimeout(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0000B2E0, ((paf::View *)D_00061DFC)->GetPage(D_0005BF18));
         ((paf::PhWidget *)arg1->FindChild(D_0005BF50, 0))->SetAnim(0x1000003, 200.0f, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
         s32 item = func_00016850(D_00061E34, D_00061E14, D_00061E18);
-        _ZN3paf4View12PageActivateEPv((paf::View *)D_00061DFC, ((paf::View *)D_00061DFC)->GetTopPage());
+        ((paf::View *)D_00061DFC)->PageActivate((void *)((paf::View *)D_00061DFC)->GetTopPage());
         _ZN3vsh10OptionMenu4ShowEv();
         func_0000314C((s32)D_0005B8AC, D_000613D0);
         paf::PhXmList *list = WCAST_82F8(paf::PhXmList, ((paf::PhWidget *)D_00061E44)->GetChild(D_000613D0 + 1));
@@ -2302,8 +2294,6 @@ extern const char D_0005BF18[];
 void func_0000B7E8(s32);
 void func_0000B3CC(void);
 s32 func_000166C4(s32, s32);
-void *_ZNK3paf4View7GetPageEPKc(paf::View *, const char *);
-void *_ZNK3paf4View10GetTopPageEv(paf::View *);
 void _ZN3vsh10OptionMenu4ShowEv(void);
 void _ZN3vsh25ShowButtonNavigation_BackEb(bool);
 }
@@ -2313,8 +2303,8 @@ extern "C" void func_00008698(s32 result, paf::PhWidget *w) {
             func_0000B7E8(func_00014020((void *) D_00061E14));
         } else {
             w->SetTimeout(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000B2E0,
-                          _ZNK3paf4View7GetPageEPKc((paf::View *) D_00061DFC, D_0005BF18));
-            ((paf::View *) D_00061DFC)->PageActivate(_ZNK3paf4View10GetTopPageEv((paf::View *) D_00061DFC));
+                          (void *) ((paf::View *) D_00061DFC)->GetPage(D_0005BF18));
+            ((paf::View *) D_00061DFC)->PageActivate((void *) ((paf::View *) D_00061DFC)->GetTopPage());
             _ZN3vsh10OptionMenu4ShowEv();
             func_0000314C((s32) D_0005B8AC, D_000613D0);
             paf::PhXmList *list = WIDGET_CAST_8698(paf::PhXmList, ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 + 1));
@@ -2347,12 +2337,12 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00008698);
 #if FW_VERSION == 100
 extern "C" void func_000088B8(s32 code, paf::PhWidget *wgt) {
     if (code == -1) {
-        void *page = _ZNK3paf4View7GetPageEPKc((paf::View *) D_00061DFC, D_0005BF18);
+        void *page = (void *) ((paf::View *) D_00061DFC)->GetPage(D_0005BF18);
         wgt->SetTimeout(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000B2E0, page);
         Wgt77B4 *child = (Wgt77B4 *) wgt->FindChild(D_0005BF50, 0);
         child->SetAnim(0x1000003, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f);
         s32 item = func_00016850(D_00061E34, D_00061E14, D_00061E18);
-        ((paf::View *) D_00061DFC)->PageActivate(_ZNK3paf4View10GetTopPageEv((paf::View *) D_00061DFC));
+        ((paf::View *) D_00061DFC)->PageActivate((void *) ((paf::View *) D_00061DFC)->GetTopPage());
         vsh::OptionMenu::Show();
         func_0000314C((s32) D_0005B8AC, D_000613D0);
         paf::PhXmList *list = WIDGET_CAST_8698(paf::PhXmList, ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 + 1));
@@ -2667,7 +2657,7 @@ extern "C" void func_000091C0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
     ((WgtVirt91C0 *)obj)->v84(1, 0x25, col);
     ((WgtVirt91C0 *)obj)->v84(1, 0x26, col);
 
-    _ZN3paf4View8PageOpenEPKcii(D_00061DFC, (M2C_UNK *)&D_0005C15C, 0, 0);
+    ((paf::View *)D_00061DFC)->PageOpen((const char *)&D_0005C15C, 0, 0);
 }
 #else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000091C0);
@@ -3416,11 +3406,10 @@ void func_0000B3C0(void) {
 #if FW_VERSION == 100
 extern "C" {
 extern s32 D_00061358;
-void *_ZNK3paf4View8PageRootEPv(paf::View *, void *);
 void _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_(paf::View *, const char *, const char *);
 }
 extern "C" void func_0000B3CC(void) {
-    paf::PhWidget *root = (paf::PhWidget *) _ZNK3paf4View8PageRootEPv((paf::View *) D_00061DFC, _ZNK3paf4View10GetTopPageEv((paf::View *) D_00061DFC));
+    paf::PhWidget *root = (paf::PhWidget *) ((paf::View *) D_00061DFC)->PageRoot((void *) ((paf::View *) D_00061DFC)->GetTopPage());
     _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_((paf::View *) D_00061DFC, root->name, D_0005B8AC);
     paf::PhXmList *list = WIDGET_CAST_8698(paf::PhXmList, ((paf::PhWidget *) D_00061E44)->GetChild(D_000613D0 + 1));
     ((paf::PhXmList *)(list))->FocusIn(0.0f);
@@ -3537,12 +3526,12 @@ extern "C" void func_0000B7E8(s32 arg0) {
         func_000046B8();
         func_00006764();
         func_000063C4();
-        void *top = _ZNK3paf4View10GetTopPageEv((paf::View *) D_00061DFC);
-        paf::PhWidget *root = (paf::PhWidget *) _ZNK3paf4View8PageRootEPv((paf::View *) D_00061DFC, top);
+        void *top = (void *) ((paf::View *) D_00061DFC)->GetTopPage();
+        paf::PhWidget *root = (paf::PhWidget *) ((paf::View *) D_00061DFC)->PageRoot(top);
         if ((paf::PhWidget *) D_00061E44 != root) {
             _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_((paf::View *) D_00061DFC, root->name, NULL);
             void *p1c8 = *(void **) ((u8 *) D_00061DFC + 0x1C8);
-            paf::PhWidget *r2 = (paf::PhWidget *) _ZNK3paf4View8PageRootEPv((paf::View *) D_00061DFC, p1c8);
+            paf::PhWidget *r2 = (paf::PhWidget *) ((paf::View *) D_00061DFC)->PageRoot(p1c8);
             if (root != r2) {
                 r2->SetTimeout(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *)) func_0000B2E0, p1c8);
                 r2->SetAnim(0x1000003, 200.0f, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
@@ -4611,7 +4600,7 @@ extern "C" void func_000101A8(void) {
     ((Ops101A8 *)D_00061E08)->fn18(0xB);
     ((Ops101A8 *)D_00061E08)->fn20(2, 1, 99.9f);
     ((Ops101A8 *)D_00061E08)->fn20(2, 0, 99.9f);
-    _ZN3paf4View8PageOpenEPKcii(D_00061DFC, (M2C_UNK *)&D_0005C2B8, 0, 0);
+    ((paf::View *)D_00061DFC)->PageOpen((const char *)&D_0005C2B8, 0, 0);
     ((paf::View *)D_00061DFC)->PageActivate((const char *)&D_0005C2B8);
     paf::PhWidget *panel = ((paf::PhWidget *)D_00061E48)->FindChild((const char *)D_0005C0C4, 0);
     panel->SetAnim(0x1000003, 200.0f, 200.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
