@@ -1848,10 +1848,13 @@ INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_0005AFB0);
 INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_0005B034);
 #endif
 
-extern "C" void func_0005B0B8(char *self);
+class Class_00105508 : public paf::PhWidget {
+public:
+    virtual ~Class_00105508();
+};
 
-extern "C" void func_0005B0B8(char *self) {
-    *(char **)self = D_00105508;
+Class_00105508::~Class_00105508() {
+    char *self = (char *) this;
     void **p = (void **)(self + 0x35C);
     for (s32 i = 9; i >= 0; i--) {
         func_00049968(*p);
@@ -1859,36 +1862,6 @@ extern "C" void func_0005B0B8(char *self) {
     }
     func_00049968(*(void **)(self + 0x384));
     *(char **)(self + 0x348) = ((char*)&D_000D1930);
-    _ZN3paf8PhWidgetD2Ev((s32)self);
-}
-
-extern "C" void func_0005B154(char *self);
-
-extern "C" void func_0005B154(char *self) {
-    *(char **)self = D_00105508;
-    void **p = (void **)(self + 0x35C);
-    for (s32 i = 9; i >= 0; i--) {
-        func_00049968(*p);
-        p++;
-    }
-    func_00049968(*(void **)(self + 0x384));
-    *(char **)(self + 0x348) = ((char*)&D_000D1930);
-    _ZN3paf8PhWidgetD2Ev((s32)self);
-}
-
-extern "C" void func_0005B1F0(char *self);
-
-extern "C" void func_0005B1F0(char *self) {
-    *(char **)self = D_00105508;
-    void **p = (void **)(self + 0x35C);
-    for (s32 i = 9; i >= 0; i--) {
-        func_00049968(*p);
-        p++;
-    }
-    func_00049968(*(void **)(self + 0x384));
-    *(char **)(self + 0x348) = ((char*)&D_000D1930);
-    _ZN3paf8PhWidgetD2Ev((s32)self);
-    ::operator delete((void *)(self));
 }
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_705E0", D_000D8450);
