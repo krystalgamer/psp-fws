@@ -1221,8 +1221,8 @@ extern "C" s32 func_000CB458(Self_CB458 *self) {
 INCLUDE_ASM("nonmatchings/paf_100_6FE18", func_000CB458);
 #endif
 
-void func_000CB824(s32 arg0) {
-    func_000CC8B0(arg0 + 0xAC);
+void func_000CB824(s32 arg0, s32 arg1) {
+    func_000CC8B0(arg0 + 0xAC, arg1);
     func_000C9B0C(arg0);
 }
 
@@ -1869,4 +1869,5 @@ void func_000CCB88(N88 **p) {
     }
     sce_paf_private_free2(h);
 }
+#endif
 

@@ -1517,7 +1517,6 @@ extern "C" void func_000F9F74(void *self_p, float arg1) {
 #else
 INCLUDE_ASM("nonmatchings/paf_100_PhXmList", func_000F9F74);
 #endif
-#endif
 
 
 #if FW_VERSION == 100
@@ -2251,3 +2250,4 @@ extern "C" s32 func_000FBE1C(void *self, int type, int idx, void *ev) {
     }
     return 0;
 }
+#endif

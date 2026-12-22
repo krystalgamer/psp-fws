@@ -42,7 +42,11 @@ void paf::PhModel::GetTexturePalette(paf::SurfaceRCPtr<paf::Surface>& cxxp1, int
 
 void paf::PhModel::SetModel(void* cxxp1, int cxxp2) {
     struct Unk_scePaf_E15A64EA_0 *arg0 = (struct Unk_scePaf_E15A64EA_0 *) this;
+#if FW_VERSION == 100
+    func_00103008((char *) arg0->unk1E8, (s32) cxxp1);
+#else
     func_00103008(arg0->unk1E8);
+#endif
 }
 
 void func_000EBDD4(struct Unk_func_000EBDD4_0 *arg0) {
@@ -56,7 +60,11 @@ void paf::PhModel::GetMotionCount() const {
 
 void paf::PhModel::SetCurrentMotion(int cxxp1, float cxxp2) {
     struct Unk_scePaf_6A772BF7_0 *arg0 = (struct Unk_scePaf_6A772BF7_0 *) this;
+#if FW_VERSION == 100
+    func_001030B0((char *) arg0->unk1E8, (void *) cxxp1, cxxp2);
+#else
     func_001030B0(arg0->unk1E8);
+#endif
 }
 
 void paf::PhModel::GetCurrentMotion() const {

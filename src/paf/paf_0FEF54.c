@@ -1039,7 +1039,13 @@ void func_00100C90(struct Unk_func_00100C90_0 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_00100CA0(struct Unk_func_00100CA0_0 *arg0, float f) {
+    if (arg0 != NULL) {
+        func_00102278((char *) M2C_FIELD(arg0, s32 *, (0x68 + LAYOUT_270_P80)), f);
+    }
+}
+#elif FW_VERSION < 282
 void func_00100CA0(struct Unk_func_00100CA0_0 *arg0) {
     if (arg0 != NULL) {
         func_00102278(M2C_FIELD(arg0, s32 *, (0x68 + LAYOUT_270_P80)));
@@ -1565,11 +1571,19 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00101850);
 #endif
 #endif
 
+#if FW_VERSION == 100
+void func_0010187C(struct Unk_func_0010187C_0 *arg0, float f) {
+    if (arg0 != NULL) {
+        func_00102278((char *) arg0->unk18, f);
+    }
+}
+#else
 void func_0010187C(struct Unk_func_0010187C_0 *arg0) {
     if (arg0 != NULL) {
         func_00102278(arg0->unk18);
     }
 }
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 sceAtracDecodeData(s32, u8 *, u32 *, s32 *, s32 *);

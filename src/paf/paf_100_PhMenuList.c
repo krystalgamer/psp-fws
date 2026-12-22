@@ -885,3 +885,4 @@ extern "C" s32 func_000EAAE4(u8 *arg0, s32 arg1) {
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_100_PhMenuList", func_000EAAE4);
+#endif

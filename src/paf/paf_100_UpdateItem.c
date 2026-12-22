@@ -46,7 +46,6 @@ void func_000FC06C(void *p) {
     l->node->prev = l->node;
 }
 
-extern "C" void hfree2(void *) __asm__("sce_paf_private_free2");
 struct N88 { N88 *a; N88 *b; };
 extern "C" void func_000FC0A8(N88 **p);
 
@@ -55,11 +54,11 @@ void func_000FC0A8(N88 **p) {
     N88 *n = h->b;
     while (n != h) {
         N88 *nx = n->b;
-        hfree2(n);
+        sce_paf_private_free2(n);
         n = nx;
         h = *p;
     }
-    hfree2(h);
+    sce_paf_private_free2(h);
 }
 
 extern "C" void func_000FC100(void *p);
@@ -74,7 +73,6 @@ void func_000FC100(void *p) {
     l->node->prev = l->node;
 }
 
-extern "C" void hfree2(void *) __asm__("sce_paf_private_free2");
 extern "C" void func_000FC13C(N88 **p);
 
 void func_000FC13C(N88 **p) {
@@ -82,11 +80,11 @@ void func_000FC13C(N88 **p) {
     N88 *n = h->b;
     while (n != h) {
         N88 *nx = n->b;
-        hfree2(n);
+        sce_paf_private_free2(n);
         n = nx;
         h = *p;
     }
-    hfree2(h);
+    sce_paf_private_free2(h);
 }
 
 void func_000FC194(Hd *p, s32 *q) {
@@ -264,14 +262,13 @@ extern "C" s32 func_000FC69C(O_FC69C *self, void **tex, s32 idx) {
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FC69C);
 #endif
 
-void q_C8BC(s32, s32) __asm__("func_0000C8BC");
 extern "C" s32 func_000FDA0C(void *, void *, s32);
 extern "C" s32 func_000FC758(char *p, s32 x, s32 k);
 
 s32 func_000FC758(char *p, s32 x, s32 k) {
     switch (k) {
-    case 3: q_C8BC(x, *(s32 *)(p + 0x94)); return 1;
-    case 4: q_C8BC(x, *(s32 *)(p + 0x154)); return 1;
+    case 3: func_0000C8BC(x, *(s32 *)(p + 0x94)); return 1;
+    case 4: func_0000C8BC(x, *(s32 *)(p + 0x154)); return 1;
     }
     return func_000FDA0C(p, (void *) x, k);
 }
@@ -588,14 +585,13 @@ INCLUDE_RODATA("nonmatchings/paf_100_UpdateItem", D_0019BA68);
 struct VT_72F40 { void *pad[7]; int (*f)(void *, int, int); };
 struct Q_72F40 { VT_72F40 *vt; };
 struct O_72F40 { char pad[0x1C]; void *p1C; Q_72F40 *p20; Q_72F40 *p24; };
-extern "C" int g1_72F40(void *, int, int) __asm__("func_000CE480");
 extern "C" int func_000FD360(O_72F40 *t, unsigned sel, int a, int b);
 
 extern "C" int func_000FD360(O_72F40 *t, unsigned sel, int a, int b) {
     switch (sel) {
     case 1:
         if (!t->p1C) return -1;
-        return g1_72F40(t->p1C, a, b);
+        return func_000CE480(t->p1C, a, b);
     case 2:
         if (!t->p20) return -1;
         return t->p20->vt->f(t->p20, a, b);
@@ -612,22 +608,20 @@ extern "C" int func_000FD360(O_72F40 *t, unsigned sel, int a, int b) {
 struct VT_72FF4 { void *pad[8]; int (*f)(void *, int, int); };
 struct Q_72FF4 { VT_72FF4 *vt; };
 struct O_72FF4 { char pad[0x1C]; void *p1C; Q_72FF4 *p20; Q_72FF4 *p24; };
-extern "C" int g1_72FF4(void *, int, int) __asm__("func_000CE4E4");
-extern "C" int g2_72FF4(void *, int, int) __asm__("func_000693F8");
 extern "C" int func_000FD414(O_72FF4 *t, unsigned sel, int a, int b);
 
 extern "C" int func_000FD414(O_72FF4 *t, unsigned sel, int a, int b) {
     switch (sel) {
     case 1:
         if (!t->p1C) return -1;
-        return g1_72FF4(t->p1C, a, b);
+        return func_000CE4E4(t->p1C, a, b);
     case 2:
         if (!t->p20) return -1;
         return t->p20->vt->f(t->p20, a, b);
     case 3:
-        return g2_72FF4((char *)t + 0x30, a, b);
+        return func_000693F8((s32) ((char *)t + 0x30), a, b);
     case 4:
-        return g2_72FF4((char *)t + 0xF0, a, b);
+        return func_000693F8((s32) ((char *)t + 0xF0), a, b);
     case 0:
     default:
         return t->p24->vt->f(t->p24, a, b);
@@ -637,14 +631,13 @@ extern "C" int func_000FD414(O_72FF4 *t, unsigned sel, int a, int b) {
 struct VT_730A8 { void *pad[9]; int (*f)(void *, int, int); };
 struct Q_730A8 { VT_730A8 *vt; };
 struct O_730A8 { char pad[0x1C]; void *p1C; Q_730A8 *p20; Q_730A8 *p24; };
-extern "C" int g1_730A8(void *, int, int) __asm__("func_000CE548");
 extern "C" int func_000FD4C8(O_730A8 *t, unsigned sel, int a, int b);
 
 extern "C" int func_000FD4C8(O_730A8 *t, unsigned sel, int a, int b) {
     switch (sel) {
     case 1:
         if (!t->p1C) return -1;
-        return g1_730A8(t->p1C, a, b);
+        return func_000CE548(t->p1C, a, b);
     case 2:
         if (!t->p20) return -1;
         return t->p20->vt->f(t->p20, a, b);
@@ -661,14 +654,13 @@ extern "C" int func_000FD4C8(O_730A8 *t, unsigned sel, int a, int b) {
 struct VT_7315C { void *pad[10]; int (*f)(void *, int, int); };
 struct Q_7315C { VT_7315C *vt; };
 struct O_7315C { char pad[0x1C]; void *p1C; Q_7315C *p20; Q_7315C *p24; };
-extern "C" int g1_7315C(void *, int, int) __asm__("func_000CE5EC");
 extern "C" int func_000FD57C(O_7315C *t, unsigned sel, int a, int b);
 
 extern "C" int func_000FD57C(O_7315C *t, unsigned sel, int a, int b) {
     switch (sel) {
     case 1:
         if (!t->p1C) return -1;
-        return g1_7315C(t->p1C, a, b);
+        return func_000CE5EC(t->p1C, a, b);
     case 2:
         if (!t->p20) return -1;
         return t->p20->vt->f(t->p20, a, b);
@@ -960,13 +952,12 @@ struct WDE34 { char p[0x18]; int (*f)(void *, int, void *); };
 struct ODE34 { VDE34 *vt; };
 struct PDE34 { WDE34 *vt; };
 struct ADE34 { char p[0x1c]; void *x1c; PDE34 *x20; ODE34 *x24; };
-void ce9d0_DE34(void *, int, void *) __asm__("func_000CE9D0");
-void fde34_DE34(ADE34 *a, void *v) __asm__("func_000FDE34");
 
-void fde34_DE34(ADE34 *a, void *v) {
+void func_000FDE34(void *a_, void *v) {
+    ADE34 *a = (ADE34 *) a_;
     a->x24->vt->f(a->x24, 0x12, v);
     if (a->x20) a->x20->vt->f(a->x20, 0x12, v);
-    if (a->x1c) ce9d0_DE34(a->x1c, 0x12, v);
+    if (a->x1c) func_000CE9D0((s32) a->x1c, 0x12, (s32) v);
 }
 
 #if FW_VERSION == 100
@@ -1215,7 +1206,6 @@ extern "C" int func_000FE780(StyleHost *self, int id, vec4 const *v) {
 struct VT_7441C { void *pad[7]; int (*f)(void *, int, int); };
 struct Q_7441C { VT_7441C *vt; };
 struct O_7441C { char pad[0x1C]; void *p1C; Q_7441C *p20; Q_7441C *p24; };
-extern "C" int g1_7441C(void *, int, int) __asm__("func_000CE480");
 extern "C" int func_000FE83C(O_7441C *t, int sel, int a, int b);
 
 extern "C" int func_000FE83C(O_7441C *t, int sel, int a, int b) {
@@ -1223,7 +1213,7 @@ extern "C" int func_000FE83C(O_7441C *t, int sel, int a, int b) {
     switch (sel) {
     case 1: {
         r = -1;
-        if (t->p1C) r = g1_7441C(t->p1C, a, b);
+        if (t->p1C) r = func_000CE480(t->p1C, a, b);
         break;
     }
     case 2: {
@@ -1245,7 +1235,6 @@ extern "C" int func_000FE83C(O_7441C *t, int sel, int a, int b) {
 struct VT_744B8 { void *pad[8]; int (*f)(void *, int, int); };
 struct Q_744B8 { VT_744B8 *vt; };
 struct O_744B8 { char pad[0x1C]; void *p1C; Q_744B8 *p20; Q_744B8 *p24; };
-extern "C" int g1_744B8(void *, int, int) __asm__("func_000CE4E4");
 extern "C" int func_000FE8D8(O_744B8 *t, int sel, int a, int b);
 
 extern "C" int func_000FE8D8(O_744B8 *t, int sel, int a, int b) {
@@ -1253,7 +1242,7 @@ extern "C" int func_000FE8D8(O_744B8 *t, int sel, int a, int b) {
     switch (sel) {
     case 1: {
         r = -1;
-        if (t->p1C) r = g1_744B8(t->p1C, a, b);
+        if (t->p1C) r = func_000CE4E4(t->p1C, a, b);
         break;
     }
     case 2: {
@@ -1275,7 +1264,6 @@ extern "C" int func_000FE8D8(O_744B8 *t, int sel, int a, int b) {
 struct VT_74554 { void *pad[9]; int (*f)(void *, int, int); };
 struct Q_74554 { VT_74554 *vt; };
 struct O_74554 { char pad[0x1C]; void *p1C; Q_74554 *p20; Q_74554 *p24; };
-extern "C" int g1_74554(void *, int, int) __asm__("func_000CE548");
 extern "C" int func_000FE974(O_74554 *t, int sel, int a, int b);
 
 extern "C" int func_000FE974(O_74554 *t, int sel, int a, int b) {
@@ -1283,7 +1271,7 @@ extern "C" int func_000FE974(O_74554 *t, int sel, int a, int b) {
     switch (sel) {
     case 1: {
         r = -1;
-        if (t->p1C) r = g1_74554(t->p1C, a, b);
+        if (t->p1C) r = func_000CE548(t->p1C, a, b);
         break;
     }
     case 2: {
@@ -1305,7 +1293,6 @@ extern "C" int func_000FE974(O_74554 *t, int sel, int a, int b) {
 struct VT_745F0 { void *pad[10]; int (*f)(void *, int, int); };
 struct Q_745F0 { VT_745F0 *vt; };
 struct O_745F0 { char pad[0x1C]; void *p1C; Q_745F0 *p20; Q_745F0 *p24; };
-extern "C" int g1_745F0(void *, int, int) __asm__("func_000CE5EC");
 extern "C" int func_000FEA10(O_745F0 *t, int sel, int a, int b);
 
 extern "C" int func_000FEA10(O_745F0 *t, int sel, int a, int b) {
@@ -1313,7 +1300,7 @@ extern "C" int func_000FEA10(O_745F0 *t, int sel, int a, int b) {
     switch (sel) {
     case 1: {
         r = -1;
-        if (t->p1C) r = g1_745F0(t->p1C, a, b);
+        if (t->p1C) r = func_000CE5EC(t->p1C, a, b);
         break;
     }
     case 2: {
@@ -1407,7 +1394,7 @@ void func_000A1C60(s32 arg0, s32 arg1, bool* arg2) {
 }
 
 void func_000A1C7C(s32 arg0, s32 arg1, s32 arg2) {
-    func_000693F8(arg0 + 0x20, arg1);
+    func_000693F8(arg0 + 0x20, arg1, arg2);
 }
 
 void func_000A1C98(s32 arg0, s32 arg1, float* arg2) {
@@ -1585,9 +1572,7 @@ void func_000A2128(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
 }
 
-void hEC50(void **) __asm__("func_000FEC50");
-
-void hEC50(void **arg0) {
+void func_000FEC50(void **arg0) {
     arg0[0] = &D_0019BC18;
     if (*(u8 *)((char *)arg0 + 0x20) != 0) {
         func_000CE0A8((s32)arg0[7]);
@@ -1611,43 +1596,41 @@ extern "C" void func_000FECAC(void *arg0) {
 extern "C" void func_000FEE04(char *p, s32 a, u8 b);
 void func_000FEE04(char *p, s32 a, u8 b) { func_000CE728(*(s32 *)(p + 0x1C), a, b); }
 
-void func_000FEE24(struct Unk_func_000FEE24_0 *arg0) {
-    func_000CE7E4(M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)));
+void func_000FEE24(struct Unk_func_000FEE24_0 *arg0, s32 arg1, s32 arg2) {
+    func_000CE7E4(M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)), arg1, arg2);
 }
 
-void func_000FEE40(struct Unk_func_000FEE40_0 *arg0) {
-    func_000CE8C4(M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)));
+void func_000FEE40(struct Unk_func_000FEE40_0 *arg0, s32 arg1, float arg2) {
+    func_000CE8C4(M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)), arg1, arg2);
 }
 
-void func_000FEE5C(struct Unk_func_000FEE5C_0 *arg0) {
-    func_000CE9D0(M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)));
+void func_000FEE5C(struct Unk_func_000FEE5C_0 *arg0, s32 arg1, s32 arg2) {
+    func_000CE9D0(M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)), arg1, arg2);
 }
 
-void func_000FEE78(struct Unk_func_000FEE78_0 *arg0) {
-    func_000CE480(M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)));
+void func_000FEE78(struct Unk_func_000FEE78_0 *arg0, int arg1, int arg2) {
+    func_000CE480((void *) M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)), arg1, arg2);
 }
 
-void func_000FEE94(struct Unk_func_000FEE94_0 *arg0) {
-    func_000CE4E4(M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)));
+void func_000FEE94(struct Unk_func_000FEE94_0 *arg0, int arg1, int arg2) {
+    func_000CE4E4((void *) M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)), arg1, arg2);
 }
 
-void func_000FEEB0(struct Unk_func_000FEEB0_0 *arg0) {
-    func_000CE548(M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)));
+void func_000FEEB0(struct Unk_func_000FEEB0_0 *arg0, int arg1, int arg2) {
+    func_000CE548((void *) M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)), arg1, arg2);
 }
 
-void func_000FEECC(struct Unk_func_000FEECC_0 *arg0) {
-    func_000CE5EC(M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)));
+void func_000FEECC(struct Unk_func_000FEECC_0 *arg0, int arg1, int arg2) {
+    func_000CE5EC((void *) M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)), arg1, arg2);
 }
 
 void func_000FEEE8(struct Unk_func_000FEEE8_0 *arg0) {
     func_000CECE4(M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_280_P4)));
 }
 
-void cc8b0_(s32, s32) __asm__("func_000CC8B0");
 extern "C" s32 func_000FEF04(u8 *p, s32 a);
-s32 func_000FEF04(u8 *p, s32 a) { cc8b0_(a, *(s32 *) (p + 0x1C) + 0x34); return 0; }
+s32 func_000FEF04(u8 *p, s32 a) { func_000CC8B0(a, *(s32 *) (p + 0x1C) + 0x34); return 0; }
 
-void ce9d0_(s32, s32, s32) __asm__("func_000CE9D0");
 extern "C" void func_000FEF30(u8 *p, s32 a);
-void func_000FEF30(u8 *p, s32 a) { ce9d0_(*(s32 *) (p + 0x1C), 0x12, a); }
+void func_000FEF30(u8 *p, s32 a) { func_000CE9D0(*(s32 *) (p + 0x1C), 0x12, a); }
 #endif

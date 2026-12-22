@@ -1191,10 +1191,17 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CB2F0);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CB458);
 
+#if FW_VERSION == 100
+void func_000CB824(s32 arg0, s32 arg1) {
+    func_000CC8B0(arg0 + 0xAC, arg1);
+    func_000C9B0C(arg0);
+}
+#else
 void func_000CB824(s32 arg0) {
     func_000CC8B0(arg0 + 0xAC);
     func_000C9B0C(arg0);
 }
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", scePaf_6741C662);
 #endif

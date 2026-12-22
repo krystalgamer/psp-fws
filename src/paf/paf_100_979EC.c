@@ -757,3 +757,4 @@ extern "C" int func_000F6264(void *self) {
 
 INCLUDE_RODATA("nonmatchings/paf_100_979EC", D_0019B68C);
 INCLUDE_RODATA("nonmatchings/paf_100_979EC", D_0019B6A0);
+#endif

@@ -447,5 +447,3 @@ extern "C" s32 func_000CDB14(void) {
     func_0006D1B8();
     return 0;
 }
-
-#endif
