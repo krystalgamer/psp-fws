@@ -1,9 +1,6 @@
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
 
-#if FW_VERSION >= 350
-void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
-#endif
 
 #define MSVIDEO_5E278_IMPL
 #include "common.h"
