@@ -68,14 +68,15 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00022594", func_000227AC);
 
 // symbol: func_0002281C
 
-s32 MsvQueOwner_18700::Post_0002281C() {
+extern "C" s32 func_0002281C(s32 self_raw) {
+    MsvQueOwner_18700 *self = (MsvQueOwner_18700 *)self_raw;
     CMsg msg;
 
     msg.type = 2;
     msg.arg0 = 0;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    que.Push(&msg);
+    self->que.Push(&msg);
     return 0;
 }
 
@@ -146,8 +147,6 @@ struct MsvSyncOut_22930 {
     MsvNode5C_22930 *a;
     MsvNode64_22930 *b;
 };
-extern "C" s32 func_000242E8(s32, MsvNode5C_22930 *);
-extern "C" s32 func_000251DC(s32, MsvNode64_22930 *);
 extern "C" s32 func_00022930(MsvSync_22930 *self, MsvSyncOut_22930 *out) {
     ((CMutex *)self->mtx)->Lock();
     if (self->head5C == 0) {
@@ -155,7 +154,7 @@ extern "C" s32 func_00022930(MsvSync_22930 *self, MsvSyncOut_22930 *out) {
         return 3;
     }
     if (self->cur6C != 0) {
-        func_000242E8(self->unk40, self->cur6C);
+        func_000242E8(self->unk40, (s32)self->cur6C);
         self->cur6C = 0;
     }
     MsvNode5C_22930 *n = self->head5C;
@@ -166,7 +165,7 @@ extern "C" s32 func_00022930(MsvSync_22930 *self, MsvSyncOut_22930 *out) {
     }
     if (self->cur6C->unk4 != 0) {
         while (self->cur70 != 0 && self->head64 != 0) {
-            func_000251DC(self->unk44, self->cur70);
+            func_000251DC(self->unk44, (s32)self->cur70);
             MsvNode64_22930 *m = self->head64;
             self->cur70 = m;
             self->head64 = m->next;
@@ -177,7 +176,7 @@ extern "C" s32 func_00022930(MsvSync_22930 *self, MsvSyncOut_22930 *out) {
     } else {
         if (self->head64 != 0 && self->head64->unk0 <= self->cur6C->unk1C) {
             if (self->cur70 != 0) {
-                func_000251DC(self->unk44, self->cur70);
+                func_000251DC(self->unk44, (s32)self->cur70);
             }
             MsvNode64_22930 *m = self->head64;
             self->cur70 = m;
@@ -188,7 +187,7 @@ extern "C" s32 func_00022930(MsvSync_22930 *self, MsvSyncOut_22930 *out) {
         }
     }
     if (self->cur70 != 0 && self->cur70->unk4 < self->cur6C->unk1C) {
-        func_000251DC(self->unk44, self->cur70);
+        func_000251DC(self->unk44, (s32)self->cur70);
         self->cur70 = 0;
     }
     out->a = self->cur6C;
@@ -203,27 +202,29 @@ extern "C" s32 func_00022930(MsvSync_22930 *self, MsvSyncOut_22930 *out) {
 
 // symbol: func_00022AE8
 
-s32 MsvQueOwner_18700::Post_00022AE8(s32 a1) {
+extern "C" s32 func_00022AE8(s32 self_raw, s32 a1) {
+    MsvQueOwner_18700 *self = (MsvQueOwner_18700 *)self_raw;
     CMsg msg;
 
     msg.type = 5;
     msg.arg0 = a1;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    que.Push(&msg);
+    self->que.Push(&msg);
     return 0;
 }
 
 // symbol: func_00022B24
 
-s32 MsvQueOwner_18700::Post_00022B24(s32 a1) {
+extern "C" s32 func_00022B24(s32 self_raw, s32 a1) {
+    MsvQueOwner_18700 *self = (MsvQueOwner_18700 *)self_raw;
     CMsg msg;
 
     msg.type = 6;
     msg.arg0 = a1;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    que.Push(&msg);
+    self->que.Push(&msg);
     return 0;
 }
 

@@ -51,7 +51,7 @@ s32 func_000337FC(struct Unk_func_000337FC_0 *arg0) {
 }
 
 s32 func_00033820(struct Unk_func_00033820_0 *arg0) {
-    func_000309A8(arg0->unkA8);
+    ((s32 (*)(s32))func_000309A8)(arg0->unkA8);
     return 0;
 }
 
@@ -177,13 +177,14 @@ s32 func_0003398C(struct Unk_func_0003398C_0 *arg0) {
 #if FW_VERSION < 201
 // symbol: func_000339D8
 
-s32 MsvQueOwner_32F68::Post_000339D8(s32 a1, s32 a2) {
+extern "C" s32 func_000339D8(s32 self_raw, s32 a1, s32 a2) {
+    MsvQueOwner_32F68 *self = (MsvQueOwner_32F68 *)self_raw;
     CMsg msg;
 
     msg.type = 9;
     msg.arg0 = a1;
     msg.arg1 = a2;
-    que.Push(&msg);
+    self->que.Push(&msg);
     return 0;
 }
 #endif
@@ -195,12 +196,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_000339D8);
 #if FW_VERSION < 201
 // symbol: func_00033A10
 
-s32 MsvQueOwner_32F68::Post_00033A10(s32 a1) {
+extern "C" s32 func_00033A10(s32 self_raw, s32 a1) {
+    MsvQueOwner_32F68 *self = (MsvQueOwner_32F68 *)self_raw;
     CMsg msg;
 
     msg.type = 10;
     msg.arg0 = a1;
-    que.Push(&msg);
+    self->que.Push(&msg);
     return 0;
 }
 #endif

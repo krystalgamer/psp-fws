@@ -323,27 +323,29 @@ s32 func_00024268(void *arg0) {
 
 // symbol: func_000242AC
 
-s32 MsvQueOwner_18700::Post_000242AC(s32 a1, s32 a2, s32 a3) {
+extern "C" s32 func_000242AC(s32 self_raw, s32 a1, s32 a2, s32 a3) {
+    MsvQueOwner_18700 *self = (MsvQueOwner_18700 *)self_raw;
     CMsg msg;
 
     msg.type = 4;
     msg.arg0 = a1;
     msg.arg1 = a2;
     msg.arg2 = a3;
-    que.Push(&msg);
+    self->que.Push(&msg);
     return 0;
 }
 
 // symbol: func_000242E8
 
-s32 MsvQueOwner_18700::Post_000242E8(s32 a1) {
+extern "C" s32 func_000242E8(s32 self_raw, s32 a1) {
+    MsvQueOwner_18700 *self = (MsvQueOwner_18700 *)self_raw;
     CMsg msg;
 
     msg.type = 5;
     msg.arg0 = a1;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    que.Push(&msg);
+    self->que.Push(&msg);
     return 0;
 }
 

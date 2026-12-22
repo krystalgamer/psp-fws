@@ -9,23 +9,25 @@
 #if FW_VERSION == 100
 // symbol: func_00030974
 
-s32 MsvQueOwner_30680::Post_00030974(s32 a1) {
+extern "C" s32 func_00030974(s32 self_raw, s32 a1) {
+    MsvQueOwner_30680 *self = (MsvQueOwner_30680 *)self_raw;
     CMsg msg;
 
     msg.type = 1;
     msg.arg0 = a1;
-    que.Push(&msg);
+    self->que.Push(&msg);
     return 0;
 }
 
 // symbol: func_000309A8
 
-s32 MsvQueOwner_30680::Post_000309A8(s32 a1) {
+extern "C" s32 func_000309A8(s32 self_raw, s32 a1) {
+    MsvQueOwner_30680 *self = (MsvQueOwner_30680 *)self_raw;
     CMsg msg;
 
     msg.type = 2;
     msg.arg0 = a1;
-    que.Push(&msg);
+    self->que.Push(&msg);
     return 0;
 }
 

@@ -35,11 +35,11 @@ s32 func_0003111C(s32 *arg0, s32 arg1) {
 }
 
 s32 func_00031128(s32 *arg0) {
-    return func_00033114(*arg0) != 0;
+    return ((s32 (*)(s32))func_00033114)(*arg0) != 0;
 }
 
 s32 func_00026E18(s32 *arg0) {
-    return func_000330CC(*arg0) != 0;
+    return ((s32 (*)(s32))func_000330CC)(*arg0) != 0;
 }
 
 #if FW_VERSION == 100

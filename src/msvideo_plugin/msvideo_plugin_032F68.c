@@ -19,17 +19,18 @@ s32 func_00032F68(struct Unk_func_00032F68_0 *arg0, s32 arg1) {
 #if FW_VERSION == 100
 // symbol: func_00032F9C
 
-s32 MsvQueOwner_32F68::Post_00032F9C(s32 a1, s32 a2, s32 a3) {
+extern "C" s32 func_00032F9C(s32 self_raw, s32 a1, s32 a2, s32 a3) {
+    MsvQueOwner_32F68 *self = (MsvQueOwner_32F68 *)self_raw;
     CMsg msg;
 
-    if (enabled == 0) {
+    if (self->enabled == 0) {
         return -1;
     }
     msg.type = 2;
     msg.arg0 = a1;
     msg.arg1 = a2;
     msg.arg2 = a3;
-    que.Push(&msg);
+    self->que.Push(&msg);
     return 0;
 }
 #endif
@@ -55,14 +56,15 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_000285A0);
 #endif
 
 #if FW_VERSION == 100
-s32 MsvQueOwner_32F68::Post_000285D4(s32 a1) {
+extern "C" s32 func_000285D4(s32 self_raw, s32 a1) {
+    MsvQueOwner_32F68 *self = (MsvQueOwner_32F68 *)self_raw;
     CMsg msg;
     register s32 r __asm__("$6") = -1; /* stand-in */
 
-    if (enabled != 0) {
+    if (self->enabled != 0) {
         msg.type = 5;
         msg.arg0 = a1;
-        que.Push(&msg);
+        self->que.Push(&msg);
         r = 0;
     }
     return r;
@@ -74,14 +76,15 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_000285D4);
 #endif
 
 #if FW_VERSION == 100
-s32 MsvQueOwner_32F68::Post_00032FEC(s32 a1) {
+extern "C" s32 func_00032FEC(s32 self_raw, s32 a1) {
+    MsvQueOwner_32F68 *self = (MsvQueOwner_32F68 *)self_raw;
     CMsg msg;
     register s32 r __asm__("$6") = -1; /* stand-in */
 
-    if (enabled != 0) {
+    if (self->enabled != 0) {
         msg.type = 6;
         msg.arg0 = a1;
-        que.Push(&msg);
+        self->que.Push(&msg);
         r = 0;
     }
     return r;
@@ -218,7 +221,7 @@ s32 func_0002BC78(void *arg0) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_00028784(void *arg0) {
-    func_000309A8(M2C_FIELD(arg0, s32 *, 0x94));
+    ((s32 (*)(s32))func_000309A8)(M2C_FIELD(arg0, s32 *, 0x94));
     return 0;
 }
 

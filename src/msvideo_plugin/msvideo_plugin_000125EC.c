@@ -148,7 +148,6 @@ struct Obj15EF0 {
     Listener15EF0 *f978;
 };
 
-extern "C" void func_00023ED0(void *, void *);
 
 extern "C" void func_00015EF0(Obj15EF0 *self, s32 a1, s32 a2, s32 a3) {
     switch (a2) {

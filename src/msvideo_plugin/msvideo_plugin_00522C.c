@@ -6492,7 +6492,6 @@ void PArr_0000F20C::PushBack(const s32 &v) {
 
 #if FW_VERSION == 100
 struct V_F280 { void **d; int n; int cap; };
-extern "C" void func_0000F36C(V_F280 *, int);
 extern "C" It_F280 func_0000F280(V_F280 *a, const It_F280 &first, const It_F280 &last);
 
 extern "C" It_F280 func_0000F280(V_F280 *a, const It_F280 &first, const It_F280 &last) {
@@ -6520,8 +6519,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000F280);
 #endif
 
 #if FW_VERSION == 100
-void PArr_0000F20C::Reserve(s32 n) {
-    PArr_0000F20C *a = this;
+extern "C" void func_0000F36C(void *self_raw, s32 n) {
+    PArr_0000F20C *a = (PArr_0000F20C *)self_raw;
     typedef void *T;
 
     if (a->data == 0) {
@@ -10293,8 +10292,8 @@ struct Obj114E8 {
     s32 m7B8;
 };
 extern "C" s32 func_0001FD6C(void *);
-extern "C" void q_114E8(Obj114E8 *t, u8 a1) __asm__("func_000114E8");
-extern "C" void q_114E8(Obj114E8 *t, u8 a1) {
+extern "C" void func_000114E8(s32 t_raw, u8 a1) {
+    Obj114E8 *t = (Obj114E8 *)t_raw;
     volatile s32 *ps = &t->m7B8;
     s32 s = *ps;
     if (s < -3) goto skip;

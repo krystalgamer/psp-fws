@@ -23,7 +23,6 @@ extern s32 D_0004E504;
 extern s32 D_0004E4FC;
 extern s32 D_00049678;
 extern "C" s32 sceDisplayWaitVblankStart(void);
-extern "C" void func_00021ED0(s32);
 
 struct V4C_26E08 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
