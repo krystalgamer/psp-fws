@@ -1783,8 +1783,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021694);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00021748(void *arg0_, s32 arg1) {
-    u8 *arg0 = (u8 *)arg0_;
+extern "C" void func_00021748(u8 *arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_s1;
     u8 *var_s0;
@@ -1880,10 +1879,10 @@ public:
     virtual ~V219();
     s32 f4;
 };
-extern "C" void func_00021748(void *, s32);
+extern "C" void func_00021748(u8 *, s32);
 extern "C" V219 *func_000219E4(s32 a) {
     V219 *t = (V219 *)operator new(0xD8);
-    func_00021748(t, a);
+    func_00021748((u8 *)t, a);
     V219 *o = t;
     if (o) {
         if (o->f4 != 0) {
@@ -6571,7 +6570,7 @@ void func_0002AF00(s32 arg0) {
     new ((void *) (arg0 + 0x10C)) Class_00043F60();
     new ((void *) (arg0 + 0x118)) Class_00043F50();
     new ((void *) (arg0 + 0x124)) Class_00043F40();
-    func_0002E110(arg0 + 4);
+    func_0002E110((VideoStateObj *)(arg0 + 4));
 }
 #endif
 #if FW_VERSION >= 150 && FW_VERSION < 271
@@ -6585,7 +6584,7 @@ void func_0002B8F0(s32 arg0) {
     new ((void *) (arg0 + 0x10C)) Class_00043F60();
     new ((void *) (arg0 + 0x118)) Class_00043F50();
     new ((void *) (arg0 + 0x124)) Class_00043F40();
-    func_0002E110(arg0 + 4);
+    func_0002E110((VideoStateObj *)(arg0 + 4));
 }
 #endif
 #if FW_VERSION == 150
@@ -6593,7 +6592,7 @@ void func_0002B9C0_v150(s32 arg0) {
     new ((void *) (arg0 + 0x10C)) Class_00043F60();
     new ((void *) (arg0 + 0x118)) Class_00043F50();
     new ((void *) (arg0 + 0x124)) Class_00043F40();
-    func_0002E110(arg0 + 4);
+    func_0002E110((VideoStateObj *)(arg0 + 4));
 }
 #endif
 #if FW_VERSION < 271
@@ -6745,24 +6744,23 @@ s32 func_0002A050(Mp4PlaylistObj *arg0) {
 }
 
 void func_0002A0D8(s32 arg0) {
-    func_0002A138(arg0);
+    func_0002A138((VideoStateObj *)arg0);
     func_0002AF20(arg0 + 0x20);
 }
 
 void func_0002A108(s32 arg0) {
-    func_0002A138(arg0);
+    func_0002A138((VideoStateObj *)arg0);
     func_0002AF20(arg0 + 0x20);
 }
 #endif
 #endif
 #if FW_VERSION < 260
 #if FW_VERSION != 100
-void func_0002A138(s32 arg0) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
+void func_0002A138(VideoStateObj *obj) {
     s32 temp_s0;
 
-    func_0002EAA0(arg0 + 4);
-    func_0002A050((Mp4PlaylistObj *) arg0);
+    func_0002EAA0((s32) &obj->unk04);
+    func_0002A050((Mp4PlaylistObj *) obj);
     temp_s0 = obj->unk1C;
     if (temp_s0 != 0) {
         func_00029DDC(temp_s0);
@@ -7855,11 +7853,10 @@ void func_0002E0F4(s32 *arg0, const u8 *arg1) {
     *arg0 = temp_v0 | arg1[1];
 }
 
-s32 func_0002E110(s32 arg0) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
+s32 func_0002E110(VideoStateObj *obj) {
     obj->unk00 = 0;
     obj->unk04 = 0;
-    sce_paf_private_memset(arg0 + 8, 0, 0x100);
+    sce_paf_private_memset((s32) &obj->unk08, 0, 0x100);
     return 0;
 }
 

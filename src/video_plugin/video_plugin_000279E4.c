@@ -100,7 +100,8 @@ public:
     virtual s32 Start(s32 *out);
     u8 pad4[0x3C];
     MsvSink *sink;
-    u8 m44[0xC];
+    CMutex m44;
+    u8 pad4C[4];
     s32 m50;
     s32 m54;
     s32 m58;
@@ -135,7 +136,7 @@ extern "C" s32 func_00028594(MsvPlayer *, s32);
 extern "C" void func_000279F8(MsvPlayer *self, u32 cmd, s32 a2, s32 a3, MsvItem *item) {
     switch (cmd) {
     case 4: {
-        ((CMutex *)self->m44)->Lock();
+        self->m44.Lock();
         if ((a2 | a3) != 0) {
             if (a2 != 0) {
                 self->mF0 = a2 * 2;
@@ -151,7 +152,7 @@ extern "C" void func_000279F8(MsvPlayer *self, u32 cmd, s32 a2, s32 a3, MsvItem 
             self->mFC = item->m10;
         }
         if (self->b7D != 0 && !item->b1) {
-            ((CMutex *)self->m44)->Unlock();
+            self->m44.Unlock();
             return;
         }
         if (item->b1) {
@@ -161,7 +162,7 @@ extern "C" void func_000279F8(MsvPlayer *self, u32 cmd, s32 a2, s32 a3, MsvItem 
                 q0->count = 0;
             }
         } else if (self->m50 == 0) {
-            ((CMutex *)self->m44)->Unlock();
+            self->m44.Unlock();
             return;
         }
         MsvQueue *q = &self->q;
@@ -205,11 +206,11 @@ extern "C" void func_000279F8(MsvPlayer *self, u32 cmd, s32 a2, s32 a3, MsvItem 
                 self->sink->Put(item);
             }
         }
-        ((CMutex *)self->m44)->Unlock();
+        self->m44.Unlock();
         break;
     }
     case 5: {
-        ((CMutex *)self->m44)->Lock();
+        self->m44.Lock();
         MsvQueue *q = &self->q;
         self->q.mtx.Lock();
         q->Remove(a2);
@@ -257,7 +258,7 @@ extern "C" void func_000279F8(MsvPlayer *self, u32 cmd, s32 a2, s32 a3, MsvItem 
                 }
             }
         }
-        ((CMutex *)self->m44)->Unlock();
+        self->m44.Unlock();
         break;
     }
     case 0:
@@ -286,7 +287,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000279E4", func_00027E9C);
 
 #if FW_VERSION == 100
 extern "C" s32 func_00027EE4(MsvPlayer *self) {
-    ((CMutex *)self->m44)->Lock();
+    self->m44.Lock();
     self->b7D = true;
     self->m78 = 0xBBB;
     self->m74 = 4;
@@ -302,7 +303,7 @@ extern "C" s32 func_00027EE4(MsvPlayer *self) {
     self->m70 = 0;
     self->head = 0;
     self->Start(0);
-    ((CMutex *)self->m44)->Unlock();
+    self->m44.Unlock();
     return 0;
 }
 #else

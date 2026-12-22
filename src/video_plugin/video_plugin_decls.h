@@ -247,7 +247,7 @@ class CMutex {
 public:
     void Lock();
     void Unlock();
-    u8 unk0[0x20];
+    u8 unk0[8];
 };
 
 #if FW_VERSION == 100
@@ -280,6 +280,7 @@ public:
     u8 unk0[0x14];
     CMsgQue que;
     CMutex mutex;
+    u8 pad4C[0x18];
     s32 unk64;
 };
 
@@ -1007,7 +1008,7 @@ struct Class_00043250_Sub {
     void **m48;
     Class_00043250_SubVt *m4C;
     u8 pad50[8];
-    u8 mtx58[8];
+    CMutex mtx58;
     volatile s32 m60;
     u8 pad64[0xC];
     volatile s32 m70;
@@ -3523,7 +3524,7 @@ void func_0000B010(s32 arg0, VideoStateObj *arg1);
 s32 func_0000B130(VideoStateObj *arg0);
 s32 func_0000B160(s32, s32);
 void func_0000B240(s32 arg0);
-void func_0000B514(s32 arg0, s32 arg1);
+void func_0000B514(VideoStateObj *obj, s32 arg1);
 void func_0000B54C(s32 arg0, VideoStateObj *arg1);
 s32 func_0000B58C(s32, s32);
 void func_0000B73C(void);
@@ -4549,7 +4550,7 @@ s32 func_0002A050(Mp4PlaylistObj *arg0);
 void func_0002A0D8(s32 arg0);
 void func_0002A0E4(s32 arg0);
 void func_0002A108(s32 arg0);
-void func_0002A138(s32 arg0);
+void func_0002A138(VideoStateObj *obj);
 s32 func_0002A20C(Mp4PlaylistObj *arg0, u32 arg1);
 void func_0002A65C(s32 **arg0);
 M2C_UNK func_0002A66C(s32 **, s32);
@@ -4721,7 +4722,7 @@ void func_0002E03C(s32 *arg0);
 void func_0002E058(s32 *arg0);
 void func_0002E0A8(VideoStateObj *arg0, s32 arg1);
 void func_0002E0F4(s32 *arg0, const u8 *arg1);
-s32 func_0002E110(s32 arg0);
+s32 func_0002E110(VideoStateObj *obj);
 s32 func_0002E304(s32 arg0);
 s32 func_0002E344(u8 **arg0, u8 *arg1);
 s32 func_0002E3B8(s32 *arg0, char *arg1);
