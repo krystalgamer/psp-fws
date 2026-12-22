@@ -272,7 +272,7 @@ void func_00010D80(SuStateObj *arg0) {
 
 s32 func_00010DB8(s32 arg0, s32 arg1) {
     ((void (*)(void *))((SuVt *)(*(void ***) arg0))->fn10)((void *) arg0);
-    (**M2C_FIELD(arg0, void (***)(s32), 0x14))(arg1);
+    (**(void (**)(s32))((SuStateObj *)arg0)->unk14)(arg1);
     return 0;
 }
 

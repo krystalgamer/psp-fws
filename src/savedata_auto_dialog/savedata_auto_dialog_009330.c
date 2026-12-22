@@ -32,7 +32,7 @@ s32 func_00012C78(const char *path, u32 size) {
     if (sceIoGetstat(path, stat) < 0) {
         return 0;
     }
-    if (M2C_FIELD(stat, s64 *, 8) == size) {
+    if (((SuStat *)stat)->size == size) {
         return 1;
     }
     return -1;

@@ -293,13 +293,13 @@ extern "C" void func_0000CF50(paf::PhWidget * w, paf::PhTimer * t, int a, SuPage
     void *r;
 
     idx = -1;
-    l = M2C_FIELD(o, Class_00020098Ex **, 0x20);
+    l = (Class_00020098Ex *)((SuPageCtx *)o)->pageMgr;
     if (o->list->itemCount != 0) {
         idx = o->list->curIndex;
     }
     r = func_0000FC80(l, idx);
     if (r != 0 && func_0000BDF0((SuStateObj *)(r)) != 0
-        && func_0000BDF0((SuStateObj *)((void *) M2C_FIELD(o->pageMgr, s32 *, 0x50))) != 0) {
+        && func_0000BDF0((SuStateObj *)(((SuJobCtx *)o->pageMgr)->unk50)) != 0) {
         func_0000CFE4(w, o);
         w->KillTimerCB(0xCA);
     }
@@ -1375,14 +1375,14 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", _ZN14Class_00020098D0Ev)
 #endif
 
 void func_0000F678(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x3C) = arg2;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((SuJobCtx *)arg0)->unk38 = arg1;
+    ((SuJobCtx *)arg0)->unk3C = arg2;
+    ((SuJobCtx *)arg0)->unk08 = 0;
     func_0000FFEC((VList *)(arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 0x54) = -1;
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, s8 *, 0x4C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    ((SuJobCtx *)arg0)->unk54 = -1;
+    ((SuJobCtx *)arg0)->unk44 = 0;
+    ((SuJobCtx *)arg0)->unk4C = 0;
+    ((SuJobCtx *)arg0)->unk40 = 0;
 }
 
 struct M133N { M133N *prev; M133N *next; void **item; };
@@ -1673,7 +1673,7 @@ void func_0000FECC(s32 a, s32 b, s32 c, Class_0001F9F8 *o)
     s32 first = ((SdJobView *) *it)->unk10;
     it.advance(idx - first);
     if (o->unk50 != 0) {
-        func_0000BFB4((s32) o->unk50, o->owner, M2C_FIELD(((Class_000200B8_2 *) *it)->unk1C, s32 *, 4), first);
+        func_0000BFB4((s32) o->unk50, o->owner, (s32)((SdSaveEntry *)((Class_000200B8_2 *) *it)->unk1C)->name, first);
     }
 }
 
@@ -1737,7 +1737,7 @@ void ***func_00010048(void ***arg0, void *arg1, void **arg2) {
     temp_s0 = (void **)vp;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
-    M2C_FIELD(arg1, s32 *, 4) = (s32) (M2C_FIELD(arg1, s32 *, 4) - 1);
+    ((SuVec *)arg1)->count = ((SuVec *)arg1)->count - 1;
     return arg0;
 }
 

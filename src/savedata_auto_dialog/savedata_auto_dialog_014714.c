@@ -224,7 +224,7 @@ s32 func_00014BE0(const char *name, u16 mode) {
             func_00015280((SuStateObj *)(sfo));
             return ret;
         }
-        M2C_FIELD(sfo, u16 *, 0xFA) = func_000125E8(mode);
+        ((SuSfoData *)sfo)->unkFA = func_000125E8(mode);
         return (s32)sfo;
     }
     return (s32)0x80083014;
@@ -262,7 +262,7 @@ s32 func_0000A734(s32 a0) {
         ret = fd;
         goto fail;
     }
-    ret = sceIoWrite(fd, ((SuPageCtx *)(arg0))->vptr, M2C_FIELD(arg0, s32 *, 4));
+    ret = sceIoWrite(fd, ((SuBufHdr *)(arg0))->data, ((SuBufHdr *)(arg0))->size);
     if (ret < 0) {
         sceIoClose(fd);
         goto fail;

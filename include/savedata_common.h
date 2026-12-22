@@ -19,7 +19,9 @@ typedef struct SdSaveParam {
     s32 mode;
     s32 unk34;
     u32 overwrite;
-    u8 pad3C[0x40];
+    u8 pad3C[0x24];
+    s32 unk60;
+    u8 pad64[0x18];
     u32 dataSize;
     u8 pad80[0x80];
     s32 unk100;
@@ -151,10 +153,125 @@ typedef struct SdPreviewLoader {
 
 typedef struct SuEntryTable {
     void *vptr;
-    s32 unk04;
+    u8 loaded;
+    u8 ready;
+    u8 pad06[2];
     s32 count;
     u8 *entries;
+    u8 *curEntry;
+    void *unk14;
 } SuEntryTable;
+
+typedef struct SuMemBuf {
+    u8 pad0[0x10];
+    s32 unk10;
+    s32 unk14;
+    u8 pad18[8];
+    u8 unk20;
+    u8 pad21[3];
+    u8 unk24;
+    u8 pad25[0x13];
+    u32 unk38;
+} SuMemBuf;
+
+typedef struct SuIoJob {
+    u8 pad0[0x34];
+    s32 unk34;
+    u8 pad38[0x3C];
+    s32 unk74;
+    s32 unk78;
+    s32 unk7C;
+} SuIoJob;
+
+typedef struct SuSfoData {
+    u8 pad0[0xC];
+    s8 unk0C;
+    u8 pad0D[0xDF];
+    s8 unkEC;
+    u8 padED[0xD];
+    u16 unkFA;
+    u8 padFC[0x404];
+    u8 unk500;
+} SuSfoData;
+
+typedef struct SuStat {
+    u8 pad0[8];
+    s64 size;
+} SuStat;
+
+typedef struct SuEntry34 {
+    u8 unk0[0x30];
+    s32 unk30;
+} SuEntry34;
+
+typedef struct SuIconSlot {
+    u8 pad0[6];
+    u8 unk6;
+    u8 pad7;
+} SuIconSlot;
+
+typedef struct SuJobCtx {
+    void *vptr;
+    void *unk04;
+    s32 unk08;
+    s32 unk0C;
+    s32 unk10;
+    void *unk14;
+    s32 unk18;
+    s32 unk1C;
+    u8 unk20;
+    u8 unk21;
+    u8 pad22[6];
+    s32 unk28;
+    s32 unk2C;
+    u8 pad30[8];
+    s32 unk38;
+    s32 unk3C;
+    s32 unk40;
+    s32 unk44;
+    u8 pad48[4];
+    s8 unk4C;
+    u8 pad4D[3];
+    void *unk50;
+    s32 unk54;
+    void *unk58;
+    void *unk5C;
+} SuJobCtx;
+
+typedef struct SuFlagEntry {
+    void *unk00;
+    s32 unk04;
+    u32 flags;
+    s32 unk0C;
+    s32 unk10;
+} SuFlagEntry;
+
+typedef struct SuBufHdr {
+    void *data;
+    s32 size;
+} SuBufHdr;
+
+typedef struct SuLinkedNode {
+    s32 unk0;
+    struct SuLinkedNode *next;
+} SuLinkedNode;
+
+typedef struct SuDialogFlag {
+    u8 pad0[0x10];
+    u8 unk10;
+    u8 pad11[0xF];
+    s32 unk20;
+    u8 pad24[5];
+    u8 unk29;
+} SuDialogFlag;
+
+typedef struct SuHostWrap {
+    u8 pad0[0x54];
+#if FW_VERSION >= 102
+    u8 pad54_102[4];
+#endif
+    SdSaveParam *param;
+} SuHostWrap;
 
 typedef struct SdNewData {
     u8 pad0[0x10];

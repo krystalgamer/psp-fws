@@ -1712,9 +1712,6 @@ typedef struct SuElem20 {
 } SuElem20;
 
 /* a 0x34-byte entry of the SuTable10 list (real type unknown) */
-typedef struct SuEntry34 {
-    u8 unk0[0x34];
-} SuEntry34;
 /* a table with its entry count at 8 and entries at 0x10 (real type unknown) */
 typedef struct SuTable10 {
     s32 unk0;
