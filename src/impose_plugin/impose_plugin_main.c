@@ -44,7 +44,7 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_0000015C);
 void func_0000015C(struct Unk_func_0000015C_0 *arg0) {
     arg0->unk1FD = 0;
     arg0->unk1FE = 0;
-    _ZN3paf8PhWidget13UpdateCamerasEv();
+    ((paf::PhWidget *) arg0)->UpdateCameras();
 }
 #endif
 
@@ -66,7 +66,7 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000180);
 void func_00000180(struct Unk_func_00000180_0 *arg0) {
     arg0->unk1FD = 0;
     arg0->unk1FE = 0;
-    _ZN3paf8PhWidget13UpdateCamerasEv();
+    ((paf::PhWidget *) arg0)->UpdateCameras();
 }
 #endif
 

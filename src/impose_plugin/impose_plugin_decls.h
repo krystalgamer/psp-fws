@@ -88,7 +88,6 @@ extern void __register_frame_info(const void *begin, void *object) __attribute__
 M2C_UNK InputDevice_PspHprm_Unlock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);
-M2C_UNK _ZN3paf8PhWidget13UpdateCamerasEv(void);
 M2C_UNK func_00000000(...);
 void func_00000024(void);
 void func_000000AC(void);

@@ -2034,25 +2034,25 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000B26C);
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000B2C8);
 
 #if FW_VERSION >= 350
-void func_0000B36C(struct Unk_func_0000B36C_0 *arg0) {
+void func_0000B36C(struct Unk_func_0000B36C_0 *arg0, s32 id, float t, void (*cb)(paf::PhWidget *, paf::PhTimer *, int, void *), void *ud) {
     s32 temp_v0;
 
     temp_v0 = arg0->unk14;
     if (temp_v0 == 0) {
 
     } else {
-        _ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_(temp_v0);
+        ((paf::PhWidget *) temp_v0)->SetTimeout(id, t, cb, ud);
     }
 }
 
-void func_0000B39C(struct Unk_func_0000B39C_0 *arg0) {
+void func_0000B39C(struct Unk_func_0000B39C_0 *arg0, s32 id, float t, void (*cb)(paf::PhWidget *, paf::PhTimer *, int, void *), void *ud) {
     s32 temp_v0;
 
     temp_v0 = arg0->unk14;
     if (temp_v0 == 0) {
 
     } else {
-        _ZN3paf8PhWidget11SetIntervalEifPFvPS0_PNS_7PhTimerEiPvES4_(temp_v0);
+        ((paf::PhWidget *) temp_v0)->SetInterval(id, t, cb, ud);
     }
 }
 

@@ -468,7 +468,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00026380);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-s32 func_00026380(void) {
+void func_00026380(void) {
     s32 var_v0;
     struct Unk_func_00026380_temp_v1 *temp_v1;
     struct Unk_func_00026380_temp_v1_2 *temp_v1_2;
@@ -491,12 +491,11 @@ s32 func_00026380(void) {
                 } else {
                     temp_v1_2->unk1FD = 0U;
                     temp_v1_2->unk1FE = 0;
-                    var_v0 = _ZN3paf8PhWidget13UpdateCamerasEv(temp_v1_2);
+                    ((paf::PhWidget *) temp_v1_2)->UpdateCameras();
                 }
             }
         }
     }
-    return var_v0;
 }
 #endif
 

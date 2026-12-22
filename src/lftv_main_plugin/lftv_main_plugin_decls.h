@@ -3550,7 +3550,6 @@ void _ZN14Class_0005D9E8C2Eiiii(struct Unk_func_00050CDC_0 *arg0, s32 arg1, s32 
 void _ZN14Class_0005D9E8D2Ev(struct Unk_func_00050DFC_0 *arg0);
 s32 _ZN14Class_0005DAA0D2Ev(s32 arg0);
 void _ZN14Class_0005DAC0C1Ei(struct Unk_func_00051824_0 *arg0, s32 arg1);
-s32 _ZN3paf8PhWidget13UpdateCamerasEv(void *);
 M2C_UNK func_00000000(...);
 void func_00000168(s32 arg0);
 void func_0000035C(void);
@@ -3991,7 +3990,7 @@ void func_00025E10(M2C_UNK **arg0);
 void func_00025F3C(s32 arg0);
 void func_00025F74(void);
 void func_00026338(void);
-s32 func_00026380(void);
+void func_00026380(void);
 s32 func_000264B4(void);
 void func_000264EC(M2C_UNK **arg0);
 void func_00026514(M2C_UNK **arg0);
