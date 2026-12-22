@@ -182,7 +182,7 @@ INCLUDE_ASM("nonmatchings/paf_0ED8E8", func_000EDBD8);
 
 #if FW_VERSION >= 150 && FW_VERSION < 280
 void func_00095320(void) {
-    func_000F0E94();
+    ((void (*)(void))func_000F0E94)();
 }
 #endif
 
@@ -194,7 +194,7 @@ INCLUDE_ASM("nonmatchings/paf_0ED8E8", func_00095320);
 INCLUDE_ASM("nonmatchings/paf_0ED8E8", func_000EDDE4);
 
 void func_000EDEA4(void) {
-    func_000F0E94();
+    ((void (*)(void))func_000F0E94)();
 }
 
 void func_000EDEC0(void) {

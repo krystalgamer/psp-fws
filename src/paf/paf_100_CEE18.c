@@ -391,9 +391,8 @@ extern "C" void func_000CFA94(Obj_CFA94 *self, const vec4 *pos, s32) {
 }
 
 extern "C" s32 func_000D0CD4(s32);
-void h0CFB7C(void *arg0, float fparg0) __asm__("func_000CFB7C");
 
-void h0CFB7C(void *arg0, float fparg0) {
+void func_000CFB7C(void *arg0, float fparg0) {
     float var_f12;
 
     var_f12 = fparg0;

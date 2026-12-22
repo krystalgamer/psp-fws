@@ -742,8 +742,7 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0E3C);
 
 #if FW_VERSION == 100
 extern "C" void func_000F18E8(void *);
-s32 hF0E94(char *o, s32 id, s32 v) __asm__("func_000F0E94");
-s32 hF0E94(char *o, s32 id, s32 v) {
+s32 func_000F0E94(char *o, s32 id, s32 v) {
     if (id == 0xE) {
         *(s32 *)(o + 0x350) = v;
         func_000F18E8(o);
@@ -767,8 +766,7 @@ extern "C" s32 func_000F0EE4(u8 *self, s32 id, bool *out) {
     }
 }
 
-s32 hF0F30(char *o, s32 id, s32 *out) __asm__("func_000F0F30");
-s32 hF0F30(char *o, s32 id, s32 *out) {
+s32 func_000F0F30(char *o, s32 id, s32 *out) {
     s32 r = 0;
     if (id == 0xE) {
         *out = *(s32 *)(o + 0x350);
@@ -1022,14 +1020,13 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000951B8);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 xDB230BE1(void *, s32, s32) __asm__("scePaf_DB230BE1");
 extern "C" s32 func_000F14FC(char *o, s32 a, s32 b);
 s32 func_000F14FC(char *o, s32 a, s32 b) {
     if ((u16)b == 8) {
         char *w = *(char **)(o + 0x670);
         return (*(s32 (**)(char *, s32, s32))(*(char **)w + 0xB0))(w, a, 0);
     }
-    return xDB230BE1(o, a, b);
+    return ((s32 (*)(void *, s32, s32))scePaf_DB230BE1)(o, a, b);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F14FC);

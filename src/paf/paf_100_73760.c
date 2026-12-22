@@ -147,7 +147,7 @@ extern "C" void func_00073B80(void);
 void func_00073B80(void) { func_000D5CB0(); }
 
 void func_000CD02C(void) {
-    func_000D5CE4();
+    ((void (*)(void))func_000D5CE4)();
 }
 
 extern "C" void func_000C34F0(void *);

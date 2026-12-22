@@ -262,7 +262,6 @@ extern "C" void func_0006D800(FontSlot_6D800 **self, s32 idx, float sz) {
 }
 
 struct R_C6198 { int *p; int q; int cnt; };
-void a_C6198(void *, void *) __asm__("func_000C68A8");
 void func_000C6198_s(R_C6198 *o) __asm__("func_000C6198");
 
 void func_000C6198_s(R_C6198 *o) {
@@ -272,7 +271,7 @@ void func_000C6198_s(R_C6198 *o) {
                 ((void(*)(void *))func_000BA36C)(o->p);
             }
             int t = o->q;
-            a_C6198(&D_001A5B38, &t);
+            ((void (*)(void *, void *))func_000C68A8)(&D_001A5B38, &t);
             sce_paf_private_free(o);
         }
     }
@@ -495,9 +494,8 @@ extern "C" char *func_0006DE6C(s32 arg0, const s32 *key) {
     return it.n + 0x10;
 }
 
-void *g2_(void *) __asm__("func_000C68EC");
 extern "C" void func_0006DFAC(void *, void *);
-void func_000C68A8(void *a) { void *r = g2_(a); if (r) func_0006DFAC(a, r); }
+void func_000C68A8(void *a) { void *r = ((void *(*)(void *))func_000C68EC)(a); if (r) func_0006DFAC(a, r); }
 
 extern "C" s32 func_000C68EC(s32 arg0, s32 arg1) {
     void *n = *(void **) arg0;

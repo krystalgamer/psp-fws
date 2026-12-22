@@ -268,9 +268,8 @@ void func_000EBC80(void) {
     func_000FA4F4();
 }
 
-void func_000EBE00_d(s32 arg0) __asm__("func_000EBE00");
 
-void func_000EBE00_d(s32 arg0) {
+void func_000EBE00(s32 arg0) {
 
     if ((D_0017613E == D_00177EA6) && (D_0017613C == D_0017613A)) {
         return;

@@ -1428,7 +1428,7 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CCF44);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00073B80);
 
 void func_000CD02C(void) {
-    func_000D5CE4();
+    ((void (*)(void))func_000D5CE4)();
 }
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CD048);
