@@ -2138,7 +2138,6 @@ void _ZN14Class_0002ABF0D0Ev(M2C_UNK **arg0);
 #if FW_VERSION == 100
 void _ZN14Class_0002ABF0D1Ev(M2C_UNK **arg0);
 #endif
-void _ZN3paf9FrameworkD1Ev(void *arg0);
 void _ZN3vsh10FixedAlloc6UnlockEPKc(struct Unk_vsh_6286E89D_0 *arg0);
 void *_ZN3vsh10FixedAlloc8InstanceEv(void);
 void _ZN3vsh11ContentInfo13SetOnplayFuncEPFvPvES1_(struct Unk_vsh_FA1DE461_0 *arg0, s32 arg1, s32 arg2);

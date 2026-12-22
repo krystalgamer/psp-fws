@@ -2030,7 +2030,6 @@ extern const f32 D_000446B0;
 extern const f32 D_000446B4;
 extern const f32 D_000446B8;
 s32 func_00004F5C(void *, void *);
-void *_ZN3paf9Framework8InstanceEv(void);
 }
 
 struct RcObj31828 {
@@ -2141,14 +2140,14 @@ extern "C" void func_00031828(s32 self_, s32 wrap_) {
 
     void *s1 = operator new(0x78);
     new (s1) paf::Surface(
-        *(paf::SurfacePool **)((u8 *)_ZN3paf9Framework8InstanceEv() + 0x24),
+        *(paf::SurfacePool **)((u8 *)paf::Framework::Instance() + 0x24),
         w1, (s32)img->h, (ImageMode)4, (ImageOrder)2, false, 1);
     surf1 = s1;
 
     if (split != 0) {
         void *s2 = operator new(0x78);
         new (s2) paf::Surface(
-            *(paf::SurfacePool **)((u8 *)_ZN3paf9Framework8InstanceEv() + 0x24),
+            *(paf::SurfacePool **)((u8 *)paf::Framework::Instance() + 0x24),
             w2, (s32)img->h, (ImageMode)4, (ImageOrder)2, false, 1);
         surf2 = s2;
     }
@@ -2157,7 +2156,7 @@ extern "C" void func_00031828(s32 self_, s32 wrap_) {
         ((paf::Surface *)surf1.ptr)->Copy(0, img->data, (ImageOrder)1, (s32)((sub->img.w + 1) >> 1));
 
         void *c1 = operator new(0x28);
-        void *pool = *(void **)((u8 *)_ZN3paf9Framework8InstanceEv() + 0x24);
+        void *pool = *(void **)((u8 *)paf::Framework::Instance() + 0x24);
         new (c1) paf::SurfaceCLUT((paf::SurfacePool *)pool, (ImageMode)3, 16);
         clut1 = c1;
 

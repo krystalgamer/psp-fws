@@ -22,6 +22,12 @@ namespace vsh {
 }
 }
 namespace paf {
+class Framework {
+public:
+    u8 pad0[0x8C];
+    bool f8C;
+    static Framework *Instance();
+};
 class PhXmList : public PhWidget {
 public:
     static const char *WidgetType();

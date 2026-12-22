@@ -53,6 +53,14 @@ public:
 };
 }
 namespace paf {
+class Framework {
+public:
+    static Framework *Instance();
+    u8 pad0[0x8C];
+    u8 unk8C;
+    u8 pad8D[3];
+    s32 unk90;
+};
 class PhXmList : public PhWidget {
 public:
     static const char *WidgetType();

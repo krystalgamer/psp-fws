@@ -1922,7 +1922,6 @@ s32 func_00007ABC(void *, s32);
 s32 PAF_Resource_DOMGetNodeChildByPos(s32, s32, s32, void **);
 void *PAF_Resource_DOMGetNodeData(void *);
 s32 PAF_Resource_ResolveRefWString(s32, void *, s32, void *, const u16 **, s32 *);
-FwAE30 *_ZN3paf9Framework8InstanceEv(void);
 }
 
 extern "C" const u16 *func_00007A00(void *a0, s32 a1) {
@@ -1941,7 +1940,7 @@ extern "C" const u16 *func_00007A00(void *a0, s32 a1) {
         if (child != 0) {
             void *data = PAF_Resource_DOMGetNodeData(child);
             if (data != 0) {
-                s32 lang = *(s32 *) ((u8 *) _ZN3paf9Framework8InstanceEv() + 0x90);
+                s32 lang = *(s32 *) ((u8 *) paf::Framework::Instance() + 0x90);
                 PAF_Resource_ResolveRefWString(res, data, lang, &work, &ret, &dummyC);
             }
         }
@@ -4943,13 +4942,6 @@ void func_0000A820(s32 arg0) {
     }
 }
 
-namespace paf {
-struct Framework {
-    u8 pad0[0x8C];
-    bool f8C;
-    static Framework *Instance();
-};
-}
 extern "C" s32 func_000192F4(void *, s32);
 extern "C" void func_0001E474(void *, void *, s32);
 extern "C" void func_00002CB0(void *, char *, s32);
@@ -5245,7 +5237,6 @@ struct ObjAE30 {
 struct FwAE30 { u8 pad0[0x8C]; u8 m8C; };
 struct Obj0D3AC;
 extern "C" void func_0000D3AC(Obj0D3AC *, u8);
-extern "C" FwAE30 *_ZN3paf9Framework8InstanceEv(void);
 
 extern "C" void func_0000AE30(ObjAE30 *self, u8 flag) {
     if (self->m50 != 0) {
@@ -5274,7 +5265,7 @@ extern "C" void func_0000AE30(ObjAE30 *self, u8 flag) {
         }
     }
     self->m59 = 0;
-    _ZN3paf9Framework8InstanceEv()->m8C = self->m5A;
+    ((FwAE30 *)paf::Framework::Instance())->m8C = self->m5A;
     if (self->m5B) {
         func_00002188(2);
         self->m5B = 0;

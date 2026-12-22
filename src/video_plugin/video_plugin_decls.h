@@ -28,6 +28,10 @@ public:
 };
 }
 namespace paf {
+class Framework {
+public:
+    static Framework *Instance();
+};
 }
 class PSJSExec {
 public:

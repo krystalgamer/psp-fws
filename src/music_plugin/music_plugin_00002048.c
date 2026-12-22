@@ -103,7 +103,6 @@ void func_000101A8(void);
 s32 func_00010C84(void);
 void func_00003E94(s32, s32);
 void func_000108B4(void);
-void *_ZN3paf9Framework8InstanceEv(void);
 void scePaf_98A6C193(paf::PhXmList *, const paf::SurfaceRCPtr<paf::Surface> &, const paf::SurfaceRCPtr<paf::Surface> &, const vec4 &, const vec4 &, s32, s32);
 }
 
@@ -208,7 +207,7 @@ extern "C" s32 func_00002840(s32 arg0) {
     case 3: {
         s32 r = func_00010C84();
         if (r == 0) {
-            M2C_FIELD(_ZN3paf9Framework8InstanceEv(), u8 *, 0x8C) = 0;
+            M2C_FIELD(paf::Framework::Instance(), u8 *, 0x8C) = 0;
         } else {
             func_00003E94(D_00061E44, r);
         }
@@ -1054,16 +1053,6 @@ call:
 }
 
 #if FW_VERSION == 100
-namespace paf {
-class Framework {
-public:
-    static Framework *Instance();
-    u8 pad0[0x8C];
-    u8 unk8C;
-    u8 pad8D[3];
-    s32 unk90;
-};
-}
 extern "C" {
 extern s32 D_000613D0;
 extern s32 D_00061E1C;
@@ -1511,7 +1500,6 @@ s32 func_00014020(void *);
 paf::SurfaceRCPtr<paf::Surface> func_00016310(s32, void *, s32, s32);
 void func_0000ECC8(void *, s32, s32, paf::SurfaceRCPtr<paf::Surface>);
 s32 func_00010C84(void);
-void *_ZN3paf9Framework8InstanceEv(void);
 }
 
 extern "C" void func_000068D4(paf::PhWidget *arg0, Ev68D4 *arg1, s32 arg2) {
@@ -1535,7 +1523,7 @@ extern "C" void func_000068D4(paf::PhWidget *arg0, Ev68D4 *arg1, s32 arg2) {
             s32 r = func_00010C84();
             if (r == 0) {
                 ((paf::View *)D_00061E00)->PlaySound((const char *)&D_0005BD54);
-                M2C_FIELD(_ZN3paf9Framework8InstanceEv(), u8 *, 0x8C) = 0;
+                M2C_FIELD(paf::Framework::Instance(), u8 *, 0x8C) = 0;
                 const char *pname = M2C_FIELD(parent, const char **, 4);
                 vsh::OptionMenu::Close((paf::View *)D_00061DFC, pname, NULL);
             } else {
