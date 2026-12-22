@@ -2455,7 +2455,7 @@ extern "C" s32 func_00015198(Obj_15198 *self, const psjsname &name, PSJSValue *o
                     void *nd = PAF_Resource_DOMGetNodeData(self->f1C);
                     if (nd != 0) {
                         s32 id;
-                        func_0003419C(self->tbl20->res50, (s32)((char *)nd + 0x40), &id);
+                        func_0003419C((u8 *)self->tbl20->res50, (u8 *)nd + 0x40, (u32 *)&id);
                         if (id != 0) {
                             *out = func_000090C0(self->tbl20, id);
                         }
@@ -5538,8 +5538,7 @@ extern "C" void func_000218DC(s32 vv, s32 cap) {
 struct VArrE219F4 { s32 v; ~VArrE219F4() {} };
 struct VArr219F4 { VArrE219F4 *data; s32 count; s32 capacity; };
 
-void func_000219F4(void *arg0, s32 n) {
-    VArr219F4 *a = (VArr219F4 *) arg0;
+void func_000219F4(VArr219F4 *a, s32 n) {
     if (a->data == 0) {
         a->data = (VArrE219F4 *) func_0002767C(n * 4);
         a->capacity = n;

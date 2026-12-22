@@ -193,7 +193,7 @@ void paf::PhText::SetFirstLine(float line) {
     func_00106A8C(*(struct Unk_func_00106A8C_0 **) ((u8 *) this + 0x1E8), line);
     sb = *(s32 *) ((u8 *) this + 0x330);
     if (sb != 0) {
-        func_000935D8(sb, line);
+        func_000935D8((u8 *)sb, line);
     }
 }
 #else

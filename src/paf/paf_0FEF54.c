@@ -448,7 +448,7 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFAA8);
 #if FW_VERSION == 100
 void func_000FFB04(s32 self) {
     u8 *o = (u8 *)self;
-    if (o[0x24]) func_000FFB44(self);
+    if (o[0x24]) func_000FFB44((Obj_FFB44 *)self);
     o[0x24] = 1;
 }
 #else
@@ -463,14 +463,13 @@ struct Obj_FFB44 {
     u8 unk24;
 };
 
-extern "C" s32 func_000FFB44(s32 arg0) {
-    Obj_FFB44 *self = (Obj_FFB44 *) arg0;
-    void *p = self->unk1C;
-    self->unk24 = 0;
+extern "C" s32 func_000FFB44(Obj_FFB44 *obj) {
+    void *p = obj->unk1C;
+    obj->unk24 = 0;
     func_00100A88(p);
-    self->unk1C = 0;
-    func_001017B4(self->unk20);
-    self->unk20 = 0;
+    obj->unk1C = 0;
+    func_001017B4(obj->unk20);
+    obj->unk20 = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFB44);

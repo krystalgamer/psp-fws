@@ -25,22 +25,22 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00093450);
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00093514);
 
 #if FW_VERSION == 100
-extern "C" void func_000EFA00(void *self);
-extern "C" s32 func_000935D8(s32 arg0, float v) {
-    u8 *self = (u8 *) arg0;
+struct PhScrollObj;
+extern "C" void func_000EFA00(PhScrollObj *scroll);
+extern "C" s32 func_000935D8(u8 *scroll, float v) {
     if (v < 0.0f) {
         v = 0.0f;
     } else {
-        float max = *(float *) (self + 0x334) - *(float *) (self + 0x338);
+        float max = *(float *) (scroll + 0x334) - *(float *) (scroll + 0x338);
         if (max < v) {
             v = max;
         }
     }
-    ((paf::PhHandler *) self)->KillTimerCB(0x1000009);
-    *(float *) (self + 0x330) = v;
-    *(float *) (self + 0x344) = v;
-    func_00106210(*(s32 *) (self + 0x1E8), v / *(float *) (self + 0x334));
-    func_000EFA00(self);
+    ((paf::PhHandler *) scroll)->KillTimerCB(0x1000009);
+    *(float *) (scroll + 0x330) = v;
+    *(float *) (scroll + 0x344) = v;
+    func_00106210(*(s32 *) (scroll + 0x1E8), v / *(float *) (scroll + 0x334));
+    func_000EFA00((PhScrollObj *)scroll);
     return 0;
 }
 #else
@@ -81,7 +81,7 @@ extern "C" s32 func_000EF900(PhScrollEF900 *self, s32 a1, float val, float durat
     self->unk344 = val;
     self->unk33C = self->unk330;
     scePaf_DDA68BE8(self, 0x1000009, duration, 0.0f, a1, (void *) func_000EFB48, 0);
-    func_000EFA00(self);
+    func_000EFA00((PhScrollObj *)self);
     return 0;
 }
 #else
@@ -143,21 +143,20 @@ struct PhScrollObj {
     float f344;
 };
 
-extern "C" void func_000EFA00(void *arg0) {
-    PhScrollObj *self = (PhScrollObj *)arg0;
-    if (self->f344 > 0.0f) {
-        self->appear->SetStyle(6, 0xD, true);
-        self->appear->SetStyle(7, 0xD, true);
+extern "C" void func_000EFA00(PhScrollObj *scroll) {
+    if (scroll->f344 > 0.0f) {
+        scroll->appear->SetStyle(6, 0xD, true);
+        scroll->appear->SetStyle(7, 0xD, true);
     } else {
-        self->appear->SetStyle(6, 0xD, false);
-        self->appear->SetStyle(7, 0xD, false);
+        scroll->appear->SetStyle(6, 0xD, false);
+        scroll->appear->SetStyle(7, 0xD, false);
     }
-    if (self->f344 < self->f334 - self->f338) {
-        self->appear->SetStyle(8, 0xD, true);
-        self->appear->SetStyle(9, 0xD, true);
+    if (scroll->f344 < scroll->f334 - scroll->f338) {
+        scroll->appear->SetStyle(8, 0xD, true);
+        scroll->appear->SetStyle(9, 0xD, true);
     } else {
-        self->appear->SetStyle(8, 0xD, false);
-        self->appear->SetStyle(9, 0xD, false);
+        scroll->appear->SetStyle(8, 0xD, false);
+        scroll->appear->SetStyle(9, 0xD, false);
     }
 }
 #else
@@ -1081,7 +1080,7 @@ int paf::PhSpin::SetMaxSelected(int n) {
         if (n < *(s32 *) ((u8 *) this + 0x344)) {
             r = SetSelected(n);
         } else {
-            func_000F1B14(this, n);
+            func_000F1B14((u8 *)this, n);
             r = 0;
         }
     }
@@ -1245,21 +1244,20 @@ INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0011D238);
 #endif
 
 #if FW_VERSION == 100
-void func_000F1B14(void *arg0, int unused) {
-    u8 *self = (u8 *) arg0;
-    if (self[0x330] != 0 || *(s32 *) (self + 0x344) < *(s32 *) (self + 0x340)) {
-        func_00069234((s32) (self + 0x370), 0xD, 1);
-        func_00069234((s32) (self + 0x430), 0xD, 1);
+void func_000F1B14(u8 *spin, int unused) {
+    if (spin[0x330] != 0 || *(s32 *) (spin + 0x344) < *(s32 *) (spin + 0x340)) {
+        func_00069234((s32) (spin + 0x370), 0xD, 1);
+        func_00069234((s32) (spin + 0x430), 0xD, 1);
     } else {
-        func_00069234((s32) (self + 0x370), 0xD, 0);
-        func_00069234((s32) (self + 0x430), 0xD, 0);
+        func_00069234((s32) (spin + 0x370), 0xD, 0);
+        func_00069234((s32) (spin + 0x430), 0xD, 0);
     }
-    if (self[0x330] != 0 || *(s32 *) (self + 0x344) > *(s32 *) (self + 0x338)) {
-        func_00069234((s32) (self + 0x4F0), 0xD, 1);
-        func_00069234((s32) (self + 0x5B0), 0xD, 1);
+    if (spin[0x330] != 0 || *(s32 *) (spin + 0x344) > *(s32 *) (spin + 0x338)) {
+        func_00069234((s32) (spin + 0x4F0), 0xD, 1);
+        func_00069234((s32) (spin + 0x5B0), 0xD, 1);
     } else {
-        func_00069234((s32) (self + 0x4F0), 0xD, 0);
-        func_00069234((s32) (self + 0x5B0), 0xD, 0);
+        func_00069234((s32) (spin + 0x4F0), 0xD, 0);
+        func_00069234((s32) (spin + 0x5B0), 0xD, 0);
     }
 }
 #else

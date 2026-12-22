@@ -1167,7 +1167,7 @@ s32 func_0002037C(struct Unk_func_0002037C_0 *arg0) {
     arg0->unk8 = 0;
     func_00021874((u8 *)arg0 + 0xC);
     func_00021964((u8 *)arg0 + 0x14);
-    func_00021A6C((u8 *)arg0 + 0x1C);
+    func_00021A6C((VideoMainObj *)((u8 *)arg0 + 0x1C));
     func_00020164((s32*) ((u8 *)arg0 + 0x24));
     func_00020164((s32*) ((u8 *)arg0 + 0x28));
     return 0;

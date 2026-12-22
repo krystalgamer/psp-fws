@@ -250,7 +250,8 @@ struct O_7227C {
     u8 p1[0xC0 - sizeof(Spr_7227C)];
     Spr_7227C sF0;
 };
-extern "C" s32 func_00073500(void *, void **, s32);
+struct Obj_73500;
+extern "C" s32 func_00073500(Obj_73500 *, void **, s32);
 extern "C" s32 func_0007227C(O_7227C *self, void **tex, s32 idx) {
     switch (idx) {
         case 3:
@@ -261,7 +262,7 @@ extern "C" s32 func_0007227C(O_7227C *self, void **tex, s32 idx) {
             if (*tex == 0) self->sF0.fC = 0; else self->sF0.fC = 1;
             break;
         default:
-            func_00073500(self, tex, idx);
+            func_00073500((Obj_73500 *)self, tex, idx);
             break;
     }
     return 0;
@@ -297,7 +298,7 @@ extern "C" s32 func_00072450(Obj72450 *a0) {
 void func_000724F8(s32 arg0, M2C_UNK arg1) {
     ((paf::PhSPrim *) (arg0 + 0x30))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
     ((paf::PhSPrim *) (arg0 + 0xF0))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
-    func_00073A14(arg0, arg1);
+    func_00073A14((ADE34 *)arg0, (vec4 *)arg1);
 }
 
 #if FW_VERSION == 100
@@ -783,40 +784,39 @@ struct Obj_73500 {
     Sub_73500 *s24;
 };
 
-s32 func_00073500(void *arg0, void **a1, s32 a2) {
-    Obj_73500 *self = (Obj_73500 *)arg0;
+extern "C" s32 func_00073500(Obj_73500 *obj, void **a1, s32 a2) {
     if (a2 == 0) {
-        Sub_73500 *s = self->s24;
+        Sub_73500 *s = obj->s24;
         s->flags |= 0x8000;
         func_0000AC60((s32)&s->f64, (s32)*a1);
         if (*a1 == 0) {
-            self->s24->bC = 0;
+            obj->s24->bC = 0;
         } else {
-            self->s24->bC = 1;
+            obj->s24->bC = 1;
         }
         return 1;
     } else if (a2 != 2) {
-        Sub_73500 *s = self->s24;
+        Sub_73500 *s = obj->s24;
         s->flags |= 0x8000;
         func_0000AC60((s32)&s->f64, (s32)*a1);
         if (*a1 == 0) {
-            self->s24->bC = 0;
+            obj->s24->bC = 0;
         } else {
-            self->s24->bC = 1;
+            obj->s24->bC = 1;
         }
         return 1;
     } else {
         if (*a1 == 0) {
-            if (self->s20 != 0) {
-                self->s20->dtor();
+            if (obj->s20 != 0) {
+                obj->s20->dtor();
             }
-            self->s20 = 0;
+            obj->s20 = 0;
             return 0;
         }
-        if (self->v94() < 0) {
+        if (obj->v94() < 0) {
             return -1;
         }
-        Sub_73500 *s = self->s20;
+        Sub_73500 *s = obj->s20;
         s->flags |= 0x8000;
         func_0000AC60((s32)&s->f64, (s32)*a1);
         return 1;
@@ -938,9 +938,7 @@ struct ODE34 { VDE34 *vt; };
 struct PDE34 { WDE34 *vt; };
 struct ADE34 { char p[0x1c]; unsigned char *x1c; PDE34 *x20; ODE34 *x24; };
 
-void func_00073A14(s32 arg0, M2C_UNK arg1) {
-    ADE34 *a = (ADE34 *) arg0;
-    vec4 *v = (vec4 *) arg1;
+void func_00073A14(ADE34 *a, vec4 *v) {
     a->x24->vt->f(a->x24, 0x12, v);
     if (a->x20) a->x20->vt->f(a->x20, 0x12, v);
     if (a->x1c) ((int (*)(unsigned char *, int, vec4 *)) func_0004A290)(a->x1c, 0x12, v);

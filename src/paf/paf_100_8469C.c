@@ -378,7 +378,7 @@ INCLUDE_ASM("nonmatchings/paf_100_8469C", func_00084DE8);
 
 #if FW_VERSION < 200
 Class_0019A170::~Class_0019A170() {
-    func_000E1520((s32) ((u8 *) this + 0x370));
+    func_000E1520((PafVec *) ((u8 *) this + 0x370));
     func_00087510((s32) ((u8 *) this + 0x360));
 }
 #endif
@@ -564,7 +564,7 @@ s32 func_00085428(void *arg0, s32 arg1, s32 arg2) {
         var_v0 = ((M2C_UNK) ((paf::PhWidget *) (arg0))->paf::PhWidget::SetStyle((int) (arg1), (int) (arg2)));
     } else {
         ((struct PafMenuListObj *) arg0)->unk354 = arg2;
-        func_00086FB8((s32) arg0);
+        func_00086FB8((Layout_86FB8 *) arg0);
         var_v0 = 0;
     }
     return var_v0;
@@ -1005,7 +1005,7 @@ extern "C" s32 func_00086270(Obj_86270 *self, s32 count, float h) {
         }
     }
     func_000E0308(self, count);
-    func_00086FB8((char *)self);
+    func_00086FB8((Layout_86FB8 *)self);
     func_000E10F8((ScrollHost_E10F8 *)self);
     return 0;
 }
@@ -1422,18 +1422,17 @@ struct Layout_86FB8 {
     paf::PhWidget *w358;
 };
 
-extern "C" void func_00086FB8(char *arg0) {
-    Layout_86FB8 *self = (Layout_86FB8 *)arg0;
-    u32 flags = self->flags;
+extern "C" void func_00086FB8(Layout_86FB8 *layout) {
+    u32 flags = layout->flags;
     float y;
     if (flags & 0x20) {
-        y = self->f33C + self->f324;
+        y = layout->f33C + layout->f324;
     } else if (flags & 0x10) {
-        y = self->f33C;
+        y = layout->f33C;
     } else {
-        y = self->f33C + self->f324 * 0.5f;
+        y = layout->f33C + layout->f324 * 0.5f;
     }
-    paf::PhWidget *w = self->w358;
+    paf::PhWidget *w = layout->w358;
     vec4 pos;
     pos.x = 0.0f;
     pos.y = y;
@@ -1593,7 +1592,7 @@ extern "C" void func_000E1188(char *self, char *p) {
         r = *(float *)(self + 0x348);
     }
     *(float *)(self + 0x33C) = r;
-    func_00086FB8(self);
+    func_00086FB8((Layout_86FB8 *)self);
     func_000E0E78(self);
 }
 #else
@@ -1705,8 +1704,7 @@ struct PafVec {
     s32 cnt;
 };
 
-s32 func_000E1520(s32 arg0) {
-    PafVec *v = (PafVec *)arg0;
+s32 func_000E1520(PafVec *v) {
     char *d = v->data;
     if (d) {
         s32 i = v->cnt - 1;

@@ -1160,8 +1160,7 @@ INCLUDE_ASM("nonmatchings/wlan", func_00002E2C);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-void func_00002350(void *arg0, s32 arg1) {
-    SceWlanSoftc250 *obj = (SceWlanSoftc250 *)arg0;
+void func_00002350(SceWlanSoftc250 *obj, s32 arg1) {
     s32 temp_a3;
     SceWlanPkt *temp_a2;
 
@@ -1219,8 +1218,7 @@ void func_00003664(SceWlanSoftc250 *arg0) {
 #endif
 
 #if FW_VERSION < 201
-void func_00002350(void *arg0, s32 arg1) {
-    SceWlanSoftc *obj = (SceWlanSoftc *)arg0;
+void func_00002350(SceWlanSoftc *obj, s32 arg1) {
     s32 temp_a3;
     SceWlanPkt *temp_a2;
 
@@ -3350,8 +3348,7 @@ INCLUDE_RODATA("nonmatchings/wlan", D_00017608);
 #endif
 
 #if FW_VERSION >= 300
-s32 func_00003CE0(struct Unk_func_00003CE0_0 *arg0) {
-    SceWlanSoftc250 *obj = (SceWlanSoftc250 *)arg0;
+s32 func_00003CE0(SceWlanSoftc250 *obj) {
     s32 temp_s1;
     SceWlanPkt *temp_s0;
 
@@ -3901,12 +3898,11 @@ INCLUDE_RODATA("nonmatchings/wlan", D_00018DE4);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-void func_0000806C(void *arg0) {
-    SceWlanMac250 *obj = (SceWlanMac250 *)arg0;
+void func_0000806C(SceWlanMac250 *obj) {
     void *temp_s1;
 
     temp_s1 = obj->sc;
-    if (arg0 != NULL) {
+    if (obj != NULL) {
         sceKernelDeleteEventFlag(obj->bus.evf);
         sceKernelDeleteSema(obj->bus.sema);
         sceKernelDeleteEventFlag(obj->evfB8);
@@ -3915,7 +3911,7 @@ void func_0000806C(void *arg0) {
         func_000067B8(obj->sc, obj->rxBuf);
         sceKernelDmaOpFree(obj->dmaOp);
         func_000067B8(obj->sc, obj->dmaBuf);
-        func_000067B8(temp_s1, arg0);
+        func_000067B8(temp_s1, obj);
     }
 }
 
@@ -4023,12 +4019,11 @@ void func_000083DC(void) {
     sceSysregMsifResetDisable(1);
 }
 
-void func_00008424(void *arg0) {
-    SceWlanMac250 *obj = (SceWlanMac250 *)arg0;
+void func_00008424(SceWlanMac250 *obj) {
     s32 *temp_a3;
     s32 *temp_t6;
     SceWlanBus *temp_t9;
-    temp_t9 = (SceWlanBus *)(arg0 + 0xC);
+    temp_t9 = (SceWlanBus *)((u8 *)obj + 0xC);
     temp_t6 = (s32 *)temp_t9->reg;
     temp_a3 = (s32 *)temp_t9->reg1C;
     *temp_t6 |= 0x2020;
@@ -4228,13 +4223,12 @@ s32 func_00008870(SceWlanMac *mac, s32 ms) {
     return 0;
 }
 
-s32 func_00008914(void *arg0, s32 arg1, u16 *arg2) {
-    SceWlanMac250 *obj = (SceWlanMac250 *)arg0;
+s32 func_00008914(SceWlanMac250 *obj, s32 arg1, u16 *arg2) {
     s32 temp_s2;
 
     *arg2 = 0;
     sceKernelWaitSema(obj->bus.sema, 1, NULL);
-    temp_s2 = func_0000BD90((s32) (arg0 + 0xC), arg1, 2, (s32) arg2);
+    temp_s2 = func_0000BD90((s32) ((u8 *)obj + 0xC), arg1, 2, (s32) arg2);
     *arg2 = __builtin_allegrex_wsbh(*arg2);
     sceKernelSignalSema(obj->bus.sema, 1);
     return temp_s2;
@@ -4268,23 +4262,21 @@ s32 func_0000AF9C(SceWlanMac *mac, s32 a, u16 *p) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-s32 func_00008A10(void *arg0, s32 arg1, s32 *arg2) {
-    SceWlanMac250 *obj = (SceWlanMac250 *)arg0;
+s32 func_00008A10(SceWlanMac250 *obj, s32 arg1, s32 *arg2) {
     s32 temp_s2;
 
     *arg2 = 0;
     sceKernelWaitSema(obj->bus.sema, 1, NULL);
-    temp_s2 = func_0000BD90((s32) (arg0 + 0xC), arg1, 4, (s32) arg2);
+    temp_s2 = func_0000BD90((s32) ((u8 *)obj + 0xC), arg1, 4, (s32) arg2);
     sceKernelSignalSema(obj->bus.sema, 1);
     return temp_s2;
 }
 
-s32 func_00008A84(void *arg0, s32 arg1, s32 *arg2) {
-    SceWlanMac250 *obj = (SceWlanMac250 *)arg0;
+s32 func_00008A84(SceWlanMac250 *obj, s32 arg1, s32 *arg2) {
     s32 temp_s1;
 
     sceKernelWaitSema(obj->bus.sema, 1, NULL);
-    temp_s1 = __builtin_allegrex_max(func_0000BE8C((s32) (arg0 + 0xC), arg1, *arg2, 2), -1);
+    temp_s1 = __builtin_allegrex_max(func_0000BE8C((s32) ((u8 *)obj + 0xC), arg1, *arg2, 2), -1);
     sceKernelSignalSema(obj->bus.sema, 1);
     return temp_s1;
 }
@@ -5393,8 +5385,7 @@ s32 func_0001232C(SceWlanMac250 *arg0) {
 #endif
 
 #if FW_VERSION >= 282
-s32 func_00012614(void *arg0) {
-    SceWlanMac250 *obj = (SceWlanMac250 *)arg0;
+s32 func_00012614(SceWlanMac250 *obj) {
     SceWlanFrameHdr *temp_s0;
     SceWlanPkt *temp_v0;
 

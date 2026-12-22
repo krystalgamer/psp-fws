@@ -242,7 +242,8 @@ struct O_FC69C {
     u8 p1[0xC0 - sizeof(Spr_FC69C)];
     Spr_FC69C sF0;
 };
-extern "C" s32 func_000FD920(void *, void **, s32);
+struct Obj_FD920;
+extern "C" s32 func_000FD920(Obj_FD920 *, void **, s32);
 extern "C" s32 func_000FC69C(O_FC69C *self, void **tex, s32 idx) {
     switch (idx) {
         case 3:
@@ -253,7 +254,7 @@ extern "C" s32 func_000FC69C(O_FC69C *self, void **tex, s32 idx) {
             if (*tex == 0) self->sF0.fC = 0; else self->sF0.fC = 1;
             break;
         default:
-            func_000FD920(self, tex, idx);
+            func_000FD920((Obj_FD920 *)self, tex, idx);
             break;
     }
     return 0;
@@ -794,40 +795,39 @@ struct Obj_FD920 {
     Sub_FD920 *s24;
 };
 
-s32 func_000FD920(void *arg0, void **a1, s32 a2) {
-    Obj_FD920 *self = (Obj_FD920 *)arg0;
+extern "C" s32 func_000FD920(Obj_FD920 *obj, void **a1, s32 a2) {
     if (a2 == 0) {
-        Sub_FD920 *s = self->s24;
+        Sub_FD920 *s = obj->s24;
         s->flags |= 0x8000;
         func_0000C8BC((s32)&s->f64, (s32)*a1);
         if (*a1 == 0) {
-            self->s24->bC = 0;
+            obj->s24->bC = 0;
         } else {
-            self->s24->bC = 1;
+            obj->s24->bC = 1;
         }
         return 1;
     } else if (a2 != 2) {
-        Sub_FD920 *s = self->s24;
+        Sub_FD920 *s = obj->s24;
         s->flags |= 0x8000;
         func_0000C8BC((s32)&s->f64, (s32)*a1);
         if (*a1 == 0) {
-            self->s24->bC = 0;
+            obj->s24->bC = 0;
         } else {
-            self->s24->bC = 1;
+            obj->s24->bC = 1;
         }
         return 1;
     } else {
         if (*a1 == 0) {
-            if (self->s20 != 0) {
-                self->s20->dtor();
+            if (obj->s20 != 0) {
+                obj->s20->dtor();
             }
-            self->s20 = 0;
+            obj->s20 = 0;
             return 0;
         }
-        if (self->v94() < 0) {
+        if (obj->v94() < 0) {
             return -1;
         }
-        Sub_FD920 *s = self->s20;
+        Sub_FD920 *s = obj->s20;
         s->flags |= 0x8000;
         func_0000C8BC((s32)&s->f64, (s32)*a1);
         return 1;

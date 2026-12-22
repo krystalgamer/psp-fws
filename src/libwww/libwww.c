@@ -252,16 +252,14 @@ void func_00000870(struct Unk_func_00000870_0 *arg0) {
 #endif
 
 #if FW_VERSION < 303
-void func_000008BC(void *arg0, s32 arg1, s32 arg2) {
-    NfBrowserCtx *obj = (NfBrowserCtx *)arg0;
+void func_000008BC(NfBrowserCtx *obj, s32 arg1, s32 arg2) {
     obj->peerHost->ops->fnA8(obj->unkB54);
-    sceHVNetfront_Module_21E620AF(arg2, (s32) (arg0 + 0xA88), (s32) (arg0 + 0xA98));
+    sceHVNetfront_Module_21E620AF(arg2, (s32) ((u8 *)obj + 0xA88), (s32) ((u8 *)obj + 0xA98));
 }
 #else
-void func_000008BC(void *arg0, s32 arg1, s32 arg2) {
-    NfWwwObj *obj = (NfWwwObj *)arg0;
+void func_000008BC(NfWwwObj *obj, s32 arg1, s32 arg2) {
     ((M2C_UNK (*)(s32))((NfVt *)((void *)((NfWwwObj *)(obj->unkB54))->unk0C))->fnA8)(obj->unkB5C);
-    sceHVNetfront_Module_21E620AF(arg2, (s32) (arg0 + 0xA90), (s32) (arg0 + 0xAA0));
+    sceHVNetfront_Module_21E620AF(arg2, (s32) ((u8 *)obj + 0xA90), (s32) ((u8 *)obj + 0xAA0));
 }
 
 void func_00000910(struct Unk_func_00000910_0 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
@@ -335,11 +333,10 @@ void func_00000A40(struct Unk_func_00000A40_0 *arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION < 303
-void func_00000A40(struct Unk_func_00000A40_0 *arg0, s32 arg1, s32 arg2) {
-    NfBrowserCtx *obj = (NfBrowserCtx *)arg0;
+void func_00000A40(NfBrowserCtx *obj, s32 arg1, s32 arg2) {
     NfWwwObj *temp_v0;
     temp_v0 = (NfWwwObj *)(obj->peerHost);
-    ((M2C_UNK (*)(s32, s32, struct Unk_func_00000A40_temp_v0 *, s32, s32))((NfVt *)((void *)temp_v0->unk0C))->fn60)(temp_v0->unk14, obj->unkB50, arg0->unkB54, arg1, arg2);
+    ((M2C_UNK (*)(s32, s32, s32, s32, s32))((NfVt *)((void *)temp_v0->unk0C))->fn60)(temp_v0->unk14, obj->unkB50, obj->unkB54, arg1, arg2);
 }
 #else
 void func_00000A7C(struct Unk_func_00000A7C_0 *arg0) {
@@ -360,9 +357,8 @@ void func_00000AE4(struct Unk_func_00000AE4_0 *arg0) {
     arg0->unkB54->unkC->unk6C(arg0->unkB58, arg0->unkB5C);
 }
 #else
-void func_00000AE4(struct Unk_func_00000AE4_0 *arg0) {
-    NfBrowserCtx *obj = (NfBrowserCtx *)arg0;
-    obj->peerHost->ops->fn6C(obj->unkB50, arg0->unkB54);
+void func_00000AE4(NfBrowserCtx *obj) {
+    obj->peerHost->ops->fn6C(obj->unkB50, obj->unkB54);
 }
 #endif
 
@@ -371,9 +367,8 @@ void func_00000B10(struct Unk_func_00000B10_0 *arg0, M2C_UNK arg1) {
     arg0->unkB54->unkC->unk70(arg0->unkB58, arg0->unkB5C, arg1);
 }
 #else
-void func_00000B10(struct Unk_func_00000B10_0 *arg0, s32 arg1) {
-    NfBrowserCtx *obj = (NfBrowserCtx *)arg0;
-    obj->peerHost->ops->fn70(obj->unkB50, arg0->unkB54, arg1);
+void func_00000B10(NfBrowserCtx *obj, s32 arg1) {
+    obj->peerHost->ops->fn70(obj->unkB50, obj->unkB54, arg1);
 }
 #endif
 
@@ -382,9 +377,8 @@ void func_00000B40(struct Unk_func_00000B40_0 *arg0, M2C_UNK arg1, M2C_UNK arg2)
     arg0->unkB54->unkC->unk74(arg0->unkB58, arg0->unkB5C, arg1, arg2);
 }
 #else
-void func_00000B40(struct Unk_func_00000B40_0 *arg0, s32 arg1, s32 arg2) {
-    NfBrowserCtx *obj = (NfBrowserCtx *)arg0;
-    obj->peerHost->ops->fn74(obj->unkB50, arg0->unkB54, arg1, arg2);
+void func_00000B40(NfBrowserCtx *obj, s32 arg1, s32 arg2) {
+    obj->peerHost->ops->fn74(obj->unkB50, obj->unkB54, arg1, arg2);
 }
 #endif
 
@@ -393,9 +387,8 @@ void func_00000B78(struct Unk_func_00000B78_0 *arg0, M2C_UNK arg1, M2C_UNK arg2)
     arg0->unkB54->unkC->unk78(arg0->unkB58, arg0->unkB5C, arg1, arg2);
 }
 #else
-void func_00000B78(struct Unk_func_00000B78_0 *arg0, s32 arg1, s32 arg2) {
-    NfBrowserCtx *obj = (NfBrowserCtx *)arg0;
-    obj->peerHost->ops->fn78(obj->unkB50, arg0->unkB54, arg1, arg2);
+void func_00000B78(NfBrowserCtx *obj, s32 arg1, s32 arg2) {
+    obj->peerHost->ops->fn78(obj->unkB50, obj->unkB54, arg1, arg2);
 }
 #endif
 
@@ -3710,8 +3703,7 @@ void func_00014C9C(struct Unk_func_00014C9C_0 *arg0, s32 *arg1, s32 *arg2) {
 #endif
 
 #if FW_VERSION < 303
-void func_00014C9C(struct Unk_func_00014C9C_0 *arg0, s32 *arg1, s32 *arg2) {
-    NfWwwObj *obj = (NfWwwObj *)arg0;
+void func_00014C9C(NfWwwObj *obj, s32 *arg1, s32 *arg2) {
     if (arg1 != NULL) {
         *arg1 = obj->unkB28;
     }
@@ -6987,8 +6979,7 @@ s32 func_00035AF4(struct Unk_func_00035AF4_0 *arg0, M2C_UNK arg1) {
 INCLUDE_ASM("nonmatchings/libwww", func_00035BB8);
 
 #if FW_VERSION < 303
-s32 func_00035CD4(s32 arg0) {
-    NfWwwObj *obj = (NfWwwObj *)arg0;
+s32 func_00035CD4(NfWwwObj *obj) {
     M2C_UNK (*temp_v0)(s32);
     s32 temp_a0;
     s32 var_s0;
@@ -6998,7 +6989,7 @@ s32 func_00035CD4(s32 arg0) {
     var_s2 = 0;
     var_v0 = ((NfWwwObj *)((void *)obj->unk1C))->unk20C;
     if (var_v0 > 0) {
-        var_s0 = arg0;
+        var_s0 = (s32)obj;
         do {
             temp_a0 = var_s0 + 0x54C;
             var_s2 += 1;
@@ -7011,8 +7002,7 @@ s32 func_00035CD4(s32 arg0) {
     return var_v0;
 }
 #else
-s32 func_00035CD4(s32 arg0) {
-    NfWwwObj *obj = (NfWwwObj *)arg0;
+s32 func_00035CD4(NfWwwObj *obj) {
     M2C_UNK (*temp_v0)(s32);
     s32 temp_a0;
     s32 var_s0;
@@ -7022,7 +7012,7 @@ s32 func_00035CD4(s32 arg0) {
     var_s2 = 0;
     var_v0 = ((NfWwwObj *)((void *)obj->unk1C))->unk20C;
     if (var_v0 > 0) {
-        var_s0 = arg0;
+        var_s0 = (s32)obj;
         do {
             temp_a0 = var_s0 + 0x54C;
             var_s2 += 1;
@@ -9040,8 +9030,7 @@ void func_0004CB38(void) {
 
 INCLUDE_ASM("nonmatchings/libwww", func_0004CB40);
 
-s32 func_0004CCD0(s32 arg0) {
-    NfWwwObj *obj = (NfWwwObj *)arg0;
+s32 func_0004CCD0(NfWwwObj *obj) {
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v0_3;
@@ -9058,8 +9047,8 @@ s32 func_0004CCD0(s32 arg0) {
     if (temp_v0_3 != 0) {
         sceHVNetfront_Module_88977645(temp_v0_3, -1);
     }
-    sceHVNetfront_Module_C04FADD9(arg0 + 8);
-    return sceHVNetfront_Module_C04FADD9(arg0 + 0x44);
+    sceHVNetfront_Module_C04FADD9((s32)((u8 *)obj + 8));
+    return sceHVNetfront_Module_C04FADD9((s32)((u8 *)obj + 0x44));
 }
 
 INCLUDE_ASM("nonmatchings/libwww", func_0004CD40);

@@ -560,8 +560,7 @@ INCLUDE_RODATA("nonmatchings/video_main_plugin_00664C", D_000508B8);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_0000CACC);
 
-void func_00029334(s32 arg0) {
-    paf::PhHandler *obj = (paf::PhHandler *)arg0;
+void func_00029334(paf::PhHandler *obj) {
     obj->paf::PhHandler::KillTimerCB(0x01000009);
     obj->paf::PhHandler::KillTimerCB(0x0100000A);
 }
@@ -1780,11 +1779,10 @@ void func_000180A0(void *arg0) {
     func_0003737C((s32) arg0, 0, 0);
 }
 
-void func_000180E0(void *arg0) {
-    VideoMainObj *obj = (VideoMainObj *)arg0;
+void func_000180E0(VideoMainObj *obj) {
     obj->unk94 = (u8) obj->unk96;
-    func_000377F4((s32) arg0, 1);
-    func_00037568((s32) arg0);
+    func_000377F4((s32) obj, 1);
+    func_00037568((s32) obj);
 }
 
 void func_00018118(VideoMainObj *arg0) {
@@ -1919,7 +1917,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_00019FD8);
 void func_0001A01C(void) {
     if (D_00055470 != 0) {
         if (((VideoMainFlags *)D_00055470)->unk10 != 0) {
-            func_000180E0((void *) D_00055470);
+            func_000180E0((VideoMainObj *) D_00055470);
         } else {
             func_000180A0((void *) D_00055470);
         }
@@ -2850,7 +2848,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_0000FC34);
 INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_0000FE2C);
 
 void func_0000FF18(s32 arg0) {
-    func_00042E1C(arg0 + 0x258);
+    func_00042E1C((VideoMainObj *)((u8 *)arg0 + 0x258));
 }
 
 void func_0000FF34(s32 arg0) {
@@ -2937,9 +2935,8 @@ void func_000100B4(s32 arg0) {
 #endif
 
 #if FW_VERSION == 271
-s32 func_000100D0(struct Unk_func_000100D0_0 *arg0) {
-    VideoMainObj *obj = (VideoMainObj *)arg0;
-    if (func_00016C08(obj->unk9FC, (s32) &arg0->padA44[0x1EC]) != 0) {
+s32 func_000100D0(VideoMainObj *obj) {
+    if (func_00016C08(obj->unk9FC, (s32) ((u8 *)obj + 0xC30)) != 0) {
         obj->unkC30 = -1;
     }
     return 0;

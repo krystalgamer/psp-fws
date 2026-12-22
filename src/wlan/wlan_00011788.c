@@ -563,14 +563,13 @@ INCLUDE_ASM("nonmatchings/wlan_00011788", func_00006338);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-s32 func_00006338(void *arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4) {
-    SceWlanSoftc250 *obj = (SceWlanSoftc250 *)arg0;
+s32 func_00006338(SceWlanSoftc250 *obj, s32 arg1, s32 arg2, u32 arg3, s32 arg4) {
     M2C_UNK (*temp_v0)(void *, s32, s32, u32, s32);
     s32 var_s0;
     SceWlanMac250 *temp_s2;
     var_s0 = 0;
     temp_s2 = (SceWlanMac250 *)(obj->mac250);
-    func_000022C0(arg0);
+    func_000022C0(obj);
     if ((obj->flags & 0x3800) != 0x800) {
         var_s0 = 0x80410D14;
     } else if ((temp_s2->nAddrs < arg1) || ((u32) temp_s2->txLen < arg3)) {
@@ -581,7 +580,7 @@ s32 func_00006338(void *arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4) {
             temp_v0(temp_s2, arg1, arg2, arg3, arg4);
         }
     }
-    func_000022E4(arg0);
+    func_000022E4(obj);
     return var_s0;
 }
 #endif

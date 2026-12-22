@@ -161,7 +161,8 @@ INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_0009F5E8);
 
 #if FW_VERSION < 201
 #if FW_VERSION == 100
-extern "C" s32 func_000A04BC(void *, s32, s32, void *, void *, s32, u32 *);
+struct FontCtxA04BC;
+extern "C" s32 func_000A04BC(FontCtxA04BC *, s32, s32, void *, void *, s32, u32 *);
 
 extern "C" s32 func_0009F6D8(u8 *arg0, s32 arg1, s32 arg2, s32 *err) {
     *err = 0;
@@ -181,7 +182,7 @@ extern "C" s32 func_0009F6D8(u8 *arg0, s32 arg1, s32 arg2, s32 *err) {
         if (__builtin_expect(*err != 0, 0)) {
             return 0;
         }
-        return func_000A04BC(arg0, arg1, 0, 0, 0, arg2, (u32 *)err);
+        return func_000A04BC((FontCtxA04BC *)arg0, arg1, 0, 0, 0, arg2, (u32 *)err);
     }
     if (*err == 0) {
         *err = 0x80460003;
@@ -198,7 +199,7 @@ struct Obj_9F7AC {
     s32 f0, f4, f8, fC, f10;
     s32 f14, f18, f1C, f20;
 };
-extern "C" s32 func_000A04BC(void *, s32, s32, void *, void *, s32, u32 *);
+extern "C" s32 func_000A04BC(FontCtxA04BC *, s32, s32, void *, void *, s32, u32 *);
 
 extern "C" s32 func_0009F7AC(Obj_9F7AC *self, s32 a1, s32 a2, u32 *err) {
     s32 mode;
@@ -221,7 +222,7 @@ extern "C" s32 func_0009F7AC(Obj_9F7AC *self, s32 a1, s32 a2, u32 *err) {
         *err = 0x80460003;
         return 0;
     }
-    return func_000A04BC(self, 0, a1, 0, 0, mode, err);
+    return func_000A04BC((FontCtxA04BC *)self, 0, a1, 0, 0, mode, err);
 }
 #endif
 
@@ -230,7 +231,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_0009F7AC);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_000A04BC(void *, s32, s32, void *, void *, s32, u32 *);
+extern "C" s32 func_000A04BC(FontCtxA04BC *, s32, s32, void *, void *, s32, u32 *);
 
 extern "C" s32 func_0009F84C(void *a0, void *a1, void *a2, u32 *err) {
     if (a1 == 0) {
@@ -241,7 +242,7 @@ extern "C" s32 func_0009F84C(void *a0, void *a1, void *a2, u32 *err) {
         *err = 0x80460003;
         return 0;
     }
-    return func_000A04BC(a0, 0, 0, a1, a2, 4, err);
+    return func_000A04BC((FontCtxA04BC *)a0, 0, 0, a1, a2, 4, err);
 }
 #endif
 
@@ -250,7 +251,8 @@ INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_0009F84C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_000A061C(struct Own_9F8B8 *);
+struct FontSlot_A061C;
+extern "C" s32 func_000A061C(FontSlot_A061C *);
 
 extern "C" s32 func_0009F8B8(struct Obj_9F8B8 *o) {
     s32 r = 0x80460003;
@@ -258,7 +260,7 @@ extern "C" s32 func_0009F8B8(struct Obj_9F8B8 *o) {
         if (o->flag != 0) {
             o->flag = 0;
             o->owner->cnt->n--;
-            func_000A061C(o->owner);
+            func_000A061C((FontSlot_A061C *)o->owner);
             func_000A0774((struct PafFontSlotBuf *) o);
         }
         r = 0;
@@ -819,8 +821,7 @@ struct FontSlotA04BC {
 extern "C" u8 *func_000A05D8(struct PafFontMgr *);
 extern "C" void *func_000A092C(void *, s32, s32, void *, void *, s32, u32 *);
 
-extern "C" s32 func_000A04BC(void *arg0, s32 a1, s32 a2, void *a3, void *a4, s32 a5, u32 *outErr) {
-    FontCtxA04BC *ctx = (FontCtxA04BC *)arg0;
+extern "C" s32 func_000A04BC(FontCtxA04BC *ctx, s32 a1, s32 a2, void *a3, void *a4, s32 a5, u32 *outErr) {
     *outErr = 0;
     if (ctx == 0) {
         *outErr = 0x80460002;
@@ -913,8 +914,7 @@ struct FontSlot_A061C {
 };
 extern "C" s32 func_000A4430(void *, u32, s32);
 
-extern "C" s32 func_000A061C(struct Own_9F8B8 *arg0) {
-    FontSlot_A061C *slot = (FontSlot_A061C *) arg0;
+extern "C" s32 func_000A061C(FontSlot_A061C *slot) {
     if (slot->opened == 0) {
         return 0;
     }
@@ -3764,7 +3764,7 @@ void func_0008E024(void *arg0, void *arg1) {
 
 #if FW_VERSION >= 150
 void func_0008E040(s32 arg0, s32 arg1) {
-    func_00091848((s32) &D_000E20E8, arg0, arg1);
+    func_00091848((Pool_91848 *) &D_000E20E8, (Node_91848 *) arg0, (void *) arg1);
     D_000E20C8 = 1;
 }
 #endif
@@ -3905,7 +3905,7 @@ int paf::Surface::Lock() {
 
     if (*((u8 *) this + 0x54) == 0) {
         *((u8 *) this + 0x54) = 1;
-        return func_0008F7F0(this, 0);
+        return func_0008F7F0((Surf8F7F0 *)this, 0);
     }
     return 0;
 }

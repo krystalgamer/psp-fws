@@ -2978,7 +2978,7 @@ void func_00099E84(Obj_99C88 *, Ev_99C88 *);
             self->widget->KillTimerCB(KTID); \
             paf::PhTimer t; \
             func_000515D4(&t, 0, 0.0f, 0.0f); \
-            func_00051894(&t, D_000DA310); \
+            func_00051894((Timer_51894 *)&t, D_000DA310); \
             ((void (*)(void *, paf::PhTimer *, s32, void *))CB)(self->widget, &t, 0, self->unkD70); \
         } else { \
             scePaf_DDA68BE8(self->widget, TID, delay, duration, curve, (void *)CB, self->unkD70); \
@@ -3007,7 +3007,7 @@ extern "C" s32 func_0007EEE4(Obj_7EEE4 *self, s32 id, float delay, float duratio
             self->widget->KillTimerCB(0x100000D);
             paf::PhTimer t;
             func_000515D4(&t, 0, 0.0f, 0.0f);
-            func_00051894(&t, D_000DA310);
+            func_00051894((Timer_51894 *)&t, D_000DA310);
             ((void (*)(void *, paf::PhTimer *, s32, void *))func_000826B8)(self->widget, &t, 0, self->unkD70);
         } else {
             scePaf_DDA68BE8(self->widget, 0x100000D, delay, duration, 0, (void *)func_000826B8, self->unkD70);
@@ -3024,7 +3024,7 @@ extern "C" s32 func_0007EEE4(Obj_7EEE4 *self, s32 id, float delay, float duratio
             self->widget->KillTimerCB(0x1000016);
             paf::PhTimer t;
             func_000515D4(&t, 0, 0.0f, 0.0f);
-            func_00051894(&t, D_000DA310);
+            func_00051894((Timer_51894 *)&t, D_000DA310);
             ((void (*)(void *, paf::PhTimer *, s32, void *))func_00082E78)(self->widget, &t, 0, self->unkD70);
         } else {
             scePaf_DDA68BE8(self->widget, 0x1000016, delay, duration, curve, (void *)func_00082E78, self->unkD70);
@@ -3037,7 +3037,7 @@ extern "C" s32 func_0007EEE4(Obj_7EEE4 *self, s32 id, float delay, float duratio
             self->widget->KillTimerCB(0x1000019);
             paf::PhTimer t;
             func_000515D4(&t, 0, 0.0f, 0.0f);
-            func_00051894(&t, D_000DA310);
+            func_00051894((Timer_51894 *)&t, D_000DA310);
             ((void (*)(void *, paf::PhTimer *, s32, void *))func_00082A28)(self->widget, &t, 0, self->unkD70);
         } else {
             scePaf_DDA68BE8(self->widget, 0x1000019, delay, duration, curve | 0x100, (void *)func_00082A28, self->unkD70);
@@ -3048,7 +3048,7 @@ extern "C" s32 func_0007EEE4(Obj_7EEE4 *self, s32 id, float delay, float duratio
             self->widget->KillTimerCB(0x1000019);
             paf::PhTimer t;
             func_000515D4(&t, 0, 0.0f, 0.0f);
-            func_00051894(&t, D_000DA310);
+            func_00051894((Timer_51894 *)&t, D_000DA310);
             ((void (*)(void *, paf::PhTimer *, s32, void *))func_00082BE8)(self->widget, &t, 0, self->unkD70);
         } else {
             self->widget->SetTimeout(0x1000019, delay, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00082BE8, self->unkD70);
@@ -5172,7 +5172,7 @@ extern "C" const float D_000DAA94;
             self->widget->KillTimerCB(ID); \
             paf::PhTimer t; \
             func_000515D4(&t, 0, 0.0f, 0.0f); \
-            func_00051894(&t, D_000DAA94); \
+            func_00051894((Timer_51894 *)&t, D_000DAA94); \
             ((void (*)(void *, paf::PhTimer *, s32, void *))CB)(self->widget, &t, 0, self->unk410); \
         } else { \
             scePaf_DDA68BE8(self->widget, ID, delay, duration, curve, (void *)CB, self->unk410); \
@@ -6470,7 +6470,8 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F5E8);
 
 #if FW_VERSION < 201
 #if FW_VERSION == 100
-extern "C" s32 func_000A04BC(void *, s32, s32, void *, void *, s32, u32 *);
+struct FontCtxA04BC;
+extern "C" s32 func_000A04BC(FontCtxA04BC *, s32, s32, void *, void *, s32, u32 *);
 
 extern "C" s32 func_0009F6D8(u8 *arg0, s32 arg1, s32 arg2, s32 *err) {
     *err = 0;
@@ -6490,7 +6491,7 @@ extern "C" s32 func_0009F6D8(u8 *arg0, s32 arg1, s32 arg2, s32 *err) {
         if (__builtin_expect(*err != 0, 0)) {
             return 0;
         }
-        return func_000A04BC(arg0, arg1, 0, 0, 0, arg2, (u32 *)err);
+        return func_000A04BC((FontCtxA04BC *)arg0, arg1, 0, 0, 0, arg2, (u32 *)err);
     }
     if (*err == 0) {
         *err = 0x80460003;
@@ -6507,7 +6508,7 @@ struct Obj_9F7AC {
     s32 f0, f4, f8, fC, f10;
     s32 f14, f18, f1C, f20;
 };
-extern "C" s32 func_000A04BC(void *, s32, s32, void *, void *, s32, u32 *);
+extern "C" s32 func_000A04BC(FontCtxA04BC *, s32, s32, void *, void *, s32, u32 *);
 
 extern "C" s32 func_0009F7AC(Obj_9F7AC *self, s32 a1, s32 a2, u32 *err) {
     s32 mode;
@@ -6530,7 +6531,7 @@ extern "C" s32 func_0009F7AC(Obj_9F7AC *self, s32 a1, s32 a2, u32 *err) {
         *err = 0x80460003;
         return 0;
     }
-    return func_000A04BC(self, 0, a1, 0, 0, mode, err);
+    return func_000A04BC((FontCtxA04BC *)self, 0, a1, 0, 0, mode, err);
 }
 #endif
 
@@ -6539,7 +6540,7 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F7AC);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_000A04BC(void *, s32, s32, void *, void *, s32, u32 *);
+extern "C" s32 func_000A04BC(FontCtxA04BC *, s32, s32, void *, void *, s32, u32 *);
 
 extern "C" s32 func_0009F84C(void *a0, void *a1, void *a2, u32 *err) {
     if (a1 == 0) {
@@ -6550,7 +6551,7 @@ extern "C" s32 func_0009F84C(void *a0, void *a1, void *a2, u32 *err) {
         *err = 0x80460003;
         return 0;
     }
-    return func_000A04BC(a0, 0, 0, a1, a2, 4, err);
+    return func_000A04BC((FontCtxA04BC *)a0, 0, 0, a1, a2, 4, err);
 }
 #endif
 
@@ -6559,7 +6560,8 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F84C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_000A061C(struct Own_9F8B8 *);
+struct FontSlot_A061C;
+extern "C" s32 func_000A061C(FontSlot_A061C *);
 
 extern "C" s32 func_0009F8B8(struct Obj_9F8B8 *o) {
     s32 r = 0x80460003;
@@ -6567,7 +6569,7 @@ extern "C" s32 func_0009F8B8(struct Obj_9F8B8 *o) {
         if (o->flag != 0) {
             o->flag = 0;
             o->owner->cnt->n--;
-            func_000A061C(o->owner);
+            func_000A061C((FontSlot_A061C *)o->owner);
             func_000A0774((struct PafFontSlotBuf *) o);
         }
         r = 0;
@@ -7183,8 +7185,7 @@ struct FontSlotA04BC {
 extern "C" u8 *func_000A05D8(struct PafFontMgr *);
 extern "C" void *func_000A092C(void *, s32, s32, void *, void *, s32, u32 *);
 
-extern "C" s32 func_000A04BC(void *arg0, s32 a1, s32 a2, void *a3, void *a4, s32 a5, u32 *outErr) {
-    FontCtxA04BC *ctx = (FontCtxA04BC *)arg0;
+extern "C" s32 func_000A04BC(FontCtxA04BC *ctx, s32 a1, s32 a2, void *a3, void *a4, s32 a5, u32 *outErr) {
     *outErr = 0;
     if (ctx == 0) {
         *outErr = 0x80460002;
@@ -7277,8 +7278,7 @@ struct FontSlot_A061C {
 };
 extern "C" s32 func_000A4430(void *, u32, s32);
 
-extern "C" s32 func_000A061C(struct Own_9F8B8 *arg0) {
-    FontSlot_A061C *slot = (FontSlot_A061C *) arg0;
+extern "C" s32 func_000A061C(FontSlot_A061C *slot) {
     if (slot->opened == 0) {
         return 0;
     }

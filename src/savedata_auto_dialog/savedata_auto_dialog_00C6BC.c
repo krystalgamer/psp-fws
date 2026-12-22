@@ -1022,66 +1022,66 @@ Class_00020010::Class_00020010() {
 }
 
 Class_00020010::~Class_00020010() {
-    func_0000E834(this);
+    func_0000E834((SdSaveEntry *) this);
 }
 
 void func_0000E7A4(SdSaveParam *arg0) {
     arg0->unkA34 = 0;
     sce_paf_private_memset(((u8 *)arg0) + 0xA20, 0, 0x10);
-    func_0000E7E0(arg0);
+    func_0000E7E0((SdSaveEntry *) arg0);
 }
 
-void func_0000E7E0(s32 arg0)
+void func_0000E7E0(SdSaveEntry *arg0)
 {
-    func_0000E9F8((void *) arg0);
-    ((VStr *) (arg0 + 4))->Assign(D_0001FFE0);
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s16 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x114) = 0;
-    M2C_FIELD(arg0, s16 *, 0x118) = 0;
-    M2C_FIELD(arg0, s32 *, 0x918) = 0;
-    M2C_FIELD(arg0, s16 *, 0x91C) = 0;
-    M2C_FIELD(arg0, s32 *, 0xA1C) = 0;
-    ((SdSaveParam *)arg0)->unkA30 = 0;
+    func_0000E9F8(arg0);
+    ((VStr *) &arg0->name)->Assign(D_0001FFE0);
+    arg0->state = 0;
+    arg0->title[0] = 0;
+    arg0->titleLen = 0;
+    arg0->detail[0] = 0;
+    arg0->detailLen = 0;
+    arg0->subTitle[0] = 0;
+    arg0->subTitleLen = 0;
+    arg0->unkA30 = 0;
 }
 
-void func_0000E834(void *arg0) {
+void func_0000E834(SdSaveEntry *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, (0xA34 + LAYOUT_102_P16));
+    temp_v0 = arg0->sfoHandle;
     if (temp_v0 != 0) {
         func_0000A734(temp_v0);
-        M2C_FIELD(arg0, s32 *, (0xA34 + LAYOUT_102_P16)) = 0;
+        arg0->sfoHandle = 0;
     }
 }
 
 s32 func_0000E870(void *o) {
-    SdSaveParam *obj = (SdSaveParam *)o;
-    const char *name = M2C_FIELD(o, const char **, 4);
+    SdSaveEntry *obj = (SdSaveEntry *) o;
+    const char *name = obj->name;
     s32 ret;
     s32 r;
 
     if (name[0] == '_') {
-        M2C_FIELD(o, s32 *, 0x10) = 2;
+        obj->state = 2;
         return 0x80102006;
     }
     ret = 0;
-    if (obj->unkA34 == 0) {
+    if (obj->sfoHandle == 0) {
         ret = func_00014BE0(name, 0);
         if (ret < 0) {
-            M2C_FIELD(o, s32 *, 0x10) = 2;
+            obj->state = 2;
             return ret;
         }
         if (ret == 0) {
             return 0x80102000;
         }
-        obj->unkA34 = ret;
+        obj->sfoHandle = ret;
         if (ret < 0) {
             return ret;
         }
     }
     func_0000E900((SuStateObj *)(o));
-    M2C_FIELD(o, s32 *, 0x10) = 1;
+    obj->state = 1;
     return 0;
 }
 
@@ -1094,57 +1094,56 @@ void func_0000E900(SuStateObj *arg0) {
         arg0->unk10 = 2;
     }
     obj_2->unkA30 = buf[0x500];
-    func_0000EA3C((s32) arg0, (s32) buf);
+    func_0000EA3C((SdSaveEntry *) arg0, buf);
 }
 
 s32 func_0000E95C(void *o) {
-    SdSaveParam *obj = (SdSaveParam *)o;
+    SdSaveEntry *obj = (SdSaveEntry *) o;
     s32 sz;
-    if (func_00012000(M2C_FIELD(o, const char **, 4), 0, &sz) < 0) {
+    if (func_00012000(obj->name, 0, &sz) < 0) {
         goto clr;
     }
-    func_0000E9F8((SdSaveParam *)(o));
-    obj->unkA28 = sz;
-    M2C_FIELD(o, char **, 0xA20) = new char[sz];
-    if (M2C_FIELD(o, char **, 0xA20) != 0) {
-        obj->unkA24 = obj->unkA28;
-        if (func_00016060(M2C_FIELD(o, s32 *, 4), (u8 *) o + 0xA20, 0) <= 0) {
-            func_0000E9F8((SdSaveParam *)(o));
+    func_0000E9F8(obj);
+    obj->iconSize = sz;
+    obj->iconBuf = new char[sz];
+    if (obj->iconBuf != 0) {
+        obj->iconBufSize = obj->iconSize;
+        if (func_00016060((s32) obj->name, &obj->iconBuf, 0) <= 0) {
+            func_0000E9F8(obj);
             return 0;
         }
     }
     return 1;
 clr:
-    obj->unkA20 = 0;
-    obj->unkA24 = 0;
-    obj->unkA28 = 0;
+    obj->iconBuf = 0;
+    obj->iconBufSize = 0;
+    obj->iconSize = 0;
     return 0;
 }
 
-void func_0000E9F8(SdSaveParam *arg0) {
+void func_0000E9F8(SdSaveEntry *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, (0xA20 + LAYOUT_102_P16));
+    temp_v0 = (s32) arg0->iconBuf;
     if (temp_v0 != 0) {
-        operator delete[]((void *) (temp_v0));
-        M2C_FIELD(arg0, s32 *, (0xA20 + LAYOUT_102_P16)) = 0;
-        M2C_FIELD(arg0, s32 *, (0xA24 + LAYOUT_102_P16)) = 0;
-        M2C_FIELD(arg0, s32 *, (0xA28 + LAYOUT_102_P16)) = 0;
+        operator delete[]((void *) temp_v0);
+        arg0->iconBuf = 0;
+        arg0->iconBufSize = 0;
+        arg0->iconSize = 0;
     }
 }
 
 #if FW_VERSION == 100
-extern "C" void func_0000EA3C(void *arg0, void *buf) {
-    u8 *self = (u8 *) arg0;
+extern "C" void func_0000EA3C(SdSaveEntry *arg0, void *buf) {
     char *b = (char *) buf;
-    if ((M2C_FIELD(self, s32 *, 0x114) = func_0000EB74(b, sce_paf_private_strlen((s32) b), (u16 *) (self + 0x14), 0x80)) <= 0) {
-        M2C_FIELD(self, u16 *, 0x14) = 0;
+    if ((arg0->titleLen = func_0000EB74(b, sce_paf_private_strlen((s32) b), arg0->title, 0x80)) <= 0) {
+        arg0->title[0] = 0;
     }
-    if ((M2C_FIELD(self, s32 *, 0x918) = func_0000EB74(b + 0x100, sce_paf_private_strlen((s32) (b + 0x100)), (u16 *) (self + 0x118), 0x400)) <= 0) {
-        M2C_FIELD(self, u16 *, 0x118) = 0;
+    if ((arg0->detailLen = func_0000EB74(b + 0x100, sce_paf_private_strlen((s32) (b + 0x100)), arg0->detail, 0x400)) <= 0) {
+        arg0->detail[0] = 0;
     }
-    if ((M2C_FIELD(self, s32 *, 0xA1C) = func_0000EB74(b + 0x80, sce_paf_private_strlen((s32) (b + 0x80)), (u16 *) (self + 0x91C), 0x80)) <= 0) {
-        M2C_FIELD(self, u16 *, 0x91C) = 0;
+    if ((arg0->subTitleLen = func_0000EB74(b + 0x80, sce_paf_private_strlen((s32) (b + 0x80)), arg0->subTitle, 0x80)) <= 0) {
+        arg0->subTitle[0] = 0;
     }
 }
 #else
@@ -1234,7 +1233,7 @@ extern "C" s32 func_0000EF18(SdPreviewLoader *self, SuTable10 * t) {
     VStr *name;
     void *w;
 
-    func_0000E7E0((s32) self->item);
+    func_0000E7E0((SdSaveEntry *) self->item);
     name = (VStr *) ((u8 *) self->item + 4);
     name->Assign((const char *) func_00009C9C(t, self->curIndex));
     func_0000BD58((SuStateObj *)(self), 2);
@@ -1278,7 +1277,7 @@ s32 func_0000EFD4(void *o, s32 job) {
     if (func_0000CC48(self->owner, &self->tex, ((SuJobWnd *) self->unk1C)->unkA20, ((SuJobWnd *) self->unk1C)->unkA28) == 0) {
         ((paf::SurfaceRCPtr<Rc_00003B4C> *) &self->tex)->operator=(0);
     }
-    func_0000E9F8((SdSaveParam *)(self->unk1C));
+    func_0000E9F8((SdSaveEntry *)(self->unk1C));
     return 0;
 }
 
@@ -1322,7 +1321,7 @@ s32 func_0000F198(SdPreviewLoader *o) {
         o->curIndex = k;
         o->nextIndex = -1;
     }
-    func_0000E7E0((s32)o->item);
+    func_0000E7E0((SdSaveEntry *) o->item);
     p = (SuPageCtx *)(o->owner);
     q = (u8 *) (void *)o->item + 4;
     ((VStr *) q)->Assign((const char *) func_00009C9C(p->table, o->curIndex));

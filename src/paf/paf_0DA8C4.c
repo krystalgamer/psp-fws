@@ -3274,18 +3274,17 @@ struct Layout_86FB8 {
     paf::PhWidget *w358;
 };
 
-extern "C" void func_00086FB8(char *arg0) {
-    Layout_86FB8 *self = (Layout_86FB8 *)arg0;
-    u32 flags = self->flags;
+extern "C" void func_00086FB8(Layout_86FB8 *layout) {
+    u32 flags = layout->flags;
     float y;
     if (flags & 0x20) {
-        y = self->f33C + self->f324;
+        y = layout->f33C + layout->f324;
     } else if (flags & 0x10) {
-        y = self->f33C;
+        y = layout->f33C;
     } else {
-        y = self->f33C + self->f324 * 0.5f;
+        y = layout->f33C + layout->f324 * 0.5f;
     }
-    paf::PhWidget *w = self->w358;
+    paf::PhWidget *w = layout->w358;
     vec4 pos;
     pos.x = 0.0f;
     pos.y = y;
@@ -3550,8 +3549,7 @@ struct PafVec {
     s32 cnt;
 };
 
-s32 func_000E1520(s32 arg0) {
-    PafVec *v = (PafVec *)arg0;
+s32 func_000E1520(PafVec *v) {
     char *d = v->data;
     if (d) {
         s32 i = v->cnt - 1;

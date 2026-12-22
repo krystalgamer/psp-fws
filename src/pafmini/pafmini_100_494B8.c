@@ -25,13 +25,12 @@ struct PhText100_494B8 {
     u32 flags184;
 };
 
-extern "C" void func_000494B8(void *arg0, s32 a1) {
-    PhText100_494B8 *self = (PhText100_494B8 *) arg0;
-    for (u32 i = 0; i < self->count; i++) {
-        Deque16C_494B8 *deq = &self->deq;
+extern "C" void func_000494B8(PhText100_494B8 *text, s32 a1) {
+    for (u32 i = 0; i < text->count; i++) {
+        Deque16C_494B8 *deq = &text->deq;
         ((s32 (*)(void *, s32)) func_00050290)(&deq->chunks[(s32) i >> 3][i & 7], a1);
     }
-    self->flags184 |= 0x8001;
+    text->flags184 |= 0x8001;
 }
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_494B8", D_000D77D0);
@@ -134,7 +133,7 @@ extern "C" void func_0006075C(void *self, s32 a1, void *a2) {
 extern "C" void func_000608A8(void *p) {
     char *t = (char *)p;
     *(void **)t = D_000D7C38;
-    func_0004C4D8((s32)t);
+    func_0004C4D8((PhText_4C4D8 *)t);
     sceKernelDeleteSema(*(s32 *)(t + 0x18C));
     func_0004CDAC(t + 0x178);
     func_0004C884(t + 0x16C);
@@ -147,7 +146,7 @@ extern "C" void func_00049898(char *t);
 
 extern "C" void func_00049898(char *t) {
     *(void **)t = &D_000D7C38;
-    func_0004C4D8(t);
+    func_0004C4D8((PhText_4C4D8 *)t);
     sceKernelDeleteSema(*(s32 *)(t + 0x18C));
     func_0004CDAC(t + 0x178);
     func_0004C884(t + 0x16C);
@@ -160,7 +159,7 @@ extern "C" void func_000498FC(char *t);
 
 extern "C" void func_000498FC(char *t) {
     *(void **)t = &D_000D7C38;
-    func_0004C4D8(t);
+    func_0004C4D8((PhText_4C4D8 *)t);
     sceKernelDeleteSema(*(s32 *)(t + 0x18C));
     func_0004CDAC(t + 0x178);
     func_0004C884(t + 0x16C);

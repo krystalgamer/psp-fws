@@ -93,8 +93,7 @@ void func_000273A8(struct Unk_func_000273A8_0 *arg0) {
 struct SI_020E40;
 struct E_020E40 { s32 a; SI_020E40 *s; }; struct Arr_020E40 { E_020E40 *p; s32 n; };
 
-void func_000273B8(struct Unk_func_000273B8_0 *arg0) {
-    Arr_020E40 *a = (Arr_020E40 *)arg0;
+void func_000273B8(struct Arr_020E40 *a) {
     E_020E40 *p = a->p;
     if (p) {
         s32 i = a->n - 1;

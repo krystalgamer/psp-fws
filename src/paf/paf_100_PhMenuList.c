@@ -470,7 +470,7 @@ s32 func_00091BD4(s32 arg0, s32 arg1, s32 arg2) {
 
     temp_a4 = arg2 & 0xFF;
     if (arg1 != 0x32) {
-        var_v0 = func_0008B9EC(arg0, arg1, temp_a4);
+        var_v0 = func_0008B9EC((paf::PhWidget *)arg0, arg1, temp_a4);
     } else {
         ((struct PafMenuListObj *) arg0)->unk6C8 = (s8) temp_a4;
         func_00092C78(arg0);

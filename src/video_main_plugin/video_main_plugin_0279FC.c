@@ -22,7 +22,7 @@ u32 func_00027DB4(u8 *arg0, s32 *arg1) {
     u32 temp_s0;
 
     temp_s0 = (u8) *arg0 >> 6;
-    *arg1 = __builtin_allegrex_ext(func_00027E10((s32) arg0), 1, 0xB);
+    *arg1 = __builtin_allegrex_ext(func_00027E10((VideoMainFlags *) arg0), 1, 0xB);
     return temp_s0;
 }
 
@@ -30,8 +30,7 @@ void func_00027DF4(s32 arg0) {
     func_00027E28(arg0 + 6);
 }
 
-s32 func_00027E10(s32 arg0) {
-    VideoMainFlags *obj = (VideoMainFlags *)arg0;
+s32 func_00027E10(VideoMainFlags *obj) {
     return (obj->unk01 + (obj->unk00 << 8)) & 0xFFFF;
 }
 

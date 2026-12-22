@@ -982,8 +982,7 @@ struct PafObjVec {
     s32 cnt;
 };
 
-s32 func_000C4588(s32 arg0) {
-    PafObjVec *v = (PafObjVec *)arg0;
+s32 func_000C4588(PafObjVec *v) {
     PafObj *d = v->data;
     if (d) {
         s32 i = v->cnt - 1;
@@ -1024,7 +1023,7 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4604);
 #endif
 
 Class_00199160::~Class_00199160() {
-    func_000C4588((s32) ((u8 *) this + 4));
+    func_000C4588((PafObjVec *) ((u8 *) this + 4));
 }
 
 s32 func_000C46A8(s32 arg0, s32 arg1) {

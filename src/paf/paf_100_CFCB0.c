@@ -15,7 +15,7 @@ extern "C" s32 func_000CFCB0(void *p, u32 n) {
             u32 cur = *(u32 *)(self + 0x158);
             if (cur < n) n = cur;
             *(u32 *)(self + 0x158) = cur - n;
-            func_000D0D3C((s32) self);
+            func_000D0D3C((PhText_D0D3C *) self);
             D_001397E8 = 0;
             r = n;
         }

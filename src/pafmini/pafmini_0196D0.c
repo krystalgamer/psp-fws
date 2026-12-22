@@ -857,9 +857,7 @@ Class_000FF5D8_2::~Class_000FF5D8_2() {
 struct S1A9C8 { int a; int b; };
 struct C1A9C8 { const void *vt; int pad; S1A9C8 s; long n; };
 
-void func_0001A9C8(void *arg0, const void *arg1, long arg2) {
-    C1A9C8 *t = (C1A9C8 *) arg0;
-    const S1A9C8 *s = (const S1A9C8 *) arg1;
+void func_0001A9C8(C1A9C8 *t, const S1A9C8 *s, long arg2) {
     func_00013B68((Unk_func_00013B68_0 *) t);
     t->vt = &D_000D1EB0;
     t->s = *s;
@@ -879,9 +877,7 @@ void func_0001A9C8(M2C_UNK **arg0) {
 #endif
 
 #if FW_VERSION == 100
-void func_0001A9F8(void *arg0, const void *arg1, long arg2) {
-    C1A9C8 *t = (C1A9C8 *) arg0;
-    const S1A9C8 *s = (const S1A9C8 *) arg1;
+void func_0001A9F8(C1A9C8 *t, const S1A9C8 *s, long arg2) {
     func_00013B68((Unk_func_00013B68_0 *) t);
     t->vt = &D_000D1EB0;
     t->s = *s;

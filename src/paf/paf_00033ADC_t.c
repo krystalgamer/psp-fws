@@ -907,12 +907,18 @@ s32 func_00041960(s32 arg0) {
     return 0;
 }
 
-extern "C" s32 func_00041A04(s32 *, s32, s32, s32, s32, s32);
+struct Res_41A04 {
+    s32 type;
+    s32 fd;
+    s32 f08;
+    u8 *hdr;
+};
+extern "C" s32 func_00041A04(Res_41A04 *, s32, s32, s32, s32, s32);
 
-extern "C" s32 func_00041968(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
+extern "C" s32 func_00041968(Res_41A04 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
     s32 loc;
     s32 r = -0x78;
-    if (self[0] == 1) {
+    if (self->type == 1) {
         r = func_0003F7CC((s32) self, p1, (s32) &loc);
         if (r == 0) {
             r = func_00041A04(self, loc, p2, p3, p4, p5);
@@ -922,27 +928,20 @@ extern "C" s32 func_00041968(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) 
 }
 
 extern "C" s64 sceIoLseek(s32, s64, s32);
-struct Res_41A04 {
-    s32 type;
-    s32 fd;
-    s32 f08;
-    u8 *hdr;
-};
 static inline u16 mk2_41A04(u8 b0, u8 b1) {
     return (b1 << 8) | b0;
 }
-extern "C" s32 func_00041A04(s32 *arg0, s32 node, s32 a2, s32 a3, s32 a4, s32 a5) {
-    Res_41A04 *self = (Res_41A04 *)arg0;
+extern "C" s32 func_00041A04(Res_41A04 *res, s32 node, s32 a2, s32 a3, s32 a4, s32 a5) {
     void **outHandle = (void **)a2;
     u16 *outType = (u16 *)a3;
     void **outBuf = (void **)a4;
     u32 *outSize = (u32 *)a5;
     s32 err;
-    if (self->type != 1) {
+    if (res->type != 1) {
         err = -120;
         goto fail;
     }
-    if (self->fd == -1) {
+    if (res->fd == -1) {
         err = -119;
         goto fail;
     }
@@ -952,16 +951,16 @@ extern "C" s32 func_00041A04(s32 *arg0, s32 node, s32 a2, s32 a3, s32 a4, s32 a5
             err = -105;
             goto fail;
         }
-        const u8 *base = self->hdr + 0x10;
+        const u8 *base = res->hdr + 0x10;
         u32 ofs = mk4(base[0x70], base[0x71], base[0x72], base[0x73]) + mk4(data[8], data[9], data[10], data[11]);
         void *buf = (void *)sce_paf_private_malloc(mk4(data[4], data[5], data[6], data[7]));
         if (buf == 0) {
             err = -3;
             goto fail;
         }
-        sceIoLseek(self->fd, (s64)(s32)ofs, 0);
-        sceIoRead(self->fd, buf, mk4(data[4], data[5], data[6], data[7]));
-        sceIoLseek(self->fd, 0, 0);
+        sceIoLseek(res->fd, (s64)(s32)ofs, 0);
+        sceIoRead(res->fd, buf, mk4(data[4], data[5], data[6], data[7]));
+        sceIoLseek(res->fd, 0, 0);
         *outType = mk2_41A04(data[0], data[1]);
         u32 sz = mk4(data[4], data[5], data[6], data[7]);
         *outHandle = buf;
@@ -977,14 +976,14 @@ fail:
     return err;
 }
 
-extern "C" s32 func_0003651C(s32 *, s32, s32, s32, s32, s32, s32, s32);
-extern "C" s32 func_00036460(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7);
+extern "C" s32 func_0003651C(Res_41A04 *, s32, s32, s32, s32, s32, s32, s32);
+extern "C" s32 func_00036460(Res_41A04 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7);
 
-extern "C" s32 func_00036460(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7) {
+extern "C" s32 func_00036460(Res_41A04 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7) {
     s32 loc;
     s32 r = -0x78;
-    if (self[0] == 1) {
-        r = func_0003FA44(self, p1, &loc);
+    if (self->type == 1) {
+        r = func_0003FA44((s32 *)self, p1, &loc);
         if (r == 0) {
             r = func_0003651C(self, loc, p2, p3, p4, p5, p6, p7);
         }
@@ -992,8 +991,7 @@ extern "C" s32 func_00036460(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, 
     return r;
 }
 
-extern "C" s32 func_0003651C(s32 *arg0, s32 node, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    Res_41A04 *self = (Res_41A04 *)arg0;
+extern "C" s32 func_0003651C(Res_41A04 *res, s32 node, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     void **outHandle = (void **)a2;
     u16 *outType = (u16 *)a3;
     void **outBuf = (void **)a4;
@@ -1001,11 +999,11 @@ extern "C" s32 func_0003651C(s32 *arg0, s32 node, s32 a2, s32 a3, s32 a4, s32 a5
     void **outClut = (void **)a6;
     u32 *outClutSize = (u32 *)a7;
     s32 err;
-    if (self->type != 1) {
+    if (res->type != 1) {
         err = -120;
         goto fail;
     }
-    if (self->fd == -1) {
+    if (res->fd == -1) {
         err = -119;
         goto fail;
     }
@@ -1015,16 +1013,16 @@ extern "C" s32 func_0003651C(s32 *arg0, s32 node, s32 a2, s32 a3, s32 a4, s32 a5
             err = -105;
             goto fail;
         }
-        const u8 *base = self->hdr + 0x10;
+        const u8 *base = res->hdr + 0x10;
         u32 ofs = mk4(base[0x78], base[0x79], base[0x7A], base[0x7B]) + mk4(data[8], data[9], data[10], data[11]);
         void *buf = (void *)sce_paf_private_malloc(mk4(data[4], data[5], data[6], data[7]));
         if (buf == 0) {
             err = -3;
             goto fail;
         }
-        sceIoLseek(self->fd, (s64)(s32)ofs, 0);
-        sceIoRead(self->fd, buf, mk4(data[4], data[5], data[6], data[7]));
-        sceIoLseek(self->fd, 0, 0);
+        sceIoLseek(res->fd, (s64)(s32)ofs, 0);
+        sceIoRead(res->fd, buf, mk4(data[4], data[5], data[6], data[7]));
+        sceIoLseek(res->fd, 0, 0);
         *outHandle = buf;
         u16 t = mk2_41A04(data[0], data[1]);
         *outBuf = buf;
@@ -1044,13 +1042,13 @@ fail:
     return err;
 }
 
-extern "C" s32 func_00036828(s32 *, s32, s32, s32, s32, s32);
-extern "C" s32 func_0003678C(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5);
+extern "C" s32 func_00036828(Res_41A04 *, s32, s32, s32, s32, s32);
+extern "C" s32 func_0003678C(Res_41A04 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5);
 
-extern "C" s32 func_0003678C(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
+extern "C" s32 func_0003678C(Res_41A04 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
     s32 loc;
     s32 r = -0x78;
-    if (self[0] == 1) {
+    if (self->type == 1) {
         r = func_0003F8BC((s32) self, p1, (s32) &loc);
         if (r == 0) {
             r = func_00036828(self, loc, p2, p3, p4, p5);
@@ -1059,18 +1057,17 @@ extern "C" s32 func_0003678C(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) 
     return r;
 }
 
-extern "C" s32 func_00036828(s32 *arg0, s32 node, s32 a2, s32 a3, s32 a4, s32 a5) {
-    Res_41A04 *self = (Res_41A04 *)arg0;
+extern "C" s32 func_00036828(Res_41A04 *res, s32 node, s32 a2, s32 a3, s32 a4, s32 a5) {
     void **outHandle = (void **)a2;
     u16 *outType = (u16 *)a3;
     void **outBuf = (void **)a4;
     u32 *outSize = (u32 *)a5;
     s32 err;
-    if (self->type != 1) {
+    if (res->type != 1) {
         err = -120;
         goto fail;
     }
-    if (self->fd == -1) {
+    if (res->fd == -1) {
         err = -119;
         goto fail;
     }
@@ -1080,16 +1077,16 @@ extern "C" s32 func_00036828(s32 *arg0, s32 node, s32 a2, s32 a3, s32 a4, s32 a5
             err = -105;
             goto fail;
         }
-        const u8 *base = self->hdr + 0x10;
+        const u8 *base = res->hdr + 0x10;
         u32 ofs = mk4(base[0x80], base[0x81], base[0x82], base[0x83]) + mk4(data[8], data[9], data[10], data[11]);
         void *buf = (void *)sce_paf_private_malloc(mk4(data[4], data[5], data[6], data[7]));
         if (buf == 0) {
             err = -3;
             goto fail;
         }
-        sceIoLseek(self->fd, (s64)(s32)ofs, 0);
-        sceIoRead(self->fd, buf, mk4(data[4], data[5], data[6], data[7]));
-        sceIoLseek(self->fd, 0, 0);
+        sceIoLseek(res->fd, (s64)(s32)ofs, 0);
+        sceIoRead(res->fd, buf, mk4(data[4], data[5], data[6], data[7]));
+        sceIoLseek(res->fd, 0, 0);
         *outType = mk2_41A04(data[0], data[1]);
         u32 sz = mk4(data[4], data[5], data[6], data[7]);
         *outHandle = buf;

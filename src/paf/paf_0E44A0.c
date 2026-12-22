@@ -115,7 +115,7 @@ struct SRender_19A6C0 {
 };
 struct M_19A6C0_6B8 {
     u8 pad[0x10];
-    inline ~M_19A6C0_6B8() { func_000E1520((int) this); }
+    inline ~M_19A6C0_6B8() { func_000E1520((struct PafVec *) this); }
 };
 class Class_0019A6C0_Dtor : public paf::PhWidget {
 public:
@@ -306,14 +306,13 @@ extern "C" void func_000E5390(paf::PhWidget *self) {
 extern "C" void func_000E8714(paf::PhWidget *);
 extern "C" void func_000E8898(paf::PhWidget *);
 
-s32 func_0008B9EC(s32 arg0, s32 id, s32 v) {
-    paf::PhWidget *self = (paf::PhWidget *) arg0;
+s32 func_0008B9EC(paf::PhWidget *w, s32 id, s32 v) {
     if (id != 0xE)
-        return self->SetStyle(id, v);
-    *(s32 *)((char *)self + 0x360) = v;
-    ((paf::PhWidget *) arg0)->SetStyle(3, 0xE, (v & ~0xF0) | 0x30);
-    func_000E8714(self);
-    func_000E8898(self);
+        return w->SetStyle(id, v);
+    *(s32 *)((char *)w + 0x360) = v;
+    w->SetStyle(3, 0xE, (v & ~0xF0) | 0x30);
+    func_000E8714(w);
+    func_000E8898(w);
     return 0;
 }
 
