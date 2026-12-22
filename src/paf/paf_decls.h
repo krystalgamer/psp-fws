@@ -8,7 +8,29 @@ typedef struct PafRbNode {
     struct PafRbNode *parent;
     struct PafRbNode *left;
     struct PafRbNode *right;
+    u32 key;
 } PafRbNode;
+
+struct PafRbTree {
+    s32 root;
+    s32 count;
+};
+
+struct PafDListNode {
+    struct PafDListNode *next;
+    struct PafDListNode *prev;
+};
+
+struct PafAnimTimer {
+    u8 pad0[0x14];
+    s32 count;
+    s32 saved;
+    u8 paused;
+};
+
+struct PafMemHooks {
+    s32 f[7];
+};
 
 #ifdef __cplusplus
 #ifndef PAF_PHEVENT_INLINE_DTOR
@@ -394,6 +416,8 @@ public:
 struct D_001A52C4_s {
     u8 pad0[0x4];
     s32 unk4;
+    u8 lx;
+    u8 ly;
 };
 
 struct D_001A7CC0_s {
@@ -848,13 +872,20 @@ public:
     s32 Wait();
     void Notify();
     ~Cond();
+    s32 *sema;
+    u32 evflag;
 };
 }
 namespace paf {
 class CriticalSection {
 public:
+    CriticalSection();
+    ~CriticalSection();
     void Enter();
     void Leave();
+    u32 evflag;
+    s32 unk4;
+    s32 unk8;
 };
 }
 namespace paf {
@@ -4554,6 +4585,60 @@ struct Unk_func_0012480C_0 {
     s32 unk60C;
 };
 
+struct PSJSExecQueue {
+    u8 pad0[0x18];
+    u8 flag18;
+    u8 pad19[0x3];
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    s32 sema;
+};
+
+struct PSJSExecTask {
+    M2C_UNK (*fn)(s32, s32, s32, u8, M2C_UNK);
+    s32 a0;
+    s32 a1;
+    s32 a2;
+    u8 a3;
+};
+
+struct PSJSContextObj {
+    u8 pad0[0x184];
+    s32 unk184;
+};
+
+struct PSJSRefObj {
+    void **vtable;
+    s32 refCount;
+};
+
+struct PSJSDomObj {
+    M2C_UNK *vtable;
+    u8 pad4[0x10];
+    s32 val14;
+    u8 pad18[0x4];
+    struct PSJSRefObj *ref1C;
+    u8 pad20[0x4];
+    s32 val24;
+};
+
+struct PafViewObj {
+    u8 pad0[0x50 + LAYOUT_150_P4];
+    s32 unk50;
+    s32 unk54;
+    s32 unk58;
+    s32 unk5C;
+    u8 pad60[0x90 - LAYOUT_150_P4];
+    s32 unkF0;
+    s32 unkF4;
+    u8 padF8[0xD8 + LAYOUT_150_P4];
+    u8 unk1D0;
+    u8 pad1D1[0xF];
+    s32 unk1E0;
+};
+
 struct PafTimerTarget {
     u8 pad0[0x130];
     float unk130;
@@ -7444,9 +7529,6 @@ void _ZN11PSJSContextC1ERKS_(s32 **arg0, s32 **arg1);
 void _ZN11PSJSContextC1Ev(s32 *arg0);
 void _ZN11PSJSContextD1Ev(s32 **arg0);
 void _ZN14Class_0019D238D2Ev(void *arg0);
-void _ZN3paf15CriticalSectionC1Ev(struct Unk_scePaf_B884B031_0 *arg0);
-void _ZN3paf15CriticalSectionD1Ev(s32 *arg0);
-void _ZN3paf4CondD1Ev(struct Unk_scePaf_1B043852_0 *arg0);
 #if FW_VERSION == 100
 #endif
 s32 _ZN3paf6ThreadD2Ev(s32);

@@ -801,8 +801,8 @@ INCLUDE_ASM("nonmatchings/paf_0EBD10", _ZN3paf9PhNumSpin15SetShadowRenderEPNS_9P
 #endif
 
 #if FW_VERSION == 100
-extern "C" const float D_0012F158 = 0.5f;
-extern "C" const float D_0012F15C[3] = {1.0f, 0.0f, 0.0f};
+extern "C" const float D_0012F158;
+extern "C" const float D_0012F15C;
 struct V4_ED864 { float x, y, z, w; };
 struct VT_ED864 { char pad[0x74]; void (*f)(void *, s32, V4_ED864 *); };
 struct O_ED864 { VT_ED864 *vt; };
@@ -816,10 +816,13 @@ extern "C" void func_000ED864(char *p) {
         v = -*(float *)(p + 0x354) * D_0012F158;
     }
     V4_ED864 t;
-    t.x = v; t.y = 0; t.z = 0; t.w = D_0012F15C[0];
+    t.x = v; t.y = 0; t.z = 0; t.w = D_0012F15C;
     O_ED864 *o = *(O_ED864 **)(p + 0x670);
     o->vt->f(o, 16, &t);
 }
+extern "C" const float D_0012F158 = 0.5f;
+extern "C" const float D_0012F15C = 1.0f;
+extern "C" const u32 D_0012F160[2] = {0, 0};
 #else
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ED864);
 #endif

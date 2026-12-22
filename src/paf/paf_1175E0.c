@@ -371,8 +371,8 @@ INCLUDE_ASM("nonmatchings/paf_1175E0", _ZN3paf4CondD1Ev);
 #endif
 
 #if FW_VERSION == 282
-void _ZN3paf4CondD1Ev(struct Unk_scePaf_1B043852_0 *arg0) {
-    sceKernelDeleteEventFlag(arg0->unk4);
+paf::Cond::~Cond() {
+    sceKernelDeleteEventFlag((s32) this->evflag);
 }
 #endif
 
@@ -382,19 +382,20 @@ INCLUDE_ASM("nonmatchings/paf_1175E0", _ZN3paf4Cond4WaitEv);
 
 #if FW_VERSION < 200
 void func_000BF204(void *arg0) {
-    sceKernelDeleteEventFlag(M2C_FIELD(arg0, s32 *, 4));
+    sceKernelDeleteEventFlag((s32) ((paf::Cond *) arg0)->evflag);
 }
 
-s32 func_000BF220(void *arg0) {
+s32 func_000BF220(void *arg0_) {
+    paf::Cond *arg0 = (paf::Cond *) arg0_;
     void *sp0;
-    sceKernelSignalSema(*M2C_FIELD(arg0, s32 **, 0), 1);
-    sceKernelWaitEventFlag(M2C_FIELD(arg0, u32 *, 4), 1U, 0x10, &sp0, NULL);
-    sceKernelWaitSema(*M2C_FIELD(arg0, s32 **, 0), 1, NULL);
+    sceKernelSignalSema(*arg0->sema, 1);
+    sceKernelWaitEventFlag(arg0->evflag, 1U, 0x10, &sp0, NULL);
+    sceKernelWaitSema(*arg0->sema, 1, NULL);
     return 0;
 }
 
 void func_000BF280(void *arg0) {
-    sceKernelSetEventFlag(M2C_FIELD(arg0, s32 *, 4), 1);
+    sceKernelSetEventFlag((s32) ((paf::Cond *) arg0)->evflag, 1);
 }
 #endif
 
@@ -426,24 +427,14 @@ void func_0011802C(struct Unk_func_0011802C_0 *arg0) {
 }
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_000C33D4(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, u32 *, 0) = sceKernelCreateEventFlag(&D_0011F128, 0x200U, 3U, NULL);
+paf::CriticalSection::CriticalSection() {
+    this->unk4 = 0;
+    this->unk8 = 0;
+    this->evflag = sceKernelCreateEventFlag(&D_0011F128, 0x200U, 3U, NULL);
 }
 
-void _ZN3paf15CriticalSectionC1Ev(struct Unk_scePaf_B884B031_0 *arg0) {
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
-    arg0->unk0 = sceKernelCreateEventFlag(&D_0011F128, 0x200U, 3U, NULL);
-}
-
-void func_000C345C(s32 *arg0) {
-    sceKernelDeleteEventFlag(*arg0);
-}
-
-void _ZN3paf15CriticalSectionD1Ev(s32 *arg0) {
-    sceKernelDeleteEventFlag(*arg0);
+paf::CriticalSection::~CriticalSection() {
+    sceKernelDeleteEventFlag((s32) this->evflag);
 }
 #endif
 

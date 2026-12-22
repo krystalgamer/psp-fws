@@ -198,8 +198,8 @@ s32 func_000B87D0(void) {
 #if FW_VERSION == 100
 extern "C" s32 func_000B8804(s32 *a, s32 *b);
 s32 func_000B8804(s32 *a, s32 *b) {
-    *a = ((u8 *)&D_001A52C4)[8] - 0x80;
-    *b = ((u8 *)&D_001A52C4)[9] - 0x80;
+    *a = D_001A52C4.lx - 0x80;
+    *b = D_001A52C4.ly - 0x80;
     return 1;
 }
 #else

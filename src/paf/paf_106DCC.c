@@ -4593,15 +4593,15 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B6220);
 #if FW_VERSION == 100
 s32 func_000B6220(void *arg0_, s32 arg1, void *arg2_) {
     struct PafXmAppear *arg0 = (struct PafXmAppear *) arg0_;
-    struct PafIvec4 *arg2 = (struct PafIvec4 *) arg2_;
+    s32 *arg2 = (s32 *) arg2_;
     s32 var_v0;
 
     switch (arg1) {                                 /* irregular */
     case 0x46:
-        arg0->unkB60.x = arg2->x;
-        arg0->unkB60.y = arg2->y;
-        arg0->unkB60.z = arg2->z;
-        arg0->unkB60.w = arg2->w;
+        arg0->unkB60.x = arg2[0];
+        arg0->unkB60.y = arg2[1];
+        arg0->unkB60.z = arg2[2];
+        arg0->unkB60.w = arg2[3];
 block_8:
         var_v0 = 0;
         break;
@@ -4609,22 +4609,22 @@ block_8:
         var_v0 = arg0->vtable->v18();
         break;
     case 0x48:
-        arg0->unkB80.x = arg2->x;
-        arg0->unkB80.y = arg2->y;
-        arg0->unkB80.z = arg2->z;
-        arg0->unkB80.w = arg2->w;
+        arg0->unkB80.x = arg2[0];
+        arg0->unkB80.y = arg2[1];
+        arg0->unkB80.z = arg2[2];
+        arg0->unkB80.w = arg2[3];
         goto block_8;
     case 0x49:
-        arg0->unkBA0.x = arg2->x;
-        arg0->unkBA0.y = arg2->y;
-        arg0->unkBA0.z = arg2->z;
-        arg0->unkBA0.w = arg2->w;
+        arg0->unkBA0.x = arg2[0];
+        arg0->unkBA0.y = arg2[1];
+        arg0->unkBA0.z = arg2[2];
+        arg0->unkBA0.w = arg2[3];
         goto block_8;
     case 0x47:
-        arg0->unkB70.x = arg2->x;
-        arg0->unkB70.y = arg2->y;
-        arg0->unkB70.z = arg2->z;
-        arg0->unkB70.w = arg2->w;
+        arg0->unkB70.x = arg2[0];
+        arg0->unkB70.y = arg2[1];
+        arg0->unkB70.z = arg2[2];
+        arg0->unkB70.w = arg2[3];
         goto block_8;
     }
     return var_v0;

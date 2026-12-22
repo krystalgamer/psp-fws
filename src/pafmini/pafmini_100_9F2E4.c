@@ -3053,8 +3053,8 @@ INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", _ZN3paf4CondD1Ev);
 #endif
 
 #if FW_VERSION == 282
-void _ZN3paf4CondD1Ev(struct Unk_scePaf_1B043852_0 *arg0) {
-    sceKernelDeleteEventFlag(arg0->unk4);
+paf::Cond::~Cond() {
+    sceKernelDeleteEventFlag((s32) this->evflag);
 }
 #endif
 
@@ -3111,25 +3111,14 @@ void func_000899A8(struct Unk_func_000899A8_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_000A8714(void *arg0_) {
-    struct PafCritSec *arg0 = (struct PafCritSec *) arg0_;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
-    arg0->evflag = sceKernelCreateEventFlag(&D_000F58C0, 0x200U, 3U, NULL);
+paf::CriticalSection::CriticalSection() {
+    this->unk4 = 0;
+    this->unk8 = 0;
+    this->evflag = sceKernelCreateEventFlag(&D_000F58C0, 0x200U, 3U, NULL);
 }
 
-void _ZN3paf15CriticalSectionC1Ev(struct Unk_scePaf_B884B031_0 *arg0) {
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
-    arg0->unk0 = sceKernelCreateEventFlag(&D_000F58C0, 0x200U, 3U, NULL);
-}
-
-void func_000A879C(s32 *arg0) {
-    sceKernelDeleteEventFlag(*arg0);
-}
-
-void _ZN3paf15CriticalSectionD1Ev(s32 *arg0) {
-    sceKernelDeleteEventFlag(*arg0);
+paf::CriticalSection::~CriticalSection() {
+    sceKernelDeleteEventFlag((s32) this->evflag);
 }
 
 void paf::CriticalSection::Enter() {
@@ -3193,24 +3182,14 @@ INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_000A8A24);
 #endif
 
 #if FW_VERSION == 282
-void func_000899CC(struct Unk_func_000899CC_0 *arg0) {
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
-    arg0->unk0 = sceKernelCreateEventFlag(&D_000DAFA0, 0x200U, 3U, NULL);
+paf::CriticalSection::CriticalSection() {
+    this->unk4 = 0;
+    this->unk8 = 0;
+    this->evflag = sceKernelCreateEventFlag(&D_000DAFA0, 0x200U, 3U, NULL);
 }
 
-void _ZN3paf15CriticalSectionC1Ev(struct Unk_scePaf_B884B031_0 *arg0) {
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
-    arg0->unk0 = sceKernelCreateEventFlag(&D_000DAFA0, 0x200U, 3U, NULL);
-}
-
-void func_00089A54(s32 *arg0) {
-    sceKernelDeleteEventFlag(*arg0);
-}
-
-void _ZN3paf15CriticalSectionD1Ev(s32 *arg0) {
-    sceKernelDeleteEventFlag(*arg0);
+paf::CriticalSection::~CriticalSection() {
+    sceKernelDeleteEventFlag((s32) this->evflag);
 }
 
 void paf::CriticalSection::Enter() {

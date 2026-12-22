@@ -8,7 +8,20 @@ typedef struct PafRbNode {
     struct PafRbNode *parent;
     struct PafRbNode *left;
     struct PafRbNode *right;
+    u32 key;
 } PafRbNode;
+
+struct PafRbTree {
+    s32 root;
+    s32 count;
+};
+
+struct PafAnimTimer {
+    u8 pad0[0x14];
+    s32 count;
+    s32 saved;
+    u8 paused;
+};
 
 #ifdef __cplusplus
 #ifndef PAF_PHEVENT_INLINE_DTOR
@@ -2253,6 +2266,130 @@ struct Unk_func_00096188_0 {
     s32 unk60C;
 };
 
+#ifdef __cplusplus
+struct PafWidgetAppearVt {
+    u8 pad0[0x10];
+    int (*v10)(void *, paf::PhEvent *);
+    int (*v14)(void *, paf::PhEvent *);
+    u8 pad18[0x10];
+    int (*v28)(void *, paf::PhEvent *);
+    int (*v2C)(s32, int, bool);
+    s32 (*v30)(s32, s32, s32);
+    s32 (*v34)(s32);
+    s32 (*v38)(s32);
+    int (*v3C)(s32, int, int, bool);
+    s32 (*v40)(s32, s32, s32, s32);
+    s32 (*v44)(s32, s32, s32, float);
+    s32 (*v48)(s32, s32, s32, void *);
+    s32 (*v4C)(s32, s32, bool *);
+    s32 (*v50)(s32, s32, s32 *);
+    s32 (*v54)(s32, s32, float *);
+    s32 (*v58)(s32, s32, void *);
+    s32 (*v5C)(s32, s32, s32, bool *);
+    s32 (*v60)(s32, s32, s32, s32 *);
+    s32 (*v64)(s32, s32, s32, float *);
+    s32 (*v68)(s32, s32, s32, void *);
+    void (*v6C)(s32, vec4 const &);
+    int (*v70)(s32, paf::SurfaceRCPtr<paf::Surface> const &, int);
+    u8 pad74[0x4];
+    s32 (*v78)(void *);
+    u8 pad7C[0x10];
+    void (*v8C)(s32);
+};
+
+struct PafSTextObj {
+    u8 pad0[0x144 + LAYOUT_150_P4];
+    s32 unk144;
+    u8 pad148[0x4C - LAYOUT_150_P4];
+    s32 unk194;
+};
+
+struct PafWidgetAppear {
+    struct PafWidgetAppearVt *vt;
+    u8 pad4[0x18];
+    struct PafSTextObj *stext;
+};
+
+struct PafWidgetLayout {
+    struct PafWidgetAppearVt *vt;
+    u8 pad4[0x10];
+    u32 flags14;
+    u8 pad18[0x1D0];
+    struct PafWidgetAppear *appear;
+};
+#endif
+
+struct PafMemHooks5 {
+    s32 f[5];
+};
+
+struct PSJSExecQueue {
+    u8 pad0[0x18];
+    u8 flag18;
+    u8 pad19[0x3];
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    s32 sema;
+};
+
+struct PSJSExecTask {
+    M2C_UNK (*fn)(s32, s32, s32, u8, M2C_UNK);
+    s32 a0;
+    s32 a1;
+    s32 a2;
+    u8 a3;
+};
+
+struct PSJSContextObj {
+    u8 pad0[0x184];
+    s32 unk184;
+};
+
+struct PSJSRefObj {
+    void **vtable;
+    s32 refCount;
+};
+
+struct PSJSDomObj {
+    M2C_UNK *vtable;
+    u8 pad4[0x10];
+    s32 val14;
+    u8 pad18[0x4];
+    struct PSJSRefObj *ref1C;
+    u8 pad20[0x4];
+    s32 val24;
+};
+
+struct PSJSVec {
+    s32 data;
+    s32 count;
+    s32 cap;
+};
+
+struct PafViewObj {
+    u8 pad0[0x50 + LAYOUT_150_P4];
+    s32 unk50;
+    s32 unk54;
+    s32 unk58;
+    s32 unk5C;
+    u8 pad60[0x90 - LAYOUT_150_P4];
+    s32 unkF0;
+    s32 unkF4;
+    u8 padF8[0xD8 + LAYOUT_150_P4];
+    u8 unk1D0;
+    u8 pad1D1[0xF];
+    s32 unk1E0;
+};
+
+struct PafViewObj201 {
+    u8 pad0[0x5C + LAYOUT_150_P4 + LAYOUT_201_P4];
+    s32 unk5C;
+    u8 pad60[0x180];
+    s32 unk1E0;
+};
+
 struct PafFontMgr {
     s32 unk0;
     s32 count;
@@ -3703,13 +3840,20 @@ public:
     s32 Wait();
     void Notify();
     ~Cond();
+    s32 *sema;
+    u32 evflag;
 };
 }
 namespace paf {
 class CriticalSection {
 public:
+    CriticalSection();
+    ~CriticalSection();
     void Enter();
     void Leave();
+    u32 evflag;
+    s32 unk4;
+    s32 unk8;
 };
 }
 namespace paf {
@@ -5421,9 +5565,6 @@ void _ZN11PSJSContextD1Ev(void);
 #if FW_VERSION == 100
 #endif
 void _ZN14Class_000DAFE8D2Ev(void *arg0);
-void _ZN3paf15CriticalSectionC1Ev(struct Unk_scePaf_B884B031_0 *arg0);
-void _ZN3paf15CriticalSectionD1Ev(s32 *arg0);
-void _ZN3paf4CondD1Ev(struct Unk_scePaf_1B043852_0 *arg0);
 #if FW_VERSION == 100
 #endif
 s32 _ZN3paf6ThreadD2Ev(s32);
