@@ -86,7 +86,7 @@ void func_00101C84(s32 arg0) {
     s32 temp_v0;
 
     if (arg0 != 0) {
-        temp_v0 = M2C_FIELD(arg0, s32 *, 4);
+        temp_v0 = ((struct PafGmoAppear *) arg0)->unk4;
         if (temp_v0 > 0) {
             sceKernelCancelSema(temp_v0, -1, &sp0);
         }
@@ -323,7 +323,7 @@ void func_00102168(s32 arg0) {
     s32 temp_v0;
 
     if (arg0 != 0) {
-        temp_v0 = M2C_FIELD(arg0, s32 *, 0xC);
+        temp_v0 = ((struct PafGmoAppear *) arg0)->unkC;
         if (temp_v0 > 0) {
             sceKernelCancelSema(temp_v0, -1, &sp0);
         }
@@ -807,11 +807,11 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103008);
 #endif
 
 s32 func_0010308C(s32 arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1C);
+    return ((struct PafGmoAppear *) arg0)->unk1C;
 }
 
 s32 func_00103094(s32 arg0) {
-    return func_00153090(M2C_FIELD(arg0, Unk_func_00153090_0 **, 0x1C));
+    return func_00153090((Unk_func_00153090_0 *) ((struct PafGmoAppear *) arg0)->unk1C);
 }
 
 #if FW_VERSION == 100
@@ -824,31 +824,31 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_001030B0);
 #endif
 
 s32 func_00103104(s32 arg0) {
-    return func_00152EC0(M2C_FIELD(arg0, Unk_func_00152EC0_0 **, 0x1C));
+    return func_00152EC0((Unk_func_00152EC0_0 *) ((struct PafGmoAppear *) arg0)->unk1C);
 }
 
 s32 func_00103120(s32 arg0) {
-    return func_00158B24(M2C_FIELD(arg0, s32 *, 0x20));
+    return func_00158B24(((struct PafGmoAppear *) arg0)->unk20);
 }
 
 s32 func_0010313C(s32 arg0) {
-    return func_00158B34(M2C_FIELD(arg0, s32 *, 0x20));
+    return func_00158B34(((struct PafGmoAppear *) arg0)->unk20);
 }
 
 s32 func_00103158(s32 arg0) {
-    return func_00158AB8(M2C_FIELD(arg0, s32 *, 0x20));
+    return func_00158AB8(((struct PafGmoAppear *) arg0)->unk20);
 }
 
 s32 func_00103174(s32 arg0) {
-    return func_00158AC8(M2C_FIELD(arg0, s32 *, 0x20));
+    return func_00158AC8(((struct PafGmoAppear *) arg0)->unk20);
 }
 
 s32 func_00103190(s32 arg0) {
-    return func_00158A94(M2C_FIELD(arg0, s32 *, 0x20));
+    return func_00158A94(((struct PafGmoAppear *) arg0)->unk20);
 }
 
 s32 func_001031AC(s32 arg0) {
-    return func_00158AAC(M2C_FIELD(arg0, s32 *, 0x20));
+    return func_00158AAC(((struct PafGmoAppear *) arg0)->unk20);
 }
 
 #if FW_VERSION == 100
@@ -858,11 +858,11 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_001031C8);
 #endif
 
 s32 func_001031E4(s32 arg0) {
-    return func_00158B08(M2C_FIELD(arg0, Unk_func_00158B08_0 **, 0x20));
+    return func_00158B08((Unk_func_00158B08_0 *) ((struct PafGmoAppear *) arg0)->unk20);
 }
 
 s32 func_00103200(s32 arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x24);
+    return ((struct PafGmoAppear *) arg0)->unk24;
 }
 
 #if FW_VERSION == 100
@@ -1690,7 +1690,7 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104B98);
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104C54);
 #else
 void func_00104C54(void *arg0, float fparg0) {
-    M2C_FIELD(arg0, float *, 0xB60) = fparg0;
+    ((struct PafGmoAppear *) arg0)->unkB60 = fparg0;
     func_00104D9C((s32) arg0);
 }
 #endif
@@ -2115,7 +2115,7 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106140);
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106210);
 #else
 void func_00106210(void *arg0, float fparg0) {
-    M2C_FIELD(arg0, float *, 0xE60) = fparg0;
+    ((struct PafGmoAppear *) arg0)->unkE60 = fparg0;
     func_00106380((s32) arg0);
 }
 #endif
@@ -2124,7 +2124,7 @@ void func_00106210(void *arg0, float fparg0) {
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106230);
 #else
 void func_00106230(void *arg0, float fparg0) {
-    M2C_FIELD(arg0, float *, 0xE64) = fparg0;
+    ((struct PafGmoAppear *) arg0)->unkE64 = fparg0;
     func_00106380((s32) arg0);
 }
 #endif
@@ -2297,9 +2297,9 @@ s32 func_001066D0(void *arg0, s32 arg1, float fparg0) {
     s32 temp_v0;
     s32 var_v1;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x1C);
+    temp_v0 = ((struct PafGmoAppear *) arg0)->unk1C;
     if ((temp_v0 == 0) || (var_v1 = 0, (func_000CE8C4(temp_v0, arg1, fparg0) != 0))) {
-        var_v1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 (**)(void *, s32, float), 0x14)(arg0, arg1, fparg0);
+        var_v1 = ((struct PafGmoAppear *) arg0)->vtable->v14(arg0, arg1, fparg0);
     }
     return var_v1;
 }

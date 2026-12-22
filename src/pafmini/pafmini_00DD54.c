@@ -513,8 +513,8 @@ void func_0000FB88(void *arg0, void *arg1) {
 }
 
 void func_0000FBA4(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((struct PafRbTree *) arg0)->root = 0;
+    ((struct PafRbTree *) arg0)->count = 0;
 }
 
 void func_0000FBB0(void *arg0) {
@@ -548,13 +548,13 @@ PafRbNode *func_0000FC80(PafRbNode **root) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0000FCB8(void *arg0) {
-    M2C_FIELD(&D_0010F1A4, s32 *, 0) = (s32) M2C_FIELD(arg0, s32 *, 0);
-    M2C_FIELD(&D_0010F1A4, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 4);
-    M2C_FIELD(&D_0010F1A4, s32 *, 8) = (s32) M2C_FIELD(arg0, s32 *, 8);
-    M2C_FIELD(&D_0010F1A4, s32 *, 0xC) = (s32) M2C_FIELD(arg0, s32 *, 0xC);
-    M2C_FIELD(&D_0010F1A4, s32 *, 0x10) = (s32) M2C_FIELD(arg0, s32 *, 0x10);
-    M2C_FIELD(&D_0010F1A4, s32 *, 0x14) = (s32) M2C_FIELD(arg0, s32 *, 0x14);
-    M2C_FIELD(&D_0010F1A4, s32 *, 0x18) = (s32) M2C_FIELD(arg0, s32 *, 0x18);
+    ((struct PafMemHooks *) &D_0010F1A4)->f[0] = ((struct PafMemHooks *) arg0)->f[0];
+    ((struct PafMemHooks *) &D_0010F1A4)->f[1] = ((struct PafMemHooks *) arg0)->f[1];
+    ((struct PafMemHooks *) &D_0010F1A4)->f[2] = ((struct PafMemHooks *) arg0)->f[2];
+    ((struct PafMemHooks *) &D_0010F1A4)->f[3] = ((struct PafMemHooks *) arg0)->f[3];
+    ((struct PafMemHooks *) &D_0010F1A4)->f[4] = ((struct PafMemHooks *) arg0)->f[4];
+    ((struct PafMemHooks *) &D_0010F1A4)->f[5] = ((struct PafMemHooks *) arg0)->f[5];
+    ((struct PafMemHooks *) &D_0010F1A4)->f[6] = ((struct PafMemHooks *) arg0)->f[6];
     return 0;
 }
 
@@ -1812,7 +1812,7 @@ void func_00020F30(void) {
 }
 
 void func_00021804(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, s32 *, 8) >= arg1) {
+    if (((struct PSJSVec *) arg0)->cap >= arg1) {
 
     } else {
         func_0002159C((s32) arg0, arg1);
@@ -1822,7 +1822,7 @@ void func_00021804(void *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00020F80);
 
 void func_000218C4(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, s32 *, 8) >= arg1) {
+    if (((struct PSJSVec *) arg0)->cap >= arg1) {
 
     } else {
         func_000216B4((s32) arg0, arg1);
@@ -1832,7 +1832,7 @@ void func_000218C4(void *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00021040);
 
 void func_000210CC(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, s32 *, 8) >= arg1) {
+    if (((struct PSJSVec *) arg0)->cap >= arg1) {
 
     } else {
         func_000217CC((s32) arg0, arg1);
@@ -1842,7 +1842,7 @@ void func_000210CC(void *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00021100);
 
 void func_00021194(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, s32 *, 8) >= arg1) {
+    if (((struct PSJSVec *) arg0)->cap >= arg1) {
 
     } else {
         func_000218DC((s32) arg0, arg1);
@@ -1861,9 +1861,9 @@ void func_000214B0(void *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 8);
-    temp_v0 = M2C_FIELD(arg0, s32 *, 4) - 1;
-    M2C_FIELD(arg0, s32 *, 4) = temp_v0;
+    temp_v1 = ((struct PSJSVec *) arg0)->cap;
+    temp_v0 = ((struct PSJSVec *) arg0)->count - 1;
+    ((struct PSJSVec *) arg0)->count = temp_v0;
     if (temp_v0 >= (temp_v1 - 0x14)) {
 
     } else {
@@ -3159,7 +3159,7 @@ s32 func_0002FC50(s32 *arg0, s32 arg1) {
         temp_v0_2 = func_0003032C(temp_v0 + 8);
         var_v1 = temp_v0_2;
         if (temp_v0_2 != 0) {
-            M2C_FIELD(temp_v0_2, s32 *, 4) = arg1;
+            ((struct PafRbTree *) temp_v0_2)->count = arg1;
         }
     }
     return var_v1;
@@ -3527,7 +3527,7 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00032FAC);
 
 #if FW_VERSION == 150
 s32 func_0003330C(void *arg0) {
-    return (M2C_FIELD(arg0, u8 *, 0x13) << 0x18) | ((M2C_FIELD(arg0, u8 *, 0x12) << 0x10) | ((M2C_FIELD(arg0, u8 *, 0x11) << 8) | M2C_FIELD(arg0, u8 *, 0x10)));
+    return (((u8 *) arg0)[0x13] << 0x18) | ((((u8 *) arg0)[0x12] << 0x10) | ((((u8 *) arg0)[0x11] << 8) | ((u8 *) arg0)[0x10]));
 }
 #endif
 
@@ -3617,7 +3617,7 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00033164);
 
 #if FW_VERSION == 150
 s32 func_00033488(void *arg0) {
-    return ((M2C_FIELD(arg0, u8 *, 0xF) << 0x18) | ((M2C_FIELD(arg0, u8 *, 0xE) << 0x10) | ((M2C_FIELD(arg0, u8 *, 0xD) << 8) | M2C_FIELD(arg0, u8 *, 0xC)))) != 0;
+    return ((((u8 *) arg0)[0xF] << 0x18) | ((((u8 *) arg0)[0xE] << 0x10) | ((((u8 *) arg0)[0xD] << 8) | ((u8 *) arg0)[0xC]))) != 0;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000334B8);

@@ -2380,6 +2380,35 @@ struct PafPngStruct {
     s32 unk624;
 };
 
+struct PafMemHooks {
+    s32 f[7];
+};
+
+struct PafSurfInfo {
+    void *ptr0;
+    u8 pad4[0x10];
+    s32 unk14;
+    u8 pad18[0x4];
+    u32 unk1C;
+    u32 unk20;
+    s32 sema24;
+    u8 pad28[0x8];
+    s8 unk30;
+};
+
+struct PafMiconRes {
+    u8 pad0[0x8];
+    s32 unk8;
+};
+
+struct PafMiconColor {
+    u8 pad0[0x50];
+    s32 unk50;
+    s32 unk54;
+    s32 unk58;
+    s32 unk5C;
+};
+
 struct PafMemHooks5 {
     s32 f[5];
 };

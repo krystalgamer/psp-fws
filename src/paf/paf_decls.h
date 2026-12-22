@@ -22,7 +22,13 @@ struct PafDListNode {
 };
 
 struct PafAnimTimer {
-    u8 pad0[0x14];
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s8 unk10;
+    s8 unk11;
+    u8 pad12[0x2];
     s32 count;
     s32 saved;
     u8 paused;
@@ -4583,6 +4589,32 @@ struct Unk_func_0012480C_0 {
     s32 unk604;
     s32 unk608;
     s32 unk60C;
+};
+
+struct PafWidget10C {
+    u8 pad0[0x10C];
+    s32 unk10C;
+};
+
+struct PafGmoVt {
+    u8 pad0[0x14];
+    s32 (*v14)(void *, s32, float);
+};
+
+struct PafGmoAppear {
+    struct PafGmoVt *vtable;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+    u8 pad10[0xC];
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    u8 pad28[0xB38];
+    float unkB60;
+    u8 padB64[0x2FC];
+    float unkE60;
+    float unkE64;
 };
 
 struct PafFontMgr {
