@@ -4,6 +4,79 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct OskWidgetRaw {
+    u8 pad0[0x10];
+    u32 flags10;
+    u8 pad14[0x1EA];
+    s8 unk1FE;
+    s8 unk1FF;
+} OskWidgetRaw;
+
+typedef struct OskEvent {
+    u8 pad0[8];
+    u8 key;
+} OskEvent;
+
+typedef struct OskStack {
+    s32 *items;
+    u16 count;
+    u16 cap;
+} OskStack;
+
+typedef struct OskQuad {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+} OskQuad;
+
+typedef struct OskView {
+    u8 pad0[0x1B8];
+    void *curPage1B8;
+#if FW_VERSION < 103
+    u8 pad1BC[0xC];
+#elif FW_VERSION < 201
+    u8 pad1BC[0x10];
+#elif FW_VERSION < 250
+    u8 pad1BC[0x14];
+#else
+    u8 pad1BC[0x1C];
+#endif
+    void *curPage;
+} OskView;
+
+typedef struct OskInputBox {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    union {
+        s32 unk14;
+        u16 unk14_u16;
+    };
+    u8 pad18[0x1C];
+    s32 unk34;
+#if FW_VERSION >= 102
+    u8 pad38[0x3E4];
+    void *text;
+    s32 unk420;
+#else
+    u8 pad38[0x3E0];
+    void *text;
+    s32 pad41C;
+    s32 unk420;
+#endif
+    u8 pad424[0x4C];
+    s32 unk470;
+    u8 pad474[8];
+    s32 curPos;
+    s32 textLen;
+    s32 unk484;
+    s32 unk488;
+} OskInputBox;
+
+
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
