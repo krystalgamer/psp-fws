@@ -117,8 +117,8 @@ static __inline__ void _sceGumTranslate(const ScePspFVector3 *v)
 #define SCEGU_MATRIX_VIEW 1
 #define SCEGU_MATRIX_WORLD 2
 
-float sinf_nb(float) __asm__("sinf");
-float cosf_nb(float) __asm__("cosf");
+float sinf(float);
+float cosf(float);
 
 void sceGumLoadIdentity(void);
 void func_000E2D58(const ScePspFVector3 *vec);

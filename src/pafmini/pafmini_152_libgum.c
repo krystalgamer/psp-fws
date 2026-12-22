@@ -117,8 +117,8 @@ static __inline__ void _sceGumTranslate(const ScePspFVector3 *v)
 #define SCEGU_MATRIX_VIEW 1
 #define SCEGU_MATRIX_WORLD 2
 
-float sinf_nb(float) __asm__("sinf");
-float cosf_nb(float) __asm__("cosf");
+float sinf(float);
+float cosf(float);
 
 void func_000F7A30(void);
 void func_000E2D58(const ScePspFVector3 *vec);
@@ -228,12 +228,12 @@ void func_000E2D58(const ScePspFVector3 *vec)
 	ScePspFMatrix4	m;
 	float	s[3], c[3];
 
-	s[0] = (float)sinf_nb(vec->x);
-	c[0] = (float)cosf_nb(vec->x);
-	s[1] = (float)sinf_nb(vec->y);
-	c[1] = (float)cosf_nb(vec->y);
-	s[2] = (float)sinf_nb(vec->z);
-	c[2] = (float)cosf_nb(vec->z);
+	s[0] = (float)sinf(vec->x);
+	c[0] = (float)cosf(vec->x);
+	s[1] = (float)sinf(vec->y);
+	c[1] = (float)cosf(vec->y);
+	s[2] = (float)sinf(vec->z);
+	c[2] = (float)cosf(vec->z);
 
 	m.x.x = c[2] * c[1];
 	m.x.y = (c[2] * s[1] * s[0]) + (s[2] * c[0]);
@@ -262,12 +262,12 @@ void func_000E3184(const ScePspFVector3 *vec)
 	ScePspFMatrix4	m;
 	float	s[3], c[3];
 
-	s[0] = (float)sinf_nb(vec->x);
-	c[0] = (float)cosf_nb(vec->x);
-	s[1] = (float)sinf_nb(vec->y);
-	c[1] = (float)cosf_nb(vec->y);
-	s[2] = (float)sinf_nb(vec->z);
-	c[2] = (float)cosf_nb(vec->z);
+	s[0] = (float)sinf(vec->x);
+	c[0] = (float)cosf(vec->x);
+	s[1] = (float)sinf(vec->y);
+	c[1] = (float)cosf(vec->y);
+	s[2] = (float)sinf(vec->z);
+	c[2] = (float)cosf(vec->z);
 
 	m.x.x = c[1] * c[2];
 	m.x.y = c[1] * s[2];
@@ -489,8 +489,8 @@ void func_000E4CA0(float angle)
 {
  ScePspFMatrix4 m;
  float s, c;
- s = (float)sinf_nb(angle);
- c = (float)cosf_nb(angle);
+ s = (float)sinf(angle);
+ c = (float)cosf(angle);
  m.x.x = 1.0f;
  m.x.y = 0.0f;
  m.x.z = 0.0f;
