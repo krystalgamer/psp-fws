@@ -258,17 +258,17 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhClock", func_0006FFE8);
 #endif
 
 s32 func_0007003C(void *arg0, s32 *arg1, s32 *arg2) {
-    *arg1 = M2C_FIELD(arg0, s32 *, 0x354);
-    *arg2 = M2C_FIELD(arg0, s32 *, 0x358);
+    *arg1 = ((struct PafClockLayout *) arg0)->unk354;
+    *arg2 = ((struct PafClockLayout *) arg0)->unk358;
     return 0;
 }
 
 void func_00070054(void *arg0) {
-    void **temp_v0;
+    struct PafFocusVt **temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, void ***, (0x3C8 + LAYOUT_150_P4));
+    temp_v0 = ((struct PafClockLayout *) arg0)->unk3C8;
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xB8)(temp_v0, 0, 0);
+        (*temp_v0)->SetFocus(temp_v0, 0, 0);
     } else {
         func_000706E4((s32) arg0, 1);
     }

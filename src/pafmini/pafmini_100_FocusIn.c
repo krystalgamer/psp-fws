@@ -125,7 +125,7 @@ void ***func_00071E74(void ***arg0, struct Unk_func_00071E74_1 *arg1, void **arg
     temp_s0 = temp_v1->unk4;
     temp_a1 = temp_v1->unk0;
     *temp_s0 = temp_a1;
-    M2C_FIELD(temp_v1->unk0, void ***, 4) = temp_s0;
+    ((struct PafDListNode *) temp_v1->unk0)->prev = (struct PafDListNode *) temp_s0;
     sce_paf_private_free2(temp_v1, temp_a1);
     *arg0 = temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);
@@ -141,7 +141,7 @@ void ***func_00071EDC(void ***arg0, struct Unk_func_00071EDC_1 *arg1, void **arg
     temp_s0 = temp_v1->unk4;
     temp_a1 = temp_v1->unk0;
     *temp_s0 = temp_a1;
-    M2C_FIELD(temp_v1->unk0, void ***, 4) = temp_s0;
+    ((struct PafDListNode *) temp_v1->unk0)->prev = (struct PafDListNode *) temp_s0;
     sce_paf_private_free2(temp_v1, temp_a1);
     *arg0 = temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);
@@ -676,9 +676,9 @@ extern "C" int func_0007315C(O_7315C *t, unsigned sel, int a, int b) {
     }
 }
 
-void func_00073210(void *arg0, s32 arg1) {
-    s32 *arg0w = (s32 *)arg0;
-    s32 *q = (s32 *)((char *)arg0 + 8);
+void func_00073210(struct PafAppearItem24 *arg0, s32 arg1) {
+    s32 *arg0w = arg0->w;
+    s32 *q = &arg0->w[2];
     q[0] = (s32)&D_000D1930;
     arg0w[1] = arg1;
     q[0] = (s32)&D_000D1930;
@@ -691,12 +691,12 @@ void func_00073210(void *arg0, s32 arg1) {
     arg0w[8] = 0;
     arg0w[9] = 0;
     func_00073714((s32) arg0, 0);
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x24), s8 *, 0xC) = 0;
+    arg0->f24->fC = 0;
 }
 
-void func_00073288(void *arg0, s32 arg1) {
-    s32 *arg0w = (s32 *)arg0;
-    s32 *q = (s32 *)((char *)arg0 + 8);
+void func_00073288(struct PafAppearItem24 *arg0, s32 arg1) {
+    s32 *arg0w = arg0->w;
+    s32 *q = &arg0->w[2];
     q[0] = (s32)&D_000D1930;
     arg0w[1] = arg1;
     q[0] = (s32)&D_000D1930;
@@ -709,7 +709,7 @@ void func_00073288(void *arg0, s32 arg1) {
     arg0w[8] = 0;
     arg0w[9] = 0;
     func_00073714((s32) arg0, 0);
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x24), s8 *, 0xC) = 0;
+    arg0->f24->fC = 0;
 }
 
 struct VObj73300 { void **vt; };
@@ -1414,8 +1414,8 @@ extern "C" int func_0008B340(char *t, int *p) {
     return 0;
 }
 
-s32 func_0008B374(void *arg0, s32 arg1) {
-    func_0000AC60(arg1, M2C_FIELD(arg0, s32 *, 0x84));
+s32 func_0008B374(struct PafTextAppear *arg0, s32 arg1) {
+    func_0000AC60(arg1, arg0->unk84);
     return 0;
 }
 
@@ -1519,8 +1519,8 @@ extern "C" int func_0008B654(char *t, int *p) {
     return 0;
 }
 
-s32 func_0008B688(void *arg0, s32 arg1) {
-    func_0000AC60(arg1, M2C_FIELD(arg0, s32 *, 0x84));
+s32 func_0008B688(struct PafTextAppear *arg0, s32 arg1) {
+    func_0000AC60(arg1, arg0->unk84);
     return 0;
 }
 
@@ -1571,70 +1571,70 @@ extern "C" void func_0008B6D4(Obj_8B6D4 *self) {
     }
 }
 
-void func_0008B798(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, u8 *, 0x20) != 0) {
-        func_00049968(M2C_FIELD(arg0, s32 *, 0x1C));
-        M2C_FIELD(arg0, u8 *, 0x20) = 0U;
+void func_0008B798(struct PafTextAppear *arg0, s32 arg1) {
+    if (arg0->owned != 0) {
+        func_00049968(arg0->stext);
+        arg0->owned = 0U;
     }
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+    arg0->stext = arg1;
 }
 
 extern M2C_UNK D_000D1930;
 extern M2C_UNK D_000D80D8;
 extern M2C_UNK D_00106CA8;
-extern "C" void func_00074830(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00106CA8;
-    if (M2C_FIELD(arg0, u8 *, 0x20) != 0) {
-        func_00049968(M2C_FIELD(arg0, s32 *, 0x1C));
+extern "C" void func_00074830(struct PafTextAppear *arg0) {
+    arg0->vptr = (struct PafTextAppearVtbl *) &D_00106CA8;
+    if (arg0->owned != 0) {
+        func_00049968(arg0->stext);
     }
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000D80D8;
-    M2C_FIELD(arg0, M2C_UNK **, 8) = &D_000D1930;
+    arg0->vptr = (struct PafTextAppearVtbl *) &D_000D80D8;
+    arg0->renderVptr = &D_000D1930;
 }
 
-extern "C" void func_0007488C(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00106CA8;
-    if (M2C_FIELD(arg0, u8 *, 0x20) != 0) {
-        func_00049968(M2C_FIELD(arg0, s32 *, 0x1C));
+extern "C" void func_0007488C(struct PafTextAppear *arg0) {
+    arg0->vptr = (struct PafTextAppearVtbl *) &D_00106CA8;
+    if (arg0->owned != 0) {
+        func_00049968(arg0->stext);
     }
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000D80D8;
-    M2C_FIELD(arg0, M2C_UNK **, 8) = &D_000D1930;
+    arg0->vptr = (struct PafTextAppearVtbl *) &D_000D80D8;
+    arg0->renderVptr = &D_000D1930;
     ::operator delete(arg0);
 }
 
-void func_000749E4(void *arg0, s32 arg1, bool arg2) {
-    func_00049FE8(M2C_FIELD(arg0, s32 *, 0x1C), arg1, arg2);
+void func_000749E4(struct PafTextAppear *arg0, s32 arg1, bool arg2) {
+    func_00049FE8(arg0->stext, arg1, arg2);
 }
 
 void func_00074A04(struct Unk_func_00074A04_0 *arg0, s32 arg1, s32 arg2) {
-    func_0004A0A4(M2C_FIELD(arg0, s32 *, 0x1C), arg1, arg2);
+    func_0004A0A4(arg0->unk1C, arg1, arg2);
 }
 
 void func_00074A20(struct Unk_func_00074A20_0 *arg0, s32 arg1, float arg2) {
-    func_0004A184(M2C_FIELD(arg0, s32 *, 0x1C), arg1, arg2);
+    func_0004A184(arg0->unk1C, arg1, arg2);
 }
 
 void func_00074A3C(struct Unk_func_00074A3C_0 *arg0, s32 arg1, s32 arg2) {
-    func_0004A290(M2C_FIELD(arg0, s32 *, 0x1C), arg1, arg2);
+    func_0004A290(arg0->unk1C, arg1, arg2);
 }
 
 void func_00074A58(struct Unk_func_00074A58_0 *arg0, int arg1, int arg2) {
-    func_00049D40((void *) M2C_FIELD(arg0, s32 *, 0x1C), arg1, arg2);
+    func_00049D40((void *) arg0->unk1C, arg1, arg2);
 }
 
 void func_00074A74(struct Unk_func_00074A74_0 *arg0, int arg1, int arg2) {
-    func_00049DA4((void *) M2C_FIELD(arg0, s32 *, 0x1C), arg1, arg2);
+    func_00049DA4((void *) arg0->unk1C, arg1, arg2);
 }
 
 void func_00074A90(struct Unk_func_00074A90_0 *arg0, int arg1, int arg2) {
-    func_00049E08((void *) M2C_FIELD(arg0, s32 *, 0x1C), arg1, arg2);
+    func_00049E08((void *) arg0->unk1C, arg1, arg2);
 }
 
 void func_00074AAC(struct Unk_func_00074AAC_0 *arg0, int arg1, int arg2) {
-    func_00049EAC((void *) M2C_FIELD(arg0, s32 *, 0x1C), arg1, arg2);
+    func_00049EAC((void *) arg0->unk1C, arg1, arg2);
 }
 
 void func_00074AC8(struct Unk_func_00074AC8_0 *arg0) {
-    func_0004A5A4(M2C_FIELD(arg0, s32 *, 0x1C));
+    func_0004A5A4(arg0->unk1C);
 }
 
 struct A_00074AE4 { char pad[0x1C]; char *q; };
@@ -1644,7 +1644,7 @@ extern "C" int func_00074AE4(A_00074AE4 *t, int a) { func_000481B0(a, t->q + 0x3
 extern "C" int func_00074B10(void *o_, s32 a) { char *o = (char *) o_; return func_0004A290(*(int *)(o + 0x1C), 0x12, a); }
 
 void func_00074B34(struct Unk_func_00074B34_0 *arg0) {
-    func_0004BE34(M2C_FIELD(arg0, struct Unk_func_0004BE34_0 **, 0x1C));
+    func_0004BE34(arg0->unk1C);
 }
 
 void paf::MiconPointee::AddRef() {
@@ -2287,8 +2287,8 @@ extern "C" void func_0008CF28(char *self) {
     func_0003E294(self + 0x7A0, *(char **) (self + 4), &v);
 }
 
-void func_0008CFC0(void *arg0, float fparg0) {
-    M2C_FIELD(arg0, float *, 0xB60) = fparg0;
+void func_0008CFC0(struct PafAppearB60 *arg0, float fparg0) {
+    arg0->unkB60 = fparg0;
     func_0008D0B8((s32) arg0);
 }
 
@@ -2644,8 +2644,8 @@ extern "C" void func_00077ABC(Obj_77ABC *self) {
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00077ABC);
 #endif
 
-void func_00077B8C(void *arg0, float fparg0) {
-    M2C_FIELD(arg0, float *, 0xE60) = fparg0;
+void func_00077B8C(struct PafAppearE60 *arg0, float fparg0) {
+    arg0->unkE60 = fparg0;
     func_00077CFC((s32) arg0);
 }
 
@@ -2747,26 +2747,26 @@ extern M2C_UNK D_000D1930;
 extern M2C_UNK D_000D80D8;
 extern M2C_UNK D_000DA040;
 
-extern "C" void func_00077EE8(void *arg0);
+extern "C" void func_00077EE8(struct PafTextAppear *arg0);
 
-extern "C" void func_00077EE8(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000DA040;
-    func_00049968(M2C_FIELD(arg0, s32 *, 0x1C));
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000D80D8;
-    M2C_FIELD(arg0, M2C_UNK **, 8) = &D_000D1930;
+extern "C" void func_00077EE8(struct PafTextAppear *arg0) {
+    arg0->vptr = (struct PafTextAppearVtbl *) &D_000DA040;
+    func_00049968(arg0->stext);
+    arg0->vptr = (struct PafTextAppearVtbl *) &D_000D80D8;
+    arg0->renderVptr = &D_000D1930;
 }
 
 extern M2C_UNK D_000D1930;
 extern M2C_UNK D_000D80D8;
 extern M2C_UNK D_000DA040;
 
-extern "C" void func_00077F34(void *arg0);
+extern "C" void func_00077F34(struct PafTextAppear *arg0);
 
-extern "C" void func_00077F34(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000DA040;
-    func_00049968(M2C_FIELD(arg0, s32 *, 0x1C));
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000D80D8;
-    M2C_FIELD(arg0, M2C_UNK **, 8) = &D_000D1930;
+extern "C" void func_00077F34(struct PafTextAppear *arg0) {
+    arg0->vptr = (struct PafTextAppearVtbl *) &D_000DA040;
+    func_00049968(arg0->stext);
+    arg0->vptr = (struct PafTextAppearVtbl *) &D_000D80D8;
+    arg0->renderVptr = &D_000D1930;
 }
 
 extern "C" void func_00077F80(void **p) {
@@ -2785,13 +2785,13 @@ extern "C" s32 func_00077FD4(s32 **self, s32 a, u8 b) {
     return 0;
 }
 
-s32 func_0007804C(void *arg0, s32 arg1, float fparg0) {
+s32 func_0007804C(struct PafTextAppear *arg0, s32 arg1, float fparg0) {
     s32 temp_v0;
     s32 var_v1;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x1C);
+    temp_v0 = arg0->stext;
     if ((temp_v0 == 0) || (var_v1 = 0, (func_0004A184(temp_v0, arg1, fparg0) != 0))) {
-        var_v1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 (**)(void *, s32, float), 0x14)(arg0, arg1, fparg0);
+        var_v1 = arg0->vptr->unk14(arg0, arg1, fparg0);
     }
     return var_v1;
 }

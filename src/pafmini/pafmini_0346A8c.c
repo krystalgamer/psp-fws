@@ -195,13 +195,13 @@ extern "C" s32 func_00041604(FontSlot_413B4 **self, s32 idx, u16 ch, void *arg3)
 }
 
 void func_0004175C(void *arg0, float fparg0) {
-    M2C_FIELD(arg0, float *, 0x10) = fparg0;
+    ((struct PafFontSlot *) arg0)->unk10 = fparg0;
     func_00059A5C((s32) arg0);
 }
 
 void func_0004177C(struct Unk_func_0004177C_0 *arg0, struct Unk_func_0004177C_1 *arg1) {
-    M2C_FIELD(arg0, s32 *, 8) = (s32) arg1->unk0;
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) arg1->unk4;
+    arg0->unk8 = (s32) arg1->unk0;
+    arg0->unkC = (s32) arg1->unk4;
     arg0->unk10 = arg1->unk8;
     func_00059A5C((s32) arg0);
 }
@@ -212,9 +212,9 @@ extern "C" s32 func_000417AC(void *arg0, s32 arg1) {
     s32 var_v0;
 
     if (__builtin_expect((arg1 != 0), 0)) {
-        var_a0 = M2C_FIELD(arg0, s32 **, 4);
+        var_a0 = ((struct PafFontSlot *) arg0)->f4;
     } else {
-        var_a0 = M2C_FIELD(arg0, s32 **, 0);
+        var_a0 = ((struct PafFontSlot *) arg0)->f0;
     }
     var_v0 = 0;
     if (var_a0 != NULL) {
@@ -418,7 +418,7 @@ extern "C" s32 func_00059A5C(s32 self_) {
 }
 
 void func_00041D80(void *arg0) {
-    func_00041E00(M2C_FIELD(arg0, float *, 0x10));
+    func_00041E00(((struct PafFontSlot *) arg0)->unk10);
 }
 
 extern "C" float func_000373B0(s32, s32 *);
@@ -508,7 +508,7 @@ extern "C" char *func_00059DF0(void *self, const s32 *key) {
 extern "C" void func_000421A8(void *t, const char *s) { void *r = func_000421EC(t, s); if (r) func_00059F30(t, r); }
 
 extern "C" s32 func_000421EC(s32 arg0, s32 arg1) {
-    void *n = *(void **) arg0;
+    struct PafBstNode *n = *(struct PafBstNode **) arg0;
     u32 key;
     u32 k;
     s32 pad[2];
@@ -516,11 +516,11 @@ extern "C" s32 func_000421EC(s32 arg0, s32 arg1) {
     if (n != 0) {
         key = *(u32 *) arg1;
         do {
-            k = M2C_FIELD(n, u32 *, 0xC);
+            k = n->key;
             if (key < k) {
-                n = M2C_FIELD(n, void **, 4);
+                n = n->left;
             } else if (k < key) {
-                n = M2C_FIELD(n, void **, 8);
+                n = n->right;
             } else {
                 return (s32) n;
             }

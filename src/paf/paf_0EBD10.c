@@ -474,14 +474,14 @@ struct ObjECA00 {
     u8 state;
     u8 pad677[0x9];
     SubECA00 sub;
+    void Method_000ECA00();
 };
 
-extern "C" void func_000ECA00(s32 arg0) {
-    ObjECA00 *self = (ObjECA00 *) arg0;
-    u8 st = self->state;
+void ObjECA00::Method_000ECA00() {
+    u8 st = state;
     if (st < 2) {
         if (st == 0) {
-            self->state = 1;
+            state = 1;
         } else {
             Vec3_ECA00 zero;
             zero.x = 0.0f;
@@ -489,23 +489,23 @@ extern "C" void func_000ECA00(s32 arg0) {
             zero.z = 0.0f;
             sceGumPushMatrix();
             sceGumScale(&zero);
-            self->state = 2;
-            SubECA00 *sub = &self->sub;
+            state = 2;
+            SubECA00 *s = &sub;
             for (s32 i = 0; i < 10; i++) {
                 Vec4_ECA00 col;
                 col.x = 1.0f;
                 col.y = 1.0f;
                 col.z = 1.0f;
                 col.w = 1.0f;
-                sub->children[i]->vt->render(sub->children[i], self, &col);
-                if (func_000D0574((struct Unk_func_000D0574_0 *) sub->children[i]) == 0) {
-                    self->state = 1;
+                s->children[i]->vt->render(s->children[i], this, &col);
+                if (func_000D0574((struct Unk_func_000D0574_0 *) s->children[i]) == 0) {
+                    state = 1;
                 }
             }
             sceGumPopMatrix();
         }
     }
-    func_000F0D20(arg0);
+    func_000F0D20((s32) this);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ECA00);
@@ -546,24 +546,24 @@ struct ObjECB18 {
     WidgetECB18 *f670;
     u8 pad674[0x40];
     VecF_ECB18 vec;
+    s32 Method_000ECB18(s32 style, float val);
 };
 
-extern "C" s32 func_000ECB18(s32 arg0, s32 style, float val) {
-    ObjECB18 *self = (ObjECB18 *) arg0;
+s32 ObjECB18::Method_000ECB18(s32 style, float val) {
     if (style != 0x33) {
-        return ((paf::PhWidget *) self)->SetStyle(style, val);
+        return ((paf::PhWidget *) this)->SetStyle(style, val);
     }
     if (val > 0.0f) {
-        for (u32 i = 1; i < self->vec.size(); i++) {
-            self->vec[i] = val;
+        for (u32 i = 1; i < vec.size(); i++) {
+            vec[i] = val;
         }
-        float w = val * (float) (self->vec.size() - 1);
-        self->f354 = w;
-        if (self->f320 == 0.0f) {
+        float w = val * (float) (vec.size() - 1);
+        f354 = w;
+        if (f320 == 0.0f) {
             vec4 tmp(w + 44.0f, 0.0f, 0.0f, 1.0f);
-            ((void (*)(void *, s32, const vec4 &)) self->f670->vt[0x74 / 4])(self->f670, 0x12, tmp);
+            ((void (*)(void *, s32, const vec4 &)) f670->vt[0x74 / 4])(f670, 0x12, tmp);
         }
-        ((void (*)(void *)) self->vt[0xC8 / 4])(self);
+        ((void (*)(void *)) vt[0xC8 / 4])(this);
     }
     return 0;
 }

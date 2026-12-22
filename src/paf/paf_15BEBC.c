@@ -234,10 +234,10 @@ s32 func_0015D9E8(struct Unk_func_0015D9E8_0 *arg0, s32 arg1) {
     var_a2 = 0;
     if ((u32) var_a0 < (u32) temp_a3) {
         do {
-            if ((arg1 == 0) || (M2C_FIELD(var_a0, u16 *, 0) == arg1)) {
+            if ((arg1 == 0) || (((struct PafGmoChunk *) var_a0)->type == arg1)) {
                 var_a2 += 1;
             }
-            var_a0 += M2C_FIELD(var_a0, s32 *, 4);
+            var_a0 = (u8 *) var_a0 + ((struct PafGmoChunk *) var_a0)->size;
         } while ((u32) var_a0 < (u32) temp_a3);
     }
     return var_a2;
@@ -330,7 +330,7 @@ s32 func_0015E81C(void) {
     if (D_001D7A58 != 0) {
 
     } else {
-        var_v0 = sceGeListUpdateStallAddr(D_001D7A04, M2C_FIELD(D_001D7A54, void **, 4));
+        var_v0 = sceGeListUpdateStallAddr(D_001D7A04, ((struct PafGeBuf *) D_001D7A54)->curr);
     }
     return var_v0;
 }

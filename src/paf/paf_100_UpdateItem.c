@@ -676,14 +676,13 @@ extern "C" int func_000FD57C(O_7315C *t, unsigned sel, int a, int b) {
 
 extern "C" s32 func_000FDB34(...);
 
-extern "C" void func_000FD630(void *arg0, s32 arg1);
+extern "C" void func_000FD630(s32 *arg0w, s32 arg1);
 
-void func_000FD630(void *arg0, s32 arg1) {
+void func_000FD630(s32 *arg0w, s32 arg1) {
     extern M2C_UNK D_0016EE58;
     extern M2C_UNK D_0019BB70;
-    s32 *arg0w = (s32 *)arg0;
 
-    s32 *q = (s32 *)((char *)arg0 + 8);
+    s32 *q = (s32 *)((char *)arg0w + 8);
     q[0] = (s32)&D_0016EE58;
     arg0w[1] = arg1;
     q[0] = (s32)&D_0016EE58;
@@ -695,20 +694,19 @@ void func_000FD630(void *arg0, s32 arg1) {
     arg0w[7] = 0;
     arg0w[8] = 0;
     arg0w[9] = 0;
-    func_000FDB34((s32) arg0, 0);
-    ((struct PafTextAppear *) arg0)->sub24->unkC = 0;
+    func_000FDB34((s32) arg0w, 0);
+    ((struct PafTextAppear *) arg0w)->sub24->unkC = 0;
 }
 
 extern "C" s32 func_000FDB34(...);
 
-extern "C" void func_000FD6A8(void *arg0, s32 arg1);
+extern "C" void func_000FD6A8(s32 *arg0w, s32 arg1);
 
-void func_000FD6A8(void *arg0, s32 arg1) {
+void func_000FD6A8(s32 *arg0w, s32 arg1) {
     extern M2C_UNK D_0016EE58;
     extern M2C_UNK D_0019BB70;
-    s32 *arg0w = (s32 *)arg0;
 
-    s32 *q = (s32 *)((char *)arg0 + 8);
+    s32 *q = (s32 *)((char *)arg0w + 8);
     q[0] = (s32)&D_0016EE58;
     arg0w[1] = arg1;
     q[0] = (s32)&D_0016EE58;
@@ -720,8 +718,8 @@ void func_000FD6A8(void *arg0, s32 arg1) {
     arg0w[7] = 0;
     arg0w[8] = 0;
     arg0w[9] = 0;
-    func_000FDB34((s32) arg0, 0);
-    ((struct PafTextAppear *) arg0)->sub24->unkC = 0;
+    func_000FDB34((s32) arg0w, 0);
+    ((struct PafTextAppear *) arg0w)->sub24->unkC = 0;
 }
 
 extern char D_0019BB70;

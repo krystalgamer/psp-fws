@@ -5,7 +5,7 @@
 
 #if FW_VERSION < 270
 s32 func_001698E4(struct Unk_func_001698E4_0 *arg0, s32 *arg1) {
-    *arg1 = (s32) *M2C_FIELD(arg0, u8 **, (0x20 + LAYOUT_200_P8));
+    *arg1 = (s32) ((struct PafPsmf *) arg0)->avc[0];
     return 0;
 }
 #endif

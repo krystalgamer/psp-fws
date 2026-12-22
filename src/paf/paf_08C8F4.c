@@ -559,14 +559,14 @@ void paf::PhList::Redraw() {
     s32 temp_a1;
     s32 var_s0;
 
-    var_s0 = M2C_FIELD(arg0, s32 *, 0x344);
+    var_s0 = arg0->unk344;
     if (arg0->unk348 < var_s0) {
 
     } else {
         do {
             temp_a1 = var_s0;
             var_s0 += 1;
-            M2C_FIELD(arg0->unk0, M2C_UNK (**)(struct Unk_scePaf_44EB8C62_0 *, s32), 0xCC)(arg0, temp_a1);
+            arg0->unk0->unkCC(arg0, temp_a1);
         } while (arg0->unk348 >= var_s0);
     }
 }

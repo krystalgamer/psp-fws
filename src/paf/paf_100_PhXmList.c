@@ -164,38 +164,14 @@ static inline void rel_F67B8(RC_F67B8 *p) {
         delete p;
 }
 
-extern "C" void func_00099E58(char *self) {
-    *(void **) self = D_0019B970;
+paf::PhXmList::~PhXmList() {
+    char *self = (char *) this;
     func_000FC13C((N88 **) (self + 0x39C));
     func_000FC0A8((N88 **) (self + 0x390));
     rel_F67B8(*(RC_F67B8 **) (self + 0x38C));
     rel_F67B8(*(RC_F67B8 **) (self + 0x388));
     rel_F67B8(*(RC_F67B8 **) (self + 0x384));
     rel_F67B8(*(RC_F67B8 **) (self + 0x380));
-    _ZN3paf8PhWidgetD2Ev((s32) self);
-}
-
-extern "C" void func_000F67B8(char *self) {
-    *(void **) self = D_0019B970;
-    func_000FC13C((N88 **) (self + 0x39C));
-    func_000FC0A8((N88 **) (self + 0x390));
-    rel_F67B8(*(RC_F67B8 **) (self + 0x38C));
-    rel_F67B8(*(RC_F67B8 **) (self + 0x388));
-    rel_F67B8(*(RC_F67B8 **) (self + 0x384));
-    rel_F67B8(*(RC_F67B8 **) (self + 0x380));
-    _ZN3paf8PhWidgetD2Ev((s32) self);
-}
-
-extern "C" void func_000F68CC(char *self) {
-    *(void **) self = D_0019B970;
-    func_000FC13C((N88 **) (self + 0x39C));
-    func_000FC0A8((N88 **) (self + 0x390));
-    rel_F67B8(*(RC_F67B8 **) (self + 0x38C));
-    rel_F67B8(*(RC_F67B8 **) (self + 0x388));
-    rel_F67B8(*(RC_F67B8 **) (self + 0x384));
-    rel_F67B8(*(RC_F67B8 **) (self + 0x380));
-    _ZN3paf8PhWidgetD2Ev((s32) self);
-    ::operator delete((void *) self);
 }
 
 extern const float D_0012FD38;

@@ -34,19 +34,19 @@ u32 func_000CFD84(void *arg0, u32 arg1) {
     u32 temp_v1;
     u32 var_s0;
 
-    temp_v1 = M2C_FIELD(arg0, u32 *, 0x15C);
+    temp_v1 = ((struct PafSTextObj *) arg0)->unk15C;
     var_s0 = arg1;
     if (temp_v1 < arg1) {
-        M2C_FIELD(arg0, s32 *, 0x158) = 0;
+        ((struct PafSTextObj *) arg0)->unk158 = 0;
         var_s0 = temp_v1;
         func_000D0D3C((s32)arg0);
     }
     if (var_s0 != 0) {
-        u32 c = M2C_FIELD(arg0, u32 *, 0x15C);
-        s32 f = M2C_FIELD(arg0, s32 *, 0x184);
-        M2C_FIELD(arg0, u32 *, 0x15C) = c - var_s0;
+        u32 c = ((struct PafSTextObj *) arg0)->unk15C;
+        s32 f = ((struct PafSTextObj *) arg0)->unk184;
+        ((struct PafSTextObj *) arg0)->unk15C = c - var_s0;
         D_001397E8 = 0;
-        M2C_FIELD(arg0, s32 *, 0x184) = f | 0x8020;
+        ((struct PafSTextObj *) arg0)->unk184 = f | 0x8020;
     }
     return var_s0;
 }
@@ -105,7 +105,7 @@ INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000CFE84);
 #endif
 
 void func_000CFFC0(struct Unk_func_000CFFC0_0 *arg0, s32 arg1) {
-    func_000CFFE0((s32) arg0, M2C_FIELD(arg0, s32 *, 0x158), arg1);
+    func_000CFFE0((s32) arg0, (s32) ((struct PafSTextObj *) arg0)->unk158, arg1);
 }
 
 struct WStr_D0130 {
@@ -333,7 +333,7 @@ INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_00076C80);
 #endif
 
 s32 func_000D0574(struct Unk_func_000D0574_0 *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x184) == 0;
+    return ((struct PafSTextObj *) arg0)->unk184 == 0;
 }
 
 extern "C" s32 func_000D5494(void *, void *);
@@ -678,22 +678,14 @@ struct PafDeque_D0EF0 {
     u32 count;
     u32 numBlocks;
     PafDequeElem_D0EF0 **blocks;
+    ~PafDeque_D0EF0();
 };
 
-extern "C" void func_000D0EF0(void *arg0) {
-    PafDeque_D0EF0 *self = (PafDeque_D0EF0 *) arg0;
-    for (u32 i = 0; i < self->numBlocks; i++) {
-        delete[] self->blocks[i];
+PafDeque_D0EF0::~PafDeque_D0EF0() {
+    for (u32 i = 0; i < numBlocks; i++) {
+        delete[] blocks[i];
     }
-    delete[] self->blocks;
-}
-
-extern "C" void func_000D0FC4(void *arg0) {
-    PafDeque_D0EF0 *self = (PafDeque_D0EF0 *) arg0;
-    for (u32 i = 0; i < self->numBlocks; i++) {
-        delete[] self->blocks[i];
-    }
-    delete[] self->blocks;
+    delete[] blocks;
 }
 
 extern "C" void func_000D1098(PafDequeRef *d, s32 newCount_s, PafDequeOwner *owner) {

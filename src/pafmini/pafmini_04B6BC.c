@@ -73,7 +73,7 @@ INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004B744);
 #endif
 
 void func_0004B880(struct Unk_func_0004B880_0 *arg0, s32 arg1) {
-    func_0004B8A0((s32) arg0, M2C_FIELD(arg0, s32 *, 0x158), arg1);
+    func_0004B8A0((s32) arg0, (s32) ((struct PafSTextObj *) arg0)->unk158, arg1);
 }
 
 struct WStr_4B9F0 {
@@ -301,7 +301,7 @@ INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_00062BC4);
 #endif
 
 s32 func_0004BE34(struct Unk_func_0004BE34_0 *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x184) == 0;
+    return ((struct PafSTextObj *) arg0)->unk184 == 0;
 }
 
 extern "C" s32 func_00050D54(void *, void *);
@@ -644,22 +644,14 @@ struct PafDeque_4C7B0 {
     u32 count;
     u32 numBlocks;
     PafDequeElem_4C7B0 **blocks;
+    ~PafDeque_4C7B0();
 };
 
-extern "C" void func_0004C7B0(void *arg0) {
-    PafDeque_4C7B0 *self = (PafDeque_4C7B0 *) arg0;
-    for (u32 i = 0; i < self->numBlocks; i++) {
-        delete[] self->blocks[i];
+PafDeque_4C7B0::~PafDeque_4C7B0() {
+    for (u32 i = 0; i < numBlocks; i++) {
+        delete[] blocks[i];
     }
-    delete[] self->blocks;
-}
-
-extern "C" void func_0004C884(void *arg0) {
-    PafDeque_4C7B0 *self = (PafDeque_4C7B0 *) arg0;
-    for (u32 i = 0; i < self->numBlocks; i++) {
-        delete[] self->blocks[i];
-    }
-    delete[] self->blocks;
+    delete[] blocks;
 }
 
 extern "C" void func_0004C958(PafDequeRef *d, s32 newCount_s, PafDequeOwner *owner) {

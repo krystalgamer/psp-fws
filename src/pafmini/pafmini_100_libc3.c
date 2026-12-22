@@ -6,8 +6,8 @@
 
 #if FW_VERSION == 100
 void func_000F0914(void *arg0) {
-    if ((arg0 != NULL) && (M2C_FIELD(arg0, s32 *, 0) != 0) && (M2C_FIELD(arg0, s32 *, 4) >= 0)) {
-        M2C_FIELD(arg0, s32 *, 8) = 0;
+    if ((arg0 != NULL) && (((struct PafFile *) arg0)->mode != 0) && (((struct PafFile *) arg0)->fd >= 0)) {
+        ((struct PafFile *) arg0)->flags = 0;
     }
 }
 
@@ -15,8 +15,8 @@ s32 func_000F093C(void *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if ((arg0 != NULL) && (M2C_FIELD(arg0, s32 *, 0) != 0) && (M2C_FIELD(arg0, s32 *, 4) >= 0)) {
-        var_v1 = ((u32) M2C_FIELD(arg0, u32 *, 8) >> 1) & 1;
+    if ((arg0 != NULL) && (((struct PafFile *) arg0)->mode != 0) && (((struct PafFile *) arg0)->fd >= 0)) {
+        var_v1 = (((struct PafFile *) arg0)->flags >> 1) & 1;
     }
     return var_v1;
 }
@@ -25,8 +25,8 @@ s32 func_000F0970(void *arg0) {
     s32 var_v1;
 
     var_v1 = 1;
-    if ((arg0 != NULL) && (M2C_FIELD(arg0, s32 *, 0) != 0) && (M2C_FIELD(arg0, s32 *, 4) >= 0)) {
-        var_v1 = M2C_FIELD(arg0, s32 *, 8) & 1;
+    if ((arg0 != NULL) && (((struct PafFile *) arg0)->mode != 0) && (((struct PafFile *) arg0)->fd >= 0)) {
+        var_v1 = ((struct PafFile *) arg0)->flags & 1;
     }
     return var_v1;
 }

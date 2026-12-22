@@ -162,15 +162,15 @@ extern "C" void func_000CE03C(void *arg0);
 void func_000CE03C(void *arg0) {
     extern M2C_UNK D_00199128;
     extern M2C_UNK D_001997D8;
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001997D8;
+    ((struct PafSTextObj *) arg0)->vptr = &D_001997D8;
     func_000D0C18((s32)arg0);
-    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 0x18C));
+    sceKernelDeleteSema(((struct PafSTextObj *) arg0)->unk18C);
     func_000D14EC(arg0 + 0x178);
     func_000D0FC4(arg0 + 0x16C);
     func_000C5A2C(arg0 + 0x40);
     ((s32(*)(...))func_0000C450)(arg0 + 0x34);
     register void *a __asm__("$2") = &D_00199128; /* stand-in */
-    M2C_FIELD(arg0, void **, 0) = a;
+    ((struct PafSTextObj *) arg0)->vptr = a;
     ::operator delete((void *)(arg0));
 }
 

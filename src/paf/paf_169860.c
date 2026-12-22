@@ -5,7 +5,7 @@
 
 #if FW_VERSION < 282
 s32 func_00169860(struct Unk_func_00169860_0 *arg0, s32 *arg1) {
-    *arg1 = func_0016B084(M2C_FIELD(arg0, s32 *, (0x18 + LAYOUT_200_P8)) + 0xC);
+    *arg1 = func_0016B084(((struct PafPsmf *) arg0)->ep + 0xC);
     return 0;
 }
 #endif
@@ -35,19 +35,19 @@ s32 func_00169860(struct Unk_func_00169860_0 *arg0, s32 *arg1) {
 
 #if FW_VERSION < 200
 u8 func_00121A34(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), u8 *, 0x11);
+    return ((struct PafPsmf *) arg0)->ep[0x11];
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 u8 func_0010F1A0(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), u8 *, 5);
+    return ((struct PafPsmf *) arg0)->stream[5];
 }
 #endif
 
 #if FW_VERSION == 100
 s32 func_00121A40_v100(s32 *arg0) {
-    return M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), u8 *, 5);
+    return ((struct PafPsmf *) arg0)->stream[5];
 }
 #endif
 

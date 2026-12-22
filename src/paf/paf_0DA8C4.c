@@ -5,10 +5,15 @@
 #define PAF_PHEVENT_INLINE_DTOR 1
 #include "paf_decls.h"
 
+#if FW_VERSION == 100
+paf::PhButton::~PhButton() {
+}
+#else
 void _ZN3paf8PhButtonD2Ev(M2C_UNK **arg0) {
     *arg0 = &D_00199D28;
     _ZN3paf8PhWidgetD2Ev((s32) arg0);
 }
+#endif
 
 #if FW_VERSION == 100
 /* lang: c++ */
@@ -82,6 +87,7 @@ void _ZN3paf8PhButtonD2Ev(M2C_UNK **arg0) {
 #include "paf_decls.h"
 #endif
 
+#if FW_VERSION != 100
 void func_000DA89C(M2C_UNK **arg0) {
     *arg0 = &D_00199D28;
     _ZN3paf8PhWidgetD2Ev((s32) arg0);
@@ -92,6 +98,7 @@ void func_000DA8C4(M2C_UNK **arg0) {
     _ZN3paf8PhWidgetD2Ev((s32) arg0);
     operator delete((void *) (arg0));
 }
+#endif
 
 #if FW_VERSION == 100
 int paf::PhButton::HandleKeycodeEvent(paf::PhEvent *e) {
@@ -1148,9 +1155,12 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf7PhClockC1EPNS_8PhWidgetE);
 #endif
 
 #if FW_VERSION == 100
-extern char D_00199FF0[];
-extern "C" void func_000DC284(char *self) {
-    *(char **) self = D_00199FF0;
+class Class_00199FF0 : public paf::PhWidget {
+public:
+    virtual ~Class_00199FF0();
+};
+Class_00199FF0::~Class_00199FF0() {
+    char *self = (char *) this;
     void **p = (void **) (self + 0x398);
     for (s32 i = 9; i >= 0; i--) {
         func_000CE0A8(*p);
@@ -1169,66 +1179,10 @@ extern "C" void func_000DC284(char *self) {
             ((void (*)(void *)) func_0000C450)(e);
         }
     }
-    _ZN3paf8PhWidgetD2Ev((s32) self);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DC284);
-#endif
-
-#if FW_VERSION == 100
-extern char D_00199FF0[];
-extern "C" void func_000DC32C(char *self) {
-    *(char **) self = D_00199FF0;
-    void **p = (void **) (self + 0x398);
-    for (s32 i = 9; i >= 0; i--) {
-        func_000CE0A8(*p);
-        p++;
-    }
-    func_000CE0A8(*(void **) (self + 0x3C0));
-    func_000CE0A8(*(void **) (self + 0x3C4));
-    *(char **) (self + 0x384) = (char *) &D_0016EE58;
-    if (self != (char *) -0x364) {
-        char *e = self + 0x37C;
-        char *b = self + 0x364;
-        for (;;) {
-            if (b == e)
-                break;
-            e -= 0xC;
-            ((void (*)(void *)) func_0000C450)(e);
-        }
-    }
-    _ZN3paf8PhWidgetD2Ev((s32) self);
-}
-#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DC32C);
-#endif
-
-#if FW_VERSION == 100
-extern char D_00199FF0[];
-extern "C" void func_000DC3D4(char *self) {
-    *(char **) self = D_00199FF0;
-    void **p = (void **) (self + 0x398);
-    for (s32 i = 9; i >= 0; i--) {
-        func_000CE0A8(*p);
-        p++;
-    }
-    func_000CE0A8(*(void **) (self + 0x3C0));
-    func_000CE0A8(*(void **) (self + 0x3C4));
-    *(char **) (self + 0x384) = (char *) &D_0016EE58;
-    if (self != (char *) -0x364) {
-        char *e = self + 0x37C;
-        char *b = self + 0x364;
-        for (;;) {
-            if (b == e)
-                break;
-            e -= 0xC;
-            ((void (*)(void *)) func_0000C450)(e);
-        }
-    }
-    _ZN3paf8PhWidgetD2Ev((s32) self);
-    ::operator delete((void *) self);
-}
-#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DC3D4);
 #endif
 
@@ -3897,9 +3851,12 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1BD0);
 
 #if FW_VERSION == 100
 extern "C" void func_000E1C54(void **arg0);
-void func_000E1C54(void **arg0) {
-    extern char D_0019A2B0[];
-    arg0[0] = D_0019A2B0;
+class Class_0019A2B0 : public paf::PhWidget {
+public:
+    virtual ~Class_0019A2B0();
+};
+Class_0019A2B0::~Class_0019A2B0() {
+    void **arg0 = (void **) this;
     s32 i = 9;
     s32 *p = (s32 *)((char *)arg0 + 0x35C);
     do {
@@ -3909,50 +3866,10 @@ void func_000E1C54(void **arg0) {
     } while (i >= 0);
     func_000CE0A8(*(s32 *)((char *)arg0 + 0x384));
     arg0[0x348 / 4] = &D_0016EE58;
-    _ZN3paf8PhWidgetD2Ev(arg0);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1C54);
-#endif
-
-#if FW_VERSION == 100
-extern "C" void func_000E1CF0(void **arg0);
-void func_000E1CF0(void **arg0) {
-    extern char D_0019A2B0[];
-    arg0[0] = D_0019A2B0;
-    s32 i = 9;
-    s32 *p = (s32 *)((char *)arg0 + 0x35C);
-    do {
-        i -= 1;
-        func_000CE0A8(*p);
-        p += 1;
-    } while (i >= 0);
-    func_000CE0A8(*(s32 *)((char *)arg0 + 0x384));
-    arg0[0x348 / 4] = &D_0016EE58;
-    _ZN3paf8PhWidgetD2Ev(arg0);
-}
-#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1CF0);
-#endif
-
-#if FW_VERSION == 100
-extern "C" void func_000E1D8C(void **arg0);
-void func_000E1D8C(void **arg0) {
-    extern char D_0019A2B0[];
-    arg0[0] = D_0019A2B0;
-    s32 i = 9;
-    s32 *p = (s32 *)((char *)arg0 + 0x35C);
-    do {
-        i -= 1;
-        func_000CE0A8(*p);
-        p += 1;
-    } while (i >= 0);
-    func_000CE0A8(*(s32 *)((char *)arg0 + 0x384));
-    arg0[0x348 / 4] = &D_0016EE58;
-    _ZN3paf8PhWidgetD2Ev(arg0);
-    ::operator delete((void *)(arg0));
-}
-#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1D8C);
 #endif
 

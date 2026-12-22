@@ -399,10 +399,10 @@ void func_000CFB7C(void *arg0, float fparg0) {
     if (var_f12 < 0.0f) {
         var_f12 = 0.0f;
     }
-    if (M2C_FIELD(arg0, float *, 0x14C) == var_f12) {
+    if (((struct PafSTextObj *) arg0)->unk14C == var_f12) {
 
     } else {
-        M2C_FIELD(arg0, float *, 0x14C) = var_f12;
+        ((struct PafSTextObj *) arg0)->unk14C = var_f12;
         func_000D0CD4((s32) arg0);
     }
 }
@@ -419,14 +419,14 @@ s32 func_000CFC48(void *arg0, u32 arg1) {
     s32 var_a2;
 
     var_a2 = -1;
-    if ((u32) M2C_FIELD(arg0, u32 *, 0x38) >= arg1) {
-        if (M2C_FIELD(arg0, u32 *, 0x158) != arg1) {
+    if (((struct PafSTextObj *) arg0)->unk38 >= arg1) {
+        if (((struct PafSTextObj *) arg0)->unk158 != arg1) {
             goto block_3;
         }
-        if (M2C_FIELD(arg0, s32 *, 0x184) & 0x20) {
+        if (((struct PafSTextObj *) arg0)->unk184 & 0x20) {
 block_3:
-            M2C_FIELD(arg0, u32 *, 0x158) = arg1;
-            M2C_FIELD(arg0, s32 *, 0x184) = (s32) (M2C_FIELD(arg0, s32 *, 0x184) & ~0x20);
+            ((struct PafSTextObj *) arg0)->unk158 = arg1;
+            ((struct PafSTextObj *) arg0)->unk184 = ((struct PafSTextObj *) arg0)->unk184 & ~0x20;
             func_000D0D3C((s32) arg0);
         }
         D_001397E8 = 0;

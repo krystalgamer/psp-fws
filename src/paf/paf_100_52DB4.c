@@ -158,10 +158,10 @@ s32 func_00055D34(void *arg0, u32 arg1) {
     var_a2 = 0;
     if (arg1 >= 2U) {
         var_a2 = 1;
-        if (M2C_FIELD(arg0, u8 *, 0) != 0x42) {
+        if (((u8 *) arg0)[0] != 0x42) {
             goto block_2;
         }
-        if (M2C_FIELD(arg0, u8 *, 1) == 0x4D) {
+        if (((u8 *) arg0)[1] == 0x4D) {
 
         } else {
 block_2:

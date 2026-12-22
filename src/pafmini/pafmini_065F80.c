@@ -53,21 +53,9 @@ struct App_65FC4 {
         new ((void *)(sprim)) paf::PhSPrim(*(paf::PhSRender *)(&sr));
     }
 };
-struct W_65FC4 {
-    void *vt;
-    u8 pad[0x10];
-    u32 f14;
-};
-extern "C" void func_00065FC4(W_65FC4 *self, paf::PhWidget *parent, paf::PhAppear *appear) {
-    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, appear ? appear : (paf::PhAppear *) new App_65FC4(self));
-    self->vt = &D_000D8E30;
-    self->f14 |= 0x100;
-}
-
-extern "C" void _ZN3paf7PhPlaneC1EPNS_8PhWidgetEPNS_8PhAppearE(W_65FC4 *self, paf::PhWidget *parent, paf::PhAppear *appear) {
-    ((void (*)(void *, paf::PhWidget *, paf::PhAppear *)) _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE)(self, parent, appear ? appear : (paf::PhAppear *) new App_65FC4(self));
-    self->vt = &D_000D8E30;
-    self->f14 |= 0x100;
+paf::PhPlane::PhPlane(paf::PhWidget *parent, paf::PhAppear *appear)
+    : PhWidget(parent, appear ? appear : (paf::PhAppear *) new App_65FC4(this)) {
+    flags |= 0x100;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00065FC4);
@@ -208,7 +196,7 @@ int paf::PhProgress::SetMaxValue(float max) {
         *(float *) ((u8 *) this + 0x330) = max;
         *(float *) ((u8 *) this + 0x340) = max;
     }
-    func_0008CFC0(*(void **) ((u8 *) this + 0x1E8), *(float *) ((u8 *) this + 0x330) / *(float *) ((u8 *) this + 0x334));
+    func_0008CFC0(*(struct PafAppearB60 **) ((u8 *) this + 0x1E8), *(float *) ((u8 *) this + 0x330) / *(float *) ((u8 *) this + 0x334));
     return 0;
 }
 #endif
@@ -225,7 +213,7 @@ int paf::PhProgress::SetValue(float v) {
     ((paf::PhHandler *) this)->KillTimerCB(0x1000009);
     *(float *) ((u8 *) this + 0x330) = v;
     *(float *) ((u8 *) this + 0x340) = v;
-    func_0008CFC0(*(void **) ((u8 *) this + 0x1E8), v / *(float *) ((u8 *) this + 0x334));
+    func_0008CFC0(*(struct PafAppearB60 **) ((u8 *) this + 0x1E8), v / *(float *) ((u8 *) this + 0x334));
     return 0;
 }
 #endif
@@ -275,7 +263,7 @@ s32 func_0007E18C(void *arg0, float fparg0) {
 
     var_v0 = -1;
     if (!(fparg0 <= 0.0f)) {
-        M2C_FIELD(arg0, float *, 0x344) = fparg0;
+        ((struct PafScrollLayout *) arg0)->unk344 = fparg0;
         var_v0 = 0;
     }
     return var_v0;
@@ -309,7 +297,7 @@ extern "C" void func_00066980(void *arg0, void *arg1) {
     }
     *(float *) ((u8 *) arg0 + 0x330) = v;
     __asm__ volatile("" ::: "memory"); /* stand-in */
-    func_0008CFC0(*(s32 *) ((u8 *) arg0 + 0x1E8), *(float *) ((u8 *) arg0 + 0x330) / *(float *) ((u8 *) arg0 + 0x334));
+    func_0008CFC0(*(struct PafAppearB60 **) ((u8 *) arg0 + 0x1E8), *(float *) ((u8 *) arg0 + 0x330) / *(float *) ((u8 *) arg0 + 0x334));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00066980);
@@ -428,35 +416,17 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf7PhSceneC1EPNS_8PhWidgetEPNS_8
 #if FW_VERSION == 100
 struct S_00067304 { void *p; s32 n; };
 extern "C" void func_00067304(S_00067304 *t);
-void func_0007E574(char *self) {
-    *(void **)self = &D_000D9050;
+class Class_000D9050 : public paf::PhWidget {
+public:
+    virtual ~Class_000D9050();
+};
+Class_000D9050::~Class_000D9050() {
+    char *self = (char *) this;
     func_0003F754((s32)self);
     if (*(s32 *)(self + 0x1CC) != 0) {
         func_0003F504(self);
     }
     func_00067304((S_00067304 *)(self + 0x550));
-    _ZN3paf8PhWidgetD2Ev((s32)self);
-}
-
-void func_00066DB4(char *self) {
-    *(void **)self = &D_000D9050;
-    func_0003F754((s32)self);
-    if (*(s32 *)(self + 0x1CC) != 0) {
-        func_0003F504(self);
-    }
-    func_00067304((S_00067304 *)(self + 0x550));
-    _ZN3paf8PhWidgetD2Ev((s32)self);
-}
-
-void func_00066E10(char *self) {
-    *(void **)self = &D_000D9050;
-    func_0003F754((s32)self);
-    if (*(s32 *)(self + 0x1CC) != 0) {
-        func_0003F504(self);
-    }
-    func_00067304((S_00067304 *)(self + 0x550));
-    _ZN3paf8PhWidgetD2Ev((s32)self);
-    ::operator delete((void *)self);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007E574);
@@ -470,7 +440,7 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00066E10);
 void func_00066E74(struct Unk_vt_func_00066E74_arg0 **arg0) {
     func_000F865C(2);
     func_000F7A30();
-    M2C_FIELD(*arg0, M2C_UNK (**)(struct Unk_vt_func_00066E74_arg0 **), (0x5C + LAYOUT_201_P4))(arg0);
+    (*arg0)->unk60((void **) arg0);
 }
 #endif
 
@@ -934,7 +904,7 @@ extern "C" s32 func_0007F134(s32 arg0, float v) {
     ((paf::PhHandler *) self)->KillTimerCB(0x1000009);
     *(float *) (self + 0x330) = v;
     *(float *) (self + 0x344) = v;
-    func_00077B8C(*(s32 *) (self + 0x1E8), v / *(float *) (self + 0x334));
+    func_00077B8C(*(struct PafAppearE60 **) (self + 0x1E8), v / *(float *) (self + 0x334));
     func_00067AA4(self);
     return 0;
 }
@@ -995,7 +965,7 @@ s32 func_00067A64(void *arg0, float fparg0) {
 
     var_v0 = -1;
     if (!(fparg0 <= 0.0f)) {
-        M2C_FIELD(arg0, float *, 0x348) = fparg0;
+        ((struct PafScrollLayout *) arg0)->unk348 = fparg0;
         var_v0 = 0;
     }
     return var_v0;
@@ -1079,7 +1049,7 @@ extern "C" void func_00067BEC(void *arg0, void *arg1) {
     }
     *(float *) ((u8 *) arg0 + 0x330) = v;
     __asm__ volatile("" ::: "memory"); /* stand-in */
-    func_00077B8C(*(s32 *) ((u8 *) arg0 + 0x1E8), *(float *) ((u8 *) arg0 + 0x330) / *(float *) ((u8 *) arg0 + 0x334));
+    func_00077B8C(*(struct PafAppearE60 **) ((u8 *) arg0 + 0x1E8), *(float *) ((u8 *) arg0 + 0x330) / *(float *) ((u8 *) arg0 + 0x334));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067BEC);
@@ -1341,21 +1311,31 @@ s32 func_000689C4(struct Unk_func_0005D398_0 *arg0, struct Unk_func_0005D398_1 *
 #if FW_VERSION == 100
 extern const float D_001063B4;
 extern const float D_001063B8;
-extern "C" s32 func_00068A1C(void *arg0, paf::PhEvent *ev) {
-    u8 *self = (u8 *) arg0;
-    if (self[0x334] != 0) {
-        ((paf::PhHandler *) self)->DoCallBack(0x80009, ev);
+struct PhSpin_068A1C {
+    void **vt;
+    u8 pad04[0x32D];
+    u8 unk331;
+    u8 pad332[2];
+    u8 unk334;
+    u8 pad335[0x33B];
+    paf::PhWidget *unk670;
+    s32 Method_00068A1C(paf::PhEvent *ev);
+};
+
+s32 PhSpin_068A1C::Method_00068A1C(paf::PhEvent *ev) {
+    if (unk334 != 0) {
+        ((paf::PhHandler *) this)->DoCallBack(0x80009, ev);
     }
-    if (self[0x331] == 0) {
-        ((s32 (*)(void *, s32)) (*(void ***) self)[0x64 / 4])(self, 6);
+    if (unk331 == 0) {
+        ((s32 (*)(void *, s32)) vt[0x64 / 4])(this, 6);
     }
     vec4 v;
     v.x = D_001063B4;
     v.y = D_001063B4;
     v.z = D_001063B4;
     v.w = 0.0f;
-    (*(paf::PhWidget **) (self + 0x670))->SetAnim(0x1000002, D_001063B8, 0.0f, 0, v);
-    return ((paf::PhHandler *) self)->paf::PhHandler::HandleFocusOutEvent(ev);
+    unk670->SetAnim(0x1000002, D_001063B8, 0.0f, 0, v);
+    return ((paf::PhHandler *) this)->paf::PhHandler::HandleFocusOutEvent(ev);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068A1C);
@@ -1797,7 +1777,7 @@ s32 paf::PhSpin::SetAnimTime(float cxxp1) {
 
     var_v0 = -1;
     if (!(fparg0 <= 0.0f)) {
-        M2C_FIELD(arg0, float *, 0x358) = fparg0;
+        ((struct PafScrollLayout *) arg0)->unk358 = fparg0;
         var_v0 = 0;
     }
     return var_v0;
@@ -2090,7 +2070,7 @@ void func_0006A140(struct Unk_func_0006A140_0 *arg0, s32 arg1, s32 arg2) {
 
 void func_0006A168(struct Unk_func_0006A168_0 *arg0) {
     arg0->unk334 = 1;
-    scePaf_DB230BE1(arg0);
+    scePaf_DB230BE1((paf::PhWidget *) arg0);
 }
 
 s32 scePaf_D1EE972C(struct Unk_scePaf_D1EE972C_0 *arg0, s32 arg1, s32 arg2, s32 arg3) {

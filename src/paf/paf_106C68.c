@@ -18,12 +18,12 @@ INCLUDE_ASM("nonmatchings/paf_106C68", func_00106C98);
 #else
 float func_00106C98(void *arg0) {
     float var_f0;
-    void *temp_v0;
+    struct PafSTextObj *temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, void **, 0x1C);
+    temp_v0 = ((struct PafTextAppear *) arg0)->stext;
     var_f0 = 0.0f;
     if (temp_v0 != NULL) {
-        var_f0 = M2C_FIELD(temp_v0, float *, 0x150);
+        var_f0 = temp_v0->unk150;
     }
     return var_f0;
 }
@@ -34,12 +34,12 @@ INCLUDE_ASM("nonmatchings/paf_106C68", func_00106CB0);
 #else
 float func_00106CB0(void *arg0) {
     float var_f0;
-    void *temp_v0;
+    struct PafSTextObj *temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, void **, 0x1C);
+    temp_v0 = ((struct PafTextAppear *) arg0)->stext;
     var_f0 = 0.0f;
     if (temp_v0 != NULL) {
-        var_f0 = M2C_FIELD(temp_v0, float *, 0x154);
+        var_f0 = temp_v0->unk154;
     }
     return var_f0;
 }

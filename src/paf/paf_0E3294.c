@@ -219,8 +219,8 @@ extern "C" s32 func_000E3704(void **arg0, s32 arg1, s32 arg2) {
     m = ~0xF0;
     temp_s0 = arg2 & m;
     if (arg1 == 0xE) {
-        M2C_FIELD(*arg0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, s32), 0x7C)(arg0, 8, 0xE, temp_s0);
-        M2C_FIELD(*arg0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, s32), 0x7C)(arg0, 0xA, 0xE, temp_s0 | 0x30);
+        ((paf::PhWidget *) arg0)->SetStyle(8, 0xE, temp_s0);
+        ((paf::PhWidget *) arg0)->SetStyle(0xA, 0xE, temp_s0 | 0x30);
     }
     return 0;
 }

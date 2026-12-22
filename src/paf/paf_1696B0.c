@@ -11,9 +11,9 @@ s32 func_001696B0(struct Unk_func_001696B0_0 *arg0, s32 arg1) {
     void *temp_a0;
     void *temp_s2;
 
-    temp_a0 = M2C_FIELD(arg0, void **, (0x18 + LAYOUT_200_P8));
+    temp_a0 = ((struct PafPsmf *) arg0)->ep;
     var_v1 = 0x80615100;
-    if (arg1 < (s32) M2C_FIELD(temp_a0, u8 *, 0x11)) {
+    if (arg1 < (s32) ((u8 *) temp_a0)[0x11]) {
         temp_s2 = temp_a0 + 0x12;
         var_s1 = 0;
         if (arg1 > 0) {
@@ -23,7 +23,7 @@ s32 func_001696B0(struct Unk_func_001696B0_0 *arg0, s32 arg1) {
                 var_s1 += func_0016B084((s32) (temp_s2 + var_s1));
             } while (var_s0 != 0);
         }
-        M2C_FIELD(arg0, void **, (0x1C + LAYOUT_200_P8)) = (void *) (temp_s2 + var_s1);
+        ((struct PafPsmf *) arg0)->stream = (u8 *) (temp_s2 + var_s1);
         var_v1 = 0;
     }
     return var_v1;
@@ -69,11 +69,11 @@ s32 func_001696B0(struct Unk_func_001696B0_0 *arg0, s32 arg1) {
 
 #if FW_VERSION < 200
 u8 func_0012190C(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u8 *, 0x18);
+    return ((struct PafPsmf *) arg0)->hdr[0x18];
 }
 
 u8 func_00121918(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u8 *, 0x19);
+    return ((struct PafPsmf *) arg0)->hdr[0x19];
 }
 #endif
 

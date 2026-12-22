@@ -121,8 +121,7 @@ struct FreeArr_64094 {
     u32 count;
 };
 
-extern "C" void func_00064094(void *arg0) {
-    FreeArr_64094 *s = (FreeArr_64094 *) arg0;
+extern "C" void func_00064094(FreeArr_64094 *s) {
     for (u32 i = 0; i < s->count; i++) {
         ((void (*)(void *)) sce_paf_private_free)(s->data[i]);
     }
@@ -2393,28 +2392,17 @@ PafListIter<int> func_0005106C(PafList<int> *self, PafListIter<int> const &it) {
     return PafListIter<int>(next);
 }
 
-extern "C" void hG1d(char *) __asm__("_ZN14Class_000DAFE8D2Ev");
+class Class_000D7E70 : public Class_000DAFE8 {
+public:
+    virtual ~Class_000D7E70();
+};
 
-extern "C" void func_000510D4(void *p_) {
-    char *p = (char *) p_;
-    *(void **)p = &D_000D7E70;
+Class_000D7E70::~Class_000D7E70() {
+    char *p = (char *) this;
     func_000A4750(p + 0x28);
     sceKernelDeleteSema(*(s32 *)(p + 0x24));
     func_00051184(p + 0x14);
     func_00051184(p + 8);
-    hG1d(p);
-}
-
-extern "C" void i3_51128(void *) __asm__("_ZN14Class_000DAFE8D2Ev");
-
-extern "C" void func_00051128(void *arg0) {
-    *(void **)arg0 = &D_000D7E70;
-    func_000A4750((char *)arg0 + 0x28);
-    sceKernelDeleteSema(*(s32 *)((char *)arg0 + 0x24));
-    func_00051184((char *)arg0 + 0x14);
-    func_00051184((char *)arg0 + 8);
-    i3_51128(arg0);
-    ::operator delete((void *)(arg0));
 }
 
 struct N_00051184 { N_00051184 *a; N_00051184 *b; };

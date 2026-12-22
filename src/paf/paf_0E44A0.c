@@ -311,7 +311,7 @@ s32 func_0008B9EC(s32 arg0, s32 id, s32 v) {
     if (id != 0xE)
         return self->SetStyle(id, v);
     *(s32 *)((char *)self + 0x360) = v;
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0), M2C_UNK (**)(s32, M2C_UNK, M2C_UNK, s32), 0x7C)(arg0, 3, 0xE, (v & ~0xF0) | 0x30);
+    ((paf::PhWidget *) arg0)->SetStyle(3, 0xE, (v & ~0xF0) | 0x30);
     func_000E8714(self);
     func_000E8898(self);
     return 0;
@@ -340,7 +340,7 @@ s32 func_0008BABC(void *arg0, s32 arg1, s32 *arg2) {
     if (arg1 != 0xE) {
         var_a5 = ((M2C_UNK) ((paf::PhWidget *) (arg0))->paf::PhWidget::GetStyle((int) (arg1), *(int *) (arg2)));
     } else {
-        *arg2 = M2C_FIELD(arg0, s32 *, (0x360 + LAYOUT_150_P4));
+        *arg2 = ((struct PafWidget360 *) arg0)->unk360;
     }
     return var_a5;
 }
@@ -352,7 +352,7 @@ s32 func_000E55A4(void *arg0, s32 arg1, float *arg2) {
     if (arg1 != 0x30) {
         var_a5 = ((M2C_UNK) ((paf::PhWidget *) (arg0))->paf::PhWidget::GetStyle((int) (arg1), *(float *) (arg2)));
     } else {
-        *arg2 = M2C_FIELD(arg0, float *, 0x334);
+        *arg2 = ((struct PafScrollLayout *) arg0)->unk334;
     }
     return var_a5;
 }

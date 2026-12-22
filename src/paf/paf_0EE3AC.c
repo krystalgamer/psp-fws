@@ -10,9 +10,8 @@
 #if FW_VERSION == 100
 extern "C" void hWD2_000EE370(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
 void func_000EE370(struct Unk_func_000EE370_0 *arg0) {
-    char *p = (char *) arg0;
-    *(void **)p = D_0019AE48;
-    hWD2_000EE370(p);
+    arg0->unk0 = (M2C_UNK *) D_0019AE48;
+    hWD2_000EE370((char *) arg0);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EE370);
@@ -20,10 +19,9 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EE370);
 
 #if FW_VERSION == 100
 void func_000EE3AC(struct Unk_func_000EE3AC_0 *arg0) {
-    char *p = (char *) arg0;
-    *(void **)p = D_0019AE48;
-    hWD2_000EE370(p);
-    ::operator delete((void *)(p));
+    arg0->unk0 = (M2C_UNK *) D_0019AE48;
+    hWD2_000EE370((char *) arg0);
+    ::operator delete((void *) arg0);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EE3AC);
@@ -120,7 +118,7 @@ s32 func_00092630(void *arg0, float fparg0) {
 
     var_v0 = -1;
     if (!(fparg0 <= 0.0f)) {
-        M2C_FIELD(arg0, float *, 0x344) = fparg0;
+        ((struct PafScrollLayout *) arg0)->unk344 = fparg0;
         var_v0 = 0;
     }
     return var_v0;
@@ -287,9 +285,9 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_00092A18);
 extern "C" void func_000EED10(void *arg0);
 void func_000EED10(void *arg0) {
     extern M2C_UNK D_0019AF58;
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0019AF58;
+    ((struct PafScrollLayout *) arg0)->vptr = &D_0019AF58;
     func_000C3E50(arg0);
-    if (M2C_FIELD(arg0, s32 *, 0x1CC) != 0) {
+    if (((struct PafScrollLayout *) arg0)->unk1CC != 0) {
         ((s32(*)(...))func_000C3C00)(arg0);
     }
     ((s32(*)(...))func_000EF260)((s32) (arg0 + 0x550));
@@ -304,9 +302,9 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EED10);
 extern "C" void func_000EED6C(void *arg0);
 void func_000EED6C(void *arg0) {
     extern M2C_UNK D_0019AF58;
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0019AF58;
+    ((struct PafScrollLayout *) arg0)->vptr = &D_0019AF58;
     func_000C3E50(arg0);
-    if (M2C_FIELD(arg0, s32 *, 0x1CC) != 0) {
+    if (((struct PafScrollLayout *) arg0)->unk1CC != 0) {
         ((s32(*)(...))func_000C3C00)(arg0);
     }
     ((s32(*)(...))func_000EF260)((s32) (arg0 + 0x550));
@@ -321,7 +319,7 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EED6C);
 void func_000EEDD0(struct Unk_vt_func_000EEDD0_arg0 **arg0) {
     func_0011E438(2);
     func_0011D80C();
-    M2C_FIELD(*arg0, M2C_UNK (**)(struct Unk_vt_func_000EEDD0_arg0 **), (0x5C + LAYOUT_200_P4))(arg0);
+    (*arg0)->unk60((void **) arg0);
 }
 #endif
 

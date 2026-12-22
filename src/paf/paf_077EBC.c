@@ -124,8 +124,7 @@ struct FreeArr_78150 {
     u32 count;
 };
 
-extern "C" void func_00078150(void *arg0) {
-    FreeArr_78150 *s = (FreeArr_78150 *) arg0;
+extern "C" void func_00078150(FreeArr_78150 *s) {
     for (u32 i = 0; i < s->count; i++) {
         ((void (*)(void *)) sce_paf_private_free)(s->data[i]);
     }

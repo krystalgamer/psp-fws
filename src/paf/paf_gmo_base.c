@@ -110,8 +110,8 @@ void func_0015A2A0(void **arg0) {
         var_v1 = *arg0;
         if (var_v1 != NULL) {
             do {
-                temp_v0 = M2C_FIELD(var_v1, void **, 0);
-                M2C_FIELD(var_v1, s32 *, 4) = 0;
+                temp_v0 = ((struct PafGmoAttach *) var_v1)->next;
+                ((struct PafGmoAttach *) var_v1)->owner = NULL;
                 var_v1 = temp_v0;
             } while (temp_v0 != NULL);
         }
@@ -129,12 +129,12 @@ void func_0015A2D8(void **arg0, void *arg1) {
     void **temp_v0;
 
     if (arg1 != NULL) {
-        temp_v0 = M2C_FIELD(arg1, void ***, 4);
+        temp_v0 = ((struct PafGmoAttach *) arg1)->owner;
         if (temp_v0 != arg0) {
             ((s32 (*)(void **))func_0015A330)(temp_v0);
-            M2C_FIELD(arg1, void ***, 4) = arg0;
+            ((struct PafGmoAttach *) arg1)->owner = arg0;
             if (arg0 != NULL) {
-                M2C_FIELD(arg1, void **, 0) = (void *) *arg0;
+                ((struct PafGmoAttach *) arg1)->next = *arg0;
                 *arg0 = arg1;
             }
         }

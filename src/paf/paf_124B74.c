@@ -4,18 +4,17 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 282
-s32 func_00124B74(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    struct PafImeEngine *eng = (struct PafImeEngine *) arg0;
+s32 func_00124B74(struct PafImeEngine *eng, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_v0;
 
-    func_001257F0(arg0, arg1, arg2, arg3);
+    func_001257F0((s32) eng, arg1, arg2, arg3);
     temp_v0 = (s32) eng->ime;
     if (temp_v0 != 0) {
-        eng->free_fn(arg0, temp_v0);
+        eng->free_fn((s32) eng, temp_v0);
         eng->ime = NULL;
         eng->unkDC0 = 0;
     }
-    D_001A7EE0 = (((s32) D_001A7EE0 ^ arg0) == 0) ? NULL : D_001A7EE0;
+    D_001A7EE0 = (((s32) D_001A7EE0 ^ (s32) eng) == 0) ? NULL : D_001A7EE0;
     return 0;
 }
 #endif
@@ -29,8 +28,7 @@ INCLUDE_ASM("nonmatchings/paf_124B74", func_000CD8B4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-s32 func_000CD8B4(void *arg0) {
-    struct PafImeEngine *eng = (struct PafImeEngine *) arg0;
+s32 func_000CD8B4(struct PafImeEngine *eng) {
     struct PafImeCtx *temp_s0;
 
     temp_s0 = eng->ime;

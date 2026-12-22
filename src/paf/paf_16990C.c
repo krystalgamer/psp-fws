@@ -7,7 +7,7 @@
 
 #if FW_VERSION < 270
 u32 func_0016990C(struct Unk_func_0016990C_0 *arg0) {
-    return (u8) M2C_FIELD(M2C_FIELD(arg0, void **, (0x20 + LAYOUT_200_P8)), u8 *, 2) >> 5;
+    return ((struct PafPsmf *) arg0)->avc[2] >> 5;
 }
 #endif
 
@@ -46,10 +46,10 @@ s32 func_00121AD8(s32 *arg0, s32 arg1) {
     void *temp_s0;
 
     var_s1 = 0;
-    temp_s0 = M2C_FIELD(arg0, void **, 0x20);
-    if (func_0012172C((s32) M2C_FIELD(temp_s0, u8 *, 0), (s32) M2C_FIELD(temp_s0, u8 *, 1)) == 0) {
-        M2C_FIELD(arg1, s32 *, 0) = (s32) (M2C_FIELD(temp_s0, u8 *, 0xC) * 0x10);
-        M2C_FIELD(arg1, s32 *, 4) = (s32) (M2C_FIELD(temp_s0, u8 *, 0xD) * 0x10);
+    temp_s0 = ((struct PafPsmf *) arg0)->avc;
+    if (func_0012172C((s32) ((u8 *) temp_s0)[0], (s32) ((u8 *) temp_s0)[1]) == 0) {
+        ((struct PafPairS32 *) arg1)->x = (s32) (((u8 *) temp_s0)[0xC] * 0x10);
+        ((struct PafPairS32 *) arg1)->y = (s32) (((u8 *) temp_s0)[0xD] * 0x10);
     } else {
         var_s1 = 0x80615100;
     }
@@ -80,7 +80,7 @@ INCLUDE_ASM("nonmatchings/paf_16990C", func_00121B48);
 #if FW_VERSION == 100
 extern "C" s32 func_00169970(void *arg0) {
     s32 r = 0x80615025;
-    if (func_0016B084((u8 *) M2C_FIELD(arg0, void **, 0x20) + 8) != 0) {
+    if (func_0016B084(((struct PafPsmf *) arg0)->avc + 8) != 0) {
         r = 0;
     }
     return r;

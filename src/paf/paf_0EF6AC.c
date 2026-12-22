@@ -94,7 +94,7 @@ s32 func_000EF9C0(void *arg0, float fparg0) {
 
     var_v0 = -1;
     if (!(fparg0 <= 0.0f)) {
-        M2C_FIELD(arg0, float *, 0x348) = fparg0;
+        ((struct PafScrollLayout *) arg0)->unk348 = fparg0;
         var_v0 = 0;
     }
     return var_v0;
@@ -603,21 +603,31 @@ s32 func_000F0920(struct Unk_func_000E4F0C_0 *arg0, struct Unk_func_000E4F0C_1 *
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_000F0978(void *arg0, paf::PhEvent *ev) {
-    u8 *self = (u8 *) arg0;
-    if (self[0x334] != 0) {
-        ((paf::PhHandler *) self)->DoCallBack(0x80009, ev);
+struct PhSpin_0F0978 {
+    void **vt;
+    u8 pad04[0x32D];
+    u8 unk331;
+    u8 pad332[2];
+    u8 unk334;
+    u8 pad335[0x33B];
+    paf::PhWidget *unk670;
+    s32 Method_000F0978(paf::PhEvent *ev);
+};
+
+s32 PhSpin_0F0978::Method_000F0978(paf::PhEvent *ev) {
+    if (unk334 != 0) {
+        ((paf::PhHandler *) this)->DoCallBack(0x80009, ev);
     }
-    if (self[0x331] == 0) {
-        ((s32 (*)(void *, s32)) (*(void ***) self)[0x64 / 4])(self, 6);
+    if (unk331 == 0) {
+        ((s32 (*)(void *, s32)) vt[0x64 / 4])(this, 6);
     }
     vec4 v;
     v.x = 1.0f;
     v.y = 1.0f;
     v.z = 1.0f;
     v.w = 0.0f;
-    (*(paf::PhWidget **) (self + 0x670))->SetAnim(0x1000002, 100.0f, 0.0f, 0, v);
-    return ((paf::PhHandler *) self)->paf::PhHandler::HandleFocusOutEvent(ev);
+    unk670->SetAnim(0x1000002, 100.0f, 0.0f, 0, v);
+    return ((paf::PhHandler *) this)->paf::PhHandler::HandleFocusOutEvent(ev);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0978);
@@ -1123,7 +1133,7 @@ s32 paf::PhSpin::SetAnimTime(float cxxp1) {
 
     var_v0 = -1;
     if (!(fparg0 <= 0.0f)) {
-        M2C_FIELD(arg0, float *, 0x358) = fparg0;
+        ((struct PafScrollLayout *) arg0)->unk358 = fparg0;
         var_v0 = 0;
     }
     return var_v0;
@@ -1466,7 +1476,7 @@ void func_000F209C(struct Unk_func_000F209C_0 *arg0, s32 arg1, s32 arg2) {
 
 void func_000F20C4(struct Unk_func_000F20C4_0 *arg0) {
     arg0->unk334 = 1;
-    scePaf_DB230BE1(arg0);
+    scePaf_DB230BE1((paf::PhWidget *) arg0);
 }
 
 s32 scePaf_D1EE972C(struct Unk_scePaf_D1EE972C_0 *arg0, s32 arg1, s32 arg2, s32 arg3) {

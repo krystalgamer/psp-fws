@@ -168,44 +168,17 @@ static inline void rel_6C398(RC_6C398 *p) {
         delete p;
 }
 
-extern "C" void func_000834C8(char *self) {
-    *(void **) self = D_000D98B8;
+paf::PhXmList::~PhXmList() {
+    char *self = (char *) this;
     func_00071D1C((H_00071D1C *) (self + 0x39C));
     func_00071C88((H_00071C88 *) (self + 0x390));
     rel_6C398(*(RC_6C398 **) (self + 0x38C));
     rel_6C398(*(RC_6C398 **) (self + 0x388));
     rel_6C398(*(RC_6C398 **) (self + 0x384));
     rel_6C398(*(RC_6C398 **) (self + 0x380));
-    _ZN3paf8PhWidgetD2Ev((s32) self);
-}
-
-extern "C" void func_0006C398(char *self) {
-    *(void **) self = D_000D98B8;
-    func_00071D1C((H_00071D1C *) (self + 0x39C));
-    func_00071C88((H_00071C88 *) (self + 0x390));
-    rel_6C398(*(RC_6C398 **) (self + 0x38C));
-    rel_6C398(*(RC_6C398 **) (self + 0x388));
-    rel_6C398(*(RC_6C398 **) (self + 0x384));
-    rel_6C398(*(RC_6C398 **) (self + 0x380));
-    _ZN3paf8PhWidgetD2Ev((s32) self);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhXmList", func_0006C398);
-#endif
-
-#if FW_VERSION == 100
-extern "C" void func_0006C4AC(char *self) {
-    *(void **) self = D_000D98B8;
-    func_00071D1C((H_00071D1C *) (self + 0x39C));
-    func_00071C88((H_00071C88 *) (self + 0x390));
-    rel_6C398(*(RC_6C398 **) (self + 0x38C));
-    rel_6C398(*(RC_6C398 **) (self + 0x388));
-    rel_6C398(*(RC_6C398 **) (self + 0x384));
-    rel_6C398(*(RC_6C398 **) (self + 0x380));
-    _ZN3paf8PhWidgetD2Ev((s32) self);
-    ::operator delete((void *) self);
-}
-#else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhXmList", func_0006C4AC);
 #endif
 

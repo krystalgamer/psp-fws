@@ -942,44 +942,17 @@ static inline void rel_6C398(RC_6C398 *p) {
         delete p;
 }
 
-extern "C" void func_000834C8(char *self) {
-    *(void **) self = D_000D98B8;
+paf::PhXmList::~PhXmList() {
+    char *self = (char *) this;
     func_00071D1C((H_00071D1C *) (self + 0x39C));
     func_00071C88((H_00071C88 *) (self + 0x390));
     rel_6C398(*(RC_6C398 **) (self + 0x38C));
     rel_6C398(*(RC_6C398 **) (self + 0x388));
     rel_6C398(*(RC_6C398 **) (self + 0x384));
     rel_6C398(*(RC_6C398 **) (self + 0x380));
-    _ZN3paf8PhWidgetD2Ev((s32) self);
-}
-
-extern "C" void func_0006C398(char *self) {
-    *(void **) self = D_000D98B8;
-    func_00071D1C((H_00071D1C *) (self + 0x39C));
-    func_00071C88((H_00071C88 *) (self + 0x390));
-    rel_6C398(*(RC_6C398 **) (self + 0x38C));
-    rel_6C398(*(RC_6C398 **) (self + 0x388));
-    rel_6C398(*(RC_6C398 **) (self + 0x384));
-    rel_6C398(*(RC_6C398 **) (self + 0x380));
-    _ZN3paf8PhWidgetD2Ev((s32) self);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C398);
-#endif
-
-#if FW_VERSION == 100
-extern "C" void func_0006C4AC(char *self) {
-    *(void **) self = D_000D98B8;
-    func_00071D1C((H_00071D1C *) (self + 0x39C));
-    func_00071C88((H_00071C88 *) (self + 0x390));
-    rel_6C398(*(RC_6C398 **) (self + 0x38C));
-    rel_6C398(*(RC_6C398 **) (self + 0x388));
-    rel_6C398(*(RC_6C398 **) (self + 0x384));
-    rel_6C398(*(RC_6C398 **) (self + 0x380));
-    _ZN3paf8PhWidgetD2Ev((s32) self);
-    ::operator delete((void *) self);
-}
-#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C4AC);
 #endif
 
@@ -2391,8 +2364,8 @@ void func_0008B324(s32 arg0, s32 arg1, void *arg2) {
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B340);
 
-s32 func_0008B374(void *arg0, s32 arg1) {
-    func_0000AC60(arg1, ((struct PafTextAppear *) arg0)->unk84);
+s32 func_0008B374(struct PafTextAppear *arg0, s32 arg1) {
+    func_0000AC60(arg1, arg0->unk84);
     return 0;
 }
 
@@ -2446,8 +2419,8 @@ void func_0008B5E4(s32 arg0, s32 arg1, void *arg2) {
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B654);
 
-s32 func_0008B688(void *arg0, s32 arg1) {
-    func_0000AC60(arg1, ((struct PafTextAppear *) arg0)->unk84);
+s32 func_0008B688(struct PafTextAppear *arg0, s32 arg1) {
+    func_0000AC60(arg1, arg0->unk84);
     return 0;
 }
 
@@ -2457,12 +2430,12 @@ void func_0008B6B0(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B6D4);
 
-void func_0008B798(void *arg0, s32 arg1) {
-    if (((struct PafTextAppear *) arg0)->owned != 0) {
-        func_00049968(((struct PafTextAppear *) arg0)->stext);
-        ((struct PafTextAppear *) arg0)->owned = 0U;
+void func_0008B798(struct PafTextAppear *arg0, s32 arg1) {
+    if (arg0->owned != 0) {
+        func_00049968(arg0->stext);
+        arg0->owned = 0U;
     }
-    ((struct PafTextAppear *) arg0)->stext = arg1;
+    arg0->stext = arg1;
 }
 #endif
 

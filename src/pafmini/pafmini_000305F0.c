@@ -1034,7 +1034,7 @@ s32 func_00032E00(s32 arg0, s32 arg1) {
 
 extern "C" s32 func_0000E950(void *arg0, void **arg1) {
     s32 r = 0;
-    void *t = M2C_FIELD(arg0, void **, 0xC);
+    void *t = ((struct PafFile *) arg0)->buf;
     u8 *p = (u8 *) t + 0xA4;
     if (__builtin_expect(((p[1] << 8) | p[0]) == 0x101, 1)) {
         *arg1 = p;
@@ -1136,14 +1136,14 @@ extern "C" int PAF_Resource_DOMGetNodeNext(s32 p_, s32 *out) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_00033488(void *arg0);
+extern "C" s32 func_00033488(struct PafResBytes *arg0);
 extern "C" s32 func_00035268(s32 res, const char *id, u8 *strtab, u8 **out, s32 nodeType);
 
 extern "C" int PAF_Resource_DOMGetNodeChildByID(s32 res, s32 node_i, char const *id, s32 *out) {
     u8 *node = (u8 *)node_i;
     u8 *cur;
     s32 ret;
-    if (func_00033488(node) == 0) {
+    if (func_00033488((struct PafResBytes *) node) == 0) {
         ret = -0x67;
         goto err;
     }
@@ -1190,11 +1190,11 @@ extern "C" int PAF_Resource_DOMGetNodeChildByPos(int unused, int node_i, int pos
     u8 *node = (u8 *)node_i;
     u32 pos = (u32)pos_i;
     s32 ret;
-    if (func_00033488(node) == 0) {
+    if (func_00033488((struct PafResBytes *) node) == 0) {
         ret = -0x67;
         goto err;
     }
-    if ((u32)func_0003330C(node) < pos) {
+    if ((u32)func_0003330C((struct PafResBytes *) node) < pos) {
         ret = -0x6A;
         goto err;
     }
@@ -1220,8 +1220,8 @@ err:
 INCLUDE_ASM("nonmatchings/pafmini_000305F0", PAF_Resource_DOMGetNodeChildByPos);
 #endif
 
-s32 func_0003330C(void *arg0) {
-    return (M2C_FIELD(arg0, u8 *, 0x13) << 0x18) | ((M2C_FIELD(arg0, u8 *, 0x12) << 0x10) | ((M2C_FIELD(arg0, u8 *, 0x11) << 8) | M2C_FIELD(arg0, u8 *, 0x10)));
+s32 func_0003330C(struct PafResBytes *arg0) {
+    return (arg0->b13 << 0x18) | ((arg0->b12 << 0x10) | ((arg0->b11 << 8) | arg0->b10));
 }
 
 s32 PAF_Resource_DOMGetNodeType(struct Unk_scePaf_D6CD39AF_0 *arg0) {

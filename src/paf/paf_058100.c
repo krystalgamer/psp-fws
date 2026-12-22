@@ -446,11 +446,11 @@ INCLUDE_ASM("nonmatchings/paf_058100", func_00058B08);
 
 #endif
 s32 func_00058B68(void *arg0, void *arg1, void *arg2, s32 arg3) {
-    M2C_FIELD(arg1, M2C_UNK (**)(s32, s32, s32), 4)(M2C_FIELD(arg1, s32 *, 0xC), arg2, arg3);
+    ((struct PafCallback10 *) arg1)->fn4(((struct PafCallback10 *) arg1)->ctx, (s32) arg2, arg3);
 }
 
 void func_00058B90(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg1, M2C_UNK (**)(s32, s32, s32), 8)(M2C_FIELD(arg1, s32 *, 0xC), arg2, arg3);
+    ((struct PafCallback10 *) arg1)->fn8(((struct PafCallback10 *) arg1)->ctx, arg2, arg3);
 }
 
 #if FW_VERSION >= 271 && FW_VERSION < 282
@@ -4562,7 +4562,7 @@ void TIFFStripSize(s32 arg0) {
 }
 
 void TIFFDefaultStripSize(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK (**)(), 0x154)();
+    ((struct PafFn154 *) arg0)->fn154();
 }
 
 u32 _TIFFDefaultStripSize(s32 arg0, s32 arg1) {

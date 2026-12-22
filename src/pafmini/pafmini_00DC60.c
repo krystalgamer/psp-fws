@@ -124,12 +124,12 @@ void func_0000CB28(struct Unk_func_0000CB28_0 *arg0) {
 s32 func_0000CB68(void *arg0) {
     s32 var_v0;
 
-    var_v0 = M2C_FIELD(arg0, s32 *, 0x14);
+    var_v0 = ((struct PafLockCount *) arg0)->unk14;
     if (var_v0 > 0) {
         do {
             InputDevice_PspPad_Unlock();
-            var_v0 = M2C_FIELD(arg0, s32 *, 0x14) - 1;
-            M2C_FIELD(arg0, s32 *, 0x14) = var_v0;
+            var_v0 = ((struct PafLockCount *) arg0)->unk14 - 1;
+            ((struct PafLockCount *) arg0)->unk14 = var_v0;
         } while (var_v0 > 0);
     }
     return var_v0;

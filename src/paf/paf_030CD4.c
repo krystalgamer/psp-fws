@@ -1042,7 +1042,7 @@ s32 func_000360AC(s32 arg0, s32 arg1) {
 
 extern "C" s32 func_000334EC(void *arg0, void **arg1) {
     s32 r = 0;
-    void *t = M2C_FIELD(arg0, void **, 0xC);
+    void *t = ((struct PafFile *) arg0)->buf;
     u8 *p = (u8 *) t + 0xA4;
     if (__builtin_expect(((p[1] << 8) | p[0]) == 0x101, 1)) {
         *arg1 = p;
@@ -1220,7 +1220,7 @@ INCLUDE_ASM("nonmatchings/paf_030CD4", PAF_Resource_DOMGetNodeChildByPos);
 #endif
 
 s32 func_000339F0(void *arg0) {
-    return (M2C_FIELD(arg0, u8 *, 0x13) << 0x18) | ((M2C_FIELD(arg0, u8 *, 0x12) << 0x10) | ((M2C_FIELD(arg0, u8 *, 0x11) << 8) | M2C_FIELD(arg0, u8 *, 0x10)));
+    return (((struct PafResBytes *) arg0)->b13 << 0x18) | ((((struct PafResBytes *) arg0)->b12 << 0x10) | ((((struct PafResBytes *) arg0)->b11 << 8) | ((struct PafResBytes *) arg0)->b10));
 }
 
 s32 PAF_Resource_DOMGetNodeType(struct Unk_scePaf_D6CD39AF_0 *arg0) {

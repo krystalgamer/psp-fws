@@ -54,8 +54,8 @@ void func_0015A2A0(void **arg0) {
         var_v1 = *arg0;
         if (var_v1 != NULL) {
             do {
-                temp_v0 = M2C_FIELD(var_v1, void **, 0);
-                M2C_FIELD(var_v1, s32 *, 4) = 0;
+                temp_v0 = ((struct PafGmoAttach *) var_v1)->next;
+                ((struct PafGmoAttach *) var_v1)->owner = NULL;
                 var_v1 = temp_v0;
             } while (temp_v0 != NULL);
         }

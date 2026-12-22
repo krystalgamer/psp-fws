@@ -1201,7 +1201,7 @@ struct Cb44C8;
 struct S_BB818 { u8 pad[0x40]; u32 f40; s32 f44; Cb44C8 *f48; s32 f4C; s32 f50; s32 f54; u8 f58[0x188]; };
 extern "C" s32 func_000BF0B4(Cb44C8 *, u32, s32, s32);
 extern "C" u32 func_000BEF7C(Cb44C8 *, u32, s32, void *, u32, u32, s32 *);
-extern "C" s32 func_000BB8B8(void *);
+extern "C" s32 func_000BB8B8(u8 *);
 extern "C" s32 func_000BB818(S_BB818 *self) {
     u8 buf[0x188];
     s32 err;
@@ -1223,8 +1223,7 @@ INCLUDE_ASM("nonmatchings/paf_100_B9D98", func_000BB818);
 #endif
 #if FW_VERSION == 100
 extern "C" void func_000BE408(u8, u8 *, u32, u32);
-extern "C" s32 func_000BB8B8(void *arg0) {
-    u8 *p = (u8 *) arg0;
+extern "C" s32 func_000BB8B8(u8 *p) {
     func_000BE408(p[0], p + 0x0, *(u8 *)(p + 0x0), 1);
     func_000BE408(p[0], p + 0x1, *(u8 *)(p + 0x1), 1);
     func_000BE408(p[0], p + 0x2, *(u16 *)(p + 0x2), 2);

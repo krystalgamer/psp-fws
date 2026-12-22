@@ -2029,18 +2029,17 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B2AA4);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
-s32 func_000B2B88(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    struct PafImeEngine *eng = (struct PafImeEngine *) arg0;
+s32 func_000B2B88(struct PafImeEngine *eng, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_v0;
 
-    func_000B3804(arg0, arg1, arg2, arg3);
+    func_000B3804((s32) eng, arg1, arg2, arg3);
     temp_v0 = (s32) eng->ime;
     if (temp_v0 != 0) {
-        eng->free_fn(arg0, temp_v0);
+        eng->free_fn((s32) eng, temp_v0);
         eng->ime = NULL;
         eng->unkDC0 = 0;
     }
-    D_000E2220 = (((s32) D_000E2220 ^ arg0) == 0) ? NULL : D_000E2220;
+    D_000E2220 = (((s32) D_000E2220 ^ (s32) eng) == 0) ? NULL : D_000E2220;
     return 0;
 }
 #endif
@@ -2060,18 +2059,17 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_0009628C);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00096410);
 
-s32 func_000964F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    struct PafImeEngine *eng = (struct PafImeEngine *) arg0;
+s32 func_000964F0(struct PafImeEngine *eng, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_v0;
 
-    func_0009716C(arg0, arg1, arg2, arg3);
+    func_0009716C((s32) eng, arg1, arg2, arg3);
     temp_v0 = (s32) eng->ime;
     if (temp_v0 != 0) {
-        eng->free_fn(arg0, temp_v0);
+        eng->free_fn((s32) eng, temp_v0);
         eng->ime = NULL;
         eng->unkDC0 = 0;
     }
-    D_000E2220 = (((s32) D_000E2220 ^ arg0) == 0) ? NULL : D_000E2220;
+    D_000E2220 = (((s32) D_000E2220 ^ (s32) eng) == 0) ? NULL : D_000E2220;
     return 0;
 }
 #endif
@@ -2081,8 +2079,7 @@ s32 func_00096554(void) {
 }
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-s32 func_000B2BF4(void *arg0) {
-    struct PafImeEngine *eng = (struct PafImeEngine *) arg0;
+s32 func_000B2BF4(struct PafImeEngine *eng) {
     struct PafImeCtx *temp_s0;
 
     temp_s0 = eng->ime;
