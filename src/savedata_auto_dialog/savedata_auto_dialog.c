@@ -3851,7 +3851,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN16Class_0001F9F8_2D0Ev);
 #if FW_VERSION == 100
 void func_00004A04(Class_0001F9F8 *o, s32 owner, s32 c)
 {
-    func_0000F678(o, owner, c);
+    func_0000F678((SuJobCtx *)o, owner, c);
     o->unk50 = (s32) new Class_0001FDE0(owner);
     if (func_00001870((void *) owner) == 5) {
         o->unk58 = (s32) new Class_000200B8_2(owner, 0);
@@ -5704,15 +5704,15 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_00020098D1Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_00020098D0Ev);
 
-void func_0000F678(void *arg0, s32 arg1, s32 arg2) {
-    ((SuJobCtx *)arg0)->unk38 = arg1;
-    ((SuJobCtx *)arg0)->unk3C = arg2;
-    ((SuJobCtx *)arg0)->unk08 = 0;
-    func_0000FFEC((VList *)(arg0 + 0xC));
-    ((SuJobCtx *)arg0)->unk54 = -1;
-    ((SuJobCtx *)arg0)->unk44 = 0;
-    ((SuJobCtx *)arg0)->unk4C = 0;
-    ((SuJobCtx *)arg0)->unk40 = 0;
+void func_0000F678(SuJobCtx *arg0, s32 arg1, s32 arg2) {
+    arg0->unk38 = arg1;
+    arg0->unk3C = arg2;
+    arg0->unk08 = 0;
+    func_0000FFEC((VList *)((u8 *)arg0 + 0xC));
+    arg0->unk54 = -1;
+    arg0->unk44 = 0;
+    arg0->unk4C = 0;
+    arg0->unk40 = 0;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000F6C0);

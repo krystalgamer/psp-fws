@@ -565,25 +565,25 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00012064);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
-s32 func_00012C54(void *arg0) {
-    ((SpPageFlags *)arg0)->unk4D = 0;
-    ((SpPageFlags *)arg0)->unk4E = 0;
+s32 func_00012C54(SpPageFlags *arg0) {
+    arg0->unk4D = 0;
+    arg0->unk4E = 0;
     return 1;
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
-s32 func_00012C54(void *arg0) {
-    ((SpPageFlags *)arg0)->unk4D = 0;
-    ((SpPageFlags *)arg0)->unk4F = 0;
+s32 func_00012C54(SpPageFlags *arg0) {
+    arg0->unk4D = 0;
+    arg0->unk4F = 0;
     return 1;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_00012C54(void *arg0) {
-    ((SpPageFlags *)arg0)->unk51 = 0;
-    ((SpPageFlags *)arg0)->unk53 = 0;
+s32 func_00012C54(SpPageFlags *arg0) {
+    arg0->unk51 = 0;
+    arg0->unk53 = 0;
     return 1;
 }
 #endif

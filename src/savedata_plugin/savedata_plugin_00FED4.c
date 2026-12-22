@@ -7,14 +7,14 @@
 
 #if FW_VERSION == 100
 Class_000227B8::Class_000227B8() : unk18(0) {
-    func_000102C4(this, 0, 0);
+    func_000102C4((SuJobCtx *)this, 0, 0);
     unk4 = -1;
 }
 
 Class_000227B8::Class_000227B8(s32 owner, s32 arg2) : unk18(0) {
     unk4 = -1;
     this->owner = owner;
-    func_000102C4(this, owner, arg2);
+    func_000102C4((SuJobCtx *)this, owner, arg2);
 }
 
 union VListIterU_227B8 {
@@ -38,14 +38,14 @@ Class_000227B8::~Class_000227B8() {
     list.Clear();
 }
 
-void func_000102C4(void *arg0, s32 arg1, s32 arg2) {
-    ((SuJobCtx *)arg0)->unk38 = arg1;
-    ((SuJobCtx *)arg0)->unk3C = arg2;
-    ((SuJobCtx *)arg0)->unk08 = 0;
+void func_000102C4(SuJobCtx *arg0, s32 arg1, s32 arg2) {
+    arg0->unk38 = arg1;
+    arg0->unk3C = arg2;
+    arg0->unk08 = 0;
     ((Class_000227B8 *)arg0)->list.Clear();
-    ((SuJobCtx *)arg0)->unk54 = -1;
-    ((SuJobCtx *)arg0)->unk44 = 0;
-    ((SuJobCtx *)arg0)->unk4C = 0;
-    ((SuJobCtx *)arg0)->unk40 = 0;
+    arg0->unk54 = -1;
+    arg0->unk44 = 0;
+    arg0->unk4C = 0;
+    arg0->unk40 = 0;
 }
 #endif

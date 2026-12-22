@@ -418,7 +418,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN19Class_000226B8_v271D0Ev)
 #if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN14Class_000227B8D0Ev);
 
-void func_000102C4(void *self, s32 arg1, s32 arg2) {
+void func_000102C4(SuJobCtx *self, s32 arg1, s32 arg2) {
     s32 arg0 = (s32) self;
 
     ((SuJobCtx *)arg0)->unk38 = arg1;

@@ -1335,14 +1335,14 @@ s32 func_0000F198(SdPreviewLoader *o) {
 }
 
 Class_00020098::Class_00020098() : unk18(0) {
-    func_0000F678(this, 0, 0);
+    func_0000F678((SuJobCtx *)this, 0, 0);
     unk4 = -1;
 }
 
 Class_00020098::Class_00020098(s32 owner, s32 arg2) : unk18(0) {
     unk4 = -1;
     this->owner = owner;
-    func_0000F678(this, owner, arg2);
+    func_0000F678((SuJobCtx *)this, owner, arg2);
 }
 
 #if FW_VERSION == 100
@@ -1374,15 +1374,15 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", _ZN14Class_00020098D1Ev)
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", _ZN14Class_00020098D0Ev);
 #endif
 
-void func_0000F678(void *arg0, s32 arg1, s32 arg2) {
-    ((SuJobCtx *)arg0)->unk38 = arg1;
-    ((SuJobCtx *)arg0)->unk3C = arg2;
-    ((SuJobCtx *)arg0)->unk08 = 0;
-    func_0000FFEC((VList *)(arg0 + 0xC));
-    ((SuJobCtx *)arg0)->unk54 = -1;
-    ((SuJobCtx *)arg0)->unk44 = 0;
-    ((SuJobCtx *)arg0)->unk4C = 0;
-    ((SuJobCtx *)arg0)->unk40 = 0;
+void func_0000F678(SuJobCtx *arg0, s32 arg1, s32 arg2) {
+    arg0->unk38 = arg1;
+    arg0->unk3C = arg2;
+    arg0->unk08 = 0;
+    func_0000FFEC((VList *)((u8 *)arg0 + 0xC));
+    arg0->unk54 = -1;
+    arg0->unk44 = 0;
+    arg0->unk4C = 0;
+    arg0->unk40 = 0;
 }
 
 struct M133N { M133N *prev; M133N *next; void **item; };

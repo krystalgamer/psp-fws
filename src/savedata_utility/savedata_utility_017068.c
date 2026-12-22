@@ -391,25 +391,25 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00011294);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
-s32 func_000124D0(void *arg0) {
-    ((SuUtilFlags *)arg0)->unk4D = 0;
-    ((SuUtilFlags *)arg0)->unk4E = 0;
+s32 func_000124D0(SuUtilFlags *arg0) {
+    arg0->unk4D = 0;
+    arg0->unk4E = 0;
     return 1;
 }
 #endif
 
 #if FW_VERSION == 250
-s32 func_000124D0(void *arg0) {
-    ((SuUtilFlags *)arg0)->unk4D = 0;
-    ((SuUtilFlags *)arg0)->unk4F = 0;
+s32 func_000124D0(SuUtilFlags *arg0) {
+    arg0->unk4D = 0;
+    arg0->unk4F = 0;
     return 1;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-s32 func_000124D0(void *arg0) {
-    ((SuUtilFlags *)arg0)->unk51 = 0;
-    ((SuUtilFlags *)arg0)->unk53 = 0;
+s32 func_000124D0(SuUtilFlags *arg0) {
+    arg0->unk51 = 0;
+    arg0->unk53 = 0;
     return 1;
 }
 #endif

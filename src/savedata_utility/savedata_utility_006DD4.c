@@ -1746,7 +1746,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN16Class_00024FA8_2D0Ev);
 #if FW_VERSION == 100
 void func_0000BBB0(Class_00024FA8 *o, s32 owner, s32 c)
 {
-    func_0000F298(o, owner, c);
+    func_0000F298((SuJobCtx *)o, owner, c);
     o->unk50 = (UnkPolyObj *) new Class_00024FE8(owner);
     if (func_000008C0(owner) == 5) {
         o->unk58 = (UnkPolyObj *) new Class_0001FC80(owner, 0);

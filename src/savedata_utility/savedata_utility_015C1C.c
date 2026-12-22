@@ -306,7 +306,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0000EDB8);
 
 #if FW_VERSION == 100
 Class_00025348::Class_00025348() : unk18(0) {
-    func_0000F298(this, 0, 0);
+    func_0000F298((SuJobCtx *)this, 0, 0);
     unk4 = -1;
 }
 #else
@@ -330,7 +330,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0001644C);
 Class_00025348::Class_00025348(s32 owner, s32 arg2) : unk18(0) {
     unk4 = -1;
     this->owner = owner;
-    func_0000F298(this, owner, arg2);
+    func_0000F298((SuJobCtx *)this, owner, arg2);
 }
 #endif
 
@@ -391,11 +391,11 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_00025348D0Ev);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-void func_0000F298(void *arg0, s32 arg1, s32 arg2) {
+void func_0000F298(SuJobCtx *arg0, s32 arg1, s32 arg2) {
     ((SuUtil38_M32 *)arg0)->unk38 = arg1;
     ((SuUtil38_M32 *)arg0)->unk3C = arg2;
-    ((SuJobCtx *)arg0)->unk08 = 0;
-    func_00017068(arg0 + 0xC);
+    arg0->unk08 = 0;
+    func_00017068((u8 *)arg0 + 0xC);
 }
 #endif
 

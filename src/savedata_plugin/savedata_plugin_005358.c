@@ -284,7 +284,7 @@ void func_00005DEC(SuStateObj *arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
     s32 temp_v0_2;
 
-    func_000102C4((void *) arg0, arg1, arg2);
+    func_000102C4((SuJobCtx *) arg0, arg1, arg2);
 #if FW_VERSION == 100
     temp_v0 = (s32) new Class_00021DA8(arg1);
 #else
@@ -305,18 +305,18 @@ void func_00005DEC(SuStateObj *arg0, s32 arg1, s32 arg2) {
 
 extern "C" void func_000126DC(void *, s32);
 
-extern "C" void func_00005E68(void *arg0, s32 arg1) {
-    void **temp_v0 = (void **)((SuJobCtx *)arg0)->unk50;
+extern "C" void func_00005E68(SuJobCtx *arg0, s32 arg1) {
+    void **temp_v0 = (void **)arg0->unk50;
     if (__builtin_expect(temp_v0 != NULL, 0)) {
         ((void (*)(void **))((SuVt *)(*temp_v0))->fn04)(temp_v0);
-        ((SuJobCtx *)arg0)->unk50 = NULL;
+        arg0->unk50 = NULL;
     }
-    temp_v0 = (void **)((SuJobCtx *)arg0)->unk58;
+    temp_v0 = (void **)arg0->unk58;
     if (__builtin_expect(temp_v0 != NULL, 0)) {
         ((void (*)(void **))((SuVt *)(*temp_v0))->fn04)(temp_v0);
-        ((SuJobCtx *)arg0)->unk58 = NULL;
+        arg0->unk58 = NULL;
     }
-    func_00005DEC((SuStateObj *)((s32) arg0), ((SuJobCtx *)arg0)->unk38, arg1);
+    func_00005DEC((SuStateObj *)((s32) arg0), arg0->unk38, arg1);
     func_000126DC(arg0, arg1);
 }
 

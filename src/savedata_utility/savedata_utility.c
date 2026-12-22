@@ -403,7 +403,7 @@ s32 func_000008A4(SuStateObj *arg0) {
     if (arg0->unk24 != 0) {
         ((paf::PhXmList *) (arg0->unk24))->paf::PhXmList::SetItemNum(0);
     }
-    return func_000124D0(arg0) != 0;
+    return func_000124D0((SuUtilFlags *)arg0) != 0;
 }
 #endif
 
@@ -1368,18 +1368,18 @@ void func_00001DE8(SuPageWrap *arg0) {
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00001E30);
 
-void func_00001EA0(void *arg0, s32 arg1, s8 arg2, s8 arg3) {
-    ((SuUtilFlags *)arg0)->unk04 = (void **)arg1;
-    ((SuUtilFlags *)arg0)->unk08 = arg2;
-    ((SuUtilFlags *)arg0)->unk09 = arg3;
-    ((SuUtilFlags *)arg0)->vptr = &D_000272C0;
+void func_00001EA0(SuUtilFlags *arg0, s32 arg1, s8 arg2, s8 arg3) {
+    arg0->unk04 = (void **)arg1;
+    arg0->unk08 = arg2;
+    arg0->unk09 = arg3;
+    arg0->vptr = &D_000272C0;
 }
 
-void func_00001EBC(void *arg0, s32 arg1, s8 arg2, s8 arg3) {
-    ((SuUtilFlags *)arg0)->unk04 = (void **)arg1;
-    ((SuUtilFlags *)arg0)->unk08 = arg2;
-    ((SuUtilFlags *)arg0)->unk09 = arg3;
-    ((SuUtilFlags *)arg0)->vptr = &D_000272C0;
+void func_00001EBC(SuUtilFlags *arg0, s32 arg1, s8 arg2, s8 arg3) {
+    arg0->unk04 = (void **)arg1;
+    arg0->unk08 = arg2;
+    arg0->unk09 = arg3;
+    arg0->vptr = &D_000272C0;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00001ED8);
@@ -1430,12 +1430,12 @@ void func_00002198(SuPageWrap *arg0, VWStr * arg1) {
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_000021EC(M2C_UNK **arg0, s32 arg1) {
-    func_00001EA0(arg0, arg1, 1, 0);
+    func_00001EA0((SuUtilFlags *)arg0, arg1, 1, 0);
     *arg0 = &D_00027258;
 }
 
 void func_00002224(M2C_UNK **arg0, s32 arg1) {
-    func_00001EA0(arg0, arg1, 1, 0);
+    func_00001EA0((SuUtilFlags *)arg0, arg1, 1, 0);
     *arg0 = &D_00027258;
 }
 
@@ -1464,7 +1464,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_0000276C);
 INCLUDE_ASM("nonmatchings/savedata_utility", func_0000279C);
 
 void func_00002854(M2C_UNK **arg0, s32 arg1) {
-    func_00001EA0(arg0, arg1, 0, 1);
+    func_00001EA0((SuUtilFlags *)arg0, arg1, 0, 1);
     *arg0 = &D_000271F0;
 }
 
@@ -1498,22 +1498,22 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00002CF4);
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00002D7C);
 
-void func_00002E54(void *arg0, s32 arg1, s8 arg2) {
-    ((SuUtilFlags *)arg0)->unk04 = (void **)arg1;
-    ((SuUtilFlags *)arg0)->unk09 = arg2;
-    ((SuUtilFlags *)arg0)->vptr = &D_00027188;
-    ((SuUtilFlags *)arg0)->unk08 = 0;
-    sce_paf_private_memset((s32) (arg0 + 0xC), 0, 0x10);
-    ((SuUtilFlags *)arg0)->unk1C = 0;
+void func_00002E54(SuUtilFlags *arg0, s32 arg1, s8 arg2) {
+    arg0->unk04 = (void **)arg1;
+    arg0->unk09 = arg2;
+    arg0->vptr = &D_00027188;
+    arg0->unk08 = 0;
+    sce_paf_private_memset((s32) ((u8 *)arg0 + 0xC), 0, 0x10);
+    arg0->unk1C = 0;
 }
 
-void func_00002EA0(void *arg0, s32 arg1, s8 arg2) {
-    ((SuUtilFlags *)arg0)->unk04 = (void **)arg1;
-    ((SuUtilFlags *)arg0)->unk09 = arg2;
-    ((SuUtilFlags *)arg0)->vptr = &D_00027188;
-    ((SuUtilFlags *)arg0)->unk08 = 0;
-    sce_paf_private_memset((s32) (arg0 + 0xC), 0, 0x10);
-    ((SuUtilFlags *)arg0)->unk1C = 0;
+void func_00002EA0(SuUtilFlags *arg0, s32 arg1, s8 arg2) {
+    arg0->unk04 = (void **)arg1;
+    arg0->unk09 = arg2;
+    arg0->vptr = &D_00027188;
+    arg0->unk08 = 0;
+    sce_paf_private_memset((s32) ((u8 *)arg0 + 0xC), 0, 0x10);
+    arg0->unk1C = 0;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00002EEC);
@@ -1613,12 +1613,12 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00003770);
 INCLUDE_ASM("nonmatchings/savedata_utility", func_0000387C);
 
 void func_000038E8(M2C_UNK **arg0, s32 arg1) {
-    func_00002E54(arg0, arg1, 0);
+    func_00002E54((SuUtilFlags *)arg0, arg1, 0);
     *arg0 = &D_00027120;
 }
 
 void func_0000391C(M2C_UNK **arg0, s32 arg1) {
-    func_00002E54(arg0, arg1, 0);
+    func_00002E54((SuUtilFlags *)arg0, arg1, 0);
     *arg0 = &D_00027120;
 }
 
@@ -1647,7 +1647,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00003FDC);
 INCLUDE_ASM("nonmatchings/savedata_utility", func_0000411C);
 
 void func_00004228(M2C_UNK **arg0, s32 arg1) {
-    func_00002E54(arg0, arg1, 1);
+    func_00002E54((SuUtilFlags *)arg0, arg1, 1);
     *arg0 = &D_000270B8;
 }
 
@@ -2087,19 +2087,19 @@ void func_00007138(M2C_UNK **arg0) {
     *arg0 = &D_00027328;
 }
 
-void func_00007148(void *arg0) {
-    ((SuUtilFlags *)arg0)->unk1D = 0;
-    ((SuUtilFlags *)arg0)->unk20 = 0;
-    func_00007A68((s32)((SuUtilFlags *)arg0)->unk04);
+void func_00007148(SuUtilFlags *arg0) {
+    arg0->unk1D = 0;
+    arg0->unk20 = 0;
+    func_00007A68((s32)arg0->unk04);
 }
 
 Class_00027328_6::~Class_00027328_6() {
 }
 
-void func_000071A4(void *arg0) {
-    ((SuUtilFlags *)arg0)->unk1D = 0;
-    ((SuUtilFlags *)arg0)->unk20 = 0;
-    func_00007758((s32)((SuUtilFlags *)arg0)->unk04);
+void func_000071A4(SuUtilFlags *arg0) {
+    arg0->unk1D = 0;
+    arg0->unk20 = 0;
+    func_00007758((s32)arg0->unk04);
 }
 
 Class_00027328_7::~Class_00027328_7() {
