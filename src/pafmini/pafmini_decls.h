@@ -2513,6 +2513,9 @@ struct PafXmAppear {
     u8 pad153C[0xC];
     s32 unk1548;
     s32 unk154C;
+#ifdef __cplusplus
+    void Method_0007B728();
+#endif
 };
 
 struct PafAnimParam {
