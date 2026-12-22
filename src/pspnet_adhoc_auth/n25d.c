@@ -167,17 +167,17 @@ int sceNetAdhocAuth_driver_6CE209A3(void)
 			continue;
 		{
 			int s1 = sceKernelCpuSuspendIntr();
-			if (M2C_FIELD(p, int *, 0x2E8) > 0) {
-				sceKernelCancelAlarm(M2C_FIELD(p, int *, 0x2E8));
-				M2C_FIELD(p, int *, 0x2E8) = 0;
+			if (p->alarm[3] > 0) {
+				sceKernelCancelAlarm(p->alarm[3]);
+				p->alarm[3] = 0;
 			}
 			sceKernelCpuResumeIntr(s1);
 		}
 		{
 			int s2 = sceKernelCpuSuspendIntr();
-			if (M2C_FIELD(p, int *, 0x2E4) > 0) {
-				sceKernelCancelAlarm(M2C_FIELD(p, int *, 0x2E4));
-				M2C_FIELD(p, int *, 0x2E4) = 0;
+			if (p->alarm[2] > 0) {
+				sceKernelCancelAlarm(p->alarm[2]);
+				p->alarm[2] = 0;
 			}
 			sceKernelCpuResumeIntr(s2);
 		}
@@ -217,18 +217,18 @@ int sceNetAdhocAuth_driver_2AD8C677(void)
 		if (p->state != 4)
 			continue;
 		s = sceKernelCpuSuspendIntr();
-		if (M2C_FIELD(p, int *, 0x2E8) > 0) {
-			sceKernelCancelAlarm(M2C_FIELD(p, int *, 0x2E8));
-			M2C_FIELD(p, int *, 0x2E8) = 0;
+		if (p->alarm[3] > 0) {
+			sceKernelCancelAlarm(p->alarm[3]);
+			p->alarm[3] = 0;
 		}
-		M2C_FIELD(p, int *, 0x2E8) = sceKernelSetAlarm(D_00004614->unkE8, func_000035C4, (char *)p + 0x2C4);
+		p->alarm[3] = sceKernelSetAlarm(D_00004614->unkE8, func_000035C4, (char *)p + 0x2C4);
 		sceKernelCpuResumeIntr(s);
 		s = sceKernelCpuSuspendIntr();
-		if (M2C_FIELD(p, int *, 0x2E4) > 0) {
-			sceKernelCancelAlarm(M2C_FIELD(p, int *, 0x2E4));
-			M2C_FIELD(p, int *, 0x2E4) = 0;
+		if (p->alarm[2] > 0) {
+			sceKernelCancelAlarm(p->alarm[2]);
+			p->alarm[2] = 0;
 		}
-		M2C_FIELD(p, int *, 0x2E4) = sceKernelSetAlarm(D_00004614->unkE4, func_0000361C, (char *)p + 0x2AC);
+		p->alarm[2] = sceKernelSetAlarm(D_00004614->unkE4, func_0000361C, (char *)p + 0x2AC);
 		sceKernelCpuResumeIntr(s);
 	}
 	func_000039D4((int *)D_00004614, 1);
@@ -583,7 +583,7 @@ void func_0000178C(AuthCtx *ctx, Peer *peer)
     locked = func_00003FBC();
     if (peer == NULL)
         goto out;
-    if (M2C_FIELD(peer, u32 *, 0x2EC) >= M2C_FIELD(ctx, u32 *, 0xE0) || ctx->unk0 == 2) {
+    if (peer->retryCount >= (u32)ctx->unkE0 || ctx->unk0 == 2) {
         func_00003E5C(ctx, peer, 0);
         func_00003BB0(ctx, peer);
         goto out;
@@ -601,13 +601,13 @@ void func_0000178C(AuthCtx *ctx, Peer *peer)
     } else if (peer->state != 3) {
         goto out;
     }
-    M2C_FIELD(peer, u32 *, 0x2EC)++;
+    peer->retryCount++;
     s = sceKernelCpuSuspendIntr();
-    if (M2C_FIELD(peer, int *, 0x2DC) > 0) {
-        sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2DC));
-        M2C_FIELD(peer, int *, 0x2DC) = 0;
+    if (peer->alarm[0] > 0) {
+        sceKernelCancelAlarm(peer->alarm[0]);
+        peer->alarm[0] = 0;
     }
-    M2C_FIELD(peer, int *, 0x2DC) = sceKernelSetAlarm(M2C_FIELD(ctx, u32 *, 0xDC), func_00003514, (u8 *)peer + 0x27C);
+    peer->alarm[0] = sceKernelSetAlarm((u32)ctx->unkDC, func_00003514, (u8 *)peer + 0x27C);
     sceKernelCpuResumeIntr(s);
 out:
     func_00003AC8(locked);
@@ -684,7 +684,7 @@ void func_000021D8(AuthCtx *ctx, Peer *peer)
 		char hdr[0x20] = {0};
 		unsigned int data[4];
 
-		data[0] = htonl(++M2C_FIELD(peer, unsigned int *, 0x2F4));
+		data[0] = htonl(++peer->seq);
 		data[1] = 0;
 		data[2] = 0;
 		data[3] = 0;
@@ -694,11 +694,11 @@ void func_000021D8(AuthCtx *ctx, Peer *peer)
 		if (m)
 			send_pkt(ctx, m, peer->sa.mac.data);
 		s = sceKernelCpuSuspendIntr();
-		if (M2C_FIELD(peer, int *, 0x2E4) > 0) {
-			sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2E4));
-			M2C_FIELD(peer, int *, 0x2E4) = 0;
+		if (peer->alarm[2] > 0) {
+			sceKernelCancelAlarm(peer->alarm[2]);
+			peer->alarm[2] = 0;
 		}
-		M2C_FIELD(peer, int *, 0x2E4) = sceKernelSetAlarm(ctx->unkE4, func_0000361C, (char *)peer + 0x2AC);
+		peer->alarm[2] = sceKernelSetAlarm(ctx->unkE4, func_0000361C, (char *)peer + 0x2AC);
 		sceKernelCpuResumeIntr(s);
 	}
 out:
@@ -879,13 +879,13 @@ void func_00002694(AuthCtx *ctx, Peer *peer, char *pkt)
 	if (m != NULL) {
 		send_pkt(ctx, m, peer->sa.mac.data);
 	}
-	M2C_FIELD(peer, int *, 0x2EC) = 0;
+	peer->retryCount = 0;
 	s = sceKernelCpuSuspendIntr();
-	if (M2C_FIELD(peer, int *, 0x2DC) > 0) {
-		sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2DC));
-		M2C_FIELD(peer, int *, 0x2DC) = 0;
+	if (peer->alarm[0] > 0) {
+		sceKernelCancelAlarm(peer->alarm[0]);
+		peer->alarm[0] = 0;
 	}
-	M2C_FIELD(peer, int *, 0x2DC) = sceKernelSetAlarm(ctx->unkDC, func_00003514, (char *)peer + 0x27C);
+	peer->alarm[0] = sceKernelSetAlarm(ctx->unkDC, func_00003514, (char *)peer + 0x27C);
 	sceKernelCpuResumeIntr(s);
 	func_00003E5C(ctx, peer, 1);
 }
@@ -911,31 +911,31 @@ void func_00002934(AuthCtx *ctx, Peer *peer, char *pkt)
 	} else {
 		if (peer->state == 5) {
 			s = sceKernelCpuSuspendIntr();
-			if (M2C_FIELD(peer, int *, 0x2E0) > 0) {
-				sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2E0));
-				M2C_FIELD(peer, int *, 0x2E0) = 0;
+			if (peer->alarm[1] > 0) {
+				sceKernelCancelAlarm(peer->alarm[1]);
+				peer->alarm[1] = 0;
 			}
 			sceKernelCpuResumeIntr(s);
 			func_00003E5C(ctx, peer, 0);
 		} else if (peer->state == 2 || peer->state == 3) {
 			s = sceKernelCpuSuspendIntr();
-			if (M2C_FIELD(peer, int *, 0x2DC) > 0) {
-				sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2DC));
-				M2C_FIELD(peer, int *, 0x2DC) = 0;
+			if (peer->alarm[0] > 0) {
+				sceKernelCancelAlarm(peer->alarm[0]);
+				peer->alarm[0] = 0;
 			}
 			sceKernelCpuResumeIntr(s);
 			func_00003E5C(ctx, peer, 0);
 		} else if (peer->state == 4) {
 			s = sceKernelCpuSuspendIntr();
-			if (M2C_FIELD(peer, int *, 0x2E8) > 0) {
-				sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2E8));
-				M2C_FIELD(peer, int *, 0x2E8) = 0;
+			if (peer->alarm[3] > 0) {
+				sceKernelCancelAlarm(peer->alarm[3]);
+				peer->alarm[3] = 0;
 			}
 			sceKernelCpuResumeIntr(s);
 			s = sceKernelCpuSuspendIntr();
-			if (M2C_FIELD(peer, int *, 0x2E4) > 0) {
-				sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2E4));
-				M2C_FIELD(peer, int *, 0x2E4) = 0;
+			if (peer->alarm[2] > 0) {
+				sceKernelCancelAlarm(peer->alarm[2]);
+				peer->alarm[2] = 0;
 			}
 			sceKernelCpuResumeIntr(s);
 			func_00003E5C(ctx, peer, 0);
@@ -948,11 +948,11 @@ void func_00002934(AuthCtx *ctx, Peer *peer, char *pkt)
 			send_pkt(ctx, m, peer->sa.mac.data);
 		}
 		s = sceKernelCpuSuspendIntr();
-		if (M2C_FIELD(peer, int *, 0x2DC) > 0) {
-			sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2DC));
-			M2C_FIELD(peer, int *, 0x2DC) = 0;
+		if (peer->alarm[0] > 0) {
+			sceKernelCancelAlarm(peer->alarm[0]);
+			peer->alarm[0] = 0;
 		}
-		M2C_FIELD(peer, int *, 0x2DC) = sceKernelSetAlarm(ctx->unkDC, func_00003514, (char *)peer + 0x27C);
+		peer->alarm[0] = sceKernelSetAlarm(ctx->unkDC, func_00003514, (char *)peer + 0x27C);
 		sceKernelCpuResumeIntr(s);
 		func_00003E5C(ctx, peer, 3);
 	} else if (peer->state == 1) {
@@ -960,18 +960,18 @@ void func_00002934(AuthCtx *ctx, Peer *peer, char *pkt)
 		int s2;
 
 		s = sceKernelCpuSuspendIntr();
-		if (M2C_FIELD(peer, int *, 0x2DC) > 0) {
-			sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2DC));
-			M2C_FIELD(peer, int *, 0x2DC) = 0;
+		if (peer->alarm[0] > 0) {
+			sceKernelCancelAlarm(peer->alarm[0]);
+			peer->alarm[0] = 0;
 		}
 		sceKernelCpuResumeIntr(s);
 		delay = (sceKernelGetSystemTimeLow() % (unsigned int)(ctx->unkDC * 2)) + 1;
 		s2 = sceKernelCpuSuspendIntr();
-		if (M2C_FIELD(peer, int *, 0x2E0) > 0) {
-			sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2E0));
-			M2C_FIELD(peer, int *, 0x2E0) = 0;
+		if (peer->alarm[1] > 0) {
+			sceKernelCancelAlarm(peer->alarm[1]);
+			peer->alarm[1] = 0;
 		}
-		M2C_FIELD(peer, int *, 0x2E0) = sceKernelSetAlarm(delay, func_0000356C, (char *)peer + 0x294);
+		peer->alarm[1] = sceKernelSetAlarm(delay, func_0000356C, (char *)peer + 0x294);
 		sceKernelCpuResumeIntr(s2);
 		func_00003E5C(ctx, peer, 5);
 	}
@@ -995,9 +995,9 @@ void func_000032C4(AuthCtx *ctx, Peer *peer, char *pkt)
 	if (sceAdhocBBAuth3(&key, pkt + 0x14, &buf2) < 0)
 		return;
 	s = sceKernelCpuSuspendIntr();
-	if (M2C_FIELD(peer, int *, 0x2DC) > 0) {
-		sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2DC));
-		M2C_FIELD(peer, int *, 0x2DC) = 0;
+	if (peer->alarm[0] > 0) {
+		sceKernelCancelAlarm(peer->alarm[0]);
+		peer->alarm[0] = 0;
 	}
 	sceKernelCpuResumeIntr(s);
 	peer->sa.key = key;
@@ -1006,13 +1006,13 @@ void func_000032C4(AuthCtx *ctx, Peer *peer, char *pkt)
 	if (m != NULL) {
 		send_pkt(ctx, m, peer->sa.mac.data);
 	}
-	M2C_FIELD(peer, int *, 0x2EC) = 0;
+	peer->retryCount = 0;
 	s2 = sceKernelCpuSuspendIntr();
-	if (M2C_FIELD(peer, int *, 0x2DC) > 0) {
-		sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2DC));
-		M2C_FIELD(peer, int *, 0x2DC) = 0;
+	if (peer->alarm[0] > 0) {
+		sceKernelCancelAlarm(peer->alarm[0]);
+		peer->alarm[0] = 0;
 	}
-	M2C_FIELD(peer, int *, 0x2DC) = sceKernelSetAlarm(ctx->unkDC, func_00003514, (char *)peer + 0x27C);
+	peer->alarm[0] = sceKernelSetAlarm(ctx->unkDC, func_00003514, (char *)peer + 0x27C);
 	sceKernelCpuResumeIntr(s2);
 	func_00003E5C(ctx, peer, 2);
 }
@@ -1035,31 +1035,31 @@ void func_00003540(AuthCtx *ctx, Peer *peer, char *pkt)
 	if (sceAdhocBBAuth4(&key, pkt + 0x14, buf4) < 0)
 		return;
 	s = sceKernelCpuSuspendIntr();
-	if (M2C_FIELD(peer, int *, 0x2DC) > 0) {
-		sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2DC));
-		M2C_FIELD(peer, int *, 0x2DC) = 0;
+	if (peer->alarm[0] > 0) {
+		sceKernelCancelAlarm(peer->alarm[0]);
+		peer->alarm[0] = 0;
 	}
 	sceKernelCpuResumeIntr(s);
 	peer->sa.key = key;
 	m = func_0000268C(ctx, 6, buf4);
-	M2C_FIELD(peer, int *, 0x2F4) = 0;
-	M2C_FIELD(peer, int *, 0x2F8) = 0;
+	peer->seq = 0;
+	peer->unk2F8 = 0;
 	if (m != NULL) {
 		send_pkt(ctx, m, peer->sa.mac.data);
 	}
 	s2 = sceKernelCpuSuspendIntr();
-	if (M2C_FIELD(peer, int *, 0x2E8) > 0) {
-		sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2E8));
-		M2C_FIELD(peer, int *, 0x2E8) = 0;
+	if (peer->alarm[3] > 0) {
+		sceKernelCancelAlarm(peer->alarm[3]);
+		peer->alarm[3] = 0;
 	}
-	M2C_FIELD(peer, int *, 0x2E8) = sceKernelSetAlarm(ctx->unkE8, func_000035C4, (char *)peer + 0x2C4);
+	peer->alarm[3] = sceKernelSetAlarm(ctx->unkE8, func_000035C4, (char *)peer + 0x2C4);
 	sceKernelCpuResumeIntr(s2);
 	s2 = sceKernelCpuSuspendIntr();
-	if (M2C_FIELD(peer, int *, 0x2E4) > 0) {
-		sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2E4));
-		M2C_FIELD(peer, int *, 0x2E4) = 0;
+	if (peer->alarm[2] > 0) {
+		sceKernelCancelAlarm(peer->alarm[2]);
+		peer->alarm[2] = 0;
 	}
-	M2C_FIELD(peer, int *, 0x2E4) = sceKernelSetAlarm(ctx->unkE4, func_0000361C, (char *)peer + 0x2AC);
+	peer->alarm[2] = sceKernelSetAlarm(ctx->unkE4, func_0000361C, (char *)peer + 0x2AC);
 	sceKernelCpuResumeIntr(s2);
 	func_00003E5C(ctx, peer, 4);
 }
@@ -1088,27 +1088,27 @@ void func_000037C8(AuthCtx *ctx, Peer *peer, char *pkt)
 	if (sceAdhocBBAuth5(&key, pkt + 0x14) < 0)
 		return;
 	s = sceKernelCpuSuspendIntr();
-	if (M2C_FIELD(peer, int *, 0x2DC) > 0) {
-		sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2DC));
-		M2C_FIELD(peer, int *, 0x2DC) = 0;
+	if (peer->alarm[0] > 0) {
+		sceKernelCancelAlarm(peer->alarm[0]);
+		peer->alarm[0] = 0;
 	}
 	sceKernelCpuResumeIntr(s);
 	peer->sa.key = key;
-	M2C_FIELD(peer, int *, 0x2F4) = 0;
-	M2C_FIELD(peer, int *, 0x2F8) = 0;
+	peer->seq = 0;
+	peer->unk2F8 = 0;
 	s = sceKernelCpuSuspendIntr();
-	if (M2C_FIELD(peer, int *, 0x2E8) > 0) {
-		sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2E8));
-		M2C_FIELD(peer, int *, 0x2E8) = 0;
+	if (peer->alarm[3] > 0) {
+		sceKernelCancelAlarm(peer->alarm[3]);
+		peer->alarm[3] = 0;
 	}
-	M2C_FIELD(peer, int *, 0x2E8) = sceKernelSetAlarm(ctx->unkE8, func_000035C4, (char *)peer + 0x2C4);
+	peer->alarm[3] = sceKernelSetAlarm(ctx->unkE8, func_000035C4, (char *)peer + 0x2C4);
 	sceKernelCpuResumeIntr(s);
 	s = sceKernelCpuSuspendIntr();
-	if (M2C_FIELD(peer, int *, 0x2E4) > 0) {
-		sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2E4));
-		M2C_FIELD(peer, int *, 0x2E4) = 0;
+	if (peer->alarm[2] > 0) {
+		sceKernelCancelAlarm(peer->alarm[2]);
+		peer->alarm[2] = 0;
 	}
-	M2C_FIELD(peer, int *, 0x2E4) = sceKernelSetAlarm(ctx->unkE4, func_0000361C, (char *)peer + 0x2AC);
+	peer->alarm[2] = sceKernelSetAlarm(ctx->unkE4, func_0000361C, (char *)peer + 0x2AC);
 	sceKernelCpuResumeIntr(s);
 	func_00003E5C(ctx, peer, 4);
 }
@@ -1130,14 +1130,14 @@ void func_00003970(AuthCtx *ctx, Peer *peer, char *pkt)
 	tmp = *(AuthSeq4 *)(pkt + 0x34);
 	seq = ntohl(*(unsigned int *)&tmp);
 	*(unsigned int *)&tmp = seq;
-	if (M2C_FIELD(peer, unsigned int *, 0x2F8) < seq) {
-		M2C_FIELD(peer, unsigned int *, 0x2F8) = seq;
+	if (peer->unk2F8 < seq) {
+		peer->unk2F8 = seq;
 		intr = sceKernelCpuSuspendIntr();
-		if (M2C_FIELD(peer, int *, 0x2E8) > 0) {
-			sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2E8));
-			M2C_FIELD(peer, int *, 0x2E8) = 0;
+		if (peer->alarm[3] > 0) {
+			sceKernelCancelAlarm(peer->alarm[3]);
+			peer->alarm[3] = 0;
 		}
-		M2C_FIELD(peer, int *, 0x2E8) = sceKernelSetAlarm(ctx->unkE8, func_000035C4, (char *)peer + 0x2C4);
+		peer->alarm[3] = sceKernelSetAlarm(ctx->unkE8, func_000035C4, (char *)peer + 0x2C4);
 		sceKernelCpuResumeIntr(intr);
 	}
 }
@@ -1147,13 +1147,13 @@ s32 func_000034C0(void **arg0) {
     void *var_v1;
 
     var_v1 = *arg0;
-    temp_a3 = M2C_FIELD(var_v1, s32 *, 0xC);
+    temp_a3 = ((AuthCtx *)var_v1)->flags;
     if (!(temp_a3 & 2)) {
-        M2C_FIELD(var_v1, s32 *, 0xC) = (s32) (temp_a3 | 2);
-        sceKernelSendMbx(M2C_FIELD(var_v1, u32 *, 4), var_v1 + 0xCC);
+        ((AuthCtx *)var_v1)->flags = (s32) (temp_a3 | 2);
+        sceKernelSendMbx((u32)((AuthCtx *)var_v1)->mbx, var_v1 + 0xCC);
         var_v1 = *arg0;
     }
-    M2C_FIELD(var_v1, s32 *, 0xC0) = 0;
+    ((AuthCtx *)var_v1)->alarm = 0;
     return 0;
 }
 
@@ -1161,14 +1161,14 @@ s32 func_00003514(void *arg0) {
     s32 temp_a3;
     void *var_v1;
 
-    var_v1 = M2C_FIELD(arg0, void **, 4);
-    temp_a3 = M2C_FIELD(var_v1, s32 *, 0x2F0);
+    var_v1 = ((struct alarmarg *)arg0)->peer;
+    temp_a3 = ((Peer *)var_v1)->flags;
     if (!(temp_a3 & 0x10)) {
-        M2C_FIELD(var_v1, s32 *, 0x2F0) = (s32) (temp_a3 | 0x10);
-        sceKernelSendMbx(M2C_FIELD(M2C_FIELD(arg0, void **, 0), u32 *, 4), var_v1 + 0x284);
-        var_v1 = M2C_FIELD(arg0, void **, 4);
+        ((Peer *)var_v1)->flags = (s32) (temp_a3 | 0x10);
+        sceKernelSendMbx((u32)((struct alarmarg *)arg0)->ctx->mbx, var_v1 + 0x284);
+        var_v1 = ((struct alarmarg *)arg0)->peer;
     }
-    M2C_FIELD(var_v1, s32 *, 0x2DC) = 0;
+    ((Peer *)var_v1)->alarm[0] = 0;
     return 0;
 }
 
@@ -1176,14 +1176,14 @@ s32 func_0000356C(void *arg0) {
     s32 temp_a3;
     void *var_v1;
 
-    var_v1 = M2C_FIELD(arg0, void **, 4);
-    temp_a3 = M2C_FIELD(var_v1, s32 *, 0x2F0);
+    var_v1 = ((struct alarmarg *)arg0)->peer;
+    temp_a3 = ((Peer *)var_v1)->flags;
     if (!(temp_a3 & 0x20)) {
-        M2C_FIELD(var_v1, s32 *, 0x2F0) = (s32) (temp_a3 | 0x20);
-        sceKernelSendMbx(M2C_FIELD(M2C_FIELD(arg0, void **, 0), u32 *, 4), var_v1 + 0x29C);
-        var_v1 = M2C_FIELD(arg0, void **, 4);
+        ((Peer *)var_v1)->flags = (s32) (temp_a3 | 0x20);
+        sceKernelSendMbx((u32)((struct alarmarg *)arg0)->ctx->mbx, var_v1 + 0x29C);
+        var_v1 = ((struct alarmarg *)arg0)->peer;
     }
-    M2C_FIELD(var_v1, s32 *, 0x2E0) = 0;
+    ((Peer *)var_v1)->alarm[1] = 0;
     return 0;
 }
 
@@ -1191,14 +1191,14 @@ s32 func_000035C4(void *arg0) {
     s32 temp_a3;
     void *var_v1;
 
-    var_v1 = M2C_FIELD(arg0, void **, 4);
-    temp_a3 = M2C_FIELD(var_v1, s32 *, 0x2F0);
+    var_v1 = ((struct alarmarg *)arg0)->peer;
+    temp_a3 = ((Peer *)var_v1)->flags;
     if (!(temp_a3 & 0x40)) {
-        M2C_FIELD(var_v1, s32 *, 0x2F0) = (s32) (temp_a3 | 0x40);
-        sceKernelSendMbx(M2C_FIELD(M2C_FIELD(arg0, void **, 0), u32 *, 4), var_v1 + 0x2CC);
-        var_v1 = M2C_FIELD(arg0, void **, 4);
+        ((Peer *)var_v1)->flags = (s32) (temp_a3 | 0x40);
+        sceKernelSendMbx((u32)((struct alarmarg *)arg0)->ctx->mbx, var_v1 + 0x2CC);
+        var_v1 = ((struct alarmarg *)arg0)->peer;
     }
-    M2C_FIELD(var_v1, s32 *, 0x2E8) = 0;
+    ((Peer *)var_v1)->alarm[3] = 0;
     return 0;
 }
 
@@ -1206,14 +1206,14 @@ s32 func_0000361C(void *arg0) {
     s32 temp_a3;
     void *var_v1;
 
-    var_v1 = M2C_FIELD(arg0, void **, 4);
-    temp_a3 = M2C_FIELD(var_v1, s32 *, 0x2F0);
+    var_v1 = ((struct alarmarg *)arg0)->peer;
+    temp_a3 = ((Peer *)var_v1)->flags;
     if (!(temp_a3 & 0x80)) {
-        M2C_FIELD(var_v1, s32 *, 0x2F0) = (s32) (temp_a3 | 0x80);
-        sceKernelSendMbx(M2C_FIELD(M2C_FIELD(arg0, void **, 0), u32 *, 4), var_v1 + 0x2B4);
-        var_v1 = M2C_FIELD(arg0, void **, 4);
+        ((Peer *)var_v1)->flags = (s32) (temp_a3 | 0x80);
+        sceKernelSendMbx((u32)((struct alarmarg *)arg0)->ctx->mbx, var_v1 + 0x2B4);
+        var_v1 = ((struct alarmarg *)arg0)->peer;
     }
-    M2C_FIELD(var_v1, s32 *, 0x2E4) = 0;
+    ((Peer *)var_v1)->alarm[2] = 0;
     return 0;
 }
 
@@ -1291,7 +1291,7 @@ void func_00003BB0(AuthCtx *ctx, Peer *peer)
 	cancelAlarm(&peer->alarm[2]);
 	cancelAlarm(&peer->alarm[0]);
 	cancelAlarm(&peer->alarm[1]);
-	cancelAlarm((int *)&peer->unk4E0);
+	cancelAlarm(&peer->alarm[3]);
 	if (peer->next != NULL)
 		peer->next->prev = peer->prev;
 	else

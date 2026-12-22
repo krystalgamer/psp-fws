@@ -4,6 +4,34 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct AuthAlarmCtx {
+    s32 unk0;
+    u32 mbx;
+    s32 thid;
+    s32 flags;
+    u8 pad10[0xB0];
+    s32 alarm;
+} AuthAlarmCtx;
+
+typedef struct AuthAlarmPeer {
+#if FW_VERSION >= 201
+    u8 pad0[0x4E0];
+#else
+    u8 pad0[0x4D4];
+#endif
+    s32 alarm0;
+    s32 alarm1;
+    s32 alarm2;
+    s32 unkC;
+    s32 flags;
+} AuthAlarmPeer;
+
+typedef struct AuthAlarmArg {
+    AuthAlarmCtx *ctx;
+    AuthAlarmPeer *peer;
+} AuthAlarmArg;
+
+
 struct Unk_Unk_func_00003AA8_0_0 {
     u8 pad0[0x4];
     u32 unk4;

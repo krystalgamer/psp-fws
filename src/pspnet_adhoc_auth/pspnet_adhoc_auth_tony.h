@@ -230,11 +230,19 @@ typedef struct Peer {
 	AuthBuf2 unk38C;
 #endif
 	struct alarmarg arg[3];
+#if FW_VERSION == 100
+	int alarm[4];
+	unsigned int retryCount;
+	int flags;
+	unsigned int seq;
+	unsigned int unk2F8;
+#else
 	int alarm[3];
 	unsigned int unk4E0;
 	int flags;
 	unsigned int unk4E8;
 	unsigned int seq;
+#endif
 } Peer;
 
 typedef struct AuthCtx {
