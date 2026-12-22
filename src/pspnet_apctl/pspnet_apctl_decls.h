@@ -462,9 +462,9 @@ typedef struct {
 /* header pointers into a DHCP frame */
 typedef struct {
     u8 *ether;
-    u8 *ip;
+    SceNetDhcpIpHdr *ip;
     SceNetDhcpUdpHdr *udp;
-    u8 *bootp;
+    SceNetBootp *bootp;
     struct {
         u32 src;
         u32 dst;
