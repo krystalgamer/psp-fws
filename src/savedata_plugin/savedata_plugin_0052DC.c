@@ -14,7 +14,7 @@ extern "C" void func_000052DC(paf::PhWidget *w, s32 a, s32 b, void *o) {
         w->KillTimerCB(0xCB);
         return;
     }
-    if (func_0000CA3C(x) != 0) {
+    if (func_0000CA3C((SuStateObj *)(x)) != 0) {
         func_00005358(w, o, M2C_FIELD(x, s32 *, 0x18));
         w->KillTimerCB(0xCB);
     }

@@ -69,8 +69,8 @@ s32 func_00016734(Class_00025348 *o, s32 pos, s32 b, s32 c)
         return 0;
     }
     p->Reset();
-    func_00013458(p, pos, 1);
-    func_0000EB30(p, b);
+    func_00013458((SuStateObj *)(p), pos, 1);
+    func_0000EB30((SuStateObj *)(p), b);
     s32 idx = -1;
     if (((SuPageCtx *)o->owner)->list->itemCount != 0) {
         idx = ((SuPageCtx *)o->owner)->list->curIndex;
@@ -137,7 +137,7 @@ extern "C" s32 func_00016830(Obj_16830 *self, s32 pos) {
         list_splice1_16830(&self->list, self->list.begin(), self->list, list_dec_16830(it));
         it = self->list.begin();
     }
-    func_00013458(*it, pos, 1);
+    func_00013458((SuStateObj *)(*it), pos, 1);
     self->f08 = pos;
     return 1;
 }
@@ -150,7 +150,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016830);
 void func_0000F5E0(Class_00025348 *o)
 {
     for (VList::iterator it = o->list.begin(); it != o->list.end(); it++) {
-        func_0000BA5C(*it);
+        func_0000BA5C((SuStateObj *)(*it));
     }
 }
 #endif
@@ -199,7 +199,7 @@ s32 func_0000F7E8(Class_00025348 *o, s32 idx)
     }
     it.advance(n);
     UnkPolyObj *v = ((Class_0001FC80 *) *it)->unk1C;
-    s32 r = func_0000E72C(v);
+    s32 r = func_0000E72C((SuStateObj *)(v));
     if (r < 0) {
         return r;
     }

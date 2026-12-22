@@ -267,7 +267,7 @@ extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, s32 data_v, u16 flag, s8 a
     }
     if (alloc == 0) {
         func_00019028(sfo);
-        func_00015280(obj);
+        func_00015280((SuStateObj *)(obj));
         return sfoSize;
     }
     obj->buf = (u8 *)func_00007F74(((sfoSize + 15) >> 4) << 4);
@@ -287,7 +287,7 @@ extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, s32 data_v, u16 flag, s8 a
     return (s32)obj;
 fail:
     func_00019028(sfo);
-    func_00015280(obj);
+    func_00015280((SuStateObj *)(obj));
     return 0;
 }
 #else

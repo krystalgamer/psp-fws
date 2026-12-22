@@ -115,7 +115,7 @@ extern "C" s32 func_000078D0(Sd78D0 *o, s32 job) {
         case 4: {
             ret = sd_0784(ctx, o->unk54);
             if (ret == 0) {
-                const char *name = (const char *) func_0000974C(o->unk28, item->unk10);
+                const char *name = (const char *) func_0000974C((SuStateObj *)(o->unk28), item->unk10);
                 sce_paf_private_memcpy(o->unk54 + 0x4C, name, sce_paf_private_strlen((s32) name));
             }
             return ret;
@@ -144,7 +144,7 @@ extern "C" s32 func_000078D0(Sd78D0 *o, s32 job) {
             }
             if (sret > 0) {
                 if (func_00001870(o) == 5) {
-                    const char *name = (const char *) func_0000974C(o->unk28, item->unk10);
+                    const char *name = (const char *) func_0000974C((SuStateObj *)(o->unk28), item->unk10);
                     sce_paf_private_memcpy(o->unk54 + 0x4C, name, sce_paf_private_strlen((s32) name));
                 }
                 Sd78D0Item *cur = (Sd78D0Item *) func_0000FCE4(o->unk20);
@@ -155,7 +155,7 @@ extern "C" s32 func_000078D0(Sd78D0 *o, s32 job) {
                 if (w50 == NULL) {
                     return -1;
                 }
-                func_00007824(ctx, 1);
+                func_00007824((SuStateObj *)(ctx), 1);
                 func_00009338(o->unk28, item->unk10);
                 func_00005438(o, item);
                 func_0000C088(w50, (s32) o, cur->unk1C->unk4, cur->unk10);
@@ -258,7 +258,7 @@ extern "C" void func_00007C6C(s32 a0, void *obj_, s32 job, s32 res) {
 
     InputDevice_PspPad_Unlock();
     vsh::BusyIcon_Dec();
-    func_0000CC04((s32) obj->unk2C);
+    func_0000CC04((SuStateObj *)((s32) obj->unk2C));
 
     paf::PhWidget *root = (paf::PhWidget *) obj->unk1C->GetView()->PageRoot((const char *) &D_0001FC30);
     if (root == 0) return;
@@ -277,7 +277,7 @@ extern "C" void func_00007C6C(s32 a0, void *obj_, s32 job, s32 res) {
             if (res != (s32) 0x80101005 && res != (s32) 0x80101008 && res != (s32) 0x80101009) {
                 Item7C6C *it = (Item7C6C *) func_0000FCE4(obj->unk20);
                 if (it == 0) return;
-                func_00007824(it->unk1C, 2);
+                func_00007824((SuStateObj *)(it->unk1C), 2);
                 if (root != 0) {
                     func_00002888(obj, it);
                     paf::PhText *t = (paf::PhText *) obj->list38;

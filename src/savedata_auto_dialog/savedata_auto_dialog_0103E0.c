@@ -23,46 +23,42 @@ void func_000103FC(void) {
     vsh::OptionMenu::Hide();
 }
 
-void func_00010418(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    SuOptionMenu *om = (SuOptionMenu *)arg0;
+void func_00010418(SuOptionMenu *arg0, s32 arg1, s32 arg2, s32 arg3) {
     vsh::OptionMenu::Close((paf::View*) (arg1), (char const*) (arg2), (char const*) (arg3));
-    om->isOpen = 0;
+    arg0->isOpen = 0;
 }
 
-u8 func_00010450(void *arg0) {
-    SuOptionMenu *om = (SuOptionMenu *)arg0;
-    return om->isOpen;
+u8 func_00010450(SuOptionMenu *arg0) {
+    return arg0->isOpen;
 }
 
-s32 func_00010458(s32 arg0) {
-    SuArrM *a = (SuArrM *) arg0;
-    if (a->data != 0) {
-        s32 i = a->count - 1;
+s32 func_00010458(SuArrM *arg0) {
+    if (arg0->data != 0) {
+        s32 i = arg0->count - 1;
         if (i < 0) {
-            sce_paf_private_free2(a->data);
+            sce_paf_private_free2(arg0->data);
         } else {
-            for (i = a->count - 1; i >= 0; i--) {
-                a->data[i].~Str_0000053C();
+            for (i = arg0->count - 1; i >= 0; i--) {
+                arg0->data[i].~Str_0000053C();
             }
-            sce_paf_private_free2(a->data);
+            sce_paf_private_free2(arg0->data);
         }
     }
 }
 
-s32 func_000104D4(s32 arg0) {
-    SuArrM *a = (SuArrM *) arg0;
-    if (a->data != 0) {
-        if (a->count <= 0) {
-            sce_paf_private_free2(a->data);
+s32 func_000104D4(SuArrM *arg0) {
+    if (arg0->data != 0) {
+        if (arg0->count <= 0) {
+            sce_paf_private_free2(arg0->data);
         } else {
-            for (s32 i = 0; i < a->count; i++) {
-                a->data[i].~Str_0000053C();
+            for (s32 i = 0; i < arg0->count; i++) {
+                arg0->data[i].~Str_0000053C();
             }
-            sce_paf_private_free2(a->data);
+            sce_paf_private_free2(arg0->data);
         }
-        a->data = 0;
-        a->count = 0;
-        a->capacity = 0;
+        arg0->data = 0;
+        arg0->count = 0;
+        arg0->capacity = 0;
     }
 }
 
@@ -255,7 +251,7 @@ void func_00010CCC(void *arg0, s32 arg1) {
     }
     o[6] = (s32) *(void **) (o[1] + 0x50);
     o[7] = 0;
-    func_000104D4((s32) (o + 8));
+    func_000104D4((SuArrM *)((s32) (o + 8)));
 }
 
 void func_00010D60(SuStateObj *arg0) {
@@ -271,7 +267,7 @@ void func_00010D60(SuStateObj *arg0) {
 void func_00010D80(SuStateObj *arg0) {
     ((paf::View *) (arg0->unk04))->paf::View::PageCloseAll();
     arg0->unk1C = 0;
-    func_000104D4((s32) (((u8 *)arg0) + 0x20));
+    func_000104D4((SuArrM *)((s32) (((u8 *)arg0) + 0x20)));
 }
 
 s32 func_00010DB8(s32 arg0, s32 arg1) {
@@ -307,7 +303,7 @@ s32 func_00010E04(s32 a0, s32 a1) {
     } else {
         VStr *top = self->unk20.data + a->count;
         if (sce_paf_private_strcmp(top[-1].buf, page) == 0) {
-            func_00011294(a);
+            func_00011294((SuStateObj *)(a));
         }
     }
     return 0;
@@ -329,7 +325,7 @@ s32 func_00010F10(s32 a0) {
         s32 page;
 
         ((paf::View *) self->unk4)->PageClose(top[-1].buf);
-        func_00011294(a);
+        func_00011294((SuStateObj *)(a));
         VStr *top2 = self->unk20.data + a->count;
         name = top2[-1].buf;
         page = ((paf::View *) self->unk4)->PageRoot(name);

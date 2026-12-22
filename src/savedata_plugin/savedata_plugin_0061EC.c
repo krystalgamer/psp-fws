@@ -8,7 +8,7 @@
 extern "C" s32 func_00003A40(void *);
 extern "C" void func_000061EC(paf::PhWidget *w, s32 a, s32 b, void *o) {
     if (o == NULL) { w->KillTimerCB(0x78); return; }
-    if (func_0000BC04(((SuPageCtx *)(((SuListPage *)(o))->ctx))->jobMgr) != 0) { w->KillTimerCB(0x78); return; }
+    if (func_0000BC04((SuStateObj *)(((SuPageCtx *)(((SuListPage *)(o))->ctx))->jobMgr)) != 0) { w->KillTimerCB(0x78); return; }
     if (func_00003A40(((SuPageCtx *)o)->unk58) == 0) { w->KillTimerCB(0x78); return; }
 }
 

@@ -14,7 +14,7 @@ template <> paf::SurfaceRCPtr<Rc_00011718>::SurfaceRCPtr(Rc_00011718 *p);
 void func_0000CC00(void *self, void *p, void *q, s32 idx) {
     SuStateObj *obj = (SuStateObj *)p;
     func_0000F298(self, idx, 1);
-    if (func_0000CA78(self) != 0) {
+    if (func_0000CA78((SuStateObj *)(self)) != 0) {
         sce_paf_private_printf("ignore job.\n");
         return;
     }
@@ -25,7 +25,7 @@ void func_0000CC00(void *self, void *p, void *q, s32 idx) {
         void *w;
         M2C_FIELD(self, void **, 4) = p;
         ((SuListItem *)(self))->entry = q;
-        func_0000C9A4(self, 2);
+        func_0000C9A4((SuStateObj *)(self), 2);
         w = (void *) obj->unk18;
         M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_0000CD7C, self, -1, -1, (M2C_UNK *) func_0000CDFC);
         func_0000E500(w, M2C_FIELD(self, s32 *, 0xC));
@@ -35,17 +35,17 @@ void func_0000CC00(void *self, void *p, void *q, s32 idx) {
 
 s32 func_0000CCD4(void *self, s32 b, s32 x, s32 c) {
     s32 r;
-    func_0000C9A4(self, 4);
+    func_0000C9A4((SuStateObj *)(self), 4);
     s32 *t = M2C_FIELD(M2C_FIELD(self, void **, 4), s32 **, 0x24);
     M2C_FIELD(self, s32 *, 0x18) = 0;
     r = func_00012694((const char *) x, 0, 0, t[6] * t[3], 1);
     if (r < 0) {
-        func_0000C9A4(self, 0x10);
+        func_0000C9A4((SuStateObj *)(self), 0x10);
         return -1;
     }
     sce_paf_private_printf("DIRSIZE : %d\n", r);
     M2C_FIELD(self, s32 *, 0x18) = r;
-    func_0000C9A4(self, 8);
+    func_0000C9A4((SuStateObj *)(self), 8);
     return 0;
 }
 
@@ -87,14 +87,14 @@ void func_0000CDFC(s32 arg0, Class_00022578 *arg1, s32 arg2, s32 arg3) {
         if (cur == sel) {
             if (M2C_FIELD(arg1, s32 *, 0x14) == -1) {
                 if (arg3 == 0) {
-                    func_0000C9A4(arg1, 8);
+                    func_0000C9A4((SuStateObj *)(arg1), 8);
                     return;
                 }
                 if (arg3 == -1) {
                     func_0000F280(arg1);
                 }
             }
-            func_0000C9A4(arg1, 0x10);
+            func_0000C9A4((SuStateObj *)(arg1), 0x10);
             return;
         }
     }
@@ -102,7 +102,7 @@ void func_0000CDFC(s32 arg0, Class_00022578 *arg1, s32 arg2, s32 arg3) {
         func_0000F280(arg1);
         return;
     }
-    func_0000C9A4(arg1, 0x10);
+    func_0000C9A4((SuStateObj *)(arg1), 0x10);
 }
 
 s32 func_0000F7A0(void *self, s32 unused) {
@@ -116,7 +116,7 @@ s32 func_0000F7A0(void *self, s32 unused) {
         M2C_FIELD(self, s32 *, 0x14) = -1;
     }
     ((SuListItem *)(self))->entry = func_0000A958(M2C_FIELD(M2C_FIELD(self, void **, 4), SuTable10 **, 0x28), M2C_FIELD(self, s32 *, 0x10));
-    func_0000C9A4(self, 2);
+    func_0000C9A4((SuStateObj *)(self), 2);
     p = ((SuPageCtx *)((SdPreviewLoader *)self)->owner)->jobMgr;
     M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_0000CD7C, self, -1, -1, (M2C_UNK *) func_0000CDFC);
     func_0000E500(p, M2C_FIELD(self, s32 *, 0xC));
@@ -129,7 +129,7 @@ void func_0000CFC4(paf::PhWidget *arg0, s32 arg1, s32 arg2, SdPreviewLoader *arg
         arg0->KillTimerCB(0x65);
         return;
     }
-    if (func_0000BC04(((SuPageCtx *)arg3->owner)->jobMgr) != 0) {
+    if (func_0000BC04((SuStateObj *)(((SuPageCtx *)arg3->owner)->jobMgr)) != 0) {
         arg0->KillTimerCB(0x65);
         return;
     }
@@ -146,7 +146,7 @@ Class_000226B8::~Class_000226B8() {
 
     temp_s0 = ((char *)this + 4);
     func_000111F8(temp_s0);
-    func_00011190(temp_s0);
+    func_00011190((SuArrS *)(temp_s0));
 }
 
 extern "C" void func_00011274(EntArr *, Ent16 *);

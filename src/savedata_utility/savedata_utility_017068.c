@@ -58,7 +58,7 @@ Class_0001FC98::Class_0001FC98() : unk30(-1), unk34(0) {
 
 #if FW_VERSION < 271
 Class_000202C8::~Class_000202C8() {
-    func_00010078((s32) ((u8 *) this + 0x20));
+    func_00010078((SuArrM *)((s32) ((u8 *) this + 0x20)));
 }
 #endif
 
@@ -122,9 +122,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0000FDD4);
 #endif
 
 #if FW_VERSION < 271
-s32 func_0000FE18(void *arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
-    ((paf::View *) (obj->unk04))->paf::View::PageCloseAll();
+s32 func_0000FE18(SuStateObj *arg0) {
+    ((paf::View *) (arg0->unk04))->paf::View::PageCloseAll();
     return 0;
 }
 
@@ -197,7 +196,7 @@ void func_0000FF24(SuStateObj *arg0) {
         ((paf::View *) (arg0->unk04))->paf::View::PageCloseAll();
         arg0->unk1C = 0;
     }
-    func_000100F4((s32) temp_s1);
+    func_000100F4((SuArrM *)((s32) temp_s1));
 }
 #endif
 
@@ -225,10 +224,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0000FFB8);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
-void func_0000FFB8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    SuOptionMenu *om = (SuOptionMenu *)arg0;
+void func_0000FFB8(SuOptionMenu *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     sceVshCommonGui_F4D1E387(arg1, arg2, arg3, arg4, arg5, arg6, 0);
-    om->isOpen = 1;
+    arg0->isOpen = 1;
 }
 #endif
 
@@ -241,15 +239,13 @@ void func_0001001C(void) {
     vsh::OptionMenu::Hide();
 }
 
-void func_00010038(void *arg0, paf::View *view, const char *page, const char *name) {
-    SuOptionMenu *om = (SuOptionMenu *)arg0;
+void func_00010038(SuOptionMenu *arg0, paf::View * view, const char * page, const char * name) {
     vsh::OptionMenu::Close(view, page, name);
-    om->isOpen = 0;
+    arg0->isOpen = 0;
 }
 
-u8 func_00010070(void *arg0) {
-    SuOptionMenu *om = (SuOptionMenu *)arg0;
-    return om->isOpen;
+u8 func_00010070(SuOptionMenu *arg0) {
+    return arg0->isOpen;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00010078);
@@ -516,11 +512,10 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001769C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
-void func_00010898(void *arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
+void func_00010898(SuStateObj *arg0) {
     sce_paf_private_memset((s32) &D_00025B2C, 0, 0x10);
     sce_paf_private_memcpy(&D_00025B2C, arg0, 0x10);
-    func_0001F664(obj->unk00, obj->unk08);
+    func_0001F664(arg0->unk00, arg0->unk08);
 }
 #endif
 
@@ -529,7 +524,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00010898);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void func_00010898(void *arg0) {
+void func_00010898(SuStateObj *arg0) {
     sce_paf_private_memset((s32) &D_00025B2C, 0, 0x10);
     sce_paf_private_memcpy(&D_00025B2C, arg0, 0x10);
 }
@@ -985,17 +980,16 @@ s32 func_00012C64(SuPair120 *p) {
     return ret;
 }
 
-s32 func_00012C98(void *arg0, s32 * arg1, s32 * arg2) {
-    SuStateObj *obj = (SuStateObj *)arg0;
+s32 func_00012C98(SuStateObj *arg0, s32 * arg1, s32 * arg2) {
     s32 var_v0;
 
     var_v0 = 0x80084002;
     if (arg0 != NULL) {
         if (arg2 != NULL) {
-            *arg2 = obj->unk138;
+            *arg2 = arg0->unk138;
         }
         if (arg1 != NULL) {
-            *arg1 = obj->unk134;
+            *arg1 = arg0->unk134;
         }
         var_v0 = 0;
     }
@@ -1470,16 +1464,15 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001A59C);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-void func_000145FC(void *arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
+void func_000145FC(SuStateObj *arg0) {
     s32 temp_v1;
 
     if (arg0 != NULL) {
-        func_00018C48(obj->unk08);
-        temp_v1 = obj->unk00;
+        func_00018C48(arg0->unk08);
+        temp_v1 = arg0->unk00;
         if (temp_v1 != 0) {
             func_00017678(temp_v1);
-            obj->unk00 = 0;
+            arg0->unk00 = 0;
         }
         sce_paf_private_memset((s32) arg0, 0, (0x108 + LAYOUT_271_P4));
     }
@@ -1487,16 +1480,15 @@ void func_000145FC(void *arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
-void func_000145FC(void *arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
+void func_000145FC(SuStateObj *arg0) {
     s32 temp_v1;
 
     if (arg0 != NULL) {
-        func_00018C48(obj->unk08);
-        temp_v1 = obj->unk00;
+        func_00018C48(arg0->unk08);
+        temp_v1 = arg0->unk00;
         if (temp_v1 != 0) {
             func_00017678(temp_v1);
-            obj->unk00 = 0;
+            arg0->unk00 = 0;
         }
         func_00017678((s32) arg0);
     }
@@ -2117,7 +2109,7 @@ void func_00015B24(SuStateObj *arg0) {
 void func_00015B44(SuStateObj *arg0) {
     ((paf::View *) (arg0->unk04))->paf::View::PageCloseAll();
     arg0->unk1C = 0;
-    func_000100F4((s32) (((u8 *)arg0) + 0x20));
+    func_000100F4((SuArrM *)((s32) (((u8 *)arg0) + 0x20)));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00015B7C);
@@ -2163,15 +2155,14 @@ void VStrArray::PushBack(const VStr &s) {
     this->count++;
 }
 
-void func_00016058(void *arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
+void func_00016058(SuStateObj *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    ((SuMem_00000464 *) ((obj->unk00 + (obj->unk04 * 0xC)) - 0xC))->~SuMem_00000464();
-    temp_v1 = obj->unk04 - 1;
-    temp_v0 = obj->unk08;
-    obj->unk04 = temp_v1;
+    ((SuMem_00000464 *) ((arg0->unk00 + (arg0->unk04 * 0xC)) - 0xC))->~SuMem_00000464();
+    temp_v1 = arg0->unk04 - 1;
+    temp_v0 = arg0->unk08;
+    arg0->unk04 = temp_v1;
     if (temp_v1 >= (temp_v0 - 0x14)) {
 
     } else {
@@ -2182,7 +2173,7 @@ void func_00016058(void *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000160CC);
 
 Class_000202C8_2::~Class_000202C8_2() {
-    func_00010078((s32) ((u8 *) this + 0x20));
+    func_00010078((SuArrM *)((s32) ((u8 *) this + 0x20)));
 }
 #endif
 

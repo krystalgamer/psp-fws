@@ -49,7 +49,7 @@ void func_000038C8(s32 a0, SuPageCtx *arg1) {
     case 3:
     case 4:
     case 5:
-        func_0000A290(page);
+        func_0000A290((paf::PhHandler *)(page));
         func_000142C4(2, 0);
         vsh::Infobar_Close();
         func_00001438(arg1, 0);
@@ -94,7 +94,7 @@ struct Sd39A8 {
 void func_000039A8(s32 a) {
     Sd39A8 *o = (Sd39A8 *) a;
     func_0000C860(o->unk2C);
-    if (func_00008F10(o->unk28) == 0) {
+    if (func_00008F10((SuStateObj *)(o->unk28)) == 0) {
         func_000142C4(1, 0);
         void *h = o->unk14;
         o->unk58 = 7;
@@ -111,7 +111,7 @@ void func_000039A8(s32 a) {
     u8 *w5 = o->unk20;
     o->unk2C[0x10] = 1;
     M2C_FIELD(w5, s32 *, 0x54) = -1;
-    func_00008210(w5);
+    func_00008210((SuListPage *)(w5));
     o->unk58 = 4;
 }
 
@@ -249,7 +249,7 @@ void func_00003B24(void *self_, u32 mode) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00004040(s32 arg0, void *arg1, s32 arg2, s32 arg3);
+extern "C" void func_00004040(s32 arg0, SuStateObj *arg1, s32 arg2, s32 arg3);
 extern M2C_UNK D_0001F5EC;
 struct ScopedVWStr {
     VWStr s;
@@ -540,9 +540,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00003FF8);
 extern const u16 D_0001F604[];
 extern M2C_UNK D_0001F608;
 extern M2C_UNK D_00024784;
-extern "C" void func_00004040(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+extern "C" void func_00004040(s32 arg0, SuStateObj *arg1, s32 arg2, s32 arg3) {
     SuPageCtx *obj_2 = (SuPageCtx *)arg1;
-    SuStateObj *obj = (SuStateObj *)arg1;
     Su0EA4 *o = (Su0EA4 *)arg1;
     void *j = o->unk18;
     func_00012714(j, arg2, 3);
@@ -578,7 +577,7 @@ cleanup:
     ((Str_000015CC *)&sp)->~Str_000015CC();
     return;
 show_dlg:
-    func_0000C784(obj->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_000041B8, 2, 0, (s32)arg1);
+    func_0000C784(arg1->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_000041B8, 2, 0, (s32)arg1);
     goto cleanup;
 }
 #else
@@ -1052,7 +1051,7 @@ void func_00004498(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
             if (o->list->itemCount != 0) {
                 idx = o->list->curIndex;
             }
-            if (func_0000BA10(func_00016C7C(l, idx)) != 0) {
+            if (func_0000BA10((SuStateObj *)(func_00016C7C(l, idx))) != 0) {
                 func_00004528(w, o);
                 w->KillTimerCB(0xDC);
             }
@@ -1276,7 +1275,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00004528);
 void func_00004898(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
     s32 r;
     SuWidget *c;
-    if (o->unk51 != 0 || func_0000ABD8(o->jobMgr) != 0) {
+    if (o->unk51 != 0 || func_0000ABD8((SuStateObj *)(o->jobMgr)) != 0) {
         w->KillTimerCB(0xC8);
         return;
     }

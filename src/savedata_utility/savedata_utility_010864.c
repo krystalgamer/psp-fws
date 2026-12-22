@@ -11,7 +11,7 @@ void func_00017678(s32 arg) {
     }
 }
 
-void func_00010898(void *arg0) {
+void func_00010898(SuStateObj *arg0) {
     sce_paf_private_memset((s32) &D_00025B2C, 0, 0x10);
     sce_paf_private_memcpy(&D_00025B2C, arg0, 0x10);
 }
@@ -269,7 +269,7 @@ extern "C" s32 func_000179AC(s32 path_v, s32 title_v, s32 data_v, u16 flag, s8 a
     }
     if (alloc == 0) {
         func_00018C48(sfo);
-        func_000145FC(obj);
+        func_000145FC((SuStateObj *)(obj));
         return sfoSize;
     }
     obj->buf = (u8 *)func_00017620(((sfoSize + 15) >> 4) << 4);
@@ -289,7 +289,7 @@ extern "C" s32 func_000179AC(s32 path_v, s32 title_v, s32 data_v, u16 flag, s8 a
     return (s32)obj;
 fail:
     func_00018C48(sfo);
-    func_000145FC(obj);
+    func_000145FC((SuStateObj *)(obj));
     return 0;
 }
 #else

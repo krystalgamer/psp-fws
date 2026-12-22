@@ -139,16 +139,15 @@ void func_00012C0C(struct Unk_func_00012C0C_0 *arg0) {
 }
 
 #if FW_VERSION == 100
-void func_00012C68(void *arg0, const void *e) {
-    Vec12 *v = (Vec12 *) arg0;
-    if (M2C_FIELD(v, s32 *, 8) < v->count + 1) {
-        func_0001300C((s32) v, M2C_FIELD(v, s32 *, 8) + 10);
+void func_00012C68(Vec12 *arg0, const void * e) {
+    if (M2C_FIELD(arg0, s32 *, 8) < arg0->count + 1) {
+        func_0001300C((s32) arg0, M2C_FIELD(arg0, s32 *, 8) + 10);
     }
-    Elem12 *p = &v->data[v->count];
+    Elem12 *p = &arg0->data[arg0->count];
     if (__builtin_expect(p != 0, 1)) {
         func_0001311C(p, e);
     }
-    v->count++;
+    arg0->count++;
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_00012C68);
@@ -189,14 +188,13 @@ void ***func_0000B360(void ***arg0, void *arg1, void **arg2) {
     return arg0;
 }
 
-void func_0000B3C8(void *arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
+void func_0000B3C8(SuStateObj *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    temp_v1 = obj->unk08;
-    temp_v0 = obj->unk04 - 1;
-    obj->unk04 = temp_v0;
+    temp_v1 = arg0->unk08;
+    temp_v0 = arg0->unk04 - 1;
+    arg0->unk04 = temp_v0;
     if (temp_v0 >= (temp_v1 - 0x14)) {
 
     } else {
@@ -255,16 +253,15 @@ INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_00012E6C);
 #endif
 
 #if FW_VERSION == 100
-void func_00012F78(void *arg0, const SuCb12 *e) {
-    Vec12 *v = (Vec12 *) arg0;
-    if (M2C_FIELD(v, s32 *, 8) < v->count + 1) {
-        func_0000B734((s32) v, M2C_FIELD(v, s32 *, 8) + 10);
+void func_00012F78(Vec12 *arg0, const SuCb12 * e) {
+    if (M2C_FIELD(arg0, s32 *, 8) < arg0->count + 1) {
+        func_0000B734((s32) arg0, M2C_FIELD(arg0, s32 *, 8) + 10);
     }
-    SuCb12 *p = (SuCb12 *) &v->data[v->count];
+    SuCb12 *p = (SuCb12 *) &arg0->data[arg0->count];
     if (__builtin_expect(p != 0, 1)) {
         *p = *e;
     }
-    v->count++;
+    arg0->count++;
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_00012F78);
@@ -400,45 +397,41 @@ void Class_00025160::Reset() {
     jobId = 0;
 }
 
-void func_0000B978(void *arg0, s32 arg1) {
-    SuStateObj *obj = (SuStateObj *)arg0;
-    obj->unk08 = arg1;
+void func_0000B978(SuStateObj *arg0, s32 arg1) {
+    arg0->unk08 = arg1;
 }
 
-void func_00013458(void *arg0, s32 arg1, s32 arg2) {
-    SuStateObj *obj = (SuStateObj *)arg0;
-    if (obj->unk08 & 0x19) {
-        obj->unk10 = arg1;
-        obj->unk14 = -1;
+void func_00013458(SuStateObj *arg0, s32 arg1, s32 arg2) {
+    if (arg0->unk08 & 0x19) {
+        arg0->unk10 = arg1;
+        arg0->unk14 = -1;
         if ((arg2 & 0xFF) != 1) {
 
         } else {
             ((Class_00025160 *) (arg0))->Class_00025160::Reset();
         }
     } else {
-        obj->unk14 = arg1;
-        func_0000BA5C(arg0);
+        arg0->unk14 = arg1;
+        func_0000BA5C((SuStateObj *)(arg0));
     }
 }
 
-s32 func_0000B9D8(void *arg0, s32 arg1) {
-    SuStateObj *obj = (SuStateObj *)arg0;
+s32 func_0000B9D8(SuStateObj *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 1;
-    if (!(obj->unk08 & 0x18) || (arg1 != obj->unk10)) {
+    if (!(arg0->unk08 & 0x18) || (arg1 != arg0->unk10)) {
         var_v1 = 0;
     }
     return var_v1;
 }
 
-s32 func_0000BA00(void *arg0) {
+s32 func_0000BA00(SuStateObj *arg0) {
     return ((u32) M2C_FIELD(arg0, u32 *, 8) >> 4) & 1;
 }
 
-s32 func_0000BA10(void *arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
-    return (obj->unk08 & 0x18) != 0;
+s32 func_0000BA10(SuStateObj *arg0) {
+    return (arg0->unk08 & 0x18) != 0;
 }
 
 s32 func_0000BA20(void *arg0, s32 arg1) {
@@ -448,20 +441,18 @@ s32 func_0000BA20(void *arg0, s32 arg1) {
     return 0;
 }
 
-s32 func_0000BA4C(void *arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
-    return (obj->unk08 & 0x19) == 0;
+s32 func_0000BA4C(SuStateObj *arg0) {
+    return (arg0->unk08 & 0x19) == 0;
 }
 
-void func_0000BA5C(void *arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
+void func_0000BA5C(SuStateObj *arg0) {
     s32 temp_v0;
 
-    temp_v0 = obj->unk0C;
+    temp_v0 = arg0->unk0C;
     if (temp_v0 != 0) {
         Job_Cancel(0, temp_v0);
-        obj->unk08 = 1;
-        obj->unk0C = 0;
+        arg0->unk08 = 1;
+        arg0->unk0C = 0;
     }
 }
 

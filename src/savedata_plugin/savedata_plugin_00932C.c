@@ -109,25 +109,23 @@ extern "C" s32 func_0000B124(Sd0B124 *o, s32 a, s32 b) {
     return r;
 }
 
-s32 func_00009680(void *arg0) {
-    SdSaveParam *sp_obj = (SdSaveParam *)arg0;
+s32 func_00009680(SdSaveParam *arg0) {
     s32 r;
 
-    if ((r = func_00013B3C(sp_obj->unkA38)) <= 0) {
+    if ((r = func_00013B3C(arg0->unkA38)) <= 0) {
         return 0x80101010;
     }
-    r = func_00013630(sp_obj->unkA38, sp_obj->unkA3C, 0, 0);
+    r = func_00013630(arg0->unkA38, arg0->unkA3C, 0, 0);
     return (r < 0) ? r : 0;
 }
 
-s32 func_000096D8(void *arg0) {
-    SdSaveParam *sp_obj = (SdSaveParam *)arg0;
+s32 func_000096D8(SdSaveParam *arg0) {
     s32 r;
 
-    if ((r = func_00013B3C(sp_obj->unkA38)) <= 0) {
+    if ((r = func_00013B3C(arg0->unkA38)) <= 0) {
         return 0x80101011;
     }
-    r = func_0001378C((SuRdr *) sp_obj->unkA38, (void *) sp_obj->unkA3C, 0, 0);
+    r = func_0001378C((SuRdr *) arg0->unkA38, (void *) arg0->unkA3C, 0, 0);
     return (r < 0) ? r : 0;
 }
 #endif

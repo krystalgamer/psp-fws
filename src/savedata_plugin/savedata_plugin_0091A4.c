@@ -15,7 +15,7 @@ class ContentInfo;
 extern "C" {
 void sceVshCommonGui_01B60A5C(void *, float, float);
 void sceVshCommonGui_4016357A(vsh::ContentInfo *, float, float);
-s32 func_00009FAC(void *);
+s32 func_00009FAC(SuStateObj *);
 void func_00006048(void *);
 }
 
@@ -26,7 +26,7 @@ struct Sd91A4Host {
     virtual void v20();
     virtual paf::View *GetView();
     inline void ClosePage(paf::View *v, const char *a, const char *b) {
-        func_00011224(this, (s32)v, (s32)a, (s32)b);
+        func_00011224((SuOptionMenu *)(this), (s32)v, (s32)a, (s32)b);
     }
 };
 
@@ -80,7 +80,7 @@ extern "C" void func_000091A4(s32, void *o_v) {
     sceVshCommonGui_01B60A5C(ci, 200.0f, 0.0f);
     sceVshCommonGui_4016357A((vsh::ContentInfo *)o->f20->f58->f1C, 0.0f, 0.0f);
 L_no_ci:
-    if (func_00009FAC(o->f28) == 0) goto L_done;
+    if (func_00009FAC((SuStateObj *)(o->f28)) == 0) goto L_done;
     o->f38->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
     {
         void *root = o->f1C->GetView()->PageRoot((const char *)&D_000223C8);

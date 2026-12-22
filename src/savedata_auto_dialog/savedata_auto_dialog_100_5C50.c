@@ -67,7 +67,7 @@ void func_00005DE8(s32 arg0) {
     s32 o;
     s32 a;
 
-    func_0000A2F4(*(void **) (D_00020A20 + 0x14), (paf::PhWidget *) arg0, (s32) func_00001B9C, D_00020A20);
+    func_0000A2F4((SuStateObj *)(*(void **) (D_00020A20 + 0x14)), (paf::PhWidget *) arg0, (s32) func_00001B9C, D_00020A20);
     ((void (*)(s32, s32, s32)) func_00010930)(D_00020A20, arg0, D_00020A20);
     func_00009204(*(s32 *) (D_00020A20 + 0x28));
     o = *(s32 *) (D_00020A20 + 0x1C);
@@ -268,7 +268,7 @@ extern "C" void func_00006360(paf::PhWidget *w) {
     paf::PhXmList *l = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
     void *t = o->unk20;
     o->unk38 = l;
-    func_0000F76C(t, l->unk334);
+    func_0000F76C((SuStateObj *)(t), l->unk334);
     o->unk38->SetItemType(7, 0xFFFF);
     o->unk38->SetItemNum(0);
     paf::PhXmList *y = o->unk38;
@@ -287,7 +287,7 @@ extern "C" s32 func_0000F868(void *list, s32 id, void *tbl);
 extern "C" void func_0000642C(void *arg0, SdItem642C *item) {
     Sd642C *o = (Sd642C *) D_00020A20;
     if (func_00001870(o) == 2) return;
-    if (func_000092F0(o->unk28) > 0) {
+    if (func_000092F0((SuStateObj *)(o->unk28)) > 0) {
         o->unk38->SetStyle(item->id << 16, 0x19, 0);
         {
             paf::PhWidget *l = o->unk38;
@@ -311,17 +311,16 @@ void func_0000456C(M2C_UNK arg0) {
 
 }
 
-void func_00006674(SuWidget *arg0, void * arg1_) {
+void func_00006674(SuWidget * arg0, SuEventArg *arg1_) {
     SuAppCtx *temp_s0;
-    SuEventArg *arg1 = (SuEventArg *)arg1_;
     void **temp_a0;
 
     temp_s0 = (SuAppCtx *)D_00020A20;
     if (temp_s0 != 0) {
-        if (arg1->code != -1) {
+        if (arg1_->code != -1) {
             if (temp_s0->state >= 3) {
                 func_0000C6BC(temp_s0->widgetMap, arg0->unk1CC);
-                func_0000C82C(temp_s0->widgetMap, arg0->unk1CC, arg1->code);
+                func_0000C82C(temp_s0->widgetMap, arg0->unk1CC, arg1_->code);
                 temp_a0 = temp_s0->pageMgr;
                 ((M2C_UNK (*)(void **, void *))((SuVt *)(*temp_a0))->fn0C)(temp_a0, arg0);
                 func_00005970((s32) temp_s0->pageMgr, (s32) arg0);
@@ -353,7 +352,7 @@ go:
             return;
         }
     }
-    func_00003328(a);
+    func_00003328((paf::PhHandler *)(a));
     func_000082F8(g, func_00001870(g));
 }
 
@@ -368,7 +367,7 @@ s32 func_000067C8(void *self) {
     p[0x29] = c;
     switch (func_00001870(self)) {
     case 2:
-        return func_000069B0(self);
+        return func_000069B0((SuStateObj *)(self));
     case 3:
         return func_00006C28(self);
     case 4:
@@ -404,17 +403,16 @@ s32 func_000068B4(void *self, s32 a, s32 b)
     }
 }
 
-s32 func_000069B0(void *arg0) {
+s32 func_000069B0(SuStateObj *arg0) {
     SuPageCtx *obj_2 = (SuPageCtx *)arg0;
-    SuStateObj *obj = (SuStateObj *)arg0;
     s32 temp_a1;
     s32 var_v0;
     s32 var_v1;
 
-    func_0000F76C(obj_2->pageMgr, 1);
-    temp_a1 = obj->unk54;
-    var_v0 = func_00009668(obj->unk28, temp_a1 + 0x3C, temp_a1 + 0x4C, 1);
-    if ((var_v0 < 0) || (var_v0 = func_00004EB0(obj_2->pageMgr, 0, obj->unk28), var_v1 = 0, (var_v0 < 0))) {
+    func_0000F76C((SuStateObj *)(obj_2->pageMgr), 1);
+    temp_a1 = arg0->unk54;
+    var_v0 = func_00009668(arg0->unk28, temp_a1 + 0x3C, temp_a1 + 0x4C, 1);
+    if ((var_v0 < 0) || (var_v0 = func_00004EB0(obj_2->pageMgr, 0, arg0->unk28), var_v1 = 0, (var_v0 < 0))) {
         var_v1 = var_v0;
     }
     return var_v1;
@@ -436,7 +434,7 @@ s32 func_00006A1C(void *self, s32 a, s32 b) {
     o->unk38->SetVisible(1, 0.0f);
     {
         paf::PhXmList *l = o->unk38;
-        l->SetItemNum(func_000092F0(o->unk28));
+        l->SetItemNum(func_000092F0((SuStateObj *)(o->unk28)));
     }
     {
         float t = D_0001FC10;
@@ -464,7 +462,7 @@ s32 func_00006A1C(void *self, s32 a, s32 b) {
 void func_00006BB8(s32 arg0, SuPageCtx *arg1) {
     if (arg1 != NULL) {
         func_0000CAE4(3, 0);
-        func_0000CC40(arg1->unk2C);
+        func_0000CC40((SuStateObj *)(arg1->unk2C));
         if (arg0 == 0) {
             func_0000757C((s32) arg1);
         } else {
@@ -479,7 +477,7 @@ s32 func_00006C28(void *self)
     s32 r;
     s32 p;
 
-    func_0000F76C(((SuPageCtx *)(self))->pageMgr, 1);
+    func_0000F76C((SuStateObj *)(((SuPageCtx *)(self))->pageMgr), 1);
     p = obj->unk54;
     r = (s32) func_00001F34(func_00009668(obj->unk28, p + 0x3C, p + 0x4C, 1));
     if (r < 0 && r != 0x80102101) {
@@ -551,9 +549,9 @@ s32 func_00006E94(void *self)
     }
     lim = obj_2->list->unk334;
     if (n < lim) {
-        func_0000F76C(obj_2->pageMgr, n);
+        func_0000F76C((SuStateObj *)(obj_2->pageMgr), n);
     } else {
-        func_0000F76C(obj_2->pageMgr, lim);
+        func_0000F76C((SuStateObj *)(obj_2->pageMgr), lim);
     }
     return 0;
 }
@@ -574,7 +572,7 @@ s32 func_00006F0C(s32 a) {
     o->unk38->SetItemType(7, 0xFFFF);
     o->unk38->SetVisible(1, 0.0f);
     XmL2738 *l = o->unk38;
-    s32 n = func_000092F0(o->unk28);
+    s32 n = func_000092F0((SuStateObj *)(o->unk28));
     l->SetItemNum(n);
     XmL2738 *w2 = o->unk38;
     w2->ShowFade(200.0f, 1, 0);
@@ -611,9 +609,9 @@ s32 func_00007034(void *self)
     if (n > 0) {
         idx = obj_2->list->unk334;
         if (n < idx) {
-            func_0000F76C(obj_2->pageMgr, n);
+            func_0000F76C((SuStateObj *)(obj_2->pageMgr), n);
         } else {
-            func_0000F76C(obj_2->pageMgr, idx);
+            func_0000F76C((SuStateObj *)(obj_2->pageMgr), idx);
         }
         return 0;
     }
@@ -631,7 +629,7 @@ s32 func_000070E4(void *self, s32 a, s32 b) {
     o->unk38->SetItemType(7, 0xFFFF);
     o->unk38->SetVisible(1, 0.0f);
     XmL2738 *l = o->unk38;
-    s32 n = func_000092F0(o->unk28);
+    s32 n = func_000092F0((SuStateObj *)(o->unk28));
     l->SetItemNum(n);
     XmL2738 *w2 = o->unk38;
     w2->ShowFade(D_0001FC24, 1, 0);
@@ -654,8 +652,8 @@ extern const float D_0001FC28 = 16.0f;
 
 void func_00007224(paf::PhWidget * h, paf::PhTimer * a, int b, SuPageCtx *o) {
     void *p = o->pageMgr;
-    if (func_0000BDF0(((SuPageCtx *)(p))->unk58)) {
-        if (func_0000BDF0(((SuPageCtx *)(o->pageMgr))->unk5C) && h) {
+    if (func_0000BDF0((SuStateObj *)(((SuPageCtx *)(p))->unk58))) {
+        if (func_0000BDF0((SuStateObj *)(((SuPageCtx *)(o->pageMgr))->unk5C)) && h) {
             register void *w __asm__("$6") = o->pageMgr;
             (*(void (**)(void *, void *))(*(u8 **) w + 0x10))(w, h);
             func_000059E4(o->pageMgr);
@@ -681,18 +679,18 @@ extern "C" void func_000074A4(s32 arg0, void *arg1, s32 arg2, s32 arg3);
 
 s32 func_00007308(void *self, s32 a, s32 b) {
     Sd2738 *o = (Sd2738 *) self;
-    s32 n = func_000092F0(o->unk28);
+    s32 n = func_000092F0((SuStateObj *)(o->unk28));
     s32 m = ((paf::PhXmList *)o->unk38)->unk334;
     if (n < m) {
         void *t = o->unk20;
-        func_0000F76C(t, func_000092F0(o->unk28));
+        func_0000F76C((SuStateObj *)(t), func_000092F0((SuStateObj *)(o->unk28)));
     } else {
-        func_0000F76C(o->unk20, m);
+        func_0000F76C((SuStateObj *)(o->unk20), m);
     }
     o->unk38->SetItemType(7, 0xFFFF);
     o->unk38->SetVisible(1, 0.0f);
     XmL2738 *l = o->unk38;
-    s32 cnt = func_000092F0(o->unk28);
+    s32 cnt = func_000092F0((SuStateObj *)(o->unk28));
     l->SetItemNum(cnt);
     XmL2738 *w2 = o->unk38;
     w2->ShowFade(D_0001FC2C, 1, 0);

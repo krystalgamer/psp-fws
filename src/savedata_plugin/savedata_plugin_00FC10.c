@@ -288,8 +288,8 @@ extern "C" void func_0000DB9C(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
         idx = obj->list->curIndex;
     }
     r = func_00012CB4(l, idx);
-    if (r != 0 && func_0000CA3C(r) != 0
-        && func_0000CA3C((void *) M2C_FIELD(obj->pageMgr, s32 *, 0x50)) != 0) {
+    if (r != 0 && func_0000CA3C((SuStateObj *)(r)) != 0
+        && func_0000CA3C((SuStateObj *)((void *) M2C_FIELD(obj->pageMgr, s32 *, 0x50))) != 0) {
         func_0000DC30(w, o);
         w->KillTimerCB(0xCA);
     }
@@ -619,14 +619,14 @@ extern "C" void func_0000E364(paf::PhWidget *w, paf::PhTimer *, int, void *arg3)
     if (e == 0) return;
     Data_E364 *d = e->f1C;
     if (d == 0) return;
-    if (func_0000BC04(ctx->f18) != 0) goto kill;
+    if (func_0000BC04((SuStateObj *)(ctx->f18)) != 0) goto kill;
     if (ctx->b51 != 0) goto kill;
     {
         s32 cur = ((Mgr_E364 *)ctx->f20)->f50->f10;
         if (cur != ctx->f38->getIdx()) goto kill;
     }
-    if (func_0000CA3C(((Mgr_E364 *)ctx->f20)->f50) == 0) return;
-    if (func_0000CA3C(e) == 0) return;
+    if (func_0000CA3C((SuStateObj *)(((Mgr_E364 *)ctx->f20)->f50)) == 0) return;
+    if (func_0000CA3C((SuStateObj *)(e)) == 0) return;
     if (d->f10 != 1) goto kill;
     if (ctx->b50 != 0 && d->bA30 != 0 && ctx->b50 < d->bA30) goto kill;
     {
@@ -724,8 +724,7 @@ extern "C" void func_0000E4B8(s32, s32 arg1, s32 size) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000E4B8);
 #endif
 
-void func_0000E6A0(s32 arg0, void **arg1, s32 arg2) {
-    paf::View *obj = (paf::View *)arg0;
+void func_0000E6A0(paf::View *arg0, void ** arg1, s32 arg2) {
     void *sp0;
     s32 temp_s0;
     s32 temp_s0_2;
@@ -742,25 +741,24 @@ void func_0000E6A0(s32 arg0, void **arg1, s32 arg2) {
     }
     ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s2, 0x19, 3);
     {
-        paf::SurfaceRCPtr<paf::Surface> tex = obj->paf::View::GetTexture((const char *) (D_000210EC));
+        paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (D_000210EC));
         ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s2);
     }
     temp_s0 = temp_s2 | 7;
     ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s0, 0x19, 3);
     {
-        paf::SurfaceRCPtr<paf::Surface> tex = obj->paf::View::GetTexture((const char *) (D_000210FC));
+        paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (D_000210FC));
         ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s0);
     }
     temp_s0_2 = temp_s2 | 0xE;
     ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s0_2, 0x19, 3);
     {
-        paf::SurfaceRCPtr<paf::Surface> tex = obj->paf::View::GetTexture((const char *) (D_00021110));
+        paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (D_00021110));
         ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s0_2);
     }
 }
 
-void func_0000E8B8(s32 arg0, void **arg1, s32 arg2) {
-    paf::View *obj = (paf::View *)arg0;
+void func_0000E8B8(paf::View *arg0, void ** arg1, s32 arg2) {
     void *sp0;
     s32 temp_s0;
     s32 temp_s0_2;
@@ -777,19 +775,19 @@ void func_0000E8B8(s32 arg0, void **arg1, s32 arg2) {
     }
     ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s2, 0x19, 3);
     {
-        paf::SurfaceRCPtr<paf::Surface> tex = obj->paf::View::GetTexture((const char *) (D_00021124));
+        paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (D_00021124));
         ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s2);
     }
     temp_s0 = temp_s2 | 7;
     ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s0, 0x19, 3);
     {
-        paf::SurfaceRCPtr<paf::Surface> tex = obj->paf::View::GetTexture((const char *) (D_00021138));
+        paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (D_00021138));
         ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s0);
     }
     temp_s0_2 = temp_s2 | 0xE;
     ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s0_2, 0x19, 3);
     {
-        paf::SurfaceRCPtr<paf::Surface> tex = obj->paf::View::GetTexture((const char *) (D_0002114C));
+        paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (D_0002114C));
         ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s0_2);
     }
 }
@@ -861,14 +859,13 @@ extern "C" s32 func_0000EDCC(Obj10C74 *arg0, Param10C74 *arg1, s32 arg2) {
 Arr_00011180::Arr_00011180(const VAlloc &) : data(NULL), count(0), capacity(0) {
 }
 
-M2C_UNK func_00011190(void *arg0) {
-    SuArrS *a = (SuArrS *) arg0;
-    if (a->data != 0) {
-        for (s32 i = a->count - 1; i >= 0; i--) {
-            a->data[i].str.~Str_00011150();
+M2C_UNK func_00011190(SuArrS *arg0) {
+    if (arg0->data != 0) {
+        for (s32 i = arg0->count - 1; i >= 0; i--) {
+            arg0->data[i].str.~Str_00011150();
         }
         {
-            SuStrEntry *old = a->data;
+            SuStrEntry *old = arg0->data;
             sce_paf_private_free2(old);
         }
     }
@@ -1009,7 +1006,7 @@ Class_000226D0::Class_000226D0() {
 }
 
 Class_000226D0::~Class_000226D0() {
-    func_0000F480(this);
+    func_0000F480((SdSaveParam *)(this));
 }
 
 void func_00011834(SdSaveParam *arg0) {
@@ -1033,14 +1030,13 @@ extern "C" void func_0001186C(s32 arg0) {
     ((SdSaveParam *)arg0)->unkA30 = 0;
 }
 
-void func_0000F480(void *arg0) {
-    SdSaveParam *obj = (SdSaveParam *)arg0;
+void func_0000F480(SdSaveParam *arg0) {
     s32 temp_v0;
 
-    temp_v0 = obj->unkA34;
+    temp_v0 = arg0->unkA34;
     if (temp_v0 != 0) {
         func_0001646C(temp_v0);
-        obj->unkA34 = 0;
+        arg0->unkA34 = 0;
     }
 }
 
@@ -1069,19 +1065,18 @@ s32 func_0000F4BC(void *o) {
             return ret;
         }
     }
-    func_0000F54C(o);
+    func_0000F54C((SuStateObj *)(o));
     M2C_FIELD(o, s32 *, 0x10) = 1;
     return 0;
 }
 
-void func_0000F54C(void *arg0) {
+void func_0000F54C(SuStateObj *arg0) {
     SdSaveParam *obj_2 = (SdSaveParam *)arg0;
-    SuStateObj *obj = (SuStateObj *)arg0;
     u8 buf[0x504];
 
     sce_paf_private_memset((s32) buf, 0, 0x504);
     if (func_00014D58(obj_2->unkA34, buf) != 0) {
-        obj->unk10 = 2;
+        arg0->unk10 = 2;
     }
     obj_2->unkA30 = buf[0x500];
     func_00011AE4(arg0, buf);
@@ -1093,13 +1088,13 @@ s32 func_000119F0(void *o) {
     if (func_00012568(M2C_FIELD(o, const char **, 4), 0, &sz) < 0) {
         goto clr;
     }
-    func_0000F644(o);
+    func_0000F644((SdSaveParam *)(o));
     obj->unkA28 = sz;
     M2C_FIELD(o, char **, 0xA20) = new char[sz];
     if (M2C_FIELD(o, char **, 0xA20) != 0) {
         obj->unkA24 = obj->unkA28;
         if (func_00017FD4(M2C_FIELD(o, s32 *, 4), (u8 *) o + 0xA20, 0) <= 0) {
-            func_0000F644(o);
+            func_0000F644((SdSaveParam *)(o));
             return 0;
         }
     }
@@ -1111,16 +1106,15 @@ clr:
     return 0;
 }
 
-void func_0000F644(void *arg0) {
-    SdSaveParam *obj = (SdSaveParam *)arg0;
+void func_0000F644(SdSaveParam *arg0) {
     s32 temp_v0;
 
-    temp_v0 = obj->unkA20;
+    temp_v0 = arg0->unkA20;
     if (temp_v0 != 0) {
         operator delete[]((void *) (temp_v0));
-        obj->unkA20 = 0;
-        obj->unkA24 = 0;
-        obj->unkA28 = 0;
+        arg0->unkA20 = 0;
+        arg0->unkA24 = 0;
+        arg0->unkA28 = 0;
     }
 }
 

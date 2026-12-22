@@ -86,13 +86,12 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00020FA4);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00020FA8);
 
-s32 func_00009F20(s32 arg0, void *arg1, s32 arg2) {
-    SuStateObj *obj = (SuStateObj *)arg1;
+s32 func_00009F20(s32 arg0, SuStateObj *arg1, s32 arg2) {
     s32 var_v1;
 
     var_v1 = 0;
     if (arg2 == 0x80101003) {
-        func_0000D850(obj->unk2C);
+        func_0000D850(arg1->unk2C);
         func_0000E180((paf::PhWidget *) arg0, arg1, 0);
         func_00009E30(arg1, 1);
         var_v1 = 1;
@@ -203,7 +202,7 @@ extern "C" s32 func_00008C80(u8 *ctx, s32 job) {
         return -1;
     }
     while (Job_isCanceled(job) == 0) {
-        if (func_0000CA3C(item) != 0 && func_0000CA3C(a) != 0 && func_0000CA3C(b) != 0) {
+        if (func_0000CA3C((SuStateObj *)(item)) != 0 && func_0000CA3C((SuStateObj *)(a)) != 0 && func_0000CA3C((SuStateObj *)(b)) != 0) {
             if (Job_isCanceled(job) != 0) {
                 return -1;
             }
@@ -302,7 +301,7 @@ extern "C" void func_00008E44(s32 err, u8 *ctx, s32 job, s32 result) {
     if (item == 0) {
         return;
     }
-    func_0000F844(item->sub, 2);
+    func_0000F844((SuStateObj *)(item->sub), 2);
     void *obj = *(void **) (ctx + 0x1C);
     paf::View *v = (paf::View *) ((void *(*)(void *))(*(void ***) obj)[0x24 / 4])(obj);
     if (v->PageRoot(D_000223C8) != 0) {
