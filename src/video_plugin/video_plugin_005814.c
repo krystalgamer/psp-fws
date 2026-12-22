@@ -822,22 +822,20 @@ INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008854);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041338);
 
-typedef void (*ExecCb_896C)(void *, void *, void *, u8);
-extern "C" void Cb_8A34(void) __asm__("func_00008A34");
-extern "C" void Cb_8B1C(void) __asm__("func_00008B1C");
-extern "C" void Cb_8C04(void) __asm__("func_00008C04");
-extern "C" void Cb_8CEC(void) __asm__("func_00008CEC");
+typedef void (*ExecCb_896C)(void *, void *, void *, bool);
+extern "C" void func_00008A34(char *, s32, s32, u8);
+extern "C" void func_00008B1C(char *, s32, s32, u8);
+extern "C" void func_00008C04(char *, s32, s32, u8);
+extern "C" void func_00008CEC(char *, s32, s32, u8);
 extern "C" void func_00008DD4(void *, s32, s32, u8);
-extern "C" void Reg_896C(void *, ExecCb_896C, void *, void *, void *, u8) __asm__("_ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b");
-extern "C" void RegFinal_896C(void *, ExecCb_896C, void *, void *, void *) __asm__("_ZN8PSJSExec28RegistFinalExecWithClearSyncEPFvPvS0_S0_bES0_S0_S0_");
 
 extern "C" s32 func_0000896C(s32 sel, char *o) {
     switch (sel) {
-    case 3: RegFinal_896C(*(char **)(o + 0x1C) + 0xF0, (ExecCb_896C)Cb_8A34, o, 0, 0); break;
-    case 0: Reg_896C(*(char **)(o + 0x1C) + 0xF0, (ExecCb_896C)Cb_8CEC, o, 0, 0, 0); break;
-    case 1: Reg_896C(*(char **)(o + 0x1C) + 0xF0, (ExecCb_896C)Cb_8B1C, o, 0, 0, 0); break;
-    case 2: Reg_896C(*(char **)(o + 0x1C) + 0xF0, (ExecCb_896C)Cb_8C04, o, 0, 0, 0); break;
-    case 7: Reg_896C(*(char **)(o + 0x1C) + 0xF0, (ExecCb_896C)func_00008DD4, o, 0, 0, 1); break;
+    case 3: ((PSJSExec *)(*(char **)(o + 0x1C) + 0xF0))->RegistFinalExecWithClearSync((ExecCb_896C)func_00008A34, o, 0, 0); break;
+    case 0: ((PSJSExec *)(*(char **)(o + 0x1C) + 0xF0))->RegistExec((ExecCb_896C)func_00008CEC, o, 0, 0, false); break;
+    case 1: ((PSJSExec *)(*(char **)(o + 0x1C) + 0xF0))->RegistExec((ExecCb_896C)func_00008B1C, o, 0, 0, false); break;
+    case 2: ((PSJSExec *)(*(char **)(o + 0x1C) + 0xF0))->RegistExec((ExecCb_896C)func_00008C04, o, 0, 0, false); break;
+    case 7: ((PSJSExec *)(*(char **)(o + 0x1C) + 0xF0))->RegistExec((ExecCb_896C)func_00008DD4, o, 0, 0, true); break;
     }
     return 0;
 }

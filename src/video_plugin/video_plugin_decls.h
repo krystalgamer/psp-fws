@@ -3443,10 +3443,18 @@ void func_00019ED4(M2C_UNK **arg0);
 s32 func_0001A0B8(s32, s32);
 void func_0001A514(s32 *a, s32 *b);
 void func_0001A520(s32 *arg0, s32 *arg1);
+#if FW_VERSION == 100
+s32 func_0001AECC(s32 *arg0, void *arg1);
+s32 func_0001AEF0(void *arg0, void *arg1);
+s32 func_0001AF18(void *arg0, void *arg1);
+s32 func_0001AF38(s32 arg0, void *arg1);
+s32 func_0001AFC4(s32 arg0, void *arg1);
+#else
 void func_0001AECC(s32 *arg0, void *arg1);
 void func_0001AEF0(void *arg0, void *arg1);
 void func_0001AF38(s32 arg0, void *arg1);
 void func_0001AFC4(s32 arg0, void *arg1);
+#endif
 void func_0001CA60(s32 arg0);
 void func_0001CA7C(s32 arg0);
 void func_0001CA98(s32 arg0);

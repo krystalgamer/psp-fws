@@ -2288,107 +2288,89 @@ PS_EXEC_CB2(func_000199FC, 0x40, func_0001ABF4, func_0001CB24)
 PS_EXEC_CB2(func_00019B1C, 0x44, func_0001ABF4, func_0001CB24)
 
 extern "C" s32 func_0001AE4C(void *, void *);
-extern "C" void RegistExec_19C3C(void *, void (*)(void *, void *, void *, u8), void *, void *, void *, u8) __asm__("_ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b");
 extern "C" void func_00019C3C(void *a0, void *a1, void *a2, u8 a3);
 
 void func_00019C3C(void *a0, void *a1, void *a2, u8 a3) {
     if (a3) {
         if (func_0001AE4C(a1, a0) == 8) {
-            RegistExec_19C3C((char *)*(void **)((char *)a0 + 0x1C) + 0xF0, (void (*)(void *, void *, void *, u8))func_00019C3C, a0, a1, 0, 0);
+            ((PSJSExec *)((char *)*(void **)((char *)a0 + 0x1C) + 0xF0))->RegistExec((void (*)(void *, void *, void *, bool))func_00019C3C, a0, a1, 0, false);
             return;
         }
     }
     if (a1) Alloc_0001CB40::operator delete(a1);
 }
 
-extern "C" s32 chk_00019CC4(void *, void *) __asm__("func_0001AECC");
-extern "C" void del_00019CC4(void *) __asm__("func_0001CB94");
-extern "C" void Reg_00019CC4(void *, void (*)(void *, void *, void *, u8), void *, void *, void *, u8) __asm__("_ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b");
 extern "C" void func_00019CC4(void *a0, void *a1, void *a2, u8 a3);
 
 void func_00019CC4(void *a0, void *a1, void *a2, u8 a3) {
     if (a3) {
-        if (chk_00019CC4(a1, a0) == 8) {
-            Reg_00019CC4((char *)*(void **)((char *)a0 + 0x1C) + 0xF0, (void (*)(void *, void *, void *, u8))func_00019CC4, a0, a1, 0, 0);
+        if (func_0001AECC((s32 *)a1, a0) == 8) {
+            ((PSJSExec *)((char *)*(void **)((char *)a0 + 0x1C) + 0xF0))->RegistExec((void (*)(void *, void *, void *, bool))func_00019CC4, a0, a1, 0, false);
             return;
         }
     }
-    if (a1) del_00019CC4(a1);
+    if (a1) func_0001CB94((s32)a1);
 }
 
-extern "C" s32 chk_00019D4C(void *, void *) __asm__("func_0001AEF0");
-extern "C" void del_00019D4C(void *) __asm__("func_0001CBCC");
-extern "C" void Reg_00019D4C(void *, void (*)(void *, void *, void *, u8), void *, void *, void *, u8) __asm__("_ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b");
 extern "C" void func_00019D4C(void *a0, void *a1, void *a2, u8 a3);
 
 void func_00019D4C(void *a0, void *a1, void *a2, u8 a3) {
     if (a3) {
-        if (chk_00019D4C(a1, a0) == 8) {
-            Reg_00019D4C((char *)*(void **)((char *)a0 + 0x1C) + 0xF0, (void (*)(void *, void *, void *, u8))func_00019D4C, a0, a1, 0, 0);
+        if (func_0001AEF0(a1, a0) == 8) {
+            ((PSJSExec *)((char *)*(void **)((char *)a0 + 0x1C) + 0xF0))->RegistExec((void (*)(void *, void *, void *, bool))func_00019D4C, a0, a1, 0, false);
             return;
         }
     }
-    if (a1) del_00019D4C(a1);
+    if (a1) func_0001CBCC((s32)a1);
 }
 
-extern "C" s32 chk_00019DD4(void *, void *) __asm__("func_0001AF38");
-extern "C" void del_00019DD4(void *) __asm__("func_0001CC3C");
-extern "C" void Reg_00019DD4(void *, void (*)(void *, void *, void *, u8), void *, void *, void *, u8) __asm__("_ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b");
 extern "C" void func_00019DD4(void *a0, void *a1, void *a2, u8 a3);
 
 void func_00019DD4(void *a0, void *a1, void *a2, u8 a3) {
     if (a3) {
-        if (chk_00019DD4(a1, a0) == 8) {
-            Reg_00019DD4((char *)*(void **)((char *)a0 + 0x1C) + 0xF0, (void (*)(void *, void *, void *, u8))func_00019DD4, a0, a1, 0, 0);
+        if (func_0001AF38((s32)a1, a0) == 8) {
+            ((PSJSExec *)((char *)*(void **)((char *)a0 + 0x1C) + 0xF0))->RegistExec((void (*)(void *, void *, void *, bool))func_00019DD4, a0, a1, 0, false);
             return;
         }
     }
-    if (a1) del_00019DD4(a1);
+    if (a1) func_0001CC3C((s32 **)a1);
 }
 
-extern "C" s32 chk_00019E5C(void *, void *) __asm__("func_0001AF18");
-extern "C" void del_00019E5C(void *) __asm__("func_0001CC04");
-extern "C" void Reg_00019E5C(void *, void (*)(void *, void *, void *, u8), void *, void *, void *, u8) __asm__("_ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b");
 extern "C" void func_00019E5C(void *a0, void *a1, void *a2, u8 a3);
 
 void func_00019E5C(void *a0, void *a1, void *a2, u8 a3) {
     if (a3) {
-        if (chk_00019E5C(a1, a0) == 8) {
-            Reg_00019E5C((char *)*(void **)((char *)a0 + 0x1C) + 0xF0, (void (*)(void *, void *, void *, u8))func_00019E5C, a0, a1, 0, 0);
+        if (func_0001AF18(a1, a0) == 8) {
+            ((PSJSExec *)((char *)*(void **)((char *)a0 + 0x1C) + 0xF0))->RegistExec((void (*)(void *, void *, void *, bool))func_00019E5C, a0, a1, 0, false);
             return;
         }
     }
-    if (a1) del_00019E5C(a1);
+    if (a1) func_0001CC04((s32 **)a1);
 }
 
 extern "C" s32 func_0001AF58(void *, void *);
-extern "C" void del_00019EE4(void *) __asm__("func_0001CC74");
-extern "C" void Reg_00019EE4(void *, void (*)(void *, void *, void *, u8), void *, void *, void *, u8) __asm__("_ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b");
 extern "C" void func_00019EE4(void *a0, void *a1, void *a2, u8 a3);
 
 void func_00019EE4(void *a0, void *a1, void *a2, u8 a3) {
     if (a3) {
         if (func_0001AF58(a1, a0) == 8) {
-            Reg_00019EE4((char *)*(void **)((char *)a0 + 0x1C) + 0xF0, (void (*)(void *, void *, void *, u8))func_00019EE4, a0, a1, 0, 0);
+            ((PSJSExec *)((char *)*(void **)((char *)a0 + 0x1C) + 0xF0))->RegistExec((void (*)(void *, void *, void *, bool))func_00019EE4, a0, a1, 0, false);
             return;
         }
     }
-    if (a1) del_00019EE4(a1);
+    if (a1) func_0001CC74((s32 **)a1);
 }
 
-extern "C" s32 chk_00019F6C(void *, void *) __asm__("func_0001AFC4");
-extern "C" void del_00019F6C(void *) __asm__("func_0001CCAC");
-extern "C" void Reg_00019F6C(void *, void (*)(void *, void *, void *, u8), void *, void *, void *, u8) __asm__("_ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b");
 extern "C" void func_00019F6C(void *a0, void *a1, void *a2, u8 a3);
 
 void func_00019F6C(void *a0, void *a1, void *a2, u8 a3) {
     if (a3) {
-        if (chk_00019F6C(a1, a0) == 8) {
-            Reg_00019F6C((char *)*(void **)((char *)a0 + 0x1C) + 0xF0, (void (*)(void *, void *, void *, u8))func_00019F6C, a0, a1, 0, 0);
+        if (func_0001AFC4((s32)a1, a0) == 8) {
+            ((PSJSExec *)((char *)*(void **)((char *)a0 + 0x1C) + 0xF0))->RegistExec((void (*)(void *, void *, void *, bool))func_00019F6C, a0, a1, 0, false);
             return;
         }
     }
-    if (a1) del_00019F6C(a1);
+    if (a1) func_0001CCAC((s32 **)a1);
 }
 
 #if FW_VERSION == 100
@@ -2735,30 +2717,28 @@ extern "C" s32 func_0001AE4C(void *tt, void *bb) { T1A *t = (T1A *)tt; B1A *b = 
     return func_00017B14(b->m28, t->m0, t->m4, t->m8, t->mC, t->s);
 }
 
-void func_0001AECC(s32 *arg0, void *arg1) {
-    func_00017C0C(M2C_FIELD(arg1, s32 **, 0x28), *arg0);
+s32 func_0001AECC(s32 *arg0, void *arg1) {
+    return func_00017C0C(M2C_FIELD(arg1, s32 **, 0x28), *arg0);
 }
 
-void func_0001AEF0(void *arg0, void *arg1) {
-    func_00017C44(M2C_FIELD(arg1, s32 *, 0x28), M2C_FIELD(arg0, s32 *, 0), (s32) M2C_FIELD(arg0, u8 *, 4));
+s32 func_0001AEF0(void *arg0, void *arg1) {
+    return func_00017C44(M2C_FIELD(arg1, s32 *, 0x28), M2C_FIELD(arg0, s32 *, 0), (s32) M2C_FIELD(arg0, u8 *, 4));
 }
 
-extern "C" void g1_a(s32) __asm__("func_00017B94");
-
-extern "C" void func_0001AF18(void *a0, void *a1) {
-    g1_a(M2C_FIELD(a1, s32 *, 0x28));
+extern "C" s32 func_0001AF18(void *a0, void *a1) {
+    return func_00017B94(M2C_FIELD(a1, s32 *, 0x28));
 }
 
-void func_0001AF38(s32 arg0, void *arg1) {
-    func_00017BD0(M2C_FIELD(arg1, s32 **, 0x28), 1);
+s32 func_0001AF38(s32 arg0, void *arg1) {
+    return func_00017BD0(M2C_FIELD(arg1, s32 **, 0x28), 1);
 }
 
 extern "C" s32 func_0001AF58(void *arg0, void *arg1) {
     return func_00017C80(*(s32 *) ((u8 *) arg1 + 0x28), *(Msg28 *) arg0);
 }
 
-void func_0001AFC4(s32 arg0, void *arg1) {
-    func_00017CFC(M2C_FIELD(arg1, s32 **, 0x28), arg0);
+s32 func_0001AFC4(s32 arg0, void *arg1) {
+    return func_00017CFC(M2C_FIELD(arg1, s32 **, 0x28), arg0);
 }
 
 #if FW_VERSION == 100
