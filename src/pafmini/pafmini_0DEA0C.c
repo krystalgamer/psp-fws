@@ -655,9 +655,9 @@ e:
 }
 
 extern s32 func_000DAB78(u16);
-extern void func_000E05CC_v100(u8*) __asm__("func_000E05CC");
+extern void func_000E05CC(u8*);
 
-void func_000E05CC_v100(u8* p) {
+void func_000E05CC(u8* p) {
     s16 x;
     if (D_00136298 == 1) {
         return;
@@ -706,11 +706,11 @@ e:
     return r;
 }
 
-extern s32 func_000E0828_v100(s8) __asm__("func_000E0828");
+extern s32 func_000E0828(u8);
 
-s32 func_000E0828_v100(s8 a) {
+s32 func_000E0828(u8 a) {
     s32 r;
-    if (a >= 0) {
+    if ((s8)a >= 0) {
         r = 0;
     } else if ((u8)a < 0xA0) {
         r = 1;

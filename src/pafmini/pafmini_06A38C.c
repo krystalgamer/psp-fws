@@ -24,7 +24,11 @@ s32 paf::PhText::CharLeft(unsigned int cxxp1) {
     var_v1 = -1;
     temp_v0 = arg0->unk1E8;
     if (temp_v0 != 0) {
+#if FW_VERSION == 100
+        var_v1 = func_00078514(temp_v0, cxxp1);
+#else
         var_v1 = func_00078514(temp_v0);
+#endif
     }
     return var_v1;
 }
@@ -50,7 +54,11 @@ s32 paf::PhText::LineUp(unsigned int cxxp1) {
     var_v1 = -1;
     temp_v0 = arg0->unk1E8;
     if (temp_v0 != 0) {
+#if FW_VERSION == 100
+        var_v1 = func_0007857C(temp_v0, cxxp1);
+#else
         var_v1 = func_0007857C(temp_v0);
+#endif
     }
     return var_v1;
 }

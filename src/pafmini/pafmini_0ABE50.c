@@ -32,28 +32,17 @@ extern s16 func_000CEEE8(void);
 
 extern void func_000CF254(s16);
 
+#if FW_VERSION == 100
+extern void func_000CE844(void);
+extern void func_000CF9A0(void);
+extern void func_000CE38C(void);
+#endif
 typedef struct Q88V Q88V; struct Q88V { s16 p[5]; u16 a; };
-extern void func_000CF7DC_v100(s16) __asm__("func_000CF7DC");
-
 extern void func_000CF140(s16);
-
-extern s32 func_000CF8FC_v100(s16) __asm__("func_000CF8FC");
-
-extern void func_000CE844_v100(void) __asm__("func_000CE844");
-
 extern void func_000CFF6C(void);
-
-extern void func_000CF9A0_v100(void) __asm__("func_000CF9A0");
-
-extern void func_000CE38C_v100(void) __asm__("func_000CE38C");
-
-
-
 extern void func_000CF3BC(s16);
 extern void func_000CF37C(s16);
-
 typedef struct Q88S Q88S; struct Q88S { u8 p[4]; s16 h4; u8 q[0x22]; s16 h28; u8 r[2]; s32 w2C; u8 t0[4]; s16 h34; s16 h36; u8 t1[4]; u16 h3C; };
-extern void func_000CEB14_v100(u16) __asm__("func_000CEB14");
 
 #if FW_VERSION == 282
 void func_000ABE50(void) {
@@ -145,7 +134,7 @@ void func_000ACEF0(void) {
 #endif
 
 #if FW_VERSION == 100
-void func_000CE38C_v100(void) {
+void func_000CE38C(void) {
     (*(Q88S **)&D_001362B8)->h28 = func_000CE3E4((*(Q88S **)&D_001362B8)->w2C, (*(Q88S **)&D_001362B8)->h4);
 }
 
@@ -217,7 +206,7 @@ s16 func_000CE3E4(s32 buf, s16 size) {
     return count;
 }
 
-void func_000CE844_v100(void) {
+void func_000CE844(void) {
     if ((*(Q88S **)&D_001362B8)->h4 == 0) {
         D_001360D2 = 3;
         D_00136106 = 0, func_000B36C8();
@@ -275,7 +264,7 @@ void func_000CEA9C(void) {
     D_001360F6 = 1;
 }
 
-void func_000CEB14_v100(u16 a) {
+void func_000CEB14(s16 a) {
     (*(Q88S **)&D_001362B8)->h3C = a;
 }
 
@@ -506,7 +495,7 @@ void func_000CF540(s16 mode, u8 *s, s16 n, s16 m) {
     }
 }
 
-void func_000CF7DC_v100(s16 a) {
+void func_000CF7DC(s16 a) {
     s16 t;
     a = 0;
     t = func_000DFF04(0, (*(s16*)&D_00137E22), (*(u16*)D_0013628C));
@@ -526,7 +515,7 @@ void func_000CF7DC_v100(s16 a) {
     D_001360D2 = 1, func_000DFA40();
 }
 
-s32 func_000CF8FC_v100(s16 a) {
+s32 func_000CF8FC(s16 a) {
     s32 r;
     if (D_001360D2 == 7) {
         if (a > 0 && a <= D_00136108) {
@@ -543,7 +532,7 @@ s32 func_000CF8FC_v100(s16 a) {
     return r;
 }
 
-void func_000CF9A0_v100(void) {
+void func_000CF9A0(void) {
     if (func_000CF8FC((*(Q88S **)&D_001362B8)->h4) == -1) return;
     func_000D7410();
     func_000DFA40();
