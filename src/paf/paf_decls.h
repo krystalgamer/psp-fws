@@ -4585,6 +4585,82 @@ struct Unk_func_0012480C_0 {
     s32 unk60C;
 };
 
+struct PafPngInfo {
+    u8 pad0[0x8];
+    s32 valid;
+    u8 padC[0x1C];
+    float gamma;
+};
+
+struct PafPngRowInfo {
+    u32 width;
+    s32 rowbytes;
+    u8 color_type;
+    u8 bit_depth;
+    u8 channels;
+    s8 pixel_depth;
+};
+
+struct PafPngStruct {
+    u8 pad0[0x44];
+    M2C_UNK *lencode;
+    M2C_UNK *distcode;
+    s32 lenbits;
+    s32 distbits;
+    u8 pad54[0x3CC];
+    s32 unk420;
+    s8 unk424;
+    s8 unk425;
+    u8 pad426[0xA];
+    s32 transformations;
+    u8 pad434[0x3C];
+    s32 unk470;
+    u8 pad474[0x160];
+    s32 unk5D4;
+    u8 pad5D8[0xC];
+    u8 unk5E4;
+    u8 pad5E5[0x10];
+    s8 unk5F5;
+    u8 pad5F6[0x2];
+    s32 unk5F8;
+    s32 unk5FC;
+    u8 pad600[0x20];
+    s32 unk620;
+    s32 unk624;
+};
+
+struct PafFileStream {
+    M2C_UNK *vtable;
+    M2C_UNK *strBuf;
+    s32 strLen;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+};
+
+struct PafStreamObj {
+    M2C_UNK *vtable;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+};
+
+struct PafSurfInfo {
+    void *ptr0;
+    u8 pad4[0x10];
+    s32 unk14;
+    u8 pad18[0x4];
+    u32 unk1C;
+    u32 unk20;
+    u32 sema24;
+    u8 pad28[0x8];
+    s8 unk30;
+};
+
 struct PafMiconRes {
     u8 pad0[0x8];
     s32 unk8;
