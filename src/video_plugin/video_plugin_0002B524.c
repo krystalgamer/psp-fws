@@ -76,7 +76,7 @@ extern "C" s32 func_0002B610(s32 a0, s32 *a1) {
 }
 
 Class_00043FA8::~Class_00043FA8() {
-    func_0002C9E4(M2C_FIELD(this, s32 *, 4));
+    func_0002C9E4(this->unk4);
 }
 
 void func_0002B754(s32 arg0, s32 arg1) {

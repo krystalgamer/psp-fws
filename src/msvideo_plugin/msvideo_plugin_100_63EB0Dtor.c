@@ -576,12 +576,12 @@ void func_0001D894(paf::PhWidget * arg0, VideoStateObj *arg1) {
     if (arg1->unk1C != 2) {
 
     } else {
-        if (M2C_FIELD(arg0, u8 *, 0x1FE) != 0) {
-            M2C_FIELD(arg0, s8 *, 0x1FF) = 0;
-            M2C_FIELD(arg0, u8 *, 0x1FE) = 0U;
+        if (arg0->unk1FE != 0) {
+            arg0->unk1FF = 0;
+            arg0->unk1FE = 0U;
         } else {
-            M2C_FIELD(arg0, u8 *, 0x1FE) = 1U;
-            M2C_FIELD(arg0, s8 *, 0x1FF) = 1;
+            arg0->unk1FE = 1U;
+            arg0->unk1FF = 1;
         }
         arg0->paf::PhWidget::UpdateCameras();
     }

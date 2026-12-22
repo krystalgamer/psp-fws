@@ -9,7 +9,7 @@
 
 #if FW_VERSION == 100
 Class_000644C0::~Class_000644C0() {
-    if (M2C_FIELD(this, s32 *, 4)) {
+    if (this->unk4) {
         func_00024B68((s32) this);
     }
     (((Class_000644E8 *) ((s32) this + 0xC)))->Class_000644E8::~Class_000644E8();

@@ -317,6 +317,9 @@ public:
 /* vtable _ZTV14Class_00041E10 is data (vptr = label - 8 + 8) */
 class Class_00041E10 {
 public:
+    s32 unk4;
+    Class_00041E10 *unk8;
+    Class_00041E10 *unkC;
     virtual ~Class_00041E10();
 };
 #endif
@@ -659,6 +662,7 @@ public:
 /* vtable _ZTV14Class_00043FA8 is data (vptr = label - 8 + 8) */
 class Class_00043FA8 {
 public:
+    s32 unk4;
     virtual ~Class_00043FA8();
 };
 #endif

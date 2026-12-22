@@ -750,6 +750,9 @@ public:
 /* vtable _ZTV14Class_000643C8 is data (vptr = label - 8 + 8) */
 class Class_000643C8 {
 public:
+    u8 pad4[8];
+    s32 unkC;
+    char *unk10;
     virtual ~Class_000643C8();
 };
 #endif
@@ -775,7 +778,7 @@ public:
 /* vtable _ZTV14Class_000644C0 is data (vptr = label - 8 + 8) */
 class Class_000644C0 {
 public:
-    u8 pad4[0x4];
+    s32 unk4;
     s32 unk8;
     Class_000644C0();
     Class_000644C0(const char *);

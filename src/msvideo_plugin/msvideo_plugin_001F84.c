@@ -366,13 +366,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002A14);
 #if FW_VERSION == 100
 extern s32 D_000496D4;
 Class_00061910::~Class_00061910() {
-    if (M2C_FIELD(this, Class_00061910 **, 8)) {
-        delete M2C_FIELD(this, Class_00061910 **, 8);
-        M2C_FIELD(this, Class_00061910 **, 8) = 0;
+    if (this->unk8) {
+        delete (Class_00061910 *)this->unk8;
+        this->unk8 = 0;
     }
-    if (M2C_FIELD(this, Class_00061910 **, 0xC)) {
-        delete M2C_FIELD(this, Class_00061910 **, 0xC);
-        M2C_FIELD(this, Class_00061910 **, 0xC) = 0;
+    if (this->unkC) {
+        delete (Class_00061910 *)this->unkC;
+        this->unkC = 0;
     }
     D_000496D4 = 0;
 }

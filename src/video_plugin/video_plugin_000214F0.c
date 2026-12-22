@@ -7063,7 +7063,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002B610);
 #endif
 #if FW_VERSION >= 103 && FW_VERSION < 250
 Class_00043FA8::~Class_00043FA8() {
-    func_0002C9E4(M2C_FIELD(this, s32 *, 4));
+    func_0002C9E4(this->unk4);
 }
 #endif
 #if FW_VERSION >= 250 && FW_VERSION < 271

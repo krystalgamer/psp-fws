@@ -247,11 +247,11 @@ s32 func_00024C48(s32 arg0, s32 arg1) {
 
 Class_000644C0::Class_000644C0(const char *) {
     func_00025134((s32) this + 0xC);
-    M2C_FIELD(this, s32 *, 4) = 0;
+    this->unk4 = 0;
 }
 
 Class_000644C0::Class_000644C0() {
     func_00025184((s32) this + 0xC);
-    M2C_FIELD(this, s32 *, 4) = 0;
+    this->unk4 = 0;
 }
 #endif
