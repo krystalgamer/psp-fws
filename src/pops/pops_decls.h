@@ -4,6 +4,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct PopsObj18 { u8 pad0[0x18]; s32 unk18; } PopsObj18;
+
+
 struct D_00169648_s {
     u8 unk0;
     u8 pad1[0x1];

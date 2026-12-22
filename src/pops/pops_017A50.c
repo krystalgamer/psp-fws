@@ -4533,7 +4533,7 @@ INCLUDE_RODATA("nonmatchings/pops_017A50", D_0002B340);
 
 #if FW_VERSION >= 330
 void func_0000C778(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    ((PopsObj18 *)arg0)->unk18 = 0;
 }
 
 s32 func_0000C780(void) {

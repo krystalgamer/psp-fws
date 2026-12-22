@@ -4,6 +4,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct LicPageMgr { s32 unk0; s32 view; } LicPageMgr;
+
+
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"

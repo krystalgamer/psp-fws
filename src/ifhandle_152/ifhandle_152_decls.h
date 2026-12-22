@@ -4,6 +4,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct IfhReq { u8 pad0[0x100]; s32 semaId; u8 pad104[8]; s32 result; } IfhReq;
+
+
 struct Unk_sceNetIfhandle_driver_16246B99_0 {
     u8 pad0[0x18];
     void * unk18;

@@ -4,6 +4,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct NpCtx { s32 unk0; u8 pad4[0x238]; s32 unk23C; s32 unk240; } NpCtx;
+
+
 struct Unk_func_00000B9C_0 {
     u8 pad0[0x8];
     u8 unk8;

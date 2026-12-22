@@ -4,6 +4,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct HvuState { s32 unk0; s32 unk4; u8 pad8[0x28]; s32 unk30; } HvuState;
+
+
 struct D_0000616C_s {
     u8 pad0[0x30];
     s32 unk30;

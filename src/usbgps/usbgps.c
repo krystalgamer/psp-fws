@@ -145,7 +145,7 @@ s32 sceUsbGpsSetInitDataLocation(u32 arg0) {
         var_s0 = 0x80244007;
     } else {
         temp_a0 = sceKernelCpuSuspendIntr();
-        M2C_FIELD(&D_000059B0, u32 *, 0xD54) = arg0;
+        ((UsbgpsState *)&D_000059B0)->unkD54 = arg0;
         sceKernelCpuResumeIntr(temp_a0);
     }
     setK1(temp_s1);
@@ -167,7 +167,7 @@ s32 sceUsbGpsSetInitDataLocation(u32 arg0) {
         var_s0 = 0x80244007;
     } else {
         temp_a0 = sceKernelCpuSuspendIntr();
-        M2C_FIELD(&D_000059B0, u32 *, 0x1558) = arg0;
+        ((UsbgpsState *)&D_000059B0)->unk1558 = arg0;
         sceKernelCpuResumeIntr(temp_a0);
     }
     setK1(temp_s1);

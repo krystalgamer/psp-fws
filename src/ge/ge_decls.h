@@ -5,6 +5,9 @@
 #include "k1.h"
 #include "m2c_macros.h"
 
+typedef struct GeCmdPair { s32 cmd0; s32 cmd1; } GeCmdPair;
+
+
 /* $k1 shift in its own noreorder block: psp-as never moves the srl into a
    following branch delay slot (k1.h's shiftK1 lets it) */
 static inline u32 geShiftK1(void) {
