@@ -105,9 +105,8 @@ extern "C" void func_000C59A4(s32 *p) {
     func_000C6198(p[0]);
 }
 
-extern "C" void dB2(s32 *p) __asm__("func_000C5A2C");
-
-extern "C" void dB2(s32 *p) {
+extern "C" void func_000C5A2C(void *vp) {
+    s32 *p = (s32 *)vp;
     PafSemaLock lock(&D_001A5B48);
     func_000C6198(p[1]);
     func_000C6198(p[0]);
@@ -200,9 +199,7 @@ void func_000C5E7C(struct Unk_func_000C5E7C_0 *arg0, struct Unk_func_000C5E7C_1 
     func_0006DAD8((s32) arg0);
 }
 
-s32 func_000C5EAC(u8 *p, s32 a) __asm__("func_000C5EAC");
-
-s32 func_000C5EAC(u8 *p, s32 a) {
+extern "C" s32 func_000C5EAC(u8 *p, s32 a) {
     u8 *q;
     if (a == 0) q = *(u8 **) p; else q = *(u8 **) (p + 4);
     if (!q) return 0;
@@ -262,9 +259,8 @@ extern "C" void func_0006D800(FontSlot_6D800 **self, s32 idx, float sz) {
 }
 
 struct R_C6198 { int *p; int q; int cnt; };
-void func_000C6198_s(R_C6198 *o) __asm__("func_000C6198");
-
-void func_000C6198_s(R_C6198 *o) {
+extern "C" void func_000C6198(s32 o_i) {
+    R_C6198 *o = (R_C6198 *)o_i;
     if (o) {
         if (--o->cnt <= 0) {
             if (o->p) {

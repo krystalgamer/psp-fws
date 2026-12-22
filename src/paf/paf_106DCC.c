@@ -51,7 +51,7 @@ s32 func_00106E84(struct Unk_func_00106E84_0 *arg0) {
     var_v1 = 0;
     temp_v0 = arg0->unk1C;
     if (temp_v0 != 0) {
-        var_v1 = func_000C5EAC(temp_v0 + 0x40);
+        var_v1 = ((s32 (*)(s32))func_000C5EAC)(temp_v0 + 0x40);
     }
     return var_v1;
 }

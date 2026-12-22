@@ -1092,9 +1092,9 @@ fail:
     return r;
 }
 
-s32 PAF_Resource_DOMGetNodeFirstChild(u8 *p, u8 **out) __asm__("PAF_Resource_DOMGetNodeFirstChild");
-
-s32 PAF_Resource_DOMGetNodeFirstChild(u8 *p, u8 **out) {
+extern "C" s32 PAF_Resource_DOMGetNodeFirstChild(s32 p_i, s32 out_i) {
+    u8 *p = (u8 *)p_i;
+    u8 **out = (u8 **)out_i;
     u32 x = p[0xD], y = p[0xC], z = p[0xE], w = p[0xF];
     u32 o = w << 24 | (z << 16 | (x << 8 | y));
     if (o) { *out = p + o; return 0; }
@@ -1130,9 +1130,9 @@ extern "C" s32 func_000336BC(s32 p_i, s32 *out) {
 INCLUDE_ASM("nonmatchings/paf_030CD4", func_000336BC);
 #endif
 
-s32 PAF_Resource_DOMGetNodeNext(u8 *p, u8 **out) __asm__("PAF_Resource_DOMGetNodeNext");
-
-s32 PAF_Resource_DOMGetNodeNext(u8 *p, u8 **out) {
+extern "C" int PAF_Resource_DOMGetNodeNext(s32 p_i, s32 *out_i) {
+    u8 *p = (u8 *)p_i;
+    u8 **out = (u8 **)out_i;
     u32 x = p[0x15], y = p[0x14], z = p[0x16], w = p[0x17];
     u32 o = w << 24 | (z << 16 | (x << 8 | y));
     if (o) { *out = p + o; return 0; }
