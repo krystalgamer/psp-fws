@@ -2099,7 +2099,54 @@ s32 func_00003070(s32 numBlocks, SceRegOpenCat **out) {
 INCLUDE_ASM("nonmatchings/registry", func_00003070);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_000031D4(SceRegIndexEntry *cat, s32 fd, SceRegOpenCat **out) {
+    u8 *buf;
+    SceRegOpenCat *oc;
+    s32 i;
+    s32 ret;
+    s32 nread;
+
+    ret = 0x80082712;
+    buf = regAlloc(cat->unkC << 9);
+    if (buf == NULL) {
+        goto err;
+    }
+    memset(buf, 0, cat->unkC << 9);
+    for (i = 0; i < cat->unkC; i++) {
+        if (cat->blocks[i] == 0xFFFF) {
+            continue;
+        }
+        if ((ret = regSeekFile(fd, cat->blocks[i] << 9, 0)) != 0) {
+            ret = 0x80084E25;
+            goto err;
+        }
+        if ((ret = regReadFile(buf + i * 0x200, 1, 0x200, fd, &nread)) != 0) {
+            ret = 0x80084E24;
+            goto err;
+        }
+    }
+    oc = regAlloc(sizeof(SceRegOpenCat));
+    if (oc == NULL) {
+        ret = 0x80082712;
+        goto err;
+    }
+    oc->refCount = 0;
+    oc->unk2 = 1;
+    oc->buf = buf;
+    *out = oc;
+    return 0;
+err:
+    if (buf != NULL) {
+        regFree(buf);
+    }
+    if (out != NULL) {
+        regFree(out);
+    }
+    *out = NULL;
+    return ret;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/registry", func_000031D4);
 #endif
 
