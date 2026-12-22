@@ -611,7 +611,8 @@ struct Unk_Unk_scePaf_2A5DDF04_0_1E8 {
 };
 
 struct Unk_Unk_scePaf_44EB8C62_0_0 {
-    u8 pad0[0xD0];
+    u8 pad0[0xCC];
+    M2C_UNK (*unkCC)(struct Unk_scePaf_44EB8C62_0 *, s32);
     M2C_UNK (*unkD0)(void *, s32);
 };
 
@@ -2367,6 +2368,10 @@ struct PafCameraLayout {
     float unk338;
 };
 #ifdef __cplusplus
+struct PafFocusVt {
+    u8 pad0[0xB8 + LAYOUT_201_P4];
+    s32 (*SetFocus)(void *, void *, s32);
+};
 struct PafClockLayout {
     u8 pad0[0x330];
     s32 unk330;
@@ -2377,7 +2382,7 @@ struct PafClockLayout {
     s32 unk360;
     s32 unk364;
     u8 pad368[0x60 + LAYOUT_150_P4];
-    paf::PhWidget *unk3C8;
+    struct PafFocusVt **unk3C8;
 };
 struct PafIPAddrLayout {
     u8 pad0[0x338];
@@ -3661,13 +3666,13 @@ struct Unk_scePaf_FA87D725_0 {
 };
 
 struct Unk_vt_func_00042E4C_arg0 {
-    u8 pad0[0x18];
+    u8 pad0[0x14 + LAYOUT_201_P4];
     M2C_UNK (*unk18)();
 };
 
 struct Unk_vt_func_000452E0_temp_a0 {
-    u8 pad0[0x98];
-    M2C_UNK (*unk98)(void **, M2C_UNK, s32);
+    u8 pad0[0x94 + LAYOUT_201_P4];
+    M2C_UNK (*unk98)(void **, M2C_UNK, void *);
 };
 
 struct Unk_vt_func_00055CE4_arg0 {
@@ -3701,17 +3706,20 @@ struct Unk_vt_func_00055DBC_arg0 {
 };
 
 struct Unk_vt_func_00062968_temp_v0 {
-    u8 pad0[0x70];
+    u8 pad0[0x6C];
+    M2C_UNK (*unk6C)(void **, s32, s32);
     M2C_UNK (*unk70)(void **, s32, s32);
 };
 
 struct Unk_vt_func_000629B4_temp_v0 {
-    u8 pad0[0x74];
+    u8 pad0[0x70];
+    M2C_UNK (*unk70)(void **, s32);
     M2C_UNK (*unk74)(void **, s32);
 };
 
 struct Unk_vt_func_000629FC_temp_v0 {
-    u8 pad0[0x78];
+    u8 pad0[0x74];
+    M2C_UNK (*unk74)(void **, s32, s32);
     M2C_UNK (*unk78)(void **, s32, s32);
 };
 

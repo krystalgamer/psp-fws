@@ -4264,7 +4264,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00042DDC);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_00042E4C(struct Unk_vt_func_00042E4C_arg0 **arg0) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(), (0x14 + LAYOUT_201_P4))();
+    (*arg0)->unk18();
 }
 #endif
 
@@ -4282,13 +4282,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhHandler11HandlerProcEPNS_7P
 int paf::PhHandler::HandleFocusEvent(paf::PhEvent *e) {
     switch ((u32) *(u16 *) ((u8 *) e + 4)) {
     case 0x81:
-        M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x30)(this, e);
+        ((paf::PhWidget *) this)->vfunc30(e);
         return 1;
     case 0x82:
-        M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x2C)(this, e);
+        ((paf::PhWidget *) this)->vfunc2C(e);
         return 1;
     case 0x83:
-        M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x28)(this, e);
+        ((paf::PhWidget *) this)->vfunc28(e);
         return 1;
     }
     return -1;
@@ -4682,10 +4682,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004520C);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000452E0(struct Unk_func_000452E0_0 *arg0) {
-    void **temp_a0;
+    struct Unk_vt_func_000452E0_temp_a0 **temp_a0;
 
-    temp_a0 = arg0->unk8C;
-    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **, M2C_UNK, u8 *), (0x94 + LAYOUT_201_P4))(temp_a0, 0x12, &arg0->pad0[0x60]);
+    temp_a0 = (struct Unk_vt_func_000452E0_temp_a0 **) arg0->unk8C;
+    (*temp_a0)->unk98((void **) temp_a0, 0x12, &arg0->pad0[0x60]);
 }
 #endif
 
@@ -6899,9 +6899,9 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00056C88);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhCamera16SetVirtualScreenEfff);
 
 void func_00056D1C(void *arg0, float *arg1, float *arg2, float *arg3) {
-    *arg1 = M2C_FIELD(arg0, float *, 0x330);
-    *arg2 = M2C_FIELD(arg0, float *, 0x334);
-    *arg3 = M2C_FIELD(arg0, float *, 0x338);
+    *arg1 = ((struct PafCameraLayout *) arg0)->unk330;
+    *arg2 = ((struct PafCameraLayout *) arg0)->unk334;
+    *arg3 = ((struct PafCameraLayout *) arg0)->unk338;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00056D38);
@@ -7071,11 +7071,11 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000F2A48);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhClock15SetShadowRenderEPNS_9PhSRenderE);
 
 void func_00070054(void *arg0) {
-    void **temp_v0;
+    struct PafFocusVt **temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, void ***, (0x3C8 + LAYOUT_150_P4));
+    temp_v0 = ((struct PafClockLayout *) arg0)->unk3C8;
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xBC)(temp_v0, 0, 0);
+        (*temp_v0)->SetFocus(temp_v0, 0, 0);
     } else {
         func_000706E4((s32) arg0, 1);
     }
@@ -7084,11 +7084,11 @@ void func_00070054(void *arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00070054(void *arg0) {
-    void **temp_v0;
+    struct PafFocusVt **temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, void ***, (0x3C8 + LAYOUT_150_P4));
+    temp_v0 = ((struct PafClockLayout *) arg0)->unk3C8;
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xB8)(temp_v0, 0, 0);
+        (*temp_v0)->SetFocus(temp_v0, 0, 0);
     } else {
         func_000706E4((s32) arg0, 1);
     }
@@ -7169,8 +7169,8 @@ s32 func_000705E0(void *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x330) != 0) {
-        var_v1 = M2C_FIELD(arg0, s32 *, 0x35C);
+    if (((struct PafClockLayout *) arg0)->unk330 != 0) {
+        var_v1 = ((struct PafClockLayout *) arg0)->unk35C;
     }
     return var_v1;
 }
@@ -7281,7 +7281,7 @@ s32 func_0007136C(void *arg0, s32 arg1, s32 arg2) {
     if (arg1 != 0xE) {
         var_v0 = ((M2C_UNK) ((paf::PhWidget *) (arg0))->paf::PhWidget::SetStyle((int) (arg1), (int) (arg2)));
     } else {
-        M2C_FIELD(arg0, s32 *, 0x354) = arg2;
+        ((struct PafClockLayout *) arg0)->unk354 = arg2;
         func_00072EFC((s32) arg0);
         var_v0 = 0;
     }
@@ -7594,14 +7594,14 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00074654);
 
 void func_00074754(void *arg0) {
     s32 var_a1;
-    void *var_a0;
+    struct PafIPAddrLayout *var_a0;
 
-    var_a0 = arg0;
+    var_a0 = (struct PafIPAddrLayout *) arg0;
     var_a1 = 3;
     do {
         var_a1 -= 1;
-        M2C_FIELD(var_a0, s32 *, 0x338) = (s32) M2C_FIELD(M2C_FIELD(var_a0, void **, 0x390), s32 *, 0x344);
-        var_a0 += 4;
+        var_a0->unk338[0] = var_a0->unk390[0]->value;
+        var_a0 = (struct PafIPAddrLayout *) ((u8 *) var_a0 + 4);
     } while (var_a1 >= 0);
 }
 #endif
@@ -7618,19 +7618,19 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005BCDC);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_0005BCDC(void *arg0) {
-    s32 temp_a0;
+    paf::PhNumSpin *temp_a0;
     s32 temp_a1;
     s32 var_s1;
-    void *var_s0;
+    struct PafIPAddrLayout *var_s0;
 
     var_s1 = 3;
-    var_s0 = arg0;
+    var_s0 = (struct PafIPAddrLayout *) arg0;
     do {
-        temp_a0 = M2C_FIELD(var_s0, s32 *, 0x390);
-        temp_a1 = M2C_FIELD(var_s0, s32 *, 0x338);
+        temp_a0 = var_s0->unk390[0];
+        temp_a1 = var_s0->unk338[0];
         var_s1 -= 1;
-        var_s0 += 4;
-        ((paf::PhSpin *) (temp_a0))->paf::PhSpin::SetSelected((int) (temp_a1));
+        var_s0 = (struct PafIPAddrLayout *) ((u8 *) var_s0 + 4);
+        temp_a0->SetSelected(temp_a1);
     } while (var_s1 >= 0);
 }
 #endif
@@ -7718,8 +7718,8 @@ void func_0005C3EC(s32 arg0, void *arg1, s32 arg2) {
     if (func_000747C0(arg2, 0) == 0) {
 
     } else {
-        M2C_FIELD(arg1, s32 *, 0xC) = (s32) M2C_FIELD(arg2, s32 *, 0x334);
-        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80004, (paf::PhEvent*) ((s32) arg1));
+        ((paf::PhEvent *) arg1)->unkC = ((struct PafSpin334 *) arg2)->unk334;
+        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80004, (paf::PhEvent *) arg1);
     }
 }
 #endif
@@ -7733,8 +7733,8 @@ void func_0005C460(s32 arg0, void *arg1, s32 arg2) {
     if (func_000747C0(arg2, 1) == 0) {
 
     } else {
-        M2C_FIELD(arg1, s32 *, 0xC) = (s32) M2C_FIELD(arg2, s32 *, 0x334);
-        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80004, (paf::PhEvent*) ((s32) arg1));
+        ((paf::PhEvent *) arg1)->unkC = ((struct PafSpin334 *) arg2)->unk334;
+        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80004, (paf::PhEvent *) arg1);
     }
 }
 #endif
@@ -7745,11 +7745,11 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005C460);
 
 #if FW_VERSION >= 150
 void func_0005C4D4(s32 arg0, void *arg1, s32 arg2) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+    if ((((paf::PhEvent *) arg1)->unk8 >> 8) & 0x80) {
 
     } else if (func_0005BF80(arg2, 2) != -1) {
-        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80006, (paf::PhEvent*) ((s32) arg1));
-        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80001, (paf::PhEvent*) ((s32) arg1));
+        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80006, (paf::PhEvent *) arg1);
+        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80001, (paf::PhEvent *) arg1);
     }
 }
 
@@ -8269,7 +8269,7 @@ s32 func_00077A00(void *arg0, s32 arg1, s32 *arg2) {
     if (arg1 != 0xE) {
         var_a5 = ((M2C_UNK) ((paf::PhWidget *) (arg0))->paf::PhWidget::GetStyle((int) (arg1), *(int *) (arg2)));
     } else {
-        *arg2 = M2C_FIELD(arg0, s32 *, (0x360 + LAYOUT_150_P4));
+        *arg2 = ((struct PafWidget360 *) arg0)->unk360;
     }
     return var_a5;
 }
@@ -8427,7 +8427,7 @@ void paf::PhList::Redraw() {
         do {
             temp_a1 = var_s0;
             var_s0 += 1;
-            M2C_FIELD(arg0->unk0, M2C_UNK (**)(struct Unk_scePaf_44EB8C62_0 *, s32), 0xCC)(arg0, temp_a1);
+            arg0->unk0->unkCC(arg0, temp_a1);
         } while (arg0->unk34C >= var_s0);
     }
 }
@@ -8957,18 +8957,18 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000627A0);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_000627A0(s32 arg0, s32 arg1, s32 arg2) {
-    struct Unk_scePaf_86B41BA3_0 *temp_v0;
+    paf::PhWidget *temp_v0;
 
     func_00079AB0(arg0, arg1, arg2);
     switch (arg1) {                                 /* irregular */
     case 48:
-        temp_v0 = M2C_FIELD(arg0, struct Unk_scePaf_86B41BA3_0 **, 0x700);
-        M2C_FIELD(temp_v0, s8 *, 0x1FE) = 0;
-        M2C_FIELD(temp_v0, s8 *, 0x1FF) = 0;
-        ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
+        temp_v0 = (paf::PhWidget *) ((struct Unk_func_00062968_0 *) arg0)->unk700;
+        temp_v0->unk1FE = 0;
+        temp_v0->unk1FF = 0;
+        temp_v0->UpdateCameras();
         break;
     case 14:
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0), M2C_UNK (**)(s32, M2C_UNK, M2C_UNK, s32), 0x7C)(arg0, 0xA, 0xE, arg2 & ~0xF0);
+        ((paf::PhWidget *) arg0)->SetStyle(0xA, 0xE, arg2 & ~0xF0);
         func_00063994(arg0);
         break;
     }
@@ -8994,13 +8994,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00062968);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00062968(struct Unk_func_00062968_0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void **temp_v0;
+    struct Unk_vt_func_00062968_temp_v0 **temp_v0;
 
     if ((arg1 & 0xFFFF) != 0xA) {
         func_00077D2C((s32) arg0, arg1, arg2, arg3);
     } else {
-        temp_v0 = arg0->unk700;
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32, s32), 0x6C)(temp_v0, arg2, arg3);
+        temp_v0 = (struct Unk_vt_func_00062968_temp_v0 **) arg0->unk700;
+        (*temp_v0)->unk6C((void **) temp_v0, arg2, arg3);
     }
 }
 #endif
@@ -9024,13 +9024,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000629B4);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_000629B4(struct Unk_func_000629B4_0 *arg0, s32 arg1, s32 arg2) {
-    void **temp_v0;
+    struct Unk_vt_func_000629B4_temp_v0 **temp_v0;
 
     if ((arg1 & 0xFFFF) != 0xA) {
         func_00077FE0((s32) arg0, arg1, arg2);
     } else {
-        temp_v0 = arg0->unk700;
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32), 0x70)(temp_v0, arg2);
+        temp_v0 = (struct Unk_vt_func_000629B4_temp_v0 **) arg0->unk700;
+        (*temp_v0)->unk70((void **) temp_v0, arg2);
     }
 }
 #endif
@@ -9054,13 +9054,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000629FC);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_000629FC(struct Unk_func_000629FC_0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void **temp_v0;
+    struct Unk_vt_func_000629FC_temp_v0 **temp_v0;
 
     if ((arg1 & 0xFFFF) != 0xA) {
         func_00078290((s32) arg0, arg1, arg2, arg3);
     } else {
-        temp_v0 = arg0->unk700;
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32, s32), 0x74)(temp_v0, arg2, arg3);
+        temp_v0 = (struct Unk_vt_func_000629FC_temp_v0 **) arg0->unk700;
+        (*temp_v0)->unk74((void **) temp_v0, arg2, arg3);
     }
 }
 #endif
