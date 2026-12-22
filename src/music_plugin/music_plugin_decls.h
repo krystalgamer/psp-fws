@@ -155,6 +155,7 @@ public:
 
 
 #ifdef __cplusplus
+class Class_0005D078;
 /* vtable _ZTV14Class_0005DFA0 is data (vptr = label - 8 + 8) */
 class Class_0005DFA0 : public Class_0005CF48 {
 public:
@@ -164,13 +165,13 @@ public:
     s32 unk80;
     s32 unk84;
     s32 unk88;
-    s32 unk8C;
+    char *unk8C;
     s32 unk90;
-    s32 unk94;
-    s32 unk98;
-    s32 unk9C;
-    s32 unkA0;
-    s32 unkA4;
+    Class_0005D078 *unk94;
+    Class_0005D078 *unk98;
+    Class_0005D078 *unk9C;
+    Class_0005D078 *unkA0;
+    Class_0005D078 *unkA4;
     Class_0005DFA0();
     virtual ~Class_0005DFA0();
 };
@@ -538,6 +539,15 @@ public:
 /* vtable _ZTV14Class_0005F600 is data (vptr = label - 8 + 8) */
 class Class_0005F600 : public Class_0005E670 {
 public:
+    char *buf5C;
+    u8 pad60[8];
+    char *buf68;
+    u8 pad6C[8];
+    char *buf74;
+    u8 pad78[8];
+    char *buf80;
+    u8 pad84[8];
+    char *buf8C;
     virtual ~Class_0005F600();
 };
 #endif
