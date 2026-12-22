@@ -317,7 +317,9 @@ typedef struct NfWwwObj {
     u8 pad644[0x4E4];
     s32 unkB28;
     s32 unkB2C;
-    u8 padB30[0x24];
+    s32 unkB30;
+    s32 unkB34;
+    u8 padB38[0x1C];
     void *unkB54;
     u8 padB58[0x4];
     s32 unkB5C;
@@ -331,7 +333,9 @@ typedef struct NfWwwObj {
     s32 unk1828;
     u8 pad182C[0xC9D8];
     s32 unkE204;
-    u8 padE208[0x1544];
+    u8 padE208[0x2C];
+    s32 unkE234;
+    u8 padE238[0x1514];
     void *unkF74C;
 } NfWwwObj;
 
