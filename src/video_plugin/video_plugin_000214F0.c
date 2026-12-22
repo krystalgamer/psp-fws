@@ -4746,9 +4746,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000256C0);
 
 #if FW_VERSION < 201
 s32 func_000256C0(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((RawVec3 *)arg0)->data = 0;
+    ((RawVec3 *)arg0)->count = 0;
+    ((RawVec3 *)arg0)->capacity = 0;
     func_00026800((s32) (arg0 + 0xC));
     func_000268D8((s32) (arg0 + 0x14));
     func_000269F4((s32) (arg0 + 0x1C));
@@ -4759,9 +4759,9 @@ s32 func_000256C0(void *arg0) {
 
 #if FW_VERSION == 260
 s32 func_000256C0(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((RawVec3 *)arg0)->data = 0;
+    ((RawVec3 *)arg0)->count = 0;
+    ((RawVec3 *)arg0)->capacity = 0;
     func_00026800((s32) (arg0 + 0xC));
     func_000268D8((s32) (arg0 + 0x14));
     func_000269F4((s32) (arg0 + 0x1C));
@@ -5183,9 +5183,9 @@ void func_00025F8C(void *arg0) {
     func_00025670(arg0 + 0xC);
     func_00026BE0((s32) (arg0 + (0x34 + LAYOUT_201_P4)));
     func_00027F20((s32) (arg0 + (0x48 + LAYOUT_201_P4)));
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((RawVec3 *)arg0)->data = 0;
+    ((RawVec3 *)arg0)->count = 0;
+    ((RawVec3 *)arg0)->capacity = 0;
 }
 #endif
 
@@ -5208,9 +5208,9 @@ void func_00025F8C(void *arg0) {
     func_00025670(arg0 + 0xC);
     func_00026BE0(arg0 + 0x38);
     func_00027F20(arg0 + 0x4C);
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((RawVec3 *)arg0)->data = 0;
+    ((RawVec3 *)arg0)->count = 0;
+    ((RawVec3 *)arg0)->capacity = 0;
 }
 #endif
 
@@ -5219,9 +5219,9 @@ void func_00025FC8(void *arg0) {
     func_00025670(arg0 + 0xC);
     func_00026BE0((s32) (arg0 + (0x34 + LAYOUT_201_P4)));
     func_00027F20((s32) (arg0 + (0x48 + LAYOUT_201_P4)));
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((RawVec3 *)arg0)->data = 0;
+    ((RawVec3 *)arg0)->count = 0;
+    ((RawVec3 *)arg0)->capacity = 0;
 }
 #endif
 
@@ -5244,9 +5244,9 @@ void func_00025FC8(void *arg0) {
     func_00025670(arg0 + 0xC);
     func_00026BE0(arg0 + 0x38);
     func_00027F20(arg0 + 0x4C);
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((RawVec3 *)arg0)->data = 0;
+    ((RawVec3 *)arg0)->count = 0;
+    ((RawVec3 *)arg0)->capacity = 0;
 }
 #endif
 

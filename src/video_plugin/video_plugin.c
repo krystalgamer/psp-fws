@@ -3855,9 +3855,9 @@ void func_00004BAC(void *arg0, void *arg1) {
 #else
 void func_00004BAC(void *arg0) {
 #endif
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((RawVec3 *)arg0)->data = 0;
+    ((RawVec3 *)arg0)->count = 0;
+    ((RawVec3 *)arg0)->capacity = 0;
 }
 #endif
 
@@ -8174,9 +8174,9 @@ Arr_00017468::~Arr_00017468() {
 }
 
 void func_000174A8(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((RawVec3 *)arg0)->data = 0;
+    ((RawVec3 *)arg0)->count = 0;
+    ((RawVec3 *)arg0)->capacity = 0;
 }
 #endif
 

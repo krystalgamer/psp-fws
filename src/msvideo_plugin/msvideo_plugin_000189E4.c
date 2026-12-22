@@ -423,9 +423,9 @@ void func_00019404(void *arg0, void *arg1) {
 #else
 void func_00019404(void *arg0) {
 #endif
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((RawVec3 *)arg0)->data = 0;
+    ((RawVec3 *)arg0)->count = 0;
+    ((RawVec3 *)arg0)->capacity = 0;
 }
 
 Arr_00019414::~Arr_00019414() {
@@ -1361,9 +1361,9 @@ void func_0001AA28(void *arg0, void *arg1) {
 #else
 void func_0001AA28(void *arg0) {
 #endif
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((RawVec3 *)arg0)->data = 0;
+    ((RawVec3 *)arg0)->count = 0;
+    ((RawVec3 *)arg0)->capacity = 0;
 }
 
 #if FW_VERSION == 100

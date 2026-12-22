@@ -1914,15 +1914,15 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D196C);
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
 void func_00078130(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((RawVec3 *)arg0)->data = 0;
+    ((RawVec3 *)arg0)->count = 0;
+    ((RawVec3 *)arg0)->capacity = 0;
 }
 
 void func_00078140(s32 arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((RawVec3 *)arg0)->data = 0;
+    ((RawVec3 *)arg0)->count = 0;
+    ((RawVec3 *)arg0)->capacity = 0;
 }
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00078150);
@@ -2402,9 +2402,9 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D4E20);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_0007B43C(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((RawVec3 *)arg0)->data = 0;
+    ((RawVec3 *)arg0)->count = 0;
+    ((RawVec3 *)arg0)->capacity = 0;
 }
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007B44C);

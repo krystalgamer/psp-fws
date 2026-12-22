@@ -1693,9 +1693,9 @@ INCLUDE_ASM("nonmatchings/paf_100_8469C", func_00087510);
 #endif
 
 void func_00087550(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((RawVec3 *)arg0)->data = 0;
+    ((RawVec3 *)arg0)->count = 0;
+    ((RawVec3 *)arg0)->capacity = 0;
 }
 #endif
 

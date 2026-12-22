@@ -4,6 +4,13 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct RawVec3 {
+    void *data;
+    s32 count;
+    s32 capacity;
+} RawVec3;
+
+
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"

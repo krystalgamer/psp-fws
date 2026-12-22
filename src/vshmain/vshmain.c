@@ -13762,9 +13762,9 @@ u8 vsh_2695A5B8(u8 arg0) {
 void func_00015598(void *arg0, s32 arg1) {
     s32 temp_v0;
 
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((RawVec3 *)arg0)->data = 0;
+    ((RawVec3 *)arg0)->count = 0;
+    ((RawVec3 *)arg0)->capacity = 0;
     D_0001AAC8 = arg0;
     temp_v0 = sce_paf_private_malloc2(arg1);
     M2C_FIELD(arg0, s32 *, 0) = temp_v0;
@@ -13853,9 +13853,9 @@ s32 func_00028B0C(void) {
 void func_00028B2C(void *arg0, s32 arg1) {
     s32 temp_v0;
 
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((RawVec3 *)arg0)->data = 0;
+    ((RawVec3 *)arg0)->count = 0;
+    ((RawVec3 *)arg0)->capacity = 0;
     D_0003CF70 = arg0;
     temp_v0 = sce_paf_private_malloc2(arg1);
     M2C_FIELD(arg0, s32 *, 0) = temp_v0;
@@ -13869,9 +13869,9 @@ void func_00028B2C(void *arg0, s32 arg1) {
 void func_00028B2C(void *arg0, s32 arg1) {
     s32 temp_v0;
 
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((RawVec3 *)arg0)->data = 0;
+    ((RawVec3 *)arg0)->count = 0;
+    ((RawVec3 *)arg0)->capacity = 0;
     D_00030A0C = arg0;
     temp_v0 = sce_paf_private_malloc2(arg1);
     M2C_FIELD(arg0, s32 *, 0) = temp_v0;

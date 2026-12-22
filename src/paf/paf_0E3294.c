@@ -512,9 +512,9 @@ INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E40D0);
 
 #if FW_VERSION < 270
 void func_0008A1C8(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((RawVec3 *)arg0)->data = 0;
+    ((RawVec3 *)arg0)->count = 0;
+    ((RawVec3 *)arg0)->capacity = 0;
 }
 #endif
 
