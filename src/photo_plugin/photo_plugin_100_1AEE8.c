@@ -12,11 +12,11 @@ extern const char D_00023F50[];
 
 static inline Str_0000389C operator+(const Str_0000389C &a, const char *b) {
     Str_0000389C r(a);
-    return r.Append(b, sce_paf_private_strlen((s32) b));
+    return *(Str_0000389C *)&r.Append(b, sce_paf_private_strlen((s32) b));
 }
 
 static inline Str_0000389C strAdd1AEE8(const Str_0000389C &a, const Str_0000389C &b) {
-    return Str_0000389C(a).Append(b.buf, b.len);
+    return *(Str_0000389C *)&Str_0000389C(a).Append(b.buf, b.len);
 }
 
 static inline Str_0000389C phSubStr(const Str_0000389C &s, s32 pos, s32 n) {

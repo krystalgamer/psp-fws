@@ -1159,7 +1159,7 @@ extern "C" void func_00015E08(void *self_, void *item_) {
             } else {
                 fmt = (const wchar_t *) scePaf_BB3CBD19(D_00031B30, D_00030EB0, -1);
             }
-            s.Set(paf::FormatString(fmt, (const wchar_t *) s.buf, 0, 0, 0, 0, 0, 0, 0, 0));
+            s.VWStr::operator=(paf::FormatString(fmt, (const wchar_t *) s.buf, 0, 0, 0, 0, 0, 0, 0, 0));
             w2->vfuncB0(&s, 0);
         } else {
             Str_000038CC s((const u16 *) 0);
