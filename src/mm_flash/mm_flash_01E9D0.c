@@ -1418,14 +1418,14 @@ void func_00033BF0(void *arg0, void *arg1, s32 arg2) {
     var_t2 = arg2 - 1;
     if (arg2 > 0) {
         do {
-            temp_a0 = 0x100 - M2C_FIELD(var_t1, u16 *, 6);
-            temp_lo = M2C_FIELD(var_t0, s32 *, 0) * temp_a0;
-            temp_v0 = M2C_FIELD(var_t1, s32 *, 0);
-            temp_a1 = M2C_FIELD(var_t1, s32 *, 4);
+            temp_a0 = 0x100 - ((MmFlashBytes *)var_t1)->h06;
+            temp_lo = ((MmFlashObj *)var_t0)->unk00 * temp_a0;
+            temp_v0 = ((MmFlashObj *)var_t1)->unk00;
+            temp_a1 = ((MmFlashObj *)var_t1)->unk04.s;
             temp_a3 = var_t2;
             var_t1 += 8;
-            M2C_FIELD(var_t0, s32 *, 0) = (s32) ((temp_v0 + (temp_lo >> 8)) & 0xFF00FF);
-            M2C_FIELD(var_t0, s32 *, 4) = (s32) ((temp_a1 + ((u32) (M2C_FIELD(var_t0, s32 *, 4) * temp_a0) >> 8)) & 0xFF00FF);
+            ((MmFlashObj *)var_t0)->unk00 = (s32) ((temp_v0 + (temp_lo >> 8)) & 0xFF00FF);
+            ((MmFlashObj *)var_t0)->unk04.s = (s32) ((temp_a1 + ((u32) (((MmFlashObj *)var_t0)->unk04.s * temp_a0) >> 8)) & 0xFF00FF);
             var_t2 -= 1;
             var_t0 += 8;
         } while (temp_a3 > 0);
@@ -1583,7 +1583,7 @@ void func_00037594(struct Unk_func_00037594_0 *arg0) {
     s32 temp_v1;
 
     if (arg0->unk4 != 0) {
-        arg0->unk130 = (M2C_UNK *) M2C_FIELD(((arg0->unk114 * 4) + arg0->unk4C), M2C_UNK **, 0x368);
+        arg0->unk130 = (M2C_UNK *) ((MmFlashObj *)((arg0->unk114 * 4) + arg0->unk4C))->unk368;
     } else {
         arg0->unk130 = &func_0003656C;
     }
@@ -1601,7 +1601,7 @@ void func_00037594(struct Unk_func_00037594_0 *arg0) {
                 func_00036CA8((s32) arg0);
             }
             if (!(arg0->unk7C & 0x1F)) {
-                func_0004B56C(M2C_FIELD(arg0->unk4C, s32 *, 8));
+                func_0004B56C(((MmFlashObj *)arg0->unk4C)->unk08);
             }
             temp_v1 = arg0->unk7C + 1;
             arg0->unk7C = temp_v1;

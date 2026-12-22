@@ -208,7 +208,7 @@ void func_0000A71C(void) {
 
     temp_v0 = sceHVNetfront_Module_5CA39435(0x28);
     if (temp_v0 != 0) {
-        M2C_FIELD(temp_v0, s32 *, 0x20) = 0;
+        ((NfNetObj *)temp_v0)->unk20 = 0;
     }
 }
 #endif
@@ -2025,7 +2025,7 @@ M2C_UNK *func_0001F6B0(struct Unk_func_0001F6B0_0 *arg0) {
     temp_s3 = func_000B20DC(arg0);
     temp_s4 = func_000B2114(arg0);
     temp_s2_2 = func_000D4268((s32) arg0, (s32) &D_00133C10, temp_s2, (s32) &func_0001F5F0);
-    M2C_FIELD(&D_00133C10, s32 *, 8) = func_0001C934(6, 0xA0, temp_s3);
+    ((NfNetObj *)&D_00133C10)->unk08.s = func_0001C934(6, 0xA0, temp_s3);
     D_00133C10.unkC = temp_s4;
     func_000D4428((s32) arg0, temp_s2_2, (s32) "SkinChoice");
     return &D_00133C10;
@@ -2058,7 +2058,7 @@ M2C_UNK *func_000202C8(struct Unk_func_000202C8_0 *arg0) {
     temp_s3 = func_000D1070(arg0);
     temp_s4 = func_000D10A8(arg0);
     temp_s2_2 = func_000D4268((s32) arg0, (s32) &D_00133C28, temp_s2, (s32) &func_00020208);
-    M2C_FIELD(&D_00133C28, s32 *, 8) = func_0001C934(5, 0x60, temp_s3);
+    ((NfNetObj *)&D_00133C28)->unk08.s = func_0001C934(5, 0x60, temp_s3);
     D_00133C28.unkC = temp_s4;
     func_000D4428((s32) arg0, temp_s2_2, (s32) "SkinList");
     return &D_00133C28;
@@ -2111,7 +2111,7 @@ M2C_UNK *func_000227B0(struct Unk_func_000227B0_0 *arg0) {
     temp_s3 = func_000B79F4(arg0);
     temp_s4 = func_000B7A28(arg0);
     temp_s2_2 = func_000D4268((s32) arg0, (s32) &D_00133C58, temp_s2, (s32) &func_000226F0);
-    M2C_FIELD(&D_00133C58, s32 *, 8) = func_0001C934(0xD, 0x58, temp_s3);
+    ((NfNetObj *)&D_00133C58)->unk08.s = func_0001C934(0xD, 0x58, temp_s3);
     D_00133C58.unkC = temp_s4;
     func_000D4428((s32) arg0, temp_s2_2, (s32) "SkinTable");
     return &D_00133C58;
@@ -2142,7 +2142,7 @@ M2C_UNK *func_00022BE8(struct Unk_func_00022BE8_0 *arg0) {
     temp_s3 = func_000BB80C(arg0);
     temp_s4 = func_000BB844(arg0);
     temp_s2_2 = func_000D4268((s32) arg0, (s32) &D_00133C70, temp_s2, (s32) &func_00022B20);
-    M2C_FIELD(&D_00133C70, s32 *, 8) = func_0001C934(7, 0x54, temp_s3);
+    ((NfNetObj *)&D_00133C70)->unk08.s = func_0001C934(7, 0x54, temp_s3);
     D_00133C70.unkC = temp_s4;
     func_000D4428((s32) arg0, temp_s2_2, (s32) "SkinTextBox");
     return &D_00133C70;
@@ -2194,7 +2194,7 @@ void func_00022E24(void) {
 }
 
 void func_00022E40(void ***arg0, s32 arg1) {
-    func_000C9C60((s32) arg0, arg1, M2C_FIELD(**arg0, s32 *, 0x38));
+    func_000C9C60((s32) arg0, arg1, ((NfNetObj *)**arg0)->unk38.s);
 }
 
 s32 func_00022E64(void) {
@@ -2436,7 +2436,7 @@ M2C_UNK *func_00025790(void *arg0) {
     struct Unk_func_00025790_temp_v1 *temp_v1;
 
     temp_v0 = func_000282D8(arg0);
-    temp_v1 = M2C_FIELD(((temp_v0 * 0xC) + arg0), void **, 0xA8);
+    temp_v1 = ((NfNetObj *)((temp_v0 * 0xC) + arg0))->unkA8.p;
     temp_s2 = temp_v1->unk8;
     temp_s3 = temp_v1->unkC;
     temp_v0_2 = func_000D4268((s32) arg0, (s32) &D_00133D08, temp_v0, (s32) &func_000256C8);
@@ -3616,7 +3616,7 @@ s32 func_00036BF4(struct Unk_func_00036BF4_0 *arg0) {
 INCLUDE_ASM("nonmatchings/netfront_0097D4", func_00036C04);
 
 void func_00036C3C(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK (**)(), 4)();
+    ((NfNetObj *)arg0)->unk04.fn();
 }
 
 INCLUDE_ASM("nonmatchings/netfront_0097D4", func_00036C5C);
@@ -3670,8 +3670,8 @@ void sceHVNetfront_Module_6F26FEF5(s32 **arg0, s32 arg1) {
     s32 *temp_a0;
 
     temp_a0 = *arg0;
-    if ((arg1 > 0) && (M2C_FIELD(temp_a0, s32 *, 8) != 1)) {
-        sceHVNetfront_Module_08549708(M2C_FIELD(temp_a0, s32 *, 0x64));
+    if ((arg1 > 0) && (((NfNetObj *)temp_a0)->unk08.s != 1)) {
+        sceHVNetfront_Module_08549708(((NfNetObj *)temp_a0)->unk64);
     }
     sceHVNetfront_Module_B29BE9CE(arg0);
 }
@@ -3713,7 +3713,7 @@ s32 sceHVNetfront_Module_30FFB4C9(s32 **arg0) {
         do {
             temp_v0_2 = sceHVNetfront_Module_D091BFB4(arg0, var_s2);
             if (temp_v0_2->unk10 & 4) {
-                var_s3 = (func_0003BE9C(temp_v0_2, M2C_FIELD(((temp_v0_2->unk8 * 4) + temp_v0->unk0), s32 *, 0x1C)) == 0) ? 0 : var_s3;
+                var_s3 = (func_0003BE9C(temp_v0_2, ((NfNetObj *)((temp_v0_2->unk8 * 4) + temp_v0->unk0))->unk1C) == 0) ? 0 : var_s3;
             }
             sceHVNetfront_Module_6F26FEF5(arg0, var_s2);
             var_s2 += 1;
@@ -3897,7 +3897,7 @@ s32 func_0003A3D8(s32 **arg0, s32 **arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
     temp_v0_2 = sceHVNetfront_Module_896E55F6(arg0);
     temp_v0_2->unk4 = arg1;
     temp_v0 = func_00039C74((s32) temp_v0_2, arg2, arg3, arg4, arg5, arg6);
-    if ((temp_v0 & 1) && (M2C_FIELD(*arg1, s32 *, 8) == 1)) {
+    if ((temp_v0 & 1) && (((NfNetObj *)*arg1)->unk08.s == 1)) {
         temp_v0_3 = sceHVNetfront_Module_D091BFB4(arg1, 0);
         temp_v0_3->unk10 = (s32) (temp_v0_3->unk10 | 4);
         sceHVNetfront_Module_6F26FEF5(arg1, 0);
@@ -4008,12 +4008,12 @@ void sceHVNetfront_Module_77986A50(void) {
 INCLUDE_ASM("nonmatchings/netfront_0097D4", func_0003B3C0);
 
 void func_0003B4D8(s32 **arg0) {
-    M2C_FIELD(sceHVNetfront_Module_896E55F6(arg0), s32 *, 0xB0) = 1;
+    ((NfNetObj *)sceHVNetfront_Module_896E55F6(arg0))->unkB0 = 1;
     sceHVNetfront_Module_B29BE9CE(arg0);
 }
 
 void func_0003B50C(s32 **arg0) {
-    M2C_FIELD(sceHVNetfront_Module_896E55F6(arg0), s32 *, 0xB4) = 1;
+    ((NfNetObj *)sceHVNetfront_Module_896E55F6(arg0))->unkB4 = 1;
     sceHVNetfront_Module_B29BE9CE(arg0);
 }
 
@@ -4364,7 +4364,7 @@ s32 func_0003EB14(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_s1;
 
     temp_v0 = func_0003E484(arg3, &sp0);
-    if ((temp_v0 != 0) && (temp_a3 = M2C_FIELD(temp_v0, s32 *, 0), (temp_a3 != 0)) && (temp_v0_2 = M2C_FIELD(temp_v0, s32 *, 4), (temp_v0_2 != 0))) {
+    if ((temp_v0 != 0) && (temp_a3 = ((NfNetObj *)temp_v0)->unk00.s, (temp_a3 != 0)) && (temp_v0_2 = ((NfNetObj *)temp_v0)->unk04.s, (temp_v0_2 != 0))) {
         var_s1 = func_00019AAC(arg0, arg1, arg2, temp_a3, temp_v0_2);
         func_0003E510(arg3, sp0);
         func_0003E6D0(arg3);

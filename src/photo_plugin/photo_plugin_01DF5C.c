@@ -122,7 +122,7 @@ Class_00025040::~Class_00025040() {
 }
 
 s32 func_0001FCBC(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, (0x54 + LAYOUT_150_M8));
+    return ((PhotoVer150M8 *)arg0)->unk54;
 }
 
 s32 func_0001FCC4(void) {

@@ -587,28 +587,28 @@ INCLUDE_ASM("nonmatchings/vshmain_d2", func_00020578);
 
 void func_00011988(void *arg0) {
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, (0x90 + LAYOUT_150_P4)) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
-        M2C_FIELD(arg0, s32 *, (0x94 + LAYOUT_150_P4)) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
-        M2C_FIELD(arg0, s32 *, (0x98 + LAYOUT_150_P4)) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
-        M2C_FIELD(arg0, s32 *, (0x9C + LAYOUT_150_P4)) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
-        M2C_FIELD(arg0, s32 *, (0xA0 + LAYOUT_150_P4)) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B218)));
-        M2C_FIELD(arg0, s32 *, (0xA4 + LAYOUT_150_P4)) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
-        M2C_FIELD(arg0, s32 *, (0xA8 + LAYOUT_150_P4)) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
-        M2C_FIELD(arg0, s32 *, (0xAC + LAYOUT_150_P4)) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
-        M2C_FIELD(arg0, s32 *, (0xB0 + LAYOUT_150_P4)) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
-        M2C_FIELD(arg0, s32 *, (0xB4 + LAYOUT_150_P4)) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
-        M2C_FIELD(arg0, s32 *, (0xB8 + LAYOUT_150_P4)) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
-        M2C_FIELD(arg0, s32 *, (0xBC + LAYOUT_150_P4)) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
-        M2C_FIELD(arg0, s32 *, (0xC0 + LAYOUT_150_P4)) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
-        M2C_FIELD(arg0, s32 *, (0xC4 + LAYOUT_150_P4)) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
-        M2C_FIELD(arg0, s32 *, (0xC8 + LAYOUT_150_P4)) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
-        M2C_FIELD(arg0, s32 *, (0xCC + LAYOUT_150_P4)) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
-        M2C_FIELD(arg0, s32 *, (0xD0 + LAYOUT_150_P4)) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
-        M2C_FIELD(arg0, s32 *, (0xD4 + LAYOUT_150_P4)) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
-        M2C_FIELD(arg0, s32 *, (0xD8 + LAYOUT_150_P4)) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
-        M2C_FIELD(arg0, s32 *, (0xDC + LAYOUT_150_P4)) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
-        M2C_FIELD(arg0, s32 *, (0xE0 + LAYOUT_150_P4)) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
-        M2C_FIELD(arg0, s32 *, (0xE4 + LAYOUT_150_P4)) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        ((VshMainVer150 *)arg0)->unk90 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        ((VshMainVer150 *)arg0)->unk94 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        ((VshMainVer150 *)arg0)->unk98 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        ((VshMainVer150 *)arg0)->unk9C = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        ((VshMainVer150 *)arg0)->unkA0 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B218)));
+        ((VshMainVer150 *)arg0)->unkA4 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        ((VshMainVer150 *)arg0)->unkA8 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        ((VshMainVer150 *)arg0)->unkAC = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        ((VshMainVer150 *)arg0)->unkB0 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        ((VshMainVer150 *)arg0)->unkB4 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        ((VshMainVer150 *)arg0)->unkB8 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        ((VshMainVer150 *)arg0)->unkBC = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        ((VshMainVer150 *)arg0)->unkC0 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        ((VshMainVer150 *)arg0)->unkC4 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        ((VshMainVer150 *)arg0)->unkC8 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        ((VshMainVer150 *)arg0)->unkCC = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        ((VshMainVer150 *)arg0)->unkD0 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        ((VshMainVer150 *)arg0)->unkD4 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        ((VshMainVer150 *)arg0)->unkD8 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        ((VshMainVer150 *)arg0)->unkDC = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        ((VshMainVer150 *)arg0)->unkE0 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        ((VshMainVer150 *)arg0)->unkE4 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
     }
 }
 
@@ -733,7 +733,7 @@ s32 *func_00012094(s32 *arg0) {
     func_0000F360(arg0, 0);
     temp_v0 = ((void **) ((paf::View *) (D_000308BC))->paf::View::FindWidget((char const*) ((const char*) &D_00018CA0)));
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32 *, M2C_UNK), 0xAC)(temp_v0, arg0, 0);
+        (*(VshMainVt **)temp_v0)->fnAC(temp_v0, arg0, 0);
     }
     return arg0;
 }

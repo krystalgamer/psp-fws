@@ -156,8 +156,8 @@ s32 func_0007CB40(struct Unk_func_000753DC_0 *arg0) {
     var_s0 = temp_v0;
     temp_v0_2 = func_000608F4(temp_v0, "System");
     if (temp_v0_2 != NULL) {
-        if (M2C_FIELD(temp_v0_2, s32 *, 0) == 3) {
-            temp_v0_3 = M2C_FIELD(temp_v0_2, s32 *, 8);
+        if (((MmFlashObj *)temp_v0_2)->unk00 == 3) {
+            temp_v0_3 = ((MmFlashObj *)temp_v0_2)->unk08;
             var_s0 = (temp_v0_3 != 0) ? temp_v0_3 : var_s0;
         }
     }

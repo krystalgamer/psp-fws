@@ -12,7 +12,7 @@ inline Class_00025008::~Class_00025008() {
 }
 
 s32 func_0001CDD4(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, (0x40 + LAYOUT_150_M12));
+    return ((PhotoVer150M12 *)arg0)->unk40;
 }
 
 // symbol: func_00007000

@@ -4,6 +4,43 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct InetObj {
+    union { s32 s; void *p; } unk00;
+    union { s32 s; void *p; void **pp; } unk04;
+    union { s32 s; u16 h; void *p; } unk08;
+    union { s32 s; void *p; } unk0C;
+    union { s32 s; void *p; } unk10;
+    s32 unk14;
+    s32 unk18;
+    union { s32 s; u32 u; void *p; } unk1C;
+    union { s32 s; void *p; } unk20;
+    u8 pad24[0xC];
+    u16 unk30;
+    u16 pad32;
+    s32 unk34;
+    u8 pad38[4];
+    s16 unk3C;
+    u8 pad3E[0x26];
+    u16 unk64;
+    u8 pad66[0x1A];
+    s32 unk80;
+    u8 pad84[8];
+    u16 unk8C;
+    u8 pad8E[0x46];
+    s32 unkD4;
+    u8 padD8[0x58];
+    s32 unk130;
+    u8 pad134[0x54];
+    s32 unk188;
+    s32 unk18C;
+    u8 pad190[0xC4];
+    s32 unk254;
+    u8 pad258[0x18];
+    s32 unk270;
+    u8 pad274[0x248];
+    s32 unk4BC;
+} InetObj;
+
 /* NetBSD-derived (4.4BSD-Lite2 + NetBSD 1.3-1.5 socket layer) types, offsets checked in 1.00 */
 struct mbuf;
 struct socket;

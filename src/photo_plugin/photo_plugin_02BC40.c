@@ -132,7 +132,7 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00032C50);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CA60);
 
 s32 func_000176C0(void *arg0) {
-    return *M2C_FIELD(arg0, s32 **, 4);
+    return *((PhotoRawObj *)arg0)->unk04.sp;
 }
 
 u16 func_0002CA9C(struct Unk_func_0002CA9C_0 *arg0) {
@@ -327,16 +327,16 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A09C);
 Class_00025008_2::~Class_00025008_2() {
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(this, s32 *, 4);
+    temp_v1 = ((PhotoRawObj *)this)->unk04.s;
     if (temp_v1 == 0) {
 
     } else {
         operator delete[]((void *) (temp_v1));
     }
-    if (M2C_FIELD(this, s32 *, 8) == 0) {
+    if (((PhotoRawObj *)this)->unk08.s == 0) {
 
     } else {
-        operator delete[]((void *) (M2C_FIELD(this, s32 *, 8)));
+        operator delete[]((void *) (((PhotoRawObj *)this)->unk08.s));
     }
 }
 #endif
@@ -358,7 +358,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A244);
 
 #if FW_VERSION < 201
 void func_0001A2C0(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, (0x14 + LAYOUT_150_M4)) = arg1;
+    ((PhotoVer150M4 *)arg0)->unk14 = arg1;
 }
 #endif
 
@@ -422,7 +422,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00026158D0Ev);
 
 #if FW_VERSION < 201
 s32 func_0001A420(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, (0x24 + LAYOUT_150_M4)) == 2;
+    return ((PhotoVer150M4 *)arg0)->unk24 == 2;
 }
 #endif
 
@@ -563,16 +563,16 @@ void func_000182F8_v100(void *arg0) {
     s32 temp_s1;
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x50);
+    temp_v0 = ((PhotoRawObj *)arg0)->unk50;
     if (temp_v0 != 0) {
         ((paf::Image *) (temp_v0))->paf::Image::UnLoad();
-        temp_s1 = M2C_FIELD(arg0, s32 *, 0x50);
+        temp_s1 = ((PhotoRawObj *)arg0)->unk50;
         if (temp_s1 == 0) {
-            M2C_FIELD(arg0, s32 *, 0x50) = 0;
+            ((PhotoRawObj *)arg0)->unk50 = 0;
         } else {
             ((paf::Image *) (temp_s1))->paf::Image::~Image();
             operator delete((void *) (temp_s1));
-            M2C_FIELD(arg0, s32 *, 0x50) = 0;
+            ((PhotoRawObj *)arg0)->unk50 = 0;
         }
     }
 }
@@ -583,16 +583,16 @@ void func_0001A658(s32 arg0, s32 arg1, s32 arg2) {
     void *temp_v0;
 
     temp_v0 = ((void *) operator new((unsigned int) (0xC)));
-    M2C_FIELD(temp_v0, s32 *, 0) = arg0;
-    M2C_FIELD(temp_v0, s32 *, 4) = arg1;
-    M2C_FIELD(temp_v0, s32 *, 8) = arg2;
+    ((PhotoRawObj *)temp_v0)->unk00.s = arg0;
+    ((PhotoRawObj *)temp_v0)->unk04.s = arg1;
+    ((PhotoRawObj *)temp_v0)->unk08.s = arg2;
     Job_Start(0, func_0001AD18, temp_v0, -1, -1, (M2C_UNK *) &func_0001AD40);
 }
 #endif
 
 #if FW_VERSION < 150
 Quad func_0001A6C8(void *obj) {
-    if (M2C_FIELD(obj, u16 *, 0x2C) == 0) {
+    if (((PhotoRawU16 *)obj)->h2C == 0) {
         func_0001ADD0(obj, 0);
     }
     return *(Quad *) ((u8 *) obj + 0x2C);
@@ -707,17 +707,17 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AC08);
 
 #if FW_VERSION == 103
 void func_0001ACB0(void *obj) {
-    s32 n = M2C_FIELD(obj, s32 *, 0x3C);
+    s32 n = ((PhotoRawObj *)obj)->unk3C.s;
 
     if (n != 0) {
-        s32 c = M2C_FIELD(n, s32 *, 8);
+        s32 c = ((PhotoRawObj *)n)->unk08.s;
 
         if (c != 0) {
             func_0001E764((void *) c);
             operator delete((void *) c);
         }
         operator delete((void *) n);
-        M2C_FIELD(obj, s32 *, 0x3C) = 0;
+        ((PhotoRawObj *)obj)->unk3C.s = 0;
     }
 }
 #endif
@@ -782,7 +782,7 @@ void func_0001AEAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     } else {
         func_0001A814(arg1, arg2);
-        M2C_FIELD(arg1, s32 *, 0x24) = arg3;
+        ((PhotoRawObj *)arg1)->unk24 = arg3;
         func_00018B64(arg1);
     }
 }
@@ -794,7 +794,7 @@ void func_0001AEAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     } else {
         func_0001A814(arg1, arg2);
-        M2C_FIELD(arg1, s32 *, 0x20) = arg3;
+        ((PhotoRawObj *)arg1)->unk20 = arg3;
         func_0001AC08(arg1);
     }
 }
@@ -858,10 +858,10 @@ void func_00005100(struct Unk_func_00003DCC_0 *arg0) {
 
     func_0001B4C4((s32) arg0);
     func_0001B718((s32) arg0);
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x2C);
+    temp_v0 = ((PhotoRawObj *)arg0)->unk2C;
     if (temp_v0 != 0) {
         Job_Cancel2(0, temp_v0);
-        M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+        ((PhotoRawObj *)arg0)->unk2C = 0;
     }
 }
 
@@ -870,17 +870,17 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B3FC);
 
 #if FW_VERSION == 103
 void func_0001B4C4(s32 obj) {
-    s32 n = M2C_FIELD(obj, s32 *, 0x30);
+    s32 n = ((PhotoRawObj *)obj)->unk30.s;
 
     if (n != 0) {
-        s32 c = M2C_FIELD(n, s32 *, 8);
+        s32 c = ((PhotoRawObj *)n)->unk08.s;
 
         if (c != 0) {
             func_0001E674((void *) c);
             operator delete((void *) c);
         }
         operator delete((void *) n);
-        M2C_FIELD(obj, s32 *, 0x30) = 0;
+        ((PhotoRawObj *)obj)->unk30.s = 0;
     }
 }
 #endif
@@ -907,17 +907,17 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B678);
 
 #if FW_VERSION == 103
 void func_0001B718(s32 obj) {
-    s32 n = M2C_FIELD(obj, s32 *, 0x34);
+    s32 n = ((PhotoRawObj *)obj)->unk34.s;
 
     if (n != 0) {
-        s32 c = M2C_FIELD(n, s32 *, 8);
+        s32 c = ((PhotoRawObj *)n)->unk08.s;
 
         if (c != 0) {
             func_0001E6B4((void *) c);
             operator delete((void *) c);
         }
         operator delete((void *) n);
-        M2C_FIELD(obj, s32 *, 0x34) = 0;
+        ((PhotoRawObj *)obj)->unk34.s = 0;
     }
 }
 #endif
@@ -970,10 +970,10 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B680);
 void func_0001B8BC(void) {
     struct Unk_D_00031B84 *temp_s0;
 
-    if ((D_00031B84 == NULL) || (M2C_FIELD(D_00031B84, s32 *, 0x50) == 0)) {
+    if ((D_00031B84 == NULL) || (((PhotoRawObj *)D_00031B84)->unk50 == 0)) {
         func_0001BD20((s32) D_00031B84);
         temp_s0 = D_00031B84;
-        M2C_FIELD(temp_s0, s32 *, 0x50) = Job_Start(0, func_0001C92C, NULL, -1, -1, &func_0001C96C);
+        ((PhotoRawObj *)temp_s0)->unk50 = Job_Start(0, func_0001C92C, NULL, -1, -1, &func_0001C96C);
     }
 }
 
@@ -1120,7 +1120,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001CD50);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_0001CDD4(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, (0x40 + LAYOUT_150_M12));
+    return ((PhotoVer150M12 *)arg0)->unk40;
 }
 #endif
 
@@ -1146,9 +1146,9 @@ void func_0001CEE4(s32 arg0, s32 arg1, s32 arg2) {
     void *temp_v0;
 
     temp_v0 = ((void *) operator new((unsigned int) (0xC)));
-    M2C_FIELD(temp_v0, s32 *, 0) = arg0;
-    M2C_FIELD(temp_v0, s32 *, 4) = arg1;
-    M2C_FIELD(temp_v0, s32 *, 8) = arg2;
+    ((PhotoRawObj *)temp_v0)->unk00.s = arg0;
+    ((PhotoRawObj *)temp_v0)->unk04.s = arg1;
+    ((PhotoRawObj *)temp_v0)->unk08.s = arg2;
     Job_Start(0, func_0001CF54, temp_v0, -1, -1, (M2C_UNK *) &func_0001D000);
 }
 
@@ -1233,7 +1233,7 @@ s32 func_0001DC68(void *arg0) {
     s32 temp_s0;
     void **temp_a1;
 
-    temp_a1 = M2C_FIELD(arg0, void ***, 0x4C);
+    temp_a1 = ((PhotoRawObj *)arg0)->unk4C.pp;
     M2C_FIELD(*temp_a1, M2C_UNK (**)(void *, void **), 8)(&sp0, temp_a1);
     temp_s0 = func_0001A5EC((s32) arg0, (const char **) &sp0);
     ((Str_0000389C *) (&sp0))->~Str_0000389C();
@@ -1283,7 +1283,7 @@ s32 func_0001C054(void *arg0) {
     s32 temp_s0;
     void **temp_a1;
 
-    temp_a1 = M2C_FIELD(arg0, void ***, (0x54 + LAYOUT_103_M4));
+    temp_a1 = ((PhotoVer103M4 *)arg0)->unk54.pp;
     M2C_FIELD(*temp_a1, M2C_UNK (**)(void *, void **), 8)(&sp0, temp_a1);
     temp_s0 = func_0001A5EC((s32) arg0, (const char **) &sp0);
     ((Str_0000389C *) (&sp0))->~Str_0000389C();
@@ -1438,7 +1438,7 @@ VStrC func_0001CA60(const PhStrHolder *h) {
 void func_0001E674(void *arg0) {
     s32 temp_s0;
 
-    temp_s0 = M2C_FIELD(arg0, s32 *, 8);
+    temp_s0 = ((PhotoRawObj *)arg0)->unk08.s;
     if (temp_s0 == 0) {
 
     } else {
@@ -1450,7 +1450,7 @@ void func_0001E674(void *arg0) {
 void func_0001E6B4(void *arg0) {
     s32 temp_s0;
 
-    temp_s0 = M2C_FIELD(arg0, s32 *, 8);
+    temp_s0 = ((PhotoRawObj *)arg0)->unk08.s;
     if (temp_s0 == 0) {
 
     } else {
@@ -1464,11 +1464,11 @@ s32 func_0001E6F4(void) {
 }
 
 s32 func_0001E6FC(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, (0x40 + LAYOUT_150_M12)) + M2C_FIELD(arg0, s32 *, (0x50 + LAYOUT_150_M12));
+    return ((PhotoVer150M12 *)arg0)->unk40 + ((PhotoVer150M12 *)arg0)->unk50;
 }
 
 s32 func_0001E70C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, (0x50 + LAYOUT_150_M12));
+    return ((PhotoVer150M12 *)arg0)->unk50;
 }
 
 void func_0001E714(void) {
@@ -1490,7 +1490,7 @@ s32 func_0001E75C(void) {
 void func_0001E764(void *arg0) {
     s32 temp_s0;
 
-    temp_s0 = M2C_FIELD(arg0, s32 *, 8);
+    temp_s0 = ((PhotoRawObj *)arg0)->unk08.s;
     if (temp_s0 == 0) {
 
     } else {
@@ -1533,7 +1533,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001F038);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0001E814(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x4C);
+    return ((PhotoRawObj *)arg0)->unk4C.s;
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001E81C);
@@ -1638,7 +1638,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001D690);
 void func_0001D8DC(void **arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
 
-    temp_v0 = M2C_FIELD(M2C_FIELD(arg0, void **, (0x54 + LAYOUT_103_M4)), void ***, 0x14);
+    temp_v0 = (void **)((PhotoRawObj *)((PhotoVer103M4 *)arg0)->unk54.p)->unk14.p;
     if (temp_v0 != NULL) {
         M2C_FIELD(*temp_v0, M2C_UNK (**)(void **), 0xC)(temp_v0);
     } else {
@@ -1783,7 +1783,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001FCBC);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0001FCBC(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, (0x54 + LAYOUT_150_M8));
+    return ((PhotoVer150M8 *)arg0)->unk54;
 }
 #endif
 
@@ -1932,8 +1932,8 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_000250D0D2Ev);
 void _ZN14Class_000250D0D1Ev(void *arg0) {
     s32 temp_a1;
 
-    temp_a1 = M2C_FIELD(arg0, s32 *, 4);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000250D0;
+    temp_a1 = ((PhotoRawObj *)arg0)->unk04.s;
+    ((PhotoRawObj *)arg0)->unk00.u = &D_000250D0;
     if (temp_a1 == 0) {
 
     } else {
@@ -1944,8 +1944,8 @@ void _ZN14Class_000250D0D1Ev(void *arg0) {
 void _ZN14Class_000250D0D0Ev(void *arg0) {
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 4);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000250D0;
+    temp_v1 = ((PhotoRawObj *)arg0)->unk04.s;
+    ((PhotoRawObj *)arg0)->unk00.u = &D_000250D0;
     if (temp_v1 != 0) {
         operator delete[]((void *) (temp_v1));
     }
@@ -2285,34 +2285,34 @@ s32 func_0001A984(s32 arg0) {
 void func_00018B64(s32 obj) {
     PhCbNode *n;
 
-    for (n = M2C_FIELD(obj, PhCbNode **, 0x3C); n != NULL; n = n->next) {
+    for (n = (PhCbNode *)((PhotoRawObj *)obj)->unk3C.p; n != NULL; n = n->next) {
         if (n->cb != NULL) {
-            n->cb(M2C_FIELD(obj, s32 *, 0x24), n->arg);
+            n->cb(((PhotoRawObj *)obj)->unk24, n->arg);
         }
     }
     func_0001ACB0((void *) obj);
 }
 
 void func_0001ACB0(void *obj) {
-    s32 n = M2C_FIELD(obj, s32 *, 0x3C);
+    s32 n = ((PhotoRawObj *)obj)->unk3C.s;
 
     if (n != 0) {
-        s32 c = M2C_FIELD(n, s32 *, 8);
+        s32 c = ((PhotoRawObj *)n)->unk08.s;
 
         if (c != 0) {
             func_0001E764((void *) c);
             operator delete((void *) c);
         }
         operator delete((void *) n);
-        M2C_FIELD(obj, s32 *, 0x3C) = 0;
+        ((PhotoRawObj *)obj)->unk3C.s = 0;
     }
 }
 
 void func_00018C2C(void *arg0) {
     void **temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, void ***, 8);
-    M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32, s32), 0x34)(temp_v0, M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4));
+    temp_v0 = ((PhotoRawObj *)arg0)->unk08.pp;
+    M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32, s32), 0x34)(temp_v0, ((PhotoRawObj *)arg0)->unk00.s, ((PhotoRawObj *)arg0)->unk04.s);
 }
 
 void func_00018C60(s32 flag, PhListenerRec *rec, s32 x, s32 mode) {
@@ -2388,7 +2388,7 @@ void func_0001AEAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     } else {
         func_0001A814(arg1, arg2);
-        M2C_FIELD(arg1, s32 *, 0x24) = arg3;
+        ((PhotoRawObj *)arg1)->unk24 = arg3;
         func_00018B64(arg1);
     }
 }
@@ -2446,7 +2446,7 @@ void func_00005100(struct Unk_func_00003DCC_0 *arg0) {
 
     func_0001B4C4((s32) arg0);
     func_0001B718((s32) arg0);
-    j = M2C_FIELD(arg0, s32 *, 0x38);
+    j = ((PhotoRawObj *)arg0)->unk38;
     if (j != 0) {
         Job_Cancel2(0, j);
     }
@@ -2455,27 +2455,27 @@ void func_00005100(struct Unk_func_00003DCC_0 *arg0) {
 void func_000191E0(s32 obj) {
     PhCb3Node *n;
 
-    for (n = M2C_FIELD(obj, PhCb3Node **, 0x30); n != NULL; n = n->next) {
+    for (n = (PhCb3Node *)((PhotoRawObj *)obj)->unk30.p; n != NULL; n = n->next) {
         if (n->cb != NULL) {
             n->cb((void *) obj, ((PhTwoLists *) obj)->Count(), n->arg);
         }
     }
     func_0001B4C4(obj);
-    M2C_FIELD(obj, s32 *, 0x38) = 0;
+    ((PhotoRawObj *)obj)->unk38 = 0;
 }
 
 void func_0001B4C4(s32 obj) {
-    s32 n = M2C_FIELD(obj, s32 *, 0x30);
+    s32 n = ((PhotoRawObj *)obj)->unk30.s;
 
     if (n != 0) {
-        s32 c = M2C_FIELD(n, s32 *, 8);
+        s32 c = ((PhotoRawObj *)n)->unk08.s;
 
         if (c != 0) {
             func_0001E674((void *) c);
             operator delete((void *) c);
         }
         operator delete((void *) n);
-        M2C_FIELD(obj, s32 *, 0x30) = 0;
+        ((PhotoRawObj *)obj)->unk30.s = 0;
     }
 }
 
@@ -2520,27 +2520,27 @@ void PhAsyncLoader::LoadStage(void (*cb)(s32 arg), s32 arg) {
 void func_000193F8(s32 obj) {
     PhCb1Node *n;
 
-    for (n = M2C_FIELD(obj, PhCb1Node **, 0x34); n != NULL; n = n->next) {
+    for (n = (PhCb1Node *)((PhotoRawObj *)obj)->unk34.p; n != NULL; n = n->next) {
         if (n->cb != NULL) {
             n->cb(n->arg);
         }
     }
     func_0001B718(obj);
-    M2C_FIELD(obj, s32 *, 0x38) = 0;
+    ((PhotoRawObj *)obj)->unk38 = 0;
 }
 
 void func_0001B718(s32 obj) {
-    s32 n = M2C_FIELD(obj, s32 *, 0x34);
+    s32 n = ((PhotoRawObj *)obj)->unk34.s;
 
     if (n != 0) {
-        s32 c = M2C_FIELD(n, s32 *, 8);
+        s32 c = ((PhotoRawObj *)n)->unk08.s;
 
         if (c != 0) {
             func_0001E6B4((void *) c);
             operator delete((void *) c);
         }
         operator delete((void *) n);
-        M2C_FIELD(obj, s32 *, 0x34) = 0;
+        ((PhotoRawObj *)obj)->unk34.s = 0;
     }
 }
 

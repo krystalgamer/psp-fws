@@ -4,6 +4,32 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct AdhocQueueNode {
+    u8 pad0[8];
+    void *next;
+    void **prev;
+    u8 pad10[0x48];
+    s32 unk58;
+    s32 unk5C;
+} AdhocQueueNode;
+
+typedef struct AdhocQueueCtx {
+    u8 pad0[0x10];
+    void *head;
+    void **tail;
+    s32 unk18;
+    union { s32 s; struct { s16 lo; s16 hi; } h; } unk1C;
+    s16 unk20;
+    s16 unk22;
+    s16 unk24;
+    s16 unk26;
+    s16 unk28;
+    u8 pad2A[0x8E];
+    s32 unkB8;
+    u8 padBC[0x1C];
+    s32 unkD8;
+} AdhocQueueCtx;
+
 typedef struct {
     u32 size;
     u32 flag;

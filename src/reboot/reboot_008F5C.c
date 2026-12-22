@@ -422,37 +422,37 @@ s32 func_00008268(s32 arg0) {
     u32 buf[2];
     s32 ret;
 
-    if (M2C_FIELD(node, s32 *, 0x50) != 0) {
-        u = M2C_FIELD(node, UFatUnit **, 8);
+    if (((RebootFatNode *)node)->dirty != 0) {
+        u = (UFatUnit *)((RebootFatNode *)node)->owner;
         ret = func_000099D0(u);
         if (ret < 0)
             return ret;
-        if (M2C_FIELD(u, s32 *, 0x58) != 0) {
-            buf[0] = M2C_FIELD(u, u32 *, 0x5C);
-            buf[1] = M2C_FIELD(u, u32 *, 0x60);
-            func_00009638(u, (M2C_FIELD(u, s32 *, 0x58) << M2C_FIELD(u, s32 *, 0x24)) + 0x1E8, buf, 8);
+        if (((RebootFatUnit *)u)->fsInfoSec != 0) {
+            buf[0] = ((RebootFatUnit *)u)->freeClusters;
+            buf[1] = ((RebootFatUnit *)u)->nextFree;
+            func_00009638(u, (((RebootFatUnit *)u)->fsInfoSec << ((RebootFatUnit *)u)->shift) + 0x1E8, buf, 8);
         }
         ret = func_0000A2AC(node, -1);
         if (ret < 0)
             return ret;
     }
     if (node != NULL) {
-        owner = M2C_FIELD(node, void **, 8);
-        next = M2C_FIELD(node, void **, 0);
-        prev = M2C_FIELD(node, void ***, 4);
-        M2C_FIELD(owner, s32 *, 8) = (s32) (M2C_FIELD(owner, s32 *, 8) - 1);
+        owner = ((RebootFatNode *)node)->owner;
+        next = ((RebootFatNode *)node)->next;
+        prev = ((RebootFatNode *)node)->prev;
+        ((RebootFatUnit *)owner)->refCount = (s32) (((RebootFatUnit *)owner)->refCount - 1);
         if (next != NULL) {
-            M2C_FIELD(next, void ***, 4) = prev;
+            ((RebootFatNode *)next)->prev = prev;
         } else {
             D_00017348 = prev;
         }
-        prev2 = M2C_FIELD(node, void ***, 4);
+        prev2 = ((RebootFatNode *)node)->prev;
         if (prev2 != NULL) {
             *prev2 = next;
         } else {
             D_00017344 = next;
         }
-        M2C_FIELD(node, void **, 0) = (void *) D_0001734C;
+        ((RebootFatNode *)node)->next = (void *) D_0001734C;
         D_0001734C = node;
     }
     return 0;
@@ -2667,11 +2667,11 @@ void func_0000D9E0(void *arg0, s32 arg1, u8 *arg2) {
     u8 temp_a5;
     u8 temp_a6;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x18C);
-    memcpy(M2C_FIELD(arg0, u8 **, 0x1B8) + (arg1 * temp_v1), arg2, temp_v1);
+    temp_v1 = ((RebootPart *)arg0)->secSize;
+    memcpy(((RebootPart *)arg0)->buf + (arg1 * temp_v1), arg2, temp_v1);
     if (arg1 == 0) {
         temp_a5 = *arg2;
-        temp_a6 = *M2C_FIELD(arg0, u8 **, 0x1B8);
+        temp_a6 = *((RebootPart *)arg0)->buf;
         if (temp_a6 != temp_a5) {
             Kprintf("lflash.c:%s:buffer[0] = 0x%02x, data=0x%02x\n", "LFlashBlockBufferWritePage", temp_a6, temp_a5);
         }
@@ -3337,14 +3337,14 @@ INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00016A30);
 extern char D_00016A30[];
 
 s32 df_dclose(void *arg0) {
-    Kprintf(D_00016A30, "df_dclose", **M2C_FIELD(arg0, s32 ***, 8));
+    Kprintf(D_00016A30, "df_dclose", **((RebootPart *)arg0)->iob);
     return 0x8001B000;
 }
 
 extern char D_00016A30[];
 
 s32 df_dread(void *arg0) {
-    Kprintf(D_00016A30, "df_dread", **M2C_FIELD(arg0, s32 ***, 8));
+    Kprintf(D_00016A30, "df_dread", **((RebootPart *)arg0)->iob);
     return 0x8001B000;
 }
 

@@ -4456,28 +4456,28 @@ void ptpCloseChildren(SceNetAdhocPtpPcb *arg0) {
     void *temp_a1;
     void *var_s0;
 
-    var_s0 = M2C_FIELD(arg0, void **, 0x10);
+    var_s0 = ((AdhocQueueCtx *)arg0)->head;
     if (var_s0 != NULL) {
         do {
-            temp_a1 = M2C_FIELD(var_s0, void **, 8);
-            temp_s2 = M2C_FIELD(var_s0, s32 *, 0x58);
+            temp_a1 = ((AdhocQueueNode *)var_s0)->next;
+            temp_s2 = ((AdhocQueueNode *)var_s0)->unk58;
             if (temp_a1 != NULL) {
-                M2C_FIELD(temp_a1, void ***, 0xC) = (void **) M2C_FIELD(var_s0, void ***, 0xC);
+                ((AdhocQueueNode *)temp_a1)->prev = (void **) ((AdhocQueueNode *)var_s0)->prev;
             } else {
-                M2C_FIELD(arg0, void ***, 0x14) = (void **) M2C_FIELD(var_s0, void ***, 0xC);
+                ((AdhocQueueCtx *)arg0)->tail = (void **) ((AdhocQueueNode *)var_s0)->prev;
             }
-            *M2C_FIELD(var_s0, void ***, 0xC) = temp_a1;
-            M2C_FIELD(arg0, s32 *, 0xD8) = (s32) (M2C_FIELD(arg0, s32 *, 0xD8) - 1);
+            *((AdhocQueueNode *)var_s0)->prev = temp_a1;
+            ((AdhocQueueCtx *)arg0)->unkD8 = (s32) (((AdhocQueueCtx *)arg0)->unkD8 - 1);
             ptpDrop(var_s0);
             ptpCloseChildren(var_s0);
             ptpDetach(temp_s2);
             adhocDescFree((SceNetAdhocDesc *) temp_s2);
-            var_s0 = M2C_FIELD(arg0, void **, 0x10);
+            var_s0 = ((AdhocQueueCtx *)arg0)->head;
         } while (var_s0 != NULL);
     }
     sceNetMemset((u8 *)arg0 + 0x18, 0, 6);
     sceNetMemset((u8 *)arg0 + 0x1E, 0, 6);
-    M2C_FIELD(arg0, s16 *, 0x24) = 0;
+    ((AdhocQueueCtx *)arg0)->unk24 = 0;
     ptpFlushSockbufs(arg0);
 }
 #endif
@@ -4488,31 +4488,31 @@ void ptpCloseChildren(SceNetAdhocPtpPcb *arg0) {
     void *temp_a1;
     void *var_s0;
 
-    var_s0 = M2C_FIELD(arg0, void **, 0x10);
+    var_s0 = ((AdhocQueueCtx *)arg0)->head;
     if (var_s0 != NULL) {
         do {
-            temp_a1 = M2C_FIELD(var_s0, void **, 8);
-            temp_s2 = M2C_FIELD(var_s0, s32 *, 0x58);
+            temp_a1 = ((AdhocQueueNode *)var_s0)->next;
+            temp_s2 = ((AdhocQueueNode *)var_s0)->unk58;
             if (temp_a1 != NULL) {
-                M2C_FIELD(temp_a1, void ***, 0xC) = (void **) M2C_FIELD(var_s0, void ***, 0xC);
+                ((AdhocQueueNode *)temp_a1)->prev = (void **) ((AdhocQueueNode *)var_s0)->prev;
             } else {
-                M2C_FIELD(arg0, void ***, 0x14) = (void **) M2C_FIELD(var_s0, void ***, 0xC);
+                ((AdhocQueueCtx *)arg0)->tail = (void **) ((AdhocQueueNode *)var_s0)->prev;
             }
-            *M2C_FIELD(var_s0, void ***, 0xC) = temp_a1;
-            M2C_FIELD(arg0, s32 *, 0xD8) = (s32) (M2C_FIELD(arg0, s32 *, 0xD8) - 1);
+            *((AdhocQueueNode *)var_s0)->prev = temp_a1;
+            ((AdhocQueueCtx *)arg0)->unkD8 = (s32) (((AdhocQueueCtx *)arg0)->unkD8 - 1);
             ptpDrop(var_s0);
             ptpCloseChildren(var_s0);
             ptpDetach(temp_s2);
             adhocDescFree((SceNetAdhocDesc *) temp_s2);
-            var_s0 = M2C_FIELD(arg0, void **, 0x10);
+            var_s0 = ((AdhocQueueCtx *)arg0)->head;
         } while (var_s0 != NULL);
     }
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s16 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s16 *, 0x1E) = 0;
-    M2C_FIELD(arg0, s16 *, 0x20) = 0;
-    M2C_FIELD(arg0, s16 *, 0x22) = 0;
-    M2C_FIELD(arg0, s16 *, 0x24) = 0;
+    ((AdhocQueueCtx *)arg0)->unk18 = 0;
+    ((AdhocQueueCtx *)arg0)->unk1C.h.lo = 0;
+    ((AdhocQueueCtx *)arg0)->unk1C.h.hi = 0;
+    ((AdhocQueueCtx *)arg0)->unk20 = 0;
+    ((AdhocQueueCtx *)arg0)->unk22 = 0;
+    ((AdhocQueueCtx *)arg0)->unk24 = 0;
     ptpFlushSockbufs(arg0);
 }
 #endif
@@ -4523,31 +4523,31 @@ void ptpCloseChildren(SceNetAdhocPtpPcb *arg0) {
     void *temp_a1;
     void *var_s0;
 
-    var_s0 = M2C_FIELD(arg0, void **, 0x10);
+    var_s0 = ((AdhocQueueCtx *)arg0)->head;
     if (var_s0 != NULL) {
         do {
-            temp_a1 = M2C_FIELD(var_s0, void **, 8);
-            temp_s2 = M2C_FIELD(var_s0, s32 *, 0x5C);
+            temp_a1 = ((AdhocQueueNode *)var_s0)->next;
+            temp_s2 = ((AdhocQueueNode *)var_s0)->unk5C;
             if (temp_a1 != NULL) {
-                M2C_FIELD(temp_a1, void ***, 0xC) = (void **) M2C_FIELD(var_s0, void ***, 0xC);
+                ((AdhocQueueNode *)temp_a1)->prev = (void **) ((AdhocQueueNode *)var_s0)->prev;
             } else {
-                M2C_FIELD(arg0, void ***, 0x14) = (void **) M2C_FIELD(var_s0, void ***, 0xC);
+                ((AdhocQueueCtx *)arg0)->tail = (void **) ((AdhocQueueNode *)var_s0)->prev;
             }
-            *M2C_FIELD(var_s0, void ***, 0xC) = temp_a1;
-            M2C_FIELD(arg0, s32 *, 0xB8) = (s32) (M2C_FIELD(arg0, s32 *, 0xB8) - 1);
+            *((AdhocQueueNode *)var_s0)->prev = temp_a1;
+            ((AdhocQueueCtx *)arg0)->unkB8 = (s32) (((AdhocQueueCtx *)arg0)->unkB8 - 1);
             ptpDrop(var_s0);
             ptpCloseChildren(var_s0);
             ptpDetach(temp_s2);
             adhocDescFree((SceNetAdhocDesc *) temp_s2);
-            var_s0 = M2C_FIELD(arg0, void **, 0x10);
+            var_s0 = ((AdhocQueueCtx *)arg0)->head;
         } while (var_s0 != NULL);
     }
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s16 *, 0x20) = 0;
-    M2C_FIELD(arg0, s16 *, 0x22) = 0;
-    M2C_FIELD(arg0, s16 *, 0x24) = 0;
-    M2C_FIELD(arg0, s16 *, 0x26) = 0;
-    M2C_FIELD(arg0, s16 *, 0x28) = 0;
+    ((AdhocQueueCtx *)arg0)->unk1C.s = 0;
+    ((AdhocQueueCtx *)arg0)->unk20 = 0;
+    ((AdhocQueueCtx *)arg0)->unk22 = 0;
+    ((AdhocQueueCtx *)arg0)->unk24 = 0;
+    ((AdhocQueueCtx *)arg0)->unk26 = 0;
+    ((AdhocQueueCtx *)arg0)->unk28 = 0;
     ptpFlushSockbufs(arg0);
 }
 #endif
@@ -4621,28 +4621,28 @@ void func_00005708(SceNetAdhocPtpPcb *arg0) {
     void *temp_a1;
     void *var_s0;
 
-    var_s0 = M2C_FIELD(arg0, void **, 0x10);
+    var_s0 = ((AdhocQueueCtx *)arg0)->head;
     if (var_s0 != NULL) {
         do {
-            temp_a1 = M2C_FIELD(var_s0, void **, 8);
-            temp_s2 = M2C_FIELD(var_s0, s32 *, 0x58);
+            temp_a1 = ((AdhocQueueNode *)var_s0)->next;
+            temp_s2 = ((AdhocQueueNode *)var_s0)->unk58;
             if (temp_a1 != NULL) {
-                M2C_FIELD(temp_a1, void ***, 0xC) = (void **) M2C_FIELD(var_s0, void ***, 0xC);
+                ((AdhocQueueNode *)temp_a1)->prev = (void **) ((AdhocQueueNode *)var_s0)->prev;
             } else {
-                M2C_FIELD(arg0, void ***, 0x14) = (void **) M2C_FIELD(var_s0, void ***, 0xC);
+                ((AdhocQueueCtx *)arg0)->tail = (void **) ((AdhocQueueNode *)var_s0)->prev;
             }
-            *M2C_FIELD(var_s0, void ***, 0xC) = temp_a1;
-            M2C_FIELD(arg0, s32 *, 0xD8) = (s32) (M2C_FIELD(arg0, s32 *, 0xD8) - 1);
+            *((AdhocQueueNode *)var_s0)->prev = temp_a1;
+            ((AdhocQueueCtx *)arg0)->unkD8 = (s32) (((AdhocQueueCtx *)arg0)->unkD8 - 1);
             ptpDrop(var_s0);
             func_00005708(var_s0);
             ptpDetach(temp_s2);
             adhocDescFree((SceNetAdhocDesc *) temp_s2);
-            var_s0 = M2C_FIELD(arg0, void **, 0x10);
+            var_s0 = ((AdhocQueueCtx *)arg0)->head;
         } while (var_s0 != NULL);
     }
     sceNetMemset((u8 *)arg0 + 0x18, 0, 6);
     sceNetMemset((u8 *)arg0 + 0x1E, 0, 6);
-    M2C_FIELD(arg0, s16 *, 0x24) = 0;
+    ((AdhocQueueCtx *)arg0)->unk24 = 0;
     ptpFlushSockbufs(arg0);
 }
 #endif
