@@ -35,7 +35,7 @@ void func_0005913C(void) {
     func_0009ED0C(D_000E1EBC);
     D_000E1EBC = 0;
     if (D_000E1F00 != 0) {
-        func_000881D4(D_000E1F00);
+        func_000881D4((char *) D_000E1F00);
         D_000E1F00 = 0;
     }
     if (D_000E1F08 != 0) {

@@ -699,7 +699,6 @@ extern "C" s32 func_000A0198(Obj9FE0C *o, u16 id, Par9FE0C *p, s32 x, s32 y, s32
 INCLUDE_RODATA("nonmatchings/pafmini_100_9F2E4", D_00107E10);
 
 #endif
-#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_0009FE0C);

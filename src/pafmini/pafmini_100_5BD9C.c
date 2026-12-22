@@ -1204,8 +1204,8 @@ extern "C" s32 func_00046D58(Self_46D58 *self) {
 INCLUDE_ASM("nonmatchings/pafmini_100_5BD9C", func_00046D58);
 #endif
 
-void func_00047124(s32 arg0) {
-    func_000481B0(arg0 + 0xAC);
+void func_00047124(s32 arg0, void *arg1) {
+    func_000481B0(arg0 + 0xAC, arg1);
     func_0004540C((void *) arg0);
 }
 

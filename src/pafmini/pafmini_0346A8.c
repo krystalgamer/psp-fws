@@ -2174,7 +2174,7 @@ void func_0003E7F0(s32 arg0, s32 arg1, bool arg2) {
 
 #if FW_VERSION == 100
 void func_0003E80C(void*arg0, s32 arg1, float arg2) {
-    func_00055204((s32) arg0, arg1);
+    func_00055204((s32) arg0, arg1, arg2);
 }
 #else
 void func_0003E80C(void*arg0, s32 arg1, float arg2) {
