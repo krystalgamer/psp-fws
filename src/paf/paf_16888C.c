@@ -60,8 +60,8 @@ s32 func_0012137C(void *arg0) {
     s32 var_a1;
 
     var_a1 = 0x80615001;
-    if ((M2C_FIELD(arg0, s32 *, 0) & 0xF) == 0xF) {
-        var_a1 = M2C_FIELD(arg0, s32 *, (0xC + LAYOUT_200_P8));
+    if ((((struct PafPsmf *) arg0)->flags & 0xF) == 0xF) {
+        var_a1 = ((struct PafPsmf *) arg0)->unkC;
     }
     return var_a1;
 }

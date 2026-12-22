@@ -3943,7 +3943,7 @@ s32 func_0010042C(void *arg0, s32 arg1, s32 arg2) {
         sp10 = 0;
     } else {
         func_001056C4(spC + 0x130, arg1, arg2);
-        M2C_FIELD((spC + arg2), s8 *, 0x130) = 0;
+        ((struct PafStrBuf130 *) spC)->buf[arg2] = 0;
         sp10 = 1;
     }
     return sp10;

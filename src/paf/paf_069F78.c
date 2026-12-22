@@ -788,7 +788,7 @@ INCLUDE_ASM("nonmatchings/paf_069F78", func_00075C2C);
 void func_00075E24(s32 arg0, s32 arg1) {
     struct Unk_func_00075E24_temp_v0 *temp_v0;
 
-    temp_v0 = M2C_FIELD(((arg1 * 4) + arg0), void **, 0x40);
+    temp_v0 = ((struct PafTable40 *) arg0)->entries[arg1];
     if (temp_v0 != NULL) {
         temp_v0->unk80 = 0;
     }

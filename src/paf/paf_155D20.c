@@ -50,9 +50,9 @@ s32 func_00156A94(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_a5;
 
     var_a5 = 0;
-    if ((arg0 != NULL) && (arg2 < M2C_FIELD(arg0, s32 *, 0x3C))) {
-        temp_v0 = M2C_FIELD(arg0, s32 *, 8);
-        var_a5 = func_00157718(M2C_FIELD(((arg2 * 4) + arg0), s32 *, 0x1C), (temp_v0 != 0) ? temp_v0 : arg1, (s32) arg0, arg3);
+    if ((arg0 != NULL) && (arg2 < ((struct PafGmoAnim *) arg0)->count)) {
+        temp_v0 = ((struct PafGmoAnim *) arg0)->unk8;
+        var_a5 = func_00157718(((struct PafGmoAnim *) arg0)->items[arg2], (temp_v0 != 0) ? temp_v0 : arg1, (s32) arg0, arg3);
     }
     return var_a5;
 }
@@ -558,7 +558,7 @@ s32 func_0015B334(s32 arg0) {
 
     var_v0 = 0;
     if (arg0 != 0) {
-        var_v0 = ((u32) M2C_FIELD(arg0, u32 *, 4) >> 4) & 1;
+        var_v0 = (((struct PafGmoAnim *) arg0)->flags >> 4) & 1;
     }
     return var_v0;
 }

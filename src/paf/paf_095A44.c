@@ -30,7 +30,7 @@ INCLUDE_ASM("nonmatchings/paf_095A44", func_000913F0);
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 void func_0004EC24(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x90) = 0;
+    ((struct PafCtx90 *) arg0)->unk90 = 0;
     func_00095B3C((s32) arg0);
 }
 
@@ -87,7 +87,7 @@ INCLUDE_ASM("nonmatchings/paf_095A44", func_0005007C);
 INCLUDE_ASM("nonmatchings/paf_095A44", func_000501BC);
 
 void func_0005023C(void *arg0, s32 *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    func_00095A84(*arg1, arg2, arg3, 0, arg4, M2C_FIELD(arg0, s32 *, 0x6C));
+    func_00095A84(*arg1, arg2, arg3, 0, arg4, ((struct PafCtx90 *) arg0)->unk6C);
 }
 
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0005026C);

@@ -4758,6 +4758,81 @@ struct PafState12 {
     s8 unk11;
 };
 
+struct PafPsmf {
+    s32 flags;
+    u8 pad4[0x8 + LAYOUT_200_P8];
+    s32 unkC;
+    s32 unk10;
+    u8 *hdr;
+    u8 *ep;
+    u8 *stream;
+    u8 *avc;
+};
+
+struct PafGmoAttach {
+    void *next;
+    void **owner;
+};
+
+struct PafGmoChunk {
+    u16 type;
+    u16 unk2;
+    s32 size;
+};
+
+struct PafGeBuf {
+    void *base;
+    void *curr;
+};
+
+struct PafGmoAnim {
+    s32 unk0;
+    u32 flags;
+    s32 unk8;
+    u8 padC[0x10];
+    s32 items[8];
+    s32 count;
+};
+
+struct PafCallback10 {
+    s32 unk0;
+    M2C_UNK (*fn4)(s32, s32, s32);
+    M2C_UNK (*fn8)(s32, s32, s32);
+    s32 ctx;
+};
+
+struct PafFn154 {
+    u8 pad0[0x154];
+    M2C_UNK (*fn154)();
+};
+
+struct PafCtx90 {
+    u8 pad0[0x6C];
+    s32 unk6C;
+    u8 pad70[0x20];
+    s32 unk90;
+};
+
+struct PafObj408 {
+    u8 pad0[0x408];
+    s32 unk408;
+};
+
+struct PafTable40 {
+    u8 pad0[0x40];
+    void *entries[16];
+};
+
+struct PafStrBuf130 {
+    u8 pad0[0x130];
+    s8 buf[1];
+};
+
+struct PafPairS32 {
+    s32 x;
+    s32 y;
+};
+
 struct PafWidgetVtCC {
     u8 pad0[0xCC];
     M2C_UNK (*vCC)(struct Unk_scePaf_44EB8C62_0 *, s32);
