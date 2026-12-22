@@ -5538,8 +5538,7 @@ extern "C" void func_000218DC(s32 vv, s32 cap) {
 struct VArrE219F4 { s32 v; ~VArrE219F4() {} };
 struct VArr219F4 { VArrE219F4 *data; s32 count; s32 capacity; };
 
-void func_000219F4(void *arg0, s32 n) {
-    VArr219F4 *a = (VArr219F4 *) arg0;
+void func_000219F4(VArr219F4 *a, s32 n) {
     if (a->data == 0) {
         a->data = (VArrE219F4 *) func_0002767C(n * 4);
         a->capacity = n;

@@ -25,13 +25,12 @@ struct PhText100_494B8 {
     u32 flags184;
 };
 
-extern "C" void func_000494B8(void *arg0, s32 a1) {
-    PhText100_494B8 *self = (PhText100_494B8 *) arg0;
-    for (u32 i = 0; i < self->count; i++) {
-        Deque16C_494B8 *deq = &self->deq;
+extern "C" void func_000494B8(PhText100_494B8 *text, s32 a1) {
+    for (u32 i = 0; i < text->count; i++) {
+        Deque16C_494B8 *deq = &text->deq;
         ((s32 (*)(void *, s32)) func_00050290)(&deq->chunks[(s32) i >> 3][i & 7], a1);
     }
-    self->flags184 |= 0x8001;
+    text->flags184 |= 0x8001;
 }
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_494B8", D_000D77D0);

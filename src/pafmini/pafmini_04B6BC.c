@@ -268,7 +268,7 @@ extern "C" void func_00062BC4(void *self_, u32 arg1, u32 arg2, s32 arg3) {
     Obj_62BC4 *self = (Obj_62BC4 *)self_;
     D_0010FA54 = 0;
     if (self->b142 != 0) {
-        func_000494B8(self, 0);
+        func_000494B8((PhText100_494B8 *)self, 0);
     } else {
         s32 i = self->f144;
         while (i-- > 0) {

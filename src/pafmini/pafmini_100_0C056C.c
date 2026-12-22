@@ -5,9 +5,7 @@
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
-void func_000C056C(s32 arg0, s32 size, s32 arg2, s32 left, s32 right) {
-    char *base = (char *)arg0;
-    s32 (*cmp)(const void *, const void *) = (s32 (*)(const void *, const void *))arg2;
+void func_000C056C(char *base, s32 size, s32 (*cmp)(const void *, const void *), s32 left, s32 right) {
     void *pivot;
     void *tmp;
     tmp = __builtin_alloca(size);
@@ -26,15 +24,15 @@ void func_000C056C(s32 arg0, s32 size, s32 arg2, s32 left, s32 right) {
             j--;
         }
     } while (i <= j);
-    if (left < j) func_000C056C(arg0, size, arg2, left, j);
-    if (i < right) func_000C056C(arg0, size, arg2, i, right);
+    if (left < j) func_000C056C(base, size, cmp, left, j);
+    if (i < right) func_000C056C(base, size, cmp, i, right);
 }
 
 void sce_paf_private_qsort(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if ((((arg0 == 0) | (arg3 == 0)) != 0) || (((arg1 == 0) | (arg2 == 0)) != 0)) {
 
     } else {
-        func_000C056C(arg0, arg2, arg3, 0, arg1 - 1);
+        func_000C056C((char *)arg0, arg2, (s32 (*)(const void *, const void *))arg3, 0, arg1 - 1);
     }
 }
 

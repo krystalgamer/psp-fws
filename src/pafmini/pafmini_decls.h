@@ -6478,8 +6478,10 @@ void func_0001A8C8(M2C_UNK **arg0);
 void func_0001A8F0(M2C_UNK **arg0);
 void func_0001A918(M2C_UNK **arg0);
 #if FW_VERSION == 100
-void func_0001A9C8(void *arg0, const void *arg1, long arg2);
-void func_0001A9F8(void *arg0, const void *arg1, long arg2);
+struct C1A9C8;
+struct S1A9C8;
+void func_0001A9C8(struct C1A9C8 *t, const struct S1A9C8 *s, long arg2);
+void func_0001A9F8(struct C1A9C8 *t, const struct S1A9C8 *s, long arg2);
 #else
 void func_0001A9C8(M2C_UNK **arg0);
 void func_0001A9F8(M2C_UNK **arg0);
@@ -6614,7 +6616,12 @@ void func_000217CC(s32, s32);
 void func_00021804(void *arg0, s32 arg1);
 void func_000218C4(void *arg0, s32 arg1);
 void func_000218DC(s32, s32);
+#if FW_VERSION == 100
+struct VArr219F4;
+void func_000219F4(struct VArr219F4 *, s32);
+#else
 void func_000219F4(void *, s32);
+#endif
 #if FW_VERSION == 100
 void func_00021AB8(void *);
 #else
@@ -6874,8 +6881,9 @@ void func_0003F904(void);
 void func_0003F924(void);
 s32 func_0003FC2C(s32 arg0, s32 arg1);
 void func_0003FC48(void *arg0, void *arg1);
+struct PafObjVec;
 #if FW_VERSION == 100
-s32 func_0003FE8C(s32);
+s32 func_0003FE8C(struct PafObjVec *);
 #endif
 void func_0003FEF8(struct Unk_func_0003FEF8_0 *arg0);
 #if FW_VERSION == 100
@@ -6970,7 +6978,7 @@ M2C_UNK func_00043008(...);
 #endif
 int func_00043550(void *, int, void *, void *);
 #ifdef __cplusplus
-int func_00043DB4(void *, int, paf::PhTimer *, void *, void *);
+int func_00043DB4(paf::PhHandler *, int, paf::PhTimer *, void *, void *);
 #endif
 void func_000442D8(void *arg0);
 void func_000442F8(void *arg0);
@@ -7023,7 +7031,12 @@ s32 func_00048B34(s32, s32);
 void func_00048DE8(struct Unk_func_00048DE8_0 *arg0);
 void func_00048DF8(struct Unk_func_00048DF8_0 *arg0, s32 arg1);
 s32 func_0004922C(s32, s32);
+#if FW_VERSION == 100
+struct PhText100_494B8;
+void func_000494B8(struct PhText100_494B8 *, int);
+#else
 void func_000494B8(void *, int);
+#endif
 void func_00049968(void *);
 #if FW_VERSION == 100
 #if !defined(PAFMINI_00049D40_OWN)
@@ -7102,7 +7115,12 @@ void func_0004D3B4(struct Unk_func_0004D3B4_0 *arg0, s32 arg1);
 void func_0004D3C4(struct Unk_func_0004D3C4_0 *arg0, s32 arg1);
 void func_0004D5E8(void *);
 #ifdef __cplusplus
+struct PafVec;
+#if FW_VERSION == 100
+void func_0004D604(struct PafVec *);
+#else
 void func_0004D604(void *);
+#endif
 #endif
 s32 func_0004E9AC(s32, s32, s32, s32, s32, s32);
 void func_0004F2C4(void *arg0, s8 *arg1);
@@ -7404,7 +7422,12 @@ s32 func_00064000(s32 arg0, s32 arg1);
 s32 func_0006402C(void);
 s32 func_00064054(s32 arg0);
 void func_00064074(VecHeader *arg0);
+#if FW_VERSION == 100
+struct FreeArr_64094;
+void func_00064100(struct FreeArr_64094 *);
+#else
 void func_00064100(void *);
+#endif
 void func_00064084(VecHeader *arg0);
 void func_000645FC(void *);
 s32 func_00065238(s32, s32);
@@ -7626,8 +7649,9 @@ s32 func_00073454(s32);
 #endif
 #endif
 void func_00073494(VecHeader *arg0);
-#if FW_VERSION == 100
-void func_00073A14(s32, M2C_UNK);
+#if FW_VERSION == 100 && defined(__cplusplus)
+struct ADE34;
+void func_00073A14(struct ADE34 *, vec4 *);
 #else
 M2C_UNK func_00073A14(s32, M2C_UNK);
 #endif
@@ -8096,7 +8120,12 @@ void func_0008EBF0(s32 arg0, s32 arg1, bool* arg2);
 #endif
 s32 func_0008ED14(void);
 void func_0008EE64(s32 arg0);
+struct Surf8F7F0;
+#if FW_VERSION == 100
+int func_0008F7F0(struct Surf8F7F0 *, int);
+#else
 int func_0008F7F0(void *, int);
+#endif
 #if FW_VERSION < 282
 s32 func_0008F824(struct PafSurfaceObj *arg0);
 #else
@@ -8125,7 +8154,13 @@ void func_00091710(void);
 void func_00091730(void);
 void func_00091810(struct Unk_func_00091810_0 *arg0);
 void func_0009182C(struct Unk_func_0009182C_0 *arg0);
+#if FW_VERSION == 100
+struct Pool_91848;
+struct Node_91848;
+s32 func_00091848(struct Pool_91848 *, struct Node_91848 *, void *);
+#else
 s32 func_00091848(s32, s32, s32);
+#endif
 s32 func_000918E4(s32, s32, s32);
 s32 func_00091CF8(u32 arg0);
 #ifdef __cplusplus
@@ -8748,7 +8783,7 @@ s32 func_000C02C8(s16 a);
 #endif
 void func_000C043C(struct Unk_func_000C043C_0 *arg0);
 #if FW_VERSION == 100
-void func_000C056C(s32, s32, s32, s32, s32);
+void func_000C056C(char *, s32, s32 (*)(const void *, const void *), s32, s32);
 #else
 s32 func_000C056C(s32, s32, s32, s32, s32);
 #endif

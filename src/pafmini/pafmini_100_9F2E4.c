@@ -3764,7 +3764,7 @@ void func_0008E024(void *arg0, void *arg1) {
 
 #if FW_VERSION >= 150
 void func_0008E040(s32 arg0, s32 arg1) {
-    func_00091848((s32) &D_000E20E8, arg0, arg1);
+    func_00091848((Pool_91848 *) &D_000E20E8, (Node_91848 *) arg0, (void *) arg1);
     D_000E20C8 = 1;
 }
 #endif
@@ -3905,7 +3905,7 @@ int paf::Surface::Lock() {
 
     if (*((u8 *) this + 0x54) == 0) {
         *((u8 *) this + 0x54) = 1;
-        return func_0008F7F0(this, 0);
+        return func_0008F7F0((Surf8F7F0 *)this, 0);
     }
     return 0;
 }

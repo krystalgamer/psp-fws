@@ -297,7 +297,7 @@ extern "C" s32 func_00072450(Obj72450 *a0) {
 void func_000724F8(s32 arg0, M2C_UNK arg1) {
     ((paf::PhSPrim *) (arg0 + 0x30))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
     ((paf::PhSPrim *) (arg0 + 0xF0))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
-    func_00073A14(arg0, arg1);
+    func_00073A14((ADE34 *)arg0, (vec4 *)arg1);
 }
 
 #if FW_VERSION == 100
@@ -938,9 +938,7 @@ struct ODE34 { VDE34 *vt; };
 struct PDE34 { WDE34 *vt; };
 struct ADE34 { char p[0x1c]; unsigned char *x1c; PDE34 *x20; ODE34 *x24; };
 
-void func_00073A14(s32 arg0, M2C_UNK arg1) {
-    ADE34 *a = (ADE34 *) arg0;
-    vec4 *v = (vec4 *) arg1;
+void func_00073A14(ADE34 *a, vec4 *v) {
     a->x24->vt->f(a->x24, 0x12, v);
     if (a->x20) a->x20->vt->f(a->x20, 0x12, v);
     if (a->x1c) ((int (*)(unsigned char *, int, vec4 *)) func_0004A290)(a->x1c, 0x12, v);

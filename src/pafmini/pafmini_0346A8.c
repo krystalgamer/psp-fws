@@ -3175,8 +3175,7 @@ struct PafObjVec {
     s32 cnt;
 };
 
-s32 func_0003FE8C(s32 arg0) {
-    PafObjVec *v = (PafObjVec *)arg0;
+s32 func_0003FE8C(PafObjVec *v) {
     PafObj *d = v->data;
     if (d) {
         s32 i = v->cnt - 1;
@@ -3223,7 +3222,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003FF48);
 
 #if FW_VERSION == 100
 Class_000D75C0::~Class_000D75C0() {
-    func_0003FE8C((s32) ((u8 *) (u8 *) this + 4));
+    func_0003FE8C((PafObjVec *) ((u8 *) this + 4));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003FF70);
