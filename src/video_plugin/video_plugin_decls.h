@@ -1204,6 +1204,12 @@ public:
 /* vtable _ZTV14Class_00043F98 is data (vptr = label - 8 + 8) */
 class Class_00043F98 {
 public:
+    s32 unk4;
+    void *vptr8;
+    s32 evfId;
+    char *buf;
+    s32 unk14;
+    s32 count;
     virtual ~Class_00043F98();
 };
 #endif
@@ -1834,6 +1840,29 @@ public:
 #else
 #define PAF_BASE_SIZE 0x3C
 #endif
+
+typedef struct VideoCmdMsg {
+    s32 unk0;
+    u8 unk4;
+    u8 pad5;
+    u8 unk6;
+    u8 pad7;
+    s32 unk8;
+    u8 unkC;
+    u8 unkD;
+} VideoCmdMsg;
+
+typedef struct VideoThumbWidget {
+    u8 pad0[0x330];
+    s32 unk330;
+    u8 pad334[4];
+    u8 unk338;
+    u8 pad339[3];
+    s32 unk33C;
+    s8 unk340;
+    u8 pad341[3];
+    s32 unk344;
+} VideoThumbWidget;
 
 typedef struct MnvTitleInfo {
     const u8 *data;
@@ -3281,14 +3310,14 @@ void *func_000097A4(void **arg0);
 void func_000098C8(void);
 void func_00009C0C(s32 **arg0);
 void func_00009C5C(s32 **arg0);
-void func_00009E84(void *arg0, s32 arg1);
-void func_00009E8C(void *arg0, s32 arg1);
+void func_00009E84(VideoThumbWidget *arg0, s32 arg1);
+void func_00009E8C(VideoThumbWidget *arg0, s32 arg1);
 #if FW_VERSION == 100
 void func_00009EA4(void *, u32, u32, u32);
 #else
 s32 func_00009EA4(s32);
 #endif
-s32 func_0000A21C(void *arg0);
+s32 func_0000A21C(VideoThumbWidget *arg0);
 void func_0000A340(s32 **arg0);
 void func_0000A350(s32 **arg0);
 s32 func_0000A3A4(void);
@@ -3309,7 +3338,7 @@ void func_0000B73C(void);
 void func_0000B744(s32);
 void func_0000B7E0(s32 arg0);
 void func_0000B7FC(s32 arg0);
-void func_0000B8D0(void *arg0, s32 arg1);
+void func_0000B8D0(VideoThumbWidget *arg0, s32 arg1);
 void func_0000BD50(paf::PhWidget * arg0, VideoStateObj *arg1);
 s32 func_0000BDA0(s32);
 void func_0000BDFC(s32 arg0, s32 arg1);
@@ -3642,16 +3671,16 @@ s32 func_0001A0B8(s32, s32);
 void func_0001A514(s32 *a, s32 *b);
 void func_0001A520(s32 *arg0, s32 *arg1);
 #if FW_VERSION == 100
-s32 func_0001AECC(s32 *arg0, void *arg1);
-s32 func_0001AEF0(void * arg0, VideoStateObj *arg1);
+s32 func_0001AECC(s32 *arg0, VideoStateObj *arg1);
+s32 func_0001AEF0(VideoCmdMsg *arg0, VideoStateObj *arg1);
 s32 func_0001AF18(void *arg0, void *arg1);
-s32 func_0001AF38(s32 arg0, void *arg1);
-s32 func_0001AFC4(s32 arg0, void *arg1);
+s32 func_0001AF38(s32 arg0, VideoStateObj *arg1);
+s32 func_0001AFC4(s32 arg0, VideoStateObj *arg1);
 #else
-void func_0001AECC(s32 *arg0, void *arg1);
-void func_0001AEF0(void * arg0, VideoStateObj *arg1);
-void func_0001AF38(s32 arg0, void *arg1);
-void func_0001AFC4(s32 arg0, void *arg1);
+void func_0001AECC(VideoCmdMsg *arg0, VideoStateObj *arg1);
+void func_0001AEF0(VideoCmdMsg *arg0, VideoStateObj *arg1);
+void func_0001AF38(s32 arg0, VideoStateObj *arg1);
+void func_0001AFC4(s32 arg0, VideoStateObj *arg1);
 #endif
 void func_0001CA60(s32 arg0);
 void func_0001CA7C(s32 arg0);

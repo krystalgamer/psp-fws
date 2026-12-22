@@ -3493,19 +3493,19 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EED8);
 #endif
 
 Class_00045238::Class_00045238() {
-    func_0002C948((s32*) ((u8 *) this + 4));
-    func_0002CA10(M2C_FIELD(this, s32 *, 4), 0U);
+    func_0002C948(&this->evfId);
+    func_0002CA10(this->evfId, 0U);
 
 }
 
 Class_00045238::Class_00045238(void *arg1) {
-    func_0002C998((s32*) ((u8 *) this + 4), arg1);
-    func_0002CA10(M2C_FIELD(this, s32 *, 4), 0U);
+    func_0002C998(&this->evfId, arg1);
+    func_0002CA10(this->evfId, 0U);
 
 }
 
 Class_00045238::~Class_00045238() {
-    func_0002C9E4(M2C_FIELD(this, s32 *, 4));
+    func_0002C9E4(this->evfId);
 }
 
 s32 func_0003F0D0(s32 *a0, s32 a1, s32 a2, s32 a3) {

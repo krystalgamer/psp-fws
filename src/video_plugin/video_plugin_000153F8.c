@@ -1348,19 +1348,19 @@ void func_00017928(s32 arg0) {
 
 s32 func_0001793C(s32 arg0, s32 arg1, s32 arg2) {
     sce_paf_private_strncpy(arg1, arg0 + 0x44, arg2 - 1);
-    M2C_FIELD((arg1 + arg2), s8 *, -1) = 0;
+    ((s8 *) arg1)[arg2 - 1] = 0;
     return 0;
 }
 
 s32 func_00017988(s32 arg0, s32 arg1, s32 arg2) {
     sce_paf_private_strncpy(arg1, arg0 + 0x48, arg2 - 1);
-    M2C_FIELD((arg1 + arg2), s8 *, -1) = 0;
+    ((s8 *) arg1)[arg2 - 1] = 0;
     return 0;
 }
 
 s32 func_000179D4(s32 arg0, s32 arg1, s32 arg2) {
     sce_paf_private_strncpy(arg1, arg0 + 0x4C, arg2 - 1);
-    M2C_FIELD((arg1 + arg2), s8 *, -1) = 0;
+    ((s8 *) arg1)[arg2 - 1] = 0;
     return 0;
 }
 
@@ -2715,12 +2715,12 @@ extern "C" s32 func_0001AE4C(void *tt, void *bb) { T1A *t = (T1A *)tt; B1A *b = 
     return func_00017B14(b->m28, t->m0, t->m4, t->m8, t->mC, t->s);
 }
 
-s32 func_0001AECC(s32 *arg0, void *arg1) {
-    return func_00017C0C(M2C_FIELD(arg1, s32 **, 0x28), *arg0);
+s32 func_0001AECC(s32 *arg0, VideoStateObj *arg1) {
+    return func_00017C0C((s32 *) arg1->unk28, *arg0);
 }
 
-s32 func_0001AEF0(void * arg0, VideoStateObj *arg1) {
-    return func_00017C44(arg1->unk28, M2C_FIELD(arg0, s32 *, 0), (s32) M2C_FIELD(arg0, u8 *, 4));
+s32 func_0001AEF0(VideoCmdMsg *arg0, VideoStateObj *arg1) {
+    return func_00017C44(arg1->unk28, arg0->unk0, (s32) arg0->unk4);
 }
 
 extern "C" s32 func_0001AF18(void *a0, void *a1) {
@@ -2728,16 +2728,16 @@ extern "C" s32 func_0001AF18(void *a0, void *a1) {
     return func_00017B94(obj->unk28);
 }
 
-s32 func_0001AF38(s32 arg0, void *arg1) {
-    return func_00017BD0(M2C_FIELD(arg1, s32 **, 0x28), 1);
+s32 func_0001AF38(s32 arg0, VideoStateObj *arg1) {
+    return func_00017BD0((s32 *) arg1->unk28, 1);
 }
 
 extern "C" s32 func_0001AF58(void *arg0, void *arg1) {
     return func_00017C80(*(s32 *) ((u8 *) arg1 + 0x28), *(Msg28 *) arg0);
 }
 
-s32 func_0001AFC4(s32 arg0, void *arg1) {
-    return func_00017CFC(M2C_FIELD(arg1, s32 **, 0x28), arg0);
+s32 func_0001AFC4(s32 arg0, VideoStateObj *arg1) {
+    return func_00017CFC((s32 *) arg1->unk28, arg0);
 }
 
 #if FW_VERSION == 100

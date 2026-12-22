@@ -10,11 +10,11 @@
 
 #if FW_VERSION == 100
 Class_00043F98::~Class_00043F98() {
-    if (M2C_FIELD(this, char **, 0x10)) {
-        delete[] M2C_FIELD(this, char **, 0x10);
+    if (this->buf) {
+        delete[] this->buf;
     }
     ((Class_00044158 *) ((s32) ((u8 *) this + 0x1C)))->Class_00044158::~Class_00044158();
-    M2C_FIELD(this, void **, 8) = (void *) &D_00043FA8;
-    func_0002C9E4(M2C_FIELD(this, s32 *, 0xC));
+    this->vptr8 = (void *) &D_00043FA8;
+    func_0002C9E4(this->evfId);
 }
 #endif
