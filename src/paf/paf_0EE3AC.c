@@ -265,53 +265,23 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", _ZN3paf7PhSceneC1EPNS_8PhWidgetEPNS_8PhAp
 #endif
 
 #if FW_VERSION == 100
-extern char D_0019AF58[];
 extern "C" s32 func_000C3E50(void *);
-extern "C" void hWD2(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
-extern "C" void func_00092A18(char *p);
-void func_00092A18(char *p) {
-    *(void **)p = D_0019AF58;
-    func_000C3E50(p);
-    if (__builtin_expect(*(s32 *)(p + 0x1CC) != 0, 0)) ((void(*)(char *))func_000C3C00)(p);
-    ((void(*)(char *))func_000EF260)(p + 0x550);
-    hWD2(p);
+class Class_0019AF58 : public paf::PhWidget {
+public:
+    virtual ~Class_0019AF58();
+};
+Class_0019AF58::~Class_0019AF58() {
+    func_000C3E50(this);
+    if (__builtin_expect(*(s32 *)((char *)this + 0x1CC) != 0, 0)) {
+        ((void(*)(char *))func_000C3C00)((char *)this);
+    }
+    ((void(*)(char *))func_000EF260)((char *)this + 0x550);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_00092A18);
-#endif
 
-#if FW_VERSION == 100
-
-extern "C" void func_000EED10(void *arg0);
-void func_000EED10(void *arg0) {
-    extern M2C_UNK D_0019AF58;
-    ((struct PafScrollLayout *) arg0)->vptr = &D_0019AF58;
-    func_000C3E50(arg0);
-    if (((struct PafScrollLayout *) arg0)->unk1CC != 0) {
-        ((s32(*)(...))func_000C3C00)(arg0);
-    }
-    ((s32(*)(...))func_000EF260)((s32) (arg0 + 0x550));
-    _ZN3paf8PhWidgetD2Ev(arg0);
-}
-#else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EED10);
-#endif
 
-#if FW_VERSION == 100
-
-extern "C" void func_000EED6C(void *arg0);
-void func_000EED6C(void *arg0) {
-    extern M2C_UNK D_0019AF58;
-    ((struct PafScrollLayout *) arg0)->vptr = &D_0019AF58;
-    func_000C3E50(arg0);
-    if (((struct PafScrollLayout *) arg0)->unk1CC != 0) {
-        ((s32(*)(...))func_000C3C00)(arg0);
-    }
-    ((s32(*)(...))func_000EF260)((s32) (arg0 + 0x550));
-    _ZN3paf8PhWidgetD2Ev(arg0);
-    ::operator delete((void *)(arg0));
-}
-#else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EED6C);
 #endif
 
