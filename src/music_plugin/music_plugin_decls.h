@@ -160,6 +160,12 @@ public:
 /* dtor still asm/m2c (not trivial) */
 class Class_0005CF20 {
 public:
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    u8 buf14[0x44];
+    s32 unk58;
     Class_0005CF20();
     virtual ~Class_0005CF20();
 };
@@ -196,8 +202,6 @@ class Class_0005D078;
 /* vtable _ZTV14Class_0005DFA0 is data (vptr = label - 8 + 8) */
 class Class_0005DFA0 : public Class_0005CF48 {
 public:
-    u8 pad4[0x54];
-    s32 unk58;
     u8 pad5C[0x24];
     s32 unk80;
     s32 unk84;
@@ -419,9 +423,6 @@ public:
 /* vtable _ZTV14Class_0005E670 is data (vptr = label - 8 + 8) */
 class Class_0005E670 : public Class_0005CF20 {
 public:
-    s32 unk4;
-    u8 pad8[0x50];
-    s32 unk58;
     Class_0005E670();
     virtual ~Class_0005E670();
 };
@@ -615,8 +616,6 @@ public:
 /* vtable _ZTV14Class_0005F6E8 is data (vptr = label - 8 + 8) */
 class Class_0005F6E8 : public Class_0005CF48 {
 public:
-    u8 pad4[0x54];
-    s32 unk58;
     u8 pad5C[0x24];
     s32 unk80;
     Class_0005F6E8();
@@ -636,8 +635,6 @@ public:
 /* vtable _ZTV14Class_0005F758 is data (vptr = label - 8 + 8) */
 class Class_0005F758 : public Class_0005CF48 {
 public:
-    u8 pad4[0x54];
-    s32 unk58;
     u8 pad5C[0x24];
     s32 unk80;
     Class_0005F758();
@@ -771,8 +768,6 @@ public:
 /* vtable _ZTV14Class_0005FD70 is data (vptr = label - 8 + 8) */
 class Class_0005FD70 : public Class_0005CF48 {
 public:
-    u8 pad4[0x54];
-    s32 unk58;
     u8 pad5C[0x24];
     s32 unk80;
     Class_0005FD70();
@@ -5091,27 +5086,27 @@ s32 func_00013614(s32);
 void func_00013878(MusicList *arg0);
 void func_000138B4(MusicList *arg0);
 void func_000138F0(MusicList *arg0);
-void func_0001392C(void **arg0);
-void func_00013984(void **arg0);
-void func_000139DC(void **arg0);
+void func_0001392C(MusicMainListNode **arg0);
+void func_00013984(MusicMainListNode **arg0);
+void func_000139DC(MusicMainListNode **arg0);
 void func_00013A34(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00013F78(s32);
 s32 func_00014004(s32);
 s32 func_00014020(void *arg0);
 s32 func_000141BC(s32 arg0);
 s32 func_000141F0(s32 arg0);
-void ***func_000143D8(void ***arg0, void *arg1, void **arg2);
-void ***func_00014440(void ***arg0, void *arg1, void **arg2);
-void ***func_000144B4(void ***arg0, void *arg1, void **arg2);
+void ***func_000143D8(void ***arg0, MusicMainList *arg1, void **arg2);
+void ***func_00014440(void ***arg0, MusicMainList *arg1, void **arg2);
+void ***func_000144B4(void ***arg0, MusicMainList *arg1, void **arg2);
 void func_0001450C(void);
-void ***func_0001451C(void ***arg0, void *arg1, void **arg2);
+void ***func_0001451C(void ***arg0, MusicMainList *arg1, void **arg2);
 void func_00014540(void);
 s32 func_0001456C(void);
-void ***func_0001457C(void ***arg0, void *arg1, void **arg2);
+void ***func_0001457C(void ***arg0, MusicMainList *arg1, void **arg2);
 s32 func_00014588(void);
 s32 func_000145A8(void);
 s32 func_000145CC(void);
-void ***func_000145E4(void ***arg0, void *arg1, void **arg2);
+void ***func_000145E4(void ***arg0, MusicMainList *arg1, void **arg2);
 s32 func_0001461C(void);
 s32 func_00014628(void);
 s32 func_00014A68(s32, s32, s32, s32, s32);
@@ -5155,14 +5150,14 @@ void func_00017F3C(s32 arg0, s32 arg1, void *arg2, s32 arg3);
 s32 func_00017F9C(s32, s32, s32, s32);
 s32 func_000181A8(u16 *arg0, s32 arg1, u8 *arg2);
 void func_000181E0(MusicList *arg0);
-void func_0001821C(void **arg0);
+void func_0001821C(MusicMainListNode **arg0);
 void func_00018274(s32 arg0);
 void func_00018290(s32 arg0);
 void *func_000183B8(void **arg0);
 #if defined(__cplusplus) && FW_VERSION == 100
 MusicListIter func_00018574(MusicList *arg1, MusicListIter arg2);
 #else
-void ***func_00018574(void ***arg0, void *arg1, void **arg2);
+void ***func_00018574(void ***arg0, MusicMainList *arg1, void **arg2);
 #endif
 void func_000186D8(s32 arg0, s32 arg1);
 void func_00018710(MusicMainObj *arg0);
@@ -5188,17 +5183,17 @@ void func_00019214(s32 arg0);
 void func_00019230(s32 arg0);
 s32 func_000192C4(s32, s32);
 s32 func_00019308(s32);
-s32 func_00019648(void *arg0);
-s32 func_00019650(void *arg0);
+s32 func_00019648(MusicMainObj *arg0);
+s32 func_00019650(MusicMainObj *arg0);
 void func_00019710(M2C_UNK **arg0);
 void func_0001974C(M2C_UNK **arg0);
 void func_00019788(s32 **arg0);
 s32 func_000197C8(s32 *arg0, s32 arg1);
 s32 func_00019800(MusicMainObj *arg0);
-void *func_00019878(void **arg0);
+void *func_00019878(MusicMainListNode **arg0);
 s32 func_0001992C(void *arg0);
 s32 func_00019948(void *arg0, s32 arg1);
-void *func_00019974(void **arg0);
+void *func_00019974(MusicMainListNode **arg0);
 s32 func_00019A84(s32 arg0, s32 arg1);
 void func_00019ADC(VecHeader *arg0);
 void func_00019D4C(void *arg0);
@@ -5228,7 +5223,7 @@ s32 func_0001A87C(s32 arg0);
 u32 func_0001AA60(MusicMainObj *arg0);
 s32 func_0001AA6C(s32 arg0);
 s32 func_0001AA9C(s32);
-void *func_0001AB94(void **arg0);
+void *func_0001AB94(MusicMainListNode **arg0);
 s32 func_0001AC18(s32);
 s32 func_0001AD94(s32 *arg0, s32 arg1);
 void func_0001ADB4(VecHeader *arg0, void *arg1);

@@ -150,8 +150,8 @@ extern "C" V16_15C1C func_00015C1C(s32 self_, s32 item_, s32 flag_, void *job, s
             reader = new Mp3Reader15C1C();
             const char *name = item->str10 ? item->str10 : item->str14;
             if (func_0001924C((s32)reader, (s32)name) == 0 && func_0001934C((s32)reader, path) == 0) {
-                void *data = (void *)func_00019648((s32)reader);
-                u32 sz = (u32)func_00019650((s32)reader);
+                void *data = (void *)func_00019648((MusicMainObj *)reader);
+                u32 sz = (u32)func_00019650((MusicMainObj *)reader);
                 img = paf::Image::Open(data, sz, NULL, (paf::ImageFormat)0);
             } else {
                 img = NULL;

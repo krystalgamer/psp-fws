@@ -227,12 +227,12 @@ extern "C" s32 func_000195E0(MusicMainObj *arg0) {
     return r;
 }
 
-s32 func_00019648(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk10;
+s32 func_00019648(MusicMainObj *arg0) {
+    return arg0->unk10;
 }
 
-s32 func_00019650(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk0C;
+s32 func_00019650(MusicMainObj *arg0) {
+    return arg0->unk0C;
 }
 
 #if FW_VERSION == 100
@@ -551,17 +551,17 @@ extern "C" s32 func_00019F0C(u8 *arg0, s32 arg1) {
 }
 
 Class_0005CF20::Class_0005CF20() {
-    ((MusicMainObj *)this)->unk04 = 0;
-    ((MusicMainObj *)this)->unk08 = 0;
-    ((MusicMainObj *)this)->unk0C = 0;
-    ((MusicMainObj *)this)->unk10 = 0;
-    sce_paf_private_memset((u8 *) this + 0x14, 0, 0x41);
+    this->unk4 = 0;
+    this->unk8 = 0;
+    this->unkC = 0;
+    this->unk10 = 0;
+    sce_paf_private_memset(this->buf14, 0, 0x41);
 }
 
 Class_0005CF20::~Class_0005CF20() {
-    if (M2C_FIELD(this, char **, 0x10)) {
-        delete[] M2C_FIELD(this, char **, 0x10);
-        M2C_FIELD(this, char **, 0x10) = 0;
+    if (this->unk10) {
+        delete[] (char *) this->unk10;
+        this->unk10 = 0;
     }
 }
 
