@@ -140,16 +140,13 @@ extern const float D_00063E80;
 extern const float D_00063E84;
 extern const float D_00063E88;
 extern char PRX_ZERO;
-extern "C" void _ZN5VWStr6AssignEPKt(void *, const u16 *);
-extern "C" void _ZN12Str_00006A14D1Ev(void *);
-
 struct AllocC8A4 { AllocC8A4() {} ~AllocC8A4() {} };
 struct WStrC8A4 {
     char *buf;
     s32 len;
     s32 cap;
-    WStrC8A4(const u16 *s, const AllocC8A4 &a = AllocC8A4()) : buf(&PRX_ZERO), len(0) { _ZN5VWStr6AssignEPKt(this, s); }
-    ~WStrC8A4() { _ZN12Str_00006A14D1Ev(this); }
+    WStrC8A4(const u16 *s, const AllocC8A4 &a = AllocC8A4()) : buf(&PRX_ZERO), len(0) { ((VWStr *)this)->Assign(s); }
+    ~WStrC8A4() { ((Str_00006A14 *)this)->~Str_00006A14(); }
 };
 struct WidgetC8A4 : public paf::PhWidget {
     void SetText(const WStrC8A4 &s, s32 a) {

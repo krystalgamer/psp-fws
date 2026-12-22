@@ -578,7 +578,6 @@ extern "C" {
 extern const char D_00047B88[];
 extern const char D_000637B8[];
 void sceVshCommonGui_D4353F96(void *, s32, s32);
-void _ZN12Str_00006A14D1Ev(void *);
 }
 
 extern "C" void func_00019134(Self19134 *self) {
@@ -610,7 +609,7 @@ after_7e598:
     }
     {
         RetByValue tmp = vsh::SetButtonNavigationString_Back((const wchar_t *) vsh::GetString_Back((Locale) -1));
-        _ZN12Str_00006A14D1Ev(&tmp);
+        ((Str_00006A14 *)&tmp)->~Str_00006A14();
     }
     vsh::ShowButtonNavigation_Back(true);
 }

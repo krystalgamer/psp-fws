@@ -382,13 +382,20 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00061910);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00061918);
 
 #if FW_VERSION == 100
+namespace paf {
+struct DateTime {
+    u16 year, month, day, hour, min, sec;
+    u32 usec;
+    s32 Format(wchar_t *, u32, const wchar_t *);
+};
+}
+
 extern "C" {
     extern const u16 D_00061944[];
     extern const char D_0006194C[];
     extern const char D_00061960[];
     extern const char D_0006197C[];
     bool func_00018EF0(void *, s32, void *);
-    void _ZN3paf8DateTime6FormatEPwjPKw(void *, u16 *, u32, const u16 *);
 }
 
 struct Str5A70 {
@@ -491,7 +498,7 @@ extern "C" void func_00005A70(void *arg0) {
     if (self->f24 != NULL) {
         if (info.flags & 2) {
             DateTime5A70 dt(info.year, info.month, info.day, info.hour, info.min, 0, 0);
-            _ZN3paf8DateTime6FormatEPwjPKw(&dt, buf, 0x100, D_00061944);
+            ((paf::DateTime *)&dt)->Format((wchar_t *)buf, 0x100, (const wchar_t *)D_00061944);
             self->f24->SetText(Str5A70(buf), 0);
         } else {
             self->f24->SetText(Str5A70((const u16 *) scePaf_BB3CBD19((s32) self->f4, (s32) D_0006194C, -1)), 0);
@@ -728,10 +735,6 @@ extern "C" s32 func_000051E0(const char *);
 #else
 extern "C" void func_000051E0();
 #endif
-extern "C" void _ZN12Str_000069E4D1Ev(void *);
-extern "C" void _ZN4VStr6AssignEPKc(void *, const char *);
-extern "C" void _ZN4VStraSERKS_(void *, const void *);
-extern "C" void *_ZN4VStr6AppendEPKci(void *, const char *, s32);
 extern "C" char D_000496D8[];
 extern "C" const char D_000619EC[];
 extern "C" const char D_00061A0C[];
@@ -742,16 +745,16 @@ struct VStr6080 {
     s32 len;
     VStr6080() : buf((char *)&PRX_ZERO), len(0) {}
     VStr6080(const char *s, const Alloc6080 & = Alloc6080()) : buf((char *)&PRX_ZERO), len(0) {
-        _ZN4VStr6AssignEPKc(this, s);
+        ((VStr *)this)->Assign(s);
     }
     VStr6080(const VStr6080 &o) : buf((char *)&PRX_ZERO), len(0) {
-        _ZN4VStraSERKS_(this, &o);
+        *(VStr *)this = *(const VStr *)&o;
     }
     ~VStr6080() {
-        _ZN12Str_000069E4D1Ev(this);
+        ((Str_000069E4 *)this)->~Str_000069E4();
     }
     VStr6080 &append(const char *b, s32 n) {
-        return *(VStr6080 *)_ZN4VStr6AppendEPKci(this, b, n);
+        return *(VStr6080 *)&((VStr *)this)->Append(b, n);
     }
     VStr6080 operator+(const char *b) const {
         VStr6080 r(*this);
@@ -820,20 +823,20 @@ struct Str51E0 {
     void init() { buf = (char *)&PRX_ZERO; len = 0; }
     Str51E0(const Alloc51E0 & = Alloc51E0()) { init(); }
     Str51E0(const char *s, const Alloc51E0 & = Alloc51E0()) : buf((char *)&PRX_ZERO), len(0) {
-        ((void *(*)(void *, const char *))_ZN4VStr6AssignEPKc)(this, s);
+        ((VStr *)this)->Assign(s);
     }
     Str51E0(const Str51E0 &o) : buf((char *)&PRX_ZERO), len(0) {
-        ((void *(*)(void *, const void *))_ZN4VStraSERKS_)(this, &o);
+        *(VStr *)this = *(const VStr *)&o;
     }
     ~Str51E0() {
-        _ZN12Str_000069E4D1Ev(this);
+        ((Str_000069E4 *)this)->~Str_000069E4();
     }
     Str51E0 &operator=(const Str51E0 &o) {
-        ((void *(*)(void *, const void *))_ZN4VStraSERKS_)(this, &o);
+        *(VStr *)this = *(const VStr *)&o;
         return *this;
     }
     Str51E0 &append(const char *b) {
-        return *(Str51E0 *)_ZN4VStr6AppendEPKci(this, b, sce_paf_private_strlen((s32)b));
+        return *(Str51E0 *)&((VStr *)this)->Append(b, sce_paf_private_strlen((s32)b));
     }
     Str51E0 operator+(const char *b) const {
         return Str51E0(*this).append(b);
@@ -1491,12 +1494,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00007084);
 extern "C" {
     extern const u16 D_00061B08[];
     extern const char D_00061B18[];
-    const char *_ZN3paf10PhInfoList10WidgetTypeEv(void);
     s32 func_00001FE0(u16 *, s32, s32, s32, s32);
 }
 
 #define CAST_INFOLIST(W) \
-    (((W) != 0 && ((paf::PhWidget *) (W))->vIsInherit(_ZN3paf10PhInfoList10WidgetTypeEv())) ? (TextWidget5A70 *) (W) : (TextWidget5A70 *) 0)
+    (((W) != 0 && ((paf::PhWidget *) (W))->vIsInherit(paf::PhInfoList::WidgetType())) ? (TextWidget5A70 *) (W) : (TextWidget5A70 *) 0)
 
 extern "C" void func_000070BC(void *arg0) {
     Obj5A70 *self = (Obj5A70 *) arg0;
@@ -1522,7 +1524,7 @@ extern "C" void func_000070BC(void *arg0) {
     }
     if (info.flags & 2) {
         DateTime5A70 dt(info.year, info.month, info.day, info.hour, info.min, 0, 0);
-        _ZN3paf8DateTime6FormatEPwjPKw(&dt, buf, 0x100, D_00061B08);
+        ((paf::DateTime *)&dt)->Format((wchar_t *)buf, 0x100, (const wchar_t *)D_00061B08);
         self->f20->SetText(Str5A70(buf), 0x100C9);
     } else {
         self->f20->SetText(Str5A70((const u16 *) scePaf_BB3CBD19((s32) self->f4, (s32) D_00061B18, -1)), 0x100C9);
@@ -2334,7 +2336,7 @@ extern "C" void func_00008238(Obj8238 *self) {
             Info8238 info;
             func_00018EF0(list, idx, &info);
             DateTime5A70 dt(info.year, info.month, info.day, info.hour, info.min, 0, 0);
-            _ZN3paf8DateTime6FormatEPwjPKw(&dt, wbuf, 0x100, D_00061C94);
+            ((paf::DateTime *)&dt)->Format((wchar_t *)wbuf, 0x100, (const wchar_t *)D_00061C94);
             const u16 *title = (idx >= 0 && idx < list->count) ? list->GetAt(idx) : 0;
             paf::SurfaceRCPtr<paf::Surface> tex = self->view->GetTexture("title_icon");
             const u16 *msg = title ? title : (const u16 *)scePaf_BB3CBD19((s32)self->view, (s32)"msgshare_info_none", -1);
@@ -3003,7 +3005,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00008CD8);
 #if FW_VERSION == 100
 struct Ev8F8C { s32 w0, w4; u32 w8; };
 struct Sub8F8C { s32 w0; u32 w4; };
-extern "C" void _ZN3paf12PhDispatcher14SetEventIgnoreEifb(void *, s32, float, bool);
 struct G8F8C {
     u8 pad0[0x10];
     u8 m10;
@@ -3027,7 +3028,7 @@ extern "C" void func_00008F8C(void *a0, Ev8F8C *ev) {
     if (g->m28 != 0 && func_0001F9F8(g->m28, ev) != 0) {
         G8F8C *g2 = (G8F8C *)D_00065FC0;
         if ((g2->m28->w4 & 5) != 0 && g2->m24 != 0) {
-            _ZN3paf12PhDispatcher14SetEventIgnoreEifb(g2->m24, 0x90, 0.0f, true);
+            ((paf::PhDispatcher *)g2->m24)->SetEventIgnore(0x90, 0.0f, true);
         }
         return;
     }

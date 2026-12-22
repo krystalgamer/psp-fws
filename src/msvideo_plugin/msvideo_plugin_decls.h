@@ -78,6 +78,7 @@ namespace vsh {
 }
 extern "C++" {
 namespace vsh {
+    RetByValue SetButtonNavigationString_Enter(wchar_t const*);
     RetByValue SetButtonNavigationString_Back(wchar_t const*);
 }
 }
@@ -5537,9 +5538,6 @@ void _ZN14Class_00063EB0D0Ev(s32 arg0, s32 arg1, s32 arg2);
 s32 _ZN14Class_00064400C2Eii(s32 arg0, s32 arg1, s32 arg2);
 s32 _ZN14Class_00064400D2Ev(s32);
 s32 _ZN14Class_000644E8D2Ev(s32 arg0);
-void _ZN14Class_00064670D1Ev(s32 **arg0);
-void _ZN14Class_00064930C1Ev(void *arg0);
-void _ZN14Class_00064930D1Ev(s32 **arg0);
 s32 _ZN14Class_00064BB8D0Ev(s32);
 M2C_UNK _ZN14Class_00064C40D0Ev(s32);
 s32 _ZN14Class_00064CE0D0Ev(s32);
@@ -5555,7 +5553,6 @@ M2C_UNK _ZN16Class_00064CE0_2D0Ev(s32);
 M2C_UNK _ZN16Class_00064D88_2D0Ev(s32);
 M2C_UNK _ZN17Class_00048EF0_b2D0Ev(s32);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(M2C_UNK **);
-M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
 M2C_UNK func_00000000(...);
 void func_0000015C(int a, int b);
 void func_0000019C(int a, int b);

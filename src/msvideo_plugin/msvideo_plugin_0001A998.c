@@ -720,7 +720,6 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001A998", D_00063BC8);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001A998", D_00063BF8);
 
-extern "C" void _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 struct Obj_1BBE8 {
     u8 pad[0x14];
     paf::PhWidget *w14;
@@ -730,12 +729,12 @@ struct Obj_1BBE8 {
 
 extern "C" void func_0001BBE8(Obj_1BBE8 *self) {
     {
-        Str_00006A14 tmp;
-        _ZN3vsh31SetButtonNavigationString_EnterEPKw(&tmp, vsh::GetString_Enter((Locale)-1));
+        RetByValue tmp = vsh::SetButtonNavigationString_Enter((const wchar_t *) vsh::GetString_Enter((Locale)-1));
+        ((Str_00006A14 *)&tmp)->~Str_00006A14();
     }
     {
-        Str_00006A14 tmp;
-        _ZN3vsh30SetButtonNavigationString_BackEPKw(&tmp, vsh::GetString_Back((Locale)-1));
+        RetByValue tmp = vsh::SetButtonNavigationString_Back((const wchar_t *) vsh::GetString_Back((Locale)-1));
+        ((Str_00006A14 *)&tmp)->~Str_00006A14();
     }
     if (self->w14 != 0) {
         self->w24 = self->w14->FindChild("msvideo_model_msgbox_plane", 0);
@@ -755,9 +754,6 @@ extern "C" void func_0001BC68(s32 a0, s32 *a1) {
 }
 
 #if FW_VERSION == 100
-extern "C" void _ZN12Str_00006A14D1Ev(void *);
-extern "C" void *_ZN5VWStr6AssignEPKt(void *, const u16 *);
-
 struct StrAlloc1BCA0 {
     ~StrAlloc1BCA0() {}
 };
@@ -766,9 +762,9 @@ struct VWStr1BCA0 {
     void *ptr;
     s32 len;
     VWStr1BCA0(const u16 *p, const StrAlloc1BCA0 &a = StrAlloc1BCA0()) : ptr(&PRX_ZERO), len(0) {
-        _ZN5VWStr6AssignEPKt(this, p);
+        ((VWStr *)this)->Assign(p);
     }
-    ~VWStr1BCA0() { _ZN12Str_00006A14D1Ev(this); }
+    ~VWStr1BCA0() { ((Str_00006A14 *)this)->~Str_00006A14(); }
 };
 
 struct Dlg1BCA0 {
