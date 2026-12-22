@@ -4,6 +4,51 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct UFatNodeLink {
+    void *next;
+    void **prev;
+    struct UFatUnit *unit;
+} UFatNodeLink;
+
+typedef struct UFatKstackArgs {
+    s32 a0;
+    s32 a1;
+    s32 a2;
+    s32 a3;
+} UFatKstackArgs;
+
+typedef struct UFatIob {
+    u8 pad0[8];
+    s32 **dev;
+    s32 unkC;
+    void *priv;
+} UFatIob;
+
+typedef struct LFlashSpare {
+    u8 unk0;
+    u8 unk1;
+    u8 b2;
+    u8 b3;
+    u8 pad4[6];
+    u8 bA;
+    s8 bB;
+} LFlashSpare;
+
+typedef struct LFlashCache {
+    u8 pad0[0x20C];
+    u32 pageSize;
+    u8 pad210[0x1C];
+    s32 unk22C;
+    s32 buf;
+    u8 pad234[0x10];
+    s32 unk244;
+    s32 unk248;
+    s32 unk24C;
+    s32 unk250;
+    s32 unk254;
+} LFlashCache;
+
+
 typedef int SceMode;
 typedef s64 SceOff;
 typedef s32 SceSSize;
