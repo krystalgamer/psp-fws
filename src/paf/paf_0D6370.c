@@ -5,6 +5,7 @@
 /* cflags: -O2 -fno-merge-constants */
 #include "common.h"
 #define PAF_PHEVENT_INLINE_DTOR 1
+#define PAF_OWN_func_000D9498
 #include "paf_decls.h"
 
 vec4 operator+(vec4 const &a, vec4 const &b);
@@ -1255,8 +1256,8 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D9404);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void pF2(char **o, float *p, s32 unused, float *v) __asm__("func_000D9498");
-extern "C" void pF2(char **o, float *p, s32 unused, float *v) {
+extern "C" void func_000D9498(char **o, float *p, s32 unused, float *v);
+extern "C" void func_000D9498(char **o, float *p, s32 unused, float *v) {
     float t = p[4];
     typedef void (*Fn)(void *, float, s32);
     ((Fn) * (void **)(*(char **)o + 0x54))(o, v[0] * (1.0f - t) + v[4] * t, 1);

@@ -7494,10 +7494,12 @@ void func_0001022C(PafRbNode **root, PafRbNode *node);
 s32 func_00010364(s32 *arg0);
 s32 func_0001039C(void *arg0);
 s32 *func_000103D4(s32 arg0);
+#ifndef PAF_OWN_func_00010420
 s32 func_00010420(s32, s32, s32, s32, s32, s32);
+#endif
 void func_00010700(void);
 #ifdef __cplusplus
-#if FW_VERSION >= 260 || !defined(PAF_MAIN_OWN)
+#if (FW_VERSION >= 260 || !defined(PAF_MAIN_OWN)) && !defined(PAF_OWN_func_0001071C)
 M2C_UNK func_0001071C(...);
 #endif
 #endif
@@ -7756,7 +7758,7 @@ s32 *func_0002E9DC(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 #ifdef __cplusplus
 int func_0002EAC8(PSJSAttrMap *, psjsname const &);
 #endif
-#ifdef __cplusplus
+#if defined(__cplusplus) && !defined(PAF_OWN_func_0002EB0C)
 M2C_UNK func_0002EB0C(...);
 #endif
 s32 func_0002EB64(M2C_UNK, M2C_UNK);
@@ -7854,7 +7856,7 @@ s32 func_0003DB04(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_0003EBB0(s32 arg0, s32 arg1);
 M2C_UNK *func_0003EBE4(void);
 s32 func_0003F334(s32, s32);
-#ifdef __cplusplus
+#if defined(__cplusplus) && !defined(PAF_OWN_func_0003F340)
 s32 *func_0003F340(...);
 #endif
 s32 func_0003F424(s32);
@@ -8217,8 +8219,12 @@ s32 func_00069170(s32, s32, s32);
 #else
 s32 func_00069170(s32, s32);
 #endif
+#ifndef PAF_OWN_func_00069234
 s32 func_00069234(s32, s32, s32);
+#endif
+#ifndef PAF_OWN_func_00069280
 s32 func_00069280(s32, s32);
+#endif
 void func_000692C8(void);
 s32 func_000692CC(s32, s32);
 s32 func_00069398(s32, s32);
@@ -8424,7 +8430,9 @@ void func_0008A8A8(void *arg0);
 #if FW_VERSION == 100
 float func_0008A8E8(void *arg0);
 #endif
+#ifndef PAF_OWN_func_0008A928
 M2C_UNK func_0008A928(s32, s32, M2C_UNK);
+#endif
 s32 func_0008A944(s32 arg0, s32 arg1);
 s32 func_0008A970(void);
 s32 func_0008A97C(void);
@@ -8670,7 +8678,9 @@ s32 func_000C2580(s32, s32, s32);
 #else
 M2C_UNK func_000C2580(s32);
 #endif
+#ifndef PAF_OWN_func_000C25D8
 M2C_UNK func_000C25D8(s32);
+#endif
 void func_000C2C80(u32 a, u32 b);
 void func_000C2CEC(void);
 void func_000C2D0C(void);
@@ -8722,7 +8732,9 @@ s32 func_000C4E70(struct Unk_func_000C4E70_0 *arg0);
 void func_000C4FA8(void *arg0, s32 arg1);
 void func_000C4FCC(struct Unk_func_000C4FCC_0 *arg0);
 void func_000C5108(void *, void *);
+#ifndef PAF_OWN_func_000C517C
 s32 func_000C517C(s32, s32);
+#endif
 void func_000C523C(struct Unk_func_000C523C_0 *arg0);
 s32 func_000C5248(void);
 void func_000C53CC(s32 arg0, s32 arg1);
@@ -8778,7 +8790,7 @@ void func_000C6CDC(s32 arg0);
 void func_000C6E04(void *arg0);
 s32 func_000C7064(const u8 **str);
 void func_000C7108(void);
-#ifdef __cplusplus
+#if defined(__cplusplus) && !defined(PAF_OWN_func_000C7124)
 M2C_UNK func_000C7124(...);
 #endif
 void func_000C717C(void *arg0);
@@ -8875,7 +8887,9 @@ void func_000CC6C0(struct Unk_func_000CC6C0_0 *arg0);
 void func_000CC710(struct Unk_func_000CC710_0 *arg0);
 void ***func_000CC760(void ***arg0, struct Unk_func_000CC760_1 *arg1, void **arg2);
 #if FW_VERSION == 100
+#ifndef PAF_OWN_func_000CC8B0
 void func_000CC8B0(s32, s32);
+#endif
 #else
 M2C_UNK func_000CC8B0(s32);
 #endif
@@ -9089,7 +9103,7 @@ void *func_000D90A4(void *, s32, s32);
 #else
 M2C_UNK func_000D90A4(void *, M2C_UNK, u8);
 #endif
-#ifdef __cplusplus
+#if defined(__cplusplus) && !defined(PAF_OWN_func_000D9498)
 void func_000D9498(...);
 #endif
 s32 func_000DA154(u8 *arg0, s16 arg1);
@@ -10778,7 +10792,9 @@ s32 func_00158B84(struct Unk_func_00158B84_0 *arg0);
 s32 func_00158B98(struct Unk_func_00158B98_0 *arg0);
 s32 func_00159454(void *arg0, s32 arg1);
 M2C_UNK func_00159C00(s32);
+#ifndef PAF_OWN_func_0015A118
 M2C_UNK func_0015A118(void *);
+#endif
 #if FW_VERSION == 100
 void func_0015A1E8(s32 arg0);
 #else
@@ -11250,7 +11266,9 @@ void func_000D0FC4(void *);
 void func_000C5A2C(void *);
 void func_00074964(void *p);
 void func_000CDFD8(void *p);
+#ifndef PAF_OWN_func_0015A330
 void func_0015A330(void);
+#endif
 s32 func_0014CE08(s32, s32 *, s32, s32);
 s32 func_000C6C48(s32);
 s32 func_000D0888(s32);
@@ -11287,8 +11305,12 @@ s32 *func_0000C8B8(s32 *arg0, s32 arg1, s32 *arg2);
 #if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 s32 *func_0000CC44(s32 *arg0, s32 arg1, s32 *arg2);
 #endif
+#ifndef PAF_OWN_func_0006DF68
 s32 *func_0006DF68(s32 *arg0, s32 arg1, s32 *arg2);
+#endif
+#ifndef PAF_OWN_func_0002AA78
 s32 *func_0002AA78(s32 *arg0, s32 arg1, s32 *arg2);
+#endif
 #if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
 void func_0000CE30(void);
 #endif

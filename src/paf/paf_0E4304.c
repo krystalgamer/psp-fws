@@ -7,6 +7,7 @@
 #endif
 
 #include "common.h"
+#define PAF_OWN_func_0008A928
 #include "paf_decls.h"
 
 #if FW_VERSION < 270 || FW_VERSION == 282
@@ -242,9 +243,9 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000DE188);
 #endif
 
 #if FW_VERSION == 100
-void d8A928(char *p) __asm__("func_0008A928");
+extern "C" void func_0008A928(char *p);
 
-void d8A928(char *p) {
+void func_0008A928(char *p) {
     ((void(*)(void *))func_000A2128)(*(void **)(p + 0x1E8));
 }
 #endif

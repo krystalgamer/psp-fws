@@ -4,6 +4,7 @@
 #include "common.h"
 #define PAF_PHEVENT_INLINE_DTOR 1
 #define func_000C7708 _decl_func_000C7708
+#define PAF_OWN_func_000C7124
 #include "paf_decls.h"
 #undef func_000C7708
 
@@ -50,11 +51,11 @@ void func_0006E670(PafRbNode **root, PafRbNode *node) {
     left->parent = parent;
 }
 
-void func_000C7108(void) {
-    func_000C7124();
-}
+extern "C" void func_000C7124(s32 *arg0);
 
-void func_000C7124(s32 *arg0) __asm__("func_000C7124");
+void func_000C7108(void) {
+    ((void (*)(void))func_000C7124)();
+}
 
 void func_000C7124(s32 *arg0) {
     arg0[0] = 0;

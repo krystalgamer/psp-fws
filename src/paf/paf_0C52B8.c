@@ -1,6 +1,7 @@
 /* lang: c++ */
 /* cflags[100]: -O2 -fno-exceptions -fno-rtti -fpermissive -fno-merge-constants */
 #include "common.h"
+#define PAF_OWN_func_000C7124
 #include "paf_decls.h"
 
 paf::PhEvent::PhEvent(u32 arg1, s32 arg2) {
@@ -520,14 +521,13 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C70B4);
 #endif
 
 #if FW_VERSION >= 150
+extern "C" void func_000C7124(s32 *arg0);
 void func_000C7108(void) {
-    func_000C7124();
+    ((void (*)(void))func_000C7124)();
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
-void func_000C7124(s32 *arg0) __asm__("func_000C7124");
-
 void func_000C7124(s32 *arg0) {
     arg0[0] = 0;
     arg0[1] = 0;

@@ -5,7 +5,9 @@
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #define PAF_PHEVENT_INLINE_DTOR 1
+#define PAF_OWN_func_000C517C
 #include "paf_decls.h"
+extern "C" void func_000C517C(void *a, int n);
 
 Class_00199150::~Class_00199150() {
 }
@@ -1453,8 +1455,8 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C5108);
 
 #if FW_VERSION == 100
 struct V_000C517C { void **d; int n; int cap; };
-extern "C" void gr_000C517C(V_000C517C *, int) __asm__("func_000C517C");
-extern "C" void gr_000C517C(V_000C517C *a, int n) {
+extern "C" void func_000C517C(void *a_, int n) {
+    V_000C517C *a = (V_000C517C *)a_;
     typedef void *T;
     if (a->d == 0) {
         a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));

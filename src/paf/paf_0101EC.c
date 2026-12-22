@@ -2,6 +2,8 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#define PAF_OWN_func_00010420
+#define PAF_OWN_func_0001071C
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
@@ -47,11 +49,11 @@ void func_0001022C(PafRbNode **root, PafRbNode *node) {
     left->parent = parent;
 }
 
-void func_00010700(void) {
-    func_0001071C();
-}
+extern "C" void func_0001071C(void *arg0);
 
-void func_0001071C(void *arg0) __asm__("func_0001071C");
+void func_00010700(void) {
+    ((void (*)(void))func_0001071C)();
+}
 
 void func_0001071C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
@@ -136,9 +138,9 @@ int PSJSExec::RegistExec(void (*cb)(void*, void*, void*, bool), void *a, void *b
     return r;
 }
 
-int h00010420(void **self, void (*cb)(void*, void*, void*, bool), void *a, void *b, void *c, bool sync) __asm__("func_00010420");
+extern "C" int func_00010420(void **self, void (*cb)(void*, void*, void*, bool), void *a, void *b, void *c, bool sync);
 
-int h00010420(void **self, void (*cb)(void*, void*, void*, bool), void *a, void *b, void *c, bool sync) {
+int func_00010420(void **self, void (*cb)(void*, void*, void*, bool), void *a, void *b, void *c, bool sync) {
     int r = -1;
     void *p = *self;
 
@@ -1962,9 +1964,8 @@ extern "C" void func_00014AD0(char *o, int, int, bool b) {
     }
 }
 
-void h14B34(LH11784 *arg0) __asm__("func_00014B34");
-
-void h14B34(LH11784 *arg0) {
+extern "C" void func_00014B34(void *arg0_, void *) {
+    LH11784 *arg0 = (LH11784 *)arg0_;
     arg0->count = 0;
     arg0->head = (LN11784 *) func_00027D60(0xC);
     arg0->head->next = arg0->head;

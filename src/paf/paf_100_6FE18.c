@@ -6,7 +6,10 @@
 #define PAF_PHEVENT_ARRAY_PARAMS
 #define PAF_PHTIMER_FIELDS
 #include "common.h"
+#define PAF_OWN_func_000CC8B0
 #include "paf_decls.h"
+struct Ss_C8B0;
+extern "C" Ss_C8B0 *func_000CC8B0(Ss_C8B0 *t, Ss_C8B0 *o);
 
 #if FW_VERSION == 100
 s32 func_0006FE18(void *arg0) {
@@ -1220,7 +1223,7 @@ INCLUDE_ASM("nonmatchings/paf_100_6FE18", func_000CB458);
 #endif
 
 void func_000CB824(s32 arg0, s32 arg1) {
-    func_000CC8B0(arg0 + 0xAC, arg1);
+    func_000CC8B0((Ss_C8B0 *)(arg0 + 0xAC), (Ss_C8B0 *)arg1);
     func_000C9B0C(arg0);
 }
 
@@ -1760,9 +1763,9 @@ void func_000CC83C(VP000CC83C *v, s32 *x) {
 }
 
 struct Ss_C8B0 { char *d; int n; };
-extern "C" Ss_C8B0 *fz_C8B0(Ss_C8B0 *t, Ss_C8B0 *o) __asm__("func_000CC8B0");
+extern "C" Ss_C8B0 *func_000CC8B0(Ss_C8B0 *t, Ss_C8B0 *o);
 
-extern "C" Ss_C8B0 *fz_C8B0(Ss_C8B0 *t, Ss_C8B0 *o) {
+extern "C" Ss_C8B0 *func_000CC8B0(Ss_C8B0 *t, Ss_C8B0 *o) {
     if (t->d != (char*)&D_001ABCF4) sce_paf_private_free2(t->d);
     int n = o->n;
     if (n == 0) {

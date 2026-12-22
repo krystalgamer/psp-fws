@@ -108,11 +108,9 @@ extern "C" void func_000CCE94(float x) {
 
 extern s32 D_001A5BAC;
 extern "C" void func_000C3B04(s32);
-void func_000CCEEC(void) __asm__("func_000CCEEC");
-void func_000CCEEC(void) { func_000C3B04(D_001A5BAC); }
+void func_000CCEEC(float) { func_000C3B04(D_001A5BAC); }
 
 extern "C" void func_000CCE8C(float);
-void func_000CCEEC(float) __asm__("func_000CCEEC");
 extern "C" void func_000CCF10(float f);
 void func_000CCF10(float f) { func_000CCE8C(f); func_000CCE94(f); func_000CCEEC(f); }
 
