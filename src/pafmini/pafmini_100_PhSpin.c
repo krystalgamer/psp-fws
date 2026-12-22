@@ -393,8 +393,7 @@ s32 func_000689C4(struct Unk_func_0005D398_0 *arg0, struct Unk_func_0005D398_1 *
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_00068A1C(void *arg0, paf::PhEvent *ev) {
-    u8 *self = (u8 *) arg0;
+extern "C" s32 func_00068A1C(u8 *self, paf::PhEvent *ev) {
     if (self[0x334] != 0) {
         ((paf::PhHandler *) self)->DoCallBack(0x80009, ev);
     }

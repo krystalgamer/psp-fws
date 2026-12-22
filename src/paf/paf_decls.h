@@ -10985,7 +10985,7 @@ M2C_UNK func_0010259C(...);
 s32 func_001025B0(void *arg0);
 s32 func_00102650(void *arg0);
 #if FW_VERSION == 100
-void func_001026B4(s32, void *);
+void func_001026B4(char *, void *);
 #else
 s32 func_001026B4(s32, s32);
 #endif
