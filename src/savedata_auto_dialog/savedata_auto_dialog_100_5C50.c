@@ -666,8 +666,8 @@ void func_00004D50(s32 arg0) {
     func_00006F0C(arg0);
 }
 
-s32 func_000072E4(void *arg0) {
-    return __builtin_allegrex_min(func_0000927C(M2C_FIELD(arg0, s32 *, 0x28)), 0);
+s32 func_000072E4(SuStateObj *arg0) {
+    return __builtin_allegrex_min(func_0000927C(arg0->unk28), 0);
 }
 
 extern const float D_0001FC2C;
@@ -702,12 +702,12 @@ s32 func_00007308(void *self, s32 a, s32 b) {
 
 extern const float D_0001FC2C = 200.0f;
 
-s32 func_00007458(void *arg0, s32 arg1) {
+s32 func_00007458(SuStateObj *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 0;
     if (Job_isCanceled(arg1) == 0) {
-        var_v1 = func_000093F0(M2C_FIELD(arg0, s32 *, 0x28), 0, 0x800);
+        var_v1 = func_000093F0(arg0->unk28, 0, 0x800);
     }
     return var_v1;
 }

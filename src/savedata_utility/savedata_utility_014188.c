@@ -886,20 +886,20 @@ void func_00015A90(void *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_00015A90);
 #endif
 
-void func_00015B24(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+void func_00015B24(SuStateObj *arg0) {
+    arg0->unk04 = 0;
+    arg0->unk08 = 0;
+    arg0->unk0C = 0;
+    arg0->unk10 = 0;
+    arg0->unk14 = 0;
+    arg0->unk18 = 0;
+    arg0->unk1C = 0;
 }
 
-void func_00015B44(void *arg0) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageCloseAll();
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    func_000100F4((s32) (arg0 + 0x20));
+void func_00015B44(SuStateObj *arg0) {
+    ((paf::View *) (arg0->unk04))->paf::View::PageCloseAll();
+    arg0->unk1C = 0;
+    func_000100F4((s32) (((u8 *)arg0) + 0x20));
 }
 
 s32 func_00015B7C(s32 arg0, s32 arg1) {

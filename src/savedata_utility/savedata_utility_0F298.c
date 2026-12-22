@@ -237,8 +237,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016C7C);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016CE0);
 
-s32 func_0000F968(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x10);
+s32 func_0000F968(SuStateObj *arg0) {
+    return arg0->unk10;
 }
 #endif
 

@@ -220,13 +220,13 @@ extern "C" void func_000058E4(void *self, void *view, u32 err, VWStr *out) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000058E4);
 #endif
 
-void func_00005AA8(void *arg0) {
+void func_00005AA8(SuStateObj *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 8);
-    temp_v0 = M2C_FIELD(arg0, s32 *, 4) - 1;
-    M2C_FIELD(arg0, s32 *, 4) = temp_v0;
+    temp_v1 = arg0->unk08;
+    temp_v0 = arg0->unk04 - 1;
+    arg0->unk04 = temp_v0;
     if (temp_v0 >= (temp_v1 - 0x14)) {
 
     } else {
@@ -331,8 +331,8 @@ void func_00005EF8(s32 arg0) {
 
 extern "C" void func_00003F78(void);
 
-extern "C" s32 func_00005F3C(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, s32 *, 0x10) < M2C_FIELD(arg0, s32 *, 0x3C)) {
+extern "C" s32 func_00005F3C(SuStateObj *arg0, s32 arg1) {
+    if (arg0->unk10 < arg0->unk3C) {
         void *o = operator new(0xA44);
         new (o) Class_00022488();
         if (o != 0) {

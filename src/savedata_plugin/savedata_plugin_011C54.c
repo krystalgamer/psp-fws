@@ -516,8 +516,8 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012D18);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-s32 func_00010994(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x10);
+s32 func_00010994(SuStateObj *arg0) {
+    return arg0->unk10;
 }
 #endif
 

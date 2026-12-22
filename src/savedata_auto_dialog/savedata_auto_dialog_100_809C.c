@@ -529,10 +529,10 @@ end:
     return r;
 }
 
-s32 func_00008F64(void *arg0) {
+s32 func_00008F64(SuStateObj *arg0) {
     s32 r;
 
-    switch (M2C_FIELD(arg0, s32 *, 0x20)) {
+    switch (arg0->unk20) {
     case 0:
         r = 0x80101081;
         break;
@@ -543,7 +543,7 @@ s32 func_00008F64(void *arg0) {
         break;
     default:
     check:
-        r = (M2C_FIELD(arg0, s32 *, 0x24) & 0x10) ? 0 : 0x80101088;
+        r = (arg0->unk24 & 0x10) ? 0 : 0x80101088;
         break;
     }
     return r;

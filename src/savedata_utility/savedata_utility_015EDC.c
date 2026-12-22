@@ -32,8 +32,8 @@ extern const char D_000218D8[0x30] = "----- dump ----------------------A--\n";
 VStrArray::VStrArray(const VAlloc &) : data(NULL), count(0), capacity(0) {
 }
 
-void func_00015F90(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, s32 *, 8) >= arg1) {
+void func_00015F90(SuStateObj *arg0, s32 arg1) {
+    if (arg0->unk08 >= arg1) {
 
     } else {
         func_000160CC((s32) arg0, arg1);

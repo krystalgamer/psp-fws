@@ -592,8 +592,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000B554);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-s32 func_0000C620(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC) != 0;
+s32 func_0000C620(SuStateObj *arg0) {
+    return arg0->unk0C != 0;
 }
 #endif
 
@@ -783,8 +783,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012714);
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012E04);
 
-void func_00012ED4(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x38) = Job_Start(0, (s32 *) func_0000C698, arg0, -1, -1, &func_00012AC8);
+void func_00012ED4(SuStateObj *arg0) {
+    arg0->unk38 = Job_Start(0, (s32 *) func_0000C698, arg0, -1, -1, &func_00012AC8);
 }
 #endif
 
@@ -1210,11 +1210,11 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00013458);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_0000B9D8(void *arg0, s32 arg1) {
+s32 func_0000B9D8(SuStateObj *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 1;
-    if (!(M2C_FIELD(arg0, s32 *, 8) & 0x18) || (arg1 != M2C_FIELD(arg0, s32 *, 0x10))) {
+    if (!(arg0->unk08 & 0x18) || (arg1 != arg0->unk10)) {
         var_v1 = 0;
     }
     return var_v1;
@@ -1222,11 +1222,11 @@ s32 func_0000B9D8(void *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-s32 func_0000D580(void *arg0, s32 arg1) {
+s32 func_0000D580(SuStateObj *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 1;
-    if (((M2C_FIELD(arg0, s32 *, 8) & 0x18) == 0) || (arg1 != M2C_FIELD(arg0, s32 *, 0x10))) {
+    if (((arg0->unk08 & 0x18) == 0) || (arg1 != arg0->unk10)) {
         var_v1 = 0;
     }
     return var_v1;

@@ -62,48 +62,48 @@ s32 func_000100F4(s32 arg0) {
 INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_000100F4);
 #endif
 
-s32 func_0001017C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 4);
+s32 func_0001017C(SuStateObj *arg0) {
+    return arg0->unk04;
 }
 
-s32 func_00010184(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+s32 func_00010184(SuStateObj *arg0) {
+    return arg0->unk08;
 }
 
-s32 func_0001018C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC);
+s32 func_0001018C(SuStateObj *arg0) {
+    return arg0->unk0C;
 }
 
-s32 func_00010194(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x10);
+s32 func_00010194(SuStateObj *arg0) {
+    return arg0->unk10;
 }
 
-s32 func_0001019C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x14);
+s32 func_0001019C(SuStateObj *arg0) {
+    return arg0->unk14;
 }
 
-s32 func_000101A4(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x18);
+s32 func_000101A4(SuStateObj *arg0) {
+    return arg0->unk18;
 }
 
-s32 func_000101AC(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1C);
+s32 func_000101AC(SuStateObj *arg0) {
+    return arg0->unk1C;
 }
 
-void func_000101B4(void *arg0, s32 arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageOpen((char const*) (arg1), 0, 0);
+void func_000101B4(SuStateObj *arg0, s32 arg1) {
+    ((paf::View *) (arg0->unk04))->paf::View::PageOpen((char const*) (arg1), 0, 0);
 }
 
-void func_000101D8(void *arg0, s32 arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageActivate((char const*) (arg1));
+void func_000101D8(SuStateObj *arg0, s32 arg1) {
+    ((paf::View *) (arg0->unk04))->paf::View::PageActivate((char const*) (arg1));
 }
 
-void func_000101F4(void *arg0, s32 arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageClose((char const*) (arg1));
+void func_000101F4(SuStateObj *arg0, s32 arg1) {
+    ((paf::View *) (arg0->unk04))->paf::View::PageClose((char const*) (arg1));
 }
 
-void func_00010210(void *arg0, s32 *arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageRoot((char const*) (arg1));
+void func_00010210(SuStateObj *arg0, s32 * arg1) {
+    ((paf::View *) (arg0->unk04))->paf::View::PageRoot((char const*) (arg1));
 }
 
 Class_0001FD00::Class_0001FD00() : unk14(0), unk18(0), unk1C(0), unk24(0), unk50(0), unk51(0), unk52(0) {
@@ -118,30 +118,29 @@ Class_0001FD00::~Class_0001FD00() {
     delete unk1C;
 }
 
-void func_0001732C(void * arg0, paf::PhHandler *arg1) {
+void func_0001732C(SuStateObj *arg0, paf::PhHandler * arg1) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
+    temp_v0 = arg0->unk14;
     if (temp_v0 == 0) {
 
     } else {
         ((void (*)(s32)) func_00011BDC)(temp_v0);
     }
-    if (M2C_FIELD(arg0, s32 *, 0x18) == 0) {
+    if (arg0->unk18 == 0) {
 
     } else {
-        func_0001244C(M2C_FIELD(arg0, s32 *, 0x18), arg1);
+        func_0001244C(arg0->unk18, arg1);
     }
     arg1->paf::PhHandler::SetCallBack(0x2000B, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_000173B0), (void*) (arg0));
 }
 
-void func_000173B0(paf::PhWidget *w, paf::PhEvent *e, void *o)
-{
-    if (M2C_FIELD(o, s32 *, 0x18) != 0) {
-        ((void (*)(s32, void *, void *)) func_0000A990)(M2C_FIELD(o, s32 *, 0x18), w, e);
+void func_000173B0(paf::PhWidget * w, paf::PhEvent * e, SuStateObj *o) {
+    if (o->unk18 != 0) {
+        ((void (*)(s32, void *, void *)) func_0000A990)(o->unk18, w, e);
     }
-    if (M2C_FIELD(o, s32 *, 0x14) != 0) {
-        ((void (*)(s32, void *, void *)) func_00009FF4)(M2C_FIELD(o, s32 *, 0x14), w, e);
+    if (o->unk14 != 0) {
+        ((void (*)(s32, void *, void *)) func_00009FF4)(o->unk14, w, e);
     }
 }
 

@@ -74,15 +74,15 @@ s32 func_00009574(SdSaveParam *a0) {
     return 0;
 }
 
-s32 func_000095E4(void *arg0) {
+s32 func_000095E4(SuStateObj *arg0) {
     s32 out = 0;
 
-    func_00012568(M2C_FIELD(arg0, s32 *, 4), 2, &out);
+    func_00012568(arg0->unk04, 2, &out);
     return out;
 }
 
-s32 func_0000B0FC(void *arg0, s32 arg1) {
-    return (func_00017FD4(M2C_FIELD(arg0, s32 *, 4), arg1, 2) > 0) - 1;
+s32 func_0000B0FC(SuStateObj *arg0, s32 arg1) {
+    return (func_00017FD4(arg0->unk04, arg1, 2) > 0) - 1;
 }
 
 struct Sd0B124 {

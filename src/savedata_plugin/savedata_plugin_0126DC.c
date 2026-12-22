@@ -191,8 +191,8 @@ extern "C" void *func_00012D18(Class_000227B8Ex *o) {
     return *it;
 }
 
-s32 func_00010994(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x10);
+s32 func_00010994(SuStateObj *arg0) {
+    return arg0->unk10;
 }
 
 void func_0001099C(Class_000227B8Ex *o)

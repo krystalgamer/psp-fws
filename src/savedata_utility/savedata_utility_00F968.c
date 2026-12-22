@@ -5,8 +5,8 @@
 #include "savedata_utility_decls.h"
 
 #if FW_VERSION == 100
-s32 func_0000F968(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x10);
+s32 func_0000F968(SuStateObj *arg0) {
+    return arg0->unk10;
 }
 
 void func_0000F970(Class_00025348 *o)

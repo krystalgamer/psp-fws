@@ -210,12 +210,12 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000CA34);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
-s32 func_0000CAA4(void *arg0, s32 *arg1, s32 *arg2) {
+s32 func_0000CAA4(SuStateObj *arg0, s32 * arg1, s32 * arg2) {
     if (arg2 != NULL) {
-        *arg2 = M2C_FIELD(arg0, s32 *, 0x50);
+        *arg2 = arg0->unk50;
     }
     if (arg1 != NULL) {
-        *arg1 = M2C_FIELD(arg0, s32 *, 0x4C);
+        *arg1 = arg0->unk4C;
     }
     return 0;
 }
@@ -354,14 +354,14 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A798);
 #endif
 
 #if FW_VERSION == 150
-void func_0000A798(void *arg0) {
+void func_0000A798(SuStateObj *arg0) {
     s32 var_v0;
 
     var_v0 = func_00016470();
     if (var_v0 < 0) {
         var_v0 = 1;
     }
-    M2C_FIELD(arg0, s32 *, 0x20) = var_v0;
+    arg0->unk20 = var_v0;
 }
 #endif
 
@@ -445,7 +445,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A9D4);
 #if FW_VERSION == 100
 namespace paf { void Sleep(int); }
 extern "C" s32 sceKernelSysClock2USec(void *clock, u32 *sec, u32 *usec);
-s32 func_00009B3C(void *o) {
+s32 func_00009B3C(SuStateObj *o) {
     u32 t0[2];
     u32 t1[2];
     u32 s0, u0, s1, u1;
@@ -456,7 +456,7 @@ s32 func_00009B3C(void *o) {
     }
     sceKernelSysClock2USec(t0, &s0, &u0);
     for (;;) {
-        if (M2C_FIELD(o, s32 *, 0x20) >= 2) {
+        if (o->unk20 >= 2) {
             break;
         }
         if (sceKernelGetSystemTime(t1) != 0) {
@@ -470,7 +470,7 @@ s32 func_00009B3C(void *o) {
         }
         paf::Sleep(1000);
     }
-    r = ((M2C_FIELD(o, s32 *, 0x24) & 0x10) ? 0x7FEFEF78 : 0) + 0x80101088;
+    r = ((o->unk24 & 0x10) ? 0x7FEFEF78 : 0) + 0x80101088;
 end:
     return r;
 }
@@ -487,10 +487,10 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A3C4);
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-s32 func_00009C20(void *arg0) {
+s32 func_00009C20(SuStateObj *arg0) {
     s32 r;
 
-    switch (M2C_FIELD(arg0, s32 *, 0x20)) {
+    switch (arg0->unk20) {
     case 0:
         r = 0x80101081;
         break;
@@ -501,7 +501,7 @@ s32 func_00009C20(void *arg0) {
         break;
     default:
     check:
-        r = (M2C_FIELD(arg0, s32 *, 0x24) & 0x10) ? 0 : 0x80101088;
+        r = (arg0->unk24 & 0x10) ? 0 : 0x80101088;
         break;
     }
     return r;
@@ -964,13 +964,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A408);
 #endif
 
 #if FW_VERSION == 100
-s32 func_0000A408(void *arg0, s32 arg1) {
+s32 func_0000A408(SuStateObj *arg0, s32 arg1) {
     s32 temp_v1;
     s32 var_a2;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0xC);
+    temp_v1 = arg0->unk0C;
     var_a2 = 0;
-    if ((temp_v1 != 0) && (M2C_FIELD(arg0, s32 *, 8) >= arg1)) {
+    if ((temp_v1 != 0) && (arg0->unk08 >= arg1)) {
         var_a2 = M2C_FIELD(((arg1 * 0x34) + temp_v1), s32 *, 0x30);
     }
     return var_a2;
@@ -1859,14 +1859,14 @@ void func_0000B964(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_0000C164(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC) != 0;
+s32 func_0000C164(SuStateObj *arg0) {
+    return arg0->unk0C != 0;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-s32 func_0000CB18(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC) != 0;
+s32 func_0000CB18(SuStateObj *arg0) {
+    return arg0->unk0C != 0;
 }
 #endif
 
@@ -2069,8 +2069,8 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E554);
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000CA64);
 
-void func_0000CB34(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x38) = Job_Start(0, (s32 *) func_0000CB80, arg0, -1, -1, &func_0000C728);
+void func_0000CB34(SuStateObj *arg0) {
+    arg0->unk38 = Job_Start(0, (s32 *) func_0000CB80, arg0, -1, -1, &func_0000C728);
 }
 #endif
 

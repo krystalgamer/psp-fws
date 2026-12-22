@@ -1568,8 +1568,8 @@ extern "C" void *func_0000FCE4(Class_00020098Ex *o) {
     return *it;
 }
 
-s32 func_0000FD48(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x10);
+s32 func_0000FD48(SuStateObj *arg0) {
+    return arg0->unk10;
 }
 
 void func_0000FD50(Class_00020098Ex *o)
