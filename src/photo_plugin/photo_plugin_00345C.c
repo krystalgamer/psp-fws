@@ -266,8 +266,7 @@ s32 PhViewerInit() __asm__("func_0001B7B4");
 extern "C" void func_0001B1CC(void *v);
 extern "C" void func_0001A988(void *v);
 extern "C" void func_00005534(void *v);
-void PhViewerShow(void *v, PhItem *it, s32 dir) __asm__("func_00003F04");
-void PhViewerShow(void *v, PhItem *it, s32 dir) {
+void func_00003F04(void *v, PhItem *it, s32 dir) {
     PhItem *cur;
     PhItem *old;
     s32 kind;

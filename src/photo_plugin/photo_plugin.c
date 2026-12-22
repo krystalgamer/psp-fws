@@ -82,8 +82,7 @@ void func_0000015C(s32 arg0) {
 
 #if FW_VERSION == 100
 // symbol: func_00000180
-void PhOnExitEvent(s32 widget, void *event) __asm__("func_00000180");
-void PhOnExitEvent(s32 widget, void *event) {
+extern "C" void func_00000180(s32 widget, void *event) {
     PhotoMode *t;
 
     if (M2C_FIELD(event, u16 *, 4) != 0x401) {
@@ -753,8 +752,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00000B28);
 #if FW_VERSION < 150
 // symbol: func_00000B78
 extern const char D_0002E57C[];
-void PhCenterTitle(paf::PhWidget *w) __asm__("func_00000B78");
-void PhCenterTitle(paf::PhWidget *w) {
+extern "C" void func_00000B78(paf::PhWidget *w) {
     float tw = 226.0f;
     paf::PhText *t = PHOTO_WIDGET_CAST(paf::PhText, w);
 
@@ -795,8 +793,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00000D58);
 // symbol: func_00000D80
 extern const char D_0002E594[];
 extern const char D_0002E5A8[];
-void PhFitLabel(paf::PhWidget *w) __asm__("func_00000D80");
-void PhFitLabel(paf::PhWidget *w) {
+extern "C" void func_00000D80(paf::PhWidget *w) {
     float tw = 0.0f;
     paf::PhText *t = PHOTO_WIDGET_CAST(paf::PhText, w);
 
@@ -1301,8 +1298,8 @@ static inline Str_0000389C operator+(const Str_0000389C &a, const char *b) {
     Str_0000389C r(a);
     return r.Append(b, sce_paf_private_strlen((s32) b));
 }
-void PhSetAlpha(const char *name, float alpha) __asm__("func_00001BB0");
-void PhSetAlpha(const char *name, float alpha) {
+void func_00001BB0(s32 name_, float alpha) {
+    const char *name = (const char *) name_;
     Str_0000389C s(name);
     Str_0000389C n = s + D_00021D40;
     paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(n.buf);

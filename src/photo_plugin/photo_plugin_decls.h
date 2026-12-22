@@ -3690,9 +3690,9 @@ extern u8 D_00032FC5;
 extern s8 D_0003304C;
 extern s8 D_0003318D;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
-extern M2C_UNK func_00000180;
-extern M2C_UNK func_00000B78;
-extern M2C_UNK func_00000D80;
+void func_00000180(s32 widget, void *event);
+void func_00000B78(paf::PhWidget *w);
+void func_00000D80(paf::PhWidget *w);
 #if FW_VERSION == 100
 void func_00002B98(void *);
 #else
@@ -3704,7 +3704,7 @@ extern s32 func_0000738C;
 extern s32 func_000076C0;
 extern M2C_UNK func_0000F304;
 extern M2C_UNK func_00011470;
-extern s32 func_0001AD40;
+void func_0001AD40(s32 cancelled, PhJobRec *rec, s32 x, s32 status);
 extern s32 func_0001C96C;
 void func_00025028(s32, void *, void *);
 extern M2C_UNK func_00026590;
@@ -3823,7 +3823,11 @@ void func_00003DCC(struct Unk_func_00003DCC_0 *arg0);
 void func_00003E14(struct Unk_func_00003E14_0 *arg0);
 void func_00003E38(void);
 void func_00003E5C(struct Unk_func_00003E5C_0 *arg0);
+#if FW_VERSION < 150
+void func_00003F04(void *v, PhItem *it, s32 dir);
+#else
 s32 func_00003F04(s32, s32, s32);
+#endif
 void func_00003F20(struct Unk_func_00003F20_0 *arg0, s32 arg1);
 void func_00003FB8(M2C_UNK **arg0);
 void func_00003FF0(M2C_UNK **arg0);
@@ -3922,10 +3926,18 @@ paf::PhInfoList *func_0000A49C(PhInfoOwner *o);
 #endif
 void func_0000A52C(void *arg0, void **arg1);
 void func_0000A550(s32 arg0, void **arg1);
+#if FW_VERSION == 100
+void func_0000A584(void *o);
+#else
 s32 func_0000A584(s32);
+#endif
 void func_0000A5B4(void);
 s32 func_0000A5E4(s32);
+#if FW_VERSION == 100
+void func_0000A810(void *o);
+#else
 M2C_UNK func_0000A810(void *);
+#endif
 void func_0000A8B0(void *arg0, void **arg1);
 void func_0000A91C(void *arg0);
 s32 func_0000A960(void *arg0);
@@ -3994,7 +4006,11 @@ void func_0000D9C8(s32 p);
 void func_0000DA8C(s32 p);
 void func_0000DB60(s32 arg0, s32 arg1);
 void func_0000DB98(void *arg0);
+#if FW_VERSION == 100
+void func_0000DBD0(PhListOwner2 *o);
+#else
 s32 func_0000DBD0(s32);
+#endif
 M2C_UNK func_0000DDC0(s32);
 void func_0000DE08_v260(s32 arg0, s32 arg1);
 void func_0000DE8C(s32 close);
@@ -4004,7 +4020,11 @@ M2C_UNK func_0000DF58(s32);
 void func_0000E1B8(s32 arg0, s32 arg1);
 void func_0000E208(void);
 void func_0000E8D4(void);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0000E904(void *p, bool anim);
+#else
 void func_0000E904(void *p, s32 a);
+#endif
 void func_0000EBCC(s32 arg0, s32 arg1, s32 arg2);
 void func_0000EC50_v250(void);
 void func_0000ECD8(void);
@@ -4293,7 +4313,11 @@ void func_0001CEE4(s32 arg0, s32 arg1, s32 arg2);
 void func_0001D000(s32 cancelled, PhJobRec *rec, s32 x, s32 status);
 void func_0001D0BC(s32 arg0);
 void func_0001D0D8(s32 arg0);
+#if FW_VERSION == 100
+void func_0001D144(s32);
+#else
 s32 func_0001D144(s32);
+#endif
 M2C_UNK func_0001D298(...);
 void func_0001D8DC(void **arg0, s32 arg1, s32 arg2);
 s32 func_0001DABC(s32, s32);
@@ -4433,7 +4457,11 @@ void func_00021EC4(PhListOwner *obj);
 s32 func_00021F20(s32);
 s32 func_00021FDC(s32, s32);
 s32 func_00022604(s32, void *);
+#if FW_VERSION == 100
+void func_00022734(PhListModel *s, s32 item);
+#else
 s32 func_00022734(s32, s32);
+#endif
 void func_00022BAC(void *arg0);
 void func_00022BF8(void *arg0);
 void func_00022E30(s32 a);

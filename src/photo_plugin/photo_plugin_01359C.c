@@ -741,11 +741,11 @@ void PhArrOwnerDtor(PhArrOwner *o) {
 
 // symbol: func_00022604
 extern "C" void func_00015358(paf::PhWidget *w, paf::PhEvent *e, void *arg);
-void PhSlideTick(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) __asm__("func_00024C30");
 extern "C" void func_00021A70(void *s);
-s32 PhSlideStart(void *s, s32 item) __asm__("func_00022604");
 
-s32 PhSlideStart(void *s, s32 item) {
+s32 func_00022604(s32 s_, void *item_) {
+    void *s = (void *) s_;
+    s32 item = (s32) item_;
     if (__builtin_expect(item == 0, 0)) {
         if (M2C_FIELD(s, s32 *, 0xC) == 0) {
             return 0;
@@ -767,17 +767,14 @@ s32 PhSlideStart(void *s, s32 item) {
     }
     PhSetAnalog((s32) D_00031B40, false);
     if (w != NULL) {
-        w->SetInterval(2, 1000.0f, PhSlideTick, 0);
+        w->SetInterval(2, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00024C30, 0);
     }
     return 1;
 }
 
 // symbol: func_00022734
 extern const char D_00030DE8[];
-s32 PhSlideIndexOf(PhListModel *s, PhItem *it) __asm__("func_00022F88");
-void PhSlideStop(PhListModel *s, s32 item) __asm__("func_00022734");
-
-void PhSlideStop(PhListModel *s, s32 item) {
+void func_00022734(PhListModel *s, s32 item) {
     paf::PhHandler *w = (paf::PhHandler *) ((paf::View *) D_00031B30)->FindWidget(D_00030C74);
 
     if (w != NULL) {
@@ -809,7 +806,7 @@ void PhSlideStop(PhListModel *s, s32 item) {
         func_000183B8(D_00031B40, D_00030DE8, 0, 1, 0);
         PhItem *cur = M2C_FIELD(D_00031B40, PhItem **, 4);
         if (cur->IsBusy() == 2) {
-            item = (s32) s->items.At(PhSlideIndexOf(s, cur) + 1);
+            item = (s32) s->items.At(func_00022F88((s32) s, (s32) cur) + 1);
         }
         if (item != 0) {
             func_00003C40(D_00031B40);
