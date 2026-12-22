@@ -2085,7 +2085,7 @@ void func_0000BD58(void *arg0, s32 arg1);
 void func_0000BD60(void *arg0, s32 arg1, s32 arg2);
 #endif
 #if FW_VERSION == 100
-s32 func_0000BDB8(SuStateObj *arg0, s32 arg1);
+s32 func_0000BDB8(void *arg0, s32 arg1);
 #endif
 s32 func_0000BDE0(void *arg0);
 s32 func_0000BDF0(void *arg0);
@@ -2293,7 +2293,7 @@ s32 func_00013804(void *p);
 void *func_00013898(void *dst, const void *src, u32 n);
 s32 func_000138E8(SuPair120 *p);
 #if FW_VERSION == 100
-s32 func_0001391C(SuStateObj *arg0, s32 * arg1, s32 * arg2);
+s32 func_0001391C(void *arg0, s32 * arg1, s32 * arg2);
 #endif
 void *func_0001392C(void *dst, s32 c, u32 n);
 s32 func_00013954(void *o, char *buf, s32 size);

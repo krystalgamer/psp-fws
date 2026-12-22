@@ -5117,11 +5117,11 @@ void func_0000BD58(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000BD60);
 
-s32 func_0000BDB8(SuStateObj *arg0, s32 arg1) {
+s32 func_0000BDB8(void *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 1;
-    if (!(arg0->unk08 & 0x18) || (arg1 != arg0->unk10)) {
+    if (!(M2C_FIELD(arg0, s32 *, 0x08) & 0x18) || (arg1 != M2C_FIELD(arg0, s32 *, 0x10))) {
         var_v1 = 0;
     }
     return var_v1;
@@ -6744,16 +6744,16 @@ s32 func_000138E8(SuPair120 *p) {
     return ret;
 }
 
-s32 func_0001391C(SuStateObj *arg0, s32 * arg1, s32 * arg2) {
+s32 func_0001391C(void *arg0, s32 * arg1, s32 * arg2) {
     s32 var_v0;
 
     var_v0 = 0x80084002;
     if (arg0 != NULL) {
         if (arg2 != NULL) {
-            *arg2 = arg0->unk138;
+            *arg2 = M2C_FIELD(arg0, s32 *, 0x138);
         }
         if (arg1 != NULL) {
-            *arg1 = arg0->unk134;
+            *arg1 = M2C_FIELD(arg0, s32 *, 0x134);
         }
         var_v0 = 0;
     }

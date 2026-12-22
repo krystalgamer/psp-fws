@@ -402,11 +402,11 @@ void func_0000BD60(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-s32 func_0000BDB8(SuStateObj *arg0, s32 arg1) {
+s32 func_0000BDB8(void *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 1;
-    if (!(arg0->unk08 & 0x18) || (arg1 != arg0->unk10)) {
+    if (!(M2C_FIELD(arg0, s32 *, 0x08) & 0x18) || (arg1 != M2C_FIELD(arg0, s32 *, 0x10))) {
         var_v1 = 0;
     }
     return var_v1;
