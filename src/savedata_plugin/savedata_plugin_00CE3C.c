@@ -1596,9 +1596,9 @@ Arr_0000E83C::Arr_0000E83C(const VAlloc_0000E83C &) : data(NULL), count(0), capa
 
 #if FW_VERSION >= 102 && FW_VERSION < 271
 void func_0000E83C(struct Unk_func_0000E83C_0 *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((SuVec *)arg0)->data = 0;
+    ((SuVec *)arg0)->count = 0;
+    ((SuVec *)arg0)->capacity = 0;
 }
 #endif
 
@@ -1626,9 +1626,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E84C);
 
 #if FW_VERSION < 282
 void func_0000B37C(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((SuVec *)arg0)->data = 0;
+    ((SuVec *)arg0)->count = 0;
+    ((SuVec *)arg0)->capacity = 0;
 }
 #else
 void func_0000DDAC(struct Unk_func_0000DDAC_0 *arg0) {
@@ -1820,9 +1820,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_00022550D0Ev);
 
 #if FW_VERSION < 250
 void func_0000B914(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((SuVec *)arg0)->data = 0;
+    ((SuVec *)arg0)->count = 0;
+    ((SuVec *)arg0)->capacity = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
 }
@@ -2152,9 +2152,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E7C0);
 
 #if FW_VERSION == 271
 void func_0000E83C(struct Unk_func_0000E83C_0 *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((SuVec *)arg0)->data = 0;
+    ((SuVec *)arg0)->count = 0;
+    ((SuVec *)arg0)->capacity = 0;
 }
 #endif
 
@@ -3358,7 +3358,7 @@ void func_00011834(s32 arg0) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 271
 void func_00011834(s32 arg0) {
-    M2C_FIELD(arg0, s32 *, 0xA34) = 0;
+    ((SdSaveParam *)arg0)->unkA34 = 0;
     sce_paf_private_memset(arg0 + 0xA20, 0, 0x10);
     func_0001186C(arg0);
 }
@@ -3388,10 +3388,10 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0001195C);
 void func_0000F480(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0xA34);
+    temp_v0 = ((SdSaveParam *)arg0)->unkA34;
     if (temp_v0 != 0) {
         func_0001646C(temp_v0);
-        M2C_FIELD(arg0, s32 *, 0xA34) = 0;
+        ((SdSaveParam *)arg0)->unkA34 = 0;
     }
 }
 #endif
@@ -3460,7 +3460,7 @@ void func_0000F644(void *arg0) {
     if (temp_v0 != 0) {
         operator delete[]((void *) (temp_v0));
         M2C_FIELD(arg0, s32 *, 0xA30) = 0;
-        M2C_FIELD(arg0, s32 *, 0xA34) = 0;
+        ((SdSaveParam *)arg0)->unkA34 = 0;
         M2C_FIELD(arg0, s32 *, 0xA38) = 0;
     }
 }

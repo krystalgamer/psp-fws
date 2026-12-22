@@ -1319,9 +1319,9 @@ Arr_0000A670::~Arr_0000A670() {
 }
 
 void func_0000A6C0(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((SuVec *)arg0)->data = 0;
+    ((SuVec *)arg0)->count = 0;
+    ((SuVec *)arg0)->capacity = 0;
 }
 
 void func_0000A6D0(s32 arg0) {
@@ -1471,9 +1471,9 @@ Class_0001FE50::~Class_0001FE50() {
 }
 
 void func_0000ACC8(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((SuVec *)arg0)->data = 0;
+    ((SuVec *)arg0)->count = 0;
+    ((SuVec *)arg0)->capacity = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
 }

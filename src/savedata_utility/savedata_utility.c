@@ -608,13 +608,13 @@ s32 func_000008EC(s32 a, void *b) {
 check:
     if ((M2C_FIELD(o, s32 *, 0x30) & 1) && M2C_FIELD(o, s32 *, 0x30) < 6) {
         if (M2C_FIELD(o, s32 *, 0x30) == 3) {
-            void *p = M2C_FIELD(o, void **, 0x5C4);
+            void *p = ((SdSaveParam *)o)->newData;
             if (p != 0 && M2C_FIELD(p, s32 *, 0xC) != 0) return 0x80103008;
         }
-        if (M2C_FIELD(o, s32 *, 0x590) != 0) return 0x80103008;
-        if (M2C_FIELD(o, s32 *, 0x5A0) != 0) return 0x80103008;
-        if (M2C_FIELD(o, s32 *, 0x5B0) != 0) return 0x80103008;
-        if (M2C_FIELD(o, s32 *, 0x5C0) != 0) return 0x80103008;
+        if (((SdSaveParam *)o)->icon0.path != 0) return 0x80103008;
+        if (((SdSaveParam *)o)->icon1.path != 0) return 0x80103008;
+        if (((SdSaveParam *)o)->pic1.path != 0) return 0x80103008;
+        if (((SdSaveParam *)o)->snd0.path != 0) return 0x80103008;
     }
     return 0;
 get_flag:
@@ -4133,7 +4133,7 @@ s32 func_00004318(void *self, void *job) {
         paf::PhWidget *w = M2C_FIELD(self, paf::PhWidget **, 0x38);
         paf::View *view = (paf::View *) M2C_FIELD(*o, void *(**)(void **), 0x24)(o);
         void *item = M2C_FIELD(job, void **, 0x1C);
-        s32 kind = M2C_FIELD(item, s32 *, 0x10);
+        s32 kind = ((SuListItem *)item)->id;
         void *p = job;
         if (kind == 2) {
             func_0000D674(view, w, M2C_FIELD(job, s32 *, 0x10));

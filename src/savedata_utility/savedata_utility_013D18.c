@@ -981,7 +981,7 @@ Class_000252B8::~Class_000252B8() {
 }
 
 void func_000157FC(s32 arg0) {
-    M2C_FIELD(arg0, s32 *, 0xA34) = 0;
+    ((SdSaveParam *)arg0)->unkA34 = 0;
     sce_paf_private_memset(arg0 + 0xA20, 0, 0x10);
     func_00015834(arg0);
 }
@@ -1003,10 +1003,10 @@ void func_00015834(s32 arg0)
 void func_0000E454(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0xA34);
+    temp_v0 = ((SdSaveParam *)arg0)->unkA34;
     if (temp_v0 != 0) {
         func_00019DE0(temp_v0);
-        M2C_FIELD(arg0, s32 *, 0xA34) = 0;
+        ((SdSaveParam *)arg0)->unkA34 = 0;
     }
 }
 
@@ -1020,7 +1020,7 @@ s32 func_0000E490(void *o) {
         return 0x80102006;
     }
     ret = 0;
-    if (M2C_FIELD(o, s32 *, 0xA34) == 0) {
+    if (((SdSaveParam *)o)->unkA34 == 0) {
         ret = func_00013F5C(name, 0);
         if (ret < 0) {
             M2C_FIELD(o, s32 *, 0x10) = 2;
@@ -1029,7 +1029,7 @@ s32 func_0000E490(void *o) {
         if (ret == 0) {
             return 0x80102000;
         }
-        M2C_FIELD(o, s32 *, 0xA34) = ret;
+        ((SdSaveParam *)o)->unkA34 = ret;
         if (ret < 0) {
             return ret;
         }
@@ -1043,7 +1043,7 @@ void func_0000E520(void *arg0) {
     u8 buf[0x504];
 
     sce_paf_private_memset((s32) buf, 0, 0x504);
-    if (func_000186CC(M2C_FIELD(arg0, s32 *, 0xA34), buf) != 0) {
+    if (func_000186CC(((SdSaveParam *)arg0)->unkA34, buf) != 0) {
         M2C_FIELD(arg0, s32 *, 0x10) = 2;
     }
     M2C_FIELD(arg0, u8 *, 0xA30) = buf[0x500];

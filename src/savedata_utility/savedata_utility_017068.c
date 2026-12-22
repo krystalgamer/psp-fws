@@ -1444,9 +1444,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001A338);
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
 void func_0001A59C(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((SuVec *)arg0)->data = 0;
+    ((SuVec *)arg0)->count = 0;
+    ((SuVec *)arg0)->capacity = 0;
     M2C_FIELD(arg0, s8 *, 0xC) = 0;
     M2C_FIELD(arg0, s8 *, 0xEC) = 0;
     M2C_FIELD(arg0, s16 *, 0xFA) = 0;
@@ -2122,9 +2122,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00015EDC);
 
 #if FW_VERSION >= 102 && FW_VERSION < 271
 void func_00015F80(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((SuVec *)arg0)->data = 0;
+    ((SuVec *)arg0)->count = 0;
+    ((SuVec *)arg0)->capacity = 0;
 }
 
 void func_00015F90(void *arg0, s32 arg1) {

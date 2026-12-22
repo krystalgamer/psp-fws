@@ -468,7 +468,7 @@ extern "C" void func_00006D58(s32 cancelled, Obj72F0 *self, s32 job, u32 err) {
             idx = self->unk38->unk33C;
         }
         void *item = func_00012CB4(l, idx);
-        void *data = M2C_FIELD(item, void **, 0x1C);
+        void *data = ((SuListItem *)item)->entry;
         if (func_0000CE9C(data) != 0) {
             func_00010104(2, 1);
             func_000065FC(0x12);
@@ -541,7 +541,7 @@ extern "C" void func_00007050(s32 arg0, Obj72F0 *arg1) {
     }
     void *item = func_00012CB4(l, idx);
     s32 sp20, sp24;
-    func_0000978C(M2C_FIELD(item, void **, 0x1C), &sp20, &sp24);
+    func_0000978C(((SuListItem *)item)->entry, &sp20, &sp24);
     struct { VWStr s; s32 pad[6]; } sp;
     if (arg0 == 0) {
         if (((s32 (*)(void))func_00006608)() != 3) {
@@ -617,7 +617,7 @@ extern "C" void func_000072F0(s32 arg0, Obj72F0 *arg1) {
             idx = arg1->unk38->unk33C;
         }
         void *item = func_00012CB4(l, idx);
-        func_0000978C(M2C_FIELD(item, void **, 0x1C), &sp20, &sp24);
+        func_0000978C(((SuListItem *)item)->entry, &sp20, &sp24);
         func_00010104(1, 0);
         vsh::BusyIcon_Inc();
         const u16 *txt = (const u16 *)scePaf_BB3CBD19((s32)arg1->unk1C->GetView(), &D_00022200, -1);
