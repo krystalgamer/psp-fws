@@ -60,7 +60,7 @@ void func_00028950(s32 arg0, s32 arg1) {
     void *temp_v0;
 
     temp_v0 = func_0002968C(arg0, arg1);
-    if (M2C_FIELD(temp_v0, s8 *, 0x35) != 0) {
+    if (((PhotoRawBytes *)temp_v0)->s35 != 0) {
 
     } else {
         func_00028BEC(arg0, (s32) temp_v0);

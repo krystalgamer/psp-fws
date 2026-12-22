@@ -212,7 +212,7 @@ s32 func_0001C054(void *arg0) {
     s32 temp_s0;
     void **temp_a1;
 
-    temp_a1 = M2C_FIELD(arg0, void ***, (0x54 + LAYOUT_103_M4));
+    temp_a1 = ((PhotoVer103M4 *)arg0)->unk54.pp;
     M2C_FIELD(*temp_a1, M2C_UNK (**)(void *, void **), 8)(&sp0, temp_a1);
     temp_s0 = func_0001A5EC((s32) arg0, (const char **) &sp0);
     ((Str_0000389C *) (&sp0))->~Str_0000389C();

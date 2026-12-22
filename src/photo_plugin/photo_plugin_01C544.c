@@ -159,7 +159,7 @@ VStrC func_0001CA60(const PhStrHolder *h) {
 void func_0001E674(void *arg0) {
     s32 temp_s0;
 
-    temp_s0 = M2C_FIELD(arg0, s32 *, 8);
+    temp_s0 = ((PhotoRawObj *)arg0)->unk08.s;
     if (temp_s0 == 0) {
 
     } else {
@@ -171,7 +171,7 @@ void func_0001E674(void *arg0) {
 void func_0001E6B4(void *arg0) {
     s32 temp_s0;
 
-    temp_s0 = M2C_FIELD(arg0, s32 *, 8);
+    temp_s0 = ((PhotoRawObj *)arg0)->unk08.s;
     if (temp_s0 == 0) {
 
     } else {
@@ -185,11 +185,11 @@ s32 func_0001E6F4(void) {
 }
 
 s32 func_0001E6FC(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, (0x40 + LAYOUT_150_M12)) + M2C_FIELD(arg0, s32 *, (0x50 + LAYOUT_150_M12));
+    return ((PhotoVer150M12 *)arg0)->unk40 + ((PhotoVer150M12 *)arg0)->unk50;
 }
 
 s32 func_0001E70C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, (0x50 + LAYOUT_150_M12));
+    return ((PhotoVer150M12 *)arg0)->unk50;
 }
 
 void func_0001E714(void) {
@@ -211,7 +211,7 @@ s32 func_0001E75C(void) {
 void func_0001E764(void *arg0) {
     s32 temp_s0;
 
-    temp_s0 = M2C_FIELD(arg0, s32 *, 8);
+    temp_s0 = ((PhotoRawObj *)arg0)->unk08.s;
     if (temp_s0 == 0) {
 
     } else {
@@ -450,7 +450,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001D690);
 void func_0001D8DC(void **arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
 
-    temp_v0 = M2C_FIELD(M2C_FIELD(arg0, void **, (0x54 + LAYOUT_103_M4)), void ***, 0x14);
+    temp_v0 = (void **)((PhotoRawObj *)((PhotoVer103M4 *)arg0)->unk54.p)->unk14.p;
     if (temp_v0 != NULL) {
         M2C_FIELD(*temp_v0, M2C_UNK (**)(void **), 0xC)(temp_v0);
     } else {

@@ -176,7 +176,7 @@ PhMapVal::PhMapVal(s32 type, s32 count, const u8 *p, const u8 *base, u8 big) {
 void func_00017660(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 4);
+    temp_v0 = ((PhotoRawObj *)arg0)->unk04.s;
     if (temp_v0 == 0) {
 
     } else {
@@ -187,7 +187,7 @@ void func_00017660(void *arg0) {
 void func_0002CA60(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 4);
+    temp_v0 = ((PhotoRawObj *)arg0)->unk04.s;
     if (temp_v0 == 0) {
 
     } else {
@@ -196,7 +196,7 @@ void func_0002CA60(void *arg0) {
 }
 
 s32 func_000176C0(void *arg0) {
-    return *M2C_FIELD(arg0, s32 **, 4);
+    return *((PhotoRawObj *)arg0)->unk04.sp;
 }
 
 u16 func_0002CA9C(struct Unk_func_0002CA9C_0 *arg0) {

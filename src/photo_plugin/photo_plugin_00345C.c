@@ -273,21 +273,21 @@ void func_00003F04(void *v, PhItem *it, s32 dir) {
     if (it == NULL) {
         return;
     }
-    if (M2C_FIELD(v, u8 *, 0x1C) == 0) {
+    if (((PhotoRawBytes *)v)->u1C == 0) {
         ((s32 (*)())func_0001B7B4)();
     }
-    cur = M2C_FIELD(v, PhItem **, 4);
+    cur = (PhItem *)((PhotoRawObj *)v)->unk04.p;
     if (it == cur) {
         return;
     }
     if (__builtin_expect(cur != NULL, 0)) {
         if (cur->IsBusy() == 0) {
-            old = M2C_FIELD(v, PhItem **, 4);
+            old = (PhItem *)((PhotoRawObj *)v)->unk04.p;
             func_000182F8_v100(old);
             func_00004460((struct Unk_func_00004460_0 *) old);
         }
     }
-    M2C_FIELD(v, PhItem **, 4) = it;
+    (PhItem *)((PhotoRawObj *)v)->unk04.p = it;
     func_0001C81C((struct Unk_func_0001BDB4_0 *) v);
     kind = it->IsBusy();
     func_00007FE0(v, kind, d);
