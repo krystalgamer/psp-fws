@@ -1454,7 +1454,45 @@ void func_00005404(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_bpf", _sce_pspnet_ifioctl);
+s32 _sce_pspnet_ifioctl(struct socket *so, u32 cmd, void *data, s32 p) {
+    struct ifnet *ifp;
+    s32 ret = 0;
+    s32 err;
+
+    ifp = ifunit_inline((const char *)data);
+    if (ifp == NULL) {
+        return 0x80410180;
+    }
+    if (p > 0) {
+        sceNetIfhandleWaitSema(ifp->if_sce_sema104, 1, 0);
+    } else {
+        if (sceNetIfhandlePollSema(ifp->if_sce_sema104, 1) < 0) {
+            return 0x80410181;
+        }
+    }
+    ifp->if_sce_unk10C = 0;
+    err = func_000064CC(so, cmd, data);
+    if (err != 0) {
+        if (err == 0x7D) {
+            ret = 0x80410183;
+        } else {
+            ret = (err == 2) ? 0x80410184 : 0x80410182;
+        }
+        goto after_err;
+    }
+    if (p > 0) {
+        while (ifp->if_sce_unk108 > 0) {
+            sceNetIfhandleWaitSema(ifp->if_sce_sema100, 1, 0);
+            ifp->if_sce_unk108--;
+        }
+        ret = ifp->if_sce_unk10C;
+    }
+after_err:
+    if ((p > 0) | (err != 0)) {
+        sceNetIfhandleSignalSema(ifp->if_sce_sema104, 1);
+    }
+    return ret;
+}
 
 s32 ifconf(u32 cmd, void *data) {
     struct ifconf *ifc = (struct ifconf *)data;
