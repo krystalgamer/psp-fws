@@ -199,13 +199,17 @@ typedef struct GameItem {
 
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); 12 bytes */
-class Str_00000EA0 {
+class VStr {
 public:
     char *buf;
     s32 len;
+    VStr &Assign(const char *s, s32 n);
+    VStr &Assign(const char *s);
+};
+class Str_00000EA0 : public VStr {
+public:
     s32 unk8;
     ~Str_00000EA0();
-    Str_00000EA0 &Assign(const char *s) __asm__("_ZN4VStr6AssignEPKc");
 };
 /* a plugin's interface table (Module::GetInterface(1)) */
 struct GamePluginIface {
@@ -745,17 +749,6 @@ static inline void GameSetLabelText(paf::PhWidget *label, const u16 *text)
 {
     label->vfuncB0(&Str_00000E88Local(text).str, 0);
 }
-#endif
-
-#ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel), real name unknown */
-class VStr {
-public:
-    char *buf;
-    s32 len;
-    VStr &Assign(const char *s, s32 n);
-    VStr &Assign(const char *s);
-};
 #endif
 
 /* the job that reads a game entry's PBP data (1.00 func_000014BC) */

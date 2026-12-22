@@ -191,26 +191,36 @@ class VAlloc {
 public:
     ~VAlloc() {}
 };
-class Str_00003E3C {
+extern "C" void *func_00003F40(void *, const char *);
+extern "C" void *func_0000424C(void *, const char *, s32);
+class VStr {
 public:
     char *buf;
     s32 len;
+    VStr &operator=(const VStr &o);
+    VStr &Append(const char *s, s32 n);
+};
+class Str_00003E3C : public VStr {
+public:
     s32 unk8;
-    Str_00003E3C(const VAlloc &a = VAlloc()) : buf(&PRX_ZERO), len(0) {}
+    Str_00003E3C(const VAlloc &a = VAlloc()) { buf = &PRX_ZERO; len = 0; }
     /* a default ctor without the VAlloc temporary (dialogmain's plain Str()): VMapVal / VMapPair members */
     enum NoAlloc { kNoAlloc };
-    Str_00003E3C(NoAlloc) : buf(&PRX_ZERO), len(0) {}
-    Str_00003E3C(const char *s) : buf(&PRX_ZERO), len(0) {
+    Str_00003E3C(NoAlloc) { buf = &PRX_ZERO; len = 0; }
+    Str_00003E3C(const char *s) {
+        buf = &PRX_ZERO;
+        len = 0;
         *this = s;
     }
-    Str_00003E3C(const Str_00003E3C &o) : buf(&PRX_ZERO), len(0) {
-        *this = o;
+    Str_00003E3C(const Str_00003E3C &o) {
+        buf = &PRX_ZERO;
+        len = 0;
+        VStr::operator=(o);
     }
     ~Str_00003E3C();
-    Str_00003E3C &operator=(const Str_00003E3C &o) __asm__("_ZN4VStraSERKS_");
-    Str_00003E3C &operator=(const char *s) __asm__("func_00003F40");
-    Str_00003E3C &Assign(const char *s, s32 n) __asm__("func_0000424C");
-    Str_00003E3C &Append(const char *s, s32 n) __asm__("_ZN4VStr6AppendEPKci");
+    inline Str_00003E3C &operator=(const Str_00003E3C &o) { return *(Str_00003E3C *)&VStr::operator=(o); }
+    inline Str_00003E3C &operator=(const char *s) { return *(Str_00003E3C *)func_00003F40(this, s); }
+    inline Str_00003E3C &Assign(const char *s, s32 n) { return *(Str_00003E3C *)func_0000424C(this, s, n); }
 };
 #endif
 
@@ -238,29 +248,36 @@ struct VAllocW {
 #define STR_W_EMPTY ((u16 *) &PRX_ZERO)
 #define STR_W_ALLOC VAlloc
 #endif
-/* a wide (16-bit) string (empty = the PRX_ZERO sentinel), real name unknown */
-class Str_0000F020 {
+class VWStr {
 public:
     u16 *buf;
     s32 len;
-    Str_0000F020(const STR_W_ALLOC &a = STR_W_ALLOC()) : buf(STR_W_EMPTY), len(0) {}
-    Str_0000F020(const Str_0000F020 &o) : buf(STR_W_EMPTY), len(0) {
-        *this = o;
-    }
-    Str_0000F020(const u16 *s, const STR_W_ALLOC &a = STR_W_ALLOC()) : buf(STR_W_EMPTY), len(0) {
+    VWStr &operator=(const VWStr &o);
+    VWStr &Append(const u16 *s, s32 n);
+    VWStr &Assign(const u16 *s, s32 n);
 #if FW_VERSION == 100
-        *this = s;
+    VWStr &Assign(const u16 *s);
 #else
-        Assign(s);
+    void Assign(const u16 *s);
 #endif
+};
+/* a wide (16-bit) string (empty = the PRX_ZERO sentinel), real name unknown */
+class Str_0000F020 : public VWStr {
+public:
+    Str_0000F020(const STR_W_ALLOC &a = STR_W_ALLOC()) { buf = STR_W_EMPTY; len = 0; }
+    Str_0000F020(const Str_0000F020 &o) {
+        buf = STR_W_EMPTY;
+        len = 0;
+        VWStr::operator=(o);
+    }
+    Str_0000F020(const u16 *s, const STR_W_ALLOC &a = STR_W_ALLOC()) {
+        buf = STR_W_EMPTY;
+        len = 0;
+        Assign(s);
     }
     ~Str_0000F020();
-    Str_0000F020 &operator=(const Str_0000F020 &o) __asm__("_ZN5VWStraSERKS_");
-    Str_0000F020 &Append(const u16 *s, s32 n) __asm__("_ZN5VWStr6AppendEPKti");
-    Str_0000F020 &Assign(const u16 *s, s32 n) __asm__("_ZN5VWStr6AssignEPKti");
-    void Assign(const u16 *s) __asm__("_ZN5VWStr6AssignEPKt");
-    /* the same function seen through a reference-returning declaration */
-    Str_0000F020 &operator=(const u16 *s) __asm__("_ZN5VWStr6AssignEPKt");
+    inline Str_0000F020 &operator=(const Str_0000F020 &o) { return *(Str_0000F020 *)&VWStr::operator=(o); }
+    inline Str_0000F020 &operator=(const u16 *s) { Assign(s); return *this; }
 };
 #endif
 
@@ -820,14 +837,16 @@ public:
 
 #ifdef __cplusplus
 /* a growable array of Str_00003E3C (vector-like), real name unknown */
+extern "C" void func_00023CB8(s32, s32);
+extern "C" void func_00023C44(void *);
 class VStrArray {
 public:
     Str_00003E3C *data;
     s32 count;
     s32 capacity;
-    void Reserve(s32 n) __asm__("func_00023CB8");
-    void PopBack() __asm__("func_00023C44");
-    void PushBack(const Str_00003E3C &s) __asm__("_ZN9VStrArray8PushBackERK4VStr");
+    inline void Reserve(s32 n) { func_00023CB8((s32)this, n); }
+    inline void PopBack() { func_00023C44(this); }
+    void PushBack(const VStr &s);
 };
 #endif
 
@@ -1255,6 +1274,8 @@ typedef struct VmIface2BC4 {
 
 #ifdef __cplusplus
 /* the main object's unkC0 (1.00): three textures and two micon resources (ctor func_0000E30C) */
+extern "C" void func_0001CA20(s32);
+extern "C" s32 func_0000E770(s32, s32);
 struct VmMainC0 {
     s32 unk0;
     void *unk4;                 /* 0x7F800-byte buffer */
@@ -1272,8 +1293,8 @@ struct VmMainC0 {
     paf::SurfaceRCPtr<paf::Surface> unk20;
     paf::MiconRCPtr<Mp_000094E4> unk24;
     paf::MiconRCPtr<Mp_00009514> unk28;
-    void Reset() __asm__("func_0001CA20");
-    s32 GetFlag(s32 i) __asm__("func_0000E770");
+    inline void Reset() { func_0001CA20((s32)this); }
+    inline s32 GetFlag(s32 i) { return func_0000E770((s32)this, i); }
 };
 typedef char chk_VmMainC0[(sizeof(VmMainC0) == 0x2C) ? 1 : -1];
 #endif
@@ -2751,7 +2772,7 @@ void func_0001C198(void *arg0);
 s32 func_0001C534(s32, s32);
 void func_0001C6D8(void *arg0, s32 arg1);
 M2C_UNK func_0001C8D4(s32);
-s32 func_0001CA20(s32);
+void func_0001CA20(s32);
 s32 func_0001CA98(s32);
 void func_0001D38C(void **arg0);
 s32 func_0001D3D8(s32);
@@ -2851,7 +2872,7 @@ void func_000236E8(s32 arg0);
 void func_00023AF4(PmPageArray *pages, s32 n);
 #endif
 void func_00023B28(void *pages);
-s32 func_00023CB8(s32, s32);
+void func_00023CB8(s32, s32);
 void func_00023DDC(M2C_UNK **arg0);
 void func_00023E04(M2C_UNK **arg0);
 s32 func_00023E40(struct Unk_func_00023E40_0 *arg0);

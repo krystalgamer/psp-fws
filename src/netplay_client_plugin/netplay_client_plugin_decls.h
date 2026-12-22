@@ -601,7 +601,6 @@ namespace vsh {
 #if FW_VERSION != 100
 extern "C++" {
 namespace vsh {
-    RetByValue SetButtonNavigationString_Back(wchar_t const*);
 }
 }
 #endif
@@ -621,15 +620,22 @@ NcpArg NcpViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4
 #endif
 
 #ifdef __cplusplus
-#if FW_VERSION == 100
 extern "C++" {
+namespace paf {
+    Str_00003E08 FormatString(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *);
+}
 namespace vsh {
+#if FW_VERSION < 201
     Str_00003E08 SetButtonNavigationString_Back(const wchar_t *s);
-    Str_00003E08 SetButtonNavigationString_Enter(const wchar_t *s);
-    int GetString_Enter(Locale locale);
-}
-}
+#else
+    RetByValue SetButtonNavigationString_Back(wchar_t const*);
 #endif
+    Str_00003E08 SetButtonNavigationString_Enter(const wchar_t *s);
+#if FW_VERSION == 100
+    int GetString_Enter(Locale locale);
+#endif
+}
+}
 #endif
 
 #ifdef __cplusplus
@@ -911,8 +917,6 @@ s32 Job_Start(s32, void *job, void *arg, s32, s32, void *done);
 s32 PAF_Resource_DOMGetNodeChildByPos(s32 res, s32 node, s32 pos, s32 *child);
 s32 PAF_Resource_DOMGetNodeData(s32 node);
 s32 PAF_Resource_ResolveRefWString(s32 res, s32 data, s32 lang, void *work, const u16 **str, s32 *len);
-M2C_UNK _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
-M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK func_00000000(...);
 void func_0000015C(void);
 void func_000001AC(void);

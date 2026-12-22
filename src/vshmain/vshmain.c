@@ -2433,17 +2433,18 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00003E88);
 #if FW_VERSION >= 102
 // symbol: func_00003F40
 
-Str_00003E3C &Str_00003E3C::operator=(const char *s) {
+extern "C" void *func_00003F40(void *self_raw, const char *s) {
+    Str_00003E3C *self = (Str_00003E3C *)self_raw;
     s32 n;
 
     n = 0;
     if (s != 0) {
         n = sce_paf_private_strlen(s);
     }
-    return Assign(s, n);
+    return &self->Assign(s, n);
 }
 
-Str_00003E3C &Str_00003E3C::operator=(const Str_00003E3C &o) {
+VStr &VStr::operator=(const VStr &o) {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
@@ -2555,20 +2556,21 @@ VMapInsertResult VMap::Insert(const VMapPair &kv) {
 #if FW_VERSION >= 102
 // symbol: func_0000424C
 
-Str_00003E3C &Str_00003E3C::Assign(const char *s, s32 n) {
-    if (buf != &PRX_ZERO) {
-        sce_paf_private_free2(buf);
+extern "C" void *func_0000424C(void *self_raw, const char *s, s32 n) {
+    Str_00003E3C *self = (Str_00003E3C *)self_raw;
+    if (self->buf != &PRX_ZERO) {
+        sce_paf_private_free2(self->buf);
     }
     if (s != 0 && s[0] != 0) {
-        buf = (char *) sce_paf_private_malloc2(n + 1);
-        len = n;
-        sce_paf_private_memcpy(buf, s, n);
-        buf[n] = 0;
+        self->buf = (char *) sce_paf_private_malloc2(n + 1);
+        self->len = n;
+        sce_paf_private_memcpy(self->buf, s, n);
+        self->buf[n] = 0;
     } else {
-        buf = &PRX_ZERO;
-        len = 0;
+        self->buf = &PRX_ZERO;
+        self->len = 0;
     }
-    return *this;
+    return self;
 }
 
 // symbol: func_000042F8
@@ -7902,7 +7904,18 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000144CC);
 #endif
 
 #if FW_VERSION >= 102
-void Str_0000F020::Assign(const u16 *s) {
+#if FW_VERSION == 100
+VWStr &VWStr::Assign(const u16 *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_wcslen((s32) s);
+    }
+    return Assign(s, n);
+}
+#else
+void VWStr::Assign(const u16 *s) {
     s32 n;
 
     n = 0;
@@ -7911,8 +7924,9 @@ void Str_0000F020::Assign(const u16 *s) {
     }
     Assign(s, n);
 }
+#endif
 
-Str_0000F020 &Str_0000F020::Assign(const u16 *s, s32 n) {
+VWStr &VWStr::Assign(const u16 *s, s32 n) {
     if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
@@ -10057,7 +10071,7 @@ void ***func_0000F22C(void ***arg0, void *arg1, void **arg2) {
     return arg0;
 }
 
-Str_0000F020 &Str_0000F020::Append(const u16 *s, s32 n) {
+VWStr &VWStr::Append(const u16 *s, s32 n) {
     u16 *p = (u16 *) sce_paf_private_malloc2((this->len + n + 1) << 1);
     s32 newLen = this->len + n;
 
@@ -10083,7 +10097,7 @@ template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p) : ptr(p) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-Str_0000F020 &Str_0000F020::operator=(const Str_0000F020 &o) {
+VWStr &VWStr::operator=(const VWStr &o) {
     if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
@@ -10126,7 +10140,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000110A0);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain", func_0001392C);
 
-Str_0000F020 &Str_0000F020::operator=(const Str_0000F020 &o) {
+VWStr &VWStr::operator=(const VWStr &o) {
     if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
@@ -13163,7 +13177,8 @@ void func_00023B28(void *pages) {
     }
 }
 
-void VStrArray::PushBack(const Str_00003E3C &s) {
+void VStrArray::PushBack(const VStr &s_raw) {
+    const Str_00003E3C &s = *(const Str_00003E3C *)&s_raw;
     Str_00003E3C *p;
 
     if (this->capacity < this->count + 1) {
@@ -13178,11 +13193,12 @@ void VStrArray::PushBack(const Str_00003E3C &s) {
     this->count++;
 }
 
-void VStrArray::PopBack() {
-    (this->data + this->count)[-1].~Str_00003E3C();
-    this->count--;
-    if (this->count < this->capacity - 20) {
-        Reserve(this->capacity - 10);
+extern "C" void func_00023C44(void *self_raw) {
+    VStrArray *self = (VStrArray *)self_raw;
+    (self->data + self->count)[-1].~Str_00003E3C();
+    self->count--;
+    if (self->count < self->capacity - 20) {
+        self->Reserve(self->capacity - 10);
     }
 }
 

@@ -874,19 +874,20 @@ M2C_UNK func_0000E264(void *arg0) {
 
 // symbol: func_0000E2CC
 
-void Arr_0000E254::Clear() {
-    SuStrEntry *p = (SuStrEntry *) data;
+extern "C" void func_0000E2CC(void *self_raw) {
+    Arr_0000E254 *self = (Arr_0000E254 *)self_raw;
+    SuStrEntry *p = (SuStrEntry *) self->data;
     if (p != 0) {
-        for (s32 i = 0; i < count; i++) {
-            ((SuStrEntry *) data)[i].str.~Str_0000053C();
+        for (s32 i = 0; i < self->count; i++) {
+            ((SuStrEntry *) self->data)[i].str.~Str_0000053C();
         }
         {
-            SuStrEntry *old = (SuStrEntry *) data;
+            SuStrEntry *old = (SuStrEntry *) self->data;
             sce_paf_private_free2(old);
         }
-        data = 0;
-        count = 0;
-        capacity = 0;
+        self->data = 0;
+        self->count = 0;
+        self->capacity = 0;
     }
 }
 
@@ -1209,10 +1210,11 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020008);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020010);
 
 #if FW_VERSION == 100
-void Class_000200B8_2::LoadTexture() {
-    paf::SurfaceRCPtr<Rc_00003B4C> *d = (paf::SurfaceRCPtr<Rc_00003B4C> *) &tex;
-    *(s32 *)((char *)this + 0x18) = 0;
-    void *v = ((void *(**)(void *))(**(void ***)(*(char **)((char *)this + 4) + 0x1C)))[9](*(void **)(*(char **)((char *)this + 4) + 0x1C));
+extern "C" void func_0000EE7C(s32 self_raw) {
+    Class_000200B8_2 *self = (Class_000200B8_2 *)self_raw;
+    paf::SurfaceRCPtr<Rc_00003B4C> *d = (paf::SurfaceRCPtr<Rc_00003B4C> *) &self->tex;
+    *(s32 *)((char *)self + 0x18) = 0;
+    void *v = ((void *(**)(void *))(**(void ***)(*(char **)((char *)self + 4) + 0x1C)))[9](*(void **)(*(char **)((char *)self + 4) + 0x1C));
     paf::SurfaceRCPtr<paf::Surface> t = ((paf::View *)v)->GetTexture("icon_loading");
     d->operator=(*(Rc_00003B4C **)&t);
 }

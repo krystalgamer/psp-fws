@@ -695,10 +695,19 @@ public:
 };
 /* a string-like buffer (empty = the PRX_ZERO sentinel); its D1 is out of line; the VStr layout and members */
 extern char PRX_ZERO;
-class Str_0000389C {
+/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
+class VStr {
 public:
     char *buf;
     s32 len;
+    VStr &operator=(const VStr &o);
+    VStr &Append(const char *s, s32 n);
+    VStr &Assign(const char *s, s32 n);
+    VStr &Assign(const char *s);
+};
+
+class Str_0000389C : public VStr {
+public:
     VAlloc alloc;           /* the (empty) allocator: 12 bytes in all */
     Str_0000389C(const char *s, const VAlloc &a = VAlloc()) : alloc(a) {
         buf = &PRX_ZERO;
@@ -713,15 +722,13 @@ public:
     Str_0000389C(const Str_0000389C &o) {
         buf = &PRX_ZERO;
         len = 0;
-        Set(o);
+        VStr::operator=(o);
     }
-    Str_0000389C &Assign(const char *s) __asm__("_ZN4VStr6AssignEPKc");
-    Str_0000389C &Set(const Str_0000389C &o) __asm__("_ZN4VStraSERKS_");
-    Str_0000389C &Append(const char *s, s32 n) __asm__("_ZN4VStr6AppendEPKci");
+    inline Str_0000389C &Set(const Str_0000389C &o) { return *(Str_0000389C *)&VStr::operator=(o); }
 };
 inline Str_0000389C operator+(const Str_0000389C &a, const Str_0000389C &b) {
     Str_0000389C r(a);
-    return r.Append(b.buf, b.len);
+    return *(Str_0000389C *)&r.Append(b.buf, b.len);
 }
 #endif
 
@@ -950,10 +957,19 @@ PhotoArg PhotoViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); 16-bit chars, the VWStr layout; its D1 is out of line */
 extern char PRX_ZERO;
-class Str_000038CC {
+/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
+class VWStr {
 public:
     u16 *buf;
     s32 len;
+    VWStr &operator=(const VWStr &o);
+    VWStr &Append(const u16 *s, s32 n);
+    VWStr &Assign(const u16 *s, s32 n);
+    VWStr &Assign(const u16 *s);
+};
+
+class Str_000038CC : public VWStr {
+public:
     VAlloc alloc;               /* (12 bytes in all) */
     Str_000038CC(const VAlloc &a = VAlloc()) : alloc(a) {
         buf = (u16 *) &PRX_ZERO;
@@ -965,8 +981,7 @@ public:
         Assign(s);
     }
     ~Str_000038CC();
-    Str_000038CC &Assign(const u16 *s) __asm__("_ZN5VWStr6AssignEPKt");
-    Str_000038CC &Set(const Str_000038CC &o) __asm__("_ZN5VWStraSERKS_");
+    inline Str_000038CC &Set(const Str_000038CC &o) { return *(Str_000038CC *)&VWStr::operator=(o); }
 };
 #endif
 
@@ -1772,16 +1787,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
-class VStr {
-public:
-    char *buf;
-    s32 len;
-    VStr &operator=(const VStr &o);
-    VStr &Append(const char *s, s32 n);
-    VStr &Assign(const char *s, s32 n);
-    VStr &Assign(const char *s);
-};
 extern char PRX_ZERO;
 /* VStr plus its (inline) construct-from-buffer ctor; only the substring helper uses it */
 class VStrN : public VStr {
@@ -1849,16 +1854,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
-class VWStr {
-public:
-    u16 *buf;
-    s32 len;
-    VWStr &operator=(const VWStr &o);
-    VWStr &Append(const u16 *s, s32 n);
-    VWStr &Assign(const u16 *s, s32 n);
-    void Assign(const u16 *s);
-};
 extern char PRX_ZERO;
 /* VWStr plus its (inline) construct-from-buffer ctor, for by-value returns */
 class VWStrC : public VWStr {
@@ -2531,7 +2526,7 @@ public:
     Arr_0001E1E4(const Arr_0001E1E4Alloc &a = Arr_0001E1E4Alloc());
     ~Arr_0001E1E4();
     /* (the same instance as Arr_0001E364) */
-    void Clear() __asm__("_ZN12Arr_0001E3645ClearEv");
+    inline void Clear() { ((Arr_0001E364 *)this)->Clear(); }
     u32 Size() const {
         return count;
     }

@@ -55,17 +55,18 @@ VMapVal &VMap::operator[](const Str_00003E3C &key) {
 
 // symbol: func_00003F40
 
-Str_00003E3C &Str_00003E3C::operator=(const char *s) {
+extern "C" void *func_00003F40(void *self_raw, const char *s) {
+    Str_00003E3C *self = (Str_00003E3C *)self_raw;
     s32 n;
 
     n = 0;
     if (s != 0) {
         n = sce_paf_private_strlen(s);
     }
-    return Assign(s, n);
+    return &self->Assign(s, n);
 }
 
-Str_00003E3C &Str_00003E3C::operator=(const Str_00003E3C &o) {
+VStr &VStr::operator=(const VStr &o) {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
@@ -154,20 +155,21 @@ VMapInsertResult VMap::Insert(const VMapPair &kv) {
 
 // symbol: func_0000424C
 
-Str_00003E3C &Str_00003E3C::Assign(const char *s, s32 n) {
-    if (buf != &PRX_ZERO) {
-        sce_paf_private_free2(buf);
+extern "C" void *func_0000424C(void *self_raw, const char *s, s32 n) {
+    Str_00003E3C *self = (Str_00003E3C *)self_raw;
+    if (self->buf != &PRX_ZERO) {
+        sce_paf_private_free2(self->buf);
     }
     if (s != 0 && s[0] != 0) {
-        buf = (char *) sce_paf_private_malloc2(n + 1);
-        len = n;
-        sce_paf_private_memcpy(buf, s, n);
-        buf[n] = 0;
+        self->buf = (char *) sce_paf_private_malloc2(n + 1);
+        self->len = n;
+        sce_paf_private_memcpy(self->buf, s, n);
+        self->buf[n] = 0;
     } else {
-        buf = &PRX_ZERO;
-        len = 0;
+        self->buf = &PRX_ZERO;
+        self->len = 0;
     }
-    return *this;
+    return self;
 }
 
 // symbol: func_000042F8

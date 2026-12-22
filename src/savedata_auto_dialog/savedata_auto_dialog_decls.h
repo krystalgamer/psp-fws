@@ -66,6 +66,17 @@ public:
     ~VAlloc() {}
 };
 /* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
+extern "C" {
+void func_0000FFEC(void *);
+void func_00009204(s32);
+void func_00009220(s32);
+void func_0000EE7C(s32);
+void func_0000E7A4(void *);
+s32 func_00011710(void);
+void func_0000E2CC(void *);
+void func_00011308(s32, s32);
+void func_000111CC(void *, s32);
+}
 class VList {
 public:
     class iterator;
@@ -73,7 +84,7 @@ public:
     s32 count;
     VList(const VAlloc &a = VAlloc());
     ~VList();
-    void Clear() __asm__("func_0000FFEC");
+    inline void Clear() { func_0000FFEC(this); }
     iterator erase(iterator pos) __asm__("func_00010048");
     void splice(iterator pos, VList &x, iterator first, iterator last, s32 n) __asm__("func_00005B90");
 
@@ -209,8 +220,8 @@ class Class_0001FDF8 {
 public:
     Class_0001FDF8();
     virtual ~Class_0001FDF8();
-    void Init() __asm__("func_00009204");
-    void Clear() __asm__("func_00009220");
+    inline void Init() { func_00009204((s32)this); }
+    inline void Clear() { func_00009220((s32)this); }
 
     u8 unk4;
     u8 unk5;
@@ -429,7 +440,7 @@ public:
     s32 unk20;                                  /* 0x20 */
     paf::SurfaceRCPtr<paf::Surface> tex;        /* 0x24 */
     s32 unk28;                                  /* 0x28 */
-    void LoadTexture() __asm__("func_0000EE7C");
+    inline void LoadTexture() { func_0000EE7C((s32)this); }
     void Clear() {
         if (unk1C != 0) {
             delete unk1C;
@@ -539,7 +550,7 @@ public:
     Class_00020010();
     virtual ~Class_00020010();
     virtual void Print();       /* slot 2: prints the class name ("CFileSd") */
-    void Init() __asm__("func_0000E7A4");
+    inline void Init() { func_0000E7A4(this); }
 
     Str_0000053C unk4;
 };
@@ -571,7 +582,7 @@ public:
     Class_00020138();
     virtual ~Class_00020138();
     virtual int vfunc08(paf::View *view, void *param); /* vtable +0x8: init from the dialog param */
-    void Release() __asm__("func_00011710");
+    inline void Release() { ((void (*)(void *))func_00011710)(this); }
     Str_0000053C unk4;
     s32 unk10;
     SuObj *unk14;
@@ -847,7 +858,7 @@ public:
     s32 count;
     s32 capacity;
     Arr_0000E254(const VAlloc &a = VAlloc());
-    void Clear() __asm__("func_0000E2CC");
+    inline void Clear() { func_0000E2CC(this); }
 };
 #endif
 
@@ -900,8 +911,8 @@ public:
     s32 count;
     s32 capacity;
     VStrArray(const VAlloc &a = VAlloc());
-    void Reserve(s32 n) __asm__("func_00011308");
-    void ReserveAtLeast(s32 n) __asm__("func_000111CC");
+    inline void Reserve(s32 n) { func_00011308((s32)this, n); }
+    inline void ReserveAtLeast(s32 n) { func_000111CC(this, n); }
     void PushBack(const VStr &s);
 };
 #endif
@@ -1660,8 +1671,6 @@ M2C_UNK Job_Start(M2C_UNK, void (*)(), s32, M2C_UNK, M2C_UNK, s32 (*)(s32));
 s32 Job_isCanceled(s32);
 void _ZN14Class_0001FE30D0Ev(s32 arg0);
 s32 _ZN14Class_0001FE30D2Ev(s32 arg0);
-void _ZN14Class_0001FEA0C1Ei(void *arg0, s32 arg1);
-void _ZN14Class_0001FEA0C2Ei(void *arg0, s32 arg1);
 M2C_UNK func_00000000(...);
 void func_0000010C(void);
 #if FW_VERSION == 100
@@ -2134,7 +2143,6 @@ void func_0000DA54(s32 arg0, void **arg1, s32 arg2);
 void func_0000DC6C(s32 arg0, void **arg1, s32 arg2);
 void func_0000E254(void *arg0);
 M2C_UNK func_0000E264(void *arg0);
-M2C_UNK func_0000E2CC(void *);
 void func_0000E3E0(s32 *arg0, s32 arg1);
 s32 func_0000E65C(s32);
 s32 func_0000E6EC(s32 arg0);
@@ -2157,7 +2165,6 @@ s32 func_0000EB74(const char *src, s32 flag, u16 *dst, u32 max);
 s32 func_0000EBB4(s32, s32);
 void func_0000EC20(void *arg0, s32 arg1, s32 arg2);
 void func_0000EC78(void *arg0, s32 arg1, s32 arg2);
-s32 func_0000EE7C(s32);
 void func_0000EF10(void *arg0, s32 arg1);
 s32 func_0000EFD4(void *o, s32 job);
 void func_0000F0B0(s32, s32, s32, s32);
@@ -2222,7 +2229,6 @@ s32 func_00010FD4(s32, s32);
 void func_000111BC(void *arg0);
 void func_000111CC(void *arg0, s32 arg1);
 void func_00011294(void *arg0);
-s32 func_00011308(s32, s32);
 void func_0001142C(s32 **arg0);
 void func_00011454(s32 **arg0);
 #if FW_VERSION == 100

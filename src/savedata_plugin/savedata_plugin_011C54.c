@@ -181,10 +181,11 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_000226D0);
 #endif
 
 #if FW_VERSION == 100
-void Class_000212C0::LoadTexture() {
-    paf::SurfaceRCPtr<paf::Surface> *d = &tex;
-    *(s32 *)((char *)this + 0x18) = 0;
-    void *v = ((void *(**)(void *))(**(void ***)(*(char **)((char *)this + 4) + 0x1C)))[9](*(void **)(*(char **)((char *)this + 4) + 0x1C));
+extern "C" void func_00011ED4(s32 self_raw) {
+    Class_000212C0 *self = (Class_000212C0 *)self_raw;
+    paf::SurfaceRCPtr<paf::Surface> *d = &self->tex;
+    *(s32 *)((char *)self + 0x18) = 0;
+    void *v = ((void *(**)(void *))(**(void ***)(*(char **)((char *)self + 4) + 0x1C)))[9](*(void **)(*(char **)((char *)self + 4) + 0x1C));
     paf::SurfaceRCPtr<paf::Surface> t = ((paf::View *)v)->GetTexture("icon_loading");
     func_00005A64(d, *(void **)&t);
 }
@@ -606,16 +607,17 @@ void func_00010BE0(void **arg0) {
 }
 
 #if FW_VERSION == 100
-void VList::Clear() {
-    VListNode *n = head->next;
-    while (n != head) {
+extern "C" void func_00010C38(s32 self_raw) {
+    VList *self = (VList *)self_raw;
+    VListNode *n = self->head->next;
+    while (n != self->head) {
         VListNode *next = n->next;
         sce_paf_private_free2(n);
         n = next;
     }
-    head->next = head;
-    count = 0;
-    head->prev = head;
+    self->head->next = self->head;
+    self->count = 0;
+    self->head->prev = self->head;
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00010C38);

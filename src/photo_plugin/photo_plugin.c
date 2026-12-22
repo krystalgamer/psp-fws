@@ -1296,7 +1296,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00001CF4);
 extern const char D_00021D40[];
 static inline Str_0000389C operator+(const Str_0000389C &a, const char *b) {
     Str_0000389C r(a);
-    return r.Append(b, sce_paf_private_strlen((s32) b));
+    return *(Str_0000389C *)&r.Append(b, sce_paf_private_strlen((s32) b));
 }
 void func_00001BB0(s32 name_, float alpha) {
     const char *name = (const char *) name_;
@@ -1333,7 +1333,7 @@ struct WStr24D4 {
 };
 
 static inline Str_0000389C Cat24D4(const Str_0000389C &a, const Str_0000389C &b) {
-    return Str_0000389C(a).Append(b.buf, b.len);
+    return *(Str_0000389C *)&Str_0000389C(a).Append(b.buf, b.len);
 }
 
 extern "C" void func_00001CC4(void *w_) {
@@ -2046,14 +2046,14 @@ Str_000038CC::~Str_000038CC() {
     }
 }
 
-void VWStr::Assign(const u16 *s) {
+VWStr &VWStr::Assign(const u16 *s) {
     s32 n;
 
     n = 0;
     if (s != NULL) {
         n = sce_paf_private_wcslen((s32) s);
     }
-    Assign(s, n);
+    return Assign(s, n);
 }
 #endif
 

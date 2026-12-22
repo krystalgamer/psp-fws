@@ -366,20 +366,11 @@ void func_0000BC4C(s32 arg0) {
 }
 #endif
 
-void _ZN14Class_0001FEA0C2Ei(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0001FEA0;
-    func_0000BD48(arg0);
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x10) = -1;
-    M2C_FIELD(arg0, s32 *, 0x14) = -1;
-}
-
-void _ZN14Class_0001FEA0C1Ei(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0001FEA0;
-    func_0000BD48(arg0);
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x10) = -1;
-    M2C_FIELD(arg0, s32 *, 0x14) = -1;
+Class_0001FEA0::Class_0001FEA0(s32 arg1) {
+    func_0000BD48(this);
+    M2C_FIELD(this, s32 *, 4) = arg1;
+    M2C_FIELD(this, s32 *, 0x10) = -1;
+    M2C_FIELD(this, s32 *, 0x14) = -1;
 }
 
 Class_0001FEA0::~Class_0001FEA0() {

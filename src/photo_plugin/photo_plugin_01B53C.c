@@ -93,7 +93,7 @@ extern "C" Class_00024FE0 *func_0001BA7C(Class_00023FE0_v100 *self) {
         if (self->child != NULL) {
             Str_0000389C base = PhBaseName(self->child);
 
-            self->Class_00025008::name.Set(Str_0000389C(base));
+            self->Class_00025008::name.VStr::operator=(Str_0000389C(base));
         }
     }
     return self->child;

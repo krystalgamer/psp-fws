@@ -322,15 +322,16 @@ void func_00010BE0(void **arg0) {
     sce_paf_private_free2(var_a0);
 }
 
-void VList::Clear() {
-    VListNode *n = head->next;
-    while (n != head) {
+extern "C" void func_00010C38(s32 self_raw) {
+    VList *self = (VList *)self_raw;
+    VListNode *n = self->head->next;
+    while (n != self->head) {
         VListNode *next = n->next;
         sce_paf_private_free2(n);
         n = next;
     }
-    head->next = head;
-    count = 0;
-    head->prev = head;
+    self->head->next = self->head;
+    self->count = 0;
+    self->head->prev = self->head;
 }
 #endif

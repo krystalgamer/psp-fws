@@ -830,7 +830,6 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A08);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00021DD0);
 
 #if FW_VERSION == 100
-extern "C" void _ZN12Str_000020C4D1Ev(void *);
 extern "C" s32 func_00010C74(void *, void *, s32);
 extern "C" s32 func_0000EDCC(void *, void *, s32);
 extern "C" void func_000040D0(void *);
@@ -862,7 +861,7 @@ struct VWStr4158 : public VWStr {
         len = 0;
         Assign(s);
     }
-    ~VWStr4158() { _ZN12Str_000020C4D1Ev(this); }
+    ~VWStr4158() { ((Str_000020C4 *)this)->~Str_000020C4(); }
 };
 
 struct Host4158 {
@@ -1216,7 +1215,6 @@ void func_00004980(void *arg0) {
 
 #if FW_VERSION == 100
 extern u16 D_00020A5C[];
-extern "C" void _ZN12Str_000020C4D1Ev(void *);
 
 struct VWStr49E4 : public VWStr {
     u8 pad[0x18];
@@ -1225,7 +1223,7 @@ struct VWStr49E4 : public VWStr {
         len = 0;
         Assign(s);
     }
-    ~VWStr49E4() { _ZN12Str_000020C4D1Ev(this); }
+    ~VWStr49E4() { ((Str_000020C4 *)this)->~Str_000020C4(); }
 };
 
 struct PhTextV49E4 : public paf::PhText {
@@ -1389,7 +1387,7 @@ struct VWStr4E58_Big : public VWStr {
         buf = (u16 *)&PRX_ZERO;
         len = 0;
     }
-    ~VWStr4E58_Big() { _ZN12Str_000020C4D1Ev(this); }
+    ~VWStr4E58_Big() { ((Str_000020C4 *)this)->~Str_000020C4(); }
 };
 
 struct VWStr4E58 : public VWStr {
@@ -1398,7 +1396,7 @@ struct VWStr4E58 : public VWStr {
         len = 0;
         Assign(s);
     }
-    ~VWStr4E58() { _ZN12Str_000020C4D1Ev(this); }
+    ~VWStr4E58() { ((Str_000020C4 *)this)->~Str_000020C4(); }
 };
 
 struct Host4E58 {

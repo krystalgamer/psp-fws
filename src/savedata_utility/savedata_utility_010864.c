@@ -81,7 +81,8 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0001FCF0);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0001FD00);
 
-s32 Class_0001FD00::Release() {
+extern "C" s32 func_00010A8C(void *self_raw) {
+    Class_0001FD00 *self = (Class_0001FD00 *)self_raw;
     if (D_000205BC != 0) {
         for (s32 i = 0; i < D_000205C0; i++) {
             s32 p = ((s32 *) D_000205BC)[i * 2];

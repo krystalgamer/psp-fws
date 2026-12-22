@@ -457,9 +457,6 @@ struct Sd064C {
 
 extern "C" {
 s32 func_00011840(void *);
-void func_0001130C(void *, const char *);
-void _ZN14Class_00022508C1Eibb(void *, s32, bool, bool);
-void _ZN14Class_00020CB8C1Eii(void *, s32, s32);
 }
 
 extern "C" s32 func_0000064C(Sd064C *self) {
@@ -469,15 +466,15 @@ extern "C" s32 func_0000064C(Sd064C *self) {
     self->f58 = vsh::FixedAlloc::Instance()->Lock(&D_00020748);
     func_0001130C(self->f04, "plugin\0\0\0\0\0\0\0");
     void *p = ::operator new(0x2C);
-    _ZN14Class_00022508C1Eibb(p, (s32)self, true, false);
+    new (p) Class_00022508((s32)self, true, false);
     self->f24 = p;
     if (p == 0) return 0;
     p = ::operator new(0x5C);
-    _ZN14Class_00020CB8C1Eii(p, (s32)self, 0);
+    new (p) Class_00020CB8((s32)self, 0);
     self->f20 = p;
     if (p == 0) return 0;
     p = ::operator new(0x10);
-    _ZN14Class_00021E38C1Ei((s32)p, (s32)self);
+    new (p) Class_00021E38((s32)self);
     self->f2C = p;
     if (p == 0) return 0;
     ((void (*)(s32))func_0000D6C8)(0);
@@ -694,30 +691,32 @@ s32 func_0000094C(void *arg0) {
 #if FW_VERSION < 201
 // symbol: func_0001130C
 
-VStr &VStr::Assign(const char *s) {
+extern "C" void *func_0001130C(void *self_raw, const char *s) {
+    VStr *self = (VStr *)self_raw;
     s32 n = 0;
     if (s != 0) {
         n = sce_paf_private_strlen(s);
     }
-    return Assign(s, n);
+    return &self->Assign(s, n);
 }
 #endif
 
 #if FW_VERSION == 100
-VStr &VStr::Assign(const char *s, s32 n) {
-    if (this->buf != &PRX_ZERO) {
-        sce_paf_private_free2(this->buf);
+extern "C" void *func_00000890(void *self_raw, const char *s, s32 n) {
+    VStr *self = (VStr *)self_raw;
+    if (self->buf != &PRX_ZERO) {
+        sce_paf_private_free2(self->buf);
     }
     if (s != NULL && *s != 0) {
-        this->buf = (char *) sce_paf_private_malloc2(n + 1);
-        this->len = n;
-        sce_paf_private_memcpy(this->buf, (void *) s, n);
-        this->buf[n] = 0;
-        return *this;
+        self->buf = (char *) sce_paf_private_malloc2(n + 1);
+        self->len = n;
+        sce_paf_private_memcpy(self->buf, (void *) s, n);
+        self->buf[n] = 0;
+        return self;
     }
-    this->buf = &PRX_ZERO;
-    this->len = 0;
-    return *this;
+    self->buf = &PRX_ZERO;
+    self->len = 0;
+    return self;
 }
 #endif
 
@@ -1151,7 +1150,6 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001610);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void _ZN12Str_000020C4D1Ev(void *);
 extern "C" void func_000040D0(void *);
 extern "C" void func_0000FE74(void *, paf::PhWidget *);
 extern "C" void func_0000FC10(void *, paf::PhWidget *);
@@ -1182,7 +1180,7 @@ struct VWStr1258 : public VWStr {
         len = 0;
         Assign(s);
     }
-    ~VWStr1258() { _ZN12Str_000020C4D1Ev(this); }
+    ~VWStr1258() { ((Str_000020C4 *)this)->~Str_000020C4(); }
 };
 
 struct Host1258 {

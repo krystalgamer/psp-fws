@@ -861,12 +861,13 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", sceVshNetconf_E1EC1014);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-void _Z18netconf_init_apcnfv(void) {
+struct SceUtilityNetParamEntry;
+void netconf_init_apcnf(void) {
     D_000203E0 = 1;
     func_00000394();
 }
 
-void _Z23netconf_set_apcnf_entryiP23SceUtilityNetParamEntry(void) {
+void netconf_set_apcnf_entry(int, SceUtilityNetParamEntry *) {
     func_00001088();
 }
 
@@ -874,13 +875,13 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", _Z19netconf_write_apcnfi);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", _Z28netconf_init_temporary_apcnfv);
 
-void _Z33netconf_set_temporary_apcnf_entryiP23SceUtilityNetParamEntry(void) {
+void netconf_set_temporary_apcnf_entry(int, SceUtilityNetParamEntry *) {
     func_00001088();
 }
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", _Z29netconf_write_temporary_apcnfv);
 
-void _Z29netconf_clear_temporary_apcnfv(void) {
+void netconf_clear_temporary_apcnf(void) {
     func_000002B4(0);
     func_0000022C(0);
 }
@@ -8467,15 +8468,12 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D714);
 
 #if FW_VERSION == 103
 void func_0000D78C(s32 arg0) {
-    s32 sp10;
     void **temp_v0;
-
-    _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(&sp10, func_0000D230((const char *) &D_0001DE84, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    VWStr sp10 = paf::FormatString((const wchar_t *) func_0000D230((const char *) &D_0001DE84, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
     temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001DE94), 0));
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32 *, M2C_UNK), 0xB0)(temp_v0, &sp10, 0);
+        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, VWStr *, M2C_UNK), 0xB0)(temp_v0, &sp10, 0);
     }
-    ((VWStr *) &sp10)->~VWStr();
 }
 #endif
 
@@ -8485,14 +8483,11 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D78C);
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
 void func_0000D78C(s32 arg0) {
-    s32 sp10;
     void **temp_v0;
-
-    _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(&sp10, func_0000D230((const char *) &D_0001DE84, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    VWStr sp10 = paf::FormatString((const wchar_t *) func_0000D230((const char *) &D_0001DE84, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
     temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001DE94), 0));
     M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), (0x6C + LAYOUT_201_P4))(temp_v0, 0xF, 0x20);
-    M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32 *, M2C_UNK), (0xB0 + LAYOUT_201_P4))(temp_v0, &sp10, 0);
-    ((VWStr *) &sp10)->~VWStr();
+    M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, VWStr *, M2C_UNK), (0xB0 + LAYOUT_201_P4))(temp_v0, &sp10, 0);
 }
 #endif
 
