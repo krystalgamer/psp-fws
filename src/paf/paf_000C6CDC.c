@@ -709,7 +709,7 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", scePaf_B9383A25);
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000CC488);
 #else
 s32 func_000C7E44(struct Unk_func_00121C68_0 *arg0) {
-    func_0012446C(M2C_FIELD(arg0, s32 *, 0x78));
+    func_0012446C((s32) ((struct PafJpegDecObj *) arg0)->holder78);
     return 0;
 }
 #endif
@@ -930,7 +930,7 @@ s32 func_00121C68(struct Unk_func_00121C68_0 *arg0) {
 }
 #else
 s32 func_00121C68(struct Unk_func_00121C68_0 *arg0) {
-    func_0012446C(M2C_FIELD(arg0, s32 *, 0x78));
+    func_0012446C((s32) ((struct PafJpegDecObj *) arg0)->holder78);
     return 0;
 }
 #endif
@@ -955,7 +955,7 @@ s32 func_00121CC0(struct Unk_func_00121CC0_0 *arg0) {
     void *temp_a0;
 
     temp_a0 = *arg0->unk7C;
-    M2C_FIELD(temp_a0, M2C_UNK (**)(void *), 0xD88)(temp_a0);
+    ((struct PafJpegDecObj *) temp_a0)->fnD88(temp_a0);
     return 0;
 }
 #endif
@@ -964,8 +964,8 @@ s32 func_00121CC0(struct Unk_func_00121CC0_0 *arg0) {
 s32 func_00121CC0(struct Unk_func_00121CC0_0 *arg0) {
     void *temp_a0;
 
-    temp_a0 = *M2C_FIELD(arg0, void ***, 0x78);
-    M2C_FIELD(temp_a0, M2C_UNK (**)(void *), 0xD84)(temp_a0);
+    temp_a0 = *((struct PafJpegDecObj *) arg0)->holder78;
+    ((struct PafJpegDecObj *) temp_a0)->fnD84(temp_a0);
     return 0;
 }
 #endif
@@ -997,7 +997,7 @@ s32 func_00121D20(struct Unk_func_00121D20_0 *arg0) {
     void *temp_a0;
 
     temp_a0 = *arg0->unk7C;
-    M2C_FIELD(temp_a0, M2C_UNK (**)(void *), 0xD90)(temp_a0);
+    ((struct PafJpegDecObj *) temp_a0)->fnD90(temp_a0);
     return 0;
 }
 #endif
@@ -1006,8 +1006,8 @@ s32 func_00121D20(struct Unk_func_00121D20_0 *arg0) {
 s32 func_00121D20(struct Unk_func_00121D20_0 *arg0) {
     void *temp_a0;
 
-    temp_a0 = *M2C_FIELD(arg0, void ***, 0x78);
-    M2C_FIELD(temp_a0, M2C_UNK (**)(void *), 0xD88)(temp_a0);
+    temp_a0 = *((struct PafJpegDecObj *) arg0)->holder78;
+    ((struct PafJpegDecObj *) temp_a0)->fnD88(temp_a0);
     return 0;
 }
 #endif
@@ -1027,7 +1027,7 @@ s32 func_00121D4C(struct Unk_func_00121D4C_0 *arg0) {
     void *temp_a0;
 
     temp_a0 = *arg0->unk7C;
-    M2C_FIELD(temp_a0, M2C_UNK (**)(void *), 0xD98)(temp_a0);
+    ((struct PafJpegDecObj *) temp_a0)->fnD98(temp_a0);
     return 0;
 }
 #endif
@@ -1036,8 +1036,8 @@ s32 func_00121D4C(struct Unk_func_00121D4C_0 *arg0) {
 s32 func_00121D4C(struct Unk_func_00121D4C_0 *arg0) {
     void *temp_a0;
 
-    temp_a0 = *M2C_FIELD(arg0, void ***, 0x78);
-    M2C_FIELD(temp_a0, M2C_UNK (**)(void *), 0xD90)(temp_a0);
+    temp_a0 = *((struct PafJpegDecObj *) arg0)->holder78;
+    ((struct PafJpegDecObj *) temp_a0)->fnD90(temp_a0);
     return 0;
 }
 #endif
@@ -1845,7 +1845,7 @@ extern "C" s32 func_001244B4(void **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
     void *temp_a0;
 
     temp_a0 = *arg0;
-    M2C_FIELD(temp_a0, M2C_UNK (**)(void *, s32, s32, s32, s32), 0xD9C)(temp_a0, arg1, arg2, arg4, arg5);
+    ((struct PafJpegDecObj *) temp_a0)->fnD9C(temp_a0, arg1, arg2, arg4, arg5);
     return 0;
 }
 #else
@@ -2082,11 +2082,11 @@ s32 func_000CD848(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_v0;
 
     func_000CE4C4(arg0, arg1, arg2, arg3);
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0xDBC);
+    temp_v0 = ((struct PafJpegDecObj *) arg0)->unkDBC;
     if (temp_v0 != 0) {
-        M2C_FIELD(arg0, M2C_UNK (**)(s32, s32), 0xD0)(arg0, temp_v0);
-        M2C_FIELD(arg0, s32 *, 0xDBC) = 0;
-        M2C_FIELD(arg0, s32 *, 0xDC0) = 0;
+        ((struct PafJpegDecObj *) arg0)->fnD0(arg0, temp_v0);
+        ((struct PafJpegDecObj *) arg0)->unkDBC = 0;
+        ((struct PafJpegDecObj *) arg0)->unkDC0 = 0;
     }
     D_001A7EE0 = (((s32) D_001A7EE0 ^ arg0) == 0) ? NULL : D_001A7EE0;
     return 0;
@@ -2099,7 +2099,7 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000CD848);
 
 #if FW_VERSION == 100
 s32 func_000C8EC4(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x608);
+    return ((struct PafJpegDecObj *) arg0)->unk608;
 }
 #endif
 

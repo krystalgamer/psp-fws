@@ -4974,6 +4974,72 @@ struct PafIvec4 {
     s32 x, y, z, w;
 };
 
+struct PafVec4F {
+    float x, y, z, w;
+};
+
+struct PafBox20 {
+    u8 pad0[0x20];
+    s32 x, y, z, w;
+};
+
+struct PafThreadObj {
+    u8 pad0[0x4];
+    s32 threadId;
+};
+
+struct PafVtable8 {
+    u8 pad0[0x8];
+    M2C_UNK (*v8)(void **);
+};
+
+struct PafEvFlagObj {
+    M2C_UNK *vtable;
+    u8 pad4[0x78];
+    s32 evflag;
+    u8 flag80;
+};
+
+struct PafSurfaceObj {
+    u8 pad0[0x8];
+    u32 unk8;
+    s32 unkC;
+    u8 pad10[0x8];
+    s32 width;
+    s32 height;
+    u8 pad20[0x20];
+    s32 unk40;
+    s32 unk44;
+    s32 unk48;
+    s32 unk4C;
+    s32 unk50;
+    u8 pad54[0xC];
+    s32 unk60;
+    s32 unk64;
+    u8 pad68[0x10];
+    s32 unk78;
+};
+
+struct PafJpegDecObj {
+    u8 pad0[0x78];
+    void **holder78;
+    u8 pad7C[0x54];
+    M2C_UNK (*fnD0)(s32, s32);
+    u8 padD4[0x534];
+    s32 unk608;
+    u8 pad60C[0x778];
+    M2C_UNK (*fnD84)(void *);
+    M2C_UNK (*fnD88)(void *);
+    u8 padD8C[0x4];
+    M2C_UNK (*fnD90)(void *);
+    u8 padD94[0x4];
+    M2C_UNK (*fnD98)(void *);
+    M2C_UNK (*fnD9C)(void *, s32, s32, s32, s32);
+    u8 padDA0[0x1C];
+    s32 unkDBC;
+    s32 unkDC0;
+};
+
 struct PafAppearSubE0 {
     u8 pad0[0xC];
     s8 unkC;
