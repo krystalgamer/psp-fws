@@ -38,9 +38,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_000125F4);
 
 #if FW_VERSION == 100
 struct Blk34 { s32 w[13]; };
-extern "C" s32 q_16E78(u8 *, Blk34 *) __asm__("func_00016E78");
-
-extern "C" s32 q_16E78(u8 *a, Blk34 *b) {
+extern "C" s32 func_00016E78(u8 *a, void *b_) {
+    Blk34 *b = (Blk34 *)b_;
     s32 r = 1;
     if (b != 0) {
         *(Blk34 *)(a + 0x7E4) = *b;
@@ -61,9 +60,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00016E78);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 q_f(char *a0, s32 *a1) __asm__("func_00016F20");
-
-extern "C" s32 q_f(char *a0, s32 *a1) {
+extern "C" s32 func_00016F20(char *a0, s32 *a1) {
     s32 *s = a1;
     register s32 t0 __asm__("$5") = s[0]; /* stand-in */
     *(s32 *)(a0 + 0x950) = t0;

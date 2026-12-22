@@ -6252,15 +6252,12 @@ extern "C" s32 func_0005C4FC(Dcd5C4FC *self, u32 rem, u8 *ptr) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005C4FC);
 #endif
 
-extern "C" void *al_5C67C(s32) __asm__("func_00041908");
-extern "C" void cp_5C67C(void *, void *, s32) __asm__("func_0003A288");
-
 extern "C" s32 func_0005C67C(s32 *a0, s32 a1, void *a2) {
     if (a0[13] != 0) return 0;
-    void *p = al_5C67C(a1);
+    void *p = func_00041908(a1);
     a0[13] = (s32)p;
     if (p == 0) return 1;
-    cp_5C67C(p, a2, a1);
+    func_0003A288((s32)p, (s32)a2, a1);
     a0[14] = a1;
     return 0;
 }

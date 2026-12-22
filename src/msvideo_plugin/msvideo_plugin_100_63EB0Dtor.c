@@ -386,7 +386,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_100_63EB0Dtor", func_0001CDA0);
 #endif
 
 void func_0001CE70(s32 arg0) {
-    func_0001D38C();
+    func_0001D38C((void *)arg0);
     func_0001D8E4(arg0);
 }
 
@@ -410,7 +410,7 @@ extern "C" void func_0001CE9C(ObjCE9C *self, WidC5D0 *parent) {
         btn->flags &= 0xFFFF000F;
         self->pos100 = ((paf::PhWidget *)btn)->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_00048144));
     }
-    func_0001D38C((s32)self);
+    func_0001D38C((void *)self);
     ((paf::PhWidget *)w->parent)->ReorderChildren((const paf::PhWidget *)w, (const paf::PhWidget *)0, 0x20);
     NamesCE9C names = *(const NamesCE9C *)D_00063D68;
     if (self->view == 0) return;
@@ -428,12 +428,10 @@ extern "C" void func_0001CE9C(ObjCE9C *self, WidC5D0 *parent) {
     }
 }
 
-extern "C" void func_00018054_v100(s32 a0, s32 a1) __asm__("func_00018054");
-
-void func_00018054_v100(s32 a0, s32 a1) {
+void func_00018054(s32 a0, s32 a1) {
     s32 o = a0;
     s32 v = a1;
-    if (func_0001D1BC() != 0) *(s32 *)(o + 0xF0) = v;
+    if (func_0001D1BC(a0, a1) != 0) *(s32 *)(o + 0xF0) = v;
 }
 
 void func_0001D17C(s32 arg0, void *arg1) {
@@ -447,10 +445,8 @@ void func_0001D17C(s32 arg0, void *arg1) {
 extern "C++" { vec4 operator+(vec4 const &, vec4 const &); }
 extern const float d_k65 __asm__("D_00048148");
 extern const float d_k1 __asm__("D_0004814C");
-extern "C" void ms_18294(char *, int) __asm__("func_00018294");
-extern "C" s32 ms_1D1BC(s32 b0, s32 k) __asm__("func_0001D1BC");
 
-extern "C" s32 ms_1D1BC(s32 b0, s32 k) {
+extern "C" s32 func_0001D1BC(s32 b0, s32 k) {
     char *self = (char *) b0;
     float f = 0.0f;
     int idx;
@@ -483,7 +479,7 @@ extern "C" s32 ms_1D1BC(s32 b0, s32 k) {
         ((char *) w)[0x1FF] = 1;
         w->UpdateCameras();
     }
-    ms_18294(self, k);
+    func_00018294(self, k);
     return 1;
 }
 
@@ -518,13 +514,11 @@ void func_0001828C(void) {
 
 }
 
-void func_00018294(s32 arg0) {
+void func_00018294(char *arg0, int arg1) {
 
 }
 
-extern "C" void func_0001D38C_x(void *arg0) __asm__("func_0001D38C");
-
-void func_0001D38C_x(void *arg0) {
+void func_0001D38C(void *arg0) {
     void *temp_v0 = M2C_FIELD(arg0, void **, 0x74);
     if (__builtin_expect(temp_v0 != NULL, 0)) {
         M2C_FIELD(temp_v0, s8 *, 0x1FE) = 0;
@@ -606,37 +600,29 @@ extern "C" M2C_UNK func_0001D8E4(s32 a0_) {
     }
 }
 
-extern "C" void q_a(void *, void *) __asm__("func_00019404");
-extern "C" void q_b(void *, void *) __asm__("func_00040AE8");
+extern "C" void func_00040AE8(void *, void *);
 extern "C" u8 D_00063F38[];
 extern "C" u8 D_00063EE0[];
-extern "C" void q_f(s32 *a0, s32 a1) __asm__("func_000187F8");
 
-extern "C" void q_f(s32 *a0, s32 a1) {
+extern "C" void func_000187F8(s32 *a0, s32 a1) {
     s32 tmp[4];
     a0[0] = (s32) D_00063F38;
     a0[1] = a1;
     a0[2] = 0;
-    q_a(a0 + 3, tmp);
+    func_00019404(a0 + 3, tmp);
     void *p = operator new(0xAC8);
-    q_b(p, D_00063EE0);
+    func_00040AE8(p, D_00063EE0);
     a0[7] = (s32) p;
 }
 
-extern "C" void q_a(void *, void *) __asm__("func_00019404");
-extern "C" void q_b(void *, void *) __asm__("func_00040AE8");
-extern "C" u8 D_00063F38[];
-extern "C" u8 D_00063EE0[];
-extern "C" void q_g(s32 *a0, s32 a1) __asm__("func_0001D9C0");
-
-extern "C" void q_g(s32 *a0, s32 a1) {
+extern "C" void func_0001D9C0(s32 *a0, s32 a1) {
     s32 tmp[4];
     a0[0] = (s32) D_00063F38;
     a0[1] = a1;
     a0[2] = 0;
-    q_a(a0 + 3, tmp);
+    func_00019404(a0 + 3, tmp);
     void *p = operator new(0xAC8);
-    q_b(p, D_00063EE0);
+    func_00040AE8(p, D_00063EE0);
     a0[7] = (s32) p;
 }
 #endif

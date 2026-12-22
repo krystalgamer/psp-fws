@@ -34,9 +34,8 @@ s32 func_0003AF58(void **arg0, s32 arg1, s32 *arg2) {
 
 #if FW_VERSION == 100
 extern "C" s32 func_00042330(void *, s32, void *);
-extern "C" s32 q_3AFC4(void **a0, s32 a1, s32 *a2) __asm__("func_0003AFC4");
 
-extern "C" s32 q_3AFC4(void **a0, s32 a1, s32 *a2) {
+extern "C" s32 func_0003AFC4(void **a0, s32 a1, s32 *a2) {
     s32 r = 0x2003;
     s32 buf[4];
     void *o = *a0;

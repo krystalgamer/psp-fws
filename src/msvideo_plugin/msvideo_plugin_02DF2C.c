@@ -5,9 +5,7 @@
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION == 100
-s32 df2c_impl(s32 **arg0, s32 *arg1, s32 *arg2) __asm__("func_0002DF2C");
-
-s32 df2c_impl(s32 **arg0, s32 *arg1, s32 *arg2) {
+s32 func_0002DF2C(s32 **arg0, s32 *arg1, s32 *arg2) {
     s32 *o = *arg0;
     s32 r = 0x2003;
     if (o[0xCC / 4] != 0) {

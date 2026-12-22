@@ -32,12 +32,10 @@ s32 func_00038FBC(s32 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-s32 func_0003A460_1(void) __asm__("func_0003A460");
-
 extern "C" s32 func_00038FF4(s32 arg0) {
     register s32 r __asm__("$3") = 4; /* stand-in */
     if (arg0) {
-        r = func_0003A460_1();
+        r = func_0003A460();
     }
     return r;
 }
@@ -172,7 +170,7 @@ s32 func_0002C374(s32 *arg0) {
     var_v1 = 4;
     if (arg0 != NULL) {
         if (*arg0 != 0) {
-            var_v1 = func_0002DF2C((s32) arg0);
+            var_v1 = ((s32 (*)(s32))func_0002DF2C)((s32) arg0);
         }
     }
     return var_v1;
@@ -390,7 +388,7 @@ s32 func_0002C4C8(s32 *arg0) {
     var_v1 = 4;
     if (arg0 != NULL) {
         if (*arg0 != 0) {
-            var_v1 = func_0003AFC4((s32) arg0);
+            var_v1 = ((s32 (*)(s32))func_0003AFC4)((s32) arg0);
         }
     }
     return var_v1;
@@ -414,7 +412,7 @@ s32 func_00039544(s32 *arg0) {
     var_v1 = 4;
     if (arg0 != NULL) {
         if (*arg0 != 0) {
-            var_v1 = func_0003AFC4((s32) arg0);
+            var_v1 = ((s32 (*)(s32))func_0003AFC4)((s32) arg0);
         }
     }
     return var_v1;
@@ -505,7 +503,7 @@ s32 func_0002C64C(s32 arg0) {
 
     var_v1 = 4;
     if (arg0 != 0) {
-        var_v1 = func_0003B334(arg0);
+        var_v1 = ((s32 (*)(s32))func_0003B334)(arg0);
     }
     return var_v1;
 }
@@ -525,7 +523,7 @@ s32 func_0002C6A4(s32 arg0) {
 
     var_v1 = 4;
     if (arg0 != 0) {
-        var_v1 = func_0002E4EC(arg0);
+        var_v1 = ((s32 (*)(s32))func_0002E4EC)(arg0);
     }
     return var_v1;
 }
@@ -555,7 +553,7 @@ s32 func_0002C728(s32 arg0) {
 
     var_v1 = 4;
     if (arg0 != 0) {
-        var_v1 = func_0002E5DC(arg0);
+        var_v1 = ((s32 (*)(s32))func_0002E5DC)(arg0);
     }
     return var_v1;
 }
@@ -699,7 +697,7 @@ s32 func_000396C8(s32 arg0) {
 
     var_v1 = 4;
     if (arg0 != 0) {
-        var_v1 = func_0003B334(arg0);
+        var_v1 = ((s32 (*)(s32))func_0003B334)(arg0);
     }
     return var_v1;
 }

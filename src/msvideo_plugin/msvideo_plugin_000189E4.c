@@ -418,7 +418,11 @@ extern "C" M2C_UNK func_00019370(s32 self, s32 idx, s32 mode) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00019370);
 #endif
 
+#if FW_VERSION == 100
+void func_00019404(void *arg0, void *arg1) {
+#else
 void func_00019404(void *arg0) {
+#endif
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
@@ -1930,31 +1934,27 @@ extern "C" s32 func_00023FAC(Q23FAC *q, Item23FAC *out) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00023FAC);
 #endif
 
-extern "C" void c1DBF4_24054(s32 *, s32) __asm__("func_0001DBF4");
-extern "C" void c25184_24054(s32 *, s32) __asm__("func_00025184");
 extern s32 D_000643C8;
 extern s32 D_000643D8;
 extern "C" void func_00024054(s32 *a0, s32 a1, s32 a2, s32 a3) {
     a0[0] = (s32)&D_000643C8;
     a0[2] = (s32)&D_000643D8;
-    c1DBF4_24054(a0 + 3, a3);
-    c25184_24054(a0 + 7, a2);
+    func_0001DBF4(a0 + 3, a3);
+    func_00025184(a0 + 7, a2);
     a0[6] = a1;
     a0[4] = (s32)operator new[](a1 * 16);
     a0[5] = 0;
     a0[1] = 0;
 }
 
-extern "C" void c1DBF4_240E8(s32 *, s32) __asm__("func_0001DBF4");
-extern "C" void c25184_240E8(s32 *, s32) __asm__("func_00025184");
 extern s32 D_000643C8;
 extern s32 D_000643D8;
 extern "C" s32 func_000240E8(s32 b0, s32 a1, s32 a2, s32 a3) {
     s32 *a0 = (s32 *)b0;
     a0[0] = (s32)&D_000643C8;
     a0[2] = (s32)&D_000643D8;
-    c1DBF4_240E8(a0 + 3, a3);
-    c25184_240E8(a0 + 7, a2);
+    func_0001DBF4(a0 + 3, a3);
+    func_00025184(a0 + 7, a2);
     a0[6] = a1;
     a0[4] = (s32)operator new[](a1 * 16);
     a0[5] = 0;

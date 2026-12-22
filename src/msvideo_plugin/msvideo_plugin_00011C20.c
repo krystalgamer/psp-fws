@@ -227,12 +227,10 @@ s32 func_00011F58(O11F58 *o, I11F58 *out) {
     return func_0001FFF4((s32)o->x40, (s32)out->x24);
 }
 
-s32 func_0001FFF4_1(s32) __asm__("func_0001FFF4");
-
 s32 func_00016574(s32 arg0, s32 arg1) {
     register s32 r __asm__("$3") = 1; /* stand-in */
     if (__builtin_expect(arg1 != 0, 1)) {
-        r = func_0001FFF4_1(arg0 + 0x40);
+        r = func_0001FFF4(arg0 + 0x40, arg1);
     }
     return r;
 }

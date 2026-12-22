@@ -3209,10 +3209,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0002009C);
 
 #if FW_VERSION == 103
 extern const char D_00048630[0x20] = "Thread ID = %x : \n";
-extern "C" s32 alias1D0D4(const char *, s32) __asm__("func_0001D0D4");
 
 extern "C" void func_0001DA14(s32 arg0) {
-    alias1D0D4(D_00048630, *(s32 *)(arg0 + 4));
+    ((void (*)(const char *, s32)) func_0001D0D4)(D_00048630, *(s32 *)(arg0 + 4));
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001F59C);

@@ -16,15 +16,14 @@ struct N38A70 {
     N38A70 *next;
     O38A70 *owner;
 };
-extern "C" void q33DBC(N38A70 **, s32) __asm__("func_00033DBC");
-extern "C" s32 q38A70(N38A70 *n) __asm__("func_00038A70");
+extern "C" void func_00033DBC(N38A70 **, s32);
 
-extern "C" s32 q38A70(N38A70 *n) {
+extern "C" s32 func_00038A70(N38A70 *n) {
     N38A70 *self;
     if (n == 0) return 4;
     self = n;
     if (self->owner == 0 && self->next == 0) {
-        q33DBC(&self, 0x6D6F6F66);
+        func_00033DBC(&self, 0x6D6F6F66);
         return 0;
     }
     O38A70 *o = self->owner;
@@ -45,7 +44,7 @@ extern "C" s32 q38A70(N38A70 *n) {
     o = self->owner;
     self->next = 0;
     o->cnt--;
-    q33DBC(&self, 0x6D6F6F66);
+    func_00033DBC(&self, 0x6D6F6F66);
     return 0;
 }
 #else
