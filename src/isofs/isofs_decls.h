@@ -4,6 +4,39 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct SceIsofsMgr {
+    u8 pad0[0xC];
+    s32 maxHandles;
+    u8 pad10[8];
+    s32 unk18;
+    s32 heapId;
+    s32 fplId;
+    u8 pad24[0x1C];
+    s32 partHeapId;
+    u8 pad44[0x14];
+    s32 semaId;
+    u8 pad5C[0x34];
+    s32 buf90;
+    s32 buf94;
+    s32 buf98;
+    s32 buf9C;
+    s32 unkA0;
+    u8 padA4[8];
+    s32 unkAC;
+    u8 padB0[0x7E0];
+    s32 buf890;
+    s32 buf894;
+    s32 buf898;
+    u8 pad89C[0x10];
+    s32 unk8AC;
+} SceIsofsMgr;
+
+typedef struct SceIsofsNode {
+    u8 pad0[8];
+    void *buf;
+} SceIsofsNode;
+
+
 struct D_00007608_s {
     u8 pad0[0x1C];
     volatile s32 unk1C;

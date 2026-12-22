@@ -1078,7 +1078,7 @@ void func_00001884(void) {
 
 #if FW_VERSION == 102
 void func_0000188C(s32 arg0, void *arg1) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+    if (((u32) ((NcpEvent *)arg1)->flags >> 8) & 0x80) {
 
     } else {
         func_00005874();
@@ -1105,7 +1105,7 @@ void func_00001B7C(s32 arg0) {
     void **temp_v0;
 
     temp_v0 = ((void **) ((paf::View *) (D_0000E900))->paf::View::FindWidget((char const*) (&D_000065BC)));
-    M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0x6C)(temp_v0, 0xF, 0x20);
+    ((NcpWidget *)temp_v0)->vtable->v6C(temp_v0, 0xF, 0x20);
     func_00002CC4((s32) &D_00006CEC);
     func_00002CC4((s32) &D_00006CFC);
     Job_Start(0, &func_000014F4, arg0, -1, -1, &func_00001540);
@@ -1283,7 +1283,7 @@ void func_00001D44(void) {
 
 #if FW_VERSION == 102
 void func_00001D4C(s32 arg0, void *arg1) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+    if (((u32) ((NcpEvent *)arg1)->flags >> 8) & 0x80) {
 
     } else {
         func_00005874();
@@ -1391,11 +1391,11 @@ void func_000024C8(s32 arg0) {
     vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) (-1)));
     vsh::ShowButtonNavigation_Enter((bool) 1);
     temp_v0 = ((void **) ((paf::View *) (D_0000E900))->paf::View::FindWidget((char const*) (&D_00006718)));
-    M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0x6C)(temp_v0, 0xF, 0x20);
+    ((NcpWidget *)temp_v0)->vtable->v6C(temp_v0, 0xF, 0x20);
     Str_00003E08 sp10 = paf::FormatString((const wchar_t *) scePaf_BB3CBD19(D_0000E900, &D_00006730, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
     temp_v0_2 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_00006718), 0));
     if (temp_v0_2 != NULL) {
-        M2C_FIELD(*temp_v0_2, M2C_UNK (**)(void **, Str_00003E08 *, M2C_UNK), 0xB0)(temp_v0_2, &sp10, 0);
+        ((NcpWidget *)temp_v0_2)->vtable->vB0(temp_v0_2, &sp10, 0);
     }
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_00001374), (void*) (0));
 }
@@ -1410,7 +1410,7 @@ void func_000024C8(s32 arg0) {
     Str_00003E08 sp10 = paf::FormatString((const wchar_t *) scePaf_BB3CBD19(D_0000E900, (const char *) &D_00006730, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
     temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_00006748), 0));
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, Str_00003E08 *, M2C_UNK), 0xB0)(temp_v0, &sp10, 0);
+        ((NcpWidget *)temp_v0)->vtable->vB0(temp_v0, &sp10, 0);
     }
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_00001374), (void*) (0));
 }
@@ -1434,7 +1434,7 @@ void func_0000282C(void) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00002834(s32 arg0, void *arg1) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+    if (((u32) ((NcpEvent *)arg1)->flags >> 8) & 0x80) {
 
     } else {
         func_00005874();
@@ -1444,7 +1444,7 @@ void func_00002834(s32 arg0, void *arg1) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00002834(s32 arg0, void *arg1) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+    if (((u32) ((NcpEvent *)arg1)->flags >> 8) & 0x80) {
 
     } else {
         func_000005D8();
@@ -1799,11 +1799,11 @@ void *func_000034B8(void **arg0) {
     var_a0 = *arg0;
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = M2C_FIELD(var_a0, void **, 4);
+        temp_v0 = ((NcpRbNode *)var_a0)->left;
         if (temp_v0 != NULL) {
             var_v1 = temp_v0;
             do {
-                temp_v0_2 = M2C_FIELD(var_v1, void **, 4);
+                temp_v0_2 = ((NcpRbNode *)var_v1)->left;
                 var_a0 = var_v1;
                 var_v1 = temp_v0_2;
             } while (temp_v0_2 != NULL);
@@ -1820,17 +1820,17 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000034F0);
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void func_00003664(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((NcpPageMgr *)arg0)->unk0 = 0;
+    ((NcpPageMgr *)arg0)->view = 0;
+    ((NcpPageMgr *)arg0)->unk8 = 0;
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void func_00004924(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((NcpPageMgr *)arg0)->unk0 = 0;
+    ((NcpPageMgr *)arg0)->view = 0;
+    ((NcpPageMgr *)arg0)->unk8 = 0;
 }
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00004934);
@@ -1979,31 +1979,31 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00005150);
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 s32 func_00003A64(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 4);
+    return ((NcpPageMgr *)arg0)->view;
 }
 
 s32 func_00003A6C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return ((NcpPageMgr *)arg0)->unk8;
 }
 
 s32 func_00003A74(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((NcpPageMgr *)arg0)->unkC;
 }
 
 s32 func_00003A7C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x10);
+    return ((NcpPageMgr *)arg0)->unk10;
 }
 
 s32 func_00003A84(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x14);
+    return ((NcpPageMgr *)arg0)->unk14;
 }
 
 s32 func_00003A8C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x18);
+    return ((NcpPageMgr *)arg0)->unk18;
 }
 
 s32 func_00003A94(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1C);
+    return ((NcpPageMgr *)arg0)->unk1C;
 }
 #endif
 
@@ -2039,27 +2039,27 @@ s32 func_000051DC(struct Unk_func_000051DC_0 *arg0) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 350
 void func_000051E4(void *arg0, s32 *arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageOpen((char const*) ((s32) arg1), 0, 0);
+    ((paf::View *) (((NcpPageMgr *)arg0)->view))->paf::View::PageOpen((char const*) ((s32) arg1), 0, 0);
 }
 #endif
 
 #if FW_VERSION >= 350
 void func_000051E4(void *arg0, s32 *arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageOpen((char const*) (arg1), 0, 0);
+    ((paf::View *) (((NcpPageMgr *)arg0)->view))->paf::View::PageOpen((char const*) (arg1), 0, 0);
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void func_00003AC0(void *arg0, s32 arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageActivate((char const*) (arg1));
+    ((paf::View *) (((NcpPageMgr *)arg0)->view))->paf::View::PageActivate((char const*) (arg1));
 }
 
 void func_00003ADC(void *arg0, s32 arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageClose((char const*) (arg1));
+    ((paf::View *) (((NcpPageMgr *)arg0)->view))->paf::View::PageClose((char const*) (arg1));
 }
 
 void func_00003AF8(void *arg0, s32 arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageRoot((char const*) (arg1));
+    ((paf::View *) (((NcpPageMgr *)arg0)->view))->paf::View::PageRoot((char const*) (arg1));
 }
 #endif
 
@@ -2782,8 +2782,8 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00006A80);
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void func_00004D78(void *arg0) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageCloseAll();
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    ((paf::View *) (((NcpPageMgr *)arg0)->view))->paf::View::PageCloseAll();
+    ((NcpPageMgr *)arg0)->unk1C = 0;
     func_00006D38(arg0 + 0x20);
 }
 #endif

@@ -4,6 +4,40 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct NcpRbNode {
+    struct NcpRbNode *parent;
+    struct NcpRbNode *left;
+    struct NcpRbNode *right;
+} NcpRbNode;
+
+typedef struct NcpEvent {
+    u8 pad0[8];
+    u32 flags;
+} NcpEvent;
+
+typedef struct NcpWidgetVtable {
+    u8 pad0[0x6C];
+    M2C_UNK (*v6C)(void **, M2C_UNK, M2C_UNK);
+    u8 pad70[0x40];
+    M2C_UNK (*vB0)(void **, void *, M2C_UNK);
+} NcpWidgetVtable;
+
+typedef struct NcpWidget {
+    NcpWidgetVtable *vtable;
+} NcpWidget;
+
+typedef struct NcpPageMgr {
+    s32 unk0;
+    s32 view;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+} NcpPageMgr;
+
+
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"

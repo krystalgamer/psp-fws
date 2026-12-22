@@ -198,7 +198,7 @@ s32 func_00000250(s32 arg0) {
     temp_v0 = func_00004DB0();
     var_a0 = 0;
     if (arg0 >= 0) {
-        if (arg0 < M2C_FIELD(temp_v0, s32 *, 0xC)) {
+        if (arg0 < ((SceIsofsMgr *)temp_v0)->maxHandles) {
             var_a0 = D_00005A00 + (arg0 * 0xAC);
         }
     }
@@ -242,7 +242,7 @@ IsofsUnit *sceIsofsGetFileSystem(s32 arg0) {
     temp_v0 = func_00004DB0();
     var_a0 = 0;
     if (arg0 >= 0) {
-        if (arg0 < M2C_FIELD(temp_v0, s32 *, 0xC)) {
+        if (arg0 < ((SceIsofsMgr *)temp_v0)->maxHandles) {
             var_a0 = D_000065C0 + (arg0 * 0xA8);
         }
     }
@@ -351,11 +351,11 @@ s32 func_00000440(struct Unk_func_00000440_0 *arg0) {
         var_s1 = 0;
         do {
             var_s2 += 1;
-            func_0000065C(M2C_FIELD(arg0, s32 *, 0x94) + var_s1 + 8);
+            func_0000065C(((SceIsofsMgr *)arg0)->buf94 + var_s1 + 8);
             var_s1 += 0x2C;
         } while (var_s2 < (s32) arg0->unk50);
     }
-    return SysMemForKernel_7B749390(arg0->unk40, M2C_FIELD(arg0, s32 *, 0x94));
+    return SysMemForKernel_7B749390(arg0->unk40, ((SceIsofsMgr *)arg0)->buf94);
 }
 #endif
 
@@ -369,11 +369,11 @@ s32 func_00000440(struct Unk_func_00000440_0 *arg0) {
         var_s1 = 0;
         do {
             var_s2 += 1;
-            func_0000065C(M2C_FIELD(arg0, s32 *, 0x894) + var_s1 + 8);
+            func_0000065C(((SceIsofsMgr *)arg0)->buf894 + var_s1 + 8);
             var_s1 += 0x2C;
         } while (var_s2 < (s32) arg0->unk50);
     }
-    return SysMemForKernel_7B749390(arg0->unk40, M2C_FIELD(arg0, s32 *, 0x894));
+    return SysMemForKernel_7B749390(arg0->unk40, ((SceIsofsMgr *)arg0)->buf894);
 }
 #endif
 
@@ -397,7 +397,7 @@ s32 func_00000440(struct Unk_func_00000440_0 *arg0) {
 
 #if FW_VERSION >= 300
 s32 func_000004E4(struct Unk_func_000004E4_0 *arg0, s32 arg1) {
-    func_000007FC(M2C_FIELD(arg0, s32 *, 0x94), arg1);
+    func_000007FC(((SceIsofsMgr *)arg0)->buf94, arg1);
     return 0;
 }
 #endif
@@ -446,7 +446,7 @@ INCLUDE_RODATA("nonmatchings/isofs", D_000068AC);
 
 #if FW_VERSION >= 280 && FW_VERSION < 300
 s32 func_000004E4(struct Unk_func_000004E4_0 *arg0, s32 arg1) {
-    func_000007FC(M2C_FIELD(arg0, s32 *, 0x894), arg1);
+    func_000007FC(((SceIsofsMgr *)arg0)->buf894, arg1);
     return 0;
 }
 #endif
@@ -706,8 +706,8 @@ s32 func_000006EC(void) {
 
     temp_s0 = func_00004DB0();
     func_00000620();
-    SysMemForKernel_7B749390(M2C_FIELD(temp_s0, s32 *, 0x1C), D_00005A04);
-    sceKernelDeleteFpl(M2C_FIELD(temp_s0, s32 *, 0x20));
+    SysMemForKernel_7B749390(((SceIsofsMgr *)temp_s0)->heapId, D_00005A04);
+    sceKernelDeleteFpl(((SceIsofsMgr *)temp_s0)->fplId);
     return 0;
 }
 #endif
@@ -719,11 +719,11 @@ s32 func_000006EC(void) {
 
     temp_s0 = func_00004DB0();
     func_00000620();
-    temp_v0 = SysMemForKernel_7B749390(M2C_FIELD(temp_s0, s32 *, 0x1C), D_000067C4);
+    temp_v0 = SysMemForKernel_7B749390(((SceIsofsMgr *)temp_s0)->heapId, D_000067C4);
     if (temp_v0 != 0) {
         Kprintf(&D_00005FE0, &D_00005F98, "sceIsofsCacheTerm", temp_v0);
     }
-    sceKernelDeleteFpl(M2C_FIELD(temp_s0, s32 *, 0x20));
+    sceKernelDeleteFpl(((SceIsofsMgr *)temp_s0)->fplId);
     return 0;
 }
 #endif
@@ -735,11 +735,11 @@ s32 func_000006EC(void) {
 
     temp_s0 = func_00004DB0();
     func_00000620();
-    temp_v0 = SysMemForKernel_7B749390(M2C_FIELD(temp_s0, s32 *, 0x1C), D_000065C4);
+    temp_v0 = SysMemForKernel_7B749390(((SceIsofsMgr *)temp_s0)->heapId, D_000065C4);
     if (temp_v0 != 0) {
         Kprintf(&D_00005FE0, &D_00005F98, "sceIsofsCacheTerm", temp_v0);
     }
-    sceKernelDeleteFpl(M2C_FIELD(temp_s0, s32 *, 0x20));
+    sceKernelDeleteFpl(((SceIsofsMgr *)temp_s0)->fplId);
     return 0;
 }
 #endif
@@ -752,8 +752,8 @@ INCLUDE_ASM("nonmatchings/isofs", func_00000760);
 s32 func_0000065C(s32 arg0) {
     s32 temp_v0;
 
-    temp_v0 = func_00000CAC(M2C_FIELD(arg0, s32 *, 0x18));
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    temp_v0 = func_00000CAC(((SceIsofsMgr *)arg0)->unk18);
+    ((SceIsofsMgr *)arg0)->unk18 = 0;
     return temp_v0;
 }
 #endif
@@ -1630,15 +1630,15 @@ s32 func_00001A4C(void *arg0) {
 
     var_v0 = 0x80010016;
     if (arg0 != NULL) {
-        temp_v1 = M2C_FIELD(arg0, s32 *, 0x98);
+        temp_v1 = ((SceIsofsMgr *)arg0)->buf98;
         if (temp_v1 != 0) {
-            SysMemForKernel_7B749390(M2C_FIELD(arg0, s32 *, 0x40), temp_v1);
-            M2C_FIELD(arg0, s32 *, 0x98) = 0;
+            SysMemForKernel_7B749390(((SceIsofsMgr *)arg0)->partHeapId, temp_v1);
+            ((SceIsofsMgr *)arg0)->buf98 = 0;
         }
-        temp_a0 = M2C_FIELD(arg0, s32 *, 0x90);
+        temp_a0 = ((SceIsofsMgr *)arg0)->buf90;
         if (temp_a0 != 0) {
-            SysMemForKernel_7B749390(M2C_FIELD(arg0, s32 *, 0x40), temp_a0);
-            M2C_FIELD(arg0, s32 *, 0x90) = 0;
+            SysMemForKernel_7B749390(((SceIsofsMgr *)arg0)->partHeapId, temp_a0);
+            ((SceIsofsMgr *)arg0)->buf90 = 0;
         }
         var_v0 = 0;
     }
@@ -1654,15 +1654,15 @@ s32 func_00001A4C(void *arg0) {
 
     var_v0 = 0x80010016;
     if (arg0 != NULL) {
-        temp_v1 = M2C_FIELD(arg0, s32 *, 0x898);
+        temp_v1 = ((SceIsofsMgr *)arg0)->buf898;
         if (temp_v1 != 0) {
-            SysMemForKernel_7B749390(M2C_FIELD(arg0, s32 *, 0x40), temp_v1);
-            M2C_FIELD(arg0, s32 *, 0x898) = 0;
+            SysMemForKernel_7B749390(((SceIsofsMgr *)arg0)->partHeapId, temp_v1);
+            ((SceIsofsMgr *)arg0)->buf898 = 0;
         }
-        temp_a0 = M2C_FIELD(arg0, s32 *, 0x890);
+        temp_a0 = ((SceIsofsMgr *)arg0)->buf890;
         if (temp_a0 != 0) {
-            SysMemForKernel_7B749390(M2C_FIELD(arg0, s32 *, 0x40), temp_a0);
-            M2C_FIELD(arg0, s32 *, 0x890) = 0;
+            SysMemForKernel_7B749390(((SceIsofsMgr *)arg0)->partHeapId, temp_a0);
+            ((SceIsofsMgr *)arg0)->buf890 = 0;
         }
         var_v0 = 0;
     }
@@ -1678,15 +1678,15 @@ s32 func_00001A4C(void *arg0) {
 
     var_v0 = 0x80010016;
     if (arg0 != NULL) {
-        temp_v1 = M2C_FIELD(arg0, s32 *, 0x9C);
+        temp_v1 = ((SceIsofsMgr *)arg0)->buf9C;
         if (temp_v1 != 0) {
-            SysMemForKernel_7B749390(M2C_FIELD(arg0, s32 *, 0x40), temp_v1);
-            M2C_FIELD(arg0, s32 *, 0x9C) = 0;
+            SysMemForKernel_7B749390(((SceIsofsMgr *)arg0)->partHeapId, temp_v1);
+            ((SceIsofsMgr *)arg0)->buf9C = 0;
         }
-        temp_a0 = M2C_FIELD(arg0, s32 *, 0x94);
+        temp_a0 = ((SceIsofsMgr *)arg0)->buf94;
         if (temp_a0 != 0) {
-            SysMemForKernel_7B749390(M2C_FIELD(arg0, s32 *, 0x40), temp_a0);
-            M2C_FIELD(arg0, s32 *, 0x94) = 0;
+            SysMemForKernel_7B749390(((SceIsofsMgr *)arg0)->partHeapId, temp_a0);
+            ((SceIsofsMgr *)arg0)->buf94 = 0;
         }
         var_v0 = 0;
     }
@@ -2327,8 +2327,8 @@ void func_00003AC8(char *p)
 }
 
 void func_00003AE8(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0) = 0x2E;
-    M2C_FIELD(arg0, s8 *, 1) = 0;
+    ((s8 *)arg0)[0] = 0x2E;
+    ((s8 *)arg0)[1] = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/isofs", func_00001F44);
@@ -2935,13 +2935,13 @@ s32 func_0000506C(u32 arg0) {
 
 #if FW_VERSION == 152
 void func_000050B8(void *arg0) {
-    sceUmd9660_driver_DB1AC979(M2C_FIELD(arg0, s32 *, 0xA0));
+    sceUmd9660_driver_DB1AC979(((SceIsofsMgr *)arg0)->unkA0);
 }
 #endif
 
 #if FW_VERSION < 152
 void func_000050CC(void *arg0) {
-    sceUmd9660_driver_DB1AC979(M2C_FIELD(arg0, s32 *, 0xA0));
+    sceUmd9660_driver_DB1AC979(((SceIsofsMgr *)arg0)->unkA0);
 }
 #endif
 
@@ -3692,16 +3692,16 @@ s32 func_00003BB4(struct Unk_func_00003BB4_0 *arg0) {
     var_v0 = 0x80010016;
     if (arg0 != NULL) {
         temp_v0 = sceIsofsGetFileSystem(arg0->unk4);
-        temp_v0_2 = sceKernelWaitSema(M2C_FIELD(temp_v0, s32 *, 0x58), 1, NULL);
+        temp_v0_2 = sceKernelWaitSema(((SceIsofsMgr *)temp_v0)->semaId, 1, NULL);
         if (temp_v0_2 >= 0) {
             temp_s1 = arg0->unk10;
             temp_s0 = sceKernelCpuSuspendIntr();
             func_00004E30(temp_s1);
             sceKernelCpuResumeIntr(temp_s0);
-            sceKernelFreeFpl(D_00007608.unk20, M2C_FIELD(temp_s1, void **, 8));
+            sceKernelFreeFpl(D_00007608.unk20, ((SceIsofsNode *)temp_s1)->buf);
             SysMemForKernel_7B749390(D_00007608.unk1C, temp_s1);
             arg0->unk10 = 0;
-            sceKernelSignalSema(M2C_FIELD(temp_v0, s32 *, 0x58), 1);
+            sceKernelSignalSema(((SceIsofsMgr *)temp_v0)->semaId, 1);
             var_v0 = temp_v0_2;
         } else {
             Kprintf(&D_00006200, &D_00006224, "isofs_dclose", temp_v0_2);
@@ -3729,7 +3729,7 @@ s32 func_00003BB4(struct Unk_func_00003BB4_0 *arg0) {
             temp_s0 = sceKernelCpuSuspendIntr();
             func_00004E30(temp_s1);
             sceKernelCpuResumeIntr(temp_s0);
-            sceKernelFreeFpl(D_00007608.unk20, M2C_FIELD(temp_s1, void **, 8));
+            sceKernelFreeFpl(D_00007608.unk20, ((SceIsofsNode *)temp_s1)->buf);
             SysMemForKernel_7B749390(D_00007608.unk1C, temp_s1);
             arg0->unk10 = 0;
             sceKernelSignalSema(temp_v0->unk58, 1);
@@ -5180,7 +5180,7 @@ s32 func_00005908(void *arg0) {
 
     var_v0 = 0x80010016;
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0xAC) = -1;
+        ((SceIsofsMgr *)arg0)->unkAC = -1;
         var_v0 = 0;
     }
     return var_v0;
@@ -5193,7 +5193,7 @@ s32 func_00005908(void *arg0) {
 
     var_v0 = 0x80010016;
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0x8AC) = -1;
+        ((SceIsofsMgr *)arg0)->unk8AC = -1;
         var_v0 = 0;
     }
     return var_v0;
