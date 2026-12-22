@@ -6,7 +6,7 @@
 
 #if FW_VERSION == 100
 void func_00051C04(void *arg0, s32 arg1) {
-    ((MusicMainObj *)arg0)->unk24.s = arg1;
+    ((MusicMainObj *)arg0)->unk24 = arg1;
 }
 
 s32 func_00051C0C(void *arg0) {
@@ -14,8 +14,8 @@ s32 func_00051C0C(void *arg0) {
 
     var_v1 = 0;
     if (func_0002DC50(arg0 + 0x2C) != 0) {
-        if (((MusicMainObj *)arg0)->unk0C.s != 0) {
-            if (((MusicMainObj *)arg0)->unk10.s != 0) {
+        if (((MusicMainObj *)arg0)->unk0C != 0) {
+            if (((MusicMainObj *)arg0)->unk10 != 0) {
                 var_v1 = 1;
             }
         }
@@ -246,17 +246,17 @@ Class_00060D88::~Class_00060D88() {
 }
 
 void func_000523F0(void *arg0, s32 arg1, s32 arg2) {
-    ((MusicMainObj *)arg0)->unk08.s = -1;
-    ((MusicMainObj *)arg0)->unk00.s = arg1;
-    ((MusicMainObj *)arg0)->unk04.s = arg2;
-    ((MusicMainObj *)arg0)->unk0C.s = 0;
+    ((MusicMainObj *)arg0)->unk08 = -1;
+    ((MusicMainObj *)arg0)->unk00 = arg1;
+    ((MusicMainObj *)arg0)->unk04 = arg2;
+    ((MusicMainObj *)arg0)->unk0C = 0;
 }
 
 void func_00052408(void *arg0, s32 arg1, s32 arg2) {
-    ((MusicMainObj *)arg0)->unk08.s = -1;
-    ((MusicMainObj *)arg0)->unk00.s = arg1;
-    ((MusicMainObj *)arg0)->unk04.s = arg2;
-    ((MusicMainObj *)arg0)->unk0C.s = 0;
+    ((MusicMainObj *)arg0)->unk08 = -1;
+    ((MusicMainObj *)arg0)->unk00 = arg1;
+    ((MusicMainObj *)arg0)->unk04 = arg2;
+    ((MusicMainObj *)arg0)->unk0C = 0;
 }
 
 void func_00052420(void) {

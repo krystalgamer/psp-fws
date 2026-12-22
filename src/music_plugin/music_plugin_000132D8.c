@@ -118,14 +118,14 @@ Arr_00013558::~Arr_00013558() {
 extern "C" void func_00013794(void *, s32);
 
 extern "C" void func_00013598(void *arr, const s32 *v) {
-    if (((MusicMainObj *)arr)->unk08.s < ((MusicMainObj *)arr)->unk04.s + 1) {
-        func_00013794(arr, ((MusicMainObj *)arr)->unk08.s + 10);
+    if (((MusicMainObj *)arr)->unk08 < ((MusicMainObj *)arr)->unk04 + 1) {
+        func_00013794(arr, ((MusicMainObj *)arr)->unk08 + 10);
     }
-    s32 *slot = &((MusicMainObj *)arr)->unk00.sp[((MusicMainObj *)arr)->unk04.s];
+    s32 *slot = &((s32 *)((MusicMainObj *)arr)->unk00)[((MusicMainObj *)arr)->unk04];
     if (__builtin_expect(slot != 0, 1)) {
         *slot = *v;
     }
-    ((MusicMainObj *)arr)->unk04.s = ((MusicMainObj *)arr)->unk04.s + 1;
+    ((MusicMainObj *)arr)->unk04 = ((MusicMainObj *)arr)->unk04 + 1;
 }
 
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
@@ -247,7 +247,7 @@ void func_0001392C(void **arg0) {
     void *var_v0;
 
     var_a0 = *arg0;
-    var_v0 = ((MusicMainObj *)var_a0)->unk04.p;
+    var_v0 = (void *)((MusicMainObj *)var_a0)->unk04;
     if (var_v0 != var_a0) {
         do {
             temp_s0 = (__typeof__(temp_s0))((MusicMainListNode *)var_v0)->next;
@@ -265,7 +265,7 @@ void func_00013984(void **arg0) {
     void *var_v0;
 
     var_a0 = *arg0;
-    var_v0 = ((MusicMainObj *)var_a0)->unk04.p;
+    var_v0 = (void *)((MusicMainObj *)var_a0)->unk04;
     if (var_v0 != var_a0) {
         do {
             temp_s0 = (__typeof__(temp_s0))((MusicMainListNode *)var_v0)->next;
@@ -283,7 +283,7 @@ void func_000139DC(void **arg0) {
     void *var_v0;
 
     var_a0 = *arg0;
-    var_v0 = ((MusicMainObj *)var_a0)->unk04.p;
+    var_v0 = (void *)((MusicMainObj *)var_a0)->unk04;
     if (var_v0 != var_a0) {
         do {
             temp_s0 = (__typeof__(temp_s0))((MusicMainListNode *)var_v0)->next;
@@ -489,7 +489,7 @@ s32 func_00014020(void *arg0) {
     if (arg0 != NULL) {
         temp_a0 = M2C_FIELD(arg0, void **, 8);
         if (temp_a0 != NULL) {
-            var_v0 = ((MusicMainObj *)temp_a0)->unk04.s;
+            var_v0 = ((MusicMainObj *)temp_a0)->unk04;
         }
     }
     return var_v0;
@@ -500,7 +500,7 @@ extern "C" void *func_0001403C(s32 arg0) {
     s32 i;
     for (i = 0; i < func_00019800(D_00061FB0); i++) {
         void *p = func_000197C8(D_00061FB0, i);
-        if (p != NULL && arg0 == ((MusicMainObj *)p)->unk04.s) return p;
+        if (p != NULL && arg0 == ((MusicMainObj *)p)->unk04) return p;
     }
     return NULL;
 }

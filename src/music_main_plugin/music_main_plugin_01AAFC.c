@@ -231,7 +231,7 @@ Class_0009B888::~Class_0009B888() {
 }
 
 s32 func_0000A068(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk0C.s;
+    return ((MusicMainObj *)arg0)->unk0C;
 }
 #endif
 
@@ -565,7 +565,7 @@ s32 func_0001CFCC(s32 arg0, s32 arg1) {
 
     var_s0 = arg1;
     temp_v0 = sce_paf_private_strrchr(arg1, 0x3A);
-    if (((temp_v0 == 0) || (var_s0 = temp_v0 + 1, var_a0 = 0, (((MusicMainBytes *)temp_v0)->s01 != 0))) && ((temp_v0_2 = sce_paf_private_strrchr(var_s0, 0x2F), var_a0 = 0, (temp_v0_2 == 0)) || (var_s0 = temp_v0_2 + 1, (((MusicMainBytes *)temp_v0_2)->s01 != 0)))) {
+    if (((temp_v0 == 0) || (var_s0 = temp_v0 + 1, var_a0 = 0, (((MusicFlags *)temp_v0)->unk01 != 0))) && ((temp_v0_2 = sce_paf_private_strrchr(var_s0, 0x2F), var_a0 = 0, (temp_v0_2 == 0)) || (var_s0 = temp_v0_2 + 1, (((MusicFlags *)temp_v0_2)->unk01 != 0)))) {
         var_a0 = var_s0;
     }
     return var_a0;

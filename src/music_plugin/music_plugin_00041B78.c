@@ -22,7 +22,7 @@ s32 func_00041BDC(s32 arg0) {
 }
 
 s32 func_00041C04(void *arg0) {
-    return (((MusicMainBytes *)arg0)->u04 << 8) | M2C_FIELD(arg0, u8 *, 5);
+    return (((MusicFlags *)arg0)->unk04 << 8) | M2C_FIELD(arg0, u8 *, 5);
 }
 
 s32 func_00041C18(void *arg0) {

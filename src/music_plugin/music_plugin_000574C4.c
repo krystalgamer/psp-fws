@@ -6,15 +6,15 @@
 
 #if FW_VERSION == 100
 Class_00061148::Class_00061148() {
-    ((MusicMainObj *)this)->unk04.s = 0;
-    ((MusicMainObj *)this)->unk08.s = 0;
-    ((MusicMainObj *)this)->unk0C.s = 0;
+    ((MusicMainObj *)this)->unk04 = 0;
+    ((MusicMainObj *)this)->unk08 = 0;
+    ((MusicMainObj *)this)->unk0C = 0;
 }
 
 Class_00061148::Class_00061148(s32 arg1, s32 arg2, s32 arg3) {
-    ((MusicMainObj *)this)->unk04.s = arg1;
-    ((MusicMainObj *)this)->unk08.s = arg2;
-    ((MusicMainObj *)this)->unk0C.s = arg3;
+    ((MusicMainObj *)this)->unk04 = arg1;
+    ((MusicMainObj *)this)->unk08 = arg2;
+    ((MusicMainObj *)this)->unk0C = arg3;
 }
 
 Class_00061148::~Class_00061148() {
@@ -87,11 +87,11 @@ INCLUDE_ASM("nonmatchings/music_plugin_000574C4", func_0005757C);
 #endif
 
 Class_00061158::Class_00061158() {
-    ((MusicMainObj *)this)->unk04.s = 0;
+    ((MusicMainObj *)this)->unk04 = 0;
 }
 
 Class_00061158::Class_00061158(s32 arg1) {
-    ((MusicMainObj *)this)->unk04.s = arg1;
+    ((MusicMainObj *)this)->unk04 = arg1;
 }
 
 Class_00061158::~Class_00061158() {
@@ -140,11 +140,11 @@ Class_00061168::~Class_00061168() {
 }
 
 Class_00061188::Class_00061188() {
-    ((MusicMainObj *)this)->unk04.s = 0;
+    ((MusicMainObj *)this)->unk04 = 0;
 }
 
 Class_00061188::Class_00061188(s32 arg1) {
-    ((MusicMainObj *)this)->unk04.s = arg1;
+    ((MusicMainObj *)this)->unk04 = arg1;
 }
 
 Class_00061188::~Class_00061188() {

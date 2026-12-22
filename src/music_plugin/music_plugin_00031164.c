@@ -310,16 +310,16 @@ Class_0005E538_b2::~Class_0005E538_b2() {
 Class_0005E548::Class_0005E548(s32 arg1, s32 arg2, s32 arg3) {
     this->unk4 = 2;
     ((MusicMainObj *)this)->unk14 = 0;
-    ((MusicMainObj *)this)->unk0C.cp = 0;
-    ((MusicMainObj *)this)->unk10.s = 0;
-    ((MusicMainObj *)this)->unk18.s = 0;
+    ((MusicStrObj *)this)->buf = 0;
+    ((MusicMainObj *)this)->unk10 = 0;
+    ((MusicMainObj *)this)->unk18 = 0;
     if (__builtin_expect(arg1 != 0, 1)) {
-        ((MusicMainObj *)this)->unk0C.cp = new char[arg2 + 3];
-        if (((MusicMainObj *)this)->unk0C.cp) {
-            sce_paf_private_memset(((MusicMainObj *)this)->unk0C.cp, 0, arg2 + 3);
-            sce_paf_private_memcpy(((MusicMainObj *)this)->unk0C.cp, (void *)arg1, arg2);
-            ((MusicMainObj *)this)->unk10.s = arg2;
-            ((MusicMainObj *)this)->unk18.s = arg2 + 3;
+        ((MusicStrObj *)this)->buf = new char[arg2 + 3];
+        if (((MusicStrObj *)this)->buf) {
+            sce_paf_private_memset(((MusicStrObj *)this)->buf, 0, arg2 + 3);
+            sce_paf_private_memcpy(((MusicStrObj *)this)->buf, (void *)arg1, arg2);
+            ((MusicMainObj *)this)->unk10 = arg2;
+            ((MusicMainObj *)this)->unk18 = arg2 + 3;
         }
     }
     ((MusicMainObj *)this)->unk14 = arg3;

@@ -70,7 +70,7 @@ s32 func_0004BAC8(void *arg0) {
 Class_000608F0::Class_000608F0() : unk4(0xFF), unk8(-1) {
     func_00041A6C((u8 *) this + 0xC);
     ((MusicMainObj *)this)->unk14 = 0;
-    ((MusicMainObj *)this)->unk18.s = 0;
+    ((MusicMainObj *)this)->unk18 = 0;
     ((MusicMainObj *)this)->unk1C = 0;
 
 }
@@ -78,7 +78,7 @@ Class_000608F0::Class_000608F0() : unk4(0xFF), unk8(-1) {
 Class_000608F0::Class_000608F0(s32 arg1, s32 arg2, s32 arg3) : unk4(0xFF), unk8(-1) {
     func_00041A6C((u8 *) this + 0xC);
     ((MusicMainObj *)this)->unk14 = arg1;
-    ((MusicMainObj *)this)->unk18.s = arg2;
+    ((MusicMainObj *)this)->unk18 = arg2;
     ((MusicMainObj *)this)->unk1C = arg3;
 
 }

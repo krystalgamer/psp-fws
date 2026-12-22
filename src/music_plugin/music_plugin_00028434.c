@@ -9,7 +9,7 @@ extern "C" s32 func_00028434(void *arg0) {
     s32 p;
     D_00062BF4.flags.h &= ~0x10;
     r = 0;
-    p = ((MusicMainObj *)arg0)->unk24.s;
+    p = ((MusicMainObj *)arg0)->unk24;
     if (p != 0) {
         func_000288E4(p, &D_00062BF4);
         r = 3;

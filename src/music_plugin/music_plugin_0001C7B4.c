@@ -11,7 +11,7 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
 s32 func_0001C7B4(s32 arg0) {
-    return ((MusicMainObj *)arg0)->unk10.s & ~8;
+    return ((MusicMainObj *)arg0)->unk10 & ~8;
 }
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0001C7B4", D_0005CF08);

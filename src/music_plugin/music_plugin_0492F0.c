@@ -26,7 +26,7 @@ s32 func_000493E8(s32 arg0) {
 }
 
 s32 func_000493F0(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk10.s;
+    return ((MusicMainObj *)arg0)->unk10;
 }
 
 struct Obj493F8 {
@@ -159,22 +159,22 @@ extern "C" s32 func_000495C4(void *self_, s32 tag_, s32 *outErr) {
 Class_00060540_2::Class_00060540_2() {
     func_0004B918((u8 *) this + 4);
     ((MusicMainObj *)this)->unk1C = -1;
-    ((MusicMainObj *)this)->unk10.s = 0xFF;
+    ((MusicMainObj *)this)->unk10 = 0xFF;
     ((MusicMainObj *)this)->unk14 = 0;
     M2C_FIELD(this, s8 *, 0x18) = 0;
-    ((MusicMainObj *)this)->unk20.s = 0xFF;
-    ((MusicMainObj *)this)->unk24.s = 0xFF;
+    ((MusicMainObj *)this)->unk20 = 0xFF;
+    ((MusicMainObj *)this)->unk24 = 0xFF;
     ((MusicMainObj *)this)->unk28 = 0;
 }
 
 Class_00060540_2::Class_00060540_2(s32 arg1) {
     func_0004B918((u8 *) this + 4);
     ((MusicMainObj *)this)->unk1C = -1;
-    ((MusicMainObj *)this)->unk10.s = 0xFF;
+    ((MusicMainObj *)this)->unk10 = 0xFF;
     ((MusicMainObj *)this)->unk14 = 0;
     M2C_FIELD(this, s8 *, 0x18) = 0;
-    ((MusicMainObj *)this)->unk20.s = 0xFF;
-    ((MusicMainObj *)this)->unk24.s = 0xFF;
+    ((MusicMainObj *)this)->unk20 = 0xFF;
+    ((MusicMainObj *)this)->unk24 = 0xFF;
     ((MusicMainObj *)this)->unk28 = arg1;
 }
 
@@ -183,7 +183,7 @@ Class_00060540_2::~Class_00060540_2() {
 }
 
 s32 func_000499B4(void *arg0) {
-    return (u32) (((MusicMainObj *)arg0)->unk10.s - 1) < 2U;
+    return (u32) (((MusicMainObj *)arg0)->unk10 - 1) < 2U;
 }
 
 s32 func_000499C4(s32 arg0) {
@@ -408,9 +408,9 @@ Class_00060578::Class_00060578() : unk4(0), unk8(0), unkC(0) {
 }
 
 Class_00060578::Class_00060578(s32 arg1, s32 arg2, s32 arg3) {
-    ((MusicMainObj *)this)->unk04.s = arg1;
-    ((MusicMainObj *)this)->unk08.s = arg2;
-    ((MusicMainObj *)this)->unk0C.s = arg3;
+    ((MusicMainObj *)this)->unk04 = arg1;
+    ((MusicMainObj *)this)->unk08 = arg2;
+    ((MusicMainObj *)this)->unk0C = arg3;
 }
 
 Class_00060578::~Class_00060578() {

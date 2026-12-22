@@ -287,11 +287,11 @@ s32 func_00022120(s32 arg0) {
     s32 var_v1;
 
     var_v1 = 0x8000FFFF;
-    if (((MusicMainBytes *)arg0)->u04 != 0) {
-        sceIoClose(((MusicMainObj *)arg0)->unk08.s);
+    if (((MusicFlags *)arg0)->unk04 != 0) {
+        sceIoClose(((MusicMainObj *)arg0)->unk08);
         var_v1 = 0;
-        ((MusicMainBytes *)arg0)->u04 = 0U;
-        ((MusicMainObj *)arg0)->unk08.s = 0;
+        ((MusicFlags *)arg0)->unk04 = 0U;
+        ((MusicMainObj *)arg0)->unk08 = 0;
     }
     return var_v1;
 }

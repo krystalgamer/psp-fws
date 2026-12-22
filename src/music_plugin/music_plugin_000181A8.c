@@ -41,10 +41,10 @@ void func_0001821C(void **arg0) {
     void *var_v0;
 
     var_a0 = *arg0;
-    var_v0 = ((MusicMainObj *)var_a0)->unk04.p;
+    var_v0 = (void *)((MusicMainObj *)var_a0)->unk04;
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = ((MusicMainObj *)var_v0)->unk04.p;
+            temp_s0 = (void *)((MusicMainObj *)var_v0)->unk04;
             sce_paf_private_free2(var_v0);
             var_a0 = *arg0;
             var_v0 = temp_s0;

@@ -21,7 +21,7 @@ s32 func_0001DEC0(s32 arg0) {
     s32 var_v1;
 
     var_v1 = 0x80100A01;
-    if (((MusicMainObj *)arg0)->unk0C.s != 0) {
+    if (((MusicMainObj *)arg0)->unk0C != 0) {
         var_v1 = func_000298F4(0, 0);
     }
     return var_v1;
@@ -31,7 +31,7 @@ s32 func_0001DEFC(s32 arg0) {
     s32 var_a2;
 
     var_a2 = 0x80100A01;
-    if (((MusicMainObj *)arg0)->unk0C.s != 0) {
+    if (((MusicMainObj *)arg0)->unk0C != 0) {
         var_a2 = 0;
         if (D_000A4408 != 3) {
             var_a2 = func_000298F4(0, 0);

@@ -6,8 +6,8 @@
 
 #if FW_VERSION == 100
 Class_0005F628::Class_0005F628() {
-    ((MusicMainObj *)this)->unk04.s = 0;
-    ((MusicMainObj *)this)->unk08.s = 0;
+    ((MusicMainObj *)this)->unk04 = 0;
+    ((MusicMainObj *)this)->unk08 = 0;
 }
 
 Class_0005F628::~Class_0005F628() {

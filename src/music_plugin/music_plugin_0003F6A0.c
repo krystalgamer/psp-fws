@@ -10,7 +10,7 @@ s32 func_0003F6A0(void *arg0) {
     s32 var_v1;
 
     var_v1 = -1;
-    temp_v0 = ((MusicMainObj *)arg0)->unk04.s;
+    temp_v0 = ((MusicMainObj *)arg0)->unk04;
     if (temp_v0 != 0) {
         var_v1 = func_00040608(temp_v0);
     }

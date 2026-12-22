@@ -6,7 +6,7 @@
 
 #if FW_VERSION == 100
 extern "C" void func_0002DD6C(s32 arg0, s32 arg1, s32 arg2) {
-    if (sceKernelSetEventFlag(((MusicMainObj *)arg0)->unk04.s, D_00061B1C) == 0) {
+    if (sceKernelSetEventFlag(((MusicMainObj *)arg0)->unk04, D_00061B1C) == 0) {
         sceKernelExitDeleteThread(1);
     }
 }

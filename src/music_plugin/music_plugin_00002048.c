@@ -1036,14 +1036,14 @@ extern "C" void func_00004B6C(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
     u16 t = M2C_FIELD(arg1, u16 *, 4);
     switch (t) {
     case 0x401:
-        if (((MusicMainObj *)arg1)->unk0C.s == 0 && D_000613D4 == 0) {
+        if (((MusicMainObj *)arg1)->unk0C == 0 && D_000613D4 == 0) {
             a = 2;
             D_000613D4 = 1;
             goto call;
         }
         break;
     case 0x400:
-        if (((MusicMainObj *)arg1)->unk0C.s == 0 && D_000613D5 == 0) {
+        if (((MusicMainObj *)arg1)->unk0C == 0 && D_000613D5 == 0) {
             func_0001E368(func_0001E318());
             a = 1;
             D_000613D5 = a;
@@ -1254,14 +1254,14 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000542C);
 #endif
 
 extern "C" void func_00005824(paf::PhWidget *arg0, void *arg1) {
-    s32 temp_s0 = ((MusicMainObj *)arg1)->unk0C.s;
+    s32 temp_s0 = ((MusicMainObj *)arg1)->unk0C;
     func_000046B8();
     func_0000BBE4();
     arg0->SetTimeout(0, 1000.0f, func_00005894, (void *) func_00016850(D_00061E34, D_00061E14, temp_s0));
 }
 
 extern "C" void func_00005894(paf::PhWidget *arg0, paf::PhTimer *arg1, int arg2, void *arg3) {
-    if (((((MusicMainObj *)arg3)->unk04.s ^ 1) == 0) && ((MusicMainObj *)arg3)->unk58 == 5) {
+    if (((((MusicMainObj *)arg3)->unk04 ^ 1) == 0) && ((MusicMainObj *)arg3)->unk58 == 5) {
         func_0000BC90(arg3);
     }
 }
@@ -1758,7 +1758,7 @@ s32 func_000140C0(s32);
 }
 
 extern "C" void func_000075C0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
-    s32 idx = ((MusicMainObj *)arg1)->unk0C.s;
+    s32 idx = ((MusicMainObj *)arg1)->unk0C;
     paf::PhMenuList *list = (arg0 != NULL && arg0->vIsInherit(paf::PhMenuList::WidgetType())) ? (paf::PhMenuList *) arg0 : (paf::PhMenuList *) 0;
     s32 folder = func_00016850(D_00061E34, D_00061E14, D_00061E18);
     s32 item = func_000177DC(D_00061E34, (void *)folder, idx);
@@ -1910,7 +1910,7 @@ s32 func_00007BC8(s32 *arg0) {
     var_s0 = -1;
     temp_v0 = func_00015A00(D_00061E34, *arg0, 1, 9, 0);
     if (__builtin_expect(temp_v0 != 0, 1)) {
-        var_s0 = ((MusicMainObj *)temp_v0)->unk10.s;
+        var_s0 = ((MusicMainObj *)temp_v0)->unk10;
         M2C_FIELD(M2C_FIELD(temp_v0, void **, 0), M2C_UNK (**)(s32), 4)(temp_v0);
     }
     return var_s0;

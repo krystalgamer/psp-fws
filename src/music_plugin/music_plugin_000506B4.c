@@ -43,7 +43,7 @@ extern "C" void func_000507B0(void *arg0) {
     _ZN14Class_00060D70C2Ev((s32 **)arg0);
     func_0004F6EC((char *)arg0 + 4);
     vt = &D_00060BC0;
-    ((MusicMainObj *)arg0)->unk00.sp = vt;
+    ((MusicMainObj *)arg0)->unk00 = (s32)(vt);
     M2C_FIELD(arg0, s32 **, 4) = vt + 10;
     ((MusicMainObj *)arg0)->unk38 = 0;
 }
@@ -53,7 +53,7 @@ extern "C" void func_000507F4(void *arg0) {
     _ZN14Class_00060D70C2Ev((s32 **)arg0);
     func_0004F6EC((char *)arg0 + 4);
     vt = &D_00060BC0;
-    ((MusicMainObj *)arg0)->unk00.sp = vt;
+    ((MusicMainObj *)arg0)->unk00 = (s32)(vt);
     M2C_FIELD(arg0, s32 **, 4) = vt + 10;
     ((MusicMainObj *)arg0)->unk38 = 0;
 }

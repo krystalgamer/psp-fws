@@ -510,7 +510,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_04DA94", _ZN16Class_000609C0_2D0Ev);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0004EE10(void *arg0, s32 arg1) {
-    ((MusicMainObj *)arg0)->unk08.s = arg1;
+    ((MusicMainObj *)arg0)->unk08 = arg1;
 }
 #endif
 
@@ -525,7 +525,7 @@ s32 func_0004EE18(void *arg0) {
     var_v1 = 0;
     if (func_0002DC50(arg0 + (0x34 + LAYOUT_150_P12)) != 0) {
         if (((MusicMainObj *)arg0)->unk14 != 0) {
-            if (((MusicMainObj *)arg0)->unk18.s != 0) {
+            if (((MusicMainObj *)arg0)->unk18 != 0) {
                 var_v1 = 1;
             }
         }
@@ -541,7 +541,7 @@ s32 func_0004EE18(void *arg0) {
     var_a0 = 0;
     if (func_00058B1C(arg0 + 0x40) != 0) {
         if (((MusicMainObj *)arg0)->unk14 != 0) {
-            var_a0 = ((MusicMainObj *)arg0)->unk18.s != 0;
+            var_a0 = ((MusicMainObj *)arg0)->unk18 != 0;
         }
     }
     return var_a0;
