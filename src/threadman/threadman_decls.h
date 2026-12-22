@@ -478,6 +478,7 @@ typedef struct SceFpl {
     s32 blockSize; /* 0x14 */
     s32 numBlocks; /* 0x18 */
     s32 blockStride; /* 0x1C */
+    SceUID memId; /* 0x20 */
 } SceFpl;
 
 /* "Vpl" uid type data (partial) */
@@ -518,6 +519,17 @@ typedef struct SceThreadSyscallFrame {
     s32 unk18; /* 0x18 */
 } SceThreadSyscallFrame;
 
+typedef struct SceExtStack {
+    struct SceExtStack *next; /* 0x00 */
+    void *stack; /* 0x04 */
+#if FW_VERSION >= 282
+    s32 unk8; /* 0x08 */
+    u32 stackSize; /* 0x0C */
+#else
+    u32 stackSize; /* 0x08 */
+#endif
+} SceExtStack;
+
 /* "Thread" uid type data, 0x10C bytes (1.00) */
 typedef struct SceThread {
     struct SceThread *next; /* 0x00 */
@@ -525,6 +537,59 @@ typedef struct SceThread {
     SceUID uid; /* 0x08 */
     s32 status; /* 0x0C */
     s32 currentPriority; /* 0x10 */
+#if FW_VERSION >= 300
+    u32 attr; /* 0x14 */
+    s32 wakeupCount; /* 0x18 */
+    s32 exitStatus; /* 0x1C */
+    s32 waitType; /* 0x20 */
+    SceSysmemUidCB *waitObj; /* 0x24 */
+    s32 waitArg0; /* 0x28 */
+    s32 waitArg1; /* 0x2C */
+    s32 waitArg2; /* 0x30 */
+    s32 *waitResult; /* 0x34 */
+    s32 waitMode; /* 0x38 */
+#if FW_VERSION >= 330
+    s32 unk3C_pad; /* 0x3C */
+#endif
+    s32 unk38; /* 0x3C (300-311) / 0x40 (330+) */
+    s32 *unk3C;
+    s32 waitRet; /* 0x44 (300-311) / 0x48 (330+) */
+    s32 unk44;
+    SceSysmemUidCB *unk48;
+    SceThreadQueue callbacks;
+    s32 unk54;
+    s32 unk58;
+    SceSysmemUidCB *unk5C;
+    s32 initPriority;
+    u32 runClocksLow;
+    u32 runClocksHi;
+    void *entry;
+#if FW_VERSION >= 350
+    u8 unk_pad_350[0x18];
+#elif FW_VERSION >= 330
+    u8 unk_pad_330[0x10];
+#else
+    u8 unk_pad_300[0x10];
+#endif
+    void *stack; /* 0x84 (300-311) / 0x88 (330-340) / 0x90 (350+) */
+    s32 stackSize;
+    u32 stackTop;
+    void *kStack;
+    s32 kStackSize;
+    SceExtStack *kStackList;
+    u32 gpReg;
+    u32 unk8C;
+    void *ktls[16];
+#if FW_VERSION >= 350
+    u8 unk_pad2_350[0x1C];
+#elif FW_VERSION >= 330
+    u8 unk_pad2_330[0x1C];
+#elif FW_VERSION >= 310
+    u8 unk_pad2_310[0x1C];
+#else
+    u8 unk_pad2_300[0x18];
+#endif
+#else
     s32 wakeupCount; /* 0x14 */
     s32 exitStatus; /* 0x18 */
     s32 waitType; /* 0x1C */
@@ -547,30 +612,37 @@ typedef struct SceThread {
     u32 runClocksLow; /* 0x64 */
     u32 runClocksHi; /* 0x68 */
     void *entry; /* 0x6C */
-    void *stack; /* 0x70 */
-    s32 stackSize; /* 0x74 */
-    u32 stackTop; /* 0x78: initial $sp */
-    void *kStack; /* 0x7C */
-    s32 kStackSize; /* 0x80 */
-    u8 unk84[0x88 - 0x84];
-    u32 gpReg; /* 0x88 */
-    u32 unk8C; /* 0x8C: initial $k0 */
-    void *ktls[16]; /* 0x90: kernel TLS blocks */
-    u32 attr; /* 0xD0 */
+#if FW_VERSION >= 270
+    u8 unk_pad_270[8];
+#endif
+    void *stack; /* 0x70 (<270) / 0x78 (270-282) */
+    s32 stackSize; /* 0x74 / 0x7C */
+    u32 stackTop; /* 0x78 / 0x80: initial $sp */
+    void *kStack; /* 0x7C / 0x84 */
+    s32 kStackSize; /* 0x80 / 0x88 */
+    SceExtStack *kStackList; /* 0x84 / 0x8C */
+    u32 gpReg; /* 0x88 / 0x90 */
+    u32 unk8C; /* 0x8C / 0x94: initial $k0 */
+    void *ktls[16]; /* 0x90 / 0x98: kernel TLS blocks */
+    u32 attr; /* 0xD0 / 0xD8 */
     u8 unkD4[0xD8 - 0xD4];
-    s32 argSize; /* 0xD8 */
-    void *argp; /* 0xDC */
+    s32 argSize; /* 0xD8 / 0xE0 */
+    void *argp; /* 0xDC / 0xE4 */
     u8 unkE0[0xE4 - 0xE0];
-    s32 *preemptCount; /* 0xE4: &intrPreemptCount or &threadPreemptCount */
-    s32 intrPreemptCount; /* 0xE8 */
-    s32 threadPreemptCount; /* 0xEC */
-    s32 releaseCount; /* 0xF0 */
-    struct SceThreadContext *context; /* 0xF4: saved register context */
-    void *callbackContext; /* 0xF8: saved context to return to after a callback */
-    void *vfpuContext; /* 0xFC */
-    SceThreadSyscallFrame *unk100; /* 0x100 */
+#if FW_VERSION == 282
+    u8 unk_pad_282[8];
+#endif
+#endif
+    s32 *preemptCount; /* 0xE4 (<270) / 0xEC (270-280) / 0xF4 (282) / 0xFC (300-303) / 0x100 (310-311) / 0x104 (330-340) / 0x10C (350+) */
+    s32 intrPreemptCount;
+    s32 threadPreemptCount;
+    s32 releaseCount;
+    struct SceThreadContext *context; /* saved register context */
+    void *callbackContext; /* saved context to return to after a callback */
+    void *vfpuContext;
+    SceThreadSyscallFrame *unk100; /* 0x100 (<270) / 0x108 (270-280) / 0x110 (282) / 0x118 (300-303) / 0x11C (310-311) / 0x120 (330-340) / 0x128 (350+) */
     u8 unk104[0x108 - 0x104];
-    void *profiler; /* 0x108 */
+    void *profiler;
 } SceThread;
 
 typedef s32 (*SceThreadmanLogHandler)(s32 id, void *ra, s32 nargs, ...);
@@ -873,7 +945,7 @@ extern SceSysmemUidLookupFunc D_00015EA0[];
 extern SceSysmemUidLookupFunc D_00015EB8[];
 extern SceSysmemUidLookupFunc D_00015ED0[];
 extern M2C_UNK D_00016414;
-extern void *D_00016444;
+extern SceSysmemUidCB *D_00016444;
 extern s32 D_00016480;
 extern M2C_UNK D_00016630;
 extern s32 D_00016664;
@@ -888,7 +960,7 @@ extern char D_00016928[];
 extern s32 D_000169E0;
 extern s32 D_00016C78;
 extern u32 D_00016D00;
-extern void *D_000172B4;
+extern SceSysmemUidCB *D_000172B4;
 extern s32 D_000172B8;
 extern M2C_UNK D_000172BC;
 extern s32 D_000172C0;
