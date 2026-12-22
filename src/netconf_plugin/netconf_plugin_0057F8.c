@@ -208,6 +208,6 @@ void func_00005E9C(NcWidget *arg0) {
     func_00000490();
     vsh::BusyIcon_Inc();
     D_000130F8 = (s32)arg0->sub1D0;
-    func_000011F0(D_000206E4, &D_000130F8, (s32) &func_00005F00);
+    func_000011F0(D_000206E4, (NcVec *)(&D_000130F8), (s32) &func_00005F00);
 }
 #endif

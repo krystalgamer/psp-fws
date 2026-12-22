@@ -5125,10 +5125,9 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00008408);
 #endif
 
 #if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 282)
-void func_00008588(void *arg0) {
-    OskInputBox *obj = (OskInputBox *)arg0;
-    ((paf::PhText *) (obj->text))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (0), 0, (unsigned int) (((s32) ((paf::PhText *) (obj->text))->paf::PhText::GetTextLength())));
-    ((paf::PhText *) (obj->text))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (1), 0, (unsigned int) (((s32) ((paf::PhText *) (obj->text))->paf::PhText::GetTextLength())));
+void func_00008588(OskInputBox *arg0) {
+    ((paf::PhText *) (arg0->text))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (0), 0, (unsigned int) (((s32) ((paf::PhText *) (arg0->text))->paf::PhText::GetTextLength())));
+    ((paf::PhText *) (arg0->text))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (1), 0, (unsigned int) (((s32) ((paf::PhText *) (arg0->text))->paf::PhText::GetTextLength())));
 }
 #endif
 
@@ -5137,9 +5136,8 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00008588);
 #endif
 
 #if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 282)
-void func_000085E0(void *arg0) {
-    OskInputBox *obj = (OskInputBox *)arg0;
-    ((paf::PhText *) (obj->text))->paf::PhText::EraseText(0, (unsigned int) (((s32) ((paf::PhText *) (obj->text))->paf::PhText::GetTextLength())));
+void func_000085E0(OskInputBox *arg0) {
+    ((paf::PhText *) (arg0->text))->paf::PhText::EraseText(0, (unsigned int) (((s32) ((paf::PhText *) (arg0->text))->paf::PhText::GetTextLength())));
 }
 #endif
 
@@ -5148,12 +5146,11 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_000085E0);
 #endif
 
 #if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 282)
-s32 func_00008618(void *arg0, s32 arg1) {
-    OskInputBox *obj = (OskInputBox *)arg0;
+s32 func_00008618(OskInputBox *arg0, s32 arg1) {
     s32 temp_s1;
 
-    temp_s1 = ((s32) ((paf::PhText *) (obj->text))->paf::PhText::SetCurrentPos((unsigned int) (arg1)));
-    ((paf::PhText *) (obj->text))->paf::PhText::EnsureVisible();
+    temp_s1 = ((s32) ((paf::PhText *) (arg0->text))->paf::PhText::SetCurrentPos((unsigned int) (arg1)));
+    ((paf::PhText *) (arg0->text))->paf::PhText::EnsureVisible();
     return temp_s1;
 }
 #endif

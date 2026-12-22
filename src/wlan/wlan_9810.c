@@ -2294,7 +2294,7 @@ void func_00010A58(void *arg0)
 
 INCLUDE_ASM("nonmatchings/wlan_9810", func_00010C1C);
 
-void func_00010F6C(void *arg0) {
+void func_00010F6C(SceWlanMac250 *arg0) {
     SceWlanMlmeSync *temp_s0;
     temp_s0 = (SceWlanMlmeSync *)(((SceWlanMac *)arg0)->sync);
     if (temp_s0->unk74 == 0) {

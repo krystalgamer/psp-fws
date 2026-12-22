@@ -187,7 +187,7 @@ s32 func_00011F5C(SceWlanMac *mac) {
         if (sync->flags & 4) {
             func_00010A58(mac);
             sync->unk74 = 0;
-            func_00010F6C(mac);
+            func_00010F6C((SceWlanMac250 *)(mac));
         } else {
             mac->unk168 = 1;
             sync->unk30 = 3;

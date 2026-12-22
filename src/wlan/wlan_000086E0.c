@@ -1747,7 +1747,7 @@ INCLUDE_ASM("nonmatchings/wlan_000086E0", func_00010C1C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00010F6C(void *arg0) {
+void func_00010F6C(SceWlanMac250 *arg0) {
     SceWlanMlmeSync *temp_s0;
     temp_s0 = (SceWlanMlmeSync *)(((SceWlanMac *)arg0)->sync);
     if (temp_s0->unk74 == 0) {
@@ -1762,7 +1762,7 @@ void func_00010F6C(void *arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void func_00010F6C(void *arg0) {
+void func_00010F6C(SceWlanMac250 *arg0) {
     SceWlanMlmeSync *temp_s0;
     temp_s0 = (SceWlanMlmeSync *)(((SceWlanMac *)arg0)->sync);
     if (temp_s0->unk74 == 0) {

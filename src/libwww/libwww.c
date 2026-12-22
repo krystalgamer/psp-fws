@@ -3949,7 +3949,7 @@ void func_00015888(struct Unk_func_00015888_0 *arg0) {
     temp_s0 = (u8 *)arg0 + 0x280;
     temp_v0 = arg0->unk278;
     if (temp_v0 != 0) {
-        func_000B1A78(temp_v0);
+        func_000B1A78((NfWwwObj *)(temp_v0));
     }
     func_0002EA88(temp_s0);
     func_00035CD4(temp_s0);

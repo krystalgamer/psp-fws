@@ -893,10 +893,9 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", func_0006115C);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", func_0006118C);
 
-s32 func_000611B4(s32 arg0) {
-    MsVideoMainObj *obj = (MsVideoMainObj *)arg0;
-    obj->unk00 = (s32)(&D_000B40F0);
-    return func_00061580(obj->unk04);
+s32 func_000611B4(MsVideoMainObj *arg0) {
+    arg0->unk00 = (s32)(&D_000B40F0);
+    return func_00061580(arg0->unk04);
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", func_000611DC);
@@ -1271,7 +1270,7 @@ void func_0006014C_v303(MsVideoMainObj *arg0) {
     if (arg0->unk08 != 0) {
         func_00060B44((s32) arg0);
     }
-    func_000611B4((s32) (((u8 *)arg0) + 0xC));
+    func_000611B4((MsVideoMainObj *)((s32) (((u8 *)arg0) + 0xC)));
 }
 #endif
 
@@ -1281,7 +1280,7 @@ void func_0006014C_v302(MsVideoMainObj *arg0) {
     if (arg0->unk08 != 0) {
         func_00060B44((s32) arg0);
     }
-    func_000611B4((s32) (((u8 *)arg0) + 0xC));
+    func_000611B4((MsVideoMainObj *)((s32) (((u8 *)arg0) + 0xC)));
 }
 #endif
 
@@ -1291,7 +1290,7 @@ void func_0006014C_v301(MsVideoMainObj *arg0) {
     if (arg0->unk08 != 0) {
         func_00060B44((s32) arg0);
     }
-    func_000611B4((s32) (((u8 *)arg0) + 0xC));
+    func_000611B4((MsVideoMainObj *)((s32) (((u8 *)arg0) + 0xC)));
 }
 #endif
 
@@ -1301,7 +1300,7 @@ void _ZN14Class_000B40C8D2Ev(MsVideoMainObj *arg0) {
     if (arg0->unk08 != 0) {
         func_00060B44((s32) arg0);
     }
-    func_000611B4((s32) (((u8 *)arg0) + 0xC));
+    func_000611B4((MsVideoMainObj *)((s32) (((u8 *)arg0) + 0xC)));
 }
 #endif
 
@@ -1362,10 +1361,9 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", func_0006115C);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", func_0006118C);
 
-s32 func_000611B4(s32 arg0) {
-    MsVideoMainObj *obj = (MsVideoMainObj *)arg0;
-    obj->unk00 = (s32)(&D_000B40F0);
-    return func_00061580(obj->unk04);
+s32 func_000611B4(MsVideoMainObj *arg0) {
+    arg0->unk00 = (s32)(&D_000B40F0);
+    return func_00061580(arg0->unk04);
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", func_000611DC);

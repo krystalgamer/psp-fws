@@ -5684,16 +5684,15 @@ void func_000144F0(SceWlanMac250 *arg0) {
 #if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/wlan", func_000131E8);
 
-void func_00010F6C(void *arg0) {
-    SceWlanMac250 *obj = (SceWlanMac250 *)arg0;
+void func_00010F6C(SceWlanMac250 *arg0) {
     SceWlanMlmeSync250 *temp_s1;
 
-    temp_s1 = obj->sync;
+    temp_s1 = arg0->sync;
     if (temp_s1->unk74 == 0) {
         sceKernelClearEventFlag(temp_s1->evf38, -0x201U);
         temp_s1->unk6C = -1;
         temp_s1->unk30 = 1;
-        if ((u32) (sceKernelGetSystemTimeLow() - D_0002D7A8) >= (u32) (obj->unk128.s * 0x3E8)) {
+        if ((u32) (sceKernelGetSystemTimeLow() - D_0002D7A8) >= (u32) (arg0->unk128.s * 0x3E8)) {
 
         } else {
             func_0000BC54((s32) arg0, 2, 0);
