@@ -102,10 +102,8 @@ public:
     s32 pad94;
     s32 pad98;
     Class_00044158 m9C;
-    s32 padA0;
     u8 bufA4[0x28];
     Class_00044158 mCC;
-    s32 padD0;
     u8 padD4[0xC];
     u8 bufE0[0x344];
     u8 buf424[0x344];

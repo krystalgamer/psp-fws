@@ -117,17 +117,17 @@ Class_00043FF0::~Class_00043FF0() {
 }
 
 Class_000440B8::Class_000440B8() {
-    M2C_FIELD(this, s32 *, 4) = 0;
-    M2C_FIELD(this, s32 *, 8) = 0;
+    this->count = 0;
+    this->head = NULL;
 }
 
 Class_000440B8::~Class_000440B8() {
-    if (M2C_FIELD(this, s32 *, 4) != 0) {
-        void *var_v0 = M2C_FIELD(this, void **, 8);
+    if (this->count != 0) {
+        IntrusiveNode8 *var_v0 = this->head;
         if (var_v0 != NULL) {
-            void *temp_s0;
+            IntrusiveNode8 *temp_s0;
             do {
-                temp_s0 = M2C_FIELD(var_v0, void **, 8);
+                temp_s0 = var_v0->next;
                 if (var_v0 != NULL) {
                     operator delete(var_v0);
                 }
@@ -437,16 +437,16 @@ s32 func_0002C3F0(s32 arg0, s32 arg1) {
 
 Class_00044140::Class_00044140(const char *) {
     func_0002C660((s32) this + 0xC);
-    M2C_FIELD(this, s32 *, 4) = 0;
+    this->threadId = 0;
 }
 
 Class_00044140::Class_00044140() {
     func_0002C6B0((s32) this + 0xC);
-    M2C_FIELD(this, s32 *, 4) = 0;
+    this->threadId = 0;
 }
 
 Class_00044140::~Class_00044140() {
-    if (M2C_FIELD(this, s32 *, 4) != 0) {
+    if (this->threadId != 0) {
         func_0002C310((s32) this);
     }
     ((Class_00044158 *) ((s32) ((u8 *) this + 0xC)))->Class_00044158::~Class_00044158();
@@ -475,7 +475,7 @@ Class_00044158::Class_00044158(const char *name) {
 }
 
 Class_00044158::~Class_00044158() {
-    func_0002CE88(M2C_FIELD(this, s32 *, 4));
+    func_0002CE88(this->mutexId);
 }
 
 void func_0002C764(s32 arg0) {

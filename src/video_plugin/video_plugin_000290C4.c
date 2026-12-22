@@ -21,9 +21,9 @@ void func_000290E0(s32 arg0, s32 arg1) {
 
 }
 
-void func_000290E8(s32 arg0) {
-    s32 **temp_s1;
-    s32 **temp_s2;
+void func_000290E8(Mp4PlaylistEntry *arg0) {
+    PsLL *temp_s1;
+    PsLL *temp_s2;
     s32 temp_a1;
     s32 temp_a1_2;
     s32 var_a1;
@@ -31,37 +31,37 @@ void func_000290E8(s32 arg0) {
     s32 var_s0;
     s32 var_s0_2;
 
-    temp_s2 = arg0 + 0x2F8;
-    var_s0 = M2C_FIELD(temp_s2, s32 *, 4) - 1;
+    temp_s2 = &arg0->list2F8;
+    var_s0 = temp_s2->count - 1;
     if (var_s0 >= 0) {
         var_a1 = var_s0;
         do {
-            operator delete((void *) (func_00026750(temp_s2, var_a1)));
+            operator delete((void *) (func_00026750((s32 **) temp_s2, var_a1)));
             temp_a1 = var_s0;
             var_s0 -= 1;
-            func_0002A66C(temp_s2, temp_a1);
+            func_0002A66C((s32 **) temp_s2, temp_a1);
             var_a1 = var_s0;
         } while (var_s0 >= 0);
     }
-    temp_s1 = arg0 + 0x304;
-    var_s0_2 = M2C_FIELD(temp_s1, s32 *, 4) - 1;
+    temp_s1 = &arg0->list304;
+    var_s0_2 = temp_s1->count - 1;
     var_a1_2 = var_s0_2;
     if (var_s0_2 >= 0) {
         do {
-            operator delete((void *) (func_00025404(temp_s1, var_a1_2)));
+            operator delete((void *) (func_00025404((s32 **) temp_s1, var_a1_2)));
             temp_a1_2 = var_s0_2;
             var_s0_2 -= 1;
-            func_000252B0(temp_s1, temp_a1_2);
+            func_000252B0((s32 **) temp_s1, temp_a1_2);
             var_a1_2 = var_s0_2;
         } while (var_s0_2 >= 0);
     }
-    func_00024F10(temp_s1);
-    func_0002A65C(temp_s2);
+    func_00024F10((s32 **) temp_s1);
+    func_0002A65C((s32 **) temp_s2);
 }
 
-void func_000291A0(s32 arg0) {
-    s32 **temp_s1;
-    s32 **temp_s2;
+void func_000291A0(Mp4PlaylistEntry *arg0) {
+    PsLL *temp_s1;
+    PsLL *temp_s2;
     s32 temp_a1;
     s32 temp_a1_2;
     s32 var_a1;
@@ -69,32 +69,32 @@ void func_000291A0(s32 arg0) {
     s32 var_s0;
     s32 var_s0_2;
 
-    temp_s2 = arg0 + 0x2F8;
-    var_s0 = M2C_FIELD(temp_s2, s32 *, 4) - 1;
+    temp_s2 = &arg0->list2F8;
+    var_s0 = temp_s2->count - 1;
     if (var_s0 >= 0) {
         var_a1 = var_s0;
         do {
-            operator delete((void *) (func_00026750(temp_s2, var_a1)));
+            operator delete((void *) (func_00026750((s32 **) temp_s2, var_a1)));
             temp_a1 = var_s0;
             var_s0 -= 1;
-            func_0002A66C(temp_s2, temp_a1);
+            func_0002A66C((s32 **) temp_s2, temp_a1);
             var_a1 = var_s0;
         } while (var_s0 >= 0);
     }
-    temp_s1 = arg0 + 0x304;
-    var_s0_2 = M2C_FIELD(temp_s1, s32 *, 4) - 1;
+    temp_s1 = &arg0->list304;
+    var_s0_2 = temp_s1->count - 1;
     var_a1_2 = var_s0_2;
     if (var_s0_2 >= 0) {
         do {
-            operator delete((void *) (func_00025404(temp_s1, var_a1_2)));
+            operator delete((void *) (func_00025404((s32 **) temp_s1, var_a1_2)));
             temp_a1_2 = var_s0_2;
             var_s0_2 -= 1;
-            func_000252B0(temp_s1, temp_a1_2);
+            func_000252B0((s32 **) temp_s1, temp_a1_2);
             var_a1_2 = var_s0_2;
         } while (var_s0_2 >= 0);
     }
-    func_00024F10(temp_s1);
-    func_0002A65C(temp_s2);
+    func_00024F10((s32 **) temp_s1);
+    func_0002A65C((s32 **) temp_s2);
 }
 
 void func_00029258(s32 arg0, s32 arg1) {
@@ -169,7 +169,7 @@ extern "C" s32 func_00029320(s32 *self, u8 *a1) {
             ::operator delete(p);
             return *self;
         }
-        func_0002A20C(sub, sz);
+        func_0002A20C((Mp4PlaylistObj *) sub, sz);
         *(void **)(p + 0x34) = sub;
         func_0002A73C((PsLL *)(a1 + 0x2F8), (s32)p);
     }
@@ -239,15 +239,15 @@ extern "C" s32 func_0002957C(s32 *self, const void *key, s32 *out) {
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002957C);
 #endif
 
-s32 func_00029630(s32 arg0) {
+s32 func_00029630(Mp4PlaylistMgr *arg0) {
     s32 temp_a1;
     s32 var_a1;
     s32 var_s0;
     s32 var_v0;
-    void *temp_s1;
+    PsLL *temp_s1;
 
-    temp_s1 = arg0 + 0x10C;
-    var_v0 = M2C_FIELD(temp_s1, s32 *, 4);
+    temp_s1 = &arg0->list10C;
+    var_v0 = temp_s1->count;
     var_s0 = var_v0 - 1;
     if (var_s0 >= 0) {
         var_a1 = var_s0;
@@ -312,7 +312,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029694);
 extern "C" {
     s32 func_0002E144(const char *, void *);
     s32 func_0002E3F8(VideoStateObj *, s32 *);
-    void func_0002A9DC(void *);
+    void func_0002A9DC(IntrusiveListHead *);
     s32 func_0002E408(void *, s32, void *);
     s32 func_0002A9F4(PsLL *, s32);
     extern const char D_00043BFC[];
@@ -344,18 +344,18 @@ extern "C" void func_00029768(s32 *self, const char *path) {
     }
     for (s32 i = 0; i < count; i++) {
         u8 *p = (u8 *)::operator new(0x310);
-        func_0002A9DC(p + 0x2F8);
+        func_0002A9DC((IntrusiveListHead *)(p + 0x2F8));
         new ((void *)(p + 0x304)) Class_00043828();
         if ((*self = func_0002E408(b + 4, i, p)) != 0) {
             if (__builtin_expect(p != 0, 0)) {
-                func_000291A0((s32)p);
+                func_000291A0((Mp4PlaylistEntry *)p);
                 ::operator delete(p);
             }
             goto fail;
         }
         if ((*self = func_00029320(self, p)) != 0) {
             if (__builtin_expect(p != 0, 0)) {
-                func_000291A0((s32)p);
+                func_000291A0((Mp4PlaylistEntry *)p);
                 ::operator delete(p);
             }
             goto fail;
@@ -395,18 +395,18 @@ extern "C" void func_00029910(void *arg0, s32 arg1) {
     }
     for (s32 i = 0; i < count; i++) {
         u8 *p = (u8 *)::operator new(0x310);
-        func_0002A9DC(p + 0x2F8);
+        func_0002A9DC((IntrusiveListHead *)(p + 0x2F8));
         new ((void *)(p + 0x304)) Class_00043828();
         if ((*self = func_0002E408(b + 4, i, p)) != 0) {
             if (__builtin_expect(p != 0, 0)) {
-                func_000291A0((s32)p);
+                func_000291A0((Mp4PlaylistEntry *)p);
                 ::operator delete(p);
             }
             goto fail;
         }
         if ((*self = func_00029320(self, p)) != 0) {
             if (__builtin_expect(p != 0, 0)) {
-                func_000291A0((s32)p);
+                func_000291A0((Mp4PlaylistEntry *)p);
                 ::operator delete(p);
             }
             goto fail;
@@ -436,19 +436,19 @@ extern "C" s32 func_00029AB8(s32 t) {
     }
 }
 
-s32 func_00029B38(s32 arg0) {
+s32 func_00029B38(Mp4PlaylistMgr *arg0) {
     s32 temp_a1;
     s32 var_s1;
     s32 var_v0;
-    void *temp_s2;
-    void *temp_v0;
+    PsLL *temp_s2;
+    Mp4PlaylistEntry *temp_v0;
 
-    temp_s2 = arg0 + 0x118;
-    var_v0 = M2C_FIELD(temp_s2, s32 *, 4);
+    temp_s2 = &arg0->list118;
+    var_v0 = temp_s2->count;
     var_s1 = var_v0 - 1;
     if (var_s1 >= 0) {
         do {
-            temp_v0 = func_00024EC0(temp_s2, var_s1);
+            temp_v0 = (Mp4PlaylistEntry *) func_00024EC0(temp_s2, var_s1);
             if (temp_v0 != NULL) {
                 func_000291A0(temp_v0);
                 operator delete((void *) (temp_v0));
@@ -464,8 +464,8 @@ s32 func_00029B38(s32 arg0) {
 void func_00029BB8(s32 arg0) {
     func_0002E304(arg0 + 4);
     func_00029AB8(arg0);
-    func_00029B38(arg0);
-    func_00029630(arg0);
+    func_00029B38((Mp4PlaylistMgr *) arg0);
+    func_00029630((Mp4PlaylistMgr *) arg0);
 }
 
 void func_00029BF8(s32 arg0) {
@@ -508,25 +508,25 @@ extern "C" s32 *func_00029CE8(s32 t, s32 name) {
     return 0;
 }
 
-void func_00029D74(s32 arg0) {
-    s32 **temp_s1;
+void func_00029D74(Mp4PlaylistSub *arg0) {
+    PsLL *temp_s1;
     s32 temp_a1;
     s32 var_a1;
     s32 var_s0;
 
-    temp_s1 = arg0 + 0x10;
-    var_s0 = M2C_FIELD(temp_s1, s32 *, 4) - 1;
+    temp_s1 = &arg0->list10;
+    var_s0 = temp_s1->count - 1;
     var_a1 = var_s0;
     if (var_s0 >= 0) {
         do {
-            operator delete((void *) (func_00025E5C(temp_s1, var_a1)));
+            operator delete((void *) (func_00025E5C((s32 **) temp_s1, var_a1)));
             temp_a1 = var_s0;
             var_s0 -= 1;
-            func_0002ACFC(temp_s1, temp_a1);
+            func_0002ACFC((s32 **) temp_s1, temp_a1);
             var_a1 = var_s0;
         } while (var_s0 >= 0);
     }
-    func_0002ACEC(temp_s1);
+    func_0002ACEC((s32 **) temp_s1);
 }
 
 s32 func_00029DDC(s32 arg0) {
@@ -625,23 +625,23 @@ done:
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029F7C);
 #endif
 
-s32 func_0002A050(s32 arg0) {
+s32 func_0002A050(Mp4PlaylistObj *arg0) {
     s32 temp_a1;
     s32 var_a1;
     s32 var_s1;
     s32 var_v0;
-    void **temp_v0;
-    void *temp_s2;
+    Mp4PlaylistItem **temp_v0;
+    PsLL *temp_s2;
 
-    temp_s2 = arg0 + 0x20;
-    var_v0 = M2C_FIELD(temp_s2, s32 *, 4);
+    temp_s2 = &arg0->list;
+    var_v0 = temp_s2->count;
     var_s1 = var_v0 - 1;
     if (var_s1 >= 0) {
         var_a1 = var_s1;
         do {
-            temp_v0 = func_00025EAC(temp_s2, var_a1);
+            temp_v0 = (Mp4PlaylistItem **) func_00025EAC(temp_s2, var_a1);
             if (temp_v0 != NULL) {
-                func_0002F328(M2C_FIELD(*(void **)(temp_v0), s32 *, 4));
+                func_0002F328((*temp_v0)->unk4);
                 operator delete((void *) (*temp_v0));
                 operator delete((void *) (temp_v0));
             }
@@ -669,7 +669,7 @@ void func_0002A138(s32 arg0) {
     s32 temp_s0;
 
     func_0002EAA0(arg0 + 4);
-    func_0002A050(arg0);
+    func_0002A050((Mp4PlaylistObj *) arg0);
     temp_s0 = obj->unk1C;
     if (temp_s0 != 0) {
         func_00029DDC(temp_s0);
@@ -678,12 +678,12 @@ void func_0002A138(s32 arg0) {
     }
 }
 
-extern "C" void func_0002A43C(void *, void *, void *);
+extern "C" void func_0002A43C(Mp4PlaylistObj *, void *, void *);
 
 extern "C" s32 *func_0002A194(s32 a, s32 b) {
-    s32 *t = (s32 *)operator new(0x54);
+    Mp4PlaylistObj *t = (Mp4PlaylistObj *)operator new(0x54);
     func_0002A43C(t, (void *)a, (void *)b);
-    s32 *o = t;
+    s32 *o = (s32 *)t;
     if (o == 0) return 0;
     if (*o != 0) {
         func_0002A108((s32)o);
@@ -693,8 +693,8 @@ extern "C" s32 *func_0002A194(s32 a, s32 b) {
     return o;
 }
 
-s32 func_0002A20C(void *arg0, u32 arg1) {
-    M2C_FIELD(arg0, u32 *, 0x18) = (u32) (arg1 >> 0xB);
+s32 func_0002A20C(Mp4PlaylistObj *arg0, u32 arg1) {
+    arg0->unk18 = (u32) (arg1 >> 0xB);
     return 0;
 }
 
@@ -710,58 +710,58 @@ extern "C" s32 sce_paf_private_memcmp(const void *, const void *, u32);
 extern const char D_00043BFC[];
 extern const char D_00043C04[];
 
-extern "C" void func_0002A21C(void *arg0, void *arg1, void *arg2) {
+extern "C" void func_0002A21C(Mp4PlaylistObj *arg0, void *arg1, void *arg2) {
     s32 a, b, c, d;
     s32 r;
-    void *q;
-    void *n;
+    Mp4PlaylistItem *q;
+    Mp4PlaylistItem **n;
     void *p;
     s32 i;
-    new ((void *) ((s32) (arg0 + 0x20))) Class_00043F20();
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    new ((void *) &arg0->list) Class_00043F20();
+    arg0->unk1C = NULL;
     d = 0;
-    sce_paf_private_memcpy((u8 *) arg0 + 0x2C, arg1, 5);
-    M2C_FIELD(arg0, u8 *, 0x31) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    r = func_0002E8CC(arg1, arg2, (u8 *) arg0 + 4, &a, &b);
-    M2C_FIELD(arg0, s32 *, 0) = r;
+    sce_paf_private_memcpy(arg0->name, arg1, 5);
+    arg0->nameNul = 0;
+    arg0->unk04 = 0;
+    arg0->unk08 = 0;
+    r = func_0002E8CC(arg1, arg2, &arg0->unk04, &a, &b);
+    arg0->err = r;
     if (r != 0) goto fail;
-    r = func_0002EA60((s32 *) ((u8 *) arg0 + 4), (u8 *) arg0 + 0x4C);
-    M2C_FIELD(arg0, s32 *, 0) = r;
+    r = func_0002EA60(&arg0->unk04, arg0->magic);
+    arg0->err = r;
     if (r != 0) goto fail;
-    if (sce_paf_private_memcmp((u8 *) arg0 + 0x4C, D_00043BFC, 4) != 0 &&
-        sce_paf_private_memcmp((u8 *) arg0 + 0x4C, D_00043C04, 4) != 0) {
-        M2C_FIELD(arg0, s32 *, 0) = 3;
+    if (sce_paf_private_memcmp(arg0->magic, D_00043BFC, 4) != 0 &&
+        sce_paf_private_memcmp(arg0->magic, D_00043C04, 4) != 0) {
+        arg0->err = 3;
         goto fail;
     }
-    r = func_0002EB28((s32 *) ((u8 *) arg0 + 4), (u8 *) arg0 + 0xC);
-    M2C_FIELD(arg0, s32 *, 0) = r;
+    r = func_0002EB28(&arg0->unk04, arg0->unk0C);
+    arg0->err = r;
     if (r != 0) goto fail;
     p = operator new(0x1C);
     new ((void *) ((s32) ((u8 *) p + 0x10))) Class_00043F30();
-    M2C_FIELD(arg0, void **, 0x1C) = p;
-    r = func_00029F7C(arg0, p);
-    M2C_FIELD(arg0, s32 *, 0) = r;
+    arg0->unk1C = p;
+    r = func_00029F7C((s32) arg0, p);
+    arg0->err = r;
     if (r != 0) goto fail;
-    r = func_0002EE78((u8 *) arg0 + 4, &c, a, b);
-    M2C_FIELD(arg0, s32 *, 0) = r;
+    r = func_0002EE78(&arg0->unk04, &c, a, b);
+    arg0->err = r;
     if (r != 0) goto fail;
     r = func_0002EF04(&d, c, a, b);
-    M2C_FIELD(arg0, s32 *, 0) = r;
+    arg0->err = r;
     if (r != 0) goto fail;
     for (i = 0; i < c; i++) {
-        q = operator new(0xC);
-        r = func_0002EFD8((u8 *) arg0 + 4, i, d, a, b, q);
-        M2C_FIELD(arg0, s32 *, 0) = r;
+        q = (Mp4PlaylistItem *) operator new(0xC);
+        r = func_0002EFD8(&arg0->unk04, i, d, a, b, q);
+        arg0->err = r;
         if (r != 0) {
             operator delete(q);
             goto fail;
         }
-        if (M2C_FIELD(q, s32 *, 8) > 0) {
-            n = operator new(4);
-            M2C_FIELD(n, void **, 0) = q;
-            func_0002AF60((PsLL *) ((u8 *) arg0 + 0x20), (s32) n);
+        if (q->unk8 > 0) {
+            n = (Mp4PlaylistItem **) operator new(4);
+            *n = q;
+            func_0002AF60(&arg0->list, (s32) n);
         } else {
             operator delete(q);
         }
@@ -772,61 +772,61 @@ fail:
 done:
     func_0002EFB8(d);
     func_0002DFC8((s32 *) b);
-    M2C_FIELD(arg0, s32 *, 0) = 0;
+    arg0->err = 0;
 }
 
-extern "C" void func_0002A43C(void *arg0, void *arg1, void *arg2) {
+extern "C" void func_0002A43C(Mp4PlaylistObj *arg0, void *arg1, void *arg2) {
     s32 a, b, c, d;
     s32 r;
-    void *q;
-    void *n;
+    Mp4PlaylistItem *q;
+    Mp4PlaylistItem **n;
     void *p;
     s32 i;
-    new ((void *) ((s32) (arg0 + 0x20))) Class_00043F20();
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    new ((void *) &arg0->list) Class_00043F20();
+    arg0->unk1C = NULL;
     d = 0;
-    sce_paf_private_memcpy((u8 *) arg0 + 0x2C, arg1, 5);
-    M2C_FIELD(arg0, u8 *, 0x31) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    r = func_0002E8CC(arg1, arg2, (u8 *) arg0 + 4, &a, &b);
-    M2C_FIELD(arg0, s32 *, 0) = r;
+    sce_paf_private_memcpy(arg0->name, arg1, 5);
+    arg0->nameNul = 0;
+    arg0->unk04 = 0;
+    arg0->unk08 = 0;
+    r = func_0002E8CC(arg1, arg2, &arg0->unk04, &a, &b);
+    arg0->err = r;
     if (r != 0) goto fail;
-    r = func_0002EA60((s32 *) ((u8 *) arg0 + 4), (u8 *) arg0 + 0x4C);
-    M2C_FIELD(arg0, s32 *, 0) = r;
+    r = func_0002EA60(&arg0->unk04, arg0->magic);
+    arg0->err = r;
     if (r != 0) goto fail;
-    if (sce_paf_private_memcmp((u8 *) arg0 + 0x4C, D_00043BFC, 4) != 0 &&
-        sce_paf_private_memcmp((u8 *) arg0 + 0x4C, D_00043C04, 4) != 0) {
-        M2C_FIELD(arg0, s32 *, 0) = 3;
+    if (sce_paf_private_memcmp(arg0->magic, D_00043BFC, 4) != 0 &&
+        sce_paf_private_memcmp(arg0->magic, D_00043C04, 4) != 0) {
+        arg0->err = 3;
         goto fail;
     }
-    r = func_0002EB28((s32 *) ((u8 *) arg0 + 4), (u8 *) arg0 + 0xC);
-    M2C_FIELD(arg0, s32 *, 0) = r;
+    r = func_0002EB28(&arg0->unk04, arg0->unk0C);
+    arg0->err = r;
     if (r != 0) goto fail;
     p = operator new(0x1C);
     new ((void *) ((s32) ((u8 *) p + 0x10))) Class_00043F30();
-    M2C_FIELD(arg0, void **, 0x1C) = p;
-    r = func_00029F7C(arg0, p);
-    M2C_FIELD(arg0, s32 *, 0) = r;
+    arg0->unk1C = p;
+    r = func_00029F7C((s32) arg0, p);
+    arg0->err = r;
     if (r != 0) goto fail;
-    r = func_0002EE78((u8 *) arg0 + 4, &c, a, b);
-    M2C_FIELD(arg0, s32 *, 0) = r;
+    r = func_0002EE78(&arg0->unk04, &c, a, b);
+    arg0->err = r;
     if (r != 0) goto fail;
     r = func_0002EF04(&d, c, a, b);
-    M2C_FIELD(arg0, s32 *, 0) = r;
+    arg0->err = r;
     if (r != 0) goto fail;
     for (i = 0; i < c; i++) {
-        q = operator new(0xC);
-        r = func_0002EFD8((u8 *) arg0 + 4, i, d, a, b, q);
-        M2C_FIELD(arg0, s32 *, 0) = r;
+        q = (Mp4PlaylistItem *) operator new(0xC);
+        r = func_0002EFD8(&arg0->unk04, i, d, a, b, q);
+        arg0->err = r;
         if (r != 0) {
             operator delete(q);
             goto fail;
         }
-        if (M2C_FIELD(q, s32 *, 8) > 0) {
-            n = operator new(4);
-            M2C_FIELD(n, void **, 0) = q;
-            func_0002AF60((PsLL *) ((u8 *) arg0 + 0x20), (s32) n);
+        if (q->unk8 > 0) {
+            n = (Mp4PlaylistItem **) operator new(4);
+            *n = q;
+            func_0002AF60(&arg0->list, (s32) n);
         } else {
             operator delete(q);
         }
@@ -837,7 +837,7 @@ fail:
 done:
     func_0002EFB8(d);
     func_0002DFC8((s32 *) b);
-    M2C_FIELD(arg0, s32 *, 0) = 0;
+    arg0->err = 0;
 }
 
 void func_0002A65C(s32 **arg0) {
@@ -1010,10 +1010,10 @@ void func_0002A9CC(s32 **arg0) {
     *arg0 = &D_00043F40;
 }
 
-void func_0002A9DC(void *arg0) {
-    M2C_FIELD(arg0, s32 **, 0) = &D_00043F70;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+void func_0002A9DC(IntrusiveListHead *arg0) {
+    arg0->vptr = &D_00043F70;
+    arg0->count = 0;
+    arg0->head = NULL;
 }
 
 extern "C" s32 func_0002A9F4(PsLL *l, s32 v) {

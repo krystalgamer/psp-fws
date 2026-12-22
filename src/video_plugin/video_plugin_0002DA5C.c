@@ -253,12 +253,12 @@ void func_0002E0A8(VideoStateObj *arg0, s32 arg1) {
     arg0->unk04 = func_0002F2E0(arg1 + 2);
 }
 
-void func_0002E0F4(s32 *arg0, void *arg1) {
+void func_0002E0F4(s32 *arg0, const u8 *arg1) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg1, u8 *, 0) << 8;
+    temp_v0 = arg1[0] << 8;
     *arg0 = temp_v0;
-    *arg0 = temp_v0 | M2C_FIELD(arg1, u8 *, 1);
+    *arg0 = temp_v0 | arg1[1];
 }
 
 s32 func_0002E110(s32 arg0) {
@@ -693,7 +693,7 @@ extern "C" s32 func_0002EC84(u8 **obj, s32 idx, StreamInfo_2EC84 *out) {
     for (s32 i = 0; i < idx; i++) {
         p = (u8 *)(func_0002F2E0((s32)(p + 2)) + (u32)p + 6);
     }
-    func_0002E0F4((s32 *)out, (void *)p);
+    func_0002E0F4((s32 *)out, p);
     s32 type;
     if (func_0002EBD0(out, &type) != 0) {
         return 6;

@@ -449,8 +449,6 @@ s32 func_00025B20(void) {
 }
 
 #if FW_VERSION == 100
-struct PsLN { s32 v; PsLN *next; };
-struct PsLL { s32 p0; s32 count; PsLN *head; };
 extern "C" s32 func_00025B70(PsLL *l, s32 v) {
     PsLN *m = (PsLN *)operator new(8);
     m->next = 0;

@@ -768,4 +768,65 @@ typedef struct MsVideoMainVer13D8 {
     s32 unk13D8;
 } MsVideoMainVer13D8;
 
+typedef struct PsLN {
+    s32 v;
+    struct PsLN *next;
+} PsLN;
+
+typedef struct PsLL {
+    s32 p0;
+    s32 count;
+    PsLN *head;
+} PsLL;
+
+typedef struct IntrusiveNode8 {
+    s32 unk0;
+    s32 unk4;
+    struct IntrusiveNode8 *next;
+} IntrusiveNode8;
+
+typedef struct IntrusiveListHead {
+    void *vptr;
+    s32 count;
+    IntrusiveNode8 *head;
+} IntrusiveListHead;
+
+typedef struct Mp4PlaylistItem {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+} Mp4PlaylistItem;
+
+typedef struct Mp4PlaylistObj {
+    s32 err;
+    s32 unk04;
+    s32 unk08;
+    u8 unk0C[0xC];
+    u32 unk18;
+    void *unk1C;
+    PsLL list;
+    char name[5];
+    u8 nameNul;
+    u8 pad32[0x1A];
+    char magic[8];
+} Mp4PlaylistObj;
+
+typedef struct Mp4PlaylistSub {
+    u8 pad0[0x10];
+    PsLL list10;
+} Mp4PlaylistSub;
+
+typedef struct Mp4PlaylistEntry {
+    u8 pad0[0x2F8];
+    PsLL list2F8;
+    PsLL list304;
+} Mp4PlaylistEntry;
+
+typedef struct Mp4PlaylistMgr {
+    u8 pad0[0x10C];
+    PsLL list10C;
+    PsLL list118;
+    PsLL list124;
+} Mp4PlaylistMgr;
+
 #endif /* VIDEO_COMMON_H */

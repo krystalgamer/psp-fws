@@ -671,6 +671,7 @@ public:
 /* vtable _ZTV16Class_00043FA8_2 is data (vptr = label - 8 + 8) */
 class Class_00043FA8_2 {
 public:
+    s32 unk4;
     virtual ~Class_00043FA8_2();
 };
 #endif
@@ -689,10 +690,10 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* intrusive list head: unk4 = count, unk8 = first node (node->next at 8); members stay M2C_FIELD
-   because the derived classes' pads start at 4 */
 class Class_000440B8 {
 public:
+    s32 count;
+    IntrusiveNode8 *head;
     Class_000440B8();
     virtual ~Class_000440B8();
 };
@@ -738,6 +739,12 @@ public:
 /* vtable _ZTV14Class_00044140 is data (vptr = label - 8 + 8) */
 class Class_00044140 {
 public:
+#if FW_VERSION <= 103
+    s32 threadId;
+#else
+    s32 unk4;
+    s32 threadId;
+#endif
     Class_00044140();
     Class_00044140(const char *);
 #if FW_VERSION == 100
@@ -787,6 +794,7 @@ public:
 /* vtable _ZTV14Class_00044158 is data (vptr = label - 8 + 8) */
 class Class_00044158 {
 public:
+    s32 mutexId;
     Class_00044158();
     Class_00044158(const char *);
     virtual ~Class_00044158();
@@ -802,7 +810,6 @@ public:
 
 class Cx_00043A98 : public Class_00044158 {
 public:
-    s32 pad4;
     Cx_000440B8 x8;
     Cx_00043A98() {}
     Cx_00043A98(const char *s) : Class_00044158(s) {}
@@ -814,7 +821,7 @@ class Class_00043B98 : public Class_00043FD0, public Class_00043FF0 {
 public:
     u8 pad3C[0xC];
     Class_00044158 m48;
-    u8 pad4C[0x74 - 0x4C];
+    u8 pad50[0x74 - 0x50];
     Cx_00043A98 m74;
     virtual ~Class_00043B98();
     virtual void v4();
@@ -831,7 +838,6 @@ public:
     char *base;
     volatile s32 e8, eC, e10, e14;
     Class_00044158 m18;
-    s32 pad1C;
     Cp_paf() {}
     Cp_paf(void *b, u32 n, s32 sz) {
         char *c = (char *)b;
@@ -861,7 +867,6 @@ public:
     u8 pad3C[8];
     struct W8 {
         Class_00044158 b;
-        s32 p;
         W8() {}
         W8(const char *s) : b(s) {}
     };
@@ -888,7 +893,6 @@ public:
     s32 pad40;
     struct W8 {
         Class_00044158 b;
-        s32 p;
         W8() {}
         W8(const char *s) : b(s) {}
     };
@@ -917,7 +921,6 @@ public:
     u8 pad3C[8];
     struct W8 {
         Class_00044158 b;
-        s32 p;
         W8() {}
         W8(const char *s) : b(s) {}
     };
@@ -1469,6 +1472,7 @@ public:
 /* vtable _ZTV14Class_00045238 is data (vptr = label - 8 + 8) */
 class Class_00045238 {
 public:
+    s32 evfId;
     Class_00045238(void *arg1);
     Class_00045238();
     virtual ~Class_00045238();
@@ -1481,9 +1485,7 @@ public:
     u32 m3C;
     u32 m40;
     Class_00044158 m44;
-    s32 pad48;
     Class_00044158 m4C;
-    s32 pad50;
     Class_00045238 m54;
     u8 pad58[0x5C - 0x54 - sizeof(Class_00045238)];
     volatile u8 m5C;
@@ -1511,7 +1513,6 @@ public:
     u8 pad40[0x10];
     volatile s32 f50, f54;
     Class_00044158 m58;
-    s32 pad5C;
     volatile s32 f60, f64, f68, f6C, f70, f74;
     volatile bool f78;
     volatile s32 f7C;
@@ -2959,11 +2960,11 @@ s32 _ZN14Class_00043250D1Ev(s32);
 s32 _ZN14Class_00043A60D0Ev(s32);
 void _ZN14Class_00043FD0C2Eii(M2C_UNK **arg0, M2C_UNK arg1, M2C_UNK arg2);
 void _ZN14Class_00043FD0D2Ev(M2C_UNK **arg0);
-void func_0002BA54(void *arg0);
-void func_0002BA6C(void *arg0);
-void func_0002BA84(void *arg0);
+void func_0002BA54(IntrusiveListHead *arg0);
+void func_0002BA6C(IntrusiveListHead *arg0);
+void func_0002BA84(IntrusiveListHead *arg0);
 void func_0002BB34(void *arg0);
-void _ZN14Class_000440B8D1Ev(void *arg0);
+void _ZN14Class_000440B8D1Ev(IntrusiveListHead *arg0);
 s32 _ZN14Class_00044158D2Ev(s32 arg0);
 s32 _ZN14Class_00044EB8D0Ev(s32);
 s32 _ZN16Class_00043250_2D0Ev(s32);
@@ -4129,10 +4130,10 @@ void func_0002908C(s32 arg0);
 void func_000290A8(s32 arg0);
 void func_000290C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_000290E0(s32, s32);
-void func_000290E8(s32 arg0);
+void func_000290E8(Mp4PlaylistEntry *arg0);
 s32 func_000290F0(VideoStateObj *arg0, s32 arg1);
 s32 func_000290F4(s32);
-void func_000291A0(s32 arg0);
+void func_000291A0(Mp4PlaylistEntry *arg0);
 void func_00029258(s32 arg0, s32 arg1);
 void func_00029278(void);
 void func_00029280(void);
@@ -4143,7 +4144,7 @@ void func_00029408(s32 arg0);
 s32 func_00029434(s32);
 s32 func_000294E0(s32 *a);
 s32 func_0002951C(s32);
-s32 func_00029630(s32 arg0);
+s32 func_00029630(Mp4PlaylistMgr *arg0);
 s32 func_000297E4(s32);
 void func_00029850(void *arg0);
 s32 func_00029870(s32);
@@ -4152,11 +4153,11 @@ void func_00029904(s32 arg0);
 void func_00029910_v150(void *arg0);
 s32 func_000299C0(s32);
 s32 func_00029AB8(s32);
-s32 func_00029B38(s32 arg0);
+s32 func_00029B38(Mp4PlaylistMgr *arg0);
 void func_00029BB8(s32 arg0);
 void func_00029BF8(s32 arg0);
 void func_00029C38(s32 arg0);
-void func_00029D74(s32 arg0);
+void func_00029D74(Mp4PlaylistSub *arg0);
 s32 func_00029DB0(s32, s32, s32, s32);
 s32 func_00029DDC(s32);
 s32 func_00029E44(s32 arg0, s32 *arg1);
@@ -4166,12 +4167,12 @@ void func_00029E9C(void);
 void func_00029EA4(void);
 s32 func_00029F40(s32 *a);
 s32 func_0002A014(VideoStateObj *arg0, s32 arg1);
-s32 func_0002A050(s32 arg0);
+s32 func_0002A050(Mp4PlaylistObj *arg0);
 void func_0002A0D8(s32 arg0);
 void func_0002A0E4(s32 arg0);
 void func_0002A108(s32 arg0);
 void func_0002A138(s32 arg0);
-s32 func_0002A20C(void *arg0, u32 arg1);
+s32 func_0002A20C(Mp4PlaylistObj *arg0, u32 arg1);
 void func_0002A65C(s32 **arg0);
 M2C_UNK func_0002A66C(s32 **, s32);
 void func_0002A734(s32 arg0);
@@ -4182,7 +4183,7 @@ s32 func_0002A77C(void);
 void *func_0002A7C0(void *arg0, s32 arg1);
 void func_0002A80C(VideoStateObj *arg0, s32 arg1);
 s32 func_0002A810(void *, s32);
-void func_0002A858(s32 *arg0, void *arg1);
+void func_0002A858(s32 *arg0, const u8 *arg1);
 s32 func_0002A8BC(s32);
 s32 func_0002A960(VideoStateObj *arg0, s32 arg1);
 s32 func_0002A964(s32 arg0);
@@ -4194,7 +4195,7 @@ s32 func_0002A98C(s32 arg0);
 void func_0002A9A4(s32 **arg0);
 s32 func_0002A9B4(s32 arg0);
 void func_0002A9CC(s32 **arg0);
-void func_0002A9DC(void *arg0);
+void func_0002A9DC(IntrusiveListHead *arg0);
 s32 func_0002A9F8(s32);
 s32 func_0002AA78(void);
 void func_0002AA7C(s32 arg0);
@@ -4223,7 +4224,7 @@ void func_0002B278(s32 arg0);
 void func_0002B294(s32 arg0);
 void func_0002B2B0(s32 arg0, s32 arg1, s32 arg2);
 void func_0002B2CC(VideoStateObj *arg0, s32 arg1);
-void func_0002B318(s32 *arg0, void *arg1);
+void func_0002B318(s32 *arg0, const u8 *arg1);
 M2C_UNK func_0002B36C(void *, M2C_UNK, M2C_UNK, M2C_UNK);
 void func_0002B40C(s32 arg0, s32 arg1);
 void func_0002B42C(void);
@@ -4341,7 +4342,7 @@ void func_0002E020(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 void func_0002E03C(s32 *arg0);
 void func_0002E058(s32 *arg0);
 void func_0002E0A8(VideoStateObj *arg0, s32 arg1);
-void func_0002E0F4(s32 *arg0, void *arg1);
+void func_0002E0F4(s32 *arg0, const u8 *arg1);
 s32 func_0002E110(s32 arg0);
 s32 func_0002E304(s32 arg0);
 s32 func_0002E344(s32 *arg0, s32 arg1);
@@ -4835,8 +4836,6 @@ struct VObj1FF50 {
     virtual s32 v24();
 };
 struct Q1FF50 { u8 pad0[0x768]; VObj1FF50 *obj; };
-struct PsLN { s32 v; PsLN *next; };
-struct PsLL { s32 p0; s32 count; PsLN *head; };
 #endif
 
 /* a view-page controller: lazily opens its page (view/page) and activates it */

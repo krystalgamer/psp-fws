@@ -6222,12 +6222,12 @@ void func_0002B2CC(VideoStateObj *arg0, s32 arg1) {
     arg0->unk04 = func_0002F2E0(arg1 + 2);
 }
 
-void func_0002B318(s32 *arg0, void *arg1) {
+void func_0002B318(s32 *arg0, const u8 *arg1) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg1, u8 *, 0) << 8;
+    temp_v0 = arg1[0] << 8;
     *arg0 = temp_v0;
-    *arg0 = temp_v0 | M2C_FIELD(arg1, u8 *, 1);
+    *arg0 = temp_v0 | arg1[1];
 }
 
 void func_000290E0(s32 arg0, s32 arg1) {
@@ -6463,12 +6463,12 @@ void func_0002A80C(VideoStateObj *arg0, s32 arg1) {
     arg0->unk04 = func_0002F2E0(arg1 + 2);
 }
 
-void func_0002A858(s32 *arg0, void *arg1) {
+void func_0002A858(s32 *arg0, const u8 *arg1) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg1, u8 *, 0) << 8;
+    temp_v0 = arg1[0] << 8;
     *arg0 = temp_v0;
-    *arg0 = temp_v0 | M2C_FIELD(arg1, u8 *, 1);
+    *arg0 = temp_v0 | arg1[1];
 }
 #endif
 #if FW_VERSION < 150
@@ -6555,15 +6555,15 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002951C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002957C);
 
-s32 func_00029630(s32 arg0) {
+s32 func_00029630(Mp4PlaylistMgr *arg0) {
     s32 temp_a1;
     s32 var_a1;
     s32 var_s0;
     s32 var_v0;
-    void *temp_s1;
+    PsLL *temp_s1;
 
-    temp_s1 = arg0 + 0x10C;
-    var_v0 = M2C_FIELD(temp_s1, s32 *, 4);
+    temp_s1 = &arg0->list10C;
+    var_v0 = temp_s1->count;
     var_s0 = var_v0 - 1;
     if (var_s0 >= 0) {
         var_a1 = var_s0;
@@ -6619,19 +6619,19 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00029910);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00029AB8);
 
-s32 func_00029B38(s32 arg0) {
+s32 func_00029B38(Mp4PlaylistMgr *arg0) {
     s32 temp_a1;
     s32 var_s1;
     s32 var_v0;
-    void *temp_s2;
-    void *temp_v0;
+    PsLL *temp_s2;
+    Mp4PlaylistEntry *temp_v0;
 
-    temp_s2 = arg0 + 0x118;
-    var_v0 = M2C_FIELD(temp_s2, s32 *, 4);
+    temp_s2 = &arg0->list118;
+    var_v0 = temp_s2->count;
     var_s1 = var_v0 - 1;
     if (var_s1 >= 0) {
         do {
-            temp_v0 = func_00024EC0(temp_s2, var_s1);
+            temp_v0 = (Mp4PlaylistEntry *) func_00024EC0(temp_s2, var_s1);
             if (temp_v0 != NULL) {
                 func_000291A0(temp_v0);
                 operator delete((void *) (temp_v0));
@@ -6647,8 +6647,8 @@ s32 func_00029B38(s32 arg0) {
 void func_00029BB8(s32 arg0) {
     func_0002E304(arg0 + 4);
     func_00029AB8(arg0);
-    func_00029B38(arg0);
-    func_00029630(arg0);
+    func_00029B38((Mp4PlaylistMgr *) arg0);
+    func_00029630((Mp4PlaylistMgr *) arg0);
 }
 
 void func_00029BF8(s32 arg0) {
@@ -6676,25 +6676,25 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002BD24);
 #if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00029CE8);
 
-void func_00029D74(s32 arg0) {
-    s32 **temp_s1;
+void func_00029D74(Mp4PlaylistSub *arg0) {
+    PsLL *temp_s1;
     s32 temp_a1;
     s32 var_a1;
     s32 var_s0;
 
-    temp_s1 = arg0 + 0x10;
-    var_s0 = M2C_FIELD(temp_s1, s32 *, 4) - 1;
+    temp_s1 = &arg0->list10;
+    var_s0 = temp_s1->count - 1;
     var_a1 = var_s0;
     if (var_s0 >= 0) {
         do {
-            operator delete((void *) (func_00025E5C(temp_s1, var_a1)));
+            operator delete((void *) (func_00025E5C((s32 **) temp_s1, var_a1)));
             temp_a1 = var_s0;
             var_s0 -= 1;
-            func_0002ACFC(temp_s1, temp_a1);
+            func_0002ACFC((s32 **) temp_s1, temp_a1);
             var_a1 = var_s0;
         } while (var_s0 >= 0);
     }
-    func_0002ACEC(temp_s1);
+    func_0002ACEC((s32 **) temp_s1);
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00029DDC);
@@ -6732,23 +6732,23 @@ s32 func_00029F40(s32 *a) { s32 r = ((s32 (*)(s32 *))func_0002EAE0)(a + 1); *a =
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00029F7C);
 
-s32 func_0002A050(s32 arg0) {
+s32 func_0002A050(Mp4PlaylistObj *arg0) {
     s32 temp_a1;
     s32 var_a1;
     s32 var_s1;
     s32 var_v0;
-    void **temp_v0;
-    void *temp_s2;
+    Mp4PlaylistItem **temp_v0;
+    PsLL *temp_s2;
 
-    temp_s2 = arg0 + 0x20;
-    var_v0 = M2C_FIELD(temp_s2, s32 *, 4);
+    temp_s2 = &arg0->list;
+    var_v0 = temp_s2->count;
     var_s1 = var_v0 - 1;
     if (var_s1 >= 0) {
         var_a1 = var_s1;
         do {
-            temp_v0 = func_00025EAC(temp_s2, var_a1);
+            temp_v0 = (Mp4PlaylistItem **) func_00025EAC(temp_s2, var_a1);
             if (temp_v0 != NULL) {
-                func_0002F328(M2C_FIELD(*(void **)(temp_v0), s32 *, 4));
+                func_0002F328((*temp_v0)->unk4);
                 operator delete((void *) (*temp_v0));
                 operator delete((void *) (temp_v0));
             }
@@ -6779,7 +6779,7 @@ void func_0002A138(s32 arg0) {
     s32 temp_s0;
 
     func_0002EAA0(arg0 + 4);
-    func_0002A050(arg0);
+    func_0002A050((Mp4PlaylistObj *) arg0);
     temp_s0 = obj->unk1C;
     if (temp_s0 != 0) {
         func_00029DDC(temp_s0);
@@ -6794,8 +6794,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002A138);
 #endif
 #if FW_VERSION < 271
 #if FW_VERSION != 100
-s32 func_0002A20C(void *arg0, u32 arg1) {
-    M2C_FIELD(arg0, u32 *, 0x18) = (u32) (arg1 >> 0xB);
+s32 func_0002A20C(Mp4PlaylistObj *arg0, u32 arg1) {
+    arg0->unk18 = (u32) (arg1 >> 0xB);
     return 0;
 }
 #endif
@@ -6905,18 +6905,18 @@ void func_0002A9CC(s32 **arg0) {
 #endif
 #endif
 #if FW_VERSION >= 152 && FW_VERSION < 271
-void func_0002A9DC(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00043F70;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+void func_0002A9DC(IntrusiveListHead *arg0) {
+    arg0->vptr = &D_00043F70;
+    arg0->count = 0;
+    arg0->head = NULL;
 }
 #endif
 #if FW_VERSION < 152
 #if FW_VERSION != 100
-void func_0002A9DC(void *arg0) {
-    M2C_FIELD(arg0, s32 **, 0) = &D_00043F70;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+void func_0002A9DC(IntrusiveListHead *arg0) {
+    arg0->vptr = &D_00043F70;
+    arg0->count = 0;
+    arg0->head = NULL;
 }
 #endif
 #endif
@@ -7059,7 +7059,7 @@ Class_00043FA8::~Class_00043FA8() {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00038B10);
 
 Class_00043FA8_2::~Class_00043FA8_2() {
-    func_0002C9E4(M2C_FIELD(this, s32 *, 4));
+    func_0002C9E4(this->unk4);
 }
 #endif
 #if FW_VERSION >= 103 && FW_VERSION < 271
@@ -7101,17 +7101,17 @@ Class_00043FF0::~Class_00043FF0() {
 
 #if FW_VERSION < 260
 Class_000440B8::Class_000440B8() {
-    M2C_FIELD(this, s32 *, 4) = 0;
-    M2C_FIELD(this, s32 *, 8) = 0;
+    this->count = 0;
+    this->head = NULL;
 }
 
 Class_000440B8::~Class_000440B8() {
-    if (M2C_FIELD(this, s32 *, 4) != 0) {
-        void *var_v0 = M2C_FIELD(this, void **, 8);
+    if (this->count != 0) {
+        IntrusiveNode8 *var_v0 = this->head;
         if (var_v0 != NULL) {
-            void *temp_s0;
+            IntrusiveNode8 *temp_s0;
             do {
-                temp_s0 = M2C_FIELD(var_v0, void **, 8);
+                temp_s0 = var_v0->next;
                 if (var_v0 != NULL) {
                     operator delete(var_v0);
                 }
@@ -7121,28 +7121,28 @@ Class_000440B8::~Class_000440B8() {
     }
 }
 #else
-void func_0002BA54(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000440B8;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+void func_0002BA54(IntrusiveListHead *arg0) {
+    arg0->vptr = &D_000440B8;
+    arg0->count = 0;
+    arg0->head = NULL;
 }
 
-void func_0002BA6C(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000440B8;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+void func_0002BA6C(IntrusiveListHead *arg0) {
+    arg0->vptr = &D_000440B8;
+    arg0->count = 0;
+    arg0->head = NULL;
 }
 
-void func_0002BA84(void *arg0) {
-    void *temp_s0;
-    void *var_v0;
+void func_0002BA84(IntrusiveListHead *arg0) {
+    IntrusiveNode8 *temp_s0;
+    IntrusiveNode8 *var_v0;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000440B8;
-    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-        var_v0 = M2C_FIELD(arg0, void **, 8);
+    arg0->vptr = &D_000440B8;
+    if (arg0->count != 0) {
+        var_v0 = arg0->head;
         if (var_v0 != NULL) {
             do {
-                temp_s0 = M2C_FIELD(var_v0, void **, 8);
+                temp_s0 = var_v0->next;
                 if (var_v0 != NULL) {
                     operator delete((void *) (var_v0));
                 }
@@ -7152,16 +7152,16 @@ void func_0002BA84(void *arg0) {
     }
 }
 
-void _ZN14Class_000440B8D1Ev(void *arg0) {
-    void *temp_s0;
-    void *var_v0;
+void _ZN14Class_000440B8D1Ev(IntrusiveListHead *arg0) {
+    IntrusiveNode8 *temp_s0;
+    IntrusiveNode8 *var_v0;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000440B8;
-    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-        var_v0 = M2C_FIELD(arg0, void **, 8);
+    arg0->vptr = &D_000440B8;
+    if (arg0->count != 0) {
+        var_v0 = arg0->head;
         if (var_v0 != NULL) {
             do {
-                temp_s0 = M2C_FIELD(var_v0, void **, 8);
+                temp_s0 = var_v0->next;
                 if (var_v0 != NULL) {
                     operator delete((void *) (var_v0));
                 }
@@ -7290,17 +7290,17 @@ s32 func_0002C3F0(s32 arg0, s32 arg1) {
 #if FW_VERSION >= 103 && FW_VERSION < 271
 Class_00044140::Class_00044140(const char *) {
     func_0002C660((s32) this + 0xC);
-    M2C_FIELD(this, s32 *, FW_VERSION == 103 ? 4 : 8) = 0;
+    this->threadId = 0;
 }
 
 Class_00044140::Class_00044140() {
     func_0002C6B0((s32) this + 0xC);
-    M2C_FIELD(this, s32 *, FW_VERSION == 103 ? 4 : 8) = 0;
+    this->threadId = 0;
 }
 #endif
 #if FW_VERSION >= 150 && FW_VERSION < 260
 Class_00044140::~Class_00044140() {
-    if (M2C_FIELD(this, s32 *, 8) != 0) {
+    if (this->threadId != 0) {
         func_0002C310((s32) this);
     }
     ((Class_00044158 *) ((s32) ((u8 *) this + 0xC)))->Class_00044158::~Class_00044158();
@@ -7311,7 +7311,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", _ZN14Class_00044140D2Ev);
 #endif
 #if FW_VERSION == 103
 Class_00044140::~Class_00044140() {
-    if (M2C_FIELD(this, s32 *, 4) != 0) {
+    if (this->threadId != 0) {
         func_0002C310((s32) this);
     }
     ((Class_00044158 *) ((s32) ((u8 *) this + 0xC)))->Class_00044158::~Class_00044158();
@@ -7360,33 +7360,33 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002DC88);
 #endif
 #if FW_VERSION >= 152 && FW_VERSION < 271
 Class_00045238::Class_00045238() {
-    func_0002C948((s32*) ((u8 *) this + 4));
-    func_0002CA10(M2C_FIELD(this, s32 *, 4), 0U);
+    func_0002C948(&this->evfId);
+    func_0002CA10(this->evfId, 0U);
 }
 #endif
 #if FW_VERSION == 150
 Class_00045238::Class_00045238() {
-    func_0002C948((s32*) ((u8 *) this + 4));
-    func_0002CA10(M2C_FIELD(this, s32 *, 4), 0U);
+    func_0002C948(&this->evfId);
+    func_0002CA10(this->evfId, 0U);
 
 }
 #endif
 #if FW_VERSION >= 152 && FW_VERSION < 271
 Class_00045238::Class_00045238(void *arg1) {
-    func_0002C998((s32*) ((u8 *) this + 4), arg1);
-    func_0002CA10(M2C_FIELD(this, s32 *, 4), 0U);
+    func_0002C998(&this->evfId, arg1);
+    func_0002CA10(this->evfId, 0U);
 }
 #endif
 #if FW_VERSION == 150
 Class_00045238::Class_00045238(void *arg1) {
-    func_0002C998((s32*) ((u8 *) this + 4), arg1);
-    func_0002CA10(M2C_FIELD(this, s32 *, 4), 0U);
+    func_0002C998(&this->evfId, arg1);
+    func_0002CA10(this->evfId, 0U);
 
 }
 #endif
 #if FW_VERSION >= 150 && FW_VERSION < 271
 Class_00045238::~Class_00045238() {
-    func_0002C9E4(M2C_FIELD(this, s32 *, 4));
+    func_0002C9E4(this->evfId);
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002E6C4);
@@ -7426,7 +7426,7 @@ Class_00044158::Class_00044158(const char *) {
 }
 
 Class_00044158::~Class_00044158() {
-    func_0002CE88(M2C_FIELD(this, s32 *, 4));
+    func_0002CE88(this->mutexId);
 }
 
 void func_0002C764(s32 arg0) {
@@ -7864,12 +7864,12 @@ void func_0002E0A8(VideoStateObj *arg0, s32 arg1) {
     arg0->unk04 = func_0002F2E0(arg1 + 2);
 }
 
-void func_0002E0F4(s32 *arg0, void *arg1) {
+void func_0002E0F4(s32 *arg0, const u8 *arg1) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg1, u8 *, 0) << 8;
+    temp_v0 = arg1[0] << 8;
     *arg0 = temp_v0;
-    *arg0 = temp_v0 | M2C_FIELD(arg1, u8 *, 1);
+    *arg0 = temp_v0 | arg1[1];
 }
 
 s32 func_0002E110(s32 arg0) {
