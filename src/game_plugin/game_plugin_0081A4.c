@@ -132,48 +132,48 @@ INCLUDE_ASM("nonmatchings/game_plugin_0081A4", func_00008394);
 #endif
 
 #if FW_VERSION < 282
-s32 func_000077D8(void *arg0) {
-    return ((GpPageMgr *)arg0)->view;
+s32 func_000077D8(GpPageMgr *arg0) {
+    return arg0->view;
 }
 
-s32 func_000077E0(void *arg0) {
-    return ((GpPageMgr *)arg0)->unk8;
+s32 func_000077E0(GpPageMgr *arg0) {
+    return arg0->unk8;
 }
 
-s32 func_000077E8(void *arg0) {
-    return ((GpPageMgr *)arg0)->unkC;
+s32 func_000077E8(GpPageMgr *arg0) {
+    return arg0->unkC;
 }
 
-s32 func_000077F0(void *arg0) {
-    return ((GpPageMgr *)arg0)->unk10;
+s32 func_000077F0(GpPageMgr *arg0) {
+    return arg0->unk10;
 }
 
-s32 func_000077F8(void *arg0) {
-    return ((GpPageMgr *)arg0)->unk14;
+s32 func_000077F8(GpPageMgr *arg0) {
+    return arg0->unk14;
 }
 
-s32 func_00007800(void *arg0) {
-    return ((GpPageMgr *)arg0)->unk18;
+s32 func_00007800(GpPageMgr *arg0) {
+    return arg0->unk18;
 }
 
-s32 func_00007808(void *arg0) {
-    return ((GpPageMgr *)arg0)->unk1C;
+s32 func_00007808(GpPageMgr *arg0) {
+    return arg0->unk1C;
 }
 
-void func_00007810(void *arg0, s32 arg1) {
-    ((paf::View *) (((GpPageMgr *)arg0)->view))->paf::View::PageOpen((char const*) (arg1), 0, 0);
+void func_00007810(GpPageMgr *arg0, s32 arg1) {
+    ((paf::View *) (arg0->view))->paf::View::PageOpen((char const*) (arg1), 0, 0);
 }
 
-void func_00007834(void *arg0, s32 arg1) {
-    ((paf::View *) (((GpPageMgr *)arg0)->view))->paf::View::PageActivate((char const*) (arg1));
+void func_00007834(GpPageMgr *arg0, s32 arg1) {
+    ((paf::View *) (arg0->view))->paf::View::PageActivate((char const*) (arg1));
 }
 
-void func_00007850(void *arg0, s32 arg1) {
-    ((paf::View *) (((GpPageMgr *)arg0)->view))->paf::View::PageClose((char const*) (arg1));
+void func_00007850(GpPageMgr *arg0, s32 arg1) {
+    ((paf::View *) (arg0->view))->paf::View::PageClose((char const*) (arg1));
 }
 
-void func_0000786C(void *arg0, s32 arg1) {
-    ((paf::View *) (((GpPageMgr *)arg0)->view))->paf::View::PageRoot((char const*) (arg1));
+void func_0000786C(GpPageMgr *arg0, s32 arg1) {
+    ((paf::View *) (arg0->view))->paf::View::PageRoot((char const*) (arg1));
 }
 #else
 s32 func_00008458(struct Unk_func_00008458_0 *arg0) {

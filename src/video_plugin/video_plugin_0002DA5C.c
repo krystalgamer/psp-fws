@@ -1649,16 +1649,26 @@ extern "C" void func_00030A50(Yuv_30A50 *o, u32 *src, bool swap) {
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030A50);
 #endif
 
-void func_00030B7C(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x564) = (s32) M2C_FIELD(arg0, s32 *, 0x5CC);
-    M2C_FIELD(arg0, s32 *, 0x574) = (s32) M2C_FIELD(arg0, s32 *, 0x5D0);
-    M2C_FIELD(arg0, s32 *, 0x56C) = (s32) M2C_FIELD(arg0, s32 *, 0x5DC);
-    M2C_FIELD(arg0, s32 *, 0x57C) = (s32) M2C_FIELD(arg0, s32 *, 0x5E0);
-    M2C_FIELD(arg0, s32 *, 0x568) = (s32) M2C_FIELD(arg0, s32 *, 0x5D4);
-    M2C_FIELD(arg0, s32 *, 0x570) = (s32) M2C_FIELD(arg0, s32 *, 0x5E4);
-    M2C_FIELD(arg0, s32 *, 0x578) = (s32) M2C_FIELD(arg0, s32 *, 0x5D8);
-    M2C_FIELD(arg0, s32 *, 0x580) = (s32) M2C_FIELD(arg0, s32 *, 0x5E8);
-    func_00030BD8((s32) arg0, (s32) M2C_FIELD(arg0, u8 *, 0x411));
+typedef struct VideoDispState100 {
+    u8 pad0[0x411];
+    u8 unk411;
+    u8 pad412[0x152];
+    s32 dst[8];
+    u8 pad584[0x48];
+    s32 src[8];
+} VideoDispState100;
+
+void func_00030B7C(void *arg0_) {
+    VideoDispState100 *arg0 = (VideoDispState100 *)arg0_;
+    arg0->dst[0] = arg0->src[0];
+    arg0->dst[4] = arg0->src[1];
+    arg0->dst[2] = arg0->src[4];
+    arg0->dst[6] = arg0->src[5];
+    arg0->dst[1] = arg0->src[2];
+    arg0->dst[3] = arg0->src[6];
+    arg0->dst[5] = arg0->src[3];
+    arg0->dst[7] = arg0->src[7];
+    func_00030BD8((s32) arg0, (s32) arg0->unk411);
 }
 
 #if FW_VERSION == 100
@@ -2321,35 +2331,35 @@ s32 func_00032078(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void func_000320B8(void **arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(*arg0, s32 (**)(void *, s32, s32), 0xC)(arg0, arg1, arg2 & 0xFF);
+    ((s32 (*)(void *, s32, s32))((VideoPluginVt *)(*arg0))->fn0C)(arg0, arg1, arg2 & 0xFF);
 }
 
 void func_000320DC(void **arg0) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(), 0x10)();
+    ((M2C_UNK (*)())((VideoPluginVt *)(*arg0))->fn10)();
 }
 
 void func_00032100(void **arg0) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(), 0x14)();
+    ((M2C_UNK (*)())((VideoPluginVt *)(*arg0))->fn14)();
 }
 
 void func_00032124(void **arg0) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(), 0x18)();
+    ((M2C_UNK (*)())((VideoPluginVt *)(*arg0))->fn18)();
 }
 
 void func_00032148(void **arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(*arg0, s32 (**)(void *, s32, s32, s32), 0x1C)(arg0, arg1, arg2, arg3 & 0xFF);
+    ((s32 (*)(void *, s32, s32, s32))((VideoPluginVt *)(*arg0))->fn1C)(arg0, arg1, arg2, arg3 & 0xFF);
 }
 
 void func_0003216C(void **arg0) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(), 0x20)();
+    ((M2C_UNK (*)())((VideoPluginVt *)(*arg0))->fn20)();
 }
 
 void func_00032190(void **arg0) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(), 0x24)();
+    ((M2C_UNK (*)())((VideoPluginVt *)(*arg0))->fn24)();
 }
 
 void func_000321B4(void **arg0) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(), 0x28)();
+    ((M2C_UNK (*)())((VideoPluginVt *)(*arg0))->fn28)();
 }
 
 void func_000321D8(s32 arg0, s32 arg1, s32 arg2) {
@@ -3037,23 +3047,33 @@ extern "C" void func_000339C4(Obj_339C4 *self, u32 idx) {
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000339C4);
 #endif
 
-void func_00033AA0(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
-    M2C_FIELD(arg0, s32 *, 0x4C0) = (s32) M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(arg0, s32 *, 0x4C4) = (s32) M2C_FIELD(arg1, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 0x4C8) = (s32) M2C_FIELD(arg1, s32 *, 8);
-    M2C_FIELD(arg0, s32 *, 0x4CC) = (s32) M2C_FIELD(arg1, s32 *, 0xC);
-    M2C_FIELD(arg0, s32 *, 0x4D0) = (s32) M2C_FIELD(arg2, s32 *, 0);
-    M2C_FIELD(arg0, s32 *, 0x4D4) = (s32) M2C_FIELD(arg2, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 0x4D8) = (s32) M2C_FIELD(arg2, s32 *, 8);
-    M2C_FIELD(arg0, s32 *, 0x4DC) = (s32) M2C_FIELD(arg2, s32 *, 0xC);
-    M2C_FIELD(arg0, s32 *, 0x4E0) = (s32) M2C_FIELD(arg3, s32 *, 0);
-    M2C_FIELD(arg0, s32 *, 0x4E4) = (s32) M2C_FIELD(arg3, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 0x4E8) = (s32) M2C_FIELD(arg3, s32 *, 8);
-    M2C_FIELD(arg0, s32 *, 0x4EC) = (s32) M2C_FIELD(arg3, s32 *, 0xC);
-    M2C_FIELD(arg0, s32 *, 0x4F0) = (s32) M2C_FIELD(arg4, s32 *, 0);
-    M2C_FIELD(arg0, s32 *, 0x4F4) = (s32) M2C_FIELD(arg4, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 0x4F8) = (s32) M2C_FIELD(arg4, s32 *, 8);
-    M2C_FIELD(arg0, s32 *, 0x4FC) = (s32) M2C_FIELD(arg4, s32 *, 0xC);
+typedef struct VideoDispRect100 {
+    u8 pad0[0x4C0];
+    VideoQuad4 rect[4];
+} VideoDispRect100;
+
+void func_00033AA0(void *arg0_, void *arg1_, void *arg2_, void *arg3_, void *arg4_) {
+    VideoDispRect100 *arg0 = (VideoDispRect100 *)arg0_;
+    VideoQuad4 *arg1 = (VideoQuad4 *)arg1_;
+    VideoQuad4 *arg2 = (VideoQuad4 *)arg2_;
+    VideoQuad4 *arg3 = (VideoQuad4 *)arg3_;
+    VideoQuad4 *arg4 = (VideoQuad4 *)arg4_;
+    arg0->rect[0].w[0] = arg1->w[0];
+    arg0->rect[0].w[1] = arg1->w[1];
+    arg0->rect[0].w[2] = arg1->w[2];
+    arg0->rect[0].w[3] = arg1->w[3];
+    arg0->rect[1].w[0] = arg2->w[0];
+    arg0->rect[1].w[1] = arg2->w[1];
+    arg0->rect[1].w[2] = arg2->w[2];
+    arg0->rect[1].w[3] = arg2->w[3];
+    arg0->rect[2].w[0] = arg3->w[0];
+    arg0->rect[2].w[1] = arg3->w[1];
+    arg0->rect[2].w[2] = arg3->w[2];
+    arg0->rect[2].w[3] = arg3->w[3];
+    arg0->rect[3].w[0] = arg4->w[0];
+    arg0->rect[3].w[1] = arg4->w[1];
+    arg0->rect[3].w[2] = arg4->w[2];
+    arg0->rect[3].w[3] = arg4->w[3];
     func_00033DA4((s32) arg0);
 }
 

@@ -151,11 +151,11 @@ void func_0000E5F0(void *arg0, s32 arg1) {
     }
 }
 
-s32 func_0000E630(void *arg0) {
+s32 func_0000E630(NcVec *arg0) {
     s32 temp_v0;
 
     temp_v0 = func_0000E580();
-    ((NcVec *)arg0)->unk4 = temp_v0;
+    arg0->unk4 = temp_v0;
     return (temp_v0 != 0) * 2;
 }
 
@@ -377,11 +377,11 @@ void func_0000EBFC(void *arg0, s32 arg1) {
     }
 }
 
-s32 func_0000EC3C(void *arg0) {
+s32 func_0000EC3C(NcVec *arg0) {
     s32 temp_v0;
 
-    temp_v0 = func_0000EC74(((NcVec *)arg0)->unk4);
-    ((NcVec *)arg0)->unk8 = temp_v0;
+    temp_v0 = func_0000EC74(arg0->unk4);
+    arg0->unk8 = temp_v0;
     return (temp_v0 == 0) * 2;
 }
 

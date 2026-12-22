@@ -51,9 +51,9 @@ extern "C" s32 func_00011C68(s32 a0, s32 a1) {
 
     } else {
         temp_v0_2 = M2C_FIELD(arg0, void ***, 0x76C);
-        M2C_FIELD(*temp_v0_2, M2C_UNK (**)(void **, M2C_UNK, u32), 0x14)(temp_v0_2, 0, M2C_FIELD(arg0, u32 *, 0x9E0));
+        ((M2C_UNK (*)(void **, M2C_UNK, u32))((VideoPluginVt *)(*temp_v0_2))->fn14)(temp_v0_2, 0, M2C_FIELD(arg0, u32 *, 0x9E0));
         temp_a0 = M2C_FIELD(arg0, void ***, 0x76C);
-        M2C_FIELD(*temp_a0, M2C_UNK (**)(void **, M2C_UNK, u32), 0x14)(temp_a0, 1, M2C_FIELD(arg0, u32 *, 0x9E4));
+        ((M2C_UNK (*)(void **, M2C_UNK, u32))((VideoPluginVt *)(*temp_a0))->fn14)(temp_a0, 1, M2C_FIELD(arg0, u32 *, 0x9E4));
     }
     return temp_v0;
 }

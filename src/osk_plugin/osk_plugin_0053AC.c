@@ -363,15 +363,15 @@ void func_00006384(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     }
 }
 
-void func_000063F0(void *arg0) {
+void func_000063F0(OskInputBox *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((OskInputBox *)arg0)->unk8;
+    temp_v0 = arg0->unk8;
     if (temp_v0 != 0) {
         operator delete((void *) (temp_v0));
     }
     func_0000967C();
-    scePaf_F93D4E1F(((OskInputBox *)arg0)->unk420);
+    scePaf_F93D4E1F(arg0->unk420);
 }
 
 OskEdit::~OskEdit() {
@@ -400,7 +400,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000064E0);
 
 s32 func_000065EC(OskEdit *o) {
     if (o->unk41C != 0) {
-        if ((((OskWidgetRaw *)o->text418)->flags10 >> 12) & 1) {
+        if ((*(u32 *)&o->text418->handlerData[8] >> 12) & 1) {
             return -1;
         }
         o->unk41C = 0;

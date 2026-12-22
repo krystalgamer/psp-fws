@@ -7295,29 +7295,32 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005E398);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_00044448(void *arg0) {
+void func_00044448(void *arg0_) {
+    Mp4TrefBox *arg0 = (Mp4TrefBox *)arg0_;
     s32 temp_v1;
-    void *temp_a1;
+    Mp4TrefTypeBox *temp_a1;
 
-    temp_a1 = M2C_FIELD(arg0, void **, 8);
-    M2C_FIELD(arg0, s32 *, 0) = 8;
+    temp_a1 = arg0->ref;
+    arg0->size = 8;
     if (temp_a1 != NULL) {
-        temp_v1 = (M2C_FIELD(temp_a1, u16 *, 8) * 4) + 8;
-        M2C_FIELD(temp_a1, s32 *, 0) = temp_v1;
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + temp_v1);
+        temp_v1 = (temp_a1->count * 4) + 8;
+        temp_a1->size = temp_v1;
+        arg0->size = (s32) (arg0->size + temp_v1);
     }
 }
 
-void func_0004447C(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 8;
-    if (M2C_FIELD(arg0, s32 *, 8) != 0) {
-        func_000444CC(arg0 + 8);
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + M2C_FIELD(arg0, s32 *, 8));
+void func_0004447C(void *arg0_) {
+    Mp4EdtsBox *arg0 = (Mp4EdtsBox *)arg0_;
+    arg0->size = 8;
+    if (arg0->elstSize != 0) {
+        func_000444CC((u8 *)arg0 + 8);
+        arg0->size = (s32) (arg0->size + arg0->elstSize);
     }
 }
 
-void func_000444CC(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) ((M2C_FIELD(arg0, s32 *, 0xC) * 0xC) + 0x10);
+void func_000444CC(void *arg0_) {
+    Mp4ElstBox *arg0 = (Mp4ElstBox *)arg0_;
+    arg0->size = (s32) ((arg0->entryCount * 0xC) + 0x10);
 }
 #endif
 
@@ -7355,22 +7358,23 @@ void func_0005E504(struct Unk_func_0005E504_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 280
-void func_0005E520(void *arg0) {
+void func_0005E520(void *arg0_) {
+    Mp4MdiaBox *arg0 = (Mp4MdiaBox *)arg0_;
     s32 temp_v0;
 
-    M2C_FIELD(arg0, s32 *, 0) = 8;
-    if (M2C_FIELD(arg0, s32 *, 0x94) != 0) {
-        func_0005E5BC(arg0 + 0x94);
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + M2C_FIELD(arg0, s32 *, 0x94));
+    arg0->size = 8;
+    if (arg0->minfSize != 0) {
+        func_0005E5BC((u8 *)arg0 + 0x94);
+        arg0->size = (s32) (arg0->size + arg0->minfSize);
     }
-    if (M2C_FIELD(arg0, s32 *, 8) != 0) {
-        M2C_FIELD(arg0, s32 *, 8) = 0x20;
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + 0x20);
+    if (arg0->mdhdSize != 0) {
+        arg0->mdhdSize = 0x20;
+        arg0->size = (s32) (arg0->size + 0x20);
     }
-    if (M2C_FIELD(arg0, s32 *, 0x30) != 0) {
-        temp_v0 = sce_paf_private_strlen((s32) (arg0 + 0x50)) + 0x21;
-        M2C_FIELD(arg0, s32 *, 0x30) = temp_v0;
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + temp_v0);
+    if (arg0->hdlrSize != 0) {
+        temp_v0 = sce_paf_private_strlen((s32) arg0->hdlrName) + 0x21;
+        arg0->hdlrSize = temp_v0;
+        arg0->size = (s32) (arg0->size + temp_v0);
     }
 }
 
@@ -7378,11 +7382,12 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005E5BC);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_0005E698(void *arg0) {
+void func_0005E698(void *arg0_) {
+    Mp4StblBox *arg0 = (Mp4StblBox *)arg0_;
     func_0003EB88(arg0);
-    if (M2C_FIELD(arg0, s32 *, 8) != 0) {
-        func_000446AC(arg0 + 8);
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + M2C_FIELD(arg0, s32 *, 8));
+    if (arg0->stsdSize != 0) {
+        func_000446AC((u8 *)arg0 + 8);
+        arg0->size = (s32) (arg0->size + arg0->stsdSize);
     }
 }
 #endif
@@ -7402,15 +7407,16 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005E854);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 280
-void func_0005E964(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0x18;
-    if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
-        func_0005E9DC(arg0 + 0x18);
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + M2C_FIELD(arg0, s32 *, 0x18));
+void func_0005E964(void *arg0_) {
+    Mp4UdtaBox *arg0 = (Mp4UdtaBox *)arg0_;
+    arg0->size = 0x18;
+    if (arg0->sub18Size != 0) {
+        func_0005E9DC((u8 *)arg0 + 0x18);
+        arg0->size = (s32) (arg0->size + arg0->sub18Size);
     }
-    if (M2C_FIELD(arg0, s32 *, 0x2C) != 0) {
-        func_0005EA1C(arg0 + 0x2C);
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + M2C_FIELD(arg0, s32 *, 0x2C));
+    if (arg0->sub2CSize != 0) {
+        func_0005EA1C((u8 *)arg0 + 0x2C);
+        arg0->size = (s32) (arg0->size + arg0->sub2CSize);
     }
 }
 
@@ -7418,11 +7424,12 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005E9DC);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005EA1C);
 
-void func_0005EA5C(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 8;
-    if (M2C_FIELD(arg0, s32 *, 8) != 0) {
-        func_0005EAAC(arg0 + 8);
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + M2C_FIELD(arg0, s32 *, 8));
+void func_0005EA5C(void *arg0_) {
+    Mp4DinfBox *arg0 = (Mp4DinfBox *)arg0_;
+    arg0->size = 8;
+    if (arg0->drefSize != 0) {
+        func_0005EAAC((u8 *)arg0 + 8);
+        arg0->size = (s32) (arg0->size + arg0->drefSize);
     }
 }
 

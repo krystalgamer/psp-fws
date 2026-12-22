@@ -1563,7 +1563,7 @@ void func_00003D44(void *arg0) {
     void **temp_a0;
 
     temp_a0 = M2C_FIELD(arg0, void ***, 8);
-    if (M2C_FIELD(*temp_a0, s32 (**)(void **, M2C_UNK), 0x78)(temp_a0, 1) == 0) {
+    if (((s32 (*)(void **, M2C_UNK))((VideoPluginVt *)(*temp_a0))->fn78)(temp_a0, 1) == 0) {
         temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
         if (temp_v0 == 0) {
 

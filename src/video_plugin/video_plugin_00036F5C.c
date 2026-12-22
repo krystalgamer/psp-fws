@@ -282,9 +282,9 @@ s32 func_00037524(void *arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3) {
     if (arg1 == 2) {
         if (temp_s0 == 0) {
             temp_v0 = M2C_FIELD(arg0, void ***, 0x48);
-            M2C_FIELD(*(void **)(temp_v0), M2C_UNK (**)(void **, M2C_UNK, s32), 0x14)(temp_v0, 0, M2C_FIELD(arg0, s32 *, 0xEC));
+            ((M2C_UNK (*)(void **, M2C_UNK, s32))((VideoPluginVt *)(*(void **)(temp_v0)))->fn14)(temp_v0, 0, M2C_FIELD(arg0, s32 *, 0xEC));
             temp_a0 = M2C_FIELD(arg0, void ***, 0x48);
-            M2C_FIELD(*(void **)(temp_a0), M2C_UNK (**)(void **, M2C_UNK, s32), 0x14)(temp_a0, 1, M2C_FIELD(arg0, s32 *, 0xFC));
+            ((M2C_UNK (*)(void **, M2C_UNK, s32))((VideoPluginVt *)(*(void **)(temp_a0)))->fn14)(temp_a0, 1, M2C_FIELD(arg0, s32 *, 0xFC));
         }
     }
     func_0002C61C(temp_s4);

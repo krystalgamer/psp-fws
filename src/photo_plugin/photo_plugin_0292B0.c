@@ -60,7 +60,7 @@ void func_00028950(s32 arg0, s32 arg1) {
     void *temp_v0;
 
     temp_v0 = func_0002968C(arg0, arg1);
-    if (((PhotoRawBytes *)temp_v0)->s35 != 0) {
+    if (((PhotoFlags *)temp_v0)->unk35 != 0) {
 
     } else {
         func_00028BEC(arg0, (s32) temp_v0);

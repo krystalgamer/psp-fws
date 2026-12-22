@@ -133,10 +133,9 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_0126DC", D_00021258);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0126DC", D_00021270);
 
-void func_00012A24(s32 arg0, s32 arg1)
-{
-    ((paf::PhWidget *) arg1)->KillTimerCB(0x6F);
-    ((paf::PhWidget *) arg1)->SetTimeout(0x6F, 300.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00012ECC, (void *) arg0);
+void func_00012A24(s32 arg0, paf::PhWidget *arg1) {
+    arg1->KillTimerCB(0x6F);
+    arg1->SetTimeout(0x6F, 300.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00012ECC, (void *) arg0);
 }
 
 void func_00012A7C(s32 arg0, s32 arg1) {
@@ -185,7 +184,7 @@ void *func_00012CB4(Class_000227B8Ex *o, s32 idx)
 
 extern "C" void *func_00012D18(Class_000227B8Ex *o) {
     VList::iterator it = o->list.begin();
-    void *w = M2C_FIELD(M2C_FIELD(o, void **, 0x38), void **, 0x38);
+    void *w = ((SuListPage *)(((SuListPage *)(o))->ctx))->ctx;
     s32 idx = ((paf::PhXmList *)w)->itemCount != 0 ? ((paf::PhXmList *)w)->curIndex : -1;
     s32 n = idx - ((Class_00022578 *) *it)->unk10;
     it.advance(n);

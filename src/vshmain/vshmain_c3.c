@@ -308,57 +308,57 @@ template <> void paf::SurfaceRCPtr<Rc_0000F510>::AddRef() {
     }
 }
 
-void func_0001D9DC(void *arg0) {
+void func_0001D9DC(VshMainObj *arg0) {
     s32 temp_v1;
 
-    temp_v1 = ((VshMainObj *)arg0)->unk08;
-    ((VshMainObj *)arg0)->unk00 = (s32)&D_0002ABE0;
+    temp_v1 = arg0->unk08;
+    arg0->unk00 = (s32)&D_0002ABE0;
     if (temp_v1 == 0) {
 
     } else {
-        Heap_Free(((VshMainObj *)arg0)->unk0C, 0, temp_v1);
+        Heap_Free(arg0->unk0C, 0, temp_v1);
     }
-    ((VshMainObj *)arg0)->unk00 = (s32)&D_0002ABF0;
+    arg0->unk00 = (s32)&D_0002ABF0;
 }
 
-void func_0000F588(void *arg0) {
+void func_0000F588(VshMainObj *arg0) {
     s32 temp_v1;
 
-    temp_v1 = ((VshMainObj *)arg0)->unk08;
-    ((VshMainObj *)arg0)->unk00 = (s32)&D_0002ABE0;
+    temp_v1 = arg0->unk08;
+    arg0->unk00 = (s32)&D_0002ABE0;
     if (temp_v1 == 0) {
 
     } else {
-        Heap_Free(((VshMainObj *)arg0)->unk0C, 0, temp_v1);
+        Heap_Free(arg0->unk0C, 0, temp_v1);
     }
-    ((VshMainObj *)arg0)->unk00 = (s32)&D_0002ABF0;
+    arg0->unk00 = (s32)&D_0002ABF0;
     operator delete((void *) ((s32) arg0));
 }
 
-void func_0000F5E8(void *arg0) {
+void func_0000F5E8(VshMainObj *arg0) {
     s32 temp_v1;
 
-    temp_v1 = ((VshMainObj *)arg0)->unk08;
-    ((VshMainObj *)arg0)->unk00 = (s32)&D_0002ABD0;
+    temp_v1 = arg0->unk08;
+    arg0->unk00 = (s32)&D_0002ABD0;
     if (temp_v1 == 0) {
 
     } else {
-        Heap_Free(((VshMainObj *)arg0)->unk0C, 0, temp_v1);
+        Heap_Free(arg0->unk0C, 0, temp_v1);
     }
-    ((VshMainObj *)arg0)->unk00 = (s32)&D_0002ABF0;
+    arg0->unk00 = (s32)&D_0002ABF0;
 }
 
-void func_0000F640(void *arg0) {
+void func_0000F640(VshMainObj *arg0) {
     s32 temp_v1;
 
-    temp_v1 = ((VshMainObj *)arg0)->unk08;
-    ((VshMainObj *)arg0)->unk00 = (s32)&D_0002ABD0;
+    temp_v1 = arg0->unk08;
+    arg0->unk00 = (s32)&D_0002ABD0;
     if (temp_v1 == 0) {
 
     } else {
-        Heap_Free(((VshMainObj *)arg0)->unk0C, 0, temp_v1);
+        Heap_Free(arg0->unk0C, 0, temp_v1);
     }
-    ((VshMainObj *)arg0)->unk00 = (s32)&D_0002ABF0;
+    arg0->unk00 = (s32)&D_0002ABF0;
     operator delete((void *) ((s32) arg0));
 }
 

@@ -33,23 +33,23 @@ void func_000135DC(M2C_UNK **arg0, M2C_UNK *arg1) {
     M2C_UNK *temp_v0;
     M2C_UNK *temp_v1;
 
-    temp_v1 = ((PhotoRawObj *)arg1)->unk04.u;
-    temp_a2 = ((PhotoRawObj *)arg1)->unk00.u;
-    temp_v0 = ((PhotoRawObj *)temp_v1)->unk08.m;
-    ((PhotoRawObj *)arg1)->unk00.u = temp_v1;
-    ((PhotoRawObj *)arg1)->unk04.u = temp_v0;
-    ((PhotoRawObj *)temp_v1)->unk08.m = arg1;
+    temp_v1 = (M2C_UNK *)((PhotoObj *)arg1)->unk04;
+    temp_a2 = (M2C_UNK *)((PhotoObj *)arg1)->unk00;
+    temp_v0 = (M2C_UNK *)((PhotoObj *)temp_v1)->unk08;
+    ((PhotoObj *)arg1)->unk00 = (s32)(temp_v1);
+    ((PhotoObj *)arg1)->unk04 = (s32)(temp_v0);
+    ((PhotoObj *)temp_v1)->unk08 = (s32)(arg1);
     if (temp_v0 != NULL) {
         *temp_v0 = arg1;
     }
     if (temp_a2 == NULL) {
         *arg0 = temp_v1;
-    } else if (((PhotoRawObj *)temp_a2)->unk04.u == arg1) {
-        ((PhotoRawObj *)temp_a2)->unk04.u = temp_v1;
+    } else if ((M2C_UNK *)((PhotoObj *)temp_a2)->unk04 == arg1) {
+        ((PhotoObj *)temp_a2)->unk04 = (s32)(temp_v1);
     } else {
-        ((PhotoRawObj *)temp_a2)->unk08.m = temp_v1;
+        ((PhotoObj *)temp_a2)->unk08 = (s32)(temp_v1);
     }
-    ((PhotoRawObj *)temp_v1)->unk00.u = temp_a2;
+    ((PhotoObj *)temp_v1)->unk00 = (s32)(temp_a2);
 }
 
 Arr_0001362C::Arr_0001362C(const Arr_0001362CAlloc &a) : alloc(a) {
@@ -74,8 +74,8 @@ void func_0001366C(s32 arg0) {
 }
 
 void func_00013688(s32 arg0) {
-    ((PhotoRawObj *)arg0)->unk00.s = 0;
-    ((PhotoRawObj *)arg0)->unk04.s = 0;
+    ((PhotoObj *)arg0)->unk00 = 0;
+    ((PhotoObj *)arg0)->unk04 = 0;
 }
 
 void func_00013694(s32 arg0) {
@@ -94,7 +94,7 @@ void func_00020EB8(s32 arg0, void *arg1) {
 
     var_s4 = 0;
     if (arg1 == NULL) {
-        if (M2C_FIELD(*(void **)(arg0), s32 (**)(), 0x10)() == 2) {
+        if (((s32 (*)())((PhotoVt *)(*(void **)(arg0)))->fn10)() == 2) {
             var_s4 = 1;
         }
     }
@@ -287,14 +287,14 @@ void func_00012108(s32 p, u8 notify) {
     if (r != 0) {
         func_0001202C(p, notify);
     }
-    if (((PhotoRawObj *)p)->unk1C <= 0) {
+    if (((PhotoObj *)p)->unk1C <= 0) {
         return;
     }
     w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030C94);
     if (w != NULL) {
         w->HideFade(200.0f, true, 0);
     }
-    if (((PhotoRawObj *)p)->unk1C != 2) {
+    if (((PhotoObj *)p)->unk1C != 2) {
         return;
     }
     w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030CAC);
@@ -309,14 +309,14 @@ void func_000121D8(s32 p) {
     if (((u8 *) p)[0x19] != 0) {
         func_00021004(p);
     }
-    if (((PhotoRawObj *)p)->unk1C <= 0) {
+    if (((PhotoObj *)p)->unk1C <= 0) {
         return;
     }
     w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030C94);
     if (w != NULL) {
         w->ShowFade(200.0f, true, 0);
     }
-    if (((PhotoRawObj *)p)->unk1C != 2) {
+    if (((PhotoObj *)p)->unk1C != 2) {
         return;
     }
     w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030CAC);
@@ -603,7 +603,7 @@ void func_00021E58(s32 arg0, s32 arg1) {
         return;
     }
     e = m->items.Word(arg1);
-    t = (PhotoTask *)((PhotoRawObj *)e)->unk14.p;
+    t = (PhotoTask *)(void *)((PhotoObj *)e)->unk14;
     if (t == NULL) {
         return;
     }
@@ -747,10 +747,10 @@ s32 func_00022604(s32 s_, void *item_) {
     void *s = (void *) s_;
     s32 item = (s32) item_;
     if (__builtin_expect(item == 0, 0)) {
-        if (((PhotoRawObj *)s)->unk0C.s == 0) {
+        if (((PhotoObj *)s)->unk0C == 0) {
             return 0;
         }
-        item = *((PhotoRawObj *)s)->unk08.sp;
+        item = *(s32 *)((PhotoObj *)s)->unk08;
     }
     if (__builtin_expect(D_00031B40 != NULL, 0)) {
         func_00003F04((s32) D_00031B40, item, 1);
@@ -787,12 +787,12 @@ void func_00022734(PhListModel *s, s32 item) {
         func_00027044(D_000248C0);
         D_000248C0 = 0;
     }
-    if (((PhotoRawObj *)s)->unk1C > 0) {
+    if (((PhotoObj *)s)->unk1C > 0) {
         ((paf::View *) D_00031B30)->PageClose(D_00030C94);
         ((paf::View *) D_00031B30)->PageClose(D_00030CAC);
         for (u32 i = 0; i < s->items.Size(); i++) {
             void *e = s->items.At(i);
-            PhotoTask *t = (PhotoTask *)((PhotoRawObj *)e)->unk14.p;
+            PhotoTask *t = (PhotoTask *)(void *)((PhotoObj *)e)->unk14;
             if (t != NULL) {
                 func_0001A2C0(e, 0);
                 t->Term();
@@ -800,11 +800,11 @@ void func_00022734(PhListModel *s, s32 item) {
             }
         }
         func_00022EB8(s, 0);
-        ((PhotoRawObj *)s)->unk1C = 0;
+        ((PhotoObj *)s)->unk1C = 0;
     }
     if (D_00031B40 != NULL) {
         func_000183B8(D_00031B40, D_00030DE8, 0, 1, 0);
-        PhItem *cur = (PhItem *)((PhotoRawObj *)D_00031B40)->unk04.p;
+        PhItem *cur = (PhItem *)(void *)((PhotoObj *)D_00031B40)->unk04;
         if (cur->IsBusy() == 2) {
             item = (s32) s->items.At(func_00022F88((s32) s, (s32) cur) + 1);
         }
@@ -973,7 +973,7 @@ void func_00022EB8(PhListModel *o, paf::PhXmList *list) {
     }
     list->SetItemNum(o->items.Size());
     for (i = 0; i < o->items.Size(); i++) {
-        delete (PhOwned *)((PhotoRawObj *)o->items.At(i))->unk14.p;
+        delete (PhOwned *)((PhotoObj *)o->items.At(i))->unk14;
     }
     o->list->Redraw(((s32 (*)(s32)) func_00022F64)((s32) o));
 }
@@ -1622,8 +1622,8 @@ void func_00024FA0(s32 arg0, M2C_UNK arg1) {
 s32 func_00024FC4(s32 arg0, s32 arg1) {
     s32 temp_v0;
 
-    temp_v0 = func_00027600(((PhotoRawObj *)arg0)->unk04.s, 0x34, 0x34, 1, (s32) &func_00025028, arg0, 1);
-    ((PhotoRawObj *)arg0)->unk10.s = temp_v0;
+    temp_v0 = func_00027600(((PhotoObj *)arg0)->unk04, 0x34, 0x34, 1, (s32) &func_00025028, arg0, 1);
+    ((PhotoObj *)arg0)->unk10 = temp_v0;
     return temp_v0;
 }
 

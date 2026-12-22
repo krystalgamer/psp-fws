@@ -152,9 +152,9 @@ void func_0003F270(s8 *arg0) {
 #endif
 
 #if FW_VERSION < 270
-void func_00032D38(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    ((LftvMainObj *)arg0)->unk00 = arg1;
-    ((LftvMainObj *)arg0)->unk04 = arg2;
-    ((LftvMainObj *)arg0)->unk08 = arg3;
+void func_00032D38(LftvMainObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    arg0->unk00 = arg1;
+    arg0->unk04 = arg2;
+    arg0->unk08 = arg3;
 }
 #endif

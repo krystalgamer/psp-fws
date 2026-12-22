@@ -2430,8 +2430,8 @@ void func_000034E4(void) {
 
 }
 
-void func_000034EC(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000034E4), (void*) (0));
+void func_000034EC(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000034E4), (void*) (0));
 }
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003518);
@@ -2462,8 +2462,8 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000370C);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 260
-void func_0000377C(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000034E4), (void*) (0));
+void func_0000377C(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000034E4), (void*) (0));
 }
 #endif
 
@@ -2888,8 +2888,8 @@ void func_0000407C(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
 
 }
 
-void func_00004084(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, func_0000407C, (void*) (0));
+void func_00004084(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, func_0000407C, (void*) (0));
 }
 #endif
 
@@ -2941,8 +2941,8 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004C48);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
-void func_00004128(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, func_0000407C, (void*) (0));
+void func_00004128(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, func_0000407C, (void*) (0));
 }
 #endif
 
@@ -3231,20 +3231,20 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004D68);
 #endif
 
 #if FW_VERSION == 271
-void func_00004E4C(s32 arg0) {
+void func_00004E4C(paf::PhWidget *arg0) {
     func_000068C8(1, 0xFFFF);
 }
 #endif
 
 #if FW_VERSION == 260
-void func_00004E4C(s32 arg0) {
+void func_00004E4C(paf::PhWidget *arg0) {
     func_000067BC_v260(1, 0xFFFF);
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 260
-void func_00004E4C(s32 arg0) {
-    ((paf::PhWidget *) (arg0))->paf::PhWidget::GetChild(1);
+void func_00004E4C(paf::PhWidget *arg0) {
+    arg0->paf::PhWidget::GetChild(1);
 }
 #endif
 
@@ -3345,13 +3345,13 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006878);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006948);
 
-s32 func_00006A10(void *arg0) {
+s32 func_00006A10(ScViewHolder *arg0) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0;
     if (arg0 != NULL) {
-        temp_v0 = (s32)((ScViewHolder *)arg0)->pageInfo;
+        temp_v0 = (s32)arg0->pageInfo;
         if (temp_v0 != 0) {
             var_v1 = ((s32) ((paf::PhWidget *) (temp_v0))->paf::PhWidget::GetChild(1));
         }
@@ -3419,15 +3419,15 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006EDC);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 350
-void func_00006F58(void *arg0) {
-    ((paf::View *) (D_0001F320))->paf::View::PageClose((char const*) (((ScViewHolder *)arg0)->pageInfo->name));
+void func_00006F58(ScViewHolder *arg0) {
+    ((paf::View *) (D_0001F320))->paf::View::PageClose((char const*) (arg0->pageInfo->name));
     InputDevice_PspPad_Unlock();
 }
 #endif
 
 #if FW_VERSION >= 350
-void func_00006F58(void *arg0) {
-    ((paf::View *) (D_00021C70))->paf::View::PageClose((char const*) ((char*) ((ScViewHolder *)arg0)->pageInfo->name));
+void func_00006F58(ScViewHolder *arg0) {
+    ((paf::View *) (D_00021C70))->paf::View::PageClose((char const*) ((char*) arg0->pageInfo->name));
     InputDevice_PspPad_Unlock();
 }
 #endif
@@ -3718,8 +3718,8 @@ void func_000069F8(void) {
 
 }
 
-void func_00006A00(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000069F8), (void*) (0));
+void func_00006A00(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000069F8), (void*) (0));
 }
 #endif
 
@@ -4060,8 +4060,8 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A79C);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 260
-void func_00006C90(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000069F8), (void*) (0));
+void func_00006C90(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000069F8), (void*) (0));
 }
 #endif
 
@@ -4312,8 +4312,8 @@ void func_000079C4(void) {
 
 }
 
-void func_000079CC(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000079C4), (void*) (0));
+void func_000079CC(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000079C4), (void*) (0));
 }
 #endif
 
@@ -4362,8 +4362,8 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000B764);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 260
-void func_0000B79C(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000079C4), (void*) (0));
+void func_0000B79C(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000079C4), (void*) (0));
 }
 #endif
 
@@ -5542,13 +5542,13 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000CF10);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000D090);
 
-s32 func_0000D194(void *arg0) {
+s32 func_0000D194(ScViewHolder *arg0) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0;
     if (arg0 != NULL) {
-        temp_v0 = (s32)((ScViewHolder *)arg0)->pageInfo;
+        temp_v0 = (s32)arg0->pageInfo;
         if (temp_v0 != 0) {
             var_v1 = ((s32) ((paf::PhWidget *) (temp_v0))->paf::PhWidget::GetChild(1));
         }
@@ -5874,8 +5874,8 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A840);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 260
-void func_0000A9F0(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000A748), (void*) (0));
+void func_0000A9F0(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000A748), (void*) (0));
 }
 #endif
 
@@ -6420,8 +6420,8 @@ void func_0000C5B8(void) {
 
 }
 
-void func_0000C5C0(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C5B8), (void*) (0));
+void func_0000C5C0(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C5B8), (void*) (0));
 }
 #endif
 
@@ -6478,8 +6478,8 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00014DEC);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 260
-void func_00014E24(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C5B8), (void*) (0));
+void func_00014E24(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C5B8), (void*) (0));
 }
 #endif
 
@@ -6590,8 +6590,8 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00013FD0);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 260
-void func_0000CE78(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000CE70), (void*) (0));
+void func_0000CE78(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000CE70), (void*) (0));
 }
 #endif
 
@@ -6624,8 +6624,8 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000D098);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 260
-void func_0000D108(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000CE70), (void*) (0));
+void func_0000D108(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000CE70), (void*) (0));
 }
 #endif
 
@@ -7373,36 +7373,36 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000ECF0);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-s32 func_0000EDB4(void *arg0) {
-    return ((ScPageMgr *)arg0)->view;
+s32 func_0000EDB4(ScPageMgr *arg0) {
+    return arg0->view;
 }
 
-s32 func_0000EDBC(void *arg0) {
-    return ((ScPageMgr *)arg0)->unk8;
+s32 func_0000EDBC(ScPageMgr *arg0) {
+    return arg0->unk8;
 }
 
-s32 func_0000EDC4(void *arg0) {
-    return ((ScPageMgr *)arg0)->unkC;
+s32 func_0000EDC4(ScPageMgr *arg0) {
+    return arg0->unkC;
 }
 
-s32 func_0000EDCC(void *arg0) {
-    return ((ScPageMgr *)arg0)->unk10;
+s32 func_0000EDCC(ScPageMgr *arg0) {
+    return arg0->unk10;
 }
 
-s32 func_0000EDD4(void *arg0) {
-    return ((ScPageMgr *)arg0)->unk14;
+s32 func_0000EDD4(ScPageMgr *arg0) {
+    return arg0->unk14;
 }
 
-s32 func_0000EDDC(void *arg0) {
-    return ((ScPageMgr *)arg0)->unk18;
+s32 func_0000EDDC(ScPageMgr *arg0) {
+    return arg0->unk18;
 }
 
-s32 func_0000EDE4(void *arg0) {
-    return ((ScPageMgr *)arg0)->unk1C;
+s32 func_0000EDE4(ScPageMgr *arg0) {
+    return arg0->unk1C;
 }
 
-void func_0000EDEC(void *arg0, s32 *arg1) {
-    ((paf::View *) (((ScPageMgr *)arg0)->view))->paf::View::PageOpen((char const*) (arg1), 0, 0);
+void func_0000EDEC(ScPageMgr *arg0, s32 * arg1) {
+    ((paf::View *) (arg0->view))->paf::View::PageOpen((char const*) (arg1), 0, 0);
 }
 #endif
 
@@ -7472,16 +7472,16 @@ void func_00017AFC(struct Unk_func_00017AFC_0 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-void func_00017B18(void *arg0, s32 arg1) {
-    ((paf::View *) (((ScPageMgr *)arg0)->view))->paf::View::PageActivate((char const*) (arg1));
+void func_00017B18(ScPageMgr *arg0, s32 arg1) {
+    ((paf::View *) (arg0->view))->paf::View::PageActivate((char const*) (arg1));
 }
 
-void func_0000EE2C(void *arg0, s32 arg1) {
-    ((paf::View *) (((ScPageMgr *)arg0)->view))->paf::View::PageClose((char const*) (arg1));
+void func_0000EE2C(ScPageMgr *arg0, s32 arg1) {
+    ((paf::View *) (arg0->view))->paf::View::PageClose((char const*) (arg1));
 }
 
-void func_0000EE48(void *arg0, s32 arg1) {
-    ((paf::View *) (((ScPageMgr *)arg0)->view))->paf::View::PageRoot((char const*) (arg1));
+void func_0000EE48(ScPageMgr *arg0, s32 arg1) {
+    ((paf::View *) (arg0->view))->paf::View::PageRoot((char const*) (arg1));
 }
 #endif
 

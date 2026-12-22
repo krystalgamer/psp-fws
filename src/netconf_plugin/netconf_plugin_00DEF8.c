@@ -93,10 +93,10 @@ void func_0000E1E0(s32 arg0) {
 
 }
 
-void func_0000E1E8(void *arg0) {
-    ((NcVec *)arg0)->unk0 = 0;
-    ((NcVec *)arg0)->unk4 = 0;
-    ((NcVec *)arg0)->unk8 = 0;
+void func_0000E1E8(NcVec *arg0) {
+    arg0->unk0 = 0;
+    arg0->unk4 = 0;
+    arg0->unk8 = 0;
 }
 
 void func_0000E1F8(NetconfStrVec *vec)

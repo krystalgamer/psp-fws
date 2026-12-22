@@ -386,7 +386,7 @@ s32 func_000176F4(struct Unk_func_000176F4_0 *arg0) {
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_0001771C);
 #else
-s32 func_0001771C(void *arg0, s32 arg1, s32 arg2) {
+s32 func_0001771C(PremoObj *arg0, s32 arg1, s32 arg2) {
     s32 var_s0;
     void **temp_v0;
     void **temp_v1;
@@ -395,7 +395,7 @@ s32 func_0001771C(void *arg0, s32 arg1, s32 arg2) {
     if (arg1 != 1) {
         var_s0 = 0x80070057;
     } else {
-        temp_v1 = ((PremoObj *)arg0)->unk50;
+        temp_v1 = arg0->unk50;
         if (temp_v1 != NULL) {
             temp_v0 = (*(PremoVt **)temp_v1)->u1C.fn1Cpp(temp_v1);
             if (temp_v0 != NULL) {

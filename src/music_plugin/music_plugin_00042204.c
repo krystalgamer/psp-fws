@@ -617,21 +617,21 @@ extern "C" s32 func_00043470(void *arg0, void **arg1) {
     if (arg1 != NULL) {
         temp_v0 = func_00052F7C(arg1);
         if (temp_v0 != NULL) {
-            M2C_FIELD(*temp_v0, M2C_UNK (**)(void **), 4)(temp_v0);
+            ((M2C_UNK (*)(void **))((MusicPluginVt *)(*temp_v0))->fn04)(temp_v0);
         }
         temp_v0_2 = func_00052F84(arg1);
         if (temp_v0_2 != NULL) {
-            M2C_FIELD(*temp_v0_2, M2C_UNK (**)(void **), 4)(temp_v0_2);
+            ((M2C_UNK (*)(void **))((MusicPluginVt *)(*temp_v0_2))->fn04)(temp_v0_2);
         }
         temp_v0_3 = func_00052F8C(arg1);
         if (temp_v0_3 != NULL) {
-            M2C_FIELD(*temp_v0_3, M2C_UNK (**)(void **), 4)(temp_v0_3);
+            ((M2C_UNK (*)(void **))((MusicPluginVt *)(*temp_v0_3))->fn04)(temp_v0_3);
         }
         temp_v0_4 = func_00052F94(arg1);
         if (temp_v0_4 != NULL) {
-            M2C_FIELD(*temp_v0_4, M2C_UNK (**)(void **), 4)(temp_v0_4);
+            ((M2C_UNK (*)(void **))((MusicPluginVt *)(*temp_v0_4))->fn04)(temp_v0_4);
         }
-        M2C_FIELD(*arg1, M2C_UNK (**)(void **), 4)(arg1);
+        ((M2C_UNK (*)(void **))((MusicPluginVt *)(*arg1))->fn04)(arg1);
         var_v0 = 0;
     }
     return var_v0;

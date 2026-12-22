@@ -9,8 +9,8 @@ void func_00016C00(void) {
 
     temp_v0 = func_00012DE4();
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK), 0x10)(0xD);
-        M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK), 0)(6);
+        ((M2C_UNK (*)(M2C_UNK))((PhotoVt *)(temp_v0))->fn10)(0xD);
+        ((M2C_UNK (*)(M2C_UNK))((PhotoVt *)(temp_v0))->fn00)(6);
     }
     func_00016ECC();
 }
@@ -54,7 +54,7 @@ s32 func_00016E94(void) {
     temp_v0 = func_00012DE4();
     var_v1 = 0;
     if (temp_v0 != NULL) {
-        var_v1 = M2C_FIELD(temp_v0, s32 (**)(), 0x38)();
+        var_v1 = ((s32 (*)())((PhotoVt *)(temp_v0))->fn38)();
     }
     return var_v1;
 }

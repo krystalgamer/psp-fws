@@ -1851,7 +1851,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00001E88);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-void func_00001E88(s32 arg0) {
+void func_00001E88(paf::View *arg0) {
     struct UpdApp *temp_s0;
     void *temp_v0;
 
@@ -1862,7 +1862,7 @@ void func_00001E88(s32 arg0) {
     sceKernelPowerUnlock(0);
     func_00005138(temp_s0);
     InputDevice_PspPad_Unlock();
-    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
+    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         ((UpdIface *)temp_v0)->op04(&func_00001E3C, 0);
     }
@@ -2050,7 +2050,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00002360);
 #endif
 
 #if FW_VERSION == 282
-void func_00002360(s32 arg0) {
+void func_00002360(paf::View *arg0) {
     s32 temp_s0;
     struct Unk_func_00002360_temp_v0 *temp_v0;
 
@@ -2061,7 +2061,7 @@ void func_00002360(s32 arg0) {
     sceKernelPowerUnlock(0);
     func_0000553C((void *) temp_s0);
     InputDevice_PspPad_Unlock();
-    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
+    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         temp_v0->unk4(&func_0000231C, 0);
     }
@@ -2157,10 +2157,10 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_000028A8);
 #endif
 
 #if FW_VERSION < 282
-void func_000018C0(s32 arg0) {
+void func_000018C0(paf::View *arg0) {
     void *temp_v0;
 
-    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
+    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         ((UpdIface *)temp_v0)->op10((M2C_UNK *) &func_000016A4);
     }
@@ -2176,10 +2176,10 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00001810);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_00001C64(s32 arg0) {
+void func_00001C64(paf::View *arg0) {
     void *temp_v0;
 
-    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
+    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         ((UpdIface *)temp_v0)->op0C(&D_00005BB0, &func_00000D8C, 0);
     }
@@ -2195,10 +2195,10 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00002464);
 #endif
 
 #if FW_VERSION >= 350
-void func_0000292C(s32 arg0) {
+void func_0000292C(paf::View *arg0) {
     void *temp_v0;
 
-    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
+    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         ((UpdIface *)temp_v0)->op10((void *)func_000027B8);
     }
@@ -2207,10 +2207,10 @@ void func_0000292C(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 300 && FW_VERSION < 350
-void func_0000292C(s32 arg0) {
+void func_0000292C(paf::View *arg0) {
     void *temp_v0;
 
-    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
+    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         ((UpdIface *)temp_v0)->op10((void *)func_000027B8);
     }
@@ -2219,10 +2219,10 @@ void func_0000292C(s32 arg0) {
 #endif
 
 #if FW_VERSION == 282
-void func_0000292C(s32 arg0) {
+void func_0000292C(paf::View *arg0) {
     struct Unk_func_0000292C_temp_v0 *temp_v0;
 
-    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
+    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         temp_v0->unk10(func_000027B8);
     }
@@ -2234,10 +2234,10 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00002960);
 #endif
 
 #if FW_VERSION == 282
-void func_00002960(s32 arg0) {
+void func_00002960(paf::View *arg0) {
     struct Unk_func_00002960_temp_v0 *temp_v0;
 
-    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
+    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         temp_v0->unkC(&D_000075BC, &func_00001328, 0);
     }
@@ -2655,23 +2655,23 @@ void func_00002468(void) {
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002468);
 
-void func_000027C8(s32 arg0) {
+void func_000027C8(paf::PhHandler *arg0) {
     struct UpdApp *temp_v0;
 
     temp_v0 = func_00005364();
     if (temp_v0->pad50[0x20] != 0) {
 
     } else {
-        ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(1);
+        arg0->paf::PhHandler::KillTimerCB(1);
         func_00004B3C((s32) temp_v0, (s32) &D_00007788);
     }
 }
 
-void func_00002828(s32 arg0) {
+void func_00002828(paf::PhHandler *arg0) {
     if (func_00005364()->unk40 != 0) {
 
     } else {
-        ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(3);
+        arg0->paf::PhHandler::KillTimerCB(3);
         func_000028A8((s32) &func_00002870);
     }
 }
@@ -2708,14 +2708,14 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00003084);
 #endif
 
 #if FW_VERSION == 201
-void func_00003084(s32 arg0) {
+void func_00003084(paf::PhHandler *arg0) {
     struct UpdApp *temp_v0;
 
     temp_v0 = func_00005364();
     if (((UpdState *)temp_v0)->unk88 != 0) {
 
     } else {
-        ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(1);
+        arg0->paf::PhHandler::KillTimerCB(1);
         func_00004B3C((s32) temp_v0, (s32) &D_00007788);
     }
 }
@@ -2732,39 +2732,39 @@ void func_00002858(void) {
 #endif
 
 #if FW_VERSION == 152
-void func_00002870_v152(s32 arg0) {
+void func_00002870_v152(paf::PhHandler *arg0) {
     struct UpdApp *temp_v0;
 
     temp_v0 = func_00005364();
     if (temp_v0->pad50[0x20] != 0) {
 
     } else {
-        ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(1);
+        arg0->paf::PhHandler::KillTimerCB(1);
         func_00004B3C((s32) temp_v0, (s32) &D_00007788);
     }
 }
 #endif
 
 #if FW_VERSION == 150
-void func_00002874_v150(s32 arg0) {
+void func_00002874_v150(paf::PhHandler *arg0) {
     struct UpdApp *temp_v0;
 
     temp_v0 = func_00005364();
     if (temp_v0->pad50[0x20] != 0) {
 
     } else {
-        ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(1);
+        arg0->paf::PhHandler::KillTimerCB(1);
         func_00004B3C((s32) temp_v0, (s32) &D_00007788);
     }
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_000028D4(s32 arg0) {
+void func_000028D4(paf::PhHandler *arg0) {
     if (func_00005364()->unk40 != 0) {
 
     } else {
-        ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(3);
+        arg0->paf::PhHandler::KillTimerCB(3);
         func_000028A8((s32) &func_00002870);
     }
 }
@@ -2795,23 +2795,23 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_0000328C);
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00003318);
 
-void func_00003358(s32 arg0) {
+void func_00003358(paf::PhHandler *arg0) {
     struct Unk_func_00003358_temp_v0 *temp_v0;
 
     temp_v0 = (Unk_func_00003358_temp_v0*) (func_00005364());
     if (temp_v0->unk84 != 0) {
 
     } else {
-        ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(1);
+        arg0->paf::PhHandler::KillTimerCB(1);
         func_00004B3C((s32) temp_v0, (s32) &D_00007788);
     }
 }
 
-void func_000033B8(s32 arg0) {
+void func_000033B8(paf::PhHandler *arg0) {
     if (func_00005364()->unk40 != 0) {
 
     } else {
-        ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(3);
+        arg0->paf::PhHandler::KillTimerCB(3);
         func_000028A8((s32) &func_00002870);
     }
 }
@@ -3249,8 +3249,8 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00004AB8);
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00004B3C);
 
-void func_00004BF0(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    func_000043D4((UpdApp *) arg3, ((UpdApp *) arg3)->unk14.buf);
+void func_00004BF0(s32 arg0, s32 arg1, s32 arg2, UpdApp *arg3) {
+    func_000043D4((UpdApp *) arg3, arg3->unk14.buf);
     func_0000493C((s32) arg3);
 }
 
@@ -3530,12 +3530,12 @@ void func_00003F14(void *arg0) {
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-s32 func_00003F30(void *arg0) {
+s32 func_00003F30(UpdState *arg0) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = -1;
-    temp_v0 = ((UpdState *)arg0)->fd5C;
+    temp_v0 = arg0->fd5C;
     if (temp_v0 >= 0) {
         var_v1 = sceIoWrite(temp_v0);
     }
@@ -3544,12 +3544,12 @@ s32 func_00003F30(void *arg0) {
 #endif
 
 #if FW_VERSION == 201
-s32 func_00003F30(void *arg0) {
+s32 func_00003F30(UpdState *arg0) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = -1;
-    temp_v0 = ((UpdState *)arg0)->fd60;
+    temp_v0 = arg0->fd60;
     if (temp_v0 >= 0) {
         var_v1 = sceIoWrite(temp_v0);
     }
@@ -3558,12 +3558,12 @@ s32 func_00003F30(void *arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_00003F30(void *arg0) {
+s32 func_00003F30(UpdState *arg0) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = -1;
-    temp_v0 = ((UpdState *)arg0)->fd50;
+    temp_v0 = arg0->fd50;
     if (temp_v0 >= 0) {
         var_v1 = sceIoWrite(temp_v0);
     }
@@ -3582,12 +3582,12 @@ void func_0000593C(void) {
 #endif
 
 #if FW_VERSION == 102
-s32 func_00003F30(void *arg0) {
+s32 func_00003F30(UpdState *arg0) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = -1;
-    temp_v0 = ((UpdState *)arg0)->fd4C;
+    temp_v0 = arg0->fd4C;
     if (temp_v0 >= 0) {
         var_v1 = sceIoWrite(temp_v0);
     }
@@ -3635,20 +3635,20 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00005958);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-s32 func_000059E8(void *arg0) {
+s32 func_000059E8(UpdState *arg0) {
     s32 temp_s1;
 
-    if (((UpdState *)arg0)->flag61 != 0) {
-        ((UpdState *)arg0)->flag61 = 0U;
+    if (arg0->flag61 != 0) {
+        arg0->flag61 = 0U;
         sceHttpEnd();
         sceUpdateDownloadEnd();
-        temp_s1 = ((UpdState *)arg0)->unk80;
+        temp_s1 = arg0->unk80;
         if (temp_s1 == 0) {
-            ((UpdState *)arg0)->unk80 = 0;
+            arg0->unk80 = 0;
         } else {
             ((paf::Module *) (temp_s1))->paf::Module::~Module();
             operator delete((void *) (temp_s1));
-            ((UpdState *)arg0)->unk80 = 0;
+            arg0->unk80 = 0;
         }
     }
     return 0;
@@ -3656,20 +3656,20 @@ s32 func_000059E8(void *arg0) {
 #endif
 
 #if FW_VERSION == 201
-s32 func_000059E8(void *arg0) {
+s32 func_000059E8(UpdState *arg0) {
     s32 temp_s1;
 
-    if (((UpdState *)arg0)->flag64 != 0) {
-        ((UpdState *)arg0)->flag64 = 0U;
+    if (arg0->flag64 != 0) {
+        arg0->flag64 = 0U;
         sceHttpEnd();
         sceUpdateDownloadEnd();
-        temp_s1 = ((UpdState *)arg0)->unk84;
+        temp_s1 = arg0->unk84;
         if (temp_s1 == 0) {
-            ((UpdState *)arg0)->unk84 = 0;
+            arg0->unk84 = 0;
         } else {
             ((paf::Module *) (temp_s1))->paf::Module::~Module();
             operator delete((void *) (temp_s1));
-            ((UpdState *)arg0)->unk84 = 0;
+            arg0->unk84 = 0;
         }
     }
     return 0;
@@ -3832,10 +3832,10 @@ void func_00005E90(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-void func_000043A0(void *arg0) {
-    ((UpdState *)arg0)->unk0 = 0;
-    ((UpdState *)arg0)->unk4 = 0;
-    ((UpdState *)arg0)->unk8 = 0;
+void func_000043A0(UpdState *arg0) {
+    arg0->unk0 = 0;
+    arg0->unk4 = 0;
+    arg0->unk8 = 0;
 }
 #endif
 

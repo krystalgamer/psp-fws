@@ -28,7 +28,7 @@ void func_0000BFB4(void *self, void *p, void *q, s32 idx) {
     if (q != 0) {
         void *w;
         M2C_FIELD(self, void **, 4) = p;
-        M2C_FIELD(self, void **, 0x1C) = q;
+        ((SuListItem *)(self))->entry = q;
         func_0000BD58(self, 2);
         w = (void *) M2C_FIELD(p, s32 *, 0x18);
         M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (void (*)()) func_0000C130, (s32) self, -1, -1, (s32 (*)(s32)) func_0000C1B0);
@@ -65,7 +65,7 @@ s32 func_0000C130(void *o, s32 job) {
     if (Job_isCanceled(job) != 0) {
         return -1;
     }
-    p = M2C_FIELD(M2C_FIELD(o, void **, 4), void **, 0x24);
+    p = ((SuPageCtx *)(M2C_FIELD(o, void **, 4)))->unk24;
     r = func_0001212C(M2C_FIELD(o, const char **, 0x1C), func_0000BF88, M2C_FIELD(o, s32 *, 0xC), M2C_FIELD(p, s32 *, 0x18) * M2C_FIELD(p, s32 *, 0xC), 1);
     if (r < 0) {
         return -1;
@@ -74,18 +74,18 @@ s32 func_0000C130(void *o, s32 job) {
     return 0;
 }
 
-void func_0000C1B0(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+void func_0000C1B0(s32 arg0, SdPreviewLoader *arg1, s32 arg2, s32 arg3) {
     if (arg1 == NULL) {
         return;
     }
-    func_0000B084(((SuPageCtx *)((SdPreviewLoader *)arg1)->owner)->jobMgr, arg2, 3);
-    if (M2C_FIELD(M2C_FIELD(arg1, void **, 4), u8 *, 0x51) != 0) {
+    func_0000B084(((SuPageCtx *)arg1->owner)->jobMgr, arg2, 3);
+    if (((SuPageCtx *)(M2C_FIELD(arg1, void **, 4)))->unk51 != 0) {
         func_0000BD48(arg1);
         M2C_FIELD(arg1, s32 *, 0x14) = -1;
         return;
     }
     if (arg0 == 0) {
-        void *w = M2C_FIELD(M2C_FIELD(arg1, void **, 4), void **, 0x38);
+        void *w = ((SuListPage *)(M2C_FIELD(arg1, void **, 4)))->ctx;
         s32 cur = M2C_FIELD(arg1, s32 *, 0x10);
         s32 sel = ((paf::PhXmList *)w)->itemCount != 0 ? ((paf::PhXmList *)w)->curIndex : -1;
         if (cur == sel) {
@@ -119,7 +119,7 @@ s32 func_0000C2A0(void *self, s32 unused) {
         M2C_FIELD(self, s32 *, 0x10) = t;
         M2C_FIELD(self, s32 *, 0x14) = -1;
     }
-    M2C_FIELD(self, void **, 0x1C) = func_00009C9C(M2C_FIELD(M2C_FIELD(self, void **, 4), SuTable10 **, 0x28), M2C_FIELD(self, s32 *, 0x10));
+    ((SuListItem *)(self))->entry = func_00009C9C(M2C_FIELD(M2C_FIELD(self, void **, 4), SuTable10 **, 0x28), M2C_FIELD(self, s32 *, 0x10));
     func_0000BD58(self, 2);
     p = ((SuPageCtx *)((SdPreviewLoader *)self)->owner)->jobMgr;
     M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (void (*)()) func_0000C130, (s32) self, -1, -1, (s32 (*)(s32)) func_0000C1B0);
@@ -128,18 +128,17 @@ s32 func_0000C2A0(void *self, s32 unused) {
     return 1;
 }
 
-void func_0000C378(s32 arg0, s32 arg1, s32 arg2, void *arg3)
-{
+void func_0000C378(paf::PhWidget *arg0, s32 arg1, s32 arg2, SdPreviewLoader *arg3) {
     if (arg3 == 0) {
-        ((paf::PhWidget *) arg0)->KillTimerCB(0x65);
+        arg0->KillTimerCB(0x65);
         return;
     }
-    if (func_0000AFB8(((SuPageCtx *)((SdPreviewLoader *)arg3)->owner)->jobMgr) != 0) {
-        ((paf::PhWidget *) arg0)->KillTimerCB(0x65);
+    if (func_0000AFB8(((SuPageCtx *)arg3->owner)->jobMgr) != 0) {
+        arg0->KillTimerCB(0x65);
         return;
     }
     func_0000C2A0(arg3, 0x65);
-    ((paf::PhWidget *) arg0)->KillTimerCB(0x65);
+    arg0->KillTimerCB(0x65);
 }
 
 Class_0001FFD8::Class_0001FFD8() {

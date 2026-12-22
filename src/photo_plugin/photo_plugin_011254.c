@@ -37,11 +37,11 @@ void *func_00012B74(void **arg0) {
     var_a0 = *arg0;
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = ((PhotoRawObj *)var_a0)->unk04.p;
+        temp_v0 = (void *)((PhotoObj *)var_a0)->unk04;
         if (temp_v0 != NULL) {
             var_v1 = temp_v0;
             do {
-                temp_v0_2 = ((PhotoRawObj *)var_v1)->unk04.p;
+                temp_v0_2 = (void *)((PhotoObj *)var_v1)->unk04;
                 var_a0 = var_v1;
                 var_v1 = temp_v0_2;
             } while (temp_v0_2 != NULL);

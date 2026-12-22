@@ -260,27 +260,27 @@ void func_000067E0_v100(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 
 void func_000068D0(void **arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(void *, s32, s32), 0x68)(arg0, 0x31, 1);
+    ((M2C_UNK (*)(void *, s32, s32))((NcVt *)(*arg0))->fn68)(arg0, 0x31, 1);
     ((paf::PhHandler *)arg0)->SetCallBack(0x20003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00006964, (void *)arg2);
     ((paf::PhHandler *)arg0)->SetCallBack(0x20004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_000069AC, (void *)arg2);
     ((paf::PhHandler *)arg0)->SetCallBack(0x80001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_000069F4, (void *)arg2);
 }
 
-void func_00006964(void *arg0) {
+void func_00006964(NcWidget *arg0) {
     void **temp_v0;
 
-    temp_v0 = ((void **) ((paf::PhWidget *) ((s32)((NcWidget *)arg0)->sub1D0))->paf::PhWidget::FindChild((char const*) (&D_0001DAF0), 0));
+    temp_v0 = ((void **) ((paf::PhWidget *) ((s32)arg0->sub1D0))->paf::PhWidget::FindChild((char const*) (&D_0001DAF0), 0));
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xB8)(temp_v0, 0, 0);
+        ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK))((NcVt *)(*temp_v0))->fnB8)(temp_v0, 0, 0);
     }
 }
 
-void func_000069AC(void *arg0) {
+void func_000069AC(NcWidget *arg0) {
     void **temp_v0;
 
-    temp_v0 = ((void **) ((paf::PhWidget *) ((s32)((NcWidget *)arg0)->sub1D0))->paf::PhWidget::FindChild((char const*) (&D_00011730), 0));
+    temp_v0 = ((void **) ((paf::PhWidget *) ((s32)arg0->sub1D0))->paf::PhWidget::FindChild((char const*) (&D_00011730), 0));
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xB8)(temp_v0, 0, 0);
+        ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK))((NcVt *)(*temp_v0))->fnB8)(temp_v0, 0, 0);
     }
 }
 
@@ -356,8 +356,8 @@ void func_0000B874(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     }
 }
 
-void func_00006D20(s32 arg0, void *arg1) {
-    func_0000A7DC(arg0, (((NcVec *)arg1)->unkC << 0x10) | 0xC8);
+void func_00006D20(s32 arg0, NcVec *arg1) {
+    func_0000A7DC(arg0, (arg1->unkC << 0x10) | 0xC8);
 }
 
 void func_0000B944(paf::PhWidget *w, paf::PhEvent *e, void *arg)
@@ -657,9 +657,9 @@ void func_0000C610(void) {
     func_0000C3A0();
 }
 
-void func_0000C644(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C5E4), (void*) (arg2));
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C610), (void*) (arg2));
+void func_0000C644(paf::PhHandler *arg0, s32 arg1, s32 arg2) {
+    arg0->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C5E4), (void*) (arg2));
+    arg0->paf::PhHandler::SetCallBack(0x80002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C610), (void*) (arg2));
     func_0000C4A0(arg0, 9);
 }
 
@@ -668,9 +668,9 @@ void func_00007704(s32 arg0) {
     func_0000C3A0();
 }
 
-void func_0000C6E0(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C5E4), (void*) (arg2));
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C610), (void*) (arg2));
+void func_0000C6E0(paf::PhHandler *arg0, s32 arg1, s32 arg2) {
+    arg0->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C5E4), (void*) (arg2));
+    arg0->paf::PhHandler::SetCallBack(0x80002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C610), (void*) (arg2));
     func_0000C4A0(arg0, 0xA);
 }
 
@@ -711,9 +711,9 @@ void func_0000C8A8(void) {
     func_0000C77C();
 }
 
-void func_0000C8DC(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C87C), (void*) (arg2));
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C8A8), (void*) (arg2));
+void func_0000C8DC(paf::PhHandler *arg0, s32 arg1, s32 arg2) {
+    arg0->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C87C), (void*) (arg2));
+    arg0->paf::PhHandler::SetCallBack(0x80002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C8A8), (void*) (arg2));
     func_0000C4A0(arg0, 5);
 }
 
@@ -722,9 +722,9 @@ void func_00007940(s32 arg0) {
     func_0000C77C();
 }
 
-void func_0000C978(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C87C), (void*) (arg2));
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C8A8), (void*) (arg2));
+void func_0000C978(paf::PhHandler *arg0, s32 arg1, s32 arg2) {
+    arg0->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C87C), (void*) (arg2));
+    arg0->paf::PhHandler::SetCallBack(0x80002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C8A8), (void*) (arg2));
     func_0000C4A0(arg0, 6);
 }
 
@@ -733,9 +733,9 @@ void func_000079D0(s32 arg0) {
     func_0000C77C();
 }
 
-void func_0000CA14(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C87C), (void*) (arg2));
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C8A8), (void*) (arg2));
+void func_0000CA14(paf::PhHandler *arg0, s32 arg1, s32 arg2) {
+    arg0->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C87C), (void*) (arg2));
+    arg0->paf::PhHandler::SetCallBack(0x80002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C8A8), (void*) (arg2));
     func_0000C4A0(arg0, 7);
 }
 
@@ -744,9 +744,9 @@ void func_00007A60(s32 arg0) {
     func_0000C77C();
 }
 
-void func_0000CAB0(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C87C), (void*) (arg2));
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C8A8), (void*) (arg2));
+void func_0000CAB0(paf::PhHandler *arg0, s32 arg1, s32 arg2) {
+    arg0->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C87C), (void*) (arg2));
+    arg0->paf::PhHandler::SetCallBack(0x80002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C8A8), (void*) (arg2));
     func_0000C4A0(arg0, 9);
 }
 
@@ -755,9 +755,9 @@ void func_00007AF0(s32 arg0) {
     func_0000C77C();
 }
 
-void func_0000CB4C(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C87C), (void*) (arg2));
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C8A8), (void*) (arg2));
+void func_0000CB4C(paf::PhHandler *arg0, s32 arg1, s32 arg2) {
+    arg0->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C87C), (void*) (arg2));
+    arg0->paf::PhHandler::SetCallBack(0x80002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C8A8), (void*) (arg2));
     func_0000C4A0(arg0, 0xA);
 }
 
@@ -766,8 +766,8 @@ void func_0000CBE8(s32 arg0) {
     func_0000C77C();
 }
 
-void func_00007BA4(void *arg0) {
-    func_0000CC20(((paf::PhWidget *) ((paf::PhWidget *) ((s32)((NcWidget *)arg0)->sub1D0))->paf::PhWidget::FindChild((char const*) (&D_0001DD94), 0)));
+void func_00007BA4(NcWidget *arg0) {
+    func_0000CC20(((paf::PhWidget *) ((paf::PhWidget *) ((s32)arg0->sub1D0))->paf::PhWidget::FindChild((char const*) (&D_0001DD94), 0)));
     func_00005C24(3);
     func_00002C90(5);
 }
@@ -891,8 +891,8 @@ void func_0000D1E4(paf::PhWidget *w)
     }
 }
 
-void func_0000D240(void *arg0) {
-    func_0000D1E4(((paf::PhWidget *) ((paf::PhWidget *) ((s32)((NcWidget *)arg0)->sub1D0))->paf::PhWidget::FindChild((char const*) (&D_0001DDF8), 0)));
+void func_0000D240(NcWidget *arg0) {
+    func_0000D1E4(((paf::PhWidget *) ((paf::PhWidget *) ((s32)arg0->sub1D0))->paf::PhWidget::FindChild((char const*) (&D_0001DDF8), 0)));
     func_00005C24(3);
     func_00002C90(5);
 }
@@ -984,12 +984,12 @@ void func_0000D714(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     }
 }
 
-void func_0000D78C(s32 arg0) {
+void func_0000D78C(paf::PhWidget *arg0) {
     void **temp_v0;
     VWStr sp10 = paf::FormatString((const wchar_t *) func_0000D230((const char *) &D_0001DE84, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001DE94), 0));
+    temp_v0 = ((void **) arg0->paf::PhWidget::FindChild((char const*) (&D_0001DE94), 0));
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, VWStr *, M2C_UNK), 0xB0)(temp_v0, &sp10, 0);
+        ((M2C_UNK (*)(void **, VWStr *, M2C_UNK))((NcVt *)(*temp_v0))->fnB0)(temp_v0, &sp10, 0);
     }
 }
 
@@ -1006,8 +1006,8 @@ void func_0000D880(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     }
 }
 
-void func_000086DC(s32 arg0, void *arg1) {
-    if (((u32) ((NcEvent *)arg1)->flags >> 8) & 0x80) {
+void func_000086DC(s32 arg0, NcEvent *arg1) {
+    if (((u32) arg1->flags >> 8) & 0x80) {
 
     } else {
         func_0000D024((const char *) &D_0001DEC0, 0);

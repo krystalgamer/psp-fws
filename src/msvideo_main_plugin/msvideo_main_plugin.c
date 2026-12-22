@@ -867,12 +867,12 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00003390);
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00003C3C);
 
 #if FW_VERSION < 350
-void func_00003CDC(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_000B62DC));
+void func_00003CDC(paf::Module *arg0) {
+    arg0->paf::Module::SetInterface(1, (void*) ((s32) &D_000B62DC));
 }
 #else
-void func_00003CDC(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_000B5A9C));
+void func_00003CDC(paf::Module *arg0) {
+    arg0->paf::Module::SetInterface(1, (void*) ((s32) &D_000B5A9C));
 }
 #endif
 
@@ -1996,16 +1996,16 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000AF64);
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000B074);
 
 #if FW_VERSION < 350
-void func_0000B0D4(void *arg0, s32 arg1) {
-    func_0000B16C((s32) arg0, arg1, ((s32) ((paf::View *) (((MsVideoMainObj *)arg0)->unk04.s))->paf::View::GetString((char const*) (&D_000AE208))));
+void func_0000B0D4(MsVideoMainObj *arg0, s32 arg1) {
+    func_0000B16C((s32) arg0, arg1, ((s32) ((paf::View *) (arg0->unk04))->paf::View::GetString((char const*) (&D_000AE208))));
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000B0D4);
 #endif
 
 #if FW_VERSION < 350
-void func_0000B120(void *arg0, s32 arg1) {
-    func_0000B16C((s32) arg0, arg1, ((s32) ((paf::View *) (((MsVideoMainObj *)arg0)->unk04.s))->paf::View::GetString((char const*) (&D_000AE224))));
+void func_0000B120(MsVideoMainObj *arg0, s32 arg1) {
+    func_0000B16C((s32) arg0, arg1, ((s32) ((paf::View *) (arg0->unk04))->paf::View::GetString((char const*) (&D_000AE224))));
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000B120);

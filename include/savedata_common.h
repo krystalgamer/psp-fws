@@ -19,7 +19,9 @@ typedef struct SdSaveParam {
     u32 overwrite;
     u8 pad3C[0x40];
     u32 dataSize;
-    u8 pad80[0x504];
+    u8 pad80[0x80];
+    s32 unk100;
+    u8 pad104[0x480];
     SdFileData icon0;
     SdFileData icon1;
     SdFileData pic1;
@@ -29,7 +31,9 @@ typedef struct SdSaveParam {
     u32 unk5EC;
     s32 unk5F0;
     u32 *unk5F4;
-    u8 pad5F8[0x430];
+    u8 pad5F8[0x428];
+    s32 unkA20;
+    s32 unkA24;
     s32 unkA28;
     s32 unkA2C;
     u8 unkA30;
@@ -61,6 +65,84 @@ typedef struct SdPreviewLoader {
     s32 unk18;
     SuListItem *item;
 } SdPreviewLoader;
+
+typedef struct SuEntryTable {
+    void *vptr;
+    s32 unk04;
+    s32 count;
+    u8 *entries;
+} SuEntryTable;
+
+typedef struct SdNewData {
+    u8 pad0[0x10];
+    char *title;
+} SdNewData;
+
+struct SfFile;
+typedef struct SuSfoWrap {
+    u8 pad0[8];
+    struct SfFile *file;
+} SuSfoWrap;
+
+typedef struct SuConfig8 {
+    s32 w[8];
+} SuConfig8;
+
+typedef struct SuEventArg {
+    u8 pad0[0xC];
+    s32 code;
+} SuEventArg;
+
+typedef struct SuAppCtx {
+#if FW_VERSION < 250
+    u8 pad0[0x20];
+#elif FW_VERSION < 271
+    u8 pad0[0x14];
+#else
+    u8 pad0[0x10];
+#endif
+    void **pageMgr;
+    u8 pad24[0x8];
+    s32 widgetMap;
+    s32 strMap;
+    u8 pad34[0x24];
+    s32 state;
+} SuAppCtx;
+
+typedef struct SuWidget {
+    u8 pad0[0x10];
+    u32 flags10;
+    u8 pad14[0x1B8];
+    s32 unk1CC;
+    s32 unk1D0;
+} SuWidget;
+
+typedef struct SuVt {
+    void *fn00;
+    void *fn04;
+    void *fn08;
+    void *fn0C;
+    void *fn10;
+    void *fn14;
+    void *fn18;
+    void *fn1C;
+    void *fn20;
+    void *fn24;
+    void *fn28;
+    void *fn2C;
+    void *fn30;
+    u8 pad34[0x10];
+    void *fn44;
+    u8 pad48[0xC];
+    void *fn54;
+    void *fn58;
+    void *fn5C;
+    u8 pad60[0x1C];
+    void *fn7C;
+    u8 pad80[0x28];
+    void *fnA8;
+    void *fnAC;
+} SuVt;
 
 #ifdef __cplusplus
 extern "C++" {
@@ -110,6 +192,11 @@ struct SuPageCtx {
     void *unk54;
     void *unk58;
     void *unk5C;
+};
+
+struct SuListPage {
+    u8 pad0[0x38];
+    SuPageCtx *ctx;
 };
 }
 #endif

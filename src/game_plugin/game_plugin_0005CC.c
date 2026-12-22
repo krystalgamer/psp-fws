@@ -309,10 +309,10 @@ void func_00001208(void) {
 #if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00001260);
 
-void func_00001298(s32 arg0) {
+void func_00001298(paf::View *arg0) {
     void *temp_v0;
 
-    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
+    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         ((GpIface *)temp_v0)->op04(&func_00001260, 0);
     }
@@ -1275,10 +1275,10 @@ s32 func_00002CEC(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00002A98(s32 arg0, void *arg1) {
+void func_00002A98(s32 arg0, GpEvent *arg1) {
     if (D_00012A80 == 0) {
-        if (((GpEvent *)arg1)->code == 0x401) {
-            if (((GpEvent *)arg1)->param == 0) {
+        if (arg1->code == 0x401) {
+            if (arg1->param == 0) {
                 func_00002A60((paf::PhWidget *) arg0, func_00002918, 0);
             }
         }
@@ -1287,10 +1287,10 @@ void func_00002A98(s32 arg0, void *arg1) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void func_00002A98(s32 arg0, void *arg1) {
+void func_00002A98(s32 arg0, GpEvent *arg1) {
     if (D_00011DA0 == 0) {
-        if (((GpEvent *)arg1)->code == 0x401) {
-            if (((GpEvent *)arg1)->param == 0) {
+        if (arg1->code == 0x401) {
+            if (arg1->param == 0) {
                 func_00002A60((paf::PhWidget *) arg0, func_00002918, 0);
             }
         }

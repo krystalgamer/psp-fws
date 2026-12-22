@@ -5,11 +5,11 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-extern "C" s32 func_000386F0(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
+extern "C" s32 func_000386F0(MusicMainObj *arg0, s32 arg1, s32 * arg2, s32 arg3) {
     s32 ret = 0;
     s32 v;
     *arg2 = 0;
-    v = ((MusicMainObj *)arg0)->unk0C;
+    v = arg0->unk0C;
     if (v < 1 || v > 4) {
         ret = 0x5001;
     } else {

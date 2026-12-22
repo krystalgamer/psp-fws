@@ -4,6 +4,12 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct SlimSlot {
+    u8 pad0[8];
+    s32 unk08;
+    s32 unk0C;
+} SlimSlot;
+
 typedef struct SlimNode {
     union {
         s32 unk0;

@@ -539,7 +539,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_00022778);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-s32 func_000128E4(void *arg0, void *arg1) {
+s32 func_000128E4(void * arg0, SdSaveParam *arg1) {
     s32 var_v1;
     u8 temp_a0;
     u8 temp_v0;
@@ -547,7 +547,7 @@ s32 func_000128E4(void *arg0, void *arg1) {
     var_v1 = 0;
     if (arg1 != NULL) {
         temp_a0 = M2C_FIELD(arg0, u8 *, 0x4C);
-        if ((temp_a0 != 0) && ((temp_v0 = ((SdSaveParam *)arg1)->unkA30, var_v1 = 1, (temp_v0 == 0)) || (temp_a0 >= temp_v0))) {
+        if ((temp_a0 != 0) && ((temp_v0 = arg1->unkA30, var_v1 = 1, (temp_v0 == 0)) || (temp_a0 >= temp_v0))) {
             var_v1 = 0;
         }
     }
@@ -1665,7 +1665,7 @@ void func_00016C28(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0xC) = 0;
     M2C_FIELD(arg0, s8 *, 0xEC) = 0;
     M2C_FIELD(arg0, s16 *, 0xFA) = 0;
-    M2C_FIELD(arg0, s32 *, 0x100) = 0xFFF;
+    ((SdSaveParam *)(arg0))->unk100 = 0xFFF;
 }
 #endif
 
@@ -1734,12 +1734,12 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00016C28_v201);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-s32 func_00016D90(void *arg0) {
+s32 func_00016D90(SdSaveParam *arg0) {
     s32 var_v0;
 
     var_v0 = 0x80084002;
     if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x100);
+        var_v0 = arg0->unk100;
     }
     return var_v0;
 }
@@ -2231,10 +2231,10 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000170C8);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-void func_0001716C(void *arg0) {
-    ((SuVec *)arg0)->data = 0;
-    ((SuVec *)arg0)->count = 0;
-    ((SuVec *)arg0)->capacity = 0;
+void func_0001716C(SuVec *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 void func_0001717C(void *arg0, s32 arg1) {

@@ -342,7 +342,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN14Class_00025388D0Ev);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
-void func_0001732C(void *arg0, M2C_UNK arg1) {
+void func_0001732C(void * arg0, paf::PhHandler *arg1) {
     s32 temp_v0;
 
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
@@ -356,7 +356,7 @@ void func_0001732C(void *arg0, M2C_UNK arg1) {
     } else {
         func_0001244C(M2C_FIELD(arg0, s32 *, 0x18), arg1);
     }
-    ((paf::PhHandler *) (arg1))->paf::PhHandler::SetCallBack(0x2000B, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_000173B0), (void*) (arg0));
+    arg1->paf::PhHandler::SetCallBack(0x2000B, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_000173B0), (void*) (arg0));
 }
 #endif
 
@@ -1454,7 +1454,7 @@ void func_0001A59C(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0xC) = 0;
     M2C_FIELD(arg0, s8 *, 0xEC) = 0;
     M2C_FIELD(arg0, s16 *, 0xFA) = 0;
-    M2C_FIELD(arg0, s32 *, 0x100) = 0xFFF;
+    ((SdSaveParam *)(arg0))->unk100 = 0xFFF;
 }
 #endif
 
@@ -1517,12 +1517,12 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001A618);
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001CECC);
 
-s32 func_0001D034(void *arg0) {
+s32 func_0001D034(SdSaveParam *arg0) {
     s32 var_v0;
 
     var_v0 = 0x80084002;
     if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x100);
+        var_v0 = arg0->unk100;
     }
     return var_v0;
 }
@@ -1611,7 +1611,7 @@ s32 func_0001492C(void *arg0) {
 
     var_v0 = -0x1000;
     if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x100);
+        var_v0 = ((SdSaveParam *)(arg0))->unk100;
     }
     return var_v0;
 }
@@ -2125,10 +2125,10 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00015EDC);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 271
-void func_00015F80(void *arg0) {
-    ((SuVec *)arg0)->data = 0;
-    ((SuVec *)arg0)->count = 0;
-    ((SuVec *)arg0)->capacity = 0;
+void func_00015F80(SuVec *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 
 void func_00015F90(void *arg0, s32 arg1) {

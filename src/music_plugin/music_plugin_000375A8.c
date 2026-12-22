@@ -6,10 +6,10 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-s32 func_000375A8(s32 arg0, s32 arg1, s32 *arg2, void *arg3) {
+s32 func_000375A8(s32 arg0, s32 arg1, s32 * arg2, MusicMainObj *arg3) {
     *arg2 = 0;
     func_00038F5C(arg3, func_000396B4(arg2, 1));
-    ((MusicMainObj *)arg3)->unk2C = 0;
+    arg3->unk2C = 0;
     return 0;
 }
 
@@ -17,7 +17,7 @@ s32 func_000375EC(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     s32 temp_a1;
 
     *arg2 = 0;
-    temp_a1 = M2C_FIELD(D_0006306C, s32 (**)(), 8)();
+    temp_a1 = ((s32 (*)())((MusicPluginVt *)(D_0006306C))->fn08)();
     M2C_VFIELD(&D_00063070, s32, 0x18) = 1;
     M2C_VFIELD(&D_00063070, s32, 0x28) = -1;
     M2C_VFIELD(&D_00063070, s32, 0x24) = -1;
@@ -49,11 +49,11 @@ extern "C" s32 func_00037690(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     return 0;
 }
 
-s32 func_000376FC(void *arg0, s32 arg1, s32 *arg2, M2C_UNK arg3) {
+s32 func_000376FC(MusicMainObj *arg0, s32 arg1, s32 * arg2, M2C_UNK arg3) {
     s32 temp_v0;
 
     *arg2 = 0;
-    temp_v0 = func_00039764(-1, -1, ((MusicMainObj *)arg0)->unk18);
+    temp_v0 = func_00039764(-1, -1, arg0->unk18);
     if (temp_v0 == 0) {
         D_000630C8 = 2;
     }
@@ -138,7 +138,7 @@ s32 func_00037984(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     s32 temp_a1;
 
     *arg2 = 0;
-    temp_a1 = M2C_FIELD(D_0006306C, s32 (**)(), 8)();
+    temp_a1 = ((s32 (*)())((MusicPluginVt *)(D_0006306C))->fn08)();
     M2C_VFIELD(&D_00063070, s32, 0x18) = 1;
     M2C_VFIELD(&D_00063070, s32, 0x28) = -1;
     M2C_VFIELD(&D_00063070, s32, 0x24) = -1;
@@ -268,7 +268,7 @@ extern "C" s32 func_00037D0C(MusicCmd *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     if (((u32)(speed + 15) >= 31) | (speed == 0)) {
         r = 0x5001;
     } else if (func_000398E8(D_00063070.unk18, speed, D_00063070.unk24, D_00063070.unk28) == 1) {
-        r = M2C_FIELD(D_0006306C, s32 (**)(), 8)();
+        r = ((s32 (*)())((MusicPluginVt *)(D_0006306C))->fn08)();
         D_00063070.unk18 = speed;
         D_00063070.unk24 = -1;
         D_00063070.unk28 = -1;
@@ -291,7 +291,7 @@ extern "C" s32 func_00037DF8(MusicCmd *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     if (((u32)(speed + 15) >= 31) | (speed == 0)) {
         r = 0x5001;
     } else if (func_0003993C(D_00063070.unk18, speed, D_00063070.unk24, D_00063070.unk28, D_00063070.unkC, D_00063070.unk10) == 1) {
-        r = M2C_FIELD(D_0006306C, s32 (**)(), 8)();
+        r = ((s32 (*)())((MusicPluginVt *)(D_0006306C))->fn08)();
         D_00063070.unk18 = speed;
         D_00063070.unk24 = -1;
         D_00063070.unk28 = -1;
@@ -307,10 +307,10 @@ extern "C" s32 func_00037DF8(MusicCmd *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     return 0;
 }
 
-s32 func_00037EEC(void *arg0, s32 arg1, s32 *arg2, s32 arg3) {
+s32 func_00037EEC(MusicMainObj *arg0, s32 arg1, s32 * arg2, MusicMainObj *arg3) {
     *arg2 = 0;
-    func_00038F5C(arg3, func_000397EC(((MusicMainObj *)arg0)->unk10, -1, -1, (s32) arg2, 1));
-    ((MusicMainObj *)arg3)->unk2C = 0;
+    func_00038F5C(arg3, func_000397EC(arg0->unk10, -1, -1, (s32) arg2, 1));
+    arg3->unk2C = 0;
     return 0;
 }
 

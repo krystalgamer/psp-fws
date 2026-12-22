@@ -286,20 +286,19 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000CC48);
 
 extern "C" void func_0000CFE4(void *, void *);
 
-extern "C" void func_0000CF50(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
-{
+extern "C" void func_0000CF50(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
     s32 idx;
     Class_00020098Ex *l;
     void *r;
 
     idx = -1;
     l = M2C_FIELD(o, Class_00020098Ex **, 0x20);
-    if (((SuPageCtx *)o)->list->itemCount != 0) {
-        idx = ((SuPageCtx *)o)->list->curIndex;
+    if (o->list->itemCount != 0) {
+        idx = o->list->curIndex;
     }
     r = func_0000FC80(l, idx);
     if (r != 0 && func_0000BDF0(r) != 0
-        && func_0000BDF0((void *) M2C_FIELD(M2C_FIELD(o, void **, 0x20), s32 *, 0x50)) != 0) {
+        && func_0000BDF0((void *) M2C_FIELD(o->pageMgr, s32 *, 0x50)) != 0) {
         func_0000CFE4(w, o);
         w->KillTimerCB(0xCA);
     }
@@ -483,14 +482,14 @@ void func_0000D468(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
     r = func_0000C5D0(tb, 5);
     if (__builtin_expect(r != 0, 1)) {
         c = w->FindChild((const char *) r, 0);
-        if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) {
+        if (c != 0 && ((((SuWidget *)(c))->flags10 >> 12) & 1)) {
             return;
         }
     }
     r = func_0000C5D0(((SuPageCtx *)o)->keyTable, 7);
     if (__builtin_expect(r != 0, 1)) {
         c = w->FindChild((const char *) r, 0);
-        if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) {
+        if (c != 0 && ((((SuWidget *)(c))->flags10 >> 12) & 1)) {
             return;
         }
     }
@@ -534,7 +533,7 @@ extern "C" void func_0000D534(s32 page, void *o, u8 flag) {
     vec4 v;
     void *r;
     void *c;
-    if (__builtin_expect(M2C_FIELD(w, s32 *, 0x1CC) == 0, 0)) return;
+    if (__builtin_expect(((SuWidget *)(w))->unk1CC == 0, 0)) return;
     if (flag == 1) {
         v.x = 1.0f; v.y = 1.0f; v.z = 1.0f; v.w = 1.0f;
     } else {
@@ -737,24 +736,24 @@ void func_0000DA54(s32 arg0, void **arg1, s32 arg2) {
     {
         paf::SurfaceRCPtr<paf::Surface> tex((paf::Surface *) (0));
         temp_s2 = arg2 << 0x10;
-        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &tex, temp_s2 | 1);
+        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s2 | 1);
     }
-    M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32, M2C_UNK, M2C_UNK), 0x7C)(arg1, temp_s2, 0x19, 3);
+    ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s2, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) (&D_0001FEE4));
-        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &tex, temp_s2);
+        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s2);
     }
     temp_s0 = temp_s2 | 7;
-    M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32, M2C_UNK, M2C_UNK), 0x7C)(arg1, temp_s0, 0x19, 3);
+    ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s0, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) (&D_0001FEF4));
-        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &tex, temp_s0);
+        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s0);
     }
     temp_s0_2 = temp_s2 | 0xE;
-    M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32, M2C_UNK, M2C_UNK), 0x7C)(arg1, temp_s0_2, 0x19, 3);
+    ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s0_2, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) (&D_0001FF08));
-        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &tex, temp_s0_2);
+        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s0_2);
     }
 }
 
@@ -771,24 +770,24 @@ void func_0000DC6C(s32 arg0, void **arg1, s32 arg2) {
     {
         paf::SurfaceRCPtr<paf::Surface> tex((paf::Surface *) (0));
         temp_s2 = arg2 << 0x10;
-        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &tex, temp_s2 | 1);
+        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s2 | 1);
     }
-    M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32, M2C_UNK, M2C_UNK), 0x7C)(arg1, temp_s2, 0x19, 3);
+    ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s2, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) (&D_0001FF1C));
-        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &tex, temp_s2);
+        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s2);
     }
     temp_s0 = temp_s2 | 7;
-    M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32, M2C_UNK, M2C_UNK), 0x7C)(arg1, temp_s0, 0x19, 3);
+    ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s0, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) (&D_0001FF30));
-        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &tex, temp_s0);
+        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s0);
     }
     temp_s0_2 = temp_s2 | 0xE;
-    M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32, M2C_UNK, M2C_UNK), 0x7C)(arg1, temp_s0_2, 0x19, 3);
+    ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s0_2, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) (&D_0001FF44));
-        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &tex, temp_s0_2);
+        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s0_2);
     }
 }
 
@@ -1024,9 +1023,9 @@ Class_00020010::~Class_00020010() {
     func_0000E834(this);
 }
 
-void func_0000E7A4(void *arg0) {
-    ((SdSaveParam *)arg0)->unkA34 = 0;
-    sce_paf_private_memset(arg0 + 0xA20, 0, 0x10);
+void func_0000E7A4(SdSaveParam *arg0) {
+    arg0->unkA34 = 0;
+    sce_paf_private_memset(((u8 *)arg0) + 0xA20, 0, 0x10);
     func_0000E7E0(arg0);
 }
 
@@ -1103,7 +1102,7 @@ s32 func_0000E95C(void *o) {
     ((SdSaveParam *)o)->unkA28 = sz;
     M2C_FIELD(o, char **, 0xA20) = new char[sz];
     if (M2C_FIELD(o, char **, 0xA20) != 0) {
-        M2C_FIELD(o, s32 *, 0xA24) = ((SdSaveParam *)o)->unkA28;
+        ((SdSaveParam *)(o))->unkA24 = ((SdSaveParam *)o)->unkA28;
         if (func_00016060(M2C_FIELD(o, s32 *, 4), (u8 *) o + 0xA20, 0) <= 0) {
             func_0000E9F8(o);
             return 0;
@@ -1111,8 +1110,8 @@ s32 func_0000E95C(void *o) {
     }
     return 1;
 clr:
-    M2C_FIELD(o, s32 *, 0xA20) = 0;
-    M2C_FIELD(o, s32 *, 0xA24) = 0;
+    ((SdSaveParam *)(o))->unkA20 = 0;
+    ((SdSaveParam *)(o))->unkA24 = 0;
     ((SdSaveParam *)o)->unkA28 = 0;
     return 0;
 }
@@ -1226,8 +1225,7 @@ void func_0000EF10(void *arg0, s32 arg1) {
 
 extern "C" void func_0000B084(void *, s32, s32);
 
-extern "C" s32 func_0000EF18(void *self, SuTable10 *t)
-{
+extern "C" s32 func_0000EF18(SdPreviewLoader *self, SuTable10 * t) {
     VStr *name;
     void *w;
 
@@ -1235,10 +1233,10 @@ extern "C" s32 func_0000EF18(void *self, SuTable10 *t)
     name = (VStr *) (M2C_FIELD(self, u8 **, 0x1C) + 4);
     name->Assign((const char *) func_00009C9C(t, M2C_FIELD(self, s32 *, 0x10)));
     func_0000BD58(self, 2);
-    w = (void *) (s32)((SuPageCtx *)((SdPreviewLoader *)self)->owner)->jobMgr;
+    w = (void *) (s32)((SuPageCtx *)self->owner)->jobMgr;
     M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (void (*)()) func_0000EFD4, (s32) self, -1, -1, (s32 (*)(s32)) func_0000F0B0);
     func_0000AFC4(w, M2C_FIELD(self, s32 *, 0xC));
-    func_0000B084((void *) (s32)((SuPageCtx *)((SdPreviewLoader *)self)->owner)->jobMgr, M2C_FIELD(self, s32 *, 0xC), 2);
+    func_0000B084((void *) (s32)((SuPageCtx *)self->owner)->jobMgr, M2C_FIELD(self, s32 *, 0xC), 2);
     return 1;
 }
 
@@ -1294,9 +1292,9 @@ extern "C" void func_0000F0B0(s32 a0, s32 a1, s32 a2, s32 a3) {
     } else {
         func_0000BD58(self, 0x10);
     }
-    if (M2C_FIELD(self, void (**)(void *, void *), 0x28) == 0) return;
-    cb = M2C_FIELD(self, void (**)(void *, void *), 0x28);
-    w = M2C_FIELD(M2C_FIELD(self, void **, 4), void **, 0x38);
+    if (((void (*)(void *, void *))((SuVt *)(self))->fn28) == 0) return;
+    cb = ((void (*)(void *, void *))((SuVt *)(self))->fn28);
+    w = ((SuListPage *)(M2C_FIELD(self, void **, 4)))->ctx;
     idx = M2C_FIELD(self, s32 *, 0x10);
     hi = ((paf::PhXmList *)w)->curIndex;
     lo = ((paf::PhXmList *)w)->unk338;
@@ -1308,28 +1306,28 @@ bad:
     func_0000BD58(self, 0x10);
 }
 
-s32 func_0000F198(void *o) {
-    s32 k = ((SdPreviewLoader *)o)->nextIndex;
+s32 func_0000F198(SdPreviewLoader *o) {
+    s32 k = o->nextIndex;
     void *p;
     void *q;
     s32 r;
-    if (k == -1 && ((SdPreviewLoader *)o)->state != 1) {
+    if (k == -1 && o->state != 1) {
         return 0;
     }
     if (k != -1) {
-        ((SdPreviewLoader *)o)->curIndex = k;
-        ((SdPreviewLoader *)o)->nextIndex = -1;
+        o->curIndex = k;
+        o->nextIndex = -1;
     }
-    func_0000E7E0((s32)((SdPreviewLoader *)o)->item);
-    p = ((SdPreviewLoader *)o)->owner;
-    q = (u8 *) (void *)((SdPreviewLoader *)o)->item + 4;
-    ((VStr *) q)->Assign((const char *) func_00009C9C(((SuPageCtx *)p)->table, ((SdPreviewLoader *)o)->curIndex));
+    func_0000E7E0((s32)o->item);
+    p = o->owner;
+    q = (u8 *) (void *)o->item + 4;
+    ((VStr *) q)->Assign((const char *) func_00009C9C(((SuPageCtx *)p)->table, o->curIndex));
     func_0000BD58(o, 2);
-    p = ((SdPreviewLoader *)o)->owner;
+    p = o->owner;
     r = (s32)((SuPageCtx *)p)->jobMgr;
-    ((SdPreviewLoader *)o)->jobId = Job_Start(0, (void (*)()) func_0000EFD4, (s32) o, -1, -1, (s32 (*)(s32)) func_0000F0B0);
-    func_0000AFC4((void *) r, ((SdPreviewLoader *)o)->jobId);
-    func_0000B084(((SuPageCtx *)((SdPreviewLoader *)o)->owner)->jobMgr, ((SdPreviewLoader *)o)->jobId, 3);
+    o->jobId = Job_Start(0, (void (*)()) func_0000EFD4, (s32) o, -1, -1, (s32 (*)(s32)) func_0000F0B0);
+    func_0000AFC4((void *) r, o->jobId);
+    func_0000B084(((SuPageCtx *)o->owner)->jobMgr, o->jobId, 3);
     return 1;
 }
 
@@ -1512,10 +1510,9 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020050);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020068);
 
-void func_0000FA24(s32 arg0, s32 arg1)
-{
-    ((paf::PhWidget *) arg1)->KillTimerCB(0x6F);
-    ((paf::PhWidget *) arg1)->SetTimeout(0x6F, 300.0f, func_0000FEA0, (void *) arg0);
+void func_0000FA24(s32 arg0, paf::PhWidget *arg1) {
+    arg1->KillTimerCB(0x6F);
+    arg1->SetTimeout(0x6F, 300.0f, func_0000FEA0, (void *) arg0);
 }
 
 void func_0000FA7C(s32 arg0, s32 arg1) {
@@ -1564,7 +1561,7 @@ void *func_0000FC80(Class_00020098Ex *o, s32 idx)
 
 extern "C" void *func_0000FCE4(Class_00020098Ex *o) {
     VList::iterator it = o->list.begin();
-    void *w = M2C_FIELD(M2C_FIELD(o, void **, 0x38), void **, 0x38);
+    void *w = ((SuListPage *)(((SuListPage *)(o))->ctx))->ctx;
     s32 idx = ((paf::PhXmList *)w)->itemCount != 0 ? ((paf::PhXmList *)w)->curIndex : -1;
     s32 n = idx - ((SdJobView *) *it)->unk10;
     it.advance(n);

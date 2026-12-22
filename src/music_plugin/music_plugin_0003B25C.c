@@ -6,25 +6,25 @@
 
 #if FW_VERSION == 100
 Class_0005F600::~Class_0005F600() {
-    if (M2C_FIELD(this, char **, 0x5C)) {
-        delete[] M2C_FIELD(this, char **, 0x5C);
-        M2C_FIELD(this, char **, 0x5C) = 0;
+    if (this->buf5C) {
+        delete[] this->buf5C;
+        this->buf5C = 0;
     }
-    if (M2C_FIELD(this, char **, 0x68)) {
-        delete[] M2C_FIELD(this, char **, 0x68);
-        M2C_FIELD(this, char **, 0x68) = 0;
+    if (this->buf68) {
+        delete[] this->buf68;
+        this->buf68 = 0;
     }
-    if (M2C_FIELD(this, char **, 0x74)) {
-        delete[] M2C_FIELD(this, char **, 0x74);
-        M2C_FIELD(this, char **, 0x74) = 0;
+    if (this->buf74) {
+        delete[] this->buf74;
+        this->buf74 = 0;
     }
-    if (M2C_FIELD(this, char **, 0x80)) {
-        delete[] M2C_FIELD(this, char **, 0x80);
-        M2C_FIELD(this, char **, 0x80) = 0;
+    if (this->buf80) {
+        delete[] this->buf80;
+        this->buf80 = 0;
     }
-    if (M2C_FIELD(this, char **, 0x8C)) {
-        delete[] M2C_FIELD(this, char **, 0x8C);
-        M2C_FIELD(this, char **, 0x8C) = 0;
+    if (this->buf8C) {
+        delete[] this->buf8C;
+        this->buf8C = 0;
     }
 }
 #endif

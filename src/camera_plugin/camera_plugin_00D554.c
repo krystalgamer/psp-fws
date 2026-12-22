@@ -598,14 +598,14 @@ Class_00023D78::~Class_00023D78() {
 #if FW_VERSION >= 350 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", _ZN14Class_00023D78D1Ev);
 
-void _ZN14Class_00023D78D0Ev(void *arg0) {
+void _ZN14Class_00023D78D0Ev(CamObj *arg0) {
     s32 temp_v1;
 
-    temp_v1 = ((CamObj *)arg0)->unk4;
-    ((CamObj *)arg0)->vtable = &D_00023D78;
+    temp_v1 = arg0->unk4;
+    arg0->vtable = &D_00023D78;
     if (temp_v1 != 0) {
         operator delete[]((void *) (temp_v1));
-        ((CamObj *)arg0)->unk4 = 0;
+        arg0->unk4 = 0;
     }
     operator delete((void *) ((s32 **) arg0));
 }
@@ -817,24 +817,24 @@ Class_00023EB0_5::~Class_00023EB0_5() {
 #endif
 
 #if FW_VERSION == 351
-void func_00017E7C_v351(void *arg0, s32 arg1, s32 arg2) {
-    ((CamObj *)arg0)->unk4 = arg1;
-    ((CamObj *)arg0)->unk8 = arg2;
+void func_00017E7C_v351(CamObj *arg0, s32 arg1, s32 arg2) {
+    arg0->unk4 = arg1;
+    arg0->unk8 = arg2;
 }
 #endif
 
 #if FW_VERSION == 350
-void func_00017E7C_v350(void *arg0, s32 arg1, s32 arg2) {
-    ((CamObj *)arg0)->unk4 = arg1;
-    ((CamObj *)arg0)->unk8 = arg2;
+void func_00017E7C_v350(CamObj *arg0, s32 arg1, s32 arg2) {
+    arg0->unk4 = arg1;
+    arg0->unk8 = arg2;
 }
 #endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
-void func_00017FB4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    ((CamObj *)arg0)->unk4 = arg1;
-    ((CamObj *)arg0)->unk8 = arg2;
-    ((CamObj *)arg0)->unkC = arg3;
+void func_00017FB4(CamObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    arg0->unk4 = arg1;
+    arg0->unk8 = arg2;
+    arg0->unkC = arg3;
 }
 #endif
 
@@ -969,16 +969,16 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00019E40);
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00019ED8);
 
-u8 func_00019F28(void *arg0) {
-    return ((CamObj *)arg0)->u11;
+u8 func_00019F28(CamObj *arg0) {
+    return arg0->u11;
 }
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00019F30);
 #endif
 
 #if FW_VERSION >= 340 && FW_VERSION < 352
-s32 func_00019F3C(void *arg0) {
-    return ((CamObj *)arg0)->u10 ^ 1;
+s32 func_00019F3C(CamObj *arg0) {
+    return arg0->u10 ^ 1;
 }
 #endif
 
@@ -988,8 +988,8 @@ INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023FC0);
 #endif
 
 #if FW_VERSION == 330
-s32 func_00019F3C(void *arg0) {
-    return ((CamObj *)arg0)->u10 ^ 1;
+s32 func_00019F3C(CamObj *arg0) {
+    return arg0->u10 ^ 1;
 }
 #endif
 
@@ -1478,10 +1478,10 @@ INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00022C20);
 Class_00022C20_6::~Class_00022C20_6() {
 }
 
-void func_00018280(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    ((CamObj *)arg0)->unk4 = arg1;
-    ((CamObj *)arg0)->unk8 = arg2;
-    ((CamObj *)arg0)->unkC = arg3;
+void func_00018280(CamObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    arg0->unk4 = arg1;
+    arg0->unk8 = arg2;
+    arg0->unkC = arg3;
 }
 
 void func_00018290(void) {

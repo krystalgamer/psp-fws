@@ -122,7 +122,7 @@ void func_00011BDC(void *self, paf::PhWidget *w, s32 a3) {
     e.unk4 = ((SuVec *)arr)->count + 0x12C;
     e.unk10 = a3;
     func_00012000(arr, &e);
-    w->SetInterval(e.unk4, 16.0f, func_00011CB0, M2C_FIELD(self, void **, 0x38));
+    w->SetInterval(e.unk4, 16.0f, func_00011CB0, ((SuListPage *)(self))->ctx);
 }
 extern const u32 D_0001F9EC[3] = {0, 0, 0};
 #else
@@ -162,10 +162,9 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_00025160);
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100
-void func_00009FF4(void *arg0, s32 arg1)
-{
+void func_00009FF4(void * arg0, paf::PhWidget *arg1) {
     Vec20 *v = (Vec20 *) ((u8 *) arg0 + 0x24);
-    ((paf::PhWidget *) arg1)->KillTimerCB(v->back().unk4);
+    arg1->KillTimerCB(v->back().unk4);
     func_0000A428(v);
     M2C_FIELD(arg0, u8 *, 0x20) = 0;
 }
@@ -284,7 +283,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000A190);
 void func_0000A1BC(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
         func_0000A46C((u8 *) arg0 + 4, &arg1);
-        M2C_FIELD(*(void ***) arg0, void (**)(void *), 0x10)(arg0);
+        ((void (*)(void *))((SuVt *)(*(void ***) arg0))->fn10)(arg0);
     }
 }
 #else
@@ -330,10 +329,10 @@ SuMem_00012A0C::~SuMem_00012A0C() {
 #endif
 
 #if FW_VERSION < 282
-void func_0000A2E0(void *arg0) {
-    ((SuVec *)arg0)->data = 0;
-    ((SuVec *)arg0)->count = 0;
-    ((SuVec *)arg0)->capacity = 0;
+void func_0000A2E0(SuVec *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
 }
 #else
 void func_00011F5C(struct Unk_func_00011F5C_0 *arg0) {
@@ -549,10 +548,10 @@ Class_00025138::~Class_00025138() {
 }
 
 #if FW_VERSION < 250
-void func_0000A8E8(void *arg0) {
-    ((SuVec *)arg0)->data = 0;
-    ((SuVec *)arg0)->count = 0;
-    ((SuVec *)arg0)->capacity = 0;
+void func_0000A8E8(SuVec *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
 }
@@ -799,8 +798,8 @@ void func_0000ADC4(void *o, void (*fn)(void *, void *), void *a, void *b) {
     if (func_0000ABD8(o) != 0) {
         return;
     }
-    if (M2C_FIELD(M2C_FIELD(o, u8 **, 4), u8 *, 0x51) == 0) {
-        M2C_FIELD(M2C_FIELD(o, u8 **, 4), u8 *, 0x51) = 1;
+    if (((SuPageCtx *)(M2C_FIELD(o, u8 **, 4)))->unk51 == 0) {
+        ((SuPageCtx *)(M2C_FIELD(o, u8 **, 4)))->unk51 = 1;
     }
     InputDevice_PspPad_Lock();
     if (last < 0) {
@@ -1927,16 +1926,16 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN14Class_000252B8D1Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN14Class_000252B8D0Ev);
 
-void func_000157FC(s32 arg0) {
-    sce_paf_private_memset(arg0 + 0xA20, 0, 0x10);
+void func_000157FC(SdSaveParam *arg0) {
+    sce_paf_private_memset(((u8 *)arg0) + 0xA20, 0, 0x10);
     func_00015834(arg0);
 }
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 271
-void func_000157FC(s32 arg0) {
-    ((SdSaveParam *)arg0)->unkA34 = 0;
-    sce_paf_private_memset(arg0 + 0xA20, 0, 0x10);
+void func_000157FC(SdSaveParam *arg0) {
+    arg0->unkA34 = 0;
+    sce_paf_private_memset(((u8 *)arg0) + 0xA20, 0, 0x10);
     func_00015834(arg0);
 }
 #endif
@@ -1958,13 +1957,13 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0001598C);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 271
-void func_0000E454(void *arg0) {
+void func_0000E454(SdSaveParam *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((SdSaveParam *)arg0)->unkA34;
+    temp_v0 = arg0->unkA34;
     if (temp_v0 != 0) {
         func_00019DE0(temp_v0);
-        ((SdSaveParam *)arg0)->unkA34 = 0;
+        arg0->unkA34 = 0;
     }
 }
 #endif
@@ -1997,11 +1996,11 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000159B8);
 void func_0000E618(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0xA20);
+    temp_v0 = ((SdSaveParam *)(arg0))->unkA20;
     if (temp_v0 != 0) {
         operator delete[]((void *) (temp_v0));
-        M2C_FIELD(arg0, s32 *, 0xA20) = 0;
-        M2C_FIELD(arg0, s32 *, 0xA24) = 0;
+        ((SdSaveParam *)(arg0))->unkA20 = 0;
+        ((SdSaveParam *)(arg0))->unkA24 = 0;
         ((SdSaveParam *)arg0)->unkA28 = 0;
     }
 }

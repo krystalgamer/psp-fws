@@ -2296,7 +2296,7 @@ void func_00081540(void **arg0, s32 arg1) {
 }
 
 void func_0008156C(s32 arg0, struct Unk_func_0008156C_1 *arg1) {
-    M2C_FIELD(arg1, void (**)(void **, s32), 0xC) = func_00081540;
+    ((NfVt *)(arg1))->fn0C = func_00081540;
     arg1->unk4 = &func_00080E80;
     arg1->unk8 = &func_00080EFC;
     arg1->unk0 = arg0;
@@ -3268,7 +3268,7 @@ s32 sceHVNetfront_Module_25AEB6E8(void *arg0, s32 *arg1) {
     s32 var_v1;
 
     var_v1 = 0;
-    temp_v0 = M2C_FIELD(M2C_FIELD(arg1, void **, 8), s32 *, 4);
+    temp_v0 = ((NfWwwObj *)((void *)((NfWwwObj *)(arg1))->unk08))->unk04;
     if (temp_v0 != 0) {
         var_v1 = func_0008952C(arg0, temp_v0, arg1);
     }
@@ -3282,7 +3282,7 @@ s32 func_000896A8(void *arg0, s32 *arg1) {
     s32 var_v1;
 
     var_v1 = 0;
-    temp_v0 = M2C_FIELD(M2C_FIELD(arg1, void **, 8), s32 *, 8);
+    temp_v0 = ((NfWwwObj *)((void *)((NfWwwObj *)(arg1))->unk08))->unk08;
     if (temp_v0 != 0) {
         var_v1 = func_0008952C(arg0, temp_v0, arg1);
     }
@@ -3294,7 +3294,7 @@ s32 sceHVNetfront_Module_882E0127(void *arg0, s32 *arg1) {
     s32 var_v1;
 
     var_v1 = 0;
-    temp_v0 = M2C_FIELD(M2C_FIELD(arg1, void **, 8), s32 *, 0xC);
+    temp_v0 = ((NfWwwObj *)((void *)((NfWwwObj *)(arg1))->unk08))->unk0C;
     if (temp_v0 != 0) {
         var_v1 = func_0008952C(arg0, temp_v0, arg1);
     }

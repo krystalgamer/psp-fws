@@ -251,12 +251,12 @@ s32 func_0000A0A8(void) {
     return D_00013184;
 }
 
-void func_0000A0B4(void *arg0) {
+void func_0000A0B4(NcWidget *arg0) {
     func_00005C24(0);
     func_00002C90(0);
     func_00000490();
     vsh::BusyIcon_Inc();
-    D_00013188 = (s32)((NcWidget *)arg0)->sub1D0;
+    D_00013188 = (s32)arg0->sub1D0;
     func_000011F0(D_00013184, &D_00013188, (s32) &func_0000A118);
 }
 #endif

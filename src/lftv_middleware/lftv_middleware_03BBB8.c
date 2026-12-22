@@ -24,58 +24,58 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_03BBB8", func_0003BE50);
 INCLUDE_ASM("nonmatchings/lftv_middleware_03BBB8", func_0003BF14);
 
 #if FW_VERSION < 271
-void func_0003C01C(void *arg0) {
+void func_0003C01C(LftvMwStream *arg0) {
     s32 temp_v0;
 
-    ((LftvMwStream *)arg0)->unk00 = 0;
-    ((LftvMwStream *)arg0)->unk04 = 0;
-    ((LftvMwStream *)arg0)->unk08 = 0;
-    ((LftvMwStream *)arg0)->unk0C = 0;
-    ((LftvMwStream *)arg0)->unk10 = 0;
-    ((LftvMwStream *)arg0)->unk14 = 0;
-    ((LftvMwStream *)arg0)->unk18 = 0;
-    ((LftvMwStream *)arg0)->unk1C = 0;
-    ((LftvMwStream *)arg0)->unk20 = 0;
-    ((LftvMwStream *)arg0)->unk24 = 0;
-    ((LftvMwStream *)arg0)->unk28 = 0;
-    ((LftvMwStream *)arg0)->unk2C = 0;
-    ((LftvMwStream *)arg0)->unk30 = 0;
-    ((LftvMwStream *)arg0)->unk34 = 0;
-    ((LftvMwStream *)arg0)->unk38 = 0;
-    ((LftvMwStream *)arg0)->unk3C = 0;
-    ((LftvMwStream *)arg0)->unk50 = 0;
+    arg0->unk00 = 0;
+    arg0->unk04 = 0;
+    arg0->unk08 = 0;
+    arg0->unk0C = 0;
+    arg0->unk10 = 0;
+    arg0->unk14 = 0;
+    arg0->unk18 = 0;
+    arg0->unk1C = 0;
+    arg0->unk20 = 0;
+    arg0->unk24 = 0;
+    arg0->unk28 = 0;
+    arg0->unk2C = 0;
+    arg0->unk30 = 0;
+    arg0->unk34 = 0;
+    arg0->unk38 = 0;
+    arg0->unk3C = 0;
+    arg0->unk50 = 0;
     temp_v0 = ((s32) operator new((unsigned int) (0x414)));
     func_0004A268(temp_v0);
-    *(&((LftvMwStream *)arg0)->unk3C) = temp_v0;
+    *(&arg0->unk3C) = temp_v0;
     D_000852FC += 1;
 }
 #endif
 
 #if FW_VERSION >= 271 && FW_VERSION < 303
-void func_0003C01C(void *arg0) {
+void func_0003C01C(LftvMwStream *arg0) {
     s32 temp_v0;
 
-    ((LftvMwStream *)arg0)->unk00 = 0;
-    ((LftvMwStream *)arg0)->unk04 = 0;
-    ((LftvMwStream *)arg0)->unk08 = 0;
-    ((LftvMwStream *)arg0)->unk0C = 0;
-    ((LftvMwStream *)arg0)->unk10 = 0;
-    ((LftvMwStream *)arg0)->unk14 = 0;
-    ((LftvMwStream *)arg0)->unk18 = 0;
-    ((LftvMwStream *)arg0)->unk1C = 0;
-    ((LftvMwStream *)arg0)->unk20 = 0;
-    ((LftvMwStream *)arg0)->unk24 = 0;
-    ((LftvMwStream *)arg0)->unk28 = 0;
-    ((LftvMwStream *)arg0)->unk2C = 0;
-    ((LftvMwStream *)arg0)->unk30 = 0;
-    ((LftvMwStream *)arg0)->unk34 = 0;
-    ((LftvMwStream *)arg0)->unk38 = 0;
-    ((LftvMwStream *)arg0)->unk3C = 0;
-    ((LftvMwStream *)arg0)->unk50 = 0;
-    ((LftvMwStream *)arg0)->unk54 = 0;
+    arg0->unk00 = 0;
+    arg0->unk04 = 0;
+    arg0->unk08 = 0;
+    arg0->unk0C = 0;
+    arg0->unk10 = 0;
+    arg0->unk14 = 0;
+    arg0->unk18 = 0;
+    arg0->unk1C = 0;
+    arg0->unk20 = 0;
+    arg0->unk24 = 0;
+    arg0->unk28 = 0;
+    arg0->unk2C = 0;
+    arg0->unk30 = 0;
+    arg0->unk34 = 0;
+    arg0->unk38 = 0;
+    arg0->unk3C = 0;
+    arg0->unk50 = 0;
+    arg0->unk54 = 0;
     temp_v0 = ((s32) operator new((unsigned int) (0x414)));
     func_0004A268(temp_v0);
-    *(&((LftvMwStream *)arg0)->unk3C) = temp_v0;
+    *(&arg0->unk3C) = temp_v0;
     D_00057470 += 1;
 }
 #endif
@@ -85,30 +85,30 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_03BBB8", func_0003C01C);
 #endif
 
 #if FW_VERSION == 303
-void func_0003C01C(void *arg0) {
+void func_0003C01C(LftvMwStream *arg0) {
     s32 temp_v0;
 
-    ((LftvMwStream *)arg0)->unk00 = 0;
-    ((LftvMwStream *)arg0)->unk04 = 0;
-    ((LftvMwStream *)arg0)->unk08 = 0;
-    ((LftvMwStream *)arg0)->unk0C = 0;
-    ((LftvMwStream *)arg0)->unk10 = 0;
-    ((LftvMwStream *)arg0)->unk14 = 0;
-    ((LftvMwStream *)arg0)->unk18 = 0;
-    ((LftvMwStream *)arg0)->unk1C = 0;
-    ((LftvMwStream *)arg0)->unk20 = 0;
-    ((LftvMwStream *)arg0)->unk24 = 0;
-    ((LftvMwStream *)arg0)->unk28 = 0;
-    ((LftvMwStream *)arg0)->unk2C = 0;
-    ((LftvMwStream *)arg0)->unk30 = 0;
-    ((LftvMwStream *)arg0)->unk34 = 0;
-    ((LftvMwStream *)arg0)->unk38 = 0;
-    ((LftvMwStream *)arg0)->unk3C = 0;
-    ((LftvMwStream *)arg0)->unk50 = 0;
-    ((LftvMwStream *)arg0)->unk54 = 0;
+    arg0->unk00 = 0;
+    arg0->unk04 = 0;
+    arg0->unk08 = 0;
+    arg0->unk0C = 0;
+    arg0->unk10 = 0;
+    arg0->unk14 = 0;
+    arg0->unk18 = 0;
+    arg0->unk1C = 0;
+    arg0->unk20 = 0;
+    arg0->unk24 = 0;
+    arg0->unk28 = 0;
+    arg0->unk2C = 0;
+    arg0->unk30 = 0;
+    arg0->unk34 = 0;
+    arg0->unk38 = 0;
+    arg0->unk3C = 0;
+    arg0->unk50 = 0;
+    arg0->unk54 = 0;
     temp_v0 = ((s32) operator new((unsigned int) (0x414)));
     func_0004A268(temp_v0);
-    *(&((LftvMwStream *)arg0)->unk3C) = temp_v0;
+    *(&arg0->unk3C) = temp_v0;
     D_0005C5FC += 1;
 }
 #endif

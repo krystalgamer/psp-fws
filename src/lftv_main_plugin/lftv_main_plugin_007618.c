@@ -813,8 +813,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_00007FE8);
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0000AF8C);
 #endif
 
-void func_0000B0A8(s32 arg0, void *arg1) {
-    if ((((u32) ((LftvMainObj *)arg1)->unk08 >> 8) & 0x80) || (D_0005F110 == 0)) {
+void func_0000B0A8(s32 arg0, LftvMainObj *arg1) {
+    if ((((u32) arg1->unk08 >> 8) & 0x80) || (D_0005F110 == 0)) {
 
     } else {
         func_0002CFF8(D_0005F110);
@@ -1248,8 +1248,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0000CC3C);
 #endif
 
 #if FW_VERSION < 270
-void func_00009824(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_0000992C), (void*) (arg2));
+void func_00009824(paf::PhHandler *arg0, s32 arg1, s32 arg2) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_0000992C), (void*) (arg2));
     if (D_00048960 == NULL) {
 
     } else {
@@ -1267,9 +1267,9 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_00009A2C);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_00009AD4);
 
-void func_00009D9C(s32 arg0, void *arg1) {
-    if (!(((u32) ((LftvMainObj *)arg1)->unk08 >> 8) & 0x80) && (D_00048960 != NULL)) {
-        func_0000A0BC((s32) D_00048960, ((LftvMainObj *)arg1)->unk0C);
+void func_00009D9C(s32 arg0, LftvMainObj *arg1) {
+    if (!(((u32) arg1->unk08 >> 8) & 0x80) && (D_00048960 != NULL)) {
+        func_0000A0BC((s32) D_00048960, arg1->unk0C);
         ((LftvMainFlags *)D_00048960)->unk1C = 1;
     }
 }
@@ -1843,8 +1843,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0000F1E4);
 #if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0000F35C);
 #else
-void func_0000F35C(s32 arg0, void *arg1) {
-    if (((u32) ((LftvMainObj *)arg1)->unk08 >> 8) & 0x80) {
+void func_0000F35C(s32 arg0, LftvMainObj *arg1) {
+    if (((u32) arg1->unk08 >> 8) & 0x80) {
 
     } else {
         func_0000C4C8(0);
@@ -2146,8 +2146,8 @@ void func_000106D8(s32 arg0) {
     }
 }
 
-void func_00010710(s32 arg0, void *arg1) {
-    if ((((u32) ((LftvMainObj *)arg1)->unk08 >> 8) & 0x80) || (D_0005F7B0 == 0)) {
+void func_00010710(s32 arg0, LftvMainObj *arg1) {
+    if ((((u32) arg1->unk08 >> 8) & 0x80) || (D_0005F7B0 == 0)) {
 
     } else {
         func_0002CFF8(D_0005F7B0);
@@ -3009,8 +3009,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_000142A0);
 #endif
 
 #if FW_VERSION < 350
-void func_000143C8(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0001459C), (void*) (arg2));
+void func_000143C8(paf::PhHandler *arg0, s32 arg1, s32 arg2) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0001459C), (void*) (arg2));
     if (D_0005F7C8 != NULL) {
         func_0002D1AC((s32) D_0005F7C8, arg0);
         D_0005F7C8->pad0[0x1C] = 1;
@@ -3205,10 +3205,10 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0000F728);
 #endif
 
 #if FW_VERSION < 270
-void func_0000F7B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void func_0000F7B0(LftvMainObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     func_0002CC00(arg0, arg1, arg2, arg3 & 0xFF, arg4);
-    ((LftvMainObj *)arg0)->unk00 = (s32)&D_00059118;
-    ((LftvMainObj *)arg0)->unk1C = 1;
+    arg0->unk00 = (s32)&D_00059118;
+    arg0->unk1C = 1;
 }
 
 Class_00059118::~Class_00059118() {
@@ -3518,7 +3518,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_000176E8);
 #if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_00017788);
 #else
-void func_00017788(s32 arg0) {
+void func_00017788(paf::PhWidget *arg0) {
     void **temp_v0;
 
     if (D_0005F7D4 == NULL) {
@@ -3526,7 +3526,7 @@ void func_00017788(s32 arg0) {
     } else {
         func_0002D1AC((s32) D_0005F7D4, arg0);
     }
-    temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) ((M2C_UNK*) ("lftv_page190_group000_text000")), 0));
+    temp_v0 = ((void **) arg0->paf::PhWidget::FindChild((char const*) ((M2C_UNK*) ("lftv_page190_group000_text000")), 0));
     if (temp_v0 != NULL) {
         (*(LftvMainVt **)temp_v0)->fn70(temp_v0, 0xF, 0x20);
     }
@@ -3536,10 +3536,10 @@ void func_00017788(s32 arg0) {
 #if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_00017818);
 #else
-void func_00017818(s32 arg0, void *arg1) {
+void func_00017818(s32 arg0, LftvMainObj *arg1) {
     Unk_D_0005F114 *temp_s0;
 
-    if (!(((u32) ((LftvMainObj *)arg1)->unk08 >> 8) & 0x80)) {
+    if (!(((u32) arg1->unk08 >> 8) & 0x80)) {
         temp_s0 = D_0005F114;
         if (temp_s0 != NULL) {
             func_0002CF90((s32) temp_s0);
@@ -3581,12 +3581,12 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_00011FC4);
 #endif
 
 #if FW_VERSION == 250
-void func_00011088(s32 arg0, void *arg1) {
-    if (!(((u32) ((LftvMainObj *)arg1)->unk08 >> 8) & 0x80)) {
+void func_00011088(s32 arg0, LftvMainObj *arg1) {
+    if (!(((u32) arg1->unk08 >> 8) & 0x80)) {
         if (D_0005F7D4 == NULL) {
 
         } else {
-            func_00017F50((s32) D_0005F7D4, ((LftvMainObj *)arg1)->unk0C);
+            func_00017F50((s32) D_0005F7D4, arg1->unk0C);
         }
     }
 }
@@ -3922,8 +3922,8 @@ INCLUDE_RODATA("nonmatchings/lftv_main_plugin_007618", D_000598F0);
 #if FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0001215C);
 
-void func_000121B8(s32 arg0, void *arg1) {
-    if (!(((u32) ((LftvMainObj *)arg1)->unk08 >> 8) & 0x80)) {
+void func_000121B8(s32 arg0, LftvMainObj *arg1) {
+    if (!(((u32) arg1->unk08 >> 8) & 0x80)) {
         if (D_0005F7D8 != 0) {
             if (((LftvMainFlags *)D_0005F7D8)->unk28 != 0) {
                 vsh::BusyIcon_Inc();
@@ -4107,8 +4107,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0001892C);
 #endif
 
 #if FW_VERSION < 270
-void func_0001303C(s32 arg0, void *arg1) {
-    if ((D_00049024 != NULL) && !(((u32) ((LftvMainObj *)arg1)->unk08 >> 8) & 0x80)) {
+void func_0001303C(s32 arg0, LftvMainObj *arg1) {
+    if ((D_00049024 != NULL) && !(((u32) arg1->unk08 >> 8) & 0x80)) {
         vsh::BusyIcon_Inc();
         InputDevice_PspPad_Lock();
         { s32 _j = Job_Start(0, &func_00013764, 0, -1, -1, &func_00013860); ((LftvMainObj *)D_00049024)->unk28 = _j; }
@@ -4618,7 +4618,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_00015364);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_000153F0);
 
-void func_00015450(s32 arg0) {
+void func_00015450(paf::PhWidget *arg0) {
     void **temp_v0;
 
     if (D_00049030 == 0) {
@@ -4626,16 +4626,16 @@ void func_00015450(s32 arg0) {
     } else {
         func_0002D1AC(D_00049030, arg0);
     }
-    temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) ((M2C_UNK*) ("lftv_page195_group000_text000")), 0));
+    temp_v0 = ((void **) arg0->paf::PhWidget::FindChild((char const*) ((M2C_UNK*) ("lftv_page195_group000_text000")), 0));
     if (temp_v0 != NULL) {
         (*(LftvMainVt **)temp_v0)->fn70(temp_v0, 0xF, 0x20);
     }
 }
 
-void func_000154C8(s32 arg0, void *arg1) {
+void func_000154C8(s32 arg0, LftvMainObj *arg1) {
     Unk_D_0005F114 *temp_s0;
 
-    if (!(((u32) ((LftvMainObj *)arg1)->unk08 >> 8) & 0x80)) {
+    if (!(((u32) arg1->unk08 >> 8) & 0x80)) {
         temp_s0 = D_0005F114;
         if (temp_s0 != NULL) {
             func_0002CF90((s32) temp_s0);
@@ -4771,8 +4771,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0001A5B0);
 #if FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_000169A0);
 
-s32 func_00016AB8(void *arg0) {
-    return ((LftvMainObj *)arg0)->unk1D4;
+s32 func_00016AB8(LftvMainObj *arg0) {
+    return arg0->unk1D4;
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_00016AC0);
@@ -4783,8 +4783,8 @@ INCLUDE_RODATA("nonmatchings/lftv_main_plugin_007618", D_00043118);
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_007618", D_00043158);
 
 
-s32 func_00016B14(void *arg0, s32 arg1) {
-    ((LftvMainObj *)arg0)->unk1EC = arg1;
+s32 func_00016B14(LftvMainObj *arg0, s32 arg1) {
+    arg0->unk1EC = arg1;
     return 0;
 }
 
@@ -4873,8 +4873,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_00016D8C);
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0001CCB4);
 #endif
 
-void func_0001CD50(s32 arg0, void *arg1) {
-    if ((((u32) ((LftvMainObj *)arg1)->unk08 >> 8) & 0x80) || (D_0005F82C == NULL)) {
+void func_0001CD50(s32 arg0, LftvMainObj *arg1) {
+    if ((((u32) arg1->unk08 >> 8) & 0x80) || (D_0005F82C == NULL)) {
 
     } else {
         func_0002CFF8((s32) D_0005F82C);
@@ -4902,11 +4902,11 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0001CDD8);
 #endif
 
 #if FW_VERSION < 282
-void func_0001D0B0(s32 arg0, s32 arg1, s32 arg2, u32 arg3) {
+void func_0001D0B0(paf::PhHandler *arg0, s32 arg1, s32 arg2, u32 arg3) {
     s32 temp_s0;
     s32 temp_v0;
 
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x3E9);
+    arg0->paf::PhHandler::KillTimerCB(0x3E9);
     if (D_0005F82C == NULL) {
 
     } else {
@@ -5140,10 +5140,10 @@ void func_0001E400(s32 arg0) {
     }
 }
 
-void func_0001E438(s32 arg0, void *arg1) {
+void func_0001E438(s32 arg0, LftvMainObj *arg1) {
     Unk_D_0005F114 *temp_s0;
 
-    if (!(((u32) ((LftvMainObj *)arg1)->unk08 >> 8) & 0x80)) {
+    if (!(((u32) arg1->unk08 >> 8) & 0x80)) {
         temp_s0 = D_0005F114;
         if (temp_s0 != NULL) {
             func_0002CF90((s32) temp_s0);
@@ -5183,12 +5183,12 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0001E4C8);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0001E5A8);
 
-void func_0001E6F4(s32 arg0, void *arg1) {
-    if (!(((u32) ((LftvMainObj *)arg1)->unk08 >> 8) & 0x80)) {
+void func_0001E6F4(s32 arg0, LftvMainObj *arg1) {
+    if (!(((u32) arg1->unk08 >> 8) & 0x80)) {
         if (D_0005F834 == 0) {
 
         } else {
-            func_0001EA94(D_0005F834, ((LftvMainObj *)arg1)->unk0C);
+            func_0001EA94(D_0005F834, arg1->unk0C);
         }
     }
 }
@@ -5298,8 +5298,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0001EE18);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0001EEA8);
 
-void func_0001EF08(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_0001F03C), (void*) (arg2));
+void func_0001EF08(paf::PhHandler *arg0, s32 arg1, s32 arg2) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_0001F03C), (void*) (arg2));
     if (D_0005F838 == 0) {
 
     } else {
@@ -5347,12 +5347,12 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_000192A8);
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0001F224);
 #endif
 
-void func_0001F32C(s32 arg0, void *arg1) {
-    if (!(((u32) ((LftvMainObj *)arg1)->unk08 >> 8) & 0x80)) {
+void func_0001F32C(s32 arg0, LftvMainObj *arg1) {
+    if (!(((u32) arg1->unk08 >> 8) & 0x80)) {
         if (D_0005F838 == 0) {
 
         } else {
-            func_0001F84C(D_0005F838, ((LftvMainObj *)arg1)->unk0C);
+            func_0001F84C(D_0005F838, arg1->unk0C);
         }
     }
 }
@@ -5600,7 +5600,7 @@ void func_00020C9C(s32 arg0, void *arg1) {
 #endif
 
 #if FW_VERSION < 350
-void func_00020D64(s32 arg0, s32 arg1, s32 arg2) {
+void func_00020D64(paf::PhHandler *arg0, s32 arg1, s32 arg2) {
     if (D_0005F840 != 0) {
         func_0002D1AC(D_0005F840, arg0);
         ((LftvMainFlags *)D_0005F840)->unk24 = 0;
@@ -5608,8 +5608,8 @@ void func_00020D64(s32 arg0, s32 arg1, s32 arg2) {
     if (((LftvMainVt *)func_0003896C(1))->fn7C() != 2) {
         Job_Start(0, (s32 *) func_00020C14, 0, -1, -1, &func_00020C1C);
     } else {
-        ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_000213A0), (void*) (arg2));
-        ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80005, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_00020C9C), (void*) (0));
+        arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_000213A0), (void*) (arg2));
+        arg0->paf::PhHandler::SetCallBack(0x80005, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_00020C9C), (void*) (0));
         ((LftvMainFlags *)D_0005F840)->unk24 = 1;
     }
 }
@@ -5648,8 +5648,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0001AD28);
 #endif
 
 #if FW_VERSION < 270
-void func_0001AD84(s32 arg0, void *arg1) {
-    if (!(((u32) ((LftvMainObj *)arg1)->unk08 >> 8) & 0x80)) {
+void func_0001AD84(s32 arg0, LftvMainObj *arg1) {
+    if (!(((u32) arg1->unk08 >> 8) & 0x80)) {
         if (D_0005F840 != 0) {
             if (((LftvMainFlags *)D_0005F840)->unk24 != 0) {
                 vsh::BusyIcon_Inc();
@@ -5786,8 +5786,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0001BAEC);
 #endif
 
 #if FW_VERSION < 270
-void func_0001BC48(s32 arg0, void *arg1) {
-    if ((D_00049090 != NULL) && !(((u32) ((LftvMainObj *)arg1)->unk08 >> 8) & 0x80)) {
+void func_0001BC48(s32 arg0, LftvMainObj *arg1) {
+    if ((D_00049090 != NULL) && !(((u32) arg1->unk08 >> 8) & 0x80)) {
         vsh::BusyIcon_Inc();
         InputDevice_PspPad_Lock();
         { s32 _j = Job_Start(0, &func_0001C1E8, 0, -1, -1, &func_0001C2E4); ((LftvMainObj *)D_00049090)->unk28 = _j; }

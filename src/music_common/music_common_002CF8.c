@@ -111,8 +111,8 @@ void func_000035F0(s32 **arg0) {
 #endif
 
 #if FW_VERSION >= 350
-u8 music_common_4C27C0B8(void *arg0) {
-    return ((MusicFlags *)arg0)->unk08;
+u8 music_common_4C27C0B8(MusicFlags *arg0) {
+    return arg0->unk08;
 }
 
 s32 music_common_9D08BEA6(void *arg0) {

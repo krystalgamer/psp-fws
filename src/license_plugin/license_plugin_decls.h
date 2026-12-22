@@ -4,6 +4,11 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct LicenseListNode {
+    M2C_UNK *next;
+    M2C_UNK *prev;
+} LicenseListNode;
+
 typedef struct LicPageMgr { s32 unk0; s32 view; } LicPageMgr;
 
 

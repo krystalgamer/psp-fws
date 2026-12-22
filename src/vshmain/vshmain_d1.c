@@ -12,10 +12,10 @@ template <> void paf::MiconRCPtr<Mp_00009514>::AddRef();
 template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p);
 
 #if FW_VERSION == 100
-void func_0001E734(s32 arg0) {
+void func_0001E734(paf::PhHandler *arg0) {
     void **temp_v0;
 
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00010174), (void*) (0));
+    arg0->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00010174), (void*) (0));
     if (((VshMainObj *)D_0003089C)->unk60 == 0) {
 
     } else {

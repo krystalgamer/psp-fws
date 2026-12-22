@@ -14,10 +14,10 @@ extern "C" void func_0000932C(void *o) {
     void **v;
     void *pg;
     if (o == 0) return;
-    func_00010260(M2C_FIELD(o, void **, 0x2C));
+    func_00010260(((SuPageCtx *)(o))->unk2C);
     func_00010104(2, 0);
     v = (void **)((SuPageCtx *)o)->host;
-    M2C_FIELD(*v, void (**)(void **), 0x1C)(v);
+    ((void (*)(void **))((SuVt *)(*v))->fn1C)(v);
     func_000111EC(M2C_FIELD(o, s32 *, 0x1C));
     v = (void **)((SuPageCtx *)o)->host;
     ((SuHost *)v)->GetView24()->PageActivate(D_000223B4);
@@ -57,20 +57,20 @@ s32 func_0000ABCC(s32 arg0) {
     return var_v0;
 }
 
-s32 func_00009574(void *a0) {
+s32 func_00009574(SdSaveParam *a0) {
     s32 r;
     M2C_FIELD(a0, s32 *, 0x10) = 2;
     r = func_0000F4BC(a0);
     if (r < 0) {
-        s32 t = ((SdSaveParam *)a0)->unkA34;
+        s32 t = a0->unkA34;
         if (t != 0) {
             func_0001646C(t);
-            ((SdSaveParam *)a0)->unkA34 = 0;
+            a0->unkA34 = 0;
         }
         return r;
     }
-    func_0001646C(((SdSaveParam *)a0)->unkA34);
-    ((SdSaveParam *)a0)->unkA34 = 0;
+    func_0001646C(a0->unkA34);
+    a0->unkA34 = 0;
     return 0;
 }
 

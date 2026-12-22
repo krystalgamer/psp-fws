@@ -180,7 +180,7 @@ void func_00009C5C(void) {
     }
 }
 
-void func_00009CA4(s32 arg0) {
+void func_00009CA4(paf::View *arg0) {
     struct Unk_func_00009CA4_temp_v0 *temp_v0;
 
     if (D_0002CB40 == 0) {
@@ -188,7 +188,7 @@ void func_00009CA4(s32 arg0) {
     } else {
         ((M2C_UNK (*)()) D_0002CB40)();
     }
-    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
+    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         temp_v0->unk10(func_00009C5C);
     }

@@ -208,6 +208,36 @@ typedef struct NfFrameSlotData {
 } NfFrameSlotData;
 
 
+typedef struct NfVt {
+    void *fn00;
+    void *fn04;
+    void *fn08;
+    void *fn0C;
+    void *fn10;
+    void *fn14;
+    void *fn18;
+    void *fn1C;
+    void *fn20;
+    void *fn24;
+    void *fn28;
+    void *fn2C;
+    void *fn30;
+    void *fn34;
+    void *fn38;
+    u8 pad3C[0x24];
+    void *fn60;
+    u8 pad64[0x44];
+    void *fnA8;
+    u8 padAC[0x60];
+    void *fn10C;
+    void *fn110;
+    void *fn114;
+    u8 pad118[0xC];
+    void *fn124;
+    u8 pad128[0xC];
+    void *fn134;
+} NfVt;
+
 typedef struct NfWwwObj {
     s32 unk00;
     s32 unk04;
@@ -240,7 +270,8 @@ typedef struct NfWwwObj {
     s32 unk78;
     u8 pad7C[0x8];
     s32 unk84;
-    u8 pad88[0xC];
+    s32 unk88;
+    u8 pad8C[0x8];
     s32 unk94;
     u8 pad98[0x4];
     s32 unk9C;
@@ -256,7 +287,9 @@ typedef struct NfWwwObj {
     u8 pad1A0[0x48];
     s32 unk1E8;
     s32 unk1EC;
-    u8 pad1F0[0x28];
+    u8 pad1F0[0x1C];
+    s32 unk20C;
+    u8 pad210[0x8];
     u8 *unk218;
     u8 pad21C[0x4];
     s32 unk220;
@@ -273,7 +306,11 @@ typedef struct NfWwwObj {
     s32 unk270;
     u8 pad274[0x4];
     void *unk278;
-    u8 pad27C[0x2D0];
+    u8 pad27C[0xC];
+    s16 unk288;
+    u8 pad28A[0x246];
+    void *unk4D0;
+    u8 pad4D4[0x78];
     void *unk54C;
     u8 pad550[0xF0];
     s32 unk640;

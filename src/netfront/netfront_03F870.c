@@ -3260,7 +3260,7 @@ s32 func_00055D80(void ***arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     struct Unk_func_00055D80_temp_s0_2 *temp_s0_2;
 
     temp_s0_2 = **arg0;
-    temp_s0 = M2C_FIELD(M2C_FIELD((sceHVNetfront_Module_234F9191((u8 *)temp_s0_2 + 4, arg2) + temp_s0_2->unk10), void **, 0x24), s32 (**)(void ***, M2C_UNK, M2C_UNK, M2C_UNK), 0x2C);
+    temp_s0 = ((s32 (*)(void ***, M2C_UNK, M2C_UNK, M2C_UNK))((NfVt *)((void *)((NfWwwObj *)((sceHVNetfront_Module_234F9191((u8 *)temp_s0_2 + 4, arg2) + temp_s0_2->unk10)))->unk24))->fn2C);
     if (temp_s0 == NULL) {
         sceHVNetfront_Module_9716DAAD(arg0, 5);
         return 0;
@@ -3272,7 +3272,7 @@ s32 func_00055D80(void ***arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
 s32 func_00055E28(void ***arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 (*temp_s1)(void ***, s32, s32, s32);
 
-    temp_s1 = M2C_FIELD(func_0005C460(**arg0 + 4, arg2, arg4)->unk24, s32 (**)(void ***, s32, s32, s32), 0x2C);
+    temp_s1 = ((s32 (*)(void ***, s32, s32, s32))((NfVt *)(func_0005C460(**arg0 + 4, arg2, arg4)->unk24))->fn2C);
     if (temp_s1 == NULL) {
         sceHVNetfront_Module_9716DAAD(arg0, 5);
         return 0;
@@ -3286,7 +3286,7 @@ s32 func_00055ECC(void ***arg0, M2C_UNK arg1, s32 arg2, M2C_UNK arg3) {
     struct Unk_func_00055ECC_temp_s0_2 *temp_s0_2;
 
     temp_s0_2 = **arg0;
-    temp_s0 = M2C_FIELD(M2C_FIELD((sceHVNetfront_Module_234F9191((u8 *)temp_s0_2 + 4, arg2) + temp_s0_2->unk10), void **, 0x24), s32 (**)(void ***, M2C_UNK, s32, M2C_UNK), 0x28);
+    temp_s0 = ((s32 (*)(void ***, M2C_UNK, s32, M2C_UNK))((NfVt *)((void *)((NfWwwObj *)((sceHVNetfront_Module_234F9191((u8 *)temp_s0_2 + 4, arg2) + temp_s0_2->unk10)))->unk24))->fn28);
     if (temp_s0 == NULL) {
         sceHVNetfront_Module_9716DAAD(arg0, 5);
         return 0;
@@ -3298,7 +3298,7 @@ s32 func_00055ECC(void ***arg0, M2C_UNK arg1, s32 arg2, M2C_UNK arg3) {
 s32 func_00055F74(void ***arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 (*temp_s1)(void ***, s32, s32, s32);
 
-    temp_s1 = M2C_FIELD(func_0005C460(**arg0 + 4, arg2, arg4)->unk24, s32 (**)(void ***, s32, s32, s32), 0x28);
+    temp_s1 = ((s32 (*)(void ***, s32, s32, s32))((NfVt *)(func_0005C460(**arg0 + 4, arg2, arg4)->unk24))->fn28);
     if (temp_s1 == NULL) {
         sceHVNetfront_Module_9716DAAD(arg0, 5);
         return 0;
@@ -3312,7 +3312,7 @@ s32 func_00056018(void ***arg0, s32 arg1, M2C_UNK arg2) {
     struct Unk_func_00056018_temp_s0 *temp_s0;
 
     temp_s0 = **arg0;
-    temp_v0 = M2C_FIELD(M2C_FIELD((sceHVNetfront_Module_234F9191((u8 *)temp_s0 + 4, arg1) + temp_s0->unk10), void **, 0x24), s32 (**)(void ***, s32, M2C_UNK), 0x30);
+    temp_v0 = ((s32 (*)(void ***, s32, M2C_UNK))((NfVt *)((void *)((NfWwwObj *)((sceHVNetfront_Module_234F9191((u8 *)temp_s0 + 4, arg1) + temp_s0->unk10)))->unk24))->fn30);
     if (temp_v0 == NULL) {
         sceHVNetfront_Module_9716DAAD(arg0, 5);
         return 0;
@@ -4414,7 +4414,7 @@ void func_0005E4D0(void ***arg0, s32 arg1, M2C_UNK arg2) {
     struct Unk_func_0005E4D0_temp_s0 *temp_s0;
 
     temp_s0 = **arg0;
-    M2C_FIELD(M2C_FIELD((sceHVNetfront_Module_234F9191((u8 *)temp_s0 + 4, arg1) + temp_s0->unk10), void **, 0x24), M2C_UNK (**)(void ***, s32, M2C_UNK), 0x14)(arg0, arg1, arg2);
+    ((M2C_UNK (*)(void ***, s32, M2C_UNK))((NfVt *)((void *)((NfWwwObj *)((sceHVNetfront_Module_234F9191((u8 *)temp_s0 + 4, arg1) + temp_s0->unk10)))->unk24))->fn14)(arg0, arg1, arg2);
 }
 
 INCLUDE_ASM("nonmatchings/netfront_03F870", func_0005E540);
@@ -4425,7 +4425,7 @@ void func_0005E68C(void ***arg0, s32 arg1, M2C_UNK arg2) {
     struct Unk_func_0005E68C_temp_s0 *temp_s0;
 
     temp_s0 = **arg0;
-    M2C_FIELD(M2C_FIELD((sceHVNetfront_Module_234F9191((u8 *)temp_s0 + 4, arg1) + temp_s0->unk10), void **, 0x24), M2C_UNK (**)(void ***, s32, M2C_UNK), 0x18)(arg0, arg1, arg2);
+    ((M2C_UNK (*)(void ***, s32, M2C_UNK))((NfVt *)((void *)((NfWwwObj *)((sceHVNetfront_Module_234F9191((u8 *)temp_s0 + 4, arg1) + temp_s0->unk10)))->unk24))->fn18)(arg0, arg1, arg2);
 }
 
 INCLUDE_ASM("nonmatchings/netfront_03F870", func_0005E6FC);
@@ -4434,7 +4434,7 @@ void func_0005E77C(void ***arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3) {
     struct Unk_func_0005E77C_temp_s0 *temp_s0;
 
     temp_s0 = **arg0;
-    M2C_FIELD(M2C_FIELD((sceHVNetfront_Module_234F9191((u8 *)temp_s0 + 4, arg1) + temp_s0->unk10), void **, 0x24), M2C_UNK (**)(void ***, s32, M2C_UNK, M2C_UNK), 0x1C)(arg0, arg1, arg2, arg3);
+    ((M2C_UNK (*)(void ***, s32, M2C_UNK, M2C_UNK))((NfVt *)((void *)((NfWwwObj *)((sceHVNetfront_Module_234F9191((u8 *)temp_s0 + 4, arg1) + temp_s0->unk10)))->unk24))->fn1C)(arg0, arg1, arg2, arg3);
 }
 
 INCLUDE_ASM("nonmatchings/netfront_03F870", func_0005E7FC);

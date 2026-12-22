@@ -569,11 +569,11 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_08179C", func_0008ECF4);
 s32 func_0008ED64(s32 arg0) {
     s32 var_v0;
 
-    if (((MsVideoMainObj *)arg0)->unk18.s == 0) {
-        var_v0 = ((MsVideoMainObj *)arg0)->unk1C.s;
+    if (((MsVideoMainObj *)arg0)->unk18 == 0) {
+        var_v0 = ((MsVideoMainObj *)arg0)->unk1C;
     } else {
         func_0008950C(arg0 + 0x18);
-        var_v0 = ((MsVideoMainObj *)arg0)->unk1C.s;
+        var_v0 = ((MsVideoMainObj *)arg0)->unk1C;
     }
     if (var_v0 == 0) {
         ((MsVideoMainObj *)arg0)->unk24 = 0;
@@ -588,11 +588,11 @@ s32 func_0008ED64(s32 arg0) {
 s32 func_0008EDC4(s32 arg0) {
     s32 var_v0;
 
-    if (((MsVideoMainObj *)arg0)->unk18.s == 0) {
-        var_v0 = ((MsVideoMainObj *)arg0)->unk1C.s;
+    if (((MsVideoMainObj *)arg0)->unk18 == 0) {
+        var_v0 = ((MsVideoMainObj *)arg0)->unk1C;
     } else {
         func_0008950C(arg0 + 0x18);
-        var_v0 = ((MsVideoMainObj *)arg0)->unk1C.s;
+        var_v0 = ((MsVideoMainObj *)arg0)->unk1C;
     }
     if (var_v0 == 0) {
         ((MsVideoMainObj *)arg0)->unk24 = 0;

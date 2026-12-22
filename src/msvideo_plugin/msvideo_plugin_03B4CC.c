@@ -1021,7 +1021,50 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003CE2C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0003D150(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, void *arg6, ChunkInfo3CE2C *arg7) {
+typedef struct Mp4TrexDefaults {
+    u8 pad0[0x10];
+    u32 descIdx;
+    u32 duration;
+    u32 size;
+    u8 pad1C[4];
+    u32 flags;
+} Mp4TrexDefaults;
+
+typedef struct Mp4MvexBox {
+    u8 pad0[0x1C];
+    Mp4TrexDefaults *trex[1];
+} Mp4MvexBox;
+
+typedef struct Mp4MoovBox {
+    u8 pad0[0x84];
+    Mp4MvexBox *mvex;
+} Mp4MoovBox;
+
+typedef struct Mp4TrackInfo {
+    u8 pad0[0x20];
+    u32 trackId;
+    u8 pad24[0x27C];
+    u32 baseOffset;
+} Mp4TrackInfo;
+
+typedef struct Mp4TfhdOut {
+    u32 size;
+    u32 type;
+    u8 version;
+    u8 pad09[2];
+    u8 flags;
+    u32 trackId;
+    u32 pad10;
+    u32 baseOffset;
+    u32 descIdx;
+    u32 duration;
+    u32 sampleSize;
+    u32 sampleFlags;
+} Mp4TfhdOut;
+
+extern "C" s32 func_0003D150(void *arg0_, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, void *arg6_, ChunkInfo3CE2C *arg7) {
+    Mp4MoovBox *arg0 = (Mp4MoovBox *)arg0_;
+    Mp4TfhdOut *arg6 = (Mp4TfhdOut *)arg6_;
     u8 flags;
     u32 desc;
     u32 dur;
@@ -1030,26 +1073,26 @@ extern "C" s32 func_0003D150(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4,
     s32 dummy;
     u32 i;
     u8 *stbl = (u8 *)func_00042278(arg0, arg5) + 0x178;
-    M2C_FIELD(arg6, u32 *, 0) = 0x28;
-    M2C_FIELD(arg6, u32 *, 4) = 0x74666864;
-    M2C_FIELD(arg6, u8 *, 8) = 0;
+    arg6->size = 0x28;
+    arg6->type = 0x74666864;
+    arg6->version = 0;
     flags = 0;
-    M2C_FIELD(arg6, u32 *, 0xC) = M2C_FIELD((void *)func_00042278(arg0, arg5), u32 *, 0x20);
+    arg6->trackId = ((Mp4TrackInfo *)func_00042278(arg0, arg5))->trackId;
     u32 min_off = arg7[0].off;
     for (i = 1; i <= arg4 - arg2; i++) {
         if (arg7[i].off < min_off) {
             min_off = arg7[i].off;
         }
     }
-    M2C_FIELD(arg6, u32 *, 0x14) = min_off;
-    M2C_FIELD(arg6, u32 *, 0x14) += M2C_FIELD((void *)func_00042278(arg0, arg5), u32 *, 0x2A0);
+    arg6->baseOffset = min_off;
+    arg6->baseOffset += ((Mp4TrackInfo *)func_00042278(arg0, arg5))->baseOffset;
     func_0004362C(&flags, 0, 1);
     for (i = arg2; i <= arg4; i++) {
         if (func_0004D784((s32)stbl, i, (s32)&desc, 0) != 0) {
             return 0x101A;
         }
-        if (desc != M2C_FIELD(((void **)((u8 *)M2C_FIELD(arg0, void **, 0x84) + 0x1C))[arg5], u32 *, 0x10)) {
-            if (func_0004D784((s32)stbl, arg2, (s32)((u8 *)arg6 + 0x18), 0) != 0) {
+        if (desc != arg0->mvex->trex[arg5]->descIdx) {
+            if (func_0004D784((s32)stbl, arg2, (s32)&arg6->descIdx, 0) != 0) {
                 return 0x101A;
             }
             func_0004362C(&flags, 1, 1);
@@ -1060,20 +1103,20 @@ extern "C" s32 func_0003D150(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4,
         if (func_0004B988((s32)stbl, i, (s32)&dur, 0) != 0) {
             return 0x101A;
         }
-        if (dur != M2C_FIELD(((void **)((u8 *)M2C_FIELD(arg0, void **, 0x84) + 0x1C))[arg5], u32 *, 0x14)) {
+        if (dur != arg0->mvex->trex[arg5]->duration) {
             if (func_0004B988((s32)stbl, arg1, (s32)&dur, 0) != 0) {
                 return 0x101A;
             }
-            M2C_FIELD(arg6, u32 *, 0x1C) = dur;
+            arg6->duration = dur;
             func_0004362C(&flags, 3, 1);
             i = arg3 + 1;
         }
     }
     for (i = arg1; i <= arg3; i++) {
         func_0004D2A4(stbl, i, &sz);
-        if (sz != M2C_FIELD(((void **)((u8 *)M2C_FIELD(arg0, void **, 0x84) + 0x1C))[arg5], u32 *, 0x18)) {
+        if (sz != arg0->mvex->trex[arg5]->size) {
             func_0004D2A4(stbl, arg1, &sz);
-            M2C_FIELD(arg6, u32 *, 0x20) = sz;
+            arg6->sampleSize = sz;
             func_0004362C(&flags, 4, 1);
             i = arg3 + 1;
         }
@@ -1081,11 +1124,11 @@ extern "C" s32 func_0003D150(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4,
     sync = 1;
     func_0004D24C((s32)stbl, &sync, &dummy);
     u32 sflags = (sync != 0) ? 0x10000 : 0;
-    if (sflags != M2C_FIELD(((void **)((u8 *)M2C_FIELD(arg0, void **, 0x84) + 0x1C))[arg5], u32 *, 0x20)) {
-        M2C_FIELD(arg6, u32 *, 0x24) = sflags;
+    if (sflags != arg0->mvex->trex[arg5]->flags) {
+        arg6->sampleFlags = sflags;
         func_0004362C(&flags, 5, 1);
     }
-    M2C_FIELD(arg6, u8 *, 0xB) = flags;
+    arg6->flags = flags;
     return 0;
 }
 #else
@@ -1513,7 +1556,56 @@ void func_0003A1CC(s32, u32);
 void func_0003AB98(void *, void *, u32, void *);
 }
 
-extern "C" s32 func_00030C38(void *arg0, u32 arg1, void *arg2) {
+typedef struct Mp4ParseCtx {
+    s32 stream;
+    u32 errFlags;
+} Mp4ParseCtx;
+
+typedef struct Mp4TrexParse {
+    u32 size;
+    u32 type;
+    u8 version;
+    u8 pad09[2];
+    u8 flags;
+    u8 pad0C[0xC];
+    u32 unk18;
+    u32 unk1C;
+    u32 unk20;
+} Mp4TrexParse;
+
+typedef struct Mp4ContainerParse {
+    u8 pad0[8];
+    u32 hdrSize;
+    u32 hdrType;
+    u8 hdrVer;
+    u8 hdrFlags[3];
+    u8 pad14[4];
+    u32 childCount;
+    void *children[0x7F];
+} Mp4ContainerParse;
+
+typedef struct Mp4TrafParse {
+    u32 size;
+    u32 type;
+    u32 tfhdSize;
+    u32 tfhdType;
+    u8 tfhdVer;
+    u8 tfhdFlagsHi[2];
+    u8 tfhdFlagsLo;
+    u32 trackId;
+    u32 baseHi;
+    u32 baseLo;
+    u32 descIdx;
+    u32 duration;
+    u32 sampleSize;
+    u32 sampleFlags;
+    u8 pad30[0xC];
+    s32 unk3C;
+} Mp4TrafParse;
+
+extern "C" s32 func_00030C38(void *arg0_, u32 arg1, void *arg2_) {
+    Mp4ContainerParse *arg0 = (Mp4ContainerParse *)arg0_;
+    Mp4ParseCtx *arg2 = (Mp4ParseCtx *)arg2_;
     while (arg1 >= 8) {
         u32 sz = (u32)func_000590D0((s32 *)arg2);
         if (sz < 8) {
@@ -1536,13 +1628,13 @@ extern "C" s32 func_00030C38(void *arg0, u32 arg1, void *arg2) {
                 if (ver != 0) {
                     func_0004912C(0x6D656864, 4, arg2);
                     func_0003A1CC(*(s32 *)arg2, endpos);
-                } else if (M2C_FIELD(arg0, u32 *, 8) != 0) {
+                } else if (arg0->hdrSize != 0) {
                     func_0004912C(0x6D656864, 8, arg2);
                     func_0003A1CC(*(s32 *)arg2, endpos);
                 } else {
-                    M2C_FIELD(arg0, u8 *, 0x10) = ver;
-                    M2C_FIELD(arg0, u32 *, 8) = sz;
-                    M2C_FIELD(arg0, u32 *, 0xC) = tag;
+                    arg0->hdrVer = ver;
+                    arg0->hdrSize = sz;
+                    arg0->hdrType = tag;
                     func_0003AB98(&D_00049194, (u8 *)arg0 + 0x11, 3, arg2);
                 }
             }
@@ -1556,19 +1648,19 @@ extern "C" s32 func_00030C38(void *arg0, u32 arg1, void *arg2) {
                 if (trex == 0) {
                     return 0x5001;
                 }
-                M2C_FIELD(trex, u32 *, 0) = sz;
-                M2C_FIELD(trex, u32 *, 4) = tag;
+                ((Mp4TrexParse *)trex)->size = sz;
+                ((Mp4TrexParse *)trex)->type = tag;
                 func_0003AB98(D_0004918C, (u8 *)trex + 8, 2, arg2);
-                if (M2C_FIELD(trex, u8 *, 8) == 1 && M2C_FIELD(trex, u8 *, 0xB) == 1) {
-                    M2C_FIELD(trex, u32 *, 0x1C) = (u32)func_000590D0((s32 *)arg2);
+                if (((Mp4TrexParse *)trex)->version == 1 && ((u8 *)trex)[0xB] == 1) {
+                    ((Mp4TrexParse *)trex)->unk1C = (u32)func_000590D0((s32 *)arg2);
                 } else {
-                    M2C_FIELD(trex, u32 *, 0x18) = (u32)func_000590D0((s32 *)arg2);
+                    ((Mp4TrexParse *)trex)->unk18 = (u32)func_000590D0((s32 *)arg2);
                 }
-                M2C_FIELD(trex, u32 *, 0x20) = (u32)func_000590D0((s32 *)arg2);
-                u32 cnt = M2C_FIELD(arg0, u32 *, 0x18);
+                ((Mp4TrexParse *)trex)->unk20 = (u32)func_000590D0((s32 *)arg2);
+                u32 cnt = arg0->childCount;
                 if (cnt < 0x7F) {
                     ((void **)((u8 *)arg0 + 0x1C))[cnt] = trex;
-                    M2C_FIELD(arg0, u32 *, 0x18) = cnt + 1;
+                    arg0->childCount = cnt + 1;
                 } else {
                     func_0004912C(0x74726578, 0x10, arg2);
                     func_00033DBC(&trex, 0x74726578);
@@ -1582,7 +1674,7 @@ extern "C" s32 func_00030C38(void *arg0, u32 arg1, void *arg2) {
             func_0003A1CC(*(s32 *)arg2, endpos);
             break;
         }
-        if ((M2C_FIELD(arg2, u32 *, 4) & 0xE0000000) != 0) {
+        if ((arg2->errFlags & 0xE0000000) != 0) {
             return 0x5001;
         }
         if ((u32)func_000189C8(*(s32 *)arg2) < endpos) {
@@ -1711,7 +1803,9 @@ void func_0003AB98(void *, void *, u32, void *);
 s32 func_0003EC54(void *, u32, void *);
 }
 
-extern "C" s32 func_0003E728(void *arg0, u32 arg1, void *arg2) {
+extern "C" s32 func_0003E728(void *arg0_, u32 arg1, void *arg2_) {
+    Mp4ContainerParse *arg0 = (Mp4ContainerParse *)arg0_;
+    Mp4ParseCtx *arg2 = (Mp4ParseCtx *)arg2_;
     while (arg1 >= 8) {
         u32 sz = (u32)func_000590D0((s32 *)arg2);
         if (sz < 8) {
@@ -1736,38 +1830,38 @@ extern "C" s32 func_0003E728(void *arg0, u32 arg1, void *arg2) {
                     func_0003A1CC(*(s32 *)arg2, endpos);
                 } else if (sz < 16) {
                     func_0004912C(0x6D666864, 0x20000000, arg2);
-                } else if (M2C_FIELD(arg0, u32 *, 8) != 0) {
+                } else if (arg0->hdrSize != 0) {
                     func_0004912C(0x6D666864, 8, arg2);
                     func_0003A1CC(*(s32 *)arg2, endpos);
                 } else {
-                    M2C_FIELD(arg0, u8 *, 0x10) = ver;
-                    M2C_FIELD(arg0, u32 *, 8) = sz;
-                    M2C_FIELD(arg0, u32 *, 0xC) = tag;
-                    func_0003AB98(&D_00049194, (u8 *)arg0 + 0x11, 3, arg2);
+                    arg0->hdrVer = ver;
+                    arg0->hdrSize = sz;
+                    arg0->hdrType = tag;
+                    func_0003AB98(&D_00049194, arg0->hdrFlags, 3, arg2);
                 }
             }
             break;
         }
         case 0x74726166: {
-            void *traf = func_00041908(0x5C);
+            Mp4TrafParse *traf = (Mp4TrafParse *)func_00041908(0x5C);
             if (traf == 0) {
                 return 0x5001;
             }
-            M2C_FIELD(traf, u32 *, 0) = sz;
-            M2C_FIELD(traf, u32 *, 4) = tag;
+            traf->size = sz;
+            traf->type = tag;
             if (func_0003EC54(traf, sz - 8, arg2) == 0x5001) {
                 func_0003F9E8((Unk_func_0003F9E8_0 *)traf);
                 traf = 0;
                 return 0x5001;
             }
-            M2C_FIELD(traf, s32 *, 0x3C) = -1;
-            u32 cnt = M2C_FIELD(arg0, u32 *, 0x18);
+            traf->unk3C = -1;
+            u32 cnt = arg0->childCount;
             if (cnt < 0x7F) {
                 ((void **)((u8 *)arg0 + 0x1C))[cnt] = traf;
-                M2C_FIELD(arg0, u32 *, 0x18) = cnt + 1;
+                arg0->childCount = cnt + 1;
             } else {
                 func_0004912C(0x74726166, 0x10, arg2);
-                func_00033DBC(&traf, 0x74726166);
+                func_00033DBC((void **)&traf, 0x74726166);
             }
             break;
         }
@@ -1777,7 +1871,7 @@ extern "C" s32 func_0003E728(void *arg0, u32 arg1, void *arg2) {
             func_0003A1CC(*(s32 *)arg2, endpos);
             break;
         }
-        if ((M2C_FIELD(arg2, u32 *, 4) & 0xE0000000) != 0) {
+        if ((arg2->errFlags & 0xE0000000) != 0) {
             return 0x5001;
         }
         if ((u32)func_000189C8(*(s32 *)arg2) < endpos) {
@@ -1801,7 +1895,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003EA58);
 
 #if FW_VERSION < 280
 #if FW_VERSION == 100
-extern "C" s32 func_0003EC54(void *arg0, u32 arg1, void *arg2) {
+extern "C" s32 func_0003EC54(void *arg0_, u32 arg1, void *arg2_) {
+    Mp4TrafParse *arg0 = (Mp4TrafParse *)arg0_;
+    Mp4ParseCtx *arg2 = (Mp4ParseCtx *)arg2_;
     while (arg1 >= 8) {
         u32 sz = (u32)func_000590D0((s32 *)arg2);
         if (sz < 8) {
@@ -1820,35 +1916,35 @@ extern "C" s32 func_0003EC54(void *arg0, u32 arg1, void *arg2) {
             if (sz < 12) {
                 func_0004912C(0x74666864, 0x20000000, arg2);
             } else {
-                func_00059210(&ver, 1, arg2);
+                func_00059210(&ver, 1, (s32 *)arg2);
                 if (ver != 0) {
                     func_0004912C(0x74666864, 4, arg2);
                     func_0003A1CC(*(s32 *)arg2, endpos);
                 } else if (sz < 16) {
                     func_0004912C(0x74666864, 0x20000000, arg2);
-                } else if (M2C_FIELD(arg0, u32 *, 8) != 0) {
+                } else if (arg0->tfhdSize != 0) {
                     func_0004912C(0x74666864, 8, arg2);
                     func_0003A1CC(*(s32 *)arg2, endpos);
                 } else {
-                    M2C_FIELD(arg0, u8 *, 0x10) = ver;
-                    M2C_FIELD(arg0, u32 *, 8) = sz;
-                    M2C_FIELD(arg0, u32 *, 0xC) = tag;
-                    func_0003AB98(&D_00049194, (u8 *)arg0 + 0x11, 3, arg2);
-                    if (func_00043614(M2C_FIELD(arg0, u8 *, 0x13), 0) != 0) {
-                        M2C_FIELD(arg0, u32 *, 0x18) = (u32)func_000590D0((s32 *)arg2);
-                        M2C_FIELD(arg0, u32 *, 0x1C) = (u32)func_000590D0((s32 *)arg2);
+                    arg0->tfhdVer = ver;
+                    arg0->tfhdSize = sz;
+                    arg0->tfhdType = tag;
+                    func_0003AB98(&D_00049194, arg0->tfhdFlagsHi, 3, arg2);
+                    if (func_00043614(arg0->tfhdFlagsLo, 0) != 0) {
+                        arg0->baseHi = (u32)func_000590D0((s32 *)arg2);
+                        arg0->baseLo = (u32)func_000590D0((s32 *)arg2);
                     }
-                    if (func_00043614(M2C_FIELD(arg0, u8 *, 0x13), 1) != 0) {
-                        M2C_FIELD(arg0, u32 *, 0x20) = (u32)func_000590D0((s32 *)arg2);
+                    if (func_00043614(arg0->tfhdFlagsLo, 1) != 0) {
+                        arg0->descIdx = (u32)func_000590D0((s32 *)arg2);
                     }
-                    if (func_00043614(M2C_FIELD(arg0, u8 *, 0x13), 3) != 0) {
-                        M2C_FIELD(arg0, u32 *, 0x24) = (u32)func_000590D0((s32 *)arg2);
+                    if (func_00043614(arg0->tfhdFlagsLo, 3) != 0) {
+                        arg0->duration = (u32)func_000590D0((s32 *)arg2);
                     }
-                    if (func_00043614(M2C_FIELD(arg0, u8 *, 0x13), 4) != 0) {
-                        M2C_FIELD(arg0, u32 *, 0x28) = (u32)func_000590D0((s32 *)arg2);
+                    if (func_00043614(arg0->tfhdFlagsLo, 4) != 0) {
+                        arg0->sampleSize = (u32)func_000590D0((s32 *)arg2);
                     }
-                    if (func_00043614(M2C_FIELD(arg0, u8 *, 0x13), 5) != 0) {
-                        M2C_FIELD(arg0, u32 *, 0x2C) = (u32)func_000590D0((s32 *)arg2);
+                    if (func_00043614(arg0->tfhdFlagsLo, 5) != 0) {
+                        arg0->sampleFlags = (u32)func_000590D0((s32 *)arg2);
                     }
                     if ((u32)func_000189C8(*(s32 *)arg2) < endpos) {
                         func_0004912C(tag, 0x20000000, arg2);
@@ -1861,7 +1957,7 @@ extern "C" s32 func_0003EC54(void *arg0, u32 arg1, void *arg2) {
             if (sz < 12) {
                 func_0004912C(0x7472756E, 0x20000000, arg2);
             } else {
-                func_00059210(&ver, 1, arg2);
+                func_00059210(&ver, 1, (s32 *)arg2);
                 if (ver != 0) {
                     func_0004912C(0x7472756E, 4, arg2);
                     func_0003A1CC(*(s32 *)arg2, endpos);
@@ -2850,24 +2946,54 @@ s32 func_00044230(u32 *, s32);
 s32 func_000441A0(u32 *, u32 *, u32);
 }
 
-extern "C" s32 func_0004056C(void *arg0, void *arg1, void *arg2) {
+typedef struct Mp4TrunBox {
+    u8 pad0[0xB];
+    u8 flags;
+    u32 sampleCount;
+    u32 dataOffset;
+    u8 pad14[0xC];
+    struct Mp4TrunBox *next;
+    u32 baseOffset;
+} Mp4TrunBox;
+
+typedef struct Mp4TrafBox {
+    u8 pad0[0x13];
+    u8 tfhdFlags;
+    u32 trackId;
+    u32 baseHi;
+    u32 baseLo;
+    u8 pad20[0x14];
+    u32 trunCount;
+    Mp4TrunBox *trunHead;
+} Mp4TrafBox;
+
+typedef struct Mp4MoofCtx {
+    u8 pad0[0x21C];
+    void *moov;
+    u32 moofOffset;
+} Mp4MoofCtx;
+
+extern "C" s32 func_0004056C(void *arg0_, void *arg1_, void *arg2_) {
+    Mp4TrafBox *arg0 = (Mp4TrafBox *)arg0_;
+    Mp4MoofCtx *arg1 = (Mp4MoofCtx *)arg1_;
+    Mp4TrafBox *arg2 = (Mp4TrafBox *)arg2_;
     u32 base[2] = { 0, 0 };
     void *track;
     void *trex;
     u32 i;
-    if ((M2C_FIELD(arg2, u8 *, 0x13) & 1) == 0) {
+    if ((arg2->tfhdFlags & 1) == 0) {
         if (arg0 != 0) {
-            func_00042330(M2C_FIELD(arg1, void **, 0x21C), M2C_FIELD(arg0, u32 *, 0x14), &track);
+            func_00042330(arg1->moov, arg0->trackId, &track);
             func_000422D4(track, &trex);
             u32 max_off = 0;
             u32 found = 0;
-            u8 *trun = M2C_FIELD(arg0, u8 **, 0x38);
-            for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x34) && trun != 0; i++) {
-                u32 base_off = M2C_FIELD(trun, u32 *, 0x24);
+            Mp4TrunBox *trun = arg0->trunHead;
+            for (i = 0; i < arg0->trunCount && trun != 0; i++) {
+                u32 base_off = trun->baseOffset;
                 if (base_off != (u32)-1) {
                     u32 sz;
                     u32 end;
-                    u32 cnt = M2C_FIELD(trun, u32 *, 0xC) - 1;
+                    u32 cnt = trun->sampleCount - 1;
                     end = base_off;
                     if (func_0004026C((TrexBox4026C *)trex, (TfhdBox4026C *)arg0, (TrunBox4026C *)trun, 0, cnt, &sz) == 0) {
                         if (func_00036458(&end, sz) == 0) {
@@ -2878,7 +3004,7 @@ extern "C" s32 func_0004056C(void *arg0, void *arg1, void *arg2) {
                         }
                     }
                 }
-                trun = M2C_FIELD(trun, u8 **, 0x20);
+                trun = trun->next;
             }
             if (found == 0) {
                 max_off = (u32)-1;
@@ -2887,51 +3013,51 @@ extern "C" s32 func_0004056C(void *arg0, void *arg1, void *arg2) {
             base[0] = 0;
         } else {
             base[0] = 0;
-            base[1] = M2C_FIELD(arg1, u32 *, 0x220);
+            base[1] = arg1->moofOffset;
         }
     } else {
-        base[0] = M2C_FIELD(arg2, u32 *, 0x18);
-        base[1] = M2C_FIELD(arg2, u32 *, 0x1C);
+        base[0] = arg2->baseHi;
+        base[1] = arg2->baseLo;
     }
 
-    u8 *trun = M2C_FIELD(arg2, u8 **, 0x38);
-    func_00042330(M2C_FIELD(arg1, void **, 0x21C), M2C_FIELD(arg2, u32 *, 0x14), &track);
+    Mp4TrunBox *trun = arg2->trunHead;
+    func_00042330(arg1->moov, arg2->trackId, &track);
     func_000422D4(track, &trex);
-    u8 *prev = 0;
-    for (i = 0; i < M2C_FIELD(arg2, u32 *, 0x34); i++) {
+    Mp4TrunBox *prev = 0;
+    for (i = 0; i < arg2->trunCount; i++) {
         u32 cur_hi;
         u32 cur_lo;
-        u8 flags = M2C_FIELD(trun, u8 *, 0xB);
+        u8 flags = trun->flags;
         cur_lo = base[1];
         cur_hi = base[0];
         if ((flags & 1) != 0) {
-            if (func_000441A0(&cur_hi, &cur_lo, M2C_FIELD(trun, u32 *, 0x10)) != 0 || cur_hi != 0) {
-                M2C_FIELD(trun, u32 *, 0x24) = (u32)-1;
+            if (func_000441A0(&cur_hi, &cur_lo, trun->dataOffset) != 0 || cur_hi != 0) {
+                trun->baseOffset = (u32)-1;
             } else {
-                M2C_FIELD(trun, u32 *, 0x24) = cur_lo;
+                trun->baseOffset = cur_lo;
             }
         } else if (i == 0) {
-            M2C_FIELD(trun, u32 *, 0x24) = cur_lo;
+            trun->baseOffset = cur_lo;
         } else {
-            u32 prev_cnt = M2C_FIELD(prev, u32 *, 0xC);
+            u32 prev_cnt = prev->sampleCount;
             if (prev_cnt == 0) {
-                M2C_FIELD(trun, u32 *, 0x24) = M2C_FIELD(prev, u32 *, 0x24);
+                trun->baseOffset = prev->baseOffset;
             } else {
                 u32 sz;
                 if (func_0004026C((TrexBox4026C *)trex, (TfhdBox4026C *)arg2, (TrunBox4026C *)prev, 0, prev_cnt, &sz) == 0) {
-                    u32 off = M2C_FIELD(prev, u32 *, 0x24);
+                    u32 off = prev->baseOffset;
                     if (func_00044230(&off, sz) == 0) {
-                        M2C_FIELD(trun, u32 *, 0x24) = off;
+                        trun->baseOffset = off;
                     } else {
-                        M2C_FIELD(trun, u32 *, 0x24) = (u32)-1;
+                        trun->baseOffset = (u32)-1;
                     }
                 } else {
-                    M2C_FIELD(trun, u32 *, 0x24) = (u32)-1;
+                    trun->baseOffset = (u32)-1;
                 }
             }
         }
         prev = trun;
-        trun = M2C_FIELD(trun, u8 **, 0x20);
+        trun = trun->next;
     }
     return 0;
 }

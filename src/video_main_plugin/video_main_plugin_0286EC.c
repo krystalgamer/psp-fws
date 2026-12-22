@@ -695,14 +695,14 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", _ZN14Class_000545F0D0Ev);
 #endif
 
 #if FW_VERSION >= 350
-void func_0002F820(s32 arg0) {
+void func_0002F820(VideoMainFlags *arg0) {
     func_00037354(arg0, 0);
-    ((VideoMainBytes *)arg0)->s39 = 0;
+    arg0->unk39 = 0;
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-void func_0002F820(s32 arg0) {
+void func_0002F820(VideoMainFlags *arg0) {
     func_00037354(arg0, 0);
 }
 #endif
@@ -785,10 +785,10 @@ void func_0002FFB0(void **arg0) {
     void *var_v0;
 
     var_a0 = *arg0;
-    var_v0 = ((VideoMainObj *)var_a0)->unk04.p;
+    var_v0 = (void *)((VideoMainObj *)var_a0)->unk04;
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = ((VideoMainObj *)var_v0)->unk04.p;
+            temp_s0 = (void *)((VideoMainObj *)var_v0)->unk04;
             sce_paf_private_free2(var_v0);
             var_a0 = *arg0;
             var_v0 = temp_s0;
@@ -1445,7 +1445,7 @@ void func_00034258(struct Unk_func_00034258_0 *arg0) {
 }
 
 void func_0003429C(struct Unk_func_0003429C_0 *arg0) {
-    ((VideoMainBytes *)arg0)->b94.s = 0;
+    ((VideoMainObj *)arg0)->unk94 = 0;
     func_000377F4((s32) arg0, 0);
     func_00037568((s32) arg0);
     func_000342D8((s32) arg0);

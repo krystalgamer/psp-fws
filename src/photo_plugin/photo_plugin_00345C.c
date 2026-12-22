@@ -273,21 +273,21 @@ void func_00003F04(void *v, PhItem *it, s32 dir) {
     if (it == NULL) {
         return;
     }
-    if (((PhotoRawBytes *)v)->u1C == 0) {
+    if (((PhotoFlags *)v)->unk1C == 0) {
         ((s32 (*)())func_0001B7B4)();
     }
-    cur = (PhItem *)((PhotoRawObj *)v)->unk04.p;
+    cur = (PhItem *)(void *)((PhotoObj *)v)->unk04;
     if (it == cur) {
         return;
     }
     if (__builtin_expect(cur != NULL, 0)) {
         if (cur->IsBusy() == 0) {
-            old = (PhItem *)((PhotoRawObj *)v)->unk04.p;
+            old = (PhItem *)(void *)((PhotoObj *)v)->unk04;
             func_000182F8_v100(old);
             func_00004460((struct Unk_func_00004460_0 *) old);
         }
     }
-    (PhItem *)((PhotoRawObj *)v)->unk04.p = it;
+    (PhItem *)((PhotoObj *)v)->unk04 = (s32)(it);
     func_0001C81C((struct Unk_func_0001BDB4_0 *) v);
     kind = it->IsBusy();
     func_00007FE0(v, kind, d);

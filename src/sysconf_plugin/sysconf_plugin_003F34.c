@@ -244,8 +244,8 @@ void func_000034E4(void) {
 
 }
 
-void func_000034EC(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000034E4), (void*) (0));
+void func_000034EC(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000034E4), (void*) (0));
 }
 
 void func_00003518(paf::PhWidget *w, paf::PhEvent *e, void *arg)
@@ -281,8 +281,8 @@ void func_0000370C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     func_00002FEC(paf::WidgetCast<paf::PhXmList>(w), arg, e->unkC);
 }
 
-void func_0000377C(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000034E4), (void*) (0));
+void func_0000377C(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000034E4), (void*) (0));
 }
 
 void func_000037A8(paf::PhWidget *w)
@@ -504,8 +504,8 @@ void func_0000407C(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
 
 }
 
-void func_00004084(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, func_0000407C, (void*) (0));
+void func_00004084(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, func_0000407C, (void*) (0));
 }
 
 void func_00004AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
@@ -794,8 +794,8 @@ const u16 *func_00004D68(void)
     return str;
 }
 
-void func_00004E4C(s32 arg0) {
-    ((paf::PhWidget *) (arg0))->paf::PhWidget::GetChild(1);
+void func_00004E4C(paf::PhWidget *arg0) {
+    arg0->paf::PhWidget::GetChild(1);
 }
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_0001B1B4);
@@ -842,8 +842,8 @@ void func_00005014(void)
     }
 }
 
-void func_00006F58(void *arg0) {
-    ((paf::View *) (D_0001F320))->paf::View::PageClose((char const*) (((ScViewHolder *)arg0)->pageInfo->name));
+void func_00006F58(ScViewHolder *arg0) {
+    ((paf::View *) (D_0001F320))->paf::View::PageClose((char const*) (arg0->pageInfo->name));
     InputDevice_PspPad_Unlock();
 }
 
@@ -1286,8 +1286,8 @@ void func_000069F8(void) {
 
 }
 
-void func_00006A00(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000069F8), (void*) (0));
+void func_00006A00(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000069F8), (void*) (0));
 }
 
 void func_0000A608(paf::PhWidget *w, paf::PhEvent *e, void *arg)
@@ -1323,8 +1323,8 @@ void func_0000A79C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     func_00006898(paf::WidgetCast<paf::PhXmList>(w), arg, e->unkC);
 }
 
-void func_00006C90(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000069F8), (void*) (0));
+void func_00006C90(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000069F8), (void*) (0));
 }
 
 void func_00006CBC(paf::PhWidget *w)

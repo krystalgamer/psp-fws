@@ -354,11 +354,11 @@ u8 func_00007BDC(void *arg0, const char *arg1) {
 
     } else {
         temp_v0_2 = M2C_FIELD(arg0, void ***, 0xA0);
-        M2C_FIELD(*(void **)(temp_v0_2), M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, M2C_UNK), 0xB4)(temp_v0_2, 2, 0, 0);
+        ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK, M2C_UNK))((VideoPluginVt *)(*(void **)(temp_v0_2)))->fnB4)(temp_v0_2, 2, 0, 0);
         temp_a0 = M2C_FIELD(arg0, void ***, 0xA0);
-        M2C_FIELD(*(void **)(temp_a0), M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, M2C_UNK), 0xB4)(temp_a0, 1, 0, 0);
+        ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK, M2C_UNK))((VideoPluginVt *)(*(void **)(temp_a0)))->fnB4)(temp_a0, 1, 0, 0);
         temp_a0_2 = M2C_FIELD(arg0, void ***, 0xA0);
-        M2C_FIELD(*(void **)(temp_a0_2), M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, M2C_UNK), 0xB4)(temp_a0_2, 0, 0, 0);
+        ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK, M2C_UNK))((VideoPluginVt *)(*(void **)(temp_a0_2)))->fnB4)(temp_a0_2, 0, 0, 0);
     }
     return M2C_FIELD(arg0, u8 *, 0xAC);
 }
@@ -2062,8 +2062,8 @@ void func_0000B54C(s32 arg0, void *arg1) {
 }
 
 extern "C++" { vec4 operator+(vec4 const &, vec4 const &); }
-extern const float d_k65 __asm__("D_000418F8");
-extern const float d_k1 __asm__("D_000418FC");
+extern "C" const float D_000418F8;
+extern "C" const float D_000418FC;
 
 extern "C" s32 func_0000B58C(s32 b0, s32 k) {
     char *self = (char *) b0;
@@ -2073,12 +2073,12 @@ extern "C" s32 func_0000B58C(s32 b0, s32 k) {
     case 0: idx = 0; break;
     case 1: idx = 0xC; break;
     case 2: idx = 1; break;
-    case 3: f = d_k65; idx = 4; break;
-    case 4: f = d_k65; idx = 5; break;
-    case 5: f = d_k65; idx = 6; break;
-    case 6: f = d_k65; idx = 7; break;
-    case 7: f = d_k65; idx = 8; break;
-    case 8: f = d_k65; idx = 9; break;
+    case 3: f = D_000418F8; idx = 4; break;
+    case 4: f = D_000418F8; idx = 5; break;
+    case 5: f = D_000418F8; idx = 6; break;
+    case 6: f = D_000418F8; idx = 7; break;
+    case 7: f = D_000418F8; idx = 8; break;
+    case 8: f = D_000418F8; idx = 9; break;
     case 9: idx = 2; break;
     case 10: idx = 3; break;
     case 11: idx = 0xA; break;
@@ -2090,9 +2090,9 @@ extern "C" s32 func_0000B58C(s32 b0, s32 k) {
     if (w == 0) return 1;
     if (idx >= 0) {
         char *p = self + idx * 4;
-        M2C_FIELD(*(void **) w, s32 (**)(void *, void *, int), 0xA8)(w, p + 0x8C, 0);
-        M2C_FIELD(*M2C_FIELD(self, void ***, 0x74), s32 (**)(void *, void *, int), 0xA8)(M2C_FIELD(self, void **, 0x74), p + 0xC4, 3);
-        M2C_FIELD(self, paf::PhWidget **, 0x74)->SetPos(*(vec4 *) (self + 0x100) + vec4(f, 0.0f, 0.0f, d_k1));
+        ((s32 (*)(void *, void *, int))((VideoPluginVt *)(*(void **) w))->fnA8)(w, p + 0x8C, 0);
+        ((s32 (*)(void *, void *, int))((VideoPluginVt *)(*M2C_FIELD(self, void ***, 0x74)))->fnA8)(M2C_FIELD(self, void **, 0x74), p + 0xC4, 3);
+        M2C_FIELD(self, paf::PhWidget **, 0x74)->SetPos(*(vec4 *) (self + 0x100) + vec4(f, 0.0f, 0.0f, D_000418FC));
         w = M2C_FIELD(self, paf::PhWidget **, 0x74);
     }
     ((char *) w)[0x1FE] = 1;
@@ -2127,8 +2127,8 @@ INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000418F0);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000418F4);
 
-extern const u32 d_ka[1] __asm__("D_000418F8") = {0x40D00000};
-extern const u32 d_kb[1] __asm__("D_000418FC") = {0x3F800000};
+extern "C" const float D_000418F8 = 6.5f;
+extern "C" const float D_000418FC = 1.0f;
 
 void func_0000B73C(void) {
 
@@ -2193,7 +2193,7 @@ void func_0000BD10(s32 a0, s32 *a1) {
     }
 }
 
-void func_0000BD50(void *arg0, void *arg1) {
+void func_0000BD50(paf::PhWidget *arg0, void * arg1) {
     if (M2C_FIELD(arg1, s32 *, 0x1C) != 2) {
 
     } else {
@@ -2204,7 +2204,7 @@ void func_0000BD50(void *arg0, void *arg1) {
             M2C_FIELD(arg0, u8 *, 0x1FE) = 1U;
             M2C_FIELD(arg0, s8 *, 0x1FF) = 1;
         }
-        ((paf::PhWidget *) (arg0))->paf::PhWidget::UpdateCameras();
+        arg0->paf::PhWidget::UpdateCameras();
     }
 }
 

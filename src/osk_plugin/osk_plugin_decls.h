@@ -4,14 +4,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-typedef struct OskWidgetRaw {
-    u8 pad0[0x10];
-    u32 flags10;
-    u8 pad14[0x1EA];
-    s8 unk1FE;
-    s8 unk1FF;
-} OskWidgetRaw;
-
 typedef struct OskEvent {
     u8 pad0[8];
     u8 key;
@@ -952,7 +944,7 @@ void func_0000015C(paf::View *view);
 #endif
 void func_0000025C(paf::View *view);
 void func_00000330(void);
-s32 func_00000338(void *arg0, s32 arg1);
+s32 func_00000338(OskInputBox *arg0, s32 arg1);
 void func_00000368(void);
 void func_0000038C(void);
 void func_000003A8(void);
@@ -965,7 +957,7 @@ u8 func_000003F8(void);
 u8 func_0000042C(void);
 void func_00000440(void);
 void func_0000044C(void);
-void func_00000468(s32 arg0);
+void func_00000468(paf::PhHandler *arg0);
 void func_00000500(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00000664(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_000006D8(const u16 *text);
@@ -1088,7 +1080,7 @@ void func_00005874(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #endif
 void func_000058A0(void);
 void func_000059A4(s32 arg0, s32 arg1);
-s32 func_00005B64(void *arg0, s32 arg1);
+s32 func_00005B64(OskInputBox *arg0, s32 arg1);
 M2C_UNK func_00005B8C(s32, M2C_UNK);
 #ifdef __cplusplus
 s32 func_00005BA4(OskWidget *w, s32 key, void *arg);
@@ -1100,7 +1092,7 @@ void func_00006318(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00006344(void);
 void func_00006384(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #if FW_VERSION == 100
-void func_000063F0(void *arg0);
+void func_000063F0(OskInputBox *arg0);
 #endif
 #ifdef __cplusplus
 void func_000064E0(OskEdit *o);
@@ -1210,11 +1202,11 @@ s32 func_0000A270(s32 arg0, s32 arg1);
 s32 func_0000A2B8(void *ctx, SceUID fd);
 s32 func_0000A478(s32 key, s32 prev);
 void func_0000A504(s32 arg0);
-s32 func_0000AA0C(void *arg0);
+s32 func_0000AA0C(OskInputBox *arg0);
 void func_0000AA48(void);
 s32 func_0000AAC4(struct Unk_func_0000AAC4_0 *arg0);
 void func_0000AAE4(struct Unk_func_0000AAE4_0 *arg0);
-s32 func_0000AB20(void *arg0, s32 arg1);
+s32 func_0000AB20(OskInputBox *arg0, s32 arg1);
 void func_0000AB98(OskEdit *o);
 void func_0000AD20(s32 arg0, void *arg1, s32 arg2, void *arg3);
 void func_0000AD44(s32 arg0, void *arg1, s32 arg2, void *arg3);
@@ -1259,11 +1251,11 @@ s32 func_0000CBB4(void);
 s32 func_0000CBBC(void);
 s32 func_0000D160(s32);
 s32 func_0000D2AC(struct Unk_func_0000D2AC_0 *arg0);
-s32 func_0000D318(void *arg0);
+s32 func_0000D318(OskStack *arg0);
 s32 func_0000D380(s32);
 s32 func_0000D3A4(s32);
-s32 func_0000D408(void *arg0);
-u16 func_0000D430(void *arg0);
+s32 func_0000D408(OskStack *arg0);
+u16 func_0000D430(OskStack *arg0);
 s32 func_0000D568(s32 arg0);
 s32 func_0000D6F4(void);
 s32 func_0000D6FC(void);
@@ -1293,17 +1285,17 @@ void func_0000DE34(s32 arg0, s32 arg1);
 void func_0000DE48(void);
 s32 func_0000DE64(void);
 s32 func_0000DE70(void);
-s32 func_0000DEB4(void *arg0);
+s32 func_0000DEB4(OskInputBox *arg0);
 s32 func_0000DEBC(s32);
 s32 func_0000DF5C(s32);
 s32 func_0000DF88(s32);
 void func_0000E0B0(void);
 const char *func_0000E0B8(const char *s);
-s32 func_0000E41C(void *arg0);
-s32 func_0000E424(void *arg0);
-void func_0000E42C(void *arg0, void *arg1);
-void func_0000E450(void *arg0, s32 arg1);
-u16 func_0000E468(void *arg0);
+s32 func_0000E41C(OskInputBox *arg0);
+s32 func_0000E424(OskInputBox *arg0);
+void func_0000E42C(OskInputBox *arg0, OskQuad *arg1);
+void func_0000E450(OskInputBox *arg0, s32 arg1);
+u16 func_0000E468(OskInputBox *arg0);
 s32 func_0000E6A0(OskStrList *lists, s32 n);
 void func_0000E7F0(OskStrList *lists, s32 n);
 M2C_UNK func_0000E870(...);

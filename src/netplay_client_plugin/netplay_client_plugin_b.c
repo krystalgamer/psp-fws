@@ -384,10 +384,10 @@ void func_000012BC(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     }
 }
 
-void func_00001318(s32 arg0, void *arg1) {
+void func_00001318(s32 arg0, NcpEvent *arg1) {
     u32 temp_v0;
 
-    temp_v0 = ((NcpEvent *)arg1)->flags;
+    temp_v0 = arg1->flags;
     if (((temp_v0 >> 8) & 0x80) || ((u32) ((temp_v0 & 0xFF) - 5) >= 2U)) {
 
     } else if (func_00004008() != 0) {
@@ -500,18 +500,18 @@ void func_0000181C(void) {
 
 }
 
-void func_00001824(s32 arg0) {
+void func_00001824(paf::PhHandler *arg0) {
     vsh::SetButtonNavigationString_Back((const wchar_t *) vsh::GetString_Back((Locale) -1));
     vsh::ShowButtonNavigation_Enter((bool) 1);
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_000023B0), (void*) (0));
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_000023B0), (void*) (0));
 }
 
 void func_00001884(void) {
 
 }
 
-void func_0000188C(s32 arg0, void *arg1) {
-    if (((u32) ((NcpEvent *)arg1)->flags >> 8) & 0x80) {
+void func_0000188C(s32 arg0, NcpEvent *arg1) {
+    if (((u32) arg1->flags >> 8) & 0x80) {
 
     } else {
         func_00005874();
@@ -566,8 +566,8 @@ void func_00001B30(void) {
 
 }
 
-void func_00001B38(s32 arg0, void *arg1) {
-    if ((((u32) ((NcpEvent *)arg1)->flags >> 8) & 0x80) || (D_00006CD0 != 1)) {
+void func_00001B38(s32 arg0, NcpEvent *arg1) {
+    if ((((u32) arg1->flags >> 8) & 0x80) || (D_00006CD0 != 1)) {
 
     } else {
         func_00005874();
@@ -597,8 +597,8 @@ void func_00001D44(void) {
 
 }
 
-void func_00001D4C(s32 arg0, void *arg1) {
-    if (((u32) ((NcpEvent *)arg1)->flags >> 8) & 0x80) {
+void func_00001D4C(s32 arg0, NcpEvent *arg1) {
+    if (((u32) arg1->flags >> 8) & 0x80) {
 
     } else {
         func_00005874();
@@ -641,10 +641,10 @@ extern "C" void func_00001F48(paf::PhWidget *w, paf::PhEvent *ev) {
     }
 }
 
-void func_0000209C(s32 arg0) {
+void func_0000209C(paf::PhHandler *arg0) {
     vsh::SetButtonNavigationString_Back(scePaf_BB3CBD19((paf::View *) paf::View::Find(D_0000E140), D_0000E158, -1));
     vsh::ShowButtonNavigation_Enter((bool) 0);
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_000012BC), (void*) (0));
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_000012BC), (void*) (0));
     Job_Start(0, (void *) func_00002528, arg0, -1, -1, &func_000015D4);
 }
 
@@ -652,8 +652,8 @@ void func_00002138(void) {
 
 }
 
-void func_00002140(s32 arg0, void *arg1) {
-    if (((u32) ((NcpEvent *)arg1)->flags >> 8) & 0x80) {
+void func_00002140(s32 arg0, NcpEvent *arg1) {
+    if (((u32) arg1->flags >> 8) & 0x80) {
 
     } else if (func_00003ECC() != 0) {
         sce_paf_private_printf(D_0000E25C);
@@ -708,8 +708,8 @@ void func_00002478(void) {
 
 }
 
-void func_00002480(s32 arg0, void *arg1) {
-    if (((u32) ((NcpEvent *)arg1)->flags >> 8) & 0x80) {
+void func_00002480(s32 arg0, NcpEvent *arg1) {
+    if (((u32) arg1->flags >> 8) & 0x80) {
 
     } else if (func_00004008() != 0) {
         sce_paf_private_printf(D_0000E25C);
@@ -776,8 +776,8 @@ void func_0000282C(void) {
 
 }
 
-void func_00002834(s32 arg0, void *arg1) {
-    if (((u32) ((NcpEvent *)arg1)->flags >> 8) & 0x80) {
+void func_00002834(s32 arg0, NcpEvent *arg1) {
+    if (((u32) arg1->flags >> 8) & 0x80) {
 
     } else {
         func_00005874();

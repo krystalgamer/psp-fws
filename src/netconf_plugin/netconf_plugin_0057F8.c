@@ -111,8 +111,8 @@ void func_00009688(void) {
     func_00002C90(5);
 }
 
-void func_000096C4(s32 arg0, void *arg1) {
-    if (((u32) ((NcEvent *)arg1)->flags >> 8) & 0x80) {
+void func_000096C4(s32 arg0, NcEvent *arg1) {
+    if (((u32) arg1->flags >> 8) & 0x80) {
 
     } else {
         func_00005C24(0);
@@ -202,12 +202,12 @@ void func_00005E80(void) {
     func_0000941C();
 }
 
-void func_00005E9C(void *arg0) {
+void func_00005E9C(NcWidget *arg0) {
     func_00005C24(0);
     func_00002C90(0);
     func_00000490();
     vsh::BusyIcon_Inc();
-    D_000130F8 = (s32)((NcWidget *)arg0)->sub1D0;
+    D_000130F8 = (s32)arg0->sub1D0;
     func_000011F0(D_000206E4, &D_000130F8, (s32) &func_00005F00);
 }
 #endif

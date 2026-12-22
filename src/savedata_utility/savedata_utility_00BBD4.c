@@ -24,7 +24,7 @@ void func_0000BBD4(void *self, void *p, void *q, s32 idx) {
     if (q != 0) {
         void *w;
         M2C_FIELD(self, void **, 4) = p;
-        M2C_FIELD(self, void **, 0x1C) = q;
+        ((SuListItem *)(self))->entry = q;
         func_0000B978(self, 2);
         w = (void *) M2C_FIELD(p, s32 *, 0x18);
         M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_0000BD50, self, -1, -1, (M2C_UNK *) func_0000BDD0);
@@ -61,7 +61,7 @@ s32 func_0000BD50(void *o, s32 job) {
     if (Job_isCanceled(job) != 0) {
         return -1;
     }
-    p = M2C_FIELD(M2C_FIELD(o, void **, 4), void **, 0x24);
+    p = ((SuPageCtx *)(M2C_FIELD(o, void **, 4)))->unk24;
     r = func_000114A8(M2C_FIELD(o, const char **, 0x1C), func_000136D8, M2C_FIELD(o, s32 *, 0xC), M2C_FIELD(p, s32 *, 0x18) * M2C_FIELD(p, s32 *, 0xC), 1);
     if (r < 0) {
         return -1;
@@ -76,13 +76,13 @@ void func_0000BDD0(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
         return;
     }
     func_00012714(((SuPageCtx *)((SdPreviewLoader *)arg1)->owner)->jobMgr, arg2, 3);
-    if (M2C_FIELD(M2C_FIELD(arg1, void **, 4), u8 *, 0x51) != 0) {
+    if (((SuPageCtx *)(M2C_FIELD(arg1, void **, 4)))->unk51 != 0) {
         ((Class_00025160 *)arg1)->Reset();
         M2C_FIELD(arg1, s32 *, 0x14) = -1;
         return;
     }
     if (arg0 == 0) {
-        void *w = M2C_FIELD(M2C_FIELD(arg1, void **, 4), void **, 0x38);
+        void *w = ((SuListPage *)(M2C_FIELD(arg1, void **, 4)))->ctx;
         s32 cur = M2C_FIELD(arg1, s32 *, 0x10);
         s32 sel = ((paf::PhXmList *)w)->itemCount != 0 ? ((paf::PhXmList *)w)->curIndex : -1;
         if (cur == sel) {
@@ -134,13 +134,12 @@ s32 func_00013960(void *self, s32 arg1) {
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013960);
 #endif
 
-void func_0000BF98(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg3)
-{
+void func_0000BF98(paf::PhWidget * w, paf::PhTimer * t, int id, SdPreviewLoader *arg3) {
     if (arg3 == 0) {
         w->KillTimerCB(0x65);
         return;
     }
-    if (func_0000ABD8(((SuPageCtx *)((SdPreviewLoader *)arg3)->owner)->jobMgr) != 0) {
+    if (func_0000ABD8(((SuPageCtx *)arg3->owner)->jobMgr) != 0) {
         w->KillTimerCB(0x65);
         return;
     }

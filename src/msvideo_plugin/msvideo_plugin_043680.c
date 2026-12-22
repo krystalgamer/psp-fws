@@ -544,119 +544,124 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_0005E278);
 #endif
 #if FW_VERSION == 100
 extern "C" void func_0005E398(s32 a0) {
-    char *arg0 = (char *)a0;
+    Mp4TrakBox *arg0 = (Mp4TrakBox *)a0;
     s32 *temp_a0;
     s32 *temp_a0_2;
 
-    M2C_FIELD(arg0, s32 *, 0) = 8;
-    if (M2C_FIELD(arg0, s32 *, 0xC) != 0) {
-        M2C_FIELD(arg0, s32 *, 0xC) = 0x5C;
-        M2C_FIELD(arg0, s32 *, 0) = 0x64;
+    arg0->size = 8;
+    if (arg0->tkhdSize != 0) {
+        arg0->tkhdSize = 0x5C;
+        arg0->size = 0x64;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x7C) != 0) {
+    if (arg0->edtsSize != 0) {
         func_0004447C(a0 + 0x7C);
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + M2C_FIELD(arg0, s32 *, 0x7C));
+        arg0->size = (s32) (arg0->size + arg0->edtsSize);
     }
-    if (M2C_FIELD(arg0, s32 *, 0x98) != 0) {
+    if (arg0->mdiaSize != 0) {
         func_0005E520(a0 + 0x98);
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + M2C_FIELD(arg0, s32 *, 0x98));
+        arg0->size = (s32) (arg0->size + arg0->mdiaSize);
     }
-    temp_a0 = M2C_FIELD(arg0, s32 **, 0x28C);
+    temp_a0 = arg0->tref;
     if (__builtin_expect(temp_a0 != NULL, 0)) {
         func_00044448(temp_a0);
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + *M2C_FIELD(arg0, s32 **, 0x28C));
+        arg0->size = (s32) (arg0->size + *arg0->tref);
     }
-    temp_a0_2 = M2C_FIELD(arg0, s32 **, 0x288);
+    temp_a0_2 = arg0->udta;
     if (__builtin_expect(temp_a0_2 != NULL, 0)) {
         func_0005E964(temp_a0_2);
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + *M2C_FIELD(arg0, s32 **, 0x288));
+        arg0->size = (s32) (arg0->size + *arg0->udta);
     }
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_0005E398);
 #endif
 
-void func_00044448(void *arg0) {
+void func_00044448(void *arg0_) {
+    Mp4TrefBox *arg0 = (Mp4TrefBox *)arg0_;
     s32 temp_v1;
-    void *temp_a1;
+    Mp4TrefTypeBox *temp_a1;
 
-    temp_a1 = M2C_FIELD(arg0, void **, 8);
-    M2C_FIELD(arg0, s32 *, 0) = 8;
+    temp_a1 = arg0->ref;
+    arg0->size = 8;
     if (temp_a1 != NULL) {
-        temp_v1 = (M2C_FIELD(temp_a1, u16 *, 8) * 4) + 8;
-        M2C_FIELD(temp_a1, s32 *, 0) = temp_v1;
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + temp_v1);
+        temp_v1 = (temp_a1->count * 4) + 8;
+        temp_a1->size = temp_v1;
+        arg0->size = (s32) (arg0->size + temp_v1);
     }
 }
 
-void func_0004447C(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 8;
-    if (M2C_FIELD(arg0, s32 *, 8) != 0) {
-        func_000444CC(arg0 + 8);
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + M2C_FIELD(arg0, s32 *, 8));
+void func_0004447C(void *arg0_) {
+    Mp4EdtsBox *arg0 = (Mp4EdtsBox *)arg0_;
+    arg0->size = 8;
+    if (arg0->elstSize != 0) {
+        func_000444CC((u8 *)arg0 + 8);
+        arg0->size = (s32) (arg0->size + arg0->elstSize);
     }
 }
 
-void func_000444CC(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) ((M2C_FIELD(arg0, s32 *, 0xC) * 0xC) + 0x10);
+void func_000444CC(void *arg0_) {
+    Mp4ElstBox *arg0 = (Mp4ElstBox *)arg0_;
+    arg0->size = (s32) ((arg0->entryCount * 0xC) + 0x10);
 }
 
-void func_0005E520(void *arg0) {
+void func_0005E520(void *arg0_) {
+    Mp4MdiaBox *arg0 = (Mp4MdiaBox *)arg0_;
     s32 temp_v0;
 
-    M2C_FIELD(arg0, s32 *, 0) = 8;
-    if (M2C_FIELD(arg0, s32 *, 0x94) != 0) {
-        func_0005E5BC(arg0 + 0x94);
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + M2C_FIELD(arg0, s32 *, 0x94));
+    arg0->size = 8;
+    if (arg0->minfSize != 0) {
+        func_0005E5BC((u8 *)arg0 + 0x94);
+        arg0->size = (s32) (arg0->size + arg0->minfSize);
     }
-    if (M2C_FIELD(arg0, s32 *, 8) != 0) {
-        M2C_FIELD(arg0, s32 *, 8) = 0x20;
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + 0x20);
+    if (arg0->mdhdSize != 0) {
+        arg0->mdhdSize = 0x20;
+        arg0->size = (s32) (arg0->size + 0x20);
     }
-    if (M2C_FIELD(arg0, s32 *, 0x30) != 0) {
-        temp_v0 = sce_paf_private_strlen((s32) (arg0 + 0x50)) + 0x21;
-        M2C_FIELD(arg0, s32 *, 0x30) = temp_v0;
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + temp_v0);
+    if (arg0->hdlrSize != 0) {
+        temp_v0 = sce_paf_private_strlen((s32) arg0->hdlrName) + 0x21;
+        arg0->hdlrSize = temp_v0;
+        arg0->size = (s32) (arg0->size + temp_v0);
     }
 }
 #if FW_VERSION == 100
 void func_0005E5BC(s32 a0) {
-    char *arg0 = (char *)a0;
+    Mp4MinfBox *arg0 = (Mp4MinfBox *)a0;
     s32 *temp_a0;
 
-    M2C_FIELD(arg0, s32 *, 0) = 8;
-    if (M2C_FIELD(arg0, s32 *, 8) != 0) {
-        M2C_FIELD(arg0, s32 *, 8) = 0x14;
-        M2C_FIELD(arg0, s32 *, 0) = 0x1C;
+    arg0->size = 8;
+    if (arg0->vmhdSize != 0) {
+        arg0->vmhdSize = 0x14;
+        arg0->size = 0x1C;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x1C) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x1C) = 0x10;
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + 0x10);
+    if (arg0->smhdSize != 0) {
+        arg0->smhdSize = 0x10;
+        arg0->size = (s32) (arg0->size + 0x10);
     }
-    if (M2C_FIELD(arg0, s32 *, 0x2C) != 0) {
+    if (arg0->dinfSize != 0) {
         func_0005EA5C(a0 + 0x2C);
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + M2C_FIELD(arg0, s32 *, 0x2C));
+        arg0->size = (s32) (arg0->size + arg0->dinfSize);
     }
-    temp_a0 = M2C_FIELD(arg0, s32 **, 0x158);
+    temp_a0 = arg0->extStbl;
     if (__builtin_expect(temp_a0 == NULL, 1)) {
-        if (M2C_FIELD(arg0, s32 *, 0x4C) != 0) {
+        if (arg0->stblSize != 0) {
             func_0005E698(a0 + 0x4C);
-            M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + M2C_FIELD(arg0, s32 *, 0x4C));
+            arg0->size = (s32) (arg0->size + arg0->stblSize);
         }
     } else {
         func_0005E698(temp_a0);
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + *M2C_FIELD(arg0, s32 **, 0x158));
+        arg0->size = (s32) (arg0->size + *arg0->extStbl);
     }
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_0005E5BC);
 #endif
 
-void func_0005E698(void *arg0) {
+void func_0005E698(void *arg0_) {
+    Mp4StblBox *arg0 = (Mp4StblBox *)arg0_;
     func_0003EB88(arg0);
-    if (M2C_FIELD(arg0, s32 *, 8) != 0) {
-        func_000446AC(arg0 + 8);
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + M2C_FIELD(arg0, s32 *, 8));
+    if (arg0->stsdSize != 0) {
+        func_000446AC((u8 *)arg0 + 8);
+        arg0->size = (s32) (arg0->size + arg0->stsdSize);
     }
 }
 
@@ -714,15 +719,16 @@ extern "C" void func_000446AC(void *arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_000446AC);
 #endif
 
-void func_0005E964(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0x18;
-    if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
-        func_0005E9DC(arg0 + 0x18);
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + M2C_FIELD(arg0, s32 *, 0x18));
+void func_0005E964(void *arg0_) {
+    Mp4UdtaBox *arg0 = (Mp4UdtaBox *)arg0_;
+    arg0->size = 0x18;
+    if (arg0->sub18Size != 0) {
+        func_0005E9DC((u8 *)arg0 + 0x18);
+        arg0->size = (s32) (arg0->size + arg0->sub18Size);
     }
-    if (M2C_FIELD(arg0, s32 *, 0x2C) != 0) {
-        func_0005EA1C(arg0 + 0x2C);
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + M2C_FIELD(arg0, s32 *, 0x2C));
+    if (arg0->sub2CSize != 0) {
+        func_0005EA1C((u8 *)arg0 + 0x2C);
+        arg0->size = (s32) (arg0->size + arg0->sub2CSize);
     }
 }
 
@@ -760,11 +766,12 @@ void func_0005EA1C(void *arg0) {
     }
 }
 
-void func_0005EA5C(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 8;
-    if (M2C_FIELD(arg0, s32 *, 8) != 0) {
-        func_0005EAAC(arg0 + 8);
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + M2C_FIELD(arg0, s32 *, 8));
+void func_0005EA5C(void *arg0_) {
+    Mp4DinfBox *arg0 = (Mp4DinfBox *)arg0_;
+    arg0->size = 8;
+    if (arg0->drefSize != 0) {
+        func_0005EAAC((u8 *)arg0 + 8);
+        arg0->size = (s32) (arg0->size + arg0->drefSize);
     }
 }
 

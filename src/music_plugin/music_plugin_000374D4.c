@@ -9,7 +9,7 @@ s32 func_000374D4(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     s32 temp_a1;
 
     *arg2 = 0;
-    temp_a1 = M2C_FIELD(D_0006306C, s32 (**)(), 8)();
+    temp_a1 = ((s32 (*)())((MusicPluginVt *)(D_0006306C))->fn08)();
     M2C_VFIELD(&D_00063070, s32, 0x18) = 1;
     M2C_VFIELD(&D_00063070, s32, 0x28) = -1;
     M2C_VFIELD(&D_00063070, s32, 0xC) = -1;

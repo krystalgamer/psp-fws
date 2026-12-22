@@ -12,12 +12,12 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPt
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
-void func_00004540(s32 arg0) {
+void func_00004540(paf::PhWidget *arg0) {
     void **temp_s0;
     void **temp_s1;
 
-    temp_s1 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001D20C), 0));
-    temp_s0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0));
+    temp_s1 = ((void **) arg0->paf::PhWidget::FindChild((char const*) (&D_0001D20C), 0));
+    temp_s0 = ((void **) arg0->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0));
     func_00003060();
     ((NcWidget *)temp_s1)->unk1FE = 0;
     ((NcWidget *)temp_s1)->unk1FF = 0;

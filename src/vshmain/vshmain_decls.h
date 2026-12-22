@@ -2402,7 +2402,7 @@ void func_00000DE4(s32 arg);
 void func_00000E50(paf::View *view);
 void func_00000EA4(void);
 void func_00001068(void);
-void func_000011FC(s32 arg0);
+void func_000011FC(paf::View *arg0);
 void func_0000122C(paf::View *view);
 s32 func_00001238(void);
 void func_00001290(void);
@@ -2461,7 +2461,7 @@ void func_0000328C(void);
 void func_00003488(void);
 void func_000034D4(void);
 void func_000035B0(void);
-void func_0000362C(s32 arg0);
+void func_0000362C(paf::View *arg0);
 s32 func_00003668(void);
 void func_0000377C(void);
 void func_00003994(void);
@@ -2524,11 +2524,11 @@ void func_00005C08(void);
 s32 func_00005C24(char *buf, const char *fmt, ...);
 void func_00005CD8(void);
 void func_00005CF8(void);
-void func_00005ED8(s32 arg0);
-void func_000060CC(s32 arg0, void *arg1);
+void func_00005ED8(paf::PhHandler *arg0);
+void func_000060CC(s32 arg0, VshMainObj *arg1);
 s32 func_000060EC(void);
 void func_000061D4(u32 mode);
-void func_00006300(s32 arg0, void *arg1);
+void func_00006300(s32 arg0, VshMainObj *arg1);
 void func_00006378(s32, s32);
 #ifdef __cplusplus
 void func_00006530(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
@@ -2543,7 +2543,7 @@ void func_0000726C(s32 arg);
 void func_000073B8(void);
 void func_0000746C(s32 a);
 void func_000074EC(const char *who);
-void func_00007554(s32 arg0, void *arg1);
+void func_00007554(s32 arg0, VshMainObj *arg1);
 #ifdef __cplusplus
 void func_000075C0(paf::PhWidget *w, VmBarEvent *ev);
 #endif
@@ -2659,7 +2659,7 @@ s32 func_0000C9CC(void *arg0, s32 arg1);
 void func_0000CA04(Unk_D_0003089C *m);
 #endif
 #if FW_VERSION == 100
-void func_0000CABC(void *arg0);
+void func_0000CABC(VshMainObj *arg0);
 #endif
 s32 func_0000CAC4(void);
 #if FW_VERSION == 100
@@ -2675,10 +2675,10 @@ u8 func_0000D5F4(void *arg0);
 s32 func_0000D6C0(struct Unk_D_0003089C *arg0);
 s32 func_0000D738(struct Unk_D_0003089C *m);
 #if FW_VERSION == 100
-s32 func_0000D7C4(void *arg0);
+s32 func_0000D7C4(VshMainObj *arg0);
 #endif
 #if FW_VERSION == 100
-s32 func_0000D804(void *arg0);
+s32 func_0000D804(VshMainObj *arg0);
 #endif
 #ifdef __cplusplus
 void func_0000D844(Unk_D_0003089C *m);
@@ -2715,13 +2715,13 @@ s32 func_0000E1AC(s32 arg0);
 #endif
 s32 func_0000E204(Unk_D_0003089C *m, s32 kind);
 #if FW_VERSION == 100
-void func_0000E30C(void *arg0, s32 arg1);
+void func_0000E30C(VshMainObj *arg0, s32 arg1);
 #endif
 void func_0000E340(void);
 s32 func_0000E688(void);
 s32 func_0000E770(s32, s32);
 void func_0000E884(void);
-void func_0000E8B4(void *arg0);
+void func_0000E8B4(VshMainObj *arg0);
 void func_0000E918(void);
 s32 func_0000E934(u32 argsize, void *argp);
 s32 func_0000EAB4(s32 a, s32 b);
@@ -2730,7 +2730,7 @@ void func_0000EBD8(void);
 M2C_UNK func_0000EBE4(M2C_UNK, M2C_UNK);
 void func_0000EC64(void);
 void func_0000EC84(void);
-void func_0000ECA4(s32 arg0);
+void func_0000ECA4(paf::PhHandler *arg0);
 void func_0000EFE0(s32 *arg0, s32 arg1);
 void func_0000F000(s32 *arg0, s32 arg1);
 void func_0000F040(void);
@@ -2741,13 +2741,13 @@ void func_0000F360(s32 *arg0, s32 arg1);
 void func_0000F3F8(s32 *arg0, s32 arg1);
 s32 func_0000F510(s32);
 #if FW_VERSION == 100
-void func_0000F588(void *arg0);
+void func_0000F588(VshMainObj *arg0);
 #endif
 #if FW_VERSION == 100
-void func_0000F5E8(void *arg0);
+void func_0000F5E8(VshMainObj *arg0);
 #endif
 #if FW_VERSION == 100
-void func_0000F640(void *arg0);
+void func_0000F640(VshMainObj *arg0);
 #endif
 #if FW_VERSION == 100
 void func_0000F6A0(M2C_UNK **arg0);
@@ -2763,7 +2763,7 @@ s32 func_0000FD24(s32);
 #ifdef __cplusplus
 void func_0000FD5C(paf::PhWidget *w);
 #endif
-s32 func_0000FD84(void *arg0);
+s32 func_0000FD84(VshMainVer152 *arg0);
 s32 func_0000FDE0(s32, s32);
 void func_0000FDFC(void);
 #ifdef __cplusplus
@@ -2821,10 +2821,10 @@ void func_000114BC(f32 *r, f32 *g, f32 *b, s32 idx);
 s32 func_000115B0(void);
 s32 func_00011684(s32);
 M2C_UNK func_00011830(s32);
-void func_00011988(void *arg0);
+void func_00011988(VshMainVer150 *arg0);
 s32 func_00011AC4(s32);
 s32 func_00011B04(s32, s32, s32);
-void func_00011DE4(void *arg0);
+void func_00011DE4(VshMainVer152 *arg0);
 void func_00012010(void);
 u8 func_00012088(void);
 void func_00012090(void);
@@ -2883,16 +2883,16 @@ void func_00014348(paf::View *view);
 void func_00014488(void);
 s32 func_00014508(void);
 void func_00014610(M2C_UNK **arg0);
-s32 func_00014A3C(void *arg0);
-s32 func_00014A44(void *arg0);
-s32 func_00014A4C(void *arg0);
-s32 func_00014A54(void *arg0);
-s32 func_00014A5C(void *arg0);
-s32 func_00014A64(void *arg0);
-s32 func_00014A6C(void *arg0);
-void func_00014A98(void *arg0, s32 arg1);
-void func_00014AB4(void *arg0, s32 arg1);
-void func_00014AD0(void *arg0, s32 arg1);
+s32 func_00014A3C(VshMainObj *arg0);
+s32 func_00014A44(VshMainObj *arg0);
+s32 func_00014A4C(VshMainObj *arg0);
+s32 func_00014A54(VshMainObj *arg0);
+s32 func_00014A5C(VshMainObj *arg0);
+s32 func_00014A64(VshMainObj *arg0);
+s32 func_00014A6C(VshMainObj *arg0);
+void func_00014A98(VshMainObj *arg0, s32 arg1);
+void func_00014AB4(VshMainObj *arg0, s32 arg1);
+void func_00014AD0(VshMainObj *arg0, s32 arg1);
 void func_00014B1C(void);
 s32 func_00014B90(void);
 s32 func_00014D54(void);
@@ -2954,7 +2954,7 @@ void func_00017C3C(s32 arg0);
 void func_00017F64(s32 arg0);
 void func_000184A4(struct Unk_func_000184A4_0 *arg0);
 void func_000184DC(Unk_D_0003089C *m);
-void func_000187A8(void *arg0);
+void func_000187A8(VshMainVer270C *arg0);
 M2C_UNK func_00019D58(...);
 void func_00019DE8(void);
 s32 func_00019EBC(struct Unk_func_00019EBC_0 *arg0);
@@ -2976,7 +2976,7 @@ s32 func_0001BD80(void);
 s32 func_0001BF38(Unk_D_0003089C *arg0);
 void func_0001C118(struct Unk_func_0001C118_0 *arg0);
 void func_0001C164(struct Unk_func_0001C164_0 *arg0);
-void func_0001C198(void *arg0);
+void func_0001C198(VshMainVer270A *arg0);
 s32 func_0001C534(s32, s32);
 void func_0001C6D8(void *arg0, s32 arg1);
 M2C_UNK func_0001C8D4(s32);
@@ -2988,12 +2988,12 @@ void ***func_0001D534(void ***arg0, struct Unk_func_0001D534_1 *arg1, void **arg
 void func_0001D924(s32 *arg0, s32 arg1);
 M2C_UNK func_0001D9BC(...);
 #if FW_VERSION == 100
-void func_0001D9DC(void *arg0);
+void func_0001D9DC(VshMainObj *arg0);
 #endif
 void func_0001DB5C(M2C_UNK **arg0);
 s32 func_0001E5E4(VshDims *info);
-void func_0001E734(s32 arg0);
-s32 func_0001E924(s32 arg0);
+void func_0001E734(paf::PhHandler *arg0);
+s32 func_0001E924(VshMainObj *arg0);
 #ifdef __cplusplus
 void func_0001E92C(paf::PhWidget *w, VmListItem *item);
 #endif
@@ -3090,7 +3090,7 @@ s32 func_00023E58(struct Unk_func_00023E58_0 *arg0);
 s32 func_00023E60(struct Unk_func_00023E60_0 *arg0);
 s32 func_00023E68(struct Unk_func_00023E68_0 *arg0);
 s32 func_00023E70(struct Unk_func_00023E70_0 *arg0);
-void func_00023E78(void *arg0, s32 *arg1);
+void func_00023E78(VshMainObj *arg0, s32 * arg1);
 void func_00023E9C(struct Unk_func_00023E9C_0 *arg0, s32 arg1);
 void func_00023EB8(struct Unk_func_00023EB8_0 *arg0, s32 arg1);
 void func_00023ED4(struct Unk_func_00023ED4_0 *arg0, s32 arg1);
@@ -3330,7 +3330,7 @@ void *vsh_36C11185(void);
 void vsh_388428D3(void);
 void vsh_3B9060A8(s32 arg0);
 s32 vsh_3E00F3B4(void);
-void vsh_3E6BFF60(void *arg0, s32 arg1, s32 arg2);
+void vsh_3E6BFF60(VshMainObj *arg0, s32 arg1, s32 arg2);
 void vsh_475ABD41(void);
 s32 vsh_4A619A1D(void);
 s32 vsh_51D34381(void);
@@ -3339,7 +3339,7 @@ void vsh_58925420(void);
 M2C_UNK vsh_595F8E64(...);
 void vsh_5D6F4A0B(u8 arg0);
 void vsh_5F6E172F(void);
-void vsh_60EA90BF(void *arg0);
+void vsh_60EA90BF(VshMainObj *arg0);
 u8 vsh_6545C704(u8 arg0);
 void vsh_6D4C06F7(u8 arg0);
 void vsh_7485813E(s32 arg0);
@@ -3359,9 +3359,9 @@ s32 vsh_B476E6EB(void);
 void vsh_B55C095C(const char *path);
 s32 vsh_B55DCA45(void);
 u8 vsh_C335AEE1(void);
-void vsh_C7D1D06C(void *arg0);
+void vsh_C7D1D06C(VshMainObj *arg0);
 void vsh_CA0FB42F(void);
-void vsh_D3FCBDD4(void *arg0);
+void vsh_D3FCBDD4(VshMainObj *arg0);
 void vsh_D4854F34(void);
 void vsh_E7C72B2B(void);
 void vsh_EB0F68C2(void);

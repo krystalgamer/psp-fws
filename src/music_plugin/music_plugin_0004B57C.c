@@ -208,8 +208,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004C38C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004C4C8);
 
-s32 func_0004C774(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk2C;
+s32 func_0004C774(MusicMainObj *arg0) {
+    return arg0->unk2C;
 }
 
 Class_00060938::Class_00060938() : unk4(0xFF), unk1C(-1), unk20(0xFF), unk24(0), unk28(0), unk2C(0), unk30(-1), unk34(-1) {

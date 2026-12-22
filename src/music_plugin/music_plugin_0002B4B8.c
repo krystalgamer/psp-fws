@@ -6,29 +6,29 @@
 
 #if FW_VERSION == 100
 Class_0005DFA0::~Class_0005DFA0() {
-    if (M2C_FIELD(this, Class_0005D078 **, 0x94)) {
-        delete M2C_FIELD(this, Class_0005D078 **, 0x94);
-        M2C_FIELD(this, Class_0005D078 **, 0x94) = 0;
+    if (this->unk94) {
+        delete this->unk94;
+        this->unk94 = 0;
     }
-    if (M2C_FIELD(this, Class_0005D078 **, 0x98)) {
-        delete M2C_FIELD(this, Class_0005D078 **, 0x98);
-        M2C_FIELD(this, Class_0005D078 **, 0x98) = 0;
+    if (this->unk98) {
+        delete this->unk98;
+        this->unk98 = 0;
     }
-    if (M2C_FIELD(this, Class_0005D078 **, 0x9C)) {
-        delete M2C_FIELD(this, Class_0005D078 **, 0x9C);
-        M2C_FIELD(this, Class_0005D078 **, 0x9C) = 0;
+    if (this->unk9C) {
+        delete this->unk9C;
+        this->unk9C = 0;
     }
-    if (M2C_FIELD(this, Class_0005D078 **, 0xA0)) {
-        delete M2C_FIELD(this, Class_0005D078 **, 0xA0);
-        M2C_FIELD(this, Class_0005D078 **, 0xA0) = 0;
+    if (this->unkA0) {
+        delete this->unkA0;
+        this->unkA0 = 0;
     }
-    if (M2C_FIELD(this, Class_0005D078 **, 0xA4)) {
-        delete M2C_FIELD(this, Class_0005D078 **, 0xA4);
-        M2C_FIELD(this, Class_0005D078 **, 0xA4) = 0;
+    if (this->unkA4) {
+        delete this->unkA4;
+        this->unkA4 = 0;
     }
-    if (M2C_FIELD(this, char **, 0x8C)) {
-        delete[] M2C_FIELD(this, char **, 0x8C);
-        M2C_FIELD(this, char **, 0x8C) = 0;
+    if (this->unk8C) {
+        delete[] this->unk8C;
+        this->unk8C = 0;
     }
 }
 

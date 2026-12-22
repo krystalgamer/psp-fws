@@ -509,8 +509,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_04DA94", _ZN16Class_000609C0_2D0Ev);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_0004EE10(void *arg0, s32 arg1) {
-    ((MusicMainObj *)arg0)->unk08 = arg1;
+void func_0004EE10(MusicMainObj *arg0, s32 arg1) {
+    arg0->unk08 = arg1;
 }
 #endif
 
@@ -553,11 +553,11 @@ INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004EE64);
 #endif
 
 #if FW_VERSION == 150
-s32 func_0004EEC0(void *arg0) {
+s32 func_0004EEC0(MusicMainObj *arg0) {
     s32 temp_v0;
     s32 var_a0;
 
-    temp_v0 = func_00030354(((MusicMainObj *)arg0)->unk34);
+    temp_v0 = func_00030354(arg0->unk34);
     if ((temp_v0 == 0) || (var_a0 = -1, (temp_v0 == 0x0A1FAFFF))) {
         D_00067CE4 = 0;
         var_a0 = 0;
@@ -567,11 +567,11 @@ s32 func_0004EEC0(void *arg0) {
 #endif
 
 #if FW_VERSION == 103
-s32 func_0004EEC0(void *arg0) {
+s32 func_0004EEC0(MusicMainObj *arg0) {
     s32 temp_v0;
     s32 var_a0;
 
-    temp_v0 = func_00030354(((MusicMainObj *)arg0)->unk28);
+    temp_v0 = func_00030354(arg0->unk28);
     if ((temp_v0 == 0) || (var_a0 = -1, (temp_v0 == 0x0A1FAFFF))) {
         D_00063134 = 0;
         var_a0 = 0;
@@ -581,11 +581,11 @@ s32 func_0004EEC0(void *arg0) {
 #endif
 
 #if FW_VERSION == 152
-s32 func_0004EEC0(void *arg0) {
+s32 func_0004EEC0(MusicMainObj *arg0) {
     s32 temp_v0;
     s32 var_a0;
 
-    temp_v0 = func_00030354(((MusicMainObj *)arg0)->unk34);
+    temp_v0 = func_00030354(arg0->unk34);
     if ((temp_v0 == 0) || (var_a0 = -1, (temp_v0 == 0x0A1FAFFF))) {
         D_00067664 = 0;
         var_a0 = 0;

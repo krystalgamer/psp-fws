@@ -17,7 +17,7 @@ void func_000075DC(struct Unk_func_000075DC_0 *arg0) {
     struct Unk_func_000075DC_var_v0 *var_v0;
 
     var_v1 = arg0->unk0;
-    var_v0 = M2C_FIELD(var_v1, void **, 4);
+    var_v0 = (struct Unk_func_000075DC_var_v0 *)((GpListNode *)var_v1)->prev;
     if (var_v0 != var_v1) {
         do {
             temp_s0 = var_v0->unk4;
@@ -26,7 +26,7 @@ void func_000075DC(struct Unk_func_000075DC_0 *arg0) {
             var_v0 = temp_s0;
         } while (temp_s0 != var_v1);
     }
-    M2C_FIELD(var_v1, M2C_UNK **, 4) = var_v1;
+    ((GpListNode *)var_v1)->prev = var_v1;
     arg0->unk4 = 0;
     temp_v0 = arg0->unk0;
     *temp_v0 = temp_v0;
@@ -36,12 +36,12 @@ void func_000075DC(struct Unk_func_000075DC_0 *arg0) {
 #if FW_VERSION >= 350
 void ***func_00007638(void ***arg0, struct Unk_func_00007638_1 *arg1, void **arg2) {
     void **temp_s0;
-    void *temp_v1;
+    GpListNode350 *temp_v1;
 
-    temp_v1 = *arg2;
-    temp_s0 = M2C_FIELD(temp_v1, void ***, 4);
-    *temp_s0 = M2C_FIELD(temp_v1, void **, 0);
-    M2C_FIELD(M2C_FIELD(temp_v1, void **, 0), void ***, 4) = temp_s0;
+    temp_v1 = (GpListNode350 *)*arg2;
+    temp_s0 = temp_v1->prev;
+    *temp_s0 = temp_v1->next;
+    ((GpListNode350 *)temp_v1->next)->prev = temp_s0;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     arg1->unk4 -= 1;
@@ -57,7 +57,7 @@ void ***func_00007638(void ***arg0, struct Unk_func_00007638_1 *arg1, void **arg
     temp_v1 = *arg2;
     temp_s0 = temp_v1->unk4;
     *temp_s0 = temp_v1->unk0;
-    M2C_FIELD(temp_v1->unk0, void ***, 4) = temp_s0;
+    ((GpListNode *)temp_v1->unk0)->prev = (M2C_UNK *)temp_s0;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);

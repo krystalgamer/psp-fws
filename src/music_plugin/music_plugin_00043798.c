@@ -184,12 +184,12 @@ s32 func_00043CB0(s32 arg0, s32 *arg1) {
     return 0;
 }
 
-void func_00043CBC(void *arg0, s32 arg1) {
-    ((MusicMainObj *)arg0)->unk3C = arg1;
+void func_00043CBC(MusicMainObj *arg0, s32 arg1) {
+    arg0->unk3C = arg1;
 }
 
-s32 func_00043CC4(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk3C;
+s32 func_00043CC4(MusicMainObj *arg0) {
+    return arg0->unk3C;
 }
 
 #if FW_VERSION == 100
@@ -224,12 +224,12 @@ extern "C" s32 func_00043D48(char *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_00043D48);
 #endif
 
-s32 func_00043DC4(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk40;
+s32 func_00043DC4(MusicMainObj *arg0) {
+    return arg0->unk40;
 }
 
-s32 func_00043DCC(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk44;
+s32 func_00043DCC(MusicMainObj *arg0) {
+    return arg0->unk44;
 }
 
 #if FW_VERSION == 100

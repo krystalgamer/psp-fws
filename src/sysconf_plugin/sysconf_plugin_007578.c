@@ -140,8 +140,8 @@ void func_000079C4(void) {
 
 }
 
-void func_000079CC(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000079C4), (void*) (0));
+void func_000079CC(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000079C4), (void*) (0));
 }
 
 void func_0000B634(paf::PhWidget *w, paf::PhEvent *e, void *arg)
@@ -177,8 +177,8 @@ void func_00007BEC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     func_00007578(paf::WidgetCast<paf::PhXmList>(w), arg, e->unkC);
 }
 
-void func_0000B79C(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000079C4), (void*) (0));
+void func_0000B79C(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000079C4), (void*) (0));
 }
 
 void func_00007C88(paf::PhWidget *w)
@@ -1064,8 +1064,8 @@ void func_0000A92C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     }
 }
 
-void func_0000A9F0(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000A748), (void*) (0));
+void func_0000A9F0(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000A748), (void*) (0));
 }
 
 void func_0000FC68(paf::PhWidget *w, paf::PhEvent *e, void *arg)

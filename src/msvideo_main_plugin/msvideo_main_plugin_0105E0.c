@@ -352,12 +352,12 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_0105E0", func_00013D7C);
 #if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_0105E0", func_00013DF8);
 #else
-s32 func_00013DF8(void *arg0, s32 arg1) {
+s32 func_00013DF8(MsVideoMainObj *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 6;
     if (arg1 != 0) {
-        var_v0 = func_0002CC00(arg1, ((((MsVideoMainObj *)arg0)->unk38 ^ 2) != 0) ? 0 : 2);
+        var_v0 = func_0002CC00(arg1, ((arg0->unk38 ^ 2) != 0) ? 0 : 2);
     }
     return var_v0;
 }
@@ -644,7 +644,7 @@ s32 func_000161DC(struct Unk_func_000161DC_0 *arg0) {
 
 #if FW_VERSION >= 301 && FW_VERSION < 350
 s32 func_000161DC(struct Unk_func_000161DC_0 *arg0) {
-    return ((MsVideoMainVer68 *)arg0)->unkA0.s;
+    return ((MsVideoMainVer68 *)arg0)->unkA0;
 }
 #endif
 
@@ -792,12 +792,12 @@ s32 func_00016A18(void *arg0, s32 arg1) {
     var_s1 = 0x1F;
     var_s0 = arg0;
     do {
-        temp_a1 = ((MsVideoMainObj *)var_s0)->unk18.s;
+        temp_a1 = ((MsVideoMainObj *)var_s0)->unk18;
         var_s1 -= 1;
-        if (((s32) temp_a1 != (s32) 0) && ((s32) (((MsVideoMainObj *)var_s0)->unk08.p) == (s32) arg1)) {
+        if (((s32) temp_a1 != (s32) 0) && ((s32) ((void *)((MsVideoMainObj *)var_s0)->unk08) == (s32) arg1)) {
             var_s3 += 1;
             Job_Cancel(0, temp_a1);
-            temp_v0 = ((MsVideoMainObj *)var_s0)->unk08.p;
+            temp_v0 = (void *)((MsVideoMainObj *)var_s0)->unk08;
             if (temp_v0 != NULL) {
                 temp_v0->unk65 = 1;
             }
@@ -818,14 +818,14 @@ s32 func_00016A18(void *arg0, s32 arg1) {
     var_s1 = 0x1F;
     var_s0 = arg0;
     do {
-        temp_a1 = ((MsVideoMainObj *)var_s0)->unk18.s;
+        temp_a1 = ((MsVideoMainObj *)var_s0)->unk18;
         var_s1 -= 1;
-        if (((s32) temp_a1 != (s32) 0) && ((s32) (((MsVideoMainObj *)var_s0)->unk08.p) == (s32) arg1)) {
+        if (((s32) temp_a1 != (s32) 0) && ((s32) ((void *)((MsVideoMainObj *)var_s0)->unk08) == (s32) arg1)) {
             var_s3 += 1;
             Job_Cancel(0, temp_a1);
-            temp_v0 = ((MsVideoMainObj *)var_s0)->unk08.p;
+            temp_v0 = (void *)((MsVideoMainObj *)var_s0)->unk08;
             if (temp_v0 != NULL) {
-                ((MsVideoMainBytes *)temp_v0)->s65 = 1;
+                ((MsVideoMainObj *)temp_v0)->unk65 = 1;
             }
         }
         var_s0 += 0x14;
@@ -846,14 +846,14 @@ s32 func_00016AA8(void *arg0) {
     var_s1 = 0x1F;
     var_s0 = arg0;
     do {
-        temp_v0 = ((MsVideoMainObj *)var_s0)->unk18.s;
+        temp_v0 = ((MsVideoMainObj *)var_s0)->unk18;
         var_s1 -= 1;
         if (temp_v0 != 0) {
             var_s2 += 1;
             Job_Cancel(0, temp_v0);
-            temp_v0_2 = ((MsVideoMainObj *)var_s0)->unk08.p;
+            temp_v0_2 = (void *)((MsVideoMainObj *)var_s0)->unk08;
             if (temp_v0_2 != NULL) {
-                ((MsVideoMainBytes *)temp_v0_2)->s65 = 1;
+                ((MsVideoMainObj *)temp_v0_2)->unk65 = 1;
             }
         }
         var_s0 += 0x14;
@@ -872,12 +872,12 @@ s32 func_00016AA8(void *arg0) {
     var_s1 = 0x1F;
     var_s0 = arg0;
     do {
-        temp_v0 = ((MsVideoMainObj *)var_s0)->unk18.s;
+        temp_v0 = ((MsVideoMainObj *)var_s0)->unk18;
         var_s1 -= 1;
         if (temp_v0 != 0) {
             var_s2 += 1;
             Job_Cancel(0, temp_v0);
-            temp_v0_2 = ((MsVideoMainObj *)var_s0)->unk08.p;
+            temp_v0_2 = (void *)((MsVideoMainObj *)var_s0)->unk08;
             if (temp_v0_2 != NULL) {
                 temp_v0_2->unk65 = 1;
             }
@@ -920,8 +920,8 @@ s32 func_00016CA8(struct Unk_func_00016CA8_0 *arg0, s32 arg1) {
     if (arg1 != 0) {
         do {
             var_a2 -= 1;
-            if (((MsVideoMainObj *)var_v1)->unk08.s == arg1) {
-                var_a3 += ((MsVideoMainObj *)var_v1)->unk18.s != 0;
+            if (((MsVideoMainObj *)var_v1)->unk08 == arg1) {
+                var_a3 += ((MsVideoMainObj *)var_v1)->unk18 != 0;
             }
             var_v1 += 0x14;
         } while (var_a2 >= 0);
@@ -1550,7 +1550,7 @@ u8 func_0001F03C(struct Unk_func_0001F03C_0 *arg0) {
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 u8 func_0001F03C(struct Unk_func_0001F03C_0 *arg0) {
-    return ((MsVideoMainBytes *)arg0)->u76;
+    return ((MsVideoMainObj *)arg0)->unk76;
 }
 #endif
 
@@ -1566,7 +1566,7 @@ u8 func_0001F044(struct Unk_func_0001F044_0 *arg0) {
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 u8 func_0001F044(struct Unk_func_0001F044_0 *arg0) {
-    return ((MsVideoMainBytes *)arg0)->u74;
+    return ((MsVideoMainObj *)arg0)->unk74;
 }
 #endif
 
@@ -1582,7 +1582,7 @@ u8 func_0001F04C(struct Unk_func_0001F04C_0 *arg0) {
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 u8 func_0001F04C(struct Unk_func_0001F04C_0 *arg0) {
-    return ((MsVideoMainBytes *)arg0)->u75;
+    return ((MsVideoMainObj *)arg0)->unk75;
 }
 #endif
 
@@ -1598,7 +1598,7 @@ u8 func_0001F054(struct Unk_func_0001F054_0 *arg0) {
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 u8 func_0001F054(struct Unk_func_0001F054_0 *arg0) {
-    return ((MsVideoMainBytes *)arg0)->u77;
+    return ((MsVideoMainObj *)arg0)->unk77;
 }
 #endif
 
@@ -1643,11 +1643,11 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_0105E0", func_0001F68C);
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_0105E0", func_0001F720);
 
 #if FW_VERSION >= 310 && FW_VERSION < 352
-s32 func_0002145C(void *arg0, s32 arg1, s32 arg2) {
+s32 func_0002145C(MsVideoMainObj *arg0, s32 arg1, s32 arg2) {
     s32 var_v0;
 
     var_v0 = 0;
-    if (((MsVideoMainBytes *)arg0)->uCC != 0) {
+    if (arg0->unkCC != 0) {
 
     } else {
         var_v0 = func_0001E6AC((s32) arg0, arg1, arg2);
@@ -1657,11 +1657,11 @@ s32 func_0002145C(void *arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 352
-s32 func_00021618(void *arg0, s32 arg1, s32 arg2) {
+s32 func_00021618(MsVideoMainObj *arg0, s32 arg1, s32 arg2) {
     s32 var_v0;
 
     var_v0 = 0;
-    if (((MsVideoMainBytes *)arg0)->uCC != 0) {
+    if (arg0->unkCC != 0) {
 
     } else {
         var_v0 = func_0001E7D4((s32) arg0, arg1, arg2);
@@ -1671,11 +1671,11 @@ s32 func_00021618(void *arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION == 311
-s32 func_0002148C_v311(void *arg0, s32 arg1, s32 arg2) {
+s32 func_0002148C_v311(MsVideoMainObj *arg0, s32 arg1, s32 arg2) {
     s32 var_v0;
 
     var_v0 = 0;
-    if (((MsVideoMainBytes *)arg0)->uCC != 0) {
+    if (arg0->unkCC != 0) {
 
     } else {
         var_v0 = func_0001E7D4((s32) arg0, arg1, arg2);
@@ -1685,11 +1685,11 @@ s32 func_0002148C_v311(void *arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION == 310
-s32 func_0002148C_v310(void *arg0, s32 arg1, s32 arg2) {
+s32 func_0002148C_v310(MsVideoMainObj *arg0, s32 arg1, s32 arg2) {
     s32 var_v0;
 
     var_v0 = 0;
-    if (((MsVideoMainBytes *)arg0)->uCC != 0) {
+    if (arg0->unkCC != 0) {
 
     } else {
         var_v0 = func_0001E7D4((s32) arg0, arg1, arg2);
@@ -1752,8 +1752,8 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_0105E0", func_0001F950);
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 void func_0001F950(struct Unk_func_0001F950_0 *arg0) {
-    if (((MsVideoMainBytes *)arg0)->uD0 == 0) {
-        ((MsVideoMainBytes *)arg0)->uD0 = 1U;
+    if (((MsVideoMainObj *)arg0)->unkD0 == 0) {
+        ((MsVideoMainObj *)arg0)->unkD0 = 1U;
         ((MsVideoMainObj *)arg0)->unkD4 = 1;
     }
 }

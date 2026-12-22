@@ -11,7 +11,7 @@ extern "C" s32 func_00039008(s32 arg0) {
     s32 r = 0;
     if (arg0 != D_00063070.unk18) {
         func_00039980(arg0, &x, &y);
-        r = M2C_FIELD(D_0006306C, s32 (**)(s32, s32), 0xC)(y, x);
+        r = ((s32 (*)(s32, s32))((MusicPluginVt *)(D_0006306C))->fn0C)(y, x);
         if (r == 0) {
             D_00063070.unk18 = arg0;
         }

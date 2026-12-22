@@ -65,10 +65,10 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000670);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000007AC);
 
-void func_000008B0(void *arg0) {
-    ((HvTriple *)arg0)->a = 0;
-    ((HvTriple *)arg0)->b = 0;
-    ((HvTriple *)arg0)->c = 0;
+void func_000008B0(HvTriple *arg0) {
+    arg0->a = 0;
+    arg0->b = 0;
+    arg0->c = 0;
 }
 
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000008C0);
@@ -217,21 +217,21 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000408);
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
-s32 func_000004F4(void *arg0) {
+s32 func_000004F4(HvThreadObj *arg0) {
     s32 var_v1;
 
-    var_v1 = ((HvThreadObj *)arg0)->state;
+    var_v1 = arg0->state;
     if ((var_v1 & 1) == 0) {
         if (var_v1 & 2) {
             func_000015CC(3);
-            var_v1 = ((HvThreadObj *)arg0)->state;
+            var_v1 = arg0->state;
         }
     } else {
         func_00001368();
-        var_v1 = ((HvThreadObj *)arg0)->state;
+        var_v1 = arg0->state;
     }
     if ((var_v1 & 4) == 0) {
-        ((HvThreadObj *)arg0)->state = 0;
+        arg0->state = 0;
     } else {
         if (func_0000398C() >= 2) {
             func_00003A30(0);
@@ -240,34 +240,34 @@ s32 func_000004F4(void *arg0) {
             func_00000140();
         }
         vshReceivePowerCallback(2);
-        ((HvThreadObj *)arg0)->state = 0;
+        arg0->state = 0;
     }
     return 0;
 }
 #endif
 
 #if FW_VERSION == 260
-s32 func_000004F4(void *arg0) {
+s32 func_000004F4(HvThreadObj *arg0) {
     s32 var_v1;
 
-    var_v1 = ((HvThreadObj *)arg0)->state;
+    var_v1 = arg0->state;
     if ((var_v1 & 1) == 0) {
         if (var_v1 & 2) {
             func_00001468(3);
-            var_v1 = ((HvThreadObj *)arg0)->state;
+            var_v1 = arg0->state;
         }
     } else {
         func_00001368();
-        var_v1 = ((HvThreadObj *)arg0)->state;
+        var_v1 = arg0->state;
     }
     if ((var_v1 & 4) == 0) {
-        ((HvThreadObj *)arg0)->state = 0;
+        arg0->state = 0;
     } else {
         if (func_0000398C() >= 2) {
             func_00001760();
         }
         vshReceivePowerCallback(2);
-        ((HvThreadObj *)arg0)->state = 0;
+        arg0->state = 0;
     }
     return 0;
 }

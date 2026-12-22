@@ -161,7 +161,7 @@ s32 func_00038EFC(void) {
 
     var_v0 = 0;
     if (M2C_VFIELD(&D_00063070, s32, 0x30) != -1) {
-        var_v0 = M2C_FIELD(D_0006306C, s32 (**)(), 0x18)();
+        var_v0 = ((s32 (*)())((MusicPluginVt *)(D_0006306C))->fn18)();
         M2C_VFIELD(&D_00063070, s32, 0x30) = -1;
         D_0006306C = NULL;
     }

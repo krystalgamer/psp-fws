@@ -161,9 +161,9 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_004FAC", func_000056E4);
 #endif
 
 #if FW_VERSION == 250
-s32 func_000056E4(void *arg0, s32 arg1) {
+s32 func_000056E4(LftvMainObj *arg0, s32 arg1) {
     if ((u32) (arg1 - 1) < 5U) {
-        ((LftvMainObj *)arg0)->unk510 = arg1;
+        arg0->unk510 = arg1;
     }
     return 0;
 }
@@ -174,8 +174,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_004FAC", func_000056FC);
 #endif
 
 #if FW_VERSION == 250
-void func_000056FC(void *arg0, s32 arg1) {
-    ((LftvMainObj *)arg0)->unk51C = arg1;
+void func_000056FC(LftvMainObj *arg0, s32 arg1) {
+    arg0->unk51C = arg1;
 }
 #endif
 
@@ -184,10 +184,10 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_004FAC", func_00005704);
 #endif
 
 #if FW_VERSION == 250
-void func_00005704(void *arg0, s32 *arg1) {
+void func_00005704(LftvMainObj *arg0, s32 * arg1) {
     if (arg1 != NULL) {
-        sce_paf_private_strncpy(arg0 + 0x520, arg1, 7);
-        ((LftvMainObj *)arg0)->unk527 = 0;
+        sce_paf_private_strncpy(((u8 *)arg0) + 0x520, arg1, 7);
+        arg0->unk527 = 0;
     }
 }
 #endif
@@ -237,9 +237,9 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_004FAC", func_00005C54);
 #endif
 
 #if FW_VERSION == 250
-void func_00005C54(void *arg0, s32 *arg1) {
-    sce_paf_private_strncpy(arg0 + 0x2DC, arg1, 0x100);
-    ((LftvMainObj *)arg0)->unk3DB = 0;
+void func_00005C54(LftvMainObj *arg0, s32 * arg1) {
+    sce_paf_private_strncpy(((u8 *)arg0) + 0x2DC, arg1, 0x100);
+    arg0->unk3DB = 0;
 }
 #endif
 
@@ -248,13 +248,13 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_004FAC", func_00005C84);
 #endif
 
 #if FW_VERSION == 250
-void func_00005C84(void *arg0, s32 *arg1) {
-    sce_paf_private_strncpy(arg0 + 0x3DC, arg1, 0x10);
-    ((LftvMainObj *)arg0)->unk3EB = 0;
+void func_00005C84(LftvMainObj *arg0, s32 * arg1) {
+    sce_paf_private_strncpy(((u8 *)arg0) + 0x3DC, arg1, 0x10);
+    arg0->unk3EB = 0;
 }
 
-void func_00005CB4(void *arg0, s32 arg1) {
-    ((LftvMainObj *)arg0)->unk3EC = arg1;
+void func_00005CB4(LftvMainObj *arg0, s32 arg1) {
+    arg0->unk3EC = arg1;
 }
 #endif
 
@@ -263,8 +263,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_004FAC", func_00005CBC);
 #endif
 
 #if FW_VERSION < 270
-void func_00005CBC(void *arg0, s32 arg1) {
-    ((LftvMainObj *)arg0)->unk3F0 = arg1;
+void func_00005CBC(LftvMainObj *arg0, s32 arg1) {
+    arg0->unk3F0 = arg1;
 }
 #endif
 
@@ -275,9 +275,9 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_004FAC", func_00005CC4);
 #endif
 
 #if FW_VERSION == 250
-void func_00005CC4(void *arg0, s32 *arg1) {
-    sce_paf_private_strncpy(arg0 + 0x3F4, arg1, 0x21);
-    ((LftvMainObj *)arg0)->unk414 = 0;
+void func_00005CC4(LftvMainObj *arg0, s32 * arg1) {
+    sce_paf_private_strncpy(((u8 *)arg0) + 0x3F4, arg1, 0x21);
+    arg0->unk414 = 0;
 }
 #endif
 
@@ -286,29 +286,29 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_004FAC", func_00005CF4);
 #endif
 
 #if FW_VERSION == 250
-void func_00005CF4(void *arg0, s32 *arg1) {
-    sce_paf_private_strncpy(arg0 + 0x415, arg1, 7);
-    ((LftvMainObj *)arg0)->unk41B = 0;
+void func_00005CF4(LftvMainObj *arg0, s32 * arg1) {
+    sce_paf_private_strncpy(((u8 *)arg0) + 0x415, arg1, 7);
+    arg0->unk41B = 0;
 }
 
-void func_00005D24(void *arg0, s32 arg1) {
-    ((LftvMainObj *)arg0)->unk41C = arg1;
+void func_00005D24(LftvMainObj *arg0, s32 arg1) {
+    arg0->unk41C = arg1;
 }
 #endif
 
 #if FW_VERSION < 270
-void func_00005D2C(void *arg0, s32 arg1) {
-    ((LftvMainObj *)arg0)->unk420 = arg1;
+void func_00005D2C(LftvMainObj *arg0, s32 arg1) {
+    arg0->unk420 = arg1;
 }
 
-void func_00005D34(void *arg0, s32 arg1) {
-    ((LftvMainObj *)arg0)->unk424 = arg1;
+void func_00005D34(LftvMainObj *arg0, s32 arg1) {
+    arg0->unk424 = arg1;
 }
 #endif
 
 #if FW_VERSION < 282
-void func_00005D3C(void *arg0, s32 arg1) {
-    ((LftvMainObj *)arg0)->unk428 = arg1;
+void func_00005D3C(LftvMainObj *arg0, s32 arg1) {
+    arg0->unk428 = arg1;
 }
 #endif
 
@@ -317,14 +317,14 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_004FAC", func_00005D44);
 #endif
 
 #if FW_VERSION < 270
-void func_00005D44(void *arg0, s32 arg1) {
-    ((LftvMainObj *)arg0)->unk42C = arg1;
+void func_00005D44(LftvMainObj *arg0, s32 arg1) {
+    arg0->unk42C = arg1;
 }
 #endif
 
 #if FW_VERSION < 282
-void func_00005D4C(void *arg0, s32 arg1) {
-    ((LftvMainObj *)arg0)->unk430 = arg1;
+void func_00005D4C(LftvMainObj *arg0, s32 arg1) {
+    arg0->unk430 = arg1;
 }
 #endif
 
@@ -333,8 +333,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_004FAC", func_00005D54);
 #endif
 
 #if FW_VERSION == 250
-void func_00005D54(void *arg0, s32 arg1) {
-    ((LftvMainObj *)arg0)->unk514 = arg1;
+void func_00005D54(LftvMainObj *arg0, s32 arg1) {
+    arg0->unk514 = arg1;
 }
 #endif
 
@@ -363,23 +363,23 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_004FAC", func_00005D64);
 #endif
 
 #if FW_VERSION == 250
-void func_00005D64(void *arg0, s32 *arg1) {
-    sce_paf_private_strncpy(arg0 + 0x588, arg1, 0x21);
-    ((LftvMainObj *)arg0)->unk5A8 = 0;
+void func_00005D64(LftvMainObj *arg0, s32 * arg1) {
+    sce_paf_private_strncpy(((u8 *)arg0) + 0x588, arg1, 0x21);
+    arg0->unk5A8 = 0;
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_004FAC", func_00005D94);
 
-void func_00005DE8(void *arg0) {
-    ((LftvMainObj *)arg0)->unk08 = 0;
-    ((LftvMainObj *)arg0)->unk00 = -1;
-    ((LftvMainObj *)arg0)->unk04 = -1;
+void func_00005DE8(LftvMainObj *arg0) {
+    arg0->unk08 = 0;
+    arg0->unk00 = -1;
+    arg0->unk04 = -1;
 }
 
-void func_00005DFC(void *arg0) {
-    ((LftvMainObj *)arg0)->unk08 = 0;
-    ((LftvMainObj *)arg0)->unk00 = -1;
-    ((LftvMainObj *)arg0)->unk04 = -1;
+void func_00005DFC(LftvMainObj *arg0) {
+    arg0->unk08 = 0;
+    arg0->unk00 = -1;
+    arg0->unk04 = -1;
 }
 #endif
 

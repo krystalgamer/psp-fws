@@ -164,14 +164,14 @@ s32 func_00008974(s32 a0, s32 a1, s32 a2) {
         paf::PhEvent ev;
         if (arg0[0x1D] & 1) {
             ev.type = (ev.type & 0xFFFF0000) | 0x401;
-            s32 r = M2C_FIELD(arg2, s32 (**)(void), 0x5C)();
+            s32 r = ((s32 (*)(void))((SuVt *)(arg2))->fn5C)();
             ev.unkC = r;
             ev.unk10 = r;
             func_00008BE8(arg1, &ev, arg0);
         }
         if (arg0[0x1D] & 2) {
             ev.type = (ev.type & 0xFFFF0000) | 0x400;
-            s32 r = M2C_FIELD(arg2, s32 (**)(void), 0x58)();
+            s32 r = ((s32 (*)(void))((SuVt *)(arg2))->fn58)();
             ev.unkC = r;
             ev.unk10 = r;
             func_00008BE8(arg1, &ev, arg0);
@@ -184,7 +184,7 @@ s32 func_00008A68(void *arg0, u32 arg1) {
     s32 var_v1;
     u32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, u32 *, 0x10);
+    temp_v0 = ((SuWidget *)arg0)->flags10;
     var_v1 = 0;
     if (temp_v0 >= 2U) {
         var_v1 = arg1 < (u32) (M2C_FIELD(arg0, s32 *, 0xC) * M2C_FIELD(arg0, s32 *, 0x18) * (temp_v0 - 2));
@@ -402,15 +402,15 @@ void func_00008F58(void *t, s32 idx)
     if (idx > M2C_FIELD(t, s32 *, 8)) {
         goto clr;
     }
-    if (M2C_FIELD(t, u8 **, 0xC) == 0) {
+    if (((SuEntryTable *)(t))->entries == 0) {
         goto clr;
     }
-    e = M2C_FIELD(t, u8 **, 0xC) + idx * 0x34;
+    e = ((SuEntryTable *)(t))->entries + idx * 0x34;
     if (func_00017CCC((const char *) e, e + 0x20) >= 0) {
         return;
     }
 clr:
-    sce_paf_private_memset(M2C_FIELD(t, u8 **, 0xC) + idx * 0x34 + 0x20, 0, 0x10);
+    sce_paf_private_memset(((SuEntryTable *)(t))->entries + idx * 0x34 + 0x20, 0, 0x10);
 }
 
 s32 func_00008FEC(s32 arg0, s32 arg1) {
@@ -449,7 +449,7 @@ s32 func_000090CC(s32 arg0, s32 idx, s32 n) {
     if (n == -1) {
         n = M2C_FIELD(arg0, s32 *, 8);
     }
-    func_0000B86C(M2C_FIELD(arg0, char **, 0x10) + idx * 0x34, n, 0x34, func_0000912C);
+    func_0000B86C(((SdNewData *)(arg0))->title + idx * 0x34, n, 0x34, func_0000912C);
     return M2C_FIELD(arg0, s32 *, 8);
 }
 
@@ -524,21 +524,21 @@ s32 func_00009288(s32 self_, s32 a, s32 b, s32 c) {
     if (r < 0) {
         return r;
     }
-    if (M2C_FIELD(self, u8 **, 0xC) != 0) {
-        delete[] M2C_FIELD(self, u8 **, 0xC);
+    if (((SuEntryTable *)(self))->entries != 0) {
+        delete[] ((SuEntryTable *)(self))->entries;
     }
-    M2C_FIELD(self, u8 **, 0xC) = new u8[0x34];
-    if (M2C_FIELD(self, u8 **, 0xC) == 0) {
+    ((SuEntryTable *)(self))->entries = new u8[0x34];
+    if (((SuEntryTable *)(self))->entries == 0) {
         return -100;
     }
-    sce_paf_private_memcpy(M2C_FIELD(self, u8 **, 0xC), buf, 0x20);
-    sce_paf_private_memset(M2C_FIELD(self, u8 **, 0xC) + 0x20, 0, 0x10);
+    sce_paf_private_memcpy(((SuEntryTable *)(self))->entries, buf, 0x20);
+    sce_paf_private_memset(((SuEntryTable *)(self))->entries + 0x20, 0, 0x10);
     M2C_FIELD(self, s32 *, 8) = 1;
-    M2C_FIELD(self, u8 **, 0x10) = M2C_FIELD(self, u8 **, 0xC);
+    M2C_FIELD(self, u8 **, 0x10) = ((SuEntryTable *)(self))->entries;
     if (func_0000998C((s32) buf) == 0) {
         return 0x80102101;
     }
-    func_00017CCC((const char *) buf, M2C_FIELD(self, u8 **, 0xC) + 0x20);
+    func_00017CCC((const char *) buf, ((SuEntryTable *)(self))->entries + 0x20);
     M2C_FIELD(self, u8 *, 5) = 1;
     return 0;
 }
@@ -728,11 +728,11 @@ s32 func_000098EC(void *o, s32 i) {
     s32 x = M2C_FIELD(o, s32 *, 8);
     s32 n;
 
-    if (M2C_FIELD(o, char **, 0x10) == 0) {
+    if (((SdNewData *)(o))->title == 0) {
         return -1;
     }
-    n = sce_paf_private_strlen(M2C_FIELD(o, char **, 0x10) + i * 0x34);
-    sce_paf_private_memcpy(buf, M2C_FIELD(o, char **, 0x10) + i * 0x34, n);
+    n = sce_paf_private_strlen(((SdNewData *)(o))->title + i * 0x34);
+    sce_paf_private_memcpy(buf, ((SdNewData *)(o))->title + i * 0x34, n);
     buf[n] = 0;
     func_00009B10(M2C_FIELD(o, s32 *, 0xC), x, buf);
     M2C_FIELD(o, s32 *, 8) = M2C_FIELD(o, s32 *, 8) - 1;
@@ -850,7 +850,7 @@ void func_00009EFC(void *arg0, s32 arg1) {
 }
 
 void func_00009F14(void *arg0, paf::PhWidget *w, s32 a2, s32 a3) {
-    void *p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void **, 0x24);
+    void *p = ((SuPageCtx *)(((SuListPage *)(arg0))->ctx))->unk24;
     w->SetCallBack(0x80004, func_00008BE8, p);
     M2C_FIELD(arg0, s32 *, 0x18) = a2;
     M2C_FIELD(arg0, s32 *, 0x1C) = a3;
