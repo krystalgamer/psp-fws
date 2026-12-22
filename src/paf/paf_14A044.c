@@ -1583,9 +1583,8 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0014CDBC);
 #endif
 
 #if FW_VERSION == 100
-void func_0014CE08(s32, s32, s32, s32) __asm__("func_0014CE08");
 extern "C" void func_0014CDE8(s32 a, s32 b, s32 c);
-void func_0014CDE8(s32 a, s32 b, s32 c) { func_0014CE08(a, b, 0, c); }
+void func_0014CDE8(s32 a, s32 b, s32 c) { func_0014CE08(a, (s32 *)b, 0, c); }
 #else
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014CDE8);
 #endif

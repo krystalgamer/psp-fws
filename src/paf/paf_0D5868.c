@@ -4,14 +4,12 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-void h0D5814(void *arg0) __asm__("func_000D5814");
-
-void h0D5814(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00199A10;
-    func_000BF204(arg0 + 0x28);
-    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 0x24));
-    func_000D58C4(arg0 + 0x14);
-    func_000D58C4(arg0 + 8);
+void func_000D5814(struct Unk_func_000D5814_0 *arg0) {
+    arg0->unk0 = &D_00199A10;
+    func_000BF204((u8 *)arg0 + 0x28);
+    sceKernelDeleteSema(arg0->unk24);
+    func_000D58C4((u8 *)arg0 + 0x14);
+    func_000D58C4((u8 *)arg0 + 8);
     _ZN14Class_0019D238D2Ev(arg0);
 }
 #endif
@@ -21,14 +19,12 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5814);
 #endif
 
 #if FW_VERSION == 100
-void h0D5868(void *arg0) __asm__("func_000D5868");
-
-void h0D5868(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00199A10;
-    func_000BF204(arg0 + 0x28);
-    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 0x24));
-    func_000D58C4(arg0 + 0x14);
-    func_000D58C4(arg0 + 8);
+void func_000D5868(struct Unk_func_000D5868_0 *arg0) {
+    arg0->unk0 = &D_00199A10;
+    func_000BF204((u8 *)arg0 + 0x28);
+    sceKernelDeleteSema(arg0->unk24);
+    func_000D58C4((u8 *)arg0 + 0x14);
+    func_000D58C4((u8 *)arg0 + 8);
     _ZN14Class_0019D238D2Ev(arg0);
     ::operator delete((void *)(arg0));
 }
@@ -651,12 +647,11 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D6260);
 #endif
 
 #if FW_VERSION == 100
-extern "C" float r1_D62D4(void *, float, float) __asm__("func_000D5D08");
 extern "C" float func_000D6338(void *, float, float);
 extern "C" float func_000D62D4(char *t, float a, float b);
 
 extern "C" float func_000D62D4(char *t, float a, float b) {
-    s32 n = (s32)r1_D62D4(t, a, b);
+    s32 n = (s32)((float (*)(void *, float, float))func_000D5D08)(t, a, b);
     float x = *(float *)(t + 0x10);
     for (; n > 0; n--) x = func_000D6338(t, x, b);
     return x;

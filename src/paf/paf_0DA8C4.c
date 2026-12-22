@@ -232,10 +232,10 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DAD00);
 #endif
 
 #if FW_VERSION == 100
-extern char vDAD94[] __asm__("D_00199E60");
+extern M2C_UNK D_00199E60;
 extern "C" void func_000DAD94(char *p);
 void func_000DAD94(char *p) {
-    *(void **)p = vDAD94;
+    *(void **)p = &D_00199E60;
     s32 *q = *(s32 **)(p + 0x34);
     if (q) {
         s32 c = q[1] - 1;
@@ -248,9 +248,8 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DAD94);
 #endif
 
 #if FW_VERSION == 100
-extern char vDAD94[] __asm__("D_00199E60");
 extern "C" void func_000DADE8(char *p) {
-    *(void **)p = vDAD94;
+    *(void **)p = &D_00199E60;
     s32 *q = *(s32 **)(p + 0x34);
     if (q) {
         s32 c = q[1] - 1;
