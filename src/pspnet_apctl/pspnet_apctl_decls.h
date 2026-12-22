@@ -163,15 +163,11 @@ union SceNetApctlInfo {
 } /* size 0x80 */;
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
-#define LIBSYM_memchr __asm__("memchr")
-#else
-#define LIBSYM_memchr
+#define func_000073E4 memchr
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
-#define LIBSYM_memcmp __asm__("memcmp")
-#else
-#define LIBSYM_memcmp
+#define func_00007490 memcmp
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
@@ -181,9 +177,7 @@ union SceNetApctlInfo {
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
-#define LIBSYM_memmove __asm__("memmove")
-#else
-#define LIBSYM_memmove
+#define func_0000741C memmove
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
@@ -193,45 +187,31 @@ union SceNetApctlInfo {
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
-#define LIBSYM_strchr __asm__("strchr")
-#else
-#define LIBSYM_strchr
+#define func_000077C8 strchr
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150
-#define LIBSYM_strcmp __asm__("strcmp")
-#else
-#define LIBSYM_strcmp
+#define func_000075BC strcmp
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
-#define LIBSYM_strcpy __asm__("strcpy")
-#else
-#define LIBSYM_strcpy
+#define func_000077F8 strcpy
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
-#define LIBSYM_strlen __asm__("strlen")
-#else
-#define LIBSYM_strlen
+#define func_00007830 strlen
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150
-#define LIBSYM_strncmp __asm__("strncmp")
-#else
-#define LIBSYM_strncmp
+#define func_000076B4 strncmp
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
-#define LIBSYM_strncpy __asm__("strncpy")
-#else
-#define LIBSYM_strncpy
+#define func_0000774C strncpy
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
-#define LIBSYM_strrchr __asm__("strrchr")
-#else
-#define LIBSYM_strrchr
+#define func_0000766C strrchr
 #endif
 
 /* sceNetConfig80211GetBssDesc / scan result descriptor */
@@ -1000,21 +980,21 @@ s32 func_000070E8(void *pkt, s32 len, s32 area, u32 *overload);
 s32 func_00007244(void *pkt, void *arg, s8 tag, s32 area, u32 *overload);
 s32 func_00007324(void);
 s32 func_00007358(SceNetBootp *bp, s32 len, SceNetDhcpLease *l, s32 area, u32 *overload);
-void *func_000073E4(const void *s, int c, int n) LIBSYM_memchr;
-void *func_0000741C(void *dst, const void *src, s32 n) LIBSYM_memmove;
-int func_00007490(const void *s1, const void *s2, int n) LIBSYM_memcmp;
+void *func_000073E4(const void *s, int c, int n);
+void *func_0000741C(void *dst, const void *src, s32 n);
+int func_00007490(const void *s1, const void *s2, int n);
 u8 *func_000074D0(u8 *arg0, u8 *arg1, s32 arg2) LIBSYM_memcpy;
 void *func_00007504(void *dst, s32 c, s32 n) LIBSYM_memset;
 void func_00007594(void *dst, s32 n);
-s32 func_000075BC(const char *a, const char *b) LIBSYM_strcmp;
+s32 func_000075BC(const char *a, const char *b);
 char *func_0000763C(const char *s, s32 c);
-char *func_0000766C(const char *s, s32 c) LIBSYM_strrchr;
-s32 func_000076B4(const char *s1, const char *s2, s32 n) LIBSYM_strncmp;
-char *func_0000774C(char *dst, const char *src, s32 n) LIBSYM_strncpy;
-char *func_000077C8(const char *s, s32 c) LIBSYM_strchr;
+char *func_0000766C(const char *s, s32 c);
+s32 func_000076B4(const char *s1, const char *s2, s32 n);
+char *func_0000774C(char *dst, const char *src, s32 n);
+char *func_000077C8(const char *s, s32 c);
 s32 func_000077D8(SceNetDhcpCtx *dc);
-char *func_000077F8(char *arg0, const char *arg1) LIBSYM_strcpy;
-u32 func_00007830(const char *s) LIBSYM_strlen;
+char *func_000077F8(char *arg0, const char *arg1);
+u32 func_00007830(const char *s);
 s32 func_000078F8(SceNetDhcpCtx *dc, s32 arg);
 void func_00008300(SceNetDhcpCtx *dc, SceNetDhcpFrame *f, u32 src, u32 dst);
 s32 func_00008BB0(s32, s32, s32, s32, s32, s32, s32, s32);
