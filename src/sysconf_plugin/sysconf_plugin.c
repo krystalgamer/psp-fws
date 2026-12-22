@@ -1183,7 +1183,7 @@ void func_00000864(void **arg0) {
 
     temp_a0 = *arg0;
     if (temp_a0 != NULL) {
-        M2C_FIELD(temp_a0, s32 *, 4) = (s32) (M2C_FIELD(temp_a0, s32 *, 4) + 1);
+        ((ScRefCount *)temp_a0)->count = (s32) (((ScRefCount *)temp_a0)->count + 1);
     }
 }
 #endif
@@ -1980,11 +1980,11 @@ void *func_0000294C(void **arg0) {
     var_a0 = *arg0;
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = M2C_FIELD(var_a0, void **, 4);
+        temp_v0 = ((ScRbNode *)var_a0)->left;
         if (temp_v0 != NULL) {
             var_v1 = temp_v0;
             do {
-                temp_v0_2 = M2C_FIELD(var_v1, void **, 4);
+                temp_v0_2 = ((ScRbNode *)var_v1)->left;
                 var_a0 = var_v1;
                 var_v1 = temp_v0_2;
             } while (temp_v0_2 != NULL);
@@ -2841,9 +2841,9 @@ s32 func_000057C0(void) {
 
     temp_s0 = D_000181AC;
     if (temp_s0 != NULL) {
-        M2C_FIELD(temp_s0, M2C_UNK (**)(M2C_UNK), 0xA4)(1);
-        M2C_FIELD(temp_s0, M2C_UNK (**)(M2C_UNK), 0xBC)(1);
-        M2C_FIELD(temp_s0, M2C_UNK (**)(M2C_UNK), 0xC8)(1);
+        ((ScSysIface *)temp_s0)->opA4(1);
+        ((ScSysIface *)temp_s0)->opBC(1);
+        ((ScSysIface *)temp_s0)->opC8(1);
     }
     return 0;
 }
@@ -2853,9 +2853,9 @@ s32 func_00005814(void) {
 
     temp_s0 = D_000181AC;
     if (temp_s0 != NULL) {
-        M2C_FIELD(temp_s0, M2C_UNK (**)(), 0xCC)();
-        M2C_FIELD(temp_s0, M2C_UNK (**)(), 0xC0)();
-        M2C_FIELD(temp_s0, M2C_UNK (**)(), 0xA8)();
+        ((ScSysIface *)temp_s0)->opCC();
+        ((ScSysIface *)temp_s0)->opC0();
+        ((ScSysIface *)temp_s0)->opA8();
     }
     return 0;
 }
@@ -3351,7 +3351,7 @@ s32 func_00006A10(void *arg0) {
 
     var_v1 = 0;
     if (arg0 != NULL) {
-        temp_v0 = M2C_FIELD(arg0, s32 *, 0x1D0);
+        temp_v0 = (s32)((ScViewHolder *)arg0)->pageInfo;
         if (temp_v0 != 0) {
             var_v1 = ((s32) ((paf::PhWidget *) (temp_v0))->paf::PhWidget::GetChild(1));
         }
@@ -3420,14 +3420,14 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006EDC);
 
 #if FW_VERSION >= 102 && FW_VERSION < 350
 void func_00006F58(void *arg0) {
-    ((paf::View *) (D_0001F320))->paf::View::PageClose((char const*) (M2C_FIELD(M2C_FIELD(arg0, void **, 0x1D0), s8 **, 4)));
+    ((paf::View *) (D_0001F320))->paf::View::PageClose((char const*) (((ScViewHolder *)arg0)->pageInfo->name));
     InputDevice_PspPad_Unlock();
 }
 #endif
 
 #if FW_VERSION >= 350
 void func_00006F58(void *arg0) {
-    ((paf::View *) (D_00021C70))->paf::View::PageClose((char const*) ((char*) M2C_FIELD(M2C_FIELD(arg0, void **, 0x1D0), s32 **, 4)));
+    ((paf::View *) (D_00021C70))->paf::View::PageClose((char const*) ((char*) ((ScViewHolder *)arg0)->pageInfo->name));
     InputDevice_PspPad_Unlock();
 }
 #endif
@@ -5548,7 +5548,7 @@ s32 func_0000D194(void *arg0) {
 
     var_v1 = 0;
     if (arg0 != NULL) {
-        temp_v0 = M2C_FIELD(arg0, s32 *, 0x1D0);
+        temp_v0 = (s32)((ScViewHolder *)arg0)->pageInfo;
         if (temp_v0 != 0) {
             var_v1 = ((s32) ((paf::PhWidget *) (temp_v0))->paf::PhWidget::GetChild(1));
         }
@@ -6772,10 +6772,10 @@ void func_0001494C(void **arg0) {
     void *var_v0;
 
     var_a0 = *arg0;
-    var_v0 = M2C_FIELD(var_a0, void **, 4);
+    var_v0 = ((ScRbNode *)var_a0)->left;
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = M2C_FIELD(var_v0, void **, 4);
+            temp_s0 = ((ScRbNode *)var_v0)->left;
             sce_paf_private_free2(var_v0);
             var_a0 = *arg0;
             var_v0 = temp_s0;
@@ -6910,10 +6910,10 @@ void func_00015F98(void **arg0) {
     void *var_v0;
 
     var_a0 = *arg0;
-    var_v0 = M2C_FIELD(var_a0, void **, 4);
+    var_v0 = ((ScRbNode *)var_a0)->left;
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = M2C_FIELD(var_v0, void **, 4);
+            temp_s0 = ((ScRbNode *)var_v0)->left;
             sce_paf_private_free2(var_v0);
             var_a0 = *arg0;
             var_v0 = temp_s0;
@@ -7165,7 +7165,7 @@ void func_0000EEA8(void **arg0) {
 
     temp_a0 = *arg0;
     if (temp_a0 != NULL) {
-        M2C_FIELD(temp_a0, s32 *, 4) = (s32) (M2C_FIELD(temp_a0, s32 *, 4) + 1);
+        ((ScRefCount *)temp_a0)->count = (s32) (((ScRefCount *)temp_a0)->count + 1);
     }
 }
 #endif
@@ -7197,7 +7197,7 @@ void func_0000F5F8(void **arg0) {
 
     temp_a0 = *arg0;
     if (temp_a0 != NULL) {
-        M2C_FIELD(temp_a0, s32 *, 4) = (s32) (M2C_FIELD(temp_a0, s32 *, 4) + 1);
+        ((ScRefCount *)temp_a0)->count = (s32) (((ScRefCount *)temp_a0)->count + 1);
     }
 }
 #endif
@@ -7254,7 +7254,7 @@ void func_0000E680(SysconfPageMgr *mgr)
 }
 
 void func_0000E6A4(void *arg0) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageOpen((char const*) (&D_0001EE04), 0, 0);
+    ((paf::View *) (((ScPageMgr *)arg0)->view))->paf::View::PageOpen((char const*) (&D_0001EE04), 0, 0);
 }
 #endif
 
@@ -7272,8 +7272,8 @@ void func_00017668(struct Unk_func_00017668_0 *arg0) {
 
 #if FW_VERSION >= 102
 void func_00017694(s32 arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x30) = arg1;
-    ((paf::View *)M2C_FIELD(arg0, s32 *, 4))->PageOpen((const char *)&D_0001EE04, 0, 0);
+    ((ScPageMgr *)arg0)->unk30 = arg1;
+    ((paf::View *)((ScPageMgr *)arg0)->view)->PageOpen((const char *)&D_0001EE04, 0, 0);
 }
 #endif
 
@@ -7374,35 +7374,35 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000ECF0);
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 s32 func_0000EDB4(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 4);
+    return ((ScPageMgr *)arg0)->view;
 }
 
 s32 func_0000EDBC(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return ((ScPageMgr *)arg0)->unk8;
 }
 
 s32 func_0000EDC4(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((ScPageMgr *)arg0)->unkC;
 }
 
 s32 func_0000EDCC(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x10);
+    return ((ScPageMgr *)arg0)->unk10;
 }
 
 s32 func_0000EDD4(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x14);
+    return ((ScPageMgr *)arg0)->unk14;
 }
 
 s32 func_0000EDDC(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x18);
+    return ((ScPageMgr *)arg0)->unk18;
 }
 
 s32 func_0000EDE4(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1C);
+    return ((ScPageMgr *)arg0)->unk1C;
 }
 
 void func_0000EDEC(void *arg0, s32 *arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageOpen((char const*) (arg1), 0, 0);
+    ((paf::View *) (((ScPageMgr *)arg0)->view))->paf::View::PageOpen((char const*) (arg1), 0, 0);
 }
 #endif
 
@@ -7473,15 +7473,15 @@ void func_00017AFC(struct Unk_func_00017AFC_0 *arg0, s32 arg1) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void func_00017B18(void *arg0, s32 arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageActivate((char const*) (arg1));
+    ((paf::View *) (((ScPageMgr *)arg0)->view))->paf::View::PageActivate((char const*) (arg1));
 }
 
 void func_0000EE2C(void *arg0, s32 arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageClose((char const*) (arg1));
+    ((paf::View *) (((ScPageMgr *)arg0)->view))->paf::View::PageClose((char const*) (arg1));
 }
 
 void func_0000EE48(void *arg0, s32 arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageRoot((char const*) (arg1));
+    ((paf::View *) (((ScPageMgr *)arg0)->view))->paf::View::PageRoot((char const*) (arg1));
 }
 #endif
 

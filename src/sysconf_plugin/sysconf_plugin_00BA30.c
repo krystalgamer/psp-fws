@@ -960,12 +960,12 @@ void func_0000E680(SysconfPageMgr *mgr)
 }
 
 void func_0000E6A4(void *arg0) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageOpen((char const*) (&D_0001EE04), 0, 0);
+    ((paf::View *) (((ScPageMgr *)arg0)->view))->paf::View::PageOpen((char const*) (&D_0001EE04), 0, 0);
 }
 
 void func_00017694(s32 arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x30) = arg1;
-    ((paf::View *)M2C_FIELD(arg0, s32 *, 4))->PageOpen((const char *)&D_0001EE04, 0, 0);
+    ((ScPageMgr *)arg0)->unk30 = arg1;
+    ((paf::View *)((ScPageMgr *)arg0)->view)->PageOpen((const char *)&D_0001EE04, 0, 0);
 }
 
 void func_0000E700(SysconfPageMgr *mgr)
@@ -1155,47 +1155,47 @@ loop:
 }
 
 s32 func_0000EDB4(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 4);
+    return ((ScPageMgr *)arg0)->view;
 }
 
 s32 func_0000EDBC(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return ((ScPageMgr *)arg0)->unk8;
 }
 
 s32 func_0000EDC4(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((ScPageMgr *)arg0)->unkC;
 }
 
 s32 func_0000EDCC(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x10);
+    return ((ScPageMgr *)arg0)->unk10;
 }
 
 s32 func_0000EDD4(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x14);
+    return ((ScPageMgr *)arg0)->unk14;
 }
 
 s32 func_0000EDDC(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x18);
+    return ((ScPageMgr *)arg0)->unk18;
 }
 
 s32 func_0000EDE4(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1C);
+    return ((ScPageMgr *)arg0)->unk1C;
 }
 
 void func_0000EDEC(void *arg0, s32 *arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageOpen((char const*) (arg1), 0, 0);
+    ((paf::View *) (((ScPageMgr *)arg0)->view))->paf::View::PageOpen((char const*) (arg1), 0, 0);
 }
 
 void func_00017B18(void *arg0, s32 arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageActivate((char const*) (arg1));
+    ((paf::View *) (((ScPageMgr *)arg0)->view))->paf::View::PageActivate((char const*) (arg1));
 }
 
 void func_0000EE2C(void *arg0, s32 arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageClose((char const*) (arg1));
+    ((paf::View *) (((ScPageMgr *)arg0)->view))->paf::View::PageClose((char const*) (arg1));
 }
 
 void func_0000EE48(void *arg0, s32 arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageRoot((char const*) (arg1));
+    ((paf::View *) (((ScPageMgr *)arg0)->view))->paf::View::PageRoot((char const*) (arg1));
 }
 
 SysconfPageMgr::~SysconfPageMgr()
