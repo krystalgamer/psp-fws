@@ -2179,7 +2179,7 @@ extern "C" void func_00050B3C(JobQueue_50B3C *self) {
     sceKernelWaitSema(self->sema, 1, 0);
     while (!self->stop) {
         while (!self->stop && self->queue.empty()) {
-            func_000A476C(&self->cond);
+            func_000A476C((struct PafCond *)&self->cond);
         }
         if (self->stop) {
             break;

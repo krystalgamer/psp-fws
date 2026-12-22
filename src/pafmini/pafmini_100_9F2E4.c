@@ -3085,8 +3085,7 @@ void func_000A4750(char *arg0) {
     sceKernelDeleteEventFlag((s32) ((struct PafCond *) arg0)->evflag);
 }
 
-s32 func_000A476C(void *arg0_) {
-    struct PafCond *arg0 = (struct PafCond *) arg0_;
+s32 func_000A476C(struct PafCond *arg0) {
     void *sp0;
     sceKernelSignalSema(*arg0->sema, 1);
     sceKernelWaitEventFlag(arg0->evflag, 1U, 0x10, &sp0, NULL);
@@ -3490,9 +3489,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_0008A854);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_0008A8AC);
 
-float func_0008A954(void *arg0, void *arg1) {
-    vec4 *a = (vec4 *) arg0;
-    vec4 *b = (vec4 *) arg1;
+float func_0008A954(vec4 *a, vec4 *b) {
     return (a->x * b->x) + (a->y * b->y) + (a->z * b->z) + (a->w * b->w);
 }
 
@@ -3661,8 +3658,7 @@ void func_000AC144(struct PafThreadObj *arg0) {
     func_000A8BE0((s32) arg0);
 }
 
-void func_0008D93C(struct Unk_func_0008D93C_0 *arg0_) {
-    struct PafThreadObj *arg0 = (struct PafThreadObj *) arg0_;
+void func_0008D93C(struct PafThreadObj *arg0) {
     arg0->vtable = &D_000DB0D8;
     if (arg0->unk80 == 0) {
 
@@ -3928,8 +3924,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", _ZN3paf7Surface4CopyEiRKNS_12Surfa
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_000A9B48(void *arg0_) {
-    struct PafSurfaceObj *arg0 = (struct PafSurfaceObj *) arg0_;
+void func_000A9B48(struct PafSurfaceObj *arg0) {
     s32 temp_a1;
     s32 temp_v0;
     s32 temp_v0_2;
@@ -3957,8 +3952,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_0008F7F0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-s32 func_0008F824(struct Unk_func_0008F824_0 *arg0_) {
-    struct PafSurfaceObj *arg0 = (struct PafSurfaceObj *) arg0_;
+s32 func_0008F824(struct PafSurfaceObj *arg0) {
     s32 var_v0;
 
     var_v0 = arg0->buf;
@@ -4128,8 +4122,7 @@ int paf::Surface::GetPageSize(int cxxp1, int cxxp2, ImageMode cxxp3, ImageOrder 
     return temp_s0 * var_s2;
 }
 
-s32 func_000AAA70(void *arg0_) {
-    struct PafSurfaceObj *arg0 = (struct PafSurfaceObj *) arg0_;
+s32 func_000AAA70(struct PafSurfaceObj *arg0) {
     return (((s32) ((arg0->width << arg0->bppShift) + 7) >> 3) + 0x1F) & ~0x1F;
 }
 
@@ -4141,8 +4134,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_000AADDC);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_000AB080);
 
-s32 func_000AB130(void *arg0_) {
-    struct PafSurfaceObj *arg0 = (struct PafSurfaceObj *) arg0_;
+s32 func_000AB130(struct PafSurfaceObj *arg0) {
     return arg0->pitch * (3 - arg0->unk20);
 }
 

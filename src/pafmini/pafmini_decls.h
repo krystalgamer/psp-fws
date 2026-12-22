@@ -7839,7 +7839,11 @@ D_000E202C_s *func_0008A364(void);
 float func_0008A6D0(void *arg0, void *arg1);
 #endif
 #if FW_VERSION == 100
-float func_0008A954(void *arg0, void *arg1);
+#ifdef __cplusplus
+float func_0008A954(vec4 *a, vec4 *b);
+#else
+float func_0008A954(void *a, void *b);
+#endif
 #endif
 #if defined(__cplusplus) && FW_VERSION != 100
 M2C_UNK func_0008A9D8(...);
@@ -7921,7 +7925,11 @@ s32 func_0008D0B8(s32);
 M2C_UNK func_0008D76C(M2C_UNK, M2C_UNK);
 void func_0008D800(void);
 void func_0008D8D0(struct Unk_func_0008D8D0_0 *arg0);
+#if FW_VERSION < 282
+void func_0008D93C(struct PafThreadObj *arg0);
+#else
 void func_0008D93C(struct Unk_func_0008D93C_0 *arg0);
+#endif
 void func_0008D9A8(M2C_UNK **arg0);
 void func_0008DD88(struct Unk_func_0008DD88_0 *arg0);
 void func_0008E024(void *arg0, void *arg1);
@@ -7935,7 +7943,11 @@ void func_0008EBF0(s32 arg0, s32 arg1, bool* arg2);
 s32 func_0008ED14(void);
 void func_0008EE64(s32 arg0);
 int func_0008F7F0(void *, int);
+#if FW_VERSION < 282
+s32 func_0008F824(struct PafSurfaceObj *arg0);
+#else
 s32 func_0008F824(struct Unk_func_0008F824_0 *arg0);
+#endif
 void func_0008FC24(void *arg0, void *arg1);
 M2C_UNK func_00090100(M2C_UNK, M2C_UNK);
 void func_0009021C(void);
@@ -8128,7 +8140,7 @@ s32 func_000A3188(s32, s32);
 s32 func_000A45F0(s32 arg0);
 s32 func_000A4638(u8 *arg0, s32 arg1);
 void func_000A4750(char *arg0);
-s32 func_000A476C(void *arg0);
+s32 func_000A476C(struct PafCond *arg0);
 void func_000A47CC(void *arg0);
 void func_000A4940(void *arg0);
 void func_000A4A14(void *arg0);
@@ -8165,7 +8177,7 @@ void func_000A896C(void);
 s32 func_000A8BE0(s32);
 void func_000A91E4(void *arg0);
 void func_000A9A24(void);
-void func_000A9B48(void *arg0);
+void func_000A9B48(struct PafSurfaceObj *arg0);
 void func_000A9B98(void);
 #if FW_VERSION == 100
 void func_000A9C14(void *);
@@ -8190,7 +8202,7 @@ void func_000AA924_v100(void *arg0, s32 arg1);
 M2C_UNK func_000AA948(...);
 #endif
 void func_000AAA54(void);
-s32 func_000AAA70(void *arg0);
+s32 func_000AAA70(struct PafSurfaceObj *arg0);
 s32 func_000AAAEC(void);
 void func_000AAB08(void);
 void func_000AAB34(void);
@@ -8214,7 +8226,7 @@ void func_000AB068(void);
 void func_000AB084(void);
 void func_000AB0A0(void);
 s32 func_000AB0D4(s32, s32);
-s32 func_000AB130(void *arg0);
+s32 func_000AB130(struct PafSurfaceObj *arg0);
 s32 func_000AB14C(s32, s32);
 void func_000AB260(void);
 void func_000AB280(void);
