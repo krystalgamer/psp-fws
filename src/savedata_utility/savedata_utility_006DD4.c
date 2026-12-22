@@ -1069,7 +1069,7 @@ void func_00006064(void *arg0, void *arg1) {
         ((SdSaveParam *)arg0)->unkA30 = (u8) M2C_FIELD(arg1, u8 *, 0x500);
     }
 #if FW_VERSION == 100
-    func_00015AAC(arg0, arg1);
+    func_00015AAC((SdSaveEntry *) arg0, arg1);
 #else
     func_00015AAC();
 #endif
@@ -1085,19 +1085,18 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000B64C);
 #endif
 
 #if FW_VERSION == 100
-void func_0000608C(void *o, void *x, u16 *src) {
-    SdSaveParam *obj = (SdSaveParam *)x;
-    SdNewData *p = (SdNewData *)(obj->newData);
-    if (p != 0 && M2C_FIELD(p, char **, 0x10) != 0 && *p->title != 0) {
+void func_0000608C(SdSaveEntry *o, SdSaveParam *x, u16 *src) {
+    SdNewData *p = (SdNewData *)(x->newData);
+    if (p != 0 && p->title != 0 && *p->title != 0) {
         s32 n = sce_paf_private_strlen(p->title);
-        s32 r = func_0000E794(((SdNewData *)(obj->newData))->title, n, (u16 *) ((u8 *) o + 0x14), 0x80);
-        M2C_FIELD(o, s32 *, 0x114) = r;
+        s32 r = func_0000E794(((SdNewData *)(x->newData))->title, n, o->title, 0x80);
+        o->titleLen = r;
         if (r <= 0) {
-            M2C_FIELD(o, u16 *, 0x14) = 0;
+            o->title[0] = 0;
         }
         return;
     }
-    M2C_FIELD(o, s32 *, 0x114) = func_00006A98(o, (u16 *) ((u8 *) o + 0x14), src, 0x80);
+    o->titleLen = func_00006A98(o, o->title, src, 0x80);
 }
 #endif
 
@@ -1584,7 +1583,7 @@ s32 func_00006C9C(SdPreviewLoader *self, SuTable10 * t) {
     VStr *name;
     void *w;
 
-    func_00015834((s32) self->item);
+    func_00015834((SdSaveEntry *) self->item);
     name = (VStr *) ((u8 *) self->item + 4);
     name->Assign((const char *) func_000098BC(t, self->curIndex));
     func_0000B978((SuStateObj *)(self), 2);
@@ -1650,7 +1649,7 @@ s32 func_00006E18(SdPreviewLoader *o) {
         o->curIndex = k;
         o->nextIndex = -1;
     }
-    func_00015834((s32)o->item);
+    func_00015834((SdSaveEntry *) o->item);
     p = (SuPageCtx *)(o->owner);
     q = (u8 *) (void *)o->item + 4;
     ((VStr *) q)->Assign((const char *) func_000098BC(p->table, o->curIndex));
@@ -1990,7 +1989,7 @@ s32 func_0000C0F8(void *arg0, M2C_UNK arg1, s32 arg2) {
     it = self->list.end();
     it.node = it.node->prev;
     func_00013458((SuStateObj *)(it.node->value), (s32)arg1, 1);
-    func_00015834((s32)((SuC0F8Item *)it.node->value)->unk1C);
+    func_00015834((SdSaveEntry *)((SuC0F8Item *)it.node->value)->unk1C);
     void *p1c = ((SuC0F8Item *)it.node->value)->unk1C;
     const char *s = (const char *)func_000098BC((SuTable10 *)arg2, (s32)arg1);
     ((VStr *)((u8 *)p1c + 4))->Assign(s);
@@ -2138,7 +2137,7 @@ s32 func_00007B20(void *arg0, s32 arg1) {
     if (item == NULL) {
         return -1;
     }
-    func_00015834((s32)item->unk1C);
+    func_00015834((SdSaveEntry *)item->unk1C);
     void *p1c = item->unk1C;
     const char *s = (const char *)func_000098BC((SuTable10 *)o->table, item->unk10);
     ((VStr *)((u8 *)p1c + 4))->Assign(s);
@@ -2304,7 +2303,7 @@ extern "C" s32 func_00007ED4(void *o) {
         }
         void *data = ((SuPageCtx *)q)->unk54;
         u16 *s = (u16 *) scePaf_BB3CBD19((s32) ((Su7848 *) q)->unk1C->v24(), (M2C_UNK *) "msgsavedata_cmn_new", -1);
-        func_0000608C(u, data, s);
+        func_0000608C((SdSaveEntry *) u, (SdSaveParam *) data, s);
         func_0000B978((SuStateObj *)(obj->unk58), 8);
     }
     {

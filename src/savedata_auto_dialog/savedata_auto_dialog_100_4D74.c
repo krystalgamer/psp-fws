@@ -104,7 +104,7 @@ s32 func_00004EB0(void *arg0, M2C_UNK arg1, s32 arg2) {
     it = self->list.end();
     it.node = it.node->prev;
     func_0000BD60((SuStateObj *)(it.node->value), (s32)arg1, 1);
-    func_0000E7E0((s32)((Sd4EB0Item *)it.node->value)->unk1C);
+    func_0000E7E0((SdSaveEntry *)((Sd4EB0Item *)it.node->value)->unk1C);
     void *p1c = ((Sd4EB0Item *)it.node->value)->unk1C;
     const char *s = (const char *)func_00009C9C((SuTable10 *)arg2, (s32)arg1);
     ((VStr *)((u8 *)p1c + 4))->Assign(s);
@@ -186,7 +186,7 @@ extern "C" s32 func_00005208(SuListPage *a0) {
     void *w = r->entry;
     ((VStr *) ((u8 *) w + 4))->Assign((const char *) func_00009C9C(tb, 0));
     func_0000501C((SdAuto501C *) q, (SdAuto501C_5 *) r, (SdAuto501C_6 *) ((u8 *) q->unk54 + 0x584));
-    func_00000974(u, (void *) (M2C_FIELD(q, s32 *, 0x54) + 0x80));
+    func_00000974((SdSaveEntry *) u, (void *) (M2C_FIELD(q, s32 *, 0x54) + 0x80));
     func_0000BD58((SuStateObj *)(r), 8);
     func_00008ADC(M2C_FIELD(a0, s32 *, 0x50), M2C_FIELD(q, s32 *, 0x54));
     return 0;
@@ -225,7 +225,7 @@ extern "C" s32 func_000052F4(void *arg0, s32 arg1) {
     if (item == NULL) {
         return -1;
     }
-    func_0000E7E0((s32)item->unk1C);
+    func_0000E7E0((SdSaveEntry *)item->unk1C);
     void *p1c = item->unk1C;
     const char *s = (const char *)func_00009C9C((SuTable10 *)o->table, item->unk10);
     ((VStr *)((u8 *)p1c + 4))->Assign(s);
@@ -294,7 +294,7 @@ extern "C" void func_00005438(void *self_v, void *item_v) {
             ((paf::SurfaceRCPtr<Rc_00003B4C> *)&surf)->operator=((Rc_00003B4C *)self->unk1C->v24()->GetTexture("tex_default_icon").ptr);
         }
         item->tex24 = (Rc_00003B4C *)((paf::SurfaceRCPtr<paf::Surface> (*)(void *))func_00005C50)(&surf).ptr;
-        func_0000E9F8((SdSaveParam *)(item->unk1C));
+        func_0000E9F8((SdSaveEntry *)(item->unk1C));
     } else {
         item->tex24 = (Rc_00003B4C *)self->unk1C->v24()->GetTexture("tex_default_icon").ptr;
     }
@@ -350,7 +350,7 @@ extern "C" s32 func_000056A8(void *o) {
         }
         void *data = ((SuPageCtx *)q)->unk54;
         u16 *s = (u16 *) scePaf_BB3CBD19((s32) ((SdAuto501C *) q)->unk1C->v24(), (M2C_UNK *) "msgsavedata_cmn_new", -1);
-        func_0000099C(u, data, s);
+        func_0000099C((SdSaveEntry *) u, (SdSaveParam *) data, s);
         func_0000BD58((SuStateObj *)(obj->unk58), 8);
     }
     {
@@ -361,7 +361,7 @@ extern "C" s32 func_000056A8(void *o) {
         func_0000501C((SdAuto501C *) q, M2C_FIELD(o, SdAuto501C_5 **, 0x5C), info);
         s32 d = M2C_FIELD(q, s32 *, 0x54);
         func_00008ADC(M2C_FIELD(o, s32 *, 0x50), d);
-        func_00000974(u, (u8 *) ((SuPageCtx *)q)->unk54 + 0x80);
+        func_00000974((SdSaveEntry *) u, (u8 *) ((SuPageCtx *)q)->unk54 + 0x80);
         func_0000BD58((SuStateObj *)(obj->unk5C), 8);
     }
     return 1;

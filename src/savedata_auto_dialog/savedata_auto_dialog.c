@@ -1226,11 +1226,15 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000007A0);
 #endif
 
 #if FW_VERSION < 103
-void func_00000974(void *arg0, void *arg1) {
+void func_00000974(SdSaveEntry *arg0, void *arg1) {
     if (arg1 != NULL) {
-        M2C_FIELD(arg0, u8 *, (0xA30 + LAYOUT_102_P16)) = (u8) M2C_FIELD(arg1, u8 *, 0x500);
+        arg0->unkA30 = (u8) M2C_FIELD(arg1, u8 *, 0x500);
     }
+#if FW_VERSION == 100
+    func_0000EA3C(arg0, arg1);
+#else
     func_0000EA3C((s32) arg0, (s32) arg1);
+#endif
 }
 #endif
 
@@ -1239,19 +1243,18 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000974);
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 103
-void func_0000099C(void *o, void *x, u16 *src) {
-    SdSaveParam *obj = (SdSaveParam *)x;
-    SdNewData *p = (SdNewData *)(obj->newData);
-    if (p != 0 && M2C_FIELD(p, char **, 0x10) != 0 && *p->title != 0) {
+void func_0000099C(SdSaveEntry *o, SdSaveParam *x, u16 *src) {
+    SdNewData *p = (SdNewData *)(x->newData);
+    if (p != 0 && p->title != 0 && *p->title != 0) {
         s32 n = sce_paf_private_strlen(p->title);
-        s32 r = func_0000EB74(((SdNewData *)(obj->newData))->title, n, (u16 *) ((u8 *) o + 0x14), 0x80);
-        M2C_FIELD(o, s32 *, 0x114) = r;
+        s32 r = func_0000EB74(((SdNewData *)(x->newData))->title, n, o->title, 0x80);
+        o->titleLen = r;
         if (r <= 0) {
-            M2C_FIELD(o, u16 *, 0x14) = 0;
+            o->title[0] = 0;
         }
         return;
     }
-    M2C_FIELD(o, s32 *, 0x114) = func_000013A8(o, (u16 *) ((u8 *) o + 0x14), src, 0x80);
+    o->titleLen = func_000013A8(o, o->title, src, 0x80);
 }
 #endif
 
@@ -1270,7 +1273,7 @@ s32 func_00000A2C(SuStateObj *self, SuStateObj *p) {
     if (r != 0) {
         goto err;
     }
-    func_00000974(self, (u8 *) p + 0x80);
+    func_00000974((SdSaveEntry *) self, (u8 *) p + 0x80);
     return p->unk78;
 err:
     if (r == 0x80083015) {
@@ -3701,7 +3704,7 @@ s32 func_00004470(SdPreviewLoader *self, SuTable10 * t) {
     VStr *name;
     void *w;
 
-    func_0000E7E0((s32) self->item);
+    func_0000E7E0((SdSaveEntry *) self->item);
     name = (VStr *) ((u8 *) self->item + 4);
     name->Assign((const char *) func_00009C9C(t, self->curIndex));
     func_0000BD58((SuStateObj *)(self), 2);
@@ -3762,7 +3765,7 @@ s32 func_000045EC(SdPreviewLoader *o) {
         o->curIndex = k;
         o->nextIndex = -1;
     }
-    func_0000E7E0((s32)o->item);
+    func_0000E7E0((SdSaveEntry *) o->item);
     p = (SuPageCtx *)(o->owner);
     q = (u8 *) (void *)o->item + 4;
     ((VStr *) q)->Assign((const char *) func_00009C9C(p->table, o->curIndex));
@@ -5539,7 +5542,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000E67C);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000E6B4);
 
 Class_00020010::~Class_00020010() {
-    func_0000E834(this);
+    func_0000E834((SdSaveEntry *) this);
 }
 #endif
 
@@ -5547,7 +5550,7 @@ Class_00020010::~Class_00020010() {
 void func_0000E7A4(SdSaveParam *arg0) {
     arg0->unkA34 = 0;
     sce_paf_private_memset(((u8 *)arg0) + 0xA20, 0, 0x10);
-    func_0000E7E0(arg0);
+    func_0000E7E0((SdSaveEntry *) arg0);
 }
 #endif
 
@@ -5560,13 +5563,13 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000E7E0);
 #endif
 
 #if FW_VERSION == 102
-void func_0000E834(void *arg0) {
+void func_0000E834(SdSaveEntry *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, (0xA34 + LAYOUT_102_P16));
+    temp_v0 = arg0->sfoHandle;
     if (temp_v0 != 0) {
         func_0000A734(temp_v0);
-        M2C_FIELD(arg0, s32 *, (0xA34 + LAYOUT_102_P16)) = 0;
+        arg0->sfoHandle = 0;
     }
 }
 #endif
@@ -5588,29 +5591,29 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000E95C);
 #endif
 
 #if FW_VERSION == 102
-void func_0000E9F8(SdSaveParam *arg0) {
+void func_0000E9F8(SdSaveEntry *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, (0xA20 + LAYOUT_102_P16));
+    temp_v0 = (s32) arg0->iconBuf;
     if (temp_v0 != 0) {
-        operator delete[]((void *) (temp_v0));
-        M2C_FIELD(arg0, s32 *, (0xA20 + LAYOUT_102_P16)) = 0;
-        M2C_FIELD(arg0, s32 *, (0xA24 + LAYOUT_102_P16)) = 0;
-        M2C_FIELD(arg0, s32 *, (0xA28 + LAYOUT_102_P16)) = 0;
+        operator delete[]((void *) temp_v0);
+        arg0->iconBuf = 0;
+        arg0->iconBufSize = 0;
+        arg0->iconSize = 0;
     }
 }
 #endif
 
 #if FW_VERSION == 103
-void func_0000E9F8(SdSaveParam *arg0) {
+void func_0000E9F8(SdSaveEntry *arg0) {
     s32 temp_v0;
 
-    temp_v0 = arg0->unkA20;
+    temp_v0 = (s32) arg0->iconBuf;
     if (temp_v0 != 0) {
-        operator delete[]((void *) (temp_v0));
-        arg0->unkA20 = 0;
-        arg0->unkA24 = 0;
-        arg0->unkA28 = 0;
+        operator delete[]((void *) temp_v0);
+        arg0->iconBuf = 0;
+        arg0->iconBufSize = 0;
+        arg0->iconSize = 0;
     }
 }
 #endif

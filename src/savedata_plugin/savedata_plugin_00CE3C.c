@@ -19,10 +19,10 @@ void func_0000CE3C(M2C_UNK **arg0) {
 #endif
 
 #if FW_VERSION < 103
-s32 func_0000CE64(SdSaveParam *arg0) {
-    if (M2C_FIELD(arg0, s32 *, (0xA3C + LAYOUT_102_P16)) != 0) {
-        func_000139C4(M2C_FIELD(arg0, s32 *, (0xA38 + LAYOUT_102_P16)));
-        M2C_FIELD(arg0, s32 *, (0xA3C + LAYOUT_102_P16)) = 0;
+s32 func_0000CE64(SdSaveEntry *arg0) {
+    if (arg0->unkA3C != 0) {
+        func_000139C4(arg0->unkA38);
+        arg0->unkA3C = 0;
     }
     return 0;
 }
@@ -33,7 +33,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000CE64);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
-s32 func_0000CE64(SdSaveParam *arg0) {
+s32 func_0000CE64(SdSaveEntry *arg0) {
     if (arg0->unkA3C != 0) {
         func_000139C4(arg0->unkA38);
         arg0->unkA38 = 0;
@@ -83,7 +83,7 @@ void func_0000978C(void *arg0, s32 *arg1, s32 *arg2) {
     s32 sp[2];
     sp[0] = 0;
     sp[1] = 0;
-    func_00013E84((SuStateObj *)(M2C_FIELD(arg0, void **, 0xA38)), &sp[0], &sp[1]);
+    func_00013E84((SuStateObj *)(((SdSaveEntry *) arg0)->unkA38), &sp[0], &sp[1]);
     if (arg1 != NULL) {
         *arg1 = sp[0] / 2;
     }
@@ -101,7 +101,7 @@ s32 func_00009804(void *arg0) {
     s32 a = 0;
     s32 b = 0;
 
-    func_00013E84((SuStateObj *)(M2C_FIELD(arg0, void **, 0xA38)), &a, &b);
+    func_00013E84((SuStateObj *)(((SdSaveEntry *) arg0)->unkA38), &a, &b);
     return b & 1;
 }
 #endif
@@ -3367,7 +3367,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_000226D0D0Ev);
 
 void func_00011834(SdSaveParam *arg0) {
     sce_paf_private_memset(((u8 *)arg0) + 0xA20, 0, 0x10);
-    func_0001186C(arg0);
+    func_0001186C((SdSaveEntry *) arg0);
 }
 #endif
 
@@ -3375,16 +3375,15 @@ void func_00011834(SdSaveParam *arg0) {
 void func_00011834(SdSaveParam *arg0) {
     arg0->unkA34 = 0;
     sce_paf_private_memset(((u8 *)arg0) + 0xA20, 0, 0x10);
-    func_0001186C(arg0);
+    func_0001186C((SdSaveEntry *) arg0);
 }
 #endif
 
 #if FW_VERSION == 102
 void func_00011834(SdSaveParam *arg0) {
-    SdSaveParam *sp_obj = (SdSaveParam *)arg0;
-    sp_obj->unkA44 = 0;
+    arg0->unkA44 = 0;
     sce_paf_private_memset(((u8 *)arg0) + 0xA30, 0, 0x10);
-    func_0001186C(arg0);
+    func_0001186C((SdSaveEntry *) arg0);
 }
 #endif
 

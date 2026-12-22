@@ -75,8 +75,8 @@ void func_00005DE8(s32 arg0) {
     func_00008D54(a, arg0, (*(s32 (**)(s32)) (*(s32 *) o + 0x30))(o));
 }
 
-void func_00005E74(s32 arg0, void *arg1) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+void func_00005E74(s32 arg0, SuEventArg *arg1) {
+    if ((arg1->flags >> 8) & 0x80) {
 
     } else {
         func_00001EC8(D_00020A20, 0x80103009);

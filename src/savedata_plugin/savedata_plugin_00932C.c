@@ -39,7 +39,7 @@ Class_00022488::Class_00022488() {
 }
 
 Class_00022488::~Class_00022488() {
-    func_0000ABCC((s32) this);
+    func_0000ABCC((SdSaveEntry *) this);
 }
 
 void func_0000ABBC(struct Unk_func_0000ABBC_0 *arg0) {
@@ -49,20 +49,20 @@ void func_0000ABBC(struct Unk_func_0000ABBC_0 *arg0) {
     sp_obj->unkA40 = 0;
 }
 
-s32 func_0000ABCC(s32 arg0) {
+s32 func_0000ABCC(SdSaveEntry *arg0) {
     s32 var_v0;
 
-    var_v0 = M2C_FIELD(arg0, s32 *, (0xA38 + LAYOUT_102_P16));
+    var_v0 = arg0->unkA38;
     if (var_v0 != 0) {
         var_v0 = func_00013E50(var_v0);
-        M2C_FIELD(arg0, s32 *, (0xA38 + LAYOUT_102_P16)) = 0;
+        arg0->unkA38 = 0;
     }
     return var_v0;
 }
 
 s32 func_00009574(SdSaveParam *a0) {
     s32 r;
-    M2C_FIELD(a0, s32 *, 0x10) = 2;
+    a0->unk10 = 2;
     r = func_0000F4BC(a0);
     if (r < 0) {
         s32 t = a0->unkA34;

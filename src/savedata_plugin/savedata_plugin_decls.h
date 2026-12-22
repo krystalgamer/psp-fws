@@ -2437,7 +2437,7 @@ s32 func_00001340(SuPageCtx *arg0, s32 arg1);
 s32 func_00001478(struct Unk_func_00001478_0 *arg0, s32 arg1);
 s32 func_00001964(s32, s32);
 void func_00001A74(void);
-void func_00001DE4(s32 arg0, void *arg1);
+void func_00001DE4(s32 arg0, SuEventArg *arg1);
 #if FW_VERSION == 100
 void func_00001E10(u8 ok);
 #else
@@ -2446,14 +2446,14 @@ s32 func_00001E10(s32);
 void func_00001E88(void);
 void func_00001E90(s32 arg0, SuStateObj *arg1);
 void func_00001ED0(SuStateObj *arg0, s32 arg1);
-void func_00001F58(s32 arg0, void *arg1);
+void func_00001F58(s32 arg0, SuEventArg *arg1);
 void func_0000206C(s32 arg0, struct Unk_func_0000206C_1 *arg1);
 s32 func_000020C4(s32);
 M2C_UNK func_00002144(...);
 void func_000022C8(s32 arg0);
 M2C_UNK func_0000231C(void *, M2C_UNK);
 void func_000025D8(s32 arg0);
-void func_00002600(s32 arg0, void *arg1);
+void func_00002600(s32 arg0, SuEventArg *arg1);
 #if FW_VERSION == 100
 void func_0000273C(SuPageCtx *);
 #else
@@ -2462,7 +2462,9 @@ s32 func_0000273C(SuPageCtx *);
 void func_0000283C(void *, s32);
 void func_000028C8(paf::PhWidget *w);
 void func_00002BD8(s32 arg0);
-void func_00002C00(s32 arg0, void *arg1);
+#ifdef __cplusplus
+void func_00002C00(s32 arg0, paf::PhEvent *arg1);
+#endif
 void func_00002D74(s32);
 void func_00002F7C(s32 arg0, s32 arg1);
 s32 func_00003214(SuStateObj *arg0);
@@ -2680,7 +2682,7 @@ void func_0000AB78(M2C_UNK **arg0);
 void func_0000AB7C(M2C_UNK **arg0);
 s32 func_0000ABAC(s32 a, s32 b, const char *name);
 void func_0000ABBC(struct Unk_func_0000ABBC_0 *arg0);
-s32 func_0000ABCC(s32 arg0);
+s32 func_0000ABCC(SdSaveEntry *arg0);
 s32 func_0000AC3C(struct Unk_func_0000AC3C_0 *arg0, s32 arg1);
 s32 func_0000ACE0(struct Unk_func_0000ACE0_0 *arg0);
 s32 func_0000AD20(struct Unk_func_0000AD20_0 *arg0, s32 arg1);
@@ -2768,7 +2770,7 @@ void func_0000CDEC(struct Unk_func_0000CDEC_0 *arg0, s32 arg1);
 void func_0000CE1C(M2C_UNK **arg0);
 void func_0000CE2C(M2C_UNK **arg0);
 void func_0000CE3C(M2C_UNK **arg0);
-s32 func_0000CE64(SdSaveParam *arg0);
+s32 func_0000CE64(SdSaveEntry *arg0);
 s32 func_0000CE94(struct Unk_func_0000CE94_0 *arg0);
 s32 func_0000CE9C(SdSaveParam *arg0);
 void func_0000CFA0(s32 arg0);
@@ -2942,11 +2944,11 @@ s32 func_000117A8(s32);
 void func_000117D0(M2C_UNK **arg0);
 void func_000117F8(M2C_UNK **arg0);
 void func_00011834(SdSaveParam *arg0);
-void func_0001186C(s32);
+void func_0001186C(SdSaveEntry *);
 s32 func_000119F0(void *o);
 void func_00011A84(SuStateObj *arg0);
 void func_00011AA0(struct Unk_func_00011AA0_0 *arg0);
-void func_00011AE4(void *arg0, void *buf);
+void func_00011AE4(SdSaveEntry *arg0, void *buf);
 void func_00011C4C(struct Unk_func_00011C4C_0 *arg0, s32 arg1);
 void func_00011C54(struct Unk_func_00011C54_0 *arg0, s32 arg1, s32 arg2);
 void func_00011CAC(struct Unk_func_00011CAC_0 *arg0, s32 arg1, s32 arg2);
