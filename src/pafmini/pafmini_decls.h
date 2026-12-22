@@ -2266,6 +2266,55 @@ struct Unk_func_00096188_0 {
     s32 unk60C;
 };
 
+struct PafMemHooks5 {
+    s32 f[5];
+};
+
+struct PSJSExecQueue {
+    u8 pad0[0x18];
+    u8 flag18;
+    u8 pad19[0x3];
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    s32 sema;
+};
+
+struct PSJSExecTask {
+    M2C_UNK (*fn)(s32, s32, s32, u8, M2C_UNK);
+    s32 a0;
+    s32 a1;
+    s32 a2;
+    u8 a3;
+};
+
+struct PSJSContextObj {
+    u8 pad0[0x184];
+    s32 unk184;
+};
+
+struct PSJSRefObj {
+    void **vtable;
+    s32 refCount;
+};
+
+struct PSJSDomObj {
+    M2C_UNK *vtable;
+    u8 pad4[0x10];
+    s32 val14;
+    u8 pad18[0x4];
+    struct PSJSRefObj *ref1C;
+    u8 pad20[0x4];
+    s32 val24;
+};
+
+struct PSJSVec {
+    s32 data;
+    s32 count;
+    s32 cap;
+};
+
 struct PafViewObj {
     u8 pad0[0x50 + LAYOUT_150_P4];
     s32 unk50;
