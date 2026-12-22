@@ -2196,7 +2196,6 @@ s32 InputDevice_PspPad_EnableAnalog(void);
 s32 InputDevice_PspPad_EnableAnalogThreshold(s32 t);
 s32 InputDevice_PspPad_DisableAnalog(void);
 void func_0001F444(paf::PhWidget *w, paf::PhEvent *e, void *arg);
-void PhStopAndWaitCb(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_0001FBB0");
 void PhSetAnalog(s32 unused, bool on) __asm__("func_0001DABC");
 #endif
 
@@ -2341,7 +2340,7 @@ struct PhVec2f {
 
 #ifdef __cplusplus
 /* typed view of sce_paf_private_strcmp (the m2c prototype is kept for old callers) */
-s32 PafStrcmp(const char *a, const char *b) __asm__("sce_paf_private_strcmp");
+extern "C" s32 sce_paf_private_strcmp(s32 *, M2C_UNK *);
 #endif
 
 #ifdef __cplusplus
@@ -2357,7 +2356,7 @@ Str_0000389C PhSub(const Str_0000389C *s, s32 pos, s32 n) __asm__("func_0000394C
 /* string equality with a first-character test (the flag is kept in a register: these units are -fno-gcse) */
 static inline bool PhStrEq(const char *a, const char *b) {
     s32 r = 0;
-    if (*a == *b && PafStrcmp(a, b) == 0) {
+    if (*a == *b && ((s32 (*)(const char *, const char *))sce_paf_private_strcmp)(a, b) == 0) {
         r = 1;
     }
     return r;
@@ -2817,7 +2816,6 @@ public:
     PhItemView1(paf::PhXmList *l) : unk4(0), unk8(0), list(l), unk10(0) {}
 };
 extern "C" void func_0000D2F4(PhListOwner2 *o, s32 unused, const PhItemPos *ip);
-void PhShowItem4(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) __asm__("func_0000D2F4");
 extern "C" void func_0000F3EC(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d);
 extern char D_00023FE0[];
 void PhListReset(PhListOwner2 *o) __asm__("func_0000C974");
@@ -4619,7 +4617,6 @@ char *sce_paf_private_strchr(const char *s, int c);
 s32 sce_paf_private_strcmp(s32 *, M2C_UNK *);
 M2C_UNK sce_paf_private_strcpy(s32);
 /* the same with both arguments (the one-argument callers forward their second argument) */
-char *PhotoStrcpy(char *d, const char *s) __asm__("sce_paf_private_strcpy");
 s32 sce_paf_private_strlen(s32);
 int sce_paf_private_strncmp(const char *a, const char *b, u32 n);
 M2C_UNK sce_paf_private_wcscmp(s32, s32);

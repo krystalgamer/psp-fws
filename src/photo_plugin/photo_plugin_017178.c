@@ -888,7 +888,7 @@ extern "C" void func_00017B5C(Unk_D_00031B40 *self_, s32 dir) {
         }
         self->unk18 = 2;
         char buf[32];
-        PhotoStrcpy(buf, ((Obj17B5C *)D_00031B40)->unk20);
+        ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, ((Obj17B5C *)D_00031B40)->unk20);
         sce_paf_private_strcat(buf, D_00022664);
         paf::PhWidget *w = (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(buf);
         if (w != 0) {
@@ -960,7 +960,7 @@ extern "C" void func_00017ECC(s32 a0, s32 dir) {
     Obj17ECC *self = (Obj17ECC *) a0;
     if (dir != 4) {
         char buf[0x20];
-        PhotoStrcpy(buf, self->name20);
+        ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, self->name20);
         sce_paf_private_strcat(buf, D_00022664);
         paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(buf);
         if (w == 0) {
@@ -970,7 +970,7 @@ extern "C" void func_00017ECC(s32 a0, s32 dir) {
         vec4 pos = orig;
         if (self->mode18 != 2) {
             char buf2[0x20];
-            PhotoStrcpy(buf2, self->name20);
+            ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf2, self->name20);
             sce_paf_private_strcat(buf2, D_000226AC);
             paf::PhWidget *w2 = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(buf2);
             if (w2 == 0) {
@@ -1028,7 +1028,7 @@ vec4 func_000045F4(const PhNamedGroup *o) {
     char buf[0x20];
     paf::PhWidget *w;
 
-    PhotoStrcpy(buf, o->name);
+    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, o->name);
     sce_paf_private_strcat(buf, D_00022664);
     w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(buf);
     if (w != NULL) {
@@ -1044,7 +1044,7 @@ void PhClampImagePos(PhNamedView *o) {
     vec4 lim = func_000086F0(o);
     char name[0x20];
 
-    PhotoStrcpy(name, o->name);
+    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(name, o->name);
     sce_paf_private_strcat(name, D_00022664);
     paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(name);
     if (w != NULL) {
@@ -1736,17 +1736,17 @@ extern "C" void func_00005534(void *self_v) {
         D_000246F0 = 0;
     }
     char buf[0x20];
-    PhotoStrcpy(buf, self->name20);
+    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, self->name20);
     sce_paf_private_strcat(buf, D_00022614);
     paf::PhWidget *wBase = (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(buf);
     paf::PhWidget *wMain = (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(self->name20);
-    PhotoStrcpy(buf, self->name20);
+    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, self->name20);
     sce_paf_private_strcat(buf, D_000302C0);
     paf::PhWidget *wShadow = (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(buf);
-    PhotoStrcpy(buf, self->name20);
+    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, self->name20);
     sce_paf_private_strcat(buf, D_000226AC);
     paf::PhWidget *wRoot = (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(buf);
-    PhotoStrcpy(buf, self->name20);
+    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, self->name20);
     sce_paf_private_strcat(buf, D_00022664);
     paf::PhWidget *wPlane = (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(buf);
     paf::PhWidget *wChild3 = (paf::PhWidget *)wPlane->GetChild(3);
@@ -3108,7 +3108,7 @@ void PhViewerOpenPage(void *v) {
         }
         M2C_FIELD(w, u32 *, 0x14) |= 0x20;
         w->SetCallBack(0x10006, func_0001F444, 0);
-        w->SetCallBack(0x10007, PhStopAndWaitCb, 0);
+        w->SetCallBack(0x10007, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0001FBB0, 0);
     }
     func_0001D564(v);
     paf::View *view = (paf::View *) paf::View::Find((const char *) &D_000301E8);
@@ -3244,7 +3244,7 @@ void PhSetAnalog(s32 unused, bool on) {
         InputDevice_PspPad_EnableAnalogThreshold(0x30);
         ((u32 *) w)[5] |= 0x20;
         w->SetCallBack(0x10006, func_0001F444, 0);
-        w->SetCallBack(0x10007, PhStopAndWaitCb, 0);
+        w->SetCallBack(0x10007, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0001FBB0, 0);
     } else {
         InputDevice_PspPad_DisableAnalog();
         ((u32 *) w)[5] &= ~0x20;
@@ -3544,7 +3544,7 @@ extern "C" void func_0001F444(paf::PhWidget *w, paf::PhEvent *ev_, void *arg2) {
                 dur = ((float)((Group1F444 *)D_00031B40)->w - minSz.x) / (-spd);
             }
             char buf[0x20];
-            PhotoStrcpy(buf, ((Group1F444 *)D_00031B40)->name);
+            ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, ((Group1F444 *)D_00031B40)->name);
             sce_paf_private_strcat(buf, D_000226AC);
             paf::PhWidget *cw = (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(buf);
             if (cw != 0) {
@@ -3559,7 +3559,7 @@ extern "C" void func_0001F444(paf::PhWidget *w, paf::PhEvent *ev_, void *arg2) {
                 return;
             }
             char buf[0x20];
-            PhotoStrcpy(buf, g->name);
+            ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, g->name);
             sce_paf_private_strcat(buf, D_00022664);
             paf::PhWidget *pw = (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(buf);
             if (pw != 0) {
@@ -3585,7 +3585,7 @@ extern "C" void func_0001F444(paf::PhWidget *w, paf::PhEvent *ev_, void *arg2) {
                 }
                 float scale = 1.0f;
                 char buf2[0x20];
-                PhotoStrcpy(buf2, ((Group1F444 *)D_00031B40)->name);
+                ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf2, ((Group1F444 *)D_00031B40)->name);
                 sce_paf_private_strcat(buf2, D_000226AC);
                 paf::PhWidget *sw = (paf::PhWidget *)((paf::View *)D_00031B30)->FindWidget(buf2);
                 if (sw != 0) {
@@ -3686,13 +3686,13 @@ extern "C" void func_0001FBB0(paf::PhWidget *w) {
     char buf[0x20];
     paf::PhWidget *c;
 
-    PhotoStrcpy(buf, ((const PhNamedGroup *) D_00031B40)->name);
+    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, ((const PhNamedGroup *) D_00031B40)->name);
     sce_paf_private_strcat(buf, D_00022664);
     c = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(buf);
     if (c != NULL) {
         c->KillTimerCB(0x1000001);
     }
-    PhotoStrcpy(buf, ((const PhNamedGroup *) D_00031B40)->name);
+    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, ((const PhNamedGroup *) D_00031B40)->name);
     sce_paf_private_strcat(buf, D_000226AC);
     c = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(buf);
     if (c != NULL) {
@@ -5560,7 +5560,7 @@ void func_0000F3EC(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) {
 
         ((paf::PhWidget *) o->list)->vfuncB0(&msg, 4);
     } else {
-        PhShowItem4(o, a, ip, d);
+        ((void (*)(PhListOwner2 *, s32, const PhItemPos *, s32))func_0000D2F4)(o, a, ip, d);
     }
 }
 #endif
@@ -7647,7 +7647,7 @@ void func_0000F3EC(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) {
 
         ((paf::PhWidget *) o->list)->vfuncB0(&msg, 4);
     } else {
-        PhShowItem4(o, a, ip, d);
+        ((void (*)(PhListOwner2 *, s32, const PhItemPos *, s32))func_0000D2F4)(o, a, ip, d);
     }
 }
 

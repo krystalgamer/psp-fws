@@ -155,7 +155,7 @@ Class_000245B8::Class_000245B8() {
     unk1E = 0;
     unk24 = 0;
     unk3C = 0;
-    PhotoStrcpy(name, (const char *) &D_0002FCC8);
+    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(name, (const char *) &D_0002FCC8);
 }
 
 /* the ctor clones keep their C names (other versions call func_00009FD8) */
@@ -216,7 +216,7 @@ void func_00003C40(void *arg0) {
     PhViewer3C40 *self = (PhViewer3C40 *) arg0;
     char buf[0x20];
 
-    PhotoStrcpy(buf, self->unk20);
+    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, self->unk20);
     sce_paf_private_strcat(buf, D_00022614);
     paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(buf);
     if (w != NULL) {
