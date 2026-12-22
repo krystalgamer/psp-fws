@@ -168,6 +168,40 @@ typedef struct VideoStateObj {
     s32 unk1EC;
 } VideoStateObj;
 
+typedef struct VideoListNode {
+    struct VideoListNode *prev;
+    struct VideoListNode *next;
+} VideoListNode;
+
+typedef struct Mp4DemuxList {
+    s32 unk00;
+    s32 unk04;
+    s32 unk08;
+    s32 unk0C;
+    s32 unk10;
+    s32 unk14;
+} Mp4DemuxList;
+
+typedef struct Mp4DemuxTrack {
+    u8 pad00[0x18];
+    s32 unk18;
+    Mp4DemuxList *list;
+} Mp4DemuxTrack;
+
+typedef struct Mp4DemuxInfo {
+    u8 pad00[0x28];
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+} Mp4DemuxInfo;
+
+typedef struct Mp4DemuxWrap {
+    void *vptr;
+    Mp4DemuxInfo *info;
+    Mp4DemuxTrack *track;
+} Mp4DemuxWrap;
+
 typedef struct VideoQuad4 {
     s32 w[4];
 } VideoQuad4;

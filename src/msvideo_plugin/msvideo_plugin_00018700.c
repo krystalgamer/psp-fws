@@ -1436,9 +1436,10 @@ extern "C" void func_0001B1F4(s32 x, s32 a1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001B278);
 
 void func_0001B35C(void *arg0, s32 arg1, void *arg2, s32 arg3) {
+    paf::PhEvent *ev = (paf::PhEvent *)arg2;
     void *temp_a0;
 
-    if (!(((u32) M2C_FIELD(arg2, u32 *, 8) >> 8) & 0x80)) {
+    if (!(((u32) ev->unk8 >> 8) & 0x80)) {
         temp_a0 = M2C_FIELD(arg0, void **, 0x7C);
         if ((temp_a0 == NULL) || !(M2C_FIELD(temp_a0, s32 *, 4) & 5)) {
             func_000004F8();

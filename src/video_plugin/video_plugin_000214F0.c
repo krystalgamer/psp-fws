@@ -4998,7 +4998,8 @@ void func_00025B40(void *arg0, s32 *arg1) {
 
 #if FW_VERSION < 260
 s32 func_00025B5C(s32 arg0) {
-    return M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 0x28);
+    Mp4DemuxWrap *w = (Mp4DemuxWrap *)arg0;
+    return w->info->unk28;
 }
 #endif
 
@@ -5008,7 +5009,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025B5C);
 
 #if FW_VERSION < 260
 s32 func_00025B68(s32 arg0) {
-    return M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 0x30);
+    Mp4DemuxWrap *w = (Mp4DemuxWrap *)arg0;
+    return w->info->unk30;
 }
 #endif
 
@@ -5033,7 +5035,7 @@ extern "C" s32 func_00025B74(A25B *a, s32 key, s32 *out) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025B74);
 #endif
 
-s32 func_00025C0C(void *a) { void *p = M2C_FIELD(a, void **, 4); s32 r = 0; if (p) { r = M2C_FIELD(p, s32 *, 0x34); } return r; }
+s32 func_00025C0C(void *a) { Mp4DemuxWrap *w = (Mp4DemuxWrap *)a; Mp4DemuxInfo *p = w->info; s32 r = 0; if (p) { r = p->unk34; } return r; }
 
 #if FW_VERSION == 100
 struct E25 { s32 key; };
@@ -5061,7 +5063,8 @@ s32 func_00025CAC(s32 arg0) {
 
 #if FW_VERSION < 260
 s32 func_00025CB8(s32 arg0) {
-    return M2C_FIELD(M2C_FIELD(arg0, void **, 8), s32 *, 0x18);
+    Mp4DemuxWrap *w = (Mp4DemuxWrap *)arg0;
+    return w->track->unk18;
 }
 #endif
 
@@ -5071,7 +5074,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025CB8);
 
 #if FW_VERSION < 260
 s32 func_00025CC4(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 8), void **, 0x1C), s32 *, 4);
+    Mp4DemuxWrap *w = (Mp4DemuxWrap *)arg0;
+    return w->track->list->unk04;
 }
 #endif
 
@@ -5081,7 +5085,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025CC4);
 
 #if FW_VERSION < 260
 s32 func_00025CD4(s32 arg0) {
-    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 8), void **, 0x1C), s32 *, 0xC);
+    Mp4DemuxWrap *w = (Mp4DemuxWrap *)arg0;
+    return w->track->list->unk0C;
 }
 #endif
 
@@ -5091,7 +5096,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025CD4);
 
 #if FW_VERSION < 260
 s32 func_00025CE4(s32 arg0) {
-    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 8), void **, 0x1C), s32 *, 0x14);
+    Mp4DemuxWrap *w = (Mp4DemuxWrap *)arg0;
+    return w->track->list->unk14;
 }
 #endif
 

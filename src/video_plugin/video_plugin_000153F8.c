@@ -688,9 +688,10 @@ extern "C" void func_00016348(void) {
 }
 
 void func_00016384(void *arg0, s32 arg1, void *arg2) {
+    paf::PhEvent *ev = (paf::PhEvent *)arg2;
     void *temp_a0;
 
-    if (!(((u32) M2C_FIELD(arg2, u32 *, 8) >> 8) & 0x80)) {
+    if (!(((u32) ev->unk8 >> 8) & 0x80)) {
         temp_a0 = M2C_FIELD(arg0, void **, 0xB4);
         if ((temp_a0 == NULL) || !(M2C_FIELD(temp_a0, s32 *, 4) & 5)) {
             func_00011CA8();
@@ -729,7 +730,8 @@ extern "C" void func_00016460(char *a0) {
 }
 
 void func_000164DC(s32 arg0, void *arg1, M2C_UNK arg2) {
-    if ((((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) || (D_00045B40 == 0)) {
+    paf::PhEvent *ev = (paf::PhEvent *)arg1;
+    if ((((u32) ev->unk8 >> 8) & 0x80) || (D_00045B40 == 0)) {
 
     } else {
         func_000155BC(D_00045B40, arg0, arg1, arg2);
@@ -737,7 +739,8 @@ void func_000164DC(s32 arg0, void *arg1, M2C_UNK arg2) {
 }
 
 void func_00016530(s32 arg0, void *arg1, M2C_UNK arg2) {
-    if ((((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) || (D_00045B40 == 0)) {
+    paf::PhEvent *ev = (paf::PhEvent *)arg1;
+    if ((((u32) ev->unk8 >> 8) & 0x80) || (D_00045B40 == 0)) {
 
     } else {
         func_000156E0(D_00045B40, arg0, arg1, arg2);
@@ -783,7 +786,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000165BC);
 #endif
 
 void func_00016680(s32 arg0, void *arg1, M2C_UNK arg2) {
-    if ((((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) || (D_00045B40 == 0)) {
+    paf::PhEvent *ev = (paf::PhEvent *)arg1;
+    if ((((u32) ev->unk8 >> 8) & 0x80) || (D_00045B40 == 0)) {
 
     } else {
         func_00015824(D_00045B40, arg0, arg1, arg2);
@@ -791,7 +795,8 @@ void func_00016680(s32 arg0, void *arg1, M2C_UNK arg2) {
 }
 
 void func_000166D4(s32 arg0, void *arg1, M2C_UNK arg2) {
-    if ((((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) || (D_00045B40 == 0)) {
+    paf::PhEvent *ev = (paf::PhEvent *)arg1;
+    if ((((u32) ev->unk8 >> 8) & 0x80) || (D_00045B40 == 0)) {
 
     } else {
         func_00015950(D_00045B40, arg0, arg1, arg2);

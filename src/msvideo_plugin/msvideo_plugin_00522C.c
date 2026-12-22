@@ -7617,7 +7617,8 @@ struct Q10734 { u8 pad0[0x410]; s32 tab[0xE]; };
 extern "C" void func_000110C8(void *, s32, void *);
 
 extern "C" void func_00010734(s32 key, void *obj, Q10734 *t) {
-    if (((M2C_FIELD(obj, u32 *, 8) >> 8) & 0x80) == 0) {
+    paf::PhEvent *ev = (paf::PhEvent *)obj;
+    if (((ev->unk8 >> 8) & 0x80) == 0) {
         if (t != 0) {
             s32 idx = -1;
             for (s32 i = 0; i < 0xE; i++) {
