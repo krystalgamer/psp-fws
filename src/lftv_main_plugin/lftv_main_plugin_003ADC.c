@@ -56,7 +56,7 @@ void func_000043AC(s32 arg0) {
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_003ADC", func_000043EC);
 #else
 void func_0000414C(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(((arg2 * 4) + arg0), s32 *, 0x74) = arg1;
+    ((LftvMainObj *)((arg2 * 4) + arg0))->unk74 = arg1;
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_003ADC", func_0000415C);

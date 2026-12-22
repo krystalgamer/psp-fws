@@ -759,12 +759,12 @@ void func_0000B98C(struct Unk_func_0000B98C_0 *arg0) {
     void **temp_v0_2;
 
     temp_v0 = ((void **) ((paf::PhWidget *) (arg0->unk8))->paf::PhWidget::FindChild((char const*) (&D_0009A778), 0));
-    M2C_FIELD(temp_v0, s8 *, 0x1FD) = 1;
-    M2C_FIELD(temp_v0, s8 *, 0x1FE) = 1;
+    ((MusicMainObj *)temp_v0)->unk1FD = 1;
+    ((MusicMainObj *)temp_v0)->unk1FE = 1;
     ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
     temp_v0_2 = ((void **) ((paf::PhWidget *) (arg0->unk8))->paf::PhWidget::FindChild((char const*) (&D_0009A790), 0));
-    M2C_FIELD(temp_v0_2, s8 *, 0x1FD) = 0;
-    M2C_FIELD(temp_v0_2, s8 *, 0x1FE) = 0;
+    ((MusicMainObj *)temp_v0_2)->unk1FD = 0;
+    ((MusicMainObj *)temp_v0_2)->unk1FE = 0;
     ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
 }
 
@@ -894,7 +894,7 @@ void func_0000EA30(struct Unk_func_0000EA30_0 *arg0) {
     struct Unk_func_0000EA30_var_v0 *var_v0;
 
     var_v1 = arg0->unk0;
-    var_v0 = M2C_FIELD(var_v1, void **, 4);
+    var_v0 = (__typeof__(var_v0))((MusicListNode *)var_v1)->next;
     if (var_v0 != var_v1) {
         do {
             temp_s0 = var_v0->unk4;
@@ -903,7 +903,7 @@ void func_0000EA30(struct Unk_func_0000EA30_0 *arg0) {
             var_v0 = temp_s0;
         } while (temp_s0 != var_v1);
     }
-    M2C_FIELD(var_v1, M2C_UNK **, 4) = var_v1;
+    ((MusicListNode *)var_v1)->next = (M2C_UNK *)var_v1;
     arg0->unk4 = 0;
     temp_v0 = arg0->unk0;
     *temp_v0 = temp_v0;

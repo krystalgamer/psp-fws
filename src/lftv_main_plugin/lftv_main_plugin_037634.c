@@ -263,13 +263,13 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_0002E4E8);
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_0002E5BC);
 
 s32 func_00016AB8(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1D4);
+    return ((LftvMainObj *)arg0)->unk1D4;
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_00016AC0);
 
 s32 func_00016B14(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x1EC) = arg1;
+    ((LftvMainObj *)arg0)->unk1EC = arg1;
     return 0;
 }
 #endif
@@ -384,7 +384,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_0002CABC);
 
 void func_0002CDC0(void *arg0, s32 arg1) {
     if (arg1 != 4) {
-        M2C_FIELD(arg0, s32 *, 0x334) = arg1;
+        ((LftvMainObj *)arg0)->unk334 = arg1;
         func_0002CABC((s32) arg0);
     }
 }
@@ -654,7 +654,7 @@ void func_00039CB4(void) {
 
 #if FW_VERSION < 282
 s32 func_0002D184(void) {
-    return M2C_FIELD(M2C_FIELD(D_000482D0, void **, 0xC), s32 *, 0x3C);
+    return ((LftvMainObj *)((LftvMainObj *)D_000482D0)->unk0C.p)->unk3C;
 }
 #else
 void func_00039CD4(void) {
@@ -674,11 +674,11 @@ void func_00039D14(void) {
 
 #if FW_VERSION < 282
 s32 func_0002D1C0(void) {
-    return M2C_FIELD(M2C_FIELD(D_000482D0, void **, 0xC), s32 *, 0x48);
+    return ((LftvMainObj *)((LftvMainObj *)D_000482D0)->unk0C.p)->unk48.s;
 }
 
 void func_00039D34(s32 arg0, s32 arg1) {
-    func_0000AC4C(M2C_FIELD(D_000482D0, s32 *, 0xC) + 0x48, arg1);
+    func_0000AC4C(((LftvMainObj *)D_000482D0)->unk0C.s + 0x48, arg1);
 }
 #else
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_00039D34);
@@ -711,8 +711,8 @@ s32 func_00039D74(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *temp_a1;
 
     temp_a1 = (arg1 * 4) + arg0;
-    M2C_FIELD(temp_a1, s32 *, 0) = arg2;
-    M2C_FIELD(temp_a1, s32 *, 0x20) = arg3;
+    ((LftvMainObj *)temp_a1)->unk00.s = arg2;
+    ((LftvMainObj *)temp_a1)->unk20 = arg3;
     return 0;
 }
 
@@ -720,8 +720,8 @@ s32 func_0002D234(s32 arg0, s32 arg1) {
     void *temp_a1;
 
     temp_a1 = (arg1 * 4) + arg0;
-    M2C_FIELD(temp_a1, s32 *, 0) = 0;
-    M2C_FIELD(temp_a1, s32 *, 0x20) = 0;
+    ((LftvMainObj *)temp_a1)->unk00.s = 0;
+    ((LftvMainObj *)temp_a1)->unk20 = 0;
     return 0;
 }
 #endif
@@ -737,8 +737,8 @@ void func_00039DCC(void *arg0) {
     var_v0 = 7;
     do {
         var_v0 -= 1;
-        M2C_FIELD(var_a0, s32 *, 0) = 0;
-        M2C_FIELD(var_a0, s32 *, 0x20) = 0;
+        ((LftvMainObj *)var_a0)->unk00.s = 0;
+        ((LftvMainObj *)var_a0)->unk20 = 0;
         var_a0 += 4;
     } while (var_v0 >= 0);
 }
@@ -889,11 +889,11 @@ void *func_00030008(void **arg0) {
     var_a0 = *arg0;
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = M2C_FIELD(var_a0, void **, 4);
+        temp_v0 = ((LftvMainObj *)var_a0)->unk04.p;
         if (temp_v0 != NULL) {
             var_v1 = temp_v0;
             do {
-                temp_v0_2 = M2C_FIELD(var_v1, void **, 4);
+                temp_v0_2 = ((LftvMainObj *)var_v1)->unk04.p;
                 var_a0 = var_v1;
                 var_v1 = temp_v0_2;
             } while (temp_v0_2 != NULL);
@@ -1137,13 +1137,13 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_00030800);
 s32 func_00030888(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
+    temp_v0 = ((LftvMainObj *)arg0)->unk08.s;
     if (temp_v0 == 0) {
 
     } else {
         func_00033F64(temp_v0);
     }
-    M2C_FIELD(arg0, s8 *, 4) = 1;
+    ((LftvMainBytes *)arg0)->b04.s = 1;
     return 0;
 }
 
@@ -1151,26 +1151,26 @@ s32 func_000308D0(void *arg0) {
     s32 var_v0;
     void *temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, void **, 8);
+    temp_v1 = ((LftvMainObj *)arg0)->unk08.p;
     var_v0 = 0x8000FFFF;
     if (temp_v1 != NULL) {
-        var_v0 = M2C_FIELD(temp_v1, s32 *, 8);
+        var_v0 = ((LftvMainObj *)temp_v1)->unk08.s;
     }
     return var_v0;
 }
 
 u8 func_000308EC(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 4);
+    return ((LftvMainBytes *)arg0)->b04.u;
 }
 
 s32 func_000308F4(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
+    temp_v0 = ((LftvMainObj *)arg0)->unk08.s;
     if (temp_v0 != 0) {
         func_00033EC4(temp_v0);
         func_00033C24();
-        M2C_FIELD(arg0, s32 *, 8) = 0;
+        ((LftvMainObj *)arg0)->unk08.s = 0;
     }
     return 0;
 }
@@ -1248,7 +1248,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_00032564);
 
 #if FW_VERSION == 250
 s32 func_0003157C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x144) > 0;
+    return ((LftvMainObj *)arg0)->unk144 > 0;
 }
 #endif
 
@@ -1311,7 +1311,7 @@ s32 func_00031DBC(void *arg0, s32 arg1, s32 arg2) {
     if (arg1 != 0xB) {
 
     } else if ((arg2 != 0) & (arg2 != 2)) {
-        M2C_FIELD(arg0, s8 *, 0x140) = 1;
+        ((LftvMainBytes *)arg0)->s140 = 1;
         func_00031E08((s32) arg0);
     }
     return 0;

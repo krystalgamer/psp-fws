@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "m2c_macros.h"
+#include "lftv_common.h"
 
 typedef struct RawVec3 {
     void *data;

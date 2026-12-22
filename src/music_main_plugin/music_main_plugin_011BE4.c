@@ -66,8 +66,8 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_011BE4", func_000154A8);
 s32 func_0001561C(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0xC);
-    M2C_FIELD(arg0, s32 *, 0xC) = 1;
+    temp_v0 = ((MusicMainObj *)arg0)->unk0C;
+    ((MusicMainObj *)arg0)->unk0C = 1;
     return temp_v0;
 }
 

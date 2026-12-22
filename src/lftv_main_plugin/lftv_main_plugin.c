@@ -907,10 +907,10 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_00000D40);
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
 void func_00000D74(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0x128) = &D_0003FFF0;
-    M2C_FIELD(arg0, M2C_UNK **, 0xEC) = &D_0003FFE0;
-    M2C_FIELD(arg0, M2C_UNK **, 0xB0) = &D_0003FFE0;
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00057290;
+    ((LftvMainObj *)arg0)->unk128 = &D_0003FFF0;
+    ((LftvMainObj *)arg0)->unkEC = &D_0003FFE0;
+    ((LftvMainObj *)arg0)->unkB0.u = &D_0003FFE0;
+    ((LftvMainObj *)arg0)->unk00.u = &D_00057290;
 }
 #endif
 
@@ -1072,7 +1072,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_00001CE8);
 #if FW_VERSION == 250
 void func_00001CE8(s32 arg0) {
     if ((sce_paf_private_strcmp(&D_00057130, arg0) == 0) && (&D_0005EEA0 != NULL)) {
-        M2C_FIELD(&D_0005EEA0, s8 *, 0x68C) = 0;
+        ((LftvMainBytes *)&D_0005EEA0)->s68C = 0;
     }
 }
 #endif
@@ -1151,12 +1151,12 @@ void func_000028AC(void *arg0, s32 arg1) {
     void *temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = M2C_FIELD(arg0, void **, 0x84);
-    if ((temp_v0 == NULL) || (temp_v0_2 = M2C_FIELD(temp_v0, void **, 0x1C), (((temp_v0 != NULL) & (temp_v0_2 != NULL)) == 0))) {
+    temp_v0 = ((LftvMainObj *)arg0)->unk84;
+    if ((temp_v0 == NULL) || (temp_v0_2 = ((LftvMainObj *)temp_v0)->unk1C.p, (((temp_v0 != NULL) & (temp_v0_2 != NULL)) == 0))) {
 
     } else {
         func_0002CDC0(temp_v0_2, arg1);
-        M2C_FIELD(arg0, s32 *, 0x9C) = arg1;
+        ((LftvMainObj *)arg0)->unk9C = arg1;
         func_00005D5C(arg0 + 0xB4, arg1);
     }
 }
@@ -1186,7 +1186,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_00002CBC);
 
 #if FW_VERSION == 250
 s32 func_00002CBC(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xA0);
+    return ((LftvMainObj *)arg0)->unkA0.s;
 }
 #endif
 
@@ -1200,7 +1200,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_00002828);
 
 #if FW_VERSION == 250
 s32 func_00002D78(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xA4);
+    return ((LftvMainObj *)arg0)->unkA4;
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_00002D80);
@@ -1376,11 +1376,11 @@ s32 func_00003444(void *arg0, s32 arg1) {
 
     var_s3 = 0;
     if (D_000482A4 != NULL) {
-        var_s3 = M2C_FIELD(D_000482A4, s32 *, 0x1C);
+        var_s3 = ((LftvMainObj *)D_000482A4)->unk1C.s;
     }
     temp_v0 = ((void **) operator new((unsigned int) (0x38)));
     func_0003A340(temp_v0, arg1, arg0 + 0x4C, var_s3);
-    M2C_FIELD(arg0, s32 *, 0x48) = temp_v0;
+    ((LftvMainObj *)arg0)->unk48.s = temp_v0;
     return (temp_v0 != 0) ? 0 : 0x8007000E;
 }
 #endif
@@ -1402,64 +1402,64 @@ s32 func_00003388(struct Unk_func_00003388_0 *arg0) {
     s32 temp_a0;
     void *temp_s0;
 
-    temp_s0 = M2C_FIELD(arg0, void **, 0x48);
+    temp_s0 = ((LftvMainObj *)arg0)->unk48.p;
     if (temp_s0 != NULL) {
-        temp_a0 = M2C_FIELD(temp_s0, s32 *, 0x28);
+        temp_a0 = ((LftvMainObj *)temp_s0)->unk28;
         if (temp_a0 == 0) {
 
         } else {
             ((psjsname_impl *) (temp_a0))->psjsname_impl::DecRef();
         }
-        if (M2C_FIELD(temp_s0, s32 *, 0x24) == 0) {
+        if (((LftvMainObj *)temp_s0)->unk24.s == 0) {
 
         } else {
-            ((psjsname_impl *) (M2C_FIELD(temp_s0, s32 *, 0x24)))->psjsname_impl::DecRef();
+            ((psjsname_impl *) (((LftvMainObj *)temp_s0)->unk24.s))->psjsname_impl::DecRef();
         }
-        if (M2C_FIELD(temp_s0, s32 *, 0x20) == 0) {
+        if (((LftvMainObj *)temp_s0)->unk20 == 0) {
 
         } else {
-            ((psjsname_impl *) (M2C_FIELD(temp_s0, s32 *, 0x20)))->psjsname_impl::DecRef();
+            ((psjsname_impl *) (((LftvMainObj *)temp_s0)->unk20))->psjsname_impl::DecRef();
         }
-        if (M2C_FIELD(temp_s0, s32 *, 0x1C) == 0) {
+        if (((LftvMainObj *)temp_s0)->unk1C.s == 0) {
 
         } else {
-            ((psjsname_impl *) (M2C_FIELD(temp_s0, s32 *, 0x1C)))->psjsname_impl::DecRef();
+            ((psjsname_impl *) (((LftvMainObj *)temp_s0)->unk1C.s))->psjsname_impl::DecRef();
         }
-        if (M2C_FIELD(temp_s0, s32 *, 0x18) == 0) {
+        if (((LftvMainObj *)temp_s0)->unk18 == 0) {
 
         } else {
-            ((psjsname_impl *) (M2C_FIELD(temp_s0, s32 *, 0x18)))->psjsname_impl::DecRef();
+            ((psjsname_impl *) (((LftvMainObj *)temp_s0)->unk18))->psjsname_impl::DecRef();
         }
-        if (M2C_FIELD(temp_s0, s32 *, 0x14) == 0) {
+        if (((LftvMainObj *)temp_s0)->unk14 == 0) {
 
         } else {
-            ((psjsname_impl *) (M2C_FIELD(temp_s0, s32 *, 0x14)))->psjsname_impl::DecRef();
+            ((psjsname_impl *) (((LftvMainObj *)temp_s0)->unk14))->psjsname_impl::DecRef();
         }
-        if (M2C_FIELD(temp_s0, s32 *, 0x10) == 0) {
+        if (((LftvMainObj *)temp_s0)->unk10.s == 0) {
 
         } else {
-            ((psjsname_impl *) (M2C_FIELD(temp_s0, s32 *, 0x10)))->psjsname_impl::DecRef();
+            ((psjsname_impl *) (((LftvMainObj *)temp_s0)->unk10.s))->psjsname_impl::DecRef();
         }
-        if (M2C_FIELD(temp_s0, s32 *, 0xC) == 0) {
+        if (((LftvMainObj *)temp_s0)->unk0C.s == 0) {
 
         } else {
-            ((psjsname_impl *) (M2C_FIELD(temp_s0, s32 *, 0xC)))->psjsname_impl::DecRef();
+            ((psjsname_impl *) (((LftvMainObj *)temp_s0)->unk0C.s))->psjsname_impl::DecRef();
         }
-        if (M2C_FIELD(temp_s0, s32 *, 8) == 0) {
+        if (((LftvMainObj *)temp_s0)->unk08.s == 0) {
 
         } else {
-            ((psjsname_impl *) (M2C_FIELD(temp_s0, s32 *, 8)))->psjsname_impl::DecRef();
+            ((psjsname_impl *) (((LftvMainObj *)temp_s0)->unk08.s))->psjsname_impl::DecRef();
         }
-        if (M2C_FIELD(temp_s0, s32 *, 4) == 0) {
+        if (((LftvMainObj *)temp_s0)->unk04.s == 0) {
 
         } else {
-            ((PSJSValueImpl *) (M2C_FIELD(temp_s0, s32 *, 4)))->PSJSValueImpl::DecRef();
+            ((PSJSValueImpl *) (((LftvMainObj *)temp_s0)->unk04.s))->PSJSValueImpl::DecRef();
         }
-        if (M2C_FIELD(temp_s0, s32 *, 0) != 0) {
-            ((PSJSValueImpl *) (M2C_FIELD(temp_s0, s32 *, 0)))->PSJSValueImpl::DecRef();
+        if (((LftvMainObj *)temp_s0)->unk00.s != 0) {
+            ((PSJSValueImpl *) (((LftvMainObj *)temp_s0)->unk00.s))->PSJSValueImpl::DecRef();
         }
         operator delete((void *) (temp_s0));
-        M2C_FIELD(arg0, void **, 0x48) = NULL;
+        ((LftvMainObj *)arg0)->unk48.p = NULL;
     }
     return 0;
 }
@@ -1541,11 +1541,11 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_00003508);
 INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_00003628);
 #else
 s32 func_00003628(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x10) != 0) {
+    if (((LftvMainObj *)arg0)->unk10.s != 0) {
         func_000265E0();
-        M2C_FIELD(arg0, s32 *, 0x10) = 0;
+        ((LftvMainObj *)arg0)->unk10.s = 0;
     }
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    ((LftvMainObj *)arg0)->unk0C.s = 0;
     return 0;
 }
 
@@ -1553,10 +1553,10 @@ s32 func_00003714(struct Unk_func_00003714_0 *arg0) {
     s32 var_v0;
     void *temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, void **, 0x8C);
+    temp_v1 = ((LftvMainObj *)arg0)->unk8C;
     var_v0 = 0;
     if (temp_v1 != NULL) {
-        var_v0 = M2C_FIELD(temp_v1, s32 *, 4);
+        var_v0 = ((LftvMainObj *)temp_v1)->unk04.s;
     }
     return var_v0;
 }

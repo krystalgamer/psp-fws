@@ -75,4 +75,102 @@ typedef struct MusicBytes {
     s8 s15;
 } MusicBytes;
 
+typedef struct MusicListNode {
+    M2C_UNK *prev;
+    M2C_UNK *next;
+} MusicListNode;
+
+typedef struct MusicList {
+    M2C_UNK *head;
+    s32 count;
+} MusicList;
+
+typedef struct MusicMainVt {
+    void *unk00;
+    void *unk04;
+    union { s32 (*fn_vp)(void **); s32 (*fn_i)(s32); } fn08;
+    s32 (*fn0C)(void **);
+    union { M2C_UNK (*fn_vp)(void **); M2C_UNK (*fn0)(); } fn10;
+    union { M2C_UNK (*fn0)(); M2C_UNK (*fn_ii)(s32, s32); } fn14;
+    union { M2C_UNK (*fn0)(); s32 (*fn_vp)(void **); } fn18;
+    s32 (*fn1C)(void **, s32);
+    M2C_UNK (*fn20)();
+    union { M2C_UNK (*fn0)(); s32 (*fn_vpi)(void **, s32); } fn24;
+    M2C_UNK (*fn28)();
+    s32 (*fn2C)();
+    s32 (*fn30)(void **, s32);
+    u8 pad34[0xC];
+    s32 (*fn40)(void **, s32);
+    u8 pad44[0x2C];
+    s32 (*fn70)(void **, M2C_UNK, s32);
+} MusicMainVt;
+
+typedef struct MusicMainObj {
+    union { s32 s; s32 *sp; void *p; M2C_UNK *u; } unk00;
+    union { s32 s; u32 u; void *p; void **pp; M2C_UNK *m; } unk04;
+    union { s32 s; u32 u; M2C_UNK *m; } unk08;
+    s32 unk0C;
+    s32 unk10;
+    s32 unk14;
+    union { s32 s; s16 h; } unk18;
+    s32 unk1C;
+    union { s32 s; s16 h; u16 uh; } unk20;
+    union { s32 s; s16 h; u16 uh; } unk24;
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C;
+    s32 unk40;
+    s32 unk44;
+    u8 pad48[8];
+    s32 unk50;
+    s32 unk54;
+    s32 unk58;
+    s32 unk5C;
+    u8 pad60[0x2C];
+    u32 unk8C;
+    s32 unk90;
+    s32 unk94;
+    u8 pad98[0xC4];
+    u16 unk15C;
+    u8 pad15E[0x76];
+    s32 unk1D4;
+    u8 pad1D8[0x14];
+    s32 unk1EC;
+    u8 pad1F0[0xD];
+    s8 unk1FD;
+    s8 unk1FE;
+    u8 pad1FF[0x131];
+    s32 unk330;
+} MusicMainObj;
+
+typedef struct MusicMainBytes {
+    u8 pad0;
+    s8 s01;
+    u8 u02;
+    u8 pad3;
+    u8 u04;
+    u8 u05;
+    u8 u06;
+    u8 u07;
+    u8 u08;
+    u8 u09;
+    u8 padA[2];
+    union { s8 s; u8 u; } b0C;
+    u8 padD[7];
+    u8 u14;
+    u8 pad15[3];
+    u8 u18;
+    u8 u19;
+    u8 u1A;
+    u8 pad1B[5];
+    u8 u20;
+    u8 pad21[5];
+    union { s8 s; u8 u; } b26;
+    u8 pad27[0xD];
+    u8 u34;
+} MusicMainBytes;
+
 #endif /* MUSIC_COMMON_H */

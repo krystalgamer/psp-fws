@@ -245,9 +245,9 @@ s32 func_00033010(void *arg0) {
     var_v0 = 0xF;
     do {
         var_v0 -= 1;
-        M2C_FIELD(var_a0, s32 *, 0) = 0;
-        M2C_FIELD(var_a0, s32 *, 4) = 0;
-        M2C_FIELD(var_a0, s32 *, 8) = 0;
+        ((LftvMainObj *)var_a0)->unk00.s = 0;
+        ((LftvMainObj *)var_a0)->unk04.s = 0;
+        ((LftvMainObj *)var_a0)->unk08.s = 0;
         var_a0 += 0xC;
     } while (var_v0 >= 0);
     return 0;
@@ -261,9 +261,9 @@ s32 func_00033034(void *arg0) {
     var_v0 = 0xF;
     do {
         var_v0 -= 1;
-        M2C_FIELD(var_a0, s32 *, 0) = 0;
-        M2C_FIELD(var_a0, s32 *, 4) = 0;
-        M2C_FIELD(var_a0, s32 *, 8) = 0;
+        ((LftvMainObj *)var_a0)->unk00.s = 0;
+        ((LftvMainObj *)var_a0)->unk04.s = 0;
+        ((LftvMainObj *)var_a0)->unk08.s = 0;
         var_a0 += 0xC;
     } while (var_v0 >= 0);
     return 0;
@@ -568,11 +568,11 @@ s32 func_00034148(void *arg0) {
     sce_paf_private_memset(arg0 + 0x45, 0, 0xD);
     sce_paf_private_memset(arg0 + 0x52, 0, 0x10);
     sce_paf_private_memset(arg0 + 0x62, 0, 0x80);
-    M2C_FIELD(arg0, s32 *, 0xE4) = -1;
+    ((LftvMainObj *)arg0)->unkE4 = -1;
     sce_paf_private_memset((s32) (arg0 + 0xE8), 0, 8);
     sce_paf_private_memset((s32) (arg0 + 0xF0), 0, 7);
     sce_paf_private_memset((s32) (arg0 + 0xF7), 0, 0x21);
-    M2C_FIELD(arg0, s32 *, 0x118) = 0;
+    ((LftvMainObj *)arg0)->unk118 = 0;
     return 0;
 }
 #endif
@@ -601,7 +601,7 @@ s32 func_000341E8(void *arg0) {
 
     sce_paf_private_memcpy(arg0 + 0x52, sceVshLftvMw_5C471047(0), 0xF);
     sce_paf_private_memcpy(arg0 + 0x62, sceVshLftvMw_59456C6E(0), 0x7F);
-    M2C_FIELD(arg0, s32 *, 0xE4) = sceVshLftvMw_95745BE1(0);
+    ((LftvMainObj *)arg0)->unkE4 = sceVshLftvMw_95745BE1(0);
     temp_s0 = arg0 + 0xF0;
     sce_paf_private_memcpy((s32) (arg0 + 0xE8), sceVshLftvMw_2A7D1F76(0), 7);
     sce_paf_private_memcpy((s32) (arg0 + 0xF7), sceVshLftvMw_38CC4A9B(0), 0x20);
@@ -609,7 +609,7 @@ s32 func_000341E8(void *arg0) {
     if (strnlen(temp_s0, 7) == 0) {
         sce_paf_private_strncpy(temp_s0, (M2C_UNK*) ("1.000"), 6);
     }
-    M2C_FIELD(arg0, s32 *, 0x118) = sceVshLftvMw_0F42084B(0);
+    ((LftvMainObj *)arg0)->unk118 = sceVshLftvMw_0F42084B(0);
     return 0;
 }
 #endif
@@ -1062,13 +1062,13 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00043C28);
 
 #if FW_VERSION < 270
 void func_00037D78(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00047020;
-    M2C_FIELD(arg0, s32 *, 4) = -1;
+    ((LftvMainObj *)arg0)->unk00.u = &D_00047020;
+    ((LftvMainObj *)arg0)->unk04.s = -1;
 }
 
 void func_00037D90(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00047020;
-    M2C_FIELD(arg0, s32 *, 4) = -1;
+    ((LftvMainObj *)arg0)->unk00.u = &D_00047020;
+    ((LftvMainObj *)arg0)->unk04.s = -1;
 }
 
 void func_00037DA8(M2C_UNK **arg0) {
@@ -1106,7 +1106,7 @@ s32 func_00043D24(void *arg0) {
         var_s1 = temp_v0_2;
         if (temp_v0_2 >= 0) {
             var_s1 = sceKernelStartThread(temp_v0_2, 0U, NULL);
-            M2C_FIELD(arg0, s32 *, 4) = sceNetApctlAddInternal03Handler((s32) &func_00043C50, 0);
+            ((LftvMainObj *)arg0)->unk04.s = sceNetApctlAddInternal03Handler((s32) &func_00043C50, 0);
         }
     }
     return var_s1;
@@ -1133,7 +1133,7 @@ s32 func_00043D24(void *arg0) {
         var_s1 = temp_v0_2;
         if (temp_v0_2 >= 0) {
             var_s1 = sceKernelStartThread(temp_v0_2, 0U, NULL);
-            M2C_FIELD(arg0, s32 *, 4) = sceNetApctlAddInternal03Handler((s32) &func_00043C50, 0);
+            ((LftvMainObj *)arg0)->unk04.s = sceNetApctlAddInternal03Handler((s32) &func_00043C50, 0);
         }
     }
     return var_s1;
@@ -1660,10 +1660,12 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00047918);
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00047978);
 #else
 void func_00047978(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 0x30) = (s32) M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(arg0, s32 *, 0x34) = (s32) M2C_FIELD(arg1, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 0x38) = (s32) M2C_FIELD(arg1, s32 *, 8);
-    M2C_FIELD(arg0, s32 *, 0x3C) = (s32) M2C_FIELD(arg1, s32 *, 0xC);
+    s32 *src = (s32 *)arg1;
+    s32 *dst = (s32 *)arg0;
+    dst[12] = src[0];
+    dst[13] = src[1];
+    dst[14] = src[2];
+    dst[15] = src[3];
 }
 #endif
 
@@ -1997,9 +1999,9 @@ s32 func_00048F50(void *arg0) {
     var_v0 = 0xF;
     do {
         var_v0 -= 1;
-        M2C_FIELD(var_a0, s32 *, 0) = 0;
-        M2C_FIELD(var_a0, s32 *, 4) = 0;
-        M2C_FIELD(var_a0, s32 *, 8) = 0;
+        ((LftvMainObj *)var_a0)->unk00.s = 0;
+        ((LftvMainObj *)var_a0)->unk04.s = 0;
+        ((LftvMainObj *)var_a0)->unk08.s = 0;
         var_a0 += 0xC;
     } while (var_v0 >= 0);
     return 0;
@@ -2013,9 +2015,9 @@ s32 func_00048F74(void *arg0) {
     var_v0 = 0xF;
     do {
         var_v0 -= 1;
-        M2C_FIELD(var_a0, s32 *, 0) = 0;
-        M2C_FIELD(var_a0, s32 *, 4) = 0;
-        M2C_FIELD(var_a0, s32 *, 8) = 0;
+        ((LftvMainObj *)var_a0)->unk00.s = 0;
+        ((LftvMainObj *)var_a0)->unk04.s = 0;
+        ((LftvMainObj *)var_a0)->unk08.s = 0;
         var_a0 += 0xC;
     } while (var_v0 >= 0);
     return 0;
@@ -2066,7 +2068,7 @@ void func_0003B73C(void) {
 
 #if FW_VERSION < 270 || FW_VERSION >= 282
 void func_00049290(void) {
-    M2C_FIELD(D_0005F9F8, M2C_UNK (**)(void **), 0xC)(&D_0005F9F8);
+    ((LftvMainVt *)D_0005F9F8)->fn0C(&D_0005F9F8);
 }
 #endif
 
@@ -2188,7 +2190,7 @@ s32 func_00049EA8(struct Unk_func_00049EA8_0 *arg0, s32 arg1) {
     var_a3 = 0;
     if (arg1 >= 0) {
         temp_a2 = arg0->unk10;
-        if ((temp_a2 >= (u32) (arg1 + 0x1C)) && ((var_a3 = 1, temp_a0 = M2C_FIELD((arg0->unk3C + arg1), s32 *, 4), (temp_a0 < 0)) || (temp_a2 < (u32) (arg1 + (temp_a0 * 0x10) + 0x1C)))) {
+        if ((temp_a2 >= (u32) (arg1 + 0x1C)) && ((var_a3 = 1, temp_a0 = ((LftvMainObj *)(arg0->unk3C + arg1))->unk04.s, (temp_a0 < 0)) || (temp_a2 < (u32) (arg1 + (temp_a0 * 0x10) + 0x1C)))) {
             var_a3 = 0;
         }
     }
@@ -2295,7 +2297,7 @@ s32 func_0004A2C4(struct Unk_func_0004A2C4_0 *arg0) {
     temp_v1 = arg0->unk0;
     var_v0 = 0;
     if (temp_v1 != NULL) {
-        var_v0 = M2C_FIELD((temp_v1->unk3C + arg0->unk4), s32 *, 4);
+        var_v0 = ((LftvMainObj *)(temp_v1->unk3C + arg0->unk4))->unk04.s;
     }
     return var_v0;
 }
@@ -2334,7 +2336,7 @@ s32 func_0004A500(struct Unk_func_0004A500_0 *arg0) {
     temp_v1 = arg0->unk0;
     var_v0 = 0;
     if (temp_v1 != NULL) {
-        var_v0 = M2C_FIELD((temp_v1->unk3C + arg0->unk4), s32 *, 4);
+        var_v0 = ((LftvMainObj *)(temp_v1->unk3C + arg0->unk4))->unk04.s;
     }
     return var_v0;
 }
@@ -2965,7 +2967,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_000503A0);
 Class_0005D918::~Class_0005D918() {
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(this, s32 *, 8);
+    temp_v1 = ((LftvMainObj *)this)->unk08.s;
     if (temp_v1 != 0) {
         operator delete[]((void *) (temp_v1));
     }

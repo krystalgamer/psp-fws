@@ -126,11 +126,11 @@ Class_000A2AB0::~Class_000A2AB0() {
 
 #if FW_VERSION == 260
 s32 func_0008AB48(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x24);
+    return ((MusicMainObj *)arg0)->unk24.s;
 }
 
 s32 func_0008AB50(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x20);
+    return ((MusicMainObj *)arg0)->unk20.s;
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_09339C", func_0008AB58);
@@ -258,19 +258,19 @@ s32 func_0008BA7C(void) {
 }
 
 s32 func_0008BA84(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x20);
+    return ((MusicMainObj *)arg0)->unk20.s;
 }
 
 s32 func_0008BA8C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x24);
+    return ((MusicMainObj *)arg0)->unk24.s;
 }
 
 s32 func_0008BA94(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x28);
+    return ((MusicMainObj *)arg0)->unk28;
 }
 
 s32 func_0008BA9C_v260(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x2C);
+    return ((MusicMainObj *)arg0)->unk2C;
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_09339C", func_0008BAA4);
@@ -283,14 +283,14 @@ Class_00098158::~Class_00098158() {
 INCLUDE_ASM("nonmatchings/music_main_plugin_09339C", func_0008BBEC);
 
 Class_00098198::Class_00098198() : Class_00097D00((s32) &D_00098178) {
-    M2C_FIELD(this, s32 *, 0x18) = 0;
+    ((MusicMainObj *)this)->unk18.s = 0;
 }
 
 Class_00098198::~Class_00098198() {
 }
 
 s32 func_0008BFEC(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x10);
+    return ((MusicMainObj *)arg0)->unk10;
 }
 
 Class_00098188::Class_00098188(s32 arg1, s32 arg2) : Class_00097CF0((int) (arg1), (int) (arg2)) {

@@ -42,11 +42,11 @@ s32 func_00012DDC(s32 arg0, void *arg1) {
     void *var_a1;
 
     var_a1 = arg1;
-    temp_v0 = M2C_FIELD(var_a1, s32 *, 0xC);
+    temp_v0 = ((MusicMainObj *)var_a1)->unk0C;
     if (temp_v0 != 0) {
         var_a1 = func_000092A8(temp_v0);
     }
-    return M2C_FIELD(var_a1, s32 *, 0x54) == 2;
+    return ((MusicMainObj *)var_a1)->unk54 == 2;
 }
 #else
 INCLUDE_ASM("nonmatchings/music_main_plugin_011C7C", func_00012DDC);
@@ -104,7 +104,7 @@ s32 func_0001315C(s32 arg0, s32 arg1, s32 arg2) {
     func_00013854(arg0, temp_v0, 2);
     var_v0 = 0;
     if (temp_v0 != NULL) {
-        var_v0 = M2C_FIELD(*temp_v0, s32 (**)(void **, s32), 0x1C)(temp_v0, arg2);
+        var_v0 = (*(MusicMainVt **)temp_v0)->fn1C(temp_v0, arg2);
     }
     return var_v0;
 }
@@ -117,7 +117,7 @@ s32 func_000131C8(s32 arg0, s32 arg1, s32 arg2) {
     func_00013854(arg0, temp_v0, 2);
     var_v0 = 0;
     if (temp_v0 != NULL) {
-        var_v0 = M2C_FIELD(*temp_v0, s32 (**)(void **, s32), 0x24)(temp_v0, arg2);
+        var_v0 = (*(MusicMainVt **)temp_v0)->fn24.fn_vpi(temp_v0, arg2);
     }
     return var_v0;
 }
@@ -129,7 +129,7 @@ s32 func_00013234(s32 arg0, s32 arg1, s32 arg2) {
     temp_v0 = func_00012E40();
     var_v1 = 0;
     if (temp_v0 != NULL) {
-        var_v1 = M2C_FIELD(*temp_v0, s32 (**)(void **, s32), 0x30)(temp_v0, arg2);
+        var_v1 = (*(MusicMainVt **)temp_v0)->fn30(temp_v0, arg2);
     }
     return var_v1;
 }
@@ -141,7 +141,7 @@ s32 func_00013280(s32 arg0, s32 arg1, s32 arg2) {
     temp_v0 = func_00012E40();
     var_v1 = 0;
     if (temp_v0 != NULL) {
-        var_v1 = M2C_FIELD(*temp_v0, s32 (**)(void **, s32), 0x40)(temp_v0, arg2);
+        var_v1 = (*(MusicMainVt **)temp_v0)->fn40(temp_v0, arg2);
     }
     return var_v1;
 }
@@ -337,7 +337,7 @@ void ***func_000157FC(void ***arg0, struct Unk_func_000157FC_1 *arg1, void **arg
     temp_v1 = *arg2;
     temp_s0 = temp_v1->unk4;
     *temp_s0 = temp_v1->unk0;
-    M2C_FIELD(temp_v1->unk0, void ***, 4) = temp_s0;
+    ((MusicMainObj *)temp_v1->unk0)->unk04.pp = temp_s0;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);
@@ -461,9 +461,9 @@ s32 func_00016B20(void *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (M2C_FIELD(arg0, u8 *, 2) != 0) {
-        temp_v0 = func_00025048(M2C_FIELD(arg0, s32 *, 4));
-        M2C_FIELD(arg0, u8 *, 2) = 0U;
+    if (((MusicMainBytes *)arg0)->u02 != 0) {
+        temp_v0 = func_00025048(((MusicMainObj *)arg0)->unk04.s);
+        ((MusicMainBytes *)arg0)->u02 = 0U;
         var_v1 = temp_v0;
     }
     return var_v1;

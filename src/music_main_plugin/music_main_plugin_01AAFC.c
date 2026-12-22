@@ -231,7 +231,7 @@ Class_0009B888::~Class_0009B888() {
 }
 
 s32 func_0000A068(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((MusicMainObj *)arg0)->unk0C;
 }
 #endif
 
@@ -268,7 +268,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_01AAFC", func_00065F68);
 M2C_UNK func_0001B810(void *cxxthis) {
     Class_0009BCC8 *arg0 = (Class_0009BCC8 *) cxxthis;
     arg0->unk50 = 0;
-    return M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 (**)(), 0x2C)();
+    return (*(MusicMainVt **)arg0)->fn2C();
 }
 #endif
 
@@ -368,12 +368,12 @@ s32 func_0001BEB4(Class_0009BCC8 *arg0) {
 
 #if FW_VERSION == 260
 s32 func_0000A8DC(s32 arg0) {
-    func_0000A92C(arg0, 0, M2C_FIELD(arg0, s32 *, 0x30) - 1);
+    func_0000A92C(arg0, 0, ((MusicMainObj *)arg0)->unk30 - 1);
     return 0;
 }
 
 s32 func_0000A904(s32 arg0) {
-    func_0000AA60(arg0, 0, M2C_FIELD(arg0, s32 *, 0x40) - 1);
+    func_0000AA60(arg0, 0, ((MusicMainObj *)arg0)->unk40 - 1);
     return 0;
 }
 
@@ -565,7 +565,7 @@ s32 func_0001CFCC(s32 arg0, s32 arg1) {
 
     var_s0 = arg1;
     temp_v0 = sce_paf_private_strrchr(arg1, 0x3A);
-    if (((temp_v0 == 0) || (var_s0 = temp_v0 + 1, var_a0 = 0, (M2C_FIELD(temp_v0, s8 *, 1) != 0))) && ((temp_v0_2 = sce_paf_private_strrchr(var_s0, 0x2F), var_a0 = 0, (temp_v0_2 == 0)) || (var_s0 = temp_v0_2 + 1, (M2C_FIELD(temp_v0_2, s8 *, 1) != 0)))) {
+    if (((temp_v0 == 0) || (var_s0 = temp_v0 + 1, var_a0 = 0, (((MusicMainBytes *)temp_v0)->s01 != 0))) && ((temp_v0_2 = sce_paf_private_strrchr(var_s0, 0x2F), var_a0 = 0, (temp_v0_2 == 0)) || (var_s0 = temp_v0_2 + 1, (((MusicMainBytes *)temp_v0_2)->s01 != 0)))) {
         var_a0 = var_s0;
     }
     return var_a0;
@@ -604,7 +604,7 @@ s32 func_0001D170(struct Unk_func_0001D170_0 *arg0) {
 
 s32 func_0001D1D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     sce_paf_private_strncpy(arg1, arg3, arg2 - 1);
-    M2C_FIELD((arg1 + arg2), s8 *, -1) = 0;
+    ((s8 *)(arg1 + arg2))[-1] = 0;
     return 0;
 }
 

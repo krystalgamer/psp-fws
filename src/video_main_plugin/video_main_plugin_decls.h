@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "m2c_macros.h"
+#include "video_common.h"
 
 #ifdef __cplusplus
 #if FW_VERSION >= 350

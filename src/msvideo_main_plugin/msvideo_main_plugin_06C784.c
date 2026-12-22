@@ -144,7 +144,7 @@ s32 func_0006ED10(struct Unk_func_0006ED10_0 *arg0) {
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 s32 func_0006ED10(struct Unk_func_0006ED10_0 *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x2D9) = 0;
+    ((MsVideoMainBytes *)arg0)->s2D9 = 0;
     return 0;
 }
 #endif

@@ -569,38 +569,38 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_08179C", func_0008ECF4);
 s32 func_0008ED64(s32 arg0) {
     s32 var_v0;
 
-    if (M2C_FIELD(arg0, s32 *, 0x18) == 0) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x1C);
+    if (((MsVideoMainObj *)arg0)->unk18.s == 0) {
+        var_v0 = ((MsVideoMainObj *)arg0)->unk1C.s;
     } else {
         func_0008950C(arg0 + 0x18);
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x1C);
+        var_v0 = ((MsVideoMainObj *)arg0)->unk1C.s;
     }
     if (var_v0 == 0) {
-        M2C_FIELD(arg0, s32 *, 0x24) = 0;
+        ((MsVideoMainObj *)arg0)->unk24 = 0;
     } else {
         var_v0 = func_0008950C(arg0 + 0x1C);
-        M2C_FIELD(arg0, s32 *, 0x24) = 0;
+        ((MsVideoMainObj *)arg0)->unk24 = 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    ((MsVideoMainObj *)arg0)->unk20 = 0;
     return var_v0;
 }
 
 s32 func_0008EDC4(s32 arg0) {
     s32 var_v0;
 
-    if (M2C_FIELD(arg0, s32 *, 0x18) == 0) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x1C);
+    if (((MsVideoMainObj *)arg0)->unk18.s == 0) {
+        var_v0 = ((MsVideoMainObj *)arg0)->unk1C.s;
     } else {
         func_0008950C(arg0 + 0x18);
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x1C);
+        var_v0 = ((MsVideoMainObj *)arg0)->unk1C.s;
     }
     if (var_v0 == 0) {
-        M2C_FIELD(arg0, s32 *, 0x24) = 0;
+        ((MsVideoMainObj *)arg0)->unk24 = 0;
     } else {
         var_v0 = func_0008950C(arg0 + 0x1C);
-        M2C_FIELD(arg0, s32 *, 0x24) = 0;
+        ((MsVideoMainObj *)arg0)->unk24 = 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    ((MsVideoMainObj *)arg0)->unk20 = 0;
     return var_v0;
 }
 

@@ -167,7 +167,7 @@ s32 func_00016BE4(struct Unk_func_00016BE4_0 *arg0, s32 arg1) {
 
 #if FW_VERSION >= 300
 s32 func_00016BF0(struct Unk_func_00016BF0_0 *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, (0xD2C + LAYOUT_310_P32)) = arg1;
+    ((VideoMainVerD2C *)arg0)->unkD2C = arg1;
     return 0;
 }
 #else
@@ -608,9 +608,9 @@ s32 func_0001CABC(void *arg0, s32 arg1) {
 
     temp_v0 = func_00021F54(arg1);
     var_v1 = 0;
-    M2C_FIELD(arg0, s32 *, 8) = temp_v0;
+    ((VideoMainObj *)arg0)->unk08.s = temp_v0;
     if (temp_v0 == 0) {
-        var_v1 = M2C_FIELD(arg0, s32 *, 4);
+        var_v1 = ((VideoMainObj *)arg0)->unk04.s;
     }
     return var_v1;
 }
