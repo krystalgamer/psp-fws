@@ -2586,8 +2586,7 @@ void func_0001BDB4(struct Unk_func_0001BDB4_0 *arg0, s32 arg1) {
     if (temp_s0 == 0) {
         arg0->unk8 = arg1;
     } else {
-        ((paf::Image *) (temp_s0))->paf::Image::~Image();
-        operator delete((void *) (temp_s0));
+        delete (paf::Image *) temp_s0;
         arg0->unk8 = arg1;
     }
 }

@@ -571,8 +571,7 @@ void func_000182F8_v100(void *arg0) {
         if (temp_s1 == 0) {
             obj->unk50 = 0;
         } else {
-            ((paf::Image *) (temp_s1))->paf::Image::~Image();
-            operator delete((void *) (temp_s1));
+            delete (paf::Image *) temp_s1;
             obj->unk50 = 0;
         }
     }

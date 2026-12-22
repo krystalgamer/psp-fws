@@ -5596,8 +5596,7 @@ void func_00005504(void) {
 
     temp_s0 = D_0001A98C;
     if (temp_s0 != 0) {
-        ((paf::Framework *) (temp_s0))->paf::Framework::~Framework();
-        operator delete((void *) (temp_s0));
+        delete (paf::Framework *) temp_s0;
     }
     sce_paf_private_free(D_0001A9A0);
     D_0001A9A0 = 0;
@@ -5697,8 +5696,7 @@ void func_0000E340(void) {
 
     temp_s0 = D_0003A224;
     if (temp_s0 != 0) {
-        ((paf::Framework *) (temp_s0))->paf::Framework::~Framework();
-        operator delete((void *) (temp_s0));
+        delete (paf::Framework *) temp_s0;
     }
     vsh::DeallocateCccBuffer();
     func_00025354();
@@ -5717,8 +5715,7 @@ void func_0000E340(void) {
 
     temp_s0 = D_0003086C;
     if (temp_s0 != 0) {
-        ((paf::Framework *) (temp_s0))->paf::Framework::~Framework();
-        operator delete((void *) (temp_s0));
+        delete (paf::Framework *) temp_s0;
     }
     vsh::DeallocateCccBuffer();
     func_00025354();
