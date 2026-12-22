@@ -116,7 +116,7 @@ struct PhTextBase_746CC {
     {
         f18C = sceKernelCreateSema(D_00199374, 0x100, 1, 1, 0);
         if (f30 == 0) {
-            f30 = (void *)_ZN3paf8PhAppear12ShadowRenderEv();
+            f30 = (void *)paf::PhAppear::ShadowRender();
         }
         func_000D0CD4(this);
     }

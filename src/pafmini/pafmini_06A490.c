@@ -1112,7 +1112,6 @@ s32 paf::PhXmList::SetItemNum(int cxxp1) {
 extern "C" const char D_000D9744[];
 extern "C" void func_00071D74(void *, void *);
 extern "C" void func_0006FB54(void *, float);
-extern "C" void _ZN3paf8PhXmItemC1EPNS_8PhWidgetEPNS_8PhAppearE(void *, void *, void *);
 
 struct PafListHead_6C834 {
     PafListNode<paf::PhXmItem *> *node;
@@ -1127,7 +1126,7 @@ extern "C" s32 func_0006C834(paf::PhXmList *self, s32 a1, s32 a2) {
     PafListHead_6C834 *lst = (PafListHead_6C834 *)((u8 *)self + 0x390);
     for (s32 i = lst->count; i < self->itemCount; i++) {
         void *item = (void *) _Znwj(0x340);
-        _ZN3paf8PhXmItemC1EPNS_8PhWidgetEPNS_8PhAppearE(item, *(void **)((u8 *)self + 0x354), 0);
+        new (item) paf::PhXmItem(*(paf::PhWidget **)((u8 *)self + 0x354), 0);
         void *tmp = item;
         func_00071D74(lst, &tmp);
     }

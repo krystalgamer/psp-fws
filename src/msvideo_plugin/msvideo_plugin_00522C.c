@@ -5250,8 +5250,6 @@ struct ObjAE30 {
 struct FwAE30 { u8 pad0[0x8C]; u8 m8C; };
 struct Obj0D3AC;
 extern "C" void func_0000D3AC(Obj0D3AC *, u8);
-extern "C" void *_ZN3paf8PhAppear12ShadowRenderEv(void);
-extern "C" s32 _ZN3paf9PhSRender8SetStyleEii(void *, s32, s32);
 extern "C" FwAE30 *_ZN3paf9Framework8InstanceEv(void);
 
 extern "C" void func_0000AE30(ObjAE30 *self, u8 flag) {
@@ -5268,7 +5266,7 @@ extern "C" void func_0000AE30(ObjAE30 *self, u8 flag) {
         self->m54->Close();
     }
     if (self->m198 >= 0) {
-        _ZN3paf9PhSRender8SetStyleEii(_ZN3paf8PhAppear12ShadowRenderEv(), 6, self->m198);
+        paf::PhAppear::ShadowRender()->SetStyle(6, self->m198);
         self->m198 = -1;
     }
     func_00001B80(self->m34 ^ 1, flag ? 2 : 1);

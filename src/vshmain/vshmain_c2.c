@@ -111,7 +111,6 @@ struct BI { char b[0x88]; };
 extern BI D_00019BE0[];
 extern BI D_0001A4E8[];
 extern char D_00019758[], D_00019778[], D_00019768[], D_00018158[], D_0002A578[];
-namespace paf { class PhXmBar3 : public PhXmBar { public: void SetFocusIndex(int, int) __asm__("_ZN3paf7PhXmBar13SetFocusIndexEii"); void HideFade(float, float) __asm__("_ZN3paf7PhXmBar8HideFadeEff"); }; }
 extern "C" void func_00009D58(Unk_D_0003089C *m) {
     s32 i;
     s32 j;
@@ -133,12 +132,12 @@ extern "C" void func_00009D58(Unk_D_0003089C *m) {
         m->xmbar->SetTexture(m->unk5C->GetTexture("tex_arrow_left_shadow"), (j << 24) | 0x1D);
         m->xmbar->SetTexture(m->view->GetTexture(D_00019768 + j * 64), (j << 24) | 0x1F);
     }
-    ((paf::PhXmBar3 *) m->xmbar)->SetFocusIndex(0, 2);
-    ((paf::PhXmBar3 *) m->xmbar)->SetFocusIndex(1, 0);
-    ((paf::PhXmBar3 *) m->xmbar)->SetFocusIndex(2, 0);
-    ((paf::PhXmBar3 *) m->xmbar)->SetFocusIndex(3, 0);
-    ((paf::PhXmBar3 *) m->xmbar)->SetFocusIndex(4, 1);
-    ((paf::PhXmBar3 *) m->xmbar)->HideFade(0.0f, 0.0f);
+    m->xmbar->SetFocusIndex(0, 2);
+    m->xmbar->SetFocusIndex(1, 0);
+    m->xmbar->SetFocusIndex(2, 0);
+    m->xmbar->SetFocusIndex(3, 0);
+    m->xmbar->SetFocusIndex(4, 1);
+    m->xmbar->HideFade(0.0f, 0.0f);
 }
 #else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009D58);
@@ -738,7 +737,6 @@ void func_0000B47C(Unk_D_0003089C *m) {
 
 #if FW_VERSION == 100
 extern "C" void func_0000BEB0(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *);
-namespace paf { class PhXmBar2 : public PhXmBar { public: void IconSize(int, int, const vec4 &, float, float) __asm__("_ZN3paf7PhXmBar8IconSizeEiiRK4vec4ff"); }; }
 extern "C" s32 func_0000D60C(void);
 void gFE40(paf::PhWidget *, paf::PhEvent *, s32) __asm__("func_0000FE40");
 void gEA7C(paf::PhWidget *, paf::PhEvent *, s32) __asm__("func_0001EA7C");
@@ -771,18 +769,18 @@ void func_0000B560(Unk_D_0003089C *m) {
         }
     }
     if (m->disc.unk4 & 0x20) {
-        ((paf::PhXmBar2 *) m->xmbar)->IconSize(2, func_00016208(m, 0xB, 2), vec4(10.0f, 10.0f, 0, 0), 200.0f, 0.0f);
+        m->xmbar->IconSize(2, func_00016208(m, 0xB, 2), vec4(10.0f, 10.0f, 0, 0), 200.0f, 0.0f);
         m->xmbar->CloseOff(2, func_00016208(m, 0xB, 2), 80.0f, 0.0f);
     }
     if (m->disc.unk4 & 0x40) {
-        ((paf::PhXmBar2 *) m->xmbar)->IconSize(3, func_00016208(m, 0xE, 3), vec4(0, 0, 0, 0), 200.0f, 0.0f);
+        m->xmbar->IconSize(3, func_00016208(m, 0xE, 3), vec4(0, 0, 0, 0), 200.0f, 0.0f);
         m->xmbar->CloseOff(3, func_00016208(m, 0xE, 3), 80.0f, 0.0f);
     }
     if (m->disc.unk4 & 0x10) {
-        ((paf::PhXmBar2 *) m->xmbar)->IconSize(4, func_00016208(m, 0x12, 4), vec4(0, 0, 0, 0), 200.0f, 0.0f);
+        m->xmbar->IconSize(4, func_00016208(m, 0x12, 4), vec4(0, 0, 0, 0), 200.0f, 0.0f);
         m->xmbar->CloseOff(4, func_00016208(m, 0x12, 4), 80.0f, 0.0f);
     }
-    ((paf::PhXmBar2 *) m->xmbar)->IconSize(4, func_00016208(m, 0x14, 4), vec4(0, 0, 0, 0), 200.0f, 0.0f);
+    m->xmbar->IconSize(4, func_00016208(m, 0x14, 4), vec4(0, 0, 0, 0), 200.0f, 0.0f);
     int r = ((int (*)(s32)) ((struct { void *pad[11]; void (*f)(s32); } *) m->unkBC)->f)(1);
     m->xmbar->SetTimeout(0x72, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000B860, m);
 }
@@ -833,10 +831,10 @@ void func_0000BCA8(Unk_D_0003089C *m) {
         }
     }
     {
-        ((paf::PhXmBar2 *) m->xmbar)->IconSize(1, func_00016208(m, 10, 1), vec4(0, 0, 0, 0), 200.0f, 0.0f);
-        ((paf::PhXmBar2 *) m->xmbar)->IconSize(2, func_00016208(m, 12, 2), vec4(0, 0, 0, 0), 200.0f, 0.0f);
-        ((paf::PhXmBar2 *) m->xmbar)->IconSize(3, func_00016208(m, 15, 3), vec4(0, 0, 0, 0), 200.0f, 0.0f);
-        ((paf::PhXmBar2 *) m->xmbar)->IconSize(4, func_00016208(m, 19, 4), vec4(0, 0, 0, 0), 200.0f, 0.0f);
+        m->xmbar->IconSize(1, func_00016208(m, 10, 1), vec4(0, 0, 0, 0), 200.0f, 0.0f);
+        m->xmbar->IconSize(2, func_00016208(m, 12, 2), vec4(0, 0, 0, 0), 200.0f, 0.0f);
+        m->xmbar->IconSize(3, func_00016208(m, 15, 3), vec4(0, 0, 0, 0), 200.0f, 0.0f);
+        m->xmbar->IconSize(4, func_00016208(m, 19, 4), vec4(0, 0, 0, 0), 200.0f, 0.0f);
     }
     {
         struct BCI { void *pad[11]; void (*f2C)(s32); };

@@ -468,7 +468,7 @@ static inline s32 set_txt_72AC4(Obj_72AC4 *self, s32 style, bool val) {
 }
 extern "C" s32 func_00072AC4(Obj_72AC4 *self, s32 style, bool val) {
     if (style < 0xC) {
-        return ((s32 (*)(void *, s32, bool)) _ZN3paf9PhSRender8SetStyleEib)(self->unk08, style, val);
+        return ((paf::PhSRender *)self->unk08)->SetStyle(style, val);
     }
     if (style < 0x19) {
         s32 r = ((s32 (*)(void *, s32, bool)) (*(void ***) self->unk24)[0xC / 4])(self->unk24, style, val);
@@ -489,7 +489,7 @@ extern "C" s32 func_00072BDC(Obj_72AC4 *self, s32 style, s32 val) {
         ((void (*)(void *, s32)) self->vt[0x90 / 4])(self, val);
     }
     if (style < 0xC) {
-        return ((s32 (*)(void *, s32, s32)) _ZN3paf9PhSRender8SetStyleEii)(self->unk08, style, val);
+        return ((paf::PhSRender *)self->unk08)->SetStyle(style, val);
     }
     if (style < 0x19) {
         s32 r = ((s32 (*)(void *, s32, s32)) (*(void ***) self->unk24)[0x10 / 4])(self->unk24, style, val);

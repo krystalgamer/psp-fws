@@ -1687,7 +1687,6 @@ extern "C" void func_00016CD8(void);
 extern "C" s32 func_0001729C(void *);
 extern "C" void func_000023F0(s32, s32);
 extern "C" void *_ZN3paf9Framework8InstanceEv(void);
-extern "C" paf::PhSRender *_ZN3paf8PhAppear12ShadowRenderEv(void);
 struct PhW2188 {
     u8 pad0[0x1FE];
     bool vis;
@@ -1731,7 +1730,7 @@ extern "C" s32 func_00002188(s32 flag_arg) {
     Fw2188 *fw = (Fw2188 *)_ZN3paf9Framework8InstanceEv();
     fw->b8C = *(bool *)&D_00045A22;
     if (D_00045A24 >= 0) {
-        paf::PhSRender *sr = _ZN3paf8PhAppear12ShadowRenderEv();
+        paf::PhSRender *sr = paf::PhAppear::ShadowRender();
         sr->SetStyle(6, D_00045A24);
         D_00045A24 = -1;
     }
@@ -2694,8 +2693,8 @@ extern "C" s32 func_00002CFC(s32 mode) {
         void *core = ((void **)D_00045A38)[2];
         s32 v = ((s32 (*)(void *))(*(void ***)core)[0xE4 / 4])(core);
         sce_paf_private_printf(D_000025F4, v);
-        _ZN3paf8PhAppear12ShadowRenderEv()->GetStyle(6, D_00045A24);
-        _ZN3paf8PhAppear12ShadowRenderEv()->SetStyle(6, 3);
+        paf::PhAppear::ShadowRender()->GetStyle(6, D_00045A24);
+        paf::PhAppear::ShadowRender()->SetStyle(6, 3);
         void *view = (void *)paf::View::Find(D_00040A4C);
         if (view != 0) {
             ((PSJSExec *)((u8 *)view + 0xF0))->Resume(&paf::View::PsjsCompleteResume, (void *)(view), (void *)(0), (void *)(0));

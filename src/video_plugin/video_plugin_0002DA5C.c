@@ -1891,7 +1891,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031094);
 extern const f32 D_000446A8;
 
 extern "C" {
-void _ZN3paf9PhSRender8SetStyleEii(void *, s32, s32);
 }
 
 struct Surf312EC {
@@ -1964,7 +1963,7 @@ extern "C" void func_000312EC(void *self_v, s32 idx, s32 flag1_i, s32 odd_i) {
     if (self->b410 != 0) {
         h >>= 1;
     }
-    _ZN3paf9PhSRender8SetStyleEii(self->render38, 7, 0x11);
+    ((paf::PhSRender *)self->render38)->SetStyle(7, 0x11);
 
     s32 x;
     if (self->count530 == 2) {
@@ -2032,7 +2031,6 @@ extern const f32 D_000446B0;
 extern const f32 D_000446B4;
 extern const f32 D_000446B8;
 s32 func_00004F5C(void *, void *);
-void _ZN3paf9PhSRender8SetStyleEii(void *, s32, s32);
 void *_ZN3paf9Framework8InstanceEv(void);
 }
 
@@ -2183,7 +2181,7 @@ extern "C" void func_00031828(s32 self_, s32 wrap_) {
         }
     }
 
-    _ZN3paf9PhSRender8SetStyleEii(self->render1C8, 7, 0);
+    ((paf::PhSRender *)self->render1C8)->SetStyle(7, 0);
     size.x = (f32)w1 * D_000446AC / D_000446B0;
     size.y = (f32)img->h * D_000446B4 / D_000446AC;
     size.z = 0.0f;
