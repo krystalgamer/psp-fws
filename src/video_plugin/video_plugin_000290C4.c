@@ -332,7 +332,7 @@ extern "C" void func_00029768(s32 *self, const char *path) {
     if (__builtin_expect((*self = func_00029694(self)) != 0, 0)) {
         goto fail;
     }
-    func_0002E3B8((s32 *)(b + 4), b + 0x130);
+    func_0002E3B8((s32 *)(b + 4), (char *)(b + 0x130));
     if (sce_paf_private_memcmp(b + 0x130, D_00043BFC, 4) != 0 &&
         sce_paf_private_memcmp(b + 0x130, D_00043C04, 4) != 0) {
         *self = 3;
@@ -383,7 +383,7 @@ extern "C" void func_00029910(void *arg0, s32 arg1) {
     if (__builtin_expect((*self = func_00029694(self)) != 0, 0)) {
         goto fail;
     }
-    func_0002E3B8((s32 *)(b + 4), b + 0x130);
+    func_0002E3B8((s32 *)(b + 4), (char *)(b + 0x130));
     if (sce_paf_private_memcmp(b + 0x130, D_00043BFC, 4) != 0 &&
         sce_paf_private_memcmp(b + 0x130, D_00043C04, 4) != 0) {
         *self = 3;
@@ -735,7 +735,7 @@ extern "C" void func_0002A21C(Mp4PlaylistObj *arg0, void *arg1, void *arg2) {
         arg0->err = 3;
         goto fail;
     }
-    r = func_0002EB28(&arg0->unk04, arg0->unk0C);
+    r = func_0002EB28(&arg0->unk04, (MnvTitleInfo *) arg0->unk0C);
     arg0->err = r;
     if (r != 0) goto fail;
     p = operator new(0x1C);
@@ -800,7 +800,7 @@ extern "C" void func_0002A43C(Mp4PlaylistObj *arg0, void *arg1, void *arg2) {
         arg0->err = 3;
         goto fail;
     }
-    r = func_0002EB28(&arg0->unk04, arg0->unk0C);
+    r = func_0002EB28(&arg0->unk04, (MnvTitleInfo *) arg0->unk0C);
     arg0->err = r;
     if (r != 0) goto fail;
     p = operator new(0x1C);

@@ -4365,12 +4365,12 @@ void func_00012B90(s32 a0, s32 a1) {
         case 2: x = 2; break;
         default: x = 0; break;
         }
-        func_00033B80(o->w20, x);
+        func_00033B80((VideoDispRect *) o->w20, x);
     }
 }
 
 void func_00012BF4(s32 obj, s32 arg1) {
-    void *p = *(void **) (obj + 0x20);
+    VideoDispRect *p = *(VideoDispRect **) (obj + 0x20);
     if (p != 0) {
         switch (arg1) {
         case 0:

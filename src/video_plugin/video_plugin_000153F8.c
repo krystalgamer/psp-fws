@@ -4024,7 +4024,7 @@ extern "C" s32 func_0001E9DC(void *selfArg, s32 title, s32 chapter, s32 startMod
         if (title != curTitle || curState == 3) {
             chapter = 1;
         } else {
-            func_00037A34(sub40, &chapter);
+            func_00037A34((Class_00043250_Sub *) sub40, &chapter);
         }
     }
     if (title != curTitle || curState == 3) {
@@ -4180,7 +4180,7 @@ extern "C" s32 func_0001EDBC(Class_00043250 *self_) {
         u32 title, chap, curTime, chapTime;
         ret = func_0003797C((Class_00043250_Sub *) sub, (s32 *) &title);
         if (ret == 0) {
-            ret = func_00037A34(sub, (s32 *) &chap);
+            ret = func_00037A34((Class_00043250_Sub *) sub, (s32 *) &chap);
             if (ret == 0) {
                 ret = func_0003790C((Class_00043250_Sub *) sub, (s32 *) &curTime);
                 if (ret == 0) {
@@ -4228,7 +4228,7 @@ extern "C" s32 func_0001EF3C(Class_00043250 *self_) {
         u32 title, chap;
         ret = func_0003797C((Class_00043250_Sub *) sub, (s32 *) &title);
         if (ret == 0) {
-            ret = func_00037A34(sub, (s32 *) &chap);
+            ret = func_00037A34((Class_00043250_Sub *) sub, (s32 *) &chap);
             if (ret == 0) {
                 if (chap >= self->f768->v38()) {
                     ret = 0x102;
@@ -4511,8 +4511,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001F364);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_000378D4(void *);
-extern "C" s32 func_000378F0(void *);
+extern "C" s32 func_000378D4(Class_00043250_Sub *);
+extern "C" s32 func_000378F0(Class_00043250_Sub *);
 extern "C" s32 func_0001F590(Class_00043250 *self, s32 *outA, s32 *outB) {
     Tbl4 tbl = D_000431E0;
     if (outA == 0 || outB == 0) return 1;
