@@ -19,10 +19,9 @@ void func_0000522C(s32 a) {
 }
 
 #if FW_VERSION == 100
-extern "C" void func_00003F70(void *);
 extern "C" void func_00005304(void *);
-extern "C" void func_00005264(void *arg0) {
-    s32 st = M2C_FIELD(arg0, s32 *, 0x38);
+extern "C" void func_00005264(MsvPlayerCtrl *arg0) {
+    s32 st = arg0->unk38;
     if (st == 2) {
         func_00005420((s32)arg0);
     } else if (__builtin_expect(st == 0, 1) && func_00003E90(arg0) != 0) {
@@ -30,9 +29,9 @@ extern "C" void func_00005264(void *arg0) {
     }
     func_0000522C((s32)arg0);
     func_00005304(arg0);
-    void *p = M2C_FIELD(arg0, void **, 0x14);
+    s32 p = arg0->unk14;
     if (__builtin_expect(p != 0, 0)) {
-        func_0001CDA0((s32)p, -1);
+        func_0001CDA0(p, -1);
     }
 }
 #else
@@ -48,22 +47,21 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000538C);
 
 #if FW_VERSION < 300
 #if FW_VERSION == 100
-extern "C" void func_00003F70(void *);
 extern "C" void func_00005420(s32 a0) {
-    void *arg0 = (void *)a0;
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0) {
+    MsvPlayerCtrl *arg0 = (MsvPlayerCtrl *)a0;
+    if (arg0->unk38 == 0) {
         if (__builtin_expect(func_00003E90(arg0) == 0, 0)) return;
         if (func_00003E90(arg0) != 0) {
             func_00003F70(arg0);
             goto done;
         }
     }
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    arg0->unk38 = 0;
     ((void (*)(void *, s32))func_00004C04)(arg0, 0);
 done:
-    void *p = M2C_FIELD(arg0, void **, 0x14);
+    s32 p = arg0->unk14;
     if (__builtin_expect(p != 0, 0)) {
-        func_0001CDA0((s32)p, -1);
+        func_0001CDA0(p, -1);
     }
 }
 #else
@@ -236,11 +234,11 @@ void func_000052C8(void *arg0) {
 #endif
 
 #if FW_VERSION == 100
-void func_00004858(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0x480) == 0) {
+void func_00004858(MsvPlayerCtrl *arg0) {
+    if (arg0->unk480 == 0) {
         InputDevice_PspPad_Lock();
         InputDevice_PspHprm_Lock();
-        M2C_FIELD(arg0, u8 *, 0x480) = 1U;
+        arg0->unk480 = 1U;
     }
 }
 #endif
@@ -2926,7 +2924,7 @@ extern "C" void func_00008CD8(s32 arg0, s32 *arg1) {
         break;
     case 0:
         func_00000480();
-        if (func_00004134((void *) p) == 0) {
+        if (func_00004134((MsvPlayerCtrl *) p) == 0) {
             func_000001DC(2);
         } else {
             func_00000AD0();
@@ -5254,7 +5252,7 @@ extern "C" void func_0000AE30(ObjAE30 *self, u8 flag) {
     if (self->m20 != 0) {
         func_000056F8(self->m20);
         if (flag) {
-            func_0000331C((void *)self->m20);
+            func_0000331C((MsvPlayerCtrl *)self->m20);
             func_00003238(self->m20);
         }
     }

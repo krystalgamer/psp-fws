@@ -2062,6 +2062,47 @@ typedef struct MvViewHooks {
 #define PAF_BASE_SIZE 0x3C
 #endif
 
+typedef struct MsvTrackItem {
+    u8 pad0[0x14];
+    s32 unk14;
+    u8 pad18[0x24];
+    s32 unk3C;
+    s32 unk40;
+    s32 unk44;
+} MsvTrackItem;
+
+typedef struct MsvTrackList {
+    u8 pad0[0x18];
+    u32 count;
+    MsvTrackItem *items[1];
+} MsvTrackList;
+
+typedef struct MsvPlayerCtrl {
+    u8 pad0[8];
+    void **iface08;
+    u8 padC[8];
+    s32 unk14;
+    u8 unk18;
+    u8 pad19[7];
+    s8 unk20;
+    u8 pad21[0x13];
+    u8 unk34;
+    u8 unk35;
+    u8 unk36;
+    u8 unk37;
+    s32 unk38;
+    s32 unk3C;
+    s32 unk40;
+    s32 unk44;
+    u8 pad48[5];
+    u8 unk4D;
+    u8 unk4E;
+    u8 pad4F[0x401 + LAYOUT_103_P8];
+    s32 unk450;
+    u8 pad454[0x2C - LAYOUT_103_P8];
+    u8 unk480;
+} MsvPlayerCtrl;
+
 #ifdef __cplusplus
 /* an array of 4-byte values (template instance; real class unknown) */
 class PArr_0000F20C {
@@ -5647,16 +5688,16 @@ M2C_UNK func_00002888(...);
 s32 func_000028A8(s32);
 void func_00002DE0(s32);
 void func_00002F58(VideoStateObj *arg0);
-void func_00002F8C(void *arg0);
-s32 func_000030BC(void *arg0, s32 *arg1);
+void func_00002F8C(MsvPlayerCtrl *arg0);
+s32 func_000030BC(MsvPlayerCtrl *arg0, s32 *arg1);
 #if FW_VERSION == 100
 void func_00003194(s32);
 #else
 s32 func_00003194(s32);
 #endif
 void func_00003238(s32);
-void func_00003310(void *arg0);
-void func_0000331C(void *arg0);
+void func_00003310(MsvPlayerCtrl *arg0);
+void func_0000331C(MsvPlayerCtrl *arg0);
 s32 func_00003684(s32);
 void func_00003868(void);
 void func_00003928(void);
@@ -5666,29 +5707,29 @@ void func_00003AB0(s32);
 #else
 s32 func_00003AB0(s32);
 #endif
-void func_00003D44(void *arg0);
+void func_00003D44(MsvPlayerCtrl *arg0);
 s32 func_00003E44(s32 arg0);
 void func_00003E88(struct Unk_func_00003E88_0 *arg0);
-u8 func_00003E90(void *arg0);
+u8 func_00003E90(MsvPlayerCtrl *arg0);
 void func_00003E94(struct Unk_func_00003E94_0 *arg0);
 void func_00003E9C(VideoStateObj *arg0);
 s32 func_00003EFC(s32);
-void func_00003F70(void *arg0);
+void func_00003F70(MsvPlayerCtrl *arg0);
 s32 func_00003F78(VideoStateObj *arg0);
 s32 func_00003FC4(s32 arg0, s32 arg1);
 s32 func_00004008(s32 arg0, s32 arg1);
 s32 func_000040AC(s32 arg0);
 s32 func_000040F0(s32 arg0);
-u8 func_00004134(void *arg0);
-u8 func_0000413C(void *arg0);
-u8 func_00004144(void *arg0);
-u8 func_0000414C(void *arg0);
+u8 func_00004134(MsvPlayerCtrl *arg0);
+u8 func_0000413C(MsvPlayerCtrl *arg0);
+u8 func_00004144(MsvPlayerCtrl *arg0);
+u8 func_0000414C(MsvPlayerCtrl *arg0);
 void func_00004208(s32, M2C_UNK);
 M2C_UNK func_00004370(s32);
 s32 func_00004380(VideoStateObj *arg0);
 void func_00004608(s32 a);
 s32 func_0000480C(s32, s32, s32);
-void func_00004858(void *arg0);
+void func_00004858(MsvPlayerCtrl *arg0);
 void func_000048DC(s32 a);
 void func_0000497C(s32 *a, s32 b);
 s32 func_00004B24(s32);
@@ -7382,9 +7423,9 @@ s32 func_00033114(s32);
 s32 func_00033158(struct Unk_func_00033158_0 *arg0);
 s32 func_00033178(struct Unk_func_00033178_0 *arg0);
 void func_00033198(struct Unk_func_00033178_0 *arg0);
-s32 func_000336C0(void *arg0, u32 arg1, s32 *arg2);
-s32 func_000336F8(void *arg0, u32 arg1, s32 *arg2);
-s32 func_00033730(void *arg0, u32 arg1, s32 *arg2);
+s32 func_000336C0(MsvTrackList *arg0, u32 arg1, s32 *arg2);
+s32 func_000336F8(MsvTrackList *arg0, u32 arg1, s32 *arg2);
+s32 func_00033730(MsvTrackList *arg0, u32 arg1, s32 *arg2);
 s32 func_00033750(s32 arg0);
 s32 func_00033768(VideoStateObj *arg0, s32 * arg1);
 s32 func_000337D0(void *arg0, s32 *arg1);
@@ -7669,9 +7710,9 @@ s32 *func_00040020(void *, u32);
 #if FW_VERSION == 100
 s32 func_00040B88(s32, s32, s32 *, s32 *);
 #endif
-s32 func_00040CD8(void *arg0, u32 arg1, s32 *arg2);
-s32 func_00040D10(void *arg0, u32 arg1, s32 *arg2);
-s32 func_00040D48(void *arg0, u32 arg1, s32 *arg2);
+s32 func_00040CD8(MsvTrackList *arg0, u32 arg1, s32 *arg2);
+s32 func_00040D10(MsvTrackList *arg0, u32 arg1, s32 *arg2);
+s32 func_00040D48(MsvTrackList *arg0, u32 arg1, s32 *arg2);
 s32 func_00040E30(s32 arg0, s32 arg1, s32 *arg2);
 s32 func_00040E54(struct Unk_func_00040E54_0 *arg0, s32 *arg1);
 s32 func_00040E70(struct Unk_func_00040E70_0 *arg0, s32 *arg1);

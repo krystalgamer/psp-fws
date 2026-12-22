@@ -572,25 +572,42 @@ s32 func_0003C704(void *, void *, u32);
 void func_0003EF80(void *, u32);
 }
 
-extern "C" s32 func_0002F0D4(void *arg0, u32 *arg1, void *arg2) {
+struct MsvStblBox {
+    u32 size;
+    u32 tag;
+    u8 pad8[0xF4];
+    u8 flagFC;
+    u8 padFD[7];
+    u32 trak;
+};
+
+struct Mvex2F36C;
+struct Obj2F36C {
+    u8 pad00[8];
+    u32 trackCount;
+    u8 pad0C[0x78];
+    Mvex2F36C *mvex;
+};
+
+extern "C" s32 func_0002F0D4(Obj2F36C *arg0, u32 *arg1, void *arg2) {
     u32 i;
     u32 j;
     s32 ret;
     if (arg0 == 0) {
         return 0x500F;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x84) == 0) {
-        if (func_0002F36C((Obj2F36C *)arg0) != 0) {
+    if (arg0->mvex == 0) {
+        if (func_0002F36C(arg0) != 0) {
             return 1;
         }
     }
-    void **arr = (void **)func_00041908(M2C_FIELD(arg0, u32 *, 8) * 4);
+    void **arr = (void **)func_00041908(arg0->trackCount * 4);
     if (arr == 0) {
         return 1;
     }
-    for (i = 0; i < M2C_FIELD(arg0, u32 *, 8); i++) {
+    for (i = 0; i < arg0->trackCount; i++) {
         u8 *trak = (u8 *)func_00042278(arg0, i);
-        u8 *stbl = (u8 *)func_00041908(0x10C);
+        MsvStblBox *stbl = (MsvStblBox *)func_00041908(0x10C);
         if (stbl == 0) {
             for (j = 0; j < i; j++) {
                 func_00033DBC(&arr[j], 0x7374626C);
@@ -598,16 +615,16 @@ extern "C" s32 func_0002F0D4(void *arg0, u32 *arg1, void *arg2) {
             func_00041C08(arr);
             return 1;
         }
-        M2C_FIELD(stbl, u32 *, 0) = 8;
-        M2C_FIELD(stbl, u32 *, 4) = 0x7374626C;
-        M2C_FIELD(stbl, u32 *, 0x104) = (u32)func_00042278(arg0, i);
+        stbl->size = 8;
+        stbl->tag = 0x7374626C;
+        stbl->trak = (u32)func_00042278(arg0, i);
         u32 tmp;
         func_0003E654(trak + 0x178, &tmp, 0);
         if (tmp < arg1[i]) {
             arg1[i] = tmp;
         }
         func_000491EC(stbl, arg2);
-        stbl[0xFC] = 1;
+        stbl->flagFC = 1;
         ret = func_0003C704(trak + 0x178, stbl, arg1[i]);
         if (ret != 0) {
             for (j = 0; j < i; j++) {
@@ -619,12 +636,12 @@ extern "C" s32 func_0002F0D4(void *arg0, u32 *arg1, void *arg2) {
         }
         arr[i] = stbl;
     }
-    for (i = 0; i < M2C_FIELD(arg0, u32 *, 8); i++) {
+    for (i = 0; i < arg0->trackCount; i++) {
         u8 *trak = (u8 *)func_00042278(arg0, i);
-        M2C_FIELD(trak, void **, 0x284) = arr[i];
+        *(void **)(trak + 0x284) = arr[i];
     }
     func_00041C08(arr);
-    for (i = 0; i < M2C_FIELD(arg0, u32 *, 8); i++) {
+    for (i = 0; i < arg0->trackCount; i++) {
         if (arg1[i] != 0) {
             u8 *trak = (u8 *)func_00042278(arg0, i);
             func_0003EF80(trak + 0x178, arg1[i] - 1);
@@ -667,13 +684,6 @@ struct Track2F36C {
     s32 trackId;
     u8 pad24[0x154];
     u8 f178[4];
-};
-
-struct Obj2F36C {
-    u8 pad00[8];
-    u32 trackCount;
-    u8 pad0C[0x78];
-    Mvex2F36C *mvex;
 };
 
 extern "C" void *func_00041908(s32);
@@ -3320,43 +3330,43 @@ extern "C" s32 func_00033634(O33634 *o, s32 a) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00033634);
 #endif
 
-s32 func_000336C0(void *arg0, u32 arg1, s32 *arg2) {
+s32 func_000336C0(MsvTrackList *arg0, u32 arg1, s32 *arg2) {
     s32 var_a3;
 
     var_a3 = 0x500F;
     if (arg0 != NULL) {
         var_a3 = 0x5012;
-        if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0x18)) {
+        if (arg1 < arg0->count) {
             var_a3 = 0;
-            *arg2 = M2C_FIELD(M2C_FIELD(((arg1 * 4) + arg0), void **, 0x1C), s32 *, 0x40);
+            *arg2 = arg0->items[arg1]->unk40;
         }
     }
     return var_a3;
 }
 
-s32 func_000336F8(void *arg0, u32 arg1, s32 *arg2) {
+s32 func_000336F8(MsvTrackList *arg0, u32 arg1, s32 *arg2) {
     s32 var_a3;
 
     var_a3 = 0x500F;
     if (arg0 != NULL) {
         var_a3 = 0x5012;
-        if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0x18)) {
+        if (arg1 < arg0->count) {
             var_a3 = 0;
-            *arg2 = M2C_FIELD(M2C_FIELD(((arg1 * 4) + arg0), void **, 0x1C), s32 *, 0x44);
+            *arg2 = arg0->items[arg1]->unk44;
         }
     }
     return var_a3;
 }
 
-s32 func_00033730(void *arg0, u32 arg1, s32 *arg2) {
+s32 func_00033730(MsvTrackList *arg0, u32 arg1, s32 *arg2) {
     s32 var_a3;
 
     var_a3 = 0x500F;
     if (arg0 != NULL) {
         var_a3 = 0x5012;
-        if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0x18)) {
+        if (arg1 < arg0->count) {
             var_a3 = 0;
-            *arg2 = M2C_FIELD(M2C_FIELD(((arg1 * 4) + arg0), void **, 0x1C), s32 *, 0x14);
+            *arg2 = arg0->items[arg1]->unk14;
         }
     }
     return var_a3;
@@ -3377,43 +3387,43 @@ s32 func_00033768(VideoStateObj *arg0, s32 * arg1) {
 #if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00040BF0);
 
-s32 func_00040CD8(void *arg0, u32 arg1, s32 *arg2) {
+s32 func_00040CD8(MsvTrackList *arg0, u32 arg1, s32 *arg2) {
     s32 var_a3;
 
     var_a3 = 0x500F;
     if (arg0 != NULL) {
         var_a3 = 0x5012;
-        if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0x18)) {
+        if (arg1 < arg0->count) {
             var_a3 = 0;
-            *arg2 = M2C_FIELD(M2C_FIELD(((arg1 * 4) + arg0), void **, 0x1C), s32 *, 0x3C);
+            *arg2 = arg0->items[arg1]->unk3C;
         }
     }
     return var_a3;
 }
 
-s32 func_00040D10(void *arg0, u32 arg1, s32 *arg2) {
+s32 func_00040D10(MsvTrackList *arg0, u32 arg1, s32 *arg2) {
     s32 var_a3;
 
     var_a3 = 0x500F;
     if (arg0 != NULL) {
         var_a3 = 0x5012;
-        if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0x18)) {
+        if (arg1 < arg0->count) {
             var_a3 = 0;
-            *arg2 = M2C_FIELD(M2C_FIELD(((arg1 * 4) + arg0), void **, 0x1C), s32 *, 0x40);
+            *arg2 = arg0->items[arg1]->unk40;
         }
     }
     return var_a3;
 }
 
-s32 func_00040D48(void *arg0, u32 arg1, s32 *arg2) {
+s32 func_00040D48(MsvTrackList *arg0, u32 arg1, s32 *arg2) {
     s32 var_a3;
 
     var_a3 = 0x500F;
     if (arg0 != NULL) {
         var_a3 = 0x5012;
-        if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0x18)) {
+        if (arg1 < arg0->count) {
             var_a3 = 0;
-            *arg2 = M2C_FIELD(M2C_FIELD(((arg1 * 4) + arg0), void **, 0x1C), s32 *, 0x14);
+            *arg2 = arg0->items[arg1]->unk14;
         }
     }
     return var_a3;
