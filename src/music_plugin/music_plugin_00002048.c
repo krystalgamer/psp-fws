@@ -29,7 +29,6 @@ struct Slot6Obj {
 extern Slot6Obj *D_00061E04;
 
 #if FW_VERSION == 100
-extern "C" void _ZN14MuBuf_00001290D1Ev(void *);
 extern "C" s32 func_00002840(s32);
 extern "C" char D_0005B8AC[];
 extern "C" const char D_00002048[];
@@ -39,7 +38,7 @@ extern "C" void func_00002048() {
     ((paf::View *)D_00061DFC)->PageOpen(D_0005B8AC, 0, 0);
     paf::View::Argument arg = ((paf::View *)D_00061DFC)->GetArg(D_00002048);
     func_00002840((int)arg);
-    _ZN14MuBuf_00001290D1Ev(arg.str);
+    ((MuBuf_00001290 *)arg.str)->~MuBuf_00001290();
 }
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B8AC);
@@ -76,6 +75,14 @@ struct State2840 {
 struct PosEntryB3CC;
 struct Ops61E08;
 
+enum Locale { LOCALE_DEFAULT = -1 };
+namespace vsh {
+const wchar_t *GetString_Enter(Locale);
+Str_000012C0 SetButtonNavigationString_Enter(const wchar_t *);
+const wchar_t *GetString_Back(Locale);
+Str_000012C0 SetButtonNavigationString_Back(const wchar_t *);
+}
+
 extern "C" {
 extern s32 D_00061DFC;
 extern s32 D_00061E00;
@@ -92,10 +99,6 @@ extern s32 D_0006135C;
 extern PosEntryB3CC D_00061D20[];
 extern const char D_000020AC[];
 
-const u16 *_ZN3vsh15GetString_EnterE6Locale(s32);
-Str_000012C0 _ZN3vsh31SetButtonNavigationString_EnterEPKw(const u16 *);
-const u16 *_ZN3vsh14GetString_BackE6Locale(s32);
-Str_000012C0 _ZN3vsh30SetButtonNavigationString_BackEPKw(const u16 *);
 s32 *func_0001403C(s32);
 void func_00019808(s32, s32);
 void func_0001E324(s32);
@@ -117,8 +120,8 @@ extern "C" s32 func_00002840(s32 arg0) {
     if (D_00061E44 == 0) return -1;
 
     s32 mode = 0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(_ZN3vsh15GetString_EnterE6Locale(-1));
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(_ZN3vsh14GetString_BackE6Locale(-1));
+    vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale)-1));
+    vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale)-1));
 
     switch (arg0) {
     case 0:
@@ -721,12 +724,11 @@ s32 func_00003E74(s32 arg0) {
 
 #if FW_VERSION == 100
 struct StrAlloc3E94 { ~StrAlloc3E94() {} };
-extern "C" void _ZN12Str_000012C0D1Ev(void *);
 struct WStr3E94 {
     u16 *buf;
     s32 len;
     WStr3E94(const u16 *s, const StrAlloc3E94 & = StrAlloc3E94()) : buf((u16 *) &PRX_ZERO), len(0) { ((void *(*)(void *, const void *))func_000012F0)(this, s); }
-    ~WStr3E94() { _ZN12Str_000012C0D1Ev(this); }
+    ~WStr3E94() { ((Str_000012C0 *)this)->~Str_000012C0(); }
     void Assign(const u16 *s) { ((void *(*)(void *, const void *))func_000012F0)(this, s); }
 };
 struct Ops3E94 {
@@ -1934,7 +1936,6 @@ struct Arg1_7C28 {
     W4_7C28 *w4;
     s32 w8;
 };
-extern "C" void _ZN12Str_000012C0D1Ev(void *);
 extern "C" void func_00017DDC(s32, s32);
 extern void *D_00061F94;
 extern "C" char PRX_ZERO;
@@ -1943,7 +1944,7 @@ struct Str_7C28 {
     char *p;
     s32 len;
     Str_7C28(void *s, const Alloc_7C28 & = Alloc_7C28()) : p(&PRX_ZERO), len(0) { func_000012F0((s32) this, (s32) s); }
-    ~Str_7C28() { _ZN12Str_000012C0D1Ev(this); }
+    ~Str_7C28() { ((Str_000012C0 *)this)->~Str_000012C0(); }
 };
 extern "C" void func_00007C28(s32 a0, Arg1_7C28 *a1, s32 a2, s32 a3) {
     vsh::BusyIcon_Dec();
@@ -1977,6 +1978,22 @@ extern "C" void func_00007D04(void) {
 #define WIDGET_CAST_7D44(T, expr) \
     ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(T::WidgetType()) ? (T *)(expr) : (T *)0)
 
+namespace paf {
+struct DateTime {
+    u16 year;
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 min;
+    u16 sec;
+    u32 usec;
+    DateTime() {}
+    DateTime(u16 y, u16 mo, u16 d, u16 h, u16 mi, u16 s, u32 us = 0)
+        : year(y), month(mo), day(d), hour(h), min(mi), sec(s), usec(us) {}
+    s32 Format(wchar_t *, u32, const wchar_t *);
+};
+}
+
 extern "C" {
 extern u8 D_00061E33;
 extern s32 D_00061E14;
@@ -1990,7 +2007,6 @@ extern const u16 D_000021F0[];
 s32 func_000130D8(void *, const void *);
 s32 sce_paf_private_wcscmp(const u16 *, const u16 *);
 void func_000082F8(s32, paf::PhWidget *);
-s32 _ZN3paf8DateTime6FormatEPwjPKw(void *, u16 *, u32, const u16 *);
 s32 sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
 }
 
@@ -2127,7 +2143,7 @@ extern "C" void func_00007D44(paf::PhWidget *arg0) {
             dt.minute = dtObj->minute;
             dt.second = dtObj->second;
             dt.microsecond = 0;
-            _ZN3paf8DateTime6FormatEPwjPKw(&dt, buf, 0x32, D_000021F0);
+            ((paf::DateTime *)&dt)->Format((wchar_t *)buf, 0x32, (const wchar_t *)D_000021F0);
             setLabel7D44(w, WStr7D44(buf));
             delete dtObj;
         } else {
@@ -2425,7 +2441,7 @@ struct Str8D10 {
     Str8D10(const void *s, const Alloc_7C28 & = Alloc_7C28()) : p(&PRX_ZERO), len(0) {
         ((Str8D10 &(*)(Str8D10 *, const void *))func_000012F0)(this, s);
     }
-    ~Str8D10() { _ZN12Str_000012C0D1Ev(this); }
+    ~Str8D10() { ((Str_000012C0 *)this)->~Str_000012C0(); }
     void Assign(const void *s) { func_000012F0((s32)this, (s32)s); }
 };
 
@@ -3600,7 +3616,7 @@ struct WStrC63C {
     WStrC63C(const StrAlloc3600 &a = StrAlloc3600()) : ptr(&PRX_ZERO), len(0) {}
     WStrC63C(const u16 *p, const StrAlloc3600 &a = StrAlloc3600()) : ptr(&PRX_ZERO), len(0) { func_000012F0((s32)this, (s32)p); }
     WStrC63C(const WStrC63C &o) : ptr(&PRX_ZERO), len(0) { func_000130D8(this, &o); }
-    ~WStrC63C() { _ZN12Str_000012C0D1Ev(this); }
+    ~WStrC63C() { ((Str_000012C0 *)this)->~Str_000012C0(); }
     WStrC63C &operator=(const WStrC63C &o) { func_000130D8(this, &o); return *this; }
     bool operator==(const u16 *p) const {
         const u16 *a = (const u16 *)ptr;
@@ -3721,12 +3737,16 @@ s32 func_000177DC(s32, void *, s32);
 WStrC63C func_00015ACC(s32, s32);
 WStrC63C func_00015B3C(s32, s32);
 s32 sce_paf_private_swprintf(u16 *, s32, const u16 *, ...);
-WStrE1A8 _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *);
 void func_00013390(List12C63C *);
 void func_000133EC(List12C63C *, Job12C63C **);
 void func_00012FA0(List32C63C *);
 void func_00012FFC(List32C63C *, Job32C63C **);
 void func_00005900(void *);
+}
+
+struct WStrDAB4;
+namespace paf {
+WStrDAB4 FormatString(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *);
 }
 
 struct ItemBDF4 {
@@ -3755,7 +3775,7 @@ extern "C" void func_0000BDF4(s32 item_, paf::PhXmList *list_, s32 idx) {
     str = func_00015ACC(D_00061E34, (s32)item);
     list->vB0((str != (const u16 *)D_000021EC) ? WStrC63C(str) : WStrC63C((const u16 *)D_00061F94), (idx << 16) | 4);
     sce_paf_private_swprintf(buf, 10, D_000021F8, count);
-    str = ((WStrC63C (*)(const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *))_ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_)((count > 1) ? D_00061FA4 : D_00061FA0, buf, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0);
+    str = ((WStrC63C (*)(const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *))&paf::FormatString)((count > 1) ? D_00061FA4 : D_00061FA0, buf, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0);
     list->vB0(str, (idx << 16) | 5);
 
     if (func_00015BAC(D_00061E34, (s32)item, 0) == 0) {
@@ -4213,7 +4233,7 @@ struct WStrE1A8 {
     WStrE1A8(const StrAlloc3600 &a = StrAlloc3600()) { ptr = (char *)&PRX_ZERO; len = 0; }
     WStrE1A8(const u16 *p, const StrAlloc3600 &a = StrAlloc3600()) { ptr = (char *)&PRX_ZERO; len = 0; ((void *(*)(void *, const u16 *))func_000012F0)(this, p); }
     WStrE1A8(const WStrE1A8 &o) { ptr = (char *)&PRX_ZERO; len = 0; func_000130D8(this, &o); }
-    ~WStrE1A8() { _ZN12Str_000012C0D1Ev(this); }
+    ~WStrE1A8() { ((Str_000012C0 *)this)->~Str_000012C0(); }
     WStrE1A8 &operator=(const WStrE1A8 &o) { func_000130D8(this, &o); return *this; }
     bool operator==(const u16 *p) const {
         const u16 *a = (const u16 *)ptr;
@@ -4256,20 +4276,6 @@ struct PropE1A8 {
     } val;
 };
 
-namespace paf {
-struct DateTime {
-    u16 year;
-    u16 month;
-    u16 day;
-    u16 hour;
-    u16 min;
-    u16 sec;
-    u32 usec;
-    DateTime(u16 y, u16 mo, u16 d, u16 h, u16 mi, u16 s, u32 us = 0)
-        : year(y), month(mo), day(d), hour(h), min(mi), sec(s), usec(us) {}
-};
-}
-
 extern "C" {
 extern const char D_0005C6D0[];
 extern const char D_0005C6E4[];
@@ -4281,8 +4287,6 @@ extern const u16 D_0005C76C[];
 extern const u16 D_0005C780[];
 extern const u16 D_000021F0[];
 extern const u16 D_000021F8[];
-
-WStrE1A8 _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *);
 }
 
 static inline WStrE1A8 call15A64(s32 a, void *b, s32 c, s32 d) {
@@ -4333,7 +4337,7 @@ extern "C" void func_0000E1A8(void *item, s32 list_) {
         row++;
         if (prop != NULL) {
             paf::DateTime dt(prop->f0C, prop->val.dt.f10, prop->val.dt.f14, prop->val.dt.f18, prop->val.dt.f1C, prop->val.dt.f20);
-            _ZN3paf8DateTime6FormatEPwjPKw(&dt, buf, 0x32, D_000021F0);
+            dt.Format((wchar_t *)buf, 0x32, (const wchar_t *)D_000021F0);
             list->vB0(WStrE1A8(buf), (row << 16) | 0xC9);
             prop->v04();
         } else {
@@ -4375,10 +4379,10 @@ extern "C" void func_0000E1A8(void *item, s32 list_) {
             s32 br = prop->val.i32;
             const u16 *sep = scePaf_BB3CBD19(D_00061DFC, D_0005C754, -1);
             sce_paf_private_swprintf(buf, 0x32, D_0005C76C, br / 1000, sep, br % 1000);
-            str = _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(
-                scePaf_BB3CBD19(D_00061DFC, D_0005C6D0, -1), buf,
-                (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0,
-                (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0);
+            str = ((WStrE1A8 (*)(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *))&paf::FormatString)(
+                (const wchar_t *)scePaf_BB3CBD19(D_00061DFC, D_0005C6D0, -1), (const wchar_t *)buf,
+                (const wchar_t *)0, (const wchar_t *)0, (const wchar_t *)0, (const wchar_t *)0,
+                (const wchar_t *)0, (const wchar_t *)0, (const wchar_t *)0, (const wchar_t *)0);
             list->vB0(str, (row << 16) | 0xC9);
             prop->v04();
         } else {
@@ -4393,10 +4397,10 @@ extern "C" void func_0000E1A8(void *item, s32 list_) {
             prop = (PropE1A8 *)func_00015A00(D_00061E34, (s32)item, 1, 0xA, 0);
             if (prop != NULL) {
                 sce_paf_private_swprintf(buf, 0x32, D_000021F8, prop->val.i32 / 1000);
-                str = _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(
-                    call3434(0x13), buf,
-                    (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0,
-                    (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0);
+                str = ((WStrE1A8 (*)(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *))&paf::FormatString)(
+                    (const wchar_t *)call3434(0x13), (const wchar_t *)buf,
+                    (const wchar_t *)0, (const wchar_t *)0, (const wchar_t *)0, (const wchar_t *)0,
+                    (const wchar_t *)0, (const wchar_t *)0, (const wchar_t *)0, (const wchar_t *)0);
                 list->vB0(str, (row << 16) | 0xC9);
                 prop->v04();
             } else {

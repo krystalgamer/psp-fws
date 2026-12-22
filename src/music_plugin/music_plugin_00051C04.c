@@ -385,7 +385,7 @@ static inline void init_526A0(Obj526A0 *self) {
     self->unk1C = 0;
     self->unk20 = 1;
     new (self->sema28) Class_0005E098(D_00060DB0);
-    _ZN14Class_0005E088C1EPv(self->evf30, D_00060DD4);
+    new (self->evf30) Class_0005E088(D_00060DD4);
     self->unk38 = 0;
     self->unk3C = 0x10000;
     self->str40_buf = &PRX_ZERO;
@@ -394,7 +394,7 @@ static inline void init_526A0(Obj526A0 *self) {
     self->str5C_len = 0;
     self->unk68 = 0;
     func_00052408(self->obj12C, (s32)self->buf6C, 0x10);
-    _ZN14Class_0005E088C1EPv(self->evf140, D_00060DF8);
+    new (self->evf140) Class_0005E088(D_00060DF8);
     new (self->sema148) Class_0005E098(D_00060E20);
     self->unk150 = 0;
     self->unk154 = -1;
@@ -437,7 +437,7 @@ static inline void init_52868(Obj526A0 *self, s32 prio, s32 a2, s32 a3, s32 a4, 
     self->unk1C = 0;
     self->unk20 = 1;
     new (self->sema28) Class_0005E098(D_00060DB0);
-    _ZN14Class_0005E088C1EPv(self->evf30, D_00060DD4);
+    new (self->evf30) Class_0005E088(D_00060DD4);
     self->unk38 = 0;
     self->unk3C = 0x10000;
     self->str40_buf = &PRX_ZERO;
@@ -446,7 +446,7 @@ static inline void init_52868(Obj526A0 *self, s32 prio, s32 a2, s32 a3, s32 a4, 
     self->str5C_len = 0;
     self->unk68 = 0;
     func_00052408(self->obj12C, (s32)self->buf6C, 0x10);
-    _ZN14Class_0005E088C1EPv(self->evf140, D_00060DF8);
+    new (self->evf140) Class_0005E088(D_00060DF8);
     new (self->sema148) Class_0005E098(D_00060E20);
     self->unk150 = 0;
     self->unk154 = -1;

@@ -4875,7 +4875,6 @@ M2C_UNK _ZN14Class_0005CF48C2Ev(void *self);
 #endif
 #if FW_VERSION == 100
 #endif
-void _ZN14Class_0005E088C1EPv(void *arg0, void *arg1);
 #if FW_VERSION == 100
 #endif
 void _ZN14Class_0005E670C2Ev(void *arg0);
