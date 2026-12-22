@@ -23,7 +23,9 @@ namespace vsh {
 namespace paf {
 class Framework {
 public:
-    static void * Instance();
+    static Framework * Instance();
+    u8 pad0[0x94];
+    u8 unk94;
 };
 }
 namespace vsh {
