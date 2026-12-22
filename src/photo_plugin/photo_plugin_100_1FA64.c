@@ -154,5 +154,48 @@ extern "C" PhPair2010C func_0002010C(Class_000250D0 *self) {
     return MakePair2010C(0, 0);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_100_1FA64", func_00020378);
+static inline paf::Image *OpenImage20378(const char *path, u32 off, u32 size) {
+    return paf::Image::Open(path, NULL, (paf::ImageFormat) 0, off, size);
+}
+
+extern "C" paf::Image *func_00020378(Class_000250D0 *self, s32 w, s32 h) {
+    if (w <= 160 && h <= 120) {
+        PhOwnedMap *m2 = self->map2;
+        PhOwnedMap *m1 = self->map1;
+        if (m2 == NULL && m1 == NULL) {
+            self->LoadExif();
+            m2 = self->map2;
+            m1 = self->map1;
+        }
+        u32 imgW = 0, imgH = 0;
+        if (m2 != NULL) {
+            PhMapVal *vw = PhMapGetI(m2, 0xA002);
+            PhMapVal *vh = PhMapGetI(m2, 0xA003);
+            if (vw != NULL && vh != NULL) {
+                imgW = func_0002CAA8((struct Unk_func_0002CAA8_0 *) vw);
+                imgH = func_0002CAA8((struct Unk_func_0002CAA8_0 *) vh);
+            }
+        }
+        if (imgW == 0 && imgH == 0) {
+            paf::Image *img = paf::Image::Open(self->GetName().buf, NULL, (paf::ImageFormat) 0, 0, 0);
+            paf::ImageExtent ext = img->GetOriginalExtent();
+            imgW = ext.w;
+            imgH = ext.h;
+            delete img;
+        }
+        if (imgW > 160 || imgH > 120) {
+            if (m1 != NULL) {
+                PhMapVal *vOff = PhMapGetI(m1, 0x201);
+                PhMapVal *vSize = PhMapGetI(m1, 0x202);
+                if (vOff != NULL && vSize != NULL) {
+                    u32 off = func_0002CAA8((struct Unk_func_0002CAA8_0 *) vOff);
+                    u32 size = func_0002CAA8((struct Unk_func_0002CAA8_0 *) vSize);
+                    u32 base = self->unk10;
+                    return OpenImage20378(self->GetName().buf, base + off, size);
+                }
+            }
+        }
+    }
+    return ((paf::Image *(*)(Class_000250D0 *, s32, s32)) func_0001C3E0)(self, w, h);
+}
 #endif
