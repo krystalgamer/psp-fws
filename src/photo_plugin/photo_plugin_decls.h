@@ -4417,7 +4417,7 @@ void func_00018AE0(VecHeader *arg0);
 void func_00018B64(s32 obj);
 void func_00018C2C(PhotoObj *arg0);
 void func_00018C60(s32 flag, PhListenerRec *rec, s32 x, s32 mode);
-s32 func_00018CFC(void *arg0, void *arg1);
+s32 func_00018CFC(PhotoDateTime *arg0, PhotoDateTime *arg1);
 #if FW_VERSION == 100
 void func_00018E38(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #endif
