@@ -345,31 +345,31 @@ void func_00003970(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     }
 }
 
-Str_00000B48 &Str_00000B48::operator=(const u16 *s)
-{
+extern "C" void *func_00003A0C(void *self_raw, const u16 *s) {
+    Str_00000B48 *self = (Str_00000B48 *)self_raw;
     s32 len = 0;
 
     if (s != 0) {
         len = sce_paf_private_wcslen(s);
     }
-    return Assign(s, len);
+    return &self->Assign(s, len);
 }
 
-Str_00000B48 &Str_00000B48::Assign(const u16 *s, s32 n)
-{
-    if (this->buf != (char *) &PRX_ZERO) {
-        sce_paf_private_free2(this->buf);
+extern "C" void *func_00003A5C(void *self_raw, const u16 *s, s32 n) {
+    Str_00000B48 *self = (Str_00000B48 *)self_raw;
+    if (self->buf != (char *) &PRX_ZERO) {
+        sce_paf_private_free2(self->buf);
     }
     if (s != 0 && s[0] != 0) {
-        this->buf = (char *) sce_paf_private_malloc2((n + 1) << 1);
-        this->len = n;
-        sce_paf_private_memcpy(this->buf, s, n * sizeof(u16));
-        ((u16 *) this->buf)[n] = 0;
+        self->buf = (char *) sce_paf_private_malloc2((n + 1) << 1);
+        self->len = n;
+        sce_paf_private_memcpy(self->buf, s, n * sizeof(u16));
+        ((u16 *) self->buf)[n] = 0;
     } else {
-        this->buf = (char *) &PRX_ZERO;
-        this->len = 0;
+        self->buf = (char *) &PRX_ZERO;
+        self->len = 0;
     }
-    return *this;
+    return self;
 }
 
 void func_00003B10(paf::PhXmList *list)
@@ -738,17 +738,17 @@ Str_00000B48 &Str_00000B48::operator=(const Str_00000B48 &o)
 
 Str_00000B48 &Str_00000B48::Append(const u16 *s, s32 n)
 {
-    u16 *nb = (u16 *) sce_paf_private_malloc2((len + n + 1) << 1);
-    s32 newlen = len + n;
+    u16 *nb = (u16 *) sce_paf_private_malloc2((this->len + n + 1) << 1);
+    s32 newlen = this->len + n;
 
-    sce_paf_private_memcpy(nb, buf, len * sizeof(u16));
-    sce_paf_private_memcpy(nb + len, s, n * sizeof(u16));
-    nb[len + n] = 0;
-    if (buf != (char *) &PRX_ZERO) {
-        sce_paf_private_free2(buf);
+    sce_paf_private_memcpy(nb, this->buf, this->len * sizeof(u16));
+    sce_paf_private_memcpy(nb + this->len, s, n * sizeof(u16));
+    nb[this->len + n] = 0;
+    if (this->buf != (char *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
     }
-    buf = (char *) nb;
-    len = newlen;
+    this->buf = (char *) nb;
+    this->len = newlen;
     return *this;
 }
 
