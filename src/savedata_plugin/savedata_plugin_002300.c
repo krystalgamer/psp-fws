@@ -1162,7 +1162,7 @@ extern "C" void func_00004670(paf::PhWidget *w, void *o_, s32 mode) {
         if (p1c != NULL) {
             if (p1c->f10 != 1 || (o->b50 != 0 && p1c->bA30 != 0 && o->b50 < p1c->bA30)) {
                 if (mode == 0) {
-                    ((paf::PhXmList *)(xl))->SetLabelAlpha(kF1_4670.v, kF200_4670.v, 0.0f);
+                    xl->SetLabelAlpha(kF1_4670.v, kF200_4670.v, 0.0f);
                     ((PhXmListV4670 *) o->xl)->SetTexA8(paf::SurfaceRCPtr<paf::Surface>(NULL), 10);
                     void *c = o->p20->p58->p1C;
                     if (c != NULL) {

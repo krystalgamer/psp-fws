@@ -217,7 +217,7 @@ extern char D_0000F3B8[];
 extern char D_0000F3C8[];
 extern char D_0000F3D8[];
 extern char D_0000F3E8[];
-extern u32 *D_0000F510;
+extern SceImposeCtrl *D_0000F510;
 extern M2C_UNK D_0000F514;
 extern s32 D_000102A4;
 extern s32 D_00012884;

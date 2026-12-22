@@ -71,11 +71,11 @@ s32 func_00007F64(struct Unk_func_00007F64_0 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 300
-s32 func_00007FF4(void *arg0, s32 arg1) {
+s32 func_00007FF4(MvRingBuf *arg0, s32 arg1) {
     s32 temp_s1;
 
     func_000079D8(D_00009F80);
-    ((MvRingBuf *)arg0)->unk58 = arg1;
+    arg0->unk58 = arg1;
     temp_s1 = sceVideocodec_893B32B1(arg0, 0);
     func_00007A68(D_00009F80);
     return temp_s1;
@@ -185,24 +185,24 @@ void func_00007828(void) {
 
 }
 
-s32 func_00007830(void *arg0) {
-    return ((MvRingBuf *)arg0)->count == 0;
+s32 func_00007830(MvRingBuf *arg0) {
+    return arg0->count == 0;
 }
 
-s32 func_0000783C(void *arg0) {
-    return ((MvRingBuf *)arg0)->count == ((MvRingBuf *)arg0)->cap;
+s32 func_0000783C(MvRingBuf *arg0) {
+    return arg0->count == arg0->cap;
 }
 
-s32 func_00007850(void *arg0) {
-    return ((MvRingBuf *)arg0)->count;
+s32 func_00007850(MvRingBuf *arg0) {
+    return arg0->count;
 }
 
 INCLUDE_ASM("nonmatchings/mpeg_vsh_007DE4", func_00007858);
 
 INCLUDE_ASM("nonmatchings/mpeg_vsh_007DE4", func_000078AC);
 
-s32 func_00007914(void *arg0) {
-    return ((MvRingBuf *)arg0)->cap - ((MvRingBuf *)arg0)->count;
+s32 func_00007914(MvRingBuf *arg0) {
+    return arg0->cap - arg0->count;
 }
 #endif
 

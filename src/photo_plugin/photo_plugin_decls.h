@@ -3817,7 +3817,7 @@ extern M2C_UNK D_000316C0;
 extern M2C_UNK D_00031750;
 extern f32 D_00031AE8;
 extern s32 D_00031AEC;
-extern s32 D_00031B30;
+extern paf::View *D_00031B30;
 extern void *D_00031B38;
 extern void *D_00031B3C;
 extern struct Unk_D_00031B40 *D_00031B40;
@@ -3847,7 +3847,7 @@ extern s32 D_00031E5C;
 extern void *D_00031E60;
 extern M2C_UNK D_00032258;
 extern M2C_UNK D_00032B78;
-extern s32 D_00032F68;
+extern paf::View *D_00032F68;
 extern u8 D_00032FC5;
 extern s8 D_0003304C;
 extern s8 D_0003318D;
@@ -4842,7 +4842,7 @@ s32 sceNetAdhocctlConnect(M2C_UNK *);
 s32 sceNetAdhocctlDisconnect(...);
 s32 sceNetAdhocctlInit(M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 sceNetInit(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-const u16 *scePaf_BB3CBD19(s32 view, const char *name, s32 a);
+const u16 *scePaf_BB3CBD19(paf::View *view, const char *name, s32 a);
 #ifdef __cplusplus
 s32 sceVshCommonGui_1A6F3382(paf::PhScene *scene, Str_000038CC *msg, s32 type, void (*cb)(s32), s32 a4, s32 a5, s32 a6);
 #endif

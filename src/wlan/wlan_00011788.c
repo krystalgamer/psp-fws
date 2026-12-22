@@ -691,7 +691,7 @@ s32 func_00017E04(SceWlanSoftc *sc, s32 arg) {
 #endif
 
 #if FW_VERSION == 201
-s32 func_00006458(void *arg0, void *arg1) {
+s32 func_00006458(SceWlanSoftc250 *arg0, SceWlanGPInfo *arg1) {
     SceWlanSoftc *sc = arg0;
     u32 *out = arg1;
     SceWlanMac *mac = sc->mac;
@@ -714,24 +714,24 @@ s32 func_00006458(void *arg0, void *arg1) {
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-s32 func_00006458(void *arg0, void *arg1) {
+s32 func_00006458(SceWlanSoftc250 *arg0, SceWlanGPInfo *arg1) {
     s32 temp_v1;
     s32 var_s2;
     u16 temp_a0;
     void *temp_s1;
 
     var_s2 = 0;
-    temp_s1 = ((SceWlanSoftc250 *)arg0)->mac250;
+    temp_s1 = arg0->mac250;
     func_000022C0(arg0);
-    if ((((SceWlanSoftc250 *)arg0)->flags & 0x3800) != 0x800) {
+    if ((arg0->flags & 0x3800) != 0x800) {
         var_s2 = 0x80410D14;
     } else {
         temp_a0 = ((SceWlanMac250 *)temp_s1)->unk14A;
-        ((SceWlanGPInfo *)arg1)->unk0 = (s32) ((SceWlanMac250 *)temp_s1)->unk14C;
+        arg1->unk0 = (s32) ((SceWlanMac250 *)temp_s1)->unk14C;
         temp_v1 = ((SceWlanMac250 *)temp_s1)->unk15C;
-        ((SceWlanGPInfo *)arg1)->unk4 = temp_a0;
+        arg1->unk4 = temp_a0;
         if (temp_v1 == 1) {
-            ((SceWlanGPInfo *)arg1)->unk4 = (u16) (temp_a0 | (temp_v1 << ((SceWlanMac250 *)temp_s1)->unkD2));
+            arg1->unk4 = (u16) (temp_a0 | (temp_v1 << ((SceWlanMac250 *)temp_s1)->unkD2));
         }
     }
     func_000022E4(arg0);
@@ -756,14 +756,14 @@ s32 func_000064F0(SceWlanSoftc *sc, u16 *in) {
     return ret;
 }
 
-s32 func_00006574(void *arg0, void *arg1) {
+s32 func_00006574(SceWlanSoftc250 *arg0, SceWlanEtherAddr16 *arg1) {
     void *temp_s0;
 
-    temp_s0 = ((SceWlanSoftc250 *)arg0)->mac250;
+    temp_s0 = arg0->mac250;
     func_000022C0(arg0);
-    ((SceWlanEtherAddr16 *)arg1)->h[0] = (u16) ((SceWlanMac250 *)temp_s0)->unkE8[0];
-    ((SceWlanEtherAddr16 *)arg1)->h[1] = (u16) ((SceWlanMac250 *)temp_s0)->unkE8[1];
-    ((SceWlanEtherAddr16 *)arg1)->h[2] = ((SceWlanMac250 *)temp_s0)->unkE8[2];
+    arg1->h[0] = (u16) ((SceWlanMac250 *)temp_s0)->unkE8[0];
+    arg1->h[1] = (u16) ((SceWlanMac250 *)temp_s0)->unkE8[1];
+    arg1->h[2] = ((SceWlanMac250 *)temp_s0)->unkE8[2];
     func_000022E4(arg0);
     return 0;
 }

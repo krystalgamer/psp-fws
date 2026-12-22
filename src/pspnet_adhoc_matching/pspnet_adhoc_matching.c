@@ -602,13 +602,13 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00001054);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00000D58(void *arg0, s32 *arg1) {
-    sceKernelDeleteMbx(((SceNetAdhocMatchingCtx *)arg0)->mbxId);
+void func_00000D58(SceNetAdhocMatchingCtx *arg0, s32 * arg1) {
+    sceKernelDeleteMbx(arg0->mbxId);
     func_000026A4(*arg1);
-    sceKernelWaitThreadEnd(((SceNetAdhocMatchingCtx *)arg0)->evThid, NULL);
+    sceKernelWaitThreadEnd(arg0->evThid, NULL);
     *arg1 = _sce_pspnet_pmp_lock();
-    sceNetFreeThreadinfo(((SceNetAdhocMatchingCtx *)arg0)->evThid);
-    sceKernelDeleteThread(((SceNetAdhocMatchingCtx *)arg0)->evThid);
+    sceNetFreeThreadinfo(arg0->evThid);
+    sceKernelDeleteThread(arg0->evThid);
 }
 #endif
 
@@ -641,13 +641,13 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00001DB8);
 #endif
 
 #if FW_VERSION < 150
-void func_00000D58(void *arg0, s32 *arg1) {
-    sceKernelDeleteMbx(((SceNetAdhocMatchingCtx *)arg0)->mbxId);
+void func_00000D58(SceNetAdhocMatchingCtx *arg0, s32 * arg1) {
+    sceKernelDeleteMbx(arg0->mbxId);
     _sce_pspnet_pmp_unlock(*arg1);
-    sceKernelWaitThreadEnd(((SceNetAdhocMatchingCtx *)arg0)->evThid, NULL);
+    sceKernelWaitThreadEnd(arg0->evThid, NULL);
     *arg1 = _sce_pspnet_pmp_lock();
-    sceNetFreeThreadinfo(((SceNetAdhocMatchingCtx *)arg0)->evThid);
-    sceKernelDeleteThread(((SceNetAdhocMatchingCtx *)arg0)->evThid);
+    sceNetFreeThreadinfo(arg0->evThid);
+    sceKernelDeleteThread(arg0->evThid);
 }
 #endif
 
@@ -754,8 +754,8 @@ s32 func_00000DBC(u32 arglen, void *argp)
 }
 
 s32 func_0000184C(u8 *ctx, u8 *peer, s32 type, s32 len, void *data);
-void func_00002528(void *ctx, void *m, s32 state);
-s32 func_000025B4(void *ctx, void *data, s32 len);
+void func_00002528(void *ctx, SceNetAdhocMatchingPeer *m, s32 state);
+s32 func_000025B4(SceNetAdhocMatchingCtx *ctx, void *data, s32 len);
 void func_00002A6C(void *ctx, void *peer);
 void func_00002D1C(void *ctx, void *e);
 s32 func_00002D28(u8 *node);
@@ -1036,11 +1036,11 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_000021B8);
 #endif
 
 #if FW_VERSION < 201
-s32 func_0000213C(void *arg0) {
+s32 func_0000213C(SceNetAdhocMatchingCtx *arg0) {
     s32 temp_v0;
 
-    temp_v0 = sceNetAdhocPdpCreate(&D_00003410, (u32) ((SceNetAdhocMatchingCtx *)arg0)->port, ((SceNetAdhocMatchingCtx *)arg0)->bufSize, 0);
-    ((SceNetAdhocMatchingCtx *)arg0)->pdpId = temp_v0;
+    temp_v0 = sceNetAdhocPdpCreate(&D_00003410, (u32) arg0->port, arg0->bufSize, 0);
+    arg0->pdpId = temp_v0;
     return __builtin_allegrex_min(temp_v0, 0);
 }
 #endif
@@ -1050,16 +1050,16 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_0000213C);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-void func_0000181C(void *arg0) {
-    sceNetAdhocPdpDelete(((SceNetAdhocMatchingCtx *)arg0)->pdpId, 0);
-    ((SceNetAdhocMatchingCtx *)arg0)->pdpId = 0;
+void func_0000181C(SceNetAdhocMatchingCtx *arg0) {
+    sceNetAdhocPdpDelete(arg0->pdpId, 0);
+    arg0->pdpId = 0;
 }
 #endif
 
 #if FW_VERSION < 201
-void func_0000181C(void *arg0) {
-    sceNetAdhocPdpDelete(((SceNetAdhocMatchingCtx *)arg0)->pdpId, 0);
-    ((SceNetAdhocMatchingCtx *)arg0)->pdpId = 0;
+void func_0000181C(SceNetAdhocMatchingCtx *arg0) {
+    sceNetAdhocPdpDelete(arg0->pdpId, 0);
+    arg0->pdpId = 0;
 }
 
 s32 func_0000184C(u8 *ctx, u8 *peer, s32 type, s32 len, void *data) {
@@ -1120,26 +1120,25 @@ s32 func_0000194C(u8 *ctx, s32 len, void *data) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-void func_00001A74(void *arg0) {
-    if (((SceNetAdhocMatchingCtx *)arg0)->helloLen > 0) {
-        func_00002824((s32)((SceNetAdhocMatchingCtx *)arg0)->helloBuf);
-        ((SceNetAdhocMatchingCtx *)arg0)->helloLen = 0;
-        ((SceNetAdhocMatchingCtx *)arg0)->helloBuf = 0;
+void func_00001A74(SceNetAdhocMatchingCtx *arg0) {
+    if (arg0->helloLen > 0) {
+        func_00002824((s32)arg0->helloBuf);
+        arg0->helloLen = 0;
+        arg0->helloBuf = 0;
     }
 }
 #endif
 
 #if FW_VERSION < 201
-void func_00001A74(void *arg0) {
-    if (((SceNetAdhocMatchingCtx *)arg0)->helloLen > 0) {
-        func_00002824((s32)((SceNetAdhocMatchingCtx *)arg0)->helloBuf);
-        ((SceNetAdhocMatchingCtx *)arg0)->helloLen = 0;
-        ((SceNetAdhocMatchingCtx *)arg0)->helloBuf = 0;
+void func_00001A74(SceNetAdhocMatchingCtx *arg0) {
+    if (arg0->helloLen > 0) {
+        func_00002824((s32)arg0->helloBuf);
+        arg0->helloLen = 0;
+        arg0->helloBuf = 0;
     }
 }
 
-s32 func_00001AAC(void *arg0)
-{
+s32 func_00001AAC(SceNetAdhocMatchingCtx *arg0) {
     char *c = arg0;
     u8 bcast[6];
     s32 ret;
@@ -1153,12 +1152,12 @@ s32 func_00001AAC(void *arg0)
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-s32 func_00001AAC(void *arg0) {
+s32 func_00001AAC(SceNetAdhocMatchingCtx *arg0) {
     void *sp0;
     s32 temp_v0;
 
     sceNetMemset(&sp0, 0xFF, 6);
-    temp_v0 = sceNetAdhocPdpSend(((SceNetAdhocMatchingCtx *)arg0)->pdpId, &sp0, (u32) ((SceNetAdhocMatchingCtx *)arg0)->port, ((SceNetAdhocMatchingCtx *)arg0)->helloBuf, ((SceNetAdhocMatchingCtx *)arg0)->helloLen, 0U, 1);
+    temp_v0 = sceNetAdhocPdpSend(arg0->pdpId, &sp0, (u32) arg0->port, arg0->helloBuf, arg0->helloLen, 0U, 1);
     return ((temp_v0 ^ 0x80410709) == 0) ? 0 : temp_v0;
 }
 #endif
@@ -1200,8 +1199,7 @@ s32 func_00002420(struct Unk_func_00002420_0 *arg0) {
 #endif
 
 #if FW_VERSION < 201
-s32 func_00002480(void *ctx)
-{
+s32 func_00002480(SceNetAdhocMatchingCtx *ctx) {
     s32 count;
     s32 n;
     s32 size;
@@ -1220,10 +1218,10 @@ s32 func_00002480(void *ctx)
     __builtin_memcpy(buf + 2, &len, 2);
     __builtin_memcpy(buf + 4, &D_00003410, 6);
     func_00002BD0(ctx, 5, buf + 10, &count);
-    if (((SceNetAdhocMatchingCtx *)ctx)->reqBuf != 0)
-        func_00002824((s32)((SceNetAdhocMatchingCtx *)ctx)->reqBuf);
-    ((SceNetAdhocMatchingCtx *)ctx)->reqLen = size;
-    ((SceNetAdhocMatchingCtx *)ctx)->reqBuf = buf;
+    if (ctx->reqBuf != 0)
+        func_00002824((s32)ctx->reqBuf);
+    ctx->reqLen = size;
+    ctx->reqBuf = buf;
     return 0;
 }
 #else
@@ -1231,11 +1229,11 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002480);
 #endif
 
 #if FW_VERSION < 151
-s32 func_00001C24(void *arg0, s32 arg1) {
+s32 func_00001C24(SceNetAdhocMatchingCtx *arg0, s32 arg1) {
     s32 temp_v0;
     s32 mask;
 
-    temp_v0 = sceNetAdhocPdpSend(((SceNetAdhocMatchingCtx *)arg0)->pdpId, arg1 + 8, (u32) ((SceNetAdhocMatchingCtx *)arg0)->port, ((SceNetAdhocMatchingCtx *)arg0)->reqBuf, ((SceNetAdhocMatchingCtx *)arg0)->reqLen, 0U, 1);
+    temp_v0 = sceNetAdhocPdpSend(arg0->pdpId, arg1 + 8, (u32) arg0->port, arg0->reqBuf, arg0->reqLen, 0U, 1);
     mask = temp_v0 != (s32)0x80410709;
     mask = -mask;
     return temp_v0 & mask;
@@ -1243,19 +1241,19 @@ s32 func_00001C24(void *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-s32 func_00001C24(void *arg0, s32 arg1) {
+s32 func_00001C24(SceNetAdhocMatchingCtx *arg0, s32 arg1) {
     s32 temp_v0;
 
-    temp_v0 = sceNetAdhocPdpSend(((SceNetAdhocMatchingCtx *)arg0)->pdpId, arg1 + 8, (u32) ((SceNetAdhocMatchingCtx *)arg0)->port, ((SceNetAdhocMatchingCtx *)arg0)->reqBuf, ((SceNetAdhocMatchingCtx *)arg0)->reqLen, 0U, 1);
+    temp_v0 = sceNetAdhocPdpSend(arg0->pdpId, arg1 + 8, (u32) arg0->port, arg0->reqBuf, arg0->reqLen, 0U, 1);
     return ((temp_v0 ^ 0x80410709) == 0) ? 0 : temp_v0;
 }
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-s32 func_00001C24(void *arg0, s32 arg1) {
+s32 func_00001C24(SceNetAdhocMatchingCtx *arg0, s32 arg1) {
     s32 temp_v0;
 
-    temp_v0 = sceNetAdhocPdpSend(((SceNetAdhocMatchingCtx *)arg0)->pdpId, arg1 + 8, (u32) ((SceNetAdhocMatchingCtx *)arg0)->port, ((SceNetAdhocMatchingCtx *)arg0)->reqBuf, ((SceNetAdhocMatchingCtx *)arg0)->reqLen, 0U, 1);
+    temp_v0 = sceNetAdhocPdpSend(arg0->pdpId, arg1 + 8, (u32) arg0->port, arg0->reqBuf, arg0->reqLen, 0U, 1);
     return ((temp_v0 ^ 0x80410709) == 0) ? 0 : temp_v0;
 }
 #endif
@@ -1270,18 +1268,17 @@ s32 func_0000256C(struct Unk_func_0000256C_0 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 201
-s32 func_000025B4(void *ctx, void *data, s32 len)
-{
+s32 func_000025B4(SceNetAdhocMatchingCtx *ctx, void * data, s32 len) {
     u8 *buf;
 
     buf = (u8 *)func_00003104(len);
     if (buf == NULL)
         return 0x80410809;
     __builtin_memcpy(buf, data, len);
-    if (((SceNetAdhocMatchingCtx *)ctx)->reqBuf != 0)
-        func_00002824((s32)((SceNetAdhocMatchingCtx *)ctx)->reqBuf);
-    ((SceNetAdhocMatchingCtx *)ctx)->reqBuf = buf;
-    ((SceNetAdhocMatchingCtx *)ctx)->reqLen = len;
+    if (ctx->reqBuf != 0)
+        func_00002824((s32)ctx->reqBuf);
+    ctx->reqBuf = buf;
+    ctx->reqLen = len;
     return 0;
 }
 #else
@@ -1289,21 +1286,21 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_000025B4);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-void func_00001D08(void *arg0) {
-    if (((SceNetAdhocMatchingCtx *)arg0)->reqLen > 0) {
-        func_00002824((s32)((SceNetAdhocMatchingCtx *)arg0)->reqBuf);
-        ((SceNetAdhocMatchingCtx *)arg0)->reqLen = 0;
-        ((SceNetAdhocMatchingCtx *)arg0)->reqBuf = 0;
+void func_00001D08(SceNetAdhocMatchingCtx *arg0) {
+    if (arg0->reqLen > 0) {
+        func_00002824((s32)arg0->reqBuf);
+        arg0->reqLen = 0;
+        arg0->reqBuf = 0;
     }
 }
 #endif
 
 #if FW_VERSION < 201
-void func_00001D08(void *arg0) {
-    if (((SceNetAdhocMatchingCtx *)arg0)->reqLen > 0) {
-        func_00002824((s32)((SceNetAdhocMatchingCtx *)arg0)->reqBuf);
-        ((SceNetAdhocMatchingCtx *)arg0)->reqLen = 0;
-        ((SceNetAdhocMatchingCtx *)arg0)->reqBuf = 0;
+void func_00001D08(SceNetAdhocMatchingCtx *arg0) {
+    if (arg0->reqLen > 0) {
+        func_00002824((s32)arg0->reqBuf);
+        arg0->reqLen = 0;
+        arg0->reqBuf = 0;
     }
 }
 
@@ -1342,19 +1339,18 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002680);
 #endif
 
 #if FW_VERSION < 201
-s32 func_00002700(void *arg0, s32 prio, s32 stack)
-{
+s32 func_00002700(SceNetAdhocMatchingCtx *arg0, s32 prio, s32 stack) {
     void *p = arg0;
     s32 ret;
 
     ((SceNetAdhocMatchingCtx *)p)->inputThid = sceKernelCreateThread("SceNetAdhocMatchingInput", func_000027FC, prio, stack, 0, NULL);
     if (((SceNetAdhocMatchingCtx *)p)->inputThid < 0) {
-        ret = ((SceNetAdhocMatchingCtx *)arg0)->inputThid;
+        ret = arg0->inputThid;
         goto end;
     }
-    ret = sceKernelStartThread(((SceNetAdhocMatchingCtx *)arg0)->inputThid, sizeof(arg0), &arg0);
+    ret = sceKernelStartThread(arg0->inputThid, sizeof(arg0), &arg0);
     if (ret < 0) {
-        sceKernelDeleteThread(((SceNetAdhocMatchingCtx *)arg0)->inputThid);
+        sceKernelDeleteThread(arg0->inputThid);
         goto end;
     }
     return 0;
@@ -1366,13 +1362,13 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002700);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00001E50(void *arg0, s32 *arg1) {
-    sceNetAdhocSetSocketAlert(((SceNetAdhocMatchingCtx *)arg0)->pdpId, 0x20);
+void func_00001E50(SceNetAdhocMatchingCtx *arg0, s32 * arg1) {
+    sceNetAdhocSetSocketAlert(arg0->pdpId, 0x20);
     func_000026A4(*arg1);
-    sceKernelWaitThreadEnd((u32)((SceNetAdhocMatchingCtx *)arg0)->inputThid, NULL);
+    sceKernelWaitThreadEnd((u32)arg0->inputThid, NULL);
     *arg1 = _sce_pspnet_pmp_lock();
-    sceNetFreeThreadinfo((u32)((SceNetAdhocMatchingCtx *)arg0)->inputThid);
-    sceKernelDeleteThread((u32)((SceNetAdhocMatchingCtx *)arg0)->inputThid);
+    sceNetFreeThreadinfo((u32)arg0->inputThid);
+    sceKernelDeleteThread((u32)arg0->inputThid);
 }
 #endif
 
@@ -1381,13 +1377,13 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00001E50);
 #endif
 
 #if FW_VERSION < 150
-void func_00001E50(void *arg0, s32 *arg1) {
-    sceNetAdhocSetSocketAlert(((SceNetAdhocMatchingCtx *)arg0)->pdpId, 0x20);
+void func_00001E50(SceNetAdhocMatchingCtx *arg0, s32 * arg1) {
+    sceNetAdhocSetSocketAlert(arg0->pdpId, 0x20);
     _sce_pspnet_pmp_unlock(*arg1);
-    sceKernelWaitThreadEnd((u32)((SceNetAdhocMatchingCtx *)arg0)->inputThid, NULL);
+    sceKernelWaitThreadEnd((u32)arg0->inputThid, NULL);
     *arg1 = _sce_pspnet_pmp_lock();
-    sceNetFreeThreadinfo((u32)((SceNetAdhocMatchingCtx *)arg0)->inputThid);
-    sceKernelDeleteThread((u32)((SceNetAdhocMatchingCtx *)arg0)->inputThid);
+    sceNetFreeThreadinfo((u32)arg0->inputThid);
+    sceKernelDeleteThread((u32)arg0->inputThid);
 }
 #endif
 
@@ -1495,50 +1491,50 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_000027FC);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-void func_000020AC(void *arg0, void *arg1) {
+void func_000020AC(SceNetAdhocMatchingCtx *arg0, SceNetAdhocMatchingPeer *arg1) {
     s32 temp_s1;
     s32 temp_v1;
 
     temp_s1 = sceKernelCpuSuspendIntr();
-    temp_v1 = ((SceNetAdhocMatchingPeer *)arg1)->rexmtAlarmId;
+    temp_v1 = arg1->rexmtAlarmId;
     if (temp_v1 >= 0) {
         sceKernelCancelAlarm((u32) temp_v1);
-        ((SceNetAdhocMatchingPeer *)arg1)->rexmtAlarmId = 0;
+        arg1->rexmtAlarmId = 0;
     }
     sceKernelCpuResumeIntr(temp_s1);
-    ((SceNetAdhocMatchingPeer *)arg1)->rexmtAlarmId = sceKernelSetAlarm(((SceNetAdhocMatchingCtx *)arg0)->msgDelay, (s32) &func_000022A4, arg1);
+    arg1->rexmtAlarmId = sceKernelSetAlarm(arg0->msgDelay, (s32) &func_000022A4, arg1);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_000020AC(void *arg0, void *arg1) {
+void func_000020AC(SceNetAdhocMatchingCtx *arg0, SceNetAdhocMatchingPeer *arg1) {
     s32 temp_s1;
     s32 temp_v1;
 
     temp_s1 = sceKernelCpuSuspendIntr();
-    temp_v1 = ((SceNetAdhocMatchingPeer *)arg1)->rexmtAlarmId;
+    temp_v1 = arg1->rexmtAlarmId;
     if (temp_v1 > 0) {
         sceKernelCancelAlarm((u32) temp_v1);
-        ((SceNetAdhocMatchingPeer *)arg1)->rexmtAlarmId = 0;
+        arg1->rexmtAlarmId = 0;
     }
     sceKernelCpuResumeIntr(temp_s1);
-    ((SceNetAdhocMatchingPeer *)arg1)->rexmtAlarmId = sceKernelSetAlarm(((SceNetAdhocMatchingCtx *)arg0)->msgDelay, (s32) &func_000022A4, arg1);
+    arg1->rexmtAlarmId = sceKernelSetAlarm(arg0->msgDelay, (s32) &func_000022A4, arg1);
 }
 #endif
 
 #if FW_VERSION < 150
-void func_000020AC(void *arg0, void *arg1) {
+void func_000020AC(SceNetAdhocMatchingCtx *arg0, SceNetAdhocMatchingPeer *arg1) {
     s32 temp_s1;
     s32 temp_v1;
 
     temp_s1 = sceKernelCpuSuspendIntr();
-    temp_v1 = ((SceNetAdhocMatchingPeer *)arg1)->rexmtAlarmId;
+    temp_v1 = arg1->rexmtAlarmId;
     if (temp_v1 > 0) {
         sceKernelCancelAlarm((u32) temp_v1);
-        ((SceNetAdhocMatchingPeer *)arg1)->rexmtAlarmId = 0;
+        arg1->rexmtAlarmId = 0;
     }
     sceKernelCpuResumeIntr(temp_s1);
-    ((SceNetAdhocMatchingPeer *)arg1)->rexmtAlarmId = sceKernelSetAlarm(((SceNetAdhocMatchingCtx *)arg0)->msgDelay, (s32) &pmp_rexmt_handler, arg1);
+    arg1->rexmtAlarmId = sceKernelSetAlarm(arg0->msgDelay, (s32) &pmp_rexmt_handler, arg1);
 }
 #endif
 
@@ -1653,34 +1649,34 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002A6C);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-void func_000021A8(void *arg0, u32 arg1) {
+void func_000021A8(SceNetAdhocMatchingCtx *arg0, u32 arg1) {
     s32 temp_s1;
     s32 temp_v1;
 
     temp_s1 = sceKernelCpuSuspendIntr();
-    temp_v1 = ((SceNetAdhocMatchingCtx *)arg0)->helloAlarmId;
+    temp_v1 = arg0->helloAlarmId;
     if (temp_v1 >= 0) {
         sceKernelCancelAlarm((u32) temp_v1);
-        ((SceNetAdhocMatchingCtx *)arg0)->helloAlarmId = 0;
+        arg0->helloAlarmId = 0;
     }
     sceKernelCpuResumeIntr(temp_s1);
-    ((SceNetAdhocMatchingCtx *)arg0)->helloAlarmId = sceKernelSetAlarm(arg1, (s32) &func_00002948, arg0);
+    arg0->helloAlarmId = sceKernelSetAlarm(arg1, (s32) &func_00002948, arg0);
 }
 #endif
 
 #if FW_VERSION < 201
-void func_000021A8(void *arg0, u32 arg1) {
+void func_000021A8(SceNetAdhocMatchingCtx *arg0, u32 arg1) {
     s32 temp_s1;
     s32 temp_v1;
 
     temp_s1 = sceKernelCpuSuspendIntr();
-    temp_v1 = ((SceNetAdhocMatchingCtx *)arg0)->helloAlarmId;
+    temp_v1 = arg0->helloAlarmId;
     if (temp_v1 > 0) {
         sceKernelCancelAlarm((u32) temp_v1);
-        ((SceNetAdhocMatchingCtx *)arg0)->helloAlarmId = 0;
+        arg0->helloAlarmId = 0;
     }
     sceKernelCpuResumeIntr(temp_s1);
-    ((SceNetAdhocMatchingCtx *)arg0)->helloAlarmId = sceKernelSetAlarm(arg1, (s32) &func_00002374, arg0);
+    arg0->helloAlarmId = sceKernelSetAlarm(arg1, (s32) &func_00002374, arg0);
 }
 #endif
 
@@ -1715,45 +1711,45 @@ void func_00002204(SceNetAdhocMatchingPeer *arg0) {
 #endif
 
 #if FW_VERSION < 150
-void _sce_pspnet_pmp_stoptimer(void *arg0) {
+void _sce_pspnet_pmp_stoptimer(SceNetAdhocMatchingPeer *arg0) {
     s32 temp_s1;
     s32 temp_v1;
 
     temp_s1 = sceKernelCpuSuspendIntr();
-    temp_v1 = ((SceNetAdhocMatchingPeer *)arg0)->rexmtAlarmId;
+    temp_v1 = arg0->rexmtAlarmId;
     if (temp_v1 > 0) {
         sceKernelCancelAlarm((u32) temp_v1);
-        ((SceNetAdhocMatchingPeer *)arg0)->rexmtAlarmId = 0;
+        arg0->rexmtAlarmId = 0;
     }
     sceKernelCpuResumeIntr(temp_s1);
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-void func_0000226C(void *arg0) {
+void func_0000226C(SceNetAdhocMatchingCtx *arg0) {
     s32 temp_s1;
     s32 temp_v1;
 
     temp_s1 = sceKernelCpuSuspendIntr();
-    temp_v1 = ((SceNetAdhocMatchingCtx *)arg0)->helloAlarmId;
+    temp_v1 = arg0->helloAlarmId;
     if (temp_v1 >= 0) {
         sceKernelCancelAlarm((u32) temp_v1);
-        ((SceNetAdhocMatchingCtx *)arg0)->helloAlarmId = 0;
+        arg0->helloAlarmId = 0;
     }
     sceKernelCpuResumeIntr(temp_s1);
 }
 #endif
 
 #if FW_VERSION < 201
-void func_0000226C(void *arg0) {
+void func_0000226C(SceNetAdhocMatchingCtx *arg0) {
     s32 temp_s1;
     s32 temp_v1;
 
     temp_s1 = sceKernelCpuSuspendIntr();
-    temp_v1 = ((SceNetAdhocMatchingCtx *)arg0)->helloAlarmId;
+    temp_v1 = arg0->helloAlarmId;
     if (temp_v1 > 0) {
         sceKernelCancelAlarm((u32) temp_v1);
-        ((SceNetAdhocMatchingCtx *)arg0)->helloAlarmId = 0;
+        arg0->helloAlarmId = 0;
     }
     sceKernelCpuResumeIntr(temp_s1);
 }
@@ -2217,22 +2213,21 @@ void func_0000245C(u8 *ctx)
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_0000245C);
 #endif
 
-void func_00002528(void *ctx, void *m, s32 state)
-{
-    s32 old = ((SceNetAdhocMatchingPeer *)m)->state;
+void func_00002528(void * ctx, SceNetAdhocMatchingPeer *m, s32 state) {
+    s32 old = m->state;
 
     if (old == state)
         return;
-    if ((u32)(old - 3) < 2 && ((SceNetAdhocMatchingPeer *)m)->optLen > 0) {
-        sceKernelFreeVpl(D_00003DB0, ((SceNetAdhocMatchingPeer *)m)->optBuf);
-        ((SceNetAdhocMatchingPeer *)m)->optLen = 0;
-        ((SceNetAdhocMatchingPeer *)m)->optBuf = 0;
+    if ((u32)(old - 3) < 2 && m->optLen > 0) {
+        sceKernelFreeVpl(D_00003DB0, m->optBuf);
+        m->optLen = 0;
+        m->optBuf = 0;
     }
-    if (((SceNetAdhocMatchingPeer *)m)->state == 5 || state == 5) {
-        ((SceNetAdhocMatchingPeer *)m)->state = state;
+    if (m->state == 5 || state == 5) {
+        m->state = state;
         func_00002480(ctx);
     } else {
-        ((SceNetAdhocMatchingPeer *)m)->state = state;
+        m->state = state;
     }
 }
 #endif
@@ -2889,22 +2884,21 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002CE4);
 #endif
 
 #if FW_VERSION == 152
-void func_00002528(void *ctx, void *m, s32 state)
-{
-    s32 old = ((SceNetAdhocMatchingPeer *)m)->state;
+void func_00002528(void * ctx, SceNetAdhocMatchingPeer *m, s32 state) {
+    s32 old = m->state;
 
     if (old == state)
         return;
-    if ((u32)(old - 3) < 2 && ((SceNetAdhocMatchingPeer *)m)->optLen > 0) {
-        sceKernelFreeVpl(D_00003DB0, ((SceNetAdhocMatchingPeer *)m)->optBuf);
-        ((SceNetAdhocMatchingPeer *)m)->optLen = 0;
-        ((SceNetAdhocMatchingPeer *)m)->optBuf = 0;
+    if ((u32)(old - 3) < 2 && m->optLen > 0) {
+        sceKernelFreeVpl(D_00003DB0, m->optBuf);
+        m->optLen = 0;
+        m->optBuf = 0;
     }
-    if (((SceNetAdhocMatchingPeer *)m)->state == 5 || state == 5) {
-        ((SceNetAdhocMatchingPeer *)m)->state = state;
+    if (m->state == 5 || state == 5) {
+        m->state = state;
         func_00002480(ctx);
     } else {
-        ((SceNetAdhocMatchingPeer *)m)->state = state;
+        m->state = state;
     }
 }
 #endif

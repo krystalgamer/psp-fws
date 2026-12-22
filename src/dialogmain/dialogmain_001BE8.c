@@ -30,7 +30,7 @@ void func_000018F0(paf::PhWidget *w) {
 }
 
 void func_00001A08(void) {
-    ((paf::View *) (D_0000A288))->paf::View::PageClose((char const*) (&D_000088C4));
+    D_0000A288->paf::View::PageClose((char const*) (&D_000088C4));
 }
 
 void func_00001CBC(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
@@ -560,17 +560,17 @@ struct DmTexSet {
 extern "C" void func_00003294(void *raw) {
     DmTexSet *arg0 = (DmTexSet *) raw;
     if (arg0 != 0) {
-        arg0->tex[0] = (Rc_00005B74 *) ((paf::View *) D_00008940_v100)->GetTexture(D_00008C18).ptr;
-        arg0->tex[1] = (Rc_00005B74 *) ((paf::View *) D_00008940_v100)->GetTexture(D_00008C30).ptr;
-        arg0->tex[2] = (Rc_00005B74 *) ((paf::View *) D_00008940_v100)->GetTexture(D_00008C4C).ptr;
-        arg0->tex[3] = (Rc_00005B74 *) ((paf::View *) D_00008940_v100)->GetTexture(D_00008C70).ptr;
-        arg0->tex[4] = (Rc_00005B74 *) ((paf::View *) D_00008940_v100)->GetTexture(D_00008C8C).ptr;
-        arg0->tex[5] = (Rc_00005B74 *) ((paf::View *) D_00008940_v100)->GetTexture(D_00008CA4).ptr;
-        arg0->tex[6] = (Rc_00005B74 *) ((paf::View *) D_00008940_v100)->GetTexture(D_00008CC4).ptr;
-        arg0->tex[7] = (Rc_00005B74 *) ((paf::View *) D_00008940_v100)->GetTexture(D_00008CE0).ptr;
-        arg0->tex[8] = (Rc_00005B74 *) ((paf::View *) D_00008940_v100)->GetTexture(D_00008CFC).ptr;
-        arg0->tex[10] = (Rc_00005B74 *) ((paf::View *) D_00008940_v100)->GetTexture(D_00008D20).ptr;
-        arg0->tex[11] = (Rc_00005B74 *) ((paf::View *) D_00008940_v100)->GetTexture(D_00008D3C).ptr;
+        arg0->tex[0] = (Rc_00005B74 *) D_00008940_v100->GetTexture(D_00008C18).ptr;
+        arg0->tex[1] = (Rc_00005B74 *) D_00008940_v100->GetTexture(D_00008C30).ptr;
+        arg0->tex[2] = (Rc_00005B74 *) D_00008940_v100->GetTexture(D_00008C4C).ptr;
+        arg0->tex[3] = (Rc_00005B74 *) D_00008940_v100->GetTexture(D_00008C70).ptr;
+        arg0->tex[4] = (Rc_00005B74 *) D_00008940_v100->GetTexture(D_00008C8C).ptr;
+        arg0->tex[5] = (Rc_00005B74 *) D_00008940_v100->GetTexture(D_00008CA4).ptr;
+        arg0->tex[6] = (Rc_00005B74 *) D_00008940_v100->GetTexture(D_00008CC4).ptr;
+        arg0->tex[7] = (Rc_00005B74 *) D_00008940_v100->GetTexture(D_00008CE0).ptr;
+        arg0->tex[8] = (Rc_00005B74 *) D_00008940_v100->GetTexture(D_00008CFC).ptr;
+        arg0->tex[10] = (Rc_00005B74 *) D_00008940_v100->GetTexture(D_00008D20).ptr;
+        arg0->tex[11] = (Rc_00005B74 *) D_00008940_v100->GetTexture(D_00008D3C).ptr;
     }
 }
 #else
@@ -579,28 +579,28 @@ INCLUDE_ASM("nonmatchings/dialogmain_001BE8", func_00003294);
 
 void func_00003150(DialogSounds *arg0) {
     if (arg0 != NULL) {
-        arg0->sounds[0] = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
-        arg0->sounds[1] = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        arg0->sounds[2] = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
-        arg0->sounds[3] = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
-        arg0->sounds[4] = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D84)));
-        arg0->sounds[5] = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
-        arg0->sounds[6] = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
-        arg0->sounds[7] = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
-        arg0->sounds[8] = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        arg0->sounds[9] = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        arg0->sounds[10] = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        arg0->sounds[11] = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
-        arg0->sounds[12] = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
-        arg0->sounds[13] = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
-        arg0->sounds[14] = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        arg0->sounds[15] = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
-        arg0->sounds[16] = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
-        arg0->sounds[17] = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        arg0->sounds[18] = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
-        arg0->sounds[19] = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
-        arg0->sounds[20] = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        arg0->sounds[21] = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
+        arg0->sounds[0] = ((s32) D_00008940_v100->paf::View::GetSound((char const*) (&D_00008D60)));
+        arg0->sounds[1] = ((s32) D_00008940_v100->paf::View::GetSound((char const*) (&D_00008D6C)));
+        arg0->sounds[2] = ((s32) D_00008940_v100->paf::View::GetSound((char const*) (&D_00008D78)));
+        arg0->sounds[3] = ((s32) D_00008940_v100->paf::View::GetSound((char const*) (&D_00008D78)));
+        arg0->sounds[4] = ((s32) D_00008940_v100->paf::View::GetSound((char const*) (&D_00008D84)));
+        arg0->sounds[5] = ((s32) D_00008940_v100->paf::View::GetSound((char const*) (&D_00008D78)));
+        arg0->sounds[6] = ((s32) D_00008940_v100->paf::View::GetSound((char const*) (&D_00008D60)));
+        arg0->sounds[7] = ((s32) D_00008940_v100->paf::View::GetSound((char const*) (&D_00008D78)));
+        arg0->sounds[8] = ((s32) D_00008940_v100->paf::View::GetSound((char const*) (&D_00008D6C)));
+        arg0->sounds[9] = ((s32) D_00008940_v100->paf::View::GetSound((char const*) (&D_00008D6C)));
+        arg0->sounds[10] = ((s32) D_00008940_v100->paf::View::GetSound((char const*) (&D_00008D6C)));
+        arg0->sounds[11] = ((s32) D_00008940_v100->paf::View::GetSound((char const*) (&D_00008D60)));
+        arg0->sounds[12] = ((s32) D_00008940_v100->paf::View::GetSound((char const*) (&D_00008D78)));
+        arg0->sounds[13] = ((s32) D_00008940_v100->paf::View::GetSound((char const*) (&D_00008D60)));
+        arg0->sounds[14] = ((s32) D_00008940_v100->paf::View::GetSound((char const*) (&D_00008D6C)));
+        arg0->sounds[15] = ((s32) D_00008940_v100->paf::View::GetSound((char const*) (&D_00008D78)));
+        arg0->sounds[16] = ((s32) D_00008940_v100->paf::View::GetSound((char const*) (&D_00008D60)));
+        arg0->sounds[17] = ((s32) D_00008940_v100->paf::View::GetSound((char const*) (&D_00008D6C)));
+        arg0->sounds[18] = ((s32) D_00008940_v100->paf::View::GetSound((char const*) (&D_00008D78)));
+        arg0->sounds[19] = ((s32) D_00008940_v100->paf::View::GetSound((char const*) (&D_00008D60)));
+        arg0->sounds[20] = ((s32) D_00008940_v100->paf::View::GetSound((char const*) (&D_00008D6C)));
+        arg0->sounds[21] = ((s32) D_00008940_v100->paf::View::GetSound((char const*) (&D_00008D78)));
     }
 }
 
@@ -719,7 +719,7 @@ s32 *func_0000385C(s32 *arg0) {
     void **temp_v0;
 
     func_00004DD4(arg0, 0);
-    temp_v0 = ((void **) ((paf::View *) (D_0000A288))->paf::View::FindWidget((char const*) (&D_000076E8)));
+    temp_v0 = ((void **) D_0000A288->paf::View::FindWidget((char const*) (&D_000076E8)));
     if (temp_v0 != NULL) {
         ((DialogWidget *)temp_v0)->vtable->vAC(temp_v0, arg0, 0);
     }

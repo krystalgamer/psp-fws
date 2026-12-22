@@ -160,8 +160,8 @@ Class_00061108::Class_00061108() : unk4(0), unk8(0) {
 }
 
 Class_00061108::Class_00061108(s32 arg1, s32 arg2) {
-    ((MusicMainObj *)this)->unk04 = arg1;
-    ((MusicMainObj *)this)->unk08 = arg2;
+    this->unk4 = arg1;
+    this->unk8 = arg2;
 }
 
 Class_00061108::~Class_00061108() {

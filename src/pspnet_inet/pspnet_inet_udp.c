@@ -930,14 +930,14 @@ void udp4_sendup(struct mbuf *m, s32 off, struct sockaddr *src, struct socket *s
 }
 
 #if FW_VERSION < 282
-void udp_notify(void *arg0, s16 arg1) {
+void udp_notify(InetObj *arg0, s16 arg1) {
     void *var_a2;
 
-    var_a2 = (void *)((InetObj *)arg0)->unk1C;
+    var_a2 = (void *)arg0->unk1C;
     ((InetObj *)var_a2)->unk3C = arg1;
     if (((InetObj *)var_a2)->unk64 & 0x3C) {
         sowakeup((s32) var_a2, (s32) (var_a2 + 0x44));
-        var_a2 = (void *)((InetObj *)arg0)->unk1C;
+        var_a2 = (void *)arg0->unk1C;
     }
     if (!(((InetObj *)var_a2)->unk8C & 0x3C)) {
 

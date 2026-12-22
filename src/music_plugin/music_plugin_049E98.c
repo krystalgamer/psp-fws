@@ -397,15 +397,15 @@ VStr &VStr::Append(const char *s, s32 n) {
 }
 
 Class_00060588::Class_00060588() {
-    ((MusicMainObj *)this)->unk04 = 0;
-    ((MusicMainObj *)this)->unk08 = 0;
-    ((MusicMainObj *)this)->unk0C = 0;
+    this->unk4 = 0;
+    this->unk8 = 0;
+    this->unkC = 0;
 }
 
 Class_00060588::Class_00060588(s32 arg1, s32 arg2, s32 arg3) {
-    ((MusicMainObj *)this)->unk04 = arg1;
-    ((MusicMainObj *)this)->unk08 = arg2;
-    ((MusicMainObj *)this)->unk0C = arg3;
+    this->unk4 = arg1;
+    this->unk8 = arg2;
+    this->unkC = arg3;
 }
 
 Class_00060588::~Class_00060588() {

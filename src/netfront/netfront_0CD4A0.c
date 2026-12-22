@@ -131,16 +131,16 @@ INCLUDE_ASM("nonmatchings/netfront_0CD4A0", func_000D0EE8);
 
 INCLUDE_ASM("nonmatchings/netfront_0CD4A0", func_000D1030);
 
-s32 func_000D1070(void *arg0) {
-    return ((NfWwwObj *)((void *)((NfWwwObj *)(((*(s32 *)((NfWwwObj *)(((NfWwwObj *)(arg0))->unk4D0))->unk20 * 0xC) + arg0)))->unkA8))->unk08;
+s32 func_000D1070(NfWwwObj *arg0) {
+    return ((NfWwwObj *)((void *)((NfWwwObj *)(((*(s32 *)((NfWwwObj *)(arg0->unk4D0))->unk20 * 0xC) + ((u8 *)arg0))))->unkA8))->unk08;
 }
 
 s32 func_000D1098(struct Unk_func_000D1098_0 *arg0) {
     return arg0->unk4D0->unk20 + 0x1C;
 }
 
-s32 func_000D10A8(void *arg0) {
-    return ((NfWwwObj *)((void *)((NfWwwObj *)(((*(s32 *)((NfWwwObj *)(((NfWwwObj *)(arg0))->unk4D0))->unk20 * 0xC) + arg0)))->unkA8))->unk0C;
+s32 func_000D10A8(NfWwwObj *arg0) {
+    return ((NfWwwObj *)((void *)((NfWwwObj *)(((*(s32 *)((NfWwwObj *)(arg0->unk4D0))->unk20 * 0xC) + ((u8 *)arg0))))->unkA8))->unk0C;
 }
 
 INCLUDE_ASM("nonmatchings/netfront_0CD4A0", func_000D10D0);

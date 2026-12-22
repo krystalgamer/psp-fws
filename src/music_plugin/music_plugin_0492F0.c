@@ -158,24 +158,24 @@ extern "C" s32 func_000495C4(void *self_, s32 tag_, s32 *outErr) {
 
 Class_00060540_2::Class_00060540_2() {
     func_0004B918((u8 *) this + 4);
-    ((MusicMainObj *)this)->unk1C = -1;
-    ((MusicMainObj *)this)->unk10 = 0xFF;
-    ((MusicMainObj *)this)->unk14 = 0;
+    this->unk1C = -1;
+    this->unk10 = 0xFF;
+    this->unk14 = 0;
     M2C_FIELD(this, s8 *, 0x18) = 0;
-    ((MusicMainObj *)this)->unk20 = 0xFF;
-    ((MusicMainObj *)this)->unk24 = 0xFF;
-    ((MusicMainObj *)this)->unk28 = 0;
+    this->unk20 = 0xFF;
+    this->unk24 = 0xFF;
+    this->unk28 = 0;
 }
 
 Class_00060540_2::Class_00060540_2(s32 arg1) {
     func_0004B918((u8 *) this + 4);
-    ((MusicMainObj *)this)->unk1C = -1;
-    ((MusicMainObj *)this)->unk10 = 0xFF;
-    ((MusicMainObj *)this)->unk14 = 0;
+    this->unk1C = -1;
+    this->unk10 = 0xFF;
+    this->unk14 = 0;
     M2C_FIELD(this, s8 *, 0x18) = 0;
-    ((MusicMainObj *)this)->unk20 = 0xFF;
-    ((MusicMainObj *)this)->unk24 = 0xFF;
-    ((MusicMainObj *)this)->unk28 = arg1;
+    this->unk20 = 0xFF;
+    this->unk24 = 0xFF;
+    this->unk28 = arg1;
 }
 
 Class_00060540_2::~Class_00060540_2() {
@@ -408,9 +408,9 @@ Class_00060578::Class_00060578() : unk4(0), unk8(0), unkC(0) {
 }
 
 Class_00060578::Class_00060578(s32 arg1, s32 arg2, s32 arg3) {
-    ((MusicMainObj *)this)->unk04 = arg1;
-    ((MusicMainObj *)this)->unk08 = arg2;
-    ((MusicMainObj *)this)->unk0C = arg3;
+    this->unk4 = arg1;
+    this->unk8 = arg2;
+    this->unkC = arg3;
 }
 
 Class_00060578::~Class_00060578() {

@@ -767,15 +767,15 @@ INCLUDE_RODATA("nonmatchings/reboot_00E924", D_00016A30);
 
 extern char D_00016A30[];
 
-s32 df_dclose(void *arg0) {
-    Kprintf(D_00016A30, "df_dclose", **((RebootPart *)arg0)->iob);
+s32 df_dclose(RebootPart *arg0) {
+    Kprintf(D_00016A30, "df_dclose", **arg0->iob);
     return 0x8001B000;
 }
 
 extern char D_00016A30[];
 
-s32 df_dread(void *arg0) {
-    Kprintf(D_00016A30, "df_dread", **((RebootPart *)arg0)->iob);
+s32 df_dread(RebootPart *arg0) {
+    Kprintf(D_00016A30, "df_dread", **arg0->iob);
     return 0x8001B000;
 }
 

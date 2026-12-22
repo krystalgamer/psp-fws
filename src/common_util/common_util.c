@@ -1606,21 +1606,21 @@ INCLUDE_ASM("nonmatchings/common_util", func_000009F4);
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_74F5437B);
 
-void sceVshCommonUtil_E8297686(void *arg0) {
+void sceVshCommonUtil_E8297686(CuRegHandle *arg0) {
     s32 temp_a0;
 
-    temp_a0 = ((CuRegHandle *)arg0)->catHandle;
+    temp_a0 = arg0->catHandle;
     if (temp_a0 != 0) {
-        if (((CuRegHandle *)arg0)->dirty != 0) {
+        if (arg0->dirty != 0) {
             sceRegFlushCategory(temp_a0);
         }
-        sceRegCloseCategory(((CuRegHandle *)arg0)->catHandle);
+        sceRegCloseCategory(arg0->catHandle);
     }
-    if (((CuRegHandle *)arg0)->regOpen != 0) {
-        if (((CuRegHandle *)arg0)->dirty != 0) {
-            sceRegFlushRegistry(((CuRegHandle *)arg0)->regOrFd);
+    if (arg0->regOpen != 0) {
+        if (arg0->dirty != 0) {
+            sceRegFlushRegistry(arg0->regOrFd);
         }
-        sceRegCloseRegistry(((CuRegHandle *)arg0)->regOrFd);
+        sceRegCloseRegistry(arg0->regOrFd);
     }
 }
 
@@ -1925,17 +1925,17 @@ INCLUDE_ASM("nonmatchings/common_util", func_00001CEC);
 #endif
 
 #if FW_VERSION == 102
-void func_00001D88(void *arg0) {
+void func_00001D88(CuRegHandle *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((CuRegHandle *)arg0)->catHandle;
+    temp_v0 = arg0->catHandle;
     if (temp_v0 == 0) {
 
     } else {
         sceSystemFileFree(temp_v0);
     }
-    if (((CuRegHandle *)arg0)->regOrFd >= 0) {
-        sceIoClose(((CuRegHandle *)arg0)->regOrFd);
+    if (arg0->regOrFd >= 0) {
+        sceIoClose(arg0->regOrFd);
     }
 }
 #endif
@@ -1945,17 +1945,17 @@ INCLUDE_ASM("nonmatchings/common_util", func_00001D88);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void func_00001DD8(void *arg0) {
+void func_00001DD8(CuRegHandle *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((CuRegHandle *)arg0)->catHandle;
+    temp_v0 = arg0->catHandle;
     if (temp_v0 == 0) {
 
     } else {
         sceSystemFileFree(temp_v0);
     }
-    if (((CuRegHandle *)arg0)->regOrFd >= 0) {
-        sceIoClose(((CuRegHandle *)arg0)->regOrFd);
+    if (arg0->regOrFd >= 0) {
+        sceIoClose(arg0->regOrFd);
     }
 }
 
@@ -2068,16 +2068,16 @@ void sceVshCommonUtil_0587F20C(void) {
 #endif
 
 #if FW_VERSION >= 300
-void func_00001140(void *arg0) {
+void func_00001140(CuRegHandle *arg0) {
     s32 var_v1;
     void *var_v0;
 
-    ((CuRegHandle *)arg0)->regHandle = 0;
+    arg0->regHandle = 0;
     var_v0 = arg0;
     var_v1 = 0x1F;
-    ((CuRegHandle *)arg0)->regOrFd = 0;
-    ((CuRegHandle *)arg0)->catHandle = 0;
-    ((CuRegHandle *)arg0)->unk10C = 0;
+    arg0->regOrFd = 0;
+    arg0->catHandle = 0;
+    arg0->unk10C = 0;
     do {
         var_v1 -= 1;
         ((CuRegHandle *)var_v0)->unkC = 0;
@@ -2088,16 +2088,16 @@ void func_00001140(void *arg0) {
 #endif
 
 #if FW_VERSION >= 350
-void sceVshCommonUtil_E85C45FF(void *arg0) {
+void sceVshCommonUtil_E85C45FF(CuRegHandle *arg0) {
     s32 var_v1;
     void *var_v0;
 
-    ((CuRegHandle *)arg0)->regHandle = 0;
+    arg0->regHandle = 0;
     var_v0 = arg0;
     var_v1 = 0x1F;
-    ((CuRegHandle *)arg0)->regOrFd = 0;
-    ((CuRegHandle *)arg0)->catHandle = 0;
-    ((CuRegHandle *)arg0)->unk10C = 0;
+    arg0->regOrFd = 0;
+    arg0->catHandle = 0;
+    arg0->unk10C = 0;
     do {
         var_v1 -= 1;
         ((CuRegHandle *)var_v0)->unkC = 0;
@@ -2108,16 +2108,16 @@ void sceVshCommonUtil_E85C45FF(void *arg0) {
 #endif
 
 #if FW_VERSION >= 300 && FW_VERSION < 350
-void sceVshCommonUtil_B9B916C5(void *arg0) {
+void sceVshCommonUtil_B9B916C5(CuRegHandle *arg0) {
     s32 var_v1;
     void *var_v0;
 
-    ((CuRegHandle *)arg0)->regHandle = 0;
+    arg0->regHandle = 0;
     var_v0 = arg0;
     var_v1 = 0x1F;
-    ((CuRegHandle *)arg0)->regOrFd = 0;
-    ((CuRegHandle *)arg0)->catHandle = 0;
-    ((CuRegHandle *)arg0)->unk10C = 0;
+    arg0->regOrFd = 0;
+    arg0->catHandle = 0;
+    arg0->unk10C = 0;
     do {
         var_v1 -= 1;
         ((CuRegHandle *)var_v0)->unkC = 0;
@@ -2203,65 +2203,65 @@ void sceVshCommonUtil_9E7D761E(SysFile100 *arg0, const char *path) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_9E7D761E);
 
-void func_000024A0(void *arg0) {
+void func_000024A0(CuRegHandle *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((CuRegHandle *)arg0)->catHandle;
+    temp_v0 = arg0->catHandle;
     if (temp_v0 == 0) {
 
     } else {
         sceSystemFileFree(temp_v0);
     }
-    if (((CuRegHandle *)arg0)->regOrFd >= 0) {
-        sceIoClose(((CuRegHandle *)arg0)->regOrFd);
+    if (arg0->regOrFd >= 0) {
+        sceIoClose(arg0->regOrFd);
     }
 }
 #endif
 
 #if FW_VERSION == 100
-void func_00001B24(void *arg0) {
+void func_00001B24(CuRegHandle *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((CuRegHandle *)arg0)->catHandle;
+    temp_v0 = arg0->catHandle;
     if (temp_v0 == 0) {
 
     } else if (sceSystemFileFree(temp_v0) != 0) {
         sce_paf_private_printf(D_0000ADD8);
     }
-    if (((CuRegHandle *)arg0)->regOrFd >= 0) {
-        sceIoClose(((CuRegHandle *)arg0)->regOrFd);
+    if (arg0->regOrFd >= 0) {
+        sceIoClose(arg0->regOrFd);
     }
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void sceVshCommonUtil_0F553311(void *arg0) {
+void sceVshCommonUtil_0F553311(CuRegHandle *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((CuRegHandle *)arg0)->catHandle;
+    temp_v0 = arg0->catHandle;
     if (temp_v0 == 0) {
 
     } else {
         sceSystemFileFree(temp_v0);
     }
-    if (((CuRegHandle *)arg0)->regOrFd >= 0) {
-        sceIoClose(((CuRegHandle *)arg0)->regOrFd);
+    if (arg0->regOrFd >= 0) {
+        sceIoClose(arg0->regOrFd);
     }
 }
 #endif
 
 #if FW_VERSION == 100
-void sceVshCommonUtil_0F553311(void *arg0) {
+void sceVshCommonUtil_0F553311(CuRegHandle *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((CuRegHandle *)arg0)->catHandle;
+    temp_v0 = arg0->catHandle;
     if (temp_v0 == 0) {
 
     } else if (sceSystemFileFree(temp_v0) != 0) {
         sce_paf_private_printf(D_0000ADD8);
     }
-    if (((CuRegHandle *)arg0)->regOrFd >= 0) {
-        sceIoClose(((CuRegHandle *)arg0)->regOrFd);
+    if (arg0->regOrFd >= 0) {
+        sceIoClose(arg0->regOrFd);
     }
 }
 #endif

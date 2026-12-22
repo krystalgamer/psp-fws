@@ -109,7 +109,7 @@ s32 func_000047D8(SceNetDhcpCtx *dc) {
     if (now == -1) {
         return 0x80410586;
     }
-    *(u16 *)(dc->tx.bootp + 8) = __builtin_allegrex_wsbh((u16)(now - dc->startTime));
+    dc->tx.bootp->secs = __builtin_allegrex_wsbh((u16)(now - dc->startTime));
     dc->tx.udp->sum = 0;
     dc->tx.udp->sum = func_00005E00(&dc->tx.ph, dc->tx.udp, (u16)__builtin_allegrex_wsbh(dc->tx.ph.len));
     sceNetBpfWrite(dc->bpf, dc->pkt, dc->pktLen);
@@ -122,7 +122,7 @@ s32 func_000047D8(SceNetDhcpCtx *dc) {
     s32 now;
 
     now = sceNetGetSystemClockSec();
-    *(u16 *)(dc->tx.bootp + 8) = __builtin_allegrex_wsbh((u16)(now - dc->startTime));
+    dc->tx.bootp->secs = __builtin_allegrex_wsbh((u16)(now - dc->startTime));
     dc->tx.udp->sum = 0;
     dc->tx.udp->sum = func_00005E00(&dc->tx.ph, dc->tx.udp, (u16)__builtin_allegrex_wsbh(dc->tx.ph.len));
     sceNetBpfWrite(dc->bpf, dc->pkt, dc->pktLen);
@@ -163,7 +163,7 @@ s32 func_000047D8(SceNetDhcpCtx *dc) {
     if (now == -1) {
         return 0x80410586;
     }
-    *(u16 *)(dc->tx.bootp + 8) = __builtin_allegrex_wsbh((u16)(now - dc->startTime));
+    dc->tx.bootp->secs = __builtin_allegrex_wsbh((u16)(now - dc->startTime));
     dc->tx.udp->sum = 0;
     dc->tx.udp->sum = func_00005E00(&dc->tx.ph, dc->tx.udp, (u16)__builtin_allegrex_wsbh(dc->tx.ph.len));
     sceNetBpfWrite(dc->bpf, dc->pkt, dc->pktLen);
@@ -172,8 +172,7 @@ s32 func_000047D8(SceNetDhcpCtx *dc) {
 #endif
 
 #if FW_VERSION < 151
-s32 func_0000487C(SceNetDhcpCtx *dc, void *spa, void *tpa)
-{
+s32 func_0000487C(SceNetDhcpCtx * dc, void * spa, SceNetInAddrPacked *tpa) {
     u8 buf[0x2A] = { 0 };
     SceNetEtherHdr *eh = (SceNetEtherHdr *)buf;
     SceNetArpHdr *ah = (SceNetArpHdr *)(buf + sizeof(SceNetEtherHdr));
@@ -181,7 +180,7 @@ s32 func_0000487C(SceNetDhcpCtx *dc, void *spa, void *tpa)
     s32 i;
     s32 *pbpf;
 
-    D_000081FC = __builtin_allegrex_wsbw(((SceNetInAddrPacked *)tpa)->s_addr);
+    D_000081FC = __builtin_allegrex_wsbw(tpa->s_addr);
     pbpf = &dc->arpBpf; /* FAKE */
     ret = sceNetBpfIoctl(*pbpf, 0x80084267, D_00008210);
     if (ret < 0)
@@ -213,7 +212,7 @@ s32 func_000047D8(SceNetDhcpCtx *dc) {
     s32 now;
 
     now = sceNetGetSystemClockSec();
-    *(u16 *)(dc->tx.bootp + 8) = __builtin_allegrex_wsbh((u16)(now - dc->startTime));
+    dc->tx.bootp->secs = __builtin_allegrex_wsbh((u16)(now - dc->startTime));
     dc->tx.udp->sum = 0;
     dc->tx.udp->sum = func_00005E00(&dc->tx.ph, dc->tx.udp, (u16)__builtin_allegrex_wsbh(dc->tx.ph.len));
     sceNetBpfWrite(dc->bpf, dc->pkt, dc->pktLen);
@@ -866,28 +865,28 @@ s32 func_000060AC(SceNetDhcpCtx *dc) {
     }
     strcpy(&msg[mlen], ")");
 
-    tx->bootp[0] = 1;
-    tx->bootp[1] = dc->htype;
-    tx->bootp[2] = dc->hlen;
-    ((SceNetBootp *)tx->bootp)->xid = dhcp_make_xid((const u16 *)dc->hwaddr);
+    tx->bootp->op = 1;
+    tx->bootp->htype = dc->htype;
+    tx->bootp->hlen = dc->hlen;
+    tx->bootp->xid = dhcp_make_xid((const u16 *)dc->hwaddr);
 
     bp = (SceNetBootp *)tx->bootp;
     bp->ciaddr = dc->lease->yiaddr.s_addr;
     memcpy(bp->chaddr, dc->hwaddr, bp->hlen);
 
-    __builtin_memcpy(((SceNetBootp *)tx->bootp)->options, D_00010ADC, 4);
-    ((SceNetBootp *)tx->bootp)->options[4] = 0x35;
-    ((SceNetBootp *)tx->bootp)->options[5] = 1;
-    ((SceNetBootp *)tx->bootp)->options[6] = 7;
+    __builtin_memcpy(tx->bootp->options, D_00010ADC, 4);
+    tx->bootp->options[4] = 0x35;
+    tx->bootp->options[5] = 1;
+    tx->bootp->options[6] = 7;
     idx = 7;
 
     opt = &dc->opt;
     if (opt->clientId != NULL) {
         if (idx + ((SceNetDhcpCid *)opt->clientId)->len + 3 < 0x138) {
-            ((SceNetBootp *)tx->bootp)->options[idx++] = 0x3D;
-            ((SceNetBootp *)tx->bootp)->options[idx++] = ((SceNetDhcpCid *)opt->clientId)->len + 1;
-            ((SceNetBootp *)tx->bootp)->options[idx++] = ((SceNetDhcpCid *)opt->clientId)->htype;
-            memcpy(&((SceNetBootp *)tx->bootp)->options[idx], ((SceNetDhcpCid *)opt->clientId)->data,
+            tx->bootp->options[idx++] = 0x3D;
+            tx->bootp->options[idx++] = ((SceNetDhcpCid *)opt->clientId)->len + 1;
+            tx->bootp->options[idx++] = ((SceNetDhcpCid *)opt->clientId)->htype;
+            memcpy(&tx->bootp->options[idx], ((SceNetDhcpCid *)opt->clientId)->data,
                    ((SceNetDhcpCid *)opt->clientId)->len);
             idx += ((SceNetDhcpCid *)opt->clientId)->len;
         }
@@ -897,23 +896,23 @@ s32 func_000060AC(SceNetDhcpCtx *dc) {
         return ret;
     }
 
-    ((SceNetBootp *)tx->bootp)->options[idx] = 0x36;
+    tx->bootp->options[idx] = 0x36;
     idx++;
-    ((SceNetBootp *)tx->bootp)->options[idx] = 4;
+    tx->bootp->options[idx] = 4;
     idx++;
-    __builtin_memcpy(&((SceNetBootp *)tx->bootp)->options[idx], &dc->lease->unk3E8, 4);
+    __builtin_memcpy(&tx->bootp->options[idx], &dc->lease->unk3E8, 4);
     idx += 4;
 
     if ((u32)(idx + strlen(msg) + 2) < 0x138) {
-        ((SceNetBootp *)tx->bootp)->options[idx] = 0x38;
+        tx->bootp->options[idx] = 0x38;
         idx++;
-        ((SceNetBootp *)tx->bootp)->options[idx] = strlen(msg);
+        tx->bootp->options[idx] = strlen(msg);
         idx++;
-        memcpy(&((SceNetBootp *)tx->bootp)->options[idx], msg, strlen(msg));
+        memcpy(&tx->bootp->options[idx], msg, strlen(msg));
         idx += strlen(msg);
     }
 
-    ((SceNetBootp *)tx->bootp)->options[idx] = 0xFF;
+    tx->bootp->options[idx] = 0xFF;
     return 0;
 }
 #elif FW_VERSION < 201
@@ -932,9 +931,9 @@ s32 func_0000643C(SceNetDhcpCtx *dc) {
     SceNetDhcpOptCfg *opt = &dc->opt;
 
     memset(dc->unkBD8, 0, dc->pktLen + 2);
-    ((SceNetBootp *)tx->bootp)->op = 1;
-    ((SceNetBootp *)tx->bootp)->htype = dc->htype;
-    ((SceNetBootp *)tx->bootp)->hlen = dc->hlen;
+    tx->bootp->op = 1;
+    tx->bootp->htype = dc->htype;
+    tx->bootp->hlen = dc->hlen;
     __builtin_memcpy(hw, dc->hwaddr, 6);
     {
         SceNetBootp *bp = (SceNetBootp *)tx->bootp;
@@ -944,49 +943,49 @@ s32 func_0000643C(SceNetDhcpCtx *dc) {
         b = func_00005E90((u16 *)&now, 2);
         bp->xid = (a << 16) + b;
     }
-    memcpy(((SceNetBootp *)tx->bootp)->chaddr, dc->hwaddr, ((SceNetBootp *)tx->bootp)->hlen);
-    __builtin_memcpy(((SceNetBootp *)tx->bootp)->options, D_00010ADC, 4);
-    ((SceNetBootp *)tx->bootp)->options[4] = 53;
-    ((SceNetBootp *)tx->bootp)->options[5] = 1;
-    ((SceNetBootp *)tx->bootp)->options[6] = 1;
+    memcpy(tx->bootp->chaddr, dc->hwaddr, tx->bootp->hlen);
+    __builtin_memcpy(tx->bootp->options, D_00010ADC, 4);
+    tx->bootp->options[4] = 53;
+    tx->bootp->options[5] = 1;
+    tx->bootp->options[6] = 1;
     off = 7;
 
     if (opt->clientId != NULL) {
         if (off + opt->clientId[1] + 3 < 0x138) {
-            ((SceNetBootp *)tx->bootp)->options[off++] = 61;
-            ((SceNetBootp *)tx->bootp)->options[off++] = opt->clientId[1] + 1;
-            ((SceNetBootp *)tx->bootp)->options[off++] = opt->clientId[0];
-            memcpy(&((SceNetBootp *)tx->bootp)->options[off], *(void **)(opt->clientId + 4), opt->clientId[1]);
+            tx->bootp->options[off++] = 61;
+            tx->bootp->options[off++] = opt->clientId[1] + 1;
+            tx->bootp->options[off++] = opt->clientId[0];
+            memcpy(&tx->bootp->options[off], *(void **)(opt->clientId + 4), opt->clientId[1]);
             off += opt->clientId[1];
         }
     }
     if (off + 4 < 0x138) {
-        ((SceNetBootp *)tx->bootp)->options[off++] = 57;
-        ((SceNetBootp *)tx->bootp)->options[off++] = 2;
+        tx->bootp->options[off++] = 57;
+        tx->bootp->options[off++] = 2;
         maxsize = __builtin_allegrex_wsbh(0x240);
-        __builtin_memcpy(&((SceNetBootp *)tx->bootp)->options[off], &maxsize, 2);
+        __builtin_memcpy(&tx->bootp->options[off], &maxsize, 2);
         off += 2;
     }
     if (dc->param != NULL) {
         if (__builtin_expect(dc->param->user[0] != 0, 0)) {
             s32 len = strlen(dc->param->user) + 1;
             if (off + len + 2 < 0x138) {
-                ((SceNetBootp *)tx->bootp)->options[off++] = 12;
-                ((SceNetBootp *)tx->bootp)->options[off++] = len;
-                memcpy(&((SceNetBootp *)tx->bootp)->options[off], dc->param->user, len);
+                tx->bootp->options[off++] = 12;
+                tx->bootp->options[off++] = len;
+                memcpy(&tx->bootp->options[off], dc->param->user, len);
                 off += len;
             }
         }
     }
     if (opt->paramReq[0] != 0) {
         if (off + opt->paramReq[0] + 2 < 0x138) {
-            ((SceNetBootp *)tx->bootp)->options[off++] = 55;
-            ((SceNetBootp *)tx->bootp)->options[off++] = opt->paramReq[0];
-            memcpy(&((SceNetBootp *)tx->bootp)->options[off], &opt->paramReq[1], opt->paramReq[0]);
+            tx->bootp->options[off++] = 55;
+            tx->bootp->options[off++] = opt->paramReq[0];
+            memcpy(&tx->bootp->options[off], &opt->paramReq[1], opt->paramReq[0]);
             off += opt->paramReq[0];
         }
     }
-    ((SceNetBootp *)tx->bootp)->options[off] = 0xFF;
+    tx->bootp->options[off] = 0xFF;
     func_00008300(dc, tx, 0, 0xFFFFFFFF);
 }
 #elif FW_VERSION < 282
@@ -1021,22 +1020,22 @@ void func_00008300(SceNetDhcpCtx *dc, SceNetDhcpFrame *f, u32 src, u32 dst) {
     f->ph.dst = dst;
     f->udp->sum = 0;
     f->udp->sum = func_00005E00(&f->ph, f->udp, (u16)__builtin_allegrex_wsbh(f->ph.len));
-    ((SceNetDhcpIpHdr *)f->ip)->v = 4;
-    ((SceNetDhcpIpHdr *)f->ip)->hl = 5;
-    ((SceNetDhcpIpHdr *)f->ip)->tos = 0;
-    ((SceNetDhcpIpHdr *)f->ip)->len = __builtin_allegrex_wsbh(0x240);
+    f->ip->v = 4;
+    f->ip->hl = 5;
+    f->ip->tos = 0;
+    f->ip->len = __builtin_allegrex_wsbh(0x240);
     __builtin_memcpy(hw, dc->hwaddr, 6);
     now = sceNetGetSystemClockSec();
     a = func_00005E90(hw, 6);
     b = func_00005E90((u16 *)&now, 2);
     x = (a << 16) + b;
-    ((SceNetDhcpIpHdr *)f->ip)->id = ~(x + (x >> 16));
-    ((SceNetDhcpIpHdr *)f->ip)->off = __builtin_allegrex_wsbh(0x4000);
-    ((SceNetDhcpIpHdr *)f->ip)->ttl = 32;
-    ((SceNetDhcpIpHdr *)f->ip)->p = 17;
-    ((SceNetDhcpIpHdr *)f->ip)->src = src;
-    ((SceNetDhcpIpHdr *)f->ip)->dst = dst;
-    ((SceNetDhcpIpHdr *)f->ip)->sum = 0;
+    f->ip->id = ~(x + (x >> 16));
+    f->ip->off = __builtin_allegrex_wsbh(0x4000);
+    f->ip->ttl = 32;
+    f->ip->p = 17;
+    f->ip->src = src;
+    f->ip->dst = dst;
+    f->ip->sum = 0;
     ip = (SceNetDhcpIpHdr *)f->ip;
     ip->sum = func_00005E90((u16 *)ip, ip->hl * 2);
     for (i = 0; i < 6; i++) {

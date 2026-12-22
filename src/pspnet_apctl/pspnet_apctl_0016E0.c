@@ -3261,22 +3261,22 @@ s32 func_00003AA8(SceNetDhcpCtx *dc) {
     u16 udpsum;
     s8 *opt;
 
-    ipsum = ((SceNetDhcpIpHdr *)rx->ip)->sum;
-    ((SceNetDhcpIpHdr *)rx->ip)->sum = 0;
+    ipsum = rx->ip->sum;
+    rx->ip->sum = 0;
     udpsum = rx->udp->sum;
     rx->udp->sum = 0;
     ph.zero = 0;
     ph.proto = 17;
-    ph.src = ((SceNetDhcpIpHdr *)rx->ip)->src;
-    ph.dst = ((SceNetDhcpIpHdr *)rx->ip)->dst;
+    ph.src = rx->ip->src;
+    ph.dst = rx->ip->dst;
     ph.len = rx->udp->len;
-    if ((u16)__builtin_allegrex_wsbh(((SceNetDhcpIpHdr *)rx->ip)->len) < 0x10C) {
+    if ((u16)__builtin_allegrex_wsbh(rx->ip->len) < 0x10C) {
         goto fail;
     }
     if ((u16)__builtin_allegrex_wsbh(rx->udp->len) < 0xF8) {
         goto fail;
     }
-    if (ipsum != func_00005E90((u16 *)rx->ip, (rx->ip[0] & 0xF) * 2)) {
+    if (ipsum != func_00005E90((u16 *)rx->ip, (((u8 *)rx->ip)[0] & 0xF) * 2)) {
         goto fail;
     }
     if (rx->udp->sum != 0) {
@@ -3284,13 +3284,13 @@ s32 func_00003AA8(SceNetDhcpCtx *dc) {
             goto fail;
         }
     }
-    if (rx->bootp[0] != 2) {
+    if (rx->bootp->op != 2) {
         goto fail;
     }
-    if (*(u32 *)(rx->bootp + 4) != *(u32 *)(tx->bootp + 4)) {
+    if (rx->bootp->xid != tx->bootp->xid) {
         goto fail;
     }
-    if (func_00007490(rx->bootp + 0xEC, D_00010ADC, 4) != 0) {
+    if (func_00007490(rx->bootp->options, D_00010ADC, 4) != 0) {
         goto fail;
     }
     opt = func_00006FC8(rx->bootp, (u16)__builtin_allegrex_wsbh(rx->udp->len) - 8, 53);
@@ -3320,22 +3320,22 @@ s32 func_00003CD0(SceNetDhcpCtx *dc) {
     u16 ipsum;
     u16 udpsum;
 
-    ipsum = ((SceNetDhcpIpHdr *)rx->ip)->sum;
-    ((SceNetDhcpIpHdr *)rx->ip)->sum = 0;
+    ipsum = rx->ip->sum;
+    rx->ip->sum = 0;
     udpsum = rx->udp->sum;
     rx->udp->sum = 0;
     ph.zero = 0;
     ph.proto = 17;
-    ph.src = ((SceNetDhcpIpHdr *)rx->ip)->src;
-    ph.dst = ((SceNetDhcpIpHdr *)rx->ip)->dst;
+    ph.src = rx->ip->src;
+    ph.dst = rx->ip->dst;
     ph.len = rx->udp->len;
-    if ((u16)__builtin_allegrex_wsbh(((SceNetDhcpIpHdr *)rx->ip)->len) < 0x10C) {
+    if ((u16)__builtin_allegrex_wsbh(rx->ip->len) < 0x10C) {
         goto fail;
     }
     if ((u16)__builtin_allegrex_wsbh(rx->udp->len) < 0xF8) {
         goto fail;
     }
-    if (ipsum != func_00005E90((u16 *)rx->ip, (rx->ip[0] & 0xF) * 2)) {
+    if (ipsum != func_00005E90((u16 *)rx->ip, (((u8 *)rx->ip)[0] & 0xF) * 2)) {
         goto fail;
     }
     if (rx->udp->sum != 0) {
@@ -3343,13 +3343,13 @@ s32 func_00003CD0(SceNetDhcpCtx *dc) {
             goto fail;
         }
     }
-    if (rx->bootp[0] != 2) {
+    if (rx->bootp->op != 2) {
         goto fail;
     }
-    if (*(u32 *)(rx->bootp + 4) != *(u32 *)(tx->bootp + 4)) {
+    if (rx->bootp->xid != tx->bootp->xid) {
         goto fail;
     }
-    if (func_00007490(rx->bootp + 0xEC, D_00010ADC, 4) != 0) {
+    if (func_00007490(rx->bootp->options, D_00010ADC, 4) != 0) {
         goto fail;
     }
     return 0;
@@ -3403,22 +3403,22 @@ s32 func_00003AA8(SceNetDhcpCtx *dc) {
     u16 udpsum;
     s8 *opt;
 
-    ipsum = ((SceNetDhcpIpHdr *)rx->ip)->sum;
-    ((SceNetDhcpIpHdr *)rx->ip)->sum = 0;
+    ipsum = rx->ip->sum;
+    rx->ip->sum = 0;
     udpsum = rx->udp->sum;
     rx->udp->sum = 0;
     ph.zero = 0;
     ph.proto = 17;
-    ph.src = ((SceNetDhcpIpHdr *)rx->ip)->src;
-    ph.dst = ((SceNetDhcpIpHdr *)rx->ip)->dst;
+    ph.src = rx->ip->src;
+    ph.dst = rx->ip->dst;
     ph.len = rx->udp->len;
-    if ((u16)__builtin_allegrex_wsbh(((SceNetDhcpIpHdr *)rx->ip)->len) < 0x10C) {
+    if ((u16)__builtin_allegrex_wsbh(rx->ip->len) < 0x10C) {
         goto fail;
     }
     if ((u16)__builtin_allegrex_wsbh(rx->udp->len) < 0xF8) {
         goto fail;
     }
-    if (ipsum != func_00005E90((u16 *)rx->ip, (rx->ip[0] & 0xF) * 2)) {
+    if (ipsum != func_00005E90((u16 *)rx->ip, (((u8 *)rx->ip)[0] & 0xF) * 2)) {
         goto fail;
     }
     if (rx->udp->sum != 0) {
@@ -3426,13 +3426,13 @@ s32 func_00003AA8(SceNetDhcpCtx *dc) {
             goto fail;
         }
     }
-    if (rx->bootp[0] != 2) {
+    if (rx->bootp->op != 2) {
         goto fail;
     }
-    if (*(u32 *)(rx->bootp + 4) != *(u32 *)(tx->bootp + 4)) {
+    if (rx->bootp->xid != tx->bootp->xid) {
         goto fail;
     }
-    if (sceNetMemcmp(rx->bootp + 0xEC, D_00010ADC, 4) != 0) {
+    if (sceNetMemcmp(rx->bootp->options, D_00010ADC, 4) != 0) {
         goto fail;
     }
     opt = func_00006FC8(rx->bootp, (u16)__builtin_allegrex_wsbh(rx->udp->len) - 8, 53);

@@ -3054,16 +3054,16 @@ INCLUDE_ASM("nonmatchings/netfront_08A04C", func_000B1F08);
 
 INCLUDE_ASM("nonmatchings/netfront_08A04C", func_000B209C);
 
-s32 func_000B20DC(void *arg0) {
-    return ((NfFrameSlotData *)((NfViewObj *)((*((NfFrameState *)((NfViewObj *)arg0)->unk4D0)->unk1C * 0xC) + arg0))->unkA8)->unk08;
+s32 func_000B20DC(NfViewObj *arg0) {
+    return ((NfFrameSlotData *)((NfViewObj *)((*((NfFrameState *)arg0->unk4D0)->unk1C * 0xC) + ((u8 *)arg0)))->unkA8)->unk08;
 }
 
 s32 func_000B2104(struct Unk_func_000B2104_0 *arg0) {
     return arg0->unk4D0->unk1C + 0x1C;
 }
 
-s32 func_000B2114(void *arg0) {
-    return ((NfFrameSlotData *)((NfViewObj *)((*((NfFrameState *)((NfViewObj *)arg0)->unk4D0)->unk1C * 0xC) + arg0))->unkA8)->unk0C;
+s32 func_000B2114(NfViewObj *arg0) {
+    return ((NfFrameSlotData *)((NfViewObj *)((*((NfFrameState *)arg0->unk4D0)->unk1C * 0xC) + ((u8 *)arg0)))->unkA8)->unk0C;
 }
 
 INCLUDE_ASM("nonmatchings/netfront_08A04C", func_000B213C);
@@ -3253,16 +3253,16 @@ INCLUDE_ASM("nonmatchings/netfront_08A04C", func_000B7898);
 
 INCLUDE_ASM("nonmatchings/netfront_08A04C", func_000B79B4);
 
-s32 func_000B79F4(void *arg0) {
-    return ((NfFrameSlotData *)((NfViewObj *)((((NfFrameState *)((NfViewObj *)arg0)->unk4D0)->unk30->unk64 * 0xC) + arg0))->unkA8)->unk08;
+s32 func_000B79F4(NfViewObj *arg0) {
+    return ((NfFrameSlotData *)((NfViewObj *)((((NfFrameState *)arg0->unk4D0)->unk30->unk64 * 0xC) + ((u8 *)arg0)))->unkA8)->unk08;
 }
 
 s32 func_000B7A1C(struct Unk_func_000B7A1C_0 *arg0) {
     return arg0->unk4D0->unk30;
 }
 
-s32 func_000B7A28(void *arg0) {
-    return ((NfFrameSlotData *)((NfViewObj *)((((NfFrameState *)((NfViewObj *)arg0)->unk4D0)->unk30->unk64 * 0xC) + arg0))->unkA8)->unk0C;
+s32 func_000B7A28(NfViewObj *arg0) {
+    return ((NfFrameSlotData *)((NfViewObj *)((((NfFrameState *)arg0->unk4D0)->unk30->unk64 * 0xC) + ((u8 *)arg0)))->unkA8)->unk0C;
 }
 
 s32 func_000B7A50(struct Unk_func_000227B0_0 *arg0) {
@@ -3414,16 +3414,16 @@ INCLUDE_ASM("nonmatchings/netfront_08A04C", func_000BB6A0);
 
 INCLUDE_ASM("nonmatchings/netfront_08A04C", func_000BB7CC);
 
-s32 func_000BB80C(void *arg0) {
-    return ((NfWwwObj *)((void *)((NfWwwObj *)(((*(s32 *)((NfWwwObj *)(((NfWwwObj *)(arg0))->unk4D0))->unk0C * 0xC) + arg0)))->unkA8))->unk08;
+s32 func_000BB80C(NfWwwObj *arg0) {
+    return ((NfWwwObj *)((void *)((NfWwwObj *)(((*(s32 *)((NfWwwObj *)(arg0->unk4D0))->unk0C * 0xC) + ((u8 *)arg0))))->unkA8))->unk08;
 }
 
 s32 func_000BB834(struct Unk_func_000BB834_0 *arg0) {
     return arg0->unk4D0->unkC + 0x1C;
 }
 
-s32 func_000BB844(void *arg0) {
-    return ((NfWwwObj *)((void *)((NfWwwObj *)(((*(s32 *)((NfWwwObj *)(((NfWwwObj *)(arg0))->unk4D0))->unk0C * 0xC) + arg0)))->unkA8))->unk0C;
+s32 func_000BB844(NfWwwObj *arg0) {
+    return ((NfWwwObj *)((void *)((NfWwwObj *)(((*(s32 *)((NfWwwObj *)(arg0->unk4D0))->unk0C * 0xC) + ((u8 *)arg0))))->unkA8))->unk0C;
 }
 
 INCLUDE_ASM("nonmatchings/netfront_08A04C", func_000BB86C);

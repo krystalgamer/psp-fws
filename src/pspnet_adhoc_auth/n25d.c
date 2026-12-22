@@ -1157,7 +1157,7 @@ s32 func_000034C0(void **arg0) {
     return 0;
 }
 
-s32 func_00003514(void *arg0) {
+s32 func_00003514(AuthAlarmArg *arg0) {
     s32 temp_a3;
     void *var_v1;
 
@@ -1187,7 +1187,7 @@ s32 func_0000356C(void *arg0) {
     return 0;
 }
 
-s32 func_000035C4(void *arg0) {
+s32 func_000035C4(AuthAlarmArg *arg0) {
     s32 temp_a3;
     void *var_v1;
 
@@ -1202,7 +1202,7 @@ s32 func_000035C4(void *arg0) {
     return 0;
 }
 
-s32 func_0000361C(void *arg0) {
+s32 func_0000361C(AuthAlarmArg *arg0) {
     s32 temp_a3;
     void *var_v1;
 

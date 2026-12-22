@@ -1003,7 +1003,7 @@ extern "C" void func_00000F88(paf::PhWidget *w) {
     paf::PhXmList *l = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
     void *t = o->unk20;
     o->unk38 = l;
-    func_0000F38C(t, ((paf::PhXmList *)l)->unk334);
+    func_0000F38C(t, l->unk334);
     o->unk38->SetItemType(7, 0xFFFF);
     o->unk38->SetItemNum(0);
     paf::PhXmList *y = o->unk38;
@@ -2650,7 +2650,7 @@ s32 func_00002248(void *self, s32 a, s32 b) {
     }
     paf::PhXmList *l = o->unk38;
     Class_00025348 *t = (Class_00025348 *) o->unk20;
-    func_00004318(o, func_00016C7C(t, ((paf::PhXmList *)l)->itemCount != 0 ? ((paf::PhXmList *)l)->curIndex : -1));
+    func_00004318(o, func_00016C7C(t, l->itemCount != 0 ? l->curIndex : -1));
     paf::PhWidget *page = (paf::PhWidget *) o->unk1C->GetView()->PageRoot((const char *) &D_00024494);
     if (page != 0) {
         page->KillTimerCB(0xCA);

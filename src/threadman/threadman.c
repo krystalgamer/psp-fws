@@ -514,7 +514,7 @@ s32 func_00000524(SceSysmemUidCB *cb) {
     return sceKernelCallUIDObjFunction(cb, 0x85FE2B4C);
 }
 
-s32 func_00000544(void *arg0, void *arg1) {
+s32 func_00000544(SceSysmemUidCB *arg0, void * arg1) {
     SceWaitQ *wq;
     SceThreadQueue *q;
 
@@ -526,12 +526,12 @@ s32 func_00000544(void *arg0, void *arg1) {
     wq->attr = 0;
     wq->waitQueue.next = (SceThread *)q;
     q->prev = (SceThread *)q;
-    return ((SceSysmemUidCB *)arg0)->uid;
+    return arg0->uid;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-s32 func_00000544(void *arg0, void *arg1) {
+s32 func_00000544(SceSysmemUidCB *arg0, void * arg1) {
     SceWaitQ *wq;
     SceThreadQueue *q;
 
@@ -543,7 +543,7 @@ s32 func_00000544(void *arg0, void *arg1) {
     wq->attr = 0;
     wq->waitQueue.next = (SceThread *)q;
     q->prev = (SceThread *)q;
-    return ((SceSysmemUidCB *)arg0)->uid;
+    return arg0->uid;
 }
 
 INCLUDE_ASM("nonmatchings/threadman", func_00000868);
@@ -2172,9 +2172,9 @@ INCLUDE_ASM("nonmatchings/threadman", func_00002574);
 #endif
 
 #if FW_VERSION < 282
-s32 func_00002394(void *arg0) {
+s32 func_00002394(SceSysmemUidCB *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return ((SceSysmemUidCB *)arg0)->uid;
+    return arg0->uid;
 }
 #else
 INCLUDE_RODATA("nonmatchings/threadman", D_0001644C);
@@ -2250,9 +2250,9 @@ s32 func_00002644(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcId, void *ap
     return 0;
 }
 #else
-s32 func_000024D4(void *arg0) {
+s32 func_000024D4(SceSysmemUidCB *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return ((SceSysmemUidCB *)arg0)->uid;
+    return arg0->uid;
 }
 #endif
 
@@ -2873,11 +2873,11 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelDelaySysClockThread);
 INCLUDE_ASM("nonmatchings/threadman", sceKernelDelaySysClockThreadCB);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_00003C3C(void *arg0) {
+void func_00003C3C(SceThread *arg0) {
     s32 temp_v0;
 
     temp_v0 = sceKernelCpuSuspendIntr();
-    ((SceThread *)arg0)->unk38 = 0;
+    arg0->unk38 = 0;
     if (func_00000268((s32) arg0) > 0) {
         D_00015E0C = 0;
     }
@@ -3493,9 +3493,9 @@ s32 func_00004A80(void) {
 #endif
 
 #if FW_VERSION < 282
-s32 func_000047B8(void *arg0) {
+s32 func_000047B8(SceSysmemUidCB *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return ((SceSysmemUidCB *)arg0)->uid;
+    return arg0->uid;
 }
 
 s32 func_000047E0(void) {
@@ -4114,9 +4114,9 @@ s32 func_00005C44(void) {
 #endif
 
 #if FW_VERSION < 282
-s32 func_0000598C(void *arg0) {
+s32 func_0000598C(SceSysmemUidCB *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return ((SceSysmemUidCB *)arg0)->uid;
+    return arg0->uid;
 }
 
 s32 func_000059B4(void) {
@@ -4148,9 +4148,9 @@ INCLUDE_RODATA("nonmatchings/threadman", D_000166B4);
 
 INCLUDE_ASM("nonmatchings/threadman", func_00006C24);
 
-s32 func_00006C68(void *arg0) {
+s32 func_00006C68(SceSysmemUidCB *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return ((SceSysmemUidCB *)arg0)->uid;
+    return arg0->uid;
 }
 
 s32 func_00006C90(void) {
@@ -4554,9 +4554,9 @@ INCLUDE_ASM("nonmatchings/threadman", mbxAddMessage);
 #endif
 
 #if FW_VERSION < 282
-s32 func_00006878(void *arg0) {
+s32 func_00006878(SceSysmemUidCB *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return ((SceSysmemUidCB *)arg0)->uid;
+    return arg0->uid;
 }
 
 s32 func_000068A0(void) {
@@ -4967,9 +4967,9 @@ s32 func_00008A44(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-s32 func_000087C0(void *arg0) {
+s32 func_000087C0(SceSysmemUidCB *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return ((SceSysmemUidCB *)arg0)->uid;
+    return arg0->uid;
 }
 
 s32 func_000087E8(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcId, void *ap) {
@@ -5392,9 +5392,9 @@ s32 func_00009AEC(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-s32 func_00009874(void *arg0) {
+s32 func_00009874(SceSysmemUidCB *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return ((SceSysmemUidCB *)arg0)->uid;
+    return arg0->uid;
 }
 
 s32 func_0000989C(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcId, void *ap) {
@@ -6058,9 +6058,9 @@ s32 func_0000AB0C(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-s32 func_0000A8A8(void *arg0) {
+s32 func_0000A8A8(SceSysmemUidCB *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return ((SceSysmemUidCB *)arg0)->uid;
+    return arg0->uid;
 }
 
 s32 func_0000A8D0(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcId, void *ap) {
@@ -7394,9 +7394,9 @@ INCLUDE_ASM("nonmatchings/threadman", setAlarm);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-s32 func_0000DDDC(void *arg0) {
+s32 func_0000DDDC(SceSysmemUidCB *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return ((SceSysmemUidCB *)arg0)->uid;
+    return arg0->uid;
 }
 
 s32 func_0000DE04(void) {
@@ -7404,9 +7404,9 @@ s32 func_0000DE04(void) {
     return 0;
 }
 
-s32 func_0000DE24(void *arg0) {
+s32 func_0000DE24(SceSysmemUidCB *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return ((SceSysmemUidCB *)arg0)->uid;
+    return arg0->uid;
 }
 
 s32 func_0000DE4C(void) {
@@ -7414,9 +7414,9 @@ s32 func_0000DE4C(void) {
     return 0;
 }
 
-s32 func_0000DE6C(void *arg0) {
+s32 func_0000DE6C(SceSysmemUidCB *arg0) {
     sceKernelCallUIDObjCommonFunction();
-    return ((SceSysmemUidCB *)arg0)->uid;
+    return arg0->uid;
 }
 
 s32 func_0000DE94(void) {
@@ -7434,7 +7434,7 @@ INCLUDE_ASM("nonmatchings/threadman", func_0000E674);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_0000E674(void *arg0, void *arg1) {
+s32 func_0000E674(SceSysmemUidCB *arg0, void * arg1) {
     void *temp_v1;
 
     sceKernelCallUIDObjCommonFunction();
@@ -7442,12 +7442,12 @@ s32 func_0000E674(void *arg0, void *arg1) {
     t->unk10 = 0;
     t->prev = t;
     t->next = t;
-    return ((SceSysmemUidCB *)arg0)->uid;
+    return arg0->uid;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-s32 func_0000E674(void *arg0, void *arg1) {
+s32 func_0000E674(SceSysmemUidCB *arg0, void * arg1) {
     void *temp_a0;
 
     sceKernelCallUIDObjCommonFunction();
@@ -7455,7 +7455,7 @@ s32 func_0000E674(void *arg0, void *arg1) {
     t->unk10 = 0;
     t->prev = t;
     t->next = t;
-    return ((SceSysmemUidCB *)arg0)->uid;
+    return arg0->uid;
 }
 #endif
 

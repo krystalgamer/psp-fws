@@ -1135,15 +1135,15 @@ s32 func_000032A4(SceMSstorDev *dev) {
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_000032A4);
 #endif
 
-s32 func_000034CC(void *arg0, s32 arg1, s32 *arg2) {
+s32 func_000034CC(MsstorDev *arg0, s32 arg1, s32 * arg2) {
     s32 temp_a1;
     s32 var_a0;
 
     temp_a1 = arg1 & 0xFFFF;
     var_a0 = -1;
-    if (((((s32) ((((MsstorDev *)arg0)->b4404 << 8) | ((MsstorDev *)arg0)->b4405) >> 9) * 0x1F0) - 3) >= temp_a1) {
+    if (((((s32) ((arg0->b4404 << 8) | arg0->b4405) >> 9) * 0x1F0) - 3) >= temp_a1) {
         var_a0 = 0;
-        *arg2 = (s32) ((MsstorDev *)arg0)->tbl[temp_a1];
+        *arg2 = (s32) arg0->tbl[temp_a1];
     }
     return var_a0;
 }
