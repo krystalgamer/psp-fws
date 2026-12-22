@@ -1609,18 +1609,18 @@ INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_74F5437B);
 void sceVshCommonUtil_E8297686(void *arg0) {
     s32 temp_a0;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 8);
+    temp_a0 = ((CuRegHandle *)arg0)->catHandle;
     if (temp_a0 != 0) {
-        if (M2C_FIELD(arg0, u8 *, 0x10) != 0) {
+        if (((CuRegHandle *)arg0)->dirty != 0) {
             sceRegFlushCategory(temp_a0);
         }
-        sceRegCloseCategory(M2C_FIELD(arg0, s32 *, 8));
+        sceRegCloseCategory(((CuRegHandle *)arg0)->catHandle);
     }
-    if (M2C_FIELD(arg0, u8 *, 0) != 0) {
-        if (M2C_FIELD(arg0, u8 *, 0x10) != 0) {
-            sceRegFlushRegistry(M2C_FIELD(arg0, s32 *, 4));
+    if (((CuRegHandle *)arg0)->regOpen != 0) {
+        if (((CuRegHandle *)arg0)->dirty != 0) {
+            sceRegFlushRegistry(((CuRegHandle *)arg0)->regOrFd);
         }
-        sceRegCloseRegistry(M2C_FIELD(arg0, s32 *, 4));
+        sceRegCloseRegistry(((CuRegHandle *)arg0)->regOrFd);
     }
 }
 
@@ -1692,12 +1692,12 @@ void func_00001550(struct Unk_sceVshCommonUtil_98E57F6D_0 *arg0) {
         }
         sceRegCloseCategory(arg0->unk4);
     }
-    temp_a0_2 = M2C_FIELD(arg0, s32 *, 0);
+    temp_a0_2 = ((CuRegHandle *)arg0)->regHandle;
     if (temp_a0_2 != 0) {
         if (arg0->padC[0] != 0) {
             sceRegFlushRegistry(temp_a0_2);
         }
-        sceRegCloseRegistry(M2C_FIELD(arg0, s32 *, 0));
+        sceRegCloseRegistry(((CuRegHandle *)arg0)->regHandle);
     }
 }
 #endif
@@ -1738,12 +1738,12 @@ void sceVshCommonUtil_98E57F6D(struct Unk_sceVshCommonUtil_98E57F6D_0 *arg0) {
         }
         sceRegCloseCategory(arg0->unk4);
     }
-    temp_a0_2 = M2C_FIELD(arg0, s32 *, 0);
+    temp_a0_2 = ((CuRegHandle *)arg0)->regHandle;
     if (temp_a0_2 != 0) {
         if (arg0->padC[0] != 0) {
             sceRegFlushRegistry(temp_a0_2);
         }
-        sceRegCloseRegistry(M2C_FIELD(arg0, s32 *, 0));
+        sceRegCloseRegistry(((CuRegHandle *)arg0)->regHandle);
     }
 }
 #endif
@@ -1928,14 +1928,14 @@ INCLUDE_ASM("nonmatchings/common_util", func_00001CEC);
 void func_00001D88(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
+    temp_v0 = ((CuRegHandle *)arg0)->catHandle;
     if (temp_v0 == 0) {
 
     } else {
         sceSystemFileFree(temp_v0);
     }
-    if (M2C_FIELD(arg0, s32 *, 4) >= 0) {
-        sceIoClose(M2C_FIELD(arg0, s32 *, 4));
+    if (((CuRegHandle *)arg0)->regOrFd >= 0) {
+        sceIoClose(((CuRegHandle *)arg0)->regOrFd);
     }
 }
 #endif
@@ -1948,14 +1948,14 @@ INCLUDE_ASM("nonmatchings/common_util", func_00001D88);
 void func_00001DD8(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
+    temp_v0 = ((CuRegHandle *)arg0)->catHandle;
     if (temp_v0 == 0) {
 
     } else {
         sceSystemFileFree(temp_v0);
     }
-    if (M2C_FIELD(arg0, s32 *, 4) >= 0) {
-        sceIoClose(M2C_FIELD(arg0, s32 *, 4));
+    if (((CuRegHandle *)arg0)->regOrFd >= 0) {
+        sceIoClose(((CuRegHandle *)arg0)->regOrFd);
     }
 }
 
@@ -2072,16 +2072,16 @@ void func_00001140(void *arg0) {
     s32 var_v1;
     void *var_v0;
 
-    M2C_FIELD(arg0, s32 *, 0) = 0;
+    ((CuRegHandle *)arg0)->regHandle = 0;
     var_v0 = arg0;
     var_v1 = 0x1F;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s8 *, 0x10C) = 0;
+    ((CuRegHandle *)arg0)->regOrFd = 0;
+    ((CuRegHandle *)arg0)->catHandle = 0;
+    ((CuRegHandle *)arg0)->unk10C = 0;
     do {
         var_v1 -= 1;
-        M2C_FIELD(var_v0, s32 *, 0xC) = 0;
-        M2C_FIELD(var_v0, s32 *, 0x8C) = 0;
+        ((CuRegHandle *)var_v0)->unkC = 0;
+        ((CuRegHandle *)var_v0)->unk8C = 0;
         var_v0 += 4;
     } while (var_v1 >= 0);
 }
@@ -2092,16 +2092,16 @@ void sceVshCommonUtil_E85C45FF(void *arg0) {
     s32 var_v1;
     void *var_v0;
 
-    M2C_FIELD(arg0, s32 *, 0) = 0;
+    ((CuRegHandle *)arg0)->regHandle = 0;
     var_v0 = arg0;
     var_v1 = 0x1F;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s8 *, 0x10C) = 0;
+    ((CuRegHandle *)arg0)->regOrFd = 0;
+    ((CuRegHandle *)arg0)->catHandle = 0;
+    ((CuRegHandle *)arg0)->unk10C = 0;
     do {
         var_v1 -= 1;
-        M2C_FIELD(var_v0, s32 *, 0xC) = 0;
-        M2C_FIELD(var_v0, s32 *, 0x8C) = 0;
+        ((CuRegHandle *)var_v0)->unkC = 0;
+        ((CuRegHandle *)var_v0)->unk8C = 0;
         var_v0 += 4;
     } while (var_v1 >= 0);
 }
@@ -2112,16 +2112,16 @@ void sceVshCommonUtil_B9B916C5(void *arg0) {
     s32 var_v1;
     void *var_v0;
 
-    M2C_FIELD(arg0, s32 *, 0) = 0;
+    ((CuRegHandle *)arg0)->regHandle = 0;
     var_v0 = arg0;
     var_v1 = 0x1F;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s8 *, 0x10C) = 0;
+    ((CuRegHandle *)arg0)->regOrFd = 0;
+    ((CuRegHandle *)arg0)->catHandle = 0;
+    ((CuRegHandle *)arg0)->unk10C = 0;
     do {
         var_v1 -= 1;
-        M2C_FIELD(var_v0, s32 *, 0xC) = 0;
-        M2C_FIELD(var_v0, s32 *, 0x8C) = 0;
+        ((CuRegHandle *)var_v0)->unkC = 0;
+        ((CuRegHandle *)var_v0)->unk8C = 0;
         var_v0 += 4;
     } while (var_v1 >= 0);
 }
@@ -2206,14 +2206,14 @@ INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_9E7D761E);
 void func_000024A0(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
+    temp_v0 = ((CuRegHandle *)arg0)->catHandle;
     if (temp_v0 == 0) {
 
     } else {
         sceSystemFileFree(temp_v0);
     }
-    if (M2C_FIELD(arg0, s32 *, 4) >= 0) {
-        sceIoClose(M2C_FIELD(arg0, s32 *, 4));
+    if (((CuRegHandle *)arg0)->regOrFd >= 0) {
+        sceIoClose(((CuRegHandle *)arg0)->regOrFd);
     }
 }
 #endif
@@ -2222,14 +2222,14 @@ void func_000024A0(void *arg0) {
 void func_00001B24(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
+    temp_v0 = ((CuRegHandle *)arg0)->catHandle;
     if (temp_v0 == 0) {
 
     } else if (sceSystemFileFree(temp_v0) != 0) {
         sce_paf_private_printf(D_0000ADD8);
     }
-    if (M2C_FIELD(arg0, s32 *, 4) >= 0) {
-        sceIoClose(M2C_FIELD(arg0, s32 *, 4));
+    if (((CuRegHandle *)arg0)->regOrFd >= 0) {
+        sceIoClose(((CuRegHandle *)arg0)->regOrFd);
     }
 }
 #endif
@@ -2238,14 +2238,14 @@ void func_00001B24(void *arg0) {
 void sceVshCommonUtil_0F553311(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
+    temp_v0 = ((CuRegHandle *)arg0)->catHandle;
     if (temp_v0 == 0) {
 
     } else {
         sceSystemFileFree(temp_v0);
     }
-    if (M2C_FIELD(arg0, s32 *, 4) >= 0) {
-        sceIoClose(M2C_FIELD(arg0, s32 *, 4));
+    if (((CuRegHandle *)arg0)->regOrFd >= 0) {
+        sceIoClose(((CuRegHandle *)arg0)->regOrFd);
     }
 }
 #endif
@@ -2254,14 +2254,14 @@ void sceVshCommonUtil_0F553311(void *arg0) {
 void sceVshCommonUtil_0F553311(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
+    temp_v0 = ((CuRegHandle *)arg0)->catHandle;
     if (temp_v0 == 0) {
 
     } else if (sceSystemFileFree(temp_v0) != 0) {
         sce_paf_private_printf(D_0000ADD8);
     }
-    if (M2C_FIELD(arg0, s32 *, 4) >= 0) {
-        sceIoClose(M2C_FIELD(arg0, s32 *, 4));
+    if (((CuRegHandle *)arg0)->regOrFd >= 0) {
+        sceIoClose(((CuRegHandle *)arg0)->regOrFd);
     }
 }
 #endif

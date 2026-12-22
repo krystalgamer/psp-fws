@@ -203,8 +203,8 @@ void func_00002A60(paf::PhWidget *w, GameTimerCb cb, void *arg)
 }
 
 void func_00002A98(s32 arg0, void *arg1) {
-    if (M2C_FIELD(arg1, u16 *, 4) == 0x401) {
-        if (M2C_FIELD(arg1, s32 *, 0xC) == 0) {
+    if (((GpEvent *)arg1)->code == 0x401) {
+        if (((GpEvent *)arg1)->param == 0) {
             func_00002A60((paf::PhWidget *) arg0, func_00002918, 0);
         }
     }

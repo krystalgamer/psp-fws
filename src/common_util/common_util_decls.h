@@ -4,6 +4,22 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct CuRegHandle {
+    union {
+        s32 regHandle;
+        u8 regOpen;
+    };
+    s32 regOrFd;
+    s32 catHandle;
+    s32 unkC;
+    u8 dirty;
+    u8 pad11[0x7B];
+    s32 unk8C;
+    u8 pad90[0x7C];
+    s8 unk10C;
+} CuRegHandle;
+
+
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"

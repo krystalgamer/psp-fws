@@ -1800,11 +1800,11 @@ void *func_00006664(void **arg0) {
     var_a0 = *arg0;
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = M2C_FIELD(var_a0, void **, 4);
+        temp_v0 = ((GpRbNode *)var_a0)->left;
         if (temp_v0 != NULL) {
             var_v1 = temp_v0;
             do {
-                temp_v0_2 = M2C_FIELD(var_v1, void **, 4);
+                temp_v0_2 = ((GpRbNode *)var_v1)->left;
                 var_a0 = var_v1;
                 var_v1 = temp_v0_2;
             } while (temp_v0_2 != NULL);
@@ -1832,7 +1832,7 @@ void func_0000670C(void) {
     if (temp_v0 != 0) {
         temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
-            M2C_FIELD(temp_v0_2, M2C_UNK (**)(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK), 0xC)(0, &func_0000669C, 0, 0);
+            ((GpIface *)temp_v0_2)->op0C(0, &func_0000669C, 0, 0);
         }
     }
     InputDevice_PspPad_Unlock();
@@ -1848,7 +1848,7 @@ void func_0000670C(void) {
     if (temp_v0 != 0) {
         temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
-            M2C_FIELD(temp_v0_2, M2C_UNK (**)(M2C_UNK, M2C_UNK *, M2C_UNK), 0xC)(0, &func_0000669C, 0);
+            ((GpIface *)temp_v0_2)->op0C(0, &func_0000669C, 0);
         }
     }
     InputDevice_PspPad_Unlock();
@@ -1928,7 +1928,7 @@ void func_00006BF4(void) {
     if (temp_v0 != 0) {
         temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
-            M2C_FIELD(temp_v0_2, M2C_UNK (**)(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK), 0xC)(0, &func_00006B7C, 0, 0);
+            ((GpIface *)temp_v0_2)->op0C(0, &func_00006B7C, 0, 0);
         }
     }
     InputDevice_PspPad_Unlock();
@@ -1944,7 +1944,7 @@ void func_00006BF4(void) {
     if (temp_v0 != 0) {
         temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
-            M2C_FIELD(temp_v0_2, M2C_UNK (**)(M2C_UNK, M2C_UNK *, M2C_UNK), 0xC)(0, &func_00006B7C, 0);
+            ((GpIface *)temp_v0_2)->op0C(0, &func_00006B7C, 0);
         }
     }
     InputDevice_PspPad_Unlock();
@@ -2128,11 +2128,11 @@ void *func_00005E88(void **arg0) {
     var_a0 = *arg0;
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = M2C_FIELD(var_a0, void **, 4);
+        temp_v0 = ((GpRbNode *)var_a0)->left;
         if (temp_v0 != NULL) {
             var_v1 = temp_v0;
             do {
-                temp_v0_2 = M2C_FIELD(var_v1, void **, 4);
+                temp_v0_2 = ((GpRbNode *)var_v1)->left;
                 var_a0 = var_v1;
                 var_v1 = temp_v0_2;
             } while (temp_v0_2 != NULL);
@@ -2262,7 +2262,7 @@ void func_00006030(s32 arg0) {
 
     temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *), 4)(&func_00006F0C);
+        ((GpIface *)temp_v0)->op04(&func_00006F0C);
     }
 }
 #endif
@@ -2274,7 +2274,7 @@ void func_00006030(s32 arg0) {
     D_00012AC8 = arg0;
     temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *), 4)((M2C_UNK *)&func_00005F40);
+        ((GpIface *)temp_v0)->op04((M2C_UNK *)&func_00005F40);
     }
 }
 #endif
@@ -2290,7 +2290,7 @@ void func_00006030(s32 arg0) {
     D_000116AC_v100 = arg0;
     temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *), 4)((M2C_UNK *)&func_00005F40);
+        ((GpIface *)temp_v0)->op04((M2C_UNK *)&func_00005F40);
     }
 }
 #endif
@@ -2313,9 +2313,9 @@ void func_0000610C(void) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 void func_0000612C(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((GpPageMgr *)arg0)->unk0 = 0;
+    ((GpPageMgr *)arg0)->view = 0;
+    ((GpPageMgr *)arg0)->unk8 = 0;
 }
 
 Arr_0000613C::~Arr_0000613C() {
@@ -2477,10 +2477,10 @@ void func_00007584(void **arg0) {
     void *var_v0;
 
     var_a0 = *arg0;
-    var_v0 = M2C_FIELD(var_a0, void **, 4);
+    var_v0 = ((GpRbNode *)var_a0)->left;
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = M2C_FIELD(var_v0, void **, 4);
+            temp_s0 = ((GpRbNode *)var_v0)->left;
             sce_paf_private_free2(var_v0);
             var_a0 = *arg0;
             var_v0 = temp_s0;
