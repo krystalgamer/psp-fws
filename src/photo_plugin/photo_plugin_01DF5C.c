@@ -121,8 +121,8 @@ Class_00025040::~Class_00025040() {
     child = NULL;
 }
 
-s32 func_0001FCBC(void *arg0) {
-    return ((PhotoVer150M8 *)arg0)->unk54;
+s32 func_0001FCBC(PhotoVer150M8 *arg0) {
+    return arg0->unk54;
 }
 
 s32 func_0001FCC4(void) {

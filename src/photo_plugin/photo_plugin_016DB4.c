@@ -173,10 +173,10 @@ PhMapVal::PhMapVal(s32 type, s32 count, const u8 *p, const u8 *base, u8 big) {
     data = buf;
 }
 
-void func_00017660(void *arg0) {
+void func_00017660(PhotoObj *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((PhotoObj *)arg0)->unk04;
+    temp_v0 = arg0->unk04;
     if (temp_v0 == 0) {
 
     } else {
@@ -184,10 +184,10 @@ void func_00017660(void *arg0) {
     }
 }
 
-void func_0002CA60(void *arg0) {
+void func_0002CA60(PhotoObj *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((PhotoObj *)arg0)->unk04;
+    temp_v0 = arg0->unk04;
     if (temp_v0 == 0) {
 
     } else {

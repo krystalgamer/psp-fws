@@ -421,8 +421,8 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00026158D0Ev);
 #endif
 
 #if FW_VERSION < 201
-s32 func_0001A420(void *arg0) {
-    return ((PhotoVer150M4 *)arg0)->unk24 == 2;
+s32 func_0001A420(PhotoVer150M4 *arg0) {
+    return arg0->unk24 == 2;
 }
 #endif
 
@@ -777,24 +777,24 @@ void func_0001AE90(s32 arg0) {
 #endif
 
 #if FW_VERSION == 103
-void func_0001AEAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_0001AEAC(s32 arg0, PhotoObj *arg1, s32 arg2, s32 arg3) {
     if (arg0 != 0) {
 
     } else {
         func_0001A814(arg1, arg2);
-        ((PhotoObj *)arg1)->unk24 = arg3;
+        arg1->unk24 = arg3;
         func_00018B64(arg1);
     }
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0001AEAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_0001AEAC(s32 arg0, PhotoObj *arg1, s32 arg2, s32 arg3) {
     if (arg0 != 0) {
 
     } else {
         func_0001A814(arg1, arg2);
-        ((PhotoObj *)arg1)->unk20 = arg3;
+        arg1->unk20 = arg3;
         func_0001AC08(arg1);
     }
 }
@@ -1119,8 +1119,8 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001CD50);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_0001CDD4(void *arg0) {
-    return ((PhotoVer150M12 *)arg0)->unk40;
+s32 func_0001CDD4(PhotoVer150M12 *arg0) {
+    return arg0->unk40;
 }
 #endif
 
@@ -1228,12 +1228,12 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001BA7C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_0001DC68(void *arg0) {
+s32 func_0001DC68(PhotoObj *arg0) {
     void *sp0;
     s32 temp_s0;
     void **temp_a1;
 
-    temp_a1 = (void **)((PhotoObj *)arg0)->unk4C;
+    temp_a1 = (void **)arg0->unk4C;
     ((M2C_UNK (*)(void *, void **))((PhotoVt *)(*temp_a1))->fn08)(&sp0, temp_a1);
     temp_s0 = func_0001A5EC((s32) arg0, (const char **) &sp0);
     ((Str_0000389C *) (&sp0))->~Str_0000389C();
@@ -1278,12 +1278,12 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00024E98);
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001BD2C);
 
-s32 func_0001C054(void *arg0) {
+s32 func_0001C054(PhotoVer103M4 *arg0) {
     void *sp0;
     s32 temp_s0;
     void **temp_a1;
 
-    temp_a1 = (void **)((PhotoVer103M4 *)arg0)->unk54;
+    temp_a1 = (void **)arg0->unk54;
     ((M2C_UNK (*)(void *, void **))((PhotoVt *)(*temp_a1))->fn08)(&sp0, temp_a1);
     temp_s0 = func_0001A5EC((s32) arg0, (const char **) &sp0);
     ((Str_0000389C *) (&sp0))->~Str_0000389C();
@@ -1463,12 +1463,12 @@ s32 func_0001E6F4(void) {
     return 2;
 }
 
-s32 func_0001E6FC(void *arg0) {
-    return ((PhotoVer150M12 *)arg0)->unk40 + ((PhotoVer150M12 *)arg0)->unk50;
+s32 func_0001E6FC(PhotoVer150M12 *arg0) {
+    return arg0->unk40 + arg0->unk50;
 }
 
-s32 func_0001E70C(void *arg0) {
-    return ((PhotoVer150M12 *)arg0)->unk50;
+s32 func_0001E70C(PhotoVer150M12 *arg0) {
+    return arg0->unk50;
 }
 
 void func_0001E714(void) {
@@ -1532,8 +1532,8 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001F038);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_0001E814(void *arg0) {
-    return ((PhotoObj *)arg0)->unk4C;
+s32 func_0001E814(PhotoObj *arg0) {
+    return arg0->unk4C;
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001E81C);
@@ -1782,8 +1782,8 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001FCBC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_0001FCBC(void *arg0) {
-    return ((PhotoVer150M8 *)arg0)->unk54;
+s32 func_0001FCBC(PhotoVer150M8 *arg0) {
+    return arg0->unk54;
 }
 #endif
 
@@ -1929,11 +1929,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00021564);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_000250D0D2Ev);
 
-void _ZN14Class_000250D0D1Ev(void *arg0) {
+void _ZN14Class_000250D0D1Ev(PhotoObj *arg0) {
     s32 temp_a1;
 
-    temp_a1 = ((PhotoObj *)arg0)->unk04;
-    ((PhotoObj *)arg0)->unk00 = (s32)(&D_000250D0);
+    temp_a1 = arg0->unk04;
+    arg0->unk00 = (s32)(&D_000250D0);
     if (temp_a1 == 0) {
 
     } else {
@@ -1941,11 +1941,11 @@ void _ZN14Class_000250D0D1Ev(void *arg0) {
     }
 }
 
-void _ZN14Class_000250D0D0Ev(void *arg0) {
+void _ZN14Class_000250D0D0Ev(PhotoObj *arg0) {
     s32 temp_v1;
 
-    temp_v1 = ((PhotoObj *)arg0)->unk04;
-    ((PhotoObj *)arg0)->unk00 = (s32)(&D_000250D0);
+    temp_v1 = arg0->unk04;
+    arg0->unk00 = (s32)(&D_000250D0);
     if (temp_v1 != 0) {
         operator delete[]((void *) (temp_v1));
     }
@@ -2308,11 +2308,11 @@ void func_0001ACB0(void *obj) {
     }
 }
 
-void func_00018C2C(void *arg0) {
+void func_00018C2C(PhotoObj *arg0) {
     void **temp_v0;
 
-    temp_v0 = (void **)((PhotoObj *)arg0)->unk08;
-    ((M2C_UNK (*)(void **, s32, s32))((PhotoVt *)(*temp_v0))->fn34)(temp_v0, ((PhotoObj *)arg0)->unk00, ((PhotoObj *)arg0)->unk04);
+    temp_v0 = (void **)arg0->unk08;
+    ((M2C_UNK (*)(void **, s32, s32))((PhotoVt *)(*temp_v0))->fn34)(temp_v0, arg0->unk00, arg0->unk04);
 }
 
 void func_00018C60(s32 flag, PhListenerRec *rec, s32 x, s32 mode) {
@@ -2383,12 +2383,12 @@ void func_0001AE90(s32 arg0) {
     func_0001A984(arg0);
 }
 
-void func_0001AEAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_0001AEAC(s32 arg0, PhotoObj *arg1, s32 arg2, s32 arg3) {
     if (arg0 != 0) {
 
     } else {
         func_0001A814(arg1, arg2);
-        ((PhotoObj *)arg1)->unk24 = arg3;
+        arg1->unk24 = arg3;
         func_00018B64(arg1);
     }
 }

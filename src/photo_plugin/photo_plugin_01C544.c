@@ -184,12 +184,12 @@ s32 func_0001E6F4(void) {
     return 2;
 }
 
-s32 func_0001E6FC(void *arg0) {
-    return ((PhotoVer150M12 *)arg0)->unk40 + ((PhotoVer150M12 *)arg0)->unk50;
+s32 func_0001E6FC(PhotoVer150M12 *arg0) {
+    return arg0->unk40 + arg0->unk50;
 }
 
-s32 func_0001E70C(void *arg0) {
-    return ((PhotoVer150M12 *)arg0)->unk50;
+s32 func_0001E70C(PhotoVer150M12 *arg0) {
+    return arg0->unk50;
 }
 
 void func_0001E714(void) {
