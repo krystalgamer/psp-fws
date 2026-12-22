@@ -848,6 +848,8 @@ public:
     s32 Wait();
     void Notify();
     ~Cond();
+    s32 *sema;
+    u32 evflag;
 };
 }
 namespace paf {
@@ -7449,7 +7451,6 @@ void _ZN11PSJSContextC1ERKS_(s32 **arg0, s32 **arg1);
 void _ZN11PSJSContextC1Ev(s32 *arg0);
 void _ZN11PSJSContextD1Ev(s32 **arg0);
 void _ZN14Class_0019D238D2Ev(void *arg0);
-void _ZN3paf4CondD1Ev(struct Unk_scePaf_1B043852_0 *arg0);
 #if FW_VERSION == 100
 #endif
 s32 _ZN3paf6ThreadD2Ev(s32);

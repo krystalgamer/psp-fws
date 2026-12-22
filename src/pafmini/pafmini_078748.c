@@ -9184,8 +9184,8 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", _ZN3paf4CondD1Ev);
 #endif
 
 #if FW_VERSION == 282
-void _ZN3paf4CondD1Ev(struct Unk_scePaf_1B043852_0 *arg0) {
-    sceKernelDeleteEventFlag(arg0->unk4);
+paf::Cond::~Cond() {
+    sceKernelDeleteEventFlag((s32) this->evflag);
 }
 #endif
 
