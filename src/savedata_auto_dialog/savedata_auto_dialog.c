@@ -4995,17 +4995,17 @@ void func_0000B554(SuList *l) {
 }
 
 void func_0000B590(void **arg0) {
-    void *temp_s0;
-    void *var_a0;
-    void *var_v0;
+    VListNode *temp_s0;
+    VListNode *var_a0;
+    VListNode *var_v0;
 
-    var_a0 = *arg0;
-    var_v0 = M2C_FIELD(var_a0, void **, 4);
+    var_a0 = (VListNode *)*arg0;
+    var_v0 = var_a0->next;
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = M2C_FIELD(var_v0, void **, 4);
+            temp_s0 = var_v0->next;
             sce_paf_private_free2(var_v0);
-            var_a0 = *arg0;
+            var_a0 = (VListNode *)*arg0;
             var_v0 = temp_s0;
         } while (temp_s0 != var_a0);
     }
@@ -5013,25 +5013,26 @@ void func_0000B590(void **arg0) {
 }
 
 void func_0000B5E8(void *arg0) {
-    M2C_UNK *temp_v0;
-    M2C_UNK *var_v1;
-    void *temp_s0;
-    void *var_v0;
+    VList *list = (VList *)arg0;
+    VListNode *temp_v0;
+    VListNode *var_v1;
+    VListNode *temp_s0;
+    VListNode *var_v0;
 
-    var_v1 = M2C_FIELD(arg0, M2C_UNK **, 0);
-    var_v0 = M2C_FIELD(var_v1, void **, 4);
+    var_v1 = list->head;
+    var_v0 = var_v1->next;
     if (var_v0 != var_v1) {
         do {
-            temp_s0 = M2C_FIELD(var_v0, void **, 4);
+            temp_s0 = var_v0->next;
             sce_paf_private_free2(var_v0);
-            var_v1 = M2C_FIELD(arg0, M2C_UNK **, 0);
+            var_v1 = list->head;
             var_v0 = temp_s0;
         } while (temp_s0 != var_v1);
     }
-    M2C_FIELD(var_v1, M2C_UNK **, 4) = var_v1;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0);
-    *temp_v0 = temp_v0;
+    var_v1->next = var_v1;
+    list->count = 0;
+    temp_v0 = list->head;
+    temp_v0->prev = temp_v0;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000B644);
@@ -5800,17 +5801,17 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00010E30);
 
 #if FW_VERSION == 102
 void func_0000FF94(void **arg0) {
-    void *temp_s0;
-    void *var_a0;
-    void *var_v0;
+    VListNode *temp_s0;
+    VListNode *var_a0;
+    VListNode *var_v0;
 
-    var_a0 = *arg0;
-    var_v0 = M2C_FIELD(var_a0, void **, 4);
+    var_a0 = (VListNode *)*arg0;
+    var_v0 = var_a0->next;
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = M2C_FIELD(var_v0, void **, 4);
+            temp_s0 = var_v0->next;
             sce_paf_private_free2(var_v0);
-            var_a0 = *arg0;
+            var_a0 = (VListNode *)*arg0;
             var_v0 = temp_s0;
         } while (temp_s0 != var_a0);
     }
@@ -5820,25 +5821,26 @@ void func_0000FF94(void **arg0) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_0000FFEC(void *arg0) {
-    M2C_UNK *temp_v0;
-    M2C_UNK *var_v1;
-    void *temp_s0;
-    void *var_v0;
+    VList *list = (VList *)arg0;
+    VListNode *temp_v0;
+    VListNode *var_v1;
+    VListNode *temp_s0;
+    VListNode *var_v0;
 
-    var_v1 = M2C_FIELD(arg0, M2C_UNK **, 0);
-    var_v0 = M2C_FIELD(var_v1, void **, 4);
+    var_v1 = list->head;
+    var_v0 = var_v1->next;
     if (var_v0 != var_v1) {
         do {
-            temp_s0 = M2C_FIELD(var_v0, void **, 4);
+            temp_s0 = var_v0->next;
             sce_paf_private_free2(var_v0);
-            var_v1 = M2C_FIELD(arg0, M2C_UNK **, 0);
+            var_v1 = list->head;
             var_v0 = temp_s0;
         } while (temp_s0 != var_v1);
     }
-    M2C_FIELD(var_v1, M2C_UNK **, 4) = var_v1;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0);
-    *temp_v0 = temp_v0;
+    var_v1->next = var_v1;
+    list->count = 0;
+    temp_v0 = list->head;
+    temp_v0->prev = temp_v0;
 }
 
 void ***func_00010048(void ***arg0, void *arg1, void **arg2) {

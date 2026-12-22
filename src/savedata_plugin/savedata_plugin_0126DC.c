@@ -304,17 +304,17 @@ VList::VList(const VAlloc &) : count(0) {
 }
 
 void func_00010BE0(void **arg0) {
-    void *temp_s0;
-    void *var_a0;
-    void *var_v0;
+    VListNode *temp_s0;
+    VListNode *var_a0;
+    VListNode *var_v0;
 
-    var_a0 = *arg0;
-    var_v0 = M2C_FIELD(var_a0, void **, 4);
+    var_a0 = (VListNode *)*arg0;
+    var_v0 = var_a0->next;
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = M2C_FIELD(var_v0, void **, 4);
+            temp_s0 = var_v0->next;
             sce_paf_private_free2(var_v0);
-            var_a0 = *arg0;
+            var_a0 = (VListNode *)*arg0;
             var_v0 = temp_s0;
         } while (temp_s0 != var_a0);
     }
