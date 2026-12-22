@@ -695,14 +695,14 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", _ZN14Class_000545F0D0Ev);
 #endif
 
 #if FW_VERSION >= 350
-void func_0002F820(s32 arg0) {
+void func_0002F820(VideoMainFlags *arg0) {
     func_00037354(arg0, 0);
-    ((VideoMainFlags *)arg0)->unk39 = 0;
+    arg0->unk39 = 0;
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-void func_0002F820(s32 arg0) {
+void func_0002F820(VideoMainFlags *arg0) {
     func_00037354(arg0, 0);
 }
 #endif

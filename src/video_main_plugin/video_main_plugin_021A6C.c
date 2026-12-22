@@ -22,12 +22,12 @@ void func_00021B3C(struct Unk_func_00021B3C_0 *arg0, s32 arg1) {
 }
 
 #if FW_VERSION == 271
-void func_00036AEC(s32 *arg0, void *arg1) {
+void func_00036AEC(s32 * arg0, VideoMainFlags *arg1) {
     s32 temp_v0;
 
-    temp_v0 = ((VideoMainFlags *)arg1)->unk00 << 8;
+    temp_v0 = arg1->unk00 << 8;
     *arg0 = temp_v0;
-    *arg0 = temp_v0 | ((VideoMainFlags *)arg1)->unk01;
+    *arg0 = temp_v0 | arg1->unk01;
 }
 #endif
 

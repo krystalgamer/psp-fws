@@ -6692,7 +6692,7 @@ s32 func_0001D800(void *arg0, s32 arg1);
 s32 func_0001D800(void *arg0);
 #endif
 s32 func_0001D820(void);
-void func_0001D894(void *arg0, void *arg1);
+void func_0001D894(paf::PhWidget *arg0, void * arg1);
 M2C_UNK func_0001D8E4(s32);
 void func_0001DB9C(void);
 s32 func_0001DBA4(s32 *arg0);

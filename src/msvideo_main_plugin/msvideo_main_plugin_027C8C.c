@@ -661,8 +661,8 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002CD00);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002CD40);
 
-s32 func_0002CD88(void *arg0) {
-    return ((MsVideoMainObj *)arg0)->unk0C != 0;
+s32 func_0002CD88(MsVideoMainObj *arg0) {
+    return arg0->unk0C != 0;
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002CD94);
@@ -671,16 +671,16 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002CE1C);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002CEF4);
 
-paf::SurfaceRCPtr<paf::Surface> func_0002CF88(void *arg1, const char *arg2) {
-    return ((paf::View *)((MsVideoMainObj *)arg1)->unk04)->GetTexture(arg2);
+paf::SurfaceRCPtr<paf::Surface> func_0002CF88(MsVideoMainObj *arg1, const char * arg2) {
+    return ((paf::View *)arg1->unk04)->GetTexture(arg2);
 }
 
-void func_0002CFB4(void *arg0, s32 arg1) {
-    ((MsVideoMainVt *)(void *)((MsVideoMainObj *)arg0)->unk08)->fn30(arg1);
+void func_0002CFB4(MsVideoMainObj *arg0, s32 arg1) {
+    ((MsVideoMainVt *)(void *)arg0->unk08)->fn30(arg1);
 }
 
-void func_0002CFD8(void *arg0, s32 arg1) {
-    ((MsVideoMainVt *)(void *)((MsVideoMainObj *)arg0)->unk08)->fn34(arg1);
+void func_0002CFD8(MsVideoMainObj *arg0, s32 arg1) {
+    ((MsVideoMainVt *)(void *)arg0->unk08)->fn34(arg1);
 }
 #endif
 

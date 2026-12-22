@@ -1778,7 +1778,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001D61C);
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001A074);
 
-void func_0001D894(void *arg0, void *arg1) {
+void func_0001D894(paf::PhWidget *arg0, void * arg1) {
     if (M2C_FIELD(arg1, s32 *, 0x1C) != 2) {
 
     } else {
@@ -1789,7 +1789,7 @@ void func_0001D894(void *arg0, void *arg1) {
             M2C_FIELD(arg0, u8 *, 0x1FE) = 1U;
             M2C_FIELD(arg0, s8 *, 0x1FF) = 1;
         }
-        ((paf::PhWidget *) (arg0))->paf::PhWidget::UpdateCameras();
+        arg0->paf::PhWidget::UpdateCameras();
     }
 }
 #endif

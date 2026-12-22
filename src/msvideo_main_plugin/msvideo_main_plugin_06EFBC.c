@@ -125,32 +125,32 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_06EFBC", func_0006FBA4);
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_06EFBC", func_0006FBE8);
 
 #if FW_VERSION < 310
-s32 func_0006ED7C(void *arg0) {
-    return func_00072314(((MsVideoMainObj *)arg0)->unkAC) == 1;
+s32 func_0006ED7C(MsVideoMainObj *arg0) {
+    return func_00072314(arg0->unkAC) == 1;
 }
 #endif
 
 #if FW_VERSION == 300
-s32 func_0006EDA0(void *arg0) {
-    return func_00072370((Unk_func_00072370_0 *)(void *)((MsVideoMainObj *)arg0)->unkAC) == 1;
+s32 func_0006EDA0(MsVideoMainObj *arg0) {
+    return func_00072370((Unk_func_00072370_0 *)(void *)arg0->unkAC) == 1;
 }
 #endif
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
-s32 func_0006EDA0(void *arg0) {
-    return func_00072370((struct Unk_func_00072370_0 *)(void *)((MsVideoMainObj *)arg0)->unkAC) == 1;
+s32 func_0006EDA0(MsVideoMainObj *arg0) {
+    return func_00072370((struct Unk_func_00072370_0 *)(void *)arg0->unkAC) == 1;
 }
 #endif
 
 #if FW_VERSION == 300
-s32 func_0006EDC4(void *arg0) {
-    return func_00072368((Unk_func_00072368_0 *)(void *)((MsVideoMainObj *)arg0)->unkAC) == 1;
+s32 func_0006EDC4(MsVideoMainObj *arg0) {
+    return func_00072368((Unk_func_00072368_0 *)(void *)arg0->unkAC) == 1;
 }
 #endif
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
-s32 func_0006EDC4(void *arg0) {
-    return func_00072368((struct Unk_func_00072368_0 *)(void *)((MsVideoMainObj *)arg0)->unkAC) == 1;
+s32 func_0006EDC4(MsVideoMainObj *arg0) {
+    return func_00072368((struct Unk_func_00072368_0 *)(void *)arg0->unkAC) == 1;
 }
 #endif
 
@@ -649,15 +649,15 @@ s32 func_0007391C(u32 arg0) {
 #endif
 
 #if FW_VERSION == 300
-s32 func_00072B80(void *arg0, u32 arg1) {
-    s32 cmp_tmp = (u32) ((MsVideoMainObj *)arg0)->unk40 < arg1;
+s32 func_00072B80(MsVideoMainObj *arg0, u32 arg1) {
+    s32 cmp_tmp = (u32) arg0->unk40 < arg1;
     return cmp_tmp == 0;
 }
 #endif
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
-s32 func_00072B80(void *arg0, u32 arg1) {
-    s32 cmp_tmp = (u32) ((MsVideoMainObj *)arg0)->unk40 < arg1;
+s32 func_00072B80(MsVideoMainObj *arg0, u32 arg1) {
+    s32 cmp_tmp = (u32) arg0->unk40 < arg1;
     return cmp_tmp == 0;
 }
 #endif

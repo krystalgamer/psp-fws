@@ -572,7 +572,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_100_63EB0Dtor", func_0001D61C);
 
 void func_0001870C(s32 a0, s32 *a1) { if (a1[7] == 2) { s32 o = D_0007E598; if (o) func_0001D8E4(o); } }
 
-void func_0001D894(void *arg0, void *arg1) {
+void func_0001D894(paf::PhWidget *arg0, void * arg1) {
     if (M2C_FIELD(arg1, s32 *, 0x1C) != 2) {
 
     } else {
@@ -583,7 +583,7 @@ void func_0001D894(void *arg0, void *arg1) {
             M2C_FIELD(arg0, u8 *, 0x1FE) = 1U;
             M2C_FIELD(arg0, s8 *, 0x1FF) = 1;
         }
-        ((paf::PhWidget *) (arg0))->paf::PhWidget::UpdateCameras();
+        arg0->paf::PhWidget::UpdateCameras();
     }
 }
 

@@ -190,13 +190,13 @@ INCLUDE_ASM("nonmatchings/video_main_plugin", func_00000BA4);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin", func_00000F4C);
 
-void func_00000F9C(s32 arg0) {
+void func_00000F9C(paf::PhHandler *arg0) {
     if (D_00057204 == 0) {
 
     } else {
         func_00037354(D_00057204, arg0);
     }
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80005, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_00005334), (void*) (0));
+    arg0->paf::PhHandler::SetCallBack(0x80005, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_00005334), (void*) (0));
 }
 
 void func_00000FFC(void) {
@@ -441,11 +441,11 @@ INCLUDE_ASM("nonmatchings/video_main_plugin", func_000016D8);
 #if FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/video_main_plugin", func_00001830);
 
-void func_00001A04(s32 arg0, void *arg1) {
+void func_00001A04(s32 arg0, VideoMainFlags *arg1) {
     u8 temp_a1;
 
     if (D_0005721C != NULL) {
-        temp_a1 = ((VideoMainFlags *)arg1)->unk08;
+        temp_a1 = arg1->unk08;
         switch (temp_a1) {                          /* irregular */
         case 4:
             ((VideoMainObj *)D_0005721C)->unk34 = (s32) (((VideoMainObj *)D_0005721C)->unk34 | 2);
@@ -751,8 +751,8 @@ void func_00000794(void) {
     func_00036908();
 }
 
-void func_00000BEC(void *arg0) {
-    ((VideoMainObj *)arg0)->unk24 = (s32) ((VideoMainObj *)arg0)->unk20;
+void func_00000BEC(VideoMainObj *arg0) {
+    arg0->unk24 = (s32) arg0->unk20;
     func_000375CC((s32) arg0);
 }
 
@@ -781,13 +781,13 @@ INCLUDE_ASM("nonmatchings/video_main_plugin", func_00000FD8);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin", func_00001380);
 
-void func_00000F9C(s32 arg0) {
+void func_00000F9C(paf::PhHandler *arg0) {
     if (D_00057204 == 0) {
 
     } else {
         func_00037354(D_00057204, arg0);
     }
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80005, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_0000566C), (void*) (0));
+    arg0->paf::PhHandler::SetCallBack(0x80005, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_0000566C), (void*) (0));
 }
 
 void func_00000FFC(void) {
@@ -798,8 +798,8 @@ void func_00000FFC(void) {
 
 INCLUDE_ASM("nonmatchings/video_main_plugin", func_00001034);
 
-s32 func_000014CC(void *arg0) {
-    return ((VideoMainObj *)arg0)->unk24;
+s32 func_000014CC(VideoMainObj *arg0) {
+    return arg0->unk24;
 }
 
 INCLUDE_ASM("nonmatchings/video_main_plugin", func_000014D4);
@@ -822,10 +822,10 @@ INCLUDE_ASM("nonmatchings/video_main_plugin", func_00001D44);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin", func_00001D6C);
 
-void func_00001DD4(void *arg0) {
+void func_00001DD4(VideoMainObj *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((VideoMainObj *)arg0)->unk24;
+    temp_v0 = arg0->unk24;
     if (temp_v0 == 0) {
 
     } else {
@@ -833,10 +833,10 @@ void func_00001DD4(void *arg0) {
     }
 }
 
-void func_00001E04(void *arg0) {
+void func_00001E04(VideoMainObj *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((VideoMainObj *)arg0)->unk24;
+    temp_v0 = arg0->unk24;
     if (temp_v0 == 0) {
 
     } else {
@@ -876,10 +876,10 @@ void func_00002070(void) {
     }
 }
 
-void func_000020B0(void *arg0) {
+void func_000020B0(VideoMainObj *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((VideoMainObj *)arg0)->unk2C;
+    temp_v0 = arg0->unk2C;
     if (temp_v0 == 0) {
 
     } else {
@@ -887,10 +887,10 @@ void func_000020B0(void *arg0) {
     }
 }
 
-void func_000020E0(void *arg0, s32 arg1, s32 arg2) {
+void func_000020E0(VideoMainObj *arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
 
-    temp_v0 = ((VideoMainObj *)arg0)->unk2C;
+    temp_v0 = arg0->unk2C;
     if (temp_v0 == 0) {
 
     } else {

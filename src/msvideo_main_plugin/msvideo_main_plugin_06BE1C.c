@@ -14,13 +14,13 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_06BE1C", func_0006C14C);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_06BE1C", func_0006C1B8);
 
-s32 func_0006C258(void *arg0) {
+s32 func_0006C258(MsVideoMainObj *arg0) {
     s32 var_v0;
 
-    var_v0 = ((MsVideoMainObj *)arg0)->unk220;
+    var_v0 = arg0->unk220;
     if (var_v0 == 0) {
-        func_0006FBE8(((MsVideoMainObj *)arg0)->unk44);
-        var_v0 = ((MsVideoMainObj *)arg0)->unk220;
+        func_0006FBE8(arg0->unk44);
+        var_v0 = arg0->unk220;
     }
     return var_v0;
 }

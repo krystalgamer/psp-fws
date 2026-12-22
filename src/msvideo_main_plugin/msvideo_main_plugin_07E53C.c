@@ -223,43 +223,43 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_07E53C", func_0007FE94);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_07E53C", func_0007FEFC);
 
-s32 func_0007FFE8(void *arg0, u32 arg1, s32 *arg2) {
+s32 func_0007FFE8(MsVideoMainObj *arg0, u32 arg1, s32 * arg2) {
     s32 var_a3;
 
     var_a3 = 0x500F;
     if (arg0 != NULL) {
         var_a3 = 0x5012;
-        if (arg1 < (u32) ((MsVideoMainObj *)arg0)->unk18) {
+        if (arg1 < (u32) arg0->unk18) {
             var_a3 = 0;
-            *arg2 = ((MsVideoMainObj *)((MsVideoMainObj *)((arg1 * 4) + arg0))->unk1C)->unk3C;
+            *arg2 = ((MsVideoMainObj *)((MsVideoMainObj *)((arg1 * 4) + ((u8 *)arg0)))->unk1C)->unk3C;
         }
     }
     return var_a3;
 }
 
-s32 func_00080020(void *arg0, u32 arg1, s32 *arg2) {
+s32 func_00080020(MsVideoMainObj *arg0, u32 arg1, s32 * arg2) {
     s32 var_a3;
 
     var_a3 = 0x500F;
     if (arg0 != NULL) {
         var_a3 = 0x5012;
-        if (arg1 < (u32) ((MsVideoMainObj *)arg0)->unk18) {
+        if (arg1 < (u32) arg0->unk18) {
             var_a3 = 0;
-            *arg2 = ((MsVideoMainObj *)((MsVideoMainObj *)((arg1 * 4) + arg0))->unk1C)->unk40;
+            *arg2 = ((MsVideoMainObj *)((MsVideoMainObj *)((arg1 * 4) + ((u8 *)arg0)))->unk1C)->unk40;
         }
     }
     return var_a3;
 }
 
-s32 func_00080058(void *arg0, u32 arg1, s32 *arg2) {
+s32 func_00080058(MsVideoMainObj *arg0, u32 arg1, s32 * arg2) {
     s32 var_a3;
 
     var_a3 = 0x500F;
     if (arg0 != NULL) {
         var_a3 = 0x5012;
-        if (arg1 < (u32) ((MsVideoMainObj *)arg0)->unk18) {
+        if (arg1 < (u32) arg0->unk18) {
             var_a3 = 0;
-            *arg2 = ((MsVideoMainObj *)((MsVideoMainObj *)((arg1 * 4) + arg0))->unk1C)->unk14;
+            *arg2 = ((MsVideoMainObj *)((MsVideoMainObj *)((arg1 * 4) + ((u8 *)arg0)))->unk1C)->unk14;
         }
     }
     return var_a3;

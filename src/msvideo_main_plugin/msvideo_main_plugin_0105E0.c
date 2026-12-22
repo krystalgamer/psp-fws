@@ -352,12 +352,12 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_0105E0", func_00013D7C);
 #if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_0105E0", func_00013DF8);
 #else
-s32 func_00013DF8(void *arg0, s32 arg1) {
+s32 func_00013DF8(MsVideoMainObj *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 6;
     if (arg1 != 0) {
-        var_v0 = func_0002CC00(arg1, ((((MsVideoMainObj *)arg0)->unk38 ^ 2) != 0) ? 0 : 2);
+        var_v0 = func_0002CC00(arg1, ((arg0->unk38 ^ 2) != 0) ? 0 : 2);
     }
     return var_v0;
 }
@@ -1643,11 +1643,11 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_0105E0", func_0001F68C);
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_0105E0", func_0001F720);
 
 #if FW_VERSION >= 310 && FW_VERSION < 352
-s32 func_0002145C(void *arg0, s32 arg1, s32 arg2) {
+s32 func_0002145C(MsVideoMainObj *arg0, s32 arg1, s32 arg2) {
     s32 var_v0;
 
     var_v0 = 0;
-    if (((MsVideoMainObj *)arg0)->unkCC != 0) {
+    if (arg0->unkCC != 0) {
 
     } else {
         var_v0 = func_0001E6AC((s32) arg0, arg1, arg2);
@@ -1657,11 +1657,11 @@ s32 func_0002145C(void *arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 352
-s32 func_00021618(void *arg0, s32 arg1, s32 arg2) {
+s32 func_00021618(MsVideoMainObj *arg0, s32 arg1, s32 arg2) {
     s32 var_v0;
 
     var_v0 = 0;
-    if (((MsVideoMainObj *)arg0)->unkCC != 0) {
+    if (arg0->unkCC != 0) {
 
     } else {
         var_v0 = func_0001E7D4((s32) arg0, arg1, arg2);
@@ -1671,11 +1671,11 @@ s32 func_00021618(void *arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION == 311
-s32 func_0002148C_v311(void *arg0, s32 arg1, s32 arg2) {
+s32 func_0002148C_v311(MsVideoMainObj *arg0, s32 arg1, s32 arg2) {
     s32 var_v0;
 
     var_v0 = 0;
-    if (((MsVideoMainObj *)arg0)->unkCC != 0) {
+    if (arg0->unkCC != 0) {
 
     } else {
         var_v0 = func_0001E7D4((s32) arg0, arg1, arg2);
@@ -1685,11 +1685,11 @@ s32 func_0002148C_v311(void *arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION == 310
-s32 func_0002148C_v310(void *arg0, s32 arg1, s32 arg2) {
+s32 func_0002148C_v310(MsVideoMainObj *arg0, s32 arg1, s32 arg2) {
     s32 var_v0;
 
     var_v0 = 0;
-    if (((MsVideoMainObj *)arg0)->unkCC != 0) {
+    if (arg0->unkCC != 0) {
 
     } else {
         var_v0 = func_0001E7D4((s32) arg0, arg1, arg2);

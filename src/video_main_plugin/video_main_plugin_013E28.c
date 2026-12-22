@@ -602,15 +602,15 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_013E28", func_0001C99C);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_013E28", func_0001CA4C);
 
-s32 func_0001CABC(void *arg0, s32 arg1) {
+s32 func_0001CABC(VideoMainObj *arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_v1;
 
     temp_v0 = func_00021F54(arg1);
     var_v1 = 0;
-    ((VideoMainObj *)arg0)->unk08 = temp_v0;
+    arg0->unk08 = temp_v0;
     if (temp_v0 == 0) {
-        var_v1 = ((VideoMainObj *)arg0)->unk04;
+        var_v1 = arg0->unk04;
     }
     return var_v1;
 }

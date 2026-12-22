@@ -2193,7 +2193,7 @@ void func_0000BD10(s32 a0, s32 *a1) {
     }
 }
 
-void func_0000BD50(void *arg0, void *arg1) {
+void func_0000BD50(paf::PhWidget *arg0, void * arg1) {
     if (M2C_FIELD(arg1, s32 *, 0x1C) != 2) {
 
     } else {
@@ -2204,7 +2204,7 @@ void func_0000BD50(void *arg0, void *arg1) {
             M2C_FIELD(arg0, u8 *, 0x1FE) = 1U;
             M2C_FIELD(arg0, s8 *, 0x1FF) = 1;
         }
-        ((paf::PhWidget *) (arg0))->paf::PhWidget::UpdateCameras();
+        arg0->paf::PhWidget::UpdateCameras();
     }
 }
 

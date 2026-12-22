@@ -535,10 +535,10 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_0004DEFC);
 #if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/video_plugin", func_00000580);
 
-void func_00000B48(s32 arg0) {
+void func_00000B48(paf::View *arg0) {
     void *temp_v0;
 
-    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
+    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         ((M2C_UNK (*)(M2C_UNK *, M2C_UNK))((VideoPluginVt *)(temp_v0))->fn04)(&func_00000BDC, 0);
         Job_Start(0, &func_00000D00, 0, -1, -1, func_00000D38);
@@ -867,14 +867,14 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00001068);
 #endif
 
 #if FW_VERSION < 250
-void func_00000F04(s32 arg0) {
+void func_00000F04(paf::PhHandler *arg0) {
     if (D_00045A3C == NULL) {
 
     } else {
         M2C_FIELD(D_00045A3C, s32 *, 0x14) = arg0;
         ((M2C_UNK (*)(void *))((VideoPluginVt *)(M2C_FIELD(D_00045A3C, void **, 0)))->fn08)(D_00045A3C);
     }
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_000045E0), (void*) (0));
+    arg0->paf::PhHandler::SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_000045E0), (void*) (0));
 }
 #endif
 
@@ -1687,11 +1687,11 @@ extern "C" s32 func_00001F68(s32 arg0, s32 arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/video_plugin", func_00001F68);
 #endif
 
-void func_00002084(void *arg0) {
+void func_00002084(paf::PhAppear *arg0) {
     s32 temp_s0;
 
     if (D_00045A24 >= 0) {
-        ((paf::PhSRender *) (((s32) ((paf::PhAppear *) (arg0))->paf::PhAppear::ShadowRender())))->paf::PhSRender::SetStyle(6, (int) (D_00045A24));
+        ((paf::PhSRender *) (((s32) arg0->paf::PhAppear::ShadowRender())))->paf::PhSRender::SetStyle(6, (int) (D_00045A24));
         D_00045A24 = -1;
     }
     func_00016C04();
@@ -2218,7 +2218,7 @@ void func_0000147C(s32 arg0) {
     ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00002300));
 }
 
-void func_000011A4(s32 arg0) {
+void func_000011A4(paf::View *arg0) {
     if (arg0 != 0) {
         sce_paf_private_memset(&D_00002340, 0, 0x1958);
         M2C_FIELD(&D_00002340, s32 *, 0x1950) = -1;
@@ -2227,7 +2227,7 @@ void func_000011A4(s32 arg0) {
         sce_paf_private_memset(&D_00003CF0, 0, 0x100);
         func_00002A18();
         D_00003DF8 = 0;
-        ((paf::View *) (arg0))->paf::View::SetInterface(1, (void*) (&D_000022F8));
+        arg0->paf::View::SetInterface(1, (void*) (&D_000022F8));
     }
 }
 
@@ -3522,13 +3522,13 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00000B84);
 #endif
 
 #if FW_VERSION >= 350
-void func_00000B84(s32 arg0) {
+void func_00000B84(paf::View *arg0) {
     void *temp_v0;
 
     func_00001678(8, 0);
     func_00001678(0x10, 1);
     func_0000185C(8, 0);
-    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
+    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         ((M2C_UNK (*)(M2C_UNK *, M2C_UNK))((VideoPluginVt *)(temp_v0))->fn04)(&func_00000D40, 0);
         Job_Start(0, &func_00000D70, 0, -1, -1, func_00000DF8);
@@ -3537,10 +3537,10 @@ void func_00000B84(s32 arg0) {
 #endif
 
 #if FW_VERSION == 282
-void func_00000B84(s32 arg0) {
+void func_00000B84(paf::View *arg0) {
     struct Unk_func_00000B84_temp_v0 *temp_v0;
 
-    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
+    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         temp_v0->unk4(&func_00000C18, 0);
         Job_Start(0, &func_00000D70, 0, -1, -1, func_00000DF8);
@@ -3802,14 +3802,14 @@ void func_00001864(void) {
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00001880);
 
-void func_0000194C(s32 arg0, s32 arg1) {
+void func_0000194C(VStr *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 0;
     if (arg1 != 0) {
         var_v0 = sce_paf_private_strlen(arg1);
     }
-    ((VStr *) arg0)->Assign((const char *) arg1, var_v0);
+    arg0->Assign((const char *) arg1, var_v0);
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000199C);
@@ -5403,7 +5403,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000BD50);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_0000BD50(void *arg0, void *arg1) {
+void func_0000BD50(paf::PhWidget *arg0, void * arg1) {
     if (M2C_FIELD(arg1, s32 *, 0x1C) != 2) {
 
     } else {
@@ -5414,7 +5414,7 @@ void func_0000BD50(void *arg0, void *arg1) {
             M2C_FIELD(arg0, u8 *, 0x1FE) = 1U;
             M2C_FIELD(arg0, s8 *, 0x1FF) = 1;
         }
-        ((paf::PhWidget *) (arg0))->paf::PhWidget::UpdateCameras();
+        arg0->paf::PhWidget::UpdateCameras();
     }
 }
 #endif
