@@ -123,6 +123,24 @@ public:
     s32 type;
     PSJSPage *obj;
 };
+typedef struct VideoPsjsObj {
+    void *vptr;
+    u8 pad04[0x10];
+    PSJSValueImpl *val14;
+    u8 pad18[0x14];
+    PSJSValueImpl *val2C;
+    PSJSValueImpl *val30;
+    PSJSValueImpl *val34;
+    PSJSValueImpl *val38;
+    PSJSValueImpl *val3C;
+    PSJSValueImpl *val40;
+    PSJSValueImpl *val44;
+} VideoPsjsObj;
+typedef struct VideoCallbackTable {
+    u8 pad00[0x50];
+    s32 fn[8];
+    s32 arg[8];
+} VideoCallbackTable;
 class PSJSValue {
 public:
     PSJSValueImpl *impl;

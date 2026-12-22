@@ -1065,52 +1065,52 @@ INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009360);
 
 extern s32 D_00041460;
 
-extern "C" void func_000094DC(void *arg0) {
-    s32 temp_a0 = M2C_FIELD(arg0, s32 *, 0x3C);
-    M2C_FIELD(arg0, void **, 0) = &D_00041460;
-    if (temp_a0 != 0) {
-        ((PSJSValueImpl *)(temp_a0))->DecRef();
+extern "C" void func_000094DC(VideoPsjsObj *arg0) {
+    PSJSValueImpl *temp_a0 = arg0->val3C;
+    arg0->vptr = &D_00041460;
+    if (__builtin_expect(temp_a0 != 0, 0)) {
+        temp_a0->DecRef();
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) != 0) {
-        ((PSJSValueImpl *)(M2C_FIELD(arg0, s32 *, 0x38)))->DecRef();
+    if (arg0->val38 != 0) {
+        arg0->val38->DecRef();
     }
-    if (M2C_FIELD(arg0, s32 *, 0x34) != 0) {
-        ((PSJSValueImpl *)(M2C_FIELD(arg0, s32 *, 0x34)))->DecRef();
+    if (arg0->val34 != 0) {
+        arg0->val34->DecRef();
     }
-    if (M2C_FIELD(arg0, s32 *, 0x30) != 0) {
-        ((PSJSValueImpl *)(M2C_FIELD(arg0, s32 *, 0x30)))->DecRef();
+    if (arg0->val30 != 0) {
+        arg0->val30->DecRef();
     }
-    if (M2C_FIELD(arg0, s32 *, 0x2C) != 0) {
-        ((PSJSValueImpl *)(M2C_FIELD(arg0, s32 *, 0x2C)))->DecRef();
+    if (arg0->val2C != 0) {
+        arg0->val2C->DecRef();
     }
-    M2C_FIELD(arg0, void **, 0) = (u8 *) &PRX_ZERO + 8;
-    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
-        ((PSJSValueImpl *)(M2C_FIELD(arg0, s32 *, 0x14)))->DecRef();
+    arg0->vptr = (u8 *) &PRX_ZERO + 8;
+    if (arg0->val14 != 0) {
+        arg0->val14->DecRef();
     }
     func_000096A4((s32) ((u8 *) arg0 + 8));
 }
 
-extern "C" void func_000095BC(void *arg0) {
-    s32 temp_a0 = M2C_FIELD(arg0, s32 *, 0x3C);
-    M2C_FIELD(arg0, void **, 0) = &D_00041460;
-    if (temp_a0 != 0) {
-        ((PSJSValueImpl *)(temp_a0))->DecRef();
+extern "C" void func_000095BC(VideoPsjsObj *arg0) {
+    PSJSValueImpl *temp_a0 = arg0->val3C;
+    arg0->vptr = &D_00041460;
+    if (__builtin_expect(temp_a0 != 0, 0)) {
+        temp_a0->DecRef();
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) != 0) {
-        ((PSJSValueImpl *)(M2C_FIELD(arg0, s32 *, 0x38)))->DecRef();
+    if (arg0->val38 != 0) {
+        arg0->val38->DecRef();
     }
-    if (M2C_FIELD(arg0, s32 *, 0x34) != 0) {
-        ((PSJSValueImpl *)(M2C_FIELD(arg0, s32 *, 0x34)))->DecRef();
+    if (arg0->val34 != 0) {
+        arg0->val34->DecRef();
     }
-    if (M2C_FIELD(arg0, s32 *, 0x30) != 0) {
-        ((PSJSValueImpl *)(M2C_FIELD(arg0, s32 *, 0x30)))->DecRef();
+    if (arg0->val30 != 0) {
+        arg0->val30->DecRef();
     }
-    if (M2C_FIELD(arg0, s32 *, 0x2C) != 0) {
-        ((PSJSValueImpl *)(M2C_FIELD(arg0, s32 *, 0x2C)))->DecRef();
+    if (arg0->val2C != 0) {
+        arg0->val2C->DecRef();
     }
-    M2C_FIELD(arg0, void **, 0) = (u8 *) &PRX_ZERO + 8;
-    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
-        ((PSJSValueImpl *)(M2C_FIELD(arg0, s32 *, 0x14)))->DecRef();
+    arg0->vptr = (u8 *) &PRX_ZERO + 8;
+    if (arg0->val14 != 0) {
+        arg0->val14->DecRef();
     }
     func_000096A4((s32) ((u8 *) arg0 + 8));
     PSJSObject::operator delete((void *)(arg0));

@@ -8504,22 +8504,23 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001830C);
 
 #if FW_VERSION == 103
 s32 func_00018398(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x50) = 0;
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
-    M2C_FIELD(arg0, s32 *, 0x58) = 0;
-    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x60) = 0;
-    M2C_FIELD(arg0, s32 *, 0x64) = 0;
-    M2C_FIELD(arg0, s32 *, 0x68) = 0;
-    M2C_FIELD(arg0, s32 *, 0x6C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x70) = 0;
-    M2C_FIELD(arg0, s32 *, 0x74) = 0;
-    M2C_FIELD(arg0, s32 *, 0x78) = 0;
-    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x80) = 0;
-    M2C_FIELD(arg0, s32 *, 0x84) = 0;
-    M2C_FIELD(arg0, s32 *, 0x88) = 0;
-    M2C_FIELD(arg0, s32 *, 0x8C) = 0;
+    VideoCallbackTable *cb = (VideoCallbackTable *)arg0;
+    cb->fn[0] = 0;
+    cb->fn[1] = 0;
+    cb->fn[2] = 0;
+    cb->fn[3] = 0;
+    cb->fn[4] = 0;
+    cb->fn[5] = 0;
+    cb->fn[6] = 0;
+    cb->fn[7] = 0;
+    cb->arg[0] = 0;
+    cb->arg[1] = 0;
+    cb->arg[2] = 0;
+    cb->arg[3] = 0;
+    cb->arg[4] = 0;
+    cb->arg[5] = 0;
+    cb->arg[6] = 0;
+    cb->arg[7] = 0;
     return 0;
 }
 #endif
