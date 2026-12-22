@@ -21,8 +21,8 @@ void func_00057F2C(s32 arg0, s32 arg1) {
     void *temp_v0;
 
     temp_v0 = func_00057AD8(arg0, 1);
-    M2C_FIELD(temp_v0, s32 *, 0x14) = arg1;
-    M2C_FIELD(temp_v0, s32 *, 0x10) = 1;
+    ((HvUiWidget *)temp_v0)->unk14 = arg1;
+    ((HvUiWidget *)temp_v0)->unk10 = 1;
 }
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui_x057AD8", func_00057F60);
@@ -42,7 +42,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui_x057AD8", func_00058AB8);
 INCLUDE_ASM("nonmatchings/htmlviewer_ui_x057AD8", func_00058B44);
 
 void func_00058BBC(void *arg0) {
-    func_00058D10(func_00055950(), (s32) M2C_FIELD(arg0, s16 *, 0xE));
+    func_00058D10(func_00055950(), (s32) ((HvUiU16 *)arg0)->unkE);
 }
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui_x057AD8", func_00058BEC);
