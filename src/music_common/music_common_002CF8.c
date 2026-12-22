@@ -76,11 +76,11 @@ INCLUDE_ASM("nonmatchings/music_common_002CF8", func_00003560);
 #else
 void func_00003560(s32 **arg0) {
     _ZN14Class_0001FA68C2Ev(arg0);
-    M2C_FIELD(arg0, s32 **, 0) = &D_00016090;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s8 *, 8) = 0;
+    ((MusicCommonObj *)arg0)->unk00.sp = &D_00016090;
+    ((MusicCommonObj *)arg0)->unk04.s = 0;
+    ((MusicBytes *)arg0)->b08.s = 0;
     func_000106A8((s32) ((u8 *) arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 0x20) = -1;
+    ((MusicCommonObj *)arg0)->unk20 = -1;
 }
 #endif
 
@@ -89,11 +89,11 @@ INCLUDE_ASM("nonmatchings/music_common_002CF8", func_000035A8);
 #else
 void func_000035A8(s32 **arg0) {
     _ZN14Class_0001FA68C2Ev(arg0);
-    M2C_FIELD(arg0, s32 **, 0) = &D_00016090;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s8 *, 8) = 0;
+    ((MusicCommonObj *)arg0)->unk00.sp = &D_00016090;
+    ((MusicCommonObj *)arg0)->unk04.s = 0;
+    ((MusicBytes *)arg0)->b08.s = 0;
     func_000106A8((s32) ((u8 *) arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 0x20) = -1;
+    ((MusicCommonObj *)arg0)->unk20 = -1;
 }
 #endif
 
@@ -102,17 +102,17 @@ INCLUDE_ASM("nonmatchings/music_common_002CF8", func_000035F0);
 #else
 void func_000035F0(s32 **arg0) {
     _ZN14Class_0001FA68C2Ev(arg0);
-    M2C_FIELD(arg0, s32 **, 0) = &D_00016090;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s8 *, 8) = 0;
+    ((MusicCommonObj *)arg0)->unk00.sp = &D_00016090;
+    ((MusicCommonObj *)arg0)->unk04.s = 0;
+    ((MusicBytes *)arg0)->b08.s = 0;
     func_000106A8((s32) ((u8 *) arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 0x20) = -1;
+    ((MusicCommonObj *)arg0)->unk20 = -1;
 }
 #endif
 
 #if FW_VERSION >= 350
 u8 music_common_4C27C0B8(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 8);
+    return ((MusicBytes *)arg0)->b08.u;
 }
 
 s32 music_common_9D08BEA6(void *arg0) {
@@ -120,11 +120,11 @@ s32 music_common_9D08BEA6(void *arg0) {
     s32 var_v1;
 
     var_v1 = -1;
-    if (M2C_FIELD(arg0, u8 *, 8) != 0) {
-        temp_v0 = func_00004450(M2C_FIELD(arg0, s32 *, 4), arg0 + 0x20);
+    if (((MusicBytes *)arg0)->b08.u != 0) {
+        temp_v0 = func_00004450(((MusicCommonObj *)arg0)->unk04.s, arg0 + 0x20);
         var_v1 = temp_v0;
         if (temp_v0 >= 0) {
-            var_v1 = M2C_FIELD(arg0, s32 *, 0x20);
+            var_v1 = ((MusicCommonObj *)arg0)->unk20;
         }
     }
     return var_v1;

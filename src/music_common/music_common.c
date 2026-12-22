@@ -191,11 +191,11 @@ void music_common_AD4A8D7D(void *arg0, void *arg1) {
     s32 temp_a0;
     s32 temp_v0;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 4);
-    if ((temp_a0 == 0) || (temp_v0 = M2C_FIELD(arg1, s32 *, 4), (temp_v0 == 0))) {
-        func_00000324(M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg1, s32 *, 8));
+    temp_a0 = ((MusicCommonObj *)arg0)->unk04.s;
+    if ((temp_a0 == 0) || (temp_v0 = ((MusicCommonObj *)arg1)->unk04.s, (temp_v0 == 0))) {
+        func_00000324(((MusicCommonObj *)arg0)->unk08.s, ((MusicCommonObj *)arg1)->unk08.s);
     } else if (sce_paf_private_strcasecmp(temp_a0, temp_v0) == 0) {
-        sce_paf_private_strcmp(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg1, s32 *, 4));
+        sce_paf_private_strcmp(((MusicCommonObj *)arg0)->unk04.s, ((MusicCommonObj *)arg1)->unk04.s);
     }
 }
 #endif

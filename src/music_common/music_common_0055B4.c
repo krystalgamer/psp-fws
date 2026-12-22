@@ -36,10 +36,10 @@ INCLUDE_ASM("nonmatchings/music_common_0055B4", music_common_9E5A3EE2);
 
 #if FW_VERSION < 350
 s32 music_common_74CC985E(s32 arg0) {
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0001F2C8;
+    ((MusicCommonObj *)arg0)->unk0C.s = 0;
+    ((MusicCommonObj *)arg0)->unk04.s = 0;
+    ((MusicCommonObj *)arg0)->unk08.s = 0;
+    ((MusicCommonObj *)arg0)->unk00.u = &D_0001F2C8;
     return (s32) &D_0001F2C8;
 }
 
