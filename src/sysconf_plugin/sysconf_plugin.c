@@ -7272,8 +7272,9 @@ void func_00017668(struct Unk_func_00017668_0 *arg0) {
 
 #if FW_VERSION >= 102
 void func_00017694(s32 arg0, s32 arg1) {
-    ((ScPageMgr *)arg0)->unk30 = arg1;
-    ((paf::View *)((ScPageMgr *)arg0)->view)->PageOpen((const char *)&D_0001EE04, 0, 0);
+    ScPageMgr *obj = (ScPageMgr *)arg0;
+    obj->unk30 = arg1;
+    ((paf::View *)obj->view)->PageOpen((const char *)&D_0001EE04, 0, 0);
 }
 #endif
 

@@ -20,20 +20,22 @@ void func_00000888(paf::SurfaceRCPtr<paf::Surface> *r, const paf::SurfaceRCPtr<p
 }
 
 void func_00003878(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    ((CgObj *)arg0)->unk18 = arg4;
-    ((CgObj *)arg0)->unk4 = arg1;
-    ((CgObj *)arg0)->unkC = arg5;
-    ((CgObj *)arg0)->unk10 = arg2;
-    ((CgObj *)arg0)->unk14 = arg3;
-    ((CgObj *)arg0)->unk8 = 0;
+    CgObj *obj = (CgObj *)arg0;
+    obj->unk18 = arg4;
+    obj->unk4 = arg1;
+    obj->unkC = arg5;
+    obj->unk10 = arg2;
+    obj->unk14 = arg3;
+    obj->unk8 = 0;
 }
 
 void func_00003894(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    ((CgObj *)arg0)->unk18 = arg4;
-    ((CgObj *)arg0)->unk4 = arg1;
-    ((CgObj *)arg0)->unkC = arg5;
-    ((CgObj *)arg0)->unk10 = arg2;
-    ((CgObj *)arg0)->unk14 = arg3;
-    ((CgObj *)arg0)->unk8 = 0;
+    CgObj *obj = (CgObj *)arg0;
+    obj->unk18 = arg4;
+    obj->unk4 = arg1;
+    obj->unkC = arg5;
+    obj->unk10 = arg2;
+    obj->unk14 = arg3;
+    obj->unk8 = 0;
 }
 #endif

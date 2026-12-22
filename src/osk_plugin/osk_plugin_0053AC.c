@@ -795,19 +795,22 @@ void func_00008408(OskEdit *o, s32 mode)
 }
 
 void func_00008588(void *arg0) {
-    ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (0), 0, (unsigned int) (((s32) ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::GetTextLength())));
-    ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (1), 0, (unsigned int) (((s32) ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::GetTextLength())));
+    OskInputBox *obj = (OskInputBox *)arg0;
+    ((paf::PhText *) (obj->text))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (0), 0, (unsigned int) (((s32) ((paf::PhText *) (obj->text))->paf::PhText::GetTextLength())));
+    ((paf::PhText *) (obj->text))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (1), 0, (unsigned int) (((s32) ((paf::PhText *) (obj->text))->paf::PhText::GetTextLength())));
 }
 
 void func_000085E0(void *arg0) {
-    ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::EraseText(0, (unsigned int) (((s32) ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::GetTextLength())));
+    OskInputBox *obj = (OskInputBox *)arg0;
+    ((paf::PhText *) (obj->text))->paf::PhText::EraseText(0, (unsigned int) (((s32) ((paf::PhText *) (obj->text))->paf::PhText::GetTextLength())));
 }
 
 s32 func_00008618(void *arg0, s32 arg1) {
+    OskInputBox *obj = (OskInputBox *)arg0;
     s32 temp_s1;
 
-    temp_s1 = ((s32) ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::SetCurrentPos((unsigned int) (arg1)));
-    ((paf::PhText *) (((OskInputBox *)arg0)->text))->paf::PhText::EnsureVisible();
+    temp_s1 = ((s32) ((paf::PhText *) (obj->text))->paf::PhText::SetCurrentPos((unsigned int) (arg1)));
+    ((paf::PhText *) (obj->text))->paf::PhText::EnsureVisible();
     return temp_s1;
 }
 

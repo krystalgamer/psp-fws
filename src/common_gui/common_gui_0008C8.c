@@ -355,8 +355,9 @@ s32 sceVshCommonGui_37296C55(void **arg0) {
 }
 
 void sceVshCommonGui_9F41313E(void *arg0, s32 arg1, s32 arg2) {
-    ((CgObj *)arg0)->unk14 = arg2;
-    ((CgObj *)arg0)->unkC = arg1;
+    CgObj *obj = (CgObj *)arg0;
+    obj->unk14 = arg2;
+    obj->unkC = arg1;
 }
 
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_2025D016);

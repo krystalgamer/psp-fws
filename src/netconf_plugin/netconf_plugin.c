@@ -298,9 +298,10 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000004BC);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000624);
 
 void func_000011F0(s32 arg0, void *arg1, s32 arg2) {
+    NcVec *obj = (NcVec *)arg1;
     if (arg1 != NULL) {
-        ((NcVec *)arg1)->unk4 = arg0;
-        ((NcVec *)arg1)->unk8 = 0;
+        obj->unk4 = arg0;
+        obj->unk8 = 0;
         Job_Start(0, func_000007CC, arg1, -1, -1, arg2);
     }
 }
@@ -3432,9 +3433,10 @@ s32 func_00000E2C(s32 arg0) {
 
 #if FW_VERSION < 250
 void func_00000E48(s32 arg0, void *arg1, s32 arg2) {
+    NcVec *obj = (NcVec *)arg1;
     if (arg1 != NULL) {
-        ((NcVec *)arg1)->unk4 = arg0;
-        ((NcVec *)arg1)->unk8 = 0;
+        obj->unk4 = arg0;
+        obj->unk8 = 0;
         Job_Start(0, func_00000E90, arg1, -1, -1, arg2);
     }
 }
@@ -3581,9 +3583,10 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000010E8);
 
 #if FW_VERSION < 250
 void func_000011F0(s32 arg0, void *arg1, s32 arg2) {
+    NcVec *obj = (NcVec *)arg1;
     if (arg1 != NULL) {
-        ((NcVec *)arg1)->unk4 = arg0;
-        ((NcVec *)arg1)->unk8 = 0;
+        obj->unk4 = arg0;
+        obj->unk8 = 0;
         Job_Start(0, func_00001238, arg1, -1, -1, arg2);
     }
 }
@@ -3717,9 +3720,10 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000013A8);
 
 #if FW_VERSION < 250
 void func_000014D4(s32 arg0, void *arg1, s32 arg2) {
+    NcVec *obj = (NcVec *)arg1;
     if (arg1 != NULL) {
-        ((NcVec *)arg1)->unk4 = arg0;
-        ((NcVec *)arg1)->unk8 = 0;
+        obj->unk4 = arg0;
+        obj->unk8 = 0;
         Job_Start(0, func_0000151C, arg1, -1, -1, arg2);
     }
 }
@@ -12264,13 +12268,14 @@ void func_0000DEF8(void *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000DF2C);
 
 void func_0000DFB4(NetconfPageStack *arg0) {
+    NcVec *obj = (NcVec *)arg0;
     s32 temp_v0;
     s32 temp_v1;
 
-    ((Str_000032BC *) ((((NcVec *)arg0)->unk0 + (((NcVec *)arg0)->unk4 * 0xC)) - 0xC))->~Str_000032BC();
-    temp_v1 = ((NcVec *)arg0)->unk4 - 1;
-    temp_v0 = ((NcVec *)arg0)->unk8;
-    ((NcVec *)arg0)->unk4 = temp_v1;
+    ((Str_000032BC *) ((obj->unk0 + (obj->unk4 * 0xC)) - 0xC))->~Str_000032BC();
+    temp_v1 = obj->unk4 - 1;
+    temp_v0 = obj->unk8;
+    obj->unk4 = temp_v1;
     if (temp_v1 >= (temp_v0 - 0x14)) {
 
     } else {

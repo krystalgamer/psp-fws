@@ -1682,6 +1682,7 @@ void func_00001F44(struct Unk_sceVshCommonUtil_98E57F6D_0 *arg0) {
 
 #if FW_VERSION < 150
 void func_00001550(struct Unk_sceVshCommonUtil_98E57F6D_0 *arg0) {
+    CuRegHandle *obj = (CuRegHandle *)arg0;
     s32 temp_a0;
     s32 temp_a0_2;
 
@@ -1692,12 +1693,12 @@ void func_00001550(struct Unk_sceVshCommonUtil_98E57F6D_0 *arg0) {
         }
         sceRegCloseCategory(arg0->unk4);
     }
-    temp_a0_2 = ((CuRegHandle *)arg0)->regHandle;
+    temp_a0_2 = obj->regHandle;
     if (temp_a0_2 != 0) {
         if (arg0->padC[0] != 0) {
             sceRegFlushRegistry(temp_a0_2);
         }
-        sceRegCloseRegistry(((CuRegHandle *)arg0)->regHandle);
+        sceRegCloseRegistry(obj->regHandle);
     }
 }
 #endif
@@ -1728,6 +1729,7 @@ INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_63FFE887);
 
 #if FW_VERSION < 150
 void sceVshCommonUtil_98E57F6D(struct Unk_sceVshCommonUtil_98E57F6D_0 *arg0) {
+    CuRegHandle *obj = (CuRegHandle *)arg0;
     s32 temp_a0;
     s32 temp_a0_2;
 
@@ -1738,12 +1740,12 @@ void sceVshCommonUtil_98E57F6D(struct Unk_sceVshCommonUtil_98E57F6D_0 *arg0) {
         }
         sceRegCloseCategory(arg0->unk4);
     }
-    temp_a0_2 = ((CuRegHandle *)arg0)->regHandle;
+    temp_a0_2 = obj->regHandle;
     if (temp_a0_2 != 0) {
         if (arg0->padC[0] != 0) {
             sceRegFlushRegistry(temp_a0_2);
         }
-        sceRegCloseRegistry(((CuRegHandle *)arg0)->regHandle);
+        sceRegCloseRegistry(obj->regHandle);
     }
 }
 #endif
