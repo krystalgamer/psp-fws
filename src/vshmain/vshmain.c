@@ -1897,10 +1897,10 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00000E2C);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00001014);
 
-void func_000011FC(s32 arg0) {
+void func_000011FC(paf::View *arg0) {
     void *temp_v0;
 
-    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
+    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         ((VshMainVt *)temp_v0)->fn04(&func_0000155C);
     }
@@ -2250,10 +2250,10 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000362C);
 #endif
 
 #if FW_VERSION >= 310
-void func_0000362C(s32 arg0) {
+void func_0000362C(paf::View *arg0) {
     void *temp_v0;
 
-    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
+    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         ((VshMainVt *)temp_v0)->fn04(&func_0000436C);
     }
@@ -2262,10 +2262,10 @@ void func_0000362C(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 300
-void func_0000362C(s32 arg0) {
+void func_0000362C(paf::View *arg0) {
     struct Unk_func_0000362C_temp_v0 *temp_v0;
 
-    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
+    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         temp_v0->unk4(func_00003994);
     }
@@ -3019,9 +3019,9 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000091B8);
 #endif
 
 #if FW_VERSION >= 350
-void vsh_3E6BFF60(void *arg0, s32 arg1, s32 arg2) {
-    ((VshMainObj *)arg0)->unk1C = arg1;
-    ((VshMainObj *)arg0)->unk20 = arg2;
+void vsh_3E6BFF60(VshMainObj *arg0, s32 arg1, s32 arg2) {
+    arg0->unk1C = arg1;
+    arg0->unk20 = arg2;
 }
 
 INCLUDE_ASM("nonmatchings/vshmain", vsh_14D4EAE6);
@@ -5118,17 +5118,17 @@ void func_0000C184(struct Unk_func_0000C184_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 350
-void vsh_D3FCBDD4(void *arg0) {
+void vsh_D3FCBDD4(VshMainObj *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((VshMainObj *)arg0)->unk08;
+    temp_v0 = arg0->unk08;
     if (temp_v0 == 0) {
 
     } else {
         sceSystemFileFree(temp_v0);
     }
-    if (((VshMainObj *)arg0)->unk04 >= 0) {
-        sceIoClose(((VshMainObj *)arg0)->unk04);
+    if (arg0->unk04 >= 0) {
+        sceIoClose(arg0->unk04);
     }
 }
 
@@ -6027,10 +6027,10 @@ void func_0000EC84(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
-void func_0000ECA4(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80004, func_0000FBA8, (void*) (0));
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, func_0000FE28, (void*) (0));
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_0000FC30), (void*) (0));
+void func_0000ECA4(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x80004, func_0000FBA8, (void*) (0));
+    arg0->paf::PhHandler::SetCallBack(0x10001, func_0000FE28, (void*) (0));
+    arg0->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_0000FC30), (void*) (0));
 }
 #endif
 
@@ -8864,8 +8864,8 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000E1D4);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0000E474);
 
-void func_0000E8B4(void *arg0) {
-    if ((u32) (((VshMainObj *)arg0)->unk5C - 7) < 3U) {
+void func_0000E8B4(VshMainObj *arg0) {
+    if ((u32) (arg0->unk5C - 7) < 3U) {
 
     } else {
         vshMePowerControlAvcPower(0);
@@ -8958,16 +8958,16 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000FCC8);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0000FD24);
 
-s32 func_0000FD84(void *arg0) {
+s32 func_0000FD84(VshMainVer152 *arg0) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0;
-    if (((VshMainVer152 *)arg0)->unk65 != 0) {
-        temp_v0 = ((VshMainVer152 *)arg0)->unk334;
+    if (arg0->unk65 != 0) {
+        temp_v0 = arg0->unk334;
         if (temp_v0 != 0) {
             ((vsh::MessageDialog *) (temp_v0))->vsh::MessageDialog::HideDelete();
-            ((VshMainVer152 *)arg0)->unk334 = 0;
+            arg0->unk334 = 0;
             func_0000FDE0(0, (s32) arg0);
             var_v1 = 1;
         }
@@ -9127,10 +9127,10 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0001B8E0_v311);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 310
-void func_000187A8(void *arg0) {
+void func_000187A8(VshMainVer270C *arg0) {
     s32 temp_a1;
 
-    temp_a1 = ((VshMainVer270C *)arg0)->unkC4;
+    temp_a1 = arg0->unkC4;
     if (((temp_a1 != 9) & (temp_a1 != 7)) && (temp_a1 != 0xA)) {
         vshMePowerControlAvcPower(0);
     }
@@ -9420,13 +9420,13 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0001AD04);
 #endif
 
 #if FW_VERSION >= 350
-s32 func_0001E924(s32 arg0) {
+s32 func_0001E924(VshMainObj *arg0) {
     s32 *temp_v0;
     s32 var_a0;
 
     var_a0 = 0;
     if (func_0001BCE4(arg0, func_0001BD80()) != 0) {
-        temp_v0 = ((VshMainObj *)arg0)->unk990;
+        temp_v0 = arg0->unk990;
         if (temp_v0 != NULL) {
             var_a0 = *temp_v0 != 0;
         }
@@ -9669,10 +9669,10 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000F7C0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00011DE4(void *arg0) {
+void func_00011DE4(VshMainVer152 *arg0) {
     void *temp_v1;
 
-    temp_v1 = ((VshMainVer152 *)arg0)->unk338;
+    temp_v1 = arg0->unk338;
     if (temp_v1 != NULL) {
         ((VshMainObj *)temp_v1)->unk14 = -1;
     }
@@ -9802,10 +9802,10 @@ void func_0001C118(struct Unk_func_0001C118_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 250
-void func_0001C198(void *arg0) {
+void func_0001C198(VshMainVer270A *arg0) {
     void *temp_v0;
 
-    temp_v0 = (void *)((VshMainVer270A *)arg0)->unk4CC;
+    temp_v0 = (void *)arg0->unk4CC;
     if (temp_v0 != NULL) {
         ((VshMainObj *)temp_v0)->unk14 = 0;
     }
@@ -10431,10 +10431,10 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0001E734);
 #endif
 
 #if FW_VERSION == 152
-void func_0001E734(s32 arg0) {
+void func_0001E734(paf::PhHandler *arg0) {
     void **temp_v0;
 
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00014A8C), (void*) (0));
+    arg0->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00014A8C), (void*) (0));
     if (((VshMainObj *)D_0003089C)->unkA8 == 0) {
 
     } else {
@@ -10447,10 +10447,10 @@ void func_0001E734(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-void func_0001E734(s32 arg0) {
+void func_0001E734(paf::PhHandler *arg0) {
     void **temp_v0;
 
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00014A8C), (void*) (0));
+    arg0->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00014A8C), (void*) (0));
     if (D_0003089C->unkA4 == 0) {
 
     } else {
@@ -11362,30 +11362,30 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00020578);
 #endif
 
 #if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
-void func_00011988(void *arg0) {
+void func_00011988(VshMainVer150 *arg0) {
     if (arg0 != NULL) {
-        ((VshMainVer150 *)arg0)->unk90 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
-        ((VshMainVer150 *)arg0)->unk94 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
-        ((VshMainVer150 *)arg0)->unk98 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
-        ((VshMainVer150 *)arg0)->unk9C = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
-        ((VshMainVer150 *)arg0)->unkA0 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B218)));
-        ((VshMainVer150 *)arg0)->unkA4 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
-        ((VshMainVer150 *)arg0)->unkA8 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
-        ((VshMainVer150 *)arg0)->unkAC = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
-        ((VshMainVer150 *)arg0)->unkB0 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
-        ((VshMainVer150 *)arg0)->unkB4 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
-        ((VshMainVer150 *)arg0)->unkB8 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
-        ((VshMainVer150 *)arg0)->unkBC = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
-        ((VshMainVer150 *)arg0)->unkC0 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
-        ((VshMainVer150 *)arg0)->unkC4 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
-        ((VshMainVer150 *)arg0)->unkC8 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
-        ((VshMainVer150 *)arg0)->unkCC = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
-        ((VshMainVer150 *)arg0)->unkD0 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
-        ((VshMainVer150 *)arg0)->unkD4 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
-        ((VshMainVer150 *)arg0)->unkD8 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
-        ((VshMainVer150 *)arg0)->unkDC = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
-        ((VshMainVer150 *)arg0)->unkE0 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
-        ((VshMainVer150 *)arg0)->unkE4 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        arg0->unk90 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        arg0->unk94 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        arg0->unk98 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        arg0->unk9C = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        arg0->unkA0 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B218)));
+        arg0->unkA4 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        arg0->unkA8 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        arg0->unkAC = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        arg0->unkB0 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        arg0->unkB4 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        arg0->unkB8 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        arg0->unkBC = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        arg0->unkC0 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        arg0->unkC4 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        arg0->unkC8 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        arg0->unkCC = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        arg0->unkD0 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        arg0->unkD4 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        arg0->unkD8 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        arg0->unkDC = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        arg0->unkE0 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        arg0->unkE4 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
     }
 }
 #endif
@@ -13089,10 +13089,10 @@ INCLUDE_ASM("nonmatchings/vshmain", vsh_6BBFF3DE);
 
 INCLUDE_ASM("nonmatchings/vshmain", vsh_1122D59B);
 
-void vsh_C7D1D06C(void *arg0) {
-    scePaf_D1447DB7(((VshMainObj *)arg0)->unk04);
-    ((VshMainObj *)arg0)->unk1C = 0;
-    func_00023B28(arg0 + 0x20);
+void vsh_C7D1D06C(VshMainObj *arg0) {
+    scePaf_D1447DB7(arg0->unk04);
+    arg0->unk1C = 0;
+    func_00023B28(((u8 *)arg0) + 0x20);
 }
 
 INCLUDE_ASM("nonmatchings/vshmain", vsh_5EA86D1F);
@@ -13208,32 +13208,32 @@ PageManager::~PageManager() {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-s32 func_00014A3C(void *arg0) {
-    return ((VshMainObj *)arg0)->unk04;
+s32 func_00014A3C(VshMainObj *arg0) {
+    return arg0->unk04;
 }
 
-s32 func_00014A44(void *arg0) {
-    return ((VshMainObj *)arg0)->unk08;
+s32 func_00014A44(VshMainObj *arg0) {
+    return arg0->unk08;
 }
 
-s32 func_00014A4C(void *arg0) {
-    return ((VshMainObj *)arg0)->unk0C;
+s32 func_00014A4C(VshMainObj *arg0) {
+    return arg0->unk0C;
 }
 
-s32 func_00014A54(void *arg0) {
-    return ((VshMainObj *)arg0)->unk10;
+s32 func_00014A54(VshMainObj *arg0) {
+    return arg0->unk10;
 }
 
-s32 func_00014A5C(void *arg0) {
-    return ((VshMainObj *)arg0)->unk14;
+s32 func_00014A5C(VshMainObj *arg0) {
+    return arg0->unk14;
 }
 
-s32 func_00014A64(void *arg0) {
-    return ((VshMainObj *)arg0)->unk18;
+s32 func_00014A64(VshMainObj *arg0) {
+    return arg0->unk18;
 }
 
-s32 func_00014A6C(void *arg0) {
-    return ((VshMainObj *)arg0)->unk1C;
+s32 func_00014A6C(VshMainObj *arg0) {
+    return arg0->unk1C;
 }
 #endif
 
@@ -13268,28 +13268,28 @@ s32 func_00023E70(struct Unk_func_00023E70_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 350
-void func_00023E78(void *arg0, s32 *arg1) {
-    ((paf::View *) (((VshMainObj *)arg0)->unk04))->paf::View::PageOpen((char const*) ((s32) arg1), 0, 0);
+void func_00023E78(VshMainObj *arg0, s32 * arg1) {
+    ((paf::View *) (arg0->unk04))->paf::View::PageOpen((char const*) ((s32) arg1), 0, 0);
 }
 #endif
 
 #if FW_VERSION >= 350
-void func_00023E78(void *arg0, s32 *arg1) {
-    ((paf::View *) (((VshMainObj *)arg0)->unk04))->paf::View::PageOpen((char const*) (arg1), 0, 0);
+void func_00023E78(VshMainObj *arg0, s32 * arg1) {
+    ((paf::View *) (arg0->unk04))->paf::View::PageOpen((char const*) (arg1), 0, 0);
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-void func_00014A98(void *arg0, s32 arg1) {
-    ((paf::View *) (((VshMainObj *)arg0)->unk04))->paf::View::PageActivate((char const*) (arg1));
+void func_00014A98(VshMainObj *arg0, s32 arg1) {
+    ((paf::View *) (arg0->unk04))->paf::View::PageActivate((char const*) (arg1));
 }
 
-void func_00014AB4(void *arg0, s32 arg1) {
-    ((paf::View *) (((VshMainObj *)arg0)->unk04))->paf::View::PageClose((char const*) (arg1));
+void func_00014AB4(VshMainObj *arg0, s32 arg1) {
+    ((paf::View *) (arg0->unk04))->paf::View::PageClose((char const*) (arg1));
 }
 
-void func_00014AD0(void *arg0, s32 arg1) {
-    ((paf::View *) (((VshMainObj *)arg0)->unk04))->paf::View::PageRoot((char const*) (arg1));
+void func_00014AD0(VshMainObj *arg0, s32 arg1) {
+    ((paf::View *) (arg0->unk04))->paf::View::PageRoot((char const*) (arg1));
 }
 #endif
 
@@ -13934,8 +13934,8 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00018114);
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/vshmain", vsh_F6CF5A1C);
 
-void vsh_60EA90BF(void *arg0) {
-    ((VshMainObj *)arg0)->unk08 = 0;
+void vsh_60EA90BF(VshMainObj *arg0) {
+    arg0->unk08 = 0;
 }
 
 void *vsh_36C11185(void) {

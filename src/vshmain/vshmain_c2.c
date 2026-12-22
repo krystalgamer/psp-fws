@@ -1157,8 +1157,8 @@ void func_0000CA04(Unk_D_0003089C *m) {
     m->unk70 = c;
 }
 
-void func_0000CABC(void *arg0) {
-    if (((VshMainObj *)arg0)->unk70 == 0) {
+void func_0000CABC(VshMainObj *arg0) {
+    if (arg0->unk70 == 0) {
         func_0000CA04((Unk_D_0003089C *) arg0);
     }
     func_0000CAFC((s32) arg0);
@@ -1429,22 +1429,22 @@ s32 func_0000D738(struct Unk_D_0003089C *m) {
     return 0;
 }
 
-s32 func_0000D7C4(void *arg0) {
+s32 func_0000D7C4(VshMainObj *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (((VshMainObj *)arg0)->unk54 != 0) {
-        var_v1 = ((VshMainVt *)((VshMainObj *)arg0)->unkBC)->fn1C() != 0xC;
+    if (arg0->unk54 != 0) {
+        var_v1 = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xC;
     }
     return var_v1;
 }
 
-s32 func_0000D804(void *arg0) {
+s32 func_0000D804(VshMainObj *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (((VshMainObj *)arg0)->unk54 != 0) {
-        var_v1 = ((VshMainVt *)((VshMainObj *)arg0)->unkBC)->fn1C() != 0xC;
+    if (arg0->unk54 != 0) {
+        var_v1 = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xC;
     }
     return var_v1;
 }
@@ -1791,18 +1791,18 @@ extern "C" void *func_0000E24C(const char **path, s32 *outSize) {
     return 0;
 }
 
-void func_0000E30C(void *arg0, s32 arg1) {
-    ((VshMainObj *)arg0)->unk00 = -1;
-    ((VshMainObj *)arg0)->unk14 = arg1;
-    func_0000F360(arg0 + 0x18, 0);
-    func_0000F360(arg0 + 0x1C, 0);
-    func_0000F360(arg0 + 0x20, 0);
-    func_0000EFE0(arg0 + 0x24, 0);
-    func_0000F000(arg0 + 0x28, 0);
+void func_0000E30C(VshMainObj *arg0, s32 arg1) {
+    arg0->unk00 = -1;
+    arg0->unk14 = arg1;
+    func_0000F360(&arg0->unk18, 0);
+    func_0000F360(&arg0->unk1C, 0);
+    func_0000F360(&arg0->unk20, 0);
+    func_0000EFE0(&arg0->unk24, 0);
+    func_0000F000((s32 *)(((u8 *)arg0) + 0x28), 0);
     func_0001CA20((s32) arg0);
-    ((VshMainObj *)arg0)->unk04 = sce_paf_private_memalign(0x10, 0x7F800);
-    ((VshMainObj *)arg0)->unk08 = sce_paf_private_memalign(0x10, 0x38400);
-    ((VshMainObj *)arg0)->unk0C = sce_paf_private_memalign(0x10, 0xB400);
+    arg0->unk04 = sce_paf_private_memalign(0x10, 0x7F800);
+    arg0->unk08 = sce_paf_private_memalign(0x10, 0x38400);
+    arg0->unk0C = sce_paf_private_memalign(0x10, 0xB400);
 }
 
 void func_0001C6D8(void *arg0, s32 arg1) {
