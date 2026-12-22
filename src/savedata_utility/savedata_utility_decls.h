@@ -2739,7 +2739,7 @@ void func_00005E9C(SuPageWrap *arg0);
 void func_00005F08(SuPageWrap *arg0);
 s32 func_00005F30(s32, s32, s32);
 void func_00006064(void *arg0, void *arg1);
-void func_0000608C(void *o, void *x, u16 *src);
+void func_0000608C(SdSaveEntry *o, SdSaveParam *x, u16 *src);
 s32 func_0000611C(SuStateObj *self, SuStateObj *p);
 void func_000063C0(void *arg0, s32 arg1);
 u32 func_000063D4(s32 arg0, SuStateObj *arg1, u32 arg2);
@@ -3269,12 +3269,12 @@ s32 func_00015654(const char *name, s32 *b, s32 slot);
 M2C_UNK func_000156E0(...);
 s32 func_00015770(s32);
 void func_000157FC(SdSaveParam *arg0);
-void func_00015834(s32 arg0);
+void func_00015834(SdSaveEntry *arg0);
 s32 func_000159B8(void *o);
 void func_00015A68(struct Unk_func_00015A68_0 *arg0);
 void func_00015A90(void *arg0, s32 arg1);
 #if FW_VERSION == 100
-void func_00015AAC(void *arg0, void *buf);
+void func_00015AAC(SdSaveEntry *arg0, void *buf);
 #else
 M2C_UNK func_00015AAC();
 #endif

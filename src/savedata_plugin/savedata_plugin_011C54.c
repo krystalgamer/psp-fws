@@ -235,7 +235,7 @@ extern "C" s32 func_00012170(SdPreviewLoader *self, SuTable10 * t) {
     VStr *name;
     void *w;
 
-    func_0001186C((s32) self->item);
+    func_0001186C((SdSaveEntry *) self->item);
     name = (VStr *) ((u8 *) self->item + 4);
     name->Assign((const char *) func_0000A958(t, self->curIndex));
     func_0000C9A4((SuStateObj *)(self), 2);
@@ -346,7 +346,7 @@ s32 func_0000FDE4(SdPreviewLoader *o) {
         o->curIndex = k;
         o->nextIndex = -1;
     }
-    func_0001186C((s32)o->item);
+    func_0001186C((SdSaveEntry *) o->item);
     p = (SuPageCtx *)(o->owner);
     q = (u8 *) (void *)o->item + 4;
     ((VStr *) q)->Assign((const char *) func_0000A958(p->table, o->curIndex));

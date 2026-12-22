@@ -1396,10 +1396,10 @@ extern const float D_000208AC;
 extern const float D_000208B0;
 extern char D_00021A90[], D_00021AA4[], D_00021AB4[];
 
-extern "C" void func_00001F70(s32 arg0, void *arg1) {
+extern "C" void func_00001F70(s32 arg0, SuEventArg *arg1) {
     struct Unk_D_00022EE0 *o;
     void **c;
-    if ((M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) return;
+    if ((arg1->flags >> 8) & 0x80) return;
     o = D_00022EE0;
     if (M2C_FIELD(M2C_FIELD(o, u8 **, 0x24), u8 *, 4) == 0) return;
     if (func_00009FAC((SuStateObj *)(((SuPageCtx *)(o))->table)) == 0) return;
@@ -1419,8 +1419,8 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001F70);
 #endif
 
 #if FW_VERSION == 103
-void func_00001DE4(s32 arg0, void *arg1) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+void func_00001DE4(s32 arg0, SuEventArg *arg1) {
+    if ((arg1->flags >> 8) & 0x80) {
 
     } else {
         func_000009C8(arg0, (s32) arg1);
@@ -1429,8 +1429,8 @@ void func_00001DE4(s32 arg0, void *arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_00001F58(s32 arg0, void *arg1) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+void func_00001F58(s32 arg0, SuEventArg *arg1) {
+    if ((arg1->flags >> 8) & 0x80) {
 
     } else {
         func_000009C8(arg0, (s32) arg1);
@@ -1758,18 +1758,18 @@ void func_000025D8(s32 arg0) {
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000025D8);
 #endif
 
-void func_00002600(s32 arg0, void *arg1) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+void func_00002600(s32 arg0, SuEventArg *arg1) {
+    if ((arg1->flags >> 8) & 0x80) {
 
     } else {
-        func_0000273C((s32) D_00022EE0);
+        func_0000273C((SuPageCtx *) D_00022EE0);
     }
 }
 
 #if FW_VERSION == 100
-extern "C" void func_00002638(s32 a, void *ev) {
+extern "C" void func_00002638(s32 a, SuEventArg *ev) {
     static const char fn[] = "OnContextMenu";
-    if (((u32) M2C_FIELD(ev, u32 *, 8) >> 8) & 0x80) return;
+    if ((ev->flags >> 8) & 0x80) return;
     Unk1C2CO *d = (Unk1C2CO *) D_00022EE0;
     sce_paf_private_printf("%s\n", fn);
     d->unk1C->v28()->PlaySound("snd_cancel");
@@ -4108,13 +4108,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000AAD4);
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 Class_00022488::~Class_00022488() {
-    func_0000CE64((SdSaveParam *)((s32) this));
+    func_0000CE64((SdSaveEntry *) this);
 }
 #endif
 
 #if (FW_VERSION >= 102 && FW_VERSION < 260) || FW_VERSION >= 282
 Class_00022488::~Class_00022488() {
-    func_0000ABCC((s32) this);
+    func_0000ABCC((SdSaveEntry *) this);
 }
 #endif
 
@@ -4135,13 +4135,13 @@ void func_0000ABBC(struct Unk_func_0000ABBC_0 *arg0) {
 #endif
 
 #if FW_VERSION == 102
-s32 func_0000ABCC(s32 arg0) {
+s32 func_0000ABCC(SdSaveEntry *arg0) {
     s32 var_v0;
 
-    var_v0 = M2C_FIELD(arg0, s32 *, (0xA38 + LAYOUT_102_P16));
+    var_v0 = arg0->unkA38;
     if (var_v0 != 0) {
         var_v0 = func_00013E50(var_v0);
-        M2C_FIELD(arg0, s32 *, (0xA38 + LAYOUT_102_P16)) = 0;
+        arg0->unkA38 = 0;
     }
     return var_v0;
 }

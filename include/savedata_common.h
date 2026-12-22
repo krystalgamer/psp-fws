@@ -48,6 +48,33 @@ typedef struct SdSaveParam {
     s32 unkA48;
 } SdSaveParam;
 
+typedef struct SdSaveEntry {
+    void *vptr;
+    char *name;
+    u32 nameLen;
+    u32 nameCap;
+    s32 state;
+    u16 title[0x80];
+    s32 titleLen;
+    u16 detail[0x400];
+    s32 detailLen;
+    u16 subTitle[0x80];
+    s32 subTitleLen;
+#if FW_VERSION == 102
+    u8 padA20_102[0x10];
+#endif
+    char *iconBuf;
+    s32 iconBufSize;
+    s32 iconSize;
+    s32 unkA2C;
+    u8 unkA30;
+    u8 padA31[3];
+    s32 sfoHandle;
+    s32 unkA38;
+    s32 unkA3C;
+    s32 unkA40;
+} SdSaveEntry;
+
 typedef struct SuStateObj {
     s32 unk00;
     s32 unk04;
@@ -145,7 +172,8 @@ typedef struct SuConfig8 {
 } SuConfig8;
 
 typedef struct SuEventArg {
-    u8 pad0[0xC];
+    u8 pad0[8];
+    u32 flags;
     s32 code;
 } SuEventArg;
 

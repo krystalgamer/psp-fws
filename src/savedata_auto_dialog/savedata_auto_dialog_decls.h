@@ -1729,8 +1729,8 @@ s32 func_000008F0(s32);
 void func_00000928(void);
 u8 func_00000938(void);
 s32 func_00000944(s32);
-void func_00000974(void *arg0, void *arg1);
-void func_0000099C(void *o, void *x, u16 *src);
+void func_00000974(SdSaveEntry *arg0, void *arg1);
+void func_0000099C(SdSaveEntry *o, SdSaveParam *x, u16 *src);
 s32 func_00000A10(void);
 s32 func_00000A2C(SuStateObj *self, SuStateObj *p);
 void func_00000A5C(void);
@@ -1852,7 +1852,7 @@ void func_00005C50(s32 *arg0, s32 *arg1);
 void func_00005CE8(VList *l, void *const *v);
 void func_00005D68(VList *l, void *const *v);
 void func_00005DE8(s32 arg0);
-void func_00005E74(s32 arg0, void *arg1);
+void func_00005E74(s32 arg0, SuEventArg *arg1);
 void func_00005EB4(void);
 s32 func_00006038(void *arg0, s32 arg1);
 s32 func_0000618C(void *, s32);
@@ -2149,14 +2149,14 @@ s32 func_0000E6EC(s32 arg0);
 void func_0000E728(M2C_UNK **arg0);
 void func_0000E764(s32 **arg0);
 void func_0000E7A4(SdSaveParam *arg0);
-void func_0000E7E0(s32 arg0);
-void func_0000E834(void *arg0);
+void func_0000E7E0(SdSaveEntry *arg0);
+void func_0000E834(SdSaveEntry *arg0);
 s32 func_0000E870(void *o);
 void func_0000E900(SuStateObj *arg0);
 s32 func_0000E95C(void *o);
-void func_0000E9F8(SdSaveParam *arg0);
+void func_0000E9F8(SdSaveEntry *arg0);
 #if FW_VERSION == 100
-void func_0000EA3C(void *arg0, void *buf);
+void func_0000EA3C(SdSaveEntry *arg0, void *buf);
 #else
 s32 func_0000EA3C(s32, s32);
 #endif

@@ -41,7 +41,7 @@ void func_00006504(void *o) {
         idx = obj_2->list->curIndex;
     }
     p = func_00012CB4((Class_000227B8Ex *) l, idx);
-    func_0000CE64((SdSaveParam *)(((SuListItem *)(p))->entry));
+    func_0000CE64((SdSaveEntry *)(((SuListItem *)(p))->entry));
     func_000111EC(obj->unk1C);
     v = (void **)obj_2->host;
     ((void (*)(void **, void *))((SuVt *)(*v))->fn44)(v, &D_00021FAC);
@@ -403,7 +403,7 @@ extern "C" s32 func_00008DC4(s32, s32);
 extern "C" void func_00009868(s32 arg0, VWStr *arg1, s32 arg2, s32 arg3);
 extern "C" void func_00009A08(SuStateObj *);
 extern "C" void func_00009AB8(SuStateObj *);
-extern "C" s32 func_0000CE64(SdSaveParam *);
+extern "C" s32 func_0000CE64(SdSaveEntry *);
 extern "C" s32 func_0000CE9C(SdSaveParam *);
 extern "C" void func_0000E500(void *, s32);
 
@@ -474,7 +474,7 @@ extern "C" void func_00006D58(s32 cancelled, Obj72F0 *self, s32 job, u32 err) {
         if (func_0000CE9C((SdSaveParam *)(data)) != 0) {
             func_00010104(2, 1);
             func_000065FC(0x12);
-            func_0000CE64((SdSaveParam *)(data));
+            func_0000CE64((SdSaveEntry *)(data));
             const u16 *txt = (const u16 *)scePaf_BB3CBD19((s32)self->unk1C->GetView(), &D_00020DB4, -1);
             sp.s.buf = (u16 *)&PRX_ZERO;
             sp.s.len = 0;
@@ -923,7 +923,7 @@ extern "C" void func_000080E0(void *o) {
         idx = obj_2->list->curIndex;
     }
     p = func_00012CB4((Class_000227B8Ex *) l, idx);
-    func_0000CE64((SdSaveParam *)(((SuListItem *)(p))->entry));
+    func_0000CE64((SdSaveEntry *)(((SuListItem *)(p))->entry));
     v = (void **)obj_2->host;
     ((void (*)(void **))((SuVt *)(*v))->fn1C)(v);
     func_000111EC(obj->unk1C);

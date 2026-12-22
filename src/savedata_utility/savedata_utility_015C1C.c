@@ -181,7 +181,7 @@ s32 func_00016138(SdPreviewLoader *self, SuTable10 * t) {
     VStr *name;
     void *w;
 
-    func_00015834((s32) self->item);
+    func_00015834((SdSaveEntry *) self->item);
     name = (VStr *) ((u8 *) self->item + 4);
     name->Assign((const char *) func_000098BC(t, self->curIndex));
     func_0000B978((SuStateObj *)(self), 2);
@@ -288,7 +288,7 @@ s32 func_0000EDB8(SdPreviewLoader *o) {
         o->curIndex = k;
         o->nextIndex = -1;
     }
-    func_00015834((s32)o->item);
+    func_00015834((SdSaveEntry *) o->item);
     p = (SuPageCtx *)(o->owner);
     q = (u8 *) (void *)o->item + 4;
     ((VStr *) q)->Assign((const char *) func_000098BC(p->table, o->curIndex));
