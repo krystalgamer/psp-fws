@@ -4,6 +4,7 @@
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 #include "common.h"
 #include "k1.h"
+#define ME_WRAPPER_RPC_IMPL
 #include "me_wrapper_decls.h"
 
 typedef struct {
@@ -17,9 +18,8 @@ extern SceUID D_00001A34;
 s32 sceKernelWaitEventFlag(SceUID evid, u32 bits, u32 wait, u32 *outBits, u32 *timeout);
 
 /* 1.00 takes nine fixed arguments; callers use the variadic prototype */
-s32 meRpcCall(s32 cmd, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) __asm__("sceMeWrapper_driver_3D5F109C");
 
-s32 meRpcCall(s32 cmd, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
+s32 sceMeWrapper_driver_3D5F109C(s32 cmd, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
     volatile s32 *rpc = (volatile s32 *)0xBFC00600;
     s32 ret;
 
@@ -41,11 +41,7 @@ s32 meRpcCall(s32 cmd, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s
     return ret;
 }
 
-s32 sceMeWrapper_driver_D1EA3DFD(s32 cmd, ...);
-
-s32 meRpcCallFlush(s32 cmd, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) __asm__("sceMeWrapper_driver_D1EA3DFD");
-
-s32 meRpcCallFlush(s32 cmd, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
+s32 sceMeWrapper_driver_D1EA3DFD(s32 cmd, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
     volatile s32 *rpc = (volatile s32 *)0xBFC00600;
     s32 ret;
 

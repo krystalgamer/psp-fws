@@ -691,7 +691,7 @@ s32 lflash_read_only_mode(s32 mode);
 void *memcpy(void *dst, const void *src, SceSize n);
 void *memset(void *s, s32 c, SceSize n);
 s32 module_reboot_before(void);
-void sceBzero(void *s, SceSize n) __asm__("bzero");
+void bzero(void *s, SceSize n);
 s32 sceIoAddDrv(SceIoDeviceTable *drv);
 s32 sceIoAssign(const char *dev1, const char *dev2, const char *dev3, s32 mode, void *unk1, s32 unk2);
 s32 sceIoClose(SceUID fd);

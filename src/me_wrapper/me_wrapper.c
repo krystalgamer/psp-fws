@@ -704,7 +704,6 @@ extern SceUID D_00001A34;
 s32 sceKernelWaitEventFlag(SceUID evid, u32 bits, u32 wait, u32 *outBits, u32 *timeout);
 
 /* 1.00 takes nine fixed arguments; callers use the variadic prototype */
-s32 meRpcCall(s32 cmd, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) __asm__("sceMeWrapper_driver_3D5F109C");
 #endif
 
 #if FW_VERSION == 201

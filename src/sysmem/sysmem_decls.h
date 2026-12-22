@@ -5,15 +5,11 @@
 #include "m2c_macros.h"
 
 #if FW_VERSION == 102 || FW_VERSION == 103
-#define LIBSYM_memchr __asm__("memchr")
-#else
-#define LIBSYM_memchr
+#define func_000070E0 memchr
 #endif
 
 #if FW_VERSION == 102 || FW_VERSION == 103
-#define LIBSYM_strlen __asm__("strlen")
-#else
-#define LIBSYM_strlen
+#define func_00007118 strlen
 #endif
 
 struct D_0000F8C4_s {
@@ -513,8 +509,8 @@ void func_000065F8(u8 *arg0, u8 *arg1);
 s32 func_00006620(void);
 void func_00006C10(SceSysmemUidCB *root, char *rootName, SceSysmemUidCB *metaRoot, char *metaRootName);
 s32 func_00006D84(SceSysmemUidCB *parent, SceSysmemUidCB *uidType, SceSysmemUidCB *metaUidType, char *namePtr, char *metaName, s32 size, SceSysmemUidLookupFunc *funcTable, SceSysmemUidLookupFunc *metaFuncTable, SceSysmemUidCB **uidTypeOut);
-void *func_000070E0(const void *s, s32 c, s32 n) LIBSYM_memchr;
-s32 func_00007118(const char *s) LIBSYM_strlen;
+void *func_000070E0(const void *s, s32 c, s32 n);
+s32 func_00007118(const char *s);
 s32 func_00007A38(s32 arg0, s32 arg1);
 #if FW_VERSION == 100
 s32 func_00007AE4(u32 mode, u32 maskA, u32 maskB, volatile u32 *val);
