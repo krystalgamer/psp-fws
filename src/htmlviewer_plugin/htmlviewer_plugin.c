@@ -107,104 +107,104 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_0000018C);
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
-void func_0000020C(void *arg0) {
-    void *temp_s1;
+void func_0000020C(HvThreadObj *arg0) {
+    paf::Cond *temp_s1;
 
-    temp_s1 = arg0 + 0x14;
-    ((HvThreadObj *)arg0)->vtable = &D_000063C0;
-    sceKernelWaitSema(((HvThreadObj *)arg0)->semaId, 1, NULL);
-    ((HvThreadObj *)arg0)->stopping = 1;
-    ((paf::Cond *) ((s32) temp_s1))->paf::Cond::Notify();
-    sceKernelSignalSema(((HvThreadObj *)arg0)->semaId, 1);
+    temp_s1 = (paf::Cond *)((u8 *)arg0 + 0x14);
+    arg0->vtable = &D_000063C0;
+    sceKernelWaitSema(arg0->semaId, 1, NULL);
+    arg0->stopping = 1;
+    temp_s1->paf::Cond::Notify();
+    sceKernelSignalSema(arg0->semaId, 1);
     ((paf::Thread *) (arg0))->paf::Thread::Join();
-    ((paf::Cond *) ((s32) temp_s1))->paf::Cond::~Cond();
-    sceKernelDeleteSema(((HvThreadObj *)arg0)->semaId);
+    temp_s1->paf::Cond::~Cond();
+    sceKernelDeleteSema(arg0->semaId);
     _ZN3paf6ThreadD2Ev(arg0);
 }
 #endif
 
 #if FW_VERSION == 260
-void func_0000020C(void *arg0) {
-    s32 temp_s1;
+void func_0000020C(HvThreadObj *arg0) {
+    paf::Cond *temp_s1;
 
-    temp_s1 = arg0 + 0x14;
-    ((HvThreadObj *)arg0)->vtable = &D_00005C40_v260;
-    sceKernelWaitSema(((HvThreadObj *)arg0)->semaId, 1, NULL);
-    ((HvThreadObj *)arg0)->stopping = 1;
-    ((paf::Cond *) (temp_s1))->paf::Cond::Notify();
-    sceKernelSignalSema(((HvThreadObj *)arg0)->semaId, 1);
+    temp_s1 = (paf::Cond *)((u8 *)arg0 + 0x14);
+    arg0->vtable = &D_00005C40_v260;
+    sceKernelWaitSema(arg0->semaId, 1, NULL);
+    arg0->stopping = 1;
+    temp_s1->paf::Cond::Notify();
+    sceKernelSignalSema(arg0->semaId, 1);
     ((paf::Thread *) (arg0))->paf::Thread::Join();
-    ((paf::Cond *) (temp_s1))->paf::Cond::~Cond();
-    sceKernelDeleteSema(((HvThreadObj *)arg0)->semaId);
+    temp_s1->paf::Cond::~Cond();
+    sceKernelDeleteSema(arg0->semaId);
     _ZN3paf6ThreadD2Ev(arg0);
 }
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
-void func_00000290(void *arg0) {
-    void *temp_s1;
+void func_00000290(HvThreadObj *arg0) {
+    paf::Cond *temp_s1;
 
-    temp_s1 = arg0 + 0x14;
-    ((HvThreadObj *)arg0)->vtable = &D_000063C0;
-    sceKernelWaitSema(((HvThreadObj *)arg0)->semaId, 1, NULL);
-    ((HvThreadObj *)arg0)->stopping = 1;
-    ((paf::Cond *) ((s32) temp_s1))->paf::Cond::Notify();
-    sceKernelSignalSema(((HvThreadObj *)arg0)->semaId, 1);
+    temp_s1 = (paf::Cond *)((u8 *)arg0 + 0x14);
+    arg0->vtable = &D_000063C0;
+    sceKernelWaitSema(arg0->semaId, 1, NULL);
+    arg0->stopping = 1;
+    temp_s1->paf::Cond::Notify();
+    sceKernelSignalSema(arg0->semaId, 1);
     ((paf::Thread *) (arg0))->paf::Thread::Join();
-    ((paf::Cond *) ((s32) temp_s1))->paf::Cond::~Cond();
-    sceKernelDeleteSema(((HvThreadObj *)arg0)->semaId);
+    temp_s1->paf::Cond::~Cond();
+    sceKernelDeleteSema(arg0->semaId);
     _ZN3paf6ThreadD2Ev(arg0);
 }
 #endif
 
 #if FW_VERSION == 260
-void func_00000290(void *arg0) {
-    s32 temp_s1;
+void func_00000290(HvThreadObj *arg0) {
+    paf::Cond *temp_s1;
 
-    temp_s1 = arg0 + 0x14;
-    ((HvThreadObj *)arg0)->vtable = &D_00005C40_v260;
-    sceKernelWaitSema(((HvThreadObj *)arg0)->semaId, 1, NULL);
-    ((HvThreadObj *)arg0)->stopping = 1;
-    ((paf::Cond *) (temp_s1))->paf::Cond::Notify();
-    sceKernelSignalSema(((HvThreadObj *)arg0)->semaId, 1);
+    temp_s1 = (paf::Cond *)((u8 *)arg0 + 0x14);
+    arg0->vtable = &D_00005C40_v260;
+    sceKernelWaitSema(arg0->semaId, 1, NULL);
+    arg0->stopping = 1;
+    temp_s1->paf::Cond::Notify();
+    sceKernelSignalSema(arg0->semaId, 1);
     ((paf::Thread *) (arg0))->paf::Thread::Join();
-    ((paf::Cond *) (temp_s1))->paf::Cond::~Cond();
-    sceKernelDeleteSema(((HvThreadObj *)arg0)->semaId);
+    temp_s1->paf::Cond::~Cond();
+    sceKernelDeleteSema(arg0->semaId);
     _ZN3paf6ThreadD2Ev(arg0);
 }
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
-void func_00000314(void *arg0) {
-    void *temp_s1;
+void func_00000314(HvThreadObj *arg0) {
+    paf::Cond *temp_s1;
 
-    temp_s1 = arg0 + 0x14;
-    ((HvThreadObj *)arg0)->vtable = &D_000063C0;
-    sceKernelWaitSema(((HvThreadObj *)arg0)->semaId, 1, NULL);
-    ((HvThreadObj *)arg0)->stopping = 1;
-    ((paf::Cond *) ((s32) temp_s1))->paf::Cond::Notify();
-    sceKernelSignalSema(((HvThreadObj *)arg0)->semaId, 1);
+    temp_s1 = (paf::Cond *)((u8 *)arg0 + 0x14);
+    arg0->vtable = &D_000063C0;
+    sceKernelWaitSema(arg0->semaId, 1, NULL);
+    arg0->stopping = 1;
+    temp_s1->paf::Cond::Notify();
+    sceKernelSignalSema(arg0->semaId, 1);
     ((paf::Thread *) (arg0))->paf::Thread::Join();
-    ((paf::Cond *) ((s32) temp_s1))->paf::Cond::~Cond();
-    sceKernelDeleteSema(((HvThreadObj *)arg0)->semaId);
+    temp_s1->paf::Cond::~Cond();
+    sceKernelDeleteSema(arg0->semaId);
     _ZN3paf6ThreadD2Ev(arg0);
     operator delete((void *) (arg0));
 }
 #endif
 
 #if FW_VERSION == 260
-void func_00000314(void *arg0) {
-    s32 temp_s1;
+void func_00000314(HvThreadObj *arg0) {
+    paf::Cond *temp_s1;
 
-    temp_s1 = arg0 + 0x14;
-    ((HvThreadObj *)arg0)->vtable = &D_00005C40_v260;
-    sceKernelWaitSema(((HvThreadObj *)arg0)->semaId, 1, NULL);
-    ((HvThreadObj *)arg0)->stopping = 1;
-    ((paf::Cond *) (temp_s1))->paf::Cond::Notify();
-    sceKernelSignalSema(((HvThreadObj *)arg0)->semaId, 1);
+    temp_s1 = (paf::Cond *)((u8 *)arg0 + 0x14);
+    arg0->vtable = &D_00005C40_v260;
+    sceKernelWaitSema(arg0->semaId, 1, NULL);
+    arg0->stopping = 1;
+    temp_s1->paf::Cond::Notify();
+    sceKernelSignalSema(arg0->semaId, 1);
     ((paf::Thread *) (arg0))->paf::Thread::Join();
-    ((paf::Cond *) (temp_s1))->paf::Cond::~Cond();
-    sceKernelDeleteSema(((HvThreadObj *)arg0)->semaId);
+    temp_s1->paf::Cond::~Cond();
+    sceKernelDeleteSema(arg0->semaId);
     _ZN3paf6ThreadD2Ev(arg0);
     operator delete((void *) (arg0));
 }
