@@ -89,6 +89,21 @@ typedef struct {
 #endif
 } SceUmdDrive;
 
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    u8 unk4;
+    u8 unk5;
+    u8 unk6;
+} SceUmdCmdParam7;
+
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u16 unk2;
+} SceUmdCmdParam4;
+
+
 /* MODE SENSE/SELECT(10) parameters */
 typedef struct {
     u8 unk0;
@@ -541,11 +556,11 @@ s32 func_00008374(void *p, s32 n, s32 a, s32 b);
 s32 func_00008410(s32 n, void *buf);
 s32 func_000084A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_000087C4(u32 *out);
-s32 func_0000888C(struct Unk_func_0000888C_0 *arg0, u8 *arg1);
-s32 func_00008958(struct Unk_func_00008958_0 *arg0, struct Unk_func_00008958_1 *arg1);
-s32 func_00008CA0(struct Unk_func_00008CA0_0 *arg0, struct Unk_func_00008CA0_1 *arg1);
+s32 func_0000888C(SceUmdDrive *drive, u8 *param);
+s32 func_00008958(SceUmdDrive *drive, SceUmdCmdParam7 *param);
+s32 func_00008CA0(SceUmdDrive *drive, SceUmdCmdParam7 *param);
 s32 func_00008D08(void);
-s32 func_00008D8C(struct Unk_func_00008D8C_0 *arg0, struct Unk_func_00008D8C_1 *arg1);
+s32 func_00008D8C(SceUmdDrive *drive, SceUmdCmdParam4 *param);
 M2C_UNK *func_00008E58(void);
 s32 func_00008EC4(void);
 M2C_UNK *func_00008FE8(void);
@@ -631,18 +646,18 @@ s32 func_0000ADBC(void);
 s32 func_0000ADF0(s32, s32, s32);
 void func_0000AEA4(s32 arg0);
 void func_0000AF0C(u32 arg0);
-s32 func_0000AF24(void *arg0, u8 *arg1);
+s32 func_0000AF24(SceUmdDrive *drive, u8 *param);
 s32 func_0000AF38(void);
 s32 func_0000AF50(void);
-s32 func_0000AFF0(void *arg0, void *arg1);
+s32 func_0000AFF0(SceUmdDrive *drive, SceUmdCmdParam7 *param);
 void func_0000B0E0(void);
 s32 func_0000B2A0(void);
 u32 func_0000B2FC(void *common);
-s32 func_0000B308(void *arg0, void *arg1);
+s32 func_0000B308(SceUmdDrive *drive, SceUmdCmdParam7 *param);
 u32 func_0000B330(void *common);
 s32 func_0000B344(void);
 s32 func_0000B378(s32, s32, s32);
-s32 func_0000B3F4(void *arg0, void *arg1);
+s32 func_0000B3F4(SceUmdDrive *drive, SceUmdCmdParam4 *param);
 s32 func_0000B5A4(const SceUmdBlock256 *src);
 s32 func_0000B620(void);
 M2C_UNK *func_0000B634(void);

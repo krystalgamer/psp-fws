@@ -285,9 +285,9 @@ s32 func_0000A604(void) {
 }
 
 void func_0000A64C(void) {
-    M2C_FIELD(&D_00019AB0, s32 *, 0) = 0;
-    M2C_FIELD(&D_00019AB0, s32 *, 4) = 0;
-    M2C_FIELD(&D_00019AB0, s32 *, 8) = 0;
+    ((UmdCbSlot *)&D_00019AB0)->unk0 = 0;
+    ((UmdCbSlot *)&D_00019AB0)->unk4 = 0;
+    ((UmdCbSlot *)&D_00019AB0)->unk8 = 0;
 }
 
 INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000A664);

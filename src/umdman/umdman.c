@@ -8697,192 +8697,174 @@ s32 func_0000879C(SceUmdDrive *drive, u16 *param)
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-s32 func_0000AF24(void *arg0, u8 *arg1) {
-    s32 var_a4;
-    s8 *temp_v1;
-    void *temp_v0;
+s32 func_0000AF24(SceUmdDrive *drive, u8 *param) {
+    s32 ret = 0x80010016;
 
-    var_a4 = 0x80010016;
-    if (arg0 != NULL) {
-        temp_v0 = M2C_FIELD(arg0, void **, 0x18);
-        if (temp_v0 != NULL) {
-            temp_v1 = M2C_FIELD(temp_v0, s8 **, 0xC);
-            if (((temp_v1 == NULL) | (arg1 == NULL)) == 0) {
-                *temp_v1 = -0xC;
-                var_a4 = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), u8 *, 1) = (u8) *arg1;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 2) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 3) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 4) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 5) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 6) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 7) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 8) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 9) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 0xA) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 0xB) = 0;
+    if (drive != NULL) {
+        SceAtaCmd *cmd = drive->cmd;
+        if (cmd != NULL) {
+            u8 *buf = cmd->buf;
+            if (((buf == NULL) | (param == NULL)) == 0) {
+                buf[0] = 0xF4;
+                ret = 0;
+                drive->cmd->buf[1] = *param;
+                drive->cmd->buf[2] = 0;
+                drive->cmd->buf[3] = 0;
+                drive->cmd->buf[4] = 0;
+                drive->cmd->buf[5] = 0;
+                drive->cmd->buf[6] = 0;
+                drive->cmd->buf[7] = 0;
+                drive->cmd->buf[8] = 0;
+                drive->cmd->buf[9] = 0;
+                drive->cmd->buf[10] = 0;
+                drive->cmd->buf[11] = 0;
             }
         }
     }
-    return var_a4;
+    return ret;
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_0000AF24(void *arg0, u8 *arg1) {
-    s32 var_a4;
-    s8 *temp_v1;
-    void *temp_v0;
+s32 func_0000AF24(SceUmdDrive *drive, u8 *param) {
+    s32 ret = 0x80010016;
 
-    var_a4 = 0x80010016;
-    if (arg0 != NULL) {
-        temp_v0 = M2C_FIELD(arg0, void **, 0x1C);
-        if (temp_v0 != NULL) {
-            temp_v1 = M2C_FIELD(temp_v0, s8 **, 0x10);
-            if (((temp_v1 == NULL) | (arg1 == NULL)) == 0) {
-                *temp_v1 = -0xC;
-                var_a4 = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), u8 *, 1) = (u8) *arg1;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 2) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 3) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 4) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 5) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 6) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 7) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 8) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 9) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 0xA) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 0xB) = 0;
+    if (drive != NULL) {
+        SceAtaCmd *cmd = drive->cmd;
+        if (cmd != NULL) {
+            u8 *buf = cmd->buf;
+            if (((buf == NULL) | (param == NULL)) == 0) {
+                buf[0] = 0xF4;
+                ret = 0;
+                drive->cmd->buf[1] = *param;
+                drive->cmd->buf[2] = 0;
+                drive->cmd->buf[3] = 0;
+                drive->cmd->buf[4] = 0;
+                drive->cmd->buf[5] = 0;
+                drive->cmd->buf[6] = 0;
+                drive->cmd->buf[7] = 0;
+                drive->cmd->buf[8] = 0;
+                drive->cmd->buf[9] = 0;
+                drive->cmd->buf[10] = 0;
+                drive->cmd->buf[11] = 0;
             }
         }
     }
-    return var_a4;
+    return ret;
 }
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-s32 func_0000AFF0(void *arg0, void *arg1) {
-    s32 var_a3;
-    s8 *temp_v1;
-    void *temp_v0;
+s32 func_0000AFF0(SceUmdDrive *drive, SceUmdCmdParam7 *param) {
+    s32 ret = 0x80010016;
 
-    var_a3 = 0x80010016;
-    if (arg0 != NULL) {
-        temp_v0 = M2C_FIELD(arg0, void **, 0x18);
-        if (temp_v0 != NULL) {
-            temp_v1 = M2C_FIELD(temp_v0, s8 **, 0xC);
-            if (((temp_v1 == NULL) | (arg1 == NULL)) == 0) {
-                *temp_v1 = -0xD;
-                var_a3 = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), u8 *, 1) = (u8) M2C_FIELD(arg1, u8 *, 6);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 2) = (s8) ((u16) M2C_FIELD(arg1, u16 *, 0) >> 8);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), u8 *, 3) = (u8) M2C_FIELD(arg1, u16 *, 0);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 4) = (s8) ((u16) M2C_FIELD(arg1, u16 *, 2) >> 8);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), u8 *, 5) = (u8) M2C_FIELD(arg1, u16 *, 2);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 6) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 7) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 8) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 9) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 0xA) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 0xB) = 0;
+    if (drive != NULL) {
+        SceAtaCmd *cmd = drive->cmd;
+        if (cmd != NULL) {
+            u8 *buf = cmd->buf;
+            if (((buf == NULL) | (param == NULL)) == 0) {
+                buf[0] = 0xF3;
+                ret = 0;
+                drive->cmd->buf[1] = param->unk6;
+                drive->cmd->buf[2] = param->unk0 >> 8;
+                drive->cmd->buf[3] = param->unk0;
+                drive->cmd->buf[4] = param->unk2 >> 8;
+                drive->cmd->buf[5] = param->unk2;
+                drive->cmd->buf[6] = 0;
+                drive->cmd->buf[7] = 0;
+                drive->cmd->buf[8] = 0;
+                drive->cmd->buf[9] = 0;
+                drive->cmd->buf[10] = 0;
+                drive->cmd->buf[11] = 0;
             }
         }
     }
-    return var_a3;
+    return ret;
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_0000AFF0(void *arg0, void *arg1) {
-    s32 var_a3;
-    s8 *temp_v1;
-    void *temp_v0;
+s32 func_0000AFF0(SceUmdDrive *drive, SceUmdCmdParam7 *param) {
+    s32 ret = 0x80010016;
 
-    var_a3 = 0x80010016;
-    if (arg0 != NULL) {
-        temp_v0 = M2C_FIELD(arg0, void **, 0x1C);
-        if (temp_v0 != NULL) {
-            temp_v1 = M2C_FIELD(temp_v0, s8 **, 0x10);
-            if (((temp_v1 == NULL) | (arg1 == NULL)) == 0) {
-                *temp_v1 = -0xD;
-                var_a3 = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), u8 *, 1) = (u8) M2C_FIELD(arg1, u8 *, 6);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 2) = (s8) ((u16) M2C_FIELD(arg1, u16 *, 0) >> 8);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), u8 *, 3) = (u8) M2C_FIELD(arg1, u16 *, 0);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 4) = (s8) ((u16) M2C_FIELD(arg1, u16 *, 2) >> 8);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), u8 *, 5) = (u8) M2C_FIELD(arg1, u16 *, 2);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 6) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 7) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 8) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 9) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 0xA) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 0xB) = 0;
+    if (drive != NULL) {
+        SceAtaCmd *cmd = drive->cmd;
+        if (cmd != NULL) {
+            u8 *buf = cmd->buf;
+            if (((buf == NULL) | (param == NULL)) == 0) {
+                buf[0] = 0xF3;
+                ret = 0;
+                drive->cmd->buf[1] = param->unk6;
+                drive->cmd->buf[2] = param->unk0 >> 8;
+                drive->cmd->buf[3] = param->unk0;
+                drive->cmd->buf[4] = param->unk2 >> 8;
+                drive->cmd->buf[5] = param->unk2;
+                drive->cmd->buf[6] = 0;
+                drive->cmd->buf[7] = 0;
+                drive->cmd->buf[8] = 0;
+                drive->cmd->buf[9] = 0;
+                drive->cmd->buf[10] = 0;
+                drive->cmd->buf[11] = 0;
             }
         }
     }
-    return var_a3;
+    return ret;
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
-s32 func_0000888C(struct Unk_func_0000888C_0 *arg0, u8 *arg1) {
-    s32 var_a4;
-    s8 *temp_v1;
-    struct Unk_func_0000888C_temp_v0 *temp_v0;
+s32 func_0000888C(SceUmdDrive *drive, u8 *param) {
+    s32 ret = 0x80010016;
 
-    var_a4 = 0x80010016;
-    if (arg0 != NULL) {
-        temp_v0 = arg0->unk18;
-        if (temp_v0 != NULL) {
-            temp_v1 = temp_v0->unkC;
-            if (((temp_v1 == NULL) | (arg1 == NULL)) == 0) {
-                *temp_v1 = -0xC;
-                var_a4 = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), u8 *, 1) = (u8) *arg1;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 2) = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 3) = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 4) = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 5) = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 6) = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 7) = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 8) = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 9) = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 0xA) = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 0xB) = 0;
+    if (drive != NULL) {
+        SceAtaCmd *cmd = drive->cmd;
+        if (cmd != NULL) {
+            u8 *buf = cmd->buf;
+            if (((buf == NULL) | (param == NULL)) == 0) {
+                buf[0] = 0xF4;
+                ret = 0;
+                drive->cmd->buf[1] = *param;
+                drive->cmd->buf[2] = 0;
+                drive->cmd->buf[3] = 0;
+                drive->cmd->buf[4] = 0;
+                drive->cmd->buf[5] = 0;
+                drive->cmd->buf[6] = 0;
+                drive->cmd->buf[7] = 0;
+                drive->cmd->buf[8] = 0;
+                drive->cmd->buf[9] = 0;
+                drive->cmd->buf[10] = 0;
+                drive->cmd->buf[11] = 0;
             }
         }
     }
-    return var_a4;
+    return ret;
 }
 
-s32 func_00008958(struct Unk_func_00008958_0 *arg0, struct Unk_func_00008958_1 *arg1) {
-    s32 var_a3;
-    s8 *temp_v1;
-    struct Unk_func_00008958_temp_v0 *temp_v0;
+s32 func_00008958(SceUmdDrive *drive, SceUmdCmdParam7 *param) {
+    s32 ret = 0x80010016;
 
-    var_a3 = 0x80010016;
-    if (arg0 != NULL) {
-        temp_v0 = arg0->unk18;
-        if (temp_v0 != NULL) {
-            temp_v1 = temp_v0->unkC;
-            if (((temp_v1 == NULL) | (arg1 == NULL)) == 0) {
-                *temp_v1 = -0xD;
-                var_a3 = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), u8 *, 1) = (u8) arg1->unk6;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 2) = (s8) ((u16) arg1->unk0 >> 8);
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), u8 *, 3) = (u8) arg1->unk0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 4) = (s8) ((u16) arg1->unk2 >> 8);
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), u8 *, 5) = (u8) arg1->unk2;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 6) = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 7) = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 8) = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 9) = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 0xA) = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 0xB) = 0;
+    if (drive != NULL) {
+        SceAtaCmd *cmd = drive->cmd;
+        if (cmd != NULL) {
+            u8 *buf = cmd->buf;
+            if (((buf == NULL) | (param == NULL)) == 0) {
+                buf[0] = 0xF3;
+                ret = 0;
+                drive->cmd->buf[1] = param->unk6;
+                drive->cmd->buf[2] = param->unk0 >> 8;
+                drive->cmd->buf[3] = param->unk0;
+                drive->cmd->buf[4] = param->unk2 >> 8;
+                drive->cmd->buf[5] = param->unk2;
+                drive->cmd->buf[6] = 0;
+                drive->cmd->buf[7] = 0;
+                drive->cmd->buf[8] = 0;
+                drive->cmd->buf[9] = 0;
+                drive->cmd->buf[10] = 0;
+                drive->cmd->buf[11] = 0;
             }
         }
     }
-    return var_a3;
+    return ret;
 }
 #endif
 
@@ -8919,194 +8901,176 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000B1C0);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-s32 func_0000B308(void *arg0, void *arg1) {
-    s32 var_a3;
-    s8 *temp_v1;
-    void *temp_v0;
+s32 func_0000B308(SceUmdDrive *drive, SceUmdCmdParam7 *param) {
+    s32 ret = 0x80010016;
 
-    var_a3 = 0x80010016;
-    if (arg0 != NULL) {
-        temp_v0 = M2C_FIELD(arg0, void **, 0x18);
-        if (temp_v0 != NULL) {
-            temp_v1 = M2C_FIELD(temp_v0, s8 **, 0xC);
-            if (((temp_v1 == NULL) | (arg1 == NULL)) == 0) {
-                *temp_v1 = -0xF;
-                var_a3 = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), u8 *, 1) = (u8) M2C_FIELD(arg1, u8 *, 4);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), u8 *, 2) = (u8) M2C_FIELD(arg1, u8 *, 5);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 3) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 4) = (s8) ((u16) M2C_FIELD(arg1, u16 *, 0) >> 8);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), u8 *, 5) = (u8) M2C_FIELD(arg1, u16 *, 0);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 6) = (s8) ((u16) M2C_FIELD(arg1, u16 *, 2) >> 8);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), u8 *, 7) = (u8) M2C_FIELD(arg1, u16 *, 2);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), u8 *, 8) = (u8) M2C_FIELD(arg1, u8 *, 6);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 9) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 0xA) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 0xB) = 0;
+    if (drive != NULL) {
+        SceAtaCmd *cmd = drive->cmd;
+        if (cmd != NULL) {
+            u8 *buf = cmd->buf;
+            if (((buf == NULL) | (param == NULL)) == 0) {
+                buf[0] = 0xF1;
+                ret = 0;
+                drive->cmd->buf[1] = param->unk4;
+                drive->cmd->buf[2] = param->unk5;
+                drive->cmd->buf[3] = 0;
+                drive->cmd->buf[4] = param->unk0 >> 8;
+                drive->cmd->buf[5] = param->unk0;
+                drive->cmd->buf[6] = param->unk2 >> 8;
+                drive->cmd->buf[7] = param->unk2;
+                drive->cmd->buf[8] = param->unk6;
+                drive->cmd->buf[9] = 0;
+                drive->cmd->buf[10] = 0;
+                drive->cmd->buf[11] = 0;
             }
         }
     }
-    return var_a3;
+    return ret;
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_0000B308(void *arg0, void *arg1) {
-    s32 var_a3;
-    s8 *temp_v1;
-    void *temp_v0;
+s32 func_0000B308(SceUmdDrive *drive, SceUmdCmdParam7 *param) {
+    s32 ret = 0x80010016;
 
-    var_a3 = 0x80010016;
-    if (arg0 != NULL) {
-        temp_v0 = M2C_FIELD(arg0, void **, 0x1C);
-        if (temp_v0 != NULL) {
-            temp_v1 = M2C_FIELD(temp_v0, s8 **, 0x10);
-            if (((temp_v1 == NULL) | (arg1 == NULL)) == 0) {
-                *temp_v1 = -0xF;
-                var_a3 = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), u8 *, 1) = (u8) M2C_FIELD(arg1, u8 *, 4);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), u8 *, 2) = (u8) M2C_FIELD(arg1, u8 *, 5);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 3) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 4) = (s8) ((u16) M2C_FIELD(arg1, u16 *, 0) >> 8);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), u8 *, 5) = (u8) M2C_FIELD(arg1, u16 *, 0);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 6) = (s8) ((u16) M2C_FIELD(arg1, u16 *, 2) >> 8);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), u8 *, 7) = (u8) M2C_FIELD(arg1, u16 *, 2);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), u8 *, 8) = (u8) M2C_FIELD(arg1, u8 *, 6);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 9) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 0xA) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 0xB) = 0;
+    if (drive != NULL) {
+        SceAtaCmd *cmd = drive->cmd;
+        if (cmd != NULL) {
+            u8 *buf = cmd->buf;
+            if (((buf == NULL) | (param == NULL)) == 0) {
+                buf[0] = 0xF1;
+                ret = 0;
+                drive->cmd->buf[1] = param->unk4;
+                drive->cmd->buf[2] = param->unk5;
+                drive->cmd->buf[3] = 0;
+                drive->cmd->buf[4] = param->unk0 >> 8;
+                drive->cmd->buf[5] = param->unk0;
+                drive->cmd->buf[6] = param->unk2 >> 8;
+                drive->cmd->buf[7] = param->unk2;
+                drive->cmd->buf[8] = param->unk6;
+                drive->cmd->buf[9] = 0;
+                drive->cmd->buf[10] = 0;
+                drive->cmd->buf[11] = 0;
             }
         }
     }
-    return var_a3;
+    return ret;
 }
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-s32 func_0000B3F4(void *arg0, void *arg1) {
-    s32 var_a3;
-    s8 *temp_v1;
-    void *temp_v0;
+s32 func_0000B3F4(SceUmdDrive *drive, SceUmdCmdParam4 *param) {
+    s32 ret = 0x80010016;
 
-    var_a3 = 0x80010016;
-    if (arg0 != NULL) {
-        temp_v0 = M2C_FIELD(arg0, void **, 0x18);
-        if (temp_v0 != NULL) {
-            temp_v1 = M2C_FIELD(temp_v0, s8 **, 0xC);
-            if (((temp_v1 == NULL) | (arg1 == NULL)) == 0) {
-                *temp_v1 = -7;
-                var_a3 = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), u8 *, 1) = (u8) M2C_FIELD(arg1, u8 *, 0);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 2) = (s8) ((u16) M2C_FIELD(arg1, u16 *, 2) >> 8);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), u8 *, 3) = (u8) M2C_FIELD(arg1, u16 *, 2);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 4) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 5) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 6) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 7) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 8) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 9) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 0xA) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 0xB) = 0;
+    if (drive != NULL) {
+        SceAtaCmd *cmd = drive->cmd;
+        if (cmd != NULL) {
+            u8 *buf = cmd->buf;
+            if (((buf == NULL) | (param == NULL)) == 0) {
+                buf[0] = 0xF9;
+                ret = 0;
+                drive->cmd->buf[1] = param->unk0;
+                drive->cmd->buf[2] = param->unk2 >> 8;
+                drive->cmd->buf[3] = param->unk2;
+                drive->cmd->buf[4] = 0;
+                drive->cmd->buf[5] = 0;
+                drive->cmd->buf[6] = 0;
+                drive->cmd->buf[7] = 0;
+                drive->cmd->buf[8] = 0;
+                drive->cmd->buf[9] = 0;
+                drive->cmd->buf[10] = 0;
+                drive->cmd->buf[11] = 0;
             }
         }
     }
-    return var_a3;
+    return ret;
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_0000B3F4(void *arg0, void *arg1) {
-    s32 var_a3;
-    s8 *temp_v1;
-    void *temp_v0;
+s32 func_0000B3F4(SceUmdDrive *drive, SceUmdCmdParam4 *param) {
+    s32 ret = 0x80010016;
 
-    var_a3 = 0x80010016;
-    if (arg0 != NULL) {
-        temp_v0 = M2C_FIELD(arg0, void **, 0x1C);
-        if (temp_v0 != NULL) {
-            temp_v1 = M2C_FIELD(temp_v0, s8 **, 0x10);
-            if (((temp_v1 == NULL) | (arg1 == NULL)) == 0) {
-                *temp_v1 = -7;
-                var_a3 = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), u8 *, 1) = (u8) M2C_FIELD(arg1, u8 *, 0);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 2) = (s8) ((u16) M2C_FIELD(arg1, u16 *, 2) >> 8);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), u8 *, 3) = (u8) M2C_FIELD(arg1, u16 *, 2);
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 4) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 5) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 6) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 7) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 8) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 9) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 0xA) = 0;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x10), s8 *, 0xB) = 0;
+    if (drive != NULL) {
+        SceAtaCmd *cmd = drive->cmd;
+        if (cmd != NULL) {
+            u8 *buf = cmd->buf;
+            if (((buf == NULL) | (param == NULL)) == 0) {
+                buf[0] = 0xF9;
+                ret = 0;
+                drive->cmd->buf[1] = param->unk0;
+                drive->cmd->buf[2] = param->unk2 >> 8;
+                drive->cmd->buf[3] = param->unk2;
+                drive->cmd->buf[4] = 0;
+                drive->cmd->buf[5] = 0;
+                drive->cmd->buf[6] = 0;
+                drive->cmd->buf[7] = 0;
+                drive->cmd->buf[8] = 0;
+                drive->cmd->buf[9] = 0;
+                drive->cmd->buf[10] = 0;
+                drive->cmd->buf[11] = 0;
             }
         }
     }
-    return var_a3;
+    return ret;
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/umdman", func_00008B28);
 
-s32 func_00008CA0(struct Unk_func_00008CA0_0 *arg0, struct Unk_func_00008CA0_1 *arg1) {
-    s32 var_a3;
-    s8 *temp_v1;
-    struct Unk_func_00008CA0_temp_v0 *temp_v0;
+s32 func_00008CA0(SceUmdDrive *drive, SceUmdCmdParam7 *param) {
+    s32 ret = 0x80010016;
 
-    var_a3 = 0x80010016;
-    if (arg0 != NULL) {
-        temp_v0 = arg0->unk18;
-        if (temp_v0 != NULL) {
-            temp_v1 = temp_v0->unkC;
-            if (((temp_v1 == NULL) | (arg1 == NULL)) == 0) {
-                *temp_v1 = -0xF;
-                var_a3 = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), u8 *, 1) = (u8) arg1->unk4;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), u8 *, 2) = (u8) arg1->unk5;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 3) = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 4) = (s8) ((u16) arg1->unk0 >> 8);
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), u8 *, 5) = (u8) arg1->unk0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 6) = (s8) ((u16) arg1->unk2 >> 8);
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), u8 *, 7) = (u8) arg1->unk2;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), u8 *, 8) = (u8) arg1->unk6;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 9) = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 0xA) = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 0xB) = 0;
+    if (drive != NULL) {
+        SceAtaCmd *cmd = drive->cmd;
+        if (cmd != NULL) {
+            u8 *buf = cmd->buf;
+            if (((buf == NULL) | (param == NULL)) == 0) {
+                buf[0] = 0xF1;
+                ret = 0;
+                drive->cmd->buf[1] = param->unk4;
+                drive->cmd->buf[2] = param->unk5;
+                drive->cmd->buf[3] = 0;
+                drive->cmd->buf[4] = param->unk0 >> 8;
+                drive->cmd->buf[5] = param->unk0;
+                drive->cmd->buf[6] = param->unk2 >> 8;
+                drive->cmd->buf[7] = param->unk2;
+                drive->cmd->buf[8] = param->unk6;
+                drive->cmd->buf[9] = 0;
+                drive->cmd->buf[10] = 0;
+                drive->cmd->buf[11] = 0;
             }
         }
     }
-    return var_a3;
+    return ret;
 }
 
-s32 func_00008D8C(struct Unk_func_00008D8C_0 *arg0, struct Unk_func_00008D8C_1 *arg1) {
-    s32 var_a3;
-    s8 *temp_v1;
-    struct Unk_func_00008D8C_temp_v0 *temp_v0;
+s32 func_00008D8C(SceUmdDrive *drive, SceUmdCmdParam4 *param) {
+    s32 ret = 0x80010016;
 
-    var_a3 = 0x80010016;
-    if (arg0 != NULL) {
-        temp_v0 = arg0->unk18;
-        if (temp_v0 != NULL) {
-            temp_v1 = temp_v0->unkC;
-            if (((temp_v1 == NULL) | (arg1 == NULL)) == 0) {
-                *temp_v1 = -7;
-                var_a3 = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), u8 *, 1) = (u8) arg1->unk0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 2) = (s8) ((u16) arg1->unk2 >> 8);
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), u8 *, 3) = (u8) arg1->unk2;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 4) = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 5) = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 6) = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 7) = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 8) = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 9) = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 0xA) = 0;
-                M2C_FIELD(M2C_FIELD(arg0->unk18, void **, 0xC), s8 *, 0xB) = 0;
+    if (drive != NULL) {
+        SceAtaCmd *cmd = drive->cmd;
+        if (cmd != NULL) {
+            u8 *buf = cmd->buf;
+            if (((buf == NULL) | (param == NULL)) == 0) {
+                buf[0] = 0xF9;
+                ret = 0;
+                drive->cmd->buf[1] = param->unk0;
+                drive->cmd->buf[2] = param->unk2 >> 8;
+                drive->cmd->buf[3] = param->unk2;
+                drive->cmd->buf[4] = 0;
+                drive->cmd->buf[5] = 0;
+                drive->cmd->buf[6] = 0;
+                drive->cmd->buf[7] = 0;
+                drive->cmd->buf[8] = 0;
+                drive->cmd->buf[9] = 0;
+                drive->cmd->buf[10] = 0;
+                drive->cmd->buf[11] = 0;
             }
         }
     }
-    return var_a3;
+    return ret;
 }
 #endif
 
@@ -9638,9 +9602,9 @@ s32 func_0000A604(void) {
 }
 
 void func_0000A64C(void) {
-    M2C_FIELD(&D_00019AB0, s32 *, 0) = 0;
-    M2C_FIELD(&D_00019AB0, s32 *, 4) = 0;
-    M2C_FIELD(&D_00019AB0, s32 *, 8) = 0;
+    ((UmdCbSlot *)&D_00019AB0)->unk0 = 0;
+    ((UmdCbSlot *)&D_00019AB0)->unk4 = 0;
+    ((UmdCbSlot *)&D_00019AB0)->unk8 = 0;
 }
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000A664);
