@@ -8249,8 +8249,7 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelExtendKernelStack);
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
-void func_00011B68(void *arg0, s32 arg1) {
-    SceThread *th = (SceThread *)arg0;
+void func_00011B68(SceThread *th, s32 arg1) {
     SceExtStack *blk;
 
     if ((s32)th->attr & 0x200000) {
@@ -8274,8 +8273,7 @@ void func_00011B68(void *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 270
-void func_00011B68(void *arg0, s32 arg1) {
-    SceThread *th = (SceThread *)arg0;
+void func_00011B68(SceThread *th, s32 arg1) {
     SceExtStack *blk;
 
     if ((s32)th->attr & 0x200000) {
@@ -8851,11 +8849,10 @@ INCLUDE_ASM("nonmatchings/threadman", func_0001415C);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void func_0000F50C(void *arg0, s32 arg1, s32 arg2) {
+void func_0000F50C(SceThread *th, s32 arg1, s32 arg2) {
     s32 var_a2;
     s32 var_a3;
 
-    SceThread *th = (SceThread *)arg0;
     if (arg1 != 0) {
         var_a2 = (s32)th->kStack;
         var_a3 = th->kStackSize;
@@ -8864,7 +8861,7 @@ void func_0000F50C(void *arg0, s32 arg1, s32 arg2) {
         var_a3 = th->stackSize;
     }
     Kprintf("\nThread (thid=0x%x) stack overflow\n Stack = 0x%x, Stack size = 0x%x, SP = 0x%x\n", th->uid, var_a2, var_a3, arg2);
-    func_0000F378(arg0 - (g_threadmanInfo.uidThreadType->size * 4));
+    func_0000F378((SceSysmemUidCB *)((u8 *)th - (g_threadmanInfo.uidThreadType->size * 4)));
 }
 
 INCLUDE_ASM("nonmatchings/threadman", func_0000F570);
@@ -9014,8 +9011,7 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelExtendKernelStack);
 #endif
 
 #if FW_VERSION >= 350
-void func_000127F8(struct Unk_func_000127F8_0 *arg0, s32 arg1) {
-    SceThread *th = (SceThread *)arg0;
+void func_000127F8(SceThread *th, s32 arg1) {
     SceExtStack *blk;
 
     if ((s32)th->attr & 0x200000) {
@@ -9039,8 +9035,7 @@ void func_000127F8(struct Unk_func_000127F8_0 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
-void func_000127F8(struct Unk_func_000127F8_0 *arg0, s32 arg1) {
-    SceThread *th = (SceThread *)arg0;
+void func_000127F8(SceThread *th, s32 arg1) {
     SceExtStack *blk;
 
     if ((s32)th->attr & 0x200000) {
@@ -9064,8 +9059,7 @@ void func_000127F8(struct Unk_func_000127F8_0 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 300 && FW_VERSION < 330
-void func_000127F8(struct Unk_func_000127F8_0 *arg0, s32 arg1) {
-    SceThread *th = (SceThread *)arg0;
+void func_000127F8(SceThread *th, s32 arg1) {
     SceExtStack *blk;
 
     if ((s32)th->attr & 0x200000) {
@@ -9557,8 +9551,7 @@ fail:
 
 INCLUDE_ASM("nonmatchings/threadman", sceKernelExtendKernelStack);
 
-void func_00012478(void *arg0, s32 arg1) {
-    SceThread *th = (SceThread *)arg0;
+void func_00012478(SceThread *th, s32 arg1) {
     SceExtStack *blk;
 
     if ((s32)th->attr & 0x200000) {

@@ -873,10 +873,8 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00001E8C);
 #endif
 
 #if FW_VERSION == 100
-s32 sceMpegQueryStreamOffset(void *arg0, void *arg1, void *arg2) {
+s32 sceMpegQueryStreamOffset(void *arg0, u8 *buf, u32 *offset) {
     u8 *ctx = *(u8 **)arg0;
-    u8 *buf = (u8 *)arg1;
-    u32 *offset = (u32 *)arg2;
     s32 ret;
     u32 off;
 

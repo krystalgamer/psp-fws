@@ -2481,8 +2481,7 @@ typedef struct SceThreadLink {
     struct SceThreadLink *prev;
 } SceThreadLink;
 
-s32 func_0000F378(s32 arg0) {
-    SceSysmemUidCB *cb = (SceSysmemUidCB *)arg0;
+s32 func_0000F378(SceSysmemUidCB *cb) {
     SceThread *th = UID_CB_TO_DATA(cb, g_threadmanInfo.uidThreadType, SceThread);
     SceThreadLink *deadHead;
     SceThreadLink *node = (SceThreadLink *)th;
@@ -2522,11 +2521,10 @@ s32 func_0000F378(s32 arg0) {
 INCLUDE_ASM("nonmatchings/threadman_0087C0", func_0000F378);
 #endif
 
-void func_0000F50C(void *arg0, s32 arg1, s32 arg2) {
+void func_0000F50C(SceThread *th, s32 arg1, s32 arg2) {
     s32 var_a2;
     s32 var_a3;
 
-    SceThread *th = (SceThread *)arg0;
     if (arg1 != 0) {
         var_a2 = (s32)th->kStack;
         var_a3 = th->kStackSize;
@@ -2535,7 +2533,7 @@ void func_0000F50C(void *arg0, s32 arg1, s32 arg2) {
         var_a3 = th->stackSize;
     }
     Kprintf("\nThread (thid=0x%x) stack overflow\n Stack = 0x%x, Stack size = 0x%x, SP = 0x%x\n", th->uid, var_a2, var_a3, arg2);
-    func_0000F378(arg0 - (g_threadmanInfo.uidThreadType->size * 4));
+    func_0000F378((SceSysmemUidCB *)((u8 *)th - (g_threadmanInfo.uidThreadType->size * 4)));
 }
 
 INCLUDE_ASM("nonmatchings/threadman_0087C0", func_0000F570);

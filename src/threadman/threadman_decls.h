@@ -1122,14 +1122,18 @@ s32 func_0000F1D0(struct Unk_func_0000F1D0_0 *arg0);
 s32 func_0000F1F8(void);
 s32 func_0000F218(struct Unk_func_0000F218_0 *arg0, struct Unk_func_0000F218_1 *arg1);
 s32 func_0000F264(void);
-s32 func_0000F378(s32);
-void func_0000F50C(void *arg0, s32 arg1, s32 arg2);
+s32 func_0000F378(SceSysmemUidCB *cb);
+void func_0000F50C(SceThread *th, s32 arg1, s32 arg2);
 s32 func_0000FD6C(void);
 void func_000106E4(s32 deleteThread, s32 exitStatus) __attribute__((noreturn));
-void func_00011B68(void *arg0, s32 arg1);
+void func_00011B68(SceThread *th, s32 arg1);
 void func_000123E0(SceThread *thread);
 void func_000126C4(SceThread *thread, SceKernelSysClock *out);
+#if FW_VERSION != 282
+void func_000127F8(SceThread *th, s32 arg1);
+#else
 void func_000127F8(struct Unk_func_000127F8_0 *arg0, s32 arg1);
+#endif
 s32 func_00012F30(void);
 #if FW_VERSION == 152 || FW_VERSION == 151 || FW_VERSION == 150
 void func_0001308C(SceThread *arg0);
