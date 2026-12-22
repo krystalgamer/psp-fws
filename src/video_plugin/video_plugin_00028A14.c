@@ -76,14 +76,15 @@ INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_00028C2C);
 
 // symbol: func_00028C9C
 
-s32 VidQueOwner_14::Post_00028C9C() {
+extern "C" s32 func_00028C9C(s32 self_raw) {
+    VidQueOwner_14 *self = (VidQueOwner_14 *)self_raw;
     CMsg msg;
 
     msg.type = 2;
     msg.arg0 = 0;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    que.Push(&msg);
+    self->que.Push(&msg);
     return 0;
 }
 
@@ -148,8 +149,6 @@ struct VidSyncOut_28DB0 {
     VidNode5C_28DB0 *a;
     VidNode64_28DB0 *b;
 };
-extern "C" s32 func_00028000(s32, VidNode5C_28DB0 *);
-extern "C" s32 func_00027268(s32, VidNode64_28DB0 *);
 extern "C" s32 func_00028DB0(VidSync_28DB0 *self, VidSyncOut_28DB0 *out) {
     ((CMutex *)self->mtx)->Lock();
     if (self->head5C == 0) {
@@ -157,7 +156,7 @@ extern "C" s32 func_00028DB0(VidSync_28DB0 *self, VidSyncOut_28DB0 *out) {
         return 3;
     }
     if (self->cur6C != 0) {
-        func_00028000(self->unk40, self->cur6C);
+        func_00028000(self->unk40, (s32)self->cur6C);
         self->cur6C = 0;
     }
     VidNode5C_28DB0 *n = self->head5C;
@@ -168,7 +167,7 @@ extern "C" s32 func_00028DB0(VidSync_28DB0 *self, VidSyncOut_28DB0 *out) {
     }
     if (self->cur6C->unk4 != 0) {
         while (self->cur70 != 0 && self->head64 != 0) {
-            func_00027268(self->unk44, self->cur70);
+            func_00027268(self->unk44, (s32)self->cur70);
             VidNode64_28DB0 *m = self->head64;
             self->cur70 = m;
             self->head64 = m->next;
@@ -179,7 +178,7 @@ extern "C" s32 func_00028DB0(VidSync_28DB0 *self, VidSyncOut_28DB0 *out) {
     } else {
         if (self->head64 != 0 && self->head64->unk0 <= self->cur6C->unk1C) {
             if (self->cur70 != 0) {
-                func_00027268(self->unk44, self->cur70);
+                func_00027268(self->unk44, (s32)self->cur70);
             }
             VidNode64_28DB0 *m = self->head64;
             self->cur70 = m;
@@ -190,7 +189,7 @@ extern "C" s32 func_00028DB0(VidSync_28DB0 *self, VidSyncOut_28DB0 *out) {
         }
     }
     if (self->cur70 != 0 && self->cur70->unk4 < self->cur6C->unk1C) {
-        func_00027268(self->unk44, self->cur70);
+        func_00027268(self->unk44, (s32)self->cur70);
         self->cur70 = 0;
     }
     out->a = self->cur6C;
@@ -208,27 +207,29 @@ INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_00028DB0);
 
 // symbol: func_00028F68
 
-s32 VidQueOwner_14::Post_00028F68(s32 a1) {
+extern "C" s32 func_00028F68(s32 self_raw, s32 a1) {
+    VidQueOwner_14 *self = (VidQueOwner_14 *)self_raw;
     CMsg msg;
 
     msg.type = 5;
     msg.arg0 = a1;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    que.Push(&msg);
+    self->que.Push(&msg);
     return 0;
 }
 
 // symbol: func_00028FA4
 
-s32 VidQueOwner_14::Post_00028FA4(s32 a1) {
+extern "C" s32 func_00028FA4(s32 self_raw, s32 a1) {
+    VidQueOwner_14 *self = (VidQueOwner_14 *)self_raw;
     CMsg msg;
 
     msg.type = 6;
     msg.arg0 = a1;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    que.Push(&msg);
+    self->que.Push(&msg);
     return 0;
 }
 

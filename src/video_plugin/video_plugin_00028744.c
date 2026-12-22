@@ -16,7 +16,6 @@ void func_00028744(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 extern "C" void ctor_43FD0_a(...) __asm__("_ZN14Class_00043FD0C2Eii");
-extern "C" void func_0002C6B0_a(...) __asm__("func_0002C6B0");
 
 extern char D_00043B38[], D_00043B48[], D_00043B58[], D_00043B68[], D_00043B98[];
 extern "C" void func_00028760(char *p) {
@@ -24,7 +23,7 @@ extern "C" void func_00028760(char *p) {
     char *vt = D_00043B98;
     *(char **) (p + 0x38) = vt + 0x20;
     *(char **) p = vt;
-    func_0002C6B0_a(p + 0x48, D_00043B58);
+    func_0002C6B0(p + 0x48, D_00043B58);
     func_0002C688(p + 0x74, D_00043B68);
     *(char **) (p + 0x74) = (char *) &D_00043A98;
     new ((void *) (p + 0x7C)) Class_000440B8();
@@ -44,7 +43,7 @@ extern "C" void func_00028808(char *p) {
     char *vt = D_00043B98;
     *(char **) (p + 0x38) = vt + 0x20;
     *(char **) p = vt;
-    func_0002C6B0_a(p + 0x48, D_00043B58);
+    func_0002C6B0(p + 0x48, D_00043B58);
     func_0002C688(p + 0x74, D_00043B68);
     *(char **) (p + 0x74) = (char *) &D_00043A98;
     new ((void *) (p + 0x7C)) Class_000440B8();

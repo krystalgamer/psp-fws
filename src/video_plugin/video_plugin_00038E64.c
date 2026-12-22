@@ -245,10 +245,8 @@ Class_000450B0::Class_000450B0()
 extern "C" s32 sceMpegUnRegistStream(...);
 extern "C" void sceMpegAvcDecodeStop(...);
 extern "C" void sceMpegDelete(...);
-extern "C" void func_0003E8F4_a(...) __asm__("func_0003E8F4");
-extern "C" void d44158_d1(...) __asm__("_ZN14Class_00044158D1Ev");
+extern "C" void func_0003E8F4(char *);
 extern "C" void d44158_d2(...) __asm__("_ZN14Class_00044158D2Ev");
-extern "C" void d440b8_d2(...) __asm__("_ZN14Class_000440B8D1Ev");
 extern "C" void d43ff0_d2(...) __asm__("_ZN14Class_00043FF0D2Ev");
 extern "C" void d43fd0_d2(...) __asm__("_ZN14Class_00043FD0D2Ev");
 extern char D_000450B0[], D_00045158[];
@@ -325,30 +323,30 @@ s32 func_0003984C(s32 arg0) {
         ::operator delete((void *)(o));
     } while (n >= 0);
     if (*(volatile s32 *) (p + 0x770)) sceIoClose(*(volatile s32 *) (p + 0x770));
-    func_0003E8F4_a(p + 0xA1C);
+    func_0003E8F4(p + 0xA1C);
     char *m40 = p + 0x40, *m2c = p + 0x2C, *m18 = p + 0x18, *m4 = p + 4;
     sce_paf_private_free(*(s32 *) (p + 0x920));
-    d44158_d1(p + 0x938);
+    ((Class_00044158 *)(p + 0x938))->Class_00044158::~Class_00044158();
     sce_paf_private_free(*(s32 *) (p + 0x8D8));
-    d44158_d1(p + 0x8F0);
+    ((Class_00044158 *)(p + 0x8F0))->Class_00044158::~Class_00044158();
     sce_paf_private_free(*(s32 *) (p + 0x848));
-    d44158_d1(p + 0x860);
-    d44158_d1(p + 0xCC);
-    d44158_d1(p + 0x9C);
+    ((Class_00044158 *)(p + 0x860))->Class_00044158::~Class_00044158();
+    ((Class_00044158 *)(p + 0xCC))->Class_00044158::~Class_00044158();
+    ((Class_00044158 *)(p + 0x9C))->Class_00044158::~Class_00044158();
     d43ff0_d2(p + 0x8C);
     d43fd0_d2(p + 0x54);
     *(char **) p = D_00045158;
     *(char **) m40 = (char *) &D_00043A98;
-    d440b8_d2(p + 0x48);
+    ((Class_000440B8 *)(p + 0x48))->Class_000440B8::~Class_000440B8();
     d44158_d2(m40);
     *(char **) m2c = (char *) &D_00043A98;
-    d440b8_d2(p + 0x34);
+    ((Class_000440B8 *)(p + 0x34))->Class_000440B8::~Class_000440B8();
     d44158_d2(m2c);
     *(char **) m18 = (char *) &D_00043A98;
-    d440b8_d2(p + 0x20);
+    ((Class_000440B8 *)(p + 0x20))->Class_000440B8::~Class_000440B8();
     d44158_d2(m18);
     *(char **) m4 = (char *) &D_00043A98;
-    d440b8_d2(p + 0xC);
+    ((Class_000440B8 *)(p + 0xC))->Class_000440B8::~Class_000440B8();
     d44158_d2(m4);
 }
 
@@ -424,30 +422,30 @@ s32 func_00039AE4(s32 arg0) {
         ::operator delete((void *)(o));
     } while (n >= 0);
     if (*(volatile s32 *) (p + 0x770)) sceIoClose(*(volatile s32 *) (p + 0x770));
-    func_0003E8F4_a(p + 0xA1C);
+    func_0003E8F4(p + 0xA1C);
     char *m40 = p + 0x40, *m2c = p + 0x2C, *m18 = p + 0x18, *m4 = p + 4;
     sce_paf_private_free(*(s32 *) (p + 0x920));
-    d44158_d1(p + 0x938);
+    ((Class_00044158 *)(p + 0x938))->Class_00044158::~Class_00044158();
     sce_paf_private_free(*(s32 *) (p + 0x8D8));
-    d44158_d1(p + 0x8F0);
+    ((Class_00044158 *)(p + 0x8F0))->Class_00044158::~Class_00044158();
     sce_paf_private_free(*(s32 *) (p + 0x848));
-    d44158_d1(p + 0x860);
-    d44158_d1(p + 0xCC);
-    d44158_d1(p + 0x9C);
+    ((Class_00044158 *)(p + 0x860))->Class_00044158::~Class_00044158();
+    ((Class_00044158 *)(p + 0xCC))->Class_00044158::~Class_00044158();
+    ((Class_00044158 *)(p + 0x9C))->Class_00044158::~Class_00044158();
     d43ff0_d2(p + 0x8C);
     d43fd0_d2(p + 0x54);
     *(char **) p = D_00045158;
     *(char **) m40 = (char *) &D_00043A98;
-    d440b8_d2(p + 0x48);
+    ((Class_000440B8 *)(p + 0x48))->Class_000440B8::~Class_000440B8();
     d44158_d2(m40);
     *(char **) m2c = (char *) &D_00043A98;
-    d440b8_d2(p + 0x34);
+    ((Class_000440B8 *)(p + 0x34))->Class_000440B8::~Class_000440B8();
     d44158_d2(m2c);
     *(char **) m18 = (char *) &D_00043A98;
-    d440b8_d2(p + 0x20);
+    ((Class_000440B8 *)(p + 0x20))->Class_000440B8::~Class_000440B8();
     d44158_d2(m18);
     *(char **) m4 = (char *) &D_00043A98;
-    d440b8_d2(p + 0xC);
+    ((Class_000440B8 *)(p + 0xC))->Class_000440B8::~Class_000440B8();
     d44158_d2(m4);
 }
 
@@ -523,30 +521,30 @@ s32 func_00039D7C(s32 arg0) {
         ::operator delete((void *)(o));
     } while (n >= 0);
     if (*(volatile s32 *) (p + 0x770)) sceIoClose(*(volatile s32 *) (p + 0x770));
-    func_0003E8F4_a(p + 0xA1C);
+    func_0003E8F4(p + 0xA1C);
     char *m40 = p + 0x40, *m2c = p + 0x2C, *m18 = p + 0x18, *m4 = p + 4;
     sce_paf_private_free(*(s32 *) (p + 0x920));
-    d44158_d1(p + 0x938);
+    ((Class_00044158 *)(p + 0x938))->Class_00044158::~Class_00044158();
     sce_paf_private_free(*(s32 *) (p + 0x8D8));
-    d44158_d1(p + 0x8F0);
+    ((Class_00044158 *)(p + 0x8F0))->Class_00044158::~Class_00044158();
     sce_paf_private_free(*(s32 *) (p + 0x848));
-    d44158_d1(p + 0x860);
-    d44158_d1(p + 0xCC);
-    d44158_d1(p + 0x9C);
+    ((Class_00044158 *)(p + 0x860))->Class_00044158::~Class_00044158();
+    ((Class_00044158 *)(p + 0xCC))->Class_00044158::~Class_00044158();
+    ((Class_00044158 *)(p + 0x9C))->Class_00044158::~Class_00044158();
     d43ff0_d2(p + 0x8C);
     d43fd0_d2(p + 0x54);
     *(char **) p = D_00045158;
     *(char **) m40 = (char *) &D_00043A98;
-    d440b8_d2(p + 0x48);
+    ((Class_000440B8 *)(p + 0x48))->Class_000440B8::~Class_000440B8();
     d44158_d2(m40);
     *(char **) m2c = (char *) &D_00043A98;
-    d440b8_d2(p + 0x34);
+    ((Class_000440B8 *)(p + 0x34))->Class_000440B8::~Class_000440B8();
     d44158_d2(m2c);
     *(char **) m18 = (char *) &D_00043A98;
-    d440b8_d2(p + 0x20);
+    ((Class_000440B8 *)(p + 0x20))->Class_000440B8::~Class_000440B8();
     d44158_d2(m18);
     *(char **) m4 = (char *) &D_00043A98;
-    d440b8_d2(p + 0xC);
+    ((Class_000440B8 *)(p + 0xC))->Class_000440B8::~Class_000440B8();
     d44158_d2(m4);
     ::operator delete((void *)(p));
 }
@@ -625,12 +623,10 @@ s32 func_0003BCA4(void *);
 s32 func_0003B8B0(void *);
 s32 func_0003C270(Obj3C270 *);
 s32 func_0003EDB8(s32, s32);
-void func_0002B164(void *, void *);
 s32 func_0003C674(s32, s32, s32);
 s32 func_0003CB64(s32, s32, s32);
 s32 func_0003C73C(s32, s32, s32);
 s32 func_0003EE18(S3EE18 *, u8);
-void func_0003B878(void *);
 s32 sceMpegFlushAllStream(s32);
 s32 func_0003D8E0(Mpeg3D8E0 *);
 }
@@ -755,7 +751,7 @@ extern "C" s32 func_0003A110(s32 self_i, s32 cmd, s32 arg2, s32 arg3) {
             if (self->w780 == 3) {
                 func_0003EE18((S3EE18 *)self->subA1C, 1);
                 if (self->b764 != 0) {
-                    func_0003B878(self);
+                    func_0003B878((s32)self);
                 }
             }
             break;
@@ -764,7 +760,7 @@ extern "C" s32 func_0003A110(s32 self_i, s32 cmd, s32 arg2, s32 arg3) {
             if (self->w780 == 3) {
                 func_0003EE18((S3EE18 *)self->subA1C, 1);
                 if (self->b764 != 0) {
-                    func_0003B878(self);
+                    func_0003B878((s32)self);
                 } else {
                     self->w774 = 0;
                     sceMpegFlushAllStream((s32)self->mpeg940);
@@ -790,7 +786,6 @@ struct Obj3A400 {
     s32 m780;
     volatile u8 m784;
 };
-extern "C" void func_0002B164(void *, void *);
 
 extern "C" void func_0003A400(void *a0, s32 a1, s32 a2, u32 cmd) {
     Obj3A400 *self = (Obj3A400 *)a0;
@@ -1070,14 +1065,15 @@ s32 func_0003AA24(void *arg0, s32 arg1) {
 
 // symbol: func_0003AA4C
 
-s32 VidQueOwner_68::Post_0003AA4C(s32 a1, s32 a2) {
+extern "C" s32 func_0003AA4C(s32 self_raw, s32 a1, s32 a2) {
+    VidQueOwner_68 *self = (VidQueOwner_68 *)self_raw;
     CMsg msg;
 
     msg.type = 4;
     msg.arg0 = a1;
     msg.arg1 = a2;
     msg.arg2 = 0;
-    que.Push(&msg);
+    self->que.Push(&msg);
     return 0;
 }
 
@@ -1302,40 +1298,43 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003AEB0);
 
 // symbol: func_0003AF34
 
-s32 VidQueOwner_68::Post_0003AF34(s32 a1, s32 a2) {
+extern "C" s32 func_0003AF34(s32 self_raw, s32 a1, s32 a2) {
+    VidQueOwner_68 *self = (VidQueOwner_68 *)self_raw;
     CMsg msg;
 
     msg.type = 5;
     msg.arg0 = a1;
     msg.arg1 = a2;
     msg.arg2 = 0;
-    que.Push(&msg);
+    self->que.Push(&msg);
     return 0;
 }
 
 // symbol: func_0003AF70
 
-s32 VidQueOwner_68::Post_0003AF70(s32 a1, s32 a2) {
+extern "C" s32 func_0003AF70(s32 self_raw, s32 a1, s32 a2) {
+    VidQueOwner_68 *self = (VidQueOwner_68 *)self_raw;
     CMsg msg;
 
     msg.type = 6;
     msg.arg0 = a1;
     msg.arg1 = a2;
     msg.arg2 = 0;
-    que.Push(&msg);
+    self->que.Push(&msg);
     return 0;
 }
 
 // symbol: func_0003AFAC
 
-s32 VidQueOwner_68::Post_0003AFAC(s32 a1, s32 a2) {
+extern "C" s32 func_0003AFAC(s32 self_raw, s32 a1, s32 a2) {
+    VidQueOwner_68 *self = (VidQueOwner_68 *)self_raw;
     CMsg msg;
 
     msg.type = 7;
     msg.arg0 = a1;
     msg.arg1 = a2;
     msg.arg2 = 0;
-    que.Push(&msg);
+    self->que.Push(&msg);
     return 0;
 }
 
@@ -1356,27 +1355,29 @@ s32 func_0003B000(void *arg0, s32 arg1) {
 
 // symbol: func_0003B00C
 
-s32 VidQueOwner_68::Post_0003B00C() {
+extern "C" s32 func_0003B00C(s32 self_raw) {
+    VidQueOwner_68 *self = (VidQueOwner_68 *)self_raw;
     CMsg msg;
 
     msg.type = 8;
     msg.arg0 = 0;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    que.Push(&msg);
+    self->que.Push(&msg);
     return 0;
 }
 
 // symbol: func_0003B044
 
-s32 VidQueOwner_68::Post_0003B044() {
+extern "C" s32 func_0003B044(s32 self_raw) {
+    VidQueOwner_68 *self = (VidQueOwner_68 *)self_raw;
     CMsg msg;
 
     msg.type = 9;
     msg.arg0 = 0;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    que.Push(&msg);
+    self->que.Push(&msg);
     return 0;
 }
 
@@ -1506,7 +1507,6 @@ extern "C" s32 func_0003D714(Obj3D714 *, Param3D714 *);
 extern "C" s32 sceIoOpen(const char *, s32, s32);
 extern "C" s32 func_0003ED1C(u8 *, s32, s32, s32);
 extern "C" s32 func_0003EE18(S3EE18 *, u8);
-extern "C" void func_0003B878(void *);
 
 extern "C" s32 func_0003B394(Obj3B394 *self, s32 seq) {
     if (self->mC4 != seq) return 0;
@@ -1525,7 +1525,7 @@ extern "C" s32 func_0003B394(Obj3B394 *self, s32 seq) {
         ((void (*)(void *))func_0002C61C)(&self->m9C);
         func_0003EE18((S3EE18 *)&self->mA1C, 1);
         ((void (*)(void *))func_0002C600)(&self->m9C);
-        func_0003B878(self);
+        func_0003B878((s32)self);
         return 0;
     }
     if (self->m774 != 0) return 0;
@@ -1575,14 +1575,15 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003B624);
 
 // symbol: func_0003B878
 
-s32 VidQueOwner_68::Post_0003B878() {
+extern "C" s32 func_0003B878(s32 self_raw) {
+    VidQueOwner_68 *self = (VidQueOwner_68 *)self_raw;
     CMsg msg;
 
     msg.type = 2;
     msg.arg0 = 0;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    que.Push(&msg);
+    self->que.Push(&msg);
     return 0;
 }
 
@@ -3178,15 +3179,12 @@ s32 func_0003E6D4(void) {
 
 #if FW_VERSION == 100
 extern "C" void ctor_43FD0_a(...) __asm__("_ZN14Class_00043FD0C2Eii");
-extern "C" void func_0002C6B0_a(...) __asm__("func_0002C6B0");
-
-extern "C" void func_0003F130_a(...) __asm__("func_0003F130");
 extern char D_000451C0[], D_000451CC[], D_000451D8[], D_000451E4[], D_000451F4[], D_00045204[], D_00045218[];
 extern "C" void func_0003E6DC(char *p) {
     ctor_43FD0_a(p, D_000451CC, D_000451C0);
     *(char **) p = D_00045218;
-    func_0002C6B0_a(p + 0x3C, D_000451D8);
-    func_0002C6B0_a(p + 0x44, D_000451E4);
+    func_0002C6B0(p + 0x3C, D_000451D8);
+    func_0002C6B0(p + 0x44, D_000451E4);
     char *q = p + 0x4C;
     new ((void *)q) Class_00045238(D_000451F4);
     func_0002C688(p + 0x5C, D_00045204);
@@ -3195,15 +3193,15 @@ extern "C" void func_0003E6DC(char *p) {
     *(u8 *) (p + 0x74) = 0;
     *(u8 *) (p + 0x75) = 0;
     *(s32 *) (p + 0x70) = 0;
-    func_0003F130_a(q, 1);
+    func_0003F130(q, 1);
     *(s32 *) (p + 0x54) = 0;
     *(s32 *) (p + 0x58) = 0;
 }
 extern "C" void func_0003E79C(char *p) {
     ctor_43FD0_a(p, D_000451CC, D_000451C0);
     *(char **) p = D_00045218;
-    func_0002C6B0_a(p + 0x3C, D_000451D8);
-    func_0002C6B0_a(p + 0x44, D_000451E4);
+    func_0002C6B0(p + 0x3C, D_000451D8);
+    func_0002C6B0(p + 0x44, D_000451E4);
     char *q = p + 0x4C;
     new ((void *)q) Class_00045238(D_000451F4);
     func_0002C688(p + 0x5C, D_00045204);
@@ -3212,7 +3210,7 @@ extern "C" void func_0003E79C(char *p) {
     *(u8 *) (p + 0x74) = 0;
     *(u8 *) (p + 0x75) = 0;
     *(s32 *) (p + 0x70) = 0;
-    func_0003F130_a(q, 1);
+    func_0003F130(q, 1);
     *(s32 *) (p + 0x54) = 0;
     *(s32 *) (p + 0x58) = 0;
 }
@@ -3458,7 +3456,6 @@ struct S3EE18 {
     u8 f74;
     u8 f75;
 };
-extern "C" void func_0002B164(void *, void *);
 extern "C" s32 func_0003EE18(S3EE18 *self, u8 flag) {
     func_0002C600((s32)self->f44);
     func_0002C600((s32)self->f3C);

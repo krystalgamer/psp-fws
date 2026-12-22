@@ -679,14 +679,13 @@ void func_0000096C(void *arg0) {
 
 #if FW_VERSION < 150
 extern "C" void func_ctor_base(void *a0, s32 a1, s32 a2) __asm__("_ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE");
-extern "C" void func_4BAC_2(void *a0, void *a1) __asm__("func_00004BAC");
 
 extern "C" void func_000009A0(Class_00040EB8 *self, s32 a1, s32 a2) {
     s32 tmp;
     func_ctor_base(self, a1, a2);
     *(s32 **)self = &D_00040EB8;
-    func_4BAC_2(&self->unk330, &tmp);
-    func_4BAC_2(&self->unk340, &tmp);
+    func_00004BAC(&self->unk330, &tmp);
+    func_00004BAC(&self->unk340, &tmp);
     *((u8 *)self + 0x350) = 0;
 }
 
@@ -694,8 +693,8 @@ extern "C" void func_000009EC(Class_00040EB8 *self, s32 a1, s32 a2) {
     s32 tmp;
     func_ctor_base(self, a1, a2);
     *(s32 **)self = &D_00040EB8;
-    func_4BAC_2(&self->unk330, &tmp);
-    func_4BAC_2(&self->unk340, &tmp);
+    func_00004BAC(&self->unk330, &tmp);
+    func_00004BAC(&self->unk340, &tmp);
     *((u8 *)self + 0x350) = 0;
 }
 #endif
@@ -3851,7 +3850,11 @@ void func_00004B8C(s32 *arg0, s32 *arg1) {
     ((paf::SurfaceRCPtr<Rc_0000504C> *) arg0)->AddRef();
 }
 
+#if FW_VERSION < 150
+void func_00004BAC(void *arg0, void *arg1) {
+#else
 void func_00004BAC(void *arg0) {
+#endif
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
@@ -3860,7 +3863,9 @@ void func_00004BAC(void *arg0) {
 
 #if FW_VERSION < 260
 struct E12 { s32 a, b, c; };
-struct Vec12 { E12 *data; s32 count; s32 cap; void Reserve(s32 n) __asm__("func_0000506C"); };
+struct Vec506C;
+extern "C" void func_0000506C(Vec506C *a, s32 n);
+struct Vec12 { E12 *data; s32 count; s32 cap; inline void Reserve(s32 n) { func_0000506C((Vec506C *)this, n); } };
 
 extern "C" void func_00004BBC(Vec12 *v, E12 *e) {
     if (v->cap < v->count + 1) v->Reserve(v->cap + 10);
@@ -4203,8 +4208,9 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00006CE8);
 #endif
 
 #if FW_VERSION == 100
-void VMap::Clear() {
-    VMapNode *n = First();
+extern "C" void func_000052B4(s32 self_raw) {
+    VMap *self = (VMap *)self_raw;
+    VMapNode *n = self->First();
 
     while (n != NULL) {
         if (n->left != NULL) {
@@ -4227,8 +4233,8 @@ void VMap::Clear() {
             n = p;
         }
     }
-    this->root = NULL;
-    this->count = 0;
+    self->root = NULL;
+    self->count = 0;
 }
 #endif
 
@@ -4241,9 +4247,11 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000698C);
 #endif
 
 #if FW_VERSION == 100
-VMapNode *VMap::FindNode(const VStr &key) {
+extern "C" s32 func_00005360(M2C_UNK self_raw, M2C_UNK key_raw) {
+    VMap *self = (VMap *)self_raw;
+    const VStr &key = *(const VStr *)key_raw;
     VMapLess less;
-    VMapNode *node = this->root;
+    VMapNode *node = self->root;
 
     while (node != 0) {
         if (less(key, node->kv.key)) {
@@ -4251,7 +4259,7 @@ VMapNode *VMap::FindNode(const VStr &key) {
         } else if (less(node->kv.key, key)) {
             node = node->right;
         } else {
-            return node;
+            return (s32)node;
         }
     }
     return 0;
@@ -4269,16 +4277,17 @@ static inline bool VMapBothRed(const VMapNode *n) {
 
 // symbol: func_00005430
 
-VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
+extern "C" VMapNode *func_00005430(void *self_raw, const VMapPair &kv, bool *inserted) {
+    VMap *self = (VMap *)self_raw;
     VMapNode *parent = 0;
     s32 dir = 0;
-    VMapNode *n = root;
+    VMapNode *n = self->root;
     VMapLess less;
 
     while (n != 0) {
         parent = n;
         if (VMapBothRed(n)) {
-            Rebalance(n);
+            self->Rebalance(n);
         }
         if (less(kv.key, n->kv.key)) {
             n = n->left;
@@ -4299,14 +4308,14 @@ VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
         new (n) VMapNode(parent, kv);
     }
     if (dir == 0) {
-        root = n;
+        self->root = n;
     } else if (dir < 0) {
         parent->left = n;
     } else {
         parent->right = n;
     }
-    count++;
-    Rebalance(n);
+    self->count++;
+    self->Rebalance(n);
     if (inserted != 0) {
         *inserted = true;
     }

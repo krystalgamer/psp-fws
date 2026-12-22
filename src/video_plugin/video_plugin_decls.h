@@ -187,16 +187,40 @@ typedef struct CMsg {
     s32 arg2;
 } CMsg;
 
+extern "C" s32 func_0002B164(void *, void *);
+extern "C" void func_0002C600(s32);
+extern "C" void func_0002C61C(s32);
+extern "C" s32 func_000271B0(s32);
+extern "C" s32 func_0002722C(s32, s32);
+extern "C" s32 func_00027268(s32, s32);
+extern "C" s32 func_00027FC4(s32, s32, s32, s32);
+extern "C" s32 func_00028000(s32, s32);
+extern "C" s32 func_00028C9C(s32);
+extern "C" s32 func_00028F68(s32, s32);
+extern "C" s32 func_00028FA4(s32, s32);
+extern "C" s32 func_000359F8(s32, s32, s32, s32);
+extern "C" s32 func_00035A34(s32, s32);
+extern "C" s32 func_000366B8(s32);
+extern "C" s32 func_00036758(s32);
+extern "C" s32 func_000366F0(s32);
+extern "C" s32 func_0003AA4C(s32, s32, s32);
+extern "C" s32 func_0003AF34(s32, s32, s32);
+extern "C" s32 func_0003AF70(s32, s32, s32);
+extern "C" s32 func_0003AFAC(s32, s32, s32);
+extern "C" s32 func_0003B00C(s32);
+extern "C" s32 func_0003B044(s32);
+extern "C" s32 func_0003B878(s32);
+
 class CMsgQue {
 public:
-    s32 Push(CMsg *msg) __asm__("func_0002B164");
+    inline s32 Push(CMsg *msg) { return func_0002B164(this, msg); }
     u8 unk0[0x30];
 };
 
 class CMutex {
 public:
-    void Lock() __asm__("func_0002C600");
-    void Unlock() __asm__("func_0002C61C");
+    inline void Lock() { func_0002C600((s32)this); }
+    inline void Unlock() { func_0002C61C((s32)this); }
     u8 unk0[0x20];
 };
 
@@ -214,19 +238,19 @@ public:
 /* owners of a CMsgQue: post-a-message methods (classes not identified yet) */
 class VidQueOwner_14 {
 public:
-    s32 Post_000271B0() __asm__("func_000271B0");
-    s32 Post_0002722C(s32 a1) __asm__("func_0002722C");
-    s32 Post_00027268(s32 a1) __asm__("func_00027268");
-    s32 Post_00027FC4(s32 a1, s32 a2, s32 a3) __asm__("func_00027FC4");
-    s32 Post_00028000(s32 a1) __asm__("func_00028000");
-    s32 Post_00028C9C() __asm__("func_00028C9C");
-    s32 Post_00028F68(s32 a1) __asm__("func_00028F68");
-    s32 Post_00028FA4(s32 a1) __asm__("func_00028FA4");
-    s32 Post_000359F8(s32 a1, s32 a2, s32 a3) __asm__("func_000359F8");
-    s32 Post_00035A34(s32 a1) __asm__("func_00035A34");
-    s32 Post_000366B8() __asm__("func_000366B8");
-    s32 Post_00036758() __asm__("func_00036758");
-    s32 Post_000366F0() __asm__("func_000366F0");
+    inline s32 Post_000271B0() { return func_000271B0((s32)this); }
+    inline s32 Post_0002722C(s32 a1) { return func_0002722C((s32)this, a1); }
+    inline s32 Post_00027268(s32 a1) { return func_00027268((s32)this, a1); }
+    inline s32 Post_00027FC4(s32 a1, s32 a2, s32 a3) { return func_00027FC4((s32)this, a1, a2, a3); }
+    inline s32 Post_00028000(s32 a1) { return func_00028000((s32)this, a1); }
+    inline s32 Post_00028C9C() { return func_00028C9C((s32)this); }
+    inline s32 Post_00028F68(s32 a1) { return func_00028F68((s32)this, a1); }
+    inline s32 Post_00028FA4(s32 a1) { return func_00028FA4((s32)this, a1); }
+    inline s32 Post_000359F8(s32 a1, s32 a2, s32 a3) { return func_000359F8((s32)this, a1, a2, a3); }
+    inline s32 Post_00035A34(s32 a1) { return func_00035A34((s32)this, a1); }
+    inline s32 Post_000366B8() { return func_000366B8((s32)this); }
+    inline s32 Post_00036758() { return func_00036758((s32)this); }
+    inline s32 Post_000366F0() { return func_000366F0((s32)this); }
     u8 unk0[0x14];
     CMsgQue que;
     CMutex mutex;
@@ -235,13 +259,13 @@ public:
 
 class VidQueOwner_68 {
 public:
-    s32 Post_0003AA4C(s32 a1, s32 a2) __asm__("func_0003AA4C");
-    s32 Post_0003AF34(s32 a1, s32 a2) __asm__("func_0003AF34");
-    s32 Post_0003AF70(s32 a1, s32 a2) __asm__("func_0003AF70");
-    s32 Post_0003AFAC(s32 a1, s32 a2) __asm__("func_0003AFAC");
-    s32 Post_0003B00C() __asm__("func_0003B00C");
-    s32 Post_0003B044() __asm__("func_0003B044");
-    s32 Post_0003B878() __asm__("func_0003B878");
+    inline s32 Post_0003AA4C(s32 a1, s32 a2) { return func_0003AA4C((s32)this, a1, a2); }
+    inline s32 Post_0003AF34(s32 a1, s32 a2) { return func_0003AF34((s32)this, a1, a2); }
+    inline s32 Post_0003AF70(s32 a1, s32 a2) { return func_0003AF70((s32)this, a1, a2); }
+    inline s32 Post_0003AFAC(s32 a1, s32 a2) { return func_0003AFAC((s32)this, a1, a2); }
+    inline s32 Post_0003B00C() { return func_0003B00C((s32)this); }
+    inline s32 Post_0003B044() { return func_0003B044((s32)this); }
+    inline s32 Post_0003B878() { return func_0003B878((s32)this); }
     u8 unk0[0x68];
     CMsgQue que;
 };
@@ -1103,7 +1127,7 @@ extern "C" s32 func_0003797C(Class_00043250_Sub *, s32 *);
 extern "C" s32 func_000375EC(u8 *);
 extern "C" s32 func_0002091C(Class_00043250 *);
 extern "C" s32 func_0001DD24(Class_00043250 *, s32, s32, s32, s32, S40);
-extern "C" s32 func_0001F088(Class_00043250 *, u8);
+extern "C" void func_0001F088(Class_00043250 *, u8);
 extern "C" s32 func_0001F2E8(Class_00043250 *, u8);
 #endif
 
@@ -1752,12 +1776,13 @@ public:
 
 #ifdef __cplusplus
 /* an array of 4-byte values (template instance; real class unknown) */
+extern "C" void func_00017618(void *, s32);
 class PArr_000174B8 {
 public:
     s32 *data;
     s32 count;
     s32 capacity;
-    void Reserve(s32 n) __asm__("func_00017618");
+    inline void Reserve(s32 n) { func_00017618(this, n); }
     void PushBack(const s32 &v);
 };
 #endif
@@ -1923,15 +1948,20 @@ struct VMapInsertResult {
 
 #ifdef __cplusplus
 /* a string-keyed binary-tree map (template instance; real name unknown) */
+extern "C" void *func_00005668(void **arg0);
+extern "C" s32 func_00005360(M2C_UNK, M2C_UNK);
+extern "C" void func_000052B4(s32);
+extern "C" VMapNode *func_00005430(void *, const VMapPair &, bool *);
+extern "C" void func_000056A0(void *, void *);
 class VMap {
 public:
     VMapNode *root;
     s32 count;
-    VMapNode *First() __asm__("func_00005668");
-    VMapNode *FindNode(const VStr &key) __asm__("func_00005360");
-    void Clear() __asm__("func_000052B4");
-    VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_00005430");
-    void Rebalance(VMapNode *n) __asm__("func_000056A0");
+    inline VMapNode *First() { return (VMapNode *)func_00005668((void **)this); }
+    inline VMapNode *FindNode(const VStr &key) { return (VMapNode *)func_00005360((M2C_UNK)this, (M2C_UNK)&key); }
+    inline void Clear() { func_000052B4((s32)this); }
+    inline VMapNode *InsertNode(const VMapPair &kv, bool *inserted) { return func_00005430(this, kv, inserted); }
+    inline void Rebalance(VMapNode *n) { func_000056A0(this, n); }
     VMapInsertResult Insert(const VMapPair &kv);
 };
 #endif
@@ -2117,16 +2147,12 @@ extern "C" s32 func_0001DFE0(s32, u8);
 
 extern "C" int sce_paf_private_atoi(const char *);
 
-extern "C" void func_00028F68(s32, s32);
-extern "C" void func_00028FA4(s32, s32);
 extern "C" s32 func_0002B610(s32, s32 *);
 extern "C" s32 func_0002D6D8(s32);
 extern "C" s32 func_00021C6C(s32, s32, u8 *);
 
 extern "C" s32 func_0002D828(s32);
 
-extern "C" void func_00028F68(s32, s32);
-extern "C" void func_00028FA4(s32, s32);
 extern "C" s32 func_0002B610(s32, s32 *);
 extern "C" s32 func_0002D6D8(s32);
 extern "C" s32 func_00021C6C(s32, s32, u8 *);
@@ -2137,8 +2163,6 @@ extern "C" int sce_paf_private_atoi(const char *);
 
 extern "C" int sce_paf_private_atoi(const char *);
 
-extern "C" void func_00028F68(s32, s32);
-extern "C" void func_00028FA4(s32, s32);
 extern "C" s32 func_0002B610(s32, s32 *);
 extern "C" s32 func_0002D6D8(s32);
 extern "C" s32 func_00021C6C(s32, s32, u8 *);
@@ -3046,7 +3070,11 @@ void func_00003FA4(paf::View *view);
 void func_00004320(...);
 s32 func_00004714(void);
 void func_00004B8C(s32 *arg0, s32 *arg1);
+#if FW_VERSION < 150
+void func_00004BAC(void *arg0, void *arg1);
+#else
 void func_00004BAC(void *arg0);
+#endif
 void func_00004D64(s32 *arg0, s32 arg1);
 void func_00004D78(void);
 void func_00004D84(s32 arg0, s32 arg1);
@@ -3056,7 +3084,7 @@ s32 func_0000504C(s32);
 void func_000051FC(s32 arg0);
 s32 *func_00005218(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 func_00005294(s32);
-s32 func_000052B4(s32);
+void func_000052B4(s32);
 s32 func_00005360(M2C_UNK, M2C_UNK);
 void func_000054D4(void);
 void *func_00005668(void **arg0);

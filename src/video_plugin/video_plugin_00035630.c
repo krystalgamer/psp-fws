@@ -213,27 +213,29 @@ s32 func_000359B4(void *arg0) {
 
 // symbol: func_000359F8
 
-s32 VidQueOwner_14::Post_000359F8(s32 a1, s32 a2, s32 a3) {
+extern "C" s32 func_000359F8(s32 self_raw, s32 a1, s32 a2, s32 a3) {
+    VidQueOwner_14 *self = (VidQueOwner_14 *)self_raw;
     CMsg msg;
 
     msg.type = 4;
     msg.arg0 = a1;
     msg.arg1 = a2;
     msg.arg2 = a3;
-    que.Push(&msg);
+    self->que.Push(&msg);
     return 0;
 }
 
 // symbol: func_00035A34
 
-s32 VidQueOwner_14::Post_00035A34(s32 a1) {
+extern "C" s32 func_00035A34(s32 self_raw, s32 a1) {
+    VidQueOwner_14 *self = (VidQueOwner_14 *)self_raw;
     CMsg msg;
 
     msg.type = 5;
     msg.arg0 = a1;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    que.Push(&msg);
+    self->que.Push(&msg);
     return 0;
 }
 

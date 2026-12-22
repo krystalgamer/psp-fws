@@ -1231,8 +1231,8 @@ extern "C" It_F280 func_0001752C(V_F280 *a, const It_F280 &first, const It_F280 
     return It_F280((void **)a->data) + f;
 }
 
-void PArr_000174B8::Reserve(s32 n) {
-    PArr_000174B8 *a = this;
+extern "C" void func_00017618(void *self_raw, s32 n) {
+    PArr_000174B8 *a = (PArr_000174B8 *)self_raw;
     typedef void *T;
 
     if (a->data == 0) {
@@ -4262,8 +4262,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001EF3C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void q_1F088(Class_00043250 *t, u8 a1) __asm__("func_0001F088");
-extern "C" void q_1F088(Class_00043250 *t, u8 a1) {
+extern "C" void func_0001F088(Class_00043250 *t, u8 a1) {
     volatile s32 *ps = &t->m774;
     s32 s = *ps;
     if (s < -3) goto skip;

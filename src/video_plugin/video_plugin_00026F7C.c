@@ -131,14 +131,15 @@ s32 func_00027168(u8 *a) { u8 *p = a + 0x44; ((void (*)(u8 *))func_0002C600)(p);
 
 // symbol: func_000271B0
 
-s32 VidQueOwner_14::Post_000271B0() {
+extern "C" s32 func_000271B0(s32 self_raw) {
+    VidQueOwner_14 *self = (VidQueOwner_14 *)self_raw;
     CMsg msg;
 
     msg.type = 2;
     msg.arg0 = 0;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    que.Push(&msg);
+    self->que.Push(&msg);
     return 0;
 }
 
@@ -154,27 +155,29 @@ s32 func_000271E8(void *arg0) {
 
 // symbol: func_0002722C
 
-s32 VidQueOwner_14::Post_0002722C(s32 a1) {
+extern "C" s32 func_0002722C(s32 self_raw, s32 a1) {
+    VidQueOwner_14 *self = (VidQueOwner_14 *)self_raw;
     CMsg msg;
 
     msg.type = 4;
     msg.arg0 = a1;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    que.Push(&msg);
+    self->que.Push(&msg);
     return 0;
 }
 
 // symbol: func_00027268
 
-s32 VidQueOwner_14::Post_00027268(s32 a1) {
+extern "C" s32 func_00027268(s32 self_raw, s32 a1) {
+    VidQueOwner_14 *self = (VidQueOwner_14 *)self_raw;
     CMsg msg;
 
     msg.type = 5;
     msg.arg0 = a1;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    que.Push(&msg);
+    self->que.Push(&msg);
     return 0;
 }
 
