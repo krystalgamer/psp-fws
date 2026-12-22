@@ -396,7 +396,7 @@ inline Class_00025008::~Class_00025008() {
 
 Class_00024FE0::~Class_00024FE0() {
     func_00004460((struct Unk_func_00004460_0 *) this);
-    func_000182F8_v100(this);
+    func_000182F8_v100((PhotoObj *)this);
 }
 #endif
 
@@ -534,7 +534,7 @@ void func_0001820C(PhImageHolder *o, paf::Image *img) {
         paf::ImageExtent b;
         b = img->GetSize();
         if (a.w == b.w && a.h == b.h) {
-            func_000182F8_v100(o);
+            func_000182F8_v100((PhotoObj *)o);
         }
     }
     o->img = img;
@@ -559,8 +559,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A5EC);
 #endif
 
 #if FW_VERSION == 100
-void func_000182F8_v100(void *arg0) {
-    PhotoObj *obj = (PhotoObj *)arg0;
+void func_000182F8_v100(PhotoObj *obj) {
     s32 temp_s1;
     s32 temp_v0;
 
@@ -773,7 +772,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A708);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0001AE90(s32 arg0) {
-    func_0001A984(arg0);
+    func_0001A984((PhFmtItem *)arg0);
 }
 #endif
 
@@ -2228,12 +2227,11 @@ public:
     s32 format;
 };
 
-s32 func_0001A984(s32 arg0) {
-    PhFmtItem *self = (PhFmtItem *) arg0;
-    if (self->format != 0) {
-        return self->format;
+s32 func_0001A984(PhFmtItem *item) {
+    if (item->format != 0) {
+        return item->format;
     }
-    Str_0000389C path = self->GetFile()->GetName();
+    Str_0000389C path = item->GetFile()->GetName();
     s32 extFmt = func_000186EC(path);
     paf::Image *img = paf::Image::Open(path.buf, NULL, (paf::ImageFormat) extFmt, 0, 0);
     s32 res;
@@ -2281,7 +2279,7 @@ s32 func_0001A984(s32 arg0) {
             delete exif;
         }
     }
-    self->format = res;
+    item->format = res;
     return res;
 }
 
@@ -2385,7 +2383,7 @@ void func_00018E38(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void func_0001AE90(s32 arg0) {
-    func_0001A984(arg0);
+    func_0001A984((PhFmtItem *)arg0);
 }
 
 void func_0001AEAC(s32 arg0, PhotoObj *arg1, s32 arg2, s32 arg3) {
