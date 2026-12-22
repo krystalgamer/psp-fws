@@ -359,7 +359,7 @@ void func_000002A0(void) {
         void *v = M2C_FIELD(g, void **, 0x1C);
 
         D_00021CA4 = 0;
-        M2C_FIELD(*(void ***) v, void (**)(void *, const char *, s32), 0x54)(v, D_00020738, 0);
+        ((void (*)(void *, const char *, s32))((SuVt *)(*(void ***) v))->fn54)(v, D_00020738, 0);
     }
 }
 #endif
@@ -391,7 +391,7 @@ void func_0000030C(void) {
     s32 g = (s32) D_00022EE0;
 
     if (g != 0) {
-        M2C_FIELD(*(void ***) g, void (**)(void *), 4)((void *) g);
+        ((void (*)(void *))((SuVt *)(*(void ***) g))->fn04)((void *) g);
     }
 }
 #else
@@ -751,7 +751,7 @@ void func_00000A60(s32 arg0) {
     func_000139B8(D_00022EE0, arg0, D_00022EE0);
     temp_s0 = M2C_FIELD(D_00022EE0, s32 *, 0x24);
     temp_a0 = (void **)((SuPageCtx *)D_00022EE0)->host;
-    func_00009A10(temp_s0, arg0, M2C_FIELD(*temp_a0, s32 (**)(void **), 0x30)(temp_a0));
+    func_00009A10(temp_s0, arg0, ((s32 (*)(void **))((SuVt *)(*temp_a0))->fn30)(temp_a0));
 }
 #endif
 
@@ -824,8 +824,8 @@ void func_00000DBC(void *arg0) {
     if (arg0 != NULL) {
         if (M2C_FIELD(arg0, u8 *, 0x61) == 0) {
             func_00006DCC(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(M2C_FIELD(arg0, void **, 0x24), s32 *, 0x334));
-            func_0000D214(M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 (**)(void *), 0x10)(arg0));
-            func_0000D1FC(M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 (**)(void *), 0x10)(arg0));
+            func_0000D214(((s32 (*)(void *))((SuVt *)(M2C_FIELD(arg0, void **, 0)))->fn10)(arg0));
+            func_0000D1FC(((s32 (*)(void *))((SuVt *)(M2C_FIELD(arg0, void **, 0)))->fn10)(arg0));
         }
         func_00001964((s32) arg0, 0x80101001);
     }
@@ -1080,7 +1080,7 @@ s32 func_00001340(void *arg0, s32 arg1) {
         if (M2C_FIELD(arg0, u8 *, (0x5C + LAYOUT_271_P4)) == 0) {
             var_v1 = -1;
             if (Job_isCanceled(arg1) == 0) {
-                var_v1 = func_0000B5E4(M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 (**)(void *), 0x10)(arg0), 0, 0x800, (s32) &func_000010A0, arg1);
+                var_v1 = func_0000B5E4(((s32 (*)(void *))((SuVt *)(M2C_FIELD(arg0, void **, 0)))->fn10)(arg0), 0, 0x800, (s32) &func_000010A0, arg1);
             }
         }
     }
@@ -1377,7 +1377,7 @@ void func_00001E90(s32 arg0, void *arg1) {
                 func_000040D0(M2C_FIELD(M2C_FIELD(temp_s0, void **, 0x20), void **, 0x58));
                 func_0000FD8C(M2C_FIELD(temp_s0, s32 *, 0x2C), arg0, M2C_FIELD(arg1, s32 *, 0xC));
                 temp_a0 = M2C_FIELD(temp_s0, void **, 0x20);
-                M2C_FIELD(M2C_FIELD(temp_a0, void **, 0), M2C_UNK (**)(void *, s32), 0xC)(temp_a0, arg0);
+                ((M2C_UNK (*)(void *, s32))((SuVt *)(M2C_FIELD(temp_a0, void **, 0)))->fn0C)(temp_a0, arg0);
                 func_00005FCC((s32) M2C_FIELD(temp_s0, void **, 0x20), arg0);
             }
         }
@@ -1581,7 +1581,7 @@ void func_00001ED0(void *arg0, s32 arg1) {
     func_00005EF8(M2C_FIELD(arg0, s32 *, 0x20));
     func_0000D214(M2C_FIELD(arg0, s32 *, 0x28));
     temp_a0 = (void **)((SuPageCtx *)arg0)->host;
-    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **, M2C_UNK), 0x14)(temp_a0, 2);
+    ((M2C_UNK (*)(void **, M2C_UNK))((SuVt *)(*temp_a0))->fn14)(temp_a0, 2);
     func_000007B4(arg0);
     ((paf::PhSRender *) (((s32) paf::PhAppear::ShadowRender())))->paf::PhSRender::SetStyle(6, 9);
 }
@@ -3686,7 +3686,7 @@ void func_000081E4(void *arg0, s32 arg1) {
         } else {
             func_0000E180(temp_v0, (s32) arg0, 0);
             temp_a0_2 = (void **)((SuPageCtx *)arg0)->host;
-            M2C_FIELD(*temp_a0_2, M2C_UNK (**)(void **), 0x1C)(temp_a0_2);
+            ((M2C_UNK (*)(void **))((SuVt *)(*temp_a0_2))->fn1C)(temp_a0_2);
             temp_s0 = (void **)((SuPageCtx *)arg0)->host;
             func_00011224(temp_s0, (s32)((SuHost *)temp_s0)->GetView24(), (s32) &D_00021FAC, (s32) &D_00022088);
             func_00000F20((s32) arg0);

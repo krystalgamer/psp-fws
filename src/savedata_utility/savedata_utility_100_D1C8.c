@@ -164,14 +164,14 @@ s32 func_00008974(s32 a0, s32 a1, s32 a2) {
         paf::PhEvent ev;
         if (arg0[0x1D] & 1) {
             ev.type = (ev.type & 0xFFFF0000) | 0x401;
-            s32 r = M2C_FIELD(arg2, s32 (**)(void), 0x5C)();
+            s32 r = ((s32 (*)(void))((SuVt *)(arg2))->fn5C)();
             ev.unkC = r;
             ev.unk10 = r;
             func_00008BE8(arg1, &ev, arg0);
         }
         if (arg0[0x1D] & 2) {
             ev.type = (ev.type & 0xFFFF0000) | 0x400;
-            s32 r = M2C_FIELD(arg2, s32 (**)(void), 0x58)();
+            s32 r = ((s32 (*)(void))((SuVt *)(arg2))->fn58)();
             ev.unkC = r;
             ev.unk10 = r;
             func_00008BE8(arg1, &ev, arg0);

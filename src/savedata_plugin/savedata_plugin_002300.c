@@ -59,15 +59,15 @@ extern "C" void func_000023EC(paf::PhWidget *w, paf::PhEvent *ev) {
     switch (item) {
     case 0:
         host = (void **)((SuPageCtx *)D_00022EE0)->host;
-        M2C_FIELD(*host, void (**)(void **, const char *, s32), 0x54)(host, D_00021B8C, 0);
+        ((void (*)(void **, const char *, s32))((SuVt *)(*host))->fn54)(host, D_00021B8C, 0);
         break;
     case 1:
         host = (void **)((SuPageCtx *)D_00022EE0)->host;
-        M2C_FIELD(*host, void (**)(void **, const char *, s32), 0x54)(host, D_00021B8C, 1);
+        ((void (*)(void **, const char *, s32))((SuVt *)(*host))->fn54)(host, D_00021B8C, 1);
         break;
     case 2:
         host = (void **)((SuPageCtx *)D_00022EE0)->host;
-        M2C_FIELD(*host, void (**)(void **, const char *, s32), 0x54)(host, D_00021B80, 0);
+        ((void (*)(void **, const char *, s32))((SuVt *)(*host))->fn54)(host, D_00021B80, 0);
         break;
     }
 }
@@ -148,10 +148,10 @@ void func_00002D74(s32 a0) {
     void **host;
     func_00010104(2, 0);
     host = (void **)((SuPageCtx *)o)->host;
-    M2C_FIELD(*host, void (**)(void **), 0x1C)(host);
+    ((void (*)(void **))((SuVt *)(*host))->fn1C)(host);
     func_000111EC(M2C_FIELD(o, s32 *, 0x1C));
     host = (void **)((SuPageCtx *)o)->host;
-    M2C_FIELD(*host, void (**)(void **, const char *), 0x44)(host, D_0002099C);
+    ((void (*)(void **, const char *))((SuVt *)(*host))->fn44)(host, D_0002099C);
     ((SuPageCtx *)o)->list->ShowItems(200.0f, 0.0f);
     ((SuPageCtx *)o)->list->InfoExit(200.0f, 0.0f);
     paf::PhXmList *l = ((SuPageCtx *)o)->list;

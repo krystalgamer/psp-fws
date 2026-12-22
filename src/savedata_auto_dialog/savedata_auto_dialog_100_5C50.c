@@ -323,7 +323,7 @@ void func_00006674(void *arg0, void *arg1) {
                 func_0000C6BC(M2C_FIELD(temp_s0, s32 *, 0x2C), M2C_FIELD(arg0, s32 *, 0x1CC));
                 func_0000C82C(M2C_FIELD(temp_s0, s32 *, 0x2C), M2C_FIELD(arg0, s32 *, 0x1CC), M2C_FIELD(arg1, s32 *, 0xC));
                 temp_a0 = M2C_FIELD(temp_s0, void ***, 0x20);
-                M2C_FIELD(*temp_a0, M2C_UNK (**)(void **, void *), 0xC)(temp_a0, arg0);
+                ((M2C_UNK (*)(void **, void *))((SuVt *)(*temp_a0))->fn0C)(temp_a0, arg0);
                 func_00005970((s32) M2C_FIELD(temp_s0, void ***, 0x20), (s32) arg0);
             }
         }

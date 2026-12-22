@@ -734,24 +734,24 @@ void func_0000E6A0(s32 arg0, void **arg1, s32 arg2) {
     {
         paf::SurfaceRCPtr<paf::Surface> tex((paf::Surface *) (0));
         temp_s2 = arg2 << 0x10;
-        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &tex, temp_s2 | 1);
+        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s2 | 1);
     }
-    M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32, M2C_UNK, M2C_UNK), 0x7C)(arg1, temp_s2, 0x19, 3);
+    ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s2, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) (D_000210EC));
-        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &tex, temp_s2);
+        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s2);
     }
     temp_s0 = temp_s2 | 7;
-    M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32, M2C_UNK, M2C_UNK), 0x7C)(arg1, temp_s0, 0x19, 3);
+    ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s0, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) (D_000210FC));
-        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &tex, temp_s0);
+        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s0);
     }
     temp_s0_2 = temp_s2 | 0xE;
-    M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32, M2C_UNK, M2C_UNK), 0x7C)(arg1, temp_s0_2, 0x19, 3);
+    ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s0_2, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) (D_00021110));
-        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &tex, temp_s0_2);
+        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s0_2);
     }
 }
 
@@ -768,24 +768,24 @@ void func_0000E8B8(s32 arg0, void **arg1, s32 arg2) {
     {
         paf::SurfaceRCPtr<paf::Surface> tex((paf::Surface *) (0));
         temp_s2 = arg2 << 0x10;
-        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &tex, temp_s2 | 1);
+        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s2 | 1);
     }
-    M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32, M2C_UNK, M2C_UNK), 0x7C)(arg1, temp_s2, 0x19, 3);
+    ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s2, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) (D_00021124));
-        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &tex, temp_s2);
+        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s2);
     }
     temp_s0 = temp_s2 | 7;
-    M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32, M2C_UNK, M2C_UNK), 0x7C)(arg1, temp_s0, 0x19, 3);
+    ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s0, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) (D_00021138));
-        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &tex, temp_s0);
+        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s0);
     }
     temp_s0_2 = temp_s2 | 0xE;
-    M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32, M2C_UNK, M2C_UNK), 0x7C)(arg1, temp_s0_2, 0x19, 3);
+    ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s0_2, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) (D_0002114C));
-        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &tex, temp_s0_2);
+        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s0_2);
     }
 }
 
@@ -1087,7 +1087,7 @@ s32 func_000119F0(void *o) {
     ((SdSaveParam *)o)->unkA28 = sz;
     M2C_FIELD(o, char **, 0xA20) = new char[sz];
     if (M2C_FIELD(o, char **, 0xA20) != 0) {
-        M2C_FIELD(o, s32 *, 0xA24) = ((SdSaveParam *)o)->unkA28;
+        ((SdSaveParam *)(o))->unkA24 = ((SdSaveParam *)o)->unkA28;
         if (func_00017FD4(M2C_FIELD(o, s32 *, 4), (u8 *) o + 0xA20, 0) <= 0) {
             func_0000F644(o);
             return 0;
@@ -1095,8 +1095,8 @@ s32 func_000119F0(void *o) {
     }
     return 1;
 clr:
-    M2C_FIELD(o, s32 *, 0xA20) = 0;
-    M2C_FIELD(o, s32 *, 0xA24) = 0;
+    ((SdSaveParam *)(o))->unkA20 = 0;
+    ((SdSaveParam *)(o))->unkA24 = 0;
     ((SdSaveParam *)o)->unkA28 = 0;
     return 0;
 }
@@ -1104,11 +1104,11 @@ clr:
 void func_0000F644(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0xA20);
+    temp_v0 = ((SdSaveParam *)(arg0))->unkA20;
     if (temp_v0 != 0) {
         operator delete[]((void *) (temp_v0));
-        M2C_FIELD(arg0, s32 *, 0xA20) = 0;
-        M2C_FIELD(arg0, s32 *, 0xA24) = 0;
+        ((SdSaveParam *)(arg0))->unkA20 = 0;
+        ((SdSaveParam *)(arg0))->unkA24 = 0;
         ((SdSaveParam *)arg0)->unkA28 = 0;
     }
 }

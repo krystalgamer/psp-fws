@@ -308,12 +308,12 @@ extern "C" void func_000126DC(void *, s32);
 extern "C" void func_00005E68(void *arg0, s32 arg1) {
     void **temp_v0 = M2C_FIELD(arg0, void ***, 0x50);
     if (__builtin_expect(temp_v0 != NULL, 0)) {
-        M2C_FIELD(*temp_v0, void (**)(void **), 4)(temp_v0);
+        ((void (*)(void **))((SuVt *)(*temp_v0))->fn04)(temp_v0);
         M2C_FIELD(arg0, void ***, 0x50) = NULL;
     }
     temp_v0 = M2C_FIELD(arg0, void ***, 0x58);
     if (__builtin_expect(temp_v0 != NULL, 0)) {
-        M2C_FIELD(*temp_v0, void (**)(void **), 4)(temp_v0);
+        ((void (*)(void **))((SuVt *)(*temp_v0))->fn04)(temp_v0);
         M2C_FIELD(arg0, void ***, 0x58) = NULL;
     }
     func_00005DEC((s32) arg0, M2C_FIELD(arg0, s32 *, 0x38), arg1);

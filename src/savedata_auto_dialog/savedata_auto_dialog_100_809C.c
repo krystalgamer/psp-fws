@@ -197,7 +197,7 @@ run:
     }
     case 6:
     case 7: {
-        void *root = M2C_FIELD((void *)arg0, ViewHost **, 0x1C)->GetView()->PageRoot(D_0001FD5C);
+        void *root = ((ViewHost *)((SuPageCtx *)((void *)arg0))->host)->GetView()->PageRoot(D_0001FD5C);
         if (root != NULL) {
             void **v1c = M2C_FIELD((void *)arg0, void ***, 0x1C);
             s32 txt = scePaf_BB3CBD19((s32)((SuHost *)v1c)->GetView24(), &D_0001FD6C, -1);
@@ -324,7 +324,7 @@ extern "C" void func_00008814(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     sp.s.len = 0;
     sp.s.Assign(D_0001FD84);
     if (arg3 == 1) {
-        paf::View *view = M2C_FIELD(arg1, ViewHost **, 0x1C)->GetView();
+        paf::View *view = ((ViewHost *)((SuPageCtx *)(arg1))->host)->GetView();
         s32 txt = scePaf_BB3CBD19((s32)view, &D_0001FDA4, -1);
         sp.s.Assign((const u16 *)txt);
     } else if (arg3 == 2) {
@@ -332,11 +332,11 @@ extern "C" void func_00008814(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
             func_0000757C((s32)arg1);
             goto cleanup;
         }
-        paf::View *view = M2C_FIELD(arg1, ViewHost **, 0x1C)->GetView();
+        paf::View *view = ((ViewHost *)((SuPageCtx *)(arg1))->host)->GetView();
         s32 txt = scePaf_BB3CBD19((s32)view, &D_0001FD88, -1);
         sp.s.Assign((const u16 *)txt);
     }
-    root = M2C_FIELD(arg1, ViewHost **, 0x1C)->GetView()->PageRoot(D_0001FD5C);
+    root = ((ViewHost *)((SuPageCtx *)(arg1))->host)->GetView()->PageRoot(D_0001FD5C);
     if (root != NULL) {
         goto show_dlg;
     }
@@ -468,14 +468,14 @@ s32 func_00008D54(s32 a0, s32 a1, s32 a2) {
         paf::PhEvent ev;
         if (arg0[0x1D] & 1) {
             ev.type = (ev.type & 0xFFFF0000) | 0x401;
-            s32 r = M2C_FIELD(arg2, s32 (**)(void), 0x5C)();
+            s32 r = ((s32 (*)(void))((SuVt *)(arg2))->fn5C)();
             ev.unkC = r;
             ev.unk10 = r;
             func_00008FC8(arg1, &ev, arg0);
         }
         if (arg0[0x1D] & 2) {
             ev.type = (ev.type & 0xFFFF0000) | 0x400;
-            s32 r = M2C_FIELD(arg2, s32 (**)(void), 0x58)();
+            s32 r = ((s32 (*)(void))((SuVt *)(arg2))->fn58)();
             ev.unkC = r;
             ev.unk10 = r;
             func_00008FC8(arg1, &ev, arg0);
@@ -1289,7 +1289,7 @@ void func_0000A570(void *arg0, s32 arg1, s32 arg2) {
 void func_0000A59C(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
         func_0000A84C((u8 *) arg0 + 4, &arg1);
-        M2C_FIELD(*(void ***) arg0, void (**)(void *), 0x10)(arg0);
+        ((void (*)(void *))((SuVt *)(*(void ***) arg0))->fn10)(arg0);
     }
 }
 
@@ -1641,8 +1641,8 @@ void func_0000B1A4(void *o, void (*fn)(void *, void *), void *a, void *b) {
     if (func_0000AFB8(o) != 0) {
         return;
     }
-    if (M2C_FIELD(M2C_FIELD(o, u8 **, 4), u8 *, 0x51) == 0) {
-        M2C_FIELD(M2C_FIELD(o, u8 **, 4), u8 *, 0x51) = 1;
+    if (((SuPageCtx *)(M2C_FIELD(o, u8 **, 4)))->unk51 == 0) {
+        ((SuPageCtx *)(M2C_FIELD(o, u8 **, 4)))->unk51 = 1;
     }
     InputDevice_PspPad_Lock();
     if (last < 0) {

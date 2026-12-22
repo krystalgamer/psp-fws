@@ -19,7 +19,9 @@ typedef struct SdSaveParam {
     u32 overwrite;
     u8 pad3C[0x40];
     u32 dataSize;
-    u8 pad80[0x504];
+    u8 pad80[0x80];
+    s32 unk100;
+    u8 pad104[0x480];
     SdFileData icon0;
     SdFileData icon1;
     SdFileData pic1;
@@ -29,7 +31,9 @@ typedef struct SdSaveParam {
     u32 unk5EC;
     s32 unk5F0;
     u32 *unk5F4;
-    u8 pad5F8[0x430];
+    u8 pad5F8[0x428];
+    s32 unkA20;
+    s32 unkA24;
     s32 unkA28;
     s32 unkA2C;
     u8 unkA30;
@@ -61,6 +65,33 @@ typedef struct SdPreviewLoader {
     s32 unk18;
     SuListItem *item;
 } SdPreviewLoader;
+
+typedef struct SuVt {
+    void *fn00;
+    void *fn04;
+    void *fn08;
+    void *fn0C;
+    void *fn10;
+    void *fn14;
+    void *fn18;
+    void *fn1C;
+    void *fn20;
+    void *fn24;
+    void *fn28;
+    void *fn2C;
+    void *fn30;
+    u8 pad34[0x10];
+    void *fn44;
+    u8 pad48[0xC];
+    void *fn54;
+    void *fn58;
+    void *fn5C;
+    u8 pad60[0x1C];
+    void *fn7C;
+    u8 pad80[0x28];
+    void *fnA8;
+    void *fnAC;
+} SuVt;
 
 #ifdef __cplusplus
 extern "C++" {

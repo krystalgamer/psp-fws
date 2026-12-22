@@ -17,7 +17,7 @@ extern "C" void func_0000932C(void *o) {
     func_00010260(M2C_FIELD(o, void **, 0x2C));
     func_00010104(2, 0);
     v = (void **)((SuPageCtx *)o)->host;
-    M2C_FIELD(*v, void (**)(void **), 0x1C)(v);
+    ((void (*)(void **))((SuVt *)(*v))->fn1C)(v);
     func_000111EC(M2C_FIELD(o, s32 *, 0x1C));
     v = (void **)((SuPageCtx *)o)->host;
     ((SuHost *)v)->GetView24()->PageActivate(D_000223B4);

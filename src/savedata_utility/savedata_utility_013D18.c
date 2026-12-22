@@ -304,7 +304,7 @@ void func_0000CB70(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
     void *r;
 
     idx = -1;
-    l = M2C_FIELD(o, Class_00025348 **, 0x20);
+    l = ((Class_00025348 *)((SuPageCtx *)(o))->pageMgr);
     if (((SuPageCtx *)o)->list->itemCount != 0) {
         idx = ((SuPageCtx *)o)->list->curIndex;
     }
@@ -1059,7 +1059,7 @@ s32 func_000159B8(void *o) {
     ((SdSaveParam *)o)->unkA28 = sz;
     M2C_FIELD(o, char **, 0xA20) = new char[sz];
     if (M2C_FIELD(o, char **, 0xA20) != 0) {
-        M2C_FIELD(o, s32 *, 0xA24) = ((SdSaveParam *)o)->unkA28;
+        ((SdSaveParam *)(o))->unkA24 = ((SdSaveParam *)o)->unkA28;
         if (func_0001B948(M2C_FIELD(o, s32 *, 4), (u8 *) o + 0xA20, 0) <= 0) {
             func_0000E618(o);
             return 0;
@@ -1067,8 +1067,8 @@ s32 func_000159B8(void *o) {
     }
     return 1;
 clr:
-    M2C_FIELD(o, s32 *, 0xA20) = 0;
-    M2C_FIELD(o, s32 *, 0xA24) = 0;
+    ((SdSaveParam *)(o))->unkA20 = 0;
+    ((SdSaveParam *)(o))->unkA24 = 0;
     ((SdSaveParam *)o)->unkA28 = 0;
     return 0;
 }
@@ -1076,11 +1076,11 @@ clr:
 void func_0000E618(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0xA20);
+    temp_v0 = ((SdSaveParam *)(arg0))->unkA20;
     if (temp_v0 != 0) {
         operator delete[]((void *) (temp_v0));
-        M2C_FIELD(arg0, s32 *, 0xA20) = 0;
-        M2C_FIELD(arg0, s32 *, 0xA24) = 0;
+        ((SdSaveParam *)(arg0))->unkA20 = 0;
+        ((SdSaveParam *)(arg0))->unkA24 = 0;
         ((SdSaveParam *)arg0)->unkA28 = 0;
     }
 }

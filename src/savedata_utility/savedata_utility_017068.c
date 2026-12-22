@@ -1454,7 +1454,7 @@ void func_0001A59C(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0xC) = 0;
     M2C_FIELD(arg0, s8 *, 0xEC) = 0;
     M2C_FIELD(arg0, s16 *, 0xFA) = 0;
-    M2C_FIELD(arg0, s32 *, 0x100) = 0xFFF;
+    ((SdSaveParam *)(arg0))->unk100 = 0xFFF;
 }
 #endif
 
@@ -1522,7 +1522,7 @@ s32 func_0001D034(void *arg0) {
 
     var_v0 = 0x80084002;
     if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x100);
+        var_v0 = ((SdSaveParam *)(arg0))->unk100;
     }
     return var_v0;
 }
@@ -1611,7 +1611,7 @@ s32 func_0001492C(void *arg0) {
 
     var_v0 = -0x1000;
     if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x100);
+        var_v0 = ((SdSaveParam *)(arg0))->unk100;
     }
     return var_v0;
 }

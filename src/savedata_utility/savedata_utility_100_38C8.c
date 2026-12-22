@@ -284,7 +284,7 @@ run:
     }
     case 6:
     case 7: {
-        void *root = M2C_FIELD((void *)arg0, ViewHost **, 0x1C)->GetView()->PageRoot(D_0001F5DC);
+        void *root = ((ViewHost *)((SuPageCtx *)((void *)arg0))->host)->GetView()->PageRoot(D_0001F5DC);
         if (root != NULL) {
             void **v1c = M2C_FIELD((void *)arg0, void ***, 0x1C);
             s32 txt = scePaf_BB3CBD19((s32)((SuHost *)v1c)->GetView24(), &D_0001F5EC, -1);
@@ -369,7 +369,7 @@ extern "C" void func_00003DF0(void *o) {
     if (o == 0) return;
     idx = ((SuPageCtx *)o)->list->itemCount != 0 ? ((SuPageCtx *)o)->list->curIndex : -1;
     if (idx < 0) return;
-    r = func_00016C7C(M2C_FIELD(o, Class_00025348 **, 0x20), idx);
+    r = func_00016C7C(((Class_00025348 *)((SuPageCtx *)(o))->pageMgr), idx);
     if (r == 0) return;
     x = M2C_FIELD(r, u8 **, 0x1C);
     if (x == 0) return;
@@ -555,7 +555,7 @@ extern "C" void func_00004040(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     sp.s.len = 0;
     sp.s.Assign(D_0001F604);
     if (arg3 == 1) {
-        paf::View *view = M2C_FIELD(arg1, ViewHost **, 0x1C)->GetView();
+        paf::View *view = ((ViewHost *)((SuPageCtx *)(arg1))->host)->GetView();
         s32 txt = scePaf_BB3CBD19((s32)view, &D_00024784, -1);
         sp.s.Assign((const u16 *)txt);
     } else if (arg3 == 2) {
@@ -563,11 +563,11 @@ extern "C" void func_00004040(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
             func_00002DA8((s32)arg1);
             goto cleanup;
         }
-        paf::View *view = M2C_FIELD(arg1, ViewHost **, 0x1C)->GetView();
+        paf::View *view = ((ViewHost *)((SuPageCtx *)(arg1))->host)->GetView();
         s32 txt = scePaf_BB3CBD19((s32)view, &D_0001F608, -1);
         sp.s.Assign((const u16 *)txt);
     }
-    root = M2C_FIELD(arg1, ViewHost **, 0x1C)->GetView()->PageRoot(D_0001F5DC);
+    root = ((ViewHost *)((SuPageCtx *)(arg1))->host)->GetView()->PageRoot(D_0001F5DC);
     if (root != NULL) {
         goto show_dlg;
     }
@@ -655,7 +655,7 @@ void func_00002084(struct Unk_func_00002084_0 *arg0, s32 arg1) {
 
     ((VWStr *) arg1)->Assign((const u16 *) ((s32) ((paf::View *) (M2C_FIELD(arg0->unk4, s32 *, 4)))->paf::View::GetString((char const*) (&D_000245CC))));
     temp_a0 = arg0->unk4;
-    func_000082A4(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x10)(temp_a0));
+    func_000082A4(((s32 (*)(void **))((SuVt *)(*temp_a0))->fn10)(temp_a0));
     func_0001A860(0x20000);
 }
 #endif
@@ -746,7 +746,7 @@ void func_000030D4(struct Unk_func_000030D4_0 *arg0, s32 arg1) {
 
     ((VWStr *) arg1)->Assign((const u16 *) ((s32) ((paf::View *) (M2C_FIELD(arg0->unk4, s32 *, 4)))->paf::View::GetString((char const*) (&D_00024734))));
     temp_a0 = arg0->unk4;
-    func_000082A4(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x10)(temp_a0));
+    func_000082A4(((s32 (*)(void **))((SuVt *)(*temp_a0))->fn10)(temp_a0));
     func_0001A860(0x20000);
 }
 #endif
@@ -1015,7 +1015,7 @@ s32 func_00004418(void *o, u8 flag)
     if (o != 0 && ((SuPageCtx *)o)->unk51 == 0) {
         if (flag != 0) {
             idx = -1;
-            l = M2C_FIELD(o, Class_00025348 **, 0x20);
+            l = ((Class_00025348 *)((SuPageCtx *)(o))->pageMgr);
             if (((SuPageCtx *)o)->list->itemCount != 0) {
                 idx = ((SuPageCtx *)o)->list->curIndex;
             }
@@ -1042,7 +1042,7 @@ void func_00004498(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
 
     if (o != 0) {
         if (((SuPageCtx *)o)->unk51 == 0) {
-            l = M2C_FIELD(o, Class_00025348 **, 0x20);
+            l = ((Class_00025348 *)((SuPageCtx *)(o))->pageMgr);
             idx = -1;
             if (((SuPageCtx *)o)->list->itemCount != 0) {
                 idx = ((SuPageCtx *)o)->list->curIndex;

@@ -76,7 +76,7 @@ void func_0000BDD0(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
         return;
     }
     func_00012714(((SuPageCtx *)((SdPreviewLoader *)arg1)->owner)->jobMgr, arg2, 3);
-    if (M2C_FIELD(M2C_FIELD(arg1, void **, 4), u8 *, 0x51) != 0) {
+    if (((SuPageCtx *)(M2C_FIELD(arg1, void **, 4)))->unk51 != 0) {
         ((Class_00025160 *)arg1)->Reset();
         M2C_FIELD(arg1, s32 *, 0x14) = -1;
         return;

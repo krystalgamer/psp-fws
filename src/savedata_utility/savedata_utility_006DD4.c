@@ -185,7 +185,7 @@ extern "C" void func_00004974(paf::PhWidget *w, void *o, bool show) {
     s32 id;
     if (o == 0) return;
     if (M2C_FIELD(M2C_FIELD(o, void **, 0x2C), u8 *, 0x10) == 0) return;
-    l = M2C_FIELD(o, Class_00025348 **, 0x20);
+    l = ((Class_00025348 *)((SuPageCtx *)(o))->pageMgr);
     idx = -1;
     if (((SuPageCtx *)o)->list->itemCount != 0) {
         idx = ((SuPageCtx *)o)->list->curIndex;
@@ -548,7 +548,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000A720);
 void func_0000A82C(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
     if (o != 0) {
         if (((SuPageCtx *)o)->unk51 == 0) {
-            Class_00025348 *l = M2C_FIELD(o, Class_00025348 **, 0x20);
+            Class_00025348 *l = ((Class_00025348 *)((SuPageCtx *)(o))->pageMgr);
             s32 idx = -1;
             void *item;
             void *c;
@@ -1877,7 +1877,7 @@ void func_0000BEC0(void *a, s32 b, s32 c, void *d) {
     if (x == 0) {
         return;
     }
-    if (M2C_FIELD(x, u8 *, 0x51) != 0) {
+    if (((SuPageCtx *)(x))->unk51 != 0) {
         return;
     }
     if (func_0000ABD8(M2C_FIELD(x, void **, 0x18)) != 0) {
@@ -1917,7 +1917,7 @@ void func_000075A0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     {
         Su75A0Obj *o = (Su75A0Obj *)arg;
         void *o38 = o->unk38;
-        if (M2C_FIELD(o38, u8 *, 0x51) != 0) {
+        if (((SuPageCtx *)(o38))->unk51 != 0) {
             return;
         }
         s32 cnt = 0;
@@ -2050,7 +2050,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C268);
 s32 func_0000C370(void *o, u8 flag) {
     void *q = ((SuPageCtx *)o)->list;
     void *p = ((SuPageCtx *)q)->list;
-    Class_00025348 *c = M2C_FIELD(q, Class_00025348 **, 0x20);
+    Class_00025348 *c = ((Class_00025348 *)((SuPageCtx *)(q))->pageMgr);
     s32 idx;
     void *obj;
     s32 job;
@@ -2079,7 +2079,7 @@ extern "C" void func_000086FC(s32, s32);
 extern "C" s32 func_00007A34(void *a0) {
     void *q = M2C_FIELD(a0, void **, 0x38);
     s32 idx = -1;
-    Class_00025348 *l = M2C_FIELD(q, Class_00025348 **, 0x20);
+    Class_00025348 *l = ((Class_00025348 *)((SuPageCtx *)(q))->pageMgr);
     if (((SuPageCtx *)q)->list->itemCount != 0) {
         idx = ((SuPageCtx *)q)->list->curIndex;
     }
@@ -2251,13 +2251,13 @@ void func_00007E0C(s32 a, void *self, s32 job, s32 flag) {
     Class_00025348 *c;
     func_00012714(M2C_FIELD(M2C_FIELD(self, void **, 0x38), void **, 0x18), job, 3);
     q = M2C_FIELD(self, void **, 0x38);
-    if (M2C_FIELD(q, u8 *, 0x51) != 0) {
+    if (((SuPageCtx *)(q))->unk51 != 0) {
         return;
     }
     if (a != 0) {
         return;
     }
-    c = M2C_FIELD(q, Class_00025348 **, 0x20);
+    c = ((Class_00025348 *)((SuPageCtx *)(q))->pageMgr);
     p = ((SuPageCtx *)q)->list;
     idx = ((paf::PhXmList *)p)->itemCount != 0 ? ((paf::PhXmList *)p)->curIndex : -1;
     obj = func_00016C7C(c, idx);
@@ -2535,7 +2535,7 @@ void func_00008210(void *arg0) {
 #if FW_VERSION == 100
 void func_0000827C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     void *s = M2C_FIELD(arg, void **, 0x38);
-    if (M2C_FIELD(s, u8 *, 0x51) != 0) {
+    if (((SuPageCtx *)(s))->unk51 != 0) {
         return;
     }
     s32 idx;

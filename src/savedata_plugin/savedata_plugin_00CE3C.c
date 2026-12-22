@@ -383,14 +383,14 @@ s32 func_00009A10(s32 a0, s32 a1, s32 a2) {
         paf::PhEvent ev;
         if (arg0[0x1D] & 1) {
             ev.type = (ev.type & 0xFFFF0000) | 0x401;
-            s32 r = M2C_FIELD(arg2, s32 (**)(void), 0x5C)();
+            s32 r = ((s32 (*)(void))((SuVt *)(arg2))->fn5C)();
             ev.unkC = r;
             ev.unk10 = r;
             func_00009C84(arg1, &ev, arg0);
         }
         if (arg0[0x1D] & 2) {
             ev.type = (ev.type & 0xFFFF0000) | 0x400;
-            s32 r = M2C_FIELD(arg2, s32 (**)(void), 0x58)();
+            s32 r = ((s32 (*)(void))((SuVt *)(arg2))->fn58)();
             ev.unkC = r;
             ev.unk10 = r;
             func_00009C84(arg1, &ev, arg0);
@@ -1561,7 +1561,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B22C);
 void func_0000B258(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
         func_0000B55C((u8 *) arg0 + 4, &arg1);
-        M2C_FIELD(*(void ***) arg0, void (**)(void *), 0x10)(arg0);
+        ((void (*)(void *))((SuVt *)(*(void ***) arg0))->fn10)(arg0);
     }
 }
 #else
@@ -2086,8 +2086,8 @@ void func_0000BDF0(void *o, void (*fn)(void *, void *), void *a, void *b) {
     if (func_0000BC04(o) != 0) {
         return;
     }
-    if (M2C_FIELD(M2C_FIELD(o, u8 **, 4), u8 *, 0x51) == 0) {
-        M2C_FIELD(M2C_FIELD(o, u8 **, 4), u8 *, 0x51) = 1;
+    if (((SuPageCtx *)(M2C_FIELD(o, u8 **, 4)))->unk51 == 0) {
+        ((SuPageCtx *)(M2C_FIELD(o, u8 **, 4)))->unk51 = 1;
     }
     InputDevice_PspPad_Lock();
     if (last < 0) {
@@ -3058,19 +3058,19 @@ void func_0000E6A0(s32 arg0, void **arg1, s32 arg2) {
     {
         paf::SurfaceRCPtr<paf::Surface> tex((paf::Surface *) (0));
         temp_s0 = arg2 << 0x10;
-        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xAC)(arg1, (s32*) &tex, temp_s0 | 1);
+        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnAC)(arg1, (s32*) &tex, temp_s0 | 1);
     }
     {
         paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) ("tex_broken_data"));
-        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xAC)(arg1, (s32*) &tex, temp_s0);
+        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnAC)(arg1, (s32*) &tex, temp_s0);
     }
     {
         paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) ("tex_broken_data_f"));
-        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xAC)(arg1, (s32*) &tex, temp_s0 | 7);
+        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnAC)(arg1, (s32*) &tex, temp_s0 | 7);
     }
     {
         paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) ("tex_broken_data_s"));
-        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xAC)(arg1, (s32*) &tex, temp_s0 | 0xE);
+        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnAC)(arg1, (s32*) &tex, temp_s0 | 0xE);
     }
 }
 #endif
@@ -3448,11 +3448,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000119F0);
 void func_0000F644(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0xA20);
+    temp_v0 = ((SdSaveParam *)(arg0))->unkA20;
     if (temp_v0 != 0) {
         operator delete[]((void *) (temp_v0));
-        M2C_FIELD(arg0, s32 *, 0xA20) = 0;
-        M2C_FIELD(arg0, s32 *, 0xA24) = 0;
+        ((SdSaveParam *)(arg0))->unkA20 = 0;
+        ((SdSaveParam *)(arg0))->unkA24 = 0;
         ((SdSaveParam *)arg0)->unkA28 = 0;
     }
 }

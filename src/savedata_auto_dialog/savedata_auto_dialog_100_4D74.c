@@ -38,7 +38,7 @@ extern "C" void func_00004D74(paf::PhWidget *w, paf::PhTimer *t, int id, void *a
     {
         Sd4D74Obj *o = (Sd4D74Obj *)arg;
         void *o38 = o->unk38;
-        if (M2C_FIELD(o38, u8 *, 0x51) != 0) {
+        if (((SuPageCtx *)(o38))->unk51 != 0) {
             return;
         }
         s32 cnt = 0;
@@ -308,7 +308,7 @@ void func_000055E0(s32 a, void *self, s32 job, s32 flag) {
     Class_00020098Ex *c;
     func_0000B084(M2C_FIELD(M2C_FIELD(self, void **, 0x38), void **, 0x18), job, 3);
     q = M2C_FIELD(self, void **, 0x38);
-    if (M2C_FIELD(q, u8 *, 0x51) != 0) {
+    if (((SuPageCtx *)(q))->unk51 != 0) {
         return;
     }
     if (a != 0) {
@@ -428,7 +428,7 @@ void func_000059E4(void *arg0) {
 
 extern "C" void func_00005A50(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     void *s = M2C_FIELD(arg, void **, 0x38);
-    if (M2C_FIELD(s, u8 *, 0x51) != 0) {
+    if (((SuPageCtx *)(s))->unk51 != 0) {
         return;
     }
     s32 idx;

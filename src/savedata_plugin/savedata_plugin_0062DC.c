@@ -31,7 +31,7 @@ void func_00006504(void *o) {
     void *pg;
     func_00010104(3, 0);
     v = (void **)((SuPageCtx *)o)->host;
-    M2C_FIELD(*v, void (**)(void **), 0x1C)(v);
+    ((void (*)(void **))((SuVt *)(*v))->fn1C)(v);
     func_00010260(M2C_FIELD(o, void **, 0x2C));
     l = M2C_FIELD(o, void **, 0x20);
     idx = -1;
@@ -42,7 +42,7 @@ void func_00006504(void *o) {
     func_0000CE64(M2C_FIELD(p, void **, 0x1C));
     func_000111EC(M2C_FIELD(o, s32 *, 0x1C));
     v = (void **)((SuPageCtx *)o)->host;
-    M2C_FIELD(*v, void (**)(void **, void *), 0x44)(v, &D_00021FAC);
+    ((void (*)(void **, void *))((SuVt *)(*v))->fn44)(v, &D_00021FAC);
     float t = D_00020ED0;
     ((SuPageCtx *)o)->list->SetOtherItemAlpha(D_00020ECC, t, t);
     v = (void **)((SuPageCtx *)o)->host;
@@ -921,7 +921,7 @@ extern "C" void func_000080E0(void *o) {
     p = func_00012CB4((Class_000227B8Ex *) l, idx);
     func_0000CE64(M2C_FIELD(p, void **, 0x1C));
     v = (void **)((SuPageCtx *)o)->host;
-    M2C_FIELD(*v, void (**)(void **), 0x1C)(v);
+    ((void (*)(void **))((SuVt *)(*v))->fn1C)(v);
     func_000111EC(M2C_FIELD(o, s32 *, 0x1C));
     v = (void **)((SuPageCtx *)o)->host;
     ((SuHost *)v)->GetView24()->PageActivate((const char *) &D_00021FAC);
@@ -952,7 +952,7 @@ void func_000081E4(void *arg0, s32 arg1) {
         } else {
             func_0000E180((paf::PhWidget *) temp_v0, arg0, 0);
             temp_a0_2 = (void **)((SuPageCtx *)arg0)->host;
-            M2C_FIELD(*temp_a0_2, M2C_UNK (**)(void **), 0x1C)(temp_a0_2);
+            ((M2C_UNK (*)(void **))((SuVt *)(*temp_a0_2))->fn1C)(temp_a0_2);
             temp_s0 = (void **)((SuPageCtx *)arg0)->host;
             func_00011224(temp_s0, (s32)((SuHost *)temp_s0)->GetView24(), (s32) &D_00021FAC, (s32) &D_00022088);
             func_00000F20((s32) arg0);

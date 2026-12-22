@@ -2292,7 +2292,7 @@ s32 func_000024F4(void) {
     if (D_00020A20 == 0) {
 
     } else {
-        M2C_FIELD(*(void **)(D_00020A20), M2C_UNK (**)(s32), 0xC)(D_00020A20);
+        ((M2C_UNK (*)(s32))((SuVt *)(*(void **)(D_00020A20)))->fn0C)(D_00020A20);
         func_000026EC(D_00020A1C);
     }
     return 0;
@@ -3942,7 +3942,7 @@ void func_00004CF8(void *a, s32 b, s32 c, void *d) {
     if (x == 0) {
         return;
     }
-    if (M2C_FIELD(x, u8 *, 0x51) != 0) {
+    if (((SuPageCtx *)(x))->unk51 != 0) {
         return;
     }
     if (func_0000AFB8(M2C_FIELD(x, void **, 0x18)) != 0) {
@@ -5595,11 +5595,11 @@ void func_0000E9F8(void *arg0) {
 void func_0000E9F8(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0xA20);
+    temp_v0 = ((SdSaveParam *)(arg0))->unkA20;
     if (temp_v0 != 0) {
         operator delete[]((void *) (temp_v0));
-        M2C_FIELD(arg0, s32 *, 0xA20) = 0;
-        M2C_FIELD(arg0, s32 *, 0xA24) = 0;
+        ((SdSaveParam *)(arg0))->unkA20 = 0;
+        ((SdSaveParam *)(arg0))->unkA24 = 0;
         ((SdSaveParam *)arg0)->unkA28 = 0;
     }
 }
@@ -7135,7 +7135,7 @@ void func_0000AEF0(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0xC) = 0;
     M2C_FIELD(arg0, s8 *, 0xEC) = 0;
     M2C_FIELD(arg0, s16 *, 0xFA) = 0;
-    M2C_FIELD(arg0, s32 *, 0x100) = 0xFFF;
+    ((SdSaveParam *)(arg0))->unk100 = 0xFFF;
 }
 #endif
 
@@ -7203,7 +7203,7 @@ s32 func_000155B0(void *arg0) {
 
     var_v0 = 0x80084002;
     if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x100);
+        var_v0 = ((SdSaveParam *)(arg0))->unk100;
     }
     return var_v0;
 }
@@ -7215,7 +7215,7 @@ s32 func_000155B0(void *arg0) {
 
     var_v0 = -0x1000;
     if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x100);
+        var_v0 = ((SdSaveParam *)(arg0))->unk100;
     }
     return var_v0;
 }

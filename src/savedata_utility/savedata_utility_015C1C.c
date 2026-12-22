@@ -254,8 +254,8 @@ extern "C" void func_0000ECD0(s32 a0, s32 a1, s32 a2, s32 a3) {
     } else {
         func_0000B978(self, 0x10);
     }
-    if (M2C_FIELD(self, void (**)(void *, void *), 0x28) == 0) return;
-    cb = M2C_FIELD(self, void (**)(void *, void *), 0x28);
+    if (((void (*)(void *, void *))((SuVt *)(self))->fn28) == 0) return;
+    cb = ((void (*)(void *, void *))((SuVt *)(self))->fn28);
     w = M2C_FIELD(M2C_FIELD(self, void **, 4), void **, 0x38);
     idx = M2C_FIELD(self, s32 *, 0x10);
     hi = ((paf::PhXmList *)w)->curIndex;
