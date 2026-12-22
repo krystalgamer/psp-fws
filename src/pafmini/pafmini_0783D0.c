@@ -48,36 +48,40 @@ INCLUDE_ASM("nonmatchings/pafmini_0783D0", func_00078480);
 
 s32 func_00078498(s32 arg0) {
     s32 var_v0;
-    void *temp_v1;
+    struct PafSTextObj *temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, void **, 0x1C);
+    temp_v1 = ((struct PafWidgetAppear *) arg0)->stext;
     var_v0 = 0;
     if (temp_v1 != NULL) {
-        var_v0 = M2C_FIELD(temp_v1, s32 *, 0x38);
+        var_v0 = (s32) temp_v1->unk38;
     }
     return var_v0;
 }
 
 s32 func_000784B0(s32 arg0) {
     s32 var_v0;
-    void *temp_v1;
+    struct PafSTextObj *temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, void **, 0x1C);
+    temp_v1 = ((struct PafWidgetAppear *) arg0)->stext;
     var_v0 = 0;
     if (temp_v1 != NULL) {
-        var_v0 = M2C_FIELD(temp_v1, s32 *, (0x144 + LAYOUT_150_P4));
+        var_v0 = temp_v1->unk144;
     }
     return var_v0;
 }
 
 s32 func_000784C8(s32 arg0) {
     s32 var_v0;
-    void *temp_v1;
+    struct PafSTextObj *temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, void **, 0x1C);
+    temp_v1 = ((struct PafWidgetAppear *) arg0)->stext;
     var_v0 = 0;
     if (temp_v1 != NULL) {
-        var_v0 = M2C_FIELD(temp_v1, s32 *, (0x158 + LAYOUT_150_P4));
+#if FW_VERSION >= 150
+        var_v0 = (s32) temp_v1->unk15C;
+#else
+        var_v0 = (s32) temp_v1->unk158;
+#endif
     }
     return var_v0;
 }

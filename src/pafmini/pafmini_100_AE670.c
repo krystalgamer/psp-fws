@@ -8,11 +8,11 @@ extern "C" s32 func_000AE670(void *arg0) {
     s32 temp_v0;
 
     func_000AF230(arg0);
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    temp_v0 = ((struct PafPngCtx *) arg0)->unkDB4;
     if (temp_v0 != 0) {
-        M2C_FIELD(arg0, M2C_UNK (**)(void *, s32), 0xD0)(arg0, temp_v0);
-        M2C_FIELD(arg0, s32 *, 0xDB4) = 0;
-        M2C_FIELD(arg0, s32 *, 0xDB8) = 0;
+        ((struct PafPngCtx *) arg0)->free_fn(arg0, temp_v0);
+        ((struct PafPngCtx *) arg0)->unkDB4 = 0;
+        ((struct PafPngCtx *) arg0)->unkDB8 = 0;
     }
     if ((void *) D_000E2220 == arg0) {
         D_000E2220 = NULL;

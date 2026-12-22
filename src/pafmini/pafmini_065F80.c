@@ -275,7 +275,7 @@ s32 func_0007E18C(void *arg0, float fparg0) {
 
     var_v0 = -1;
     if (!(fparg0 <= 0.0f)) {
-        M2C_FIELD(arg0, float *, 0x344) = fparg0;
+        ((struct PafScrollLayout *) arg0)->unk344 = fparg0;
         var_v0 = 0;
     }
     return var_v0;
@@ -470,7 +470,7 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00066E10);
 void func_00066E74(struct Unk_vt_func_00066E74_arg0 **arg0) {
     func_000F865C(2);
     func_000F7A30();
-    M2C_FIELD(*arg0, M2C_UNK (**)(struct Unk_vt_func_00066E74_arg0 **), (0x5C + LAYOUT_201_P4))(arg0);
+    (*arg0)->unk60((void **) arg0);
 }
 #endif
 
@@ -995,7 +995,7 @@ s32 func_00067A64(void *arg0, float fparg0) {
 
     var_v0 = -1;
     if (!(fparg0 <= 0.0f)) {
-        M2C_FIELD(arg0, float *, 0x348) = fparg0;
+        ((struct PafScrollLayout *) arg0)->unk348 = fparg0;
         var_v0 = 0;
     }
     return var_v0;
@@ -1797,7 +1797,7 @@ s32 paf::PhSpin::SetAnimTime(float cxxp1) {
 
     var_v0 = -1;
     if (!(fparg0 <= 0.0f)) {
-        M2C_FIELD(arg0, float *, 0x358) = fparg0;
+        ((struct PafScrollLayout *) arg0)->unk358 = fparg0;
         var_v0 = 0;
     }
     return var_v0;

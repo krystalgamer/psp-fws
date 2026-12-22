@@ -906,7 +906,7 @@ s32 paf::PhSpin::SetAnimTime(float cxxp1) {
 
     var_v0 = -1;
     if (!(fparg0 <= 0.0f)) {
-        M2C_FIELD(arg0, float *, 0x358) = fparg0;
+        ((struct PafScrollLayout *) arg0)->unk358 = fparg0;
         var_v0 = 0;
     }
     return var_v0;

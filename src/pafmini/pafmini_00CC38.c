@@ -473,8 +473,8 @@ extern "C" void func_0000EEF4(void **arg0) {
 
     sceKernelWaitSema(D_000E15B8, 1, 0);
     temp_v1 = *arg0;
-    temp_v0 = M2C_FIELD(temp_v1, s32 *, 0x1C) - 1;
-    M2C_FIELD(temp_v1, s32 *, 0x1C) = temp_v0;
+    temp_v0 = ((struct PafRefCountObj *) temp_v1)->unk1C - 1;
+    ((struct PafRefCountObj *) temp_v1)->unk1C = temp_v0;
     if (temp_v0 == 0) {
         func_0000DDF4(&D_000E15AC, temp_v1);
         sceKernelSignalSema(D_000E15B8, 1);

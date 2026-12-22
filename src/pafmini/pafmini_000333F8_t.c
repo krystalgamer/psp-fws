@@ -844,11 +844,11 @@ INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00035640);
 #endif
 
 extern "C" s32 func_00035708(void *arg0) {
-    void *p = M2C_FIELD(arg0, void **, 0xC);
+    void *p = ((struct PafFile *) arg0)->buf;
     if (__builtin_expect(p != NULL, 0)) {
         s32 fd;
         sce_paf_private_free(p);
-        fd = M2C_FIELD(arg0, s32 *, 4);
+        fd = ((struct PafFile *) arg0)->fd;
         if (fd != -1) {
             sceIoClose(fd);
         }

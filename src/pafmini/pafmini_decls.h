@@ -2311,13 +2311,20 @@ struct PafWidgetAppearVt {
 };
 
 struct PafSTextObj {
-    u8 pad0[0x130];
+    u8 pad0[0x38];
+    u32 unk38;
+    u8 pad3C[0xF4];
     float unk130;
     u8 pad134[0x10 + LAYOUT_150_P4];
     s32 unk144;
-    u8 pad148[0xC - LAYOUT_150_P4];
+    u8 pad148[0x8 - LAYOUT_150_P4];
+    float unk150;
     float unk154;
-    u8 pad158[0x3C];
+    u32 unk158;
+    u32 unk15C;
+    u8 pad160[0x24];
+    s32 unk184;
+    u8 pad188[0xC];
     s32 unk194;
 };
 
@@ -2407,6 +2414,58 @@ struct PafSlot8 {
 struct PafWidget360 {
     u8 pad0[0x360 + LAYOUT_150_P4];
     s32 unk360;
+};
+struct PafFile {
+    s32 mode;
+    s32 fd;
+    u32 flags;
+    void *buf;
+};
+struct PafResBytes {
+    u8 pad0[0xC];
+    u8 bC, bD, bE, bF;
+    u8 b10, b11, b12, b13;
+};
+struct PafPngCtx {
+    u8 pad0[0xD0];
+    M2C_UNK (*free_fn)(void *, s32);
+    u8 padD4[0xCE0];
+    s32 unkDB4;
+    s32 unkDB8;
+};
+struct PafFontSlot {
+    s32 *f0;
+    s32 *f4;
+    s32 unk8;
+    s32 unkC;
+    float unk10;
+};
+struct PafScrollLayout {
+    u8 pad0[0x334];
+    float unk334;
+    u8 pad338[0xC];
+    float unk344;
+    float unk348;
+    u8 pad34C[0xC];
+    float unk358;
+};
+struct PafLockCount {
+    u8 pad0[0x14];
+    s32 unk14;
+};
+struct PafRefCountObj {
+    u8 pad0[0x1C];
+    s32 unk1C;
+};
+struct PafSList {
+    s32 **head;
+    s32 **tail;
+};
+struct PafBstNode {
+    struct PafBstNode *parent;
+    struct PafBstNode *left;
+    struct PafBstNode *right;
+    u32 key;
 };
 
 struct PafTextAppearVtbl {
@@ -3350,7 +3409,8 @@ struct Unk_scePaf_409E25A3_0 {
 
 struct Unk_scePaf_44EB8C62_0 {
     struct Unk_Unk_scePaf_44EB8C62_0_0 *unk0;
-    u8 pad4[0x344];
+    u8 pad4[0x340];
+    s32 unk344;
     s32 unk348;
     s32 unk34C;
 };
@@ -3724,7 +3784,7 @@ struct Unk_vt_func_000629FC_temp_v0 {
 };
 
 struct Unk_vt_func_00066E74_arg0 {
-    u8 pad0[0x60];
+    u8 pad0[0x5C + LAYOUT_201_P4];
     M2C_UNK (*unk60)(void **);
 };
 
@@ -6693,10 +6753,10 @@ void func_00032DA4(s32 arg0);
 s32 func_00032DF8(s32 arg0, s32 arg1);
 s32 func_00032E00(s32 arg0, s32 arg1);
 s32 func_000330B8(s32 arg0);
-s32 func_0003330C(void *arg0);
+s32 func_0003330C(struct PafResBytes *arg0);
 s32 func_000333F8(u8 *p, u8 **out);
 s32 func_00033440(u8 *p, u8 **out);
-s32 func_00033488(void *arg0);
+s32 func_00033488(struct PafResBytes *arg0);
 #if FW_VERSION == 100
 u8 *func_000334B8(s32);
 #else

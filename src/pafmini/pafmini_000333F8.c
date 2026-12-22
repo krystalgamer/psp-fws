@@ -23,8 +23,8 @@ s32 func_00033440(u8 *p, u8 **out) {
     return -0x75;
 }
 
-s32 func_00033488(void *arg0) {
-    return ((M2C_FIELD(arg0, u8 *, 0xF) << 0x18) | ((M2C_FIELD(arg0, u8 *, 0xE) << 0x10) | ((M2C_FIELD(arg0, u8 *, 0xD) << 8) | M2C_FIELD(arg0, u8 *, 0xC)))) != 0;
+s32 func_00033488(struct PafResBytes *arg0) {
+    return ((arg0->bF << 0x18) | ((arg0->bE << 0x10) | ((arg0->bD << 8) | arg0->bC))) != 0;
 }
 
 struct Hdr334B8 { u8 pad[0x30]; u8 b0, b1, b2, b3; };

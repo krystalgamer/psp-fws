@@ -73,7 +73,7 @@ INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004B744);
 #endif
 
 void func_0004B880(struct Unk_func_0004B880_0 *arg0, s32 arg1) {
-    func_0004B8A0((s32) arg0, M2C_FIELD(arg0, s32 *, 0x158), arg1);
+    func_0004B8A0((s32) arg0, (s32) ((struct PafSTextObj *) arg0)->unk158, arg1);
 }
 
 struct WStr_4B9F0 {
@@ -301,7 +301,7 @@ INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_00062BC4);
 #endif
 
 s32 func_0004BE34(struct Unk_func_0004BE34_0 *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x184) == 0;
+    return ((struct PafSTextObj *) arg0)->unk184 == 0;
 }
 
 extern "C" s32 func_00050D54(void *, void *);
