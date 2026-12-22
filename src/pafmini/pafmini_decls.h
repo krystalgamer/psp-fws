@@ -5052,17 +5052,23 @@ extern s16 D_0013E7C8;
 extern u16 D_00144FA4;
 extern s32 __aw_list_mode;
 extern s32 __gu_status;
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_000147F4(void *arg0, void *arg1, void *arg2, bool arg3);
+void func_00016608(void *arg0, void *arg1, void *arg2, bool arg3);
+void func_00016700(void *arg0, void *arg1, void *arg2, bool arg3);
+void func_000167F8(void *arg0, void *arg1, void *arg2, bool arg3);
+void func_000168F0(void *arg0, void *arg1, void *arg2, bool arg3);
+void func_000169E8(void *arg0, void *arg1, void *arg2, bool arg3);
+void func_00016AE0(void *arg0, void *arg1, void *arg2, bool arg3);
+#else
 extern M2C_UNK func_000147F4;
 extern M2C_UNK func_00016608;
 extern M2C_UNK func_00016700;
 extern M2C_UNK func_000167F8;
-#if FW_VERSION == 100 && defined(__cplusplus)
-void func_000168F0(void *arg0, void *arg1, void *arg2, bool arg3);
-#else
 extern M2C_UNK func_000168F0;
-#endif
 extern M2C_UNK func_000169E8;
 extern M2C_UNK func_00016AE0;
+#endif
 extern M2C_UNK initList;
 extern s32 intrCode;
 extern void *pList;
@@ -5535,7 +5541,14 @@ s32 func_00016F2C(struct Unk_func_00016F2C_0 *arg0, s32 arg1, s32 arg2, s32 arg3
 void func_00017A78(struct Unk_func_00017A78_0 *arg0, s32 arg1, s32 arg2);
 s32 func_00017BB0(struct Unk_func_00017BB0_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_00017E18(struct Unk_func_00017E18_0 *arg0, s32 arg1, s32 arg2);
+#if FW_VERSION == 100 && defined(__cplusplus)
+s32 func_00017F50(PSJSContext const *, PSJSValue *, int, int, PSJSValue *, PSJSValue *);
+void func_00014DC0(void *, void *, void *, bool);
+void func_00014EB8(void *, void *, void *, bool);
+void func_00016510(void *, void *, void *, bool);
+#else
 s32 func_00017F50(struct Unk_func_00017F50_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#endif
 void func_00018110(M2C_UNK **arg0);
 void func_00018138(M2C_UNK **arg0);
 void func_00018160(M2C_UNK **arg0);
