@@ -1422,7 +1422,7 @@ extern "C" void sceVshCommonGui_ADB52779(s32);
 extern "C" void func_0000B3CC(void);
 
 extern "C" void func_0000680C(void *arg0, void *arg1) {
-    if (!((M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80)) {
+    if (!((((paf::PhEvent *)arg1)->unk8 >> 8) & 0x80)) {
         ((paf::View *) D_00061E00)->PlaySound((char const *) &D_0005BD48);
         paf::PhWidget *parent = (paf::PhWidget *) M2C_FIELD(arg0, s32 *, 0x1D0);
         paf::PhWidget *w = (paf::PhWidget *) parent->FindChild((char const *) &D_0005BE3C, 0);
@@ -1513,11 +1513,11 @@ extern "C" void func_000068D4(paf::PhWidget *arg0, Ev68D4 *arg1, s32 arg2) {
     if (menu->GetShowState((sel << 16) | 0xC8) == 1) {
         return;
     }
-    void *res = M2C_FIELD((void *)D_00061DFC, void **, 0x50);
+    void *res = (void *)((paf::View *)D_00061DFC)->resource;
     s32 node;
     PAF_Resource_DOMGetNodeChildByPos((s32)res, arg2, sel, &node);
     const char *id = (const char *)PAF_Resource_DOMGetNodeID((s32)res, node);
-    paf::PhWidget *parent = M2C_FIELD(arg0, paf::PhWidget **, 0x1D0);
+    paf::PhWidget *parent = ((paf::PhWidget *)arg0)->unk1D0;
     Item68D4 *item = (Item68D4 *)func_00016850(D_00061E34, D_00061E14, D_00061E18);
 
     if (sce_paf_private_strncmp(id, D_0005BE74, 4) == 0) {
@@ -1526,7 +1526,7 @@ extern "C" void func_000068D4(paf::PhWidget *arg0, Ev68D4 *arg1, s32 arg2) {
             if (r == 0) {
                 ((paf::View *)D_00061E00)->PlaySound((const char *)&D_0005BD54);
                 M2C_FIELD(paf::Framework::Instance(), u8 *, 0x8C) = 0;
-                const char *pname = M2C_FIELD(parent, const char **, 4);
+                const char *pname = parent->name;
                 vsh::OptionMenu::Close((paf::View *)D_00061DFC, pname, NULL);
             } else {
                 func_00003E94((s32)parent, r);
@@ -2924,7 +2924,7 @@ extern "C" void func_0000A2F4(paf::PhWidget *arg0, s32 arg1, void *arg2) {
 
 extern "C" void func_0000A3A8(paf::PhWidget *arg0, void *arg1) {
     const float t = 200.0f;
-    if (!((M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80)) {
+    if (!((((paf::PhEvent *)arg1)->unk8 >> 8) & 0x80)) {
         arg0->SetAnim(0x1000003, t, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
         ((paf::View *) D_00061DFC)->PageActivate((char const *) &D_0005C2B8);
     }
@@ -3126,7 +3126,7 @@ void func_00011178(void);
 }
 
 extern "C" void func_0000A6A8(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
-    if ((M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+    if ((((paf::PhEvent *)arg1)->unk8 >> 8) & 0x80) {
         if (D_00061E2C != 0) {
             D_00061E2C = 0;
         }
@@ -3235,7 +3235,7 @@ extern "C" void func_0000AA40(paf::PhWidget *arg0) {
             idx = 14;
         }
         const char *child = D_00061394[idx];
-        w = (paf::PhWidget *) M2C_FIELD(arg0, paf::PhWidget **, 0x1D0)->FindChild(child, 0);
+        w = (paf::PhWidget *) ((paf::PhWidget *)arg0)->unk1D0->FindChild(child, 0);
     }
     w->SetFocus(0, false);
     D_00061E0C = (s32) arg0;
@@ -3280,7 +3280,7 @@ extern "C" void func_0000AC70(paf::PhWidget *arg0) {
     } else if (sce_paf_private_strcmp(name, D_0005AD9C) == 0) {
         msg = (const u16 *) scePaf_BB3CBD19(D_00061DFC, (s32) D_0005C658, -1);
     }
-    paf::PhWidget *txt = (paf::PhWidget *) M2C_FIELD(arg0, paf::PhWidget **, 0x1D0)->FindChild(D_0005C4D4, 0);
+    paf::PhWidget *txt = (paf::PhWidget *) ((paf::PhWidget *)arg0)->unk1D0->FindChild(D_0005C4D4, 0);
     {
         Str3600 s((const char *) msg);
         txt->vfuncB0(&s, 0);
@@ -3328,7 +3328,7 @@ extern "C" void func_0000BB6C(void);
 
 extern "C" void func_0000B134(paf::PhWidget *arg0, void *arg1, s32 arg2) {
     const float t = 200.0f;
-    if (!((M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80)) {
+    if (!((((paf::PhEvent *)arg1)->unk8 >> 8) & 0x80)) {
         arg0->SetTimeout(4, t, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000B2E0, (void *) arg2);
         arg0->SetAnim(0x1000003, t, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
         ((paf::View *) D_00061DFC)->PageActivate((char const *) &D_0005C15C);
