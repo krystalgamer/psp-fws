@@ -65,6 +65,8 @@ typedef struct SdPreviewLoader {
 #ifdef __cplusplus
 extern "C++" {
 struct SuKeyTable;
+struct SuTable10;
+struct SuPageCtx;
 namespace paf {
 class View;
 class PhXmList;
@@ -95,7 +97,7 @@ struct SuPageCtx {
     SuHost *host;
     void *pageMgr;
     void *unk24;
-    void *unk28;
+    SuTable10 *table;
     void *unk2C;
     SuKeyTable *keyTable;
     void *unk34;

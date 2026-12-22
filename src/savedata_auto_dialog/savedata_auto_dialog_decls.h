@@ -1045,7 +1045,7 @@ typedef struct SuTable10 {
     s32 unk0;
     s32 unk4;
     s32 count;
-    s32 unkC;
+    SuEntry34 *buf;
     SuEntry34 *items;
 } SuTable10;
 

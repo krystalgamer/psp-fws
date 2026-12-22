@@ -653,10 +653,10 @@ extern "C" s32 func_00003A40(void *self) {
     }
     M2C_FIELD(self, void **, 0x18) = func_0000A958(M2C_FIELD(M2C_FIELD(self, void **, 4), SuTable10 **, 0x28), M2C_FIELD(self, s32 *, 0x10));
     func_0000C9A4(self, 2);
-    p = M2C_FIELD(M2C_FIELD(self, void **, 4), void **, 0x18);
+    p = ((SuPageCtx *)((SdPreviewLoader *)self)->owner)->jobMgr;
     M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_00004DE4, self, -1, -1, (M2C_UNK *) func_000036F8);
     func_0000E500(p, M2C_FIELD(self, s32 *, 0xC));
-    func_0000E554(M2C_FIELD(M2C_FIELD(self, void **, 4), void **, 0x18), M2C_FIELD(self, s32 *, 0xC), 3);
+    func_0000E554(((SuPageCtx *)((SdPreviewLoader *)self)->owner)->jobMgr, M2C_FIELD(self, s32 *, 0xC), 3);
     return 1;
 }
 

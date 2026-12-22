@@ -119,7 +119,7 @@ void func_00011BDC(void *self, paf::PhWidget *w, s32 a3) {
     void *arr;
     func_00009EFC(&e, (s32) w);
     arr = (u8 *) self + 0x24;
-    e.unk4 = M2C_FIELD(arr, s32 *, 4) + 0x12C;
+    e.unk4 = ((SuVec *)arr)->count + 0x12C;
     e.unk10 = a3;
     func_00012000(arr, &e);
     w->SetInterval(e.unk4, 16.0f, func_00011CB0, M2C_FIELD(self, void **, 0x38));
@@ -376,18 +376,18 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011FAC);
 void func_00012000(void *arr, const void *e)
 {
     SuElem20 *slot;
-    s32 n = M2C_FIELD(arr, s32 *, 4);
+    s32 n = ((SuVec *)arr)->count;
 
-    if (M2C_FIELD(arr, s32 *, 8) < n + 1) {
-        func_000120E8((s32) arr, M2C_FIELD(arr, s32 *, 8) + 10);
-        n = M2C_FIELD(arr, s32 *, 4);
+    if (((SuVec *)arr)->capacity < n + 1) {
+        func_000120E8((s32) arr, ((SuVec *)arr)->capacity + 10);
+        n = ((SuVec *)arr)->count;
     }
-    slot = M2C_FIELD(arr, SuElem20 **, 0) + n;
+    slot = (SuElem20 *)((SuVec *)arr)->data + n;
     if (slot != 0) {
         *slot = *(const SuElem20 *) e;
-        n = M2C_FIELD(arr, s32 *, 4);
+        n = ((SuVec *)arr)->count;
     }
-    M2C_FIELD(arr, s32 *, 4) = n + 1;
+    ((SuVec *)arr)->count = n + 1;
 }
 
 #if FW_VERSION < 282
@@ -409,14 +409,14 @@ void func_0000A428(void *arg0) {
 #if FW_VERSION < 271
 #if FW_VERSION == 100
 void func_0000A46C(void *arr, const s32 *v) {
-    if (M2C_FIELD(arr, s32 *, 8) < M2C_FIELD(arr, s32 *, 4) + 1) {
-        func_000121F0(arr, M2C_FIELD(arr, s32 *, 8) + 10);
+    if (((SuVec *)arr)->capacity < ((SuVec *)arr)->count + 1) {
+        func_000121F0(arr, ((SuVec *)arr)->capacity + 10);
     }
-    s32 *slot = &M2C_FIELD(arr, s32 **, 0)[M2C_FIELD(arr, s32 *, 4)];
+    s32 *slot = &((s32 *)((SuVec *)arr)->data)[((SuVec *)arr)->count];
     if (__builtin_expect(slot != 0, 1)) {
         *slot = *v;
     }
-    M2C_FIELD(arr, s32 *, 4) = M2C_FIELD(arr, s32 *, 4) + 1;
+    ((SuVec *)arr)->count = ((SuVec *)arr)->count + 1;
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000A46C);
@@ -1039,9 +1039,11 @@ void ***func_0000BEFC(void ***arg0, void *arg1, void **arg2) {
     void *temp_v1;
 
     temp_v1 = *arg2;
-    temp_s0 = M2C_FIELD(temp_v1, void ***, 4);
-    *temp_s0 = M2C_FIELD(temp_v1, void **, 0);
-    M2C_FIELD(M2C_FIELD(temp_v1, void **, 0), void ***, 4) = temp_s0;
+    VListNode *vn = (VListNode *)temp_v1;
+    VListNode *vp = vn->next;
+    vp->prev = vn->prev;
+    vn->prev->next = vp;
+    temp_s0 = (void **)vp;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     M2C_FIELD(arg1, s32 *, 4) = (s32) (M2C_FIELD(arg1, s32 *, 4) - 1);
@@ -1055,9 +1057,11 @@ void ***func_0000CFF0(void ***arg0, void *arg1, void **arg2) {
     void *temp_v1;
 
     temp_v1 = *arg2;
-    temp_s0 = M2C_FIELD(temp_v1, void ***, 4);
-    *temp_s0 = M2C_FIELD(temp_v1, void **, 0);
-    M2C_FIELD(M2C_FIELD(temp_v1, void **, 0), void ***, 4) = temp_s0;
+    VListNode *vn = (VListNode *)temp_v1;
+    VListNode *vp = vn->next;
+    vp->prev = vn->prev;
+    vn->prev->next = vp;
+    temp_s0 = (void **)vp;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     M2C_FIELD(arg1, s32 *, 4) = (s32) (M2C_FIELD(arg1, s32 *, 4) - 1);
@@ -1071,9 +1075,11 @@ void ***func_00012F10(void ***arg0, struct Unk_func_00012F10_1 *arg1, void **arg
     void *temp_v1;
 
     temp_v1 = *arg2;
-    temp_s0 = M2C_FIELD(temp_v1, void ***, 4);
-    *temp_s0 = M2C_FIELD(temp_v1, void **, 0);
-    M2C_FIELD(M2C_FIELD(temp_v1, void **, 0), void ***, 4) = temp_s0;
+    VListNode *vn = (VListNode *)temp_v1;
+    VListNode *vp = vn->next;
+    vp->prev = vn->prev;
+    vn->prev->next = vp;
+    temp_s0 = (void **)vp;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     arg1->unk4 -= 1;

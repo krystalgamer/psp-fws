@@ -182,7 +182,7 @@ extern "C" s32 func_00005208(void *a0) {
     void *u = M2C_FIELD(r, void **, 0x1C);
     func_00007824(u, 3);
     func_0000BD58(r, 4);
-    SuTable10 *tb = M2C_FIELD(q, SuTable10 **, 0x28);
+    SuTable10 *tb = ((SuPageCtx *)q)->table;
     void *w = M2C_FIELD(r, void **, 0x1C);
     ((VStr *) ((u8 *) w + 4))->Assign((const char *) func_00009C9C(tb, 0));
     func_0000501C(q, r, M2C_FIELD(q, s32 *, 0x54) + 0x584);
@@ -440,7 +440,7 @@ extern "C" void func_00005A50(paf::PhWidget *w, paf::PhTimer *t, int id, void *a
     if (((paf::PhXmList *)l)->itemCount != 0) {
         idx = ((paf::PhXmList *)l)->curIndex;
     }
-    SuEntry34 *e = func_00009C9C(M2C_FIELD(s, SuTable10 **, 0x28), idx);
+    SuEntry34 *e = func_00009C9C(((SuPageCtx *)s)->table, idx);
     func_0000BFB4(M2C_FIELD(arg, void **, 0x50), s, e, idx);
     float f = D_0001F9AC;
     w->SetInterval(0x65, f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000C378, M2C_FIELD(arg, void **, 0x50));

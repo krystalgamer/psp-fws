@@ -970,24 +970,24 @@ s32 func_00004318(void *self, void *job) {
         void **o = (void **)((SuPageCtx *)self)->host;
         paf::PhWidget *w = (paf::PhWidget *)((SuPageCtx *)self)->list;
         paf::View *view = (paf::View *) (void *)((SuHost *)o)->GetView24();
-        void *item = M2C_FIELD(job, void **, 0x1C);
+        void *item = (void *)((SdPreviewLoader *)job)->item;
         s32 kind = ((SuListItem *)item)->id;
         void *p = job;
         if (kind == 2) {
-            func_0000D674(view, w, M2C_FIELD(job, s32 *, 0x10));
+            func_0000D674(view, w, ((SdPreviewLoader *)job)->curIndex);
         } else {
             u8 x;
             u8 lim = ((SuPageCtx *)self)->unk50;
             if (lim != 0 && (x = ((SdSaveParam *)item)->unkA30) != 0 && x > lim) {
-                func_0000D88C(view, w, M2C_FIELD(job, s32 *, 0x10));
+                func_0000D88C(view, w, ((SdPreviewLoader *)job)->curIndex);
             } else {
                 if (kind == 3) {
-                    void *r = M2C_FIELD(M2C_FIELD(self, void **, 0x20), void **, 0x58);
+                    void *r = ((SuPageCtx *)((SuPageCtx *)self)->pageMgr)->unk58;
                     if (r != 0) {
                         p = r;
                     }
                 }
-                func_0000DAA4(view, w, M2C_FIELD(job, s32 *, 0x10), (u8 *) p + 0x24);
+                func_0000DAA4(view, w, ((SdPreviewLoader *)job)->curIndex, (u8 *) p + 0x24);
             }
         }
         ret = 1;

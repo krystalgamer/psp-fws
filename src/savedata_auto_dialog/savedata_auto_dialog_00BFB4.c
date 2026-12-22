@@ -33,7 +33,7 @@ void func_0000BFB4(void *self, void *p, void *q, s32 idx) {
         w = (void *) M2C_FIELD(p, s32 *, 0x18);
         M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (void (*)()) func_0000C130, (s32) self, -1, -1, (s32 (*)(s32)) func_0000C1B0);
         func_0000AFC4(w, M2C_FIELD(self, s32 *, 0xC));
-        func_0000B084((void *) M2C_FIELD(M2C_FIELD(self, void **, 4), s32 *, 0x18), M2C_FIELD(self, s32 *, 0xC), 2);
+        func_0000B084((void *) (s32)((SuPageCtx *)((SdPreviewLoader *)self)->owner)->jobMgr, M2C_FIELD(self, s32 *, 0xC), 2);
     }
 }
 
@@ -78,7 +78,7 @@ void func_0000C1B0(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     if (arg1 == NULL) {
         return;
     }
-    func_0000B084(M2C_FIELD(M2C_FIELD(arg1, void **, 4), void **, 0x18), arg2, 3);
+    func_0000B084(((SuPageCtx *)((SdPreviewLoader *)arg1)->owner)->jobMgr, arg2, 3);
     if (M2C_FIELD(M2C_FIELD(arg1, void **, 4), u8 *, 0x51) != 0) {
         func_0000BD48(arg1);
         M2C_FIELD(arg1, s32 *, 0x14) = -1;
@@ -121,10 +121,10 @@ s32 func_0000C2A0(void *self, s32 unused) {
     }
     M2C_FIELD(self, void **, 0x1C) = func_00009C9C(M2C_FIELD(M2C_FIELD(self, void **, 4), SuTable10 **, 0x28), M2C_FIELD(self, s32 *, 0x10));
     func_0000BD58(self, 2);
-    p = M2C_FIELD(M2C_FIELD(self, void **, 4), void **, 0x18);
+    p = ((SuPageCtx *)((SdPreviewLoader *)self)->owner)->jobMgr;
     M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (void (*)()) func_0000C130, (s32) self, -1, -1, (s32 (*)(s32)) func_0000C1B0);
     func_0000AFC4(p, M2C_FIELD(self, s32 *, 0xC));
-    func_0000B084(M2C_FIELD(M2C_FIELD(self, void **, 4), void **, 0x18), M2C_FIELD(self, s32 *, 0xC), 2);
+    func_0000B084(((SuPageCtx *)((SdPreviewLoader *)self)->owner)->jobMgr, M2C_FIELD(self, s32 *, 0xC), 2);
     return 1;
 }
 
@@ -134,7 +134,7 @@ void func_0000C378(s32 arg0, s32 arg1, s32 arg2, void *arg3)
         ((paf::PhWidget *) arg0)->KillTimerCB(0x65);
         return;
     }
-    if (func_0000AFB8(M2C_FIELD(M2C_FIELD(arg3, void **, 4), void **, 0x18)) != 0) {
+    if (func_0000AFB8(((SuPageCtx *)((SdPreviewLoader *)arg3)->owner)->jobMgr) != 0) {
         ((paf::PhWidget *) arg0)->KillTimerCB(0x65);
         return;
     }
