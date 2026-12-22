@@ -62,11 +62,27 @@ public:
     ~VAlloc_00011F6C() {}
 };
 /* member objects (non-virtual dtors, called as D1 on this+offset); methods keep their func_ names */
+extern "C" {
+void func_00012AF0(void *);
+void func_00012A9C(void *);
+void func_0000A2E0(void *);
+void func_00011FAC(void *);
+void func_00017068(void *);
+s32 func_00010A8C(void *);
+void func_00008E24(s32);
+void func_00008E40(s32);
+s32 func_0000966C(void *, s32);
+void func_000157FC(s32);
+void func_0000E454(void *);
+void func_00015388(void *);
+void func_000160CC(s32, s32);
+void func_00015F90(void *, s32);
+}
 class SuMem_00012980 {
 public:
     SuMem_00012980(const VAlloc_00012980 &a = VAlloc_00012980());
     ~SuMem_00012980();
-    void Clear() __asm__("func_00012AF0");
+    inline void Clear() { func_00012AF0(this); }
     void *data;
     s32 count;
     s32 capacity;
@@ -85,7 +101,7 @@ class SuMem_00012A5C {
 public:
     SuMem_00012A5C(const VAlloc_00012A5C &a = VAlloc_00012A5C());
     ~SuMem_00012A5C();
-    void Clear() __asm__("func_00012A9C");
+    inline void Clear() { func_00012A9C(this); }
     void *unk0;
     s32 unk4;
     s32 unk8;
@@ -93,12 +109,12 @@ public:
 };
 class SuMem_00011F6C {
 public:
-    void Init(const VAlloc_00011F6C &a) __asm__("func_0000A2E0");
+    inline void Init(const VAlloc_00011F6C &a) { ((void (*)(void *, const VAlloc_00011F6C &))func_0000A2E0)(this, a); }
     ~SuMem_00011F6C();
     void *unk0;
     s32 unk4;
     s32 unk8;
-    void Clear() __asm__("func_00011FAC");
+    inline void Clear() { func_00011FAC(this); }
 };
 extern char PRX_ZERO;
 class SuMem_00000464 {
@@ -134,7 +150,7 @@ public:
     s32 count;
     VList(const VAlloc &a = VAlloc());
     ~VList();
-    void Clear() __asm__("func_00017068");
+    inline void Clear() { func_00017068(this); }
     iterator erase(iterator pos) __asm__("func_0000FC68");
     void splice(iterator pos, VList &x, iterator first, iterator last, s32 n) __asm__("func_0000D108");
 
@@ -323,7 +339,7 @@ public:
     Class_0001FD00();
     virtual ~Class_0001FD00();
     virtual int vfunc08(paf::View *view, void *param); /* vtable +0x8: init from the dialog param */
-    s32 Release() __asm__("func_00010A8C");
+    inline s32 Release() { return func_00010A8C(this); }
 };
 #endif
 
@@ -471,9 +487,9 @@ class Class_000250E0 {
 public:
     Class_000250E0();
     virtual ~Class_000250E0();
-    void Init() __asm__("func_00008E24");
-    void Clear() __asm__("func_00008E40");
-    u8 Get(s32 i) __asm__("func_0000966C");
+    inline void Init() { func_00008E24((s32)this); }
+    inline void Clear() { func_00008E40((s32)this); }
+    inline s32 Get(s32 i) { return func_0000966C(this, i); }
 
     u8 unk4;
     u8 unk5;
@@ -672,9 +688,9 @@ class Class_000252B8 {
 public:
     Class_000252B8();
     virtual ~Class_000252B8();
-    void Init() __asm__("func_000157FC");
+    inline void Init() { func_000157FC((s32)this); }
     virtual void Print();       /* slot 2: prints the class name ("CFileSd") */
-    void Clear() __asm__("func_0000E454");
+    inline void Clear() { func_0000E454(this); }
     SuMem_00000464 unk4;
 };
 #endif
@@ -1204,7 +1220,7 @@ public:
     s32 count;
     s32 capacity;
     Arr_00015310(const VAlloc &a = VAlloc());
-    void Clear() __asm__("func_00015388");
+    inline void Clear() { func_00015388(this); }
 };
 #endif
 
@@ -1835,8 +1851,8 @@ public:
     s32 count;
     s32 capacity;
     VStrArray(const VAlloc &a = VAlloc());
-    void Reserve(s32 n) __asm__("func_000160CC");
-    void ReserveAtLeast(s32 n) __asm__("func_00015F90");
+    inline void Reserve(s32 n) { func_000160CC((s32)this, n); }
+    inline void ReserveAtLeast(s32 n) { func_00015F90(this, n); }
     void PushBack(const VStr &s);
 };
 #endif
@@ -3138,7 +3154,6 @@ s32 func_00011EB8(s32 arg0, u32 arg1);
 void func_00011EDC(s32 arg0, void *arg1);
 s32 func_00011F2C(SfFile *f, const char *key, void **val, s32 *len);
 void func_00011F5C(struct Unk_func_00011F5C_0 *arg0);
-M2C_UNK func_00011FAC(void *);
 s32 func_00011FF4(const char *path, u32 size);
 void func_00012000(void *arr, const void *e);
 void func_000120A4(struct Unk_func_000120A4_0 *arg0);
@@ -3268,7 +3283,6 @@ s32 func_0001486C(const char *s, char *out, s32 size);
 s32 func_0001492C(void *arg0);
 M2C_UNK func_00015320(void *arg0);
 void func_00015374(s32 arg0, s8 arg1);
-M2C_UNK func_00015388(void *);
 s32 func_0001538C(void);
 void func_00015404(Arr_00015310 *a, SuNamedStr *s);
 void func_0001549C(s32 *arg0, s32 arg1);
@@ -3300,7 +3314,6 @@ void func_00015F80(void *arg0);
 void func_00015F90(void *arg0, s32 arg1);
 M2C_UNK func_00015FD0(...);
 void func_00016058(void *arg0);
-s32 func_000160CC(s32, s32);
 s32 func_00016138(void *self, SuTable10 *t);
 void func_000161F0(M2C_UNK **arg0);
 void func_00016218(M2C_UNK **arg0);
