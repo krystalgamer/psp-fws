@@ -4555,9 +4555,9 @@ void igmp_leavegroup(void *arg0) {
     s32 temp_v1_2;
     u32 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, u32 *, 0x1C);
+    temp_v1 = ((InetObj *)arg0)->unk1C.u;
     if ((temp_v1 != 0) && (temp_a3 = __builtin_allegrex_wsbw(-0x100), temp_v1_2 = __builtin_allegrex_wsbw(0xE0000000), ((temp_v1 < 3U) != 0))) {
-        if (((M2C_FIELD(arg0, s32 *, 0) & temp_a3) != temp_v1_2) && !(M2C_FIELD(M2C_FIELD(arg0, void **, 4), u16 *, 0x30) & 8) && (M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), s32 *, 4) != 1)) {
+        if (((((InetObj *)arg0)->unk00.s & temp_a3) != temp_v1_2) && !(((InetObj *)((InetObj *)arg0)->unk04.p)->unk30 & 8) && (((InetObj *)((InetObj *)arg0)->unk20.p)->unk04.s != 1)) {
             igmp_sendpkt((struct in_multi *)arg0, 0x17);
         }
     }

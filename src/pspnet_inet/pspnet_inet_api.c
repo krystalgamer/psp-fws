@@ -1966,11 +1966,11 @@ void func_00009548(s32 arg0) {
 void func_00009564(void *arg0) {
     void *var_s0;
 
-    var_s0 = M2C_FIELD(arg0, void **, 0xC);
+    var_s0 = ((InetObj *)arg0)->unk0C.p;
     if (var_s0 != NULL) {
         do {
-            pfctlinput(0, M2C_FIELD(var_s0, s32 *, 0));
-            var_s0 = M2C_FIELD(var_s0, void **, 0x10);
+            pfctlinput(0, ((InetObj *)var_s0)->unk00.s);
+            var_s0 = ((InetObj *)var_s0)->unk10.p;
         } while (var_s0 != NULL);
     }
 }

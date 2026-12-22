@@ -376,10 +376,10 @@ void func_0002BD24(struct sppp *sp)
 }
 
 void func_0002BDB4(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x4BC) < 3) {
+    if (((InetObj *)arg0)->unk4BC < 3) {
 
     } else {
-        M2C_FIELD(arg0, s32 *, 0x4BC) = 4;
+        ((InetObj *)arg0)->unk4BC = 4;
         _sce_pspnet_callout_reset(arg0 + 0x4D8, 2, &func_00029280, arg0);
     }
 }

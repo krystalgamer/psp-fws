@@ -49,7 +49,7 @@ void func_0000D25C(s32 *arg0, s32 arg1) {
 }
 
 s32 func_0000D264(void *arg0, s32 arg1) {
-    if ((M2C_FIELD(arg0, s32 *, 0x34) & 0x2000) && (M2C_FIELD(arg0, s32 *, 0x80) == arg1)) {
+    if ((((InetObj *)arg0)->unk34 & 0x2000) && (((InetObj *)arg0)->unk80 == arg1)) {
         func_0000D378((struct rtentry *)arg0);
     }
     return 0;
@@ -413,28 +413,28 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", func_0000D6D0);
 #if FW_VERSION < 282
 void func_0000DD34(s32 arg0, void *arg1, void *arg2) {
     if (arg0 & 8) {
-        M2C_FIELD(arg2, s32 *, 0x10) = (s32) M2C_FIELD(arg1, s32 *, 0x10);
+        ((InetObj *)arg2)->unk10.s = (s32) ((InetObj *)arg1)->unk10.s;
     }
     if (arg0 & 0x10) {
-        M2C_FIELD(arg2, s32 *, 0x14) = (s32) M2C_FIELD(arg1, s32 *, 0x14);
+        ((InetObj *)arg2)->unk14 = (s32) ((InetObj *)arg1)->unk14;
     }
     if (arg0 & 0x20) {
-        M2C_FIELD(arg2, s32 *, 0x18) = (s32) M2C_FIELD(arg1, s32 *, 0x18);
+        ((InetObj *)arg2)->unk18 = (s32) ((InetObj *)arg1)->unk18;
     }
     if (arg0 & 0x40) {
-        M2C_FIELD(arg2, s32 *, 0x1C) = (s32) M2C_FIELD(arg1, s32 *, 0x1C);
+        ((InetObj *)arg2)->unk1C.s = (s32) ((InetObj *)arg1)->unk1C.s;
     }
     if (arg0 & 0x80) {
-        M2C_FIELD(arg2, s32 *, 0x20) = (s32) M2C_FIELD(arg1, s32 *, 0x20);
+        ((InetObj *)arg2)->unk20.s = (s32) ((InetObj *)arg1)->unk20.s;
     }
     if (arg0 & 2) {
-        M2C_FIELD(arg2, s32 *, 8) = (s32) M2C_FIELD(arg1, s32 *, 8);
+        ((InetObj *)arg2)->unk08.s = (s32) ((InetObj *)arg1)->unk08.s;
     }
     if (arg0 & 1) {
-        M2C_FIELD(arg2, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 4);
+        ((InetObj *)arg2)->unk04.s = (s32) ((InetObj *)arg1)->unk04.s;
     }
     if (arg0 & 4) {
-        M2C_FIELD(arg2, s32 *, 0xC) = (s32) M2C_FIELD(arg1, s32 *, 0xC);
+        ((InetObj *)arg2)->unk0C.s = (s32) ((InetObj *)arg1)->unk0C.s;
     }
 }
 #endif
@@ -892,14 +892,14 @@ void func_0000ED48(void *arg0) {
     void *temp_a0;
     void *temp_v1;
 
-    temp_a0 = M2C_FIELD(arg0, void **, 8);
-    M2C_FIELD(temp_a0, s32 *, 0xC) = 0;
+    temp_a0 = ((InetObj *)arg0)->unk08.p;
+    ((InetObj *)temp_a0)->unk0C.s = 0;
     sofree((s32) temp_a0);
-    temp_v1 = M2C_FIELD(arg0, void **, 0);
+    temp_v1 = ((InetObj *)arg0)->unk00.p;
     if (temp_v1 != NULL) {
-        M2C_FIELD(temp_v1, void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
+        ((InetObj *)temp_v1)->unk04.pp = (void **) ((InetObj *)arg0)->unk04.pp;
     }
-    *M2C_FIELD(arg0, void ***, 4) = temp_v1;
+    *((InetObj *)arg0)->unk04.pp = temp_v1;
     sceNetFreeInternal(arg0);
 }
 
@@ -907,17 +907,17 @@ void func_0000ED94(void *arg0) {
     void *temp_v1;
     void *temp_v1_2;
 
-    temp_v1 = M2C_FIELD(arg0, void **, 8);
-    if (!(M2C_FIELD(temp_v1, u16 *, 8) & 1)) {
+    temp_v1 = ((InetObj *)arg0)->unk08.p;
+    if (!(((InetObj *)temp_v1)->unk08.h & 1)) {
 
     } else {
-        M2C_FIELD(temp_v1, s32 *, 0xC) = 0;
+        ((InetObj *)temp_v1)->unk0C.s = 0;
         sofree((s32) temp_v1);
-        temp_v1_2 = M2C_FIELD(arg0, void **, 0);
+        temp_v1_2 = ((InetObj *)arg0)->unk00.p;
         if (temp_v1_2 != NULL) {
-            M2C_FIELD(temp_v1_2, void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
+            ((InetObj *)temp_v1_2)->unk04.pp = (void **) ((InetObj *)arg0)->unk04.pp;
         }
-        *M2C_FIELD(arg0, void ***, 4) = temp_v1_2;
+        *((InetObj *)arg0)->unk04.pp = temp_v1_2;
         sceNetFreeInternal(arg0);
     }
 }
