@@ -104,7 +104,7 @@ void func_0001EB90(paf::PhWidget *w) {
 }
 
 void func_0001ECA8(void) {
-    ((paf::View *) (D_000308BC))->paf::View::PageClose((char const*) (&D_0002AD58));
+    D_000308BC->paf::View::PageClose((char const*) (&D_0002AD58));
 }
 
 extern const u16 D_0002AD80[];
