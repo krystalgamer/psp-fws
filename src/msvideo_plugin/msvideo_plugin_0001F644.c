@@ -660,8 +660,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_00020B70);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_00020D44);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_00020E74);
-
 #if FW_VERSION == 100
 struct Cb_212D0 {
     void (*fn)(s32, s32, void *);
@@ -742,6 +740,39 @@ extern "C" void sce_paf_private_strncpy(char *, const char *, s32);
 extern "C" void func_000213E4(void *, void *);
 extern "C" void func_000212D0(Obj_21024 *self, Arg_212D0 *arg);
 
+extern "C" void func_00020E74(Obj_21024 *self) {
+    State_21024 *st = self->f88;
+    if (st == 0) st = &self->defState;
+    s32 id = st->f18;
+    self->f4C->v5C();
+    s32 n = self->f4C->v48(id);
+    s32 i = self->fE0;
+    if (i < n) do {
+        Ent_21024 *ent;
+        u32 lim = st->f1C + (st->f24 * 0xBBB) / 2 - 1;
+        if (__builtin_expect(self->f4C->v54(id, i, (void **)&ent) == 0, 0)) {
+            if (__builtin_expect(ent->f10 >= lim, 0)) {
+                self->fE0 = i;
+                break;
+            }
+            if (ent->f0 == 5) {
+                self->fDC++;
+                if (self->f50 != NULL) {
+                    self->f50->v14(self->fDC);
+                }
+                func_000212D0(self, (Arg_212D0 *)ent);
+            } else if (__builtin_expect(ent->f0 == 0x10, 1)) {
+                func_000213E4(self, ent);
+            }
+        }
+        i++;
+    } while (i < n);
+    if (i == n) {
+        self->fE0 = 0x7FFFFFFF;
+    }
+    self->f4C->v60();
+}
+
 extern "C" void func_00021024(Obj_21024 *self) {
     State_21024 *st = self->f88;
     if (st == 0) st = &self->defState;
@@ -820,6 +851,8 @@ extern "C" void func_000212D0(Obj_21024 *self, Arg_212D0 *arg) {
     cb->fn(cb->a4, cb->a8, &out);
 }
 #else
+INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_00020E74);
+
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_00021024);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_00021184);
