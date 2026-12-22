@@ -268,7 +268,7 @@ extern "C" void func_000279F8(MsvPlayer *self, u32 cmd, s32 a2, s32 a3, MsvItem 
 
 s32 func_00027E74(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 *p = (s32 *)arg3;
-    return func_00027FC4(arg0, p[0], p[1], p[2]);
+    return ((VidQueOwner_14 *)arg0)->Post_00027FC4(p[0], p[1], p[2]);
 }
 
 #if FW_VERSION == 100
@@ -321,29 +321,27 @@ s32 func_00027F80(void *arg0) {
 
 // symbol: func_00027FC4
 
-extern "C" s32 func_00027FC4(s32 self_raw, s32 a1, s32 a2, s32 a3) {
-    VidQueOwner_14 *self = (VidQueOwner_14 *)self_raw;
+s32 VidQueOwner_14::Post_00027FC4(s32 a1, s32 a2, s32 a3) {
     CMsg msg;
 
     msg.type = 4;
     msg.arg0 = a1;
     msg.arg1 = a2;
     msg.arg2 = a3;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 
 // symbol: func_00028000
 
-extern "C" s32 func_00028000(s32 self_raw, s32 a1) {
-    VidQueOwner_14 *self = (VidQueOwner_14 *)self_raw;
+s32 VidQueOwner_14::Post_00028000(s32 a1) {
     CMsg msg;
 
     msg.type = 5;
     msg.arg0 = a1;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 

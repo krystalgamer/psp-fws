@@ -3863,9 +3863,7 @@ void func_00004BAC(void *arg0) {
 
 #if FW_VERSION < 260
 struct E12 { s32 a, b, c; };
-struct Vec506C;
-extern "C" void func_0000506C(Vec506C *a, s32 n);
-struct Vec12 { E12 *data; s32 count; s32 cap; inline void Reserve(s32 n) { func_0000506C((Vec506C *)this, n); } };
+struct Vec12 { E12 *data; s32 count; s32 cap; void Reserve(s32 n); };
 
 extern "C" void func_00004BBC(Vec12 *v, E12 *e) {
     if (v->cap < v->count + 1) v->Reserve(v->cap + 10);
@@ -4208,9 +4206,8 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00006CE8);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_000052B4(s32 self_raw) {
-    VMap *self = (VMap *)self_raw;
-    VMapNode *n = self->First();
+void VMap::Clear() {
+    VMapNode *n = First();
 
     while (n != NULL) {
         if (n->left != NULL) {
@@ -4233,8 +4230,8 @@ extern "C" void func_000052B4(s32 self_raw) {
             n = p;
         }
     }
-    self->root = NULL;
-    self->count = 0;
+    this->root = NULL;
+    this->count = 0;
 }
 #endif
 
@@ -4247,11 +4244,9 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000698C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00005360(M2C_UNK self_raw, M2C_UNK key_raw) {
-    VMap *self = (VMap *)self_raw;
-    const VStr &key = *(const VStr *)key_raw;
+VMapNode *VMap::FindNode(const VStr &key) {
     VMapLess less;
-    VMapNode *node = self->root;
+    VMapNode *node = this->root;
 
     while (node != 0) {
         if (less(key, node->kv.key)) {
@@ -4259,7 +4254,7 @@ extern "C" s32 func_00005360(M2C_UNK self_raw, M2C_UNK key_raw) {
         } else if (less(node->kv.key, key)) {
             node = node->right;
         } else {
-            return (s32)node;
+            return node;
         }
     }
     return 0;
@@ -4277,17 +4272,16 @@ static inline bool VMapBothRed(const VMapNode *n) {
 
 // symbol: func_00005430
 
-extern "C" VMapNode *func_00005430(void *self_raw, const VMapPair &kv, bool *inserted) {
-    VMap *self = (VMap *)self_raw;
+VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
     VMapNode *parent = 0;
     s32 dir = 0;
-    VMapNode *n = self->root;
+    VMapNode *n = root;
     VMapLess less;
 
     while (n != 0) {
         parent = n;
         if (VMapBothRed(n)) {
-            self->Rebalance(n);
+            Rebalance(n);
         }
         if (less(kv.key, n->kv.key)) {
             n = n->left;
@@ -4308,14 +4302,14 @@ extern "C" VMapNode *func_00005430(void *self_raw, const VMapPair &kv, bool *ins
         new (n) VMapNode(parent, kv);
     }
     if (dir == 0) {
-        self->root = n;
+        root = n;
     } else if (dir < 0) {
         parent->left = n;
     } else {
         parent->right = n;
     }
-    self->count++;
-    self->Rebalance(n);
+    count++;
+    Rebalance(n);
     if (inserted != 0) {
         *inserted = true;
     }

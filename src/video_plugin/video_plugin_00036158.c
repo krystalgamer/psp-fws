@@ -161,46 +161,43 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_0003664C);
 
 // symbol: func_000366B8
 
-extern "C" s32 func_000366B8(s32 self_raw) {
-    VidQueOwner_14 *self = (VidQueOwner_14 *)self_raw;
+s32 VidQueOwner_14::Post_000366B8() {
     CMsg msg;
 
     msg.type = 7;
     msg.arg0 = 0;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 
 // symbol: func_000366F0
 
-extern "C" s32 func_000366F0(s32 self_raw) {
-    VidQueOwner_14 *self = (VidQueOwner_14 *)self_raw;
+s32 VidQueOwner_14::Post_000366F0() {
     CMsg msg;
 
-    self->mutex.Lock();
-    self->unk64 = 0;
+    mutex.Lock();
+    unk64 = 0;
     msg.type = 9;
     msg.arg0 = 0;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    self->que.Push(&msg);
-    self->mutex.Unlock();
+    que.Push(&msg);
+    mutex.Unlock();
     return 0;
 }
 
 // symbol: func_00036758
 
-extern "C" s32 func_00036758(s32 self_raw) {
-    VidQueOwner_14 *self = (VidQueOwner_14 *)self_raw;
+s32 VidQueOwner_14::Post_00036758() {
     CMsg msg;
 
     msg.type = 9;
     msg.arg0 = 0;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 

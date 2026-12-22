@@ -187,40 +187,16 @@ typedef struct CMsg {
     s32 arg2;
 } CMsg;
 
-extern "C" s32 func_0002B164(void *, void *);
-extern "C" void func_0002C600(s32);
-extern "C" void func_0002C61C(s32);
-extern "C" s32 func_000271B0(s32);
-extern "C" s32 func_0002722C(s32, s32);
-extern "C" s32 func_00027268(s32, s32);
-extern "C" s32 func_00027FC4(s32, s32, s32, s32);
-extern "C" s32 func_00028000(s32, s32);
-extern "C" s32 func_00028C9C(s32);
-extern "C" s32 func_00028F68(s32, s32);
-extern "C" s32 func_00028FA4(s32, s32);
-extern "C" s32 func_000359F8(s32, s32, s32, s32);
-extern "C" s32 func_00035A34(s32, s32);
-extern "C" s32 func_000366B8(s32);
-extern "C" s32 func_00036758(s32);
-extern "C" s32 func_000366F0(s32);
-extern "C" s32 func_0003AA4C(s32, s32, s32);
-extern "C" s32 func_0003AF34(s32, s32, s32);
-extern "C" s32 func_0003AF70(s32, s32, s32);
-extern "C" s32 func_0003AFAC(s32, s32, s32);
-extern "C" s32 func_0003B00C(s32);
-extern "C" s32 func_0003B044(s32);
-extern "C" s32 func_0003B878(s32);
-
 class CMsgQue {
 public:
-    inline s32 Push(CMsg *msg) { return func_0002B164(this, msg); }
+    s32 Push(CMsg *msg);
     u8 unk0[0x30];
 };
 
 class CMutex {
 public:
-    inline void Lock() { func_0002C600((s32)this); }
-    inline void Unlock() { func_0002C61C((s32)this); }
+    void Lock();
+    void Unlock();
     u8 unk0[0x20];
 };
 
@@ -238,19 +214,19 @@ public:
 /* owners of a CMsgQue: post-a-message methods (classes not identified yet) */
 class VidQueOwner_14 {
 public:
-    inline s32 Post_000271B0() { return func_000271B0((s32)this); }
-    inline s32 Post_0002722C(s32 a1) { return func_0002722C((s32)this, a1); }
-    inline s32 Post_00027268(s32 a1) { return func_00027268((s32)this, a1); }
-    inline s32 Post_00027FC4(s32 a1, s32 a2, s32 a3) { return func_00027FC4((s32)this, a1, a2, a3); }
-    inline s32 Post_00028000(s32 a1) { return func_00028000((s32)this, a1); }
-    inline s32 Post_00028C9C() { return func_00028C9C((s32)this); }
-    inline s32 Post_00028F68(s32 a1) { return func_00028F68((s32)this, a1); }
-    inline s32 Post_00028FA4(s32 a1) { return func_00028FA4((s32)this, a1); }
-    inline s32 Post_000359F8(s32 a1, s32 a2, s32 a3) { return func_000359F8((s32)this, a1, a2, a3); }
-    inline s32 Post_00035A34(s32 a1) { return func_00035A34((s32)this, a1); }
-    inline s32 Post_000366B8() { return func_000366B8((s32)this); }
-    inline s32 Post_00036758() { return func_00036758((s32)this); }
-    inline s32 Post_000366F0() { return func_000366F0((s32)this); }
+    s32 Post_000271B0();
+    s32 Post_0002722C(s32 a1);
+    s32 Post_00027268(s32 a1);
+    s32 Post_00027FC4(s32 a1, s32 a2, s32 a3);
+    s32 Post_00028000(s32 a1);
+    s32 Post_00028C9C();
+    s32 Post_00028F68(s32 a1);
+    s32 Post_00028FA4(s32 a1);
+    s32 Post_000359F8(s32 a1, s32 a2, s32 a3);
+    s32 Post_00035A34(s32 a1);
+    s32 Post_000366B8();
+    s32 Post_00036758();
+    s32 Post_000366F0();
     u8 unk0[0x14];
     CMsgQue que;
     CMutex mutex;
@@ -259,13 +235,13 @@ public:
 
 class VidQueOwner_68 {
 public:
-    inline s32 Post_0003AA4C(s32 a1, s32 a2) { return func_0003AA4C((s32)this, a1, a2); }
-    inline s32 Post_0003AF34(s32 a1, s32 a2) { return func_0003AF34((s32)this, a1, a2); }
-    inline s32 Post_0003AF70(s32 a1, s32 a2) { return func_0003AF70((s32)this, a1, a2); }
-    inline s32 Post_0003AFAC(s32 a1, s32 a2) { return func_0003AFAC((s32)this, a1, a2); }
-    inline s32 Post_0003B00C() { return func_0003B00C((s32)this); }
-    inline s32 Post_0003B044() { return func_0003B044((s32)this); }
-    inline s32 Post_0003B878() { return func_0003B878((s32)this); }
+    s32 Post_0003AA4C(s32 a1, s32 a2);
+    s32 Post_0003AF34(s32 a1, s32 a2);
+    s32 Post_0003AF70(s32 a1, s32 a2);
+    s32 Post_0003AFAC(s32 a1, s32 a2);
+    s32 Post_0003B00C();
+    s32 Post_0003B044();
+    s32 Post_0003B878();
     u8 unk0[0x68];
     CMsgQue que;
 };
@@ -1776,13 +1752,12 @@ public:
 
 #ifdef __cplusplus
 /* an array of 4-byte values (template instance; real class unknown) */
-extern "C" void func_00017618(void *, s32);
 class PArr_000174B8 {
 public:
     s32 *data;
     s32 count;
     s32 capacity;
-    inline void Reserve(s32 n) { func_00017618(this, n); }
+    void Reserve(s32 n);
     void PushBack(const s32 &v);
 };
 #endif
@@ -1948,20 +1923,15 @@ struct VMapInsertResult {
 
 #ifdef __cplusplus
 /* a string-keyed binary-tree map (template instance; real name unknown) */
-extern "C" void *func_00005668(void **arg0);
-extern "C" s32 func_00005360(M2C_UNK, M2C_UNK);
-extern "C" void func_000052B4(s32);
-extern "C" VMapNode *func_00005430(void *, const VMapPair &, bool *);
-extern "C" void func_000056A0(void *, void *);
 class VMap {
 public:
     VMapNode *root;
     s32 count;
-    inline VMapNode *First() { return (VMapNode *)func_00005668((void **)this); }
-    inline VMapNode *FindNode(const VStr &key) { return (VMapNode *)func_00005360((M2C_UNK)this, (M2C_UNK)&key); }
-    inline void Clear() { func_000052B4((s32)this); }
-    inline VMapNode *InsertNode(const VMapPair &kv, bool *inserted) { return func_00005430(this, kv, inserted); }
-    inline void Rebalance(VMapNode *n) { func_000056A0(this, n); }
+    VMapNode *First();
+    VMapNode *FindNode(const VStr &key);
+    void Clear();
+    VMapNode *InsertNode(const VMapPair &kv, bool *inserted);
+    void Rebalance(VMapNode *n);
     VMapInsertResult Insert(const VMapPair &kv);
 };
 #endif
@@ -2147,6 +2117,8 @@ extern "C" s32 func_0001DFE0(s32, u8);
 
 extern "C" int sce_paf_private_atoi(const char *);
 
+extern "C" void func_00028F68(s32, s32);
+extern "C" void func_00028FA4(s32, s32);
 extern "C" s32 func_0002B610(s32, s32 *);
 extern "C" s32 func_0002D6D8(s32);
 extern "C" s32 func_00021C6C(s32, s32, u8 *);

@@ -623,10 +623,12 @@ s32 func_0003BCA4(void *);
 s32 func_0003B8B0(void *);
 s32 func_0003C270(Obj3C270 *);
 s32 func_0003EDB8(s32, s32);
+void func_0002B164(void *, void *);
 s32 func_0003C674(s32, s32, s32);
 s32 func_0003CB64(s32, s32, s32);
 s32 func_0003C73C(s32, s32, s32);
 s32 func_0003EE18(S3EE18 *, u8);
+void func_0003B878(void *);
 s32 sceMpegFlushAllStream(s32);
 s32 func_0003D8E0(Mpeg3D8E0 *);
 }
@@ -751,7 +753,7 @@ extern "C" s32 func_0003A110(s32 self_i, s32 cmd, s32 arg2, s32 arg3) {
             if (self->w780 == 3) {
                 func_0003EE18((S3EE18 *)self->subA1C, 1);
                 if (self->b764 != 0) {
-                    func_0003B878((s32)self);
+                    func_0003B878(self);
                 }
             }
             break;
@@ -760,7 +762,7 @@ extern "C" s32 func_0003A110(s32 self_i, s32 cmd, s32 arg2, s32 arg3) {
             if (self->w780 == 3) {
                 func_0003EE18((S3EE18 *)self->subA1C, 1);
                 if (self->b764 != 0) {
-                    func_0003B878((s32)self);
+                    func_0003B878(self);
                 } else {
                     self->w774 = 0;
                     sceMpegFlushAllStream((s32)self->mpeg940);
@@ -1065,15 +1067,14 @@ s32 func_0003AA24(void *arg0, s32 arg1) {
 
 // symbol: func_0003AA4C
 
-extern "C" s32 func_0003AA4C(s32 self_raw, s32 a1, s32 a2) {
-    VidQueOwner_68 *self = (VidQueOwner_68 *)self_raw;
+s32 VidQueOwner_68::Post_0003AA4C(s32 a1, s32 a2) {
     CMsg msg;
 
     msg.type = 4;
     msg.arg0 = a1;
     msg.arg1 = a2;
     msg.arg2 = 0;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 
@@ -1298,43 +1299,40 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003AEB0);
 
 // symbol: func_0003AF34
 
-extern "C" s32 func_0003AF34(s32 self_raw, s32 a1, s32 a2) {
-    VidQueOwner_68 *self = (VidQueOwner_68 *)self_raw;
+s32 VidQueOwner_68::Post_0003AF34(s32 a1, s32 a2) {
     CMsg msg;
 
     msg.type = 5;
     msg.arg0 = a1;
     msg.arg1 = a2;
     msg.arg2 = 0;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 
 // symbol: func_0003AF70
 
-extern "C" s32 func_0003AF70(s32 self_raw, s32 a1, s32 a2) {
-    VidQueOwner_68 *self = (VidQueOwner_68 *)self_raw;
+s32 VidQueOwner_68::Post_0003AF70(s32 a1, s32 a2) {
     CMsg msg;
 
     msg.type = 6;
     msg.arg0 = a1;
     msg.arg1 = a2;
     msg.arg2 = 0;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 
 // symbol: func_0003AFAC
 
-extern "C" s32 func_0003AFAC(s32 self_raw, s32 a1, s32 a2) {
-    VidQueOwner_68 *self = (VidQueOwner_68 *)self_raw;
+s32 VidQueOwner_68::Post_0003AFAC(s32 a1, s32 a2) {
     CMsg msg;
 
     msg.type = 7;
     msg.arg0 = a1;
     msg.arg1 = a2;
     msg.arg2 = 0;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 
@@ -1355,29 +1353,27 @@ s32 func_0003B000(void *arg0, s32 arg1) {
 
 // symbol: func_0003B00C
 
-extern "C" s32 func_0003B00C(s32 self_raw) {
-    VidQueOwner_68 *self = (VidQueOwner_68 *)self_raw;
+s32 VidQueOwner_68::Post_0003B00C() {
     CMsg msg;
 
     msg.type = 8;
     msg.arg0 = 0;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 
 // symbol: func_0003B044
 
-extern "C" s32 func_0003B044(s32 self_raw) {
-    VidQueOwner_68 *self = (VidQueOwner_68 *)self_raw;
+s32 VidQueOwner_68::Post_0003B044() {
     CMsg msg;
 
     msg.type = 9;
     msg.arg0 = 0;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 
@@ -1525,7 +1521,7 @@ extern "C" s32 func_0003B394(Obj3B394 *self, s32 seq) {
         ((void (*)(void *))func_0002C61C)(&self->m9C);
         func_0003EE18((S3EE18 *)&self->mA1C, 1);
         ((void (*)(void *))func_0002C600)(&self->m9C);
-        func_0003B878((s32)self);
+        func_0003B878(self);
         return 0;
     }
     if (self->m774 != 0) return 0;
@@ -1575,15 +1571,14 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003B624);
 
 // symbol: func_0003B878
 
-extern "C" s32 func_0003B878(s32 self_raw) {
-    VidQueOwner_68 *self = (VidQueOwner_68 *)self_raw;
+s32 VidQueOwner_68::Post_0003B878() {
     CMsg msg;
 
     msg.type = 2;
     msg.arg0 = 0;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 

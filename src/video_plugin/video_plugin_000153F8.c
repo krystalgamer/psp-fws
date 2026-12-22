@@ -1231,8 +1231,8 @@ extern "C" It_F280 func_0001752C(V_F280 *a, const It_F280 &first, const It_F280 
     return It_F280((void **)a->data) + f;
 }
 
-extern "C" void func_00017618(void *self_raw, s32 n) {
-    PArr_000174B8 *a = (PArr_000174B8 *)self_raw;
+void PArr_000174B8::Reserve(s32 n) {
+    PArr_000174B8 *a = this;
     typedef void *T;
 
     if (a->data == 0) {

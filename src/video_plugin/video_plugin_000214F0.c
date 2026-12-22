@@ -6358,15 +6358,14 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00028C2C);
 
 // symbol: func_00028C9C
 
-extern "C" s32 func_00028C9C(s32 self_raw) {
-    VidQueOwner_14 *self = (VidQueOwner_14 *)self_raw;
+s32 VidQueOwner_14::Post_00028C9C() {
     CMsg msg;
 
     msg.type = 2;
     msg.arg0 = 0;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 #endif
@@ -6389,29 +6388,27 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002A484);
 #if FW_VERSION != 100
 // symbol: func_00028F68
 
-extern "C" s32 func_00028F68(s32 self_raw, s32 a1) {
-    VidQueOwner_14 *self = (VidQueOwner_14 *)self_raw;
+s32 VidQueOwner_14::Post_00028F68(s32 a1) {
     CMsg msg;
 
     msg.type = 5;
     msg.arg0 = a1;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 
 // symbol: func_00028FA4
 
-extern "C" s32 func_00028FA4(s32 self_raw, s32 a1) {
-    VidQueOwner_14 *self = (VidQueOwner_14 *)self_raw;
+s32 VidQueOwner_14::Post_00028FA4(s32 a1) {
     CMsg msg;
 
     msg.type = 6;
     msg.arg0 = a1;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 
@@ -9458,30 +9455,28 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000359B4);
 
 // symbol: func_000359F8
 
-extern "C" s32 func_000359F8(s32 self_raw, s32 a1, s32 a2, s32 a3) {
-    VidQueOwner_14 *self = (VidQueOwner_14 *)self_raw;
+s32 VidQueOwner_14::Post_000359F8(s32 a1, s32 a2, s32 a3) {
     CMsg msg;
 
     msg.type = 4;
     msg.arg0 = a1;
     msg.arg1 = a2;
     msg.arg2 = a3;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 #endif
 #if FW_VERSION >= 103 && FW_VERSION < 201
 // symbol: func_00035A34
 
-extern "C" s32 func_00035A34(s32 self_raw, s32 a1) {
-    VidQueOwner_14 *self = (VidQueOwner_14 *)self_raw;
+s32 VidQueOwner_14::Post_00035A34(s32 a1) {
     CMsg msg;
 
     msg.type = 5;
     msg.arg0 = a1;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 #endif
@@ -9681,15 +9676,14 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00038BE0);
 #if FW_VERSION >= 103 && FW_VERSION < 201
 // symbol: func_000366B8
 
-extern "C" s32 func_000366B8(s32 self_raw) {
-    VidQueOwner_14 *self = (VidQueOwner_14 *)self_raw;
+s32 VidQueOwner_14::Post_000366B8() {
     CMsg msg;
 
     msg.type = 7;
     msg.arg0 = 0;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 
@@ -9697,15 +9691,14 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000366F0);
 
 // symbol: func_00036758
 
-extern "C" s32 func_00036758(s32 self_raw) {
-    VidQueOwner_14 *self = (VidQueOwner_14 *)self_raw;
+s32 VidQueOwner_14::Post_00036758() {
     CMsg msg;
 
     msg.type = 9;
     msg.arg0 = 0;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 
@@ -10701,15 +10694,14 @@ s32 func_0003AA24(void *arg0, s32 arg1) {
 
 // symbol: func_0003AA4C
 
-extern "C" s32 func_0003AA4C(s32 self_raw, s32 a1, s32 a2) {
-    VidQueOwner_68 *self = (VidQueOwner_68 *)self_raw;
+s32 VidQueOwner_68::Post_0003AA4C(s32 a1, s32 a2) {
     CMsg msg;
 
     msg.type = 4;
     msg.arg0 = a1;
     msg.arg1 = a2;
     msg.arg2 = 0;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 
@@ -10729,43 +10721,40 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0003DC84);
 
 // symbol: func_0003AF34
 
-extern "C" s32 func_0003AF34(s32 self_raw, s32 a1, s32 a2) {
-    VidQueOwner_68 *self = (VidQueOwner_68 *)self_raw;
+s32 VidQueOwner_68::Post_0003AF34(s32 a1, s32 a2) {
     CMsg msg;
 
     msg.type = 5;
     msg.arg0 = a1;
     msg.arg1 = a2;
     msg.arg2 = 0;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 
 // symbol: func_0003AF70
 
-extern "C" s32 func_0003AF70(s32 self_raw, s32 a1, s32 a2) {
-    VidQueOwner_68 *self = (VidQueOwner_68 *)self_raw;
+s32 VidQueOwner_68::Post_0003AF70(s32 a1, s32 a2) {
     CMsg msg;
 
     msg.type = 6;
     msg.arg0 = a1;
     msg.arg1 = a2;
     msg.arg2 = 0;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 
 // symbol: func_0003AFAC
 
-extern "C" s32 func_0003AFAC(s32 self_raw, s32 a1, s32 a2) {
-    VidQueOwner_68 *self = (VidQueOwner_68 *)self_raw;
+s32 VidQueOwner_68::Post_0003AFAC(s32 a1, s32 a2) {
     CMsg msg;
 
     msg.type = 7;
     msg.arg0 = a1;
     msg.arg1 = a2;
     msg.arg2 = 0;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 
@@ -10806,15 +10795,14 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0003B624);
 
 // symbol: func_0003B878
 
-extern "C" s32 func_0003B878(s32 self_raw) {
-    VidQueOwner_68 *self = (VidQueOwner_68 *)self_raw;
+s32 VidQueOwner_68::Post_0003B878() {
     CMsg msg;
 
     msg.type = 2;
     msg.arg0 = 0;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 
