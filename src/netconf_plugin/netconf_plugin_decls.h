@@ -192,18 +192,22 @@ extern char PRX_ZERO;
 struct StrAlloc {
     ~StrAlloc() {}
 };
-class Str_000032BC {
+class VStr {
 public:
-    Str_000032BC() : buf(&PRX_ZERO), len(0) {}
-    Str_000032BC(const StrAlloc &a) : buf(&PRX_ZERO), len(0) {}
-    Str_000032BC(const char *s, const StrAlloc &a = StrAlloc()) : buf(&PRX_ZERO), len(0) { Assign(s); }
-    Str_000032BC(const Str_000032BC &o) : buf(&PRX_ZERO), len(0) { *this = o; }
-    ~Str_000032BC();
-    Str_000032BC &operator=(const Str_000032BC &o) __asm__("_ZN4VStraSERKS_");
-    Str_000032BC &Assign(const char *s) __asm__("_ZN4VStr6AssignEPKc");
     char *buf;
     s32 len;
     s32 unk8;
+    VStr &operator=(const VStr &o);
+    VStr &Assign(const char *s, s32 n);
+    VStr &Assign(const char *s);
+};
+class Str_000032BC : public VStr {
+public:
+    Str_000032BC() { buf = &PRX_ZERO; len = 0; }
+    Str_000032BC(const StrAlloc &a) { buf = &PRX_ZERO; len = 0; }
+    Str_000032BC(const char *s, const StrAlloc &a = StrAlloc()) { buf = &PRX_ZERO; len = 0; Assign(s); }
+    Str_000032BC(const Str_000032BC &o) { buf = &PRX_ZERO; len = 0; VStr::operator=(o); }
+    ~Str_000032BC();
 };
 #endif
 
@@ -567,19 +571,6 @@ typedef struct NetconfStatusEntry {
 /* layout as in paf (src/paf) */
 namespace paf {
 }
-#endif
-
-#ifdef __cplusplus
-/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
-class VStr {
-public:
-    char *buf;
-    s32 len;
-    s32 unk8;
-    VStr &operator=(const VStr &o);
-    VStr &Assign(const char *s, s32 n);
-    VStr &Assign(const char *s);
-};
 #endif
 
 #ifdef __cplusplus
@@ -1602,11 +1593,6 @@ M2C_UNK D_00012394();
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Start(M2C_UNK, s32 (*)(void *), void *, M2C_UNK, M2C_UNK, s32);
-void _Z18netconf_init_apcnfv(void);
-void _Z23netconf_set_apcnf_entryiP23SceUtilityNetParamEntry(void);
-void _Z29netconf_clear_temporary_apcnfv(void);
-void _Z33netconf_set_temporary_apcnf_entryiP23SceUtilityNetParamEntry(void);
-M2C_UNK _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 #if FW_VERSION == 100
 #endif
 #if FW_VERSION == 100
