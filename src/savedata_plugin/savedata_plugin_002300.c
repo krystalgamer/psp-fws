@@ -44,18 +44,18 @@ extern "C" char D_00021B70[], D_00021B80[], D_00021B8C[];
 extern "C" void func_00004670(paf::PhWidget *w, void *o, s32 x);
 extern "C" void func_000023EC(paf::PhWidget *w, paf::PhEvent *ev) {
     void **host;
-    if ((M2C_FIELD(ev, u32 *, 8) >> 8) & 0x80) return;
-    s32 item = M2C_FIELD(ev, s32 *, 0xC);
+    if ((ev->unk8 >> 8) & 0x80) return;
+    s32 item = ev->unkC;
     paf::PhMenuList *list = (w != NULL && w->vIsInherit(paf::PhMenuList::WidgetType())) ? (paf::PhMenuList *) w : NULL;
     if (list->GetShowState((item << 16) | 0xC8) == 1) return;
     host = (void **)((SuPageCtx *)D_00022EE0)->host;
     paf::PhWidget *page = (paf::PhWidget *) ((SuHost *)host)->GetView24()->PageRoot(D_00021B70);
     if (__builtin_expect(page == 0, 1)) return;
     func_00004670(page, D_00022EE0, 2);
-    paf::PhXmList *xl = M2C_FIELD(D_00022EE0, paf::PhXmList **, 0x38);
+    paf::PhXmList *xl = ((SuPageCtx *)D_00022EE0)->list;
     xl->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
     func_00001E10(0);
-    func_00011208(M2C_FIELD(D_00022EE0, s32 *, 0x1C));
+    func_00011208((s32) ((SuPageCtx *)D_00022EE0)->host);
     switch (item) {
     case 0:
         host = (void **)((SuPageCtx *)D_00022EE0)->host;
@@ -86,10 +86,10 @@ struct SdHost2554 {
 extern "C" void func_00002554(paf::PhWidget *w, paf::PhEvent *ev, void *node) {
     paf::PhMenuList *list = (w != NULL && w->vIsInherit(paf::PhMenuList::WidgetType())) ? (paf::PhMenuList *) w : NULL;
     if (list == NULL) return;
-    s32 item = M2C_FIELD(ev, s32 *, 0xC);
+    s32 item = ev->unkC;
     u8 work[0x10];
     s32 lang = paf::Framework::Instance()->unk90;
-    s32 res = M2C_FIELD(D_00022EE0, SdHost2554 **, 0x1C)->GetResource();
+    s32 res = ((SdHost2554 *) ((SuPageCtx *)D_00022EE0)->host)->GetResource();
     s32 child;
     const u16 *str;
     s32 len;
@@ -104,19 +104,19 @@ extern "C" void func_00002554(paf::PhWidget *w, paf::PhEvent *ev, void *node) {
         ((Str_000020C4 *) &sp)->~Str_000020C4();
     }
     if (item != 0) return;
-    Class_000227B8Ex *tbl = M2C_FIELD(D_00022EE0, Class_000227B8Ex **, 0x20);
-    void *e = func_00012CB4(tbl, M2C_FIELD(D_00022EE0, paf::PhXmList **, 0x38)->GetFocus());
-    void *sub = ((SuListItem *)(e))->entry;
+    Class_000227B8Ex *tbl = (Class_000227B8Ex *) ((SuPageCtx *)D_00022EE0)->pageMgr;
+    void *e = func_00012CB4(tbl, ((SuPageCtx *)D_00022EE0)->list->GetFocus());
+    SdSaveParam *sub = (SdSaveParam *) ((SuListItem *)(e))->entry;
     if (sub == 0) return;
-    if (M2C_FIELD(sub, s32 *, 0x10) == 2) list->SetShowState((item << 16) | 0xC8, 1);
+    if (sub->unk10 == 2) list->SetShowState((item << 16) | 0xC8, 1);
 }
 
 void func_00002BD8(s32 arg0) {
     func_000139B8((SuStateObj *)D_00022EE0, arg0, D_00022EE0);
 }
 
-void func_00002C00(s32 arg0, void *arg1) {
-    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+void func_00002C00(s32 arg0, paf::PhEvent *arg1) {
+    if ((arg1->unk8 >> 8) & 0x80) {
 
     } else {
         func_00002D74((s32) D_00022EE0);
@@ -191,11 +191,11 @@ extern "C" void func_00003934(paf::PhWidget *w) {
 }
 
 extern "C" void func_000039E4(s32 a, s32 b) {
-    void *d = D_00022EE0;
+    SuPageCtx *d = (SuPageCtx *) D_00022EE0;
     s32 m;
     func_000139B8((SuStateObj *)(d), a, d);
     func_00001E10(0);
-    m = M2C_FIELD(((SuListItem *)(d))->entry, s32 *, 0x30);
+    m = d->host->mode30;
     switch (m) {
     case 0:
         func_0000625C(a, b, d);
@@ -206,13 +206,13 @@ extern "C" void func_000039E4(s32 a, s32 b) {
     }
 }
 
-extern "C" void func_00003A80(s32 a, void *ev) {
-    void *d;
+extern "C" void func_00003A80(s32 a, paf::PhEvent *ev) {
+    SuPageCtx *d;
     s32 m;
-    if (((u32) M2C_FIELD(ev, u32 *, 8) >> 8) & 0x80) return;
+    if ((ev->unk8 >> 8) & 0x80) return;
     func_00010104(3, 0);
-    d = D_00022EE0;
-    m = M2C_FIELD(((SuListItem *)(d))->entry, s32 *, 0x30);
+    d = (SuPageCtx *) D_00022EE0;
+    m = d->host->mode30;
     switch (m) {
     case 0:
         func_000062B8(a, ev, d);
@@ -228,7 +228,7 @@ extern "C" void func_000062DC(s32, s32, void *);
 
 extern "C" void func_00003B70(s32 arg0, s32 arg1) {
     func_00010104(3, 1);
-    switch (M2C_FIELD(((SuListItem *)(D_00022EE0))->entry, s32 *, 0x30)) {
+    switch (((SuPageCtx *) D_00022EE0)->host->mode30) {
     case 1:
         func_0000882C(arg0, arg1, D_00022EE0);
         break;
@@ -241,14 +241,14 @@ extern "C" void func_00003B70(s32 arg0, s32 arg1) {
 extern const char D_000209CC[16];
 extern "C" s32 func_000063BC(void *a, void *b, s32 c);
 
-extern "C" s32 func_00003C08(void *arg0, s32 arg1) {
+extern "C" s32 func_00003C08(SuPageCtx *arg0, s32 arg1) {
     void **temp_a0;
     void *page;
     if (arg0 == NULL) return 0;
-    temp_a0 = (void **)((SuPageCtx *)arg0)->host;
+    temp_a0 = (void **) arg0->host;
     page = ((SuHost *)temp_a0)->GetView24()->PageRoot(D_000209CC);
     if (page == 0) return 0;
-    switch (M2C_FIELD(((SuListItem *)(arg0))->entry, s32 *, 0x30)) {
+    switch (arg0->host->mode30) {
     case 0:
         return func_000063BC(page, arg0, arg1);
     case 1:
@@ -642,22 +642,22 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_000036F8);
 extern "C" s32 func_00004DE4(void *, s32);
 extern "C" void func_000036F8(s32, void *, s32, s32);
 
-extern "C" s32 func_00003A40(void *self) {
+extern "C" s32 func_00003A40(SdPreviewLoader *loader) {
     void *p;
-    s32 t = M2C_FIELD(self, s32 *, 0x14);
+    s32 t = loader->nextIndex;
     if (t == -1) {
-        if (M2C_FIELD(self, s32 *, 8) != 1) return 0;
+        if (loader->state != 1) return 0;
     }
     if (t != -1) {
-        M2C_FIELD(self, s32 *, 0x10) = t;
-        M2C_FIELD(self, s32 *, 0x14) = -1;
+        loader->curIndex = t;
+        loader->nextIndex = -1;
     }
-    ((SuPageCtx *)(self))->jobMgr = func_0000A958(M2C_FIELD(M2C_FIELD(self, void **, 4), SuTable10 **, 0x28), M2C_FIELD(self, s32 *, 0x10));
-    func_0000C9A4((SuStateObj *)(self), 2);
-    p = ((SuPageCtx *)((SdPreviewLoader *)self)->owner)->jobMgr;
-    M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_00004DE4, self, -1, -1, (M2C_UNK *) func_000036F8);
-    func_0000E500(p, M2C_FIELD(self, s32 *, 0xC));
-    func_0000E554(((SuPageCtx *)((SdPreviewLoader *)self)->owner)->jobMgr, M2C_FIELD(self, s32 *, 0xC), 3);
+    loader->unk18 = (s32) func_0000A958(loader->owner->table, loader->curIndex);
+    func_0000C9A4((SuStateObj *)(loader), 2);
+    p = loader->owner->jobMgr;
+    loader->jobId = Job_Start(0, (M2C_UNK *) func_00004DE4, loader, -1, -1, (M2C_UNK *) func_000036F8);
+    func_0000E500(p, loader->jobId);
+    func_0000E554(loader->owner->jobMgr, loader->jobId, 3);
     return 1;
 }
 
@@ -764,13 +764,12 @@ struct SdHost3F78 {
 };
 struct SdItem3F78 { u8 pad0[0x10]; s32 id; u8 pad14[8]; void *sub; u8 pad20[4]; paf::SurfaceRCPtr<paf::Surface> tex; };
 extern "C" void func_0000EAD0(paf::View *view, paf::PhWidget *widget, s32 idx, paf::SurfaceRCPtr<paf::Surface> &tex);
-extern "C" s32 func_00003F78(void *o, SdItem3F78 *item) {
-    SuPageCtx *obj = (SuPageCtx *)o;
+extern "C" s32 func_00003F78(SuPageCtx *obj, SdItem3F78 *item) {
     if (obj->unk51 != 0) return 0;
-    void **list = M2C_FIELD(o, void ***, 0x38);
-    paf::View *view = M2C_FIELD(o, SdHost3F78 **, 0x1C)->GetView();
+    void **list = (void **) obj->list;
+    paf::View *view = obj->host->GetView24();
     SdSaveParam *sub = (SdSaveParam *)(item->sub);
-    if (M2C_FIELD(sub, s32 *, 0x10) == 2) {
+    if (sub->unk10 == 2) {
         func_0000E6A0((paf::View *)((s32) view), list, item->id);
         {
             paf::SurfaceRCPtr<paf::Surface> t(0);
@@ -1051,10 +1050,10 @@ extern "C" void func_0000459C(paf::PhWidget *w, paf::PhTimer *t, s32 b, void *o)
         w->KillTimerCB(0xC8);
         return;
     }
-    key = (const char *) func_0000FB1C((SuKeyTable *) M2C_FIELD(o, void **, 0x30), 3);
+    key = (const char *) func_0000FB1C(obj->keyTable, 3);
     c = w->FindChild(key, 0);
     if (c != 0 && ((((SuWidget *)(c))->flags10 >> 12) & 1)) return;
-    if (sce_paf_private_strncmp((const char *) func_0001351C(M2C_FIELD(o, s32 *, 0x1C)), D_00020A4C, 0xE) != 0) {
+    if (sce_paf_private_strncmp((const char *) func_0001351C((s32) obj->host), D_00020A4C, 0xE) != 0) {
         w->KillTimerCB(0xC8);
         return;
     }

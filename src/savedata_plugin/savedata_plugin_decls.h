@@ -2462,7 +2462,9 @@ s32 func_0000273C(SuPageCtx *);
 void func_0000283C(void *, s32);
 void func_000028C8(paf::PhWidget *w);
 void func_00002BD8(s32 arg0);
-void func_00002C00(s32 arg0, void *arg1);
+#ifdef __cplusplus
+void func_00002C00(s32 arg0, paf::PhEvent *arg1);
+#endif
 void func_00002D74(s32);
 void func_00002F7C(s32 arg0, s32 arg1);
 s32 func_00003214(SuStateObj *arg0);

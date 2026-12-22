@@ -11,7 +11,9 @@ typedef struct SdFileData {
 } SdFileData;
 
 typedef struct SdSaveParam {
-    u8 pad0[0x1C];
+    u8 pad0[0x10];
+    s32 unk10;
+    u8 pad14[8];
     s32 result;
     u8 pad20[0x10];
     s32 mode;
@@ -230,6 +232,8 @@ public:
     virtual void vslot07();
     virtual paf::View *GetView20(); /* +0x20 */
     virtual paf::View *GetView24(); /* +0x24 */
+    u8 pad04[0x2C];
+    s32 mode30;
 };
 
 struct SuPageCtx {
