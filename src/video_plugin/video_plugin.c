@@ -9204,9 +9204,9 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001DD24);
 s32 func_0001DE04(s32 arg0) {
     s32 temp_s1;
 
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(), 0xB8)();
-    temp_s1 = M2C_FIELD(*(void **)(arg0), s32 (**)(s32), 0x70)(arg0);
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(s32), 0xBC)(arg0);
+    (*(VideoPlayerVt **)arg0)->lock();
+    temp_s1 = (*(VideoPlayerVt **)arg0)->vfunc70((void *)arg0);
+    (*(VideoPlayerVt **)arg0)->unlock((void *)arg0);
     return temp_s1;
 }
 #endif
@@ -9219,9 +9219,9 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001DE04);
 s32 func_0001DE60(s32 arg0) {
     s32 temp_s1;
 
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(), 0xB8)();
-    temp_s1 = M2C_FIELD(*(void **)(arg0), s32 (**)(s32), 0x74)(arg0);
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(s32), 0xBC)(arg0);
+    (*(VideoPlayerVt **)arg0)->lock();
+    temp_s1 = (*(VideoPlayerVt **)arg0)->vfunc74((void *)arg0);
+    (*(VideoPlayerVt **)arg0)->unlock((void *)arg0);
     return temp_s1;
 }
 #endif
@@ -9236,9 +9236,9 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001DEBC);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_0001DF20(s32 arg0, s32 arg1) {
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(), 0xB8)();
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(s32, s32), 0x7C)(arg0, arg1);
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(s32), 0xBC)(arg0);
+    (*(VideoPlayerVt **)arg0)->lock();
+    (*(VideoPlayerVt **)arg0)->vfunc7C((void *)arg0, arg1);
+    (*(VideoPlayerVt **)arg0)->unlock((void *)arg0);
     return 0;
 }
 #endif
@@ -9249,9 +9249,9 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001DF20);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_0001DF80(s32 arg0, s32 arg1) {
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(), 0xB8)();
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(s32, s32), 0x80)(arg0, arg1);
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(s32), 0xBC)(arg0);
+    (*(VideoPlayerVt **)arg0)->lock();
+    (*(VideoPlayerVt **)arg0)->vfunc80((void *)arg0, arg1);
+    (*(VideoPlayerVt **)arg0)->unlock((void *)arg0);
     return 0;
 }
 #endif
@@ -9268,9 +9268,9 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001DFE0);
 s32 func_0001E044(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_s1;
 
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(), 0xB8)();
-    temp_s1 = M2C_FIELD(*(void **)(arg0), s32 (**)(s32, s32, s32), 0x88)(arg0, arg1, arg2);
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(s32), 0xBC)(arg0);
+    (*(VideoPlayerVt **)arg0)->lock();
+    temp_s1 = (*(VideoPlayerVt **)arg0)->vfunc88((void *)arg0, arg1, arg2);
+    (*(VideoPlayerVt **)arg0)->unlock((void *)arg0);
     return temp_s1;
 }
 #endif
@@ -9283,9 +9283,9 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001E044);
 s32 func_0001E0B8(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_s1;
 
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(), 0xB8)();
-    temp_s1 = M2C_FIELD(*(void **)(arg0), s32 (**)(s32, s32, s32), 0x8C)(arg0, arg1, arg2);
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(s32), 0xBC)(arg0);
+    (*(VideoPlayerVt **)arg0)->lock();
+    temp_s1 = (*(VideoPlayerVt **)arg0)->vfunc8C((void *)arg0, arg1, arg2);
+    (*(VideoPlayerVt **)arg0)->unlock((void *)arg0);
     return temp_s1;
 }
 #endif
@@ -9298,9 +9298,9 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001E0B8);
 s32 func_0001E12C(s32 arg0) {
     s32 temp_s1;
 
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(), 0xB8)();
-    temp_s1 = M2C_FIELD(*(void **)(arg0), s32 (**)(s32), 0x90)(arg0);
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(s32), 0xBC)(arg0);
+    (*(VideoPlayerVt **)arg0)->lock();
+    temp_s1 = (*(VideoPlayerVt **)arg0)->vfunc90((void *)arg0);
+    (*(VideoPlayerVt **)arg0)->unlock((void *)arg0);
     return temp_s1;
 }
 #endif
@@ -9317,9 +9317,9 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001E188);
 s32 func_0001E234(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_s1;
 
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(), 0xB8)();
-    temp_s1 = M2C_FIELD(*(void **)(arg0), s32 (**)(s32, s32, s32), 0x98)(arg0, arg1, arg2);
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(s32), 0xBC)(arg0);
+    (*(VideoPlayerVt **)arg0)->lock();
+    temp_s1 = (*(VideoPlayerVt **)arg0)->vfunc98((void *)arg0, arg1, arg2);
+    (*(VideoPlayerVt **)arg0)->unlock((void *)arg0);
     return temp_s1;
 }
 #endif
@@ -9332,9 +9332,9 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001E234);
 s32 func_0001E2A8(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_s1;
 
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(), 0xB8)();
-    temp_s1 = M2C_FIELD(*(void **)(arg0), s32 (**)(s32, s32, s32), 0x9C)(arg0, arg1, arg2);
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(s32), 0xBC)(arg0);
+    (*(VideoPlayerVt **)arg0)->lock();
+    temp_s1 = (*(VideoPlayerVt **)arg0)->vfunc9C((void *)arg0, arg1, arg2);
+    (*(VideoPlayerVt **)arg0)->unlock((void *)arg0);
     return temp_s1;
 }
 #endif
@@ -9347,9 +9347,9 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001E2A8);
 s32 func_0001E31C(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_s1;
 
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(), 0xB8)();
-    temp_s1 = M2C_FIELD(*(void **)(arg0), s32 (**)(s32, s32, s32), 0xA0)(arg0, arg1, arg2);
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(s32), 0xBC)(arg0);
+    (*(VideoPlayerVt **)arg0)->lock();
+    temp_s1 = (*(VideoPlayerVt **)arg0)->vfuncA0((void *)arg0, arg1, arg2);
+    (*(VideoPlayerVt **)arg0)->unlock((void *)arg0);
     return temp_s1;
 }
 #endif
@@ -9362,9 +9362,9 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001E31C);
 s32 func_0001E390(s32 arg0, s32 arg1) {
     s32 temp_s1;
 
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(), 0xB8)();
-    temp_s1 = M2C_FIELD(*(void **)(arg0), s32 (**)(s32, s32), 0xA4)(arg0, arg1);
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(s32), 0xBC)(arg0);
+    (*(VideoPlayerVt **)arg0)->lock();
+    temp_s1 = (*(VideoPlayerVt **)arg0)->vfuncA4((void *)arg0, arg1);
+    (*(VideoPlayerVt **)arg0)->unlock((void *)arg0);
     return temp_s1;
 }
 #endif
@@ -9377,9 +9377,9 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001E390);
 s32 func_0001E3F4(s32 arg0, s32 arg1) {
     s32 temp_s1;
 
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(), 0xB8)();
-    temp_s1 = M2C_FIELD(*(void **)(arg0), s32 (**)(s32, s32), 0xA8)(arg0, arg1);
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(s32), 0xBC)(arg0);
+    (*(VideoPlayerVt **)arg0)->lock();
+    temp_s1 = (*(VideoPlayerVt **)arg0)->vfuncA8((void *)arg0, arg1);
+    (*(VideoPlayerVt **)arg0)->unlock((void *)arg0);
     return temp_s1;
 }
 #endif
@@ -9392,9 +9392,9 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001E3F4);
 s32 func_0001E458(s32 arg0, s32 arg1) {
     s32 temp_s1;
 
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(), 0xB8)();
-    temp_s1 = M2C_FIELD(*(void **)(arg0), s32 (**)(s32, s32), 0xAC)(arg0, arg1);
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(s32), 0xBC)(arg0);
+    (*(VideoPlayerVt **)arg0)->lock();
+    temp_s1 = (*(VideoPlayerVt **)arg0)->vfuncAC((void *)arg0, arg1);
+    (*(VideoPlayerVt **)arg0)->unlock((void *)arg0);
     return temp_s1;
 }
 #endif
@@ -9407,9 +9407,9 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001E458);
 s32 func_0001E4BC(s32 arg0, s32 arg1) {
     s32 temp_s1;
 
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(), 0xB8)();
-    temp_s1 = M2C_FIELD(*(void **)(arg0), s32 (**)(s32, s32), 0xB0)(arg0, arg1);
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(s32), 0xBC)(arg0);
+    (*(VideoPlayerVt **)arg0)->lock();
+    temp_s1 = (*(VideoPlayerVt **)arg0)->vfuncB0((void *)arg0, arg1);
+    (*(VideoPlayerVt **)arg0)->unlock((void *)arg0);
     return temp_s1;
 }
 #endif
@@ -9422,9 +9422,9 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001E4BC);
 s32 func_0001E520(s32 arg0, s32 arg1) {
     s32 temp_s1;
 
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(), 0xB8)();
-    temp_s1 = M2C_FIELD(*(void **)(arg0), s32 (**)(s32, s32), 0xB4)(arg0, arg1);
-    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(s32), 0xBC)(arg0);
+    (*(VideoPlayerVt **)arg0)->lock();
+    temp_s1 = (*(VideoPlayerVt **)arg0)->vfuncB4((void *)arg0, arg1);
+    (*(VideoPlayerVt **)arg0)->unlock((void *)arg0);
     return temp_s1;
 }
 #endif
