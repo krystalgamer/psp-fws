@@ -6192,7 +6192,11 @@ void ***func_0005106C(void ***arg0, struct Unk_func_0005106C_1 *arg1, void **arg
 #endif
 void func_000510D4(struct Unk_func_000510D4_0 *arg0);
 void func_00051128(struct Unk_func_00051128_0 *arg0);
+#if FW_VERSION == 100
+void func_00051184(s32);
+#else
 s32 func_00051184(s32);
+#endif
 void func_00051570(void);
 void func_000515A4(float arg0);
 #if FW_VERSION == 100
@@ -6670,7 +6674,11 @@ void func_00074A74(struct Unk_func_00074A74_0 *arg0);
 void func_00074A90(struct Unk_func_00074A90_0 *arg0);
 void func_00074AAC(struct Unk_func_00074AAC_0 *arg0);
 void func_00074AC8(struct Unk_func_00074AC8_0 *arg0);
+#if FW_VERSION == 100
+int func_00074B10(void *arg0, s32 arg1);
+#else
 void func_00074B10(void *arg0, s32 arg1);
+#endif
 void func_00074B34(struct Unk_func_00074B34_0 *arg0);
 #ifdef __cplusplus
 s32 func_00074B60(void);

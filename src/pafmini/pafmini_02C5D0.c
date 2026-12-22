@@ -831,9 +831,8 @@ void func_0002EB8C(struct Unk_func_0003191C_0 *arg0) {
     }
 }
 
-extern "C" void func_0002EBBC_s92(int *p) __asm__("func_0002EBBC");
-
-extern "C" void func_0002EBBC_s92(int *p) {
+extern "C" void func_0002EBBC(void *p_) {
+    int *p = (int *) p_;
     int x = p[2];
     if (x) PSJS_Free((void *)x);
 }

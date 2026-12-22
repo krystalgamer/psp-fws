@@ -1496,8 +1496,7 @@ void func_0008B590(s32 arg0) {
 #endif
 
 extern "C" void c_0008B5AC(void *) __asm__("func_00055204");
-extern "C" void func_0008B5AC_s92(char *p) __asm__("func_0008B5AC");
-extern "C" void func_0008B5AC_s92(char *p) { c_0008B5AC(p + 0x20); }
+extern "C" void func_0008B5AC(s32 p_) { char *p = (char *) p_; c_0008B5AC(p + 0x20); }
 
 void func_0008B5C8(s32 arg0, s32 arg1, void* arg2) {
     ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle((int) (arg1), *(vec4 const *) (arg2));
@@ -1656,8 +1655,7 @@ extern "C" int func_00074AE4(A_00074AE4 *t, int a);
 extern "C" int func_00074AE4(A_00074AE4 *t, int a) { c_00074AE4(a, t->q + 0x34); return 0; }
 
 extern "C" int g_00074B10(int, int, int) __asm__("func_0004A290");
-extern "C" int func_00074B10_s92(char *o, int a) __asm__("func_00074B10");
-extern "C" int func_00074B10_s92(char *o, int a) { return g_00074B10(*(int *)(o + 0x1C), 0x12, a); }
+extern "C" int func_00074B10(void *o_, s32 a) { char *o = (char *) o_; return g_00074B10(*(int *)(o + 0x1C), 0x12, a); }
 
 void func_00074B34(struct Unk_func_00074B34_0 *arg0) {
     func_0004BE34(M2C_FIELD(arg0, struct Unk_func_0004BE34_0 **, 0x1C));
