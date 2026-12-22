@@ -8,7 +8,7 @@
 #include "msvideo_plugin_decls.h"
 #if FW_VERSION == 100
 void func_000222C4(s32 arg0, s32 arg1, s32 arg2) {
-    func_00021ADC(arg0 - PAF_BASE_SIZE, arg1, arg2);
+    ((void (*)(s32, s32, s32)) func_00021ADC)(arg0 - PAF_BASE_SIZE, arg1, arg2);
 }
 
 #if FW_VERSION == 100

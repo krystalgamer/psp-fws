@@ -564,9 +564,8 @@ s32 func_00005DA8(struct Unk_func_00005DA8_0 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00005DA8_v100(s32 *a0) __asm__("func_00005DA8");
-
-s32 func_00005DA8_v100(s32 *a0) {
+s32 func_00005DA8(struct Unk_func_00005DA8_0 *a0_) {
+    s32 *a0 = (s32 *) a0_;
     func_00001B80(0, 0);
     a0[0x20 / 4] = 0;
     a0[0x24 / 4] = 0;
@@ -889,9 +888,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006258);
 
 #if FW_VERSION == 100
 extern "C" void func_000064E8(s32, s32);
-extern "C" void func_000064B0_d(s32 a0, s32 a1, s32 a2, s32 a3) __asm__("func_000064B0");
 
-extern "C" void func_000064B0_d(s32 a0, s32 a1, s32 a2, s32 a3) {
+extern "C" void func_000064B0(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 t = D_00065FB0;
     if (t) {
         func_000064E8(t, a3);

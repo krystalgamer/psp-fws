@@ -4,7 +4,6 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-s32 func_0003B6DC_a(s32) __asm__("func_0003B6DC");
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
 s32 func_00038F84(void **arg0) {
@@ -367,7 +366,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_00021904);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0003AF58_2(void **, s32) __asm__("func_0003AF58");
 extern "C" s32 func_00039508(void **a0, u16 a1);
 
 s32 func_00039508(void **a0, u16 a1) {
@@ -377,7 +375,7 @@ s32 func_00039508(void **a0, u16 a1) {
     if (*a0 == 0) {
         return 4;
     }
-    return func_0003AF58_2(a0, a1);
+    return ((s32 (*)(void **, s32)) func_0003AF58)(a0, a1);
 }
 #endif
 
@@ -542,14 +540,12 @@ s32 func_0002C6D0(s32 arg0, s32 arg1, s32 arg2) {
     return var_v1;
 }
 
-s32 func_0002E5BC_a(s32) __asm__("func_0002E5BC");
-
 s32 func_0002C6FC(s32 arg0) {
     s32 var_v1;
 
     var_v1 = 4;
     if (arg0 != 0) {
-        var_v1 = func_0002E5BC_a(arg0);
+        var_v1 = ((s32 (*)(s32)) func_0002E5BC)(arg0);
     }
     return var_v1;
 }
@@ -589,7 +585,7 @@ s32 func_0002C7AC(s32 arg0) {
 
     var_v1 = 4;
     if (arg0 != 0) {
-        var_v1 = func_0003B6DC_a(arg0);
+        var_v1 = ((s32 (*)(s32)) func_0003B6DC)(arg0);
     }
     return var_v1;
 }
@@ -771,7 +767,7 @@ s32 func_00039828(s32 arg0) {
 
     var_v1 = 4;
     if (arg0 != 0) {
-        var_v1 = func_0003B6DC_a(arg0);
+        var_v1 = ((s32 (*)(s32)) func_0003B6DC)(arg0);
     }
     return var_v1;
 }

@@ -5481,7 +5481,11 @@ extern s32 D_000CD754;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern s32 func_00005C64;
 extern M2C_UNK func_00006258;
+#if FW_VERSION == 100
+void func_000064B0(s32 a0, s32 a1, s32 a2, s32 a3);
+#else
 extern s32 func_000064B0;
+#endif
 
 #if FW_VERSION == 100
 M2C_UNK D_00046504();
@@ -5596,7 +5600,11 @@ void func_000012DC(s32 arg0, void *arg1);
 void func_00001328(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_00001370(s32 arg0, s32 arg1, s32 arg2);
 void func_000013B8(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
+#if FW_VERSION == 100
+void func_00001444(s32 arg0, s32 arg1, s32 arg2);
+#else
 void func_00001444(struct Unk_func_00006D98_0 *arg0);
+#endif
 void func_0000148C(void);
 #if FW_VERSION == 100
 void func_000014C0(bool);
@@ -6758,7 +6766,11 @@ s32 func_00021820(s32);
 s32 func_000218A8(s32);
 void func_00021938(s32 arg0);
 void func_00021944(s32 arg0);
+#if FW_VERSION == 100
+void func_00021ADC(s32 a0, s32 a1, s32 a2, s32 a3);
+#else
 s32 func_00021ADC(s32, s32, s32);
+#endif
 void func_00021B48(struct Unk_func_00021B48_0 *arg0, struct Unk_func_00021B48_1 *arg1);
 s32 func_00021B64(void *arg0);
 s32 func_00021BF0(void *arg0);
@@ -6777,7 +6789,11 @@ s32 func_00022518(s32);
 void func_00022594(s32 arg0);
 void func_000225A0(s32 arg0);
 void func_00022740(void);
+#if FW_VERSION == 100
+void func_00022760(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+#else
 s32 func_00022760(s32, s32, s32);
+#endif
 s32 func_0002289C(void *arg0);
 s32 func_00022B20(s32, s32);
 void func_00022BBC(s32 arg0, s32 arg1);
@@ -7343,7 +7359,11 @@ s32 func_000349F4(void *arg0);
 M2C_UNK func_00034C48(s32);
 s32 func_00035204(void *arg0, s32 *arg1);
 M2C_UNK func_000354AC(s32);
+#if FW_VERSION == 100
+s32 func_00035A24(u8 *a0, s32 *a1, s32 *a2);
+#else
 s32 func_00035A24(s32, s32);
+#endif
 s32 func_00035B14(s32 arg0);
 void *func_00035EF0(struct Unk_func_00035EF0_0 *arg0);
 s32 func_00035F00(s32 arg0);
@@ -7444,7 +7464,11 @@ s32 func_0003A404(void *, s32, s32 *);
 #else
 s32 func_0003A404(s32);
 #endif
+#if FW_VERSION == 100
+s32 func_0003A460(void);
+#else
 void func_0003A460(void);
+#endif
 s32 func_0003A47C(s32, s32, s32, s32, s32, s32);
 #if FW_VERSION == 100
 s32 func_0003A540(s32, s32, s32, s32, s32);

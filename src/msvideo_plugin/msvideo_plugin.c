@@ -1644,8 +1644,7 @@ void func_00001444(struct Unk_func_00006D98_0 *arg0) {
 #if FW_VERSION < 280
 #if FW_VERSION == 100
 extern "C" s32 func_0000C14C_3(s32, s32, s32, s32) __asm__("func_0000C14C");
-extern "C" void func_00001444_v100(s32 arg0, s32 arg1, s32 arg2) __asm__("func_00001444");
-void func_00001444_v100(s32 arg0, s32 arg1, s32 arg2) {
+void func_00001444(s32 arg0, s32 arg1, s32 arg2) {
     if (D_000496A4 == 0) {
     } else {
         func_0000C14C_3(D_000496A4, arg0, arg1, arg2);
