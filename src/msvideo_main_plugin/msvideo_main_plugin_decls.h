@@ -4881,7 +4881,6 @@ M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Cancel(M2C_UNK, s32);
 s32 Job_Start(M2C_UNK, M2C_UNK *, struct Unk_func_0002B144_0 *, M2C_UNK, M2C_UNK, M2C_UNK *);
-void _ZN14Class_000B2390C1Ev(struct Unk_func_0003186C_0 *arg0);
 void _ZN14Class_000B2390C2Ev(struct Unk_func_00031804_0 *arg0);
 void _ZN14Class_000B2390D0Ev(void *arg0);
 void _ZN14Class_000B2390D1Ev(void *arg0);

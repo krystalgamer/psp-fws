@@ -3884,7 +3884,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00009B10);
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_00009C38(void) {
-    func_00009B10();
+    ((void (*)(void))func_00009B10)();
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000086E8);
@@ -3892,13 +3892,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000086E8);
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
 void func_000086E8(void) {
-    func_00009B10();
+    ((void (*)(void))func_00009B10)();
 }
 #endif
 
 #if FW_VERSION >= 282
 void func_00009B68(void) {
-    func_00009B10();
+    ((void (*)(void))func_00009B10)();
 }
 
 void func_00009B84(void) {

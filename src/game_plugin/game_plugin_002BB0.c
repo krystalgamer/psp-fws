@@ -2231,7 +2231,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006F48);
 #endif
 
 #if FW_VERSION == 100
-void GameOnInterfaceEvent(s32 ev)
+void func_00005F40(s32 ev)
 {
     D_000116B0 = ev;
     if (ev == 1) {
@@ -2274,7 +2274,7 @@ void func_00006030(s32 arg0) {
     D_00012AC8 = arg0;
     temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *), 4)(&func_00005F40);
+        M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *), 4)((M2C_UNK *)&func_00005F40);
     }
 }
 #endif
@@ -2290,7 +2290,7 @@ void func_00006030(s32 arg0) {
     D_000116AC_v100 = arg0;
     temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *), 4)(&func_00005F40);
+        M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *), 4)((M2C_UNK *)&func_00005F40);
     }
 }
 #endif

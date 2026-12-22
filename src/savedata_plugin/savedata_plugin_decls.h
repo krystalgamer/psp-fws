@@ -2616,7 +2616,11 @@ s32 func_00009A10(s32, s32, s32);
 void func_00009A60(void *arg0);
 void func_00009AB8(void *arg0);
 s32 func_00009B04(void *arg0, u32 arg1);
+#if FW_VERSION == 100
+void func_00009B10(void *arg0);
+#else
 M2C_UNK func_00009B10(...);
+#endif
 void func_00009B68(void);
 void func_00009B84(void);
 void func_00009BA0(void *arg0);
