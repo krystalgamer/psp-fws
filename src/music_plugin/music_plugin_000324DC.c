@@ -7,16 +7,12 @@
 extern "C" s32 func_000363AC(void *arg0);
 
 #if FW_VERSION == 100
-struct SemaBox {
-    int id;
-};
-
 Class_00062E20::~Class_00062E20() {
-    if (M2C_FIELD(this, SemaBox **, 0x84)) {
-        SemaBox *p = M2C_FIELD(this, SemaBox **, 0x84);
+    if (this->unk84) {
+        SemaBox *p = this->unk84;
         sceKernelDeleteSema(p->id);
         delete p;
-        M2C_FIELD(this, SemaBox **, 0x84) = 0;
+        this->unk84 = 0;
     }
 }
 

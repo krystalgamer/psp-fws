@@ -44,7 +44,7 @@ extern "C" void func_000507B0(MusicMainObj *arg0) {
     func_0004F6EC((char *)arg0 + 4);
     vt = &D_00060BC0;
     arg0->unk00 = (s32)(vt);
-    M2C_FIELD(arg0, s32 **, 4) = vt + 10;
+    arg0->unk04 = (s32)(vt + 10);
     arg0->unk38 = 0;
 }
 
@@ -54,7 +54,7 @@ extern "C" void func_000507F4(MusicMainObj *arg0) {
     func_0004F6EC((char *)arg0 + 4);
     vt = &D_00060BC0;
     arg0->unk00 = (s32)(vt);
-    M2C_FIELD(arg0, s32 **, 4) = vt + 10;
+    arg0->unk04 = (s32)(vt + 10);
     arg0->unk38 = 0;
 }
 #endif

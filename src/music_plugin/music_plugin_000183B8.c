@@ -94,10 +94,10 @@ extern "C" u8 *func_000183F0(u8 *self_, s32 *key) {
 
 MusicListIter func_00018574(MusicList *arg1, MusicListIter arg2) {
     MusicListIter r;
-    void *n = arg2.node;
-    void **next = ((MusicListLink *)n)->prev;
-    *next = ((MusicListLink *)n)->next;
-    M2C_FIELD(M2C_FIELD(n, void **, 0), void ***, 4) = next;
+    MusicListLink *n = (MusicListLink *)arg2.node;
+    void **next = n->prev;
+    *next = n->next;
+    ((MusicListLink *)n->next)->prev = next;
     sce_paf_private_free2(n);
     r.node = next;
     arg1->size = arg1->size - 1;

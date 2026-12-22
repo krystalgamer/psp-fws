@@ -12,7 +12,7 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 #if FW_VERSION == 100
 s32 func_0001BAB8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     sce_paf_private_strncpy(arg1, arg3, arg2 - 1);
-    M2C_FIELD((arg2 + arg0), s8 *, 3) = 0;
+    ((s8 *)(arg2 + arg0))[3] = 0;
     return 0;
 }
 
@@ -96,9 +96,9 @@ extern "C" s32 func_0001BD04(u8 *self) {
 }
 
 void func_0000166C(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 0x14) = 0;
+    ((MusicPlayerObj *)arg0)->unk14 = 0;
     ((void (*)(void *)) func_0001E880)(arg0);
-    ((MusicMainObj *)arg0)->unk08 = 0;
+    ((MusicPlayerObj *)arg0)->unk08 = 0;
 }
 
 struct Item1BE08 {

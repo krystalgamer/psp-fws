@@ -80,7 +80,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_052F7C", func_000532B4);
 
 extern "C" s32 func_00053380(MusicMainObj *arg0) {
     if (arg0->unk24 < 0) return 4;
-    void **o = M2C_FIELD(arg0, void ***, 0x18);
+    void **o = (void **)arg0->unk18;
     if (((s32 (*)(void **))((MusicPluginVt *)(*o))->fn14)(o) != 0) return -1;
     void *t = (u8 *)arg0 + 0x28;
     func_0002DC5C(t);

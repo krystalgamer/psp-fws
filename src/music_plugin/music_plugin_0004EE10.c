@@ -51,11 +51,11 @@ s32 func_0004EEC0(MusicMainObj *arg0) {
 }
 
 void func_0004EF00(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, (0x2C + LAYOUT_152_P12)) = arg1;
+    ((MusicRingCtx *)arg0)->unk2C = arg1;
 }
 
 s32 func_0004EF08(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, (0x30 + LAYOUT_152_P12));
+    return ((MusicRingCtx *)arg0)->unk30;
 }
 
 extern "C" void func_00030618(s32);
@@ -71,11 +71,11 @@ s32 func_0004EF10(s32 self_) {
 }
 
 s32 func_0004EF64(s32 arg0) {
-    return (s32) ((u32) ~M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_150_P4)) >> 0x1F);
+    return (s32) ((u32) ~((MusicRingCtx *)arg0)->unk1C >> 0x1F);
 }
 
 s32 func_0004EF74(s32 arg0) {
-    return (s32) ((u32) ~M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_150_P4)) >> 0x1F);
+    return (s32) ((u32) ~((MusicRingCtx *)arg0)->unk1C >> 0x1F);
 }
 
 #if FW_VERSION == 100

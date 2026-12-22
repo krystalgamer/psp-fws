@@ -36,6 +36,97 @@ typedef struct MusicTagHdr30 {
     s32 unk34;
 } MusicTagHdr30;
 
+typedef struct MusicPlayerObj {
+    void *vt;
+    s32 unk04;
+    s32 unk08;
+    s32 unk0C;
+    u32 unk10;
+    u8 unk14;
+    s8 unk15;
+#if FW_VERSION == 103
+    u8 pad16[0x418 - 764 - 0x16];
+#else
+    u8 pad16[0x418 - 0x16];
+#endif
+    s32 unk418;
+    s32 unk41C;
+} MusicPlayerObj;
+
+typedef struct MusicThreadCtrl {
+    void *vt;
+    s8 unk04;
+    s8 unk05;
+    u8 pad06[2];
+    s32 unk08;
+} MusicThreadCtrl;
+
+typedef struct MusicPath40C {
+    void *vt;
+    s32 unk04;
+    s32 unk08;
+    char path[0x401];
+} MusicPath40C;
+
+typedef struct MusicReadReq {
+    u8 pad0[0x18];
+    u8 unk18;
+    u8 pad19[0xB];
+    long unk24;
+} MusicReadReq;
+
+typedef struct MusicFileObj {
+    u8 pad0[0x84];
+    char *path;
+} MusicFileObj;
+
+typedef struct MusicOpt41A60 {
+    s32 unk00;
+    s8 unk04;
+} MusicOpt41A60;
+
+typedef struct MusicMsgSlot {
+    u8 pad0[0x1C];
+    void *unk1C;
+    void *unk20;
+} MusicMsgSlot;
+
+typedef struct MusicDecCtx {
+    u8 pad0[0x48];
+    s32 unk48;
+    s32 unk4C;
+    s32 unk50;
+    u8 pad54[0x14];
+    void *unk68;
+} MusicDecCtx;
+
+typedef struct MusicRingCtx {
+    u8 pad0[0x1C];
+#if FW_VERSION >= 150
+    u8 pad1C_150[4];
+#endif
+    s32 unk1C;
+#if FW_VERSION >= 152
+    u8 pad20_152[0x14];
+#elif FW_VERSION >= 150
+    u8 pad20_150[0x8];
+#else
+    u8 pad20[0xC];
+#endif
+    s32 unk2C;
+    s32 unk30;
+} MusicRingCtx;
+
+typedef struct MusicPlaySub {
+    u8 pad0[0x28];
+    s32 unk28;
+} MusicPlaySub;
+
+typedef struct MusicPlayCtx {
+    u8 pad0[0x44];
+    MusicPlaySub *sub;
+} MusicPlayCtx;
+
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
@@ -175,6 +266,8 @@ public:
 /* vtable _ZTV14Class_0005CF48 is data (vptr = label - 8 + 8) */
 class Class_0005CF48 : public Class_0005CF20 {
 public:
+    u8 pad5C[0x20];
+    s32 unk7C;
     Class_0005CF48();
     virtual ~Class_0005CF48();
 };
@@ -202,7 +295,6 @@ class Class_0005D078;
 /* vtable _ZTV14Class_0005DFA0 is data (vptr = label - 8 + 8) */
 class Class_0005DFA0 : public Class_0005CF48 {
 public:
-    u8 pad5C[0x24];
     s32 unk80;
     s32 unk84;
     s32 unk88;
@@ -276,13 +368,25 @@ public:
 #endif
 
 #ifdef __cplusplus
+#if FW_VERSION == 100
+class Elem24 {
+public:
+    char pad[0x20];
+    virtual ~Elem24();
+};
+#endif
+
 /* vtable _ZTV14Class_0005E058 is data (vptr = label - 8 + 8) */
 class Class_0005E058 : public Class_0005E038_2 {
 public:
     s32 unk18;
     s32 unk1C;
     s32 unk20;
+#if FW_VERSION == 100
+    Elem24 *unk24;
+#else
     s32 unk24;
+#endif
     Class_0005E058();
     virtual ~Class_0005E058();
 };
@@ -616,7 +720,6 @@ public:
 /* vtable _ZTV14Class_0005F6E8 is data (vptr = label - 8 + 8) */
 class Class_0005F6E8 : public Class_0005CF48 {
 public:
-    u8 pad5C[0x24];
     s32 unk80;
     Class_0005F6E8();
     virtual ~Class_0005F6E8();
@@ -635,7 +738,6 @@ public:
 /* vtable _ZTV14Class_0005F758 is data (vptr = label - 8 + 8) */
 class Class_0005F758 : public Class_0005CF48 {
 public:
-    u8 pad5C[0x24];
     s32 unk80;
     Class_0005F758();
     virtual ~Class_0005F758();
@@ -768,7 +870,6 @@ public:
 /* vtable _ZTV14Class_0005FD70 is data (vptr = label - 8 + 8) */
 class Class_0005FD70 : public Class_0005CF48 {
 public:
-    u8 pad5C[0x24];
     s32 unk80;
     Class_0005FD70();
     virtual ~Class_0005FD70();
@@ -862,7 +963,8 @@ public:
     u8 pad4[0x0C];
     s32 unk10;
     s32 unk14;
-    s32 unk18;
+    s8 unk18;
+    u8 pad19[3];
     s32 unk1C;
     s32 unk20;
     s32 unk24;
@@ -973,7 +1075,7 @@ public:
     u8 pad8[0x14];
     s32 unk1C;
     s32 unk20;
-    s32 unk24;
+    char *unk24;
     s32 unk28;
     s32 unk2C;
     s32 unk30;
@@ -1652,12 +1754,22 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00062E20 is data (vptr = label - 8 + 8) */
+#if FW_VERSION == 100
+struct SemaBox {
+    int id;
+};
+#endif
+
 class Class_00062E20
 #if FW_VERSION == 100
     : public Class_0005CF48
 #endif
 {
 public:
+#if FW_VERSION == 100
+    s32 unk80;
+    SemaBox *unk84;
+#endif
     Class_00062E20();
     virtual ~Class_00062E20();
 };
@@ -4727,11 +4839,14 @@ extern s32 D_00062BE0;
 extern s32 D_00062BE4;
 extern s32 D_00062BE8;
 typedef struct MusicStreamState {
-    u8 unk0[0x15C];
+    u8 unk0[0x138];
+    s32 unk138;
+    u8 unk13C[0x20];
     union {
         u16 h;
         u8 b[2];
     } flags;
+    u8 unk15E;
 } MusicStreamState;
 extern MusicStreamState D_00062BF4;
 extern u8 D_00062BF8;

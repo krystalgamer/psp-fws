@@ -357,7 +357,7 @@ extern "C" s32 func_000163DC(s32 arg0, s32 arg1) {
     if (t != 0) {
         arg1 = (s32)func_00013858((ListNodeC *)t);
     }
-    return M2C_FIELD(arg1, s32 *, 0x80) == 2;
+    return ((MusicMainObj *)arg1)->unk80 == 2;
 }
 
 struct Node35 {

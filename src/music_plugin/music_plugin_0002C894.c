@@ -8,7 +8,7 @@
 extern "C" s32 func_0002C894(MusicMainObj *arg0) {
     s32 p = arg0->unk08;
     if (__builtin_expect(p != 0, 0)) {
-        ((void (*)(s32))M2C_FIELD(M2C_FIELD(p, s32 *, 0), s32 *, 4))(p);
+        ((void (*)(s32))((MusicPluginVt *)*(void **)p)->fn04)(p);
         arg0->unk08 = 0;
     }
     return 0;
