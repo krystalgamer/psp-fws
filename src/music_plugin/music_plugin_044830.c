@@ -237,13 +237,12 @@ INCLUDE_ASM("nonmatchings/music_plugin_044830", func_00046AB4);
 
 INCLUDE_ASM("nonmatchings/music_plugin_044830", func_00046B68);
 
-extern "C" s32 func_000475A0_ret(void *) __asm__("func_000475A0");
 
 extern "C" s32 func_00046BD4(s32 *arg0) {
     s32 ret = 4;
     void *p = (void *) arg0[0x1A];
     if (p != 0) {
-        if (func_000475A0_ret(p) < 0) {
+        if (((s32 (*)(void *))func_000475A0)(p) < 0) {
             ret = 0x11;
         } else {
             arg0[0x16] = 0;
@@ -253,13 +252,12 @@ extern "C" s32 func_00046BD4(s32 *arg0) {
     return ret;
 }
 
-extern "C" s32 func_000475BC_ret(void *) __asm__("func_000475BC");
 
 extern "C" s32 func_00046C20(void *arg0) {
     s32 ret = 4;
     void *p = M2C_FIELD(arg0, void **, 0x68);
     if (p != 0) {
-        s32 r = func_000475BC_ret(p);
+        s32 r = ((s32 (*)(void *))func_000475BC)(p);
         ret = 0;
         if (r < 0) ret = 0x12;
     }

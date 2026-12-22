@@ -432,31 +432,29 @@ s32 func_00016580(s32 arg0, s32 *arg1) {
     return n;
 }
 
-extern "C" s32 func_00016CEC_r(s32 *, s32 *) __asm__("func_00016CEC");
-extern "C" s32 *func_00016418_p(s32 *) __asm__("func_00016418");
 
 extern "C" s32 func_000165FC(s32 *arg0) {
-    s32 *r = func_00016418_p(arg0);
+    s32 *r = ((s32 *(*)(s32 *))func_00016418)(arg0);
     s32 res = 0;
-    if (func_00016CEC_r(arg0, r) == 0) {
+    if (func_00016CEC((s32)arg0, (s32)r) == 0) {
         res = ((s32 (*)(s32 *))(*(s32 **)r)[10])(r);
     }
     return res;
 }
 
 extern "C" s32 func_00016660(s32 *arg0) {
-    s32 *r = func_00016418_p(arg0);
+    s32 *r = ((s32 *(*)(s32 *))func_00016418)(arg0);
     s32 res = 0;
-    if (func_00016CEC_r(arg0, r) == 0) {
+    if (func_00016CEC((s32)arg0, (s32)r) == 0) {
         res = ((s32 (*)(s32 *))(*(s32 **)r)[8])(r);
     }
     return res;
 }
 
 extern "C" s32 func_000166C4(s32 *arg0) {
-    s32 *r = func_00016418_p(arg0);
+    s32 *r = ((s32 *(*)(s32 *))func_00016418)(arg0);
     s32 res = 0;
-    if (func_00016CEC_r(arg0, r) == 0) {
+    if (func_00016CEC((s32)arg0, (s32)r) == 0) {
         res = ((s32 (*)(s32 *))(*(s32 **)r)[13])(r);
     }
     return res;

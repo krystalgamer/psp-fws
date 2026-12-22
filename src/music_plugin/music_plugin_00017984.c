@@ -9,10 +9,9 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
-s32 f_16CEC(s32, s32) __asm__("func_00016CEC");
 extern "C" s32 func_00017984(s32 arg0, s32 arg1, s32 arg2) {
     s32 sp;
-    if (__builtin_expect(f_16CEC(arg0, arg1) == 0, 0)) {
+    if (__builtin_expect(func_00016CEC(arg0, arg1) == 0, 0)) {
         sp = arg1;
         s32 *r = (s32 *)func_000183F0((u8 *)arg0 + 0xC, &sp);
         r[0xB] = arg2;
@@ -38,7 +37,7 @@ extern "C" s32 func_000179E4(s32 arg0, s32 arg1) {
 
 extern "C" s32 func_00017A80(s32 arg0, s32 arg1, s32 arg2) {
     s32 sp;
-    s32 t = f_16CEC(arg0, arg1);
+    s32 t = func_00016CEC(arg0, arg1);
     if (__builtin_expect(t == 0, 0)) {
         sp = arg1;
         s32 *r = (s32 *)func_000183F0((u8 *)arg0 + 0xC, &sp);

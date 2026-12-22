@@ -9,7 +9,6 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
-extern "C" void free2v(void *) __asm__("sce_paf_private_free2");
 struct LN12FA0 {
     LN12FA0 *next;
     LN12FA0 *prev;
@@ -26,7 +25,7 @@ extern "C" void func_00012FA0(LH12FA0 *arg0) {
     LN12FA0 *p = n->prev;
     p->next = n->next;
     n->next->prev = p;
-    free2v(n);
+    sce_paf_private_free2(n);
     arg0->count--;
 }
 
@@ -49,7 +48,7 @@ extern "C" void func_0001307C(LH12FA0 *arg0) {
     LN12FA0 *p = n->prev;
     p->next = n->next;
     n->next->prev = p;
-    free2v(n);
+    sce_paf_private_free2(n);
     arg0->count--;
 }
 
@@ -96,7 +95,7 @@ extern "C" void func_000131D0(LH12FA0 *arg0) {
     LN12FA0 *p = n->prev;
     p->next = n->next;
     n->next->prev = p;
-    free2v(n);
+    sce_paf_private_free2(n);
     arg0->count--;
 }
 #endif

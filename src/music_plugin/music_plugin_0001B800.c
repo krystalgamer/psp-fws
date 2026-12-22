@@ -13,7 +13,7 @@ s32 func_0001B800(void) {
     s32 s;
     s8 *p;
 
-    s = func_0001B850();
+    s = ((s32 (*)(void))func_0001B850)();
     if (s != 0) {
         p = sce_paf_private_strrchr(s, '.');
         if (p != NULL) {
@@ -29,9 +29,8 @@ s32 func_0001B800(void) {
 }
 
 extern "C" s32 func_0001BA54(char *arg0);
-s32 f_1B850(char *arg0) __asm__("func_0001B850");
 
-s32 f_1B850(char *arg0) {
+s32 func_0001B850(char *arg0) {
     s32 r;
     if (func_0001BA54(arg0) != 0) {
         s8 *t = func_0001B8B0((s32)arg0, (s32)arg0 + 4);
@@ -66,7 +65,7 @@ s32 func_0001B920(s32 arg0) {
     s32 var_v0;
     s8 *temp_v0_2;
 
-    temp_v0 = func_0001B850();
+    temp_v0 = ((s32 (*)(void))func_0001B850)();
     var_v0 = 0;
     if (temp_v0 != 0) {
         temp_v0_2 = sce_paf_private_strrchr(temp_v0, 0x2E);
