@@ -4882,10 +4882,6 @@ void _ZN14Class_0005F628C2Ev(void *arg0);
 #if FW_VERSION == 100
 #endif
 s32 _ZN14Class_0005F880D0Ev(s32);
-void _ZN14Class_0005FAC0C1Ev(s32 **arg0);
-void _ZN14Class_0005FAC0D1Ev(s32 **arg0);
-void _ZN14Class_0005FC88C1Ev(void *arg0);
-void _ZN14Class_0005FC88D1Ev(s32 **arg0);
 void _ZN14Class_0005FDD0C2Ev(s32 **arg0);
 #if FW_VERSION == 100
 #endif
@@ -4928,7 +4924,6 @@ void _ZN14Class_000610F0C2Ev(void *arg0);
 void _ZN14Class_00061168C2Ev(s32 **arg0);
 void _ZN14Class_00061208C2Ev(s32 **arg0);
 void _ZN14Class_00061220C2Ev(s32 **arg0);
-void _ZN16Class_0005D138_2D1Ev(s32 **arg0);
 #if FW_VERSION == 100
 #endif
 #if FW_VERSION == 100

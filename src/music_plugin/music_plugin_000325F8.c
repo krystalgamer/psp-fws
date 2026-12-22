@@ -821,14 +821,13 @@ INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00034608);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void _ZN12Arr_00013558D1Ev(void *);
 extern "C" s32 func_00033988(void *, void *);
 extern "C" s32 func_00033AA8(void *, void *, s32 *);
 struct Alloc_347F0 { ~Alloc_347F0() {} };
 struct Arr_347F0 {
     s32 w0, w4, w8, wC;
     Arr_347F0(const Alloc_347F0 &a = Alloc_347F0()) { ((void (*)(void *, const void *)) func_00013548)(this, &a); }
-    ~Arr_347F0() { _ZN12Arr_00013558D1Ev(this); }
+    ~Arr_347F0() { ((Arr_00013558 *)this)->~Arr_00013558(); }
 };
 extern "C" s32 func_000347F0(void *a0) {
     Arr_347F0 arr0;
@@ -878,7 +877,7 @@ struct Arr348C8 {
         ((void (*)(void *, const Alloc348C8 *))func_00013548)(this, &a);
     }
     ~Arr348C8() {
-        ((void (*)(void *))_ZN12Arr_00013558D1Ev)(this);
+        ((Arr_00013558 *)this)->~Arr_00013558();
     }
     u32 size() const { return count; }
     s32 operator[](u32 i) const { return *(const s32 *)((const u8 *)data + (i << 2)); }

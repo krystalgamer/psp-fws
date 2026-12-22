@@ -640,10 +640,10 @@ INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_000460E0);
 
 extern "C" s32 func_000461E0(s32 arg0, s32 arg1) {
     if (arg1 == 0xFFFF && arg0 == 1) {
-        _ZN14Class_0005FC88C1Ev((void *)&D_0006312C);
+        new (&D_0006312C) Class_0005FC88();
     }
     if (arg1 == 0xFFFF && arg0 == 0) {
-        _ZN14Class_0005FC88D1Ev((s32 **)&D_0006312C);
+        ((Class_0005FC88 *)&D_0006312C)->Class_0005FC88::~Class_0005FC88();
     }
 }
 

@@ -3400,7 +3400,6 @@ extern "C" {
     void func_000116B4(void);
     void func_0000B240(s32);
     void sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> *, s32, s32);
-    VWStr _ZN3vsh30SetButtonNavigationString_BackEPKw(const u16 *);
 }
 
 extern "C" void func_00034280(u8 *o) {
@@ -3437,7 +3436,10 @@ extern "C" void func_00034280(u8 *o) {
         s32 msg = scePaf_BB3CBD19((s32)v3, (M2C_UNK *)D_00044B88, -1);
         sceVshCommonGui_D4353F96(&tex, msg, 0);
     }
-    _ZN3vsh30SetButtonNavigationString_BackEPKw((const u16 *)vsh::GetString_Back((Locale)-1));
+    {
+        RetByValue prev = vsh::SetButtonNavigationString_Back((const wchar_t *)vsh::GetString_Back((Locale)-1));
+        ((VWStr *)&prev)->~VWStr();
+    }
     vsh::ShowButtonNavigation_Back(true);
 }
 
