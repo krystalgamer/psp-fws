@@ -144,16 +144,6 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008CA8C);
 #endif
 
-#if FW_VERSION == 100
-extern "C" void hWD2_0008A810(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
-extern "C" void func_0008A810(char *p);
-
-void func_0008A810(char *p) {
-    *(void **)p = ((char*)&D_0012EA98);
-    hWD2_0008A810(p);
-}
-#endif
-
 #if FW_VERSION < 282
 Class_0012EA98::~Class_0012EA98() {
 }
