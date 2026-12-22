@@ -383,9 +383,10 @@ s32 func_00025A70(struct Unk_func_00025A70_0 *arg0) {
 }
 #else
 s32 func_00025A70(struct Unk_func_00025A70_0 *arg0) {
+    PremoObj *obj = (PremoObj *)arg0;
     s32 temp_v0;
 
-    temp_v0 = ((PremoObj *)arg0)->unk3C;
+    temp_v0 = obj->unk3C;
     arg0->unk0 = 0;
     arg0->unk4 = 0;
     arg0->unk8 = 0;
@@ -394,7 +395,7 @@ s32 func_00025A70(struct Unk_func_00025A70_0 *arg0) {
     if (temp_v0 >= 0) {
         sceHttpDeleteTemplate(temp_v0);
     }
-    ((PremoObj *)arg0)->unk3C = -1;
+    obj->unk3C = -1;
     return 0;
 }
 #endif

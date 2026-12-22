@@ -7,8 +7,9 @@
 #include "video_main_plugin_decls.h"
 
 s32 func_00021A6C(void *arg0) {
-    ((VideoMainObj *)arg0)->unk00 = 0;
-    ((VideoMainObj *)arg0)->unk04 = 0;
+    VideoMainObj *obj = (VideoMainObj *)arg0;
+    obj->unk00 = 0;
+    obj->unk04 = 0;
     return 0;
 }
 
@@ -319,27 +320,30 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00022F64);
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00023034);
 
 s32 func_000230B8(s32 arg0) {
-    ((VideoMainObj *)arg0)->unk08 = 0;
-    ((VideoMainObj *)arg0)->unk04 = 0;
-    ((VideoMainObj *)arg0)->unk00 = (s32)(&D_00053508);
+    VideoMainObj *obj = (VideoMainObj *)arg0;
+    obj->unk08 = 0;
+    obj->unk04 = 0;
+    obj->unk00 = (s32)(&D_00053508);
     return (s32) &D_00053508;
 }
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_000230D0);
 
 s32 func_000230E0(s32 arg0) {
-    ((VideoMainObj *)arg0)->unk08 = 0;
-    ((VideoMainObj *)arg0)->unk04 = 0;
-    ((VideoMainObj *)arg0)->unk00 = (s32)(&D_000534F8);
+    VideoMainObj *obj = (VideoMainObj *)arg0;
+    obj->unk08 = 0;
+    obj->unk04 = 0;
+    obj->unk00 = (s32)(&D_000534F8);
     return (s32) &D_000534F8;
 }
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_000230F8);
 
 s32 func_00023108(s32 arg0) {
-    ((VideoMainObj *)arg0)->unk08 = 0;
-    ((VideoMainObj *)arg0)->unk04 = 0;
-    ((VideoMainObj *)arg0)->unk00 = (s32)(&D_000534E8);
+    VideoMainObj *obj = (VideoMainObj *)arg0;
+    obj->unk08 = 0;
+    obj->unk04 = 0;
+    obj->unk00 = (s32)(&D_000534E8);
     return (s32) &D_000534E8;
 }
 
@@ -378,9 +382,10 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_000235A4);
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00023674);
 
 s32 func_00023684(s32 arg0) {
-    ((VideoMainObj *)arg0)->unk08 = 0;
-    ((VideoMainObj *)arg0)->unk04 = 0;
-    ((VideoMainObj *)arg0)->unk00 = (s32)(&D_000534C8);
+    VideoMainObj *obj = (VideoMainObj *)arg0;
+    obj->unk08 = 0;
+    obj->unk04 = 0;
+    obj->unk00 = (s32)(&D_000534C8);
     return (s32) &D_000534C8;
 }
 
@@ -1107,8 +1112,9 @@ void func_00026B8C(s32 *arg0, struct Unk_func_00026B8C_1 *arg1) {
 }
 
 s32 func_00026BA8(s32 arg0) {
-    ((VideoMainObj *)arg0)->unk00 = 0;
-    ((VideoMainObj *)arg0)->unk04 = 0;
+    VideoMainObj *obj = (VideoMainObj *)arg0;
+    obj->unk00 = 0;
+    obj->unk04 = 0;
     sce_paf_private_memset(arg0 + 8, 0, 0x100);
     return 0;
 }

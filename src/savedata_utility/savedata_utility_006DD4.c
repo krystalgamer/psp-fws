@@ -175,8 +175,9 @@ extern const u16 D_00024DB0[];
 static inline paf::PhXmList *List4974(void *o) { return ((SuPageCtx *)o)->list; }
 
 extern "C" void func_00004974(paf::PhWidget *w, void *o, bool show) {
-    void *item;
-    void *sub;
+    SuPageCtx *obj = (SuPageCtx *)o;
+    SuListItem *item;
+    SdSaveParam *sub;
     char *name;
     paf::PhWidget *c;
     vec4 col;
@@ -184,20 +185,20 @@ extern "C" void func_00004974(paf::PhWidget *w, void *o, bool show) {
     s32 idx;
     s32 id;
     if (o == 0) return;
-    if (M2C_FIELD(((SuPageCtx *)(o))->unk2C, u8 *, 0x10) == 0) return;
-    l = ((Class_00025348 *)((SuPageCtx *)(o))->pageMgr);
+    if (M2C_FIELD(obj->unk2C, u8 *, 0x10) == 0) return;
+    l = ((Class_00025348 *)obj->pageMgr);
     idx = -1;
-    if (((SuPageCtx *)o)->list->itemCount != 0) {
-        idx = ((SuPageCtx *)o)->list->curIndex;
+    if (obj->list->itemCount != 0) {
+        idx = obj->list->curIndex;
     }
-    item = func_00016C7C(l, idx);
+    item = (SuListItem *)(func_00016C7C(l, idx));
     if (item == 0) return;
-    id = ((SuListItem *)item)->id;
+    id = item->id;
     idx = -1;
-    if (((SuPageCtx *)o)->list->itemCount != 0) {
-        idx = ((SuPageCtx *)o)->list->curIndex;
+    if (obj->list->itemCount != 0) {
+        idx = obj->list->curIndex;
     }
-    if ((id != idx || ((SuListItem *)item)->unk14 != -1) && show == 1) return;
+    if ((id != idx || item->unk14 != -1) && show == 1) return;
     if (show == 1) {
         col.x = 1.0f;
         col.y = 1.0f;
@@ -209,24 +210,24 @@ extern "C" void func_00004974(paf::PhWidget *w, void *o, bool show) {
         col.z = 1.0f;
         col.w = 0.0f;
     }
-    sub = ((SuListItem *)item)->entry;
+    sub = (SdSaveParam *)(item->entry);
     if (sub == 0) return;
     if (M2C_FIELD(sub, s32 *, 0x10) != 1 ||
-        (((SuPageCtx *)o)->unk50 != 0 && ((SdSaveParam *)sub)->unkA30 != 0 && ((SuPageCtx *)o)->unk50 < ((SdSaveParam *)sub)->unkA30)) {
+        (obj->unk50 != 0 && sub->unkA30 != 0 && obj->unk50 < sub->unkA30)) {
         if (show == 1) {
             List4974(o)->SetLabelAlpha(1.0f, 200.0f, 0.0f);
-            paf::PhXmList *list = ((SuPageCtx *)o)->list;
-            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (((SuListItem *)item)->id << 16) | 0xA);
+            paf::PhXmList *list = obj->list;
+            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->id << 16) | 0xA);
             return;
         }
     }
     {
-        name = (char *) func_00013CDC(((SuPageCtx *)o)->keyTable, 2);
+        name = (char *) func_00013CDC(obj->keyTable, 2);
         if (name != 0) {
             c = (paf::PhWidget *) w->FindChild(name, 0);
             if (c != 0) c->SetAnim(0x1000002, 200.0f, 0.0f, 0, col);
         }
-        name = (char *) func_00013CDC(((SuPageCtx *)o)->keyTable, 3);
+        name = (char *) func_00013CDC(obj->keyTable, 3);
         if (name != 0) {
             c = (paf::PhWidget *) w->FindChild(name, 0);
             if (c != 0) {
@@ -235,7 +236,7 @@ extern "C" void func_00004974(paf::PhWidget *w, void *o, bool show) {
                     struct { VWStr s; s32 pad[6]; } sp;
                     float vis = ((paf::PhText *) c)->GetVisibleLines();
                     if (vis < (float) (u32) ((paf::PhText *) c)->GetLineCount()) {
-                        paf::PhWidget *more = (paf::PhWidget *) w->FindChild((char *) func_00013CDC(((SuPageCtx *)o)->keyTable, 4), 0);
+                        paf::PhWidget *more = (paf::PhWidget *) w->FindChild((char *) func_00013CDC(obj->keyTable, 4), 0);
                         if (more != 0) {
                             sp.s.buf = (u16 *) &PRX_ZERO;
                             sp.s.len = 0;
@@ -244,7 +245,7 @@ extern "C" void func_00004974(paf::PhWidget *w, void *o, bool show) {
                             ((Str_000015CC *) &sp)->~Str_000015CC();
                         }
                     } else {
-                        paf::PhWidget *more = (paf::PhWidget *) w->FindChild((char *) func_00013CDC(((SuPageCtx *)o)->keyTable, 4), 0);
+                        paf::PhWidget *more = (paf::PhWidget *) w->FindChild((char *) func_00013CDC(obj->keyTable, 4), 0);
                         if (more != 0) {
                             sp.s.buf = (u16 *) &PRX_ZERO;
                             sp.s.len = 0;
@@ -256,22 +257,22 @@ extern "C" void func_00004974(paf::PhWidget *w, void *o, bool show) {
                 }
             }
         }
-        name = (char *) func_00013CDC(((SuPageCtx *)o)->keyTable, 4);
+        name = (char *) func_00013CDC(obj->keyTable, 4);
         if (name != 0) {
             c = (paf::PhWidget *) w->FindChild(name, 0);
             if (c != 0) c->SetAnim(0x1000002, 200.0f, 0.0f, 0, col);
         }
         if (show) {
-            ((SuPageCtx *)o)->list->SetLabelAlpha(1.0f, 200.0f, 0.0f);
+            obj->list->SetLabelAlpha(1.0f, 200.0f, 0.0f);
             paf::SurfaceRCPtr<paf::Surface> tex = M2C_FIELD(o, ViewHost4974 **, 0x1C)->GetView()->GetTexture((const char *) D_0001F658);
             bool has = tex.ptr != 0;
             if (has) {
-                ((SuPageCtx *)o)->list->SetTexture(tex, (((SuListItem *)item)->id << 16) | 0xA);
+                obj->list->SetTexture(tex, (item->id << 16) | 0xA);
             }
         } else {
-            ((SuPageCtx *)o)->list->SetLabelAlpha(0.0f, 200.0f, 0.0f);
-            paf::PhXmList *list = ((SuPageCtx *)o)->list;
-            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (((SuListItem *)item)->id << 16) | 0xA);
+            obj->list->SetLabelAlpha(0.0f, 200.0f, 0.0f);
+            paf::PhXmList *list = obj->list;
+            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->id << 16) | 0xA);
         }
     }
 }
@@ -298,14 +299,14 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009C6C);
 #endif
 
 #if FW_VERSION < 150 || FW_VERSION >= 282
-void func_0000A25C(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0xDC);
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0xCC);
+void func_0000A25C(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::KillTimerCB(0xDC);
+    arg0->paf::PhHandler::KillTimerCB(0xCC);
 }
 
-s32 func_0000A290(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0xC9);
-    return ((M2C_UNK) ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0xCA));
+s32 func_0000A290(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::KillTimerCB(0xC9);
+    return ((M2C_UNK) arg0->paf::PhHandler::KillTimerCB(0xCA));
 }
 #endif
 
@@ -534,7 +535,7 @@ void func_0000A720(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
         if (id2 != o->unk38->GetFocus()) {
             return;
         }
-        if (func_0000BA10(item2) != 0 && func_0000BA10(item) != 0) {
+        if (func_0000BA10((SuStateObj *)(item2)) != 0 && func_0000BA10((SuStateObj *)(item)) != 0) {
             func_00004E20(w, o);
             w->KillTimerCB(0xCA);
         }
@@ -546,31 +547,32 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000A720);
 
 #if FW_VERSION == 100
 void func_0000A82C(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
+    SuPageCtx *obj = (SuPageCtx *)o;
     if (o != 0) {
-        if (((SuPageCtx *)o)->unk51 == 0) {
-            Class_00025348 *l = ((Class_00025348 *)((SuPageCtx *)(o))->pageMgr);
+        if (obj->unk51 == 0) {
+            Class_00025348 *l = ((Class_00025348 *)obj->pageMgr);
             s32 idx = -1;
             void *item;
-            void *c;
+            SuWidget *c;
             s32 r;
             void *ent;
-            if (((SuPageCtx *)o)->list->itemCount != 0) {
-                idx = ((SuPageCtx *)o)->list->curIndex;
+            if (obj->list->itemCount != 0) {
+                idx = obj->list->curIndex;
             }
             item = func_00016C7C(l, idx);
             ent = ((SuListItem *)item)->entry;
-            r = func_00013CDC(((SuPageCtx *)o)->keyTable, 5);
+            r = func_00013CDC(obj->keyTable, 5);
             if (__builtin_expect(r != 0, 1)) {
-                c = w->FindChild((const char *) r, 0);
-                if ((((SuWidget *)(c))->flags10 >> 12) & 1) {
+                c = (SuWidget *)(w->FindChild((const char *) r, 0));
+                if ((c->flags10 >> 12) & 1) {
                     return;
                 }
             }
             if (M2C_FIELD(ent, s32 *, 0x10) != 3) {
-                r = func_00013CDC(((SuPageCtx *)o)->keyTable, 7);
+                r = func_00013CDC(obj->keyTable, 7);
                 if (__builtin_expect(r != 0, 1)) {
-                    c = w->FindChild((const char *) r, 0);
-                    if (c != 0 && ((((SuWidget *)(c))->flags10 >> 12) & 1)) {
+                    c = (SuWidget *)(w->FindChild((const char *) r, 0));
+                    if (c != 0 && ((c->flags10 >> 12) & 1)) {
                         return;
                     }
                 }
@@ -591,13 +593,14 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000A82C);
 #if FW_VERSION == 100
 /* fade the item's detail texts in (sel == 1: opaque) */
 void func_0000A940(paf::PhWidget *w, void *o, u8 sel) {
+    SuPageCtx *obj = (SuPageCtx *)o;
     char *name;
     paf::PhWidget *c;
     vec4 col;
     if (o == 0) {
         return;
     }
-    if (M2C_FIELD(((SuPageCtx *)(o))->unk2C, u8 *, 0x10) == 1) {
+    if (M2C_FIELD(obj->unk2C, u8 *, 0x10) == 1) {
         if (sel == 1) {
             return;
         }
@@ -616,17 +619,17 @@ void func_0000A940(paf::PhWidget *w, void *o, u8 sel) {
         col.z = 1.0f;
         col.w = 0.0f;
     }
-    name = (char *) func_00013CDC(((SuPageCtx *)o)->keyTable, 5);
+    name = (char *) func_00013CDC(obj->keyTable, 5);
     if (name != 0) {
         c = (paf::PhWidget *) w->FindChild(name, 0);
         if (c != 0) c->SetAnim(0x1000002, 200.0f, 0.0f, 0, col);
     }
-    name = (char *) func_00013CDC(((SuPageCtx *)o)->keyTable, 7);
+    name = (char *) func_00013CDC(obj->keyTable, 7);
     if (name != 0) {
         c = (paf::PhWidget *) w->FindChild(name, 0);
         if (c != 0) c->SetAnim(0x1000002, 200.0f, 0.0f, 0, col);
     }
-    name = (char *) func_00013CDC(((SuPageCtx *)o)->keyTable, 6);
+    name = (char *) func_00013CDC(obj->keyTable, 6);
     if (name != 0) {
         c = (paf::PhWidget *) w->FindChild(name, 0);
         if (c != 0) c->SetAnim(0x1000002, 200.0f, 0.0f, 0, col);
@@ -1083,10 +1086,11 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000B64C);
 
 #if FW_VERSION == 100
 void func_0000608C(void *o, void *x, u16 *src) {
-    void *p = ((SdSaveParam *)x)->newData;
-    if (p != 0 && M2C_FIELD(p, char **, 0x10) != 0 && *((SdNewData *)(p))->title != 0) {
-        s32 n = sce_paf_private_strlen(((SdNewData *)(p))->title);
-        s32 r = func_0000E794(((SdNewData *)(((SdSaveParam *)x)->newData))->title, n, (u16 *) ((u8 *) o + 0x14), 0x80);
+    SdSaveParam *obj = (SdSaveParam *)x;
+    SdNewData *p = (SdNewData *)(obj->newData);
+    if (p != 0 && M2C_FIELD(p, char **, 0x10) != 0 && *p->title != 0) {
+        s32 n = sce_paf_private_strlen(p->title);
+        s32 r = func_0000E794(((SdNewData *)(obj->newData))->title, n, (u16 *) ((u8 *) o + 0x14), 0x80);
         M2C_FIELD(o, s32 *, 0x114) = r;
         if (r <= 0) {
             M2C_FIELD(o, u16 *, 0x14) = 0;
@@ -1181,14 +1185,13 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000062B0);
 #endif
 
 #if FW_VERSION < 150
-u32 func_000063D4(s32 arg0, void *arg1, u32 arg2) {
-    SuStateObj *obj = (SuStateObj *)arg1;
+u32 func_000063D4(s32 arg0, SuStateObj *arg1, u32 arg2) {
     s32 temp_v1;
     u32 var_a3;
 
     var_a3 = 0;
-    if ((((arg0 == 0) | (arg1 == NULL)) == 0) && (obj->unk00 != 0)) {
-        temp_v1 = obj->unk04;
+    if ((((arg0 == 0) | (arg1 == NULL)) == 0) && (arg1->unk00 != 0)) {
+        temp_v1 = arg1->unk04;
         if (temp_v1 != 0) {
             var_a3 = (u32) ((temp_v1 + arg2) - 1) / arg2;
         }
@@ -1207,7 +1210,7 @@ s32 func_0000641C(s32 a, void *b, s32 type, u32 d, s32 *out) {
         return 1;
     }
     if (r == 0x80000202 || r == 0x80010002) {
-        n = func_000063D4(a, b, d);
+        n = func_000063D4(a, (SuStateObj *)(b), d);
         *out = n;
         return n < 1 ? 2 : 0;
     }
@@ -1233,7 +1236,7 @@ s32 func_000064D0(s32 a, void *b, s32 type, u32 d, s32 *out) {
     if (tmp != 0) {
         q = (tmp + d - 1) / d;
     }
-    r = func_000063D4(a, b, d);
+    r = func_000063D4(a, (SuStateObj *)(b), d);
     if (r == 0) {
         return -1;
     }
@@ -1584,7 +1587,7 @@ s32 func_00006C9C(SdPreviewLoader *self, SuTable10 * t) {
     func_00015834(M2C_FIELD(self, s32 *, 0x1C));
     name = (VStr *) (M2C_FIELD(self, u8 **, 0x1C) + 4);
     name->Assign((const char *) func_000098BC(t, self->curIndex));
-    func_0000B978(self, 2);
+    func_0000B978((SuStateObj *)(self), 2);
     w = (void *) (s32)((SuPageCtx *)self->owner)->jobMgr;
     self->jobId = Job_Start(0, (M2C_UNK *) func_0000B580, self, -1, -1, (M2C_UNK *) func_00006DFC);
     func_000126C0(w, self->jobId);
@@ -1605,11 +1608,11 @@ s32 func_0000B580(Class_0001FC80 *o, s32 job)
     if (func_000008C0((void *) o->owner) == 5) {
         if (M2C_FIELD(o->owner, Class_000250E0 **, 0x28)->Get(o->unk10) == 0) {
             o->LoadTexture();
-            func_0000B978(o, 4);
+            func_0000B978((SuStateObj *)(o), 4);
             if (o->unk1C == 0) {
                 return -1;
             }
-            func_0000E818(o->unk1C, 3);
+            func_0000E818((SuStateObj *)(o->unk1C), 3);
             return 0;
         }
     }
@@ -1637,7 +1640,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000BC90);
 #if FW_VERSION == 100
 s32 func_00006E18(SdPreviewLoader *o) {
     s32 k = o->nextIndex;
-    void *p;
+    SuPageCtx *p;
     void *q;
     s32 r;
     if (k == -1 && o->state != 1) {
@@ -1648,12 +1651,12 @@ s32 func_00006E18(SdPreviewLoader *o) {
         o->nextIndex = -1;
     }
     func_00015834((s32)o->item);
-    p = o->owner;
+    p = (SuPageCtx *)(o->owner);
     q = (u8 *) (void *)o->item + 4;
-    ((VStr *) q)->Assign((const char *) func_000098BC(((SuPageCtx *)p)->table, o->curIndex));
-    func_0000B978(o, 2);
-    p = o->owner;
-    r = (s32)((SuPageCtx *)p)->jobMgr;
+    ((VStr *) q)->Assign((const char *) func_000098BC(p->table, o->curIndex));
+    func_0000B978((SuStateObj *)(o), 2);
+    p = (SuPageCtx *)(o->owner);
+    r = (s32)p->jobMgr;
     o->jobId = Job_Start(0, (M2C_UNK *) func_0000B580, o, -1, -1, (M2C_UNK *) func_00006DFC);
     func_000126C0((void *) r, o->jobId);
     func_00012714(((SuPageCtx *)o->owner)->jobMgr, o->jobId, 3);
@@ -1748,9 +1751,9 @@ void func_0000BBB0(Class_00024FA8 *o, s32 owner, s32 c)
     o->unk50 = (UnkPolyObj *) new Class_00024FE8(owner);
     if (func_000008C0(owner) == 5) {
         o->unk58 = (UnkPolyObj *) new Class_0001FC80(owner, 0);
-        func_0000EB30(o->unk58, new Class_0001F908());
+        func_0000EB30((SuStateObj *)(o->unk58), new Class_0001F908());
         o->unk5C = (UnkPolyObj *) new Class_0001FC80(owner, 0);
-        func_0000EB30(o->unk5C, new Class_0001F908());
+        func_0000EB30((SuStateObj *)(o->unk5C), new Class_0001F908());
     }
 }
 #else
@@ -1812,9 +1815,9 @@ void func_00007320(s32 arg0, s32 arg1) {
     self->unk50 = (Su7320Del *)new Class_00024FE8((s32)self->unk38);
     if (func_000008C0(self->unk38) == 5) {
         self->unk58 = (Su7320Del *)new Class_0001FC80((s32)self->unk38, 0);
-        func_0000EB30(self->unk58, (s32)new Class_0001F908());
+        func_0000EB30((SuStateObj *)(self->unk58), (s32)new Class_0001F908());
         self->unk5C = (Su7320Del *)new Class_0001FC80((s32)self->unk38, 0);
-        func_0000EB30(self->unk5C, (s32)new Class_0001F908());
+        func_0000EB30((SuStateObj *)(self->unk5C), (s32)new Class_0001F908());
     }
     self->unk54 = -1;
 }
@@ -1867,19 +1870,18 @@ void func_0000BE8C(void *d, void *a) {
 
 #if FW_VERSION == 100
 void func_0000BEC0(void *a, s32 b, s32 c, void *d) {
-    void *x;
-
+    SuPageCtx *x;
     if (d == 0) {
         return;
     }
-    x = ((SuListPage *)(d))->ctx;
+    x = (SuPageCtx *)(((SuListPage *)(d))->ctx);
     if (x == 0) {
         return;
     }
-    if (((SuPageCtx *)(x))->unk51 != 0) {
+    if (x->unk51 != 0) {
         return;
     }
-    if (func_0000ABD8(((SuPageCtx *)(x))->jobMgr) != 0) {
+    if (func_0000ABD8((SuStateObj *)(x->jobMgr)) != 0) {
         return;
     }
     ((paf::PhWidget *) a)->SetInterval(0x70, 16.0f, func_000075A0, d);
@@ -1910,7 +1912,7 @@ void func_000075A0(paf::PhWidget * w, paf::PhTimer * t, int id, SuListPage *arg)
         w->KillTimerCB(0x70);
         return;
     }
-    if (func_0000ABD8(((SuPageCtx *)(arg->ctx))->jobMgr) != 0) {
+    if (func_0000ABD8((SuStateObj *)(((SuPageCtx *)(arg->ctx))->jobMgr)) != 0) {
         goto kill;
     }
     {
@@ -1987,18 +1989,18 @@ s32 func_0000C0F8(void *arg0, M2C_UNK arg1, s32 arg2) {
     }
     it = self->list.end();
     it.node = it.node->prev;
-    func_00013458(it.node->value, (s32)arg1, 1);
+    func_00013458((SuStateObj *)(it.node->value), (s32)arg1, 1);
     func_00015834((s32)((SuC0F8Item *)it.node->value)->unk1C);
     void *p1c = ((SuC0F8Item *)it.node->value)->unk1C;
     const char *s = (const char *)func_000098BC((SuTable10 *)arg2, (s32)arg1);
     ((VStr *)((u8 *)p1c + 4))->Assign(s);
-    func_0000B978(it.node->value, 4);
+    func_0000B978((SuStateObj *)(it.node->value), 4);
     s32 r = ((SuC0F8Vtable *)((SuC0F8Item *)it.node->value)->unk1C)->vC();
     if (r < 0) {
-        func_0000B978(it.node->value, 0x10);
+        func_0000B978((SuStateObj *)(it.node->value), 0x10);
     } else {
         func_0000C7B0(self->unk38, it.node->value);
-        func_0000B978(it.node->value, 8);
+        func_0000B978((SuStateObj *)(it.node->value), 8);
     }
     SuC0F8Item *item = (SuC0F8Item *)it.node->value;
     void *w50 = self->unk50;
@@ -2047,9 +2049,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C268);
 
 #if FW_VERSION == 100
 s32 func_0000C370(void *o, u8 flag) {
-    void *q = ((SuPageCtx *)o)->list;
-    void *p = ((SuPageCtx *)q)->list;
-    Class_00025348 *c = ((Class_00025348 *)((SuPageCtx *)(q))->pageMgr);
+    SuPageCtx *q = (SuPageCtx *)(((SuPageCtx *)o)->list);
+    void *p = q->list;
+    Class_00025348 *c = ((Class_00025348 *)q->pageMgr);
     s32 idx;
     void *obj;
     s32 job;
@@ -2058,7 +2060,7 @@ s32 func_0000C370(void *o, u8 flag) {
     if (obj == 0) {
         return 0;
     }
-    func_0000B978(obj, 2);
+    func_0000B978((SuStateObj *)(obj), 2);
     job = flag ? Job_Start(0, (M2C_UNK *) func_00007B20, o, -1, -1, (M2C_UNK *) func_00007E0C) : Job_Start(0, (M2C_UNK *) func_00007A34, o, -1, -1, (M2C_UNK *) func_00007E0C);
     func_000126C0(((SuPageCtx *)(((SuListPage *)(o))->ctx))->jobMgr, job);
     M2C_FIELD(obj, s32 *, 0xC) = job;
@@ -2076,25 +2078,25 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C9EC);
 extern "C" void func_000086FC(s32, s32);
 
 extern "C" s32 func_00007A34(SuListPage *a0) {
-    void *q = a0->ctx;
+    SuPageCtx *q = (SuPageCtx *)(a0->ctx);
     s32 idx = -1;
-    Class_00025348 *l = ((Class_00025348 *)((SuPageCtx *)(q))->pageMgr);
-    if (((SuPageCtx *)q)->list->itemCount != 0) {
-        idx = ((SuPageCtx *)q)->list->curIndex;
+    Class_00025348 *l = ((Class_00025348 *)q->pageMgr);
+    if (q->list->itemCount != 0) {
+        idx = q->list->curIndex;
     }
-    void *r = func_00016C7C(l, idx);
+    SuListItem *r = (SuListItem *)(func_00016C7C(l, idx));
     if (r == 0) {
         return -1;
     }
-    void *u = ((SuListItem *)(r))->entry;
-    func_0000E818(u, 3);
-    func_0000B978(r, 4);
-    SuTable10 *tb = ((SuPageCtx *)q)->table;
-    void *w = ((SuListItem *)(r))->entry;
+    void *u = r->entry;
+    func_0000E818((SuStateObj *)(u), 3);
+    func_0000B978((SuStateObj *)(r), 4);
+    SuTable10 *tb = q->table;
+    void *w = r->entry;
     ((VStr *) ((u8 *) w + 4))->Assign((const char *) func_000098BC(tb, 0));
-    func_00007848(q, r, M2C_FIELD(q, s32 *, 0x54) + 0x584);
+    func_00007848((Su7848 *) q, (Su7848_5 *) r, (Su7848_6 *) ((u8 *) q->unk54 + 0x584));
     func_00006064(u, (void *) (M2C_FIELD(q, s32 *, 0x54) + 0x80));
-    func_0000B978(r, 8);
+    func_0000B978((SuStateObj *)(r), 8);
     func_000086FC(M2C_FIELD(a0, s32 *, 0x50), M2C_FIELD(q, s32 *, 0x54));
     return 0;
 }
@@ -2125,9 +2127,9 @@ struct Su7B20Obj {
 };
 s32 func_00007B20(void *arg0, s32 arg1) {
     Su7B20Obj *self = (Su7B20Obj *)arg0;
-    void *o = self->unk38;
-    void *xm = ((SuPageCtx *)o)->list;
-    void *w20 = ((SuPageCtx *)(o))->pageMgr;
+    SuPageCtx *o = (SuPageCtx *)(self->unk38);
+    void *xm = o->list;
+    void *w20 = o->pageMgr;
     s32 idx = -1;
     if (((paf::PhXmList *)xm)->itemCount != 0) {
         idx = ((paf::PhXmList *)xm)->curIndex;
@@ -2138,21 +2140,21 @@ s32 func_00007B20(void *arg0, s32 arg1) {
     }
     func_00015834((s32)item->unk1C);
     void *p1c = item->unk1C;
-    const char *s = (const char *)func_000098BC((SuTable10 *)((SuPageCtx *)(o))->table, item->unk10);
+    const char *s = (const char *)func_000098BC((SuTable10 *)o->table, item->unk10);
     ((VStr *)((u8 *)p1c + 4))->Assign(s);
     if (Job_isCanceled(arg1) != 0) {
         return 0;
     }
-    func_0000B978(item, 4);
+    func_0000B978((SuStateObj *)(item), 4);
     s32 r = ((Su7B20Vtable *)item->unk1C)->vC();
     if (r < 0) {
-        func_0000B978(item, 0x10);
+        func_0000B978((SuStateObj *)(item), 0x10);
     } else {
         if (Job_isCanceled(arg1) != 0) {
             return 0;
         }
         func_0000C7B0(self->unk38, item);
-        func_0000B978(item, 8);
+        func_0000B978((SuStateObj *)(item), 8);
         if (Job_isCanceled(arg1) != 0) {
             return 0;
         }
@@ -2232,7 +2234,7 @@ extern "C" void func_0000C7B0(void *self_v, void *item_v) {
             surf = self->unk1C->v24()->GetTexture("tex_default_icon").ptr;
         }
         item->tex24 = ((paf::SurfaceRCPtr<paf::Surface> (*)(void *))func_0000D1C8)(&surf).ptr;
-        func_0000E618(item->unk1C);
+        func_0000E618((SdSaveParam *)(item->unk1C));
     } else {
         item->tex24 = self->unk1C->v24()->GetTexture("tex_default_icon").ptr;
     }
@@ -2243,31 +2245,31 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C7B0);
 
 #if FW_VERSION == 100
 void func_00007E0C(s32 a, SuListPage *self, s32 job, s32 flag) {
-    void *q;
-    void *p;
+    SuPageCtx *q;
+    paf::PhXmList *p;
     s32 idx;
     void *obj;
     Class_00025348 *c;
     func_00012714(((SuPageCtx *)(self->ctx))->jobMgr, job, 3);
-    q = self->ctx;
-    if (((SuPageCtx *)(q))->unk51 != 0) {
+    q = (SuPageCtx *)(self->ctx);
+    if (q->unk51 != 0) {
         return;
     }
     if (a != 0) {
         return;
     }
-    c = ((Class_00025348 *)((SuPageCtx *)(q))->pageMgr);
-    p = ((SuPageCtx *)q)->list;
-    idx = ((paf::PhXmList *)p)->itemCount != 0 ? ((paf::PhXmList *)p)->curIndex : -1;
+    c = ((Class_00025348 *)q->pageMgr);
+    p = (paf::PhXmList *)(q->list);
+    idx = p->itemCount != 0 ? p->curIndex : -1;
     obj = func_00016C7C(c, idx);
     if (obj == 0) {
         func_0000B978(0, 0x10);
         return;
     }
     if (flag == 0) {
-        func_0000B978(obj, 8);
+        func_0000B978((SuStateObj *)(obj), 8);
     } else {
-        func_0000B978(obj, 0x10);
+        func_0000B978((SuStateObj *)(obj), 0x10);
     }
     func_00004318(self->ctx, (s32) obj);
 }
@@ -2283,16 +2285,17 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000D038);
 
 #if FW_VERSION == 100
 extern "C" s32 func_00007ED4(void *o) {
+    SuPageCtx *obj = (SuPageCtx *)o;
     void *q;
-    if (((SuPageCtx *)o)->unk58 == 0 || ((SuPageCtx *)o)->unk5C == 0) {
+    if (obj->unk58 == 0 || obj->unk5C == 0) {
         return 0;
     }
-    q = ((SuPageCtx *)o)->list;
+    q = obj->list;
     {
-        void *u = ((SuListItem *)(((SuPageCtx *)o)->unk58))->entry;
+        void *u = ((SuListItem *)(obj->unk58))->entry;
         Su7848_6 *info = M2C_FIELD(((SuPageCtx *)q)->unk54, Su7848_6 **, 0x5C4);
-        func_0000E818(u, 3);
-        func_0000B978(((SuPageCtx *)o)->unk58, 4);
+        func_0000E818((SuStateObj *)(u), 3);
+        func_0000B978((SuStateObj *)(obj->unk58), 4);
         if (info != 0) {
             func_00007848((Su7848 *) q, M2C_FIELD(o, Su7848_5 **, 0x58), info);
         } else {
@@ -2302,18 +2305,18 @@ extern "C" s32 func_00007ED4(void *o) {
         void *data = ((SuPageCtx *)q)->unk54;
         u16 *s = (u16 *) scePaf_BB3CBD19((s32) ((Su7848 *) q)->unk1C->v24(), (M2C_UNK *) "msgsavedata_cmn_new", -1);
         func_0000608C(u, data, s);
-        func_0000B978(((SuPageCtx *)o)->unk58, 8);
+        func_0000B978((SuStateObj *)(obj->unk58), 8);
     }
     {
-        void *u = ((SuListItem *)(((SuPageCtx *)o)->unk5C))->entry;
+        void *u = ((SuListItem *)(obj->unk5C))->entry;
         Su7848_6 *info = (Su7848_6 *) ((u8 *) ((SuPageCtx *)q)->unk54 + 0x584);
-        func_0000E818(u, 3);
-        func_0000B978(((SuPageCtx *)o)->unk5C, 4);
+        func_0000E818((SuStateObj *)(u), 3);
+        func_0000B978((SuStateObj *)(obj->unk5C), 4);
         func_00007848((Su7848 *) q, M2C_FIELD(o, Su7848_5 **, 0x5C), info);
         s32 d = M2C_FIELD(q, s32 *, 0x54);
         func_000086FC(M2C_FIELD(o, s32 *, 0x50), d);
         func_00006064(u, (u8 *) ((SuPageCtx *)q)->unk54 + 0x80);
-        func_0000B978(((SuPageCtx *)o)->unk5C, 8);
+        func_0000B978((SuStateObj *)(obj->unk5C), 8);
     }
     return 1;
 }
@@ -2358,8 +2361,8 @@ s32 func_0000CBFC(Class_00025348 *o, s32 pos)
         if (p == 0) {
             return 0;
         }
-        func_00013458(p, pos, 1);
-        func_0000EB30(p, a);
+        func_00013458((SuStateObj *)(p), pos, 1);
+        func_0000EB30((SuStateObj *)(p), a);
         s32 idx = -1;
         if (((SuPageCtx *)o->owner)->list->itemCount != 0) {
             idx = ((SuPageCtx *)o->owner)->list->curIndex;
@@ -2476,7 +2479,7 @@ s32 func_0000D678(void *arg0) {
     var_a2 = 1;
     if (M2C_FIELD(arg0, void **, (0x40 + LAYOUT_271_M32)) != NULL) {
         func_0000D5FC(arg0);
-        if ((func_0000BA10(M2C_FIELD(arg0, void **, (0x40 + LAYOUT_271_M32))) != 0) || (var_a2 = 0, (M2C_FIELD(M2C_FIELD(arg0, void **, (0x40 + LAYOUT_271_M32)), s32 *, 8) == 1))) {
+        if ((func_0000BA10((SuStateObj *)(M2C_FIELD(arg0, void **, (0x40 + LAYOUT_271_M32)))) != 0) || (var_a2 = 0, (M2C_FIELD(M2C_FIELD(arg0, void **, (0x40 + LAYOUT_271_M32)), s32 *, 8) == 1))) {
             var_a2 = func_000117A8((s32) arg0) != 0;
         }
     }
@@ -2501,23 +2504,23 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000819C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-void func_00008210(void *arg0) {
+void func_00008210(SuListPage *arg0) {
     s32 temp_v0;
     void **temp_a0;
 
-    temp_a0 = M2C_FIELD(((SuListPage *)(arg0))->ctx, void ***, 0x1C);
+    temp_a0 = M2C_FIELD(arg0->ctx, void ***, 0x1C);
     temp_v0 = ((s32) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) (&D_00021ABC)));
     if (temp_v0 == 0) {
 
     } else {
-        func_00005168(temp_v0, (s32) ((SuListPage *)(arg0))->ctx, 0);
+        func_00005168(temp_v0, (s32) arg0->ctx, 0);
         func_0000827C((paf::PhWidget *) temp_v0, 0, 0, (void *) arg0);
     }
 }
 #endif
 
 #if FW_VERSION < 150
-void func_00008210(void *arg0) {
+void func_00008210(SuListPage *arg0) {
     s32 temp_v0;
     void **temp_a0;
 
@@ -2538,13 +2541,13 @@ void func_0000827C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
         return;
     }
     s32 idx;
-    if (func_0000ABD8(((SuPageCtx *)(s))->jobMgr) != 0) {
+    if (func_0000ABD8((SuStateObj *)(((SuPageCtx *)(s))->jobMgr)) != 0) {
         return;
     }
     idx = -1;
-    void *l = ((SuListPage *)(s))->ctx;
-    if (((paf::PhXmList *)l)->itemCount != 0) {
-        idx = ((paf::PhXmList *)l)->curIndex;
+    paf::PhXmList *l = (paf::PhXmList *)(((SuListPage *)(s))->ctx);
+    if (l->itemCount != 0) {
+        idx = l->curIndex;
     }
     SuEntry34 *e = func_000098BC(((SuPageCtx *)s)->table, idx);
     func_0000BBD4(M2C_FIELD(arg, void **, 0x50), s, e, idx);
@@ -3140,15 +3143,14 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00008974);
 #endif
 
 #if FW_VERSION == 102
-s32 func_00008A68(void *arg0, u32 arg1) {
-    SuStateObj *obj = (SuStateObj *)arg0;
+s32 func_00008A68(SuStateObj *arg0, u32 arg1) {
     s32 var_v1;
     u32 temp_v0;
 
     temp_v0 = ((SuWidget *)arg0)->flags10;
     var_v1 = 0;
     if (temp_v0 >= 2U) {
-        var_v1 = arg1 < (u32) (obj->unk0C * obj->unk18 * (temp_v0 - 2));
+        var_v1 = arg1 < (u32) (arg0->unk0C * arg0->unk18 * (temp_v0 - 2));
     }
     return var_v1;
 }
@@ -3162,7 +3164,7 @@ s32 func_000097B0(SuWidget *arg0, u32 arg1) {
     temp_v0 = arg0->flags10;
     var_a1 = 0;
     if (temp_v0 >= 2U) {
-        var_a1 = (u32) (M2C_FIELD(arg0, s32 *, 0xC) * M2C_FIELD(arg0, s32 *, 0x18) * (temp_v0 - 2)) >= arg1;
+        var_a1 = (u32) (arg0->unk0C * arg0->unk18 * (temp_v0 - 2)) >= arg1;
     }
     return var_a1;
 }
@@ -3176,7 +3178,7 @@ s32 func_0000A378(SuWidget *arg0, u32 arg1) {
     temp_v0 = arg0->flags10;
     var_a1 = 0;
     if (temp_v0 >= 2U) {
-        var_a1 = (u32) (M2C_FIELD(arg0, s32 *, 0xC) * M2C_FIELD(arg0, s32 *, 0x18) * (temp_v0 - 2)) >= arg1;
+        var_a1 = (u32) (arg0->unk0C * arg0->unk18 * (temp_v0 - 2)) >= arg1;
     }
     return var_a1;
 }
@@ -3244,9 +3246,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00011840);
 #if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00008E9C);
 
-s32 func_00008F10(void *arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
-    return obj->unk08;
+s32 func_00008F10(SuStateObj *arg0) {
+    return arg0->unk08;
 }
 #endif
 
@@ -3289,6 +3290,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00011AFC);
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00008F58(void *t, s32 idx)
 {
+    SuEntryTable *obj_2 = (SuEntryTable *)t;
     SuStateObj *obj = (SuStateObj *)t;
     u8 *e;
 
@@ -3298,15 +3300,15 @@ void func_00008F58(void *t, s32 idx)
     if (idx > obj->unk08) {
         goto clr;
     }
-    if (((SuEntryTable *)(t))->entries == 0) {
+    if (obj_2->entries == 0) {
         goto clr;
     }
-    e = ((SuEntryTable *)(t))->entries + idx * 0x34;
+    e = obj_2->entries + idx * 0x34;
     if (func_00017CCC((const char *) e, e + 0x20) >= 0) {
         return;
     }
 clr:
-    sce_paf_private_memset(((SuEntryTable *)(t))->entries + idx * 0x34 + 0x20, 0, 0x10);
+    sce_paf_private_memset(obj_2->entries + idx * 0x34 + 0x20, 0, 0x10);
 }
 #endif
 
@@ -3540,13 +3542,12 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN14Class_000119A0D0Ev);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-void func_00009EFC(void *arg0, s32 arg1) {
-    SuStateObj *obj = (SuStateObj *)arg0;
-    obj->unk10 = 0;
-    obj->unk04 = 0;
-    obj->unk08 = 0;
-    obj->unk0C = 0;
-    obj->unk00 = arg1;
+void func_00009EFC(SuStateObj *arg0, s32 arg1) {
+    arg0->unk10 = 0;
+    arg0->unk04 = 0;
+    arg0->unk08 = 0;
+    arg0->unk0C = 0;
+    arg0->unk00 = arg1;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009F14);

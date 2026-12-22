@@ -413,17 +413,17 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00007E50);
 
 s32 func_00008268(s32 arg0) {
     SceIoIob *iob = (SceIoIob *)arg0;
-    void *node = iob->i_private;
+    RebootFatNode *node = (RebootFatNode *)(iob->i_private);
     void **prev;
     void **prev2;
     void *next;
-    void *owner;
+    RebootFatUnit *owner;
     UFatUnit *u;
     u32 buf[2];
     s32 ret;
 
-    if (((RebootFatNode *)node)->dirty != 0) {
-        u = (UFatUnit *)((RebootFatNode *)node)->owner;
+    if (node->dirty != 0) {
+        u = (UFatUnit *)node->owner;
         ret = func_000099D0(u);
         if (ret < 0)
             return ret;
@@ -437,22 +437,22 @@ s32 func_00008268(s32 arg0) {
             return ret;
     }
     if (node != NULL) {
-        owner = ((RebootFatNode *)node)->owner;
-        next = ((RebootFatNode *)node)->next;
-        prev = ((RebootFatNode *)node)->prev;
-        ((RebootFatUnit *)owner)->refCount = (s32) (((RebootFatUnit *)owner)->refCount - 1);
+        owner = (RebootFatUnit *)(node->owner);
+        next = node->next;
+        prev = node->prev;
+        owner->refCount = (s32) (owner->refCount - 1);
         if (next != NULL) {
             ((RebootFatNode *)next)->prev = prev;
         } else {
             D_00017348 = prev;
         }
-        prev2 = ((RebootFatNode *)node)->prev;
+        prev2 = node->prev;
         if (prev2 != NULL) {
             *prev2 = next;
         } else {
             D_00017344 = next;
         }
-        ((RebootFatNode *)node)->next = (void *) D_0001734C;
+        node->next = (void *) D_0001734C;
         D_0001734C = node;
     }
     return 0;

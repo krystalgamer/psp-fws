@@ -24,16 +24,15 @@ extern "C" s32 func_0000FB1C(SuKeyTable *t, s32 key) {
 
 Class_000226A0::Class_000226A0(s32 arg1) {
     M2C_FIELD(this, s32 *, 4) = arg1;
-    func_0000FBF8((s32) this);
+    func_0000FBF8((SuStateObj *)((s32) this));
 }
 
 Class_000226A0::~Class_000226A0() {
 }
 
-s32 func_0000FBF8(s32 arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
-    obj->unk08 = -1;
-    obj->unk0C = 0;
+s32 func_0000FBF8(SuStateObj *arg0) {
+    arg0->unk08 = -1;
+    arg0->unk0C = 0;
     return -1;
 }
 #endif

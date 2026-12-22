@@ -147,8 +147,7 @@ s32 func_0001378C(SuRdr *p, void *buf, s32 unused2, s32 unused3) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_0001378C);
 #endif
 
-s32 func_000139C4(s32 arg0) {
-    SuPair120 *p = (SuPair120 *) arg0;
+s32 func_000139C4(SuPair120 *arg0) {
     char src[0xE0];
     char dst[0xE0];
     char tmp[0x20];
@@ -156,11 +155,11 @@ s32 func_000139C4(s32 arg0) {
     s32 renamed;
     s32 r;
 
-    if (p == NULL) {
+    if (arg0 == NULL) {
         return 0x8008400D;
     }
-    if (func_00013E50(p) != 0) {
-        name = (const char *) p + 0xC;
+    if (func_00013E50(arg0) != 0) {
+        name = (const char *) arg0 + 0xC;
         renamed = 0;
         r = func_00014ABC((s32) name);
         if (r == 1) {
@@ -173,7 +172,7 @@ s32 func_000139C4(s32 arg0) {
                 goto out;
             }
         }
-        sce_paf_private_sprintf(src, D_000228D4, D_000228C8, (const char *) p + 0xEC);
+        sce_paf_private_sprintf(src, D_000228D4, D_000228C8, (const char *) arg0 + 0xEC);
         sce_paf_private_sprintf(dst, D_000228D4, D_000228C8, name);
         r = sceIoRename(src, dst);
         if (r != 0) {
@@ -188,8 +187,8 @@ s32 func_000139C4(s32 arg0) {
     }
     r = 0;
 out:
-    if (p != NULL) {
-        func_00013D04((s32) p);
+    if (arg0 != NULL) {
+        func_00013D04((s32) arg0);
     }
     return r;
 }
@@ -271,17 +270,16 @@ s32 func_00013E50(SuPair120 *p) {
     return ret;
 }
 
-s32 func_00013E84(void *arg0, s32 *arg1, s32 *arg2) {
-    SuStateObj *obj = (SuStateObj *)arg0;
+s32 func_00013E84(SuStateObj *arg0, s32 * arg1, s32 * arg2) {
     s32 var_v0;
 
     var_v0 = 0x80084002;
     if (arg0 != NULL) {
         if (arg2 != NULL) {
-            *arg2 = obj->unk138;
+            *arg2 = arg0->unk138;
         }
         if (arg1 != NULL) {
-            *arg1 = obj->unk134;
+            *arg1 = arg0->unk134;
         }
         var_v0 = 0;
     }

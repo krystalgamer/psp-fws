@@ -31,7 +31,8 @@ void func_00027DF4(s32 arg0) {
 }
 
 s32 func_00027E10(s32 arg0) {
-    return (((VideoMainFlags *)arg0)->unk01 + (((VideoMainFlags *)arg0)->unk00 << 8)) & 0xFFFF;
+    VideoMainFlags *obj = (VideoMainFlags *)arg0;
+    return (obj->unk01 + (obj->unk00 << 8)) & 0xFFFF;
 }
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_0279FC", func_00027E28);

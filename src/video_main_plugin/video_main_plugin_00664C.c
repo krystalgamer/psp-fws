@@ -561,8 +561,9 @@ INCLUDE_RODATA("nonmatchings/video_main_plugin_00664C", D_000508B8);
 INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_0000CACC);
 
 void func_00029334(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x01000009);
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
+    paf::PhHandler *obj = (paf::PhHandler *)arg0;
+    obj->paf::PhHandler::KillTimerCB(0x01000009);
+    obj->paf::PhHandler::KillTimerCB(0x0100000A);
 }
 
 Class_00053D78::~Class_00053D78() {
@@ -1780,7 +1781,8 @@ void func_000180A0(void *arg0) {
 }
 
 void func_000180E0(void *arg0) {
-    ((VideoMainObj *)arg0)->unk94 = (u8) ((VideoMainObj *)arg0)->unk96;
+    VideoMainObj *obj = (VideoMainObj *)arg0;
+    obj->unk94 = (u8) obj->unk96;
     func_000377F4((s32) arg0, 1);
     func_00037568((s32) arg0);
 }
@@ -2936,8 +2938,9 @@ void func_000100B4(s32 arg0) {
 
 #if FW_VERSION == 271
 s32 func_000100D0(struct Unk_func_000100D0_0 *arg0) {
-    if (func_00016C08(((VideoMainObj *)arg0)->unk9FC, (s32) &arg0->padA44[0x1EC]) != 0) {
-        ((VideoMainObj *)arg0)->unkC30 = -1;
+    VideoMainObj *obj = (VideoMainObj *)arg0;
+    if (func_00016C08(obj->unk9FC, (s32) &arg0->padA44[0x1EC]) != 0) {
+        obj->unkC30 = -1;
     }
     return 0;
 }

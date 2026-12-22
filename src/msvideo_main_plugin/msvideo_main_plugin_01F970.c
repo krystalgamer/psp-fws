@@ -18,9 +18,10 @@ void func_0001F970(struct Unk_func_0001F970_0 *arg0) {
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 void func_0001F970(struct Unk_func_0001F970_0 *arg0) {
-    if (((MsVideoMainObj *)arg0)->unkD0 != 0) {
-        ((MsVideoMainObj *)arg0)->unkD4 = 0;
-        ((MsVideoMainObj *)arg0)->unkD0 = 0U;
+    MsVideoMainObj *obj = (MsVideoMainObj *)arg0;
+    if (obj->unkD0 != 0) {
+        obj->unkD4 = 0;
+        obj->unkD0 = 0U;
     }
 }
 #endif

@@ -681,10 +681,11 @@ INCLUDE_ASM("nonmatchings/music_common_0043C0", func_00005BE4);
 INCLUDE_ASM("nonmatchings/music_common_0043C0", music_common_866C28C1);
 
 void music_common_9054BC13(void *arg0) {
-    ((MusicCommonObj *)arg0)->unk00 = (s32)&D_0001F2C8;
-    ((MusicCommonObj *)arg0)->unk04 = 0;
-    ((MusicCommonObj *)arg0)->unk08 = 0;
-    ((MusicCommonObj *)arg0)->unk0C = 0;
+    MusicCommonObj *obj = (MusicCommonObj *)arg0;
+    obj->unk00 = (s32)&D_0001F2C8;
+    obj->unk04 = 0;
+    obj->unk08 = 0;
+    obj->unk0C = 0;
 }
 
 Class_0001F2C8::~Class_0001F2C8() {

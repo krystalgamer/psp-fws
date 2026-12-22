@@ -18,11 +18,10 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui_x057AD8", func_00057DEC);
 INCLUDE_ASM("nonmatchings/htmlviewer_ui_x057AD8", func_00057E74);
 
 void func_00057F2C(s32 arg0, s32 arg1) {
-    void *temp_v0;
-
-    temp_v0 = func_00057AD8(arg0, 1);
-    ((HvUiWidget *)temp_v0)->unk14 = arg1;
-    ((HvUiWidget *)temp_v0)->unk10 = 1;
+    HvUiWidget *temp_v0;
+    temp_v0 = (HvUiWidget *)(func_00057AD8(arg0, 1));
+    temp_v0->unk14 = arg1;
+    temp_v0->unk10 = 1;
 }
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui_x057AD8", func_00057F60);

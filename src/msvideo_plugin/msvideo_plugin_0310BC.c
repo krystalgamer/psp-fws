@@ -68,8 +68,8 @@ public:
 struct Mutex49058 {
     Class_000644E8 m;
     u32 pad04;
-    void Lock() { func_000250D4((s32)this); }
-    void Unlock() { func_000250F0((s32)this); }
+    void Lock() { func_000250D4((VideoStateObj *)((s32)this)); }
+    void Unlock() { func_000250F0((VideoStateObj *)((s32)this)); }
 };
 
 struct QSlot_49058 {
@@ -218,16 +218,16 @@ Class_00049058::Class_00049058()
 }
 
 Class_00049058::~Class_00049058() {
-    func_000250D4((s32)&lock394);
+    func_000250D4((VideoStateObj *)((s32)&lock394));
     func_00028B6C((s32)this);
     if (p94 != 0) {
-        func_00028784(this);
+        func_00028784((VideoStateObj *)(this));
         func_0002952C(p94);
     }
     if (p38C != 0) {
         delete[] p38C;
     }
-    func_000250F0((s32)&lock394);
+    func_000250F0((VideoStateObj *)((s32)&lock394));
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", _ZN14Class_00049058D2Ev);
@@ -248,23 +248,23 @@ extern "C" s32 func_000381E8(s32, s32, s32);
 extern "C" s32 func_00038274(void *, void *, s32, s32, s32, s32, s32);
 
 extern "C" s32 func_0002797C(S_2797C *self) {
-    func_000250D4((s32) &self->lock394);
+    func_000250D4((VideoStateObj *) &self->lock394);
     if (self->p38C != 0) {
-        func_000250F0((s32) &self->lock394);
+        func_000250F0((VideoStateObj *)((s32) &self->lock394));
         return -1;
     }
     s32 sz = func_000381E8(0x140, 0xF0, 0x14000);
     u8 *buf = new u8[sz];
     self->p38C = buf;
     if (buf == 0) {
-        func_000250F0((s32) &self->lock394);
+        func_000250F0((VideoStateObj *)((s32) &self->lock394));
         return -1;
     }
     if (__builtin_expect(func_00038274(self->sub370, buf, sz, 0x140, 0xF0, 0x14000, 0x200) != 0, 0)) {
-        func_000250F0((s32) &self->lock394);
+        func_000250F0((VideoStateObj *)((s32) &self->lock394));
         return -1;
     }
-    func_000250F0((s32) &self->lock394);
+    func_000250F0((VideoStateObj *)((s32) &self->lock394));
     return 0;
 }
 
@@ -293,27 +293,27 @@ extern "C" s32 func_00034A3C(s32, const char *);
 extern "C" void func_00033944(Obj283D8 *);
 
 extern "C" s32 func_000283D8(Obj283D8 *self, const char *str) {
-    func_000250D4((s32)&self->mtx394);
+    func_000250D4((VideoStateObj *)&self->mtx394);
     if (sce_paf_private_strlen((s32)str) == 0) {
-        func_000250F0((s32)&self->mtx394);
+        func_000250F0((VideoStateObj *)((s32)&self->mtx394));
         return -1;
     }
     if (self->f90 == 0) {
-        func_000250F0((s32)&self->mtx394);
+        func_000250F0((VideoStateObj *)((s32)&self->mtx394));
         return -1;
     }
     if (func_000294D8((s32 **)&self->f94) != 0) {
-        func_000250F0((s32)&self->mtx394);
+        func_000250F0((VideoStateObj *)((s32)&self->mtx394));
         return -1;
     }
     if (func_00034A3C(self->f94, str) != 0) {
-        func_000250F0((s32)&self->mtx394);
+        func_000250F0((VideoStateObj *)((s32)&self->mtx394));
         return -1;
     }
-    func_000287A4((void *)self, 0, 1);
+    func_000287A4((VideoStateObj *)((void *)self), 0, 1);
     self->f36C = 1;
     func_00033944(self);
-    func_000250F0((s32)&self->mtx394);
+    func_000250F0((VideoStateObj *)((s32)&self->mtx394));
     return 0;
 }
 #else

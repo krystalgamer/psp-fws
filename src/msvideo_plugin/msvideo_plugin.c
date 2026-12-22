@@ -865,7 +865,7 @@ extern "C" void func_00000890(void) {
     }
     func_00000380();
     if (D_00065DE0 != 0) {
-        func_00003E9C((s32) D_00065DE0);
+        func_00003E9C((VideoStateObj *)((s32) D_00065DE0));
     }
 }
 #else
@@ -1100,7 +1100,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000E84);
 void func_00000EC8(s32 arg0, s32 arg1, s32 arg2) {
     s32 p = D_00065DFC;
     if (p != 0) {
-        func_0001B35C((void *)p, arg0, (void *)arg1, arg2);
+        func_0001B35C((void *)p, arg0, (paf::PhEvent *)((void *)arg1), arg2);
     }
 }
 
@@ -1384,8 +1384,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00002154);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000215C);
 #else
-void func_0000106C(s32 arg0, void *arg1, M2C_UNK arg2) {
-    if ((((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) || (D_00065DFC == 0)) {
+void func_0000106C(s32 arg0, paf::PhEvent *arg1, M2C_UNK arg2) {
+    if ((((u32) arg1->unk8 >> 8) & 0x80) || (D_00065DFC == 0)) {
 
     } else {
         func_0001AB14(D_00065DFC, arg0, arg1, arg2);
@@ -1538,8 +1538,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000013A0);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 271
-void func_000012DC(s32 arg0, void *arg1) {
-    if (!(((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80)) {
+void func_000012DC(s32 arg0, paf::PhEvent *arg1) {
+    if (!(((u32) arg1->unk8 >> 8) & 0x80)) {
         if (D_00065DE4 == 0) {
 
         } else {
@@ -1550,8 +1550,8 @@ void func_000012DC(s32 arg0, void *arg1) {
 #endif
 
 #if FW_VERSION == 100
-void func_000012DC(s32 arg0, void *arg1) {
-    if (!(((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80)) {
+void func_000012DC(s32 arg0, paf::PhEvent *arg1) {
+    if (!(((u32) arg1->unk8 >> 8) & 0x80)) {
         if (D_000496A4 == 0) {
 
         } else {

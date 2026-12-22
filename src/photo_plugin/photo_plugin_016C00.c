@@ -5,12 +5,11 @@
 
 #if FW_VERSION >= 260
 void func_00016C00(void) {
-    void *temp_v0;
-
-    temp_v0 = func_00012DE4();
+    PhotoVt *temp_v0;
+    temp_v0 = (PhotoVt *)(func_00012DE4());
     if (temp_v0 != NULL) {
-        ((M2C_UNK (*)(M2C_UNK))((PhotoVt *)(temp_v0))->fn10)(0xD);
-        ((M2C_UNK (*)(M2C_UNK))((PhotoVt *)(temp_v0))->fn00)(6);
+        ((M2C_UNK (*)(M2C_UNK))temp_v0->fn10)(0xD);
+        ((M2C_UNK (*)(M2C_UNK))temp_v0->fn00)(6);
     }
     func_00016ECC();
 }

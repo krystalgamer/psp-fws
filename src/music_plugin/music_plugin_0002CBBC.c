@@ -102,12 +102,13 @@ extern "C" s32 func_0002CECC(s32 arg0, s32 arg1) {
 }
 
 extern "C" s32 func_0002CF3C(s32 arg0) {
-    s32 p = ((MusicMainObj *)arg0)->unk0C;
+    MusicMainObj *obj = (MusicMainObj *)arg0;
+    s32 p = obj->unk0C;
     if (__builtin_expect(p != 0, 0)) {
         sce_paf_private_free((void *)p);
-        ((MusicMainObj *)arg0)->unk0C = 0;
-        ((MusicMainObj *)arg0)->unk10 = 0;
-        ((MusicMainObj *)arg0)->unk14 = 0;
+        obj->unk0C = 0;
+        obj->unk10 = 0;
+        obj->unk14 = 0;
     }
     return 0;
 }
@@ -123,24 +124,26 @@ u8 func_0002CF84(void *arg0, s32 arg1) {
 }
 
 s32 func_0002CFB4(void *arg0, s32 arg1) {
+    MusicMainObj *obj = (MusicMainObj *)arg0;
     s32 var_v1;
     void *temp_v0;
 
     var_v1 = 0;
-    if ((arg1 >= 0) && (((MusicMainObj *)arg0)->unk14 >= (arg1 + 2))) {
-        temp_v0 = ((MusicMainObj *)arg0)->unk0C + arg1;
+    if ((arg1 >= 0) && (obj->unk14 >= (arg1 + 2))) {
+        temp_v0 = obj->unk0C + arg1;
         var_v1 = (M2C_FIELD(temp_v0, u8 *, 0) << 8) | M2C_FIELD(temp_v0, u8 *, 1);
     }
     return var_v1;
 }
 
 s32 func_0002CFF0(void *arg0, s32 arg1) {
+    MusicMainObj *obj = (MusicMainObj *)arg0;
     s32 var_a2;
     void *temp_v1;
 
     var_a2 = 0;
-    if ((arg1 >= 0) && (((MusicMainObj *)arg0)->unk14 >= (arg1 + 4))) {
-        temp_v1 = ((MusicMainObj *)arg0)->unk0C + arg1;
+    if ((arg1 >= 0) && (obj->unk14 >= (arg1 + 4))) {
+        temp_v1 = obj->unk0C + arg1;
         var_a2 = (M2C_FIELD(temp_v1, u8 *, 0) << 0x18) | (M2C_FIELD(temp_v1, u8 *, 1) << 0x10) | (M2C_FIELD(temp_v1, u8 *, 2) << 8) | M2C_FIELD(temp_v1, u8 *, 3);
     }
     return var_a2;

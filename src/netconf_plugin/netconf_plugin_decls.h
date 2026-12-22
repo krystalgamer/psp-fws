@@ -1749,7 +1749,7 @@ s32 func_00000D84(void);
 s32 func_00000DE0(s32 arg0);
 s32 func_00000E28(s32, s32, s32);
 s32 func_00000E2C(s32 arg0);
-void func_00000E48(s32 arg0, void *arg1, s32 arg2);
+void func_00000E48(s32 arg0, NcVec *arg1, s32 arg2);
 s32 func_00000E90(NcVec *arg0);
 s32 func_00000EC8(void);
 s32 func_00000EE0(struct Unk_func_00000EE0_0 *arg0);
@@ -1763,7 +1763,7 @@ M2C_UNK func_00001088(...);
 #if FW_VERSION == 100
 s32 func_000010E8(s32 conf, s32 type);
 #endif
-void func_000011F0(s32 arg0, void *arg1, s32 arg2);
+void func_000011F0(s32 arg0, NcVec *arg1, s32 arg2);
 s32 func_00001238(NcVec *arg0);
 s32 func_0000128C(s32 arg0);
 s32 func_000012E8(void);
@@ -1778,7 +1778,7 @@ s32 func_000013A8(s32 conf, s32 type);
 #else
 M2C_UNK func_000013A8(M2C_UNK, M2C_UNK);
 #endif
-void func_000014D4(s32 arg0, void *arg1, s32 arg2);
+void func_000014D4(s32 arg0, NcVec *arg1, s32 arg2);
 s32 func_0000151C(NcVec *arg0);
 #if FW_VERSION == 100
 s32 func_000015CC(const char *s, void *info);

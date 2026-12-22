@@ -45,15 +45,13 @@ s32 MsvQueOwner_32F68::Post_00033114(s32 a1) {
     return r;
 }
 
-s32 func_00028784(void *arg0) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    func_000296D0(obj->unk94);
+s32 func_00028784(VideoStateObj *arg0) {
+    func_000296D0(arg0->unk94);
     return 0;
 }
 
-s32 func_000287A4(void *arg0, s32 arg1, s32 arg2) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    func_00029D80(obj->unk94, arg1, arg2);
+s32 func_000287A4(VideoStateObj *arg0, s32 arg1, s32 arg2) {
+    func_00029D80(arg0->unk94, arg1, arg2);
     return 0;
 }
 
@@ -72,7 +70,7 @@ s32 func_00028B6C(s32 arg0) {
     void *var_a0_2;
 
     temp_s0 = arg0 + 0x9C;
-    func_000250D4(arg0 + 0xAC);
+    func_000250D4((VideoStateObj *)(arg0 + 0xAC));
     var_a0 = M2C_FIELD(temp_s0, void **, 4);
     if (var_a0 != NULL) {
         do {
@@ -85,8 +83,8 @@ s32 func_00028B6C(s32 arg0) {
     }
     M2C_FIELD(temp_s0, void **, 4) = NULL;
     temp_s0_2 = arg0 + 0x23C;
-    func_000250F0((s32) (temp_s0 + 0x10));
-    func_000250D4(arg0 + 0x24C);
+    func_000250F0((VideoStateObj *)((s32) (temp_s0 + 0x10)));
+    func_000250D4((VideoStateObj *)(arg0 + 0x24C));
     var_a0_2 = M2C_FIELD(temp_s0_2, void **, 4);
     if (var_a0_2 != NULL) {
         do {
@@ -98,7 +96,7 @@ s32 func_00028B6C(s32 arg0) {
         } while (temp_v1_2 != NULL);
     }
     M2C_FIELD(temp_s0_2, void **, 4) = NULL;
-    func_000250F0((s32) (temp_s0_2 + 0x10));
+    func_000250F0((VideoStateObj *)((s32) (temp_s0_2 + 0x10)));
     return 0;
 }
 

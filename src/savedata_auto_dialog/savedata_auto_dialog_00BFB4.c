@@ -18,8 +18,8 @@ template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 #if FW_VERSION == 100
 void func_0000BFB4(void *self, void *p, void *q, s32 idx) {
     SuStateObj *obj = (SuStateObj *)p;
-    func_0000BD60(self, idx, 1);
-    if (func_0000BE2C(self) != 0) {
+    func_0000BD60((SuStateObj *)(self), idx, 1);
+    if (func_0000BE2C((SuStateObj *)(self)) != 0) {
         sce_paf_private_printf("ignore job.\n");
         return;
     }
@@ -30,7 +30,7 @@ void func_0000BFB4(void *self, void *p, void *q, s32 idx) {
         void *w;
         M2C_FIELD(self, void **, 4) = p;
         ((SuListItem *)(self))->entry = q;
-        func_0000BD58(self, 2);
+        func_0000BD58((SuStateObj *)(self), 2);
         w = (void *) obj->unk18;
         M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (void (*)()) func_0000C130, (s32) self, -1, -1, (s32 (*)(s32)) func_0000C1B0);
         func_0000AFC4(w, M2C_FIELD(self, s32 *, 0xC));
@@ -40,17 +40,17 @@ void func_0000BFB4(void *self, void *p, void *q, s32 idx) {
 
 s32 func_0000C088(void *self, s32 b, s32 x, s32 c) {
     s32 r;
-    func_0000BD58(self, 4);
+    func_0000BD58((SuStateObj *)(self), 4);
     s32 *t = M2C_FIELD(M2C_FIELD(self, void **, 4), s32 **, 0x24);
     M2C_FIELD(self, s32 *, 0x18) = 0;
     r = func_0001212C((const char *) x, 0, 0, t[6] * t[3], 1);
     if (r < 0) {
-        func_0000BD58(self, 0x10);
+        func_0000BD58((SuStateObj *)(self), 0x10);
         return -1;
     }
     sce_paf_private_printf("DIRSIZE : %d\n", r);
     M2C_FIELD(self, s32 *, 0x18) = r;
-    func_0000BD58(self, 8);
+    func_0000BD58((SuStateObj *)(self), 8);
     return 0;
 }
 
@@ -81,33 +81,33 @@ void func_0000C1B0(s32 arg0, SdPreviewLoader *arg1, s32 arg2, s32 arg3) {
     }
     func_0000B084(((SuPageCtx *)arg1->owner)->jobMgr, arg2, 3);
     if (((SuPageCtx *)(arg1->owner))->unk51 != 0) {
-        func_0000BD48(arg1);
+        func_0000BD48((SuStateObj *)(arg1));
         arg1->nextIndex = -1;
         return;
     }
     if (arg0 == 0) {
-        void *w = ((SuListPage *)(arg1->owner))->ctx;
+        paf::PhXmList *w = (paf::PhXmList *)(((SuListPage *)(arg1->owner))->ctx);
         s32 cur = arg1->curIndex;
-        s32 sel = ((paf::PhXmList *)w)->itemCount != 0 ? ((paf::PhXmList *)w)->curIndex : -1;
+        s32 sel = w->itemCount != 0 ? w->curIndex : -1;
         if (cur == sel) {
             if (arg1->nextIndex == -1) {
                 if (arg3 == 0) {
-                    func_0000BD58(arg1, 8);
+                    func_0000BD58((SuStateObj *)(arg1), 8);
                     return;
                 }
                 if (arg3 == -1) {
-                    func_0000BD48(arg1);
+                    func_0000BD48((SuStateObj *)(arg1));
                 }
             }
-            func_0000BD58(arg1, 0x10);
+            func_0000BD58((SuStateObj *)(arg1), 0x10);
             return;
         }
     }
     if (arg1->nextIndex == -1) {
-        func_0000BD48(arg1);
+        func_0000BD48((SuStateObj *)(arg1));
         return;
     }
-    func_0000BD58(arg1, 0x10);
+    func_0000BD58((SuStateObj *)(arg1), 0x10);
 }
 
 s32 func_0000C2A0(void *self, s32 unused) {
@@ -121,7 +121,7 @@ s32 func_0000C2A0(void *self, s32 unused) {
         M2C_FIELD(self, s32 *, 0x14) = -1;
     }
     ((SuListItem *)(self))->entry = func_00009C9C(M2C_FIELD(M2C_FIELD(self, void **, 4), SuTable10 **, 0x28), M2C_FIELD(self, s32 *, 0x10));
-    func_0000BD58(self, 2);
+    func_0000BD58((SuStateObj *)(self), 2);
     p = ((SuPageCtx *)((SdPreviewLoader *)self)->owner)->jobMgr;
     M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (void (*)()) func_0000C130, (s32) self, -1, -1, (s32 (*)(s32)) func_0000C1B0);
     func_0000AFC4(p, M2C_FIELD(self, s32 *, 0xC));
@@ -134,7 +134,7 @@ void func_0000C378(paf::PhWidget *arg0, s32 arg1, s32 arg2, SdPreviewLoader *arg
         arg0->KillTimerCB(0x65);
         return;
     }
-    if (func_0000AFB8(((SuPageCtx *)arg3->owner)->jobMgr) != 0) {
+    if (func_0000AFB8((SuStateObj *)(((SuPageCtx *)arg3->owner)->jobMgr)) != 0) {
         arg0->KillTimerCB(0x65);
         return;
     }
@@ -151,7 +151,7 @@ Class_0001FFD8::~Class_0001FFD8() {
 
     temp_s0 = ((char *)this + 4);
     func_0000E2CC(temp_s0);
-    func_0000E264(temp_s0);
+    func_0000E264((SuArrS *)(temp_s0));
 }
 
 extern "C" void func_0000E348(void *, void *);

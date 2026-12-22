@@ -223,16 +223,17 @@ u32 func_00002D4C(SceAtracCtx *arg0) {
 }
 
 s32 func_00002D84(s32 arg0) {
+    SceAtracCtx *obj = (SceAtracCtx *)arg0;
     s32 temp_v0;
     s32 var_s2;
     u32 temp_a3;
 
     var_s2 = func_00002E3C(arg0);
-    if (((SceAtracCtx *)arg0)->loopCount >= 0) {
-        temp_v0 = func_000020B4(arg0, (s32)((SceAtracCtx *)arg0)->loopEnd);
-        temp_a3 = (s32)((SceAtracCtx *)arg0)->decodePos + (s32)((SceAtracCtx *)arg0)->curSize;
+    if (obj->loopCount >= 0) {
+        temp_v0 = func_000020B4(arg0, (s32)obj->loopEnd);
+        temp_a3 = (s32)obj->decodePos + (s32)obj->curSize;
         if (temp_a3 >= (u32) (temp_v0 + 1)) {
-            var_s2 = ((s32) ((u32) ((temp_a3 - temp_v0) - 1) / (u32) ((temp_v0 - func_00002044(arg0, ((SceAtracCtx *)arg0)->loopStart)) + 1)) >= ((SceAtracCtx *)arg0)->loopCount) ? -3 : var_s2;
+            var_s2 = ((s32) ((u32) ((temp_a3 - temp_v0) - 1) / (u32) ((temp_v0 - func_00002044(arg0, obj->loopStart)) + 1)) >= obj->loopCount) ? -3 : var_s2;
         }
     }
     return var_s2;

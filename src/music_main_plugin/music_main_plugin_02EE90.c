@@ -4299,12 +4299,13 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_000308AC);
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00030A30);
 
 s32 func_00030AD0(s32 arg0, s32 arg1) {
+    MusicMainObj *obj = (MusicMainObj *)arg0;
     void **temp_v0;
     void **temp_v0_2;
 
-    temp_v0_2 = ((void **) ((paf::PhWidget *) (((MusicMainObj *)arg0)->unk08))->paf::PhWidget::FindChild((char const*) (&D_000919F4), 0));
+    temp_v0_2 = ((void **) ((paf::PhWidget *) (obj->unk08))->paf::PhWidget::FindChild((char const*) (&D_000919F4), 0));
     (*(MusicMainVt **)temp_v0_2)->fn70(temp_v0_2, 0x18, arg1);
-    temp_v0 = ((void **) ((paf::PhWidget *) (((MusicMainObj *)arg0)->unk08))->paf::PhWidget::FindChild((char const*) (&D_00091A14), 0));
+    temp_v0 = ((void **) ((paf::PhWidget *) (obj->unk08))->paf::PhWidget::FindChild((char const*) (&D_00091A14), 0));
     return (*(MusicMainVt **)temp_v0)->fn70(temp_v0, 0x18, arg1);
 }
 
@@ -5045,7 +5046,8 @@ Class_0009E098_b2::~Class_0009E098_b2() {
 
 #if FW_VERSION == 260
 void func_0003B770(Unk_vt_func_0001B924_arg0 **arg0) {
-    ((MusicMainObj *)arg0)->unk54 = (s32) (((MusicMainObj *)arg0)->unk54 & ~2);
+    MusicMainObj *obj = (MusicMainObj *)arg0;
+    obj->unk54 = (s32) (obj->unk54 & ~2);
     func_0001B924(arg0);
 }
 

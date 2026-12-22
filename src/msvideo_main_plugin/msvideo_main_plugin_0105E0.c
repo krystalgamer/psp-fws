@@ -1752,9 +1752,10 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_0105E0", func_0001F950);
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
 void func_0001F950(struct Unk_func_0001F950_0 *arg0) {
-    if (((MsVideoMainObj *)arg0)->unkD0 == 0) {
-        ((MsVideoMainObj *)arg0)->unkD0 = 1U;
-        ((MsVideoMainObj *)arg0)->unkD4 = 1;
+    MsVideoMainObj *obj = (MsVideoMainObj *)arg0;
+    if (obj->unkD0 == 0) {
+        obj->unkD0 = 1U;
+        obj->unkD4 = 1;
     }
 }
 #endif

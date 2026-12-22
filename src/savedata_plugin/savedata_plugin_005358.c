@@ -134,7 +134,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00021E48);
 extern "C" void func_000057D4(void *arg0) {
     s32 *p = (s32 *)arg0;
     s32 *q = p + 1;
-    if (q[1] != 0 && func_0000BC04((void *)p[0xD]) == 0) {
+    if (q[1] != 0 && func_0000BC04((SuStateObj *)((void *)p[0xD])) == 0) {
         u32 n = q[1] - 1; s32 t = *(s32 *)(p[1] + (n << 2));
         p[5] = t;
         ((void (*)(void *, s32)) func_00005AA8)(q, t);
@@ -266,7 +266,7 @@ extern "C" void func_00005AEC(s32 arg0, s32 n) {
 Class_00020CB8::Class_00020CB8(s32 owner, s32 arg2) : Class_000227B8(owner, arg2) {
     unk58 = 0;
     unk50 = 0;
-    func_00005DEC((s32) this, owner, arg2);
+    func_00005DEC((SuStateObj *)((s32) this), owner, arg2);
 }
 
 Class_00020CB8::~Class_00020CB8() {
@@ -280,8 +280,7 @@ Class_00020CB8::~Class_00020CB8() {
     }
 }
 
-void func_00005DEC(s32 arg0, s32 arg1, s32 arg2) {
-    SuStateObj *obj = (SuStateObj *)arg0;
+void func_00005DEC(SuStateObj *arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
     s32 temp_v0_2;
 
@@ -292,7 +291,7 @@ void func_00005DEC(s32 arg0, s32 arg1, s32 arg2) {
     temp_v0 = ((s32) operator new((unsigned int) (0x34)));
     func_00003D14(temp_v0, arg1);
 #endif
-    obj->unk58 = temp_v0;
+    arg0->unk58 = temp_v0;
     if (temp_v0 != 0) {
 #if FW_VERSION == 100
         temp_v0_2 = (s32) new Class_00022560(arg1);
@@ -300,7 +299,7 @@ void func_00005DEC(s32 arg0, s32 arg1, s32 arg2) {
         temp_v0_2 = ((s32) operator new((unsigned int) (0x20)));
         func_0000F44C(temp_v0_2, arg1);
 #endif
-        obj->unk50 = temp_v0_2;
+        arg0->unk50 = temp_v0_2;
     }
 }
 
@@ -317,16 +316,14 @@ extern "C" void func_00005E68(void *arg0, s32 arg1) {
         ((void (*)(void **))((SuVt *)(*temp_v0))->fn04)(temp_v0);
         M2C_FIELD(arg0, void ***, 0x58) = NULL;
     }
-    func_00005DEC((s32) arg0, M2C_FIELD(arg0, s32 *, 0x38), arg1);
+    func_00005DEC((SuStateObj *)((s32) arg0), M2C_FIELD(arg0, s32 *, 0x38), arg1);
     func_000126DC(arg0, arg1);
 }
 
-void func_00005EF8(s32 arg0) {
-    Class_00020CB8 *p = (Class_00020CB8 *) arg0;
-
-    if (p->unk58 != 0) {
-        delete p->unk58;
-        p->unk58 = 0;
+void func_00005EF8(Class_00020CB8 *arg0) {
+    if (arg0->unk58 != 0) {
+        delete arg0->unk58;
+        arg0->unk58 = 0;
     }
 }
 
@@ -384,18 +381,18 @@ extern "C" void func_0000E364(paf::PhWidget *w, paf::PhTimer *t, int id, void *o
 void func_000060B4(s32 a0, s32 a1, s32 a2, s32 a3) {
     paf::PhWidget *w = (paf::PhWidget *) a0;
     void *ctx = (void *) a3;
-    void *o = ((SuListPage *)(ctx))->ctx;
-    s32 idx = ((SuPageCtx *)o)->list->GetFocus();
+    SuPageCtx *o = (SuPageCtx *)(((SuListPage *)(ctx))->ctx);
+    s32 idx = o->list->GetFocus();
     if (M2C_FIELD(ctx, s32 *, 0x54) == idx) return;
     w->KillTimerCB(0xCC);
-    if (((SuPageCtx *)o)->unk51 != 0) return;
-    if (func_0000BC04(((SuPageCtx *)(o))->jobMgr) != 0) return;
+    if (o->unk51 != 0) return;
+    if (func_0000BC04((SuStateObj *)(o->jobMgr)) != 0) return;
     M2C_FIELD(ctx, s32 *, 0x54) = idx;
     func_000040D0(((SuPageCtx *)(ctx))->unk58);
-    func_0000328C(M2C_FIELD(ctx, Class_00022578 **, 0x58), (s32) func_0000A958(((SuPageCtx *)o)->table, idx), idx);
+    func_0000328C(M2C_FIELD(ctx, Class_00022578 **, 0x58), (s32) func_0000A958(o->table, idx), idx);
     float t = D_00021F98;
     w->SetInterval(0x78, t, func_000061EC, ctx);
-    func_0000CC00(M2C_FIELD(ctx, void **, 0x50), o, func_0000A958(((SuPageCtx *)o)->table, idx), idx);
+    func_0000CC00(M2C_FIELD(ctx, void **, 0x50), o, func_0000A958(o->table, idx), idx);
     w->SetInterval(0x65, t, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000CFC4, M2C_FIELD(ctx, void **, 0x50));
     w->SetInterval(0xCC, t, func_0000E364, o);
 }

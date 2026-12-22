@@ -2186,7 +2186,7 @@ void func_00004C20(struct Unk_func_00004C20_0 *arg0, M2C_UNK arg1);
 s32 func_00004C2C(s32, s32);
 void func_00004C8C(struct Unk_func_00004C8C_0 *arg0, s32 arg1);
 M2C_UNK func_00004CF8(void *);
-void func_00004D0C(void *arg0);
+void func_00004D0C(PremoObj *arg0);
 s32 func_00004D30(s32);
 void func_00004E04(s8 arg0);
 void func_00004E10(s32 arg0);

@@ -94,9 +94,9 @@ s32 func_00028D1C(void *arg0) {
     s32 temp_s1;
 
     temp_s1 = arg0 + 0x48;
-    func_0002C600(temp_s1);
+    func_0002C600((VideoStateObj *)(temp_s1));
     M2C_FIELD(arg0, s8 *, 0x50) = 0;
-    func_0002C61C(temp_s1);
+    func_0002C61C((VideoStateObj *)(temp_s1));
     return 0;
 }
 
@@ -105,9 +105,9 @@ s32 func_00028D1C(void *arg0) {
 extern "C" s32 func_00028D60(s32 a0, u8 a1);
 s32 func_00028D60(s32 a0, u8 a1) {
     s32 o = a0 + 0x48;
-    func_0002C600(o);
+    func_0002C600((VideoStateObj *)(o));
     *(u8 *)(a0 + 0x58) = a1;
-    func_0002C61C(o);
+    func_0002C61C((VideoStateObj *)(o));
     return 0;
 }
 #else

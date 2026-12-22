@@ -395,13 +395,14 @@ s32 func_00000FB8(struct Unk_func_00000FB8_0 *arg0) {
 
 #if FW_VERSION == 250
 s32 func_00000FB8(struct Unk_func_00000FB8_0 *arg0) {
+    SceAsfStream *obj = (SceAsfStream *)arg0;
     s32 var_v1;
     u32 temp_a4;
     u32 temp_v0;
 
     var_v1 = 0;
-    temp_a4 = ((SceAsfStream *)arg0)->pos;
-    temp_v0 = ((SceAsfStream *)arg0)->limit;
+    temp_a4 = obj->pos;
+    temp_v0 = obj->limit;
     if (temp_a4 < temp_v0) {
         var_v1 = func_000016F4((s32) arg0, temp_v0 - temp_a4);
     }
@@ -473,7 +474,8 @@ s32 func_00001728(struct Unk_func_00001728_0 *arg0) {
 
 #if FW_VERSION == 250
 s32 func_00001728(struct Unk_func_00001728_0 *arg0) {
-    return (u32) ((s32)((SceAsfStream *)arg0)->pos + ((SceAsfStream *)arg0)->step) >= (u32) ((SceAsfStream *)arg0)->limit;
+    SceAsfStream *obj = (SceAsfStream *)arg0;
+    return (u32) ((s32)obj->pos + obj->step) >= (u32) obj->limit;
 }
 #endif
 
@@ -489,7 +491,8 @@ s32 func_00001744(struct Unk_func_00001728_0 *arg0) {
 }
 #else
 s32 func_00001744(struct Unk_func_00001728_0 *arg0) {
-    return (u32) ((SceAsfStream *)arg0)->pos >= (u32) ((SceAsfStream *)arg0)->maxPos2;
+    SceAsfStream *obj = (SceAsfStream *)arg0;
+    return (u32) obj->pos >= (u32) obj->maxPos2;
 }
 #endif
 
@@ -499,7 +502,8 @@ s32 func_00001758(struct Unk_func_00001758_0 *arg0) {
 }
 #else
 s32 func_00001758(struct Unk_func_00001758_0 *arg0) {
-    return (u32) ((SceAsfStream *)arg0)->pos >= (u32) ((SceAsfStream *)arg0)->maxPos1;
+    SceAsfStream *obj = (SceAsfStream *)arg0;
+    return (u32) obj->pos >= (u32) obj->maxPos1;
 }
 #endif
 

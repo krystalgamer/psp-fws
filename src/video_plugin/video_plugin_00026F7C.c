@@ -146,9 +146,9 @@ s32 func_000271E8(void *arg0) {
     s32 temp_s1;
 
     temp_s1 = arg0 + 0x44;
-    func_0002C600(temp_s1);
+    func_0002C600((VideoStateObj *)(temp_s1));
     M2C_FIELD(arg0, s8 *, 0x4C) = 0;
-    func_0002C61C(temp_s1);
+    func_0002C61C((VideoStateObj *)(temp_s1));
     return 0;
 }
 
@@ -178,10 +178,9 @@ s32 VidQueOwner_14::Post_00027268(s32 a1) {
     return 0;
 }
 
-s32 func_000272A4(void *arg0, s32 arg1) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    obj->unk40 = arg1;
-    func_0002B9C0((s32) (arg0 + 0x38), arg1 + 0x40, (s32) arg0);
+s32 func_000272A4(VideoStateObj *arg0, s32 arg1) {
+    arg0->unk40 = arg1;
+    func_0002B9C0((s32) (((u8 *)arg0) + 0x38), arg1 + 0x40, (s32) arg0);
     return 0;
 }
 
@@ -257,7 +256,7 @@ extern "C" s32 func_000272D0(Obj26F90 *self_v, Node50_26F90 *req_v) {
     } else {
         item = 0;
     }
-    func_0002C61C((s32)&pool->lock);
+    func_0002C61C((VideoStateObj *)((s32)&pool->lock));
 
     item->f00 = req->f00;
     item->f04 = req->f04;

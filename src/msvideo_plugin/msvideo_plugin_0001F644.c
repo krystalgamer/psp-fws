@@ -270,7 +270,7 @@ s32 func_0001FC0C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void **temp_v0;
 
     temp_s4 = arg0 + (PAF_BASE_SIZE + 0x20);
-    func_000250D4(temp_s4);
+    func_000250D4((VideoStateObj *)(temp_s4));
     temp_s0 = func_00020B70(arg0, arg1, arg2, arg3);
     if (arg1 == 2) {
         if (temp_s0 == 0) {
@@ -280,17 +280,17 @@ s32 func_0001FC0C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             ((M2C_UNK (*)(void **, M2C_UNK, s32))((VideoPluginVt *)(*temp_a0))->fn14)(temp_a0, 1, M2C_FIELD(arg0, s32 *, (PAF_BASE_SIZE + 0xC4)));
         }
     }
-    func_000250F0(temp_s4);
+    func_000250F0((VideoStateObj *)(temp_s4));
     return temp_s0;
 }
 
 #if FW_VERSION == 100
-extern "C" void func_000250D4(s32);
-extern "C" void func_000250F0(s32);
+extern "C" void func_000250D4(VideoStateObj *);
+extern "C" void func_000250F0(VideoStateObj *);
 extern "C" s32 func_00021BA8(s32);
 extern "C" s32 func_0001FCD4(u8 *a0) {
     s32 p44;
-    func_000250D4((s32)(a0 + 0x58));
+    func_000250D4((VideoStateObj *)((s32)(a0 + 0x58)));
     s32 one = 1;
     s32 s = *(s32 *)(a0 + 0x60);
     if (s == one) goto L50;
@@ -308,7 +308,7 @@ L50:
             if (((volatile u8 *)a0)[0x80] != 0) a0[0x80] = 0;
         }
     }
-    func_000250F0((s32)(a0 + 0x58));
+    func_000250F0((VideoStateObj *)((s32)(a0 + 0x58)));
     return 0;
 }
 #else
@@ -425,8 +425,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_0001FEC4);
 
 extern "C" s32 func_0001FF88(s32 arg0) {
     s32 p = arg0 + 0x58;
-    func_000250D4(p);
-    func_000250F0(p);
+    func_000250D4((VideoStateObj *)(p));
+    func_000250F0((VideoStateObj *)(p));
     return 0;
 }
 
@@ -517,10 +517,10 @@ s32 func_0002011C(void *arg0, s32 *arg1) {
 extern "C" s32 func_00020134(s32 a0);
 s32 func_00020134(s32 a0) {
     s32 o = a0 + 0x58;
-    func_000250D4(o);
+    func_000250D4((VideoStateObj *)(o));
     *(u8 *)(a0 + 0x78) = 1;
     *(s32 *)(a0 + 0x7C) = 0;
-    func_000250F0(o);
+    func_000250F0((VideoStateObj *)(o));
     return 0;
 }
 #else
@@ -553,9 +553,8 @@ s32 func_00020AC8_v100(s32 arg0, s32 arg1) {
     return 0;
 }
 
-s32 func_00020AF4(void *arg0, s32 arg1) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    obj->unk4C = arg1;
+s32 func_00020AF4(VideoStateObj *arg0, s32 arg1) {
+    arg0->unk4C = arg1;
     return 0;
 }
 
@@ -574,15 +573,13 @@ s32 func_00020B2C(s32 arg0, s32 arg1) {
     return 0;
 }
 
-s32 func_00020B58(void *arg0, s32 arg1) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    obj->unk50 = arg1;
+s32 func_00020B58(VideoStateObj *arg0, s32 arg1) {
+    arg0->unk50 = arg1;
     return 0;
 }
 
-s32 func_00020B64(void *arg0, s32 arg1) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    obj->unk54 = arg1;
+s32 func_00020B64(VideoStateObj *arg0, s32 arg1) {
+    arg0->unk54 = arg1;
     return 0;
 }
 

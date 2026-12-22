@@ -414,16 +414,15 @@ INCLUDE_ASM("nonmatchings/hpremote", sceHprmUnregitserCallback);
 
 #if FW_VERSION < 310
 s32 sceHprmGetModel(s32 *a, s32 *b, s32 *c) {
-    void *base = &D_00002080;
-
-    if (((SceHpRemoteState *)base)->unk1E2 != 1)
+    SceHpRemoteState *base = (SceHpRemoteState *)(&D_00002080);
+    if (base->unk1E2 != 1)
         return 0x80000025;
     if (a != NULL)
-        *a = ((SceHpRemoteState *)base)->unk1AC;
+        *a = base->unk1AC;
     if (b != NULL)
-        *b = ((SceHpRemoteState *)base)->unk1B0;
+        *b = base->unk1B0;
     if (c != NULL)
-        *c = ((SceHpRemoteState *)base)->unk1B4;
+        *c = base->unk1B4;
     return 0;
 }
 #else
@@ -548,14 +547,13 @@ s32 module_start(void) {
 }
 
 s32 module_reboot_before(void) {
-    void *base;
-
+    SceHpRemoteState *base;
     sceKernelUnregisterSysEventHandler(&D_00002030);
-    base = &D_00002080;
-    sceKernelSetEventFlag(((SceHpRemoteState *)base)->evFlagId, 0x80000000);
-    sceKernelWaitThreadEnd(((SceHpRemoteState *)base)->thid, 0);
-    sceKernelDeleteThread(((SceHpRemoteState *)base)->thid);
-    sceKernelDeleteEventFlag(((SceHpRemoteState *)base)->evFlagId);
+    base = (SceHpRemoteState *)(&D_00002080);
+    sceKernelSetEventFlag(base->evFlagId, 0x80000000);
+    sceKernelWaitThreadEnd(base->thid, 0);
+    sceKernelDeleteThread(base->thid);
+    sceKernelDeleteEventFlag(base->evFlagId);
     sceKernelReleaseSubIntrHandler(0x1E, 0x18);
     sceKernelReleaseIntrHandler(0x24);
     sceSysconSetHPConnectCallback(0, 0);
@@ -564,14 +562,13 @@ s32 module_reboot_before(void) {
 }
 
 s32 sceHprmEnd(void) {
-    void *base;
-
+    SceHpRemoteState *base;
     sceKernelUnregisterSysEventHandler(&D_00002030);
-    base = &D_00002080;
-    sceKernelSetEventFlag(((SceHpRemoteState *)base)->evFlagId, 0x80000000);
-    sceKernelWaitThreadEnd(((SceHpRemoteState *)base)->thid, 0);
-    sceKernelDeleteThread(((SceHpRemoteState *)base)->thid);
-    sceKernelDeleteEventFlag(((SceHpRemoteState *)base)->evFlagId);
+    base = (SceHpRemoteState *)(&D_00002080);
+    sceKernelSetEventFlag(base->evFlagId, 0x80000000);
+    sceKernelWaitThreadEnd(base->thid, 0);
+    sceKernelDeleteThread(base->thid);
+    sceKernelDeleteEventFlag(base->evFlagId);
     sceKernelReleaseSubIntrHandler(0x1E, 0x18);
     sceKernelReleaseIntrHandler(0x24);
     sceSysconSetHPConnectCallback(0, 0);
@@ -806,13 +803,12 @@ s32 func_0000134C(s32 arg0) {
 
 #if FW_VERSION < 330
 void func_000013AC(s32 v) {
-    void *base = &D_00002080;
-
-    ((SceHpRemoteState *)base)->unk1A7 = v;
+    SceHpRemoteState *base = (SceHpRemoteState *)(&D_00002080);
+    base->unk1A7 = v;
     if (v != 0)
-        sceKernelSetEventFlag(((SceHpRemoteState *)base)->evFlagId, 4);
+        sceKernelSetEventFlag(base->evFlagId, 4);
     else
-        sceKernelClearEventFlag(((SceHpRemoteState *)base)->evFlagId, ~4);
+        sceKernelClearEventFlag(base->evFlagId, ~4);
 }
 #endif
 

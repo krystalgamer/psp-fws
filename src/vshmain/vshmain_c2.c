@@ -1561,13 +1561,14 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DB34);
 #endif
 
 void func_0000DC08(void *arg0) {
-    ((VshMainObj *)arg0)->unk11E = 0;
-    ((VshMainObj *)arg0)->unk74 = 0;
-    ((VshMainObj *)arg0)->unk78 = 0;
-    ((VshMainObj *)arg0)->unk7C = 0;
-    ((VshMainObj *)arg0)->unk80 = 0;
-    ((VshMainObj *)arg0)->unk84 = 0;
-    ((VshMainObj *)arg0)->unk88 = 0;
+    VshMainObj *obj = (VshMainObj *)arg0;
+    obj->unk11E = 0;
+    obj->unk74 = 0;
+    obj->unk78 = 0;
+    obj->unk7C = 0;
+    obj->unk80 = 0;
+    obj->unk84 = 0;
+    obj->unk88 = 0;
 }
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DC28);
@@ -1606,13 +1607,14 @@ void func_0000DCC0(Unk_D_0003089C *m) {
 }
 
 void func_0000DD94(void *arg0) {
+    VshMainVer150_C0 *obj = (VshMainVer150_C0 *)arg0;
     s32 temp_s0;
 
-    temp_s0 = ((VshMainVer150_C0 *)arg0)->unkC0;
+    temp_s0 = obj->unkC0;
     if (temp_s0 != 0) {
         func_0001C8D4(temp_s0);
         operator delete((void *) (temp_s0));
-        ((VshMainVer150_C0 *)arg0)->unkC0 = 0;
+        obj->unkC0 = 0;
     }
 }
 
@@ -1806,17 +1808,18 @@ void func_0000E30C(VshMainObj *arg0, s32 arg1) {
 }
 
 void func_0001C6D8(void *arg0, s32 arg1) {
-    ((VshMainObj *)arg0)->unk00 = -1;
-    ((VshMainObj *)arg0)->unk14 = arg1;
+    VshMainObj *obj = (VshMainObj *)arg0;
+    obj->unk00 = -1;
+    obj->unk14 = arg1;
     func_0000F360(arg0 + 0x18, 0);
     func_0000F360(arg0 + 0x1C, 0);
     func_0000F360(arg0 + 0x20, 0);
     func_0000EFE0(arg0 + 0x24, 0);
     func_0000F000(arg0 + 0x28, 0);
     func_0001CA20((s32) arg0);
-    ((VshMainObj *)arg0)->unk04 = sce_paf_private_memalign(0x10, 0x7F800);
-    ((VshMainObj *)arg0)->unk08 = sce_paf_private_memalign(0x10, 0x38400);
-    ((VshMainObj *)arg0)->unk0C = sce_paf_private_memalign(0x10, 0xB400);
+    obj->unk04 = sce_paf_private_memalign(0x10, 0x7F800);
+    obj->unk08 = sce_paf_private_memalign(0x10, 0x38400);
+    obj->unk0C = sce_paf_private_memalign(0x10, 0xB400);
 }
 
 #if FW_VERSION == 100

@@ -55,15 +55,14 @@ void VStrArray::PushBack(const VStr &s) {
     this->count++;
 }
 
-void func_00016058(void *arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
+void func_00016058(SuStateObj *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    ((SuMem_00000464 *) ((obj->unk00 + (obj->unk04 * 0xC)) - 0xC))->~SuMem_00000464();
-    temp_v1 = obj->unk04 - 1;
-    temp_v0 = obj->unk08;
-    obj->unk04 = temp_v1;
+    ((SuMem_00000464 *) ((arg0->unk00 + (arg0->unk04 * 0xC)) - 0xC))->~SuMem_00000464();
+    temp_v1 = arg0->unk04 - 1;
+    temp_v0 = arg0->unk08;
+    arg0->unk04 = temp_v1;
     if (temp_v1 >= (temp_v0 - 0x14)) {
 
     } else {
@@ -100,6 +99,6 @@ void VStrArray::Reserve(s32 n) {
 }
 
 Class_000202C8_2::~Class_000202C8_2() {
-    func_00010078((s32) ((u8 *) this + 0x20));
+    func_00010078((SuArrM *)((s32) ((u8 *) this + 0x20)));
 }
 #endif

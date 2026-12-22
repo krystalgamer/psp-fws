@@ -15,9 +15,8 @@ template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef();
 template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 
 #if FW_VERSION == 100
-s32 func_000101F8(void *arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
-    ((paf::View *) (obj->unk04))->paf::View::PageCloseAll();
+s32 func_000101F8(SuStateObj *arg0) {
+    ((paf::View *) (arg0->unk04))->paf::View::PageCloseAll();
     return 0;
 }
 
@@ -78,7 +77,7 @@ void func_00010304(SuStateObj *arg0) {
         ((paf::View *) (arg0->unk04))->paf::View::PageCloseAll();
         arg0->unk1C = 0;
     }
-    func_000104D4((s32) temp_s1);
+    func_000104D4((SuArrM *)((s32) temp_s1));
 }
 
 void func_00010354(SuStateObj *arg0, s32 arg1, s32 arg2) {

@@ -695,16 +695,17 @@ SceWlanMac *func_00007F30(SceWlanSoftc *sc) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_0000806C(void *arg0) {
+    SceWlanMac *obj = (SceWlanMac *)arg0;
     void *temp_s1;
 
-    temp_s1 = ((SceWlanMac *)arg0)->sc;
+    temp_s1 = obj->sc;
     if (arg0 != NULL) {
-        sceKernelDeleteEventFlag(((SceWlanMac *)arg0)->bus.evf);
-        sceKernelDeleteSema(((SceWlanMac *)arg0)->bus.sema);
-        sceKernelDeleteEventFlag(((SceWlanMac *)arg0)->evfB8);
-        sceKernelDeleteMbx(((SceWlanMac *)arg0)->mbx);
-        func_000067B8(((SceWlanMac *)arg0)->sc, ((SceWlanMac *)arg0)->txBuf);
-        func_000067B8(((SceWlanMac *)arg0)->sc, ((SceWlanMac *)arg0)->rxBuf);
+        sceKernelDeleteEventFlag(obj->bus.evf);
+        sceKernelDeleteSema(obj->bus.sema);
+        sceKernelDeleteEventFlag(obj->evfB8);
+        sceKernelDeleteMbx(obj->mbx);
+        func_000067B8(obj->sc, obj->txBuf);
+        func_000067B8(obj->sc, obj->rxBuf);
         func_000067B8(temp_s1, arg0);
     }
 }
@@ -712,16 +713,17 @@ void func_0000806C(void *arg0) {
 
 #if FW_VERSION < 150
 void func_0000806C(void *arg0) {
+    SceWlanMac *obj = (SceWlanMac *)arg0;
     void *temp_s1;
 
-    temp_s1 = ((SceWlanMac *)arg0)->sc;
+    temp_s1 = obj->sc;
     if (arg0 != NULL) {
-        sceKernelDeleteEventFlag(((SceWlanMac *)arg0)->bus.evf);
-        sceKernelDeleteSema(((SceWlanMac *)arg0)->bus.sema);
-        sceKernelDeleteEventFlag(((SceWlanMac *)arg0)->evfB8);
-        sceKernelDeleteMbx(((SceWlanMac *)arg0)->mbx);
-        func_000067B8(((SceWlanMac *)arg0)->sc, ((SceWlanMac *)arg0)->txBuf);
-        func_000067B8(((SceWlanMac *)arg0)->sc, ((SceWlanMac *)arg0)->rxBuf);
+        sceKernelDeleteEventFlag(obj->bus.evf);
+        sceKernelDeleteSema(obj->bus.sema);
+        sceKernelDeleteEventFlag(obj->evfB8);
+        sceKernelDeleteMbx(obj->mbx);
+        func_000067B8(obj->sc, obj->txBuf);
+        func_000067B8(obj->sc, obj->rxBuf);
         func_000067B8(temp_s1, arg0);
     }
 }
@@ -792,18 +794,18 @@ void func_000083DC(void) {
 }
 
 void func_00008424(void *arg0) {
+    SceWlanMac *obj = (SceWlanMac *)arg0;
     s32 *temp_a3;
     s32 *temp_t6;
-    void *temp_t9;
-
-    temp_t9 = arg0 + 0xC;
-    temp_t6 = (s32 *)((SceWlanBus *)temp_t9)->reg;
-    temp_a3 = (s32 *)((SceWlanBus *)temp_t9)->reg1C;
+    SceWlanBus *temp_t9;
+    temp_t9 = (SceWlanBus *)(arg0 + 0xC);
+    temp_t6 = (s32 *)temp_t9->reg;
+    temp_a3 = (s32 *)temp_t9->reg1C;
     *temp_t6 |= 0x2020;
     *temp_a3 |= 0x10000;
-    ((SceWlanMac *)arg0)->flags |= 4;
+    obj->flags |= 4;
     *temp_a3 |= 0x20;
-    ((SceWlanMac *)arg0)->flags |= 8;
+    obj->flags |= 8;
     *temp_a3 |= 0x400;
 }
 

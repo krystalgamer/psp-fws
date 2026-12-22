@@ -32,16 +32,15 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C5D0", func_0000C5D0);
 
 Class_0001FFC8::Class_0001FFC8(s32 arg1) {
     this->unk4 = arg1;
-    func_0000C6AC((s32) this);
+    func_0000C6AC((SuStateObj *)((s32) this));
 }
 
 Class_0001FFC8::~Class_0001FFC8() {
 }
 
-s32 func_0000C6AC(s32 arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
-    obj->unk08 = -1;
-    obj->unk0C = 0;
+s32 func_0000C6AC(SuStateObj *arg0) {
+    arg0->unk08 = -1;
+    arg0->unk0C = 0;
     return -1;
 }
 #endif

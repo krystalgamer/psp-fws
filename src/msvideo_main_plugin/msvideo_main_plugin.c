@@ -836,7 +836,7 @@ void func_00002FB0(void) {
     if (D_000B5FE8 == 0) {
 
     } else {
-        func_0002CC5C((void *) D_000B5FE8);
+        func_0002CC5C((MsVideoMainFlags *) D_000B5FE8);
     }
 }
 

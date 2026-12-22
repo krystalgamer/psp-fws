@@ -248,7 +248,7 @@ void func_000092D8(NcWidget *arg0) {
     func_00002C90(0);
     temp_a0 = func_00008A58();
     D_00013160 = (s32)arg0->sub1D0;
-    func_00000E48(temp_a0, &D_00013160, (s32) &func_00009280);
+    func_00000E48(temp_a0, (NcVec *)(&D_00013160), (s32) &func_00009280);
 }
 
 void func_00009334(void)
@@ -301,6 +301,6 @@ void func_00009428(NcWidget *arg0) {
     func_00000490();
     vsh::BusyIcon_Inc();
     D_00013174 = (s32)arg0->sub1D0;
-    func_000014D4(func_000093F4(), &D_00013174, (s32) &func_00009490);
+    func_000014D4(func_000093F4(), (NcVec *)(&D_00013174), (s32) &func_00009490);
 }
 #endif

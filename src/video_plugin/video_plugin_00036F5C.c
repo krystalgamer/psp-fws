@@ -277,7 +277,7 @@ s32 func_00037524(void *arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void **temp_v0;
 
     temp_s4 = arg0 + 0x58;
-    func_0002C600(temp_s4);
+    func_0002C600((VideoStateObj *)(temp_s4));
     temp_s0 = func_00038488(arg0, arg1, arg2, arg3);
     if (arg1 == 2) {
         if (temp_s0 == 0) {
@@ -287,7 +287,7 @@ s32 func_00037524(void *arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3) {
             ((M2C_UNK (*)(void **, M2C_UNK, s32))((VideoPluginVt *)(*(void **)(temp_a0)))->fn14)(temp_a0, 1, M2C_FIELD(arg0, s32 *, 0xFC));
         }
     }
-    func_0002C61C(temp_s4);
+    func_0002C61C((VideoStateObj *)(temp_s4));
     return temp_s0;
 }
 
@@ -295,7 +295,7 @@ s32 func_00037524(void *arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3) {
 extern "C" s32 func_000363C8(s32);
 extern "C" s32 func_000375EC(u8 *a0) {
     s32 p44;
-    func_0002C600((s32)(a0 + 0x58));
+    func_0002C600((VideoStateObj *)((s32)(a0 + 0x58)));
     s32 one = 1;
     s32 s = *(s32 *)(a0 + 0x60);
     if (s == one) goto L50;
@@ -313,7 +313,7 @@ L50:
             if (((volatile u8 *)a0)[0x80] != 0) a0[0x80] = 0;
         }
     }
-    func_0002C61C((s32)(a0 + 0x58));
+    func_0002C61C((VideoStateObj *)((s32)(a0 + 0x58)));
     return 0;
 }
 #else
@@ -410,8 +410,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_000377DC);
 
 extern "C" s32 func_000378A0(s32 arg0) {
     s32 p = arg0 + 0x58;
-    func_0002C600(p);
-    func_0002C61C(p);
+    func_0002C600((VideoStateObj *)(p));
+    func_0002C61C((VideoStateObj *)(p));
     return 0;
 }
 
@@ -510,9 +510,8 @@ s32 func_000383E0(s32 arg0, s32 arg1) {
     return 0;
 }
 
-s32 func_0003840C(void *arg0, s32 arg1) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    obj->unk4C = arg1;
+s32 func_0003840C(VideoStateObj *arg0, s32 arg1) {
+    arg0->unk4C = arg1;
     return 0;
 }
 
@@ -532,15 +531,13 @@ s32 func_00038444(s32 arg0, s32 arg1) {
     return 0;
 }
 
-s32 func_00038470(void *arg0, s32 arg1) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    obj->unk50 = arg1;
+s32 func_00038470(VideoStateObj *arg0, s32 arg1) {
+    arg0->unk50 = arg1;
     return 0;
 }
 
-s32 func_0003847C(void *arg0, s32 arg1) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    obj->unk54 = arg1;
+s32 func_0003847C(VideoStateObj *arg0, s32 arg1) {
+    arg0->unk54 = arg1;
     return 0;
 }
 

@@ -38,15 +38,14 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00010924);
 #endif
 
 #if FW_VERSION == 100
-s32 func_0000F758(void *arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
+s32 func_0000F758(SuStateObj *arg0) {
     s32 r;
-    if (obj->unk08 == 0) {
+    if (arg0->unk08 == 0) {
         return -1;
     }
-    r = func_000142E8(obj->unk04);
+    r = func_000142E8(arg0->unk04);
     if (r != 0) {
-        sce_paf_private_printf("remove dir (%s, 0x%x\n)", obj->unk04, r);
+        sce_paf_private_printf("remove dir (%s, 0x%x\n)", arg0->unk04, r);
         return r;
     }
     return 0;
@@ -78,9 +77,8 @@ s32 func_0000F7C0(const char *src, s32 flag, u16 *dst, u32 max)
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000F7C0);
 #endif
 
-void func_0000F844(void *arg0, s32 arg1) {
-    SuStateObj *obj = (SuStateObj *)arg0;
-    obj->unk10 = arg1;
+void func_0000F844(SuStateObj *arg0, s32 arg1) {
+    arg0->unk10 = arg1;
 }
 #endif
 
@@ -195,9 +193,8 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00011ED4);
 #endif
 
 #if FW_VERSION < 282
-void func_0000FB5C(void *arg0, s32 arg1) {
-    SuStateObj *obj = (SuStateObj *)arg0;
-    obj->unk1C = arg1;
+void func_0000FB5C(SuStateObj *arg0, s32 arg1) {
+    arg0->unk1C = arg1;
 }
 #endif
 
@@ -241,7 +238,7 @@ extern "C" s32 func_00012170(SdPreviewLoader *self, SuTable10 * t) {
     func_0001186C(M2C_FIELD(self, s32 *, 0x1C));
     name = (VStr *) (M2C_FIELD(self, u8 **, 0x1C) + 4);
     name->Assign((const char *) func_0000A958(t, self->curIndex));
-    func_0000C9A4(self, 2);
+    func_0000C9A4((SuStateObj *)(self), 2);
     w = (void *) (s32)((SuPageCtx *)self->owner)->jobMgr;
     self->jobId = Job_Start(0, (M2C_UNK *) func_0000FC20, self, -1, -1, (M2C_UNK *) func_0000FCFC);
     func_0000E500(w, self->jobId);
@@ -271,7 +268,7 @@ s32 func_0000FC20(void *o, s32 job) {
     if (Job_isCanceled(job) != 0) {
         return -2;
     }
-    func_0000C9A4(self, 4);
+    func_0000C9A4((SuStateObj *)(self), 4);
     if (self->unk1C == 0) {
         return -1;
     }
@@ -286,7 +283,7 @@ s32 func_0000FC20(void *o, s32 job) {
     if (func_0000D894(M2C_FIELD(self, void **, 4), &self->tex, ((SuJobWnd *) self->unk1C)->unkA20, ((SuJobWnd *) self->unk1C)->unkA28) == 0) {
         func_00005A64(&self->tex, 0);
     }
-    func_0000F644(self->unk1C);
+    func_0000F644((SdSaveParam *)(self->unk1C));
     return 0;
 }
 #else
@@ -296,27 +293,27 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000FC20);
 #if FW_VERSION == 100
 extern "C" void func_0000FCFC(s32 a0, s32 a1, s32 a2, s32 a3) {
     void *self = (void *)a1;
-    void *w;
+    paf::PhXmList *w;
     s32 lo, hi, idx;
     void (*cb)(void *, void *);
     func_0000E554(((SuPageCtx *)((SdPreviewLoader *)self)->owner)->jobMgr, a2, 3);
     if (M2C_FIELD(self, s32 *, 0x14) != -1) goto bad;
     if (a0 != 0) goto bad;
     if (a3 == 0) {
-        func_0000C9A4(self, 8);
+        func_0000C9A4((SuStateObj *)(self), 8);
     } else if (a3 == -2) {
         goto bad;
     } else {
-        func_0000C9A4(self, 0x10);
+        func_0000C9A4((SuStateObj *)(self), 0x10);
     }
     if (((void (*)(void *, void *))((SuVt *)(self))->fn28) == 0) return;
     cb = ((void (*)(void *, void *))((SuVt *)(self))->fn28);
-    w = ((SuListPage *)(M2C_FIELD(self, void **, 4)))->ctx;
+    w = (paf::PhXmList *)(((SuListPage *)(M2C_FIELD(self, void **, 4)))->ctx);
     idx = M2C_FIELD(self, s32 *, 0x10);
-    hi = ((paf::PhXmList *)w)->curIndex;
-    lo = ((paf::PhXmList *)w)->unk338;
+    hi = w->curIndex;
+    lo = w->unk338;
     if (idx < hi - lo) return;
-    if (hi + (((paf::PhXmList *)w)->unk334 - lo) - 1 < idx) return;
+    if (hi + (w->unk334 - lo) - 1 < idx) return;
     cb(M2C_FIELD(self, void **, 4), self);
     return;
 bad:
@@ -340,7 +337,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012C54_v260);
 extern "C" void func_0000E554(void *, s32, s32);
 s32 func_0000FDE4(SdPreviewLoader *o) {
     s32 k = o->nextIndex;
-    void *p;
+    SuPageCtx *p;
     void *q;
     s32 r;
     if (k == -1 && o->state != 1) {
@@ -351,12 +348,12 @@ s32 func_0000FDE4(SdPreviewLoader *o) {
         o->nextIndex = -1;
     }
     func_0001186C((s32)o->item);
-    p = o->owner;
+    p = (SuPageCtx *)(o->owner);
     q = (u8 *) (void *)o->item + 4;
-    ((VStr *) q)->Assign((const char *) func_0000A958(((SuPageCtx *)p)->table, o->curIndex));
-    func_0000C9A4(o, 2);
-    p = o->owner;
-    r = (s32)((SuPageCtx *)p)->jobMgr;
+    ((VStr *) q)->Assign((const char *) func_0000A958(p->table, o->curIndex));
+    func_0000C9A4((SuStateObj *)(o), 2);
+    p = (SuPageCtx *)(o->owner);
+    r = (s32)p->jobMgr;
     o->jobId = Job_Start(0, (M2C_UNK *) func_0000FC20, o, -1, -1, (M2C_UNK *) func_0000FCFC);
     func_0000E500((void *) r, o->jobId);
     func_0000E554(((SuPageCtx *)o->owner)->jobMgr, o->jobId, 3);

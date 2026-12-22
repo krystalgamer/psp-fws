@@ -11,7 +11,7 @@ struct O3FDD8 { s32 f0; s32 f4; s32 f8; s32 fC; };
 
 extern "C" void func_0003FDD8(O3FDD8 *o, s32 b) {
     func_0003F09C((s32)&D_000657B8, (s32)o, b);
-    if (o->fC != 0) func_00059450((void *)o->fC, (s32)(o->f0 - 0xC), b);
+    if (o->fC != 0) func_00059450((void *)o->fC, (s32)(o->f0 - 0xC), (VideoStateObj *)(b));
 }
 
 struct Atom5024C {
@@ -28,10 +28,10 @@ extern "C" void func_000503E4(s32, s32, s32, s32);
 
 extern "C" void func_0005024C(Atom5024C *atom, s32 writer) {
     func_00059318(atom->size, writer);
-    func_00059318(atom->fourcc, writer);
-    func_00059450(&atom->version, 1, writer);
-    func_00059450(atom->flags, 3, writer);
-    func_00059318(atom->entryCount, writer);
+    func_00059318(atom->fourcc, (VideoStateObj *)(writer));
+    func_00059450(&atom->version, 1, (VideoStateObj *)(writer));
+    func_00059450(atom->flags, 3, (VideoStateObj *)(writer));
+    func_00059318(atom->entryCount, (VideoStateObj *)(writer));
     if (atom->table != 0) {
         if ((atom->fourcc == 0x73747473) | (atom->fourcc == 0x63747473)) {
             func_000503E4((s32)atom->table, 2, atom->entryCount, writer);
@@ -75,7 +75,7 @@ extern "C" void func_000503E4(s32 chunk_, s32 cols_, s32 total_, s32 writer_) {
     do {
         for (u32 i = 0; i < chunk->count; i++) {
             for (u32 j = 0; j < cols; j++) {
-                func_00059318(chunk->data[i * cols + j], (s32)writer);
+                func_00059318(chunk->data[i * cols + j], (VideoStateObj *)((s32)writer));
             }
             done++;
             if (total == done) return;
@@ -102,7 +102,7 @@ extern "C" s32 func_0004008C(s32 atom_, s32 writer_) {
     u32 *p = atom->entries;
     func_0003F09C((s32)&D_000657D8, (s32)atom, (s32)writer);
     for (u32 i = 0; i < (atom->size - 0x10) >> 2; i++) {
-        func_00059318(*p++, (s32)writer);
+        func_00059318(*p++, (VideoStateObj *)((s32)writer));
     }
     if (writer->err != 0) return 0x5001;
     return 0;

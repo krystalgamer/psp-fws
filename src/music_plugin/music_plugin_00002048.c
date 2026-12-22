@@ -1027,18 +1027,19 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000047AC);
 #endif
 
 extern "C" void func_00004B6C(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
+    MusicMainObj *obj = (MusicMainObj *)arg1;
     s32 a;
     u16 t = M2C_FIELD(arg1, u16 *, 4);
     switch (t) {
     case 0x401:
-        if (((MusicMainObj *)arg1)->unk0C == 0 && D_000613D4 == 0) {
+        if (obj->unk0C == 0 && D_000613D4 == 0) {
             a = 2;
             D_000613D4 = 1;
             goto call;
         }
         break;
     case 0x400:
-        if (((MusicMainObj *)arg1)->unk0C == 0 && D_000613D5 == 0) {
+        if (obj->unk0C == 0 && D_000613D5 == 0) {
             func_0001E368(func_0001E318());
             a = 1;
             D_000613D5 = a;
@@ -1255,7 +1256,8 @@ extern "C" void func_00005824(paf::PhWidget * arg0, MusicMainObj *arg1) {
 }
 
 extern "C" void func_00005894(paf::PhWidget *arg0, paf::PhTimer *arg1, int arg2, void *arg3) {
-    if (((((MusicMainObj *)arg3)->unk04 ^ 1) == 0) && ((MusicMainObj *)arg3)->unk58 == 5) {
+    MusicMainObj *obj = (MusicMainObj *)arg3;
+    if (((obj->unk04 ^ 1) == 0) && obj->unk58 == 5) {
         func_0000BC90(arg3);
     }
 }

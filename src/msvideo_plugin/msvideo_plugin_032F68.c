@@ -118,7 +118,7 @@ s32 func_0002B054(s32 arg0) {
     void *var_a0_2;
 
     temp_s0 = arg0 + 0xA0;
-    func_000250D4(arg0 + 0xB0);
+    func_000250D4((VideoStateObj *)(arg0 + 0xB0));
     var_a0 = M2C_FIELD(temp_s0, void **, 4);
     if (var_a0 != NULL) {
         do {
@@ -131,8 +131,8 @@ s32 func_0002B054(s32 arg0) {
     }
     M2C_FIELD(temp_s0, void **, 4) = NULL;
     temp_s0_2 = arg0 + 0x240;
-    func_000250F0((s32) (temp_s0 + 0x10));
-    func_000250D4(arg0 + 0x250);
+    func_000250F0((VideoStateObj *)((s32) (temp_s0 + 0x10)));
+    func_000250D4((VideoStateObj *)(arg0 + 0x250));
     var_a0_2 = M2C_FIELD(temp_s0_2, void **, 4);
     if (var_a0_2 != NULL) {
         do {
@@ -144,7 +144,7 @@ s32 func_0002B054(s32 arg0) {
         } while (temp_v1_2 != NULL);
     }
     M2C_FIELD(temp_s0_2, void **, 4) = NULL;
-    func_000250F0((s32) (temp_s0_2 + 0x10));
+    func_000250F0((VideoStateObj *)((s32) (temp_s0_2 + 0x10)));
     return 0;
 }
 
@@ -160,9 +160,8 @@ s32 func_0002B7E4(VideoStateObj *arg0) {
     return 0;
 }
 
-s32 func_0002B804(void *arg0, s32 arg1, s32 arg2) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    func_0002CFE4(obj->unk98, arg1, arg2);
+s32 func_0002B804(VideoStateObj *arg0, s32 arg1, s32 arg2) {
+    func_0002CFE4(arg0->unk98, arg1, arg2);
     return 0;
 }
 
@@ -181,7 +180,7 @@ s32 func_0002BBCC(s32 arg0) {
     void *var_a0_2;
 
     temp_s0 = arg0 + 0xA0;
-    func_000250D4(arg0 + 0xB0);
+    func_000250D4((VideoStateObj *)(arg0 + 0xB0));
     var_a0 = M2C_FIELD(temp_s0, void **, 4);
     if (var_a0 != NULL) {
         do {
@@ -194,8 +193,8 @@ s32 func_0002BBCC(s32 arg0) {
     }
     M2C_FIELD(temp_s0, void **, 4) = NULL;
     temp_s0_2 = arg0 + 0x240;
-    func_000250F0((s32) (temp_s0 + 0x10));
-    func_000250D4(arg0 + 0x250);
+    func_000250F0((VideoStateObj *)((s32) (temp_s0 + 0x10)));
+    func_000250D4((VideoStateObj *)(arg0 + 0x250));
     var_a0_2 = M2C_FIELD(temp_s0_2, void **, 4);
     if (var_a0_2 != NULL) {
         do {
@@ -207,7 +206,7 @@ s32 func_0002BBCC(s32 arg0) {
         } while (temp_v1_2 != NULL);
     }
     M2C_FIELD(temp_s0_2, void **, 4) = NULL;
-    func_000250F0((s32) (temp_s0_2 + 0x10));
+    func_000250F0((VideoStateObj *)((s32) (temp_s0_2 + 0x10)));
     return 0;
 }
 
@@ -218,9 +217,8 @@ s32 func_0002BC78(VideoStateObj *arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_00028784(void *arg0) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    func_000309A8(obj->unk94);
+s32 func_00028784(VideoStateObj *arg0) {
+    func_000309A8(arg0->unk94);
     return 0;
 }
 

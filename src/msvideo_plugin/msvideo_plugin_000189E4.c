@@ -14,11 +14,10 @@ template <> void paf::SurfaceRCPtr<Rc_000202B8>::AddRef();
 template <> paf::SurfaceRCPtr<Rc_000202B8>::SurfaceRCPtr(Rc_000202B8 *p);
 
 #if FW_VERSION == 100
-void func_000189E4(void *arg0) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
+void func_000189E4(VideoStateObj *arg0) {
     s32 temp_v0;
 
-    temp_v0 = obj->unk08;
+    temp_v0 = arg0->unk08;
     if (temp_v0 == 0) {
 
     } else {
@@ -26,9 +25,8 @@ void func_000189E4(void *arg0) {
     }
 }
 
-void func_00018A14(void *arg0, s32 arg1) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    obj->unk08 = arg1;
+void func_00018A14(VideoStateObj *arg0, s32 arg1) {
+    arg0->unk08 = arg1;
 }
 
 struct Elem18A1C {
@@ -81,7 +79,7 @@ extern "C" s32 func_000413A8(s32, s32, char *, s32);
 extern "C" s32 func_00019744(const char *);
 extern "C" s32 func_00019844(u16 *, s32);
 extern "C" s32 func_00019914(s32 *);
-extern "C" void func_00041678(void *, u32, s32);
+extern "C" void func_00041678(MsvChapterList *, u32, s32);
 extern "C" void func_0001E1E4(u8 *, const u16 *, s32);
 
 struct AllocC18AAC {
@@ -168,12 +166,12 @@ extern "C" void func_00018AAC(Obj18AAC *self) {
             }
             s32 extra;
             if (func_00019914(&extra) != 0) {
-                func_00041678(self->dir, i, extra);
+                func_00041678((MsvChapterList *)(self->dir), i, extra);
             }
             func_0001E1E4((u8 *) self, titlePtr, (s32) i);
         }
     }
-    func_000189E4(self);
+    func_000189E4((VideoStateObj *)(self));
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00018AAC);
@@ -223,7 +221,7 @@ extern "C" void func_00018D88(Obj18D88 *self, s32 idx) {
         ++it;
     }
     self->vec.erase(it);
-    func_000189E4((s32)self);
+    func_000189E4((VideoStateObj *)((s32)self));
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00018D88);
@@ -563,7 +561,7 @@ extern "C" s32 func_00019744(const char *path) {
     D_0004E4D8 = -1;
     if (func_00013974(path, &fd) == 0) {
         if (func_00038890(&ctx) == 0) {
-            if (func_0002BAE0(ctx, fd) == 0 && func_0002C33C(ctx, 15, (s32)&tmp) == 0) {
+            if (func_0002BAE0(ctx, fd) == 0 && func_0002C33C((VideoStateObj *)(ctx), 15, (s32)&tmp) == 0) {
                 ret = func_00019934((s32)ctx);
                 if (ret == 0) {
                     ret = func_00019970((s32)ctx);

@@ -169,16 +169,15 @@ void func_0001A59C(void *arg0) {
     ((SdSaveParam *)(arg0))->unk100 = 0xFFF;
 }
 
-void func_000145FC(void *arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
+void func_000145FC(SuStateObj *arg0) {
     s32 temp_v1;
 
     if (arg0 != NULL) {
-        func_00018C48(obj->unk08);
-        temp_v1 = obj->unk00;
+        func_00018C48(arg0->unk08);
+        temp_v1 = arg0->unk00;
         if (temp_v1 != 0) {
             func_00017678(temp_v1);
-            obj->unk00 = 0;
+            arg0->unk00 = 0;
         }
         func_00017678((s32) arg0);
     }
@@ -882,7 +881,7 @@ void func_00015A90(void *arg0, s32 arg1) {
     }
     o[6] = (s32) *(void **) (o[1] + 0x50);
     o[7] = 0;
-    func_000100F4((s32) (o + 8));
+    func_000100F4((SuArrM *)((s32) (o + 8)));
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_00015A90);
@@ -901,7 +900,7 @@ void func_00015B24(SuStateObj *arg0) {
 void func_00015B44(SuStateObj *arg0) {
     ((paf::View *) (arg0->unk04))->paf::View::PageCloseAll();
     arg0->unk1C = 0;
-    func_000100F4((s32) (((u8 *)arg0) + 0x20));
+    func_000100F4((SuArrM *)((s32) (((u8 *)arg0) + 0x20)));
 }
 
 s32 func_00015B7C(s32 arg0, s32 arg1) {
@@ -937,7 +936,7 @@ s32 func_00015BC8(s32 a0, s32 a1) {
     } else {
         VStr *top = self->unk20.data + a->count;
         if (sce_paf_private_strcmp(top[-1].buf, page) == 0) {
-            func_00016058(a);
+            func_00016058((SuStateObj *)(a));
         }
     }
     return 0;
@@ -959,7 +958,7 @@ s32 func_00015CD4(s32 a0) {
         s32 page;
 
         ((paf::View *) self->unk4)->PageClose(top[-1].buf);
-        func_00016058(a);
+        func_00016058((SuStateObj *)(a));
         VStr *top2 = self->unk20.data + a->count;
         name = top2[-1].buf;
         page = ((paf::View *) self->unk4)->PageRoot(name);

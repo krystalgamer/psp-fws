@@ -309,12 +309,13 @@ void func_0000A91C(struct Unk_func_0000A91C_0 *arg0) {
 }
 #else
 void func_0000A91C(struct Unk_func_0000A91C_0 *arg0) {
+    PremoObj *obj = (PremoObj *)arg0;
     s32 temp_v0;
 
-    temp_v0 = ((PremoObj *)arg0)->unk10;
+    temp_v0 = obj->unk10;
     if (temp_v0 != 0) {
         ((vsh::MessageDialog *) (temp_v0))->vsh::MessageDialog::HideDelete();
-        ((PremoObj *)arg0)->unk10 = 0;
+        obj->unk10 = 0;
     }
 }
 #endif

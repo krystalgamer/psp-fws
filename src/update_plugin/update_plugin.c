@@ -1743,6 +1743,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00001A40);
 #if FW_VERSION == 100
 // symbol: func_0000142C
 void func_0000142C(paf::PhWidget *bar, paf::PhWidget *text) {
+    paf::PhProgress *obj = (paf::PhProgress *)bar;
     u16 buf[4];
     UpdApp *app;
     float total;
@@ -1758,7 +1759,7 @@ void func_0000142C(paf::PhWidget *bar, paf::PhWidget *text) {
     }
     pct = (u32) (done / total * 100.0f);
     if (pct < 100) {
-        ((paf::PhProgress *)bar)->ChangeValue((s32) pct, 0.0f, 0);
+        obj->ChangeValue((s32) pct, 0.0f, 0);
         sce_paf_private_swprintf(buf, 4, D_000077F4, pct, D_00007800);
         UpdWStrLocal s(buf);
         text->vfuncB0(&s.str, 0);
@@ -1767,7 +1768,7 @@ void func_0000142C(paf::PhWidget *bar, paf::PhWidget *text) {
             UpdWStrLocal s(D_000054F4);
             text->vfuncB0(&s.str, 0);
         }
-        ((paf::PhProgress *)bar)->ChangeValue((s32) pct, 0.0f, 0);
+        obj->ChangeValue((s32) pct, 0.0f, 0);
         if (app->unk6C != 0) {
             return;
         }
@@ -3504,9 +3505,10 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_000058D8);
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_00003F14(void *arg0) {
-    if (((UpdState *)arg0)->flag60 != 0) {
-        ((UpdState *)arg0)->flag60 = 0U;
-        sceIoClose(((UpdState *)arg0)->fd5C);
+    UpdState *obj = (UpdState *)arg0;
+    if (obj->flag60 != 0) {
+        obj->flag60 = 0U;
+        sceIoClose(obj->fd5C);
     }
 }
 #endif

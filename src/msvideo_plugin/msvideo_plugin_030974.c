@@ -90,10 +90,9 @@ s32 func_00030A3C(s32 arg0) {
     return 0;
 }
 
-s32 func_000267C8(s32 arg0) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    func_00030D84(obj->unk00);
-    func_000310FC(obj->unk04);
+s32 func_000267C8(VideoStateObj *arg0) {
+    func_00030D84(arg0->unk00);
+    func_000310FC(arg0->unk04);
     sce_paf_private_free((void *) arg0);
     return 0;
 }
@@ -138,19 +137,17 @@ extern "C" s32 func_00030BAC(Msv30A3C *self, s32 a1, s32 a2, s32 a3, s32 a4) {
     return 0;
 }
 
-s32 func_00026950(void *arg0, s32 *arg1) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    *arg1 = obj->unk08;
+s32 func_00026950(VideoStateObj *arg0, s32 * arg1) {
+    *arg1 = arg0->unk08;
     return 0;
 }
 
-s32 func_00026960(void *arg0) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
+s32 func_00026960(VideoStateObj *arg0) {
     s32 temp_v0;
 
-    obj->unk08 = 3;
-    temp_v0 = func_00030E34(obj->unk00);
-    obj->unk08 = 1;
+    arg0->unk08 = 3;
+    temp_v0 = func_00030E34(arg0->unk00);
+    arg0->unk08 = 1;
     return temp_v0 != 0;
 }
 

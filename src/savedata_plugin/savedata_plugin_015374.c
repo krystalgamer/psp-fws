@@ -171,16 +171,15 @@ void func_00016C28(void *arg0) {
     ((SdSaveParam *)(arg0))->unk100 = 0xFFF;
 }
 
-void func_000157E8(void *arg0) {
-    SuStateObj *obj = (SuStateObj *)arg0;
+void func_000157E8(SuStateObj *arg0) {
     s32 temp_v1;
 
     if (arg0 != NULL) {
-        func_0001C2A0(obj->unk08);
-        temp_v1 = obj->unk00;
+        func_0001C2A0(arg0->unk08);
+        temp_v1 = arg0->unk00;
         if (temp_v1 != 0) {
             func_00013D04(temp_v1);
-            obj->unk00 = 0;
+            arg0->unk00 = 0;
         }
         func_00013D04((s32) arg0);
     }
@@ -881,7 +880,7 @@ void func_00018C8C(void *arg0, s32 arg1) {
     }
     o[6] = (s32) *(void **) (o[1] + 0x50);
     o[7] = 0;
-    func_00013680((s32) (o + 8));
+    func_00013680((SuArrM *)((s32) (o + 8)));
 }
 
 void func_00018D20(SuStateObj *arg0) {
@@ -897,7 +896,7 @@ void func_00018D20(SuStateObj *arg0) {
 void func_00016D30(SuStateObj *arg0) {
     ((paf::View *) (arg0->unk04))->paf::View::PageCloseAll();
     arg0->unk1C = 0;
-    func_00013680(((u8 *)arg0) + 0x20);
+    func_00013680((SuArrM *)(((u8 *)arg0) + 0x20));
 }
 
 s32 func_00018D78(s32 arg0, s32 arg1) {

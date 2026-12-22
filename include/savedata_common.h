@@ -39,6 +39,11 @@ typedef struct SdSaveParam {
     u8 unkA30;
     u8 padA31[3];
     s32 unkA34;
+    s32 unkA38;
+    s32 unkA3C;
+    s32 unkA40;
+    s32 unkA44;
+    s32 unkA48;
 } SdSaveParam;
 
 typedef struct SuStateObj {
@@ -148,10 +153,20 @@ typedef struct SuAppCtx {
     s32 state;
 } SuAppCtx;
 
+typedef struct SuOptionMenu {
+    void *vptr;
+    u8 pad04[0x2C];
+    s32 unk30;
+    u8 isOpen;
+} SuOptionMenu;
+
 typedef struct SuWidget {
-    u8 pad0[0x10];
+    u8 pad0[0xC];
+    s32 unk0C;
     u32 flags10;
-    u8 pad14[0x1B8];
+    u8 pad14[4];
+    s32 unk18;
+    u8 pad1C[0x1B0];
     s32 unk1CC;
     s32 unk1D0;
 } SuWidget;
@@ -231,6 +246,22 @@ struct SuPageCtx {
     void *unk54;
     void *unk58;
     void *unk5C;
+};
+
+struct SuPageOwner {
+    void **vptr;
+    paf::View *view04;
+    s32 unk08;
+    s32 unk0C;
+    SuHost *host10;
+    u8 pad14[0x40];
+    s32 unk54;
+    s32 unk58;
+};
+
+struct SuPageWrap {
+    void *vptr;
+    SuPageOwner *owner;
 };
 
 struct SuListPage {

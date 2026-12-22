@@ -204,9 +204,9 @@ s32 func_0002346C(void *arg0) {
     void *temp_s1;
 
     temp_s1 = arg0 + (PAF_BASE_SIZE + 0xC);
-    func_000250D4((s32) temp_s1);
+    func_000250D4((VideoStateObj *)((s32) temp_s1));
     M2C_FIELD(arg0, s8 *, (PAF_BASE_SIZE + 0x14)) = 0;
-    func_000250F0((s32) temp_s1);
+    func_000250F0((VideoStateObj *)((s32) temp_s1));
     return 0;
 }
 

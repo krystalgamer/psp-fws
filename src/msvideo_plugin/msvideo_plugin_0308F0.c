@@ -8,7 +8,7 @@
 
 #if FW_VERSION == 100
 extern "C" s32 func_00030BAC(void *, s32, s32, s32, s32);
-extern "C" s32 func_00026960(void *);
+extern "C" s32 func_00026960(VideoStateObj *);
 extern "C" s32 func_00030B50(void *, void *, void *);
 struct O308F0 { u8 pad[0x38]; void *f38; };
 extern "C" void func_000308F0(O308F0 *self, u32 op, s32 *p) {
@@ -22,7 +22,7 @@ extern "C" void func_000308F0(O308F0 *self, u32 op, s32 *p) {
         break;
     }
     case 3:
-        func_00026960(self->f38);
+        func_00026960((VideoStateObj *)(self->f38));
         break;
     }
 }

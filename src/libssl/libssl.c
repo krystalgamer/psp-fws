@@ -1306,20 +1306,22 @@ void func_000129DC(SslBio *arg0, s32 arg1) {
 
 #if FW_VERSION >= 340
 s32 BIO_clear_retry_flags(s32 arg0) {
+    SslBio *obj = (SslBio *)arg0;
     s32 temp_v0;
 
-    temp_v0 = __builtin_allegrex_ins(((SslBio *)arg0)->flags, 0, 0, 4);
-    ((SslBio *)arg0)->flags = temp_v0;
+    temp_v0 = __builtin_allegrex_ins(obj->flags, 0, 0, 4);
+    obj->flags = temp_v0;
     return temp_v0;
 }
 #endif
 
 #if FW_VERSION < 271
 s32 BIO_clear_retry_flags(s32 arg0) {
+    SslBio *obj = (SslBio *)arg0;
     s32 temp_v0;
 
-    temp_v0 = ((SslBio *)arg0)->flags & ~0xF;
-    ((SslBio *)arg0)->flags = temp_v0;
+    temp_v0 = obj->flags & ~0xF;
+    obj->flags = temp_v0;
     return temp_v0;
 }
 #endif

@@ -34,7 +34,7 @@ struct Obj4F3E4 {
 
 extern "C" void func_0004F3E4(Obj4F3E4 *o, Ctx4F3E4 *c) {
     func_00059318(o->f00, (s32) c);
-    func_00059318(o->f04, (s32) c);
+    func_00059318(o->f04, (VideoStateObj *)((s32) c));
     if (o->f08 != 0) {
         func_0003F8D0((s32) &o->f08, (s32) c);
     }
@@ -48,7 +48,7 @@ extern "C" void func_0004F3E4(Obj4F3E4 *o, Ctx4F3E4 *c) {
         return;
     }
     if (o->f2C != 0) {
-        func_0003F928(&o->f2C, (s32) c);
+        func_0003F928((VideoStateObj *)(&o->f2C), (s32) c);
     }
     if (c->err != 0) {
         return;
@@ -72,14 +72,13 @@ void func_0003F684(s32 arg0, s32 arg1) {
     func_0003F09C((s32) &D_000491CC, arg0, arg1);
 }
 
-void func_0003F6B0(void *arg0, s32 arg1) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    func_00059318(obj->unk00, arg1);
-    func_00059318(obj->unk04, arg1);
-    if (obj->unk08 == 0) {
+void func_0003F6B0(VideoStateObj *arg0, s32 arg1) {
+    func_00059318(arg0->unk00, arg1);
+    func_00059318(arg0->unk04, (VideoStateObj *)(arg1));
+    if (arg0->unk08 == 0) {
 
     } else {
-        func_0004F6B4(arg0 + 8, arg1);
+        func_0004F6B4(((u8 *)arg0) + 8, arg1);
     }
 }
 
@@ -101,9 +100,9 @@ extern "C" void func_0003F780(s32 *a0, s32 a1);
 
 void func_0003F780(s32 *a0, s32 a1) {
     func_00059318(a0[0], a1);
-    func_00059318(a0[1], a1);
+    func_00059318(a0[1], (VideoStateObj *)(a1));
     if (a0[2] != 0 && !((u32)a0[0] < 9)) {
-        func_00059450(a0[2], a0[0] - 8, a1);
+        func_00059450(a0[2], a0[0] - 8, (VideoStateObj *)(a1));
     }
 }
 
@@ -121,14 +120,14 @@ extern "C" void func_0004F868(s32 arg0, s32 arg1) {
     func_0003F09C((s32) &D_000491F4, arg0, arg1);
     if (o->b60 == 0) {
         len = sce_paf_private_strlen(o->name);
-        func_00059450(&len, 1, arg1);
+        func_00059450(&len, 1, (VideoStateObj *)(arg1));
         n = len;
         if (n > 0) {
-            func_00059450(o->name, n, arg1);
+            func_00059450(o->name, n, (VideoStateObj *)(arg1));
         }
     } else {
         n = sce_paf_private_strlen(o->name) + 1;
-        func_00059450(o->name, n, arg1);
+        func_00059450(o->name, n, (VideoStateObj *)(arg1));
     }
 }
 
@@ -140,14 +139,13 @@ void func_0003F8FC(s32 arg0, s32 arg1) {
     func_0003F09C((s32) &D_0004920C, arg0, arg1);
 }
 
-void func_0003F928(void *arg0, s32 arg1) {
-    VideoStateObj *obj = (VideoStateObj *)arg0;
-    func_00059318(obj->unk00, arg1);
-    func_00059318(obj->unk04, arg1);
-    if (obj->unk08 == 0) {
+void func_0003F928(VideoStateObj *arg0, s32 arg1) {
+    func_00059318(arg0->unk00, arg1);
+    func_00059318(arg0->unk04, (VideoStateObj *)(arg1));
+    if (arg0->unk08 == 0) {
 
     } else {
-        func_0003F988((s32) (arg0 + 8), arg1);
+        func_0003F988((s32) (((u8 *)arg0) + 8), arg1);
     }
 }
 
@@ -176,7 +174,7 @@ extern "C" void func_0003FA20(B3FA20 *a, s32 arg1) {
     if (ver == 0) {
         if (a->type == 0x75726C20) {
             s32 n = a->size;
-            if (n != 0xC) func_00059450((void *)a->data, n - 0xC, arg1);
+            if (n != 0xC) func_00059450((void *)a->data, n - 0xC, (VideoStateObj *)(arg1));
         }
     }
 }
@@ -188,7 +186,7 @@ extern "C" void func_00050330(void *, C505B0 *);
 
 extern "C" void func_0004FC6C(O4FC6C *o, C505B0 *c) {
     func_00059318(o->f0, (s32)c);
-    func_00059318(o->f4, (s32)c);
+    func_00059318(o->f4, (VideoStateObj *)((s32)c));
     if (o->f8 != 0) func_0003FBE8(&o->f8, c);
     if (c->err != 0) return;
     if (o->f24 != 0) func_0005024C(&o->f24, c);
@@ -237,7 +235,7 @@ extern "C" void func_0003FBE8(void *arg0, C505B0 *arg1) {
         } else if (t->type == 0x76696465) {
             func_0003F09C((s32)&D_00049234, (s32)t->m20, (s32)out);
         } else if (t->m20 != NULL) {
-            func_00059450(t->m20, t->size - 0x10, (s32)out);
+            func_00059450(t->m20, t->size - 0x10, (VideoStateObj *)((s32)out));
         }
         if (out->err != 0) return;
         if (t->m24 != NULL) {
@@ -256,11 +254,11 @@ extern "C" void func_0003FBE8(void *arg0, C505B0 *arg1) {
 void func_000501C8(void *arg0, s32 arg1) {
     s32 temp_v1;
 
-    func_00059318(M2C_FIELD(arg0, s32 *, 0), arg1);
-    func_00059318(M2C_FIELD(arg0, s32 *, 4), arg1);
+    func_00059318(M2C_FIELD(arg0, s32 *, 0), (VideoStateObj *)(arg1));
+    func_00059318(M2C_FIELD(arg0, s32 *, 4), (VideoStateObj *)(arg1));
     temp_v1 = M2C_FIELD(arg0, s32 *, 0);
     if (temp_v1 != 8) {
-        func_00059450(M2C_FIELD(arg0, void **, 8), temp_v1 - 8, arg1);
+        func_00059450(M2C_FIELD(arg0, void **, 8), temp_v1 - 8, (VideoStateObj *)(arg1));
     }
 }
 #endif
