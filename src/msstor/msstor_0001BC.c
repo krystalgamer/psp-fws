@@ -56,9 +56,9 @@ INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000340);
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_000004B0);
 
 void func_00000518(s32 *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x4E90) = -1;
-    M2C_FIELD(arg0, s32 *, 0x18) = 1;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    ((MsstorDev *)arg0)->unk4E90 = -1;
+    ((MsstorDev *)arg0)->unk18 = 1;
+    ((MsstorDev *)arg0)->unk10 = 0;
     func_00001884(arg0);
 }
 #endif

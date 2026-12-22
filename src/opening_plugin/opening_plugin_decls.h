@@ -4,6 +4,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct OpSysIface { u8 pad0[4]; s32 refCount; u8 pad8[8]; M2C_UNK (*op10)(M2C_UNK); M2C_UNK (*op14)(M2C_UNK); void *unk18; M2C_UNK (*op1C)(M2C_UNK); } OpSysIface;
+
+
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"

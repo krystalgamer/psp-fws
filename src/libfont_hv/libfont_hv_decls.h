@@ -4,6 +4,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct FontHvCtx { u8 pad0[0x1E0]; s32 unk1E0; u16 unk1E4; u8 unk1E6; u8 pad1E7; s32 unk1E8; u16 unk1EC; u8 unk1EE; } FontHvCtx;
+
+
 struct Unk_func_00002C74_0 {
     u8 pad0[0x4];
     s32 unk4;

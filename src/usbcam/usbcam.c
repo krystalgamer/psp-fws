@@ -470,7 +470,7 @@ s32 sceUsbCamGetFwUpdateResult(void) {
     temp_a0 = shiftK1();
     var_a1 = 1;
     if (!(D_0000BC08.unk14 & 0x800)) {
-        var_a1 = M2C_FIELD(&D_0000BC08, s32 *, 0x1CC);
+        var_a1 = ((UsbcamDev *)&D_0000BC08)->unk1CC;
     }
     setK1(temp_a0);
     return var_a1;
@@ -810,7 +810,7 @@ s32 func_00008E1C(void) {
 #endif
 
 void func_00008E6C(void *arg0, s32 arg1, s32 arg2) {
-    if (M2C_FIELD(arg0, s32 *, 0x18) >= 0) {
+    if (((UsbcamDev *)arg0)->unk18 >= 0) {
 
     } else {
         Kprintf("%sInterrupt IN cmd\n", &D_0000B454, arg2);
@@ -824,8 +824,8 @@ INCLUDE_ASM("nonmatchings/usbcam", func_00009124);
 void func_000091A8(s32 arg0, s32 arg1, void **arg2) {
     void *temp_a2;
 
-    temp_a2 = M2C_FIELD(*arg2, void **, 0x10);
-    M2C_FIELD(temp_a2, u8 *, 8) = (u8) (M2C_FIELD(temp_a2, u8 *, 8) + D_0000BA78);
+    temp_a2 = ((UsbcamDev *)(*arg2))->desc;
+    ((UsbcamDesc *)temp_a2)->b8 = (u8) (((UsbcamDesc *)temp_a2)->b8 + D_0000BA78);
 }
 
 INCLUDE_ASM("nonmatchings/usbcam", func_000091C8);

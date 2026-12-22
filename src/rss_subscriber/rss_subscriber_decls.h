@@ -4,6 +4,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct RssRbNode { struct RssRbNode *parent; struct RssRbNode *left; } RssRbNode;
+typedef struct RssCtx { u8 pad0[0x14]; s32 unk14; u8 pad18[8]; s32 helper; } RssCtx;
+
+
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"

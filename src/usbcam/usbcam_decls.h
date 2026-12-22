@@ -4,6 +4,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct UsbcamDesc { u8 pad0[8]; u8 b8; } UsbcamDesc;
+typedef struct UsbcamDev { u8 pad0[0x10]; UsbcamDesc *desc; s32 unk14; s32 unk18; u8 pad1C[0x1B0]; s32 unk1CC; } UsbcamDev;
+
+
 struct D_0000BC08_s {
     u8 pad0[0x14];
     volatile s32 unk14;

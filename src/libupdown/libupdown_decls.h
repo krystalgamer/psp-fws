@@ -4,6 +4,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct UpdownNode { s32 unk0; s32 unk4; void *next; } UpdownNode;
+
+
 #if FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
 #define func_00002588 memchr
 #define func_00002600 memcpy

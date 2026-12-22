@@ -4,6 +4,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct LcExportEnt { u8 pad0[6]; s16 attr; u8 len; } LcExportEnt;
+typedef struct LcSceHdr { s32 magic; s32 unk4; } LcSceHdr;
+
+
 /* .rodata.sceModuleInfo */
 typedef struct {
     u16 modAttribute; /* 0x0 */
