@@ -318,6 +318,128 @@ typedef struct {
     void (*gameStop)(SceWlanMac *, s32);        /* 0x30 */
 } SceWlanChipOps;
 
+typedef struct {
+    s32 unk0;
+    u16 unk4;
+} SceWlanGPInfo;
+
+typedef struct SceWlanMac250 {
+    u32 status;                                    /* 0x000 */
+    u32 unk4;                                      /* 0x004 */
+    u32 flags;                                     /* 0x008 */
+    SceWlanBus bus;                                /* 0x00C */
+    u8 pad3C[0x7C];
+    void *sync;                                    /* 0x0B8 */
+    u8 padBC[0x1C];
+    M2C_UNK (*gpSend)(void *, s32, s32, u32, s32); /* 0x0D8 */
+    u8 padDC[0x8];
+    s32 (*prevEstablish)(void *, s32, s32);        /* 0x0E4 */
+    s32 dmaOp;                                     /* 0x0E8 */
+    void *dmaBuf;                                  /* 0x0EC */
+    u8 padF0[0x8];
+    SceUID evfB8;                                  /* 0x0F8 */
+    SceUID mbx;                                    /* 0x0FC */
+    SceWlanSoftc *sc;                              /* 0x100 */
+    void *txBuf;                                   /* 0x104 */
+    void *rxBuf;                                   /* 0x108 */
+    u8 pad10C[2];
+    s16 nAddrs;                                    /* 0x10E */
+    s16 txLen;                                     /* 0x110 */
+    s16 unkD2;                                     /* 0x112 */
+    u8 pad114[0x10];
+    u16 unk124[2];                                 /* 0x124 */
+    union {
+        u16 h2;
+        s32 s;
+    } unk128;                                      /* 0x128 */
+    u16 unkE8[3];                                  /* 0x12C */
+    u8 pad132[0x5C];
+    u16 unk14A;                                    /* 0x18E */
+    s32 unk14C;                                    /* 0x190 */
+    u8 pad194[0xC];
+    s32 unk15C;                                    /* 0x1A0 */
+} SceWlanMac250;
+
+typedef struct SceWlanSoftc250 {
+    s32 flags;                                     /* 0x000 */
+    u8 pad4[0x130];
+    SceUID poolSema;                               /* 0x134 */
+    s32 poolStride;                                /* 0x138 */
+    s32 poolCount;                                 /* 0x13C */
+    void *pool;                                    /* 0x140 */
+    void *poolNext;                                /* 0x144 */
+    u8 pad148[0x10];
+    void *ringHead282;                             /* 0x158 */
+    void *ringHead201;                             /* 0x15C */
+    u8 pad160[0x10];
+    SceUID lock170;                                /* 0x170 */
+    SceUID lock174;                                /* 0x174 */
+    SceUID mbx178;                                 /* 0x178 */
+    SceUID vpl17C;                                 /* 0x17C */
+    SceWlanMac250 *mac282;                         /* 0x180 (2.82+) */
+    SceWlanMac250 *mac250;                         /* 0x184 (2.50-2.80) */
+    s32 unk188;                                    /* 0x188 */
+    u8 pad18C[0x3C];
+    s32 gpCallback1C8;                             /* 0x1C8 */
+    s32 gpCallback1CC;                             /* 0x1CC */
+    u8 pad1D0[0x8];
+    s32 unk1D8;                                    /* 0x1D8 */
+    void *unk1DC;                                  /* 0x1DC */
+    s32 unk1E0;                                    /* 0x1E0 */
+    u8 pad1E4[0x80];
+    SceUID lock264;                                /* 0x264 */
+    SceUID lock268;                                /* 0x268 */
+    SceUID mbx26C;                                 /* 0x26C */
+    SceUID vpl270;                                 /* 0x270 */
+    SceUID vpl274;                                 /* 0x274 */
+    void *mac100;                                  /* 0x278 */
+    void *ifh100;                                  /* 0x27C */
+    s32 unk280;                                    /* 0x280 */
+    u8 pad284[0x3C];
+    s32 gpCallback2C0;                             /* 0x2C0 */
+    s32 gpCallback2C4;                             /* 0x2C4 */
+    u8 pad2C8[4];
+    u32 unk2CC;                                    /* 0x2CC */
+} SceWlanSoftc250;
+
+typedef struct {
+    u8 pad0[0x30];
+    s32 unk30;
+    SceUID evf34;
+    SceUID evf38;
+    u8 pad3C[4];
+    void *buf;
+    u8 pad44[0x28];
+    s32 unk6C;
+    u8 pad70[4];
+    s32 unk74;
+    u8 pad78[0xCC];
+    u8 unk144;
+} SceWlanMlmeSyncRaw;
+
+typedef struct {
+    s32 w[7];
+} SceWlanStats7;
+
+typedef struct {
+    u8 unk0[6];
+    u8 unk6;
+    u8 unk7;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    u8 pad14[4];
+    s32 unk18;
+    u8 pad1C[0x14];
+    u16 *unk30;
+} SceWlanPktRaw;
+
+typedef struct {
+    u8 unk0[6];
+    u8 unk6;
+    u8 unk7;
+} SceWlanFrameHdr;
+
 #if FW_VERSION >= 282
 /* only the common head is known for 2.82+ */
 struct SceWlanMac {
@@ -508,6 +630,9 @@ struct SceWlanSoftc {
     u32 unk2BC;                 /* 0x2BC */
     s32 gpCallback;             /* 0x2C0 */
     s32 switchState;            /* 0x2C4 */
+#if FW_VERSION >= 150
+    u32 unk2CC;                 /* 0x2CC (1.50+) */
+#endif
 };
 #if FW_VERSION < 150
 typedef char chk_SceWlanSoftc[((u32)&((SceWlanSoftc *)0)->gpCallback == 0x2C0) ? 1 : -1];

@@ -83,10 +83,10 @@ s32 func_00008914(void *arg0, s32 arg1, u16 *arg2) {
     s32 temp_s2;
 
     *arg2 = 0;
-    sceKernelWaitSema(M2C_FIELD(arg0, u32 *, 0xC), 1, NULL);
+    sceKernelWaitSema(((SceWlanMac *)arg0)->bus.sema, 1, NULL);
     temp_s2 = func_0000BD90((s32) (arg0 + 0xC), arg1, 2, (s32) arg2);
     *arg2 = __builtin_allegrex_wsbh(*arg2);
-    sceKernelSignalSema(M2C_FIELD(arg0, u32 *, 0xC), 1);
+    sceKernelSignalSema(((SceWlanMac *)arg0)->bus.sema, 1);
     return temp_s2;
 }
 
@@ -105,18 +105,18 @@ s32 func_00008A10(void *arg0, s32 arg1, s32 *arg2) {
     s32 temp_s2;
 
     *arg2 = 0;
-    sceKernelWaitSema(M2C_FIELD(arg0, u32 *, 0xC), 1, NULL);
+    sceKernelWaitSema(((SceWlanMac *)arg0)->bus.sema, 1, NULL);
     temp_s2 = func_0000BD90((s32) (arg0 + 0xC), arg1, 4, (s32) arg2);
-    sceKernelSignalSema(M2C_FIELD(arg0, u32 *, 0xC), 1);
+    sceKernelSignalSema(((SceWlanMac *)arg0)->bus.sema, 1);
     return temp_s2;
 }
 
 s32 func_00008A84(void *arg0, s32 arg1, s32 *arg2) {
     s32 temp_s1;
 
-    sceKernelWaitSema(M2C_FIELD(arg0, u32 *, 0xC), 1, NULL);
+    sceKernelWaitSema(((SceWlanMac *)arg0)->bus.sema, 1, NULL);
     temp_s1 = __builtin_allegrex_max(func_0000BE8C((s32) (arg0 + 0xC), arg1, *arg2, 2), -1);
-    sceKernelSignalSema(M2C_FIELD(arg0, u32 *, 0xC), 1);
+    sceKernelSignalSema(((SceWlanMac *)arg0)->bus.sema, 1);
     return temp_s1;
 }
 #endif
@@ -436,7 +436,7 @@ s32 func_00009678(SceWlanMac *mac, s32 flag) {
 
     if ((mac->status & 1) == 0)
         return -1;
-    if (flag && M2C_FIELD(M2C_FIELD(mac, void **, 0xFC), s32 *, 0x2CC) == 0x10000)
+    if (flag && (s32)((SceWlanMac *)mac)->sc->unk2CC == 0x10000)
         sceKernelDelayThread(1000000);
     cmd.w[0] = 0;
     cmd.w[1] = 0;
@@ -1028,14 +1028,14 @@ s32 func_0000F2A4(SceWlanMac *mac, void *buf, s32 len) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0000C5E4(void *arg0) {
-    sceKernelSignalSema(*M2C_FIELD(M2C_FIELD(arg0, void **, 0xB8), u32 **, 0x40), 1);
+    sceKernelSignalSema(((SceWlanMac *)arg0)->sync->buf->sema, 1);
     return 0;
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_0000C5E4(void *arg0) {
-    sceKernelSignalSema(*M2C_FIELD(M2C_FIELD(arg0, void **, 0x7C), u32 **, 0x40), 1);
+    sceKernelSignalSema(((SceWlanMac *)arg0)->sync->buf->sema, 1);
     return 0;
 }
 #endif
@@ -1747,14 +1747,14 @@ INCLUDE_ASM("nonmatchings/wlan_000086E0", func_00010C1C);
 void func_00010F6C(void *arg0) {
     void *temp_s0;
 
-    temp_s0 = M2C_FIELD(arg0, void **, 0xB8);
-    if (M2C_FIELD(temp_s0, s32 *, 0x74) == 0) {
-        sceKernelClearEventFlag(M2C_FIELD(temp_s0, s32 *, 0x38), -0x201U);
-        M2C_FIELD(temp_s0, s32 *, 0x6C) = -1;
-        M2C_FIELD(temp_s0, s32 *, 0x30) = 1;
+    temp_s0 = ((SceWlanMac *)arg0)->sync;
+    if (((SceWlanMlmeSync *)temp_s0)->unk74 == 0) {
+        sceKernelClearEventFlag(((SceWlanMlmeSync *)temp_s0)->evf38, -0x201U);
+        ((SceWlanMlmeSync *)temp_s0)->unk6C = -1;
+        ((SceWlanMlmeSync *)temp_s0)->unk30 = 1;
         func_0000BC54((s32) arg0, 2, 0);
-        sceKernelSetEventFlag(M2C_FIELD(temp_s0, s32 *, 0x38), 0x400U);
-        M2C_FIELD(temp_s0, s32 *, 0x74) = 1;
+        sceKernelSetEventFlag(((SceWlanMlmeSync *)temp_s0)->evf38, 0x400U);
+        ((SceWlanMlmeSync *)temp_s0)->unk74 = 1;
     }
 }
 #endif
@@ -1763,14 +1763,14 @@ void func_00010F6C(void *arg0) {
 void func_00010F6C(void *arg0) {
     void *temp_s0;
 
-    temp_s0 = M2C_FIELD(arg0, void **, 0x7C);
-    if (M2C_FIELD(temp_s0, s32 *, 0x74) == 0) {
-        sceKernelClearEventFlag(M2C_FIELD(temp_s0, s32 *, 0x38), -0x201U);
-        M2C_FIELD(temp_s0, s32 *, 0x6C) = -1;
-        M2C_FIELD(temp_s0, s32 *, 0x30) = 1;
+    temp_s0 = ((SceWlanMac *)arg0)->sync;
+    if (((SceWlanMlmeSync *)temp_s0)->unk74 == 0) {
+        sceKernelClearEventFlag(((SceWlanMlmeSync *)temp_s0)->evf38, -0x201U);
+        ((SceWlanMlmeSync *)temp_s0)->unk6C = -1;
+        ((SceWlanMlmeSync *)temp_s0)->unk30 = 1;
         func_0000BC54((s32) arg0, 2, 0);
-        sceKernelSetEventFlag(M2C_FIELD(temp_s0, s32 *, 0x38), 0x400U);
-        M2C_FIELD(temp_s0, s32 *, 0x74) = 1;
+        sceKernelSetEventFlag(((SceWlanMlmeSync *)temp_s0)->evf38, 0x400U);
+        ((SceWlanMlmeSync *)temp_s0)->unk74 = 1;
     }
 }
 #endif

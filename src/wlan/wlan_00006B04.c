@@ -697,14 +697,14 @@ SceWlanMac *func_00007F30(SceWlanSoftc *sc) {
 void func_0000806C(void *arg0) {
     void *temp_s1;
 
-    temp_s1 = M2C_FIELD(arg0, void **, 0xFC);
+    temp_s1 = ((SceWlanMac *)arg0)->sc;
     if (arg0 != NULL) {
-        sceKernelDeleteEventFlag(M2C_FIELD(arg0, u32 *, 0x10));
-        sceKernelDeleteSema(M2C_FIELD(arg0, u32 *, 0xC));
-        sceKernelDeleteEventFlag(M2C_FIELD(arg0, u32 *, 0xF4));
-        sceKernelDeleteMbx(M2C_FIELD(arg0, u32 *, 0xF8));
-        func_000067B8(M2C_FIELD(arg0, void **, 0xFC), M2C_FIELD(arg0, void **, 0x100));
-        func_000067B8(M2C_FIELD(arg0, void **, 0xFC), M2C_FIELD(arg0, void **, 0x104));
+        sceKernelDeleteEventFlag(((SceWlanMac *)arg0)->bus.evf);
+        sceKernelDeleteSema(((SceWlanMac *)arg0)->bus.sema);
+        sceKernelDeleteEventFlag(((SceWlanMac *)arg0)->evfB8);
+        sceKernelDeleteMbx(((SceWlanMac *)arg0)->mbx);
+        func_000067B8(((SceWlanMac *)arg0)->sc, ((SceWlanMac *)arg0)->txBuf);
+        func_000067B8(((SceWlanMac *)arg0)->sc, ((SceWlanMac *)arg0)->rxBuf);
         func_000067B8(temp_s1, arg0);
     }
 }
@@ -714,14 +714,14 @@ void func_0000806C(void *arg0) {
 void func_0000806C(void *arg0) {
     void *temp_s1;
 
-    temp_s1 = M2C_FIELD(arg0, void **, 0xC0);
+    temp_s1 = ((SceWlanMac *)arg0)->sc;
     if (arg0 != NULL) {
-        sceKernelDeleteEventFlag(M2C_FIELD(arg0, u32 *, 0x10));
-        sceKernelDeleteSema(M2C_FIELD(arg0, u32 *, 0xC));
-        sceKernelDeleteEventFlag(M2C_FIELD(arg0, u32 *, 0xB8));
-        sceKernelDeleteMbx(M2C_FIELD(arg0, u32 *, 0xBC));
-        func_000067B8(M2C_FIELD(arg0, void **, 0xC0), M2C_FIELD(arg0, void **, 0xC4));
-        func_000067B8(M2C_FIELD(arg0, void **, 0xC0), M2C_FIELD(arg0, void **, 0xC8));
+        sceKernelDeleteEventFlag(((SceWlanMac *)arg0)->bus.evf);
+        sceKernelDeleteSema(((SceWlanMac *)arg0)->bus.sema);
+        sceKernelDeleteEventFlag(((SceWlanMac *)arg0)->evfB8);
+        sceKernelDeleteMbx(((SceWlanMac *)arg0)->mbx);
+        func_000067B8(((SceWlanMac *)arg0)->sc, ((SceWlanMac *)arg0)->txBuf);
+        func_000067B8(((SceWlanMac *)arg0)->sc, ((SceWlanMac *)arg0)->rxBuf);
         func_000067B8(temp_s1, arg0);
     }
 }
@@ -797,13 +797,13 @@ void func_00008424(void *arg0) {
     void *temp_t9;
 
     temp_t9 = arg0 + 0xC;
-    temp_t6 = M2C_FIELD(temp_t9, s32 **, 0x18);
-    temp_a3 = M2C_FIELD(temp_t9, s32 **, 0x1C);
+    temp_t6 = (s32 *)((SceWlanBus *)temp_t9)->reg;
+    temp_a3 = (s32 *)((SceWlanBus *)temp_t9)->reg1C;
     *temp_t6 |= 0x2020;
     *temp_a3 |= 0x10000;
-    M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) | 4);
+    ((SceWlanMac *)arg0)->flags |= 4;
     *temp_a3 |= 0x20;
-    M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) | 8);
+    ((SceWlanMac *)arg0)->flags |= 8;
     *temp_a3 |= 0x400;
 }
 
