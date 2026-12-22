@@ -194,7 +194,6 @@ extern char D_0001FCD4[];
 extern char D_0001FCEC[];
 extern char D_0001FD04[];
 s32 InputDevice_PspPad_Unlock(void);
-void _ZN3vsh12BusyIcon_DecEv(void);
 void *func_0000FCE4(void *);
 void func_00003390(void *, void *);
 void func_0000E0B4(void *, void *, s32);
@@ -258,7 +257,7 @@ extern "C" void func_00007C6C(s32 a0, void *obj_, s32 job, s32 res) {
     if (obj == 0) return;
 
     InputDevice_PspPad_Unlock();
-    _ZN3vsh12BusyIcon_DecEv();
+    vsh::BusyIcon_Dec();
     func_0000CC04((s32) obj->unk2C);
 
     paf::PhWidget *root = (paf::PhWidget *) obj->unk1C->GetView()->PageRoot((const char *) &D_0001FC30);

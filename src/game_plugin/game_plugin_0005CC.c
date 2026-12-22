@@ -792,7 +792,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000016C4);
 void func_00001730(s32 arg0) {
     if (arg0 == 0) {
         D_00015B0C = 1;
-        _ZN3vsh26ShowButtonNavigation_EnterEb(arg0);
+        vsh::ShowButtonNavigation_Enter((bool) arg0);
         vsh::ShowButtonNavigation_Back((bool) 0);
         M2C_FIELD(D_0001A180, M2C_UNK (**)(M2C_UNK, void *), 0x10)(0xE, D_0001A180);
         func_000012D0(D_0001A42C);
@@ -807,7 +807,7 @@ void func_00001730(s32 arg0) {
 void func_00001730(s32 arg0) {
     if (arg0 == 0) {
         D_00015B0C = 1;
-        _ZN3vsh26ShowButtonNavigation_EnterEb(arg0);
+        vsh::ShowButtonNavigation_Enter((bool) arg0);
         vsh::ShowButtonNavigation_Back((bool) 0);
         M2C_FIELD(D_00015840, M2C_UNK (**)(M2C_UNK, void *), 0x10)(1, D_00015840);
         func_000012D0(D_00015AEC);

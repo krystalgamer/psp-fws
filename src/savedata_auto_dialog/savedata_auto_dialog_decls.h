@@ -7,6 +7,11 @@
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
+namespace vsh {
+void BusyIcon_Inc();
+void BusyIcon_Dec();
+void FormatFileSizeString(wchar_t *, int, unsigned int);
+}
 #pragma interface
 extern "C" {
 #endif

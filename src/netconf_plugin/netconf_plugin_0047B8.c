@@ -16,7 +16,7 @@ void func_000047B8(void) {
     func_00003060();
     if (func_00003980() == 0) {
         func_00000490();
-        _ZN3vsh12BusyIcon_IncEv();
+        vsh::BusyIcon_Inc();
         func_00018ED0((Unk_func_00018F10_0 *) &D_000130C8, (s32) &func_0000757C);
     } else {
         func_00008860("msgnetconf_error_set_connecting", 0x80110405, 0, 0);

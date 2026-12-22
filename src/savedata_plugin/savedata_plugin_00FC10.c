@@ -694,7 +694,6 @@ struct Ctx_E4B8 {
     u8 pad3C[0x14];
     u8 b50;
 };
-extern "C" void _ZN3vsh20FormatFileSizeStringEPwij(u16 *, s32, u32);
 extern "C" M2C_UNK D_000210C4[];
 extern "C" u16 D_000210E4[];
 
@@ -713,7 +712,7 @@ extern "C" void func_0000E4B8(s32, s32 arg1, s32 size) {
     func_00010268((const paf::DateTime *)info, lbl, (VWStr *)&str);
     if (size != 0) {
         u16 buf[0x100];
-        _ZN3vsh20FormatFileSizeStringEPwij(buf, 0x100, size);
+        vsh::FormatFileSizeString((wchar_t *)buf, 0x100, size);
         str += (D_000210E4 + WStr_E4B8(buf));
     }
     ctx->f38->setText(str, (e->f10 << 16) | 5);

@@ -1128,7 +1128,6 @@ void _ZN14Class_00011AE8D0Ev(M2C_UNK **arg0);
 #if FW_VERSION == 100
 void _ZN14Class_00011AE8D1Ev(M2C_UNK **arg0);
 #endif
-M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);
 M2C_UNK func_00000000(...);
 s32 func_0000015C(void *arg);
 void func_000003DC(s32 err, void *arg, s32 a2, s32 cancelled);

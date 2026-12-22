@@ -104,11 +104,11 @@ void func_00005A9C(void)
 s32 func_0000302C(s32 arg0) {
     s32 var_v0;
 
-    var_v0 = _ZN3vsh16Infobar_IsOpenedEv();
+    var_v0 = vsh::Infobar_IsOpened();
     if (var_v0 == 0) {
 
     } else {
-        var_v0 = _ZN3vsh13Infobar_CloseEv();
+        var_v0 = vsh::Infobar_Close();
     }
     return var_v0;
 }

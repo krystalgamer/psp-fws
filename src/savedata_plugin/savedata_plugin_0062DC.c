@@ -14,7 +14,6 @@ extern "C" {
     extern s32 D_00021CAC;
     extern s32 D_00021CB0;
     void func_000065FC(s32);
-    void _ZN3vsh12BusyIcon_IncEv(void);
     void func_0000E500(void *, s32);
     void func_0000E554(void *, s32, s32);
     void func_0000DB9C(paf::PhWidget *, paf::PhTimer *, s32, void *);

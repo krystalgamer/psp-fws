@@ -1619,15 +1619,6 @@ M2C_UNK _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(M2C_UNK *, s32, M2C
 #endif
 #if FW_VERSION == 100
 #endif
-#if FW_VERSION == 100
-M2C_UNK _ZN3vsh12BusyIcon_IncEv();
-#endif
-#if FW_VERSION == 100
-s32 _ZN3vsh13Infobar_CloseEv();
-#endif
-#if FW_VERSION == 100
-s32 _ZN3vsh16Infobar_IsOpenedEv();
-#endif
 M2C_UNK func_00000000(...);
 s32 func_0000015C(void);
 void func_0000015C_v201(s32 arg0);
