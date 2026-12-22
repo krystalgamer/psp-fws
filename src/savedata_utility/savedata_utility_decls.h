@@ -2962,14 +2962,14 @@ s32 func_0000BA4C(SuStateObj *arg0);
 void func_0000BA5C(SuStateObj *arg0);
 void func_0000BAD8(Class_00025160 *arg0);
 void func_0000BBB0(Class_00024FA8 *o, s32 owner, s32 c);
-void func_0000BBD4(void *obj, void *owner, void *b, s32 c);
-s32 func_0000BCA8(void *self, s32 b, s32 x, s32 c);
+void func_0000BBD4(SdPreviewLoader *obj, SuPageCtx *owner, void *b, s32 c);
+s32 func_0000BCA8(SdPreviewLoader *self, s32 b, s32 x, s32 c);
 void func_0000C7B0(void *arg0, void *job);
 M2C_UNK func_0000BCEC(s32, M2C_UNK);
 s32 func_0000BCF0(s32, s32);
-s32 func_0000BD50(void *o, s32 job);
+s32 func_0000BD50(SdPreviewLoader *o, s32 job);
 #if FW_VERSION == 100
-void func_0000BDD0(s32 arg0, void *arg1, s32 arg2, s32 arg3);
+void func_0000BDD0(s32 arg0, SdPreviewLoader *arg1, s32 arg2, s32 arg3);
 #else
 void func_0000BDD0(void);
 #endif
@@ -3204,7 +3204,7 @@ s32 func_00013714(u8 *out, s32 max, s32 skip);
 s32 func_00013898(s32 arg0);
 #endif
 s32 func_000138D0(s32 arg0);
-s32 func_00013960(void *arg0, s32 arg1);
+s32 func_00013960(SdPreviewLoader *arg0, s32 arg1);
 s32 func_00013970(const char *pDirName, const char *pFileName);
 s32 func_00013A48(s32 arg0);
 /* the out values are loosely typed: the struct field types steer the store/load scheduling */

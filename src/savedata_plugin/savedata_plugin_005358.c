@@ -392,7 +392,7 @@ void func_000060B4(s32 a0, s32 a1, s32 a2, s32 a3) {
     func_0000328C(M2C_FIELD(ctx, Class_00022578 **, 0x58), (s32) func_0000A958(o->table, idx), idx);
     float t = D_00021F98;
     w->SetInterval(0x78, t, func_000061EC, ctx);
-    func_0000CC00(M2C_FIELD(ctx, void **, 0x50), o, func_0000A958(o->table, idx), idx);
+    func_0000CC00((SdPreviewLoader *) M2C_FIELD(ctx, void **, 0x50), o, func_0000A958(o->table, idx), idx);
     w->SetInterval(0x65, t, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000CFC4, M2C_FIELD(ctx, void **, 0x50));
     w->SetInterval(0xCC, t, func_0000E364, o);
 }

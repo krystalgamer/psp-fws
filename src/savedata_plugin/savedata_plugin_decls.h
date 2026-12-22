@@ -415,7 +415,7 @@ public:
 /* vtable _ZTV14Class_00022578 is data (vptr = label - 8 + 8) */
 class Class_00022578 {
 public:
-    u8 pad4[0x4];
+    SuPageCtx *owner;
     s32 unk8;
     s32 unkC;
     s32 unk10;
@@ -2759,9 +2759,9 @@ s32 func_0000CB48(s32);
 s32 func_0000CB80(void);
 s32 func_0000CB90_v150(void);
 s32 func_0000CBB8(void);
-void func_0000CC00(void *self, void *p, void *q, s32 idx);
+void func_0000CC00(SdPreviewLoader *self, SuPageCtx *p, void *q, s32 idx);
 void func_0000CCA4(void *arg0, s32 arg1);
-s32 func_0000CD7C(void *o, s32 job);
+s32 func_0000CD7C(SdPreviewLoader *o, s32 job);
 s32 func_0000CD88(struct Unk_func_0000CD88_0 *arg0, u32 arg1);
 void func_0000CDBC(struct Unk_func_0000CDBC_0 *arg0, s32 arg1);
 void func_0000CDEC(struct Unk_func_0000CDEC_0 *arg0, s32 arg1);
@@ -2875,7 +2875,7 @@ s32 func_0000F518(s32 job);
 void func_0000F54C(SuStateObj *arg0);
 void func_0000F644(SdSaveParam *arg0);
 s32 func_0000F758(SuStateObj *arg0);
-s32 func_0000F7A0(void *arg0, s32 arg1);
+s32 func_0000F7A0(SdPreviewLoader *arg0, s32 arg1);
 s32 func_0000F7C0(const char *src, s32 flag, u16 *dst, u32 max);
 void func_0000F844(SuStateObj *arg0, s32 arg1);
 void func_0000F86C(s32 arg0, s32 arg1, s32 arg2);
@@ -3326,7 +3326,7 @@ s32 xp_func_0001AB90(const void *key, const void *elem);
 }
 #endif
 
-extern "C" s32 func_0000CCD4(void *self, s32 b, s32 x, s32 c);
+extern "C" s32 func_0000CCD4(SdPreviewLoader *self, s32 b, s32 x, s32 c);
 
 /* a key -> value table (16-byte entries; real type unknown) */
 typedef struct SuKeyEntry {

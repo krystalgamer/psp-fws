@@ -99,15 +99,22 @@ typedef struct SuVec {
     s32 capacity;
 } SuVec;
 
+#ifdef __cplusplus
+struct SuPageCtx;
+#endif
 typedef struct SdPreviewLoader {
     void *unk00;
+#ifdef __cplusplus
+    struct SuPageCtx *owner;
+#else
     void *owner;
+#endif
     s32 state;
     s32 jobId;
     s32 curIndex;
     s32 nextIndex;
     s32 unk18;
-    SuListItem *item;
+    void *item;
 } SdPreviewLoader;
 
 typedef struct SuEntryTable {

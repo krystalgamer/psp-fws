@@ -2004,7 +2004,7 @@ s32 func_0000C0F8(void *arg0, M2C_UNK arg1, s32 arg2) {
     }
     SuC0F8Item *item = (SuC0F8Item *)it.node->value;
     void *w50 = self->unk50;
-    func_0000BBD4(w50, self->unk38, M2C_FIELD(item->unk1C, void **, 4), item->unk10);
+    func_0000BBD4((SdPreviewLoader *) w50, (SuPageCtx *) self->unk38, M2C_FIELD(item->unk1C, void **, 4), item->unk10);
     return r;
 }
 #else
@@ -2162,7 +2162,7 @@ s32 func_00007B20(void *arg0, s32 arg1) {
     void *p1c2 = item->unk1C;
     s32 id = item->unk10;
     void *w50 = self->unk50;
-    func_0000BCA8((s32)w50, (s32)self->unk38, M2C_FIELD(p1c2, void **, 4), id);
+    func_0000BCA8((SdPreviewLoader *) w50, (s32)self->unk38, (s32) M2C_FIELD(p1c2, void **, 4), id);
     return r;
 }
 #elif FW_VERSION < 282
@@ -2550,7 +2550,7 @@ void func_0000827C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
         idx = l->curIndex;
     }
     SuEntry34 *e = func_000098BC(((SuPageCtx *)s)->table, idx);
-    func_0000BBD4(M2C_FIELD(arg, void **, 0x50), s, e, idx);
+    func_0000BBD4((SdPreviewLoader *) M2C_FIELD(arg, void **, 0x50), (SuPageCtx *) s, e, idx);
     float f = D_0001F924;
     w->SetInterval(0x65, f, func_0000BF98, M2C_FIELD(arg, void **, 0x50));
     paf::View *v = ((paf::View *(*)(void *)) (*(void ***) ((SuListItem *)(s))->entry)[9])(((SuListItem *)(s))->entry);
