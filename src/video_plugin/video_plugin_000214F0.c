@@ -5200,7 +5200,7 @@ void func_00025F8C(void *arg0) {
 #if FW_VERSION == 100
 void func_00025F8C(void *arg0) {
     func_00025670((char *) arg0 + 0xC);
-    alias25150((char *) arg0 + 0x34);
+    ((void (*)(void *)) func_00025150)((char *) arg0 + 0x34);
     *(s32 *) ((char *) arg0 + 0) = 0;
     *(s32 *) ((char *) arg0 + 4) = 0;
     *(s32 *) ((char *) arg0 + 8) = 0;
@@ -5236,7 +5236,7 @@ void func_00025FC8(void *arg0) {
 #if FW_VERSION == 100
 void func_00025FC8(void *arg0) {
     func_00025670((char *) arg0 + 0xC);
-    alias25150((char *) arg0 + 0x34);
+    ((void (*)(void *)) func_00025150)((char *) arg0 + 0x34);
     *(s32 *) ((char *) arg0 + 0) = 0;
     *(s32 *) ((char *) arg0 + 4) = 0;
     *(s32 *) ((char *) arg0 + 8) = 0;

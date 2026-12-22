@@ -7,8 +7,6 @@
 
 extern PsLL D_00045B9C;
 extern PsLL D_00045BA8;
-s32 *func_0002D2A0_b(PsLL *, s32) __asm__("func_0002D2A0");
-s32 *func_0002DD18_b(PsLL *, s32) __asm__("func_0002DD18");
 
 
 
@@ -453,10 +451,10 @@ Class_00044140::~Class_00044140() {
     ((Class_00044158 *) ((s32) ((u8 *) this + 0xC)))->Class_00044158::~Class_00044158();
 }
 
-extern const char k_00044120[0x20] __asm__("D_00044120") = "Thread ID = %x : \n";
+extern const char D_00044120[0x20] = "Thread ID = %x : \n";
 
 extern "C" void func_0002C5DC(s32 arg0) {
-    func_0002B754(k_00044120, *(s32 *)(arg0 + 4));
+    func_0002B754(D_00044120, *(s32 *)(arg0 + 4));
 }
 
 s32 func_0002C600(s32 arg0) {
@@ -471,8 +469,8 @@ Class_00044158::Class_00044158() {
     func_0002CD0C((s32) this + 4);
 }
 
-Class_00044158::Class_00044158(const char *) {
-    func_0002CDCC((s32) this + 4);
+Class_00044158::Class_00044158(const char *name) {
+    func_0002CDCC((s32 *) ((u8 *) this + 4), (void *) name);
 }
 
 Class_00044158::~Class_00044158() {
@@ -704,7 +702,7 @@ extern "C" s32 func_0002CC7C(s32 obj, s32 *out) {
     s32 n = D_00045B9C.count;
     s32 i;
     for (i = 0; i < n; i++) {
-        r = func_0002D2A0_b(&D_00045B9C, i);
+        r = func_0002D2A0(&D_00045B9C, i);
         if (*r == obj) break;
         r = 0;
     }
@@ -713,7 +711,7 @@ extern "C" s32 func_0002CC7C(s32 obj, s32 *out) {
 }
 
 extern "C" s32 sceKernelCreateSema(void *, u32, s32, s32, void *);
-extern "C" void v_ad(PsLL *, s32 *) __asm__("func_0002D2F0");
+extern "C" s32 func_0002D2F0(PsLL *, s32);
 
 extern "C" s32 func_0002CD0C(s32 *out) {
     s32 *o = (s32 *) operator new(12);
@@ -727,7 +725,7 @@ extern "C" s32 func_0002CD0C(s32 *out) {
             o[1] = e;
             o[2] = -1;
             *out = o[0];
-            v_ad(&D_00045B9C, o);
+            func_0002D2F0(&D_00045B9C, (s32) o);
             return 0;
         }
     }
@@ -736,10 +734,8 @@ extern "C" s32 func_0002CD0C(s32 *out) {
 }
 
 extern "C" s32 sceKernelCreateSema(void *, u32, s32, s32, void *);
-extern "C" void v_ad(PsLL *, s32 *) __asm__("func_0002D2F0");
-extern "C" s32 v_cm(s32 *, void *) __asm__("func_0002CDCC");
 
-extern "C" s32 v_cm(s32 *out, void *name) {
+extern "C" s32 func_0002CDCC(s32 *out, void *name) {
     s32 *o = (s32 *) operator new(12);
     s32 s, e;
     if (o == 0) return -5;
@@ -751,7 +747,7 @@ extern "C" s32 v_cm(s32 *out, void *name) {
             o[1] = e;
             o[2] = -1;
             *out = o[0];
-            v_ad(&D_00045B9C, o);
+            func_0002D2F0(&D_00045B9C, (s32) o);
             return 0;
         }
     }
@@ -761,23 +757,21 @@ extern "C" s32 v_cm(s32 *out, void *name) {
 
 extern "C" s32 sceKernelDeleteSema(s32);
 extern "C" s32 sceKernelDeleteEventFlag(s32);
-extern "C" void v_k3(PsLL *, s32) __asm__("func_0002D374");
-extern "C" s32 v_f3(s32, s32 *) __asm__("func_0002CC7C");
-extern "C" void v_a3(s32 *, s32 *, s32, s32 *) __asm__("func_0002C76C");
+extern "C" s32 func_0002D374(PsLL *, s32);
 extern "C" s32 func_0002CE88(s32);
 
 extern "C" s32 func_0002CE88(s32 arg0) {
     s32 x;
-    s32 *obj = (s32 *) v_f3(arg0, &x);
+    s32 *obj = (s32 *) func_0002CC7C(arg0, &x);
     if (obj != 0) {
         if (sceKernelDeleteSema(obj[0]) != 0) return -5;
         if (sceKernelDeleteEventFlag(obj[1]) != 0) return -5;
         __asm__ volatile("" ::: "memory"); /* stand-in */
-        v_k3(&D_00045B9C, x);
+        func_0002D374(&D_00045B9C, x);
         delete (char *) obj;
         return 0;
     }
-    v_a3((s32 *) "OSW_ER osw_mutex_destroy(long unsigned int)", (s32 *) "VideoCore/Shell/OsWrap/psp/OsWrapApi_Mtx.cpp", 0x8B, (s32 *) "pItem != NULL");
+    func_0002C76C((s32 *) "OSW_ER osw_mutex_destroy(long unsigned int)", (s32 *) "VideoCore/Shell/OsWrap/psp/OsWrapApi_Mtx.cpp", 0x8B, (s32 *) "pItem != NULL");
     return -5;
 }
 
@@ -842,20 +836,18 @@ extern "C" s32 func_0002D010(s32 arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D010);
 #endif
 
-extern "C" s32 q2D0C0_wait(s32 id, s32 n, void *t) __asm__("sceKernelWaitSema");
 extern "C" s32 sceKernelSignalSema(s32 id, s32 n);
-extern "C" s32 q2D0C0_tid(void) __asm__("sceKernelGetThreadId");
-extern "C" s32 *q2D0C0_get(void *, void *) __asm__("func_0002CC7C");
+extern "C" s32 sceKernelGetThreadId(void);
 
 extern "C" s32 func_0002D0C0(s32 a) {
     s32 sp[4];
     s32 r = 0;
-    s32 *o = q2D0C0_get((void *)a, sp);
+    s32 *o = (s32 *) func_0002CC7C(a, sp);
     if (o == 0) return -5;
-    if (q2D0C0_wait(o[0], 1, 0) != 0) {
+    if (sceKernelWaitSema(o[0], 1, 0) != 0) {
         r = -5;
     } else {
-        if (o[2] == q2D0C0_tid()) {
+        if (o[2] == sceKernelGetThreadId()) {
             o[2] = -1;
             sceKernelSetEventFlag(o[1], 1);
         } else {
@@ -866,16 +858,14 @@ extern "C" s32 func_0002D0C0(s32 a) {
     return r;
 }
 
-extern "C" s32 sema_wait_2D160(s32 id, s32 n, void *t) __asm__("sceKernelWaitSema");
 extern "C" s32 sceKernelSignalSema(s32 id, s32 n);
-extern "C" s32 *get_2D160(void *, void *) __asm__("func_0002CC7C");
 
 extern "C" s32 func_0002D160(void *a) {
     s32 sp[4];
     s32 r = 0;
-    s32 *o = get_2D160(a, sp);
+    s32 *o = (s32 *) func_0002CC7C((s32) a, sp);
     if (o == 0) return -5;
-    if (sema_wait_2D160(o[0], 1, 0) == 0) {
+    if (sceKernelWaitSema(o[0], 1, 0) == 0) {
         o[2] = 0;
         sceKernelSetEventFlag(o[1], 1);
         sceKernelSignalSema(o[0], 1);
@@ -889,11 +879,9 @@ s32 func_0002D1DC(void) {
     return -9;
 }
 
-extern Class_000442F0 g45B9C __asm__("D_00045B9C");
-
 extern "C" s32 func_0002D1E4(s32 init, s32 prio) {
-    if (prio == 0xFFFF && init == 1) new (&g45B9C) Class_000442F0();
-    if (prio == 0xFFFF && init == 0) g45B9C.~Class_000442F0();
+    if (prio == 0xFFFF && init == 1) new ((Class_000442F0 *) &D_00045B9C) Class_000442F0();
+    if (prio == 0xFFFF && init == 0) ((Class_000442F0 *) &D_00045B9C)->Class_000442F0::~Class_000442F0();
 }
 
 void func_0002D260(void) {
@@ -904,18 +892,18 @@ void func_0002D280(void) {
     func_0002D1E4(0, 0xFFFF);
 }
 
-s32 func_0002D2A0(void) {
+s32 *func_0002D2A0(void *arg0, s32 arg1) {
     s32 *temp_v0;
     s32 var_v0;
 
-    temp_v0 = ((s32 *(*)(void)) func_0002D444)();
+    temp_v0 = (s32 *) func_0002D444((s32) arg0, arg1);
     if (temp_v0 != NULL) {
         var_v0 = *temp_v0;
     } else {
         func_0002C76C((s32 *) "T CItemList<T>::Get(int) [with T = MutexParam*]", &D_00044288, 0x7E, &D_000442AC);
         var_v0 = 0;
     }
-    return var_v0;
+    return (s32 *) var_v0;
 }
 
 extern "C" s32 func_0002D2F0(PsLL *l, s32 v) {
@@ -945,17 +933,14 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00044288);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_000442AC);
 
-extern char s_0002D374b[] __asm__("D_00044288");
-extern char s_0002D374c[] __asm__("D_000442AC");
 extern const char D_000442B0[64] = "T CItemList<T>::Remove(int) [with T = MutexParam*]";
-extern "C" s32 func_0002D374_a(PsLL *, s32) __asm__("func_0002D374");
 
-extern "C" s32 func_0002D374_a(PsLL *l, s32 i) {
+extern "C" s32 func_0002D374(PsLL *l, s32 i) {
     s32 v;
     PsLN *c;
     s32 r;
     if (i < 0 || i >= l->count) {
-        func_0002C76C((s32 *) D_000442B0, (s32 *) s_0002D374b, 0x53, (s32 *) s_0002D374c);
+        func_0002C76C((s32 *) D_000442B0, (s32 *) &D_00044288, 0x53, (s32 *) &D_000442AC);
         r = 0;
     } else {
     register PsLN *n __asm__("$2") = l->head; /* stand-in */
@@ -1003,7 +988,7 @@ extern "C" s32 func_0002D4DC(s32 obj, s32 outp) {
     s32 n = D_00045BA8.count;
     s32 i;
     for (i = 0; i < n; i++) {
-        r = func_0002DD18_b(&D_00045BA8, i);
+        r = func_0002DD18(&D_00045BA8, i);
         if (r[12] == obj) break;
         r = 0;
     }
@@ -1082,24 +1067,21 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_0004432C);
 
 extern "C" s32 sceKernelWaitThreadEnd(s32, s32);
 extern "C" s32 sceKernelDeleteThread(s32);
-extern "C" void v_k(s32, s32) __asm__("func_0002DDEC");
-extern "C" s32 v_f(s32, s32 *) __asm__("func_0002D4DC");
-extern "C" void v_a(s32 *, s32 *, s32, s32 *) __asm__("func_0002C76C");
+extern "C" void func_0002DDEC(s32, s32);
 extern s32 D_0004432C[];
 extern s32 D_00044388[];
-extern "C" s32 v_d(s32) __asm__("func_0002D6D8");
 
-extern "C" s32 v_d(s32 arg0) {
+extern "C" s32 func_0002D6D8(s32 arg0) {
     s32 x;
-    s32 obj = v_f(arg0, &x);
+    s32 obj = func_0002D4DC(arg0, (s32) &x);
     if (obj != 0) {
         sceKernelWaitThreadEnd(*(s32 *) (obj + 0x34), 0);
         if (sceKernelDeleteThread(*(s32 *) (obj + 0x34)) != 0) return -5;
-        v_k((s32) &D_00045BA8, x);
+        func_0002DDEC((s32) &D_00045BA8, x);
         delete (char *) obj;
         return 0;
     }
-    v_a((s32 *) "OSW_ER osw_task_delete(long unsigned int)", D_0004432C, 0x8E, D_00044388);
+    func_0002C76C((s32 *) "OSW_ER osw_task_delete(long unsigned int)", D_0004432C, 0x8E, D_00044388);
     return -5;
 }
 
@@ -1115,7 +1097,7 @@ extern "C" void func_0002D768(void) {
     s32 *e = 0;
     if (n > 0) {
         do {
-            e = func_0002DD18_b(&D_00045BA8, i);
+            e = func_0002DD18(&D_00045BA8, i);
             i++;
             if (e[13] == tid) goto found;
         } while (__builtin_expect(i < n, 0));
@@ -1130,23 +1112,19 @@ found:
 }
 
 extern "C" s32 sceKernelTerminateDeleteThread(s32);
-extern "C" void v_k(s32, s32) __asm__("func_0002DDEC");
-extern "C" s32 v_f(s32, s32 *) __asm__("func_0002D4DC");
-extern "C" void v_a(s32 *, s32 *, s32, s32 *) __asm__("func_0002C76C");
 extern s32 D_0004432C[];
 extern s32 D_00044388[];
-extern "C" s32 v_t(s32) __asm__("func_0002D828");
 
-extern "C" s32 v_t(s32 arg0) {
+extern "C" s32 func_0002D828(s32 arg0) {
     s32 x;
-    s32 obj = v_f(arg0, &x);
+    s32 obj = func_0002D4DC(arg0, (s32) &x);
     if (obj != 0) {
         if (sceKernelTerminateDeleteThread(*(s32 *) (obj + 0x34)) != 0) return -5;
-        v_k((s32) &D_00045BA8, x);
+        func_0002DDEC((s32) &D_00045BA8, x);
         delete (char *) obj;
         return 0;
     }
-    v_a((s32 *) "OSW_ER osw_task_kill(long unsigned int)", D_0004432C, 0xC2, D_00044388);
+    func_0002C76C((s32 *) "OSW_ER osw_task_kill(long unsigned int)", D_0004432C, 0xC2, D_00044388);
     return 0;
 }
 

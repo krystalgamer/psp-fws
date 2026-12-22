@@ -6,24 +6,21 @@
 
 extern PsLL D_00045B9C;
 extern PsLL D_00045BA8;
-s32 *func_0002D2A0_b(PsLL *, s32) __asm__("func_0002D2A0");
-s32 *func_0002DD18_b(PsLL *, s32) __asm__("func_0002DD18");
 
 
 
 
-extern "C" s32 q2D0C0_tid(void) __asm__("sceKernelGetThreadId");
+extern "C" s32 sceKernelGetThreadId(void);
 
 #if FW_VERSION == 100
-extern "C" s32 q_2DA5C(s32 *out) __asm__("func_0002DA5C");
-extern "C" s32 q_2DA5C(s32 *out) {
+extern "C" s32 func_0002DA5C(s32 *out) {
     s32 i = 0;
-    s32 tid = q2D0C0_tid();
+    s32 tid = sceKernelGetThreadId();
     s32 n = D_00045BA8.count;
     *out = 0;
     if (n > 0) {
         do {
-            s32 *e = func_0002DD18_b(&D_00045BA8, i);
+            s32 *e = func_0002DD18(&D_00045BA8, i);
             i++;
             if (e[0x34 / 4] == tid) {
                 *out = e[0x30 / 4];
@@ -53,15 +50,13 @@ M2C_UNK *func_0002DB20(s32 arg0) {
 }
 
 extern "C" s32 sceKernelChangeThreadPriority(s32, s32);
-extern "C" s32 v_f2(s32, s32 *) __asm__("func_0002D4DC");
-extern "C" void v_a2(s32 *, s32 *, s32, s32 *) __asm__("func_0002C76C");
 extern s32 D_0004432C[];
 extern s32 D_00044388[];
 extern "C" s32 func_0002DB58(s32, s32);
 
 extern "C" s32 func_0002DB58(s32 arg0, s32 arg1) {
     s32 x;
-    s32 obj = v_f2(arg0, &x);
+    s32 obj = func_0002D4DC(arg0, (s32) &x);
     if (obj != 0) {
         *(s32 *) (obj + 0x28) = arg1;
         if (*(u8 *) (obj + 0x38) != 0) {
@@ -69,7 +64,7 @@ extern "C" s32 func_0002DB58(s32 arg0, s32 arg1) {
         }
         return 0;
     }
-    v_a2((s32 *) "OSW_ER osw_task_set_priority(long unsigned int, long unsigned int)", D_0004432C, 0x15D, D_00044388);
+    func_0002C76C((s32 *) "OSW_ER osw_task_set_priority(long unsigned int, long unsigned int)", D_0004432C, 0x15D, D_00044388);
     return -5;
 }
 
@@ -100,11 +95,9 @@ extern "C" s32 func_0002DBE4(u32 taskId, u32 *out) {
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002DBE4);
 #endif
 
-extern Class_00044588 g45BA8 __asm__("D_00045BA8");
-
 extern "C" s32 func_0002DC5C(s32 init, s32 prio) {
-    if (prio == 0xFFFF && init == 1) new (&g45BA8) Class_00044588();
-    if (prio == 0xFFFF && init == 0) g45BA8.~Class_00044588();
+    if (prio == 0xFFFF && init == 1) new ((Class_00044588 *) &D_00045BA8) Class_00044588();
+    if (prio == 0xFFFF && init == 0) ((Class_00044588 *) &D_00045BA8)->Class_00044588::~Class_00044588();
 }
 
 void func_0002DCD8(void) {
@@ -115,18 +108,18 @@ void func_0002DCF8(void) {
     func_0002DC5C(0, 0xFFFF);
 }
 
-s32 func_0002DD18(void) {
+s32 *func_0002DD18(void *arg0, s32 arg1) {
     s32 *temp_v0;
     s32 var_v0;
 
-    temp_v0 = ((s32 *(*)(void)) func_0002DEBC)();
+    temp_v0 = (s32 *) func_0002DEBC((s32) arg0, arg1);
     if (temp_v0 != NULL) {
         var_v0 = *temp_v0;
     } else {
         func_0002C76C((s32 *) "T CItemList<T>::Get(int) [with T = taskManagementItem*]", &D_00044518, 0x7E, &D_0004453C);
         var_v0 = 0;
     }
-    return var_v0;
+    return (s32 *) var_v0;
 }
 
 extern "C" s32 func_0002DD68(PsLL *l, s32 v) {
@@ -156,17 +149,14 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_00044518);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_0004453C);
 
-extern char s_0002DDECb[] __asm__("D_00044518");
-extern char s_0002DDECc[] __asm__("D_0004453C");
 extern const char D_00044540[72] = "T CItemList<T>::Remove(int) [with T = taskManagementItem*]";
-extern "C" s32 func_0002DDEC_a(PsLL *, s32) __asm__("func_0002DDEC");
 
-extern "C" s32 func_0002DDEC_a(PsLL *l, s32 i) {
+extern "C" s32 func_0002DDEC(PsLL *l, s32 i) {
     s32 v;
     PsLN *c;
     s32 r;
     if (i < 0 || i >= l->count) {
-        func_0002C76C((s32 *) D_00044540, (s32 *) s_0002DDECb, 0x53, (s32 *) s_0002DDECc);
+        func_0002C76C((s32 *) D_00044540, (s32 *) &D_00044518, 0x53, (s32 *) &D_0004453C);
         r = 0;
     } else {
     register PsLN *n __asm__("$2") = l->head; /* stand-in */
@@ -211,12 +201,11 @@ Class_00044588::~Class_00044588() {
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_00044588);
 
-extern "C" s32 *g_0002F30C(s32) __asm__("func_0002F30C");
 extern "C" s32 sce_paf_private_fopen(char *, const char *);
 extern "C" s32 *func_0002DF54(char *a0);
 
 extern "C" s32 *func_0002DF54(char *a0) {
-    s32 *o = g_0002F30C(4);
+    s32 *o = func_0002F30C(4);
     if (o == 0) return 0;
     s32 f = sce_paf_private_fopen(a0, "r");
     o[0] = f;
@@ -922,8 +911,8 @@ s32 func_0002F2E0(s32 arg0) {
     return (M2C_FIELD(arg0, u8 *, 0) << 0x18) + (M2C_FIELD(arg0, u8 *, 1) << 0x10) + (M2C_FIELD(arg0, u8 *, 2) << 8) + M2C_FIELD(arg0, u8 *, 3);
 }
 
-void func_0002F30C(s32 arg0) {
-    sce_paf_private_malloc();
+s32 *func_0002F30C(s32 arg0) {
+    return (s32 *) sce_paf_private_malloc(arg0);
 }
 
 void func_0002F328(void *p) { if (p) { sce_paf_private_free(p); } }
@@ -3536,13 +3525,12 @@ s32 func_00034610(s32 arg0) {
 }
 
 extern "C" void func_c42(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) __asm__("_ZN14Class_00042AE0C2Eiiii");
-extern "C" void func_4D64_2(void *a0, s32 a1) __asm__("func_00004D64");
 
 extern "C" void func_00034674(s32 a0, s32 a1) {
     char *self = (char *)a0;
     func_c42(self, a1, (s32)&D_00044D98, 0, 3);
     *(s32 *)self = (s32)&D_00044DF0;
-    func_4D64_2(self + 0x20, 0);
+    func_00004D64((s32 *) (self + 0x20), 0);
     *(s32 *)(self + 0x24) = 0;
 }
 
@@ -3550,7 +3538,7 @@ extern "C" void func_000346C4(s32 a0, s32 a1) {
     char *self = (char *)a0;
     func_c42(self, a1, (s32)&D_00044D98, 0, 3);
     *(s32 *)self = (s32)&D_00044DF0;
-    func_4D64_2(self + 0x20, 0);
+    func_00004D64((s32 *) (self + 0x20), 0);
     *(s32 *)(self + 0x24) = 0;
 }
 
@@ -3737,10 +3725,8 @@ void func_00034C9C(void *arg0) {
     }
 }
 
-extern void **D_00046378_o __asm__("D_00046378");
-
 extern "C" void func_00034CE0(s32 a0) {
-    void **o = D_00046378_o;
+    void **o = (void **) D_00046378;
     if (__builtin_expect(o != 0, 0)) {
         void **vt = (void **)*o;
         register s32 b __asm__("$5") = a0; /* stand-in */
@@ -3749,9 +3735,7 @@ extern "C" void func_00034CE0(s32 a0) {
     }
 }
 
-extern "C" void q34D24(void) __asm__("func_00034D24");
-
-extern "C" void q34D24(void) {
+extern "C" void func_00034D24(void) {
 }
 
 Class_00044E20::~Class_00044E20() {

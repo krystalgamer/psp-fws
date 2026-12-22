@@ -701,15 +701,13 @@ s32 func_0002A20C(void *arg0, u32 arg1) {
 }
 
 extern "C" s32 func_0002E8CC(...);
-extern "C" s32 func_0002EA60_a(...) __asm__("func_0002EA60");
-extern "C" s32 func_0002EB28_a(...) __asm__("func_0002EB28");
 #if FW_VERSION != 100
 extern "C" s32 func_00029F7C(...);
 #endif
 extern "C" s32 func_0002EE78(...);
 extern "C" s32 func_0002EF04(...);
 extern "C" s32 func_0002EFD8(...);
-extern "C" void func_0002AF60_a(...) __asm__("func_0002AF60");
+extern "C" s32 func_0002AF60(PsLL *, s32);
 extern "C" s32 sce_paf_private_memcmp(const void *, const void *, u32);
 extern const char D_00043BFC[];
 extern const char D_00043C04[];
@@ -731,7 +729,7 @@ extern "C" void func_0002A21C(void *arg0, void *arg1, void *arg2) {
     r = func_0002E8CC(arg1, arg2, (u8 *) arg0 + 4, &a, &b);
     M2C_FIELD(arg0, s32 *, 0) = r;
     if (r != 0) goto fail;
-    r = func_0002EA60_a((u8 *) arg0 + 4, (u8 *) arg0 + 0x4C);
+    r = func_0002EA60((s32 *) ((u8 *) arg0 + 4), (u8 *) arg0 + 0x4C);
     M2C_FIELD(arg0, s32 *, 0) = r;
     if (r != 0) goto fail;
     if (sce_paf_private_memcmp((u8 *) arg0 + 0x4C, D_00043BFC, 4) != 0 &&
@@ -739,7 +737,7 @@ extern "C" void func_0002A21C(void *arg0, void *arg1, void *arg2) {
         M2C_FIELD(arg0, s32 *, 0) = 3;
         goto fail;
     }
-    r = func_0002EB28_a((u8 *) arg0 + 4, (u8 *) arg0 + 0xC);
+    r = func_0002EB28((s32 *) ((u8 *) arg0 + 4), (u8 *) arg0 + 0xC);
     M2C_FIELD(arg0, s32 *, 0) = r;
     if (r != 0) goto fail;
     p = operator new(0x1C);
@@ -765,7 +763,7 @@ extern "C" void func_0002A21C(void *arg0, void *arg1, void *arg2) {
         if (M2C_FIELD(q, s32 *, 8) > 0) {
             n = operator new(4);
             M2C_FIELD(n, void **, 0) = q;
-            func_0002AF60_a((u8 *) arg0 + 0x20, n);
+            func_0002AF60((PsLL *) ((u8 *) arg0 + 0x20), (s32) n);
         } else {
             operator delete(q);
         }
@@ -796,7 +794,7 @@ extern "C" void func_0002A43C(void *arg0, void *arg1, void *arg2) {
     r = func_0002E8CC(arg1, arg2, (u8 *) arg0 + 4, &a, &b);
     M2C_FIELD(arg0, s32 *, 0) = r;
     if (r != 0) goto fail;
-    r = func_0002EA60_a((u8 *) arg0 + 4, (u8 *) arg0 + 0x4C);
+    r = func_0002EA60((s32 *) ((u8 *) arg0 + 4), (u8 *) arg0 + 0x4C);
     M2C_FIELD(arg0, s32 *, 0) = r;
     if (r != 0) goto fail;
     if (sce_paf_private_memcmp((u8 *) arg0 + 0x4C, D_00043BFC, 4) != 0 &&
@@ -804,7 +802,7 @@ extern "C" void func_0002A43C(void *arg0, void *arg1, void *arg2) {
         M2C_FIELD(arg0, s32 *, 0) = 3;
         goto fail;
     }
-    r = func_0002EB28_a((u8 *) arg0 + 4, (u8 *) arg0 + 0xC);
+    r = func_0002EB28((s32 *) ((u8 *) arg0 + 4), (u8 *) arg0 + 0xC);
     M2C_FIELD(arg0, s32 *, 0) = r;
     if (r != 0) goto fail;
     p = operator new(0x1C);
@@ -830,7 +828,7 @@ extern "C" void func_0002A43C(void *arg0, void *arg1, void *arg2) {
         if (M2C_FIELD(q, s32 *, 8) > 0) {
             n = operator new(4);
             M2C_FIELD(n, void **, 0) = q;
-            func_0002AF60_a((u8 *) arg0 + 0x20, n);
+            func_0002AF60((PsLL *) ((u8 *) arg0 + 0x20), (s32) n);
         } else {
             operator delete(q);
         }
@@ -939,16 +937,13 @@ void *func_0002A7C0(void *arg0, s32 arg1) {
     return var_v0;
 }
 
-extern char s_0002A810b[] __asm__("D_00043C3C");
-extern char s_0002A810c[] __asm__("D_00043C60");
-extern "C" s32 func_0002A810_a(PsLL *, s32) __asm__("func_0002A810");
-
-extern "C" s32 func_0002A810_a(PsLL *l, s32 i) {
+extern "C" s32 func_0002A810(void *l_, s32 i) {
+    PsLL *l = (PsLL *) l_;
     s32 v;
     PsLN *c;
     s32 r;
     if (i < 0 || i >= l->count) {
-        func_0002C76C((s32 *) "T CItemList<T>::Remove(int) [with T = TMpsInfo*]", (s32 *) s_0002A810b, 0x53, (s32 *) s_0002A810c);
+        func_0002C76C((s32 *) "T CItemList<T>::Remove(int) [with T = TMpsInfo*]", (s32 *) &D_00043C3C, 0x53, (s32 *) &D_00043C60);
         r = 0;
     } else {
     register PsLN *n __asm__("$2") = l->head; /* stand-in */
@@ -1060,8 +1055,6 @@ s32 func_0002AA78(void) {
     return var_v0;
 }
 
-extern char s_0002AAC8b[] __asm__("D_00043C3C");
-extern char s_0002AAC8c[] __asm__("D_00043C60");
 extern "C" s32 func_0002AAC8(PsLL *, s32);
 
 extern "C" s32 func_0002AAC8(PsLL *l, s32 i) {
@@ -1069,7 +1062,7 @@ extern "C" s32 func_0002AAC8(PsLL *l, s32 i) {
     PsLN *c;
     s32 r;
     if (i < 0 || i >= l->count) {
-        func_0002C76C((s32 *) "T CItemList<T>::Remove(int) [with T = TClip*]", (s32 *) s_0002AAC8b, 0x53, (s32 *) s_0002AAC8c);
+        func_0002C76C((s32 *) "T CItemList<T>::Remove(int) [with T = TClip*]", (s32 *) &D_00043C3C, 0x53, (s32 *) &D_00043C60);
         r = 0;
     } else {
     register PsLN *n __asm__("$2") = l->head; /* stand-in */
@@ -1094,16 +1087,13 @@ extern "C" s32 func_0002AAC8(PsLL *l, s32 i) {
     return r;
 }
 
-extern char s_0002AB98b[] __asm__("D_00043C3C");
-extern char s_0002AB98c[] __asm__("D_00043C60");
-extern "C" s32 func_0002AB98_a(PsLL *, s32) __asm__("func_0002AB98");
-
-extern "C" s32 func_0002AB98_a(PsLL *l, s32 i) {
+extern "C" s32 func_0002AB98(void *l_, s32 i) {
+    PsLL *l = (PsLL *) l_;
     s32 v;
     PsLN *c;
     s32 r;
     if (i < 0 || i >= l->count) {
-        func_0002C76C((s32 *) "T CItemList<T>::Remove(int) [with T = TPlayList*]", (s32 *) s_0002AB98b, 0x53, (s32 *) s_0002AB98c);
+        func_0002C76C((s32 *) "T CItemList<T>::Remove(int) [with T = TPlayList*]", (s32 *) &D_00043C3C, 0x53, (s32 *) &D_00043C60);
         r = 0;
     } else {
     register PsLN *n __asm__("$2") = l->head; /* stand-in */
@@ -1155,16 +1145,13 @@ void func_0002ACEC(s32 **arg0) {
     *arg0 = &D_00043F30;
 }
 
-extern char s_0002ACFCb[] __asm__("D_00043C3C");
-extern char s_0002ACFCc[] __asm__("D_00043C60");
-extern "C" s32 func_0002ACFC_a(PsLL *, s32) __asm__("func_0002ACFC");
-
-extern "C" s32 func_0002ACFC_a(PsLL *l, s32 i) {
+extern "C" s32 func_0002ACFC(s32 **l_, s32 i) {
+    PsLL *l = (PsLL *) l_;
     s32 v;
     PsLN *c;
     s32 r;
     if (i < 0 || i >= l->count) {
-        func_0002C76C((s32 *) "T CItemList<T>::Remove(int) [with T = sceUmdvSequenceInfo_Stream*]", (s32 *) s_0002ACFCb, 0x53, (s32 *) s_0002ACFCc);
+        func_0002C76C((s32 *) "T CItemList<T>::Remove(int) [with T = sceUmdvSequenceInfo_Stream*]", (s32 *) &D_00043C3C, 0x53, (s32 *) &D_00043C60);
         r = 0;
     } else {
     register PsLN *n __asm__("$2") = l->head; /* stand-in */
@@ -1212,17 +1199,15 @@ extern "C" s32 func_0002ADCC(PsLL *l, s32 v) {
     return q;
 }
 
-extern char s_0002AE50b[] __asm__("D_00043C3C");
-extern char s_0002AE50c[] __asm__("D_00043C60");
 extern const char D_00043EE4[60] = "T CItemList<T>::Remove(int) [with T = TEpMap*]";
-extern "C" s32 func_0002AE50_a(PsLL *, s32) __asm__("func_0002AE50");
 
-extern "C" s32 func_0002AE50_a(PsLL *l, s32 i) {
+extern "C" s32 func_0002AE50(void *l_, s32 i) {
+    PsLL *l = (PsLL *) l_;
     s32 v;
     PsLN *c;
     s32 r;
     if (i < 0 || i >= l->count) {
-        func_0002C76C((s32 *) D_00043EE4, (s32 *) s_0002AE50b, 0x53, (s32 *) s_0002AE50c);
+        func_0002C76C((s32 *) D_00043EE4, (s32 *) &D_00043C3C, 0x53, (s32 *) &D_00043C60);
         r = 0;
     } else {
     register PsLN *n __asm__("$2") = l->head; /* stand-in */
