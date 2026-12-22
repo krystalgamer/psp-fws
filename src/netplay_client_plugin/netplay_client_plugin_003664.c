@@ -10,17 +10,17 @@ StrArr_00003E08::StrArr_00003E08(const VAlloc &a) : data(0), count(0), capacity(
 
 // symbol: func_00004C08
 
-extern "C" void func_00004C08(StrArr_00003E08 *self) {
-    if (self->data != NULL) {
-        s32 i = self->count - 1;
+void StrArr_00003E08::Destroy() {
+    if (data != NULL) {
+        s32 i = count - 1;
 
         if (i < 0) {
-            sce_paf_private_free2(self->data);
+            sce_paf_private_free2(data);
         } else {
-            for (i = self->count - 1; i >= 0; i--) {
-                self->data[i].~Str_00003E08();
+            for (i = count - 1; i >= 0; i--) {
+                data[i].~Str_00003E08();
             }
-            sce_paf_private_free2(self->data);
+            sce_paf_private_free2(data);
         }
     }
 }

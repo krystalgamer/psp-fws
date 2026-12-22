@@ -71,16 +71,15 @@ void func_0001906C(struct Unk_func_0001906C_0 *arg0) {
 }
 
 // symbol: func_000190E0
-extern "C" void func_000190E0(s32 self_raw, s32 n) {
-    VStrArray *self = (VStrArray *)self_raw;
-    if (self->data == 0) {
-        self->data = (VStr *) sce_paf_private_malloc2(n * sizeof(Str_00011150));
-        self->capacity = n;
+void VStrArray::Reserve(s32 n) {
+    if (this->data == 0) {
+        this->data = (VStr *) sce_paf_private_malloc2(n * sizeof(Str_00011150));
+        this->capacity = n;
         return;
     }
     Str_00011150 *nd = (Str_00011150 *) sce_paf_private_malloc2(n * sizeof(Str_00011150));
-    for (s32 i = 0; i < self->count; i++) {
-        Str_00011150 *src = (Str_00011150 *) &self->data[i];
+    for (s32 i = 0; i < this->count; i++) {
+        Str_00011150 *src = (Str_00011150 *) &this->data[i];
         Str_00011150 *p = &nd[i];
         if (p != 0) {
             p->buf = &PRX_ZERO;
@@ -88,15 +87,15 @@ extern "C" void func_000190E0(s32 self_raw, s32 n) {
             *(VStr *) p = *(VStr *) src;
         }
     }
-    for (s32 i = 0; i < self->count; i++) {
-        ((Str_00011150 *) &self->data[i])->~Str_00011150();
+    for (s32 i = 0; i < this->count; i++) {
+        ((Str_00011150 *) &this->data[i])->~Str_00011150();
     }
     {
-        VStr *old = self->data;
+        VStr *old = this->data;
         sce_paf_private_free2(old);
     }
-    self->data = (VStr *) nd;
-    self->capacity = n;
+    this->data = (VStr *) nd;
+    this->capacity = n;
 }
 
 Class_00022B58_2::~Class_00022B58_2() {

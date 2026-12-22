@@ -164,15 +164,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00024EF0", func_000250DC);
 
 // symbol: func_00025124
 
-extern "C" s32 func_00025124(s32 self_raw) {
-    MsvQueOwner_18700 *self = (MsvQueOwner_18700 *)self_raw;
+s32 MsvQueOwner_18700::Post_00025124() {
     CMsg msg;
 
     msg.type = 2;
     msg.arg0 = 0;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 
@@ -188,29 +187,27 @@ s32 func_0002515C_v100(void *arg0) {
 
 // symbol: func_000251A0
 
-extern "C" s32 func_000251A0(s32 self_raw, s32 a1) {
-    MsvQueOwner_18700 *self = (MsvQueOwner_18700 *)self_raw;
+s32 MsvQueOwner_18700::Post_000251A0(s32 a1) {
     CMsg msg;
 
     msg.type = 4;
     msg.arg0 = a1;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 
 // symbol: func_000251DC
 
-extern "C" s32 func_000251DC(s32 self_raw, s32 a1) {
-    MsvQueOwner_18700 *self = (MsvQueOwner_18700 *)self_raw;
+s32 MsvQueOwner_18700::Post_000251DC(s32 a1) {
     CMsg msg;
 
     msg.type = 5;
     msg.arg0 = a1;
     msg.arg1 = 0;
     msg.arg2 = 0;
-    self->que.Push(&msg);
+    que.Push(&msg);
     return 0;
 }
 

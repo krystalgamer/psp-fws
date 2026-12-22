@@ -187,6 +187,8 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV16Class_00024F70_2 is data (vptr = label - 8 + 8) */
+struct PhLoadState;
+extern "C" void func_0001FD28(PhLoadState *);
 class Class_00024F70_2 : public Class_00024FA8_2 {
 public:
     virtual ~Class_00024F70_2();
@@ -425,12 +427,13 @@ public:
 
 #ifdef __cplusplus
 /* an array of 4-byte values (template instance; real class unknown) */
+extern "C" void func_00009C34(void *, s32);
 class PArr_00018B30 {
 public:
     s32 *data;
     s32 count;
     s32 capacity;
-    void Reserve(s32 n) __asm__("func_00009C34");
+    inline void Reserve(s32 n) { func_00009C34(this, n); }
     void PushBack(const s32 &v);
 };
 #endif
@@ -854,7 +857,7 @@ class Class_000250D0 : public Class_00024EC8 {
 public:
     Class_000250D0(Str_0000389C n) : Class_00024EC8(n), unk10(0), map0(0), map1(0), map2(0) {}
     virtual ~Class_000250D0();
-    void LoadExif() __asm__("func_0001FD28");
+    inline void LoadExif() { func_0001FD28((PhLoadState *)this); }
     s32 unk10;
     PhOwnedMap *map0;           /* +0x14 */
     PhOwnedMap *map1;           /* +0x18 */
@@ -1777,11 +1780,13 @@ struct VMapInsertResult {
 
 #ifdef __cplusplus
 /* a string-keyed binary-tree map (template instance; real name unknown) */
+class VMap;
+extern "C" VMapNode *func_0001307C(VMap *, const VMapPair &, bool *);
 class VMap {
 public:
     VMapNode *root;
     s32 count;
-    VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_0001307C");
+    inline VMapNode *InsertNode(const VMapPair &kv, bool *inserted) { return func_0001307C(this, kv, inserted); }
     VMapInsertResult Insert(const VMapPair &kv);
 };
 #endif
@@ -1998,6 +2003,7 @@ public:
 /* a JPEG file's EXIF data (NULL without an APP1 segment) */
 extern "C" PhExif *func_0002BF84(const char *path);
 /* an item whose orientation is read once from its file's map (real class unknown) */
+extern "C" u16 func_0001A534(void *);
 class PhOrientItem {
 public:
     virtual void v00();
@@ -2014,7 +2020,7 @@ public:
     paf::ImageExtent size;          /* +0x1C */
     s32 unk24;
     u16 orient;                     /* +0x28 */
-    u16 GetOrient() __asm__("func_0001A534");
+    inline u16 GetOrient() { return func_0001A534(this); }
     paf::ImageExtent GetSize() __asm__("func_0001A430");
 };
 /* the loader state reached through +0x54 -> +0x14: the map once loaded (real class unknown) */
@@ -2028,15 +2034,19 @@ struct PhLoadInfo {
     u8 unk0[0x14];
     PhLoadState *state;         /* +0x14 */
 };
+extern "C" u16 func_0001D924(void *);
 class PhOrientItem2 : public PhOrientItem {
 public:
     u8 unk2A[0x2A];
     PhLoadInfo *info;           /* +0x54 */
-    u16 GetOrient2() __asm__("func_0001D924");
+    inline u16 GetOrient2() { return func_0001D924(this); }
 };
 #endif
 
 #ifdef __cplusplus
+class PhAsyncLoader;
+extern "C" void func_0000529C(PhAsyncLoader *, void (*)(s32), s32);
+extern "C" void func_0001B280(PhAsyncLoader *, void (*)(PhAsyncLoader *, s32, s32), s32);
 class PhAsyncLoader;
 /* a waiter for the second load stage (cb, arg, next) */
 struct PhStageWaiter {
@@ -2065,8 +2075,8 @@ public:
     PhLoaderWaiter *waiters;        /* +0x30 */
     PhStageWaiter *stageWaiters;   /* +0x34 */
     s32 job;                        /* +0x38 */
-    void LoadStage(void (*cb)(s32 arg), s32 arg) __asm__("func_0000529C");
-    void When(void (*cb)(PhAsyncLoader *l, s32 result, s32 arg), s32 arg) __asm__("func_0001B280");
+    inline void LoadStage(void (*cb)(s32 arg), s32 arg) { func_0000529C(this, cb, arg); }
+    inline void When(void (*cb)(PhAsyncLoader *l, s32 result, s32 arg), s32 arg) { func_0001B280(this, cb, arg); }
 };
 #endif
 
@@ -2074,10 +2084,16 @@ public:
 extern char D_00030568[];
 extern char D_00030584[];
 /* the photo viewer state (its zoom page flag at +0x1E; real class unknown) */
+struct PhViewer;
+#if FW_VERSION == 100
+extern "C" void func_0001D298(void *);
+#else
+extern "C" M2C_UNK func_0001D298(...);
+#endif
 struct PhViewer {
     u8 unk0[0x1E];
     u8 zoomOpen;                /* +0x1E */
-    void CloseZoom() __asm__("func_0001D298");
+    inline void CloseZoom() { func_0001D298(this); }
 };
 #endif
 
@@ -2727,6 +2743,12 @@ extern "C" Class_000250E8 *func_0001EDA4(PhEntryOwner *o, s32 a);
 
 #ifdef __cplusplus
 /* a node with a child list at +0x3C (vtable slot 6 = child count, slot 12 = a status; real class unknown) */
+class PhNodeList;
+#if FW_VERSION < 150
+extern "C" PhNodeList *func_00007000(s32, u32);
+#else
+extern "C" M2C_UNK func_00007000(...);
+#endif
 class PhNodeList {
 public:
     virtual void v00();
@@ -2744,7 +2766,7 @@ public:
     virtual s32 Status();       /* +0x30 */
     u8 unk4[0x38];
     Arr_0001E1E4 items;         /* +0x3C */
-    PhNodeList *At(u32 i) __asm__("func_00007000");
+    inline PhNodeList *At(u32 i) { return (PhNodeList *)func_00007000((s32)this, i); }
 };
 extern "C" s32 func_0001CF54(PhNodeList **job);
 /* the browser state that opens the first usable child (real class unknown) */
@@ -3842,7 +3864,6 @@ void func_00004EC4(struct Unk_func_00003DCC_0 *arg0);
 void func_00005100(struct Unk_func_00003DCC_0 *arg0);
 M2C_UNK func_00005214(...);
 void func_0000527C(s32 arg0);
-s32 func_0000529C(s32, s32, s32);
 M2C_UNK func_00005468(void *);
 void func_00005534(void *arg0);
 void func_00005580(void);
@@ -3853,7 +3874,6 @@ void func_00006C40(struct Unk_vt_func_00006C40_arg0 **arg0, struct Unk_vt_func_0
 s32 func_00006E78(s32);
 void func_00006EA8(void *arg0);
 s32 func_00006F04(void *arg0, f32 time);
-M2C_UNK func_00007000(...);
 void func_000071D8(s32 arg0, s32 arg1, s32 arg2);
 void func_0000729C(void ***);
 s32 func_000074B8(void *arg0);
@@ -3885,7 +3905,6 @@ void func_00009BCC(...);
 #endif
 void func_00009C28(void *arg0, void **arg1);
 s32 func_00009C30(void);
-s32 func_00009C34(s32, s32);
 void func_00009C88(void);
 void func_00009CB8(s32 a, s32 b);
 void func_00009CDC(s32 a, s32 b);
@@ -4352,7 +4371,6 @@ void func_0001D144(s32);
 #else
 s32 func_0001D144(s32);
 #endif
-M2C_UNK func_0001D298(...);
 void func_0001D8DC(void **arg0, s32 arg1, s32 arg2);
 #if FW_VERSION < 271 && defined(__cplusplus)
 void func_0001DABC(s32 unused, bool on);

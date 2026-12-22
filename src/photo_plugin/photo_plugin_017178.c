@@ -2307,7 +2307,7 @@ void func_000182F8(void *arg0) {
     struct Unk_func_00004460_0 *temp_a0;
     struct Unk_func_00004460_0 *temp_s0;
 
-    func_0001D298();
+    ((void (*)(void))func_0001D298)();
     temp_a0 = M2C_FIELD(arg0, struct Unk_func_00004460_0 **, 4);
     if (M2C_FIELD(M2C_FIELD(temp_a0, void **, 0), s32 (**)(struct Unk_func_00004460_0 *), 0x10)(temp_a0) == 0) {
         temp_s0 = M2C_FIELD(arg0, struct Unk_func_00004460_0 **, 4);
@@ -2328,7 +2328,7 @@ void func_00006EA8(void *arg0) {
     struct Unk_func_00004460_0 *temp_a0;
     struct Unk_func_00004460_0 *temp_s0;
 
-    func_0001D298();
+    ((void (*)(void))func_0001D298)();
     temp_a0 = M2C_FIELD(arg0, struct Unk_func_00004460_0 **, 4);
     if (M2C_FIELD(M2C_FIELD(temp_a0, void **, 0), s32 (**)(struct Unk_func_00004460_0 *), 0x10)(temp_a0) == 0) {
         temp_s0 = M2C_FIELD(arg0, struct Unk_func_00004460_0 **, 4);
@@ -2362,7 +2362,7 @@ void func_000182F8(void *arg0) {
     struct Unk_func_00004460_0 *temp_a0;
     struct Unk_func_00004460_0 *temp_s0;
 
-    func_0001D298();
+    ((void (*)(void))func_0001D298)();
     temp_a0 = M2C_FIELD(arg0, struct Unk_func_00004460_0 **, 4);
     if (M2C_FIELD(M2C_FIELD(temp_a0, void **, 0), s32 (**)(struct Unk_func_00004460_0 *), 0xC)(temp_a0) == 0) {
         temp_s0 = M2C_FIELD(arg0, struct Unk_func_00004460_0 **, 4);
@@ -2377,7 +2377,7 @@ void func_0001B674(struct Unk_func_0001B674_0 *arg0) {
     struct Unk_func_00004460_0 *temp_a0;
     struct Unk_func_00004460_0 *temp_s0;
 
-    func_0001D298();
+    ((void (*)(void))func_0001D298)();
     temp_a0 = arg0->unk4;
     if (temp_a0->unk0->unk10(temp_a0) == 0) {
         temp_s0 = arg0->unk4;
@@ -3113,8 +3113,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001D144);
 #if FW_VERSION == 100
 // symbol: func_0001D298
 
-void PhViewer::CloseZoom() {
-    if (zoomOpen == 0) {
+extern "C" void func_0001D298(void *self_raw) {
+    PhViewer *self = (PhViewer *)self_raw;
+    if (self->zoomOpen == 0) {
         return;
     }
     const char *name = __builtin_expect(D_00031DE0 != 0, 1) ? D_00030568 : D_00030584;
@@ -3127,7 +3128,7 @@ void PhViewer::CloseZoom() {
     }
     ((paf::View *) D_00031B30)->PageClose(name);
     ((paf::View *) D_00031B30)->PageActivate((const char *) &D_000301C4);
-    zoomOpen = 0;
+    self->zoomOpen = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001D298);
@@ -4274,7 +4275,6 @@ extern const char D_00023C40[];
 extern const char D_00023C50[];
 extern const char D_00023B44[];
 extern const char D_00023B50[];
-extern "C" void func_0001B280(void *, void (*)(s32, s32, s32), void *);
 
 extern "C" s32 func_0000B73C(s32 arg0, s32 arg1) {
     ObjB73C *self = (ObjB73C *) arg0;
@@ -4299,7 +4299,7 @@ extern "C" s32 func_0000B73C(s32 arg0, s32 arg1) {
         }
         self->w->vfuncB0(&func_0000F110((PhNamedFile *) item), (idx << 16) | 4);
         if (item->f28 < 2) {
-            func_0001B280(item, func_0000BCCC, self);
+            func_0001B280((PhAsyncLoader *)item, (void (*)(PhAsyncLoader *, s32, s32))func_0000BCCC, (s32)self);
         } else {
             func_0000BB6C((s32) self, item->v14());
         }

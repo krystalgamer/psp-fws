@@ -15,11 +15,12 @@ void func_0001ADB4(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
-void Arr_0001ADC4::Destroy() {
-    VArrElem *p = this->data;
+extern "C" void func_0001ADC4(s32 self_raw) {
+    Arr_0001ADC4 *self = (Arr_0001ADC4 *)self_raw;
+    VArrElem *p = self->data;
 
     if (p != NULL) {
-        for (s32 i = this->count - 1; i >= 0; i--) {
+        for (s32 i = self->count - 1; i >= 0; i--) {
             p[i].~VArrElem();
         }
         sce_paf_private_free2(p);
@@ -32,11 +33,12 @@ void func_0001AE04(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
-void Arr_0001AE14::Destroy() {
-    VArrElem *p = this->data;
+extern "C" void func_0001AE14(s32 self_raw) {
+    Arr_0001AE14 *self = (Arr_0001AE14 *)self_raw;
+    VArrElem *p = self->data;
 
     if (p != NULL) {
-        for (s32 i = this->count - 1; i >= 0; i--) {
+        for (s32 i = self->count - 1; i >= 0; i--) {
             p[i].~VArrElem();
         }
         sce_paf_private_free2(p);

@@ -94,10 +94,9 @@ extern "C" void func_00048754(float x) {
     func_00069C78(D_000E1784);
 }
 
-extern "C" void func_000487AC_s92() __asm__("func_000487AC");
 extern s32 D_000E1F34;
 
-extern "C" void func_000487AC_s92() {
+extern "C" void func_000487AC(float) {
     ((void(*)(s32))func_0003F408)(D_000E1F34);
 }
 

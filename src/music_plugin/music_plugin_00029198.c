@@ -2044,8 +2044,8 @@ Class_0005DFF8::~Class_0005DFF8() {
     Close();
 }
 
-s32 Class_0005DFF8::Close() {
-    return func_0002C894(this);
+extern "C" s32 func_0002C878(Class_0005DFF8 *self) {
+    return func_0002C894(self);
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002C894);

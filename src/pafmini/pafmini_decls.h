@@ -3757,7 +3757,7 @@ public:
     unsigned short const *str;  /* 0x08 */
 };
 extern "C" {
-void func_00031524(psjsstring *, int);
+psjsstring *func_00031524(psjsstring *, int);
 void func_0002EFD4(s32 arg0);
 void func_00029E58(s32 arg0, s32 *arg1, s32 arg2);
 extern unsigned short D_000FF198[];

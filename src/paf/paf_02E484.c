@@ -10,7 +10,6 @@
 extern "C" u16 D_00170848[];
 extern "C" int func_00033468(const PSJSValue *, int *, float *);
 extern "C" int func_0002F5B8(psjsstring *, psjsstring *);
-extern "C" void func_00034394(psjsstring *, int);
 extern "C" void func_0002CB34(int, s32 *, int);
 
 static inline const u16 *str_cstr_2e484(const psjsstring &s) {

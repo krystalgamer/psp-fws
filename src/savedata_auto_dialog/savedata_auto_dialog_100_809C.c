@@ -640,14 +640,13 @@ Class_0001FDF8::~Class_0001FDF8() {
     Clear();
 }
 
-extern "C" void func_00009204(s32 self_raw) {
-    Class_0001FDF8 *self = (Class_0001FDF8 *)self_raw;
-    self->unk4 = 0;
-    self->unk5 = 0;
-    self->unk8 = 0;
-    self->unkC = 0;
-    self->unk10 = 0;
-    self->unk14 = 0;
+void Class_0001FDF8::Init() {
+    unk4 = 0;
+    unk5 = 0;
+    unk8 = 0;
+    unkC = 0;
+    unk10 = 0;
+    unk14 = 0;
 }
 
 void func_00009220(s32 arg0) {

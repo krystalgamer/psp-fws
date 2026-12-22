@@ -1404,9 +1404,9 @@ PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, PSJSObject *ob
     return r;
 }
 
-extern "C" s32 x30598(s32 **ctx, s32 *src) __asm__("func_00030598");
-
-extern "C" s32 x30598(s32 **ctx, s32 *src) {
+extern "C" PSJSValueImpl *func_00030598(PSJSContext const *ctx_, PSJSValueImpl *src_) {
+    s32 **ctx = (s32 **)ctx_;
+    s32 *src = (s32 *)src_;
     s32 *dst = 0;
     if (*ctx != 0) {
         dst = (s32 *)func_000331AC((s32)*ctx + 8);
@@ -1443,7 +1443,7 @@ extern "C" s32 x30598(s32 **ctx, s32 *src) {
         }
         }
     }
-    return (s32)dst;
+    return (PSJSValueImpl *)dst;
 }
 
 extern "C" void func_0003068C(int *);

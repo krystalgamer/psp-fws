@@ -71,16 +71,15 @@ void func_00016058(void *arg0) {
 }
 
 // symbol: func_000160CC
-extern "C" void func_000160CC(s32 self_raw, s32 n) {
-    VStrArray *self = (VStrArray *)self_raw;
-    if (self->data == 0) {
-        self->data = (VStr *) sce_paf_private_malloc2(n * sizeof(SuMem_00000464));
-        self->capacity = n;
+void VStrArray::Reserve(s32 n) {
+    if (this->data == 0) {
+        this->data = (VStr *) sce_paf_private_malloc2(n * sizeof(SuMem_00000464));
+        this->capacity = n;
         return;
     }
     SuMem_00000464 *nd = (SuMem_00000464 *) sce_paf_private_malloc2(n * sizeof(SuMem_00000464));
-    for (s32 i = 0; i < self->count; i++) {
-        SuMem_00000464 *src = (SuMem_00000464 *) &self->data[i];
+    for (s32 i = 0; i < this->count; i++) {
+        SuMem_00000464 *src = (SuMem_00000464 *) &this->data[i];
         SuMem_00000464 *p = &nd[i];
         if (p != 0) {
             p->unk0 = &PRX_ZERO;
@@ -88,15 +87,15 @@ extern "C" void func_000160CC(s32 self_raw, s32 n) {
             *(VStr *) p = *(VStr *) src;
         }
     }
-    for (s32 i = 0; i < self->count; i++) {
-        ((SuMem_00000464 *) &self->data[i])->~SuMem_00000464();
+    for (s32 i = 0; i < this->count; i++) {
+        ((SuMem_00000464 *) &this->data[i])->~SuMem_00000464();
     }
     {
-        VStr *old = self->data;
+        VStr *old = this->data;
         sce_paf_private_free2(old);
     }
-    self->data = (VStr *) nd;
-    self->capacity = n;
+    this->data = (VStr *) nd;
+    this->capacity = n;
 }
 
 Class_000202C8_2::~Class_000202C8_2() {

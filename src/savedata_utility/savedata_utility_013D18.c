@@ -846,20 +846,19 @@ M2C_UNK func_00015320(void *arg0) {
     }
 }
 
-extern "C" void func_00015388(void *self_raw) {
-    Arr_00015310 *self = (Arr_00015310 *)self_raw;
-    SuStrEntry *p = self->data;
+void Arr_00015310::Clear() {
+    SuStrEntry *p = data;
     if (p != 0) {
-        for (s32 i = 0; i < self->count; i++) {
-            self->data[i].str.~SuMem_00000464();
+        for (s32 i = 0; i < count; i++) {
+            data[i].str.~SuMem_00000464();
         }
         {
-            SuStrEntry *old = self->data;
+            SuStrEntry *old = data;
             sce_paf_private_free2(old);
         }
-        self->data = 0;
-        self->count = 0;
-        self->capacity = 0;
+        data = 0;
+        count = 0;
+        capacity = 0;
     }
 }
 
