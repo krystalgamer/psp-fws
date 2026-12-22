@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "m2c_macros.h"
+#include "netfront_common.h"
 
 struct Unk_Unk_Unk_Unk_func_000C00C0_0_4_14_B54 {
     u8 pad0[0x10];
