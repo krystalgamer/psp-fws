@@ -245,9 +245,9 @@ s32 func_00033010(void *arg0) {
     var_v0 = 0xF;
     do {
         var_v0 -= 1;
-        ((LftvMainObj *)var_a0)->unk00.s = 0;
-        ((LftvMainObj *)var_a0)->unk04.s = 0;
-        ((LftvMainObj *)var_a0)->unk08.s = 0;
+        ((LftvMainObj *)var_a0)->unk00 = 0;
+        ((LftvMainObj *)var_a0)->unk04 = 0;
+        ((LftvMainObj *)var_a0)->unk08 = 0;
         var_a0 += 0xC;
     } while (var_v0 >= 0);
     return 0;
@@ -261,9 +261,9 @@ s32 func_00033034(void *arg0) {
     var_v0 = 0xF;
     do {
         var_v0 -= 1;
-        ((LftvMainObj *)var_a0)->unk00.s = 0;
-        ((LftvMainObj *)var_a0)->unk04.s = 0;
-        ((LftvMainObj *)var_a0)->unk08.s = 0;
+        ((LftvMainObj *)var_a0)->unk00 = 0;
+        ((LftvMainObj *)var_a0)->unk04 = 0;
+        ((LftvMainObj *)var_a0)->unk08 = 0;
         var_a0 += 0xC;
     } while (var_v0 >= 0);
     return 0;
@@ -1062,13 +1062,13 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00043C28);
 
 #if FW_VERSION < 270
 void func_00037D78(void *arg0) {
-    ((LftvMainObj *)arg0)->unk00.u = &D_00047020;
-    ((LftvMainObj *)arg0)->unk04.s = -1;
+    ((LftvMainObj *)arg0)->unk00 = (s32)&D_00047020;
+    ((LftvMainObj *)arg0)->unk04 = -1;
 }
 
 void func_00037D90(void *arg0) {
-    ((LftvMainObj *)arg0)->unk00.u = &D_00047020;
-    ((LftvMainObj *)arg0)->unk04.s = -1;
+    ((LftvMainObj *)arg0)->unk00 = (s32)&D_00047020;
+    ((LftvMainObj *)arg0)->unk04 = -1;
 }
 
 void func_00037DA8(M2C_UNK **arg0) {
@@ -1106,7 +1106,7 @@ s32 func_00043D24(void *arg0) {
         var_s1 = temp_v0_2;
         if (temp_v0_2 >= 0) {
             var_s1 = sceKernelStartThread(temp_v0_2, 0U, NULL);
-            ((LftvMainObj *)arg0)->unk04.s = sceNetApctlAddInternal03Handler((s32) &func_00043C50, 0);
+            ((LftvMainObj *)arg0)->unk04 = sceNetApctlAddInternal03Handler((s32) &func_00043C50, 0);
         }
     }
     return var_s1;
@@ -1133,7 +1133,7 @@ s32 func_00043D24(void *arg0) {
         var_s1 = temp_v0_2;
         if (temp_v0_2 >= 0) {
             var_s1 = sceKernelStartThread(temp_v0_2, 0U, NULL);
-            ((LftvMainObj *)arg0)->unk04.s = sceNetApctlAddInternal03Handler((s32) &func_00043C50, 0);
+            ((LftvMainObj *)arg0)->unk04 = sceNetApctlAddInternal03Handler((s32) &func_00043C50, 0);
         }
     }
     return var_s1;
@@ -1999,9 +1999,9 @@ s32 func_00048F50(void *arg0) {
     var_v0 = 0xF;
     do {
         var_v0 -= 1;
-        ((LftvMainObj *)var_a0)->unk00.s = 0;
-        ((LftvMainObj *)var_a0)->unk04.s = 0;
-        ((LftvMainObj *)var_a0)->unk08.s = 0;
+        ((LftvMainObj *)var_a0)->unk00 = 0;
+        ((LftvMainObj *)var_a0)->unk04 = 0;
+        ((LftvMainObj *)var_a0)->unk08 = 0;
         var_a0 += 0xC;
     } while (var_v0 >= 0);
     return 0;
@@ -2015,9 +2015,9 @@ s32 func_00048F74(void *arg0) {
     var_v0 = 0xF;
     do {
         var_v0 -= 1;
-        ((LftvMainObj *)var_a0)->unk00.s = 0;
-        ((LftvMainObj *)var_a0)->unk04.s = 0;
-        ((LftvMainObj *)var_a0)->unk08.s = 0;
+        ((LftvMainObj *)var_a0)->unk00 = 0;
+        ((LftvMainObj *)var_a0)->unk04 = 0;
+        ((LftvMainObj *)var_a0)->unk08 = 0;
         var_a0 += 0xC;
     } while (var_v0 >= 0);
     return 0;
@@ -2190,7 +2190,7 @@ s32 func_00049EA8(struct Unk_func_00049EA8_0 *arg0, s32 arg1) {
     var_a3 = 0;
     if (arg1 >= 0) {
         temp_a2 = arg0->unk10;
-        if ((temp_a2 >= (u32) (arg1 + 0x1C)) && ((var_a3 = 1, temp_a0 = ((LftvMainObj *)(arg0->unk3C + arg1))->unk04.s, (temp_a0 < 0)) || (temp_a2 < (u32) (arg1 + (temp_a0 * 0x10) + 0x1C)))) {
+        if ((temp_a2 >= (u32) (arg1 + 0x1C)) && ((var_a3 = 1, temp_a0 = ((LftvMainObj *)(arg0->unk3C + arg1))->unk04, (temp_a0 < 0)) || (temp_a2 < (u32) (arg1 + (temp_a0 * 0x10) + 0x1C)))) {
             var_a3 = 0;
         }
     }
@@ -2297,7 +2297,7 @@ s32 func_0004A2C4(struct Unk_func_0004A2C4_0 *arg0) {
     temp_v1 = arg0->unk0;
     var_v0 = 0;
     if (temp_v1 != NULL) {
-        var_v0 = ((LftvMainObj *)(temp_v1->unk3C + arg0->unk4))->unk04.s;
+        var_v0 = ((LftvMainObj *)(temp_v1->unk3C + arg0->unk4))->unk04;
     }
     return var_v0;
 }
@@ -2336,7 +2336,7 @@ s32 func_0004A500(struct Unk_func_0004A500_0 *arg0) {
     temp_v1 = arg0->unk0;
     var_v0 = 0;
     if (temp_v1 != NULL) {
-        var_v0 = ((LftvMainObj *)(temp_v1->unk3C + arg0->unk4))->unk04.s;
+        var_v0 = ((LftvMainObj *)(temp_v1->unk3C + arg0->unk4))->unk04;
     }
     return var_v0;
 }
@@ -2967,7 +2967,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_000503A0);
 Class_0005D918::~Class_0005D918() {
     s32 temp_v1;
 
-    temp_v1 = ((LftvMainObj *)this)->unk08.s;
+    temp_v1 = ((LftvMainObj *)this)->unk08;
     if (temp_v1 != 0) {
         operator delete[]((void *) (temp_v1));
     }
