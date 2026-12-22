@@ -388,7 +388,7 @@ int sceUtilityGetSystemParamString(int id, char *str, int len);
 int sceUtilityGetSystemParamInt(int id, int *value);
 
 
-extern struct handler notify_handler __asm__("D_00007060");
+extern struct handler D_00007060;
 
 #if !(FW_VERSION >= 150 && FW_VERSION < 201)
 static inline void notify(int event, int error)
@@ -401,8 +401,8 @@ static inline void notify(int event, int error)
 		if (D_00006B94[i].func != NULL)
 			D_00006B94[i].func(event, error, D_00006B94[i].arg);
 	}
-	if (notify_handler.func != NULL)
-		notify_handler.func(event, error, notify_handler.arg);
+	if (D_00007060.func != NULL)
+		D_00007060.func(event, error, D_00007060.arg);
 	sceKernelSignalSema(p->sema, 1);
 }
 #endif
