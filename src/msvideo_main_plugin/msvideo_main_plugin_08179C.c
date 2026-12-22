@@ -525,8 +525,8 @@ void func_0008E9E0(struct Unk_func_0008E9E0_0 *arg0) {
     if (arg0 != NULL) {
         func_0008EC84((u8 *)arg0 + 8);
         func_0008ECF4((u8 *)arg0 + 0x54);
-        func_0008ED64((u8 *)arg0 + 0xA8);
-        func_0008EDC4((u8 *)arg0 + 0xD8);
+        func_0008ED64((MsVideoMainObj *)((u8 *)arg0 + 0xA8));
+        func_0008EDC4((MsVideoMainObj *)((u8 *)arg0 + 0xD8));
         func_0008EE24((u8 *)arg0 + 0x108);
         func_0008EE8C((u8 *)arg0 + 0x148);
         func_00080F50(arg0->unk190);
@@ -566,40 +566,38 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_08179C", func_0008EC84);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_08179C", func_0008ECF4);
 
-s32 func_0008ED64(s32 arg0) {
-    MsVideoMainObj *obj = (MsVideoMainObj *)arg0;
+s32 func_0008ED64(MsVideoMainObj *obj) {
     s32 var_v0;
 
     if (obj->unk18 == 0) {
         var_v0 = obj->unk1C;
     } else {
-        func_0008950C(arg0 + 0x18);
+        func_0008950C((s32)((u8 *)obj + 0x18));
         var_v0 = obj->unk1C;
     }
     if (var_v0 == 0) {
         obj->unk24 = 0;
     } else {
-        var_v0 = func_0008950C(arg0 + 0x1C);
+        var_v0 = func_0008950C((s32)((u8 *)obj + 0x1C));
         obj->unk24 = 0;
     }
     obj->unk20 = 0;
     return var_v0;
 }
 
-s32 func_0008EDC4(s32 arg0) {
-    MsVideoMainObj *obj = (MsVideoMainObj *)arg0;
+s32 func_0008EDC4(MsVideoMainObj *obj) {
     s32 var_v0;
 
     if (obj->unk18 == 0) {
         var_v0 = obj->unk1C;
     } else {
-        func_0008950C(arg0 + 0x18);
+        func_0008950C((s32)((u8 *)obj + 0x18));
         var_v0 = obj->unk1C;
     }
     if (var_v0 == 0) {
         obj->unk24 = 0;
     } else {
-        var_v0 = func_0008950C(arg0 + 0x1C);
+        var_v0 = func_0008950C((s32)((u8 *)obj + 0x1C));
         obj->unk24 = 0;
     }
     obj->unk20 = 0;

@@ -2191,22 +2191,20 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_00050C08);
 #endif
 
 #if FW_VERSION >= 310 && FW_VERSION < 350
-s32 func_00050C08(struct Unk_func_00050C08_0 *arg0, s32 arg1) {
-    MsVideoMainObj *obj = (MsVideoMainObj *)arg0;
+s32 func_00050C08(MsVideoMainObj *obj, s32 arg1) {
     obj->unk1428 = arg1;
-    func_0006408C(&arg0->pad0[0x48]);
-    func_000566F8(&arg0->pad0[0x350], arg1);
+    func_0006408C(((u8 *)obj + 0x48));
+    func_000566F8(((u8 *)obj + 0x350), arg1);
     func_00059A2C(obj->unk13B4, arg1);
     return 0;
 }
 #endif
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
-s32 func_00050C08(struct Unk_func_00050C08_0 *arg0, s32 arg1) {
-    MsVideoMainObj *obj = (MsVideoMainObj *)arg0;
+s32 func_00050C08(MsVideoMainObj *obj, s32 arg1) {
     obj->unk13F4 = arg1;
-    func_00063FF8((struct Unk_func_00063FF8_0 *) &arg0->pad0[0x48], arg1);
-    func_000566F8(&arg0->pad0[0x330], arg1);
+    func_00063FF8((struct Unk_func_00063FF8_0 *) ((u8 *)obj + 0x48), arg1);
+    func_000566F8(((u8 *)obj + 0x330), arg1);
     func_00059A2C(obj->unk1374, arg1);
     return 0;
 }

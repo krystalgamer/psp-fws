@@ -1818,8 +1818,7 @@ s32 func_0006368C(struct Unk_func_0006368C_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 310 && FW_VERSION < 350
-s32 func_0006368C(struct Unk_func_0006368C_0 *arg0) {
-    MsVideoMainObj *obj = (MsVideoMainObj *)arg0;
+s32 func_0006368C(MsVideoMainObj *obj) {
     void *temp_v0;
 
     temp_v0 = obj->unkA4;
@@ -1859,8 +1858,7 @@ s32 func_000636A8(struct Unk_func_000636A8_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 301 && FW_VERSION < 350
-s32 func_000636A8(struct Unk_func_000636A8_0 *arg0) {
-    MsVideoMainVer68 *obj = (MsVideoMainVer68 *)arg0;
+s32 func_000636A8(MsVideoMainVer68 *obj) {
     void *temp_v0;
 
     temp_v0 = (void *)obj->unkA0;
@@ -2094,8 +2092,7 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", func_00067384);
 #endif
 
 #if FW_VERSION >= 301 && FW_VERSION < 350
-s32 func_00067384(struct Unk_func_00067384_0 *arg0) {
-    MsVideoMainObj *obj = (MsVideoMainObj *)arg0;
+s32 func_00067384(MsVideoMainObj *obj) {
     obj->unk7C = 0;
     obj->unk78 = 0;
     return 0;
