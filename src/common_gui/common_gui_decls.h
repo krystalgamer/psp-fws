@@ -110,6 +110,8 @@ class VAlloc {
 public:
     ~VAlloc() {}
 };
+extern "C" void *func_00000438(void *, const u16 *);
+extern "C" void *func_00000488(void *, const u16 *, s32);
 class VWStr {
 public:
     VWStr(const wchar_t *s, const VAlloc &a = VAlloc()) {
@@ -118,8 +120,8 @@ public:
         *this = (const u16 *) s;
     }
     ~VWStr();
-    VWStr &operator=(const u16 *s) __asm__("func_00000438");
-    VWStr &Assign(const u16 *s, s32 n) __asm__("func_00000488");
+    inline VWStr &operator=(const u16 *s) { return *(VWStr *)func_00000438(this, s); }
+    inline VWStr &Assign(const u16 *s, s32 n) { return *(VWStr *)func_00000488(this, s, n); }
 
     u16 *buf;   /* 16-bit characters (the compiler's wchar_t is 32-bit) */
     s32 len;
