@@ -605,7 +605,7 @@ void func_0008C4D8(void) {
 INCLUDE_ASM("nonmatchings/mm_flash_083174", func_0008C4F4);
 
 s32 func_0008C548(void) {
-    return ((MmFlashObj *)func_0009F1C0())->unk20.s;
+    return ((MmFlashObj *)func_0009F1C0())->unk20;
 }
 
 INCLUDE_ASM("nonmatchings/mm_flash_083174", func_0008C568);

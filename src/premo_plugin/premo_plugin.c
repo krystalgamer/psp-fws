@@ -608,7 +608,7 @@ void func_0000097C(M2C_UNK (*arg0)(M2C_UNK)) {
     void *temp_v0;
 
     temp_v0 = func_00002478();
-    ((PremoBytes *)temp_v0)->sAE = 1;
+    ((PremoObj *)temp_v0)->unkAE = 1;
     func_00001FA4((s32) temp_v0, 4);
     func_00001FE4((s32) temp_v0, 4, 0);
     ((PremoObj *)temp_v0)->unkA5 = 0;
@@ -1829,7 +1829,7 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_000031E4);
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00003220);
 
 void func_000032AC(void *arg0) {
-    if ((((PremoObj *)arg0)->unkA8 == 0) || (((PremoObj *)arg0)->unkAC.b == 0)) {
+    if ((((PremoObj *)arg0)->unkA8 == 0) || (((PremoObj *)arg0)->unkAC == 0)) {
 
     } else {
         func_0000B778(arg0 + 0x17C);
@@ -1839,7 +1839,7 @@ void func_000032AC(void *arg0) {
 
 void func_000032FC(void *arg0) {
     if (((PremoObj *)arg0)->unkA8 != 0) {
-        if (((PremoObj *)arg0)->unkAC.b == 0) {
+        if (((PremoObj *)arg0)->unkAC == 0) {
 
         } else {
             func_00001FA4((s32) arg0, 0x1000);

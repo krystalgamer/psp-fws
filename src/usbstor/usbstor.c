@@ -664,10 +664,10 @@ struct UsbDescSet;
 extern u8 D_00002978[];
 void *func_00001E5C(s32 speed, u8 *devDesc, struct UsbDescSet *set, u8 *buf);
 s32 func_00001BD8(void);
-void func_00001BEC(void *req);
-void func_00001C50(void *req);
-void func_00001CB4(void *req);
-void func_00001D18(void *req);
+void func_00001BEC(UsbStorReq *req);
+void func_00001C50(UsbStorReq *req);
+void func_00001CB4(UsbStorReq *req);
+void func_00001D18(UsbStorReq *req);
 SceUID sceKernelCreateFpl(const char *, s32, u32, u32, s32, void *);
 s32 sceKernelTryAllocateFpl(SceUID, void **);
 s32 sceKernelDeleteFpl(SceUID);
@@ -1108,9 +1108,9 @@ void func_00001BE4(void) {
 #endif
 
 #if FW_VERSION < 201
-void func_00001BEC(void *req)
+void func_00001BEC(UsbStorReq *req)
 {
-    s32 rc = ((UsbstorReqRaw *)req)->rc;
+    s32 rc = req->retcode;
 
     if (rc < 0) {
         if (rc == -3) {
@@ -1127,9 +1127,9 @@ INCLUDE_ASM("nonmatchings/usbstor", func_00001BEC);
 #endif
 
 #if FW_VERSION < 201
-void func_00001C50(void *req)
+void func_00001C50(UsbStorReq *req)
 {
-    s32 rc = ((UsbstorReqRaw *)req)->rc;
+    s32 rc = req->retcode;
 
     if (rc < 0) {
         if (rc == -3) {
@@ -1146,9 +1146,9 @@ INCLUDE_ASM("nonmatchings/usbstor", func_00001C50);
 #endif
 
 #if FW_VERSION < 201
-void func_00001CB4(void *req)
+void func_00001CB4(UsbStorReq *req)
 {
-    s32 rc = ((UsbstorReqRaw *)req)->rc;
+    s32 rc = req->retcode;
 
     if (rc < 0) {
         if (rc == -3) {
@@ -1165,9 +1165,9 @@ INCLUDE_ASM("nonmatchings/usbstor", func_00001CB4);
 #endif
 
 #if FW_VERSION < 201
-void func_00001D18(void *req)
+void func_00001D18(UsbStorReq *req)
 {
-    s32 rc = ((UsbstorReqRaw *)req)->rc;
+    s32 rc = req->retcode;
 
     if (rc < 0) {
         if (rc == -3) {

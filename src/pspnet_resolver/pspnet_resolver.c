@@ -791,7 +791,7 @@ INCLUDE_ASM("nonmatchings/pspnet_resolver", func_000010C8);
 INCLUDE_ASM("nonmatchings/pspnet_resolver", send_query_message);
 #endif
 
-s32 func_000011E8(void *ctx, void *buf, s32 *len)
+s32 func_000011E8(SceNetResolverCtx *ctx, void *buf, s32 *len)
 {
     u8 from[16];
     s32 fromlen;
@@ -799,9 +799,9 @@ s32 func_000011E8(void *ctx, void *buf, s32 *len)
     s32 err;
 
     ret = 0x8041040E;
-    if (((ResolverCtxRaw *)ctx)->state > 0)
+    if (ctx->state > 0)
         goto end;
-    ret = sceNetInetRecvfrom(((ResolverCtxRaw *)ctx)->sock, buf, *len, 0, from, &fromlen);
+    ret = sceNetInetRecvfrom(ctx->sock, buf, *len, 0, from, &fromlen);
     if (ret >= 0) {
         *len = ret;
         goto end;

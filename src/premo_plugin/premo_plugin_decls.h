@@ -37,7 +37,7 @@ typedef struct PremoObj {
     s32 unk40;
     M2C_UNK *unk44;
     s32 unk48;
-    union { s32 s; M2C_UNK *u; } unk4C;
+    M2C_UNK *unk4C;
     void **unk50;
     s32 unk54;
     s32 unk58;
@@ -61,7 +61,10 @@ typedef struct PremoObj {
     s8 unkA5;
     u8 padA6[2];
     s32 unkA8;
-    union { s32 s; u8 b; } unkAC;
+    u8 unkAC;
+    u8 padAD;
+    s8 unkAE;
+    u8 padAF;
     s32 unkB0;
     s32 unkB4;
     s32 unkB8;
@@ -82,11 +85,6 @@ typedef struct PremoObj {
     u8 pad275[0xCF];
     s32 unk344;
 } PremoObj;
-
-typedef struct PremoBytes {
-    u8 pad0[0xAE];
-    s8 sAE;
-} PremoBytes;
 
 #ifdef __cplusplus
 #include "paf.h"
@@ -1492,9 +1490,12 @@ struct Unk_func_0001E0DC_0 {
 };
 
 struct Unk_func_0001E5BC_0 {
-    u8 pad0[0x5C];
+    u8 pad0[0x58];
+    s32 unk58;
     s32 unk5C;
-    u8 pad60[0x58];
+    u8 pad60[0x4C];
+    s32 unkAC;
+    u8 padB0[0x8];
     s32 unkB8;
 };
 
@@ -1615,9 +1616,13 @@ struct Unk_func_00024508_0 {
     u8 pad0[0x4];
     s32 unk4;
     s32 unk8;
-    u8 padC[0x48];
+    u8 padC[0x40];
+    s32 unk4C;
+    u8 pad50[0x4];
     s32 unk54;
-    u8 pad58[0xA0];
+    u8 pad58[0x98];
+    void ** unkF0;
+    u8 padF4[0x4];
     void ** unkF8;
 };
 
@@ -2442,7 +2447,7 @@ void func_000180C8(s32 arg0);
 void func_000180E4(s32 arg0);
 void func_00018100(M2C_UNK **arg0);
 void func_00018110(M2C_UNK **arg0);
-s32 func_00018118(void *arg0, s32 arg1, s32 arg2);
+s32 func_00018118(struct Unk_func_0001E5BC_0 *arg0, s32 arg1, s32 arg2);
 void func_00018138(M2C_UNK **arg0);
 void func_00018148(M2C_UNK **arg0);
 void func_00018170(struct Unk_func_00018170_0 *arg0);

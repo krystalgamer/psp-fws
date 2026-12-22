@@ -297,7 +297,7 @@ void func_000A09EC(M2C_UNK **arg0) {
 }
 
 s32 func_000A0A24(void **arg0) {
-    return ((MmFlashObj *)((void **)*arg0)[-1])->unk04.s;
+    return ((MmFlashObj *)((void **)*arg0)[-1])->unk04;
 }
 
 INCLUDE_ASM("nonmatchings/mm_flash_09F0C8", func_000A0A34);

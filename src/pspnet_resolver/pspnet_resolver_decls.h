@@ -4,7 +4,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-typedef struct ResolverCtxRaw { u8 pad0[0x10]; s32 sock; s32 state; } ResolverCtxRaw;
+typedef struct SceNetResolverCtx { u8 pad0[0x10]; s32 sock; s32 state; } SceNetResolverCtx;
 
 
 /* devkit 0.6.0 DWARF (tools/dwarf_types.py) */

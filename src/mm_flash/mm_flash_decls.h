@@ -6,10 +6,10 @@
 
 typedef struct MmFlashObj {
     s32 unk00;
-    union { s32 s; void *p; } unk04;
+    s32 unk04;
     s32 unk08;
     u8 pad0C[0x14];
-    union { s32 s; s32 *sp; } unk20;
+    s32 unk20;
     u8 pad24[4];
     s32 unk28;
     u8 pad2C[4];
@@ -25,14 +25,21 @@ typedef struct MmFlashObj {
     M2C_UNK *unk368;
 } MmFlashObj;
 
-typedef struct MmFlashBytes {
-    union { s8 s; u8 u; } b00;
-    union { s8 s; u8 u; } b01;
-    u8 u02;
-    u8 u03;
-    u16 h04;
-    u16 h06;
-} MmFlashBytes;
+typedef struct MmFlashStream {
+    u8 pad0[0x20];
+    s32 *unk20;
+} MmFlashStream;
+
+typedef struct MmFlashBlendPair {
+    s32 rb;
+    union {
+        s32 ga;
+        struct {
+            u16 g;
+            u16 a;
+        };
+    };
+} MmFlashBlendPair;
 
 struct D_000CD324_s {
     volatile s8 unk0;
@@ -2991,7 +2998,7 @@ M2C_UNK func_00031D5C(s32);
 M2C_UNK func_00032580(s32, M2C_UNK);
 void func_00032C48(s32 arg0, s32 arg1, s32 arg2);
 void func_00033408(struct Unk_func_00033408_0 *arg0, s32 arg1);
-void func_00033BF0(void *arg0, void *arg1, s32 arg2);
+void func_00033BF0(MmFlashBlendPair *arg0, MmFlashBlendPair *arg1, s32 arg2);
 M2C_UNK func_00033C70(s32, M2C_UNK, s32);
 M2C_UNK func_00033D8C(void *);
 M2C_UNK func_000358EC(void *);

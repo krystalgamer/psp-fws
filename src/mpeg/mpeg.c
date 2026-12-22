@@ -88,12 +88,12 @@ s32 func_00000FE0(void) {
     return 0x80618006;
 }
 
-void func_00000FEC(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_00000FEC(SceMpegCtx **arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *sp0;
     s32 temp_s1;
     struct Unk_func_00000FEC_temp_s4 *temp_s4;
 
-    temp_s4 = ((SceMpegCtxRaw *)(*arg0))->unk68C;
+    temp_s4 = (*arg0)->unk68C;
     if (func_00001AF4(arg0) == 0) {
         temp_s1 = temp_s4->unk34;
         temp_s4->unk34 = 1;
@@ -112,12 +112,12 @@ INCLUDE_ASM("nonmatchings/mpeg", func_00001480);
 
 INCLUDE_ASM("nonmatchings/mpeg", func_00001510);
 
-void func_000015B4(s32 *arg0, s32 arg1, s32 arg2) {
+void func_000015B4(SceMpegCtx **arg0, s32 arg1, s32 arg2) {
     void *sp0;
     s32 temp_s1;
     struct Unk_func_000015B4_temp_s3 *temp_s3;
 
-    temp_s3 = ((SceMpegCtxRaw *)(*arg0))->unk68C;
+    temp_s3 = (*arg0)->unk68C;
     if (func_00001AF4(arg0) == 0) {
         temp_s1 = temp_s3->unk34;
         temp_s3->unk34 = 1;
@@ -521,11 +521,11 @@ s32 func_000072FC(struct Unk_func_000072FC_0 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 300
-s32 func_00007390(void *arg0, s32 arg1) {
+s32 func_00007390(SceMpegCtx *arg0, s32 arg1) {
     s32 temp_s1;
 
     func_00006D70(D_000084C0);
-    ((SceMpegCtxRaw *)arg0)->unk58 = arg1;
+    arg0->unk58 = arg1;
     temp_s1 = sceVideocodec_893B32B1(arg0, 0);
     func_00006E00(D_000084C0);
     return temp_s1;

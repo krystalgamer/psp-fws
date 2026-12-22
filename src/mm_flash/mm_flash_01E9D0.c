@@ -1403,31 +1403,31 @@ INCLUDE_ASM("nonmatchings/mm_flash_01E9D0", func_00033A74);
 
 INCLUDE_ASM("nonmatchings/mm_flash_01E9D0", func_00033A9C);
 
-void func_00033BF0(void *arg0, void *arg1, s32 arg2) {
+void func_00033BF0(MmFlashBlendPair *arg0, MmFlashBlendPair *arg1, s32 arg2) {
     s32 temp_a0;
     s32 temp_a1;
     s32 temp_a3;
     s32 temp_v0;
     s32 var_t2;
     u32 temp_lo;
-    void *var_t0;
-    void *var_t1;
+    MmFlashBlendPair *var_t0;
+    MmFlashBlendPair *var_t1;
 
     var_t1 = arg0;
     var_t0 = arg1;
     var_t2 = arg2 - 1;
     if (arg2 > 0) {
         do {
-            temp_a0 = 0x100 - ((MmFlashBytes *)var_t1)->h06;
-            temp_lo = ((MmFlashObj *)var_t0)->unk00 * temp_a0;
-            temp_v0 = ((MmFlashObj *)var_t1)->unk00;
-            temp_a1 = ((MmFlashObj *)var_t1)->unk04.s;
+            temp_a0 = 0x100 - var_t1->a;
+            temp_lo = var_t0->rb * temp_a0;
+            temp_v0 = var_t1->rb;
+            temp_a1 = var_t1->ga;
             temp_a3 = var_t2;
-            var_t1 += 8;
-            ((MmFlashObj *)var_t0)->unk00 = (s32) ((temp_v0 + (temp_lo >> 8)) & 0xFF00FF);
-            ((MmFlashObj *)var_t0)->unk04.s = (s32) ((temp_a1 + ((u32) (((MmFlashObj *)var_t0)->unk04.s * temp_a0) >> 8)) & 0xFF00FF);
+            var_t1 += 1;
+            var_t0->rb = (s32) ((temp_v0 + (temp_lo >> 8)) & 0xFF00FF);
+            var_t0->ga = (s32) ((temp_a1 + ((u32) (var_t0->ga * temp_a0) >> 8)) & 0xFF00FF);
             var_t2 -= 1;
-            var_t0 += 8;
+            var_t0 += 1;
         } while (temp_a3 > 0);
     }
 }

@@ -2963,14 +2963,14 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000052A8);
 
 #if FW_VERSION == 100
 
-s32 func_00005640(void *ctx, u64 start, s32 sock, u8 *buf, s32 len)
+s32 func_00005640(SceNetAdhocctlCtx *ctx, u64 start, s32 sock, u8 *buf, s32 len)
 {
     u32 timeout;
     s32 recvLen;
     s32 ret = 0;
 
     while (len > 0) {
-        ret = calc_rem_timeout(((AdhocctlCtxRaw *)ctx)->timeout, start, &timeout);
+        ret = calc_rem_timeout(ctx->timeout, start, &timeout);
         if (ret < 0)
             break;
         recvLen = len;

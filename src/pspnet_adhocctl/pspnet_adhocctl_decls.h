@@ -8,10 +8,10 @@ typedef struct AdhocctlQuad {
     s32 w[4];
 } AdhocctlQuad;
 
-typedef struct AdhocctlCtxRaw {
+typedef struct SceNetAdhocctlCtx {
     u8 pad0[0xB4];
     u32 timeout;
-} AdhocctlCtxRaw;
+} SceNetAdhocctlCtx;
 
 
 /* devkit 0.6.0 DWARF (tools/dwarf_types.py) */

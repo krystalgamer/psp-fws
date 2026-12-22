@@ -1368,7 +1368,7 @@ void func_00010E4C(void) {
     void *temp_v0;
 
     temp_v0 = func_00002478();
-    if (((PremoObj *)temp_v0)->unkAC.b != 0) {
+    if (((PremoObj *)temp_v0)->unkAC != 0) {
 
     } else if (func_00002044((s32) temp_v0, 4) != 0x800201AF) {
         func_00006E3C((s32) temp_v0, 3);

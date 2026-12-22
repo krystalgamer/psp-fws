@@ -10,24 +10,6 @@ typedef struct UsbstorState {
     s32 evFlagId;
 } UsbstorState;
 
-typedef struct UsbstorReqRaw {
-    u8 pad0[0x18];
-    s32 rc;
-} UsbstorReqRaw;
-
-
-#if FW_VERSION == 100
-typedef struct {
-    u8 lun;                /* 0x00 */
-    u8 pad1;               /* 0x01 */
-    u8 unk2;               /* 0x02 */
-    u8 prio;               /* 0x03 */
-    void *fn4;             /* 0x04 */
-    void (*cb)(s32, s32);  /* 0x08 */
-    s32 (*start)(void);    /* 0x0C */
-    s32 (*stop)(void);     /* 0x10 */
-} UsbStorHandler;
-
 typedef struct {
     void *ep;           /* 0x00 */
     u8 *data;           /* 0x04 */
@@ -40,6 +22,18 @@ typedef struct {
     void *link;         /* 0x20 */
     s32 unk24;          /* 0x24 */
 } UsbStorReq;
+
+#if FW_VERSION == 100
+typedef struct {
+    u8 lun;                /* 0x00 */
+    u8 pad1;               /* 0x01 */
+    u8 unk2;               /* 0x02 */
+    u8 prio;               /* 0x03 */
+    void *fn4;             /* 0x04 */
+    void (*cb)(s32, s32);  /* 0x08 */
+    s32 (*start)(void);    /* 0x0C */
+    s32 (*stop)(void);     /* 0x10 */
+} UsbStorHandler;
 
 typedef struct { u8 data[0x1F]; } UsbStorCbw;
 typedef struct { u8 data[0xD]; } UsbStorCsw;

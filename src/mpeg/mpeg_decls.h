@@ -4,12 +4,12 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-typedef struct SceMpegCtxRaw {
+typedef struct SceMpegCtx {
     u8 pad0[0x58];
     s32 unk58;
     u8 pad5C[0x630];
     void *unk68C;
-} SceMpegCtxRaw;
+} SceMpegCtx;
 
 
 struct Unk_D_00008300 {
@@ -87,9 +87,9 @@ s32 func_00000C88(s32, s32, s32, s32, s32);
 void func_00000FB4(s32 arg0, s32 arg1);
 s32 func_00000FD4(void);
 s32 func_00000FE0(void);
-void func_00000FEC(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_00000FEC(SceMpegCtx **arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00001510(s32, s32, s32, s32);
-void func_000015B4(s32 *arg0, s32 arg1, s32 arg2);
+void func_000015B4(SceMpegCtx **arg0, s32 arg1, s32 arg2);
 s32 func_00001AF4(s32 *arg0);
 s32 func_00001B28(s32 arg0, s32 *arg1);
 s32 func_00003198(void);
@@ -122,7 +122,7 @@ s32 func_0000717C(void);
 s32 func_0000718C(s32 arg0);
 s32 func_000071E0(s32 arg0);
 s32 func_000072FC(struct Unk_func_000072FC_0 *arg0, s32 arg1);
-s32 func_00007390(void *arg0, s32 arg1);
+s32 func_00007390(SceMpegCtx *arg0, s32 arg1);
 s32 func_000073E8(s32, s32, s32);
 void func_00007590(void);
 s32 func_000075C8(s32 arg0, s32 arg1);
