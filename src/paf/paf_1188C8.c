@@ -282,11 +282,10 @@ extern "C" vec4 func_00118D84(vec4 const &a, vec4 const &b) {
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118D84);
 #else
-float a_sqrtf(float) __asm__("sce_paf_private_sqrtf");
 extern "C" float func_00118DDC(float *v);
 
 float func_00118DDC(float *v) {
-    return a_sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+    return sce_paf_private_sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
 }
 #endif
 

@@ -49,10 +49,8 @@ extern "C" void func_000C8C20(PafPtrArray *a) {
     }
 }
 
-void *m000C8C60_(u32) __asm__("sce_paf_private_malloc2");
-extern "C" void func_000C8C60(void **a) { a[1] = 0; void **n = (void **)m000C8C60_(56); a[0] = n; n[0] = n; void **t = (void **)a[0]; t[1] = t; }
+extern "C" void func_000C8C60(void **a) { a[1] = 0; void **n = (void **)sce_paf_private_malloc2(56); a[0] = n; n[0] = n; void **t = (void **)a[0]; t[1] = t; }
 
-s32 a_sce_paf_private_free2(...) __asm__("sce_paf_private_free2");
 
 
 extern "C" void func_000C8C9C(void **arg0) {
@@ -66,12 +64,12 @@ extern "C" void func_000C8C9C(void **arg0) {
         do {
             M2C_FIELD(var_v1, M2C_UNK **, 0xC) = &D_00199AF8;
             temp_s0 = M2C_FIELD(var_v1, void **, 4);
-            a_sce_paf_private_free2(var_v1);
+            sce_paf_private_free2(var_v1);
             var_a0 = *arg0;
             var_v1 = temp_s0;
         } while (temp_s0 != var_a0);
     }
-    a_sce_paf_private_free2(var_a0);
+    sce_paf_private_free2(var_a0);
 }
 
 struct V16_C8D04 {
@@ -1851,9 +1849,8 @@ extern "C" void func_000CCA8C(V_000CCA8C *a, int n) {
     a->cap = n;
 }
 
-void *m000CCB4C_(u32) __asm__("sce_paf_private_malloc2");
 extern "C" void func_000CCB4C(void **a);
-void func_000CCB4C(void **a) { a[1] = 0; void **n = (void **)m000CCB4C_(12); a[0] = n; n[0] = n; void **t = (void **)a[0]; t[1] = t; }
+void func_000CCB4C(void **a) { a[1] = 0; void **n = (void **)sce_paf_private_malloc2(12); a[0] = n; n[0] = n; void **t = (void **)a[0]; t[1] = t; }
 
 struct N88 { N88 *a; N88 *b; };
 extern "C" void func_000CCB88(N88 **p);

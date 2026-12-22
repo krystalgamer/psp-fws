@@ -2,6 +2,7 @@
 /* cflags[100]: -O2 */
 /* lang: c++ */
 #include "common.h"
+#define PAF_LIBC_IMPL
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
@@ -15,16 +16,14 @@ extern "C" s32 sce_paf_private_memcmp(const void *a, const void *b, s32 n) {
 }
 
 extern "C" void *func_00150844(void *d, const void *s, int n);
-extern "C" void *memcpy_d(void *d, const void *s, int n) __asm__("sce_paf_private_memcpy");
 
-extern "C" void *memcpy_d(void *d, const void *s, int n)
+extern "C" void *sce_paf_private_memcpy(void *d, const void *s, int n)
 {
     void *r = 0; if (d) { if ((((int)d | (int)s | n) & 3) == 0) return func_00150844(d, s, n); char *p = (char *)d; const char *q = (const char *)s; int i = n; while (i > 0) { i--; *p++ = *q++; } r = d; } return r;
 }
 
-extern "C" void *memmove_d(void *dst, const void *src, s32 n) __asm__("sce_paf_private_memmove");
 
-extern "C" void *memmove_d(void *dst, const void *src, s32 n) {
+extern "C" void *sce_paf_private_memmove(void *dst, const void *src, s32 n) {
     u8 *d = (u8 *)dst;
     const u8 *s = (const u8 *)src;
 
@@ -45,9 +44,8 @@ extern "C" void *memmove_d(void *dst, const void *src, s32 n) {
 }
 
 extern "C" void *func_001508C0(void *d, int c, int n);
-extern "C" void *memset_d(void *d, int c, int n) __asm__("sce_paf_private_memset");
 
-extern "C" void *memset_d(void *d, int c, int n)
+extern "C" void *sce_paf_private_memset(void *d, int c, int n)
 {
     if (d != 0) { if (c == 0 && (((int)d | n) & 3) == 0) return func_001508C0(d, c, n); char *p = (char *)d; int i = n; unsigned char uc = c; while (i > 0) { i--; *p++ = uc; } } return d;
 }
@@ -57,12 +55,11 @@ extern "C" s32 func_0010AB00(const void *a, const void *b, s32 n) {
 }
 
 void func_0010AB1C(const void *src, void *dst, s32 n) {
-    memmove_d(dst, src, n);
+    sce_paf_private_memmove(dst, src, n);
 }
 
-extern "C" void *memset_d(void *d, int c, int n) __asm__("sce_paf_private_memset");
 extern "C" void sce_paf_private_bzero(void *d, int n);
-extern "C" void sce_paf_private_bzero(void *d, int n) { memset_d(d, 0, n); }
+extern "C" void sce_paf_private_bzero(void *d, int n) { sce_paf_private_memset(d, 0, n); }
 
 void func_0014E290(char **pp, s32 c) {
     if (c < 256) {

@@ -585,10 +585,9 @@ extern "C" M2C_UNK func_000D0C18(s32 arg0) {
 INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000D0C18);
 #endif
 
-extern "C" float y4C594a(float) __asm__("sce_paf_private_floorf");
 
 extern "C" void func_000D0CD4(char *self) {
-    float fl = y4C594a(*(float *)(self + 0x14C));
+    float fl = sce_paf_private_floorf(*(float *)(self + 0x14C));
     float fr = *(float *)(self + 0x14C) - fl;
     float w = *(float *)(self + 0x154);
     float t = w * fr;
@@ -795,11 +794,9 @@ PhSTextStyle_Ctor::PhSTextStyle_Ctor(float size)
 /* vtable header (offset, typeinfo) preceding D_001997D8 */
 extern const u32 k_vthdr_D1390[2] = { 0, 0 };
 
-void *m000D14B0_(u32) __asm__("sce_paf_private_malloc2");
 extern "C" void func_000D14B0(void **a);
-void func_000D14B0(void **a) { a[1] = 0; void **n = (void **)m000D14B0_(12); a[0] = n; n[0] = n; void **t = (void **)a[0]; t[1] = t; }
+void func_000D14B0(void **a) { a[1] = 0; void **n = (void **)sce_paf_private_malloc2(12); a[0] = n; n[0] = n; void **t = (void **)a[0]; t[1] = t; }
 
-extern "C" void hfree2(void *) __asm__("sce_paf_private_free2");
 void func_000D14EC(N88 **p) __asm__("func_000D14EC");
 
 void func_000D14EC(N88 **p) {
@@ -807,11 +804,11 @@ void func_000D14EC(N88 **p) {
     N88 *n = h->b;
     while (n != h) {
         N88 *nx = n->b;
-        hfree2(n);
+        sce_paf_private_free2(n);
         n = nx;
         h = *p;
     }
-    hfree2(h);
+    sce_paf_private_free2(h);
 }
 
 struct Ss_4CE60 { u16 *d; s32 n; };

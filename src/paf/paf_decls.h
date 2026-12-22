@@ -11078,12 +11078,18 @@ M2C_UNK sce_paf_private_memalign(M2C_UNK, s32);
 #ifdef __cplusplus
 s32 sce_paf_private_memcmp(const void *a, const void *b, s32 n);
 #endif
+#ifdef PAF_LIBC_IMPL
+void *sce_paf_private_memcpy(void *d, const void *s, int n);
+void *sce_paf_private_memmove(void *dst, const void *src, s32 n);
+void *sce_paf_private_memset(void *d, int c, int n);
+#else
 #ifdef __cplusplus
 M2C_UNK sce_paf_private_memcpy(...);
 #endif
 M2C_UNK sce_paf_private_memmove(M2C_UNK, s32);
 #ifdef __cplusplus
 M2C_UNK sce_paf_private_memset(...);
+#endif
 #endif
 void sce_paf_private_mtrim(void);
 void sce_paf_private_mtrim2(void);
@@ -11105,6 +11111,12 @@ float sce_paf_private_sqrtf(float);
 #endif
 void sce_paf_private_srand(s32 arg0);
 char *sce_paf_private_strchr(const char *s, int c);
+#ifdef PAF_LIBC_IMPL
+int sce_paf_private_strcmp(const char *a, const char *b);
+char *sce_paf_private_strcpy(char *, const char *);
+int sce_paf_private_strlen(const char *s);
+char *sce_paf_private_strncpy(char *d, const char *s, int n);
+#else
 M2C_UNK sce_paf_private_strcmp(s32, s32);
 char *sce_paf_private_strcpy(char *, const char *);
 #ifdef __cplusplus
@@ -11112,6 +11124,7 @@ M2C_UNK sce_paf_private_strlen(...);
 #endif
 #ifdef __cplusplus
 M2C_UNK sce_paf_private_strncpy(...);
+#endif
 #endif
 char *sce_paf_private_strrchr(const char *s, char c);
 s32 sce_paf_private_strtol(s32, s32, s32);

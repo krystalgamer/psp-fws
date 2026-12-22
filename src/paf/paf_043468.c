@@ -92,9 +92,8 @@ INCLUDE_ASM("nonmatchings/paf_043468", func_00043554);
 #endif
 
 #if FW_VERSION == 100
-void fr000435C8_(void *) __asm__("sce_paf_private_free2");
 extern "C" void func_000435C8(s32 *p);
-void func_000435C8(s32 *p) { void *q = (void *)p[0]; if (q) { for (s32 i = p[1] - 1; i >= 0; i--) { } fr000435C8_(q); } }
+void func_000435C8(s32 *p) { void *q = (void *)p[0]; if (q) { for (s32 i = p[1] - 1; i >= 0; i--) { } sce_paf_private_free2(q); } }
 #else
 INCLUDE_ASM("nonmatchings/paf_043468", func_000435C8);
 #endif

@@ -2,6 +2,7 @@
 /* lang: c++ */
 /* compiler[100]: 1.5.1 */
 #include "common.h"
+#define PAF_LIBC_IMPL
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
@@ -18,9 +19,8 @@ char *sce_paf_private_strchr(const char *s, int c) {
     return NULL;
 }
 
-extern "C" int strcmp_d(const char *a, const char *b) __asm__("sce_paf_private_strcmp");
 
-extern "C" int strcmp_d(const char *a, const char *b) {
+extern "C" int sce_paf_private_strcmp(const char *a, const char *b) {
     int na = a == 0;
     int nb = b == 0;
     if (na | nb) {
@@ -99,9 +99,8 @@ char *func_0014F444(const char *s, char c) {
     return NULL;
 }
 
-extern "C" int strlen_d(const char *s) __asm__("sce_paf_private_strlen");
 
-extern "C" int strlen_d(const char *s) {
+extern "C" int sce_paf_private_strlen(const char *s) {
     int n = 0;
     if (s == 0) return 0;
     while (*s++) n++;
@@ -158,9 +157,8 @@ extern "C" int func_0010BCF8(const char *a, const char *b, int n) {
     return n < 0 ? 0 : sce_paf_private_tolower(a[0]) - sce_paf_private_tolower(b[-1]);
 }
 
-extern "C" char *strncpy_d(char *d, const char *s, int n) __asm__("sce_paf_private_strncpy");
 
-extern "C" char *strncpy_d(char *d, const char *s, int n) {
+extern "C" char *sce_paf_private_strncpy(char *d, const char *s, int n) {
     char *p = d;
     int i;
     if (d == 0 || s == 0) return 0;

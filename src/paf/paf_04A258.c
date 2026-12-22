@@ -1104,14 +1104,13 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003ACB8);
 #if FW_VERSION == 100
 extern const u32 D_00126F08[1] = {0x40490FDB};
 extern const u32 D_00126F0C[1] = {0x3F800000};
-float sn_3A65C(float) __asm__("sce_paf_private_sinf");
 
 extern "C" float func_0003AD40(float x) {
     register float p __asm__("$f0") = (*(const float*)D_00126F08); /* stand-in */
     float y = x * p;
     register float z __asm__("$f0") = 0.0f; /* stand-in */
     if (__builtin_expect(y == z, 0)) return (*(const float*)D_00126F0C);
-    return sn_3A65C(y) / y;
+    return sce_paf_private_sinf(y) / y;
 }
 #endif
 

@@ -32,7 +32,6 @@ extern "C" s32 func_00066D54(const char *path, void *buf, s32 size, s32 flags) {
 
 #if FW_VERSION == 100
 extern char D_00198728[];
-extern "C" s32 xB7554o(s32, const char *) __asm__("sce_paf_private_fopen");
 extern "C" s32 sce_paf_private_fseek(s32, s32, s32);
 extern "C" s32 sce_paf_private_ftell(s32);
 extern "C" s32 sce_paf_private_fclose(s32);
@@ -41,7 +40,7 @@ extern "C" s32 func_000B7554(s32 path, s32 *out) {
     if (path == 0 || out == 0) {
         return 0;
     }
-    s32 f = xB7554o(path, D_00198728);
+    s32 f = (s32)sce_paf_private_fopen((const char *)path, D_00198728);
     if (f == 0) {
         return 0;
     }
@@ -234,7 +233,6 @@ extern s32 D_001A5240;
 extern "C" void *xB7Ca(void *, s32) __asm__("func_000B81E8");
 extern "C" s32 func_000B7878(s32);
 extern "C" void func_000B7C18(s32);
-extern "C" void xB7Cf(void *) __asm__("sce_paf_private_free");
 struct X335 { s32 pad0; s32 a; s32 pad8; s32 padc; s32 b; void (*cb)(s32, s32, X335 *, s32); s32 pad18; s32 kind; };
 extern "C" s32 sceKernelTerminateDeleteThread(s32);
 extern "C" s32 sceKernelDeleteSema(s32);
@@ -268,11 +266,11 @@ extern "C" s32 func_000B7AE4(void) {
             s32 q = *(s32 *)(e + 0x10);
             s32 w = *(s32 *)(e + 4);
             (*(void (**)(s32, s32, void *, s32))(e + 0x14))(a, w, e, q);
-            xB7Cf(func_000B8224(D_001A523C + i * 8, 0));
+            sce_paf_private_free((void *)func_000B8224(D_001A523C + i * 8, 0));
             p = xB7Ca(D_001A523C + i * 8, 0);
         } while (p != 0);
     }
-    xB7Cf(D_001A523C);
+    sce_paf_private_free((void *)D_001A523C);
     D_001A523C = 0;
     sceKernelDeleteSema(D_001A5238);
     return 1;
@@ -293,7 +291,7 @@ again:
         return;
     }
     (*(void (**)(s32, s32, void *, s32))(e + 0x14))(2, *(s32 *)(e + 4), e, *(s32 *)(e + 0x10));
-    xB7Cf(func_000B8224(D_001A523C + i * 8, 0));
+    sce_paf_private_free((void *)func_000B8224(D_001A523C + i * 8, 0));
     goto again;
 }
 #else
@@ -313,7 +311,7 @@ extern "C" s32 func_000B7CAC(void) {
                 break;
             case 2:
                 (*(void (**)(s32, s32, void *, s32))((u8 *)e + 0x14))(0, *(s32 *)((u8 *)e + 4), e, *(s32 *)((u8 *)e + 0x10));
-                xB7Cf(func_000B8224(D_001A523C + i * 8, 0));
+                sce_paf_private_free((void *)func_000B8224(D_001A523C + i * 8, 0));
                 if (!func_000B7878(i)) return 0;
                 break;
             case 4:

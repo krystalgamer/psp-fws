@@ -62,7 +62,6 @@ INCLUDE_ASM("nonmatchings/paf_058100", func_000581E0);
 
 #if FW_VERSION < 200
 #if FW_VERSION == 100
-extern "C" void *fopen_(const char *, const char *) __asm__("sce_paf_private_fopen");
 extern "C" s32 func_00037D88(s32);
 extern const char D_00171A9C[];
 struct St {
@@ -78,7 +77,7 @@ extern "C" void func_00043480(St *self, const char *path) {
     self->f58 = 0;
     self->a = 0;
     self->b = 0;
-    void *fp = fopen_(path, D_00171A9C);
+    void *fp = sce_paf_private_fopen(path, D_00171A9C);
     self->f10 = fp;
     if (fp == 0) {
         func_00037D88(5);
@@ -95,7 +94,7 @@ extern "C" void func_00043504(St *self, const char *path) {
     self->f58 = 0;
     self->a = 0;
     self->b = 0;
-    void *fp = fopen_(path, D_00171A9C);
+    void *fp = sce_paf_private_fopen(path, D_00171A9C);
     self->f10 = fp;
     if (fp == 0) {
         func_00037D88(5);

@@ -358,14 +358,13 @@ INCLUDE_RODATA("nonmatchings/paf_030CD4", D_00170BD4);
 
 extern const char D_00170940[];
 extern "C" int sce_paf_private_snprintf(char *, int, const char *, int);
-int sl_34394(const char *) __asm__("sce_paf_private_strlen");
 psjsstring *func_00034394_s(psjsstring *out, int v) __asm__("func_00034394");
 
 psjsstring *func_00034394_s(psjsstring *out, int v) {
     unsigned char b[0x30];
     unsigned short w[0x28];
     sce_paf_private_snprintf((char *)b, 0x21, D_00170940, v);
-    int n = sl_34394((char *)b) + 1;
+    int n = sce_paf_private_strlen((char *)b) + 1;
     for (int i = 0; i < n; i++) w[i] = b[i];
     return new (out) psjsstring(w);
 }

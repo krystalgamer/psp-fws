@@ -25,11 +25,10 @@ void ***func_000D1798(void ***arg0, struct Unk_func_000D1798_1 *arg1, void **arg
     return arg0;
 }
 
-extern "C" void *hmalloc2(u32) __asm__("sce_paf_private_malloc2");
 extern "C" void func_000D1800(Hd *p, s32 *q);
 
 void func_000D1800(Hd *p, s32 *q) {
-    Nd *n = (Nd *)hmalloc2(0xC);
+    Nd *n = (Nd *)sce_paf_private_malloc2(0xC);
     s32 *e = &n->v;
     if (e) *e = *q;
     n->a = p->h->a;
@@ -59,7 +58,6 @@ extern "C" LIter_D1880 *func_000D1880(LIter_D1880 *ret, LList_D1880 *list, LIter
     return ret;
 }
 
-s32 a_sce_paf_private_free2(...) __asm__("sce_paf_private_free2");
 extern "C" void func_000D1910(void *arg0);
 
 void func_000D1910(void *arg0) {
@@ -73,7 +71,7 @@ void func_000D1910(void *arg0) {
     if (var_v0 != var_v1) {
         do {
             temp_s0 = M2C_FIELD(var_v0, void **, 4);
-            a_sce_paf_private_free2(var_v0);
+            sce_paf_private_free2(var_v0);
             var_v1 = M2C_FIELD(arg0, M2C_UNK **, 0);
             var_v0 = temp_s0;
         } while (temp_s0 != var_v1);
@@ -1862,7 +1860,6 @@ extern "C" void func_000D4CEC(PafPtrArray *a) {
     }
 }
 
-void free2_1(void *) __asm__("sce_paf_private_free2");
 
 extern "C" void func_0007B35C(s32 *arg0) {
     s32 *p = (s32 *)arg0[0];
@@ -1872,7 +1869,7 @@ extern "C" void func_0007B35C(s32 *arg0) {
             do {
             } while (--i != 0);
         }
-        free2_1(p);
+        sce_paf_private_free2(p);
         arg0[0] = 0;
         arg0[1] = 0;
         arg0[2] = 0;
@@ -1901,11 +1898,9 @@ void func_0007B43C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
-void fr0007B44C_(void *) __asm__("sce_paf_private_free2");
 extern "C" void func_0007B44C(s32 *p);
-void func_0007B44C(s32 *p) { void *q = (void *)p[0]; if (q) { for (s32 i = p[1] - 1; i >= 0; i--) { } fr0007B44C_(q); } }
+void func_0007B44C(s32 *p) { void *q = (void *)p[0]; if (q) { for (s32 i = p[1] - 1; i >= 0; i--) { } sce_paf_private_free2(q); } }
 
-void free2_1(void *) __asm__("sce_paf_private_free2");
 
 extern "C" void func_0007B48C(s32 *arg0) {
     s32 *p = (s32 *)arg0[0];
@@ -1915,7 +1910,7 @@ extern "C" void func_0007B48C(s32 *arg0) {
             do {
             } while (--i != 0);
         }
-        free2_1(p);
+        sce_paf_private_free2(p);
         arg0[0] = 0;
         arg0[1] = 0;
         arg0[2] = 0;
@@ -2312,7 +2307,6 @@ extern "C" void func_000D5608(void *p) {
     l->node->prev = l->node;
 }
 
-extern "C" void hfree2(void *) __asm__("sce_paf_private_free2");
 extern "C" void func_000D5644(s32 *p);
 
 void func_000D5644(s32 *p) {
@@ -2323,16 +2317,15 @@ void func_000D5644(s32 *p) {
         s32 *pp = (s32 *)n[0];
         nn[0] = (s32)pp;
         ((s32 *)n[0])[1] = (s32)nn;
-        hfree2(n);
+        sce_paf_private_free2(n);
         p[1] = p[1] - 1;
     }
 }
 
-extern "C" void *hmalloc2(u32) __asm__("sce_paf_private_malloc2");
 extern "C" void func_000D56A0(Hd *p, s32 *q);
 
 void func_000D56A0(Hd *p, s32 *q) {
-    Nd *n = (Nd *)hmalloc2(0xC);
+    Nd *n = (Nd *)sce_paf_private_malloc2(0xC);
     s32 *e = &n->v;
     if (e) *e = *q;
     n->a = p->h->a;

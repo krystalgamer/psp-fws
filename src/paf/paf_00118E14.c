@@ -39,11 +39,10 @@ float func_00118FD8(void *arg0, void *arg1) {
     return (M2C_FIELD(arg0, float *, 0) * M2C_FIELD(arg1, float *, 0)) + (M2C_FIELD(arg0, float *, 4) * M2C_FIELD(arg1, float *, 4)) + (M2C_FIELD(arg0, float *, 8) * M2C_FIELD(arg1, float *, 8)) + (M2C_FIELD(arg0, float *, 0xC) * M2C_FIELD(arg1, float *, 0xC));
 }
 
-float sqf108(float) __asm__("sce_paf_private_sqrtf");
 extern "C" float func_00119018(float *v);
 
 float func_00119018(float *v) {
-    return sqf108(v[0] * v[0] + v[1] * v[1] + v[2] * v[2] + v[3] * v[3]);
+    return sce_paf_private_sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2] + v[3] * v[3]);
 }
 
 #if FW_VERSION == 100

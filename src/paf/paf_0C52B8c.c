@@ -263,7 +263,6 @@ extern "C" void func_0006D800(FontSlot_6D800 **self, s32 idx, float sz) {
 
 struct R_C6198 { int *p; int q; int cnt; };
 void a_C6198(void *, void *) __asm__("func_000C68A8");
-void f_C6198(void *) __asm__("sce_paf_private_free");
 void func_000C6198_s(R_C6198 *o) __asm__("func_000C6198");
 
 void func_000C6198_s(R_C6198 *o) {
@@ -274,7 +273,7 @@ void func_000C6198_s(R_C6198 *o) {
             }
             int t = o->q;
             a_C6198(&D_001A5B38, &t);
-            f_C6198(o);
+            sce_paf_private_free(o);
         }
     }
 }

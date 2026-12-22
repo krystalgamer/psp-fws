@@ -779,7 +779,6 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBA64);
 #endif
 
 #if FW_VERSION == 100
-s32 a_sce_paf_private_free2(...) __asm__("sce_paf_private_free2");
 void h0DBAA0(void **arg0) __asm__("func_000DBAA0");
 void h0DBAA0(void **arg0) {
     void *temp_s0;
@@ -792,12 +791,12 @@ void h0DBAA0(void **arg0) {
         do {
             temp_s0 = M2C_FIELD(var_s1, void **, 4);
             ((s32(*)(...))func_000DBB18)(var_s1 + 8);
-            a_sce_paf_private_free2(var_s1);
+            sce_paf_private_free2(var_s1);
             var_a0 = *arg0;
             var_s1 = temp_s0;
         } while (temp_s0 != var_a0);
     }
-    a_sce_paf_private_free2(var_a0);
+    sce_paf_private_free2(var_a0);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBAA0);
@@ -822,7 +821,6 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBB18);
 #endif
 
 #if FW_VERSION == 100
-s32 a_sce_paf_private_free2(...) __asm__("sce_paf_private_free2");
 extern "C" void func_000DBB58(void *arg0);
 void func_000DBB58(void *arg0) {
     M2C_UNK *temp_v0;
@@ -836,7 +834,7 @@ void func_000DBB58(void *arg0) {
         do {
             temp_s0 = M2C_FIELD(var_s1, void **, 4);
             ((s32(*)(...))func_000DBB18)(var_s1 + 8);
-            a_sce_paf_private_free2(var_s1);
+            sce_paf_private_free2(var_s1);
             var_v0 = M2C_FIELD(arg0, M2C_UNK **, 0);
             var_s1 = temp_s0;
         } while (temp_s0 != var_v0);
@@ -853,11 +851,10 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBB58);
 #if FW_VERSION == 100
 struct DN { DN *a; DN *b; };
 struct DL { DN *head; s32 cnt; };
-DN *a_dbbc4_m(s32) __asm__("sce_paf_private_malloc2");
 
 extern "C" void func_000DBBC4(DL *l, s32 x);
 void func_000DBBC4(DL *l, s32 x) {
-    DN *n = a_dbbc4_m(0x18);
+    DN *n = (DN *)sce_paf_private_malloc2(0x18);
     s32 q = (s32)n + 8;
     if (__builtin_expect(q != 0, 1)) {
         func_000DBF58((void *)q, (void *)x);
@@ -887,11 +884,10 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBC50);
 #endif
 
 #if FW_VERSION == 100
-DN *a_dbbc4_m(s32) __asm__("sce_paf_private_malloc2");
 
 extern "C" void func_000DBCCC(DL *l, s32 x);
 void func_000DBCCC(DL *l, s32 x) {
-    DN *n = a_dbbc4_m(0x18);
+    DN *n = (DN *)sce_paf_private_malloc2(0x18);
     s32 q = (s32)n + 8;
     if (__builtin_expect(q != 0, 1)) {
         func_000DBF58((void *)q, (void *)x);
@@ -3581,8 +3577,7 @@ void func_000E1510(struct Unk_func_000E1510_0 *arg0) {
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100
-void fr00087510_(void *) __asm__("sce_paf_private_free2");
-void func_00087510(s32 p_) { s32 *p = (s32 *) p_; void *q = (void *)p[0]; if (q) { for (s32 i = p[1] - 1; i >= 0; i--) { } fr00087510_(q); } }
+void func_00087510(s32 p_) { s32 *p = (s32 *) p_; void *q = (void *)p[0]; if (q) { for (s32 i = p[1] - 1; i >= 0; i--) { } sce_paf_private_free2(q); } }
 #else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00087510);
 #endif
@@ -3633,7 +3628,6 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1594);
 #endif
 
 #if FW_VERSION == 100
-void free2_1(void *) __asm__("sce_paf_private_free2");
 extern "C" void func_000E15D4(s32 *arg0) {
     s32 *p = (s32 *)arg0[0];
     if (p != NULL) {
@@ -3642,7 +3636,7 @@ extern "C" void func_000E15D4(s32 *arg0) {
             do {
             } while (--i != 0);
         }
-        free2_1(p);
+        sce_paf_private_free2(p);
         arg0[0] = 0;
         arg0[1] = 0;
         arg0[2] = 0;
