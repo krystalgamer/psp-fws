@@ -3118,8 +3118,8 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002F294);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002F2D0);
 
-void _Z11PSJS_Mallocj(void) {
-    _ZN8PSJSHeap14private_mallocEj();
+void *PSJS_Malloc(unsigned int n) {
+    return PSJSHeap::private_malloc(n);
 }
 
 void PSJS_Free(void *p) {
@@ -3488,8 +3488,8 @@ s32 func_00032E00(s32 arg0, s32 arg1) {
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000E850);
 
-void PSJSHeap::private_malloc(unsigned int cxxp1) {
-    sce_paf_private_malloc();
+void *PSJSHeap::private_malloc(unsigned int cxxp1) {
+    return (void *) sce_paf_private_malloc(cxxp1);
 }
 
 void PSJSHeap::private_free(void* cxxp1) {

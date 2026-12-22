@@ -3957,7 +3957,7 @@ public:
 };
 class PSJSHeap {
 public:
-    void private_malloc(unsigned int);
+    static void *private_malloc(unsigned int);
     static void private_free(void*);
 };
 class PSJSValue {
@@ -5797,8 +5797,6 @@ s32 PAF_Resource_DOMGetNodeType(struct Unk_scePaf_D6CD39AF_0 *arg0);
 s32 PAF_Resource_GetPageNodeByID(s32, s32, s32);
 s32 PAF_Resource_GetWidgetNodeByID(s32 arg0, s32 arg1, s32 *arg2);
 s32 PAF_Resource_SetLocale(s32, s32);
-void _Z11PSJS_Mallocj(void);
-void _Z33PSJS_RecycleValue_TemporaryObjectRK11PSJSContextR9PSJSValue(void);
 void _ZN10PSJSObjectC2ERK11PSJSContext(void);
 void _ZN10psjsstringC1EPKt(void);
 void _ZN10psjsvector13element_shiftE(void);
@@ -5828,14 +5826,12 @@ void _ZN3paf7PhMiconC1EPNS_8PhWidgetEPNS_8PhAppearE(struct Unk_func_0006158C_0 *
 void _ZN3paf7PhModelC1EPNS_8PhWidgetEPNS_8PhAppearE(void);
 #if FW_VERSION == 100
 #endif
-s32 _ZN3paf8PhScroll10WidgetTypeEv(void);
 #ifdef __cplusplus
 #endif
 #ifdef __cplusplus
 #endif
 s32 _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(s32, s32, s32);
 s32 _ZN3paf8PhWidgetD2Ev(s32);
-void _ZN8PSJSHeap14private_mallocEj(void);
 void _ZN8PSJSHeapC1EPvj(void);
 void _ZN8PSJSHeapC1Ev(void);
 void _ZN8PSJSHeapD1Ev(void);
