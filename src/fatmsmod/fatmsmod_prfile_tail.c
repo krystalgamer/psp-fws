@@ -512,7 +512,267 @@ s32 func_0000FE34(PfDirCursor *cur) {
 
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_tail", func_0000FF1C);
 
+#if FW_VERSION == 100
+typedef struct {
+    s8 drive; /* 0x0 */
+    char pattern[0x100]; /* 0x1 */
+    u8 pad101[3];
+    u32 unk104; /* 0x104 */
+    u32 unk108; /* 0x108 */
+    u32 unk10C; /* 0x10C */
+    u32 unk110; /* 0x110 */
+    u8 attrMask; /* 0x114 */
+    u8 unk115; /* 0x115 */
+    u8 pad116;
+    u8 unk117; /* 0x117 */
+    u16 wtime; /* 0x118 */
+    u16 wdate; /* 0x11A */
+    u32 size; /* 0x11C */
+    u8 attr; /* 0x120 */
+    char shortName[13]; /* 0x121 */
+    char longName[0x100]; /* 0x12E */
+    s8 index; /* 0x22E */
+    char path[0x105]; /* 0x22F */
+    u32 unk334; /* 0x334 */
+    u32 unk338; /* 0x338 */
+    u16 ctime; /* 0x33C */
+    u16 cdate; /* 0x33E */
+    u16 adate; /* 0x340 */
+    u8 ntres; /* 0x342 */
+    u8 pad343;
+} PfFindRec10238;
+
+extern PfFindRec10238 *D_00027DD8;
+extern char D_00027DDC[0x104];
+extern char D_00027DDD[];
+extern u8 D_00027CC0;
+extern s8 D_00027FE0;
+extern char D_00027EE0[0x100];
+
+s32 func_00010238(s32 path_i, s32 attr_i, s32 rec_i) {
+    char *path = (char *)path_i;
+    s32 attr = attr_i;
+    PfFindRec10238 *rec = (PfFindRec10238 *)rec_i;
+    char shortBuf[12];
+    u32 cl;
+    s32 savedCwd4;
+    s32 savedCwd0;
+    s32 len;
+
+    func_0000A128();
+    D_00027B98[0] = '\0';
+    D_00027DD8 = rec;
+    if (__builtin_expect(path != NULL, 1)) {
+        rec->drive = '\0';
+        if (__builtin_expect(func_00004E68(path) >= 0x104, 0)) {
+            D_00019E08 = 0x16;
+            return -1;
+        }
+        func_000079CC(D_00027DDC, path);
+        if (func_0000B71C(D_00027804, D_00027DDC) == -1) {
+            D_00019E08 = 2;
+            return -1;
+        }
+        len = func_00004E68(D_00027DDC);
+        if (__builtin_expect(D_00027DDC[1] == ':', 0) && (D_00027DDC[2] == '\\' || D_00027DDC[2] == '/')) {
+            if (__builtin_expect(len >= 0x104, 1)) {
+                goto err_einval;
+            }
+        }
+        if (__builtin_expect(D_00027DDD[0] == ':', 0) && ((D_00027DDD[1] != '\\') & (D_00027DDD[1] != '/'))) {
+            if (__builtin_expect(len + 1 >= 0x104, 1)) {
+                goto err_einval;
+            }
+        }
+        if (D_00027DDC[0] == '\\' || D_00027DDC[0] == '/') {
+            if (len + 2 >= 0x104) {
+            err_einval:
+                D_00019E08 = 0x16;
+                return -1;
+            }
+        }
+        D_00019E1C = 1;
+        {
+            s32 r = func_000057CC(D_00027DDC);
+            D_00019E1C = 0;
+            if (r != 0) {
+                D_00019E08 = 2;
+                return -1;
+            }
+        }
+        D_00027DD8->attrMask = attr;
+    } else {
+        u8 d = (u8)rec->drive;
+        D_00019E0C = d;
+        if (d == 0) {
+            goto err_einval;
+        }
+    }
+
+    func_0000B57C();
+    if (func_0000AAC4() == -1) {
+        func_0000B650();
+        return -1;
+    }
+    if (func_0000ACF8() == -1) {
+        func_0000B650();
+        return -1;
+    }
+    if ((D_000276E4->flags & 0x1000) && D_0002790C.rootCluster == 0) {
+        func_0000B650();
+        D_00019E08 = 2;
+        return -1;
+    }
+
+    savedCwd4 = D_0001BCE8.unk4;
+    savedCwd0 = D_0001BCE8.unk0;
+    if (__builtin_expect(path != NULL, 1)) {
+        if (__builtin_expect(func_0000AD4C() == -1, 0)) {
+            D_000193F8 = D_00019E0C;
+            func_00007718(D_00027804, D_000276FC, 0x104);
+            func_0000B650();
+            return -1;
+        }
+        func_00007AB4(D_00027DD8->path, D_000276FC, 0x104);
+        if (D_00027B98[0] == '\0') {
+            shortBuf[11] = '\0';
+            func_00007718(shortBuf, D_00027C99, 8);
+            func_00007718(shortBuf + 8, D_00027C99 + 8, 3);
+            func_000117FC(D_00027DD8->pattern, shortBuf);
+            func_00007718(D_00027934.de.name, D_00027C99, 8);
+            func_00007718(D_00027934.de.ext, D_00027C99 + 8, 3);
+        } else {
+            func_00007718(D_00027DD8->pattern, D_00027B98, 0x100);
+            func_00007718(&D_00027934.unk5C, D_00027B98, 0x100);
+        }
+        if (D_00027CC0 & 0x10) {
+            D_00019E08 = 2;
+            D_000193F8 = D_00019E0C;
+            func_00007718(D_00027804, D_000276FC, 0x104);
+            func_0000B650();
+            return -1;
+        }
+        D_00027FE0 = 0;
+        if (__builtin_expect(func_0000BCF0() != 0, 0) && func_000118E4(path) == 0 && func_0000BBAC(D_0001BCE8.path, D_00027DD8->path) == 0) {
+            D_00027FE0 = 1;
+            if (!(D_000276E4->flags & 0x1000) && D_000276E4->unk1C == 0) {
+                D_00027DD8->unk108 = (D_0001BCE8.unk8 - D_0001BCC4.rootStart) * (D_0002790C.bytesPerSector >> 5);
+                D_0001BCE8.unk4 = D_000276E4->unk1C;
+                D_0001BCE8.unk0 = D_000276E4->unk1C;
+            } else {
+                s32 cnt = 0;
+                if (D_000276E4->flags & 0x1000) {
+                    if (D_0001BCE8.unk0 == 0) {
+                        D_0001BCE8.unk0 = D_0002790C.rootCluster;
+                    }
+                }
+                cl = D_0001BCE8.unk0;
+                while (1) {
+                    if ((s32)cl == D_0001BCE8.unk4) {
+                        break;
+                    }
+                    cnt++;
+                    if (__builtin_expect(func_000086E8(cl, &cl) == -1, 0)) {
+                        s32 err = D_00019E04;
+                        if (err == 0) {
+                            D_00019E04 = 0x1C;
+                            err = 0x1C;
+                        }
+                        D_00019E08 = err;
+                        D_000193F8 = D_00019E0C;
+                        func_00007718(D_00027804, D_000276FC, 0x104);
+                        func_0000B650();
+                        return -1;
+                    }
+                }
+                {
+                    u32 rem = (D_0001BCE8.unk8 - D_0001BCC4.dataStart) % D_0002790C.sectorsPerCluster;
+                    D_00027DD8->unk108 =
+                        (((s32)(D_0002790C.sectorsPerCluster * D_0002790C.bytesPerSector) / 32) * cnt) +
+                        ((rem * D_0002790C.bytesPerSector) >> 5);
+                }
+            }
+        } else {
+            D_00027DD8->unk108 = 0;
+            D_0001BCE8.unk4 = D_000276E4->unk1C;
+            D_0001BCE8.unk0 = D_000276E4->unk1C;
+        }
+        D_00027DD8->attrMask = attr;
+        D_00027DD8->unk104 = D_00027DD8->unk108;
+        D_00027DD8->unk115 = 1;
+        D_00027DD8->unk117 = 1;
+        func_00007718(D_00027804, D_000276FC, 0x104);
+    } else {
+        D_0001BCE8.unk4 = D_00027DD8->unk10C;
+        D_0001BCE8.unk0 = D_00027DD8->unk110;
+        D_00027DD8->unk117 = 0;
+        D_00027DD8->unk115 = 0;
+        D_000276E4->unk1C = D_00027DD8->unk10C;
+    }
+
+    D_000193F8 = D_00019E0C;
+    if (func_00010A64((s32)&D_00027934) == -1) {
+        s32 err = D_00019E04;
+        if (err == 0) {
+            D_00019E04 = 2;
+            err = 2;
+        }
+        if (D_00027DD8->unk104 != 0) {
+            D_00027DD8->unk108 = D_00027DD8->unk104 - 1;
+        }
+        if (err == 2) {
+            if (D_00027800->sector < D_0001BCC4.dataStart) {
+                D_0001BCE8.unk4 = 0;
+                D_0001BCE8.unk0 = 0;
+            } else {
+                D_0001BCE8.unk4 = ((D_00027800->sector - D_0001BCC4.dataStart) / D_0002790C.sectorsPerCluster) + 2;
+                if (savedCwd4 == D_0001BCE8.unk4) {
+                    D_0001BCE8.unk0 = savedCwd0;
+                }
+            }
+        }
+        D_00019E08 = D_00019E04;
+        func_0000B650();
+        return -1;
+    }
+
+    if (D_00027800->sector < D_0001BCC4.dataStart) {
+        D_0001BCE8.unk4 = 0;
+    } else {
+        D_0001BCE8.unk4 = ((D_00027800->sector - D_0001BCC4.dataStart) / D_0002790C.sectorsPerCluster) + 2;
+    }
+    D_0001BCE8.unk8 = D_00027800->sector;
+    func_00007AB4(D_0001BCE8.path, D_00027DD8->path, 0x104);
+
+    D_00027DD8->wtime = D_00027934.de.wtime;
+    D_00027DD8->size = D_00027934.de.size;
+    D_00027DD8->wdate = D_00027934.de.wdate;
+    D_00027DD8->attr = D_00027934.de.attr;
+    D_00027DD8->index = D_00027934.index;
+    D_00027DD8->ctime = D_00027934.de.ctime;
+    D_00027DD8->unk334 = D_00027934.unk38;
+    D_00027DD8->cdate = D_00027934.de.cdate;
+    D_00027DD8->unk338 = D_00027934.unk34;
+    D_00027DD8->adate = D_00027934.de.adate;
+    D_00027DD8->ntres = D_00027934.de.ntres;
+
+    func_000117FC(D_00027DD8->shortName, (const char *)&D_00027934);
+    func_00007718(D_00027DD8->longName, D_00027EE0, 0x100);
+    if (D_00027DD8->longName[0] == 5) {
+        D_00027DD8->longName[0] = (char)0xE5;
+    }
+    if (D_00027DD8->shortName[0] == 5) {
+        D_00027DD8->shortName[0] = (char)0xE5;
+    }
+    if (path != NULL) {
+        D_00027DD8->unk110 = D_0001BCE8.unk0;
+    }
+    func_0000B650();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_tail", func_00010238);
+#endif
 
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_tail", func_00010A64);
 
