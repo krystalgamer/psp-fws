@@ -309,20 +309,20 @@ Class_0005E538_b2::~Class_0005E538_b2() {
 
 Class_0005E548::Class_0005E548(s32 arg1, s32 arg2, s32 arg3) {
     this->unk4 = 2;
-    ((MusicMainObj *)this)->unk14 = 0;
+    this->unk14 = 0;
     ((MusicStrObj *)this)->buf = 0;
-    ((MusicMainObj *)this)->unk10 = 0;
-    ((MusicMainObj *)this)->unk18 = 0;
+    this->unk10 = 0;
+    this->unk18 = 0;
     if (__builtin_expect(arg1 != 0, 1)) {
         ((MusicStrObj *)this)->buf = new char[arg2 + 3];
         if (((MusicStrObj *)this)->buf) {
             sce_paf_private_memset(((MusicStrObj *)this)->buf, 0, arg2 + 3);
             sce_paf_private_memcpy(((MusicStrObj *)this)->buf, (void *)arg1, arg2);
-            ((MusicMainObj *)this)->unk10 = arg2;
-            ((MusicMainObj *)this)->unk18 = arg2 + 3;
+            this->unk10 = arg2;
+            this->unk18 = arg2 + 3;
         }
     }
-    ((MusicMainObj *)this)->unk14 = arg3;
+    this->unk14 = arg3;
 }
 
 extern "C" char D_0005E548[];

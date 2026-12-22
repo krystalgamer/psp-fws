@@ -349,9 +349,10 @@ public:
 /* dtor still asm/m2c (not trivial) */
 class Class_0005E548 : public Class_0005F628 {
 public:
-#if FW_VERSION == 100
-    u8 padC[0x10];
-#endif
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
     Class_0005E548();
     Class_0005E548(s32 arg1, s32 arg2, s32 arg3);
     virtual ~Class_0005E548();
@@ -362,9 +363,6 @@ public:
 /* vtable _ZTV17Class_0005E538_b2 is data (vptr = label - 8 + 8) */
 class Class_0005E538_b2 : public Class_0005E548 {
 public:
-#if FW_VERSION != 100
-    u8 padC[0x10];
-#endif
     s32 unk1C;
     s32 unk20;
     Class_0005E538_b2(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
@@ -829,6 +827,14 @@ public:
 /* vtable _ZTV16Class_00060540_2 is data (vptr = label - 8 + 8) */
 class Class_00060540_2 {
 public:
+    u8 pad4[0x0C];
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
     Class_00060540_2();
     Class_00060540_2(s32 arg1);
     virtual ~Class_00060540_2();
@@ -852,6 +858,9 @@ public:
 /* vtable _ZTV14Class_00060588 is data (vptr = label - 8 + 8) */
 class Class_00060588 {
 public:
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
     Class_00060588(s32 arg1, s32 arg2, s32 arg3);
     Class_00060588();
     virtual ~Class_00060588();
@@ -864,6 +873,11 @@ class Class_000608F0 {
 public:
     s32 unk4;
     s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
     Class_000608F0(s32 arg1, s32 arg2, s32 arg3);
     Class_000608F0();
     virtual ~Class_000608F0();
@@ -1432,6 +1446,9 @@ public:
 /* vtable _ZTV14Class_00061148 is data (vptr = label - 8 + 8) */
 class Class_00061148 {
 public:
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
     Class_00061148(s32 arg1, s32 arg2, s32 arg3);
     Class_00061148();
     virtual ~Class_00061148();
@@ -1442,6 +1459,7 @@ public:
 /* vtable _ZTV14Class_00061158 is data (vptr = label - 8 + 8) */
 class Class_00061158 {
 public:
+    s32 unk4;
     Class_00061158(s32 arg1);
     Class_00061158();
     virtual ~Class_00061158();
@@ -1479,6 +1497,7 @@ public:
 /* vtable _ZTV14Class_00061188 is data (vptr = label - 8 + 8) */
 class Class_00061188 {
 public:
+    s32 unk4;
     Class_00061188(s32 arg1);
     Class_00061188();
     virtual ~Class_00061188();
