@@ -158,8 +158,8 @@ void func_00008FD4(void) {
 
 }
 
-void func_00008FDC(s32 arg0, void *arg1) {
-    if (((u32) ((NcEvent *)arg1)->flags >> 8) & 0x80) {
+void func_00008FDC(s32 arg0, NcEvent *arg1) {
+    if (((u32) arg1->flags >> 8) & 0x80) {
 
     } else {
         func_00008BEC();
@@ -240,14 +240,14 @@ void func_00009280(s32 a0, s32 a1, s32 a2, s32 a3) {
     }
 }
 
-void func_000092D8(void *arg0) {
+void func_000092D8(NcWidget *arg0) {
     s32 temp_a0;
 
     func_00000490();
     vsh::BusyIcon_Inc();
     func_00002C90(0);
     temp_a0 = func_00008A58();
-    D_00013160 = (s32)((NcWidget *)arg0)->sub1D0;
+    D_00013160 = (s32)arg0->sub1D0;
     func_00000E48(temp_a0, &D_00013160, (s32) &func_00009280);
 }
 
@@ -295,12 +295,12 @@ s32 func_0000941C(void) {
     return (s32) D_00013170;
 }
 
-void func_00009428(void *arg0) {
+void func_00009428(NcWidget *arg0) {
     func_00005C24(0);
     func_00002C90(0);
     func_00000490();
     vsh::BusyIcon_Inc();
-    D_00013174 = (s32)((NcWidget *)arg0)->sub1D0;
+    D_00013174 = (s32)arg0->sub1D0;
     func_000014D4(func_000093F4(), &D_00013174, (s32) &func_00009490);
 }
 #endif

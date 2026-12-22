@@ -237,9 +237,9 @@ void func_0000D9FC(f32 time) {
     func_0000D3B4(&D_000131E0, (void *) func_0000D9AC);
 }
 
-void func_0000DA7C(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
+void func_0000DA7C(s32 arg0, s32 arg1, s32 arg2, NcJobArg *arg3) {
     func_0000CC68();
-    if (func_0000D024(((NcJobArg *)(arg3))->name, 0) == 0) {
+    if (func_0000D024(arg3->name, 0) == 0) {
         func_0000D7E0(arg3);
     } else {
         func_0000CB30(arg3);
@@ -258,8 +258,8 @@ void func_0000DAD8(s32 arg, f32 time) {
     func_0000D3B4(&D_000131E0, (void *) func_0000DA7C);
 }
 
-void func_0000DB5C(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    if (func_0000CF24(((NcJobArg *)(arg3))->name) == 0) {
+void func_0000DB5C(s32 arg0, s32 arg1, s32 arg2, NcJobArg *arg3) {
+    if (func_0000CF24(arg3->name) == 0) {
         func_0000D7E0(arg3);
     } else {
         func_0000CB30(arg3);
@@ -277,8 +277,8 @@ void func_0000DBB0(const char *page, f32 time) {
     }
 }
 
-void func_0000DC48(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    if (func_0000D024((const char *) ((NetconfFade *) arg3)->arg, ((NetconfFade *) arg3)->mode) == 0) {
+void func_0000DC48(s32 arg0, s32 arg1, s32 arg2, NetconfFade *arg3) {
+    if (func_0000D024((const char *) arg3->arg, arg3->mode) == 0) {
         func_0000D7E0(arg3);
     } else {
         func_0000CB30(arg3);

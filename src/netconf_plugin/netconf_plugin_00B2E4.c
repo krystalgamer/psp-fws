@@ -90,14 +90,14 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F2C0);
 
 
 
-void func_0000B478(s32 arg0) {
+void func_0000B478(paf::PhHandler *arg0) {
     s32 temp_v0;
 
     temp_v0 = func_00016E6C(arg0, 0x500C9);
     if (temp_v0 >= 0) {
 
     } else if (D_00013198 == 0) {
-        ((paf::PhHandler *)arg0)->KillTimerCB(1);
+        arg0->KillTimerCB(1);
         func_0000B2CC(0);
         D_00013198 = temp_v0;
         func_0000DBB0((const char *) &D_00012030, 200.0f);

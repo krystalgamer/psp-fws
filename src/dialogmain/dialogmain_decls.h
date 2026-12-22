@@ -1024,7 +1024,7 @@ s32 func_00002D78(void);
 u8 func_00003004(void);
 s32 func_0000304C(void);
 u8 func_00003058(void);
-void func_00003150(void *arg0);
+void func_00003150(DialogSounds *arg0);
 void func_00003660(struct Unk_func_00003660_0 *arg0);
 void func_000037D8(void);
 void func_00003824(u8 show, float t);
