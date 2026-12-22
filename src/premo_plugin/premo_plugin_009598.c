@@ -311,10 +311,10 @@ void func_0000A91C(struct Unk_func_0000A91C_0 *arg0) {
 void func_0000A91C(struct Unk_func_0000A91C_0 *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x10);
+    temp_v0 = ((PremoObj *)arg0)->unk10;
     if (temp_v0 != 0) {
         ((vsh::MessageDialog *) (temp_v0))->vsh::MessageDialog::HideDelete();
-        M2C_FIELD(arg0, s32 *, 0x10) = 0;
+        ((PremoObj *)arg0)->unk10 = 0;
     }
 }
 #endif
@@ -716,7 +716,7 @@ void func_0000D8D4(void) {
     func_00004C2C(temp_v0 + 4, 1);
     func_00001650(0x10000000, 0);
     func_000093BC();
-    if (M2C_FIELD(temp_v0, u8 *, 0x274) == 0) {
+    if (((PremoObj *)temp_v0)->unk274 == 0) {
         if (func_000019A0() == 0) {
             temp_s0 = func_00009A08();
             if (((s32) paf::View::Find((char const*) (&D_0002A44C))) != 0) {
@@ -838,7 +838,7 @@ void func_0000D8D4(void) {
     func_00008458(temp_v0 + 4, 1);
     func_00001650(0x10000000, 0);
     func_000093BC();
-    if (M2C_FIELD(temp_v0, u8 *, 0x274) == 0) {
+    if (((PremoObj *)temp_v0)->unk274 == 0) {
         if (func_000019A0() == 0) {
             temp_s0 = func_00009A08();
             if (((s32) paf::View::Find((char const*) (&D_0002A44C))) != 0) {
@@ -1368,7 +1368,7 @@ void func_00010E4C(void) {
     void *temp_v0;
 
     temp_v0 = func_00002478();
-    if (M2C_FIELD(temp_v0, u8 *, 0xAC) != 0) {
+    if (((PremoObj *)temp_v0)->unkAC.b != 0) {
 
     } else if (func_00002044((s32) temp_v0, 4) != 0x800201AF) {
         func_00006E3C((s32) temp_v0, 3);

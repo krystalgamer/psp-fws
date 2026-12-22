@@ -430,7 +430,7 @@ void func_000004C8(s32 arg0) {
 
     } else {
         sceVshCommonUtil_622815DD(&D_00026FEC, &func_00000320);
-        if (((s32) ((paf::View *) (M2C_FIELD(func_00002478(), s32 *, 0x20)))->paf::View::PageRoot((char const*) (&D_000291A8))) == 0) {
+        if (((s32) ((paf::View *) (((PremoObj *)func_00002478())->unk20))->paf::View::PageRoot((char const*) (&D_000291A8))) == 0) {
             ((paf::View *) (arg0))->paf::View::PageOpen((char const*) (&D_000291A8), 0, 0);
             ((paf::View *) (arg0))->paf::View::PageActivate((char const*) (&D_000291A8));
         }
@@ -608,10 +608,10 @@ void func_0000097C(M2C_UNK (*arg0)(M2C_UNK)) {
     void *temp_v0;
 
     temp_v0 = func_00002478();
-    M2C_FIELD(temp_v0, s8 *, 0xAE) = 1;
+    ((PremoBytes *)temp_v0)->sAE = 1;
     func_00001FA4((s32) temp_v0, 4);
     func_00001FE4((s32) temp_v0, 4, 0);
-    M2C_FIELD(temp_v0, s8 *, 0xA5) = 0;
+    ((PremoObj *)temp_v0)->unkA5 = 0;
     arg0(0);
 }
 #endif
@@ -851,7 +851,7 @@ void func_00001A24(struct Unk_func_00001A24_0 *arg0) {
     arg0->unk8 = sceKernelCreateSema(&D_0002970C, 0x100U, 1, 1, NULL);
     arg0->unkC = 0;
     arg0->unk10 = 0;
-    M2C_FIELD(arg0, s8 *, 0x14) = 0;
+    ((PremoObj *)arg0)->unk14 = 0;
     arg0->unk0 = vsh_8A06C72F(0, &func_00001DC4, &func_00001E50, 0);
     func_00001CA8(arg0);
 }
@@ -1210,9 +1210,9 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_0000AB64);
 
 #if FW_VERSION < 352
 void func_00001E08(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((PremoObj *)arg0)->unk00 = 0;
+    ((PremoObj *)arg0)->unk04 = 0;
+    ((PremoObj *)arg0)->unk08 = 0;
 }
 #endif
 
@@ -1275,17 +1275,17 @@ void func_00001F34(void *arg0) {
     s32 temp_s0;
     s32 temp_s0_2;
 
-    temp_s0 = M2C_FIELD(arg0, s32 *, 0x68);
+    temp_s0 = ((PremoObj *)arg0)->unk68;
     if (temp_s0 != 0) {
         ((paf::Module *) (temp_s0))->paf::Module::~Module();
         operator delete((void *) (temp_s0));
-        M2C_FIELD(arg0, s32 *, 0x68) = 0;
+        ((PremoObj *)arg0)->unk68 = 0;
     }
-    temp_s0_2 = M2C_FIELD(arg0, s32 *, 0x6C);
+    temp_s0_2 = ((PremoObj *)arg0)->unk6C;
     if (temp_s0_2 != 0) {
         ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
         operator delete((void *) (temp_s0_2));
-        M2C_FIELD(arg0, s32 *, 0x6C) = 0;
+        ((PremoObj *)arg0)->unk6C = 0;
     }
 }
 #endif
@@ -1751,7 +1751,7 @@ void func_000067E0(s32 arg0) {
     } else {
         temp_v0 = func_00004A4C();
         if (temp_v0 != 0) {
-            if (M2C_FIELD(temp_v0, s32 *, 0xF8) & 0x8000) {
+            if (((PremoObj *)temp_v0)->unkF8 & 0x8000) {
                 if (D_0002CAE5 != 0) {
 
                 } else {
@@ -1801,17 +1801,17 @@ s32 func_00002C68(void) {
 
     var_v0 = 0;
     if (D_00027108 != 0) {
-        temp_v1 = M2C_FIELD(D_00027108, void **, 0x64);
+        temp_v1 = ((PremoObj *)D_00027108)->unk64;
         if (temp_v1 != NULL) {
-            var_v0 = M2C_FIELD(temp_v1, s32 *, 0x344);
+            var_v0 = ((PremoObj *)temp_v1)->unk344;
         }
     }
     return var_v0;
 }
 
 void func_00002C8C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x154) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x158) = arg1;
+    ((PremoObj *)arg0)->unk154 = arg1;
+    ((PremoObj *)arg0)->unk158 = arg1;
 }
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00002C98);
@@ -1829,7 +1829,7 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_000031E4);
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00003220);
 
 void func_000032AC(void *arg0) {
-    if ((M2C_FIELD(arg0, s32 *, 0xA8) == 0) || (M2C_FIELD(arg0, u8 *, 0xAC) == 0)) {
+    if ((((PremoObj *)arg0)->unkA8 == 0) || (((PremoObj *)arg0)->unkAC.b == 0)) {
 
     } else {
         func_0000B778(arg0 + 0x17C);
@@ -1838,8 +1838,8 @@ void func_000032AC(void *arg0) {
 }
 
 void func_000032FC(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0xA8) != 0) {
-        if (M2C_FIELD(arg0, u8 *, 0xAC) == 0) {
+    if (((PremoObj *)arg0)->unkA8 != 0) {
+        if (((PremoObj *)arg0)->unkAC.b == 0) {
 
         } else {
             func_00001FA4((s32) arg0, 0x1000);
@@ -1848,9 +1848,9 @@ void func_000032FC(void *arg0) {
 }
 
 s32 func_00003338(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, s32 *, 0x158) != arg1) {
+    if (((PremoObj *)arg0)->unk158 != arg1) {
         func_00003390((s32) arg0, arg1);
-        M2C_FIELD(arg0, s32 *, 0x158) = arg1;
+        ((PremoObj *)arg0)->unk158 = arg1;
         func_00001FA4((s32) arg0, 0x300);
     }
     return 0;
@@ -1885,7 +1885,7 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_00003678);
 void func_00003678(void *arg0, s32 arg1) {
     void *temp_s0;
 
-    M2C_FIELD(arg0, s32 *, 0x20) = arg1;
+    ((PremoObj *)arg0)->unk20 = arg1;
     temp_s0 = arg0 + 0x24;
     func_00004470((s32) temp_s0, 0x10);
     func_000044A4((s32) temp_s0);
@@ -2046,10 +2046,10 @@ void func_000045C0(void *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    func_0000AB64((M2C_FIELD(arg0, s32 *, 0) + (M2C_FIELD(arg0, s32 *, 4) * 0xC)) - 0xC);
-    temp_v1 = M2C_FIELD(arg0, s32 *, 4) - 1;
-    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
-    M2C_FIELD(arg0, s32 *, 4) = temp_v1;
+    func_0000AB64((((PremoObj *)arg0)->unk00 + (((PremoObj *)arg0)->unk04 * 0xC)) - 0xC);
+    temp_v1 = ((PremoObj *)arg0)->unk04 - 1;
+    temp_v0 = ((PremoObj *)arg0)->unk08;
+    ((PremoObj *)arg0)->unk04 = temp_v1;
     if (temp_v1 >= (temp_v0 - 0x14)) {
 
     } else {
@@ -2157,7 +2157,7 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_00004C2C);
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00004CA0);
 
 void func_00004D0C(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + 1);
+    ((PremoObj *)arg0)->unk1C = (s32) (((PremoObj *)arg0)->unk1C + 1);
     InputDevice_PspPad_Lock();
 }
 
@@ -2810,7 +2810,7 @@ void func_000067E0(s32 arg0) {
     } else {
         temp_v0 = func_00004A4C();
         if (temp_v0 != 0) {
-            if (M2C_FIELD(temp_v0, s32 *, 0xF8) & 0x8000) {
+            if (((PremoObj *)temp_v0)->unkF8 & 0x8000) {
                 if (D_0002CAE5 != 0) {
 
                 } else {

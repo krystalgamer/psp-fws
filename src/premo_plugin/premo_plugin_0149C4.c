@@ -66,14 +66,14 @@ INCLUDE_ASM("nonmatchings/premo_plugin_0149C4", func_0000D56C);
 void func_0000D56C(void *arg0) {
     void *temp_s1;
 
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    ((PremoObj *)arg0)->unk04 = 0;
+    ((PremoObj *)arg0)->unk08 = 0;
+    ((PremoObj *)arg0)->unk00 = 0;
+    ((PremoObj *)arg0)->unk28 = 0;
     temp_s1 = arg0 + 0x40;
     sce_paf_private_strcpy(temp_s1, &D_0002AAF8);
-    M2C_FIELD(arg0, void **, 0x38) = temp_s1;
-    M2C_FIELD(arg0, void **, 0x34) = arg0;
+    ((PremoObj *)arg0)->unk38 = temp_s1;
+    ((PremoObj *)arg0)->unk34 = arg0;
 }
 #endif
 

@@ -123,15 +123,15 @@ INCLUDE_ASM("nonmatchings/premo_plugin_02435C", _ZN14Class_0002C1D0D2Ev);
 
 #if FW_VERSION == 352
 Class_0002C1D0::~Class_0002C1D0() {
-    M2C_FIELD(this, M2C_UNK **, 0x4C) = &D_0002B7F0;
-    M2C_FIELD(this, M2C_UNK **, 0x30) = &D_0002AE78;
+    ((PremoObj *)this)->unk4C.u = &D_0002B7F0;
+    ((PremoObj *)this)->unk30 = &D_0002AE78;
 }
 #endif
 
 #if FW_VERSION < 350
 Class_0002C1D0::~Class_0002C1D0() {
-    M2C_FIELD(this, M2C_UNK **, 0x44) = &D_0002B7F0;
-    M2C_FIELD(this, M2C_UNK **, 0x2C) = &D_0002AE78;
+    ((PremoObj *)this)->unk44 = &D_0002B7F0;
+    ((PremoObj *)this)->unk2C = &D_0002AE78;
 }
 #endif
 
@@ -176,12 +176,12 @@ INCLUDE_ASM("nonmatchings/premo_plugin_02435C", func_00024E7C);
 s32 func_00024E7C(struct Unk_func_00024508_0 *arg0, s32 arg1) {
     void **temp_a0;
 
-    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+    ((PremoObj *)arg0)->unk4C.s = 0;
     sceHttpSetConnectTimeOut(arg0->unk4, 0x2DC6C0);
     sceHttpSetRecvTimeOut(arg0->unk4, 0x2DC6C0);
     sceHttpSetSendTimeOut(arg0->unk4, 0x2DC6C0);
-    temp_a0 = M2C_FIELD(arg0, void ***, 0xF0);
-    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **, M2C_UNK), 0x48)(temp_a0, 1);
+    temp_a0 = ((PremoObj *)arg0)->unkF0;
+    (*(PremoVt **)temp_a0)->fn48(temp_a0, 1);
     if (arg0->unk8 >= 0) {
         func_00024508(arg0);
     }
@@ -216,7 +216,7 @@ s32 func_00024F10(struct Unk_func_00024F10_0 *arg0, s32 arg1) {
 }
 #else
 s32 func_00024F10(struct Unk_func_00024F10_0 *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x20) = arg1;
+    ((PremoObj *)arg0)->unk20 = arg1;
     return 0;
 }
 #endif
@@ -229,7 +229,7 @@ void func_00025030(struct Unk_func_00025030_0 *arg0, s32 arg1) {
 }
 #else
 void func_00025030(struct Unk_func_00025030_0 *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0xF8) = arg1;
+    ((PremoObj *)arg0)->unkF8 = arg1;
 }
 
 INCLUDE_ASM("nonmatchings/premo_plugin_02435C", func_0001CF18);
@@ -385,7 +385,7 @@ s32 func_00025A70(struct Unk_func_00025A70_0 *arg0) {
 s32 func_00025A70(struct Unk_func_00025A70_0 *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x3C);
+    temp_v0 = ((PremoObj *)arg0)->unk3C;
     arg0->unk0 = 0;
     arg0->unk4 = 0;
     arg0->unk8 = 0;
@@ -394,7 +394,7 @@ s32 func_00025A70(struct Unk_func_00025A70_0 *arg0) {
     if (temp_v0 >= 0) {
         sceHttpDeleteTemplate(temp_v0);
     }
-    M2C_FIELD(arg0, s32 *, 0x3C) = -1;
+    ((PremoObj *)arg0)->unk3C = -1;
     return 0;
 }
 #endif

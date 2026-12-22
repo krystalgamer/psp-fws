@@ -4,6 +4,90 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct PremoVt {
+    u8 pad0[0x1C];
+    union {
+        void *(*fn1C)(void **);
+        void **(*fn1Cpp)(void **);
+    } u1C;
+    u8 pad20[0x18];
+    s32 (*fn38)(void **, M2C_UNK, s32);
+    u8 pad3C[0xC];
+    M2C_UNK (*fn48)(void **, M2C_UNK);
+} PremoVt;
+
+typedef struct PremoObj {
+    s32 unk00;
+    s32 unk04;
+    s32 unk08;
+    u8 unk0C;
+    u8 pad0D[3];
+    s32 unk10;
+    s8 unk14;
+    u8 pad15[7];
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    M2C_UNK *unk2C;
+    M2C_UNK *unk30;
+    void *unk34;
+    void *unk38;
+    s32 unk3C;
+    s32 unk40;
+    M2C_UNK *unk44;
+    s32 unk48;
+    union { s32 s; M2C_UNK *u; } unk4C;
+    void **unk50;
+    s32 unk54;
+    s32 unk58;
+    s32 unk5C;
+    s32 unk60;
+    void *unk64;
+    s32 unk68;
+    s32 unk6C;
+    s32 unk70;
+    s32 unk74;
+    s32 unk78;
+    s32 unk7C;
+    s32 unk80;
+    u8 pad84[8];
+    s32 unk8C;
+    s32 unk90;
+    s32 unk94;
+    u8 pad98[8];
+    s32 unkA0;
+    u8 padA4;
+    s8 unkA5;
+    u8 padA6[2];
+    s32 unkA8;
+    union { s32 s; u8 b; } unkAC;
+    s32 unkB0;
+    s32 unkB4;
+    s32 unkB8;
+    s32 unkBC;
+    s32 unkC0;
+    s32 unkC4;
+    u8 padC8[0x14];
+    s32 unkDC;
+    u8 padE0[0x10];
+    void **unkF0;
+    s32 unkF4;
+    s32 unkF8;
+    u8 padFC[0x58];
+    s32 unk154;
+    s32 unk158;
+    u8 pad15C[0x118];
+    u8 unk274;
+    u8 pad275[0xCF];
+    s32 unk344;
+} PremoObj;
+
+typedef struct PremoBytes {
+    u8 pad0[0xAE];
+    s8 sAE;
+} PremoBytes;
+
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"

@@ -127,7 +127,7 @@ s32 func_0001A23C(struct Unk_func_0001A23C_0 *arg0, s32 arg1) {
 }
 #else
 s32 func_0001A23C(struct Unk_func_0001A23C_0 *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x80) = arg1;
+    ((PremoObj *)arg0)->unk80 = arg1;
     return 0;
 }
 #endif
@@ -186,26 +186,26 @@ s32 func_0001AA34(struct Unk_func_0001AA34_0 *arg0) {
     s32 temp_a0_4;
     s32 temp_a0_5;
 
-    func_00020F88(M2C_FIELD(arg0, s32 *, 0xB0), (s32) &arg0->pad0[0x8C]);
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0xC4);
+    func_00020F88(((PremoObj *)arg0)->unkB0, (s32) &arg0->pad0[0x8C]);
+    temp_a0 = ((PremoObj *)arg0)->unkC4;
     if (temp_a0 != 0) {
         operator delete[]((void *) (temp_a0));
-        M2C_FIELD(arg0, s32 *, 0xC4) = 0;
+        ((PremoObj *)arg0)->unkC4 = 0;
     }
     temp_a0_2 = arg0->unkA4;
     if (temp_a0_2 != 0) {
         operator delete[]((void *) (temp_a0_2));
         arg0->unkA4 = 0;
     }
-    temp_a0_3 = M2C_FIELD(arg0, s32 *, 0xA0);
+    temp_a0_3 = ((PremoObj *)arg0)->unkA0;
     if (temp_a0_3 != 0) {
         operator delete[]((void *) (temp_a0_3));
-        M2C_FIELD(arg0, s32 *, 0xA0) = 0;
+        ((PremoObj *)arg0)->unkA0 = 0;
     }
-    temp_a0_4 = M2C_FIELD(arg0, s32 *, 0xBC);
+    temp_a0_4 = ((PremoObj *)arg0)->unkBC;
     if (temp_a0_4 != 0) {
         operator delete[]((void *) (temp_a0_4));
-        M2C_FIELD(arg0, s32 *, 0xBC) = 0;
+        ((PremoObj *)arg0)->unkBC = 0;
     }
     temp_a0_5 = arg0->unkB4;
     if (temp_a0_5 != 0) {
@@ -289,7 +289,7 @@ s32 func_0001ACD8(struct Unk_func_0001ACD8_0 *arg0) {
 }
 #else
 s32 func_0001ACD8(struct Unk_func_0001ACD8_0 *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x7C);
+    return ((PremoObj *)arg0)->unk7C;
 }
 #endif
 
@@ -395,8 +395,8 @@ void func_0001B38C(struct Unk_func_0001B38C_0 *arg0) {
     var_v1 = 2;
     do {
         var_v1 -= 1;
-        M2C_FIELD(var_v0, s32 *, 4) = 0;
-        M2C_FIELD(var_v0, s32 *, 0) = 0;
+        ((PremoObj *)var_v0)->unk04 = 0;
+        ((PremoObj *)var_v0)->unk00 = 0;
         var_v0 += 8;
     } while (var_v1 >= 0);
     arg0->unk18 = 0;
@@ -410,8 +410,8 @@ void func_0001B3B0(struct Unk_func_0001B3B0_0 *arg0) {
     var_v1 = 2;
     do {
         var_v1 -= 1;
-        M2C_FIELD(var_v0, s32 *, 4) = 0;
-        M2C_FIELD(var_v0, s32 *, 0) = 0;
+        ((PremoObj *)var_v0)->unk04 = 0;
+        ((PremoObj *)var_v0)->unk00 = 0;
         var_v0 += 8;
     } while (var_v1 >= 0);
     arg0->unk18 = 0;
@@ -467,7 +467,7 @@ s32 func_0001C130(struct Unk_func_0001C130_0 *arg0) {
 }
 #else
 s32 func_0001C130(struct Unk_func_0001C130_0 *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x58);
+    return ((PremoObj *)arg0)->unk58;
 }
 #endif
 
@@ -497,7 +497,7 @@ INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001C3A0);
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
 void func_0001C3D4(struct Unk_func_0001C3D4_0 *arg0) {
-    sceVshBridge_4CA1F6DA(M2C_FIELD(arg0, s32 *, 0x8C));
+    sceVshBridge_4CA1F6DA(((PremoObj *)arg0)->unk8C);
 }
 #endif
 
@@ -509,7 +509,7 @@ void func_0001C3D4(struct Unk_func_0001C3D4_0 *arg0) {
 
 #if FW_VERSION < 330
 void func_0001C3D4(struct Unk_func_0001C3D4_0 *arg0) {
-    vshAudioSRCOutputBlocking(M2C_FIELD(arg0, s32 *, 0x8C));
+    vshAudioSRCOutputBlocking(((PremoObj *)arg0)->unk8C);
 }
 #endif
 
@@ -527,7 +527,7 @@ s32 func_0001CAEC(struct Unk_func_0001CAEC_0 *arg0) {
 }
 #else
 s32 func_0001CAEC(struct Unk_func_0001CAEC_0 *arg0) {
-    return M2C_FIELD(arg0->unk4, s32 *, 0x90);
+    return ((PremoObj *)arg0->unk4)->unk90;
 }
 #endif
 
@@ -651,7 +651,7 @@ s32 func_0001CD7C(struct Unk_func_0001CD7C_0 *arg0) {
 }
 #else
 s32 func_0001CD7C(struct Unk_func_0001CD7C_0 *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x6C);
+    return ((PremoObj *)arg0)->unk6C;
 }
 #endif
 
@@ -762,7 +762,7 @@ void *func_0001DC44(struct Unk_func_0001DC44_0 *arg0) {
     void *var_v1;
 
     temp_a0 = arg0->unk38;
-    temp_v0 = M2C_FIELD(*temp_a0, void *(**)(void **), 0x1C)(temp_a0);
+    temp_v0 = (*(PremoVt **)temp_a0)->u1C.fn1C(temp_a0);
     var_v1 = NULL;
     if (temp_v0 != NULL) {
         var_v1 = func_00026CAC(temp_v0);
@@ -851,8 +851,8 @@ INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001E5BC);
 
 #if FW_VERSION < 330
 s32 func_0001E5BC(struct Unk_func_0001E5BC_0 *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0xAC) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x58) = arg2;
+    ((PremoObj *)arg0)->unkAC.s = arg1;
+    ((PremoObj *)arg0)->unk58 = arg2;
     return 0;
 }
 #endif
@@ -871,7 +871,7 @@ INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_00016D40);
 
 #if FW_VERSION < 330
 s32 func_00016D40(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0xB4) = arg1;
+    ((PremoObj *)arg0)->unkB4 = arg1;
     return 0;
 }
 #endif
@@ -897,16 +897,16 @@ INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001E81C);
 s32 func_0001E81C(struct Unk_func_0001E81C_0 *arg0) {
     s32 temp_v1;
 
-    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
-    sceKernelChangeThreadPriority(M2C_FIELD(arg0, s32 *, 0x70), 0x33);
-    sceKernelWaitSema(M2C_FIELD(arg0, s32 *, 0xB0), 1, 0);
+    ((PremoObj *)arg0)->unk5C = 0;
+    sceKernelChangeThreadPriority(((PremoObj *)arg0)->unk70, 0x33);
+    sceKernelWaitSema(((PremoObj *)arg0)->unkB0, 1, 0);
     func_0001B284(arg0->pad64);
-    sceKernelSignalSema(M2C_FIELD(arg0, s32 *, 0xB0), 1);
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0xB0);
+    sceKernelSignalSema(((PremoObj *)arg0)->unkB0, 1);
+    temp_v1 = ((PremoObj *)arg0)->unkB0;
     if (temp_v1 > 0) {
         sceKernelDeleteSema(temp_v1);
     }
-    M2C_FIELD(arg0, s32 *, 0xB0) = 0;
+    ((PremoObj *)arg0)->unkB0 = 0;
     return 0;
 }
 #endif
@@ -1107,8 +1107,8 @@ INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_00018118);
 
 #if FW_VERSION < 330
 s32 func_00018118(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0xAC) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x58) = arg2;
+    ((PremoObj *)arg0)->unkAC.s = arg1;
+    ((PremoObj *)arg0)->unk58 = arg2;
     return 0;
 }
 #endif
@@ -1162,16 +1162,16 @@ INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001FCA4);
 s32 func_0001FCA4(struct Unk_func_0001FCA4_0 *arg0) {
     s32 temp_v1;
 
-    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
-    sceKernelChangeThreadPriority(M2C_FIELD(arg0, s32 *, 0x70), 0x33);
-    sceKernelWaitSema(M2C_FIELD(arg0, s32 *, 0xF8), 1, 0);
+    ((PremoObj *)arg0)->unk5C = 0;
+    sceKernelChangeThreadPriority(((PremoObj *)arg0)->unk70, 0x33);
+    sceKernelWaitSema(((PremoObj *)arg0)->unkF8, 1, 0);
     func_0001B284(arg0->pad64);
-    sceKernelSignalSema(M2C_FIELD(arg0, s32 *, 0xF8), 1);
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0xF8);
+    sceKernelSignalSema(((PremoObj *)arg0)->unkF8, 1);
+    temp_v1 = ((PremoObj *)arg0)->unkF8;
     if (temp_v1 > 0) {
         sceKernelDeleteSema(temp_v1);
     }
-    M2C_FIELD(arg0, s32 *, 0xF8) = 0;
+    ((PremoObj *)arg0)->unkF8 = 0;
     return 0;
 }
 #endif
@@ -1554,8 +1554,8 @@ INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_000226E4);
 
 #if FW_VERSION < 330
 s32 func_000226E4(struct Unk_func_000226E4_0 *arg0, s32 arg1, s32 arg2, s8 arg3) {
-    M2C_FIELD(arg0, s32 *, 0xDC) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x58) = arg2;
+    ((PremoObj *)arg0)->unkDC = arg1;
+    ((PremoObj *)arg0)->unk58 = arg2;
     return 0;
 }
 #endif

@@ -275,7 +275,7 @@ s32 func_000163CC(struct Unk_func_000163CC_0 *arg0, s32 arg1) {
     temp_v0 = arg0->unk0;
     arg0->unk44 = arg1;
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, s32 *, 0x54) = arg1;
+        ((PremoObj *)temp_v0)->unk54 = arg1;
     }
     return 0;
 }
@@ -395,11 +395,11 @@ s32 func_0001771C(void *arg0, s32 arg1, s32 arg2) {
     if (arg1 != 1) {
         var_s0 = 0x80070057;
     } else {
-        temp_v1 = M2C_FIELD(arg0, void ***, 0x50);
+        temp_v1 = ((PremoObj *)arg0)->unk50;
         if (temp_v1 != NULL) {
-            temp_v0 = M2C_FIELD(*temp_v1, void **(**)(void **), 0x1C)(temp_v1);
+            temp_v0 = (*(PremoVt **)temp_v1)->u1C.fn1Cpp(temp_v1);
             if (temp_v0 != NULL) {
-                var_s0 = M2C_FIELD(*temp_v0, s32 (**)(void **, M2C_UNK, s32), 0x38)(temp_v0, 1, arg2);
+                var_s0 = (*(PremoVt **)temp_v0)->fn38(temp_v0, 1, arg2);
             }
         }
     }
@@ -450,10 +450,10 @@ s32 func_00017F2C(struct Unk_func_00017F2C_0 *arg0) {
         operator delete[]((void *) (temp_v0));
         arg0->unk9C = 0;
     }
-    temp_v0_2 = M2C_FIELD(arg0, s32 *, 0x94);
+    temp_v0_2 = ((PremoObj *)arg0)->unk94;
     if (temp_v0_2 != 0) {
         operator delete[]((void *) (temp_v0_2));
-        M2C_FIELD(arg0, s32 *, 0x94) = 0;
+        ((PremoObj *)arg0)->unk94 = 0;
     }
     return 0;
 }
@@ -474,9 +474,9 @@ s32 func_00018058(struct Unk_func_00018058_0 *arg0) {
 s32 func_00018058(struct Unk_func_00018058_0 *arg0) {
     s32 temp_a1;
 
-    temp_a1 = M2C_FIELD(arg0, s32 *, 0x74);
-    M2C_FIELD(arg0, s32 *, 0x74) = 0;
-    M2C_FIELD(arg0, s32 *, 0x68) = (s32) (M2C_FIELD(arg0, s32 *, 0x68) + temp_a1);
+    temp_a1 = ((PremoObj *)arg0)->unk74;
+    ((PremoObj *)arg0)->unk74 = 0;
+    ((PremoObj *)arg0)->unk68 = (s32) (((PremoObj *)arg0)->unk68 + temp_a1);
     return temp_a1;
 }
 #endif
@@ -692,7 +692,7 @@ s32 func_00018524(struct Unk_func_00018524_0 *arg0) {
 }
 #else
 s32 func_00018524(struct Unk_func_00018524_0 *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x6C);
+    return ((PremoObj *)arg0)->unk6C;
 }
 #endif
 
