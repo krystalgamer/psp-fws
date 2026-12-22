@@ -7,7 +7,7 @@
 #if FW_VERSION == 100
 extern "C" s32 func_00044BE4(void *arg0) {
     s32 r = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x14) >= 0 && func_0002DC50((u8 *)arg0 + 0xC) != 0) {
+    if (((MusicMainObj *)arg0)->unk14 >= 0 && func_0002DC50((u8 *)arg0 + 0xC) != 0) {
         if (func_0002D9C4((u8 *)arg0 + 4) != 0 && func_0002DC50((u8 *)arg0 + 0x2C) != 0) {
             if (func_0002D9C4((u8 *)arg0 + 0x24) != 0) {
                 r = 1;
@@ -457,7 +457,7 @@ void func_00045BA4(void) {
 }
 
 Class_0005FC88::Class_0005FC88() {
-    M2C_FIELD(this, s32 *, 4) = 0;
+    ((MusicMainObj *)this)->unk04.s = 0;
 }
 
 Class_0005FC88::~Class_0005FC88() {
@@ -841,7 +841,7 @@ s32 func_00046AA4(void *arg0) {
 }
 
 s32 func_00046AAC(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x50);
+    return ((MusicMainObj *)arg0)->unk50;
 }
 
 #if FW_VERSION == 100
@@ -1154,9 +1154,9 @@ extern "C" s32 func_00046C64(Self46C64 *self, Out46C64 *out) {
 s32 func_000472B4(void *arg0, s32 arg1) {
     s32 temp_s1;
 
-    func_000475A0(M2C_FIELD(arg0, s32 *, 0x68));
-    temp_s1 = func_00047B98(M2C_FIELD(arg0, s32 *, 0x68), arg1);
-    func_000475BC(M2C_FIELD(arg0, s32 *, 0x68));
+    func_000475A0(((MusicMainObj *)arg0)->unk68);
+    temp_s1 = func_00047B98(((MusicMainObj *)arg0)->unk68, arg1);
+    func_000475BC(((MusicMainObj *)arg0)->unk68);
     return temp_s1;
 }
 #endif

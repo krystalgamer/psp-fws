@@ -7,7 +7,7 @@
 #if FW_VERSION == 100
 extern "C" s32 func_00042204(void *arg0) {
     s32 r = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x14) >= 0 && func_0002DC50((u8 *)arg0 + 0xC) != 0) {
+    if (((MusicMainObj *)arg0)->unk14 >= 0 && func_0002DC50((u8 *)arg0 + 0xC) != 0) {
         if (func_0002D9C4((u8 *)arg0 + 4) != 0 && func_0002DC50((u8 *)arg0 + 0x2C) != 0) {
             if (func_0002D9C4((u8 *)arg0 + 0x24) != 0) {
                 r = 1;

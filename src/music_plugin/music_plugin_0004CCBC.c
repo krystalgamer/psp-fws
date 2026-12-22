@@ -8,7 +8,7 @@ extern "C" s32 func_0004CBB4(void *, s32, s32 *);
 
 extern "C" s32 func_0004CCBC(void *arg0, s32 arg1) {
     s32 x;
-    if (M2C_FIELD(arg0, s32 *, 0x30) >= 0) {
+    if (((MusicMainObj *)arg0)->unk30 >= 0) {
         return M2C_FIELD(arg0, u16 *, 0x30);
     }
     x = -1;
@@ -20,7 +20,7 @@ extern "C" s32 func_0004CCBC(void *arg0, s32 arg1) {
 
 extern "C" s32 func_0004CD0C(void *arg0, s32 arg1) {
     s32 x;
-    if (M2C_FIELD(arg0, s32 *, 0x34) >= 0) {
+    if (((MusicMainObj *)arg0)->unk34 >= 0) {
         return M2C_FIELD(arg0, u16 *, 0x34);
     }
     x = -1;

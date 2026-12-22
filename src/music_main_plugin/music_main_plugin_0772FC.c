@@ -1708,7 +1708,7 @@ s32 func_00074788(s32 arg0) {
     var_a2 = temp_v0;
     if (temp_v0 >= 0) {
         var_a2 = 0x8000FFFF;
-        if ((((MusicMainObj *)arg0)->unk0C != 0) && (((MusicMainObj *)arg0)->unk10 == 0x4000)) {
+        if ((((MusicMainObj *)arg0)->unk0C.s != 0) && (((MusicMainObj *)arg0)->unk10.s == 0x4000)) {
             ((MusicMainObj *)arg0)->unk18.s = func_00056C70(arg0, 0x10);
             ((MusicMainObj *)arg0)->unk1C = func_00056C70(arg0, 0x12);
             ((MusicMainObj *)arg0)->unk20.s = func_00056C70(arg0, 0x14);

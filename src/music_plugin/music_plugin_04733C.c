@@ -258,8 +258,8 @@ Class_0005FE00::Class_0005FE00() : unk4(0), unk8(0) {
 }
 
 Class_0005FE00::Class_0005FE00(s32 arg1, s32 arg2) {
-    M2C_FIELD(this, s32 *, 4) = arg1;
-    M2C_FIELD(this, s32 *, 8) = arg2;
+    ((MusicMainObj *)this)->unk04.s = arg1;
+    ((MusicMainObj *)this)->unk08.s = arg2;
 }
 
 Class_0005FE00::~Class_0005FE00() {
@@ -290,7 +290,7 @@ s32 func_000493E8(s32 arg0) {
 }
 
 s32 func_000493F0(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x10);
+    return ((MusicMainObj *)arg0)->unk10.s;
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_000493F8);
@@ -320,7 +320,7 @@ Class_00060540_2::~Class_00060540_2() {
 }
 
 s32 func_000499B4(void *arg0) {
-    return (u32) (M2C_FIELD(arg0, s32 *, 0x10) - 1) < 2U;
+    return (u32) (((MusicMainObj *)arg0)->unk10.s - 1) < 2U;
 }
 
 s32 func_000499C4(s32 arg0) {
@@ -357,9 +357,9 @@ Class_00060578::Class_00060578() : unk4(0), unk8(0), unkC(0) {
 }
 
 Class_00060578::Class_00060578(s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(this, s32 *, 4) = arg1;
-    M2C_FIELD(this, s32 *, 8) = arg2;
-    M2C_FIELD(this, s32 *, 0xC) = arg3;
+    ((MusicMainObj *)this)->unk04.s = arg1;
+    ((MusicMainObj *)this)->unk08.s = arg2;
+    ((MusicMainObj *)this)->unk0C.s = arg3;
 }
 
 Class_00060578::~Class_00060578() {
@@ -385,15 +385,15 @@ VStr &VStr::Append(const char *s, s32 n) {
 }
 
 Class_00060588::Class_00060588() {
-    M2C_FIELD(this, s32 *, 4) = 0;
-    M2C_FIELD(this, s32 *, 8) = 0;
-    M2C_FIELD(this, s32 *, 0xC) = 0;
+    ((MusicMainObj *)this)->unk04.s = 0;
+    ((MusicMainObj *)this)->unk08.s = 0;
+    ((MusicMainObj *)this)->unk0C.s = 0;
 }
 
 Class_00060588::Class_00060588(s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(this, s32 *, 4) = arg1;
-    M2C_FIELD(this, s32 *, 8) = arg2;
-    M2C_FIELD(this, s32 *, 0xC) = arg3;
+    ((MusicMainObj *)this)->unk04.s = arg1;
+    ((MusicMainObj *)this)->unk08.s = arg2;
+    ((MusicMainObj *)this)->unk0C.s = arg3;
 }
 
 Class_00060588::~Class_00060588() {
@@ -702,7 +702,7 @@ s32 func_0004AD44(s32 arg0) {
 }
 
 s32 func_0004AD6C(void *arg0) {
-    return (M2C_FIELD(arg0, u8 *, 4) + (M2C_FIELD(arg0, u8 *, 3) << 8)) & 0xFFFF;
+    return (((MusicMainBytes *)arg0)->u04 + (M2C_FIELD(arg0, u8 *, 3) << 8)) & 0xFFFF;
 }
 
 u8 func_0004AD84(void *arg0) {

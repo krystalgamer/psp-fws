@@ -191,7 +191,7 @@ extern "C" s32 func_0003E628(Obj3E628 *self, Item3E628 *target, u8 flag) {
 s32 func_0003E844(void *arg0, s32 arg1, s32 arg2) {
     void *var_a0;
 
-    var_a0 = M2C_FIELD(arg0, void **, 0x10);
+    var_a0 = ((MusicMainObj *)arg0)->unk10.p;
     if (var_a0 == NULL) {
         var_a0 = arg0 + 0x14;
     }

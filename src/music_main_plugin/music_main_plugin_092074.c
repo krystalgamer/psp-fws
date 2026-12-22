@@ -504,7 +504,7 @@ s32 func_00085B5C(void *arg0) {
 }
 
 s32 func_00085B6C(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk0C;
+    return ((MusicMainObj *)arg0)->unk0C.s;
 }
 
 s32 func_00085B74(void *arg0) {
@@ -596,7 +596,7 @@ s32 func_000864B8(void *arg0) {
 }
 
 s32 func_000864C0(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk0C;
+    return ((MusicMainObj *)arg0)->unk0C.s;
 }
 
 Class_00097D48::Class_00097D48(s32 arg1, s32 arg2) {
@@ -695,7 +695,7 @@ Class_00097DD8::~Class_00097DD8() {
 }
 
 s32 func_00086E2C(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk10;
+    return ((MusicMainObj *)arg0)->unk10.s;
 }
 
 Class_00097DC8::Class_00097DC8(s32 arg1, s32 arg2) : Class_00097CF0((int) (arg1), (int) (arg2)) {

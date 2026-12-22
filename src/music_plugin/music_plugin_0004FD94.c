@@ -56,7 +56,7 @@ extern "C" void func_0004FD94(Obj_4FD94 *self) {
 }
 
 s32 func_0004FED0(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1C) == 1;
+    return ((MusicMainObj *)arg0)->unk1C == 1;
 }
 
 Class_00060B30::Class_00060B30() {

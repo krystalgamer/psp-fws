@@ -126,7 +126,7 @@ extern "C" s32 func_0004CA9C(Obj4C958 *self, s32 a1, s32 *outErr) {
 }
 
 s32 func_0004CBAC(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x24);
+    return ((MusicMainObj *)arg0)->unk24.s;
 }
 
 extern "C" s32 func_0004CBB4(Obj4C958 *self, s32 a1, s32 *outErr) {

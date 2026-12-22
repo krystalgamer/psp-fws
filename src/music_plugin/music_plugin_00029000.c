@@ -5,9 +5,9 @@
 
 #if FW_VERSION == 100
 extern "C" void func_00029000(void) {
-    if (M2C_FIELD(&D_00062D54, s32 *, 0) == 1) {
-        s32 r = func_00024BE0(M2C_FIELD(&D_00062D54, s32 *, 8), M2C_FIELD(&D_00062D54, s32 *, 0xC));
-        M2C_FIELD(&D_00062D54, s32 (**)(s32, s32), 0x14)(M2C_FIELD(&D_00062D54, s32 *, 4), r);
+    if (((MusicMainObj *)&D_00062D54)->unk00.s == 1) {
+        s32 r = func_00024BE0(((MusicMainObj *)&D_00062D54)->unk08.s, ((MusicMainObj *)&D_00062D54)->unk0C.s);
+        M2C_FIELD(&D_00062D54, s32 (**)(s32, s32), 0x14)(((MusicMainObj *)&D_00062D54)->unk04.s, r);
     }
 }
 #endif

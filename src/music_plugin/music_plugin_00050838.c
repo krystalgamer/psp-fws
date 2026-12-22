@@ -9,7 +9,7 @@ Class_00060BC0::~Class_00060BC0() {
 }
 
 void func_0005090C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
+    ((MusicMainObj *)arg0)->unk38 = arg1;
 }
 
 s32 func_00050914(s32 arg0) {

@@ -583,7 +583,7 @@ struct Str3600 {
 };
 extern "C" void func_00003600(paf::PhXmList *arg0) {
     s32 a0 = M2C_FIELD(arg0, s32 *, 0x338);
-    s32 v1 = M2C_FIELD(arg0, s32 *, 0x33C);
+    s32 v1 = ((MusicMainObj *)arg0)->unk33C;
     s32 end = v1 + (M2C_FIELD(arg0, s32 *, 0x334) - a0) - 1;
     for (s32 i = v1 - a0; i <= end; i++) {
         M2C_FIELD(*(void **) arg0, void (**)(paf::PhXmList *, const Str3600 &, s32), 0xB0)(arg0, Str3600(D_000021EC), (i << 16) | 4);
@@ -600,7 +600,7 @@ extern "C" void func_0000370C(paf::PhXmList *arg0) {
     s32 temp_s2;
     s32 temp_a0 = M2C_FIELD(arg0, s32 *, 0x338);
     s32 temp_v1;
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x33C);
+    temp_v1 = ((MusicMainObj *)arg0)->unk33C;
     temp_s2 = temp_v1 + (M2C_FIELD(arg0, s32 *, 0x334) - temp_a0) - 1;
     var_s0 = temp_v1 - temp_a0;
     if (var_s0 <= temp_s2) {
@@ -660,7 +660,7 @@ static inline void clearSubIcons3784(paf::PhXmList *arg0, s32 i) {
 
 extern "C" void func_00003784(paf::PhXmList *arg0) {
     s32 count = func_000166C4(D_00061E34, g_cur_dir);
-    s32 v1 = M2C_FIELD(arg0, s32 *, 0x33C);
+    s32 v1 = ((MusicMainObj *)arg0)->unk33C;
     s32 a0 = M2C_FIELD(arg0, s32 *, 0x338);
     s32 start = v1 - a0;
     if (start < 0) {
@@ -959,7 +959,7 @@ struct Ops61E08 {
 
 struct List47AC : paf::PhXmList {
     s32 GetFocus() {
-        return M2C_FIELD(this, s32 *, 0x330) != 0 ? M2C_FIELD(this, s32 *, 0x33C) : -1;
+        return ((MusicMainObj *)this)->unk330 != 0 ? ((MusicMainObj *)this)->unk33C : -1;
     }
 };
 
@@ -1036,14 +1036,14 @@ extern "C" void func_00004B6C(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
     u16 t = M2C_FIELD(arg1, u16 *, 4);
     switch (t) {
     case 0x401:
-        if (M2C_FIELD(arg1, s32 *, 0xC) == 0 && D_000613D4 == 0) {
+        if (((MusicMainObj *)arg1)->unk0C.s == 0 && D_000613D4 == 0) {
             a = 2;
             D_000613D4 = 1;
             goto call;
         }
         break;
     case 0x400:
-        if (M2C_FIELD(arg1, s32 *, 0xC) == 0 && D_000613D5 == 0) {
+        if (((MusicMainObj *)arg1)->unk0C.s == 0 && D_000613D5 == 0) {
             func_0001E368(func_0001E318());
             a = 1;
             D_000613D5 = a;
@@ -1082,10 +1082,10 @@ extern "C" void func_00004C00(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
     case 0x50: {
         paf::PhXmList *list = (GET_CHILD_4C00() != 0 && GET_CHILD_4C00()->vIsInherit(paf::PhXmList::WidgetType()))
             ? (paf::PhXmList *) GET_CHILD_4C00() : 0;
-        if (M2C_FIELD(list, s32 *, 0x330) < 2 && func_000166C4(D_00061E34, D_00061E14) <= 0) {
+        if (((MusicMainObj *)list)->unk330 < 2 && func_000166C4(D_00061E34, D_00061E14) <= 0) {
             return;
         }
-        D_00061E18 = M2C_FIELD(list, s32 *, 0x330) != 0 ? M2C_FIELD(list, s32 *, 0x33C) : -1;
+        D_00061E18 = ((MusicMainObj *)list)->unk330 != 0 ? ((MusicMainObj *)list)->unk33C : -1;
         s32 r = func_00010C84();
         if (r == 0) {
             ((paf::View *) D_00061E00)->PlaySound(D_0005BD54);
@@ -1130,10 +1130,10 @@ extern "C" void func_00004F9C(paf::PhWidget *arg0, paf::PhEvent *arg1) {
         return;
     }
     paf::PhXmList *list = (arg0 != 0 && arg0->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) arg0 : 0;
-    if (M2C_FIELD(list, s32 *, 0x330) < 2 && func_000166C4(D_00061E34, D_00061E14) <= 0) {
+    if (((MusicMainObj *)list)->unk330 < 2 && func_000166C4(D_00061E34, D_00061E14) <= 0) {
         return;
     }
-    D_00061E18 = M2C_FIELD(list, s32 *, 0x330) != 0 ? M2C_FIELD(list, s32 *, 0x33C) : -1;
+    D_00061E18 = ((MusicMainObj *)list)->unk330 != 0 ? ((MusicMainObj *)list)->unk33C : -1;
     s32 item = func_00016850(D_00061E34, D_00061E14, D_00061E18);
     switch (*(s32 *) (item + 4)) {
     case 1:
@@ -1178,10 +1178,10 @@ extern "C" void func_000050F0(paf::PhWidget *arg0, paf::PhEvent *arg1) {
         return;
     }
     paf::PhXmList *list = (arg0 != 0 && arg0->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) arg0 : 0;
-    if (M2C_FIELD(list, s32 *, 0x330) < 2 && func_000166C4(D_00061E34, D_00061E14) <= 0) {
+    if (((MusicMainObj *)list)->unk330 < 2 && func_000166C4(D_00061E34, D_00061E14) <= 0) {
         return;
     }
-    D_00061E18 = M2C_FIELD(list, s32 *, 0x330) != 0 ? M2C_FIELD(list, s32 *, 0x33C) : -1;
+    D_00061E18 = ((MusicMainObj *)list)->unk330 != 0 ? ((MusicMainObj *)list)->unk33C : -1;
     ((paf::PhXmList *)(list))->FocusOut(200.0f);
     ((paf::PhXmList *)(list))->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
     ((paf::PhXmList *)(list))->SetInfoImageAlpha(0.5f, 200.0f, 0.0f);
@@ -1234,7 +1234,7 @@ extern "C" void func_0000542C(paf::PhWidget *arg0, paf::PhEvent *arg1) {
     list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x15);
     list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x13);
     list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x16);
-    if (M2C_FIELD(list, s32 *, 0x330) < 2 && func_000166C4(D_00061E34, D_00061E14) <= 0) {
+    if (((MusicMainObj *)list)->unk330 < 2 && func_000166C4(D_00061E34, D_00061E14) <= 0) {
         list->vfunc6C((idx << 16) | 0x30, 4);
         list->vfuncB0(&Str3600((const char *) scePaf_BB3CBD19(D_00061DFC, D_0005BE24, -1)), (idx << 16) | 4);
         return;
@@ -1254,14 +1254,14 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000542C);
 #endif
 
 extern "C" void func_00005824(paf::PhWidget *arg0, void *arg1) {
-    s32 temp_s0 = M2C_FIELD(arg1, s32 *, 0xC);
+    s32 temp_s0 = ((MusicMainObj *)arg1)->unk0C.s;
     func_000046B8();
     func_0000BBE4();
     arg0->SetTimeout(0, 1000.0f, func_00005894, (void *) func_00016850(D_00061E34, D_00061E14, temp_s0));
 }
 
 extern "C" void func_00005894(paf::PhWidget *arg0, paf::PhTimer *arg1, int arg2, void *arg3) {
-    if (((M2C_FIELD(arg3, s32 *, 4) ^ 1) == 0) && M2C_FIELD(arg3, s32 *, 0x58) == 5) {
+    if (((((MusicMainObj *)arg3)->unk04.s ^ 1) == 0) && ((MusicMainObj *)arg3)->unk58 == 5) {
         func_0000BC90(arg3);
     }
 }
@@ -1758,7 +1758,7 @@ s32 func_000140C0(s32);
 }
 
 extern "C" void func_000075C0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
-    s32 idx = M2C_FIELD(arg1, s32 *, 0xC);
+    s32 idx = ((MusicMainObj *)arg1)->unk0C.s;
     paf::PhMenuList *list = (arg0 != NULL && arg0->vIsInherit(paf::PhMenuList::WidgetType())) ? (paf::PhMenuList *) arg0 : (paf::PhMenuList *) 0;
     s32 folder = func_00016850(D_00061E34, D_00061E14, D_00061E18);
     s32 item = func_000177DC(D_00061E34, (void *)folder, idx);
@@ -1910,7 +1910,7 @@ s32 func_00007BC8(s32 *arg0) {
     var_s0 = -1;
     temp_v0 = func_00015A00(D_00061E34, *arg0, 1, 9, 0);
     if (__builtin_expect(temp_v0 != 0, 1)) {
-        var_s0 = M2C_FIELD(temp_v0, s32 *, 0x10);
+        var_s0 = ((MusicMainObj *)temp_v0)->unk10.s;
         M2C_FIELD(M2C_FIELD(temp_v0, void **, 0), M2C_UNK (**)(s32), 4)(temp_v0);
     }
     return var_s0;
@@ -2858,12 +2858,12 @@ void func_00009B40(s32 arg0) {
     void **temp_v0_2;
 
     temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0005C2D8), 0));
-    M2C_FIELD(temp_v0, s8 *, 0x1FE) = 1;
-    M2C_FIELD(temp_v0, s8 *, 0x1FF) = 1;
+    ((MusicMainObj *)temp_v0)->unk1FE = 1;
+    ((MusicMainObj *)temp_v0)->unk1FF = 1;
     ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
     temp_v0_2 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0005C2F0), 0));
-    M2C_FIELD(temp_v0_2, s8 *, 0x1FE) = 0;
-    M2C_FIELD(temp_v0_2, s8 *, 0x1FF) = 0;
+    ((MusicMainObj *)temp_v0_2)->unk1FE = 0;
+    ((MusicMainObj *)temp_v0_2)->unk1FF = 0;
     ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
 }
 
@@ -3348,7 +3348,7 @@ extern "C" void func_0000B134(paf::PhWidget *arg0, void *arg1, s32 arg2) {
 }
 
 void func_0000B288(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) & ~0x490);
+    ((MusicMainObj *)arg0)->unk14 = (s32) (((MusicMainObj *)arg0)->unk14 & ~0x490);
 }
 
 extern "C" void func_0000B29C(paf::PhWidget *arg0) {
@@ -4538,8 +4538,8 @@ extern "C" void func_000101A8(void) {
         paf::PhXmList *list = WIDGET_CAST_101A8(paf::PhXmList, ((paf::PhWidget *)D_00061E44)->GetChild(D_000613D0 + 1));
         func_00003600(list);
         ((paf::PhXmList *)(list))->FocusOut(200.0f);
-        if (M2C_FIELD(list, s32 *, 0x330) >= 2 || func_000166C4(D_00061E34, D_00061E14) > 0) {
-            s32 focus = M2C_FIELD(list, s32 *, 0x330) != 0 ? M2C_FIELD(list, s32 *, 0x33C) : -1;
+        if (((MusicMainObj *)list)->unk330 >= 2 || func_000166C4(D_00061E34, D_00061E14) > 0) {
+            s32 focus = ((MusicMainObj *)list)->unk330 != 0 ? ((MusicMainObj *)list)->unk33C : -1;
             void *item = (void *)func_00016850(D_00061E34, D_00061E14, focus);
             if (*(s32 *)((u8 *)item + 4) == 2 && func_000140FC((Track10C84 *)item, D_00061E24) != 0) {
                 ((paf::PhXmList *)(list))->PlayerStart(200.0f);
@@ -4824,12 +4824,12 @@ extern "C" void func_00011228(s32 arg0) {
     void **temp_v0;
     temp_v0 = ((void **) ((paf::PhWidget *) D_00061E48)->paf::PhWidget::FindChild((char const*) (&D_0005C7E4), 0));
     if ((u8) arg0 != 0) {
-        M2C_FIELD(temp_v0, s8 *, 0x1FE) = 0;
-        M2C_FIELD(temp_v0, s8 *, 0x1FF) = 0;
+        ((MusicMainObj *)temp_v0)->unk1FE = 0;
+        ((MusicMainObj *)temp_v0)->unk1FF = 0;
         ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
     } else {
-        M2C_FIELD(temp_v0, s8 *, 0x1FE) = 1;
-        M2C_FIELD(temp_v0, s8 *, 0x1FF) = 1;
+        ((MusicMainObj *)temp_v0)->unk1FE = 1;
+        ((MusicMainObj *)temp_v0)->unk1FF = 1;
         ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
     }
 }
@@ -4841,43 +4841,43 @@ extern "C" void func_00011290(s32 arg0) {
     void **a = ((paf::PhWidget *) D_00061E48)->paf::PhWidget::FindChild((char const*) (&D_0005C804), 0);
     void **b = ((paf::PhWidget *) D_00061E48)->paf::PhWidget::FindChild((char const*) (&D_0005C820), 0);
     void **c = ((paf::PhWidget *) D_00061E48)->paf::PhWidget::FindChild((char const*) (&D_0005C840), 0);
-    M2C_FIELD(a, s8 *, 0x1FE) = 0;
-    M2C_FIELD(a, s8 *, 0x1FF) = 0;
+    ((MusicMainObj *)a)->unk1FE = 0;
+    ((MusicMainObj *)a)->unk1FF = 0;
     ((paf::PhWidget *) a)->paf::PhWidget::UpdateCameras();
-    M2C_FIELD(b, s8 *, 0x1FE) = 0;
-    M2C_FIELD(b, s8 *, 0x1FF) = 0;
+    ((MusicMainObj *)b)->unk1FE = 0;
+    ((MusicMainObj *)b)->unk1FF = 0;
     ((paf::PhWidget *) b)->paf::PhWidget::UpdateCameras();
-    M2C_FIELD(c, s8 *, 0x1FE) = 0;
-    M2C_FIELD(c, s8 *, 0x1FF) = 0;
+    ((MusicMainObj *)c)->unk1FE = 0;
+    ((MusicMainObj *)c)->unk1FF = 0;
     ((paf::PhWidget *) c)->paf::PhWidget::UpdateCameras();
     switch (arg0) {
     case 0:
     case 4:
         break;
     case 5:
-        M2C_FIELD(a, s8 *, 0x1FE) = 1;
-        M2C_FIELD(a, s8 *, 0x1FF) = 1;
+        ((MusicMainObj *)a)->unk1FE = 1;
+        ((MusicMainObj *)a)->unk1FF = 1;
         ((paf::PhWidget *) a)->paf::PhWidget::UpdateCameras();
-        M2C_FIELD(b, s8 *, 0x1FE) = 1;
-        M2C_FIELD(b, s8 *, 0x1FF) = 1;
+        ((MusicMainObj *)b)->unk1FE = 1;
+        ((MusicMainObj *)b)->unk1FF = 1;
         ((paf::PhWidget *) b)->paf::PhWidget::UpdateCameras();
         break;
     case 1:
-        M2C_FIELD(b, s8 *, 0x1FE) = 1;
-        M2C_FIELD(b, s8 *, 0x1FF) = 1;
+        ((MusicMainObj *)b)->unk1FE = 1;
+        ((MusicMainObj *)b)->unk1FF = 1;
         ((paf::PhWidget *) b)->paf::PhWidget::UpdateCameras();
         break;
     case 2:
-        M2C_FIELD(c, s8 *, 0x1FE) = 1;
-        M2C_FIELD(c, s8 *, 0x1FF) = 1;
+        ((MusicMainObj *)c)->unk1FE = 1;
+        ((MusicMainObj *)c)->unk1FF = 1;
         ((paf::PhWidget *) c)->paf::PhWidget::UpdateCameras();
         break;
     case 3:
-        M2C_FIELD(b, s8 *, 0x1FE) = 1;
-        M2C_FIELD(b, s8 *, 0x1FF) = 1;
+        ((MusicMainObj *)b)->unk1FE = 1;
+        ((MusicMainObj *)b)->unk1FF = 1;
         ((paf::PhWidget *) b)->paf::PhWidget::UpdateCameras();
-        M2C_FIELD(c, s8 *, 0x1FE) = 1;
-        M2C_FIELD(c, s8 *, 0x1FF) = 1;
+        ((MusicMainObj *)c)->unk1FE = 1;
+        ((MusicMainObj *)c)->unk1FF = 1;
         ((paf::PhWidget *) c)->paf::PhWidget::UpdateCameras();
         break;
     }
@@ -5049,8 +5049,8 @@ extern "C" s32 func_00011A74(s32 arg0) {
     const char *a = 0;
     const char *b = 0;
     paf::PhWidget *w = (paf::PhWidget *) ((paf::PhWidget *) D_00061E48)->FindChild((char const *) &D_0005C2F0, 0);
-    M2C_FIELD(w, s8 *, 0x1FE) = 0;
-    M2C_FIELD(w, s8 *, 0x1FF) = 0;
+    ((MusicMainObj *)w)->unk1FE = 0;
+    ((MusicMainObj *)w)->unk1FF = 0;
     w->UpdateCameras();
     ((paf::PhWidget *) D_00061E48)->KillTimerCB(2);
     D_000613D8 = arg0;
@@ -5095,8 +5095,8 @@ extern "C" s32 func_00011A74(s32 arg0) {
         paf::SurfaceRCPtr<paf::Surface> t = ((paf::View *) D_00061DFC)->GetTexture(b);
         c->SetTexture(t, 3);
     }
-    M2C_FIELD(c, s8 *, 0x1FE) = 1;
-    M2C_FIELD(c, s8 *, 0x1FF) = 1;
+    ((MusicMainObj *)c)->unk1FE = 1;
+    ((MusicMainObj *)c)->unk1FF = 1;
     c->UpdateCameras();
     return 0;
 }

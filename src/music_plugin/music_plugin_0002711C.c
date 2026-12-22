@@ -514,9 +514,9 @@ extern "C" s32 func_00028108(Req28108 *req) {
             }
             MusicStreamState *p = D_000617C8.cur;
             if (p != 0) {
-                if (M2C_FIELD(p, u16 *, 0x15C) & 4) {
+                if (((MusicMainObj *)p)->unk15C & 4) {
                     func_000266B4(M2C_FIELD(p, s32 *, 0x138));
-                    M2C_FIELD(p, u16 *, 0x15C) &= ~4;
+                    ((MusicMainObj *)p)->unk15C &= ~4;
                 }
                 func_0002A6A8((s32) p, (M2C_UNK *) D_0005D9C8, 0x32A);
             }
@@ -560,9 +560,9 @@ extern "C" s32 func_000282CC(s32 arg0) {
     }
     MusicStreamState *p = D_000617C8.cur;
     if (p != 0) {
-        if (M2C_FIELD(p, u16 *, 0x15C) & 4) {
+        if (((MusicMainObj *)p)->unk15C & 4) {
             func_000266B4(M2C_FIELD(p, s32 *, 0x138));
-            M2C_FIELD(p, u16 *, 0x15C) &= ~4;
+            ((MusicMainObj *)p)->unk15C &= ~4;
         }
         func_0002A6A8((s32) p, (M2C_UNK *) D_0005D9C8, 0x378);
     }

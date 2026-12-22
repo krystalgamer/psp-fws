@@ -8,9 +8,9 @@ Class_00061128::Class_00061128() : unk4(0), unk8(0), unkC(0) {
 }
 
 Class_00061128::Class_00061128(s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(this, s32 *, 4) = arg1;
-    M2C_FIELD(this, s32 *, 8) = arg2;
-    M2C_FIELD(this, s32 *, 0xC) = arg3;
+    ((MusicMainObj *)this)->unk04.s = arg1;
+    ((MusicMainObj *)this)->unk08.s = arg2;
+    ((MusicMainObj *)this)->unk0C.s = arg3;
 }
 
 Class_00061128::~Class_00061128() {

@@ -42,7 +42,7 @@ s32 func_00012DDC(s32 arg0, void *arg1) {
     void *var_a1;
 
     var_a1 = arg1;
-    temp_v0 = ((MusicMainObj *)var_a1)->unk0C;
+    temp_v0 = ((MusicMainObj *)var_a1)->unk0C.s;
     if (temp_v0 != 0) {
         var_a1 = func_000092A8(temp_v0);
     }

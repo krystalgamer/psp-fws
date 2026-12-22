@@ -5,7 +5,7 @@
 
 #if FW_VERSION == 100
 void func_0004FBB8(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
+    ((MusicMainObj *)arg0)->unk04.s = arg1;
 }
 
 #endif

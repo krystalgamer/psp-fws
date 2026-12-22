@@ -6,7 +6,7 @@
 
 #if FW_VERSION == 100
 void func_0004EE10(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 8) = arg1;
+    ((MusicMainObj *)arg0)->unk08.s = arg1;
 }
 
 s32 func_0004EE18(void *arg0) {
@@ -14,8 +14,8 @@ s32 func_0004EE18(void *arg0) {
 
     var_v1 = 0;
     if (func_0002DC50(arg0 + (0x34 + LAYOUT_150_P12)) != 0) {
-        if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
-            if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
+        if (((MusicMainObj *)arg0)->unk14 != 0) {
+            if (((MusicMainObj *)arg0)->unk18.s != 0) {
                 var_v1 = 1;
             }
         }
@@ -24,7 +24,7 @@ s32 func_0004EE18(void *arg0) {
 }
 
 extern "C" s32 func_0004EE64(void *arg0) {
-    s32 t = func_000302B0(M2C_FIELD(arg0, s32 *, 0x28));
+    s32 t = func_000302B0(((MusicMainObj *)arg0)->unk28);
     if (t == 0) {
         goto ok;
     }
@@ -40,7 +40,7 @@ ok:
 }
 
 s32 func_0004EEC0(void *arg0) {
-    s32 t = func_00030354(M2C_FIELD(arg0, s32 *, 0x28));
+    s32 t = func_00030354(((MusicMainObj *)arg0)->unk28);
     if (t != 0) {
         if (t != 0x0A1FAFFF) {
             return -1;

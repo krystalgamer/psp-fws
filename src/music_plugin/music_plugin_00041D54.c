@@ -339,11 +339,11 @@ s32 func_00043CB0(s32 arg0, s32 *arg1) {
 }
 
 void func_00043CBC(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
+    ((MusicMainObj *)arg0)->unk3C = arg1;
 }
 
 s32 func_00043CC4(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x3C);
+    return ((MusicMainObj *)arg0)->unk3C;
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_00043CCC);
@@ -351,11 +351,11 @@ INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_00043CCC);
 INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_00043D48);
 
 s32 func_00043DC4(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x40);
+    return ((MusicMainObj *)arg0)->unk40;
 }
 
 s32 func_00043DCC(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x44);
+    return ((MusicMainObj *)arg0)->unk44;
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_00043DD4);

@@ -167,8 +167,8 @@ Class_0005FE00::Class_0005FE00() : unk4(0), unk8(0) {
 }
 
 Class_0005FE00::Class_0005FE00(s32 arg1, s32 arg2) {
-    M2C_FIELD(this, s32 *, 4) = arg1;
-    M2C_FIELD(this, s32 *, 8) = arg2;
+    ((MusicMainObj *)this)->unk04.s = arg1;
+    ((MusicMainObj *)this)->unk08.s = arg2;
 }
 
 Class_0005FE00::~Class_0005FE00() {

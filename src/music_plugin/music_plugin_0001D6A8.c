@@ -343,6 +343,6 @@ void func_0001E368(void *arg0) {
     M2C_FIELD(arg0, s8 *, 5) = 1;
     func_0002DA7C(arg0 + 0xC, -1U);
     func_0002DC98(temp_s1);
-    func_0002DDA8(M2C_FIELD(arg0, s32 *, 8), arg0 + 0x1C, arg0 + 0x24, arg0 + 0x2C);
+    func_0002DDA8(((MusicMainObj *)arg0)->unk08.s, arg0 + 0x1C, arg0 + 0x24, arg0 + 0x2C);
 }
 #endif

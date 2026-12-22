@@ -35,15 +35,15 @@ Class_0005E078::~Class_0005E078() {
 }
 
 Class_0005E088::Class_0005E088(void *arg1) {
-    M2C_FIELD(this, s32 *, 4) = sceKernelCreateEventFlag(arg1, 0x200U, 0U, NULL);
+    id = sceKernelCreateEventFlag(arg1, 0x200U, 0U, NULL);
 }
 
 Class_0005E088::~Class_0005E088() {
-    sceKernelDeleteEventFlag(M2C_FIELD(this, s32 *, 4));
+    sceKernelDeleteEventFlag(id);
 }
 
 Class_0005E088::Class_0005E088(const Class_0005E088 &o) {
-    M2C_FIELD(this, s32 *, 4) = M2C_FIELD(&o, s32 *, 4);
+    id = o.id;
 }
 
 s32 func_0002D9BC(s32 arg0) {
@@ -51,7 +51,7 @@ s32 func_0002D9BC(s32 arg0) {
 }
 
 s32 func_0002D9C4(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 4) > 0;
+    return ((MusicMainObj *)arg0)->unk04.s > 0;
 }
 
 #if FW_VERSION == 100
@@ -75,7 +75,7 @@ s32 func_0002DA7C(void *arg0, u32 arg1) {
     s32 var_v1;
 
     var_v1 = -1;
-    temp_v0 = M2C_FIELD(arg0, s32 *, 4);
+    temp_v0 = ((MusicMainObj *)arg0)->unk04.s;
     if (temp_v0 > 0) {
         var_v1 = sceKernelSetEventFlag(temp_v0, arg1);
     }
@@ -99,12 +99,12 @@ Class_0005E098::Class_0005E098(const char *name) {
 }
 
 Class_0005E098::Class_0005E098(const Class_0005E098 &o) {
-    M2C_FIELD(this, s32 *, 4) = M2C_FIELD(&o, s32 *, 4);
+    id = o.id;
     (void) *(volatile s32 *) ((char *) this + 4);
 }
 
 Class_0005E098::~Class_0005E098() {
-    sceKernelDeleteSema(M2C_FIELD(this, s32 *, 4));
+    sceKernelDeleteSema(id);
 }
 
 s32 func_0002DC48(s32 arg0) {
@@ -112,7 +112,7 @@ s32 func_0002DC48(s32 arg0) {
 }
 
 s32 func_0002DC50(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 4) > 0;
+    return ((MusicMainObj *)arg0)->unk04.s > 0;
 }
 
 s32 func_0002DC5C(volatile s32 *arg0) {

@@ -290,7 +290,7 @@ Class_00098198::~Class_00098198() {
 }
 
 s32 func_0008BFEC(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk10;
+    return ((MusicMainObj *)arg0)->unk10.s;
 }
 
 Class_00098188::Class_00098188(s32 arg1, s32 arg2) : Class_00097CF0((int) (arg1), (int) (arg2)) {

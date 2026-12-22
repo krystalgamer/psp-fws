@@ -822,7 +822,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0008DFFC);
 
 #if FW_VERSION >= 300
 u32 func_000A3A44(void *arg0) {
-    return (u32) ~((MusicMainObj *)arg0)->unk0C >> 0x1F;
+    return (u32) ~((MusicMainObj *)arg0)->unk0C.s >> 0x1F;
 }
 #endif
 

@@ -6,11 +6,11 @@
 
 #if FW_VERSION == 100
 extern "C" s32 func_0003EAF4(s32 arg0) {
-    s32 p = M2C_FIELD(arg0, s32 *, 0x14);
+    s32 p = ((MusicMainObj *)arg0)->unk14;
     if (__builtin_expect(p != 0, 0)) {
         operator delete[]((void *)p);
-        M2C_FIELD(arg0, s32 *, 0x14) = 0;
-        M2C_FIELD(arg0, s32 *, 0x18) = 0;
+        ((MusicMainObj *)arg0)->unk14 = 0;
+        ((MusicMainObj *)arg0)->unk18.s = 0;
     }
     return 0;
 }

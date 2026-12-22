@@ -13,11 +13,11 @@ extern "C" s32 func_00016660(s32, s32);
 
 extern "C" s32 func_0001CFA0(s32 arg0, s32 arg1) {
     s32 i = 0;
-    s32 a = func_0001689C(M2C_FIELD(arg0, s32 *, 4), arg1);
-    s32 n = func_00016660(M2C_FIELD(arg0, s32 *, 4), a);
+    s32 a = func_0001689C(((MusicMainObj *)arg0)->unk04.s, arg1);
+    s32 n = func_00016660(((MusicMainObj *)arg0)->unk04.s, a);
     if (n > 0) {
         do {
-            if (arg1 == func_00016728(M2C_FIELD(arg0, s32 *, 4), a, i)) return i;
+            if (arg1 == func_00016728(((MusicMainObj *)arg0)->unk04.s, a, i)) return i;
             i++;
         } while (i < n);
     }
@@ -25,6 +25,6 @@ extern "C" s32 func_0001CFA0(s32 arg0, s32 arg1) {
 }
 
 void func_0001D038(void *arg0, s32 arg1, s32 arg2) {
-    func_00016728(M2C_FIELD(arg0, s32 *, 4), func_0001689C(M2C_FIELD(arg0, s32 *, 4), arg1), arg2);
+    func_00016728(((MusicMainObj *)arg0)->unk04.s, func_0001689C(((MusicMainObj *)arg0)->unk04.s, arg1), arg2);
 }
 #endif

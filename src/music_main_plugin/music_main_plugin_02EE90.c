@@ -366,7 +366,7 @@ void func_00033F58(void) {
     if (((MusicMainObj *)&D_000A51D4)->unk00.s != 1) {
 
     } else {
-        ((MusicMainVt *)&D_000A51D4)->fn14.fn_ii(((MusicMainObj *)&D_000A51D4)->unk04.s, func_0002FACC(((MusicMainObj *)&D_000A51D4)->unk08.s, ((MusicMainObj *)&D_000A51D4)->unk0C));
+        ((MusicMainVt *)&D_000A51D4)->fn14.fn_ii(((MusicMainObj *)&D_000A51D4)->unk04.s, func_0002FACC(((MusicMainObj *)&D_000A51D4)->unk08.s, ((MusicMainObj *)&D_000A51D4)->unk0C.s));
     }
 }
 
@@ -454,7 +454,7 @@ s32 func_00034B8C(s32 arg0, s32 arg1, s32 arg2) {
         var_a4 = 0;
         ((MusicMainObj *)&D_000A51D4)->unk18.s = arg2;
         ((MusicMainObj *)&D_000A51D4)->unk04.s = 0x8010961C;
-        ((MusicMainObj *)&D_000A51D4)->unk10 = arg0;
+        ((MusicMainObj *)&D_000A51D4)->unk10.s = arg0;
         ((MusicMainObj *)&D_000A51D4)->unk14 = arg1;
         ((MusicMainObj *)&D_000A51D4)->unk08.s = 0;
     }
@@ -681,7 +681,7 @@ s32 func_000357C4(void) {
 Class_000B4C30::Class_000B4C30() {
     ((MusicMainObj *)this)->unk04.s = 0;
     ((MusicMainObj *)this)->unk08.s = 0;
-    ((MusicMainObj *)this)->unk0C = 0;
+    ((MusicMainObj *)this)->unk0C.s = 0;
 }
 
 Class_000B4C30::~Class_000B4C30() {
@@ -3601,7 +3601,7 @@ void func_000417D8(struct Unk_func_000417D8_0 *arg0) {
     struct Unk_func_000417D8_var_v0 *var_v0;
 
     var_v1 = arg0->unk0;
-    var_v0 = (__typeof__(var_v0))((MusicListNode *)var_v1)->next;
+    var_v0 = (__typeof__(var_v0))((MusicMainListNode *)var_v1)->next;
     if (var_v0 != var_v1) {
         do {
             temp_s0 = var_v0->unk4;
@@ -3610,7 +3610,7 @@ void func_000417D8(struct Unk_func_000417D8_0 *arg0) {
             var_v0 = temp_s0;
         } while (temp_s0 != var_v1);
     }
-    ((MusicListNode *)var_v1)->next = (M2C_UNK *)var_v1;
+    ((MusicMainListNode *)var_v1)->next = (M2C_UNK *)var_v1;
     arg0->unk4 = 0;
     temp_v0 = arg0->unk0;
     *temp_v0 = temp_v0;
@@ -3623,7 +3623,7 @@ void func_00041834(struct Unk_func_00041834_0 *arg0) {
     struct Unk_func_00041834_var_v0 *var_v0;
 
     var_v1 = arg0->unk0;
-    var_v0 = (__typeof__(var_v0))((MusicListNode *)var_v1)->next;
+    var_v0 = (__typeof__(var_v0))((MusicMainListNode *)var_v1)->next;
     if (var_v0 != var_v1) {
         do {
             temp_s0 = var_v0->unk4;
@@ -3632,7 +3632,7 @@ void func_00041834(struct Unk_func_00041834_0 *arg0) {
             var_v0 = temp_s0;
         } while (temp_s0 != var_v1);
     }
-    ((MusicListNode *)var_v1)->next = (M2C_UNK *)var_v1;
+    ((MusicMainListNode *)var_v1)->next = (M2C_UNK *)var_v1;
     arg0->unk4 = 0;
     temp_v0 = arg0->unk0;
     *temp_v0 = temp_v0;
@@ -3688,7 +3688,7 @@ void func_00041A2C(void **arg0) {
 #if FW_VERSION == 260
 Class_0009D960::Class_0009D960() {
     ((MusicMainBytes *)this)->b0C.s = 0;
-    ((MusicMainObj *)this)->unk10 = 0;
+    ((MusicMainObj *)this)->unk10.s = 0;
 }
 
 Class_0009D960::~Class_0009D960() {
@@ -4815,20 +4815,20 @@ void func_00038FDC(void *arg0) {
     void *temp_s0;
     void *var_v0;
 
-    var_v1 = (M2C_UNK *)((MusicList *)arg0)->head;
-    var_v0 = (__typeof__(var_v0))((MusicListNode *)var_v1)->next;
+    var_v1 = (M2C_UNK *)((MusicMainList *)arg0)->head;
+    var_v0 = (__typeof__(var_v0))((MusicMainListNode *)var_v1)->next;
     if (var_v0 != var_v1) {
         do {
-            temp_s0 = (__typeof__(temp_s0))((MusicListNode *)var_v0)->next;
+            temp_s0 = (__typeof__(temp_s0))((MusicMainListNode *)var_v0)->next;
             sce_paf_private_free2(var_v0);
-            var_v1 = (M2C_UNK *)((MusicList *)arg0)->head;
+            var_v1 = (M2C_UNK *)((MusicMainList *)arg0)->head;
             var_v0 = temp_s0;
         } while (temp_s0 != var_v1);
     }
-    ((MusicListNode *)var_v1)->next = (M2C_UNK *)var_v1;
-    ((MusicList *)arg0)->count = 0;
-    temp_v0 = (M2C_UNK *)((MusicList *)arg0)->head;
-    ((MusicListNode *)temp_v0)->prev = (M2C_UNK *)temp_v0;
+    ((MusicMainListNode *)var_v1)->next = (M2C_UNK *)var_v1;
+    ((MusicMainList *)arg0)->count = 0;
+    temp_v0 = (M2C_UNK *)((MusicMainList *)arg0)->head;
+    ((MusicMainListNode *)temp_v0)->prev = (M2C_UNK *)temp_v0;
 }
 #endif
 
@@ -4849,10 +4849,10 @@ void func_0003907C(void **arg0) {
     void *var_v0;
 
     var_a0 = *arg0;
-    var_v0 = (__typeof__(var_v0))((MusicListNode *)var_a0)->next;
+    var_v0 = (__typeof__(var_v0))((MusicMainListNode *)var_a0)->next;
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = (__typeof__(temp_s0))((MusicListNode *)var_v0)->next;
+            temp_s0 = (__typeof__(temp_s0))((MusicMainListNode *)var_v0)->next;
             sce_paf_private_free2(var_v0);
             var_a0 = *arg0;
             var_v0 = temp_s0;
@@ -5142,10 +5142,10 @@ void func_0003CAF8(void **arg0) {
     void *var_v0;
 
     var_a0 = *arg0;
-    var_v0 = (__typeof__(var_v0))((MusicListNode *)var_a0)->next;
+    var_v0 = (__typeof__(var_v0))((MusicMainListNode *)var_a0)->next;
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = (__typeof__(temp_s0))((MusicListNode *)var_v0)->next;
+            temp_s0 = (__typeof__(temp_s0))((MusicMainListNode *)var_v0)->next;
             sce_paf_private_free2(var_v0);
             var_a0 = *arg0;
             var_v0 = temp_s0;

@@ -8,11 +8,11 @@ extern "C" s32 func_000363AC(void *arg0);
 
 #if FW_VERSION == 100
 Class_0005E548::~Class_0005E548() {
-    if (M2C_FIELD(this, char **, 0xC)) {
-        delete[] M2C_FIELD(this, char **, 0xC);
-        M2C_FIELD(this, char **, 0xC) = 0;
-        M2C_FIELD(this, s32 *, 0x18) = 0;
-        M2C_FIELD(this, s32 *, 0x10) = 0;
+    if (((MusicMainObj *)this)->unk0C.cp) {
+        delete[] ((MusicMainObj *)this)->unk0C.cp;
+        ((MusicMainObj *)this)->unk0C.cp = 0;
+        ((MusicMainObj *)this)->unk18.s = 0;
+        ((MusicMainObj *)this)->unk10.s = 0;
     }
 }
 

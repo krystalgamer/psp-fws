@@ -186,7 +186,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003DA10", func_0003DBC0);
 void func_0003DD94(void *arg0, s32 arg1, s32 arg2) {
     void *var_a0;
 
-    var_a0 = M2C_FIELD(arg0, void **, 0x10);
+    var_a0 = ((MusicMainObj *)arg0)->unk10.p;
     if (var_a0 == NULL) {
         var_a0 = arg0 + 0x14;
     }

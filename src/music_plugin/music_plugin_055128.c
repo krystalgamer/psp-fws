@@ -7,13 +7,13 @@
 
 #if FW_VERSION < 201
 void func_00055128(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((MusicMainObj *)arg0)->unk00.s = arg1;
+    ((MusicMainObj *)arg0)->unk04.s = arg2;
 }
 
 void func_00055134(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((MusicMainObj *)arg0)->unk00.s = arg1;
+    ((MusicMainObj *)arg0)->unk04.s = arg2;
 }
 
 void func_00055140(void) {

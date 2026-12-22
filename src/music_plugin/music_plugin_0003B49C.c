@@ -13,15 +13,15 @@ extern "C" void func_0003B498(void *arg0) {
     s32 temp_a0_4;
     s32 temp_a0_5;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0x5C);
+    temp_a0 = ((MusicMainObj *)arg0)->unk5C;
     if (temp_a0 != 0) {
         operator delete[]((void *) temp_a0);
-        M2C_FIELD(arg0, s32 *, 0x5C) = 0;
+        ((MusicMainObj *)arg0)->unk5C = 0;
     }
-    temp_a0_2 = M2C_FIELD(arg0, s32 *, 0x68);
+    temp_a0_2 = ((MusicMainObj *)arg0)->unk68;
     if (temp_a0_2 != 0) {
         operator delete[]((void *) temp_a0_2);
-        M2C_FIELD(arg0, s32 *, 0x68) = 0;
+        ((MusicMainObj *)arg0)->unk68 = 0;
     }
     temp_a0_3 = M2C_FIELD(arg0, s32 *, 0x74);
     if (temp_a0_3 != 0) {

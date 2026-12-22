@@ -75,15 +75,15 @@ typedef struct MusicBytes {
     s8 s15;
 } MusicBytes;
 
-typedef struct MusicListNode {
+typedef struct MusicMainListNode {
     M2C_UNK *prev;
     M2C_UNK *next;
-} MusicListNode;
+} MusicMainListNode;
 
-typedef struct MusicList {
+typedef struct MusicMainList {
     M2C_UNK *head;
     s32 count;
-} MusicList;
+} MusicMainList;
 
 typedef struct MusicMainVt {
     void *unk00;
@@ -109,8 +109,8 @@ typedef struct MusicMainObj {
     union { s32 s; s32 *sp; void *p; M2C_UNK *u; } unk00;
     union { s32 s; u32 u; void *p; void **pp; M2C_UNK *m; } unk04;
     union { s32 s; u32 u; M2C_UNK *m; } unk08;
-    s32 unk0C;
-    s32 unk10;
+    union { s32 s; char *cp; void *p; } unk0C;
+    union { s32 s; void *p; } unk10;
     s32 unk14;
     union { s32 s; s16 h; } unk18;
     s32 unk1C;
@@ -129,7 +129,9 @@ typedef struct MusicMainObj {
     s32 unk54;
     s32 unk58;
     s32 unk5C;
-    u8 pad60[0x2C];
+    u8 pad60[8];
+    s32 unk68;
+    u8 pad6C[0x20];
     u32 unk8C;
     s32 unk90;
     s32 unk94;
@@ -142,9 +144,20 @@ typedef struct MusicMainObj {
     u8 pad1F0[0xD];
     s8 unk1FD;
     s8 unk1FE;
-    u8 pad1FF[0x131];
+    s8 unk1FF;
+    u8 pad200[0x130];
     s32 unk330;
+    u8 pad334[8];
+    s32 unk33C;
 } MusicMainObj;
+
+typedef struct MusicVer201 {
+    u8 pad0[8];
+#if FW_VERSION >= 201
+    u8 pad_201[4];
+#endif
+    s32 unk08;
+} MusicVer201;
 
 typedef struct MusicMainBytes {
     u8 pad0;

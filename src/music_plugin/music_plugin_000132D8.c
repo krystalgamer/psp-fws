@@ -36,20 +36,20 @@ void func_00013334(void *arg0) {
     void *temp_s0;
     void *var_v0;
 
-    var_v1 = M2C_FIELD(arg0, M2C_UNK **, 0);
-    var_v0 = M2C_FIELD(var_v1, void **, 4);
+    var_v1 = (M2C_UNK *)((MusicMainList *)arg0)->head;
+    var_v0 = (__typeof__(var_v0))((MusicMainListNode *)var_v1)->next;
     if (var_v0 != var_v1) {
         do {
-            temp_s0 = M2C_FIELD(var_v0, void **, 4);
+            temp_s0 = (__typeof__(temp_s0))((MusicMainListNode *)var_v0)->next;
             sce_paf_private_free2(var_v0);
-            var_v1 = M2C_FIELD(arg0, M2C_UNK **, 0);
+            var_v1 = (M2C_UNK *)((MusicMainList *)arg0)->head;
             var_v0 = temp_s0;
         } while (temp_s0 != var_v1);
     }
-    M2C_FIELD(var_v1, M2C_UNK **, 4) = var_v1;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0);
-    *temp_v0 = temp_v0;
+    ((MusicMainListNode *)var_v1)->next = (M2C_UNK *)var_v1;
+    ((MusicMainList *)arg0)->count = 0;
+    temp_v0 = (M2C_UNK *)((MusicMainList *)arg0)->head;
+    ((MusicMainListNode *)temp_v0)->prev = (M2C_UNK *)temp_v0;
 }
 
 extern "C" void func_00013390(LH132D8 *arg0) {
@@ -118,14 +118,14 @@ Arr_00013558::~Arr_00013558() {
 extern "C" void func_00013794(void *, s32);
 
 extern "C" void func_00013598(void *arr, const s32 *v) {
-    if (M2C_FIELD(arr, s32 *, 8) < M2C_FIELD(arr, s32 *, 4) + 1) {
-        func_00013794(arr, M2C_FIELD(arr, s32 *, 8) + 10);
+    if (((MusicMainObj *)arr)->unk08.s < ((MusicMainObj *)arr)->unk04.s + 1) {
+        func_00013794(arr, ((MusicMainObj *)arr)->unk08.s + 10);
     }
-    s32 *slot = &M2C_FIELD(arr, s32 **, 0)[M2C_FIELD(arr, s32 *, 4)];
+    s32 *slot = &((MusicMainObj *)arr)->unk00.sp[((MusicMainObj *)arr)->unk04.s];
     if (__builtin_expect(slot != 0, 1)) {
         *slot = *v;
     }
-    M2C_FIELD(arr, s32 *, 4) = M2C_FIELD(arr, s32 *, 4) + 1;
+    ((MusicMainObj *)arr)->unk04.s = ((MusicMainObj *)arr)->unk04.s + 1;
 }
 
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
@@ -247,10 +247,10 @@ void func_0001392C(void **arg0) {
     void *var_v0;
 
     var_a0 = *arg0;
-    var_v0 = M2C_FIELD(var_a0, void **, 4);
+    var_v0 = ((MusicMainObj *)var_a0)->unk04.p;
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = M2C_FIELD(var_v0, void **, 4);
+            temp_s0 = (__typeof__(temp_s0))((MusicMainListNode *)var_v0)->next;
             sce_paf_private_free2(var_v0);
             var_a0 = *arg0;
             var_v0 = temp_s0;
@@ -265,10 +265,10 @@ void func_00013984(void **arg0) {
     void *var_v0;
 
     var_a0 = *arg0;
-    var_v0 = M2C_FIELD(var_a0, void **, 4);
+    var_v0 = ((MusicMainObj *)var_a0)->unk04.p;
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = M2C_FIELD(var_v0, void **, 4);
+            temp_s0 = (__typeof__(temp_s0))((MusicMainListNode *)var_v0)->next;
             sce_paf_private_free2(var_v0);
             var_a0 = *arg0;
             var_v0 = temp_s0;
@@ -283,10 +283,10 @@ void func_000139DC(void **arg0) {
     void *var_v0;
 
     var_a0 = *arg0;
-    var_v0 = M2C_FIELD(var_a0, void **, 4);
+    var_v0 = ((MusicMainObj *)var_a0)->unk04.p;
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = M2C_FIELD(var_v0, void **, 4);
+            temp_s0 = (__typeof__(temp_s0))((MusicMainListNode *)var_v0)->next;
             sce_paf_private_free2(var_v0);
             var_a0 = *arg0;
             var_v0 = temp_s0;
@@ -489,7 +489,7 @@ s32 func_00014020(void *arg0) {
     if (arg0 != NULL) {
         temp_a0 = M2C_FIELD(arg0, void **, 8);
         if (temp_a0 != NULL) {
-            var_v0 = M2C_FIELD(temp_a0, s32 *, 4);
+            var_v0 = ((MusicMainObj *)temp_a0)->unk04.s;
         }
     }
     return var_v0;
@@ -500,7 +500,7 @@ extern "C" void *func_0001403C(s32 arg0) {
     s32 i;
     for (i = 0; i < func_00019800(D_00061FB0); i++) {
         void *p = func_000197C8(D_00061FB0, i);
-        if (p != NULL && arg0 == M2C_FIELD(p, s32 *, 4)) return p;
+        if (p != NULL && arg0 == ((MusicMainObj *)p)->unk04.s) return p;
     }
     return NULL;
 }
@@ -1034,7 +1034,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015488);
 #endif
 
 s32 func_00015560(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1D4);
+    return ((MusicMainObj *)arg0)->unk1D4;
 }
 
 vec4 clamp4(const vec4 &, float, float);
@@ -1046,7 +1046,7 @@ extern "C" void func_00015568(u8 *arg0, const vec4 &arg1) {
 INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005CD94);
 
 s32 func_000155BC(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x1EC) = arg1;
+    ((MusicMainObj *)arg0)->unk1EC = arg1;
     return 0;
 }
 

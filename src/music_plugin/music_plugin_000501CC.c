@@ -6,11 +6,11 @@
 
 #if FW_VERSION == 100
 void func_000501CC(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
+    ((MusicMainObj *)arg0)->unk3C = arg1;
 }
 
 void func_000501D4(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x40) = arg1;
+    ((MusicMainObj *)arg0)->unk40 = arg1;
 }
 
 s32 func_000501DC(s32 arg0) {

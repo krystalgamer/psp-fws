@@ -6,8 +6,8 @@
 
 #if FW_VERSION == 100
 Class_0005F628::Class_0005F628() {
-    M2C_FIELD(this, s32 *, 4) = 0;
-    M2C_FIELD(this, s32 *, 8) = 0;
+    ((MusicMainObj *)this)->unk04.s = 0;
+    ((MusicMainObj *)this)->unk08.s = 0;
 }
 
 Class_0005F628::~Class_0005F628() {

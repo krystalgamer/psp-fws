@@ -167,7 +167,7 @@ extern "C" s32 func_0004C4C8(Self4C4C8 *self, s32 arg1, s32 *outErr) {
 }
 
 s32 func_0004C774(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x2C);
+    return ((MusicMainObj *)arg0)->unk2C;
 }
 
 Class_00060938::Class_00060938() : unk4(0xFF), unk1C(-1), unk20(0xFF), unk24(0), unk28(0), unk2C(0), unk30(-1), unk34(-1) {

@@ -15,13 +15,13 @@ typedef struct AudioPacketInfo {
 
 extern "C" void func_00055C18(void *arg0, const u8 *src, s32 mode) {
     s32 i;
-    ((AudioPacketInfo *) M2C_FIELD(arg0, s32 *, 0x44))->unk30 = 0;
-    ((AudioPacketInfo *) M2C_FIELD(arg0, s32 *, 0x44))->unk38 = 0;
+    ((AudioPacketInfo *) ((MusicMainObj *)arg0)->unk44)->unk30 = 0;
+    ((AudioPacketInfo *) ((MusicMainObj *)arg0)->unk44)->unk38 = 0;
     for (i = 0; i < 4; i++) {
-        ((AudioPacketInfo *) M2C_FIELD(arg0, s32 *, 0x44))->a[i] = 0;
-        ((AudioPacketInfo *) M2C_FIELD(arg0, s32 *, 0x44))->b[i] = 0;
+        ((AudioPacketInfo *) ((MusicMainObj *)arg0)->unk44)->a[i] = 0;
+        ((AudioPacketInfo *) ((MusicMainObj *)arg0)->unk44)->b[i] = 0;
     }
-    AudioPacketInfo *p = ((AudioPacketInfo *) M2C_FIELD(arg0, s32 *, 0x44));
+    AudioPacketInfo *p = ((AudioPacketInfo *) ((MusicMainObj *)arg0)->unk44);
     u8 *q = p->a;
     if (mode == 2) {
         q[0] = src[0];

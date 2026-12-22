@@ -69,17 +69,17 @@ s32 func_0004BAC8(void *arg0) {
 
 Class_000608F0::Class_000608F0() : unk4(0xFF), unk8(-1) {
     func_00041A6C((u8 *) this + 0xC);
-    M2C_FIELD(this, s32 *, 0x14) = 0;
-    M2C_FIELD(this, s32 *, 0x18) = 0;
-    M2C_FIELD(this, s32 *, 0x1C) = 0;
+    ((MusicMainObj *)this)->unk14 = 0;
+    ((MusicMainObj *)this)->unk18.s = 0;
+    ((MusicMainObj *)this)->unk1C = 0;
 
 }
 
 Class_000608F0::Class_000608F0(s32 arg1, s32 arg2, s32 arg3) : unk4(0xFF), unk8(-1) {
     func_00041A6C((u8 *) this + 0xC);
-    M2C_FIELD(this, s32 *, 0x14) = arg1;
-    M2C_FIELD(this, s32 *, 0x18) = arg2;
-    M2C_FIELD(this, s32 *, 0x1C) = arg3;
+    ((MusicMainObj *)this)->unk14 = arg1;
+    ((MusicMainObj *)this)->unk18.s = arg2;
+    ((MusicMainObj *)this)->unk1C = arg3;
 
 }
 

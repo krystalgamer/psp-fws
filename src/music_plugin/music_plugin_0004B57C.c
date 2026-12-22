@@ -120,17 +120,17 @@ s32 func_0004BAC8(void *arg0) {
 
 Class_000608F0::Class_000608F0() : unk4(0xFF), unk8(-1) {
     func_00041A6C((u8 *) this + 0xC);
-    M2C_FIELD(this, s32 *, 0x14) = 0;
-    M2C_FIELD(this, s32 *, 0x18) = 0;
-    M2C_FIELD(this, s32 *, 0x1C) = 0;
+    ((MusicMainObj *)this)->unk14 = 0;
+    ((MusicMainObj *)this)->unk18.s = 0;
+    ((MusicMainObj *)this)->unk1C = 0;
 
 }
 
 Class_000608F0::Class_000608F0(s32 arg1, s32 arg2, s32 arg3) : unk4(0xFF), unk8(-1) {
     func_00041A6C((u8 *) this + 0xC);
-    M2C_FIELD(this, s32 *, 0x14) = arg1;
-    M2C_FIELD(this, s32 *, 0x18) = arg2;
-    M2C_FIELD(this, s32 *, 0x1C) = arg3;
+    ((MusicMainObj *)this)->unk14 = arg1;
+    ((MusicMainObj *)this)->unk18.s = arg2;
+    ((MusicMainObj *)this)->unk1C = arg3;
 
 }
 
@@ -209,7 +209,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004C38C);
 INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004C4C8);
 
 s32 func_0004C774(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x2C);
+    return ((MusicMainObj *)arg0)->unk2C;
 }
 
 Class_00060938::Class_00060938() : unk4(0xFF), unk1C(-1), unk20(0xFF), unk24(0), unk28(0), unk2C(0), unk30(-1), unk34(-1) {
@@ -237,7 +237,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004C958);
 INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004CA9C);
 
 s32 func_0004CBAC(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x24);
+    return ((MusicMainObj *)arg0)->unk24.s;
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004CBB4);

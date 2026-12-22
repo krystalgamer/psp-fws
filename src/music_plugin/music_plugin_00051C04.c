@@ -6,7 +6,7 @@
 
 #if FW_VERSION == 100
 void func_00051C04(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 36) = arg1;
+    ((MusicMainObj *)arg0)->unk24.s = arg1;
 }
 
 s32 func_00051C0C(void *arg0) {
@@ -14,8 +14,8 @@ s32 func_00051C0C(void *arg0) {
 
     var_v1 = 0;
     if (func_0002DC50(arg0 + 0x2C) != 0) {
-        if (M2C_FIELD(arg0, s32 *, 0xC) != 0) {
-            if (M2C_FIELD(arg0, s32 *, 0x10) != 0) {
+        if (((MusicMainObj *)arg0)->unk0C.s != 0) {
+            if (((MusicMainObj *)arg0)->unk10.s != 0) {
                 var_v1 = 1;
             }
         }
@@ -58,15 +58,15 @@ extern "C" void func_00051C58(AudioBufQueue *self) {
 }
 
 u32 func_00051CA4(void *arg0) {
-    return (u32) ~M2C_FIELD(arg0, s32 *, 0x14) >> 0x1F;
+    return (u32) ~((MusicMainObj *)arg0)->unk14 >> 0x1F;
 }
 
 u32 func_00051CB4(void *arg0) {
-    return (u32) ~M2C_FIELD(arg0, s32 *, 0x14) >> 0x1F;
+    return (u32) ~((MusicMainObj *)arg0)->unk14 >> 0x1F;
 }
 
 s32 func_00051CC4(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x28);
+    return ((MusicMainObj *)arg0)->unk28;
 }
 
 extern "C" s32 func_00051CCC(AudioBufQueue *self, void **out) {
@@ -246,17 +246,17 @@ Class_00060D88::~Class_00060D88() {
 }
 
 void func_000523F0(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 8) = -1;
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    ((MusicMainObj *)arg0)->unk08.s = -1;
+    ((MusicMainObj *)arg0)->unk00.s = arg1;
+    ((MusicMainObj *)arg0)->unk04.s = arg2;
+    ((MusicMainObj *)arg0)->unk0C.s = 0;
 }
 
 void func_00052408(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 8) = -1;
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    ((MusicMainObj *)arg0)->unk08.s = -1;
+    ((MusicMainObj *)arg0)->unk00.s = arg1;
+    ((MusicMainObj *)arg0)->unk04.s = arg2;
+    ((MusicMainObj *)arg0)->unk0C.s = 0;
 }
 
 void func_00052420(void) {

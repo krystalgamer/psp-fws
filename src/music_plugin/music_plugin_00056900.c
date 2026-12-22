@@ -81,15 +81,15 @@ void func_00056BAC(void *arg0) {
 }
 
 void func_00056BBC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
-    M2C_FIELD(arg0, s32 *, 8) = arg3;
+    ((MusicMainObj *)arg0)->unk00.s = arg1;
+    ((MusicMainObj *)arg0)->unk04.s = arg2;
+    ((MusicMainObj *)arg0)->unk08.s = arg3;
 }
 
 void func_00056BCC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
-    M2C_FIELD(arg0, s32 *, 8) = arg3;
+    ((MusicMainObj *)arg0)->unk00.s = arg1;
+    ((MusicMainObj *)arg0)->unk04.s = arg2;
+    ((MusicMainObj *)arg0)->unk08.s = arg3;
 }
 
 void func_00056BDC(void) {
@@ -160,8 +160,8 @@ Class_00061108::Class_00061108() : unk4(0), unk8(0) {
 }
 
 Class_00061108::Class_00061108(s32 arg1, s32 arg2) {
-    M2C_FIELD(this, s32 *, 4) = arg1;
-    M2C_FIELD(this, s32 *, 8) = arg2;
+    ((MusicMainObj *)this)->unk04.s = arg1;
+    ((MusicMainObj *)this)->unk08.s = arg2;
 }
 
 Class_00061108::~Class_00061108() {

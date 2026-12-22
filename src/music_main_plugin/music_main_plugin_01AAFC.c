@@ -231,7 +231,7 @@ Class_0009B888::~Class_0009B888() {
 }
 
 s32 func_0000A068(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk0C;
+    return ((MusicMainObj *)arg0)->unk0C.s;
 }
 #endif
 

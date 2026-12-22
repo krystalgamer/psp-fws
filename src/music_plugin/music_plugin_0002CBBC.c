@@ -40,10 +40,10 @@ extern "C" s32 func_0002CCF0(u8 *arg0, const char *arg1) {
 
 extern "C" s32 func_0002CD64(s32 arg0) {
     s32 ret = 0x8000FFFF;
-    if (M2C_FIELD(arg0, u8 *, 4) != 0) {
-        sceIoClose(M2C_FIELD(arg0, s32 *, 8));
-        M2C_FIELD(arg0, u8 *, 4) = 0;
-        M2C_FIELD(arg0, s32 *, 8) = 0;
+    if (((MusicMainBytes *)arg0)->u04 != 0) {
+        sceIoClose(((MusicMainObj *)arg0)->unk08.s);
+        ((MusicMainBytes *)arg0)->u04 = 0;
+        ((MusicMainObj *)arg0)->unk08.s = 0;
         ret = 0;
     }
     return ret;
@@ -54,8 +54,8 @@ s32 func_0002CDB0(void *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 0x8000FFFF;
-    if ((M2C_FIELD(arg0, u8 *, 4) != 0) && ((M2C_FIELD(arg0, s32 *, 0x10) >= arg1) || (func_0002CF3C((s32) arg0), temp_v0 = func_0002CECC((s32) arg0, arg1), var_v1 = temp_v0, (temp_v0 >= 0)))) {
-        M2C_FIELD(arg0, s32 *, 0x14) = sceIoRead(M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, void **, 0xC), (u32) arg1);
+    if ((((MusicMainBytes *)arg0)->u04 != 0) && ((((MusicMainObj *)arg0)->unk10.s >= arg1) || (func_0002CF3C((s32) arg0), temp_v0 = func_0002CECC((s32) arg0, arg1), var_v1 = temp_v0, (temp_v0 >= 0)))) {
+        ((MusicMainObj *)arg0)->unk14 = sceIoRead(((MusicMainObj *)arg0)->unk08.s, ((MusicMainObj *)arg0)->unk0C.p, (u32) arg1);
         var_v1 = 0;
     }
     return var_v1;
@@ -66,10 +66,10 @@ s32 func_0002CE34(void *arg0, void *arg1, u32 arg2, s32 *arg3) {
     s32 var_v1;
 
     var_v1 = 0x8000FFFF;
-    if (M2C_FIELD(arg0, u8 *, 4) != 0) {
+    if (((MusicMainBytes *)arg0)->u04 != 0) {
         var_v1 = 0x80070057;
         if (arg1 != NULL) {
-            temp_v0 = sceIoRead(M2C_FIELD(arg0, s32 *, 8), arg1, arg2);
+            temp_v0 = sceIoRead(((MusicMainObj *)arg0)->unk08.s, arg1, arg2);
             if (arg3 != NULL) {
                 *arg3 = temp_v0;
             }
@@ -102,12 +102,12 @@ extern "C" s32 func_0002CECC(s32 arg0, s32 arg1) {
 }
 
 extern "C" s32 func_0002CF3C(s32 arg0) {
-    s32 p = M2C_FIELD(arg0, s32 *, 0xC);
+    s32 p = ((MusicMainObj *)arg0)->unk0C.s;
     if (__builtin_expect(p != 0, 0)) {
         sce_paf_private_free((void *)p);
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
-        M2C_FIELD(arg0, s32 *, 0x10) = 0;
-        M2C_FIELD(arg0, s32 *, 0x14) = 0;
+        ((MusicMainObj *)arg0)->unk0C.s = 0;
+        ((MusicMainObj *)arg0)->unk10.s = 0;
+        ((MusicMainObj *)arg0)->unk14 = 0;
     }
     return 0;
 }
@@ -127,8 +127,8 @@ s32 func_0002CFB4(void *arg0, s32 arg1) {
     void *temp_v0;
 
     var_v1 = 0;
-    if ((arg1 >= 0) && (M2C_FIELD(arg0, s32 *, 0x14) >= (arg1 + 2))) {
-        temp_v0 = M2C_FIELD(arg0, s32 *, 0xC) + arg1;
+    if ((arg1 >= 0) && (((MusicMainObj *)arg0)->unk14 >= (arg1 + 2))) {
+        temp_v0 = ((MusicMainObj *)arg0)->unk0C.s + arg1;
         var_v1 = (M2C_FIELD(temp_v0, u8 *, 0) << 8) | M2C_FIELD(temp_v0, u8 *, 1);
     }
     return var_v1;
@@ -139,8 +139,8 @@ s32 func_0002CFF0(void *arg0, s32 arg1) {
     void *temp_v1;
 
     var_a2 = 0;
-    if ((arg1 >= 0) && (M2C_FIELD(arg0, s32 *, 0x14) >= (arg1 + 4))) {
-        temp_v1 = M2C_FIELD(arg0, s32 *, 0xC) + arg1;
+    if ((arg1 >= 0) && (((MusicMainObj *)arg0)->unk14 >= (arg1 + 4))) {
+        temp_v1 = ((MusicMainObj *)arg0)->unk0C.s + arg1;
         var_a2 = (M2C_FIELD(temp_v1, u8 *, 0) << 0x18) | (M2C_FIELD(temp_v1, u8 *, 1) << 0x10) | (M2C_FIELD(temp_v1, u8 *, 2) << 8) | M2C_FIELD(temp_v1, u8 *, 3);
     }
     return var_a2;

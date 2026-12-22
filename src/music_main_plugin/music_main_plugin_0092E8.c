@@ -894,7 +894,7 @@ void func_0000EA30(struct Unk_func_0000EA30_0 *arg0) {
     struct Unk_func_0000EA30_var_v0 *var_v0;
 
     var_v1 = arg0->unk0;
-    var_v0 = (__typeof__(var_v0))((MusicListNode *)var_v1)->next;
+    var_v0 = (__typeof__(var_v0))((MusicMainListNode *)var_v1)->next;
     if (var_v0 != var_v1) {
         do {
             temp_s0 = var_v0->unk4;
@@ -903,7 +903,7 @@ void func_0000EA30(struct Unk_func_0000EA30_0 *arg0) {
             var_v0 = temp_s0;
         } while (temp_s0 != var_v1);
     }
-    ((MusicListNode *)var_v1)->next = (M2C_UNK *)var_v1;
+    ((MusicMainListNode *)var_v1)->next = (M2C_UNK *)var_v1;
     arg0->unk4 = 0;
     temp_v0 = arg0->unk0;
     *temp_v0 = temp_v0;

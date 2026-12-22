@@ -124,15 +124,15 @@ Class_0005F860::Class_0005F860(s32 arg1) {
 
     temp_v0 = ((s32 *) operator new((unsigned int) (0x4184)));
     func_000402E0(temp_v0, arg1);
-    M2C_FIELD(this, s32 *, 4) = temp_v0;
+    ((MusicMainObj *)this)->unk04.s = temp_v0;
 
 }
 
 Class_0005F860::Class_0005F860(const Class_0005F860 &o) {
     s32 t = (s32)operator new(0x4184);
-    s32 v = ((s32 (*)(s32))func_000405EC)(M2C_FIELD(&o, s32 *, 4));
+    s32 v = ((s32 (*)(s32))func_000405EC)(((MusicMainObj *)&o)->unk04.s);
     func_000402E0(t, v);
-    M2C_FIELD(this, s32 *, 4) = t;
+    ((MusicMainObj *)this)->unk04.s = t;
 }
 
 Class_0005F860::Class_0005F860() : unk4(0) {

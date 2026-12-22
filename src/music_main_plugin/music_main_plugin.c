@@ -754,7 +754,7 @@ void func_00000F6C(s32 arg0, void *arg1) {
     if (((u32) ((MusicMainObj *)arg1)->unk08.u >> 8) & 0x80) {
 
     } else {
-        temp_v0 = func_00024860((s32) &D_00098FA0, ((MusicMainObj *)arg1)->unk0C);
+        temp_v0 = func_00024860((s32) &D_00098FA0, ((MusicMainObj *)arg1)->unk0C.s);
         switch (temp_v0) {                          /* irregular */
         case 0x200:
             func_000008CC();
