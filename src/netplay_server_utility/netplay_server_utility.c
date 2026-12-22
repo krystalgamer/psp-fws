@@ -962,31 +962,31 @@ INCLUDE_RODATA("nonmatchings/netplay_server_utility", D_000043B8);
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 s32 func_00001A3C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 4);
+    return ((NsuPageMgr *)arg0)->view;
 }
 
 s32 func_00001A44(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return ((NsuPageMgr *)arg0)->unk8;
 }
 
 s32 func_00001A4C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((NsuPageMgr *)arg0)->unkC;
 }
 
 s32 func_00001A54(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x10);
+    return ((NsuPageMgr *)arg0)->unk10;
 }
 
 s32 func_00001A5C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x14);
+    return ((NsuPageMgr *)arg0)->unk14;
 }
 
 s32 func_00001A64(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x18);
+    return ((NsuPageMgr *)arg0)->unk18;
 }
 
 s32 func_00001A6C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1C);
+    return ((NsuPageMgr *)arg0)->unk1C;
 }
 #endif
 
@@ -1022,21 +1022,21 @@ s32 func_00001EF8(struct Unk_func_00001EF8_0 *arg0) {
 
 #if FW_VERSION >= 102
 void func_00001F00(void *arg0, s32 arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageOpen((char const*) (arg1), 0, 0);
+    ((paf::View *) (((NsuPageMgr *)arg0)->view))->paf::View::PageOpen((char const*) (arg1), 0, 0);
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void func_00001A98(void *arg0, s32 arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageActivate((char const*) (arg1));
+    ((paf::View *) (((NsuPageMgr *)arg0)->view))->paf::View::PageActivate((char const*) (arg1));
 }
 
 void func_00001AB4(void *arg0, s32 arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageClose((char const*) (arg1));
+    ((paf::View *) (((NsuPageMgr *)arg0)->view))->paf::View::PageClose((char const*) (arg1));
 }
 
 void func_00001AD0(void *arg0, s32 arg1) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageRoot((char const*) (arg1));
+    ((paf::View *) (((NsuPageMgr *)arg0)->view))->paf::View::PageRoot((char const*) (arg1));
 }
 #endif
 
@@ -1285,8 +1285,8 @@ void func_000032A0(Class_00004490_2 *p) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void func_000025E4(void *arg0) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageCloseAll();
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    ((paf::View *) (((NsuPageMgr *)arg0)->view))->paf::View::PageCloseAll();
+    ((NsuPageMgr *)arg0)->unk1C = 0;
     func_00003558(arg0 + 0x20);
 }
 #endif

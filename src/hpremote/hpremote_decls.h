@@ -4,6 +4,23 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct SceHpRemoteState {
+    u8 pad0[0x118];
+    s32 evFlagId;
+    s32 thid;
+    u8 pad120[0x87];
+    s8 unk1A7;
+    u8 pad1A8[4];
+    s32 unk1AC;
+    s32 unk1B0;
+    s32 unk1B4;
+    u8 pad1B8[0x29];
+    s8 unk1E1;
+    s8 unk1E2;
+    s8 unk1E3;
+} SceHpRemoteState;
+
+
 struct D_00002080_s {
     union {
         struct {

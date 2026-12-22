@@ -12,8 +12,8 @@ s32 sceCtrlInit(void) {
     s32 id;
 
     memset(&D_00001D70, 0, 0xABC);
-    M2C_FIELD(&D_00001D70, u8 *, 0xA28) = 0x80;
-    M2C_FIELD(&D_00001D70, u8 *, 0xA29) = 0x80;
+    ((SceCtrlStateRaw *)&D_00001D70)->analogX = 0x80;
+    ((SceCtrlStateRaw *)&D_00001D70)->analogY = 0x80;
     D_00001D70.unk4 = sceKernelCreateEventFlag(D_00001D20, 1, 0, 0);
     id = sceSTimerAlloc();
     if (id < 0)
@@ -657,11 +657,11 @@ s32 sceCtrlSetSpecialButtonCallback(u32 slot, u32 mask, void *func, void *arg) {
         return 0x80000102;
     intr = sceKernelCpuSuspendIntr();
     p = (u8 *)&D_00001D70 + slot * 16;
-    M2C_FIELD(p, u32 *, 0xA44) = mask;
-    M2C_FIELD(p, void **, 0xA48) = func;
+    ((SceCtrlStateRaw *)p)->cb.mask = mask;
+    ((SceCtrlStateRaw *)p)->cb.func = func;
     asm volatile("move %0, $gp" : "=r"(gp));
-    M2C_FIELD(p, u32 *, 0xA4C) = gp;
-    M2C_FIELD(p, void **, 0xA50) = arg;
+    ((SceCtrlStateRaw *)p)->cb.gp = gp;
+    ((SceCtrlStateRaw *)p)->cb.arg = arg;
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
@@ -801,11 +801,11 @@ s32 sceCtrlSetSpecialButtonCallback(u32 slot, u32 mask, void *func, void *arg) {
         return 0x80000102;
     intr = sceKernelCpuSuspendIntr();
     p = (u8 *)&D_00001D70 + slot * 16;
-    M2C_FIELD(p, u32 *, 0xA3C) = mask;
-    M2C_FIELD(p, void **, 0xA40) = func;
+    ((SceCtrlStateRaw *)p)->cb.mask = mask;
+    ((SceCtrlStateRaw *)p)->cb.func = func;
     asm volatile("move %0, $gp" : "=r"(gp));
-    M2C_FIELD(p, u32 *, 0xA44) = gp;
-    M2C_FIELD(p, void **, 0xA48) = arg;
+    ((SceCtrlStateRaw *)p)->cb.gp = gp;
+    ((SceCtrlStateRaw *)p)->cb.arg = arg;
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
@@ -821,11 +821,11 @@ s32 sceCtrlSetSpecialButtonCallback(u32 slot, u32 mask, void *func, void *arg) {
         return 0x80000102;
     intr = sceKernelCpuSuspendIntr();
     p = (u8 *)&D_00001D70 + slot * 16;
-    M2C_FIELD(p, u32 *, 0xA50) = mask;
-    M2C_FIELD(p, void **, 0xA54) = func;
+    ((SceCtrlStateRaw *)p)->cb.mask = mask;
+    ((SceCtrlStateRaw *)p)->cb.func = func;
     asm volatile("move %0, $gp" : "=r"(gp));
-    M2C_FIELD(p, u32 *, 0xA58) = gp;
-    M2C_FIELD(p, void **, 0xA5C) = arg;
+    ((SceCtrlStateRaw *)p)->cb.gp = gp;
+    ((SceCtrlStateRaw *)p)->cb.arg = arg;
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
@@ -841,11 +841,11 @@ s32 sceCtrlSetSpecialButtonCallback(u32 slot, u32 mask, void *func, void *arg) {
         return 0x80000102;
     intr = sceKernelCpuSuspendIntr();
     p = (u8 *)&D_00001D70 + slot * 16;
-    M2C_FIELD(p, u32 *, 0xA48) = mask;
-    M2C_FIELD(p, void **, 0xA4C) = func;
+    ((SceCtrlStateRaw *)p)->cb.mask = mask;
+    ((SceCtrlStateRaw *)p)->cb.func = func;
     asm volatile("move %0, $gp" : "=r"(gp));
-    M2C_FIELD(p, u32 *, 0xA50) = gp;
-    M2C_FIELD(p, void **, 0xA54) = arg;
+    ((SceCtrlStateRaw *)p)->cb.gp = gp;
+    ((SceCtrlStateRaw *)p)->cb.arg = arg;
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
@@ -922,9 +922,9 @@ s32 func_00001544(void) {
 
     temp_s1 = sceKernelCpuSuspendIntr();
     if (D_00001D70.unk14 == 0) {
-        var_a0 = M2C_FIELD(&D_00001D70, s32 *, 0xA1C) & 0xFFFF0C06;
+        var_a0 = ((SceCtrlStateRaw *)&D_00001D70)->unkA1C & 0xFFFF0C06;
     } else {
-        var_a0 = M2C_FIELD(&D_00001D70, s32 *, 0xA1C);
+        var_a0 = ((SceCtrlStateRaw *)&D_00001D70)->unkA1C;
     }
     func_00000804(var_a0, (s32) D_00001D70.pad0[0xA28], (s32) D_00001D70.pad0[0xA29]);
     sceKernelSetEventFlag(D_00001D70.unk4, 1U);
@@ -944,7 +944,7 @@ s32 func_000015C0(void) {
 #if FW_VERSION >= 201 && FW_VERSION < 260
 s32 func_000015C0(void) {
     D_00001D70.pad0[0x15] = 0;
-    M2C_FIELD(&D_00001D70, s32 *, 0x10) = (s32) D_00001D70.pad0[0x8E];
+    ((SceCtrlStateRaw *)&D_00001D70)->unk10 = (s32) D_00001D70.pad0[0x8E];
     return 0;
 }
 #endif
