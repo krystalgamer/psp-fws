@@ -2498,11 +2498,12 @@ struct PafThreadObj {
 };
 
 struct PafSurfaceObj {
-    u8 pad0[0xC];
+    u8 pad0[0x8];
+    u32 mode8;
     s32 bppShift;
     u8 pad10[0x8];
     s32 width;
-    u8 pad1C[0x4];
+    s32 height1C;
     s32 unk20;
     u8 swizzle;
     u8 pad25[0x1B];
@@ -2515,6 +2516,35 @@ struct PafSurfaceObj {
     s32 unk5C;
     s32 buf;
     s32 alignShift;
+    u8 pad68[0x10];
+    s32 unk78;
+};
+
+struct PafFileStream {
+    M2C_UNK *vtable;
+    M2C_UNK *strBuf;
+    s32 strLen;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+};
+
+struct PafStreamObj {
+    M2C_UNK *vtable;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+};
+
+struct PafJpegCtx {
+    u8 pad0[0x408];
+    s32 unk408;
+    u8 pad40C[0x8];
+    s32 unk414;
 };
 
 struct PafSemaPool {
