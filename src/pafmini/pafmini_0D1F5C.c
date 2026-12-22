@@ -2392,8 +2392,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000D9A58);
 #endif
 
 #if FW_VERSION == 100
-typedef struct { u8 pad[0xA]; s16 v; } OffA_S16;
-typedef struct { u8 pad[0xE]; s16 v; } OffE_S16;
+typedef struct { u8 pad[0xA]; s16 arr[1]; } PafImeBufA;
+typedef struct { u8 pad[0xE]; s16 arr[1]; } PafImeBufE;
 extern u16 D_0013AC4A;
 
 void func_000D9D0C(s16 a0) {
@@ -2410,15 +2410,15 @@ void func_000D9D0C(s16 a0) {
         (*(s16 *)&D_001360BA) = 0;
     }
     for (i = 1; i <= a0; i++) {
-        ((OffE_S16 *)((u16 *)&D_0013AC3C + i))->v = ((OffA_S16 *)((u16 *)&D_00137E1C + i))->v;
-        if (((OffE_S16 *)((u16 *)&D_0013AC3C + i))->v != -1) {
-            ((OffE_S16 *)((u16 *)&D_0013AC3C + i))->v += D_0013AC4A;
+        ((PafImeBufE *)((u16 *)&D_0013AC3C + i))->arr[0] = ((PafImeBufA *)((u16 *)&D_00137E1C + i))->arr[0];
+        if (((PafImeBufE *)((u16 *)&D_0013AC3C + i))->arr[0] != -1) {
+            ((PafImeBufE *)((u16 *)&D_0013AC3C + i))->arr[0] += D_0013AC4A;
         }
     }
     for (i = 0; i <= (s16)D_00137E22; i++) {
-        ((OffA_S16 *)((u16 *)&D_00137E1C + i))->v = ((OffA_S16 *)((u16 *)&D_00137E1C + (i + a0)))->v;
-        if (((OffA_S16 *)((u16 *)&D_00137E1C + i))->v != -1) {
-            ((OffA_S16 *)((u16 *)&D_00137E1C + i))->v -= (*(s16 *)&D_001360F4);
+        ((PafImeBufA *)((u16 *)&D_00137E1C + i))->arr[0] = ((PafImeBufA *)((u16 *)&D_00137E1C + (i + a0)))->arr[0];
+        if (((PafImeBufA *)((u16 *)&D_00137E1C + i))->arr[0] != -1) {
+            ((PafImeBufA *)((u16 *)&D_00137E1C + i))->arr[0] -= (*(s16 *)&D_001360F4);
         }
     }
     func_000D9F9C();

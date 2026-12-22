@@ -1660,8 +1660,8 @@ end:
 
 typedef struct {
     u8 pad[0xA];
-    u16 v;
-} OffA_U16;
+    u16 attr[1];
+} PafImeAttrBuf;
 
 extern s16 D_00176316;
 extern s16 D_00176154;
@@ -1725,11 +1725,11 @@ void func_000F9C60(u8 *a0, u16 *a1, s16 a2, u8 *a3, u16 *a4, s16 *a5, s16 *a6, u
                         prevAttr = a4[D_00176314 - 1];
                     } else {
                         prevCh = D_00177C73[D_0017613E];
-                        prevAttr = ((OffA_U16 *)(D_00177CCE + D_0017613E))->v;
+                        prevAttr = ((PafImeAttrBuf *)(D_00177CCE + D_0017613E))->attr[0];
                     }
                     if (func_000F5380(prevCh, ch) != 0 || (prevCh == 0xB3 && ch == 0xDE && (prevAttr & 0xA) == 2)) {
                         if (D_0017613E + D_00176314 > 0) {
-                            prevAttr = ((OffA_U16 *)(D_00177CCE + (D_0017613E + D_00176314)))->v;
+                            prevAttr = ((PafImeAttrBuf *)(D_00177CCE + (D_0017613E + D_00176314)))->attr[0];
                             if (((prevAttr & 0x80) && (((prevAttr & 0x80) ? (prevAttr & 0x3F) : 0) == D_0017810A)) ||
                                 (!(prevAttr & 0x80) && D_0017810A == 0)) {
                                 flag = 1;

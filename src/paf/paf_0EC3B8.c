@@ -2445,8 +2445,8 @@ void func_000F450C(void) {
     }
 }
 
-typedef struct { u8 pad[0xA]; s16 v; } OffA_S16;
-typedef struct { u8 pad[0xE]; s16 v; } OffE_S16;
+typedef struct { u8 pad[0xA]; s16 arr[1]; } PafImeBufA;
+typedef struct { u8 pad[0xE]; s16 arr[1]; } PafImeBufE;
 extern u16 D_0017ACCE;
 
 void func_000F47C0(s16 a0) {
@@ -2463,15 +2463,15 @@ void func_000F47C0(s16 a0) {
         D_0017613E = 0;
     }
     for (i = 1; i <= a0; i++) {
-        ((OffE_S16 *)((u16 *)&D_0017ACC0 + i))->v = ((OffA_S16 *)((u16 *)&D_00177EA0 + i))->v;
-        if (((OffE_S16 *)((u16 *)&D_0017ACC0 + i))->v != -1) {
-            ((OffE_S16 *)((u16 *)&D_0017ACC0 + i))->v += D_0017ACCE;
+        ((PafImeBufE *)((u16 *)&D_0017ACC0 + i))->arr[0] = ((PafImeBufA *)((u16 *)&D_00177EA0 + i))->arr[0];
+        if (((PafImeBufE *)((u16 *)&D_0017ACC0 + i))->arr[0] != -1) {
+            ((PafImeBufE *)((u16 *)&D_0017ACC0 + i))->arr[0] += D_0017ACCE;
         }
     }
     for (i = 0; i <= (s16)D_00177EA6; i++) {
-        ((OffA_S16 *)((u16 *)&D_00177EA0 + i))->v = ((OffA_S16 *)((u16 *)&D_00177EA0 + (i + a0)))->v;
-        if (((OffA_S16 *)((u16 *)&D_00177EA0 + i))->v != -1) {
-            ((OffA_S16 *)((u16 *)&D_00177EA0 + i))->v -= D_00176178;
+        ((PafImeBufA *)((u16 *)&D_00177EA0 + i))->arr[0] = ((PafImeBufA *)((u16 *)&D_00177EA0 + (i + a0)))->arr[0];
+        if (((PafImeBufA *)((u16 *)&D_00177EA0 + i))->arr[0] != -1) {
+            ((PafImeBufA *)((u16 *)&D_00177EA0 + i))->arr[0] -= D_00176178;
         }
     }
     func_000F4A50();
