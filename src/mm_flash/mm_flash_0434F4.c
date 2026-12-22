@@ -36,7 +36,7 @@ void func_000437AC(s32 arg0, s32 arg1) {
     func_00041D08(temp_v0, arg1);
     temp_v0_2 = func_00090648(*func_0009F1C0(), 0xC, 0);
     func_00041424(temp_v0_2);
-    M2C_FIELD(temp_v0, s32 *, 4) = temp_v0_2;
+    ((MmFlashObj *)temp_v0)->unk04.s = temp_v0_2;
     func_000421D8(arg1 + 0x5C0, temp_v0);
 }
 

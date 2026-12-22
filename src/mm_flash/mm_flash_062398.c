@@ -172,11 +172,11 @@ INCLUDE_ASM("nonmatchings/mm_flash_062398", func_00063F24);
 void func_00063FD8(void *arg0, struct Unk_func_00063FD8_1 *arg1) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x44);
+    temp_v0 = ((MmFlashObj *)arg0)->unk44;
     if (temp_v0 < 0x10) {
-        M2C_FIELD(((temp_v0 * 4) + arg0), void **, 4) = arg1;
+        ((void **)((temp_v0 * 4) + arg0))[1] = arg1;
         arg1->unk8 = (s32) (arg1->unk8 + 1);
-        M2C_FIELD(arg0, s32 *, 0x44) = (s32) (M2C_FIELD(arg0, s32 *, 0x44) + 1);
+        ((MmFlashObj *)arg0)->unk44 = (s32) (((MmFlashObj *)arg0)->unk44 + 1);
     }
 }
 

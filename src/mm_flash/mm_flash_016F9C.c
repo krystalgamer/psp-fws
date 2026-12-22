@@ -60,7 +60,7 @@ void func_000177F4(struct Unk_func_000177F4_0 *arg0, s32 arg1) {
         var_v1 = 0;
         do {
             var_a2 += 1;
-            M2C_FIELD((arg0->unk160 + var_v1), s32 *, 0x4C) = arg1;
+            ((MmFlashObj *)(arg0->unk160 + var_v1))->unk4C = arg1;
             var_v1 += 0x64;
         } while (var_a2 < arg0->unk170);
     }

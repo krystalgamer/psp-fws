@@ -15,7 +15,7 @@ INCLUDE_ASM("nonmatchings/mm_flash_09F0C8", func_0009F1C0);
 INCLUDE_ASM("nonmatchings/mm_flash_09F0C8", func_0009F1CC);
 #else
 s32 func_0009F1CC(void) {
-    return M2C_FIELD(sceHVWWW_Library_6E00402C()->unk29C, s32 *, 0x28);
+    return ((MmFlashObj *)sceHVWWW_Library_6E00402C()->unk29C)->unk28;
 }
 #endif
 
@@ -297,7 +297,7 @@ void func_000A09EC(M2C_UNK **arg0) {
 }
 
 s32 func_000A0A24(void **arg0) {
-    return M2C_FIELD(M2C_FIELD(*arg0, void **, -4), s32 *, 4);
+    return ((MmFlashObj *)((void **)*arg0)[-1])->unk04.s;
 }
 
 INCLUDE_ASM("nonmatchings/mm_flash_09F0C8", func_000A0A34);

@@ -257,7 +257,7 @@ void func_0009041C(void ***arg0, void *arg1) {
 
     temp_a2 = arg1 - 8;
     temp_v1 = temp_a2->unk4;
-    temp_v0 = M2C_FIELD(arg1, void **, -8);
+    temp_v0 = ((void **)arg1)[-2];
     if (temp_v1 != NULL) {
         *temp_v1 = temp_v0;
     }
@@ -294,11 +294,11 @@ INCLUDE_ASM("nonmatchings/mm_flash_08F058", func_000907C8);
 void func_000907C8(void *arg0) {
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x100);
-    M2C_FIELD(arg0, s32 *, 0x104) = 1;
+    temp_v1 = ((MmFlashObj *)arg0)->unk100;
+    ((MmFlashObj *)arg0)->unk104 = 1;
     if (temp_v1 != 0) {
         sceHVWWW_Library_2E58A543(temp_v1);
-        M2C_FIELD(arg0, s32 *, 0x100) = 0;
+        ((MmFlashObj *)arg0)->unk100 = 0;
     }
 }
 #endif
@@ -309,8 +309,8 @@ INCLUDE_ASM("nonmatchings/mm_flash_08F058", func_0009080C);
 
 #if FW_VERSION == 303
 void func_0009080C(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x104) = 0;
-    M2C_FIELD(arg0, s32 *, 0x100) = sceHVWWW_Library_27C4AC1F(0x4000);
+    ((MmFlashObj *)arg0)->unk104 = 0;
+    ((MmFlashObj *)arg0)->unk100 = sceHVWWW_Library_27C4AC1F(0x4000);
 }
 #endif
 

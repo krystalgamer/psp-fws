@@ -4,6 +4,36 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct MmFlashObj {
+    s32 unk00;
+    union { s32 s; void *p; } unk04;
+    s32 unk08;
+    u8 pad0C[0x14];
+    union { s32 s; s32 *sp; } unk20;
+    u8 pad24[4];
+    s32 unk28;
+    u8 pad2C[4];
+    s32 unk30;
+    u8 pad34[0x10];
+    s32 unk44;
+    u8 pad48[4];
+    s32 unk4C;
+    u8 pad50[0xB0];
+    s32 unk100;
+    s32 unk104;
+    u8 pad108[0x260];
+    M2C_UNK *unk368;
+} MmFlashObj;
+
+typedef struct MmFlashBytes {
+    union { s8 s; u8 u; } b00;
+    union { s8 s; u8 u; } b01;
+    u8 u02;
+    u8 u03;
+    u16 h04;
+    u16 h06;
+} MmFlashBytes;
+
 struct D_000CD324_s {
     volatile s8 unk0;
     volatile s8 unk1;

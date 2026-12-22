@@ -135,11 +135,11 @@ void func_0004D2A8(u8 *arg0, s32 arg1, s32 arg2) {
         if (var_a1 > 0) {
             do {
                 var_a1 -= 2;
-                M2C_FIELD(var_a3, u8 *, 0) = (u8) ((s32) (M2C_FIELD(var_a0, u8 *, 0) + M2C_FIELD(var_a0, u8 *, 2)) >> 1);
-                temp_v1 = M2C_FIELD(var_a0, u8 *, 1);
-                temp_v0 = M2C_FIELD(var_a0, u8 *, 3);
+                ((u8 *)var_a3)[0] = (u8) ((s32) (((u8 *)var_a0)[0] + ((u8 *)var_a0)[2]) >> 1);
+                temp_v1 = ((u8 *)var_a0)[1];
+                temp_v0 = ((u8 *)var_a0)[3];
                 var_a0 += 4;
-                M2C_FIELD(var_a3, s8 *, 1) = (s8) ((s32) (temp_v1 + temp_v0) >> 1);
+                ((s8 *)var_a3)[1] = (s8) ((s32) (temp_v1 + temp_v0) >> 1);
                 var_a3 += 2;
             } while (var_a1 > 0);
         }
@@ -609,7 +609,7 @@ void func_000589E4(struct Unk_func_000589E4_0 *arg0) {
         temp_a0 = arg0->unk4;
         temp_v0->unk10 = (s32) (arg0->unk0 + temp_a0);
         arg0->unk4 = (s32) (temp_a0 + 2);
-        if (!((M2C_FIELD((arg0->unk0 + temp_a0), u8 *, 1) << 8) & 0x100)) {
+        if (!((((u8 *)(arg0->unk0 + temp_a0))[1] << 8) & 0x100)) {
             arg0->unk70->unkF4 = 1;
         }
     }

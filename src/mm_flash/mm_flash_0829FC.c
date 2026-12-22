@@ -11,7 +11,7 @@ s32 func_000829FC(s32 arg0, s32 arg1) {
 
     var_v1 = 0;
     if (arg1 < 2) {
-        var_v1 = M2C_FIELD(((arg1 * 4) + arg0), s32 *, 0x30);
+        var_v1 = ((MmFlashObj *)((arg1 * 4) + arg0))->unk30;
     }
     return var_v1;
 }
