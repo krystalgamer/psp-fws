@@ -3382,7 +3382,6 @@ extern const char D_000D14A8[];
 extern const float D_000D1918;
 extern const float D_000D191C;
 void func_000086DC(View_86DC *, void *, void *, s32, void *, s32, Node_86DC *);
-void _ZN3paf7PhSceneC1EPNS_8PhWidgetEPNS_8PhAppearE(void *, void *, void *);
 void func_00056A48(void *, void *, void *);
 void func_000052B0(void *, void *, void *);
 void func_0000A25C(paf::View *, s32);
@@ -3397,7 +3396,7 @@ struct PhScene_PO {
     s32 f334;
     u8 pad338[0x560 - 0x338];
     inline PhScene_PO(void *p, void *a) {
-        _ZN3paf7PhSceneC1EPNS_8PhWidgetEPNS_8PhAppearE(this, p, a);
+        new (this) paf::PhScene((paf::PhWidget *)p, (paf::PhAppear *)a);
     }
 };
 
@@ -3817,7 +3816,7 @@ void paf::View::SetVirtualScreenSize(void *node, int w, int h) {
     void *scene = (void *)*func_0000ED54((s32)node);
     s32 k = 500;
     void *cam = ((paf::PhScene *)scene)->GetCamera(0);
-    _ZN3paf8PhCamera16SetVirtualScreenEfff(cam, (float)w, (float)h, (float)k);
+    ((paf::PhCamera *)cam)->SetVirtualScreen((float)w, (float)h, (float)k);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View20SetVirtualScreenSizeEPvii);
@@ -4332,7 +4331,6 @@ extern "C" void _ZN14Class_000FE128C1EPci(void *, void *, void *);
 extern "C" void _ZN14Class_000FE160C1EPci(void *, void *, void *);
 extern "C" void _ZN14Class_000FE198C1EPci(void *, void *, void *);
 extern "C" s32 func_0000BBF8(s32, s32 *);
-extern "C" s32 _ZN3paf7PhScene10WidgetTypeEv(void);
 extern "C" void func_0000A164(s32 *, s32, s32);
 
 struct Widget_8E78 : public paf::PhHandler {
@@ -4362,7 +4360,7 @@ extern "C" PSJSValue func_00008E78(void *self_p, void *key) {
         }
         void *obj = 0;
         s32 t;
-        t = _ZN3paf7PhScene10WidgetTypeEv();
+        t = (s32)paf::PhScene::WidgetType();
         if (__builtin_expect(w->GetWidgetType() == t, 1)) {
             obj = PSJSObject::operator new(0x30);
             _ZN14Class_000FE1D0C1EPci(obj, self, key);

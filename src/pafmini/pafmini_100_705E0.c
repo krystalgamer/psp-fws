@@ -405,7 +405,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_00057C30);
 extern "C" void func_00057D80(char *t, s32 ***c);
 
 extern "C" void func_00057D80(char *t, s32 ***c) {
-    s32 ty = _ZN3paf8PhScroll10WidgetTypeEv();
+    s32 ty = (s32)paf::PhScroll::WidgetType();
     if (((s32 (*)(void *, s32))(**c))(c, ty)) {
         *(s32 *)(t + 0x35C) = 0;
     }

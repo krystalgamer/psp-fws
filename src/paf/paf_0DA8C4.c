@@ -2333,7 +2333,7 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DE7CC);
 #if FW_VERSION == 100
 extern "C" void func_000DE91C(char *t, s32 ***c);
 extern "C" void func_000DE91C(char *t, s32 ***c) {
-    s32 ty = _ZN3paf8PhScroll10WidgetTypeEv();
+    s32 ty = (s32)paf::PhScroll::WidgetType();
     if (((s32 (*)(void *, s32))(**c))(c, ty)) {
         *(s32 *)(t + 0x35C) = 0;
     }

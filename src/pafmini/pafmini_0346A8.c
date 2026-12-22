@@ -2621,8 +2621,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003EFF4);
 
 #if FW_VERSION == 100
 extern "C" {
-void _ZN3paf13PhApplication13StartDispListEv(void);
-void _ZN3paf13PhApplication14FinishDispListEv(void);
 void sceGuDrawBuffer(s32, void *, s32);
 void sceGuOffset(s32, s32);
 void sceGuViewport(s32, s32, s32, s32);
@@ -2684,13 +2682,13 @@ extern "C" void func_0003F07C(s32) {
         ((void (*)(void))sceGuInit)();
         func_000F7738(D_0010F2F8, 6, 6, 12, 4);
         if ((D_0010ED2C & 2) != 0) {
-            _ZN3paf13PhApplication13StartDispListEv();
+            paf::PhApplication::StartDispList();
             sceGuDrawBuffer(3, 0, 0);
-            _ZN3paf13PhApplication14FinishDispListEv();
+            paf::PhApplication::FinishDispList();
         }
         D_0010ED2C &= ~0x10;
     }
-    _ZN3paf13PhApplication13StartDispListEv();
+    paf::PhApplication::StartDispList();
     sceGuOffset(0x710, 0x778);
     sceGuViewport(0x800, 0x800, 480, 272);
     sceGuDepthRange(50000, 10000);
@@ -2742,7 +2740,7 @@ extern "C" void func_0003F07C(s32) {
             func_00066EB4(*it);
         }
     }
-    _ZN3paf13PhApplication14FinishDispListEv();
+    paf::PhApplication::FinishDispList();
     if (D_000E17B4 != 0) {
         ((Hook_3F07C *)D_000E17B4)->v14();
     }

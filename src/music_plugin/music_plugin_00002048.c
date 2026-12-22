@@ -4707,7 +4707,6 @@ s32 func_000140FC(Track10C84 *, s32);
 s32 func_0001BE08(s32, s32, Param10C84 *, s32, s32, s32);
 void func_000101A8(void);
 s32 func_00016774(s32, s32, s32);
-void _ZN3paf6PhSpin11SetSelectedEi(void *, s32);
 }
 
 #define WCAST_10C84(typefn, expr) \
@@ -4783,9 +4782,9 @@ extern "C" s32 func_00010C84(void) {
             paf::PhWidget *prog = WCAST_10C84(paf::PhProgress::WidgetType, ((paf::PhWidget *) D_00061E48)->FindChild((const char *) &D_0005C7BC, 0));
             paf::PhWidget *spin = WCAST_10C84(paf::PhNumSpin::WidgetType, ((paf::PhWidget *) D_00061E48)->FindChild(D_0005C0F4, 0));
             ((paf::PhProgress *)prog)->SetValue(frac);
-            _ZN3paf6PhSpin11SetSelectedEi(spin, p.f4 / 1000);
+            ((paf::PhSpin *)spin)->SetSelected(p.f4 / 1000);
             spin = WCAST_10C84(paf::PhNumSpin::WidgetType, ((paf::PhWidget *) D_00061E48)->FindChild(D_0005C10C, 0));
-            _ZN3paf6PhSpin11SetSelectedEi(spin, D_00061E28);
+            ((paf::PhSpin *)spin)->SetSelected(D_00061E28);
             if (info != 0) {
                 info->v4();
             }
@@ -5042,13 +5041,13 @@ extern "C" s32 func_00011558(Param10C84 p) {
         paf::PhWidget *spin = WCAST_10C84(paf::PhNumSpin::WidgetType, ((paf::PhWidget *) D_00061E48)->FindChild(D_0005C0F4, 0));
         if (D_000613D8 == 2 && p.f4 == 0) {
             ((paf::PhProgress *)prog)->SetValue(1.0f);
-            _ZN3paf6PhSpin11SetSelectedEi(spin, D_00061E28);
+            ((paf::PhSpin *)spin)->SetSelected(D_00061E28);
         } else {
             ((paf::PhProgress *)prog)->SetValue(frac);
-            _ZN3paf6PhSpin11SetSelectedEi(spin, p.f4 / 1000);
+            ((paf::PhSpin *)spin)->SetSelected(p.f4 / 1000);
         }
         spin = WCAST_10C84(paf::PhNumSpin::WidgetType, ((paf::PhWidget *) D_00061E48)->FindChild(D_0005C10C, 0));
-        _ZN3paf6PhSpin11SetSelectedEi(spin, D_00061E28);
+        ((paf::PhSpin *)spin)->SetSelected(D_00061E28);
         if (info != 0) {
             info->v4();
         }

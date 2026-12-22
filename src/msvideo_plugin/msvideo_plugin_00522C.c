@@ -3077,7 +3077,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00008F8C);
 #endif
 
 extern "C" s32 func_0001FB04(s32 a, s32 b);
-extern "C" void q_sei(s32 t, s32 a, float f, s32 b) __asm__("_ZN3paf12PhDispatcher14SetEventIgnoreEifb");
 
 extern "C" void func_00009100(s32 x, s32 a1) {
     s32 t;
@@ -3085,7 +3084,7 @@ extern "C" void func_00009100(s32 x, s32 a1) {
         if (func_0001FB04(t, a1) != 0) {
             if (!(M2C_FIELD(M2C_FIELD(D_00065FC0, s32 *, 0x28), s32 *, 4) & 5)) {
                 s32 e = M2C_FIELD(D_00065FC0, s32 *, 0x24);
-                if (e != 0) q_sei(e, 0, 0.0f, 1);
+                if (e != 0) ((paf::PhDispatcher *)e)->SetEventIgnore(0, 0.0f, true);
             }
         }
     }

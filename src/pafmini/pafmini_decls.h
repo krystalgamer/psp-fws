@@ -5223,64 +5223,27 @@ void _ZN16Class_000FF78C_2D2Ev(s32 **arg0);
 void _ZN16Class_000FF78C_3D0Ev(s32 **arg0);
 void _ZN16Class_000FF78C_3D1Ev(s32 **arg0);
 void _ZN16Class_000FF78C_3D2Ev(s32 **arg0);
-s32 _ZN3paf10PhInfoList10WidgetTypeEv(void);
-void _ZN3paf10PhItemSpin10WidgetTypeEv(void);
-void _ZN3paf12MiconPointee6AddRefEv(void);
-void _ZN3paf12MiconPointee7ReleaseEv(void);
-void _ZN3paf13PhApplication13StartDispListEv(void);
-void _ZN3paf13PhApplication14FinishDispListEv(void);
-M2C_UNK *_ZN3paf13PhApplication14GetRootSurfaceEv(void);
-s32 _ZN3paf13PhApplication25SetInitialShadowBlendModeEi(s32 arg0);
-void _ZN3paf13PhApplication25SetRootSurfaceClearPolicyEi(s32 arg0);
-void _ZN3paf14PhAppearXmItem20SetDefaultLabelColorERK4vec4(struct Unk_scePaf_D4C6CC7A_0 *arg0);
-void _ZN3paf15CriticalSection5EnterEv(struct Unk_scePaf_C1F72218_0 *arg0);
-void _ZN3paf15CriticalSection5LeaveEv(struct Unk_scePaf_539F2583_0 *arg0);
 void _ZN3paf15CriticalSectionC1Ev(struct Unk_scePaf_B884B031_0 *arg0);
 void _ZN3paf15CriticalSectionD1Ev(s32 *arg0);
-void _ZN3paf23SetFormatStringCallbackEPFPKwwE(s32 arg0);
-s32 _ZN3paf4Cond4WaitEv(struct Unk_scePaf_0B0959FC_0 *arg0);
-void _ZN3paf4Cond6NotifyEv(struct Unk_scePaf_CA5EF446_0 *arg0);
 void _ZN3paf4CondD1Ev(struct Unk_scePaf_1B043852_0 *arg0);
-void _ZN3paf5SleepEi(s32 arg0);
-s32 _ZN3paf6PhSpin10WidgetTypeEv(void);
 #if FW_VERSION == 100
-s32 _ZN3paf6PhSpin11SetAnimTimeEf(void *arg0, float fparg0);
 #endif
-s32 _ZN3paf6PhSpin11SetSelectedEi(s32, s32);
-void _ZN3paf6Thread4JoinEv(struct Unk_scePaf_5775283A_0 *arg0);
 s32 _ZN3paf6ThreadD2Ev(s32);
-void _ZN3paf7PhClock10WidgetTypeEv(void);
-void _ZN3paf7PhClock15SetShadowRenderEPNS_9PhSRenderE(void);
-void _ZN3paf7PhClock7GetTimeERNS0_10datetime_tE(void);
-void _ZN3paf7PhClock7SetTimeERKNS0_10datetime_tE(void);
-void _ZN3paf7PhClock9SetFormatEii(void);
 #if FW_VERSION != 100
 void _ZN3paf7PhClockC1EPNS_8PhWidgetE(void);
 #endif
-void _ZN3paf7PhMicon8SetMovieERKNS_10MiconRCPtrINS_13MovieResourceEEE(struct Unk_scePaf_95708BC0_0 *arg0);
-void _ZN3paf7PhMicon8SetMusicERKNS_10MiconRCPtrINS_13MusicResourceEEE(struct Unk_scePaf_C85155C9_0 *arg0);
 void _ZN3paf7PhMiconC1EPNS_8PhWidgetEPNS_8PhAppearE(struct Unk_func_0006158C_0 *arg0, s32 arg1, s32 arg2);
 void _ZN3paf7PhModelC1EPNS_8PhWidgetEPNS_8PhAppearE(void);
 M2C_UNK _ZN3paf7PhSText15SetColumnOffsetEf(s32);
-s32 _ZN3paf7PhScene10WidgetTypeEv(void);
-void _ZN3paf8DateTime13SetDateFormatEPKw(s32 arg0);
-void _ZN3paf8DateTime13SetTimeFormatEPKw(s32 arg0);
-void _ZN3paf8DateTime17SetDateTimeFormatEPKw(s32 arg0);
 #if FW_VERSION == 100
-void _ZN3paf8PhCamera16SetVirtualScreenEfff(void *arg0, float fparg0, float fparg1, float fparg2);
 #endif
-s32 _ZN3paf8PhIPAddr10WidgetTypeEv(void);
 s32 _ZN3paf8PhScroll10WidgetTypeEv(void);
-void _ZN3paf8PhScroll15SetShadowRenderEPNS_9PhSRenderE(struct Unk_scePaf_C07B7162_0 *arg0);
 #ifdef __cplusplus
 #endif
 #ifdef __cplusplus
 #endif
 s32 _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(s32, s32, s32);
 s32 _ZN3paf8PhWidgetD2Ev(s32);
-s32 _ZN3paf8SyncCall4CallEPFiPvES1_(struct Unk_scePaf_EB346F51_0 *arg0, s32 arg1, s32 arg2);
-s32 _ZN3paf9Framework8InstanceEv(void);
-void _ZN3paf9Framework9SetLocaleE6Locale(struct Unk_scePaf_6C6979F0_0 *arg0, s32 arg1);
 void _ZN8PSJSExec16FinalizeExecSyncEv(void);
 void _ZN8PSJSExec21RegistExecTopPriorityEPFvPvS0_S0_bES0_S0_S0_b(void);
 void _ZN8PSJSExec28RegistFinalExecWithClearSyncEPFvPvS0_S0_bES0_S0_S0_(void);
@@ -5301,18 +5264,6 @@ void _ZNK10PSJSObject7GetAttrEiP9PSJSValue(void);
 void _ZNK11PSJSContext10FindGlobalEPKc(void);
 void _ZNK11PSJSContext11GetUserDataEv(void);
 void _ZNK15psjsstring_impl7compareEPKS_(void);
-void _ZNK3paf7PhMicon10GetBGColorEv(struct Unk_scePaf_86A5AE7D_0 *arg0);
-void _ZNK3paf7PhMicon11GetChannelsEv(struct Unk_scePaf_05073826_0 *arg0);
-void _ZNK3paf7PhMicon7GetLoopEv(struct Unk_scePaf_DE75C2BA_0 *arg0);
-void _ZNK3paf7PhMicon7GetTimeEv(struct Unk_scePaf_84913A3A_0 *arg0);
-void _ZNK3paf7PhMicon8GetMovieERNS_10MiconRCPtrINS_13MovieResourceEEE(struct Unk_scePaf_DEF9EBE7_0 *arg0);
-void _ZNK3paf7PhMicon8GetMusicERNS_10MiconRCPtrINS_13MusicResourceEEE(struct Unk_scePaf_F23F3226_0 *arg0);
-void _ZNK3paf7PhMicon8GetWidthEv(struct Unk_scePaf_0FFA3ECE_0 *arg0);
-void _ZNK3paf7PhMicon9GetHeightEv(struct Unk_scePaf_89582FD0_0 *arg0);
-void _ZNK3paf7PhMicon9GetRepeatEv(struct Unk_scePaf_224C33F0_0 *arg0);
-void _ZNK3paf7PhMicon9GetVolumeEv(struct Unk_scePaf_FA78AF39_0 *arg0);
-void _ZNK3paf7PhMicon9IsEnabledEi(struct Unk_scePaf_8A51BA1E_0 *arg0);
-void _ZNK3paf7PhMicon9IsPlayingEi(struct Unk_scePaf_5A8D4BDB_0 *arg0);
 #ifdef __cplusplus
 #endif
 void _ZNK8PSJSPage6IsOpenEv(void);

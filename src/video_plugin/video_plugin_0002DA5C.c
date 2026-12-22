@@ -1998,13 +1998,12 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000312EC);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void *_ZNK3paf7PhScene9GetCameraEi(void *, s32);
 
 typedef paf::SurfaceRCPtr<paf::Surface> (*GetSurfFn_31740)(void *);
 
 extern "C" void func_00031740(u8 *self) {
     void *scene = *(void **)(*(u8 **)(self + 4) + 0x1D0);
-    u8 *cam = (u8 *)_ZNK3paf7PhScene9GetCameraEi(scene, 0);
+    u8 *cam = (u8 *)((paf::PhScene *)scene)->GetCamera(0);
     paf::SurfaceRCPtr<paf::Surface> surf = ((GetSurfFn_31740)func_00004B8C)(cam + 0x454);
     if (surf.ptr != 0) {
         paf::Surface *dst = *(paf::Surface **)(self + 0x424);
