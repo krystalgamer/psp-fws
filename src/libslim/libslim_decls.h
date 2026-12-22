@@ -4,6 +4,27 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct SlimNode {
+    union {
+        s32 unk0;
+        struct { s16 s0; s16 s2; };
+    };
+    void **unk4;
+    union {
+        void **unk8_pp;
+        s32 unk8;
+    };
+    union {
+        s32 unkC;
+        s16 sC;
+    };
+    s16 s10;
+    s16 s12;
+    s32 unk14;
+    s32 unk18;
+} SlimNode;
+
+
 struct Unk_Unk_func_00003E0C_0_0 {
     u8 pad0[0x1C];
     s32 unk1C;

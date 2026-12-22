@@ -4,6 +4,35 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct FatSecCache {
+    u8 pad0[0x40];
+    u32 sector;
+} FatSecCache;
+
+typedef struct FatVolRaw {
+    u32 unk0;
+    u32 unk4;
+    u8 pad8[0x10];
+    s32 clusterShift;
+    u8 pad1C[4];
+    s32 unk20;
+    u16 unk24;
+    u16 unk26;
+    u8 pad28[0xFA50];
+    FatSecCache *cacheFA78;
+    u8 padFA7C[4];
+    FatSecCache *cacheFA80;
+    u8 padFA84[0x40];
+    s32 unkFAC4;
+    s32 unkFAC8;
+    s32 unkFACC;
+    u8 padFAD0[0x10];
+    s32 unkFAE0;
+    s32 unkFAE4;
+    s32 unkFAE8;
+} FatVolRaw;
+
+
 /* FAT on-disk directory entry (32 bytes). */
 typedef struct {
     char name[8]; /* 0x0 */
