@@ -287,11 +287,11 @@ s32 func_00022120(s32 arg0) {
     s32 var_v1;
 
     var_v1 = 0x8000FFFF;
-    if (M2C_FIELD(arg0, u8 *, 4) != 0) {
-        sceIoClose(M2C_FIELD(arg0, s32 *, 8));
+    if (((MusicMainBytes *)arg0)->u04 != 0) {
+        sceIoClose(((MusicMainObj *)arg0)->unk08.s);
         var_v1 = 0;
-        M2C_FIELD(arg0, u8 *, 4) = 0U;
-        M2C_FIELD(arg0, s32 *, 8) = 0;
+        ((MusicMainBytes *)arg0)->u04 = 0U;
+        ((MusicMainObj *)arg0)->unk08.s = 0;
     }
     return var_v1;
 }

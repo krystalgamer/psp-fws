@@ -363,10 +363,10 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00033CD4);
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00033E64);
 
 void func_00033F58(void) {
-    if (M2C_FIELD(&D_000A51D4, s32 *, 0) != 1) {
+    if (((MusicMainObj *)&D_000A51D4)->unk00.s != 1) {
 
     } else {
-        M2C_FIELD(&D_000A51D4, M2C_UNK (**)(s32, s32), 0x14)(M2C_FIELD(&D_000A51D4, s32 *, 4), func_0002FACC(M2C_FIELD(&D_000A51D4, s32 *, 8), M2C_FIELD(&D_000A51D4, s32 *, 0xC)));
+        ((MusicMainVt *)&D_000A51D4)->fn14.fn_ii(((MusicMainObj *)&D_000A51D4)->unk04.s, func_0002FACC(((MusicMainObj *)&D_000A51D4)->unk08.s, ((MusicMainObj *)&D_000A51D4)->unk0C));
     }
 }
 
@@ -412,9 +412,9 @@ s32 func_000343E4(void *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (M2C_FIELD(arg0, u16 *, 0x15C) & 8) {
+    if (((MusicMainObj *)arg0)->unk15C & 8) {
         var_v1 = func_0005C740();
-        M2C_FIELD(arg0, u16 *, 0x15C) = (u16) (M2C_FIELD(arg0, u16 *, 0x15C) & 0xFFF7);
+        ((MusicMainObj *)arg0)->unk15C = (u16) (((MusicMainObj *)arg0)->unk15C & 0xFFF7);
     }
     return var_v1;
 }
@@ -429,9 +429,9 @@ s32 func_00034580(void *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (M2C_FIELD(arg0, u16 *, 0x15C) & 0x10) {
+    if (((MusicMainObj *)arg0)->unk15C & 0x10) {
         var_v1 = func_00031858(0xC022, D_000A37A8, 1, 0);
-        M2C_FIELD(arg0, u16 *, 0x15C) = (u16) (M2C_FIELD(arg0, u16 *, 0x15C) & 0xFFEF);
+        ((MusicMainObj *)arg0)->unk15C = (u16) (((MusicMainObj *)arg0)->unk15C & 0xFFEF);
     }
     return var_v1;
 }
@@ -449,14 +449,14 @@ s32 func_00034B8C(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_a4;
 
     var_a4 = 0x8010960E;
-    if (M2C_FIELD(&D_000A51D4, s32 *, 0) == 0) {
-        M2C_FIELD(&D_000A51D4, s32 *, 0) = 1;
+    if (((MusicMainObj *)&D_000A51D4)->unk00.s == 0) {
+        ((MusicMainObj *)&D_000A51D4)->unk00.s = 1;
         var_a4 = 0;
-        M2C_FIELD(&D_000A51D4, s32 *, 0x18) = arg2;
-        M2C_FIELD(&D_000A51D4, s32 *, 4) = 0x8010961C;
-        M2C_FIELD(&D_000A51D4, s32 *, 0x10) = arg0;
-        M2C_FIELD(&D_000A51D4, s32 *, 0x14) = arg1;
-        M2C_FIELD(&D_000A51D4, s32 *, 8) = 0;
+        ((MusicMainObj *)&D_000A51D4)->unk18.s = arg2;
+        ((MusicMainObj *)&D_000A51D4)->unk04.s = 0x8010961C;
+        ((MusicMainObj *)&D_000A51D4)->unk10 = arg0;
+        ((MusicMainObj *)&D_000A51D4)->unk14 = arg1;
+        ((MusicMainObj *)&D_000A51D4)->unk08.s = 0;
     }
     return var_a4;
 }
@@ -679,9 +679,9 @@ s32 func_000357C4(void) {
 
 #if FW_VERSION >= 300 && FW_VERSION < 330
 Class_000B4C30::Class_000B4C30() {
-    M2C_FIELD(this, s32 *, 4) = 0;
-    M2C_FIELD(this, s32 *, 8) = 0;
-    M2C_FIELD(this, s32 *, 0xC) = 0;
+    ((MusicMainObj *)this)->unk04.s = 0;
+    ((MusicMainObj *)this)->unk08.s = 0;
+    ((MusicMainObj *)this)->unk0C = 0;
 }
 
 Class_000B4C30::~Class_000B4C30() {
@@ -724,13 +724,13 @@ Class_0009A500::~Class_0009A500() {
 
 #if FW_VERSION >= 300 && FW_VERSION < 330
 void func_00039C04(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
+    ((MusicMainObj *)arg0)->unk04.s = arg1;
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00039C0C);
 
 void func_00039C18(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 8) = arg1;
+    ((MusicMainObj *)arg0)->unk08.s = arg1;
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00039C20);
@@ -757,20 +757,20 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", _ZN14Class_0009A500D0Ev);
 
 #if FW_VERSION >= 300 && FW_VERSION < 330
 void func_00039DF4(void *arg0, s32 arg1) {
-    func_0006A6C8(M2C_FIELD(arg0, s32 *, 0x330), arg1);
+    func_0006A6C8(((MusicMainObj *)arg0)->unk330, arg1);
 }
 
 void func_00039E10(void *arg0) {
-    func_0006AFCC(M2C_FIELD(arg0, s32 *, 0x330));
+    func_0006AFCC(((MusicMainObj *)arg0)->unk330);
 }
 
 void func_00039E2C(void *arg0) {
     void *temp_v0;
 
-    temp_v0 = func_0006AFCC(M2C_FIELD(arg0, s32 *, 0x330));
-    M2C_FIELD(temp_v0, M2C_UNK **, 0) = &D_000BF4F8;
-    M2C_FIELD(temp_v0, s32 *, 4) = 0x1000;
-    M2C_FIELD(temp_v0, s32 *, 8) = 0xAC44;
+    temp_v0 = func_0006AFCC(((MusicMainObj *)arg0)->unk330);
+    ((MusicMainObj *)temp_v0)->unk00.u = &D_000BF4F8;
+    ((MusicMainObj *)temp_v0)->unk04.s = 0x1000;
+    ((MusicMainObj *)temp_v0)->unk08.s = 0xAC44;
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00039E64);
@@ -780,15 +780,15 @@ s32 func_00039EC0(void) {
 }
 
 void func_00039EC8(void *arg0) {
-    func_0006B298(M2C_FIELD(arg0, s32 *, 0x330));
+    func_0006B298(((MusicMainObj *)arg0)->unk330);
 }
 
 void func_00039EE4(void *arg0) {
-    func_0006B2FC(M2C_FIELD(arg0, s32 *, 0x330));
+    func_0006B2FC(((MusicMainObj *)arg0)->unk330);
 }
 
 s32 func_00039F00(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1D4);
+    return ((MusicMainObj *)arg0)->unk1D4;
 }
 #endif
 
@@ -816,7 +816,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00039F08);
 
 #if FW_VERSION >= 301 && FW_VERSION < 330
 s32 func_00039F5C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x1EC) = arg1;
+    ((MusicMainObj *)arg0)->unk1EC = arg1;
     return 0;
 }
 #endif
@@ -1045,7 +1045,7 @@ INCLUDE_RODATA("nonmatchings/music_main_plugin_02EE90", D_000B54E8);
 
 #if FW_VERSION == 300
 s32 func_00039F5C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x1EC) = arg1;
+    ((MusicMainObj *)arg0)->unk1EC = arg1;
     return 0;
 }
 #endif
@@ -1095,7 +1095,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0003D110);
 #if FW_VERSION >= 300 && FW_VERSION < 310
 void func_0003D280(s32 arg0, s32 arg1) {
     void *sp0;
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (M2C_FIELD(((M2C_FIELD((arg1 + arg0), u8 *, 0x34) * 4) + arg0), s32 *, 0xA8))));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((MusicCommonObj *)((((MusicMainBytes *)(arg1 + arg0))->u34 * 4) + arg0))->unkA8)));
     func_00003414(&sp0);
 }
 #endif
@@ -3093,7 +3093,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00037528);
 #if FW_VERSION >= 282 && FW_VERSION < 310
 void func_00037528(s32 arg0, s32 arg1) {
     void *sp0;
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (M2C_FIELD(((M2C_FIELD((arg1 + arg0), u8 *, 0x20) * 4) + arg0), s32 *, 0x94))));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((MusicMainObj *)((((MusicMainBytes *)(arg1 + arg0))->u20 * 4) + arg0))->unk94)));
     func_00003414(&sp0);
 }
 #endif
@@ -3565,7 +3565,7 @@ void ***func_00041530(void ***arg0, struct Unk_func_00041530_1 *arg1, void **arg
     temp_v1 = *arg2;
     temp_s0 = temp_v1->unk4;
     *temp_s0 = temp_v1->unk0;
-    M2C_FIELD(temp_v1->unk0, void ***, 4) = temp_s0;
+    ((MusicMainObj *)temp_v1->unk0)->unk04.pp = temp_s0;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);
@@ -3579,7 +3579,7 @@ void ***func_00041598(void ***arg0, struct Unk_func_00041598_1 *arg1, void **arg
     temp_v1 = *arg2;
     temp_s0 = temp_v1->unk4;
     *temp_s0 = temp_v1->unk0;
-    M2C_FIELD(temp_v1->unk0, void ***, 4) = temp_s0;
+    ((MusicMainObj *)temp_v1->unk0)->unk04.pp = temp_s0;
     sce_paf_private_free2(temp_v1);
     *arg0 = temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);
@@ -3601,7 +3601,7 @@ void func_000417D8(struct Unk_func_000417D8_0 *arg0) {
     struct Unk_func_000417D8_var_v0 *var_v0;
 
     var_v1 = arg0->unk0;
-    var_v0 = M2C_FIELD(var_v1, void **, 4);
+    var_v0 = (__typeof__(var_v0))((MusicListNode *)var_v1)->next;
     if (var_v0 != var_v1) {
         do {
             temp_s0 = var_v0->unk4;
@@ -3610,7 +3610,7 @@ void func_000417D8(struct Unk_func_000417D8_0 *arg0) {
             var_v0 = temp_s0;
         } while (temp_s0 != var_v1);
     }
-    M2C_FIELD(var_v1, M2C_UNK **, 4) = var_v1;
+    ((MusicListNode *)var_v1)->next = (M2C_UNK *)var_v1;
     arg0->unk4 = 0;
     temp_v0 = arg0->unk0;
     *temp_v0 = temp_v0;
@@ -3623,7 +3623,7 @@ void func_00041834(struct Unk_func_00041834_0 *arg0) {
     struct Unk_func_00041834_var_v0 *var_v0;
 
     var_v1 = arg0->unk0;
-    var_v0 = M2C_FIELD(var_v1, void **, 4);
+    var_v0 = (__typeof__(var_v0))((MusicListNode *)var_v1)->next;
     if (var_v0 != var_v1) {
         do {
             temp_s0 = var_v0->unk4;
@@ -3632,7 +3632,7 @@ void func_00041834(struct Unk_func_00041834_0 *arg0) {
             var_v0 = temp_s0;
         } while (temp_s0 != var_v1);
     }
-    M2C_FIELD(var_v1, M2C_UNK **, 4) = var_v1;
+    ((MusicListNode *)var_v1)->next = (M2C_UNK *)var_v1;
     arg0->unk4 = 0;
     temp_v0 = arg0->unk0;
     *temp_v0 = temp_v0;
@@ -3687,8 +3687,8 @@ void func_00041A2C(void **arg0) {
 
 #if FW_VERSION == 260
 Class_0009D960::Class_0009D960() {
-    M2C_FIELD(this, s8 *, 0xC) = 0;
-    M2C_FIELD(this, s32 *, 0x10) = 0;
+    ((MusicMainBytes *)this)->b0C.s = 0;
+    ((MusicMainObj *)this)->unk10 = 0;
 }
 
 Class_0009D960::~Class_0009D960() {
@@ -4302,10 +4302,10 @@ s32 func_00030AD0(s32 arg0, s32 arg1) {
     void **temp_v0;
     void **temp_v0_2;
 
-    temp_v0_2 = ((void **) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 8)))->paf::PhWidget::FindChild((char const*) (&D_000919F4), 0));
-    M2C_FIELD(*temp_v0_2, M2C_UNK (**)(void **, M2C_UNK, s32), 0x70)(temp_v0_2, 0x18, arg1);
-    temp_v0 = ((void **) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 8)))->paf::PhWidget::FindChild((char const*) (&D_00091A14), 0));
-    return M2C_FIELD(*temp_v0, s32 (**)(void **, M2C_UNK, s32), 0x70)(temp_v0, 0x18, arg1);
+    temp_v0_2 = ((void **) ((paf::PhWidget *) (((MusicMainObj *)arg0)->unk08.s))->paf::PhWidget::FindChild((char const*) (&D_000919F4), 0));
+    (*(MusicMainVt **)temp_v0_2)->fn70(temp_v0_2, 0x18, arg1);
+    temp_v0 = ((void **) ((paf::PhWidget *) (((MusicMainObj *)arg0)->unk08.s))->paf::PhWidget::FindChild((char const*) (&D_00091A14), 0));
+    return (*(MusicMainVt **)temp_v0)->fn70(temp_v0, 0x18, arg1);
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00030B54);
@@ -4359,16 +4359,16 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_000331B0);
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0003322C);
 
 Class_00092948::Class_00092948() {
-    M2C_FIELD(this, s32 *, 4) = 0;
-    M2C_FIELD(this, s32 *, 8) = 0;
+    ((MusicMainObj *)this)->unk04.s = 0;
+    ((MusicMainObj *)this)->unk08.s = 0;
 }
 
 Class_00092948::~Class_00092948() {
 }
 
 void func_00033448(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
+    ((MusicMainObj *)arg0)->unk04.s = arg1;
+    ((MusicMainObj *)arg0)->unk08.s = arg2;
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00033454);
@@ -4376,8 +4376,8 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00033454);
 s32 func_0003349C(s32 arg0) {
     s32 temp_v0;
 
-    ((paf::View *) (D_000A422C))->paf::View::PageActivate((void*) (M2C_FIELD(arg0, s32 *, 4)));
-    temp_v0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 (**)(s32), 8)(arg0);
+    ((paf::View *) (D_000A422C))->paf::View::PageActivate((void*) (((MusicMainObj *)arg0)->unk04.s));
+    temp_v0 = (*(MusicMainVt **)arg0)->fn08.fn_i(arg0);
     D_00098B90 = temp_v0;
     return temp_v0;
 }
@@ -4642,13 +4642,13 @@ void func_00036490(void *arg0) {
     void **temp_v0;
     void **temp_v0_2;
 
-    temp_v0 = ((void **) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 8)))->paf::PhWidget::FindChild((char const*) (&D_00092A38), 0));
-    M2C_FIELD(temp_v0, s8 *, 0x1FD) = 1;
-    M2C_FIELD(temp_v0, s8 *, 0x1FE) = 1;
+    temp_v0 = ((void **) ((paf::PhWidget *) (((MusicMainObj *)arg0)->unk08.s))->paf::PhWidget::FindChild((char const*) (&D_00092A38), 0));
+    ((MusicMainObj *)temp_v0)->unk1FD = 1;
+    ((MusicMainObj *)temp_v0)->unk1FE = 1;
     ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
-    temp_v0_2 = ((void **) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 8)))->paf::PhWidget::FindChild((char const*) (&D_00092A50), 0));
-    M2C_FIELD(temp_v0_2, s8 *, 0x1FD) = 0;
-    M2C_FIELD(temp_v0_2, s8 *, 0x1FE) = 0;
+    temp_v0_2 = ((void **) ((paf::PhWidget *) (((MusicMainObj *)arg0)->unk08.s))->paf::PhWidget::FindChild((char const*) (&D_00092A50), 0));
+    ((MusicMainObj *)temp_v0_2)->unk1FD = 0;
+    ((MusicMainObj *)temp_v0_2)->unk1FE = 0;
     ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
 }
 
@@ -4665,10 +4665,10 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00036B64);
 void func_00036C80(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x18);
+    temp_v0 = ((MusicMainObj *)arg0)->unk18.s;
     if (temp_v0 != 0) {
         ((vsh::MessageDialog *) (temp_v0))->vsh::MessageDialog::HideDelete();
-        M2C_FIELD(arg0, s32 *, 0x18) = 0;
+        ((MusicMainObj *)arg0)->unk18.s = 0;
     }
 }
 
@@ -4677,10 +4677,10 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00036CBC);
 void func_00036D70(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x1C);
+    temp_v0 = ((MusicMainObj *)arg0)->unk1C;
     if (temp_v0 != 0) {
         ((vsh::MessageDialog *) (temp_v0))->vsh::MessageDialog::HideDelete();
-        M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+        ((MusicMainObj *)arg0)->unk1C = 0;
     }
 }
 
@@ -4815,20 +4815,20 @@ void func_00038FDC(void *arg0) {
     void *temp_s0;
     void *var_v0;
 
-    var_v1 = M2C_FIELD(arg0, M2C_UNK **, 0);
-    var_v0 = M2C_FIELD(var_v1, void **, 4);
+    var_v1 = (M2C_UNK *)((MusicList *)arg0)->head;
+    var_v0 = (__typeof__(var_v0))((MusicListNode *)var_v1)->next;
     if (var_v0 != var_v1) {
         do {
-            temp_s0 = M2C_FIELD(var_v0, void **, 4);
+            temp_s0 = (__typeof__(temp_s0))((MusicListNode *)var_v0)->next;
             sce_paf_private_free2(var_v0);
-            var_v1 = M2C_FIELD(arg0, M2C_UNK **, 0);
+            var_v1 = (M2C_UNK *)((MusicList *)arg0)->head;
             var_v0 = temp_s0;
         } while (temp_s0 != var_v1);
     }
-    M2C_FIELD(var_v1, M2C_UNK **, 4) = var_v1;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0);
-    *temp_v0 = temp_v0;
+    ((MusicListNode *)var_v1)->next = (M2C_UNK *)var_v1;
+    ((MusicList *)arg0)->count = 0;
+    temp_v0 = (M2C_UNK *)((MusicList *)arg0)->head;
+    ((MusicListNode *)temp_v0)->prev = (M2C_UNK *)temp_v0;
 }
 #endif
 
@@ -4849,10 +4849,10 @@ void func_0003907C(void **arg0) {
     void *var_v0;
 
     var_a0 = *arg0;
-    var_v0 = M2C_FIELD(var_a0, void **, 4);
+    var_v0 = (__typeof__(var_v0))((MusicListNode *)var_a0)->next;
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = M2C_FIELD(var_v0, void **, 4);
+            temp_s0 = (__typeof__(temp_s0))((MusicListNode *)var_v0)->next;
             sce_paf_private_free2(var_v0);
             var_a0 = *arg0;
             var_v0 = temp_s0;
@@ -4950,7 +4950,7 @@ void func_0003A1F4(s32 arg0) {
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0003A250);
 
 void func_0003A314(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 0xC) = (u8) (M2C_FIELD(arg0, u8 *, 0xC) ^ 1);
+    ((MusicMainBytes *)arg0)->b0C.u = (u8) (((MusicMainBytes *)arg0)->b0C.u ^ 1);
     func_00039394((s32) arg0);
 }
 
@@ -5010,7 +5010,7 @@ Class_000936E8_2::~Class_000936E8_2() {
 #if FW_VERSION == 260
 Class_000936E8::~Class_000936E8() {
     func_0003BB54((s32) this);
-    sceKernelDeleteSema(M2C_FIELD(this, u32 *, 0x8C));
+    sceKernelDeleteSema(((MusicMainObj *)this)->unk8C);
 }
 #endif
 
@@ -5033,7 +5033,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0003AAB0);
 
 void func_0003B740(s32 arg0) {
     func_0003BB54(arg0);
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    ((MusicMainObj *)arg0)->unk54 = 0;
     func_0001B810((void *) arg0);
 }
 #endif
@@ -5045,7 +5045,7 @@ Class_0009E098_b2::~Class_0009E098_b2() {
 
 #if FW_VERSION == 260
 void func_0003B770(Unk_vt_func_0001B924_arg0 **arg0) {
-    M2C_FIELD(arg0, s32 *, 0x54) = (s32) (M2C_FIELD(arg0, s32 *, 0x54) & ~2);
+    ((MusicMainObj *)arg0)->unk54 = (s32) (((MusicMainObj *)arg0)->unk54 & ~2);
     func_0001B924(arg0);
 }
 
@@ -5142,10 +5142,10 @@ void func_0003CAF8(void **arg0) {
     void *var_v0;
 
     var_a0 = *arg0;
-    var_v0 = M2C_FIELD(var_a0, void **, 4);
+    var_v0 = (__typeof__(var_v0))((MusicListNode *)var_a0)->next;
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = M2C_FIELD(var_v0, void **, 4);
+            temp_s0 = (__typeof__(temp_s0))((MusicListNode *)var_v0)->next;
             sce_paf_private_free2(var_v0);
             var_a0 = *arg0;
             var_v0 = temp_s0;
@@ -6829,11 +6829,11 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_000424E8);
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_000424F0);
 
 u32 func_0004255C(void *arg0) {
-    return (u32) ~M2C_FIELD(arg0, s32 *, 0x20) >> 0x1F;
+    return (u32) ~((MusicMainObj *)arg0)->unk20.s >> 0x1F;
 }
 
 u32 func_0004256C(void *arg0) {
-    return (u32) ~M2C_FIELD(arg0, s32 *, 0x20) >> 0x1F;
+    return (u32) ~((MusicMainObj *)arg0)->unk20.s >> 0x1F;
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0004257C);
@@ -7682,11 +7682,11 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00048864);
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00048884);
 
 Class_00094528::Class_00094528(void *arg1) {
-    M2C_FIELD(this, u32 *, 4) = sceKernelCreateEventFlag(arg1, 0x200U, 0U, NULL);
+    ((MusicMainObj *)this)->unk04.u = sceKernelCreateEventFlag(arg1, 0x200U, 0U, NULL);
 }
 
 Class_00094528::~Class_00094528() {
-    sceKernelDeleteEventFlag(M2C_FIELD(this, u32 *, 4));
+    sceKernelDeleteEventFlag(((MusicMainObj *)this)->unk04.u);
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_000489B8);
@@ -7712,7 +7712,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00048BB0);
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00048BCC);
 
 Class_00094538::~Class_00094538() {
-    sceKernelDeleteSema(M2C_FIELD(this, u32 *, 4));
+    sceKernelDeleteSema(((MusicMainObj *)this)->unk04.u);
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00048C74);
@@ -8590,12 +8590,12 @@ void func_0006AA24(void *arg0, s32 arg1) {
 
     temp_s0 = arg0 + 0x4C;
     func_000535E8(temp_s0);
-    M2C_FIELD(arg0, s32 *, 0x28) = arg1;
-    if (M2C_FIELD(arg0, s32 *, 0x1C) != 1) {
+    ((MusicMainObj *)arg0)->unk28 = arg1;
+    if (((MusicMainObj *)arg0)->unk1C != 1) {
         if (arg1 == 1) {
-            M2C_FIELD(arg0, s32 *, 0x20) = 0;
+            ((MusicMainObj *)arg0)->unk20.s = 0;
         }
-        M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+        ((MusicMainObj *)arg0)->unk1C = 0;
     }
     func_00053624(temp_s0);
 }
@@ -8636,11 +8636,11 @@ Class_000B9060::~Class_000B9060() {
 }
 
 Class_000B8FC8::~Class_000B8FC8() {
-    M2C_FIELD(this, M2C_UNK **, 8) = &D_000B9060;
+    ((MusicMainObj *)this)->unk08.m = &D_000B9060;
 }
 
 void func_0006B3C0(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
+    ((MusicMainObj *)arg0)->unk04.s = arg1;
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0006B3C8);
@@ -8668,29 +8668,29 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0006B4FC);
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0006B53C);
 
 void func_0006B560(void **arg0) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(), 0x10)();
+    (*(MusicMainVt **)arg0)->fn10.fn0();
 }
 
 void func_0006B584(void **arg0) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(), 0x14)();
+    (*(MusicMainVt **)arg0)->fn14.fn0();
 }
 
 void func_0006B5A8(void **arg0) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(), 0x18)();
+    (*(MusicMainVt **)arg0)->fn18.fn0();
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0006B5CC);
 
 void func_0006B5F0(void **arg0) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(), 0x20)();
+    (*(MusicMainVt **)arg0)->fn20();
 }
 
 void func_0006B614(void **arg0) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(), 0x24)();
+    (*(MusicMainVt **)arg0)->fn24.fn0();
 }
 
 void func_0006B638(void **arg0) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(), 0x28)();
+    (*(MusicMainVt **)arg0)->fn28();
 }
 
 void func_0006B65C(s32 arg0, s32 arg1, s32 arg2) {
@@ -8991,7 +8991,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00070310_v301);
 
 #if FW_VERSION == 300
 void func_00070310_v300(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 8) = arg1;
+    ((MusicMainObj *)arg0)->unk08.s = arg1;
 }
 #endif
 
@@ -9043,13 +9043,13 @@ Class_000B9700::~Class_000B9700() {
 }
 
 void func_0007119C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 8) = arg1;
+    ((MusicMainObj *)arg0)->unk08.s = arg1;
 }
 #endif
 
 #if FW_VERSION >= 300 && FW_VERSION < 310
 void func_000711A4(void *arg0) {
-    sceGumDrawArray(6, 0x80011E, M2C_FIELD(arg0, s32 *, 8) * 2, NULL, M2C_FIELD(arg0, void **, 4));
+    sceGumDrawArray(6, 0x80011E, ((MusicMainObj *)arg0)->unk08.s * 2, NULL, ((MusicMainObj *)arg0)->unk04.p);
 }
 #endif
 
@@ -9069,9 +9069,9 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_000711D8);
 
 #if FW_VERSION >= 300 && FW_VERSION < 330
 Class_000B9740::Class_000B9740(s32 arg1, s32 arg2) {
-    M2C_FIELD(this, s32 *, 8) = 0;
+    ((MusicMainObj *)this)->unk08.s = 0;
     sce_paf_private_memset(arg2, 0, func_000711D8(arg1));
-    M2C_FIELD(this, s32 *, 4) = arg2;
+    ((MusicMainObj *)this)->unk04.s = arg2;
 }
 
 Class_000B9740::~Class_000B9740() {
@@ -9100,7 +9100,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0007146C);
 
 #if FW_VERSION >= 300 && FW_VERSION < 330
 void func_00071658(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 8) = arg1;
+    ((MusicMainObj *)arg0)->unk08.s = arg1;
 }
 #endif
 
@@ -9108,9 +9108,9 @@ void func_00071658(void *arg0, s32 arg1) {
 void func_00071660(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
+    temp_v0 = ((MusicMainObj *)arg0)->unk08.s;
     if (temp_v0 > 0) {
-        sceGuDrawArray(3, 0x800102, (temp_v0 * 0xC) + 6, NULL, M2C_FIELD(arg0, void **, 4));
+        sceGuDrawArray(3, 0x800102, (temp_v0 * 0xC) + 6, NULL, ((MusicMainObj *)arg0)->unk04.p);
     }
 }
 #endif
@@ -9165,19 +9165,19 @@ Class_000B9780::Class_000B9780(s32 arg1, u32 arg2) {
 
     temp_v0 = sceKernelCreateThread(&D_000B9768, (s32) &func_00072530, arg1, arg2, 0x200000U, NULL);
     if (temp_v0 >= 0) {
-        M2C_FIELD(this, s32 *, 4) = temp_v0;
+        ((MusicMainObj *)this)->unk04.s = temp_v0;
     }
 }
 
 Class_000B9780::~Class_000B9780() {
-    sceKernelWaitThreadEnd(M2C_FIELD(this, s32 *, 4), NULL);
-    sceKernelDeleteThread(M2C_FIELD(this, s32 *, 4));
+    sceKernelWaitThreadEnd(((MusicMainObj *)this)->unk04.s, NULL);
+    sceKernelDeleteThread(((MusicMainObj *)this)->unk04.s);
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_000726D8);
 
 void func_00072704(void *arg0, s32 arg1) {
-    sceKernelChangeThreadPriority(M2C_FIELD(arg0, s32 *, 4), arg1);
+    sceKernelChangeThreadPriority(((MusicMainObj *)arg0)->unk04.s, arg1);
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00072720);
@@ -9231,7 +9231,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0007302C);
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_000730A0);
 
 void func_00073114(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, u8 *, 0xC) != 0) {
+    if (((MusicMainBytes *)arg0)->b0C.u != 0) {
         func_0007314C((s32) arg0, arg1);
     } else {
         func_00073274((s32) arg0, arg1);
@@ -10765,10 +10765,10 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0006A780);
 #if FW_VERSION == 260
 void func_0006A780(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     func_000514C4(arg0, arg1, arg2, arg3);
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg4;
-    M2C_FIELD(arg0, s32 *, 0x20) = arg5;
-    M2C_FIELD(arg0, s32 **, 0) = &D_000A08B8;
-    M2C_FIELD(arg0, s32 *, 4) = 6;
+    ((MusicMainObj *)arg0)->unk1C = arg4;
+    ((MusicMainObj *)arg0)->unk20.s = arg5;
+    ((MusicMainObj *)arg0)->unk00.sp = &D_000A08B8;
+    ((MusicMainObj *)arg0)->unk04.s = 6;
 }
 #endif
 
@@ -10779,10 +10779,10 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0006A7C8);
 #if FW_VERSION == 260
 void func_0006A7C8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     func_000514C4(arg0, arg1, arg2, arg3);
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg4;
-    M2C_FIELD(arg0, s32 *, 0x20) = arg5;
-    M2C_FIELD(arg0, s32 **, 0) = &D_000A08B8;
-    M2C_FIELD(arg0, s32 *, 4) = 6;
+    ((MusicMainObj *)arg0)->unk1C = arg4;
+    ((MusicMainObj *)arg0)->unk20.s = arg5;
+    ((MusicMainObj *)arg0)->unk00.sp = &D_000A08B8;
+    ((MusicMainObj *)arg0)->unk04.s = 6;
 }
 #endif
 
@@ -10817,18 +10817,18 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0004D60C);
 
 void func_0005188C(void *arg0) {
     _ZN14Class_0009BCC8C2Ev();
-    M2C_FIELD(arg0, s32 *, 0x28) = 0x80;
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00094B68;
-    M2C_FIELD(arg0, s32 *, 0x58) = 0;
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    ((MusicMainObj *)arg0)->unk28 = 0x80;
+    ((MusicMainObj *)arg0)->unk00.u = &D_00094B68;
+    ((MusicMainObj *)arg0)->unk58 = 0;
+    ((MusicMainObj *)arg0)->unk54 = 0;
 }
 
 void func_000518CC(void *arg0) {
     _ZN14Class_0009BCC8C2Ev();
-    M2C_FIELD(arg0, s32 *, 0x28) = 0x80;
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00094B68;
-    M2C_FIELD(arg0, s32 *, 0x58) = 0;
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    ((MusicMainObj *)arg0)->unk28 = 0x80;
+    ((MusicMainObj *)arg0)->unk00.u = &D_00094B68;
+    ((MusicMainObj *)arg0)->unk58 = 0;
+    ((MusicMainObj *)arg0)->unk54 = 0;
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", _ZN14Class_00099190D2Ev);
@@ -10879,16 +10879,16 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00053484);
 
 void func_00053594(s32 arg0) {
     func_0001B1D4(arg0);
-    M2C_FIELD(arg0, s32 *, 4) = 2;
-    M2C_FIELD(arg0, s32 **, 0) = &D_00094D20;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    ((MusicMainObj *)arg0)->unk04.s = 2;
+    ((MusicMainObj *)arg0)->unk00.sp = &D_00094D20;
+    ((MusicMainObj *)arg0)->unk28 = 0;
 }
 
 void func_000535D0(s32 arg0) {
     func_0001B1D4(arg0);
-    M2C_FIELD(arg0, s32 *, 4) = 2;
-    M2C_FIELD(arg0, s32 **, 0) = &D_00094D20;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    ((MusicMainObj *)arg0)->unk04.s = 2;
+    ((MusicMainObj *)arg0)->unk00.sp = &D_00094D20;
+    ((MusicMainObj *)arg0)->unk28 = 0;
 }
 
 Class_00094D20::~Class_00094D20() {
@@ -11209,7 +11209,7 @@ s32 func_00057FBC(void *arg0) {
     s32 var_s1;
 
     var_s1 = 0;
-    if ((M2C_FIELD(arg0, s32 *, 0x14) >= 0) && (func_000535DC(arg0 + 0xC) != 0)) {
+    if ((((MusicMainObj *)arg0)->unk14 >= 0) && (func_000535DC(arg0 + 0xC) != 0)) {
         if ((func_00052AC4(arg0 + 4) != 0) && (func_000535DC(arg0 + 0x2C) != 0)) {
             var_s1 = func_00052AC4(arg0 + 0x24) != 0;
         }

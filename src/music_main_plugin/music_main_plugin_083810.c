@@ -294,10 +294,10 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_000768D4);
 
 #if FW_VERSION >= 282
 Class_00097CB8::Class_00097CB8() {
-    M2C_FIELD(this, s32 *, 0x20) = 0;
-    M2C_FIELD(this, s16 *, 0x24) = 0;
-    M2C_FIELD(this, s8 *, 0x26) = 0;
-    M2C_FIELD(this, s32 *, 0x28) = 0;
+    ((MusicMainObj *)this)->unk20.s = 0;
+    ((MusicMainObj *)this)->unk24.h = 0;
+    ((MusicMainBytes *)this)->b26.s = 0;
+    ((MusicMainObj *)this)->unk28 = 0;
 }
 
 Class_00097CB8::~Class_00097CB8() {
