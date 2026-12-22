@@ -2019,7 +2019,7 @@ extern "C" s32 func_0003EC54(Mp4TrafParse *arg0, u32 arg1, Mp4ParseCtx *arg2) {
                         if (func_000328C4((VideoStateObj *)(arg0), (s32)trun) != 0) {
                             return 0x5001;
                         }
-                        M2C_FIELD(arg0, u32 *, 0x40) += trun->sample_count;
+                        ((VideoStateObj *)arg0)->unk40 += trun->sample_count;
                     }
                 }
             }
@@ -2031,7 +2031,7 @@ extern "C" s32 func_0003EC54(Mp4TrafParse *arg0, u32 arg1, Mp4ParseCtx *arg2) {
             func_0003A1CC(*(s32 *)arg2, endpos);
             break;
         }
-        if ((M2C_FIELD(arg2, u32 *, 4) & 0xE0000000) != 0) {
+        if ((((VideoStateObj *)arg2)->unk04 & 0xE0000000) != 0) {
             return 0x5001;
         }
         if ((u32)func_000189C8(*(s32 *)arg2) < endpos) {
@@ -2534,7 +2534,7 @@ s32 func_000328C4(VideoStateObj *arg0, s32 arg1) {
         if (var_v0 == 0) {
             arg0->unk38 = arg1;
         } else {
-            M2C_FIELD(func_00040020(arg0, var_v0 - 1), s32 *, 0x20) = arg1;
+            ((VideoStateObj *)func_00040020(arg0, var_v0 - 1))->unk20 = arg1;
             var_v0 = arg0->unk34;
         }
         arg0->unk34 = (s32) (var_v0 + 1);
@@ -2555,7 +2555,7 @@ s32 func_0003FE84(struct Unk_func_0003FE84_0 *arg0, s32 arg1) {
         if (var_v0 == 0) {
             arg0->unk38 = arg1;
         } else {
-            M2C_FIELD(func_00040020(arg0, var_v0 - 1), s32 *, 0x20) = arg1;
+            ((VideoStateObj *)func_00040020(arg0, var_v0 - 1))->unk20 = arg1;
             var_v0 = arg0->unk34;
         }
         arg0->unk34 = (s32) (var_v0 + 1);
@@ -3427,7 +3427,7 @@ s32 func_00040E30(s32 arg0, s32 arg1, s32 *arg2) {
     var_v1 = 0x500F;
     if (arg0 != 0) {
         var_v1 = 0;
-        *arg2 = M2C_FIELD(((arg1 * 4) + arg0), s32 *, 0x1C);
+        *arg2 = ((MsvAtomTable *)arg0)->entries[arg1];
     }
     return var_v1;
 }
@@ -3487,7 +3487,7 @@ s32 func_000337D0(void *arg0, s32 *arg1) {
     var_v1 = 0x500F;
     if (arg0 != NULL) {
         var_v1 = 0;
-        *arg1 = M2C_FIELD(arg0, s32 *, 0x21C);
+        *arg1 = ((MsvAtom21C *)arg0)->unk21C;
     }
     return var_v1;
 }

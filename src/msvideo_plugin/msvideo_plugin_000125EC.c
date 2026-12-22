@@ -10,7 +10,7 @@
 
 #if FW_VERSION < 201
 u8 func_000125EC(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, (0x814 + LAYOUT_103_P56));
+    return ((MsvCoreEngine *)arg0)->unk814;
 }
 #endif
 

@@ -30,12 +30,12 @@ s32 MsvQueOwner_30680::Post_000309A8(s32 a1) {
 }
 
 s32 func_000266AC(void *arg0) {
-    func_00030CCC(M2C_FIELD(arg0, s32 *, PAF_BASE_SIZE));
+    func_00030CCC(((MsvPafWorker *)arg0)->unkBase0);
     return 0;
 }
 
 s32 func_000266CC(void *arg0) {
-    func_00030CE8(M2C_FIELD(arg0, s32 *, PAF_BASE_SIZE));
+    func_00030CE8(((MsvPafWorker *)arg0)->unkBase0);
     return 0;
 }
 
@@ -45,7 +45,7 @@ s32 func_000266EC(void *arg0, void *arg1) {
 #else
 s32 func_000266EC(void *arg0) {
 #endif
-    func_00030B34(M2C_FIELD(arg0, s32 *, PAF_BASE_SIZE));
+    func_00030B34(((MsvPafWorker *)arg0)->unkBase0);
     return 0;
 }
 

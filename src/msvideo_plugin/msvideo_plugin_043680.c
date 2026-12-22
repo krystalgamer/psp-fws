@@ -835,7 +835,7 @@ s32 func_0005EC60(void *arg0, s32 arg1) {
         strcpy_3((s32)arg0 + 0x20, arg1, 0x3F);
     } else {
         sce_paf_private_strncpy((s32)arg0 + 0x20, arg1, 0x3F);
-        M2C_FIELD(arg0, s8 *, 0x5F) = 0;
+        ((MsvFlag34 *)arg0)->unk5F = 0;
     }
     return 1;
 }

@@ -466,14 +466,14 @@ extern "C" s32 func_0001D1BC(s32 b0, s32 k) {
     case 12: idx = 0xC; break;
     default: return 0;
     }
-    paf::PhWidget *w = M2C_FIELD(self, paf::PhWidget **, 0x74);
+    paf::PhWidget *w = (paf::PhWidget *)((VideoStateObj *)self)->unk74;
     if (w != 0) {
         if (idx >= 0) {
             char *p = self + idx * 4;
             ((s32 (*)(void *, void *, int))((VideoPluginVt *)(*(void **) w))->fnA8)(w, p + 0x88, 0);
-            ((s32 (*)(void *, void *, int))((VideoPluginVt *)(*M2C_FIELD(self, void ***, 0x74)))->fnA8)(M2C_FIELD(self, void **, 0x74), p + 0xBC, 3);
-            M2C_FIELD(self, paf::PhWidget **, 0x74)->SetPos(*(vec4 *) (self + 0x100) + vec4(f, 0.0f, 0.0f, D_0004814C));
-            w = M2C_FIELD(self, paf::PhWidget **, 0x74);
+            ((s32 (*)(void *, void *, int))((VideoPluginVt *)(*(void **)((VideoStateObj *)self)->unk74))->fnA8)((void *)((VideoStateObj *)self)->unk74, p + 0xBC, 3);
+            ((paf::PhWidget *)((VideoStateObj *)self)->unk74)->SetPos(*(vec4 *) (self + 0x100) + vec4(f, 0.0f, 0.0f, D_0004814C));
+            w = (paf::PhWidget *)((VideoStateObj *)self)->unk74;
         }
         ((char *) w)[0x1FE] = 1;
         ((char *) w)[0x1FF] = 1;
@@ -519,13 +519,13 @@ void func_00018294(char *arg0, int arg1) {
 }
 
 void func_0001D38C(void *arg0) {
-    void *temp_v0 = M2C_FIELD(arg0, void **, 0x74);
+    paf::PhWidget *temp_v0 = (paf::PhWidget *)((VideoStateObj *)arg0)->unk74;
     if (__builtin_expect(temp_v0 != NULL, 0)) {
-        M2C_FIELD(temp_v0, s8 *, 0x1FE) = 0;
-        M2C_FIELD(temp_v0, s8 *, 0x1FF) = 0;
-        ((paf::PhWidget *)temp_v0)->UpdateCameras();
+        temp_v0->unk1FE = 0;
+        temp_v0->unk1FF = 0;
+        temp_v0->UpdateCameras();
     }
-    M2C_FIELD(arg0, s32 *, 0xF0) = -1;
+    ((MsvOsdPanel *)arg0)->unkF0 = -1;
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_100_63EB0Dtor", func_000182E4);
@@ -558,7 +558,7 @@ extern "C" void func_0001D61C(void *arg0, WidC5D0 *parent) {
     }
     FIND_BTN_1D61C(f7C, D_00063E28);
     if (self->f7C != NULL) {
-        M2C_FIELD(self->f7C, u32 *, 0x14) &= 0xFFFF000F;
+        self->f7C->flags &= 0xFFFF000F;
     }
     FIND_BTN_1D61C(f80, D_00063E44);
     FIND_BTN_1D61C(f84, D_00063E60);

@@ -228,6 +228,8 @@ public:
 /* vtable _ZTV14Class_00049300 is data (vptr = label - 8 + 8) */
 class Class_00049300 {
 public:
+    u8 pad4[0xAB4];
+    char *unkAB8;
     virtual ~Class_00049300();
 };
 #endif
@@ -236,6 +238,7 @@ public:
 /* vtable _ZTV14Class_000493E0 is data (vptr = label - 8 + 8) */
 class Class_000493E0 {
 public:
+    s32 unk4;
     Class_000493E0();
     virtual ~Class_000493E0();
 };
@@ -310,6 +313,8 @@ public:
 /* vtable _ZTV14Class_00062180 is data (vptr = label - 8 + 8) */
 class Class_00062180 {
 public:
+    u8 pad4[0x38];
+    s32 unk3C;
     virtual ~Class_00062180();
 };
 #endif
@@ -694,8 +699,20 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00063F38 is data (vptr = label - 8 + 8) */
+#if FW_VERSION == 100
+class V63F38 {
+public:
+    virtual void v0();
+    virtual ~V63F38();
+};
+#endif
+
 class Class_00063F38 {
 public:
+#if FW_VERSION == 100
+    u8 pad4[0x18];
+    V63F38 *unk1C;
+#endif
     virtual ~Class_00063F38();
 };
 #endif
@@ -750,7 +767,8 @@ public:
 /* vtable _ZTV14Class_000643C8 is data (vptr = label - 8 + 8) */
 class Class_000643C8 {
 public:
-    u8 pad4[8];
+    u8 pad4[4];
+    void *unk8;
     s32 unkC;
     char *unk10;
     virtual ~Class_000643C8();
@@ -761,6 +779,7 @@ public:
 /* vtable _ZTV14Class_000643D8 is data (vptr = label - 8 + 8) */
 class Class_000643D8 {
 public:
+    s32 unk4;
     virtual ~Class_000643D8();
 };
 #endif
@@ -933,7 +952,6 @@ public:
     Class_000644E8 m44;
     Class_000644E8 m4C;
     Class_000493E0 m54;
-    u8 pad58[4];
     volatile u8 m5C;
     u8 m5D;
     u8 pad5E[2];
@@ -1249,6 +1267,7 @@ public:
 /* vtable _ZTV14Class_00065060 is data (vptr = label - 8 + 8) */
 class Class_00065060 : public Class_00064400 {
 public:
+    s32 unk38;
     Class_00065060();
     virtual ~Class_00065060();
 };
@@ -1258,6 +1277,7 @@ public:
 /* vtable _ZTV16Class_00065060_2 is data (vptr = label - 8 + 8) */
 class Class_00065060_2 : public Class_00064400 {
 public:
+    s32 unk3C;
     virtual ~Class_00065060_2();
 };
 #endif
@@ -2063,6 +2083,132 @@ typedef struct MsvTrackItem {
     s32 unk40;
     s32 unk44;
 } MsvTrackItem;
+
+typedef struct MsvCoreEngine {
+    u8 pad0[0x76C];
+    void **unk76C;
+    u8 pad770[0x3C + LAYOUT_103_P56];
+    void **unk7AC;
+    u8 pad7B0[0x64];
+    u8 unk814;
+    u8 pad815[0x147];
+    s32 unk95C;
+} MsvCoreEngine;
+
+typedef struct MsvCoreState {
+    u8 pad0[0x978];
+    s32 unk978;
+    u8 pad97C[0x34];
+    s32 unk9B0;
+    u8 pad9B4[0x2C];
+    u32 unk9E0;
+    u32 unk9E4;
+    u8 pad9E8[0x44];
+    s32 unkA2C;
+} MsvCoreState;
+
+typedef struct MsvGlobalCE9C {
+    s8 unk00;
+    u8 pad01[0x7F];
+    s32 unk80;
+} MsvGlobalCE9C;
+
+typedef struct MsvHostCtrl {
+    u8 pad0[0x2C + LAYOUT_103_P380 + LAYOUT_150_P4];
+    s32 unk2C;
+} MsvHostCtrl;
+
+typedef struct MsvFlag34 {
+    u8 pad0[0x34];
+    u8 unk34;
+    u8 pad35[0x17];
+    s8 unk4C;
+    u8 pad4D[0x12];
+    s8 unk5F;
+} MsvFlag34;
+
+typedef struct MsvPafWorker {
+    u8 pad0[PAF_BASE_SIZE];
+    s32 unkBase0;
+    u8 padBase4[0x54];
+    s32 unkBase58;
+    u8 padBase5C[0x4C];
+    void **unkBaseA8;
+} MsvPafWorker;
+
+typedef struct MsvWorker36C {
+    u8 pad0[0x36C + LAYOUT_103_M200];
+    s32 unk36C;
+    u8 pad370[0x21];
+    s8 unk391;
+} MsvWorker36C;
+
+typedef struct MsvWorker152 {
+    u8 pad0[0x190 + LAYOUT_103_P20];
+    s32 unk190;
+} MsvWorker152;
+
+typedef struct MsvWorker2A4 {
+    u8 pad0[0x1A4];
+    s32 unk1A4;
+    u8 pad1A8[0xFC];
+    s32 unk2A4;
+} MsvWorker2A4;
+
+typedef struct MsvMediaInfo {
+    u8 pad0[0x8 + LAYOUT_103_P88];
+    s32 unk08_88;
+} MsvMediaInfo;
+
+typedef struct MsvSampleHdr {
+    u8 pad0[0x4E];
+    s16 unk4E;
+    s16 unk50;
+    u8 pad52[4];
+    s16 unk56;
+    s16 unk58;
+    u8 pad5A[0x2E];
+    u16 unk88;
+} MsvSampleHdr;
+
+typedef struct MsvAtomTable {
+    u8 pad0[0x1C];
+    s32 entries[1];
+} MsvAtomTable;
+
+typedef struct MsvAtom21C {
+    u8 pad0[0xA0];
+    s32 unkA0;
+    u8 padA4[0x20];
+    s32 unkC4;
+    u8 padC8[0x10];
+    s32 unkD8;
+    u8 padDC[0x10];
+    s32 unkEC;
+    u8 padF0[0x18];
+    s32 *unk108;
+    u8 pad10C[0x110];
+    s32 unk21C;
+    u8 pad220[0x64];
+    s32 unk284;
+} MsvAtom21C;
+
+typedef struct MsvSubEntry34 {
+    u8 pad0[0xE];
+    u16 unk0E;
+    u8 pad10[0x24];
+} MsvSubEntry34;
+
+typedef struct MsvOsdPanel {
+    u8 pad0[0xF0];
+    s32 unkF0;
+} MsvOsdPanel;
+
+typedef struct MsvNode5B {
+    s32 unk0;
+    s32 unk4;
+    struct MsvNode5B *next;
+} MsvNode5B;
 
 typedef struct MsvTrackList {
     u8 pad0[0x18];

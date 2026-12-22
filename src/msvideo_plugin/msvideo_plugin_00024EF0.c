@@ -180,7 +180,7 @@ s32 func_0002515C_v100(void *arg0) {
 
     temp_s1 = arg0 + 0x44;
     func_000250D4((VideoStateObj *)(temp_s1));
-    M2C_FIELD(arg0, s8 *, 0x4C) = 0;
+    ((MsvFlag34 *)arg0)->unk4C = 0;
     func_000250F0((VideoStateObj *)(temp_s1));
     return 0;
 }

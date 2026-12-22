@@ -63,8 +63,8 @@ s32 func_000138E0(s32 arg0, M2C_UNK **arg1) {
 s32 func_0001390C(void) {
     sce_paf_private_memset(&D_00049F40, 0, 0x1C);
     sce_paf_private_memset(&D_00049F80, 0, 0x4000);
-    M2C_FIELD(&D_00049F40, M2C_UNK **, 0) = &D_00049F80;
-    M2C_FIELD(&D_00049F40, s32 *, 4) = 0;
+    ((VideoStateObj *)&D_00049F40)->unk00 = (s32) &D_00049F80;
+    ((VideoStateObj *)&D_00049F40)->unk04 = 0;
     return 0;
 }
 #endif
@@ -2487,7 +2487,7 @@ Class_000641B0::~Class_000641B0() {
 }
 
 Class_00064118::~Class_00064118() {
-    M2C_FIELD(this, M2C_UNK **, 8) = &D_00062A70;
+    this->unk8 = &D_00062A70;
 }
 
 void func_0001C4A0(VideoStateObj *arg0, s32 arg1) {
