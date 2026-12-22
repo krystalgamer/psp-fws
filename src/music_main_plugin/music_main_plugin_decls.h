@@ -325,6 +325,9 @@ public:
 /* vtable _ZTV14Class_00097B98 (vptr D_00097B98) */
 class Class_00097B98 {
 public:
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
     Class_00097B98(s32 arg1, s32 arg2, s32 arg3);
     Class_00097B98();
     virtual ~Class_00097B98();
@@ -337,6 +340,10 @@ class Class_00097BB8 {
 public:
     s32 unk4;
     s32 unk8;
+    u8 padC[8];
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
     Class_00097BB8(s32 arg1, s32 arg2, s32 arg3);
     virtual ~Class_00097BB8();
 };
@@ -2748,6 +2755,8 @@ public:
 /* vtable _ZTV14Class_000B8FC8 is data (vptr = label - 8 + 8) */
 class Class_000B8FC8 {
 public:
+    u8 pad4[4];
+    s32 unk8;
     virtual ~Class_000B8FC8();
 };
 #endif
@@ -2804,6 +2813,8 @@ public:
 /* vtable _ZTV14Class_000B9740 (vptr D_000B9740) */
 class Class_000B9740 {
 public:
+    s32 unk4;
+    s32 unk8;
     Class_000B9740(s32 arg1, s32 arg2);
     virtual ~Class_000B9740();
 };
@@ -2813,6 +2824,7 @@ public:
 /* vtable _ZTV14Class_000B9780 is data (vptr = label - 8 + 8) */
 class Class_000B9780 {
 public:
+    s32 unk4;
     Class_000B9780(s32 arg1, u32 arg2);
     virtual ~Class_000B9780();
 };

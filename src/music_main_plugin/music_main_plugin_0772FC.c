@@ -973,30 +973,30 @@ Class_00096D80::~Class_00096D80() {
     s32 temp_a0_4;
     s32 temp_a0_5;
 
-    temp_a0 = ((MusicMainObj *)this)->unk2C;
+    temp_a0 = this->unk2C;
     if (temp_a0 != 0) {
         operator delete[]((void *) (temp_a0));
-        ((MusicMainObj *)this)->unk2C = 0;
+        this->unk2C = 0;
     }
-    temp_a0_2 = ((MusicMainObj *)this)->unk38;
+    temp_a0_2 = this->unk38;
     if (temp_a0_2 != 0) {
         operator delete[]((void *) (temp_a0_2));
-        ((MusicMainObj *)this)->unk38 = 0;
+        this->unk38 = 0;
     }
-    temp_a0_3 = ((MusicMainObj *)this)->unk44;
+    temp_a0_3 = this->unk44;
     if (temp_a0_3 != 0) {
         operator delete[]((void *) (temp_a0_3));
-        ((MusicMainObj *)this)->unk44 = 0;
+        this->unk44 = 0;
     }
-    temp_a0_4 = ((MusicMainObj *)this)->unk50;
+    temp_a0_4 = this->unk50;
     if (temp_a0_4 != 0) {
         operator delete[]((void *) (temp_a0_4));
-        ((MusicMainObj *)this)->unk50 = 0;
+        this->unk50 = 0;
     }
-    temp_a0_5 = ((MusicMainObj *)this)->unk5C;
+    temp_a0_5 = this->unk5C;
     if (temp_a0_5 != 0) {
         operator delete[]((void *) (temp_a0_5));
-        ((MusicMainObj *)this)->unk5C = 0;
+        this->unk5C = 0;
     }
 }
 
@@ -1048,30 +1048,30 @@ Class_00096DF8::~Class_00096DF8() {
     s32 temp_a0_4;
     s32 temp_a0_5;
 
-    temp_a0 = ((MusicMainObj *)this)->unk2C;
+    temp_a0 = this->unk2C;
     if (temp_a0 != 0) {
         operator delete[]((void *) (temp_a0));
-        ((MusicMainObj *)this)->unk2C = 0;
+        this->unk2C = 0;
     }
-    temp_a0_2 = ((MusicMainObj *)this)->unk38;
+    temp_a0_2 = this->unk38;
     if (temp_a0_2 != 0) {
         operator delete[]((void *) (temp_a0_2));
-        ((MusicMainObj *)this)->unk38 = 0;
+        this->unk38 = 0;
     }
-    temp_a0_3 = ((MusicMainObj *)this)->unk44;
+    temp_a0_3 = this->unk44;
     if (temp_a0_3 != 0) {
         operator delete[]((void *) (temp_a0_3));
-        ((MusicMainObj *)this)->unk44 = 0;
+        this->unk44 = 0;
     }
-    temp_a0_4 = ((MusicMainObj *)this)->unk50;
+    temp_a0_4 = this->unk50;
     if (temp_a0_4 != 0) {
         operator delete[]((void *) (temp_a0_4));
-        ((MusicMainObj *)this)->unk50 = 0;
+        this->unk50 = 0;
     }
-    temp_a0_5 = ((MusicMainObj *)this)->unk5C;
+    temp_a0_5 = this->unk5C;
     if (temp_a0_5 != 0) {
         operator delete[]((void *) (temp_a0_5));
-        ((MusicMainObj *)this)->unk5C = 0;
+        this->unk5C = 0;
     }
 }
 

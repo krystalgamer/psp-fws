@@ -679,9 +679,9 @@ s32 func_000357C4(void) {
 
 #if FW_VERSION >= 300 && FW_VERSION < 330
 Class_000B4C30::Class_000B4C30() {
-    ((MusicMainObj *)this)->unk04 = 0;
-    ((MusicMainObj *)this)->unk08 = 0;
-    ((MusicMainObj *)this)->unk0C = 0;
+    this->unk4 = 0;
+    this->unk8 = 0;
+    this->unkC = 0;
 }
 
 Class_000B4C30::~Class_000B4C30() {
@@ -7684,11 +7684,11 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00048864);
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00048884);
 
 Class_00094528::Class_00094528(void *arg1) {
-    ((MusicMainObj *)this)->unk04 = sceKernelCreateEventFlag(arg1, 0x200U, 0U, NULL);
+    this->unk4 = sceKernelCreateEventFlag(arg1, 0x200U, 0U, NULL);
 }
 
 Class_00094528::~Class_00094528() {
-    sceKernelDeleteEventFlag(((MusicMainObj *)this)->unk04);
+    sceKernelDeleteEventFlag(this->unk4);
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_000489B8);
@@ -7714,7 +7714,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00048BB0);
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00048BCC);
 
 Class_00094538::~Class_00094538() {
-    sceKernelDeleteSema(((MusicMainObj *)this)->unk04);
+    sceKernelDeleteSema(this->unk4);
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00048C74);
@@ -8638,7 +8638,7 @@ Class_000B9060::~Class_000B9060() {
 }
 
 Class_000B8FC8::~Class_000B8FC8() {
-    ((MusicMainObj *)this)->unk08 = (s32)&D_000B9060;
+    this->unk8 = (s32)&D_000B9060;
 }
 
 void func_0006B3C0(MusicMainObj *arg0, s32 arg1) {
@@ -9071,9 +9071,9 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_000711D8);
 
 #if FW_VERSION >= 300 && FW_VERSION < 330
 Class_000B9740::Class_000B9740(s32 arg1, s32 arg2) {
-    ((MusicMainObj *)this)->unk08 = 0;
+    this->unk8 = 0;
     sce_paf_private_memset(arg2, 0, func_000711D8(arg1));
-    ((MusicMainObj *)this)->unk04 = arg2;
+    this->unk4 = arg2;
 }
 
 Class_000B9740::~Class_000B9740() {
@@ -9167,13 +9167,13 @@ Class_000B9780::Class_000B9780(s32 arg1, u32 arg2) {
 
     temp_v0 = sceKernelCreateThread(&D_000B9768, (s32) &func_00072530, arg1, arg2, 0x200000U, NULL);
     if (temp_v0 >= 0) {
-        ((MusicMainObj *)this)->unk04 = temp_v0;
+        this->unk4 = temp_v0;
     }
 }
 
 Class_000B9780::~Class_000B9780() {
-    sceKernelWaitThreadEnd(((MusicMainObj *)this)->unk04, NULL);
-    sceKernelDeleteThread(((MusicMainObj *)this)->unk04);
+    sceKernelWaitThreadEnd(this->unk4, NULL);
+    sceKernelDeleteThread(this->unk4);
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_000726D8);
