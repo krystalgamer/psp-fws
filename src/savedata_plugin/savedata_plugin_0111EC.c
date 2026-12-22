@@ -14,12 +14,14 @@ void func_00011208(s32 arg0) {
 }
 
 void func_00011224(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    SuOptionMenu *om = (SuOptionMenu *)arg0;
     vsh::OptionMenu::Close((paf::View*) (arg1), (char const*) (arg2), (char const*) (arg3));
-    M2C_FIELD(arg0, s8 *, 0x34) = 0;
+    om->isOpen = 0;
 }
 
 u8 func_0001125C(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x34);
+    SuOptionMenu *om = (SuOptionMenu *)arg0;
+    return om->isOpen;
 }
 
 s32 func_00013604(s32 arg0) {

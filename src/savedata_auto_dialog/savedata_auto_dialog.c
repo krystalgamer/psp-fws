@@ -4487,7 +4487,7 @@ s32 func_00009C9C_h(SuWidget *arg0, u32 arg1) {
     temp_v0 = arg0->flags10;
     var_a1 = 0;
     if (temp_v0 >= 2U) {
-        var_a1 = (u32) (M2C_FIELD(arg0, s32 *, 0xC) * M2C_FIELD(arg0, s32 *, 0x18) * (temp_v0 - 2)) >= arg1;
+        var_a1 = (u32) (arg0->unk0C * arg0->unk18 * (temp_v0 - 2)) >= arg1;
     }
     return var_a1;
 }
@@ -5872,17 +5872,19 @@ void ***func_00010048(void ***arg0, void *arg1, void **arg2) {
 }
 
 void func_000100B0(void *arg0) {
+    SuOptionMenu *om = (SuOptionMenu *)arg0;
     func_00010BEC();
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000200D0;
-    M2C_FIELD(arg0, s32 *, 0x30) = -1;
-    M2C_FIELD(arg0, s8 *, 0x34) = 0;
+    om->vptr = &D_000200D0;
+    om->unk30 = -1;
+    om->isOpen = 0;
 }
 
 void func_000100EC(void *arg0) {
+    SuOptionMenu *om = (SuOptionMenu *)arg0;
     func_00010BEC();
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000200D0;
-    M2C_FIELD(arg0, s32 *, 0x30) = -1;
-    M2C_FIELD(arg0, s8 *, 0x34) = 0;
+    om->vptr = &D_000200D0;
+    om->unk30 = -1;
+    om->isOpen = 0;
 }
 
 Class_000201C8::~Class_000201C8() {
@@ -5935,12 +5937,14 @@ void func_000103FC(void) {
 }
 
 void func_00010418(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    SuOptionMenu *om = (SuOptionMenu *)arg0;
     vsh::OptionMenu::Close((paf::View*) (arg1), (char const*) (arg2), (char const*) (arg3));
-    M2C_FIELD(arg0, s8 *, 0x34) = 0;
+    om->isOpen = 0;
 }
 
 u8 func_00010450(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x34);
+    SuOptionMenu *om = (SuOptionMenu *)arg0;
+    return om->isOpen;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00010458);

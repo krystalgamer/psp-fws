@@ -153,10 +153,20 @@ typedef struct SuAppCtx {
     s32 state;
 } SuAppCtx;
 
+typedef struct SuOptionMenu {
+    void *vptr;
+    u8 pad04[0x2C];
+    s32 unk30;
+    u8 isOpen;
+} SuOptionMenu;
+
 typedef struct SuWidget {
-    u8 pad0[0x10];
+    u8 pad0[0xC];
+    s32 unk0C;
     u32 flags10;
-    u8 pad14[0x1B8];
+    u8 pad14[4];
+    s32 unk18;
+    u8 pad1C[0x1B0];
     s32 unk1CC;
     s32 unk1D0;
 } SuWidget;

@@ -3169,7 +3169,7 @@ s32 func_000097B0(SuWidget *arg0, u32 arg1) {
     temp_v0 = arg0->flags10;
     var_a1 = 0;
     if (temp_v0 >= 2U) {
-        var_a1 = (u32) (M2C_FIELD(arg0, s32 *, 0xC) * M2C_FIELD(arg0, s32 *, 0x18) * (temp_v0 - 2)) >= arg1;
+        var_a1 = (u32) (arg0->unk0C * arg0->unk18 * (temp_v0 - 2)) >= arg1;
     }
     return var_a1;
 }
@@ -3183,7 +3183,7 @@ s32 func_0000A378(SuWidget *arg0, u32 arg1) {
     temp_v0 = arg0->flags10;
     var_a1 = 0;
     if (temp_v0 >= 2U) {
-        var_a1 = (u32) (M2C_FIELD(arg0, s32 *, 0xC) * M2C_FIELD(arg0, s32 *, 0x18) * (temp_v0 - 2)) >= arg1;
+        var_a1 = (u32) (arg0->unk0C * arg0->unk18 * (temp_v0 - 2)) >= arg1;
     }
     return var_a1;
 }

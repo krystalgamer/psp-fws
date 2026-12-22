@@ -163,17 +163,19 @@ Class_00022738::Class_00022738(s32 n) : Class_00022B58(n), unk30(-1), unk34(0) {
 }
 #else
 void func_00013324(void *arg0) {
+    SuOptionMenu *om = (SuOptionMenu *)arg0;
     func_00018BAC();
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00022738;
-    M2C_FIELD(arg0, s32 *, 0x30) = -1;
-    M2C_FIELD(arg0, s8 *, 0x34) = 0;
+    om->vptr = &D_00022738;
+    om->unk30 = -1;
+    om->isOpen = 0;
 }
 
 void func_00013360(void *arg0) {
+    SuOptionMenu *om = (SuOptionMenu *)arg0;
     func_00018BAC();
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00022738;
-    M2C_FIELD(arg0, s32 *, 0x30) = -1;
-    M2C_FIELD(arg0, s8 *, 0x34) = 0;
+    om->vptr = &D_00022738;
+    om->unk30 = -1;
+    om->isOpen = 0;
 }
 #endif
 
@@ -279,8 +281,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000111A4);
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void func_000111A4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    SuOptionMenu *om = (SuOptionMenu *)arg0;
     sceVshCommonGui_F4D1E387(arg1, arg2, arg3, arg4, arg5, arg6, 0);
-    M2C_FIELD(arg0, s8 *, 0x34) = 1;
+    om->isOpen = 1;
 }
 #endif
 
@@ -294,12 +297,14 @@ void func_00011208(s32 arg0) {
 }
 
 void func_00011224(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    SuOptionMenu *om = (SuOptionMenu *)arg0;
     vsh::OptionMenu::Close((paf::View*) (arg1), (char const*) (arg2), (char const*) (arg3));
-    M2C_FIELD(arg0, s8 *, 0x34) = 0;
+    om->isOpen = 0;
 }
 
 u8 func_0001125C(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x34);
+    SuOptionMenu *om = (SuOptionMenu *)arg0;
+    return om->isOpen;
 }
 #endif
 

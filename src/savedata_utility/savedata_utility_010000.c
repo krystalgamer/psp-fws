@@ -14,12 +14,14 @@ void func_0001001C(void) {
 }
 
 void func_00010038(void *arg0, paf::View *view, const char *page, const char *name) {
+    SuOptionMenu *om = (SuOptionMenu *)arg0;
     vsh::OptionMenu::Close(view, page, name);
-    M2C_FIELD(arg0, s8 *, 0x34) = 0;
+    om->isOpen = 0;
 }
 
 u8 func_00010070(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x34);
+    SuOptionMenu *om = (SuOptionMenu *)arg0;
+    return om->isOpen;
 }
 
 #if FW_VERSION == 100

@@ -226,8 +226,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0000FFB8);
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
 void func_0000FFB8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    SuOptionMenu *om = (SuOptionMenu *)arg0;
     sceVshCommonGui_F4D1E387(arg1, arg2, arg3, arg4, arg5, arg6, 0);
-    M2C_FIELD(arg0, s8 *, 0x34) = 1;
+    om->isOpen = 1;
 }
 #endif
 
@@ -241,12 +242,14 @@ void func_0001001C(void) {
 }
 
 void func_00010038(void *arg0, paf::View *view, const char *page, const char *name) {
+    SuOptionMenu *om = (SuOptionMenu *)arg0;
     vsh::OptionMenu::Close(view, page, name);
-    M2C_FIELD(arg0, s8 *, 0x34) = 0;
+    om->isOpen = 0;
 }
 
 u8 func_00010070(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x34);
+    SuOptionMenu *om = (SuOptionMenu *)arg0;
+    return om->isOpen;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00010078);
